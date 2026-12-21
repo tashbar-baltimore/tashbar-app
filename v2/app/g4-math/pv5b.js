@@ -1,7 +1,7 @@
 /* v2/app/g4-math/pv5b.js: Grade 4 Math, each place is worth 10 times the place to its right (MATH.PV.L05.03; 4.NBT.A.1, Harcourt Grade 4: place value to millions).
    I can tell how much bigger a digit gets one place left. Builds on g4-math pv5a (places to a million) and g3-math times5 (times tens).
    Teach, practice, deepen (docs/TEACH-PRACTICE-DEEPEN.md 1b, seat L-45-PV 2026-12-21): the lesson teaches and checks; its game does the practice.
-   The world (fund5.js): the new shul's building fund board. A class gives; a donor gives 10 times as much. On the board, 10 times
+   The world (fund5.js): the new shul's building fund board. A class gives; Zeidy gives 10 times as much. On the board, 10 times
    moves every disc one place left: a 100 disc becomes a 1,000 disc. He moves the discs himself, place by place (F5.move).
    One move, two ways, each a Watch me then a Together:
      10 times: every disc goes one place left; the ones place is left empty, so it gets a 0 (10 × 243 = 2,430).
@@ -22,7 +22,7 @@
   var whyD = function (n) { return 'Every disc moves one place right. ' + F(n) + ' ÷ 10 = <b>' + F(n / 10) + '</b>.'; };
   var I = {
     /* 10 times: he moves the discs */
-    t10: function (n) { n = n || gift(); return F5.move({ n: n, dir: 'left', say: 'The class gave $' + F(n) + '. The donor gives 10 times as much.', ask: 'How much does the donor give?', short: '10 × ' + F(n), why: why10(n) }); },
+    t10: function (n) { n = n || gift(); return F5.move({ n: n, dir: 'left', say: 'The class gave $' + F(n) + '. Zeidy gives 10 times as much.', ask: 'How much does Zeidy give?', short: '10 × ' + F(n), why: why10(n) }); },
     /* ÷ 10: he moves the discs */
     d10: function (n) { n = n || gift() * 10; if (n > 99999) n = pick(102, 999) * 10; return F5.move({ n: n, dir: 'right', names: ['Raised', '÷ 10'], say: '$' + F(n) + ' is shared by 10 classes. Show one share.', ask: 'How much is one share?', short: F(n) + ' ÷ 10', why: whyD(n) }); },
     /* the same digit in two places */
@@ -44,7 +44,7 @@
   var checkSet = function () { return [I.t10(), I.d10(), I.same(), I.oops(), I.t10(pick(1001, 9999)), I.same()]; };
   var S = [], box = { stars: 1 };
   S.push({ id: 'hook', sec: 'warm', label: 'Today', run: function (sc) {
-    PV.show(sc, STAGE.say('Today: move one place left. It is <em>10 times</em> as much.') + '<p class="hline">A class gives. A donor gives 10 times as much.</p>');
+    PV.show(sc, STAGE.say('Today: move one place left. It is <em>10 times</em> as much.') + '<p class="hline">A class gives. Zeidy gives 10 times as much.</p>');
     F5.board({ rows: [D(243), D(2430)], names: ['Gave', '10 times'], digits: true }); PV.next('Let\'s start');
   } });
   /* warm-up: what a digit is worth (pv5a) */

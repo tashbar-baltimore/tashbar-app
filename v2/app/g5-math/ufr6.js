@@ -21,8 +21,8 @@
   var top = function (b) { var a; do { a = R(1, b - 1); } while (gcd(a, b) !== 1); return a; };   /* a top in lowest terms */
   var times = function (b, L) { var o = []; for (var k = b; k <= L; k += b) o.push(k); return o.join(', '); };
   var mn = function (w, a, b) { return '<span style="display:inline-flex;align-items:center;gap:4px;vertical-align:middle">' + w + '<span style="display:inline-flex;flex-direction:column;font-size:.62em;line-height:1.05;text-align:center"><span style="border-bottom:3px solid currentColor;padding:0 2px">' + a + '</span><span>' + b + '</span></span></span>'; };
-  /* two different bottoms whose smallest common bottom is at most 15 */
-  var PAIRS = [[2, 3], [2, 4], [2, 6], [3, 4], [3, 6], [4, 6], [4, 8], [2, 5], [5, 10], [3, 9], [3, 5], [4, 12], [2, 8], [6, 8]];
+  /* two different bottoms whose smallest common bottom is at most 12 (review l45-g5frac: matches River Run W5) */
+  var PAIRS = [[2, 3], [2, 4], [2, 6], [3, 4], [3, 6], [4, 6], [4, 8], [2, 5], [5, 10], [3, 9], [4, 12], [2, 8], [6, 8]];
   var pair = function () { var p = PV.pick(PAIRS); return R(0, 1) ? p : [p[1], p[0]]; };
   var $ = function (s) { return document.querySelector(s); }, $$ = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
   /* never the same question twice in a row (MISTAKES M3f): a maker runs again until its question differs from the last one */
@@ -49,6 +49,11 @@
     if (poured) { var A = a * n / b, C = c * n / d; big.fills = sub ? [[A - C, n, JUICE], [C, n, OUT]] : [[A, n, JUICE], [C, n, JUICE2]]; }
     jugs([{ x: 8, w: 18, den: b, cut: n > 1 ? n : 0, ok: fit(b), fills: [[a, b, JUICE]], lab: F(a, b) + ' jug' },
       { x: 33, w: 18, den: d, cut: n > 1 ? n : 0, ok: fit(d), fills: [[c, d, sub ? OUT : JUICE2]], lab: (sub ? 'pour out ' : '') + F(c, d) + ' jug' }, big], note, 54.5); };
+  /* mixed numbers: the full jugs stand beside each part jug (review l45-g5frac: "draw the full jugs") */
+  var mixJugs = function (w1, a, b1, w2, c, b2, msg) { var L = [], x = 5, add = function (j) { j.x = x; L.push(j); x += j.w + 1.6; }, i;
+    for (i = 0; i < w1; i++) add({ w: 7, den: 0, fills: [[1, 1, JUICE]], lab: '1' }); add({ w: 9, den: b1, fills: [[a, b1, JUICE]], lab: F(a, b1) }); x += 4;
+    for (i = 0; i < w2; i++) add({ w: 7, den: 0, fills: [[1, 1, JUICE2]], lab: '1' }); add({ w: 9, den: b2, fills: [[c, b2, JUICE2]], lab: F(c, b2) });
+    jugs(L, msg); };
   /* THE ACT. op: '+' pour together, '-' pour out, 'story' he chooses from the words */
   var pour = function (op, tale) { var p, b, d, a, c, L, A, C, tries = 0, sub = op === '-';
     if (op === 'story') sub = R(0, 1) === 1;
@@ -94,7 +99,7 @@
     if (A + C >= L) { b1 = 2; b2 = 3; L = 6; a = 1; c = 1; A = 3; C = 2; }
     var w1 = R(1, 3), w2 = R(1, 3), W = w1 + w2, n = A + C;
     return { kind: 'pad', n: n, max: 2, say: 'Add the full jugs. Then add the parts.', show: B(mn(w1, a, b1) + ' + ' + mn(w2, c, b2) + ' = ' + mn(W, '?', L)), short: w1 + ' and ' + a + '/' + b1 + ' + ' + w2 + ' and ' + c + '/' + b2 + ' = ' + W + ' and ?/' + L,
-      sceneHtml: function () { counter(a, b1, c, b2, L, 1, false, w1 + ' full + ' + w2 + ' full = ' + W + ' full jugs'); return $('#pvspots').innerHTML; },
+      sceneHtml: function () { mixJugs(w1, a, b1, w2, c, b2, w1 + ' full + ' + w2 + ' full = ' + W + ' full jugs'); return $('#pvspots').innerHTML; },
       why: 'Full jugs: ' + w1 + ' + ' + w2 + ' = ' + W + '. Parts: ' + F(A, L) + ' + ' + F(C, L) + ' = ' + F(n, L) + '. <b>' + W + ' and ' + F(n, L) + '</b>.' }; };
   /* the check finds the usual mistake: adding the bottoms */
   var who = function () { var p = PV.pick([[2, 4], [2, 6], [3, 6], [4, 8]]), b = p[0], d = p[1], L = d, A = L / b, n = A + 1;
@@ -131,7 +136,7 @@
       { draw: function () { strips([[1, 2], [1, 3], [2, 5, '#d23a2a']], '2/5? Too small!'); }, line: 'Add the bottoms? 2/5 is less than 1/2. That cannot be right.' },
       { draw: function () { strips([[3, 6], [2, 6]], 'Cut each part again: sixths'); }, line: 'Cut every half in 3. Cut every third in 2. Now all are sixths.' },
       { draw: function () { strips([[3, 6], [2, 6, JUICE2], [5, 6]], '3/6 + 2/6 = 5/6'); }, line: 'Same size parts. 3 + 2 = 5. So 1/2 + 1/3 = 5/6.' }];
-    steps.done = function () { window.__pv = { idx: -1, id: 'we9' }; PV.nextHint = ['Tap + part until both jugs line up. Then pour.', false]; PV.ask(sc, pour('+'), 'learn', function () { window.__pv = keep; back(); }); };
+    steps.done = function () { window.__pv = { idx: -1, id: 'we9' }; PV.nextHint = ['Count by each bottom. Find a number in both.', false]; PV.ask(sc, pour('+'), 'learn', function () { window.__pv = keep; back(); }); };
     demo(sc, 'Another way: cut the parts <em>smaller</em>.', steps); };
   S.push({ id: 'hook', sec: 'warm', label: 'Today', run: function (sc) {
     PV.show(sc, STAGE.say('Today: add fractions with <em>different bottoms</em>.') + '<p class="hline">Two jugs of grape juice for the kiddush. One is marked in halves, one in thirds.</p>');
@@ -149,7 +154,7 @@
       { draw: function () { counter(1, 2, 1, 3, 6, 1, false, '3 parts + 2 parts'); }, line: 'Pour. 1/2 is 3 parts. 1/3 is 2 parts.' },
       { draw: function () { counter(1, 2, 1, 3, 6, 1, false, '1/2 + 1/3 = 5/6'); }, line: '3 + 2 = 5 parts of 6. So 1/2 + 1/3 = 5/6.' }]);
   } });
-  S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Tap + part until both jugs turn green. Then pour and count.', false]; PV.ask(sc, pour('+'), 'learn', PV.go); } });
+  S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Count by each bottom. Find a number in both.', false]; PV.ask(sc, pour('+'), 'learn', PV.go); } });
   S.push({ id: 'teach2', sec: 'learn', label: 'Watch me take away', run: function (sc) {
     demo(sc, 'Watch me do <em>3/4 − 1/6</em>.', [
       { draw: function () { counter(3, 4, 1, 6, 1, 0, true, 'Fourths and sixths'); }, line: '3/4 jug. I pour out 1/6 jug.' },
@@ -157,12 +162,12 @@
       { draw: function () { counter(3, 4, 1, 6, 12, 1, true, '9 parts, pour out 2'); }, line: '3/4 is 9 parts. 1/6 is 2 parts. I pour out 2.' },
       { draw: function () { counter(3, 4, 1, 6, 12, 1, true, '3/4 − 1/6 = 7/12'); }, line: '9 − 2 = 7 parts are left. So 3/4 − 1/6 = 7/12.' }]);
   } });
-  S.push({ id: 'we2', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Make both jugs green. Then pour out and count what is left.', false]; PV.ask(sc, pour('-'), 'learn', PV.go); } });
+  S.push({ id: 'we2', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Count by each bottom. Then pour out.', false]; PV.ask(sc, pour('-'), 'learn', PV.go); } });
   S.push({ id: 'teach3', sec: 'learn', label: 'Watch me: full jugs', run: function (sc) {
     demo(sc, 'Watch me add <em>full jugs</em> too.', [
-      { draw: function () { counter(1, 2, 1, 3, 1, 0, false, '1 full jug + 2 full jugs = 3'); }, line: '1 and 1/2 + 2 and 1/3. Add the full jugs first: 1 + 2 = 3.' },
+      { draw: function () { mixJugs(1, 1, 2, 2, 1, 3, '1 full jug + 2 full jugs = 3'); }, line: '1 and 1/2 + 2 and 1/3. Add the full jugs first: 1 + 2 = 3.' },
       { draw: function () { counter(1, 2, 1, 3, 6, 1, false, '3/6 + 2/6 = 5/6'); }, line: 'Then the parts: 1/2 + 1/3 = 5/6.' },
-      { draw: function () { counter(1, 2, 1, 3, 6, 1, false, '3 and 5/6'); }, line: 'In all: 3 and 5/6 jugs.' }]);
+      { draw: function () { mixJugs(1, 1, 2, 2, 1, 3, '3 full jugs and 5/6: 3 and 5/6'); }, line: 'In all: 3 and 5/6 jugs.' }]);
   } });
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Count by each bottom. The first number in both is the new bottom.', true]; PV.ask(sc, mix(), 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Your turn', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });

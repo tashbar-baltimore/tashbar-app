@@ -52,7 +52,7 @@
 
   /* THE ACT on the thermometer */
   var act = function (o) {
-    var it = { kind: 'scene', act: true, drawn: 1, say: o.say, short: o.short, why: o.why, pay: o.pay, n: o.ask === 'apart' ? o.ans : dg(o.ans) };   /* shown on the missed-check screen as −4° (fresh review) */
+    var it = { kind: 'scene', act: true, drawn: 1, tag: Math.random().toString(36).slice(2, 8), say: o.say, short: o.short, why: o.why, pay: o.pay, n: o.ask === 'apart' ? o.ans : dg(o.ans) };   /* shown on the missed-check screen as −4° (fresh review) */
     it.draw = function (sc, head, finish, quiet) {
       var done = false, end = function (ok, ans, el) { if (done) return; done = true; $$('.n5-read button, .n5-ok button').forEach(function (x) { x.style.pointerEvents = 'none'; }); var th = $('#n5th'); if (th) th.onclick = null; finish(ok, ans, el, it.why); };
       if (o.ask === 'set') {
