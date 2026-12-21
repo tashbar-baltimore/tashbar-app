@@ -17,7 +17,19 @@ Claim: lock branch `claude/claim-game-C-FOCUS`. Work lands on `claude/v2-all` (a
 - `docs/games/FOCUS-TRAINING.md` (brought into v2-all from main): money line fixed (HoS 2026-12-20), shared-code section.
 - Card `docs/v2-all/pieces/focus-cart.md` with the checklist; STATUS.md B11; /all/ button.
 
-## Reviews so far
+## 2026-12-21: rebuilt as THE DOWNHILL RUN
+- Builder: "this game seems very boring ... not what [older] boys would want to play"; "it doesn't need to be Jewish. it should be exciting".
+  Decided with the builder: keep Grade 3 times facts and the lessons; make it a downhill race against his own best run.
+- Done: 12-gate races, 3-2-1-GO, race clock, ahead/behind his best at every gate, his best run as a see-through kart (par pace before
+  he has one), boost on a right gate (streaks, glow, road kick, shake), skid on a wrong one (time runs on), medals by time, new best kept
+  per level, 5 courses (Pine Pass, Eagle Ridge with the eagle, Gold Rush with gold gates on any gate, Sunset Drop with the fading fact,
+  Night Run with boss music). Everything else kept: look-alikes, pressure, Learn it, money for right answers only, calm way.
+- WAITING FOR ART: order FOCUS-RACE-1 (docs/art-orders/FOCUS-RACE-1.md, emailed 2026-12-21): the kart sheet, gates with blank boards,
+  a ramp, 3 opening scenes. Until then the racer is the Fruit Cart boy and the gates are dash-card boards; medals are CSS discs.
+- Next: when FOCUS-RACE-1 arrives, swap BOX.walk/cheer/oops to the kart cells (boost/skid/jump), BOX.board to the gate cells, the
+  opening to game-race-open-1..3; then a fresh review (the Fruit Cart reviews below no longer describe the game).
+
+## Reviews so far (of The Fruit Cart, before the rebuild)
 - Reviews 1-5 not ready; every fix is in (docs/v2-all/reviews/focus-cart.md). FOCUS-CART-1 art arrived and is in the game.
 - **Review 6: READY** (every GREAT-GAMES ingredient 4, 11 a-f all 4, Words 4, Feel 4, FOCUS-TRAINING checklist 7/7, no wrong answers).
   Its non-blocking notes done after it: any fact with a 0 uses "Times 0 is always 0." (no "00" for 10 × 0), plainer "again" row line,

@@ -22,6 +22,9 @@ It is Friday; the towns need fruit for Shabbos. The student pulls the farm cart 
 - [x] No pressure on a shaky skill: the warm-up stays easy until 8 of the first 10 are right.
 - [x] What it reports: right answers and which look-alikes caught the student (`FOCUS.report`, kept as `focus-cart-report`); reaction time is never a grade.
 
+## 2026-12-21: rebuilt as The Downhill Run
+- A downhill kart race against his own best run (builder: the cart was boring, it should be exciting, it need not be Jewish). Waiting for art FOCUS-RACE-1; needs a fresh review. Details: `v2/app/games/focus-cart/HANDOFF.md`.
+
 ## Reviews
 - Reviews 1-5 (fresh, 2026-12-20): not ready; every change taken (`docs/v2-all/reviews/focus-cart.md`).
 - **Review 6 (fresh, 2026-12-20): READY.** GREAT-GAMES 1-11 all 4 (11 a-f all 4), Words 4, Feel 4, FOCUS-TRAINING checklist 7/7, no wrong answers.
