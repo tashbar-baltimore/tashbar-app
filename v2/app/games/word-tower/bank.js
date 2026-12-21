@@ -21,7 +21,7 @@
       ['pick','Dov and Eli dig. They make a pit.','Who digs?',['Dov and Eli','a pit','dig'],'<b>Dov and Eli</b> dig.'],
       ['word','The dog runs to Zeidy. He pets it.','Who does the dog run to? Tap the name.',['Zeidy'],'The dog runs to <b>Zeidy</b>.'],
       ['pick','Chaim has a kite. It is up high.','What does Chaim have?',['a kite','Chaim','up high'],'Chaim has <b>a kite</b>.'],
-      ['word','Avi gets a fish. He feeds it.','What does Avi feed? Tap it.',['fish'],'Avi gets a <b>fish</b>. He feeds it.']
+      ['word','Avi gets a fish. He feeds it.','What does Avi get? Tap it.',['fish'],'Avi gets a <b>fish</b>. He feeds it.']
     ] },
     { id: 'R1-2', skill: 'RDG.L01.02', lesson: 'reading/r1-2', name: 'The spot and the time', items: [
       ['word','Avi is in the yard. He digs.','What spot is Avi in? Tap it.',['yard'],'Avi is in the <b>yard</b>. That is the spot.'],
@@ -30,18 +30,18 @@
       ['word','It is time for Mincha. Avi runs.','What time is it? Tap it.',['Mincha'],'It is time for <b>Mincha</b>. That is the time.'],
       ['pick','Zeidy is at home. It is lunch time.','When is it?',['lunch time','at home','night time'],'It is <b>lunch time</b>. At home is the spot.'],
       ['word','Eli naps on the deck.','What spot does Eli nap on? Tap it.',['deck'],'Eli naps on the <b>deck</b>. That is the spot.'],
-      ['pick','It is dark now. Dov is at home.','What spot is Dov in?',['at home','in shul','in the yard'],'Dov is <b>at home</b>. Dark tells the time.'],
+      ['pick','It is dark now. Dov is at home.','What spot is Dov at?',['home','shul','the yard'],'Dov is at <b>home</b>. Dark tells the time.'],
       ['pick','The sun is up. Avi gets up.','When does Avi get up?',['when the sun is up','when the moon is up','when Ima naps'],'Avi gets up <b>when the sun is up</b>.']
     ] },
     { id: 'R1-3', skill: 'RDG.L01.03', lesson: 'reading/r1-3', name: 'Use the bank words', bank: ['pond', 'duck', 'net', 'fish'], items: [
       ['pick','Avi swims in the ___. It is wet.','Which bank word fits?',['pond','duck','net'],'Avi swims in the <b>pond</b>.'],
       ['pick','A ___ swims in the pond. It quacks.','Which bank word fits?',['duck','net','pond'],'A <b>duck</b> swims in the pond. It quacks.'],
       ['word','Avi has a net. He gets a fish!','What does Avi get? Tap the bank word.',['fish'],'He gets a <b>fish</b>.'],
-      ['pick','Avi dips the ___ in the pond.','Which bank word fits?',['net','duck','pond'],'Avi dips the <b>net</b> in the pond.'],
+      ['pick','Avi gets a fish with the ___.','Which bank word fits?',['net','duck','pond'],'Avi gets a fish with the <b>net</b>.'],
       ['pick','Avi lets the ___ swim off.','Which bank word fits?',['fish','net','pond'],'Avi lets the <b>fish</b> swim off. A net can not swim.'],
       ['word','The duck quacks at Zeidy. Zeidy grins.','What quacks at Zeidy? Tap the bank word.',['duck'],'The <b>duck</b> quacks at Zeidy.'],
       ['pick','They sit by the ___. Ducks swim in it.','Which bank word fits?',['pond','fish','net'],'They sit by the <b>pond</b>.'],
-      ['pick','Avi waves to the duck. It swims off.','Which bank word is in it?',['duck','pond','net'],'It says: Avi waves to the <b>duck</b>.']
+      ['pick','Avi waves to the duck. It swims off.','Tap the bank word you see.',['duck','pond','net'],'It says: Avi waves to the <b>duck</b>.']
     ] },
     { id: 'R3-1', skill: 'RDG.L03.01', lesson: 'reading/r3-1', name: 'Who, what, where, when', items: [
       ['word', 'It is the first snow of the winter. Shmuli and Eli look out the window.', 'Tap the word that tells when.', ['winter'], 'It is the first snow of the <b>winter</b>. Winter tells the time of year.'],
