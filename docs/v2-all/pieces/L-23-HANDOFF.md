@@ -56,4 +56,4 @@ Session: session_019CjfB7V7iMvuKUk3MgxuAE, lock `claude/claim-math-finish-L-23`,
 - One lesson in the robot: a runner that launches chromium and calls `require('v2/tests/g2-math-pv.js')(browser)` with `G2ONLY=fact1` (`G2SHOTS=<dir>` saves every screen; `G2FAILB=1` fails sets A and B to play the reteach path).
 - `node docs/v2-all/program/mistakes.js g2-math/fact1 g2-math/fact2`
 
-- 2026-12-21 (from seat MONEY, while doing F-LOOP F7): `node v2/tests/half.js` fails "Handoff g2-math/pv1: \"Learn it again\" did not start the teaching again (button \"Show me\")"; it fails the same way without the F7 change, so it comes from the pv1 rebuild. For L-23.
+- FIXED 2026-12-21 15:10 by session_01XZmJ1bggXVMVXFJXs4EwbD (board P8: the reteach line now says "learn it again"). Was: 2026-12-21 (from seat MONEY, while doing F-LOOP F7): `node v2/tests/half.js` fails "Handoff g2-math/pv1: \"Learn it again\" did not start the teaching again (button \"Show me\")"; it fails the same way without the F7 change, so it comes from the pv1 rebuild. For L-23.

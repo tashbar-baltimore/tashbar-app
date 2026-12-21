@@ -19,14 +19,14 @@
      known and finds the total; he finds the side of a square tray from how many donuts it holds. ---- */
   var ASP = 619 / 1100, DONUT = '/pics/kabc-pic-donut.webp', BOX = '/pics/g4-bake-box-top.webp';
   var $ = function (s) { return document.querySelector(s); }, $$ = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
-  var panel = '<div style="position:absolute;left:2%;top:3%;width:96%;height:94%;border-radius:18px;background:rgba(255,250,235,.82);pointer-events:none"></div>';
+  var panel = '<div style="position:absolute;left:2%;top:3%;width:96%;height:94%;border-radius:18px;background:rgba(255,250,235,.95);pointer-events:none"></div>';
   var put = function (h) { var el = $('#pvspots'); if (el) el.innerHTML = panel + h; };
   var tell = function (t) { return '<div class="tstory">' + t + '</div>'; };
   var pic = function (src, x, y, w, ex2) { return '<img src="' + src + '" alt="" style="position:absolute;left:' + (x - w / 2) + '%;top:' + (y - w / 2 / ASP) + '%;width:' + w + '%;pointer-events:none' + (ex2 || '') + '">'; };
   /* o = { boxes, loose, out (taken out of the first box), n (open: donuts in each box), v (the letter), note } */
   var table = function (o) { var h = '', bw = Math.min(15, 84 / Math.max(o.boxes, 1)), bh = bw / ASP, i, j;
     for (i = 0; i < o.boxes; i++) { var x = 8 + bw * (i + .5), y = 6 + bh / 2;
-      h += pic(BOX, x, y, bw);
+      h += pic(BOX, x, y, bw, o.n == null ? ';filter:drop-shadow(0 4px 5px rgba(60,30,0,.55)) saturate(1.6)' : '');
       if (o.n == null) h += '<div class="pv-nbox" style="left:' + x + '%;top:' + (y + bh * .15) + '%">' + (o.v || 'n') + '</div>';
       else { var cols = Math.min(3, o.n), rr = Math.ceil(o.n / cols), cw = bw * .55 / cols, ch = bh * .45 / rr;
         for (j = 0; j < o.n; j++) h += pic(DONUT, x - bw * .275 + cw * (j % cols + .5), 6 + bh * .43 + ch * (Math.floor(j / cols) + .5), Math.min(cw, ch * ASP) * 1.05, i === 0 && j >= o.n - (o.out || 0) ? ';opacity:.25' : ''); } }
@@ -188,6 +188,6 @@
   S.push({ id: 'we6', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Which number times itself makes it?', false]; PV.ask(sc, I.square(), 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
   G4.checkScreen(S, checkSet, bx);
-  G4.done(S, { say: 'A letter is a number we do not know yet.', pic: PIC.scene, alt: PIC.alt, title: 'The donut orders are packed', home: 'Make a price rule for a lemonade stand. Work out 3 orders.' }, bx);
+  G4.done(S, { say: 'A letter stands for a number.', pic: PIC.scene, alt: PIC.alt, title: 'The donut orders are packed', home: 'Make a price rule for a lemonade stand. Work out 3 orders.' }, bx);
   window.addEventListener('DOMContentLoaded', function () { PV.run({ scene: { pic: PIC.scene, alt: PIC.alt, work: true }, game: { game: 'sky-bridges', skill: 'MATH.ALG.L07.04' }, shufPicks: true, id: 'g6-expr7', skill: 'I can write an expression and work it out.', builds: 'Writing steps as one expression, and powers', grower: { label: 'Orders packed', slots: 24 }, reteach: reteach, screens: S }); });
 })();

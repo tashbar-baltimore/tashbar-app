@@ -258,7 +258,7 @@ WSU({
 "who": "Naftali",
 "pic": "/pics/ws-bg-workshop.webp",
 "alt": "A worktable with a blank sheet under a lamp",
-"text": "Naftali plns for Purim fun. Ima makes him drink his mlk. He has on a black blt. He puts on a dog maks. On the path, Naftali trps on a rock. He lands in the gras.",
+"text": "Naftali plns for Purim fun. Ima makes him drink his mlk. He has on a black blt. He puts on a lion maks. On the path, Naftali trps on a rock. He lands in the gras.",
 "fix": [
 [
 "plns",

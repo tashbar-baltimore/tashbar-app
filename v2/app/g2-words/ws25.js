@@ -136,7 +136,7 @@ WSU({
 "review": [
 [
 "small",
-"The pup is small."
+"The bug is small."
 ],
 [
 "chalk",

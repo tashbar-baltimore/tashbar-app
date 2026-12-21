@@ -616,3 +616,6 @@ button.pv-cpc:hover,button.pv-cpc:focus{background:rgba(255,231,168,.35)}
 .cards.who.long .card b{font-size:clamp(16px,2vw,22px);line-height:1.25}
 .pv-nbox{position:absolute;transform:translate(-50%,-50%);font:italic 900 clamp(14px,2.4vw,30px)/1 Georgia,serif;color:#7a2a0a;background:#fff8e6;border:3px solid #7a4a12;border-radius:50%;width:2em;height:2em;display:flex;align-items:center;justify-content:center;pointer-events:none}
 .pv-eqs{position:absolute;transform:translate(-50%,-50%);font-weight:900;font-size:clamp(28px,5vw,60px);color:#b5541c;pointer-events:none;text-shadow:0 2px 0 #fff}
+.pv-len rect{fill:#fff;stroke:#5a3a1a;stroke-width:4}.pv-len text{fill:#2a1a08}.pv-len.on rect{fill:#ffe08a;stroke:#e0452b;stroke-width:6}
+.pv-turn{animation:pvturn 1.2s ease both}@keyframes pvturn{from{opacity:0}to{opacity:1}}
+.pv-col{position:absolute;background:transparent;border:3px dashed transparent;border-radius:12px;cursor:pointer;pointer-events:auto;padding:0}.pv-col:hover{border-color:#e0a54b}.pv-col.on{border-color:#e0452b;background:rgba(255,224,138,.45)}.pv-col.dim{cursor:default}

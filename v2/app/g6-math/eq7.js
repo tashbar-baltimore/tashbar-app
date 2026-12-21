@@ -4,7 +4,7 @@
    number of donuts: a box, loose donuts or donuts taken out on one side; plain donuts on the other. He does the same to both sides until
    one box stands alone (take 1 from both; put 1 back on both; share both into equal rows). Then bigger numbers on the bar, and below zero.
    Lesson shape TEACH-PRACTICE-DEEPEN 1b (a game follows).
-   Kinds: sides (acts), pick (which move undoes it; which n makes it true), barq, pad with the minus key, who.
+   Kinds: sides (acts), pick (which move undoes it; which n makes it true), pad (bigger numbers; with the minus key), who.
    Mistake met head-on: n − 6 = 10, so n = 4. Who's right turn: Dovid. */
 (function () {
   var R = PV.rnd, B = G4.big, sg = PV.signed;
@@ -36,13 +36,13 @@
   var tell = function (t) { return '<div class="tstory">' + t + '</div>'; };
   var pic = function (src, x, y, w, ex2) { return '<img src="' + src + '" alt="" style="position:absolute;left:' + (x - w / 2) + '%;top:' + (y - w / 2 / ASP) + '%;width:' + w + '%;pointer-events:none' + (ex2 || '') + '">'; };
   /* o = { boxes, loose, out, right, groups, note } */
-  var sides = function (o) { var h = '<div style="position:absolute;left:2%;top:3%;width:46%;height:80%;border-radius:16px;background:rgba(255,250,235,.85);pointer-events:none"></div>' +
-      '<div style="position:absolute;left:52%;top:3%;width:46%;height:80%;border-radius:16px;background:rgba(255,250,235,.85);pointer-events:none"></div>' +
+  var sides = function (o) { var h = '<div style="position:absolute;left:2%;top:3%;width:46%;height:80%;border-radius:16px;background:rgba(255,250,235,.96);pointer-events:none"></div>' +
+      '<div style="position:absolute;left:52%;top:3%;width:46%;height:80%;border-radius:16px;background:rgba(255,250,235,.96);pointer-events:none"></div>' +
       '<div class="pv-eqs" style="left:50%;top:43%">=</div>', g = o.groups || 1, i, j;
     /* left: boxes (in g rows), then loose donuts, then the donuts taken out (faded) */
     var per = Math.ceil(o.boxes / g), gy = (g > 1 ? 72 : 50) / g, bw = Math.min(11, 40 / Math.max(per, 1), gy * ASP * .9), bh = bw / ASP;
     for (i = 0; i < o.boxes; i++) { var r = Math.floor(i / per), x = 6 + bw * (i % per + .5), y = 8 + gy * (r + .5);
-      h += pic(BOX, x, y, bw) + '<div class="pv-nbox" style="left:' + x + '%;top:' + (y + bh * .15) + '%">n</div>'; }
+      h += pic(BOX, x, y, bw, ';filter:drop-shadow(0 4px 5px rgba(60,30,0,.55)) saturate(1.6)') + '<div class="pv-nbox" style="left:' + x + '%;top:' + (y + bh * .15) + '%">n</div>'; }
     for (i = 1; i < g; i++) h += '<div style="position:absolute;left:3%;width:94%;top:' + (8 + gy * i) + '%;border-top:3px dashed #b5541c;pointer-events:none"></div>';
     for (i = 0; i < o.loose; i++) h += pic(DONUT, 6 + (i % 7) * 5.6 + 2.8, 62 + Math.floor(i / 7) * 10, 5);
     for (i = 0; i < (o.out || 0); i++) h += pic(DONUT, 6 + (i % 7) * 5.6 + 2.8, 62 + Math.floor(i / 7) * 10, 5, ';opacity:.25;filter:grayscale(1)');
@@ -88,7 +88,7 @@
       return G4.shuf({ kind: 'pick', say: 'Which move gets n alone?', show: B(s.eq), opts: [s.move + ' on both sides'].concat(others.map(function (m) { return m + ' on both sides'; })), right: 0, n: s.move, short: 'undo ' + s.eq,
         why: s.eq + ': ' + (s.op === '−' ? 'n has ' + b + ' added. Take it away' : s.op === '+' ? 'n has ' + b + ' taken away. Add it back' : s.op === '÷' ? 'n is times ' + b + '. Divide by ' + b : 'n is divided by ' + b + '. Times ' + b) + ': <b>' + s.move + '</b>.' }); },
     /* solve on the bar, with bigger numbers (no donuts to count) */
-    bar: function () { return solve(any()); },
+    bar: function () { var s = any(); return { kind: 'pad', n: s.n, max: 3, say: 'Solve ' + s.eq + '.', show: B(s.eq), short: s.eq, why: s.move + ' on both sides: n = <b>' + s.n + '</b>. Check: ' + s.put(s.n) + '.' }; },
     /* below zero: solve with the minus key */
     neg: function () { var k = R(0, 1), a = R(3, 9), n, eq;
       if (k) { n = R(1, a - 1); eq = 'n − ' + a + ' = ' + sg(n - a); return { kind: 'pad', n: n, max: 2, neg: true, say: 'Solve. n can be below zero.', show: B(eq), short: eq, why: sg(n - a) + ' + ' + a + ' = <b>' + n + '</b>.' }; }

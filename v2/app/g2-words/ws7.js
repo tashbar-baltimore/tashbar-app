@@ -40,7 +40,7 @@ WSU({
 "hum": "Can you ___ a tune?",
 "use": "I ___ a pen in class.",
 "fun": "We had ___ at the lake.",
-"dug": "The dog ___ a hole.",
+"dug": "The mole ___ a hole.",
 "huge": "A whale is ___.",
 "cub": "The fox has a ___ in its den.",
 "plum": "I ate a sweet ___.",
@@ -50,7 +50,7 @@ WSU({
 "CLUE": {
 "dug": "made a hole in the ground",
 "huge": "so big",
-"cub": "a fox pup",
+"cub": "a baby bear",
 "plum": "you can eat it; it has a pit",
 "must": "have to",
 "fuse": "join two things"

@@ -13,7 +13,7 @@ function load() {
   const cap = { screens: null, levels: null, check: null, asked: [] }, win = { addEventListener(e, f) { f(); } };
   const XV = t => typeof t === 'number' ? t : ((a, b) => ({ '+': a + b, '−': a - b, '×': a * b, '÷': a / b, '^': Math.pow(a, b) })[t.op])(XV(t.a), XV(t.b));
   const XT = t => typeof t === 'number' ? String(t) : t.op === '^' ? XT(t.a) + '^' + XT(t.b) : (t.p ? '(' : '') + XT(t.a) + ' ' + t.op + ' ' + XT(t.b) + (t.p ? ')' : '');
-  const PV = { X: (op, a, b, p) => ({ op, a, b, p }), xval: XV, xtxt: XT, rnd: (a, b) => a + Math.floor(Math.random() * (b - a + 1)), shuf: a => a.slice().sort(() => Math.random() - .5), pick: a => a[Math.floor(Math.random() * a.length)], show() {}, next(t, f) { if (f) f(); }, go() {}, fmt: v => String(v), signed: v => v < 0 ? '−' + (-v) : String(v),
+  const PV = { X: (op, a, b, p) => ({ op, a, b, p }), xval: XV, xtxt: XT, rnd: (a, b) => a + Math.floor(Math.random() * (b - a + 1)), shuf: a => a.slice().sort(() => Math.random() - .5), pick: a => a[Math.floor(Math.random() * a.length)], show() {}, next(t, f) { if (f) f(); }, go() {}, fmt: v => String(v), fbarH: () => '', signed: v => v < 0 ? '−' + (-v) : String(v),
     ladder(sc, L) { cap.levels = L; },
     ask(sc, it, mode, done) { cap.asked.push(it); if (!done) return; if (/What went wrong/.test(it.say || '')) return done(true); if (win.__big) { win.__big = null; done(true); } },
     run(L) { cap.screens = L.screens; }, log: { product: [] }, gridDemo() {}, sceneDemo() {}, sceneGrid: () => '' };
@@ -51,6 +51,32 @@ function checkItem(it) {
     const ua = it.A[1] / it.A[0], ub = it.B[1] / it.B[0], w = near(ua, ub) ? 2 : ua < ub ? 0 : 1;
     if (w !== it.ans) fail(it, 'better buy key ' + it.n + ', worked ' + ['A', 'B', 'Same'][w]);
     if (it.A[0] === it.B[0]) fail(it, 'same size boxes'); return; }
+  /* frac7: a part of a part; how many fit */
+  if (it.kind === 'part' && it.p) { items++; m = say.match(/^Find (\d+)\/(\d+) of (\d+)\/(\d+)\.$/); if (!m) return fail(it, 'part ask not read');
+    const top = +m[1] * +m[3], bot = +m[2] * +m[4]; if (it.ans !== top || it.n !== top + '/' + bot) fail(it, 'part key ' + it.n + ', worked ' + top + '/' + bot);
+    if (+m[1] >= +m[2] || +m[3] >= +m[4]) fail(it, 'not a proper fraction'); return; }
+  if (it.kind === 'fit' && it.D) { items++; m = say.match(/^How many (\d+)\/(\d+)s fit in (?:(\d+) )?(?:(\d+)\/(\d+)|(\d+))\?$/); if (!m) return fail(it, 'fit ask not read');
+    const q = +m[1] / +m[2], p = m[6] ? +m[6] : (m[3] ? +m[3] : 0) + +m[4] / +m[5], N = p / q;
+    if (Math.abs(N - Math.round(N)) > 1e-9 || Math.round(N) !== it.ans) fail(it, 'fit key ' + it.ans + ', worked ' + N); return; }
+  /* stat7: the mishnayos chart */
+  if (it.kind === 'chart') { items++; const a = it.a, srt2 = a.slice().sort((x, y) => x - y), tot = a.reduce((p, v) => p + v, 0), hi = Math.max(...a), lo = Math.min(...a);
+    if (it.mode === 'even') { if (it.ans !== tot / a.length) fail(it, 'mean key ' + it.ans + ', worked ' + tot / a.length); if (new Set(a).size < 2) fail(it, 'already even'); return; }
+    if (it.mode === 'order') { if (a.length % 2 === 0) fail(it, 'even count'); const md = srt2[(a.length - 1) / 2]; if (it.ans !== md) fail(it, 'median key ' + it.ans + ', worked ' + md);
+      if (new Set(a).size !== a.length) fail(it, 'two columns the same'); if (a[(a.length - 1) / 2] === md) fail(it, 'middle already in place'); return; }
+    if (it.mode === 'most') { const c = {}; a.forEach(v => c[v] = (c[v] || 0) + 1); const tp = Math.max(...Object.values(c)), ms = Object.keys(c).filter(k => c[k] === tp);
+      if (ms.length !== 1 || tp < 2) fail(it, 'mode not single'); if (it.ans !== +ms[0]) fail(it, 'mode key ' + it.ans + ', worked ' + ms[0]); return; }
+    if (it.mode === 'far') { if (it.ans !== hi - lo) fail(it, 'range key ' + it.ans + ', worked ' + (hi - lo)); if (a.filter(v => v === hi).length > 1 || a.filter(v => v === lo).length > 1) fail(it, 'two tallest or shortest'); return; }
+    if (it.mode === 'out') { const rest = a.slice(); rest.splice(rest.indexOf(it.ans), 1); const rh = Math.max(...rest), rl = Math.min(...rest), d = rh - rl;
+      if (a.filter(v => v === it.ans).length > 1) fail(it, 'outlier twice'); if (!(it.ans >= rh + 3 * d || it.ans <= rl - 3 * d) || d < 1) fail(it, 'outlier not far: ' + it.ans + ' vs ' + rl + '-' + rh); return; }
+    return fail(it, 'chart mode ' + it.mode); }
+  /* area7: the wood piece: which lengths, and its area */
+  if (it.kind === 'cut' && it.g) { items++; const g = it.g;
+    m = say.match(/^Find the area of the (parallelogram|triangle|trapezoid)\.$/); if (!m) return fail(it, 'cut ask not read');
+    const A = m[1] === 'parallelogram' ? g.b * g.h : m[1] === 'triangle' ? g.b * g.h / 2 : (g.a + g.b) * g.h / 2;
+    if (it.ans !== A) fail(it, 'area key ' + it.ans + ', worked ' + A);
+    if (A % 1) fail(it, 'area not whole: ' + A);
+    const off = m[1] === 'trapezoid' ? g.b - g.a : g.o; if (Math.abs(off * off + g.h * g.h - g.s * g.s) > 1e-9) fail(it, 'slant side ' + g.s + ' does not fit ' + off + ' and ' + g.h);
+    if (g.s === g.h) fail(it, 'slant equals height'); if (m[1] === 'triangle' && !(g.o < g.b)) fail(it, 'apex outside the base'); return; }
   /* eq7: two sides, do the same to both until one box is alone */
   if (it.kind === 'sides') { items++; const sv = x => +String(x).replace(/−/g, '-');
     m = say.match(/^Solve (?:n ([+−]) (\d+)|(\d+)n) = (\d+)\. Get one box alone\.$/); if (!m) return fail(it, 'sides ask not read');
