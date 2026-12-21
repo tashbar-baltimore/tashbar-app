@@ -247,5 +247,76 @@
     }
    ]
   }
+ },
+ "rescore": {
+  "date": "2026-12-21",
+  "seen": "replayed all 4 at 1366x768 and g6-words/ws11, g8-words/ws1 at 390x844 (scratchpad rev9b), no page errors; game rows G6U10, G6U11, G7U5, G8U1 rebuilt and read",
+  "notes": [
+   "The coordinator kept the pile labels in one row along the top for G6U11 and G8U1 (x 56 / 73.5 / 91, y 5), because labels stacked on the right-hand plaques cover one another as cards go in. Accepted.",
+   "G8U1 game rule is now only the ten/tain/ver sentence; G6U11 game has 15 fit rows, each with one word that fits; G7U5 rhyme rows all use unit words; G6U10 fit rows confirm and compare are single-fit.",
+   "G6U10 labels now sit on the page columns; G7U5 and G8U1 build boxes no longer cover faces at 1366 or 390; G7U5 sympathy shows rd-l1-sick-dovid; G6U11 hook shows joyous and courageous (Purim and firemen pictures, men and boys only).",
+   "NEW BUG, from the values given in this review: ws-unit.js PARTS splits say at the first colon BEFORE it removes the note in brackets, so various (var + ious (vary: y to i)) and gorgeous (gorg + eous (soft g: keep the e)) still fail partOK. Seen: Together after courageous gives gorgeous as 13 letter tiles at 1366, and various as letter tiles at 390."
+  ],
+  "units": {
+   "G6U10 (g6-words/ws10)": {
+    "answers": 5,
+    "words": 5,
+    "teach": 5,
+    "feel": 5,
+    "pair": 5,
+    "pass": true,
+    "fixes": []
+   },
+   "G6U11 (g6-words/ws11)": {
+    "answers": 5,
+    "words": 5,
+    "teach": 4,
+    "feel": 4,
+    "pair": 5,
+    "pass": true,
+    "fixes": [
+     {
+      "file": "v2/app/g6-words/ws11.js",
+      "field": "say.various / say.gorgeous",
+      "old": "various: 'var + ious (vary: y to i)', gorgeous: 'gorg + eous (soft g: keep the e)'",
+      "new": "various: 'var + ious (vary, y to i)', gorgeous: 'gorg + eous (soft g, keep the e)'",
+      "why": "No colon inside the bracket note: PARTS cuts at the first colon, so these 2 words still build from letter tiles."
+     },
+     {
+      "file": "v2/app/g6-words/ws11.js",
+      "field": "scene.places (feel 4)",
+      "old": "one row above the plaques",
+      "new": "keep (accepted); a later scene with room for three side-by-side blanks would let the piles sit on the plaques",
+      "why": "The piles sit on the door and wall, not on the blank plaques; no face is covered."
+     }
+    ]
+   },
+   "G7U5 (g7-words/ws5)": {
+    "answers": 5,
+    "words": 5,
+    "teach": 5,
+    "feel": 5,
+    "pair": 5,
+    "pass": true,
+    "fixes": []
+   },
+   "G8U1 (g8-words/ws1)": {
+    "answers": 5,
+    "words": 5,
+    "teach": 5,
+    "feel": 4,
+    "pair": 5,
+    "pass": true,
+    "fixes": [
+     {
+      "file": "v2/app/g8-words/ws1.js",
+      "field": "scene.places (feel 4)",
+      "old": "one row above the plaques",
+      "new": "keep (accepted), same note as G6U11",
+      "why": "The piles sit on the door and wall, not on the blank plaques; no face is covered."
+     }
+    ]
+   }
+  }
  }
 }

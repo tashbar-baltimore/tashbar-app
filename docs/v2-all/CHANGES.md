@@ -369,3 +369,4 @@ Every change to `v2/app/stage/` (the lesson core) or the one look and button kit
 - 2026-12-21 · WS2 (session_01BjtXCTRms5D9ayHtB6JCEP) · `ws-unit.js`: on a laptop screen 820px tall or less (Chromebook 1366x768), the word picture above a clue or sentence is at most 120px tall (was 210px), so the Check button is never cut off at the bottom (Level 2 Unit 13 "Read the clue" screen). Phones and taller screens do not change.
 - 2026-12-21 (WS6): ws-unit.js `PARTS`: a note in brackets in a say line is not a part.
 - 2026-12-21 WS6: mk-ws.js: dropped the four G6U11 'also fits' entries (nervous, curious, furious, courageous); their sentences now have one word that fits (review 9). Level 6 Unit 11 game has 15 fit rows again.
+- 2026-12-21 WS6: ws-unit.js PARTS removes bracket notes before it cuts at the colon, so a note with a colon in it ('(vary: y to i)', '(keep the e: soft g)') no longer turns a build into letter tiles (review 9 rescore).

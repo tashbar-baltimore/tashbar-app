@@ -115,7 +115,7 @@
     var spellHear = function (w, say) { return BOX({ kind: 'spell', n: w, say: say || 'Listen. Spell the word.', sent: C.twins && SENT[w] ? SENT[w] : undefined,   /* a sound-alike unit always shows the sentence: the sound alone fits two spellings (WS5 review 5) */ hear: hearOf(w), why: spellWhy(w), short: 'Spell "' + w + '"', pay: w + ' is on the word wall!' }); };
     /* BUILD IT FROM ITS PARTS (WS6 2026-12-20; opt-in cfg.build, for root and affix units, Levels 6-8): the parts of the word (cfg.say
        'con + vert') are the tiles, with 2 parts of other words; he puts the parts in order on the scene. Used in the short try and we4. */
-    var PARTS = function (w) { return SAY[w] && / \+ /.test(SAY[w]) ? SAY[w].split(':')[0].replace(/\s*\([^)]*\)/g, '').split(' + ').map(function (p) { return p.trim(); }) : null; };   /* a note in brackets, (two n's), is not a part */
+    var PARTS = function (w) { return SAY[w] && / \+ /.test(SAY[w]) ? SAY[w].replace(/\s*\([^)]*\)/g, '').split(':')[0].split(' + ').map(function (p) { return p.trim(); }) : null; };   /* a note in brackets, (two n's), is not a part */
     var partOK = function (w) { var p = PARTS(w); if (!p || p.join('') !== w) return false;   /* one part must be the pile's own root or ending (its blank): never a syllable puzzle */
       var g = G.filter(function (x) { return x.words.indexOf(w) >= 0; })[0]; if (!g || !g.blank) return false;
       var re = new RegExp('^(?:' + g.blank.replace(/^\^/, '').replace(/\$$/, '') + ')$'); return p.some(function (q) { return re.test(q); }); };
