@@ -2,8 +2,12 @@
   "reviewer": "fresh independent reviewer (Claude, did not write these units)",
   "date": "2026-12-21",
   "read": [
-    "v2/app/g6-words/ws15.js", "v2/app/g7-words/ws6.js", "v2/app/g8-words/ws4.js", "v2/app/g8-words/ws12.js",
-    "v2/app/g2-words/ws-unit.js (LEAN path, lines 225-312)", "v2/app/games/snowline/ws-bank.js (G6U15, G7U6, G8U4, G8U12)",
+    "v2/app/g6-words/ws15.js",
+    "v2/app/g7-words/ws6.js",
+    "v2/app/g8-words/ws4.js",
+    "v2/app/g8-words/ws12.js",
+    "v2/app/g2-words/ws-unit.js (LEAN path, lines 225-312)",
+    "v2/app/games/snowline/ws-bank.js (G6U15, G7U6, G8U4, G8U12)",
     "v2/app/games/snowline/mk-ws.js (rule source, lines 180-181, 315)",
     "builds units: g6-words/ws14.js, g7-words/ws5.js, g8-words/ws3.js, g8-words/ws11.js (word lists, warm)",
     "screenshots 1366x768 of every screen, all four units; g8-words/ws12 again at 390x844"
@@ -18,8 +22,15 @@
   ],
   "units": [
     {
-      "unit": "g6-words/ws15", "game": "G6U15",
-      "scores": { "answers": 1, "words": 4, "teach": 3, "feel": 4, "pair": 4 },
+      "unit": "g6-words/ws15",
+      "game": "G6U15",
+      "scores": {
+        "answers": 1,
+        "words": 4,
+        "teach": 3,
+        "feel": 4,
+        "pair": 4
+      },
       "pass": false,
       "findings": [
         "TWO PILES: noticeable, manageable, changeable and replaceable keep their e, so they also fit the pile 'keep the e' (lesson) or 'kept the e' (game sort). A boy who puts notic? on 'keep the e' is marked wrong for a true answer.",
@@ -30,21 +41,68 @@
         "The game rule is about 45 words long, and '(ing, able)' lists able as a drop ending in the same breath as the soft c rule."
       ],
       "fixes": [
-        { "file": "v2/app/g6-words/ws15.js", "field": "groups[1].bin", "new": "consonant ending: keep" },
-        { "file": "v2/app/g6-words/ws15.js", "field": "groups[1].tap", "new": "consonant ending" },
-        { "file": "v2/app/g6-words/ws15.js", "field": "warm", "new": "[ ['agreement', 'The boys came to an agreement.'], ['friendship', 'Their friendship lasted many years.'] ]" },
-        { "file": "v2/app/g6-words/ws15.js", "field": "teach[2].we", "new": "{ w: 'noticeable', hint: 'Notice has a soft c. Keep the e.' }" },
-        { "file": "v2/app/g6-words/ws15.js", "field": "teach[0].we", "new": "{ w: 'smiling', hint: 'Ing starts with a vowel. Drop the e.' }" },
-        { "file": "v2/app/g6-words/ws15.js", "field": "teach[1].we", "new": "{ w: 'useless', hint: 'Less starts with a consonant. Keep the e.' }" },
-        { "file": "v2/app/g6-words/ws15.js", "field": "SENT.changeable", "new": "'The weather is ___: sun, then rain, then sun.'" },
-        { "file": "v2/app/g6-words/ws15.js", "field": "SENT.making", "new": "'Bubby is ___ soup in a big pot.'" },
-        { "file": "v2/app/g6-words/ws15.js", "field": "header 'New rule:' (the game rule)", "new": "'New rule: Ending starts with a vowel: drop the e (hoping). Ending starts with a consonant: keep the e (careful). Soft c or g before able: keep the e (noticeable).'" },
-        { "file": "v2/app/games/snowline/ws-bank.js", "field": "rebuild", "new": "re-run mk-ws.js after the fixes, so the game sort label and rule follow" }
+        {
+          "file": "v2/app/g6-words/ws15.js",
+          "field": "groups[1].bin",
+          "new": "consonant ending: keep"
+        },
+        {
+          "file": "v2/app/g6-words/ws15.js",
+          "field": "groups[1].tap",
+          "new": "consonant ending"
+        },
+        {
+          "file": "v2/app/g6-words/ws15.js",
+          "field": "warm",
+          "new": "[ ['agreement', 'The boys came to an agreement.'], ['friendship', 'Their friendship lasted many years.'] ]"
+        },
+        {
+          "file": "v2/app/g6-words/ws15.js",
+          "field": "teach[2].we",
+          "new": "{ w: 'noticeable', hint: 'Notice has a soft c. Keep the e.' }"
+        },
+        {
+          "file": "v2/app/g6-words/ws15.js",
+          "field": "teach[0].we",
+          "new": "{ w: 'smiling', hint: 'Ing starts with a vowel. Drop the e.' }"
+        },
+        {
+          "file": "v2/app/g6-words/ws15.js",
+          "field": "teach[1].we",
+          "new": "{ w: 'useless', hint: 'Less starts with a consonant. Keep the e.' }"
+        },
+        {
+          "file": "v2/app/g6-words/ws15.js",
+          "field": "SENT.changeable",
+          "new": "'The weather is ___: sun, then rain, then sun.'"
+        },
+        {
+          "file": "v2/app/g6-words/ws15.js",
+          "field": "SENT.making",
+          "new": "'Bubby is ___ soup in a big pot.'"
+        },
+        {
+          "file": "v2/app/g6-words/ws15.js",
+          "field": "header 'New rule:' (the game rule)",
+          "new": "'New rule: Ending starts with a vowel: drop the e (hoping). Ending starts with a consonant: keep the e (careful). Soft c or g before able: keep the e (noticeable).'"
+        },
+        {
+          "file": "v2/app/games/snowline/ws-bank.js",
+          "field": "rebuild",
+          "new": "re-run mk-ws.js after the fixes, so the game sort label and rule follow"
+        }
       ]
     },
     {
-      "unit": "g7-words/ws6", "game": "G7U6",
-      "scores": { "answers": 5, "words": 5, "teach": 3, "feel": 3, "pair": 5 },
+      "unit": "g7-words/ws6",
+      "game": "G7U6",
+      "scores": {
+        "answers": 5,
+        "words": 5,
+        "teach": 3,
+        "feel": 3,
+        "pair": 5
+      },
       "pass": false,
       "findings": [
         "FACE: the write-on box (scene.at x 47, y 30) covers the red-haired boy's whole face in Warm-up and in every Together screen. The Watch me row covers the top of his head.",
@@ -53,15 +111,38 @@
         "Answers, sorts, sentences, rhymes and game items are all right, with one fit each. Together hints name the family word (designate, dubious, autumnal) and help."
       ],
       "fixes": [
-        { "file": "v2/app/g7-words/ws6.js", "field": "scene.at", "new": "{ x: 87, y: 31, w: 22 }  (on the middle bronze plaque; check that 'solem'+'n' fits)" },
-        { "file": "v2/app/g7-words/ws6.js", "field": "scene.places", "new": "[ { x: 87, y: 9, w: 20, h: 10 }, { x: 87, y: 27, w: 20, h: 10 }, { x: 87, y: 46, w: 20, h: 10 } ]  (one label on each plaque)" },
-        { "file": "v2/app/g7-words/ws6.js", "field": "warm", "new": "[ ['thermometer', 'The thermometer shows that it is cold.'], ['hydrant', 'The firefighters used the fire hydrant.'] ]" },
-        { "file": "v2/app/g7-words/ws6.js", "field": "teach[1].we", "new": "{ w: 'debt', hint: 'Think of debit: you hear the b.' }  (optional: dubious is a hard family word)" }
+        {
+          "file": "v2/app/g7-words/ws6.js",
+          "field": "scene.at",
+          "new": "{ x: 87, y: 31, w: 22 }  (on the middle bronze plaque; check that 'solem'+'n' fits)"
+        },
+        {
+          "file": "v2/app/g7-words/ws6.js",
+          "field": "scene.places",
+          "new": "[ { x: 87, y: 9, w: 20, h: 10 }, { x: 87, y: 27, w: 20, h: 10 }, { x: 87, y: 46, w: 20, h: 10 } ]  (one label on each plaque)"
+        },
+        {
+          "file": "v2/app/g7-words/ws6.js",
+          "field": "warm",
+          "new": "[ ['thermometer', 'The thermometer shows that it is cold.'], ['hydrant', 'The firefighters used the fire hydrant.'] ]"
+        },
+        {
+          "file": "v2/app/g7-words/ws6.js",
+          "field": "teach[1].we",
+          "new": "{ w: 'debt', hint: 'Think of debit: you hear the b.' }  (optional: dubious is a hard family word)"
+        }
       ]
     },
     {
-      "unit": "g8-words/ws4", "game": "G8U4",
-      "scores": { "answers": 5, "words": 4, "teach": 4, "feel": 3, "pair": 5 },
+      "unit": "g8-words/ws4",
+      "game": "G8U4",
+      "scores": {
+        "answers": 5,
+        "words": 4,
+        "teach": 4,
+        "feel": 3,
+        "pair": 5
+      },
       "pass": false,
       "findings": [
         "FACE: the Watch me rows (scene.at x 64, y 20) cover the red-haired boy's face. The 4-box row for evaluate reaches the boy on the far right.",
@@ -71,18 +152,53 @@
         "The sort is by sound only (ize, ate and ify sound different), so it is thin. It is not a tapping game, because he must hear each word."
       ],
       "fixes": [
-        { "file": "v2/app/g8-words/ws4.js", "field": "scene.at", "new": "{ x: 58, y: 47, w: 30 }  (the lower headline strips, under the boys' faces; check the 4-box row)" },
-        { "file": "v2/app/g8-words/ws4.js", "field": "teach[0].parts / end / say.summarize", "new": "['sum', 'mar', 'ize'] / 'sum + mar + ize: summarize.' / 'sum + mar + ize'" },
-        { "file": "v2/app/g8-words/ws4.js", "field": "teach[0].we", "new": "{ w: 'organize', hint: 'or + gan + ize.' }" },
-        { "file": "v2/app/g8-words/ws4.js", "field": "teach[1].we", "new": "{ w: 'indicate', hint: 'in + di + cate.' }" },
-        { "file": "v2/app/g8-words/ws4.js", "field": "teach[2].we", "new": "{ w: 'justify', hint: 'jus + ti + fy. An i comes before fy.' }" },
-        { "file": "v2/app/g8-words/ws4.js", "field": "words: categorize -> memorize (groups[0], say, SENT, we3)", "new": "say 'mem + or + ize'; SENT 'To ___ a poem is to learn it by heart.'" },
-        { "file": "v2/app/g8-words/ws4.js", "field": "SENT.indicate", "new": "'Arrows ___ which way to go.'" }
+        {
+          "file": "v2/app/g8-words/ws4.js",
+          "field": "scene.at",
+          "new": "{ x: 58, y: 47, w: 30 }  (the lower headline strips, under the boys' faces; check the 4-box row)"
+        },
+        {
+          "file": "v2/app/g8-words/ws4.js",
+          "field": "teach[0].parts / end / say.summarize",
+          "new": "['sum', 'mar', 'ize'] / 'sum + mar + ize: summarize.' / 'sum + mar + ize'"
+        },
+        {
+          "file": "v2/app/g8-words/ws4.js",
+          "field": "teach[0].we",
+          "new": "{ w: 'organize', hint: 'or + gan + ize.' }"
+        },
+        {
+          "file": "v2/app/g8-words/ws4.js",
+          "field": "teach[1].we",
+          "new": "{ w: 'indicate', hint: 'in + di + cate.' }"
+        },
+        {
+          "file": "v2/app/g8-words/ws4.js",
+          "field": "teach[2].we",
+          "new": "{ w: 'justify', hint: 'jus + ti + fy. An i comes before fy.' }"
+        },
+        {
+          "file": "v2/app/g8-words/ws4.js",
+          "field": "words: categorize -> memorize (groups[0], say, SENT, we3)",
+          "new": "say 'mem + or + ize'; SENT 'To ___ a poem is to learn it by heart.'"
+        },
+        {
+          "file": "v2/app/g8-words/ws4.js",
+          "field": "SENT.indicate",
+          "new": "'Arrows ___ which way to go.'"
+        }
       ]
     },
     {
-      "unit": "g8-words/ws12", "game": "G8U12",
-      "scores": { "answers": 1, "words": 4, "teach": 4, "feel": 4, "pair": 4 },
+      "unit": "g8-words/ws12",
+      "game": "G8U12",
+      "scores": {
+        "answers": 1,
+        "words": 4,
+        "teach": 4,
+        "feel": 4,
+        "pair": 4
+      },
       "pass": false,
       "findings": [
         "TWO RIGHT: in the game, the fit item 'The team is _ that it will win.' offers hopeful, hoping and arrival, and 'hoping' also fits. In the lesson, lonely's sentence 'The new boy felt ___ on his first day.' also fits hopeful.",
@@ -92,16 +208,119 @@
         "The pile label 'double the last letter' runs to 3 lines and nearly touches a boy's head. The scene has 3 plaques for 4 labels."
       ],
       "fixes": [
-        { "file": "v2/app/g8-words/ws12.js", "field": "SENT.hopeful", "new": "'He felt ___ that the test would go well.'" },
-        { "file": "v2/app/g8-words/ws12.js", "field": "SENT.lonely", "new": "'He sat all by himself and felt ___.'" },
-        { "file": "v2/app/g8-words/ws12.js", "field": "teach[1].notes (add a third)", "new": "'Notice + able: keep the e, so the c says s.'" },
-        { "file": "v2/app/g8-words/ws12.js", "field": "teach[1].we", "new": "{ w: 'statement', hint: 'Ment starts with a consonant. Keep the e.' }" },
-        { "file": "v2/app/g8-words/ws12.js", "field": "teach[2].we", "new": "{ w: 'regretted', hint: 'Re-GRET: the end is loud. Double the t.' }" },
-        { "file": "v2/app/g8-words/ws12.js", "field": "groups[2].bin", "new": "'double it'" },
-        { "file": "v2/app/g8-words/ws12.js", "field": "hook.pair[0].text", "new": "'Yoni is <b>using</b> his notepad: use drops the e.'" },
-        { "file": "v2/app/g8-words/ws12.js", "field": "hook.pair[1].text", "new": "'Gavriel <b>carried</b> his clipboard: carry changes y to i.'" },
-        { "file": "v2/app/games/snowline/ws-bank.js", "field": "rebuild", "new": "re-run mk-ws.js after the fixes" }
+        {
+          "file": "v2/app/g8-words/ws12.js",
+          "field": "SENT.hopeful",
+          "new": "'He felt ___ that the test would go well.'"
+        },
+        {
+          "file": "v2/app/g8-words/ws12.js",
+          "field": "SENT.lonely",
+          "new": "'He sat all by himself and felt ___.'"
+        },
+        {
+          "file": "v2/app/g8-words/ws12.js",
+          "field": "teach[1].notes (add a third)",
+          "new": "'Notice + able: keep the e, so the c says s.'"
+        },
+        {
+          "file": "v2/app/g8-words/ws12.js",
+          "field": "teach[1].we",
+          "new": "{ w: 'statement', hint: 'Ment starts with a consonant. Keep the e.' }"
+        },
+        {
+          "file": "v2/app/g8-words/ws12.js",
+          "field": "teach[2].we",
+          "new": "{ w: 'regretted', hint: 'Re-GRET: the end is loud. Double the t.' }"
+        },
+        {
+          "file": "v2/app/g8-words/ws12.js",
+          "field": "groups[2].bin",
+          "new": "'double it'"
+        },
+        {
+          "file": "v2/app/g8-words/ws12.js",
+          "field": "hook.pair[0].text",
+          "new": "'Yoni is <b>using</b> his notepad: use drops the e.'"
+        },
+        {
+          "file": "v2/app/g8-words/ws12.js",
+          "field": "hook.pair[1].text",
+          "new": "'Gavriel <b>carried</b> his clipboard: carry changes y to i.'"
+        },
+        {
+          "file": "v2/app/games/snowline/ws-bank.js",
+          "field": "rebuild",
+          "new": "re-run mk-ws.js after the fixes"
+        }
       ]
     }
-  ]
+  ],
+  "rescore": {
+    "date": "2026-12-21",
+    "how": "Replayed all four units with walk.js at 1366x768 and g8-words/ws12 at 390x844. Checked every changed field in the unit files and the rebuilt Snowline rows (sort, fit, rule).",
+    "units": [
+      {
+        "unit": "g6-words/ws15",
+        "scores": {
+          "answers": 5,
+          "words": 4,
+          "teach": 5,
+          "feel": 4,
+          "pair": 5
+        },
+        "pass": true,
+        "checked": "The pile is now \"consonant ending: keep\" (game: \"consonant ending\"), so no word fits two piles. The warm-up is agreement and ability (Unit 14). Each Together has its own we and hint, and the soft-c we is noticeable. The making and changeable sentences have one fit each. The game rule is 3 short lines.",
+        "still": [
+          "Optional (words): the label \"consonant ending: keep\" wraps to 3 lines and \"consonant\" touches its edge. Use a shorter bin such as \"keep: ful, less, ly\", or w: 18 on places[1]."
+        ]
+      },
+      {
+        "unit": "g7-words/ws6",
+        "scores": {
+          "answers": 5,
+          "words": 5,
+          "teach": 5,
+          "feel": 4,
+          "pair": 5
+        },
+        "pass": true,
+        "checked": "The write-on box and the Watch me rows are on the brick wall at top left, clear of every face. The warm-up is thermometer and hydrant (Unit 5). The debt we has a family-word hint. The pile labels no longer touch.",
+        "still": [
+          "Optional (feel): the pile labels sit on the columns and the doorway, not on the three bronze plaques at the right, where the scene invites them."
+        ]
+      },
+      {
+        "unit": "g8-words/ws4",
+        "scores": {
+          "answers": 5,
+          "words": 5,
+          "teach": 5,
+          "feel": 4,
+          "pair": 5
+        },
+        "pass": true,
+        "checked": "The Watch me rows are on the lower board, clear of faces. summarize is sum + mar + ize, matching its note. memorize replaces categorize (no more classify twin), and the indicate and demonstrate sentences have one fit. Each Together has its we and hint. In the game, the fits have one right choice and no categorize is left.",
+        "still": [
+          "Optional (feel): the 4-box evaluate row covers the glasses boy's clipboard and chest, not a face. The sort is by sound alone."
+        ]
+      },
+      {
+        "unit": "g8-words/ws12",
+        "scores": {
+          "answers": 5,
+          "words": 5,
+          "teach": 5,
+          "feel": 4,
+          "pair": 5
+        },
+        "pass": true,
+        "checked": "The game fit 'He felt _ that the test would go well.' now has one right choice (hopeful), and the lonely sentence fits only lonely. Watch me for keep adds the soft-c note for noticeable. statement and regretted are the we words, with helpful hints. The bin 'double it' is one line. The Today texts match the portraits (using his notepad, carried his clipboard). On the phone, the Today pair sits side by side and Let's start is above the fold.",
+        "still": [
+          "Optional (feel): the Today pictures are still standing portraits, not action pictures."
+        ]
+      }
+    ],
+    "needed_for_4_plus": "Nothing. All four units now score 4 or more on every point; the items above are optional polish."
+  }
 }

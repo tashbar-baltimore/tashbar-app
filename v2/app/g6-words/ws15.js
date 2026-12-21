@@ -18,7 +18,7 @@ say: { hoping: 'hope, drop the e, + ing', making: 'make, drop the e, + ing', wri
  creative: 'cre + ative', imaginative: 'im + ag + in + ative', agreement: 'a + gree + ment', ability: 'a + bil + i + ty' },
 groups: [
  { blank: 'ing$', bin: 'drop the e', tap: 'dropped the e', tapSay: 'Tap the words that dropped the e.', words: ['hoping', 'making', 'writing', 'closing', 'sharing', 'smiling'] },
- { blank: 'e(ful|ment|less|ly|ty)$', bin: 'consonant ending: keep', tap: 'consonant ending', tapSay: 'Tap the words with a consonant ending.', words: ['careful', 'basement', 'useless', 'lovely', 'statement', 'safety'] },
+ { blank: 'e(ful|ment|less|ly|ty)$', bin: 'consonant: keep', tap: 'consonant ending', tapSay: 'Tap the words with a consonant ending.', words: ['careful', 'basement', 'useless', 'lovely', 'statement', 'safety'] },
  { blank: 'eable$', bin: 'soft c or g: keep', tap: 'soft c or g', tapSay: 'Tap the soft c or g words.', words: ['noticeable', 'manageable', 'changeable', 'replaceable'] }
 ],
 SENT: {
