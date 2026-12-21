@@ -102,19 +102,30 @@
     var eq = a + 'n ' + (type === 'A' ? '+ ' : '− ') + b + ' = ' + N;
     var it = { kind: 'sides2', act: true, drawn: 1, type: type, a: a, nv: n, b: b, N: N, ans: n, n: 'n = ' + n, say: 'Solve ' + eq + '. Get one box alone.', show: tell('Undo the last step first.'), short: eq, pay: 'n = ' + n + '!',
       why: (type === 'A' ? 'Take ' + b + ' from both: ' + a + 'n = ' + (N - b) : 'Put ' + b + ' back on both: ' + a + 'n = ' + (N + b)) + '. Share into ' + a + ' rows: n = <b>' + n + '</b>. Check: ' + a + ' × ' + n + (type === 'A' ? ' + ' : ' − ') + b + ' = ' + N + '.' };
-    it.draw = function (sc, head, finish) { var lo = type === 'A' ? b : 0, out = type === 'B' ? b : 0, right = N, g = 1;
-      PV.show(sc, head + STAGE.say(it.say) + it.show + '<div class="runline" id="rl"></div><div class="hopbtns">' + (type === 'A' ? '<button class="trade" id="sd">Take 1 from both</button>' : '<button class="trade" id="sd">Put 1 back on both</button>') +
-        '<button class="trade" id="sb">Fewer rows</button><button class="trade" id="sm">More rows</button><button class="trade" id="sk">n = ?</button></div>'); if ($('#pvsc')) $('#pvsc').classList.add('asking');
+    /* rev10 lesson (2026-12-21): both moves are offered, so he chooses; n stays hidden until each box is alone in its row, then he counts and types it */
+    it.draw = function (sc, head, finish) { var lo = type === 'A' ? b : 0, out = type === 'B' ? b : 0, right = N, g = 1, typed = '';
+      PV.show(sc, head + STAGE.say(it.say) + it.show + '<div class="runline" id="rl"></div><div class="hopbtns" id="ebt"><button class="trade" id="st">Take 1 from both</button><button class="trade" id="sp">Put 1 on both</button>' +
+        '<button class="trade" id="sm">More rows</button><button class="trade" id="sb">Fewer rows</button><button class="trade" id="sk">Each box is alone</button></div>'); if ($('#pvsc')) $('#pvsc').classList.add('asking');
+      var alone = function () { return !lo && !out && g === a; };
       var show = function () { var L = leftTxt(a, lo, out);
-        sides({ boxes: a, loose: lo, out: out, right: right, groups: g, note: g > 1 ? g + ' rows: ' + L + ' = ' + right : L + ' = ' + right });
-        $('#rl').textContent = (g > 1 ? g + ' rows. ' : '') + L + ' = ' + right; };
-      $('#sd').onclick = function () { if (type === 'A') { if (!lo) { PV.info('No loose donuts are left.'); return; } lo--; right--; } else { if (!out) { PV.info('Nothing is taken out now.'); return; } out--; right++; }
-        STAGE.tone([[440 + right * 10, .05, .08, 'sine']]); show(); };
-      $('#sm').onclick = function () { if (g < 6) { g++; show(); } }; $('#sb').onclick = function () { if (g > 1) { g--; show(); } };
-      $('#sk').onclick = function () { var ok = !lo && !out && g === a;
-        finish(ok, ok ? 'n = ' + n : 'not alone', $('#sk'), ok ? it.why : (lo || out ? 'Undo the ' + (type === 'A' ? '+ ' : '− ') + b + ' first. ' : 'Make as many rows as boxes. ') + it.why); };
+        sides({ boxes: a, loose: lo, out: out, right: right, groups: g, note: alone() ? 'In each row: n = ?' : g > 1 ? g + ' rows: ' + L + ' = ' + right : L + ' = ' + right });
+        $('#rl').textContent = typed ? 'n = ' + typed : alone() ? 'n = ?' : (g > 1 ? g + ' rows. ' : '') + L + ' = ' + right; };
+      $('#st').onclick = function () { if (!right) { PV.info('The right side is empty.'); return; } if (lo) lo--; else out++; right--; STAGE.tone([[440 + right * 10, .05, .08, 'sine']]); show(); };
+      $('#sp').onclick = function () { if (out) out--; else lo++; right++; STAGE.tone([[440 + right * 10, .05, .08, 'sine']]); show(); };
+      $('#sm').onclick = function () { if (g < 6) { g++; show(); } };
+      $('#sb').onclick = function () { if (g > 1) { g--; show(); } };
+      $('#sk').onclick = function () {
+        if (!alone()) { finish(false, 'not alone', $('#sk'), (lo || out ? 'Undo the ' + (type === 'A' ? '+ ' : '− ') + b + ' first. ' : 'Make one row for each box. ') + it.why); return; }
+        var keys = ''; for (var d = 1; d <= 10; d++) keys += '<button class="trade pv-key" data-ek="' + (d % 10) + '">' + (d % 10) + '</button>';
+        STAGE.speak('Each box is alone. How many is n?');
+        $('#ebt').innerHTML = keys + '<button class="trade pv-key" id="ekb">⌫</button><button class="trade" id="ekk">Check</button>';
+        document.querySelectorAll('[data-ek]').forEach(function (k) { k.onclick = function () { if (typed.length < 2) { typed += k.dataset.ek; show(); } }; });
+        $('#ekb').onclick = function () { typed = typed.slice(0, -1); show(); };
+        $('#ekk').onclick = function () { if (!typed) { PV.info('Count one row. Type n.'); return; } var v = +typed;
+          finish(v === n, 'n = ' + v, $('#ekk'), v === n ? it.why : v + ' is not it. Count one row. ' + it.why); }; };
       show(); };
-    it.auto = function (wrong) { var i; for (i = 0; i < (wrong ? b - 1 : b); i++) $('#sd').click(); for (i = 1; i < a; i++) $('#sm').click(); $('#sk').click(); };
+    it.auto = function (wrong) { var i; for (i = 0; i < (wrong ? b - 1 : b); i++) $(type === 'A' ? '#st' : '#sp').click(); for (i = 1; i < a; i++) $('#sm').click(); $('#sk').click(); if (wrong) return;
+      String(n).split('').forEach(function (d) { $('[data-ek="' + d + '"]').click(); }); $('#ekk').click(); };
     return it; };
   var LEVELS = [
     { name: 'Level 1: two steps on the table', n: 2, gen: function (k) { return [function () { return twoAct('A'); }, function () { return twoAct('B'); }][k](); } },

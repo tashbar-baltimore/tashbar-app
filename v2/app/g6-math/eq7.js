@@ -63,23 +63,34 @@
     var move = type === 'add' ? 'Take ' + a + ' away from both sides' : type === 'sub' ? 'Put ' + a + ' back on both sides' : 'Share both sides into ' + a + ' equal rows, one box in each';
     var it = { kind: 'sides', act: true, drawn: 1, type: type, a: a, nv: n, N: N, ans: n, n: 'n = ' + n, say: 'Solve ' + eq + '. Get one box alone.', show: tell('Do the same to both sides.'), short: eq, pay: 'n = ' + n + '!',
       why: move + ': n = <b>' + n + '</b>. Check: ' + (type === 'add' ? n + ' + ' + a + ' = ' + N : type === 'sub' ? n + ' − ' + a + ' = ' + N : a + ' × ' + n + ' = ' + N) + '.' };
-    it.draw = function (sc, head, finish) { var lo = type === 'add' ? a : 0, out = type === 'sub' ? a : 0, right = N, g = 1, bxs = type === 'mul' ? a : 1;
-      var btn = type === 'add' ? '<button class="trade" id="sd">Take 1 from both</button>' : type === 'sub' ? '<button class="trade" id="sd">Put 1 back on both</button>' : '<button class="trade" id="sb">Fewer rows</button><button class="trade" id="sd">More rows</button>';
-      PV.show(sc, head + STAGE.say(it.say) + it.show + '<div class="runline" id="rl"></div><div class="hopbtns">' + btn + '<button class="trade" id="sk">n = ?</button></div>'); if ($('#pvsc')) $('#pvsc').classList.add('asking');
-      var show = function () { var L = g > 1 ? (bxs / g) + 'n' : leftTxt(bxs, lo, out), Rt = g > 1 ? right / g : right;
-        if (g > 1 && L === '1n') L = 'n';
-        sides({ boxes: bxs, loose: lo, out: out, right: right, groups: g, note: g > 1 ? 'In each row: ' + L + ' = ' + (right % g ? '?' : Rt) : L + ' = ' + right });
-        $('#rl').textContent = g > 1 ? g + ' equal rows' : leftTxt(bxs, lo, out) + ' = ' + right; };
-      $('#sd').onclick = function () {
-        if (type === 'add') { if (!lo) { PV.info('No loose donuts are left on the left.'); return; } lo--; right--; }
-        else if (type === 'sub') { if (!out) { PV.info('Nothing is taken out now.'); return; } out--; right++; }
-        else { if (g >= 6) return; g++; }
-        STAGE.tone([[440 + right * 10, .05, .08, 'sine']]); show(); };
-      if ($('#sb')) $('#sb').onclick = function () { if (g > 1) { g--; show(); } };
-      $('#sk').onclick = function () { var alone = type === 'mul' ? g === a : (lo === 0 && out === 0), got = type === 'mul' ? (right % g ? '?' : right / g) : right;
-        finish(alone, 'n = ' + got, $('#sk'), alone ? it.why : (type === 'mul' ? g + ' rows does not leave one box in a row. ' : 'The box is not alone yet. ') + it.why); };
+    /* rev10 (2026-12-21): every move is offered, so he chooses; n stays hidden until the box is alone, then he counts and types it */
+    it.draw = function (sc, head, finish) { var lo = type === 'add' ? a : 0, out = type === 'sub' ? a : 0, right = N, g = 1, bxs = type === 'mul' ? a : 1, typed = '';
+      PV.show(sc, head + STAGE.say(it.say) + it.show + '<div class="runline" id="rl"></div><div class="hopbtns" id="ebt"><button class="trade" id="st">Take 1 from both</button><button class="trade" id="sp">Put 1 on both</button>' +
+        '<button class="trade" id="sm">More rows</button><button class="trade" id="sb">Fewer rows</button><button class="trade" id="sk">The box is alone</button></div>'); if ($('#pvsc')) $('#pvsc').classList.add('asking');
+      var alone = function () { return !lo && !out && g === bxs; };
+      var show = function () { var L = leftTxt(bxs, lo, out);
+        sides({ boxes: bxs, loose: lo, out: out, right: right, groups: g, note: alone() ? (g > 1 ? 'In each row: n = ?' : 'n = ?') : g > 1 ? g + ' rows: ' + L + ' = ' + right : L + ' = ' + right });
+        $('#rl').textContent = typed ? 'n = ' + typed : alone() ? 'n = ?' : (g > 1 ? g + ' rows. ' : '') + L + ' = ' + right; };
+      $('#st').onclick = function () { if (!right) { PV.info('The right side is empty.'); return; } if (lo) lo--; else out++; right--; STAGE.tone([[440 + right * 10, .05, .08, 'sine']]); show(); };
+      $('#sp').onclick = function () { if (out) out--; else lo++; right++; STAGE.tone([[440 + right * 10, .05, .08, 'sine']]); show(); };
+      $('#sm').onclick = function () { if (g < 6) { g++; show(); } };
+      $('#sb').onclick = function () { if (g > 1) { g--; show(); } };
+      $('#sk').onclick = function () {
+        if (!alone()) { finish(false, 'not alone', $('#sk'), (lo || out ? 'Loose donuts are still with the box. ' : 'Make one row for each box. ') + it.why); return; }
+        var keys = ''; for (var d = 1; d <= 10; d++) keys += '<button class="trade pv-key" data-ek="' + (d % 10) + '">' + (d % 10) + '</button>';
+        STAGE.speak('The box is alone. How many is n?');
+        $('#ebt').innerHTML = keys + '<button class="trade pv-key" id="ekb">⌫</button><button class="trade" id="ekk">Check</button>';
+        document.querySelectorAll('[data-ek]').forEach(function (b) { b.onclick = function () { if (typed.length < 2) { typed += b.dataset.ek; show(); } }; });
+        $('#ekb').onclick = function () { typed = typed.slice(0, -1); show(); };
+        $('#ekk').onclick = function () { if (!typed) { PV.info('Count the donuts. Type n.'); return; } var v = +typed;
+          finish(v === n, 'n = ' + v, $('#ekk'), v === n ? it.why : v + ' is not it. Count one row. ' + it.why); }; };
       show(); };
-    it.auto = function (wrong) { var k = type === 'mul' ? a - 1 : a; if (wrong) k--; for (var i = 0; i < k; i++) $('#sd').click(); $('#sk').click(); };
+    it.auto = function (wrong) { var i;
+      if (type === 'add') for (i = 0; i < (wrong ? a - 1 : a); i++) $('#st').click();
+      else if (type === 'sub') for (i = 0; i < (wrong ? a - 1 : a); i++) $('#sp').click();
+      else for (i = 1; i < (wrong ? a - 1 : a); i++) $('#sm').click();
+      $('#sk').click(); if (wrong) return;
+      String(n).split('').forEach(function (d) { $('[data-ek="' + d + '"]').click(); }); $('#ekk').click(); };
     return it; };
   var I = {
     eqAdd: function () { return eqAct('add'); }, eqSub: function () { return eqAct('sub'); }, eqMul: function () { return eqAct('mul'); },

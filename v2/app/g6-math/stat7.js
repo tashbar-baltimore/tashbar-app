@@ -200,9 +200,9 @@
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Shortest first. Then the middle one.', false]; PV.ask(sc, chartAct('order'), 'learn', PV.go); } });
   S.push({ id: 'teach3', sec: 'learn', label: 'Watch me: mode, range, outlier', run: function (sc) {
     demo(sc, 'Mode, range and <em>outlier</em>.', [
-      { draw: C([5, 7, 7, 9, 12], ['Shuey', 'Avi', 'Moshe', 'Tzvi', 'Eli'], 'Mode: 7', [1, 2]), line: 'The mode shows up most. 7 shows up twice.' },
-      { draw: C([5, 7, 7, 9, 12], ['Shuey', 'Avi', 'Moshe', 'Tzvi', 'Eli'], 'Range: 12 − 5 = 7', [0, 4]), line: 'The range: tallest take away shortest. 12 − 5 = 7.' },
-      { draw: C([5, 7, 7, 9, 12, 1], ['Shuey', 'Avi', 'Moshe', 'Tzvi', 'Eli', 'Dovi'], 'Outlier: 1', [5]), line: 'Dovi was sick: 1. Far from all the others. An outlier.' }]);
+      { draw: C([8, 9, 9, 10, 11], ['Shuey', 'Avi', 'Moshe', 'Tzvi', 'Eli'], 'Mode: 9', [1, 2]), line: 'The mode shows up most. 9 shows up twice.' },
+      { draw: C([8, 9, 9, 10, 11], ['Shuey', 'Avi', 'Moshe', 'Tzvi', 'Eli'], 'Range: 11 − 8 = 3', [0, 4]), line: 'The range: tallest take away shortest. 11 − 8 = 3.' },
+      { draw: C([8, 9, 9, 10, 11, 1], ['Shuey', 'Avi', 'Moshe', 'Tzvi', 'Eli', 'Dovi'], 'Outlier: 1', [5]), line: 'Dovi was sick: 1. Far from all the others. An outlier.' }]);
   } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Tap the tallest and the shortest. Take away.', false]; PV.ask(sc, chartAct('far'), 'learn', PV.go); } });
   S.push({ id: 'we5', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Which column is far from all the rest?', false]; PV.ask(sc, chartAct('out'), 'learn', PV.go); } });
