@@ -20,7 +20,7 @@ say: { lose: 'lose: one o, says looz', losing: 'losing: lose, drop the e, add in
 groups: [
  { bin: 'actions', tap: 'an action', tapSay: 'Tap the action words.', words: ['lose', 'losing', 'loosen', 'loosened'] },
  { bin: 'describing words', tap: 'a describing word', tapSay: 'Tap the describing words.', words: ['loose', 'looser', 'quiet', 'quieter'] },
- { bin: 'small words', tap: 'a small word', tapSay: 'Tap the small look-alike words.', words: ['than', 'then', 'quite'] }
+ { bin: 'small words', tap: 'a small word', tapSay: 'Tap the small words.', words: ['than', 'then', 'quite'] }
 ],
 SENT: {
  lose: 'Hold the map so you do not ___ it.', losing: 'Our team is ___ by one point.', loosen: 'Please ___ the tight knot.', loosened: 'He ___ his tie after the wedding.',
