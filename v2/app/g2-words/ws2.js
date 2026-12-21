@@ -248,11 +248,11 @@ WSU({
 "right": 0,
 "why": "Short e, then l at the end: write <b>ll</b>. <b>tell</b>.",
 "pay": "Dovid used the ll rule!",
-"hint": "Short e, then l at the end: ll."
+"hint": "Short e, then l at the end: most often ll."
 },
 "we3": {
 "w": "tell",
-"hint": "Short e, then l at the end: ll."
+"hint": "Short e, then l at the end: most often ll."
 },
 "par": {
 "who": "Chaim",

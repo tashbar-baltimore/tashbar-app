@@ -42,7 +42,7 @@
       { f: p(18, []), line: 'The duck is on 18.' }, { f: p(17, [17]), line: 'One hop back: 17.' },
       { f: p(17, [17]), line: 'Before 18 comes <b>17</b>. Before is one hop back.' }]);
   } });
-  S.push({ id: 'we2', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Hop back 1.', false]; PV.ask(sc, K.hop(13, 12, { say: 'The duck is on 13. What comes before? Hop back 1.' }), 'learn', PV.go); } });
+  S.push({ id: 'we2', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Start at 13. Hop back 1. Say the number you land on.', false]; PV.ask(sc, K.hop(13, 12, { say: 'The duck is on 13. What comes before? Hop back 1.' }), 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Your turn', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
   G4.checkScreen(S, checkSet, box);
   G4.done(S, { say: 'I can say the number <em>after</em> and <em>before</em>!', pic: PIC.end, alt: PIC.endAlt, title: 'The picnic', home: 'What comes after 12? What comes before 20?' }, box);

@@ -69,7 +69,7 @@
       why: 'The bottom counts <b>all</b> the parts: 5. <b>2/5</b>. Eli counted the parts not shaded.', pay: 'Chaim counted all the parts!' }, 'learn', PV.go);
   } });
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Are all the pieces the same size?', true]; PV.ask(sc, I.fair(), 'learn', PV.go); } });
-  S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Cut first. Then shade.', true]; PV.ask(sc, I.cut(6), 'learn', PV.go); } });
+  S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['All 6 parts must be the same size.', true]; PV.ask(sc, I.cut(6), 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
   /* the big moment: cut and serve three honey cakes */
   var CAKES = [['The Levy table', 4, 3], ['The Katz table', 6, 5], ['The Stern table', 8, 3], ['The Cohen table', 3, 2], ['The Gold table', 5, 4]], ci = 0;

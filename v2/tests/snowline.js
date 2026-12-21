@@ -21,7 +21,7 @@ module.exports = async function (browser) {
   if (wsl.map(l => l.id).join(' ') !== units.map(n => 'WS' + n).join(' ')) out.fails.push('Snowline: Word Study levels ' + wsl.map(l => l.id).join(' ') + ' do not follow the units ' + units.join(' '));
   wsl.forEach((l, k) => { if (l.n !== k) out.fails.push(l.id + ' is not before the Grade 3 rungs'); if (l.skill !== 'WS.G2.U' + String(l.id.slice(2)).padStart(2, '0')) out.fails.push(l.id + ' skill code ' + l.skill + ' is not the map code');
     if (!fs.existsSync(path.join(R, 'v2', 'app', l.lesson + '.html'))) out.fails.push(l.id + ' has no lesson page ' + l.lesson);
-    ['read', 'sort', 'fit', 'rhyme'].forEach(k2 => { if (!l.items.some(d => d[0] === k2 || (k2 === 'sort' && d[0] === 'find'))) out.fails.push(l.id + ' has no ' + k2 + ' items'); });
+    ['read', 'sort', 'fit', 'rhyme'].forEach(k2 => { if (!l.items.some(d => d[0] === k2 || (k2 === 'sort' && (d[0] === 'find' || d[0] === 'spell')))) out.fails.push(l.id + ' has no ' + k2 + ' items'); });
     /* RULES 12: never two gates; a find (a two-pile sort turned around) has three different words, and its two wrong words are sorted into another pile by the unit */
     l.items.forEach((d, i) => { if ((d[0] === 'sort' || d[0] === 'find') && new Set(d.slice(2, 5)).size < 3) out.fails.push(l.id + '#' + i + ' ' + d[0] + ' has fewer than 3 gates'); }); });
   if (B.levels.length !== wsl.length) out.fails.push('Snowline bank: ' + B.levels.length + ' levels, want ' + wsl.length + ' (one per Word Study unit)');
@@ -81,7 +81,7 @@ module.exports = async function (browser) {
     if (B4.mountain !== G || !u4.length || B4.levels.map(l => l.id).join(' ') !== u4.map(n => 'G' + G + 'U' + n).join(' ')) out.fails.push('Snowline Level ' + G + ': levels ' + B4.levels.map(l => l.id).join(' ') + ' do not follow the units');
     let n4 = 0; const bad4 = [];
     B4.levels.forEach(l => { if (l.skill !== 'WS.G' + G + '.U' + String(l.id.slice(3)).replace(/^\d+/, d => d.padStart(2, '0'))) bad4.push(l.id + ' code ' + l.skill); if (!fs.existsSync(path.join(R, 'v2', 'app', l.lesson + '.html'))) bad4.push(l.id + ' no lesson page');
-      (G === 1 ? ['read', 'fit'] : ['read', 'sort', 'fit', 'rhyme']).filter(k2 => !(k2 === 'sort' && NOSORT[l.id]) && !(k2 === 'fit' && NOFIT[l.id])).forEach(k2 => { if (!l.items.some(d => d[0] === k2 || (k2 === 'sort' && d[0] === 'find'))) bad4.push(l.id + ' has no ' + k2); });   /* Level 1: Unit 1 has one vowel (no sort); some units have one rhyme family */
+      (G === 1 ? ['read', 'fit'] : ['read', 'sort', 'fit', 'rhyme']).filter(k2 => !(k2 === 'sort' && NOSORT[l.id]) && !(k2 === 'fit' && NOFIT[l.id])).forEach(k2 => { if (!l.items.some(d => d[0] === k2 || (k2 === 'sort' && (d[0] === 'find' || d[0] === 'spell')))) bad4.push(l.id + ' has no ' + k2); });   /* Level 1: Unit 1 has one vowel (no sort); some units have one rhyme family */
       if (G === 1 && !l.items.some(d => d[0] === 'sort' || d[0] === 'find' || d[0] === 'rhyme')) bad4.push(l.id + ' has neither sort nor rhyme');
       l.items.forEach((d, i) => { n4++; const it = B4.item(l.id, i), a = B4.judge(l.id, i, '').right;
         if (it.gates.indexOf(a) < 0 || new Set(it.gates).size !== it.gates.length || it.gates.length < 2) bad4.push(l.id + '#' + i + ' gates');
@@ -91,8 +91,8 @@ module.exports = async function (browser) {
   { const w6 = {}; ['ws-bank.js', 'bank.js', 'help.js'].forEach(f => new Function('window', 'location', 'localStorage', fs.readFileSync(path.join(D, f), 'utf8'))(w6, { search: '?m=4' }, { getItem() { return null; }, setItem() {} }));
     const B6 = w6.SNOWBANK, H6 = w6.SNOWHELP, src = fs.readFileSync(path.join(D, 'game.js'), 'utf8'); let sorts = 0, same = 0, bad6 = [];
     B6.levels.forEach(l => { const seen = {}; l.items.forEach((d, i) => { if (d[0] !== 'sort') return; const it = B6.item(l.id, i), a = B6.judge(l.id, i, '').right, c = it.gates.find(g => g !== a); it.chosen = c; const k = H6.mistake(it, a); sorts++; if (!k || k.indexOf(l.id + ':') !== 0) bad6.push(l.id + '#' + i); if (seen[k]) same++; seen[k] = 1; }); });
-    if (bad6.length || !same || !/type: 'half-teach'/.test(src) || !/The same mistake again/.test(src) || !/function comeback/.test(src)) out.fails.push('Snowline send-back: mistake keys ' + bad6.slice(0, 3).join(' ') + ', repeats ' + same + ', half-teach/teach card/comeback in game.js');
-    else out.oks.push('Snowline send-back: ' + sorts + ' Level 4 sorts keyed by the pile mixed up (' + same + ' repeats share a key); game.js posts half-teach, teaches again, brings units back at 2 and 4 weeks'); }
+    if (bad6.length || !same || !/half: 'reteach'/.test(src) || /relearn[^\n]*backToLesson/.test(src) || !/The same mistake again/.test(src) || !/function comeback/.test(src)) out.fails.push('Snowline send-back: mistake keys ' + bad6.slice(0, 3).join(' ') + ', repeats ' + same + ', half-teach/teach card/comeback in game.js');
+    else out.oks.push('Snowline send-back: ' + sorts + ' Level 4 sorts keyed by the pile mixed up (' + same + ' repeats share a key); game.js asks the lesson to teach it again (half reteach, never half-done), teaches again, brings units back at 2 and 4 weeks'); }
   if (B.level('L3') && !/Keep the y/.test(H.howTo(B.item('L3', 0)).steps.join(' '))) bad.push('L3 How to do it never says to keep the y after a vowel');
   if (n < 400) out.fails.push('Snowline bank: only ' + n + ' items (want 400+)');
   if (bad.length) out.fails.push('Snowline bank: ' + bad.length + ' problems, e.g. ' + bad.slice(0, 5).join('; ')); else out.oks.push('Snowline bank: ' + B.levels.length + ' levels in order (' + wsl.length + ' Word Study units first), ' + n + ' items, every key on a gate, help for every item');

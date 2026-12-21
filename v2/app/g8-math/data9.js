@@ -191,7 +191,7 @@
       opts: [{ name: 'Dovid', say: '27. 30 − 3.', pic: PIC.dovid }, { name: 'Binyamin', say: '8. The middle number.', pic: PIC.binyamin }, { name: 'Avrumi', say: '7. Q3 12 − Q1 5.', pic: PIC.avrumi }], right: 2,
       why: 'Q1 = 5, Q3 = 12: <b>7</b>. Dovid found the range. Binyamin found the median.', pay: 'Avrumi is right!' }, 'learn', PV.go);
   } });
-  S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Which box is wider?', true]; PV.ask(sc, I.cmp(), 'learn', PV.go); } });
+  S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Measure each box from its left edge to its right edge.', true]; PV.ask(sc, I.cmp(), 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
   G4.checkScreen(S, checkSet, bx);
   G4.done(S, { say: 'Sort, find the middle. The box is the <em>middle half</em>.', pic: PIC.done, alt: PIC.doneAlt, title: 'The wall is up', home: 'Ask five friends how many brothers they have. Find the median.' }, bx);

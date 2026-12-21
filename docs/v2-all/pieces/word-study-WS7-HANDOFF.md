@@ -16,9 +16,14 @@ Owner: session_01BjtXCRejRF6GSzUycpfPpn · lock `claude/claim-word-study-WS7` ·
 7. (2026-12-20/21) **G6 random tapping, CPU 4x slower, 5 minutes each** (script `scratchpad/ws7/g6.js`, not kept): 1366 (G6U8 from a lesson) 258 taps, 0 page errors, longest still 23 s (a teaching card waiting for its button); 390 (WS7 from a lesson) 431 taps, 0 page errors, longest still 29 s. No freeze. `node v2/tests/snowline.js`: all ok, 0 fail (bank 19 + page at 1366 and 390).
 
 ## Next (exact next step first)
-1. Level 3 (WS3) and Level 8 (WS6) when their lessons are listed: re-run mk-ws.js, check, add half.js lines.
-2. (send-back and comeback done, see Done 3-4) F-LOOP: half.js should take `{type:'half-teach', go:true}` from the open game: close it, run the lesson's teaching (PV.reteach), reopen the game.
-4. Fresh review (asked 2026-12-20, file `docs/v2-all/reviews/snowline-ws7-rev1.md`; stopped by a usage limit, resumed 2026-12-21), then its MUST notes, then a GREAT-GAMES scoreboard line (GREAT-GAMES 11 ingredients + feel + pair), `node docs/v2-all/program/game-mistakes.js` (or the current name), play 1366 and 390.
+1. Second fresh review of the review-1 fixes (file `docs/v2-all/reviews/snowline-ws7-rev2.md`), then its MUST notes, then a GREAT-GAMES scoreboard line and the card `pieces/snowline.md`.
+2. Level 3 (WS3) when its lessons are listed: re-run mk-ws.js, check answers, add half.js lines.
+
+## Review 1 fixes (2026-12-21)
+- MUST 1: "Learn it again" (own level only) asks the lesson to teach again with F-LOOP's `{half:'reteach'}`; never ends the lesson; button goes away if no lesson answers in 1.5 s.
+- MUST 2: a find whose pile is letters he can see in the word (ou/ow, oi/oy, ai/ay, ar/or, eer/ear, ance/ence, less/ness; 78 items) is now a spell gate: he hears the word and picks the right spelling of three (right, the other pile's letters, one doubled-letter misspelling; never a real word, Level 1 left as it is). G5U20 rule = the lesson's rule (ant → ance, ent → ence).
+- MUST 3: the send-back card has no off-topic example; read/spell mark the letters that differ.
+- Checks: bank 22 ok, game-mistakes clean (149 levels), G5U20 played at 1366 and 390 (spell gates, no errors).
 
 ## Decided (and why)
 - Level 6-7 labels: the root alone when "root (meaning)" does not fit 12 letters, the same for every gate of that level (a mix of glossed and bare gates would be a clue).

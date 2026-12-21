@@ -70,6 +70,7 @@ function load(L) {
 }
 
 /* ---------- catch every question ---------- */
+const HSTOP = new Set('the and then that this with you your are for has have its it\'s one first next'.split(' '));
 const strip = h => String(h == null ? '' : h).replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
 const optText = o => strip(o && typeof o === 'object' ? (o.say != null ? o.say : o.name != null ? o.name : o.t != null ? o.t : JSON.stringify(o)) : o);
 const tmpl = s => strip(s).replace(/\d+([.,]\d+)?/g, '#').replace(/\b(Chaim|Dovid|Avi|Eli|Moshe|Yossi|Shmuli|Ari|Akiva|Ezra|Binyamin|Yehuda|Avrumi|Menachem|Naftali|Shimon|Tzvi|Nosson|Yisroel|Zeidy|Bubby|Abba|Ima)\b/g, 'NAME');
@@ -89,7 +90,8 @@ function capture(L) {
   /* the player, but quiet: each ask is noted and answered right at once */
   PV.show = () => {}; PV.tok = () => {}; PV.fb = () => {}; PV.info = () => {}; PV.go = () => {}; PV.half = () => null; PV.soon = () => {}; PV.lock = () => {};
   PV.next = (label, fn) => { if (typeof fn === 'function' && depth < 40) { depth++; try { fn(); } finally { depth--; } } };
-  PV.ask = (sc, it, mode, next) => { if (it && typeof it === 'object') on(cur.id, it); if (typeof next === 'function' && depth < 60) { depth++; try { next(true, it, it && it.n); } finally { depth--; } } };
+  PV.ask = (sc, it, mode, next) => { const nh = PV.nextHint; PV.nextHint = null; if (nh && it && typeof it === 'object' && !it.hint) it.hint = nh[0];   /* as the real PV.ask: a Together screen's hint goes on its question */
+    if (it && typeof it === 'object') on(cur.id, it); if (typeof next === 'function' && depth < 60) { depth++; try { next(true, it, it && it.n); } finally { depth--; } } };
   PV.ladder = (sc, levels, done) => { got.ladders.push({ at: cur.id, levels }); };
   PV.check = (sc, makeSet, done) => { got.checks.push({ at: cur.id, makeSet }); };
   const sc = ctx.document;
@@ -116,6 +118,9 @@ function val(e) { const s = e.replace(/−/g, '-').replace(/×/g, '*').replace(/
 function optVal(t) { if (!NUMEXPR.test(t)) return null; if (t.includes('=')) { const p = t.split('='); const vs = p.map(val); if (vs.some(v => v == null)) return null; return { eq: vs.every(v => Math.abs(v - vs[0]) < 1e-9) }; } const v = val(t); return v == null ? null : { v }; }
 
 function checkItem(it, where, F, ctxNote) {
+  /* M8h: a hint that only says the task again teaches nothing (audit 2026-12-20: pv1 "Count the boxes first." under "Count the boxes first. Then trays, then ones.") */
+  if (it && typeof it.hint === 'string') { const ws = s => strip(s).toLowerCase().replace(/\u2212/g, ' minus ').replace(/[^a-z0-9 ]/g, ' ').split(/\s+/).filter(w => (w.length > 2 || /^[0-9]+$/.test(w) || /^(no|not)$/.test(w)) && !HSTOP.has(w));
+    const h = ws(it.hint), s = new Set(ws(it.say)); if (h.length >= 2 && h.every(w => s.has(w))) F.push({ code: 'M8h', where, msg: `the hint only says the task again: "${strip(it.hint)}" under "${strip(it.say).slice(0, 70)}"` }); }
   const add = (code, msg) => F.push({ code, where, msg: msg + (ctxNote ? ' [' + ctxNote + ']' : '') });
   if (Array.isArray(it.opts) && it.opts.length) {
     const T = it.opts.map(optText), ri = rightIndex(it);
@@ -267,7 +272,7 @@ const GROWN = /\b(fast(est)? ways?|best way|smart way|strateg(y|ies)|think (addi
 /* ---------- run ---------- */
 const all = lessonPages().filter(L => !want.length || want.some(w => L.page === w || L.page.startsWith(w.replace(/\/$/, '') + '/')));
 const rep = {}; let found = 0; const lines = [];
-const CODES = { M5p: 'a pack-it question over 12 pieces', M3: 'a wrong choice that is also right', M3c: 'the answer always in one place', M3e: 'the answer always the middle number', M7c: 'the answer too often the longest', M3d: 'the answer always the same', M7: "today's skill missing from the mixed review", M28: 'an answer the keypad cannot type', M3f: 'the same question twice in a row', W1: 'grown-up words for a method (plain words rule)', S1: 'the easy way: no scene he acts on, and no reason given (Khan Academy level rule)', ERR: 'the check could not read it' };
+const CODES = { M8h: 'a hint that only says the task again', M5p: 'a pack-it question over 12 pieces', M3: 'a wrong choice that is also right', M3c: 'the answer always in one place', M3e: 'the answer always the middle number', M7c: 'the answer too often the longest', M3d: 'the answer always the same', M7: "today's skill missing from the mixed review", M28: 'an answer the keypad cannot type', M3f: 'the same question twice in a row', W1: 'grown-up words for a method (plain words rule)', S1: 'the easy way: no scene he acts on, and no reason given (Khan Academy level rule)', ERR: 'the check could not read it' };
 for (const L of all) {
   const r = analyse(L); const fails = r.F.filter(f => f.code !== 'ERR'), errs = r.F.filter(f => f.code === 'ERR').map(f => f.where + ': ' + f.msg).concat(r.error ? [r.error] : []);
   rep[L.page] = { fail: fails.map(f => `${f.code} ${f.where}: ${f.msg}`), codes: fails.reduce((o, f) => (o[f.code] = (o[f.code] || 0) + 1, o), {}), errors: errs };
