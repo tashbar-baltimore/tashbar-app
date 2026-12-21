@@ -663,10 +663,10 @@
       var drawL = function () { var h = ''; for (var v = lo; v < lo + 11; v++) { var hi = hits.indexOf(v);
           h += '<button class="nlb' + (v === it.from ? ' st' : '') + (hi >= 0 ? ' hit' : '') + '" data-nl="' + v + '"' + (hi >= 0 ? ' data-h="' + (hi + 1) + '"' : '') + ' aria-label="' + (v < 0 ? 'minus ' + (-v) : v) + '">' + PV.signed(v) + '</button>'; }
         $('#nl').innerHTML = h;
-        $$('[data-nl]').forEach(function (b) { b.onclick = function () { var v = +b.dataset.nl, want = it.from + (it.by < 0 ? -1 : 1) * (nat + 1);
+        $$('[data-nl]').forEach(function (b) { b.onclick = function () { var v = +b.dataset.nl, want = it.from + (it.by < 0 ? -1 : 1) * (nat + 1) * (it.step || 1);   /* it.step: each hop is that long (hops of 2, review L-23) */
           if (v !== want) { finish(false, String(v), b, it.why); return; }
           hits.push(v); nat++; STAGE.tone([[600 + nat * 80, .04, .06, 'triangle']]); drawL();
-          if (nat === Math.abs(it.by)) finish(true, String(v), $('[data-nl="' + v + '"]'), it.why); }; }); };
+          if (nat * (it.step || 1) === Math.abs(it.by)) finish(true, String(v), $('[data-nl="' + v + '"]'), it.why); }; }); };
       drawL(); return;
     }
     if (it.kind === 'tno') {   /* Level 1 (seat 2L0): fill in the tens and the ones of it.t * 10 + it.o. Two boxes; he taps a box (the tens box is on first),
