@@ -581,3 +581,6 @@ button.pv-tlb:hover,button.pv-tlb:focus{background:#ffe7a8}
 .pv-tlb.on{background:#ffd24a;border-color:#ff8f00}
 .pv-ledger{position:absolute;left:52%;width:17%;text-align:center;font:800 clamp(8px,1.6vw,19px)/1.15 system-ui,sans-serif;color:#1d3d6b;pointer-events:none}
 .pv-vlab.big{font-size:clamp(12px,1.8vw,20px)}
+
+/* Who's right? (review L1-2, 2026-12-21): the people stand in one row, so the third is never below the fold */
+.cards.who{flex-wrap:nowrap;gap:12px}.cards.who .card{min-width:0;flex:1 1 0;max-width:200px;padding:8px}.cards.who .card img{width:100%;max-width:130px;height:auto;aspect-ratio:1}
