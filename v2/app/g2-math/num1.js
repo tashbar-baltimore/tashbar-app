@@ -13,7 +13,7 @@
   /* Zeidy's egg tray: 10 columns of 2, filled column by column (top, then bottom), on the stand's table (stand-in scene g1-harvest-market-bg until L23-FARM) */
   var TRAY = []; for (var c = 0; c < 10; c++) { TRAY.push([19 + c * 6.9, 66]); TRAY.push([19 + c * 6.9, 81]); }
   var EGG = ['/pics/kabc-pic-egg.webp'];
-  var BOX = { src: '/pics/kabc-pic-egg.webp', x: 91, y: 73, w: 10, label: 'the egg basket: take one egg', cue: 'Tap the egg to put one in the tray.' };
+  var BOX = { src: '/pics/kabc-pic-egg.webp', x: 91, y: 73, w: 10, label: 'the egg basket: take one egg', cue: 'Tap the egg. Put it in the tray.' };
   var tray = function (o) { o.kind = 'scene'; o.frame = true; o.pname = 'egg'; o.slots = TRAY; o.pieces = EGG; o.size = 6.2; o.pile = BOX; return o; };
   var OE = function (n) { return n % 2 ? 'odd' : 'even'; };
   var PICK = ['Even: no egg is alone.', 'Odd: one egg is alone.'];
@@ -65,7 +65,7 @@
   S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { var it = pairUp(2 * R(4, 6) + 1); PV.nextHint = ['Look at the last egg. Does it have a partner?', false]; PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'teach2', sec: 'learn', label: 'Watch me', run: function (sc) {
     PV.sceneDemo(sc, 'Watch me put <em>8</em> eggs.', tray({ a: 0, end: 'Your turn! I will help' }), [
-      { put: 8, line: '8 eggs: 4 pairs.' }, { line: 'Every egg has a partner, so 8 is <b>even</b>.' },
+      { put: 8, line: '8 eggs: 4 pairs.' }, { line: 'Every egg has a partner. 8 is <b>even</b>.' },
       { line: 'The two rows match: 4 and 4. 8 = 4 + 4.' }, { line: 'Count the pairs by 2s: 2, 4, 6, <b>8</b>.' }]);
   } });
   S.push({ id: 'we2', sec: 'together', label: 'Together', run: function (sc) { var it = pairUp(2 * R(4, 7)); PV.nextHint = ['Do the two rows match?', false]; PV.ask(sc, it, 'learn', PV.go); } });
@@ -73,7 +73,7 @@
   S.push({ id: 'teach3', sec: 'learn', label: 'Watch me', run: function (sc) {
     PV.sceneDemo(sc, 'Watch me look at <em>16</em>.', tray({ a: 0, end: 'Your turn! I will help' }), [
       { put: 16, line: '16 eggs: 8 pairs. 16 is even.' }, { line: 'Look at the ones in 16: 6. 6 is even.' },
-      { line: 'So 26, 36 and 46 are even too.' }, { line: 'If the ones is 0, 2, 4, 6 or 8, the number is <b>even</b>.' }]);
+      { line: 'So 26, 36 and 46 are even too.' }, { line: 'Ones of 0, 2, 4, 6 or 8? It is <b>even</b>.' }]);
   } });
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Look at the ones. Is it 0, 2, 4, 6 or 8?', false]; PV.ask(sc, I.ones(), 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Your turn', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
@@ -82,7 +82,7 @@
   /* TEACH IT AGAIN, ANOTHER WAY (TEACH-PRACTICE-DEEPEN 1, F3): the first teaching was the tray that pairs the eggs for him; now he
      pairs the counters himself, two at a time, and sees if one is left. Then back to a new check. */
   var reteach = function (sc, back) {
-    PV.show(sc, STAGE.say('Let\'s do it <em>another way</em>.') + '<p class="hline">Tap two at a time to make a pair.</p>');
+    PV.show(sc, STAGE.say('Let\'s do it <em>another way</em>.') + '<p class="hline">Tap two. They make a pair.</p>');
     PV.next('Show me', function () { var n = 2 * R(4, 6) + 1;
       PV.nextHint = ['Make pairs. Is one left over?', false];
       PV.ask(sc, { kind: 'pairs', n: n, ansText: OE(n), say: n + ' counters. Tap two at a time to make pairs.', short: 'pair up ' + n, why: oeWhy(n) }, 'learn', function () { var m = 2 * R(4, 7);

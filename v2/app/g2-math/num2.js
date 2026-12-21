@@ -30,13 +30,13 @@
       return it; },
     /* columns: the same apples, counted down */
     cols: function (p) { p = p || rc(); var r = p[0], c = p[1];
-      return rows({ op: '+', a: 0, b: r * c, n: r, r: r, c: c, say: 'Put ' + r + ' rows of ' + c + ' apples.', qsay: 'Look down a column. How many apples in it?', short: 'column of ' + r, why: 'Each column has ' + r + ' apples, one from each row. ' + sum(r, c) + ' = ' + (r * c) + '.' }); },
+      return rows({ op: '+', a: 0, b: r * c, n: r, r: r, c: c, say: 'Put ' + r + ' rows of ' + c + ' apples.', qsay: 'Look down a column. How many apples in it?', short: 'column of ' + r, quietLine: true, why: 'Each column has ' + r + ' apples. One is from each row. ' + sum(r, c) + ' = ' + (r * c) + '.' }); },
     story: function () { var p = rc(), r = p[0], c = p[1], nm = ['Avi', 'Shmuli', 'Dovid'][R(0, 2)];
       return rows({ op: '+', a: 0, b: r * c, n: r * c, r: r, c: c, say: nm + ' sets ' + r + ' rows. Each row has ' + c + '. Put them.', qsay: nm + ' sets ' + r + ' rows of ' + c + '. How many apples?', short: 'story ' + r + ' x ' + c, why: rowWhy(r, c) }); },
     /* the usual mistake (check): rows + the number in a row */
     oops: function () { var p = rc(), r = p[0], c = p[1], nm = ['Eli', 'Chaim', 'Naftali'][R(0, 2)];
       return { keepScene: { op: '+', a: 0, b: r * c, slots: grid(r, c), pieces: APPLE, size: 5, frame: true }, kind: 'pick', say: nm + ' says ' + r + ' rows of ' + c + ' is ' + (r + c) + '. What went wrong?',
-        opts: ['He did ' + r + ' + ' + c + '.', 'He counted one row two times.', 'He counted ' + (r + 1) + ' rows, not ' + r + '.'],   /* decoys that can never make r + c (fresh review) */ right: 0, n: r + ' + ' + c,
+        opts: ['He did ' + r + ' + ' + c + '.', 'He counted one row two times.', 'He counted only one row.'],   /* decoys that can never make r + c (fresh review) */ right: 0, n: r + ' + ' + c,
         short: 'oops ' + r + ' x ' + c, why: 'Add the rows: ' + sum(c, r) + ' = <b>' + (r * c) + '</b>, not ' + r + ' + ' + c + '.' }; }
   };
   var LEVELS = [

@@ -24,7 +24,7 @@
   var whyBy = function (g, c) { return g + ' baskets of ' + c + '. Count by ' + c + 's: ' + by(g, c).join(', ') + '. <b>' + (g * c) + '</b> apples.'; };
   /* sizes 2, 5 and 10; never the three the guide showed (3 of 2, 4 of 5, 3 of 10) */
   var gc = function (c) { var g, t = 0, shown = { 2: 3, 5: 4, 10: 3 }; c = c || [2, 5, 10][R(0, 2)];
-    do { g = c === 10 ? R(2, 5) : c === 5 ? R(2, 5) : R(2, 5); } while (g === shown[c] && ++t < 20); return [g, c]; };
+    do { g = c === 10 ? R(2, 5) : c === 5 ? R(2, 5) : R(2, 5); } while ((g === shown[c] || g === c) && ++t < 20); return [g, c]; };
   var I = {
     fill: function (c) { var p = gc(c), g = p[0]; c = p[1];
       return fill({ op: '+', a: 0, b: g * c, g: g, c: c, n: g * c, say: 'Fill ' + g + ' baskets. Put ' + c + ' in each.', qsay: g + ' baskets of ' + c + '. How many apples?', short: g + ' baskets of ' + c, why: whyBy(g, c) }); },
@@ -37,7 +37,7 @@
         opts: [by(g, c).join(', '), one.join(', '), by(g + 1, c).join(', ')], right: 0, n: by(g, c).join(', '), short: 'count ' + g + ' of ' + c, why: 'Each basket has ' + c + '. Count by ' + c + 's: ' + by(g, c).join(', ') + '.' };
       return it; },
     /* the usual mistake (check): he counts the baskets by 1s */
-    oops: function () { var g = R(3, 5), c = [5, 10][R(0, 1)], nm = ['Eli', 'Chaim', 'Naftali'][R(0, 2)], one = []; for (var i = 1; i <= g; i++) one.push(c + i - 1);
+    oops: function () { var c = [5, 10][R(0, 1)], g = c === 5 ? R(3, 4) : R(3, 5), nm = ['Eli', 'Chaim', 'Naftali'][R(0, 2)], one = []; for (var i = 1; i <= g; i++) one.push(c + i - 1);
       var L = groups(g, c);
       return { keepScene: { op: '+', a: 0, b: g * c, slots: L.slots, underHtml: L.rings, pieces: APPLE, size: 4.6, frame: true }, kind: 'pick', say: nm + ' counts ' + g + ' baskets of ' + c + '. He says ' + one.join(', ') + '. What went wrong?',
         opts: ['He counted by 1s, not by ' + c + 's.', 'He left out one of the baskets.', 'He put too many apples in each.'], right: 0, n: 'by 1s',
@@ -73,10 +73,10 @@
   /* TEACH IT AGAIN, ANOTHER WAY (TEACH-PRACTICE-DEEPEN 1, F3): the first teaching filled baskets; now hops on the number line, one hop
      for each basket (hops of 2 to 10; a hop of 5 or 10 is too long for the strip of 11 numbers, so he hops 2s, then adds tens). */
   var reteach = function (sc, back) {
-    PV.show(sc, STAGE.say('Let\'s do it <em>another way</em>: hops!') + '<p class="hline">One basket of 2 is one hop of 2.</p>');
+    PV.show(sc, STAGE.say('Let\'s do it <em>another way</em>: hops!') + '<p class="hline">Each hop is 2. One hop for each basket.</p>');
     PV.next('Show me', function () { var g = R(3, 5);
-      PV.nextHint = ['Hop 2 for each basket: 2, 4, 6 ...', false];
-      PV.ask(sc, { kind: 'nline', from: 0, by: 2 * g, max: 20, say: g + ' baskets of 2. Start at 0. Hop ' + (2 * g) + '.', short: g + ' of 2 hop', why: 'Count by 2s: ' + by(g, 2).join(', ') + '. <b>' + (2 * g) + '</b>.',
+      PV.nextHint = ['Tap 2, then 4, then 6.', false];
+      PV.ask(sc, { kind: 'nline', from: 0, by: 2 * g, step: 2, max: 20, say: g + ' baskets of 2. Hop 2 for each basket.', short: g + ' of 2 hop', why: 'Count by 2s: ' + by(g, 2).join(', ') + '. <b>' + (2 * g) + '</b>.',
         then: { kind: 'pad', n: g * 10, max: 2, say: 'Now ' + g + ' baskets of 10. Count by 10s. How many?', show: BG(g + ' baskets of 10 = ?'), short: g + ' of 10', why: 'Count by 10s: ' + by(g, 10).join(', ') + '. <b>' + (g * 10) + '</b>.' } }, 'learn', back);
     });
   };
