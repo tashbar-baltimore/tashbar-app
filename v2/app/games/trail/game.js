@@ -44,14 +44,14 @@ const LINE = {   /* Zaidy at the start of each level: what this stretch of trail
   R1: 'Ribbon Ridge! Measure each ribbon in inches.',
   R2: 'Pine Hollow! Now measure in centimeters.',
   R3: 'Clock Tower Hill! Read each clock to 5 minutes.',
-  R4: 'Coin Creek! Count the coins in each fuel box.',
+  R4: 'Coin Creek! Count the coins in each box.',
   R5: 'Red Canyon! Make change from one dollar.'
 };
 const STORY = {   /* the payoff line when he passes a level (12 words at most) */
   R1: 'Over Ribbon Ridge! The first boxes are on their way.',
   R2: 'Through Pine Hollow! Three families have their boxes.',
   R3: 'Up Clock Tower Hill, right on time!',
-  R4: 'Across Coin Creek! The bike is full of fuel.',
+  R4: 'Across Coin Creek! You counted every coin right.',
   R5: 'Every box is home before Shabbos! The whole town thanks you.'
 };
 const PAY = {
@@ -155,7 +155,7 @@ function next() {
   else if (R.k < R.q.length) { const x = R.q[R.k]; it = B.item(x.lv, x.i); it.review = x.review; R.k++; }
   else if (R.again.length) { const a = R.again.shift(); it = a.it; again = !a.more; more = !!a.more; }
   else return finish();
-  if (!again && !more && R.k === RUN - BOSS_N + 1 && isBoss(R.lv) && !R.boss) bossStart();
+  if (!again && !more && R.k === RUN - BOSS_N + 1 && !R.boss) bossStart();
   it.again = again; it.more = more; cur = it; armed = false; S.item(); if (again) S.paid = true;   /* a jump that comes back does not pay twice */
   const p = HP.prompt(it), lvl = B.level(it.lv);
   card('<div class="tr-q"><div class="tr-qt"><small>' + esc(again ? 'Again: ' + p.tag : more ? 'One more like it' : it.review ? 'Review: ' + lvl.name : p.tag) + '</small>' + p.html + '</div>' +
@@ -166,15 +166,16 @@ function next() {
   W.speed(speedNow()); W.approach(); boards(null);
 }
 /* the canyon: the last jumps of the chapter's last level, in fast water's place: the walls close in, the music rises */
-function bossStart() { R.boss = { got: 0, miss: 0 }; W.canyon(true); K.music.play('game-music-boss');
-  S.banner('<b>The canyon jumps!</b> ' + BOSS_N + ' big jumps to the town'); SP('The canyon jumps! Three big jumps to the town.'); }
+/* review 1 (ingredient 2): every level ends on a rising stretch, the big jumps; the chapter's last level is the canyon */
+function bossStart() { const c = isBoss(R.lv); R.boss = { got: 0, miss: 0 }; W.canyon(true); W.speed(speedNow() + 1.5); K.music.play('game-music-boss');
+  S.banner(c ? '<b>The canyon jumps!</b> ' + BOSS_N + ' big jumps to the town' : '<b>The big jumps!</b> ' + BOSS_N + ' jumps to the next hill'); SP(c ? 'The canyon jumps! Three big jumps to the town.' : 'The big jumps! Three jumps to the next hill.'); }
 function bossStep(ok) { const r = R && R.boss; if (!r || r.done) return; if (ok) r.got++; else r.miss++;
-  if (r.got + r.miss >= BOSS_N) { r.done = true; r.won = r.miss === 0; K.music.play('game-music-play'); if (r.won) { K.sound(SOUND.horn, 0.6); S.banner('<b>You jumped the whole canyon!</b>'); } } }
+  if (r.got + r.miss >= BOSS_N) { r.done = true; r.won = r.miss === 0; K.music.play('game-music-play'); if (r.won) { K.sound(SOUND.horn, 0.6); S.banner('<b>You made all the big jumps!</b>'); } } }
 const TRICKS = ['Big air!', 'Clean landing!', 'Smooth!', 'Right on!', 'Nice jump!', 'Perfect ramp!'];
 let lastTrick = -1;
 function trick() { if (!R) return; let k; do { k = Math.floor(Math.random() * TRICKS.length); } while (k === lastTrick); lastTrick = k;
   const p = W.bikeScreen(), d = document.createElement('div'); d.className = 'tr-trick'; d.textContent = TRICKS[k];
-  d.style.left = p.x + 'px'; d.style.top = (p.y - 80) + 'px'; document.body.appendChild(d); setTimeout(() => d.remove(), 1200); }
+  d.style.left = p.x + 'px'; d.style.top = (innerWidth < 700 ? p.y + 40 : p.y - 80) + 'px';   /* on a phone, under the bike: never over the boards */ document.body.appendChild(d); setTimeout(() => d.remove(), 1200); }
 function hint(t) { const h = $('#hint'); if (!h) return; h.hidden = false; h.textContent = t; setTimeout(() => { if (h.textContent === t) h.hidden = true; }, 4500); }
 function howTo(it, after, v) {
   W.pause(true);
@@ -273,7 +274,7 @@ function finish() {
   const html = '<h2>' + (pass ? 'You passed!' : 'Good ride!') + '</h2>' + S.finish(st) +
     '<p class="tr-res">' + ok + ' of ' + n + ' jumps right on the first try' + (r.best >= 4 ? ' · best: ' + Math.min(r.best, n) + ' in a row' : '') + '.</p>' +
     '<p class="tr-res2">' + (pass ? 'You passed ' + esc(L.name) + '. The boxes go on!' : 'Get ' + need + ' of ' + n + ' right to pass. Ride it again!') + '</p>' +
-    (r.boss ? '<p class="tr-chal' + (r.boss.won ? ' done' : '') + '">' + (r.boss.won ? '✓ You jumped the whole canyon.' : 'The canyon was hard this time. Try again next ride!') + '</p>' : '') +
+    (r.boss ? '<p class="tr-chal' + (r.boss.won ? ' done' : '') + '">' + (r.boss.won ? '✓ You made all the big jumps.' : 'The big jumps were hard this time. Try again next ride!') + '</p>' : '') +
     (r.flags ? '<p class="tr-chal done">Flags you grabbed: ' + r.flags + (r.skips ? ' · look-alikes you let go by: ' + r.skips : '') + '</p>' : '') +
     (dayDone && !FROM ? '<p class="tr-chal done">That is today’s trail. Well done! Come back tomorrow.</p>' : '') +
     (gear ? '<div class="tr-newgear"><small>You keep</small><b>' + esc(gear.name) + '</b><span>' + esc(gear.what) + '</span></div>' : '');

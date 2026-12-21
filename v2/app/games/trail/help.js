@@ -10,7 +10,7 @@
 
   /* the ruler with the ribbon on it (pv.js PV.ruler, the lesson's model): inches 0-12 or cm 0-15; a second (blue) ribbon for "how much longer" */
   function ruler(o) {
-    var cm = o.u === 'cm', N = o.max, SUB = cm ? 1 : 4, Wd = 1000, U = (Wd - 80) / N, x = function (v) { return 40 + v * U; };
+    var cm = o.u === 'cm', N = Math.min(o.max, Math.max(o.start + o.len, o.len2 || 0) + 2 + (o.start * 7 + o.len * 3) % 3), SUB = cm ? 1 : 4, Wd = 1000, U = (Wd - 80) / N, x = function (v) { return 40 + v * U; };
     var out = '<svg viewBox="0 0 ' + Wd + ' ' + (o.len2 ? 196 : 150) + '" class="tr-ruler" role="img" aria-label="A ruler in ' + (cm ? 'centimeters' : 'inches') + ' with a ribbon on it">', top = o.len2 ? 60 : 14;
     if (o.len2) out += '<rect x="' + x(0) + '" y="10" width="' + (o.len2 * U) + '" height="40" rx="6" fill="#2c6aad"/>';
     out += '<rect x="' + x(o.start) + '" y="' + top + '" width="' + (o.len * U) + '" height="40" rx="6" fill="#c0392b"/><rect x="' + x(o.start) + '" y="' + top + '" width="' + (o.len * U) + '" height="10" rx="5" fill="rgba(255,255,255,.25)"/>';
@@ -64,9 +64,9 @@
     unitless: ['A cm is smaller than an inch.', 'Small units: you need more of them.'],
     unitmore: ['An inch is bigger than a cm.', 'Big units: you need fewer of them.'],
     unitsame: ['Inches and cm are different sizes.', 'The same stick gets a different number.'],
-    num: ['The numbers on the clock are hours.', 'For the long hand, count by 5s: 1 is 5, 2 is 10, 4 is 20.'],
+    num: ['The numbers on the clock are hours.', 'For the long hand, count by 5s: 4 means 20.'],
     swap: ['Short hand: hour. Long hand: minutes.', 'Find the short hand first.'],
-    next: ['The short hand moves slowly between two numbers.', 'Before it reaches the next number, it is still the hour it just passed.'],
+    next: ['The short hand moves slowly between two numbers.', 'Until it reaches the next number, it is the hour it passed.'],
     count: ['Each coin is worth some cents.', 'Count the cents: 25, 35, 40 ... not 1, 2, 3.'],
     dimenickel: ['The dime is small but worth more: 10¢.', 'The nickel is big but worth less: 5¢.'],
     tens: ['Each coin adds its own value.', 'Dime: count on 10. Nickel: 5. Penny: 1.'],
@@ -77,6 +77,6 @@
   };
   function steps(lv) { return STEPS[lv] || []; }
   function teach(lv, slip) { return TEACH[slip] || null; }
-  function spoken(t) { return String(t || '').replace(/<[^>]+>/g, '').replace(/(\d+)¢/g, '$1 cents').replace(/\$1\b/g, 'one dollar').replace(/ − /g, ' minus ').replace(/ \+ /g, ' plus ').replace(/ = /g, ' equals ').replace(/\b(\d+):0(\d)\b/g, '$1 oh $2'); }
+  function spoken(t) { return String(t || '').replace(/<[^>]+>/g, '').replace(/(\d+)¢/g, '$1 cents').replace(/\$1\b/g, 'one dollar').replace(/(\d+) cm\b/g, '$1 centimeters').replace(/ − /g, ' minus ').replace(/ \+ /g, ' plus ').replace(/ = /g, ' equals ').replace(/\b(\d+):0(\d)\b/g, '$1 oh $2'); }
   window.TRAILHELP = { esc: esc, nums: nums, prompt: prompt, steps: steps, teach: teach, spoken: spoken, ruler: ruler, clock: clock, coins: coins };
 })();

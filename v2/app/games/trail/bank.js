@@ -33,27 +33,27 @@
     var U = u === 'in' ? 'inches' : 'cm', out = [], k, n, s, a, b, it;
     var z0 = out.length; for (k = 0; out.length - z0 < 9 && k < 2000; k++) {   /* the ribbon starts at 0 */
       n = R(3, max - 1);
-      var zw = [W((n + 1) + ' ' + u, n + 1, 'lines', 'Count the spaces between lines, not the lines.'), W((n - 1) + ' ' + u, n - 1, 'early', 'Read the number right where the ribbon ends.')];
-      if (Math.abs(max - n - n) > 1 && max - n !== n + 1 && max - n !== n - 1) zw.push(W((max - n) + ' ' + u, max - n, 'empty', 'Measure the ribbon, not the empty part.'));
+      var zw = [W((n + 1) + ' ' + U, n + 1, 'lines', 'Count the spaces between lines, not the lines.'), W((n - 1) + ' ' + U, n - 1, 'early', 'Read the number right where the ribbon ends.')];
+      if (Math.abs(max - n - n) > 1 && max - n !== n + 1 && max - n !== n - 1) zw.push(W((max - n) + ' ' + U, max - n, 'empty', 'Measure the ribbon, not the empty part.'));
       zw.sort(function () { return rnd() - 0.5; });
       it = item('zero', 1, 'How long is the ribbon?', 'How long is the ribbon? Count the ' + U + '.', { ruler: { start: 0, len: n, u: u, max: max } },
-        n + ' ' + u, n, zw.slice(0, 2),
-        'It starts at 0 and ends at ' + n + '. ' + n + ' ' + U + '.', { good: '0 to ' + n, bad: '0 to ' + (n + 1) });
+        n + ' ' + U, n, zw.slice(0, 2),
+        'It starts at 0 and ends at ' + n + '. ' + n + ' ' + U + '.', { good: 'from 0 to ' + n, bad: 'from 0 to ' + (n + 1) });
       keep(out, it);
     }
     var o0 = out.length; for (k = 0; out.length - o0 < 26 && k < 2000; k++) {   /* the ribbon does not start at 0 */
       s = R(1, 4); n = R(2, Math.min(9, max - s - 1));
       it = item('off', 2, 'How long is the ribbon?', 'How long is the ribbon? Look where it starts.', { ruler: { start: s, len: n, u: u, max: max } },
-        n + ' ' + u, n, [W((s + n) + ' ' + u, s + n, 'end', 'Starts at ' + s + ', not 0: ' + (s + n) + ' − ' + s + ' = ' + n + '.'),
-          rnd() < 0.5 ? W((n + 1) + ' ' + u, n + 1, 'lines', 'Count the spaces between lines, not the lines.') : W((n - 1) + ' ' + u, n - 1, 'early', 'Read the number right where the ribbon ends.')],
-        'It starts at ' + s + ' and ends at ' + (s + n) + '. ' + (s + n) + ' − ' + s + ' = ' + n + ' ' + U + '.', { good: s + ' to ' + (s + n), bad: s + ' to ' + (s + n + 1) });
+        n + ' ' + U, n, [W((s + n) + ' ' + U, s + n, 'end', 'Starts at ' + s + ', not 0: ' + (s + n) + ' − ' + s + ' = ' + n + '.'),
+          rnd() < 0.5 || n - 1 === s ? W((n + 1) + ' ' + U, n + 1, 'lines', 'Count the spaces between lines, not the lines.') : W((n - 1) + ' ' + U, n - 1, 'early', 'Read the number right where the ribbon ends.')],
+        'It starts at ' + s + ' and ends at ' + (s + n) + '. ' + (s + n) + ' − ' + s + ' = ' + n + ' ' + U + '.', { good: 'from ' + s + ' to ' + (s + n), bad: 'from ' + s + ' to ' + (s + n + 1) });
       keep(out, it);
     }
     var c0 = out.length; for (k = 0; out.length - c0 < 22 && k < 2000; k++) {   /* how much longer */
       a = R(5, max - 1); b = R(2, a - 2);
       it = item('cmp', 3, 'How much longer is red than blue?', 'How much longer is the red ribbon than the blue one?', { ruler: { start: 0, len: a, u: u, max: max, len2: b } },
-        (a - b) + ' ' + u, a - b, [rnd() < 0.5 ? W(a + ' ' + u, a, 'one', 'That is how long red is. Take away blue.') : W(b + ' ' + u, b, 'blue', "That is blue's length. Take it away from red."),
-          W((a + b) + ' ' + u, a + b, 'add', 'How much longer means take away, not add.')],
+        (a - b) + ' ' + U, a - b, [rnd() < 0.5 ? W(a + ' ' + U, a, 'one', 'That is how long red is. Take away blue.') : W(b + ' ' + U, b, 'blue', "That is blue's length. Take it away from red."),
+          W((a + b) + ' ' + U, a + b, 'add', 'How much longer means take away, not add.')],
         'Red is ' + a + '. Blue is ' + b + '. ' + a + ' − ' + b + ' = ' + (a - b) + ' ' + U + ' longer.', { good: a + ' − ' + b, bad: a + ' + ' + b });
       keep(out, it);
     }
@@ -79,16 +79,16 @@
     var out = [], k, h, m, ws, it, tier;
     for (k = 0; out.length < 60 && k < 4000; k++) {
       tier = out.length < 20 ? 1 : out.length < 40 ? 2 : 3;
-      h = R(1, 12);
+      h = tier === 1 ? R(1, 11) : R(1, 12);
       m = tier === 1 ? pick([5, 10, 15, 20, 25]) : tier === 2 ? pick([30, 35, 40, 45]) : pick([40, 45, 50, 55]);
       var num = W(T(h, m / 5), h * 60 + m / 5, 'num', 'The long hand on ' + (m / 5) + ' means ' + m + ' minutes.');
       var swapH = m / 5, swap = h <= 11 ? W(T(swapH, h * 5), swapH * 60 + h * 5, 'swap', 'Short hand: the hour. Long hand: the minutes.') : null;
       var nx = W(T(hr(h + 1), m), (h + 1) * 60 + m, 'next', 'The short hand has not reached ' + hr(h + 1) + ' yet.');
-      ws = tier === 1 ? [num, swap || nx] : tier === 2 ? [nx, rnd() < 0.5 ? num : (swap || num)] : [nx, swap || num];
+      ws = tier === 1 ? [num, swap] : tier === 2 ? [nx, rnd() < 0.5 ? num : (swap || num)] : [nx, swap || num];
       it = item('clock', tier, 'What time does the clock show?', 'What time does the trail clock show?', { clock: { h: h, m: m } }, T(h, m), h * 60 + m, ws,
         'The short hand is past ' + h + '. The long hand on ' + (m / 5) + ' is ' + m + ' minutes. ' + T(h, m) + '.',
-        { good: m + ' after ' + h, bad: tier === 1 ? (m / 5) + ' after ' + h : m + ' after ' + hr(h + 1) });
-      if (swap && swap.key === it.right.key) it.wrong = [num, nx];
+        { good: m + ' minutes after ' + h, bad: tier === 1 ? (m / 5) + ' minutes after ' + h : m + ' minutes after ' + hr(h + 1) });
+      if (swap && swap.key === it.right.key) it.wrong = tier === 1 ? [] : [num, nx];
       keep(out, it);
     }
     return out;
@@ -111,7 +111,7 @@
       var sw = W((q * 25 + d * 5 + n * 10 + p) + '¢', q * 25 + d * 5 + n * 10 + p, 'dimenickel', 'A dime is 10¢. A nickel is 5¢.');
       var tens = n + p > 0 && d + n + p > 1 ? W((q * 25 + (d + n + p) * 10) + '¢', q * 25 + (d + n + p) * 10, 'tens', 'Count on by each coin: 10, 5 or 1.') : null;
       var big = cs[0], drop = W((tot - CV[big]) + '¢', tot - CV[big], 'drop', 'Count every coin. One was left out.');
-      it = item('coins', tier, 'How much money is in the fuel box?', 'How much money is here? Start with the biggest coins.', { coins: cs }, tot + '¢', tot,
+      it = item('coins', tier, 'How much money is in the box?', 'How much money is here? Start with the biggest coins.', { coins: cs }, tot + '¢', tot,
         [sw, tens].filter(function (x) { return x; }).concat(rnd() < 0.5 ? [cnt, drop] : [drop, cnt]).sort(function () { return rnd() - 0.5; }).slice(0, 2),
         'Start with the biggest: ' + countUp(cs) + '. ' + tot + '¢.', null);
       var alt = fewest(tot), same = alt.join('') !== cs.join('');
@@ -127,17 +127,16 @@
     var out = [], k, p, c, tier, it, ws;
     var TG = [8, 17, 40]; for (k = 0; out.length < 40 && k < 4000; k++) {
       tier = out.length < TG[0] ? 1 : out.length < TG[1] ? 2 : 3;
-      do { p = tier === 1 ? R(1, 9) * 10 : tier === 2 ? R(1, 9) * 10 + 5 : R(51, 98); } while (p === 50 || (tier === 3 && p % 5 === 0));
+      do { p = tier === 1 ? R(1, 9) * 10 : tier === 2 ? R(1, 9) * 10 + 5 : R(21, 98); } while (p === 50 || (tier === 3 && p % 5 === 0));
       c = 100 - p;
       var price = W(p + '¢', p, 'price', 'That is the price. Count up to $1.');
-      var ten = W((c + 10) + '¢', c + 10, 'ten', 'Count up again: ' + p + ', ' + upTo(p) + '. ' + c + '¢.');
+      var ten = W((c + 10) + '¢', c + 10, 'ten', 'You counted one ten too many.');
       var nick = p % 10 ? W((10 - p % 10) + '¢', 10 - p % 10, 'stop', 'Keep counting up, all the way to $1.') : null;
       ws = tier === 1 ? [price, ten] : [ten, nick && rnd() < 0.6 ? nick : price];
       it = item('change', tier, 'It costs ' + p + '¢. You pay $1. What is your change?', 'It costs ' + p + ' cents. You pay with one dollar. How much change do you get back?',
         { buy: { p: p } }, c + '¢', c, ws, 'Count up from ' + p + ': ' + upTo(p) + '. ' + c + '¢ change.',
         { good: coinWords(fewest(c)), bad: coinWords(fewest(c + 10)) });
-      if (ten.why.split(/\s+/).length > 10) ten.why = 'Count up from ' + p + ' to 100 again.';
-      keep(out, it);
+            keep(out, it);
     }
     return out;
   }
@@ -145,7 +144,7 @@
 
   var LV = [
     { id: 'R1', name: 'Ribbon Ridge', short: 'inches', lesson: 'g2-math/len1', skill: 'MKT.LEN.L03', items: lenItems('in', 12) },
-    { id: 'R2', name: 'Pine Hollow', short: 'centimeters', lesson: 'g2-math/len2', skill: 'MKT.CM.L03', items: lenItems('cm', 15).filter(function (x, i) { return i % 4 !== 3; }).concat(unitItems()) },
+    { id: 'R2', name: 'Pine Hollow', short: 'centimeters', lesson: 'g2-math/len2', skill: 'MKT.CM.L03', items: lenItems('cm', 22).filter(function (x, i) { return i % 4 !== 3; }).concat(unitItems()) },
     { id: 'R3', name: 'Clock Tower Hill', short: 'time to 5 minutes', lesson: 'g2-math/time1', skill: 'MKT.TIME.L03', items: timeItems() },
     { id: 'R4', name: 'Coin Creek', short: 'count coins', lesson: 'g2-math/money1', skill: 'MKT.MONEY.L03', items: coinItems() },
     { id: 'R5', name: 'Red Canyon', short: 'change from $1', lesson: 'g2-math/money2', skill: 'MKT.CHANGE.L03', items: changeItems() }

@@ -182,7 +182,8 @@ export async function createWorld(canvas) {
   let last = performance.now();
   function frame(now) {
     const dt = Math.min(0.05, (now - last) / 1000); last = now; st.t += dt;
-    if (!st.paused) step(dt);
+    if (st.stop > 0) st.stop -= dt; else if (!st.paused) step(dt);
+    if (st.kick > 0) st.kick = Math.max(0, st.kick - dt * 1.4);
     /* particles */
     for (let i = 0; i < NPART; i++) { if (partL[i] <= 0) continue; partL[i] -= dt; const v = partV[i]; v.y -= 6 * dt; partP[i * 3] += v.x * dt; partP[i * 3 + 1] += v.y * dt; partP[i * 3 + 2] += v.z * dt; if (partL[i] <= 0) partP[i * 3 + 1] = -99; }
     partG.attributes.position.needsUpdate = true;
@@ -197,7 +198,7 @@ export async function createWorld(canvas) {
     /* camera */
     const fx = camGoal(), dist = narrow ? 17 : 21, cy = Math.max(H(fx), 0) + (narrow ? 4.2 : 3.6);
     cam.x += (fx - cam.x) * Math.min(1, dt * 3.2); cam.y += (cy - cam.y) * Math.min(1, dt * 2.5);
-    camera.position.set(cam.x, cam.y + 1.6, dist); cam.look.set(cam.x, cam.y - (narrow ? 0.4 : 0.6), 0); camera.lookAt(cam.look);
+    camera.position.set(cam.x, cam.y + 1.6 - (st.kick || 0) * Math.sin(st.t * 40) * 0.6, dist); cam.look.set(cam.x, cam.y - (narrow ? 0.4 : 0.6), 0); camera.lookAt(cam.look);
     sky.position.copy(camera.position); pano.position.x = camera.position.x; pano.position.z = camera.position.z;
     sun.position.set(camera.position.x + 30, 50, 40); sun.target.position.set(camera.position.x, 0, 0);
     if (wall.visible) wall.position.x = cam.x;
@@ -242,7 +243,7 @@ export async function createWorld(canvas) {
   }
   function touch(f) {
     st.air = false; st.fly = null; st.x = f.x1;
-    if (f.land === 'ok') { puff(st.x, H(st.x), 16, 3, 2.5); st.mode = 'roll'; st.speed = st.base; }
+    if (f.land === 'ok') { puff(st.x, H(st.x), 16, 3, 2.5); st.mode = 'roll'; st.speed = st.base; if (!still) { st.stop = 0.09; st.kick = 0.35; } }   /* review 1 (feel): a hit-stop and a camera kick on a clean landing */
     else if (f.land === 'short') { puff(st.x, H(st.x), 34, 4, 4, 0xead6a6); st.mode = 'stuck'; st.speed = 0; st.crash = 1; }
     else { puff(st.x, H(st.x), 30, 5, 3, 0x9a8a60); st.mode = 'stuck'; st.speed = 0; st.crash = 1; }
     if (cb.landed) cb.landed(f.land === 'ok', f.land);
