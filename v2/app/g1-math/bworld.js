@@ -47,7 +47,7 @@
     return h; };
   B.piles = function () { return '<button class="bw-pile" id="bwbeam" aria-label="put a beam" style="left:85%;top:86%;width:' + B.W + '%"><div class="bw-beam" style="position:static;transform:none;width:100%"></div><span>10</span></button>' +
     '<button class="bw-pile" id="bwblk" aria-label="put a block" style="left:93%;top:86%;width:' + (B.W * 1.4) + '%"><div class="bw-blk" style="position:static;transform:none;width:100%"></div><span>1</span></button>'; };
-  B.chalk = function (t) { return t == null ? '' : '<div class="bw-chalk' + (String(t).length > 5 ? ' sm' : '') + '">' + t + '</div>'; };
+  B.chalk = function (t) { return t == null ? '' : '<div class="bw-chalk' + (String(t).length > 4 ? ' sm' : '') + '">' + t + '</div>'; };
   /* B.draw({ board, loads: [{ t, k, x, ...load options }], piles, labs: [[text, x]] }) */
   B.draw = function (o) { o = o || {}; var h = B.chalk(o.board);
     (o.loads || []).forEach(function (l, i) { var x = l.x != null ? l.x : (o.loads.length === 1 ? 50 - B.width(l.t, l.k) / 2 : i ? 58 : 27);
