@@ -952,6 +952,96 @@
      "why split (fixed)"
     ]
    }
+  },
+  "round6": {
+   "reviewer": "fresh reviewer (did not write these lessons), round 6",
+   "date": "2026-12-21",
+   "build": "a8f794ef0 (branch claude/charming-tesla-0uh6a0, 'round-5 review fixes')",
+   "method": "Read the 791e08e48..a8f794ef0 diff of share0.js and num1.js. Worked every share0 draw by hand (kq now gives 12 ordered, 7 unordered facts, n 6-20). Simulated 100,000 check sets and 100,000 oops items. Looked at the sh6 shots of share0 at 390 (three check sets, the oops twice, the fill cue, the reteach hops and the new plates deal).",
+   "g2-math/share0": {
+    "scores": {
+     "1 skill stated": 5,
+     "2 builds on": 5,
+     "3 proven order": 5,
+     "4 every tap thinks": 4,
+     "5 words a weak reader gets": 4,
+     "6 How to do it": 5,
+     "7 right answers": 5,
+     "8 pictures": 3,
+     "9 frum, warm, kosher": 5,
+     "feel": 4,
+     "pair": 4,
+     "words": 4
+    },
+    "lowest score": 3,
+    "wrongAnswers": 0,
+    "proofCheck": [
+     {
+      "q": "share (deal)",
+      "yes": true
+     },
+     {
+      "q": "fill: how many bags",
+      "yes": true
+     },
+     {
+      "q": "story",
+      "yes": true
+     },
+     {
+      "q": "oops q+1 / q-1, decoys n+2 apples and k+1 bags (both false; he can count the picture)",
+      "yes": true
+     },
+     {
+      "q": "reteach hops then pad",
+      "yes": true
+     },
+     {
+      "q": "reteach plates deal",
+      "yes": true
+     }
+    ],
+    "why": "Round-5 items met. The cue says 'Tap the apple.' and the button is an apple. The oops choices are alike in shape and all have numbers. The right one is strictly the longest in 17% of draws and ties for longest in 17%, so it cannot be found by looks. Exactly one choice is right, and he can check the decoys by counting the bags and apples. The reteach now goes on from hops (how many bags) to dealing to plates (how many each), and the taller outlines hold 7 apples. Every answer is right for every draw. One gap is left: uniq needs 6 different facts out of only 7, and it gives up after 60 tries in 12% of check sets (simulated), so about 1 set in 8 still asks the same fact twice. The three sets in sh6 happened to be clean. Pictures are still stand-ins (3).",
+    "mustFix": [
+     "Check sets: uniq gives up in 12% of sets (6 distinct facts out of 7, 60 random tries). Draw the facts without putting them back (shuffle the 7 facts and give the 6 items one each), so a fact never repeats."
+    ],
+    "verified": [
+     "apple cue and aria-label (fixed)",
+     "oops choices alike, one right, longest under a third (fixed)",
+     "fact key on the unordered pair (fixed, but see mustFix)",
+     "second way for how many in each: plates deal (fixed)",
+     "outlines fit 7 apples (fixed)"
+    ]
+   },
+   "g2-math/num1": {
+    "scores": {
+     "1 skill stated": 5,
+     "2 builds on": 5,
+     "3 proven order": 5,
+     "4 every tap thinks": 3,
+     "5 words a weak reader gets": 4,
+     "6 How to do it": 5,
+     "7 right answers": 5,
+     "8 pictures": 3,
+     "9 frum, warm, kosher": 5,
+     "feel": 4,
+     "pair": 4,
+     "words": 4
+    },
+    "lowest score": 3,
+    "wrongAnswers": 0,
+    "proofCheck": [
+     {
+      "q": "answers unchanged since round 4",
+      "yes": true
+     }
+    ],
+    "why": "The rule line is now two plain lines, 'Look at the ones.' and '0, 2, 4, 6 or 8 means even.' (4 and 7 words). All round-4 and round-5 items are met. Lowest 3: 'every tap thinks' (the pairing taps) and pictures (stand-ins), as in round 4.",
+    "mustFix": [],
+    "verified": [
+     "rule line split into two plain lines (fixed)"
+    ]
+   }
   }
  }
 }

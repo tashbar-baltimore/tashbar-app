@@ -66,11 +66,11 @@
     bags: function (p) { p = p || kq(); var k = p[0], q = p[1], n = k * q;
       return act({ mode: 'fill', k: k, q: q, say: n + ' apples. Put ' + q + ' in each bag.', qsay: n + ' apples, ' + q + ' in each bag. How many bags?', cue: 'Tap the apple. It fills a bag with ' + q + '.', short: n + ' by ' + q + 's',
         why: 'Count by ' + q + 's to ' + n + ': ' + (function () { var a = []; for (var i = 1; i <= k; i++) a.push(i * q); return a.join(', '); })() + '. That is <b>' + k + '</b> bags.' }); },
-    story: function () { var p = kq(), k = p[0], q = p[1], n = k * q, nm = ['Avi', 'Shmuli', 'Dovid'][R(0, 2)];
+    story: function (p) { p = p || kq(); var k = p[0], q = p[1], n = k * q, nm = ['Avi', 'Shmuli', 'Dovid'][R(0, 2)];
       return act({ mode: 'deal', k: k, q: q, say: nm + ' gives ' + n + ' apples to ' + k + ' friends.', qsay: nm + ' gives ' + n + ' apples to ' + k + ' friends. How many does each get?', cue: 'One bag for each friend. Tap a bag.', short: 'story ' + n + ' for ' + k,
         why: 'Each friend gets <b>' + q + '</b>. ' + k + ' bags of ' + q + ' is ' + n + '.' }); },
     /* the usual mistake (check): the bags are not the same; the bags and apples stay in the picture */
-    oops: function () { var p = kq(), k = p[0], q = p[1], n = k * q, nm = ['Eli', 'Chaim', 'Naftali'][R(0, 2)], got = [], sl = [], rings = '';
+    oops: function (p) { p = p || kq(); var k = p[0], q = p[1], n = k * q, nm = ['Eli', 'Chaim', 'Naftali'][R(0, 2)], got = [], sl = [], rings = '';
       for (var i = 0; i < k; i++) got.push(q); got[0] = q + 1; got[k - 1] = q - 1;
       got.forEach(function (c, b) { rings += ring(b, k, false); for (var j = 0; j < c; j++) sl.push(spot(b, j, k)); });
       return { keepScene: { op: '+', a: 0, b: n, slots: sl, underHtml: rings, pieces: APPLE, size: 4.6 }, kind: 'pick', say: nm + ' puts ' + n + ' apples in ' + k + ' bags. What went wrong?',
@@ -82,8 +82,13 @@
     { name: 'Fill the bags', n: 2, gen: function () { return I.bags(); } },
     { name: 'Stories', n: 2, gen: function () { return I.story(); } }
   ];
-  var uniq = function (mk) { var set, t = 0, k; do { set = mk(); k = set.map(function (x) { return Math.min(x.k, x.q) + ',' + Math.max(x.k, x.q); });   /* the same pair either way round is the same fact (fresh review round 5) */ t++; } while (t < 60 && k.some(function (x, i) { return k.indexOf(x) !== i; })); return set; };
-  var checkSet = function () { return uniq(function () { return [I.share(), I.bags(), I.oops(), I.story(), I.share(), I.bags()]; }); };
+  /* each check item gets its own fact (fresh review round 6: random tries still repeated a fact in 1 set in 8). FACTS: every {k, q}
+     kq allows, grouped either way round; shuffle, take 6, each in a way round kq allows. */
+  var FACTS = (function () { var g = {}; for (var k = 2; k <= 5; k++) for (var q = 2; q <= 6; q++) if (!(k === 3 && q === 4 || k === 4 && q === 3 || k === q || k * q > 20)) { var key = Math.min(k, q) + ',' + Math.max(k, q); (g[key] = g[key] || []).push([k, q]); }
+    return Object.keys(g).map(function (x) { return g[x]; }); })();
+  var checkSet = function () { var f = FACTS.slice(); for (var i = f.length - 1; i > 0; i--) { var j = R(0, i), t = f[i]; f[i] = f[j]; f[j] = t; }
+    var p = function (i) { return f[i][R(0, f[i].length - 1)]; };
+    return [I.share(p(0)), I.bags(p(1)), I.oops(p(2)), I.story(p(3)), I.share(p(4)), I.bags(p(5))]; };
   var S = [], box = { stars: 1 };
   S.push({ id: 'hook', sec: 'warm', label: 'Today', run: function (sc) {
     PV.show(sc, STAGE.say('Today: <em>share</em> so it is fair.') + '<p class="hline">Fair means every bag gets the same.</p>');
