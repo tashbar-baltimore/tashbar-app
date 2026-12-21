@@ -13,7 +13,7 @@ WSU({
 "say": {
 "trouble": "t · r · ou · b · le"
 },
-"tryActs": ["fix:0", "sort", "fix:1", "sent", "hear", "clue"],
+"tryActs": ["fix:1", "sort", "fix:2", "sent", "gap:0", "clue"],
 "groups": [
 {
 "bin": "ea (short e)",
