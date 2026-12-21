@@ -51,6 +51,24 @@ function checkItem(it) {
     const ua = it.A[1] / it.A[0], ub = it.B[1] / it.B[0], w = near(ua, ub) ? 2 : ua < ub ? 0 : 1;
     if (w !== it.ans) fail(it, 'better buy key ' + it.n + ', worked ' + ['A', 'B', 'Same'][w]);
     if (it.A[0] === it.B[0]) fail(it, 'same size boxes'); return; }
+  /* simp8: pack the bags; two piles */
+  if (it.kind === 'bags' && it.s) { items++; m = say.match(/^Pack (\d+)\(n \+ (\d+)\)\. Then count the apples\.$/); if (!m) return fail(it, 'bags ask not read');
+    if (it.ans !== +m[1] * +m[2] || it.n !== m[1] + 'n + ' + (+m[1] * +m[2])) fail(it, 'bags key ' + it.n); return; }
+  if (it.kind === 'sort' && it.p) { items++; m = say.match(/^Simplify (\d+)n \+ (\d+) \+ (\d*)n \+ (\d+)\. Make two piles\.$/); if (!m) return fail(it, 'sort ask not read');
+    const k = +m[1] + (m[3] ? +m[3] : 1), c = +m[2] + +m[4]; if (it.ans !== k + ',' + c) fail(it, 'sort key ' + it.ans + ', worked ' + k + ',' + c); return; }
+  /* rat8b: the water post (tenths of a meter) */
+  if (it.kind === 'hops' && it.y) { items++; const want = it.ago ? -it.y * it.d : it.y * it.d; if (want !== it.ans) fail(it, 'hops key ' + it.ans + ', worked ' + want);
+    m = say.match(/^The water (drops|rises) ([\d.]+) m each year\. (?:Where was it (\d+) years ago|Where will it be in (\d+) years)\?$/); if (!m) return fail(it, 'water ask not read');
+    const d = (m[1] === 'drops' ? -1 : 1) * Math.round(+m[2] * 10), y = +(m[3] || m[4]); if (d !== it.d || y !== it.y || !!m[3] !== it.ago) fail(it, 'words do not match the numbers');
+    if (Math.abs(want) > 30) fail(it, 'off the post'); return; }
+  if (it.kind === 'share' && it.y) { items++; m = say.match(/^In (\d+) years the water (dropped|rose) ([\d.]+) m\. How much each year\?$/); if (!m) return fail(it, 'share ask not read');
+    const c = (m[2] === 'dropped' ? -1 : 1) * Math.round(+m[3] * 10), d = c / +m[1]; if (d !== it.ans) fail(it, 'share key ' + it.ans + ', worked ' + d); return; }
+  /* rat8a: drive the bus; climb from low to high */
+  if (it.kind === 'trip' && it.type) { items++; const dv = x => +String(x).replace(/−/g, '-').replace(/[()]/g, '');
+    m = say.match(/^Find (\S+) ([+−]) (\(?−?[\d.]+\)?)\. Drive the bus\.$/); if (!m) return fail(it, 'trip ask not read');
+    const w = Math.round((m[2] === '+' ? dv(m[1]) + dv(m[3]) : dv(m[1]) - dv(m[3])) * 10); if (w !== it.ans) fail(it, 'trip key ' + it.ans + ', worked ' + w);
+    if (w < -10 || w > 10) fail(it, 'off the line'); return; }
+  if (it.kind === 'far' && it.hi) { items++; const d = it.hi[1] - it.lo[1]; if (d <= 0 || d !== it.ans) fail(it, 'far key ' + it.ans + ', worked ' + d); return; }
   /* frac7: a part of a part; how many fit */
   if (it.kind === 'part' && it.p) { items++; m = say.match(/^Find (\d+)\/(\d+) of (\d+)\/(\d+)\.$/); if (!m) return fail(it, 'part ask not read');
     const top = +m[1] * +m[3], bot = +m[2] * +m[4]; if (it.ans !== top || it.n !== top + '/' + bot) fail(it, 'part key ' + it.n + ', worked ' + top + '/' + bot);
@@ -117,12 +135,12 @@ function checkItem(it) {
     const m2 = say.match(/^It got (\d+)° (colder|warmer) in (\d+) hours\. The same each hour\. How much each hour\?$/); if (!m2) return fail(it, 'share ask not read');
     const want = (m2[2] === 'colder' ? -1 : 1) * m2[1] / m2[3]; if (want % 1) fail(it, 'not a whole change'); if (want !== it.want) fail(it, 'share key ' + it.want + ', worked ' + want); return; }
   if (it.kind === 'pick' && /^Is the answer positive, negative or zero\?$/.test(say)) { items++; const sv = x => +String(x).replace(/−/g, '-');
-    const m2 = show.match(/^(−?\d+) ([×÷]) \(?(−?\d+)\)?$/), v = m2[2] === '×' ? sv(m2[1]) * sv(m2[3]) : sv(m2[1]) / sv(m2[3]);
-    const r = v === 0 ? 'Zero' : v > 0 ? 'Positive' : 'Negative'; if (it.opts[it.right] !== r) fail(it, 'sign key ' + it.opts[it.right] + ', worked ' + r); return; }
+    const m2 = show.match(/^(−?[\d.]+) ([×÷]) \(?(−?[\d.]+)\)?$/), v = m2[2] === '×' ? sv(m2[1]) * sv(m2[3]) : sv(m2[1]) / sv(m2[3]);
+    const r = v === 0 ? 'Zero' : v > 0 ? 'Positive' : 'Negative'; if (it.opts[it.right].toLowerCase() !== r.toLowerCase()) fail(it, 'sign key ' + it.opts[it.right] + ', worked ' + r); return; }
   if (it.kind === 'pad' && /^Follow the pattern/.test(say)) { const sv = x => +String(x).replace(/−/g, '-');
     const m2 = show.match(/(−?\d+) × \(?(−?\d+)\)? = \?/); return key(it, sv(m2[1]) * sv(m2[2])); }
   /* int7a / int7b on the thermometer: the temperature he sets, worked again from the words */
-  { const sv = x => +String(x).replace(/−/g, '-'), N = '(−?\\d+)';
+  { const sv = x => +String(x).replace(/−/g, '-'), N = '(−?[\\d.]+)';
   if (it.kind === 'set') { items++; let want = null;
     if ((m = say.match(new RegExp('^It is ' + N + '°\\. It (warms up|drops) (\\d+)°\\.$')))) { want = sv(m[1]) + (m[2] === 'drops' ? -m[3] : +m[3]); if (sv(m[1]) !== it.a) fail(it, 'start differs'); }
     else if ((m = show.match(new RegExp('^' + N + ' \\+ \\(?' + N + '\\)? = \\?$')))) { want = sv(m[1]) + sv(m[2]); if (sv(m[1]) !== it.a) fail(it, 'start differs'); }
@@ -142,7 +160,7 @@ function checkItem(it) {
   }
   if (it.kind === 'pick' && /^Which addition is the same\?$/.test(say)) { items++;
     m = show.match(new RegExp('^' + N + ' − \\(?' + N + '\\)?$')); const v = sv(m[1]) - sv(m[2]);
-    const tr = it.opts.map(o => { const q = o.match(new RegExp('^' + N + ' \\+ \\(?' + N + '\\)?$')); return q && sv(q[1]) + sv(q[2]) === v && sv(q[1]) === sv(m[1]); });
+    const tr = it.opts.map(o => { const q = o.match(new RegExp('^' + N + ' \\+ \\(?' + N + '\\)?$')); return q && Math.abs(sv(q[1]) + sv(q[2]) - v) < 1e-9 && sv(q[1]) === sv(m[1]); });
     if (tr.filter(Boolean).length !== 1 || !tr[it.right]) fail(it, 'same: right choices ' + tr); return; } }
   /* pct7 on the honey cake: the pieces he must tap, and the price, from the words */
   if (it.kind === 'part' || it.kind === 'off') { items++;

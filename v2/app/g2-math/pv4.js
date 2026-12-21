@@ -24,7 +24,7 @@
     /* the usual mistake: he changed the ones, not the tens */
     oops: function () { var n = pick(function () { return R(1, 8) * 100 + R(1, 8) * 10 + R(0, 8); }), nm = ['Dovid', 'Avi', 'Eli'][R(0, 2)], bad = n + 1;
       return { kind: 'pick', say: '10 more than ' + n + '. ' + nm + ' says ' + bad + '. What went wrong?', show: '<div class="num" style="text-align:center">' + n + ' + 10 = ' + bad + ' ?</div>',
-        opts: ['He put in 1 stone, not 1 stack of 10. ' + n + ' + 1 = ' + bad + '.', 'He put in 1 block: ' + (n + 100) + '.', 'He took 1 stone out: ' + (n - 1) + '.'], right: 0, n: 'one stone', short: 'oops ' + n,
+        opts: ['He put 1 stone on ' + n + ', not 1 stack.', 'He put 1 block on ' + n + ', not 1 stack.', 'He took 1 stack off ' + n + '.'], right: 0, n: 'one stone', short: 'oops ' + n,
         keepDraw: function () { Y2.mat({ rows: [v3(n), null], labels: [String(n)], glow: [1] }); }, why: '10 more is 1 more stack. ' + n + ' + 10 = <b>' + (n + 10) + '</b>, not ' + bad + '.' }; }
   };
   var LEVELS = [
@@ -50,7 +50,9 @@
   S.push({ id: 'teach2', sec: 'learn', label: 'Watch me', run: function (sc) {
     Y2.demo(sc, 'Watch me: <em>100 more</em> than 436.', [{ rows: [[4, 3, 6], null], labels: ['436'], line: '436 in the bins.' },
       { rows: [[5, 3, 6], null], glow: [0], labels: ['536'], line: '100 more: put 1 block in.' }, { rows: [[5, 3, 6], null], glow: [0], labels: ['536'], line: 'Only the hundreds change: <b>536</b>.' },
-      { rows: [[3, 9, 5], null], glow: [1], labels: ['395'], line: '395 and 10 more?' }, { rows: [[4, 0, 5], null], glow: [0, 1], labels: ['405'], line: '10 stacks make a block: <b>405</b>.' }]);
+      { rows: [[3, 9, 5], null], glow: [1], labels: ['395'], line: '395 and 10 more?' }, { rows: [[4, 0, 5], null], glow: [0, 1], labels: ['405'], line: '10 stacks make a block: <b>405</b>.' },
+      { rows: [[6, 0, 3], null], glow: [1], labels: ['603'], line: '603 and 10 less? No stacks.' }, { rows: [[5, 10, 3], null], glow: [0, 1], labels: ['603'], line: 'Open a block: 10 stacks.' },
+      { rows: [[5, 9, 3], null], glow: [1], labels: ['593'], line: 'Take 1 stack out: <b>593</b>.' }]);
   } });
   S.push({ id: 'we2', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['A block is 100. 5 blocks become 4.', false]; PV.ask(sc, move(507, -100, { tell: true }), 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Your turn', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
@@ -59,7 +61,7 @@
   /* TEACH IT AGAIN, ANOTHER WAY (TEACH-PRACTICE-DEEPEN 1, Y2): count by 10s along a row; the tens digit goes up by one each hop. */
   var reteach = function (sc, back) { var h = R(1, 8) * 100, o = R(1, 9), t = R(1, 6), row = [0, 1, 2, 3].map(function (i) { return h + (t + i) * 10 + o; });
     var show = '<div class="num" style="text-align:center;white-space:nowrap;font-size:min(36px,8vw)">' + row.slice(0, 3).join(' → ') + ' → <span style="color:#e0452b">?</span></div>';
-    PV.show(sc, STAGE.say('Let\'s do it <em>another way</em>: hop by 10!') + show + '<p class="hline">Each hop: the tens go up 1.</p>');
+    PV.show(sc, STAGE.say('Let\'s <em>learn it again</em>. Another way: hop by 10!') + show + '<p class="hline">Each hop: the tens go up 1.</p>');
     PV.next('Show me', function () { PV.nextHint = ['The tens go up 1. The ones stay.', false];
       PV.ask(sc, { kind: 'pad', n: row[3], max: 3, say: 'Hop 10 more. What comes next?', show: show, short: 'hop ' + row[2], why: row[2] + ' + 10 = <b>' + row[3] + '</b>. Only the tens change.' }, 'learn', back); });
   };

@@ -1,14 +1,15 @@
 /* v2/app/g7-math/rat8b.js: Level 7 Math, multiply and divide rational numbers (MATH.NUM.L08.03 on the map; 7.NS.A.2, Pre-Algebra ch. 3).
    I can multiply and divide positive and negative decimals and fractions. Builds on g6-math int7b (sign rules), frac7 and dec7.
-   Story: the Yam HaMelach drops about 1.2 m every year; the night cools hour by hour; the bus goes down: each a change times or divided.
-   Model: the sign first (same signs: plus; different signs: minus; a zero factor: zero), then the size as in Level 6.
-   Kinds: pick (the sign: positive, negative or zero, each right in some draws; three fraction answers with three different values), pad with the minus and point keys, who.
-   Mistake met head-on: −0.5 × (−0.4) = −0.2 (minus times minus kept the minus). Big moment: five changes on the trip, each a times or a divide.
+   Story (scene mode, 2026-12-21, seat L-68): the Yam HaMelach drops about 1.2 m every year. Over its photo, a measuring post stands in
+   the sea, marked −3 m to 3 m around today's water level. He hops the water year by year: "in 4 years" goes on with the change; "4 years
+   ago" undoes it (minus times minus is plus: the water was higher). He sets the change of one year that makes a total change (divide).
+   Lesson shape TEACH-PRACTICE-DEEPEN 1b (a game follows). Kinds: hops, share (acts), pick (the sign; fractions), pad (decimals), who.
+   Mistake met head-on: −0.5 × (−0.4) = −0.2 (minus times minus kept the minus): years ago the water was higher.
    Two-right test: fraction choices differ in value, never only in form (−6/12 and −1/2 are never both there). */
 (function () {
   var R = PV.rnd, B = G4.big, sg = PV.signed;
   var PIC = { scene: '/pics/dead-sea-salt-shore.webp', alt: 'The Yam HaMelach: still turquoise water with white salt on the rocks, and desert cliffs behind',
-    avrumi: '/pics/core-c45-cast-avrumi.webp', binyamin: '/pics/core-c45-cast-binyamin.webp', yehuda: '/pics/core-c45-cast-yehuda.webp', dovid: '/pics/core-c45-cast-dovid.webp' };
+    avrumi: '/pics/core-c45-cast-avrumi.webp', binyamin: '/pics/core-c45-cast-binyamin.webp', dovid: '/pics/core-c45-cast-dovid.webp' };
   var Q = '<span style="color:#e0452b">?</span>';
   var p = function (t) { return t.charAt(0) === '−' ? '(' + t + ')' : t; };
   var T = function (v, k) { return sg(Math.round(v * k) / k); };   /* a decimal with at most log10(k) places */
@@ -61,21 +62,92 @@
       return { kind: 'pad', n: Math.round(v * 10) / 10, max: 4, neg: true, dec: true, say: 'Use − for a drop.', show: '<div class="tstory">' + txt + '</div>' + B(k + ' × ' + p(sg(c / 10)) + ' = ' + Q), short: k + ' × ' + p(sg(c / 10)),
         why: (up ? 'A rise is a plus change. ' : 'A drop is a minus change. ') + k + ' × ' + p(sg(c / 10)) + ' = <b>' + T(v, 10) + '</b>.' }; }
   };
+  /* ---- the water post (scene mode, 2026-12-21, seat L-68): over the Yam HaMelach photo, a measuring post stands in the sea, marked from
+     −3 m to 3 m around today's water level (0). The water changes the same amount each year. He hops the water level year by year:
+     "in 4 years" goes on with the change (4 × (−0.3) = −1.2); "4 years ago" undoes it (−4 × (−0.3) = 1.2: the water was higher).
+     He shares a total change over the years to find the change of one year (a divide). Fractions and the sign stay picks. ---- */
+  var $ = function (s) { return document.querySelector(s); };
+  var LO = -30, HI = 30, M = function (t) { return T(t / 10, 10) + ' m'; };
+  var Y = function (v) { return 88 - (v - LO) / (HI - LO) * 80; };
+  var tell = function (t) { return '<div class="tstory">' + t + '</div>'; };
+  /* o = { lv (water level, tenths), dots: [tenths], marks: [[v, label]], note } */
+  var post = function (o) { var h = '<div style="position:absolute;left:24%;top:2%;width:52%;height:96%;border-radius:18px;background:rgba(255,252,245,.9);pointer-events:none"></div>', v;
+    h += '<div style="position:absolute;left:26%;width:48%;top:' + Y(o.lv) + '%;height:' + (Y(LO) + 2 - Y(o.lv)) + '%;background:linear-gradient(#5cc6d6,#2a8fa8);opacity:.75;border-radius:0 0 12px 12px;transition:top .35s ease,height .35s ease;pointer-events:none"></div>';
+    h += '<div style="position:absolute;left:45.5%;width:3%;top:' + (Y(HI) - 2) + '%;height:' + (Y(LO) - Y(HI) + 4) + '%;background:#8a5a2a;border:2px solid #4a2a0a;border-radius:4px;pointer-events:none"></div>';
+    for (v = LO; v <= HI; v += 5) { var big = v % 10 === 0;
+      h += '<div style="position:absolute;left:' + (big ? 42 : 43.5) + '%;width:' + (big ? 6.5 : 3.5) + '%;top:' + Y(v) + '%;border-top:' + (v === 0 ? 4 : big ? 3 : 2) + 'px solid ' + (v === 0 ? '#c0392b' : '#2a1a08') + ';pointer-events:none"></div>';
+      if (big) h += '<div class="pv-tlab" style="left:37%;top:' + Y(v) + '%">' + T(v / 10, 10) + '</div>'; }
+    h += '<div class="pv-vlab" style="left:62%;top:' + Y(0) + '%;background:#fde3de">today 0</div>';
+    (o.dots || []).forEach(function (d) { h += '<div class="pv-hopdot" style="left:47%;top:' + Y(d) + '%"></div>'; });
+    (o.marks || []).forEach(function (m) { h += '<div style="position:absolute;left:42%;width:22%;top:' + Y(m[0]) + '%;border-top:3px dashed #1d5fb0;pointer-events:none"></div><div class="pv-vlab" style="left:68%;top:' + Y(m[0]) + '%">' + m[1] + '</div>'; });
+    h += '<div class="pv-vlab big" style="left:' + (o.lv === 0 ? 30 : 62) + '%;top:' + Y(o.lv) + '%">water ' + M(o.lv) + '</div>';
+    if (o.note) h += '<div class="pv-vlab big" style="left:50%;top:95%">' + o.note + '</div>';
+    var el = $('#pvspots'); if (el) el.innerHTML = h; };
+  var path = function (e, n) { var ds = []; for (var i = 1; i < n; i++) ds.push(i * e); return ds; };
+  /* the act: hop the water year by year. o = { ago, d (tenths a year), y (years) } */
+  var hopAct = function (o) { o = o || {}; var ago = o.ago != null ? o.ago : !!R(0, 1), d, y, want;
+    for (;;) { d = o.d || (R(0, 3) ? -R(1, 6) : R(1, 6)); y = o.y || R(2, 6); want = ago ? -y * d : y * d; if (Math.abs(want) <= HI && Math.abs(want) >= 3) break; }
+    var word = d < 0 ? 'drops ' + T(-d / 10, 10) : 'rises ' + T(d / 10, 10), ex = (ago ? sg(-y) : String(y)) + ' × ' + p(T(d / 10, 10));
+    var it = { kind: 'hops', act: true, drawn: 1, d: d, y: y, ago: ago, ans: want, n: T(want / 10, 10), short: ex, pay: M(want) + '!',
+      say: ago ? 'The water ' + word + ' m each year. Where was it ' + y + ' years ago?' : 'The water ' + word + ' m each year. Where will it be in ' + y + ' years?',
+      show: B(ex + ' = ' + Q) + tell(ago ? 'Hop back one year at a time.' : 'Hop one year at a time.'),
+      why: ago ? 'Going back undoes each year: ' + (d < 0 ? 'up ' : 'down ') + T(Math.abs(d) / 10, 10) + ' for each year. ' + ex + ' = <b>' + T(want / 10, 10) + '</b> m. Minus times minus is plus.'
+        : y + ' years of ' + p(T(d / 10, 10)) + ': ' + ex + ' = <b>' + T(want / 10, 10) + '</b> m.' };
+    it.draw = function (sc, head, finish) { var t = 0, hops = 0, s = Math.abs(d);
+      PV.show(sc, head + STAGE.say(it.say) + it.show + '<div class="runline" id="rl"></div><div class="hopbtns"><button class="trade" id="hdn">▼ ' + T(s / 10, 10) + ' m</button><button class="trade" id="hup">▲ ' + T(s / 10, 10) + ' m</button><button class="trade" id="hck">Check</button></div>');
+      if ($('#pvsc')) $('#pvsc').classList.add('asking');
+      var show = function () { var ds = []; for (var i = 1; i < Math.abs(hops); i++) ds.push(i * s * (hops > 0 ? 1 : -1)); post({ lv: t, dots: ds });
+        $('#rl').textContent = hops ? Math.abs(hops) + (Math.abs(hops) > 1 ? ' hops ' : ' hop ') + (hops > 0 ? 'up' : 'down') + ': ' + M(t) : 'Today: 0 m'; };
+      var mv = function (k) { return function () { var n = t + k * s; if (n < LO || n > HI) return; t = n; hops += k; STAGE.tone([[440 + t * 4, .05, .08, 'sine']]); show(); }; };
+      $('#hdn').onclick = mv(-1); $('#hup').onclick = mv(1);
+      $('#hck').onclick = function () { finish(t === want, M(t), $('#hck'), t === want ? it.why : 'The water is at ' + M(t) + '. ' + it.why); };
+      show(); };
+    it.auto = function (wrong) { var k = want / Math.abs(d), n = Math.abs(k) - (wrong ? 1 : 0); for (var i = 0; i < n; i++) $(k > 0 ? '#hup' : '#hdn').click(); $('#hck').click(); };
+    return it; };
+  /* the act: it changed c in all over y years, the same each year; he sets the change of one year (tenths) */
+  var shareAct = function () { var d, y, c; for (;;) { d = R(0, 3) ? -R(1, 6) : R(1, 6); y = R(2, 6); c = d * y; if (Math.abs(c) <= HI && Math.abs(d) >= 1) break; }
+    var ex = T(c / 10, 10) + ' ÷ ' + y;
+    var it = { kind: 'share', act: true, drawn: 1, c: c, y: y, ans: d, n: T(d / 10, 10), short: ex, pay: M(d) + ' each year!',
+      say: 'In ' + y + ' years the water ' + (c < 0 ? 'dropped ' : 'rose ') + T(Math.abs(c) / 10, 10) + ' m. How much each year?',
+      show: B(ex + ' = ' + Q) + tell('Set the change for one year. The same each year.'),
+      why: ex + ' = <b>' + T(d / 10, 10) + '</b> m each year. ' + (c < 0 ? 'Minus ÷ plus is minus. ' : '') + 'Check: ' + y + ' × ' + p(T(d / 10, 10)) + ' = ' + T(c / 10, 10) + '.' };
+    it.draw = function (sc, head, finish) { var e = 0;
+      PV.show(sc, head + STAGE.say(it.say) + it.show + '<div class="runline" id="rl"></div><div class="hopbtns"><button class="trade" id="sdn">▼ 0.1</button><button class="trade" id="sup">▲ 0.1</button><button class="trade" id="sck">Check</button></div>');
+      if ($('#pvsc')) $('#pvsc').classList.add('asking');
+      var show = function () { post({ lv: e * y, dots: path(e, y), marks: [[c, (c < 0 ? 'dropped ' : 'rose ') + T(Math.abs(c) / 10, 10) + ' m']] });
+        $('#rl').textContent = 'Each year: ' + M(e) + '. In ' + y + ' years: ' + M(e * y); };
+      $('#sdn').onclick = function () { if ((e - 1) * y >= LO) { e--; show(); } };
+      $('#sup').onclick = function () { if ((e + 1) * y <= HI) { e++; show(); } };
+      $('#sck').onclick = function () { finish(e === d, M(e), $('#sck'), e === d ? it.why : y + ' × ' + p(T(e / 10, 10)) + ' = ' + T(e * y / 10, 10) + ', not ' + T(c / 10, 10) + '. ' + it.why); };
+      show(); };
+    it.auto = function (wrong) { var n = Math.abs(d) - (wrong ? 1 : 0); for (var i = 0; i < n; i++) $(d > 0 ? '#sup' : '#sdn').click(); $('#sck').click(); };
+    return it; };
   var LEVELS = [
-    { name: 'Level 1: the sign first', n: 6, gen: function (k) { return [I.sign, I.mul, I.sign, I.mul, I.story, I.mul][k](); } },
-    { name: 'Level 2: divide decimals', n: 6, gen: function (k) { return [I.div, I.sign, I.div, I.mul, I.story, I.div][k](); } },
-    { name: 'Level 3: fractions', n: 6, gen: function (k) { return [I.fmul, I.fdiv, I.sign, I.fmul, I.div, I.fdiv][k](); } }
+    { name: 'Level 1: year after year', n: 2, gen: function (k) { return [function () { return hopAct({ ago: false }); }, I.sign][k](); } },
+    { name: 'Level 2: back in time, and each year', n: 2, gen: function (k) { return [function () { return hopAct({ ago: true }); }, shareAct][k](); } },
+    { name: 'Level 3: fractions too', n: 2, gen: function (k) { return [I.fmul, function () { return hopAct(); }][k](); } }
   ];
-  var checkSet = function () { return [I.sign(), I.mul(), I.div(), I.fmul(), I.story(), I.fdiv()]; };
-  var S = [], box = { stars: 1 };
-  S.push({ id: 'hook', sec: 'warm', label: 'The sea is shrinking', run: function (sc) {
-    PV.show(sc, STAGE.say('The Yam HaMelach is <em>shrinking</em>!') + '<div class="scene"><img src="' + PIC.scene + '" alt="' + PIC.alt + '"><div class="side">' +
-      '<p>Each year the water drops about 1.2 m.</p><p>A drop is a change of −1.2 m.</p><p>What is the change in 5 years?</p></div></div>');
-    PV.next('Let\'s work it out');
-  } });
-  S.push({ id: 'hookb', sec: 'warm', label: 'The sea is shrinking', run: function (sc) {
-    PV.ask(sc, { kind: 'pick', keep: true, say: 'What is the change in 5 years?', show: B('5 × (−1.2) = ' + Q), opts: ['6 m', '−6 m', '−0.6 m'], right: 1, n: '−6 m',
-      why: '5 drops of 1.2 m: 5 × 1.2 = 6. It went down, so the change is <b>−6 m</b>.', pay: '−6 m!' }, 'learn', PV.go);
+  var checkSet = function () { return [hopAct({ ago: false }), hopAct({ ago: true }), shareAct(), I.mul(), hopAct({ ago: true }), I.fdiv()]; };
+  var S = [], bx = { stars: 1 };
+  var demo = function (sc, title, steps) {
+    PV.show(sc, STAGE.say(title) + '<ol class="demo" id="dmo"></ol>'); var k = 0; steps[0].draw();
+    var step = function () { if (k >= steps.length) { PV.next('Your turn! I will help', steps.done || function () { PV.go(); }); return; } var o = steps[k++]; o.draw();
+      $('#dmo').insertAdjacentHTML('beforeend', '<li>' + o.line + '</li>'); STAGE.speak(o.line); setTimeout(step, 1900); };
+    PV.next('Show me', function () { $('#nav').innerHTML = ''; step(); });
+  };
+  var P = function (o) { return function () { post(o); }; };
+  var again = function (sc, back, title, steps, item, hint) { var keep = window.__pv; window.__pv = { idx: -1, id: 'teach9' };
+    steps.done = function () { window.__pv = { idx: -1, id: 'we9' }; PV.nextHint = [hint, false]; PV.ask(sc, item(), 'learn', function () { window.__pv = keep; back(); }); };
+    demo(sc, title, steps); };
+  var reteach = function (sc, back) { again(sc, back, 'Another way: <em>the pattern</em>.', [
+      { draw: P({ lv: -6, dots: [-3], note: '2 × (−0.3) = −0.6' }), line: '2 × (−0.3) = −0.6.' },
+      { draw: P({ lv: -3, note: '1 × (−0.3) = −0.3' }), line: '1 × (−0.3) = −0.3. Each step goes up 0.3.' },
+      { draw: P({ lv: 0, note: '0 × (−0.3) = 0' }), line: '0 × (−0.3) = 0. Up 0.3 again.' },
+      { draw: P({ lv: 3, note: '−1 × (−0.3) = 0.3' }), line: 'Keep going: −1 × (−0.3) = 0.3. Minus times minus is plus.' }],
+    function () { return hopAct({ ago: true }); }, 'Going back undoes each year.'); };
+  S.push({ id: 'hook', sec: 'warm', label: 'Today', run: function (sc) {
+    PV.show(sc, STAGE.say('The Yam HaMelach is <em>shrinking</em>!') + '<p class="hline">Each year the water drops about 1.2 m.</p>');
+    post({ lv: -12, marks: [[0, 'last year']], note: 'A drop is a change of −1.2 m' }); PV.next('Let\'s work it out');
   } });
   S.push({ id: 'review1', sec: 'warm', label: 'Warm-up', run: function (sc) {
     PV.ask(sc, { kind: 'pad', n: 21, max: 2, neg: true, say: 'Warm-up! Multiply. Watch the signs.', show: B(sg(-7) + ' × (' + sg(-3) + ') = ' + Q), short: sg(-7) + ' × ' + sg(-3), why: 'Minus times minus is plus: <b>21</b>.' }, 'learn', PV.go);
@@ -83,64 +155,41 @@
   S.push({ id: 'review2', sec: 'warm', label: 'Warm-up', run: function (sc) {
     PV.ask(sc, { kind: 'pad', n: 4, max: 2, say: 'Warm-up! Multiply.', show: B('6 × 2/3 = ' + Q), short: '6 × 2/3', why: '6 × 2 = 12. 12 ÷ 3 = <b>4</b>.' }, 'learn', PV.go);
   } });
-  var steps = function (list) { return list.map(function (s) { return B(s); }); };
-  S.push({ id: 'teach1', sec: 'learn', label: 'Learn: the sign first', run: function (sc) {
-    G4.worked(sc, 'Find the <em>sign</em> first.', steps(['3 × (−0.5)', 'plus × minus = minus', '−1.5', '−0.5 × (−4) = 2']),
-      ['3 times minus 0.5.', 'Different signs: the answer is minus.', '3 × 0.5 = 1.5. So −1.5.', 'Same signs: plus. 0.5 × 4 = 2.'], 'Same signs: plus. Different signs: minus.');
-  } });
-  S.push({ id: 'teach2', sec: 'learn', label: 'Learn: decimals', run: function (sc) {
-    G4.worked(sc, 'Sign first. Then <em>count the places</em>.', steps(['−1.2 × 0.3', 'minus × plus = minus', '12 × 3 = 36', '−0.36']),
-      ['Minus 1.2 times 0.3.', 'Different signs: minus.', '12 × 3 = 36. There are two places.', 'So −0.36.'], 'The sign and the size are two jobs. Do the sign first.');
-  } });
-  S.push({ id: 'teach3', sec: 'learn', label: 'Learn: fractions', run: function (sc) {
-    G4.worked(sc, 'Fractions: sign first, then <em>tops and bottoms</em>.', steps(['−2/3 × 3/4', 'minus × plus = minus', '2 × 3 = 6, 3 × 4 = 12', '−6/12 = −1/2']),
-      ['Minus 2/3 times 3/4.', 'Different signs: minus.', 'Tops times tops. Bottoms times bottoms.', '6/12 is 1/2. So −1/2.'], 'Sign first. Tops times tops, bottoms times bottoms.');
-  } });
-  S.push({ id: 'teach4', sec: 'learn', label: 'Learn: divide', run: function (sc) {
-    G4.worked(sc, 'Divide: the <em>same sign rule</em>.', steps(['−3/4 ÷ 1/2', 'minus ÷ plus = minus', '3/4 × 2/1 = 6/4', '−6/4 = −3/2', '−4.8 ÷ 0.6 = −8']),
-      ['Minus 3/4 divided by 1/2.', 'Different signs: minus.', 'Flip the second and multiply: 6/4.', '6/4 is 3/2. So −3/2.', 'Decimals too: 48 ÷ 6 = 8, and minus.'], 'Divide uses the same sign rule as times.');
+  S.push({ id: 'teach1', sec: 'learn', label: 'Watch me: year after year', run: function (sc) {
+    demo(sc, 'The same drop, <em>again and again</em>.', [
+      { draw: P({ lv: 0, note: 'It drops 0.4 m each year' }), line: 'The water drops 0.4 m each year. Today it is at 0.' },
+      { draw: P({ lv: -8, dots: [-4], note: '2 years' }), line: 'Hop down 0.4, two times.' },
+      { draw: P({ lv: -12, dots: [-4, -8], note: '3 × (−0.4) = −1.2' }), line: 'In 3 years: 3 × (−0.4) = −1.2 m. Plus times minus is minus.' }]);
   } });
   S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Minus and minus?', false];
     PV.ask(sc, { kind: 'pick', say: 'Is the answer positive, negative or zero?', show: B('−2.5 × (−0.4)'), opts: SIGN.slice(), right: 0, n: 'positive', short: 'sign of −2.5 × −0.4', why: 'Same signs: <b>positive</b>. It is 1.', pay: 'Positive!' }, 'learn', PV.go); } });
-  S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['The sign first. Then 1/2 of 4.', true];
+  S.push({ id: 'we2', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Hop down one year at a time.', false]; PV.ask(sc, hopAct({ ago: false }), 'learn', PV.go); } });
+  S.push({ id: 'teach2', sec: 'learn', label: 'Watch me: years ago', run: function (sc) {
+    demo(sc, 'Years <em>ago</em>, the water was higher.', [
+      { draw: P({ lv: 0, note: 'It drops 0.4 m each year' }), line: 'It drops 0.4 m each year. Where was it 3 years ago?' },
+      { draw: P({ lv: 8, dots: [4], note: 'Go back: up' }), line: 'Going back undoes each drop: hop up.' },
+      { draw: P({ lv: 12, dots: [4, 8], note: '−3 × (−0.4) = 1.2' }), line: '3 years ago it was 1.2 m higher. −3 × (−0.4) = 1.2. Minus times minus is plus.' }]);
+  } });
+  S.push({ id: 'we3', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['The sign first. Then 1/2 of 4.', true];
     PV.ask(sc, { kind: 'who', say: 'What is −1/2 × (−4)? Who\'s right?', show: B('−1/2 × (−4)'),
-      opts: [{ name: 'Avrumi', say: '−2. Two minuses make a minus.', pic: PIC.avrumi }, { name: 'Binyamin', say: '1/8. I shared 1/2 by 4.', pic: PIC.binyamin }, { name: 'Yehuda', say: '2. Minus times minus is plus.', pic: PIC.yehuda }], right: 2,
-      why: 'Same signs: plus. Half of 4 is 2: <b>2</b>. Avrumi kept the minus. Binyamin divided 1/2 by 4.', pay: 'Yehuda is right!' }, 'learn', PV.go);
+      opts: [{ name: 'Avrumi', say: '−2. Two minuses make a minus.', pic: PIC.avrumi }, { name: 'Binyamin', say: '1/8. I shared 1/2 by 4.', pic: PIC.binyamin }, { name: 'Dovid', say: '2. Minus times minus is plus.', pic: PIC.dovid }], right: 2,
+      why: 'Same signs: plus. Half of 4 is 2: <b>2</b>. Avrumi kept the minus. Binyamin divided 1/2 by 4.', pay: 'Dovid is right!' }, 'learn', PV.go);
   } });
-  S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['The sign first. Then count the places.', true]; PV.ask(sc, I.mul(), 'learn', PV.go); } });
-  S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['The sign first. Then tops and bottoms.', true]; PV.ask(sc, I.fmul(), 'learn', PV.go); } });
+  S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Going back undoes each year.', false]; PV.ask(sc, hopAct({ ago: true }), 'learn', PV.go); } });
+  S.push({ id: 'teach3', sec: 'learn', label: 'Watch me: divide', run: function (sc) {
+    demo(sc, 'Divide: the change of <em>one year</em>.', [
+      { draw: P({ lv: 0, marks: [[-15, 'dropped 1.5 m']], note: '−1.5 m in 3 years' }), line: 'In 3 years the water dropped 1.5 m.' },
+      { draw: P({ lv: -9, dots: [-3, -6], marks: [[-15, 'dropped 1.5 m']], note: '−0.3 each year? Too little' }), line: 'Try −0.3 each year: 3 hops get to −0.9. Too little.' },
+      { draw: P({ lv: -15, dots: [-5, -10], marks: [[-15, 'dropped 1.5 m']], note: '−1.5 ÷ 3 = −0.5' }), line: '−0.5 each year gets to −1.5. Minus ÷ plus is minus.' }]);
+  } });
+  S.push({ id: 'we5', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Try a change. Do the hops land on the mark?', false]; PV.ask(sc, shareAct(), 'learn', PV.go); } });
+  S.push({ id: 'teach4', sec: 'learn', label: 'Watch me: fractions', run: function (sc) {
+    G4.worked(sc, 'Fractions: sign first, then <em>tops and bottoms</em>.', [B('−2/3 × 3/4'), B('minus × plus = minus'), B('2 × 3 = 6, 3 × 4 = 12'), B('−6/12 = −1/2')],
+      ['Minus 2/3 times 3/4.', 'Different signs: minus.', 'Tops times tops. Bottoms times bottoms.', '6/12 is 1/2. So −1/2.'], 'Sign first. Tops times tops, bottoms times bottoms.');
+  } });
+  S.push({ id: 'we6', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['The sign first. Then tops and bottoms.', true]; PV.ask(sc, I.fmul(), 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
-  /* five changes on the trip, each a times or a divide */
-  var CH = [
-    ['The water drops about 1.2 m each year. What is the change in 5 years?', '5 × (−1.2)', -6],
-    ['It dropped 3.6 m in 3 years, the same each year. What is the change each year?', '−3.6 ÷ 3', -1.2],
-    ['At night the air cools 1.5° each hour. What is the change in 4 hours?', '4 × (−1.5)', -6],
-    ['Each boy\'s bottle loses 1/4 liter each hour. What is the change in 6 hours?', '6 × (−0.25)', -1.5],
-    ['The bus goes down 1.2 km in 0.5 hours. What is the change each hour?', '−1.2 ÷ 0.5', -2.4]
-  ], ci = 0;
-  S.push({ id: 'big', sec: 'build', label: 'Changes on the trip', run: function bigRun(sc) {
-    var o = CH[ci], hd = G4.bigHead(PIC.scene, PIC.alt, 'Five changes. A drop is below zero.'); window.__big = { ask: true }; STAGE.item();
-    PV.ask(sc, { kind: 'pad', n: o[2], max: 4, neg: true, dec: true, say: 'Change ' + (ci + 1) + ': what is it?', show: '<div class="tstory">' + o[0] + '</div>' + B(o[1] + ' = ' + Q), short: 'change ' + (ci + 1),
-      why: o[1] + ' = <b>' + sg(o[2]) + '</b>. A drop is minus.', pay: sg(o[2]) + '!' }, 'learn', function (ok) { if (!ok) { bigRun(sc); return; }
-      PV.log.product.push({ who: 'Change ' + (ci + 1), slip: o[1] + ' = ' + sg(o[2]) }); ci++; if (ci < CH.length) bigRun(sc); else PV.go(); }, hd);
-  } });
-  S.push({ id: 'oops', sec: 'build', label: 'What went wrong?', run: function (sc) {
-    PV.ask(sc, G4.shuf({ kind: 'pick', say: 'What went wrong here?', show: G4.oopsShow(PIC.dovid, 'Dovid', '−0.5 × (−0.4) = −0.2 ?'),
-      opts: ['Minus times minus is plus. It is 0.2.', 'He should add them: −0.9.', 'The point is wrong. It is −2.'], right: 0, n: 'kept the minus',
-      why: 'Same signs give plus. 5 × 4 = 20, two places: 0.2.', pay: 'Same signs: plus!' }), 'learn', function () {
-      PV.ask(sc, { kind: 'pad', n: 0.2, max: 3, neg: true, dec: true, say: 'Fix it. What is the answer?', show: B('−0.5 × (−0.4) = ' + Q), short: 'fix', why: 'Plus, and two places: <b>0.2</b>.' }, 'learn', PV.go);
-    });
-  } });
-  S.push({ id: 'mixed', sec: 'mixed', label: 'Mixed review', run: function (sc) {
-    G4.mixed(sc, [
-      { kind: 'pad', n: 2.5, max: 3, neg: true, dec: true, say: 'Add. Use − for below zero.', show: B('−1.5 + 4 = ' + Q), short: '−1.5 + 4', why: '4 − 1.5 = <b>2.5</b>.' },
-      { kind: 'pad', n: -4, max: 2, neg: true, say: 'Solve. n can be below zero.', show: B('n + 7 = 3'), short: 'n + 7 = 3', why: '3 − 7 = <b>' + sg(-4) + '</b>.' },
-      { kind: 'pad', n: 12, max: 2, say: 'What is the LCM of 4 and 6?', show: B('LCM of 4 and 6 = ' + Q), short: 'LCM 4, 6', why: 'Count by 6s: 6, 12. 4 goes into 12: <b>12</b>.' },
-      { kind: 'pad', n: 7, max: 2, say: 'What is the square root?', show: B('√49 = ' + Q), short: '√49', why: '7 × 7 = 49. <b>7</b>.' },
-      I.mul()   /* today's skill in the mixed review (MISTAKES 7) */
-    ]);
-  } });
-  G4.checkScreen(S, checkSet, box);
-  G4.done(S, { say: 'The <em>sign first</em>. Then the size.', pic: PIC.scene, alt: PIC.alt, title: 'Your trip changes', home: 'A candle gets 0.5 cm shorter each hour. What is the change in 3 hours?' }, box);
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [[PIC.scene, PIC.alt]], id: 'g7-rat8b', skill: 'I can multiply and divide positive and negative decimals and fractions.', builds: 'Times and divide with negatives', grower: { label: 'Changes found', slots: 40 }, screens: S }); });
+  G4.checkScreen(S, checkSet, bx);
+  G4.done(S, { say: 'Same signs: plus. Different signs: minus.', pic: PIC.scene, alt: PIC.alt, title: 'The water post', home: 'A tank loses 0.5 liters a day. Where was it 4 days ago?' }, bx);
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ scene: { pic: PIC.scene, alt: PIC.alt, work: true }, game: { game: 'sky-bridges', skill: 'MATH.NUM.L08.03' }, shufPicks: true, id: 'g7-rat8b', skill: 'I can multiply and divide positive and negative decimals and fractions.', builds: 'Sign rules, fractions and decimals', grower: { label: 'Years marked', slots: 24 }, reteach: reteach, screens: S }); });
 })();
