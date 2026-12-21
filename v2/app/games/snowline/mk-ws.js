@@ -35,6 +35,8 @@ const BLOCK = {
   'G7U4:fit:autograph': 'photograph also fits', 'G7U4:fit:photograph': 'autograph also fits', 'G7U7:fit:sanity': 'serenity also fits', 'G7U10:fit:loosen': 'loose is a verb too', 'G7U10:sort:quite': 'quite is not plainly a describing word',
   /* WS7: words not for our boys' cards (violence); told the lesson owner (WS6) */
   'G7U6:read:bomb': 'a weapon word', 'G7U6:sort:bomb': 'a weapon word', 'G7U6:fit:bomb': 'a weapon word', 'G7U3:read:sword': 'a weapon word', 'G7U11:read:sword': 'a weapon word', 'G7U6:read:sword': 'a weapon word', 'G7U6:sort:sword': 'a weapon word',
+  /* WS3 answer-key read (2026-12-21, Level 3): a wrong gate also makes a good sentence */
+  'G3U14:fit:dishes': 'We wash the cups after supper also fits', 'G3U14:fit:glasses': 'Zaidy wears hats nearly fits', 'G3U26:fit:pilot': 'The hero flies the plane also fits', 'G3U22:fit:redo': 'I will undo my page nearly fits',
   /* J4 fresh review 3 (2026-12-18): a decoy also fits */
   'WS28:fit:mid': 'The middle part of the day is noon also fits',
   'G4U25:fit:tickle': 'Don\u2019t trouble me! also fits',
