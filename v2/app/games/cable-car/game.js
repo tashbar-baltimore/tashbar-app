@@ -171,8 +171,13 @@
   function next() {
     var l = R.lv; if (R.done >= l.jobs) return stopDone();
     cur = B.make(l.id, R.done); typed = ''; seq++; S.item(); R.tJob = Date.now();
+    /* rev2 7: a surprise on every second stop of a trip: Rebbe's watch stopped, and he sets it by the station clock (the same skill: set the watch) */
+    var surprise = !l.boss && R.pi % 2 === 1 && R.done === 2 && (cur.kind === 'set' || cur.kind === 'read');
+    if (surprise) { var sh = (cur.h + 5) % 12 + 1; cur = { kind: 'set', h: cur.h, m: cur.m, sh: sh, sm: cur.m === 35 ? 20 : 35, surprise: true, ask: 'Set the watch to ' + cur.ans + '.',
+      say: 'Oh no! The watch stopped. The station clock says ' + cur.ans + '. Set the watch.', ans: cur.ans }; }
     var m = $('.cc-main'); m.innerHTML = jobHtml(cur); S.wire(); pose(/^(set|later|read|long)$/.test(cur.kind) ? 'watch' : 'think');
     if (l.boss) { var dk = R.done / l.jobs; $('.cc-light').style.opacity = String(0.55 + dk * 0.4); }
+    if (cur.surprise) { S.banner('<b>The watch stopped!</b>'); K.sound('game-sfx-soft-miss', 0.4); }
     if (l.jobs - R.done <= RUSH && !R.rush) {   /* the last stretch of every stop: the car is coming (no timer: it comes one step a right answer) */
       R.rush = true; document.querySelector('.cc-root').classList.add('rush'); redrawTrail();
       if (!l.boss) { S.banner('<b>The car is coming!</b>'); K.music.play('game-music-boss'); K.sound('game-sfx-glide', 0.5); } }
@@ -311,7 +316,8 @@
     var code = Q.get('skill') || '', named = (Q.get('lv') || '').split(',').map(function (x) { return B.level(x.trim()); }).filter(Boolean), rung = code ? B.rung(code) : [];
     var path = named.length ? named : rung.length ? [rung[0]] : null;
     if (path) { S.mount({ key: 'cable-car' }); ui().innerHTML = '<div class="cc-root">' + bgHtml(path[0]) + '<main class="cc-start st-card"><h1>' + esc(path[0].name) + '</h1><p>' + esc(path[0].does) + '</p><button type="button" class="st-go" id="go">Start</button></main></div>';
-      $('#go').onclick = function () { startRun(path, 0); }; return; }
+      /* rev2 1: a boy who comes from a lesson sees the story once too (it has Skip) */
+      $('#go').onclick = function () { if (seen) startRun(path, 0); else story(function () { startRun(path, 0); }); }; return; }
     S.mount({ key: 'cable-car' });
     ui().innerHTML = '<div class="cc-root">' + bgHtml({ place: 'home' }) + '<main class="cc-start st-card"><h1>The Last Cable Car</h1><p>Keep the bunk\'s trip on time.</p><button type="button" class="st-go" id="go">Start</button></main></div>';
     $('#go').onclick = function () { if (seen) map(); else story(map); };
