@@ -17,20 +17,20 @@
     else { a = R(21, 89); b = R(11, 59); if (k ? b > a - 9 : a + b > 99) continue; }
     if (a % 10 === b % 10 || SEEN.indexOf(a + ',' + b) >= 0 && t < 50) continue; return [a, b]; } };
   var NM = ['Reb Avraham', 'Shimon', 'Yehuda', 'Moshe', 'Levi'];
-  var say = function (k, a, b, nm, nm2) { return [nm + ' has ' + a + ' stones. ' + b + ' more come.', nm + ' has ' + a + ' stones. He sends ' + b + '.',
-    nm + ' has ' + a + ' stones. ' + nm2 + ' has ' + b + '. How many more has ' + nm.split(' ').pop() + '?', nm + ' needs ' + a + ' stones. He has ' + b + '. How many more?'][k]; };
+  var say = function (k, a, b, nm, nm2) { return [nm + ' has ' + a + ' stones. ' + b + ' more come.', nm + ' has ' + a + ' stones. He sends ' + b + ' away.',
+    nm + ' has ' + a + ' stones. ' + nm2 + ' has ' + b + '. How many more does ' + nm + ' have?', nm + ' needs ' + a + ' stones. He has ' + b + '. How many more?'][k]; };
   var why = function (k, a, b) { return [b + ' more came: add. ' + a + ' + ' + b + ' = <b>' + (a + b) + '</b>.', b + ' went away: take away. ' + a + ' − ' + b + ' = <b>' + (a - b) + '</b>.',
-    'How many more: take away. ' + a + ' − ' + b + ' = <b>' + (a - b) + '</b>.', 'Count up from ' + b + ' to ' + a + ', or take away: <b>' + (a - b) + '</b>.'][k]; };
+    'Count up from ' + b + ' to ' + a + ', or take away: <b>' + (a - b) + '</b>.', 'Count up from ' + b + ' to ' + a + ', or take away: <b>' + (a - b) + '</b>.'][k]; };
   var story = function (k, p, o) { o = o || {}; p = p || nums(k); var i = R(0, 3), nm = o.nm || NM[i], nm2 = NM[4 - (i === 4 ? 1 : 0)];
-    return Y2.story({ kind: k, a: p[0], b: p[1], big: BIG, say: say(k, p[0], p[1], nm, nm2), short: k + ':' + p[0] + ',' + p[1], why: why(k, p[0], p[1]) }); };
+    return Y2.story({ kind: k, a: p[0], b: p[1], big: BIG, names: [nm.split(' ').pop(), nm2], say: say(k, p[0], p[1], nm, nm2), short: k + ':' + p[0] + ',' + p[1], why: why(k, p[0], p[1]) }); };
   var I = {
     came: function () { return story(0); }, went: function () { return story(1); }, more: function () { return story(2); }, need: function () { return story(3); },
     /* the usual mistake: the story says "more", so he added */
     oops: function () { var p = nums(2), a = p[0], b = p[1], nm = ['Dovid', 'Avi', 'Eli'][R(0, 2)];
-      return { kind: 'pick', say: 'Shimon has ' + a + '. Levi has ' + b + '. How many more has Shimon? ' + nm + ' says ' + (a + b) + '. What went wrong?',
+      return { kind: 'pick', say: 'Shimon has ' + a + '. Levi has ' + b + '. How many more does Shimon have? ' + nm + ' says ' + (a + b) + '. What went wrong?',
         show: '<div class="num" style="text-align:center">' + a + ' + ' + b + ' = ' + (a + b) + ' ?</div>',
         opts: ['He added. It needs ' + a + ' − ' + b + '.', 'He took ' + (b + 10) + ' away from ' + a + '.', 'He took ' + b + ' away from ' + (a + 10) + '.'], right: 0, n: 'he added', short: 'oops ' + a + ',' + b,
-        why: 'How many more: take away. ' + a + ' − ' + b + ' = <b>' + (a - b) + '</b>, not ' + (a + b) + '.' }; }
+        why: 'How many more: count up, or take away. ' + a + ' − ' + b + ' = <b>' + (a - b) + '</b>, not ' + (a + b) + '.' }; }
   };
   var LEVELS = [
     { name: 'Came or went?', n: 2, gen: function (k) { return k ? I.went() : I.came(); } },
@@ -56,16 +56,19 @@
   } });
   S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { var it = story(1, [452, 217], { nm: 'Shimon' }); PV.nextHint = ['He sends stones away. The pile gets smaller.', false]; PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'teach2', sec: 'learn', label: 'Watch me', run: function (sc) {
-    demo(sc, 'Watch me: <em>how many more?</em>', 2, 378, 145, ['Shimon has ' + 378 + '. Levi has ' + 145 + '.', 'How many more has Shimon? Take away.', 378 + ' − ' + 145 + ' = <b>' + (378 - 145) + '</b> more.']);
+    Y2.demo(sc, 'Watch me: <em>how many more?</em>', [{ rows: [[3, 7, 8], [1, 4, 5]], labels: ['Shimon', 'Levi'], tags: true, line: 'Shimon has 378. Levi has 145.' },
+      { rows: [[3, 7, 8], [1, 4, 5]], labels: ['Shimon', 'Levi'], tags: true, line: 'Count up from 145 to 378.' }, { rows: [[3, 7, 8], [3, 7, 8]], labels: ['Shimon', 'Levi'], tags: true, line: 'Now the piles match: 145 + 233 = 378.' },
+      { rows: [[3, 7, 8], [1, 4, 5]], labels: ['Shimon', 'Levi'], tags: true, line: 'Shimon has <b>233</b> more. 378 − 145 = 233.' }]);
   } });
-  S.push({ id: 'we2', sec: 'together', label: 'Together', run: function (sc) { var it = story(2, [563, 248], { nm: 'Moshe' }); PV.nextHint = ['How many more: take away.', false]; PV.ask(sc, it, 'learn', PV.go); } });
+  S.push({ id: 'we2', sec: 'together', label: 'Together', run: function (sc) { var it = story(2, [563, 248], { nm: 'Moshe' }); PV.nextHint = ['Count up from the small pile. Or take away.', false]; PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Your turn', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
   G4.checkScreen(S, checkSet, box);
   G4.done(S, { say: 'You can solve <em>stories</em>!', pic: Y2.END.pic, alt: Y2.END.alt, title: 'The stone yard', home: 'Tell a story at home. Does it need add or take away?' }, box);
   /* TEACH IT AGAIN, ANOTHER WAY (TEACH-PRACTICE-DEEPEN 1, Y2): act it out: does the pile grow or get smaller? */
-  var reteach = function (sc, back) { var k = R(0, 1), p = nums(k);
-    PV.show(sc, STAGE.say('Let\'s do it <em>another way</em>: act it out!') + '<p class="hline">Does the pile grow? Add. Smaller? Take away.</p>');
-    PV.next('Show me', function () { PV.nextHint = [k ? 'He sends stones. The pile gets smaller.' : 'More come. The pile grows.', false]; PV.ask(sc, story(k, p), 'learn', back); });
+  var reteach = function (sc, back) { var k = R(0, 2), p = nums(k), v3 = function (v) { return [Math.floor(v / 100), Math.floor(v / 10) % 10, v % 10]; };
+    PV.show(sc, STAGE.say('Let\'s do it <em>another way</em>: act it out!') + '<p class="hline">' + ['Does the pile grow? Add.', 'Does the pile get smaller? Take away.', 'Two piles? Count up from the small one.'][k] + '</p>');
+    if (k === 2) Y2.mat({ rows: [v3(p[0]), v3(p[1])], labels: ['Shimon', 'Levi'], tags: true }); else show(p[0]);
+    PV.next('Show me', function () { PV.nextHint = [['More come. The pile grows.', 'He sends stones. The pile gets smaller.', 'Count up from the small pile.'][k], false]; PV.ask(sc, story(k, p, { nm: 'Shimon' }), 'learn', back); });
   };
   window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, scene: Y2.SCENE, reteach: reteach, grower: { label: 'Stones', slots: 20 }, id: 'g2-word2', game: { game: 'yard', skill: 'MATH.OPS.L03.10' },
     skill: 'I can tell if a story needs add or take away.', builds: 'word1: stories within 100', screens: S }); });
