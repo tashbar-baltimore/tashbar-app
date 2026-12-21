@@ -118,7 +118,7 @@
     s += '<text x="550" y="185" text-anchor="middle" font-size="54">' + o.ineq + '</text>';
     s += '<line x1="60" y1="' + y + '" x2="1040" y2="' + y + '" stroke="#3a2a1a" stroke-width="5"/>';
     for (i = 0; i <= 12; i++) { var x = TX(i), m = o.marks && o.marks[o.lo + i];
-      s += '<line x1="' + x + '" y1="' + (y - 14) + '" x2="' + x + '" y2="' + (y + 14) + '" stroke="#3a2a1a" stroke-width="4"/><text x="' + x + '" y="' + (y + 56) + '" text-anchor="middle" font-size="30" font-weight="700" fill="#3a2a1a">' + sg(o.lo + i) + '</text>';
+      s += '<line x1="' + x + '" y1="' + (y - 14) + '" x2="' + x + '" y2="' + (y + 14) + '" stroke="#3a2a1a" stroke-width="4"/><text x="' + x + '" y="' + (y + 62) + '" text-anchor="middle" font-size="40" font-weight="700" fill="#3a2a1a">' + sg(o.lo + i) + '</text>';
       if (m != null) s += '<text x="' + x + '" y="' + (y - 52) + '" text-anchor="middle" font-size="40" fill="' + (m ? '#1f8a3a' : '#c0321a') + '">' + (m ? '✓' : '✗') + '</text>';
       if (o.tap) s += '<g data-tk="' + (o.lo + i) + '" style="cursor:pointer;pointer-events:auto"><rect x="' + (x - 34) + '" y="' + (y - 80) + '" width="68" height="160" fill="#fff" fill-opacity="0.01"/></g>'; }
     if (X != null && o.dir) { var end = o.dir > 0 ? 1060 : 40;
