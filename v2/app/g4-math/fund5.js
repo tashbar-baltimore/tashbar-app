@@ -23,7 +23,7 @@
   /* digits as he writes them: no zeros in front, a comma before the thousands */
   F5.shown = function (d) { var s = '', lead = true; for (var i = 0; i < 6; i++) { if (lead && !d[i] && i < 5) { s += ' '; continue; } lead = false; s += d[i]; } return s; };
   var css = function () { if ($('#f5css')) return; var s = document.createElement('style'); s.id = 'f5css'; s.textContent =
-    '.f5-b{position:absolute;left:2%;right:2%;top:27%;bottom:2.5%;background:rgba(255,252,242,.95);border:3px solid #8a6a3a;border-radius:12px;box-shadow:0 4px 12px rgba(0,0,0,.3);display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:auto;overflow:hidden}' +
+    '.f5-b{position:absolute;left:2%;right:2%;top:27%;bottom:2.5%;background:rgba(255,252,242,.95);border:3px solid #8a6a3a;border-radius:12px;box-shadow:0 4px 12px rgba(0,0,0,.3);display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:minmax(0,1fr);overflow:hidden}' +
     '.f5-c{display:flex;flex-direction:column;align-items:stretch;border-left:2px dashed #d9c79e;min-width:0;padding:0 1px}.f5-c:first-child{border-left:0}' +
     '.f5-c.cm{border-left:4px solid #8a6a3a}.f5-c.glow{background:rgba(255,214,64,.5)}.f5-c.dim{opacity:.35}' +
     '.f5-h{font:800 clamp(8px,1.15vw,15px)/1.15 system-ui,sans-serif;color:#5a3e1b;text-align:center;white-space:nowrap;padding:2px 0;border-bottom:2px solid #e8dcc0}' +
@@ -32,7 +32,7 @@
     '.f5-st{flex:1;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:2px;min-height:0;background:none;border:0;padding:2px;cursor:default}' +
     '.f5-st.tap{cursor:pointer}.f5-st.tap:hover{background:rgba(31,122,255,.12)}' +
     '.f5-st i{display:block;width:clamp(9px,1.75vw,23px);aspect-ratio:1;border-radius:50%;box-shadow:inset 0 -2px 0 rgba(0,0,0,.25),0 1px 1px rgba(0,0,0,.25)}' +
-    '.f5-st i.new{animation:f5in .4s ease-out}.f5-st.over{background:rgba(224,69,43,.18)}.f5-st.moved{opacity:.28}' +
+    '.f5-st i.new{animation:f5in .4s ease-out}.f5-b.r3 .f5-st i{width:clamp(6px,1.15vw,15px)}.f5-b.r3 .f5-d{font-size:clamp(11px,1.6vw,22px)}.f5-st.over{background:rgba(224,69,43,.18)}.f5-st.moved{opacity:.28}' +
     '.f5-st i.k0{background:#1f8a8a}.f5-st i.k1{background:#8a5cc8}.f5-st i.k2{background:#d0533c}.f5-st i.k3{background:#2e9a5a}.f5-st i.k4{background:#4a8fd8}.f5-st i.k5{background:#e0a020}' +
     '.f5-d{font:900 clamp(13px,2.3vw,30px)/1.1 system-ui,sans-serif;color:#1d3b6a;text-align:center;border-top:2px solid #e8dcc0;min-height:1.15em;position:relative}' +
     '.f5-c:nth-child(3) .f5-d.cmd::after{content:",";position:absolute;right:-.12em}' +
@@ -45,7 +45,7 @@
     document.head.appendChild(s); };
   /* the board: o.rows (1 or 2 rows of 6 digits), o.names, o.glow, o.dim, o.digits, o.mark, o.tap ('add' | 'take' | 'col' | 'row0'), o.fresh {row: [cols]} */
   F5.board = function (o) {
-    var host = $('#pvspots'); if (!host) return; css(); var rows = o.rows || [[0, 0, 0, 0, 0, 0]], h = '<div class="f5-b" id="f5b">';
+    var host = $('#pvspots'); if (!host) return; css(); var rows = o.rows || [[0, 0, 0, 0, 0, 0]], h = '<div class="f5-b' + (rows.length > 2 ? ' r3' : '') + '" id="f5b">';
     var showD = function (r) { return o.digits === true || (Array.isArray(o.digits) && o.digits.indexOf(r) >= 0); };
     for (var c = 0; c < 6; c++) {
       var cls = 'f5-c' + (c === 3 ? ' cm' : '') + ((o.glow || []).indexOf(c) >= 0 ? ' glow' : '') + ((o.dim || []).indexOf(c) >= 0 ? ' dim' : '') + (o.mark && o.mark.c === c ? ' ring' : '');
@@ -137,6 +137,29 @@
     return it;
   };
 
+  /* COMPARE (pv5c): o = { a, b, names, say, short, why, pay }. Two rows on the board. He taps the first place (from the left) where
+     the two rows are different, then the sign. A place that is the same gives a line, not a miss; the sign decides. */
+  F5.cmp = function (o) {
+    var A = F5.dig(o.a), Bd = F5.dig(o.b), w = o.a < o.b ? 0 : o.a === o.b ? 1 : 2, place = [0, 1, 2, 3, 4, 5].filter(function (c) { return A[c] !== Bd[c]; })[0];
+    var it = { kind: 'scene', act: true, drawn: 1, n: ['<', '=', '>'][w], say: o.say, short: o.short || F(o.a) + ' ? ' + F(o.b), why: o.why || F5.whyCmp(o.a, o.b), pay: o.pay };
+    it.draw = function (sc, head, finish, quiet) { var got = place == null, names = o.names || ['Top', 'Bottom'];
+      PV.show(sc, head + STAGE.say(it.say) + '<div class="num" style="text-align:center;font-size:clamp(24px,3vw,36px)">' + F(o.a) + ' <span style="color:#e0452b">?</span> ' + F(o.b) + '</div>' +
+        '<div class="runline f5-run" id="rl"></div><div style="display:' + (got ? 'flex' : 'none') + ';gap:12px;justify-content:center" id="f5sg">' +
+        ['&lt;', '=', '&gt;'].map(function (t, i) { return '<button class="trade" data-f5sg="' + i + '" style="font-size:30px;padding:8px 26px" aria-label="' + ['less than', 'equal to', 'more than'][i] + '">' + t + '</button>'; }).join('') + '</div>');
+      var draw = function () { F5.board({ rows: [A, Bd], names: names, digits: true, tap: got ? '' : 'col', glow: got && place != null ? [place] : [] });
+        $('#rl').innerHTML = quiet && !got ? '' : got ? (place != null ? 'The ' + F5.NAME[place] + ': ' + A[place] + ' and ' + Bd[place] + '. Tap the sign.' : 'Every place is the same. Tap the sign.') : 'Start at the left. Tap the first place that is different.';
+        $$('#f5b [data-f5c]').forEach(function (e) { e.onclick = function () { var c = +e.dataset.f5c;
+          if (c !== place) { PV.info(A[c] === Bd[c] ? 'Both have ' + A[c] + ' there. Look one place to the right.' : 'Start at the left. A place before it is different.'); return; }
+          got = true; $('#f5sg').style.display = 'flex'; tone(6); draw(); }; }); };
+      $$('#f5sg [data-f5sg]').forEach(function (e) { e.onclick = function () { $$('#f5sg [data-f5sg]').forEach(function (x) { x.disabled = true; }); finish(+e.dataset.f5sg === w, ['<', '=', '>'][+e.dataset.f5sg], e, it.why); }; });
+      draw(); };
+    it.auto = function (wrong) { if (place != null) $('#f5b [data-f5c="' + place + '"]').click(); $('#f5sg [data-f5sg="' + (wrong ? (w + 1) % 3 : w) + '"]').click(); };
+    return it;
+  };
+  F5.whyCmp = function (a, b) { var A = F5.dig(a), Bd = F5.dig(b), c = [0, 1, 2, 3, 4, 5].filter(function (k) { return A[k] !== Bd[k]; })[0];
+    if (c == null) return 'Every place is the same: <b>' + F(a) + ' = ' + F(b) + '</b>.';
+    var big = A[c] > Bd[c];
+    return 'From the left, the first place that is different is the ' + F5.NAME[c] + ': ' + A[c] + ' and ' + Bd[c] + '. So <b>' + F(a) + (big ? ' &gt; ' : ' &lt; ') + F(b) + '</b>.'; };
   /* WATCH ME on the board: steps [{ rows, names, glow, digits, mark, line }], each shows by itself */
   F5.demo = function (sc, title, steps, end) {
     PV.show(sc, '<p class="demo-mine">My turn. Just watch.</p>' + STAGE.say(title) + '<ol class="demo" id="dmo"></ol>'); $('#nav').innerHTML = ''; var k = 0;

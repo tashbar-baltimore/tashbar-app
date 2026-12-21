@@ -14,9 +14,11 @@ Spec: `docs/v2-all/MATH-FINISH-PROMPT.md` section 4 (lesson shape 1b of `docs/TE
 
 - pv5b rebuilt the same way: Watch me 10 times (243 → 2,430, discs one place left), Together 352; Watch me ÷ 10 (4,500 → 450), Together 7,300; short try 6 (5 acts), check 6 (4 acts, incl. 10 × 305 written 3,500); the same digit in two places (10 or 100 times); own reteach (a two-row place chart). mistakes 0; Done at 1366 and 390, reteach path plays.
 
+- pv5c rebuilt: F5.cmp (two classes' rows; he taps the first place that is different, then the sign). Watch me more digits (98,450 vs 102,300), Together 210,400 vs 89,750; Watch me same digits (352,418 vs 357,094), Together 641,280 vs 614,920; short try 6 (all acts), check 6 (all acts, incl. "9 beats 1"); own reteach (line them up on the right). mistakes 0; Done at 1366 and 390.
+
 ## Exact next step
 1. (done) pv5b.
-2. pv5c (compare and order: two rows, tap the first place that differs, then the bigger; order three), pv5d (round: the round kind on a number line + the board), each with own reteach.
+2. (pv5c done) pv5d (round: the round kind on a number line + the board), each with own reteach.
 3. Change their test entries to minPaid 9, product 0; mistakes.js; play 1366/390; a fresh review of the unit (feel and pair 4+) saved in docs/v2-gallery/reviews/l45-pv.json.
 
 ## Checks

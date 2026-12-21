@@ -1,89 +1,91 @@
 /* v2/app/g4-math/pv5c.js: Grade 4 Math, compare and order numbers to 1,000,000 (MATH.PV.L05.04; Harcourt Grade 4: compare, order, round).
    I can compare and order big numbers. Builds on g4-math pv5a (reading big numbers) and pv5b (each place is 10 times the next); g2-math pv3 compared to 1,000.
-   Story: the school's million-penny drive; each grade's jar count goes on the chart. Rules: more digits is bigger; same digits, compare from the left.
-   Big moment: put the jars in order, three rounds. Shared pieces: g4.js. */
+   Teach, practice, deepen (docs/TEACH-PRACTICE-DEEPEN.md 1b, seat L-45-PV 2026-12-21): the lesson teaches and checks; its game does the practice.
+   The world (fund5.js): the new shul's building fund board. Each class's total goes on the board in its own row.
+   One move: start at the left; the first place that is different decides (F5.cmp: he taps that place, then the sign).
+   Two ways, each a Watch me then a Together:
+     more digits: 102,300 has a disc in the hundred thousands; 98,450 has none there, so 102,300 is more (even though 9 > 1).
+     same number of digits: 352,418 and 357,094 are the same until the thousands: 7 > 2.
+   Deepen: put three totals in order (rank, with the three rows on the board); tap every total more than a goal.
+   The mistake taught head-on (check): "98,450 is more, because 9 is more than 1" (he looked at the first digit, not the first place).
+   Teach it again another way (L.reteach): line the numbers up on the right, one under the other; the longer one sticks out on the left.
+   Game half: The Builders' Yard (half.js, until G-SKI has a Grade 4 level). */
 (function () {
-  var R = PV.rnd, F = PV.fmt, B = G4.big;
-  var PIC = { scene: '/pics/core-math-alg0501-today.webp', alt: 'A boy drops a coin into the next of a row of jars that each hold a little more', chaim: '/pics/core-f-cast-chaim.webp', dovid: '/pics/core-f-cast-dovid.webp', eli: '/pics/core-f-cast-eli.webp' };
-  var near = function (n, k) { var s = String(n).split(''), L = s.length, q = R(1, Math.min(k || 4, L - 1)); var d = +s[q], e = R(0, 9); while (e === d) e = R(0, 9); s[q] = String(e); return +s.join(''); };
-  var six = function () { return R(100000, 999999); }, five = function () { return R(10000, 99999); };
+  var R = PV.rnd, F = PV.fmt, D = F5.dig;
+  var END = { pic: '/pics/core-math-pv0501-today.webp', alt: 'Two boys look up at the fund board beside the new shul being built' };
+  var NAMES = ['Shimon', 'Yehuda', 'Avrumi', 'Tzvi', 'Naftali', 'Moishe', 'Ari', 'Binyomin'];
+  var CL = ['4A', '4B', '4C', '5A', '5B', '5C'];
+  /* change one digit of n (place 1 to k from the left), so the two numbers are close */
+  var near = function (n, k) { var s = String(n).split(''), L = s.length, q = R(1, Math.min(k || 4, L - 1)), d = +s[q], e = R(0, 9); while (e === d) e = R(0, 9); s[q] = String(e); return +s.join(''); };
+  var six = function () { return R(100000, 999999); };
+  var two = function () { var i = R(0, CL.length - 2); return ['Class ' + CL[i], 'Class ' + CL[i + 1]]; };
   var I = {
-    sign: function (p) { var a = p ? p[0] : PV.pick([six, five])(), b = p ? p[1] : (R(0, 5) ? near(a) : a); return { kind: 'sign', a: a, b: b, n: a > b ? '>' : a < b ? '<' : '=', say: 'Tap the right sign.', short: F(a) + ' ? ' + F(b) }; },
-    len: function () { var a = R(90000, 99999), b = R(100000, 109999); if (R(0, 1)) { var t = a; a = b; b = t; } return { kind: 'sign', a: a, b: b, n: a > b ? '>' : '<', say: 'Tap the right sign.', short: F(a) + ' ? ' + F(b) }; },
-    rank: function () { var a = six(), ns = [a]; while (ns.length < 4) { var x = near(a, 3); if (ns.indexOf(x) < 0) ns.push(x); } return { kind: 'rank', nums: ns, say: 'Tap from <em>smallest</em> to <em>biggest</em>.', short: 'order ' + ns.map(F).join(', '), why: 'Count the digits, then go left to right until a place differs. In order: <b>' + ns.slice().sort(function (x, y) { return x - y; }).map(F).join(' &lt; ') + '</b>.' }; },
-    more: function () { var t = R(2, 8) * 100000 + R(0, 9) * 10000, cs = []; while (cs.length < 6) { var x = t + R(-60000, 60000); x = Math.max(100000, x); if (cs.indexOf(x) < 0 && x !== t) cs.push(x); }
+    /* same number of digits, close */
+    cmp: function (a, b) { a = a || six(); b = b || near(a, 5); return F5.cmp({ a: a, b: b, names: two(), say: 'Which class gave more? Find the place that decides.', short: F(a) + ' ? ' + F(b) }); },
+    /* more digits: a big-looking 5-digit number against a 6-digit one */
+    len: function () { var a = R(70000, 99999), b = R(100000, 199999); if (R(0, 1)) { var t = a; a = b; b = t; } return F5.cmp({ a: a, b: b, names: two(), say: 'Which class gave more? Find the place that decides.', short: F(a) + ' ? ' + F(b) }); },
+    /* order three totals (the rows are on the board) */
+    rank: function () { var a = six(), ns = [a]; while (ns.length < 3) { var x = near(a, 3); if (ns.indexOf(x) < 0) ns.push(x); }
+      if (R(0, 1)) ns[R(0, 2)] = R(60000, 99999);   /* sometimes one total has fewer digits */
+      var nm = ['Class 4A', 'Class 4B', 'Class 4C'];
+      return { kind: 'rank', nums: ns, act: true, say: 'Tap the totals from <em>smallest</em> to <em>biggest</em>.', short: 'order ' + ns.map(F).join(', '),
+        keepDraw: function () { F5.board({ rows: ns.map(D), names: nm, digits: true }); },
+        why: 'Start at the left of each row. Fewer digits is smaller. Then the first place that is different: <b>' + ns.slice().sort(function (x, y) { return x - y; }).map(F).join(' &lt; ') + '</b>.' }; },
+    /* tap every total more than a goal */
+    more: function () { var t = R(2, 8) * 100000 + R(0, 9) * 10000, cs = []; while (cs.length < 5) { var x = t + R(-60000, 60000); x = Math.max(70000, x); if (cs.indexOf(x) < 0 && x !== t) cs.push(x); }
       var find = cs.filter(function (x) { return x > t; }); if (!find.length || find.length === cs.length) return I.more();
-      return { kind: 'findall', cards: cs.map(F), find: find.map(F), say: 'Tap every number more than ' + F(t) + '.', short: 'more than ' + F(t), why: 'Compare each one with ' + F(t) + ' from the left. More than it: <b>' + find.map(F).join(', ') + '</b>.' }; },
-    most: function () { var a = six(), ns = [a]; while (ns.length < 3) { var x = near(a, 4); if (ns.indexOf(x) < 0) ns.push(x); } var mx = Math.max.apply(null, ns);
-      return { kind: 'pick', say: 'Which jar has the most pennies?', opts: ns.map(F), right: ns.indexOf(mx), n: F(mx), short: 'most of ' + ns.map(F).join(', '), why: (function () { var o2 = ns.slice().sort(function (x, y) { return y - x; }); return PV.whyCmp(o2[0], o2[1]) + ' <b>' + F(mx) + '</b> is the most.'; })() }; }
+      return { kind: 'findall', cards: cs.map(F), find: find.map(F), say: 'The goal is ' + F(t) + '. Tap every total more than it.', short: 'more than ' + F(t),
+        keepDraw: function () { F5.board({ rows: [D(t)], names: ['Goal'], digits: true }); },
+        why: 'Compare each total with ' + F(t) + ', from the left. More than the goal: <b>' + find.map(F).join(', ') + '</b>.' }; },
+    /* the usual mistake: the first digit, not the first place */
+    oops: function () { var sm = R(80000, 99999), bg = R(100000, 149999), nm = NAMES[R(0, NAMES.length - 1)], up = R(0, 1), a = up ? bg : sm, b = up ? sm : bg;
+      return F5.cmp({ a: a, b: b, names: two(), say: nm + ' says ' + F(sm) + ' is more: ' + String(sm)[0] + ' beats 1. Check on the board.', short: 'oops ' + F(a) + ' ? ' + F(b),
+        why: F(bg) + ' has a disc in the hundred thousands. ' + F(sm) + ' has none there. So <b>' + F(a) + (up ? ' &gt; ' : ' &lt; ') + F(b) + '</b>. Look at the first place, not the first digit.' }); }
   };
   var LEVELS = [
-    { name: 'Level 1: which is more?', n: 4, gen: function (k) { return [I.len, function () { return I.sign(); }, I.most, function () { return I.sign(); }][k](); } },
-    { name: 'Level 2: put them in order', n: 4, gen: function (k) { return [I.rank, function () { return I.sign(); }, I.more, I.rank][k](); } },
-    { name: 'Level 3: close numbers', n: 4, gen: function (k) { return [function () { var a = six(); return I.sign([a, near(a, 5)]); }, I.more, I.rank, I.len][k](); } }
+    { name: 'Which is more?', n: 2, gen: function (k) { return k ? I.cmp() : I.len(); } },
+    { name: 'In order', n: 2, gen: function (k) { return k ? I.more() : I.rank(); } },
+    { name: 'Close totals', n: 2, gen: function (k) { var a = six(); return k ? I.rank() : I.cmp(a, near(a, 5)); } }
   ];
-  var checkSet = function () { return [I.sign(), I.len(), I.rank(), I.most(), I.sign(), I.more()]; };
+  var checkSet = function () { return [I.cmp(), I.len(), I.rank(), I.oops(), I.cmp(), I.more()]; };
   var S = [], box = { stars: 1 };
-  S.push({ id: 'hook', sec: 'warm', label: 'The million-penny drive', run: function (sc) {
-    PV.show(sc, STAGE.say('Who has <em>more</em>?') + '<img src="' + PIC.scene + '" alt="' + PIC.alt + '" style="display:block;max-width:100%;max-height:150px;margin:0 auto 6px;border-radius:12px">' +
-      PV.pair([{ text: 'Our side: <b>98,450</b> pennies' }, { text: 'The other side: <b>102,300</b>' }], '98,450 has big digits. But who has more?', 'The question'));
-    PV.next('Let\'s see');
+  S.push({ id: 'hook', sec: 'warm', label: 'Today', run: function (sc) {
+    PV.show(sc, STAGE.say('Today: which number is <em>more</em>?') + '<p class="hline">Each class puts its total on the board.</p>');
+    F5.board({ rows: [D(98450), D(102300)], names: ['Class 4A', 'Class 4B'], digits: true }); PV.next('Let\'s start');
   } });
-  S.push({ id: 'hookb', sec: 'warm', label: 'The million-penny drive', run: function (sc) {
-    PV.ask(sc, { kind: 'pick', say: 'Which side has more pennies?', show: B('98,450 &nbsp; or &nbsp; 102,300'), opts: ['Ours: it starts with 9', '102,300: more digits', 'They are the same'], right: 1, n: '102,300',
-      why: '102,300 has 6 digits. 98,450 has only 5. <b>102,300</b> is more.', pay: 'More digits, more pennies!' }, 'learn', PV.go);
-  } });
+  /* warm-up: compare to 1,000 (Grade 2-3) */
   S.push({ id: 'review1', sec: 'warm', label: 'Warm-up', run: function (sc) {
-    PV.ask(sc, { kind: 'sign', a: 645, b: 654, n: '<', say: 'Warm-up! Tap the right sign.', pay: '645 < 654!' }, 'learn', PV.go);
+    PV.ask(sc, { kind: 'sign', a: 645, b: 654, n: '<', say: 'Warm-up. Tap the right sign.', why: '6 hundreds in both. 4 tens and 5 tens: <b>645 &lt; 654</b>.', pay: '645 < 654!' }, 'learn', PV.go);
   } });
-  S.push({ id: 'review2', sec: 'warm', label: 'Warm-up', run: function (sc) {
-    PV.ask(sc, { kind: 'pad', n: 7300, max: 7, say: 'Warm-up! What is 10 × 730?', show: B('10 × 730 = <span style="color:#e0452b">?</span>'), why: 'Every digit moves one place left: <b>7,300</b>.', pay: '7,300!' }, 'learn', PV.go);
+  S.push({ id: 'teach1', sec: 'learn', label: 'Watch me: more digits', run: function (sc) { var G = ['Class 4A', 'Class 4B'], a = D(98450), b = D(102300);
+    F5.demo(sc, 'Watch me compare <em>98,450</em> and <em>102,300</em>.', [
+      { rows: [a, b], names: G, digits: true, line: '98,450 starts with a 9. But look at the places.' },
+      { rows: [a, b], names: G, digits: true, glow: [0], line: 'Start at the left. 4B has a disc of 100,000. 4A has none.' },
+      { rows: [a, b], names: G, digits: true, glow: [0], line: 'That place decides. <b>98,450 &lt; 102,300</b>.' }]);
   } });
-  S.push({ id: 'teach1', sec: 'learn', label: 'Learn: count the digits', run: function (sc) {
-    G4.worked(sc, 'First, <em>count the digits</em>.', B('99,999 &nbsp; &lt; &nbsp; 100,000'),
-      ['99,999 has 5 digits.', '100,000 has 6 digits.', 'More digits means a bigger number.', 'So 100,000 is more, even with all those 9s.'], 'More digits: bigger.');
+  S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Start at the 100,000 column. Is it the same in both rows?', false];
+    var it = F5.cmp({ a: 210400, b: 89750, names: ['Class 4C', 'Class 5A'], say: 'Which class gave more? Find the place that decides.' }); it.pay = '210,400 > 89,750!'; PV.ask(sc, it, 'learn', PV.go); } });
+  S.push({ id: 'teach2', sec: 'learn', label: 'Watch me: same digits', run: function (sc) { var G = ['Class 5B', 'Class 5C'], a = D(352418), b = D(357094);
+    F5.demo(sc, 'Watch me compare <em>352,418</em> and <em>357,094</em>.', [
+      { rows: [a, b], names: G, digits: true, glow: [0], line: '3 and 3: the same. Go right.' },
+      { rows: [a, b], names: G, digits: true, glow: [1], line: '5 and 5: the same. Go right.' },
+      { rows: [a, b], names: G, digits: true, glow: [2], line: '2 and 7: different! 7 thousands is more.' },
+      { rows: [a, b], names: G, digits: true, glow: [2], line: 'That place decides. <b>352,418 &lt; 357,094</b>.' }]);
   } });
-  S.push({ id: 'teach2', sec: 'learn', label: 'Learn: from the left', run: function (sc) {
-    G4.worked(sc, 'Same digits? Compare <em>from the left</em>.', B('352,<span style="color:#e0452b">4</span>18 &nbsp; ? &nbsp; 352,<span style="color:#e0452b">1</span>89'),
-      ['Line them up: both have 6 digits.', 'Hundred thousands: 3 and 3. Same. Go right.', 'Ten thousands, thousands: same. Go right.', 'Hundreds: 4 is more than 1. So 352,418 > 352,189.'], 'The first place that differs decides.');
-  } });
-  S.push({ id: 'teach3', sec: 'learn', label: 'Learn: put in order', run: function (sc) {
-    G4.worked(sc, 'To order, find the <em>first different place</em>.', B('48,210 · 48,120 · 48,201'),
-      ['All start with 48. Look at the hundreds.', '48,120 has 1 hundred: the smallest.', '48,210 and 48,201: look at the tens.', '48,120 < 48,201 < 48,210.'], 'Smallest to biggest: 48,120 < 48,201 < 48,210.');
-  } });
-  S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Go left to right until a digit differs.', false]; var it = I.sign([352481, 352418]); it.pay = '352,481 > 352,418!'; PV.ask(sc, it, 'learn', PV.go); } });
-  S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['Count the digits first.', true];
-    PV.ask(sc, { kind: 'who', say: '89,999 or 102,000: which is more?', show: B('89,999 &nbsp; or &nbsp; 102,000'),
-      opts: [{ name: 'Dovid', say: '89,999. It starts with an 8.', pic: PIC.dovid }, { name: 'Chaim', say: '102,000. It has more digits.', pic: PIC.chaim }, { name: 'Eli', say: '89,999. It has more 9s.', pic: PIC.eli }], right: 1,
-      why: '102,000 has 6 digits; 89,999 has 5. <b>102,000</b> is more. Count the digits first, not the 9s.', pay: 'Chaim counted the digits!' }, 'learn', PV.go);
-  } });
-  S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Find the first place that differs.', true]; PV.ask(sc, I.rank(), 'learn', PV.go); } });
-  S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Check each one against the target.', true]; PV.ask(sc, I.more(), 'learn', PV.go); } });
-  S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
-  var ROUNDS = [[[48215, 48512, 45821, 48152], 'Grades 1-4'], [[103456, 130456, 103465, 100346], 'Grades 5-8'], [[251003, 250013, 251030, 215030], 'The whole school, weeks 1-4'], [[700070, 700700, 707000, 770000], 'The teachers'], [[99999, 100001, 99990, 100010], 'The office']], ri = 0;
-  S.push({ id: 'big', sec: 'build', label: 'Line up the jars', run: function bigRun(sc) {
-    var o = ROUNDS[ri]; window.__big = { ask: true }; STAGE.item();
-    var it = { kind: 'rank', nums: o[0].slice(), say: o[1] + ': smallest to biggest.', pay: 'The jars are in order!', why: 'In order: <b>' + o[0].slice().sort(function (x, y) { return x - y; }).map(F).join(' &lt; ') + '</b>.' };
-    PV.ask(sc, it, 'learn', function (ok) { if (!ok) { bigRun(sc); return; } var s = o[0].slice().sort(function (x, y) { return x - y; }); PV.log.product.push({ who: o[1], slip: F(s[0]) + ' … ' + F(s[3]) }); ri++; if (ri < ROUNDS.length) bigRun(sc); else PV.go(); },
-      G4.bigHead(PIC.scene, PIC.alt, 'Line up the penny jars for the chart.'));
-  } });
-  S.push({ id: 'oops', sec: 'build', label: 'What went wrong?', run: function (sc) {
-    PV.ask(sc, { kind: 'pick', say: 'Dovid wrote 7,980 > 12,045.', show: G4.oopsShow(PIC.dovid, 'Dovid', '7,980 > 12,045 ?'),
-      opts: ['12,045 has more digits.', '7 is more than 1, so yes.', 'They are equal.'], right: 0, n: 'more digits',
-      why: 'He compared the first digits, but the numbers have different lengths. 12,045 is bigger.', pay: 'Count the digits first!' }, 'learn', function () {
-      var it = I.sign([7980, 12045]); it.say = 'Fix it. Tap the right sign.'; PV.ask(sc, it, 'learn', PV.go);
-    });
-  } });
-  S.push({ id: 'mixed', sec: 'mixed', label: 'Mixed review', run: function (sc) {
-    G4.mixed(sc, [
-      { kind: 'pad', n: 52000, max: 7, say: 'What is 10 × 5,200?', show: B('10 × 5,200 = <span style="color:#e0452b">?</span>'), why: 'Every digit moves left: <b>52,000</b>.' },
-      I.sign(),   /* P4 (M7): one question of today's skill, made fresh */
-      { kind: 'col', op: '+', a: 4587, b: 3696, n: 8283, say: 'Add in columns.', why: '4,587 + 3,696 = <b>8,283</b>.' },
-      { kind: 'chart', n: 300450, places: 6, say: 'Write the number.', show: '<div class="order" style="font-size:24px">three hundred thousand, four hundred fifty</div>', why: '300, comma, 450: <b>300,450</b>.' },
-      { kind: 'pad', n: 9, say: 'What is 81 ÷ 9?', show: B('81 ÷ 9 = <span style="color:#e0452b">?</span>'), why: '9 × 9 = 81: <b>9</b>.' }
-    ]);
-  } });
+  S.push({ id: 'we2', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Both start with 6. Go one place right.', false];
+    var it = F5.cmp({ a: 641280, b: 614920, names: ['Class 4A', 'Class 4B'], say: 'Which class gave more? Find the place that decides.' }); it.pay = '641,280 > 614,920!'; PV.ask(sc, it, 'learn', PV.go); } });
+  S.push({ id: 'practice', sec: 'practice', label: 'Your turn', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
   G4.checkScreen(S, checkSet, box);
-  G4.done(S, { say: 'Count the digits, then <em>from the left</em>!', pic: PIC.scene, alt: PIC.alt, title: 'Your penny chart', home: 'Look at two prices of cars or houses in an ad. Which is more? How do you know?' }, box);
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [['/pics/core-math-alg0501-today.webp', 'A boy drops a coin into a row of jars'], ['/pics/g2m-coin-penny.webp', 'A real penny']], id: 'g4-pv5c', skill: 'I can compare and order big numbers.', builds: 'Reading big numbers, and how a digit grows one place left', grower: { label: 'Pennies counted', slots: 40 }, screens: S }); });
+  G4.done(S, { say: 'You can compare <em>big numbers</em>!', pic: END.pic, alt: END.alt, title: 'The fund board', home: 'Find two big numbers at home. Which is more? Show the place that decides.' }, box);
+  /* TEACH IT AGAIN, ANOTHER WAY: no discs. Write them one under the other, lined up on the right. The longer one sticks out on the left. */
+  var reteach = function (sc, back) { var a = R(80000, 99999), b = R(100000, 199999), sa = F(a), sb = F(b);
+    var col = '<pre style="font:800 34px/1.25 ui-monospace,Menlo,monospace;text-align:right;display:inline-block;margin:8px auto;padding:8px 16px;background:#fffdf5;border:2px solid #c9b48e;border-radius:12px">' +
+      ' ' + sa + '\n<span style="color:#e0452b">' + sb[0] + '</span>' + sb.slice(1) + '</pre>';
+    PV.show(sc, STAGE.say('Let\'s <em>learn it again</em>. Another way: line them up.') + '<div style="text-align:center">' + col + '</div>' +
+      '<p class="hline">Line them up on the right. ' + sb + ' sticks out on the left. It is more.</p>');
+    PV.next('Your turn', function () { var c = six(), d = near(c, 4); PV.nextHint = ['Line them up. Go left to right. Find the first place that is different.', false];
+      PV.ask(sc, { kind: 'sign', a: c, b: d, n: c > d ? '>' : '<', say: 'Tap the right sign.', short: 'line up ' + F(c) + ' ? ' + F(d), why: F5.whyCmp(c, d) }, 'learn', back); });
+  };
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, scene: F5.SCENE, reteach: reteach, id: 'g4-pv5c', game: { game: 'yard', skill: 'MATH.PV.L05.04' }, skill: 'I can compare and order big numbers.', builds: 'Reading big numbers, and 10 times',
+    grower: { label: 'Totals checked', slots: 20 }, screens: S }); });
 })();
