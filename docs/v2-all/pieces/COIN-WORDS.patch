@@ -1,0 +1,66 @@
+diff --git a/v2/app/g1-math/coins.js b/v2/app/g1-math/coins.js
+index 9dbe9511e..f1de60d86 100644
+--- a/v2/app/g1-math/coins.js
++++ b/v2/app/g1-math/coins.js
+@@ -34,7 +34,7 @@
+   S.push({ id: 'teach1', sec: 'learn', label: 'Watch me count', run: function (sc) {
+     var cs = [10, 10, 5, 1, 1], st = [{ f: function () { M.drawCoins(cs); }, line: 'A dime is 10¢. A nickel is 5¢. A penny is 1¢.' }], t = 0;
+     cs.forEach(function (v, i) { t += v; var tg = cs.map(function (c, j) { return j <= i ? cs.slice(0, j + 1).reduce(function (a, b) { return a + b; }, 0) : null; });
+-      st.push({ f: function () { M.drawCoins(cs, tg); }, line: (i === 0 ? 'Biggest first. ' : '') + t + '.', wait: 900 }); });
++      st.push({ f: function () { M.drawCoins(cs, tg); }, line: (i === 0 ? 'Start with the coins worth the most. ' : '') + t + '.', wait: 900 }); });
+     st.push({ f: function () { M.drawCoins(cs, [10, 20, 25, 26, 27]); }, line: '5 coins, but <b>27¢</b>.' });
+     M.watch(sc, 'Watch me <em>count coins</em>.', st);
+   } });
+@@ -48,7 +48,7 @@
+   S.push({ id: 'we2', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Dime, nickel, then pennies. Stop at the price.', false]; PV.ask(sc, M.pay(17, FRUIT[1]), 'learn', PV.go); } });
+   S.push({ id: 'practice', sec: 'practice', label: 'Your turn', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
+   G4.checkScreen(S, checkSet, box);
+-  G4.done(S, { say: 'I can count <em>coins</em>!', pic: PIC.end, alt: PIC.endAlt, title: 'The market', home: 'Count the coins in a pocket at home, biggest first.' }, box);
++  G4.done(S, { say: 'I can count <em>coins</em>!', pic: PIC.end, alt: PIC.endAlt, title: 'The market', home: 'Count the coins in a pocket at home. Start with the coins worth the most.' }, box);
+   /* TEACH IT AGAIN, ANOTHER WAY (F3): dimes alone are counting by tens; then pennies one at a time are counting by ones */
+   var reteach = function (sc, back) { var g = M.again(back);
+     M.watch(sc, 'Let\'s count tens, then ones.', [
+diff --git a/v2/app/games/market/bank.js b/v2/app/games/market/bank.js
+index 9fd3b18b5..f1aa7885b 100644
+--- a/v2/app/games/market/bank.js
++++ b/v2/app/games/market/bank.js
+@@ -68,7 +68,7 @@
+     set.forEach(function (c) { var k = cs.filter(function (x) { return x === c; }); if (k.length) { out = out.concat(groups(k).map(function (g) { return g.replace(/(\d+)/g, function (d) { return String(+d + t); }); })); t += k.length * CV[c]; }
+       else if (t < n && c !== 'p') out.push(t ? 'A ' + CN[c] + ' would make ' + (t + CV[c]) + '¢. Too much!' : 'A ' + CN[c] + ' is ' + CV[c] + '¢. Too much for ' + n + '¢!'); });
+     out.push('Stop at ' + n + '¢.'); return out; }
+-  function countSteps(cs) { return ['Biggest first.'].concat(groups(cs.slice().sort(function (a, b) { return CV[b] - CV[a]; })), ['That is ' + sum(cs) + '¢.']); }
++  function countSteps(cs) { return ['Start with the coins worth the most.'].concat(groups(cs.slice().sort(function (a, b) { return CV[b] - CV[a]; })), ['That is ' + sum(cs) + '¢.']); }
+   function fewest(n, q) { var cs = []; (q ? ['q', 'd', 'n', 'p'] : ['d', 'n', 'p']).forEach(function (c) { while (n >= CV[c]) { cs.push(c); n -= CV[c]; } }); return cs; }
+ 
+   /* ---------- the fruit shelf (Level K, g0-math/where: above, below, beside, between) ---------- */
+@@ -255,7 +255,7 @@
+         return { ok: !!ok, right: { hour: e.h, min: mp }, why: whyClock(e.h, e.m) }; }
+       if (e.kind === 'tread') return { ok: a === T(e.h, e.m), right: T(e.h, e.m), why: whyClock(e.h, e.m) };
+       if (e.kind === 'count') { var run = 0, steps = e.coins.map(function (c) { run += CV[c]; return run; });
+-        return { ok: +a === e.n, right: e.n, why: 'Biggest first: ' + steps.join(', ') + '. That is ' + e.n + '¢.' }; }
++        return { ok: +a === e.n, right: e.n, why: 'Start with the coins worth the most: ' + steps.join(', ') + '. That is ' + e.n + '¢.' }; }
+       if (e.kind === 'put') { var okc = PUT[e.w]; return { ok: okc.indexOf(+a) >= 0, right: okc, why: e.w === 'between' ? 'Between: an apple on each side.' : 'The pear goes ' + e.w + ' the apple.' }; }
+       if (e.kind === 'units') return { ok: +a === e.n, right: e.n, have: +a, why: 'Cubes end to end, right to the end: ' + e.n + ' cubes.' };
+       if (e.kind === 'diff') return { ok: +a === e.n, right: e.n, why: 'Red is ' + e.a + ' cubes. Blue is ' + e.b + '. ' + e.a + ' − ' + e.b + ' = ' + e.n + '.' };
+diff --git a/v2/app/games/market/game.js b/v2/app/games/market/game.js
+index 028660695..6d9fe8899 100644
+--- a/v2/app/games/market/game.js
++++ b/v2/app/games/market/game.js
+@@ -50,7 +50,7 @@
+     tset: ['The long hand shows the minutes: 12 for o\'clock, 6 for half past.', 'The short hand shows the hour.', 'At half past, the short hand is just past the hour.', 'Tap Long hand or Short hand, then tap a number.'],
+     tread: ['Look at the long hand: on 12 is o\'clock, on 6 is half past.', 'Look at the short hand: it shows the hour.', 'At half past, the hour is the number it just passed.'],
+     pay: ['Start with the dimes: 10, 20, 30.', 'Then nickels: 5 more each.', 'Then pennies: 1 more each.', 'Stop when you reach the price.'],
+-    count: ['Biggest first: dimes, then nickels, then pennies.', 'Count on: 10, 20, then 25, then 26, 27.'],
++    count: ['Start with the coins worth the most: dimes, then nickels, then pennies.', 'Count on: 10, 20, then 25, then 26, 27.'],
+     put: ['Find the apple.', 'Above is up. Below is down.', 'Beside is next to it, on the same shelf.', 'Between has an apple on each side.'],
+     units: ['Start at the start of the ribbon.', 'Lay the cubes end to end. No gaps.', 'Stop at the end of the ribbon.'],
+     sides: ['Tap your finger on each side, and count.', 'Corners: count where two sides meet.', 'Turning a shape does not change it.'],
+@@ -425,7 +425,7 @@
+     if (e.kind === 'jugmore' || e.kind === 'heavy') { var jp = document.querySelector('.mk-pick[data-v="' + v.right + '"]'); if (jp) jp.classList.add('mk-glow'); line = e.kind === 'jugmore' ? 'Count each one in cups. Then look which has more.' : (e.h ? 'Heavy things are weighed in pounds or kilograms.' : 'Light things are weighed in ounces or grams.'); }
+     if (e.kind === 'barset') { var bc = document.querySelector('.mk-bcell[data-v="' + v.right + '"]'); if (bc) bc.classList.add('mk-glow'); line = 'Count up the side from 0.'; }
+     if (e.kind === 'count') { var run = 0; [].forEach.call(document.querySelectorAll('.mk-hc'), function (s, i) { run += B.CV[e.coins[i]]; var x = run; setTimeout(function () { s.querySelector('em').textContent = x; s.classList.add('on'); }, i * 160); });
+-      var c = document.querySelector('.mk-pick[data-v="' + v.right + '"]'); if (c) c.classList.add('mk-glow'); line = 'Count on, biggest first.'; }
++      var c = document.querySelector('.mk-pick[data-v="' + v.right + '"]'); if (c) c.classList.add('mk-glow'); line = 'Count on. Start with the coins worth the most.'; }
+     if (e.kind === 'put') { v.right.forEach(function (c) { var b = document.querySelector('.mk-cell[data-v="' + c + '"]'); if (b) b.classList.add('mk-glow'); });
+       line = e.w === 'between' ? 'Between has an apple on each side.' : e.w === 'beside' ? 'Beside is next to it.' : e.w === 'above' ? 'Above is up.' : 'Below is down.'; }
+     if (e.kind === 'units') { line = v.have < e.n ? 'Not to the end yet.' : 'Past the end of the ribbon.'; var c = $('#cubes'); if (c) c.classList.add('mk-glow'); }
