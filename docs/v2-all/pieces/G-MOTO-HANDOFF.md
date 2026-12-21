@@ -29,7 +29,7 @@ R5 prices 21-98 (the lesson's range); flags "from 2 to 9", "45 minutes after 7";
 level ends on the big jumps (faster, boss music; the canyon on R5); hit-stop and camera kick on a clean landing; trick word under the bike on a phone.
 
 ## Next step (exact)
-1. Confirm `node v2/tests/trail.js` passes on the fixed code (was running at handoff; output in the run log), then `node v2/tests/trail-monkey.js`.
+1. DONE 2026-12-21 02:35: `node v2/tests/trail.js` all 5 pass (bank, same mistake twice, full run to the end card at 1366, 390); `MONKEY_MS=60000 node v2/tests/trail-monkey.js` 0 page errors both sizes. After that: the ruler crop moved into the bank (the "empty part" board always matches the ruler shown; caught by looking at 390) and the card stacks on a phone so the ruler gets the full width (bank recheck: 0 bad, game-mistakes clean; the full page test not re-run after this last change).
 2. Still open from review 1 (each ingredient to 4): story visible during the run (the hilltop town nearer per jump, families at the landings); movement (people cheering at landings, the creek on R4); one new trail feature per level (ingredient 7: log ramp, creek splash, clock tower, canyon); a painted trail map (waits MOTO1 item 9; until then draw the stops on the map card bigger); use shared `v2/app/stage/focus.js` for the pressure if it fits; coin/change flags shorter (coin pictures instead of words).
 3. Fresh re-review (rev2); then half.js lines: g2-math len1 len2 time1 money1 money2 -> game 'trail', lv R1..R5 (now Market Street, half.js lines ~603-607).
 4. Lesson side (L-23 seat owns g2 lessons): ask L-23 to add `reteachFor` for this game's mistake keys (lines, early, empty, end, one, blue, add, unitless, unitmore, unitsame, num, swap, next, count, dimenickel, tens, drop, price, ten, stop) when they rebuild len1/len2/time1/money1/money2; until then the send-back gets the lesson's own reteach.
@@ -38,7 +38,7 @@ level ends on the big jumps (faster, boss music; the canyon on R5); hit-stop and
 
 ## Open problems
 - Graphics are stand-ins (a bicycle cut-out, the Emek photo) until MOTO1: graphics will score under 4 until then.
-- On a phone the cm ruler (0-15) is small in the card.
+- On a phone a long cm ribbon (ruler to about 20) still has small numbers.
 - No "surprise" per level yet (GREAT-GAMES 7).
 - Swiftshader (the test browser) runs the 3D slowly: a full run takes minutes in the test; on a real device it is about 1.5 minutes.
 

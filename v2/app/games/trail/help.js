@@ -10,14 +10,14 @@
 
   /* the ruler with the ribbon on it (pv.js PV.ruler, the lesson's model): inches 0-12 or cm 0-15; a second (blue) ribbon for "how much longer" */
   function ruler(o) {
-    var cm = o.u === 'cm', N = Math.min(o.max, Math.max(o.start + o.len, o.len2 || 0) + 2 + (o.start * 7 + o.len * 3) % 3), SUB = cm ? 1 : 4, Wd = 1000, U = (Wd - 80) / N, x = function (v) { return 40 + v * U; };
+    var cm = o.u === 'cm', N = o.max, SUB = cm ? 1 : 4, Wd = 1000, U = (Wd - 80) / N, x = function (v) { return 40 + v * U; };
     var out = '<svg viewBox="0 0 ' + Wd + ' ' + (o.len2 ? 196 : 150) + '" class="tr-ruler" role="img" aria-label="A ruler in ' + (cm ? 'centimeters' : 'inches') + ' with a ribbon on it">', top = o.len2 ? 60 : 14;
     if (o.len2) out += '<rect x="' + x(0) + '" y="10" width="' + (o.len2 * U) + '" height="40" rx="6" fill="#2c6aad"/>';
     out += '<rect x="' + x(o.start) + '" y="' + top + '" width="' + (o.len * U) + '" height="40" rx="6" fill="#c0392b"/><rect x="' + x(o.start) + '" y="' + top + '" width="' + (o.len * U) + '" height="10" rx="5" fill="rgba(255,255,255,.25)"/>';
     var ry = top + 50;
     out += '<rect x="20" y="' + ry + '" width="960" height="78" rx="10" fill="#f6d27a" stroke="#a67400" stroke-width="3"/>';
     for (var i = 0; i <= N * SUB; i++) { var h = i % SUB ? (i % 2 ? 12 : 20) : 32; out += '<line x1="' + x(i / SUB) + '" y1="' + ry + '" x2="' + x(i / SUB) + '" y2="' + (ry + h) + '" stroke="#3a2400" stroke-width="' + (i % SUB ? 2 : 3) + '"/>'; }
-    for (i = 0; i <= N; i++) out += '<text x="' + x(i) + '" y="' + (ry + 64) + '" font-size="' + (cm ? 24 : 28) + '" font-weight="800" text-anchor="middle" fill="#3a2400">' + i + '</text>';
+    for (i = 0; i <= N; i++) out += '<text x="' + x(i) + '" y="' + (ry + 64) + '" font-size="' + (N > 14 ? 26 : 30) + '" font-weight="800" text-anchor="middle" fill="#3a2400">' + i + '</text>';
     return out + '</svg>';
   }
   /* the clock face (pv.js PV.clock): the short hand moves with the minutes */

@@ -107,5 +107,5 @@ body.st,body{background:#d8e8f2}
 .tr-whypic .tr-qline{font-size:20px}
 .tr-kept{margin:-4px 0 10px;font-size:17px;color:#35506a}
 .tr-stop{width:auto;flex:1}
-@media (max-width:700px){.tr-qline{font-size:21px}.tr-clock{width:112px;height:112px}.tr-board{font-size:24px;min-width:0;min-height:56px}.tr-tag{font-size:26px}.tr-pay{font-size:18px}
+@media (max-width:700px){.tr-q{flex-direction:column;align-items:stretch}.tr-qbtns{flex-direction:row;justify-content:flex-end}.tr-qline{font-size:21px}.tr-clock{width:112px;height:112px}.tr-board{font-size:24px;min-width:0;min-height:56px}.tr-tag{font-size:26px}.tr-pay{font-size:18px}
   .tr-coin.c-q{width:52px;height:52px}.tr-coin.c-d{width:38px;height:38px}.tr-coin.c-n{width:44px;height:44px}.tr-coin.c-p{width:40px;height:40px}}

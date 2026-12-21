@@ -29,10 +29,12 @@
   function distinct(it) { var seen = {}; seen[it.right.key] = 1; it.wrong = it.wrong.filter(function (w) { if (seen[w.key]) return false; seen[w.key] = 1; return true; }); return it; }
 
   /* ---------- R1 (g2-math/len1) and R2 (g2-math/len2): length on a ruler ---------- */
-  function lenItems(u, max) {   /* u: 'in' or 'cm'; max: the ruler's last number */
+  /* the ruler shown ends a little past the ribbon (2 to 4 more), so the numbers are big enough on a phone; never past the real ruler */
+  function shown(max, end) { return Math.min(max, end + R(2, 4)); }
+  function lenItems(u, RM) {   /* u: 'in' or 'cm'; RM: the ruler's last number */
     var U = u === 'in' ? 'inches' : 'cm', out = [], k, n, s, a, b, it;
     var z0 = out.length; for (k = 0; out.length - z0 < 9 && k < 2000; k++) {   /* the ribbon starts at 0 */
-      n = R(3, max - 1);
+      n = R(3, RM - 1); var max = shown(RM, n);
       var zw = [W((n + 1) + ' ' + U, n + 1, 'lines', 'Count the spaces between lines, not the lines.'), W((n - 1) + ' ' + U, n - 1, 'early', 'Read the number right where the ribbon ends.')];
       if (Math.abs(max - n - n) > 1 && max - n !== n + 1 && max - n !== n - 1) zw.push(W((max - n) + ' ' + U, max - n, 'empty', 'Measure the ribbon, not the empty part.'));
       zw.sort(function () { return rnd() - 0.5; });
@@ -42,7 +44,7 @@
       keep(out, it);
     }
     var o0 = out.length; for (k = 0; out.length - o0 < 26 && k < 2000; k++) {   /* the ribbon does not start at 0 */
-      s = R(1, 4); n = R(2, Math.min(9, max - s - 1));
+      s = R(1, 4); n = R(2, Math.min(9, RM - s - 1)); var max = shown(RM, s + n);
       it = item('off', 2, 'How long is the ribbon?', 'How long is the ribbon? Look where it starts.', { ruler: { start: s, len: n, u: u, max: max } },
         n + ' ' + U, n, [W((s + n) + ' ' + U, s + n, 'end', 'Starts at ' + s + ', not 0: ' + (s + n) + ' − ' + s + ' = ' + n + '.'),
           rnd() < 0.5 || n - 1 === s ? W((n + 1) + ' ' + U, n + 1, 'lines', 'Count the spaces between lines, not the lines.') : W((n - 1) + ' ' + U, n - 1, 'early', 'Read the number right where the ribbon ends.')],
@@ -50,7 +52,7 @@
       keep(out, it);
     }
     var c0 = out.length; for (k = 0; out.length - c0 < 22 && k < 2000; k++) {   /* how much longer */
-      a = R(5, max - 1); b = R(2, a - 2);
+      a = R(5, RM - 1); b = R(2, a - 2); var max = shown(RM, a);
       it = item('cmp', 3, 'How much longer is red than blue?', 'How much longer is the red ribbon than the blue one?', { ruler: { start: 0, len: a, u: u, max: max, len2: b } },
         (a - b) + ' ' + U, a - b, [rnd() < 0.5 ? W(a + ' ' + U, a, 'one', 'That is how long red is. Take away blue.') : W(b + ' ' + U, b, 'blue', "That is blue's length. Take it away from red."),
           W((a + b) + ' ' + U, a + b, 'add', 'How much longer means take away, not add.')],
