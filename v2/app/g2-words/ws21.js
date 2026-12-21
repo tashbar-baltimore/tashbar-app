@@ -39,7 +39,7 @@ WSU({
 ],
 "SENT": {
 "sound": "I like the ___ of rain.",
-"mound": "The dog dug a ___ of dirt.",
+"mound": "The mole dug a ___ of dirt.",
 "cloud": "A dark ___ hid the sun.",
 "shout": "Do not ___ in shul.",
 "pound": "Abba will ___ the nail in.",
@@ -47,13 +47,13 @@ WSU({
 "brown": "The bear is big and ___.",
 "crown": "The king has a gold ___.",
 "howl": "Wolves ___ at the moon.",
-"growl": "Grr! The dog will ___ at you."
+"growl": "Grr! The bear will ___ at the fox."
 },
 "CLUE": {
 "mound": "a heap of dirt",
 "shout": "to yell",
 "pound": "to hit hard",
-"howl": "a long, sad cry of a dog",
+"howl": "a long, sad cry of a wolf",
 "crown": "a gold ring a king wears"
 },
 "RHY": [
@@ -254,7 +254,7 @@ WSU({
 "who": "Chaim",
 "pic": "/pics/ws-bg-park.webp",
 "alt": "A sunny park with a big tree and a bench",
-"text": "We had a fun Purim. I was a cloun with a big red nose. Eli had a gold croun. Then a dark clowd came, and we ran in. We got a scare from a loud sownd. It was the dog! He let out a houl. Abba had to showt, \"Hush!\"",
+"text": "We had a fun Purim. I was a cloun with a big red nose. Eli had a gold croun. Then a dark clowd came, and we ran in. We got a scare from a loud sownd. It was the wind! It let out a houl. Abba had to showt, \"Hush!\"",
 "fix": [
 [
 "cloun",
@@ -286,7 +286,7 @@ WSU({
 "say": "Dovid wrote groul. Why is it wrong?",
 "pic": "/pics/ws-pose-dovid-write.webp",
 "alt": "Dovid",
-"wrote": "The dog will <b>groul</b> if you tug its tail.",
+"wrote": "The bear will <b>groul</b> if you poke it.",
 "opts": [
 "Growl has ow, like owl.",
 "He left out the r.",

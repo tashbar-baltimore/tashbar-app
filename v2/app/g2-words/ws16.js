@@ -148,7 +148,7 @@ WSU({
 "warm": [
 [
 "cute",
-"The pup is cute."
+"The lamb is cute."
 ],
 [
 "few",
