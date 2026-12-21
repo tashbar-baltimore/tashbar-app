@@ -582,6 +582,20 @@ button.pv-tlb:hover,button.pv-tlb:focus{background:#ffe7a8}
 .pv-tlb.on{background:#ffd24a;border-color:#ff8f00}
 .pv-ledger{position:absolute;left:52%;width:17%;text-align:center;font:800 clamp(8px,1.6vw,19px)/1.15 system-ui,sans-serif;color:#1d3d6b;pointer-events:none}
 .pv-vlab.big{font-size:clamp(12px,1.8vw,20px)}
+/* g6-math ratio7 (seat L-68): the groups he taps on the bakery counter; empty table columns */
+.pv-grp{position:absolute;box-sizing:border-box;border:3px dashed #7a4a12;border-radius:16px;background:rgba(255,248,230,.12);cursor:pointer;padding:0;font:800 clamp(12px,1.8vw,20px)/1 system-ui,sans-serif;color:#3a2000}
+.pv-grp.all{background:#fff8e6}
+.pv-grp:hover,.pv-grp:focus{border-color:#ff8f00}
+.pv-grp.on{border-style:solid;border-color:#ff8f00;background:rgba(255,210,74,.35)}
+.pv-pcell.off{opacity:.35}
+.pv-pcell.rt{font-size:clamp(9px,1.1vw,16px)}
+/* g6-math pct7 (seat L-68): the honey cake cut in equal pieces */
+.pv-cpc{position:absolute;box-sizing:border-box;border:0;border-right:2px dashed #5a3308;background:transparent;padding:0;display:flex;align-items:center;justify-content:center;font:800 clamp(8px,1.1vw,15px)/1 system-ui,sans-serif;color:#2a1600}
+.pv-cpc:last-child{border-right:0}
+button.pv-cpc{cursor:pointer}
+button.pv-cpc:hover,button.pv-cpc:focus{background:rgba(255,231,168,.35)}
+.pv-cpc.on{background:rgba(255,210,74,.6);outline:3px solid #ff8f00;outline-offset:-3px}
+.pv-cpc.gone{background:rgba(70,60,50,.6);color:#fff;outline:3px solid #3a2a1a;outline-offset:-3px}
 
 /* Who's right? (review L1-2, 2026-12-21): the people stand in one row, so the third is never below the fold */
 /* on a phone the three cards are narrow: the words shrink so a long word (thousand) stays inside its card (2026-12-21, pv10k at 390) */
