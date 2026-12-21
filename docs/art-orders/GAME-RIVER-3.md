@@ -1,4 +1,4 @@
-# Order GAME-RIVER-3 (2026-12-21) · The River Run, chapter 5 "The Open Sea" · seat G-WATER (session_01XZmJ1bEH2v8bRuYzH2NKJY) · status: SENT 2026-12-21
+# Order GAME-RIVER-3 (2026-12-21) · The River Run, chapter 5 "The Open Sea" · seat G-WATER (session_01XZmJ1bEH2v8bRuYzH2NKJY) · status: SENT 2026-12-21; 3 IN art/ 2026-12-21: game-river-pano-sea-1..4 (1024x1024 each, the strip cut in four), game-river-pay-c5 (1100x619), game-river-sea-open (1100x619)
 
 Chapter 5 sails out of the river onto the open sea (ropes below zero). It plays now on the river scenery with sea colours; these make it
 a real sea. Same rules and look as GAME-RIVER-1: the warm painted look of game-harbour-title (attached); boys and men only, modest frum

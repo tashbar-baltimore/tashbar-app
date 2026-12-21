@@ -109,3 +109,21 @@ body.fc-hit #world,body.fc-hit #road{animation:fc-shake .45s}
 @keyframes fc-shake{0%,100%{transform:none}20%{transform:translate(-8px,3px)}40%{transform:translate(7px,-3px)}60%{transform:translate(-5px,2px)}80%{transform:translate(3px,-1px)}}
 @media (max-width:700px){.fc-count{font-size:100px}.fc-medal{width:96px;height:96px;font-size:20px;top:10%}.fc-clock{font-size:20px}.fc-gap{font-size:16px}.fc-map span{font-size:13px}}
 .gk-still .fc-count,.gk-still .fc-medal,.gk-still .fc-gap{animation:none}
+/* 2026-12-21: the other racers, the place, nitro, the trophy */
+.fc-rival{pointer-events:none}
+.fc-rival b{position:absolute;left:50%;top:-20px;transform:translateX(-50%);font:800 15px/1 Andika,system-ui,sans-serif;color:#fff;background:rgba(20,40,70,.75);padding:3px 8px;border-radius:8px;white-space:nowrap}
+.fc-place{font:900 26px/1 Andika,system-ui,sans-serif;min-width:2.6em;text-align:center;border-radius:12px;padding:5px 10px;color:#fff;background:#6b7a8f;box-shadow:0 3px 0 rgba(0,0,0,.25)}
+.fc-place.p1{background:#e9a800;color:#3a2400}.fc-place.p2{background:#8f9db0}.fc-place.p3{background:#b8732f}
+.fc-place.pop{animation:fc-gappop .5s}
+.fc-nitro{display:inline-flex;gap:3px;padding:4px;border-radius:10px;background:rgba(0,0,0,.25)}
+.fc-nitro i{width:14px;height:22px;border-radius:4px;background:rgba(255,255,255,.35)}
+.fc-nitro i.on{background:#ff8a00;box-shadow:0 0 8px #ffb000}
+.fc-nitro.full i{background:#ff3d00;animation:fc-hop .4s infinite}
+.fc-crate .fc-tag{line-height:1;border-radius:6px}
+.fc-medal{background:none!important;box-shadow:none!important;width:auto;height:auto;flex-direction:column;gap:6px}
+.fc-medal img{width:min(260px,30vw);display:block;filter:drop-shadow(0 8px 10px rgba(0,0,0,.35))}
+.fc-medal b{font:900 46px/1 Andika,system-ui,sans-serif;color:#fff;background:#6b7a8f;border-radius:16px;padding:8px 20px;box-shadow:0 5px 0 rgba(0,0,0,.25)}
+.fc-medal.m1 b{background:#e9a800;color:#3a2400}.fc-medal.m2 b{background:#8f9db0}.fc-medal.m3 b{background:#b8732f}
+.fc-optag{position:absolute;left:27%;top:22%;width:46%;height:21%;display:flex;align-items:center;justify-content:center;font:900 34px/1 Andika,system-ui,sans-serif;color:#3a2400}
+.gk-still .fc-nitro.full i,.gk-still .fc-place.pop{animation:none}
+@media (max-width:700px){.fc-place{font-size:18px;padding:4px 6px}.fc-nitro i{width:9px;height:16px}.fc-rival b{font-size:12px;top:-16px}.fc-medal b{font-size:30px}}

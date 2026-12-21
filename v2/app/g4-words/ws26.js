@@ -41,7 +41,7 @@ hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="sps
  why: 'Frozen comes from freeze. Made from a word: <b>en</b>.', pay: 'It ends in en, from freeze!' },
 teach: [
  { label: 'en', title: 'Watch me spell <em>widen</em>.', parts: ['wid', 'en'], notes: ['The base word is <b>wide</b>. Drop the e: <b>wid</b>.', 'Add <b>en</b>. It means to make wide.'], end: 'wide + en: widen.', we: { w: 'golden', hint: 'gold + en.' } },
- { label: 'in', title: 'Now <em>robin</em>.', parts: ['rob', 'in'], notes: ['First part: <b>rob</b>. Short o.', 'Then <b>in</b>. Learn this one: robin, like the bird on the branch.'], end: 'rob · in: robin. Penguin, cousin and raisin use in too.', we: { w: 'penguin', hint: 'pen, then guin. In, like robin.' } },
+ { label: 'in', title: 'Now <em>robin</em>.', parts: ['rob', 'in'], notes: ['First part: <b>rob</b>. Short o.', 'Then <b>in</b>. Learn it: robin, the bird.'], end: 'rob · in: robin. Penguin, cousin and raisin use in too.', we: { w: 'penguin', hint: 'pen, then guin. In, like robin.' } },
  { label: 'on', title: 'Now <em>wagon</em>.', parts: ['wag', 'on'], notes: ['First part: <b>wag</b>. Short a.', 'Then <b>on</b>. Learn this one: wagon, like the red wagon.'], end: 'wag · on: wagon. Lemon and dragon use on too.', we: { w: 'lemon', hint: 'lem, then on.' } }
 ],
 who: { kind: 'who', say: 'How do you spell "golden"? Who’s right?', show: '<p class="spsent">The challah came out ___ brown.</p>',

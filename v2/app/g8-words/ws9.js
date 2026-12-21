@@ -8,8 +8,10 @@ scene: { pic: '/pics/ws6-sc-archive.webp', alt: 'The archive: two boys with flas
  places: [ { x: 65, y: 5, w: 13, h: 12, top: true }, { x: 79, y: 5, w: 13, h: 12, top: true }, { x: 93, y: 5, w: 13, h: 12, top: true } ],
  at: { x: 50, y: 90, w: 30 },
  grows: { pieces: ['/pics/ws6-cut-card.webp'], size: 6, n: 12, path: [[26,94],[74,94],0] } },
+shufPicks: true,
 guide: '/pics/guide-m68-gavriel-talk.webp',
 cast: [ { name: 'Gavriel', pic: '/pics/ws6-cast-gavriel.webp' } ],
+todayPair: true,
 id: 'g8-ws9', skill: 'I can spell words that end in ary, ery and ory.', builds: 'Unit 8: silent letters by their family words', teams: 'ary|ery|ory',
 say: { library: 'li + brar + y: say librarian', dictionary: 'dic + tion + ar + y: like library', secretary: 'sec + re + tar + y: say secretarial', ordinary: 'or + di + nar + y', vocabulary: 'vo + cab + u + lar + y',
  bakery: 'bake + ry: bake + ery', bravery: 'brave + ry: brave + ery', scenery: 'scene + ry: scene + ery', machinery: 'ma + chine + ry: machine + ery', stationery: 'sta + tion + er + y: paper',
@@ -52,7 +54,7 @@ par: { who: 'Gavriel', pic: '/pics/ws6-sc-archive.webp', alt: 'The archive: two 
  text: 'We found an old box in the school archive. Inside was a card about the histery of our school. It was first a bakary. Then it was a factery. One card told of the bravary of a fireman. Another card was a memery of the first class. We will put the cards in the librery.',
  fix: [['histery', 'history'], ['bakary', 'bakery'], ['factery', 'factory'], ['bravary', 'bravery'], ['memery', 'memory'], ['librery', 'library']] },
 oops: { say: 'Yoni spelled dictionary as dictionery. Why is it wrong?', pic: '/pics/ws6-cast-yoni.webp', alt: 'Yoni',
- wrote: 'Look up the word in the <b>dictionery</b>.', opts: ['There is no whole word + ery. Like library, it ends in ary.', 'Dictionary ends in ory.', 'Dictionary starts with k.'], right: 0, n: 'ary',
+ wrote: 'Look up the word in the <b>dictionery</b>.', opts: ['There is no whole word + ery. Like library, it ends in ary.', 'It is a whole word + ery: dictionery.', 'Like history, it ends in ory.'], right: 0, n: 'ary',
  why: 'dic + tion + ar + y: <b>dictionary</b>.', pay: 'ary!', w: 'dictionary' },
 done: { say: 'I can spell ary, ery and ory words!', pic: '/pics/ws6-sc-archive.webp', alt: 'The archive: two boys with flashlights by a cork board with four blank cards', home: 'Name a bakery, a library and a factory near you. Spell each one.' }
 });

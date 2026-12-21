@@ -5,6 +5,6 @@ id: 'k-r11', rung: 'K-R11', kind: 'letter', scene: 'ding', skill: "I can find th
 game: { game: 'k-abc', skill: 'WS.GK.R11' },
 L: 'n', known: ["s","a","t","p","i"],
 today: "Today: a <em>new letter</em>.", todayPic: ['n', 'nest'],
-warm: function () { return __KR.letter('i'); },
+warm: function () { return __KR.hearSort('i'); },
 done: { say: "I know a new letter!", home: "Find 2 things that start like nest." }
 });

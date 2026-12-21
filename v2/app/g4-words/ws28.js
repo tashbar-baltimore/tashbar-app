@@ -27,7 +27,7 @@ heart: [ ['beautiful', 'What a beautiful day!'], ['enough', 'We have enough chai
 /* THE SCENE (WS4): the science fair (order WS4-1 #28). Each word goes on the board of the parts added to it; he writes each word on the tablecloth. */
 scene: { pic: '/pics/ws4-sc-science-fair.webp', alt: 'The school science fair: Dovid holds up his project, a judge with a clipboard, three blank boards on a table',
  places: [ { x: 31, y: 50, w: 18, h: 22 }, { x: 50, y: 50, w: 18, h: 22 }, { x: 69, y: 50, w: 18, h: 22 } ],
- at: { x: 50, y: 72, w: 52 },
+ at: { x: 50, y: 51, w: 56 },   /* on the three boards (review 4) */
  grows: { pieces: ['/pics/ws4-cut-ribbon.webp'], size: 6, n: 8, path: [[3, 95], [24, 95], 0] } },
 guide: '/pics/core-c45-avrumi-guide.webp',
 cast: [ { name: 'Avrumi', pic: '/pics/ws4-pose-avrumi-point.webp' }, { name: 'Tzvi Hirsch', pic: '/pics/ws4-pose-tzvi-worried.webp' } ],

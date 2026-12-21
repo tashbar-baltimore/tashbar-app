@@ -5,10 +5,12 @@
 WSU({ perLevel: 5,
 scene: { pic: '/pics/ws6-sc-layout.webp', alt: 'The layout table: a big page with four blank columns',
  places: [ { x: 22, y: 34, w: 24, h: 12, top: true }, { x: 50, y: 34, w: 24, h: 12, top: true }, { x: 78, y: 34, w: 24, h: 12, top: true } ],
- at: { x: 78, y: 9, w: 28 },
+ at: { x: 50, y: 74, w: 40 },
  grows: { pieces: ['/pics/ws6-cut-photo.webp'], size: 6, n: 12, path: [[12,96],[88,96],0] } },
+shufPicks: true,
 guide: '/pics/guide-m68-gavriel-talk.webp',
 cast: [ { name: 'Akiva', pic: '/pics/ws6-cast-akiva.webp' } ],
+todayPair: true,
 id: 'g8-ws8', skill: 'I can spell a silent letter by its family word.', builds: 'Unit 7: words from Greek', teams: 'mn|sc|gn|ten',
 say: { column: 'col + umn: you hear the n in columnist', autumn: 'au + tumn: you hear the n in autumnal', solemn: 'sol + emn: you hear the n in solemnity',
  soften: 'sof + ten: you hear the t in soft', fasten: 'fas + ten: you hear the t in fast', moisten: 'mois + ten: you hear the t in moist',
@@ -51,7 +53,7 @@ par: { who: 'Akiva', pic: '/pics/ws6-sc-layout.webp', alt: 'The layout table: a 
  text: 'This autum I started a new colum in our paper. It is about health. First, a strong musle needs rest. Second, do not let your shoes sofen in the rain. Third, always fassen your helmet. Last week the coach said he will resine, so this week is about him.',
  fix: [['autum', 'autumn'], ['colum', 'column'], ['musle', 'muscle'], ['sofen', 'soften'], ['fassen', 'fasten'], ['resine', 'resign']] },
 oops: { say: 'Benny spelled malign as maline. Why is it wrong?', pic: '/pics/ws6-cast-benny.webp', alt: 'Benny',
- wrote: 'Do not <b>maline</b> a person with lies.', opts: ['Say malignant: you hear the g.', 'Malign ends in e.', 'Malign starts with n.'], right: 0, n: 'g',
+ wrote: 'Do not <b>maline</b> a person with lies.', opts: ['Say malignant: you hear the g.', 'Say maline: you hear no g.', 'Say malignant: you hear a t.'], right: 0, n: 'g',
  why: 'ma + lign: <b>malign</b>.', pay: 'The silent g!', w: 'malign' },
 done: { say: 'I can spell words with silent letters!', pic: '/pics/ws6-sc-layout.webp', alt: 'The layout table: a big page with four blank columns', home: 'Say soft, then soften. Which letter goes quiet?' }
 });

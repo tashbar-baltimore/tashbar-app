@@ -10,8 +10,8 @@
    Game half: The Sky Bridges (games/half.js, MATH.OPS.L03.04). */
 (function () {
   var R = PV.rnd, BG = G1M.big;
-  /* r rows of c on the stand's table, row after row (stand-in scene g1-harvest-market-bg until L23-FARM) */
-  var grid = function (r, c) { var g = [], x0 = 50 - (c - 1) * 4.6; for (var i = 0; i < r; i++) for (var j = 0; j < c; j++) g.push([x0 + j * 9.2, 44 + i * 10.6]); return g; };
+  /* r rows of c on the stand's table, row after row (scene g2-farm-stand-wide (order L23-FARM)) */
+  var grid = function (r, c) { var g = [], x0 = 50 - (c - 1) * 4.6; for (var i = 0; i < r; i++) for (var j = 0; j < c; j++) g.push([x0 + j * 9.2, 58 + i * 8]); return g; };
   var APPLE = ['/pics/kabc-pic-apple.webp'];
   var BOX = { src: '/pics/kabc-pic-apple.webp', x: 91, y: 82, w: 10, label: 'the apple barrel: put one row', cue: 'Tap the apple to put a row.' };
   var rows = function (o) { o.kind = 'scene'; o.frame = true; o.pname = 'apple'; o.slots = grid(o.r, o.c); o.pieces = APPLE; o.size = 5; o.pile = BOX; o.step = o.c; o.gname = 'row'; return o; };   /* one tap puts a whole row: he adds the rows (fresh review 2026-12-20) */
@@ -30,13 +30,13 @@
       return it; },
     /* columns: the same apples, counted down */
     cols: function (p) { p = p || rc(); var r = p[0], c = p[1];
-      return rows({ op: '+', a: 0, b: r * c, n: r, r: r, c: c, say: 'Put ' + r + ' rows of ' + c + ' apples.', qsay: 'Look down a column. How many apples in it?', short: 'column of ' + r, why: 'Each column has ' + r + ' apples, one from each row. ' + sum(r, c) + ' = ' + (r * c) + '.' }); },
+      return rows({ op: '+', a: 0, b: r * c, n: r, r: r, c: c, say: 'Put ' + r + ' rows of ' + c + ' apples.', qsay: 'Look down a column. How many apples in it?', short: 'column of ' + r, quietLine: true, why: 'Each column has ' + r + ' apples. One is from each row. ' + sum(r, c) + ' = ' + (r * c) + '.' }); },
     story: function () { var p = rc(), r = p[0], c = p[1], nm = ['Avi', 'Shmuli', 'Dovid'][R(0, 2)];
       return rows({ op: '+', a: 0, b: r * c, n: r * c, r: r, c: c, say: nm + ' sets ' + r + ' rows. Each row has ' + c + '. Put them.', qsay: nm + ' sets ' + r + ' rows of ' + c + '. How many apples?', short: 'story ' + r + ' x ' + c, why: rowWhy(r, c) }); },
     /* the usual mistake (check): rows + the number in a row */
     oops: function () { var p = rc(), r = p[0], c = p[1], nm = ['Eli', 'Chaim', 'Naftali'][R(0, 2)];
       return { keepScene: { op: '+', a: 0, b: r * c, slots: grid(r, c), pieces: APPLE, size: 5, frame: true }, kind: 'pick', say: nm + ' says ' + r + ' rows of ' + c + ' is ' + (r + c) + '. What went wrong?',
-        opts: ['He did ' + r + ' + ' + c + '.', 'He counted one row two times.', 'He counted ' + (r + 1) + ' rows, not ' + r + '.'],   /* decoys that can never make r + c (fresh review) */ right: 0, n: r + ' + ' + c,
+        opts: ['He did ' + r + ' + ' + c + '.', 'He counted one row two times.', 'He counted only one row.'],   /* decoys that can never make r + c (fresh review) */ right: 0, n: r + ' + ' + c,
         short: 'oops ' + r + ' x ' + c, why: 'Add the rows: ' + sum(c, r) + ' = <b>' + (r * c) + '</b>, not ' + r + ' + ' + c + '.' }; }
   };
   var LEVELS = [
@@ -79,6 +79,6 @@
         then: { kind: 'pad', n: r * c, max: 2, say: 'Add the rows. How many?', show: BG(sum(c, r) + ' = ?'), short: sum(c, r), why: rowWhy(r, c) } }, 'learn', back);
     });
   };
-  var SCENE = { pic: '/pics/g1-harvest-market-bg.webp', alt: 'An autumn harvest market in a field: striped stalls with crates of apples, pumpkins and hay bales around an open middle', work: true };   /* the apples he puts are what grows (mistakes.js S1: scene.work) */
+  var SCENE = { pic: '/pics/g2-farm-stand-wide.webp', alt: 'Zeidy in a green apron and two boys with a basket at a wooden farm stand, an apple tree and pumpkin crates behind, an empty counter in front', work: true };   /* the apples he puts are what grows (mistakes.js S1: scene.work) */
   window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, scene: SCENE, reteach: reteach, grower: { label: 'Apples', slots: 25 }, id: 'g2-num2', game: { game: 'sky-bridges', skill: 'MATH.OPS.L03.04' }, skill: 'I can find how many in rows that are the same.', builds: 'num1: two rows that match', screens: S }); });
 })();

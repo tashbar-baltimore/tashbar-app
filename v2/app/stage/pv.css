@@ -89,7 +89,7 @@
 .picks{display:flex;flex-direction:column;gap:12px;max-width:640px;margin:14px auto 0}
 .pk{font:inherit;font-size:24px;font-weight:700;text-align:left;border:4px solid #e8d3a6;background:#fff;border-radius:18px;padding:14px 20px;cursor:pointer;color:#3a2400}
 .pk.pick{border-color:#2e9e4f;background:#f1fbf3}.pk.nope{opacity:.5}
-@media (max-width:700px){.pk{font-size:20px;padding:12px 14px}.trade{font-size:16px;padding:8px 12px}}
+@media (max-width:700px){.pk{font-size:20px;padding:12px 14px}.trade{font-size:16px;padding:8px 12px;min-height:44px}}   /* a phone tap target is at least 44 px tall (AUDIT lead 4, 2026-12-21) */
 .addgrid{display:grid;grid-template-columns:repeat(3,64px);gap:4px 6px;font-size:56px;font-weight:800;justify-content:center;font-variant-numeric:tabular-nums}
 .addgrid span{text-align:center;line-height:1.15}.addgrid span:nth-child(n+7){border-top:4px solid #3a2400}
 @media (max-width:700px){.addgrid{grid-template-columns:repeat(3,48px);font-size:42px}}
@@ -418,6 +418,7 @@ p > .slip{display:inline-block}p > .slip b{white-space:nowrap}@media (max-width:
 .hpc img{width:100%;max-height:200px;object-fit:contain;border-radius:12px}
 .hpc p{margin:0;font-size:28px;line-height:1.3;font-weight:700}
 .hpc p b{background:#ffe08a;border-radius:8px;padding:0 6px}
+.hpair.today{margin:4px 0 6px}.hpair.today .hpc{padding:8px;gap:6px}.hpair.today .hpc img{max-height:120px}.hpair.today .hpc p{font-size:21px}   /* the Today screen keeps its Start button on screen */
 .hpn{display:inline-block;width:32px;height:32px;line-height:32px;border-radius:50%;background:#3a2400;color:#fff;font-size:18px;margin-right:8px;vertical-align:middle}
 .hpvs{align-self:center;font-size:34px;color:#b07a12}
 .hpoint{background:#e6f4ea;border-left:8px solid #2e9e4f;border-radius:12px;padding:12px 18px;font-size:24px;font-weight:700;line-height:1.35}
@@ -515,7 +516,7 @@ ol.demo{font-size:22px;line-height:1.45;margin:6px 0 0 1.2em;padding:0}ol.demo l
 .pv-ang.gold{background:#ffd23f;border-color:#c99a10}
 .pv-onbin>b img{max-height:clamp(14px,2.2vw,26px);width:auto;vertical-align:middle;margin-right:3px}
 /* spell on the scene (2026-12-20): the boxes are up on the picture, so the clue picture and tiles below stay small enough that Check is on the screen */
-.pv-onsc .spbox.chunk{max-width:none;flex:1 1 auto;aspect-ratio:auto;min-width:clamp(40px,6vw,80px);height:clamp(36px,6vw,70px);padding:0 6px;font-size:clamp(16px,2.4vw,32px)}
+.pv-onsc .spbox.chunk{max-width:none;flex:0 0 auto;aspect-ratio:auto;min-width:clamp(40px,6vw,80px);height:clamp(36px,6vw,70px);padding:0 6px;font-size:clamp(16px,2.4vw,32px)}
 .pv-onsc .spboxes:has(.chunk){width:auto;min-width:100%}
 @media (max-width:600px){.sptile.chunk{width:auto;min-width:54px;padding:0 10px;font-size:26px}.pv-sponsc .sptile.chunk{width:auto;min-width:44px;padding:0 9px;font-size:22px}.spbox.chunk{padding:0 8px}}
 .pv-sponsc img{max-height:clamp(70px,14vh,120px);width:auto}
@@ -595,3 +596,7 @@ button.pv-cpc{cursor:pointer}
 button.pv-cpc:hover,button.pv-cpc:focus{background:rgba(255,231,168,.35)}
 .pv-cpc.on{background:rgba(255,210,74,.6);outline:3px solid #ff8f00;outline-offset:-3px}
 .pv-cpc.gone{background:rgba(70,60,50,.6);color:#fff;outline:3px solid #3a2a1a;outline-offset:-3px}
+
+/* Who's right? (review L1-2, 2026-12-21): the people stand in one row, so the third is never below the fold */
+.cards.who{flex-wrap:nowrap;gap:12px}.cards.who .card{min-width:0;flex:1 1 0;max-width:200px;padding:8px}.cards.who .card img{width:100%;max-width:130px;height:auto;aspect-ratio:1}
+@media(max-width:640px){.hpair.today{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}.hpair.today .hpc{padding:6px}.hpair.today .hpc img{max-height:84px}.hpair.today .hpc p{font-size:16px}}   /* WS6: the Today pair side by side on a phone, so Let's start stays on screen */

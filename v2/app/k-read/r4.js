@@ -4,7 +4,7 @@ KRU({
 id: 'k-r4', rung: 'K-R4', kind: 'first', scene: 'snack', skill: "I can hear the first sound of a word.", builds: "K-R3: claps",
 game: { game: 'k-abc', skill: 'WS.GK.R04' },
 known: [],
-today: "Today: listen to the <em>start</em> of a word.", todayPic: null,
+today: "Today: hear the <em>first sound</em> of words.", todayPic: null,
 warm: function () { return __KR.claps(); },
 done: { say: "I can hear the first sound!", home: "Find something at home that starts like sun." }
 });

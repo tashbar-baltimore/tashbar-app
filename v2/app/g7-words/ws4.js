@@ -9,7 +9,9 @@ scene: { pic: '/pics/ws6-sc-photowall.webp', alt: 'The photo wall: six school ph
  grows: { pieces: ['/pics/ws6-cut-photo.webp'], size: 6, n: 12, path: [[40,93],[90,93],0] } },
 cast: [ { name: 'Akiva', pic: '/pics/ws6-cast-akiva.webp' } ],
 build: true,
+shufPicks: true,
 guide: '/pics/guide-m68-gavriel-talk.webp',
+todayPair: true,
 id: 'g7-ws4', skill: 'I can spell words with chron, auto, micro and photo.', builds: 'Unit 3: voc, cap and cept', teams: 'chron|auto|micro|photo|ph|ch',
 say: { chronicle: 'chron + i + cle', chronic: 'chron + ic', synchronize: 'syn + chron + ize', chronological: 'chron + o + log + i + cal',
  automatic: 'auto + mat + ic', autograph: 'auto + graph', automobile: 'auto + mo + bile', autobiography: 'auto + bi + og + ra + phy',
@@ -17,10 +19,10 @@ say: { chronicle: 'chron + i + cle', chronic: 'chron + ic', synchronize: 'syn + 
  photograph: 'photo + graph', photocopy: 'photo + cop + y', photographer: 'pho + tog + ra + pher', photosynthesis: 'photo + syn + the + sis',
  proceed: 'pro + ceed', access: 'ac + cess', capable: 'cap + a + ble', concept: 'con + cept' },
 groups: [
- { blank: 'chron', bin: 'chron: time', tap: 'chron (time)', tapSay: 'Tap the words with chron: time.', words: ['chronicle', 'chronic', 'synchronize', 'chronological'] },
- { blank: 'auto', bin: 'auto: self', tap: 'auto (self)', tapSay: 'Tap the words with auto: self.', words: ['automatic', 'autograph', 'automobile', 'autobiography'] },
- { blank: 'micro', bin: 'micro: small', tap: 'micro (small)', tapSay: 'Tap the words with micro: small.', words: ['microscope', 'microphone', 'microwave', 'microbe'] },
- { blank: 'photo', bin: 'photo: light', tap: 'photo (light)', tapSay: 'Tap the words with photo: light.', words: ['photograph', 'photocopy', 'photographer', 'photosynthesis'] }
+ { blank: 'chron', bin: 'chron: time', tap: 'chron (time)', tapSay: 'Tap the words with chron. Chron means time.', words: ['chronicle', 'chronic', 'synchronize', 'chronological'] },
+ { blank: 'auto', bin: 'auto: self', tap: 'auto (self)', tapSay: 'Tap the words with auto. Auto means self.', words: ['automatic', 'autograph', 'automobile', 'autobiography'] },
+ { blank: 'micro', bin: 'micro: small', tap: 'micro (small)', tapSay: 'Tap the words with micro. Micro means small.', words: ['microscope', 'microphone', 'microwave', 'microbe'] },
+ { blank: 'photo', bin: 'photo: light', tap: 'photo (light)', tapSay: 'Tap the words with photo. Photo means light.', words: ['photograph', 'photocopy', 'photographer', 'photosynthesis'] }
 ],
 SENT: {
  chronicle: 'The old book is a ___ of our town.', chronic: 'He has a ___ cough that does not go away.', synchronize: 'Let us ___ our watches.', chronological: 'Put the events in ___ order.',
@@ -30,8 +32,8 @@ SENT: {
 },
 CLUE: { synchronize: 'to make things happen at the same time', autobiography: 'the story of your own life, written by you', microbe: 'a living thing too small to see', photosynthesis: 'how plants use light to make food', chronic: 'lasting a long time', automatic: 'it works by itself' },
 RHY: [ ['rope', ['microscope', 'telescope'], ['ripe', 'stop']], ['wave', ['microwave', 'cave'], ['wove', 'automatic']], ['phone', ['microphone', 'telephone'], ['fun', 'photo']] ],
-warm: [ ['proceed', 'Please proceed to the next room.'], ['access', 'You need a key to get access.'] ],
-review: [ ['capable', 'He is capable of hard math.'], ['concept', 'Fractions are a hard concept.'] ],
+warm: [ ['capable', 'He is capable of hard math.'], ['concept', 'Fractions are a hard concept.'] ],
+review: [ ['proceed', 'Please proceed to the next room.'], ['access', 'You need a key to get access.'] ],
 heart: [ ['schedule', 'Check the class schedule.'], ['soldier', 'The soldier stood guard.'] ],
 sortSay: 'Sort by the root.', sortHint: 'Tap 🔊. Time, self, small or light?',
 hook: { label: 'Greek roots', title: 'Four Greek roots.', pic: '/pics/ws6-sc-photowall.webp', alt: 'The photo wall: six school photos with blank caption plates',
@@ -48,11 +50,11 @@ who: { kind: 'who', say: 'Who spelled the missing word right?', show: '<p class=
  opts: [ { name: 'Gavriel', pic: '/pics/ws6-cast-gavriel.webp', say: 'photocopy' }, { name: 'Yoni', pic: '/pics/ws6-cast-yoni.webp', say: 'fotocopy' } ], right: 0, c: 'photocoppy',
  why: 'Photo starts with ph: <b>photocopy</b>.', pay: 'Gavriel wrote ph!', hint: 'Photo is spelled with ph.' },
 we3: { w: 'synchronize', hint: 'It is syn, then chron, then ize.' },
-par: { who: 'Dani', pic: '/pics/ws6-sc-photowall.webp', alt: 'The photo wall: six school photos with blank caption plates',
+par: { who: 'Dani', pic: '/pics/classic-microscope.webp', alt: 'A black and silver microscope on a wooden table',
  text: 'In science we used a microskope. We looked at a tiny mikrobe. Our teacher used a microfone so we could hear. Then we took a fotograph of the cells. We wrote our notes in cronological order. Nothing was automatik. We did it all by hand.',
  fix: [['microskope', 'microscope'], ['mikrobe', 'microbe'], ['microfone', 'microphone'], ['fotograph', 'photograph'], ['cronological', 'chronological'], ['automatik', 'automatic']] },
 oops: { say: 'Yoni spelled chronic as cronic. Why is it wrong?', pic: '/pics/ws6-cast-yoni.webp', alt: 'Yoni',
- wrote: 'He has a <b>cronic</b> cough.', opts: ['The root chron has an h: chronic.', 'Chronic starts with s.', 'Chronic ends in ick.'], right: 0, n: 'h',
+ wrote: 'He has a <b>cronic</b> cough.', opts: ['The root chron has an h: chronic.', 'The root is cron, with no h.', 'The root is kron, with a k.'], right: 0, n: 'h',
  why: 'chron + ic: <b>chronic</b>.', pay: 'Ch says k!', w: 'chronic' },
 done: { say: 'I can spell chron, auto, micro, photo!', pic: '/pics/ws6-sc-photowall.webp', alt: 'The photo wall: six school photos with blank caption plates', home: 'Find a photograph at home. Spell photograph and microwave.' }
 });

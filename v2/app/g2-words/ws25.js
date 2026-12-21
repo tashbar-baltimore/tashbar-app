@@ -7,9 +7,13 @@ WSU({
 "id": "g2-ws25",
 "skill": "I can spell short e with ea, short u with ou, and short i with y.",
 "builds": "Unit 14: long e with ea (leaf, mean)",
+"scene": {"pic": "/pics/ws-u25-thread.webp", "alt": "Zeidy threads a needle to sew a button on Naftali's jacket", "places": [{"x": 17, "y": 85, "w": 29, "h": 20}, {"x": 50, "y": 85, "w": 29, "h": 20}, {"x": 83, "y": 85, "w": 29, "h": 20}], "at": {"x": 17, "y": 15, "w": 22}, "grows": {"pieces": ["/pics/ws2-g-button.webp"], "size": 3, "n": 10, "at": [[50, 72, 0], [54, 78, 0], [58, 84, 0], [62, 72, 0], [66, 78, 0], [70, 84, 0], [48, 86, 0], [56, 90, 0], [64, 90, 0], [72, 90, 0]]}},
+"today": "ea can say e. ou can say u. y can say i.",
+"reteach": {"way": "it looks long but sounds short", "teach": [{"label": "head", "title": "Say <em>head</em>.", "parts": ["h", "ea", "d"], "notes": ["h.", "ea says e here.", "d."], "end": "<b>head</b>."}, {"label": "touch", "title": "Say <em>touch</em>.", "parts": ["t", "ou", "ch"], "notes": ["t.", "ou says u here.", "ch."], "end": "<b>touch</b>."}]},
 "say": {
 "trouble": "t · r · ou · b · le"
 },
+"tryActs": ["fix:1", "sort", "fix:2", "sent", "gap:0", "clue"],
 "groups": [
 {
 "bin": "ea (short e)",
@@ -60,7 +64,7 @@ WSU({
 "ahead": "out in front",
 "breath": "the air you take in",
 "dead": "it does not live",
-"trouble": "a bad spot to be in"
+"trouble": "when something goes wrong"
 },
 "RHY": [
 [
@@ -146,7 +150,7 @@ WSU({
 ]
 ],
 "sortSay": "Tap 🔊 to hear it. Which short sound?",
-"sortHint": "Say the word slowly. Listen for the vowel sound.",
+"sortHint": "Say the word slowly. Listen to the middle sound.",
 "hook": {
 "label": "Lunch",
 "title": "Bread and gym.",
@@ -186,10 +190,10 @@ WSU({
 "d"
 ],
 "notes": [
-"/b/. Write <b>b</b>.",
-"/r/. Write <b>r</b>.",
+"Write <b>b</b>.",
+"Write <b>r</b>.",
 "Short e. In bread it is <b>ea</b>.",
-"/d/. Write <b>d</b>."
+"Write <b>d</b>."
 ],
 "end": "In bread, ea says short e."
 },
@@ -202,9 +206,9 @@ WSU({
 "ch"
 ],
 "notes": [
-"/t/. Write <b>t</b>.",
+"Write <b>t</b>.",
 "Short u. In touch it is <b>ou</b>.",
-"/ch/. Write <b>ch</b>."
+"Write <b>ch</b>."
 ],
 "end": "In touch, ou says short u."
 },
@@ -217,9 +221,9 @@ WSU({
 "m"
 ],
 "notes": [
-"/j/. Write <b>g</b>. A g before y can say /j/.",
+"You hear j. Write <b>g</b>. A g before y can say j.",
 "Short i. In gym it is <b>y</b>.",
-"/m/. Write <b>m</b>."
+"Write <b>m</b>."
 ],
 "end": "In gym, y says short i."
 }

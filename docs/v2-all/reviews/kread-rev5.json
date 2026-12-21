@@ -1,0 +1,127 @@
+{
+ "reviewer": "fresh reviewer 5",
+ "date": "2026-12-21",
+ "looked": "42 screenshots (1366x768 teach/practice/check for r33-r46, plus r33, r38, r44 at 390x844); not every Show-me step of every lesson, and levels 2-3 were checked in code only",
+ "scores": {
+  "r33": {
+   "correct": 5,
+   "words": 4,
+   "feel": 2,
+   "pair": 4,
+   "fit": 4,
+   "notes": "Keys correct (ABC runs of 3, names heard). Feel 2: teach shows bare red letters and the sled scene never changes; the three steps pile up as 'a b a b c' (a, b, then a b c appended), which reads as a typo. Practice is just three plain letter cards and a Check button; the sleds are only number slots. To reach 4: put the letters on the sleds themselves as big drawn tiles, grow a line of sleds with each right order, and fix the teach so it shows a b c once."
+  },
+  "r34": {
+   "correct": 5,
+   "words": 4,
+   "feel": 3,
+   "pair": 4,
+   "fit": 4,
+   "notes": "Keys correct (capital to small, 3 of 12 letters). Feel 3: plain letter cards on barn doors, shape-alike letters (Mm, Hh, Nn) solved by looks, no growth. Teach line 'B b M m Eli' runs together. To reach 4: big and small letters as two sizes of drawn tiles that join, with the doors opening as pairs land."
+  },
+  "r35": {
+   "correct": 5,
+   "words": 4,
+   "feel": 4,
+   "pair": 5,
+   "fit": 4,
+   "notes": "Keys correct: a (cat map van hat), i (pin fish tin), o (pot mop sock rock fox), u (bug sun rug gum nut duck), e (net web hen bell). Real picture cards with a speaker, key picture on the box. rug is a round rug that can read as target or mat; bug is a ladybug."
+  },
+  "r36": {
+   "correct": 5,
+   "words": 4,
+   "feel": 4,
+   "pair": 4,
+   "fit": 5,
+   "notes": "Words on plates, pictures land on them; cat map pin pot bug sun net hen web fox rug van all correct. Ear-card reads in levels 2-3 are identical icons. rug picture is ambiguous (round rug)."
+  },
+  "r37": {
+   "correct": 5,
+   "words": 4,
+   "feel": 3,
+   "pair": 4,
+   "fit": 4,
+   "notes": "Sound counts correct (nest tent milk jump sand flag frog stop hand pond = 4; cat sun pin hot bed = 3). Feel 3 because Level 3 / listen-only cards are four or three identical ear icons, so he cannot tell cards apart before tapping each speaker; it is a tapping chore, not a scene he acts on. To reach 4: show the word's picture or a growing row of boxes he fills sound by sound, instead of four ears."
+  },
+  "r38": {
+   "correct": 5,
+   "words": 4,
+   "feel": 3,
+   "pair": 4,
+   "fit": 4,
+   "notes": "Words right (the a I is to see). Teach shows only 3 of the 6 words. Feel 3: Level 3 / listen-only cards are four or three identical ear icons, so he cannot tell cards apart before tapping each speaker; it is a tapping chore, not a scene he acts on. Plain words on doors with no pictures; one-letter words a and I are trivial to build."
+  },
+  "r39": {
+   "correct": 5,
+   "words": 4,
+   "feel": 3,
+   "pair": 4,
+   "fit": 4,
+   "notes": "Words right (and my we go like you). Same identical-ear cards; boats are only slots. To reach 4: heart words on the sails, with a boat that sails on each right word."
+  },
+  "r40": {
+   "correct": 5,
+   "words": 4,
+   "feel": 4,
+   "pair": 4,
+   "fit": 5,
+   "notes": "Review reads cvc and heart words; pictures for cvc words, ears for the, see, and. Right step after r39. Same ear-card caveat for heart words."
+  },
+  "r41": {
+   "correct": 5,
+   "words": 4,
+   "feel": 3,
+   "pair": 3,
+   "fit": 4,
+   "notes": "Sentence keys correct. But the order task is solvable without reading: the capital letter marks the first card and the dot marks the last, the third is left by elimination (e.g. Abba / has / pots.). Plural pictures (two pots, three ducks) are fine. To reach 4: use sentences where every word is lowercase-neutral (cards without dot or capital), or ask which picture a sentence matches first."
+  },
+  "r42": {
+   "correct": 5,
+   "words": 4,
+   "feel": 4,
+   "pair": 4,
+   "fit": 4,
+   "notes": "Thing vs doing: all keys right (cat hen sun van web fish rug pot vs run jump sit dig hop kick sing mix). Real pictures on trays. sing, kick use untaught ng and ck. Only 2 of 3 trays used."
+  },
+  "r43": {
+   "correct": 5,
+   "words": 3,
+   "feel": 3,
+   "pair": 3,
+   "fit": 2,
+   "notes": "sh ch th keys right (ship shoe shell / chair cheese / thumb). Skill line and practice include s for more than one and -ing (readE: cat, cats, jumping) but the lesson teaches only sh, ch, th: fit 2. ship is a sailboat that also reads as 'boat'; thumb is a thumbs-up. With 5 cards the Check button falls below the 768 px fold. Skill sentence is two sentences with 'read s for more than one' (grown-up). To reach 4: teach cat/cats with pictures in the lesson (or cut it from the skill), and fix the Check position."
+  },
+  "r44": {
+   "correct": 5,
+   "words": 4,
+   "feel": 3,
+   "pair": 4,
+   "fit": 4,
+   "notes": "Story keys correct (hat cat sun van kick cups). The 'story' is six unrelated sentences, not a story. cups picture reads as sunglasses at small size, and cup is on the BAN list elsewhere. Teach step stacks 4 big items and the Next button scrolls. To reach 4: six sentences that tell one thing happening, with the scene changing as each is read."
+  },
+  "r45": {
+   "correct": 5,
+   "words": 4,
+   "feel": 3,
+   "pair": 4,
+   "fit": 4,
+   "notes": "Keys correct (jar bug hen web eggs dig). Same list of loose sentences, not a connected story. Pictures good (jar, web, eggs). Barn doors only slots."
+  },
+  "r46": {
+   "correct": 5,
+   "words": 4,
+   "feel": 3,
+   "pair": 3,
+   "fit": 4,
+   "notes": "Keys correct. Graduation is the same task as r44-45; nothing shows what he can now do (no letters, words, sentence ladder, no big moment). To reach 4: a finish that replays a letter, a word and a sentence he can read now, with the scene growing to full."
+  }
+ },
+ "top_fixes": [
+  "r43: the lesson skill and practice include plural s and -ing but the teach does not; add cat/cats (and -ing) teach steps with pictures or drop them; fix ship (sailboat) and thumb pictures; Check falls below the fold with 5 cards.",
+  "r41: sentence order can be solved by capital letter and dot alone; remove those cues or add a picture-match step.",
+  "r37-r40 and listen-only levels: identical ear cards are tap-each-and-guess; give each a distinct picture or show the word.",
+  "r33: teach shows 'a b a b c' (duplicate letters); show a b c once on the sleds.",
+  "r44-r46: sentences are not a story; write one connected story per rung, and make the r46 finish show the whole year. Swap the cups picture (reads as sunglasses).",
+  "Across all: the scene is only three slots and a Check button; nothing grows with right answers, so feel stays at 3 for most."
+ ]
+}

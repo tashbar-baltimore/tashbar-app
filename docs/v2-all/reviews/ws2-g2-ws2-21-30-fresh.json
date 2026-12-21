@@ -1,0 +1,153 @@
+{
+  "reviewer": "fresh reviewer (Claude subagent; did not write these lessons)",
+  "date": "2026-12-21",
+  "build": "538a8fec4",
+  "method": "Loaded each unit's cfg with node (WSU stub) and read the LEAN path of v2/app/g2-words/ws-unit.js (Today, review1-2 from cfg.warm, Watch me + Together per teach step, Try it of 6 = sortItem(4), gapItem(pile 1), spellSent, fixItem(pile 2), sortItem(6), spellClue; check = 4 spellHear + 2 sortItem). Checked every group word against its blank regex, every teach parts join, every note, SENT and CLUE against the other unit words, and every Snowline item in v2/app/games/snowline/ws-bank.js (WS2, WS21-WS30; read/spell/fit/rhyme/sort/find). Looked at contact sheets of ws29 (newer shots) and ws24 and ws30 (older shots). Unit 2 had no shots, so it was judged from code. Gate labels with slashes in the game are not reported (known item).",
+  "shared": [
+    "No unit sets teach[i].we. Together always picks a random word from the pile that the Watch me word belongs to. That is fine except in ws29, where balloon is in no pile, so the Together after the balloon Watch me falls back to the ay pile (see ws29).",
+    "Grown-up syllable words from the older shape are still in the Watch me notes of ws26-ws30: 'closes it', 'Closed:', 'Open:', 'team'. None is taught with a picture. Rewrite them as plain sound and letter lines (e.g. 'mag ends with g. Short a.').",
+    "The end lines 'X is often X' mix the name of the sound with its letters ('ow is often ow', 'oi is often oi', 'aw is often aw', 'er at the end is most often er'). For a weak reader this says nothing. Write 'At the end, write aw: paw.'",
+    "Several units have SENT or CLUE lines where another word of the same unit also fits (listed per unit). The lesson says the word first, so the lesson answer still works. In the game the wrong gates do not fit, so the game is fine. Each one should still be fixed so the sentence fits only its own word.",
+    "In some older shots the Check button is covered by the flying coin ('Ch 50¢'). It is probably only the coin animation. Worth a look at 390 width."
+  ],
+  "lessons": [
+    {
+      "id": "g2-ws2",
+      "scores": {"answers": 5, "words": 4, "feel": 3, "pictures": 4, "pair": 5},
+      "everySpellingShown": true,
+      "verdict": "fix feel before ship (feel under 4)",
+      "problems": [
+        {"where": "groups (no blank)", "text": "cards show the whole word: 'pet', 'job', 'tug' sorted into 'short e (as in red)' / 'short o' / 'short u'", "why": "He can sort by looks: find the letter e and drop it in the 'short e' pile. This is a tapping game (MISTAKES 7c). Every other unit hides the deciding part.", "fix": "Add blank 'e' to the short e group, 'o' to short o and 'u' to short u. The cards then read 'p?t' with 🔊, and he must hear the middle sound."},
+        {"where": "bins", "text": "short e (as in red)", "why": "The Watch me says 'like egg', but the bin says 'as in red'. Use one key word for each sound.", "fix": "short e (as in egg) / short o (as in mop) / short u (as in nut), matching the Watch me notes."}
+      ]
+    },
+    {
+      "id": "g2-ws21",
+      "scores": {"answers": 2, "words": 3, "feel": 4, "pictures": 4, "pair": 5},
+      "everySpellingShown": true,
+      "verdict": "must fix (false rule note)",
+      "problems": [
+        {"where": "teach[1].end (also cfg.sortHint and reteach clown title 'Before n, it is ow.')", "text": "Before n or l, ow is often ow: crown.", "why": "This is not true for 3 of the 5 ou words: sound, mound and pound have ou before n. A boy who follows the rule writes 'sownd'. It is also self-referential.", "fix": "At the end, or before n or l at the end, write ow: crown, howl. (Or: 'n at the end? Write ow: crown.')"},
+        {"where": "teach[0].end (also the game's example line in WS21)", "text": "Before d or t, ow is often ou: cloud.", "why": "Half true: sound, mound and pound have ou before nd, not before d. It also uses 'ow' for the sound and the letters at once.", "fix": "Before d, nd or t, write ou: cloud, sound, shout."},
+        {"where": "teach[2].end", "text": "In shout, ou says ow.", "why": "OK, but 'ow' here is a sound and is read as letters.", "fix": "Shout: sh, ou, t."},
+        {"where": "SENT.howl / SENT.growl", "text": "The dog will ___ at night. / The dog will ___ if you tug its tail.", "why": "Both sentences fit both howl and growl.", "fix": "howl: 'The wolf will ___ at the moon.'; growl: 'Grr! The dog will ___ at you.'"},
+        {"where": "warm vs builds", "text": "builds 'Level 1: ou, ow, oi and oy', warm-ups bear, pair", "why": "1b: the warm-up is on the skill the lesson builds on.", "fix": "Warm-ups out and cow (or change builds to the air/ear unit)."}
+      ]
+    },
+    {
+      "id": "g2-ws22",
+      "scores": {"answers": 4, "words": 4, "feel": 4, "pictures": 4, "pair": 5},
+      "everySpellingShown": true,
+      "verdict": "ship after small fixes",
+      "problems": [
+        {"where": "SENT.coin", "text": "I found a ___ on the rug.", "why": "toy fits too.", "fix": "I put a ___ in the tzedakah box."},
+        {"where": "teach[0].end / teach[2].end", "text": "In the middle, oi is often oi: coin. / In moist, oi says oi.", "why": "Self-referential; the second line teaches nothing.", "fix": "In the middle, write oi: coin. / moist: oi in the middle."},
+        {"where": "noise", "text": "noise (spelled in Try it/test)", "why": "The silent e at the end is only in the say note, never in a Watch me.", "fix": "Optional: add to teach[2].end 'Noise ends with e.'"}
+      ]
+    },
+    {
+      "id": "g2-ws23",
+      "scores": {"answers": 4, "words": 4, "feel": 4, "pictures": 4, "pair": 4},
+      "everySpellingShown": false,
+      "verdict": "must fix (spellings not shown)",
+      "problems": [
+        {"where": "teach (room oo, glue ue, could ould)", "text": "Watch me shows only oo (room), ue (glue), ould (could)", "why": "1b: he must spell fruit (ui), push and full (u for the book sound), crook (oo for the book sound), June (u_e) and new (ew). None of these is shown.", "fix": "Add end lines. teach[0].end: 'Room: oo. New: ew. June: u, then e.' teach[1].end: 'Glue ends with ue. Fruit has ui.' teach[2].end: 'Could has ould. Push and full have u. Crook has oo.' (Or a 4th Watch me with push.)"},
+        {"where": "today", "text": "Two sounds: moon and book.", "why": "He is not told what to do.", "fix": "Listen for the sound in moon and in book."}
+      ]
+    },
+    {
+      "id": "g2-ws24",
+      "scores": {"answers": 4, "words": 3, "feel": 3, "pictures": 4, "pair": 4},
+      "everySpellingShown": false,
+      "verdict": "must fix (all, alk not shown; feel under 4)",
+      "problems": [
+        {"where": "teach (paw, sauce, taught)", "text": "no Watch me or end line for all (ball, small) or alk (chalk, walk)", "why": "He sorts 2 piles and spells 4 words that no Watch me shows. The 'all' pile is only in the reteach.", "fix": "Add a 4th Watch me with walk: 'Write w.' / 'You hear awk. Write alk. The l is silent.' / end 'Ball and small end with all. Chalk and walk end with alk.'"},
+        {"where": "teach[0].end (also WS21-like game example in WS24)", "text": "At the end, aw is often aw: paw.", "why": "Self-referential.", "fix": "At the end, write aw: paw, jaw."},
+        {"where": "CLUE.sought", "text": "went to find", "why": "sought means 'looked for'. 'Went to find' is close but wrong.", "fix": "looked for"},
+        {"where": "sort (5 piles of 2 words)", "text": "five tiny places along the bottom of the scene", "why": "Seen in the 1366 shot: 5 small dashed boxes crowded under the scene, with labels at about 11 px. This is the weakest act of the set.", "fix": "Use 3 places (aw/au, augh or ough, all/alk) or make the places bigger in scene.places."}
+      ]
+    },
+    {
+      "id": "g2-ws25",
+      "scores": {"answers": 5, "words": 4, "feel": 4, "pictures": 4, "pair": 5},
+      "everySpellingShown": true,
+      "verdict": "ship after small fix",
+      "problems": [
+        {"where": "CLUE.trouble", "text": "a bad spot to be in", "why": "Figure of speech ('spot').", "fix": "a problem"},
+        {"where": "SENT.thread vs scene alt", "text": "Zeidy can mend the coat with ___. / alt 'Zaidy threads a needle'", "why": "The same man is spelled two ways.", "fix": "Pick one spelling (the cast name)."}
+      ]
+    },
+    {
+      "id": "g2-ws26",
+      "scores": {"answers": 5, "words": 3, "feel": 4, "pictures": 4, "pair": 4},
+      "everySpellingShown": true,
+      "verdict": "fix words before ship",
+      "problems": [
+        {"where": "teach[0].notes[0] / teach[2].notes[0]", "text": "You hear mag. The g closes it. Short a. / You hear sup. The p closes it. Short u.", "why": "'Closes it' is the grown-up closed-syllable idea. It is not taught.", "fix": "You hear mag. It ends with g. So a is short. / You hear sup. It ends with p. So u is short."},
+        {"where": "today", "text": "Long words come in parts.", "why": "Says nothing about what he will do.", "fix": "Spell long words one part at a time."}
+      ]
+    },
+    {
+      "id": "g2-ws27",
+      "scores": {"answers": 4, "words": 3, "feel": 4, "pictures": 4, "pair": 5},
+      "everySpellingShown": false,
+      "verdict": "must fix (e + silent e not shown)",
+      "problems": [
+        {"where": "teach (tadpole o_e, ninety i_e, replace a_e)", "text": "these (e and silent e) is never shown", "why": "He sorts and spells 'these' in the 'o or e + silent e' pile.", "fix": "teach[0].end: 'Spell it one part at a time. These has e, then silent e.'"},
+        {"where": "teach[0].notes[0]", "text": "You hear tad. Closed: short a.", "why": "Grown-up word 'Closed'.", "fix": "You hear tad. It ends with d. Short a."},
+        {"where": "teach[2].notes[0]", "text": "You hear re. Say it fast.", "why": "This does not tell him what to write.", "fix": "You hear re. Write re."},
+        {"where": "sortSay (also game sortSay WS27)", "text": "Tap 🔊. Which vowel goes with silent e?", "why": "'vowel' is a grown-up word.", "fix": "Tap 🔊. Which letter goes with silent e?"},
+        {"where": "SENT.nine / SENT.ninety", "text": "Shmuli is ___ years old. / Zeidy's clock is ___ years old.", "why": "Each sentence fits both words.", "fix": "nine: 'Shmuli is ___. Next year he will be ten.' ninety: 'Zeidy is ___. He was born long ago.'"},
+        {"where": "CLUE.replace", "text": "to put a new one in its place", "why": "The clue gives away 'place'.", "fix": "to take the old one out and put a new one in"}
+      ]
+    },
+    {
+      "id": "g2-ws28",
+      "scores": {"answers": 4, "words": 3, "feel": 4, "pictures": 4, "pair": 5},
+      "everySpellingShown": true,
+      "verdict": "fix words before ship",
+      "problems": [
+        {"where": "teach[1].end (14 words)", "text": "Short a, e, i, o or u, then one sound before le? Often it comes twice: pad · dle.", "why": "Too long, a question, and 'one sound before le' is unclear.", "fix": "pad has short a. So d comes two times: paddle."},
+        {"where": "teach[0..2].notes[0]", "text": "The t closes it. / The d closes it. / The b closes it.", "why": "Grown-up closed-syllable idea.", "fix": "Short i. Then t. (and the same for the others)"},
+        {"where": "SENT.mid", "text": "The ___ part of the day is noon.", "why": "Awkward English, and 'middle' fits better.", "fix": "Drop mid from SENT (the game already does), or 'Camp ends in ___ July.'"},
+        {"where": "CLUE.paddle", "text": "a flat stick to row a boat", "why": "You row with oars. You paddle a canoe, as in the scene.", "fix": "a flat stick to move a canoe"}
+      ]
+    },
+    {
+      "id": "g2-ws29",
+      "scores": {"answers": 2, "words": 2, "feel": 3, "pictures": 4, "pair": 3},
+      "everySpellingShown": false,
+      "verdict": "must fix",
+      "problems": [
+        {"where": "SENT / CLUE (Try it spellSent and spellClue draw from all keys)", "text": "root, balloon, reach, enjoy, meadow", "why": "Try it asks him to spell words that are not ai/ay and are never shown (seen in the shot: 'I _____ my lunch.' → enjoy). The game fits do the same (root, reach, enjoy, meadow).", "fix": "Keep SENT/CLUE only for way, away, play, display, explain, rain, paint, train. Add e.g. rain: 'Take a coat. It may ___.', paint: 'We ___ the fence red.', train: 'The ___ is late.'. Move the other words out of this unit and its Snowline fits."},
+        {"where": "teach[2] (balloon) + its Together", "text": "Now balloon. ... The oo team, as in moon. / Keep the team in one part.", "why": "Off-skill. groupOfTeach puts balloon in no pile, so the Together that follows asks for an ay word ('Like play: ay.') after a Watch me about oo. 'team' is a grown-up word.", "fix": "Replace teach[2] with display (dis + play: 'You hear dis. Short i.' / 'You hear play. Long a at the end: ay.' / end 'display: ay at the end.') or with rain/paint."},
+        {"where": "teach[0].notes[0] / teach[1].notes[0]", "text": "You hear a. Open: say it fast. / You hear ex. Closed: short e.", "why": "'Open', 'Closed' are grown-up words. 'say it fast' tells him nothing to write.", "fix": "You hear a. Write a. / You hear ex. Short e. Write ex."},
+        {"where": "today", "text": "Long words with ai and ay.", "why": "Not an instruction.", "fix": "Long a: ay at the end, ai inside."}
+      ]
+    },
+    {
+      "id": "g2-ws30",
+      "scores": {"answers": 3, "words": 3, "feel": 4, "pictures": 4, "pair": 4},
+      "everySpellingShown": false,
+      "verdict": "must fix (air not shown; doctor in an er pile)",
+      "problems": [
+        {"where": "teach (garden ar, dinner er, doctor or)", "text": "air (hair, chair, hairy) is never shown, yet today says 'Long words with er, ar and air.'", "why": "1b: a whole pile he sorts and spells has no Watch me.", "fix": "Add a Watch me with hairy (hair + y): 'You hear hair. Write air after h.' / 'You hear y. Here y says long e.' / end 'Hair, chair, hairy: air.' Then done.say: 'I can spell ar, er, or and air parts!'"},
+        {"where": "groups[0].tap and bin; game sort item doctor → '-er'", "text": "tap 'er at the end' (why line reads 'er at the end: ..., doctor.'); game gate '-er' for doctor", "why": "doctor ends in or, not er. The why line and the game gate say what is not true of its letters.", "fix": "tap: 'the er sound at the end'; bin: 'er sound (her, doctor)'; in the game, label the pile 'er sound' or drop doctor from the sort items."},
+        {"where": "teach[1].notes[0], teach[2].notes[0]", "text": "The n closes it. / The c closes it.", "why": "Grown-up closed-syllable idea.", "fix": "Short i. Then n. / Short o. Then c."},
+        {"where": "teach[1].end / teach[2].notes[1]", "text": "er at the end is most often er. / Here er is or.", "why": "Self-referential and confusing.", "fix": "The er sound at the end? Most often write er. / Here the er sound is spelled or."},
+        {"where": "SENT.jumper", "text": "Dovid is a good ___.", "why": "doctor (and better) fit too.", "fix": "Dovid jumps far. He is a good ___."},
+        {"where": "CLUE.starry", "text": "full of stars", "why": "The clue gives the word away.", "fix": "a night sky with lots of lights"}
+      ]
+    }
+  ],
+  "mustFix": [
+    "v2/app/g2-words/ws21.js teach[1].end 'Before n or l, ow is often ow: crown.' and teach[0].end 'Before d or t, ow is often ou: cloud.' are not true for sound, mound and pound (ou before n). Rewrite: 'Before d, nd or t, write ou: cloud, sound, shout.' / 'n or l at the end? Write ow: crown, howl.' Also fix cfg.sortHint, the reteach clown title and the WS21 game example line.",
+    "v2/app/g2-words/ws23.js: fruit (ui), push and full (u for the book sound), crook (oo for the book sound), June and new are never shown. Add them in end lines or a 4th Watch me.",
+    "v2/app/g2-words/ws24.js: the all (ball, small) and alk (chalk, walk) piles are never shown. Add a Watch me with walk and an end line naming all/alk.",
+    "v2/app/g2-words/ws27.js: 'these' (e + silent e) is never shown. Add it to an end line. Also fix sortSay 'Which vowel goes with silent e?' → 'Which letter goes with silent e?' (and in the WS27 game).",
+    "v2/app/g2-words/ws29.js: SENT/CLUE root, balloon, reach, enjoy, meadow put off-skill, never-shown words into Try it (and into the WS29 game fits). Limit them to the ai/ay words. Replace teach[2] balloon ('The oo team, as in moon.' / 'Keep the team in one part.'), whose Together asks for an ay word. Rewrite 'Open: say it fast.' and 'Closed: short e.'",
+    "v2/app/g2-words/ws30.js: the air pile (hair, chair, hairy) has no Watch me. Add one (hairy). doctor sits under tap 'er at the end' (why line) and the game gate '-er'. Relabel it as 'the er sound'. Fix 'Here er is or.' and 'er at the end is most often er.'",
+    "Words in v2/app/g2-words/ws26.js, ws27.js, ws28.js, ws30.js: replace 'The g/p/t/d/b/n/c closes it.' and 'Closed:' with plain lines ('It ends with g. So a is short.'). Shorten ws28 teach[1].end (14 words).",
+    "v2/app/g2-words/ws2.js: give the three groups blank 'e' / 'o' / 'u' so the sort is not by looks (feel 3 → fail)."
+  ]
+}

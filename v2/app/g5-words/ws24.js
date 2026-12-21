@@ -4,9 +4,10 @@
    A consonant + y changes y to i: empty, emptiness. Builds on: Unit 21. Engine: ../g2-words/ws-unit.js. */
 WSU({
 id: 'g5-ws24', skill: 'I can add less and ness.', builds: 'Unit 21: suffixes on a base word', teams: 'less|ness',
+today: 'Add less or ness to a word.',
 scene: { pic: '/pics/ws5-u24-camp.webp', alt: 'Binyamin and Yehuda sit by a campfire at a lake at dusk beside three blank wooden boards',
  /* the piles sit on the blank signs in the picture (one per group); he spells each word on the sign at `at`; a piece is added with each first-try right answer */
- places: [{ x: 83, y: 22, w: 22, h: 14 }, { x: 22, y: 62, w: 22, h: 14 }],
+ places: [{ x: 83, y: 22, w: 22, h: 14 }, { x: 82, y: 62, w: 22, h: 14 }],
  at: { x: 66, y: 38, w: 50 },
  grows: { pieces: ['/pics/ws5-u24-star.webp'], size: 2.5, n: 14, path: [[4,6], [52,8], 6] } },
 say: { needless: 'need + less', harmless: 'harm + less', hopeless: 'hope + less (keep the e)', fearless: 'fear + less', bottomless: 'bottom + less', effortless: 'effort + less', meaningless: 'meaning + less', motionless: 'motion + less', ceaseless: 'cease + less (keep the e)',
@@ -14,7 +15,7 @@ say: { needless: 'need + less', harmless: 'harm + less', hopeless: 'hope + less 
  disobey: 'dis + obey', mistrust: 'mis + trust', preview: 'pre + view', weightlessness: 'weight + less + ness', thoughtlessness: 'thought + less + ness', happiness: 'happy: y to i, + ness' },
 groups: [
  { blank: 'less$', bin: 'less (without)', tap: 'less at the end', tapSay: 'Tap words that end in less.', words: ['needless', 'harmless', 'hopeless', 'fearless', 'bottomless', 'effortless', 'meaningless', 'motionless', 'ceaseless'] },
- { blank: 'ness$', bin: 'ness (being)', tap: 'ness at the end', tapSay: 'Tap words that end in ness.', words: ['sadness', 'gladness', 'darkness', 'fullness', 'stillness', 'weakness', 'foolishness', 'fondness', 'emptiness', 'forgiveness', 'fierceness'] }
+ { blank: 'ness$', bin: 'ness (sad → sadness)', tap: 'ness at the end', tapSay: 'Tap words that end in ness.', words: ['sadness', 'gladness', 'darkness', 'fullness', 'stillness', 'weakness', 'foolishness', 'fondness', 'emptiness', 'forgiveness', 'fierceness'] }
 ],
 SENT: {
  needless: 'Shouting is ___; just ask nicely.', harmless: 'This little snake is ___.', hopeless: 'Don’t give up; it is not ___.', fearless: 'The ___ boy jumped in first.', bottomless: 'The well looked ___.', effortless: 'He made the hard jump look ___.', meaningless: 'A word with no sense is ___.', motionless: 'The deer stood ___ in the field.', ceaseless: 'The ___ rain fell all week.',
@@ -25,7 +26,7 @@ RHY: [ ['sadness', ['madness', 'gladness'], ['sandals', 'fearless']], ['sickness
 warm: [ ['disobey', 'Never disobey your parents.'], ['mistrust', 'Don’t mistrust a good friend.'] ],
 review: [ ['preview', 'We saw a preview.'], ['weightlessness', 'Astronauts feel weightlessness.'] ],
 heart: [ ['thoughtlessness', 'Forgive his thoughtlessness.'], ['happiness', 'We wish you happiness.'] ],
-sortSay: 'Sort by the suffix.', sortHint: 'Less means without. Ness means being.',
+sortSay: 'Sort by the suffix.', sortHint: 'Less means without. Sad + ness: sadness.',
 hook: { label: 'The candles', title: 'Two endings: less and ness.', pic: '/pics/chanukah-menorah-candles-lit.webp', alt: 'A Chanukah menorah with candles burning in a dark room',
  pair: [ { text: 'The candles light up the <b>darkness</b>.' },
          { text: 'The baby has a <b>toothless</b> smile.' } ],
@@ -33,9 +34,9 @@ hook: { label: 'The candles', title: 'Two endings: less and ness.', pic: '/pics/
 hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="spsent">After the guests left, the house had an ___.</p>', opts: ['emptyness', 'emptiness'], right: 1, n: 'i',
  why: 'Empty: change y to i, add ness. <b>Emptiness</b>.', pay: 'emptiness!' },
 teach: [
- { label: 'y to i', title: 'Watch me spell <em>emptiness</em>.', parts: ['empti', 'ness'], notes: ['Base word: <b>empty</b>. A consonant, t, before the y.', 'Change y to <b>i</b>. Add <b>ness</b>.'], end: 'empti + ness: emptiness.' },
- { label: 'keep e', title: 'Now <em>forgiveness</em>.', parts: ['forgive', 'ness'], notes: ['Base word: <b>forgive</b>.', 'The ending ness starts with a consonant. Keep the e!'], end: 'forgive + ness: forgiveness.' },
- { label: 'keep ll', title: 'Now <em>stillness</em>.', parts: ['still', 'ness'], notes: ['Base word: <b>still</b>. Two l’s.', 'Add <b>ness</b>. Two s’s too!'], end: 'still + ness: stillness.' }
+ { label: 'y to i', title: 'Watch me spell <em>happiness</em>.', parts: ['happi', 'ness'], notes: ['Base word: <b>happy</b>. A consonant, p, before the y.', 'Change y to <b>i</b>. Add <b>ness</b>.'], end: 'happi + ness: happiness.', we: { w: 'emptiness', hint: 'Empty: change y to i. Add ness.' } },
+ { label: 'keep e', title: 'Now <em>forgiveness</em>.', parts: ['forgive', 'ness'], notes: ['Base word: <b>forgive</b>.', 'The ending ness starts with a consonant. Keep the e!'], end: 'forgive + ness: forgiveness.', we: { w: 'hopeless', hint: 'Hope + less. Keep the e.' } },
+ { label: 'keep ll', title: 'Now <em>stillness</em>.', parts: ['still', 'ness'], notes: ['Base word: <b>still</b>. Two l’s.', 'Add <b>ness</b>. Two s’s too!'], end: 'still + ness: stillness.', we: { w: 'fullness', hint: 'Full + ness. Keep both l’s.' } }
 ],
 who: { kind: 'who', say: 'How do you spell "hopeless"? Who’s right?', show: '<p class="spsent">Don’t give up; it is not ___.</p>',
  opts: [ { name: 'Eli', pic: '/pics/core-f-cast-eli.webp', say: 'hopless' }, { name: 'Shmuli', pic: '/pics/core-f-cast-shmuli.webp', say: 'hopeless' } ], right: 1, c: 'hopeles',

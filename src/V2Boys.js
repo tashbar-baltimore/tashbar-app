@@ -9,7 +9,8 @@
    - His level on each ladder (src/V2Ladder.js) is one rung. Each change, by anyone, is a row in V2_LevelLog with who made it.
    - His day (v2bMyDay): on each subject, the next lesson at his level that is on the approved list (V2_APPROVED, from LESSONS.json),
      then its game. Nothing approved at his level: that subject says so; it never falls back to something else.
-   - No money anywhere (HoS: no money for now). A 2.0 boy's token pays nothing: GameCore pays only role 'kid'.
+   - Money (HoS 2026-12-20, later the same day: money is central in 2.0): a 2.0 boy is paid only by src/V2Money.js, into his own 2.0 ledger;
+     GameCore (1.0) still pays only role 'kid'. His card and day here carry no money.
    Sign-in: msSignInCode(code, 'v2') (Kiosk.js) also knows 2.0 boys and gives role 'kid2'. 1.0 (no 'v2') never signs one in. */
 var V2B = {
   BOYS: 'V2_Boys', LOG: 'V2_LevelLog',

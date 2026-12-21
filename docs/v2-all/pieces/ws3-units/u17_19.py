@@ -16,7 +16,7 @@ U[17] = dict(
   {'bin': 'double it', 'tap': 'double', 'tapSay': 'Tap the words with a double letter.', 'blank': MID, 'words': ['hopping', 'stopped', 'running', 'swimming', 'planned', 'clapped']},
   {'bin': 'just add', 'tap': 'add', 'tapSay': 'Tap the words that just add the end.', 'blank': MID, 'words': ['camping', 'dusted', 'hunting', 'kicked']}],
  SENT={'hopping': 'The frog is ___ from rock to rock.', 'stopped': 'The bus ___.', 'running': 'He is ___ to catch the bus.', 'swimming': 'We went ___ in the pool.',
-  'planned': 'We ___ a trip.', 'clapped': 'Everyone ___ their hands.', 'camping': 'We went ___ in the woods.', 'dusted': 'I ___ the shelf.',
+  'planned': 'We ___ a trip.', 'clapped': 'Everyone ___ their hands.', 'camping': 'We went ___ in a tent.', 'dusted': 'I ___ the shelf.',
   'hunting': 'He is ___ for his hat.', 'kicked': 'He ___ the ball.'},
  CLUE={'planned': 'made a plan for', 'clapped': 'hit hands together', 'camping': 'sleeping in a tent outside', 'dusted': 'wiped the dust off', 'hunting': 'looking hard for something'},
  RHY=[['mopped', ['stopped', 'hopped'], ['clapped', 'running']], ['trapped', ['clapped', 'napped'], ['camping', 'planned']], ['picked', ['kicked', 'ticked'], ['dusted', 'swimming']]],
@@ -29,7 +29,7 @@ U[17] = dict(
  hookb={'kind': 'pick', 'say': 'Which one is spelled right?', 'show': '<p class="spsent">He is ___ fast.</p>', 'opts': ['runing', 'running'], 'right': 1, 'n': 'running',
   'why': 'run: short u, one n. Double it: <b>running</b>.', 'pay': 'Running has nn!'},
  teach=[
-  {'label': 'ing', 'title': 'Watch me: <em>hop</em> + ing.', 'parts': ['hop', 'p', 'ing'], 'notes': ['hop: short o, one p at the end.', 'Double the p.', 'Add ing.'], 'end': 'hopping. Two p\'s keep the o short.'},
+  {'label': 'ing', 'title': '<em>hop</em> + ing.', 'parts': ['hop', 'p', 'ing'], 'notes': ['hop: short o, one p at the end.', 'Double the p.', 'Add ing.'], 'end': 'hopping. Two p\'s keep the o short.'},
   {'label': 'ed', 'title': 'Now <em>plan</em> + ed.', 'parts': ['plan', 'n', 'ed'], 'notes': ['plan: short a, one n.', 'Double the n.', 'Add ed.'], 'end': 'planned.'},
   {'label': 'no', 'title': 'But <em>camp</em> + ing.', 'parts': ['camp', 'ing'], 'notes': ['camp ends with two letters, m and p.', 'No doubling. Just add ing.'], 'end': 'Two last letters: do not double.'}],
  who={'kind': 'who', 'say': 'How do you spell "kicked"? Who\'s right?', 'show': '<p class="spsent">He ___ the ball.</p>',
@@ -56,8 +56,8 @@ U[18] = dict(
  groups=[
   {'bin': 'drop the e', 'tap': 'drop e', 'tapSay': 'Tap the words that dropped an e.', 'blank': MID, 'words': ['baking', 'hoping', 'riding', 'smiled', 'skating', 'shining']},
   {'bin': 'double it', 'tap': 'double', 'tapSay': 'Tap the words with a double letter.', 'blank': MID, 'words': ['napping', 'tapping', 'hugged', 'wagged']}],
- SENT={'baking': 'Ima is ___ challah.', 'hoping': 'I am ___ for snow.', 'riding': 'He is ___ his bike.', 'smiled': 'The baby ___.',
-  'skating': 'We went ___.', 'shining': 'The sun is ___.', 'napping': 'The baby is ___.', 'tapping': 'Who is ___ on the door?',
+ SENT={'baking': 'Ima is ___ challah.', 'hoping': 'I am ___ for snow.', 'riding': 'He is ___ his bike to school.', 'smiled': 'The baby ___ at me.',
+  'skating': 'We went ___.', 'shining': 'The sun is ___.', 'napping': 'The baby is ___ in his crib.', 'tapping': 'Who is ___ on the door?',
   'hugged': 'He ___ his Zaidy.', 'wagged': 'The dog ___ its tail.'},
  CLUE={'skating': 'gliding on ice', 'smiled': 'made a happy face', 'shining': 'giving off light', 'hugged': 'held someone close', 'napping': 'sleeping for a short time'},
  RHY=[['gliding', ['riding', 'hiding'], ['napping', 'smiled']], ['clapping', ['napping', 'tapping'], ['shining', 'hoping']], ['taking', ['baking', 'making'], ['wagged', 'hugged']]],
@@ -70,7 +70,7 @@ U[18] = dict(
  hookb={'kind': 'pick', 'say': 'Which one is spelled right?', 'show': '<p class="spsent">Ima is ___ challah.</p>', 'opts': ['bakeing', 'baking'], 'right': 1, 'n': 'baking',
   'why': 'Drop the e. The a still says its name: <b>baking</b>.', 'pay': 'Baking drops the e!'},
  teach=[
-  {'label': 'ing', 'title': 'Watch me: <em>ride</em> + ing.', 'parts': ['rid', 'ing'], 'notes': ['ride: drop the silent e. rid.', 'Add ing. The i still says its name.'], 'end': 'riding.'},
+  {'label': 'ing', 'title': '<em>ride</em> + ing.', 'parts': ['rid', 'ing'], 'notes': ['ride: drop the silent e. rid.', 'Add ing. The i still says its name.'], 'end': 'riding.'},
   {'label': 'ed', 'title': 'Now <em>smile</em> + ed.', 'parts': ['smil', 'ed'], 'notes': ['smile: drop the e. smil.', 'Add ed.'], 'end': 'smiled: one e, not two.'},
   {'label': 'vs', 'title': '<em>hoping</em> or <em>hopping</em>?', 'parts': ['hope', 'hop'], 'notes': ['hope has silent e: drop it. hoping.', 'hop is short: double it. hopping.'], 'end': 'One p: long o. Two p\'s: short o.'}],
  who={'kind': 'who', 'say': 'How do you spell "skating"? Who\'s right?', 'show': '<p class="spsent">We went ___.</p>',
@@ -97,8 +97,8 @@ U[19] = dict(
  groups=[
   {'bin': 'y changed to i', 'tap': 'i', 'tapSay': 'Tap the words where y became i.', 'blank': '[iy](ed|er|est|ing)$', 'words': ['cried', 'tried', 'carried', 'hurried', 'happier', 'busiest']},
   {'bin': 'kept the y', 'tap': 'y', 'tapSay': 'Tap the words that kept the y.', 'blank': '[iy](ed|er|est|ing)$', 'words': ['crying', 'carrying', 'studying', 'stayed']}],
- SENT={'cried': 'The baby ___.', 'tried': 'I ___ my best.', 'stayed': 'We ___ home on Sunday.', 'carried': 'He ___ the bag.',
-  'hurried': 'We ___ to shul.', 'happier': 'Now I am ___ than before.', 'busiest': 'Friday is our ___ day.', 'crying': 'Why is the baby ___?',
+ SENT={'cried': 'The baby ___ when he fell.', 'tried': 'I ___ my best.', 'stayed': 'We ___ home on Sunday.', 'carried': 'He ___ the bag.',
+  'hurried': 'We ___ to shul.', 'happier': 'Now I am ___ than before.', 'busiest': 'Friday is our ___ day.', 'crying': 'Why is the baby ___? Is he sad?',
   'carrying': 'He is ___ a box.', 'studying': 'I am ___ my words.'},
  CLUE={'hurried': 'went fast', 'studying': 'learning for a test', 'busiest': 'with the most to do', 'carried': 'held and took along', 'happier': 'more glad'},
  RHY=[['spied', ['tried', 'cried'], ['busiest', 'carrying']], ['frying', ['crying', 'drying'], ['stayed', 'happier']], ['worried', ['hurried', 'scurried'], ['studying', 'tried']]],
@@ -111,7 +111,7 @@ U[19] = dict(
  hookb={'kind': 'pick', 'say': 'Which one is spelled right?', 'show': '<p class="spsent">I ___ my best.</p>', 'opts': ['tryed', 'tried'], 'right': 1, 'n': 'tried',
   'why': 'try: r before y. Change y to i, add ed: <b>tried</b>.', 'pay': 'Tried has i!'},
  teach=[
-  {'label': 'ed', 'title': 'Watch me: <em>carry</em> + ed.', 'parts': ['carr', 'ied'], 'notes': ['carry: r before y. y goes. carr.', 'Put i, then ed.'], 'end': 'carried.'},
+  {'label': 'ed', 'title': '<em>carry</em> + ed.', 'parts': ['carr', 'ied'], 'notes': ['carry: r before y. y goes. carr.', 'Put i, then ed.'], 'end': 'carried.'},
   {'label': 'er', 'title': 'Now <em>happy</em> + er.', 'parts': ['happ', 'ier'], 'notes': ['happy: p before y. y goes. happ.', 'Put i, then er.'], 'end': 'happier.'},
   {'label': 'ing', 'title': 'But <em>carry</em> + ing.', 'parts': ['carry', 'ing'], 'notes': ['carry.', 'ing: keep the y! No i next to i.'], 'end': 'carrying keeps the y.'}],
  who={'kind': 'who', 'say': 'How do you spell "studying"? Who\'s right?', 'show': '<p class="spsent">I am ___ my words.</p>',

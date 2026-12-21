@@ -1,6 +1,6 @@
 # HANDOFF: The Last Cable Car (board row C-MEAS; lock branch claude/claim-game-C-MEAS)
 
-Seat: session_018i8rBuPTtxk7ezJUKMibRk, 2026-12-20. Card: `docs/v2-all/pieces/cable-car.md`.
+Seat: session_018i8rBuPTtxk7ezJUKMibRk, 2026-12-20; taken over 2026-12-21 04:05 UTC by session_018i8rBufPMNMpzCDEAbRbME. Card: `docs/v2-all/pieces/cable-car.md`.
 
 ## Done
 - The game, playable end to end (bank.js, game.js, cable.css, index.html): 9 stops (T1-T3 time, U1-U5 units, FN the last cable car).
@@ -24,10 +24,41 @@ other than 6:45 for the last car); plain words (multiply, not times; "Turn the h
 the rope, the boat); the units stops are now the lesson's table he fills (? cell takes his typing; after the first job the middle columns
 hide, so he multiplies instead of adding on; a miss puts the right number in the table).
 
+## 2026-12-21 04:05-05:10 UTC: GAME-MEAS-1 placed (session_018i8rBufPMNMpzCDEAbRbME, took the seat over; quiet since 12-20 18:00)
+- All 17 pictures in play: cc-title (start and map), cc-open-1..3 (the story; cc-open-3 is also the last-car payoff), Rebbe Adler beside the
+  card (`cast()`, `pose()`: the watch on time jobs, thinking on units jobs and after a miss, thumbs up after a right, cheering at a stop's end;
+  hidden on a phone, where he stands in "How to do it" instead), the bunk walking one step a job (`walk()`, `--cc-p`; a miss walks them back;
+  1366: in the open space left of the card; phone: the gap above the card), the bunk walking on between stops, the payoff with the bunk and
+  Rebbe cheering, cc-car (glides on the Peak; at the Last Cable Car it comes in from behind the card job by job), the painted watch face and
+  hands (code still draws the 12 numbers, the green answer hands and the wound band; the face's centre and the hands' pivots are measured in
+  game.js: CX, CY, VX, VY, VS, FS, `hand()`), cc-jugs (gal, qt), cc-rope (yd), cc-apples-sack (lb). The watch is bigger (300 px; phone 210).
+- Fixed: a wrong answer on a read or set job said "Count to the next hour. Then count to the end." (the "how long" line). Now: "Short hand: the
+  hour. Long hand: the minutes." New test line in `v2/tests/cable-car.js` (flags 11 jobs on the old bank, 0 now).
+- Checks: cable-car.js 4 ok 0 fails; game-mistakes cable-car 540 items clean; half.js 0 fails; looked at 1366x768 and 390x844 (job, miss,
+  How to do it, between stops, payoff, map, story, dusk finale). Catalog rows: "used by" filled for every cc-* picture.
+- Look page (screens at 1366 and 390, private): https://claude.ai/artifact/LjPJDcEU1jynud1QVsD2N6
+- Not changed: ft still uses wood-board-grain-lines, m/km tape-measure-hook, kg bake-scale, L cn-food-water (no GAME-MEAS-1 picture for them).
+
+## 2026-12-21 05:40 UTC: fresh review 2 (`docs/v2-all/reviews/cable-car-rev2.json`, a fresh agent) and its must-fixes
+- Scores 1-11: 3 2 3 4 3 4 3 3 3 4 3; words 1; feel 3; pairs time3 4, unit3 4, unit5 4; 0 wrong answers (5000 runs a job).
+- FIXED (must-fixes): "Count to the next hour..." only on a later/long job that crosses the hour (else "Count on from the start to the end.");
+  the 'half' slip ("Add the minutes after the hour too.") only when it crosses; finale doors open before 6:45 (`before45`). Test lines added
+  (the old bank fails them: 560 problems).
+- FIXED (words): T2 "turn the hands on" (not "wind"); "Past the 5 is 25. Then count the small marks."; how-long lines say where it ends
+  ("The walk starts at 10:15. It ends at 11:01." / "We line up at 5:15. The car comes at 5:51."); the top bar is "Whole trip" (the dots are
+  this stop). Also: the teaching opens on every repeat of a mistake (was only the 2nd); no full table on small-to-big jobs (he could count the
+  columns); the bunk is hidden on a phone (it floated in the sky).
+- Still open from rev2 (in its order): 3 suspense (a corner watch with the trip's real time moving to 6:45; the next car coming in on the
+  last 2 jobs of a stop), 4 story (the opening on a lesson trip too; each stop's times fit its time of day and end before 6:45), 5 feel (units
+  and compare jobs act on the scene: pour quarts into the gallon jug, a balance that tips), 6 right-answer kick, 7 idle motion for Rebbe and
+  the boys (and the boys passing in front of Rebbe), 8 a surprise every two stops, 9 a souvenir per stop on the map, 10 Rebbe's voice lines.
+  Two-part hours and minutes are always multiples of 5 (small note).
+
 ## Next (in order)
-1. Still under 4 and waiting for GAME-MEAS-1: story, suspense, movement, graphics (people, the moving cable car, the bunk on the trail).
-   Without art: a stronger rush in the last 3 jobs of each stop and a run-of-5 trick; then a fresh review 2.
-2. When GAME-MEAS-1 arrives (Drive "Tashbar Art Inbox"): add to art/ with catalog rows; put in Rebbe Adler beside the card (pose by right/miss/think), the bunk walking along the trail at the bottom of each place (the progress), the cable car gliding on the peak and dusk, the opening scenes and the payoff cheer, the painted watch face and hands (replace the code-drawn marks and hands), the jugs/rope/apples for units.
+0. **Fresh review 2 (asked 2026-12-21, CABLE-ART-2):** a reviewer who did not build it plays it at 1366 and 390 and scores the 11 GREAT-GAMES
+   ingredients; the graphics, story and movement scores were waiting on these pictures. Then fix its notes.
+1. Still under 4: suspense (and story and movement until review 2 says otherwise). A stronger rush in the last 3 jobs of each stop and a run-of-5 trick; then a fresh review 2.
+2. DONE 2026-12-21 (above): when GAME-MEAS-1 arrives (Drive "Tashbar Art Inbox"): add to art/ with catalog rows; put in Rebbe Adler beside the card (pose by right/miss/think), the bunk walking along the trail at the bottom of each place (the progress), the cable car gliding on the peak and dusk, the opening scenes and the payoff cheer, the painted watch face and hands (replace the code-drawn marks and hands), the jugs/rope/apples for units.
 3. Fresh review again; when every score is 4+, open the pull request to main (v2/ and art/ only) and post RULES KEPT FOR 2.0.
 
 ## Open problems
@@ -36,3 +67,22 @@ hide, so he multiplies instead of adding on; a miss puts the right number in the
 ## How to check
 - `node v2/tests/cable-car.js` · `node -e "require('./v2/tests/half.js')().then(r=>console.log(r.fails))"` · `node docs/v2-all/program/game-mistakes.js cable-car -v`
 - Look: `V2_OUT=/tmp/x node v2/build.js`, serve it, open /games/cable-car/index.html?skill=MATH.MEAS.L04.07&lv=T1,T2,T3&from=lesson at 1366x768 and 390x844.
+
+## 2026-12-21 06:30 UTC: rev2 items 3 and 4 done
+- 3 suspense: in every stop's last 3 jobs "The car is coming!" (banner once), the stronger music, the light pulses, a red tag "The car: N more" in the trail, and a cable car comes in on the cable one step a right answer (`--cc-q`; the finale keeps the whole-level car). No timer. Looked at 1366 and 390.
+- 4 story: each stop's times fit its time of day (Peak 8-11, Treehouses 9-12, Lake 12-2; the finale's doors before 6:45, tested).
+- 06:45: 6 (the boys jump on a right answer) and 7 (the Rebbe breathes while he waits) DONE.
+- NEXT: rev2 items 5, 8-10 (units/compare act on the scene, a surprise every two stops, souvenir per stop on the map, Rebbe voice lines), then fresh review rev3.
+- 07:50: rev2 1 (story) DONE: a boy who comes from a lesson sees the 3-scene opening once too (Skip is there). The boys walking past Rebbe in the finale is kept: they walk with him to the car.
+- 08:05: rev2 7 (surprise) DONE for time stops: on every second stop of a trip, job 3 is "The watch stopped!": he sets the stopped watch by the station clock. Units stops still need their own surprise.
+- 08:25: rev2 5 (feel) DONE in part: a right units answer lays out the big units one by one with the small units counted on (1 ft: 12 in, 24 in ... + 11 in); on a compare the bigger side grows and the sign fills in. A pour or a balance needs art.
+- Still open: 7 for units stops; 8 (keepsakes) and 5 (pour, balance) wait on order `docs/art-orders/GAME-MEAS-2.md` (written, TO SEND); 9 (recorded Rebbe lines) waits on a HOS QUESTION in that order. Then fresh review rev3.
+- Seen on the way (not this lane): `v2/tests/half.js` fails "Handoff g2-math/pv1: Learn it again did not start the teaching again" since the L-23 yard commits; left for the L-23 seat.
+
+## 2026-12-21 10:10 UTC: fresh review 3 (`docs/v2-all/reviews/cable-car-rev3.json`, commit dc688fec0) and its fixes
+- Review: 1-11 = 4 4 4 4 3 4 3 3 3 4 4; words 3 (was 1); feel 4 (was 3); pairs 4/4/4; 0 wrong answers in 76,000 jobs.
+- FIXED: every finale time is before the 6:45 last car (`by645` in bank.js; tested); "The car comes in N jobs"; the slips "same" ("You wrote the same number. Change it to quarts.") and "other" ("Read the job again. Check each number."); the start card "Keep the trip on time."; the payoff "We made the last cable car home!"; at 390 the stop name stays on one line and the tag sits under it.
+- 10:30: rev3 5 DONE: the scene pushes in a little on every right answer; on every 3 in a row the Rebbe cheers and the boys jump high, with a sparkle.
+- Preview page of tonight's screens (both games, version 1b07f502e): https://claude.ai/artifact/SSiCwzzYeTHuVAwm5hemgz
+- 10:45: rev3 7 DONE for units stops: on every second stop, job 3 is "Someone needs help!": a man at the stand asks for the same kind of job.
+- Still open, in rev3.s order: 8 keepsakes and 9 recorded Rebbe lines (order GAME-MEAS-2, TO SEND); 10 compare jobs on a balance or a strip (needs cc-balance from GAME-MEAS-2); the shared banner covers the start of the question for about 2 s at 1366 (stage owner); the "then add N" line could wait until the first miss.

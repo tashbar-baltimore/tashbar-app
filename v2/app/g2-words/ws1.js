@@ -10,13 +10,16 @@ WSU({
  "at": { "x": 66, "y": 83, "w": 38 },
  "grows": { "pieces": ["/pics/ws2-g-fish.webp"], "size": 4, "n": 10, "path": [[56, 50], [79, 60], 0],
   "at": [[56, 53, 0], [70, 58, 0], [77, 51, 0], [61, 61, 0], [74, 63, 0], [65, 52, 0], [55, 59, 0], [68, 63, 0], [79, 57, 0], [60, 56, 0]] } },
+"today": "Listen to the middle: a or i?",
 "reteach": { "way": "hear the middle sound with a picture: apple for short a, igloo for short i",
  "teach": [
-  { "label": "apple", "title": "Say <em>apple</em>. Hear a? Now say <em>had</em>.", "parts": ["h", "a", "d"], "notes": ["h: <b>h</b>.", "The middle: a, like apple. <b>a</b>.", "d: <b>d</b>."], "end": "h-a-d: <b>had</b>. The middle is a." },
-  { "label": "igloo", "title": "Say <em>igloo</em>. Hear i? Now say <em>fix</em>.", "parts": ["f", "i", "x"], "notes": ["f: <b>f</b>.", "The middle: i, like igloo. <b>i</b>.", "The end: k and s together. <b>x</b>."], "end": "f-i-x: <b>fix</b>. The middle is i." } ] },
+  { "label": "apple", "title": "Say <em>apple</em>. Hear a? Now say <em>had</em>.", "parts": ["h", "a", "d"], "notes": ["Write <b>h</b>.", "The middle: a, like apple. <b>a</b>.", "Write <b>d</b>."], "end": "h-a-d: <b>had</b>. The middle is a." },
+  { "label": "igloo", "title": "Say <em>igloo</em>. Hear i? Now say <em>fix</em>.", "parts": ["f", "i", "x"], "notes": ["Write <b>f</b>.", "The middle: i, like igloo. <b>i</b>.", "The end: k and s together. <b>x</b>."], "end": "f-i-x: <b>fix</b>. The middle is i." } ] },
+"tryActs": ["gap:0", "gap:1", "sort", "sent", "fix:0", "gap:1"],
 "groups": [
 {
 "bin": "short a (as in apple)",
+"blank": "a",
 "tap": "short a",
 "words": [
 "has",
@@ -28,6 +31,7 @@ WSU({
 },
 {
 "bin": "short i (as in igloo)",
+"blank": "i",
 "tap": "short i",
 "words": [
 "six",
@@ -218,7 +222,8 @@ WSU({
 "Middle sound: short i. Write <b>i</b>.",
 "Short a or i, then l at the end? Most often, write <b>ll</b>."
 ],
-"end": "Short i, then l at the end: ll. will."
+"end": "Short i, then l at the end: ll. will.",
+"we": {"w": "hill", "hint": "Like will: short i, then ll."}
 }
 ],
 "who": {

@@ -12,6 +12,9 @@
 **Brought in 2026-12-20 (commit cde41d48d):** 27 of 41 are in `art/pics/` (scenes 15-28, all 7 cut-outs, all 6 poses). **Not in the project yet: scenes 1-14** (ws4-sc-shul-library, mail-cubbies, fruit-stand, kites-park, moving-truck, basement-lab, bakery-kitchen, sprinkler, snow-fort, chesed-board, zeidy-garden, sofer-desk, purim-stage, delivery-van): look in the Tashbar Art Inbox; if they are there, bring them in; if not, they have not arrived. Seat WS4 builds Units 15-28 on their scenes first.
 
 **Status: SENT 2026-12-20 ~14:40 UTC** by email to the image account (from the 2.0c school mailbox, session 01T5wrck), cast cards attached. Not arrived yet.
+**SENT AGAIN 2026-12-21** by seat WS4 (session_016N866ut7J4quBHRzngUeSC, from the 2.0g school mailbox): same 14 prompts, cast cards attached, subject "Picture order WS4-1: Level 4 scenes, Units 1-14 (14 pictures) - sent again". Issue #1489 had no note of them through the 03:09 UTC 12-21 check.
+
+**ARRIVED 2026-12-21 (reply to the 2.0g mailbox), 7 of 14:** 1 shul-library, 2 mail-cubbies, 3 fruit-stand, 4 kites-park, 10 chesed-board, 11 zeidy-garden, 14 delivery-van. Each checked against its prompt (empty places clear, no text, boys and men only, kosher food); in `art/pics/` with catalog rows; wired into ws1-4, 10, 11, 14. **The other 7 arrived the same night** (two more replies): 5 moving-truck, 6 basement-lab, 7 bakery-kitchen, 8 sprinkler, 9 snow-fort, 12 sofer-desk, 13 purim-stage; checked the same way, in `art/pics/` with catalog rows, wired into ws5-9, 12, 13. **Order WS4-1 is complete.**
 
 | # | File name | Screen | Size | Exact prompt |
 |---|---|---|---|---|

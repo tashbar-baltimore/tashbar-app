@@ -1,0 +1,90 @@
+{
+ "batch": "GAME6-ART-3 (The Word Tower: fixes from GAME6-ART-2, Reading Level 1 floors R1-1..R1-3, R4-1 sample)",
+ "reviewer": "fresh agent (built none of The Word Tower, the R1 lessons or the cut-outs)",
+ "date": "2026-12-21",
+ "kind": "game review (GREAT-GAMES, all 11, number scores) + words + feel + lesson-to-floor pairs + every answer of R1-1, R1-2, R1-3 by hand",
+ "version": "023837719",
+ "how": "node v2/tests/word-tower.js: FAILS 0 (22 floors, 176 messages, every key right and every other choice wrong; R4-1 night at 1366 with 2 misses; R1-2 at 390; R1-1 at 1366). node docs/v2-all/program/game-mistakes.js word-tower: clean. Served build at localhost:8741 and played with Playwright (GKIT_SPEED=8), a full night each with 2 misses (the first miss opened How to do it by hand, the second miss was left to open it by itself): R1-1, R1-2, R1-3 and R4-1 at 1366x768 and at 390x844 (8 runs), 0 page errors; looked at message, miss, How to do it (by hand and by itself), right (trick), payoff, end card and the tower map (scale 1). Read all 24 R1 items in bank.js; ran every R1 message, ask, lantern and why line through check-read.js ok() at n = 16.5 with all Level 1 heart words (names and Mincha only flagged); ran TOWERBANK.judge on every word and every lantern of R1-1..R1-3 to list what is judged right.",
+ "result": "Better, still needs work: 2 items with a second fitting answer (must-fix); words 3 (was 1); ingredient 11 at 3; pairs r1-1 4, r1-2 4, r1-3 3. The earlier fixes hold: the word bank now shows on every R1-3 card, R1-1 wrong lanterns come from the message, the streak names and crew lines are plain, the second miss opens How to do it and offers Back to the lesson.",
+ "scores": {
+  "1 story": 4,
+  "2 suspense": 4,
+  "3 movement": 4,
+  "4 graphics": 4,
+  "5 feel": 4,
+  "6 mistakes": 3,
+  "7 something new": 4,
+  "8 progress": 4,
+  "9 sound": 4,
+  "10 skill is the action": 4,
+  "11 it teaches": 3
+ },
+ "why_scores": {
+  "1 story": "Holds: the radio is broken, the boat Shoshana needs the right reading, the night ends at the dock with the bell. Reb Shimon at the dock and the crew react.",
+  "2 suspense": "Holds: 'By the rocks: N to go' on the last messages, the boat nears the rocks on the chart, heavier storm. No timer on the boy.",
+  "3 movement": "Holds: rain and swell, beam swings onto the pick, boat moves on the chart, crew duck or cheer, lamp tricks.",
+  "4 graphics": "All painted. At 1366 the scene, crew and Reb Shimon read well and the crew heads are now inside the card. Weak spots, not below 4: the Shoshana medallion cuts its own label ('he Shoshan') on the first message; at 390 the crew boys are still tiny (about 40 px) and Reb Shimon is not shown, and the miss banner covers the top bar; the payoff and end paintings show a white boat at the dock, not the orange workboat from the chart.",
+  "5 feel": "Instant judge, beam lands on the pick, tricks (Lamp flare, Full sweep) change, streak counter, miss is quieter. Holds 4.",
+  "6 mistakes": "A miss gives thunder, the crew ducks, the streak goes, the boat is pushed back, the pick goes dim and he finds the right one himself. But it never shows why: the miss line is one of three fixed lines ('A wave! That lantern was not it.', '...That word does not answer it. Try again.', '...Read each sentence again.') for every item, and How to do it is the same 3 steps for every item of a kind. On R1-3 the pick steps ('Find the words that answer the question. Light the lantern that says the same.') do not fit a fill-in-the-blank. The right answer's why line does show after a miss-then-right. Second miss on a floor now opens How to do it by itself with a 'Back to the lesson' button, but 'Got it' lets him go on, so it is an offer, not a send-back.",
+  "7 something new": "Storm, fog and two-boat nights take turns; each floor has its own story turn (R1-1 storm, R1-2 fog, R1-3 two boats, Captain Turner).",
+  "8 progress": "Hold: stars per floor, 'N of 22 boats brought home', money jar preview, trip-home bar. Held at 4, but the tower map is still a plain scrolling list with the Level 1 floors at the bottom, below the fold at 1366 (Level 6 listed first), and not a tower.",
+  "9 sound": "Rain bed, music, bell, thunder, splash, horn, jingle; message and question are spoken; How to do it is spoken; mute always there. Not heard in the test; read from the code only.",
+  "10 skill is the action": "He aims the beam at the word or lights the lantern that answers; every round needs reading. R1-3 now shows the word bank on the card, so 'bank word' means something he can see. R1-1 picks no longer match by looks.",
+  "11 it teaches": "Each floor opens at its lesson's skill; the why shows after the right one; a second miss opens How to do it and offers the lesson. Still: the miss itself never says why (6); a boy can tap 'Got it' on every second miss and finish; floors are 8 fixed messages with no mix of earlier skills; 2 items have a second fitting answer (below), which teaches the wrong thing when a right answer is scored wrong."
+ },
+ "words": {
+  "score": 3,
+  "why": "Big improvement: the streak names, 'Aim true', 'Bring her in', the title, 'Who quacks', 'Abba runs' and the R3-5 lines are now plain. Remaining lines are still figures of speech or unclear to a first grader, and a reviewer reading as the weakest reader would stop on them. None is a wrong instruction, so not 1-2.",
+  "lines_to_fix": [
+   "game.js show(): 'A wave! That lantern was not it.' / 'A wave! That word does not answer it. Try again.' / 'A wave! Read each sentence again.': 'A wave!' is a figure of speech for a miss. Plain: 'Not that one. Look again.' and say what it is (see why below).",
+   "game.js BOY.wrong: 'Whoa, a wave!' and 'Hold on!': figures; and 'Good aim!' is a method word. Plain: 'Look again.' 'Not that one.' 'That is right!'",
+   "Trick names 'Lamp flare!', 'Full sweep!', 'Wave jump!', 'Spyglass spin!', 'Bell ring!' appear as big words over the picture and mean nothing to a reader. Plain: show '3 right in a row!' only, or the streak number.",
+   "End card: '6 on the trip home' does not say what the 6 counts. Plain: '6 messages read right.'; and the first line 'The boat made it home. Well done!' is fine.",
+   "HOW (game.js 74): 'Read the question: what must you find?' and 'Aim at the word that shows it.' and 'Light the lantern that says the same.': 'Aim' and 'what must you find' are method talk. Plain: '1. Read the message. 2. Find the words that answer the question. 3. Tap them.' And give the fill-in floors their own steps: '1. Read the line with the blank. 2. Say each bank word in the blank. 3. Tap the one that makes sense.'",
+   "bank.js R1-3 item 8 ask 'Which bank word is in it?': 'it' is unclear and 'in it' is a puzzle. Plain: 'Which bank word is in the message?'",
+   "bank.js R1-3 item 3 and 6 ask 'Tap the bank word.': net is also a bank word in item 3's message; 'Tap the word that says what he gets.'",
+   "bank.js R1-2 item 7 'What spot is Dov in?' with 'at home' reads 'in at home' (open since ART-2). Plain: 'Where is Dov?'"
+  ]
+ },
+ "feel": {
+  "score": 4,
+  "why": "Khan Academy Kids level at 1366: a real place and job, the world reacts to every tap, tricks vary, a miss slows the fun. R1-3 with the bank strip is now a real use-the-bank task. Slips: the same 3 how-to steps and the same miss line on every miss; the map is a plain list."
+ },
+ "pairs": {
+  "r1-1 -> R1-1": {
+   "score": 4,
+   "why": "Right skill (who, what he has or does) on fresh sentences, Level 1 words, sentences at most 6 words, messages at most 8. Picks now use wrong lanterns from the same message ('Ima' / 'has' / 'a hot pot'; 'Dov and Eli' / 'a pit' / 'dig'; 'Chaim' / 'up high' / 'a kite'), so he must tell who from what. Not 5 because item 8 ('Avi gets a fish. He feeds it.' 'What does Avi feed?') scores a tap on 'it' as wrong though 'it' is the fish."
+  },
+  "r1-2 -> R1-2": {
+   "score": 4,
+   "why": "Exactly the skill (the spot and the time) with the contrast picks the lesson teaches. All words Level 1 except Mincha (Hebrew, allowed). One-right on all 8. Small: 'What spot is Dov in?' with 'at home'."
+  },
+  "r1-3 -> R1-3": {
+   "score": 3,
+   "why": "The word bank (pond, duck, net, fish) shows on every card now, so 'bank word' is real and the skill matches the lesson. 7 of 8 items are good. Item 4 ('Avi dips the ___ in the pond.') still has a second fitting word, 'duck'; item 8's ask is unclear; the How steps do not fit a fill-in."
+  }
+ },
+ "decodability": "check-read.js ok() at n = 16.5 plus all Level 1 heart words: R1-1, R1-2, R1-3 flag only names (Avi, Dov, Eli, Ima, Abba, Zeidy) and Mincha, all allowed. No sentence over 6 words, no message over 8. The game's own lines around the message are above Level 1 but are not what he must read; the ask is spoken.",
+ "answers_checked": "By hand, all 24 items, plus judge() run on every word and lantern: R1-1 8, R1-2 8, R1-3 8. One right answer each except the two in wrong_answers. R1-1 item 4 'hops' (only verb), item 5 'Dov and Eli', item 6 'Zeidy' (the only name that is not the dog's) are fine. R1-2 all fine ('The sun is up' is a time, not a spot). R1-3 items 1, 2, 5, 7 have only one word that fits; item 7 now says 'Ducks swim in it.' and only pond fits.",
+ "wrong_answers": [
+  "R1-3 item 4 (bank.js 'Avi dips the ___ in the pond.' net / duck / pond): 'Avi dips the duck in the pond.' makes sense (a boy can dip a duck in a pond), and the lantern 'duck' is judged wrong. Fix: put what he dips with in the message: 'Avi has a net. He dips the ___ in the pond.' with net / duck / pond, or 'Avi dips the ___ in the pond. It has a long pole.'",
+  "R1-1 item 8 (bank.js 'Avi gets a fish. He feeds it.' 'What does Avi feed? Tap it.', answer 'fish'): 'it' is the fish, and a boy who taps 'it' is judged wrong. Fix: 'Avi gets a fish. He feeds the fish.' (the word 'fish' twice, the same word) or ask 'What does Avi get?'."
+ ],
+ "must_fix": [
+  "R1-3 item 4: two words fit (net, duck). Rewrite as above.",
+  "R1-1 item 8: 'it' is also right. Rewrite as above."
+ ],
+ "changes_for_scores_under_4": [
+  "6 mistakes (3) and 11 it teaches (3): make the miss say why, in plain words and spoken. Use the item's own why line for the wrong pick, e.g. for R1-1 item 3 miss on 'Ima': 'Ima is who. Find what she has.' Add an optional fifth field per item ('why not') or a role label for each lantern. And make the second miss on a floor stop the night: 'Got it' on that screen returns to the lesson ('Back to the lesson' as the gold button), not to the next message.",
+  "R1-3 pair (3): fix items 4 and 8 as listed and give the fill-in kind its own How to do it steps."
+ ],
+ "also_seen": [
+  "1366 first message: the 'Shoshana' medallion on the lighthouse is clipped at its edge so the label reads 'he Shoshan' until the boat moves.",
+  "390: the crew is about 40 px and Reb Shimon is hidden; the miss banner sits over the top bar (message 'A wave!' covers the progress bar and money).",
+  "Payoff and end paintings: a white boat at the dock, not the orange Shoshana.",
+  "Tower map at 1366: Level 6 floors first; the R1 floors are below the fold. 'Pick a floor. Each one is a night of messages.' is plain and fine.",
+  "The play script's second miss opened How to do it by itself on every run (8 of 8). 'Back to the lesson' shows there and, from the end card, as the gold button.",
+  "R4-1 floor reads well at 1366 and 390; 'Someone took wheat. Tap the proof.' has one answer, and the lantern text wraps cleanly."
+ ],
+ "screenshots": "/tmp/claude-0/s/908818346272/scratchpad/rev-wt3/ (r11, r12, r13, r41 at 1366 and r11p, r12p, r13p, r41p at 390: -msg, -miss1, -how, -miss2, -how2, -right, -pay, -end; map.png; scale 1, not kept in the project)"
+}

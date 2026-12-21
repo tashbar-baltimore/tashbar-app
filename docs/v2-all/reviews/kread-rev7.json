@@ -1,0 +1,22 @@
+{
+ "reviewer": "fresh reviewer 7",
+ "date": "2026-12-21",
+ "looked": "v2/dist k-read r4, r30, r45 at 1366x768 and 390x844 (hook, warm-up, watch me, together, practice with 6 right, check); r12, r19, r41 at 1366x768 (together, practice). Not re-checked this round: r45 4-word item, done screens, r12/r19/r41 phone.",
+ "scores": {
+  "r4": {"correct": 5, "words": 2, "feel": 4, "pair": 4, "fit": 5, "notes": "Keys right (snake/sock to s; mouse/mop/map/milk to m; net to n; fish to feather/fork). Sorts now use more first sounds (sun, moon, fish, nest). Plates fill the row, apples grow along the table, phone fits. Words 2: 'Does it start like sun or like moon? Put it with that one.' With 4 cards 'it' points at nothing; say 'Put each picture on its plate.' Still all pictures are tap-and-place sorts; no variety of act."},
+  "r12": {"correct": 5, "words": 2, "feel": 3, "pair": 4, "fit": 4, "notes": "Keys right (net to n; mouse/mop to m). Practice 1 asks moon or nest, so n is practised though the lesson is m/i/p: confirm n was taught or reviewed. Same 'Put it with that one' with 3 cards. Another card-to-plate sort; no new act."},
+  "r19": {"correct": 5, "words": 2, "feel": 3, "pair": 4, "fit": 4, "notes": "Keys right (key/kettle to k; tomato/teapot to t). Pitas now sit on the open counter and are easy to see. Words: 'Put it with that one' unclear. Still no line saying k and c make the same sound after r18."},
+  "r30": {"correct": 5, "words": 2, "feel": 3, "pair": 3, "fit": 5, "notes": "Keys right (yarn to y; eggplant to e). Now 18 items and pitas visible. 'Say it. Put it on its first letter.' points the wrong way: he moves the letter cards onto the pictures, and 'it' is unclear. Items are only y against e or c, with the same yarn card (white square) again and again; feel stays at 3. The check intro 'Now you show me. 6 turns.' is odd."},
+  "r41": {"correct": 5, "words": 3, "feel": 3, "pair": 4, "fit": 4, "notes": "Warm-up now exists and 18 items. Sukkah boards with numbered slots and pomegranates on the beam are clear. 'Make the sentence. Start on the left.' is plain. Whether the sentence is spoken before he builds was not confirmed in the screen; the three-duck picture still gives the sentence away."},
+  "r45": {"correct": 5, "words": 2, "feel": 3, "pair": 3, "fit": 5, "notes": "Watch-me now fits at 1366 with the three sentences and pictures beside them, and the three slots sit in the barn on phone and desktop. Words: 'Listen to the story. Then read. Put each picture on its sentence.' is still three steps; the 'story' is loose lines (digs, bug, web). The ladder is a plain three-pairs match every time."}
+ },
+ "fix": [
+  "In kr-unit.js change sort lines 'Does it start like X or like Y? Put it with that one.' to 'Does it start like X or like Y? Put each picture on its plate.' (r4, r12, r19).",
+  "r30 letterSort line 'Say it. Put it on its first letter.' -> 'Put each letter on the picture that starts with its sound.'; add a second y picture (yak or yo-yo) so the tray is not always the same yarn card; drop the white square.",
+  "r45: say only 'Put each picture on its sentence.' and make the three sentences one story (Eli digs, finds a bug, puts it in a jar).",
+  "r30 check intro 'Now you show me. 6 turns.' -> 'Your turn. 6 questions.'",
+  "r19: add one watch-me step that k and c make the same sound (kite, cat).",
+  "r12: confirm n was taught before it appears in practice; otherwise use only m, i, p.",
+  "Vary the act in the sorts (not only placing pictures on plates), as the lessons are still the same screen repeated."
+ ]
+}

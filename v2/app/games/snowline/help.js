@@ -81,6 +81,9 @@
       return c !== lw && SA[lw] && SA[c]; });   /* review 5: only a real sound-alike pair keeps it whole (chop/shop sound different, so it blanks) */
     if (sound) return '';   /* a sound-alike: keep the word whole */
     return esc(w.slice(0, best.r[0])) + '<span class="sl-blank">___</span>' + esc(w.slice(best.r[1])); }
+  /* a level's own hidden part (sortBlank, the lesson's group blanks: WS5 2026-12-21) where the pile names are not letters */
+  function ownBlank(w, re) { if (!re) return ''; var m = new RegExp(re).exec(String(w).toLowerCase()); if (!m || !m[0] || m[0].length >= String(w).length) return '';
+    return esc(String(w).slice(0, m.index)) + '<span class="sl-blank">___</span>' + esc(String(w).slice(m.index + m[0].length)); }
   function D(it) { return [it.kind, it.word].concat(it.extra || []); }
   var HEAR = 'Listen. Which gate says it?';
   /* the prompt: html for the card, say for the voice, tag = the kind in two words */
@@ -96,13 +99,14 @@
     if (k === 'cloze') { var s = d[1].split('_'); return { html: esc(s[0]) + '<span class="sl-blank">?</span>' + esc(s[1] || ''), tag: 'Which ending fits?', say: d[1].replace('_', 'blank') }; }
     if (k === 'ed') return { html: '<b>' + esc(d[1]) + '</b>: what does the -ed say?', tag: 'What does -ed say?', say: d[1] + '. Does the ending say tuh, duh, or id?' };
     if (k === 'oo') return { html: '<b>' + esc(d[1]) + '</b>: oo as in moon, or oo as in book?', tag: 'Which oo?', say: d[1] + '. Like moon, or like book?' };
+    if (k === 'loud') return { html: '<b>' + esc(d[1]) + '</b>', tag: 'What does it mean?', say: d[1].replace('-', '') + '. What does it mean?' };   /* WS5: the loud part tells the meaning (Level 5 Unit 18) */
     if (k === 'oc') return { html: '<b>' + esc(d[1]) + '</b>: open or closed?', tag: 'Open or closed', say: d[1] + '. Open or closed?' };
     if (k === 'split' && String(d[1]).charAt(0) === '#') { var n = d[1].slice(1); return { html: 'Which word has <b>' + esc(n) + '</b> ' + (n === '1' ? 'beat' : 'beats') + '?', tag: 'Count the beats', say: 'Which word has ' + n + (n === '1' ? ' beat?' : ' beats?') }; }
     if (k === 'split') return { html: 'Where does <b>' + esc(d[1]) + '</b> split?', tag: 'Split it', say: 'Where does ' + d[1] + ' split?' };
     if (k === 'find') { var FT = WSL[it.lv] && WSL[it.lv].tapSay, fs2 = FT && FT[d[1]] ? FT[d[1]].replace(/\.$/, '').replace(/^./, function (c) { return c.toLowerCase(); }) : d[1];   /* RULES 12: the two-pile sort turned around */
       var FA = WSL[it.lv] && WSL[it.lv].findAsk && WSL[it.lv].findAsk[d[1]]; if (FA) { var pe = esc(d[1]).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); return { html: esc(FA).replace(new RegExp('(^| )' + pe + '(?=[ ,?])'), '$1<b>' + esc(d[1]) + '</b>'), tag: 'Find it', say: FA }; }
       return { html: 'Which word has <b>' + esc(d[1]) + '</b>?', tag: 'Find it', say: 'Which word has ' + fs2 + '?' }; }
-    if (k === 'sort') { var ss = (WSL[it.lv] && WSL[it.lv].sortSay) || 'Which sound?', bw = /mean/i.test(ss) ? '' : blankOf(d[1], it.gates || [d[2]].concat(d.slice(3)), ss);   /* a meaning sort keeps the word whole */
+    if (k === 'sort') { var ss = (WSL[it.lv] && WSL[it.lv].sortSay) || 'Which sound?', bw = /mean/i.test(ss) ? '' : blankOf(d[1], it.gates || [d[2]].concat(d.slice(3)), ss) || ownBlank(d[1], WSL[it.lv] && WSL[it.lv].sortBlank);   /* a meaning sort keeps the word whole */
       return { html: (bw ? '<b>' + bw + '</b>' : '<b>' + esc(d[1]) + '</b>') + ': ' + esc(ss), tag: 'Sort it', say: d[1] + '. ' + ss }; }
     if (k === 'fit') { var fs = d[1].split('_'); return { html: esc(fs[0]) + '<span class="sl-blank">?</span>' + esc(fs[1] || ''), tag: 'Which word fits?', say: d[1].replace('_', 'blank') + ' Which word fits?' }; }
     if (k === 'rhyme') return { html: 'Which word rhymes with <b>' + esc(d[1]) + '</b>?', tag: 'Rhyme it', say: 'Which word rhymes with ' + d[1] + '?' };
@@ -138,6 +142,7 @@
     if (k === 'cloze') return '<div>' + esc(d[1].replace('_', a)) + '</div>';
     if (k === 'ed') return '<div><b>' + esc(d[1]) + '</b>: the ending says <b>' + esc(a) + '</b> (' + esc(said(a)) + ').</div>';
     if (k === 'oo') return '<div><b>' + esc(d[1]) + '</b>: oo like <b>' + esc(a) + '</b>.</div>';
+    if (k === 'loud') return '<div><b>' + esc(d[1]) + '</b> means <b>' + esc(a) + '</b>. The loud part tells you which.</div>';
     if (k === 'oc') return '<div><b>' + esc(d[1]) + '</b> ' + (a === 'open' ? 'ends with a vowel, so it is open. The vowel says its name.' : 'ends with a consonant, so it is closed. The vowel is short.') + '</div>';
     if (k === 'split' && String(d[1]).charAt(0) === '#') return '<div><b>' + esc(BEATS[a] || a) + '</b>: ' + esc(d[1].slice(1)) + (d[1] === '#1' ? ' beat' : ' beats') + '. Each beat has a vowel.</div>';
     if (k === 'split') return '<div><b>' + esc(a) + '</b></div><div>' + esc(splitWhy(d[1], a)) + '</div>';
@@ -157,6 +162,7 @@
     if (k === 'cloze') return d[1].replace('_', a);
     if (k === 'ed') return 'The ending of ' + d[1] + ' says ' + said(a) + '.';
     if (k === 'oo') return d[1] + ', like ' + a + '.';
+    if (k === 'loud') return d[1].replace('-', '') + ' means ' + a + '.';
     if (k === 'oc') return d[1] + ' is ' + a + '.';
     if (k === 'split' && String(d[1]).charAt(0) === '#') return a + ' has ' + d[1].slice(1) + (d[1] === '#1' ? ' beat.' : ' beats.');
     if (k === 'split') return d[1] + ' splits ' + a.replace('-', ', ') + '.';
@@ -308,6 +314,7 @@
     if (k === 'cloze') return { steps: ['Read the sentence.', 'Before? -ed. Now? -ing. More than one? -s. Two things side by side? -er. The most of all? -est.', 'Pick the ending that fits.'], example: 'Yesterday: -ed. Jumped. Of the two dogs, Rex is bigger.' };
     if (k === 'ed') return { steps: ['Say ' + w + '.', 'Listen to the very end.', 'Does it end with tuh, duh, or id?'], example: 'jumped ends with tuh: t.' };
     if (k === 'oo') return { steps: ['Say ' + w + '.', 'Does oo sound like moon?', 'Or like book?'], example: 'food: like moon.' };
+    if (k === 'loud') return { steps: ['Say it with the loud part in capitals.', 'Which meaning goes with it?', 'First part loud: often a thing. Last part loud: often an action.'], example: 'DES-ert: a sandy place. de-SERT: to leave.' };
     if (k === 'oc') return { steps: ['Look at the end of ' + w + '.', 'Ends with a vowel? It is open. The vowel says its name.', 'Ends with a consonant? It is closed.'], example: 'go: open. got: closed.' };
     if (k === 'split') return String(d[1]).charAt(0) === '#' ? { steps: ['Find the vowels.', 'Each beat has one vowel.', 'Clap each word. Count the claps.'], example: 'ba-na-na: 3 claps.' }
       : { steps: ['Find the vowels. Each beat has one vowel.', 'Two consonants between them? Split between the two: rab-bit.', 'Only one? Try after the vowel, so it says its name: ti-ger. Not a word? Split after the consonant: cam-el.'], example: 'rab-bit, ti-ger, cam-el.' };
