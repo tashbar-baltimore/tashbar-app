@@ -21,6 +21,8 @@ warm: [ ['throat', 'Drink tea for a sore throat.'], ['splash', 'The ducks splash
 review: [ ['kitchen', 'We bake in the kitchen.'], ['incorrect', 'That answer is incorrect.'] ],
 heart: [ ['heart', 'I love you with all my heart.'], ['warm', 'Wear a warm coat.'], ['word', 'Spell the word.'] ],
 sortSay: 'Sort by the vowel and r.', sortHint: 'Listen: car or for?',
+guide: '/pics/core-c45-avrumi-guide.webp',
+cast: [ { name: 'Avrumi', pic: '/pics/ws4-pose-avrumi-point.webp' }, { name: 'Binyamin', pic: '/pics/core-c45-cast-binyamin.webp' }, { name: 'Tzvi Hirsch', pic: '/pics/ws4-pose-tzvi-worried.webp' } ],
 hook: { label: 'Stormy morning', title: 'The r changes the vowel.', pic: '/pics/core-c45-b2-ch3.webp', alt: 'Two boys crouch on their packs in the rain, lightning far off',
  pair: [ { text: 'A shofar is a ram’s <b>horn</b>.', pic: '/pics/ws-w-horn.webp', alt: 'A curved ram\'s horn shofar' },
          { text: 'We sat on a soft <b>carpet</b>.', pic: '/pics/ws-w-carpet.webp', alt: 'A rolled-out red patterned carpet, plain pattern' } ],
@@ -28,18 +30,18 @@ hook: { label: 'Stormy morning', title: 'The r changes the vowel.', pic: '/pics/
 hookb: { kind: 'pick', say: 'Which word has ar, like car?', show: '<p class="spsent">The letters ar say /\u00e4r/, like car.</p>', opts: ['spark', 'sport'], right: 0, n: 'spark',
  why: '<b>Spark</b>: sp \u00b7 ar \u00b7 k.', pay: 'It is ar, like car!' },
 teach: [
- { label: 'ar', title: 'Watch me spell <em>carpet</em>.', parts: ['c', 'ar', 'p', 'e', 't'], notes: ['/k/. Write <b>c</b>.', '/\u00e4r/, like car. Write <b>ar</b>.', '/p/. Write <b>p</b>.', 'A quick e. Write <b>e</b>.', '/t/. Write <b>t</b>.'], end: 'car + pet: carpet.' },
- { label: 'or', title: 'Now <em>torch</em>.', parts: ['t', 'or', 'ch'], notes: ['/t/. Write <b>t</b>.', '/\u00f4r/, like for. Write <b>or</b>.', '/ch/ after r. Write just <b>ch</b>.'], end: 'It is or, then ch: torch.' },
- { label: 'guard', title: 'Now <em>guard</em>.', parts: ['g', 'u', 'ar', 'd'], notes: ['/g/. Write <b>g</b>.', 'A silent <b>u</b>. You don\u2019t hear it!', '/\u00e4r/. Write <b>ar</b>.', '/d/. Write <b>d</b>.'], end: 'Spell it g, silent u, ar, d: guard.' }
+ { label: 'ar', title: 'Watch me spell <em>carpet</em>.', parts: ['c', 'ar', 'p', 'e', 't'], notes: ['/k/. Write <b>c</b>.', '/\u00e4r/, like car. Write <b>ar</b>.', '/p/. Write <b>p</b>.', 'A quick e. Write <b>e</b>.', '/t/. Write <b>t</b>.'], end: 'car + pet: carpet.', we: { w: 'spark', hint: 's, p, then ar, then k.' } },
+ { label: 'or', title: 'Now <em>torch</em>.', parts: ['t', 'or', 'ch'], notes: ['/t/. Write <b>t</b>.', '/\u00f4r/, like for. Write <b>or</b>.', '/ch/ after r. Write just <b>ch</b>.'], end: 'It is or, then ch: torch.', we: { w: 'horn', hint: 'h, then or, then n.' } },
+ { label: 'guard', title: 'Now <em>guard</em>.', parts: ['g', 'u', 'ar', 'd'], notes: ['/g/. Write <b>g</b>.', 'A silent <b>u</b>. You don\u2019t hear it!', '/\u00e4r/. Write <b>ar</b>.', '/d/. Write <b>d</b>.'], end: 'Spell it g, silent u, ar, d: guard.', we: { w: 'charge', hint: 'ch, then ar, then ge.' } }
 ],
 who: { kind: 'who', say: 'How do you spell "morning"? Who\u2019s right?', show: '<p class="spsent">We daven Shacharis in the ___.</p>',
- opts: [ { name: 'Dovid', pic: '/pics/core-f-cast-dovid.webp', say: 'moring' }, { name: 'Shmuli', pic: '/pics/core-f-cast-shmuli.webp', say: 'morning' } ], right: 1, c: 'morrning',
- why: 'Say it in parts: <b>morn</b> \u00b7 <b>ing</b>. Don\u2019t lose the n! <b>Morning</b>.', pay: 'Shmuli kept morn!', hint: 'Clap it: morn-ing.' },
+ opts: [ { name: 'Dovid', pic: '/pics/core-c45-cast-dovid.webp', say: 'moring' }, { name: 'Yehuda', pic: '/pics/core-c45-cast-yehuda.webp', say: 'morning' } ], right: 1, c: 'morrning',
+ why: 'Say it in parts: <b>morn</b> \u00b7 <b>ing</b>. Don\u2019t lose the n! <b>Morning</b>.', pay: 'Yehuda kept morn!', hint: 'Clap it: morn-ing.' },
 we3: { w: 'fort', hint: 'Spell it: f, then or, then t.' },
 par: { who: 'Avrumi', pic: '/pics/core-c45-b2-ch3.webp', alt: 'Two boys in the rain',
  text: 'One stormie morning we hiked to an old fourt. A gard let us in. I held a tortch. My boots were worne out. My brother and I did not argew at all.',
  fix: [['stormie', 'stormy'], ['fourt', 'fort'], ['gard', 'guard'], ['tortch', 'torch'], ['worne', 'worn'], ['argew', 'argue']] },
-oops: { say: 'Chaim spelled spark as spork. Why is it wrong?', pic: '/pics/core-f-cast-chaim.webp', alt: 'Chaim',
+oops: { say: 'Avrumi spelled spark as spork. Why is it wrong?', pic: '/pics/core-c45-cast-avrumi.webp', alt: 'Avrumi',
  wrote: 'A <b>spork</b> flew from the fire.', opts: ['It says /\u00e4r/, like car: ar.', 'spark has or, like for.', 'spark needs a silent e.'], right: 0, n: 'ar',
  why: 'Say the parts: sp \u00b7 ar \u00b7 k: <b>spark</b>, like park.', pay: 'It is ar, like car!', w: 'spark' },
 done: { say: 'I can spell ar and or words!', pic: '/pics/core-c45-p-spell.webp', alt: 'A spelling bee on a stage', home: 'Ask someone to read you 10 of the words. Spell each one.' }
