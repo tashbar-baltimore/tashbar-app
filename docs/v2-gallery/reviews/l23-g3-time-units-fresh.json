@@ -282,6 +282,78 @@
      "verdict": "fail on words (1): two one-line word fixes; feel 4, pair 4, 0 wrong answers."
     }
    }
+  },
+  {
+   "reviewer": "fresh reviewer (did not write these lessons)",
+   "date": "2026-12-21",
+   "build": "0c074b417 (branch claude/charming-tesla-0uh6a0)",
+   "method": "Round 3 (unit3 only): git diff c52d70e16..0c074b417 on v2/app/g3-math/unit3.js and u3.js (only the U3.up run line and the cmp say/why and teach3 last line changed); checked the compare words for every w and the fixed we3; robot G2SHOTS=rv5 G2FAILB=1 G2ONLY=...,g3-math/unit3 one.js reaches Done at 1366 and 390 with misses; looked at 390 we2, teach3, we3, practice (big to small, small to big, compare), check compare and small to big, reteach table; mistakes.js g3-math/unit3: 0 found.",
+   "lessons": {
+    "g3-math/unit3": {
+     "scores": {
+      "1 skill stated": 5,
+      "2 builds on": 5,
+      "3 proven order": 4,
+      "4 every tap thinks": 3,
+      "5 words a weak reader gets": 4,
+      "6 How to do it": 4,
+      "7 right answers": 5,
+      "8 pictures": 3,
+      "9 frum, warm, kosher": 5,
+      "feel": 4,
+      "pair": 4,
+      "words": 4
+     },
+     "lowest score": 3,
+     "wrongAnswers": 0,
+     "round2MustFix": [
+      {
+       "item": "small-to-big run line (u3.js U3.up)",
+       "fixed": true,
+       "note": "now 'Add 1 ' + f[0] + ' at a time. Stop at ' + n + ' ' + f[3] + '.'; seen at 390 in we2 and the run line repeats as the hint: 'Add 1 yard at a time. Stop at 15 feet.' (6 + 4 words). The button reads '+ 1 yard', so the line says exactly what to tap. In the check (quiet) the line is not shown; the say line 'Change 24 inches to feet.' and '+ 1 foot / Done' are there."
+      },
+      {
+       "item": "compare spoken as code (&lt; / &gt;)",
+       "fixed": true,
+       "note": "teach3 last line is '6 is less than 7. So 2 yards is less.'; I.cmp why is '<k units> = <n> <small>. <n> <b>is less than / is the same as / is more than</b> <s>.' Checked the direction for all three w and for the fixed we3 (3 gallons ? 11 quarts: 12 is more than 11, right answer >). No '&lt;'/'&gt;' left in any line that is spoken (sh is still computed but no longer used)."
+      }
+     ],
+     "proofCheck": [
+      {
+       "q": "answers right for every draw (down, up, cmp incl. fixed we3, oops, reteach table both steps, warm-up)",
+       "yes": true
+      },
+      {
+       "q": "any decoy that could also be true",
+       "yes": false
+      },
+      {
+       "q": "no answer can be read off the screen in practice and check",
+       "yes": true
+      },
+      {
+       "q": "every spoken line reads right aloud",
+       "yes": true
+      },
+      {
+       "q": "every instruction sentence 8 words or fewer",
+       "yes": true
+      },
+      {
+       "q": "anything else changed since round 2",
+       "yes": false,
+       "note": "git diff c52d70e16..0c074b417 on unit3.js and u3.js is only the two fixed lines; robot reaches Done at 1366 and 390 with misses; mistakes.js 0 found."
+      }
+     ],
+     "why": "Both round-2 mustFix are fixed and nothing else changed. The small-to-big line now says exactly what to tap and where to stop; compare reads as words. Words rise from 1 to 4. Feel 4, pair 4; lowest 3 stays on 'every tap thinks' and pictures (as round 2), which the ship rule allows. 0 wrong answers.",
+     "mustFix": [],
+     "shouldFix": [
+      "The answer is still picked as a sign (<, =, >) but no line now ties the sign to its words; the teach3 last line could show the sign after the words in a <b> the voice skips, or STAGE.speak could decode &lt; &gt;, so '6 is less than 7' and '<' are seen together.",
+      "Round 2 should-fix kept: in the reteach small-to-big step the ? is always the last column."
+     ],
+     "verdict": "pass (feel 4, pair 4, words 4, lowest 3; 0 wrong answers)."
+    }
+   }
   }
  ]
 }

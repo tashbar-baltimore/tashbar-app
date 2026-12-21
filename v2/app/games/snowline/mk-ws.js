@@ -20,6 +20,7 @@ const BLOCK = {
   /* WS4 content review of Level 4 Units 2-14: a second word also fits */
   'G4U4:fit:pry': 'prize also fits (prize the lid open)', 'G4U4:fit:smile': 'child also fits', 'G4U7:fit:touch': 'snatch also fits', 'G4U9:fit:torch': 'dart also fits', 'G4U2:fit:slate': 'clay also fits (clay roofs)', 'G4U10:fit:hardly': 'gladly nearly fits',
   'G4U26:fit:dragon': 'raisin also fits (The story had a raisin in it)',   /* WS4 review 4 */
+  'G4U2:fit:rail': 'gate also fits (a stair gate)',   /* WS4 review of the Unit 1-14 scenes */
   /* WS7 review 2 MUST 1: classify also fits 'put into groups'; identify nearly fits 'point it out'; soft second answers from review 1 */
   'G7U12:fit:musician': 'physician also fits', 'G5U19:fit:searcher': 'rancher also fits', 'G8U9:fit:laboratory': 'library also fits', 'G5U20:fit:hesitance': 'persistence nearly fits',
   'G6U14:fit:excitement': 'activity nearly fits', 'G6U11:fit:courageous': 'furious nearly fits', 'G7U12:fit:confusion': 'attention nearly fits', 'G5U19:fit:moisture': 'mixture nearly fits',
@@ -192,7 +193,7 @@ const ALSO_RHYME = { see: ['me', 'he', 'we', 'be', 'she', 'key', 'tea', 'sea', '
    two misspellings as the other gates, made at the join from the lesson's own parts (say 'camp + fire'): the first word's last letter dropped
    (camfire) and one sound spelled another way in the second word (campfier). Its rhyme words get no read gates. */
 /* TWIN (WS4 2026-12-20, review 3 of Level 4): a sound-alike unit's gates put each word next to its twin (root and route), so he picks by meaning */
-const TWIN = { G4U27: { root: 'route', route: 'root', prince: 'prints', prints: 'prince', patience: 'patients', patients: 'patience', flour: 'flower', flower: 'flour', knight: 'night', night: 'knight', guest: 'guessed', guessed: 'guest' } };
+const TWIN = { G8U7: { scheme: 'symbol' }, G4U27: { root: 'route', route: 'root', prince: 'prints', prints: 'prince', patience: 'patients', patients: 'patience', flour: 'flower', flower: 'flour', knight: 'night', night: 'knight', guest: 'guessed', guessed: 'guest' } };
 const twinIn = (id, w, dd) => { const t = (TWIN[id] || {})[w]; return t ? [t].concat(dd.filter((x) => x !== t)).slice(0, 2) : dd.slice(0, 2); };
 const SPELLGATE = { G4U15: true };
 const SOUNDALIKE = [['ight', 'ite'], ['ire', 'ier'], ['ow', 'o'], ['oa', 'o'], ['ea', 'e'], ['ead', 'ed'], ['oo', 'u'], ['ou', 'ow'], ['ai', 'a'], ['air', 'are'], ['ir', 'er'], ['or', 'er'], ['oad', 'ode'], ['old', 'ould'], ['elf', 'elph']];
@@ -212,7 +213,7 @@ const clean = (w) => { const t = String(w).trim().replace(/'/g, '\u2019'); if (N
 const LABEL = {   /* J4 review 1: a gate label he can read at speed (12 letters or so); the lesson's full words are said and shown as Remember (tapSay) */
   'a and silent e': 'a_e', 'i and silent e': 'i_e', 'o or e with silent e': 'o_e/e_e', 'o and silent e': 'o_e', '/er/ at the end': 'er (end)',
   'ey at the end': 'ey (end)', 'y or i alone': 'y/i', 'eigh, ey or a': 'eigh/ey/a', 'ch (no t)': 'ch', 'th, wh or ng': 'th/wh/ng',
-  'a suffix that makes a thing': 'a thing', 'an ending that names a thing': 'a thing', 'eigh, ey, or a': 'eigh/ey/a', 'an ending that describes': 'describing', 'an ending that tells how': 'tells how', 'a suffix that makes a describing word': 'describing', 'a suffix that tells how': 'tells how',
+  'a suffix that makes a thing': 'a thing', 'an ending that names a thing': 'a thing', 'an ending that names things': 'a thing', 'eigh, ey, or a': 'eigh/ey/a', 'an ending that describes': 'describing', 'an ending that tells how': 'tells how', 'a suffix that makes a describing word': 'describing', 'a suffix that tells how': 'tells how',
   'c that says /s/': 'soft c', 'short a or e': 'short a or e', 'short o or u': 'short o or u', 'mb, bt or sw': 'mb, bt, sw',   /* J4 review 3 SMALL 10: words he reads, no slashes */ 'ge, no d before it': 'ge', 'just s added': '+ s', 'just es added': '+ es', 'y changed to i': 'y to i',
   'when, where or how': 'when/where', 'a doubled letter': 'double it', 'a doubled last letter': 'double it', 'a dropped e': 'drop the e', 'just added': 'just add', 'nothing changed': 'no change',
   'oo like moon': 'oo (moon)', 'ew, u or ui': 'ew/u/ui', 'oo like book': 'oo (book)', 'oo as in book': 'oo (book)',
@@ -268,6 +269,7 @@ units.forEach(({ g, n, U, newRule }) => {
   /* read: every word of the unit (and its review and heart words) */
   words.concat(extra).forEach((w) => { if (skip('read', w)) return; const ms = SPELLGATE[id] && missAt(w, (U.say || {})[w]); if (ms) { items.push(['read', w].concat(ms)); return; } const dd = nearest(w, pool, 2).filter((x) => x !== (TWIN[id] || {})[w]); if (dd.length < 2 && (TWIN[id] || {})[w]) dd.push(nearest(w, pool, 4).filter((x) => x !== (TWIN[id] || {})[w] && dd.indexOf(x) < 0)[0]); if (dd.length === 2) items.push(['read', w].concat(dd)); });
   /* sort: which sound or team? (the lesson's own group names) */
+  for (const k in SAYTAP) delete SAYTAP[k];   /* review 3 (WS6): the Remember line is this unit's own words, never another unit's with the same short label */
   let taps = U.groups.map((g) => gate(g.tap));
   /* WS7: a level whose root labels do not all fit a gate (graph (write), scope (look at)) shows every root alone: graph, scope (the meaning is in Remember) */
   if (taps.some((t) => t.length > 12) && taps.every((t) => / \(.+\)$/.test(t))) { const bare = (t) => t.replace(/ \(.+\)$/, ''); Object.keys(groupOf).forEach((w) => { groupOf[w] = bare(groupOf[w]); }); taps = taps.map(bare); }
@@ -302,7 +304,7 @@ units.forEach(({ g, n, U, newRule }) => {
   if (chs2.filter(longest).length > 0.5 * chs2.length) items.forEach((d) => { if (d[0] !== 'fit' || !longest(d)) return; const key = d[2], fx = FITLEN[id + ':' + key];
     const alt = fx !== undefined ? fx : words.find((x) => x !== key && groupOf[x] !== groupOf[key] && x.length >= key.length && !d.includes(x)); if (!alt) return;
     const j = String(d[3]).length <= String(d[4]).length ? 3 : 4; d[j] = alt; if (process.env.WS7_SHOW) console.log('FITLEN', id, d.join(' | ')); });
-  rows.push({ id, g, n, ch: CH(n), skill: codeOf(g, n), lesson: 'g' + g + '-words/ws' + n, name: String(U.skill).replace(/^I can spell /, '').replace(/^words with /, '').replace(/\.$/, ''),
+  rows.push({ id, g, n, ch: CH(n), skill: codeOf(g, n), lesson: 'g' + g + '-words/ws' + n, name: String(U.skill).replace(/^I can spell /, '').replace(/^I can /, '').replace(/^words with /, '').replace(/\.$/, ''),
     rule: RULEX[id] || (g >= 6 && newRule ? newRule : '') || String(U.sortHint || '').replace(/<[^>]+>/g, '').replace(/\/([a-z]+)\//g, '$1'), ...(Object.keys(long).length ? { long } : {}), ...(taps.some((t) => SAYTAP[t]) ? { tapSay: taps.reduce((o, t) => (SAYTAP[t] && (o[t] = SAYTAP[t]), o), {}) } : {}), sortSay: SORTSAY[id] || String(U.sortSay || 'Which sound?').replace(/Tap \u{1F50A}( to hear it)?\.\s*/gu, '').replace(/\s*\u{1F50A}\s*/gu, ' ').replace(/\/([a-z]+)\//g, '$1').trim(),   /* J4 review 2: the game has its own hear button; the voice never reads an emoji */ example: id === 'G4U27' ? 'A rebbe is a person. A desk is an object.' : ex, items });   /* review 6: the root/route example was not about this sort */
 });
 /* Level 1 (ids G1U1...): the units call L1U (v2/app/g1-words/l1-unit.js), a different shape (words, SENT, pat.sort, v, known).

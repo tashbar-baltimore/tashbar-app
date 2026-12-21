@@ -24,7 +24,7 @@
     story: function () { var p = any(), nm = NM[R(0, 3)]; return up(p, { say: nm + ' needs ' + p[1] + ' stones. He has ' + p[0] + '.' }); },
     /* the usual mistake: one stack too many (he counted the ten he started from) */
     oops: function () { var p = ten(), a = p[0], s = p[1], d = s - a, k = Math.floor(d / 10), nm = ['Dovid', 'Avi', 'Eli'][R(0, 2)];
-      return { kind: 'pick', say: nm + ' says ' + a + ' + ? = ' + s + ' is ' + (d + 10) + '. What went wrong?', show: '<div class="num" style="text-align:center">' + a + ' + ' + (d + 10) + ' = ' + s + ' ?</div>',
+      return { kind: 'pick', say: nm + ' says ' + a + ' + ' + (d + 10) + ' = ' + s + '. What went wrong?', show: '<div class="num" style="text-align:center">' + a + ' + ' + (d + 10) + ' = ' + s + ' ?</div>',
         opts: ['He put ' + (k + 1) + ' stacks, not ' + k + '.', 'He took ' + a + ' away from ' + s + ' stones.', 'He added ' + a + ' and ' + s + ' together.'], right: 0, n: (k + 1) + ' stacks', short: 'oops ' + a + ' to ' + s,
         keepDraw: function () { Y2.show({ yard: [Math.floor(s / 10), 0], cart: null, tags: true }); },
         why: why(a, s).replace('<b>' + d + '</b>', '<b>' + d + '</b>, not ' + (d + 10)) }; }

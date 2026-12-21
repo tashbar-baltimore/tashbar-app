@@ -521,7 +521,7 @@ function send(val, el) {
   const it = cur, v = B.judge(it.lv, it.i, val), op = it.op;
   if (it.lv === 'R4' && v.ok && !it.checked) return checkDov(it, val, el);   /* est2: his estimate is right; now he says if Dov's answer is close to it */
   it.sent = val; it.right = v.right;
-  if (R && R.answers2 !== undefined && R.answers2.length < 40) R.answers2.push({ lv: it.lv, d: it.d, g: String(val), ms: Math.round(performance.now() - (it.t0 || performance.now())), h: it.helped ? 1 : 0 });   /* for the server's re-check */
+  if (R && R.answers2 !== undefined && R.answers2.length < 40) R.answers2.push({ lv: it.lv, d: it.d, g: String(val), ok: !!v.ok && !it.helped && !it.again, ms: Math.round(performance.now() - (it.t0 || performance.now())), h: it.helped ? 1 : 0 });   /* for the server's re-check */
   document.querySelectorAll('#panel button').forEach(b => b.disabled = true);
   if (el && el.classList) el.classList.add(v.ok ? 'ok' : 'no');
   if (v.ok) right(it, el); else miss(it, el);
@@ -533,7 +533,7 @@ function checkDov(it, val, el) { const d = it.d, est = Number(val), close = Math
   S.speak('Your estimate is ' + est + '. Dov says ' + d[3] + '. Is he close?'); armed = true;
   pn.querySelectorAll('.yd-tile').forEach(b => b.onclick = () => { if (!armed) return; const ok = (b.dataset.y === '1') === close; it.checked2 = true;
     if (!ok) it.badCheck = 'Dov says ' + fmt(d[3]) + '. Your estimate is ' + fmt(est) + '. ' + fmt(d[3]) + (close ? ' is close, so he may be right.' : ' is far off, so he is wrong.');
-    if (ok) return send(val, b); armed = false; it.sent = val; it.right = String(est); R.answers2 && R.answers2.length < 40 && R.answers2.push({ lv: it.lv, d: it.d, g: String(val), ms: 0, h: 0 }); b.classList.add('no'); miss(it, b); }); }
+    if (ok) return send(val, b); armed = false; it.sent = val; it.right = String(est); R.answers2 && R.answers2.length < 40 && R.answers2.push({ lv: it.lv, d: it.d, g: String(val), ok: false, ms: 0, h: 0 }); b.classList.add('no'); miss(it, b); }); }
 function proofLane(it) { const op = it.op, d = it.d;
   if (op === 'has') return [d[2], d[3], d[4]].map(String).indexOf(it.right);
   if (op === 'cmp') return d[0] >= d[1] ? 0 : 1;
@@ -654,7 +654,7 @@ function finish() {
   const r0 = R; if (r0 && r0.srv && window.TLS && !r0.settled) {   /* the server pays the run; the card shows what it paid */
     r0.settled = true; R = null; cur = null; armed = false;
     let done = false; const go2 = res => { if (done) return; done = true; if (res && typeof res.cents === 'number') { S.cents = res.cents; } else S.rates.preview = true; R = r0; finish(); };
-    TLS.gameSave('yard', r0.srv, { mode: r0.race ? 'boss' : 'play', lv: r0.race ? r0.race : r0.lv, answers: r0.answers2 }).then(go2); setTimeout(() => go2(null), 6000); return;
+    TLS.gameSave('yard', r0.srv, { mode: r0.race ? 'boss' : 'play', lv: r0.race ? r0.race : r0.lv, answers: r0.answers2, score: r0.right }).then(go2); setTimeout(() => go2(null), 6000); return;
   }
   const r = R; R = null; cur = null; armed = false;
   const n = r.race ? BOSS[r.race].n : RUN, ok = r.race ? Math.min(r.right, n) : r.right; let html, say, win;
