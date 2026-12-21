@@ -105,7 +105,7 @@
     'W0:whole': ['Tenths and hundredths are less than 1 whole.', 'Write 0, the point, then the digits.'],
     'W0:cents': ['Cents take 2 places after the point.', '5 cents = $0.05.'],
     'W0:dollars': ['Dollars go before the point. Cents go after it.', '45 cents = $0.45.'],
-    'W0:count': ['Dollars first, then the point, then the cents.'],
+    'W0:swap': ['Dollars go before the point. Cents go after it.', '2 dollars 5 cents = $2.05.'],
     'W0:tcount': ['Start at 0. Count the parts one by one.', '7 tenths: 0.1, 0.2 ... 0.7.'],
     'W9:count3': ['Count the places after the point in both.', '1.5 × 0.3: 1 + 1 = 2 places.'],
     'W9:point3': ['The point goes straight up into the answer.', '4.8 ÷ 4 = 1.2.'],
