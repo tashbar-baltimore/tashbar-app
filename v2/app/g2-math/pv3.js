@@ -71,7 +71,7 @@
   var reteach = function (sc, back) { var p = P.diffH(), a = p[0], b = p[1], big = Math.max(a, b);
     var dot = function (n, c) { return '<div style="position:absolute;left:' + (n / 10) + '%;top:-6px;transform:translateX(-50%);text-align:center"><div style="width:16px;height:16px;border-radius:50%;background:' + c + ';margin:auto"></div><div style="font-weight:800;font-size:18px">' + n + '</div></div>'; };
     var line = '<div style="position:relative;margin:26px 20px 40px;height:4px;background:#6b4a2b">' + [0, 500, 1000].map(function (n) { return '<div style="position:absolute;left:' + n / 10 + '%;top:12px;transform:translateX(-50%);font-size:14px;color:#6b4a2b">' + n + '</div>'; }).join('').replace(/top:12px/g, 'top:40px') + dot(a, '#e0452b') + dot(b, '#2b6be0') + '</div>';
-    PV.show(sc, STAGE.say('Let\'s do it <em>another way</em>: a number line!') + '<p class="hline">Further right is more.</p>' + line);
+    PV.show(sc, STAGE.say('Let\'s <em>learn it again</em>, another way: a number line!') + '<p class="hline">Further right is more.</p>' + line);
     PV.next('Show me', function () { PV.nextHint = ['Which dot is further right?', false];
       PV.ask(sc, { kind: 'pick', say: 'Which is more?', show: line, opts: [String(a), String(b)], right: a === big ? 0 : 1, n: String(big), short: 'line ' + a + ' ' + b, why: big + ' is further right. <b>' + big + ' is more</b>.' }, 'learn', back); });
   };

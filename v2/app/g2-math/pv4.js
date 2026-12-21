@@ -50,7 +50,9 @@
   S.push({ id: 'teach2', sec: 'learn', label: 'Watch me', run: function (sc) {
     Y2.demo(sc, 'Watch me: <em>100 more</em> than 436.', [{ rows: [[4, 3, 6], null], labels: ['436'], line: '436 in the bins.' },
       { rows: [[5, 3, 6], null], glow: [0], labels: ['536'], line: '100 more: put 1 block in.' }, { rows: [[5, 3, 6], null], glow: [0], labels: ['536'], line: 'Only the hundreds change: <b>536</b>.' },
-      { rows: [[3, 9, 5], null], glow: [1], labels: ['395'], line: '395 and 10 more?' }, { rows: [[4, 0, 5], null], glow: [0, 1], labels: ['405'], line: '10 stacks make a block: <b>405</b>.' }]);
+      { rows: [[3, 9, 5], null], glow: [1], labels: ['395'], line: '395 and 10 more?' }, { rows: [[4, 0, 5], null], glow: [0, 1], labels: ['405'], line: '10 stacks make a block: <b>405</b>.' },
+      { rows: [[6, 0, 3], null], glow: [1], labels: ['603'], line: '603 and 10 less? No stacks.' }, { rows: [[5, 10, 3], null], glow: [0, 1], labels: ['603'], line: 'Open a block: 10 stacks.' },
+      { rows: [[5, 9, 3], null], glow: [1], labels: ['593'], line: 'Take 1 stack out: <b>593</b>.' }]);
   } });
   S.push({ id: 'we2', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['A block is 100. 5 blocks become 4.', false]; PV.ask(sc, move(507, -100, { tell: true }), 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Your turn', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
@@ -59,7 +61,7 @@
   /* TEACH IT AGAIN, ANOTHER WAY (TEACH-PRACTICE-DEEPEN 1, Y2): count by 10s along a row; the tens digit goes up by one each hop. */
   var reteach = function (sc, back) { var h = R(1, 8) * 100, o = R(1, 9), t = R(1, 6), row = [0, 1, 2, 3].map(function (i) { return h + (t + i) * 10 + o; });
     var show = '<div class="num" style="text-align:center;white-space:nowrap;font-size:min(36px,8vw)">' + row.slice(0, 3).join(' → ') + ' → <span style="color:#e0452b">?</span></div>';
-    PV.show(sc, STAGE.say('Let\'s do it <em>another way</em>: hop by 10!') + show + '<p class="hline">Each hop: the tens go up 1.</p>');
+    PV.show(sc, STAGE.say('Let\'s <em>learn it again</em>, another way: hop by 10!') + show + '<p class="hline">Each hop: the tens go up 1.</p>');
     PV.next('Show me', function () { PV.nextHint = ['The tens go up 1. The ones stay.', false];
       PV.ask(sc, { kind: 'pad', n: row[3], max: 3, say: 'Hop 10 more. What comes next?', show: show, short: 'hop ' + row[2], why: row[2] + ' + 10 = <b>' + row[3] + '</b>. Only the tens change.' }, 'learn', back); });
   };
