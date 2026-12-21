@@ -51,6 +51,14 @@ function checkItem(it) {
     const ua = it.A[1] / it.A[0], ub = it.B[1] / it.B[0], w = near(ua, ub) ? 2 : ua < ub ? 0 : 1;
     if (w !== it.ans) fail(it, 'better buy key ' + it.n + ', worked ' + ['A', 'B', 'Same'][w]);
     if (it.A[0] === it.B[0]) fail(it, 'same size boxes'); return; }
+  /* area7: the wood piece: which lengths, and its area */
+  if (it.kind === 'cut' && it.g) { items++; const g = it.g;
+    m = say.match(/^Find the area of the (parallelogram|triangle|trapezoid)\.$/); if (!m) return fail(it, 'cut ask not read');
+    const A = m[1] === 'parallelogram' ? g.b * g.h : m[1] === 'triangle' ? g.b * g.h / 2 : (g.a + g.b) * g.h / 2;
+    if (it.ans !== A) fail(it, 'area key ' + it.ans + ', worked ' + A);
+    if (A % 1) fail(it, 'area not whole: ' + A);
+    const off = m[1] === 'trapezoid' ? g.b - g.a : g.o; if (Math.abs(off * off + g.h * g.h - g.s * g.s) > 1e-9) fail(it, 'slant side ' + g.s + ' does not fit ' + off + ' and ' + g.h);
+    if (g.s === g.h) fail(it, 'slant equals height'); if (m[1] === 'triangle' && !(g.o < g.b)) fail(it, 'apex outside the base'); return; }
   /* eq7: two sides, do the same to both until one box is alone */
   if (it.kind === 'sides') { items++; const sv = x => +String(x).replace(/−/g, '-');
     m = say.match(/^Solve (?:n ([+−]) (\d+)|(\d+)n) = (\d+)\. Get one box alone\.$/); if (!m) return fail(it, 'sides ask not read');
