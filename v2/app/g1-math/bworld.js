@@ -28,6 +28,7 @@
     '.bw-pile{position:absolute;transform:translate(-50%,-100%);border:0;padding:0;background:none;cursor:pointer;filter:drop-shadow(0 0 8px #ffd23f)}' +
     '.bw-pile span{position:absolute;left:50%;bottom:-2px;transform:translate(-50%,100%);font:900 clamp(10px,1.3vw,16px)/1.2 system-ui,sans-serif;color:#fff;background:rgba(60,40,20,.85);border-radius:8px;padding:1px 7px;white-space:nowrap}' +
     '.bw-chalk{position:absolute;left:5.2%;top:27%;width:15.3%;height:21%;display:flex;align-items:center;justify-content:center;font:700 clamp(14px,3vw,38px)/1 "Comic Sans MS","Chalkboard SE",system-ui,sans-serif;color:#fff;text-shadow:0 0 2px rgba(255,255,255,.6);pointer-events:none;white-space:nowrap}' +
+    '.bw-chalk.sm{font-size:clamp(10px,1.7vw,21px);white-space:normal;text-align:center;line-height:1.2}' +
     '.bw-load{position:absolute;border:0;padding:0;background:transparent;border-radius:12px;transform:translateY(-100%)}.bw-load.tap{cursor:pointer}.bw-load.on{outline:4px solid #ffd23f}' +
     '.bw-lab{position:absolute;transform:translate(-50%,0);font:900 clamp(12px,1.8vw,22px)/1.2 system-ui,sans-serif;color:#fff;background:rgba(45,108,223,.9);border-radius:9px;padding:1px 9px;pointer-events:none}' +
     '.bw-eq{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px;font:900 clamp(22px,3vw,34px)/1.2 system-ui,sans-serif;margin:8px 0}' +
@@ -46,7 +47,7 @@
     return h; };
   B.piles = function () { return '<button class="bw-pile" id="bwbeam" aria-label="put a beam" style="left:85%;top:86%;width:' + B.W + '%"><div class="bw-beam" style="position:static;transform:none;width:100%"></div><span>10</span></button>' +
     '<button class="bw-pile" id="bwblk" aria-label="put a block" style="left:93%;top:86%;width:' + (B.W * 1.4) + '%"><div class="bw-blk" style="position:static;transform:none;width:100%"></div><span>1</span></button>'; };
-  B.chalk = function (t) { return t == null ? '' : '<div class="bw-chalk">' + t + '</div>'; };
+  B.chalk = function (t) { return t == null ? '' : '<div class="bw-chalk' + (String(t).length > 5 ? ' sm' : '') + '">' + t + '</div>'; };
   /* B.draw({ board, loads: [{ t, k, x, ...load options }], piles, labs: [[text, x]] }) */
   B.draw = function (o) { o = o || {}; var h = B.chalk(o.board);
     (o.loads || []).forEach(function (l, i) { var x = l.x != null ? l.x : (o.loads.length === 1 ? 50 - B.width(l.t, l.k) / 2 : i ? 58 : 27);
@@ -112,6 +113,13 @@
       why: o.why || ((Math.floor(a / 10) !== Math.floor(b / 10) ? 'Look at the beams first: ' + Math.floor(a / 10) + ' and ' + Math.floor(b / 10) + '.' : 'The beams are the same. Look at the blocks: ' + a % 10 + ' and ' + b % 10 + '.') + ' <b>' + [a, b][t] + '</b> is ' + (fewer ? 'fewer' : 'more') + '.') };
     it.draw = function (sc, head, finish) { PV.show(sc, head + STAGE.say(it.say));
       B.draw({ loads: [{ t: Math.floor(a / 10), k: a % 10, btn: 0, lab: o.nolab ? null : a }, { t: Math.floor(b / 10), k: b % 10, btn: 1, lab: o.nolab ? null : b }] });
+      $$('[data-bl]').forEach(function (el) { el.onclick = function () { el.classList.add('on'); finish(+el.dataset.bl === t, [a, b][+el.dataset.bl], el, it.why); }; }); };
+    it.auto = function (wrong) { click($('[data-bl="' + (wrong ? 1 - t : t) + '"]')); };
+    return it; };
+  /* PICK: two loads with their numbers; he taps load t (say and why come from the lesson) */
+  B.pick = function (a, b, t, o) { var it = { kind: 'bwpick', q: ++Q, act: true, drawn: 1, n: t, say: o.say, short: o.short || 'pick ' + a + ',' + b + ':' + t, why: o.why };
+    it.draw = function (sc, head, finish) { PV.show(sc, head + STAGE.say(it.say));
+      B.draw({ board: o.board, loads: [{ t: Math.floor(a / 10), k: a % 10, btn: 0, lab: a }, { t: Math.floor(b / 10), k: b % 10, btn: 1, lab: b }] });
       $$('[data-bl]').forEach(function (el) { el.onclick = function () { el.classList.add('on'); finish(+el.dataset.bl === t, [a, b][+el.dataset.bl], el, it.why); }; }); };
     it.auto = function (wrong) { click($('[data-bl="' + (wrong ? 1 - t : t) + '"]')); };
     return it; };
