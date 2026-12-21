@@ -28,8 +28,9 @@
     { name: 'Not at 0', n: 2, gen: function (k) { return k ? I.zero() : I.off(); } },
     { name: 'How much longer', n: 2, gen: function (k) { return k ? I.off() : I.longer(); } }
   ];
+  var prev1 = null;   /* a new check never starts with the question the last one started with */
   var checkSet = function () { var set, t = 0, ks; do { set = [I.zero(), I.off(), I.oops(), I.cut(), I.longer(), I.zero()];
-      ks = set.map(function (x) { return x.short; }); } while (++t < 60 && ks.some(function (x, i) { return ks.indexOf(x) !== i; })); return set; };
+      ks = set.map(function (x) { return x.short; }); } while (++t < 60 && (ks.some(function (x, i) { return ks.indexOf(x) !== i; }) || set[0].short === prev1)); prev1 = set[0].short; return set; };
   var rb = function (at, len, ro, glow, blue) { return { rule: { N: Math.max(at + len + 1, 8), ro: ro, glow: glow, ok: ro === at, ribbons: [{ at: at, len: len }].concat(blue ? [{ at: at, len: blue, color: '#2c6aad' }] : []) } }; };
   var st = function (o, line) { o.line = line; return o; };
   var S = [], box = { stars: 1 };

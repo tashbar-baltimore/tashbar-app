@@ -42,8 +42,9 @@
     { name: 'Cups in a quart', n: 2, gen: function (k) { return k ? I.fill() : I.qc(); } },
     { name: 'Light or heavy', n: 2, gen: function (k) { return k ? I.weigh() : I.more(); } }
   ];
+  var prev1 = null;   /* a new check never starts with the question the last one started with */
   var checkSet = function () { var set, t = 0, ks; do { set = [I.qc(), I.fill(), I.oops(), I.pc(), I.fillQ(), I.weigh()];
-      ks = set.map(function (x) { return x.short; }); } while (++t < 60 && ks.some(function (x, i) { return ks.indexOf(x) !== i; })); return set; };
+      ks = set.map(function (x) { return x.short; }); } while (++t < 60 && (ks.some(function (x, i) { return ks.indexOf(x) !== i; }) || set[0].short === prev1)); prev1 = set[0].short; return set; };
   var S = [], box = { stars: 1 };
   S.push({ id: 'hook', sec: 'warm', label: 'Today', run: function (sc) {
     PV.show(sc, STAGE.say('Today: cups, pints and quarts.') + '<p class="hline">1 quart holds 4 cups.</p>'); U3.show(QC, 1, { open: 1, tags: true }); PV.next('Let\'s start');

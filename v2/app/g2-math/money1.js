@@ -29,8 +29,9 @@
     { name: 'Quarters', n: 2, gen: function () { return I.count(true); } },
     { name: 'Pay', n: 2, gen: function (k) { return k ? I.pay() : I.count(true); } }
   ];
+  var prev1 = null;   /* a new check never starts with the question the last one started with */
   var checkSet = function () { var set, t = 0, ks; do { set = [I.count(false), I.count(true), I.oops(), I.pay(), I.count(true), I.pay()];
-      ks = set.map(function (x) { return x.short.replace(/\D+/, ''); }); } while (++t < 60 && ks.some(function (x, i) { return ks.indexOf(x) !== i; })); return set; };
+      ks = set.map(function (x) { return x.short.replace(/\D+/, ''); }); } while (++t < 60 && (ks.some(function (x, i) { return ks.indexOf(x) !== i; }) || set[0].short === prev1)); prev1 = set[0].short; return set; };
   var S = [], box = { stars: 1 };
   S.push({ id: 'hook', sec: 'warm', label: 'Today', run: function (sc) {
     PV.show(sc, STAGE.say('Today: count the coins in the till.') + '<p class="hline">A quarter, a dime, a nickel: 40¢.</p>');
