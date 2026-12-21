@@ -156,7 +156,7 @@
        stress-marked word is said with the loud part in words: DES-ert -> "desert, first part loud"; de-SERT -> "desert, last part loud" */
     if (C.loud && window.STAGE && !STAGE.__loud) { var sp0 = STAGE.speak; STAGE.__loud = true;
       STAGE.speak = function (t) { t = String(t || '').replace(/\b([A-Z]{2,})-([a-z]+)\b/g, function (m, a, b) { return (a + b).toLowerCase() + ', first part loud,'; })
-        .replace(/\b([a-z]+)-([A-Z]{2,})\b/g, function (m, a, b) { return (a + b).toLowerCase() + ', last part loud,'; }).replace(/,(\s*[:.?!,])/g, '$1'); return sp0.call(STAGE, t); }; }
+        .replace(/\b([a-z]+)-([A-Z]{2,})\b/g, function (m, a, b) { return (a + b).toLowerCase() + ', last part loud,'; }).replace(/,(\s*[:.?!,])/g, '$1'); return sp0.call(STAGE, t.replace(/\bmynute\b/g, 'minute')); }; }
     var LD = C.loud || null, ldLast = [], loudItem = function (w0) { var rows = LD.filter(function (r) { return (!w0 || r[0].replace('-', '').toLowerCase() === w0) && ldLast.indexOf(r[0]) < 0; });
       if (!rows.length) { ldLast = []; rows = LD.filter(function (r) { return !w0 || r[0].replace('-', '').toLowerCase() === w0; }); } var r = P(rows); ldLast.push(r[0]);
       var it = { kind: 'spell', n: r[1], chunk: true, parts: [r[1]], gap: [0], tiles: shuffle([r[1], r[2], r[3]]), say: 'Say it. What does it mean? Put it in.', show: '<p class="spsent" style="font-size:30px"><b>' + r[0] + '</b></p>',
