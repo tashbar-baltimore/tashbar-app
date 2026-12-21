@@ -51,7 +51,7 @@ Counts from current code (a65064fb6 plus both patches):
 |---|---|---|---|---|---|
 | All | 781 | 684 | 206 (was shown 536) | 536 | **182** |
 | Math K-8 | 196 | 196 | 97 | 193 | **73** (K 21, 1 26, 2 0, 3 13, 4 3, 5 0, 6 2, 7 1, 8 7) |
-| Word Study K-8 | 225 | 197 | 109 | 160 | **109** (Level 3: 0 built) |
+| Word Study K-8 | 225 | 197 | 109 | 132 | **109** (Level 3: 0 built) |
 
 Grade 2 math shows 0 ready only because play.json has no Grade 2 robot play. Next for LEDGER: play g2-math (28 pages) at both sizes.
 
