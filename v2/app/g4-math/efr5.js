@@ -21,7 +21,7 @@
   var why1 = function (a, b, d) { var k = d / b; return b + ' × ' + k + ' = ' + d + ', so ' + a + ' × ' + k + ' = ' + a * k + '. <b>' + a + '/' + b + ' = ' + a * k + '/' + d + '</b>. Same place, new name.'; };
   var I = {
     /* tap the float that is the same place as a/b, on a rope cut in d */
-    same: function (p, help) { p = p || PV.pick(PAIRS); var a = p[0], b = p[1], d = p[2];
+    same: function (p, help) { p = p || RO.fresh(function () { return PV.pick(PAIRS); }); var a = p[0], b = p[1], d = p[2];
       return RO.act({ W: 1, d: d, old: b, help: help, ans: a * d / b, say: a + '/' + b + ' = ?/' + d + '. Tap that float.', show: Q(a + '/' + b + ' = ?/' + d),
         line: 'The gold marks cut the rope in ' + b + '.', short: a + '/' + b + ' = ?/' + d, pay: 'Same place!', why: why1(a, b, d) }); },
     /* Eli's slip: he adds 1 to the top and the bottom */

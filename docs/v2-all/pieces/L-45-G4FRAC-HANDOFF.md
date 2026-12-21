@@ -19,6 +19,10 @@ Work branch `claude/festive-wright-71rmhk`, merged into `claude/v2-all` after ev
   entries removed); `audit.py`: all three meet every rule; `G2FAILB=1` play test at 1366 and 390 with misses: Done, 0 fails
   (test entries now minPaid 9, product 0). Looked at hook, watch me, together, practice, check and reteach at 1366 and 390.
 
+## Preview
+- Private review page with all three lessons playable (a copy of the built app, paths made relative): https://claude.ai/artifact/LMXfiPAvkStWudveFRrJBg
+  Rebuild: `V2_OUT=<dir> node v2/build.js`, copy the lesson, stage, half.js, fonts and used pics, make `/pics/`, `/stage/` ... relative.
+
 ## Exact next step
 1. Fresh review of the three lessons (feel and pair 4+, 0 wrong), saved as `docs/v2-gallery/reviews/l45-g4frac-fresh.json`.
 2. Fix its must-fixes; re-review if needed.

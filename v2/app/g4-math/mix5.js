@@ -16,10 +16,10 @@
   var R = PV.rnd, B = RO.big, mn = RO.mn;
   var END = { pic: '/pics/game-river-open-1.webp', alt: 'The harbour shul with its doors open and men and a boy waiting on the steps' };
   var red = '<span style="color:#e0452b">?</span>';
-  var one = function () { var d = PV.pick([2, 3, 4]), w = R(1, 2), a = R(1, d - 1); return [w, a, d]; };
+  var one = function () { return RO.fresh(function () { var d = PV.pick([2, 3, 4]), w = R(1, 2), a = R(1, d - 1); return [w, a, d]; }); };
   var I = {
     /* a mixed number to a fraction: tap it, then write the top */
-    toImp: function (m, help) { m = m || one(); var w = m[0], a = m[1], d = m[2], n = w * d + a;
+    toImp: function (m, help) { m = m ? RO.fresh(function () { return m; }) && m : one(); var w = m[0], a = m[1], d = m[2], n = w * d + a;
       return RO.act({ W: 3, d: d, help: help, ans: n, say: w + ' and ' + a + '/' + d + ' = ?/' + d + '. Find it first.', show: B(mn(w, a, d) + ' = ' + red + '/' + d),
         line: 'Tap the float at ' + w + ' and ' + a + '/' + d + '.', qline: 'Tap it. Then write the top.', text: function (k) { return RO.smix(k, d); }, short: w + ' ' + a + '/' + d + ' = ?/' + d, pay: n + '/' + d + '!',
         then: { kind: 'pad', q: 'How many ' + (d === 2 ? 'halves' : d === 3 ? 'thirds' : 'fourths') + '? ' + red + '/' + d, n: n },
@@ -35,7 +35,7 @@
       return RO.act({ W: 3, d: d, ans: n, say: 'Tap ' + w + ' and ' + a + '/' + d + ' on the rope.', show: B(mn(w, a, d)), text: function (k) { return RO.smix(k, d); }, short: 'tap ' + w + ' ' + a + '/' + d, pay: 'There!',
         why: 'Go to post ' + w + '. Then ' + a + ' more ' + (a > 1 ? 'parts' : 'part') + ': <b>' + w + ' and ' + a + '/' + d + '</b>.' }); },
     /* Eli's slip: 2 3/4 = 5/4 (each whole counted as one piece) */
-    eli: function () { var d = PV.pick([3, 4]), w = 2, a = R(1, d - 1), n = w * d + a;
+    eli: function () { var e = RO.fresh(function () { var d0 = PV.pick([3, 4]); return [d0, R(1, d0 - 1)]; }), d = e[0], w = 2, a = e[1], n = w * d + a;
       return RO.act({ W: 3, d: d, ans: n, say: 'Eli says ' + w + ' and ' + a + '/' + d + ' = ' + (w + a) + '/' + d + '. Fix it.', show: B(mn(w, a, d) + ' = ' + red + '/' + d), qline: 'Tap it. Then write the top.',
         text: function (k) { return RO.smix(k, d); }, short: 'Eli ' + w + ' ' + a + '/' + d, pay: 'Fixed!', then: { kind: 'pad', q: 'How many parts? ' + red + '/' + d, n: n },
         why: 'Eli counted each whole as 1 part. Each whole is ' + d + ' parts: ' + w * d + ' + ' + a + ' = <b>' + n + '/' + d + '</b>.' }); }

@@ -52,13 +52,13 @@
 
   /* THE ACT on the thermometer */
   var act = function (o) {
-    var it = { kind: 'scene', act: true, drawn: 1, say: o.say, short: o.short, why: o.why, pay: o.pay, n: o.ans };
+    var it = { kind: 'scene', act: true, drawn: 1, say: o.say, short: o.short, why: o.why, pay: o.pay, n: o.ask === 'apart' ? o.ans : dg(o.ans) };   /* shown on the missed-check screen as −4° (fresh review) */
     it.draw = function (sc, head, finish, quiet) {
       var done = false, end = function (ok, ans, el) { if (done) return; done = true; $$('.n5-read button, .n5-ok button').forEach(function (x) { x.style.pointerEvents = 'none'; }); var th = $('#n5th'); if (th) th.onclick = null; finish(ok, ans, el, it.why); };
       if (o.ask === 'set') {
         var t = o.from != null ? o.from : null, moved = false;
         PV.show(sc, head + (o.show || '') + STAGE.say(it.say) + '<div class="runline" id="rl">Tap the thermometer. ▲ ▼ move it by 1.</div><div class="n5-read"><button data-st="-1" aria-label="down 1">▼</button><b id="n5v"></b><button data-st="1" aria-label="up 1">▲</button></div><div class="n5-ok"><button id="n5ok">That\'s it</button></div>');
-        var drawS = function () { therm({ t: t, tap: true, marks: o.from != null && moved ? [[o.from, '', '']] : [] }); $('#n5v').innerHTML = t == null ? '?' : dg(t); tapT(function (v) { t = v; moved = true; STAGE.tone([[300 + (t + 15) * 15, .05, .08, 'triangle']]); drawS(); }); };
+        var drawS = function () { therm({ t: t, tap: true, marks: o.from != null && moved ? [[o.from, '', '']] : [] }); $('#n5v').innerHTML = o.from == null ? '' : t == null ? '?' : dg(t);   /* 'Show −4°' has no live number (fresh review): he counts the marks */ tapT(function (v) { t = v; moved = true; STAGE.tone([[300 + (t + 15) * 15, .05, .08, 'triangle']]); drawS(); }); };
         $$('[data-st]').forEach(function (b) { b.onclick = function () { t = Math.max(LO, Math.min(HI, (t == null ? 0 : t) + +b.dataset.st)); moved = true; STAGE.tone([[300 + (t + 15) * 15, .05, .08, 'triangle']]); drawS(); }; });
         $('#n5ok').onclick = function () { if (t == null || (o.from != null && !moved)) { PV.info('Move the red line first.'); return; } end(t === o.ans, t, $('#n5ok')); };
         drawS(); return;
@@ -97,13 +97,13 @@
     rise: function () { var a = -R(3, 12), u = R(2, 14), n = a + u; if (n === 0) n = a + ++u;
       return act({ ask: 'set', from: a, ans: n, say: 'It was ' + dg(a) + '. It goes up ' + u + '°. Show it.', short: dg(a) + ' up ' + u, pay: 'Now ' + dg(n) + '!',
         why: n > 0 ? 'Up ' + (-a) + ' to 0, then ' + n + ' more: <b>' + dg(n) + '</b>.' : 'Up ' + u + ' from ' + dg(a) + ', still below 0: <b>' + dg(n) + '</b>.' }); },
-    colder: function (both) { var a, b; do { a = both || R(0, 2) ? -R(1, 14) : R(1, 12); b = -R(1, 14); } while (a === b); var c = Math.min(a, b);
+    colder: function (both) { var a, b; do { a = both || R(0, 2) ? -R(1, 14) : R(1, 12); b = -R(1, 14); } while (Math.abs(a - b) < 3);   /* the two labels never overlap (fresh review) */ var c = Math.min(a, b);
       return act({ ask: 'colder', a: a, b: b, ans: c, say: 'Which is colder: ' + dg(a) + ' or ' + dg(b) + '?', short: dg(a) + ' or ' + dg(b), pay: dg(c) + ' is colder!',
         why: 'Lower on the thermometer is colder: <b>' + dg(c) + '</b>.' + (a < 0 && b < 0 ? ' ' + dg(c) + ' is further below 0.' : '') }); },
     apart: function () { var a = -R(2, 9), b = R(2, 12);
       return act({ ask: 'apart', a: a, b: b, ans: b - a, say: 'From ' + dg(a) + ' up to ' + dg(b) + '. How many degrees?', short: dg(a) + ' to ' + dg(b), pay: (b - a) + ' degrees!',
         why: 'Up to 0 is ' + (-a) + '. Then up to ' + b + ' is ' + b + '. ' + (-a) + ' + ' + b + ' = <b>' + (b - a) + '</b>.' }); },
-    naftali: function () { var a = -R(6, 12), b = -R(1, 4);
+    naftali: function () { var a = -R(6, 12), b = -R(1, 3);
       return act({ ask: 'colder', a: b, b: a, ans: a, show: G4.oopsShow('/pics/core-f-cast-naftali.webp', 'Naftali', dg(a) + ' is warmer. ' + (-a) + ' is more!'), say: 'Naftali is wrong. Which is colder?', short: 'Naftali: ' + dg(a) + ' or ' + dg(b), pay: 'Lower is colder!',
         why: dg(a) + ' is further below 0, lower on the thermometer. <b>' + dg(a) + '</b> is colder.' }); }
   };
