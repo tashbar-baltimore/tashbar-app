@@ -8,9 +8,9 @@ id: 'g4-ws10', skill: 'I can spell words with endings: ful, ness, ly.', builds: 
 say: { sickly: 'sick + ly', hardly: 'hard + ly', kindly: 'kind + ly', carefully: 'care + ful + ly', spoonful: 'spoon + ful', wonderful: 'wonder + ful', helpful: 'help + ful',
  illness: 'ill + ness', weakness: 'weak + ness', darkness: 'dark + ness', goodness: 'good + ness', darkest: 'dark + est' },
 groups: [
- { bin: 'a thing: the ___', tap: 'an ending that names a thing', tapSay: 'Tap the words that name a thing.', words: ['illness', 'weakness', 'darkness', 'goodness', 'spoonful'] },
- { bin: 'describes: a ___ boy', tap: 'an ending that describes', tapSay: 'Tap the words that describe a thing.', words: ['sickly', 'wonderful', 'helpful', 'cheerful'] },
- { bin: 'tells how: he did it ___', tap: 'an ending that tells how', tapSay: 'Tap the words that tell how.', words: ['carefully', 'quickly', 'gladly'] }
+ { bin: 'the ___', tap: 'an ending that names things', tapSay: 'Tap the words that name a thing.', words: ['illness', 'weakness', 'darkness', 'goodness', 'spoonful'] },
+ { bin: 'a ___ boy', tap: 'an ending that describes', tapSay: 'Tap the words that describe a thing.', words: ['sickly', 'wonderful', 'helpful', 'cheerful'] },
+ { bin: 'he did it ___', tap: 'an ending that tells how', tapSay: 'Tap the words that tell how.', words: ['carefully', 'quickly', 'gladly'] }
 ],
 SENT: {
  cheerful: 'A ___ boy smiles all day.', quickly: 'He ran home ___.', gladly: 'I will ___ help you.',
@@ -29,7 +29,7 @@ scene: { pic: '/pics/ws4-sc-chesed-board.webp', alt: 'A yeshiva hall: two boys, 
  places: [ { x: 34.5, y: 27, w: 10, h: 21 }, { x: 45, y: 27, w: 10, h: 21 }, { x: 56, y: 27, w: 10, h: 21 } ],
  at: { x: 56, y: 55, w: 30 },
  grows: { pieces: ['/pics/ws-w-flour.webp', '/pics/ws-w-jam.webp', '/pics/ws-w-honey.webp', '/pics/ws-w-potatoes.webp'], size: 7, n: 10, path: [[45, 88], [72, 88], 0] } },
-today: 'Endings change a word.',
+today: 'Add an ending: ful, ness or ly.',
 guide: '/pics/core-c45-avrumi-guide.webp',
 cast: [ { name: 'Avrumi', pic: '/pics/ws4-pose-avrumi-point.webp' }, { name: 'Yehuda', pic: '/pics/ws4-pose-yehuda-think.webp' }, { name: 'Dovid', pic: '/pics/ws4-pose-dovid-cheer.webp' } ],
 hook: { label: 'The dark night', title: 'Endings change a word.', pic: '/pics/ws4-sc-chesed-board.webp', alt: 'Two boys walk past a board with four blank sheets',
