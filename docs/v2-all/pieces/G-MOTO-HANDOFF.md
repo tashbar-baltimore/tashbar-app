@@ -22,12 +22,19 @@ Session session_018i8rBvkeQBGb82E91rDnAE took the seat over 2026-12-21 01:55 UTC
 - Looked at 1366x768 and 390x844: title, map, waiting at the gate, in the air, landing, miss bar, the teaching card. Phone: camera fixed so the bike is on screen.
 - Picture order MOTO1 (11 pictures) emailed 2026-12-21 (`docs/art-orders/MOTO1.md`).
 
+## Review 1 (`docs/v2-gallery/reviews/trail-rev1.json`): NOT DONE. 0 wrong of 276. Ingredients 3,3,3,2,3,4,3,3,4,4,3; pairs len1 4, len2 3, time1 4, money1 4, money2 4
+Fixed after it (2026-12-21): "early" board never equals the ribbon's start; no next-hour board at 5-25 minutes past; change line "You counted one
+ten too many."; boards and voice say inches / centimeters; R2 to 22 cm; the ruler shows only a little past the ribbon (readable at 390);
+R5 prices 21-98 (the lesson's range); flags "from 2 to 9", "45 minutes after 7"; no "fuel box"; TEACH.num/next at most 12 words; every
+level ends on the big jumps (faster, boss music; the canyon on R5); hit-stop and camera kick on a clean landing; trick word under the bike on a phone.
+
 ## Next step (exact)
-1. Read the fresh review `docs/v2-gallery/reviews/trail-rev1.json` (being written), fix every must-fix, re-review to all 4+.
-2. Run `node v2/tests/trail-monkey.js` (random tapping, both sizes) to 0 errors.
-3. When the level passes review: half.js lines for g2-math len1 len2 time1 money1 money2 -> `trail` with lv R1..R5 (they now open Market Street).
-4. When MOTO1 arrives: catalog rows, swap the stand-ins (world.js bike texture, game.js PIC).
-5. Chapter 2: Grade 6-8 ratio, rate, percent (unit-rate ramps: speed = distance / time is a natural fit), then expressions and equations.
+1. Confirm `node v2/tests/trail.js` passes on the fixed code (was running at handoff; output in the run log), then `node v2/tests/trail-monkey.js`.
+2. Still open from review 1 (each ingredient to 4): story visible during the run (the hilltop town nearer per jump, families at the landings); movement (people cheering at landings, the creek on R4); one new trail feature per level (ingredient 7: log ramp, creek splash, clock tower, canyon); a painted trail map (waits MOTO1 item 9; until then draw the stops on the map card bigger); use shared `v2/app/stage/focus.js` for the pressure if it fits; coin/change flags shorter (coin pictures instead of words).
+3. Fresh re-review (rev2); then half.js lines: g2-math len1 len2 time1 money1 money2 -> game 'trail', lv R1..R5 (now Market Street, half.js lines ~603-607).
+4. Lesson side (L-23 seat owns g2 lessons): ask L-23 to add `reteachFor` for this game's mistake keys (lines, early, empty, end, one, blue, add, unitless, unitmore, unitsame, num, swap, next, count, dimenickel, tens, drop, price, ten, stop) when they rebuild len1/len2/time1/money1/money2; until then the send-back gets the lesson's own reteach.
+5. When MOTO1 arrives: catalog rows, swap the stand-ins (world.js bike texture, game.js PIC).
+6. Chapter 2: Grades 6-8 ratio, rate, percent, then expressions and equations.
 
 ## Open problems
 - Graphics are stand-ins (a bicycle cut-out, the Emek photo) until MOTO1: graphics will score under 4 until then.
