@@ -156,12 +156,54 @@
       "builds_on": "WS.GK.R14"
      },
      {
-      "skill": "g, o, c and k (ck), e",
-      "lesson": "",
-      "status": "planned (K-R16..R20; lesson maker k-read/kr-unit.js, game half K ABC Unit 4 (branch v2-k-abc-unit4))",
+      "skill": "the letter g",
+      "lesson": "/k-read/r16.html",
+      "ican": "I can find the letter for the start of goat.",
+      "status": "built (2026-12-21, KR-1 pictures; game half: Coming soon until K ABC Unit 4 is on v2-all)",
       "source": "Kindergarten reading ladder (docs/v2-all/K1-MOVE.md 2.3, K ABC year map v2/curriculum/k-abc/MAP.md); lesson maker v2/app/k-read/kr-unit.js (seat WS1)",
-      "code": "WS.GK.R16-R20",
-      "game": "K ABC"
+      "code": "WS.GK.R16",
+      "game": "K ABC",
+      "builds_on": "WS.GK.R15"
+     },
+     {
+      "skill": "the letter o",
+      "lesson": "/k-read/r17.html",
+      "ican": "I can find the letter for the start of octopus.",
+      "status": "built (2026-12-21, KR-1 pictures; game half: Coming soon until K ABC Unit 4 is on v2-all)",
+      "source": "Kindergarten reading ladder (docs/v2-all/K1-MOVE.md 2.3, K ABC year map v2/curriculum/k-abc/MAP.md); lesson maker v2/app/k-read/kr-unit.js (seat WS1)",
+      "code": "WS.GK.R17",
+      "game": "K ABC",
+      "builds_on": "WS.GK.R16"
+     },
+     {
+      "skill": "the letter c",
+      "lesson": "/k-read/r18.html",
+      "ican": "I can find the letter for the start of cat.",
+      "status": "built (2026-12-21, KR-1 pictures; game half: Coming soon until K ABC Unit 4 is on v2-all)",
+      "source": "Kindergarten reading ladder (docs/v2-all/K1-MOVE.md 2.3, K ABC year map v2/curriculum/k-abc/MAP.md); lesson maker v2/app/k-read/kr-unit.js (seat WS1)",
+      "code": "WS.GK.R18",
+      "game": "K ABC",
+      "builds_on": "WS.GK.R17"
+     },
+     {
+      "skill": "the letter k, and ck at the end",
+      "lesson": "/k-read/r19.html",
+      "ican": "I can find the letter for the start of kite, and hear it at the end of duck.",
+      "status": "built (2026-12-21, KR-1 pictures; game half: Coming soon until K ABC Unit 4 is on v2-all)",
+      "source": "Kindergarten reading ladder (docs/v2-all/K1-MOVE.md 2.3, K ABC year map v2/curriculum/k-abc/MAP.md); lesson maker v2/app/k-read/kr-unit.js (seat WS1)",
+      "code": "WS.GK.R19",
+      "game": "K ABC",
+      "builds_on": "WS.GK.R18"
+     },
+     {
+      "skill": "the letter e",
+      "lesson": "/k-read/r20.html",
+      "ican": "I can find the letter for the start of egg.",
+      "status": "built (2026-12-21, KR-1 pictures; game half: Coming soon until K ABC Unit 4 is on v2-all)",
+      "source": "Kindergarten reading ladder (docs/v2-all/K1-MOVE.md 2.3, K ABC year map v2/curriculum/k-abc/MAP.md); lesson maker v2/app/k-read/kr-unit.js (seat WS1)",
+      "code": "WS.GK.R20",
+      "game": "K ABC",
+      "builds_on": "WS.GK.R19"
      },
      {
       "skill": "u, r, h, b, f, l (ff ll ss)",
