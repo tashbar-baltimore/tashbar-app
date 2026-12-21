@@ -128,6 +128,29 @@ module.exports = async function v2signup() {
     const pc = await run('v2bAddToClass', P1.token, aid, 'C1'); if (!err(pc)) f('a parent must not add a boy to a class');
     const c1 = res(await run('crRows_', 'MS_Classes')); if (!c1 || String(c1[0][5]) !== '["TESTV1"]') f('the 1.0 class row must not change (got ' + JSON.stringify(c1 && c1[0]) + ')');
     if (!fails.length) ok('a teacher adds him to one of his own classes; another teacher\'s class and parents are refused; 1.0\'s class row is unchanged'); }
+  /* LIVE1: a teacher gives a lesson; the student sees it first; opening starts it; finishing marks it done with the score; every step is logged */
+  { const pv3 = 'made-up-pv3', bad = await run('v2bGive', T.token, [aid], ['not-approved'], ''); if (!err(bad)) f('giving a lesson that is not approved must be refused');
+    if (!err(await run('v2bGive', P1.token, [aid], [pv3], ''))) f('a parent must not give work'); if (!err(await run('v2bGive', K.token, [aid], [pv3], ''))) f('a student must not give work');
+    const g = res(await run('v2bGive', T.token, [aid], [pv3], '2026-12-24')), g2 = res(await run('v2bGive', T.token, [aid], [pv3], ''));
+    if (!g || g.given !== 1 || !g2 || g2.given !== 0 || g2.skipped !== 1) f('give once; the same open lesson is not given twice (got ' + JSON.stringify({ g, g2 }) + ')');
+    const d = await day(); if (!d.given || d.given.length !== 1 || d.given[0].lesson.id !== pv3 || d.given[0].by !== 'Made-up Teacher' || d.given[0].due !== '2026-12-24') f('his day lists the given lesson first, with who gave it (got ' + JSON.stringify(d.given) + ')');
+    let p = res(await run('v2bProgress', T.token)), w = p && p.work.find(x => x.lesson === pv3);
+    if (!w || w.state !== 'given' || w.boy !== 'Yanky M.') f('progress: given (got ' + JSON.stringify(w) + ')');
+    if (!err(await run('v2bOpened', T.token, pv3))) f('only the student marks a lesson opened');
+    await run('v2bOpened', K.token, pv3); p = res(await run('v2bProgress', T.token)); w = p.work.find(x => x.lesson === pv3);
+    if (!w || w.state !== 'started' || !w.opened) f('progress: started after he opens it (got ' + JSON.stringify(w) + ')');
+    const fin = res(await run('v2bFinished', K.token, pv3, 15, 16)); p = res(await run('v2bProgress', T.token)); w = p.work.find(x => x.lesson === pv3);
+    if (!fin || fin.moved || fin.work !== 1 || !w || w.state !== 'done' || w.right !== 15 || w.of !== 16) f('progress: done with 15 of 16, his level not moved (not his next) (got ' + JSON.stringify({ fin, w }) + ')');
+    if ((await day()).given.length) f('a done lesson leaves his given list');
+    await run('v2bOpened', K.token, pv3);   /* he reopens it */
+    const card = res(await run('v2bBoy', T.token, aid)), ev = card.log.filter(x => x.work).map(x => x.why).reverse();
+    if (ev.join('|') !== 'given|opened|finished 15 of 16|opened again' || !card.work.some(x => x.id === w.id && x.state === 'done')) f('the log shows given, opened, finished, opened again (got ' + ev.join('|') + ')');
+    const pp = res(await run('v2bProgress', P1.token)), p2 = res(await run('v2bProgress', P2.token));
+    if (!pp || pp.work.length || !p2 || p2.work.length) f('a parent sees only their own children\'s work');
+    const g3 = res(await run('v2bGive', T.token, [aid], ['made-up-pv4'], '')), tb = await run('v2bTakeBack', T.token, g3.ids[0]), again = await run('v2bTakeBack', T.token, w.id);
+    if (err(tb) || !err(again) || (await day()).given.length) f('a teacher takes back open work, never done work (got ' + JSON.stringify({ tb: err(tb), again: err(again) }) + ')');
+    if (/balance|cents|money/i.test(JSON.stringify(res(await run('v2bProgress', T.token))))) f('progress carries money');
+    if (!fails.length) ok('give work: a teacher gives an approved lesson; his day lists it first; Given → Started → Done 15 of 16; log: ' + ev.join(', ') + '; take back open work only; parents see only their own'); }
   /* no money */
   { const g = res(await run('gcStart', K.token, aid, 'yard')); if (g && g.ok && !/^look/.test(g.id || '')) f('a 2.0 boy\'s game round must pay nothing (got ' + JSON.stringify(g) + ')');
     const card = res(await run('v2bBoy', T.token, aid)); if (/balance|cents|money/i.test(JSON.stringify(card))) f('his card carries money');

@@ -13,8 +13,10 @@
      GameCore (1.0) still pays only role 'kid'. His card and day here carry no money.
    Sign-in: msSignInCode(code, 'v2') (Kiosk.js) also knows 2.0 boys and gives role 'kid2'. 1.0 (no 'v2') never signs one in. */
 var V2B = {
-  BOYS: 'V2_Boys', LOG: 'V2_LevelLog',
-  H: { V2_Boys: ['id', 'first', 'last_initial', 'grade', 'code_salt', 'code_hash', 'levels_json', 'done_json', 'parent_id', 'classes_json', 'created_at', 'created_by', 'active'],
+  BOYS: 'V2_Boys', LOG: 'V2_LevelLog', WORK: 'V2_Work', WLOG: 'V2_WorkLog',
+  H: { V2_Work: ['id', 'boy_id', 'lesson_id', 'title', 'subject', 'due', 'given_at', 'given_by_kind', 'given_by_id', 'given_by_name', 'opened_at', 'done_at', 'right', 'of', 'active'],
+       V2_WorkLog: ['at', 'work_id', 'boy_id', 'lesson_id', 'event', 'by_kind', 'by_id', 'by_name'],
+       V2_Boys: ['id', 'first', 'last_initial', 'grade', 'code_salt', 'code_hash', 'levels_json', 'done_json', 'parent_id', 'classes_json', 'created_at', 'created_by', 'active'],
        V2_LevelLog: ['at', 'boy_id', 'subject', 'from', 'to', 'why', 'by_kind', 'by_id', 'by_name'] },
   NONE: 'none'   /* a level chosen on purpose: "not this subject yet" */
 };
@@ -116,6 +118,11 @@ function v2bCard_(b, withLog) {
   if (withLog) o.log = v2bRows_(V2B.LOG).filter(function (r) { return String(r[1]) === b.id; }).map(function (r) {
     return { at: new Date(r[0]).getTime(), subject: String(r[2]), from: r[3] ? v2bLevelWords_(String(r[2]), String(r[3])) : '', to: v2bLevelWords_(String(r[2]), String(r[4])), why: String(r[5]), by: String(r[8]), byKind: String(r[6]) };
   }).reverse().slice(0, 60);
+  if (withLog) { var W = v2bWorkOf_([b.id]); o.work = W.map(function (w) { return v2bWorkOut_(w, v2bName_(b)); });
+    o.log = o.log.concat(v2bRows_(V2B.WLOG).filter(function (r) { return String(r[2]) === b.id; }).map(function (r) {
+      var w = W.filter(function (x) { return x.id === String(r[1]); })[0], L = v2bLesson_(String(r[3]));
+      return { at: new Date(r[0]).getTime(), subject: L ? L.subject : '', from: '', to: w ? w.title : L ? L.title : String(r[3]), why: String(r[4]), by: String(r[7]), byKind: String(r[5]), work: true };
+    })).sort(function (x, y) { return y.at - x.at; }).slice(0, 80); }
   return o;
 }
 function v2bList(token) {
@@ -190,7 +197,7 @@ function v2bNext_(b, S) {
 }
 function v2bMyDay(token) {
   var b = v2bKid_(token);
-  return { name: v2bName_(b), first: b.first, grade: b.grade, subjects: V2_LADDER.map(function (S) {
+  return { name: v2bName_(b), first: b.first, grade: b.grade, given: v2bGivenOf_(b), subjects: V2_LADDER.map(function (S) {
     var n = v2bNext_(b, S), o = { key: S.key, subject: S.name, level: v2bLevelWords_(S.key, b.levels[S.key] || '') };
     if (n.lesson) { var L = n.lesson; o.lesson = { id: L.id, title: L.title, page: L.page }; if (L.game) o.game = { id: L.game, name: V2B_GAMES[L.game] || L.game, rung: L.gameRung }; }
     else { o.note = n.why; if (n.none) o.off = true; }
@@ -198,17 +205,109 @@ function v2bMyDay(token) {
   }) };
 }
 /* he finished a lesson (the lesson's Done screen, passed): if it is his next lesson on that subject, he moves up to the rung after it */
-function v2bFinished(token, lessonId) {
+function v2bFinished(token, lessonId, right, of) {
   var s = msSession_(token); if (s.role !== 'kid2') throw new Error('Please sign in with your code.');
   lessonId = String(lessonId || '');
   var L = v2bApproved_().filter(function (x) { return x.id === lessonId; })[0]; if (!L) throw new Error('That lesson is not in 2.0.');
+  of = Math.floor(Number(of)); of = of > 0 && of <= 500 ? of : ''; right = Math.floor(Number(right)); right = of !== '' && right >= 0 && right <= of ? right : '';
   return sgLock_(function () {
-    var b = v2bKid_(token), S = v2bSubj_(L.subject), n = v2bNext_(b, S);
-    if (!n.lesson || n.lesson.id !== L.id) return { ok: true, moved: false };
+    var b = v2bKid_(token), S = v2bSubj_(L.subject), n = v2bNext_(b, S), at = new Date(), me = { kind: 'kid2', id: b.id, name: v2bName_(b) };
+    /* given work for this lesson is done (LIVE1), with his score; logged */
+    var open = v2bWorkOf_([b.id]).filter(function (x) { return x.lesson === L.id && !x.done; });
+    open.forEach(function (x) { v2bTab_(V2B.WORK).getRange(x.row, 12, 1, 3).setValues([[at, right, of]]); v2bWlog_(at, x, b.id, L.id, 'finished' + (of !== '' ? ' ' + right + ' of ' + of : ''), me); });
+    if (!n.lesson || n.lesson.id !== L.id) {
+      if (open.length && b.done.indexOf(L.id) < 0) { b.done.push(L.id); v2bTab_(V2B.BOYS).getRange(b.row, 8).setValue(JSON.stringify(b.done)); }   /* done: the ladder will not give it again */
+      return { ok: true, moved: false, work: open.length };
+    }
     var from = b.levels[S.key], to = n.rung + 1 < S.rungs.length ? S.rungs[n.rung + 1].k : S.rungs[n.rung].k;
     b.done.push(L.id); b.levels[S.key] = to;
     var sh = v2bTab_(V2B.BOYS); sh.getRange(b.row, 7, 1, 2).setValues([[JSON.stringify(b.levels), JSON.stringify(b.done)]]);
-    v2bTab_(V2B.LOG).appendRow([new Date(), b.id, S.key, from, to, 'finished ' + L.title, 'kid2', b.id, v2bName_(b)]);
-    return { ok: true, moved: true, level: v2bLevelWords_(S.key, to) };
+    v2bTab_(V2B.LOG).appendRow([at, b.id, S.key, from, to, 'finished ' + L.title, 'kid2', b.id, v2bName_(b)]);
+    return { ok: true, moved: true, level: v2bLevelWords_(S.key, to), work: open.length };
   });
+}
+
+/* ---------- WORK GIVEN TO A 2.0 STUDENT, AND HOW FAR THEY GOT (LIVE1, 2026-12-21; card docs/v2-all/pieces/LIVE1-HANDOFF.md) ----------
+   The ask: "Staff needs one obvious way to add a student, assign work, and see assignments in progress."
+   - Give Work (Royal Road, Headquarters) gives one or more approved 2.0 lessons to one or more 2.0 students: a row in V2_Work each.
+     Only approved lessons (LESSONS.json via V2Ladder.js); the same open lesson is never given twice to the same student.
+   - Their day (v2bMyDay) lists the given lessons first, before the ladder's next lesson.
+   - Opening a given lesson marks it started; the lesson's Done (passed) marks it done with the score. Each step is a row in V2_WorkLog
+     with who did it and when: given, opened (every open, so a reopen shows), finished, taken back.
+   - v2bProgress: staff see every given lesson with Given / Started / Done; a parent sees only their own children's. No money here. */
+function v2bLesson_(id) { return v2bApproved_().filter(function (x) { return x.id === id; })[0] || null; }
+function v2bWork_() {
+  return v2bRows_(V2B.WORK).map(function (r, i) {
+    return { row: i + 2, id: String(r[0]), boy: String(r[1]), lesson: String(r[2]), title: String(r[3]), subject: String(r[4]), due: v2bDay_(r[5]),
+      at: r[6] ? new Date(r[6]).getTime() : 0, by: { kind: String(r[7]), id: String(r[8]), name: String(r[9]) },
+      opened: r[10] ? new Date(r[10]).getTime() : 0, done: r[11] ? new Date(r[11]).getTime() : 0, right: r[12] === '' ? null : Number(r[12]), of: r[13] === '' ? null : Number(r[13]), active: v2bOn_(r[14]) };
+  }).filter(function (w) { return w.id && w.active; });
+}
+function v2bDay_(v) { if (!v) return ''; if (Object.prototype.toString.call(v) === '[object Date]') return Utilities.formatDate(v, 'UTC', 'yyyy-MM-dd'); return String(v).slice(0, 10); }
+function v2bWorkOf_(ids) { var m = {}; ids.forEach(function (i) { m[i] = 1; }); return v2bWork_().filter(function (w) { return m[w.boy]; }); }
+function v2bWorkOut_(w, boyName) {
+  return { id: w.id, boyId: w.boy, boy: boyName || '', lesson: w.lesson, title: w.title, subject: w.subject, due: w.due, givenAt: w.at, givenBy: w.by.name,
+    opened: w.opened || null, done: w.done || null, right: w.right, of: w.of, state: w.done ? 'done' : w.opened ? 'started' : 'given' };
+}
+function v2bWlog_(at, w, boyId, lessonId, event, who) { v2bTab_(V2B.WLOG).appendRow([at, w ? w.id : '', boyId, lessonId, event, who.kind, who.id, who.name]); }
+function v2bGive(token, boyIds, lessonIds, due) {
+  var w = v2bStaff_(token);
+  boyIds = (Array.isArray(boyIds) ? boyIds : [boyIds]).map(String).filter(Boolean); lessonIds = (Array.isArray(lessonIds) ? lessonIds : [lessonIds]).map(String).filter(Boolean);
+  if (!boyIds.length) throw new Error('Pick at least one student.');
+  if (!lessonIds.length) throw new Error('Pick at least one lesson.');
+  if (boyIds.length > 60 || lessonIds.length > 12) throw new Error('That is too much at once. Give fewer lessons or to fewer students.');
+  due = String(due || ''); if (due && !/^\d{4}-\d{2}-\d{2}$/.test(due)) throw new Error('Pick a day it is due.');
+  var Ls = lessonIds.map(function (id) { var L = v2bLesson_(id); if (!L) throw new Error('That lesson is not approved for 2.0 yet.'); return L; });
+  return sgLock_(function () {
+    var boys = v2bBoys_(), open = v2bWork_().filter(function (x) { return !x.done; }), rows = v2bRows_(V2B.WORK), max = 0, at = new Date(), given = [], skipped = 0;
+    rows.forEach(function (r) { var m = /^V2W(\d+)$/.exec(String(r[0])); if (m) max = Math.max(max, Number(m[1])); });
+    boyIds.forEach(function (bid) {
+      var b = boys.filter(function (x) { return x.id === bid; })[0]; if (!b) throw new Error('That student is not on the list.');
+      Ls.forEach(function (L) {
+        if (open.some(function (x) { return x.boy === bid && x.lesson === L.id; })) { skipped++; return; }
+        var id = 'V2W' + ('0000' + (++max)).slice(-5), S = v2bSubj_(L.subject);
+        v2bTab_(V2B.WORK).appendRow([id, bid, L.id, L.title, S ? S.name : L.subject, due, at, w.kind, w.id, w.name, '', '', '', '', true]);
+        v2bWlog_(at, { id: id }, bid, L.id, 'given', w); given.push(id);
+      });
+    });
+    return { ok: true, given: given.length, skipped: skipped, ids: given };
+  });
+}
+function v2bTakeBack(token, workId) {
+  var w = v2bStaff_(token);
+  return sgLock_(function () {
+    var x = v2bWork_().filter(function (r) { return r.id === String(workId || ''); })[0]; if (!x) throw new Error('That work is not on the list.');
+    if (x.done) throw new Error('It is already done, so it stays.');
+    v2bTab_(V2B.WORK).getRange(x.row, 15).setValue(false); v2bWlog_(new Date(), x, x.boy, x.lesson, 'taken back', w);
+    return { ok: true };
+  });
+}
+function v2bProgress(token) {
+  var who = v2bWho_(token), boys = v2bBoys_().filter(function (b) { return v2bMine_(who, b); }), name = {};
+  boys.forEach(function (b) { name[b.id] = v2bName_(b); });
+  var W = v2bWorkOf_(boys.map(function (b) { return b.id; })).map(function (x) { return v2bWorkOut_(x, name[x.boy]); });
+  W.sort(function (a, b) { return (a.done ? 1 : 0) - (b.done ? 1 : 0) || (b.done || b.opened || b.givenAt) - (a.done || a.opened || a.givenAt); });
+  return { kind: who.kind, work: W.slice(0, 200), counts: { given: W.filter(function (x) { return x.state === 'given'; }).length,
+    started: W.filter(function (x) { return x.state === 'started'; }).length, done: W.filter(function (x) { return x.state === 'done'; }).length } };
+}
+/* the student opened a 2.0 lesson: given work for it is now started; every open is logged (a reopen too) */
+function v2bOpened(token, lessonId) {
+  var b = v2bKid_(token); lessonId = String(lessonId || ''); if (!v2bLesson_(lessonId)) throw new Error('That lesson is not in 2.0.');
+  var me = { kind: 'kid2', id: b.id, name: v2bName_(b) };
+  return sgLock_(function () {
+    var mine = v2bWorkOf_([b.id]).filter(function (x) { return x.lesson === lessonId; }), open = mine.filter(function (x) { return !x.done; }), at = new Date();
+    open.forEach(function (x) { if (!x.opened) v2bTab_(V2B.WORK).getRange(x.row, 11).setValue(at); });
+    var x = open[0] || mine[mine.length - 1] || null;
+    v2bWlog_(at, x, b.id, lessonId, x && x.done ? 'opened again' : 'opened', me);
+    return { ok: true, given: open.length > 0 };
+  });
+}
+/* his given work, newest first, for his day */
+function v2bGivenOf_(b) {
+  return v2bWorkOf_([b.id]).filter(function (x) { return !x.done; }).map(function (x) {
+    var L = v2bLesson_(x.lesson); if (!L) return null;
+    var o = { work: x.id, due: x.due, by: x.by.name, lesson: { id: L.id, title: L.title, page: L.page }, subject: x.subject };
+    if (L.game) o.game = { id: L.game, name: V2B_GAMES[L.game] || L.game, rung: L.gameRung };
+    return o;
+  }).filter(Boolean);
 }
