@@ -116,7 +116,7 @@
   S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) {
     PV.ask(sc, { kind: 'build', n: 132, counts: true, hint: true, say: 'Let\'s pack <em>132</em>. The glow shows where.', pay: '1 box, 3 trays, 2 ones.' }, 'learn', PV.go);
   } });
-  S.push({ id: 'we2', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Count the boxes first.', true];
+  S.push({ id: 'we2', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Each box is 100. Each tray is 10. Each one is 1.', true];
     PV.ask(sc, { kind: 'read', n: 416, v: [4, 1, 6], say: 'Count the boxes first. Then trays, then ones.', pay: '4 hundreds, 1 ten, 6 ones.' }, 'learn', PV.go);
   } });
   S.push({ id: 'we3', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['Count each kind. Then read the number.', true];

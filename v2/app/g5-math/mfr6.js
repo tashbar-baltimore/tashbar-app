@@ -99,7 +99,7 @@
     G4.worked(sc, 'Multiply <em>2/3 × 3/4</em>.', [box(big('2/3 × 3/4 = 6/12')), box(big('6/12: 6 goes into both')), box(big('6/12 = 1/2'))],
       ['Tops: 2 × 3 = 6. Bottoms: 3 × 4 = 12.', '6 goes into 6 and into 12.', 'Divide both by 6: 1/2.'], 'Divide the top and the bottom <b>by the same number</b>.');
   } });
-  S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Tops times tops.', true]; PV.ask(sc, I.mulT(), 'learn', PV.go); } });
+  S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Multiply the two top numbers. The bottom is done for you.', true]; PV.ask(sc, I.mulT(), 'learn', PV.go); } });
   S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['Do we add, or multiply?', true];
     PV.ask(sc, { kind: 'who', say: '2/3 × 4/5 = ? Who\'s right?', show: big('2/3 × 4/5'),
       opts: [{ name: 'Avi', say: '6/8: I added the tops and the bottoms.', pic: PIC.avi }, { name: 'Shmuli', say: '8/15: tops times tops, bottoms times bottoms.', pic: PIC.shmuli }, { name: 'Eli', say: '8/5: I multiplied the tops only.', pic: PIC.eli }], right: 1,

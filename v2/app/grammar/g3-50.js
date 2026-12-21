@@ -44,7 +44,7 @@ GRU({
     P(FIT, S('<b>Zeidy ___ a big mug.</b>'), ['has', 'have', 'does'], 0, 'One person: <b>has</b>.', { hint: 'One, or more than one?' }),
     T('Yesterday Pita had a fig.', ['had'], TV, '<b>Had</b>: before.', { hint: 'Which word is a form of have?' }),
     W('Which verb fits? Who\'s right?', S('<b>The boys ___ the chores.</b>'), ['Avi', 'Does. Chores is more than one.'], ['Dovid', 'Do. The boys are more than one.'], 1, 'More than one boy: <b>do</b>.', { c: ['Naftali', 'Doing. It sounds nice.'], hint: 'Look at who does it.', pay: 'Dovid is right!' }),
-    So(ONEM, BINS, [['Zeidy', 0], ['the boys', 1], ['Pita', 0], ['Eli and Shmuli', 1]], 'One: has, does. More than one: have, do.', { hint: 'One, or more than one?' })
+    So(ONEM, BINS, [['Zeidy', 0], ['the boys', 1], ['Pita', 0], ['Eli and Shmuli', 1]], 'One: has, does. More than one: have, do.', { hint: 'Count who it is about: one, or two or more?' })
   ],
   levels: ['Level 1: has and have', 'Level 2: does and do', 'Level 3: had, did, and all of them'],
   L1: [

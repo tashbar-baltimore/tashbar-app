@@ -39,7 +39,7 @@
       { o: bl(7, K.APPLE), line: '7 apples.' }, { o: bl(6, K.APPLE), line: 'Eli eats one.', wait: 1000 }, { o: bl(5, K.APPLE), line: 'And one more.' },
       { o: bl(5, K.APPLE), line: 'I count what is left: <b>5</b>.' }]);
   } });
-  S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Tap 3 ducks to take them away.', false]; PV.ask(sc, K.give(3, { start: 6, max: 10, src: K.DUCK, say: '6 ducks. 3 fly away. Tap 3 to take them. Then tap Done.' }), 'learn', PV.go); } });
+  S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Count as you tap: 1, 2, 3. Then stop.', false]; PV.ask(sc, K.give(3, { start: 6, max: 10, src: K.DUCK, say: '6 ducks. 3 fly away. Tap 3 to take them. Then tap Done.' }), 'learn', PV.go); } });
   S.push({ id: 'teach2', sec: 'learn', label: 'Watch me: the minus sign', run: function (sc) {
     K.watch(sc, 'Watch me. ' + BIG('8 − 3') + '.', [
       { o: bl(8, K.PEAR), line: '8 − 3. Start with 8.' }, { o: bl(8, K.PEAR), line: 'The sign − means take away.' },

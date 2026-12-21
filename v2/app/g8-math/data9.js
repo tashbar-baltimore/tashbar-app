@@ -118,7 +118,7 @@
       why: 'Q1 = 5, Q3 = 12: <b>7</b>. Dovid found the range. Yehuda found the median.', pay: 'Avrumi is right!' }, 'learn', PV.go);
   } });
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['The box\'s left side is Q1.', true]; PV.ask(sc, I.read(), 'learn', PV.go); } });
-  S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Which box is wider?', true]; PV.ask(sc, I.cmp(), 'learn', PV.go); } });
+  S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Measure each box from its left edge to its right edge.', true]; PV.ask(sc, I.cmp(), 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
   /* the two beds */
   var MY = [
