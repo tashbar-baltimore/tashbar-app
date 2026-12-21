@@ -24,3 +24,6 @@ Seat: session_01Ub8m78pXi2xXNNvttUtgyX, lock `claude/claim-math-finish-L-68`, fr
 1. Apply rev8's must-fixes to ratio7/pct7 (docs/v2-gallery/reviews/m2-scene-rev8.json).
 2. G6 integers: int7a + int7b on the frosty-morning thermometer scene (core-math-num0701-today): a vertical number line he moves the
    temperature on (warms, drops, hour by hour; the drop of each hour for divide). Then G6 expressions (expr7 exp7 eq7 prop7).
+
+## 2026-12-21: G6 ratios unit taken over (P8-L68-G6R on STATUS.md)
+session_019CjfB6MSpfWwn1qSfFcun9 took the G6 ratios unit while this seat was quiet 12 h. ratio7 and pct7 were already on scenes with their own reteach. prop7 is rebuilt on the bakery counter and passes (mistakes 0, play test 0 fails both sizes and reteach, fresh review rev2 PASS). Off the baseline. L-68 keeps every other unit: the next unit in the plan is G6 integers (int7a, int7b). Step 1 of the plan above (reteach for the 12) was done in 836a717a4.
