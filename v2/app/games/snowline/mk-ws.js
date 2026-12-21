@@ -436,7 +436,10 @@ const LOUD = { G5U18: [
   ['PRO-test', 'a march', 'to complain', 'a gift'], ['pro-TEST', 'to complain', 'a march', 'to lead a band'],
   ['REB-el', 'a fighter', 'to fight back', 'a door'], ['re-BEL', 'to fight back', 'a fighter', 'to show'],
   ['CON-tent', 'what is inside', 'happy', 'a deal'], ['con-TENT', 'happy', 'what is inside', 'trash'] ] };
-rows.forEach((r) => { (LOUD[r.id] || []).forEach((x) => r.items.push(['loud'].concat(x))); });
+rows.forEach((r) => { const L = LOUD[r.id]; if (!L) return; L.forEach((x) => r.items.push(['loud'].concat(x)));
+  /* a read of a word he meets in a loud round is not the skill (review 4): left out while at least 5 reads stay */
+  const lw = new Set(L.map((x) => x[0].replace('-', '').toLowerCase())); let left = r.items.filter((it) => it && it[0] === 'read').length;
+  r.items = r.items.filter((it) => { if (!(it && it[0] === 'read' && lw.has(it[1])) || left <= 5) return true; left--; return false; }); });
 /* TWINFOCUS (WS5 review 3 of Level 5, 2026-12-21): in a sound-alike level, reading a word he will meet in a fit (against its partner) is not
    the skill, so that read is left out; reads of earlier units' words stay */
 const TWINFOCUS = { G5U22: true };
@@ -449,6 +452,9 @@ const HANDSPELL = {
   G5U21: { usually: ['usualy', 'usally'], finally: ['finaly', 'finnally'], apparently: ['apparantly', 'aparently'], completely: ['completly', 'completley'], eventually: ['eventualy', 'eventully'], carefully: ['carefuly', 'carfully'],
     serious: ['serius', 'seriouse'], furious: ['furius', 'furios'], forgetful: ['forgetfull', 'forgettful'], comfortable: ['comfortible', 'confortable'], safety: ['safty', 'safeity'], activity: ['activaty', 'activety'],
     sickness: ['sicknes', 'sickniss'], microscopic: ['microscopick', 'microscopik'], allergic: ['allergick', 'alergic'], scientific: ['sientific', 'scientifick'] },
+  G5U16: { woolen: ['woolin', 'woolan'], listen: ['listin', 'lissen'], frighten: ['frightin', 'frightan'], lengthen: ['lengthin', 'lengthan'], slogan: ['slogen', 'slogin'], heron: ['heren', 'herin'],
+    captain: ['captin', 'capten'], mountain: ['mountin', 'mounten'], sandal: ['sandle', 'sandel'], signal: ['signle', 'signel'], global: ['globle', 'globel'], practical: ['practicle', 'practicel'],
+    bushel: ['bushle', 'bushal'], marvel: ['marvle', 'marval'], barrel: ['barrle', 'barral'], pretzel: ['pretzle', 'pretzal'], fable: ['fabel', 'fabal'], chuckle: ['chuckel', 'chuckal'], angle: ['angal', 'angul'], nozzle: ['nozzel', 'nozzal'] },
   G5U28: { enjoyable: ['enjoyible', 'enjoiable'], breakable: ['breakible', 'brakeable'], respectable: ['respectible', 'respecktable'], affordable: ['affordible', 'afordable'], laughable: ['laughible', 'laffable'],
     comfortable: ['comfortible', 'comfortabel'], suitable: ['suitible', 'sutable'], honorable: ['honorible', 'honerable'], likable: ['likible', 'likabel'], lovable: ['lovible', 'luvable'],
     unbelievable: ['unbelieveable', 'unbelievible'], possible: ['possable', 'posible'], invisible: ['invisable', 'invisibel'], usable: ['usible', 'usabel'] } };
