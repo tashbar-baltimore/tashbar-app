@@ -8,7 +8,7 @@ WSU({
 "scene": {"pic": "/pics/ws-u13-float.webp", "alt": "Zaidy, waist-deep in a lake, helps Dovid float", "places": [{"x": 17, "y": 85, "w": 29, "h": 20}, {"x": 50, "y": 85, "w": 29, "h": 20}, {"x": 83, "y": 85, "w": 29, "h": 20}], "at": {"x": 22, "y": 78, "w": 36}, "grows": {"pieces": ["/pics/ws2-g-duck.webp"], "size": 6, "n": 10, "at": [[70, 40, 0], [82, 45, 0], [93, 38, 0], [62, 34, 0], [88, 55, 0], [76, 52, 0], [96, 50, 0], [66, 46, 0], [80, 34, 0], [90, 28, 0]]}},
 "today": "Long o: oa inside, ow at the end.",
 "reteach": {"way": "where the sound is", "teach": [{"label": "coat", "title": "Say <em>coat</em>. Long o inside.", "parts": ["c", "oa", "t"], "notes": ["c.", "oa: long o inside.", "t."], "end": "<b>coat</b>."}, {"label": "grow", "title": "Say <em>grow</em>. Long o at the end.", "parts": ["g", "r", "ow"], "notes": ["g.", "r.", "ow: long o at the end."], "end": "<b>grow</b>."}]},
-"tryActs": ["sent", "gap:0", "sort", "gap:1", "fix:2", "clue"],
+"tryActs": ["gap:0", "sort", "gap:1", "clue", "fix:2", "sent"],
 "groups": [
 {
 "blank": "oa",

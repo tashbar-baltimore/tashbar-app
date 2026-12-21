@@ -171,7 +171,7 @@
     var letterSort = function (s) { s = s || L; var t = pick(others(s)), cs = shuffle([[s, 0], [s, 0], [t, 1], [t, 1]]);
       var W = {}; [s, t].forEach(function (x) { W[x] = pick((FIRST[x] || []).filter(function (w) { return PIC[w]; }).concat([KEY[x]])); });   /* review 6: not always the same key picture */
       var lab = function (x) { return '<span class="krbin krbig"><img src="' + PIC[W[x]] + '" alt=""></span>'; };
-      return on({ kind: 'sort', say: 'Put each letter on its picture.', bins: [lab(s), lab(t)], cards: cs.map(function (c, i) { return [lt(c[0], i), c[1]]; }),
+      return on({ kind: 'sort', say: 'Each letter starts one picture. Put it there.', bins: [lab(s), lab(t)], cards: cs.map(function (c, i) { return [lt(c[0], i), c[1]]; }),
         why: 'This letter starts ' + W[s] + '. That one starts ' + W[t] + '.', short: 'Letters to ' + W[s] + ', ' + W[t], ansText: s + ' ' + t }); };
     /* SHAPE: the new letter and a look-alike, each card on its own letter */
     var shapeSort = function (s) { s = s || L; var d = pick((NEAR[s] || 'xzqv').split('').filter(function (c) { return !same(c, s); })), cs = shuffle([[s, 0], [s, 0], [s, 0], [d, 1], [d, 1]]);
@@ -330,9 +330,18 @@
       shuffle(others(x)).forEach(function (o) { if (no.length < 3) { var w = shuffle(FIRST[o].filter(function (q) { return q !== KEY[o] && PIC[q]; }))[0]; if (w) no.push(w); } });
       return { kind: 'findall', say: 'Tap every picture that starts like ' + KEY[x] + '.', show: '<div class="krkey"><img src="' + PIC[KEY[x]] + '" alt=""></div>', cards: shuffle(yes.concat(no)).map(card), find: yes.map(card),
         why: '<b>' + yes.join(', ') + '</b> start like ' + KEY[x] + '.', n: KEY[x], short: 'Find the ' + KEY[x] + ' sound', ansText: yes.join(', '), pay: 'You found every one!' }; };
+    /* review 8: more acts than card onto place. Tap every word that starts with the letter (words he reads, no pictures) */
+    var findWord = function (x) { x = x || L; var yes = shuffle((C.words || []).filter(function (w) { return w[0] === x; })).slice(0, 3);
+      var no = shuffle(NAMEW.concat(ACTW).filter(function (w) { return w[0] !== x && w.split('').every(function (c) { return KN.indexOf(c) >= 0 || c === L; }); })).slice(0, 6 - yes.length);
+      var wd = function (w) { return '<b class="krwd">' + w + '</b>'; };
+      return { kind: 'findall', say: 'Tap every word that starts with ' + x + '.', cards: shuffle(yes.concat(no)).map(wd), find: yes.map(wd), why: '<b>' + yes.join(', ') + '</b> start with ' + x + '.', n: x, short: 'Words with ' + x, ansText: yes.join(', '), pay: 'You found every one!' }; };
+    /* review 8: read three sentences, tap the one that goes with the picture */
+    var findSent = function () { var src = (STORY && STORY.length ? STORY.map(function (t) { return [t[0].replace(/\.$/, ''), t[1]]; }) : SENTS.map(function (t) { return [t.join(' '), t[t.length - 1]]; })).filter(function (t) { return PIC[t[1]]; });
+      var three = shuffle(src).slice(0, 3), right = three[0], sn = function (t) { return '<b class="krsent" style="font-size:clamp(18px,2.4vw,28px)">' + t[0] + '.</b>'; };
+      return { kind: 'findall', say: 'Read. Tap the sentence for this picture.', show: '<div class="krkey"><img src="' + PIC[right[1]] + '" alt=""></div>', cards: shuffle(three).map(sn), find: [sn(right)], why: '<b>' + right[0] + '.</b>', n: right[0], short: 'Read and match', ansText: right[0], pay: 'You read it!' }; };
     var FEW = C.kind === 'letter' && FIRST[L].filter(function (w) { return w !== KEY[L]; }).length < 2;   /* a letter with too few pictures (u, l, y): words he reads instead */
     var MIX = {
-      letter: function (k) { var rd = C.words ? read : letterSort, bd = C.words ? build : shapeSort; return (FEW ? [letterSort, rd, shapeSort, bd, letterSort, rd] : [two, function () { return findStart(); }, letterSort, two, hearSort, shapeSort])[k](); },
+      letter: function (k) { var rd = C.words ? read : letterSort, bd = C.words ? build : shapeSort; return (FEW ? [letterSort, rd, shapeSort, bd, function () { return C.words ? findWord() : letterSort(); }, rd] : [two, function () { return findStart(); }, letterSort, two, hearSort, shapeSort])[k](); },
       first: function (k) { return [function () { return two('f', 'm'); }, function () { return findStart('s'); }, function () { return three('s', 'm', 'f'); }, function () { return two('h', 'n'); }, function () { return findStart('b'); }, function () { return three('h', 's', 'm'); }][k](); },   /* review 6: more starts than s, m, n; no repeat of the Together sort */
       rhyme: function () { return rhymeSort(); },
       claps: function () { return claps(); },
@@ -342,10 +351,10 @@
       vowels: function (k) { return [vowSort, vowSort, read, vowSort, build, vowSort][k](); },
       cvc: function (k) { return [readPic, build, read, readPic, build, read][k](); },
       heart: function (k) { return [read, read, build, read, build, read][k](); },
-      sent: function (k) { return [sentOrder, sentPic, sentOrder, read, sentPic, sentOrder][k](); },
+      sent: function (k) { return [sentOrder, sentPic, findSent, read, sentOrder, findSent][k](); },
       nameact: function (k) { return [nameAct, nameAct, sentOrder, nameAct, readPic, nameAct][k](); },
       digraph: function (k) { return [digSort, readPic, digSort, readPic, digSort, readPic][k](); },
-      story: function (k) { return [storyPic, storyOrder, storyPic, read, storyOrder, storyPic][k](); },
+      story: function (k) { return [storyPic, storyOrder, findSent, read, storyOrder, findSent][k](); },
       parts: function (k) { return [function () { return joinW(pick(REALP)); }, readP, partsCount, joinW, readP, joinW][k](); },
       ends: function (k) { return [buildE, readE, sOrIng, edSpell, nowDone, buildE][k](); },
       blend: function (k) { return [read, build, read, build, read, build][k](); },
