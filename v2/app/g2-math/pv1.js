@@ -65,7 +65,7 @@
   /* TEACH IT AGAIN, ANOTHER WAY (TEACH-PRACTICE-DEEPEN 1, Y2): he built it in the bins; now a place chart: each digit in its place. */
   var reteach = function (sc, back) { var p = num(R(0, 1)), td = 'style="border:2px solid #c9b48e;padding:6px 14px;text-align:center;font-size:26px;font-weight:800"';
     var chart = '<table style="border-collapse:collapse;margin:8px auto;background:#fffdf5"><tr><th ' + td + '>hundreds</th><th ' + td + '>tens</th><th ' + td + '>ones</th></tr><tr><td ' + td + '>' + p[0] + '</td><td ' + td + '>' + p[1] + '</td><td ' + td + '>' + p[2] + '</td></tr></table>';
-    PV.show(sc, STAGE.say('Let\'s do it <em>another way</em>: a chart!') + '<p class="hline">Each digit sits in its place.</p>');
+    PV.show(sc, STAGE.say('Let\'s <em>learn it again</em>, another way: a chart!') + '<p class="hline">Each digit sits in its place.</p>');
     PV.next('Show me', function () { PV.nextHint = ['Read the digits left to right.', false];
       PV.ask(sc, { kind: 'pad', n: p[3], max: 3, say: 'Write the number.', show: chart, short: 'chart ' + p[3], why: p[0] + ' hundreds, ' + p[1] + ' tens, ' + p[2] + ' ones: <b>' + p[3] + '</b>.' }, 'learn', back); });
   };
