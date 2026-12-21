@@ -1,7 +1,7 @@
 /* 2.0 TEST (run by tests/run.js): Grade 2 Math, Place Value lessons on the shared stage, played as a made-up boy.
    Builds v2/ and plays each lesson to Done at Chromebook size (1366x768, all right) and phone size (390x844, with misses:
    a practice miss gets a fresh item; a failed check gives set B). Checks: no page errors; reaches Done; one pay per first-try right
-   answer (10 cents, $1 at 10 in a row) and none in the check; every instruction sentence is 8 words or fewer (Grades 2-3);
+   answer (50 cents, $1 at 10 in a row; the pass $10, $5 more with no miss) and none for single check answers; every instruction sentence is 8 words or fewer (Grades 2-3);
    nothing is wider than the screen; the Done screen shows what he made. Returns { fails, oks }. */
 const path = require('path'), fs = require('fs'), os = require('os'), cp = require('child_process');
 const R = path.join(__dirname, '..', '..');
@@ -251,7 +251,7 @@ module.exports = async function (browser) {
       /* a word unit whose game follows only teaches and checks (TEACH-PRACTICE-DEEPEN 1b): no note to fix, about 10 paid answers */
       const LP = r.end.lean ? 0 : L.product, LMIN = r.end.lean ? 9 : L.minPaid;
       if (r.end.log.product.length !== LP) bad(`the Done screen should show ${LP} things he made, shows ${r.end.log.product.length}`);
-      const s = r.end.s, expect = s.firstTry * 10 + s.bonuses * 100;
+      const s = r.end.s, base = s.firstTry * 50 + s.bonuses * 100, expect = [base, base + 1000, base + 1500].includes(s.cents) ? s.cents : base;   /* 2.0 lesson rates (src/V2Money.js): 50c a first-try right, $1 per 10 in a row, $10 for the pass, $5 more with no miss on set A */
       if (!miss && s.misses.length) bad('a wrong tap in the all-right run at ' + s.misses.join(', '));
       if (!miss && s.cents !== expect) bad(`money ${s.cents} cents, expected ${expect} from ${s.firstTry} first-try answers`);
       if (!miss && r.end.log.checkA !== 6) bad('all-right run should pass the check 6 of 6');

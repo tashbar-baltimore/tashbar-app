@@ -22,14 +22,19 @@
 })();
 (function () {
   var S = window.STAGE = {
-    rates: { right: 10, streak: 100, best: 300, preview: true },   /* the server's published rates (GameCore: gameRight, gameStreak, gameBest) */
+    /* the server's published 2.0 rates (src/V2Money.js V2M.PAY; tests/lib/v2money.js checks they match). HoS 2026-12-20: "a very small amount for
+       games, much less amount than for hard work". mount() picks the lesson's or the game's; the server pays and the jar shows what it paid. */
+    PAY: { lesson: { right: 50, streak: 100, passed: 1000, clean: 500 }, game: { right: 2, streak: 20, best: 50 } },
+    rates: { right: 50, streak: 100, passed: 1000, clean: 500, preview: true },
     slots: 40, label: 'Your tray', key: 'st', filled: 0, cents: 0, streak: 0, bestStreak: 0, firstTry: 0, items: 0, bonuses: 0, misses: [],
     paid: false, miss: false, mute: false, silent: false, ac: null, last: null, fresh: false,
     mount: function (o) {
       o = o || {}; if (o.grower) { S.slots = o.grower.slots || 40; S.label = o.grower.label || S.label; }
-      S.key = o.key || location.pathname; S.filled = S.cents = S.streak = S.bestStreak = S.firstTry = S.items = S.bonuses = S.held = 0; S.misses = [];
+      S.key = o.key || location.pathname; S.filled = S.cents = S.streak = S.bestStreak = S.firstTry = S.items = S.bonuses = S.held = 0; S.passOnce = false; S.misses = [];
       document.body.classList.add('st');
-      S.noMoney = /[?&]nomoney=1(&|$)/.test(location.search); if (S.noMoney) document.body.classList.add('st-nomoney');   /* a 2.0 boy (sign-up, HoS 2026-12-20: no money for now): no jar, no amounts */
+      S.game = o.lesson === false || /\/games\//.test(location.pathname);
+      S.rates = Object.assign({ preview: true }, S.game ? S.PAY.game : S.PAY.lesson);   /* a game pays a little, a lesson pays more */
+      S.noMoney = /[?&]nomoney=1(&|$)/.test(location.search); if (S.noMoney) document.body.classList.add('st-nomoney');   /* a page opened with nomoney=1 shows no jar (the Royal Road no longer asks for it: money is central in 2.0, HoS 2026-12-20) */
       if (window.TLS && o.lesson !== false && !/\/games\//.test(location.pathname)) {   /* the school server (stage/server.js): only pages that load it; a boy signed in */
         TLS.onAdjust = function (d) { S.cents = Math.max(0, S.cents + d); S.redraw(); };
         TLS.lesson(location.pathname.replace(/^\/+|\.html$/g, ''), function () { S.rates.preview = false; S.rates.wait = false; S.redraw(); }, function (w) { S.rates.wait = w; S.redraw(); });   /* wait: signed in, the server not reached yet (docs/v2-all/OUTAGE.md): the jar says saving */
@@ -66,6 +71,14 @@
     frame: function (sec, label, step, steps) {
       document.body.dataset.sec = sec;
       return S.hud() + '<div class="st-prog"><span>' + label + '</span><div><i style="width:' + Math.round(100 * step / steps) + '%"></i></div></div>';
+    },
+    /* he passed the check (pv.js PV.check): the pass, and more on the first set with no miss; the server pays the same (src/V2Money.js) */
+    passed: function (set, right, of) {
+      if (S.passOnce) return 0; S.passOnce = true;
+      var add = (S.rates.passed || 0) + (set === 'A' && right === of ? (S.rates.clean || 0) : 0); if (!add) return 0;
+      S.cents += add; S.jarUp = true; S.redraw(); S.jarUp = false;
+      if (window.TLS && TLS.passed) TLS.passed({ set: set, right: right, of: of }, add);
+      return add;
     },
     redraw: function () { var h = document.querySelector('.st-hud'); if (h) { h.outerHTML = S.hud(); S.wire(); } },
     wire: function () {

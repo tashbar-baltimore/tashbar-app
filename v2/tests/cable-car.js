@@ -104,7 +104,7 @@ module.exports = async function (browser) {
     const gold = await pg.textContent('.cc-end #go').catch(() => '');
     if (!s.end || gold !== 'Back to the lesson') out.fails.push('Cable Car: the trip did not end on the end card with "Back to the lesson" (' + gold + ')');
     else { await pg.click('.cc-end #go'); if (await pg.evaluate(() => window.__half) !== 1) out.fails.push('Cable Car: "Back to the lesson" did not post half-done'); }
-    if (stage.firstTry < 18 || stage.cents !== stage.firstTry * 10 + stage.bonuses * 100) out.fails.push('Cable Car: pay ' + JSON.stringify(stage));
+    if (stage.firstTry < 18 || stage.cents !== stage.firstTry * 2 + stage.bonuses * 20) out.fails.push('Cable Car: pay ' + JSON.stringify(stage));
     if (wide) out.fails.push('Cable Car: wider than the screen at 1366');
     const kw = await pg.evaluate(() => GKIT.warnings); if (kw.length) out.fails.push('Cable Car: game kit warnings: ' + kw.slice(0, 2).join(' | '));
     if (errs.length) out.fails.push('Cable Car: page errors: ' + errs.slice(0, 3).join(' | '));
