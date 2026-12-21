@@ -843,8 +843,8 @@
       var a = x[0], b = x[1], p = a * b, o = (i % 2 ? 1 : -1) * (Math.abs(b) >= 3 ? b : 2 * b);
       push(W14, { kind: 'spot', h: 1, t: 'Steer to ' + a + ' × ' + sg(b) + '.', say: 'Steer to ' + a + ' times ' + say(Z1(b)) + '.', line: zr(20, 1, 10), right: Z1(p), cands: [
         { x: Z1(-p), slip: 'sign', why: a + ' drops of ' + Math.abs(b) + ' go below zero.' },
-        { x: Z1(p + o), slip: 'count', why: a + ' drops of ' + Math.abs(b) + ': ' + a + ' × ' + Math.abs(b) + ' = ' + Math.abs(p) + '.' },
-        { x: Z1(p - o), slip: 'count', why: a + ' drops of ' + Math.abs(b) + ': ' + a + ' × ' + Math.abs(b) + ' = ' + Math.abs(p) + '.' }],
+        { x: Z1(p + o), slip: 'count', why: 'That is ' + nm(p + o) + '. ' + a + ' drops of ' + Math.abs(b) + ' is ' + nm(p) + '.' },
+        { x: Z1(p - o), slip: 'count', why: 'That is ' + nm(p - o) + '. ' + a + ' drops of ' + Math.abs(b) + ' is ' + nm(p) + '.' }],
         why: a + ' drops of ' + Math.abs(b) + ': ' + nm(p) + '.' });
     });
     [[-4, 3], [-5, -2], [6, -2], [-3, -3], [-7, 2], [4, -5], [-2, -8], [-6, -1], [-9, -2], [3, -7]].forEach(function (x) {

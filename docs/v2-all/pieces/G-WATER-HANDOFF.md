@@ -95,6 +95,9 @@ cargo: wood for the new aron; How to do it + per-mistake teaching). NOT yet revi
    own lines; W14 divide on the rope; W15 different bottoms below zero (-3/4 + 1/2). Sea pictures ordered: GAME-RIVER-3 (SENT 2026-12-21).
    NOT done: W12 ropes in hundredths (1/3 is never on a hundredths cork, so the spot rule refuses it; it is on a rope cut in 30ths),
    pick ropes still long after the reveal when the point slips are far apart (that distance IS the mistake), a new play per chapter.
+   2026-12-21 later: the rest of rev9's asks done: W0 money swap ($5.02 for $2.05; 45 cents is not $4.50); W10 "That is times." lines and a halves rope (Count the halves in 3: 3 / 0.5 = 6); W12 "0.3 is 3/10." lines, 0.16 for 1/6 is 'stop'; W15
+   answers simplified (-2/4 = -1/2); W9 "4.5 has 1 place. You need 2.", "12 is too big. 4.8 / 4 is about 1.", 0.45 x 10 on a 0-5 rope;
+   W14 drops "That is -9. 4 drops of 3 is -12." game-mistakes clean (767 items).
    NEXT: screens (scratch rev12) and a fresh review (rev10) of the levels under 4: W0, W9, W10, W12, W15, W16.
 
 0. Review 8 (chapters 2-4, `river-rev8.json`): ingredients 3,4,4,2,4,4,3,4,4,1,3; pairs W5 4, W6 4, W7 4, W8 3, W9 1, W10 1, W11 1, W12 1.
