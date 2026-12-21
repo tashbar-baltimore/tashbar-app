@@ -445,6 +445,7 @@ p > .slip{display:inline-block}p > .slip b{white-space:nowrap}@media (max-width:
 .pv-scwrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px;align-items:start}
 .pv-scene{position:relative;border-radius:18px;overflow:hidden;box-shadow:0 6px 22px rgba(0,0,0,.22);position:sticky;top:8px;background:#f4ead6}
 .pv-scene.solo{position:relative;max-width:720px;margin:10px auto}
+.donepic .donesc{width:min(560px,100%);margin:0}.donepic .donesc .pv-scene-bg{width:100%;border-radius:0}
 .pv-scene-bg{display:block;width:100%;height:auto}
 .pv-grow,.pv-spots{position:absolute;inset:0}
 .pv-grow{pointer-events:none}
