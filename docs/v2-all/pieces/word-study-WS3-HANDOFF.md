@@ -17,6 +17,17 @@
 2. WS7 makes Snowline levels for `WS.G3.U01`-`U28` (words in program.json `words`); until then each Level 3 lesson keeps the full practice (the maker gives the short try only when its level is there).
 3. While waiting: nothing else blocks; check the Art Inbox when a session wakes.
 
+
+## Taken over 2026-12-21 16:30 UTC by session_018i8rBvbTFErWYRpi4WkiFq (lock `claude/claim-word-study-WS3-art`)
+- WS3-1 units 13-28 and all 8 WS3-2 pieces arrived 15:38-15:48 UTC (units 1-12 had been brought in at 15:19 by an art check, not placed). Checked each against its order line (boys only, modest, no words, the clear middle kept; u25 has a faint far tower in the trees with no symbol, noted in its row), brought into `art/pics/` with catalog rows.
+- `mk.py emit` done: the 28 pages are in `v2/app/g3-words/` on their real scenes. New `ws3-units/place.py`: each scene's growing pieces go on the thing the picture was drawn with (the bins fill, cans on the shelves, boats on the water, planks on the bridge, cars couple on, doors open, birds in the nests ...), and the letter boxes move off the track (8), the fruit boxes (15) and the counter (22). Checked with a still of every scene with all its pieces.
+- Wired: program.json Level 3 rows `lesson` + status "built (preview, fresh review pending)"; `half.js` g3-words/ws1-28 -> Snowline; `mk-ws.js` made Snowline G3U1-G3U28 (so each lesson plays the short try of 6 and opens its own level); `g2-math-pv.js` LESSONS.
+- Checks: `mistakes.js g3-words` 28 lessons, 0 found; game-mistakes no new; ws13 played to Done at 1366 (3 stars) and 390 with misses (2 stars), screens looked at (Watch me, Together, Try 2 of 6, check, Done).
+
+## Exact next step
+1. The robot play of all 28 at 1366 and 390 (`G2ONLY=g3-words/ws1,... node` with a browser; 4 batches of 7 take about 25 minutes each).
+2. Fresh review of the version a student sees (screens + data), scores incl. feel; fix every MUST; then the preview link on the board.
+
 ## The Level 3 world and each unit's scene and act
 **World (one for the level):** Shabbos Street on a Friday. A wind in the night mixed up every sign, label and tag on the street, and the Shabbos Street Club (Avi, Chaim, Dovid, Naftali: `core-f-cast-*` in `art/`, cast B23) fix the street before Shabbos. Each unit is one place on the street; the scene fills back in (shelves full, lamps lit, the bridge whole) with each first-try right answer. He always handles the word itself: builds it, fixes the wrong letter, sorts it to its shelf, cuts it at its parts.
 

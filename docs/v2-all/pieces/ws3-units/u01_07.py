@@ -111,7 +111,7 @@ U[3] = dict(
  hookb={'kind': 'pick', 'say': 'Which one is spelled right?', 'show': '<p class="spsent">The ___ is small.</p>', 'opts': ['puppy', 'puppee'], 'right': 0, 'n': 'puppy',
   'why': 'At the end of a long word, long e is often <b>y</b>: pup · py.', 'pay': 'Puppy ends with y!'},
  teach=[
-  {'label': 'ea', 'title': '<em>beach</em>.', 'parts': ['b', 'ea', 'ch'], 'notes': ['b.', 'Long e: here it is ea.', 'ch.'], 'end': 'Beach has ea. Learn which one.'},
+  {'label': 'ea', 'title': '<em>beach</em>.', 'parts': ['b', 'ea', 'ch'], 'notes': ['b.', 'Long e: here it is ea.', 'ch.'], 'end': 'beach is spelled with ea.'},
   {'label': 'y', 'title': 'Now <em>sixty</em>.', 'parts': ['six', 'ty'], 'notes': ['six.', 'ty: y says long e at the end.'], 'end': 'Long word, long e at the end: y.'},
   {'label': 'ey', 'title': 'Now <em>monkey</em>.', 'parts': ['mon', 'key'], 'notes': ['mon.', 'key: here the end is ey.'], 'end': 'Some words end with ey: monkey, chimney.'}],
  who={'kind': 'who', 'say': 'How do you spell "dream"? Who\'s right?', 'show': '<p class="spsent">I had a good ___.</p>',
