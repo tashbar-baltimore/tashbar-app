@@ -4,7 +4,7 @@
    The page never decides right or wrong: it sends SNOWBANK.judge(level, item number, the gate he skied) and gets the verdict back.
    Item kinds (the right gate is d[AT[kind]]): read, non, spell, swap, ls, chop, adde, cloze, ed, oo, oc, split (see 1.0's file header). */
 (function () {
-var AT = { oc: 2, read: 1, non: 1, spell: 1, swap: 3, ls: 2, chop: 2, adde: 2, cloze: 2, ed: 2, oo: 2, split: 2, sort: 2, fit: 2, rhyme: 2, find: 2 };   /* sort, fit, rhyme: the Word Study levels (ws-bank.js) */
+var AT = { loud: 2, oc: 2, read: 1, non: 1, spell: 1, swap: 3, ls: 2, chop: 2, adde: 2, cloze: 2, ed: 2, oo: 2, split: 2, sort: 2, fit: 2, rhyme: 2, find: 2 };   /* sort, fit, rhyme: the Word Study levels (ws-bank.js) */
 var FIXED = { ls: ['long', 'short'], ed: ['t', 'd', 'id'], oo: ['moon', 'book'], oc: ['open', 'closed'] };   /* kinds whose gates are always the same words */
 var RAW = [
   /* 1 First Tracks */
