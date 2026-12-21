@@ -4,9 +4,10 @@
    Helpers: a verb made from a noun often adds en (fright, frighten; length, lengthen). Builds on: Units 14-15. Engine: ../g2-words/ws-unit.js. */
 WSU({
 id: 'g5-ws16', skill: 'I can spell the end sounds ul and un.', builds: 'Units 14-15: le, al, el and er, or, ar endings', teams: 'oo|ou|ai|ng|gth|sh|ck|tz|zz',
+today: 'Spell the endings: en, an, al, el, le.',
 scene: { pic: '/pics/ws5-u16-trail.webp', alt: 'Binyamin and Tzvi hike up a mountain trail past blank wooden trail markers',
  /* the piles sit on the blank signs in the picture (one per group); he spells each word on the sign at `at`; a piece is added with each first-try right answer */
- places: [{ x: 16, y: 74, w: 22, h: 14 }, { x: 52, y: 50, w: 20, h: 14 }, { x: 66, y: 28, w: 20, h: 14 }, { x: 90, y: 24, w: 18, h: 14 }],
+ places: [{ x: 16, y: 74, w: 22, h: 14 }, { x: 72, y: 68, w: 20, h: 14 }, { x: 64, y: 22, w: 20, h: 14 }, { x: 90, y: 24, w: 18, h: 14 }],
  at: { x: 24, y: 74, w: 40 },
  grows: { pieces: ['/pics/ws5-u16-flag.webp', '/pics/ws-w-heron.webp', '/pics/ws-w-mountain.webp'], size: 5, n: 10, path: [[30,92], [86,20], -6] } },
 say: { woolen: 'wool · en (ends with en)', listen: 'lis · ten (silent t; ends with en)', frighten: 'fright + en (igh)', lengthen: 'length + en',
