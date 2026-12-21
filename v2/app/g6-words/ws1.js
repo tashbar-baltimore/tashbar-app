@@ -9,6 +9,7 @@ scene: { pic: '/pics/ws6-sc-rooftop.webp', alt: 'The rooftop at night: a telesco
  grows: { pieces: ['/pics/ws6-cut-card.webp'], size: 6, n: 12, path: [[6,93],[70,93],0] } },
 cast: [ { name: 'Eli', pic: '/pics/ws6-cast-eli.webp' } ],
 build: true,
+shufPicks: true,
 guide: '/pics/guide-m68-gavriel-talk.webp',
 id: 'g6-ws1', skill: 'I can spell words with the Greek roots tele, phon, graph and scope.', builds: 'Level 5, Unit 26: Latin roots', teams: 'tele|phon|graph|scope|ph',
 say: { telephone: 'tele + phone (ph says /f/)', microphone: 'micro + phone', saxophone: 'saxo + phone', symphony: 'sym + phon + y', headphones: 'head + phones', phonics: 'phon + ics',
@@ -16,9 +17,9 @@ say: { telephone: 'tele + phone (ph says /f/)', microphone: 'micro + phone', sax
  telescope: 'tele + scope', microscope: 'micro + scope', periscope: 'peri + scope', stethoscope: 'stetho + scope', kaleidoscope: 'kaleido + scope',
  comfortable: 'comfort + able', invisible: 'in + vis + ible', transport: 'trans + port', inspect: 'in + spect' },
 groups: [
- { blank: 'phon[a-z]*', bin: 'phon: sound', tap: 'phon (sound)', tapSay: 'Tap the words with phon: sound.', words: ['telephone', 'microphone', 'saxophone', 'symphony', 'headphones', 'phonics'] },
- { blank: 'graph[a-z]*', bin: 'graph: write', tap: 'graph (write)', tapSay: 'Tap the words with graph: write.', words: ['telegraph', 'autograph', 'paragraph', 'graphite', 'biography'] },
- { blank: 'scope', bin: 'scope: look at', tap: 'scope (look at)', tapSay: 'Tap the words with scope: look at.', words: ['telescope', 'microscope', 'periscope', 'stethoscope', 'kaleidoscope'] }
+ { blank: 'phon', bin: 'phon: sound', tap: 'phon (sound)', tapSay: 'Tap the words with phon. Phon means sound.', words: ['telephone', 'microphone', 'saxophone', 'symphony', 'headphones', 'phonics'] },
+ { blank: 'graph', bin: 'graph: write', tap: 'graph (write)', tapSay: 'Tap the words with graph. Graph means write.', words: ['telegraph', 'autograph', 'paragraph', 'graphite', 'biography'] },
+ { blank: 'scope', bin: 'scope: look at', tap: 'scope (look at)', tapSay: 'Tap the words with scope. Scope means look at.', words: ['telescope', 'microscope', 'periscope', 'stethoscope', 'kaleidoscope'] }
 ],
 pics: { telescope: '/pics/brass-telescope-on-stand.webp', microscope: '/pics/classic-microscope.webp' },
 SENT: {
@@ -46,11 +47,11 @@ who: { kind: 'who', say: 'Who spelled the missing word right?', show: '<p class=
  opts: [ { name: 'Yoni', pic: '/pics/ws6-cast-yoni.webp', say: 'paragraph' }, { name: 'Benny', pic: '/pics/ws6-cast-benny.webp', say: 'paragraf' } ], right: 0, c: 'parragraph',
  why: 'The root is graph: it ends in ph, and para has one r. <b>Paragraph</b>.', pay: 'Yoni kept the root!', hint: 'Spell the root graph with ph.' },
 we3: { w: 'periscope', hint: 'It is peri, then scope.' },
-par: { who: 'Yehuda', pic: '/pics/ws6-sc-rooftop.webp', alt: 'The rooftop at night: a telescope, the moon, and a chalkboard with four empty circles',
+par: { who: 'Yehuda', pic: '/pics/brass-telescope-on-stand.webp', alt: 'An old brass telescope on a three-legged stand',
  text: 'Last night Zeidy set up his telescoap in the yard. We saw the moon up close. I called my friend on the telefone. He came over with his microscop. He showed me a biografy of a great rav. Then I wrote a paragraf about the night. Zeidy signed it with his autograf.',
  fix: [['telescoap', 'telescope'], ['telefone', 'telephone'], ['microscop', 'microscope'], ['biografy', 'biography'], ['paragraf', 'paragraph'], ['autograf', 'autograph']] },
 oops: { say: 'Akiva spelled microscope as microskope. Why is it wrong?', pic: '/pics/ws6-cast-akiva.webp', alt: 'Akiva',
- wrote: 'A <b>microskope</b> makes tiny things look big.', opts: ['Microscope starts with mike.', 'The root is scope: spell it with a c.', 'Microscope ends in a p.'], right: 1, n: 'c',
+ wrote: 'A <b>microskope</b> makes tiny things look big.', opts: ['The root is scope: spell it with a c.', 'The root is scope: spell it with a k.', 'It sounds like k, so write k.'], right: 0, n: 'c',
  why: 'micro + scope: <b>microscope</b>.', pay: 'Keep the root whole!', w: 'microscope' },
 done: { say: 'I can spell words with Greek roots!', pic: '/pics/ws6-sc-rooftop.webp', alt: 'The rooftop at night: a telescope, the moon, and a chalkboard with four empty circles', home: 'Find 3 things at home with a Greek root. Spell each one.' }
 });
