@@ -11,6 +11,7 @@ scene: { pic: '/pics/ws6-sc-archive.webp', alt: 'The archive: two boys with flas
 shufPicks: true,
 guide: '/pics/guide-m68-gavriel-talk.webp',
 cast: [ { name: 'Gavriel', pic: '/pics/ws6-cast-gavriel.webp' } ],
+todayPair: true,
 id: 'g8-ws9', skill: 'I can spell words that end in ary, ery and ory.', builds: 'Unit 8: silent letters by their family words', teams: 'ary|ery|ory',
 say: { library: 'li + brar + y: say librarian', dictionary: 'dic + tion + ar + y: like library', secretary: 'sec + re + tar + y: say secretarial', ordinary: 'or + di + nar + y', vocabulary: 'vo + cab + u + lar + y',
  bakery: 'bake + ry: bake + ery', bravery: 'brave + ry: brave + ery', scenery: 'scene + ry: scene + ery', machinery: 'ma + chine + ry: machine + ery', stationery: 'sta + tion + er + y: paper',

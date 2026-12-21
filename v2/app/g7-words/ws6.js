@@ -11,6 +11,7 @@ scene: { pic: '/pics/ws6-sc-courthouse.webp', alt: 'The courthouse steps: the fi
 cast: [ { name: 'Benny', pic: '/pics/ws6-cast-benny.webp' } ],
 shufPicks: true,
 guide: '/pics/guide-m68-gavriel-talk.webp',
+todayPair: true,
 id: 'g7-ws6', skill: 'I can spell a silent letter by its family word.', builds: 'Unit 5: therm, hydr and path', teams: 'gn|mb|mn|bt',
 say: { sign: 'sign: silent g (signal)', design: 'design: silent g (designate)', resign: 'resign: silent g (resignation)', assign: 'assign: silent g (sign is inside: signal)',
  doubt: 'doubt: silent b (dubious)', crumb: 'crumb: silent b (crumble)', debt: 'debt: silent b (debit)',

@@ -6,13 +6,13 @@
 WSU({
 id: 'g4-ws1', skill: 'I can spell short vowels, even tricky ones.', builds: 'Level 2 Units 1-2: short vowels', teams: 'ea|ui',
 groups: [
- { bin: 'short a, e', tap: 'short a or e', words: ['flat', 'cash', 'band', 'shelf', 'left', 'bell', 'wealth'] },
- { bin: 'short i', tap: 'short i', words: ['mill', 'hint', 'grim', 'gym', 'build'] },
- { bin: 'short o, u', tap: 'short o or u', words: ['blot', 'odd', 'dock', 'plot', 'bluff', 'crunch', 'plum', 'sum'] }
+ { blank: 'ea|[ae]', bin: 'short a, e', tap: 'short a or e', words: ['flat', 'cash', 'band', 'shelf', 'left', 'bell', 'wealth', 'bread'] },
+ { blank: 'ui|[iy]', bin: 'short i', tap: 'short i', words: ['mill', 'hint', 'grim', 'gym', 'build'] },
+ { blank: '[ou]', bin: 'short o, u', tap: 'short o or u', words: ['blot', 'odd', 'dock', 'plot', 'bluff', 'crunch', 'plum', 'sum'] }
 ],
 SENT: {
  flat: 'The tire is ___, so we need air.', cash: 'Abba paid in ___ at the store.', band: 'A rubber ___ holds the cards.', shelf: 'Put the sefer back on the ___.',
- left: 'Turn ___ at the shul.', bell: 'The ___ rang for recess.', wealth: 'Torah is worth more than all the ___ in the world.',
+ left: 'Turn ___ at the shul.', bell: 'The ___ rang for recess.', wealth: 'Torah is worth more than all the ___ in the world.', bread: 'Ima baked ___ for Shabbos.',
  mill: 'The old ___ ground the wheat into flour.', hint: 'Give me a ___, not the answer.', grim: 'Our team looked ___ after we lost.',
  gym: 'We play ball in the ___.', build: 'Let’s ___ a sukkah in the yard.',
  blot: 'Ink made a ___ on my page.', odd: 'Seven is an ___ number.', dock: 'The boat is tied to the ___.', plot: 'The ___ of the story was exciting.',
@@ -40,9 +40,9 @@ hook: { label: 'The shul library', title: 'Short i, a new way.', pic: '/pics/ws4
 hookb: { kind: 'pick', say: 'Which word has a short i sound?', show: '<p class="spsent">Listen for the i in <b>pin</b>.</p>', opts: ['gym', 'game'], right: 0, n: 'gym',
  why: '<b>Gym</b>: g · y · m. The y says short i, like pin.', pay: 'The letter y can say short i!' },
 teach: [
- { label: 'short a', title: 'Watch me spell <em>flat</em>.', parts: ['f', 'l', 'a', 't'], notes: ['/f/. Write <b>f</b>.', '/l/. Write <b>l</b>.', 'Short a, like apple. Write <b>a</b>.', '/t/. Write <b>t</b>.'], end: 'One vowel with a letter on each side is often short: flat.' },
- { label: 'y = short i', title: 'Now <em>gym</em>.', parts: ['g', 'y', 'm'], notes: ['/j/. Here g says /j/. Write <b>g</b>.', 'Short i. In this word it is spelled <b>y</b>.', '/m/. Write <b>m</b>.'], end: 'The letter y can say short i: gym.' },
- { label: 'ea = short e', title: 'Now <em>wealth</em>.', parts: ['w', 'ea', 'l', 'th'], notes: ['/w/. Write <b>w</b>.', 'Short e. In this word it is spelled <b>ea</b>.', '/l/. Write <b>l</b>.', '/th/. Two letters, one sound. Write <b>th</b>.'], end: 'The team ea can say short e: wealth, like head and bread.' }
+ { label: 'short a', we: { w: 'cash', hint: 'Short a, like flat.' }, title: 'Watch me spell <em>flat</em>.', parts: ['f', 'l', 'a', 't'], notes: ['/f/. Write <b>f</b>.', '/l/. Write <b>l</b>.', 'Short a, like apple. Write <b>a</b>.', '/t/. Write <b>t</b>.'], end: 'One vowel with a letter on each side is often short: flat.' },
+ { label: 'y = short i', we: { w: 'build', hint: 'Short i here is two letters: ui.' }, title: 'Now <em>gym</em>.', parts: ['g', 'y', 'm'], notes: ['/j/. Here g says /j/. Write <b>g</b>.', 'Short i. In this word it is spelled <b>y</b>.', '/m/. Write <b>m</b>.'], end: 'The letter y can say short i: gym.' },
+ { label: 'ea = short e', we: { w: 'bread', hint: 'Short e here is ea, like wealth.' }, title: 'Now <em>wealth</em>.', parts: ['w', 'ea', 'l', 'th'], notes: ['/w/. Write <b>w</b>.', 'Short e. In this word it is spelled <b>ea</b>.', '/l/. Write <b>l</b>.', '/th/. Two letters, one sound. Write <b>th</b>.'], end: 'The team ea can say short e: wealth, like head and bread.' }
 ],
 who: { kind: 'who', say: 'How do you spell "build"? Who’s right?', show: '<p class="spsent">Let’s ___ a sukkah in the yard.</p>',
  opts: [ { name: 'Yehuda', pic: '/pics/core-c45-cast-yehuda.webp', say: 'bild' }, { name: 'Avrumi', pic: '/pics/core-c45-cast-avrumi.webp', say: 'build' } ], right: 1, c: 'biuld',

@@ -4,7 +4,7 @@
 
 | File | What it does |
 |---|---|
-| `stage.js`, `stage.css` | The stage: the screen frame, the guide's speech bubble and voice (`STAGE.say`, `STAGE.speak`), the tray and the money (`STAGE.right`, `STAGE.wrong`, 10 cents a first-try right answer, $1 per 10 in a row), the cheer, the Done screen (`STAGE.finish`). The look rules: `docs/LESSON-STAGE.md`. |
+| `stage.js`, `stage.css` | The stage: the screen frame, the guide's speech bubble and voice (`STAGE.say`, `STAGE.speak`), the tray and the money (`STAGE.right`, `STAGE.wrong`, a lesson pays 50 cents a first-try right answer, $1 per 10 in a row and `STAGE.passed` for the check; a game 2 cents and 20 cents; amounts from `src/V2Money.js`, `docs/v2-all/MONEY.md`), the cheer, the Done screen (`STAGE.finish`). The look rules: `docs/LESSON-STAGE.md`. |
 | `pv.js`, `pv.css` | The lesson player (`window.PV`): runs the screens in the fixed order, asks every kind of question, the practice ladder, the check with a second set, the "How to do it" line after a miss. |
 
 ## A lesson is two files

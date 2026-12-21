@@ -47,6 +47,10 @@ module.exports = async function (browser) {
       const w = B.judge(e, e.kind === 'set' || e.kind === 'later' ? { h: e.h, m: (e.m + 7) % 60 } : e.kind === 'cmp' ? (e.ans === '<' ? '>' : '<') : '1');
       if (w.ok || !w.why || w.why.split(/\s+/).length > 10) bad.push(t + ': the miss line "' + w.why + '"');
       if ((e.kind === 'read' || e.kind === 'set') && /next hour|to the end/.test(B.judge(e, e.kind === 'set' ? { h: e.h % 12 + 1, m: (e.m + 23) % 60 } : '1200').why)) bad.push(t + ': a "how long" line on a read or set job');   /* C-MEAS 2026-12-21 */
+      if (e.kind === 'later' || e.kind === 'long') { const cross = e.sm + (e.kind === 'later' ? e.d : e.n) >= 60;   /* rev2 must-fixes */
+        const ws = e.kind === 'later' ? [B.judge(e, { h: e.h % 12 + 1, m: (e.m + 23) % 60 }).why] : ['1', String(60 - e.sm), String(e.n + 23)].map(v => B.judge(e, v).why);
+        if (!cross && ws.some(w => /next hour|after the hour/.test(w))) bad.push(t + ': a "next hour" line on a job that stays in its hour'); }
+      if (/doors open at 6:(4[5-9]|5\d)/.test(e.say || '')) bad.push(t + ': the doors open after the 6:45 last car');
       if (!B.steps(e).length) bad.push(t + ': no steps');
     }
   });
@@ -105,7 +109,7 @@ module.exports = async function (browser) {
     const gold = await pg.textContent('.cc-end #go').catch(() => '');
     if (!s.end || gold !== 'Back to the lesson') out.fails.push('Cable Car: the trip did not end on the end card with "Back to the lesson" (' + gold + ')');
     else { await pg.click('.cc-end #go'); if (await pg.evaluate(() => window.__half) !== 1) out.fails.push('Cable Car: "Back to the lesson" did not post half-done'); }
-    if (stage.firstTry < 18 || stage.cents !== stage.firstTry * 10 + stage.bonuses * 100) out.fails.push('Cable Car: pay ' + JSON.stringify(stage));
+    if (stage.firstTry < 18 || stage.cents !== stage.firstTry * 2 + stage.bonuses * 20) out.fails.push('Cable Car: pay ' + JSON.stringify(stage));
     if (wide) out.fails.push('Cable Car: wider than the screen at 1366');
     const kw = await pg.evaluate(() => GKIT.warnings); if (kw.length) out.fails.push('Cable Car: game kit warnings: ' + kw.slice(0, 2).join(' | '));
     if (errs.length) out.fails.push('Cable Car: page errors: ' + errs.slice(0, 3).join(' | '));

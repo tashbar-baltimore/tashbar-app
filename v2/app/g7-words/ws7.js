@@ -11,6 +11,7 @@ scene: { pic: '/pics/ws6-sc-archive.webp', alt: 'The archive: two boys with flas
 cast: [ { name: 'Akiva', pic: '/pics/ws6-cast-akiva.webp' } ],
 shufPicks: true,
 guide: '/pics/guide-m68-gavriel-talk.webp',
+todayPair: true,
 id: 'g7-ws7', skill: 'I can spell a vowel that changes in a family.', builds: 'Unit 6: silent letters in word families', teams: 'tion|sion|al|ity',
 say: { national: 'national: nation', sanity: 'sanity: sane', natural: 'natural: nature', gratitude: 'gratitude: grateful',
  competition: 'competition: compete', athletic: 'athletic: athlete', serenity: 'serenity: serene',
