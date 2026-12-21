@@ -87,7 +87,7 @@
     if (it.lv === 'V4') { var s4 = story4(d); return { html: '<span class="yd-story">' + s4.lines.join(' ') + '</span>{in}', say: s4.lines.join(' '), tag: 'Left over story', long: true }; }
     if (it.lv === 'V1') return { html: 'Share <b>' + d[0] + '</b> blocks into <b>' + d[1] + '</b> equal loads. <span class="yd-eq"><b>' + d[0] + ' ÷ ' + d[1] + '</b></span>', say: 'Share ' + words(d[0]) + ' blocks into ' + words(d[1]) + ' equal loads. How many in each load? How many are left over?', tag: 'Share it', long: true };
     if (op === 'div') return { html: '<span class="yd-eq"><b>' + (it.lv === 'V6' ? fmt(d[0]) : d[0]) + ' ÷ ' + d[1] + '</b> = ? R ?</span>', say: 'Divide ' + words(d[0]) + ' by ' + words(d[1]) + '. What is left over?', tag: it.lv === 'V3' || it.lv === 'V6' ? 'Long division' : it.lv === 'V5' ? 'Divide by 2 digits' : 'Divide', long: true };
-    if (it.lv === 'X1') return { html: '<span class="yd-eq"><b>' + xtxt(d) + '</b> = {in}</span>', say: xsay(d), tag: d[0] === 6 ? 'Left to right' : d[0] >= 4 ? 'Times first' : '( ) first', long: true };
+    if (it.lv === 'X1') return { html: '<span class="yd-eq"><b>' + xtxt(d) + '</b> = {in}</span>', say: xsay(d), tag: d[0] === 6 ? 'Left to right' : d[0] >= 4 ? 'Two ( )' : '( ) first', long: true };
     if (/^Q[789]$/.test(it.lv)) return { html: '<span class="yd-eq"><b>' + fmt(d[0]) + ' × ' + d[1] + '</b> = {in}</span>', say: words(d[0]) + ' times ' + words(d[1]) + '?', tag: 'Multiply', long: true };
     if (it.lv === 'Q5') return { html: '<span class="yd-eq"><b>' + d[0] + ' × ' + d[1] + '</b> = {in}</span>', say: words(d[0]) + ' times ' + words(d[1]) + '? Start at the ones.', tag: 'Multiply', long: true };
     if (it.lv === 'Q6') { var s2 = story2(d); return { html: '<span class="yd-story">' + s2.lines.join(' ') + '</span>{in}', say: s2.lines.join(' '), tag: 'Two-step order', long: true }; }
@@ -113,8 +113,8 @@
     return { lines: [n + ' needs ' + x + ' ' + t + '.', 'He has ' + y + ' piles of ' + z + '.', 'How many more does he need?'], why: 'Step 1: ' + y + '\u00a0×\u00a0' + z + '\u00a0=\u00a0' + y * z + '. Step 2: ' + x + '\u00a0−\u00a0' + y * z + '\u00a0=' }; }
   /* X1 brackets first (expr5): the expression, its words, and the lesson's own why (walk: the part in ( ) first, then the rest) */
   function xtxt(d) { var k = d[0]; return k === 0 ? d[1] + ' − (' + d[2] + ' + ' + d[3] + ')' : k === 1 ? d[1] + ' × (' + d[2] + ' + ' + d[3] + ')' : k === 2 ? '(' + d[1] + ' − ' + d[2] + ') ÷ ' + d[3]
-      : k === 3 ? '(' + d[1] + ' + ' + d[2] + ') × ' + d[3] : k === 4 ? d[1] + ' × ' + d[2] + ' + ' + d[3] + ' × ' + d[4] : k === 5 ? d[1] + ' × ' + d[2] + ' − ' + d[3] + ' × ' + d[4] : d[1] + ' − ' + d[2] + ' + ' + d[3]; }
-  function xsay(d) { return d[0] === 6 ? 'No ( ). Go left to right.' : d[0] >= 4 ? 'Times first, then the rest.' : 'Work it out. The ( ) go first.'; }
+      : k === 3 ? '(' + d[1] + ' + ' + d[2] + ') × ' + d[3] : k === 4 ? '(' + d[1] + ' × ' + d[2] + ') + (' + d[3] + ' × ' + d[4] + ')' : k === 5 ? '(' + d[1] + ' × ' + d[2] + ') − (' + d[3] + ' × ' + d[4] + ')' : d[1] + ' − ' + d[2] + ' + ' + d[3]; }
+  function xsay(d) { return d[0] === 6 ? 'No ( ). Go left to right.' : d[0] >= 4 ? 'Two ( ). Do each one first.' : 'Work it out. The ( ) go first.'; }
   function xwhy(d) { var k = d[0], N = '\u00a0';
     if (k === 0) return 'First ' + d[2] + ' + ' + d[3] + ' = ' + (d[2] + d[3]) + '. Then ' + d[1] + ' − ' + (d[2] + d[3]);
     if (k === 1) return 'First ' + d[2] + ' + ' + d[3] + ' = ' + (d[2] + d[3]) + '. Then ' + d[1] + ' × ' + (d[2] + d[3]);
@@ -155,7 +155,7 @@
     if (lv === 'X1') { var k1 = d[0];
       if (k1 <= 3) { var br = k1 === 0 || k1 === 1 ? d[2] + d[3] : k1 === 2 ? d[1] - d[2] : d[1] + d[2];
         return '( ) first: ' + br + '. ' + (k1 === 0 ? E(d[1], '−', br, a) : k1 === 1 ? E(d[1], '×', br, a) : k1 === 2 ? E(br, '÷', d[3], a) : E(br, '×', d[3], a)) + '.'; }
-      if (k1 <= 5) return 'Times first: ' + E(d[1] * d[2], k1 === 4 ? '+' : '−', d[3] * d[4], a) + '.';
+      if (k1 <= 5) return 'Each ( ) first: ' + E(d[1] * d[2], k1 === 4 ? '+' : '−', d[3] * d[4], a) + '.';
       return E(d[1], '−', d[2], d[1] - d[2]) + ', then +' + N + d[3] + N + '=' + N + a + '.'; }
     if (lv === 'V4') { var a4 = d[1], b4 = d[2], q4 = Math.floor(a4 / b4), r4 = a4 % b4, k4 = Math.floor(d[0] / 2);
       return q4 + ' R ' + r4 + ': ' + (k4 === 0 ? 'the ' + r4 + ' left need' + (r4 === 1 ? 's' : '') + ' one more. ' : k4 === 1 ? 'only full ones count. ' : 'the left over is the answer. ') + a + '.'; }

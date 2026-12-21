@@ -20,12 +20,12 @@
     cost: function () { var k = R(2, 5), v = R(3, 9), a = k * v + R(4, 25), n = nm();
       return { story: n + ' has $' + a + '. He buys ' + k + ' games at $' + v + ' each. How much is left?', t: X('−', a, X('×', k, v, 1)) }; },
     packs: function () { var m = R(2, 6), b = R(2, 6), c = R(2, 6);
-      return { story: 'There are ' + m + ' gift bags. Each has ' + b + ' dreidels and ' + c + ' tops. How many toys?', t: X('×', m, X('+', b, c, 1)) }; },
+      return { story: 'There are ' + m + ' gift bags. Each has ' + b + ' dreidels and ' + c + ' toy cars. How many toys?', t: X('×', m, X('+', b, c, 1)) }; },
     share: function () { var d = R(2, 5), q = R(3, 8), a = R(Math.ceil(d * q / 3), d * q - 2), n = nm();
       return { story: n + ' has ' + a + ' dreidels. His brother has ' + (d * q - a) + '. They share them all with ' + d + ' boys. How many each?', t: X('÷', X('+', a, d * q - a, 1), d) }; },
     two: function () { var a = R(2, 4), b = R(3, 9), c = R(2, 4), d = R(2, 8);
       return { story: 'Games: ' + a + ' at $' + b + '. Books: ' + c + ' at $' + d + '. What do they cost in all?', t: X('+', X('×', a, b, 1), X('×', c, d, 1)) }; },
-    ltr: function () { var a = R(14, 40), b = R(3, 12), c = R(3, 12);
+    ltr: function () { var a = R(14, 40), b = R(3, 12), c = R(3, 12); while (c === b) c = R(3, 12);
       return { story: 'The store has ' + a + ' tops. It sells ' + b + '. Then ' + c + ' more come in. How many now?', t: X('+', X('−', a, b), c) }; }
   };
   /* the steps in the order he does them: ( ) first, else left to right */
@@ -63,14 +63,14 @@
     it.draw = function (sc, head, finish, quiet) { var t = JSON.parse(JSON.stringify(o.t)), lines = [], sel = null, bad = false, done = false;
       var get = function (u, p) { for (var q = 1; q < p.length; q++) u = u[p[q]]; return u; };
       var ok = function (u) { return typeof u === 'object' && typeof u.a === 'number' && typeof u.b === 'number'; };
-      PV.show(sc, head + STAGE.say(it.say) + '<div class="tstory">' + (x.ask || 'Work it out. Tap the sign to do first.') + '</div><div class="runline f5-run" id="rl"></div><div id="e5p"></div>');
+      PV.show(sc, head + STAGE.say(it.say) + '<div class="tstory">' + (quiet ? 'Work it out.' : x.ask || 'Work it out. Tap the sign to do first.') + '</div><div class="runline f5-run" id="rl"></div><div id="e5p"></div>');
       var dr = function (fresh) { receipt(t, lines, sel, false, fresh);
         $('#rl').innerHTML = quiet ? '' : sel ? 'Write what this part makes.' : lines.length ? 'Now tap the next sign.' : 'Which sign goes first?';
         $$('#e5x [data-xo]').forEach(function (b) { b.onclick = function () { if (sel || done) return; var p = b.dataset.xo, u = get(t, p);
           if (!ok(u)) { done = true; finish(false, 'sign ' + u.o, b, 'Do the part in ( ) first. With no ( ), go left to right. ' + it.why); return; }
           STAGE.tone([[620, .05, .08, 'sine']]); sel = p; dr();
           PV.pad($('#e5p'), function (val, el) { var u2 = get(t, sel), want = V(u2), last = sel === 'r';
-            if (val !== want) { if (!quiet) { done = true; finish(false, val, el, u2.a + ' ' + u2.o + ' ' + u2.b + ' = ' + want + '. ' + it.why); return; } bad = true; }
+            if (val !== want) { done = true; finish(false, val, el, quiet ? it.why : u2.a + ' ' + u2.o + ' ' + u2.b + ' = ' + want + '. ' + it.why); return; }   /* the check ends quietly: it never writes the right number for him */
             lines.push(u2.a + ' ' + u2.o + ' ' + u2.b + ' = <b>' + want + '</b>');
             if (last) { done = true; sel = null; receipt(want, lines, null, true, true); finish(!bad && val === n, val, el, it.why); return; }
             get(t, sel.slice(0, -1))[sel.slice(-1)] = want; sel = null; $('#e5p').innerHTML = ''; STAGE.tone([[700, .05, .08, 'sine']]); dr(true); }, 4); }; });

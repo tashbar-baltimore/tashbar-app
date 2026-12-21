@@ -1,0 +1,32 @@
+{
+  "batch": "L-45-WE (g4-math/word5, g4-math/expr5)",
+  "reviewer": "fresh reviewer (built none of it)",
+  "date": "2026-12-21",
+  "how": "Worked every generator (word5 draw/mk/T, reteach; expr5 O.cost/packs/share/two/ltr, match, oops, reteach), every fixed item, Watch me step and why line by hand. Played each with play.js at 1366 and 390 (with misses), and again with G2FAILB=1 (reteach): all 4 runs reach Done, 0 fails. Looked at we1, check and reteach screens at 1366 and 390 (scale 1). Read half.js and yard/bank.js V4, X1 and yard/help.js X1 display.",
+  "scores": {
+    "g4-math/word5": { "skill": 5, "builds": 5, "order": 5, "taps": 4, "weakReader": 4, "howTo": 4, "rightAnswers": 4, "pictures": 4, "frum": 5, "feel": 4, "pair": 5, "words": 4 },
+    "g4-math/expr5": { "skill": 5, "builds": 4, "order": 5, "taps": 4, "weakReader": 4, "howTo": 5, "rightAnswers": 5, "pictures": 4, "frum": 5, "feel": 4, "pair": 3, "words": 4 }
+  },
+  "wrongAnswers": [],
+  "checked": {
+    "word5": "draw(): b 4-9, q 3-8, r 1..b-1, r != q and r != q+1, so remainder is never 0 and the three meanings always give three different numbers; loop always ends. Fixed: 38/5 = 7 R 3; 27/6 -> 5 vans; 38/8 -> 5 vans; 45/7 -> 6 full, 3 left; 34/8 -> 4 full bags. Reteach count-by list and underline (index q = (q+1)b) correct. At most 9 units, the board shows 10. Game V4 answers q+1 / q / r, same three meanings: pair OK.",
+    "expr5": "cost: a - k*v >= 4; packs m*(b+c) <= 72; share (a + rest) / d = q whole, brother >= 2; two a*b + c*d <= 68; ltr a-b >= 2. All whole and positive, pad max 4 digits fits. Fixed: 20-(2x6)=8, 30-(3x4)=18, 15-5+3=13, 24-4+6=26, warm-up 2x6=12. oops w=(a-k)*v never equals a-k*v (needs v=1). match: only a - (k x v) tells the story; the two decoys are not right. In 'two' either ( ) may be tapped first; both accepted, both right."
+  },
+  "mustFix": [
+    { "file": "v2/app/g4-math/word5.js:24", "what": "Ambiguous: 'How many rolls are not in a bag?' but the board puts the left-over rolls into the last (orange) bag, so a boy looking at the picture can answer 0. Say 'not in a full bag' (as teach2 line 114 already does)." },
+    { "file": "v2/app/g4-math/expr5.js:94", "what": "Check hint: I.ltr() is in checkSet (line 109) with ask 'No ( ). Go left to right.', which tells him the rule in the check (seen in check 5 of 6). Use the plain ask in the check (keep the hint for practice only)." },
+    { "file": "v2/app/g4-math/expr5.js:73-74", "what": "Live feedback in the check: in quiet mode a wrong step value is replaced on the receipt by the right one ('5 x 6 = 30' after he typed 31), so he sees he was wrong and the right number. In quiet mode end the item silently on a wrong step (or write his own value), never the right one." },
+    { "file": "v2/app/games/yard/help.js:116 (bank.js:400 kinds 4, 5)", "what": "Pair: X1 'Do the ( ) first' shows a x b + c x d and a x b - c x d with no ( ). expr5 teaches only '( ) first, else left to right'; left to right on 3 x 4 + 2 x 5 gives 70, not 22. Show these as (a x b) + (c x d) like the lesson's 'two' order, or drop kinds 4-5 from X1." }
+  ],
+  "shouldFix": [
+    { "file": "v2/app/g4-math/word5.js:83", "what": "Oops 'why' always says 'r boys would stay home!' but the up story can be tables at lunch; say 'r boys would have no seat' for tables (use the story's own words)." },
+    { "file": "v2/app/g4-math/word5.js:31,65", "what": "Up to 9 taps on the line to load (q up to 8); the last taps teach little. Consider q 3-6 in the lesson (the game has the larger ones) or fill the full units in one tap after the first two." },
+    { "file": "v2/app/g4-math/word5.js:86-87", "what": "Level names do not match their items: 'Everyone needs a place' also gives a 'full bags' item; 'What is left?' also gives a 'vans needed' item. Name them for what they mix, e.g. 'Full or one more?'." },
+    { "file": "v2/app/g4-math/word5.js:16,42", "what": "Boy tokens are small at 1366 (about 20 px) and smaller at 390; fine for counting, hard to see as boys." },
+    { "file": "v2/app/g4-math/expr5.js:28", "what": "ltr can draw b = c (seen: 16 - 8 + 8), so the answer is the start number and can be guessed; draw c != b." },
+    { "file": "v2/app/g4-math/expr5.js:96-99", "what": "match is a plain 3-choice pick in practice and in the check; decoy '(a - v) + k' is easy to throw out. A decoy 'a - k x v' read left to right, or building the order by tapping cards, would make him think more." },
+    { "file": "v2/app/g4-math/expr5.js:23", "what": "'b dreidels and c tops' : a dreidel is a top; use two different toys (dreidels and balls)." },
+    { "file": "v2/app/g4-math/expr5.js:15", "what": "Scene is the fractions picture (boy counting dimes); it is a toy store at Chanukah, so it fits, but the receipt covers most of it." }
+  ],
+  "verdict": "Every answer right. No score below 3. 4 must-fix items (1 ambiguous word5 item, 2 check rules in expr5, 1 game pair gap) before RULES KEPT."
+}

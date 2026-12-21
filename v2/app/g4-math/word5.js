@@ -21,7 +21,7 @@
          function (a, b) { return [a + ' boys eat lunch. A table seats ' + b + '.', 'How many tables are needed?', 'boy', 'table', 'tables']; }],
     down: [function (a, b) { return ['There are ' + a + ' rolls. A bag holds ' + b + '.', 'How many full bags?', 'roll', 'bag', 'bags']; },
            function (a, b) { return [a + ' boys play ball. A team has ' + b + '.', 'How many full teams?', 'boy', 'team', 'teams']; }],
-    left: [function (a, b) { return ['There are ' + a + ' rolls. A bag holds ' + b + '.', 'How many rolls are not in a bag?', 'roll', 'bag', 'bags']; },
+    left: [function (a, b) { return ['There are ' + a + ' rolls. A bag holds ' + b + '.', 'How many rolls are not in a full bag?', 'roll', 'bag', 'bags']; },
            function (a, b) { return [a + ' boys stand in rows of ' + b + '.', 'How many boys are in the short row?', 'boy', 'row', 'rows']; }]
   };
   var mk = function (kind, a, b, k) { var q = Math.floor(a / b), r = a % b, st = T[kind][k == null ? R(0, 1) : k](a, b), ans = kind === 'up' ? q + 1 : kind === 'down' ? q : r;
@@ -80,7 +80,7 @@
     up: function () { return load(draw('up')); }, down: function () { return load(draw('down')); }, left: function () { return load(draw('left')); }, any: function () { return load(draw()); },
     /* the usual mistake: the boys left over stay home */
     oops: function () { var s = draw('up'), nm = NAMES[R(0, NAMES.length - 1)];
-      return load(s, { say: s.story + ' ' + nm + ' says ' + s.q + ' ' + s.units + '.', short: 'oops ' + s.story, why: s.q + ' ' + s.units + ' hold ' + s.q * s.b + '. ' + s.r + ' boys would stay home! One more: <b>' + (s.q + 1) + '</b>.' }); }
+      return load(s, { say: s.story + ' ' + nm + ' says ' + s.q + ' ' + s.units + '.', short: 'oops ' + s.story, why: s.q + ' ' + s.units + ' hold ' + s.q * s.b + '. ' + s.r + ' boys would have no place! One more: <b>' + (s.q + 1) + '</b>.' }); }
   };
   var LEVELS = [
     { name: 'Everyone needs a place', n: 2, gen: function (k) { return k ? I.down() : I.up(); } },
