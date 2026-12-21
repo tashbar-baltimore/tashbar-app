@@ -27,10 +27,10 @@
       if ((o.row && i === 0) || (o.col && j === 0)) { el.classList.add('on'); el.innerHTML = '<img src="' + MAT + '" alt="">'; } });
     var a = $('.f3-cell[data-f3c="0"]'); if (!a) return;
     var x0 = a.offsetLeft, y0 = a.offsetTop, s = a.offsetWidth, h = '';
-    if (o.row && !o.all) h += '<span class="a5-n" style="left:' + (x0 + c * s / 2) + 'px;top:' + (y0 + s / 2) + 'px">' + c + ' in a row</span>';
-    if (o.col && !o.all) h += '<span class="a5-n" style="left:' + (x0 + s / 2 + 34) + 'px;top:' + (y0 + (r + 1) * s / 2) + 'px">' + r + ' rows</span>';
+    if (o.row && !o.all) h += '<span class="a5-n" style="left:' + (x0 + c * s + 8) + 'px;top:' + (y0 + s / 2) + 'px;transform:translateY(-50%)">' + c + ' in a row</span>';
+    if (o.col && !o.all) h += '<span class="a5-n" style="left:' + x0 + 'px;top:' + (y0 + r * s + 26) + 'px;transform:translateY(-50%)">' + r + ' rows</span>';
     if (o.tap && !o.row) h += '<button class="a5-hit" data-a5="row" aria-label="lay the top row" style="left:' + (x0 - 3) + 'px;top:' + (y0 - 3) + 'px;width:' + (c * s + 6) + 'px;height:' + (s + 6) + 'px"><span style="left:50%;top:50%;transform:translate(-50%,-50%)">Tap: lay one row</span></button>';
-    if (o.tap && o.row && !o.col) h += '<button class="a5-hit" data-a5="col" aria-label="lay the side" style="left:' + (x0 - 3) + 'px;top:' + (y0 + s - 3) + 'px;width:' + (s + 6) + 'px;height:' + ((r - 1) * s + 6) + 'px"><span style="left:' + (s + 10) + 'px;top:50%;transform:translateY(-50%)">Tap: lay the side</span></button>';
+    if (o.tap && o.row && !o.col) h += '<button class="a5-hit" data-a5="col" aria-label="lay the side" style="left:' + (x0 - 3) + 'px;top:' + (y0 + s - 3) + 'px;width:' + (s + 6) + 'px;height:' + ((r - 1) * s + 6) + 'px"><span style="left:' + (s + 10) + 'px;top:50%;transform:translateY(-50%)">Tap: lay mats down</span></button>';
     $('#pvspots').insertAdjacentHTML('beforeend', h); };
   var type = function (v) { String(v).split('').forEach(function (d) { $('#a5p [data-k="' + d + '"]').click(); }); $('#a5p [data-k="ck"]').click(); };
 
@@ -40,7 +40,7 @@
     it.draw = function (sc, head, finish, quiet) { var st = { row: 0, col: 0 }, padOn = false;
       PV.show(sc, head + STAGE.say(it.say) + '<div class="runline" id="rl"></div><p class="hline" id="a5q" style="font-size:24px;font-weight:800" hidden>How many mats cover the floor?</p><div id="a5p" hidden></div>');
       var draw = function () { floor(r, c, { row: st.row, col: st.col, tap: true });
-        if (!quiet) $('#rl').innerHTML = !st.row ? 'Lay one row. It is ' + c + ' feet long.' : !st.col ? 'Now lay the side. It is ' + r + ' feet.' : r + ' rows of ' + c + '. Multiply.';
+        if (!quiet) $('#rl').innerHTML = !st.row ? 'Lay one row. It is ' + c + ' feet long.' : !st.col ? 'Now lay mats down the side: ' + r + ' feet.' : r + ' rows of ' + c + '. Multiply.';
         $$('[data-a5]').forEach(function (b) { b.onclick = function () { st[b.dataset.a5] = 1; STAGE.tone([[520 + (st.col ? 140 : 0), .05, .09, 'triangle']]); draw(); up(); }; }); };
       var up = function () { if (padOn || !st.row || !st.col) return; padOn = true; $('#a5p').hidden = false; $('#a5q').hidden = false; };
       PV.pad($('#a5p'), function (val, el) { if (val === n) { floor(r, c, { all: true }); STAGE.tone([[660, .06, .1, 'triangle'], [880, .06, .14, 'triangle']]); } finish(val === n, val, el, it.why); }, 3);
@@ -49,11 +49,11 @@
     return it; };
   /* the same move backward: the mats are counted, a row is c: lay rows of c until the total (floor3 'side' mode) */
   var side = function (r, c, o) { o = o || {}; var n = r * c;
-    return F3.area({ mode: 'side', r: r, c: c, total: n, say: o.say || n + ' mats. A row is ' + c + '. How long is the ? side?', short: 'side ' + n + ' by ' + c,
+    return F3.area({ mode: 'side', r: r, c: c, total: n, say: o.say || n + ' mats. A row is ' + c + '. How many feet is the missing side?', short: 'side ' + n + ' by ' + c,
       why: '? × ' + c + ' = ' + n + '. ' + n + ' ÷ ' + c + ' = <b>' + r + '</b> feet.' }); };
   /* boards around (per3's move: one long and one short board, the other two follow, then 2 times) */
   var around = function (r, c, o) { o = o || {}; var p = 2 * (r + c);
-    return F3.per({ mode: 'two', r: r, c: c, area: false, say: o.say || 'Boards go around ' + r + ' by ' + c + '. How many feet?', short: 'around ' + r + ' by ' + c,
+    return F3.per({ mode: 'two', r: r, c: c, area: false, say: o.say || 'Boards go all around ' + r + ' by ' + c + ' feet. How many feet?', short: 'around ' + r + ' by ' + c,
       why: c + ' + ' + r + ' = ' + (c + r) + '. 2 times: <b>' + p + '</b> feet.' }); };
   /* sizes: big enough that laying every mat is slow; area, perimeter and the two sides added are 3 different numbers; never a Watch me or Together floor */
   var lastBig = '', big = function (maxR) { var r, c, t = 0; do { r = R(3, maxR || 9); c = R(5, 12); } while ((c <= r || r * c === 2 * (r + c) || r + 'x' + c === lastBig || (r === 7 && c === 12) || (r === 5 && c === 11) || (r === 4 && c === 9) || (r === 3 && c === 10)) && ++t < 80); lastBig = r + 'x' + c; return [r, c]; };   /* never the same floor twice in a row (the reteach try, then the check) */
@@ -97,9 +97,10 @@
   S.push({ id: 'teach1', sec: 'learn', label: 'Watch me: a big floor', run: function (sc) {
     demo(sc, 'Watch me: a floor <em>7 by 12</em> feet.', [
       { r: 7, c: 12, line: 'So many mats! I will not lay them all.' },
+      { r: 7, c: 12, line: 'One mat is 1 square foot.' },
       { r: 7, c: 12, row: 1, line: 'I lay one row: 12 mats.' },
-      { r: 7, c: 12, row: 1, col: 1, line: 'I lay the side: 7 rows.' },
-      { r: 7, c: 12, row: 1, col: 1, line: '7 rows of 12. 7 × 12 = 84.' },
+      { r: 7, c: 12, row: 1, col: 1, line: 'I lay mats down the side: 7 rows.' },
+      { r: 7, c: 12, row: 1, col: 1, line: '7 rows of 12. Not 7 + 12. 7 × 12 = 84.' },
       { r: 7, c: 12, all: true, line: 'The area is <b>84</b> square feet.' }]);
   } });
   S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Lay one row. Lay the side. Then multiply.', false]; PV.ask(sc, edge({ r: 5, c: 11 }), 'learn', PV.go); } });
@@ -116,7 +117,8 @@
     demo(sc, 'Watch me: <em>mats</em> or <em>boards</em>?', [
       { r: 4, c: 9, all: true, line: 'Mats cover the floor. Multiply: 4 × 9 = 36.' },
       { r: 4, c: 9, f3: { mats: 0, boards: [1, 1, 0, 0], labels: 'all' }, line: 'Boards go around. Long + short: 9 + 4 = 13.' },
-      { r: 4, c: 9, f3: { mats: 0, boards: [1, 1, 1, 1], labels: 'all' }, line: '2 times: 13 + 13 = <b>26</b> feet.' }]);
+      { r: 4, c: 9, f3: { mats: 0, boards: [1, 1, 1, 1], labels: 'all' }, line: '2 times: 13 + 13 = <b>26</b> feet.' },
+      { r: 4, c: 9, f3: { mats: 0, boards: [1, 1, 1, 1], labels: 'all' }, line: 'Cover it: multiply. Go around: add.' }]);
   } });
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Boards go around. Long + short, 2 times.', false]; PV.ask(sc, around(3, 10), 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Your turn', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
