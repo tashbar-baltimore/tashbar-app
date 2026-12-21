@@ -1,7 +1,7 @@
 /* v2/app/g2-math/money1.js: Grade 2 Math, money: count coins and pay (from 1.0 MATH.MEAS Grade 2 "I can count coins"; game Market Street m2-coins, MKT.MONEY.L03).
    I can count coins: quarters, dimes, nickels and pennies. Builds on Grade 1 coins (g1-math/coins) and counting by 5s and 10s.
    Teach, practice, deepen (docs/TEACH-PRACTICE-DEEPEN.md 1b, seat L-23 2026-12-21): the lesson teaches and checks; Market Street (the fruit stall: quarters) does the practice.
-   The world of the unit: Eli's fruit stall on Market Street (mkt2.js). Coins lie on the counter; he moves them to the till.
+   The world of the unit: Eli's fruit stall on Market Street (mkt2.js). Coins lie on the counter; he moves them to the money box. Three ways: worth the most first, quarters, pay an amount.
    Two ways, each a Watch me then a Together:
      worth the most first: dimes, then nickels, then pennies; count on (10, 20, 25, 26).
      quarters: 25, 50, 75, then count on.
@@ -25,16 +25,16 @@
         why: 'Each coin has its worth: ' + M2.run(cs) + '. <b>' + n + '¢</b>, not ' + m + '¢.' }; }
   };
   var LEVELS = [
-    { name: 'Worth the most first', n: 2, gen: function () { return I.count(false); } },
-    { name: 'Quarters', n: 2, gen: function () { return I.count(true); } },
-    { name: 'Pay', n: 2, gen: function (k) { return k ? I.pay() : I.count(true); } }
+    { name: 'Count the coins', n: 2, gen: function (k) { return k ? I.pay() : I.count(false); } },
+    { name: 'Quarters', n: 2, gen: function (k) { return k ? I.count(true) : I.pay(); } },
+    { name: 'Pay', n: 2, gen: function (k) { return k ? I.count(true) : I.pay(); } }
   ];
   var prev1 = null;   /* a new check never starts with the question the last one started with */
   var checkSet = function () { var set, t = 0, ks; do { set = [I.count(false), I.count(true), I.oops(), I.pay(), I.count(true), I.pay()];
       ks = set.map(function (x) { return x.short.replace(/\D+/, ''); }); } while (++t < 60 && (ks.some(function (x, i) { return ks.indexOf(x) !== i; }) || set[0].short === prev1)); prev1 = set[0].short; return set; };
   var S = [], box = { stars: 1 };
   S.push({ id: 'hook', sec: 'warm', label: 'Today', run: function (sc) {
-    PV.show(sc, STAGE.say('Today: count the coins in the till.') + '<p class="hline">A quarter, a dime, a nickel: 40¢.</p>');
+    PV.show(sc, STAGE.say('Today: count coins and pay.') + '<p class="hline">A quarter, a dime, a nickel: 40¢.</p>');
     M2.coins({ left: [], till: ['q', 'd', 'n'], run: '25 → 35 → 40¢' }); PV.next('Let\'s start');
   } });
   S.push({ id: 'review1', sec: 'warm', label: 'Warm-up', run: function (sc) { var a = R(2, 5) * 10;
@@ -54,6 +54,13 @@
   } });
   S.push({ id: 'we2', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Quarters first: 25, 50, 75.', false];
     PV.ask(sc, M2.count({ coins: ['n', 'q', 'q', 'p', 'q', 'n'], tags: true, short: 'we2', why: '25, 50, 75, 80, 85, 86. <b>86¢</b>.' }), 'learn', PV.go); } });
+  S.push({ id: 'teach3', sec: 'learn', label: 'Watch me', run: function (sc) {
+    M2.demo(sc, 'Watch me <em>pay 47¢</em>.', [{ left: [], till: [], line: 'Pay 47¢. Start with a quarter.' },
+      { left: [], till: ['q', 'd'], run: '25 → 35¢', line: 'A quarter, a dime: 35.' }, { left: [], till: ['q', 'd', 'd'], run: '25 → 35 → 45¢', line: 'A dime: 45.' },
+      { left: [], till: ['q', 'd', 'd', 'p', 'p'], run: '25 → 35 → 45 → 46 → 47¢', line: 'Two pennies: <b>47¢</b>. Stop!' }]);
+  } });
+  S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['A quarter, then dimes: 25, 35, 45.', false];
+    PV.ask(sc, M2.pay({ n: 56, say: 'Pay 56¢. Put coins on the counter.', short: 'we3', why: '25 + 25 + 5 + 1 = <b>56¢</b>.' }), 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Your turn', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
   G4.checkScreen(S, checkSet, box);
   G4.done(S, { say: 'You can count <em>coins</em>!', pic: M2.END.pic, alt: M2.END.alt, title: 'Market Street', home: 'Count the coins in your pushka at home.' }, box);

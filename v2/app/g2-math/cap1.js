@@ -18,8 +18,8 @@
   var pl = function (k, f, small) { return k + ' ' + (small ? (k === 1 ? f[2] : f[3]) : (k === 1 ? f[0] : f[1])); };
   var down = function (f, k, o) { o = o || {}; k = k || R(2, f[5]); return U3.down({ f: f, k: k, tags: o.tags, say: 'Zeidy needs ' + pl(k, f) + '. How many ' + f[3] + '?', short: 'down ' + f[0] + f[2] + k,
     why: '1 ' + f[0] + ' = ' + f[4] + ' ' + f[3] + '. ' + k + ' × ' + f[4] + ' = <b>' + k * f[4] + ' ' + f[3] + '</b>.' }); };
-  var up = function (f, k, o) { o = o || {}; k = k || R(2, f[5]); return U3.up({ f: f, k: k, tags: o.tags, say: 'Fill the big jug with ' + pl(k * f[4], f, true) + '. Use ' + f[1] + '.', short: 'up ' + f[0] + f[2] + k,
-    why: 'Each ' + f[0] + ' holds ' + f[4] + ' ' + f[3] + '. ' + pl(k, f) + ' hold ' + k * f[4] + '. <b>' + pl(k, f) + '</b>.' }); };
+  var up = function (f, k, o) { o = o || {}; k = k || R(2, f[5]); return U3.up({ f: f, k: k, tags: o.tags, say: 'Make ' + pl(k * f[4], f, true) + '. Use ' + f[1] + '.', short: 'up ' + f[0] + f[2] + k,
+    why: 'Each ' + f[0] + ' holds ' + f[4] + ' ' + f[3] + '. ' + pl(k, f) + ' hold ' + pl(k * f[4], f, true) + '. <b>' + pl(k, f) + '</b>.' }); };
   var I = {
     qp: function () { return down(QP); }, pc: function () { return down(PC); }, qc: function () { return down(QC); },
     fill: function () { return up(R(0, 1) ? QC : PC); }, fillQ: function () { return up(QP); },
@@ -30,7 +30,7 @@
     /* light or heavy: two light things and two heavy ones into their baskets (the game asks ounces, pounds, grams and kilograms) */
     weigh: function (met) { var T = M2.THINGS, l = PV.shuf(T.filter(function (x) { return !x.h; })).slice(0, 2), h = PV.shuf(T.filter(function (x) { return x.h; })).slice(0, 2), its = PV.shuf(l.concat(h));
       if (met == null) met = R(0, 1); var U = M2.wunits(met);
-      return M2.weigh({ items: its, met: met, short: 'weigh ' + its.map(function (x) { return x.w; }).join(','), why: 'Light things: <b>' + U[0] + '</b>. Heavy things: <b>' + U[1] + '</b>.' }); },
+      return M2.weigh({ items: its, met: met, plain: true, short: 'weigh ' + its.map(function (x) { return x.w; }).join(','), why: 'Light things: <b>' + U[0] + '</b>. Heavy things: <b>' + U[1] + '</b>.' }); },
     /* the usual mistake: he counted the jars, not the cups */
     oops: function () { var k = R(2, 3), nm = ['Dovid', 'Avi', 'Eli'][R(0, 2)];
       return { kind: 'pick', say: k + ' quarts. ' + nm + ' says ' + k + ' cups. What went wrong?', keepDraw: function () { U3.show(QC, k, { open: k, tags: true }); },
@@ -39,8 +39,8 @@
   };
   var LEVELS = [
     { name: 'Open the big one', n: 2, gen: function (k) { return k ? I.pc() : I.qp(); } },
-    { name: 'Cups in a quart', n: 2, gen: function (k) { return k ? I.fill() : I.qc(); } },
-    { name: 'Light or heavy', n: 2, gen: function (k) { return k ? I.weigh() : I.more(); } }
+    { name: 'Which holds more', n: 2, gen: function (k) { return k ? I.fill() : I.more(); } },
+    { name: 'Light or heavy', n: 2, gen: function (k) { return k ? I.weigh() : I.qc(); } }
   ];
   var prev1 = null;   /* a new check never starts with the question the last one started with */
   var checkSet = function () { var set, t = 0, ks; do { set = [I.qc(), I.fill(), I.oops(), I.pc(), I.fillQ(), I.weigh()];
@@ -61,12 +61,19 @@
       { f: QC, k: 2, open: 2, tags: true, line: '2 quarts: 8 cups. Stop!' }, { f: QC, k: 2, open: 2, tags: true, line: '8 cups = <b>2 quarts</b>.' }]);
   } });
   S.push({ id: 'we2', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Each quart holds 2 pints. Stop at 6 pints.', false]; PV.ask(sc, up(QP, 3, { tags: true }), 'learn', PV.go); } });
-  S.push({ id: 'teach3', sec: 'learn', label: 'Watch me', run: function (sc) { var T = M2.THINGS, W = [T[0], T[4], T[2], T[5]], w = function (k, g, met) { return { items: W, k: k, glow: g, met: met }; };
+  S.push({ id: 'teach3', sec: 'learn', label: 'Watch me', run: function (sc) {
+    U3.demo(sc, 'Watch me: <em>which holds more</em>?', [{ f: QC, k: 1, open: 0, line: '3 cups or 1 quart?' }, { f: QC, k: 1, open: 1, tags: true, line: 'Open the quart: 4 cups.' },
+      { f: QC, k: 1, open: 1, tags: true, line: '4 cups is more than 3 cups.' }, { f: QC, k: 1, open: 1, tags: true, line: 'The <b>quart</b> holds more.' }]);
+  } });
+  S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['1 pint is 2 cups. 2 pints is 4 cups.', false];
+    PV.ask(sc, { kind: 'pick', say: '5 cups or 2 pints. Which holds more?', opts: ['5 cups', '2 pints', 'They hold the same'], right: 0, n: '5 cups', short: 'we3',
+      keepDraw: function () { U3.show(PC, 2, { open: 2, tags: true }); }, why: '2 pints = 4 cups. <b>5 cups</b> is more.' }, 'learn', PV.go); } });
+  S.push({ id: 'teach4', sec: 'learn', label: 'Watch me', run: function (sc) { var T = M2.THINGS, W = [T[0], T[4], T[2], T[5]], w = function (k, g, met) { return { items: W, k: k, glow: g, met: met }; };
     M2.demo(sc, 'Watch me: <em>light or heavy</em>?', [{ weigh: w(0, 0), line: 'A pin is light. We weigh it in ounces.' }, { weigh: w(1, 1), line: 'A dog is heavy. We weigh it in pounds.' },
       { weigh: w(2, 0, 1), line: 'Light things: ounces or grams.' }, { weigh: w(4, null, 1), line: 'Heavy things: pounds or kilograms.' }]);
   } });
-  S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { var T = M2.THINGS; PV.nextHint = ['Light like a pin? Heavy like a dog?', false];
-    PV.ask(sc, M2.weigh({ items: [T[2], T[6], T[3], T[7]], met: 0, short: 'we3', why: 'An apple and keys are light: <b>ounces</b>. A pony and hay are heavy: <b>pounds</b>.' }), 'learn', PV.go); } });
+  S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { var T = M2.THINGS; PV.nextHint = ['Light like a pin? Heavy like a dog?', false];
+    PV.ask(sc, M2.weigh({ items: [T[2], T[6], T[3], T[7]], met: 0, short: 'we4', why: 'An apple and keys are light: <b>ounces</b>. A pony and hay are heavy: <b>pounds</b>.' }), 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Your turn', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
   G4.checkScreen(S, checkSet, box);
   G4.done(S, { say: 'You can measure <em>cups, pints and quarts</em>!', pic: M2.END.pic, alt: M2.END.alt, title: 'Market Street', home: 'Pour water at home: how many cups fill a jar?' }, box);
@@ -77,5 +84,5 @@
       PV.ask(sc, { kind: 'pad', n: k * 2, max: 2, say: k + ' pints. How many cups?', show: tb, short: 'table ' + k, keepDraw: function () { U3.show(PC, k, { open: k, tags: true }); }, why: k + ' × 2 = <b>' + k * 2 + ' cups</b>.' }, 'learn', back); });
   };
   window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, scene: M2.SCENE, reteach: reteach, grower: { label: 'Jugs', slots: 20 }, id: 'g2-cap1', game: { game: 'market', skill: 'MKT.CAP.L03' },
-    skill: 'I can measure milk. I can weigh things.', builds: 'len2: a unit is a size you count', screens: S }); });
+    skill: 'I can measure milk. I know ounces and pounds.', builds: 'len2: a unit is a size you count', screens: S }); });
 })();

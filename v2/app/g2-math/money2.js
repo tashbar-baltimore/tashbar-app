@@ -55,7 +55,7 @@
   G4.done(S, { say: 'You can give <em>change</em>!', pic: M2.END.pic, alt: M2.END.alt, title: 'Market Street', home: 'At the store, count up the change with a parent.' }, box);
   /* TEACH IT AGAIN, ANOTHER WAY (TEACH-PRACTICE-DEEPEN 1, M2): hops on a number line from the price to 100. */
   var reteach = function (sc, back) { var p = price(true), up = M2.up(p), t = p, stops = [p].concat(up.map(function (c) { t += CV[c]; return t; }));
-    var line = '<div class="num" style="text-align:center;white-space:nowrap;font-size:min(30px,6.5vw)">' + stops.join(' → ') + '</div><p class="hline">Hops: ' + up.map(function (c) { return CV[c]; }).join(' + ') + '</p>';
+    var line = '<div class="num" style="text-align:center;font-size:min(30px,6.5vw)">' + stops.join(' → ') + '</div><p class="hline">Hops: ' + up.map(function (c) { return CV[c]; }).join(' + ') + '</p>';
     PV.show(sc, STAGE.say('Let\'s do it <em>another way</em>: hop to 100!') + line);
     PV.next('Show me', function () { PV.nextHint = ['Add the hops: ' + up.map(function (c) { return CV[c]; }).join(' + ') + '.', false];
       PV.ask(sc, { kind: 'pad', n: 100 - p, max: 3, say: 'From ' + p + ' to 100. How far?', show: line, short: 'hop ' + p, why: up.map(function (c) { return CV[c]; }).join(' + ') + ' = <b>' + (100 - p) + '</b>.' }, 'learn', back); });

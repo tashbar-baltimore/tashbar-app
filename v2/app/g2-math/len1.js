@@ -24,8 +24,8 @@
         why: 'It starts at ' + s + '. ' + e + ' − ' + s + ' = <b>' + n + ' ' + U + '</b>, not ' + e + '.' }; }
   };
   var LEVELS = [
-    { name: 'Line up 0', n: 2, gen: function (k) { return k ? I.cut() : I.zero(); } },
-    { name: 'Not at 0', n: 2, gen: function (k) { return k ? I.zero() : I.off(); } },
+    { name: 'Measure', n: 2, gen: function (k) { return k ? I.cut() : I.zero(); } },
+    { name: 'Not from 0', n: 2, gen: function (k) { return k ? I.zero() : I.off(); } },
     { name: 'How much longer', n: 2, gen: function (k) { return k ? I.off() : I.longer(); } }
   ];
   var prev1 = null;   /* a new check never starts with the question the last one started with */
@@ -37,8 +37,8 @@
   S.push({ id: 'hook', sec: 'warm', label: 'Today', run: function (sc) {
     PV.show(sc, STAGE.say('Today: measure ribbons in inches.') + '<p class="hline">0 at the start. It ends at 6: 6 inches.</p>'); M2.rule(rb(1, 6, 1, 6).rule); PV.next('Let\'s start');
   } });
-  S.push({ id: 'review1', sec: 'warm', label: 'Warm-up', run: function (sc) { var a = R(2, 4), b = a + R(3, 5);
-    PV.ask(sc, { kind: 'pad', n: b - a, max: 2, say: 'Warm-up. How many hops from ' + a + ' to ' + b + '?', show: PV.hopline(a, b, 10, []), short: 'wu', why: 'From ' + a + ' to ' + b + ': <b>' + (b - a) + '</b> hops.' }, 'learn', PV.go); } });
+  S.push({ id: 'review1', sec: 'warm', label: 'Warm-up', run: function (sc) { var a = R(2, 4), b = a + R(3, 5), hp = []; for (var q = a; q < b; q++) hp.push(1);
+    PV.ask(sc, { kind: 'pad', n: b - a, max: 2, say: 'Warm-up. How many hops from ' + a + ' to ' + b + '?', show: PV.hopline(a, b, 10, hp), short: 'wu', why: 'From ' + a + ' to ' + b + ': <b>' + (b - a) + '</b> hops.' }, 'learn', PV.go); } });
   S.push({ id: 'teach1', sec: 'learn', label: 'Watch me', run: function (sc) {
     M2.demo(sc, 'Watch me measure. <em>0 at the start.</em>', [st(rb(1, 7, 0), 'The ribbon starts here. 0 is not there.'), st(rb(1, 7, 1), 'Slide the ruler. 0 is at the start.'),
       st(rb(1, 7, 1, 7), 'It ends at 7: <b>7 inches</b>.')]);
