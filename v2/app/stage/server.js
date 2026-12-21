@@ -114,6 +114,7 @@
   }
   /* the shared stage's game round (TLS.gameAuto / gameAnswer) */
   var G = { game: '', id: null, s: null, q: [], n: 0, busy: false, dead: false, wait: 0, t: null };
+  function gDie() { G.dead = true; var all = G.q.reduce(function (t, x) { return t + x.want; }, 0); G.q = []; if (all && TLS.onAdjust) TLS.onAdjust(-all); }   /* no round: take back what the jar showed */
   function gFlush() {
     if (!G.id || G.busy || G.dead || !G.q.length) return;
     var cut = 0; while (cut < G.q.length && cut < 20 && !G.q[cut].end) cut++; if (cut < G.q.length && G.q[cut].end) cut++;   /* a batch ends at the end of a run */
@@ -147,13 +148,13 @@
       if (G.game) return; G.game = String(game || '');
       session().then(function (s) { if (!s || TLS.manual) { G.dead = true; return; } G.s = s;
         return call('v2GameStart', [s.token, s.sid, G.game]).then(function (r) {
-          if (!r || !r.ok || !r.id || /^look/.test(r.id)) { G.dead = true; return; }
+          if (!r || !r.ok || !r.id || /^look/.test(r.id)) { gDie(); return; }
           G.id = r.id; if (onLive) onLive(); gFlush();
-        }); }).catch(function () { G.dead = true; });
+        }); }).catch(function () { gDie(); });
     },
     gameAnswer: function (ok, ms, want) {
       if (!G.game || G.dead || TLS.manual) return;
-      G.q.push({ a: { n: G.n++, ok: !!ok, ms: Math.max(0, Math.round(ms || 0)) }, want: want || 0 }); if (G.q.length > 80) G.q.shift();
+      G.q.push({ a: { n: G.n++, ok: !!ok, ms: Math.max(0, Math.round(ms || 0)) }, want: want || 0 }); if (G.q.length > 80) { var o = G.q.shift(); if (o.want && TLS.onAdjust) TLS.onAdjust(-o.want); }
       clearTimeout(G.t); if (G.q.length >= 10) gFlush(); else G.t = setTimeout(gFlush, 4000);
     },
     gameEnd: function (level, score) {   /* the end of a run (STAGE.finish): his score on that level; a new best pays a little */

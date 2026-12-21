@@ -39,8 +39,8 @@ hook: { label: 'The present', title: 'Same letters, two meanings.', pic: '/pics/
 hookb: { kind: 'pick', say: 'Which meaning fits here?', show: '<p class="spsent">Bubby gave me a present.</p>', opts: ['PRES-ent: a gift', 'pre-SENT: to show'], right: 0, n: 'present',
  why: 'A gift: <b>PRES-ent</b>. Same spelling either way.', pay: 'A gift!' },
 teach: [
- { label: 'desert', title: 'Watch me spell <em>desert</em>.', parts: ['des', 'ert'], notes: ['DES-ert: a sandy place.', 'Say de-SERT for to leave. Same spelling, one s.'], end: 'des · ert: desert.' },
- { label: 'minute', title: 'Now <em>minute</em>.', parts: ['min', 'ute'], notes: ['MIN-ute: sixty seconds.', 'Say my-NUTE for very tiny. Same spelling!'], end: 'min · ute: minute.' },
+ { label: 'desert', title: 'Watch me spell <em>desert</em>.', parts: ['des', 'ert'], notes: ['DES-ert: a sandy place.', 'de-SERT means to leave. Same spelling, one s.'], end: 'des · ert: desert.' },
+ { label: 'minute', title: 'Now <em>minute</em>.', parts: ['min', 'ute'], notes: ['MIN-ute: sixty seconds.', 'my-NUTE means very tiny. Same spelling!'], end: 'min · ute: minute.' },
  { label: 'conduct', title: 'Now <em>conduct</em>.', parts: ['con', 'duct'], notes: ['CON-duct: how you behave.', 'Say con-DUCT for to lead a band. Same spelling.'], end: 'con · duct: conduct.' }
 ],
 who: { kind: 'who', say: 'How do you spell "research"? Who’s right?', show: '<p class="spsent">He did ___ for his report.</p>',

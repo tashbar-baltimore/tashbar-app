@@ -55,7 +55,7 @@ WSU({
 "herd": "A ___ of cows ran on the hill.",
 "first": "Dovid was ___ in line.",
 "shirt": "Avi has a clean white ___.",
-"stir": "Abba will ___ the pot of beans.",
+"stir": "Abba will ___ the soup with a spoon.",
 "churn": "We ___ the cream till it gets thick.",
 "hurt": "I fell and ___ my leg.",
 "burst": "The bag will ___ if you fill it up.",

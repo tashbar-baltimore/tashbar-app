@@ -36,11 +36,12 @@ Session: session_019CjfB7V7iMvuKUk3MgxuAE, lock `claude/claim-math-finish-L-23`,
 - **time3 PASSES review** (`l23-g3-time-units-fresh.json` round 2: feel 4, pair 4). **unit3**: round 2 word fixes done (small-to-big line, compare read as words); round 3 confirm asked.
 - **Yard unit (Grade 2 add and subtract) started (2026-12-21)** on Reb Avraham's stone yard (`v2/app/g2-math/yard2.js`: stacks of 10 stones and single stones; scene game-e5-quarry, stones game-tex-dressed-stone, both library art). Acts: Y2.add (bring the cart in, make a stack of 10), Y2.sub (load the cart, open a stack, Done), Y2.up (+ 10, + 1 to a number, Done), Y2.trio (three carts, the ten pair first). Rebuilt: add1, sub1, add2, add3 (robot ok at 1366/390, mistakes 0, off the baseline, test entries 9/0; new entries go through scratchpad setup_g2.py). No running totals in practice (the reviewer's unit3 point).
 
+- **unit3 PASSES review** (round 3). **Yard unit all 8 rebuilt (2026-12-21):** add1, sub1, add2, add3 pass review round 1 (`l23-g2-yard-fresh.json`, mustFix done: Y2.up − 1 / − 10, two plain lines); add4, sub2 (3 bins: blocks of 100, stacks, stones; Y2.mat/add3/sub3) and word1, word2 (Y2.story: pick + Add or − Take away, then do it) built; robot ok, mistakes 0, audit ok for all 8. Round 2 review asked.
+
 ## Next step (exact)
-1. Fresh review of add1, add2, add3, sub1 -> `docs/v2-gallery/reviews/l23-g2-yard-fresh.json`; fix mustFix; audit; merge.
-2. add4 and sub2 (within 1,000): add hundreds to yard2.js (a block of 100 = 10 stacks), then word1 and word2 (story orders: add or take away, game W1/W2).
-3. Then Cedar Peak place value (pv1-4), Market Street (money1-2, len1-2, time1, cap1, data1, geo1), frac1 (bakery), and the Grade 3 lessons still on the baseline (col3, dec3, est1, est2, frac3a-e, geo3, mul3, pv10k, rem3, word3).
-4. Swap in art when it arrives: L45-BAKE (tray3), L23-SUKKAH (floor3), L23-UNITS (u3), L23-FACTS-1b.
+1. Yard review round 2 (`l23-g2-yard-fresh.json`: add4, sub2, word1, word2, confirm add2/add3): fix mustFix, merge.
+2. Cedar Peak place value (pv1-4, game cedar-peak P1-P4), then Market Street (money1-2, len1-2, time1, cap1, data1, geo1), frac1 (bakery), and the Grade 3 lessons still on the baseline (col3, dec3, est1, est2, frac3a-e, geo3, mul3, pv10k, rem3, word3).
+3. Swap in art when it arrives: L45-BAKE (tray3), L23-SUKKAH (floor3), L23-UNITS (u3), L23-FACTS-1b.
 
 ## Open problems
 - times0 pair 3 comes from the game, not the lesson: Sky Bridges E1 shows "a × b" with 1-6 groups, while times0 teaches 2-5 baskets in words. The Sky Bridges is closed to new work (MATH-FINISH-PROMPT), so this waits for whoever may change it. HOS QUESTION: may E1 change to "3 groups of 5" with 2-5 groups, to match the lesson?

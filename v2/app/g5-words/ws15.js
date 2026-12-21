@@ -4,10 +4,11 @@
    Sorted by the ending. perform is spelled in the "We do" step, scissors in the "Oops" step and margin (ar in the first part) as a heart word, not sorted. Builds on: Unit 13. Engine: ../g2-words/ws-unit.js. */
 WSU({
 id: 'g5-ws15', skill: 'I can spell the end sound er three ways: er, or, ar.', builds: 'Unit 13: vowel teams in one syllable; Unit 5: every “er” spelling', teams: 'er|or|ar|au|ou|ss',
+today: 'Spell words that end in er, or, ar.',
 scene: { pic: '/pics/ws5-u15-hall.webp', alt: 'Avrumi and Yehuda look up at old portraits in a museum hall, each with a blank brass nameplate',
  /* the piles sit on the blank signs in the picture (one per group); he spells each word on the sign at `at`; a piece is added with each first-try right answer */
- places: [{ x: 58, y: 52, w: 16, h: 12 }, { x: 76, y: 52, w: 16, h: 12 }, { x: 92, y: 52, w: 14, h: 12 }],
- at: { x: 66, y: 37, w: 50 },
+ places: [{ x: 58, y: 68, w: 16, h: 12 }, { x: 76, y: 68, w: 16, h: 12 }, { x: 92, y: 68, w: 14, h: 12 }],
+ at: { x: 66, y: 62, w: 50 },
  grows: { pieces: ['/pics/ws5-u15-lamp.webp'], size: 7, n: 4, path: [[41,6], [90,6], 0] } },
 say: { gentler: 'gen · tler (ends with er)', founder: 'foun · der (ends with er)', danger: 'dan · ger (long a; ends with er)', saucer: 'sau · cer (au; c says “s”; ends with er)', crater: 'cra · ter (ends with er)', peddler: 'ped · dler (ends with er)', shatter: 'shat · ter (ends with er)', fonder: 'fon · der (ends with er)',
  director: 'di · rec · tor (ends with or)', labor: 'la · bor (ends with or)', error: 'er · ror (ends with or)', splendor: 'splen · dor (ends with or)', professor: 'pro · fes · sor (ends with or)', governor: 'gov · er · nor (ends with or)', vapor: 'va · por (ends with or)', equator: 'e · qua · tor (ends with or)',

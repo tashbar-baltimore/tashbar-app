@@ -4,6 +4,7 @@
    After s, ion often says /zhun/ (confusion, conclusion). The sort hides the ending: he hears the word and thinks of the base word. Builds on: Unit 24. Engine: ../g2-words/ws-unit.js. */
 WSU({
 id: 'g5-ws25', skill: 'I can add ion to a base word.', builds: 'Unit 24: less and ness', teams: 'ssion|tion|sion',
+today: 'Add ion to the end of a word.',
 scene: { pic: '/pics/ws5-u25-siyum.webp', alt: 'Rabbi Feldman and the boys carry chairs into a hall with three blank banners on the wall',
  /* the piles sit on the blank signs in the picture (one per group); he spells each word on the sign at `at`; a piece is added with each first-try right answer */
  places: [{ x: 32, y: 26, w: 22, h: 20 }, { x: 58, y: 26, w: 22, h: 20 }, { x: 85, y: 26, w: 22, h: 20 }],
@@ -34,9 +35,9 @@ hook: { label: 'The sukkah', title: 'Adding ion.', pic: '/pics/core-c45-p-sukkah
 hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="spsent">We hung a new ___ in the sukkah.</p>', opts: ['decorateion', 'decoration'], right: 1, n: 'decoration',
  why: 'Decorate: drop the e, add ion. <b>Decoration</b>.', pay: 'decoration!' },
 teach: [
- { label: 'just add', title: 'Watch me spell <em>election</em>.', parts: ['elect', 'ion'], notes: ['Base word: <b>elect</b>. It ends in t.', 'Just add <b>ion</b>.'], end: 'elect + ion: election.' },
- { label: 'drop e', title: 'Now <em>location</em>.', parts: ['locat', 'ion'], notes: ['Base word: <b>locate</b>. It ends in e.', 'Drop the e. Add <b>ion</b>.'], end: 'locate + ion: location.' },
- { label: 'sion', title: 'Now <em>confusion</em>.', parts: ['confus', 'ion'], notes: ['Base word: <b>confuse</b>. Drop the e.', 'Add <b>ion</b>. One s + ion says “zhun”. Double ss + ion says “shun”.'], end: 'confuse + ion: confusion.' }
+ { label: 'just add', title: 'Watch me spell <em>election</em>.', parts: ['elect', 'ion'], notes: ['Base word: <b>elect</b>. It ends in t.', 'Just add <b>ion</b>.'], end: 'elect + ion: election.', we: { w: 'correction', hint: 'Correct + ion.' } },
+ { label: 'drop e', title: 'Now <em>location</em>.', parts: ['locat', 'ion'], notes: ['Base word: <b>locate</b>. It ends in e.', 'Drop the e. Add <b>ion</b>.'], end: 'locate + ion: location.', we: { w: 'decoration', hint: 'Decorate: drop the e, add ion.' } },
+ { label: 'sion', title: 'Now <em>confusion</em>.', parts: ['confus', 'ion'], notes: ['Base word: <b>confuse</b>. Drop the e.', 'Add <b>ion</b>. One s + ion says “zhun”. Double ss + ion says “shun”.'], end: 'confuse + ion: confusion.', we: { w: 'conclusion', hint: 'It ends with “zhun”: sion.' } }
 ],
 who: { kind: 'who', say: 'How do you spell "discussion"? Who’s right?', show: '<p class="spsent">We had a long ___ about the trip.</p>',
  opts: [ { name: 'Dovid', pic: '/pics/core-f-cast-dovid.webp', say: 'discution' }, { name: 'Eli', pic: '/pics/core-f-cast-eli.webp', say: 'discussion' } ], right: 1, c: 'discusion',

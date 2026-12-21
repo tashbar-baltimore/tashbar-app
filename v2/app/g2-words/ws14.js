@@ -46,7 +46,7 @@ WSU({
 "chief": "The fire ___ is in charge.",
 "mean": "A red sign can ___ stop.",
 "we": "___ can win as a team!",
-"queen": "Esther was the ___.",
+"queen": "Esther was the ___, the wife of the king.",
 "bee": "A ___ can sting.",
 "need": "I ___ a pen.",
 "leaf": "A ___ fell from the tree.",
@@ -195,7 +195,8 @@ WSU({
 "Long e. Here it is <b>ee</b>.",
 "Write <b>d</b>."
 ],
-"end": "The ee says long e: need."
+"end": "The ee says long e: need.",
+"we": {"w": "bee", "hint": "Like need: ee."}
 },
 {
 "label": "ea",
@@ -210,7 +211,8 @@ WSU({
 "Long e. Here it is <b>ea</b>.",
 "Write <b>f</b>."
 ],
-"end": "The ea often says long e: leaf."
+"end": "The ea often says long e: leaf.",
+"we": {"w": "mean", "hint": "Like leaf: ea."}
 },
 {
 "label": "y at the end",
@@ -225,9 +227,10 @@ WSU({
 "Write <b>p</b>.",
 "Long o. Write <b>o</b>.",
 "Write <b>n</b>.",
-"Long e at the end of a two-part word? Often <b>y</b>."
+"Long e at the end. Write <b>y</b>."
 ],
-"end": "The y at the end of a two-part word often says long e: pony."
+"end": "At the end of pony, y says long e. Thief and chief have ie. Keys has ey. We has just e.",
+"we": {"w": "chief", "hint": "Like thief: ie."}
 }
 ],
 "who": {
@@ -248,7 +251,7 @@ WSU({
 ],
 "c": "ponie",
 "right": 0,
-"why": "Long e at the end of a two-part word is often <b>y</b>. <b>pony</b>.",
+"why": "Long e at the end of pony is <b>y</b>. <b>pony</b>.",
 "pay": "Dovid used y at the end!",
 "hint": "Say po · ny. Which letter ends it?"
 },
@@ -305,7 +308,7 @@ WSU({
 "w": "thief"
 },
 "done": {
-"say": "I can spell long e teams!",
+"say": "I can spell long e words!",
 "pic": "/pics/ws-bg-park.webp",
 "alt": "A sunny park bench with balloons",
 "home": "Ask Ima or Abba to quiz you on the 10 words. Spell each one."
