@@ -186,8 +186,12 @@
     var surprise = !l.boss && R.pi % 2 === 1 && R.done === 2 && (cur.kind === 'set' || cur.kind === 'read');
     if (surprise) { var sh = (cur.h + 5) % 12 + 1; cur = { kind: 'set', h: cur.h, m: cur.m, sh: sh, sm: cur.m === 35 ? 20 : 35, surprise: true, ask: 'Set the watch to ' + cur.ans + '.',
       say: 'Oh no! The watch stopped. The station clock says ' + cur.ans + '. Set the watch.', ans: cur.ans }; }
+    /* rev3 7: on units stops the surprise is a visitor who needs help with the same job */
+    var visitor = !l.boss && !surprise && R.pi % 2 === 1 && R.done === 2 && /^(down|up|two)$/.test(cur.kind);
+    if (visitor) { cur.visitor = true; cur.say = 'A man at the stand needs help. ' + cur.say; }
     var m = $('.cc-main'); m.innerHTML = jobHtml(cur); S.wire(); pose(/^(set|later|read|long)$/.test(cur.kind) ? 'watch' : 'think');
     if (l.boss) { var dk = R.done / l.jobs; $('.cc-light').style.opacity = String(0.55 + dk * 0.4); }
+    if (cur.visitor) { S.banner('<b>Someone needs help!</b>'); K.sound('game-sfx-sparkle', 0.4); }
     if (cur.surprise) { S.banner('<b>The watch stopped!</b>'); K.sound('game-sfx-soft-miss', 0.4); }
     if (l.jobs - R.done <= RUSH && !R.rush) {   /* the last stretch of every stop: the car is coming (no timer: it comes one step a right answer) */
       R.rush = true; document.querySelector('.cc-root').classList.add('rush'); redrawTrail();
@@ -221,7 +225,10 @@
       if (watch) { $('.cc-card .cc-watch').classList.add('ok'); }
       $('.cc-card').classList.add('ok');
       R.done++; redrawTrail(); pose('yes'); K.sound('game-sfx-step', 0.5);
-      var wk = $('.cc-walk'); if (wk) { wk.classList.remove('hop'); void wk.offsetWidth; wk.classList.add('hop'); }   /* rev2 6: the boys jump on a right answer */
+      var wk = $('.cc-walk'); if (wk) { wk.classList.remove('hop'); void wk.offsetWidth; wk.classList.add('hop'); }
+      /* rev3 5: the scene pushes in a little on every right answer; on every 3 in a row the Rebbe and the boys cheer */
+      var rt = $('.cc-root'); if (rt) { rt.classList.remove('kick'); void rt.offsetWidth; rt.classList.add('kick'); }
+      if (S.streak && S.streak % 3 === 0) { pose('cheer'); if (wk) wk.classList.add('cheer'); K.sound('game-sfx-sparkle', 0.5); setTimeout(function () { var w2 = $('.cc-walk'); if (w2) w2.classList.remove('cheer'); }, 900); }   /* rev2 6: the boys jump on a right answer */
       if (first && quick) zoom();
       var shown = proof(cur);
       setTimeout(next, shown ? 2300 : first && quick ? 1500 : 1100);

@@ -6,7 +6,7 @@
 WSU({ perLevel: 5,
 scene: { pic: '/pics/ws6-sc-layout.webp', alt: 'The layout table: a big page with four blank columns',
  places: [ { x: 19, y: 34, w: 19, h: 12, top: true }, { x: 39.5, y: 34, w: 19, h: 12, top: true }, { x: 60.5, y: 34, w: 19, h: 12, top: true }, { x: 81, y: 34, w: 19, h: 12, top: true } ],
- at: { x: 78, y: 9, w: 28 },
+ at: { x: 50, y: 74, w: 40 },
  grows: { pieces: ['/pics/ws6-cut-photo.webp'], size: 6, n: 12, path: [[12,96],[88,96],0] } },
 shufPicks: true,
 guide: '/pics/guide-m68-gavriel-talk.webp',
