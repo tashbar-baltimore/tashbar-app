@@ -31,6 +31,7 @@ function v2LoopNote(token, sid, page, ev) {
   page = v2lClean_(String(page || '').replace(/^\/+|\.html$|\/$/g, ''), /^(games\/)?[a-z0-9-]+(\/[a-z0-9-]+)?$/);
   if (!page) throw new Error('Not allowed.');
   var skill = v2lClean_(ev.skill, /^[A-Za-z0-9._-]{2,60}$/), what = v2lClean_(ev.what, /^[A-Za-z0-9 ._'-]{1,60}$/);
+  if (kind === 'back' && skill && !v2bApproved_().some(function (a) { return a.id === skill || a.gameRung === skill; })) skill = '';   /* only a skill on the server's own list */
   if (kind === 'stuck') { var L = null; try { L = v2mLesson_(page); } catch (e) {} if (!L) throw new Error('Not allowed.'); skill = L.id; }   /* a lesson's own skill, from the server's list */
   return sgLock_(function () {
     var day = gcDay_(), now = gcNow_();
@@ -66,7 +67,7 @@ function v2lDue_(bid) {
   var today = gcDay_(), done = v2mState_(bid, 'CB'), ap = v2bApproved_(), out = [];
   v2mLedger_(bid).forEach(function (r) {
     var m = /^v2m:[^:]+:(.+):pass$/.exec(r.key); if (!m || !r.day) return;
-    var page = m[1], L = ap.filter(function (a) { return String(a.page || '').replace(/\.html$/, '') === page; })[0]; if (!L) return;
+    var page = m[1], L = ap.filter(function (a) { return String(a.page || '').replace(/\.html$/, '') === page; })[0]; if (!L || !L.game) return;   /* the comeback is played in its game */
     var d = v2lDays_(r.day, today), mine = done[page] || {};
     var w = V2L.WINDOWS.filter(function (x) { return d >= x && !mine[x]; }).pop();   /* the latest window past and not yet played (it covers an earlier one) */
     if (w != null) out.push({ page: page, title: String(L.title || page), skill: String(L.id), game: String(L.game || ''), rung: String(L.gameRung || ''), window: w, passed: r.day, days: d });

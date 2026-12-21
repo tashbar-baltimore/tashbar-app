@@ -267,9 +267,9 @@ units.forEach(({ g, n, U, newRule }) => {
   const seen = SEEN[g] = SEEN[g] || [];   /* the closest words come from this unit and the earlier units of the same book */
   const id = g === 2 ? 'WS' + n : 'G' + g + 'U' + n, words = [], groupOf = {};
   U.groups.forEach((g) => g.words.forEach((w) => { w = clean(w); if (w && words.indexOf(w) < 0) { words.push(w); groupOf[w] = gate(g.tap); } }));
-  /* review 4 (WS6): at Levels 6-8 a rhyme word becomes a reading item only when it holds the unit's root or ending (never hurt, phone) */
+  /* review 4 (WS6): at Levels 6-8 rhyme words never become reading items (letter matches let in master, feeling) */
   const rhy = []; (U.RHY || []).forEach((r) => [r[0]].concat(r[1] || []).forEach((x) => { x = clean(x); if (x && words.indexOf(x) < 0 && rhy.indexOf(x) < 0) rhy.push(x); }));   /* her rhyme words (fill, rag) */
-  const extra = (U.review || []).concat(U.heart || []).map((x) => clean(x[0])).concat(SPELLGATE[id] ? [] : g >= 6 ? rhy.filter((x) => U.groups.some((q) => q.blank && new RegExp(q.blank).test(x))) : rhy).filter((w, k, a) => w && words.indexOf(w) < 0 && a.indexOf(w) === k);
+  const extra = (U.review || []).concat(U.heart || []).map((x) => clean(x[0])).concat(SPELLGATE[id] ? [] : g >= 6 ? [] : rhy).filter((w, k, a) => w && words.indexOf(w) < 0 && a.indexOf(w) === k);
   extra.forEach((w) => seen.push(w)); words.forEach((w) => seen.push(w));
   const pool = Array.from(new Set(seen)), items = [], skip = (k, w) => BLOCK[id + ':' + k + ':' + w];
   /* read: every word of the unit (and its review and heart words) */
@@ -358,7 +358,7 @@ units.forEach(({ g, n, U, newRule }) => {
    the unit itself, so only one gate has the pile. Decoys rotate through the other pile, so every word is a wrong gate somewhere. */
 /* the question each pile asks (default 'Which word has <pile>?'); where a pile's letters sit inside the other pile's (s in sh, a in ar)
    the question says 'not'; a pile named by an example word never has that word as its answer (see the filter below) */
-const FINDASK = { 'G4U15:over': 'Which word starts with over?', 'G4U15:another first word': 'Which word does not start with over?', 'G4U21:double': 'Which word has a double letter?',  'WS26:closed': 'Which word has a short first vowel?', 'WS26:open': 'Which word has a long first vowel?', 'WS28:le': 'Which word ends with le?',
+const FINDASK = { 'WS8:c says s': 'Which word has a c that says s?', 'WS8:g says j': 'Which word has a g that says j?', 'G4U15:over': 'Which word starts with over?', 'G4U15:another first word': 'Which word does not start with over?', 'G4U21:double': 'Which word has a double letter?',  'WS26:closed': 'Which word has a short first vowel?', 'WS26:open': 'Which word has a long first vowel?', 'WS28:le': 'Which word ends with le?',
   'G1U6:blend': 'Which word starts with a blend?', 'G1U6:one sound': 'Which word starts with just one sound?', 'G1U7:s': 'Which word has s, not sh?', 'G1U15:a': 'Which word has a, not ar?', 'G1U16:ow (cow)': 'Which word has the sound in cow?', 'WS19:ear/ere': 'Which word has ear or ere?' };
 /* WS7 (game-mistakes G7c): Unit 26's closed words are all long and its open words short, so length told the answer; these wrong gates (never
    answers) even it out: two-beat words whose first beat is plainly open (ti-ger) or closed (cab-in) */

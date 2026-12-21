@@ -57,7 +57,7 @@
     if (rnd() < 0.5) { var s = a; a = b; b = s; }
     var r = a < b ? '<' : a > b ? '>' : '=', opp = a < b ? '>' : '<';
     var w = r === '=' ? ['<', '>'] : [opp, '='], m = r === '=' ? ['notSame', 'notSame'] : ['flip', 'same'];
-    return it('cmp', a + ' ? ' + b, 'Is ' + a + ' less than, equal to, or greater than ' + b + '?', r, w, m, { n1: a, n2: b, fixed: 1, hard: k === 2 || k === 4 || k === 1 || k === 6 });
+    return it('cmp', a + ' ? ' + b, 'Is ' + a + ' less than, equal to, or more than ' + b + '?', r, w, m, { n1: a, n2: b, fixed: 1, hard: k === 2 || k === 4 || k === 1 || k === 6 });
   });
 
   /* P4 (g2-math/pv4): 10 more, 10 less, 100 more, 100 less, even across a hundred */

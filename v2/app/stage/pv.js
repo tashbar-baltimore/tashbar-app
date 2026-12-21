@@ -284,6 +284,10 @@
     if (L.token) { document.body.classList.add('tok-pic'); PV.tok(); }
     STAGE.mount({ grower: L.grower, key: L.id });
     if (L.scene && !STAGE._sceneHook) { STAGE._sceneHook = true; var r0 = STAGE.right; STAGE.right = function () { r0.apply(STAGE, arguments); PV.sceneDraw(); }; }
+    /* F-LOOP step 4: opened by a game on its own (game-kit.js, ?sendback=<mistake>): only "learn it again", then back to the game */
+    var sb = /[?&]sendback=([^&]*)/.exec(location.search);
+    if (sb && window.parent !== window) { var sk = /[?&]sbskill=([^&]*)/.exec(location.search), sl = /[?&]sbline=([^&]*)/.exec(location.search);
+      PV.reteachFor({ mistake: decodeURIComponent(sb[1]), skill: sk ? decodeURIComponent(sk[1]) : '', line: sl ? decodeURIComponent(sl[1]).replace(/[<>]/g, '') : '' }, function () { try { window.parent.postMessage({ half: 'reteach-done' }, location.origin); } catch (e) {} }); return; }
     start();
   };
 
@@ -777,7 +781,7 @@
     }
     if (it.kind === 'rcut') {   /* cut a ribbon: stretch it to a length */
       var L = it.from || 1;
-      PV.show(sc, head + STAGE.say(it.say) + '<div id="rl2"></div><div class="hopbtns"><button class="trade" data-rc="-1">− 1 ' + (it.cm ? 'cm' : 'inch') + '</button><button class="trade" data-rc="1">+ 1 ' + (it.cm ? 'cm' : 'inch') + '</button></div><div style="text-align:right"><button class="trade" id="rck" style="font-size:22px;padding:12px 26px">Cut it</button></div>');
+      PV.show(sc, head + STAGE.say(it.say) + (it.show || '') + '<div id="rl2"></div><div class="hopbtns"><button class="trade" data-rc="-1">− 1 ' + (it.cm ? 'cm' : 'inch') + '</button><button class="trade" data-rc="1">+ 1 ' + (it.cm ? 'cm' : 'inch') + '</button></div><div style="text-align:right"><button class="trade" id="rck" style="font-size:22px;padding:12px 26px">Cut it</button></div>');
       var drawR = function () { $('#rl2').innerHTML = PV.ruler(0, L, { color: it.color, cm: it.cm }); };
       $$('[data-rc]').forEach(function (b) { b.onclick = function () { L = Math.max(1, Math.min(it.cm ? 30 : 12, L + +b.dataset.rc)); STAGE.tone([[400 + L * 30, .04, .06, 'sine']]); drawR(); }; });
       $('#rck').onclick = function () { finish(L === it.n, L, $('#rck'), (typeof it.why === 'function' ? it.why(L) : it.why) || ('This ribbon is ' + L + (it.cm ? ' cm' : ' inches') + '. We need ' + it.n + '.')); };   /* why may be a function of the length he cut (show its real result) */
@@ -1196,6 +1200,7 @@
         $$('[data-sb]').forEach(function (b) { b.onclick = function () { if (selS < 0) { PV.info('Tap a card first.'); return; } place[selS] = +b.dataset.sb; selS = -1; STAGE.tone([[700, .05, .08, 'triangle']]); drawSo(); }; });
         $('#sok').onclick = function (e) { if (place.indexOf(-1) >= 0) { PV.info('Put every card in a pile.'); return; }
           var ok = it.cards.every(function (c, i) { return place[i] === c[1]; });
+          if (ok) $$('[data-sr]').forEach(function (b) { var c = it.cards[+b.dataset.sr]; if (c && c[2]) b.innerHTML = c[2]; });   /* a card with a gap (Word Study) shows its whole word once sorted right */
           finish(ok, place.slice(), e.currentTarget, it.why); };
       };
       PV.show(sc, head + STAGE.say(it.say) + (it.show || '') + '<div class="sortw" id="sow"></div>');
@@ -1234,7 +1239,7 @@
         it.right = wo.map(function (x) { return x[1]; }).indexOf(it.right); it.opts = wo.map(function (x) { return x[0]; }); it._sh = true; }
       var cards = it.kind === 'who' ? it.opts.map(function (o, i) { return '<button class="card" data-c="' + i + '">' + (o.pic ? '<img src="' + o.pic + '" alt="' + o.name + '">' : '') + '<small>' + o.name + ' says</small><b>' + o.say + '</b>' + PV.hearBtn(o.name + ' says: ' + o.say) + '</button>'; })
         : it.opts.map(function (n, i) { return '<button class="card" data-c="' + i + '"><b class="num">' + n + '</b></button>'; });
-      PV.show(sc, head + STAGE.say(it.say) + (it.show || '') + '<div class="cards" style="margin-top:14px">' + cards.join('') + '</div>');
+      PV.show(sc, head + STAGE.say(it.say) + (it.show || '') + '<div class="cards' + (it.kind === 'who' ? ' who' : '') + '" style="margin-top:14px">' + cards.join('') + '</div>');
       $$('[data-c]').forEach(function (b) { b.onclick = function () { var i = +b.dataset.c, ok = i === it.right; b.classList.add(ok ? 'pick' : 'nope'); finish(ok, i, b, it.why); }; });
       PV.wireHear();
       return;

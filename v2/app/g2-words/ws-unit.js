@@ -18,7 +18,7 @@
     w = w.toLowerCase();
     var t = w.match(TEAMS ? (OWN[w] ? TEAMS : BROAD) : /tch|dge|ck|ll|ss|ff|sh|ch|th|ng(?!e$)|wh|ph|[a-z]/g), s = t.join(' · ');
     if (/[aeiou][^aeiou]e$/.test(w) && !/(ee|ea|oa|ai|oo)[^aeiou]e$/.test(w) && t[t.length - 1] === 'e') s = t.slice(0, -1).join(' · ') + ' + silent e (it makes ' + w.match(/([aeiou])[^aeiou]e$/)[1] + ' say its name)';
-    if (/x/.test(w)) s += ' · x says /ks/';
+    if (/x/.test(w)) s += ' · x says k and s';
     return s;
   };
   /* PIC: word pictures from the storybook order WS-WORDS-1 (docs/art-orders/WS-WORDS-1.md), written out in full so the 2.0 build copies them; one line per unit that first uses them; each checked against every unit's sentence (G4 U13-14 turn badge off); all 152 in, 2026-12-16 */
@@ -149,7 +149,7 @@
       var seen = {};   /* never two cards that look the same (?judge for prejudge and misjudge: WS5 review 3) */
       G.forEach(function (g) { var k = 0; shuffle(g.words).forEach(function (w) { if (k >= per) return; var c = cardOf(w).replace(/data-wssay="[^"]*"/g, ''); if (seen[c]) return; seen[c] = 1; ws.push(w); k++; }); });
       ws = shuffle(ws).slice(0, n);
-      return { kind: 'sort', say: say || C.sortSay || 'Sort the words.', show: tapHear || undefined, bins: G.map(function (g) { return g.bin; }), places: SCN && SCN.places && SCN.places.length === G.length ? SCN.places : undefined, cards: ws.map(function (w) { return [cardOf(w), gOf(w)]; }),
+      return { kind: 'sort', say: say || C.sortSay || 'Sort the words.', show: tapHear || undefined, bins: G.map(function (g) { return g.bin; }), places: SCN && SCN.places && SCN.places.length === G.length ? SCN.places : undefined, cards: ws.map(function (w) { return [cardOf(w), gOf(w), '<b>' + w + '</b>']; }),   /* [2]: the whole word, shown once he sorts right */
         why: G.map(function (g) { var f = ws.filter(function (w) { return g.words.indexOf(w) >= 0; }); return f.length ? g.tap + ': <b>' + f.join(', ') + '</b>' : ''; }).filter(Boolean).join('. ') + '.',
         short: 'Sort ' + ws.join(', '), ansText: G.map(function (g) { return g.tap; }).join(' | ') }; };
     /* her "compare vowel sounds" / "find the pattern": tap every word of one group */
