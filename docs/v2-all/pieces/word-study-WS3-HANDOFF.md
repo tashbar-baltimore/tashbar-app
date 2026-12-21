@@ -66,3 +66,5 @@
 ## Checks
 - `python3 docs/v2-all/program/mk.py` (rows into data.js).
 - Per lesson, once built: `node docs/v2-all/program/mistakes.js g3-words/wsN`; `python3 docs/v2-all/program/audit.py`; `G2ONLY=g3-words/wsN node v2/tests/g2-math-pv.js`; look at 1366x768 and 390x844.
+
+- 2026-12-21 11:27 UTC, check-in 3 of 3 (the last): no WS3-1 or WS3-2 pictures in the Art Inbox or on issue #1489. No more check-ins are scheduled; the art is still waited for. Whoever sees it arrive: follow "the exact next step" above.
