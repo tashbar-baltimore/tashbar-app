@@ -48,7 +48,12 @@
         r('K-R9', 'Blend s a t p', 'k-read/r9', 'K ABC Unit 2'), r('K-R10', 'The sound i', 'k-read/r10', 'K ABC Unit 3: i'),
         r('K-R11', 'The sound n', 'k-read/r11', 'K ABC Unit 3: n'), r('K-R12', 'The sound m', 'k-read/r12', 'K ABC Unit 3: m'),
         r('K-R13', 'The sound d', 'k-read/r13', 'K ABC Unit 3: d'), r('K-R14', 'Sound boxes', 'k-read/r14', 'K ABC Unit 3'),
-        r('K-R15', 'Review A', 'k-read/r15', 'K ABC Review A')
+        r('K-R15', 'Review A', 'k-read/r15', 'K ABC Review A'),
+        r('K-R16', 'The sound g', 'k-read/r16', 'K ABC Unit 4: g'),
+        r('K-R17', 'The sound o', 'k-read/r17', 'K ABC Unit 4: o'),
+        r('K-R18', 'The sound c', 'k-read/r18', 'K ABC Unit 4: c'),
+        r('K-R19', 'The sound k', 'k-read/r19', 'K ABC Unit 4: k'),
+        r('K-R20', 'The sound e', 'k-read/r20', 'K ABC Unit 4: e')
       ],
       Kriyah: 'kingdom'
     },

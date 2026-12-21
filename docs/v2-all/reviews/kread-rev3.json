@@ -1,0 +1,26 @@
+{"reviewer":"fresh reviewer 3","date":"2026-12-20","looked":"48 (45 at 1366x768: teach1, practice, check for r1-r15; 3 at 390x844: r4, r9, r14)",
+"scores":{
+"r1":{"correct":5,"words":4,"feel":4,"pair":4,"fit":4,"notes":"Sleds 1-2-3 with numbered drop spots, pictures heard by speaker. Real scene, he acts on it. Sign board stays blank. 'Start on the left' ok."},
+"r2":{"correct":5,"words":4,"feel":3,"pair":4,"fit":4,"notes":"Check puts cards into hutch boxes (good). Practice is 'tap every picture that rhymes' on a blank list: the scene sits unused. Feel 3: practice screen is a 6-card tap grid with a hidden Check button below the fold; change: drop each rhyming card into the hutch box so the scene fills."},
+"r3":{"correct":5,"words":4,"feel":4,"pair":4,"fit":4,"notes":"Barn doors 1/2/3 claps: cards go on places. Check is a tap-grid with the barn idle, but acceptable."},
+"r4":{"correct":5,"words":4,"feel":3,"pair":4,"fit":4,"notes":"Check is sorting on plates (good). Practice 'tap every picture that starts like sun' leaves the plates empty; Check button off-screen at 768 and on phone. Change: make practice put the matching cards on the plates."},
+"r5":{"correct":5,"words":4,"feel":3,"pair":4,"fit":4,"notes":"Practice sorts onto boats (good). Check is 'tap every letter' among s z a e s s on a dock scene that does nothing, a plain tapping grid. Change: drag the letter onto the flag/boat that holds the picture so the scene grows."},
+"r6":{"correct":5,"words":4,"feel":3,"pair":4,"fit":4,"notes":"Same as r5: check is a tap-the-letter grid (e a d a a o) with the bakery stands idle. Change: letter cards placed on the cake stands next to the picture."},
+"r7":{"correct":5,"words":4,"feel":3,"pair":4,"fit":4,"notes":"Same as r5/r6 on the sled scene; sleds reused from r1."},
+"r8":{"correct":5,"words":4,"feel":3,"pair":4,"fit":4,"notes":"Practice puts cards on baking trays (good); check is letter-tap grid with b/p/q/g look-alikes, scene idle."},
+"r9":{"correct":5,"words":4,"feel":3,"pair":2,"fit":2,"notes":"Skill is blending sounds into a word. Teach and practice (read at/sap/sat) fit, but the check screen asks 'does it start like sun or tent', a first-sound sort. The check does not test blending. Practice cards are ears only, good. Change: check should use the same read-the-word-card sort with 6 new words."},
+"r10":{"correct":5,"words":4,"feel":3,"pair":4,"fit":4,"notes":"Practice puts cards on mirror notes (good); check is idle letter-tap grid (i i l j r i)."},
+"r11":{"correct":5,"words":4,"feel":3,"pair":4,"fit":4,"notes":"Practice onto doors (good); check idle letter-tap. Blank sign board unused."},
+"r12":{"correct":5,"words":4,"feel":3,"pair":4,"fit":4,"notes":"Practice onto plates (good); check letter-tap on idle kitchen; kitchen scene reused from r4."},
+"r13":{"correct":5,"words":4,"feel":3,"pair":4,"fit":4,"notes":"Practice into hutch boxes (good); check letter-tap on idle hutch; hutch reused from r2. b/d/p/q look-alikes is a fair test."},
+"r14":{"correct":5,"words":4,"feel":3,"pair":2,"fit":3,"notes":"Teach and practice put a word on 2-box or 3-box rows (good, uses scene). Check asks 'Read each word, put it on its word' (dad/sit/nap), a blend task, not the skill 'hear each sound'. Check button below 768 in practice. Change: check should use the same 2-or-3 box sort with new words."},
+"r15":{"correct":5,"words":3,"feel":3,"pair":2,"fit":2,"notes":"Today says 'I can read and build words with 8 letters' but practice/check are only first-sound sorts and apple tap; no word is read or built. Teach screen renders scrolled (header cut off). Check button cut off at 768. Change: practice and check should read/build words with the 8 letters on the barn doors."}
+},
+"top_fixes":[
+"r9, r14, r15: check does not match the lesson skill (r9 and r15 test first sounds, r14 tests reading). Make each check use the same maker as the rung's practice.",
+"r5-r13 check: 'tap every letter' grid beside an idle scene is a tapping game, so feel stays 3. Make him put each letter card on a place in the scene (boat, plate, door) so it grows, as the practice already does.",
+"r2, r4, r15 practice: tap-the-pictures with unused scene; move to place cards on the scene.",
+"Check button falls below the fold at 1366x768 on 5- and 6-card screens (r2, r4, r14, r15) and on phone; shrink cards or pin Check.",
+"Scene reuse: sleds r1/r7, kitchen r4/r12, hutch r2/r13; boys at 5 see the same scene across lessons.",
+"r15 teach screen opens scrolled with the title cut off; reset scroll to top."
+]}

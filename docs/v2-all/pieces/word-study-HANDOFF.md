@@ -45,3 +45,12 @@
 - Open: the i pictures (ink, inchworm, iguana) may be named another way; KR-1 has more i pictures? (no: add some in the next order). On a phone the Check button sits just under the fold on letter finds (page scrolls).
 - NEXT for feel: the scene must grow with each right answer in a way a 5-year-old sees (e.g. each right picture walks onto the scene); then review 3.
 - Picture order WS1-2 (30 cards for G1-R22 two-part words and G1-R23 endings) SENT 2026-12-20.
+
+### 2026-12-21: review 3, no pet dogs, K ABC Unit 4, K-R16..R20
+- Review 3 (`reviews/kread-rev3.json`, 48 screenshots): all answers right; feel 3 where acts were tap grids. Fixed: every K act now places cards on the scene (new makers three, hearSort, letterSort, shapeSort; rhyme and claps are sorts only; warm-ups too); checks of blend, boxes and review test their own skill.
+- School rule 2026-11-28 (no pet dogs or puppies in K-2): dog gone from K reading (d key is duck), from Grade 1 Word Study (ws1, ws3, ws4, ws11, ws12, ws16, ws16b) and K ABC Unit 4. Grade 2 (WS2's seat) still has "The dog can wag its tail" (g2 ws1) and "Do most dogs bark?" (ws13): told in STATUS.
+- K ABC Unit 4 (g o c k ck e) brought in from `claude/v2-k-abc-unit4` (quiet since 2026-11-27); merge kept the calm index and the no-dog lists.
+- K-R16..K-R20 BUILT: letters g, o, c, k, e; game halves the Unit 4 sound hunts. c and k never go against each other (same sound).
+- Banned pictures (two names): soup, noodles, cap, bun, dish, mitten, cup, top, faucet, cupcake, alligator, dog, gift, ox, ink.
+- Checks: mistakes k-read 20 lessons 0 found; all 20 played to Done at 1366 and 390: 40 oks, 0 fails.
+- NEXT: review 4 of K-R1..R20; then K-R21+ (u r h b f l) when KR-1 pictures and K ABC Unit 5 exist; G1-R22/R23 when WS1-2 pictures arrive.
