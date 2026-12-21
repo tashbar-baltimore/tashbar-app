@@ -36,15 +36,97 @@ Fixed after it (2026-12-20):
 - Daily session: 5 runs a day, then "That is today's river" and only the map (FOCUS 2.4). Which look-alike caught him: P.slips
   (localStorage `riverrun1`), for F-LOOP F7 to send to the teacher's view.
 
+## Review 2 (docs/v2-gallery/reviews/river-rev2.json): NOT DONE, scores 3,3,4,3,4,4,3,4,3,4,3; pairs 3,4,3,3
+Bank: all items right, every why true. Fixed after it (2026-12-20):
+- each run climbs easy -> hard (bank items carry h 1-3; game.js pickRun takes a third of each, in order);
+- the same mistake twice teaches THAT mistake (help.js TEACH per level:slip) plus "This one: <rule>";
+- W1 compares only efr5's kinds (one bottom a multiple of the other); mirror channels gone; near channels vary sides (G3c clean);
+- W3 thousandths ropes and 0.5 = 0.50; W4 take away with mixed numbers, at most 10 adds + 5 takes per bottom;
+- words: no "times", no ÷ in W2, no "shot the rapids"/"pushed"/"decide", "1 mark", same-bottom compare line;
+- the gorge: rock walls close in, light darker; the harbour shul on the 3D horizon, nearer with progress; lanterns keep clear of boards.
+Still open: "no lesson opens the game" (half.js lines come only after the level passes review: the rule); recorded voices (9);
+painted scenery (4) and the painted map (8) wait on GAME-RIVER-1; one surprise per level (7).
+
+## Review 3 (docs/v2-gallery/reviews/river-rev3.json): NOT DONE, scores 3,4,4,3,4,4,3,4,3,4,3; pairs 3,4,3,3
+Fixed after it (2026-12-20):
+- W4: take away that breaks a whole (2 1/4 − 3/4), sums within 1 on a 0-1 rope;
+- W3: no mirror channels; thousandths on a 0.x-0.x+1 hundredths rope with swapped-digit look-alikes;
+- W1: multiply lines only; compare ropes cut in the biggest bottom;
+- the map ends the day after 5 rides (not when sent from a lesson);
+- the twin rope is gold;
+- revealed boards get their own heights when close;
+- words: flood/keeper opening lines, level and payoff lines, plain trick names, "Pick the right number", map stop names.
+Still open: W4 finale scene and painted backdrop (art: GAME-RIVER-1); recorded voices; lesson picture on the same slip twice.
+
+## Review 4 (docs/v2-gallery/reviews/river-rev4.json): NOT DONE, scores 3,4,4,3,4,4,3,4,3,4,3; pairs 4,4,4,3
+Fixed after it (2026-12-20):
+- W4 take-away from a mixed number in afr5's words ("change it to a fraction first"), right lines whole;
+- W2 boards: each wrong board has its own line; "You need 3 tenths";
+- the question stays up during a miss;
+- each stretch its own place (W2 the old lock gates, W3 an eagle, W4 the town's houses: library models);
+- each level's payoff its own scene (focus on the harbour painting: the boat, the water steps, the shul, the whole harbour);
+- end card "12 ropes right"; plain first hint.
+Still open: recorded voices (9); painted scenery/finale/map (art order GAME-RIVER-1); the teacher's view of the look-alikes (F-LOOP F7).
+
+## Review 5 (docs/v2-gallery/reviews/river-rev5.json): scores 3,4,4,3,4,4,4,4,4,4,4; pairs 4,4,4,4 (fun and feel 4)
+Fixed after it (2026-12-20):
+- each channel is one gold arch;
+- "Show me how" draws this rope (marks, the right place green, his choice red);
+- the gorge walls close in rope by rope;
+- bigger boards in the mist on phones;
+- no sevenths or ninths;
+- take-away ropes 0 to 1;
+- best streak capped at the ropes;
+- hints match the rope kind; item 76 line fixed.
+Under 4 and waiting on art (GAME-RIVER-1): story (its own finale and on-the-way paintings) and graphics (painted backdrop).
+Also waiting: the teacher's view of P.slips waits on F-LOOP F7.
+
+## Review 6 (docs/v2-gallery/reviews/river-rev6.json): 3,4,4,3,4,4,4,4,4,4,4; pairs 4,4,4,4
+Story (1) and graphics (4) are the two points under 4: story waits on art; graphics' code part (boards on the phone) fixed after it.
+Done since: half.js lines g4-math/efr5 mix5 dec5 afr5 -> river W1-W4 (dec5 moved from the Harbour Pilot); GAMES 'river'.
+Chapter 2 The Middle River BUILT (bank W5 ufr6 61 ropes, W6 mfr6 41, W7 dfr6 37; all answers checked; game-mistakes clean; moods c5-c7;
+cargo: wood for the new aron; How to do it + per-mistake teaching). NOT yet reviewed; no half.js lines for g5 yet.
+
 ## Next step (exact)
-1. Fresh review 2 (a NEW reviewer, not review 1's) -> `docs/v2-gallery/reviews/river-rev2.json`; fix every point under 4.
-2. Still open from review 1: voice lines are the browser voice (no recordings: ingredient 9), Sefer Torah on deck (needs a model or
-   picture: ask in the next kit), painted river map/title/payoffs wait on order GAME-RIVER-1.
-3. When every point is 4+: `half.js` lines for g4-math/efr5 (W1), mix5 (W2), dec5 (W3), afr5 (W4) and the GAMES entry 'river';
-   then chapter 2 (ufr6 mfr6 dfr6), chapter 3 (adec5 mdec6 dec7), chapter 4 (fdp7 dec8, then g3 frac and g6-8 integers).
-4. Picture kit GAME-RIVER-1 (8 pictures) SENT by email 2026-12-20 (`docs/art-orders/GAME-RIVER-1.md`). When they arrive in the Art
-   Inbox: check each against the order, add to art/ with catalog rows, swap the stand-ins in game.js (PIC), world.js (pano, buoy
-   texture), map screen on game-river-map.
+00. Review 9 (W0 + chapters 2-5, `river-rev9.json`): no wrong number anywhere; ingredients 3,4,4,3,4,4,3,4,4,3,3; pairs W0 3, W5-W8 4,
+   W9 3, W10 3, W11 4, W12 3, W13 4, W14 4, W15 3, W16 2. FIXED after it: W16 rat8b's decimal x decimal (-0.5 x (-0.4) = 0.2, the
+   1-place slip), decimal / decimal, jumps below zero on the rope, "Different signs: minus."; W0 tenths slip has its own card
+   (W0:tcount), hundredths on a 0-0.1 rope, "1 tenth"; W9 "1 jump", its own lines, share on the rope (4.8 / 4); W10 "1 part"; W12
+   own lines; W14 divide on the rope; W15 different bottoms below zero (-3/4 + 1/2). Sea pictures ordered: GAME-RIVER-3 (SENT 2026-12-21).
+   NOT done: W12 ropes in hundredths (1/3 is never on a hundredths cork, so the spot rule refuses it; it is on a rope cut in 30ths),
+   pick ropes still long after the reveal when the point slips are far apart (that distance IS the mistake), a new play per chapter.
+   2026-12-21 later: the rest of rev9's asks done: W0 money swap ($5.02 for $2.05; 45 cents is not $4.50); W10 "That is times." lines and a halves rope (Count the halves in 3: 3 / 0.5 = 6); W12 "0.3 is 3/10." lines, 0.16 for 1/6 is 'stop'; W15
+   answers simplified (-2/4 = -1/2); W9 "4.5 has 1 place. You need 2.", "12 is too big. 4.8 / 4 is about 1.", 0.45 x 10 on a 0-5 rope;
+   W14 drops "That is -9. 4 drops of 3 is -12." game-mistakes clean (767 items).
+   NEXT: screens (scratch rev12) and a fresh review (rev10) of the levels under 4: W0, W9, W10, W12, W15, W16.
+
+0. Review 8 (chapters 2-4, `river-rev8.json`): ingredients 3,4,4,2,4,4,3,4,4,1,3; pairs W5 4, W6 4, W7 4, W8 3, W9 1, W10 1, W11 1, W12 1.
+   The 1s came from a real bug: fit() wrote pick-rope boards with 0 places (2.5 showed as 3). FIXED: boards only at 0, middle, end,
+   each with its own places; W11 2.5/100 and 1/40 boards gone; W8 5 - 1.3 = 4.3 slip; "1 tenth"; W11 compare lines; new ropes that
+   are the model: W9 jumps of a decimal (0.4 x 3 on 0-2 cut in tenths), W10 3 parts of 0.2 (rope 0-0.2 cut in 10), W11 decimals on
+   the percent rope, W12 1/3 just past 0.33 (rope cut in thirtieths). NOT done from rev8: How to do it built from the rope's own numbers
+   (it shows the rope picture, the TEACH lines are per mistake), pick boards above the arches in the gorge, a new play per chapter
+   (ingredient 7). NEXT: screens (scratch rev10 = chapter 5, rev11 = W0/W9/W10/W12) and ONE fresh review of W0 + chapters 2-5 -> rev9.
+   W0 = g3-math/dec3 (tenths, hundredths, money with a point), first level of chapter 1.
+1. Review 7 (chapter 2): all its changes done except the How to do it card and a new rope kind.
+2. Chapters 3 and 4 are BUILT (W8 adec5, W9 mdec6, W10 dec7; W11 fdp7, W12 dec8; 12 levels, 566 items, game-mistakes clean, chk PROBS []).
+   W12 writes repeating decimals with the bar (0.3 with a combining overline, as dec8 does). Cargo stand-ins: oil barrels (c3), sefarim
+   boxes (c4). Next: screens of chapter 2 again + chapters 3-4, then ONE fresh review of chapters 2-4 -> river-rev8.json; fix under 4;
+   then half.js: ufr6 mfr6 dfr6 -> W5 W6 W7, adec5 mdec6 dec7 -> W8 W9 W10, fdp7 dec8 -> W11 W12 (move them off the Harbour Pilot,
+   as dec5 was), and `node v2/tests/half.js`.
+3. Chapter 5 "The Open Sea" is BUILT (below zero; ropes with 0 in the middle): W13 int7a (add, take away = add the opposite, the
+   biggest below zero), W14 int7b (drops on the rope, times and divide signs), W15 rat8a (decimals and fourths below zero), W16 rat8b
+   (decimals, fractions times wholes, divide fractions, signs). Slips from the lessons: added the sizes, kept the wrong sign, took away
+   instead of adding the opposite, times-not-plus, divided instead of times, did not flip. bank text writes the real minus (U+2212);
+   help.spoken says "negative" for a minus before a number. Checks: scratch chk5.js bad 0 long 0, game-mistakes clean (16 levels, 655).
+   Still to review (rev9). half.js after it passes: int7a int7b rat8a rat8b -> W13-W16 (now on sky-bridges). Then g3-math/dec3 (its own
+   level) and g4-math/neg5 (temperatures below zero) if it fits.
+4. Art: GAME-RIVER-1 and GAME-RIVER-2 ARRIVED (brought into art/ on claude/v2-all by the art lane: cde41d48d, f5c0456be, c9d0c452a).
+   2026-12-21: put in the game: title, the 3 opening scenes (open-1 shul waiting, open-2 flood, open-3 dock), the map backdrop,
+   a painting per level payoff (pay-c1..c4 at the chapter ends, the timber yard for W5, parts of the title painting between), the
+   painted float texture on every cork, the far-hills strip round the horizon, and the wood/oil/books cut-outs on the deck.
+   GAME-RIVER-3 (sea: pano, pay-c5, sea-open; SENT 2026-12-21) not arrived: W16 uses pay-c1 until pay-c5 comes.
+5. Still waiting: recorded voices; the teacher's view of P.slips (F-LOOP F7).
 
 ## Chapter 1 plan (decided 2026-12-20)
 **Name: The River Run.** Folder `v2/app/games/river/` (bank.js, help.js, world.js, game.js, river.css, index.html), built like Snowline

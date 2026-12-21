@@ -10,7 +10,7 @@
   var R = G1M.rnd, BG = G1M.big, Y = YARD;
   var $ = function (s) { return document.querySelector(s); }, $$ = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
   var PIC = { end: '/pics/g1-sukkah-p7.webp', endAlt: 'Abba, Shmuli, Eli and Zeidy eat soup in the sukkah with challah, chicken and salads on the table' };
-  var SL = Y.tray(10, 22, 66, 9.4, 15), PILE = { src: Y.PUMPKIN, x: 88, y: 86, w: 10, label: 'the pumpkin pile: put one pumpkin' };
+  var SL = Y.tray(10, 22, 66, 9.4, 15), PILE = { src: Y.PUMPKINS, x: 88, y: 86, w: 10, label: 'the pumpkin pile: put one pumpkin' };
   var UNDER = Y.trayBox(22, 66, 9.4, 15, '', 8);
   var W = function (a, b, add) { return add ? a + ' and ' + b + ' more make <b>' + (a + b) + '</b>.' : a + ' take away ' + b + ' leaves <b>' + (a - b) + '</b>.'; };
   /* the engine's put or take (one way only), for the watch-me and together screens */

@@ -1,6 +1,8 @@
 /* v2/app/g8-math/data9.js: Level 8 Math, box plots and spread (MATH.STAT.L09.01 on the map; 6.SP.4-5 / 7.SP.3-4, Pre-Algebra ch. 12).
    I can make a box plot and tell which data is more spread out. Builds on g6-math stat7 (mean, median, mode).
-   Story: Yehuda and Dovid grow seedlings in two beds, one in the sun and one in the shade, and measure them in cm.
+   Story (scene mode, 2026-12-21): on the building site, boys stack bricks for the new hall's wall. Each stack is a number; he sorts the
+   stacks and taps the middle one (the median), then stands them on the long board at their numbers and taps Q1 and Q3, and the box
+   plot draws above them. Lesson shape TEACH-PRACTICE-DEEPEN 1b (a game follows): no big moment, oops or mixed review.
    Model (traditional, RULES 18): sort the data; the median is the middle; the lower quartile Q1 is the median of the lower half and
    Q3 of the upper half (the middle number left out); the box plot shows min, Q1, median, Q3, max; range = max − min; the
    interquartile range IQR = Q3 − Q1 is the spread of the middle half; a bigger IQR is more spread out.
@@ -13,7 +15,9 @@
    Who's right? turn: Avrumi (vol9 Yehuda). Oops: Tzvi. */
 (function () {
   var lastR = {}, R = function (a, b) { var v, k = a + ',' + b; do { v = PV.rnd(a, b); } while (b > a && v === lastR[k]); lastR[k] = v; return v; }, B = G4.big;
-  var PIC = { scene: '/pics/core-math-stat0501-today.webp', alt: 'A boy measures seedlings with a ruler while his friend marks Xs on a clipboard',
+  var PIC = { scene: '/pics/m2-site-bg.webp', alt: 'A sunny building site beside a brick shul: the first walls of a new hall, bricks, boards and a cement mixer',
+    done: '/pics/m2-site-hall-done.webp', doneAlt: 'The new hall finished, with a tiled entrance, and men and boys at the door in the evening light',
+    binyamin: '/pics/core-c45-cast-binyamin.webp',
     avrumi: '/pics/core-c45-cast-avrumi.webp', tzvi: '/pics/core-c45-cast-tzvi.webp', dovid: '/pics/core-c45-cast-dovid.webp', yehuda: '/pics/core-c45-cast-yehuda.webp' };
   var Bs = function (t) { var n = t.replace(/<[^>]*>/g, '').length; return B('<span style="font-size:' + (n > 22 ? '.52' : n > 16 ? '.6' : '.68') + 'em;white-space:nowrap">' + t + '</span>'); };
   var Q = '<span style="color:#e0452b">?</span>';
@@ -36,18 +40,82 @@
     for (var v = 0; v <= 30; v += 1) ax += '<line x1="' + X(v) + '" y1="' + (v % 5 ? 53 : 50) + '" x2="' + X(v) + '" y2="56" stroke="#5a3a1a" stroke-width="' + (v % 5 ? 1 : 2) + '"/>' + (v % 5 ? '' : '<text x="' + X(v) + '" y="72" text-anchor="middle" font-size="12" fill="#5a3a1a">' + v + '</text>');
     return '<div style="text-align:center">' + (name ? '<div style="font-weight:700;margin-top:2px">' + name + '</div>' : '') + '<svg width="300" height="78" viewBox="0 0 300 78" style="max-width:82vw;height:auto" role="img" aria-label="a box plot: min ' + f[0] + ', Q1 ' + f[1] + ', median ' + f[2] + ', Q3 ' + f[3] + ', max ' + f[4] + '">' + h + ax + '</svg></div>'; };
   var NM = { 0: 'smallest', 1: 'Q1', 2: 'median', 3: 'Q3', 4: 'biggest' };
+  /* ---- brick stacks on the yard (scene mode, 2026-12-21). Seven boys each stack bricks for the hall wall; a stack's height is its
+     number (1..12 bricks). Sort: the stacks stand in a row in the order they were made; he taps them short to tall and each one moves
+     to the next place on the left, so the row ends up sorted, then he taps the middle stack (the median). Box: the stacks stand on the
+     long board at their own number (the board is the number line, 0..13); he taps the Q1 stack, then the Q3 stack, and the box plot
+     draws above them: the box over the middle half, the red median line, whiskers to the smallest and the biggest. ---- */
+  var BRICK = '/pics/m2-cut-brick.webp', BOARD = '/pics/m2-cut-board.webp', ASP = 619 / 1100, BW = 5.4, STEP = 3.5, BASE = 82, BY = 20;
+  var $ = function (s) { return document.querySelector(s); }, $$ = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
+  var VX = function (v) { return 8 + v * 84 / 13; }, SX = function (i, n) { return 50 + (i - (n - 1) / 2) * Math.min(12, 84 / n); };
+  /* o = { stacks: [[value, x, mark]], tap: true, axis: true, box: { f: five numbers, upto: 0..3 } } ; mark: '', 'gold', 'blue', 'dim' */
+  var yard = function (o) { var h = '<div style="position:absolute;left:2%;top:3%;width:96%;height:94%;border-radius:18px;background:rgba(255,250,235,.62);pointer-events:none"></div>';
+    h += '<img src="' + BOARD + '" alt="" style="position:absolute;left:4%;top:' + (BASE - 3.5) + '%;width:92%;height:14%;object-fit:fill;filter:drop-shadow(0 2px 2px rgba(0,0,0,.4));pointer-events:none">';
+    if (o.axis) for (var v = 0; v <= 13; v++) h += '<div class="pv-dax" style="left:' + VX(v) + '%;top:' + (BASE + 9) + '%">' + v + '</div>';
+    var bh = BW / ASP;   /* the brick picture's box height, in % of the scene's height */
+    o.stacks.forEach(function (s, i) { var v = s[0], x = s[1];
+      for (var b = 0; b < v; b++) h += '<img src="' + BRICK + '" alt="" style="position:absolute;left:' + (x - BW / 2) + '%;top:' + (BASE - bh * .78 - b * STEP) + '%;width:' + BW + '%;pointer-events:none' + (s[2] === 'dim' ? ';opacity:.45' : '') + '">';
+      var top = BASE - bh * .78 - (v - 1) * STEP - 6;
+      h += '<div class="pv-dlab' + (s[2] ? ' ' + s[2] : '') + '" style="left:' + x + '%;top:' + top + '%">' + v + '</div>';
+      if (o.tap) h += '<button class="pv-dst" data-st="' + i + '" aria-label="the stack of ' + v + '" style="left:' + (x - BW / 2 - .6) + '%;top:' + (top - 3) + '%;width:' + (BW + 1.2) + '%;height:' + (BASE + 3 - top) + '%"></button>'; });
+    if (o.box) { var f = o.box.f, u = o.box.upto, Y = BY;
+      if (u >= 1) h += '<div class="pv-dbx" style="left:' + VX(f[1]) + '%;top:' + (Y - 5) + '%;height:10%;width:0;border-left:4px solid #2f6fc0"></div>';
+      if (u >= 2) h += '<div class="pv-dbx" style="left:' + VX(f[1]) + '%;top:' + (Y - 5) + '%;height:10%;width:' + (VX(f[3]) - VX(f[1])) + '%;background:rgba(120,180,240,.45);border:4px solid #2f6fc0"></div>';
+      if (u >= 3) h += '<div class="pv-dbx" style="left:' + VX(f[0]) + '%;top:' + Y + '%;width:' + (VX(f[1]) - VX(f[0])) + '%;border-top:3px solid #2b2b2b"></div><div class="pv-dbx" style="left:' + VX(f[3]) + '%;top:' + Y + '%;width:' + (VX(f[4]) - VX(f[3])) + '%;border-top:3px solid #2b2b2b"></div>' +
+        '<div class="pv-dbx" style="left:' + VX(f[0]) + '%;top:' + (Y - 3) + '%;height:6%;border-left:3px solid #2b2b2b"></div><div class="pv-dbx" style="left:' + VX(f[4]) + '%;top:' + (Y - 3) + '%;height:6%;border-left:3px solid #2b2b2b"></div>';
+      if (o.box.med !== false) h += '<div class="pv-dbx" style="left:' + VX(f[2]) + '%;top:' + (Y - 5) + '%;height:10%;border-left:5px solid #d9473b"></div>'; }
+    var host = $('#pvspots'); if (host) host.innerHTML = h; };
+  var onAxis = function (s, mk) { return s.map(function (v) { return [v, VX(v), (mk && mk[v]) || '']; }); };
+  var dvals = function () { var s = []; while (s.length < 7) { var v = R(1, 12); if (s.indexOf(v) < 0) s.push(v); } return s; };   /* 7 different stacks, in the order made */
+  /* the act: sort the stacks short to tall, then tap the middle one */
+  var sortAct = function (o) { o = o || {}; var made = o.vals || dvals(), sorted = made.slice().sort(function (a, b) { return a - b; }), med = sorted[3];
+    var it = { kind: 'stackmed', act: true, drawn: 1, made: made.slice(), ans: med, n: String(med), who: o.who, say: o.say || 'Find the median stack.',
+      show: tell(o.story || 'Seven boys stacked bricks: ' + made.join(', ') + '.'), short: 'median ' + med, pay: o.pay || 'The median is ' + med + '!',
+      why: 'Sorted: ' + sorted.join(', ') + '. The middle one, the 4th: <b>' + med + '</b>.' };
+    it.draw = function (sc, head, finish, quiet) { var row = made.slice(), k = 0;
+      PV.show(sc, head + STAGE.say(it.say) + it.show + '<div class="runline" id="rl"></div>'); if ($('#pvsc')) $('#pvsc').classList.add('asking');
+      var draw = function () { yard({ tap: true, stacks: row.map(function (v, i) { return [v, SX(i, 7), i < k ? (k === 7 && i === 3 ? '' : 'blue') : '']; }) });
+        $('#rl').textContent = k < 7 ? 'Tap the stacks from short to tall.' : 'Now tap the middle stack.';
+        $$('[data-st]').forEach(function (b) { b.onclick = function () { var i = +b.dataset.st, v = row[i];
+          if (k < 7) { if (i < k) return; var lo = Math.min.apply(null, row.slice(k)); if (v !== lo) { PV.info('A shorter stack is still there.'); return; }
+            row.splice(i, 1); row.splice(k, 0, v); k++; STAGE.tone([[300 + k * 50, .05, .08, 'sine']]); draw(); return; }
+          finish(v === med, v, b, it.why); }; }); };
+      draw(); };
+    it.auto = function (wrong) { var go = function () { var b = $$('[data-st]'), row = b.map(function (x) { return +x.getAttribute('aria-label').replace(/\D+/g, ''); });
+        var rl = $('#rl').textContent; if (/short to tall/.test(rl)) { var lab = $$('.pv-dlab.blue').length, rest = row.slice(lab), lo = Math.min.apply(null, rest); b[lab + rest.indexOf(lo)].click(); setTimeout(go, 15); }
+        else b[wrong ? 2 : 3].click(); }; go(); };
+    return it; };
+  /* the act: the stacks stand at their number on the board; tap Q1, then Q3: the box plot draws */
+  var boxAct = function (o) { o = o || {}; var s = (o.vals || dvals()).slice().sort(function (a, b) { return a - b; }), f = five(s);
+    var it = { kind: 'stackbox', act: true, drawn: 1, vals: s.slice(), ans: f[1] + ',' + f[3], n: 'Q1 ' + f[1] + ', Q3 ' + f[3], who: o.who, say: o.say || 'Build the box: tap Q1, then Q3.',
+      show: tell(o.story || 'The median stack is ' + f[2] + '. It is red.'), short: 'box ' + f[1] + '-' + f[3], pay: o.pay || 'Box from ' + f[1] + ' to ' + f[3] + '!',
+      why: 'Lower half: ' + s.slice(0, 3).join(', ') + '. Its middle: Q1 = ' + f[1] + '. Upper half: ' + s.slice(4).join(', ') + '. Its middle: <b>Q3 = ' + f[3] + '</b>.' };
+    it.draw = function (sc, head, finish, quiet) { var got = [];
+      PV.show(sc, head + STAGE.say(it.say) + it.show + '<div class="runline" id="rl"></div>'); if ($('#pvsc')) $('#pvsc').classList.add('asking');
+      var draw = function () { var mk = {}; mk[f[2]] = 'red'; got.forEach(function (v) { mk[v] = 'blue'; });
+        var fb = f.slice(); if (got.length) fb[1] = got[0]; if (got.length > 1) { fb[3] = got[1]; if (fb[3] < fb[1]) { var t = fb[1]; fb[1] = fb[3]; fb[3] = t; } }   /* the box he chose */
+        yard({ axis: true, tap: got.length < 2, stacks: onAxis(s, mk), box: { f: fb, upto: got.length === 2 ? 3 : got.length ? 1 : 0, med: true } });
+        $('#rl').textContent = got.length ? 'Now tap Q3: the middle of the upper half.' : 'Tap Q1: the middle of the lower half.';
+        $$('[data-st]').forEach(function (b) { b.onclick = function () { var v = s[+b.dataset.st]; if (v === f[2]) { PV.info('That is the median. Look at one half.'); return; }
+          got.push(v); STAGE.tone([[420, .05, .08, 'sine']]);
+          if (got.length === 2) { draw(); finish(got[0] === f[1] && got[1] === f[3], got.join(','), b, it.why); } else draw(); }; }); };
+      draw(); };
+    it.auto = function (wrong) { var b = $$('[data-st]'); b[s.indexOf(f[1])].click(); setTimeout(function () { $$('[data-st]')[wrong ? s.indexOf(f[4]) : s.indexOf(f[3])].click(); }, 15); };
+    return it; };
   var I = {
+    sort: function () { return sortAct(); },
+    box: function () { return boxAct(); },
     /* the median, unsorted */
     med: function () { var s = data(kb(2, 'md') ? 7 : 11), f = five(s);
-      return { kind: 'pad', n: f[2], max: 2, say: 'Find the median height.', show: tell('Heights in cm:') + Ls(list(shuf(s))), short: 'median',
+      return { kind: 'pad', n: f[2], max: 2, say: 'Find the median.', show: tell('Bricks each boy laid:') + Ls(list(shuf(s))), short: 'median',
         why: 'Sort: ' + list(s) + '. The middle one: <b>' + f[2] + '</b>.' }; },
     /* a quartile */
     q: function () { var s = data(7), f = five(s), up = kb(2, 'qq');
-      return { kind: 'pad', n: up ? f[3] : f[1], max: 2, say: up ? 'Find Q3, the upper quartile.' : 'Find Q1, the lower quartile.', show: tell('Sorted heights in cm:') + Ls(list(s)), short: up ? 'Q3' : 'Q1',
+      return { kind: 'pad', n: up ? f[3] : f[1], max: 2, say: up ? 'Find Q3, the upper quartile.' : 'Find Q1, the lower quartile.', show: tell('Bricks each boy laid, sorted:') + Ls(list(s)), short: up ? 'Q3' : 'Q1',
         why: 'The median is ' + f[2] + '. The ' + (up ? 'upper' : 'lower') + ' half: ' + list(up ? s.slice(4) : s.slice(0, 3)) + '. Its middle: <b>' + (up ? f[3] : f[1]) + '</b>.' }; },
     /* IQR from a list */
     iqr: function () { var s = data(7), f = five(s);
-      return { kind: 'pad', n: f[3] - f[1], max: 2, say: 'Find the IQR: Q3 − Q1.', show: tell('Sorted heights in cm:') + Ls(list(s)), short: 'IQR',
+      return { kind: 'pad', n: f[3] - f[1], max: 2, say: 'Find the IQR: Q3 − Q1.', show: tell('Bricks each boy laid, sorted:') + Ls(list(s)), short: 'IQR',
         why: 'Q1 = ' + f[1] + ', Q3 = ' + f[3] + '. ' + f[3] + ' − ' + f[1] + ' = <b>' + (f[3] - f[1]) + '</b>.' }; },
     /* read a plot */
     read: function () { var f = five(data(7)), k = [2, 1, 3][kb(3, 'rd')];
@@ -60,95 +128,83 @@
     /* which plot fits the data? */
     which: function () { var s = data(7), f = five(s), w1 = f.slice(), w2 = f.slice(); w1[2] = s[2]; w2[1] = s[2]; w2[3] = s[4];
       var P3 = [f, w1, w2], o = shuf([0, 1, 2]), L = ['Plot A', 'Plot B', 'Plot C'];
-      return { kind: 'pick', keep: true, say: 'Which plot fits the data?', show: tell('Heights in cm: ' + list(s) + '.') + o.map(function (i, j) { return plot(P3[i], L[j]); }).join(''), opts: L, right: o.indexOf(0), n: L[o.indexOf(0)], short: 'which plot',
+      return { kind: 'pick', keep: true, say: 'Which plot fits the data?', show: tell('Bricks each boy laid: ' + list(s) + '.') + o.map(function (i, j) { return plot(P3[i], L[j]); }).join(''), opts: L, right: o.indexOf(0), n: L[o.indexOf(0)], short: 'which plot',
         why: 'Min ' + f[0] + ', Q1 ' + f[1] + ', median ' + f[2] + ', Q3 ' + f[3] + ', max ' + f[4] + ': <b>' + L[o.indexOf(0)] + '</b>.' }; },
     /* which bed is more spread out? */
     cmp: function () { var a, b; do { a = five(data(7)); b = five(data(7)); } while (Math.abs((a[3] - a[1]) - (b[3] - b[1])) < 2);
-      var A = a[3] - a[1], Bq = b[3] - b[1], L = ['Bed A', 'Bed B', 'The same'];
-      return { kind: 'pick', keep: true, say: 'Which box is wider, so more spread out?', show: plot(a, 'Bed A', true) + plot(b, 'Bed B', true), opts: L, right: A > Bq ? 0 : 1, n: A > Bq ? 'Bed A' : 'Bed B', short: 'cmp',
-        why: 'IQR of A: ' + a[3] + ' − ' + a[1] + ' = ' + A + '. IQR of B: ' + b[3] + ' − ' + b[1] + ' = ' + Bq + '. The wider box: <b>' + (A > Bq ? 'Bed A' : 'Bed B') + '</b>.' }; }
+      var A = a[3] - a[1], Bq = b[3] - b[1], L = ['Team A', 'Team B', 'The same'];
+      return { kind: 'pick', keep: true, say: 'Which box is wider, so more spread out?', show: plot(a, 'Team A', true) + plot(b, 'Team B', true), opts: L, right: A > Bq ? 0 : 1, n: A > Bq ? 'Team A' : 'Team B', short: 'cmp',
+        why: 'IQR of Team A: ' + a[3] + ' − ' + a[1] + ' = ' + A + '. IQR of Team B: ' + b[3] + ' − ' + b[1] + ' = ' + Bq + '. The wider box: <b>' + (A > Bq ? 'Team A' : 'Team B') + '</b>.' }; }
   };
+  /* the short try (a game follows): acts in 4 of 6 */
   var LEVELS = [
-    { name: 'Level 1: median and quartiles', n: 6, gen: function (k) { return [I.med, I.q, I.med, I.q, I.read, I.iqr][k](); } },
-    { name: 'Level 2: the box plot', n: 6, gen: function (k) { return [I.iqr, I.read, I.range, I.which, I.q, I.cmp][k](); } },
-    { name: 'Level 3: compare the spread', n: 6, gen: function (k) { return [I.cmp, I.which, I.iqr, I.read, I.cmp, I.med][k](); } }
+    { name: 'Level 1: the median', n: 2, gen: function (k) { return [I.sort, I.box][k](); } },
+    { name: 'Level 2: the box', n: 2, gen: function (k) { return [I.box, I.read][k](); } },
+    { name: 'Level 3: the spread', n: 2, gen: function (k) { return [I.cmp, I.box][k](); } }
   ];
-  var checkSet = function () { return [I.med(), I.q(), I.iqr(), I.read(), I.cmp(), I.which()]; };
+  var checkSet = function () { return [I.sort(), I.box(), I.box(), I.iqr(), I.cmp(), I.sort()]; };
+  /* "Watch me" on the yard: each step { line, y: yard() options } */
+  var demo = function (sc, title, steps) {
+    PV.show(sc, STAGE.say(title) + '<ol class="demo" id="dmo"></ol>'); var k = 0; yard(steps[0].y);
+    var step = function () { if (k >= steps.length) { PV.next('Your turn! I will help', steps.done || function () { PV.go(); }); return; } var o = steps[k++]; yard(o.y);
+      $('#dmo').insertAdjacentHTML('beforeend', '<li>' + o.line + '</li>'); STAGE.speak(o.line); setTimeout(step, 1800); };
+    PV.next('Show me', function () { $('#nav').innerHTML = ''; step(); });
+  };
+  /* teach it again, another way (L.reteach): screen ids teach9, then we9, as PV.reteach names them; then back to set C */
+  var again = function (sc, back, title, steps, item, hint) { var keep = window.__pv; window.__pv = { idx: -1, id: 'teach9' };
+    steps.done = function () { window.__pv = { idx: -1, id: 'we9' }; PV.nextHint = [hint, false]; PV.ask(sc, item(), 'learn', function () { window.__pv = keep; back(); }); };
+    demo(sc, title, steps); };
+  var cross = function (out, mid) { return WS.map(function (v, i) { return [v, SX(i, 7), i === mid ? 'red' : out.indexOf(i) >= 0 ? 'blue' : '']; }); };
+  var reteach = function (sc, back) { again(sc, back, 'Another way: take one from <em>each end</em>.', [
+      { y: { stacks: cross([], -1) }, line: 'Short to tall: 2, 4, 6, 7, 9, 10, 12.' },
+      { y: { stacks: cross([0, 6], -1) }, line: 'Take off the shortest and the tallest: 2 and 12.' },
+      { y: { stacks: cross([0, 6, 1, 5, 2, 4], -1) }, line: 'Again: 4 and 10. Again: 6 and 9.' },
+      { y: { stacks: cross([0, 6, 1, 5, 2, 4], 3) }, line: 'One is left: 7. That is the median.' }],
+    I.sort, 'Sort them. Then take one from each end.'); };
   var S = [], bx = { stars: 1 };
-  var SUN = [9, 12, 14, 15, 16, 18, 20], SHADE = [8, 10, 11, 11, 12, 13, 22];
-  S.push({ id: 'hook', sec: 'warm', label: 'Two seedling beds', run: function (sc) {
-    PV.show(sc, STAGE.say('Sun or <em>shade</em>?') + '<div class="scene"><img src="' + PIC.scene + '" alt="' + PIC.alt + '"><div class="side">' +
-      '<p>Yehuda and Dovid grow seedlings in two beds.</p><p>One bed is in the sun. One is in the shade.</p><p>They measure every seedling in cm.</p><p>Which bed grew more evenly?</p></div></div>');
-    PV.next('Let\'s measure');
-  } });
-  S.push({ id: 'hookb', sec: 'warm', label: 'Two seedling beds', run: function (sc) {
-    PV.ask(sc, { kind: 'pick', keep: true, say: 'Which bed has the tallest seedling?', show: tell('Sun: ' + list(SUN) + '.') + tell('Shade: ' + list(SHADE) + '.'), opts: ['The shade bed', 'The sun bed', 'Both the same'], right: 0, n: 'shade',
-      why: 'The shade bed has a 22 cm seedling. But one tall seedling does not tell the whole story.', pay: 'The shade bed!' }, 'learn', PV.go);
+  var WALL = [9, 4, 12, 6, 2, 10, 7], WS = [2, 4, 6, 7, 9, 10, 12], WF = five(WS);
+  var row = function (r, k) { return r.map(function (v, i) { return [v, SX(i, 7), i < k ? 'blue' : '']; }); };
+  S.push({ id: 'hook', sec: 'warm', label: 'Today', run: function (sc) {
+    PV.show(sc, STAGE.say('Show how the <em>stacks</em> spread out.') + '<p class="hline">Seven boys stack bricks for the new hall.</p>');
+    yard({ stacks: row(WALL, 0) });
+    PV.next('Let\'s start');
   } });
   S.push({ id: 'review1', sec: 'warm', label: 'Warm-up', run: function (sc) {
     PV.ask(sc, { kind: 'pad', n: 7, max: 2, say: 'Warm-up! What is the median?', show: Bs('4, 9, 7'), short: 'median 4 9 7', why: 'Sort: 4, 7, 9. The middle: <b>7</b>.' }, 'learn', PV.go);
   } });
-  S.push({ id: 'review2', sec: 'warm', label: 'Warm-up', run: function (sc) {
-    PV.ask(sc, { kind: 'pad', n: 5, max: 2, say: 'Warm-up! What is the mean?', show: Bs('2, 4, 6, 8'), short: 'mean', why: '2 + 4 + 6 + 8 = 20. 20 ÷ 4 = <b>5</b>.' }, 'learn', PV.go);
+  S.push({ id: 'teach1', sec: 'learn', label: 'Watch me: the median', run: function (sc) {
+    demo(sc, '<em>Sort</em> first, then the middle.', [
+      { y: { stacks: row(WALL, 0) }, line: 'The stacks, in the order the boys made them.' },
+      { y: { stacks: row([2, 9, 4, 12, 6, 10, 7], 1) }, line: 'The shortest goes first: 2.' },
+      { y: { stacks: row(WS, 7) }, line: 'Short to tall: 2, 4, 6, 7, 9, 10, 12.' },
+      { y: { stacks: row(WS, 7).map(function (x, i) { return i === 3 ? [x[0], x[1], 'red'] : x; }) }, line: '7 stacks: the 4th is the middle. The median is 7.' }]);
   } });
-  S.push({ id: 'teach1', sec: 'learn', label: 'Learn: the median', run: function (sc) {
-    G4.worked(sc, '<em>Sort</em> first, then the middle.', [Ls('12, 9, 20, 14, 16, 18, 15'), Ls('9, 12, 14, 15, 16, 18, 20'), Bs('median = 15')],
-      ['The sun bed, as measured.', 'Sort from small to big.', '7 numbers: the 4th is the middle. 15.'], 'Sort, then find the middle.');
+  S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Find the shortest one left each time.', false]; PV.ask(sc, I.sort(), 'learn', PV.go); } });
+  S.push({ id: 'teach2', sec: 'learn', label: 'Watch me: the box', run: function (sc) {
+    var mk = {}; mk[7] = 'red';
+    demo(sc, 'The <em>box</em>: the middle half.', [
+      { y: { axis: true, stacks: onAxis(WS, mk), box: { f: WF, upto: 0 } }, line: 'Each stack stands at its number on the board. The median, 7, is red.' },
+      { y: { axis: true, stacks: onAxis(WS, { 7: 'red', 4: 'blue' }), box: { f: WF, upto: 1 } }, line: 'The lower half: 2, 4, 6. Its middle is Q1 = 4.' },
+      { y: { axis: true, stacks: onAxis(WS, { 7: 'red', 4: 'blue', 10: 'blue' }), box: { f: WF, upto: 2 } }, line: 'The upper half: 9, 10, 12. Its middle is Q3 = 10.' },
+      { y: { axis: true, stacks: onAxis(WS, { 7: 'red', 4: 'blue', 10: 'blue' }), box: { f: WF, upto: 3 } }, line: 'Lines out to the smallest, 2, and the biggest, 12. That is a box plot.' }]);
   } });
-  S.push({ id: 'teach2', sec: 'learn', label: 'Learn: quartiles', run: function (sc) {
-    G4.worked(sc, 'Quartiles: the middle of each <em>half</em>.', [Ls('9, 12, 14 | 15 | 16, 18, 20'), Bs('Q1 = 12'), Bs('Q3 = 18')],
-      ['Leave out the median. Two halves are left.', 'The lower half\'s middle: Q1 = 12.', 'The upper half\'s middle: Q3 = 18.'], 'Q1 and Q3: the middle of each half.');
+  S.push({ id: 'we2b', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Q1: the middle of the three below the red stack.', false]; PV.ask(sc, I.box(), 'learn', PV.go); } });
+  S.push({ id: 'teach3', sec: 'learn', label: 'Watch me: the spread', run: function (sc) {
+    var A = [3, 5, 6, 7, 8, 9, 11], Bt = [1, 2, 4, 7, 10, 12, 13], FA = five(A), FB = five(Bt);
+    demo(sc, 'How <em>spread out</em>?', [
+      { y: { axis: true, stacks: onAxis(WS, { 7: 'red' }), box: { f: WF, upto: 3 } }, line: 'The box is the middle half: from 4 to 10.' },
+      { y: { axis: true, stacks: onAxis(WS, { 7: 'red' }), box: { f: WF, upto: 3 } }, line: 'IQR = Q3 − Q1 = 10 − 4 = 6. Range = 12 − 2 = 10.' },
+      { y: { axis: true, stacks: onAxis(A, { 7: 'red' }), box: { f: FA, upto: 3 } }, line: 'Team A: a narrow box, 5 to 9. IQR 4.' },
+      { y: { axis: true, stacks: onAxis(Bt, { 7: 'red' }), box: { f: FB, upto: 3 } }, line: 'Team B: a wide box, 2 to 12. IQR 10. Team B is more spread out.' }]);
   } });
-  S.push({ id: 'teach3', sec: 'learn', label: 'Learn: the box plot', run: function (sc) {
-    G4.worked(sc, 'Five numbers make a <em>box plot</em>.', [plot(five(SUN)), Bs('9 · 12 · 15 · 18 · 20')],
-      ['The box goes from Q1 to Q3. The red line is the median.', 'The whiskers reach the smallest, 9, and the biggest, 20.'], 'Min, Q1, median, Q3, max.');
-  } });
-  S.push({ id: 'teach4', sec: 'learn', label: 'Learn: spread', run: function (sc) {
-    G4.worked(sc, 'How <em>spread out</em>?', [Bs('range = 20 − 9 = 11'), Bs('IQR = 18 − 12 = 6')],
-      ['Range: biggest minus smallest. All the data.', 'IQR: Q3 minus Q1. The middle half only.'], 'A wider box: more spread out.');
-  } });
-  S.push({ id: 'teach5', sec: 'learn', label: 'Learn: compare', run: function (sc) {
-    G4.worked(sc, 'Compare the <em>boxes</em>.', [plot(five(SUN), 'Sun') + plot(five(SHADE), 'Shade'), Bs('IQR: 6 and 3')],
-      ['Two plots on the same line.', 'The sun box is wider: IQR 6. The shade box: IQR 3. The shade bed grew more evenly.'], 'Compare the IQRs.');
-  } });
-  S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Sort them first.', false]; PV.ask(sc, I.med(), 'learn', PV.go); } });
   S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['The middle half: Q3 − Q1.', true];
     PV.ask(sc, { kind: 'who', say: 'Find the IQR. Who\'s right?', show: Ls('3, 5, 6, 8, 9, 12, 30'),
-      opts: [{ name: 'Dovid', say: '27. 30 − 3.', pic: PIC.dovid }, { name: 'Yehuda', say: '8. The middle number.', pic: PIC.yehuda }, { name: 'Avrumi', say: '7. Q3 12 − Q1 5.', pic: PIC.avrumi }], right: 2,
-      why: 'Q1 = 5, Q3 = 12: <b>7</b>. Dovid found the range. Yehuda found the median.', pay: 'Avrumi is right!' }, 'learn', PV.go);
+      opts: [{ name: 'Dovid', say: '27. 30 − 3.', pic: PIC.dovid }, { name: 'Binyamin', say: '8. The middle number.', pic: PIC.binyamin }, { name: 'Avrumi', say: '7. Q3 12 − Q1 5.', pic: PIC.avrumi }], right: 2,
+      why: 'Q1 = 5, Q3 = 12: <b>7</b>. Dovid found the range. Binyamin found the median.', pay: 'Avrumi is right!' }, 'learn', PV.go);
   } });
-  S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['The box\'s left side is Q1.', true]; PV.ask(sc, I.read(), 'learn', PV.go); } });
-  S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Which box is wider?', true]; PV.ask(sc, I.cmp(), 'learn', PV.go); } });
+  S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Measure each box from its left edge to its right edge.', true]; PV.ask(sc, I.cmp(), 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
-  /* the two beds */
-  var MY = [
-    { kind: 'pad', n: 15, max: 2, who: 'Sun median', say: 'Sun bed: the median?', show: tell('Sun bed, in cm:') + Ls('16, 9, 20, 12, 15, 18, 14'), short: 'sun median', why: 'Sorted: 9, 12, 14, 15, 16, 18, 20. <b>15</b>.', pay: '15 cm!' },
-    { kind: 'pad', n: 6, max: 2, who: 'Sun IQR', say: 'Sun bed: the IQR?', show: tell('Sorted: 9, 12, 14, 15, 16, 18, 20.') + Bs('Q3 − Q1 = ' + Q), short: 'sun IQR', why: 'Q1 = 12, Q3 = 18. <b>6</b>.', pay: 'IQR 6!' },
-    { kind: 'pad', n: 11, max: 2, who: 'Shade median', say: 'Shade bed: read the median.', show: plot(five(SHADE), 'Shade bed'), short: 'shade median', why: 'The red line: <b>11</b>.', pay: '11 cm!' },
-    { kind: 'pad', n: 3, max: 2, who: 'Shade IQR', say: 'Shade bed: the IQR?', show: plot(five(SHADE), 'Shade bed'), short: 'shade IQR', why: 'Q3 13 − Q1 10 = <b>3</b>.', pay: 'IQR 3!' },
-    { kind: 'pick', keep: true, who: 'More even', say: 'Which bed grew more evenly?', show: plot(five(SUN), 'Sun bed', true) + plot(five(SHADE), 'Shade bed', true), opts: ['The shade bed', 'The sun bed', 'Both the same'], right: 0, n: 'shade', short: 'even', why: 'Smaller IQR: 3 is less than 6. <b>The shade bed</b>.', pay: 'The shade bed!' }
-  ], mi = 0;
-  S.push({ id: 'big', sec: 'build', label: 'Sun or shade', run: function bigRun(sc) {
-    var hd = G4.bigHead(PIC.scene, PIC.alt, 'Compare the two beds.'); window.__big = { ask: true }; STAGE.item();
-    PV.ask(sc, Object.assign({}, MY[mi]), 'learn', function (ok) { if (!ok) { bigRun(sc); return; } PV.log.product.push({ who: MY[mi].who, slip: MY[mi].pay.replace('!', '') }); mi++; if (mi < MY.length) bigRun(sc); else PV.go(); }, hd);
-  } });
-  S.push({ id: 'oops', sec: 'build', label: 'What went wrong?', run: function (sc) {
-    PV.ask(sc, G4.shuf({ kind: 'pick', say: 'The median of these. What went wrong?', show: Ls('9, 20, 12, 15, 18') + G4.oopsShow(PIC.tzvi, 'Tzvi', 'median = 12 ?'),
-      opts: ['He did not sort. Sorted: 9, 12, 15, 18, 20.', 'He should add them and divide by 5.', 'Nothing. 12 is in the middle.'], right: 0, n: 'sort',
-      why: 'The median is the middle of the sorted list.', pay: 'Sort first!' }), 'learn', function () {
-      PV.ask(sc, { kind: 'pad', n: 15, max: 2, say: 'Fix it. What is the median?', show: Ls('9, 20, 12, 15, 18'), short: 'fix', why: 'Sorted: 9, 12, 15, 18, 20. <b>15</b>.' }, 'learn', PV.go);
-    });
-  } });
-  S.push({ id: 'mixed', sec: 'mixed', label: 'Mixed review', run: function (sc) {
-    G4.mixed(sc, [
-      I.range(),   /* today's skill in the mixed review (MISTAKES 7) */
-      { kind: 'pad', n: 36, max: 3, say: 'Cylinder volume, in π?', show: Bs('r = 3, h = 4. V = ' + Q + 'π'), short: 'cyl', why: 'π × 9 × 4 = <b>36π</b>.' },
-      { kind: 'pad', n: 65, max: 3, say: 'Find the third angle.', show: tell('A triangle has angles of 45° and 70°.') + Bs('third angle = ' + Q + '°'), short: 'third angle', why: '180 − 45 − 70 = <b>65°</b>.' },
-      { kind: 'pad', n: 3, max: 1, say: 'Chance of red? Fill in the top.', show: tell('A bag has 3 red and 5 blue tiles.') + Bs(Q + '/8'), short: 'chance', why: '3 red of 8: <b>3/8</b>.' },
-      { kind: 'pad', n: 10, max: 2, say: 'How long is the long side?', show: Bs('6² + 8² = c²'), short: 'c', why: '36 + 64 = 100. √100 = <b>10</b>.' }
-    ]);
-  } });
   G4.checkScreen(S, checkSet, bx);
-  G4.done(S, { say: 'Sort. Find Q1, median, Q3. <em>IQR</em> = Q3 − Q1.', pic: PIC.scene, alt: PIC.alt, title: 'Your two seedling beds', home: 'Measure the heights in your family. Make a box plot.' }, bx);
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [[PIC.scene, PIC.alt]], id: 'g8-data9', skill: 'I can make a box plot and tell which data is more spread out.', builds: 'Level 6: mean, median and mode', grower: { label: 'Seedlings', slots: 40 }, screens: S }); });
+  G4.done(S, { say: 'Sort, find the middle. The box is the <em>middle half</em>.', pic: PIC.done, alt: PIC.doneAlt, title: 'The wall is up', home: 'Ask five friends how many brothers they have. Find the median.' }, bx);
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ scene: { pic: PIC.scene, alt: PIC.alt, work: true }, game: { game: 'sky-bridges', skill: 'MATH.STAT.L09.01' }, shufPicks: true, id: 'g8-data9', skill: 'I can make a box plot and tell which data is more spread out.', builds: 'Level 6: mean, median and mode', grower: { label: 'Stacks', slots: 24 }, reteach: reteach, screens: S }); });
 })();

@@ -3,6 +3,13 @@
    New rule: con means with or together, and it changes like in: com before b, m or p; col before l; cor before r; con before the other letters. So collect and correct have a double letter.
    The sort hides the prefix: he reads ?lect and picks col by the rule. Engine: ../g2-words/ws-unit.js. */
 WSU({ perLevel: 5,
+scene: { pic: '/pics/ws6-sc-layout.webp', alt: 'The layout table: a big page with four blank columns',
+ places: [ { x: 19, y: 34, w: 19, h: 12, top: true }, { x: 39.5, y: 34, w: 19, h: 12, top: true }, { x: 60.5, y: 34, w: 19, h: 12, top: true }, { x: 81, y: 34, w: 19, h: 12, top: true } ],
+ at: { x: 78, y: 9, w: 28 },
+ grows: { pieces: ['/pics/ws6-cut-photo.webp'], size: 6, n: 12, path: [[12,96],[88,96],0] } },
+cast: [ { name: 'Akiva', pic: '/pics/ws6-cast-akiva.webp' } ],
+build: true,
+guide: '/pics/guide-m68-gavriel-talk.webp',
 id: 'g6-ws10', skill: 'I can spell words with con, com, col and cor.', builds: 'Unit 8: in, im, il and ir', teams: 'con|com|col|cor|tion',
 say: { concert: 'con + cert', contain: 'con + tain', confirm: 'con + firm', connect: 'con + nect (two n’s)',
  combine: 'com + bine', compare: 'com + pare', community: 'com + mun + i + ty', companion: 'com + pan + ion', compound: 'com + pound',
@@ -27,10 +34,9 @@ warm: [ ['supermarket', 'We buy food at the supermarket.'], ['semicircle', 'We s
 review: [ ['illegal', 'It is illegal to drive through a red light.'], ['incomplete', 'My homework is incomplete.'] ],
 heart: [ ['tongue', 'Do not stick out your tongue.'], ['debt', 'He paid back his debt.'] ],
 sortSay: 'Sort by the first part.', sortHint: 'Look at the next letter. Then pick con, com, col or cor.',
-hook: { label: 'Together', title: 'Con changes too.', pic: '/pics/core-math-meas0403-today.webp', alt: 'A grandfather and boys run string around a vegetable garden',
- pair: [ { text: 'We <b>connect</b> the stakes with string.', pic: '/pics/core-math-meas0403-today.webp', alt: 'A grandfather and boys run string around a vegetable garden' },
-         { text: 'The boys <b>compare</b> the corn and the pumpkin.', pic: '/pics/core-f-flu0301-today.webp', alt: 'Two boys in a garden with corn and a big pumpkin' } ],
- point: 'Con means with. Before b, m or p, write com. Before l, write col. Before r, write cor.' },
+hook: { label: 'Together', title: 'Con changes too.', pic: '/pics/ws6-sc-layout.webp', alt: 'The layout table: a big page with four blank columns',
+ pair: [ { text: 'A red string will <b>connect</b> the cards.', pic: '/pics/ws6-sc-archive.webp', alt: 'A red string links blank cards on a cork board' },
+         { text: 'The boys <b>compare</b> the photos.', pic: '/pics/ws6-sc-photowall.webp', alt: 'Boys look at a wall of school photos' } ] },
 hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="spsent">I ___ stamps from many lands.</p>', opts: ['colect', 'collect'], right: 1, n: 'collect',
  why: 'col + lect: two l’s. <b>collect</b>.', pay: 'collect!' },
 teach: [
@@ -38,15 +44,15 @@ teach: [
  { label: 'col', title: 'Now <em>collide</em>.', parts: ['col', 'lide'], notes: ['The next letter is <b>l</b>.', 'Before l, write <b>col</b>. Keep both l’s.'], end: 'col + lide: collide.' },
  { label: 'cor', title: 'Now <em>correct</em>.', parts: ['cor', 'rect'], notes: ['The next letter is <b>r</b>.', 'Before r, write <b>cor</b>. Keep both r’s.'], end: 'cor + rect: correct.' }
 ],
-who: { kind: 'who', say: 'How do you spell "community"? Who’s right?', show: '<p class="spsent">Our ___ helps every family in need.</p>',
- opts: [ { name: 'Naftali', pic: '/pics/core-f-cast-naftali.webp', say: 'community' }, { name: 'Chaim', pic: '/pics/core-f-cast-chaim.webp', say: 'comunity' } ], right: 0, c: 'conmunity',
- why: 'The next letter is m, so com: com + mun + i + ty. <b>Community</b>, two m’s.', pay: 'Naftali used the rule!', hint: 'Before m, write com.' },
+who: { kind: 'who', say: 'Who spelled the missing word right?', show: '<p class="spsent">Our ___ helps every family in need.</p>',
+ opts: [ { name: 'Gavriel', pic: '/pics/ws6-cast-gavriel.webp', say: 'community' }, { name: 'Yoni', pic: '/pics/ws6-cast-yoni.webp', say: 'comunity' } ], right: 0, c: 'conmunity',
+ why: 'The next letter is m, so com: com + mun + i + ty. <b>Community</b>, two m’s.', pay: 'Gavriel used the rule!', hint: 'Before m, write com.' },
 we3: { w: 'correspond', hint: 'It is cor, then respond.' },
-par: { who: 'Tzvi', pic: '/pics/core-f-flu0301-today.webp', alt: 'Two boys in a garden with corn and a big pumpkin',
+par: { who: 'Tzvi', pic: '/pics/ws6-sc-layout.webp', alt: 'The layout table: a big page with four blank columns',
  text: 'Our comunity has a garden. We colect seeds each fall. My brother is a great companyon for the work. We conbine the dirt and the seeds. Then we compair the tall plants. Zeidy says everything we did was corect.',
  fix: [['comunity', 'community'], ['colect', 'collect'], ['companyon', 'companion'], ['conbine', 'combine'], ['compair', 'compare'], ['corect', 'correct']] },
-oops: { say: 'Eli spelled collapse as colapse. Why is it wrong?', pic: '/pics/core-f-cast-eli.webp', alt: 'Eli',
+oops: { say: 'Eli spelled collapse as colapse. Why is it wrong?', pic: '/pics/ws6-cast-eli.webp', alt: 'Eli',
  wrote: 'The old shed may <b>colapse</b> in the storm.', opts: ['Collapse is col + lapse: keep both l’s.', 'Collapse starts with k.', 'Collapse ends in a z.'], right: 0, n: 'l',
  why: 'col + lapse: <b>collapse</b>.', pay: 'Both l’s stay!', w: 'collapse' },
-done: { say: 'I can spell con, com, col and cor!', pic: '/pics/core-c45-p-spell.webp', alt: 'A spelling bee on a stage', home: 'Find something to collect at home. Spell collect and correct.' }
+done: { say: 'I can spell con, com, col and cor!', pic: '/pics/ws6-sc-layout.webp', alt: 'The layout table: a big page with four blank columns', home: 'Find something to collect at home. Spell collect and correct.' }
 });

@@ -1,0 +1,53 @@
+{
+  "reviewer": "fresh agent",
+  "date": "2026-12-20",
+  "commit": "8644048d0",
+  "looked_at": ["switch-yard PF6 1366", "switch-yard RO5 1366", "switch-yard IJ6 390", "switch-yard PH3 390", "switch-yard NC6 same mistake twice 390", "case G545 1366", "case G639 390"],
+  "switch_yard": {
+    "i11": { "a": 4, "b": 3, "c": 4, "d": 3, "e": 3, "f": 3 },
+    "feel": 3,
+    "words": 1,
+    "why": "Most lines pair well with their lesson (TH4, TT4, CL5, KS6 are exact), and a miss shows the right track with a one-line why. Weak: several lines can be passed by looks (AV4 answer is the -ed word; PH3 short cars always end in 'the'; IJ6 is only 'is the next word capitalised'; MU6 gives the meaning in brackets so the sentence need not be read). RO5 breaks its own lesson's break case (very short pairs). The same-mistake-twice card opens the line's general steps and a fixed example, not the rule he missed (NC6: he sent an adjective clause to Noun clause and the example shown is a noun clause). The 20 cars of a line do not climb, and review only pulls passed lines with the same levers, so a new lever set (cl3, frag, run-on) gets no mixed review. Words 1: 'It tells only if.' (NC6), 'The next word is small.' (IJ6), 'Raced shows how he went: fast.' (AV4)."
+  },
+  "case_files": {
+    "i11": { "a": 3, "b": 3, "c": 4, "d": 4, "e": 3, "f": 4 },
+    "feel": 3,
+    "words": 1,
+    "why": "Notes are well chosen and keep the lesson rules in G341, G636, G637, G638. A miss strikes his stamp in red and puts the fix in gold with one line; the same mistake twice is keyed to the kind of mistake (capital, which mark), which is good; passed lesson levels come back weighted by misses. Weak: G545's five title items ask only 'Tap every word that needs a capital.' with a lower-case line that is not marked as a title, so 'the' and 'zeidy's' alone is also right (lesson asked 'It is a title. Tap the 3 words...'). G639's hyphen and dash picks offer only ' , ? as the other marks, so the answer is found by looks. Levels do not climb within a run (20 items, one level)."
+  },
+  "pairs": [
+    { "lesson": "grammar/g3-7", "level": "SB3", "pair": 4, "problems": ["4 of 20 cars are questions whose other lever is 'Is' or 'Are' (a verb is never the subject), found by looks"] },
+    { "lesson": "grammar/g3-8", "level": "WS3", "pair": 4, "problems": [] },
+    { "lesson": "grammar/g3-71", "level": "PH3", "pair": 3, "problems": ["Every 'Stops too soon' car ends exactly on 'the' (e.g. 'Shmuli sat *beside the* big tree.'); none stops after a describing word ('beside the big'), so he can pass by checking for a final 'the'"] },
+    { "lesson": "grammar/g4-12", "level": "AV4", "pair": 3, "problems": ["16 of 20 right levers end in -ed and the other lever is always a noun: pick the -ed word", "'Nosson raced to the door.' why 'Raced shows how he went: fast.' is not plain and is not the lesson rule being practised (action verb)", "The map/tape twist is only 4 cars; 'Cody mapped the yard.' offers 'yard', not 'map', so the twist is never tested against the noun"] },
+    { "lesson": "grammar/g4-24", "level": "TH4", "pair": 5, "problems": [] },
+    { "lesson": "grammar/g4-34", "level": "CB4", "pair": 4, "problems": ["'The dog barked. The cat ran.' wrong lever 'The dog barked and the cat ran.' is accepted in many books for two short clauses; the lesson rule makes it wrong, but it is the weakest decoy (also 'The bell rang and the boys sat down.', 'The lamp was on but the room was dark.')"] },
+    { "lesson": "grammar/g4-35", "level": "TT4", "pair": 5, "problems": [] },
+    { "lesson": "grammar/g5-1", "level": "FR5", "pair": 4, "problems": [] },
+    { "lesson": "grammar/g5-7", "level": "RO5", "pair": 3, "problems": ["Break case kept out in the lesson ('very short pairs ... never in a pick') is in the game: 'The bell rang the boys ran.', 'The gulls flew the waves crashed.', 'The storm ended the boats came home.', 'We can sail, we can row.'", "In 5 Fix-2 cars the other lever is the run-on copied unchanged ('The map was old, Dovid could read it.'), so 'pick the one that changed' wins", "'Dovid can steer, or Nosson can row.' reads oddly as a choice; use and"] },
+    { "lesson": "grammar/g5-49", "level": "CL5", "pair": 5, "problems": [] },
+    { "lesson": "grammar/g6-1", "level": "KS6", "pair": 5, "problems": [] },
+    { "lesson": "grammar/g6-10", "level": "PF6", "pair": 4, "problems": ["Keyword shortcut: every 'By ...' car is will have, every 'before' car is had, every 'Look!/since' car is have; one 'By the time the bus came, we _ waited an hour.' (had) would make him read the time, not the word", "Ask 'Which helper fits?' uses a grown-up label; 'Which word fits?'"] },
+    { "lesson": "grammar/g6-27", "level": "IJ6", "pair": 3, "problems": ["Every car is decided by the capital or small letter of the next word; the feeling (strong or mild) is never needed, so it is a capital-letter check, not the interjection skill", "Why lines are circular: 'The next word has a capital. After ! the next word starts with a capital.'", "'The next word is small.' (6 cars) means a small letter; say 'The next word starts with a small letter.'"] },
+    { "lesson": "grammar/g6-31", "level": "NC6", "pair": 4, "problems": ["'*If it snows*, we will sled.' why 'It tells only if.' is not plain; 'It tells if: if it snows. Adverb clause.'", "Same mistake twice (adjective clause sent to Noun clause) shows the noun-clause example, not the adjective-clause rule he missed"] },
+    { "lesson": "grammar/g6-40", "level": "MU6", "pair": 3, "problems": ["Every car gives the meaning in ( ) (take, but not, change, the result, compares, tells when), so the lever is found from the bracket word without reading the sentence; drop the bracket in the second half of the line"] },
+    { "lesson": "grammar/g3-41", "level": "G341", "pair": 4, "problems": ["pick 'Ran to the bakery.' etc.: 'Nothing' as an answer label is unclear without the ask 'What is missing?' on screen; check LASK gives it"] },
+    { "lesson": "grammar/g5-45", "level": "G545", "pair": 2, "problems": ["5 multi items ('the map in zeidy's attic', 'a road for the boys', 'an old path and a river', 'lost on the hill', 'zeidy's map of his town') ask only 'Tap every word that needs a capital.' and nothing says it is a title, so 'The ... Zeidy's' (sentence capitals) is also right; the lesson's ask was 'It is a title. Tap the 3 words that need a capital.'", "spot 'Who drew this map for us? / We asked our Zeidy then.' is marked Clean, but after 'our' the family word is usually small; use 'We asked Zeidy then.'", "pick '___ shows the way to shul.' other choice 'IT' is found by looks, and the item is a plain sentence capital, not a poem rule"] },
+    { "lesson": "grammar/g6-36", "level": "G636", "pair": 4, "problems": ["'Because it was cold, we sold hot cocoa.' why 'A long opening part' (it is four words)"] },
+    { "lesson": "grammar/g6-37", "level": "G637", "pair": 4, "problems": ["Lesson rule: 'every semicolon pair is two things side by side, not a reason'; 'The snow was deep___ the buses were late.' and 'The coats were warm, the boys were glad.' are cause and result"] },
+    { "lesson": "grammar/g6-38", "level": "G638", "pair": 4, "problems": ["fix 'Shmuel said, \"We will start at eight\".' repeats spot 'Shmuel said, \"The lights are too bright\".' (same mistake, same name)"] },
+    { "lesson": "grammar/g6-39", "level": "G639", "pair": 3, "problems": ["picks 'twenty___one', 'ninety___nine' (- vs , and ') and 'ride___ then', 'start___ then' (dash vs ' and ?) are found by looks; offer hyphen against dash with the ask naming which (allowed by the lesson rule)", "'I was about to ride— then the rope broke.' leaves a space after the dash only"] }
+  ],
+  "fixes": [
+    "G545: give the five title items their own ask, 'It is a title. Tap every word that needs a capital.' (LASK by item, or a 'Title:' label on the note).",
+    "RO5: replace the four very short pairs ('The bell rang the boys ran.', 'The gulls flew the waves crashed.', 'The storm ended the boats came home.', 'We can sail, we can row.') with longer two-sentence run-ons, as the lesson's break case says; make the Fix-2 other lever break the fix (comma after the joining word, or a period in the wrong place) instead of copying the run-on.",
+    "Words (switch yard): NC6 'It tells only if.' -> 'It tells if: if it snows. Adverb clause.'; IJ6 'The next word is small.' -> 'The next word starts with a small letter.'; IJ6 why lines say the feeling ('Wow shows strong feeling: ! and a capital.'); AV4 'Raced shows how he went: fast.' -> 'What did Nosson do? He raced.'; PF6 ask 'Which helper fits?' -> 'Which word fits?'.",
+    "Looks-alone (b): AV4 use more inside actions with no -ed (knew, thought, held, forgot, understood) and more noun-or-verb pairs where the other lever is the same word family ('Cody mapped the yard.' against 'map' in its own car), so the -ed shortcut stops working; PH3 add short cars that stop after a describing word ('beside the big'); IJ6 make the feeling matter the way the lesson's builds do: in half the cars name the feeling and hide the next word's letter ('Strong feeling: _ the snow is deep' with levers 'Wow! The' / 'Wow, the'), so he links strong to ! and a capital, not only reads the capital; MU6 drop the ( ) meaning in the last 10 cars.",
+    "G639: offer hyphen vs dash as the two marks, with the ask naming the job ('A number word.' / 'A sudden break.').",
+    "d (switch yard): on the same mistake twice, open the step for the track he should have picked (NC6 adjective -> 'It tells which one, right after a noun') and an example of that track, not the line's first example.",
+    "e (both): order each run easy to hard (switch yard: the plain cars first, the twist cars last: map/tape in AV4, the 'tells about a question' cars in KS6, the 'since' and 'By the time ... came' cars in PF6; case: spot first, then fix, then pick/multi), and add one 'By the time the bus came, we _ waited an hour.' car to PF6.",
+    "f (switch yard): let a line opened from a lesson take its review cars from the previous lesson's line even when the levers differ (two-word line from a sort line), so a new lever set still gets mixed rounds.",
+    "G637: swap the cause-and-result semicolon items for side-by-side pairs ('Dov swept the hall; Avi stacked the chairs.').",
+    "G545: 'We asked our Zeidy then.' -> 'We asked Zeidy then.'"
+  ]
+}

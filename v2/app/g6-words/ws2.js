@@ -3,6 +3,13 @@
    New rule: bio = life, geo = earth, logy = the study of, meter = measure; each keeps its spelling.
    The sort hides each root and what follows it, so every card is heard, not seen. Engine: ../g2-words/ws-unit.js. */
 WSU({ perLevel: 5,
+scene: { pic: '/pics/ws6-sc-lab.webp', alt: 'The science lab: five jars with blank labels and a blank whiteboard',
+ places: [ { x: 35, y: 5, w: 18, h: 12, top: true }, { x: 61, y: 5, w: 18, h: 12, top: true }, { x: 84, y: 5, w: 18, h: 12, top: true } ],
+ at: { x: 67, y: 84, w: 16 },
+ grows: { pieces: ['/pics/ws6-cut-card.webp'], size: 6, n: 12, path: [[4,96],[40,96],0] } },
+cast: [ { name: 'Yoni', pic: '/pics/ws6-cast-yoni.webp' } ],
+build: true,
+guide: '/pics/guide-m68-gavriel-talk.webp',
 id: 'g6-ws2', skill: 'I can spell words with the Greek roots bio, geo, logy and meter.', builds: 'Unit 1: Greek roots', teams: 'bio|geo|logy|meter|ph',
 say: { biology: 'bio + logy', biologist: 'bio + log + ist', antibiotic: 'anti + bi + ot + ic', biome: 'bio + me', biodegradable: 'bio + de + grad + able',
  geology: 'geo + logy', geologist: 'geo + log + ist', geography: 'geo + graph + y', geode: 'ge + ode',
@@ -24,10 +31,9 @@ warm: [ ['telephone', 'Bubby called us on the telephone.'], ['autograph', 'The a
 review: [ ['bicycle', 'I ride my bicycle to the park.'], ['century', 'A century is one hundred years.'] ],
 heart: [ ['ocean', 'The ocean is deep.'], ['laugh', 'The joke made us laugh.'] ],
 sortSay: 'Sort by the root.', sortHint: 'Tap 🔊. Which root do you hear?',
-hook: { label: 'Earth and heat', title: 'More Greek roots.', pic: '/pics/earth-layers-cutaway.webp', alt: 'A drawing of the earth cut open to show the inside',
+hook: { label: 'Earth and heat', title: 'More Greek roots.', pic: '/pics/ws6-sc-lab.webp', alt: 'The science lab: five jars with blank labels and a blank whiteboard',
  pair: [ { text: '<b>Geology</b> is the study of the earth.', pic: '/pics/earth-layers-cutaway.webp', alt: 'A drawing of the earth cut open to show the inside' },
-         { text: 'A <b>thermometer</b> measures heat.', pic: '/pics/core-math-num0701-today.webp', alt: 'Boys and their rebbe look at a thermometer outside' } ],
- point: 'Geo means earth. Logy means the study of. Bio means life. Meter means measure.' },
+         { text: 'A <b>thermometer</b> measures heat.', pic: '/pics/core-math-num0701-today.webp', alt: 'Boys and their rebbe look at a thermometer outside' } ] },
 hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="spsent">The ___ says it is hot outside.</p>', opts: ['thermometor', 'thermometer'], right: 1, n: 'thermometer',
  why: 'thermo + meter: <b>thermometer</b>.', pay: 'thermometer!' },
 teach: [
@@ -35,15 +41,15 @@ teach: [
  { label: 'geo', title: 'Now <em>geography</em>.', parts: ['geo', 'graphy'], notes: ['Root: <b>geo</b>, earth. It starts with g.', 'Then <b>graph</b>, write, from Unit 1, and a y.'], end: 'geo + graph + y: geography. Writing about the earth.' },
  { label: 'meter', title: 'Now <em>speedometer</em>.', parts: ['speedo', 'meter'], notes: ['First: <b>speed</b> and a joining <b>o</b>.', 'Root: <b>meter</b>, measure. It ends in er.'], end: 'speed + o + meter: speedometer. It measures speed.' }
 ],
-who: { kind: 'who', say: 'How do you spell "geologist"? Who’s right?', show: '<p class="spsent">The ___ cracked open a rock to see inside.</p>',
- opts: [ { name: 'Avi', pic: '/pics/core-f-cast-avi.webp', say: 'geologist' }, { name: 'Eli', pic: '/pics/core-f-cast-eli.webp', say: 'jeologist' } ], right: 0, c: 'geologest',
- why: 'Geo starts with g, and a person who does it ends in ist. <b>Geologist</b>.', pay: 'Avi kept the root!', hint: 'Geo means earth. It starts with g.' },
+who: { kind: 'who', say: 'Who spelled the missing word right?', show: '<p class="spsent">The ___ cracked open a rock to see inside.</p>',
+ opts: [ { name: 'Akiva', pic: '/pics/ws6-cast-akiva.webp', say: 'geologist' }, { name: 'Eli', pic: '/pics/ws6-cast-eli.webp', say: 'jeologist' } ], right: 0, c: 'geologest',
+ why: 'Geo starts with g, and a person who does it ends in ist. <b>Geologist</b>.', pay: 'Akiva kept the root!', hint: 'Geo means earth. It starts with g.' },
 we3: { w: 'barometer', hint: 'It is baro, then meter.' },
-par: { who: 'Moshe', pic: '/pics/earth-layers-cutaway.webp', alt: 'A drawing of the earth cut open to show the inside',
+par: { who: 'Moshe', pic: '/pics/ws6-sc-lab.webp', alt: 'The science lab: five jars with blank labels and a blank whiteboard',
  text: 'Today we had a fun day of science. First we cracked open a jeode and saw crystals. Then a geologest told us about rocks. We read the thermometor in the yard. After lunch we had biolagy and looked at a leaf. Last, we found the diamiter of a circle. I want to be a biologyst one day.',
  fix: [['jeode', 'geode'], ['geologest', 'geologist'], ['thermometor', 'thermometer'], ['biolagy', 'biology'], ['diamiter', 'diameter'], ['biologyst', 'biologist']] },
-oops: { say: 'Dovid spelled kilometer as kilomiter. Why is it wrong?', pic: '/pics/core-f-cast-dovid.webp', alt: 'Dovid',
+oops: { say: 'Benny spelled kilometer as kilomiter. Why is it wrong?', pic: '/pics/ws6-cast-benny.webp', alt: 'Benny',
  wrote: 'We walked one <b>kilomiter</b> to the park.', opts: ['Kilometer starts with ch.', 'Kilometer ends in a.', 'The root is meter: spell it m, e, t, e, r.'], right: 2, n: 'e',
  why: 'kilo + meter: <b>kilometer</b>.', pay: 'Keep the root whole!', w: 'kilometer' },
-done: { say: 'I can spell more Greek roots!', pic: '/pics/core-c45-p-spell.webp', alt: 'A spelling bee on a stage', home: 'Find a thermometer at home. Spell it, and two more meter words.' }
+done: { say: 'I can spell more Greek roots!', pic: '/pics/ws6-sc-lab.webp', alt: 'The science lab: five jars with blank labels and a blank whiteboard', home: 'Find a thermometer at home. Spell it, and two more meter words.' }
 });

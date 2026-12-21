@@ -89,7 +89,7 @@
   S.push({ id: 'we2', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['6 × 2 = 12. Then 12 ÷ 3.', false];
     PV.ask(sc, { kind: 'pad', n: 4, max: 2, say: 'Multiply 6 × 2/3.', show: B('6 × 2/3 = ' + Q) + bar(3, 2), short: '6 × 2/3', why: '6 × 2 = 12. 12 ÷ 3 = <b>4</b>.', pay: '4!' }, 'learn', PV.go); } });
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Wholes times the bottom, plus the top.', true]; PV.ask(sc, I.imp(), 'learn', PV.go); } });
-  S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Flip the second one.', true]; PV.ask(sc, I.div(), 'learn', PV.go); } });
+  S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Flip the second fraction: its top and bottom swap places.', true]; PV.ask(sc, I.div(), 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
   /* five latke recipes: bigger and smaller */
   var RC = [

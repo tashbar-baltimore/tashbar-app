@@ -1,92 +1,64 @@
-/* v2/app/g0-math/count.js: Level K Math, Lesson 13: count things in a line, a circle, or scattered, to 20 (MATH.NUM.L01.02 "Count the stars"; the Level K skill map in order).
-   I can count things in any shape, each one once. Builds on Level K, Lesson 1 (numbers 11 to 20).
-   Story: Zeidy's art room; paint drops on the table, beads in a ring. Touch each one as you count; the last number you say is how many.
-   Kinds: scat (new: counters in a line, a circle or scattered; he taps each as he counts, then writes how many), pick, who.
-   The mistake taught head-on: in a circle, stop where you started (do not count one twice). Big moment: five tables to count. Shared pieces: g4.js, g1m.js. */
+/* v2/app/g0-math/count.js: Level K Math, K-M15 (docs/v2-all/K1-MOVE.md): count things in any shape, each one once (MATH.NUM.L01.02).
+   I can count things in any shape, each one once. Builds on Level K, Lesson 1 (numbers 11 to 20) and count things to 10 (g0-math/count10).
+   TEACH, PRACTICE, DEEPEN (seat L-K1, 2026-12-20; docs/TEACH-PRACTICE-DEEPEN.md 1b, the model g1-math/frev): the lesson only teaches
+   and checks; the game (The Builders' Yard: count the blocks) does the practice.
+   World (kworld.js): the picnic in the treehouse village. Things on the blanket in a line, all mixed up, or in a circle. He touches each
+   one (it gets its number), then taps how many.
+   Two ways: mixed up (go across, row by row, touch each once); a circle (start at one, go around, stop before the one you started on).
+   The mistake taught head-on: in a circle, counting the first one again (Eli says one more, in the check).
+   Teach it again, another way (L.reteach): move each one off the blanket as you count it, so nothing is counted twice.
+   Every line he must follow is spoken (L.hear; a K boy cannot read yet). */
 (function () {
-  var R = G1M.rnd, BG = G1M.big;
-  var PIC = { scene: '/pics/g1-art-studio-bg.webp', alt: 'A sunny art studio with big arched windows, an easel, paint jars, and shelves of jugs, bowls and wooden blocks',
-    cover: '/pics/core-f-cast-zaidy.webp', coverAlt: 'Zeidy, a smiling grandfather with a white beard, black hat and apron',
-    end: '/pics/g1-snack-p7.webp', endAlt: 'A crowd of laughing boys pet Hop and share plums and challah at the stand while Abba, Zeidy and Pita laugh along',
-    dovid: '/pics/core-f-cast-dovid.webp', eli: '/pics/core-f-cast-eli.webp', avi: '/pics/core-f-cast-avi.webp' };
-  /* positions in % of the box (4:3) */
-  var LINE = function (n) { var p = [], rows = n > 10 ? 2 : 1, per = Math.ceil(n / rows); for (var i = 0; i < n; i++) { var r = Math.floor(i / per), c = i % per; p.push([8 + c * (84 / Math.max(per - 1, 1)), rows === 1 ? 50 : 32 + r * 36]); } return p; };
-  var RING = function (n) { var p = []; for (var i = 0; i < n; i++) { var a = i / n * 2 * Math.PI - Math.PI / 2; p.push([50 + 36 * Math.cos(a), 50 + 38 * Math.sin(a)]); } return p; };
-  var SCAT = function (n) { var cells = []; for (var i = 0; i < 24; i++) cells.push(i); cells.sort(function () { return Math.random() - .5; });
-    return cells.slice(0, n).map(function (c) { return [9 + (c % 6) * 16.4 + R(-1, 1), 13 + Math.floor(c / 6) * 24.5 + R(-2, 2)]; }); };
-  var SHAPE = { line: LINE, ring: RING, scat: SCAT };
-  var count = function (shape, n, say) { n = n || (shape === 'ring' ? R(6, 12) : R(6, 20)); var per = n > 10 ? Math.ceil(n / 2) : n, sz = shape === 'line' ? Math.min(12, Math.floor(84 / Math.max(per - 1, 1) * 0.85)) : 12;   /* never touching */
-    return { kind: 'scat', n: n, sz: sz, pos: SHAPE[shape](n), say: say || 'How many? Count them.', short: shape + ' ' + n,
-    why: shape === 'ring' ? 'Start at one. Go around. Stop before the first one: <b>' + n + '</b>.' : 'Touch each one once. The last number you say: <b>' + n + '</b>.' }; };
-  /* which shows n? three boxes of counters drawn small */
-  var MINI = function (pos) { return '<div style="position:relative;width:150px;aspect-ratio:4/3;margin:0 auto">' + pos.map(function (p) { return '<i style="position:absolute;left:' + p[0] + '%;top:' + p[1] + '%;width:11%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:#d9452b"></i>'; }).join('') + '</div>'; };
-  var which = function (n) { n = n || R(6, 12); var v = [n, n + 1, n - 1], opts = v.map(function (x) { return MINI(SCAT(x)); });
-    return G4.shuf({ kind: 'pick', say: 'Which one has ' + n + '?', show: BG(String(n)), opts: opts, right: 0, n: String(n), short: 'which ' + n, why: 'Count each box. Only one has <b>' + n + '</b>.' }); };
-  var I = { l: function () { return count('line'); }, r: function () { return count('ring'); }, s: function () { return count('scat'); }, w: function () { return which(); } };
+  var R = G1M.rnd, K = KW;
+  var PIC = { end: '/pics/g1-snack-p7.webp', endAlt: 'A crowd of laughing boys pet Hop and share plums and challah at the stand while Abba, Zeidy and Pita laugh along' };
+  var T = [[K.APPLE, 'apples'], [K.NUT, 'nuts'], [K.STAR, 'stars'], [K.CUPCAKE, 'cupcakes'], [K.FISH, 'fish']];
+  var t = function () { return T[R(0, T.length - 1)]; };
+  var mess = function () { var k = t(), n = R(6, 10); return K.count(n, { src: k[0], say: 'They are mixed up. How many ' + k[1] + '?' }); };
+  var ring = function () { var k = t(), n = R(5, 9); return K.count(n, { src: k[0], shape: 'ring', say: 'They are in a circle. How many ' + k[1] + '?',
+    why: 'Start at one. Go around. Stop before the first one. There are <b>' + n + '</b>.' }); };
+  var oops = function () { var n = R(6, 8); return K.count(n, { src: K.STAR, shape: 'ring', say: 'Eli says ' + (n + 1) + '. Count the circle. How many?',
+    why: 'Eli counted the first star again. Stop before the one you started on: <b>' + n + '</b>.' }); };
   var LEVELS = [
-    { name: 'Level 1: in a line', n: 3, gen: function (k) { return [I.l, I.l, I.r][k](); } },
-    { name: 'Level 2: in a circle', n: 3, gen: function (k) { return [I.r, I.s, I.r][k](); } },
-    { name: 'Level 3: all over', n: 3, gen: function (k) { return [I.s, I.w, I.s][k](); } }
+    { name: 'Mixed up', n: 2, gen: mess },
+    { name: 'In a circle', n: 2, gen: ring },
+    { name: 'Any shape', n: 2, gen: function () { return R(0, 1) ? mess() : ring(); } }
   ];
-  var checkSet = function () { return [I.s(), I.l(), I.w(), I.r(), I.s(), count('scat', 20)]; };
+  var checkSet = function () { return [mess(), ring(), oops(), mess(), ring(), mess()]; };
   var S = [], box = { stars: 1 };
-  S.push({ id: 'hook', sec: 'warm', label: 'Zeidy\'s art room', run: function (sc) {
-    PV.show(sc, STAGE.say('Paint drops <em>everywhere</em>!') + '<div class="scene"><img src="' + PIC.scene + '" alt="' + PIC.alt + '"><div class="side">' +
-      '<p>Zeidy spilled paint.</p><p>How many drops?</p><p>Touch each one once.</p></div></div>' + '<div class="hpoint"><span>The point</span>' + MINI(RING(8)) + BG('Each one once. Stop at the start.') + '</div>');
-    PV.next('Let\'s count');
-  } });
-  S.push({ id: 'hookb', sec: 'warm', label: 'Zeidy\'s art room', run: function (sc) {
-    var it = count('scat', 7, 'How many paint drops?'); it.pay = '7 drops!'; PV.ask(sc, it, 'learn', PV.go);
+  var tg = function (shape, n, src, k, extra) { return { boxes: [K.ONE], pieces: K.pieces(K.place(shape, n, K.ONE), src).map(function (p, i) { if (i < k) p.tag = i + 1; if (extra && i === 0) p.tag = '1, ' + extra; return p; }) }; };
+  S.push({ id: 'hook', sec: 'warm', label: 'Today', run: function (sc) {
+    PV.show(sc, STAGE.say('Today: count <em>any shape</em>!')); K.draw(tg('ring', 8, K.STAR, 0)); PV.next('Let\'s start');
   } });
   S.push({ id: 'review1', sec: 'warm', label: 'Warm-up', run: function (sc) {
-    var it = G1M.count(14, 'Warm-up! How many?', '10 and 4 more make <b>14</b>.'); it.cells = 20; PV.ask(sc, it, 'learn', PV.go); } });
-  S.push({ id: 'review2', sec: 'warm', label: 'Warm-up', run: function (sc) {
-    PV.ask(sc, { kind: 'pad', n: 12, max: 2, say: 'Warm-up! What comes right after 11?', show: BG('10, 11, ?'), short: 'after 11', why: 'After 11 comes <b>12</b>.' }, 'learn', PV.go); } });
-  S.push({ id: 'teach1', sec: 'learn', label: 'Learn: a line', run: function (sc) {
-    G4.worked(sc, 'Count a <em>line</em>.', [MINI(LINE(6)), MINI(LINE(6)) + BG('1, 2, 3, 4, 5, 6'), BG('6')],
-      ['Start at one end.', 'Touch each one. Say a number.', 'The last number is how many: 6.'], 'The last number you say tells how many.');
+    PV.ask(sc, K.count(R(5, 7), { src: K.DUCK, shape: 'row', say: 'Warm-up. Touch each duck. How many?' }), 'learn', PV.go); } });
+  S.push({ id: 'teach1', sec: 'learn', label: 'Watch me count mixed up', run: function (sc) {
+    var st = [{ o: tg('scatter', 7, K.NUT, 0), line: 'Mixed up. I touch each one and give it a number.' }];
+    for (var i = 1; i <= 7; i++) st.push({ o: tg('scatter', 7, K.NUT, i), line: i + '.', wait: 800 });
+    st.push({ o: tg('scatter', 7, K.NUT, 7), line: 'Each one has a number. <b>7</b>.' });
+    K.watch(sc, 'Watch me count when they are <em>mixed up</em>.', st);
   } });
-  S.push({ id: 'teach2', sec: 'learn', label: 'Learn: a circle', run: function (sc) {
-    G4.worked(sc, 'Count a <em>circle</em>.', [MINI(RING(8)), MINI(RING(8)) + BG('1, 2 ... 8'), BG('<s style="color:#e0452b">9</s> 8')],
-      ['Pick one to start. Remember it!', 'Go around: 1, 2 ... 8.', 'Stop at the start. Not 9!'], 'In a circle, stop where you started.');
+  S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Touch each one once. Each gets a number.', false]; PV.ask(sc, K.count(8, { src: K.APPLE, say: 'They are mixed up. How many apples?' }), 'learn', PV.go); } });
+  S.push({ id: 'teach2', sec: 'learn', label: 'Watch me count a circle', run: function (sc) {
+    var st = [{ o: tg('ring', 6, K.STAR, 0), line: 'A circle has no end. I pick a star to start.' }];
+    for (var i = 1; i <= 6; i++) st.push({ o: tg('ring', 6, K.STAR, i), line: i + '.', wait: 800 });
+    st.push({ o: tg('ring', 6, K.STAR, 6), line: 'The next one is my first star. I stop. <b>6</b>.' });
+    K.watch(sc, 'Watch me count a <em>circle</em>.', st);
   } });
-  S.push({ id: 'teach3', sec: 'learn', label: 'Learn: all over', run: function (sc) {
-    G4.worked(sc, 'Count when they are <em>all over</em>.', [MINI(SCAT(9)), MINI(SCAT(9)) + BG('Tap each one'), BG('9')],
-      ['They are all over.', 'Tap each one as you count. It turns gray.', 'No skipping, no twice: 9.'], 'Mark each one as you count it.');
-  } });
-  S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Start at one end.', false]; PV.ask(sc, count('line', 9), 'learn', PV.go); } });
-  S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['Stop where you started.', true];
-    PV.ask(sc, { kind: 'who', say: 'How many beads in the ring? Who\'s right?', show: MINI(RING(10)),
-      opts: [{ name: 'Eli', say: 'There are 11.', pic: PIC.eli }, { name: 'Avi', say: 'There are 10.', pic: PIC.avi }, { name: 'Dovid', say: 'There are 9.', pic: PIC.dovid }], right: 1,
-      why: 'Go around once and stop at the start: <b>10</b>. Eli counted the first bead two times. Dovid missed the last bead.', pay: 'Avi stopped at the start!' }, 'learn', PV.go);
-  } });
-  S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Pick a start. Go around once.', true]; PV.ask(sc, count('ring', 11), 'learn', PV.go); } });
-  S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Tap each one. It turns gray.', true]; PV.ask(sc, count('scat', 13), 'learn', PV.go); } });
-  S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
-  /* five tables to count */
-  var ORD = [['line', 12, 'paint jars'], ['ring', 9, 'beads'], ['scat', 15, 'paint drops'], ['line', 18, 'brushes'], ['scat', 20, 'blocks']], oi = 0;
-  S.push({ id: 'big', sec: 'build', label: 'Zeidy\'s tables', run: function bigRun(sc) {
-    var o = ORD[oi], hd = G4.bigHead(PIC.cover, PIC.coverAlt, 'Count five tables for Zeidy.'); window.__big = { ask: true }; STAGE.item();
-    var it = count(o[0], o[1], 'Table ' + (oi + 1) + ': how many ' + o[2] + '?'); it.pay = o[1] + ' ' + o[2] + '!';
-    PV.ask(sc, it, 'learn', function (ok) { if (!ok) { bigRun(sc); return; } PV.log.product.push({ who: 'Table ' + (oi + 1), slip: o[1] + ' ' + o[2] }); oi++; if (oi < ORD.length) bigRun(sc); else PV.go(); }, hd);
-  } });
-  S.push({ id: 'oops', sec: 'build', label: 'What went wrong?', run: function (sc) {
-    PV.ask(sc, { kind: 'pick', say: 'Eli counted the ring. What went wrong?', show: MINI(RING(7)) + G4.oopsShow(PIC.eli, 'Eli', '8'),
-      opts: ['He counted the first one two times.', 'Nothing. It is right.', 'He skipped one.'], right: 0, n: 'twice',
-      why: 'There are 7. Stop at the start: <b>7</b>.', pay: 'Stop at the start!' }, 'learn', function () {
-      PV.ask(sc, count('ring', 7, 'Fix it. How many?'), 'learn', PV.go);
-    });
-  } });
-  S.push({ id: 'mixed', sec: 'mixed', label: 'Mixed review', run: function (sc) {
-    var a = R(1, 9), s = R(2, 8) * 10, t = R(5, 9), u = R(1, t - 1);
-    G4.mixed(sc, [
-      { kind: 'pad', n: 10 - a, max: 2, say: 'What makes 10?', show: G1M.frames(a) + BG(a + ' and ? make 10'), short: 'friend ' + a, why: a + ' and <b>' + (10 - a) + '</b> make 10.' },
-      { kind: 'pad', n: s + 10, max: 3, say: 'Count by tens. What comes next?', show: BG(s + ', ?'), short: 'tens after ' + s, why: 'By tens: ' + s + ', <b>' + (s + 10) + '</b>.' },
-      G1M.take(t, u, 'Take away ' + u + '. How many are left?'),
-      I.s()   /* today's skill in the mixed review (MISTAKES 7) */
-    ]);
-  } });
+  S.push({ id: 'we2', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Start at one. Go around. Stop before the first one.', false]; PV.ask(sc, K.count(7, { src: K.CUPCAKE, shape: 'ring', say: 'They are in a circle. How many cupcakes?' }), 'learn', PV.go); } });
+  S.push({ id: 'practice', sec: 'practice', label: 'Your turn', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
   G4.checkScreen(S, checkSet, box);
-  G4.done(S, { say: 'I can count each one <em>once</em>!', pic: PIC.end, alt: PIC.endAlt, title: 'Zeidy\'s art room', home: 'Put spoons in a circle. Count them.' }, box);
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [[PIC.scene, PIC.alt], [PIC.cover, PIC.coverAlt]], id: 'g0-count', skill: 'I can count things in any shape.', builds: 'Level K, Lesson 1: numbers 11 to 20', grower: { label: 'Drops', slots: 40 }, hear: true, screens: S }); });
+  G4.done(S, { say: 'I can count <em>any shape</em>!', pic: PIC.end, alt: PIC.endAlt, title: 'The picnic', home: 'Count the plates around the table.' }, box);
+  /* TEACH IT AGAIN, ANOTHER WAY (F3): move each one to the other blanket as you count it; nothing is counted twice */
+  var reteach = function (sc, back) { var g = K.again(back), n = 6, L = K.place('ring', n, K.LEFT), Rr = K.place('row', n, K.RIGHT);
+    var mv = function (k) { var ps = []; for (var i = k; i < n; i++) ps.push({ x: L[i][0], y: L[i][1], src: K.STAR });
+      for (var j = 0; j < k; j++) ps.push({ x: Rr[j][0], y: Rr[j][1], src: K.STAR, tag: j + 1 }); return { boxes: [K.LEFT, K.RIGHT], pieces: ps }; };
+    var st = [{ o: mv(0), line: 'I move each star as I count it.' }];
+    for (var i = 1; i <= n; i++) st.push({ o: mv(i), line: i + '.', wait: 900 });
+    st.push({ o: mv(n), line: 'None left to count. <b>6</b>.' });
+    K.watch(sc, 'Let\'s move them as we count.', st, function () {
+      g.we(); PV.nextHint = ['Touch each one once. Stop before the first one.', false];
+      var n2 = R(5, 8); PV.ask(sc, K.count(n2, { src: K.STAR, move: true, say: 'Move each star as you count. How many?', why: 'Each star moved once: 1 to ' + n2 + '. <b>' + n2 + '</b>.' }), 'learn', g.back);
+    });
+  };
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, scene: K.SCENE, reteach: reteach, id: 'g0-count', game: { game: 'yard', skill: 'MATH.NUM.L01.02', lv: 'K1,K8,K2' }, skill: 'I can count things in any shape, each one once.', builds: 'Level K, Lesson 1: numbers 11 to 20', grower: { label: 'Apples', slots: 24 }, hear: true, screens: S }); });
 })();

@@ -1,8 +1,8 @@
 {
  "reviewer": "fresh (did not write these lessons)",
  "date": "2026-12-20",
- "build": "d9d1e8903",
- "method": "Round 2: read fact1.js, fact2.js, num1.js at d9d1e8903 and the changed engine parts (pv.js fromEnd, upTo, it.keep, it.then, number-line start); checked every claimed fix in the code; worked every item kind by hand and simulated 200,000 check sets per lesson for repeats; looked at 18 new screenshots (fact1/fact2 together, What went wrong, count-up, reteach keypad; num1 at 1366 and 390: Watch me, Together keypad and odd/even, Rows that match, check, What went wrong, reteach pairs, done); looked up Sky Bridges OE in bank.js. fact2 shots predate the bridge-row move, judged from the code.",
+ "build": "dd9188a67",
+ "method": "Round 3: git diff d9d1e8903..dd9188a67 on fact1, fact2, num1, pv.js; read num2.js whole; checked every claimed fix in the code; worked every item kind by hand (incl. edge values) and simulated 200,000 num2 check sets; looked at 15 new screenshots (fact1 together; num1 together keypad, odd/even, Watch me 3, look at the ones, What went wrong; num2 together, Watch me down, columns, practice, What went wrong, which add fits, reteach grid at 390); looked up Sky Bridges R1 (MATH.OPS.L03.04) in bank.js and help.js.",
  "round1": {
   "build": "4c6875fae",
   "date": "2026-12-20",
@@ -163,6 +163,209 @@
    }
   }
  },
+ "round2": {
+  "build": "d9d1e8903",
+  "date": "2026-12-20",
+  "lessons": {
+   "g2-math/fact1": {
+    "scores": {
+     "1 skill stated": 5,
+     "2 builds on": 4,
+     "3 proven order": 5,
+     "4 every tap thinks": 4,
+     "5 words a weak reader gets": 4,
+     "6 How to do it": 5,
+     "7 right answers": 4,
+     "8 pictures": 3,
+     "9 frum, warm, kosher": 5,
+     "feel": 4,
+     "pair": 4,
+     "words": 4
+    },
+    "wrongAnswers": 0,
+    "proofCheck": [
+     {
+      "q": "review1: 9 and what make 10?",
+      "yes": true
+     },
+     {
+      "q": "ten: 8 + 4, 9 + 4..9 + 7 (why: 8 needs 2 to make 10. 4 is 2 and 2. 10 + 2 = 12)",
+      "yes": true
+     },
+     {
+      "q": "dbl same: 6 + 6..9 + 9 (why: 7 and 7 make 14)",
+      "yes": true
+     },
+     {
+      "q": "dbl near: 5 + 6, 7 + 8, 8 + 9 (why: 7 + 7 = 14. 1 more is 15)",
+      "yes": true
+     },
+     {
+      "q": "on: 2 + 9, 4 + 9, 3 + 8, 4 + 8, 4 + 7 (why: Start at 9. Put 2: 10, 11. 11)",
+      "yes": true
+     },
+     {
+      "q": "story (ten or near) with a named boy",
+      "yes": true
+     },
+     {
+      "q": "oops: 8 + 4/5/7 or 9 + 4..7 = 10 + b (why: 2 of the 7 fill the top bridge. Only 5 are left. 10 + 5 = 15); one right choice in every case",
+      "yes": true
+     },
+     {
+      "q": "reteach hops: 9 + 6, then 7 + 8",
+      "yes": true
+     }
+    ],
+    "verified": "All claims hold: 8 + 6 is gone (a = 8 draws b from 4, 5, 7; 'counted the 8 two times' = 16 or 18 never equals the claim); the right choice is never the longest; check = ten, same, on, oops, story, near; every fact crosses 10 and 8 + 5, 6 + 7, 9 + 3 are never drawn; on = 9 + 2 .. 7 + 4; lines rewritten; rows start at 18%, off the lantern post.",
+    "why": {
+     "2 builds on": "The warm-up still reviews only make 10; doubles (the second way) get no warm-up.",
+     "4 every tap thinks": "Every fact now crosses 10 and he acts on the bridges. The cart taps are still counted out for him ('Put 4 more planks', the cart stops at 4).",
+     "5 words a weak reader gets": "Clear and short. 'He put all 7 after the 10.' is the hardest line: no 10 is on that screen.",
+     "7 right answers": "Every answer is right. But the same fact comes twice in about 1 check set in 3 (simulated 33%): the story draws ten or near, and check 1 is ten and check 6 is near (e.g. '8 + 6' and 'Avi brings 6 more' to 8 planks). The kinds differ, the numbers do not.",
+     "8 pictures": "Off the lantern post now, but the bottom bridge's first 2 places (18% and 26%) still sit on the rope bundle and stump (fact1-1366-006: planks 11 and 12 on the stump); the top bridge's last places cover the men's feet on the island; the bridges float in the clouds. Stand-ins until L23-FACTS.",
+     "feel": "Real and calm. Lowered only by the engine's '10 in a row! +$1.00' toast, which still covers 'What went wrong?' and the scene (fact1-1366-031).",
+     "pair": "A1-A6 match. C1 is half count back (take-away 1-3), which this lesson did not teach (Level 1 skill).",
+     "words": "No unclear line left. In practice the keypad comes under '8 planks are on. Avi brings 6 more. Put them.' with no question; the question 'How many now?' shows only in the check. The answer is plain here, but the ask should be on the screen."
+    },
+    "mustFix": [
+     "checkSet: the same fact twice in about a third of check sets (story vs check 1 'ten' or check 6 'near'). Draw the story (and check 6) again until its a,b differ from every other item in the set.",
+     "scene slots: the bottom bridge's places 1-2 (x 18%, 26%) still sit on the rope bundle and stump; start the rows nearer 30% or wait for the L23-FACTS scene.",
+     "oops right choice 'He put all 7 after the 10.': say where the 10 came from, e.g. 'He made 10. Then he put all 7.' (still shorter than 'He counted the 8 planks two times.').",
+     "(engine, all scene lessons) when the keypad opens in practice, show the question (it.qsay, e.g. 'How many now?') under the task, as the check does.",
+     "(engine, not this lesson) the '10 in a row' toast covers the question text; move it off the question."
+    ]
+   },
+   "g2-math/fact2": {
+    "scores": {
+     "1 skill stated": 5,
+     "2 builds on": 5,
+     "3 proven order": 5,
+     "4 every tap thinks": 4,
+     "5 words a weak reader gets": 4,
+     "6 How to do it": 5,
+     "7 right answers": 3,
+     "8 pictures": 3,
+     "9 frum, warm, kosher": 5,
+     "feel": 4,
+     "pair": 4,
+     "words": 3
+    },
+    "wrongAnswers": 0,
+    "proofCheck": [
+     {
+      "q": "review1: 8 + 5 on the bridges",
+      "yes": true
+     },
+     {
+      "q": "take lo/hi/any: 16 − 7 (why: 16 is 10 and 6. Take 6: 10. Take 1 more: 9)",
+      "yes": true
+     },
+     {
+      "q": "up: 12 − 9, put up to 12 (why: Start at 9. Put 1 to make 10. Put 2 more to make 12. You put 3)",
+      "yes": true
+     },
+     {
+      "q": "upChk: 15 − 8, how many left (why: Take away 8. 7 are left. 8 + 7 = 15)",
+      "yes": true
+     },
+     {
+      "q": "story: 16 planks, 7 fall off in the wind",
+      "yes": true
+     },
+     {
+      "q": "oops: 14 − 6 = 12 (choices: He took 4 from 6 / He took away 5, not 6 / He added 6 and did not take away); one right choice for every u, b",
+      "yes": true
+     },
+     {
+      "q": "reteach: hop back 17 − 9 (start now on the strip), then hop up 8 to 12 and 'How many hops? 12 − 8 = ?'",
+      "yes": true
+     }
+    ],
+    "verified": "Holds: count-up shows the running total ('12 planks'), not '9 and 3 more'; 'add to take away' removed; fromEnd lets him tap only the last plank, so the bottom bridge goes first; the reteach count-up ends with the keypad 'How many hops?'; pv.js keeps the start on the strip for a hop of 9 (lo = top − 10); non-breaking spaces around −; story and check why lines rewritten. NOT true: 'check has no fact twice' (see 7).",
+    "why": {
+     "4 every tap thinks": "Count-up and take-away now make him do the 10 step. In the check the taken planks vanish, so 'how many are left' is counting what is there.",
+     "5 words a weak reader gets": "Short and clear; 'He took 4 from 6.' is terse but fits the mistake.",
+     "7 right answers": "Every answer is right and the What went wrong item has one right choice. But in about 1 check set in 4 (simulated 23%) a fact comes twice, and in about 1 in 9 (11%) the SAME question comes twice word for word: take('lo') (a 11-14) and upChk(7 or 8) can both be e.g. '12 − 8. How many planks are left?'; take('hi') and upChk(9) can both be '15 − 9'; the story can match either take.",
+     "8 pictures": "Same stand-ins as fact1 (rows now start at 18%, so the first bottom places still sit on the stump; bridges float; the wind is only in words).",
+     "feel": "Now real work on the bridges; lowered by the engine toast and the vanishing planks in the check.",
+     "pair": "A7, S2 and FX practise what was taught. S1 (take away within 10) is not taught here (Level 1 review); S2 has facts to 20 that do not cross 10.",
+     "words": "In practice 'Put up to it' the keypad opens under '12 − 9. Start with 9. Put planks to make 12.' with the run line '12 planks' right above it and no 'How many did you put?' (it shows only as qsay, which the practice never shows). A weak reader types 12. The hint 'Count what you put.' helps only if he opens it."
+    },
+    "mustFix": [
+     "checkSet: draw again until no two items share a,b (today 23% of sets repeat a fact; 11% repeat the exact question: take('lo') vs upChk(7/8), take('hi') vs upChk(9), story vs take).",
+     "up kind (we2, practice 3-4): when the keypad opens, show 'How many did you put?' (the qsay) so '12 planks' is not read as the ask (engine: show it.qsay with the pad, or put the ask in it.say).",
+     "scene slots: as fact1, the first bottom places (18%, 26%) sit on the stump; start nearer 30% or wait for L23-FACTS.",
+     "nit: the reteach 'How many hops?' keypad hides the number line he just hopped; keep it on screen (like it.keep) so he can count the hops."
+    ]
+   },
+   "g2-math/num1": {
+    "scores": {
+     "1 skill stated": 5,
+     "2 builds on": 5,
+     "3 proven order": 5,
+     "4 every tap thinks": 2,
+     "5 words a weak reader gets": 2,
+     "6 How to do it": 5,
+     "7 right answers": 2,
+     "8 pictures": 2,
+     "9 frum, warm, kosher": 5,
+     "feel": 3,
+     "pair": 3,
+     "words": 1
+    },
+    "wrongAnswers": 0,
+    "proofCheck": [
+     {
+      "q": "review1: 7 + 7 = ? (why: 7 and 7 make 14)",
+      "yes": true
+     },
+     {
+      "q": "pair (we1, we2, practice 1-3, check 1, 4, 6): 13 eggs, how many pairs, then odd or even (why: 6 pairs and 1 egg alone. 13 is odd)",
+      "yes": true
+     },
+     {
+      "q": "dbl: 14 = ? + ?, how many in each row (why: The two rows match: 7 and 7. 14 = 7 + 7. 14 is even)",
+      "yes": true
+     },
+     {
+      "q": "story: Avi brings 15 eggs, pairs then odd or even",
+      "yes": true
+     },
+     {
+      "q": "oops: Eli says 15 is even. He made 7 pairs (why: 7 pairs make 14. 1 more egg is alone. 15 is odd)",
+      "yes": true
+     },
+     {
+      "q": "reteach pairs: 11 counters, then 12 counters, he pairs them and says odd or even",
+      "yes": true
+     }
+    ],
+    "why": {
+     "4 every tap thinks": "He taps the egg n times (up to 19) and the engine stops him at n; the tray pairs the eggs for him, column by column, so he never makes a pair until the reteach. Up to 19 taps per item, 6 items: a tapping game.",
+     "5 words a weak reader gets": "The teach lines are good ('The 7th egg is alone. It has no partner.'). But the keypad asks nothing (see words), and the cue 'Each egg goes next to a partner.' is shown right before an egg that has no partner.",
+     "7 right answers": "The keys are right, but in we1, we2 and all practice the keypad opens under 'Put 13 eggs in the tray.' and '13 eggs', with no question; the key is 6 (pairs) or, in 'Rows that match', 7 (each row). 'How many pairs?' / '14 = ? + ?' show only in the check (num1-1366-006, num1-390-012). A boy who types 13 or 14 is marked wrong. The What went wrong decoy '7 is odd, so 15 is odd.' is made of two true sentences when the pairs are 5, 7 or 9 (3 of 5 draws), so a careful boy can pick it (num1-1366-039). The same egg count comes twice in about 1 check set in 3 (simulated 35%: three 'pair' items and the story draw 5-19 freely). The right choice is the longest in about 3 of every 5 picks ('Even: every egg has a partner.' is longer than 'Odd: one egg is alone.', and the oops right choice is always longest), past REVIEW-HOW rule 3.",
+     "8 pictures": "The stand-in is a photo of apple barrels in an orchard: no farm stand, no tray, no Zeidy. The eggs float on the barrel and the apples, the empty outlines are lost among the apples, the 'basket' is one big egg, and at 390 the eggs are tiny. The What went wrong item shows no eggs at all ('15 eggs: 7 pairs' in words), so the picture is not the math there. The hen on the done screen is fine.",
+     "feel": "The pairs in two rows are the right idea and the odd/even screen keeps the eggs (it.keep), but the rote taps, the missing question and the apple photo make it feel like tapping, not thinking.",
+     "pair": "Sky Bridges OE: 'Which is odd?' among numbers to 20 and the socks pairs match the lesson; but 'Which is even? 37, 52, 41' (the ones digit, 2-digit numbers to 90) and 'Count by 2s' are a third to half the level and are not taught in num1 (the bank's own comment says the lesson teaches three ways: pairs, counting by 2s, the ones digit; num1 teaches only pairs and matching rows).",
+     "words": "One unclear line is enough: the practice and Together keypads show 'Put 14 eggs in the tray.' / '14 eggs' and expect 7; nothing says what to write. Also the cue 'Each egg goes next to a partner.' (the odd egg has none) and the reteach word 'counters'."
+    },
+    "mustFix": [
+     "we1, we2, practice (pair, dbl, story): when the keypad opens, show the question: 'How many pairs?' (pair, story) and 'How many eggs in each row?' (dbl). Today it shows only in the check (engine: show it.qsay with the pad, or make it.say end with the question).",
+     "oops: replace the decoy '<p> is odd, so <n> is odd.' (both sentences true when p is 5, 7 or 9) with a plainly wrong one, e.g. 'He did not count all the eggs.' Balance lengths so the right one is not always the longest.",
+     "PICK: 'Even: every egg has a partner.' is longer than 'Odd: one egg is alone.'; make them the same length (e.g. 'Even: no egg alone.' / 'Odd: 1 egg alone.').",
+     "oops: show the eggs (2p + 1 in the tray, 1 alone) in the scene, not only '15 eggs: 7 pairs' in words.",
+     "checkSet: three 'pair' items and the story draw 5-19 freely; draw until every egg count in the set is different (and mix odd and even on purpose).",
+     "taps: let him make the pairs (tap two eggs to pair them, as the reteach does) or put the eggs two at a time, so a tap is a thought, not 19 counted taps; at least cap n for the put-the-eggs items (e.g. 9-15).",
+     "cue 'Each egg goes next to a partner.' -> 'The eggs go in pairs, top and bottom.'",
+     "pair: cut OE's 'Which is even? 37, 52, 41' and 'Count by 2s' items from the level this lesson opens (or teach the ones digit and counting by 2s in num1/num2 first); keep 'Which is odd?' to 20 and the socks.",
+     "we1: 2 * R(3, 6) + 1 can be 7, the Watch me number; start at 9.",
+     "scene: the apple-orchard stand-in (eggs on apples) costs the most of any lesson in this unit; the L23-FARM tray and stand are needed before a preview.",
+     "(engine) reteach 'pairs': the counter left alone has the same orange as the 4th pair (num1-390-060); give the leftover a plain colour."
+    ]
+   }
+  }
+ },
  "lessons": {
   "g2-math/fact1": {
    "scores": {
@@ -170,68 +373,31 @@
     "2 builds on": 4,
     "3 proven order": 5,
     "4 every tap thinks": 4,
-    "5 words a weak reader gets": 4,
+    "5 words a weak reader gets": 5,
     "6 How to do it": 5,
-    "7 right answers": 4,
+    "7 right answers": 5,
     "8 pictures": 3,
     "9 frum, warm, kosher": 5,
     "feel": 4,
     "pair": 4,
-    "words": 4
+    "words": 5
    },
    "wrongAnswers": 0,
    "proofCheck": [
     {
-     "q": "review1: 9 and what make 10?",
-     "yes": true
-    },
-    {
-     "q": "ten: 8 + 4, 9 + 4..9 + 7 (why: 8 needs 2 to make 10. 4 is 2 and 2. 10 + 2 = 12)",
-     "yes": true
-    },
-    {
-     "q": "dbl same: 6 + 6..9 + 9 (why: 7 and 7 make 14)",
-     "yes": true
-    },
-    {
-     "q": "dbl near: 5 + 6, 7 + 8, 8 + 9 (why: 7 + 7 = 14. 1 more is 15)",
-     "yes": true
-    },
-    {
-     "q": "on: 2 + 9, 4 + 9, 3 + 8, 4 + 8, 4 + 7 (why: Start at 9. Put 2: 10, 11. 11)",
-     "yes": true
-    },
-    {
-     "q": "story (ten or near) with a named boy",
-     "yes": true
-    },
-    {
-     "q": "oops: 8 + 4/5/7 or 9 + 4..7 = 10 + b (why: 2 of the 7 fill the top bridge. Only 5 are left. 10 + 5 = 15); one right choice in every case",
-     "yes": true
-    },
-    {
-     "q": "reteach hops: 9 + 6, then 7 + 8",
+     "q": "review1, ten, dbl same, dbl near, on, story, oops, reteach hops (unchanged since round 2; oops right choice now 'He made 10. Then he put all 7.')",
      "yes": true
     }
    ],
-   "verified": "All claims hold: 8 + 6 is gone (a = 8 draws b from 4, 5, 7; 'counted the 8 two times' = 16 or 18 never equals the claim); the right choice is never the longest; check = ten, same, on, oops, story, near; every fact crosses 10 and 8 + 5, 6 + 7, 9 + 3 are never drawn; on = 9 + 2 .. 7 + 4; lines rewritten; rows start at 18%, off the lantern post.",
+   "verified": "uniq() redraws the set until no two items share the numbers of their short line (ten '8 + 4' and 'story 8 + 4' share '8,4'), so no fact twice; the keypad now brings its question (fact1-1366-006: '9 + 6. How many planks in all?'); rows start at 27%; the new right choice is still not the longest.",
    "why": {
-    "2 builds on": "The warm-up still reviews only make 10; doubles (the second way) get no warm-up.",
-    "4 every tap thinks": "Every fact now crosses 10 and he acts on the bridges. The cart taps are still counted out for him ('Put 4 more planks', the cart stops at 4).",
-    "5 words a weak reader gets": "Clear and short. 'He put all 7 after the 10.' is the hardest line: no 10 is on that screen.",
-    "7 right answers": "Every answer is right. But the same fact comes twice in about 1 check set in 3 (simulated 33%): the story draws ten or near, and check 1 is ten and check 6 is near (e.g. '8 + 6' and 'Avi brings 6 more' to 8 planks). The kinds differ, the numbers do not.",
-    "8 pictures": "Off the lantern post now, but the bottom bridge's first 2 places (18% and 26%) still sit on the rope bundle and stump (fact1-1366-006: planks 11 and 12 on the stump); the top bridge's last places cover the men's feet on the island; the bridges float in the clouds. Stand-ins until L23-FACTS.",
-    "feel": "Real and calm. Lowered only by the engine's '10 in a row! +$1.00' toast, which still covers 'What went wrong?' and the scene (fact1-1366-031).",
-    "pair": "A1-A6 match. C1 is half count back (take-away 1-3), which this lesson did not teach (Level 1 skill).",
-    "words": "No unclear line left. In practice the keypad comes under '8 planks are on. Avi brings 6 more. Put them.' with no question; the question 'How many now?' shows only in the check. The answer is plain here, but the ask should be on the screen."
+    "2 builds on": "The warm-up still reviews only make 10, not doubles.",
+    "4 every tap thinks": "The cart taps are counted out for him; every fact crosses 10.",
+    "8 pictures": "Stand-ins: the first bottom plank (27%) still sits on the top of the stump (fact1-1366-006); the top bridge's last planks cross the men's legs; the bridges float.",
+    "feel": "Real and calm; the engine's 10-in-a-row toast is known and owned elsewhere.",
+    "pair": "C1 is half count back, not taught here (Level 1)."
    },
-   "mustFix": [
-    "checkSet: the same fact twice in about a third of check sets (story vs check 1 'ten' or check 6 'near'). Draw the story (and check 6) again until its a,b differ from every other item in the set.",
-    "scene slots: the bottom bridge's places 1-2 (x 18%, 26%) still sit on the rope bundle and stump; start the rows nearer 30% or wait for the L23-FACTS scene.",
-    "oops right choice 'He put all 7 after the 10.': say where the 10 came from, e.g. 'He made 10. Then he put all 7.' (still shorter than 'He counted the 8 planks two times.').",
-    "(engine, all scene lessons) when the keypad opens in practice, show the question (it.qsay, e.g. 'How many now?') under the task, as the check does.",
-    "(engine, not this lesson) the '10 in a row' toast covers the question text; move it off the question."
-   ]
+   "mustFix": []
   },
   "g2-math/fact2": {
    "scores": {
@@ -239,9 +405,40 @@
     "2 builds on": 5,
     "3 proven order": 5,
     "4 every tap thinks": 4,
+    "5 words a weak reader gets": 5,
+    "6 How to do it": 5,
+    "7 right answers": 5,
+    "8 pictures": 3,
+    "9 frum, warm, kosher": 5,
+    "feel": 4,
+    "pair": 4,
+    "words": 5
+   },
+   "wrongAnswers": 0,
+   "proofCheck": [
+    {
+     "q": "review1, take, up, upChk, story, oops, reteach hop back and hop up + 'How many hops?' (unchanged since round 2)",
+     "yes": true
+    }
+   ],
+   "verified": "uniq() keys on the numbers of each short line, so take('lo') '12 − 8' and upChk '12 − 8' can no longer both come; the count-up keypad now asks '12 − 9. How many did you put?' (engine qsay on pad open); rows at 27% as fact1.",
+   "why": {
+    "4 every tap thinks": "In the check the taken planks vanish, so 'how many are left' is counting what is there.",
+    "8 pictures": "Same stand-ins as fact1 (first bottom plank on the stump, bridges float, the wind only in words).",
+    "feel": "Real work on the bridges; the toast is known, owned elsewhere.",
+    "pair": "S1 (within 10) is Level 1 review; S2 reaches 20 and has facts that do not cross 10."
+   },
+   "mustFix": []
+  },
+  "g2-math/num1": {
+   "scores": {
+    "1 skill stated": 5,
+    "2 builds on": 5,
+    "3 proven order": 5,
+    "4 every tap thinks": 3,
     "5 words a weak reader gets": 4,
     "6 How to do it": 5,
-    "7 right answers": 3,
+    "7 right answers": 5,
     "8 pictures": 3,
     "9 frum, warm, kosher": 5,
     "feel": 4,
@@ -251,114 +448,110 @@
    "wrongAnswers": 0,
    "proofCheck": [
     {
-     "q": "review1: 8 + 5 on the bridges",
+     "q": "pair: 13 eggs, How many pairs? then Odd or even?",
      "yes": true
     },
     {
-     "q": "take lo/hi/any: 16 − 7 (why: 16 is 10 and 6. Take 6: 10. Take 1 more: 9)",
+     "q": "dbl: 12 = ? + ?, how many in each row",
      "yes": true
     },
     {
-     "q": "up: 12 − 9, put up to 12 (why: Start at 9. Put 1 to make 10. Put 2 more to make 12. You put 3)",
+     "q": "story: Avi brings 11 eggs",
      "yes": true
     },
     {
-     "q": "upChk: 15 − 8, how many left (why: Take away 8. 7 are left. 8 + 7 = 15)",
+     "q": "ones: Which number is even? 84 / 57 / 41 (why: Look at the ones. 84 has 4 ones: even. 57 and 41 have odd ones.)",
      "yes": true
     },
     {
-     "q": "story: 16 planks, 7 fall off in the wind",
+     "q": "oops: Naftali says 13 is even. He made 6 pairs (one right choice: 'There are only 12 eggs in all' and 'He made 5 pairs, not 6' are false with 13 eggs and 6 pairs on screen)",
      "yes": true
     },
     {
-     "q": "oops: 14 − 6 = 12 (choices: He took 4 from 6 / He took away 5, not 6 / He added 6 and did not take away); one right choice for every u, b",
-     "yes": true
-    },
-    {
-     "q": "reteach: hop back 17 − 9 (start now on the strip), then hop up 8 to 12 and 'How many hops? 12 − 8 = ?'",
+     "q": "reteach pairs: 11 counters, 12 counters",
      "yes": true
     }
    ],
-   "verified": "Holds: count-up shows the running total ('12 planks'), not '9 and 3 more'; 'add to take away' removed; fromEnd lets him tap only the last plank, so the bottom bridge goes first; the reteach count-up ends with the keypad 'How many hops?'; pv.js keeps the start on the strip for a hop of 9 (lo = top − 10); non-breaking spaces around −; story and check why lines rewritten. NOT true: 'check has no fact twice' (see 7).",
+   "verified": "Holds: the keypad now shows '13 eggs. How many pairs?' (num1-1366-006); choices 'Even: no egg is alone.' / 'Odd: one egg is alone.' are the same length; the What went wrong item shows the 13 eggs (num1-1366-041) and has one right choice, not the longest; cue rewritten; Watch me 2 counts the pairs by 2s; Watch me 3 + Together + practice + check for the ones; first Together is 9, 11 or 13; uniq() keeps every number in the set different; painted market scene. NOT fully true: 'counts capped at 15': we2 still draws pairUp(2 * R(5, 9)), 10 to 18 eggs.",
    "why": {
-    "4 every tap thinks": "Count-up and take-away now make him do the 10 step. In the check the taken planks vanish, so 'how many are left' is counting what is there.",
-    "5 words a weak reader gets": "Short and clear; 'He took 4 from 6.' is terse but fits the mistake.",
-    "7 right answers": "Every answer is right and the What went wrong item has one right choice. But in about 1 check set in 4 (simulated 23%) a fact comes twice, and in about 1 in 9 (11%) the SAME question comes twice word for word: take('lo') (a 11-14) and upChk(7 or 8) can both be e.g. '12 − 8. How many planks are left?'; take('hi') and upChk(9) can both be '15 − 9'; the story can match either take.",
-    "8 pictures": "Same stand-ins as fact1 (rows now start at 18%, so the first bottom places still sit on the stump; bridges float; the wind is only in words).",
-    "feel": "Now real work on the bridges; lowered by the engine toast and the vanishing planks in the check.",
-    "pair": "A7, S2 and FX practise what was taught. S1 (take away within 10) is not taught here (Level 1 review); S2 has facts to 20 that do not cross 10.",
-    "words": "In practice 'Put up to it' the keypad opens under '12 − 9. Start with 9. Put planks to make 12.' with the run line '12 planks' right above it and no 'How many did you put?' (it shows only as qsay, which the practice never shows). A weak reader types 12. The hint 'Count what you put.' helps only if he opens it."
+    "4 every tap thinks": "He still taps the egg n times (7-15; 10-18 in we2) and the tray makes the pairs for him; the 'ones' items have nothing in the picture (num1-1366-018: an empty market).",
+    "5 words a weak reader gets": "Clear, except Watch me 3 line 4.",
+    "8 pictures": "The painted market is warm and fits the farm stand, but the eggs lie on the bare ground (no tray, no stand, no Zeidy), the 'basket' is one big egg, and the 'ones' screens show an empty market. Stand-in until L23-FARM.",
+    "feel": "Now a real lesson: he writes the pairs, then decides; the ones way fits the game.",
+    "pair": "OE: pairs, socks, 'which is odd', and now 'which is even' by the ones match; 'Count by 2s: 11, 13, 15, __' gets only one line in Watch me 2 and no try.",
+    "words": "Watch me 3 line 4 'Ones of 0, 2, 4, 6 or 8: even.' is shorthand a weak reader cannot read as a rule. Say: 'If the ones is 0, 2, 4, 6 or 8, the number is even.'"
    },
    "mustFix": [
-    "checkSet: draw again until no two items share a,b (today 23% of sets repeat a fact; 11% repeat the exact question: take('lo') vs upChk(7/8), take('hi') vs upChk(9), story vs take).",
-    "up kind (we2, practice 3-4): when the keypad opens, show 'How many did you put?' (the qsay) so '12 planks' is not read as the ask (engine: show it.qsay with the pad, or put the ask in it.say).",
-    "scene slots: as fact1, the first bottom places (18%, 26%) sit on the stump; start nearer 30% or wait for L23-FACTS.",
-    "nit: the reteach 'How many hops?' keypad hides the number line he just hopped; keep it on screen (like it.keep) so he can count the hops."
+    "teach3 line 4: 'Ones of 0, 2, 4, 6 or 8: even.' -> 'If the ones is 0, 2, 4, 6 or 8, the number is even.'",
+    "we2: pairUp(2 * R(5, 9)) still gives 16 and 18 eggs; cap as the rest (2 * R(4, 7)).",
+    "nit: 'ones' items: put the number in the picture (e.g. 84 eggs as 8 trays of 10 and 4) or at least the egg tray, so the picture is the math there too."
    ]
   },
-  "g2-math/num1": {
+  "g2-math/num2": {
    "scores": {
     "1 skill stated": 5,
     "2 builds on": 5,
     "3 proven order": 5,
     "4 every tap thinks": 2,
-    "5 words a weak reader gets": 2,
-    "6 How to do it": 5,
-    "7 right answers": 2,
-    "8 pictures": 2,
+    "5 words a weak reader gets": 3,
+    "6 How to do it": 4,
+    "7 right answers": 1,
+    "8 pictures": 3,
     "9 frum, warm, kosher": 5,
     "feel": 3,
-    "pair": 3,
+    "pair": 4,
     "words": 1
    },
-   "wrongAnswers": 0,
+   "wrongAnswers": 1,
    "proofCheck": [
     {
-     "q": "review1: 7 + 7 = ? (why: 7 and 7 make 14)",
+     "q": "review1: 4 + 4 + 4 = ? (why: 4 + 4 = 8. 8 + 4 = 12)",
      "yes": true
     },
     {
-     "q": "pair (we1, we2, practice 1-3, check 1, 4, 6): 13 eggs, how many pairs, then odd or even (why: 6 pairs and 1 egg alone. 13 is odd)",
+     "q": "build (we1, practice 1, check 1 and 5): 3 rows of 5, how many apples (why: 3 rows of 5: 5 + 5 + 5 = 15)",
      "yes": true
     },
     {
-     "q": "dbl: 14 = ? + ?, how many in each row (why: The two rows match: 7 and 7. 14 = 7 + 7. 14 is even)",
+     "q": "pickAdd (practice 2, check 4): 2 rows of 3, which add fits: 3 + 3 / 2 + 2 / 2 + 3",
      "yes": true
     },
     {
-     "q": "story: Avi brings 15 eggs, pairs then odd or even",
+     "q": "cols (we2, practice 3-4, check 2): 5 rows of 4, look down a column, how many (why: Each column has 5 apples, one from each row. 5 + 5 + 5 + 5 = 20)",
      "yes": true
     },
     {
-     "q": "oops: Eli says 15 is even. He made 7 pairs (why: 7 pairs make 14. 1 more egg is alone. 15 is odd)",
+     "q": "story: Avi sets 4 rows of 2",
      "yes": true
     },
     {
-     "q": "reteach pairs: 11 counters, then 12 counters, he pairs them and says odd or even",
+     "q": "oops (check 3): Eli says 2 rows of 4 is 6 (why: 4 + 4 = 8, not 2 + 4) — does not rule out 'He forgot the last apple in each row' (2 rows of 3 = 6)",
+     "yes": false
+    },
+    {
+     "q": "reteach: make 4 rows of 2 on the grid, then 2 + 2 + 2 + 2 = ?",
      "yes": true
     }
    ],
    "why": {
-    "4 every tap thinks": "He taps the egg n times (up to 19) and the engine stops him at n; the tray pairs the eggs for him, column by column, so he never makes a pair until the reteach. Up to 19 taps per item, 6 items: a tapping game.",
-    "5 words a weak reader gets": "The teach lines are good ('The 7th egg is alone. It has no partner.'). But the keypad asks nothing (see words), and the cue 'Each egg goes next to a partner.' is shown right before an egg that has no partner.",
-    "7 right answers": "The keys are right, but in we1, we2 and all practice the keypad opens under 'Put 13 eggs in the tray.' and '13 eggs', with no question; the key is 6 (pairs) or, in 'Rows that match', 7 (each row). 'How many pairs?' / '14 = ? + ?' show only in the check (num1-1366-006, num1-390-012). A boy who types 13 or 14 is marked wrong. The What went wrong decoy '7 is odd, so 15 is odd.' is made of two true sentences when the pairs are 5, 7 or 9 (3 of 5 draws), so a careful boy can pick it (num1-1366-039). The same egg count comes twice in about 1 check set in 3 (simulated 35%: three 'pair' items and the story draw 5-19 freely). The right choice is the longest in about 3 of every 5 picks ('Even: every egg has a partner.' is longer than 'Odd: one egg is alone.', and the oops right choice is always longest), past REVIEW-HOW rule 3.",
-    "8 pictures": "The stand-in is a photo of apple barrels in an orchard: no farm stand, no tray, no Zeidy. The eggs float on the barrel and the apples, the empty outlines are lost among the apples, the 'basket' is one big egg, and at 390 the eggs are tiny. The What went wrong item shows no eggs at all ('15 eggs: 7 pairs' in words), so the picture is not the math there. The hen on the done screen is fine.",
-    "feel": "The pairs in two rows are the right idea and the odd/even screen keeps the eggs (it.keep), but the rote taps, the missing question and the apple photo make it feel like tapping, not thinking.",
-    "pair": "Sky Bridges OE: 'Which is odd?' among numbers to 20 and the socks pairs match the lesson; but 'Which is even? 37, 52, 41' (the ones digit, 2-digit numbers to 90) and 'Count by 2s' are a third to half the level and are not taught in num1 (the bank's own comment says the lesson teaches three ways: pairs, counting by 2s, the ones digit; num1 teaches only pairs and matching rows).",
-    "words": "One unclear line is enough: the practice and Together keypads show 'Put 14 eggs in the tray.' / '14 eggs' and expect 7; nothing says what to write. Also the cue 'Each egg goes next to a partner.' (the odd egg has none) and the reteach word 'counters'."
+    "4 every tap thinks": "build, story and the first half of pickAdd: he taps the apple r × c times (up to 20) and the engine stops him; the run line counts for him and shows the answer: '2 rows of 3. How many apples?' with '6 apples' right above the keypad (num2-1366-006, -014). The answer is on the screen.",
+    "5 words a weak reader gets": "'Which add fits?' uses 'add' as a thing; 'Tap that square.' on a grid of circles.",
+    "6 How to do it": "All why lines prove their answer except the What went wrong item for 2 rows of 4.",
+    "7 right answers": "oops: for 2 rows of 4 (1 draw in 11, about 9%) Eli's 6 is also 2 rows of 3, so 'He forgot the last apple in each row.' is a second right choice. The robot's own 1366 run drew exactly this (num2-1366-028). Also in about 9% of check sets question 5 (build of b turned) is the same question as question 1, because b can be a turned (e.g. a = 2 rows of 5, b = 5 rows of 2, check 5 = 2 rows of 5 again); the story is not checked against the others.",
+    "8 pictures": "The painted market is warm and right for the stand, but the apples sit on the bare ground (no table or stand); 5-row arrays run to the bottom edge (rows at 50% to 92%) and the apples touch; the What went wrong item has an empty scene (num2-1366-028).",
+    "feel": "The rows and columns teaching is clear and the Watch me 2 'look down' is lovely, but the count and the answer are done by the engine, so practice is tap-tap-copy: a fail on 'never a tapping game'.",
+    "pair": "Sky Bridges R1 'Rows of chairs' asks 'a rows of b. How many chairs?', the same words and skill. It goes to 5 rows of 6 (30) and has squares; rows of 6 and totals past 20 are not in the lesson; columns are not in the game.",
+    "words": "One unclear line is enough: the reteach hint 'Go down 4 rows. Go across 2. Tap that square.' on a grid of circles, while the grid says 'Tap a circle' (num2-390-045)."
    },
    "mustFix": [
-    "we1, we2, practice (pair, dbl, story): when the keypad opens, show the question: 'How many pairs?' (pair, story) and 'How many eggs in each row?' (dbl). Today it shows only in the check (engine: show it.qsay with the pad, or make it.say end with the question).",
-    "oops: replace the decoy '<p> is odd, so <n> is odd.' (both sentences true when p is 5, 7 or 9) with a plainly wrong one, e.g. 'He did not count all the eggs.' Balance lengths so the right one is not always the longest.",
-    "PICK: 'Even: every egg has a partner.' is longer than 'Odd: one egg is alone.'; make them the same length (e.g. 'Even: no egg alone.' / 'Odd: 1 egg alone.').",
-    "oops: show the eggs (2p + 1 in the tray, 1 alone) in the scene, not only '15 eggs: 7 pairs' in words.",
-    "checkSet: three 'pair' items and the story draw 5-19 freely; draw until every egg count in the set is different (and mix odd and even on purpose).",
-    "taps: let him make the pairs (tap two eggs to pair them, as the reteach does) or put the eggs two at a time, so a tap is a thought, not 19 counted taps; at least cap n for the put-the-eggs items (e.g. 9-15).",
-    "cue 'Each egg goes next to a partner.' -> 'The eggs go in pairs, top and bottom.'",
-    "pair: cut OE's 'Which is even? 37, 52, 41' and 'Count by 2s' items from the level this lesson opens (or teach the ones digit and counting by 2s in num1/num2 first); keep 'Which is odd?' to 20 and the socks.",
-    "we1: 2 * R(3, 6) + 1 can be 7, the Watch me number; start at 9.",
-    "scene: the apple-orchard stand-in (eggs on apples) costs the most of any lesson in this unit; the L23-FARM tray and stand are needed before a preview.",
-    "(engine) reteach 'pairs': the counter left alone has the same orange as the 4th pair (num1-390-060); give the leftover a plain colour."
+    "oops: never draw 2 rows of 4 (2 + 4 = 6 = 2 rows of 3), or change the decoy 'He forgot the last apple in each row.' to one that can never equal r + c (e.g. 'He counted one apple two times.' gives rc + 1).",
+    "build / story / pickAdd: the run line '6 apples' is the answer. Hide the running count when the answer is the total (engine: no count line when it.a is 0 and it.n equals it.b), or better: one tap puts a whole row ('Tap the barrel to put a row of 3'), the run line says 'Row 1, Row 2', and he adds the rows. That also ends the 20 rote taps.",
+    "checkSet: draw b until it is neither a nor a turned (b ≠ [a1, a0]), and draw the story and the oops through a uniq like fact1's, so no array comes twice in a set (today question 1 and question 5 are the same in about 9% of sets).",
+    "oops: show the apples (keepScene: r rows of c) so the picture is the math, as num1 now does.",
+    "reteach hint: 'Tap that square.' -> 'Tap that circle.'",
+    "'Which add fits?' -> 'Which adding matches the rows?' (or 'Which one adds the rows?').",
+    "grid(): 5 rows run from 50% to 92% and the apples touch; start higher or use a smaller step for 5 rows.",
+    "pair (game side, not this lesson's file): keep R1 within the lesson (rows of 2-5, totals to 20) or teach rows of 6 first."
    ]
   }
  }

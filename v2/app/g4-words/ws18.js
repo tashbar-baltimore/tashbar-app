@@ -7,9 +7,9 @@ WSU({
 id: 'g4-ws18', skill: 'I can spell the oo sounds in moon and book.', builds: 'Unit 5: long o many ways', teams: 'oo|ew|ui|or|th',
 say: { suit: 's · ui (says /oo/) · t', tutor: 't · u (says /oo/) · t · or', suits: 's · ui (says /oo/) · t · s', crook: 'c · r · oo (as in book) · k', wood: 'w · oo (as in book) · d', good: 'g · oo (as in book) · d', foot: 'f · oo (as in book) · t' },
 groups: [
- { blank: 'oo', bin: 'oo, like moon', tap: 'oo like moon', words: ['mood', 'food', 'cool', 'tooth'] },
- { blank: 'ew|ui|u', bin: 'ew, u, ui', tap: 'ew, u or ui', words: ['stew', 'grew', 'tutor', 'suits'] },
- { blank: 'oo', bin: 'oo, like book', tap: 'oo like book', words: ['crook', 'wood', 'good', 'foot'] }
+ { blank: 'oo', bin: 'oo, like moon', tap: 'oo like moon', tapSay: 'Tap the words with oo, like moon.', reSay: 'Look. This oo sounds like moon.', reTry: 'It sounds like moon, like #.', words: ['mood', 'food', 'cool', 'tooth'] },
+ { blank: 'ew|ui|u', bin: 'ew, u, ui', tap: 'ew, u or ui', tapSay: 'Tap the words with ew, u or ui.', reSay: 'Look. The moon sound, spelled another way.', reTry: 'Not oo. It is ew, u or ui.', words: ['stew', 'grew', 'tutor', 'suits'] },
+ { blank: 'oo', bin: 'oo, like book', tap: 'oo like book', tapSay: 'Tap the words with oo, like book.', reSay: 'Look. This oo sounds like book.', reTry: 'It sounds like book, like #.', words: ['crook', 'wood', 'good', 'foot'] }
 ],
 SENT: {
  mood: 'Zeidy is in a happy ___ today.', food: 'We brought ___ to the sukkah.', cool: 'The fall air is ___.', tooth: 'My front ___ is loose.',
@@ -21,26 +21,34 @@ RHY: [ ['food', ['mood', 'rude'], ['made', 'foot']], ['few', ['stew', 'grew'], [
 warm: [ ['funnier', 'That joke was funnier.'], ['replied', 'He replied to me.'] ],
 review: [ ['tapped', 'He tapped the drum.'], ['circus', 'We saw a circus.'] ],
 heart: [ ['could', 'I could see it.'], ['would', 'Would you like some?'], ['shoe', 'Tie your shoe.'] ],
-sortSay: 'Sort by the spelling.', sortHint: 'Tap 🔊. Moon or book?',
-hook: { label: 'The sukkah', title: 'Two sounds of oo.', pic: '/pics/g1-sukkah-p7.webp', alt: 'A family eats soup in the sukkah with challah, chicken and salads',
+/* THE SCENE (WS4): the campout cook pots in the woods (order WS4-1 #18). Moon words go in one pot, book words in the other, and the
+   ew, u, ui words on the woodpile; he writes each word on the ground by the fire; the pictures of his words gather there. */
+scene: { pic: '/pics/ws4-sc-woods-stew.webp', alt: 'Two boys cook stew in two pots over a fire in the woods, a woodpile beside them',
+ places: [ { x: 33, y: 47, w: 22, h: 22 }, { x: 52, y: 47, w: 22, h: 22 }, { x: 80, y: 66, w: 26, h: 22 } ],
+ at: { x: 50, y: 85, w: 56 },
+ grows: { pieces: ['/pics/ws-w-wood.webp'], size: 7, n: 8, path: [[66, 92], [96, 92], 0] } },
+guide: '/pics/core-c45-avrumi-guide.webp',
+cast: [ { name: 'Avrumi', pic: '/pics/ws4-pose-avrumi-point.webp' }, { name: 'Tzvi Hirsch', pic: '/pics/ws4-pose-tzvi-worried.webp' } ],
+sortSay: 'Put each word in its place.', sortHint: 'Tap 🔊. Moon or book?',
+hook: { label: 'Stew in the woods', title: 'Two sounds of oo.', pic: '/pics/ws4-sc-woods-stew.webp', alt: 'Two boys cook stew in two pots in the woods',
  pair: [ { text: 'The <b>moon</b> is bright.', pic: '/pics/full-moon.jpg', alt: 'The full moon' },
-         { text: 'Abba cut the <b>wood</b>.', pic: '/pics/ws-w-wood.webp', alt: 'A stack of cut firewood' } ],
- point: 'Moon and wood both have oo. In moon it says /oo/. In wood it says the sound in book.' },
+         { text: 'Dovid cut the <b>wood</b>.', pic: '/pics/ws-w-wood.webp', alt: 'A stack of cut firewood' } ],
+ point: 'Moon and wood both have oo. Say moon. Say wood. The oo sounds different.' },
 hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="spsent">Ima made a hot ___ for dinner.</p>', opts: ['stew', 'stoo'], right: 0, n: 'stew',
  why: 'At the end of a word, /oo/ is often <b>ew</b>: <b>stew</b>.', pay: 'It is ew at the end!' },
 teach: [
  { label: 'oo', title: 'Watch me spell <em>mood</em>.', parts: ['m', 'oo', 'd'], notes: ['/m/. Write <b>m</b>.', '/oo/ like moon. Write <b>oo</b>.', '/d/. Write <b>d</b>.'], end: 'Mood: m, oo, d.' },
- { label: 'ew', title: 'Now <em>stew</em>.', parts: ['s', 't', 'ew'], notes: ['/s/. Write <b>s</b>.', '/t/. Write <b>t</b>.', '/oo/ at the very end. Here it is <b>ew</b>.'], end: 'The ew is often at the end: stew. (Too, zoo and blue are other ways.)' },
+ { label: 'ew', title: 'Now <em>stew</em>.', parts: ['s', 't', 'ew'], notes: ['/s/. Write <b>s</b>.', '/t/. Write <b>t</b>.', '/oo/ at the very end. Here it is <b>ew</b>.'], end: 'The ew is often at the end: stew.' },
  { label: 'book oo', title: 'Now <em>crook</em>.', parts: ['c', 'r', 'oo', 'k'], notes: ['/k/. Write <b>c</b>.', '/r/. Write <b>r</b>.', 'A short /oo/, like book. It is still <b>oo</b>.', '/k/. Write <b>k</b>.'], end: 'Crook, like book: oo.' }
 ],
 who: { kind: 'who', say: 'How do you spell "suits"? Who’s right?', show: '<p class="spsent">Abba wears dark ___ on Shabbos.</p>',
- opts: [ { name: 'Avi', pic: '/pics/core-f-cast-avi.webp', say: 'soots' }, { name: 'Eli', pic: '/pics/core-f-cast-eli.webp', say: 'suits' } ], right: 1, c: 'sutes',
- why: '<b>Suits</b> spells /oo/ with ui, like fruit.', pay: 'Eli used ui!', hint: 'Think of fruit.' },
+ opts: [ { name: 'Tzvi Hirsch', pic: '/pics/core-c45-cast-tzvi.webp', say: 'soots' }, { name: 'Binyamin', pic: '/pics/core-c45-cast-binyamin.webp', say: 'suits' } ], right: 1, c: 'sutes',
+ why: '<b>Suits</b> spells /oo/ with ui, like fruit.', pay: 'Binyamin used ui!', hint: 'Think of fruit.' },
 we3: { w: 'grew', hint: 'Spell it: g, r, then ew at the end.' },
-par: { who: 'Yossi', pic: '/pics/g1-sukkah-p7.webp', alt: 'A family eats in the sukkah',
- text: 'We ate in the sukkah. Ima made stoo with lots of fud. My tuter came too. He wore a dark sute. The walls were made of wud. Everyone was in a good mude.',
+par: { who: 'Dovid', pic: '/pics/ws4-sc-woods-stew.webp', alt: 'The boys cook stew in the woods',
+ text: 'We camped in the woods. We made stoo with lots of fud. My tuter came too. He wore a dark sute. The pot hung from a stick of wud. Everyone was in a good mude.',
  fix: [['stoo', 'stew'], ['fud', 'food'], ['tuter', 'tutor'], ['sute', 'suit'], ['wud', 'wood'], ['mude', 'mood']] },
-oops: { say: 'Chaim spelled grew as groo. Why is it wrong?', pic: '/pics/core-f-cast-chaim.webp', alt: 'Chaim',
+oops: { say: 'Yehuda spelled grew as groo. Why is it wrong?', pic: '/pics/core-c45-cast-yehuda.webp', alt: 'Yehuda',
  wrote: 'The plant <b>groo</b> tall.', opts: ['Grew ends with ew, like stew.', 'Grew ends with ue.', 'Grew has a silent e.'], right: 0, n: 'ew',
  why: 'Like stew and few: <b>grew</b>.', pay: 'It is ew, like stew!', w: 'grew' },
 done: { say: 'I can spell oo, ew and ui!', pic: '/pics/core-c45-p-spell.webp', alt: 'A spelling bee on a stage', home: 'Ask someone to read you 10 of the words. Spell each one.' }

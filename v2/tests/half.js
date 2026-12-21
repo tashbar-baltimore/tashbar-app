@@ -73,7 +73,7 @@ module.exports = async function (browser) {
       const go = () => { const b = document.querySelector('#next'); if (/new set/i.test(b.textContent)) { b.click(); setTimeout(go, 50); } else res(b.textContent); };
       setTimeout(go, 50);
     }), true);
-    if (!/^On to The Builders/.test(label)) out.fails.push('Handoff ' + tag + ': a passed SHOW ME shows "' + label + '", not the game');
+    if (!/^On to The Cedar Peak Cup/.test(label)) out.fails.push('Handoff ' + tag + ': a passed SHOW ME shows "' + label + '", not the game');
     /* a missed set A gives set B; a missed set B never opens the game: "Learn it again" (UPGRADE-PROMPT-2026-12-20: the same mistake twice
        sends him back to the teaching), and tapping it starts the lesson's teaching again (PV.reteach) */
     const label2 = await pg.evaluate(() => new Promise(res => {
@@ -106,17 +106,21 @@ module.exports = async function (browser) {
     await pg.click('#next');
     await pg.waitForSelector('.half-game iframe', { timeout: 10000 });
     const fr = await (await pg.$('.half-game iframe')).contentFrame();
-    await fr.waitForFunction(() => window.__yard && window.__yard.state().R, null, { timeout: 90000 });
-    const lv = await fr.evaluate(() => window.__yard.state().R.lv || window.__yard.state().cur.lv);
-    if (lv !== 'B1') out.fails.push('Handoff ' + tag + ': the yard opened on ' + lv + ', want B1 (the first level of MATH.PV.L03.02)');
-    const w = {}; new Function('window', fs.readFileSync(path.join(APP, 'games', 'yard', 'bank.js'), 'utf8'))(w); const B = w.YARDBANK;
+    /* G-SKI 2026-12-20: g2-math/pv1 now opens The Cedar Peak Cup (the ski race took the Builders' Yard's whole-number lessons) */
+    await fr.waitForFunction(() => window.__peak && window.__peak.state().R, null, { timeout: 90000 });
+    const lv = await fr.evaluate(() => window.__peak.state().R.lv);
+    if (lv !== 'P1') out.fails.push('Handoff ' + tag + ': the Cup opened on ' + lv + ', want P1 (the level of g2-math/pv1)');
+    await fr.evaluate(() => window.__peak.W.speed(40));
+    const w = {}; w.window = w; new Function('window', fs.readFileSync(path.join(APP, 'games', 'cedar-peak', 'bank.js'), 'utf8'))(w); const B = w.PEAKBANK;
     for (let k = 0; k < 40; k++) {
-      await fr.waitForFunction(() => { const s = window.__yard.state(); return !s.R || s.armed; }, null, { timeout: 90000 });
-      const s = await fr.evaluate(() => window.__yard.state()); if (!s.R) break;
-      const seq0 = s.seq; await fr.evaluate(v => window.__yard.send(v), B.judge(s.cur.lv, s.cur.i, '__').right);
-      await fr.waitForFunction(q => !window.__yard.state().R || window.__yard.state().seq !== q, seq0, { timeout: 60000 });
+      await fr.waitForFunction(() => { const s = window.__peak.state(); return !s.R || (s.armed && window.__peak.W.gatesUp()); }, null, { timeout: 90000 });
+      const s = await fr.evaluate(() => { const s = window.__peak.state(); return { R: !!s.R, cur: s.cur, seq: s.seq, gates: window.__peak.W.stats().gates }; }); if (!s.R) break;
+      await fr.evaluate(l => window.__peak.choose(l), s.gates.indexOf(B.judge(s.cur.lv, s.cur.i, '').right));
+      await fr.waitForFunction(q => !window.__peak.state().R || window.__peak.state().seq !== q, s.seq, { timeout: 60000 });
     }
-    await fr.waitForSelector('.yd-endcard', { timeout: 60000 });
+    await fr.waitForFunction(() => document.querySelector('.gk-pay, .sl-end'), null, { timeout: 90000 });
+    if (!await fr.$('.sl-end')) { await fr.click('.gk-pay button, .gk-go').catch(() => {}); }
+    await fr.waitForSelector('.sl-end', { timeout: 60000 });
     const gold = await fr.textContent('#go');
     if (gold !== 'Back to the lesson') out.fails.push('Handoff ' + tag + ': the end card\'s gold button says "' + gold + '"');
     await fr.click('#go');
@@ -124,7 +128,7 @@ module.exports = async function (browser) {
     if (await pg.$('.half-game')) out.fails.push('Handoff ' + tag + ': "Back to the lesson" did not close the game');
     else if (await pg.evaluate(() => window.__back) !== 1) out.fails.push('Handoff ' + tag + ': the lesson did not go on to Done after the game');
     if (errs.length) out.fails.push('Handoff ' + tag + ': page errors: ' + errs.slice(0, 3).join(' | '));
-    else out.oks.push('Handoff ' + tag + ': passed SHOW ME → "' + label + '" → the yard on B1 → 20 orders → "Back to the lesson" → Done; a missed set B → "Learn it again" → the teaching again; a missed set C → Finish, 1 star, never the game');
+    else out.oks.push('Handoff ' + tag + ': passed SHOW ME → "' + label + '" → the Cup on P1 → 20 gates → "Back to the lesson" → Done; a missed set B → "Learn it again" → the teaching again; a missed set C → Finish, 1 star, never the game');
   } catch (e) { out.fails.push('Handoff ' + tag + ': ' + String(e).slice(0, 240)); }
   /* THE GAME HALF placeholder (seat BLEND): a lesson whose game level is not ready (it does not load games/half.js itself: the stage does)
      shows the game's name and picture and "Coming soon" after a passed SHOW ME, and Finish still ends with stars; a lesson that is the

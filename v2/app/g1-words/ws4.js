@@ -3,7 +3,7 @@
    bed red net pet wet jet ten hen pen leg web get. Our own sentences (6 words or fewer).
    Builds on: Unit 3, short o (hop, dog). Engine: l1-unit.js. */
 L1U({
-id: 'g1-ws4', skill: 'I can hear, read and spell short e words.', builds: 'Short o words (hop, dog)',
+id: 'g1-ws4', scene: 'reads', skill: 'I can hear, read and spell short e words.', builds: 'Short o words (hop, dog)',
 game: { game: 'snowline', skill: 'WS.G1.U04' },
 v: 'e', known: ['a', 'i', 'o'],
 words: ['bed', 'red', 'net', 'pet', 'wet', 'jet', 'ten', 'hen', 'pen', 'leg', 'web', 'get'],

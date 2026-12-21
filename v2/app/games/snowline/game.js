@@ -194,7 +194,10 @@ function pickRun(lv, race) {
   const due = comeback(lv).slice(0, 3);
   const prev = B.levels.slice(0, L.n);   /* every earlier skill of the family comes back (launch prompt: level N = skill N mixed with every earlier skill); his misses weigh most */
   const nRev = Math.max(due.length * 2, prev.length ? Math.min(REVIEW + 2, REVIEW - 1 + Math.floor(L.n / 4)) : 0);   /* old skills come back more as he climbs: 3 to 6 of 20; more when units are due back */
-  for (let k = 0; k < RUN - nRev; k++) q.push({ lv: lv, i: ord[k % ord.length] });
+  /* WS7 review 3 MUST 3: when the lesson is a spelling choice (ance/ence, ou/ow: the level has spell gates), at least 8 of his own gates ask it */
+  const own = RUN - nRev, spl = ord.filter(i => L.items[i][0] === 'spell');
+  if (spl.length >= 4) { const nS = Math.min(spl.length, Math.max(8, Math.ceil(own / 2))), rest = ord.filter(i => L.items[i][0] !== 'spell'); ord.length = 0; shuffle(spl.slice(0, nS).concat(rest.slice(0, own - nS))).forEach(i => ord.push(i)); }
+  for (let k = 0; k < own; k++) q.push({ lv: lv, i: ord[k % ord.length] });
   /* review: weakest first (his misses), spread over the run */
   for (let k = 0; k < nRev; k++) {
     const w = prev.map(l => ({ l, w: 1 + (P.miss[l.id] || 0) * 3 + (l.n > L.n - 6 ? 2 : 0) })), tot = w.reduce((a, b) => a + b.w, 0); let r = Math.random() * tot, pick = w.length ? w[0].l : null;
@@ -397,23 +400,35 @@ function passed(ok) {
 const FAST_MS = 3500;
 /* THE SEND-BACK card (WS7, TEACH-PRACTICE-DEEPEN F4; the pattern of sky-bridges and harbour): the gate he skied beside the right one, the
    rule in the lesson's words, the steps, the lesson's example. Keep skiing goes on; from a lesson, Back to the lesson asks the lesson to teach
-   it again (message 'half-teach' with go: true, for games/half.js); if the lesson does not take it within 0.6 s, the game hands back as at the end. */
+   it again (half.js {half:'reteach'}); only for a mistake on the lesson's own level. */
+/* the right word, big, with the letters that differ from his pick marked (the same start and end are plain): stamp over stump: st[a]mp */
+function markDiff(r, c) { r = String(r); c = String(c || ''); let i = 0, j = 0; const lr = r.toLowerCase(), lc = c.toLowerCase();
+  while (i < lr.length && i < lc.length && lr[i] === lc[i]) i++; while (j < lr.length - i && j < lc.length - i && lr[lr.length - 1 - j] === lc[lc.length - 1 - j]) j++;
+  const mid = r.slice(i, r.length - j); return '<p class="sl-diff">' + esc(r.slice(0, i)) + (mid ? '<mark>' + esc(mid) + '</mark>' : '') + esc(r.slice(r.length - j)) + '</p>'; }
 function teachAgain(it, rem, mk) {
   W.pause(true);
   const skill = (B.level(it.lv) || {}).skill || '';
-  if (FROM) try { window.parent.postMessage({ type: 'half-teach', game: 'snowline', skill, kind: mk, lv: it.lv }, location.origin); } catch (e) {}
-  const h = HP.howTo(it), ex = HP.howTo(it, it.right).example, w = $('#why');
-  const steps = h.steps.filter(x => rem.indexOf(x.replace(/\.$/, '')) < 0);
-  const rule0 = HP.rule(it), rule = /:(word|sound) /.test(mk) || /\?$/.test(rule0) || rem.indexOf(rule0) >= 0 || steps.some(x => x.indexOf(rule0) >= 0) ? '' : rule0;   /* the unit's rule in the lesson's words (not a question, not said already) */
+  const own = FROM && R && it.lv === R.lv && !/^(rhyme|fit)$/.test(it.kind) && (it.kind === 'spell' || !B.level(it.lv).items.some(d => d[0] === 'spell'));   /* review 3 SMALL: in a spelling-choice level only a spelling slip goes back to that teaching */   /* WS7 review 2 SMALL: a rhyme or meaning slip is not what the lesson teaches */
+  const h = HP.howTo(it), w = $('#why');   /* review WS7-1 MUST 3: no general example (it taught something else); the right word with the part he missed marked */
+  const r1 = HP.rule(it), steps = h.steps.filter(x => rem.indexOf(x.replace(/\.$/, '')) < 0 && !(it.kind === 'spell' && !/, not /.test(rem) && x.indexOf(r1) >= 0));   /* WS7 review 2: a doubled-letter slip is not about the lesson's choice */
+  const rule0 = r1, rule = (it.kind === 'spell' && !/, not /.test(rem)) || /:(word|sound) /.test(mk) || /\?$/.test(rule0) || rem.indexOf(rule0) >= 0 || steps.some(x => x.indexOf(rule0) >= 0) ? '' : rule0;   /* the unit's rule in the lesson's words (not a question, not said already) */
   w.hidden = false; w.className = 'sl-why miss teach' + (R.stretch && !R.stretch.done ? ' race' : '');
   w.innerHTML = '<h3>The same mistake again. Let\u2019s look at how.</h3>' +
     '<div class="sl-pair"><span class="sl-mine"><small>You skied</small><s>' + esc(it.chosen) + '</s></span><span class="sl-good"><small>The right gate</small><b>' + esc(it.right) + '</b></span></div>' +
-    HP.why(it, it.right) + '<p class="sl-rem"><b>Remember:</b> ' + esc(rem) + '</p>' + (rule ? '<p class="sl-rule"><b>The lesson\u2019s rule:</b> ' + esc(rule) + '</p>' : '') + '<ol>' + steps.map(x => '<li>' + esc(x) + '</li>').join('') + '</ol>' +
-    (ex ? '<p class="sl-ex">' + esc(ex) + '</p>' : '') +
-    '<div class="sl-missgo">' + (FROM ? '<button class="sl-how" id="relearn">Back to the lesson</button>' : '') + go('Keep skiing', 'gotit') + '</div>';
+    (/^(read|spell|non)$/.test(it.kind) ? markDiff(it.right, it.chosen) : HP.why(it, it.right)) + '<p class="sl-rem"><b>Remember:</b> ' + esc(rem) + '</p>' + (rule ? '<p class="sl-rule"><b>The lesson\u2019s rule:</b> ' + esc(rule) + '</p>' : '') + '<ol>' + steps.map(x => '<li>' + esc(x) + '</li>').join('') + '</ol>' +
+    '<div class="sl-missgo">' + (own ? '<button class="sl-how" id="relearn">Learn it again</button>' : '') + go('Keep skiing', 'gotit') + '</div>';
   SP('The same mistake again. Let\u2019s look at how. ' + rem + ' ' + (rule ? rule + ' ' : '') + steps.join(' '));
   const run = R; $('#gotit').onclick = () => { if (R !== run) return; w.hidden = true; W.pause(false); next(); };
-  if (FROM) $('#relearn').onclick = () => { try { window.parent.postMessage({ type: 'half-teach', game: 'snowline', skill, kind: mk, lv: it.lv, go: true }, location.origin); } catch (e) {} setTimeout(backToLesson, 600); };
+  /* the lesson teaches that mistake (games/half.js, seat F-LOOP: {half:'reteach'} -> the lesson's PV.reteachFor -> {half:'resume'}); the game waits
+     where he was and goes on after. It never ends the lesson (review WS7-1 MUST 1). With no teaching there ({half:'resume', none:true}, or no answer),
+     this card is the teaching: the button goes and Keep skiing stays. */
+  if (own) $('#relearn').onclick = () => { const b = $('#relearn'); if (b) b.disabled = true; let heard = false;
+    const on = (e) => { if (e.source !== window.parent || !e.data || typeof e.data !== 'object') return; const m = e.data;
+      if (m.half === 'reteach-ok') { heard = true; SP(''); return; }
+      if (m.half === 'resume') { removeEventListener('message', on); if (m.none) { const x = $('#relearn'); if (x) x.remove(); return; } if (R !== run) return; w.hidden = true; W.pause(false); next(); } };
+    addEventListener('message', on);
+    try { window.parent.postMessage({ half: 'reteach', mistake: mk, skill, line: HP.missSay(it, it.right) }, location.origin); } catch (e) {}
+    setTimeout(() => { if (!heard) { removeEventListener('message', on); const x = $('#relearn'); if (x) x.remove(); } }, 1500); };
 }
 /* THE MID-RUN TWIST (J4 review 1: 'the same screen 20+ times'): at gate 9 of a run, 3 gates that play differently, by slope.
    crystal: the boards turn to ice; each right one first try is a crystal he keeps (no money). whiteout: the boards come out of the snow late.

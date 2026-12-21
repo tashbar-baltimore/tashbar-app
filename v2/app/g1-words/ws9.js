@@ -3,7 +3,7 @@
    cake make bake gate late tape cape game name same cave wave. Our own sentences (6 words or fewer).
    Builds on: Unit 8 and the short a of Unit 1. The e at the end is quiet and makes the a say its name. Engine: l1-unit.js (pattern mode). */
 L1U({
-id: 'g1-ws9', skill: 'I can read and spell long a words with magic e.', builds: 'ch, tch, wh, ph (chin, match)',
+id: 'g1-ws9', scene: 'cake', skill: 'I can read and spell long a words with magic e.', builds: 'ch, tch, wh, ph (chin, match)',
 game: { game: 'snowline', skill: 'WS.G1.U09' },
 v: 'a', known: ['a', 'i', 'o', 'e', 'u'],
 words: ['cake', 'make', 'bake', 'gate', 'late', 'tape', 'cape', 'game', 'name', 'same', 'cave', 'wave'],
@@ -13,7 +13,7 @@ SENT: {
  name: 'His ___ is Shmuli.', same: 'The two hats are the ___.', cave: 'A bat is in the ___.', wave: 'I ___ to Zeidy.'
 },
 pat: { test: /^[^aeiou]+a[^aeiou]e$/, ls: ['short a, like cat', 'long a, like cake'],
- sort: [['long a, like cake', ['cake', 'gate', 'rake', 'cape', 'snake', 'cage']], ['short a, like cat', ['cat', 'cap', 'hat', 'map', 'pan', 'can', 'bag', 'jam', 'bat']]],
+ sort: [['long a, like cake', ['cake', 'gate', 'rake', 'cape', 'snake', 'cage']], ['short a, like cat', ['cat', 'cap', 'hat', 'map', 'pan', 'can', 'bag', 'jam']]],
  findSay: 'Tap the pictures with long a.', sortSay: 'Sort: long a or short a?',
  near: ['t', 'p', 'm', 'n', 'd', 'g', 'l'],
  other: ['cap', 'tap', 'man', 'mad', 'can', 'hat', 'van', 'pat'],

@@ -12,11 +12,36 @@ Owner: session_01BjtXCRejRF6GSzUycpfPpn · lock `claude/claim-word-study-WS7` ·
 4. (2026-12-20) **Comeback (F5)**: P.lv[id].at = the day he first marked a unit; a unit 14+ or 28+ days old comes back first in the run's review gates (2 gates each, at most 3 units), tagged "From 2 weeks ago" / "From 4 weeks ago"; each window is done once seen. Played at 390 (G6U1 15 days, G6U2 30 days: both came back).
 5. (2026-12-20) **game-mistakes.js checks every Snowline mountain** (was only Level 2): 137 levels, 7,275 items, clean. G7c (the right gate the only longest) fixed in WS26, WS27, G6U7: read gates as long as the answer, WS26 extra open/closed words as wrong gates (PILEPLUS), WS27 fits with a longer wrong gate (each read: none fits).
 
+6. (2026-12-20) **Real obstacles**: about 2 in 3 obstacles are now a painted rock from the library (snow-rock-a/b) half sunk in a drift; a rock is a harder stop than a snow mound (speed x0.2, a longer stumble), never money; the hint names it ("A rock ahead! Tap left or right to steer around it."). Seen at 1366. Every slope c1-c8 of every mountain has its challenge (CHALLENGE c1-c12).
+7. (2026-12-20/21) **G6 random tapping, CPU 4x slower, 5 minutes each** (script `scratchpad/ws7/g6.js`, not kept): 1366 (G6U8 from a lesson) 258 taps, 0 page errors, longest still 23 s (a teaching card waiting for its button); 390 (WS7 from a lesson) 431 taps, 0 page errors, longest still 29 s. No freeze. `node v2/tests/snowline.js`: all ok, 0 fail (bank 19 + page at 1366 and 390).
+
 ## Next (exact next step first)
-1. Level 3 (WS3) and Level 8 (WS6) when their lessons are listed: re-run mk-ws.js, check, add half.js lines.
-2. (send-back and comeback done, see Done 3-4) F-LOOP: half.js should take `{type:'half-teach', go:true}` from the open game: close it, run the lesson's teaching (PV.reteach), reopen the game.
-3. Real obstacles and a challenge per slope (check every mountain's slopes c1-c8 have one).
-4. G6 random tapping (5 minutes, CPU 4x), then fresh review (GREAT-GAMES 11 ingredients + feel + pair), `node docs/v2-all/program/game-mistakes.js` (or the current name), play 1366 and 390.
+1. Fifth fresh check of the review-4 fixes (file `docs/v2-all/reviews/snowline-ws7-rev5.md`), then its MUST notes, then a GREAT-GAMES scoreboard line and the card `pieces/snowline.md`.
+2. Level 3 (WS3) when its lessons are listed: re-run mk-ws.js, check answers, add half.js lines.
+
+## Review 1 fixes (2026-12-21)
+- MUST 1: "Learn it again" (own level only) asks the lesson to teach again with F-LOOP's `{half:'reteach'}`; never ends the lesson; button goes away if no lesson answers in 1.5 s.
+- MUST 2: a find whose pile is letters he can see in the word (ou/ow, oi/oy, ai/ay, ar/or, eer/ear, ance/ence, less/ness; 78 items) is now a spell gate: he hears the word and picks the right spelling of three (right, the other pile's letters, one doubled-letter misspelling; never a real word, Level 1 left as it is). G5U20 rule = the lesson's rule (ant → ance, ent → ence).
+- MUST 3: the send-back card has no off-topic example; read/spell mark the letters that differ.
+- Checks: bank 22 ok, game-mistakes clean (149 levels), G5U20 played at 1366 and 390 (spell gates, no errors).
+
+## Review 2 fixes (2026-12-21, review file `reviews/snowline-ws7-rev2.md`)
+- MUST 1: G8U4 categorize/indicate, G6U8 inactive, G7U12 action out (BLOCK).
+- MUST 2: spell misses say just what differs (help.js spellMiss: "distance has ance, not ence", "resistance has one s"); the level's rule shows only when the miss is the lesson's choice. WS21 and G5U20 rules rewritten.
+- MUST 3: leftover look-alike finds (Levels 2-8) dropped; where 'pick the odd ending' passed most fits, one wrong gate is from the answer's own ending (OWNFIT in mk-ws.js; every changed fit read by hand, '' where the own-ending word also fits). dependance/fulness never a wrong spelling.
+- MUST 4: in spelling-choice levels, reads of the same words make way (G5U20: 19 spell + 19 fits of 53; G5U24 20 + 18 of 52).
+- SMALL: Learn it again not offered for rhyme or fit slips; Grades 4+ rhyme example station, nation.
+
+## Review 3 fixes (2026-12-21, `reviews/snowline-ws7-rev3.md`)
+- MUST 1: 8 more fits with a near second answer out (BLOCK). MUST 2: the third spelling is checked too (fulness, stilness never a wrong gate; harn, stear out).
+- MUST 3: pickRun: in a spelling-choice level at least 8 of his own gates (half or more) are spell gates.
+- MUST 4: WS28 finds gone, le spelling gates instead (little / littel / litle); no fit left where a/an gives it away (ANFIX swaps a wrong gate for a level word with the same article; 3 with no such word are out).
+- MUST 5: spellMiss says "guard has ar, not or" (r-controlled first; u after g/q is not a vowel team).
+- SMALL: third spelling built on the swap half the time (the right one is not always 'between'); no doubled last letter; Learn it again in a spelling level only for spelling slips.
+
+## Review 4 fixes (2026-12-21, `reviews/snowline-ws7-rev4.md`)
+- MUST 1: the third spelling is the same word with a third spelling of the taught part (sound / sownd / sawnd; distance / distence / distince): all three differ only in that part, so no gate is 'between' and no odd double; spellMiss names the whole taught part ("harmless has less, not lis").
+- MUST 2: G6U13 repetitive and positive fits out (creative / active also fit).
 
 ## Decided (and why)
 - Level 6-7 labels: the root alone when "root (meaning)" does not fit 12 letters, the same for every gate of that level (a mix of glossed and bare gates would be a clue).

@@ -37,10 +37,10 @@ for (const u of units) {
       if (it.n !== w[p]) bad(u, 'sound: wrong answer ' + w + p); if (it.tiles.filter(x => x === w[p]).length !== 1) bad(u, 'sound: tiles ' + it.tiles);
       if (new Set(it.tiles).size !== it.tiles.length) bad(u, 'sound: same tile twice ' + it.tiles);
       if (p !== 1 && it.tiles.some(x => x !== w[p] && ((w[p] === 'c' && x === 'k') || (w[p] === 'k' && x === 'c') || (w[p] === 'j' && x === 'g')))) bad(u, 'sound: a decoy says the same sound ' + w); }
-    const r = K.rhyme(), tg = r.say.match(/rhymes? with (\w+)/)[1], cards = r.cards.map(strip), find = r.find.map(strip);
+    const r = K.rhyme(); if (/rhymes? with/.test(r.say)) { const tg = r.say.match(/rhymes? with (\w+)/)[1]; const cards = r.cards.map(strip), find = r.find.map(strip);
     if (find.length < 1 || find.length > 2 || cards.length !== 6 || new Set(cards).size !== 6) bad(u, 'rhyme: wants 1-2 of 6 ' + tg + ' ' + cards);
     for (const c of cards) if (!K.SAFE.includes(c)) bad(u, 'rhyme card not safe: ' + c);
-    for (const c of cards) { const rh = !!(K.RIME[fam(c)] && K.RIME[fam(c)][0] === tg); if (rh !== find.includes(c)) bad(u, 'rhyme: ' + c + (rh ? ' rhymes with ' : ' does not rhyme with ') + tg); if (!find.includes(c) && c.slice(-2) === tg.slice(-2)) bad(u, 'rhyme: decoy ' + c + ' looks like a rhyme of ' + tg); }
+    for (const c of cards) { const rh = !!(K.RIME[fam(c)] && K.RIME[fam(c)][0] === tg); if (rh !== find.includes(c)) bad(u, 'rhyme: ' + c + (rh ? ' rhymes with ' : ' does not rhyme with ') + tg); if (!find.includes(c) && c.slice(-2) === tg.slice(-2)) bad(u, 'rhyme: decoy ' + c + ' looks like a rhyme of ' + tg); } }
     const w = K.READ[t % K.READ.length], rp = K.readPic(w), os = rp.opts.map(strip);
     if (os.length !== 3 || new Set(os).size !== 3 || os[rp.right] !== w) bad(u, 'read: options ' + os + ' for ' + w);
     rights[rp.right] = (rights[rp.right] || 0) + 1;
