@@ -60,6 +60,8 @@
 
 ## Order WS3-3: Level 3 Word Study, growing pieces for 5 scenes (16 pictures)
 
+**ARRIVED 2026-12-21, in art/:** ws3-g-plane, ws3-g-crate, ws3-g-rainbow-jar, ws3-g-baseball, ws3-g-mitt, ws3-g-fishing-rod, ws3-g-jump-rope, ws3-g-swim-ring, ws3-g-kickboard, ws3-g-towel, ws3-g-lunchbox, ws3-g-backpack, ws3-g-sailboat, ws3-g-seaweed, ws3-g-raincoat, ws3-g-teapot (all 800x800, transparent); the builder uses them as growing pieces.
+
 **Why (fresh review `docs/v2-all/reviews/ws3-g3-r1.json`, 2026-12-21):** in units 2, 16, 17, 21 and 27 the scene grows by the same one or two pieces repeated eight times, with no link to the words ("feel" 3). These pieces are the unit's own words or the place's own things, so the place fills with what he spells. **Status: SENT 2026-12-21 by session_018i8rBvbTFErWYRpi4WkiFq, subject "Picture order WS3-3: Level 3 Word Study growing pieces (16 pictures)".**
 
 **Each:** 800 x 800, transparent background, one object filling most of the square, the same warm watercolor storybook look as `ws3-g-paintcan.webp` (attached). No people, no words or letters.

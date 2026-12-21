@@ -1,5 +1,7 @@
 # Picture order GAME-FLIGHT-1: The Valley Flight (seat C-GEO), one world kit (8 pictures)
 
+**ARRIVED 2026-12-21, in art/:** game-flight-title 1100x619, game-flight-bridge 1100x619, game-flight-zeidy-plane 1100x619, game-flight-storm 1100x619, game-flight-night 1100x619, game-flight-simcha 1100x619, game-flight-zeidy-cut 600x900 (transparent), game-flight-shmuli-cut 600x900 (transparent); the builder swaps out the stand-ins.
+
 Game: `v2/app/games/flight/` (design card `docs/v2-all/pieces/C-GEO.md`). Until these come, the opening and payoff use library stand-ins (`emek-haelah-valley-view`, `g1-barn-p1`, `g1-barn-cover`).
 Cast: Zeidy, Shmuli and Eli exactly as in the library's Grade 1 barn pictures (`g1-barn-cover`, `g1-barn-p1`, `g1-pita2-cover`: attach these as the reference). Zeidy's plane: a small red high-wing propeller mail plane with a cream band and cream wing tips (its 3D model is `art/models/game-plane-2.glb`).
 Every picture: warm painted storybook style like the Grade 1 barn pictures; boys and men only; modest frum dress (kippah, tzitzis, long sleeves; Zeidy in a hat and vest); no text, letters or numbers anywhere; no other religions' symbols.
