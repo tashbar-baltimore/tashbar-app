@@ -52,7 +52,7 @@ Its results were real but modest. Boys did better on a computer attention test, 
 
 ## First trial
 
-Times tables: he steers a cart down the road and catches the right product, skipping the near-miss mistakes. It is built and looked at like any game (master prompt, `docs/games/PROMPTS.md`), then shown to the HoS before more games get it. Built as **The Fruit Cart** (row C-FOCUS, `v2/app/games/focus-cart/`, card `docs/v2-all/pieces/focus-cart.md`).
+Times tables: he steers a cart down the road and catches the right product, skipping the near-miss mistakes. It is built and looked at like any game (master prompt, `docs/games/PROMPTS.md`), then shown to the HoS before more games get it. Built as **The Downhill Run (was The Fruit Cart)** (row C-FOCUS, `v2/app/games/focus-cart/`, card `docs/v2-all/pieces/focus-cart.md`).
 
 ## The shared code (build on it, never copy it)
 
