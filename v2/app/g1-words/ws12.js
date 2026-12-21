@@ -3,7 +3,7 @@
    me he we see bee tree feet seed eat team leaf peach. Our own sentences (6 words or fewer). Left out: be (bee), sea (see), read (two ways).
    Builds on: Unit 11 (a vowel that says its name). Engine: l1-unit.js (pattern mode; ee and ea are one tile). */
 L1U({
-id: 'g1-ws12', skill: 'I can read and spell long e words with e, ee and ea.', builds: 'Long o and u with magic e (cone, cube)',
+id: 'g1-ws12', scene: 'ding', skill: 'I can read and spell long e words with e, ee and ea.', builds: 'Long o and u with magic e (cone, cube)',
 game: { game: 'snowline', skill: 'WS.G1.U12' },
 v: 'e', known: ['a', 'i', 'o', 'e', 'u'],
 words: ['me', 'he', 'we', 'see', 'bee', 'tree', 'feet', 'seed', 'eat', 'team', 'leaf', 'peach'],
@@ -13,7 +13,7 @@ SENT: {
  eat: 'We ___ lunch at ten.', team: 'We are on the same ___.', leaf: 'A green ___ fell.', peach: 'I ate a sweet ___.'
 },
 pat: { test: /ee|ea|^[^aeiou]+e$/, isLong: /ee|ea|^[^aeiou]+e$/, ls: ['short e, like bed', 'long e, like bee'],
- sort: [['long e, like bee', ['bee', 'tree', 'sheep', 'leaf', 'peach', 'eagle']], ['short e, like bed', ['net', 'bell', 'tent', 'nest', 'belt', 'shell']]],
+ sort: [['long e, like bee', ['bee', 'tree', 'leaf', 'peach', 'eagle']], ['short e, like bed', ['net', 'bell', 'tent', 'nest', 'belt', 'shell']]],
  findSay: 'Tap the pictures with long e.', sortSay: 'Sort: long e or short e?',
  near: ['t', 'p', 'm', 'n', 'd', 's', 'l', 'b'],
  other: ['bed', 'pet', 'men', 'red', 'ten', 'wet', 'leg', 'net'],

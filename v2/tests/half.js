@@ -1,7 +1,7 @@
 /* v2/tests/half.js: THE HANDOFF (v2/app/games/half.js). Every line of HALF.map names a real lesson and a real game level for its rung;
    every rung of a mapped game has its lesson (part one); a passed SHOW ME turns the lesson's gold button into "On to <game>"; a missed one
-   does not; the game opens over the lesson on the first level of his rung, plays to its end card, and "Back to the lesson" closes it and
-   hands control back to the lesson. Run alone: node v2/tests/half.js. Returns { fails, oks }. */
+   never does; the game opens over the lesson on the first level of his rung, plays to its end card, and "Back to the lesson" closes it and
+   hands control back to the lesson; a SHOW ME missed twice teaches it again, and a third miss ends with Finish. Run alone: node v2/tests/half.js. Returns { fails, oks }. */
 const path = require('path'), fs = require('fs'), os = require('os'), cp = require('child_process');
 const R = path.join(__dirname, '..', '..'), APP = path.join(R, 'v2', 'app');
 module.exports = async function (browser) {
@@ -50,6 +50,7 @@ module.exports = async function (browser) {
   Object.keys(soonBy).forEach(g => out.oks.push('Coming soon, ' + g + ': ' + soonBy[g].length + ' built lessons wait for a line in the game (' + soonBy[g].slice(0, 6).join(', ') + (soonBy[g].length > 6 ? ', ...' : '') + ')'));
   if (waiting.length) out.oks.push('Handoff map: ' + waiting.length + ' game rungs wait for their lesson (' + waiting.slice(0, 8).join(', ') + (waiting.length > 8 ? ', ...' : '') + ')');
   if (bad.length) out.fails.push('Handoff map: ' + bad.slice(0, 6).join('; ')); else out.oks.push('Handoff map: ' + Object.keys(MAP).length + ' lessons, each with its game level; every built lesson of ' + Object.keys(banks).join(', ') + ' opens its ready rung');
+  out.data = { MAP, GAMES, waiting, soonBy, nogame };   /* for --doc (docs/games/GAME-HALVES.md) */
   if (!browser) return out;
   const dist = fs.mkdtempSync(path.join(os.tmpdir(), 'v2half-'));
   try { cp.execFileSync(process.execPath, [path.join(R, 'v2', 'build.js')], { env: Object.assign({}, process.env, { V2_OUT: dist }), stdio: 'pipe' }); }
@@ -72,7 +73,9 @@ module.exports = async function (browser) {
       const go = () => { const b = document.querySelector('#next'); if (/new set/i.test(b.textContent)) { b.click(); setTimeout(go, 50); } else res(b.textContent); };
       setTimeout(go, 50);
     }), true);
-    if (!/^On to The Builders/.test(label)) out.fails.push('Handoff ' + tag + ': a passed SHOW ME shows "' + label + '", not the game');
+    if (!/^On to The Cedar Peak Cup/.test(label)) out.fails.push('Handoff ' + tag + ': a passed SHOW ME shows "' + label + '", not the game');
+    /* a missed set A gives set B; a missed set B never opens the game: "Learn it again" (UPGRADE-PROMPT-2026-12-20: the same mistake twice
+       sends him back to the teaching), and tapping it starts the lesson's teaching again (PV.reteach) */
     const label2 = await pg.evaluate(() => new Promise(res => {
       const set = () => [1, 2, 3, 4, 5, 6].map(n => ({ say: 'q' + n, n: n }));
       PV.ask = (sc, it, k, cb) => cb(false, it, it.n);
@@ -80,24 +83,44 @@ module.exports = async function (browser) {
       const go = () => { const b = document.querySelector('#next'); if (/new set/i.test(b.textContent)) { b.click(); setTimeout(go, 50); } else res(b.textContent); };
       setTimeout(go, 50);
     }));
-    if (label2 !== 'Finish') out.fails.push('Handoff ' + tag + ': a missed SHOW ME shows "' + label2 + '"; it must show Finish (1 star), not open the game');
+    if (label2 !== 'Learn it again') out.fails.push('Handoff ' + tag + ': a SHOW ME missed twice shows "' + label2 + '"; it must show "Learn it again", not the game');
+    else {
+      await pg.click('#next');
+      const re = await pg.evaluate(() => ({ say: (document.querySelector('#stage, main, body').textContent || ''), btn: (document.querySelector('#next') || {}).textContent }));
+      if (!/learn it again/i.test(re.say) || re.btn !== 'Show me') out.fails.push('Handoff ' + tag + ': "Learn it again" did not start the teaching again (button "' + re.btn + '")');
+    }
+    /* after the teaching again, a missed set C ends with Finish and 1 star, still not the game (the lesson's own reteach is stood in for here) */
+    const end3 = await pg.evaluate(() => new Promise(res => {
+      const set = () => [1, 2, 3, 4, 5, 6].map(n => ({ say: 'q' + n, n: n })), keep = PV.L.reteach; let stars = null;
+      PV.L.reteach = (sc, back) => back();
+      PV.ask = (sc, it, k, cb) => cb(false, it, it.n);
+      PV.check({ id: 'check' }, set, st => { stars = st; });
+      const go = () => { const b = document.querySelector('#next'); if (/new set|learn it again/i.test(b.textContent)) { b.click(); setTimeout(go, 50); }
+        else { const lab = b.textContent; b.click(); setTimeout(() => { PV.L.reteach = keep; res({ lab: lab, stars: stars }); }, 50); } };
+      setTimeout(go, 50);
+    }));
+    if (end3.lab !== 'Finish' || end3.stars !== 1) out.fails.push('Handoff ' + tag + ': a missed set C shows "' + end3.lab + '" and gives ' + end3.stars + ' stars; want Finish and 1 star');
     /* the real door: pass, tap the gold button, the yard opens over the lesson */
     await pg.evaluate(() => { window.__back = 0; const set = () => [1, 2, 3, 4, 5, 6].map(n => ({ say: 'q' + n, n: n })); PV.ask = (sc, it, k, cb) => cb(true, it, it.n); PV.check({ id: 'check' }, set, () => { window.__back++; }); });
     await pg.waitForFunction(() => /^On to/.test((document.querySelector('#next') || {}).textContent || ''));
     await pg.click('#next');
     await pg.waitForSelector('.half-game iframe', { timeout: 10000 });
     const fr = await (await pg.$('.half-game iframe')).contentFrame();
-    await fr.waitForFunction(() => window.__yard && window.__yard.state().R, null, { timeout: 90000 });
-    const lv = await fr.evaluate(() => window.__yard.state().R.lv || window.__yard.state().cur.lv);
-    if (lv !== 'B1') out.fails.push('Handoff ' + tag + ': the yard opened on ' + lv + ', want B1 (the first level of MATH.PV.L03.02)');
-    const w = {}; new Function('window', fs.readFileSync(path.join(APP, 'games', 'yard', 'bank.js'), 'utf8'))(w); const B = w.YARDBANK;
+    /* G-SKI 2026-12-20: g2-math/pv1 now opens The Cedar Peak Cup (the ski race took the Builders' Yard's whole-number lessons) */
+    await fr.waitForFunction(() => window.__peak && window.__peak.state().R, null, { timeout: 90000 });
+    const lv = await fr.evaluate(() => window.__peak.state().R.lv);
+    if (lv !== 'P1') out.fails.push('Handoff ' + tag + ': the Cup opened on ' + lv + ', want P1 (the level of g2-math/pv1)');
+    await fr.evaluate(() => window.__peak.W.speed(40));
+    const w = {}; w.window = w; new Function('window', fs.readFileSync(path.join(APP, 'games', 'cedar-peak', 'bank.js'), 'utf8'))(w); const B = w.PEAKBANK;
     for (let k = 0; k < 40; k++) {
-      await fr.waitForFunction(() => { const s = window.__yard.state(); return !s.R || s.armed; }, null, { timeout: 90000 });
-      const s = await fr.evaluate(() => window.__yard.state()); if (!s.R) break;
-      const seq0 = s.seq; await fr.evaluate(v => window.__yard.send(v), B.judge(s.cur.lv, s.cur.i, '__').right);
-      await fr.waitForFunction(q => !window.__yard.state().R || window.__yard.state().seq !== q, seq0, { timeout: 60000 });
+      await fr.waitForFunction(() => { const s = window.__peak.state(); return !s.R || (s.armed && window.__peak.W.gatesUp()); }, null, { timeout: 90000 });
+      const s = await fr.evaluate(() => { const s = window.__peak.state(); return { R: !!s.R, cur: s.cur, seq: s.seq, gates: window.__peak.W.stats().gates }; }); if (!s.R) break;
+      await fr.evaluate(l => window.__peak.choose(l), s.gates.indexOf(B.judge(s.cur.lv, s.cur.i, '').right));
+      await fr.waitForFunction(q => !window.__peak.state().R || window.__peak.state().seq !== q, s.seq, { timeout: 60000 });
     }
-    await fr.waitForSelector('.yd-endcard', { timeout: 60000 });
+    await fr.waitForFunction(() => document.querySelector('.gk-pay, .sl-end'), null, { timeout: 90000 });
+    if (!await fr.$('.sl-end')) { await fr.click('.gk-pay button, .gk-go').catch(() => {}); }
+    await fr.waitForSelector('.sl-end', { timeout: 60000 });
     const gold = await fr.textContent('#go');
     if (gold !== 'Back to the lesson') out.fails.push('Handoff ' + tag + ': the end card\'s gold button says "' + gold + '"');
     await fr.click('#go');
@@ -105,7 +128,7 @@ module.exports = async function (browser) {
     if (await pg.$('.half-game')) out.fails.push('Handoff ' + tag + ': "Back to the lesson" did not close the game');
     else if (await pg.evaluate(() => window.__back) !== 1) out.fails.push('Handoff ' + tag + ': the lesson did not go on to Done after the game');
     if (errs.length) out.fails.push('Handoff ' + tag + ': page errors: ' + errs.slice(0, 3).join(' | '));
-    else out.oks.push('Handoff ' + tag + ': passed SHOW ME → "' + label + '" → the yard on B1 → 20 orders → "Back to the lesson" → Done; a missed SHOW ME shows Finish, not the game');
+    else out.oks.push('Handoff ' + tag + ': passed SHOW ME → "' + label + '" → the Cup on P1 → 20 gates → "Back to the lesson" → Done; a missed set B → "Learn it again" → the teaching again; a missed set C → Finish, 1 star, never the game');
   } catch (e) { out.fails.push('Handoff ' + tag + ': ' + String(e).slice(0, 240)); }
   /* THE GAME HALF placeholder (seat BLEND): a lesson whose game level is not ready (it does not load games/half.js itself: the stage does)
      shows the game's name and picture and "Coming soon" after a passed SHOW ME, and Finish still ends with stars; a lesson that is the
@@ -188,6 +211,21 @@ module.exports = async function (browser) {
   return out;
 };
 if (require.main === module) (async () => {
+  if (process.argv.includes('--doc')) {   /* node v2/tests/half.js --doc: rewrite docs/games/GAME-HALVES.md from HALF.map (no browser) */
+    const r = await module.exports(null), d = r.data, by = {};
+    Object.keys(d.MAP).forEach(k => { const h = d.MAP[k], g = h.page ? h.page.split('?')[0] : h.game; (by[g] = by[g] || []).push([k, h]); });
+    const L = ['# Game halves: which lesson opens which game', '',
+      'Made by `node v2/tests/half.js --doc` from `v2/app/games/half.js` (HALF.map) and `v2/app/stage/plan.js`. Do not edit by hand; run it again after each batch.', '',
+      'A lesson opens its game only after a passed SHOW ME. Set A missed: set B. Set B missed: "Learn it again" (the teaching again), then set C. Set C missed: Finish, 1 star, never the game.', '',
+      '## Ready now (' + Object.keys(d.MAP).length + ' lessons)', '', '| Game | Lessons | First lessons |', '|---|---|---|'];
+    Object.keys(by).sort().forEach(g => { const n = by[g]; L.push('| ' + (n[0][1].name || g) + ' (' + g + ')' + (d.GAMES[g] && d.GAMES[g].back === false ? ', Coming soon until it hands back' : '') + ' | ' + n.length + ' | ' + n.slice(0, 5).map(x => x[0]).join(', ') + (n.length > 5 ? ', ...' : '') + ' |'); });
+    L.push('', '## Built lessons that show "Coming soon" (the game has no line for the skill yet)', '');
+    const sk = Object.keys(d.soonBy).sort(); if (!sk.length) L.push('None.'); sk.forEach(g => L.push('- **' + g + '** (' + d.soonBy[g].length + '): ' + d.soonBy[g].join(', ')));
+    L.push('', '## Game rungs that wait for their lesson (' + d.waiting.length + ')', '', d.waiting.length ? d.waiting.join(', ') : 'None.');
+    L.push('', '## Built lessons with no game in program.json (they end with Finish)', '', d.nogame.length ? d.nogame.join(', ') : 'None.');
+    L.push('', '## Open problems', '', r.fails.length ? r.fails.map(f => '- ' + f).join('\n') : 'None: the map check passes.', '');
+    fs.writeFileSync(path.join(R, 'docs', 'games', 'GAME-HALVES.md'), L.join('\n')); console.log('wrote docs/games/GAME-HALVES.md (' + r.fails.length + ' map problems)'); process.exit(0);
+  }
   const { chromium } = require('playwright'); const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
   const r = await module.exports(b); await b.close(); r.oks.forEach(x => console.log('ok   ' + x)); r.fails.forEach(x => console.log('FAIL ' + x)); process.exit(r.fails.length ? 1 : 0);
 })();

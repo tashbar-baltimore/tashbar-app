@@ -33,6 +33,8 @@ function rnd(seed) { let t = seed >>> 0; return function () { t += 0x6D2B79F5; l
 
 export async function createWorld(canvas, opt) {
   opt = opt || {};
+  /* another game on this slope (The Cedar Peak Cup, seat G-SKI) may name its own rider, rival and guide; Snowline keeps its own */
+  const PIC = Object.assign({ back: '/pics/snow-skier-back.webp', left: '/pics/snow-skier-left.webp', right: '/pics/snow-skier-right.webp', air: '/pics/snow-skier-air.webp', sled: '/pics/snow-sled.webp', guide: '/pics/snow-nosson.webp', guideAsp: 591 / 1014, sledTint: 0xffffff }, opt.pics || {});
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
   renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.0;
   let pr = Math.min(window.devicePixelRatio || 1, 1.5); renderer.setPixelRatio(pr);
@@ -142,7 +144,7 @@ export async function createWorld(canvas, opt) {
     const make = (n, from, cnt) => Array.from({ length: n }, (_, i) => { const k = from + i % cnt, sp = new THREE.Sprite(mats[k]); sp.center.set(0.5, 0.02); sp.userData.asp = ts[k].image.width / ts[k].image.height; sp.visible = false; scene.add(sp); return sp; });
     spr = { pine: make(NP, 0, 3), rock: make(NR, 3, 2) };
   }).catch(() => { spr = null; });
-  let airT = null; texL.loadAsync('/pics/snow-skier-air.webp').then(t => { t.colorSpace = THREE.SRGBColorSpace; airT = t; }).catch(() => {});
+  let airT = null; texL.loadAsync(PIC.air).then(t => { t.colorSpace = THREE.SRGBColorSpace; airT = t; }).catch(() => {});
   const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), v3 = new THREE.Vector3(), sc3 = new THREE.Vector3(), up = new THREE.Vector3(0, 1, 0);
   /* GDIR change 6 (movement): a pine beside the trail shakes and drops its snow as he skis past (the painted pine moves; the snow is an effect) */
   let fxReady = false;
@@ -175,13 +177,13 @@ export async function createWorld(canvas, opt) {
   const fence = new THREE.InstancedMesh(new THREE.BoxGeometry(0.12, 1.5, 6), fenceMat, 30); fence.frustumCulled = false; scene.add(fence);
 
   /* ---------- the skier (the painted boy from behind) and his shadow ---------- */
-  const skT = { back: texL.load('/pics/snow-skier-back.webp'), left: texL.load('/pics/snow-skier-left.webp'), right: texL.load('/pics/snow-skier-right.webp') };
+  const skT = { back: texL.load(PIC.back), left: texL.load(PIC.left), right: texL.load(PIC.right) };
   Object.values(skT).forEach(t => { t.colorSpace = THREE.SRGBColorSpace; });
   const skMat = new THREE.MeshBasicMaterial({ map: skT.back, transparent: true, alphaTest: 0.08, fog: false, depthWrite: false });
   const skier = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), skMat); skier.renderOrder = 5; scene.add(skier);
   /* GDIR change 4 (suspense): in the final stretch the painted supply sled races beside him, behind while he leads, closing in (and passing) when he misses */
-  const sledT = texL.load('/pics/snow-sled.webp'); sledT.colorSpace = THREE.SRGBColorSpace;
-  const sledM = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: sledT, transparent: true, alphaTest: 0.08, fog: false, depthWrite: false }));
+  const sledT = texL.load(PIC.sled); sledT.colorSpace = THREE.SRGBColorSpace;
+  const sledM = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: sledT, color: PIC.sledTint, transparent: true, alphaTest: 0.08, fog: false, depthWrite: false }));
   sledM.renderOrder = 4; sledM.visible = false; scene.add(sledM); const sl = { lead: null, x: 3, z: 6, side: 0 };
   function blobTex(a, k) { const c = document.createElement('canvas'); c.width = c.height = 64; const x = c.getContext('2d'); const g = x.createRadialGradient(32, 32, 2, 32, 32, 31); g.addColorStop(0, 'rgba(40,55,90,' + a + ')'); if (k) g.addColorStop(k, 'rgba(40,55,90,' + a * 0.85 + ')'); g.addColorStop(1, 'rgba(40,55,90,0)'); x.fillStyle = g; x.fillRect(0, 0, 64, 64); return new THREE.CanvasTexture(c); }
   const groundBlob = blobTex(0.55), airBlob = blobTex(0.75, 0.6), shadow = new THREE.Mesh(new THREE.PlaneGeometry(1.6, 2.4), new THREE.MeshBasicMaterial({ map: groundBlob, transparent: true, depthWrite: false, depthTest: false })); shadow.renderOrder = 4; shadow.rotation.x = -Math.PI / 2; scene.add(shadow);
@@ -242,8 +244,8 @@ export async function createWorld(canvas, opt) {
   }
   let G = null;   /* the set of gates now on the slope */
   /* GDIR change 6 (movement): Reb Nosson (painted cut-out, snow-nosson) stands beside every third gate and hops when he skis the right one */
-  const nosM = new THREE.SpriteMaterial({ map: texL.load('/pics/snow-nosson.webp', t => { t.colorSpace = THREE.SRGBColorSpace; }), transparent: true, alphaTest: 0.1 });
-  const nos = new THREE.Sprite(nosM); nos.center.set(0.5, 0.01); nos.scale.set(2.5 * 591 / 1014, 2.5, 1); nos.visible = false; scene.add(nos);
+  const nosM = new THREE.SpriteMaterial({ map: texL.load(PIC.guide, t => { t.colorSpace = THREE.SRGBColorSpace; }), transparent: true, alphaTest: 0.1 });
+  const nos = new THREE.Sprite(nosM); nos.center.set(0.5, 0.01); nos.scale.set(2.5 * PIC.guideAsp, 2.5, 1); nos.visible = false; scene.add(nos);
   let gateN = 0, nosS = 0, nosX = 0, nosT0 = -9;
   const planted = [];
   const flagGeo = new THREE.PlaneGeometry(0.75, 0.75); flagGeo.translate(0.3, 0, 0);   /* a square cell: the pennant blows to the right */
@@ -280,7 +282,13 @@ export async function createWorld(canvas, opt) {
   const moundGeo = new THREE.SphereGeometry(1, 20, 12, 0, Math.PI * 2, 0, Math.PI / 2), moundMat = new THREE.MeshStandardMaterial({ map: T.snow, color: 0xffffff, roughness: 0.85 });   /* RULES 17: the painted snow */
   const mounds = []; let onBump = null, onJump = null;
   const bank = new THREE.Mesh(moundGeo, new THREE.MeshStandardMaterial({ map: T.snow, color: 0xffffff, emissive: 0xdfe9f7, emissiveIntensity: 0.12, roughness: 0.95 })); bank.visible = false; bank.renderOrder = 4; scene.add(bank);   /* the snowbank he tumbles into (painted snow texture) */
-  function addMound(x, s) { const m = new THREE.Mesh(moundGeo, moundMat); m.scale.set(1.25, 0.75, 1.1); scene.add(m); const o = { m, x, s, done: false }; mounds.push(o); return o; }
+  /* WS7 (real obstacles, RULES 17): most obstacles are a painted rock from the library (snow-rock-a/b) half sunk in a drift; the rest a snow mound.
+     A rock is a harder stop than a mound (he hits it, tumbles and pushes off slowly), never money */
+  let rockMats = null; Promise.all(['/pics/snow-rock-a.webp', '/pics/snow-rock-b.webp'].map(u => texL.loadAsync(u))).then(ts => { rockMats = ts.map(t => { t.colorSpace = THREE.SRGBColorSpace; const m = new THREE.SpriteMaterial({ map: t, transparent: true, alphaTest: 0.1, depthWrite: true }); m.userData = { asp: t.image.width / t.image.height }; return m; }); }).catch(() => {});
+  function addMound(x, s) { const rock = !!rockMats && Math.random() < 0.65;
+    const m = new THREE.Mesh(moundGeo, moundMat); m.scale.set(rock ? 1.5 : 1.25, rock ? 0.4 : 0.75, rock ? 1.2 : 1.1);
+    if (rock) { const mt = rockMats[Math.floor(Math.random() * rockMats.length)], sp = new THREE.Sprite(mt), hh = 1.9; sp.center.set(0.5, 0.08); sp.scale.set(hh * mt.userData.asp, hh, 1); sp.position.set(0, 0.05, 0); const g = new THREE.Group(); g.add(m); g.add(sp); scene.add(g); const o = { m: g, x, s, done: false, rock: true }; mounds.push(o); return o; }
+    scene.add(m); const o = { m, x, s, done: false }; mounds.push(o); return o; }
   function clearMounds() { mounds.splice(0).forEach(o => scene.remove(o.m)); }
   /* a jump ramp (earned by clean gates): a snow wedge rising away from him, a striped pole each side; ride over it and he flies */
   const rampGeo = new THREE.BoxGeometry(2.4, 0.55, 3.6, 4, 2, 6); const rampMat = new THREE.MeshStandardMaterial({ map: T.snow, color: 0xeef5ff, emissive: 0x3f7fd0, emissiveIntensity: 0.12, roughness: 0.8 });   /* J4 review 1: a packed-snow kicker, not a plank slab */   /* RULES 17: painted planks; a faint blue glow keeps it seen */   /* a blue kicker he sees from far off (re-review: the ramp was hard to see) */
@@ -384,8 +392,8 @@ export async function createWorld(canvas, opt) {
     for (let k = mounds.length - 1; k >= 0; k--) { const o = mounds[k]; o.m.position.set(o.x, H(o.x, o.s) - 0.1, -(o.s - Tr));
       if (o.ramp) { o.m.position.y = H(o.x, o.s); if (!o.done && Tr >= o.s + 1.2) { o.done = true; const on = Math.abs(st.x - o.x) < 1.5; if (on) { st.air = 1; st.speed = Math.max(st.speed, 12); } if (onJump) onJump(on); } }
       else if (!o.done && Tr >= o.s - 0.9) { o.done = true; const hit = Math.abs(st.x - o.x) < 1.35;
-        if (hit) { st.speed *= 0.35; st.stumble = Math.max(st.stumble, 0.55); puff(o.x, H(o.x, o.s) + 0.5, 0, 36, 1.5, 0); o.m.scale.y = 0.25; }
-        if (onBump) onBump(hit); }
+        if (hit) { st.speed *= o.rock ? 0.2 : 0.35; st.stumble = Math.max(st.stumble, o.rock ? 0.8 : 0.55); puff(o.x, H(o.x, o.s) + 0.5, 0, 36, 1.5, 0); if (!o.rock) o.m.scale.y = 0.25; }
+        if (onBump) onBump(hit, !!o.rock); }
       if (o.s < Tr - 12) { scene.remove(o.m); mounds.splice(k, 1); } }
     /* past a gate with no mound ahead, he glides back to the middle (with a mound, he must steer himself) */
     if ((!G || (G.passed && G.s - Tr < -6)) && !mounds.some(o => !o.done)) st.tx = 0;

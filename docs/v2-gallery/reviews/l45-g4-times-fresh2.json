@@ -1,0 +1,161 @@
+{
+  "reviewer": "fresh (did not write these lessons; re-review after commit 41e194763)",
+  "date": "2026-12-20",
+  "build": "41e194763",
+  "previous": "l45-g4-times-fresh.json",
+  "method": "Read the diff c3b60e747..41e194763 for the three lessons; re-worked by hand every generator the fixes touched (fact12 tg() totals, we1/we2 pick lists, heart-vs-check dedupe, the 80+16 watch-me; fact5 Yes/No/Prime/Composite values and auto pick, prime two-tries gate, checkSet [12,18,30] and distinct primes, mult show line; cmp5 built() for more/times, ready(), Eli item, reteach small()); re-ran screenshots (normal and G2FAILB=1) into new folders: both runs report no fails (the earlier fact5 390 fails are gone); looked at the new together, practice, check, recap, reteach and retake screens at 1366 and 390. Pair judged again from bank.js/help.js (game closed to new work, unchanged).",
+  "lessons": {
+    "g4-math/fact12": {
+      "scores": {
+        "1 skill stated": 5,
+        "2 builds on": 4,
+        "3 proven order": 4,
+        "4 every tap thinks": 4,
+        "5 words a weak reader gets": 4,
+        "6 How to do it": 4,
+        "7 right answers": 5,
+        "8 pictures": 3,
+        "9 frum, warm, kosher": 5,
+        "feel": 4,
+        "pair": 4,
+        "words": 4
+      },
+      "wrongAnswers": 0,
+      "proofCheck": [
+        {
+          "q": "times 11/12 x 3-12 (tags only in we1, we2, first practice item)",
+          "yes": true
+        },
+        {
+          "q": "we1 b in 3,4,5,7,8 (never the watched 6); we2 b in 5,6,7,9 (never 8)",
+          "yes": true
+        },
+        {
+          "q": "watch me 12 x 8: 80 + 16 = 96",
+          "yes": true
+        },
+        {
+          "q": "div without totals: line 'N rows. Count by a.'; stop at total; answer q <= 12",
+          "yes": true
+        },
+        {
+          "q": "checkSet: heart fact never equals check 1 or 2 (loop ends: 7 b values)",
+          "yes": true
+        },
+        {
+          "q": "miss, Eli (121+11 = 132; 120+12 = 132), reteach 70+14 = 84, 70+7 = 77",
+          "yes": true
+        }
+      ],
+      "why": {
+        "4 every tap thinks": "Fixed: practice items after the first show no running totals, so he counts by 11 or 12 himself (11 x 12 with an empty tray). Still a tap-the-pile-then-type act, and we1, we2, we3 and practice item 1 still print the totals.",
+        "8 pictures": "Unchanged: tiny rolls on a plain helper panel, toast over the check question (engine), phone size small. Waiting on art G4-BAKE and the engine.",
+        "feel": "Better: the 10-and-2 step in the 12 watch-me gives the fact a reason, and practice makes him count. Still small and button-driven.",
+        "pair": "Unchanged: M11 and M12 exact; MZ and DZ wider than the lesson."
+      }
+    },
+    "g4-math/fact5": {
+      "scores": {
+        "1 skill stated": 5,
+        "2 builds on": 4,
+        "3 proven order": 4,
+        "4 every tap thinks": 3,
+        "5 words a weak reader gets": 4,
+        "6 How to do it": 4,
+        "7 right answers": 5,
+        "8 pictures": 4,
+        "9 frum, warm, kosher": 5,
+        "feel": 4,
+        "pair": 3,
+        "words": 4
+      },
+      "wrongAnswers": 0,
+      "proofCheck": [
+        {
+          "q": "yn values are now Yes/No/Prime/Composite; finish compares v === o.ans; auto wrong map right for all four",
+          "yes": true
+        },
+        {
+          "q": "prime opens after 2 tried row counts; auto taps 2 and 3",
+          "yes": true
+        },
+        {
+          "q": "checkSet pairs 12,18,30 (reteach try 16 or 20 can no longer repeat); p2 differs from p1 (short text)",
+          "yes": true
+        },
+        {
+          "q": "mult show line 'Do rows of k reach exactly m?'; why list still right for m = kq and kq + s",
+          "yes": true
+        },
+        {
+          "q": "watch me 1: 'factors 1,2,3,4,6,12' of 12 right; watch me 2 'Only 1 way works: 1 x 7' right",
+          "yes": true
+        },
+        {
+          "q": "recap now reads 'Is 6 a factor of 40? -> No' and 'Every factor pair of 18 -> 1 x 18, 2 x 9, 3 x 6'",
+          "yes": true
+        }
+      ],
+      "why": {
+        "4 every tap thinks": "Prime now needs two tries. Still: the factor item has a single button and the picture says '6 rows of 6, 4 over' (reading, not working out); the pairs item can be solved by tapping all of 1 to 12 and 'I have them all' shows at once in the Eli item.",
+        "5 words a weak reader gets": "Fixed: 'factor' is now taught before it is used, '13 = rows of 3?' is a sentence. Left: 'Only 1 row of n works' in the prime why line (n = 7 also works as 7 rows of 1).",
+        "pair": "Unchanged: FP is a missing-factor drill to 72; prime/composite and multiples are not practised in the game.",
+        "feel": "Best of the three: the picture is the math. Same tiny-button, toast-over-question limits as before."
+      }
+    },
+    "g4-math/cmp5": {
+      "scores": {
+        "1 skill stated": 5,
+        "2 builds on": 4,
+        "3 proven order": 4,
+        "4 every tap thinks": 4,
+        "5 words a weak reader gets": 4,
+        "6 How to do it": 4,
+        "7 right answers": 4,
+        "8 pictures": 3,
+        "9 frum, warm, kosher": 4,
+        "feel": 4,
+        "pair": 3,
+        "words": 4
+      },
+      "wrongAnswers": 0,
+      "proofCheck": [
+        {
+          "q": "more: Abba lane = a box like Tzvi's + k single pans, tag = v + k; answer v + k",
+          "yes": true
+        },
+        {
+          "q": "built(): more needs 1 box and k pans; times needs k boxes and no pans; big/small/times unchanged",
+          "yes": true
+        },
+        {
+          "q": "Eli: 'Abba has 4 more than Tzvi. Eli did 4 x 5. Build it right.' answer 9 (or 10 for 6)",
+          "yes": true
+        },
+        {
+          "q": "printed equations removed from big, small, times; why lines unchanged and right",
+          "yes": true
+        },
+        {
+          "q": "reteach try uses small(): 8 in 4 boxes, 2 each",
+          "yes": true
+        },
+        {
+          "q": "recap labels 'Tzvi 2, Abba 4 times as many -> 8' read correctly",
+          "yes": true
+        }
+      ],
+      "why": {
+        "7 right answers": "Fixed: the tray and the answer now agree (Abba has 9). New small risk: a right number built the other way (for example 7 single pans for 'more') is marked wrong with 'Your tray does not show it yet.' Reasonable for a lesson on boxes, but a weak reader may not see why.",
+        "8 pictures": "Lane meaning fixed. Still small orange bars for pans, plain boxes and tray, toast over the question.",
+        "pair": "Unchanged: TA asks 'a times as many as b' only.",
+        "feel": "Better: no printed equation, he builds the model and it is checked."
+      }
+    }
+  },
+  "fixes": [
+    "cmp5 built(): also accept 'more' built as v + k single pans, or say in the message which build is wanted ('Put a box like Tzvi's and 4 pans').",
+    "fact5 factor item: give the factor question two row buttons (k and one other) or ask him to put the rolls in k rows and say how many are left, so the Yes/No is a conclusion, not a read.",
+    "Still open and not for the lessons: the '10 in a row +$1.00' toast covers the check question (engine, pv.js), the tray/pans are plain helpers at 390 (art G4-BAKE), and the Sky Bridges pair gaps (FP and TA narrower than the lessons; MZ/DZ wider than fact12)."
+  ]
+}

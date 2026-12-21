@@ -3,14 +3,19 @@
    New rule: a homograph has one spelling but two meanings, often said two ways: PRES-ent (a gift), pre-SENT (to show). The thing (noun) is usually stressed first; the action (verb) second.
    The spelling never changes, so learn each word once. Sorted by which part is loud for the meaning on the card (review WS-G5-D: not by its letters). Builds on: Unit 17. Engine: ../g2-words/ws-unit.js. */
 WSU({
-id: 'g5-ws18', skill: 'I can spell homographs: one spelling, two meanings.', builds: 'Unit 17: prefixes', teams: 'con|com|pro|per|re|ex|en|in|ar|er|ur|ct|ch',
+id: 'g5-ws18', skill: 'I can spell words that have one spelling and two meanings.', builds: 'Unit 17: prefixes', teams: 'con|com|pro|per|re|ex|en|in|ar|er|ur|ct|ch',
+scene: { pic: '/pics/ws5-u18-stage.webp', alt: 'Tzvi stands on a school stage before a Chanukah play, a blank banner above him and a spotlight at the side',
+ /* the piles sit on the blank signs in the picture (one per group); he spells each word on the sign at `at`; a piece is added with each first-try right answer */
+ places: [{ x: 40, y: 28, w: 26, h: 16 }, { x: 84, y: 30, w: 26, h: 16 }],
+ at: { x: 62, y: 12, w: 58 },
+ grows: { pieces: ['/pics/ws5-u18-light.webp'], size: 6, n: 8, path: [[30,4], [94,4], 0] } },
 say: { contest: 'con · test', content: 'con · tent', combat: 'com · bat', compact: 'com · pact', conduct: 'con · duct', contract: 'con · tract', conflict: 'con · flict',
- protest: 'pro · test', permits: 'per · mits', present: 'pres · ent (s says /z/)', rebel: 'reb · el', refuse: 're · fuse (One meaning is trash!)', research: 're · search',
+ protest: 'pro · test', permits: 'per · mits', present: 'pres · ent (s says “z”)', rebel: 'reb · el', refuse: 're · fuse (One meaning is trash!)', research: 're · search',
  excuse: 'ex · cuse', extract: 'ex · tract', entrance: 'en · trance', insert: 'in · sert',
  desert: 'des · ert (one s: sand; dessert, two s’s, is the sweet)', subject: 'sub · ject', minute: 'min · ute (one meaning: tiny)',
  unusual: 'un + usual', rewrap: 're + wrap (silent w)', dishonest: 'dis + honest (silent h)', effect: 'ef · fect (the result: a noun)', affect: 'af · fect (to change something: a verb)', dessert: 'des · sert (two s’s: the sweet)' },
 cue: { contest: 'a game', combat: 'fighting', conduct: 'how you act', contract: 'a deal', conflict: 'a fight', protest: 'a march', present: 'a gift', rebel: 'a fighter', entrance: 'a door', desert: 'sand', subject: 'a topic', minute: '60 seconds',
- content: 'happy', permits: 'lets', refuse: 'say no', extract: 'pull out', insert: 'put in', excuse: 'to forgive' },
+ content: 'happy', permits: 'lets', refuse: 'say no', extract: 'pull out', insert: 'put in', excuse: 'a reason' },
 groups: [
  { bin: 'first part loud: PRES-ent', tap: 'the first part loud', tapSay: 'Tap words with the first part loud.', words: ['contest', 'combat', 'conduct', 'contract', 'conflict', 'protest', 'present', 'rebel', 'entrance', 'desert', 'subject', 'minute'] },
  { bin: 'last part loud: pre-SENT', tap: 'the last part loud', tapSay: 'Tap words with the last part loud.', words: ['content', 'permits', 'refuse', 'extract', 'insert'] }
@@ -26,7 +31,7 @@ RHY: [ ['effect', ['select', 'neglect'], ['expand', 'extract']], ['dessert', ['a
 warm: [ ['unusual', 'Snow in May is unusual.'], ['rewrap', 'Please rewrap the gift.'] ],
 review: [ ['dishonest', 'Cheating is dishonest.'], ['effect', 'The medicine had a good effect.'] ],
 heart: [ ['affect', 'Noise can affect your sleep.'], ['dessert', 'We had cake for dessert.'] ],
-sortSay: 'Say it with its meaning. Which part is loud?', sortHint: 'A thing: often the first part. An action: often the last.',
+sortSay: 'Say it with its meaning. Which part is loud?', sortHint: 'Say it in its sentence. Clap the parts. Which clap is louder?',
 hook: { label: 'The present', title: 'Same letters, two meanings.', pic: '/pics/g2m-gift-box-ribbon.webp', alt: 'A wrapped box tied with a ribbon',
  pair: [ { text: 'Bubby gave me a <b>present</b>.' },
          { text: 'I will <b>present</b> my project.' } ],
@@ -48,5 +53,5 @@ par: { who: 'Yehuda', pic: '/pics/g2m-gift-box-ribbon.webp', alt: 'A wrapped pre
 oops: { say: 'Avi wrote dessert for the sandy place. Why is it wrong?', pic: '/pics/core-f-cast-avi.webp', alt: 'Avi',
  wrote: 'Camels can cross the <b>dessert</b>.', opts: ['Dessert, with two s’s, is the sweet.', 'Desert has a long e.', 'Desert ends with irt.'], right: 0, n: 's',
  why: 'The sandy place has one s: <b>desert</b>.', pay: 'One s for sand!', w: 'desert' },
-done: { say: 'I can spell homographs!', pic: '/pics/core-c45-p-spell.webp', alt: 'A spelling bee on a stage', home: 'Ask someone to read you 10 of the words. Spell each one.' }
+done: { say: 'I can spell words with two meanings!', pic: '/pics/core-c45-p-spell.webp', alt: 'A spelling bee on a stage', home: 'Ask someone to read you 10 of the words. Spell each one.' }
 });

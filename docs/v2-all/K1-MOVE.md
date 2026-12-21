@@ -213,18 +213,18 @@ Lessons in `g0-math/` (engine); games are the K Shapes games (`k-shapes/`, own k
 (where-is-it belongs to K-M21.)
 
 ### 2.3 English reading and letters, Kindergarten (K-R)
-Lessons in a new `v2/app/k-read/` on the engine (K: every line spoken, pictures carry the words); games are the K ABC games (`k-abc/`).
+Lessons in `v2/app/k-read/` on the engine (K: every line spoken, pictures carry the words); games are the K ABC games (`k-abc/`). **WS1 2026-12-20: K-R1..K-R15 built** (maker `k-read/kr-unit.js`, table `k-read/mk.js`, one file per rung `rN.js`; game halves in `games/half.js`; K ABC `play.html?from=lesson` hands back). K-R16 on wait for their K ABC games (Units 4-14); the maker already has the acts (letter, start, two piles, build).
 | Rung | Skill | K ABC game half | Status |
 |---|---|---|---|
-| K-R1 | books go left to right, top to bottom | U1 opener/print game | lesson to build; game built |
-| K-R2 | hear rhymes | U1 rhyme game | to build; built |
-| K-R3 | clap word parts | U1 clap game | to build; built |
-| K-R4 | hear the first sound | U1 first-sound game | to build; built |
-| K-R5..K-R8 | s, a, t, p (one rung each: meet, trace, hunt) | U2 letter kits | to build; built |
-| K-R9 | blend s a t p into words | U2 blend game | to build; built |
-| K-R10..K-R13 | i, n, m, d | U3 letter kits | to build; built |
-| K-R14 | hear 2-3 sounds in a word (sound boxes) | U3 sound boxes | to build; built |
-| K-R15 | review A | U-RA | to build; built |
+| K-R1 | books go left to right, top to bottom | U1 opener/print game | lesson BUILT `k-read/r1` (WS1); game built |
+| K-R2 | hear rhymes | U1 rhyme game | lesson BUILT (WS1, `k-read/`); built |
+| K-R3 | clap word parts | U1 clap game | lesson BUILT (WS1, `k-read/`); built |
+| K-R4 | hear the first sound | U1 first-sound game | lesson BUILT (WS1, `k-read/`); built |
+| K-R5..K-R8 | s, a, t, p (one rung each: meet, trace, hunt) | U2 letter kits | lesson BUILT (WS1, `k-read/`); built |
+| K-R9 | blend s a t p into words | U2 blend game | lesson BUILT (WS1, `k-read/`); built |
+| K-R10..K-R13 | i, n, m, d | U3 letter kits | lesson BUILT (WS1, `k-read/`); built |
+| K-R14 | hear 2-3 sounds in a word (sound boxes) | U3 sound boxes | lesson BUILT (WS1, `k-read/`); built |
+| K-R15 | review A | U-RA | lesson BUILT (WS1, `k-read/`); built |
 | K-R16..K-R20 | g, o, c and k (ck), e | U4 (branch `v2-k-abc-unit4`) | to build; game to bring in |
 | K-R21..K-R26 | u, r, h, b, f, l (ff ll ss) | U5 | to build; game to build |
 | K-R27..K-R31 | j, v, w, x, y z zz qu | U6 | to build; game to build |

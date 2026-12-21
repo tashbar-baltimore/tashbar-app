@@ -1,0 +1,373 @@
+/* v2/app/games/river/game.js: THE RIVER RUN (2.0, seat G-WATER: docs/v2-all/MATH-FINISH-PROMPT.md section 3, plan in
+   docs/v2-all/pieces/G-WATER-HANDOFF.md). An action game with a story; the practice and deepening of the fraction and decimal lessons.
+   Story: the new Sefer Torah must reach the harbour shul. The spring flood washed every channel buoy away; Reb Shimon, the river
+   keeper, roped the river with marker ropes marked like a number line. Yossi steers the river boat down, rope by rope: only the
+   channel at the right place on the rope is deep. A wrong channel is shallow: the boat scrapes the sand and slows.
+   THE MOVE IS THE MATH: the channel he steers through IS his answer (RIVERBANK.judge decides, never the screen). The look-alike
+   channels sit where the lesson's own usual mistake lands. FOCUS-TRAINING: the second job is catching number crates between
+   ropes; the pressure (river speed, how soon the rope comes) moves every 3 ropes toward about 8 of 10 right and starts only after
+   4 of his first 5 are right; the skill never moves inside a run; "Calm water" turns the speed-up and the crates off.
+   Money: only the lesson stage and the server (S.right / S.wrong; GameCore gameRight, gameStreak, gameBest). */
+import { createWorld } from './world.js';
+
+const B = window.RIVERBANK, HP = window.RIVERHELP, S = window.STAGE, K = window.GKIT, esc = HP.esc;
+const $ = (q) => document.querySelector(q), ui = $('#ui');
+const SP = (x) => S.speak(HP.spoken(x));
+const DAY_RUNS = 5;   /* FOCUS-TRAINING 2.4: a short daily session, about 15 minutes (5 runs), that ends on its own */
+const KEY = 'riverrun1', RUN = 12, PASS = 10, REVIEW = 3, FAST_MS = 4000, RAPIDS = 4;   /* RAPIDS: the last ropes of a run are white water (GREAT-GAMES 2: a rising stretch every run) */
+const FROM = new URLSearchParams(location.search).get('from') === 'lesson';
+let W = null, R = null, cur = null, armed = false;
+
+/* ---------- what he keeps ---------- */
+let P = load();
+function load() { try { const p = JSON.parse(localStorage.getItem(KEY) || 'null'); if (p && p.lv) return p; } catch (e) {} return { lv: {}, miss: {}, seen: false, calm: false, ropes: 0 }; }
+function save() { try { localStorage.setItem(KEY, JSON.stringify(P)); } catch (e) {} }
+const GEAR = [   /* earned by marking a level; each one changes the run */
+  { id: 'bell', lv: 'W1', name: 'The brass bell', what: 'It rings when you get 5 in a row.' },
+  { id: 'oars', lv: 'W2', name: 'Long oars', what: 'Your boat gets to the rope faster.' },
+  { id: 'flag', lv: 'W4', name: 'The keeper’s flag', what: 'You passed the whole Upper River.' }
+];
+const has = (g) => { const x = GEAR.find(x => x.id === g); return !!(x && P.lv[x.lv] && P.lv[x.lv].pass); };
+const passed = (id) => !!(P.lv[id] && P.lv[id].pass);
+const nextLevel = () => B.levels.find(l => !passed(l.id)) || B.levels[B.levels.length - 1];
+const open = (l) => l.n === 0 || passed(B.levels[l.n - 1].id) || passed(l.id);
+
+/* ---------- the people and places (all from art/: the harbour cast, PICTURES ONLY, RULES 17) ---------- */
+const PIC = { title: '/pics/game-harbour-title.webp', storm: '/pics/game-harbour-title-storm.webp', keeper: '/pics/game-harbour-keeper.webp',
+  yossi: '/pics/game-harbour-pilot-front.webp', men: '/pics/game-harbour-men-group.webp', boy: '/pics/game-harbour-boy-rope.webp' };
+const SOUND = { right: 'game-sfx-water', glide: 'game-sfx-glide', miss: 'game-sfx-soft-miss', bell: 'game-sfx-horn', page: 'game-sfx-page' };   /* /sounds/game-sfx-water.mp3 /sounds/game-sfx-glide.mp3 /sounds/game-sfx-horn.mp3 /sounds/game-music-play.mp3 /sounds/game-music-boss.mp3 /sounds/sfx-whoosh-2.mp3 /sounds/game-sfx-sparkle.mp3 */
+const MOOD = { W0: 'c1', W1: 'c1', W2: 'c2', W3: 'c3', W4: 'c4', W5: 'c5', W6: 'c6', W7: 'c7', W8: 'c8', W9: 'c9', W10: 'c10', W11: 'c11', W12: 'c12', W13: 'c13', W14: 'c14', W15: 'c15', W16: 'c16' };   /* chapter 2: bright noon, grey clouds, red evening */   /* review 1 (ingredient 7): each level its own stretch: morning pines, the golden bend, the misty narrows, the evening approach */
+const LINE = {   /* Reb Shimon at the start of each level: what this stretch of river is */
+  W0: 'The rope from 0 to 1 is cut in 10 tenths.',
+  W1: 'One place on the rope can have two names.',
+  W2: 'The river widens. The ropes run past 1 now.',
+  W3: 'These ropes show tenths, hundredths and thousandths.',
+  W4: 'Last stretch! Add the parts, then find the place.',
+  W5: 'New job: carry wood for the new aron. Make the bottoms the same.',
+  W6: 'Here we multiply. Tops times tops, bottoms times bottoms.',
+  W7: 'Last stretch! Flip the number you divide by, then multiply.',
+  W8: 'New job: bring oil for the shul lamps. Line up the points.',
+  W9: 'Here we multiply decimals. Count the places after the point.',
+  W10: 'Last stretch! Count the places. To divide, move both points.',
+  W11: 'New job: bring new sefarim. Make each number out of 100.',
+  W12: 'Last stretch! Divide the top by the bottom.',
+  W13: 'Out to sea! These ropes go below zero. 0 is in the middle.',
+  W14: 'Times below zero. Find the sign first.',
+  W15: 'Decimals below zero. Different signs: take away.',
+  W16: 'Last stretch! The sign first, then times or divide.'
+};
+/* review 4 (ingredient 1): each level's payoff its own scene: far up the river, the bend, the keeper's rope, then the whole harbour (finale) */
+const PAY = {
+  W0: { focus: { x: 22, y: 70, zoom: 1.8 }, alt: 'The river boat at the dock', who: [{ pic: PIC.keeper, alt: 'Reb Shimon cheering', side: 'right' }] },
+  W1: { focus: { x: 22, y: 70, zoom: 1.8 }, alt: 'The river boat on its way', who: [{ pic: PIC.yossi, alt: 'Yossi waving', side: 'left' }] },
+  W2: { focus: { x: 62, y: 48, zoom: 1.5 }, alt: 'The water steps up to the town', who: [{ pic: PIC.keeper, alt: 'Reb Shimon cheering', side: 'right' }, { pic: PIC.yossi, alt: 'Yossi waving', side: 'left' }] },
+  W3: { focus: { x: 70, y: 22, zoom: 1.5 }, alt: 'The shul in sight across the water', who: [{ pic: PIC.boy, alt: 'A student pulling the rope', side: 'right' }, { pic: PIC.yossi, alt: 'Yossi waving', side: 'left' }] },
+  W4: { focus: null, alt: 'The harbour town and its shul', who: [{ pic: PIC.men, alt: 'The men of the shul dancing', side: 'right' }, { pic: PIC.keeper, alt: 'Reb Shimon cheering', side: 'right' }, { pic: PIC.yossi, alt: 'Yossi waving', side: 'left' }] },
+  W5: { focus: { x: 8, y: 42, zoom: 1.7 }, alt: 'The lighthouse at the river mouth', who: [{ pic: PIC.yossi, alt: 'Yossi waving', side: 'left' }] },
+  W6: { focus: { x: 40, y: 30, zoom: 1.4 }, alt: 'The town on the hill, the shul above it', who: [{ pic: PIC.keeper, alt: 'Reb Shimon cheering', side: 'right' }, { pic: PIC.yossi, alt: 'Yossi waving', side: 'left' }] },
+  W7: { focus: null, alt: 'The harbour town and its shul', who: [{ pic: PIC.men, alt: 'The men of the shul cheering', side: 'right' }, { pic: PIC.yossi, alt: 'Yossi waving', side: 'left' }] },
+  W8: { focus: { x: 30, y: 60, zoom: 1.6 }, alt: 'The boat on the wide water', who: [{ pic: PIC.yossi, alt: 'Yossi waving', side: 'left' }] },
+  W9: { focus: { x: 75, y: 40, zoom: 1.5 }, alt: 'The town and the shul up close', who: [{ pic: PIC.boy, alt: 'A student pulling the rope', side: 'right' }, { pic: PIC.yossi, alt: 'Yossi waving', side: 'left' }] },
+  W10: { focus: null, alt: 'The harbour town and its shul', who: [{ pic: PIC.men, alt: 'The men of the shul cheering', side: 'right' }, { pic: PIC.keeper, alt: 'Reb Shimon cheering', side: 'right' }, { pic: PIC.yossi, alt: 'Yossi waving', side: 'left' }] },
+  W11: { focus: { x: 50, y: 55, zoom: 1.4 }, alt: 'The river opens to the sea', who: [{ pic: PIC.yossi, alt: 'Yossi waving', side: 'left' }] },
+  W13: { focus: { x: 20, y: 40, zoom: 1.6 }, alt: 'The open sea past the lighthouse', who: [{ pic: PIC.yossi, alt: 'Yossi waving', side: 'left' }] },
+  W14: { focus: { x: 50, y: 30, zoom: 1.5 }, alt: 'The harbour seen from the sea', who: [{ pic: PIC.keeper, alt: 'Reb Shimon cheering', side: 'right' }, { pic: PIC.yossi, alt: 'Yossi waving', side: 'left' }] },
+  W15: { focus: { x: 80, y: 55, zoom: 1.5 }, alt: 'The quay of the harbour town', who: [{ pic: PIC.boy, alt: 'A student pulling the rope', side: 'right' }, { pic: PIC.yossi, alt: 'Yossi waving', side: 'left' }] },
+  W16: { focus: null, alt: 'The harbour town and its shul', who: [{ pic: PIC.men, alt: 'The men of the shul cheering', side: 'right' }, { pic: PIC.keeper, alt: 'Reb Shimon cheering', side: 'right' }, { pic: PIC.yossi, alt: 'Yossi waving', side: 'left' }] },
+  W12: { focus: null, alt: 'The harbour town and its shul', who: [{ pic: PIC.men, alt: 'The men of the shul cheering', side: 'right' }, { pic: PIC.keeper, alt: 'Reb Shimon cheering', side: 'right' }, { pic: PIC.yossi, alt: 'Yossi waving', side: 'left' }] }
+};
+const STORY = {   /* the payoff line when a level is marked (12 words at most) */
+  W0: 'You know tenths! The boat is ready to go.',
+  W1: 'You passed the first ropes! The boat is on its way.',
+  W2: 'Past the wide bend! The harbour is closer now.',
+  W3: 'You passed the decimals! The shul is in sight.',
+  W4: 'The Sefer Torah is home! The whole shul is dancing.',
+  W5: 'You passed different bottoms! The wood is on its way.',
+  W6: 'You passed multiply! The harbour is closer now.',
+  W7: 'The wood is home! Now the shul can build the aron.',
+  W8: 'You passed adding decimals! The oil is on its way.',
+  W9: 'You passed multiply! The harbour is closer now.',
+  W10: 'The oil is home! The shul lamps are lit.',
+  W11: 'You passed percents! The sefarim are on their way.',
+  W12: 'The sefarim are home! The whole river is done.',
+  W13: 'You passed below zero! The sea is calm.',
+  W14: 'You passed times below zero! The harbour is close.',
+  W15: 'You passed decimals below zero! Almost home.',
+  W16: 'Home from the sea! The whole shul is waiting.'
+};
+
+/* ---------- screens ---------- */
+function go(label, id) { return '<button class="st-go" id="' + (id || 'go') + '">' + esc(label) + '</button>'; }
+function title() {
+  W.ride(false); K.music.stop();
+  ui.innerHTML = '<div class="rv-title"><img class="rv-tpic" src="' + PIC.title + '" alt="The harbour town and its shul at the end of the river">' +
+    '<h1>The River Run</h1><p class="rv-sub">Steer the boat to the right place on every rope.</p>' + go('Start') + '</div>';
+  $('#go').onclick = () => { if (P.seen) return map(); P.seen = true; save(); story(map); };
+}
+function story(then) {
+  K.opening({ title: 'The River Run', music: 'game-music-play', onDone: then, scenes: [
+    { bg: PIC.title, alt: 'The harbour town with its shul on the hill', line: 'The harbour shul is waiting for its new Sefer Torah.', who: [{ pic: PIC.men, alt: 'The men of the shul', side: 'right' }] },
+    { bg: PIC.storm, alt: 'The harbour town in a storm', line: 'The big flood washed away every sign on the river.', who: [] },
+    { bg: PIC.title, alt: 'The river boat at the foot of the town', focus: { x: 22, y: 70, zoom: 1.7 }, line: 'Reb Shimon put number ropes across the river.', who: [{ pic: PIC.keeper, alt: 'Reb Shimon, the river keeper', side: 'left' }, { pic: PIC.yossi, alt: 'Yossi, the pilot', side: 'right' }] }
+  ] });
+}
+function stars(n) { return '<span class="rv-stars">' + [1, 2, 3].map(i => '<b class="' + (i <= n ? 'on' : '') + '">★</b>').join('') + '</span>'; }
+function map() {
+  W.ride(false); K.music.play('game-music-play'); W.goal(chOf(nextLevel().id).lv.filter(l => passed(l.id)).length / chOf(nextLevel().id).lv.length);
+  const nx = nextLevel(), ch = chOf(nx.id);
+  /* the way down the river: a stop per level, the boat at his place, the harbour shul at the end (the painted map, order GAME-RIVER-1 item 7, replaces this) */
+  /* FOCUS-TRAINING 2.4 (review 3): the day's session ends on its own: after 5 rides the map offers no new ride (a student sent from a lesson still gets his level) */
+  const rest = !FROM && P.day && P.day.d === new Date().toDateString() && P.day.runs >= DAY_RUNS;
+  const here = ch.lv.indexOf(nx), path = '<div class="rv-path" aria-label="Your way down the river">' + ch.lv.map((l, i) => '<span class="rv-stop' + (passed(l.id) ? ' done' : '') + (l === nx ? ' here' : '') + '"><i></i><small>' + esc(l.short) + '</small></span>').join('<b class="rv-water"></b>') +
+    '<b class="rv-water"></b><img class="rv-port" src="/pics/game-harbour-shul-front.webp" alt="The harbour shul at the end of the river"></div>';
+  ui.innerHTML = '<div class="rv-map"><div class="rv-mapcard"><h2>' + esc(ch.name) + '</h2>' + path + (P.cargo ? '<p class="rv-cargo">Crates for the shul: <b>' + P.cargo + '</b></p>' : '') + '<ol class="rv-levels">' +
+    ch.lv.map(l => '<li class="' + (passed(l.id) ? 'done' : open(l) ? 'open' : 'shut') + (l.id === nx.id ? ' here' : '') + '"><button class="rv-lv" data-lv="' + l.id + '"' + (open(l) ? '' : ' disabled') + '>' +
+      '<b>' + esc(l.name) + '</b><span>' + esc(l.short) + '</span>' + stars((P.lv[l.id] || {}).stars || 0) + '</button></li>').join('') + '</ol>' +
+    '<div class="rv-mapgo">' + (rest ? '<p class="rv-rest">That is ' + DAY_RUNS + ' rides today. The river opens again tomorrow.</p>' : go('Ride: ' + nx.name)) + '<label class="rv-calm"><input type="checkbox" id="calm"' + (P.calm ? ' checked' : '') + '> Calm water (no speed-up, no crates)</label></div>' +
+    '<ul class="rv-gear">' + GEAR.map(g => '<li class="' + (has(g.id) ? 'on' : '') + '"><b>' + esc(g.name) + '</b><span>' + esc(has(g.id) ? g.what : 'Pass ' + B.level(g.lv).name + ' to earn it.') + '</span></li>').join('') + '</ul></div></div>';
+  if (rest) { ui.querySelectorAll('.rv-lv').forEach(b => { b.disabled = true; }); return; }
+  $('#go').onclick = () => start(nx.id);
+  ui.querySelectorAll('.rv-lv').forEach(b => { b.onclick = () => start(b.dataset.lv); });
+  $('#calm').onchange = (e) => { P.calm = e.target.checked; save(); };
+}
+
+/* ---------- the run ---------- */
+function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function pickRun(id) {
+  const L = B.level(id), ord = shuffle(L.items.map((_, i) => i)), prev = B.levels.slice(0, L.n), q = [];
+  const nRev = prev.length ? REVIEW : 0;
+  /* review 2: every run climbs: easy ropes first, the hardest last (a third of each, shuffled inside its step) */
+  const tier = [1, 2, 3].map(h => ord.filter(i => (L.items[i].h || 1) === h)), pick = [];
+  for (let k = 0; pick.length < RUN - nRev && k < ord.length * 3; k++) { const t = tier[k % 3]; if (t.length) pick.push(t.shift()); }
+  for (let k = 0; pick.length < RUN - nRev; k++) pick.push(ord[k % ord.length]);
+  pick.sort((x, y) => (L.items[x].h || 1) - (L.items[y].h || 1)).forEach(i => q.push({ lv: id, i }));
+  for (let k = 0; k < nRev; k++) {   /* earlier levels come back, his misses weigh most */
+    const w = prev.map(l => ({ l, w: 1 + (P.miss[l.id] || 0) * 3 })), tot = w.reduce((a, b) => a + b.w, 0); let r = Math.random() * tot, pick = w[0].l;
+    for (const x of w) { r -= x.w; if (r <= 0) { pick = x.l; break; } }
+    q.splice(2 + k * 4, 0, { lv: pick.id, i: Math.floor(Math.random() * pick.items.length), review: true });
+  }
+  return q.slice(0, RUN);
+}
+function start(id) {
+  const L = B.level(id); K.hush();
+  R = { lv: id, q: pickRun(id), k: 0, right: 0, asked: 0, again: [], streak: 0, best: 0, answers: [], slips: {}, pressure: 0, bumps: 0, dodges: 0 };
+  S.mount({ grower: { label: 'River', slots: RUN }, key: 'river' });
+  W.cargo({ c1: 'torah', c2: 'wood', c3: 'oil', c4: 'books', c5: 'torah' }[chOf(id).id] || 'wood'); W.setMood(MOOD[id] || 'c1'); W.calm(P.calm); W.speed(speedNow()); W.ride(true);
+  K.music.play('game-music-play'); K.music.level(0);
+  ui.innerHTML = '<div class="rv-run"><div id="hud"></div><div class="rv-card" id="card"></div><div class="rv-why" id="why" hidden></div><div class="rv-hint" id="hint" hidden></div></div>';
+  hud();
+  card('<div class="rv-intro"><img src="' + PIC.keeper + '" alt="Reb Shimon"><p>' + HP.nums(LINE[id] || '') + '</p></div>');
+  SP(LINE[id] || '');
+  const run = R; setTimeout(() => { if (R === run) next(); }, 3000);
+}
+function speedNow() { return (P.calm ? 8 : 9 + (R ? R.pressure : 0) * 1.6) + (has('oars') ? 1.2 : 0); }
+function hud() { const h = $('#hud'); if (!h) return; h.innerHTML = S.hud() + '<div class="rv-tag" id="tag"></div>'; S.wire(); tag(); home(); }
+/* review 1 (ingredients 1 and 8): the harbour shul at the end of the bar grows nearer with every rope and every marked level */
+function home() { const g = document.querySelector('#hud .st-grow'); if (!g || !R) return; const ch = chOf(R.lv), done = ch.lv.filter(l => passed(l.id)).length, f = Math.min(1, (done + R.asked / RUN) / ch.lv.length);
+  W.goal(f);   /* the same shul on the 3D horizon */
+  const im = document.createElement('img'); im.className = 'rv-home'; im.src = '/pics/game-harbour-shul-front.webp'; im.alt = 'The harbour shul, ' + Math.round(f * 100) + '% of the way';
+  im.style.height = Math.round((innerWidth < 600 ? 30 : 26) + 22 * f) + 'px'; im.style.filter = 'brightness(' + (0.75 + 0.4 * f).toFixed(2) + ')'; g.appendChild(im); }
+function tag() { const t = $('#tag'); if (t && R) t.textContent = 'Rope ' + Math.min(RUN, R.asked + 1) + ' of ' + RUN + (R.streak >= 3 ? ' · ' + R.streak + ' in a row' : '') + (R.crates ? ' · crates: ' + R.crates : ''); }
+function card(html) { const c = $('#card'); if (c) { c.innerHTML = html; c.style.visibility = ''; } }
+
+function next() {
+  if (!R || !$('#why')) return;
+  $('#why').hidden = true; W.pause(false);
+  let it = null, again = false, more = false;
+  const due = R.again.findIndex(a => a.at <= R.k);
+  if (due >= 0 && !(cur && R.again[due].it.lv === cur.lv && R.again[due].it.i === cur.i && R.k < R.q.length)) { const a = R.again.splice(due, 1)[0]; it = a.it; again = !a.more; more = !!a.more; }
+  else if (R.k < R.q.length) { const x = R.q[R.k]; it = B.item(x.lv, x.i); it.review = x.review; R.k++; }
+  else if (R.again.length) { const a = R.again.shift(); it = a.it; again = !a.more; more = !!a.more; }
+  else return finish();
+  if (!again && !more && R.k === RUN - rapidsN() + 1 && !R.rapids) rapidsStart();
+  it.again = again; it.more = more; cur = it; armed = false; S.item(); if (again) S.paid = true;   /* a rope that comes back does not pay twice */
+  const p = HP.prompt(it), lvl = B.level(it.lv);
+  card('<div class="rv-q"><div class="rv-qt"><small>' + esc(again ? 'Again: ' + p.tag : it.twin ? 'Twin rope: the same place' : more ? 'One more like it' : it.review ? 'Review: ' + lvl.name : p.tag) + '</small><h2>' + p.html + '</h2></div>' +
+    '<button class="rv-hear" id="hear" aria-label="Hear it again">🔊</button><button class="rv-how" id="how">How to do it</button></div>');
+  $('#hear').onclick = () => SP(p.say);
+  $('#how').onclick = () => howTo(it);
+  SP(p.say);
+  W.speed(speedNow());
+  setTimeout(() => { if (cur === it && R) W.spawnGate(it, R.asked === 0 && !again && !more ? 0 : 1 + (R.k % 3)); }, 500);   /* Reb Shimon waits at the first rope; the river's people at the others */
+}
+/* the rapids: the last ropes of every run. Win them with at most one miss: the harbour hears the boat's horn */
+function rapidsStart() { R.rapids = { got: 0, miss: 0, done: false }; W.rapids(!P.calm, isBoss(R.lv)); K.music.play('game-music-boss'); const boss = isBoss(R.lv);
+  S.banner(boss ? '<b>The gorge!</b> ' + rapidsN() + ' ropes in fast water' : '<b>Fast water!</b> ' + rapidsN() + ' ropes, no stopping'); SP(boss ? 'The gorge! Six ropes in fast water.' : 'Fast water! Four ropes, no stopping.'); }
+const chOf = (id) => B.chapters.find(c => c.levels.indexOf(id) >= 0) || B.chapters[0];
+const isBoss = (id) => { const c = chOf(id); return c.levels[c.levels.length - 1] === id; };
+function rapidsN() { return R && isBoss(R.lv) ? 6 : RAPIDS; }   /* the chapter's last level is the boss: the gorge, longer and wilder */
+function rapidsStep(ok) { const r = R && R.rapids; if (!r || r.done) return; if (ok) r.got++; else r.miss++; W.gorgeStep();
+  if (r.got + r.miss >= rapidsN() || r.miss > 1) { r.done = true; r.won = r.miss <= 1; W.rapids(false); K.music.play('game-music-play');
+    if (r.won) { K.sound(SOUND.bell, 0.6); S.banner('<b>You got through the fast water!</b>'); } } }
+/* zoom and tricks (HoS 2026-12-18): a right rope he knew quickly zooms him through, and a trick name pops by the boat; never the same twice in a row */
+const TRICKS = ['Good steering!', 'Fast and right!', 'Well done!', 'Great!', 'Right place!', 'Nice turn!'];
+let lastTrick = -1;
+function trick() { if (!R) return; let k; do { k = Math.floor(Math.random() * TRICKS.length); } while (k === lastTrick); lastTrick = k; R.tricks = (R.tricks || 0) + 1;
+  const p = W.boatScreen() || { x: innerWidth / 2, y: innerHeight * 0.7 }, d = document.createElement('div'); d.className = 'rv-trick'; d.textContent = TRICKS[k];
+  d.style.left = p.x + 'px'; d.style.top = (p.y - 90) + 'px'; document.body.appendChild(d); K.sound('sfx-whoosh-2', 0.4); setTimeout(() => d.remove(), 1200); }
+function hint(t) { const h = $('#hint'); if (!h) return; h.hidden = false; h.textContent = t; setTimeout(() => { if (h.textContent === t) h.hidden = true; }, 4500); }
+/* review 5: "Show me how" shows the rope itself: 0 to 1 (or 3), its marks, the right place in green, his choice in red */
+function ropePic(it, v) {
+  if (!it || !it.line) return '';
+  const L = it.line, W = 520, x = (val) => 20 + (val - L.lo) / (L.hi - L.lo) * (W - 40), n = Math.round((L.hi - L.lo) / L.tick);
+  let g = '<line x1="20" y1="60" x2="' + (W - 20) + '" y2="60" stroke="#6b4a2b" stroke-width="5" stroke-linecap="round"/>';
+  if (n <= 40) for (let k = 0; k <= n; k++) { const xx = x(L.lo + k * L.tick); g += '<line x1="' + xx + '" y1="50" x2="' + xx + '" y2="70" stroke="#6b4a2b" stroke-width="3"/>'; }
+  L.marks.forEach(m => { g += '<text x="' + x(m.v) + '" y="98" font-size="22" text-anchor="middle" fill="#1d3550" font-weight="700">' + esc(m.label) + '</text>'; });
+  const r = it.gates.find(q => v && q.key === v.right), c = v && !v.ok ? it.gates.find(q => q.key === it.chosen) : null;
+  if (c) g += '<circle cx="' + x(c.v) + '" cy="60" r="11" fill="#c8452f"/><text x="' + x(c.v) + '" y="30" font-size="20" text-anchor="middle" fill="#c8452f" font-weight="700">' + esc(c.label) + '</text>';
+  if (r) g += '<circle cx="' + x(r.v) + '" cy="60" r="12" fill="#2e9b47"/><text x="' + x(r.v) + '" y="' + (c && Math.abs(x(c.v) - x(r.v)) < 70 ? 12 : 30) + '" font-size="20" text-anchor="middle" fill="#2e9b47" font-weight="700">' + esc(r.label) + '</text>';
+  return '<svg class="rv-ropepic" viewBox="0 0 ' + W + ' 108" role="img" aria-label="The rope: the right place is green">' + g + '</svg>';
+}
+function howTo(it, after, v) {
+  W.pause(true);
+  const w = $('#why'); w.hidden = false; w.className = 'rv-why';
+  /* the same mistake twice: teach that mistake, then this rope worked out (its own rule line) */
+  const tk = v && v.slip ? HP.teach(it.lv, v.slip) : null, lines = tk ? tk.concat(['This one: ' + v.rule]) : HP.steps(it.lv);
+  w.innerHTML = '<h3>How to do it</h3>' + ropePic(it, v) + '<ol>' + lines.map(s => '<li>' + HP.nums(s) + '</li>').join('') + '</ol>' +
+    (FROM && after && R && R.sendBack ? '<div class="rv-whygo"><button class="rv-plain" id="tolesson">Back to the lesson</button>' + go('Row on', 'gotit') + '</div>' : '<div class="rv-whygo">' + go('Got it', 'gotit') + '</div>');
+  SP(lines.join(' '));
+  $('#gotit').onclick = () => { K.hush(); w.hidden = true; W.pause(false); if (after) after(); };
+  const tl = $('#tolesson'); if (tl) tl.onclick = backToLesson;
+}
+function choose(lane) {
+  if (!armed || !cur || !W.gatesUp() || cur.ok != null) return;
+  const keys = W.keys(), it = cur, chosen = keys[lane]; if (chosen == null) return;
+  const v = B.judge(it.lv, it.i, chosen);          /* THE JUDGE decides, never the screen */
+  armed = false; P.taught = 1; const h = $('#hint'); if (h) h.hidden = true;
+  const fast = v.ok && !it.again && it.t0 && performance.now() - it.t0 < FAST_MS;
+  if (fast) setTimeout(() => trick(), 650);
+  W.commit(lane, v.ok, keys.indexOf(v.right), fast);
+  K.sound(SOUND.glide, 0.35);
+  it.ok = v.ok; it.v = v; it.chosen = chosen; it.lane = lane;
+}
+function spot() { let p = cur && cur.lane != null ? W.screenOf(cur.lane) : W.boatScreen(); const d = document.createElement("div"); p = p || { x: innerWidth / 2, y: innerHeight / 2 };
+  d.style.cssText = 'position:fixed;width:2px;height:2px;left:' + p.x + 'px;top:' + p.y + 'px'; document.body.appendChild(d); setTimeout(() => d.remove(), 900); return d; }
+function pressure() {   /* every 3 ropes: toward about 8 of 10 right; only after 4 of his first 5 */
+  const a = R.answers; if (a.length < 5 || a.length % 3) return;
+  if (a.slice(0, 5).filter(Boolean).length < 4 && !R.pressureOn) return; R.pressureOn = true;
+  const last = a.slice(-3).filter(Boolean).length;
+  R.pressure = Math.max(0, Math.min(3, R.pressure + (last === 3 ? 1 : last <= 1 ? -1 : 0)));
+  W.speed(speedNow());
+  if (last === 3 && !P.calm) S.banner('<b>Faster water!</b>', true);
+}
+/* review 2 (ingredient 7): one surprise each run: the twin rope. Right after the 5th rope, a second rope asks for the SAME place
+   by another name (3/4 then 6/8; 9/4 then 2 1/4; 0.5 then 0.50 or 5 tenths; 2/8 + 4/8 then 5/8 + 1/8). An extra rope: it never counts against him. */
+function rightV(lv, i) { const x = B.item(lv, i), r = B.judge(lv, i, '').right, g = x.gates.find(g => g.key === r); return g ? g.v : NaN; }
+function twin(it) {
+  const v = rightV(it.lv, it.i), L = B.level(it.lv), c = L.items.map((_, j) => j).filter(j => j !== it.i && L.items[j].t !== it.t && Math.abs(rightV(it.lv, j) - v) < 1e-9);
+  if (!c.length) return;
+  R.twin = true; const t = B.item(it.lv, c[Math.floor(Math.random() * c.length)]); t.twin = true;
+  R.again.push({ at: R.k, it: t, more: true });
+  setTimeout(() => { S.banner('<b>Twin rope!</b> The same place, another name.', true); SP('Twin rope! The same place, another name.'); }, 700);
+}
+function passedRope(ok) {
+  const it = cur; if (!it || !R) return;
+  const counts = !it.again && !it.more;
+  if (counts) { R.asked++; R.answers.push(ok ? 1 : 0); }
+  if (ok) {
+    if (counts) R.right++;
+    R.streak++; R.best = Math.max(R.best, R.streak); P.ropes++;
+    S.right(spot()); K.sound(SOUND.right, 0.6); K.music.level(R.streak); setTimeout(hud, 460);
+    if (R.streak === 5 && has('bell')) { K.sound(SOUND.bell, 0.5); S.banner('<b>Ding!</b> 5 in a row', true); }
+    if (counts) { pressure(); rapidsStep(true); }
+    if (counts && R.asked === 5 && !R.twin) twin(it);
+    else if (!P.calm && !(R.rapids && !R.rapids.done) && R.asked >= 2 && R.asked < RUN && Math.random() < 0.6) crate(it);
+    const run = R; save(); tag(); setTimeout(() => { if (R === run) whenClear(next); }, W.zooming() ? 500 : 900);
+    return;
+  }
+  /* a miss: the boat scraped the shallows; one line why, with the rope showing every channel's place */
+  if (!it.again) P.miss[it.lv] = (P.miss[it.lv] || 0) + 1;
+  R.streak = 0; S.wrong(spot()); K.music.level(0); setTimeout(hud, 160);
+  if (counts) { pressure(); rapidsStep(false); }
+  const slip = it.v.slip || 'other'; R.slips[it.lv + ':' + slip] = (R.slips[it.lv + ':' + slip] || 0) + 1;
+  P.slips = P.slips || {}; P.slips[it.lv + ':' + slip] = (P.slips[it.lv + ':' + slip] || 0) + 1;   /* which look-alike caught him, kept for the teacher's view (F-LOOP F7 reads it) */
+  R.sendBack = R.slips[it.lv + ':' + slip] >= 2;   /* the same mistake twice: the teaching for that mistake (F4 lands later in game-kit) */
+  if (!it.again) {   /* the same rope 2 later, then a new one like it 6 later */
+    const L = B.level(it.lv), inRun = new Set(R.q.filter(x => x.lv === it.lv).map(x => x.i)), fresh = L.items.map((_, i) => i).filter(i => i !== it.i && !inRun.has(i));
+    const j = fresh.length ? fresh[Math.floor(Math.random() * fresh.length)] : (it.i + 1) % L.items.length;
+    R.again.push({ at: R.k + 2, it: B.item(it.lv, it.i) }, { at: R.k + 6, it: B.item(it.lv, j), more: true });
+  }
+  /* review 3-4: the question stays up while he reads why */
+  const run = R, on = () => { if (R === run) { W.free(); const c = $('#card'); if (c) c.style.visibility = ''; setTimeout(() => { if (R === run) whenClear(next); }, 1300); } };
+  const line = it.v.why;
+  K.miss({ line, go: R.sendBack ? 'Show me how' : 'Row on', onGo: R.sendBack ? () => howTo(it, on, it.v) : on, howTo: R.sendBack ? null : (h) => { h.close(true); howTo(it, on, it.v); } });
+  save(); tag();
+}
+function whenClear(fn) { const t0 = Date.now(); (function wait() { if (!R) return; if ((W.logAhead() && Date.now() - t0 < 9000) || document.querySelector('.st-banner')) return setTimeout(wait, 150); fn(); })(); }
+/* THE SECOND JOB (FOCUS-TRAINING 2.1, review 1: it must be an academic answer): after a right rope, a crate floats down with a number.
+   He catches it only if it equals the answer he just steered to (6/8 for 3/4, 0.70 for 0.7, 9/4 for 2 1/4), and steers around a
+   look-alike (the rope's own wrong channels). No money: crates are cargo for the shul, counted and kept. */
+function sameAs(k) { let m;
+  if ((m = /^(\d+) (\d+)\/(\d+)$/.exec(k))) return (+m[1] * +m[3] + +m[2]) + '/' + m[3];
+  if ((m = /^(\d+)\/(\d+)$/.exec(k))) return +m[2] * 2 <= 24 ? (+m[1] * 2) + '/' + (+m[2] * 2) : null;
+  if ((m = /^\d+\.(\d+)$/.exec(k))) return m[1].length < 3 ? k + '0' : null;
+  return null; }
+function crate(it) { const right = it.v.right, eqv = sameAs(right), bad = it.keys.filter(k => k !== right);
+  const good = eqv && Math.random() < 0.55, label = good ? eqv : bad[Math.floor(Math.random() * bad.length)]; if (!label) return;
+  if (W.crate(label, good)) { R.crate = { label, right, good };
+    card('<div class="rv-q"><div class="rv-qt"><small>Crate coming</small><h2>Catch it only if it is ' + HP.nums(right) + '.</h2></div></div>');   /* the card names the crate job while it floats */
+    SP('Catch the crate only if it equals your answer.'); if (!P.crateTold) { P.crateTold = 1; hint('Steer into it, or steer around it: tap left or right.'); } } }
+function bumped(hit, good, label) { if (!R) return; const c = R.crate || { right: '' };
+  if (hit && good) { R.crates = (R.crates || 0) + 1; P.cargo = (P.cargo || 0) + 1; K.sound('game-sfx-sparkle', 0.5); S.banner('<b>Crate caught!</b> ' + HP.nums(label + ' = ' + c.right), true); }
+  else if (hit) { R.crateMiss = (R.crateMiss || 0) + 1; K.sound(SOUND.miss, 0.35); hint(label + ' is not ' + c.right + '. Skip that one.'); }
+  else if (good) hint(label + ' was ' + c.right + '. Catch it next time!');
+  else { R.skips = (R.skips || 0) + 1; S.banner('<b>Right! You let it go by.</b>', true); }
+  save(); tag(); }
+
+function finish() {
+  const r = R; R = null; cur = null; W.ride(false); W.rapids(false); W.clear(); K.music.stop();
+  const n = Math.max(1, r.asked), ok = r.right, need = Math.ceil(PASS * n / RUN), pass = ok >= need, st = ok >= n ? 3 : pass ? 2 : 1, old = P.lv[r.lv] || {};
+  P.lv[r.lv] = { pass: old.pass || pass, best: Math.max(old.best || 0, ok), stars: Math.max(old.stars || 0, st) };
+  if (pass && P.miss[r.lv]) P.miss[r.lv] = Math.max(0, P.miss[r.lv] - 2);
+  const today = new Date().toDateString(); if (!P.day || P.day.d !== today) P.day = { d: today, runs: 0 }; P.day.runs++;
+  const dayDone = P.day.runs >= DAY_RUNS;
+  save();
+  const L = B.level(r.lv), gear = GEAR.find(g => g.lv === r.lv && pass && !old.pass);
+  const html = '<h2>' + (pass ? 'You passed!' : 'Good run!') + '</h2>' + S.finish(st).replace('</b> on the River', '</b> ropes right') +
+    '<p class="rv-res">' + ok + ' of ' + n + ' ropes right on the first try' + (r.best >= 4 ? ' · best: ' + Math.min(r.best, n) + ' in a row' : '') + '.</p>' +
+    '<p class="rv-res2">' + (pass ? 'You passed ' + esc(L.name) + '. The boat goes on!' : 'Get ' + need + ' of ' + n + ' right to pass. Ride it again!') + '</p>' +
+    (r.rapids ? '<p class="rv-chal' + (r.rapids.won ? ' done' : '') + '">' + (r.rapids.won ? '✓ You got through the fast water.' : 'The fast water was too hard this time. Try again next run!') + '</p>' : '') +
+    (r.crates ? '<p class="rv-chal done">Crates for the shul: ' + r.crates + (r.skips ? ' · crates you let go by: ' + r.skips : '') + '</p>' : '') +
+    (dayDone && !FROM ? '<p class="rv-chal done">That is today’s river. Well done! Come back tomorrow.</p>' : '') +
+    (gear ? '<div class="rv-newgear"><small>You keep</small><b>' + esc(gear.name) + '</b><span>' + esc(gear.what) + '</span></div>' : '');
+  const end = () => endCard(r, html, pass, dayDone);
+  if (pass) { ui.innerHTML = ''; const pay = PAY[r.lv] || PAY.W4; K.payoff({ bg: PIC.title, focus: pay.focus, alt: pay.alt, who: pay.who,
+    line: STORY[r.lv] || 'You passed!', stars: st, go: 'Next', onDone: end }); }
+  else { K.sound(SOUND.miss, 0.5); end(); SP('Good run! Get ' + need + ' right to pass. Ride it again!'); }
+}
+function endCard(r, html, pass, dayDone) {
+  if (dayDone && !FROM) { ui.innerHTML = '<div class="rv-end"><div class="rv-endcard">' + html + '<div class="rv-endbtns">' + go('The river') + '</div></div></div>'; $('#go').onclick = map; return; }
+  const btns = FROM ? go('Back to the lesson') + '<button class="rv-plain" id="again">' + (pass ? 'Ride on' : 'Ride it again') + '</button>'
+    : go(pass ? 'Next' : 'Ride it again') + '<button class="rv-plain" id="tomap">The river</button>';
+  ui.innerHTML = '<div class="rv-end"><div class="rv-endcard">' + html + '<div class="rv-endbtns">' + btns + '</div></div></div>';
+  if (FROM) { $('#go').onclick = backToLesson; $('#again').onclick = () => start(pass ? nextLevel().id : r.lv); return; }
+  $('#go').onclick = () => pass ? map() : start(r.lv);
+  $('#tomap').onclick = map;
+}
+function backToLesson() { K.hush(); window.parent.postMessage('half-done', location.origin); }
+
+/* ---------- input: tap a channel, keys 1-3, arrows ---------- */
+addEventListener('keydown', e => {
+  const n = W ? W.lanes() : 0;
+  if (armed && n) { let l = -1; if (e.key === 'ArrowLeft') l = 0; else if (e.key === 'ArrowRight') l = n - 1; else if (e.key === 'ArrowUp' || e.key === 'ArrowDown') l = 1; else { const d = parseInt(e.key, 10); if (d >= 1 && d <= n) l = d - 1; }
+    if (l >= 0) { e.preventDefault(); choose(l); } return; }
+  if (R && (e.key === 'ArrowLeft' || e.key === 'ArrowRight') && W.steer(e.key === 'ArrowLeft' ? -1 : 1)) e.preventDefault();
+});
+$('#world').addEventListener('pointerdown', e => {
+  if (!R || !W) return;
+  if (armed) { const l = W.laneAt(e.clientX); if (l >= 0) choose(l); return; }
+  const b = W.boatScreen(); W.steer(e.clientX < (b ? b.x : innerWidth / 2) ? -1 : 1);
+});
+
+/* ---------- start ---------- */
+(async function () {
+  W = await createWorld($('#world'));
+  W.onPass(ok => passedRope(ok)); W.onBump(bumped);
+  W.onNear(() => { if (!cur || cur.ok != null) return; armed = true; cur.t0 = performance.now(); if (!P.taught) hint(cur.kind === 'pick' ? 'Tap the right number. The boat goes there.' : 'Tap the right place on the rope. The boat goes there.');
+    const it = cur, nudge = () => { if (cur !== it || it.ok != null || !R) return; if (!W.isPaused()) { SP(it.say); hint(it.kind === 'pick' ? 'Tap the right number.' : 'Tap the right place on the rope.'); } setTimeout(nudge, 12000); };
+    setTimeout(nudge, 12000); });
+  window.__river = { W, B, state: () => ({ R, cur: cur && { lv: cur.lv, i: cur.i, keys: W.keys(), kind: cur.kind }, armed, P, stage: S.state() }), choose, start, map, title };
+  document.body.classList.add('rv-ready');
+  const q = new URLSearchParams(location.search), want = B.level(q.get('lv') || '') || B.levels.find(l => l.skill === q.get('skill'));
+  if (want) { P.seen = true; save(); start(want.id); } else title();
+})();

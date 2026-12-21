@@ -225,6 +225,7 @@ export async function createYard(canvas) {
     s.renderOrder = miss ? 12 : 10; s.userData.base = miss ? [0.125, 0.05] : [0.5, 0.3]; s.scale.set(s.userData.base[0], s.userData.base[1], 1); return s; }
   /* a load: slabs fanned on edge, beams standing, blocks in a row; returns the group and its width */
   let QQ = false;
+  let NOTAG = false;   /* K8: no value tags over the piles (a '1' over his blocks reads as a number) */
   let BIG = 0;   /* Level K: bigger pieces, beams lying down (W.big) */
   function makeLoad(n, mark, want) {   /* want: the right load; then a place with too many has its extras marked to tumble off, too few has ghosts */
     const d = dig(n), r = want == null ? d : Array.isArray(want) ? want.slice() : dig(want), g = new THREE.Group(), fx = []; let x = 0;
@@ -246,7 +247,7 @@ export async function createYard(canvas) {
     for (let i = 0; i < cnt(2); i++) { const p = put('block', 2, i, mark && mark[2]); p.position.set(x + U / 2, U / 2, 0); x += U + 0.05; }
     span[2][1] = x;
     [['cube', 3], ['slab', 0], ['beam', 1], ['block', 2]].forEach(([kind, p]) => { if (!cnt(p)) return; const mid = (span[p][0] + span[p][1]) / 2;
-      const keep = want == null ? d[p] : Math.min(d[p], r[p]); if (keep) { const t = tag(kind, VAL[kind]);   /* a tag over the pieces that stay, clear of a +n marker (YARD-R15-FIX) */ const km = kind === 'slab' || kind === 'cube' || want == null || (BIG && kind === 'beam') ? mid : span[p][0] + keep * (U + 0.05) / 2; t.position.set(km, kind === 'cube' ? Math.min(3, cnt(3)) * (10 * U + 0.02) + 0.3 : kind === 'block' ? (want != null && r[p] > d[p] ? 0.72 : 0.5) : BIG && kind === 'beam' ? cnt(1) * (U + 0.03) + 0.3 : 10 * U + 0.3, 0.1); g.add(t); tags.push(t); }
+      const keep = want == null ? d[p] : Math.min(d[p], r[p]); if (keep && !NOTAG) { const t = tag(kind, VAL[kind]);   /* a tag over the pieces that stay, clear of a +n marker (YARD-R15-FIX) */ const km = kind === 'slab' || kind === 'cube' || want == null || (BIG && kind === 'beam') ? mid : span[p][0] + keep * (U + 0.05) / 2; t.position.set(km, kind === 'cube' ? Math.min(3, cnt(3)) * (10 * U + 0.02) + 0.3 : kind === 'block' ? (want != null && r[p] > d[p] ? 0.72 : 0.5) : BIG && kind === 'beam' ? cnt(1) * (U + 0.03) + 0.3 : 10 * U + 0.3, 0.1); g.add(t); tags.push(t); }
       if (want != null && r[p] > d[p]) {   /* missing: a bright marker over the outlines, the piece and +n (RULES 15: what is missing is seen) */
         const gx = kind === 'cube' ? span[p][1] - 5 * U : kind === 'slab' ? span[p][1] - 0.3 : span[p][0] + (d[p] + (r[p] - d[p]) / 2) * (U + 0.05);
         const m = tag(kind, '+' + (r[p] - d[p]), true); m.position.set(BIG && kind === 'beam' ? mid : gx, kind === 'block' ? 0.3 : BIG && kind === 'beam' ? U / 2 + d[p] * (U + 0.03) : 5 * U, 0.35);   /* on the outline itself, in front */ m.userData.y0 = m.position.y; g.add(m); tags.push(m); fx.push({ o: m, k: 'mark' }); } });
@@ -283,7 +284,11 @@ export async function createYard(canvas) {
     if (hot === 'wrong') { const tw = Math.min(284, x.measureText(text).width); x.strokeStyle = '#c0392b'; x.lineWidth = 10; x.lineCap = 'round'; x.beginPath(); x.moveTo(160 - tw / 2 - 6, 80); x.lineTo(160 + tw / 2 + 6, 72); x.stroke(); }   /* YARD-CS3-FIX2: his wrong number, crossed out on the wagon's own sign (RULES 15) */   /* big loads (754,320; '1: 754,320') fit the board */
     const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, depthTest: false })); s.scale.set(1.5, 0.66, 1); s.renderOrder = 9; return s; }
 
-  let pay = null;   /* the finale's payoff (payoff()) */
+  let pay = null, fin = null;   /* the finale's prize (finaleStep) and its payoff (payoff()) */
+  function finMake(kind) { if (kind !== 'stone') return kind === 'cart' ? paint('game-e5-little-cart', 2.4, 1) : paint('game-e5-mule', 2.6, 997 / 921, true);   /* the mule turned to face left: it comes in from the right, in open ground (the treadwheel stands on the left) */
+    const g = new THREE.Group(), st = box(2.2, 1.0, 1.9, stoneM); st.position.y = 0.5; g.add(st);   /* the great stone: the gate's own dressed stone, bigger, on a rope from the crane */
+    [-0.6, 0.6].forEach(x => { const r = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 1.6, 6), ropeM); r.position.set(x * 0.7, 1.6, 0); r.rotation.z = -x * 0.5; g.add(r); });
+    const up = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 20, 6), ropeM); up.position.y = 2.3 + 10; g.add(up); return g; }
   let wagons = [];   /* { g, n, load, x, tx, board } */
   function clearWagons() { wagons.forEach(w => scene.remove(w.g)); wagons = []; }
   const LANE = { 1: [0], 2: [-2.7, 2.7], 3: [-4.6, 0, 4.6], 4: [-5.7, -1.9, 1.9, 5.7] };
@@ -305,7 +310,7 @@ export async function createYard(canvas) {
     else if (L.userData.w * s > room) L.scale.x = room / L.userData.w;   /* The Quarry: smaller all over, never squeezed (a cube stays a cube) */ cg.add(L); w.load = L;
     L.userData.tags.forEach(t => t.scale.set(t.userData.base[0] / L.scale.x, t.userData.base[1] / L.scale.y, 1));
   }
-  function relabel(i, text, hot) { const w = wagons[i]; if (!w || !w.board) return; const sc = w.board.scale.clone(), at = w.board.position.clone(); w.g.remove(w.board); w.board = board(text, hot); if (hot === 'wrong') w.wrongSeen = true; w.board.scale.copy(sc); w.board.position.copy(at);   /* YARD-K review: keep the sign where it hung (it was moved onto the load) */ w.g.add(w.board); }
+  function relabel(i, text, hot) { const w = wagons[i]; if (!w) return; if (!w.board) { w.board = board(String(text)); w.board.position.set(0, 0.5, 0.85); if (tallNow() && TALL[wagons.length]) w.board.scale.set(2.4, 1.05, 1); w.g.add(w.board); }   /* K8: a wagon with no sign gets one after a miss */ const sc = w.board.scale.clone(), at = w.board.position.clone(); w.g.remove(w.board); w.board = board(text, hot); if (hot === 'wrong') w.wrongSeen = true; w.board.scale.copy(sc); w.board.position.copy(at);   /* YARD-K review: keep the sign where it hung (it was moved onto the load) */ w.g.add(w.board); }
 
   /* ---------- particles: dust and gold sparkle ---------- */
   function dotTex(rgb) { const c = document.createElement('canvas'); c.width = c.height = 32; const x = c.getContext('2d'); const g = x.createRadialGradient(16, 16, 0, 16, 16, 15); g.addColorStop(0, 'rgba(' + rgb + ',1)'); g.addColorStop(1, 'rgba(' + rgb + ',0)'); x.fillStyle = g; x.fillRect(0, 0, 32, 32); return new THREE.CanvasTexture(c); }
@@ -407,8 +412,9 @@ export async function createYard(canvas) {
     /* the new quarter's houses rise (or sink at a new run) */
     quarter.forEach(q => { const want = q.on ? 1 : 0; if (Math.abs(q.s - want) > 0.002) { q.s += (want - q.s) * Math.min(1, raw * 1.6); q.g.scale.y = Math.max(0.001, q.s); if (!q.on && q.s < 0.01) q.g.visible = false; } });
     /* M3 review 3 (story): a finale's payoff in the world: the little cart or the mule crosses the yard before the gate; the cornerstone comes down onto the gate's corner */
+    if (fin) { const o = fin.o; if (fin.ty != null) o.position.y += (fin.ty - o.position.y) * Math.min(1, raw * 2); if (fin.tx != null) { const dx = fin.tx - o.position.x; o.position.x += dx * Math.min(1, raw * 2); o.position.y = Math.abs(dx) > 0.05 ? Math.abs(Math.sin(t * 9)) * 0.06 : 0; } }
     if (pay) { pay.t += raw; const e = Math.min(1, pay.t / pay.dur), k = e * e * (3 - 2 * e);
-      if (pay.stone) { pay.o.position.y = pay.y0 + (pay.y1 - pay.y0) * k; pay.o.rotation.y = (1 - k) * 1.2; if (e >= 1 && !pay.hit) { pay.hit = true; dust(-2.25, 0.5, -9, 24); kick = 0.5; } }
+      if (pay.stone) { pay.o.position.y = pay.y0 + (pay.y1 - pay.y0) * k; if (e >= 1 && !pay.hit) { pay.hit = true; pay.o.children.slice(1).forEach(c => { c.visible = false; }); dust(0, 0.5, -8.2, 30); kick = 0.6; } }   /* landed: the ropes let go */
       else { pay.o.position.x = pay.x0 + (pay.x1 - pay.x0) * k; pay.o.position.y = Math.abs(Math.sin(pay.t * 9)) * 0.06; }
       if (e >= 1 && (!pay.stone || pay.t > pay.dur + 8)) { scene.remove(pay.o); pay = null; } }
     wagons.forEach(w => { const dx = w.tx - w.x; w.x += dx * Math.min(1, raw * 2.4); w.g.position.x = w.x; if (w.tz != null) { w.z += (w.tz - w.z) * Math.min(1, raw * 2.4); w.g.position.z = w.z; } (w.g.userData.wheels || []).forEach(wh => { wh.rotation.y += 0; wh.rotation.z = -w.x / 0.5; }); });
@@ -490,6 +496,7 @@ export async function createYard(canvas) {
        and the Gate Raising is Erev Pesach at sunset: dusk(k), k = 0..1 how far the gate is raised */
     day(name) { DAY = DAYS[name] || DAYS.B; this.dusk(duskK); },
     big(k) { BIG = k || 0; },
+    noTags(on) { NOTAG = !!on; },
     quarry(on) { QQ = !!on; },   /* The Quarry: on a phone the wagon sits higher, clear of the four-piece panel */   /* Level K: the load's scale (0: normal) */
     dusk(k) { const D = DAYS.dusk, b = DAY, c = (x, y) => new THREE.Color(x).lerp(new THREE.Color(y), k);
       skyU.top.value.copy(c(b.top, D.top)); skyU.hor.value.copy(c(b.hor, D.hor)); skyU.glow.value.copy(c(b.glow, D.glow));
@@ -505,10 +512,14 @@ export async function createYard(canvas) {
     /* the Gate Raising: piers up, the arch stones next (on), or the everyday gate with its lintel (off); never while stones are laid */
     archMode(on) { archPic.visible = false; gateTo(0); ARCHON = !!on; slots = on ? PIER.concat(ARCH) : LINTEL; if (!on) { walk = null; family.position.set(2.6, 0, -11.4); } },
     keyIn() { return slots === LINTEL ? false : laid.length >= slots.length; },
-    payoff(kind) { if (pay) scene.remove(pay.o); pay = null;
-      if (kind === 'stone') { const o = box(1.6, 0.9, 1.9, stoneTop); o.position.set(-2.25, 9, -9); scene.add(o); pay = { o, stone: true, t: 0, dur: 3.4, y0: 9, y1: 0.85 }; return; }   /* the cornerstone comes down onto the gate's corner */
-      const cart = kind === 'cart', o = paint(cart ? 'game-e5-little-cart' : 'game-e5-mule', cart ? 2.4 : 2.6, cart ? 1 : 997 / 921); o.position.set(cart ? 7 : -7, 0, -6); scene.add(o);
-      pay = { o, t: 0, dur: 5, x0: cart ? 7 : -7, x1: cart ? -7 : 7 }; },   /* the cart's shaft leads it left; the mule faces right */
+    /* M3 review 4 (suspense): during a finale the prize comes closer with each right order: the little cart rolls in from the right, the mule from the left,
+       the cornerstone comes down on its rope over the gate's corner; payoff() then finishes it */
+    finaleStep(kind, k) { k = Math.max(0, Math.min(1, k)); if (!fin || fin.kind !== kind) { this.finaleClear(); fin = { kind, o: finMake(kind) }; scene.add(fin.o); if (kind === 'stone') { fin.o.position.set(0, 12, -8.2); } else { fin.o.position.set(14, 0, -6); } }
+      const far = tallNow() ? 6 : 9.5, near = tallNow() ? 2.6 : 4.6; if (kind === 'stone') fin.ty = tallNow() ? 2.6 - 1.9 * k : 2.2 - 1.3 * k; else fin.tx = far - (far - near) * k; },   /* the stone hangs between the piers, under the order card */   /* in view on a Chromebook and a phone: the stone hangs over the gate's corner, lower with each right order */
+    finaleClear() { if (fin) scene.remove(fin.o); fin = null; if (pay) scene.remove(pay.o); pay = null; },
+    payoff(kind) { if (!fin || fin.kind !== kind) this.finaleStep(kind, 1); const o = fin.o; fin = null; if (pay) scene.remove(pay.o); pay = null;
+      if (kind === 'stone') { pay = { o, stone: true, t: 0, dur: 2.6, y0: o.position.y, y1: 0.4 }; return; }
+      pay = { o, t: 0, dur: 6, x0: o.position.x, x1: -8 }; },   /* both cross to the left */   /* the cart's shaft leads it left; the mule faces right */
     walkIn() { archPic.visible = true; laid.forEach(l => { l.m.visible = false; }); family.position.set(1.2, 0, -12.6); walk = { t: 0, leg: 1.5, path: [[1.2, -12.6], [0, -10.6], [0, -7.4], [0.9, -5.6]] }; },
     zoom(on) { zoomK = on ? 1.9 : 1; if (!on) combo = 0; }, trick() { startTrick(); }, onTrick(f) { onTrick = f; }, zooming() { return zoomK > 1; },
     lay(gold, key) { const i = laid.length; if (i >= slots.length) return; if (slots !== LINTEL && i === slots.length - 1) { if (!key) return; gold = true; }   /* the keystone only on the winning load, always gold */ const m = setStone(i, gold); if (nextBounce && laid.length) { laid[laid.length - 1].b = 1; nextBounce = 0; } const s = slots[i]; sparkle(s.x, s.y + 0.4, -9 + 1); return m; },

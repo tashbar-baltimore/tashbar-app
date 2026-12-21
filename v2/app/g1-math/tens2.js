@@ -15,7 +15,7 @@
     why: n + ' is ' + Math.floor(n / 10) + ' trays and ' + n % 10 + ' figs.' }; };
   var I = {
     read: function () { var p = two(); return { kind: 'pad', n: p[0] * 10 + p[1], max: 2, say: 'How many figs? Tens, then ones.', show: TR(p[0], p[1]), short: p[0] + ' trays ' + p[1], why: 'Count the trays by tens, then the ones. ' + tWhy(p[0], p[1]) }; },
-    build: function () { var p = two(); return build(p[0] * 10 + p[1]); },
+    build: function () { var p = two(); while (p[0] + p[1] > 12) p = two(); return build(p[0] * 10 + p[1]); },   /* at most 12 pieces to pack (audit 2026-12-20: 98 took 17 taps); the other questions keep every digit */
     /* how many tens in n? (the ones digit and n itself are the choices he mixes up) */
     tensIn: function () { var p = two(), n = p[0] * 10 + p[1];
       return G4.shuf({ kind: 'pick', say: 'How many tens are in ' + n + '?', show: BG(String(n)), opts: [String(p[0]), String(p[1]), String(n)], right: 0, n: String(p[0]), short: 'tens in ' + n,

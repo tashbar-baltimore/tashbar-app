@@ -1,116 +1,84 @@
-/* v2/app/g2-math/num2.js: Grade 2 Math, Unit 7 (odd/even and arrays), Lesson 2, from 1.0 MATH.NUM (Grade 2 "Arrays and repeated addition").
-   I can find the total in an array by adding equal rows. Builds on Lesson 1 (equal pairs) and Unit 2 (adding within 100).
-   Story: setting up shtenders in rows in the beis medrash. Counters are drawn as the math model; scenes come from the library. Same order of parts as every lesson (STANDARD.md). */
+/* v2/app/g2-math/num2.js: Level 2 Math, arrays: rows that are the same (MATH.OPS.L03.04, Grade 2 "Arrays and repeated addition").
+   I can find how many in rows that are the same. Builds on num1 (pairs: two rows that match) and fact1 (adding to 20).
+   Teach, practice, deepen (docs/TEACH-PRACTICE-DEEPEN.md 1b, seat L-23 2026-12-20): the lesson teaches and checks; The Sky Bridges does
+   the practice. The world of the unit (num1, num2, times0, share0): Zeidy's farm stand.
+   He sets apples on the stand in rows, one row at a time, so every row has the same number:
+     3 rows of 4: 4, 8, 12. 4 + 4 + 4 = 12.  Look down: 4 columns of 3. 3 + 3 + 3 + 3 = 12. The same 12 apples.
+   Plain words (HoS 2026-12-20): "row" and "column" are the words the lesson teaches, shown first on the apples.
+   The mistake taught head-on: he adds the number of rows and the number in a row (3 rows of 4 = 7).
+   Teach it again another way (L.reteach): he makes the rows himself on a grid (kind arr), then adds the rows.
+   Game half: The Sky Bridges (games/half.js, MATH.OPS.L03.04). */
 (function () {
-  var R = PV.rnd;
-  var PIC = { scene: '/pics/core-math-ops0406-today.webp', zaidy: '/pics/core-f-cast-zaidy.webp', chaim: '/pics/core-f-cast-chaim.webp', avi: '/pics/core-f-cast-avi.webp', naftali: '/pics/core-f-cast-naftali.webp', eli: '/pics/core-f-cast-eli.webp' };
-  var rep = function (c, r) { return Array.apply(null, Array(r)).map(function () { return c; }).join(' + '); };
-  var A = function (r, c) { return '<div class="partshow">' + PV.toks(0, { r: r, c: c }) + '</div>'; };
-  var rc = function (lo, hi) { var r = R(lo, hi), c = R(2, 5); if (r === c) c = c === 5 ? 4 : c + 1; return [r, c]; };
+  var R = PV.rnd, BG = G1M.big;
+  /* r rows of c on the stand's table, row after row (stand-in scene g1-harvest-market-bg until L23-FARM) */
+  var grid = function (r, c) { var g = [], x0 = 50 - (c - 1) * 4.6; for (var i = 0; i < r; i++) for (var j = 0; j < c; j++) g.push([x0 + j * 9.2, 44 + i * 10.6]); return g; };
+  var APPLE = ['/pics/kabc-pic-apple.webp'];
+  var BOX = { src: '/pics/kabc-pic-apple.webp', x: 91, y: 82, w: 10, label: 'the apple barrel: put one row', cue: 'Tap the apple to put a row.' };
+  var rows = function (o) { o.kind = 'scene'; o.frame = true; o.pname = 'apple'; o.slots = grid(o.r, o.c); o.pieces = APPLE; o.size = 5; o.pile = BOX; o.step = o.c; o.gname = 'row'; return o; };   /* one tap puts a whole row: he adds the rows (fresh review 2026-12-20) */
+  var rc = function () { var r, c; do { r = R(2, 5); c = R(2, 5); } while (r === c || (r === 3 && c === 4)); return [r, c]; };   /* never a square (rows and columns would look the same), never the shown 3 rows of 4 */
+  var sum = function (k, t) { var a = []; for (var i = 0; i < t; i++) a.push(k); return a.join(' + '); };
+  var rowWhy = function (r, c) { return r + ' rows of ' + c + ': ' + sum(c, r) + ' = <b>' + (r * c) + '</b>.'; };
+  /* he puts r rows of c, writes how many, then picks the add that fits the rows */
   var I = {
-    rows: function () { var p = rc(2, 5); return { kind: 'pad', act: 'rows', n: p[0], say: 'How many <em>rows</em>? Rows go across.', show: A(p[0], p[1]), short: 'rows in ' + p[0] + ' by ' + p[1], why: 'Count the rows going across: <b>' + p[0] + '</b>.' }; },
-    each: function () { var p = rc(2, 5); return { kind: 'pad', act: 'onerow', n: p[1], say: 'How many in <em>each row</em>?', show: A(p[0], p[1]), short: 'in each row', why: 'Count one row: <b>' + p[1] + '</b>.' }; },
-    total: function (lo, hi) { var p = rc(lo || 2, hi || 4), n = p[0] * p[1]; return { kind: 'pad', act: 'addrows', n: n, say: 'Add the rows. How many in all?', show: A(p[0], p[1]), short: p[0] + ' rows of ' + p[1],
-      why: rep(p[1], p[0]) + ' = <b>' + n + '</b>.' }; },
-    match: function () { var p = rc(2, 5), r = p[0], c = p[1], right = rep(c, r), M = [[r + 1, r - 1], [r + 1, r + 2], [r - 1, r - 2]].filter(function (m) { return m[0] >= 2 && m[1] >= 2; }), m = M[R(0, M.length - 1)], opts = [right, rep(c, m[0]), rep(c, m[1])];   /* one row too many or too few, both ways, so the right one is not always the middle (MISTAKES 3e) */
-      opts = opts.sort(function () { return Math.random() - .5; }); return { kind: 'pick', say: 'Which adding matches the rows?', show: A(r, c), opts: opts, right: opts.indexOf(right), n: right, short: r + ' rows of ' + c,
-      why: r + ' rows of ' + c + ': <b>' + right + '</b>.' }; },
-    build: function (lo) { var p = rc(lo || 2, 5); return { kind: 'arr', r: p[0], c: p[1], ansText: p[0] + ' rows of ' + p[1], say: 'Make <em>' + p[0] + ' rows of ' + p[1] + '</em>.', short: 'make ' + p[0] + ' rows of ' + p[1],
-      why: 'Go down ' + p[0] + ' rows. Go across ' + p[1] + '. Tap that circle.' }; }
+    build: function (p) { p = p || rc(); var r = p[0], c = p[1];
+      var it = rows({ op: '+', a: 0, b: r * c, n: r * c, r: r, c: c, say: 'Put ' + r + ' rows of ' + c + ' apples.', qsay: r + ' rows of ' + c + '. How many apples?', cue: 'Each row gets ' + c + '.', short: r + ' rows of ' + c, why: rowWhy(r, c) });
+      return it; },
+    /* the add that fits: the rows (c, r times); the wrong ones are the real slips */
+    pickAdd: function (p) { p = p || rc(); var r = p[0], c = p[1], it = I.build(p);
+      it.then = { keepScene: { op: '+', a: 0, b: r * c, slots: it.slots, pieces: APPLE, size: it.size, frame: true }, kind: 'pick', say: r + ' rows of ' + c + '. Which adding matches the rows?',
+        opts: [sum(c, r), sum(r, r), r + ' + ' + c], right: 0, n: sum(c, r), short: 'add for ' + r + ' rows of ' + c, why: 'Each row has ' + c + '. There are ' + r + ' rows: ' + sum(c, r) + '.' };
+      return it; },
+    /* columns: the same apples, counted down */
+    cols: function (p) { p = p || rc(); var r = p[0], c = p[1];
+      return rows({ op: '+', a: 0, b: r * c, n: r, r: r, c: c, say: 'Put ' + r + ' rows of ' + c + ' apples.', qsay: 'Look down a column. How many apples in it?', short: 'column of ' + r, why: 'Each column has ' + r + ' apples, one from each row. ' + sum(r, c) + ' = ' + (r * c) + '.' }); },
+    story: function () { var p = rc(), r = p[0], c = p[1], nm = ['Avi', 'Shmuli', 'Dovid'][R(0, 2)];
+      return rows({ op: '+', a: 0, b: r * c, n: r * c, r: r, c: c, say: nm + ' sets ' + r + ' rows. Each row has ' + c + '. Put them.', qsay: nm + ' sets ' + r + ' rows of ' + c + '. How many apples?', short: 'story ' + r + ' x ' + c, why: rowWhy(r, c) }); },
+    /* the usual mistake (check): rows + the number in a row */
+    oops: function () { var p = rc(), r = p[0], c = p[1], nm = ['Eli', 'Chaim', 'Naftali'][R(0, 2)];
+      return { keepScene: { op: '+', a: 0, b: r * c, slots: grid(r, c), pieces: APPLE, size: 5, frame: true }, kind: 'pick', say: nm + ' says ' + r + ' rows of ' + c + ' is ' + (r + c) + '. What went wrong?',
+        opts: ['He did ' + r + ' + ' + c + '.', 'He counted one row two times.', 'He counted ' + (r + 1) + ' rows, not ' + r + '.'],   /* decoys that can never make r + c (fresh review) */ right: 0, n: r + ' + ' + c,
+        short: 'oops ' + r + ' x ' + c, why: 'Add the rows: ' + sum(c, r) + ' = <b>' + (r * c) + '</b>, not ' + r + ' + ' + c + '.' }; }
   };
   var LEVELS = [
-    { name: 'Level 1: rows', n: 4, gen: function (k) { return [I.rows, I.each, function () { return I.total(2, 3); }, I.rows][k](); } },
-    { name: 'Level 2: add the rows', n: 4, gen: function (k) { return [I.match, function () { return I.build(2); }, function () { return I.total(3, 4); }, function () { return I.build(3); }][k](); } },
-    { name: 'Level 3: bigger arrays', n: 4, gen: function (k) { return [function () { return I.build(3); }, function () { return I.total(4, 5); }, I.match, function () { return I.total(4, 5); }][k](); } }
+    { name: 'Rows', n: 2, gen: function (k) { return k ? I.pickAdd() : I.build(); } },
+    { name: 'Columns', n: 2, gen: function () { return I.cols(); } },
+    { name: 'Stories', n: 2, gen: function () { return I.story(); } }
   ];
-  var checkSet = function () { return [I.rows(), I.build(2), I.build(3), I.total(3, 5), I.each(), I.total(2, 5)]; };
-
-  var S = [];
-  S.push({ id: 'hook', sec: 'warm', label: 'Rows of shtenders', run: function (sc) {
-    PV.show(sc, STAGE.say('Look at the <em>rows</em> of shtenders!') +
-      '<div class="scene"><img src="' + PIC.scene + '" alt="Boys look down long rows of shtenders in a beis medrash"><div class="side">' +
-      '<p>Each row has the same number.</p><p>How many in all?</p><p>Do we count one by one?</p></div></div>');
-    PV.next('Let\'s see');
+  var uniq = function (mk) { var set, t = 0, k; do { set = mk(); k = set.map(function (x) { return (String(x.short).match(/\d+/g) || []).join(','); }); t++; } while (t < 60 && k.some(function (x, i) { return k.indexOf(x) !== i; })); return set; };
+  var checkSet = function () { return uniq(function () { return [I.build(), I.cols(), I.oops(), I.pickAdd(), I.build(), I.story()]; }); };   /* no array twice in a set (fresh review) */
+  var S = [], box = { stars: 1 };
+  S.push({ id: 'hook', sec: 'warm', label: 'Today', run: function (sc) {
+    PV.show(sc, STAGE.say('Today: apples in <em>rows</em>.') + '<p class="hline">Zeidy wants every row the same. How many apples in all?</p>');
+    PV.next('Let\'s start');
   } });
-  S.push({ id: 'hookb', sec: 'warm', label: 'Rows of shtenders', run: function (sc) {
-    PV.ask(sc, { kind: 'pick', say: 'Just look. Which has more counters?', show: '<div class="partrow">' + PV.toks(0, { r: 3, c: 3 }) + '<span style="width:30px"></span>' + PV.toks(0, { r: 2, c: 3 }) + '</div>', opts: ['the left one', 'the right one', 'They are the same'], keep: true, right: 0, n: 'the left one',
-      why: 'Same rows of 3. The left one has one more row.', pay: 'One more row means more!' }, 'learn', PV.go);
+  /* warm-up: add the same number again (fact1, num1) */
+  S.push({ id: 'review1', sec: 'warm', label: 'Warm-up', run: function (sc) { var d = R(3, 5);
+    PV.ask(sc, { kind: 'pad', n: 3 * d, max: 2, say: 'Warm-up. ' + d + ' + ' + d + ' + ' + d + ' = ?', show: BG(d + ' + ' + d + ' + ' + d + ' = ?'), short: d + ' + ' + d + ' + ' + d, why: d + ' + ' + d + ' = ' + (2 * d) + '. ' + (2 * d) + ' + ' + d + ' = <b>' + (3 * d) + '</b>.' }, 'learn', PV.go); } });
+  S.push({ id: 'teach1', sec: 'learn', label: 'Watch me', run: function (sc) {
+    PV.sceneDemo(sc, 'Watch me put <em>3 rows of 4</em>.', rows({ a: 0, r: 3, c: 4, end: 'Your turn! I will help' }), [
+      { put: 4, line: 'Row 1: 4 apples.' }, { put: 4, line: 'Row 2: 4 more. That is 8.' },
+      { put: 4, line: 'Row 3: 4 more. That is 12.' }, { line: '4 + 4 + 4 = <b>12</b>.' }]);
   } });
-  S.push({ id: 'review1', sec: 'warm', label: 'Warm-up', run: function (sc) {
-    PV.ask(sc, { kind: 'pad', n: 15, say: 'Warm-up! What is 5 + 5 + 5?', show: '<div class="num" style="text-align:center">5 + 5 + 5 = <span style="color:#e0452b">?</span></div>', why: '5, 10, <b>15</b>.', pay: '15!' }, 'learn', PV.go);
+  S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { var it = I.build(); PV.nextHint = ['Add one row at a time: ' + it.c + ', ' + (2 * it.c) + ' ...', false]; PV.ask(sc, it, 'learn', PV.go); } });
+  S.push({ id: 'teach2', sec: 'learn', label: 'Watch me', run: function (sc) {
+    PV.sceneDemo(sc, 'Now look <em>down</em>.', rows({ a: 0, r: 3, c: 4, end: 'Your turn! I will help' }), [
+      { put: 12, line: 'The same 12 apples.' }, { line: 'Look down. That is a column. It has 3 apples.' },
+      { line: 'There are 4 columns: 3 + 3 + 3 + 3.' }, { line: 'That is <b>12</b> too. The same apples!' }]);
   } });
-  S.push({ id: 'review2', sec: 'warm', label: 'Warm-up', run: function (sc) {
-    PV.ask(sc, (function (it) { it.say = 'Warm-up! ' + it.say; it.pay = 'Even numbers end in 0, 2, 4, 6, 8!'; return it; })(PV.oeAll('even', 12, 11, 99)), 'learn', PV.go);
-  } });
-  var worked = function (sc, title, body, notes, end) {
-    var k = 0;
-    PV.show(sc, STAGE.say(title) + body + '<ul class="steps">' + notes.map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ul>');
-    var mark = function () { var li = PV.$$('.steps li')[k]; if (li) { li.classList.add('on'); STAGE.speak(li.innerHTML); }
-      if (k < notes.length - 1) PV.next('Show me', function () { k++; mark(); }); else { var ul = PV.$$('.steps')[0]; if (ul) ul.insertAdjacentHTML('afterend', '<div class="hpoint">' + end + '</div>'); else PV.fb('ok', end, false); PV.next(); var nb = document.getElementById('next'); if (nb && nb.scrollIntoView) nb.scrollIntoView({ block: 'nearest' }); } };   /* rule 14: the end of the worked example in its own box (no label: it is often the answer); Next scrolls into view when the screen is tall (FIX3-C review) */
-    mark();
-  };
-  S.push({ id: 'teach1', sec: 'learn', label: 'Learn: rows', run: function (sc) {
-    worked(sc, 'An <em>array</em> has equal rows.', A(3, 4), ['Rows go across.', 'Count the rows: 3.', 'Each row has 4.'], '3 rows of 4.');
-  } });
-  S.push({ id: 'teach2', sec: 'learn', label: 'Learn: add the rows', run: function (sc) {
-    worked(sc, 'Add the rows to find <em>all</em>.', A(3, 4), ['Row 1: 4.', 'Row 2: 4 more. 4 + 4 = 8.', 'Row 3: 4 more. 8 + 4 = 12.'], '4 + 4 + 4 = 12.');
-  } });
-  S.push({ id: 'teach3', sec: 'learn', label: 'Learn: write it', run: function (sc) {
-    worked(sc, 'Write it as <em>adding</em>.', A(2, 5), ['2 rows of 5.', 'Write 5 for each row.', '5 + 5 = 10.'], 'One number for each row.');
-  } });
-  S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Go down 2 rows. Then across 4.', false]; var it = I.build(2); it.r = 2; it.c = 4; it.ansText = '2 rows of 4'; it.say = 'Make <em>2 rows of 4</em> with me.'; it.why = 'Go down 2 rows. Go across 4. Tap that circle.'; PV.ask(sc, it, 'learn', PV.go); } });
-  S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['Add one number for each row.', true];
-    PV.ask(sc, { kind: 'who', say: 'How many in all? Who\'s right?', show: A(2, 5),
-      opts: [{ name: 'Avi', say: '2 + 5 = 7', pic: PIC.avi }, { name: 'Eli', say: '5 + 2 = 7', pic: PIC.eli }, { name: 'Chaim', say: '5 + 5 = 10', pic: PIC.chaim }], right: 2,
-      why: 'Add the rows: 5 + 5. Not 2 + 5. Eli added the same 2 numbers.', pay: 'Chaim added the rows!' }, 'learn', PV.go);
-  } });
-  S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Count the rows. Write that many numbers.', true]; PV.ask(sc, I.match(), 'learn', PV.go); } });
-  S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.ask(sc, I.total(2, 3), 'learn', PV.go); } });
-  S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
-  /* the big moment: set up shtenders for three shiurim, then count them by adding rows */
-  var ORD = [[3, 4, 'Mishnayos shiur'], [5, 2, 'Chumash shiur'], [4, 4, 'Gemara shiur'], [3, 3, 'Halacha shiur'], [2, 5, 'Navi shiur']], oi = 0;
-  S.push({ id: 'big', sec: 'build', label: 'Set up the shtenders', run: function bigRun(sc) {
-    var o = ORD[oi], r = o[0], c = o[1], n = r * c; window.__big = { ask: true }; STAGE.item();
-    var it = { kind: 'arr', r: r, c: c, ansText: r + ' rows of ' + c, say: o[2] + ': set up <em>' + r + ' rows of ' + c + '</em>.', why: 'Go down ' + r + ' rows. Go across ' + c + '. Tap that circle.', pay: 'Set up!' };
-    PV.ask(sc, it, 'learn', function (ok) { if (!ok) { bigRun(sc); return; }
-      PV.ask(sc, { kind: 'pad', act: 'addrows', n: n, say: 'How many shtenders? Add the rows.', show: A(r, c), why: rep(c, r) + ' = <b>' + n + '</b>.', pay: n + ' shtenders!' }, 'learn', function () {
-        PV.log.product.push({ who: o[2], slip: r + ' rows of ' + c + ' = ' + n }); oi++; if (oi < ORD.length) bigRun(sc); else PV.go(); });
-    }, { head: '<p style="margin:0 0 4px;font-weight:800;color:#b5651d">Shiur ' + (oi + 1) + ' of ' + ORD.length + '</p>' });
-  } });
-  S.push({ id: 'big2', sec: 'build', label: 'Set up the shtenders', run: function (sc) {
-    PV.ask(sc, { kind: 'pick', say: 'Of these three, which needs the most?', show: '<div class="partrow">' + ORD.slice(0, 3).map(function (o) { return '<div style="text-align:center">' + PV.toks(0, { r: o[0], c: o[1] }) + '<p style="margin:2px 0;font-weight:800">' + o[2].split(' ')[0] + '</p></div>'; }).join('<span style="width:20px"></span>') + '</div>', opts: ORD.slice(0, 3).map(function (o) { return o[2]; }), right: 2, n: 'Gemara shiur',
-      why: '12, 10 and 16. The Gemara shiur has <b>16</b>.', pay: 'The Gemara shiur!' }, 'learn', PV.go);
-  } });
-  S.push({ id: 'oops', sec: 'build', label: 'What went wrong?', run: function (sc) {
-    PV.ask(sc, { kind: 'pick', say: 'Naftali got 9. What went wrong?', show: '<div class="guide" style="justify-content:center"><img src="' + PIC.naftali + '" alt="Naftali">' + A(4, 3) + '</div><p style="text-align:center;font-size:28px;font-weight:800;margin:4px 0">3 + 3 + 3 = 9</p>',
-      opts: ['He missed a row.', 'He should add 4 + 3.', 'The rows are not equal.'], right: 0, n: 'missed a row',
-      why: 'There are 4 rows, not 3. Add 3 four times.', pay: 'Count every row!' }, 'learn', function () {
-      PV.ask(sc, { kind: 'pad', act: 'addrows', n: 12, say: 'Fix it. Add all 4 rows.', show: A(4, 3), why: '3 + 3 + 3 + 3 = <b>12</b>.', pay: '12!' }, 'learn', PV.go);
+  S.push({ id: 'we2', sec: 'together', label: 'Together', run: function (sc) { var it = I.cols(); PV.nextHint = ['A column goes down. Count the apples in it.', false]; PV.ask(sc, it, 'learn', PV.go); } });
+  S.push({ id: 'practice', sec: 'practice', label: 'Your turn', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
+  G4.checkScreen(S, checkSet, box);
+  G4.done(S, { say: 'I can find how many in <em>rows</em>!', pic: '/pics/apple-barrels-orchard.webp', alt: 'Wooden barrels full of red apples in an apple orchard', title: 'Zeidy\'s stand is full', home: 'Put spoons in 3 rows of 5. How many spoons?' }, box);
+  /* TEACH IT AGAIN, ANOTHER WAY (TEACH-PRACTICE-DEEPEN 1, F3): the first teaching put the apples row by row for him; now he makes the
+     rows on a grid himself (tap the last square), then adds the rows. Then back to a new check. */
+  var reteach = function (sc, back) {
+    PV.show(sc, STAGE.say('Let\'s do it <em>another way</em>.') + '<p class="hline">Make the rows on the grid. Then add the rows.</p>');
+    PV.next('Show me', function () { var p = rc(), r = p[0], c = p[1];
+      PV.nextHint = ['Go down ' + r + ' rows. Go across ' + c + '. Tap that circle.', false];
+      PV.ask(sc, { kind: 'arr', r: r, c: c, ansText: r + ' rows of ' + c, say: 'Make <em>' + r + ' rows of ' + c + '</em>.', short: 'make ' + r + ' rows of ' + c, why: 'Go down ' + r + ' rows. Go across ' + c + '.',
+        then: { kind: 'pad', n: r * c, max: 2, say: 'Add the rows. How many?', show: BG(sum(c, r) + ' = ?'), short: sum(c, r), why: rowWhy(r, c) } }, 'learn', back);
     });
-  } });
-  S.push({ id: 'mixed', sec: 'mixed', label: 'Mixed review', run: function (sc) {
-    var n = R(21, 98);
-    var items = [
-      PV.oeAll(n % 2 ? 'odd' : 'even', n, 11, 99),
-      { kind: 'pad', act: 'scale', n: 7, say: 'How many boys voted Zoo?', show: '<div class="partshow">' + PV.bars(['Zoo', 'Farm', 'Park', 'Boats'], [7, 4, 5, 2]) + '</div>', why: 'Top of the Zoo bar: <b>7</b>.' },
-      { kind: 'pick', say: 'What part is shaded?', show: '<div class="partshow">' + PV.part('circle', 2, { shaded: [0] }) + '</div>', opts: ['one half', 'one third', 'one fourth'], right: 0, n: 'one half', why: '2 equal parts, 1 shaded: <b>one half</b>.' },
-      I.total(2, 4)
-    ];
-    var i = 0, one = function () { if (i >= items.length) { PV.go(); return; } PV.ask(sc, items[i], 'learn', function () { i++; one(); }, { head: '<p style="margin:0 0 4px;font-weight:800;color:#2c6aad">Mixed review · ' + (i + 1) + ' of 4</p>' }); };
-    one();
-  } });
-  var stars = 1;
-  S.push({ id: 'check', sec: 'check', label: 'On your own', run: function (sc) {
-    PV.show(sc, STAGE.say('Now <em>on your own</em>. 6 questions. No hints.') + '<p style="font-size:22px">Get 5 right to pass. Take your time.</p>');
-    PV.next('Start', function () { PV.check(sc, checkSet, function (st) { stars = st; PV.go(); }); });
-  } });
-  S.push({ id: 'done', sec: 'done', label: 'Done', run: function (sc) {
-    PV.show(sc, STAGE.say('I can add the rows of an <em>array</em>!') +
-      '<div class="donepic"><img src="' + PIC.scene + '" alt="Rows of shtenders in a beis medrash"><div>' + STAGE.finish(stars) + '</div></div>' +
-      '<p style="font-size:20px;text-align:center;margin:0 0 8px"><b>Your beis medrash</b></p><div class="product">' +
-      PV.log.product.map(function (o) { return '<div class="slip">' + o.who + '<b>' + o.slip + '</b></div>'; }).join('') + '</div>' +
-      '<div class="home"><b>At home:</b> find rows in an egg box. Add the rows.</div>');
-    window.__pv.done = true;
-  } });
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ photos: [['/pics/g2m-rows-folding-chairs.webp','Long rows of folding chairs in a hall'],['/pics/g2m-classroom-desk-rows.webp','Rows of desks and chairs in a classroom']], id: 'g2-num2', skill: 'I can find the total in an array by adding equal rows.', builds: 'Odd and even numbers', grower: { label: 'Shtender rows', slots: 40 }, screens: S }); });
+  };
+  var SCENE = { pic: '/pics/g1-harvest-market-bg.webp', alt: 'An autumn harvest market in a field: striped stalls with crates of apples, pumpkins and hay bales around an open middle', work: true };   /* the apples he puts are what grows (mistakes.js S1: scene.work) */
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, scene: SCENE, reteach: reteach, grower: { label: 'Apples', slots: 25 }, id: 'g2-num2', game: { game: 'sky-bridges', skill: 'MATH.OPS.L03.04' }, skill: 'I can find how many in rows that are the same.', builds: 'num1: two rows that match', screens: S }); });
 })();

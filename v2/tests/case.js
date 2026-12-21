@@ -88,7 +88,7 @@ module.exports = async function (browser) {
     } catch (e) { out.fails.push('Case opening ' + w + ': ' + String(e).slice(0, 200)); }
     await ctx.close();
   }
-  async function play(w, h, lv, docs, miss) {
+  async function play(w, h, lv, docs, miss, missAgain) {
     const ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 1 }), pg = await ctx.newPage(), errs = [];
     pg.on('pageerror', e => errs.push(String(e).slice(0, 160)));
     await pg.addInitScript(() => { if (window.speechSynthesis) window.speechSynthesis.speak = () => {}; });
@@ -98,7 +98,7 @@ module.exports = async function (browser) {
     const tag = w + 'x' + h + ' ' + lv;
     try {
       await pg.goto('http://v2.test/games/case/index.html?lv=' + lv); await pg.waitForFunction(() => window.__case, null, { timeout: 60000 });
-      let witness = false, pace = 0, big = 0, missed = 0, sent = 0, sawWhy = false, keyOnPage = false, small = ''; const seen = {}; let twice = false;
+      let witness = false, pace = 0, big = 0, missed = 0, sent = 0, sawWhy = false, keyOnPage = false, small = ''; const seen = {}; let twice = false, teach = '';
       for (let k = 0; k < docs; k++) {
         await pg.waitForFunction(() => { const s = window.__case.state(); return !s.R || s.armed; }, null, { timeout: 90000 });
         const s = await pg.evaluate(() => { const s = window.__case.state(); return { R: !!s.R, cur: s.cur, again: /Again/.test((document.querySelector('.cf-dochead small') || {}).textContent || ''), seq: s.seq }; });
@@ -109,7 +109,7 @@ module.exports = async function (browser) {
         if (await pg.evaluate(() => /big clue/.test((document.querySelector('.cf-dochead small') || {}).textContent || ''))) { await pg.waitForTimeout(1500); big = Math.max(big, await pg.evaluate(() => window.__case.W.darkness())); }
         const id = s.cur.lv + ':' + s.cur.i; if (!s.again && seen[id]) twice = true; seen[id] = 1;
         small = small || await pg.evaluate(() => { const b = [...document.querySelectorAll('.cf-doc button:not(:disabled), .cf-hear, .cf-how')].find(b => b.getBoundingClientRect().height < 63.5); return b ? b.className + ' ' + Math.round(b.getBoundingClientRect().height) + 'px' : ''; });
-        const m = !s.again && miss.indexOf(k) >= 0; if (m) missed++; sent++;
+        const m = (!s.again && miss.indexOf(k) >= 0) || (missAgain && s.again && missed === 1); if (m) missed++; sent++;
         await act(pg, s.cur, m);
         if (m) { await pg.waitForSelector('#gotit', { timeout: 30000 });
           /* RULES 15: the miss is seen on the note and in the street; no card covers them; one short line; the full card waits behind How to do it */
@@ -119,7 +119,10 @@ module.exports = async function (browser) {
           if (!seenMiss.shown) out.fails.push('Case ' + tag + ': a miss does not show the fix on the note (RULES 15)');
           if (seenMiss.words > 20) out.fails.push('Case ' + tag + ': the line after a miss is ' + seenMiss.words + ' words');
           if (!sawWhy) { await pg.click('#how'); sawWhy = /Remember/.test(await pg.textContent('#why')); await pg.click('#gotwhy'); }
-          await pg.click('#gotit'); }
+          await pg.click('#gotit');
+          /* F1 "It teaches": the same mistake twice in a run brings the lesson's steps back before the next note */
+          const tc = await pg.waitForSelector('#keepon', { timeout: 2500 }).then(() => true, () => false);
+          if (tc) { teach = await pg.textContent('#why'); await pg.click('#keepon'); } }
         else await pg.waitForFunction(q => !window.__case.state().R || window.__case.state().seq !== q, s.seq, { timeout: 60000 });
         if (await pg.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1)) { out.fails.push('Case ' + tag + ': wider than the screen at document ' + (k + 1)); break; }
       }
@@ -131,6 +134,8 @@ module.exports = async function (browser) {
         if (!sd || sd.want !== 'mus-silly-think' && sd.want !== 'mus-rock-think' && sd.want !== null) out.fails.push('Case ' + tag + ': no street music asked (' + JSON.stringify(sd) + ')');
         else if (!sd.loaded.includes('mus-silly-think') || !sd.loaded.includes('sfx-thunk')) out.fails.push('Case ' + tag + ': library sounds did not load: ' + JSON.stringify(sd.loaded));
         else out.oks.push('Case ' + tag + ': library music and sounds load (' + sd.loaded.length + ')'); }
+      if (missAgain) { if (/same mistake again/.test(teach) && /\S/.test(teach.split('how.')[1] || '')) out.oks.push('Case ' + tag + ': the same mistake twice brings the steps back (Keep reading)'); else out.fails.push('Case ' + tag + ': the same mistake twice did not bring the teaching back (GREAT-GAMES 11)'); }
+      else if (teach && missed < 2) out.fails.push('Case ' + tag + ': the teaching came back after one mistake');
       if (miss.length && !sawWhy) out.fails.push('Case ' + tag + ': How to do it after a miss has no full card with "Remember"');
       if (docs >= 30) { const wn = lv === 'S1' ? 'the clerk' : 'the baker'; if (witness) out.oks.push('Case ' + tag + ': ' + wn + ' steps into the street at the second case note, with his line'); else out.fails.push('Case ' + tag + ': no witness (' + wn + ') at the second case note'); }
       if (docs >= 30) { const rt = (await pg.evaluate(() => window.__case.snd().rates)) || [], up = rt.length >= 3 && rt.slice(0, 3).every((v, i) => !i || v > rt[i - 1]);   /* the first lanterns of a run ring higher and higher */
@@ -161,6 +166,20 @@ module.exports = async function (browser) {
   await play(390, 844, 'Q1', 5, [1]);
   await play(390, 844, 'X1', 4, [0]);
   await play(390, 844, 'F1', 6, [0]);
+  await play(1366, 768, 'M2', 6, [0], true);
+  { /* REV2 Suspense: the chapter test can be lost: two slips and the trail goes cold, the end card says so */
+    const ctx = await browser.newContext({ viewport: { width: 1366, height: 768 } }), pg = await ctx.newPage();
+    await pg.route('**/*', r => { const u = new URL(r.request().url()); const f = path.join(dist, decodeURIComponent(u.pathname.slice(1))); if (u.host === 'v2.test' && f.startsWith(dist) && fs.existsSync(f)) return r.fulfill({ body: fs.readFileSync(f), contentType: TYPES[path.extname(f)] || 'application/octet-stream' }); return r.abort(); });
+    try { await pg.goto('http://v2.test/games/case/index.html?lv=M1'); await pg.waitForFunction(() => window.__case, null, { timeout: 60000 });
+      await pg.evaluate(() => window.__case.start(null, 'c1'));
+      for (let k = 0; k < 2; k++) { await pg.waitForFunction(() => window.__case.state().armed, null, { timeout: 60000 });
+        if (k === 0 && !/One slip left/.test(await pg.textContent('#case'))) out.fails.push('Case chapter test: no "One slip left" on the case strip');
+        await pg.evaluate(() => window.__case.send('__wrong__')); await pg.waitForSelector('#gotit', { timeout: 30000 }); await pg.click('#gotit');
+        const tc = await pg.waitForSelector('#keepon', { timeout: 1500 }).then(() => true, () => false); if (tc) await pg.click('#keepon'); }
+      await pg.waitForSelector('.cf-endcard', { timeout: 30000 });
+      if (/trail went cold/.test(await pg.textContent('.cf-endcard'))) out.oks.push('Case chapter test: two slips and the trail goes cold (the test can be lost)'); else out.fails.push('Case chapter test: two slips did not end it');
+    } catch (e) { out.fails.push('Case chapter test: ' + String(e).slice(0, 200)); }
+    await ctx.close(); }   /* F1: miss a note and its re-ask: the teaching comes back */
   return out;
 };
 if (require.main === module) (async () => {

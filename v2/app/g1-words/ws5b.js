@@ -6,7 +6,7 @@
    P.other, heard in the missing-sound question). Heart words that break the short-vowel rule: put, full (u says the sound in book).
    Builds on: Unit 5, short u. Engine: l1-unit.js (pattern mode). Every word he reads: no blends, no sh/th/ch yet (check-read.js). */
 L1U({
-id: 'g1-ws5b', skill: 'I can spell words that end in ck, ff, ll and ss.', builds: 'Short u words (sun, bug)',
+id: 'g1-ws5b', scene: 'pita', skill: 'I can spell words that end in ck, ff, ll and ss.', builds: 'Short u words (sun, bug)',
 game: { game: 'snowline', skill: 'WS.G1.U05B' },
 v: '', known: ['a', 'i', 'o', 'e', 'u'],
 words: ['duck', 'back', 'sock', 'kick', 'neck', 'bell', 'hill', 'yell', 'mess', 'kiss', 'off', 'cuff'],

@@ -3,6 +3,13 @@
    New rule: vis and vid = see, aud = hear; each keeps its spelling. Au says /aw/.
    The sort hides each root and what follows it, so every card is heard. Engine: ../g2-words/ws-unit.js. */
 WSU({ perLevel: 5,
+scene: { pic: '/pics/ws6-sc-photowall.webp', alt: 'The photo wall: six school photos with blank caption plates',
+ places: [ { x: 43, y: 5, w: 16, h: 12, top: true }, { x: 62, y: 5, w: 16, h: 12, top: true }, { x: 81.5, y: 5, w: 16, h: 12, top: true } ],
+ at: { x: 62, y: 57, w: 16 },
+ grows: { pieces: ['/pics/ws6-cut-photo.webp'], size: 6, n: 12, path: [[40,93],[90,93],0] } },
+cast: [ { name: 'Akiva', pic: '/pics/ws6-cast-akiva.webp' } ],
+build: true,
+guide: '/pics/guide-m68-gavriel-talk.webp',
 id: 'g6-ws5', skill: 'I can spell words with the Latin roots vis, vid and aud.', builds: 'Unit 4: Latin roots rupt, struct and mot', teams: 'vis|vid|aud|ible|ence|ion',
 say: { visible: 'vis + ible', vision: 'vis + ion', visitor: 'vis + it + or', revise: 're + vise', supervise: 'super + vise', visual: 'vis + u + al',
  video: 'vid + e + o', evident: 'e + vid + ent', evidence: 'e + vid + ence', provide: 'pro + vide',
@@ -24,10 +31,9 @@ warm: [ ['interrupt', 'Please do not interrupt.'], ['locomotive', 'The locomotiv
 review: [ ['dictionary', 'Look up the word in the dictionary.'], ['microscope', 'A microscope makes tiny things look big.'] ],
 heart: [ ['whistle', 'The coach blew his whistle.'], ['sugar', 'Put sugar in the cake.'] ],
 sortSay: 'Sort by the root.', sortHint: 'Tap 🔊. Do you hear vis, vid or aud?',
-hook: { label: 'See and hear', title: 'Roots for eyes and ears.', pic: '/pics/eyeglasses-wooden-frame.webp', alt: 'A pair of eyeglasses on a wooden table',
+hook: { label: 'See and hear', title: 'Roots for eyes and ears.', pic: '/pics/ws6-sc-photowall.webp', alt: 'The photo wall: six school photos with blank caption plates',
  pair: [ { text: 'Glasses help my <b>vision</b>.', pic: '/pics/eyeglasses-wooden-frame.webp', alt: 'A pair of eyeglasses on a wooden table' },
-         { text: 'His reading is <b>audible</b>.', pic: '/pics/core-w13-readaloud-today.webp', alt: 'A boy reads out loud while his friend listens' } ],
- point: 'Vis and vid mean see. Aud means hear. Each root keeps its spelling.' },
+         { text: 'Eli\'s voice is <b>audible</b> across the room.', pic: '/pics/ws6-cast-eli.webp', alt: 'Eli talks with his hand out' } ] },
 hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="spsent">The ___ clapped at the end of the play.</p>', opts: ['awdience', 'audience'], right: 1, n: 'audience',
  why: 'aud + i + ence: <b>audience</b>.', pay: 'audience!' },
 teach: [
@@ -35,15 +41,15 @@ teach: [
  { label: 'vid', title: 'Now <em>evidence</em>.', parts: ['e', 'vid', 'ence'], notes: ['First part: <b>e</b>, out.', 'Root: <b>vid</b>, see.', 'Ending: <b>ence</b>.'], end: 'e + vid + ence: evidence. It lets you see what is true.' },
  { label: 'aud', title: 'Now <em>auditorium</em>.', parts: ['aud', 'itorium'], notes: ['Root: <b>aud</b>, hear. Au says /aw/.', 'Ending: <b>itorium</b>, a place.'], end: 'aud + itorium: auditorium. A place to hear a show.' }
 ],
-who: { kind: 'who', say: 'How do you spell "visitor"? Who’s right?', show: '<p class="spsent">We had a ___ for Shabbos.</p>',
- opts: [ { name: 'Chaim', pic: '/pics/core-f-cast-chaim.webp', say: 'visiter' }, { name: 'Eli', pic: '/pics/core-f-cast-eli.webp', say: 'visitor' } ], right: 1, c: 'vizitor',
+who: { kind: 'who', say: 'Who spelled the missing word right?', show: '<p class="spsent">We had a ___ for Shabbos.</p>',
+ opts: [ { name: 'Yoni', pic: '/pics/ws6-cast-yoni.webp', say: 'visiter' }, { name: 'Eli', pic: '/pics/ws6-cast-eli.webp', say: 'visitor' } ], right: 1, c: 'vizitor',
  why: 'The root is vis, and visitor ends in or. <b>Visitor</b>.', pay: 'Eli kept the root!', hint: 'Spell the root vis.' },
 we3: { w: 'provide', hint: 'It is pro, then vide.' },
-par: { who: 'Ari', pic: '/pics/core-math-pv0502-today.webp', alt: 'Two boys look out at a huge crowd at a siyum',
+par: { who: 'Ari', pic: '/pics/ws6-sc-photowall.webp', alt: 'The photo wall: six school photos with blank caption plates',
  text: 'Last night we went to a big siyum. The audiance was huge. We sat in the back of the awditorium. The speech was barely audable. A man came to supervize the crowd. They will provid a vidio of it soon.',
  fix: [['audiance', 'audience'], ['awditorium', 'auditorium'], ['audable', 'audible'], ['supervize', 'supervise'], ['provid', 'provide'], ['vidio', 'video']] },
-oops: { say: 'Naftali spelled vision as vizion. Why is it wrong?', pic: '/pics/core-f-cast-naftali.webp', alt: 'Naftali',
+oops: { say: 'Gavriel spelled vision as vizion. Why is it wrong?', pic: '/pics/ws6-cast-gavriel.webp', alt: 'Gavriel',
  wrote: 'The eye doctor checked my <b>vizion</b>.', opts: ['Vision ends in tion.', 'Vision starts with ph.', 'The root is vis: spell it with an s.'], right: 2, n: 's',
  why: 'vis + ion: <b>vision</b>.', pay: 'Keep the root whole!', w: 'vision' },
-done: { say: 'I can spell vis, vid and aud words!', pic: '/pics/core-c45-p-spell.webp', alt: 'A spelling bee on a stage', home: 'Name 3 things you see and 3 you hear. Spell a root word for each.' }
+done: { say: 'I can spell vis, vid and aud words!', pic: '/pics/ws6-sc-photowall.webp', alt: 'The photo wall: six school photos with blank caption plates', home: 'Name 3 things you see and 3 you hear. Spell a root word for each.' }
 });

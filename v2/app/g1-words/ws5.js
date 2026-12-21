@@ -3,7 +3,7 @@
    sun bug bun cup nut tub hut cub rug mud run fun. Our own sentences (6 words or fewer).
    Builds on: Unit 4, short e (bed, pen). After this unit the sorts mix all five short vowels. Engine: l1-unit.js. */
 L1U({
-id: 'g1-ws5', skill: 'I can hear, read and spell short u words.', builds: 'Short e words (bed, pen)',
+id: 'g1-ws5', scene: 'ship', skill: 'I can hear, read and spell short u words.', builds: 'Short e words (bed, pen)',
 game: { game: 'snowline', skill: 'WS.G1.U05' },
 v: 'u', known: ['a', 'i', 'o', 'e'],
 words: ['sun', 'bug', 'bun', 'cup', 'nut', 'tub', 'hut', 'cub', 'rug', 'mud', 'run', 'fun'],

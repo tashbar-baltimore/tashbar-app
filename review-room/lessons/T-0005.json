@@ -101,20 +101,20 @@
    "pic": "empty-classroom-desks",
    "text": "Mr. Weiss handed back the math tests. Gedalya looked at his paper and slid it face down into his desk. At recess, he stayed in his seat.",
    "ask": {
-    "q": "How did Gedalya do on the test?",
+    "q": "What is the best guess about how Gedalya did on the test?",
     "choices": [
-     "Not as well as he hoped",
-     "He got the best mark in the whole class",
+     "Probably not as well as he hoped",
+     "Probably the best mark in the whole class",
      "He forgot to take the test that day"
     ],
-    "answer": "Not as well as he hoped",
+    "answer": "Probably not as well as he hoped",
     "proof": [
      "Gedalya looked at his paper and slid it face down into his desk.",
      "At recess, he stayed in his seat."
     ],
     "pickHint": "Nobody says his mark. What does he do with the paper?",
     "hint": "Find what he does with his test, and where he stays at recess. What do both show?",
-    "showWhy": "He hid the paper and stayed in at recess. A boy proud of his mark would show it off.",
+    "showWhy": "He hid his paper, and he stayed in at recess. Both clues point the same way. It is a good guess, not a fact: the story never says his mark.",
     "kind": "review: show me the proof (Grade 6)"
    },
    "alt": "An empty classroom with rows of desks and chairs facing the board.",
@@ -818,7 +818,7 @@
   "wrongAnswers": [],
   "proofCheck": [
    {
-    "q": "How did Gedalya do on the test?",
+    "q": "What is the best guess about how Gedalya did on the test?",
     "ok": "yes"
    },
    {

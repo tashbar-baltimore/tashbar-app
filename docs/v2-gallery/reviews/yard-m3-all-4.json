@@ -1,0 +1,56 @@
+{
+ "game": "The Builders' Yard",
+ "reviewer": "fresh",
+ "date": "2026-12-20",
+ "build": "d8b4cb59d",
+ "order": "1 story, 2 suspense, 3 movement, 4 graphics, 5 feel, 6 mistakes, 7 new, 8 progress, 9 sound, 10 skill",
+ "scores": {
+  "c00": [4, 3, 4, 4, 4, 4, 4, 4, 4, 4],
+  "c0": [4, 3, 4, 4, 4, 4, 4, 4, 4, 4],
+  "c1": [4, 4, 4, 4, 4, 4, 4, 4, 4, 4],
+  "c2": [3, 3, 3, 3, 4, 4, 4, 4, 4, 4]
+ },
+ "teach": 4,
+ "wrong_answers": [],
+ "wrong_note": "None found. Checked every order played and every finale order by hand: K8 (find 4 among 4/5/3, 5 among 6/4/5, 6 among 6/8/4), K6, K3 1+?=10, K5 70+10, A4 39=30+9, M5 18,841+29,184=48,025, M6 100,000-59,647=40,353, Q4 8,408-753=7,655, Q6 4x4-6=10 and 35-4x6=11, V3 9,814/5=1,962 R 4 and 164/7=23 R 3, Q2 4,009>3,990 and 2,700=2,700, U1 9x3=27, 6x4x2=48, 24/(4x3)=2, U4 count at 3/8, longest-shortest 6/8-2/8=4, longer than 4/8 = c(5/8)+c(6/8). Bank rules for K8, U1, U4 read in bank.js and agree.",
+ "why": {
+  "2 suspense (c00, c0, c2)": "Finales are still the normal order screen with dusk, boss music and a filling bar. Nothing in the world rises or closes in during the run (seen: c00 mid-run at 1366 and c2 mid-run at 390), and the last orders are not bigger than the first.",
+  "1 story (c2)": "The cornerstone payoff is a plain sandstone box that drops from the sky onto the footing with no crane, rope or men; and the card under it says 'The cornerstone is cut!' over a quarry picture while the voice says 'The cornerstone is set!'. The cart and mule payoffs (painted, crossing the yard) work, but the cart is gone in about 2 seconds.",
+  "3 movement (c2)": "U4 is an HTML chart over an empty wagon with a '?' sign; the yard does nothing while he counts. At 390 the plot and keypad cover the lower half; M5/M6/V3 boards the same.",
+  "4 graphics (c2)": "The painted wagon (game-e5-wagon-side) is in and looks right at 1366 and 390, and lifts the other chapters to 4. In the Quarry the U1 crate is a code-drawn wooden frame and the finale cornerstone is a plain textured box (GREAT-GAMES 4 caps a code-drawn prop at 2; scored 3 because the main scene is painted and the crate is a measuring model, but both should be real pictures/models)."
+ },
+ "fixes": [
+  "Suspense (c00, c0, c2): make something rise in the world with each right finale order (the cornerstone climbing on the crane rope, the little cart filling block by block, the mule cart loading) and make the last two orders bigger; this is the one point under 4 in three chapters.",
+  "Story and graphics (c2): the cornerstone payoff should be the crane lowering a real stone (painted or .glb) onto the gate corner, not a box falling from the sky; change the card line to 'The cornerstone is set!' so card and voice agree; replace the code-drawn U1 crate with a painted/modelled crate.",
+  "Movement (c2): keep the yard alive while the U4 plot and the column boards are up (screws in the bins on the wagon that light with the column he taps; the crane swings on each finished column) and shrink the panel at 390.",
+  "Mistakes (c00, K8): a miss says 'This wagon has 4.' but in my 1366 and 390 shots no wagon was marked, so he cannot see which wagon 'this' is; light or sign the right wagon and show the count on the one he tapped. Also the three 'unsigned' wagons each carry a yellow '1' tag, which a Kindergarten boy reads as a number.",
+  "Skill (c2, U1): a U1 miss still loads his number onto the wagon as base-ten beams and blocks (28 = 2 beams and 8 blocks) next to the crate; show it only in the crate.",
+  "Words: U1/U4 cards still end in '??' (question mark then the ? slot); Q2 equal miss line reads '2,700 = 2,700: 2,700 is the same as 2,700.' (say only 'They are the same: 2,700.'); K6 peg panel still shows 'beam 10' in a within-10 level."
+ ],
+ "other_issues": [
+  "Race count: after start(null,'c2') was called while a Q6 order was armed, the old order counted into the finale (11 answered, R.right 11 of 10). The card now clamps to '10 of 10 right' but gives 2 stars, because stars test ok === n. Seen only through the test hook; make a race ignore an order armed before it started and give 3 stars at ok >= n.",
+  "Cart payoff is quick (gone about 2 s into the 5 s it is meant to take in my headless run); check it at 60 fps.",
+  "K8 in the finale's wide camera at 1366: the blocks on the three wagons are a few pixels each and cannot be counted; use the closer K8 camera in the finale too."
+ ],
+ "verified": [
+  "Painted wagon sides (game-e5-wagon-side) on every wagon, 1366 and 390: seen. Gate footing is a row of stone blocks (world.js line 118): seen as five sandstone blocks.",
+  "U1 and U4 answered on a keypad (no base-ten pegs); U4 plot columns toggle on tap (game.js 349-350, code read, not tapped in the browser); U1 miss fills the crate with layer marks 9/18/27: seen.",
+  "Finale deals from passed levels: c00 deck K2 K3 K7 K5 K4 K6 K8 K1; c2 deck Q6 V3 Q3 M5 U1 M6 Q4 U4 Q1 Q2: seen.",
+  "Won finale shows payoff before the card (game.js 683-686); W.payoff cart, mule, stone shot at 1366: the painted little cart and mule cross the yard, the stone box drops onto the footing.",
+  "K8 'Find the wagon with N': three wagons with no number signs, close counts (n-1, n, n+1 or n-2, n, n+2): seen at 1366 and 390.",
+  "Not verified: the same mistake twice sending him back to the lesson; sound (headless)."
+ ],
+ "screens": [
+  "K8 1366 order + miss; K8 390 order + miss",
+  "K6 1366 miss; K6 390 miss",
+  "A4 1366 order + miss",
+  "M5 390 order + miss",
+  "Q2 390 order + miss (equal pair)",
+  "V3 1366 miss; V3 390",
+  "U4 1366 order + miss; U4 390 order + miss",
+  "U1 1366 order + miss (crate fills); U1 390 order",
+  "c00 finale 1366 mid-run + end card; c2 finale 390 mid-run + end card",
+  "Payoff cart, mule, stone at 1366"
+ ],
+ "not_heard": "Sound not heard (headless); music and mute button present, 9 kept at 4."
+}
