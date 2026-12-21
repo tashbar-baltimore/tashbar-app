@@ -41,6 +41,14 @@ function checkItem(it) {
   if (/What went wrong/.test(say)) return;
   /* ---- int8: simple interest, from the words ---- */
   const $ = t => +String(t).replace(/[$,]/g, '');
+  /* int8 at the bank counter (2026-12-21): the stacks and the time worked again from the words */
+  if (it.kind === 'yearstack') { const q = txt.match(/(\$[\d,]+) at (\d+)% a year for (\d+) (years?|months)\./); if (!q) return fail(it, 'words');
+    const P0 = $(q[1]), r0 = +q[2], t0 = q[4] === 'months' ? q[3] / 12 : +q[3], Y = P0 * r0 / 100;
+    if (!txt.includes('Build one year with $' + it.d + ' stacks')) fail(it, 'stack size'); if (it.k * it.d !== Y || it.k < 1 || it.k > 6) fail(it, 'stacks ' + it.k + ' × ' + it.d + ' for ' + Y);
+    if (t0 * 2 % 1 || t0 < 0.5 || t0 > 5 || it.t !== t0) fail(it, 'time ' + t0 + ' not on the counter'); if (it.ans !== Y * t0) fail(it, 'key ' + it.ans + ' but ' + Y * t0); return; }
+  if (it.kind === 'yeargoal') { const q = txt.match(/(\$[\d,]+) at (\d+)% a year\./), g = say.match(/When has it earned (\$[\d,]+)\?/); if (!q || !g) return fail(it, 'words');
+    const Y = $(q[1]) * q[2] / 100, t0 = $(g[1]) / Y; if (it.k * it.d !== Y || it.k > 6) fail(it, 'stacks');
+    if (!Number.isInteger(t0) || t0 < 1 || t0 > 5) fail(it, 'time ' + t0 + ' not a whole year on the counter'); if (it.ans !== t0) fail(it, 'key ' + it.ans + ' but ' + t0); return; }
   const ACC = [...txt.matchAll(/(?:(Account [ABC]): )?(\$[\d,]+) at (\d+)% a year for (\d+) (years?|months)\./g)].map(q => ({ name: q[1], p: $(q[2]), r: +q[3], t: q[5] === 'months' ? q[4] / 12 : +q[4] }));
   const II = a => a.p * a.r / 100 * a.t;
   if (ACC.length === 3 && /earns the most/.test(say)) { const e = ACC.map(II), mx = Math.max(...e); return one(it, it.opts.map(o => { const a = ACC.find(x => x.name === o); return a && II(a) === mx; }), 'best account'); }
