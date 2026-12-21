@@ -28,7 +28,7 @@ SENT: {
  bicycle: 'He rides his ___ to school.', recycle: 'We ___ old newspapers.', cyclone: 'The ___ spun its winds around and around.', encyclopedia: 'Look up Mars in the ___.'
 },
 CLUE: { physicist: 'a scientist who studies physics', astronomy: 'the study of stars and planets', asteroid: 'a rock flying in space', cyclone: 'a storm with winds that spin in a circle', encyclopedia: 'a big book of facts on many topics', physical: 'having to do with the body' },
-RHY: [ ['cycle', ['recycle', 'motorcycle'], ['circle', 'cyclone']], ['master', ['disaster', 'faster'], ['mister', 'asteroid']], ['zone', ['cyclone', 'phone'], ['zoom', 'cycle']] ],
+RHY: [ ['cycle', ['recycle', 'motorcycle'], ['circle', 'cyclone']], ['zone', ['cyclone', 'phone'], ['zoom', 'cycle']] ],
 warm: [ ['progress', 'The chart shows our progress.'], ['sequence', 'Put the pictures in the right sequence.'] ],
 review: [ ['microscope', 'We saw cells under the microscope.'], ['thermometer', 'The thermometer showed it was hot.'] ],
 heart: [ ['island', 'We sailed to a small island.'], ['colonel', 'The colonel led the soldiers.'] ],

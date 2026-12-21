@@ -5,8 +5,8 @@
    The sort hides the ending: he hears shun or zhun and asks "is it a person?". Engine: ../g2-words/ws-unit.js. */
 WSU({ perLevel: 5,
 scene: { pic: '/pics/ws6-sc-debate.webp', alt: 'The debate stage: two podiums and four blank score cards',
- places: [ { x: 31.5, y: 4, w: 11, h: 12, top: true }, { x: 42.5, y: 4, w: 11, h: 12, top: true }, { x: 53.5, y: 4, w: 11, h: 12, top: true } ],
- at: { x: 47, y: 35, w: 28 },
+ places: [ { x: 31.5, y: 4, w: 11, h: 12, top: true }, { x: 42.5, y: 4, w: 11, h: 12, top: true }, { x: 54.5, y: 4, w: 13, h: 12, top: true } ],
+ at: { x: 47, y: 40, w: 28 },
  grows: { pieces: ['/pics/ws6-cut-score.webp'], size: 6, n: 12, path: [[22,60],[78,60],0] } },
 cast: [ { name: 'Akiva', pic: '/pics/ws6-cast-akiva.webp' } ],
 build: true,
