@@ -20,15 +20,16 @@
     '.t3-pile img{width:100%;filter:drop-shadow(0 3px 4px rgba(0,0,0,.4))}.t3-pile span{display:block;font:800 clamp(10px,1.2vw,15px)/1.1 system-ui,sans-serif;color:#fff;text-shadow:0 0 3px #000,0 0 2px #000;text-align:center}' +
     '@keyframes t3in{from{transform:translateX(-30px);opacity:0}to{transform:none;opacity:1}}@keyframes t3p{50%{transform:scale(1.06)}}';
     document.head.appendChild(s); };
-  var rowAt = function (i) { return [i < 5 ? 5 : 42, 48 + (i % 5) * 9.6]; };
+  var rowAt = function (i, k) { k = k || 5; return [i < k ? 5 : 42, 48 + (i < k ? i : i - k) * 9.6]; };
+  var tagAt = function (i, k) { return k && i >= k ? i - k + 1 : i + 1; };   /* with a split each part has its own running total */
   /* o = { per, rows, tags (the running total at each row's end), tap (a row can be taken back), pile, fresh } */
   T3.tray = function (o) {
     if (!$('#pvspots')) PV.scenePieces({ slots: [], pieces: [ROLL] }, { n: 0, gone: {}, tap: '' });
     var host = $('#pvspots'); css();
     var h = '<div class="t3-tray"></div>';
-    for (var i = 0; i < o.rows; i++) { var p = rowAt(i), rolls = '';
+    for (var i = 0; i < o.rows; i++) { var p = rowAt(i, o.split), rolls = '';
       for (var k = 0; k < o.per; k++) rolls += '<img src="' + ROLL + '" alt="">';
-      h += '<button class="t3-row' + (o.tap ? ' tap' : '') + (o.per ? '' : ' empty') + (i === o.fresh ? ' new' : '') + '" data-t3r="' + i + '" style="left:' + p[0] + '%;top:' + p[1] + '%"' + (o.tap ? '' : ' tabindex="-1"') + ' aria-label="row ' + (i + 1) + ' of ' + o.per + ' rolls">' + rolls + (o.tags ? '<b>' + o.per * (i + 1) + '</b>' : '') + '</button>'; }
+      h += '<button class="t3-row' + (o.tap ? ' tap' : '') + (o.per ? '' : ' empty') + (i === o.fresh ? ' new' : '') + '" data-t3r="' + i + '" style="left:' + p[0] + '%;top:' + p[1] + '%"' + (o.tap ? '' : ' tabindex="-1"') + ' aria-label="row ' + (i + 1) + ' of ' + o.per + ' rolls">' + rolls + (o.tags ? '<b>' + o.per * tagAt(i, o.split) + '</b>' : '') + '</button>'; }
     if (o.pile) h += '<button class="t3-pile" id="t3pile" aria-label="put a row of ' + o.per + ' rolls"><img src="' + PILE + '" alt=""><span>' + (o.per === 1 ? 'A row of 1' : 'A row of ' + o.per) + '</span></button>';
     host.innerHTML = h;
     if ($('#pvsc')) $('#pvsc').classList.add('asking');
@@ -48,7 +49,7 @@
         return rows ? rows + (rows === 1 ? ' row of ' : ' rows of ') + b + '.' : (goal ? 'Tap the rolls to put a row.' : 'No rows at all.'); };
       var ready = function () { return o.mode === 'div' ? rows * b >= o.total : rows === goal; };
       var draw = function (fresh) {
-        T3.tray({ per: b, rows: rows, tags: !quiet && it.tags, tap: true, pile: rows < 10 && goal > 0, fresh: fresh });
+        T3.tray({ per: b, rows: rows, split: o.split, tags: !quiet && it.tags, tap: true, pile: rows < 10 && goal > 0, fresh: fresh });
         $('#rl').innerHTML = line();
         var pl = $('#t3pile'); if (pl) pl.onclick = function () {
           if (o.mode !== 'div' && rows >= goal) { PV.info('That is ' + goal + (goal === 1 ? ' row' : ' rows') + ' already.'); return; }
@@ -57,25 +58,32 @@
         $$('.t3-row.tap').forEach(function (r) { r.onclick = function () { if (rows <= 0) return; rows--; draw(); up(); }; });
       };
       var up = function () { if (padOn || !ready()) return; padOn = true; $('#t3p').hidden = false; $('#t3q').hidden = false; };
-      PV.pad($('#t3p'), function (val, el) { $$('.t3-row, #t3pile').forEach(function (r) { r.style.pointerEvents = 'none'; }); finish(val === it.n, val, el, it.why); }, 3);
+      var part = !!o.part; if (part) $('#t3q').innerHTML = o.part[0];
+      var mkPad = function () { PV.pad($('#t3p'), function (val, el) {
+        if (part) { if (val !== o.part[1]) { $$('.t3-row, #t3pile').forEach(function (r) { r.style.pointerEvents = 'none'; }); finish(false, val, el, it.why); return; }
+          part = false; $('#t3q').innerHTML = (o.mode === 'div' ? 'How many rows?' : 'Now all the rolls. How many?'); STAGE.tone([[700, .05, .08, 'triangle']]); mkPad(); return; }
+        $$('.t3-row, #t3pile').forEach(function (r) { r.style.pointerEvents = 'none'; }); finish(val === it.n, val, el, it.why); }, 3); };
+      mkPad();
       draw(); up();
     };
     it.auto = function (wrong) { var rows = o.start || 0, t = 0;
       while (rows > goal && t++ < 20) { $('.t3-row.tap').click(); rows--; }
       while ((o.mode === 'div' ? rows * b < o.total : rows < goal) && t++ < 20) { $('#t3pile').click(); rows++; }
-      String(wrong ? it.n + 1 : it.n).split('').forEach(function (d) { $('#t3p [data-k="' + d + '"]').click(); }); $('#t3p [data-k="ck"]').click(); };
+      var type = function (v) { String(v).split('').forEach(function (d) { $('#t3p [data-k="' + d + '"]').click(); }); $('#t3p [data-k="ck"]').click(); };
+      if (o.part) { if (wrong) { type(o.part[1] + 1); return; } type(o.part[1]); }
+      type(wrong ? it.n + 1 : it.n); };
     return it;
   };
   /* Watch me on the tray: each step puts rows to `to` and says one short line. */
-  T3.demo = function (sc, title, per, steps, end) {
+  T3.demo = function (sc, title, per, steps, end, split) {
     PV.show(sc, '<p class="demo-mine">My turn. Just watch.</p>' + STAGE.say(title) + '<ol class="demo" id="dmo"></ol>');
-    var rows = 0, k = 0; $('#nav').innerHTML = ''; T3.tray({ per: per, rows: 0 });
+    var rows = 0, k = 0; $('#nav').innerHTML = ''; T3.tray({ per: per, rows: 0, split: split });
     var step = function () {
       if (k >= steps.length) { PV.next(end || 'Your turn! I will help', function () { PV.go(); }); return; }
       var s = steps[k++]; $('#dmo').insertAdjacentHTML('beforeend', '<li>' + s.line + '</li>'); STAGE.speak(s.line.replace(/<[^>]+>/g, ''));
       var to = s.to == null ? rows : s.to;
-      var one = function () { if (rows > to) { rows--; T3.tray({ per: per, rows: rows, tags: true }); setTimeout(one, 380); return; } if (rows < to) { rows++; STAGE.tone([[480 + rows * 30, .05, .08, 'triangle']]); T3.tray({ per: per, rows: rows, tags: true, fresh: rows - 1 }); setTimeout(one, 380); return; }
-        T3.tray({ per: per, rows: rows, tags: true }); setTimeout(step, 1100); };
+      var one = function () { if (rows > to) { rows--; T3.tray({ per: per, rows: rows, split: split, tags: true }); setTimeout(one, 380); return; } if (rows < to) { rows++; STAGE.tone([[480 + rows * 30, .05, .08, 'triangle']]); T3.tray({ per: per, rows: rows, split: split, tags: true, fresh: rows - 1 }); setTimeout(one, 380); return; }
+        T3.tray({ per: per, rows: rows, split: split, tags: true }); setTimeout(step, 1100); };
       one(); };
     setTimeout(step, 500);
   };
