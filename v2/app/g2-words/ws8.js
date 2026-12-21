@@ -3,15 +3,16 @@
    Changes from the book: boys' names; Ima/Abba in sentences; her unit has no proofread page, so the note is written in her style. Builds on: Units 4-7: the silent e. Engine: ws-unit.js. */
 WSU({
 "id": "g2-ws8",
-"skill": "I can spell words with soft c and soft g.",
+"skill": "I can spell words like ice and cage.",
 "builds": "Units 1-7: c as in cat and g as in got",
 "scene": {"pic": "/pics/ws-u08-mice.webp", "alt": "Naftali and Chaim watch two white pet mice in a cage on a class shelf", "places": [{"x": 16, "y": 25, "w": 28, "h": 20}, {"x": 16, "y": 75, "w": 28, "h": 20}], "at": {"x": 76, "y": 86, "w": 32}, "grows": {"pieces": ["/pics/ws2-g-peanut.webp"], "size": 3, "n": 10, "at": [[72, 63, 0], [75, 62, 0], [78, 63, 0], [81, 62, 0], [84, 63, 0], [87, 62, 0], [90, 63, 0], [93, 62, 0], [96, 63, 0], [74, 60, 0]]}},
 "today": "c can say s. g can say j.",
 "reteach": {"way": "look at the letter after c or g", "teach": [{"label": "ice", "title": "Look at <em>ice</em>.", "parts": ["i", "c", "e"], "notes": ["i.", "c, then e: c says s.", "e."], "end": "e after c: c says s. <b>ice</b>."}, {"label": "cage", "title": "Look at <em>cage</em>.", "parts": ["c", "a", "g", "e"], "notes": ["c, then a: c says k.", "a.", "g, then e: g says j.", "e."], "end": "<b>cage</b>."}]},
 "groups": [
 {
-"bin": "soft c: ce (as in spice)",
-"tap": "soft c",
+"blank": "ce$",
+"bin": "c says s: ce (as in spice)",
+"tap": "c says s",
 "words": [
 "trace",
 "place",
@@ -21,8 +22,9 @@ WSU({
 ]
 },
 {
-"bin": "soft g: ge, dge (as in page)",
-"tap": "soft g",
+"blank": "d?ge$",
+"bin": "g says j: ge, dge (as in page)",
+"tap": "g says j",
 "words": [
 "badge",
 "cage",
@@ -41,11 +43,11 @@ WSU({
 "ice": "The pond froze into ___.",
 "cage": "The bird sings in its ___.",
 "mice": "Two ___ ran from the cat.",
-"barge": "A ___ floats on the lake.",
+"barge": "A ___ is a flat boat for big loads.",
 "bulge": "His bag has a ___ from his big lunch."
 },
 "CLUE": {
-"barge": "a flat boat for big loads",
+"barge": "a big flat boat that carries coal",
 "ice": "it can melt in the sun",
 "bulge": "a bump that sticks out",
 "cage": "a pen with bars for a pet",
@@ -138,11 +140,11 @@ WSU({
 "I saw a bird."
 ]
 ],
-"sortSay": "Soft c or soft g?",
+"sortSay": "c says s, or g says j?",
 "sortHint": "The c before e says s. The g before e often says j.",
 "hook": {
 "label": "The stars",
-"title": "Soft c and soft g.",
+"title": "c can say s. g can say j.",
 "pic": "/pics/big-dipper-and-north-star.webp",
 "alt": "Night sky with bright stars above mountains",
 "pair": [
@@ -162,7 +164,7 @@ WSU({
 "hookb": {
 "kind": "pick",
 "say": "In which word does c say s?",
-"show": "<p class=\"spsent\">soft c: c says s before e</p>",
+"show": "<p class=\"spsent\">c says s before e</p>",
 "opts": [
 "cub",
 "ice"
@@ -170,11 +172,11 @@ WSU({
 "right": 1,
 "n": "ice",
 "why": "i · <b>c</b> · e. c before e says s. <b>ice</b>.",
-"pay": "Ice has soft c!"
+"pay": "In ice, c says s!"
 },
 "teach": [
 {
-"label": "soft c",
+"label": "c says s",
 "title": "Watch me spell <em>ice</em>.",
 "parts": [
 "i",
@@ -182,14 +184,14 @@ WSU({
 "e"
 ],
 "notes": [
-"Long i: /ī/. Write <b>i</b>.",
+"Long i: long i. Write <b>i</b>.",
 "You hear s. Before e, c says s. Write <b>c</b>.",
-"Add <b>e</b>. It makes c soft and i long."
+"Add <b>e</b>. It makes c say s, and i say its name."
 ],
 "end": "The c before e says s: ice."
 },
 {
-"label": "soft g",
+"label": "g says j",
 "title": "Now <em>cage</em>.",
 "parts": [
 "c",
@@ -201,7 +203,7 @@ WSU({
 "You hear k. Write <b>c</b>.",
 "Long a. Write <b>a</b>.",
 "You hear j. Here g says j. Write <b>g</b>.",
-"Add <b>e</b>. It makes this g soft."
+"Add <b>e</b>. Now g says j."
 ],
 "end": "Before e, g often says j: cage. (Not always: get.)"
 },
@@ -296,7 +298,7 @@ WSU({
 "w": "place"
 },
 "done": {
-"say": "I can spell soft c and soft g!",
+"say": "I can spell words like ice and cage!",
 "pic": "/pics/ws-bg-park.webp",
 "alt": "A sunny park bench with balloons",
 "home": "Ask someone to read you the 10 words. Spell each one."

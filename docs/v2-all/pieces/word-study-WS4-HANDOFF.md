@@ -18,7 +18,7 @@
 
 ## The exact next step
 1. DONE: Level 4 Units 15-28 pass fresh review (r3: 15-22, 25; r4: 23, 24, 26, 27, 28) with the r4 line fixes applied; maker follows TEACH-PRACTICE-DEEPEN 1b; Units 1, 15-28 off `mistakes-baseline.json`.
-2. Next: Units 1-14 wait for scenes 1-14 (order WS4-1), NOT in the project or the Art Inbox (checked 2026-12-20). When they arrive: check against `docs/art-orders/WS4.md`, add to `art/` with a catalog row, wire each unit like 15-28 (scene, places, at, grows, guide, cast, per-step `we`), fresh review, off the baseline.
+2. 2026-12-21: Units 2-14 got the Glen Avenue Crew and every fix of a fresh content review (`reviews/g4-words-ws2-14-content.md`); all play to Done, 0 fails. 7 of the 14 scenes arrived by email reply (order file, ARRIVED line): Units 1, 2, 3, 4, 10, 11, 14 are wired (scene, places, at, grows, today; hook picture = scene), mistakes.js 0, off the baseline, robot plays them to Done. Fresh review of those 7 (`reviews/g4-words-ws1-14-scenes.md`): 5 PASS, WS1 (feel 3: sort by looks) and WS10 (pile names cut off) not at the bar; all 12 fixes applied the same night (WS1 blanks + a Together for each step; WS10 bins the ___ / a ___ boy / he did it ___, looked at again at 1366 and 390), so all 7 PASS; robot 0 fails. NEXT: wire 5-9, 12, 13 the same way when their scenes come (watch the reply thread "Picture order WS4-1 ... sent again" in the 2.0g mailbox, and the Art Inbox).
 3. Open, not mine: the build's extra empty box (asked WS6 on the card); 5 rhyme gates in every Snowline level (mk-ws.js, WS7); WS28 picture scored 3 (boards bare).
 
 ## The Level 4 world: Glen Avenue, one school year

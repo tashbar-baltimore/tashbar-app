@@ -488,7 +488,8 @@ async function signIn(c) {
  const r = await call('msSignInCode', c, 'v2');   /* 'v2': the server also knows the boys signed up for 2.0 (src/V2Boys.js, role kid2) */
  if (!r || !r.ok) return null;
  if (r.role === 'staff' || r.role === 'parent') return {kind:r.role, name:r.name || '', token:r.token};
- if (r.role === 'kid2') return {kind:'kid2', token:r.token, sid:r.sid, name:r.name, money:null, today:null, cls:null, grade:null};   /* a 2.0 boy: no money (HoS 2026-12-20); his grade and work come from v2bMyDay */
+ if (r.role === 'kid2') { let money = null; try { const m = await call('v2Money', r.token); if (m && typeof m.balance === 'number') money = m.balance / 100; } catch (e) {}   /* his 2.0 jar (src/V2Money.js; HoS 2026-12-20: money is central in 2.0) */
+  return {kind:'kid2', token:r.token, sid:r.sid, name:r.name, money, today:null, cls:null, grade:null}; }   /* his grade and work come from v2bMyDay */
  if (r.role !== 'kid') return null;
  let money = null; try { const L = await call('msLoad', r.token); const st = L && L.states && L.states[r.sid]; if (st && typeof st.balance === 'number') money = st.balance; } catch (e) {}
  let cls = null; try { const m = await call('tmMine', r.token); if (m && m.until > Date.now() && (m.skills || m.skill)) cls = m; } catch (e) {}   /* his teacher's class locks him to its lessons */
@@ -1205,7 +1206,9 @@ TOOLS.signup = async () => {
  body.innerHTML = '<p class="tnone">Loading...</p>';
  let L; try { L = await ladders(); } catch (e) { body.innerHTML = '<p class="tmsg">The school server did not answer. Try again in a minute.</p>'; return; }
  const st = {f:{first:'', li:'', grade:null, code:''}, lv:{}, done:null, sons:null};
- const loadSons = async () => { if (!adult || adult.kind !== 'parent') return; try { st.sons = (await api('v2bList')).boys; } catch (e) { st.sons = []; } render(); };
+ const loadSons = async () => { if (!adult || adult.kind !== 'parent') return; try { st.sons = (await api('v2bList')).boys; } catch (e) { st.sons = []; }
+  try { const m = (await api('v2MoneySons')).sons || []; st.sons.forEach(b => { b.money = m.find(x => x.id === b.id) || null; }); } catch (e) {}   /* his 2.0 money (a parent only; never on staff screens) */
+  render(); };
  function render() {
   const f = st.f;
   if (st.done) { body.innerHTML = `<div class="sudone"><h3>${esc(st.done.name)} is signed up.</h3><p>He signs in on the Royal Road with the code you gave him. His Morning Door shows his own work.</p>
@@ -1218,6 +1221,7 @@ TOOLS.signup = async () => {
    <div class="tgo"><button type="button" class="gold" data-go-sign>Sign him up</button><span class="tmsg" aria-live="polite"></span></div>${sonsHtml()}`;
  }
  const sonsHtml = () => st.sons && st.sons.length ? `<h3>Your sons</h3>${st.sons.map(b => `<div class="trow"><span class="tmed">${esc(initials(b.name))}</span><b>${esc(b.name)}</b><small>${esc(b.gradeName)}</small></div>
+   ${b.money ? `<p class="tnone">Earned: <b>${usd(b.money.balance / 100)}</b> &middot; this week ${usd(b.money.week / 100)} &middot; ${b.money.lessons} ${b.money.lessons === 1 ? 'lesson' : 'lessons'} passed</p>` : ''}
    <ul class="sulist">${b.levels.map(x => `<li>${esc(x.words)}</li>`).join('')}</ul>`).join('')}` : '';
  body.addEventListener('input', e => { const id = e.target.id; if (id === 'suf') st.f.first = e.target.value; else if (id === 'sul') st.f.li = e.target.value; else if (id === 'suc') st.f.code = e.target.value.replace(/\D/g, '').slice(0, 4); });
  body.addEventListener('keydown', e => e.stopPropagation());
@@ -1315,7 +1319,7 @@ const DAYN = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri'];
 async function kidRoom(title, lead, draw, onClick, o = {}) {
  const t = toolCard(title, lead, o), body = t.querySelector('.tbody'); t.querySelector('.tcard').classList.add('wide');
  const st = {I:null}; body.innerHTML = '<p class="tnone">Opening...</p>';
- const load = async () => { st.I = await kidApi(o.load || 'stInfo'); setMoney(st.I && st.I.balance); };
+ const load = async () => { st.I = await kidApi(o.load || 'stInfo'); setMoney(st.I && (o.cents ? st.I.balance / 100 : st.I.balance)); };   /* o.cents: the 2.0 jar counts in cents */
  try { await load(); } catch (e) { body.innerHTML = '<p class="tmsg">The school did not answer. Try again in a minute.</p>'; return; }
  const render = () => { body.innerHTML = draw(st.I, st); };
  body.addEventListener('click', async e => { const b = e.target.closest('button'); if (!b) return; const msg = x => { const m = t.querySelector('.tmsg'); if (m) m.textContent = x; };
@@ -1324,7 +1328,14 @@ async function kidRoom(title, lead, draw, onClick, o = {}) {
  render();
 }
 const perDay = I => { const d = (I.week && I.week.days || []).filter(x => x.cents > 0); return d.length ? (I.week.earned / d.length) : 0; };
-TOOLS.bank = () => kidRoom('The Bank', 'Your money: what you earned, what you spent, what you gave.', (I) => { const W = I.week || {days:[], earned:0, interest:0, spent:0}, mx = Math.max(100, ...W.days.map(x => x.cents));
+/* a 2.0 student's bank (src/V2Money.js v2Money): his own 2.0 jar, what each day earned, and every earning */
+const v2Bank = I => { const W = I.week || {days:[], earned:0}, mx = Math.max(100, ...W.days.map(x => x.cents)), P = (I.pay || {}).lesson || {}, G = I.gamesToday || {cents:0, cap:0};
+ return `<div class="bvault"><small>In your account</small><b>${d$(I.balance)}</b><span>Pass a lesson: ${d$(P.passed || 0)}. Each first-try right answer in a lesson: ${d$(P.right || 0)}. Games pay a little.</span></div>
+  <h3>This week</h3><div class="bweek">${W.days.map((x, i) => `<div><i style="height:${Math.round(100 * x.cents / mx)}%"></i><b>${x.cents ? d$(x.cents) : ''}</b><span>${DAYN[i]}</span></div>`).join('')}</div>
+  <div class="pstats" style="margin-top:12px"><div><b>${d$(W.earned)}</b><span>earned this week</span></div><div><b>${d$(I.today || 0)}</b><span>earned today</span></div><div><b>${d$(G.cents)}</b><span>from games today (at most ${d$(G.cap)})</span></div></div>
+  <h3>What you earned</h3>${(I.rows || []).length ? `<div class="bbook">${I.rows.slice(0, 12).map(r => `<div class="trow"><span class="bemo" aria-hidden="true">${r.kind === 'game' ? '&#127918;' : '&#128216;'}</span><b>${esc(r.why)}</b><small>${new Date(r.at).toLocaleDateString([], {month:'short', day:'numeric'})}</small><span class="bamt">+${d$(r.cents)}</span></div>`).join('')}</div>` : '<p class="tnone">Nothing yet. Pass a lesson to earn your first money.</p>'}`;
+};
+TOOLS.bank = () => boy && boy.kind === 'kid2' ? kidRoom('The Bank', 'Your money: what you earned.', v2Bank, async () => false, {pic:'/pics/world-r-room-money.webp', load:'v2Money', cents:true}) : kidRoom('The Bank', 'Your money: what you earned, what you spent, what you gave.', (I) => { const W = I.week || {days:[], earned:0, interest:0, spent:0}, mx = Math.max(100, ...W.days.map(x => x.cents));
  return `<div class="bvault"><small>In your account</small><b>${d$(Math.round(I.balance * 100))}</b><span>Every right answer earns money. 10 in a row earns a bonus.</span></div>
   <h3>This week</h3><div class="bweek">${W.days.map((x, i) => `<div><i style="height:${Math.round(100 * x.cents / mx)}%"></i><b>${x.cents ? d$(x.cents) : ''}</b><span>${DAYN[i]}</span></div>`).join('')}</div>
   <div class="pstats" style="margin-top:12px"><div><b>${d$(W.earned)}</b><span>earned this week</span></div><div><b>${d$(W.interest)}</b><span>interest the bank paid you</span></div><div><b>${d$(W.spent)}</b><span>spent this week</span></div><div><b>${d$((I.given || {}).mine || 0)}</b><span>you gave to tzedakah</span></div></div>
@@ -1394,7 +1405,7 @@ function playLesson(L) {
  if (!L) return; document.querySelector('.lplay')?.remove();
  const p = document.createElement('div'); p.className = 'lplay'; p.setAttribute('role', 'dialog'); p.setAttribute('aria-label', L.title);
  p.innerHTML = `<div class="lbar"><button type="button" class="quiet lclose">Close</button><div class="ltitle"><small>${esc(L.subject)}${L.skill ? ' · ' + esc(L.skill) : ''}</small><b>${esc(L.title)}</b></div></div>
-  <iframe class="lframe" title="${esc(L.title)}" allow="autoplay; fullscreen" src="${esc(L.page + (L.page.includes('?') ? '&' : '?') + 'in=2' + (boy && boy.kind === 'kid2' ? '&nomoney=1' : ''))}"></iframe><div class="ldone" hidden></div>`;
+  <iframe class="lframe" title="${esc(L.title)}" allow="autoplay; fullscreen" src="${esc(L.page + (L.page.includes('?') ? '&' : '?') + 'in=2')}"></iframe><div class="ldone" hidden></div>`;
  const f = p.querySelector('iframe'), to = location.origin === 'null' ? '*' : location.origin;
  const close = () => { window.removeEventListener('message', onMsg); document.removeEventListener('keydown', onKey, true); p.remove(); const rp = document.querySelector('.room3d'); if (rp) rp.querySelector('.home')?.focus({preventScroll:true}); };
  const onKey = e => { if (e.key === 'Escape' && p.isConnected) { e.stopPropagation(); close(); } };
@@ -1402,7 +1413,8 @@ function playLesson(L) {
   if (d.tl2 === 'ready') f.contentWindow.postMessage({tl2:'hello', token: DEMO ? null : (boy && boy.token) || null, sid: (boy && boy.sid) || null, name: (boy && boy.name) || '', grade: boy ? boy.grade : null}, to);
   else if (d.tl2 === 'close') close();
   else if (d.tl2 === 'done') { doneToday[L.id] = 1; setToday();
-   if (boy && boy.kind === 'kid2' && d.passed !== false && !L.game2) { const b = boy; kapi('v2bFinished', L.id).then(() => boy === b && loadToday(b)).catch(() => {}); }   /* he finished: the server moves him up his ladder */ const n = Number(d.of) || 0, k = Math.min(n, Number(d.right) || 0), dn = p.querySelector('.ldone');
+   if (boy && boy.kind === 'kid2' && d.passed !== false && !L.game2) { const b = boy; kapi('v2bFinished', L.id).then(() => boy === b && loadToday(b)).catch(() => {}); }   /* he finished: the server moves him up his ladder */
+   if (boy && boy.kind === 'kid2' && !DEMO) { const b = boy; setTimeout(() => kapi('v2Money').then(m => { if (boy === b && m && typeof m.balance === 'number') setMoney(m.balance / 100); }).catch(() => {}), 3000); }   /* his jar after the lesson (the last answers reach the server first) */ const n = Number(d.of) || 0, k = Math.min(n, Number(d.right) || 0), dn = p.querySelector('.ldone');
    dn.innerHTML = `<div class="ldcard"><small>${esc(L.subject)}</small><h2>${d.passed === false ? 'Good work. Try it again soon.' : 'You did it!'}</h2>${n ? `<p class="ldscore"><b>${k}</b> of ${n} right</p>` : ''}<p>${esc(L.title)}</p><button type="button" class="gold">Back to ${esc(L.subject)}</button></div>`;
    dn.hidden = false; dn.querySelector('button').addEventListener('click', close); dn.querySelector('button').focus(); } };
  window.addEventListener('message', onMsg); document.addEventListener('keydown', onKey, true); p.querySelector('.lclose').addEventListener('click', close);
@@ -1508,6 +1520,14 @@ document.addEventListener('keydown', e => { if ($('#home').hidden || document.qu
  if (e.key === 'ArrowUp' && road.mode === 'ready') { e.preventDefault(); const t = document.activeElement && document.activeElement.closest('[data-door]'); go(t ? t.dataset.door : '@today'); } });
 
 /* ---------- the pages behind the doors ---------- */
+/* a 2.0 student (live): spending comes with the new money system (HoS 2026-12-20: the store, the canteen, the staff sign-out sheets;
+   docs/v2-all/MONEY.md step 4). Until then these rooms say so plainly and send him to The Bank, where his money is saved. */
+const V2SOON = {store:['The Store', '/pics/ycb-ic-store.webp'], prizes:['Locked prizes', '/pics/ycb-ic-lock.webp'], canteenKid:['The Canteen', '/pics/ycb-ic-canteen.webp']};
+Object.keys(V2SOON).forEach(k => { const f = TOOLS[k]; TOOLS[k] = (...a) => {
+  if (!(boy && boy.kind === 'kid2' && !DEMO)) return f(...a);
+  const t = toolCard(V2SOON[k][0], 'Spending opens soon.', {pic:'/pics/world-r-room-money.webp'});
+  t.querySelector('.tbody').innerHTML = '<p class="tnone">Soon you can spend your money here. Your money is saved in The Bank.</p><div class="tgo" style="justify-content:center"><button type="button" class="gold" data-bank>Open The Bank</button></div>';
+  t.querySelector('[data-bank]').addEventListener('click', () => TOOLS.bank()); }; });
 function openPage(id) {
  closePage(); const h = HALLS.find(x => x.id === id), p = document.createElement('section'); p.className = 'page'; p.setAttribute('role', 'dialog'); p.setAttribute('aria-label', h ? h.name : "Today's lesson");
  /* a boy sees only the subjects assigned to him (HoS 2026-12-13); until the server sends his list (boy.subjects), all of them */

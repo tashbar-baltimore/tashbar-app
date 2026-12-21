@@ -5,7 +5,7 @@
    2. Server down for the whole lesson, then he reloads the page (or opens the next lesson) in the same tab and the server is back:
       the answers from before the reload are still sent, in their own sitting, and the new page works as usual.
    3. The server says no (not a student, a lesson that does not pay): a preview at once, no retries, nothing kept.
-   4. A game round whose gcSave cannot reach the server is kept and sent once the server is back.
+   4. A game round whose v2GameSave cannot reach the server is kept and sent once the server is back.
    Returns { fails, oks }. */
 const path = require('path'), fs = require('fs'), os = require('os'), cp = require('child_process');
 const R = path.join(__dirname, '..', '..');
@@ -105,8 +105,8 @@ module.exports = async function (browser) {
       await open(pg, 'g2-math/pv1'); await pg.waitForTimeout(500);
       const r = await pg.evaluate(b => TLS.gameSave('yard', { id: 'rmadeup9', s: b }, { mode: 'play', lv: 'B1', answers: [{ lv: 'B1', i: 0, d: [1], g: '1', ok: true, ms: 2000 }] }), BOY);
       srv.down = false; const t0 = Date.now();
-      while (Date.now() - t0 < 30000 && !calls.some(c => c.fn === 'gcSave' && !c.dropped)) await pg.waitForTimeout(1000);
-      const g = calls.find(c => c.fn === 'gcSave' && !c.dropped);
+      while (Date.now() - t0 < 30000 && !calls.some(c => c.fn === 'v2GameSave' && !c.dropped)) await pg.waitForTimeout(1000);
+      const g = calls.find(c => c.fn === 'v2GameSave' && !c.dropped);
       if (r !== null) out.fails.push('2.0 outage (game round): gameSave must answer null while the server is down, got ' + JSON.stringify(r));
       else if (!g || g.args[2] !== 'yard' || g.args[3].id !== 'rmadeup9' || g.args[3].answers.length !== 1) out.fails.push('2.0 outage (game round): the round was not sent after the server came back (' + JSON.stringify(calls.map(c => c.fn)) + ')');
       else out.oks.push('2.0 outage: a game round saved while the server was down was sent once it was back');

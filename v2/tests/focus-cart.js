@@ -69,11 +69,11 @@ module.exports = async function (browser) {
         await pg.waitForTimeout(1900);
       }
       const p = [];
-      if (got[1].cents !== 2 * 10) p.push('2 right catches paid ' + got[1].cents + '¢ in the preview jar, not 20¢');
+      if (got[1].cents !== 2 * 2) p.push('2 right catches paid ' + got[1].cents + '¢ in the preview jar, not 4¢ (a game pays 2¢ a right answer, src/V2Money.js)');
       if (!got[2].why) p.push('a look-alike showed no reason');
       if (!got[0].trick && !got[1].trick) p.push('a quick right steer played no zoom trick');
       if (errs.length) p.push('errors: ' + errs.slice(0, 2).join(' | '));
-      if (p.length) out.fails.push('Downhill Run ' + tag + ': ' + p.join('; ')); else out.oks.push(`Downhill Run ${tag}: 2 quick right catches (20¢ preview, trick "${got[0].trick || got[1].trick}"), a look-alike shows "${got[2].why}"`);
+      if (p.length) out.fails.push('Downhill Run ' + tag + ': ' + p.join('; ')); else out.oks.push(`Downhill Run ${tag}: 2 quick right catches (4¢ preview, trick "${got[0].trick || got[1].trick}"), a look-alike shows "${got[2].why}"`);
       await ctx.close();
     }
   } finally { srv.close(); fs.rmSync(site, { recursive: true, force: true }); }

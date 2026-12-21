@@ -3,15 +3,16 @@
    Changes from the book: boys' names, Ima and Abba; "pew" is replaced by "mew" (no church words). Builds on: Unit 7: long u with a silent e. Engine: ws-unit.js. Code: WS.G2.U15. */
 WSU({
 "id": "g2-ws15",
-"skill": "I can spell long u with u_e, u, ew and ue.",
+"skill": "I can spell long u with u + silent e, u, ew and ue.",
 "builds": "Unit 7: long u with a silent e (mule)",
 "scene": {"pic": "/pics/ws-u15-canteen.webp", "alt": "Naftali points at a picture menu at the school canteen counter", "places": [{"x": 17, "y": 85, "w": 29, "h": 20}, {"x": 50, "y": 85, "w": 29, "h": 20}, {"x": 83, "y": 85, "w": 29, "h": 20}], "at": {"x": 68, "y": 84, "w": 36}, "grows": {"pieces": ["/pics/ws2-g-juice.webp"], "size": 5, "n": 8, "at": [[48, 60, 0], [55, 60, 0], [62, 60, 0], [69, 60, 0], [76, 60, 0], [83, 60, 0], [90, 60, 0], [97, 60, 0]]}},
-"today": "Long u: u_e, u, ew and ue.",
+"today": "Long u: cute, music, few, blue.",
 "reteach": {"way": "where the sound is", "teach": [{"label": "cute", "title": "Say <em>cute</em>.", "parts": ["c", "u", "t", "e"], "notes": ["c.", "u says its name.", "t.", "e at the end."], "end": "<b>cute</b>."}, {"label": "few", "title": "Say <em>few</em>. Long u at the end.", "parts": ["f", "ew"], "notes": ["f.", "ew: long u at the end."], "end": "<b>few</b>."}]},
 "groups": [
 {
-"bin": "u_e (as in fuse)",
-"tap": "u_e",
+"blank": "u(?<k>[^aeiou])e",
+"bin": "u + silent e (as in fuse)",
+"tap": "u + silent e",
 "words": [
 "cute",
 "cube",
@@ -19,6 +20,7 @@ WSU({
 ]
 },
 {
+"blank": "u",
 "bin": "u (as in music)",
 "tap": "u alone",
 "words": [
@@ -28,6 +30,7 @@ WSU({
 ]
 },
 {
+"blank": "ew|ue",
 "bin": "ew or ue",
 "tap": "ew or ue",
 "words": [
@@ -176,7 +179,7 @@ WSU({
 },
 "teach": [
 {
-"label": "u_e",
+"label": "u + silent e",
 "title": "Watch me spell <em>cube</em>.",
 "parts": [
 "c",

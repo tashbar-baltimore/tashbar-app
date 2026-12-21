@@ -20,6 +20,7 @@ const BLOCK = {
   /* WS4 content review of Level 4 Units 2-14: a second word also fits */
   'G4U4:fit:pry': 'prize also fits (prize the lid open)', 'G4U4:fit:smile': 'child also fits', 'G4U7:fit:touch': 'snatch also fits', 'G4U9:fit:torch': 'dart also fits', 'G4U2:fit:slate': 'clay also fits (clay roofs)', 'G4U10:fit:hardly': 'gladly nearly fits',
   'G4U26:fit:dragon': 'raisin also fits (The story had a raisin in it)',   /* WS4 review 4 */
+  'G4U2:fit:rail': 'gate also fits (a stair gate)',   /* WS4 review of the Unit 1-14 scenes */
   /* WS7 review 2 MUST 1: classify also fits 'put into groups'; identify nearly fits 'point it out'; soft second answers from review 1 */
   'G7U12:fit:musician': 'physician also fits', 'G5U19:fit:searcher': 'rancher also fits', 'G8U9:fit:laboratory': 'library also fits', 'G5U20:fit:hesitance': 'persistence nearly fits',
   'G6U14:fit:excitement': 'activity nearly fits', 'G6U11:fit:courageous': 'furious nearly fits', 'G7U12:fit:confusion': 'attention nearly fits', 'G5U19:fit:moisture': 'mixture nearly fits',
@@ -192,7 +193,9 @@ const ALSO_RHYME = { see: ['me', 'he', 'we', 'be', 'she', 'key', 'tea', 'sea', '
    two misspellings as the other gates, made at the join from the lesson's own parts (say 'camp + fire'): the first word's last letter dropped
    (camfire) and one sound spelled another way in the second word (campfier). Its rhyme words get no read gates. */
 /* TWIN (WS4 2026-12-20, review 3 of Level 4): a sound-alike unit's gates put each word next to its twin (root and route), so he picks by meaning */
-const TWIN = { G8U7: { scheme: 'symbol' }, G4U27: { root: 'route', route: 'root', prince: 'prints', prints: 'prince', patience: 'patients', patients: 'patience', flour: 'flower', flower: 'flour', knight: 'night', night: 'knight', guest: 'guessed', guessed: 'guest' } };
+const TWIN = { G8U7: { scheme: 'symbol' }, G4U27: { root: 'route', route: 'root', prince: 'prints', prints: 'prince', patience: 'patients', patients: 'patience', flour: 'flower', flower: 'flour', knight: 'night', night: 'knight', guest: 'guessed', guessed: 'guest' },
+  /* WS5 review 2 of Level 5 (2026-12-21): Unit 22 never set a word against its sound-alike partner */
+  G5U22: { sweet: 'suite', suite: 'sweet', pray: 'prey', prey: 'pray', waste: 'waist', waist: 'waste', manor: 'manner', manner: 'manor', presents: 'presence', presence: 'presents', council: 'counsel', counsel: 'council', pole: 'poll', poll: 'pole', pier: 'peer', peer: 'pier', stationery: 'stationary', stationary: 'stationery' } };
 const twinIn = (id, w, dd) => { const t = (TWIN[id] || {})[w]; return t ? [t].concat(dd.filter((x) => x !== t)).slice(0, 2) : dd.slice(0, 2); };
 const SPELLGATE = { G4U15: true };
 const SOUNDALIKE = [['ight', 'ite'], ['ire', 'ier'], ['ow', 'o'], ['oa', 'o'], ['ea', 'e'], ['ead', 'ed'], ['oo', 'u'], ['ou', 'ow'], ['ai', 'a'], ['air', 'are'], ['ir', 'er'], ['or', 'er'], ['oad', 'ode'], ['old', 'ould'], ['elf', 'elph']];
@@ -212,7 +215,7 @@ const clean = (w) => { const t = String(w).trim().replace(/'/g, '\u2019'); if (N
 const LABEL = {   /* J4 review 1: a gate label he can read at speed (12 letters or so); the lesson's full words are said and shown as Remember (tapSay) */
   'a and silent e': 'a_e', 'i and silent e': 'i_e', 'o or e with silent e': 'o_e/e_e', 'o and silent e': 'o_e', '/er/ at the end': 'er (end)',
   'ey at the end': 'ey (end)', 'y or i alone': 'y/i', 'eigh, ey or a': 'eigh/ey/a', 'ch (no t)': 'ch', 'th, wh or ng': 'th/wh/ng',
-  'a suffix that makes a thing': 'a thing', 'an ending that names a thing': 'a thing', 'eigh, ey, or a': 'eigh/ey/a', 'an ending that describes': 'describing', 'an ending that tells how': 'tells how', 'a suffix that makes a describing word': 'describing', 'a suffix that tells how': 'tells how',
+  'a suffix that makes a thing': 'a thing', 'an ending that names a thing': 'a thing', 'an ending that names things': 'a thing', 'eigh, ey, or a': 'eigh/ey/a', 'an ending that describes': 'describing', 'an ending that tells how': 'tells how', 'a suffix that makes a describing word': 'describing', 'a suffix that tells how': 'tells how',
   'c that says /s/': 'soft c', 'short a or e': 'short a or e', 'short o or u': 'short o or u', 'mb, bt or sw': 'mb, bt, sw',   /* J4 review 3 SMALL 10: words he reads, no slashes */ 'ge, no d before it': 'ge', 'just s added': '+ s', 'just es added': '+ es', 'y changed to i': 'y to i',
   'when, where or how': 'when/where', 'a doubled letter': 'double it', 'a doubled last letter': 'double it', 'a dropped e': 'drop the e', 'just added': 'just add', 'nothing changed': 'no change',
   'oo like moon': 'oo (moon)', 'ew, u or ui': 'ew/u/ui', 'oo like book': 'oo (book)', 'oo as in book': 'oo (book)',
@@ -415,6 +418,19 @@ rows.forEach((r) => { const pool = [...new Set(r.items.filter(Boolean).map((d) =
     if (alt) { d[3] = alt; if (process.env.WS7_SHOW) console.log('ANFIX', r.id, d.join(' | ')); } }); });
 rows.filter((r) => r.id === 'WS28').forEach((r) => { const le = [...new Set(r.items.filter((d) => d && d[0] !== 'find').flatMap((d) => d.slice(1)).filter((x) => /^[a-z]*([b-df-hj-np-tv-z])\1le$/.test(x)))];
   r.items = r.items.filter((d) => d && d[0] !== 'find').concat(le.map((w) => { const sg = w.replace(/([b-df-hj-np-tv-z])\1le$/, '$1le'); return ['spell', w, w.slice(0, -2) + 'el', sg]; })); });
+/* HANDSPELL (WS5 review 2 of Level 5, 2026-12-21): Units 21 and 28 had no gate that asks the rule (keep the base word; able or ible), so the
+   sorts were done by looks. Each word gets two misspellings made at the place the rule decides, read by hand (none is a real word; the
+   accepted variants likeable, loveable and useable are left out). A word's read gate becomes this spelling gate while at least 5 reads stay. */
+const HANDSPELL = {
+  G5U21: { usually: ['usualy', 'usally'], finally: ['finaly', 'finnally'], apparently: ['apparantly', 'aparently'], completely: ['completly', 'completley'], eventually: ['eventualy', 'eventully'], carefully: ['carefuly', 'carfully'],
+    serious: ['serius', 'seriouse'], furious: ['furius', 'furios'], forgetful: ['forgetfull', 'forgettful'], comfortable: ['comfortible', 'confortable'], safety: ['safty', 'safeity'], activity: ['activaty', 'activety'],
+    sickness: ['sicknes', 'sickniss'], microscopic: ['microscopick', 'microscopik'], allergic: ['allergick', 'alergic'], scientific: ['sientific', 'scientifick'] },
+  G5U28: { enjoyable: ['enjoyible', 'enjoiable'], breakable: ['breakible', 'brakeable'], respectable: ['respectible', 'respecktable'], affordable: ['affordible', 'afordable'], laughable: ['laughible', 'laffable'],
+    comfortable: ['comfortible', 'comfortabel'], suitable: ['suitible', 'sutable'], honorable: ['honorible', 'honerable'], likable: ['likible', 'likabel'], lovable: ['lovible', 'luvable'],
+    unbelievable: ['unbelieveable', 'unbelievible'], possible: ['possable', 'posible'], invisible: ['invisable', 'invisibel'], usable: ['usible', 'usabel'] } };
+rows.forEach((r) => { const H = HANDSPELL[r.id]; if (!H) return; let left = r.items.filter((it) => it && it[0] === 'read').length; const have = new Set(r.items.filter((it) => it && it[0] === 'spell').map((it) => it[1]));
+  r.items = r.items.map((it) => { if (!it || it[0] !== 'read' || !H[it[1]] || have.has(it[1]) || left <= 5) return it; left--; have.add(it[1]); return ['spell', it[1]].concat(H[it[1]]); });
+  Object.keys(H).forEach((w) => { if (!have.has(w)) { have.add(w); r.items.push(['spell', w].concat(H[w])); } }); });
 rows.forEach((r) => { r.name = String(r.name).replace(/\/([a-z]+)\//g, '$1'); });   /* J4 review 4 SMALL 13: no slashes on screen */
 const out = '/* made by mk-ws.js from v2/app/g2-words/wsN.js and g4-words/wsN.js (do not edit by hand): Snowline\'s Word Study levels, one per unit, in unit order */\nwindow.SNOW_WS = ' + JSON.stringify(rows) + ';\n';
 fs.writeFileSync(OUT, out);

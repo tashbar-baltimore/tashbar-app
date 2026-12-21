@@ -20,7 +20,7 @@ RHY: [ ['tail', ['rail', 'mail'], ['real', 'reef']], ['play', ['clay', 'tray'], 
 warm: [ ['build', 'Let’s build a sukkah.'], ['gym', 'We play ball in the gym.'] ],
 review: [ ['wealth', 'Torah is worth more than wealth.'], ['shelf', 'Put it on the shelf.'] ],
 heart: [ ['great', 'What a great day!'], ['straight', 'Stand up straight.'], ['break', 'Don’t break the cup.'] ],
-sortSay: 'Sort by the long a spelling.', sortHint: 'Tap 🔊. Is it a_e, ai, ay, eigh or ey?',
+sortSay: 'Sort by the long a spelling.', sortHint: 'Tap 🔊. Is it a_e, ai, ay, eigh, ey or just a?',
 /* THE SCENE (WS4, order WS4-1 #2, arrived 2026-12-21): the yeshiva office. He puts each word in the top cubby of its long a spelling and writes each word on the brass plates of the bottom row. What grows: the pictures of the words come in. */
 scene: { pic: '/pics/ws4-sc-mail-cubbies.webp', alt: 'A yeshiva office: a rebbe with envelopes and a boy by six empty mail cubbies',
  places: [ { x: 50.5, y: 22, w: 17, h: 22 }, { x: 69.5, y: 22, w: 17, h: 22 }, { x: 88, y: 22, w: 17, h: 22 } ],
@@ -36,10 +36,10 @@ hook: { label: 'Eight cars', title: 'Long a, many ways.', pic: '/pics/ws4-sc-mai
 hookb: { kind: 'pick', say: 'Which word says long a?', show: '<p class="spsent">Long a says its name: a, like <b>day</b>.</p>', opts: ['they', 'then'], right: 0, n: 'they',
  why: '<b>They</b>: th · ey. Here ey says long a.', pay: 'The team ey can say long a!' },
 teach: [
- { label: 'a_e', title: 'Now <em>gate</em>.', parts: ['g', 'a', 't', 'e'], notes: ['/g/. Write <b>g</b>.', 'Long a. Write <b>a</b>.', '/t/. Write <b>t</b>.', 'Add a silent <b>e</b>. It makes a say its name.'], end: 'a, then t, then silent e: gate.', we: { w: 'slate', hint: 'a, then silent e at the end.' } },
- { label: 'ai', title: 'Watch me spell <em>drain</em>.', parts: ['d', 'r', 'ai', 'n'], notes: ['/d/. Write <b>d</b>.', '/r/. Write <b>r</b>.', 'Long a in the middle. Here it is <b>ai</b>.', '/n/. Write <b>n</b>.'], end: 'The team ai is often in the middle of a word: drain.', we: { w: 'paint', hint: 'Long a in the middle: ai.' } },
+ { label: 'a_e', title: 'Watch me spell <em>gate</em>.', parts: ['g', 'a', 't', 'e'], notes: ['/g/. Write <b>g</b>.', 'Long a. Write <b>a</b>.', '/t/. Write <b>t</b>.', 'Add a silent <b>e</b>. It makes a say its name.'], end: 'a, then t, then silent e: gate.', we: { w: 'slate', hint: 'a, then silent e at the end.' } },
+ { label: 'ai', title: 'Now <em>drain</em>.', parts: ['d', 'r', 'ai', 'n'], notes: ['/d/. Write <b>d</b>.', '/r/. Write <b>r</b>.', 'Long a in the middle. Here it is <b>ai</b>.', '/n/. Write <b>n</b>.'], end: 'The team ai is often in the middle of a word: drain.', we: { w: 'paint', hint: 'Long a in the middle: ai.' } },
  { label: 'ay', title: 'Now <em>clay</em>.', parts: ['c', 'l', 'ay'], notes: ['/k/. Write <b>c</b>.', '/l/. Write <b>l</b>.', 'Long a at the end. Here it is <b>ay</b>.'], end: 'The ay is often at the end of a word: clay.', we: { w: 'tray', hint: 'Long a at the end: ay.' } },
- { label: 'eigh', title: 'Now <em>eight</em>.', parts: ['eigh', 't'], notes: ['Long a, spelled <b>eigh</b>. Four letters, one sound!', '/t/. Write <b>t</b>.'], end: 'eigh says long a: eight, weigh. So does ey: they, obey.', we: { w: 'weigh', hint: 'Long a here is eigh, like eight.' } }
+ { label: 'eigh', title: 'Now <em>eight</em>.', parts: ['eigh', 't'], notes: ['Long a, spelled <b>eigh</b>. Four letters, one sound!', '/t/. Write <b>t</b>.'], end: 'eigh says long a: eight, weigh. So does ey: they. In ma-jor, just a.', we: { w: 'weigh', hint: 'Long a here is eigh, like eight.' } }
 ],
 who: { kind: 'who', say: 'How do you spell "tray"? Who’s right?', show: '<p class="spsent">Ima put the challah on a ___.</p>',
  opts: [ { name: 'Avrumi', pic: '/pics/core-c45-cast-avrumi.webp', say: 'trai' }, { name: 'Yehuda', pic: '/pics/core-c45-cast-yehuda.webp', say: 'tray' } ], right: 1, c: 'trae',

@@ -8,9 +8,9 @@
 WSU({
 "id": "g2-ws27",
 "skill": "I can spell long words with a silent e part.",
-"builds": "Unit 26: closed and open parts",
+"builds": "Unit 26: words like magnet and lady",
 "scene": {"pic": "/pics/ws-u27-tadpole.webp", "alt": "Dovid crouches by a puddle and smiles at nine tadpoles", "places": [{"x": 17, "y": 85, "w": 29, "h": 20}, {"x": 50, "y": 85, "w": 29, "h": 20}, {"x": 83, "y": 85, "w": 29, "h": 20}], "at": {"x": 22, "y": 40, "w": 36}, "grows": {"pieces": ["/pics/ws2-g-tadpole.webp"], "size": 4, "n": 10, "at": [[25, 80, 0], [32, 84, 0], [40, 80, 0], [48, 84, 0], [30, 90, 0], [38, 92, 0], [46, 90, 0], [20, 86, 0], [54, 80, 0], [56, 88, 0]]}},
-"today": "Long words: two parts, one with a silent e.",
+"today": "Long words have two parts. One part has a silent e.",
 "reteach": {"way": "clap the parts, then spell each part", "teach": [{"label": "tadpole", "title": "Clap <em>tad-pole</em>.", "parts": ["tad", "pole"], "notes": ["tad.", "pole: o, then the silent e."], "end": "<b>tadpole</b>."}, {"label": "sidewalk", "title": "Clap <em>side-walk</em>.", "parts": ["side", "walk"], "notes": ["side: i, then the silent e.", "walk."], "end": "<b>sidewalk</b>."}]},
 "say": {
 "replace": "re · place",
@@ -21,7 +21,7 @@ WSU({
 },
 "groups": [
 {
-"bin": "a_e (long a)",
+"bin": "a + silent e (long a)",
 "tap": "a and silent e",
 "tapSay": "Tap words with long a and silent e.",
 "blank": "a(?<k>[^aeiou]+)e",
@@ -31,7 +31,7 @@ WSU({
 ]
 },
 {
-"bin": "i_e (long i)",
+"bin": "i + silent e (long i)",
 "tap": "i and silent e",
 "blank": "i(?<k>[^aeiou]+)e",
 "words": [
@@ -42,9 +42,9 @@ WSU({
 ]
 },
 {
-"bin": "o_e or e_e",
+"bin": "o or e + silent e",
 "tap": "o or e with silent e",
-"tapSay": "Tap the words with o_e or e_e.",
+"tapSay": "Tap the words with o or e + silent e.",
 "blank": "[oe](?<k>[^aeiou]+)e",
 "words": [
 "tadpole",

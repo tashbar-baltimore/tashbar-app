@@ -1,17 +1,21 @@
 /* v2/app/stage/server.js: THE SCHOOL SERVER for 2.0 lessons and games (HoS 2026-12-18, first 2.0 launch set). Money is set only by the server
-   (src/V2Lessons.js for lessons, src/GameCore.js for games); this file only reports what he did and shows what the server paid.
+   (src/V2Money.js, the 2.0 pay table and the 2.0 ledger, HoS 2026-12-20); this file only reports what he did and shows what the server paid.
    - His sign-in: from this tab's saved 2.0 session, else from the page that opened this one (the Royal Road's lesson player answers
      {tl2:'ready'} with {tl2:'hello', token, sid}; docs/world-home/LESSON-PLAYER.md). A game opened over a lesson reads what the lesson saved.
      No sign-in (a preview, the review page, a demo): nothing is sent and the jar stays a PREVIEW, as before.
    - Lessons: TLS.lesson(id, onLive) opens a sitting (v2LessonStart); TLS.answer(a, want) reports one answer the stage paid or missed
      ({n, ok, first, phase, ms}; want = the cents the stage showed for it) and, when the server answers, TLS.onAdjust(delta) corrects the jar
      by what the server paid less (an item already paid, the day cap). Sent in small batches; a refusal for time is sent again later.
-   - Games: TLS.gameStart(game) -> round id or null; TLS.gameSave(game, round) -> the server's reply (cents paid) or null.
+   - The check: TLS.passed({ set, right, of }, want) when he passes it; the server pays the pass once per lesson (src/V2Money.js).
+   - Games: TLS.gameStart(game) -> round id or null; TLS.gameSave(game, h, round) -> the server's reply (cents paid) or null. round = { level, score,
+     answers: [{ ok, ms }] } (v2GameStart / v2GameSave; every 2.0 game pays a little, all games together at most the day cap).
    - When the server cannot be reached (docs/v2-all/OUTAGE.md): a lesson keeps every answer and tries again (also to open the sitting:
      a failed v2LessonStart no longer turns the sitting into a preview). Unsent answers are kept in this tab (sessionStorage 'tl2-wait'),
      so a reload or the next page sends them, each in its own sitting. Only the server's own "no" makes a preview. A game round whose
      gcSave cannot reach the server is kept the same way and sent later (the end card says nothing was paid yet). Test: v2/tests/outage.js.
-   Only pages that load this file talk to the server: the lessons on lessons/LESSONS.json and their game halves. */
+   - A game on the shared stage: TLS.gameAuto(game) opens one round when the page mounts, and each STAGE.right / STAGE.wrong is sent with
+     TLS.gameAnswer (in batches; the jar is corrected to what the server paid, e.g. at the day cap).
+   stage.js loads this file on every lesson and game page (HoS 2026-12-20: every lesson and game pays); only a signed-in 2.0 student is paid. */
 (function () {
   var API = '__V2_API_URL__', KEY = 'tl2-session';
   var on = API.indexOf('__') !== 0 && typeof fetch === 'function';
@@ -64,15 +68,15 @@
     (function next() { var e = mine.shift(); if (e) send(e, 2000).then(next); })();
   }
   function send(e, wait) {
-    if (e.game) return call('gcSave', [e.token, e.sid, e.game, e.round]).then(function () { e.a = []; wPut(e); },   /* a game round: sent once it arrives (paid or not) */
+    if (e.game) return call('v2GameSave', [e.token, e.sid, e.game, e.round]).then(function () { e.a = []; wPut(e); },   /* a game round: sent once it arrives (paid or not) */
       function (er) { if (!er || !er.net) { e.a = []; wPut(e); return; } return later(Math.min(60000, wait)).then(function () { return send(e, wait * 2); }); });
     if (!e.a.length) { wPut(e); return Promise.resolve(); }
     var go = e.rid ? Promise.resolve({ ok: true, id: e.rid }) : call('v2LessonStart', [e.token, e.sid, e.lesson]);
     return go.then(function (r) {
       if (!r || !r.ok || !r.id || /^look/.test(r.id)) { e.a = []; wPut(e); return; }   /* the server's no: nothing to keep */
       if (!e.rid) { e.rid = r.id; wPut(e); }
-      var batch = e.a.slice(0, 20);
-      return call('v2LessonSave', [e.token, e.sid, e.lesson, { id: e.rid, answers: batch }]).then(function (r) {
+      var batch = e.a.slice(0, 20), chk = batch.filter(function (x) { return x && x.check; })[0];
+      return call('v2LessonSave', [e.token, e.sid, e.lesson, { id: e.rid, answers: batch.filter(function (x) { return x && !x.check; }), check: chk ? chk.check : undefined }]).then(function (r) {
         if (r && r.ok) { e.a = e.a.slice(batch.length); wPut(e); return send(e, 2000); }
         if (r && r.why === 'time') return later(Math.min(60000, wait)).then(function () { return send(e, wait * 2); });
         if (r && r.why === 'round' && !e.again) { e.again = 1; e.rid = null; wPut(e); return send(e, 2000); }   /* the sitting ran out (3 hours): one new sitting */
@@ -83,12 +87,13 @@
 
   /* ---------- lessons ---------- */
   var L = { id: null, rid: null, s: null, live: false, q: [], fly: [], busy: false, wait: 0, dead: false, k: PID + ':L' };
-  function keep() { if (L.s && !L.dead) wPut({ k: L.k, lesson: L.id, rid: L.rid, token: L.s.token, sid: L.s.sid, a: L.fly.concat(L.q).map(function (x) { return x.a; }) }); }
+  function keep() { if (L.s && !L.dead) wPut({ k: L.k, lesson: L.id, rid: L.rid, token: L.s.token, sid: L.s.sid, a: L.fly.concat(L.q).map(function (x) { return x.c ? { check: x.c } : x.a; }) }); }
   function flush() {
     if (!L.live || L.busy || L.dead || !L.q.length) return;
     var batch = L.q.splice(0, 20), want = batch.reduce(function (t, x) { return t + x.want; }, 0);
     L.busy = true; L.fly = batch;
-    call('v2LessonSave', [L.s.token, L.s.sid, L.id, { id: L.rid, answers: batch.map(function (x) { return x.a; }) }]).then(function (r) {
+    var chk = batch.filter(function (x) { return x.c; })[0];   /* the check, passed: paid as a whole (src/V2Money.js) */
+    call('v2LessonSave', [L.s.token, L.s.sid, L.id, { id: L.rid, answers: batch.filter(function (x) { return !x.c; }).map(function (x) { return x.a; }), check: chk ? chk.c : undefined }]).then(function (r) {
       L.busy = false; L.fly = [];
       if (r && r.ok) { L.wait = 0; keep(); if (r.cents !== want && TLS.onAdjust) TLS.onAdjust(r.cents - want); return flush(); }
       if (r && r.why === 'time') { L.q = batch.concat(L.q); L.wait = Math.min(60000, Math.max(4000, (L.wait || 2000) * 2)); setTimeout(flush, L.wait); return; }   /* faster than the server allows yet: send again later */
@@ -101,6 +106,27 @@
       L.rid = r.id; L.live = true; keep(); if (L.onLive) L.onLive(); flush();
     }).catch(function (e) { if (!e || !e.net) { L.q = []; L.dead = true; wPut({ k: L.k, a: [] }); if (L.onWait) L.onWait(false); return; } setTimeout(function () { open(Math.min(60000, wait * 2)); }, wait); });
   }
+  /* a game's round, in the shape the 2.0 pay table reads (src/V2Money.js v2GameSave): each answer { n, ok, ms }; level; score = right answers */
+  function gRound(id, r) {
+    r = r || {}; var a = Array.isArray(r.answers) ? r.answers : [];
+    return { id: id, level: String(r.level || r.lv || ''), score: Math.max(0, Math.floor(Number(r.score) || 0)),
+      answers: a.slice(0, 80).map(function (x, i) { return { n: i, ok: x === 1 || x === true || !!(x && x.ok === true), ms: Math.max(0, Math.round(Number(x && x.ms) || 0)) }; }) };
+  }
+  /* the shared stage's game round (TLS.gameAuto / gameAnswer) */
+  var G = { game: '', id: null, s: null, q: [], n: 0, busy: false, dead: false, wait: 0, t: null };
+  function gDie() { G.dead = true; var all = G.q.reduce(function (t, x) { return t + x.want; }, 0); G.q = []; if (all && TLS.onAdjust) TLS.onAdjust(-all); }   /* no round: take back what the jar showed */
+  function gFlush() {
+    if (!G.id || G.busy || G.dead || !G.q.length) return;
+    var cut = 0; while (cut < G.q.length && cut < 20 && !G.q[cut].end) cut++; if (cut < G.q.length && G.q[cut].end) cut++;   /* a batch ends at the end of a run */
+    var batch = G.q.splice(0, cut), want = batch.reduce(function (t, x) { return t + x.want; }, 0), end = batch.filter(function (x) { return x.end; })[0]; G.busy = true;
+    var round = { id: G.id, answers: batch.filter(function (x) { return x.a; }).map(function (x) { return x.a; }) }; if (end) { round.level = end.end.level; round.score = end.end.score; }
+    call('v2GameSave', [G.s.token, G.s.sid, G.game, round]).then(function (r) {
+      G.busy = false;
+      if (r && r.ok) { G.wait = 0; if (r.cents !== want && TLS.onAdjust) TLS.onAdjust(r.cents - want); return gFlush(); }
+      if (r && r.why === 'time') { G.q = batch.concat(G.q); G.wait = Math.min(60000, Math.max(4000, (G.wait || 2000) * 2)); setTimeout(gFlush, G.wait); return; }
+      G.dead = true; var all = want + G.q.reduce(function (t, x) { return t + x.want; }, 0); G.q = []; if (all && TLS.onAdjust) TLS.onAdjust(-all);   /* the round is closed: nothing more is paid */
+    }).catch(function () { G.busy = false; G.q = batch.concat(G.q); G.wait = Math.min(60000, (G.wait || 2000) * 2); setTimeout(gFlush, G.wait); });   /* the server cannot be reached: try again later */
+  }
   var TLS = window.TLS = {
     live: function () { return L.live; },
     session: session,
@@ -112,19 +138,40 @@
       }).catch(function () { L.q = []; L.dead = true; });
     },
     answer: function (a, want) { if (!L.id || L.dead) return; L.q.push({ a: a, want: want || 0 }); if (L.q.length > 80) L.q.shift(); keep(); flush(); },
+    passed: function (c, want) { if (!L.id || L.dead) return; L.q.push({ c: { set: c.set, right: c.right, of: c.of }, want: want || 0 }); keep(); flush(); },   /* he passed the check: c = { set:'A'|'B'|'C', right, of } */
     onAdjust: null,
 
     /* ---------- games ---------- */
+    /* a game page on the shared stage (stage.js): every right or wrong answer goes to one server round, sent in small batches. A game that
+       opens its own rounds (TLS.gameStart, e.g. The Builders' Yard) is left alone. */
+    gameAuto: function (game, onLive) {
+      if (G.game) return; G.game = String(game || '');
+      session().then(function (s) { if (!s || TLS.manual) { G.dead = true; return; } G.s = s;
+        return call('v2GameStart', [s.token, s.sid, G.game]).then(function (r) {
+          if (!r || !r.ok || !r.id || /^look/.test(r.id)) { gDie(); return; }
+          G.id = r.id; if (onLive) onLive(); gFlush();
+        }); }).catch(function () { gDie(); });
+    },
+    gameAnswer: function (ok, ms, want) {
+      if (!G.game || G.dead || TLS.manual) return;
+      G.q.push({ a: { n: G.n++, ok: !!ok, ms: Math.max(0, Math.round(ms || 0)) }, want: want || 0 }); if (G.q.length > 80) { var o = G.q.shift(); if (o.want && TLS.onAdjust) TLS.onAdjust(-o.want); }
+      clearTimeout(G.t); if (G.q.length >= 10) gFlush(); else G.t = setTimeout(gFlush, 4000);
+    },
+    gameEnd: function (level, score) {   /* the end of a run (STAGE.finish): his score on that level; a new best pays a little */
+      if (!G.game || G.dead || TLS.manual) return;
+      G.q.push({ end: { level: String(level || '').replace(/[^A-Za-z0-9_.-]/g, '').slice(0, 40), score: Math.max(0, Math.floor(score || 0)) }, want: 0 }); clearTimeout(G.t); gFlush();
+    },
     gameStart: function (game) {
+      TLS.manual = true;
       return session().then(function (s) {
         if (!s) return null;
-        return call('gcStart', [s.token, s.sid, game]).then(function (r) { return r && r.ok && r.id && !/^look/.test(r.id) ? { id: r.id, s: s } : null; });
+        return call('v2GameStart', [s.token, s.sid, game]).then(function (r) { return r && r.ok && r.id && !/^look/.test(r.id) ? { id: r.id, s: s } : null; });
       }).catch(function () { return null; });
     },
     gameSave: function (game, h, round) {
       if (!h || !h.id) return Promise.resolve(null);
-      round.id = h.id;
-      return call('gcSave', [h.s.token, h.s.sid, game, round]).then(function (r) { return r && r.ok ? r : null; }).catch(function (er) {
+      round = gRound(h.id, round);
+      return call('v2GameSave', [h.s.token, h.s.sid, game, round]).then(function (r) { return r && r.ok ? r : null; }).catch(function (er) {
         if (er && er.net) { var e = { k: PID + ':g:' + h.id, game: game, token: h.s.token, sid: h.s.sid, round: round, a: [1] }; wPut(e); later(4000).then(function () { return send(e, 8000); }); }   /* the server cannot be reached: keep the round, send it later */
         return null;
       });

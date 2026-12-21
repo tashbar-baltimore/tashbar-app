@@ -6,7 +6,7 @@
    Engine: ws-unit.js. Code: WS.G2.U26. */
 WSU({
 "id": "g2-ws26",
-"skill": "I can spell words with closed and open parts.",
+"skill": "I can spell words like magnet and lady.",
 "builds": "Unit 25: short ea, ou and y (one-beat words)",
 "scene": {"pic": "/pics/ws-u26-magnet.webp", "alt": "Avi holds a red horseshoe magnet that pulls paper clips", "places": [{"x": 16, "y": 25, "w": 28, "h": 20}, {"x": 16, "y": 75, "w": 28, "h": 20}], "at": {"x": 22, "y": 50, "w": 34}, "grows": {"pieces": ["/pics/ws2-g-paperclip.webp"], "size": 3, "n": 10, "path": [[58, 82], [78, 93], 6]}},
 "today": "Long words come in parts.",
@@ -25,9 +25,9 @@ WSU({
 },
 "groups": [
 {
-"bin": "short first vowel",
-"tap": "closed",
-"tapSay": "Tap the words with a short first vowel.",
+"bin": "short, like mag",
+"tap": "short",
+"tapSay": "Tap the words that start short, like magnet.",
 "blank": "(?<=^[^aeiou]*[aeiou])[^aeiouy]+(?=[aeiouy])",
 "words": [
 "pencil",
@@ -38,9 +38,9 @@ WSU({
 ]
 },
 {
-"bin": "long first vowel",
-"tap": "open",
-"tapSay": "Tap the words with a long first vowel.",
+"bin": "says its name, like la",
+"tap": "says its name",
+"tapSay": "Tap the words that start like lady.",
 "blank": "(?<=^[^aeiou]*[aeiou])[^aeiouy]+(?=[aeiouy])",
 "words": [
 "lady",
@@ -139,8 +139,8 @@ WSU({
 "Someone is at the door."
 ]
 ],
-"sortSay": "Tap 🔊 to hear it. Is the first vowel short?",
-"sortHint": "Short first vowel, or does it say its name?",
+"sortSay": "Tap 🔊 to hear it. Is the first part short?",
+"sortHint": "Say the first part. Short, or does it say its name?",
 "hook": {
 "label": "Supper",
 "title": "Supper and gravy.",
@@ -158,8 +158,8 @@ WSU({
 },
 "hookb": {
 "kind": "pick",
-"say": "Which word has a short first vowel?",
-"show": "<p class=\"spsent\">A closed part: <b>mag</b> · net.</p>",
+"say": "Which word starts short, like magnet?",
+"show": "<p class=\"spsent\">A short part: <b>mag</b> · net.</p>",
 "opts": [
 "magnet",
 "solo"
@@ -167,11 +167,11 @@ WSU({
 "right": 0,
 "n": "magnet",
 "why": "<b>mag</b> · net: the g closes it. The a is short.",
-"pay": "Magnet starts closed!"
+"pay": "Magnet starts short!"
 },
 "teach": [
 {
-"label": "closed",
+"label": "short",
 "title": "Watch me spell <em>magnet</em>.",
 "parts": [
 "mag",
@@ -181,10 +181,10 @@ WSU({
 "You hear mag. The g closes it. Short a.",
 "You hear net. Short e. Write <b>net</b>."
 ],
-"end": "Closed part: the vowel is short."
+"end": "mag ends with g, so a is short."
 },
 {
-"label": "open",
+"label": "says its name",
 "title": "Now <em>lady</em>.",
 "parts": [
 "la",
@@ -194,7 +194,7 @@ WSU({
 "You hear la. It ends with a. A says its name.",
 "You hear dy. Here y says long e."
 ],
-"end": "Open part: the vowel says its name."
+"end": "la ends with a, so a says its name."
 },
 {
 "label": "two",
@@ -274,18 +274,18 @@ WSU({
 "alt": "Dovid",
 "wrote": "He sang a <b>solow</b>.",
 "opts": [
-"Solo ends with an open o.",
+"In solo, each o says its name.",
 "He left out the l.",
 "Solo needs two l's."
 ],
 "right": 0,
 "n": "o",
-"why": "<b>So</b> · <b>lo</b>: two open parts. Each o says its name.",
+"why": "<b>So</b> · <b>lo</b>: each part ends with o. Each o says its name.",
 "pay": "Solo ends in o!",
 "w": "solo"
 },
 "done": {
-"say": "I can spell closed and open parts!",
+"say": "I can spell words like magnet and lady!",
 "pic": "/pics/ws-bg-park.webp",
 "alt": "A sunny park bench with balloons",
 "home": "Ask Ima or Abba to quiz you on the 10 words. Spell each one."
