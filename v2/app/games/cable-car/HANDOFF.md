@@ -36,6 +36,7 @@ hide, so he multiplies instead of adding on; a miss puts the right number in the
   hour. Long hand: the minutes." New test line in `v2/tests/cable-car.js` (flags 11 jobs on the old bank, 0 now).
 - Checks: cable-car.js 4 ok 0 fails; game-mistakes cable-car 540 items clean; half.js 0 fails; looked at 1366x768 and 390x844 (job, miss,
   How to do it, between stops, payoff, map, story, dusk finale). Catalog rows: "used by" filled for every cc-* picture.
+- Look page (screens at 1366 and 390, private): https://claude.ai/artifact/LjPJDcEU1jynud1QVsD2N6
 - Not changed: ft still uses wood-board-grain-lines, m/km tape-measure-hook, kg bake-scale, L cn-food-water (no GAME-MEAS-1 picture for them).
 
 ## Next (in order)

@@ -7,6 +7,9 @@ WSU({
 "id": "g2-ws18",
 "skill": "I can spell the sound in for with or, ore and oar, and the sound in car with ar.",
 "builds": "Unit 17: er with er, ir, ur and or (her, bird, fur, work)",
+"scene": {"pic": "/pics/ws-u18-port.webp", "alt": "Friends at a harbor dock; one rows a small boat", "places": [{"x": 13, "y": 86, "w": 23, "h": 18}, {"x": 38, "y": 86, "w": 23, "h": 18}, {"x": 63, "y": 86, "w": 23, "h": 18}, {"x": 87, "y": 86, "w": 23, "h": 18}], "at": {"x": 22, "y": 12, "w": 36}, "grows": {"pieces": ["/pics/ws2-g-rowboat.webp"], "size": 8, "n": 10, "at": [[10, 60, 0], [22, 58, 0], [34, 62, 0], [8, 75, 0], [20, 78, 0], [32, 80, 0], [12, 90, 0], [25, 92, 0], [40, 70, 0], [5, 48, 0]]}},
+"today": "or, ore, oar, and ar.",
+"reteach": {"way": "find the r team", "teach": [{"label": "store", "title": "Say <em>store</em>.", "parts": ["s", "t", "ore"], "notes": ["s.", "t.", "ore at the end."], "end": "<b>store</b>."}, {"label": "park", "title": "Say <em>park</em>.", "parts": ["p", "ar", "k"], "notes": ["p.", "ar, as in car.", "k."], "end": "<b>park</b>."}]},
 "groups": [
 {
 "bin": "or",

@@ -7,6 +7,9 @@ WSU({
 "id": "g2-ws22",
 "skill": "I can spell the sound in boy with oi and oy.",
 "builds": "Unit 21: ou and ow (cloud, crown)",
+"scene": {"pic": "/pics/ws-u22-soil.webp", "alt": "Avi kneels in garden soil with a trowel and holds up a shiny old coin", "places": [{"x": 16, "y": 25, "w": 28, "h": 20}, {"x": 16, "y": 75, "w": 28, "h": 20}], "at": {"x": 22, "y": 45, "w": 34}, "grows": {"pieces": ["/pics/ws-w-coin.webp"], "size": 3, "n": 10, "at": [[60, 88, 0], [64, 92, 0], [68, 88, 0], [72, 92, 0], [76, 88, 0], [80, 92, 0], [62, 96, 0], [70, 96, 0], [78, 96, 0], [66, 84, 0]]}},
+"today": "The sound in boy: oi inside, oy at the end.",
+"reteach": {"way": "where the sound is", "teach": [{"label": "coin", "title": "Say <em>coin</em>. Inside.", "parts": ["c", "oi", "n"], "notes": ["c.", "oi inside.", "n."], "end": "<b>coin</b>."}, {"label": "toy", "title": "Say <em>toy</em>. At the end.", "parts": ["t", "oy"], "notes": ["t.", "oy at the end."], "end": "<b>toy</b>."}]},
 "say": {
 "noise": "n · oi · s · e (the s says z, the e is silent)"
 },
