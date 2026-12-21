@@ -28,6 +28,7 @@
     '.mw-box{position:absolute;box-sizing:border-box;border:3px solid rgba(70,40,15,.85);background:rgba(255,240,210,.55);border-radius:6px;padding:0;pointer-events:none}' +
     '.mw-box.tap{pointer-events:auto;cursor:pointer}.mw-box.tap:hover{box-shadow:inset 0 0 0 4px #ffd23f}.mw-box img{width:78%;height:78%;object-fit:contain;filter:drop-shadow(0 2px 2px rgba(0,0,0,.35))}' +
     '.mw-box.on{box-shadow:inset 0 0 0 5px #ffd23f}.mw-box.bad{box-shadow:inset 0 0 0 5px #f08080}' +
+    '.mw-tray{position:absolute;left:5%;top:80%;width:90%;height:16%;border-radius:14px;background:rgba(60,35,15,.45);box-shadow:inset 0 3px 8px rgba(0,0,0,.4)}' +
     '.mw-tag{position:absolute;transform:translate(-50%,-50%);font:900 clamp(11px,1.6vw,18px)/1.2 system-ui,sans-serif;color:#fff;background:rgba(60,40,20,.8);border-radius:8px;padding:1px 8px;pointer-events:none;white-space:nowrap}' +
     '.mw-nums{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px 0}.mw-nums .key{min-width:58px;min-height:58px;font-size:28px}';
     document.head.appendChild(s); };
@@ -77,6 +78,46 @@
       M.drawRibbons({ lens: [a, b], line: true, cubes: [{ i: 0, k: a, tags: 1 }, { i: 1, k: b, tags: 1 }] });
       $$('[data-mn]').forEach(function (k) { k.onclick = function () { finish(+k.dataset.mn === d, +k.dataset.mn, k, it.why); }; }); };
     it.auto = function (wrong) { var k = $('[data-mn="' + (wrong ? (d + 1) % 10 : d) + '"]'); if (k) k.click(); };
+    return it; };
+  /* ---- coins on the stall counter ---- */
+  M.COIN = { 10: '/pics/g2m-coin-dime.webp', 5: '/pics/g2m-coin-nickel.webp', 1: '/pics/g2m-coin-penny.webp' };
+  M.CNAME = { 10: 'dime', 5: 'nickel', 1: 'penny' };
+  var coinW = { 10: 9, 5: 11, 1: 9.8 };
+  M.coinRow = function (vals, o) { o = o || {}; var h = M.table(), gap = vals.length > 6 ? 11 : 12.5, x = 50 - (vals.length - 1) * gap / 2;
+    vals.forEach(function (v, i) { h += '<button class="mw-cube' + (o.tap ? ' tap' : '') + '" data-mc="' + i + '" aria-label="' + M.CNAME[v] + '" style="left:' + (x + i * gap - coinW[v] / 2) + '%;top:70%;width:' + coinW[v] + '%"><img src="' + M.COIN[v] + '" alt="">' +
+      ((o.tags || [])[i] != null ? '<i style="top:auto;bottom:-55%;transform:translateX(-50%);background:#2d6cdf;border-radius:8px;padding:2px 6px;text-shadow:none">' + o.tags[i] + '¢</i>' : '') + '</button>'; });
+    return h; };
+  M.drawCoins = function (vals, tags) { host(M.coinRow(vals, { tags: tags })); };
+  /* COUNT COINS: he taps each coin (it shows the money so far), then types how many cents */
+  M.coins = function (vals, o) { o = o || {}; var tot = vals.reduce(function (a, b) { return a + b; }, 0);
+    var it = { kind: 'mwcoins', q: ++Q, act: true, drawn: 1, n: tot, say: o.say || 'How much money? Tap each coin. Start with the biggest.', short: o.short || 'coins ' + vals.join('+'),
+      why: o.why || ('Count on from the biggest: ' + runs(vals.slice().sort(function (a, b) { return b - a; })).join(', ') + '. <b>' + tot + '¢</b>.') };
+    it.draw = function (sc, head, finish, quiet) { var tags = {}, sum = 0;
+      PV.show(sc, head + STAGE.say(it.say) + '<div class="runline" id="rl"></div><div id="mwpad"></div>');
+      var draw = function () { host(M.coinRow(vals, { tap: true, tags: vals.map(function (v, i) { return tags[i]; }) }));
+        $$('[data-mc]').forEach(function (b) { b.onclick = function () { var i = +b.dataset.mc; if (tags[i] != null) return; sum += vals[i]; tags[i] = sum; STAGE.tone([[500 + sum * 6, .05, .08, 'triangle']]); if (!quiet) STAGE.speak(sum + ' cents'); draw(); }; }); };
+      draw(); PV.pad($('#mwpad'), function (v, b) { finish(v === tot, v, b, it.why); }, 3); };
+    it.auto = function (wrong) { var order = vals.map(function (v, i) { return [v, i]; }).sort(function (a, b) { return b[0] - a[0]; });
+      order.forEach(function (p) { var b = $('[data-mc="' + p[1] + '"]'); if (b) b.click(); });
+      String(wrong ? tot + 1 : tot).split('').forEach(function (c) { $('#mwpad [data-k="' + c + '"]').click(); }); $('#mwpad [data-k="ck"]').click(); };
+    return it; };
+  var runs = function (v) { var s = 0; return v.map(function (x) { s += x; return s; }); };
+  /* PAY: a thing with its price; he taps the coin piles to put coins in the tray (tap a coin in the tray to take it back), then Done */
+  M.pay = function (price, thing, o) { o = o || {}; var use = o.use || [10, 5, 1];
+    var it = { kind: 'mwpay', q: ++Q, act: true, drawn: 1, n: price, say: o.say || ('The ' + thing[1] + ' costs ' + price + '¢. Pay just that much. Then tap Done.'), short: o.short || 'pay ' + price,
+      why: o.why || ('Dimes first, then nickels, then pennies. Count on until you say ' + price + '. <b>' + price + '¢</b>.') };
+    it.draw = function (sc, head, finish, quiet) { var tray = [];
+      PV.show(sc, head + STAGE.say(it.say) + '<div class="runline" id="rl"></div><div class="hopbtns"><button class="trade" id="mwok">Done</button></div>');
+      var draw = function () { var sum = tray.reduce(function (a, b) { return a + b; }, 0), h = M.table();
+        h += '<span class="mw-cube" style="left:6%;top:30%;width:11%"><img src="' + thing[0] + '" alt="' + thing[1] + '"></span><span class="mw-tag" style="left:11.5%;top:44%">' + price + '¢</span>';
+        use.forEach(function (v, i) { h += '<button class="mw-pile" data-mp="' + v + '" aria-label="put a ' + M.CNAME[v] + '" style="left:' + (36 + i * 16) + '%;top:62%;width:' + coinW[v] + '%"><img src="' + M.COIN[v] + '" alt=""></button><span class="mw-tag" style="left:' + (36 + i * 16) + '%;top:74%">' + v + '¢</span>'; });
+        h += '<div class="mw-tray"></div>'; tray.forEach(function (v, i) { h += '<button class="mw-cube tap" data-mt="' + i + '" aria-label="take back" style="left:' + (10 + i * 7.4) + '%;top:88%;width:' + (coinW[v] * .72) + '%"><img src="' + M.COIN[v] + '" alt=""></button>'; });
+        host(h); $('#rl').textContent = quiet ? '' : (tray.length ? sum + '¢' : 'Tap a coin to pay it.');
+        $$('[data-mp]').forEach(function (b) { b.onclick = function () { if (tray.length >= 12) { PV.info('That is too many coins.'); return; } tray.push(+b.dataset.mp); STAGE.tone([[600, .05, .08, 'triangle']]); if (!quiet) STAGE.speak(tray.reduce(function (a, c) { return a + c; }, 0) + ' cents'); draw(); }; });
+        $$('[data-mt]').forEach(function (b) { b.onclick = function () { tray.splice(+b.dataset.mt, 1); draw(); }; }); };
+      $('#mwok').onclick = function () { if (!tray.length) { PV.info('Pay some coins first.'); return; } var sum = tray.reduce(function (a, b) { return a + b; }, 0); finish(sum === price, sum, $('#mwok'), it.why); };
+      draw(); };
+    it.auto = function (wrong) { var left = price + (wrong ? 1 : 0); use.forEach(function (v) { while (left >= v) { $('[data-mp="' + v + '"]').click(); left -= v; } }); $('#mwok').click(); };
     return it; };
   /* ---- the shelf: 3 rows, 3 boxes ---- */
   var BX = function (c, r) { return { x: 26 + c * 16, y: 52 + r * 15, w: 15, h: 14 }; };
