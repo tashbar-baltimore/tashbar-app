@@ -1,0 +1,62 @@
+{
+  "reviewer": "fresh agent (third review)",
+  "date": "2026-12-21",
+  "read": "v2/app/g5-words/ws15-28.js (skill, today, groups, teach and teach.we, SENT, cue), g2-words/ws-unit.js (LEAN screen list, TRY of 6, checkSet, keyOf/ruleOf, gapItem/fixItem, sortItem/cardOf), games/snowline/mk-ws.js (TWIN, HANDSPELL), the built ws-bank.js rows G5U15-G5U28 (item kinds per level, G5U22/G5U18 fits, G5U28 sorts) and help.js blankOf run on every G5 sort row; screenshots sh6/g5-words (ws17 sh7): per unit at 1366 Today, Watch me 1, Together 1, Try 1 and 3, check 2; at 390 Try 1 (with a miss) and check 3.",
+  "r2_points": [
+    "Fixed: keyOf no longer takes a lone letter from g.tap; ws17 now has prefix blanks, so its sort and gap items hide the prefix (?gain, ?important).",
+    "Fixed: Together words now follow the Watch me way (ws20 distance/absence, ws24 emptiness/hopeless/fullness, ws25 correction/decoration, ws21 carefully/finally/eruption).",
+    "Fixed: Today lines for ws16, ws19 (three endings), ws25, ws26, ws27 are plain and true. Not done: ws17 and ws23 still open with 'A part at the front.', ws20 'Ance or ence?', ws22 'Same sound, two words.'",
+    "Fixed: ws18 desert and minute notes rewritten. Not done: conduct still says 'Say con-DUCT for to lead a band.'",
+    "Fixed: ws20 reluctance sentence now shows the meaning; ws28 SENT no longer has sensible, capable, convertible, collapsible.",
+    "Fixed: ws22 piles are now people-or-animal / thing-or-place / not-a-thing with a cue on every card; every key is single (waste = to use up). Piles no longer overlap at 390. ws16 and ws17 piles off faces at 390.",
+    "Fixed: G5U22 fits now set each word against its sound-alike (sweet/suite, pray/prey, waist/waste). G5U21 and G5U28 got rule spelling gates (completly, enjoyible, possable).",
+    "Not done: G5U18 has only read, fit (vocabulary) and rhyme rounds; none needs the two meanings. G5U21 gate 'other end' still cannot be blanked, so its 19 sorts show the whole word. G5U28 sorts ('word + able') show the whole word too, so the ible pile is found by looks. G5U16 level name and ws16 skill line still say 'the end sounds ul and un'. ws15 rule line still says 'Look at the word'."
+  ],
+  "across_all": [
+    "The lean shape holds in every unit: Today, warm-up, Watch me + Together x3 on the scene, Try of 6, the 6-item test, Done. No busy screens.",
+    "sortItem can put two cards that look the same after blanking into one sort (ws23 '?judge' twice: prejudge and misjudge). Only the sound tells them apart; two look-alike cards read as a mistake.",
+    "Skill lines (the green Today chip) use names a boy may not know: ws16 'the end sounds ul and un', ws22 'homophone' (never taught with a picture).",
+    "Snowline: 'read' rounds (hear a word, pick it from look-alike real words) are still 35-55% of most G5 levels and do not ask the unit's rule; G5U22 is 30 of 54. Rhyme rounds (3-5 per level) never need the skill."
+  ],
+  "units": {
+    "ws15": { "answers": 5, "words": 4, "feel": 4, "pair": 4, "pics": 4,
+      "why": "Keys right; sort hides the ending (calend?, peddl?), Watch me on the scene, lamps grow. Game sorts blanked 21/21. Game rule line still says 'Look at the word' while the word is blanked." },
+    "ws16": { "answers": 5, "words": 2, "feel": 4, "pair": 4, "pics": 4,
+      "why": "Keys right; Today line now plain, piles off faces at 390. But the green skill line on Today still reads 'I can spell the end sounds ul and un.', and the Snowline level is named the same: a boy does not know what 'ul and un' means." },
+    "ws17": { "answers": 5, "words": 3, "feel": 4, "pair": 4, "pics": 4,
+      "why": "Now right: the prefix is hidden (?gain, ?honest), sorted by what it means, gap tiles are other prefixes. Today 'A part at the front.' does not say what he will do. Game sorts are meaning sorts (whole word) and need the skill." },
+    "ws18": { "answers": 5, "words": 2, "feel": 3, "pair": 2, "pics": 4,
+      "why": "Sort with meaning cues is good and readable at 390. 'Say con-DUCT for to lead a band.' is still garbled. Try spelling items do not touch the two meanings. Game G5U18: read, vocabulary fits (contest/content) and rhyme only; no round needs which part is loud." },
+    "ws19": { "answers": 5, "words": 4, "feel": 4, "pair": 4, "pics": 4,
+      "why": "Today now names three endings. Blanked sort (ran?, frac?, trea?), Watch me 'ture says cher' is honest. Sort card 'sear?' still splits search + er into sear + cher, a small mismatch with Watch me 2." },
+    "ws20": { "answers": 5, "words": 3, "feel": 4, "pair": 4, "pics": 4,
+      "why": "Together now distance/absence. Watch me shows the boxes 'import + ance' while the note says important ends in ant: the picture teaches the wrong base word. Today 'Ance or ence?' is a question, not what to do. Game has spell gates." },
+    "ws21": { "answers": 5, "words": 4, "feel": 4, "pair": 3, "pics": 4,
+      "why": "Lesson good (complete + ly keep the e; carefully as Together). Game: 16 new spell gates ask the rule, but 19 sorts still show the whole word ('other end' gate), answerable by looks." },
+    "ws22": { "answers": 5, "words": 2, "feel": 3, "pair": 3, "pics": 4,
+      "why": "Piles fixed and every key single. But the sort is answered by reading the cue under each word (manor (a big house) -> thing), not by choosing a spelling for a meaning; the Try's gap/fix fall back to plain spelling. 'homophone' on Today is not taught. Game fits now pit the twins, but 30 of 54 rounds are reads that never do." },
+    "ws23": { "answers": 5, "words": 3, "feel": 4, "pair": 4, "pics": 3,
+      "why": "Prefix hidden and heard; good gap tiles. Try sort at 390 showed '?judge' twice (prejudge, misjudge). Today 'A part at the front.' is vague. At 390 the 'mis (wrongly)' pile sits against Abba's head." },
+    "ws24": { "answers": 5, "words": 4, "feel": 4, "pair": 4, "pics": 3,
+      "why": "Together emptiness after happiness: y-to-i is now tried. Stars grow. At 390 the 'ness (sad -> sadness)' pile sits on the left boy's shoulder by his face." },
+    "ws25": { "answers": 5, "words": 4, "feel": 4, "pair": 4, "pics": 4,
+      "why": "Today plain; Together correction/decoration match each way. Game still small (7 fits, 11 sorts) but blanked." },
+    "ws26": { "answers": 5, "words": 4, "feel": 4, "pair": 4, "pics": 4,
+      "why": "Root hidden (?ator, com?ee) and heard; transportation after transport is a fine Together. 'Root' is used in Watch me without a picture but the Today line names the parts." },
+    "ws27": { "answers": 5, "words": 4, "feel": 4, "pair": 4, "pics": 4,
+      "why": "Today now plain. Prefix hidden; '?cycle' fits three piles by looks, so he must hear it (the point). Wheels grow." },
+    "ws28": { "answers": 5, "words": 4, "feel": 4, "pair": 3, "pics": 4,
+      "why": "SENT cleaned; sort with cues (lik? easy to like) makes him judge whole word or not. Game: 14 spell gates now ask able/ible, but 13 sorts show the whole word, so the ible pile is found by looks, and there are no fits." }
+  },
+  "fixes": [
+    "mk-ws.js (game) G5U18: add rounds that need the loud part: a fit whose sentence picks the meaning and whose gates are 'PRES-ent' / 'pre-SENT' (say-it gates), or the level only practises vocabulary.",
+    "mk-ws.js (game) G5U21 and G5U28: name the sort gates so help.js blanks them (G5U21 'other end' -> '-ful/-able/-ty/-ness'; G5U28 piles '-able' / '-ible' with the drop-e words in a meaning sort or as spell gates), so no sort is answered by looks.",
+    "mk-ws.js (game) G5U22: cut read rounds to a minority and add fits (each pair has two sentences); reads never ask the homophone choice.",
+    "ws18.js (unit data): conduct note -> 'con-DUCT means to lead a band. Same spelling.'",
+    "ws16.js and ws22.js (unit data) skill lines: ws16 'I can spell endings like mountain, pretzel and table.'; ws22 'I can pick the spelling that fits the meaning.' Rebuild the bank so the G5U16 level name changes too.",
+    "ws17.js, ws23.js, ws20.js, ws22.js (unit data): add cfg.today, e.g. ws17 'Put un, re or dis in front of a word.', ws23 'Put pre, dis, mis or in in front of a word.', ws20 'Spell words that end in ance or ence.', ws22 'Spell the word that fits the meaning.'",
+    "ws-unit.js (shared maker) sortItem: never put two words whose blanked cards look the same in one sort (ws23 prejudge / misjudge). ws20.js teach1: parts ['important', 'ance'] shown as important -> import + ance, or Watch me 'distance' (distant -> distance).",
+    "Pics (unit data, scene.places): ws24 'ness' place and ws23 'mis' place off faces at 390. ws15 sortHint (game rule line): drop 'Look at the word.'"
+  ],
+  "overall": "Most of review 2 is fixed: prefix blanks in ws17, Together words per way, plain Today lines in five units, ws22 piles single, G5U22 twins, rule spelling gates in G5U21/G5U28. Still failing the bar (under 4 on feel or pair): ws18 (game never needs the loud part; garbled conduct line), ws22 (sort answered by reading cues; game mostly reads), ws21 and ws28 (game sorts answerable by looks). Eleven units pass feel and pair at 4; ws16 and ws22 need their skill lines made plain."
+}

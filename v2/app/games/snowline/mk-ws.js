@@ -198,6 +198,9 @@ const TWIN = { G8U7: { scheme: 'symbol' }, G4U27: { root: 'route', route: 'root'
   G5U22: { sweet: 'suite', suite: 'sweet', pray: 'prey', prey: 'pray', waste: 'waist', waist: 'waste', manor: 'manner', manner: 'manor', presents: 'presence', presence: 'presents', council: 'counsel', counsel: 'council', pole: 'poll', poll: 'pole', pier: 'peer', peer: 'pier', stationery: 'stationary', stationary: 'stationery' } };
 const twinIn = (id, w, dd) => { const t = (TWIN[id] || {})[w]; return t ? [t].concat(dd.filter((x) => x !== t)).slice(0, 2) : dd.slice(0, 2); };
 const SPELLGATE = { G4U15: true };
+/* SORTBLANK (WS5 review 3 of Level 5, 2026-12-21): pile names the game cannot read as letters ('other end', 'word + able'); the sort hides the
+   part the lesson's own piles hide (the unit's group blanks), so he hears the word and sorts by the rule, not by looks */
+const SORTBLANK = { G5U21: true, G5U28: true };
 const SOUNDALIKE = [['ight', 'ite'], ['ire', 'ier'], ['ow', 'o'], ['oa', 'o'], ['ea', 'e'], ['ead', 'ed'], ['oo', 'u'], ['ou', 'ow'], ['ai', 'a'], ['air', 'are'], ['ir', 'er'], ['or', 'er'], ['oad', 'ode'], ['old', 'ould'], ['elf', 'elph']];
 const missAt = (w, say) => { const m = /^([a-z]+) \+ ([a-z]+)$/.exec(String(say || '').trim()); if (!m || m[1] + m[2] !== w) return null; const a = m[1], b = m[2], out = [];
   out.push(a.slice(0, -1) + b);
@@ -308,6 +311,7 @@ units.forEach(({ g, n, U, newRule }) => {
     const alt = fx !== undefined ? fx : words.find((x) => x !== key && groupOf[x] !== groupOf[key] && x.length >= key.length && !d.includes(x)); if (!alt) return;
     const j = String(d[3]).length <= String(d[4]).length ? 3 : 4; d[j] = alt; if (process.env.WS7_SHOW) console.log('FITLEN', id, d.join(' | ')); });
   rows.push({ id, g, n, ch: CH(n), skill: codeOf(g, n), lesson: 'g' + g + '-words/ws' + n, name: String(U.skill).replace(/^I can spell /, '').replace(/^I can /, '').replace(/^words with /, '').replace(/\.$/, ''),
+    ...(SORTBLANK[id] ? { sortBlank: U.groups.map((q) => q.blank).filter(Boolean).join('|') } : {}),
     rule: RULEX[id] || (g >= 6 && newRule ? newRule : '') || String(U.sortHint || '').replace(/<[^>]+>/g, '').replace(/\/([a-z]+)\//g, '$1'), ...(Object.keys(long).length ? { long } : {}), ...(taps.some((t) => SAYTAP[t]) ? { tapSay: taps.reduce((o, t) => (SAYTAP[t] && (o[t] = SAYTAP[t]), o), {}) } : {}), sortSay: SORTSAY[id] || String(U.sortSay || 'Which sound?').replace(/Tap \u{1F50A}( to hear it)?\.\s*/gu, '').replace(/\s*\u{1F50A}\s*/gu, ' ').replace(/\/([a-z]+)\//g, '$1').trim(),   /* J4 review 2: the game has its own hear button; the voice never reads an emoji */ example: id === 'G4U27' ? 'A rebbe is a person. A desk is an object.' : ex, items });   /* review 6: the root/route example was not about this sort */
 });
 /* Level 1 (ids G1U1...): the units call L1U (v2/app/g1-words/l1-unit.js), a different shape (words, SENT, pat.sort, v, known).
@@ -354,7 +358,7 @@ units.forEach(({ g, n, U, newRule }) => {
    the unit itself, so only one gate has the pile. Decoys rotate through the other pile, so every word is a wrong gate somewhere. */
 /* the question each pile asks (default 'Which word has <pile>?'); where a pile's letters sit inside the other pile's (s in sh, a in ar)
    the question says 'not'; a pile named by an example word never has that word as its answer (see the filter below) */
-const FINDASK = { 'G4U15:over': 'Which word starts with over?', 'G4U15:another first word': 'Which word does not start with over?', 'G4U21:double': 'Which word has a double letter?',  'WS26:closed': 'Which word has a short first vowel?', 'WS26:open': 'Which word has a long first vowel?', 'WS28:le': 'Which word ends with le?',
+const FINDASK = { 'WS8:c says s': 'Which word has a c that says s?', 'WS8:g says j': 'Which word has a g that says j?', 'G4U15:over': 'Which word starts with over?', 'G4U15:another first word': 'Which word does not start with over?', 'G4U21:double': 'Which word has a double letter?',  'WS26:closed': 'Which word has a short first vowel?', 'WS26:open': 'Which word has a long first vowel?', 'WS28:le': 'Which word ends with le?',
   'G1U6:blend': 'Which word starts with a blend?', 'G1U6:one sound': 'Which word starts with just one sound?', 'G1U7:s': 'Which word has s, not sh?', 'G1U15:a': 'Which word has a, not ar?', 'G1U16:ow (cow)': 'Which word has the sound in cow?', 'WS19:ear/ere': 'Which word has ear or ere?' };
 /* WS7 (game-mistakes G7c): Unit 26's closed words are all long and its open words short, so length told the answer; these wrong gates (never
    answers) even it out: two-beat words whose first beat is plainly open (ti-ger) or closed (cab-in) */
@@ -419,6 +423,11 @@ rows.forEach((r) => { const pool = [...new Set(r.items.filter(Boolean).map((d) =
     if (alt) { d[3] = alt; if (process.env.WS7_SHOW) console.log('ANFIX', r.id, d.join(' | ')); } }); });
 rows.filter((r) => r.id === 'WS28').forEach((r) => { const le = [...new Set(r.items.filter((d) => d && d[0] !== 'find').flatMap((d) => d.slice(1)).filter((x) => /^[a-z]*([b-df-hj-np-tv-z])\1le$/.test(x)))];
   r.items = r.items.filter((d) => d && d[0] !== 'find').concat(le.map((w) => { const sg = w.replace(/([b-df-hj-np-tv-z])\1le$/, '$1le'); return ['spell', w, w.slice(0, -2) + 'el', sg]; })); });
+/* TWINFOCUS (WS5 review 3 of Level 5, 2026-12-21): in a sound-alike level, reading a word he will meet in a fit (against its partner) is not
+   the skill, so that read is left out; reads of earlier units' words stay */
+const TWINFOCUS = { G5U22: true };
+rows.forEach((r) => { if (!TWINFOCUS[r.id]) return; const fitw = new Set(r.items.filter((it) => it && it[0] === 'fit').map((it) => it[2]));
+  r.items = r.items.filter((it) => !(it && it[0] === 'read' && fitw.has(it[1]))); });
 /* HANDSPELL (WS5 review 2 of Level 5, 2026-12-21): Units 21 and 28 had no gate that asks the rule (keep the base word; able or ible), so the
    sorts were done by looks. Each word gets two misspellings made at the place the rule decides, read by hand (none is a real word; the
    accepted variants likeable, loveable and useable are left out). A word's read gate becomes this spelling gate while at least 5 reads stay. */

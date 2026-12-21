@@ -4,6 +4,7 @@
    Some action words take ance (attend, attendance; appear, appearance), but others take ence (depend, dependence); if you do not know an ant or ent word, learn the ending. balance, substance and ambulance: learn them. Builds on: Unit 17. Engine: ../g2-words/ws-unit.js. */
 WSU({
 id: 'g5-ws20', skill: 'I can choose ance or ence.', builds: 'Unit 17: prefixes (parts added to a word)', teams: 'ance|ence|ear|or|ur|ll|ss',
+today: 'Choose ance or ence at the end.',
 scene: { pic: '/pics/ws5-u20-hatzalah.webp', alt: 'A volunteer shows Avrumi and Binyamin a shelf of kit bags with blank tags beside an ambulance',
  /* the piles sit on the blank signs in the picture (one per group); he spells each word on the sign at `at`; a piece is added with each first-try right answer */
  places: [{ x: 86, y: 24, w: 22, h: 16 }, { x: 20, y: 44, w: 22, h: 16 }],
@@ -35,7 +36,7 @@ hook: { label: 'Far away', title: 'Ance or ence?', pic: '/pics/andes-mountains.w
 hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="spsent">We were amazed by the ___ of the stars.</p>', opts: ['brillience', 'brilliance'], right: 1, n: 'ance',
  why: 'Brilliant ends with ant, so <b>brilliance</b>.', pay: 'brilliance!' },
 teach: [
- { label: 'ant', title: 'Watch me spell <em>importance</em>.', parts: ['import', 'ance'], notes: ['I know <b>important</b>. It ends with ant.', 'So add <b>ance</b>.'], end: 'import + ance: importance.', we: { w: 'distance', hint: 'Distant ends with ant. So ance.' } },
+ { label: 'ant', title: 'Watch me spell <em>importance</em>.', parts: ['import', 'ance'], notes: ['I know <b>important</b>. It ends with ant.', 'Take off ant. Add <b>ance</b>.'], end: 'import + ance: importance.', we: { w: 'distance', hint: 'Distant ends with ant. So ance.' } },
  { label: 'ent', title: 'Now <em>residence</em>.', parts: ['resid', 'ence'], notes: ['I know <b>resident</b>. It ends with ent.', 'So add <b>ence</b>.'], end: 'resid + ence: residence.', we: { w: 'absence', hint: 'Absent ends with ent. So ence.' } },
  { label: 'appear', title: 'Now <em>appearance</em>.', parts: ['appear', 'ance'], notes: ['Action word: <b>appear</b>.', 'Some action words take <b>ance</b>. Learn this one.'], end: 'appear + ance: appearance.', we: { w: 'attendance', hint: 'Attend + ance.' } }
 ],

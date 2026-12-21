@@ -81,6 +81,9 @@
       return c !== lw && SA[lw] && SA[c]; });   /* review 5: only a real sound-alike pair keeps it whole (chop/shop sound different, so it blanks) */
     if (sound) return '';   /* a sound-alike: keep the word whole */
     return esc(w.slice(0, best.r[0])) + '<span class="sl-blank">___</span>' + esc(w.slice(best.r[1])); }
+  /* a level's own hidden part (sortBlank, the lesson's group blanks: WS5 2026-12-21) where the pile names are not letters */
+  function ownBlank(w, re) { if (!re) return ''; var m = new RegExp(re).exec(String(w).toLowerCase()); if (!m || !m[0] || m[0].length >= String(w).length) return '';
+    return esc(String(w).slice(0, m.index)) + '<span class="sl-blank">___</span>' + esc(String(w).slice(m.index + m[0].length)); }
   function D(it) { return [it.kind, it.word].concat(it.extra || []); }
   var HEAR = 'Listen. Which gate says it?';
   /* the prompt: html for the card, say for the voice, tag = the kind in two words */
@@ -102,7 +105,7 @@
     if (k === 'find') { var FT = WSL[it.lv] && WSL[it.lv].tapSay, fs2 = FT && FT[d[1]] ? FT[d[1]].replace(/\.$/, '').replace(/^./, function (c) { return c.toLowerCase(); }) : d[1];   /* RULES 12: the two-pile sort turned around */
       var FA = WSL[it.lv] && WSL[it.lv].findAsk && WSL[it.lv].findAsk[d[1]]; if (FA) { var pe = esc(d[1]).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); return { html: esc(FA).replace(new RegExp('(^| )' + pe + '(?=[ ,?])'), '$1<b>' + esc(d[1]) + '</b>'), tag: 'Find it', say: FA }; }
       return { html: 'Which word has <b>' + esc(d[1]) + '</b>?', tag: 'Find it', say: 'Which word has ' + fs2 + '?' }; }
-    if (k === 'sort') { var ss = (WSL[it.lv] && WSL[it.lv].sortSay) || 'Which sound?', bw = /mean/i.test(ss) ? '' : blankOf(d[1], it.gates || [d[2]].concat(d.slice(3)), ss);   /* a meaning sort keeps the word whole */
+    if (k === 'sort') { var ss = (WSL[it.lv] && WSL[it.lv].sortSay) || 'Which sound?', bw = /mean/i.test(ss) ? '' : blankOf(d[1], it.gates || [d[2]].concat(d.slice(3)), ss) || ownBlank(d[1], WSL[it.lv] && WSL[it.lv].sortBlank);   /* a meaning sort keeps the word whole */
       return { html: (bw ? '<b>' + bw + '</b>' : '<b>' + esc(d[1]) + '</b>') + ': ' + esc(ss), tag: 'Sort it', say: d[1] + '. ' + ss }; }
     if (k === 'fit') { var fs = d[1].split('_'); return { html: esc(fs[0]) + '<span class="sl-blank">?</span>' + esc(fs[1] || ''), tag: 'Which word fits?', say: d[1].replace('_', 'blank') + ' Which word fits?' }; }
     if (k === 'rhyme') return { html: 'Which word rhymes with <b>' + esc(d[1]) + '</b>?', tag: 'Rhyme it', say: 'Which word rhymes with ' + d[1] + '?' };
