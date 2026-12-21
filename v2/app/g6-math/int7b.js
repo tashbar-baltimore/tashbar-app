@@ -30,7 +30,7 @@
     (o.dots || []).forEach(function (v) { h += '<div class="pv-hopdot" style="left:55%;top:' + Y(v) + '%"></div>'; });
     if (o.start != null) h += '<div style="position:absolute;left:41%;width:14%;top:' + Y(o.start) + '%;border-top:3px dashed #1d5fb0;pointer-events:none"></div><div class="pv-vlab" style="left:63%;top:' + Y(o.start) + '%">now ' + dg(o.start) + '</div>';
     if (o.t != null && o.t !== o.start) h += '<div class="pv-vlab big" style="left:' + (o.start != null ? 66 : 60) + '%;top:' + Y(o.t) + '%">' + dg(o.t) + '</div>';
-    (o.marks || []).forEach(function (m) { h += '<div class="pv-vlab" style="left:63%;top:' + Y(m[0]) + '%">' + m[1] + '</div>'; });
+    (o.marks || []).forEach(function (m) { h += '<div class="pv-vlab" style="left:84%;top:' + Y(m[0]) + '%">' + m[1] + '</div>'; });
     var el = $('#pvspots'); if (el) el.innerHTML = h; };
   var path = function (d, n) { var a = []; for (var i = 1; i < n; i++) a.push(d * i); return a; };
   /* the act: the temperature changes d each hour; he hops it h hours later (ago: false) or back h hours (ago: true), from 0° */
@@ -115,7 +115,7 @@
       { draw: function () { thermo({ t: 6, marks: [[6, sg(-2) + ' × ' + p(-3)]] }); }, line: sg(-2) + ' × ' + p(-3) + ' = 6. Minus times minus: plus.' }],
     I.ago, 'Going back undoes each drop: go up.'); };
   S.push({ id: 'hook', sec: 'warm', label: 'Today', run: function (sc) {
-    PV.show(sc, STAGE.say('Times and divide <em>below zero</em>.') + '<p class="hline">It keeps getting colder, hour by hour.</p>');
+    PV.show(sc, STAGE.say('Multiply and divide numbers <em>below zero</em>.') + '<p class="hline">It keeps getting colder, hour by hour.</p>');
     thermo({ t: -15, start: 0, dots: [-5, -10] });
     PV.next('Let\'s start');
   } });

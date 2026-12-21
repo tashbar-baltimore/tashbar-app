@@ -77,6 +77,7 @@
   S.push({ id: 'mixed', sec: 'mixed', label: 'Mixed review', run: function (sc) {
     G4.mixed(sc, [
       { kind: 'pad', n: 52000, max: 7, say: 'What is 10 × 5,200?', show: B('10 × 5,200 = <span style="color:#e0452b">?</span>'), why: 'Every digit moves left: <b>52,000</b>.' },
+      I.sign(),   /* P4 (M7): one question of today's skill, made fresh */
       { kind: 'col', op: '+', a: 4587, b: 3696, n: 8283, say: 'Add in columns.', why: '4,587 + 3,696 = <b>8,283</b>.' },
       { kind: 'chart', n: 300450, places: 6, say: 'Write the number.', show: '<div class="order" style="font-size:24px">three hundred thousand, four hundred fifty</div>', why: '300, comma, 450: <b>300,450</b>.' },
       { kind: 'pad', n: 9, say: 'What is 81 ÷ 9?', show: B('81 ÷ 9 = <span style="color:#e0452b">?</span>'), why: '9 × 9 = 81: <b>9</b>.' }

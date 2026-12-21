@@ -13,7 +13,7 @@
     col: function (a, b) { b = b || R(3, 9); a = a || num(R(2, 4)); return { kind: 'mcol', a: a, b: b, n: a * b, say: 'Multiply in columns. Start at the ones.', short: F(a) + ' × ' + b, why: steps(a, b) + '. So ' + F(a) + ' × ' + b + ' = <b>' + F(a * b) + '</b>.' }; },
     /* about how big? The choices are the same digits, ten times apart, so he must think about the size */
     est: function () { var b = R(3, 9), a = num(4), r = Math.round(a / 1000) * 1000 || 1000, e = r * b, right = F(e);
-      return G4.shuf({ kind: 'pick', say: 'About how much is ' + F(a) + ' × ' + b + '?', show: B(F(a) + ' × ' + b), opts: [right, F(e / 10), F(e * 10)], right: 0, n: right, short: 'about ' + F(a) + ' × ' + b,
+      return G4.shuf({ kind: 'pick', say: 'About how much is ' + F(a) + ' × ' + b + '?', show: B(F(a) + ' × ' + b), opts: [right].concat(G4.near(e, 'times').map(F)), right: 0, n: right, short: 'about ' + F(a) + ' × ' + b,
         why: F(a) + ' is about ' + F(r) + '. ' + F(r) + ' × ' + b + ' = <b>' + right + '</b>.' }); },
     /* the carried number: where does it go? */
     carry: function () { var b = R(4, 9), o = R(3, 9); while (o * b < 10) o++; var t = o * b, right = 'Write ' + t % 10 + ', carry ' + Math.floor(t / 10);

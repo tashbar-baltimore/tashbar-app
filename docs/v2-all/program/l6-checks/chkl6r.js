@@ -4,13 +4,16 @@ const fs = require('fs'), path = require('path'), vm = require('vm');
 const APP = path.join(__dirname, '../../../../v2/app');
 let PG = '';
 const N = +process.env.N || 300;
+const PV0 = { xval: t => typeof t === 'number' ? t : ((a, b) => ({ '+': a + b, '−': a - b, '×': a * b, '÷': a / b, '^': Math.pow(a, b) })[t.op])(PV0.xval(t.a), PV0.xval(t.b)) };
 let items = 0, bad = [], hand = {};
 const strip = h => String(h).replace(/<br\s*\/?>/g, ' ').replace(/<\/?[a-zA-Z!][^>]*>/g, ' ').replace(/&nbsp;|\u00a0/g, ' ').replace(/\s+/g, ' ').trim().replace(/\? ([%/])/g, '?$1').replace(/\/ \?/g, '/?').replace(/: \?/g, ':?');
 const fail = (it, msg) => { if (bad.length < 60) bad.push(PG + ': ' + msg + ' | ' + strip(it.say) + ' | ' + strip(it.show || '').slice(0, 140)); };
 const near = (a, b) => Math.abs(a - b) < 1e-6;
 function load() {
   const cap = { screens: null, levels: null, check: null, asked: [] }, win = { addEventListener(e, f) { f(); } };
-  const PV = { rnd: (a, b) => a + Math.floor(Math.random() * (b - a + 1)), shuf: a => a.slice().sort(() => Math.random() - .5), pick: a => a[Math.floor(Math.random() * a.length)], show() {}, next(t, f) { if (f) f(); }, go() {}, fmt: v => String(v), signed: v => v < 0 ? '−' + (-v) : String(v),
+  const XV = t => typeof t === 'number' ? t : ((a, b) => ({ '+': a + b, '−': a - b, '×': a * b, '÷': a / b, '^': Math.pow(a, b) })[t.op])(XV(t.a), XV(t.b));
+  const XT = t => typeof t === 'number' ? String(t) : t.op === '^' ? XT(t.a) + '^' + XT(t.b) : (t.p ? '(' : '') + XT(t.a) + ' ' + t.op + ' ' + XT(t.b) + (t.p ? ')' : '');
+  const PV = { X: (op, a, b, p) => ({ op, a, b, p }), xval: XV, xtxt: XT, rnd: (a, b) => a + Math.floor(Math.random() * (b - a + 1)), shuf: a => a.slice().sort(() => Math.random() - .5), pick: a => a[Math.floor(Math.random() * a.length)], show() {}, next(t, f) { if (f) f(); }, go() {}, fmt: v => String(v), signed: v => v < 0 ? '−' + (-v) : String(v),
     ladder(sc, L) { cap.levels = L; },
     ask(sc, it, mode, done) { cap.asked.push(it); if (!done) return; if (/What went wrong/.test(it.say || '')) return done(true); if (win.__big) { win.__big = null; done(true); } },
     run(L) { cap.screens = L.screens; }, log: { product: [] }, gridDemo() {}, sceneDemo() {}, sceneGrid: () => '' };
@@ -48,6 +51,30 @@ function checkItem(it) {
     const ua = it.A[1] / it.A[0], ub = it.B[1] / it.B[0], w = near(ua, ub) ? 2 : ua < ub ? 0 : 1;
     if (w !== it.ans) fail(it, 'better buy key ' + it.n + ', worked ' + ['A', 'B', 'Same'][w]);
     if (it.A[0] === it.B[0]) fail(it, 'same size boxes'); return; }
+  /* expr7: pack the words, open the boxes, the square tray */
+  if (it.kind === 'pack') { items++; const v = it.v; let m2, w = null;
+    if ((m2 = say.match(/^Pack it: "(\d+) more than ([nkmp])"$/))) w = [1, +m2[1], 0];
+    else if ((m2 = say.match(/^Pack it: "(\d+) less than ([nkmp])"$/))) w = [1, 0, +m2[1]];
+    else if ((m2 = say.match(/^Pack it: "(\d+) times ([nkmp])"$/))) w = [+m2[1], 0, 0];
+    else if ((m2 = say.match(/^Pack it: "(\d+) times ([nkmp]), and (\d+) more"$/))) w = [+m2[1], +m2[3], 0];
+    if (!w) return fail(it, 'pack words not read'); if (m2[2] !== v) fail(it, 'letter differs');
+    if (it.ans !== w.join(',')) fail(it, 'pack key ' + it.ans + ', worked ' + w);
+    const e = (w[0] > 1 ? w[0] + v : v) + (w[1] ? ' + ' + w[1] : '') + (w[2] ? ' − ' + w[2] : ''); if (it.n !== e) fail(it, 'expression ' + it.n + ', worked ' + e); return; }
+  if (it.kind === 'open') { items++; const m2 = say.match(/^n = (\d+)\. How many is (.*)\?$/); if (!m2) return fail(it, 'open ask not read');
+    const n = +m2[1], e = m2[2].replace(/(\d)n/g, '$1*' + n).replace(/n/g, String(n)).replace(/−/g, '-'), v = Function('return ' + e)();
+    if (+it.n !== v) fail(it, 'open key ' + it.n + ', worked ' + v); if (v < 1) fail(it, 'not a count'); return; }
+  if (it.kind === 'square') { items++; const m2 = say.match(/holds (\d+) donuts/); const r = Math.sqrt(+m2[1]); if (r % 1 || +it.n !== r || r > 10) fail(it, 'square key'); return; }
+  if (it.kind === 'pad' && (m = show.match(/^(?:side × side = |√)(\d+) = \?$/))) return key(it, Math.sqrt(+m[1]));
+  if (it.kind === 'pad' && (m = show.match(/^(\d+) 2 = \?$/))) return key(it, m[1] * m[1]);
+  /* exp7: powers built from cubes; a donut order packed; the expression player's key is the value of its tree */
+  if (it.kind === 'power') { items++; if (+it.n !== Math.pow(it.b, it.e)) fail(it, 'power key'); if (Math.pow(it.b, it.e) > 81 || it.e > 4) fail(it, 'too many cubes'); return; }
+  if (it.kind === 'order') { items++; const c = it.sq ? it.c * it.c : it.c, v = it.form === 3 ? (it.a + it.b) * it.c : it.a + it.b * c;
+    if (+it.n !== v) fail(it, 'order key ' + it.n + ', worked ' + v); const w = it.form === 3 ? [0, it.a + it.b] : [it.a, it.b];
+    if (it.ans !== w.join(',')) fail(it, 'packing key'); if (w[1] > 6 || w[0] > 18) fail(it, 'more than the counter holds');
+    const txt = say.replace(/^Pack this order: /, '').replace(/\^/g, '**'); let e; try { e = Function('return (' + txt.replace(/×/g, '*').replace(/−/g, '-') + ')')(); } catch (x) { e = NaN; }
+    if (e !== v) fail(it, 'sign reads ' + txt + ' = ' + e + ', key ' + v); return; }
+  if (it.kind === 'expr' && it.t) { return key(it, PV0.xval(it.t)); }
+  if (it.kind === 'pad' && (m = show.match(/^10 (\d) = \?$/))) return key(it, Math.pow(10, +m[1]));
   if (it.kind === 'hops') { items++; const sv = x => +String(x).replace(/−/g, '-');
     let m2 = say.match(/^It (drops|rises) (\d+)° each hour\. It is 0° now\. What was it (\d+) hours ago\?$/), ago = true;
     if (!m2) { m2 = say.match(/^It is 0°\. It (drops|rises) (\d+)° each hour\. What is it in (\d+) hours\?$/); ago = false; }
@@ -113,7 +140,7 @@ function checkItem(it) {
   }
   hand[say] = (hand[say] || 0) + 1;
 }
-const PAGES = process.argv.slice(2).length ? process.argv.slice(2) : ['g6-math/ratio7', 'g6-math/pct7', 'g6-math/int7a', 'g6-math/int7b'];
+const PAGES = process.argv.slice(2).length ? process.argv.slice(2) : ['g6-math/ratio7', 'g6-math/pct7', 'g6-math/int7a', 'g6-math/int7b', 'g6-math/exp7', 'g6-math/expr7'];
 PAGES.forEach(pg => { PG = pg;
   for (let r = 0; r < N; r++) {
     const cap = load();

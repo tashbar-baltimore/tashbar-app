@@ -65,7 +65,7 @@ sortSay: 'Say it with its meaning. Which part is loud?', sortHint: 'Say it in it
 hook: { label: 'The present', title: 'Same letters, two meanings.', pic: '/pics/g2m-gift-box-ribbon.webp', alt: 'A wrapped box tied with a ribbon',
  pair: [ { text: 'Bubby gave me a <b>present</b>.' },
          { text: 'I will <b>present</b> my project.' } ],
- point: 'Say PRES-ent for a gift. Say pre-SENT for to show. The sentence tells you which one.' },
+ point: 'PRES-ent means a gift. pre-SENT means to show. The sentence tells you which one.' },
 hookb: { kind: 'pick', say: 'Which meaning fits here?', show: '<p class="spsent">Bubby gave me a present.</p>', opts: ['PRES-ent: a gift', 'pre-SENT: to show'], right: 0, n: 'present',
  why: 'A gift: <b>PRES-ent</b>. Same spelling either way.', pay: 'A gift!' },
 teach: [
