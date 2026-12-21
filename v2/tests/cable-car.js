@@ -51,6 +51,7 @@ module.exports = async function (browser) {
         const ws = e.kind === 'later' ? [B.judge(e, { h: e.h % 12 + 1, m: (e.m + 23) % 60 }).why] : ['1', String(60 - e.sm), String(e.n + 23)].map(v => B.judge(e, v).why);
         if (!cross && ws.some(w => /next hour|after the hour/.test(w))) bad.push(t + ': a "next hour" line on a job that stays in its hour'); }
       if (/doors open at 6:(4[5-9]|5\d)/.test(e.say || '')) bad.push(t + ': the doors open after the 6:45 last car');
+      if (l.id === 'FN' && /^(later|long|read|set)$/.test(e.kind) && (e.h % 12) * 60 + e.m >= 405) bad.push(t + ': a finale time at or after the 6:45 last car (rev3)');
       if (!B.steps(e).length) bad.push(t + ': no steps');
     }
   });

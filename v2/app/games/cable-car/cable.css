@@ -170,6 +170,7 @@ body.st{background:#1d2a3d;overflow:hidden}
 @media (max-width:700px){
   .cc-left{font-size:12px;white-space:nowrap;margin:0 4px;padding:1px 6px}
   .cc-trail{padding:4px 8px;gap:8px}.cc-trail b{font-size:17px}.cc-trail small{display:none}
+  .cc-trail{flex-wrap:wrap;row-gap:2px}.cc-trail b{white-space:nowrap}.cc-left{order:3}
   .cc-dots{gap:6px;padding:5px 8px}.cc-dots i{width:15px;height:15px}
   .cc-main{left:6px;right:6px;width:auto;top:102px;bottom:6px;align-items:flex-end}
   .cc-card{padding:10px 10px 12px;border-radius:18px}
