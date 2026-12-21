@@ -405,10 +405,10 @@ function markDiff(r, c) { r = String(r); c = String(c || ''); let i = 0, j = 0; 
 function teachAgain(it, rem, mk) {
   W.pause(true);
   const skill = (B.level(it.lv) || {}).skill || '';
-  const own = FROM && R && it.lv === R.lv;   /* review WS7-1 MUST 1: only a mistake on the lesson's own level goes back to its teaching (a review gate from another unit: Keep skiing) */
+  const own = FROM && R && it.lv === R.lv && !/^(rhyme|fit)$/.test(it.kind);   /* WS7 review 2 SMALL: a rhyme or meaning slip is not what the lesson teaches */
   const h = HP.howTo(it), w = $('#why');   /* review WS7-1 MUST 3: no general example (it taught something else); the right word with the part he missed marked */
-  const steps = h.steps.filter(x => rem.indexOf(x.replace(/\.$/, '')) < 0);
-  const rule0 = HP.rule(it), rule = /:(word|sound) /.test(mk) || /\?$/.test(rule0) || rem.indexOf(rule0) >= 0 || steps.some(x => x.indexOf(rule0) >= 0) ? '' : rule0;   /* the unit's rule in the lesson's words (not a question, not said already) */
+  const r1 = HP.rule(it), steps = h.steps.filter(x => rem.indexOf(x.replace(/\.$/, '')) < 0 && !(it.kind === 'spell' && !/, not /.test(rem) && x.indexOf(r1) >= 0));   /* WS7 review 2: a doubled-letter slip is not about the lesson's choice */
+  const rule0 = r1, rule = (it.kind === 'spell' && !/, not /.test(rem)) || /:(word|sound) /.test(mk) || /\?$/.test(rule0) || rem.indexOf(rule0) >= 0 || steps.some(x => x.indexOf(rule0) >= 0) ? '' : rule0;   /* the unit's rule in the lesson's words (not a question, not said already) */
   w.hidden = false; w.className = 'sl-why miss teach' + (R.stretch && !R.stretch.done ? ' race' : '');
   w.innerHTML = '<h3>The same mistake again. Let\u2019s look at how.</h3>' +
     '<div class="sl-pair"><span class="sl-mine"><small>You skied</small><s>' + esc(it.chosen) + '</s></span><span class="sl-good"><small>The right gate</small><b>' + esc(it.right) + '</b></span></div>' +
