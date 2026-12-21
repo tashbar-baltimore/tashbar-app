@@ -11,9 +11,14 @@ const OUT = path.join(__dirname, 'ws-bank.js');
 const CH = (n) => 'c' + Math.min(8, Math.ceil(n / 4));   /* 4 units a slope: units 1-4 slope 1 ... units 29-30 slope 8 */
 /* WS7: a fit's longer wrong gate, when the first word of another pile also fits the sentence ('' = leave the fit as it is) */
 const FITLEN = {};
+const OWNFIT = { 'G5U20:reluctance': 'distance', 'G5U20:hesitance': 'ambulance', 'G5U20:appearance': 'substance', 'G5U24:effortless': 'bottomless', 'G5U24:gladness': 'darkness',
+  /* '' = keep the old wrong gates: the own-ending word also fits (read by hand, WS7 2026-12-21) */
+  'G4U10:cheerful': '', 'G4U10:wonderful': '', 'G5U21:usually': '', 'G5U21:finally': '', 'G5U21:eventually': '', 'G5U26:inspect': '', 'G6U1:periscope': '', 'G6U3:inscription': '', 'G6U4:disrupt': '', 'G6U11:joyous': '', 'G7U5:sympathy': '', 'G7U5:empathy': '', 'G7U12:revision': '', 'G7U12:electrician': '', 'G7U12:technician': '', 'G8U4:demonstrate': '', 'G8U4:illustrate': '', 'G8U9:laboratory': '', 'G8U10:confidence': '' }; /* WS7: a hand-picked own-ending wrong gate where the nearest one also fits (id:key -> word) */
 /* WS7: a level's example that would show the answer before he skis (the lesson's example is a word of one pile) */
 const EXID = { G8U6: 'Say the word. Listen for the sh sound at the end.' };
 const BLOCK = {
+  /* WS7 review 2 MUST 1: classify also fits 'put into groups'; identify nearly fits 'point it out'; soft second answers from review 1 */
+  'G8U4:fit:categorize': 'classify also fits', 'G8U4:fit:indicate': 'identify nearly fits', 'G6U8:fit:inactive': 'incapable nearly fits', 'G7U12:fit:action': 'attention nearly fits',
   /* WS7 answer-key read (2026-12-20, Levels 6-7 and Level 2 Units 26-30): a decoy also fits, or sounds the same */
   'G7U3:read:accept': 'except sounds almost the same', 'G7U3:read:except': 'accept sounds almost the same',
   'WS27:fit:ninety': 'nine also fits', 'WS29:fit:explain': 'display also fits', 'WS26:fit:lady': 'a magnet or letter can sit there too', 'WS28:fit:paddle': 'pad nearly fits',
@@ -260,7 +265,14 @@ units.forEach(({ g, n, U, newRule }) => {
   /* fit: her sentences; the other gates are words of the unit from the other groups */
   Object.keys(U.SENT || {}).forEach((w0) => { const w = clean(w0), s = String(U.SENT[w0]); if (!w || NOFIT[id] || skip('fit', w) || s.indexOf('___') < 0) return;
     const other = words.filter((x) => x !== w && groupOf[x] !== groupOf[w]), dd = nearest(w, other.length >= 2 ? other : words, 2);
-    const d2 = twinIn(id, w, dd); if (d2.length === 2) items.push(['fit', s.replace('___', '_'), w].concat(d2)); });
+    const d2 = twinIn(id, w, dd);
+    if (d2.length === 2) items.push(['fit', s.replace('___', '_'), w].concat(d2)); });
+  /* WS7 review 2 MUST 3b: when 'pick the one with the odd ending' passes most of a level's fits (ance/ence, less/ness, tion/sion), one wrong gate
+     comes from the answer's own group, so the meaning decides. WS7_SHOW lists each change (all read by hand for a second right answer). */
+  { const end3 = (x) => String(x).slice(String(x).length >= 7 ? -4 : -3), fits = items.filter((d) => d[0] === 'fit'), long = fits.length && fits.reduce((t, d) => t + String(d[2]).length, 0) / fits.length >= 7, odd = (d) => d.slice(3).every((x) => end3(x) !== end3(d[2])) && (long || end3(d[3]) === end3(d[4]));
+    if (fits.length >= 4 && fits.filter(odd).length > 0.6 * fits.length) fits.filter(odd).forEach((d) => { const w = d[2], fx = OWNFIT[id + ':' + w];
+      const own = fx !== undefined ? fx : nearest(w, words.filter((x) => x !== w && end3(x) === end3(w) && !d.includes(x) && !skip('fit', x)), 1)[0];
+      if (own) { d[3] = own; if (process.env.WS7_SHOW) console.log('OWNFIT', id, d.join(' | ')); } }); }
   /* rhyme: her rhymes (a word, the rhymes, the words that do not) */
   (U.RHY || []).forEach((r) => { const rt = clean(r[1][0]), wr = (r[2] || []).map(clean).filter(Boolean).slice(0, 2); if (!rt || !clean(r[0]) || wr.length < 2 || skip('rhyme', rt)) return; items.push(['rhyme', clean(r[0]), rt].concat(nearMiss(clean(r[0]), rt, wr, pool, (r[1] || []).map(clean)))); });
   const EX = g !== 2 ? {} : { 1: 'Short a: cat. Short i: sit.', 3: 'gr is an r-blend: grab. st is an s-blend: stop. fl is an l-blend: flag.' };   /* review 2: the lesson's first example did not help him sort */
@@ -334,6 +346,7 @@ const FINDASK = { 'G4U15:over': 'Which word starts with over?', 'G4U15:another f
 const PILEPLUS = { WS26: { open: ['tiger', 'music', 'robot', 'paper', 'pilot', 'frozen', 'spider', 'silent', 'broken', 'spoken'], closed: ['cabin', 'lemon', 'wagon', 'robin', 'denim'] } };
 const ALLW = new Set(); /* filled below: every word of every level (a misspelling is never a real word) */
 /* only piles that are letter groups (ou, ow; ance/ence), never word piles (closed, long, ends) */
+function letterParts(p) { const q = String(p).replace(/\s*\(.*$/, '').replace(/ at the (end|start)$/, '').replace(/^-/, '').trim(); return /^[a-z]{2,4}([\/, ]+[a-z]{2,4})*$/.test(q) ? q.split(/[\/, ]+/) : []; }
 const partsOf = (p) => { const q = String(p).replace(/\s*\(.*$/, '').replace(/ at the (end|start)$/, '').trim(); return /^[a-z]{2,4}([\/, ]+[a-z]{2,4})*$/.test(q) && !/^(one|long|ends|open|closed|short|same|why|after|loud|soft)$/.test(q) ? q.split(/[\/, ]+/) : []; };
 function spellOf(w, pile, other, lv, items) { if (/^G1U/.test(lv)) return null; /* Level 1: the swap is often a real word (chips/ships) */ const lw = String(w).toLowerCase(); if (!/^[a-z]+$/.test(lw)) return null;
   const mine = partsOf(pile).filter((x) => lw.includes(x)).sort((a, b) => b.length - a.length)[0], op = partsOf(other)[0]; if (!mine || !op || mine === op) return null;
