@@ -773,6 +773,185 @@
      "oops right choice 'Each bag must get 3.' says the fix, not what went wrong: 'The bags are not the same.' (keep it not the longest)."
     ]
    }
+  },
+  "round5": {
+   "reviewer": "fresh reviewer (did not write these lessons), round 5",
+   "date": "2026-12-21",
+   "build": "791e08e48 (branch claude/charming-tesla-0uh6a0)",
+   "method": "Read share0.js in full and the c645c776a..791e08e48 diff of num1, num2, times0 and pv.js (nline it.step). Worked every draw by hand (share0 kq: 7 pairs, n 6-20; times0 reteach g 3-5, hops of 2 to 6-10 on a strip 0-10; share0 reteach 6 pairs, n 6-10). Simulated share0 check sets (100,000): uniq gives up in 0.028%; 88% of sets use the same fact (k, q) in two items. Played times0 and share0 with g2-math-pv.js G2FAILB=1 at 1366 and 390 (0 FAILS, Done with 3 and 2 stars); new shots in scratchpad/sh5 (not sh4); looked at we1, we2, the oops, two check items, the failed-set screens and both reteaches.",
+   "g2-math/times0": {
+    "scores": {
+     "1 skill stated": 5,
+     "2 builds on": 5,
+     "3 proven order": 5,
+     "4 every tap thinks": 4,
+     "5 words a weak reader gets": 4,
+     "6 How to do it": 5,
+     "7 right answers": 5,
+     "8 pictures": 3,
+     "9 frum, warm, kosher": 5,
+     "feel": 4,
+     "pair": 3,
+     "words": 4
+    },
+    "lowest score": 3,
+    "wrongAnswers": 0,
+    "proofCheck": [
+     {
+      "q": "g baskets of c (fill)",
+      "yes": true
+     },
+     {
+      "q": "story",
+      "yes": true
+     },
+     {
+      "q": "which count fits (pick)",
+      "yes": true
+     },
+     {
+      "q": "oops: counted by 1s",
+      "yes": true
+     },
+     {
+      "q": "reteach nline hops of 2 (g 3-5)",
+      "yes": true
+     },
+     {
+      "q": "reteach pad g baskets of 10",
+      "yes": true
+     }
+    ],
+    "why": "All round-4 lesson items are met. The reteach now hops by 2s (nline step 2; I watched 0, 2, 4, 6, 8 land for 4 baskets) and the hint 'Tap 2, then 4, then 6.' is right for every g 3-5. g = c is gone from the check; the oops never draws 5 of 5. 'Each hop is 2. One hop for each basket.' fits the 8-word limit. Every answer is right and every why proves it. No unclear line found. Pair stays 3: Sky Bridges E1 still shows 'a x b = __' with 1-6 groups, a sign and range the lesson never teaches (game side, open). Pictures are stand-ins (apple as the barrel, dashed basket outlines).",
+    "mustFix": [
+     "Game E1 (games/sky-bridges/bank.js): show 'a baskets of b' (no x sign) and keep groups 2-5 like the lesson; until then pair is 3, a fail."
+    ],
+    "verified": [
+     "reteach hops of 2 (fixed)",
+     "no g = c (fixed)",
+     "9-word line split (fixed)"
+    ]
+   },
+   "g2-math/share0": {
+    "scores": {
+     "1 skill stated": 5,
+     "2 builds on": 5,
+     "3 proven order": 5,
+     "4 every tap thinks": 4,
+     "5 words a weak reader gets": 3,
+     "6 How to do it": 5,
+     "7 right answers": 5,
+     "8 pictures": 3,
+     "9 frum, warm, kosher": 5,
+     "feel": 4,
+     "pair": 4,
+     "words": 1
+    },
+    "lowest score": 1,
+    "wrongAnswers": 0,
+    "proofCheck": [
+     {
+      "q": "share n into k bags (deal)",
+      "yes": true
+     },
+     {
+      "q": "n apples, q in each: how many bags (fill)",
+      "yes": true
+     },
+     {
+      "q": "story n to k friends",
+      "yes": true
+     },
+     {
+      "q": "oops q+1 / q-1",
+      "yes": true
+     },
+     {
+      "q": "reteach hops of q, then how many hops",
+      "yes": true
+     }
+    ],
+    "why": "The rebuild fixes round 4: in 'share' he taps the empty bags himself, no bag may get two ahead ('Give every bag one first.'), and no empty places show; in 'fill' no bags show until he fills them and 'N apples left' counts down; the oops keeps the uneven bags in the picture; the story is 'Avi gives 12 apples to 3 friends.'; the reteach hops of q (n 6-10) fit the strip 0-10 and 'How many hops? Each hop is a bag.' is right. Every answer is right for every draw. Words 1: the fill cue 'Tap the barrel. It fills a bag with 4.' (and 'Tap the barrel.' in the check) points at a barrel, but the thing to tap is a single apple; the only barrel on screen is in the background picture and does nothing. Oops: the right choice is always the longest (39 chars vs 31 and 32; the only one that wraps at 1366) and the only one with numbers, so it can be picked by looks. Check sets: only 7 (k, q) pairs for 6 items, so 88% of sets ask the same fact twice (seen: '15 apples, 3 bags' then '15 apples, 5 in each bag'; '20 in 4 bags' oops then '20 apples, 5 in each'), and one item hands over the next answer. The reteach teaches only 'how many bags'; a boy who missed 'how many in each bag' gets no other way for that. Pictures: stand-ins; 6 apples spill over the top of the bag outline in the oops.",
+    "mustFix": [
+     "Fill cue: the button is an apple, not a barrel. Say 'Tap the apple. It fills a bag with 4.' (and 'Tap the apple.' in the check), or show a real barrel picture as the button.",
+     "Oops: make the right choice not the longest and not the only one with numbers, e.g. 'The bags are not the same.' / 'He used 2 more apples.' / 'He needed one more bag.' (or give the decoys numbers too).",
+     "Check sets: stop the same fact twice in one set. Widen kq (k 2-5: adds 5 bags of 2, 3, 4 with n up to 20) and key uniq on the pair (k, q), not on the numbers in 'short'.",
+     "Should fix: the reteach covers only 'how many bags'; add a 'how many in each' way (e.g. hand out one hop per bag round and round) or say why one way is enough. Lift the bag outline so 6 apples sit inside it."
+    ],
+    "verified": [
+     "his own dealing, one bag at a time, none ahead (fixed)",
+     "no empty places or up-front bag outlines in fill (fixed)",
+     "oops keeps the uneven bags (fixed)",
+     "story wording (fixed)",
+     "right choice 'not the same' wording (fixed)"
+    ]
+   },
+   "g2-math/num1": {
+    "scores": {
+     "1 skill stated": 5,
+     "2 builds on": 5,
+     "3 proven order": 5,
+     "4 every tap thinks": 3,
+     "5 words a weak reader gets": 3,
+     "6 How to do it": 5,
+     "7 right answers": 5,
+     "8 pictures": 3,
+     "9 frum, warm, kosher": 5,
+     "feel": 4,
+     "pair": 4,
+     "words": 1
+    },
+    "lowest score": 1,
+    "wrongAnswers": 0,
+    "proofCheck": [
+     {
+      "q": "quick check only; answers unchanged since round 4",
+      "yes": true
+     }
+    ],
+    "why": "Quick check of round-4 must-fix. Met: 'Every egg has a partner. 8 is even.', 'Tap two. They make a pair.', pile cue 'Tap the egg. Put it in the tray.'. Not met: the 9-word rule line became 'Ones of 0, 2, 4, 6 or 8? It is even.', the same shorthand round 3 flagged ('Ones of 0, 2, 4, 6 or 8: even.'). The youngest reader cannot read 'Ones of 0' as 'the ones digit is 0'. One unclear line makes words 1.",
+    "mustFix": [
+     "teach3: replace 'Ones of 0, 2, 4, 6 or 8? It is even.' with two plain lines, e.g. 'Look at the ones.' then '0, 2, 4, 6 or 8 means even.'"
+    ],
+    "verified": [
+     "three of four lines fixed; rule line still shorthand"
+    ]
+   },
+   "g2-math/num2": {
+    "scores": {
+     "1 skill stated": 5,
+     "2 builds on": 5,
+     "3 proven order": 5,
+     "4 every tap thinks": 4,
+     "5 words a weak reader gets": 4,
+     "6 How to do it": 5,
+     "7 right answers": 5,
+     "8 pictures": 3,
+     "9 frum, warm, kosher": 5,
+     "feel": 4,
+     "pair": 4,
+     "words": 4
+    },
+    "lowest score": 3,
+    "wrongAnswers": 0,
+    "proofCheck": [
+     {
+      "q": "cols: why 'Each column has r apples. One is from each row.'",
+      "yes": true
+     },
+     {
+      "q": "oops r + c: one right choice",
+      "yes": true
+     }
+    ],
+    "why": "Quick check: all three round-4 items met. cols has quietLine (no '5 rows' run line). Decoys are 'He counted one row two times.' (2c) and 'He counted only one row.' (c); neither can equal r + c for r 2 or more, so exactly one choice is right, and the right one is the shortest. The why is split into two sentences of 8 words or fewer. Lowest 3 is pictures (stand-ins), unchanged.",
+    "mustFix": [],
+    "verified": [
+     "cols quietLine (fixed)",
+     "decoy 'only one row' (fixed)",
+     "why split (fixed)"
+    ]
+   }
   }
  }
 }

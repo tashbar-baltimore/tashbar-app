@@ -21,7 +21,7 @@
   var APPLE = ['/pics/kabc-pic-apple.webp'];
   var BARREL = { src: '/pics/kabc-pic-apple.webp', x: 91, y: 82, w: 10, label: 'the apple barrel', cue: 'Tap the apple.' };
   var stand = function (o, order) { var L = bags(o.k, o.q, order); o.kind = 'scene'; o.quietLine = true; o.pname = 'apple'; o.slots = L.slots; o.underHtml = L.rings; o.pieces = APPLE; o.size = 4.6; o.pile = BARREL; return o; };
-  var kq = function () { var k, q, t = 0; do { k = R(2, 4); q = R(2, 5); } while ((k === 3 && q === 4 || k === 4 && q === 3 || k === q) && ++t < 30); return [k, q]; };   /* never the shown 12 into 3, 12 by 4s; never k = q (bags and apples would be the same number) */
+  var kq = function () { var k, q, t = 0; do { k = R(2, 5); q = R(2, 6); } while ((k === 3 && q === 4 || k === 4 && q === 3 || k === q || k * q > 20) && ++t < 60); return [k, q]; };   /* never the shown 12 into 3, 12 by 4s; never k = q (bags and apples would be the same number) */
   /* HIS OWN DEALING (fresh review L-23 round 4: the barrel dealt for him, and the empty places and bag outlines showed the answer
      before he worked). mode 'deal': the k bags are there, empty; he taps a bag to give it the next apple, and a bag may not get
      ahead of the others by more than one (one for each bag, round and round). mode 'fill': no bags yet; each tap on the barrel fills a
@@ -29,7 +29,7 @@
   var GAP = function (k) { return Math.min(17, 66 / k); }, X0 = function (k) { return 50 - (k - 1) * GAP(k) / 2; };
   var spot = function (b, j, k) { return [X0(k) + b * GAP(k) + (j % 2 ? 2.6 : -2.6), 48 + Math.floor(j / 2) * 7]; };
   var ring = function (b, k, tap) { var tg = tap ? 'button' : 'span';
-    return '<' + tg + ' class="pv-slot pv-ring"' + (tap ? ' data-bag="' + b + '" aria-label="bag ' + (b + 1) + '"' : '') + ' style="left:' + (X0(k) + b * GAP(k)) + '%;top:55%;width:12%;height:27%' + (tap ? ';pointer-events:auto;cursor:pointer' : '') + '"></' + tg + '>'; };
+    return '<' + tg + ' class="pv-slot pv-ring"' + (tap ? ' data-bag="' + b + '" aria-label="bag ' + (b + 1) + '"' : '') + ' style="left:' + (X0(k) + b * GAP(k)) + '%;top:58.5%;width:12%;height:34%' + (tap ? ';pointer-events:auto;cursor:pointer' : '') + '"></' + tg + '>'; };
   var apples = function (cnt, k) { var h = ''; cnt.forEach(function (c, b) { for (var j = 0; j < c; j++) { var p = spot(b, j, k);
     h += '<span class="pv-pc" style="left:' + p[0] + '%;top:' + p[1] + '%;width:4.6%;pointer-events:none"><img src="' + APPLE[0] + '" alt=""></span>'; } }); return h; };
   var host = function () { if (!$('#pvspots')) PV.scenePieces({ slots: [], pieces: APPLE }, { n: 0, gone: {}, tap: '' }); return $('#pvspots'); };
@@ -44,7 +44,7 @@
       var draw = function () { var h = '';
         for (var b = 0; b < cnt.length; b++) h += ring(b, k, deal && left > 0);
         h += apples(cnt, k);
-        if (!deal && left > 0) h += '<button class="pv-pile" id="pvpile" style="left:91%;top:82%;width:10%" aria-label="the apple barrel: fill a bag"><img src="' + APPLE[0] + '" alt=""></button>';
+        if (!deal && left > 0) h += '<button class="pv-pile" id="pvpile" style="left:91%;top:82%;width:10%" aria-label="the apples: fill a bag"><img src="' + APPLE[0] + '" alt=""></button>';
         host().innerHTML = h;
         $('#rl').innerHTML = left ? left + ' apples left' : 'The apples are gone.';
         $$('[data-bag]').forEach(function (bt) { bt.onclick = function () { var b = +bt.dataset.bag, lo = Math.min.apply(null, cnt);
@@ -64,7 +64,7 @@
         why: 'Each bag gets <b>' + q + '</b>. Check: ' + k + ' bags of ' + q + ' is ' + n + '.' }); },
     /* make groups: each tap fills a new bag; the answer is how many bags */
     bags: function (p) { p = p || kq(); var k = p[0], q = p[1], n = k * q;
-      return act({ mode: 'fill', k: k, q: q, say: n + ' apples. Put ' + q + ' in each bag.', qsay: n + ' apples, ' + q + ' in each bag. How many bags?', cue: 'Tap the barrel. It fills a bag with ' + q + '.', short: n + ' by ' + q + 's',
+      return act({ mode: 'fill', k: k, q: q, say: n + ' apples. Put ' + q + ' in each bag.', qsay: n + ' apples, ' + q + ' in each bag. How many bags?', cue: 'Tap the apple. It fills a bag with ' + q + '.', short: n + ' by ' + q + 's',
         why: 'Count by ' + q + 's to ' + n + ': ' + (function () { var a = []; for (var i = 1; i <= k; i++) a.push(i * q); return a.join(', '); })() + '. That is <b>' + k + '</b> bags.' }); },
     story: function () { var p = kq(), k = p[0], q = p[1], n = k * q, nm = ['Avi', 'Shmuli', 'Dovid'][R(0, 2)];
       return act({ mode: 'deal', k: k, q: q, say: nm + ' gives ' + n + ' apples to ' + k + ' friends.', qsay: nm + ' gives ' + n + ' apples to ' + k + ' friends. How many does each get?', cue: 'One bag for each friend. Tap a bag.', short: 'story ' + n + ' for ' + k,
@@ -74,7 +74,7 @@
       for (var i = 0; i < k; i++) got.push(q); got[0] = q + 1; got[k - 1] = q - 1;
       got.forEach(function (c, b) { rings += ring(b, k, false); for (var j = 0; j < c; j++) sl.push(spot(b, j, k)); });
       return { keepScene: { op: '+', a: 0, b: n, slots: sl, underHtml: rings, pieces: APPLE, size: 4.6 }, kind: 'pick', say: nm + ' puts ' + n + ' apples in ' + k + ' bags. What went wrong?',
-        opts: ['One bag has ' + (q + 1) + '. One has ' + (q - 1) + '. Not the same.', 'He used too many apples in all.', 'He needed one more bag for them.'], right: 0, n: 'not the same',
+        k: k, q: q, opts: ['One bag has ' + (q + 1) + ', one has ' + (q - 1) + '.', 'He used ' + (n + 2) + ' apples, not ' + n + '.', 'He needed ' + (k + 1) + ' bags, not ' + k + '.'], right: 0, n: 'not the same',
         short: 'oops ' + n + ' into ' + k, why: 'Fair means the same in every bag. ' + n + ' into ' + k + ' bags is <b>' + q + '</b> in each.' }; }
   };
   var LEVELS = [
@@ -82,7 +82,7 @@
     { name: 'Fill the bags', n: 2, gen: function () { return I.bags(); } },
     { name: 'Stories', n: 2, gen: function () { return I.story(); } }
   ];
-  var uniq = function (mk) { var set, t = 0, k; do { set = mk(); k = set.map(function (x) { return (String(x.short).match(/\d+/g) || []).join(','); }); t++; } while (t < 60 && k.some(function (x, i) { return k.indexOf(x) !== i; })); return set; };
+  var uniq = function (mk) { var set, t = 0, k; do { set = mk(); k = set.map(function (x) { return Math.min(x.k, x.q) + ',' + Math.max(x.k, x.q); });   /* the same pair either way round is the same fact (fresh review round 5) */ t++; } while (t < 60 && k.some(function (x, i) { return k.indexOf(x) !== i; })); return set; };
   var checkSet = function () { return uniq(function () { return [I.share(), I.bags(), I.oops(), I.story(), I.share(), I.bags()]; }); };
   var S = [], box = { stars: 1 };
   S.push({ id: 'hook', sec: 'warm', label: 'Today', run: function (sc) {
@@ -115,7 +115,10 @@
       for (var i = 1; i <= k; i++) a.push(i * q);
       PV.nextHint = ['Tap ' + a.slice(0, 2).join(', then ') + '.', false];
       PV.ask(sc, { kind: 'nline', from: 0, by: n, step: q, max: 20, say: n + ' apples. ' + q + ' in each bag. Hop ' + q + ' each time.', short: n + ' by ' + q + ' hops', why: 'Hops of ' + q + ': ' + a.join(', ') + '.',
-        then: { kind: 'pad', n: k, max: 2, say: 'How many hops? Each hop is a bag.', short: n + ' by ' + q + ' bags', why: a.join(', ') + ': <b>' + k + '</b> hops. <b>' + k + '</b> bags of ' + q + '.' } }, 'learn', back);
+        then: { kind: 'pad', n: k, max: 2, say: 'How many hops? Each hop is a bag.', short: n + ' by ' + q + ' bags', why: a.join(', ') + ': <b>' + k + '</b> hops. <b>' + k + '</b> bags of ' + q + '.' } }, 'learn', function () {
+        var p2 = kq(), k2 = p2[0], q2 = p2[1]; PV.nextHint = ['Give each plate one. Then again.', false];
+        PV.ask(sc, { kind: 'deal', n: k2 * q2, k: k2, ans: q2, pic: APPLE[0], who: ['Avi', 'Shmuli', 'Dovid', 'Eli', 'Chaim'].slice(0, k2), say: 'Give ' + (k2 * q2) + ' apples to ' + k2 + ' friends.', short: (k2 * q2) + ' for ' + k2,
+          why: 'Each friend gets <b>' + q2 + '</b>. ' + k2 + ' plates of ' + q2 + ' is ' + (k2 * q2) + '.' }, 'learn', back); });
     });
   };
   var SCENE = { pic: '/pics/g1-harvest-market-bg.webp', alt: 'An autumn harvest market in a field: striped stalls with crates of apples, pumpkins and hay bales around an open middle', work: true };   /* the apples he gives out are what grows (mistakes.js S1: scene.work) */

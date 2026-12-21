@@ -73,7 +73,7 @@
   S.push({ id: 'teach3', sec: 'learn', label: 'Watch me', run: function (sc) {
     PV.sceneDemo(sc, 'Watch me look at <em>16</em>.', tray({ a: 0, end: 'Your turn! I will help' }), [
       { put: 16, line: '16 eggs: 8 pairs. 16 is even.' }, { line: 'Look at the ones in 16: 6. 6 is even.' },
-      { line: 'So 26, 36 and 46 are even too.' }, { line: 'Ones of 0, 2, 4, 6 or 8? It is <b>even</b>.' }]);
+      { line: 'So 26, 36 and 46 are even too.' }, { line: 'Look at the ones.' }, { line: '0, 2, 4, 6 or 8 means <b>even</b>.' }]);
   } });
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Look at the ones. Is it 0, 2, 4, 6 or 8?', false]; PV.ask(sc, I.ones(), 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Your turn', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
