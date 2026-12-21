@@ -59,7 +59,7 @@ WSU({
 "hut": "Abba and I slept in a ___ on the hill.",
 "job": "It is my ___ to feed the sheep.",
 "bun": "I ate a ___ with jam.",
-"tug": "The dog will ___ at the rope.",
+"tug": "The boys will ___ at the rope.",
 "fog": "I could not see the bus in the thick ___."
 },
 "CLUE": {

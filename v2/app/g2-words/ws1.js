@@ -48,7 +48,7 @@ WSU({
 "if": "Max must rest ___ he is sick.",
 "will": "I hope Max ___ get well.",
 "him": "I gave ___ a pen.",
-"wag": "The dog can ___ its tail.",
+"wag": "The lamb can ___ its tail.",
 "has": "Now Dan ___ a red pen.",
 "six": "I have ___ sefarim.",
 "fix": "Can you ___ the fish tank?",
