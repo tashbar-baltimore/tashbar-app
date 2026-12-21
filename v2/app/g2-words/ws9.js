@@ -151,8 +151,8 @@ WSU({
 "We came early."
 ]
 ],
-"sortSay": "Sort by the letter team.",
-"sortHint": "Two letters, one sound. Find the team.",
+"sortSay": "Which two letters make the sound?",
+"sortHint": "Say it slowly. Is it sh, th or ph?",
 "hook": {
 "label": "Lunch",
 "title": "One sound from two.",
@@ -191,7 +191,7 @@ WSU({
 "Short i. Write <b>i</b>.",
 "Write <b>n</b>."
 ],
-"end": "The th is a team: thin."
+"end": "th: two letters, one sound: thin. So are sh in shape, ch in chop, wh in while."
 },
 {
 "label": "tch",
@@ -206,7 +206,8 @@ WSU({
 "Short a. Write <b>a</b>.",
 "Short a, e, i, o or u, then ch at the end? Often <b>tch</b>."
 ],
-"end": "After short a, e, i, o or u, ch is often tch: catch. (much, rich: ch.)"
+"end": "After short a, e, i, o or u, ch is often tch: catch. (much, rich: ch.)",
+"we": {"w": "match", "hint": "Like catch: tch at the end."}
 },
 {
 "label": "ph, ng",
@@ -223,7 +224,7 @@ WSU({
 "Write <b>n</b>.",
 "Add a silent <b>e</b>. It makes o say its name."
 ],
-"end": "The ph says f: phone."
+"end": "ph says f: phone. ng in bring is one sound too."
 }
 ],
 "who": {
@@ -301,7 +302,7 @@ WSU({
 "w": "phone"
 },
 "done": {
-"say": "I can spell letter teams!",
+"say": "I can spell sh, ch, th, ph, ng and wh!",
 "pic": "/pics/ws-bg-park.webp",
 "alt": "A sunny park bench with balloons",
 "home": "Ask Ima or Abba to quiz you on the 10 words. Spell each one."

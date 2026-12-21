@@ -18,7 +18,7 @@
     w = w.toLowerCase();
     var t = w.match(TEAMS ? (OWN[w] ? TEAMS : BROAD) : /tch|dge|ck|ll|ss|ff|sh|ch|th|ng(?!e$)|wh|ph|[a-z]/g), s = t.join(' · ');
     if (/[aeiou][^aeiou]e$/.test(w) && !/(ee|ea|oa|ai|oo)[^aeiou]e$/.test(w) && t[t.length - 1] === 'e') s = t.slice(0, -1).join(' · ') + ' + silent e (it makes ' + w.match(/([aeiou])[^aeiou]e$/)[1] + ' say its name)';
-    if (/x/.test(w)) s += ' · x says /ks/';
+    if (/x/.test(w)) s += ' · x says k and s';
     return s;
   };
   /* PIC: word pictures from the storybook order WS-WORDS-1 (docs/art-orders/WS-WORDS-1.md), written out in full so the 2.0 build copies them; one line per unit that first uses them; each checked against every unit's sentence (G4 U13-14 turn badge off); all 152 in, 2026-12-16 */
@@ -146,7 +146,8 @@
     var tapHear = BLANKED ? '<p class="spsent">Tap 🔊 to hear a word.</p>' : '';
     var sortItem = function (n, say) {
       var per = Math.ceil(n / G.length), ws = [];
-      G.forEach(function (g) { ws = ws.concat(shuffle(g.words).slice(0, per)); });
+      var seen = {};   /* never two cards that look the same (?judge for prejudge and misjudge: WS5 review 3) */
+      G.forEach(function (g) { var k = 0; shuffle(g.words).forEach(function (w) { if (k >= per) return; var c = cardOf(w).replace(/data-wssay="[^"]*"/g, ''); if (seen[c]) return; seen[c] = 1; ws.push(w); k++; }); });
       ws = shuffle(ws).slice(0, n);
       return { kind: 'sort', say: say || C.sortSay || 'Sort the words.', show: tapHear || undefined, bins: G.map(function (g) { return g.bin; }), places: SCN && SCN.places && SCN.places.length === G.length ? SCN.places : undefined, cards: ws.map(function (w) { return [cardOf(w), gOf(w)]; }),
         why: G.map(function (g) { var f = ws.filter(function (w) { return g.words.indexOf(w) >= 0; }); return f.length ? g.tap + ': <b>' + f.join(', ') + '</b>' : ''; }).filter(Boolean).join('. ') + '.',
@@ -303,7 +304,8 @@
       C.teach.forEach(function (t, i) { var g = G[groupOfTeach(t, i)];
         L.push({ id: 'teach' + (i + 1), sec: 'learn', label: 'Watch me', run: function (sc) { watch(sc, t); } });
         L.push({ id: 'we' + (i + 1), sec: 'together', label: 'Together', run: function (sc) { var ws = shuffle(g.words.filter(function (x) { return x !== t.parts.join(''); })), w = (t.we && t.we.w) || ws[0] || P(g.words), like = ws.filter(function (x) { return x !== w; })[0] || t.parts.join('');
-          var tl = (t.we && t.we.hint) || (g.reTry ? g.reTry.replace('#', like) : 'Like ' + like + ': ' + g.tap + '.');   /* the hint names a word of the SAME pile as the word he spells (review 15-28, E3) */ PV.nextHint = [tl, true]; PV.ask(sc, (C.build && partOK(w) && buildParts(w, 'Your turn. Build it.')) || spellHear(w, 'Your turn. Spell it.'), 'learn', PV.go); } });   /* review 4 (WS6): in a build unit, Together builds the word from its parts, so he chooses the part Watch me taught; parts he was never shown come as tiles */
+          var own = /^g[678]-/.test(C.id) && SAY[w] && SAY[w].indexOf(':') > 0 ? SAY[w].split(':').slice(1).join(':').trim().replace(/\.$/, '') : '';   /* review 4 (WS6): Levels 6-8 hint at THIS word's hard part (its say line), not at another word's */
+          var tl = (t.we && t.we.hint) || (g.reTry ? g.reTry.replace('#', like) : own ? 'Hint: ' + own + '.' : 'Like ' + like + ': ' + g.tap + '.');   /* the hint names a word of the SAME pile as the word he spells (review 15-28, E3) */ PV.nextHint = [tl, true]; PV.ask(sc, (C.build && partOK(w) && buildParts(w, 'Your turn. Build it.')) || spellHear(w, 'Your turn. Spell it.'), 'learn', PV.go); } });   /* review 4 (WS6): in a build unit, Together builds the word from its parts, so he chooses the part Watch me taught; parts he was never shown come as tiles */
       });
       L.push({ id: 'practice', sec: 'practice', label: 'Try it', run: function (sc) { PV.ladder(sc, TRY, PV.go); } });
       S = L;
