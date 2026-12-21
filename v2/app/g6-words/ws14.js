@@ -34,7 +34,7 @@ warm: [ ['creative', 'He made a creative card for Bubby.'], ['positive', 'Stay p
 review: [ ['ancient', 'The pyramids are very ancient.'], ['different', 'Each snowflake is different.'] ],
 heart: [ ['science', 'We did an experiment in science.'], ['cough', 'Cover your mouth when you cough.'] ],
 sortSay: 'Sort by the ending.', sortHint: 'Tap 🔊. Is it ment, ity or ship?',
-hook: { label: 'Thing words', title: 'Add ment, ity or ship to make a thing word.', pic: '/pics/ws6-sc-debate.webp', alt: 'The debate stage: two podiums and four blank score cards',
+hook: { label: 'Thing words', title: 'Add ment, ity or ship. Make a thing word.', pic: '/pics/ws6-sc-debate.webp', alt: 'The debate stage: two podiums and four blank score cards',
  pair: [ { text: 'Five friends help each other. That is <b>friendship</b>.', pic: '/pics/ws6-sc-headline.webp', alt: 'Five boys work together at a headline board' },
          { text: 'The boys are happy and loud. That is <b>excitement</b>.', pic: '/pics/ws6-sc-election.webp', alt: 'Boys walk down a busy hallway on election day' } ] },
 hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="spsent">The lamp needs ___ to work.</p>', opts: ['electricety', 'electricity'], right: 1, n: 'electricity',
