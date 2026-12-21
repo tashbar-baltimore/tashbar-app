@@ -163,6 +163,7 @@
   function keep(o, how) {
     try { var a = JSON.parse(localStorage.getItem(SBKEY) || '[]') || []; a.push({ at: Date.now(), game: (location.pathname.match(/games\/([^/]+)/) || [])[1] || '', skill: o.skill || '', mistake: o.mistake || '', how: how });
       localStorage.setItem(SBKEY, JSON.stringify(a.slice(-200))); } catch (e) {}
+    try { if (window.TLS && window.TLS.note) window.TLS.note('back', { skill: o.skill || '', what: o.mistake || '' }); } catch (e) {}   /* his teacher sees it (src/V2Loop.js, F7) */
   }
   K.sendBack = function (o) {
     o = o || {}; if (o.line) check('miss', o.line);
