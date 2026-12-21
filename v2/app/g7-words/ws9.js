@@ -21,7 +21,7 @@ say: { affect: 'affect: an action, to change', affects: 'affects: changes', acce
 groups: [
  { bin: 'actions', tap: 'an action', tapSay: 'Tap the action words.', words: ['affect', 'affects', 'accept', 'accepted'] },
  { bin: 'things', tap: 'a thing', tapSay: 'Tap the words for things.', words: ['effect', 'effects', 'acceptance', 'exception'] },
- { bin: 'describing words', tap: 'a describing word', tapSay: 'Tap the describing words.', words: ['effective', 'acceptable', 'exceptional', 'unaffected'] }
+ { bin: 'describing', tap: 'a describing word', tapSay: 'Tap the describing words.', words: ['effective', 'acceptable', 'exceptional', 'unaffected'] }
 ],
 SENT: {
  affect: 'Rain will ___ our trip.', affects: 'The cold ___ his voice.', accept: 'Please ___ this gift.', accepted: 'He ___ the job and started Monday.',
