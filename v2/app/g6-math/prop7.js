@@ -45,13 +45,13 @@
     back: function () { var a = R(3, 9), b = R(2, 8), c = 10 - b;
       if (R(0, 1)) return { kind: 'pad', n: c, max: 2, say: 'What number is missing?', show: B(a + ' × ' + b + ' + ' + a + ' × ' + c + ' = ' + a + ' × (' + b + ' + <span style="color:#e0452b">?</span>)'), short: 'back to ' + a + ' × (' + b + ' + ' + c + ')',
         why: 'Both parts have × ' + a + '. Put the other numbers in the ( ): ' + b + ' + <b>' + c + '</b>.' };
-      return { kind: 'pad', n: a * 10, max: 3, say: 'Work it out the smart way.', show: B(a + ' × ' + b + ' + ' + a + ' × ' + c + ' = <span style="color:#e0452b">?</span>'), short: a + ' × ' + b + ' + ' + a + ' × ' + c,
+      return { kind: 'pad', n: a * 10, max: 3, say: 'Take the × out once. Then work it out.', show: B(a + ' × ' + b + ' + ' + a + ' × ' + c + ' = <span style="color:#e0452b">?</span>'), short: a + ' × ' + b + ' + ' + a + ' × ' + c,
         why: a + ' × (' + b + ' + ' + c + ') = ' + a + ' × 10 = <b>' + a * 10 + '</b>.' }; }
   };
   var LEVELS = [
     { name: 'Level 1: same value, new look', n: 6, gen: function (k) { return [I.same, I.name, I.miss, I.same, I.name, I.miss][k](); } },
     { name: 'Level 2: split to multiply', n: 6, gen: function (k) { return [I.split, I.miss, I.split, I.friendly, I.split, I.back][k](); } },
-    { name: 'Level 3: pick the smart way', n: 6, gen: function (k) { return [I.friendly, I.back, I.name, I.split, I.same, I.back][k](); } }
+    { name: 'Level 3: pick your move', n: 6, gen: function (k) { return [I.friendly, I.back, I.name, I.split, I.same, I.back][k](); } }
   ];
   var checkSet = function () { return [I.same(), I.name(), I.miss(), I.split(), I.friendly(), I.back()]; };
   var S = [], box = { stars: 1 };
