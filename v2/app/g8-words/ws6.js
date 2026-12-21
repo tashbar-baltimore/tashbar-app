@@ -2,7 +2,7 @@
    SOURCE: seat WS6 (session_01T5wrckMiz7NRSEWdjMijBZ), the Level 8 skill list (docs/v2-all/pieces/words-678.md); builds on Unit 5.
    Words that came from French keep French spellings: the k sound at the end is que (unique), a small thing ends in ette (kitchenette),
    and the sh sound can be ch (chef).
-   New rule: Words from French keep French spellings. A k sound at the end is que. A small thing ends in ette. The sh sound can be ch.
+   New rule: Words from French keep French spellings. A k sound at the end is que. Some words end in ette. The sh sound can be ch.
    Engine: ../g2-words/ws-unit.js. Scene: P10, the fundraiser cafe menu board (WS6-2). */
 WSU({ perLevel: 5,
 todayPair: true,

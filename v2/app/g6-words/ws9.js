@@ -19,10 +19,10 @@ say: { antifreeze: 'anti + freeze', antiseptic: 'anti + septic', antidote: 'anti
  semicircle: 'semi + circle', semifinal: 'semi + final', semicolon: 'semi + colon', semisweet: 'semi + sweet',
  impossible: 'im + possible', irregular: 'ir + regular', triangle: 'tri + angle', unicycle: 'uni + cycle' },
 groups: [
- { blank: '^anti', bin: 'anti: against', tap: 'anti (against)', tapSay: 'Tap the words with anti. Anti means against.', words: ['antifreeze', 'antiseptic', 'antidote', 'antibody'] },
- { blank: '^inter', bin: 'inter: between', tap: 'inter (between)', tapSay: 'Tap the words with inter. Inter means between.', words: ['interstate', 'international', 'interview', 'intersection', 'interact'] },
- { blank: '^super', bin: 'super: above, more', tap: 'super (above, more)', tapSay: 'Tap the words with super. Super means above or more.', words: ['supermarket', 'supervisor', 'superior', 'supersonic'] },
- { blank: '^semi', bin: 'semi: half', tap: 'semi (half)', tapSay: 'Tap the words with semi. Semi means half.', words: ['semicircle', 'semifinal', 'semicolon', 'semisweet'] }
+ { blank: '^anti', bin: 'anti', tap: 'anti (against)', tapSay: 'Tap the words with anti. Anti means against.', words: ['antifreeze', 'antiseptic', 'antidote', 'antibody'] },
+ { blank: '^inter', bin: 'inter', tap: 'inter (between)', tapSay: 'Tap the words with inter. Inter means between.', words: ['interstate', 'international', 'interview', 'intersection', 'interact'] },
+ { blank: '^super', bin: 'super', tap: 'super (above, more)', tapSay: 'Tap the words with super. Super means above or more.', words: ['supermarket', 'supervisor', 'superior', 'supersonic'] },
+ { blank: '^semi', bin: 'semi', tap: 'semi (half)', tapSay: 'Tap the words with semi. Semi means half.', words: ['semicircle', 'semifinal', 'semicolon', 'semisweet'] }
 ],
 SENT: {
  antifreeze: 'Abba put ___ in the car for the winter.', antiseptic: 'The nurse put ___ on my cut.', antidote: 'The doctor gave an ___ for the snake bite.', antibody: 'Your body makes an ___ to fight a germ.',
