@@ -115,7 +115,7 @@
       $('#fkb').onclick = function () { typed = typed.slice(0, -1); show(); };
       $('#tk').onclick = function () { if (!typed) { PV.info('How far up? Type it first.'); return; } var v = Math.round(+typed * 10), ok = v === d;
         finish(ok, typed + ' km', $('#tk'), ok ? it.why : typed + ' km is not it. ' + it.why);
-        var climb = function () { if (t >= hi[1]) { $('#rl').textContent = 'Climbed ' + D(d) + ' km'; return; } t++; line({ at: t, marks: mk }); $('#rl').textContent = 'Climbed ' + D(t - lo[1]) + ' km'; setTimeout(climb, 180); };
+        var rl0 = $('#rl'), climb = function () { if (!document.body.contains(rl0)) return; if (t >= hi[1]) { $('#rl').textContent = 'Climbed ' + D(d) + ' km'; return; } t++; line({ at: t, marks: mk }); $('#rl').textContent = 'Climbed ' + D(t - lo[1]) + ' km'; setTimeout(climb, 180); };
         climb(); };
       show(); };
     it.auto = function (wrong) { String(D(wrong ? d + 1 : d)).split('').forEach(function (ch) { if (ch === '.') $('#fkd').click(); else $('[data-fk="' + ch + '"]').click(); }); $('#tk').click(); };

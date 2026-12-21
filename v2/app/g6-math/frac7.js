@@ -114,7 +114,7 @@
       $('#fkb').onclick = function () { typed = typed.slice(0, -1); line(); };
       $('#fkk').onclick = function () { if (!typed) { PV.info('How many scoops? Type it first.'); return; } var v = +typed, s = 0;
         finish(v === N, v + ' scoops', $('#fkk'), v === N ? it.why : v + ' is not it. ' + it.why);
-        var run = function () { if (s >= N) return; s++; cups(Math.ceil(full / D), D, full, k, s, s === N ? 'Empty! ' + N + ' scoops' : s + (s === 1 ? ' scoop' : ' scoops'));
+        var rl0 = $('#rl'), run = function () { if (s >= N || !document.body.contains(rl0)) return; s++; cups(Math.ceil(full / D), D, full, k, s, s === N ? 'Empty! ' + N + ' scoops' : s + (s === 1 ? ' scoop' : ' scoops'));
           STAGE.tone([[400 + s * 30, .05, .08, 'sine']]); setTimeout(run, 380); };
         run(); }; };
     it.auto = function (wrong) { String(wrong ? N + 1 : N).split('').forEach(function (d) { $('[data-fk2="' + d + '"]').click(); }); $('#fkk').click(); };
