@@ -1,4 +1,54 @@
-{"lesson":"g4-math/unit5","round1":{"reviewer":"fresh subagent (did not write it), 2026-12-21, commit 062e7d295","wrong":[],"scores":{"right":5,"teaches":4,"words":3,"feel":3,"pair":3,"no_busy_work":2},
-"must_fix_done":["check is hint-free: shut bars, no fact shown, no tap labels, keypad at once; the bars open only after he answers","taps teach once (Watch me, Together, the first try); later items: he types, the bars open to show why","dovid through the same exclusions and the check's repeat key","Together amounts (4 m 30 cm; 4 ft vs 45 in) never drawn again","hook pill no longer covered; phone first screen draws after the frame is measured"],
-"should_fix_done":["full words (feet, inches, milliliters) in every question","warm-up bars shut (he must know 1 yard = 3 feet)","plain compare Watch me line","1 minute = 60 seconds said in Watch me 2"],
-"open_for_game_owner":["Cable Car U3-U5 also use km and gal/qt (not in this lesson) and J.cmp never swaps the order or sets the 45-inch trap the lesson teaches (C-MEAS owner)"]}}
+{
+ "lesson": "g4-math/unit5",
+ "round1": {
+  "reviewer": "fresh subagent (did not write it), 2026-12-21, commit 062e7d295",
+  "wrong": [],
+  "scores": {
+   "right": 5,
+   "teaches": 4,
+   "words": 3,
+   "feel": 3,
+   "pair": 3,
+   "no_busy_work": 2
+  },
+  "must_fix_done": [
+   "check is hint-free: shut bars, no fact shown, no tap labels, keypad at once; the bars open only after he answers",
+   "taps teach once (Watch me, Together, the first try); later items: he types, the bars open to show why",
+   "dovid through the same exclusions and the check's repeat key",
+   "Together amounts (4 m 30 cm; 4 ft vs 45 in) never drawn again",
+   "hook pill no longer covered; phone first screen draws after the frame is measured"
+  ],
+  "should_fix_done": [
+   "full words (feet, inches, milliliters) in every question",
+   "warm-up bars shut (he must know 1 yard = 3 feet)",
+   "plain compare Watch me line",
+   "1 minute = 60 seconds said in Watch me 2"
+  ],
+  "open_for_game_owner": [
+   "Cable Car U3-U5 also use km and gal/qt (not in this lesson) and J.cmp never swaps the order or sets the 45-inch trap the lesson teaches (C-MEAS owner)"
+  ]
+ },
+ "round2": {
+  "reviewer": "fresh subagent (did not write it), 2026-12-21, commit 5996c41be",
+  "wrong": [],
+  "scores": {
+   "right": 4,
+   "teaches": 4,
+   "words": 3,
+   "feel": 4,
+   "pair": 4,
+   "no_busy_work": 4
+  },
+  "must_fix_done": [
+   "Dovid's question says his answer is wrong and asks for the real number",
+   "Watch me 2 shows 1 minute = 60 seconds, 1 pound = 16 ounces, 1 liter = 1,000 milliliters, 1 kilogram = 1,000 grams before any check uses them"
+  ],
+  "should_fix_done": [
+   "'Tap the sign.' above the compare signs"
+  ],
+  "open": [
+   "compare draws only the big amount as bars (the other is a caption)",
+   "words 3: a re-read of the words after these fixes is the next review's job"
+  ]
+ }
+}
