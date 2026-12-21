@@ -1,0 +1,41 @@
+diff --git a/docs/v2-all/program/ledger.js b/docs/v2-all/program/ledger.js
+index f305c390c..c081e2de7 100644
+--- a/docs/v2-all/program/ledger.js
++++ b/docs/v2-all/program/ledger.js
+@@ -82,11 +82,15 @@ function row(s, g, r) {
+   return { code: r.code || '', skill: (r.skill || '').replace(/\|/g, '/'), lesson: L === '/board/' && rr ? rr[1] : (L || r.plan || ''), built, rules, review, game, pics, played, next, seat };
+ }
+ 
++/* READY (COORD 2026-12-21, Meir: keep "built", "reviewed" and "ready for students" separate): every check above passes on the row;
++   a known exception (mistakes-baseline.json) is never ready. Still not cleared for students: a person looks, a real Chromebook, Meir. */
++const ready = r => r.built.startsWith('yes') && r.rules === 'meets' && r.review.startsWith('yes') && r.pics === 'yes' && r.played.startsWith('yes')
++  && (r.game.startsWith('yes') || !/^(Math|Word Study)/.test(r.subject || ''));
+ const rows = [], sum = [];
+ for (const s of subjects) for (const g of Object.keys(s.grades).sort((a, b) => GORD(a) - GORD(b))) {
+-  const rs = s.grades[g].map(r => row(s, g, r)); rows.push([s.name, g, rs]);
++  const rs = s.grades[g].map(r => Object.assign(row(s, g, r), { subject: s.name })); rows.push([s.name, g, rs]);
+   const c = f => rs.filter(f).length;
+-  sum.push([s.name, g, rs.length, c(r => r.built.startsWith('yes')), c(r => r.rules === 'meets'), c(r => r.review.startsWith('yes')), c(r => r.game.startsWith('yes')), c(r => r.pics === 'yes'), c(r => r.played.startsWith('yes')), rs[0] ? rs[0].seat : '']);
++  sum.push([s.name, g, rs.length, c(r => r.built.startsWith('yes')), c(r => r.rules === 'meets'), c(r => r.review.startsWith('yes')), c(r => r.game.startsWith('yes')), c(r => r.pics === 'yes'), c(r => r.played.startsWith('yes')), c(ready), rs[0] ? rs[0].seat : '']);
+ }
+ const tot = i => sum.reduce((n, x) => n + x[i], 0);
+ const md = [];
+@@ -94,9 +98,10 @@ md.push('# 2.0 coverage ledger', '',
+   'Written by `node docs/v2-all/program/ledger.js` from the code itself (CONTINUE-PROMPT section 5). **Do not edit by hand:** fix the source and run it again. Work comes from its gaps.', '',
+   'Where each column comes from: **Built** = the lesson page is in `v2/app` (or its Review Room file); **Rules** = LESSON-STAGE section 0 as counted by `program/audit.py` (— = never counted), and not excused in `program/mistakes-baseline.json` (an excused MISTAKES finding such as S1 is a fail); **Review** = a fresh review on record with no score below 3 (from the same count); **Game half** = a line in `v2/app/games/half.js` (\"named, not wired\" = the ladder names a game but the lesson does not open it); **Pictures** = a picture on every screen, all from the art library; **Played** = the robot play test (`v2/tests/g2-math-pv.js`) reached Done at 1366x768 (all right) and 390x844 (with misses). A robot play is **not** a person looking: every row still needs a person to look at both sizes, and no column here records that yet.', '',
+   'Seats are from STATUS.md (sections F, H). Grammar, Writing, Science, History and Financial literacy have no seat yet: Grammar is next after Word Study (STATUS, top).', '',
+-  '## Totals', '', '| Subject | Grade | Rungs | Built | Rules met | Review ok | Game half | Pictures | Played both sizes | Seat |', '|---|---|---|---|---|---|---|---|---|---|');
++  '## Totals', '', '| Subject | Grade | Rungs | Built | Rules met | Review ok | Game half | Pictures | Played both sizes | Ready (every check) | Seat |', '|---|---|---|---|---|---|---|---|---|---|---|');
+ for (const x of sum) md.push('| ' + x.join(' | ') + ' |');
+-md.push('| **All** | | **' + tot(2) + '** | **' + tot(3) + '** | **' + tot(4) + '** | **' + tot(5) + '** | **' + tot(6) + '** | **' + tot(7) + '** | **' + tot(8) + '** | |', '');
++md.push('| **All** | | **' + tot(2) + '** | **' + tot(3) + '** | **' + tot(4) + '** | **' + tot(5) + '** | **' + tot(6) + '** | **' + tot(7) + '** | **' + tot(8) + '** | **' + tot(9) + '** | |', '',
++  '**Built**, **Review ok** and **Ready** are separate counts. **Ready (every check)** = built, rules met (no excused exception), review ok, game half (Math and Word Study), pictures, played at both sizes. It is NOT cleared for students: that still needs a person looking at the exact version, a real school Chromebook, and Meir\'s approval.', '');
+ const gaps = {}; for (const [, , rs] of rows) for (const r of rs) gaps[r.next] = (gaps[r.next] || 0) + 1;
+ md.push('## The gaps, by next step', '', '| Next step | Rungs |', '|---|---|');
+ for (const [k, v] of Object.entries(gaps).sort((a, b) => b[1] - a[1])) md.push('| ' + k + ' | ' + v + ' |');
+@@ -108,4 +113,4 @@ for (const [sn, g, rs] of rows) {
+   md.push('');
+ }
+ fs.writeFileSync(OUT, md.join('\n'));
+-console.log('LEDGER.md: ' + tot(2) + ' rungs, ' + tot(3) + ' built, ' + tot(4) + ' meet the rules, ' + tot(6) + ' with a game half, ' + tot(8) + ' played at both sizes');
++console.log('LEDGER.md: ' + tot(2) + ' rungs, ' + tot(3) + ' built, ' + tot(4) + ' meet the rules, ' + tot(6) + ' with a game half, ' + tot(8) + ' played at both sizes, ' + tot(9) + ' ready on every check');

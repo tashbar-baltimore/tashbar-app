@@ -1,0 +1,270 @@
+diff --git a/docs/v2-all/program/mistakes-baseline.json b/docs/v2-all/program/mistakes-baseline.json
+index 982eaa986..b3c3964cb 100644
+--- a/docs/v2-all/program/mistakes-baseline.json
++++ b/docs/v2-all/program/mistakes-baseline.json
+@@ -5,43 +5,40 @@
+ "g2-math/frac1":{"S1":1},
+ "g2-math/geo1":{"S1":1},
+ "g2-math/time1":{"S1":1},
+-"g3-math/col3":{"M3e":2,"S1":1},
++"g3-math/col3":{"S1":1},
+ "g3-math/dec3":{"S1":1},
+ "g3-math/est1":{"S1":1},
+ "g3-math/est2":{"S1":1},
+-"g3-math/frac3a":{"M3e":3,"S1":1},
++"g3-math/frac3a":{"S1":1},
+ "g3-math/frac3b":{"S1":1},
+ "g3-math/frac3c":{"S1":1},
+ "g3-math/frac3d":{"S1":1},
+ "g3-math/frac3e":{"S1":1},
+ "g3-math/geo3":{"S1":1},
+ "g3-math/mul3":{"S1":1},
+-"g3-math/pv10k":{"M3e":3,"S1":1},
++"g3-math/pv10k":{"S1":1},
+ "g3-math/rem3":{"S1":1},
+ "g3-math/word3":{"S1":1},
+-"g4-math/add5":{"M3e":3,"S1":1},
++"g4-math/add5":{"S1":1},
+ "g4-math/adec5":{"S1":1},
+ "g4-math/afr5":{"S1":1},
+ "g4-math/ang5":{"S1":1},
+ "g4-math/area5":{"S1":1},
+-"g4-math/cmp5":{"S1":1},
+-"g4-math/dec5":{"M7c":1,"S1":1},
++"g4-math/dec5":{"S1":1},
+ "g4-math/div5a":{"S1":1},
+-"g4-math/div5b":{"M7c":1,"S1":1},
++"g4-math/div5b":{"S1":1},
+ "g4-math/efr5":{"S1":1},
+ "g4-math/expr5":{"S1":1},
+-"g4-math/fact12":{"S1":1},
+-"g4-math/fact5":{"S1":1},
+ "g4-math/grid5":{"S1":1},
+ "g4-math/mix5":{"S1":1},
+-"g4-math/mul5a":{"M3e":4,"S1":1},
+-"g4-math/mul5b":{"M3e":3,"S1":1},
++"g4-math/mul5a":{"S1":1},
++"g4-math/mul5b":{"S1":1},
+ "g4-math/mul5c":{"S1":1},
+ "g4-math/neg5":{"S1":1},
+ "g4-math/plot5":{"S1":1},
+-"g4-math/pv5a":{"M7":1,"S1":1},
+-"g4-math/pv5b":{"M7c":1,"S1":1},
+-"g4-math/pv5c":{"M7":1,"S1":1},
++"g4-math/pv5a":{"S1":1},
++"g4-math/pv5b":{"S1":1},
++"g4-math/pv5c":{"S1":1},
+ "g4-math/pv5d":{"S1":1},
+ "g4-math/shp5":{"S1":1},
+ "g4-math/sub5":{"S1":1},
+@@ -86,7 +83,7 @@
+ "g6-math/int7a":{"S1":1},
+ "g6-math/int7b":{"S1":1},
+ "g6-math/pct7":{"S1":1},
+-"g6-math/prop7":{"W1":1,"S1":1},
++"g6-math/prop7":{"S1":1},
+ "g6-math/ratio7":{"S1":1},
+ "g6-math/stat7":{"S1":1},
+ "g7-math/circ8":{"S1":1},
+diff --git a/v2/app/g3-math/col3.js b/v2/app/g3-math/col3.js
+index 3793cf3e6..39d20da48 100644
+--- a/v2/app/g3-math/col3.js
++++ b/v2/app/g3-math/col3.js
+@@ -14,7 +14,7 @@
+   var I = {
+     add: function (p) { p = p || addPair(); return { kind: 'col', op: '+', a: p[0], b: p[1], n: p[0] + p[1], say: 'Add in columns.', short: F(p[0]) + ' + ' + F(p[1]), why: F(p[0]) + ' + ' + F(p[1]) + ' = <b>' + F(p[0] + p[1]) + '</b>.' }; },
+     sub: function (p) { p = p || subPair(); return { kind: 'col', op: '-', a: p[0], b: p[1], n: p[0] - p[1], say: 'Subtract in columns.', short: F(p[0]) + ' − ' + F(p[1]), why: F(p[0]) + ' − ' + F(p[1]) + ' = <b>' + F(p[0] - p[1]) + '</b>.' }; },
+-    est: function () { var p = addPair(), r = function (x) { return Math.round(x / 100) * 100; }, e = r(p[0]) + r(p[1]), o = [e, e + 1000, e - 1000].map(F), sh = [0, 1, 2].sort(function () { return Math.random() - .5; });
++    est: function () { var p = addPair(), r = function (x) { return Math.round(x / 100) * 100; }, e = r(p[0]) + r(p[1]), o = PV.around3(e, function (x) { return x + 1000; }, function (x) { return x - 1000; }).map(F), sh = [0, 1, 2].sort(function () { return Math.random() - .5; });
+       return { kind: 'pick', say: 'About how much? Round to hundreds.', show: big(F(p[0]) + ' + ' + F(p[1])), opts: sh.map(function (i) { return o[i]; }), right: sh.indexOf(0), n: F(e), short: 'about ' + F(p[0]) + ' + ' + F(p[1]),
+         why: F(p[0]) + ' is about ' + F(r(p[0])) + '. ' + F(p[1]) + ' is about ' + F(r(p[1])) + '. About <b>' + F(e) + '</b>.' }; },
+     back: function () { var p = subPair(), d = p[0] - p[1]; return { kind: 'pad', n: p[0], say: 'Check it by adding.', show: big(F(p[0]) + ' − ' + F(p[1]) + ' = ' + F(d)) + '<p style="text-align:center;font-size:22px;margin:6px 0 0">' + F(d) + ' + ' + F(p[1]) + ' = ?</p>', short: 'check ' + F(d) + ' + ' + F(p[1]),
+diff --git a/v2/app/g3-math/frac3a.js b/v2/app/g3-math/frac3a.js
+index a1a2749a9..6a6f5acc0 100644
+--- a/v2/app/g3-math/frac3a.js
++++ b/v2/app/g3-math/frac3a.js
+@@ -15,7 +15,7 @@
+       why: d + ' equal jumps to 1. Count ' + a + ' jumps from 0: <b>' + a + '/' + d + '</b>.' }; },
+     shade: function (d, a) { d = d || PV.pick([3, 4, 6, 8]); a = a || R(1, d - 1); return { kind: 'fline', mode: 'shade', d: d, a: a, say: 'What fraction is the dot?', short: 'shade ' + a + '/' + d,
+       why: d + ' jumps make 1. The dot is ' + a + ' jumps from 0: <b>' + a + '/' + d + '</b>.' }; },
+-    jumps: function () { var d = PV.pick([3, 4, 5, 6, 8]), opts = [String(d), String(d + 1), String(d - 1)].sort(function () { return Math.random() - .5; });
++    jumps: function () { var d = PV.pick([3, 4, 5, 6, 8]), opts = PV.around3(d, function (x) { return x + 1; }, function (x) { return x - 1; }).map(String).sort(function () { return Math.random() - .5; });
+       return { kind: 'pick', say: 'This line has ' + (d + 1) + ' marks. How many jumps?', show: mini(d, 0), opts: opts, right: opts.indexOf(String(d)), n: String(d), short: 'jumps ' + d,
+         why: (d + 1) + ' marks make <b>' + d + ' jumps</b>. Count the spaces.' }; }
+   };
+diff --git a/v2/app/g3-math/pv10k.js b/v2/app/g3-math/pv10k.js
+index cb59b9563..fb393a691 100644
+--- a/v2/app/g3-math/pv10k.js
++++ b/v2/app/g3-math/pv10k.js
+@@ -15,7 +15,7 @@
+     stretch: function () { var n = num(R(0, 1)), p = parts(n); return { kind: 'pad', n: n, say: 'Put it together. What number?', show: big(p.map(F).join(' + ')), short: p.join(' + '), why: p.join(' + ') + ' = <b>' + F(n) + '</b>.' }; },
+     worth: function () { var n = num(), s = String(n), k = R(0, 2); while (s[k] === '0') k = (k + 1) % 3; var w = +s[k] * [1000, 100, 10][k];
+       return { kind: 'digits', num: n, right: k, n: w, say: 'Tap the digit worth ' + F(w) + '.', short: 'worth ' + F(w) + ' in ' + F(n), why: 'In ' + F(n) + ', the ' + s[k] + ' is in the ' + PL[k] + ': <b>' + F(w) + '</b>.' }; },
+-    value: function () { var n = num(), s = String(n), k = R(0, 2); while (s[k] === '0') k = (k + 1) % 3; var d = s[k], w = +d * [1000, 100, 10][k], o = [w, +d * [100, 1000, 100][k], +d * [10000, 10, 1][k]].map(F);
++    value: function () { var n = num(), s = String(n), k = R(0, 2); while (s[k] === '0') k = (k + 1) % 3; var d = s[k], w = +d * [1000, 100, 10][k], o = PV.around3(w, function (x) { return x * 10; }, function (x) { return x / 10; }, function (x) { return x >= +d && x <= +d * 10000; }).map(F);
+       return { kind: 'pick', say: 'What is the ' + d + ' worth?', show: big(s.split('').map(function (c, i) { return i === k ? '<span style="color:#e0452b">' + c + '</span>' : c; }).join('')), opts: o, right: 0, n: F(w), short: 'the ' + d + ' in ' + F(n), why: 'The ' + d + ' is in the ' + PL[k] + ' place: <b>' + F(w) + '</b>.' }; },
+     trade: function () { var h = R(11, 19), t = R(0, 9), n = h * 100 + t * 10; return { kind: 'pad', n: n, say: 'Trade, then write the number.', show: '<div class="order" style="font-size:24px">' + h + ' hundreds and ' + t + ' tens</div>', short: h + ' hundreds ' + t + ' tens', why: '10 hundreds = 1 thousand. ' + h + ' hundreds = 1 thousand ' + (h - 10) + ' hundreds: <b>' + F(n) + '</b>.' }; }
+   };
+diff --git a/v2/app/g4-math/add5.js b/v2/app/g4-math/add5.js
+index bbc7f7705..437a4ad4b 100644
+--- a/v2/app/g4-math/add5.js
++++ b/v2/app/g4-math/add5.js
+@@ -11,7 +11,7 @@
+     add: function (p) { p = p || pair(10000, 99999); return { kind: 'col', op: '+', a: p[0], b: p[1], n: p[0] + p[1], say: 'Add in columns.', short: F(p[0]) + ' + ' + F(p[1]), why: F(p[0]) + ' + ' + F(p[1]) + ' = <b>' + F(p[0] + p[1]) + '</b>.' }; },
+     big: function () { return I.add(pair(100000, 499999, 3)); },
+     mixlen: function () { var a = R(100000, 899999), b; for (;;) { b = R(10000, 99999); if (a + b <= 999999 && carries(a, b) >= 2) break; } return I.add([a, b]); },
+-    est: function () { var p = pair(10000, 99999), r = function (x) { return Math.round(x / 1000) * 1000; }, e = r(p[0]) + r(p[1]), o = [e, e + 10000, e - 10000].map(F);
++    est: function () { var p = pair(10000, 99999), r = function (x) { return Math.round(x / 1000) * 1000; }, e = r(p[0]) + r(p[1]), o = PV.around3(e, function (x) { return x + 10000; }, function (x) { return x - 10000; }).map(F);
+       return G4.shuf({ kind: 'pick', say: 'About how much? Round to thousands.', show: B(F(p[0]) + ' + ' + F(p[1])), opts: o, right: 0, n: F(e), short: 'about ' + F(p[0]) + ' + ' + F(p[1]),
+         why: F(p[0]) + ' is about ' + F(r(p[0])) + '. ' + F(p[1]) + ' is about ' + F(r(p[1])) + '. About <b>' + F(e) + '</b>.' }); },
+     sense: function () { var p = pair(10000, 99999), s = p[0] + p[1], bad = s + PV.pick([9000, -9000, 90000, -9000]), sh = R(0, 2) === 0, shown = sh ? s : bad, r = function (x) { return Math.round(x / 1000) * 1000; }, e = r(p[0]) + r(p[1]);
+diff --git a/v2/app/g4-math/dec5.js b/v2/app/g4-math/dec5.js
+index 673c5cecc..8ec7e9fa9 100644
+--- a/v2/app/g4-math/dec5.js
++++ b/v2/app/g4-math/dec5.js
+@@ -118,14 +118,14 @@
+   } });
+   S.push({ id: 'oops', sec: 'build', label: 'What went wrong?', run: function (sc) {
+     PV.ask(sc, { kind: 'pick', say: 'Dovid says 0.29 is more. What went wrong?', show: G4.oopsShow(PIC.dovid, 'Dovid', '0.29 &gt; 0.3, because 29 &gt; 3 ?'),
+-      opts: ['He compared 29 and 3. Line up the points first.', '0.29 has more digits, so he is right.', 'He forgot the ones place.'], right: 0, n: 'compared 29 and 3',
++      opts: ['He compared 29 and 3. Line up the points first.', '0.29 has more digits, so it is more. He is right.', 'He forgot the ones place.'], right: 0, n: 'compared 29 and 3',
+       why: '0.3 is 0.30. Tenths first: 3 tenths is more than 2 tenths.', pay: 'Line up the points!' }, 'learn', function () {
+       PV.ask(sc, { kind: 'sign', a: 0.29, b: 0.3, la: '0.29', lb: '0.3', n: '<', say: 'Fix it. Tap <, = or >.', short: '0.29 ? 0.3', why: '0.29 and 0.30: 29 hundredths is less. <b>0.29 &lt; 0.3</b>.' }, 'learn', PV.go);
+     });
+   } });
+   S.push({ id: 'mixed', sec: 'mixed', label: 'Mixed review', run: function (sc) {
+     G4.mixed(sc, [
+-      { kind: 'pick', say: 'An angle is 150°. What kind is it?', opts: ['Acute', 'Right', 'Obtuse'], right: 2, n: 'obtuse', short: '150°', why: 'More than 90°, less than 180°: <b>obtuse</b>.' },
++      { kind: 'pick', say: 'An angle is 150°. What kind is it?', opts: ['Acute', 'Straight', 'Obtuse'], right: 2, n: 'obtuse', short: '150°', why: 'More than 90°, less than 180°: <b>obtuse</b>.' },
+       { kind: 'pad', n: 9, max: 2, say: 'Find the missing top.', show: B('3/4 = ?/12'), short: '3/4 = ?/12', why: '4 × 3 = 12, so 3 × 3 = <b>9</b>.' },
+       I.thou(),   /* today's skill in the mixed review (MISTAKES 7) */
+       { kind: 'pad', n: 11, max: 2, say: 'Write it as an improper fraction.', show: B('2 and 3/4 = ?/4'), short: '2 3/4 in fourths', why: '2 wholes are 8 fourths. 8 + 3 = <b>11</b>.' },
+diff --git a/v2/app/g4-math/div5b.js b/v2/app/g4-math/div5b.js
+index 21a46760e..3bab503d3 100644
+--- a/v2/app/g4-math/div5b.js
++++ b/v2/app/g4-math/div5b.js
+@@ -16,7 +16,7 @@
+     four: function () { var b = R(3, 9), a = R(1000, 9999); return ld(a, b); },
+     /* where does the answer start? The first digit fits, or he must use two */
+     first: function () { var b = R(4, 9), up = R(0, 1), d1 = up ? R(b, 9) : R(1, b - 1), a = d1 * 100 + R(10, 99), T = 'In the tens: ' + d1 + ' is less than ' + b, H = 'In the hundreds: ' + b + ' fits in ' + d1;
+-      return { kind: 'pick', say: 'Where does the answer start?', show: B(a + ' ÷ ' + b), opts: [up ? H : T, up ? T : H, 'In the ones: the last digit'], right: 0, n: up ? 'hundreds' : 'tens', short: 'start of ' + a + ' ÷ ' + b,
++      return { kind: 'pick', say: 'Where does the answer start?', show: B(a + ' ÷ ' + b), opts: [up ? H : T, up ? T : H, 'In the ones: start with the last digit'], right: 0, n: up ? 'hundreds' : 'tens', short: 'start of ' + a + ' ÷ ' + b,
+         why: up ? b + ' fits in ' + d1 + ', so the answer <b>starts in the hundreds</b>.' : d1 + ' is less than ' + b + ', so no ' + b + 's fit in the hundreds. Use ' + String(a).slice(0, 2) + ': the answer <b>starts in the tens</b>.' }; },
+     /* about how big? */
+     est: function () { var b = R(3, 9), q = R(100, 400), a = q * b, e = Math.round(q / 100) * 100 || 100, right = 'About ' + F(e);
+@@ -90,7 +90,7 @@
+   } });
+   S.push({ id: 'oops', sec: 'build', label: 'What went wrong?', run: function (sc) {
+     PV.ask(sc, { kind: 'pick', say: 'What went wrong here?', show: G4.oopsShow(PIC.dovid, 'Dovid', '927 ÷ 9 = 13 ?'),
+-      opts: ['He skipped the 0 in the tens.', 'He should start in the tens.', 'Nothing. It is right.'], right: 0, n: 'skipped the 0',
++      opts: ['He skipped the 0 in the tens.', 'He should start in the tens place.', 'Nothing. It is right.'], right: 0, n: 'skipped the 0',
+       why: '9 ÷ 9 = 1. 2 ÷ 9: none, so 0. 27 ÷ 9 = 3. 927 ÷ 9 = 103. Check: 13 × 9 = 117.', pay: 'Keep the 0!' }, 'learn', function () {
+       var it = ld(927, 9, 'Fix it. Divide 927 ÷ 9.'); PV.ask(sc, it, 'learn', PV.go);
+     });
+diff --git a/v2/app/g4-math/mul5a.js b/v2/app/g4-math/mul5a.js
+index 7e1357769..48242602f 100644
+--- a/v2/app/g4-math/mul5a.js
++++ b/v2/app/g4-math/mul5a.js
+@@ -18,7 +18,7 @@
+       story: a + ' × ' + t * 10 + ' is ' + a + ' × ' + t + ', then × 10.', short: a + ' × ' + t * 10, why: a + ' × ' + t + ' = ' + a * t + '. ' + a * t + ' × 10 = <b>' + F(a * t * 10) + '</b>.' }; },
+     /* how big? The fact may have its own zero (5 × 60 = 300, not 30) */
+     size: function () { var p = PV.pick([[5, 6], [4, 5], [5, 8], [2, 5], [6, 5], [5, 4]]), a = p[0] * 10, b = p[1] * 10, n = a * b, right = F(n);
+-      return G4.shuf({ kind: 'pick', say: 'What is ' + a + ' × ' + b + '?', show: B(a + ' × ' + b), opts: [right, F(n / 10), F(n * 10)], right: 0, n: right, short: a + ' × ' + b,
++      return G4.shuf({ kind: 'pick', say: 'What is ' + a + ' × ' + b + '?', show: B(a + ' × ' + b), opts: PV.around3(n, function (x) { return x * 10; }, function (x) { return x / 10; }, function (x) { return x >= 10 && x % 1 === 0; }).map(F), right: 0, n: right, short: a + ' × ' + b,
+         why: p[0] + ' × ' + p[1] + ' = ' + p[0] * p[1] + ' (it has its own 0). Then 2 more zeros: <b>' + right + '</b>.' }); },
+     /* the pattern: one fact, three sizes */
+     pat: function () { var a = R(3, 9), b = R(3, 9), k = R(0, 2), Ls = [[a, b * 10], [a * 10, b * 10], [a, b * 100]][k], n = Ls[0] * Ls[1];
+diff --git a/v2/app/g4-math/mul5b.js b/v2/app/g4-math/mul5b.js
+index 503105d10..fcce85040 100644
+--- a/v2/app/g4-math/mul5b.js
++++ b/v2/app/g4-math/mul5b.js
+@@ -13,7 +13,7 @@
+     col: function (a, b) { b = b || R(3, 9); a = a || num(R(2, 4)); return { kind: 'mcol', a: a, b: b, n: a * b, say: 'Multiply in columns. Start at the ones.', short: F(a) + ' × ' + b, why: steps(a, b) + '. So ' + F(a) + ' × ' + b + ' = <b>' + F(a * b) + '</b>.' }; },
+     /* about how big? The choices are the same digits, ten times apart, so he must think about the size */
+     est: function () { var b = R(3, 9), a = num(4), r = Math.round(a / 1000) * 1000 || 1000, e = r * b, right = F(e);
+-      return G4.shuf({ kind: 'pick', say: 'About how much is ' + F(a) + ' × ' + b + '?', show: B(F(a) + ' × ' + b), opts: [right, F(e / 10), F(e * 10)], right: 0, n: right, short: 'about ' + F(a) + ' × ' + b,
++      return G4.shuf({ kind: 'pick', say: 'About how much is ' + F(a) + ' × ' + b + '?', show: B(F(a) + ' × ' + b), opts: PV.around3(e, function (x) { return x * 10; }, function (x) { return x / 10; }, function (x) { return x >= 10 && x % 1 === 0; }).map(F), right: 0, n: right, short: 'about ' + F(a) + ' × ' + b,
+         why: F(a) + ' is about ' + F(r) + '. ' + F(r) + ' × ' + b + ' = <b>' + right + '</b>.' }); },
+     /* the carried number: where does it go? */
+     carry: function () { var b = R(4, 9), o = R(3, 9); while (o * b < 10) o++; var t = o * b, right = 'Write ' + t % 10 + ', carry ' + Math.floor(t / 10);
+diff --git a/v2/app/g4-math/pv5a.js b/v2/app/g4-math/pv5a.js
+index 933f608dc..dfc7e2afe 100644
+--- a/v2/app/g4-math/pv5a.js
++++ b/v2/app/g4-math/pv5a.js
+@@ -84,7 +84,8 @@
+       { kind: 'col', op: '+', a: 3468, b: 2753, n: 6221, say: 'Add in columns.', why: '3,468 + 2,753 = <b>6,221</b>.' },
+       { kind: 'pad', n: 63, say: 'What is 9 × 7?', show: B('9 × 7 = <span style="color:#e0452b">?</span>'), why: '9 × 7 = <b>63</b>.' },
+       { kind: 'pad', n: 3500, say: 'Round 3,462 to the nearest hundred.', show: B('3,462'), why: '3,462 is between 3,400 and 3,500. 62 is past halfway: <b>3,500</b>.' },
+-      { kind: 'pad', n: 8, say: 'What is 64 ÷ 8?', show: B('64 ÷ 8 = <span style="color:#e0452b">?</span>'), why: '8 × 8 = 64: <b>8</b>.' }
++      { kind: 'pad', n: 8, say: 'What is 64 ÷ 8?', show: B('64 ÷ 8 = <span style="color:#e0452b">?</span>'), why: '8 × 8 = 64: <b>8</b>.' },
++      I.worth()   /* today's skill comes back once in the mix (MISTAKES 7) */
+     ]);
+   } });
+   G4.checkScreen(S, checkSet, box);
+diff --git a/v2/app/g4-math/pv5b.js b/v2/app/g4-math/pv5b.js
+index 06c31ed30..dd27aa7e3 100644
+--- a/v2/app/g4-math/pv5b.js
++++ b/v2/app/g4-math/pv5b.js
+@@ -13,11 +13,11 @@
+     d10: function () { var n = PV.pick([R(12, 99), R(101, 999), R(1001, 9999)]) * 10; return { kind: 'pad', n: n / 10, max: 7, say: 'What is ' + F(n) + ' ÷ 10?', show: B(F(n) + ' ÷ 10 = <span style="color:#e0452b">?</span>'), short: F(n) + ' ÷ 10',
+       why: 'Every digit moves one place right. The ones 0 drops off: <b>' + F(n / 10) + '</b>.' }; },
+     times: function () { var d = R(2, 9), two = R(0, 1), k = R(1, two ? 3 : 4), a = d * Math.pow(10, k + (two ? 2 : 1)), b = d * Math.pow(10, k);
+-      return G4.shuf({ kind: 'pick', say: 'Top digit: how many times the bottom one?', show: B('the ' + d + ' in ' + F(a)) + '<p style="text-align:center;font-size:22px;margin:4px 0">and</p>' + B('the ' + d + ' in ' + F(b)), opts: [two ? '100 times' : '10 times', two ? '10 times' : '100 times', d + ' times'], right: 0, n: two ? '100 times' : '10 times', short: d + ' in ' + F(a) + ' vs ' + F(b),
++      return G4.shuf({ kind: 'pick', say: 'Top digit: how many times the bottom one?', show: B('the ' + d + ' in ' + F(a)) + '<p style="text-align:center;font-size:22px;margin:4px 0">and</p>' + B('the ' + d + ' in ' + F(b)), opts: [two ? '100 times' : '10 times', two ? '10 times' : '100 times', two ? '1,000 times' : d + ' times'], right: 0, n: two ? '100 times' : '10 times', short: d + ' in ' + F(a) + ' vs ' + F(b),
+         why: 'The ' + d + ' in ' + F(a) + ' is ' + (two ? 'two places' : 'one place') + ' left of the ' + d + ' in ' + F(b) + ': <b>' + (two ? '10 × 10 = 100 times' : '10 times') + '</b>.' }); },
+     same: function () { for (;;) { var s = String(R(10000, 999999)).split(''), L = s.length, i = R(0, L - 3), two = R(0, 1), j = i + (two ? 2 : 1); s[j] = s[i]; if (s[i] === '0') continue;
+         var n = +s.join(''), str = F(n), map = [], c = 0; for (var q = 0; q < str.length; q++) if (str[q] !== ',') map[c++] = q;
+-        return G4.shuf({ kind: 'pick', say: 'Red ' + s[i] + ' is how many times blue ' + s[i] + '?', show: B(red(str, [map[i], map[j]], ['#e0452b', '#2c6aad'])), opts: [two ? '100 times' : '10 times', two ? '10 times' : '100 times', 'The same'], right: 0, n: two ? '100 times' : '10 times', short: 'the ' + s[i] + 's in ' + str,
++        return G4.shuf({ kind: 'pick', say: 'Red ' + s[i] + ' is how many times blue ' + s[i] + '?', show: B(red(str, [map[i], map[j]], ['#e0452b', '#2c6aad'])), opts: [two ? '100 times' : '10 times', two ? '10 times' : '100 times', two ? '1,000 times' : 'The same'], right: 0, n: two ? '100 times' : '10 times', short: 'the ' + s[i] + 's in ' + str,
+           why: 'The red ' + s[i] + ' is ' + F(+s[i] * Math.pow(10, L - 1 - i)) + '. The blue one is ' + F(+s[j] * Math.pow(10, L - 1 - j)) + ': <b>' + (two ? '100 times' : '10 times') + '</b>.' }); } },
+     discs: function (n) { n = n || R(102, 3999); var s = String(n); return { kind: 'discs', n: n * 10, places: 6, start: s.split('').map(Number), say: 'Make it 10 times as much.', short: '10 × ' + F(n), why: '10 times ' + F(n) + ': each disc moves one place left. <b>' + F(n * 10) + '</b>.' }; }
+   };
+diff --git a/v2/app/g4-math/pv5c.js b/v2/app/g4-math/pv5c.js
+index d0d4cc8b5..e9289848a 100644
+--- a/v2/app/g4-math/pv5c.js
++++ b/v2/app/g4-math/pv5c.js
+@@ -78,6 +78,7 @@
+     G4.mixed(sc, [
+       { kind: 'pad', n: 52000, max: 7, say: 'What is 10 × 5,200?', show: B('10 × 5,200 = <span style="color:#e0452b">?</span>'), why: 'Every digit moves left: <b>52,000</b>.' },
+       { kind: 'col', op: '+', a: 4587, b: 3696, n: 8283, say: 'Add in columns.', why: '4,587 + 3,696 = <b>8,283</b>.' },
++      I.sign(),   /* today's skill comes back once in the mix (MISTAKES 7) */
+       { kind: 'chart', n: 300450, places: 6, say: 'Write the number.', show: '<div class="order" style="font-size:24px">three hundred thousand, four hundred fifty</div>', why: '300, comma, 450: <b>300,450</b>.' },
+       { kind: 'pad', n: 9, say: 'What is 81 ÷ 9?', show: B('81 ÷ 9 = <span style="color:#e0452b">?</span>'), why: '9 × 9 = 81: <b>9</b>.' }
+     ]);
+diff --git a/v2/app/g6-math/prop7.js b/v2/app/g6-math/prop7.js
+index 79792b72a..f0384df4a 100644
+--- a/v2/app/g6-math/prop7.js
++++ b/v2/app/g6-math/prop7.js
+@@ -45,13 +45,13 @@
+     back: function () { var a = R(3, 9), b = R(2, 8), c = 10 - b;
+       if (R(0, 1)) return { kind: 'pad', n: c, max: 2, say: 'What number is missing?', show: B(a + ' × ' + b + ' + ' + a + ' × ' + c + ' = ' + a + ' × (' + b + ' + <span style="color:#e0452b">?</span>)'), short: 'back to ' + a + ' × (' + b + ' + ' + c + ')',
+         why: 'Both parts have × ' + a + '. Put the other numbers in the ( ): ' + b + ' + <b>' + c + '</b>.' };
+-      return { kind: 'pad', n: a * 10, max: 3, say: 'Work it out the smart way.', show: B(a + ' × ' + b + ' + ' + a + ' × ' + c + ' = <span style="color:#e0452b">?</span>'), short: a + ' × ' + b + ' + ' + a + ' × ' + c,
++      return { kind: 'pad', n: a * 10, max: 3, say: 'Add ' + b + ' + ' + c + ' first. Then times ' + a + '.', show: B(a + ' × ' + b + ' + ' + a + ' × ' + c + ' = <span style="color:#e0452b">?</span>'), short: a + ' × ' + b + ' + ' + a + ' × ' + c,
+         why: a + ' × (' + b + ' + ' + c + ') = ' + a + ' × 10 = <b>' + a * 10 + '</b>.' }; }
+   };
+   var LEVELS = [
+     { name: 'Level 1: same value, new look', n: 6, gen: function (k) { return [I.same, I.name, I.miss, I.same, I.name, I.miss][k](); } },
+     { name: 'Level 2: split to multiply', n: 6, gen: function (k) { return [I.split, I.miss, I.split, I.friendly, I.split, I.back][k](); } },
+-    { name: 'Level 3: pick the smart way', n: 6, gen: function (k) { return [I.friendly, I.back, I.name, I.split, I.same, I.back][k](); } }
++    { name: 'Level 3: put the parts together', n: 6, gen: function (k) { return [I.friendly, I.back, I.name, I.split, I.same, I.back][k](); } }
+   ];
+   var checkSet = function () { return [I.same(), I.name(), I.miss(), I.split(), I.friendly(), I.back()]; };
+   var S = [], box = { stars: 1 };
+diff --git a/v2/app/stage/pv.js b/v2/app/stage/pv.js
+index fb29183d1..94e921b6a 100644
+--- a/v2/app/stage/pv.js
++++ b/v2/app/stage/pv.js
+@@ -14,6 +14,12 @@
+   PV.$ = $; PV.$$ = $$;
+   PV.rnd = function (a, b) { return a + Math.floor(Math.random() * (b - a + 1)); };
+   PV.pick = function (a) { return a[Math.floor(Math.random() * a.length)]; };
++  /* PV.around3(v, up, down, ok): the right number v and two wrong ones made by the same slip (up(x): one step bigger, down(x): one step
++     smaller). v is at random the smallest, the middle or the biggest, so picking the middle-sized number never passes (MISTAKES 3e).
++     ok(x) says a wrong number may be shown. Returns [v, wrong, wrong]; shuffle before showing. */
++  PV.around3 = function (v, up, down, ok) { ok = ok || function (x) { return x > 0; };
++    var ways = [[down(v), up(v)], [up(v), up(up(v))], [down(v), down(down(v))]].filter(function (w) { return ok(w[0]) && ok(w[1]); });
++    var w = ways[Math.floor(Math.random() * ways.length)]; return [v, w[0], w[1]]; };
+   PV.hto = function (n) { return [Math.floor(n / 100), Math.floor(n / 10) % 10, n % 10]; };
+   var ONES = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen'];
+   var TENS = ['', '', 'twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy', 'eighty', 'ninety'];
