@@ -13,7 +13,7 @@ function load() {
   const cap = { screens: null, levels: null, check: null, asked: [] }, win = { addEventListener(e, f) { f(); } };
   const XV = t => typeof t === 'number' ? t : ((a, b) => ({ '+': a + b, '−': a - b, '×': a * b, '÷': a / b, '^': Math.pow(a, b) })[t.op])(XV(t.a), XV(t.b));
   const XT = t => typeof t === 'number' ? String(t) : t.op === '^' ? XT(t.a) + '^' + XT(t.b) : (t.p ? '(' : '') + XT(t.a) + ' ' + t.op + ' ' + XT(t.b) + (t.p ? ')' : '');
-  const PV = { X: (op, a, b, p) => ({ op, a, b, p }), xval: XV, xtxt: XT, rnd: (a, b) => a + Math.floor(Math.random() * (b - a + 1)), shuf: a => a.slice().sort(() => Math.random() - .5), pick: a => a[Math.floor(Math.random() * a.length)], show() {}, next(t, f) { if (f) f(); }, go() {}, fmt: v => String(v), signed: v => v < 0 ? '−' + (-v) : String(v),
+  const PV = { X: (op, a, b, p) => ({ op, a, b, p }), xval: XV, xtxt: XT, rnd: (a, b) => a + Math.floor(Math.random() * (b - a + 1)), shuf: a => a.slice().sort(() => Math.random() - .5), pick: a => a[Math.floor(Math.random() * a.length)], show() {}, next(t, f) { if (f) f(); }, go() {}, fmt: v => String(v), fbarH: () => '', signed: v => v < 0 ? '−' + (-v) : String(v),
     ladder(sc, L) { cap.levels = L; },
     ask(sc, it, mode, done) { cap.asked.push(it); if (!done) return; if (/What went wrong/.test(it.say || '')) return done(true); if (win.__big) { win.__big = null; done(true); } },
     run(L) { cap.screens = L.screens; }, log: { product: [] }, gridDemo() {}, sceneDemo() {}, sceneGrid: () => '' };
@@ -51,6 +51,13 @@ function checkItem(it) {
     const ua = it.A[1] / it.A[0], ub = it.B[1] / it.B[0], w = near(ua, ub) ? 2 : ua < ub ? 0 : 1;
     if (w !== it.ans) fail(it, 'better buy key ' + it.n + ', worked ' + ['A', 'B', 'Same'][w]);
     if (it.A[0] === it.B[0]) fail(it, 'same size boxes'); return; }
+  /* frac7: a part of a part; how many fit */
+  if (it.kind === 'part' && it.p) { items++; m = say.match(/^Find (\d+)\/(\d+) of (\d+)\/(\d+)\.$/); if (!m) return fail(it, 'part ask not read');
+    const top = +m[1] * +m[3], bot = +m[2] * +m[4]; if (it.ans !== top || it.n !== top + '/' + bot) fail(it, 'part key ' + it.n + ', worked ' + top + '/' + bot);
+    if (+m[1] >= +m[2] || +m[3] >= +m[4]) fail(it, 'not a proper fraction'); return; }
+  if (it.kind === 'fit' && it.D) { items++; m = say.match(/^How many (\d+)\/(\d+)s fit in (?:(\d+) )?(?:(\d+)\/(\d+)|(\d+))\?$/); if (!m) return fail(it, 'fit ask not read');
+    const q = +m[1] / +m[2], p = m[6] ? +m[6] : (m[3] ? +m[3] : 0) + +m[4] / +m[5], N = p / q;
+    if (Math.abs(N - Math.round(N)) > 1e-9 || Math.round(N) !== it.ans) fail(it, 'fit key ' + it.ans + ', worked ' + N); return; }
   /* stat7: the mishnayos chart */
   if (it.kind === 'chart') { items++; const a = it.a, srt2 = a.slice().sort((x, y) => x - y), tot = a.reduce((p, v) => p + v, 0), hi = Math.max(...a), lo = Math.min(...a);
     if (it.mode === 'even') { if (it.ans !== tot / a.length) fail(it, 'mean key ' + it.ans + ', worked ' + tot / a.length); if (new Set(a).size < 2) fail(it, 'already even'); return; }
