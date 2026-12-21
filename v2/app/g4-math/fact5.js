@@ -115,8 +115,8 @@
       return act({ ask: 'factor', n: n, k: k, ans: yes ? 'Yes' : 'No', say: 'Is ' + k + ' a factor of ' + n + '?', show: B(n + ' rolls in ' + k + ' rows'), short: 'Is ' + k + ' a factor of ' + n + '?', pay: yes ? n + ' ÷ ' + k + ' = ' + n / k + '!' : 'Not even rows!',
         why: yes ? n + ' rolls make ' + k + ' rows of ' + n / k + ', none left over. <b>Yes</b>.' : n + ' rolls in ' + k + ' rows leave ' + n % k + ' over. <b>No</b>.' }); },
     prime: function (p) { var n = p === undefined ? (R(0, 1) ? PV.pick(PR) : PV.pick(CO)) : p, pr = isPrime(n);
-      return act({ ask: 'prime', n: n, ans: pr ? 'Prime' : 'Composite', maxR: 9, say: n + ' rolls. Prime or composite?', short: 'Is ' + n + ' prime or composite?', pay: pr ? 'Only 1 row!' : 'More than 1 way!',
-        why: pr ? 'Only 1 row of ' + n + ' works. <b>' + n + ' is prime</b>.' : n + ' makes ' + plist(n) + '. <b>' + n + ' is composite</b>.' }); },
+      return act({ ask: 'prime', n: n, ans: pr ? 'Prime' : 'Composite', maxR: 9, say: n + ' rolls. Prime or composite?', short: 'Is ' + n + ' prime or composite?', pay: pr ? 'Only 1 × ' + n + '!' : 'More than 1 way!',
+        why: pr ? 'Only 1 × ' + n + ' works. <b>' + n + ' is prime</b>.' : n + ' makes ' + plist(n) + '. <b>' + n + ' is composite</b>.' }); },
     mult: function () { var k = R(3, 9), m = k * R(3, 8) + (R(0, 1) ? 0 : R(1, k - 1)), yes = m % k === 0;
       return act({ ask: 'mult', n: m, m: m, k: k, ans: yes ? 'Yes' : 'No', say: 'Is ' + m + ' a multiple of ' + k + '?', show: '<p class="hline">Do rows of ' + k + ' reach exactly ' + m + '?</p>', short: 'Is ' + m + ' a multiple of ' + k + '?', pay: yes ? 'Yes, ' + m + '!' : 'No, ' + m + ' is not there!',
         why: 'Count by ' + k + ': ' + (function () { var a = []; for (var v = k; v <= m + k - 1; v += k) a.push(v); return a.join(', '); })() + '. ' + (yes ? '<b>Yes</b>, ' + m + ' is there.' : '<b>No</b>, it skips ' + m + '.') }); },

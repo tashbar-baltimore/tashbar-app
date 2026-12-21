@@ -1,0 +1,115 @@
+{
+  "reviewer": "fresh (did not write these lessons; re-review after commit db33c9f6f)",
+  "date": "2026-12-21",
+  "build": "db33c9f6f",
+  "previous": "l45-g4-times-fresh2.json",
+  "method": "Read fact12.js, fact5.js and cmp5.js in full at db33c9f6f; worked every generator in I and each checkSet by hand over its full random range (fact12 times a 11-12 x b 3-12, div and miss to 12 x 12, heart 11-12 x 6-12 with the check dedupe, Eli 11 x 12 and 12 x 11; fact5 pairs of 12,16,18,20,24,30,36 incl. buttons 1-12 reaching every smaller factor, factor n in 24..48 x k 3-9 with left-over buttons 0..k-1, both prime lists PR and CO, mult k 3-9 with m up to 80 and the pile cap; cmp5 big k 2-5 v 2-6, small k 2-4, times, build more/times with built(), Eli v 5-6), plus every watch-me and reteach line. Looked at screenshots at 1366 and 390: hook, each watch me, each together, practice (times, divide), check (incl. retake recap and Eli), done for each lesson, and the four new factor-lo / factor-yn shots. Pair from v2/app/games/half.js (unchanged since fresh2).",
+  "lessons": {
+    "g4-math/fact12": {
+      "scores": {
+        "1 skill stated": 5,
+        "2 builds on": 4,
+        "3 proven order": 4,
+        "4 every tap thinks": 3,
+        "5 words a weak reader gets": 4,
+        "6 How to do it": 4,
+        "7 right answers": 5,
+        "8 pictures": 4,
+        "9 frum, warm, kosher": 5,
+        "feel": 4,
+        "pair": 4,
+        "words": 4
+      },
+      "wrongAnswers": 0,
+      "proofCheck": [
+        { "q": "times a x b, a 11/12, b 3-12: answer a*b; why tens(): 11 -> '10b, b more make 11b'; 12 -> '10b + 2b = 12b'; at most 12 rows fit (row 12 at y 82-89%)", "yes": true },
+        { "q": "div and miss: total a*b, answer b (rows), pile stops at total, pad 3 digits; why 'a x b = n, so n / a = b'", "yes": true },
+        { "q": "heart a 11/12 x b 6-12: why 'a x (b-1) = a(b-1), and one more a' right; check dedupe vs times items compares 'a x b' strings correctly", "yes": true },
+        { "q": "Eli: 11 x 12 shows 11 rows (121) -> 132; 12 x 11 shows 10 rows (120) -> 132; rows below start cannot be taken back", "yes": true },
+        { "q": "watch me 11 x 6 = 60 + 6 = 66; 12 x 8 counts 12..96 and 80 + 16 = 96; 84 / 12 counts to 84 in 7 rows", "yes": true },
+        { "q": "reteach 12 x 7 = 70 + 14 = 84, 11 x 7 = 70 + 7 = 77; retake recap lines (11 x 10 -> 110, 12 x 12 -> 144) right", "yes": true }
+      ],
+      "why": {
+        "4 every tap thinks": "Times items without totals make him count by 11 or 12: good. But in practice the divide and missing-number items are a tapping game: the pile refuses a row past the total and the pad opens exactly there, and the line under the question prints the answer ('9 rows. Count by 12.' for 108 / 12, screenshot fact12-390-026). He taps until the pad shows and types the number he sees.",
+        "8 pictures": "Real now: the painted baking sheet is the tray, real top-down rolls, the 10-and-1 / 10-and-2 gap and the blue/orange split read clearly at 1366. At 390 each roll is about 8 px and the gap about 5 px: rows can be counted, single rolls cannot. Acceptable, because the act counts rows, not rolls; the 10-and-2 split is only shown in watch me and the reteach, where the colors carry it. The sheet's lower half is empty for small facts (fixed row spacing).",
+        "feel": "Better: one real scene, he builds the fact row by row, and the check makes him work it out. Held at 4 only if the divide read-off is fixed.",
+        "pair": "Unchanged: M11 and M12 exact; MZ and DZ wider than the lesson."
+      }
+    },
+    "g4-math/fact5": {
+      "scores": {
+        "1 skill stated": 5,
+        "2 builds on": 4,
+        "3 proven order": 4,
+        "4 every tap thinks": 4,
+        "5 words a weak reader gets": 4,
+        "6 How to do it": 4,
+        "7 right answers": 5,
+        "8 pictures": 4,
+        "9 frum, warm, kosher": 5,
+        "feel": 4,
+        "pair": 3,
+        "words": 4
+      },
+      "wrongAnswers": 0,
+      "proofCheck": [
+        { "q": "factor: n in {24,28,30,32,36,40,42,45,48}, k 3-9; left-over buttons 0..k-1 always include n % k; wrong count is the miss; Yes iff n % k = 0; why lines ('k rows of n/k, none left over' / 'leave n%k over') right for all 63 pairs", "yes": true },
+        { "q": "factor runline no longer prints the left-over ('3 rows of 16.' only); orange rolls show it on the sheet", "yes": true },
+        { "q": "pairs: buttons 1-12 reach the smaller factor of every pair of 12..36 (max 6); right only when every pair found; Eli 24 starts with 2,3,4 and needs 1", "yes": true },
+        { "q": "prime: PR all prime, CO all composite, buttons 1-9 (1-7 for 7) reach a factor of every CO number; two tries before Prime/Composite", "yes": true },
+        { "q": "mult: m = k*q or k*q + s (s < k), max 80, rows needed <= 9 < 12; count-by list stops at the first value >= m; Yes/No right", "yes": true },
+        { "q": "watch me 12 (5 rows: 2 left over), 7 (2 and 3 rows: 1 left over), 28 / 4 rows 7; reteach 18 (4x4=16, 4x5=20; 5x3=15, 5x4=20) right", "yes": true }
+      ],
+      "why": {
+        "4 every tap thinks": "Fixed as asked: he counts the left-over rolls himself, and Yes or No now follows from his own count (0 left over -> Yes). It is a real conclusion, though a light one: the orange rolls make the count a look-and-count, and the one 'Put them in rows' button (only k) is a tap with nothing to decide. Pairs can still be solved by tapping all of 1-12.",
+        "8 pictures": "The sheet with real rolls in equal rows reads very well at both sizes; at 390 the rolls are big enough to count (32 in 4 rows). At 1366 the '10 in a row +$1.00' toast still covers the 'n rolls in k rows' line (engine).",
+        "5 words a weak reader gets": "'Only 1 row of n works' (prime why line) still loose for 7 (7 rows of 1 also shows). Otherwise plain.",
+        "feel": "Best of the three: the picture is the math, and the left-over step makes the factor question thinking.",
+        "pair": "Unchanged: FP is a missing-factor drill; prime/composite and multiples are not in the game."
+      }
+    },
+    "g4-math/cmp5": {
+      "scores": {
+        "1 skill stated": 5,
+        "2 builds on": 4,
+        "3 proven order": 4,
+        "4 every tap thinks": 3,
+        "5 words a weak reader gets": 4,
+        "6 How to do it": 4,
+        "7 right answers": 5,
+        "8 pictures": 4,
+        "9 frum, warm, kosher": 5,
+        "feel": 4,
+        "pair": 3,
+        "words": 4
+      },
+      "wrongAnswers": 0,
+      "proofCheck": [
+        { "q": "big k 2-5 x v 2-6: answer k*v, box button stops at k, why 'k boxes of v' right", "yes": true },
+        { "q": "small k 2-4, v 2-6: T = k*v, v rounds of 1 per box, ends at v each; answer v; why 'T / k = v in each' right", "yes": true },
+        { "q": "times: boxes of v until T, answer k (counted boxes, not printed)", "yes": true },
+        { "q": "build more: accepts 1 box + k pans or v+k single pans; times: k boxes, no pans; answers v+k / k*v; wrong build gets 'Your tray does not show it yet.'", "yes": true },
+        { "q": "Eli: v 5-6, 'Eli did 4 x v', answer 9 or 10", "yes": true },
+        { "q": "watch me 3 x 5 = 15, 12 / 3 = 4, 5 + 3 = 8 vs 3 x 5 = 15; reteach 6+6+6 = 18, 18 / 3 = 6", "yes": true }
+      ],
+      "why": {
+        "4 every tap thinks": "The build items (more or times) are real thinking and are checked. But big and small in practice are a read-off: the box button stops at k, the pad opens, and the line prints the answer ('Abba has 9.', 'Each box has 4.') with a total tag beside the boxes (cmp5-390-006, -020). Half the practice is tap until the pad shows, then copy.",
+        "8 pictures": "Real open bakery boxes, all one size, with real kugel pans inside: they read as same-size boxes with pans in them at 1366, and still read as boxes at 390 (about 30 px; the pans are small orange squares, 2 across). The lanes 'Tzvi' / 'Abba' are clear. A 6th box (allowed by the cap) would sit past the parchment onto the towel.",
+        "7 right answers": "Fixed since fresh2: v+k single pans is now also accepted for 'more'.",
+        "feel": "Good model, the box IS the bar. Held at 4 only if the big/small read-off is fixed.",
+        "pair": "Unchanged: TA asks 'a times as many as b' only."
+      }
+    }
+  },
+  "fixes": [
+    "1. MUST fact12 v2/app/g4-math/fact12.js line 61 (and 63, 69): in the divide and missing-number items the practice line prints the answer ('9 rows. Count by 12.') and the pile stops him at the total so the pad opens by itself. When tags are off, show the rolls so far instead of the rows ('108 rolls.') or nothing, and let him decide to stop (do not refuse a row past the total; going past is the miss, or show 'Too many' and let him take one back).",
+    "2. MUST cmp5 v2/app/g4-math/cmp5.js line 76 (and the tags at 50-51 via line 75): for ask 'big' and 'small' outside the check, do not print the answer ('Abba has 9.', 'Each box has 4.', the total tag, Tzvi's number tag). Show the count only for the given side, e.g. 'Boxes: 3' for big and 'Pans left: 0' for small, so he works out k x v or T / k himself.",
+    "3. SMALL fact5 v2/app/g4-math/fact5.js line 71/73: the factor item's single row button 'Put them in rows:' [k] is a tap with no choice; lay the rolls in k rows when the item opens (or make it the pile), and keep the new left-over step, which works.",
+    "4. SMALL fact5 v2/app/g4-math/fact5.js line 119: prime why line 'Only 1 row of n works.' -> 'Only 1 x n works.' (7 rows of 1 also shows for 7). Raised in fresh2, still open.",
+    "5. SMALL fact5 v2/app/g4-math/fact5.js line 92: pairs still opens 'I have them all' after 2 tries and accepts tapping all of 1-12; consider asking him to stop when the numbers meet (as the reteach teaches). Raised before.",
+    "6. SMALL cmp5 v2/app/g4-math/cmp5.js line 81 and 48: 6 boxes are allowed but the 6th sits at x 79-90.5%, past the parchment (15-86%); cap boxes at 5 or shrink BW when more than 5. Same for many loose pans (line 49).",
+    "7. SMALL cmp5 v2/app/g4-math/cmp5.js line 67: 'Share one round' -> 'Put 1 in each box' (the runline already says it). Raised before.",
+    "8. SMALL (engine, not the lessons) v2/app/stage/pv.js: the '10 in a row +$1.00' toast covers the question line at 1366 (factor-lo-1366.png); at 390 the Yes/No row and the pads sit below the fold.",
+    "9. Accepted: fact12 rolls about 8 px on a phone. Rows (the unit he counts) stay clear, so no change needed."
+  ]
+}

@@ -58,15 +58,14 @@
       var rows = o.start || 0, padOn = false, over = false;
       PV.show(sc, head + STAGE.say(it.say) + (o.show || '') + '<div class="runline" id="rl"></div><p class="hline" id="bkq" hidden>' + (o.mode === 'div' ? 'How many rows?' : 'How many rolls?') + '</p><div id="bkp" hidden></div>');
       var line = function () { if (quiet) return '';
-        if (o.mode === 'div') return rows ? rows + (rows === 1 ? ' row' : ' rows') + (it.tags ? ': ' + F(rows * a) + ' rolls.' : '. Count by ' + a + '.') : 'Tap the rolls. Stop at ' + F(o.total) + '.';
+        if (o.mode === 'div') return rows ? 'So far: ' + F(rows * a) + ' rolls. You need ' + F(o.total) + '.' : 'Tap the rolls. You need ' + F(o.total) + '.';   /* unit review MUST 1: never the number of rows (the answer) */
         return rows ? rows + (rows === 1 ? ' row of ' : ' rows of ') + a + '.' : 'Tap the rolls to put a row.'; };
-      var ready = function () { return o.mode === 'div' ? rows * a >= o.total : rows >= goal; };
+      var ready = function () { return o.mode === 'div' ? rows >= 1 : rows >= goal; };   /* divide: he decides when he has enough (unit review MUST 1) */
       var draw = function (fresh) {
         tray({ per: a, rows: rows, tags: !quiet && it.tags, tap: true, pile: rows < 12, fresh: fresh });
         $('#rl').innerHTML = line();
         var pl = $('#bkpile'); if (pl) pl.onclick = function () {
           if (o.mode !== 'div' && rows >= goal) { PV.info('That is ' + goal + ' rows already.'); return; }
-          if (o.mode === 'div' && rows * a >= o.total) { PV.info('You have ' + F(o.total) + ' already. Do not put more.'); return; }
           rows++; STAGE.tone([[480 + rows * 30, .05, .08, 'triangle']]); draw(rows - 1); up(); };
         $$('.bk-row.tap').forEach(function (b) { b.onclick = function () { if (rows <= (o.start || 0)) return; rows--; draw(); up(); }; });
       };

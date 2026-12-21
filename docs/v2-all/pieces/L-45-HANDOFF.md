@@ -15,13 +15,16 @@ Seat L-45 of `docs/v2-all/MATH-FINISH-PROMPT.md`. Lock `claude/claim-math-finish
 - 2026-12-21: **re-review fix 2 DONE (fact5 factor item).** The line under the tray says only "4 rows of 8." (never "4 left over"); he answers "How many are left over?" (buttons 0 to k-1) from the orange rolls; a wrong count is the miss (why line), a right one opens Yes/No, so Yes/No is his conclusion.
 - 2026-12-21 checks (commit on `claude/relaxed-maxwell-l9rba4`): play test 1366 + 390 with misses + G2FAILB on fact12, fact5, cmp5: 0 fails; `mistakes.js -v` 0 found on all three; audit: all three meet every rule (audit.json unchanged). Looked at teach1 (fact12, cmp5), we1 (fact5), teach3 (cmp5) at 1366, practice of all three at 390, the factor left-over step at both sizes.
 
+- 2026-12-21: **fresh unit review `docs/v2-gallery/reviews/l45-unit1.json`** (a reviewer that did not build it, on db33c9f6f): 0 wrong answers, nothing under 3; feel 4 (all three, fact12 and cmp5 only with their MUST fixed), pair 4 / 3 / 3, words 4. MUST 1 (fact12) and MUST 2 (cmp5) both: practice printed the answer. FIXED: fact12 divide and missing-number items say "So far: 36 rolls. You need 96." (never the rows) and he decides when to stop (no stop at the total; the pad opens after the first row); cmp5 totals show only on Together screens (`tg`), practice shows "5 boxes." / "Pans left: 0." and the given side's count. SMALL fixed: cmp5 at most 5 boxes (a 6th went off the sheet), "Share one round" -> "Put 1 in each box"; fact5 prime line "Only 1 × 7 works." Re-checked: play test both sizes with misses + G2FAILB 0 fails, mistakes.js 0, looked at the practice screens at 1366.
+- SMALL left from l45-unit1: fact5 "Put them in rows" is one button (only k) with nothing to decide (lay the rolls in k rows when the item opens); fact5 pairs item can be solved by tapping every row number 1-12; shared stage (pv.js, not this seat): the "10 in a row" banner covers the question at 1366, and on a phone the pad and Yes/No sit below the screen's bottom.
+
 ## Lessons in this seat (43)
 - `v2/app/g4-math/`: add5 adec5 afr5 ang5 area5 cmp5 dec5 div5a div5b efr5 expr5 fact12 fact5 grid5 mix5 mul5a mul5b mul5c neg5 plot5 pv5a pv5b pv5c pv5d shp5 sub5 unit5 word5
 - `v2/app/g5-math/`: cgrid6 conv6 dfr6 div6a div6b eq6 expr6 mdec6 mfr6 mul6 (+ the rest of the folder)
 
 ## Exact next step
 1. Unit 1 (fact12, fact5, cmp5) is built, reviewed, re-review fix 2 done, L45-BAKE placed (2026-12-21). Left: the OPEN items below.
-2. Fresh review of the unit (fact12, fact5, cmp5) with feel and pair 4+, saved in docs/v2-gallery/reviews/l45-unit1.json.
+2. Fresh review DONE (l45-unit1.json) and its MUSTs fixed. NEXT: a short fresh re-review of the two MUST fixes on the newest commit (fact12 divide/missing practice, cmp5 big/small/build practice), saved as l45-unit1-re.json; then merge the branch into claude/v2-all.
 3. Then the other Sky Bridges units: measurement (area5, unit5), data (plot5), neg5, ang5. Then units whose action game exists (G-SKI takes the Builders' Yard lessons: pv5a-d, add5, sub5, mul5a-c, div5a-b, word5, expr5, g5 mul6 div6a/b ord6 expr6 eq6 pv6a).
 4. DONE 2026-12-21: L45-BAKE placed.
 
