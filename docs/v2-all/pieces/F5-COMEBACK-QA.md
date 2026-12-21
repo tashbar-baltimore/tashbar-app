@@ -2,7 +2,7 @@
 
 **Verdict: Needs fixes, not a rollout stop.** Found by Dot (independent QA), verified by COORD on `claude/v2-all` 9add63709 (2026-12-21 09:55).
 **Owner: F-LOOP** (active seat: session_01T4M7XnvSJFG5MkRFjCG3Ec, took the seat over 2026-12-21 05:30). This is a routed finding, not a second
-claim: COORD changed nothing on `claude/v2-all`. The proof is a patch, `docs/v2-all/pieces/F5-COMEBACK.patch`, on branch `claude/sharp-pasteur-fsa9zw`.
+claim: COORD changed nothing on `claude/v2-all`. A direct message to that session failed ("not found", 2026-12-21, not retried): **this card is the handoff**; Dot posts it to the F-LOOP line. The proof is a patch, `docs/v2-all/pieces/F5-COMEBACK.patch`, on branch `claude/sharp-pasteur-fsa9zw`.
 
 ## The gap (exact, at 9add63709; `src/V2Loop.js` blob a0711cab)
 | # | What TEACH-PRACTICE-DEEPEN says | What the code does | Where |
@@ -55,5 +55,5 @@ across shared Chromebooks and is not on the server list. F-LOOP's own next step 
 Snowline move is: call `TLS.gamePassed` when a Word Study level passes from its lesson, and read `v2Comeback` instead of `localStorage`.
 
 ## Adoption (F-LOOP decides; nothing merged)
-`git apply --3way docs/v2-all/pieces/F5-COMEBACK.patch` on `claude/v2-all` (made against 9add63709, which had not moved at 2026-12-21 10:0x), then
+`git apply --3way docs/v2-all/pieces/F5-COMEBACK.patch` on `claude/v2-all` (made against 9add63709; checked on a clean worktree of that commit: applies, `tests/lib/v2loop.js` 28 of 28), then
 `node -e "const r=require('./tests/lib/v2loop.js')();console.log(r)"`.
