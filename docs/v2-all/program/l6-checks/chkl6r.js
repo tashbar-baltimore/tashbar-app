@@ -51,6 +51,9 @@ function checkItem(it) {
     const ua = it.A[1] / it.A[0], ub = it.B[1] / it.B[0], w = near(ua, ub) ? 2 : ua < ub ? 0 : 1;
     if (w !== it.ans) fail(it, 'better buy key ' + it.n + ', worked ' + ['A', 'B', 'Same'][w]);
     if (it.A[0] === it.B[0]) fail(it, 'same size boxes'); return; }
+  /* eq8: two steps on the table */
+  if (it.kind === 'sides2') { items++; m = say.match(/^Solve (\d+)n ([+−]) (\d+) = (\d+)\. Get one box alone\.$/); if (!m) return fail(it, 'sides2 ask not read');
+    const n = ((m[2] === '+' ? +m[4] - +m[3] : +m[4] + +m[3])) / +m[1]; if (n !== it.ans || n % 1 || n <= 0) fail(it, 'sides2 key ' + it.ans + ', worked ' + n); return; }
   /* simp8: pack the bags; two piles */
   if (it.kind === 'bags' && it.s) { items++; m = say.match(/^Pack (\d+)\(n \+ (\d+)\)\. Then count the apples\.$/); if (!m) return fail(it, 'bags ask not read');
     if (it.ans !== +m[1] * +m[2] || it.n !== m[1] + 'n + ' + (+m[1] * +m[2])) fail(it, 'bags key ' + it.n); return; }
