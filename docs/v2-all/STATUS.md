@@ -132,4 +132,4 @@ ANSWERED (M2, HoS 2026-12-20): "Interest is perfectly acceptable to teach about,
 ## I. Whole-job lanes (CONTINUE-PROMPT section 5)
 | Seat | What | Who | State |
 |---|---|---|---|
-| LEDGER | Coverage ledger `docs/v2-all/LEDGER.md` (written by `program/ledger.js` from the code), the play test of every lesson at both sizes, `WEEKLY.md` | session_01Ub8m75t8ANpLXAFDoYCn24, lock `claude/claim-v2-ledger`, 2026-12-21 | MOVING: ledger built (764 rungs, 651 built, 536 meet the rules, 588 with a game half); play test of all 599 lessons at 1366 and 390 running. HANDOFF `docs/v2-all/pieces/LEDGER-HANDOFF.md` |
+| LEDGER | Coverage ledger, `OUTAGE.md` (outage plan), `docs/v2-all/LEDGER.md` (written by `program/ledger.js` from the code), the play test of every lesson at both sizes, `WEEKLY.md` | session_01Ub8m75t8ANpLXAFDoYCn24, lock `claude/claim-v2-ledger`, 2026-12-21 | MOVING: ledger built (764 rungs, 651 built, 536 meet the rules, 588 with a game half); play test of all 599 lessons at 1366 and 390 running. HANDOFF `docs/v2-all/pieces/LEDGER-HANDOFF.md` |
