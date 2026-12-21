@@ -119,10 +119,20 @@
   var checkSet = function () { return [I.long(), I.top(), I.right(), I.foot(), I.top(), I.long()]; };
   var demo = function (sc, title, steps) {   /* "I do" on the yard: each step { line, t, lab } */
     PV.show(sc, STAGE.say(title) + '<ol class="demo" id="dmo"></ol>'); var k = 0, sh = function (o) { yard({ U: 72 / (o.t[2] + 1), a: o.t[0], b: o.t[1], ladder: true, lab: o.lab }); }; sh(steps[0]);
-    var step = function () { if (k >= steps.length) { PV.next('Your turn! I will help', function () { PV.go(); }); return; } var o = steps[k++]; sh(o);
+    var step = function () { if (k >= steps.length) { PV.next('Your turn! I will help', steps.done || function () { PV.go(); }); return; } var o = steps[k++]; sh(o);
       $('#dmo').insertAdjacentHTML('beforeend', '<li>' + o.line + '</li>'); STAGE.speak(o.line); setTimeout(step, 1800); };
     PV.next('Show me', function () { $('#nav').innerHTML = ''; step(); });
   };
+  /* teach it again, another way (L.reteach): screen ids teach9, then we9, as PV.reteach names them; then back to set C */
+  var again = function (sc, back, title, steps, item, hint) { var keep = window.__pv; window.__pv = { idx: -1, id: 'teach9' };
+    steps.done = function () { window.__pv = { idx: -1, id: 'we9' }; PV.nextHint = [hint, false]; PV.ask(sc, item(), 'learn', function () { window.__pv = keep; back(); }); };
+    demo(sc, title, steps); };
+  var reteach = function (sc, back) { again(sc, back, 'Another way: <em>try</em> a length.', [
+      { line: 'Foot 6 ft out. Top 8 ft up. 36 + 64 = 100.', t: [6, 8, 10], lab: [6, 8, '?'] },
+      { line: 'Try 9: 9² = 81. Too short.', t: [6, 8, 10], lab: [6, 8, '9?'] },
+      { line: 'Try 11: 11² = 121. Too long.', t: [6, 8, 10], lab: [6, 8, '11?'] },
+      { line: 'Try 10: 10² = 100. It fits. The ladder is 10 ft.', t: [6, 8, 10], lab: [6, 8, 10] }],
+    I.long, 'Square each leg and add. Which number squared gives that?'); };
   var S = [], bx = { stars: 1 };
   S.push({ id: 'hook', sec: 'warm', label: 'Today', run: function (sc) {
     PV.show(sc, STAGE.say('Find the sides of a <em>right triangle</em>.') + '<p class="hline">A ladder leans on the wall. How long is it?</p>');
@@ -167,5 +177,5 @@
   window.addEventListener('DOMContentLoaded', function () { PV.run({ scene: { pic: PIC.scene, alt: PIC.alt,
     /* every brick he earns goes on a new pile in the yard */
     grows: { pieces: [BRICK], size: 6, n: 24, at: (function () { var a = []; for (var i = 0; i < 24; i++) a.push([34 + (i % 8) * 4.6, 95 - Math.floor(i / 8) * 4]); return a; })() } },
-    game: { game: 'sky-bridges', skill: 'MATH.GEO.L09.03' }, shufPicks: true, id: 'g8-pyth9', skill: 'I can find a missing side of a right triangle.', builds: 'Level 8: estimate a square root', grower: { label: 'Bricks', slots: 24 }, screens: S }); });
+    game: { game: 'sky-bridges', skill: 'MATH.GEO.L09.03' }, shufPicks: true, id: 'g8-pyth9', skill: 'I can find a missing side of a right triangle.', builds: 'Level 8: estimate a square root', grower: { label: 'Bricks', slots: 24 }, reteach: reteach, screens: S }); });
 })();

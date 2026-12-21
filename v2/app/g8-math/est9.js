@@ -123,10 +123,21 @@
   /* "I do" on the floor: each step { line, r, ring, lab } shows, one after another */
   var demo = function (sc, title, G, steps) {
     PV.show(sc, STAGE.say(title) + '<ol class="demo" id="dmo"></ol>'); var k = 0; floor({ G: G, r: 0 });
-    var step = function () { if (k >= steps.length) { PV.next('Your turn! I will help', function () { PV.go(); }); return; } var o = steps[k++]; floor({ G: G, r: o.r, ring: o.ring, extra: o.extra, lab: o.lab });
+    var step = function () { if (k >= steps.length) { PV.next('Your turn! I will help', steps.done || function () { PV.go(); }); return; } var o = steps[k++]; floor({ G: G, r: o.r, ring: o.ring, extra: o.extra, lab: o.lab });
       $('#dmo').insertAdjacentHTML('beforeend', '<li>' + o.line + '</li>'); STAGE.speak(o.line); setTimeout(step, 1700); };
     PV.next('Show me', function () { $('#nav').innerHTML = ''; step(); });
   };
+  /* teach it again, another way (L.reteach): screen ids teach9, then we9, as PV.reteach names them; then back to set C */
+  var again = function (sc, back, title, steps, item, hint) { var keep = window.__pv; window.__pv = { idx: -1, id: 'teach9' };
+    steps.done = function () { window.__pv = { idx: -1, id: 'we9' }; PV.nextHint = [hint, false]; PV.ask(sc, item(), 'learn', function () { window.__pv = keep; back(); }); };
+    demo9(sc, title, steps); };
+  var demo9 = function (sc, title, steps) { demo(sc, title, 9, steps); };
+  var reteach = function (sc, back) { again(sc, back, 'Another way: <em>try</em> a square.', [
+      { line: '50 tiles. Try 6 × 6 = 36. Room for more.', r: 6, lab: '6 × 6 = 36' },
+      { line: 'Try 8 × 8 = 64. Too many tiles!', r: 7, ring: true, lab: '8 × 8 = 64' },
+      { line: '7 × 7 = 49 fits, with 1 left.', r: 7, lab: '7 × 7 = 49' },
+      { line: 'So √50 is a little more than 7.', r: 7, lab: '7 < √50 < 8' }],
+    I.fit, 'Try a square. Too many? Try one smaller.'); };
   var S = [], bx = { stars: 1 };
   S.push({ id: 'hook', sec: 'warm', label: 'Today', run: function (sc) {
     PV.show(sc, STAGE.say('Find a <em>square root</em>.') + '<p class="hline">A square floor of tiles: how long is a side?</p>');
@@ -171,5 +182,5 @@
   window.addEventListener('DOMContentLoaded', function () { PV.run({ scene: { pic: PIC.scene, alt: PIC.alt, tall: true,
     /* every tile he lays right stacks up along the floor's two sides */
     grows: { pieces: [TILE], size: 6, n: 24, at: (function () { var a = []; for (var i = 0; i < 12; i++) a.push([4.5, 5 + i * 8.2]); for (var j = 0; j < 12; j++) a.push([95.5, 5 + j * 8.2]); return a; })() } },
-    game: { game: 'sky-bridges', skill: 'MATH.NUM.L09.03' }, shufPicks: true, id: 'g8-est9', skill: 'I can estimate a square root: between, nearest, to a tenth.', builds: 'Level 8: square roots and cube roots', grower: { label: 'Tiles laid', slots: 24 }, screens: S }); });
+    game: { game: 'sky-bridges', skill: 'MATH.NUM.L09.03' }, shufPicks: true, id: 'g8-est9', skill: 'I can estimate a square root: between, nearest, to a tenth.', builds: 'Level 8: square roots and cube roots', grower: { label: 'Tiles laid', slots: 24 }, reteach: reteach, screens: S }); });
 })();

@@ -117,10 +117,20 @@
   /* "I do" on the tank: each step { line, t: tank() options } */
   var demo = function (sc, title, steps) {
     PV.show(sc, STAGE.say(title) + '<ol class="demo" id="dmo"></ol>'); var k = 0; tank(steps[0].t);
-    var step = function () { if (k >= steps.length) { PV.next('Your turn! I will help', function () { PV.go(); }); return; } var o = steps[k++]; tank(o.t);
+    var step = function () { if (k >= steps.length) { PV.next('Your turn! I will help', steps.done || function () { PV.go(); }); return; } var o = steps[k++]; tank(o.t);
       $('#dmo').insertAdjacentHTML('beforeend', '<li>' + o.line + '</li>'); STAGE.speak(o.line); setTimeout(step, 1800); };
     PV.next('Show me', function () { $('#nav').innerHTML = ''; step(); });
   };
+  /* teach it again, another way (L.reteach): screen ids teach9, then we9, as PV.reteach names them; then back to set C */
+  var again = function (sc, back, title, steps, item, hint) { var keep = window.__pv; window.__pv = { idx: -1, id: 'teach9' };
+    steps.done = function () { window.__pv = { idx: -1, id: 'we9' }; PV.nextHint = [hint, false]; PV.ask(sc, item(), 'learn', function () { window.__pv = keep; back(); }); };
+    demo(sc, title, steps); };
+  var reteach = function (sc, back) { again(sc, back, 'Another way: one metre at a <em>time</em>.', [
+      { t: { n: 4, r: 2 }, line: 'A tank: r = 2 m, 4 m tall.' },
+      { t: { n: 4, r: 2, lvl: 1 }, line: '1 m of water: π × 2 × 2 = 4π.' },
+      { t: { n: 4, r: 2, lvl: 2 }, line: '2 m: 4π + 4π = 8π.' },
+      { t: { n: 4, r: 2, lvl: 4 }, line: '4 m: 4 × 4π = 16π m³.' }],
+    function () { return I.level(false); }, 'Find what 1 m holds: π × r × r. Then count the metres.'); };
   var S = [], bx = { stars: 1 };
   S.push({ id: 'hook', sec: 'warm', label: 'Today', run: function (sc) {
     PV.show(sc, STAGE.say('Find the <em>volume</em> of round shapes.') + '<p class="hline">How much water does the tank hold?</p>');
@@ -168,5 +178,5 @@
   window.addEventListener('DOMContentLoaded', function () { PV.run({ scene: { pic: PIC.scene, alt: PIC.alt,
     /* every full tank he earns stands in a row along the yard */
     grows: { pieces: [PIC.tank], size: 9, n: 12, at: (function () { var a = []; for (var i = 0; i < 12; i++) a.push([4 + (i % 6) * 7, 93 - Math.floor(i / 6) * 9]); return a; })() } },
-    game: { game: 'sky-bridges', skill: 'MATH.GEO.L09.04' }, shufPicks: true, id: 'g8-vol9', skill: 'I can find the volume of a cylinder, a cone and a sphere.', builds: 'Level 7: circles', grower: { label: 'Tanks', slots: 12 }, screens: S }); });
+    game: { game: 'sky-bridges', skill: 'MATH.GEO.L09.04' }, shufPicks: true, id: 'g8-vol9', skill: 'I can find the volume of a cylinder, a cone and a sphere.', builds: 'Level 7: circles', grower: { label: 'Tanks', slots: 12 }, reteach: reteach, screens: S }); });
 })();
