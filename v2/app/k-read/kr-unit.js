@@ -121,7 +121,7 @@
     var L = C.L, KN = C.known || [], W = WORLDS[C.scene];
     if (C.scene && !W) throw new Error('KRU ' + C.id + ': no world ' + C.scene);
     var SCN = W ? { pic: W.pic, alt: W.alt, at: W.at, places: W.places.map(function (q) { return { x: q[0], y: q[1], w: q[2], h: q[3], top: !!q[4] }; }), grows: { pieces: [W.piece], size: W.size || 10, n: 10, path: W.path } } : null;
-    var on = function (it) { if (!SCN) return it; if (it.kind === 'sort') it.places = it.bins.length === 2 ? [SCN.places[0], SCN.places[2]] : it.bins.length <= SCN.places.length ? SCN.places.slice(0, it.bins.length) : (function (n, a, b) {   /* more cards than the world's places (a 4-word sentence, review 6): n places spread across the same band */
+    var on = function (it) { if (!SCN) return it; if (it.kind === 'sort') it.places = it.bins.length === SCN.places.length ? SCN.places.slice() :   /* review 6: 2 piles share the whole row, no empty middle place */ (function (n, a, b) {   /* more cards than the world's places (a 4-word sentence, review 6): n places spread across the same band */
         var L0 = a.x - a.w / 2, R0 = b.x + b.w / 2, w = (R0 - L0) / n; return Array.apply(null, Array(n)).map(function (_, i) { return { x: L0 + w * (i + .5), y: a.y, w: w - 1.5, h: a.h, top: a.top }; }); })(it.bins.length, SCN.places[0], SCN.places[SCN.places.length - 1]); if (it.kind === 'spell') { it.at = SCN.at; it.act = true; } return it; };
     /* the other sounds of a sort or a find: the letters taught before, then any (never the same sound) */
     var ok2 = function (x) { return KEY[x] && FIRST[x] && FIRST[x].length >= 2; };   /* a pile needs its key picture and two pictures */
@@ -245,7 +245,7 @@
     var bare = function (w) { return /^(I|Eli|Abba|Shmuli)$/.test(w) ? w : w.toLowerCase(); };   /* no big first letter and no dot on the cards: he orders them by reading */   /* 3 words: one for each place on the scene */
     var sentOrder = function () { var t = pick(SENTS), last = t[t.length - 1];
       var lab = function (n) { return '<span class="krbin"><b>' + n + '</b>' + (n === 1 ? '<span class="krclap">👉</span>' : '') + '</span>'; };
-      return on({ kind: 'sort', say: 'Make the sentence. Start on the left.', show: PIC[last] ? '<div class="krkey"><img src="' + PIC[last] + '" alt=""></div>' : '', hear: t.join(' ') + '.',
+      return on({ kind: 'sort', say: 'Make the sentence. Start on the left.', show: PIC[last] ? '<div class="krkey"><img src="' + PIC[last] + '" alt=""></div>' : '',   /* review 6: no read-aloud before he builds it; he reads the words */
         bins: t.map(function (w, j) { return lab(j + 1); }), cards: shuffle(t.map(function (w, j) { return ['<b class="krwd">' + bare(w) + '</b>', j]; })),
         why: '<b>' + t.join(' ') + '.</b> A sentence starts with a big letter and ends with a dot.', short: t.join(' '), ansText: t.join(' ') }); };
     /* a sentence and its picture: two sentences, he reads them and puts each picture on its sentence */
@@ -271,7 +271,7 @@
         why: ss.map(function (i) { return '<b>' + STORY[i][0] + '</b>'; }).join(' '), short: 'The story', ansText: ss.join(',') }); };
     var storyOrder = function () { var t = pick(STORY.filter(function (q) { return q[0].split(' ').length <= 3; }).concat(STORY.filter(function (q) { return q[0].split(' ').length === 4; }).slice(0, 1))), ws = t[0].replace(/\.$/, '').split(' '); return sentOrderOf(ws, t[1]); };
     var sentOrderOf = function (t, pic) { var lab = function (n) { return '<span class="krbin"><b>' + n + '</b>' + (n === 1 ? '<span class="krclap">👉</span>' : '') + '</span>'; };
-      return on({ kind: 'sort', say: 'Make the sentence. Start on the left.', show: PIC[pic] ? '<div class="krkey"><img src="' + PIC[pic] + '" alt=""></div>' : '', hear: t.join(' ') + '.',
+      return on({ kind: 'sort', say: 'Make the sentence. Start on the left.', show: PIC[pic] ? '<div class="krkey"><img src="' + PIC[pic] + '" alt=""></div>' : '',   /* review 6: no read-aloud before he builds it; he reads the words */
         bins: t.map(function (w, j) { return lab(j + 1); }), cards: shuffle(t.map(function (w, j) { return ['<b class="krwd">' + bare(w) + '</b>', j]; })), why: '<b>' + t.join(' ') + '.</b>', short: t.join(' '), ansText: t.join(' ') }); };
 
     var lastFam = null;
@@ -323,7 +323,7 @@
     var FEW = C.kind === 'letter' && FIRST[L].filter(function (w) { return w !== KEY[L]; }).length < 2;   /* a letter with too few pictures (u, l, y): words he reads instead */
     var MIX = {
       letter: function (k) { var rd = C.words ? read : letterSort, bd = C.words ? build : shapeSort; return (FEW ? [letterSort, rd, shapeSort, bd, letterSort, rd] : [two, hearSort, letterSort, two, hearSort, shapeSort])[k](); },
-      first: function (k) { return [two('s', 'm'), two('m', 'n'), three('s', 'm', 'n'), two('s', 'n'), two('n', 'm'), three('m', 's', 'n')][k]; },
+      first: function (k) { return [two('f', 'm'), two('s', 'b'), three('s', 'm', 'f'), two('h', 'n'), two('b', 'f'), three('h', 's', 'm')][k]; },   /* review 6: more starts than s, m, n; no repeat of the Together sort */
       rhyme: function () { return rhymeSort(); },
       claps: function () { return claps(); },
       order: function () { return order(); },
