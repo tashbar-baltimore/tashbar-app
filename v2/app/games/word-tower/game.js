@@ -5,7 +5,11 @@
    the dock at sunset. The skill is the action: he aims the beam at the word or the sentence of the message that answers, or lights the
    lantern that answers.
    PICTURES (RULES 17): the B5 lighthouse book paintings in art/ (/pics/core-c45-b5-cover.webp, /pics/core-c45-b5-ch2.webp,
-   /pics/core-c45-b5-ch5.webp, /pics/core-c45-b5-ch6.webp, /pics/core-c45-b5-ch9.webp, /pics/core-c45-b5-ch12.webp). Code draws only light, rain and spray.
+   /pics/core-c45-b5-ch5.webp, /pics/core-c45-b5-ch6.webp, /pics/core-c45-b5-ch9.webp, /pics/core-c45-b5-ch12.webp). The cut-outs of order GAME6-1
+   (placed 2026-12-21): the crew boys beside each message (/pics/game-wt-crew-1.webp pointing, -2 cheering after a right, -3 ducking after a
+   miss), the workboat Shoshana sailing on the sea chart (/pics/game-wt-workboat-1.webp; -2 tied at the dock when she is home), Reb Shimon
+   at the dock end of the chart with his lantern (/pics/game-wt-reb-shimon-1.webp; -2 cheering on a run of 3 and when she is home) and in
+   How to do it. Code draws only light, rain and spray.
    SOUND: /sounds/game-music-play.mp3, /sounds/game-music-boss.mp3, /sounds/sfx-rain.mp3, /sounds/sfx-thunder-1.mp3,
    /sounds/game-sfx-crystal.mp3, /sounds/sfx-splash-1.mp3, /sounds/sfx-splash-2.mp3, /sounds/sfx-bell-2.mp3, /sounds/sfx-bell-3.mp3, /sounds/sfx-streak-4.mp3, /sounds/sfx-whoosh-2.mp3, /sounds/game-sfx-horn.mp3, /sounds/game-jingle-summit.mp3, /sounds/sfx-streak-3.mp3, /sounds/game-sfx-fog.mp3.
    SOMETHING NEW (GREAT-GAMES 7): the floors take turns: a storm night, a fog night (each right answer cuts the fog), a two-boat night
@@ -14,7 +18,10 @@
    THE HANDOFF (games/half.js): ?skill=<code>&from=lesson opens that lesson's floor; the end card's gold button is "Back to the lesson". */
 (function () {
   var B = window.TOWERBANK, S = window.STAGE, K = window.GKIT, $ = function (q) { return document.querySelector(q); };
-  var PIC = { cover: '/pics/core-c45-b5-cover.webp', waves: '/pics/core-c45-b5-ch2.webp', climb: '/pics/core-c45-b5-ch5.webp', watch: '/pics/core-c45-b5-ch6.webp', dock: '/pics/core-c45-b5-ch12.webp', capt: '/pics/core-c45-b5-ch9.webp' };
+  var PIC = { cover: '/pics/core-c45-b5-cover.webp', waves: '/pics/core-c45-b5-ch2.webp', climb: '/pics/core-c45-b5-ch5.webp', watch: '/pics/core-c45-b5-ch6.webp', dock: '/pics/core-c45-b5-ch12.webp', capt: '/pics/core-c45-b5-ch9.webp',
+    boat: '/pics/game-wt-workboat-1.webp', docked: '/pics/game-wt-workboat-2.webp', shimon: '/pics/game-wt-reb-shimon-1.webp', shimonYes: '/pics/game-wt-reb-shimon-2.webp',
+    crew: { wait: '/pics/game-wt-crew-1.webp', happy: '/pics/game-wt-crew-2.webp', sad: '/pics/game-wt-crew-3.webp' } };
+  var ALT = { wait: 'Tzvi Hirsch and Moishy point out to sea', happy: 'Tzvi Hirsch and Moishy cheer', sad: 'Tzvi Hirsch and Moishy duck from a wave' };
   var TWIST = { storm: 'Guide the boat home.', fog: 'Fog on the bay! Cut through it.', two: 'Two boats are out tonight!' };
   var RUN = 8, FINAL = 3;
   var Q = new URLSearchParams(location.search), FROM = Q.get('from') === 'lesson';
@@ -79,7 +86,8 @@
       '<div class="wt-gallery" id="gal"></div>' +
       '<div class="wt-top"><div id="hud"></div><div class="wt-tag" id="tag"></div></div>' +
       '<div class="wt-right"><div class="wt-card" id="card"></div>' +
-      '<div class="wt-chart" aria-label="Where the boat is"><b>Far out</b><span class="wt-track"><em>the rocks</em><i class="wt-mark" id="mark" style="background-image:url(' + PIC.waves + ')"></i></span><b>The dock</b></div></div>' +
+      '<div class="wt-chart" aria-label="Where the boat is"><b>Far out</b><span class="wt-track"><em>the rocks</em><i class="wt-mark cut" id="mark" style="background-image:url(' + PIC.boat + ')"></i></span><b>The dock</b>' +
+      '<img class="wt-shimon" id="shimon" src="' + PIC.shimon + '" alt="Reb Shimon waits at the dock with his lantern"></div></div>' +
       '<div class="wt-aim" id="aim"></div><div class="wt-spot" id="spot"></div></div>';
     place(); hud(); if (K) K.music.play('game-music-play'); ambience(true);
     S.banner('<b>' + esc(l.name) + '.</b> ' + (innerWidth < 600 ? '' : TWIST[R.mode]));
@@ -99,11 +107,14 @@
   function boat() { var sc = $('#play'); if (!sc || !R) return; var h = RUN / 2, two = R.mode === 'two' && R.done >= h;
     var bp = R.mode === 'two' ? (two ? (R.boat - h) / h : R.boat / h) : R.boat / RUN; sc.style.setProperty('--bp', Math.max(0, Math.min(1, bp)));
     var g = $('#glpic'), n = $('#glname'); if (g && two !== !!R.two) { R.two = two; g.style.backgroundImage = 'url(' + (two ? PIC.capt : PIC.waves) + ')'; g.classList.toggle('capt', two); n.textContent = two ? 'Captain Turner' : 'The Shoshana'; }
-    sc.style.setProperty('--night', Math.min(1, R.done / RUN)); var mk = $('#mark'); if (mk) mk.style.backgroundImage = 'url(' + (two ? PIC.capt : PIC.waves) + ')';
+    sc.style.setProperty('--night', Math.min(1, R.done / RUN)); var mk = $('#mark'); if (mk) { var home = R.done >= RUN; mk.style.backgroundImage = 'url(' + (two && !home ? PIC.capt : home ? PIC.docked : PIC.boat) + ')'; mk.classList.toggle('cut', !two || home); }
     sc.style.setProperty('--fog', R.mode === 'fog' ? Math.max(0.1, 0.85 - R.boat / RUN * 0.75) : 0); }
   function hud() { var h = $('#hud'); if (h) { h.innerHTML = S.hud(); S.wire(); } var l = $('#lamp'); if (l) l.style.setProperty('--glow', Math.min(1, 0.35 + S.streak * 0.13)); if (K) K.music.level(S.streak); }
   function boy(line, mood) { var b = $('#bub'), f = $('#boy'); if (!b) return; b.textContent = line; b.classList.remove('on'); void b.offsetWidth; b.classList.add('on');
-    if (f) { f.className = 'wt-boy ' + mood; void f.offsetWidth; f.classList.add('go'); } }
+    if (f) { var m = PIC.crew[mood] ? mood : 'wait'; f.src = PIC.crew[m]; f.alt = ALT[m]; f.className = 'wt-boy ' + mood; void f.offsetWidth; f.classList.add('go'); } }
+  /* Reb Shimon at the dock: his lantern up while the boat is out; he cheers on a run of 3 and when she is home */
+  function shimon(yes) { var r = $('#shimon'); if (!r) return; r.src = yes ? PIC.shimonYes : PIC.shimon; r.alt = yes ? 'Reb Shimon cheers at the dock' : 'Reb Shimon waits at the dock with his lantern';
+    r.classList.remove('go'); void r.offsetWidth; if (yes) r.classList.add('go'); }
 
   function next() {
     hush(); busy = false;
@@ -114,7 +125,7 @@
     S.item();
     var card = $('#card'), kind = d[0], capt = R.mode === 'two' && R.done >= RUN / 2;
     var msg = d[1] ? (kind === 'word' ? words(d[1]) : kind === 'line' ? sentences(d[1]) : '<p>' + esc(d[1]) + '</p>') : '';
-    card.innerHTML = '<div class="wt-lamprow"><i class="wt-boy" id="boy" style="background-image:url(' + PIC.watch + ')"></i><span class="wt-bub" id="bub">' + esc(crew(capt)) + '</span></div>' +
+    card.innerHTML = '<div class="wt-lamprow"><img class="wt-boy" id="boy" src="' + PIC.crew.wait + '" alt="' + ALT.wait + '"><span class="wt-bub" id="bub">' + esc(crew(capt)) + '</span></div>' +
       (msg ? '<div class="wt-msg' + (kind !== 'pick' ? ' aim' : '') + '"><span class="wt-from">' + (capt ? '<i class="wt-capt" style="background-image:url(' + PIC.capt + ')"></i>Captain Turner to the tower' : 'Shoshana to the tower') + '</span>' + msg + '</div>' : '') +
       '<div class="wt-ask"><h2>' + esc(d[2]) + '</h2><button class="wt-say" aria-label="Hear it again">🔊</button></div>' +
       (kind === 'pick' ? '<div class="wt-lanterns">' + (cur.opts = shuf(d[3])).map(function (o, j) { return '<button class="wt-lantern c' + j + '" data-v="' + esc(o) + '"><span>' + esc(o) + '</span></button>'; }).join('') + '</div>'
@@ -165,7 +176,7 @@
     if (v.ok) {
       pair.forEach(function (b) { b.classList.add('wt-ok'); }); S.right(el); if (K) { K.sound('sfx-bell-2', 0.6); K.sound('game-sfx-crystal', 0.3); }
       if (!cur.missed) R.firsts++;
-      R.done++; R.boat = R.done; boat(); hud();
+      R.done++; R.boat = R.done; boat(); hud(); shimon(R.done >= RUN || (S.streak && S.streak % 3 === 0));
       boy(cur.missed ? BOY.again : R.done >= RUN - 1 ? 'Almost at the dock!' : BOY.right[R.done % BOY.right.length], 'happy');
       var wait = fast ? 750 : 1100; if (fast) trick();
       if (cur.missed) { if (innerWidth < 600) { S.banner('<b>Yes!</b>'); setTimeout(function () { boy(String(v.why).replace(/<[^>]+>/g, ''), 'happy'); }, 0); } else S.banner('<b>Yes!</b> ' + v.why); wait = 2300; }   /* the why, once he has found it himself (on a phone in the crew boy's bubble, so it is never cut off) */   /* the why, once he has found it himself */
@@ -174,7 +185,7 @@
       var g = $('#play'); g.classList.remove('wt-hit'); void g.offsetWidth; g.classList.add('wt-hit');
       doAim(); setTimeout(next, wait);
     } else {
-      unpop(); cur.missed = true; pair.forEach(function (b) { b.classList.add('wt-no'); b.disabled = true; }); S.wrong(el); hud();
+      unpop(); shimon(false); cur.missed = true; pair.forEach(function (b) { b.classList.add('wt-no'); b.disabled = true; }); S.wrong(el); hud();
       boy(BOY.wrong[R.k % BOY.wrong.length], 'sad');
       var f = $('#flash'); f.classList.remove('on'); void f.offsetWidth; f.classList.add('on');
       if (K) { K.sound('sfx-thunder-1', 0.45); setTimeout(function () { K.sound('sfx-splash-2', 0.6); K.sound('sfx-splash-1', 0.45); }, 250); }
@@ -204,7 +215,7 @@
   }
   function why(h) {
     var st = HOW[cur.d[0]] || HOW.pick, d = document.createElement('div'); d.className = 'wt-why';
-    d.innerHTML = '<div><h3>How to do it</h3><ol>' + st.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ol><p class="wt-q">' + esc(cur.d[2]) + '</p><button class="wt-gold">Got it</button></div>';
+    d.innerHTML = '<div><img class="wt-whyimg" src="' + PIC.shimon + '" alt="Reb Shimon holds up his lantern"><h3>How to do it</h3><ol>' + st.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ol><p class="wt-q">' + esc(cur.d[2]) + '</p><button class="wt-gold">Got it</button></div>';
     document.body.appendChild(d); S.speak(st.join(' '));
     d.querySelector('button').onclick = function () { d.remove(); hush(); if (h) h.close(false); else { busy = false; } };   /* back to the same message */
   }
