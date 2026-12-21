@@ -1,127 +1,86 @@
-/* v2/app/g4-math/mix5.js: Level 4 Math, mixed numbers: change between a mixed number and a fraction bigger than 1, and find it on the line
+/* v2/app/g4-math/mix5.js: Grade 4 Math, mixed numbers: change between a mixed number and a fraction bigger than 1
    (program.json Level 4 "Mixed numbers", MATH.FRAC.L05.03; 4.NF.B.3b-c).
-   I can change a mixed number to a fraction and a fraction to a mixed number. Builds on g3-math/frac3c (4/4 = 1, 8/4 = 2: wholes as fractions) and g4-math/efr5.
-   Story: Friday morning at the bakery; the challah trays are cut in pieces, and every order says how many trays.
-   Model: challah trays cut in equal pieces (`trays`): a full tray is 1 whole, the last tray is part full; the number line past 1 (`fline`, wn).
-   A mixed number is shown with a small stacked fraction (2 and 3/4), never '2 3/4' on one line, which reads like 23/4; the voice says 'and'.
-   Kinds: trays (shade a mixed number), pad (the fraction's top; how many whole trays), pick (the mixed number: the answer, the remainder as the whole,
-   and one whole off), fline (tap the mixed number on a line past 1), findall (tap every one equal to ...), who.
-   Two-right test: every pick decoy and every wrong tap card is checked by its value (top × bottom); a decoy never equals the answer.
-   Mistake met head-on: 2 and 3/4 = 5/4 (the 2 wholes counted as 2 pieces). Big moment: five bakery orders. */
+   I can change a mixed number to a fraction, and a fraction to a mixed number. Builds on g3-math/frac3c (4/4 = 1: wholes as
+   fractions) and g4-math/efr5 (the river rope).
+   TEACH, PRACTICE, DEEPEN (seat L-45-G4FRAC, 2026-12-21; docs/TEACH-PRACTICE-DEEPEN.md 1b): the lesson only teaches and checks;
+   The River Run level W2 (steer to mixed numbers past 1, on a rope from 0 to 3) does the practice. One model in both: the rope.
+   The rope (rope.js) runs from 0 to 3, a post at each whole, a float at each part. Every post is a whole: 4 fourths reach post 1.
+   Way 1, a mixed number to a fraction: go to the post of the wholes (2 wholes = 8 fourths), then the parts (3 more = 11): 2 3/4 = 11/4.
+   Way 2, a fraction to a mixed number: count the parts along the rope (11 fourths); the post just before it is the wholes: 2 and 3/4.
+   He taps the float where the number is, then writes the new name. A mixed number is shown with a small stacked fraction (RO.mn),
+   never "2 3/4" on one line; the voice says "and".
+   The mistake taught head-on (in the check): Eli says 2 3/4 = 5/4 (he counted each whole as one piece).
+   Teach it again, another way (L.reteach): count every float from 0, a post at each 4. Then a fresh try.
+   Art: game-river-open-3 (the scene, from the River Run), the River Run cargo cut-outs (the grower). The rope is drawn as interface. */
 (function () {
-  var R = PV.rnd;
-  var PIC = { scene: '/pics/core-c45-p-bakery.webp', alt: 'Friday morning in a kosher bakery',
-    end: '/pics/challah-on-shabbos-tray.webp', ealt: 'A big braided challah with sesame seeds on a silver challah tray',
-    chaim: '/pics/core-f-cast-chaim.webp', avi: '/pics/core-f-cast-avi.webp', eli: '/pics/core-f-cast-eli.webp', dovid: '/pics/core-f-cast-dovid.webp' };
-  var box = function (s) { return '<div style="text-align:center">' + s + '</div>'; };
-  var mix = function (a) { return a.slice().sort(function () { return Math.random() - .5; }); };
-  /* a mixed number, with its fraction small and stacked; mt: the same in words for the voice */
-  var mn = function (w, a, b) { return '<span style="display:inline-flex;align-items:center;gap:4px;vertical-align:middle">' + (w ? w : '') + (a ? '<span style="display:inline-flex;flex-direction:column;font-size:.62em;line-height:1.05;text-align:center"><span style="border-bottom:3px solid currentColor;padding:0 2px">' + a + '</span><span>' + b + '</span></span>' : '') + '</span>'; };
-  var mt = function (w, a, b) { return w + ' and ' + a + '/' + b; };
-  var big = function (h) { return '<div class="num" style="text-align:center;font-size:44px">' + h + '</div>'; };
-  /* trays drawn still (for teaching): w + 1 trays of b pieces, n shaded */
-  var trayPic = function (b, n, t) { t = t || Math.ceil(n / b); var h = '<div class="fbars">';
-    for (var i = 0; i < t; i++) { var k = Math.max(0, Math.min(b, n - i * b)); h += '<div class="fbrow"><span class="fbl">' + (i + 1) + '</span><div class="fbar">' + PV.fbarH(b, k) + '</div></div>'; }
-    return h + '</div>'; };
-  var one = function () { var b = PV.pick([2, 3, 4, 6, 8]), w = R(1, 3), a = R(1, b - 1); return [w, a, b]; };
+  var R = PV.rnd, B = RO.big, mn = RO.mn;
+  var END = { pic: '/pics/game-river-open-1.webp', alt: 'The harbour shul with its doors open and men and a boy waiting on the steps' };
+  var red = '<span style="color:#e0452b">?</span>';
+  var one = function () { var d = PV.pick([2, 3, 4]), w = R(1, 2), a = R(1, d - 1); return [w, a, d]; };
   var I = {
-    shade: function (m) { m = m || one(); if (m[2] > 6) m[2] = PV.pick([3, 4, 6]), m[1] = R(1, m[2] - 1); var w = m[0], a = m[1], b = m[2], n = w * b + a;
-      return { kind: 'trays', b: b, w: w + 1, n: n, say: 'Shade ' + mt(w, a, b) + ' trays.', show: big(mn(w, a, b)), short: 'shade ' + mt(w, a, b),
-        why: w + ' full tray' + (w > 1 ? 's' : '') + ' and ' + a + ' more piece' + (a > 1 ? 's' : '') + ': <b>' + n + '/' + b + '</b>.' }; },
-    toImp: function (m) { m = m || one(); var w = m[0], a = m[1], b = m[2], n = w * b + a;
-      return { kind: 'pad', n: n, max: 2, say: 'Change it to a fraction. Find the top.', show: big(mn(w, a, b) + ' = ?/' + b), short: mt(w, a, b) + ' = ?/' + b,
-        why: w + ' whole' + (w > 1 ? 's' : '') + ' = ' + w + ' × ' + b + ' = ' + w * b + ' pieces. Plus ' + a + ': <b>' + n + '/' + b + '</b>.' }; },
-    whole: function (m) { m = m || one(); var w = m[0], a = m[1], b = m[2], n = w * b + a;
-      return { kind: 'pad', n: w, max: 1, say: 'How many whole trays does it fill?', show: big(n + '/' + b), short: 'wholes in ' + n + '/' + b,
-        why: 'Each tray holds ' + b + '. ' + b + ' × ' + w + ' = ' + w * b + ', and ' + a + ' are left: <b>' + w + '</b> whole tray' + (w > 1 ? 's' : '') + '.' }; },
-    /* the mixed number: right, the remainder and the wholes swapped, one whole more or less; all different values */
-    toMix: function (m) { m = m || one(); var w = m[0], a = m[1], b = m[2], n = w * b + a, val = function (x) { return x[0] * x[2] + x[1]; },
-        c = [[a, w, b], [w + 1, a, b], [w - 1, a, b], [w, b - a, b], [w + 2, a, b]].filter(function (x) { return x[0] >= 1 && x[1] >= 1 && x[1] < b && val(x) !== n; }), d = [];
-      mix(c).forEach(function (x) { if (d.length < 2 && !d.some(function (y) { return val(y) === val(x); })) d.push(x); });
-      return { kind: 'pick', say: 'Change ' + n + '/' + b + ' to a mixed number.', show: big(n + '/' + b), opts: [mn(w, a, b)].concat(d.map(function (x) { return mn(x[0], x[1], x[2]); })), right: 0, n: mt(w, a, b), short: n + '/' + b,
-        why: 'How many ' + b + 's in ' + n + '? ' + w + ', with ' + a + ' left: <b>' + mt(w, a, b) + '</b>.' }; },
-    line: function () { var b = PV.pick([2, 3, 4]), wn = b === 4 ? 2 : 3, w = R(1, wn - 1), a = R(1, b - 1), n = w * b + a;
-      return { kind: 'fline', mode: 'place', d: b, wn: wn, a: n, say: 'Tap ' + mt(w, a, b) + ' on the line.', show: big(mn(w, a, b)), short: 'line ' + mt(w, a, b),
-        why: 'Go to ' + w + ', then ' + a + ' more jump' + (a > 1 ? 's' : '') + ' of 1/' + b + ': <b>' + n + '/' + b + '</b>.' }; },
-    /* tap every one equal to w and a/b: its fraction, the same in smaller pieces, and the mixed number with an equal fraction; traps by value */
-    tap: function () { var b = PV.pick([2, 3, 4]), w = R(1, 2), a = R(1, b - 1), n = w * b + a, V = n / b,
-        right = [[0, n, b], [0, 2 * n, 2 * b], [w, 2 * a, 2 * b]],
-        traps = [[0, w + a, b], [0, n + 1, b], [w + 1, a, b], [0, n, 2 * b], [a, w, b], [w, a, b + 1]].filter(function (x) { return x[1] >= 1 && Math.abs(x[0] + x[1] / x[2] - V) > 1e-9 && !(x[0] >= 1 && x[1] >= x[2]); }),
-        all = mix(right.concat(mix(traps).slice(0, 3))), card = function (x) { return '<span class="num">' + (x[0] ? mn(x[0], x[1], x[2]) : x[1] + '/' + x[2]) + '</span>'; },
-        ok = function (x) { return Math.abs(x[0] + x[1] / x[2] - V) < 1e-9; };
-      return { kind: 'findall', say: 'Tap every one equal to ' + mt(w, a, b) + '.', show: big(mn(w, a, b)), cards: all.map(card), find: all.filter(ok).map(card), n: n + '/' + b, short: 'tap = ' + mt(w, a, b),
-        why: mt(w, a, b) + ' = ' + n + '/' + b + ' = ' + 2 * n + '/' + 2 * b + ' = ' + mt(w, 2 * a, 2 * b) + '.' }; }
+    /* a mixed number to a fraction: tap it, then write the top */
+    toImp: function (m, help) { m = m || one(); var w = m[0], a = m[1], d = m[2], n = w * d + a;
+      return RO.act({ W: 3, d: d, help: help, ans: n, say: w + ' and ' + a + '/' + d + ' = ?/' + d + '. Find it first.', show: B(mn(w, a, d) + ' = ' + red + '/' + d),
+        line: 'Tap the float at ' + w + ' and ' + a + '/' + d + '.', qline: 'Tap it. Then write the top.', text: function (k) { return RO.smix(k, d); }, short: w + ' ' + a + '/' + d + ' = ?/' + d, pay: n + '/' + d + '!',
+        then: { kind: 'pad', q: 'How many ' + (d === 2 ? 'halves' : d === 3 ? 'thirds' : 'fourths') + '? ' + red + '/' + d, n: n },
+        why: w + (w > 1 ? ' wholes' : ' whole') + ' = ' + w * d + '/' + d + '. ' + w * d + ' + ' + a + ' = ' + n + '. So ' + w + ' and ' + a + '/' + d + ' = <b>' + n + '/' + d + '</b>.' }); },
+    /* a fraction to a mixed number: tap it, then write the wholes */
+    toMix: function (m, help) { m = m || one(); var w = m[0], a = m[1], d = m[2], n = w * d + a;
+      return RO.act({ W: 3, d: d, help: help, ans: n, say: n + '/' + d + ' = ? and ' + a + '/' + d + '. Find it first.', show: B(n + '/' + d + ' = ' + mn(red, a, d)),
+        line: 'Count ' + n + ' parts from 0.', qline: 'Tap it. Then write the wholes.', short: n + '/' + d + ' = ? ' + a + '/' + d, pay: 'Right!',
+        then: { kind: 'pad', q: 'How many wholes?', n: w },
+        why: d + '/' + d + ' is 1 whole. ' + n + ' = ' + w * d + ' + ' + a + ', so ' + n + '/' + d + ' is ' + w + (w > 1 ? ' wholes' : ' whole') + ' and ' + a + ' more: <b>' + w + ' and ' + a + '/' + d + '</b>.' }); },
+    /* just the place: steer to a mixed number */
+    place: function () { var m = one(), w = m[0], a = m[1], d = m[2], n = w * d + a;
+      return RO.act({ W: 3, d: d, ans: n, say: 'Tap ' + w + ' and ' + a + '/' + d + ' on the rope.', show: B(mn(w, a, d)), text: function (k) { return RO.smix(k, d); }, short: 'tap ' + w + ' ' + a + '/' + d, pay: 'There!',
+        why: 'Go to post ' + w + '. Then ' + a + ' more ' + (a > 1 ? 'parts' : 'part') + ': <b>' + w + ' and ' + a + '/' + d + '</b>.' }); },
+    /* Eli's slip: 2 3/4 = 5/4 (each whole counted as one piece) */
+    eli: function () { var d = PV.pick([3, 4]), w = 2, a = R(1, d - 1), n = w * d + a;
+      return RO.act({ W: 3, d: d, ans: n, say: 'Eli says ' + w + ' and ' + a + '/' + d + ' = ' + (w + a) + '/' + d + '. Fix it.', show: B(mn(w, a, d) + ' = ' + red + '/' + d), qline: 'Tap it. Then write the top.',
+        text: function (k) { return RO.smix(k, d); }, short: 'Eli ' + w + ' ' + a + '/' + d, pay: 'Fixed!', then: { kind: 'pad', q: 'How many parts? ' + red + '/' + d, n: n },
+        why: 'Eli counted each whole as 1 part. Each whole is ' + d + ' parts: ' + w * d + ' + ' + a + ' = <b>' + n + '/' + d + '</b>.' }); }
   };
   var LEVELS = [
-    { name: 'Level 1: trays and wholes', n: 6, gen: function (k) { return [I.shade, I.whole, I.toImp, I.shade, I.whole, I.toImp][k](); } },
-    { name: 'Level 2: change it', n: 6, gen: function (k) { return [I.toMix, I.toImp, I.line, I.toMix, I.toImp, I.line][k](); } },
-    { name: 'Level 3: same amount, new name', n: 6, gen: function (k) { return [I.tap, I.toMix, I.toImp, I.line, I.tap, I.toMix][k](); } }
+    { name: 'To a fraction', n: 2, gen: function (k) { return I.toImp(null, k === 0); } },
+    { name: 'To a mixed number', n: 2, gen: function (k) { return I.toMix(null, k === 0); } },
+    { name: 'Both ways', n: 2, gen: function (k) { return k ? I.toMix() : I.toImp(); } }
   ];
-  var checkSet = function () { return [I.shade(), I.toImp(), I.whole(), I.toMix(), I.line(), I.toImp()]; };
-  var S = [], bx = { stars: 1 };
-  S.push({ id: 'hook', sec: 'warm', label: 'The bakery', run: function (sc) {
-    PV.show(sc, STAGE.say('Friday morning at the <em>bakery</em>.') + '<div class="scene"><img src="' + PIC.scene + '" alt="' + PIC.alt + '"><div class="side">' +
-      '<p>Challah comes on trays.</p><p>Each tray is cut in 4.</p><p>Orders are not always whole trays!</p></div></div>');
-    PV.next('Let\'s see');
+  var checkSet = function () { return [I.toImp(), I.toMix(), I.place(), I.eli(), I.toMix(), I.toImp()]; };
+  var S = [], box = { stars: 1 };
+  S.push({ id: 'hook', sec: 'warm', label: 'Today', run: function (sc) {
+    PV.show(sc, STAGE.say('Today: numbers <em>past 1</em>.') + '<p class="hline">This rope goes to 3. A post marks each whole.</p>');
+    RO.put({ W: 3, d: 4, labels: true, boat: 7, boatText: RO.smix(7, 4) }); PV.next('Let\'s start');
   } });
-  S.push({ id: 'hookb', sec: 'warm', label: 'The bakery', run: function (sc) {
-    PV.ask(sc, { kind: 'trays', b: 4, w: 2, n: 6, say: 'Shade 6/4 trays. Each tray has 4 pieces.', short: 'shade 6/4', why: 'One full tray and 2 more pieces. <b>6/4</b> is more than 1 tray!', pay: '6/4!' }, 'learn', PV.go);
+  S.push({ id: 'review1', sec: 'warm', label: 'Warm-up', run: function (sc) { var d = PV.pick([3, 4]);
+    PV.ask(sc, { kind: 'pad', n: d, max: 2, say: 'Warm-up. How many ' + (d === 3 ? 'thirds' : 'fourths') + ' make 1 whole?', show: B(red + '/' + d + ' = 1'), short: '?/' + d + ' = 1', why: '<b>' + d + '/' + d + '</b> is 1 whole: all ' + d + ' parts.' }, 'learn', PV.go); } });
+  S.push({ id: 'teach1', sec: 'learn', label: 'Watch me: to a fraction', run: function (sc) {
+    RO.watch(sc, 'Watch me: ' + mn(2, 3, 4) + ' = ?/4.', [
+      { line: 'Each whole is cut in 4.', rope: { W: 3, d: 4, labels: true } },
+      { line: '2 wholes: 4 + 4 = 8 fourths.', rope: { W: 3, d: 4, labels: true, boat: 8, boatText: '8/4' } },
+      { line: '3 more fourths: 8 + 3 = 11.', rope: { W: 3, d: 4, labels: true, start: 8, boat: 11, boatText: '11/4' } },
+      { line: 'So ' + mn(2, 3, 4) + ' = <b>11/4</b>.', rope: { W: 3, d: 4, labels: true, boat: 11, boatText: RO.smix(11, 4) + ' = 11/4' } }]);
   } });
-  S.push({ id: 'review1', sec: 'warm', label: 'Warm-up', run: function (sc) {
-    PV.ask(sc, { kind: 'pad', n: 2, max: 1, say: 'Warm-up! 8/4 is how many wholes?', show: big('8/4 = ?'), short: '8/4', why: 'Each whole is 4/4. 8 pieces make <b>2</b> wholes.' }, 'learn', PV.go);
+  S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Go to the post first. Then count on.', false]; PV.ask(sc, I.toImp([1, 2, 3], true), 'learn', PV.go); } });
+  S.push({ id: 'teach2', sec: 'learn', label: 'Watch me: to a mixed number', run: function (sc) {
+    RO.watch(sc, 'Watch me: 7/3 = ?', [
+      { line: 'Count 7 thirds from 0.', rope: { W: 3, d: 3, labels: true } },
+      { line: '1, 2, 3, 4, 5, 6, 7.', rope: { W: 3, d: 3, labels: true, start: 0, boat: 7, boatText: '7/3' } },
+      { line: 'The boat is past post 2: 2 wholes.', rope: { W: 3, d: 3, labels: true, boat: 7, boatText: '7/3' } },
+      { line: '1 third more. So 7/3 = <b>' + mn(2, 1, 3) + '</b>.', rope: { W: 3, d: 3, labels: true, boat: 7, boatText: '7/3 = ' + RO.smix(7, 3) } }]);
   } });
-  S.push({ id: 'review2', sec: 'warm', label: 'Warm-up', run: function (sc) {
-    PV.ask(sc, { kind: 'pad', n: 6, max: 2, say: 'Warm-up! Find the missing top.', show: big('3/4 = ?/8'), short: '3/4 = ?/8', why: '4 × 2 = 8, so 3 × 2 = <b>6</b>.' }, 'learn', PV.go);
-  } });
-  S.push({ id: 'teach1', sec: 'learn', label: 'Learn: more than 1', run: function (sc) {
-    G4.worked(sc, 'Some fractions are <em>more than 1</em>.', [trayPic(4, 7), trayPic(4, 7), box(big('7/4 = ' + mn(1, 3, 4)))],
-      ['7 pieces. Each tray holds 4.', 'That is 1 full tray and 3 more.', '1 and 3/4 is a mixed number.'], 'A whole number and a fraction: a <b>mixed number</b>.');
-  } });
-  S.push({ id: 'teach2', sec: 'learn', label: 'Learn: to a fraction', run: function (sc) {
-    G4.worked(sc, 'Change <em>2 and 3/4</em> to a fraction.', [box(big(mn(2, 3, 4))), trayPic(4, 11), box(big(mn(2, 3, 4) + ' = 11/4'))],
-      ['2 wholes = 2 × 4 = 8 pieces.', 'Plus 3 more pieces.', '8 + 3 = 11. So 11/4.'], 'Wholes times the bottom, <b>plus the top</b>.');
-  } });
-  S.push({ id: 'teach3', sec: 'learn', label: 'Learn: to a mixed number', run: function (sc) {
-    G4.worked(sc, 'Change <em>11/4</em> to a mixed number.', [box(big('11/4')), trayPic(4, 11), box(big('11/4 = ' + mn(2, 3, 4)))],
-      ['How many 4s fit in 11?', '2 full trays use 8. 3 are left.', '2 wholes and 3/4.'], 'Fill whole trays. The left over is the <b>fraction</b>.');
-  } });
-  S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Fill whole trays first.', true]; PV.ask(sc, I.shade([1, 2, 3]), 'learn', PV.go); } });
-  S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['How many 4s fit in 11?', true];
-    PV.ask(sc, { kind: 'who', say: 'Change 11/4 to a mixed number. Who\'s right?', show: big('11/4'),
-      opts: [{ name: 'Avi', say: mn(2, 3, 4), pic: PIC.avi }, { name: 'Eli', say: mn(3, 2, 4), pic: PIC.eli }, { name: 'Chaim', say: mn(1, 1, 4), pic: PIC.chaim }], right: 0,
-      why: '4 × 2 = 8, and 3 are left: <b>2 and 3/4</b>. Eli swapped the 2 and the 3. Chaim took only 1 whole and 1 piece.', pay: 'Avi filled 2 whole trays!' }, 'learn', PV.go); } });
-  S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Wholes times the bottom, plus the top.', true]; PV.ask(sc, I.toImp([3, 1, 2]), 'learn', PV.go); } });
-  S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Go to the whole number first.', true]; PV.ask(sc, I.line(), 'learn', PV.go); } });
-  S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
-  /* five bakery orders */
-  var ORD = [
-    ['The Katz order', function () { var it = I.shade([2, 1, 3]); it.say = 'The Katz family wants 2 and 1/3 trays. Shade it.'; return it; }],
-    ['The Levi order', function () { var it = I.toImp(); it.say = 'The Levi order. Write it as a fraction.'; return it; }],
-    ['Kiddush order', function () { var it = I.whole(); it.say = 'The shul kiddush. How many full trays?'; return it; }],
-    ['The Stern order', function () { var it = I.toMix(); it.say = 'The Stern order. Which mixed number is it?'; return it; }],
-    ['Last order', function () { var it = I.line(); it.say = 'The delivery stop. ' + it.say; return it; }]
-  ], oi = 0;
-  S.push({ id: 'big', sec: 'build', label: 'Bakery orders', run: function bigRun(sc) {
-    var o = ORD[oi], it = o[1](), hd = G4.bigHead(PIC.scene, PIC.alt, 'Five orders for Friday.'); window.__big = { ask: true }; STAGE.item(); it.pay = o[0] + ': ready!';
-    PV.ask(sc, it, 'learn', function (ok) { if (!ok) { bigRun(sc); return; } PV.log.product.push({ who: o[0], slip: String(it.short) }); oi++; if (oi < ORD.length) bigRun(sc); else PV.go(); }, hd);
-  } });
-  S.push({ id: 'oops', sec: 'build', label: 'What went wrong?', run: function (sc) {
-    PV.ask(sc, { kind: 'pick', say: 'Dovid says 2 and 3/4 is 5/4. What went wrong?', show: '<div style="display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap"><img src="' + PIC.dovid + '" alt="Dovid" style="width:84px;height:84px;border-radius:50%;object-fit:cover">' + big(mn(2, 3, 4) + ' = 5/4 ?') + '</div>',
-      opts: ['He counted 2 whole trays as 2 pieces.', 'He should take away 2, not add it.', 'A mixed number cannot be a fraction.'], right: 0, n: 'wholes as pieces',
-      why: '2 whole trays are 8 pieces, not 2. 8 + 3 = 11, so 11/4.', pay: '2 wholes = 8/4!' }, 'learn', function () {
-      var it = I.toImp([2, 3, 4]); it.say = 'Fix it. Find the top.'; PV.ask(sc, it, 'learn', PV.go);
-    });
-  } });
-  S.push({ id: 'mixed', sec: 'mixed', label: 'Mixed review', run: function (sc) {
-    G4.mixed(sc, [
-      { kind: 'pad', n: 12, max: 2, say: 'Find the missing top.', show: G4.big('2/3 = ?/18'), short: '2/3 = ?/18', why: '3 × 6 = 18, so 2 × 6 = <b>12</b>.' },
-      { kind: 'pad', n: 1, max: 1, say: 'A kite: how many lines of symmetry?', show: G4.big('a kite'), short: 'kite symmetry', why: 'Fold it from the top point to the bottom point: <b>1</b>.' },
-      I.toImp(),   /* today's skill in the mixed review (MISTAKES 7) */
-      { kind: 'pad', n: 125, max: 3, say: 'Two angles side by side: 80° and 45°. The whole?', show: G4.big('80° + 45° = ?'), short: '80 + 45', why: '80 + 45 = <b>125°</b>.' },
-      I.toMix()
-    ]);
-  } });
-  G4.checkScreen(S, checkSet, bx);
-  G4.done(S, { say: 'Fill whole trays. The left over is the <em>fraction</em>.', pic: PIC.end, alt: PIC.ealt, title: 'Your bakery orders', home: 'Cut 2 slices of bread in halves. How many halves? Say it two ways.' }, bx);
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [[PIC.scene, PIC.alt]], id: 'g4-mix5', skill: 'I can change a mixed number to a fraction and a fraction to a mixed number.', builds: 'Wholes as fractions, like 8/4 = 2 (Level 3), and equal fractions', grower: { label: 'Challah trays', slots: 40 }, screens: S }); });
+  S.push({ id: 'we2', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Count the parts. Which post did you pass?', false]; PV.ask(sc, I.toMix([2, 1, 4], true), 'learn', PV.go); } });
+  S.push({ id: 'practice', sec: 'practice', label: 'Your turn', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
+  G4.checkScreen(S, checkSet, box);
+  G4.done(S, { say: 'I can go <em>past 1</em>!', pic: END.pic, alt: END.alt, title: 'Past the first post', home: 'Cut 2 sandwiches in 4. How many fourths?' }, box);
+
+  /* TEACH IT AGAIN, ANOTHER WAY: count every float from 0; each post is 4 more. Then a fresh try. */
+  var reteach = function (sc, back) {
+    RO.watch(sc, 'Let\'s see it <em>another way</em>.', [
+      { line: 'Start at 0. Count the fourths.', rope: { W: 3, d: 4, labels: true } },
+      { line: '4 fourths reach post 1.', rope: { W: 3, d: 4, labels: true, start: 0, boat: 4, boatText: '4/4 = 1' } },
+      { line: '8 fourths reach post 2.', rope: { W: 3, d: 4, labels: true, start: 4, boat: 8, boatText: '8/4 = 2' } },
+      { line: '3 more: 11 fourths. ' + mn(2, 3, 4) + ' = <b>11/4</b>.', rope: { W: 3, d: 4, labels: true, start: 8, boat: 11, boatText: '11/4' } }], 'Try again',
+      function () { PV.ask(sc, I.toImp(PV.pick([[1, 1, 3], [2, 1, 2], [1, 3, 4]]), true), 'learn', function () { back(); }); }, true);
+  };
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, scene: RO.SCENE, reteach: reteach, id: 'g4-mix5', skill: 'I can change a mixed number to a fraction, and a fraction to a mixed number.', builds: 'Wholes as fractions, like 4/4 = 1 (Grade 3), and equal fractions', game: { game: 'river', skill: 'MATH.FRAC.L05.03', lv: 'W2' }, grower: { label: 'Cargo', slots: 16 }, screens: S }); });
 })();
