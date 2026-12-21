@@ -66,6 +66,10 @@ module.exports = function v2loop() {
     res('v2LoopNote', A.token, B.sid, '/games/yard/', { kind: 'back' })];
   if (bad.some(x => !x || !x.error) || rows().length !== 3) f('an unknown kind, a strange page, an unlisted lesson and another boy\'s id are refused (' + JSON.stringify(bad) + ')');
   else ok('an unknown kind, a strange page, an unlisted lesson and another boy\'s id are refused');
+  /* review 2026-12-21: a skill not on the server's list (e.g. "constructor", which broke the teacher's list) is kept blank */
+  tick(61000); res('v2LoopNote', A.token, A.sid, '/games/yard/', { kind: 'back', skill: 'constructor', what: 'x' });
+  if (rows().slice(-1)[0].skill !== '') f('a send-back skill not on the server\'s list must be kept blank (got ' + rows().slice(-1)[0].skill + ')');
+  else ok('a send-back skill not on the server\'s list is kept blank'); vm.runInContext("(function(){var sh=msBook_().getSheetByName(V2L.TAB);sh.deleteRow(sh.getLastRow());})()", rt.ctx);
   /* staff looking: nothing kept */
   r = res('v2LoopNote', 'v2l-staff', null, '/games/yard/', { kind: 'back' });
   if (!r || !r.look || rows().length !== 3) f('staff looking at a page leave no note'); else ok('staff looking at a page leave no note');
