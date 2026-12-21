@@ -20,7 +20,7 @@ function load() {
     run(L) { cap.screens = L.screens; }, log: { product: [] }, gridDemo() {}, sceneDemo() {}, sceneGrid: () => '' };
   const G4 = { big: t => '<div class="num">' + t + '</div>', worked() {}, mixed(sc, its) { its.forEach(i => cap.asked.push(i)); }, checkScreen(S, mk) { S.push({ id: 'check', run() { cap.check = mk; } }); }, done(S) { S.push({ id: 'done', run() {} }); },
     shuf: it => it, bigHead: () => ({}), oopsShow: (p, n, t) => '<div class="num">' + t + '</div>' };
-  vm.runInNewContext(fs.readFileSync(path.join(APP, PG + '.js'), 'utf8'), { window: win, PV, G4, STAGE: { say: s => s, item() {} }, Math, Object, Array, String, JSON, Number, Set, console });
+  vm.runInNewContext(fs.readFileSync(path.join(APP, PG + '.js'), 'utf8'), { window: win, PV, G4, STAGE: { say: s => s, item() {}, speak() {}, tone() {} }, document: { querySelector: () => ({ innerHTML: '', classList: { add() {} }, insertAdjacentHTML() {} }), querySelectorAll: () => [] }, setTimeout() {}, Math, Object, Array, String, JSON, Number, Set, console });
   return cap;
 }
 const gcd = (a, b) => b ? gcd(b, a % b) : a;
@@ -118,6 +118,26 @@ function checkItem(it) {
   if ((m = txt.match(/^r = (\d+)\. A = \?π$/))) return key(m[1] * m[1]);
   if ((m = txt.match(/^(\d+) × (\d+) × (\d+) = \?$/))) return key(m[1] * m[2] * m[3]);
   if ((m = txt.match(/^\((−?\d+), (−?\d+)\) → \(\?, (−?\d+)\)$/)) && /y-axis/.test(say)) { if (m[3] !== m[2]) fail(it, 'y shown'); return key(-sgn(m[1])); }
+  /* ---- ang9 on the roof frame (scene mode, 2026-12-21): the key worked again from the frame's geometry. The rafter leans right at
+     the sharp angle A; at each crossing the top-right and bottom-left wedges are A, the other two 180 − A; the beams are parallel, so
+     both crossings are the same. Names from their meaning: same place on the other beam (corresponding), across the crossing
+     (vertical), between the beams (top crossing's lower wedges, bottom crossing's upper wedges) on the other / same side of the rafter. */
+  if (it.kind === 'angall' || it.kind === 'angname') { const A = it.A, size = q => [180 - A, A, A, 180 - A][q % 4];
+    if (!(A > 0 && A < 90 && A % 5 === 0)) return fail(it, 'angle ' + A);
+    const inside = q => q < 4 ? q % 4 >= 2 : q % 4 <= 1, left = q => q % 2 === 0, top = q => q < 4;
+    const gm = txt.match(/gold angle is (\d+)°/); if (gm && +gm[1] !== size(it.p)) fail(it, 'story says the gold is ' + gm[1] + ' but it is ' + size(it.p));
+    if (it.kind === 'angall') { const bm = say.match(/every (\d+)° angle|that is (\d+)°/); const b = +(bm[1] || bm[2]); const want = [];
+      for (let q = 0; q < 8; q++) if (q !== it.p && size(q) === b) want.push(q);
+      if (b !== size(it.p) && b !== 180 - size(it.p)) fail(it, 'asks for ' + b + '°, which is not on the frame');
+      if (want.join(',') !== String(it.ans)) fail(it, 'key ' + it.ans + ' but the frame gives ' + want); return; }
+    const p = it.p, W = /corresponding|same place below/.test(say) ? 'c' : /vertical/.test(say) ? 'v' : /alternate/.test(say) ? 'alt' : /same-side/.test(say) ? 'same' : null;
+    if (!W) return fail(it, 'name not read: ' + say);
+    const ok = []; for (let q = 0; q < 8; q++) { if (q === p) continue;
+      if (W === 'c' && top(q) !== top(p) && q % 4 === p % 4) ok.push(q);
+      if (W === 'v' && top(q) === top(p) && left(q) !== left(p) && (q % 4 >= 2) !== (p % 4 >= 2)) ok.push(q);
+      if ((W === 'alt' || W === 'same') && inside(p) && inside(q) && top(q) !== top(p) && (W === 'alt' ? left(q) !== left(p) : left(q) === left(p))) ok.push(q); }
+    if (/same place below/.test(say) && !top(p)) fail(it, 'gold is already below');
+    if (ok.length !== 1 || ok[0] !== it.ans) fail(it, 'key ' + it.ans + ' but the frame gives ' + ok); return; }
   /* ---- ang9: the parallel-line drawing, read from the svg ---- */
   const PAR = show.match(/<svg[^>]*aria-label="two parallel lines cut by a slanted line">([\s\S]*?)<\/svg>/);
   if (PAR) { const sv = PAR[1], rails = [...sv.matchAll(/<line x1="10" y1="(\d+)" x2="280" y2="\1"/g)].map(q => +q[1]), sl = sv.match(/<line x1="([\d.]+)" y1="([\d.]+)" x2="([\d.]+)" y2="([\d.]+)" stroke="#2f6fc0"/);
