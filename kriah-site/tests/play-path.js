@@ -6,9 +6,9 @@ const KK=require('./kk.js');
 const {chromium}=require('playwright'),path=require('path'),http=require('http'),fs=require('fs');
 let bad=0; const ok=(c,m)=>{ console.log(c?'ok  ':'FAIL',m); if(!c) bad++; };
 const root=path.join(__dirname,'../public'),art=path.join(__dirname,'../../art/sounds'),out=process.argv[2]||process.env.OUT||require('os').tmpdir();
-const srv=http.createServer((q,r)=>{const u=q.url.split('?')[0];const f=u.startsWith('/sfx/')?path.join(art,path.basename(u)):path.join(root,u==='/'?'index.html':u);
+const srv=http.createServer((q,r)=>{const u=q.url.split('?')[0];const f=u.startsWith('/lib/')?path.join(__dirname,'../../web/vendor/three',path.basename(u)):u.startsWith('/art/')?path.join(art,'../pics',path.basename(u)):u.startsWith('/sfx/')?path.join(art,path.basename(u)):path.join(root,u==='/'?'index.html':u);
   fs.readFile(f,(e,d)=>{ if(e){r.writeHead(404);return r.end();} r.writeHead(200,{'content-type':f.endsWith('.js')?'text/javascript':f.endsWith('.css')?'text/css':f.endsWith('.html')?'text/html':'application/octet-stream'}); r.end(d); }); });
-(async()=>{await new Promise(r=>srv.listen(0,r));const b=await chromium.launch({args:['--use-fake-device-for-media-stream','--use-fake-ui-for-media-stream']}),errs=[];
+(async()=>{await new Promise(r=>srv.listen(0,r));const b=await chromium.launch({args:['--use-fake-device-for-media-stream','--use-fake-ui-for-media-stream','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']})   /* the real 3D courtyard, as a Chromebook shows it */,errs=[];
 for(const vp of [{width:1366,height:768},{width:390,height:844}]){const p=await b.newPage({viewport:vp}), W=vp.width;p.on('pageerror',e=>errs.push(e.message));
  p.on('console',m=>{ if(m.type()==='error'&&!/Failed to load resource|ERR_|fonts/.test(m.text())) errs.push(m.text()); });
  await p.route(/fonts\.(googleapis|gstatic)/,r=>r.abort());
@@ -25,6 +25,8 @@ for(const vp of [{width:1366,height:768},{width:390,height:844}]){const p=await 
  } else {
  ok((await p.$$('.kkdock .kkplaque.kkshut')).length===4 && !(await p.$('.kkdock .first.kkshut')), W+': before his lesson the 4 side doors are shut, the gold door is not');
  ok(await p.$$eval('.kkdoors3 .kkdoor.kkshut', xs=>xs.length===4 && xs.every(x=>getComputedStyle(x).pointerEvents==='none'&&getComputedStyle(x).visibility==='hidden')) && !!(await p.$('.kkdoors3 .kkgold:not(.kkshut)')), W+': the 4 shut side doors are painting, not buttons (no locked stickers); the gold door is his one way (CLEAR, as on a phone)');
+ ok(await p.$eval('.kkdoor.kkgold', b=>{ const d=b.getBoundingClientRect(), h=b.querySelector('.kkhang').getBoundingClientRect(), cx=h.left+h.width/2; return cx>d.left && cx<d.right && h.top>d.top && h.bottom<d.bottom+4; }), W+': the gold plate hangs on the gold door itself (CLEAR-1: "Tap the gold door")');
+ ok(!(await p.$('.kktop [data-door=tour], .kktop [data-door=boys]')) && !!(await p.$('.kktop [data-door=grownups]')), W+': the top bar keeps his rank, sound and one grown-up door');
  await p.screenshot({path:out+'/path-shut-'+W+'.png'});
  }
  await KK.openDoors(p); await p.waitForTimeout(2600);
