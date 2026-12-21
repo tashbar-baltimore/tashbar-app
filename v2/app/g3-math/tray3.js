@@ -18,8 +18,8 @@
     '.t3-row b{margin-left:4px;font:900 clamp(10px,1.35vw,18px)/1 system-ui,sans-serif;color:#7a3e00;background:#ffe6a8;border-radius:8px;padding:2px 5px}' +
     '.t3-pile{position:absolute;right:2.5%;top:52%;width:14%;background:none;border:0;padding:0;cursor:pointer;animation:t3p 1.4s ease-in-out infinite}' +
     '.t3-pile img{width:100%;filter:drop-shadow(0 3px 4px rgba(0,0,0,.4))}.t3-pile span{display:block;font:800 clamp(10px,1.2vw,15px)/1.1 system-ui,sans-serif;color:#fff;text-shadow:0 0 3px #000,0 0 2px #000;text-align:center}' +
-    '.t3-ten{flex:0 0 9%;width:9%;position:relative}.t3-ten img{width:100%;aspect-ratio:1;filter:drop-shadow(0 1px 1px rgba(0,0,0,.3))}' +
-    '.t3-ten em{position:absolute;left:50%;top:55%;transform:translate(-50%,-50%);font:900 clamp(8px,1vw,13px)/1 system-ui,sans-serif;font-style:normal;color:#fff;background:rgba(122,62,0,.85);border-radius:6px;padding:1px 3px}' +
+    '.t3-ten{flex:0 0 10.4%;width:10.4%;position:relative}.t3-ten img{width:100%;aspect-ratio:1;filter:drop-shadow(0 1px 1px rgba(0,0,0,.3))}' +
+    '.t3-ten em{position:absolute;left:50%;top:88%;transform:translate(-50%,-50%);font:900 clamp(7px,.85vw,12px)/1 system-ui,sans-serif;font-style:normal;color:#fff;background:rgba(122,62,0,.85);border-radius:6px;padding:1px 3px}' +
     '@keyframes t3in{from{transform:translateX(-30px);opacity:0}to{transform:none;opacity:1}}@keyframes t3p{50%{transform:scale(1.06)}}';
     document.head.appendChild(s); };
   var rowAt = function (i, k) { k = k || 5; return [i < k ? 5 : 42, 48 + (i < k ? i : i - k) * 9.6]; };
@@ -77,6 +77,33 @@
       type(wrong ? it.n + 1 : it.n); };
     return it;
   };
+  /* SHARE: n rolls into k rows (k plates or boxes, one for each). The rows start empty; he taps a row to give it one roll, and no row may
+     get ahead of the others by more than one (one for each, round and round). When the rolls are gone, he writes how many in each row.
+     o = { k, n, say, short, why, tags (the count at each row's end) } */
+  var rowsHtml = function (cnt, tap, tags) { var h = '<div class="t3-tray"></div>';
+    cnt.forEach(function (c, i) { var p = rowAt(i), rolls = '';
+      for (var j = 0; j < c; j++) rolls += '<img src="' + ROLL + '" alt="">';
+      h += '<button class="t3-row empty' + (tap ? ' tap' : '') + '" data-t3s="' + i + '" style="left:' + p[0] + '%;top:' + p[1] + '%;' + (tap ? '' : 'pointer-events:none') + '" aria-label="plate ' + (i + 1) + '">' + rolls + (tags && c ? '<b>' + c + '</b>' : '') + '</button>'; });
+    return h; };
+  T3.showRows = function (cnt) { if (!$('#pvspots')) PV.scenePieces({ slots: [], pieces: [ROLL] }, { n: 0, gone: {}, tap: '' }); css(); $('#pvspots').innerHTML = rowsHtml(cnt, false, true); };
+  T3.share = function (o) { var k = o.k, n = o.n, q = n / k;
+    var it = { kind: 'scene', act: true, drawn: 1, mode: 'share', k: k, n: q, short: o.short, say: o.say, why: o.why };
+    it.draw = function (sc, head, finish, quiet) { var cnt = [], left = n, padOn = false; for (var i = 0; i < k; i++) cnt.push(0);
+      PV.show(sc, head + STAGE.say(it.say) + (o.show || '') + '<p class="tf-cue">Tap a plate to give it one roll.</p><div class="runline" id="rl"></div><p class="hline" id="t3q" style="font-size:24px;font-weight:800" hidden>How many on each plate?</p><div id="t3p" hidden></div>');
+      var draw = function () {
+        if (!$('#pvspots')) PV.scenePieces({ slots: [], pieces: [ROLL] }, { n: 0, gen: {}, gone: {}, tap: '' }); css();
+        $('#pvspots').innerHTML = rowsHtml(cnt, left > 0, !quiet && o.tags);
+        if ($('#pvsc')) $('#pvsc').classList.add('asking');
+        $('#rl').innerHTML = left ? left + ' rolls left' : 'The rolls are gone.';
+        $$('[data-t3s]').forEach(function (r) { r.onclick = function () { var i = +r.dataset.t3s, lo = Math.min.apply(null, cnt);
+          if (left <= 0) return; if (cnt[i] > lo) { PV.info('Give every plate one first.'); return; }
+          cnt[i]++; left--; STAGE.tone([[500 + (n - left) * 15, .05, .08, 'triangle']]); draw(); up(); }; }); };
+      var up = function () { if (padOn || left > 0) return; padOn = true; $('#t3p').hidden = false; $('#t3q').hidden = false; };
+      PV.pad($('#t3p'), function (val, el) { finish(val === q, val, el, it.why); }, 2);
+      draw(); };
+    it.auto = function (wrong) { var t = 0; while ($('[data-t3s].tap') && t < 200) { $('[data-t3s="' + (t % k) + '"]').click(); t++; }
+      String(wrong ? q + 1 : q).split('').forEach(function (d) { $('#t3p [data-k="' + d + '"]').click(); }); $('#t3p [data-k="ck"]').click(); };
+    return it; };
   /* Watch me on the tray: each step puts rows to `to` and says one short line. */
   T3.demo = function (sc, title, per, steps, end, split, unit) {
     PV.show(sc, '<p class="demo-mine">My turn. Just watch.</p>' + STAGE.say(title) + '<ol class="demo" id="dmo"></ol>');
