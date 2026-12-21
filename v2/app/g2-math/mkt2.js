@@ -79,6 +79,20 @@
     it.auto = function (wrong) { var cs = ch ? M2.up(pr) : PV.fewest(n); if (wrong && !ch) cs = cs.concat(['p']);
       cs.forEach(function (c) { $('[data-m2b="' + c + '"]').click(); }); $('#m2dn').click(); if (ch) type(wrong ? n + 1 : n); };
     return it; };
+  /* HOW MUCH LONGER, as an act: o = { a (red), b (blue), cm, say, short, why }: stretch blue (+ 1 / − 1) until it is as long as red, Done, then type how much longer red is */
+  M2.longer = function (o) { var a = o.a, b = o.b, u = o.cm ? 'cm' : 'inch', us = o.cm ? 'cm' : 'inches';
+    var it = { kind: 'scene', act: true, drawn: 1, mode: 'mkt-longer', n: a - b, say: o.say, short: o.short, why: o.why };
+    it.draw = function (sc, head, finish, quiet) { var L = b, done = false;
+      PV.show(sc, head + STAGE.say(it.say) + M2.ruler(0, a, { cm: o.cm }) + '<div id="m2b"></div><div class="hopbtns"><button class="trade" id="m2m">− 1 ' + u + '</button><button class="trade" id="m2pl">+ 1 ' + u + '</button>' +
+        '<button class="trade" id="m2dn">Done</button></div>' + padHtml('How many ' + us + ' longer is red?'));
+      var draw = function () { $('#m2b').innerHTML = M2.ruler(0, L, { cm: o.cm, color: '#2c6aad' }); };
+      $('#m2m').onclick = function () { if (done) return; L = Math.max(1, L - 1); tone(L); draw(); };
+      $('#m2pl').onclick = function () { if (done) return; L = Math.min(o.cm ? 30 : 12, L + 1); tone(L); draw(); };
+      $('#m2dn').onclick = function () { if (done) return; if (L !== a && !quiet) { PV.info(L < a ? 'Blue is still shorter. Make it as long as red.' : 'Blue is longer now. Take some back.'); return; }
+        done = true; $('#m2q').hidden = false; $('#m2p').hidden = false; PV.pad($('#m2p'), function (v, el) { finish(v === a - b, v, el, it.why); }, 2); };
+      draw(); };
+    it.auto = function (wrong) { for (var i = b; i < a; i++) $('#m2pl').click(); $('#m2dn').click(); type(wrong ? a - b + 1 : a - b); };
+    return it; };
   /* count up from a price to 100: pennies to a 5, a nickel to a 10, dimes to a quarter mark, then quarters */
   M2.up = function (pr) { var t = pr, out = [];
     while (t % 5) { out.push('p'); t++; } if (t % 10) { out.push('n'); t += 5; } while (t % 25) { out.push('d'); t += 10; } while (t < 100) { out.push('q'); t += 25; }

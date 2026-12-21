@@ -16,8 +16,8 @@
     off: function (drag) { var s = R(1, 4), n = R(2, 11 - s); return { kind: 'rmeas', start: s, n: n, nodrag: !drag, say: drag ? 'Slide the ruler. Put 0 at the start.' : 'It starts at ' + s + '. How many ' + U + ' long?', short: s + '-' + (s + n),
       why: 'It starts at ' + s + ' and ends at ' + (s + n) + '. ' + (s + n) + ' − ' + s + ' = <b>' + n + ' ' + U + '</b>.' }; },
     cut: function () { var n = R(3, 11); return { kind: 'rcut', n: n, from: 1, color: '#2c4a9a', say: 'Cut a ribbon ' + n + ' ' + U + ' long.', short: 'cut ' + n, why: 'Stretch it from 0 to ' + n + '. <b>' + n + ' ' + U + '</b>.' }; },
-    longer: function () { var a = R(6, 11), b = R(2, a - 2); return { kind: 'pad', n: a - b, max: 2, say: 'How much longer is red than blue?', short: a + ' vs ' + b,
-      show: M2.ruler(0, a, {}) + M2.ruler(0, b, { color: '#2c6aad' }), why: 'Red is ' + a + '. Blue is ' + b + '. ' + a + ' − ' + b + ' = <b>' + (a - b) + ' ' + U + '</b> longer.' }; },
+    longer: function () { var a = R(6, 11), b = R(2, a - 2); return M2.longer({ a: a, b: b, say: 'Make blue as long as red. How much longer is red?', short: a + ' vs ' + b,
+      why: 'From ' + b + ' to ' + a + ': red is <b>' + (a - b) + ' ' + U + '</b> longer.' }); },
     /* the usual mistake: he read the end number */
     oops: function () { var s = R(2, 4), n = R(3, 11 - s), e = s + n, nm = ['Dovid', 'Avi', 'Eli'][R(0, 2)];
       return { kind: 'pick', say: nm + ' says it is ' + e + ' ' + U + '. What went wrong?', show: M2.ruler(s, n, {}),
