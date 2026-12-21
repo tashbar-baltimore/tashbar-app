@@ -73,7 +73,7 @@
         var ok = pk === a.k && at === t;
         finish(ok, M(pk * a.d * at), $('#ysk'), (ok ? '' : pk !== a.k ? 'One year is ' + a.r + '% of ' + M(a.p) + '. ' : mo ? mo + ' months is ' + half(t) + ' years. ' : 'How many years? ') + it.why); };
       draw(); };
-    it.auto = function (wrong) { for (var i = 0; i < a.k + (wrong ? 1 : 0); i++) $('#ysp').click(); $('[data-tl="' + t + '"]').click(); $('#ysk').click(); };
+    it.auto = function (wrong) { for (var i = 0; i < a.k + (wrong ? (a.k < 6 ? 1 : -1) : 0); i++) $('#ysp').click(); $('[data-tl="' + t + '"]').click(); $('#ysk').click(); };
     return it; };
   /* the act: how long until it has earned G? he builds one year, then taps the year it reaches G */
   var goalAct = function (o) { o = o || {}; var a = acct2(false), t = R(2, 5), G = a.y * t;
