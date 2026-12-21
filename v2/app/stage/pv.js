@@ -284,6 +284,10 @@
     if (L.token) { document.body.classList.add('tok-pic'); PV.tok(); }
     STAGE.mount({ grower: L.grower, key: L.id });
     if (L.scene && !STAGE._sceneHook) { STAGE._sceneHook = true; var r0 = STAGE.right; STAGE.right = function () { r0.apply(STAGE, arguments); PV.sceneDraw(); }; }
+    /* F-LOOP step 4: opened by a game on its own (game-kit.js, ?sendback=<mistake>): only "learn it again", then back to the game */
+    var sb = /[?&]sendback=([^&]*)/.exec(location.search);
+    if (sb && window.parent !== window) { var sk = /[?&]sbskill=([^&]*)/.exec(location.search), sl = /[?&]sbline=([^&]*)/.exec(location.search);
+      PV.reteachFor({ mistake: decodeURIComponent(sb[1]), skill: sk ? decodeURIComponent(sk[1]) : '', line: sl ? decodeURIComponent(sl[1]).replace(/[<>]/g, '') : '' }, function () { try { window.parent.postMessage({ half: 'reteach-done' }, location.origin); } catch (e) {} }); return; }
     start();
   };
 

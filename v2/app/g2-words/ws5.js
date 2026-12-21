@@ -224,7 +224,8 @@ WSU({
 "Short i. Write <b>i</b>.",
 "Short a, e, i, o or u, then k at the end? Write <b>ck</b>."
 ],
-"end": "Short a, e, i, o or u, then k: ck. pick."
+"end": "Short a, e, i, o or u, then k: ck. pick.",
+"we": {"w": "kick", "hint": "Like pick: ck at the end."}
 }
 ],
 "who": {

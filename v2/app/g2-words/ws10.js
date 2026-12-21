@@ -194,7 +194,7 @@ WSU({
 "Write <b>p</b>.",
 "Add a silent <b>e</b>."
 ],
-"end": "The str is a three-letter blend: stripe."
+"end": "s, t, r: stripe. s, p, r: spring. s, p, l: splash."
 },
 {
 "label": "shr",
@@ -211,7 +211,7 @@ WSU({
 "Short u. Write <b>u</b>.",
 "Write <b>b</b>."
 ],
-"end": "It is sh + r: shrub."
+"end": "sh, then r: shrub. th, then r: throne."
 },
 {
 "label": "scr + tch",

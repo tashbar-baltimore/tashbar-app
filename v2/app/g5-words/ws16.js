@@ -3,7 +3,7 @@
    New rule: the soft ending /un/ can be spelled en, an, on or ain; /ul/ can be al, el or le. You cannot hear which, so look at the word and learn it.
    Helpers: a verb made from a noun often adds en (fright, frighten; length, lengthen). Builds on: Units 14-15. Engine: ../g2-words/ws-unit.js. */
 WSU({
-id: 'g5-ws16', skill: 'I can spell the end sounds ul and un.', builds: 'Units 14-15: le, al, el and er, or, ar endings', teams: 'oo|ou|ai|ng|gth|sh|ck|tz|zz',
+id: 'g5-ws16', skill: 'I can spell words that end in en, an, al, el or le.', builds: 'Units 14-15: le, al, el and er, or, ar endings', teams: 'oo|ou|ai|ng|gth|sh|ck|tz|zz',
 today: 'Spell the endings: en, an, al, el, le.',
 scene: { pic: '/pics/ws5-u16-trail.webp', alt: 'Binyamin and Tzvi hike up a mountain trail past blank wooden trail markers',
  /* the piles sit on the blank signs in the picture (one per group); he spells each word on the sign at `at`; a piece is added with each first-try right answer */
@@ -54,5 +54,5 @@ par: { who: 'Yehuda', pic: '/pics/blue-ridge-mountains.webp', alt: 'Rows of moun
 oops: { say: 'Avi spelled listen as lisen. Why is it wrong?', pic: '/pics/core-f-cast-avi.webp', alt: 'Avi',
  wrote: 'Please <b>lisen</b> when Rebbi speaks.', opts: ['Listen has a silent t.', 'Listen ends with in.', 'Listen has a double s.'], right: 0, n: 't',
  why: 'lis · ten: a silent t. <b>Listen</b>.', pay: 'Silent t!', w: 'listen' },
-done: { say: 'I can spell “ul” and “un” endings!', pic: '/pics/core-c45-p-spell.webp', alt: 'A spelling bee on a stage', home: 'Ask someone to read you 10 of the words. Spell each one.' }
+done: { say: 'I can spell en, an, al, el, le!', pic: '/pics/core-c45-p-spell.webp', alt: 'A spelling bee on a stage', home: 'Ask someone to read you 10 of the words. Spell each one.' }
 });

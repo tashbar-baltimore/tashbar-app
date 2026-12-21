@@ -3,7 +3,8 @@
    New rule: homophones sound the same but have different spellings and meanings. The sentence tells you which spelling to use.
    Memory helps: stationEry has e for envelope; stationAry has a for stAy. The sort is by meaning (person or animal / thing or place / action, idea or describing word; current is left out: it can be a thing or a flow); the real work is choosing the spelling from the sentence, the clue and the paragraph. Builds on: Grade 4 Unit 27. Engine: ../g2-words/ws-unit.js. */
 WSU({
-id: 'g5-ws22', skill: 'I can choose the right homophone.', builds: 'Level 4 Unit 27: homophones', teams: 'ee|ui|ay|ey|ai|ie|ou|er|or|ar|ll',
+id: 'g5-ws22', skill: 'I can pick the right spelling for words that sound the same.', builds: 'Level 4 Unit 27: homophones', teams: 'ee|ui|ay|ey|ai|ie|ou|er|or|ar|ll',
+today: 'Same sound, two spellings. Pick by meaning.',
 scene: { pic: '/pics/ws5-u22-seaside.webp', alt: 'Yehuda and Avrumi walk through a seaside town with a pier, a manor, a train and a sweet shop, each with a blank tag',
  /* the piles sit on the blank signs in the picture (one per group); he spells each word on the sign at `at`; a piece is added with each first-try right answer */
  places: [{ x: 14, y: 44, w: 18, h: 14 }, { x: 74, y: 28, w: 18, h: 14 }, { x: 86, y: 74, w: 18, h: 14 }],
@@ -51,5 +52,5 @@ par: { who: 'Yehuda', pic: '/pics/bakery-bread-shelves.webp', alt: 'A bakery',
 oops: { say: 'Avi wrote presents for being there. Why is it wrong?', pic: '/pics/core-f-cast-avi.webp', alt: 'Avi',
  wrote: 'We felt the rav’s <b>presents</b> in the room.', opts: ['Presents are gifts. Being there is presence.', 'Presence has a long e.', 'Presence ends with ants.'], right: 0, n: 'ence',
  why: 'Being there: <b>presence</b>.', pay: 'presence!', w: 'presence' },
-done: { say: 'I can choose the right homophone!', pic: '/pics/core-c45-p-spell.webp', alt: 'A spelling bee on a stage', home: 'Ask someone to read you 10 of the words. Spell each one.' }
+done: { say: 'I pick the spelling by its meaning!', pic: '/pics/core-c45-p-spell.webp', alt: 'A spelling bee on a stage', home: 'Ask someone to read you 10 of the words. Spell each one.' }
 });
