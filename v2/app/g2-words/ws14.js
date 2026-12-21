@@ -4,7 +4,10 @@
 WSU({
 "id": "g2-ws14",
 "skill": "I can spell long e with e, ee, ea, ie, y and ey.",
-"builds": "Units 11-13: vowel teams (ai, igh, oa)",
+"builds": "Units 11-13: long a, long i, long o (ai, igh, oa)",
+"scene": {"pic": "/pics/ws-u14-book.webp", "alt": "Chaim reads a nature book in a cozy library chair", "places": [{"x": 17, "y": 85, "w": 29, "h": 20}, {"x": 50, "y": 85, "w": 29, "h": 20}, {"x": 83, "y": 85, "w": 29, "h": 20}], "at": {"x": 20, "y": 30, "w": 34}, "grows": {"pieces": ["/pics/ws2-g-book.webp"], "size": 7, "n": 8, "at": [[6, 92, 0], [12, 95, 0], [18, 92, 0], [24, 95, 0], [30, 92, 0], [9, 87, 0], [21, 87, 0], [33, 96, 0]]}},
+"today": "Long e: ee, ea and more.",
+"reteach": {"way": "the same sound, two spellings, with pictures", "teach": [{"label": "bee", "title": "Say <em>bee</em>.", "parts": ["b", "ee"], "notes": ["b.", "ee: long e."], "end": "<b>bee</b>."}, {"label": "leaf", "title": "Say <em>leaf</em>. The same long e.", "parts": ["l", "ea", "f"], "notes": ["l.", "ea: long e too.", "f."], "end": "<b>leaf</b>. Learn which one each word uses."}]},
 "groups": [
 {
 "bin": "ee (as in see)",
@@ -185,9 +188,9 @@ WSU({
 "d"
 ],
 "notes": [
-"/n/. Write <b>n</b>.",
+"n. Write <b>n</b>.",
 "Long e. Here it is <b>ee</b>.",
-"/d/. Write <b>d</b>."
+"d. Write <b>d</b>."
 ],
 "end": "The ee says long e: need."
 },
@@ -200,9 +203,9 @@ WSU({
 "f"
 ],
 "notes": [
-"/l/. Write <b>l</b>.",
+"l. Write <b>l</b>.",
 "Long e. Here it is <b>ea</b>.",
-"/f/. Write <b>f</b>."
+"f. Write <b>f</b>."
 ],
 "end": "The ea often says long e: leaf."
 },
@@ -216,9 +219,9 @@ WSU({
 "y"
 ],
 "notes": [
-"/p/. Write <b>p</b>.",
+"p. Write <b>p</b>.",
 "Long o. Write <b>o</b>.",
-"/n/. Write <b>n</b>.",
+"n. Write <b>n</b>.",
 "Long e at the end of a two-part word? Often <b>y</b>."
 ],
 "end": "The y at the end of a two-part word often says long e: pony."

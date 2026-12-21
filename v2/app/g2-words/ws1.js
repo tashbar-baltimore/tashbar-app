@@ -10,6 +10,7 @@ WSU({
  "at": { "x": 66, "y": 83, "w": 38 },
  "grows": { "pieces": ["/pics/ws2-g-fish.webp"], "size": 4, "n": 10, "path": [[56, 50], [79, 60], 0],
   "at": [[56, 53, 0], [70, 58, 0], [77, 51, 0], [61, 61, 0], [74, 63, 0], [65, 52, 0], [55, 59, 0], [68, 63, 0], [79, 57, 0], [60, 56, 0]] } },
+"today": "Listen to the middle: a or i?",
 "reteach": { "way": "hear the middle sound with a picture: apple for short a, igloo for short i",
  "teach": [
   { "label": "apple", "title": "Say <em>apple</em>. Hear a? Now say <em>had</em>.", "parts": ["h", "a", "d"], "notes": ["h: <b>h</b>.", "The middle: a, like apple. <b>a</b>.", "d: <b>d</b>."], "end": "h-a-d: <b>had</b>. The middle is a." },

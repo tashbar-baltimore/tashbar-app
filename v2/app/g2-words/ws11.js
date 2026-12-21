@@ -5,6 +5,9 @@ WSU({
 "id": "g2-ws11",
 "skill": "I can spell long a with ai, ay, ea, eigh and ey.",
 "builds": "Unit 4: long a with a silent e (cake)",
+"scene": {"pic": "/pics/ws-u11-train.webp", "alt": "Naftali with a suitcase and Zaidy wait on a country platform as a steam train comes in", "places": [{"x": 17, "y": 85, "w": 29, "h": 20}, {"x": 50, "y": 85, "w": 29, "h": 20}, {"x": 83, "y": 85, "w": 29, "h": 20}], "at": {"x": 22, "y": 15, "w": 36}, "grows": {"pieces": ["/pics/ws2-g-suitcase.webp"], "size": 6, "n": 10, "at": [[46, 90, 0], [52, 93, 0], [58, 90, 0], [44, 96, 0], [50, 97, 0], [56, 96, 0], [93, 90, 0], [97, 94, 0], [62, 95, 0], [40, 93, 0]]}},
+"today": "Long a: ai inside, ay at the end.",
+"reteach": {"way": "where the sound is: inside or at the end", "teach": [{"label": "rain", "title": "Say <em>rain</em>. Long a is inside.", "parts": ["r", "ai", "n"], "notes": ["r.", "ai: long a inside.", "n."], "end": "<b>rain</b>."}, {"label": "stay", "title": "Say <em>stay</em>. Long a is at the end.", "parts": ["s", "t", "ay"], "notes": ["s.", "t.", "ay: long a at the end."], "end": "<b>stay</b>."}]},
 "groups": [
 {
 "bin": "ai (as in rain)",
@@ -181,9 +184,9 @@ WSU({
 "l"
 ],
 "notes": [
-"/n/. Write <b>n</b>.",
+"n. Write <b>n</b>.",
 "Long a in the middle? Often <b>ai</b>.",
-"/l/. Write <b>l</b>."
+"l. Write <b>l</b>."
 ],
 "end": "The ai is often in the middle: nail. The ay is often at the end: hay."
 },
@@ -196,8 +199,8 @@ WSU({
 "ay"
 ],
 "notes": [
-"/s/. Write <b>s</b>.",
-"/t/. Write <b>t</b>.",
+"s. Write <b>s</b>.",
+"t. Write <b>t</b>.",
 "Long a at the end? Most often <b>ay</b>."
 ],
 "end": "Long a at the end is most often ay: stay."
@@ -210,7 +213,7 @@ WSU({
 "eigh"
 ],
 "notes": [
-"/w/. Write <b>w</b>.",
+"w. Write <b>w</b>.",
 "Long a here is spelled <b>eigh</b>. Learn it by heart."
 ],
 "end": "Weigh: long a spelled eigh."

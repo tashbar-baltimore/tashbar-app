@@ -5,10 +5,13 @@
    Engine: ws-unit.js. Code: WS.G2.U22. */
 WSU({
 "id": "g2-ws22",
-"skill": "I can spell /oi/ with oi and oy.",
+"skill": "I can spell the sound in boy with oi and oy.",
 "builds": "Unit 21: ou and ow (cloud, crown)",
+"scene": {"pic": "/pics/ws-u22-soil.webp", "alt": "Avi kneels in garden soil with a trowel and holds up a shiny old coin", "places": [{"x": 16, "y": 25, "w": 28, "h": 20}, {"x": 16, "y": 75, "w": 28, "h": 20}], "at": {"x": 22, "y": 45, "w": 34}, "grows": {"pieces": ["/pics/ws-w-coin.webp"], "size": 3, "n": 10, "at": [[60, 88, 0], [64, 92, 0], [68, 88, 0], [72, 92, 0], [76, 88, 0], [80, 92, 0], [62, 96, 0], [70, 96, 0], [78, 96, 0], [66, 84, 0]]}},
+"today": "The sound in boy: oi inside, oy at the end.",
+"reteach": {"way": "where the sound is", "teach": [{"label": "coin", "title": "Say <em>coin</em>. Inside.", "parts": ["c", "oi", "n"], "notes": ["c.", "oi inside.", "n."], "end": "<b>coin</b>."}, {"label": "toy", "title": "Say <em>toy</em>. At the end.", "parts": ["t", "oy"], "notes": ["t.", "oy at the end."], "end": "<b>toy</b>."}]},
 "say": {
-"noise": "n · oi · s · e (the s says /z/, the e is silent)"
+"noise": "n · oi · s · e (the s says z, the e is silent)"
 },
 "groups": [
 {
@@ -164,7 +167,7 @@ WSU({
 "hookb": {
 "kind": "pick",
 "say": "Which word has oi?",
-"show": "<p class=\"spsent\">/oi/ with <b>oi</b>, as in coin.</p>",
+"show": "<p class=\"spsent\">oi with <b>oi</b>, as in coin.</p>",
 "opts": [
 "soil",
 "joy"
@@ -184,11 +187,11 @@ WSU({
 "n"
 ],
 "notes": [
-"/k/. Write <b>c</b>.",
-"/oi/ in the middle. In coin it is <b>oi</b>.",
-"/n/. Write <b>n</b>."
+"k. Write <b>c</b>.",
+"oi in the middle. In coin it is <b>oi</b>.",
+"n. Write <b>n</b>."
 ],
-"end": "In the middle, /oi/ is often oi: coin."
+"end": "In the middle, oi is often oi: coin."
 },
 {
 "label": "oy",
@@ -198,10 +201,10 @@ WSU({
 "oy"
 ],
 "notes": [
-"/t/. Write <b>t</b>.",
-"/oi/ at the end. It is <b>oy</b>."
+"t. Write <b>t</b>.",
+"oi at the end. It is <b>oy</b>."
 ],
-"end": "At the end, /oi/ is oy: toy."
+"end": "At the end, oi is oy: toy."
 },
 {
 "label": "oi",
@@ -213,12 +216,12 @@ WSU({
 "t"
 ],
 "notes": [
-"/m/. Write <b>m</b>.",
-"/oi/. In moist it is <b>oi</b>.",
-"/s/. Write <b>s</b>.",
-"/t/. Write <b>t</b>."
+"m. Write <b>m</b>.",
+"oi. In moist it is <b>oi</b>.",
+"s. Write <b>s</b>.",
+"t. Write <b>t</b>."
 ],
-"end": "In moist, oi says /oi/."
+"end": "In moist, oi says oi."
 }
 ],
 "who": {
@@ -239,7 +242,7 @@ WSU({
 ],
 "c": "jooy",
 "right": 0,
-"why": "At the end, /oi/ is <b>oy</b>: j · oy.",
+"why": "At the end, oi is <b>oy</b>: j · oy.",
 "pay": "Avi wrote oy!",
 "hint": "The sound is at the end."
 },
@@ -285,7 +288,7 @@ WSU({
 "alt": "Dovid",
 "wrote": "Do not <b>poynt</b> at people.",
 "opts": [
-"Inside a word, /oi/ is often oi.",
+"Inside a word, oi is often oi.",
 "He left out the t.",
 "Point has two n's."
 ],

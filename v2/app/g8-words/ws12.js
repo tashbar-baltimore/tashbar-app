@@ -9,6 +9,7 @@ scene: { pic: '/pics/ws6-sc-print.webp', alt: 'The print room: a type case, a pr
  places: [ { x: 37, y: 5, w: 16, h: 12, top: true }, { x: 55, y: 5, w: 16, h: 12, top: true }, { x: 73, y: 5, w: 16, h: 12, top: true }, { x: 90, y: 5, w: 16, h: 12, top: true } ],
  at: { x: 48, y: 85, w: 36 },
  grows: { pieces: ['/pics/ws6-cut-type.webp'], size: 6, n: 12, path: [[30,60],[70,60],0] } },
+shufPicks: true,
 guide: '/pics/guide-m68-gavriel-talk.webp',
 cast: [ { name: 'Benny', pic: '/pics/ws6-cast-benny.webp' } ],
 id: 'g8-ws12', skill: 'I can add an ending: drop, keep, double or change y to i.', builds: 'Unit 11: words people often misspell', teams: 'ing|ful|ment|able|ness|ed|ly|al',
@@ -57,7 +58,7 @@ par: { who: 'Benny', pic: '/pics/ws6-sc-print.webp', alt: 'The print room: a typ
  text: 'This is the last edition of the year. We are hopeing it is our best. Everyone studyed hard for it. Akiva prefered the big headline. Yoni carryed the pages to the print room. The begining of the paper has a happy story. One mistake was very noticable, so we fixed it.',
  fix: [['hopeing', 'hoping'], ['studyed', 'studied'], ['prefered', 'preferred'], ['carryed', 'carried'], ['begining', 'beginning'], ['noticable', 'noticeable']] },
 oops: { say: 'Yoni spelled arrival as arriveal. Why is it wrong?', pic: '/pics/ws6-cast-yoni.webp', alt: 'Yoni',
- wrote: 'We waited for the <b>arriveal</b> of the train.', opts: ['Al starts with a vowel: drop the e.', 'Arrival keeps the e.', 'Arrival doubles the v.'], right: 0, n: 'al',
+ wrote: 'We waited for the <b>arriveal</b> of the train.', opts: ['Al starts with a vowel: drop the e.', 'Al starts with a vowel: keep the e.', 'Double the v: arrivval.'], right: 0, n: 'al',
  why: 'arrive + al: <b>arrival</b>.', pay: 'Drop the e!', w: 'arrival' },
 done: { say: 'I can add an ending by the rules!', pic: '/pics/ws6-sc-print.webp', alt: 'The print room: a type case, a press, and three blank plaques on the wall', home: 'Add ing to hope, hop and carry. Spell each one.' }
 });

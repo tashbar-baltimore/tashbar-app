@@ -48,7 +48,24 @@
         r('K-R9', 'Blend s a t p', 'k-read/r9', 'K ABC Unit 2'), r('K-R10', 'The sound i', 'k-read/r10', 'K ABC Unit 3: i'),
         r('K-R11', 'The sound n', 'k-read/r11', 'K ABC Unit 3: n'), r('K-R12', 'The sound m', 'k-read/r12', 'K ABC Unit 3: m'),
         r('K-R13', 'The sound d', 'k-read/r13', 'K ABC Unit 3: d'), r('K-R14', 'Sound boxes', 'k-read/r14', 'K ABC Unit 3'),
-        r('K-R15', 'Review A', 'k-read/r15', 'K ABC Review A')
+        r('K-R15', 'Review A', 'k-read/r15', 'K ABC Review A'),
+        r('K-R16', 'The sound g', 'k-read/r16', 'K ABC Unit 4: g'),
+        r('K-R17', 'The sound o', 'k-read/r17', 'K ABC Unit 4: o'),
+        r('K-R18', 'The sound c', 'k-read/r18', 'K ABC Unit 4: c'),
+        r('K-R19', 'The sound k', 'k-read/r19', 'K ABC Unit 4: k'),
+        r('K-R20', 'The sound e', 'k-read/r20', 'K ABC Unit 4: e'),
+        r('K-R21', 'The sound u', 'k-read/r21', null),
+        r('K-R22', 'The sound r', 'k-read/r22', null),
+        r('K-R23', 'The sound h', 'k-read/r23', null),
+        r('K-R24', 'The sound b', 'k-read/r24', null),
+        r('K-R25', 'The sound f', 'k-read/r25', null),
+        r('K-R26', 'The sound l', 'k-read/r26', null),
+        r('K-R27', 'The sound j', 'k-read/r27', null),
+        r('K-R28', 'The sound v', 'k-read/r28', null),
+        r('K-R29', 'The sound w', 'k-read/r29', null),
+        r('K-R30', 'The sound y', 'k-read/r30', null),
+        r('K-R31', 'The sound z', 'k-read/r31', null),
+        r('K-R32', 'Review B: x and qu', 'k-read/r32', null)
       ],
       Kriyah: 'kingdom'
     },
@@ -61,7 +78,7 @@
         ['coins', 'Pennies, nickels, dimes'], ['meas', 'Measure with cubes'], ['shp', 'Shape rules'], ['half', 'Halves and quarters'], ['graph', 'Picture graphs'], ['frev', 'Add and take away review']
       ].map(function (x, i) { return r('G1-M' + (i + 1), x[1], 'g1-math/' + x[0], null); }),
       English: ['ws1', 'ws2', 'ws3', 'ws4', 'ws5', 'ws5b', 'ws6', 'ws7', 'ws8', 'ws8b', 'ws8c', 'ws9', 'ws9b', 'ws10', 'ws11', 'ws12', 'ws13', 'ws14', 'ws15', 'ws16', 'ws16b']
-        .map(function (w, i) { return r('G1-R' + (i + 1), 'Word Study ' + w.slice(2), 'g1-words/' + w, 'Snowline'); }),
+        .map(function (w, i) { return r('G1-R' + (i + 1), 'Word Study ' + w.slice(2), 'g1-words/' + w, 'Snowline'); }).concat([r('G1-R22', 'Two-part words', 'g1-words/parts', null), r('G1-R23', 'Word endings', 'g1-words/ends', null)]),
       Kriyah: 'kingdom'
     }
   };

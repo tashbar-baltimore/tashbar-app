@@ -5,6 +5,9 @@ WSU({
 "id": "g2-ws15",
 "skill": "I can spell long u with u_e, u, ew and ue.",
 "builds": "Unit 7: long u with a silent e (mule)",
+"scene": {"pic": "/pics/ws-u15-canteen.webp", "alt": "Naftali points at a picture menu at the school canteen counter", "places": [{"x": 17, "y": 85, "w": 29, "h": 20}, {"x": 50, "y": 85, "w": 29, "h": 20}, {"x": 83, "y": 85, "w": 29, "h": 20}], "at": {"x": 68, "y": 84, "w": 36}, "grows": {"pieces": ["/pics/ws2-g-juice.webp"], "size": 5, "n": 8, "at": [[48, 60, 0], [55, 60, 0], [62, 60, 0], [69, 60, 0], [76, 60, 0], [83, 60, 0], [90, 60, 0], [97, 60, 0]]}},
+"today": "Long u: u_e, u, ew and ue.",
+"reteach": {"way": "where the sound is", "teach": [{"label": "cute", "title": "Say <em>cute</em>.", "parts": ["c", "u", "t", "e"], "notes": ["c.", "u says its name.", "t.", "e at the end."], "end": "<b>cute</b>."}, {"label": "few", "title": "Say <em>few</em>. Long u at the end.", "parts": ["f", "ew"], "notes": ["f.", "ew: long u at the end."], "end": "<b>few</b>."}]},
 "groups": [
 {
 "bin": "u_e (as in fuse)",
@@ -182,9 +185,9 @@ WSU({
 "e"
 ],
 "notes": [
-"/k/. Write <b>c</b>.",
+"k. Write <b>c</b>.",
 "Long u. Write <b>u</b>.",
-"/b/. Write <b>b</b>.",
+"b. Write <b>b</b>.",
 "Add a silent <b>e</b>."
 ],
 "end": "Silent e: cube."
@@ -197,7 +200,7 @@ WSU({
 "ew"
 ],
 "notes": [
-"/f/. Write <b>f</b>.",
+"f. Write <b>f</b>.",
 "Long u at the end? Often <b>ew</b>. Sometimes <b>ue</b>: cues."
 ],
 "end": "The ew is often at the end: few."
@@ -213,11 +216,11 @@ WSU({
 "c"
 ],
 "notes": [
-"/m/. Write <b>m</b>.",
+"m. Write <b>m</b>.",
 "Long u at the end of a part: just <b>u</b>.",
-"/z/. Write <b>s</b>.",
+"z. Write <b>s</b>.",
 "Short i. Write <b>i</b>.",
-"/k/ at the end of a two-part word: often <b>c</b>."
+"k at the end of a two-part word: often <b>c</b>."
 ],
 "end": "In mu · sic, u alone says long u."
 }

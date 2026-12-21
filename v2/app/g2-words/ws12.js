@@ -5,6 +5,9 @@ WSU({
 "id": "g2-ws12",
 "skill": "I can spell long i with i, y, igh and ie.",
 "builds": "Unit 5: long i with a silent e (kite)",
+"scene": {"pic": "/pics/ws-u12-hike.webp", "alt": "Avi ties his boots on a mountain trail; Chaim points at snowy peaks", "places": [{"x": 17, "y": 85, "w": 29, "h": 20}, {"x": 50, "y": 85, "w": 29, "h": 20}, {"x": 83, "y": 85, "w": 29, "h": 20}], "at": {"x": 24, "y": 13, "w": 36}, "grows": {"pieces": ["/pics/ws2-g-cairn.webp"], "size": 5, "n": 10, "at": [[8, 90, 0], [16, 86, 0], [24, 82, 0], [32, 78, 0], [40, 74, 0], [12, 96, 0], [22, 93, 0], [32, 90, 0], [44, 86, 0], [4, 82, 0]]}},
+"today": "Long i: igh, y and ie.",
+"reteach": {"way": "where the sound is", "teach": [{"label": "cry", "title": "Say <em>cry</em>. Long i at the end of a short word.", "parts": ["c", "r", "y"], "notes": ["c.", "r.", "y says long i."], "end": "<b>cry</b>."}, {"label": "light", "title": "Say <em>light</em>. Long i inside.", "parts": ["l", "igh", "t"], "notes": ["l.", "igh: three letters, long i.", "t."], "end": "<b>light</b>."}]},
 "groups": [
 {
 "bin": "igh (as in night)",
@@ -176,9 +179,9 @@ WSU({
 "t"
 ],
 "notes": [
-"/l/. Write <b>l</b>.",
+"l. Write <b>l</b>.",
 "Long i, then t? Often <b>igh</b>.",
-"/t/. Write <b>t</b>."
+"t. Write <b>t</b>."
 ],
 "end": "The igh says long i: light."
 },
@@ -191,8 +194,8 @@ WSU({
 "y"
 ],
 "notes": [
-"/d/. Write <b>d</b>.",
-"/r/. Write <b>r</b>.",
+"d. Write <b>d</b>.",
+"r. Write <b>r</b>.",
 "Long i at the end? Often <b>y</b>."
 ],
 "end": "The y at the end often says long i: dry, my."
@@ -207,10 +210,10 @@ WSU({
 "d"
 ],
 "notes": [
-"/w/. Write <b>w</b>.",
+"w. Write <b>w</b>.",
 "Long i before ld or nd? Just <b>i</b>.",
-"/l/. Write <b>l</b>.",
-"/d/. Write <b>d</b>."
+"l. Write <b>l</b>.",
+"d. Write <b>d</b>."
 ],
 "end": "Before ld or nd, i often says long i: wild, mind. (Not in wind, the air.)"
 }

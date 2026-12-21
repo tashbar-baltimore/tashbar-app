@@ -9,6 +9,7 @@ scene: { pic: '/pics/ws6-sc-layout.webp', alt: 'The layout table: a big page wit
  at: { x: 78, y: 9, w: 28 },
  grows: { pieces: ['/pics/ws6-cut-photo.webp'], size: 6, n: 12, path: [[12,96],[88,96],0] } },
 cast: [ { name: 'Yoni', pic: '/pics/ws6-cast-yoni.webp' } ],
+shufPicks: true,
 guide: '/pics/guide-m68-gavriel-talk.webp',
 id: 'g7-ws10', skill: 'I can choose than or then, lose or loose.', builds: 'Unit 9: affect, effect, accept, except', teams: 'th|oo|ie|ui',
 say: { lose: 'lose: one o, says looz', losing: 'losing: lose, drop the e, add ing', loosen: 'loosen: loose, make it less tight', loosened: 'loosened: made less tight',
@@ -46,11 +47,11 @@ who: { kind: 'who', say: 'Which word fits? Who’s right?', show: '<p class="sps
  opts: [ { name: 'Benny', pic: '/pics/ws6-cast-benny.webp', say: 'then' }, { name: 'Eli', pic: '/pics/ws6-cast-eli.webp', say: 'than' } ], right: 0, c: 'thenn',
  why: 'It tells when, next: <b>then</b>.', pay: 'Benny read the sentence!', hint: 'Does it compare, or tell when?' },
 we3: { w: 'quieter', hint: 'Quiet, then er. With less noise.' },
-par: { who: 'Ezra', pic: '/pics/ws6-sc-layout.webp', alt: 'The layout table: a big page with four blank columns',
+par: { who: 'Ezra', pic: '/pics/library-bookshelves-lamps.webp', alt: 'Long shelves full of books in a library, with lamps hanging above',
  text: 'We went to the library. It was very quite. First I found a book, than I sat down. The book was bigger then my bag. My shoe lace was lose, so I tied it. I did not want to loose my place. The room got quietter at noon.',
  fix: [['quite', 'quiet'], ['than', 'then'], ['then', 'than'], ['lose', 'loose'], ['loose', 'lose'], ['quietter', 'quieter']] },
 oops: { say: 'Akiva wrote then to compare. Why is it wrong?', pic: '/pics/ws6-cast-akiva.webp', alt: 'Akiva',
- wrote: 'Benny is taller <b>then</b> Eli.', opts: ['To compare, use than with a.', 'Than has two n’s.', 'Then starts with d.'], right: 0, n: 'a',
+ wrote: 'Benny is taller <b>then</b> Eli.', opts: ['To compare, use than with a.', 'To compare, use then: bigger then.', 'Than and then mean the same.'], right: 0, n: 'a',
  why: 'To compare: <b>than</b>.', pay: 'than!', w: 'than' },
 done: { say: 'I can choose than or then!', pic: '/pics/ws6-sc-layout.webp', alt: 'The layout table: a big page with four blank columns', home: 'Say one sentence with than and one with then.' }
 });

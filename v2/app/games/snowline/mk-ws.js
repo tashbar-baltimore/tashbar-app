@@ -17,6 +17,8 @@ const OWNFIT = { 'G5U20:reluctance': 'distance', 'G5U20:hesitance': 'ambulance',
 /* WS7: a level's example that would show the answer before he skis (the lesson's example is a word of one pile) */
 const EXID = { G8U6: 'Say the word. Listen for the sh sound at the end.' };
 const BLOCK = {
+  /* WS4 content review of Level 4 Units 2-14: a second word also fits */
+  'G4U4:fit:pry': 'prize also fits (prize the lid open)', 'G4U4:fit:smile': 'child also fits', 'G4U7:fit:touch': 'snatch also fits', 'G4U9:fit:torch': 'dart also fits', 'G4U2:fit:slate': 'clay also fits (clay roofs)', 'G4U10:fit:hardly': 'gladly nearly fits',
   'G4U26:fit:dragon': 'raisin also fits (The story had a raisin in it)',   /* WS4 review 4 */
   /* WS7 review 2 MUST 1: classify also fits 'put into groups'; identify nearly fits 'point it out'; soft second answers from review 1 */
   'G7U12:fit:musician': 'physician also fits', 'G5U19:fit:searcher': 'rancher also fits', 'G8U9:fit:laboratory': 'library also fits', 'G5U20:fit:hesitance': 'persistence nearly fits',
@@ -35,6 +37,8 @@ const BLOCK = {
   'G7U4:fit:autograph': 'photograph also fits', 'G7U4:fit:photograph': 'autograph also fits', 'G7U7:fit:sanity': 'serenity also fits', 'G7U10:fit:loosen': 'loose is a verb too', 'G7U10:sort:quite': 'quite is not plainly a describing word',
   /* WS7: words not for our boys' cards (violence); told the lesson owner (WS6) */
   'G7U6:read:bomb': 'a weapon word', 'G7U6:sort:bomb': 'a weapon word', 'G7U6:fit:bomb': 'a weapon word', 'G7U3:read:sword': 'a weapon word', 'G7U11:read:sword': 'a weapon word', 'G7U6:read:sword': 'a weapon word', 'G7U6:sort:sword': 'a weapon word',
+  /* WS3 answer-key read (2026-12-21, Level 3): a wrong gate also makes a good sentence */
+  'G3U14:fit:dishes': 'We wash the cups after supper also fits', 'G3U14:fit:glasses': 'Zaidy wears hats nearly fits', 'G3U26:fit:pilot': 'The hero flies the plane also fits', 'G3U22:fit:redo': 'I will undo my page nearly fits',
   /* J4 fresh review 3 (2026-12-18): a decoy also fits */
   'WS28:fit:mid': 'The middle part of the day is noon also fits',
   'G4U25:fit:tickle': 'Don\u2019t trouble me! also fits',
@@ -199,7 +203,7 @@ const missAt = (w, say) => { const m = /^([a-z]+) \+ ([a-z]+)$/.exec(String(say 
 const NOFIT = { G5U28: 'every word of the unit describes, so the other gates fit the sentence too' };
 /* J4 review 1: a sort ask that must match its gates */
 const SORTSAY = { G5U9: 'Which short ending does it have?' };
-const RULEX = { WS21: 'ou and ow can say the same sound. Picture the word you know.', WS22: 'In the middle, it is oi. At the end, it is oy.', G4U21: 'Look in the middle. Two of the same letter side by side is a double.', G5U20: 'ance and ence sound the same. Know a word with ant? Use ance (distant, distance). With ent? Use ence (absent, absence).', WS24: 'aw is often at the end. au is in the middle. all and alk are whole word parts.', G4U13: 'c before e, i or y says s. After a short vowel, use dge. Else, ge.', G5U5: 'er, ir, ur, or and ear can all say er. After w, it is often or.', G4U27: 'Read the meaning. Is it a person, an object, or something else?', G5U16: 'en, an, on, ain, al, el and le can sound the same at the end. Picture the word you know.', G4U11: 'er, ir and ur all say er. Picture the word. Which one did you see?', WS20: 'air, are and ear can all say air. Picture the word you know.', G5U9: 'n\u2019t is not. \u2019ve is have. \u2019ll is will. \u2019re is are.' };
+const RULEX = { WS21: 'ou and ow can say the same sound. Picture the word you know.', WS22: 'In the middle, it is oi. At the end, it is oy.', G4U21: 'Look in the middle. Two of the same letter side by side is a double.', G5U20: 'ance and ence sound the same. Know a word with ant? Use ance (distant, distance). With ent? Use ence (absent, absence).', WS24: 'aw is often at the end. au is in the middle. all and alk are whole word parts.', G4U13: 'c before e, i or y says s. After a short vowel, use dge. After a long vowel, use ge.', G5U5: 'er, ir, ur, or and ear can all say er. After w, it is often or.', G4U27: 'Read the meaning. Is it a person, an object, or something else?', G5U16: 'en, an, on, ain, al, el and le can sound the same at the end. Picture the word you know.', G4U11: 'er, ir and ur all say er. Picture the word. Which one did you see?', WS20: 'air, are and ear can all say air. Picture the word you know.', G5U9: 'n\u2019t is not. \u2019ve is have. \u2019ll is will. \u2019re is are.' };
 const NOSORT = { G4U15: 'over or not is not the skill: the gates show the word and two misspellings at the join (SPELLGATE)', G5U22: 'meaning piles of sound-alike words: waste, poll, presents and counsel are each a thing and an action',  G5U18: 'first or last part loud: contest, present, desert ... are each said both ways' };
 const SAME = {}; HOMO.forEach((g) => g.forEach((w) => { SAME[w] = (SAME[w] || []).concat(g.filter((x) => x !== w)); }));
 const NOWORD = { bomb: 'a weapon word (WS7 answer-key read; the Level 7 Unit 6 lesson owner is told)' };   /* never on a card, not even as a wrong gate */
@@ -208,7 +212,7 @@ const clean = (w) => { const t = String(w).trim().replace(/'/g, '\u2019'); if (N
 const LABEL = {   /* J4 review 1: a gate label he can read at speed (12 letters or so); the lesson's full words are said and shown as Remember (tapSay) */
   'a and silent e': 'a_e', 'i and silent e': 'i_e', 'o or e with silent e': 'o_e/e_e', 'o and silent e': 'o_e', '/er/ at the end': 'er (end)',
   'ey at the end': 'ey (end)', 'y or i alone': 'y/i', 'eigh, ey or a': 'eigh/ey/a', 'ch (no t)': 'ch', 'th, wh or ng': 'th/wh/ng',
-  'a suffix that makes a thing': 'a thing', 'a suffix that makes a describing word': 'describing', 'a suffix that tells how': 'tells how',
+  'a suffix that makes a thing': 'a thing', 'an ending that names a thing': 'a thing', 'eigh, ey, or a': 'eigh/ey/a', 'an ending that describes': 'describing', 'an ending that tells how': 'tells how', 'a suffix that makes a describing word': 'describing', 'a suffix that tells how': 'tells how',
   'c that says /s/': 'soft c', 'short a or e': 'short a or e', 'short o or u': 'short o or u', 'mb, bt or sw': 'mb, bt, sw',   /* J4 review 3 SMALL 10: words he reads, no slashes */ 'ge, no d before it': 'ge', 'just s added': '+ s', 'just es added': '+ es', 'y changed to i': 'y to i',
   'when, where or how': 'when/where', 'a doubled letter': 'double it', 'a doubled last letter': 'double it', 'a dropped e': 'drop the e', 'just added': 'just add', 'nothing changed': 'no change',
   'oo like moon': 'oo (moon)', 'ew, u or ui': 'ew/u/ui', 'oo like book': 'oo (book)', 'oo as in book': 'oo (book)',

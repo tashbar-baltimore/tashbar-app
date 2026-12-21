@@ -4,7 +4,10 @@
 WSU({
 "id": "g2-ws9",
 "skill": "I can spell words with ch, tch, sh, th, ph, ng and wh.",
-"builds": "Unit 3: two letters side by side (blends)",
+"builds": "Unit 3: blends, two sounds side by side",
+"scene": {"pic": "/pics/ws-u09-sandwich.webp", "alt": "Dovid chops a tomato while Abba lays cheese on bread", "places": [{"x": 17, "y": 85, "w": 29, "h": 20}, {"x": 50, "y": 85, "w": 29, "h": 20}, {"x": 83, "y": 85, "w": 29, "h": 20}], "at": {"x": 30, "y": 84, "w": 30}, "grows": {"pieces": ["/pics/ws2-g-bread.webp", "/pics/ws2-g-cheese.webp", "/pics/ws2-g-tomato.webp"], "size": 10, "n": 9, "at": [[72, 84, 0], [72, 82, 0], [72, 80, 0], [72, 78, 0], [72, 76, 0], [72, 74, 0], [72, 72, 0], [72, 70, 0], [72, 68, 0]]}},
+"today": "Two letters, one sound: sh, ch, th.",
+"reteach": {"way": "two letters, one sound, in one box", "teach": [{"label": "shape", "title": "Say <em>shape</em>. Four sounds.", "parts": ["sh", "a", "p", "e"], "notes": ["sh: two letters, one sound.", "a says its name.", "p.", "e."], "end": "<b>shape</b>."}, {"label": "catch", "title": "Say <em>catch</em>.", "parts": ["c", "a", "tch"], "notes": ["c.", "a, like apple.", "ch after a short a: tch."], "end": "<b>catch</b>."}]},
 "groups": [
 {
 "bin": "sh, ch, tch",
@@ -156,7 +159,7 @@ WSU({
 {"text": "I like <b>chips</b>.", "pic": "/pics/px-chips-bowl.webp", "alt": "Ridged potato chips in a white bowl, on a white background"},
 {"text": "The <b>phone</b> rang.", "pic": "/pics/ws-w-phone.webp", "alt": "An old-style home telephone"}
 ],
-"point": "In <b>chips</b>, c and h make one sound. In <b>phone</b>, p and h make the sound /f/."
+"point": "In <b>chips</b>, c and h make one sound. In <b>phone</b>, p and h make the sound f."
 },
 "hookb": {
 "kind": "pick",
@@ -181,9 +184,9 @@ WSU({
 "n"
 ],
 "notes": [
-"/th/. Two letters, one sound. Write <b>th</b>.",
+"th. Two letters, one sound. Write <b>th</b>.",
 "Short i. Write <b>i</b>.",
-"/n/. Write <b>n</b>."
+"n. Write <b>n</b>."
 ],
 "end": "The th is a team: thin."
 },
@@ -196,11 +199,11 @@ WSU({
 "tch"
 ],
 "notes": [
-"/k/. Write <b>c</b>.",
+"k. Write <b>c</b>.",
 "Short a. Write <b>a</b>.",
-"Short vowel, then /ch/ at the end? Often <b>tch</b>."
+"Short a, e, i, o or u, then ch at the end? Often <b>tch</b>."
 ],
-"end": "After a short vowel, /ch/ is often tch: catch. (much, rich: ch.)"
+"end": "After short a, e, i, o or u, ch is often tch: catch. (much, rich: ch.)"
 },
 {
 "label": "ph, ng",
@@ -212,12 +215,12 @@ WSU({
 "e"
 ],
 "notes": [
-"/f/. Here, <b>ph</b> says /f/.",
+"f. Here, <b>ph</b> says f.",
 "Long o. Write <b>o</b>.",
-"/n/. Write <b>n</b>.",
+"n. Write <b>n</b>.",
 "Add a silent <b>e</b>. It makes o say its name."
 ],
-"end": "The ph says /f/: phone."
+"end": "The ph says f: phone."
 }
 ],
 "who": {
@@ -238,9 +241,9 @@ WSU({
 ],
 "c": "kach",
 "right": 0,
-"why": "After short a, /ch/ at the end is <b>tch</b>. <b>catch</b>.",
+"why": "After short a, ch at the end is <b>tch</b>. <b>catch</b>.",
 "pay": "Chaim used the tch rule!",
-"hint": "Short vowel, then /ch/: often tch."
+"hint": "Short a, e, i, o or u, then ch: often tch."
 },
 "we3": {
 "w": "bring",
@@ -284,13 +287,13 @@ WSU({
 "alt": "Avi",
 "wrote": "Ring me on your <b>fone</b>.",
 "opts": [
-"In phone, ph says /f/.",
+"In phone, ph says f.",
 "He left out the e at the end.",
 "Phone needs two n's."
 ],
 "right": 0,
 "n": "ph",
-"why": "In <b>phone</b>, the /f/ sound is spelled <b>ph</b>.",
+"why": "In <b>phone</b>, the f sound is spelled <b>ph</b>.",
 "pay": "Phone has ph!",
 "w": "phone"
 },

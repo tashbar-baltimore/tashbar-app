@@ -1,10 +1,14 @@
-/* v2/app/g2-words/ws10.js: Grade 2 Word Study, Unit 10 (Three-letter blends).
+/* PLAIN-WORDS-TAUGHT: blend (taught in Unit 3; Watch me here shows s-t-r side by side)
+   v2/app/g2-words/ws10.js: Grade 2 Word Study, Unit 10 (Three-letter blends).
    SOURCE: Mrs. Khaver's Grade 2 spelling book, Unit 10: her word list, review and heart words, word sort, rhymes, meanings, sentences, proofread paragraph and spelling test.
    Changes from the book: boys' names; Ima/Abba in sentences. Builds on: Unit 3: two-letter blends; Unit 9: letter teams. Engine: ws-unit.js. */
 WSU({
 "id": "g2-ws10",
 "skill": "I can spell words with three-letter blends.",
 "builds": "Unit 3: two-letter blends",
+"scene": {"pic": "/pics/ws-u10-skunk.webp", "alt": "A skunk family sniffs under a flowering bush at night", "places": [{"x": 17, "y": 85, "w": 29, "h": 20}, {"x": 50, "y": 85, "w": 29, "h": 20}, {"x": 83, "y": 85, "w": 29, "h": 20}], "at": {"x": 24, "y": 15, "w": 36}, "grows": {"pieces": ["/pics/ws2-g-blossom.webp"], "size": 4, "n": 10, "at": [[85, 10, 0], [92, 20, 0], [96, 8, 0], [88, 32, 0], [95, 40, 0], [82, 45, 0], [90, 55, 0], [98, 28, 0], [84, 22, 0], [93, 62, 0]]}},
+"today": "Three sounds side by side: str, spl, thr.",
+"reteach": {"way": "add one sound at a time", "teach": [{"label": "strip", "title": "Say <em>rip</em>. Now <em>trip</em>. Now <em>strip</em>.", "parts": ["s", "t", "r", "i", "p"], "notes": ["s.", "t.", "r.", "i.", "p."], "end": "s, t, r: three sounds. <b>strip</b>."}, {"label": "split", "title": "Say <em>lit</em>, <em>plit</em>, <em>split</em>.", "parts": ["s", "p", "l", "i", "t"], "notes": ["s.", "p.", "l.", "i.", "t."], "end": "<b>split</b>."}]},
 "groups": [
 {
 "bin": "scr, str",
@@ -180,11 +184,11 @@ WSU({
 "e"
 ],
 "notes": [
-"/s/. Write <b>s</b>.",
-"/t/. Write <b>t</b>.",
-"/r/. Write <b>r</b>. Three sounds: str!",
+"s. Write <b>s</b>.",
+"t. Write <b>t</b>.",
+"r. Write <b>r</b>. Three sounds: str!",
 "Long i. Write <b>i</b>.",
-"/p/. Write <b>p</b>.",
+"p. Write <b>p</b>.",
 "Add a silent <b>e</b>."
 ],
 "end": "The str is a three-letter blend: stripe."
@@ -199,10 +203,10 @@ WSU({
 "b"
 ],
 "notes": [
-"/sh/. Two letters, one sound. Write <b>sh</b>.",
-"/r/. Write <b>r</b>.",
+"sh. Two letters, one sound. Write <b>sh</b>.",
+"r. Write <b>r</b>.",
 "Short u. Write <b>u</b>.",
-"/b/. Write <b>b</b>."
+"b. Write <b>b</b>."
 ],
 "end": "It is sh + r: shrub."
 },
@@ -217,11 +221,11 @@ WSU({
 "tch"
 ],
 "notes": [
-"/s/. Write <b>s</b>.",
-"/k/. Write <b>c</b>.",
-"/r/. Write <b>r</b>.",
+"s. Write <b>s</b>.",
+"k. Write <b>c</b>.",
+"r. Write <b>r</b>.",
 "Short a. Write <b>a</b>.",
-"Short vowel, then /ch/? Here it is <b>tch</b>."
+"Short a, e, i, o or u, then ch? Here it is <b>tch</b>."
 ],
 "end": "It is scr at the start, tch at the end: scratch."
 }

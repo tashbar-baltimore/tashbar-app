@@ -5,8 +5,11 @@
    Engine: ws-unit.js. Code: WS.G2.U21. */
 WSU({
 "id": "g2-ws21",
-"skill": "I can spell /ow/ with ou and ow.",
+"skill": "I can spell the sound in cow with ou and ow.",
 "builds": "Level 1: ou, ow, oi and oy (out, cow)",
+"scene": {"pic": "/pics/ws-u21-cloud.webp", "alt": "Dovid in a paper crown laughs on a grassy mound under one big cloud", "places": [{"x": 16, "y": 25, "w": 28, "h": 20}, {"x": 16, "y": 75, "w": 28, "h": 20}], "at": {"x": 22, "y": 55, "w": 34}, "grows": {"pieces": ["/pics/ws-w-cloud.webp"], "size": 10, "n": 8, "at": [[10, 8, 0], [30, 6, 0], [78, 8, 0], [92, 18, 0], [6, 22, 0], [60, 4, 0], [96, 6, 0], [22, 20, 0]]}},
+"today": "The sound in cow: ou inside, ow at the end.",
+"reteach": {"way": "where the sound is", "teach": [{"label": "cloud", "title": "Say <em>cloud</em>. Inside.", "parts": ["c", "l", "ou", "d"], "notes": ["c.", "l.", "ou inside.", "d."], "end": "<b>cloud</b>."}, {"label": "clown", "title": "Say <em>clown</em>. Before n, it is ow.", "parts": ["c", "l", "ow", "n"], "notes": ["c.", "l.", "ow before n.", "n."], "end": "<b>clown</b>."}]},
 "groups": [
 {
 "bin": "ou",
@@ -154,12 +157,12 @@ WSU({
 "text": "A <b>clown</b> on Purim."
 }
 ],
-"point": "<b>Cloud</b> has ou. <b>Clown</b> has ow. Both say /ow/."
+"point": "<b>Cloud</b> has ou. <b>Clown</b> has ow. Both say ow."
 },
 "hookb": {
 "kind": "pick",
 "say": "Which word has ow?",
-"show": "<p class=\"spsent\">/ow/ with <b>ow</b>, as in cow.</p>",
+"show": "<p class=\"spsent\">ow with <b>ow</b>, as in cow.</p>",
 "opts": [
 "growl",
 "sound"
@@ -180,12 +183,12 @@ WSU({
 "d"
 ],
 "notes": [
-"/k/. Write <b>c</b>.",
-"/l/. Write <b>l</b>.",
-"/ow/. In cloud it is <b>ou</b>.",
-"/d/. Write <b>d</b>."
+"k. Write <b>c</b>.",
+"l. Write <b>l</b>.",
+"ow. In cloud it is <b>ou</b>.",
+"d. Write <b>d</b>."
 ],
-"end": "Before d or t, /ow/ is often ou: cloud."
+"end": "Before d or t, ow is often ou: cloud."
 },
 {
 "label": "ow",
@@ -197,12 +200,12 @@ WSU({
 "n"
 ],
 "notes": [
-"/k/. Write <b>c</b>.",
-"/r/. Write <b>r</b>.",
-"/ow/. In crown it is <b>ow</b>.",
-"/n/. Write <b>n</b>."
+"k. Write <b>c</b>.",
+"r. Write <b>r</b>.",
+"ow. In crown it is <b>ow</b>.",
+"n. Write <b>n</b>."
 ],
-"end": "Before n or l, /ow/ is often ow: crown."
+"end": "Before n or l, ow is often ow: crown."
 },
 {
 "label": "ou",
@@ -213,11 +216,11 @@ WSU({
 "t"
 ],
 "notes": [
-"/sh/. Write <b>sh</b>.",
-"/ow/. In shout it is <b>ou</b>.",
-"/t/. Write <b>t</b>."
+"sh. Write <b>sh</b>.",
+"ow. In shout it is <b>ou</b>.",
+"t. Write <b>t</b>."
 ],
-"end": "In shout, ou says /ow/."
+"end": "In shout, ou says ow."
 }
 ],
 "who": {
@@ -238,7 +241,7 @@ WSU({
 ],
 "c": "bron",
 "right": 0,
-"why": "Before n, /ow/ is often <b>ow</b>: br · ow · n.",
+"why": "Before n, ow is often <b>ow</b>: br · ow · n.",
 "pay": "Chaim wrote ow!",
 "hint": "It ends with n. Think of crown."
 },

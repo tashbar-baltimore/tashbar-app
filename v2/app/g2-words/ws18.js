@@ -5,8 +5,11 @@
    Engine: ws-unit.js. Code: WS.G2.U18. */
 WSU({
 "id": "g2-ws18",
-"skill": "I can spell /or/ with or, ore and oar, and /ar/ with ar.",
-"builds": "Unit 17: /er/ with er, ir, ur and or (her, bird, fur, work)",
+"skill": "I can spell the sound in for with or, ore and oar, and the sound in car with ar.",
+"builds": "Unit 17: er with er, ir, ur and or (her, bird, fur, work)",
+"scene": {"pic": "/pics/ws-u18-port.webp", "alt": "Friends at a harbor dock; one rows a small boat", "places": [{"x": 13, "y": 86, "w": 23, "h": 18}, {"x": 38, "y": 86, "w": 23, "h": 18}, {"x": 63, "y": 86, "w": 23, "h": 18}, {"x": 87, "y": 86, "w": 23, "h": 18}], "at": {"x": 22, "y": 12, "w": 36}, "grows": {"pieces": ["/pics/ws2-g-rowboat.webp"], "size": 8, "n": 10, "at": [[10, 60, 0], [22, 58, 0], [34, 62, 0], [8, 75, 0], [20, 78, 0], [32, 80, 0], [12, 90, 0], [25, 92, 0], [40, 70, 0], [5, 48, 0]]}},
+"today": "or, ore, oar, and ar.",
+"reteach": {"way": "find the r team", "teach": [{"label": "store", "title": "Say <em>store</em>.", "parts": ["s", "t", "ore"], "notes": ["s.", "t.", "ore at the end."], "end": "<b>store</b>."}, {"label": "park", "title": "Say <em>park</em>.", "parts": ["p", "ar", "k"], "notes": ["p.", "ar, as in car.", "k."], "end": "<b>park</b>."}]},
 "groups": [
 {
 "bin": "or",
@@ -46,7 +49,7 @@ WSU({
 "start",
 "park"
 ],
-"tapSay": "Tap the words that say /ar/, like car."
+"tapSay": "Tap the words that say ar, like car."
 }
 ],
 "SENT": {
@@ -170,19 +173,19 @@ WSU({
 "text": "Row with an <b>oar</b>."
 }
 ],
-"point": "<b>Store</b> has ore. <b>Oar</b> has oar. Both say /or/."
+"point": "<b>Store</b> has ore. <b>Oar</b> has oar. Both say or."
 },
 "hookb": {
 "kind": "pick",
 "say": "Which word has oar?",
-"show": "<p class=\"spsent\">/or/ with <b>oar</b>.</p>",
+"show": "<p class=\"spsent\">or with <b>oar</b>.</p>",
 "opts": [
 "roar",
 "more"
 ],
 "right": 0,
 "n": "roar",
-"why": "r · <b>oar</b>. The oar says /or/.",
+"why": "r · <b>oar</b>. The oar says or.",
 "pay": "Roar has oar!"
 },
 "teach": [
@@ -195,11 +198,11 @@ WSU({
 "th"
 ],
 "notes": [
-"/n/. Write <b>n</b>.",
-"/or/. Write <b>or</b>.",
-"/th/. Write <b>th</b>."
+"n. Write <b>n</b>.",
+"or. Write <b>or</b>.",
+"th. Write <b>th</b>."
 ],
-"end": "The or says /or/: north."
+"end": "The or says or: north."
 },
 {
 "label": "ore",
@@ -210,9 +213,9 @@ WSU({
 "ore"
 ],
 "notes": [
-"/s/. Write <b>s</b>.",
-"/t/. Write <b>t</b>.",
-"/or/ at the end. This time it is <b>ore</b>. The e is silent."
+"s. Write <b>s</b>.",
+"t. Write <b>t</b>.",
+"or at the end. This time it is <b>ore</b>. The e is silent."
 ],
 "end": "Store ends with ore."
 },
@@ -225,11 +228,11 @@ WSU({
 "d"
 ],
 "notes": [
-"/b/. Write <b>b</b>.",
-"/or/. This time it is <b>oar</b>.",
-"/d/. Write <b>d</b>."
+"b. Write <b>b</b>.",
+"or. This time it is <b>oar</b>.",
+"d. Write <b>d</b>."
 ],
-"end": "The oar says /or/: board."
+"end": "The oar says or: board."
 }
 ],
 "who": {

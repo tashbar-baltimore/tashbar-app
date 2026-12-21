@@ -1,10 +1,14 @@
-/* v2/app/g2-words/ws3.js: Grade 2 Word Study, Unit 3 (Two-letter blends).
+/* PLAIN-WORDS-TAUGHT: blend (the opening shows gr in grass: two sounds side by side)
+   v2/app/g2-words/ws3.js: Grade 2 Word Study, Unit 3 (Two-letter blends).
    SOURCE: Mrs. Khaver's Grade 2 spelling book, Unit 3: her word list, review and heart words, word sort, rhymes, meanings, sentences, proofread paragraph and spelling test.
    Changes from the book: boys' names in sentences. Builds on: Units 1 and 2: the five short vowels. Engine: ws-unit.js. */
 WSU({
 "id": "g2-ws3",
 "skill": "I can spell words with two-letter blends.",
 "builds": "Units 1 and 2: the five short vowels",
+"scene": {"pic": "/pics/ws-u03-purim.webp", "alt": "Naftali tries on his Purim costume at a mirror; mishloach manos bags on the table", "places": [{"x": 17, "y": 85, "w": 29, "h": 20}, {"x": 50, "y": 85, "w": 29, "h": 20}, {"x": 83, "y": 85, "w": 29, "h": 20}], "at": {"x": 38, "y": 52, "w": 26}, "grows": {"pieces": ["/pics/ws2-g-mishloach.webp"], "size": 7, "n": 10, "at": [[22, 80, 0], [30, 84, 0], [38, 80, 0], [46, 84, 0], [54, 80, 0], [26, 90, 0], [34, 93, 0], [42, 90, 0], [50, 93, 0], [18, 92, 0]]}},
+"today": "Two sounds side by side: gr, st, cl.",
+"reteach": {"way": "take away the first sound, then put it back", "teach": [{"label": "grass", "title": "Say <em>grass</em> without the g.", "parts": ["g", "r", "a", "ss"], "notes": ["Without g it says rass.", "Put g back: g, r. Two sounds.", "a.", "ss."], "end": "You hear g and r: <b>grass</b>."}, {"label": "mask", "title": "Say <em>mask</em>. Hear the end.", "parts": ["m", "a", "s", "k"], "notes": ["m.", "a.", "s.", "k. s and k, side by side."], "end": "Two sounds at the end: <b>mask</b>."}]},
 "groups": [
 {
 "bin": "r-blend (gr, cr, tr)",
@@ -176,10 +180,10 @@ WSU({
 "ss"
 ],
 "notes": [
-"/g/. Write <b>g</b>.",
-"/r/ right after it. Write <b>r</b>. You hear both: a blend.",
+"g. Write <b>g</b>.",
+"r right after it. Write <b>r</b>. You hear both: a blend.",
 "Short a. Write <b>a</b>.",
-"/s/ at the end. Grass has two: <b>ss</b>."
+"s at the end. Grass has two: <b>ss</b>."
 ],
 "end": "It starts with the blend gr. Grass ends in ss."
 },
@@ -193,10 +197,10 @@ WSU({
 "k"
 ],
 "notes": [
-"/m/. Write <b>m</b>.",
+"m. Write <b>m</b>.",
 "Short a. Write <b>a</b>.",
-"/s/. Write <b>s</b>.",
-"/k/ right after it. Write <b>k</b>. A blend at the end!"
+"s. Write <b>s</b>.",
+"k right after it. Write <b>k</b>. A blend at the end!"
 ],
 "end": "The blend sk is at the end: mask."
 },
@@ -210,12 +214,12 @@ WSU({
 "ck"
 ],
 "notes": [
-"/k/ /r/: a blend. Write <b>c</b>.",
+"k r: a blend. Write <b>c</b>.",
 "Write <b>r</b>.",
 "Short a. Write <b>a</b>.",
-"Short vowel, then /k/ at the end? Write <b>ck</b>."
+"Short a, e, i, o or u, then k at the end? Write <b>ck</b>."
 ],
-"end": "Short vowel, then /k/ at the end: ck. crack."
+"end": "Short a, e, i, o or u, then k at the end: ck. crack."
 }
 ],
 "who": {
@@ -236,9 +240,9 @@ WSU({
 ],
 "c": "mik",
 "right": 1,
-"why": "Say it slowly: m · <b>i</b> · l · k. Every word needs a vowel. <b>milk</b>.",
-"pay": "Chaim kept the vowel!",
-"hint": "Every word needs a vowel."
+"why": "Say it slowly: m · <b>i</b> · l · k. Do not leave out the i. <b>milk</b>.",
+"pay": "Chaim kept the i!",
+"hint": "Say every sound. Write every sound."
 },
 "we3": {
 "w": "clap",
