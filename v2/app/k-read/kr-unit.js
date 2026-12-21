@@ -131,7 +131,7 @@
     var ok2 = function (x) { return KEY[x] && FIRST[x] && FIRST[x].length >= 2; };   /* a pile needs its key picture and two pictures */
     var same = function (a, b) { return a === b || (a + b === 'ck') || (a + b === 'kc'); };   /* c and k say one sound: never piles or decoys against each other */
     var others = function (s) { var o = KN.filter(function (x) { return !same(x, s) && ok2(x); }); return o.length ? o : ['m', 't', 'b', 'd', 'p', 'n'].filter(function (x) { return x !== s; }); };
-    var BAN = ['soup', 'noodles', 'cap', 'bun', 'dish', 'mitten', 'cup', 'top', 'faucet', 'cupcake', 'alligator', 'dog', 'gift', 'ox', 'ink', 'jet', 'yolk', 'six', 'wig', 'elbow', 'quarter', 'zigzag', 'vest', 'yak', 'quail', 'up', 'under', 'pin', 'kippah', 'nut', 'hen', 'bug', 'pan', 'vase', 'pinwheel', 'juice', 'zipper', 'kitten'];   /* review 4: safety pin, cap, walnut, chicken, ladybug, frying pan, flowers, orange juice, a y-shaped zipper */   /* no dog: school rule 2026-11-28, no pet dogs or puppies in K-2 */   /* pictures a boy may name another way (reviews kread-rev1, rev2: cup is a mug, top a dreidel, faucet a tap): never a card */
+    var BAN = ['iguana', 'inchworm', 'mop', 'soup', 'noodles', 'cap', 'bun', 'dish', 'mitten', 'cup', 'top', 'faucet', 'cupcake', 'alligator', 'dog', 'gift', 'ox', 'ink', 'jet', 'yolk', 'six', 'wig', 'elbow', 'quarter', 'zigzag', 'vest', 'yak', 'quail', 'up', 'under', 'pin', 'kippah', 'nut', 'hen', 'bug', 'pan', 'vase', 'pinwheel', 'juice', 'zipper', 'kitten'];   /* review 4: safety pin, cap, walnut, chicken, ladybug, frying pan, flowers, orange juice, a y-shaped zipper */   /* no dog: school rule 2026-11-28, no pet dogs or puppies in K-2 */   /* pictures a boy may name another way (reviews kread-rev1, rev2: cup is a mug, top a dreidel, faucet a tap): never a card */
     Object.keys(FIRST).forEach(function (x) { FIRST[x] = FIRST[x].filter(function (w) { return BAN.indexOf(w) < 0; }); }); Object.keys(CLAP).forEach(function (x) { CLAP[x] = CLAP[x].filter(function (w) { return BAN.indexOf(w) < 0; }); });
     var notStart = function (s, n) { var pool = []; Object.keys(FIRST).forEach(function (x) { if (!same(x, s)) pool = pool.concat(FIRST[x].filter(function (w) { return BAN.indexOf(w) < 0; })); }); return shuffle(pool).slice(0, n); };
 
@@ -171,7 +171,7 @@
     var letterSort = function (s) { s = s || L; var t = pick(others(s)), cs = shuffle([[s, 0], [s, 0], [t, 1], [t, 1]]);
       var W = {}; [s, t].forEach(function (x) { W[x] = pick((FIRST[x] || []).filter(function (w) { return PIC[w]; }).concat([KEY[x]])); });   /* review 6: not always the same key picture */
       var lab = function (x) { return '<span class="krbin krbig"><img src="' + PIC[W[x]] + '" alt=""></span>'; };
-      return on({ kind: 'sort', say: 'Each letter starts one picture. Put it there.', bins: [lab(s), lab(t)], cards: cs.map(function (c, i) { return [lt(c[0], i), c[1]]; }),
+      return on({ kind: 'sort', say: 'Find the picture that starts with each letter.', bins: [lab(s), lab(t)], cards: cs.map(function (c, i) { return [lt(c[0], i), c[1]]; }),
         why: 'This letter starts ' + W[s] + '. That one starts ' + W[t] + '.', short: 'Letters to ' + W[s] + ', ' + W[t], ansText: s + ' ' + t }); };
     /* SHAPE: the new letter and a look-alike, each card on its own letter */
     var shapeSort = function (s) { s = s || L; var d = pick((NEAR[s] || 'xzqv').split('').filter(function (c) { return !same(c, s); })), cs = shuffle([[s, 0], [s, 0], [s, 0], [d, 1], [d, 1]]);
@@ -246,7 +246,7 @@
       return on({ kind: 'sort', say: 'Read each word. Put its picture on it.', bins: ws.map(wd), cards: shuffle(ws.map(function (w, i) { return [card(w), i]; })),
         why: ws.map(function (w) { return '<b>' + w + '</b>'; }).join(', ') + '.', short: 'Read ' + ws.join(', '), ansText: ws.join(', ') }); };
     /* sentences: word cards go on places 1, 2, 3, 4 (left to right) */
-    var SENTS = C.sents || [['We', 'see', 'ducks'], ['The', 'hen', 'sat'], ['I', 'like', 'fish'], ['We', 'like', 'cats'], ['The', 'cat', 'naps'], ['We', 'see', 'eggs']];
+    var SENTS = C.sents || [['We', 'see', 'ducks'], ['The', 'hen', 'sat'], ['I', 'like', 'fish'], ['We', 'like', 'cats'], ['I', 'see', 'cats'], ['The', 'cat', 'naps'], ['We', 'see', 'eggs']];
     var bare = function (w) { return /^(I|Eli|Abba|Shmuli)$/.test(w) ? w : w.toLowerCase(); };   /* no big first letter and no dot on the cards: he orders them by reading */   /* 3 words: one for each place on the scene */
     var sentOrder = function () { var t = pick(SENTS), last = t[t.length - 1];
       var lab = function (n) { return '<span class="krbin"><b>' + n + '</b>' + (n === 1 ? '<span class="krclap">👉</span>' : '') + '</span>'; };
@@ -326,12 +326,12 @@
 
     /* what each kind of rung practices (6 in the short try; the check is 6 more) */
     /* review 7: another act than card-onto-plate: tap every picture that starts like the key word */
-    var findStart = function (x) { x = x || L; var yes = shuffle(FIRST[x].filter(function (w) { return w !== KEY[x] && PIC[w]; })).slice(0, 3), no = [];
+    var findStart = function (x) { x = x || L; var yes = shuffle(FIRST[x].concat(x === 'k' && KN.indexOf('c') >= 0 ? FIRST.c : []).filter(function (w) { return w !== KEY[x] && PIC[w] && BAN.indexOf(w) < 0; })).slice(0, 3), no = [];   /* r19: kite and cat start the same, so c pictures count too (review 9) */
       shuffle(others(x)).forEach(function (o) { if (no.length < 3) { var w = shuffle(FIRST[o].filter(function (q) { return q !== KEY[o] && PIC[q]; }))[0]; if (w) no.push(w); } });
       return { kind: 'findall', say: 'Tap every picture that starts like ' + KEY[x] + '.', show: '<div class="krkey"><img src="' + PIC[KEY[x]] + '" alt=""></div>', cards: shuffle(yes.concat(no)).map(card), find: yes.map(card),
         why: '<b>' + yes.join(', ') + '</b> start like ' + KEY[x] + '.', n: KEY[x], short: 'Find the ' + KEY[x] + ' sound', ansText: yes.join(', '), pay: 'You found every one!' }; };
     /* review 8: more acts than card onto place. Tap every word that starts with the letter (words he reads, no pictures) */
-    var findWord = function (x) { x = x || L; var yes = shuffle((C.words || []).filter(function (w) { return w[0] === x; })).slice(0, 3);
+    var findWord = function (x) { x = x || L; var yes = shuffle((C.words || []).filter(function (w) { return w[0] === x; })).slice(0, 3); if (yes.length < 2) return letterSort();
       var no = shuffle(NAMEW.concat(ACTW).filter(function (w) { return w[0] !== x && w.split('').every(function (c) { return KN.indexOf(c) >= 0 || c === L; }); })).slice(0, 6 - yes.length);
       var wd = function (w) { return '<b class="krwd">' + w + '</b>'; };
       return { kind: 'findall', say: 'Tap every word that starts with ' + x + '.', cards: shuffle(yes.concat(no)).map(wd), find: yes.map(wd), why: '<b>' + yes.join(', ') + '</b> start with ' + x + '.', n: x, short: 'Words with ' + x, ansText: yes.join(', '), pay: 'You found every one!' }; };
@@ -367,7 +367,7 @@
     /* Level 3 twist (review 4): picture cards become listen-only cards; he hears the word and places it with no picture to look at */
     var hearOnly = function (it) { if (it.kind !== 'sort' || ['letter', 'first', 'vowels', 'digraph', 'rhyme', 'claps'].indexOf(C.kind) < 0) return it;
       var n = 0; it.cards = it.cards.map(function (c) { var m = /data-krsay="([^"]+)"/.exec(c[0]); if (!m || c[0].indexOf('krau') >= 0) return c; n++; return [ear(m[1]), c[1]]; });
-      if (n) it.say = 'Listen only! ' + it.say; return it; };
+      if (n) it.say = 'No pictures now. Listen. ' + it.say; return it; };
     var checkSet = function () { return [0, 1, 2, 3, 4, 5].map(function (k) { return gen(C.kind === 'letter' || C.kind === 'first' ? (k + 3) % 6 : k); }); };
     var SHORT = function () { var h = PV.half && PV.half(); return !!(SCN && h && h.ready); };
 
