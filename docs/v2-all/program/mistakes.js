@@ -251,7 +251,7 @@ function analyse(L) {
     if (miss.length) F.push({ code: 'S1', where: 'scene', msg: miss.join('; ') + ' (or PV.run({ look: { why } }): why a scene does not fit this lesson)' }); } }
   /* W1 (HoS 2026-12-20, plain words): a grown-up name for a method or idea in a line he sees, unless the lesson teaches that word
      (a comment "PLAIN-WORDS-TAUGHT: fact family, ..." in the lesson's own file names the words it teaches, with a picture). */
-  const id = L.page.split('/')[1], own = L.scripts.filter(x => path.basename(x) === id + '.js').map(x => resolve(L.dir, x)).filter(x => fs.existsSync(x));
+  const id = L.page.split('/')[1], own = L.scripts.filter(x => path.basename(x) === id + '.js' && !/^\.\.\//.test(x))   /* the lesson's own file, not a shared one with the same name (../games/half.js) */.map(x => resolve(L.dir, x)).filter(x => fs.existsSync(x));
   for (const fp of own) {
     const src = fs.readFileSync(fp, 'utf8'), tm = src.match(/PLAIN-WORDS-TAUGHT:([^*\n]*)/), taught = tm ? tm[1].split(',').map(x => x.trim().toLowerCase()).filter(Boolean) : [];
     const code = src.replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|[\s;{}])\/\/[^\n]*/g, '$1');
