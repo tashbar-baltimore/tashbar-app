@@ -1,0 +1,362 @@
+diff --git a/src/ApiRoute.js b/src/ApiRoute.js
+index e147e424d..a3b9b2759 100644
+--- a/src/ApiRoute.js
++++ b/src/ApiRoute.js
+@@ -4,7 +4,7 @@
+    Not a new door: google.script.run can already call any top-level function whose name does not end in "_".
+    This route is narrower: only the names in API_ALLOW (what the student page really calls). Every function keeps
+    its own checks (sign-in token, tries limit, the server sets every money amount). */
+-var API_ALLOW = ["v2bLadders", "v2LessonStart", "v2LessonSave", "v2GameStart", "v2GameSave", "v2Money", "v2MoneySons", "v2LoopNote", "v2Now", "v2Comeback", "v2ComebackDone", "v2bSignUp", "v2bList", "v2bBoy", "v2bSetLevel", "v2bClasses", "v2bAddToClass", "v2bMyDay", "v2bFinished", "cnHours", "cnHoursSave", "cnCrewOrders", "cnCrewOrderSet", "dmMap", "sgClasses", "sfFlow", "klMe", "lblAskGrade", "lblGradesToConfirm", "lblConfirmGrade", "lblClassPreview", "lblClassSave", "lblGradeUpPreview", "lblGradeUp", "lblGradeUpUndo", "lblPlan", "lblPlanStaff", "lblSetOpen", "slFind", "slInfo", "slSave", "slLinkParent", "slUnlinkParent", "sgBoyReview", "sgReviewAll", "sgStuckSpots", "dpMine", "dpOpen", "dpAdmin", "dpSave", "dpTodo", "dpTask", "dpCurr", "dpReview", "dpDeptAdd", "dpDeptRetire", "tlHandoff", "tlHandoffRedeem", "pfHandoff", "pfHandoffRedeem", "pfGateInfo", "pfkPilotExport", "pfExportToday", "libMyLibrary", "libApply", "libCatalog", "libDeletePlaylist", "libHistory", "libMap", "libParentAssign", "libParentCatalog", "libPlaylists", "libRoster", "libSavePlaylist", "acAdminLoad", "acMoveStudents", "acMyScope", "acParentNewCode", "acSaveParent", "acSaveSchool", "acSaveStaffScope", "apiExport", "apiKidPage", "apiStaffPage", "arAnswer", "arCheer", "arPower", "arShake", "arCfAns", "arCfDone", "arCfGet", "arCfList", "arCfMake", "arJoin", "arMyStats", "arOpen", "arGameLevels", "arGameOpen", "arPoll", "arSet", "arTeach", "chAnswer", "chJoin", "chOpen", "chPoll", "chQs", "chStep", "chmParsha", "cnKidInfo", "cnOrderCancel", "cnOrderMenu", "cnOrderPlace", "crCatalog", "crClasses", "crDeleteClass", "crDeleteLesson", "crEndClass", "crInbox", "crLessons", "crMarkRead", "crRunning", "crSaveClass", "crSaveLesson", "crPickLesson", "crSend", "crStaffAdmin", "crStaffList", "crStaffSave", "crStartClass", "crUnread", "kpAck", "kpMine", "msAppUrl", "msBootstrap", "msLoad", "msMusicInfo", "msMusicPart", "msPhotoNotes", "msPhotoSubmit", "msQuestTools", "msQuestToolsGet", "msQuestToolsParts", "msReport", "msSave", "msSchoolGoal", "msSignInCode", "msSignInFast", "pfConfirmSave", "pfConfirmStart", "pfLevelCheckStart", "pfLevelCheckSave", "pfHello", "sbAddKids", "sbCreate", "sbLoad", "sbMove", "sbMySchool", "sbNewCode", "sbStyle", "sgAddStudent", "sgArchive", "sgAwardPrizes", "sgBechinaReady", "sgBoyDay", "sgChmSetLevel", "sgClassSky", "sgDesk", "sgFamily", "sgFamilyBulk", "sgFamilySet", "sgFixPoints", "sgFreeCode", "sgGive", "sgGroups", "sgKodesh", "sgKodeshBoy", "sgKodeshGrid", "sgKodeshMark", "sgLevel", "sgLevelBechina", "sgLevels", "sgLoad", "sgMoney", "sgMusicSet", "sgMyDesk", "sgNote", "sgNoteDelete", "sgNoteMany", "sgNotes", "sgNow", "sgParshaInfo", "sgPick", "sgPickCatalog", "sgReportDone", "sgReports", "sgSetCode", "sgSetParsha", "sgShoutSeen", "sgSince", "sgTeachTogether", "sgToday", "sgUndoFix", "sgWeek", "sgWeekNotes", "soundGet", "soundSave", "stBuy", "stInfo", "stStaffOrders", "stStaffSet", "tmCatalog", "tmEnd", "tmExtend", "tmList", "tmMine", "tmStart", "apiPageHtml", "sgKodeshMap", "sgMapReport", "kmMyMap", "bbMine", "bbPage", "bbSave", "bbClass", "bbBoyPage", "cwSave", "cwMine", "cwInbox", "cwScore", "cuSave", "cuMine", "btMine", "ycMine", "ycSetPeriod", "ycSetToday", "ycAssign", "ycOverride", "ycEndOverride", "ycBoyNow", "ycSaveSettings", "ycBuckets", "ycSaveBucket", "ycSheets", "ycSheetNew", "ycSheetPage", "ycSheetReady", "ycSheetDelete", "ycSheetOpen", "ycSheetImg", "ycSheetSave", "ycSheetWork", "ycSheetAnswer", "ycSheetReopen", "ycAccess", "ycSaveRule", "ycDeleteRule", "ycTakeAway", "ycGiveBack", "sgShelf", "sgShelfNext", "ycStudyBoard", "ycStudyLevel"];
++var API_ALLOW = ["v2bLadders", "v2LessonStart", "v2LessonSave", "v2GameStart", "v2GameSave", "v2Money", "v2MoneySons", "v2LoopNote", "v2Now", "v2Comeback", "v2ComebackDone", "v2GamePassed", "v2bSignUp", "v2bList", "v2bBoy", "v2bSetLevel", "v2bClasses", "v2bAddToClass", "v2bMyDay", "v2bFinished", "cnHours", "cnHoursSave", "cnCrewOrders", "cnCrewOrderSet", "dmMap", "sgClasses", "sfFlow", "klMe", "lblAskGrade", "lblGradesToConfirm", "lblConfirmGrade", "lblClassPreview", "lblClassSave", "lblGradeUpPreview", "lblGradeUp", "lblGradeUpUndo", "lblPlan", "lblPlanStaff", "lblSetOpen", "slFind", "slInfo", "slSave", "slLinkParent", "slUnlinkParent", "sgBoyReview", "sgReviewAll", "sgStuckSpots", "dpMine", "dpOpen", "dpAdmin", "dpSave", "dpTodo", "dpTask", "dpCurr", "dpReview", "dpDeptAdd", "dpDeptRetire", "tlHandoff", "tlHandoffRedeem", "pfHandoff", "pfHandoffRedeem", "pfGateInfo", "pfkPilotExport", "pfExportToday", "libMyLibrary", "libApply", "libCatalog", "libDeletePlaylist", "libHistory", "libMap", "libParentAssign", "libParentCatalog", "libPlaylists", "libRoster", "libSavePlaylist", "acAdminLoad", "acMoveStudents", "acMyScope", "acParentNewCode", "acSaveParent", "acSaveSchool", "acSaveStaffScope", "apiExport", "apiKidPage", "apiStaffPage", "arAnswer", "arCheer", "arPower", "arShake", "arCfAns", "arCfDone", "arCfGet", "arCfList", "arCfMake", "arJoin", "arMyStats", "arOpen", "arGameLevels", "arGameOpen", "arPoll", "arSet", "arTeach", "chAnswer", "chJoin", "chOpen", "chPoll", "chQs", "chStep", "chmParsha", "cnKidInfo", "cnOrderCancel", "cnOrderMenu", "cnOrderPlace", "crCatalog", "crClasses", "crDeleteClass", "crDeleteLesson", "crEndClass", "crInbox", "crLessons", "crMarkRead", "crRunning", "crSaveClass", "crSaveLesson", "crPickLesson", "crSend", "crStaffAdmin", "crStaffList", "crStaffSave", "crStartClass", "crUnread", "kpAck", "kpMine", "msAppUrl", "msBootstrap", "msLoad", "msMusicInfo", "msMusicPart", "msPhotoNotes", "msPhotoSubmit", "msQuestTools", "msQuestToolsGet", "msQuestToolsParts", "msReport", "msSave", "msSchoolGoal", "msSignInCode", "msSignInFast", "pfConfirmSave", "pfConfirmStart", "pfLevelCheckStart", "pfLevelCheckSave", "pfHello", "sbAddKids", "sbCreate", "sbLoad", "sbMove", "sbMySchool", "sbNewCode", "sbStyle", "sgAddStudent", "sgArchive", "sgAwardPrizes", "sgBechinaReady", "sgBoyDay", "sgChmSetLevel", "sgClassSky", "sgDesk", "sgFamily", "sgFamilyBulk", "sgFamilySet", "sgFixPoints", "sgFreeCode", "sgGive", "sgGroups", "sgKodesh", "sgKodeshBoy", "sgKodeshGrid", "sgKodeshMark", "sgLevel", "sgLevelBechina", "sgLevels", "sgLoad", "sgMoney", "sgMusicSet", "sgMyDesk", "sgNote", "sgNoteDelete", "sgNoteMany", "sgNotes", "sgNow", "sgParshaInfo", "sgPick", "sgPickCatalog", "sgReportDone", "sgReports", "sgSetCode", "sgSetParsha", "sgShoutSeen", "sgSince", "sgTeachTogether", "sgToday", "sgUndoFix", "sgWeek", "sgWeekNotes", "soundGet", "soundSave", "stBuy", "stInfo", "stStaffOrders", "stStaffSet", "tmCatalog", "tmEnd", "tmExtend", "tmList", "tmMine", "tmStart", "apiPageHtml", "sgKodeshMap", "sgMapReport", "kmMyMap", "bbMine", "bbPage", "bbSave", "bbClass", "bbBoyPage", "cwSave", "cwMine", "cwInbox", "cwScore", "cuSave", "cuMine", "btMine", "ycMine", "ycSetPeriod", "ycSetToday", "ycAssign", "ycOverride", "ycEndOverride", "ycBoyNow", "ycSaveSettings", "ycBuckets", "ycSaveBucket", "ycSheets", "ycSheetNew", "ycSheetPage", "ycSheetReady", "ycSheetDelete", "ycSheetOpen", "ycSheetImg", "ycSheetSave", "ycSheetWork", "ycSheetAnswer", "ycSheetReopen", "ycAccess", "ycSaveRule", "ycDeleteRule", "ycTakeAway", "ycGiveBack", "sgShelf", "sgShelfNext", "ycStudyBoard", "ycStudyLevel"];
+ function doPost(e) {
+   var out = function (o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); };
+   try {
+diff --git a/src/V2Loop.js b/src/V2Loop.js
+index a0711cab8..2189b6983 100644
+--- a/src/V2Loop.js
++++ b/src/V2Loop.js
+@@ -57,20 +57,23 @@ function v2Now(token) {
+   return { at: gcNow_(), list: list };
+ }
+ 
+-/* ---------- the comeback (TEACH-PRACTICE-DEEPEN F5): each skill comes back 2 and 4 weeks after he passed its lesson ----------
+-   The day he passed is the lesson's pass in the 2.0 ledger (src/V2Money.js, key '<page>:pass'). A window is done once he has played it
+-   (right or not); a miss is also a note for his teacher ("Needs me now"). Kept in V2_PayState under 'CB'. No money here. */
++/* ---------- the comeback (TEACH-PRACTICE-DEEPEN F5, sections 2-3): each skill comes back 2 and 4 weeks after he LEARNED it ----------
++   "Learned means he passed the game level, not only the lesson" (section 2). So the clock starts at the game pass (v2GamePassed: his
++   game level for that lesson passed, after the lesson's own pass in the 2.0 ledger, key '<page>:pass'); a lesson pass alone starts
++   nothing. A window is done only when he gets it right; a miss is a note for his teacher ("Needs me now") and the answer says to
++   teach it again, and the window stays open so he can try again (section 3: "A miss sends him to a short reteach").
++   Kept in V2_PayState under 'CB': { <page>: { gp: day of the game pass, 14|28: { day, ok:true }, miss: { 14|28: count } } }. No money. */
+ V2L.WINDOWS = [14, 28];
+ V2L.DUE_MAX = 3;
+ function v2lDays_(a, b) { return Math.round((Date.parse(b + 'T00:00:00Z') - Date.parse(a + 'T00:00:00Z')) / 86400000); }
+ function v2lDue_(bid) {
+   var today = gcDay_(), done = v2mState_(bid, 'CB'), ap = v2bApproved_(), out = [];
+-  v2mLedger_(bid).forEach(function (r) {
+-    var m = /^v2m:[^:]+:(.+):pass$/.exec(r.key); if (!m || !r.day) return;
+-    var page = m[1], L = ap.filter(function (a) { return String(a.page || '').replace(/\.html$/, '') === page; })[0]; if (!L || !L.game) return;   /* the comeback is played in its game */
+-    var d = v2lDays_(r.day, today), mine = done[page] || {};
+-    var w = V2L.WINDOWS.filter(function (x) { return d >= x && !mine[x]; }).pop();   /* the latest window past and not yet played (it covers an earlier one) */
+-    if (w != null) out.push({ page: page, title: String(L.title || page), skill: String(L.id), game: String(L.game || ''), rung: String(L.gameRung || ''), window: w, passed: r.day, days: d });
++  Object.keys(done).forEach(function (page) {
++    var mine = done[page] || {}; if (!mine.gp) return;   /* the clock starts at the game pass, never at the lesson pass alone */
++    var L = ap.filter(function (a) { return String(a.page || '').replace(/\.html$/, '') === page; })[0]; if (!L || !L.game) return;   /* the comeback is played in its game */
++    var r = { day: mine.gp }, d = v2lDays_(r.day, today);
++    var w = V2L.WINDOWS.filter(function (x) { return d >= x && !(mine[x] && mine[x].ok); }).pop();   /* the latest window past and not yet got right (it covers an earlier one) */
++    if (w != null) out.push({ page: page, title: String(L.title || page), skill: String(L.id), game: String(L.game || ''), rung: String(L.gameRung || ''), window: w, passed: r.day, days: d, tries: ((mine.miss || {})[w] || 0) });
+   });
+   return out.sort(function (a, b) { return b.days - a.days; }).slice(0, V2L.DUE_MAX);
+ }
+@@ -85,11 +88,30 @@ function v2ComebackDone(token, sid, page, win, right) {
+   page = String(page || '').replace(/^\/+|\.html$/g, ''); win = Number(win);
+   var due = v2lDue_(w.bid).filter(function (x) { return x.page === page && x.window === win; })[0];
+   if (!due) return { ok: false, why: 'not due' };
+-  sgLock_(function () {
++  var tries = sgLock_(function () {
+     var st = v2mState_(w.bid, 'CB'); st[page] = st[page] || {};
+-    V2L.WINDOWS.forEach(function (x) { if (x <= win) st[page][x] = st[page][x] || { day: gcDay_(), ok: x === win ? !!right : null }; });   /* a later window covers an earlier one he missed */
++    if (right) V2L.WINDOWS.forEach(function (x) { if (x <= win && !(st[page][x] && st[page][x].ok)) st[page][x] = { day: gcDay_(), ok: true }; });   /* got right: this window (and an earlier one it covers) is done */
++    else { st[page].miss = st[page].miss || {}; st[page].miss[win] = (st[page].miss[win] || 0) + 1; }   /* a miss: the window stays open */
+     v2mPutState_(w.bid, 'CB', st);
++    return (st[page].miss || {})[win] || 0;
++  });
++  if (right) return { ok: true, done: true };
++  v2LoopNote(token, sid, page, { kind: 'back', skill: due.skill, what: 'came back ' + win + ' days' });   /* his teacher still hears of it */
++  return { ok: true, done: false, reteach: true, tries: tries };   /* teach it again (the lesson's reteach), then he may try again */
++}
++
++/* his game level for a lesson is passed (the lesson's game, opened from that lesson): the skill is learned, and its clock starts.
++   Needs the lesson's own pass in the 2.0 ledger first; the first game pass counts (playing it again does not move the clock). */
++function v2GamePassed(token, sid, page, game) {
++  var w = v2mWho_(token, sid); if (w.look) return { ok: true, look: true };
++  page = String(page || '').replace(/^\/+|\.html$/g, '');
++  var L = v2bApproved_().filter(function (a) { return String(a.page || '').replace(/\.html$/, '') === page; })[0];
++  if (!L || !L.game || String(game || '') !== String(L.game)) return { ok: false, why: 'not its game' };
++  var key = 'v2m:' + w.bid + ':' + page + ':pass';
++  if (!v2mLedger_(w.bid).some(function (r) { return r.key === key; })) return { ok: false, why: 'lesson first' };
++  return sgLock_(function () {
++    var st = v2mState_(w.bid, 'CB'); st[page] = st[page] || {};
++    if (!st[page].gp) { st[page].gp = gcDay_(); v2mPutState_(w.bid, 'CB', st); return { ok: true, day: st[page].gp }; }
++    return { ok: true, day: st[page].gp, again: true };
+   });
+-  if (!right) v2LoopNote(token, sid, page, { kind: 'back', skill: due.skill, what: 'came back ' + win + ' days' });
+-  return { ok: true };
+ }
+diff --git a/tests/lib/v2loop.js b/tests/lib/v2loop.js
+index af468c110..fa62d8bf9 100644
+--- a/tests/lib/v2loop.js
++++ b/tests/lib/v2loop.js
+@@ -5,7 +5,8 @@
+      - staff see today's notes, one row per boy and skill, stuck first; a boy and a parent cannot read them;
+      - no money moves (1.0's and 2.0's ledgers stay empty);
+      - both calls are on API_ALLOW; the teacher's "Needs me now" asks v2Now, and the stage sends the notes;
+-     - the comeback (F5): a passed lesson's skill comes back at 2 and 4 weeks (v2Comeback), a played window is done, a miss tells his teacher.
++     - the comeback (F5): the clock starts at the game pass (v2GamePassed), not the lesson pass; at 14 and 28 days the skill comes back
++       (v2Comeback); a miss tells his teacher, reteaches and leaves the window open; only a right answer closes it.
+    Returns { fails, oks }. */
+ const fs = require('fs'), path = require('path'), vm = require('vm');
+ const ROOT = path.join(__dirname, '..', '..'), R = path.join(ROOT, 'server') + '/';
+@@ -95,27 +96,47 @@ module.exports = function v2loop() {
+   const m2 = ev("v2mRows_(V2M.TAB).length");
+   if (m2 !== 0) f('the loop must not pay (V2_Money has ' + m2 + ' rows)'); else ok('no money moves');
+ 
+-  /* THE COMEBACK (F5): a lesson passed 20 days ago comes back (2 weeks); played, it waits for 4 weeks; a lesson passed 50 days ago comes back once */
++  /* THE COMEBACK (F5, TEACH-PRACTICE-DEEPEN sections 2-3): the clock starts at the GAME pass, not the lesson pass; a miss reteaches and the
++     window stays open for a retry; only a right answer closes it */
+   vm.runInContext("v2mPost_('" + A.sid + "', 'lesson', 1000, 'g2-math/pv1:pass', 'made-up pass', 'g2-math/pv1', '2026-12-01')", rt.ctx);
+-  vm.runInContext("v2mPost_('" + A.sid + "', 'lesson', 1000, 'g2-math/pv2:pass', 'made-up pass', 'g2-math/pv2', '2026-11-01')", rt.ctx);
+   const due = (day) => { rt.ctx.__v2lDay = day; const x = res('v2Comeback', A.token, A.sid); return x && x.due ? x.due.map(d => d.page + '@' + d.window).join(',') : JSON.stringify(x); };
+-  let d1 = due('2026-12-10');
+-  if (d1 !== 'g2-math/pv2@28') f('9 days after a pass nothing comes back; 50 days after, the 4-week window (got ' + d1 + ')');
+-  else ok('9 days after a pass nothing comes back; a lesson passed 50 days ago comes back once (its 4-week window)');
+-  d1 = due('2026-12-21');
+-  if (d1 !== 'g2-math/pv2@28,g2-math/pv1@14') f('20 days after a pass its 2-week window is due (got ' + d1 + ')');
+-  else ok('20 days after a pass the skill comes back (2 weeks), oldest first, with its game and rung');
++  let d1 = due('2026-12-28');
++  if (d1 !== '') f('a lesson pass alone starts no comeback, even 27 days later (got ' + d1 + ')'); else ok('a lesson pass alone starts no comeback (27 days later: nothing due)');
++  rt.ctx.__v2lDay = '2026-12-03';
++  r = res('v2GamePassed', A.token, A.sid, 'g2-math/pv2', 'yard');
++  if (!r || r.ok || r.why !== 'lesson first') f('a game pass before its lesson pass does not count (got ' + JSON.stringify(r) + ')'); else ok('a game pass before its lesson pass does not count');
++  r = res('v2GamePassed', A.token, A.sid, 'g2-math/pv1', 'sky-bridges');
++  if (!r || r.ok) f('a pass in some other game does not count'); else ok('only the lesson\'s own game starts the clock');
++  r = res('v2GamePassed', A.token, A.sid, '/g2-math/pv1.html', 'yard');
++  if (!r || !r.ok || r.day !== '2026-12-03') f('the game pass after the lesson pass starts the clock (got ' + JSON.stringify(r) + ')'); else ok('the game pass (after the lesson pass) starts the clock on its day');
++  rt.ctx.__v2lDay = '2026-12-10'; r = res('v2GamePassed', A.token, A.sid, 'g2-math/pv1', 'yard');
++  if (!r || r.day !== '2026-12-03' || !r.again) f('playing the level again does not move the clock'); else ok('passing the level again does not move the clock');
++  d1 = due('2026-12-16');
++  if (d1 !== '') f('13 days after the game pass nothing is due (got ' + d1 + ')'); else ok('day 13 after the game pass: nothing due');
++  d1 = due('2026-12-17');
++  if (d1 !== 'g2-math/pv1@14') f('day 14 after the game pass its 2-week window is due (got ' + d1 + ')'); else ok('day 14 after the game pass: the skill comes back (window 14)');
+   const notes0 = rows().length;
+-  r = res('v2ComebackDone', A.token, A.sid, '/g2-math/pv1.html', 14, true); const r2 = res('v2ComebackDone', A.token, A.sid, 'g2-math/pv2', 28, false);
+-  d1 = due('2026-12-21');
+-  if (!r || !r.ok || !r2 || !r2.ok || d1 !== '') f('a played window is done (got ' + JSON.stringify([r, r2]) + ' due ' + d1 + ')');
+-  else if (rows().length !== notes0 + 1 || rows().slice(-1)[0].kind !== 'back' || !/came back 28/.test(rows().slice(-1)[0].what)) f('a miss when a skill comes back is a note for his teacher');
+-  else ok('a played window is done; a miss when it comes back is a note for his teacher');
+-  d1 = due('2026-12-29');
+-  if (d1 !== 'g2-math/pv1@28') f('4 weeks after the pass it comes back again; the 50-day lesson does not (got ' + d1 + ')');
+-  else ok('4 weeks after the pass it comes back a second time');
+-  r = res('v2ComebackDone', A.token, A.sid, 'g2-math/pv2', 14, true);
++  r = res('v2ComebackDone', A.token, A.sid, 'g2-math/pv1', 14, false);
++  d1 = due('2026-12-17');
++  if (!r || !r.ok || r.done !== false || !r.reteach || r.tries !== 1) f('a miss reteaches and does not close the window (got ' + JSON.stringify(r) + ')');
++  else if (d1 !== 'g2-math/pv1@14') f('after a miss the same window is still due for a retry (got ' + d1 + ')');
++  else if (rows().length !== notes0 + 1 || rows().slice(-1)[0].kind !== 'back' || !/came back 14/.test(rows().slice(-1)[0].what)) f('a miss is still a note for his teacher');
++  else ok('a miss: reteach, the teacher hears of it, and the window stays open for a retry (no mastery logged)');
++  r = res('v2ComebackDone', A.token, A.sid, '/g2-math/pv1.html', 14, true);
++  d1 = due('2026-12-17');
++  if (!r || !r.ok || !r.done || d1 !== '') f('the retry got right closes the window (got ' + JSON.stringify(r) + ' due ' + d1 + ')'); else ok('the retry got right closes the 2-week window');
++  d1 = due('2026-12-30');
++  if (d1 !== '') f('day 27: nothing due (got ' + d1 + ')'); else ok('day 27: nothing due');
++  d1 = due('2026-12-31');
++  if (d1 !== 'g2-math/pv1@28') f('day 28 after the game pass the 4-week window is due (got ' + d1 + ')'); else ok('day 28 after the game pass: it comes back a second time (window 28)');
++  r = res('v2ComebackDone', A.token, A.sid, 'g2-math/pv1', 28, true); d1 = due('2027-01-20');
++  if (!r || !r.done || d1 !== '') f('got right at 4 weeks, it is learned and does not come back (got ' + d1 + ')'); else ok('right at 4 weeks: the skill is done coming back');
++  const cb = ev("v2mState_('" + A.sid + "', 'CB')")['g2-math/pv1'];
++  if (!cb || cb.gp !== '2026-12-03' || !cb[14].ok || !cb[28].ok || cb.miss[14] !== 1) f('the record keeps the game pass day, each right window and the miss (got ' + JSON.stringify(cb) + ')');
++  else ok('the record: game pass day, 14 and 28 right, one miss at 14');
++  r = res('v2ComebackDone', A.token, A.sid, 'g2-math/pv1', 14, true);
+   if (!r || r.ok) f('a window that is not due cannot be marked'); else ok('a window that is not due cannot be marked');
++  { const allow = ev('API_ALLOW'); if (allow.indexOf('v2GamePassed') < 0) f('v2GamePassed must be on API_ALLOW'); else ok('v2GamePassed is on API_ALLOW'); }
+   rt.ctx.__v2lDay = null;
+   if (res('v2Comeback', B.token, B.sid).due.length) f('another boy has nothing come back'); else ok('another boy has nothing come back');
+   return { fails, oks };
+diff --git a/v2/app/index.html b/v2/app/index.html
+index b8c4cc4ff..4da82e7a8 100644
+--- a/v2/app/index.html
++++ b/v2/app/index.html
+@@ -1480,7 +1480,7 @@ async function kid2Day(b) {
+  b.grade = d.grade; b.mine = []; const core = [], addons = [], lines = [];
+  /* a skill he passed 2 or 4 weeks ago comes back first (TEACH-PRACTICE-DEEPEN F5, src/V2Loop.js): its game at its level */
+  ((cb && cb.due) || []).forEach(x => { if (!x.game) return; const id = 'CB.' + x.page + '.' + x.window, name = (V2GAME_NAMES[x.game] || x.game);
+-  GAME_PIECES[id] = {title:name, subject:'', page:'games/' + x.game + '/index.html?skill=' + encodeURIComponent(x.rung || '') + '&back=' + x.window + '&page=' + encodeURIComponent(x.page)};
++  GAME_PIECES[id] = {title:name, subject:'', page:'stage/comeback.html?game=' + encodeURIComponent(x.game) + '&skill=' + encodeURIComponent(x.rung || '') + '&back=' + x.window + '&page=' + encodeURIComponent(x.page)};   /* F5: warm-up, then a mixed round; a miss teaches it again and he tries again */
+   addons.push({id, name:'Play again: ' + name, subj:'GAME', kind:'game'}); });
+  (d.subjects || []).forEach(x => {
+   if (x.lesson && LESSONS.some(l => l.id === x.lesson.id)) { b.mine.push(x.lesson.id); core.push({id:'V2.' + x.lesson.id, name:x.lesson.title});
+diff --git a/v2/app/stage/comeback.html b/v2/app/stage/comeback.html
+new file mode 100644
+index 000000000..5722dd7aa
+--- /dev/null
++++ b/v2/app/stage/comeback.html
+@@ -0,0 +1,145 @@
++<!doctype html>
++<html lang="en">
++<head>
++<meta charset="utf-8">
++<meta name="viewport" content="width=device-width, initial-scale=1">
++<title>It comes back · Tashbar Learning 2.0</title>
++<link rel="stylesheet" href="stage.css">
++<!-- F5, the comeback (docs/TEACH-PRACTICE-DEEPEN.md sections 2-3). Opened from the day page for a skill due back 14 or 28 days after its
++     GAME level was passed (src/V2Loop.js v2Comeback). 1. A warm-up: 2 questions of that skill. 2. A mixed round: 6 questions, 3 of that skill
++     and 3 of other skills of the same game, mixed. Items and the judge are the game's own bank (sky-bridges: SKYBANK), so the skill and range
++     are the game level's. Got it (every question of that skill right but at most one): the window closes (v2ComebackDone true). Not yet: the
++     server keeps the window open and tells the teacher; the lesson's own "learn it again" plays here (its page with ?sendback=), then a new
++     warm-up and mixed round with new numbers. Private proof by seat COORD for F-LOOP: plain look, no new art; not linked from the Royal Road
++     until F-LOOP takes it. ?demo=1 plays with no sign-in (nothing is sent). -->
++<style>
++  html,body{margin:0;background:#f3efe4;font-family:"Andika",system-ui,sans-serif;color:#2a2418}
++  #cb{max-width:760px;margin:0 auto;padding:14px 14px 24px;display:flex;flex-direction:column;gap:12px;align-items:center;min-height:100vh;box-sizing:border-box}
++  #tag{font-weight:800;font-size:18px;color:#7a5320;align-self:stretch;display:flex;justify-content:space-between}
++  #say{font-size:22px;text-align:center;min-height:30px}
++  #q{font-size:56px;font-weight:900;letter-spacing:1px;text-align:center}
++  #ans{display:inline-block;min-width:1.6em;border-bottom:5px solid #c9a24a;color:#1d5fa8}
++  #dots{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;min-height:30px}
++  .grp{display:grid;grid-template-columns:repeat(5,18px);gap:5px}
++  .dot{width:18px;height:18px;border-radius:50%;background:#e0a030}.dot.b{background:#1d5fa8}
++  #pad{display:grid;grid-template-columns:repeat(5,64px);gap:10px;justify-content:center}
++  .k{font:inherit;font-size:28px;font-weight:800;height:60px;border-radius:14px;border:0;background:#fff;box-shadow:0 4px 0 #c9b98f;cursor:pointer}
++  .k:active{transform:translateY(3px);box-shadow:0 1px 0 #c9b98f}
++  .ok #q{color:#1d7a3a} .no #q{color:#b0471a}
++  #prog{display:flex;gap:6px}.pip{width:14px;height:14px;border-radius:50%;background:#ddd3b8}.pip.r{background:#3aa35a}.pip.w{background:#d9731a}
++  #learn{position:fixed;inset:0;width:100%;height:100%;border:0;background:#f3efe4;display:none;z-index:5}   /* the lesson's own screen, full size (as half.js opens a game) */
++  @media (max-width:500px){#q{font-size:44px}#pad{grid-template-columns:repeat(5,56px)}.k{height:54px}}
++</style>
++</head>
++<body>
++<div id="cb">
++  <div id="tag"><span id="part">Warm-up</span><span id="prog"></span></div>
++  <div id="say" aria-live="polite"></div>
++  <div id="q" aria-live="polite"></div>
++  <div id="dots" aria-hidden="true"></div>
++  <div id="pad"></div>
++  <div id="nav"></div>
++  <iframe id="learn" title="Learn it again"></iframe>
++</div>
++<script src="server.js"></script>
++<script>
++(function () {
++  'use strict';
++  var Q = new URLSearchParams(location.search), PAGE = (Q.get('page') || '').replace(/^\/+|\.html$/g, ''), WIN = +Q.get('back') || 14,
++    GAME = Q.get('game') || 'sky-bridges', SKILL = Q.get('skill') || '', DEMO = Q.get('demo') === '1';
++  var $ = function (id) { return document.getElementById(id); }, app = $('cb');
++  var B, mine = [], others = [], items = [], k = 0, typed = '', results = [], tries = 0, busy = false;
++  window.__cb = { log: [], state: function () { var c = items[k] || {}; return { lv: c.lv, i: c.i, own: !!c.own, k: k, n: items.length, part: $('part').textContent, q: $('q').textContent, say: $('say').textContent, tries: tries, results: results.slice(), learn: $('learn').style.display }; } };
++  function log(x) { window.__cb.log.push(x); }
++  function rnd(a) { return a[Math.floor(Math.random() * a.length)]; }
++  function shuffle(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
++  function load(src, cb) { var s = document.createElement('script'); s.src = src; s.onload = cb; s.onerror = function () { $('say').textContent = 'This game cannot come back here yet.'; }; document.head.appendChild(s); }
++
++  /* the game's own items: the skill's levels, and the other skills' levels for the mix (earlier ones first) */
++  function draw(levels, used) {
++    for (var t = 0; t < 60; t++) { var lv = rnd(levels), i = Math.floor(Math.random() * B.level(lv).count), it = B.item(lv, i), key = lv + ':' + i;
++      if (!it || it.op === 'ex' || used[key] || (it.op === '+' && (it.a === 0 || it.b === 0))) continue; used[key] = 1; return it; }
++    return null;
++  }
++  function round() {
++    var used = {}, w = [], m = [], o = [];
++    for (var j = 0; j < 2; j++) w.push(Object.assign(draw(mine, used), { part: 'Warm-up', own: true }));
++    for (j = 0; j < 3; j++) m.push(Object.assign(draw(mine, used), { part: 'Mixed round', own: true }));
++    for (j = 0; j < 3 && others.length; j++) o.push(Object.assign(draw(others, used), { part: 'Mixed round', own: false }));
++    var mix = []; shuffle(m); shuffle(o); while (m.length || o.length) { if (m.length) mix.push(m.shift()); if (o.length) mix.push(o.shift()); }   /* never two of the skill in a row */
++    return w.concat(mix);
++  }
++  function text(it) { return it.op === '+?' ? it.a + ' + ? = ' + it.b : it.a + ' ' + (it.op === '-' ? '−' : '+') + ' ' + it.b + ' = ?'; }
++  function dotsFor(it) {   /* counters for the numbers (orange then blue); take away shows the whole */
++    var g = function (n, c) { var h = '<div class="grp">'; for (var i = 0; i < n; i++) h += '<span class="dot ' + c + '"></span>'; return h + '</div>'; };
++    if (it.a > 20 || it.b > 20) return '';
++    return it.op === '-' ? g(it.a, '') : it.op === '+?' ? g(it.a, '') : g(it.a, '') + g(it.b, 'b');
++  }
++  function pips() { $('prog').innerHTML = items.map(function (x, i) { return '<span class="pip' + (i < results.length ? (results[i] ? ' r' : ' w') : '') + '"></span>'; }).join(''); }
++  function show() {
++    var it = items[k]; typed = ''; busy = false; app.className = '';
++    $('part').textContent = it.part; $('say').textContent = k === 0 ? 'It is back! Type the answer.' : k === 2 ? 'Now a mixed round.' : 'Type the answer.';
++    $('q').innerHTML = text(it).replace('?', '<span id="ans">&nbsp;</span>'); $('dots').innerHTML = dotsFor(it); pips(); $('nav').innerHTML = '';
++  }
++  function key(c) {
++    if (busy || !items[k]) return;
++    if (c === '⌫') typed = typed.slice(0, -1); else if (c === 'OK') { if (typed) check(); return; } else if (typed.length < 3) typed += c;
++    var a = $('ans'); if (a) a.textContent = typed || '\u00a0';
++  }
++  function check() {
++    var it = items[k], j = B.judge(it.lv, it.i, typed); busy = true; results.push(j.ok); log({ item: text(it), typed: typed, ok: j.ok, own: it.own, part: it.part });
++    app.className = j.ok ? 'ok' : 'no';
++    var full = text(it).replace('?', it.op === '+?' ? String(it.b - it.a) : j.right);
++    $('q').textContent = full; $('say').textContent = j.ok ? 'Yes!' : 'Not yet. ' + full.replace(' = ', ' is ').replace('?', '') + '.';
++    pips(); setTimeout(function () { k++; if (k < items.length) show(); else end(); }, j.ok ? 900 : 2200);
++  }
++  function end() {
++    var own = items.map(function (x, i) { return x.own ? results[i] : null; }).filter(function (x) { return x !== null; }),
++      got = own.filter(Boolean).length, right = got >= own.length - 1;
++    log({ end: true, own: got + '/' + own.length, right: right, tries: tries + 1 });
++    var sent = DEMO ? Promise.resolve({ demo: true, done: right, reteach: !right }) : (window.TLS && TLS.comebackDone ? TLS.comebackDone(PAGE, WIN, right) : Promise.resolve({ preview: true }));
++    sent.then(function (r) {
++      log({ server: r });
++      $('dots').innerHTML = ''; $('pad').style.visibility = 'hidden'; app.className = right ? 'ok' : 'no';
++      if (right) {
++        $('part').textContent = 'Done'; $('q').textContent = got + ' of ' + own.length + ' right';
++        $('say').textContent = WIN < 28 ? 'You still know it. It comes back once more in 2 weeks.' : 'You still know it. Well learned!';
++        $('nav').innerHTML = '<button class="st-go" id="home">Done</button>'; $('home').onclick = function () { location.href = '/'; };
++      } else {
++        $('part').textContent = 'Learn it again'; $('q').textContent = got + ' of ' + own.length + ' right';
++        $('say').textContent = 'Let us learn it again. Then try again.';
++        $('nav').innerHTML = '<button class="st-go" id="again">Learn it again</button>'; $('again').onclick = learn;
++      }
++    });
++  }
++  /* the lesson's own "learn it again" (PV.reteachFor, F-LOOP step 4), then a new try with new numbers */
++  function learn() {
++    $('nav').innerHTML = ''; var f = $('learn'); f.style.display = 'block'; $('q').textContent = ''; $('say').textContent = '';
++    f.src = '/' + PAGE + '.html?sendback=comeback&sbskill=' + encodeURIComponent(SKILL) + '&sbline=' + encodeURIComponent('Some were hard.');
++    log({ reteach: PAGE });
++  }
++  window.addEventListener('message', function (e) {
++    if (e.origin !== location.origin || !e.data || e.data.half !== 'reteach-done') return;
++    $('learn').style.display = 'none'; $('learn').src = 'about:blank'; tries++; log({ reteachDone: true });
++    $('say').textContent = 'Now try again.'; $('q').textContent = ''; $('nav').innerHTML = '<button class="st-go" id="go">Try again</button>';
++    $('go').onclick = begin;
++  });
++  function begin() { items = round(); k = 0; results = []; $('pad').style.visibility = 'visible'; show(); }
++
++  ['1','2','3','4','5','6','7','8','9','0','⌫','OK'].forEach(function (c) { var b = document.createElement('button'); b.className = 'k'; b.textContent = c; if (c === 'OK') b.style.gridColumn = 'span 2';
++    b.onclick = function () { key(c); }; $('pad').appendChild(b); });
++  window.addEventListener('keydown', function (e) { if (/^[0-9]$/.test(e.key)) key(e.key); else if (e.key === 'Backspace') key('⌫'); else if (e.key === 'Enter') key('OK'); });
++  if (GAME !== 'sky-bridges' || !PAGE) { $('say').textContent = 'This game cannot come back here yet.'; return; }
++  load('../games/sky-bridges/bank.js', function () {
++    B = window.SKYBANK; var L = B.levels.filter(function (l) { return l.skill === SKILL || (l.also || []).indexOf(SKILL) >= 0; });
++    mine = L.map(function (l) { return l.id; }); if (!mine.length) { $('say').textContent = 'This skill is not in the game yet.'; return; }
++    var lastN = Math.max.apply(null, L.map(function (l) { return l.n; }));
++    var other = B.levels.filter(function (l) { return mine.indexOf(l.id) < 0 && l.op !== 'ex' && l.unit === 1; });
++    others = other.filter(function (l) { return l.n < lastN; }).map(function (l) { return l.id; }).slice(-4);   /* earlier skills of the same game */
++    if (!others.length) others = other.map(function (l) { return l.id; }).slice(0, 4);
++    log({ mine: mine, others: others }); begin();
++  });
++})();
++</script>
++</body>
++</html>
+diff --git a/v2/app/stage/server.js b/v2/app/stage/server.js
+index 5de614bdf..2fbcdaee0 100644
+--- a/v2/app/stage/server.js
++++ b/v2/app/stage/server.js
+@@ -146,8 +146,14 @@
+     onAdjust: null,
+     /* the loop's teacher side (src/V2Loop.js, no money): kind 'back' (a game sent him back to the teaching) or 'stuck' (the check not passed
+        after the teaching again); his teacher sees it under "Needs me now". Sent once, tried once more if the server cannot be reached. */
+-    comebackDone: function (page, win, right) {   /* F5: he played a skill that came back (src/V2Loop.js v2ComebackDone) */
+-      session().then(function (s) { if (s) call('v2ComebackDone', [s.token, s.sid, String(page || ''), Number(win) || 0, !!right]).catch(function () {}); }).catch(function () {});
++    comebackDone: function (page, win, right) {   /* F5: he played a skill that came back (src/V2Loop.js v2ComebackDone). Resolves to the server's
++      answer ({ done } or { done:false, reteach:true }), or { preview:true } with no sign-in; a miss never closes the window */
++      return session().then(function (s) { if (!s) return { preview: true }; return call('v2ComebackDone', [s.token, s.sid, String(page || ''), Number(win) || 0, !!right]); })
++        .catch(function () { return { offline: true }; });
++    },
++    gamePassed: function (page, game) {   /* F5: his game level for this lesson is passed; the skill is learned and its 2/4-week clock starts */
++      return session().then(function (s) { if (!s) return { preview: true }; return call('v2GamePassed', [s.token, s.sid, String(page || ''), String(game || '')]); })
++        .catch(function () { return { offline: true }; });
+     },
+     note: function (kind, o) {
+       o = o || {}; var page = location.pathname, ev = { kind: String(kind || ''), skill: String(o.skill || ''), what: String(o.what || '') };
+diff --git a/v2/app/stage/stage.js b/v2/app/stage/stage.js
+index 0ef84c531..13b3b1df4 100644
+--- a/v2/app/stage/stage.js
++++ b/v2/app/stage/stage.js
+@@ -142,6 +142,8 @@
+     },
+     finish: function (stars) {
+       if (S.game && window.TLS && TLS.gameEnd) TLS.gameEnd(S.key, S.firstTry);
++      if (S.game && window.TLS && TLS.gamePassed && (stars || 0) >= 2) { var q0 = new URLSearchParams(location.search);   /* F5: a level passed from its lesson starts the 2/4-week clock */
++        if (q0.get('from') === 'lesson' && window.parent !== window) { try { TLS.gamePassed(window.parent.location.pathname.replace(/^\/+|\.html$/g, ''), S.gameId); } catch (e) {} } }
+       if (S.game && window.TLS && TLS.comebackDone) { var q = new URLSearchParams(location.search); if (q.get('back') && q.get('page')) TLS.comebackDone(q.get('page'), +q.get('back'), (stars || 0) >= 2); }   /* a skill that came back (F5, src/V2Loop.js): the window is played */   /* a game's run ends: the server pays a new best on this level (src/V2Money.js) */
+       var key = 'stbest-' + S.key, old = 0; try { old = +(localStorage.getItem(key) || 0); if (S.cents > old) localStorage.setItem(key, S.cents); } catch (e) {}
+       var nb = S.cents > old && old > 0;
