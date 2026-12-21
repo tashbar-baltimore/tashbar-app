@@ -14,8 +14,10 @@
   var U3 = window.U3 = {};
   U3.F = [['foot', 'feet', 'inch', 'inches', 12, 5, 'wood'], ['yard', 'yards', 'foot', 'feet', 3, 6, 'wood'], ['gallon', 'gallons', 'quart', 'quarts', 4, 6, 'water'],
     ['quart', 'quarts', 'pint', 'pints', 2, 6, 'water'], ['pound', 'pounds', 'ounce', 'ounces', 16, 4, 'bag']];
-  U3.SCENE = { pic: '/pics/core-math-meas0405-today.webp', alt: 'In a shul kitchen a boy fills a hot-water urn and another weighs a bag of pretzels on a scale', work: true };
-  U3.END = { pic: '/pics/core-math-meas0404-today.webp', alt: 'A boy kneads challah dough in a kitchen under a wall clock while his grandfather smiles' };
+  U3.SCENE = { pic: '/pics/g3-kiddush-kitchen-wide.webp', alt: 'A shul kitchen with an empty wooden counter in front: a man fills an urn, two boys bring a water pitcher and a bag of pretzels', work: true };
+  /* the unit's own picture beside each big bar (order L23-UNITS, placed 2026-12-21) */
+  var ICON = { foot: '/pics/g3-unit-ruler.webp', yard: '/pics/g3-unit-ruler.webp', gallon: '/pics/g3-unit-gallon.webp', quart: '/pics/g3-unit-quart.webp', pint: '/pics/g3-unit-pint.webp', pound: '/pics/g3-unit-pretzels.webp' };   /* full paths: the site build copies only pictures written out in full */
+  U3.END = { pic: '/pics/g3-kiddush-kitchen-wide.webp', alt: 'A shul kitchen with an empty wooden counter in front: a man fills an urn, two boys bring a water pitcher and a bag of pretzels' };
   var LOOK = { wood: ['#e2b878', '#b98142', '#7a4a1c'], water: ['#9fd3f2', '#4f9fd6', '#1f5f8f'], bag: ['#f1d29a', '#c99a4f', '#7a5422'] };
   var css = function () { if ($('#u3css')) return; var s = document.createElement('style'); s.id = 'u3css'; s.textContent =
     '.u3-back{position:absolute;left:3%;right:3%;top:22%;bottom:3%;background:rgba(255,250,238,.93);border:3px solid #b98a4e;border-radius:14px;box-shadow:0 4px 10px rgba(0,0,0,.25)}' +
@@ -38,7 +40,7 @@
     if (o.goal) out += '<span class="u3-goal">' + o.goal + '</span>';
     for (var i = 0; i < rows; i++) { var y = Math.round(y0 + i * (rh + gap)), st = 'left:' + bx + 'px;top:' + y + 'px;width:' + bw + 'px;height:' + rh + 'px;--a:' + L[0] + ';--b:' + L[1] + ';--d:' + L[2];
       if (i >= k) { out += '<span class="u3-bar empty" style="' + st + '"></span>'; continue; }
-      out += '<span class="u3-big" style="left:' + lx + 'px;width:' + lw + 'px;top:' + (y + rh / 2) + 'px">1 ' + f[0] + '</span>';
+      out += '<span class="u3-big" style="left:' + lx + 'px;width:' + lw + 'px;top:' + (y + rh / 2) + 'px">' + (ICON[f[0]] ? '<img src="' + ICON[f[0]] + '" alt="" style="height:' + Math.max(18, rh) + 'px;max-width:' + (lw * .45) + 'px;object-fit:contain;vertical-align:middle;margin-right:3px">' : '') + '1 ' + f[0] + '</span>';
       if (i < open) { out += '<span class="u3-bar' + (o.fresh === i ? ' new' : '') + '" style="' + st + '">'; for (var j = 0; j < f[4]; j++) out += '<span class="u3-c"></span>'; out += '</span>';
         if (o.tags) out += '<span class="u3-tag" style="left:' + (bx + bw + 8) + 'px;top:' + (y + rh / 2) + 'px">' + (i + 1) * f[4] + '</span>'; }
       else out += '<' + (o.tapShut ? 'button' : 'span') + ' class="u3-bar shut" data-u3b="' + i + '" style="' + st + '"' + (o.tapShut ? ' aria-label="open this ' + f[0] + '"' : '') + '></' + (o.tapShut ? 'button' : 'span') + '>'; }

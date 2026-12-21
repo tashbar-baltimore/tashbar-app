@@ -1,7 +1,6 @@
 /* v2/app/g6-words/ws13.js: Level 6 Word Study, Unit 13 (endings ive, ative, itive). Code WS.G6.U13.
    SOURCE: seat 1L3, in her Words Book 5 unit shape (docs/v2-all/pieces/words-678.md); builds on Unit 12 (ant, ent and ient).
-   New rule: listen to the family word. Information gives informative (ation, ative); competition gives competitive (ition, itive);
-   a whole word like protect just adds ive.
+   New rule: Say the family word. Ation gives ative. Ition gives itive. A whole word adds ive.
    The sort hides the ending: he hears talk? and picks ive, ative or itive. Engine: ../g2-words/ws-unit.js. */
 WSU({ perLevel: 5,
 scene: { pic: '/pics/ws6-sc-letters.webp', alt: 'The letters board: five blank sheets on a cork board and a letter box',
@@ -24,25 +23,25 @@ groups: [
  { blank: 'itive$', bin: 'itive', tap: 'itive', tapSay: 'Tap the words spelled with itive.', words: ['positive', 'competitive', 'repetitive'] }
 ],
 SENT: {
- active: 'My little brother is very ___ and never sits still.', massive: 'A ___ rock blocked the road.', expensive: 'That watch is too ___ to buy.', attractive: 'The store has an ___ window display.', protective: 'Wear ___ glasses in the woodshop.', effective: 'This soap is ___ on dirty hands.',
- creative: 'He made a ___ card for Bubby.', imaginative: 'He told an ___ story about a dragon.', informative: 'The museum sign was short and ___.', cooperative: 'The team was ___ and worked together.', decorative: 'The ___ lights hung in the sukkah.',
- positive: 'Stay ___ and try again.', competitive: 'The chess game was very ___: both boys wanted to win.', repetitive: 'The long song was very ___.'
+ active: 'My little brother is very ___ and never sits still.', massive: 'A ___ rock blocked the road.', expensive: 'That watch is too ___ to buy.', attractive: 'Bright colors make the window ___ to shoppers.', protective: 'Wear ___ glasses in the woodshop.', effective: 'This soap is ___ on dirty hands.',
+ creative: 'He made a ___ card for Bubby.', imaginative: 'He told an ___ story about a dragon.', informative: 'The museum sign was short and ___.', cooperative: 'The team was ___ and worked together.', decorative: 'These plates are ___, not for eating.',
+ positive: 'Stay ___ and try again.', competitive: 'The chess game was very ___: both boys wanted to win.', repetitive: 'The song says one line again and again. It is ___.'
 },
 CLUE: { creative: 'good at making up new things', massive: 'huge and heavy', expensive: 'costs a lot of money', repetitive: 'says or does the same thing again and again', protective: 'keeps you safe from harm', informative: 'teaches you facts' },
-RHY: [ ['active', ['attractive', 'inactive'], ['actor', 'massive']], ['five', ['drive', 'alive'], ['active', 'give']], ['protective', ['detective', 'effective'], ['protect', 'active']] ],
+RHY: [ ['active', ['attractive', 'inactive'], ['actor', 'massive']], ['expensive', ['defensive', 'offensive'], ['expense', 'active']], ['protective', ['detective', 'effective'], ['protect', 'active']] ],
 warm: [ ['ancient', 'The pyramids are very ancient.'], ['excellent', 'You did an excellent job.'] ],
 review: [ ['patient', 'Be patient and wait your turn.'], ['important', 'It is important to be kind.'] ],
 heart: [ ['vacuum', 'We vacuum the rug before Shabbos.'], ['cupboard', 'The cups are in the cupboard.'] ],
-sortSay: 'Sort by the ending.', sortHint: 'Tap 🔊. Think of the tion word. Then pick ive, ative or itive.',
+sortSay: 'Sort by the ending.', sortHint: 'Tap 🔊. Think of the family word.',
 hook: { label: 'Endings', title: 'Ive, ative or itive?', pic: '/pics/ws6-sc-letters.webp', alt: 'The letters board: five blank sheets on a cork board and a letter box',
- pair: [ { text: 'Eli gives the book a <b>positive</b> review.', pic: '/pics/ws6-cast-eli.webp', alt: 'Eli talks with a smile' },
+ pair: [ { text: '<b>Protective</b> glasses keep his eyes safe.', pic: '/pics/px-safety-glasses.webp', alt: 'Clear safety glasses' },
          { text: '<b>Active</b> boys carry the bundles.', pic: '/pics/ws6-sc-bindery.webp', alt: 'Boys carry tied bundles of newspapers' } ] },
 hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="spsent">He told an ___ story about a dragon.</p>', opts: ['imaginitive', 'imaginative'], right: 1, n: 'imaginative',
  why: 'The family word is imagination: <b>imaginative</b>.', pay: 'imaginative!' },
 teach: [
  { label: 'ive', title: 'Watch me spell <em>protective</em>.', parts: ['protect', 'ive'], notes: ['Protect is a whole word.', 'Add <b>ive</b>.'], end: 'protect + ive: protective.' },
- { label: 'ative', title: 'Now <em>informative</em>.', parts: ['inform', 'ative'], notes: ['The family word is inform<b>ation</b>.', 'Ation goes with <b>ative</b>.'], end: 'inform + ative: informative.' },
- { label: 'itive', title: 'Now <em>competitive</em>.', parts: ['compet', 'itive'], notes: ['The family word is compet<b>ition</b>.', 'Ition goes with <b>itive</b>.'], end: 'compet + itive: competitive.' }
+ { label: 'ative', title: 'Now <em>informative</em>.', parts: ['inform', 'ative'], notes: ['The family word is inform<b>ation</b>.', 'Ation goes with <b>ative</b>.'], end: 'inform + ative: informative.', we: { w: 'creative', hint: 'Think of creation. Ation gives ative.' } },
+ { label: 'itive', title: 'Now <em>competitive</em>.', parts: ['compet', 'itive'], notes: ['The family word is compet<b>ition</b>.', 'Ition goes with <b>itive</b>.'], end: 'compet + itive: competitive.', we: { w: 'positive', hint: 'Think of position. Ition gives itive.' } }
 ],
 who: { kind: 'who', say: 'Who spelled the missing word right?', show: '<p class="spsent">The long song was very ___.</p>',
  opts: [ { name: 'Akiva', pic: '/pics/ws6-cast-akiva.webp', say: 'repetative' }, { name: 'Eli', pic: '/pics/ws6-cast-eli.webp', say: 'repetitive' } ], right: 1, c: 'repititive',

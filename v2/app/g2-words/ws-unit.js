@@ -156,7 +156,7 @@
        stress-marked word is said with the loud part in words: DES-ert -> "desert, first part loud"; de-SERT -> "desert, last part loud" */
     if (C.loud && window.STAGE && !STAGE.__loud) { var sp0 = STAGE.speak; STAGE.__loud = true;
       STAGE.speak = function (t) { t = String(t || '').replace(/\b([A-Z]{2,})-([a-z]+)\b/g, function (m, a, b) { return (a + b).toLowerCase() + ', first part loud,'; })
-        .replace(/\b([a-z]+)-([A-Z]{2,})\b/g, function (m, a, b) { return (a + b).toLowerCase() + ', last part loud,'; }).replace(/,(\s*[:.?!,])/g, '$1'); return sp0.call(STAGE, t); }; }
+        .replace(/\b([a-z]+)-([A-Z]{2,})\b/g, function (m, a, b) { return (a + b).toLowerCase() + ', last part loud,'; }).replace(/,(\s*[:.?!,])/g, '$1'); return sp0.call(STAGE, t.replace(/\bmynute\b/g, 'minute')); }; }
     var LD = C.loud || null, ldLast = [], loudItem = function (w0) { var rows = LD.filter(function (r) { return (!w0 || r[0].replace('-', '').toLowerCase() === w0) && ldLast.indexOf(r[0]) < 0; });
       if (!rows.length) { ldLast = []; rows = LD.filter(function (r) { return !w0 || r[0].replace('-', '').toLowerCase() === w0; }); } var r = P(rows); ldLast.push(r[0]);
       var it = { kind: 'spell', n: r[1], chunk: true, parts: [r[1]], gap: [0], tiles: shuffle([r[1], r[2], r[3]]), say: 'Say it. What does it mean? Put it in.', show: '<p class="spsent" style="font-size:30px"><b>' + r[0] + '</b></p>',
@@ -320,7 +320,8 @@
     var LEAN = (function () { if (!SCN || C.lean === false || !window.HALF || !HALF.map) return false;
       var m = location.pathname.match(/([a-z0-9-]+\/[a-z0-9-]+)\.html$/), h = m && HALF.map[m[1]]; return !!(h && HALF.games && HALF.games[h.game] && HALF.games[h.game].back !== false); })();
     var groupOfTeach = function (t, i) { var w = t.parts.join('');
-      for (var j = 0; j < G.length; j++) if (G[j].words.indexOf(w) >= 0 || (G[j].blank && new RegExp(G[j].blank).test(w))) return j; return i % G.length; };
+      for (var j = 0; j < G.length; j++) if (G[j].words.indexOf(w) >= 0) return j;   /* review 6 (WS6): a pile's own word list first; a wide blank (ive$) must not take another pile's word */
+      for (j = 0; j < G.length; j++) if (G[j].blank && new RegExp(G[j].blank).test(w)) return j; return i % G.length; };
     var watch = function (sc, t) {   /* My turn. Just watch: the boxes fill by themselves, each step said aloud */
       var bxs = '<div class="spboxes' + (SCN.at ? ' pv-onboxes' : '') + '" id="tb">' + t.parts.map(function () { return '<span class="spbox' + (SCN.at && t.parts.some(function (q) { return q.length > 2; }) ? ' chunk' : '') + '"></span>'; }).join('') + '</div>';
       PV.show(sc, '<p class="demo-mine">My turn. Just watch.</p>' + STAGE.say(t.title) + (SCN.at ? '' : bxs) + '<ol class="demo" id="dmo"></ol>');

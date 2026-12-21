@@ -1,7 +1,7 @@
 /* v2/app/g7-words/ws14.js: Level 7 Word Study, Unit 14 (number roots mono, poly, multi, kilo, milli). Code WS.G7.U14.
    SOURCE: seat 1L3, in her Words Book 5 unit shape (docs/v2-all/pieces/words-678.md); builds on Unit 13 (ad becomes acc, app, att).
-   New roots: mono means one (monorail); poly and multi mean many (polygon, multiply); kilo means a thousand (kilogram) and milli
-   means a thousandth part (millimeter). The sort hides the root: he hears it and picks one, many, or a thousand and a thousandth. Engine: ../g2-words/ws-unit.js. */
+   New roots: Mono is one. Poly and multi are many. Kilo is a thousand. Milli is a thousandth.
+   The sort hides the root: he hears it and picks one, many, or a thousand and a thousandth. Engine: ../g2-words/ws-unit.js. */
 WSU({ perLevel: 5,
 scene: { pic: '/pics/ws6-sc-lab.webp', alt: 'The science lab: five jars with blank labels and a blank whiteboard',
  places: [ { x: 35, y: 5, w: 18, h: 12, top: true }, { x: 61, y: 5, w: 18, h: 12, top: true }, { x: 84, y: 5, w: 18, h: 12, top: true } ],
@@ -20,7 +20,7 @@ say: { monorail: 'mono + rail', monotone: 'mono + tone', monologue: 'mono + logu
 groups: [
  { blank: 'mono', bin: 'mono: one', tap: 'mono (one)', tapSay: 'Tap the words with mono. Mono means one.', words: ['monorail', 'monotone', 'monologue', 'monogram'] },
  { blank: 'poly|multi', bin: 'poly, multi: many', tap: 'poly or multi (many)', tapSay: 'Tap the words that mean many.', words: ['polygon', 'multiply', 'multitude', 'multicolored'] },
- { blank: 'kilo|milli', bin: 'kilo, milli: a thousand, a thousandth', tap: 'kilo or milli', tapSay: 'Tap the words with kilo or milli.', words: ['kilogram', 'kilometer', 'millimeter', 'milliliter'] }
+ { blank: 'kilo|milli', bin: 'kilo, milli', tap: 'kilo or milli', tapSay: 'Tap the words with kilo or milli.', words: ['kilogram', 'kilometer', 'millimeter', 'milliliter'] }
 ],
 SENT: {
  monorail: 'We rode a train on one rail: a ___.', monotone: 'He read in a flat ___ with no feeling.', monologue: 'One boy said a long ___ in the play.', monogram: 'His initials were sewn on as a ___.',
@@ -34,14 +34,14 @@ review: [ ['vision', 'Glasses help his vision.'], ['technician', 'A lab technici
 heart: [ ['ninety', 'Zeidy is ninety years old.'], ['height', 'Measure his height.'] ],
 sortSay: 'Sort by the number root.', sortHint: 'Tap 🔊. One, many, or a thousand and a thousandth?',
 hook: { label: 'Number roots', title: 'One, many, a thousand.', pic: '/pics/ws6-sc-lab.webp', alt: 'The science lab: five jars with blank labels and a blank whiteboard',
- pair: [ { text: 'The scale shows one <b>kilogram</b> of flour.', pic: '/pics/kitchen-scale-with-bowl.webp', alt: 'A digital kitchen scale with a steel bowl on top' },
+ pair: [ { text: 'This bowl holds one <b>kilogram</b> of flour.', pic: '/pics/bowl-of-flour.webp', alt: 'A metal bowl full of flour' },
          { text: 'The middle shape has six straight sides: a <b>polygon</b>.', pic: '/pics/color-wheel.webp', alt: 'A color wheel: a ring of colors around a six-sided shape' } ] },
 hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="spsent">The rainbow was ___.</p>', opts: ['multicolored', 'multycolored'], right: 0, n: 'i',
  why: 'multi + colored: multi ends in i. <b>multicolored</b>.', pay: 'multicolored!' },
 teach: [
  { label: 'mono', title: 'Watch me spell <em>monorail</em>.', parts: ['mono', 'rail'], notes: ['Root: <b>mono</b>, one.', 'Then <b>rail</b>.'], end: 'mono + rail: a train on one rail.' },
- { label: 'poly, multi', title: 'Now <em>polygon</em>.', parts: ['poly', 'gon'], notes: ['Root: <b>poly</b>, many.', 'Then <b>gon</b>, angles.'], end: 'poly + gon: many angles.' },
- { label: 'kilo, milli', title: 'Now <em>kilometer</em>.', parts: ['kilo', 'meter'], notes: ['Root: <b>kilo</b>, a thousand.', 'Then <b>meter</b>.'], end: 'kilo + meter: a thousand meters.' }
+ { label: 'poly, multi', title: 'Now <em>polygon</em>.', parts: ['poly', 'gon'], notes: ['Root: <b>poly</b>, many.', 'Then <b>gon</b>, angles.', '<b>Multi</b> means many too: multiply.'], end: 'poly + gon: many angles.' },
+ { label: 'kilo, milli', title: 'Now <em>kilometer</em>.', parts: ['kilo', 'meter'], notes: ['Root: <b>kilo</b>, a thousand.', 'Then <b>meter</b>.', '<b>Milli</b> means a thousandth: millimeter.'], end: 'kilo + meter: a thousand meters.' }
 ],
 who: { kind: 'who', say: 'Who spelled the missing word right?', show: '<p class="spsent">The ant was one ___ long.</p>',
  opts: [ { name: 'Yoni', pic: '/pics/ws6-cast-yoni.webp', say: 'milimeter' }, { name: 'Gavriel', pic: '/pics/ws6-cast-gavriel.webp', say: 'millimeter' } ], right: 1, c: 'millemeter',
