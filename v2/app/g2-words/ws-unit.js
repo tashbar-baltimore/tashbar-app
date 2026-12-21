@@ -18,7 +18,7 @@
     w = w.toLowerCase();
     var t = w.match(TEAMS ? (OWN[w] ? TEAMS : BROAD) : /tch|dge|ck|ll|ss|ff|sh|ch|th|ng(?!e$)|wh|ph|[a-z]/g), s = t.join(' · ');
     if (/[aeiou][^aeiou]e$/.test(w) && !/(ee|ea|oa|ai|oo)[^aeiou]e$/.test(w) && t[t.length - 1] === 'e') s = t.slice(0, -1).join(' · ') + ' + silent e (it makes ' + w.match(/([aeiou])[^aeiou]e$/)[1] + ' say its name)';
-    if (/x/.test(w)) s += ' · x says /ks/';
+    if (/x/.test(w)) s += ' · x says k and s';
     return s;
   };
   /* PIC: word pictures from the storybook order WS-WORDS-1 (docs/art-orders/WS-WORDS-1.md), written out in full so the 2.0 build copies them; one line per unit that first uses them; each checked against every unit's sentence (G4 U13-14 turn badge off); all 152 in, 2026-12-16 */
