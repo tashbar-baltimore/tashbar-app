@@ -1,0 +1,36 @@
+{
+ "reviewer": "fresh independent reviewer, rev2 (2026-12-21); re-check of v2/app/g6-math/prop7.js in the working tree after the rev1 fixes (cut accepts both gaps, new checkSet, teach2 line, reteach try, scissor size). Screenshots not re-taken for this rev; the rev1 look (prop7-1366-*, prop7-390-*) stands for every screen except the scissor buttons, which were not looked at again.",
+ "method": "Same node checker as rev1 (stub PV/G4/STAGE/document), 300 rounds of every maker (I.cut, I.pair, I.join, I.split, I.same, I.name, I.miss), now with the cut test changed to: exactly two gaps give the parts a x b and a x c (after b and after c) and the key accepts exactly those two. Also 300 rounds of the reteach try cutAct({a, b: 9, c: 1}) and 300 rounds of it.auto's wrong gap (never b or c, always inside the tray). checkSet kinds printed: cut, area, pair, join, pick (name), cut. Diff read line by line.",
+ "lessons": {
+  "g6-math/prop7": {
+   "scores": {
+    "goal": 4,
+    "teaching": 4,
+    "progression": 4,
+    "thinking": 4,
+    "mistakes": 4,
+    "variety": 4,
+    "taught": 4,
+    "correct": 4,
+    "warm": 4,
+    "feel": 4,
+    "words": 4,
+    "answers": 5,
+    "pair": 4
+   },
+   "verdict": "PASS",
+   "must_fix": [],
+   "rev1_must_fix": [
+    "I.cut second right answer: FIXED. finish accepts k === b || k === c; 0 failures in 300 cut items; it.auto's wrong gap is never b or c and always inside the tray (300/300).",
+    "check kinds never practised: FIXED. checkSet is now cut, split (area), pair, join, name, cut; every kind is in a Together and the short try before the check."
+   ],
+   "notes": [
+    "Answers: 0 wrong keys in 300 rounds of every maker, the fixed items and the reteach try (a x (9 + 1): right gaps 9 and 1).",
+    "rev1 should-fixes: teach2 line now 'Swap: 25 x 4 x 7. Group (25 x 4) first.', so the ( ) appear once before the Group items (partly fixed; a line showing '(25 x 7) x 4 = 25 x (7 x 4)' would still help). Reteach try is now a cut of a x (9 + 1) with hint 'Cut off the 1. Each part keeps all the rows.', which matches the fill-to-10 demo. Scissor buttons are now 0.9 of a column wide, min 24px (not looked at again at 390).",
+    "Still open (should fix): the + pairs always make 100, while the game's P7 adds to make a ten (38 + 2); 'round number' is never named in a Watch me.",
+    "I.same and I.miss are now unused (dead code); remove them or put them back in a Together later.",
+    "Two cut items in the check (slots 1 and 6) are fine but repeat; a second pair or join would give more variety."
+   ]
+  }
+ }
+}
