@@ -12,7 +12,7 @@ right one, and a place chart (hundreds, tens, ones; the place that matters lit).
 
 ## Done
 - Chapter 1, Lodge Run: 4 levels, one per lesson it took from The Builders' Yard: P1 g2-math/pv1, P2 pv2, P3 pv3, P4 pv4 (177 items, fixed seed).
-- `half.js`: pv1-pv4 now open the Cup (`lv` P1-P4).
+- `half.js`: pv1-pv4 now open the Cup (`lv` P1-P4), and `cedar-peak` is in HALF.games. v2/tests/half.js follows pv1 into the Cup (passes). program.json / plan.js still say yard for pv1-pv4 (MAP wins); update them with the next program sync.
 - `docs/v2-all/program/game-mistakes.js` reads the bank: clean (0 flags).
 - `v2/tests/cedar-peak.js`: bank (every wrong gate a named mistake, its line at most 10 words, a chart), half.js lines, a 24-gate run at
   1366x768 with two same-kind misses to the end card, 4 gates at 390x844: all pass, 0 page errors.
@@ -20,7 +20,7 @@ right one, and a place chart (hundreds, tens, ones; the place that matters lit).
 - Picture order SKI1 (14 pictures: racer, rival, coach, cup, ambulance, opening, map, payoffs) emailed 2026-12-20 (`docs/art-orders/SKI1.md`).
 
 ## Next step (exact)
-1. Fresh review of chapter 1 against GREAT-GAMES (11 ingredients) and the 4 pairs (lesson then its level); save in `docs/v2-gallery/reviews/ski-g1-rev1.json`; fix every point under 4 that does not wait on SKI1.
+1. (Started 2026-12-20, stopped by a usage limit before it wrote anything: run it again.) Fresh review of chapter 1 against GREAT-GAMES (11 ingredients) and the 4 pairs (lesson then its level); save in `docs/v2-gallery/reviews/ski-g1-rev1.json`; fix every point under 4 that does not wait on SKI1.
 2. Chapter 2 (Grade 2 add and subtract to 1,000: add1 sub1 add4 sub2 add2 add3, word1 word2), then Grade 3 (pv10k est1 est2 col3 mul3 rem3 word3), Grade 4 (mul5a-c div5a-b word5 pv5a-d add5 sub5 expr5), Grade 5 (mul6 div6a-b pv6a ord6 expr6 eq6). For each: generator with the lesson's numbers and its real mistakes, a miss line per mistake, a picture (the column / the chart), its half.js line, a MOODS key from Snowline's 12.
 3. When SKI1 arrives: catalog rows, swap the stand-ins (`COACH`, `SKIER`, `CUP` in game.js, `pics` to createWorld), drop `.cp-rival` and `sledTint`, use `ski-map-course` in map().
 
