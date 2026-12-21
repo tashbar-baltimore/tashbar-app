@@ -19,7 +19,7 @@ Base: `claude/v2-all` **265805ea0** (16:16 UTC), read with narrow API reads plus
 
 **Why COORD did not add the other 24 files:** the Drive tool returns each picture as base64 text in the conversation (about 0.3-0.7 MB each, about 12 MB in all), and this session cannot reach Drive's web host. The art-intake session that placed 1-12 should place these 24 the same way, with catalog rows and a check against each order line. **Owner: ART intake (session_01JPKZXFxD9HeENJjxthcf2T), or WS3.** Nothing is reordered.
 
-**Patch** `docs/v2-all/pieces/WS3-U1-3-10-11-12.patch` (against 265805ea0, sha256 `3a3147b54c89…`, 16 files):
+**SUPERSEDED 19:00 (COORD-ROUTE-3): the WS3 owner built all 28 units at 17:10; do not apply.** **Patch** `docs/v2-all/pieces/WS3-U1-3-10-11-12.patch` (against 265805ea0, sha256 `3a3147b54c89…`, 16 files):
 - `v2/app/g3-words/ws1, ws3, ws10, ws11, ws12` (.js and .html), emitted by `python3 docs/v2-all/pieces/ws3-units/mk.py emit` from WS3's reviewed unit files. The other 23 emitted pages were removed, so no page points at a missing picture.
 - `program.json`: those five rows have `lesson` set, status "built". `python3 docs/v2-all/program/mk.py` rebuilt `program/data.js` and `stage/plan.js`.
 - `games/half.js`: `g3-words/wsN → Snowline WS.G3.UNN` for the five, placed before `g4-words/ws1`.
