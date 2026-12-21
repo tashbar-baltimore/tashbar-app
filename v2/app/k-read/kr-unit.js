@@ -294,7 +294,7 @@
       var lab = function (n) { return '<span class="krbin"><b>' + n + '</b>' + (n === 1 ? '<span class="krclap">👉</span>' : '') + '</span>'; };
       return on({ kind: 'sort', say: 'Listen: ' + ws.join(', ') + '. Put them in order. Start on the left.', hear: ws.join('. '), bins: [lab(1), lab(2), lab(3)], cards: shuffle(ws.map(function (w, i) { return [card(w), i]; })),
         why: 'Left to right: <b>' + ws.join(', ') + '</b>.', short: 'Left to right', ansText: ws.join(' → ') }); };
-    var build = function (w, say) { w = w || pick(C.words); var lt = (C.tiles || KN.concat(L ? [L] : [])).filter(function (c, i, a) { return a.indexOf(c) === i; });
+    var build = function (w, say) { w = w || (OLD.length && !C.tiles && Math.random() < 0.34 ? pick(OLD) : pick(C.words)); var lt = (C.tiles || KN.concat(L ? [L] : [])).filter(function (c, i, a) { return a.indexOf(c) === i; });
       var ex = shuffle(lt.filter(function (c) { return w.indexOf(c) < 0; })).slice(0, 2);
       return on({ kind: 'spell', n: w, say: say || 'Listen. Build the word.', hear: w + '. ' + w + '.', tiles: shuffle(w.split('').concat(ex)),
         why: '<b>' + w + '</b>: ' + w.split('').join(' · ') + '.', short: 'Build "' + w + '"', pay: w + '!' }); };
@@ -314,7 +314,10 @@
     /* a word he hears, on a card with no letters: the speaker says it */
     var ear = function (w) { return '<span class="krpc krau" data-w="' + w + '"><span class="krear">👂</span><span class="krspk" role="button" aria-label="Hear it" data-krsay="' + w + '">🔊</span></span>'; };
     /* READ (blend): three words written on the scene; he hears each card and puts it on the word it says, so he must sound out each written word */
-    var read = function () { var ws = shuffle(C.words).slice(0, 3);
+    /* review 9: more words. Short words he can read with the letters he knows, mixed in as review (no pets: no dog, pup) */
+    var BANK = ['cat', 'hat', 'mat', 'sat', 'pat', 'map', 'tap', 'nap', 'pan', 'man', 'can', 'tan', 'pin', 'tin', 'sit', 'pit', 'tip', 'dip', 'dig', 'big', 'wig', 'hot', 'pot', 'top', 'hop', 'got', 'not', 'sun', 'run', 'fun', 'bun', 'cup', 'bug', 'rug', 'hug', 'mug', 'tub', 'bed', 'red', 'hen', 'pen', 'ten', 'net', 'wet', 'jet', 'leg', 'fan', 'van', 'jam', 'fix', 'six', 'mix', 'box', 'web', 'zip', 'yes', 'kid', 'kit'];
+    var OLD = BANK.filter(function (w) { return (C.words || []).indexOf(w) < 0 && w.split('').every(function (c) { return KN.indexOf(c) >= 0; }); });
+    var read = function () { var ws = C.words.length >= 3 && OLD.length ? shuffle(C.words).slice(0, 2).concat([pick(OLD)]) : shuffle(C.words).slice(0, 3); ws = shuffle(ws);
       return on({ kind: 'sort', say: 'Tap a card to hear it. Put it on that word.', bins: ws.map(function (w) { return '<b class="krwd">' + w + '</b>'; }), cards: shuffle(ws.map(function (w, i) { return [ear(w), i]; })),
         why: ws.map(function (w) { return '<b>' + w + '</b>'; }).join(', ') + '.', short: 'Read ' + ws.join(', '), ansText: ws.join(', ') }); };
     /* COUNT the sounds: each word he hears goes on 2 boxes or 3 boxes */
