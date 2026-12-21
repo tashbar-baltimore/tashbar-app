@@ -55,3 +55,40 @@ function v2Now(token) {
   var list = Object.keys(by).map(function (k) { return by[k]; }).sort(function (a, b) { return (a.kind === 'stuck' ? 0 : 1) - (b.kind === 'stuck' ? 0 : 1) || b.at - a.at; });
   return { at: gcNow_(), list: list };
 }
+
+/* ---------- the comeback (TEACH-PRACTICE-DEEPEN F5): each skill comes back 2 and 4 weeks after he passed its lesson ----------
+   The day he passed is the lesson's pass in the 2.0 ledger (src/V2Money.js, key '<page>:pass'). A window is done once he has played it
+   (right or not); a miss is also a note for his teacher ("Needs me now"). Kept in V2_PayState under 'CB'. No money here. */
+V2L.WINDOWS = [14, 28];
+V2L.DUE_MAX = 3;
+function v2lDays_(a, b) { return Math.round((Date.parse(b + 'T00:00:00Z') - Date.parse(a + 'T00:00:00Z')) / 86400000); }
+function v2lDue_(bid) {
+  var today = gcDay_(), done = v2mState_(bid, 'CB'), ap = v2bApproved_(), out = [];
+  v2mLedger_(bid).forEach(function (r) {
+    var m = /^v2m:[^:]+:(.+):pass$/.exec(r.key); if (!m || !r.day) return;
+    var page = m[1], L = ap.filter(function (a) { return String(a.page || '').replace(/\.html$/, '') === page; })[0]; if (!L) return;
+    var d = v2lDays_(r.day, today), mine = done[page] || {};
+    var w = V2L.WINDOWS.filter(function (x) { return d >= x && !mine[x]; }).pop();   /* the latest window past and not yet played (it covers an earlier one) */
+    if (w != null) out.push({ page: page, title: String(L.title || page), skill: String(L.id), game: String(L.game || ''), rung: String(L.gameRung || ''), window: w, passed: r.day, days: d });
+  });
+  return out.sort(function (a, b) { return b.days - a.days; }).slice(0, V2L.DUE_MAX);
+}
+/* his pages: what comes back today */
+function v2Comeback(token, sid) {
+  var w = v2mWho_(token, sid); if (w.look) return { ok: true, look: true, due: [] };
+  return { ok: true, due: v2lDue_(w.bid) };
+}
+/* he played a skill that came back: the window is done; a miss tells his teacher */
+function v2ComebackDone(token, sid, page, win, right) {
+  var w = v2mWho_(token, sid); if (w.look) return { ok: true, look: true };
+  page = String(page || '').replace(/^\/+|\.html$/g, ''); win = Number(win);
+  var due = v2lDue_(w.bid).filter(function (x) { return x.page === page && x.window === win; })[0];
+  if (!due) return { ok: false, why: 'not due' };
+  sgLock_(function () {
+    var st = v2mState_(w.bid, 'CB'); st[page] = st[page] || {};
+    V2L.WINDOWS.forEach(function (x) { if (x <= win) st[page][x] = st[page][x] || { day: gcDay_(), ok: x === win ? !!right : null }; });   /* a later window covers an earlier one he missed */
+    v2mPutState_(w.bid, 'CB', st);
+  });
+  if (!right) v2LoopNote(token, sid, page, { kind: 'back', skill: due.skill, what: 'came back ' + win + ' days' });
+  return { ok: true };
+}

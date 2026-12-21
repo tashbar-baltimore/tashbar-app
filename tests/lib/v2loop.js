@@ -4,7 +4,8 @@
      - the same note sent twice in a minute is kept once; a day holds at most V2L.DAY_MAX notes per boy;
      - staff see today's notes, one row per boy and skill, stuck first; a boy and a parent cannot read them;
      - no money moves (1.0's and 2.0's ledgers stay empty);
-     - both calls are on API_ALLOW; the teacher's "Needs me now" asks v2Now, and the stage sends the notes.
+     - both calls are on API_ALLOW; the teacher's "Needs me now" asks v2Now, and the stage sends the notes;
+     - the comeback (F5): a passed lesson's skill comes back at 2 and 4 weeks (v2Comeback), a played window is done, a miss tells his teacher.
    Returns { fails, oks }. */
 const fs = require('fs'), path = require('path'), vm = require('vm');
 const ROOT = path.join(__dirname, '..', '..'), R = path.join(ROOT, 'server') + '/';
@@ -89,5 +90,29 @@ module.exports = function v2loop() {
   /* no money */
   const m2 = ev("v2mRows_(V2M.TAB).length");
   if (m2 !== 0) f('the loop must not pay (V2_Money has ' + m2 + ' rows)'); else ok('no money moves');
+
+  /* THE COMEBACK (F5): a lesson passed 20 days ago comes back (2 weeks); played, it waits for 4 weeks; a lesson passed 50 days ago comes back once */
+  vm.runInContext("v2mPost_('" + A.sid + "', 'lesson', 1000, 'g2-math/pv1:pass', 'made-up pass', 'g2-math/pv1', '2026-12-01')", rt.ctx);
+  vm.runInContext("v2mPost_('" + A.sid + "', 'lesson', 1000, 'g2-math/pv2:pass', 'made-up pass', 'g2-math/pv2', '2026-11-01')", rt.ctx);
+  const due = (day) => { rt.ctx.__v2lDay = day; const x = res('v2Comeback', A.token, A.sid); return x && x.due ? x.due.map(d => d.page + '@' + d.window).join(',') : JSON.stringify(x); };
+  let d1 = due('2026-12-10');
+  if (d1 !== 'g2-math/pv2@28') f('9 days after a pass nothing comes back; 50 days after, the 4-week window (got ' + d1 + ')');
+  else ok('9 days after a pass nothing comes back; a lesson passed 50 days ago comes back once (its 4-week window)');
+  d1 = due('2026-12-21');
+  if (d1 !== 'g2-math/pv2@28,g2-math/pv1@14') f('20 days after a pass its 2-week window is due (got ' + d1 + ')');
+  else ok('20 days after a pass the skill comes back (2 weeks), oldest first, with its game and rung');
+  const notes0 = rows().length;
+  r = res('v2ComebackDone', A.token, A.sid, '/g2-math/pv1.html', 14, true); const r2 = res('v2ComebackDone', A.token, A.sid, 'g2-math/pv2', 28, false);
+  d1 = due('2026-12-21');
+  if (!r || !r.ok || !r2 || !r2.ok || d1 !== '') f('a played window is done (got ' + JSON.stringify([r, r2]) + ' due ' + d1 + ')');
+  else if (rows().length !== notes0 + 1 || rows().slice(-1)[0].kind !== 'back' || !/came back 28/.test(rows().slice(-1)[0].what)) f('a miss when a skill comes back is a note for his teacher');
+  else ok('a played window is done; a miss when it comes back is a note for his teacher');
+  d1 = due('2026-12-29');
+  if (d1 !== 'g2-math/pv1@28') f('4 weeks after the pass it comes back again; the 50-day lesson does not (got ' + d1 + ')');
+  else ok('4 weeks after the pass it comes back a second time');
+  r = res('v2ComebackDone', A.token, A.sid, 'g2-math/pv2', 14, true);
+  if (!r || r.ok) f('a window that is not due cannot be marked'); else ok('a window that is not due cannot be marked');
+  rt.ctx.__v2lDay = null;
+  if (res('v2Comeback', B.token, B.sid).due.length) f('another boy has nothing come back'); else ok('another boy has nothing come back');
   return { fails, oks };
 };
