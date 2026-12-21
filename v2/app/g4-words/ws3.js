@@ -21,9 +21,15 @@ warm: [ ['eight', 'Chanukah has eight nights.'], ['tray', 'Put it on the tray.']
 review: [ ['drain', 'The water went down the drain.'], ['build', 'Let’s build a sukkah.'] ],
 heart: [ ['people', 'Many people came.'], ['police', 'The police helped us.'], ['ski', 'Can you ski?'] ],
 sortSay: 'Sort by the long e spelling.', sortHint: 'Tap 🔊. Is it ee, ea, e_e or ey?',
+/* THE SCENE (WS4, order WS4-1 #3, arrived 2026-12-21): the fruit stand before Rosh Hashanah. He puts each word on the honey jars of its long e spelling and writes each word on the big sign. What grows: the pictures of the words come in. */
+scene: { pic: '/pics/ws4-sc-fruit-stand.webp', alt: 'A fruit stand: a boy and his grandfather behind six honey jars with blank labels',
+ places: [ { x: 23, y: 62, w: 26, h: 14 }, { x: 50, y: 62, w: 26, h: 14 }, { x: 77.5, y: 62, w: 26, h: 14 } ],
+ at: { x: 88, y: 20, w: 20 },
+ grows: { pieces: ['/pics/ws-w-peach.webp', '/pics/ws-w-honey.webp', '/pics/ws-w-valley.webp', '/pics/ws-w-key.webp'], size: 7, n: 10, path: [[28, 88], [72, 88], 0] } },
+today: 'Long e has many spellings.',
 guide: '/pics/core-c45-avrumi-guide.webp',
 cast: [ { name: 'Avrumi', pic: '/pics/ws4-pose-avrumi-point.webp' }, { name: 'Yehuda', pic: '/pics/ws4-pose-yehuda-think.webp' }, { name: 'Binyamin', pic: '/pics/core-c45-cast-binyamin.webp' } ],
-hook: { label: 'Sweet honey', title: 'Long e, many ways.', pic: '/pics/bees-on-flower-pollen.webp', alt: 'Two honey bees on a white flower',
+hook: { label: 'Sweet honey', title: 'Long e, many ways.', pic: '/pics/ws4-sc-fruit-stand.webp', alt: 'A boy and his grandfather behind six honey jars',
  pair: [ { text: 'Bees make sweet <b>honey</b>.', pic: '/pics/ws-w-honey.webp', alt: 'A jar of honey with a wooden dipper' },
          { text: 'A <b>bee</b> sat on a flower.', pic: '/pics/ws-w-bee.webp', alt: 'A honeybee on a flower' } ],
  point: 'Honey and bee both say long e. Long e can be spelled ey, ee, ea or e_e.' },
@@ -31,8 +37,9 @@ hookb: { kind: 'pick', say: 'Which word ends with long e?', show: '<p class="sps
  why: '<b>Honey</b>: h · o · n · ey. Here ey at the end says long e.', pay: 'The team ey can say long e!' },
 teach: [
  { label: 'ee', title: 'Watch me spell <em>reef</em>.', parts: ['r', 'ee', 'f'], notes: ['/r/. Write <b>r</b>.', 'Long e. Write <b>ee</b>.', '/f/. Write <b>f</b>.'], end: 'The team ee says long e: reef.', we: { w: 'sleep', hint: 'Long e: ee, like reef.' } },
- { label: 'ea', title: 'Now <em>peach</em>.', parts: ['p', 'ea', 'ch'], notes: ['/p/. Write <b>p</b>.', 'Long e. Here it is <b>ea</b>.', '/ch/. After two vowels, ch, not tch. Write <b>ch</b>.'], end: 'The team ea says long e: peach.', we: { w: 'cheap', hint: 'Long e: ea, like peach.' } },
- { label: 'ey', title: 'Now <em>valley</em>.', parts: ['v', 'a', 'll', 'ey'], notes: ['/v/. Write <b>v</b>.', 'Short a. Write <b>a</b>.', '/l/. Write <b>ll</b>.', 'Long e at the end. Here it is <b>ey</b>.'], end: 'The ey at the end can say long e: valley, honey. (In they, ey says long a.)', we: { w: 'honey', hint: 'Long e at the end: ey.' } }
+ { label: 'ea', title: 'Now <em>peach</em>.', parts: ['p', 'ea', 'ch'], notes: ['/p/. Write <b>p</b>.', 'Long e. Here it is <b>ea</b>.', '/ch/. After ea, write just <b>ch</b>.'], end: 'The team ea says long e: peach.', we: { w: 'cheap', hint: 'Long e: ea, like peach.' } },
+ { label: 'ey', title: 'Now <em>valley</em>.', parts: ['v', 'a', 'll', 'ey'], notes: ['/v/. Write <b>v</b>.', 'Short a. Write <b>a</b>.', '/l/. Write <b>ll</b>.', 'Long e at the end. Here it is <b>ey</b>.'], end: 'The ey at the end can say long e: valley, honey.', we: { w: 'honey', hint: 'Long e at the end: ey.' } },
+ { label: 'e_e', title: 'Now <em>these</em>.', parts: ['th', 'e', 's', 'e'], notes: ['/th/. Write <b>th</b>.', 'Long e. Write <b>e</b>.', '/z/. Here it is <b>s</b>.', 'Add a silent <b>e</b>. It makes e say its name.'], end: 'e, then s, then silent e: these.', we: { w: 'scene', hint: 'e, then n, then silent e.' } }
 ],
 who: { kind: 'who', say: 'How do you spell "money"? Who’s right?', show: '<p class="spsent">Put your ___ in the tzedakah box.</p>',
  opts: [ { name: 'Dovid', pic: '/pics/core-c45-cast-dovid.webp', say: 'money' }, { name: 'Tzvi Hirsch', pic: '/pics/core-c45-cast-tzvi.webp', say: 'monee' } ], right: 0, c: 'muney',

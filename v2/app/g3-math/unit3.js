@@ -25,10 +25,10 @@
     up: function (t) { var f = pick(); return up(f, kOf(f), { tags: t }); },
     /* deepen: change first, then compare */
     cmp: function (f0, k0, s0) { var f = f0 || pick(), k = k0 || R(2, Math.min(4, f[5])), w = R(0, 2), d = R(1, Math.max(1, Math.min(3, f[4] - 1))), s = s0 || k * f[4] + [d, 0, -d][w];
-      if (s0) w = s0 > k * f[4] ? 0 : s0 === k * f[4] ? 1 : 2; var sg = ['<', '=', '>'][w], sh = ['&lt;', '=', '&gt;'][w];
-      return { kind: 'pick', keep: true, say: 'Change first. Then compare.', show: B(pl(k, f, true) + ' ' + Q + ' ' + pl(s, f, false)), opts: ['<', '=', '>'], right: w, n: sg, short: pl(k, f, true) + ' vs ' + s,
+      if (s0) w = s0 > k * f[4] ? 0 : s0 === k * f[4] ? 1 : 2; var sg = ['<', '=', '>'][w], sh = ['&lt;', '=', '&gt;'][w], wd = ['is less than', 'is the same as', 'is more than'][w];
+      return { kind: 'pick', keep: true, say: 'Change the big units first. Then compare.', show: B(pl(k, f, true) + ' ' + Q + ' ' + pl(s, f, false)), opts: ['<', '=', '>'], right: w, n: sg, short: pl(k, f, true) + ' vs ' + s,
         keepDraw: function () { U3.show(f, k, { open: k }); },
-        why: pl(k, f, true) + ' = ' + k * f[4] + ' ' + f[3] + '. ' + k * f[4] + ' ' + sh + ' ' + s + ': <b>' + sh + '</b>.' }; },
+        why: pl(k, f, true) + ' = ' + k * f[4] + ' ' + f[3] + '. ' + k * f[4] + ' <b>' + wd + '</b> ' + s + '.' }; },
     /* the usual mistake: 3 feet = 30 inches (he used 10 in a foot) */
     oops: function () { var k = R(2, 5), f = F[0], nm = ['Dovid', 'Avi', 'Chaim'][R(0, 2)];
       return { kind: 'pick', say: nm + ' says ' + k + ' feet is ' + k * 10 + ' inches. What went wrong?', show: B(k + ' feet = ' + k * 10 + ' inches ?'),
@@ -63,7 +63,7 @@
   S.push({ id: 'we2', sec: 'together', label: 'Together', run: function (sc) { var it = up(F[1], 5, { tags: true }); PV.nextHint = ['Add 1 yard at a time. Stop at 15 feet.', false]; PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'teach3', sec: 'learn', label: 'Watch me', run: function (sc) { var f = F[1];
     U3.demo(sc, 'Watch me: <em>2 yards ? 7 feet</em>.', [{ f: f, k: 2, open: 0, line: 'Change the yards first.' }, { f: f, k: 2, open: 2, tags: true, line: '2 yards = 6 feet.' },
-      { f: f, k: 2, open: 2, tags: true, line: '6 feet and 7 feet.' }, { f: f, k: 2, open: 2, tags: true, line: '6 &lt; 7. So 2 yards <b>&lt;</b> 7 feet.' }]);
+      { f: f, k: 2, open: 2, tags: true, line: '6 feet and 7 feet.' }, { f: f, k: 2, open: 2, tags: true, line: '6 is less than 7. So 2 yards is less.' }]);
   } });
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { var it = I.cmp(F[2], 3, 11); PV.nextHint = ['3 gallons = 12 quarts. Then compare.', false]; PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Your turn', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });

@@ -35,15 +35,15 @@ hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="sps
 teach: [
  { label: 'kn', title: 'Watch me spell <em>kneel</em>.', parts: ['kn', 'ee', 'l'], notes: ['/n/. But here it is <b>kn</b>. The k is silent.', 'Long e. Write <b>ee</b>.', '/l/. Write <b>l</b>.'], end: 'kn · ee · l: kneel.', we: { w: 'knot', hint: 'Silent k: kn.' } },
  { label: 'wr', title: 'Now <em>wrinkle</em>.', parts: ['wr', 'i', 'n', 'k', 'le'], notes: ['/r/. Here it is <b>wr</b>. The w is silent.', 'Short i. Write <b>i</b>.', '/n/. Write <b>n</b>.', '/k/. Write <b>k</b>.', '/ul/ at the end. Write <b>le</b>.'], end: 'wr · in · kle: wrinkle.', we: { w: 'wrist', hint: 'Silent w: wr.' } },
- { label: 'mb', title: 'Now <em>thumbs</em>.', parts: ['th', 'u', 'mb', 's'], notes: ['/th/. Write <b>th</b>.', 'Short u. Write <b>u</b>.', '/m/. Here it is <b>mb</b>. The b is silent.', 'More than one. Write <b>s</b>.'], end: 'th · u · mb · s: thumbs.', we: { w: 'lamb', hint: 'Silent b at the end: mb.' } }
+ { label: 'mb', title: 'Now <em>thumbs</em>.', parts: ['th', 'u', 'mb', 's'], notes: ['/th/. Write <b>th</b>.', 'Short u. Write <b>u</b>.', '/m/. Here it is <b>mb</b>. The b is silent.', 'More than one. Write <b>s</b>.'], end: 'th · u · mb · s: thumbs. The b in doubt and the w in answer are silent too.', we: { w: 'lamb', hint: 'Silent b at the end: mb.' } }
 ],
 who: { kind: 'who', say: 'How do you spell "answer"? Who’s right?', show: '<p class="spsent">Raise your hand to ___.</p>',
  opts: [ { name: 'Dovid', pic: '/pics/core-c45-cast-dovid.webp', say: 'anser' }, { name: 'Binyamin', pic: '/pics/core-c45-cast-binyamin.webp', say: 'answer' } ], right: 1, c: 'answor',
  why: '<b>Answer</b> has a silent w after s.', pay: 'Binyamin kept the silent w!', hint: 'One letter is silent. Which one?' },
 we3: { w: 'wrist', hint: 'Silent w, then r, i, s, t.' },
 par: { who: 'Yehuda', pic: '/pics/g1-barn-p6.webp', alt: 'Two boys in the hay by a goat',
- text: 'We heard a nock at the barn door. Zeidy said a baby goat was born. We had to neel in the hay. It looked like a lam. I tied a not in the rope. Then I hurt my rist. I will rite about it.',
- fix: [['nock', 'knock'], ['neel', 'kneel'], ['lam', 'lamb'], ['not', 'knot'], ['rist', 'wrist'], ['rite', 'write']] },
+ text: 'We heard a nok at the barn door. Zeidy said a baby goat was born. We had to neel in the hay. I cut the rope with a nife. Then I hurt my rist and my thums. I took the rong path home.',
+ fix: [['nok', 'knock'], ['neel', 'kneel'], ['nife', 'knife'], ['rist', 'wrist'], ['thums', 'thumbs'], ['rong', 'wrong']] },
 oops: { say: 'Avrumi spelled climb as clim. Why is it wrong?', pic: '/pics/core-c45-cast-avrumi.webp', alt: 'Avrumi',
  wrote: 'Let’s <b>clim</b> up the hill.', opts: ['climb ends with a silent b after m.', 'climb ends with mm.', 'climb needs a silent e.'], right: 0, n: 'mb',
  why: 'Like lamb and thumb: silent b. <b>Climb</b>.', pay: 'Silent b after m!', w: 'climb' },

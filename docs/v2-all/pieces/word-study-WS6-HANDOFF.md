@@ -7,6 +7,9 @@ Lock `claude/claim-word-study-WS6` (its own commit 5b0851643), taken 2026-12-20.
 - **Lesson for every seat:** push each lock branch from a commit of your own (`git commit --allow-empty -m "claim <seat>"` first). A lock branch pushed from the shared tip looks the same for everyone.
 
 ## The exact next step
+**Now (2026-12-21):** steps 0-5 below are DONE (all 42 units on the Beacon scenes and cast; Level 8 built and in the program and Snowline; reviews 1 and 2 fixed; every page loads `games/half.js`, so it plays the short teach-and-check shape; `PV.keepIn` keeps scene boxes inside the picture). Next: (a) play test all 42 on the short shape: `L=$(cat all42 list); G2ONLY=... node docs/v2-all/program/run-test.js $PWD/v2/tests/g2-math-pv.js` (the list is every `g6-words/wsN,g7-words/wsN,g8-words/wsN`), fix any FAIL; (b) fresh review 3 on g6 ws12, g7 ws9, g8 ws7 (feel and pair must be 4+); fix; (c) one plain line to the HoS.
+
+Earlier steps (kept for the record):
 0. Done 2026-12-20: the world, the kit of 14 places and every act (below). **The maker upgrade LANDED (WS1, CHANGES.md 2026-12-20):** a unit gets `scene: { pic, alt, grows, at, places }`, `guide`, `cast` (model: `g4-words/ws15.js`). Each g6/g7 unit goes on its place as soon as WS6-2 arrives. Orders WS6-1 (Rabbi Rosen, Mr. Gross, 6 growing pieces) and WS6-2 (the 14 places) are written in `docs/art-orders/WS6.md` and sent; the five-boy cast picture `w48-beacon-cast` was already in the library, so no lineup was needed. When they arrive: check, bring in, catalog.
 - **WS6-3 sent 2026-12-20:** five Beacon cast cards (`ws6-cast-eli/akiva/gavriel/yoni/benny`). When they arrive, swap every Level 2 boy (Avi, Chaim, Dovid, Naftali, Moshe, Shmuli, Mendy, Eli of Level 2, Yehuda, Tzvi; pics `core-f-cast-*`) in `g6-words` and `g7-words` (who, oops, par) for the Beacon boys. Who is who: `docs/art-orders/WS6.md`, WS6-3.
 

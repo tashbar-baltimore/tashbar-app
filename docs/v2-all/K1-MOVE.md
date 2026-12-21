@@ -226,9 +226,9 @@ Lessons in `v2/app/k-read/` on the engine (K: every line spoken, pictures carry 
 | K-R14 | hear 2-3 sounds in a word (sound boxes) | U3 sound boxes | lesson BUILT (WS1, `k-read/`); built |
 | K-R15 | review A | U-RA | lesson BUILT (WS1, `k-read/`); built |
 | K-R16..K-R20 | g, o, c, k, e | U4 (brought into v2-all 2026-12-20 by WS1) | BUILT (`k-read/r16..r20`, game halves: the U4 sound hunts) |
-| K-R21..K-R26 | u, r, h, b, f, l (ff ll ss) | U5 | to build; game to build |
-| K-R27..K-R31 | j, v, w, x, y z zz qu | U6 | to build; game to build |
-| K-R32 | review B | Review B | to build |
+| K-R21..K-R26 | u, r, h, b, f, l | U5 | BUILT 2026-12-21 (WS1; 18-question practice until the U5 game exists; ff ll ss wait for the U5 game) |
+| K-R27..K-R31 | j, v, w, y, z | U6 | BUILT 2026-12-21 (WS1; x and qu are read in K-R32) |
+| K-R32 | review B: read words with x and qu | Review B | BUILT 2026-12-21 (WS1) |
 | K-R33 | letter names, the ABC song | U7 | to build |
 | K-R34 | capital and small letters; write my name | U7 | to build |
 | K-R35 | short vowel sounds | U8 | to build |
@@ -246,7 +246,7 @@ Lessons in `v2/app/k-read/` on the engine (K: every line spoken, pictures carry 
 G1-M1 count20 · G1-M2 tens1 · G1-M3 count to 120 (lesson to build: `g1-math/c120`; game Orchard Hill `unit1.html` on the stage frame) · G1-M4 tens2 · G1-M5 tens3 · G1-M6 tens4 · G1-M7 addt · G1-M8 dbl · G1-M9 pv1 · G1-M10 cback · G1-M11 clock · G1-M12 ten · G1-M13 add1 · G1-M14 addsub · G1-M15 miss · G1-M16 add3n · G1-M17 cmp · G1-M18 tenml · G1-M19 takt · G1-M20 eqs · G1-M21 story · G1-M22 coins · G1-M23 meas · G1-M24 shp · G1-M25 half · G1-M26 graph · G1-M27 review (to build). Game halves as in 1.2; Harbor `unit2.html` becomes the game half of cback (with Sky Bridges C1). Missing game levels: add3n, eqs, story, clock-to-hour fine (Market), review.
 
 ### 2.5 English reading, Grade 1 (G1-R, G1-W)
-G1-R1..R21: g1-words ws1, ws2, ws3, ws4, ws5, ws5b, ws6, ws7, ws8, ws8b, ws8c, ws9, ws9b, ws10, ws11, ws12, ws13, ws14, ws15, ws16, ws16b (built; Snowline) · G1-R22 two-part words · G1-R23 endings -s, -ed, -ing · G1-R24 heart words review · G1-R25 smooth reading · G1-R26..R30 RDG.L01.01-05 (who and what; where and when; word bank; retell first, next, last; the middah) · G1-W1..W7 Level 1 grammar and writing (one or many; describing words; then and now; asking or telling; proper names; neat lines and a sentence; tell what happened) · G1-R31 review. Built: R1-R21. To build: the rest (R22-R25 with 1L0's maker; R26-R30 with RD; W1-W7 with the grammar maker).
+G1-R1..R21: g1-words ws1, ws2, ws3, ws4, ws5, ws5b, ws6, ws7, ws8, ws8b, ws8c, ws9, ws9b, ws10, ws11, ws12, ws13, ws14, ws15, ws16, ws16b (built; Snowline) · G1-R22 two-part words (g1-words/parts, BUILT 2026-12-21) · G1-R23 endings -s, -ed, -ing (g1-words/ends, BUILT 2026-12-21) · G1-R24 heart words review · G1-R25 smooth reading · G1-R26..R30 RDG.L01.01-05 (who and what; where and when; word bank; retell first, next, last; the middah) · G1-W1..W7 Level 1 grammar and writing (one or many; describing words; then and now; asking or telling; proper names; neat lines and a sentence; tell what happened) · G1-R31 review. Built: R1-R21. To build: the rest (R22-R25 with 1L0's maker; R26-R30 with RD; W1-W7 with the grammar maker).
 
 ### 2.6 Kriyah (K-K, G1-K): Kriyah Kingdom's own ladder
 Stones only; their order and content are Kriyah Kingdom's (`docs/kriah/ONE-LADDER.md`, Prompt E).
