@@ -34,7 +34,7 @@
         why: 'The boards go around: ' + c + ' + ' + r + ' + ' + c + ' + ' + r + ' = <b>' + 2 * (r + c) + '</b>. ' + r * c + ' is the mats inside.' }; }
   };
   var LEVELS = [
-    { name: 'Board by board', n: 2, gen: function (k) { return k ? I.two() : I.per(); } },
+    { name: 'Lay the boards', n: 2, gen: function (k) { return k ? I.two() : I.per(); } },
     { name: 'The missing side', n: 2, gen: function (k) { return k ? I.per() : I.miss(); } },
     { name: 'Floors', n: 2, gen: function (k) { return k ? I.miss() : I.story(); } }
   ];
@@ -73,7 +73,6 @@
   S.push({ id: 'practice', sec: 'practice', label: 'Your turn', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
   G4.checkScreen(S, checkSet, box);
   G4.done(S, { say: 'You can find the <em>perimeter</em>!', pic: F3.END.pic, alt: F3.END.alt, title: 'The sukkah floor', home: 'Walk around a rug at home. Count the steps on each side.' }, box);
-  /* TEACH IT AGAIN, ANOTHER WAY (TEACH-PRACTICE-DEEPEN 1, F3): the boards were laid one by one; now he writes the 4 sides as one adding sentence. */
   /* TEACH IT AGAIN, ANOTHER WAY (TEACH-PRACTICE-DEEPEN 1, F3): he added whole sides; now he lays the boards foot by foot all the way around and counts each foot. */
   var reteach = function (sc, back) { var r = R(2, 3), c = R(3, 4);
     PV.show(sc, STAGE.say('Let\'s do it <em>another way</em>: foot by foot!') + '<p class="hline">Tap each foot of board. Go all around.</p>');

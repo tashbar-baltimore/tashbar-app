@@ -92,7 +92,7 @@
             w = v ? bt : s; hh = v ? s : bt; var at = lit.indexOf(q), tg = at < 0 ? 'button' : 'span';
             h += '<' + tg + ' class="f3-bd' + (at < 0 ? '' : ' on') + (v ? ' v' : '') + '" data-f3f="' + q + '" style="left:' + x + 'px;top:' + y + 'px;width:' + w + 'px;height:' + hh + 'px"' + (tg === 'button' ? ' aria-label="lay one foot of board"' : '') + '>' + (at < 0 ? '' : '<span class="f3-ft">' + (at + 1) + '</span>') + '</' + tg + '>'; q++; } });
           $('#pvspots').insertAdjacentHTML('beforeend', h);
-          if (!quiet) $('#rl').innerHTML = lit.length ? lit.length + (lit.length === 1 ? ' foot.' : ' feet.') : 'Tap each foot of board.';
+          if (!quiet) $('#rl').innerHTML = lit.length >= n ? 'Every foot is laid.' : lit.length ? lit.length + (lit.length === 1 ? ' foot.' : ' feet.') : 'Tap each foot of board.';
           $$('button[data-f3f]').forEach(function (b) { b.onclick = function () { lit.push(+b.dataset.f3f); STAGE.tone([[420 + lit.length * 25, .04, .06, 'triangle']]); draw(); up(); }; });
           return; }
         F3.show(r, c, { mats: o.area === false ? 0 : true, boards: on, tapSides: two ? on.map(function (x, k) { return !x && !on[(k + 2) % 4]; }) : true, labels: 'all' });

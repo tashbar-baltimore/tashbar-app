@@ -13,7 +13,7 @@
    the big moment (5 sukkahs on the street, each a slip on his board), a mixed review and the check. */
 (function () {
   var R = PV.rnd, BG = G1M.big;
-  var rc = function () { var r, c, t = 0; do { r = R(2, 6); c = R(3, 8); } while ((r === c || r === 4 && c === 6 || r === 3 && c === 7 || r === 2 && c === 5 || r === 4 && c === 5 || r === 3 && c === 6 || r === 4 && c === 7) && ++t < 60); return [r, c]; };   /* never the Watch me / Together */
+  var rc = function () { var r, c, t = 0; do { r = R(2, 6); c = R(3, 8); } while ((r === c || r === 4 && c === 6 || r === 3 && c === 7 || r === 2 && c === 5 || r === 4 && c === 5 || r === 3 && c === 6 || r === 4 && c === 7 || r === 3 && c === 4 || r === 3 && c === 5) && ++t < 60); return [r, c]; };   /* never the Watch me / Together */
   var rows = function (r, c, o) { o = o || {}; return F3.area({ mode: 'rows', r: r, c: c, tags: o.tags, say: o.say || r + ' rows of ' + c + '. Lay the mats.', short: r + ' by ' + c,
     why: r + ' rows of ' + c + ': ' + r + ' × ' + c + ' = <b>' + r * c + '</b> mats. Area: ' + r * c + ' square feet.' }); };
   var side = function (r, c, o) { o = o || {}; var n = r * c; return F3.area({ mode: 'side', r: r, c: c, total: n, tags: o.tags, say: n + ' mats. ' + c + ' in a row. Find the ? side.', short: n + ' ÷ ' + c,
@@ -59,7 +59,7 @@
   } });
   S.push({ id: 'we2', sec: 'together', label: 'Together', run: function (sc) { var it = rows(3, 7, { tags: true }); PV.nextHint = ['Tap a row. Count by 7s.', false]; PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'teach3', sec: 'learn', label: 'Watch me', run: function (sc) {
-    F3.demo(sc, 'Watch me: <em>20 mats</em>, 5 in a row.', [{ r: 2, c: 5, mats: 0, labels: true, q: 'h', line: '20 mats. 5 in a row. The ? side?' },
+    F3.demo(sc, 'Watch me: <em>20 mats</em>, 5 in a row.', [{ r: 1, c: 5, mats: 0, labels: true, q: 'h', line: '20 mats. 5 in a row. The ? side?' },
       { r: 1, c: 5, mats: 1, tags: true, labels: true, q: 'h', line: 'One row: 5.' }, { r: 2, c: 5, mats: 2, tags: true, labels: true, q: 'h', line: 'Two rows: 10.' },
       { r: 4, c: 5, mats: 4, tags: true, labels: true, q: 'h', line: '15, 20. Stop at 20.' }, { r: 4, c: 5, mats: true, labels: true, line: '4 rows. The ? side is <b>4</b> feet.' }]);
   } });
@@ -89,7 +89,7 @@
     one();
   } });
   G4.checkScreen(S, checkSet, box);
-  G4.done(S, { say: 'You can find the <em>area</em>!', pic: F3.END.pic, alt: F3.END.alt, title: 'The floors you covered', home: 'Find a floor with tiles. Count the rows. Count the tiles in a row. Times them.' }, box);
+  G4.done(S, { say: 'You can find the <em>area</em>!', pic: F3.END.pic, alt: F3.END.alt, title: 'The floors you covered', home: 'Find a floor with tiles. Count the rows. Count the tiles in a row. Then times the two numbers.' }, box);
   /* TEACH IT AGAIN, ANOTHER WAY (TEACH-PRACTICE-DEEPEN 1, F3): the rows were laid for him; now he lays a mat on every square himself and counts. */
   var reteach = function (sc, back) { var r = R(2, 3), c = R(3, 5), cells = [];
     for (var i = 0; i < r; i++) for (var j = 0; j < c; j++) cells.push(i + ',' + j);
