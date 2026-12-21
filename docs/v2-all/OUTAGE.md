@@ -2,7 +2,7 @@
 
 Asked (CONTINUE-PROMPT section 5): "write the plan (what students and teachers do when the site or school server is down; what is saved on the device). Build only what needs no new service or cost."
 
-Seat OUTAGE, lock `claude/claim-v2-outage`, started 2026-12-21. Handoff: `pieces/OUTAGE-HANDOFF.md`.
+Seat OUTAGE, lock `claude/claim-v2-outage`, started 2026-12-21. Handoff: `pieces/OUTAGE-HANDOFF.md`. Merged 2026-12-21 with the plan the LEDGER seat wrote the same hour (commit 6e26c2aef): its "what happens today" table described the code before the fix below; its teacher steps, teacher's page and question are kept here.
 
 ## 1. The two things that can be down
 | What is down | What a student sees today | What is built |
@@ -19,8 +19,9 @@ Seat OUTAGE, lock `claude/claim-v2-outage`, started 2026-12-21. Handoff: `pieces
 **Server down (sign-in fails, or the jar says "preview" for a signed-in student):**
 1. Students already in a lesson keep going and **keep the tab open** until the lesson ends. Their work is sent by itself when the server is back.
 2. Students who cannot sign in do work that needs no sign-in: the teacher's own paper practice for today's lesson, or reading.
-3. The teacher tells the office. The office tells whoever looks after the school server (HOS QUESTION below).
-4. When it is back, students sign in and carry on. Nothing needs to be typed again.
+3. If students cannot sign in at all, the teacher writes on the class list who did which lesson on paper, so it can be given again or credited by the office later.
+4. Report it once to the office (not each student), with the time and what was down. The office tells the builders (HOS QUESTION below).
+5. When it is back, students sign in and carry on. Nothing needs to be typed again.
 
 **Site down (pages do not open):**
 1. Students with a lesson already open finish it in that tab.
@@ -33,7 +34,9 @@ Seat OUTAGE, lock `claude/claim-v2-outage`, started 2026-12-21. Handoff: `pieces
 1. **The jar's word while waiting.** Today it says "preview" while the server is out, even for a signed-in student whose answers are being kept. Better: a calm "saving…" until the server answers. This is a stage change (`stage.js` HUD, button kit rules), so it gets its own fresh review.
 2. **Opening pages when the site is down:** a small offline copy of the pages a student has already opened (a service worker on the 2.0 site). No new service or cost, but it can serve an old page after a fix goes live, so it needs a careful update rule and its own check before it is built.
 3. **Old 1.0-style saving in `v2/app/core.js`** (K-1 path): it already keeps answers and tries again while the page is open; nothing is kept across a reload. Same treatment if the K-1 path stays.
-4. A real Chromebook test with the Wi-Fi turned off mid-lesson. Still open: needs someone with a device.
+4. **Teacher's page:** a line on Headquarters that shows "server reachable" and the time of the last answer received (idea from the LEDGER seat's plan).
+5. A real Chromebook test with the Wi-Fi turned off mid-lesson. Still open: needs someone with a device.
 
 ## 5. Questions only the HoS can answer
 - HOS QUESTION: When the school server is down, who should the office call, and should teachers keep a printed "paper day" for each class?
+- HOS QUESTION: When students cannot sign in at all, should they keep doing 2.0 lessons that will not be recorded or paid, or switch to paper? (Once signed in, their work is now kept and sent later.)
