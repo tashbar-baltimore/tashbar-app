@@ -85,14 +85,14 @@
       for (i = 0; i < ob; i++) $('button[data-y2^="y-on"]').click();
       $('#y2dn').click(); type(wrong ? n + 1 : n); };
     return it; };
-  /* COUNT UP. o = { a, s, say, short, why }: + 10 and + 1 until the yard has s, Done, then how many were added */
+  /* COUNT UP. o = { a, s, tags (say how many were added), say, short, why }: + 10 and + 1 until the yard has s, Done, then how many were added */
   Y2.up = function (o) { var a = o.a, s = o.s, n = s - a;
     var it = { kind: 'scene', act: true, drawn: 1, mode: 'yard-up', n: n, say: o.say, short: o.short, why: o.why };
     it.draw = function (sc, head, finish, quiet) { var Y = [Math.floor(a / 10), a % 10], add = [0, 0], stop = false, padOn = false;
       PV.show(sc, head + STAGE.say(it.say) + padHtml('How many did you add?', btn('y2t', '+ 10') + btn('y2o', '+ 1') + btn('y2b', '− 1', true) + btn('y2dn', 'Done')));
       var tot = function () { return Y[0] * 10 + Y[1]; };
       var draw = function (fr) { Y2.show({ yard: Y, cart: null, tags: true, fresh: fr }); $('#y2b').hidden = stop || !(add[0] || add[1]);
-        if (!quiet) $('#rl').innerHTML = stop ? '' : add[0] || add[1] ? 'Added: ' + (add[0] * 10 + add[1]) + '.' : 'Fill the yard to ' + s + '.'; };
+        if (!quiet) $('#rl').innerHTML = stop ? '' : add[0] || add[1] ? (o.tags ? 'Added: ' + (add[0] * 10 + add[1]) + '.' : 'Stop at ' + s + '.') : 'Fill the yard to ' + s + '.'; };
       $('#y2t').onclick = function () { if (stop) return; if (tot() + 10 > s + 20) { PV.info('That is too many.'); return; } Y[0]++; add[0]++; tone(Y[0]); draw([Y[0] - 1, null]); };
       $('#y2o').onclick = function () { if (stop) return; if (Y[1] === 9) { Y[1] = 0; Y[0]++; } else Y[1]++; add[1]++; tone(Y[1]); draw([null, Y[1] - 1]); };
       $('#y2b').onclick = function () { if (stop) return; if (add[1]) { add[1]--; if (Y[1] === 0) { Y[0]--; Y[1] = 9; } else Y[1]--; } else if (add[0]) { add[0]--; Y[0]--; } draw(); };
