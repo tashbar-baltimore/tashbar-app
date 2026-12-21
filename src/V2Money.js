@@ -20,7 +20,8 @@
      v2GameStart(token, sid, game) -> { ok, id, pay }
      v2GameSave(token, sid, game, round) -> { ok, paid, cents, balance, today:{cents,cap} }
         round = { id, level, answers:[{ n, ok, ms }], score }
-     v2Money(token) -> { balance, today, pay, rows }   his own jar (the My Money door) */
+     v2Money(token) -> { balance, today, pay, rows }   his own jar (the My Money door)
+     v2MoneySons(token) -> { sons:[{ id, balance, week, lessons }] }   a parent: his own sons only (never staff) */
 var V2M = {
   TAB: 'V2_Money', STATE: 'V2_PayState',
   H: { V2_Money: ['id', 'at', 'boy_id', 'kind', 'cents', 'why', 'what', 'key', 'day'], V2_PayState: ['boy_id', 'what', 'json', 'updated'] },
@@ -243,4 +244,15 @@ function v2Money(token) {
     gamesToday: { cents: rows.filter(function (r) { return r.kind === 'game' && r.day === day; }).reduce(function (a, r) { return a + r.cents; }, 0), cap: V2M.GAME_DAY_CAP },
     pay: { lesson: v2mLessonPay_(), game: v2mGamePay_() }, week: v2mWeek_(rows, day),
     rows: rows.slice(-40).reverse().map(function (r) { return { at: r.at, cents: r.cents, why: r.why, kind: r.kind }; }) };
+}
+
+/* ---------- a parent sees his own sons' 2.0 money (the Parent Clubhouse). Never staff: no money on staff or admin screens (CLAUDE.md). ---------- */
+function v2MoneySons(token) {
+  var w = v2bWho_(token); if (w.kind !== 'parent') throw new Error('Only a parent sees his sons\' money.');
+  var day = gcDay_();
+  return { ok: true, sons: v2bBoys_().filter(function (b) { return b.active && b.parent === w.id; }).map(function (b) {
+    var rows = v2mLedger_(b.id), wk = v2mWeek_(rows, day);
+    return { id: b.id, balance: rows.reduce(function (a, r) { return a + r.cents; }, 0), week: wk.earned,
+      lessons: rows.filter(function (r) { return r.kind === 'lesson' && /passed the lesson$/.test(r.why); }).length };
+  }) };
 }

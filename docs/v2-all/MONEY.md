@@ -17,6 +17,7 @@
 | Every lesson page talks to the server (`stage.js` loads `stage/server.js` when the page did not) | `v2/app/stage/stage.js` | built; only approved lessons pay |
 | The student's Bank (My Money → The Bank): balance, this week, today, games today, what he earned | `v2Money`; `v2/app/index.html` `v2Bank` | built |
 | The Royal Road shows the jar to a 2.0 student (no more `nomoney=1`) | `v2/app/index.html` | built |
+| A parent sees his own sons' 2.0 money (never staff) | `v2MoneySons`; Parent Clubhouse "Your sons" | built |
 
 ## The pay table (one place: `V2M.PAY` in `src/V2Money.js`; the stage's copy `STAGE.PAY` must match, the test checks it)
 | What | Amount | Limits |
@@ -33,13 +34,17 @@ So one passed lesson pays about $15-$25; a whole day of games pays at most $3.
 
 **HOS QUESTION: are these amounts right (a passed lesson about $15-$25, a whole day of games at most $3)? Any number is a one-line change in `V2M.PAY`.**
 
+**HOS QUESTION: which attendance and accomplishments pay in 2.0, and how much (for example: on time each day, a full week, a unit finished, a level passed)?**
+
+**HOS QUESTION: may the builder open the server pull request (`src/V2Money.js`; it goes live by itself when its tests pass and changes nothing a 1.0 student sees; no 2.0 student is paid until a lesson is approved for 2.0)?**
+
 ## Guards (the questions are made in the browser, so the server cannot re-work each answer)
 Only approved lessons pay (`v2bApproved_`, from `LESSONS.json`); only known 2.0 games pay (`V2M.GAMES`); once-per-item and once-per-lesson keys; the games' day cap; time (no faster than a student can read, never more time than really passed); a pass needs a real check (4-12 questions, at most one wrong) in a sitting long enough to have done the lesson. Staff and parents only look. A 1.0 student is never paid by 2.0. Money is never taken away for a wrong answer.
 
 ## Still to do (in this order)
-1. **A new best on a game level** pays only for games that send their own rounds (the Yard): the stage does not know a game's level. Next: `STAGE.best(level, score)` for each game's end of a run. Midbar Dash and The Quiz Show: put them on the stage or give them `TLS.gameStart/gameSave`.
+1. **Not paid, on purpose:** The Quiz Show is a class game show run by the teacher (team points on the board, no student signed in); Midbar Dash is Kriyah, whose turn comes later (KRIYAH-PLAN.md). Games on the stage send their score at `STAGE.finish`; a new best counts per game (a game's stage key names the game, not the level).
 2. **The server half goes live:** a pull request to main with `src/V2Money.js`, `src/ApiRoute.js`, `tests/lib/v2money.js`, `tests/run.js` (1.0 side, goes live by itself when the tests pass; it changes nothing a 1.0 student sees). The 2.0 half (`v2/`) goes with the next 2.0 launch pull request.
 3. **Attendance and accomplishments pay** (HoS): the staff side marks them; amounts in `V2M.PAY`; needs the HoS's list of accomplishments.
 4. **The new money system** (HoS: the store, the canteen and the staff sign-out sheets): spending from the 2.0 ledger. Today a 2.0 student's Store, Canteen and Locked prizes rooms still call 1.0's store, which does not know him.
-5. Staff and parents see a student's 2.0 money (Boys' Levels card, Parent Clubhouse).
-6. **Pages with their own amounts** move to the server table: `v2/app/writing/index.html` adds 10 cents itself (`G.money`).
+5. ~~A parent sees his son's 2.0 money~~ BUILT 2026-12-21: `v2MoneySons` (a parent's own sons only), shown under "Your sons" in the Parent Clubhouse's sign-up room (not yet looked at in the preview: the preview parent has no son until one is signed up). Never on staff screens (CLAUDE.md: no money on staff or admin screens).
+6. **Writing** (`v2/app/writing/index.html`, its own player) shows the 2.0 lesson rates (2026-12-21) but is a preview only: it is paid when it moves onto the shared stage.

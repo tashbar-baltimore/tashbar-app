@@ -7,6 +7,7 @@
      - every 2.0 game pays a little, all games together at most the day cap, and a whole day of games earns far less than one passed lesson;
      - staff and parents only look (nothing paid); a sitting the server did not open, or answers faster than a boy can read, are refused;
      - the 2.0 stage shows the same lesson rates as the server's pay table;
+     - a parent sees only his own sons' 2.0 money; staff never (no money on staff screens);
      - 2.0 pages reach these calls through the API route (API_ALLOW).
    Returns { fails, oks }. */
 const fs = require('fs'), path = require('path'), vm = require('vm');
@@ -29,8 +30,8 @@ module.exports = function v2money() {
   const P = ev('V2M.PAY'), CAP = ev('V2M.GAME_DAY_CAP');
 
   /* the allow list */
-  { const allow = ev('API_ALLOW'), miss = ['v2LessonStart', 'v2LessonSave', 'v2GameStart', 'v2GameSave', 'v2Money'].filter(n => allow.indexOf(n) < 0);
-    if (miss.length) f(miss.join(', ') + ' must be on API_ALLOW (2.0 pages call the API route)'); else ok('the five 2.0 money calls are on API_ALLOW'); }
+  { const allow = ev('API_ALLOW'), miss = ['v2LessonStart', 'v2LessonSave', 'v2GameStart', 'v2GameSave', 'v2Money', 'v2MoneySons'].filter(n => allow.indexOf(n) < 0);
+    if (miss.length) f(miss.join(', ') + ' must be on API_ALLOW (2.0 pages call the API route)'); else ok('the six 2.0 money calls are on API_ALLOW'); }
   /* the scale (HoS 2026-12-20): a whole day of games is far less than one passed lesson */
   { const lesson = P.lessonPassed; if (!(CAP * 2 <= lesson)) f('a whole day of games (' + CAP + 'c) must be far less than one passed lesson (' + lesson + 'c)');
     else if (!(P.gameRight * 10 < P.lessonRight)) f('a game answer must pay far less than a lesson answer');
@@ -131,5 +132,14 @@ module.exports = function v2money() {
   { const m = res('v2Money', K.token); if (!m || !m.ok || m.balance !== bal() || !m.rows.length || m.gamesToday.cap !== CAP || !m.week || m.week.days.length !== 6 || m.week.days[0].day !== '2026-12-20' || m.week.earned !== m.balance) f('v2Money shows his own jar (got ' + JSON.stringify(m && { balance: m.balance, rows: m.rows && m.rows.length }) + ')');
     else ok('his jar: $' + (m.balance / 100).toFixed(2) + ' in ' + m.rows.length + ' rows, today\'s games ' + m.gamesToday.cents + ' of ' + m.gamesToday.cap + ' cents');
     const s = res('v2Money', 'v2m-staff'); if (!s || !s.look) f('staff asking for a jar only look'); }
+  /* 10. a parent sees only his own sons' money; staff never (no money on staff screens) */
+  { const P1 = res('v2bSignUp', 'v2m-staff', { first: 'Other', lastInitial: 'B', grade: 3, code: '6158', levels: lv });
+    put('v2m-par', { role: 'parent', pid: 'V2MP1', who: {} });
+    vm.runInContext("(function () { var ss = msBook_(), sh = ss.getSheetByName('MS_Parents') || ss.insertSheet('MS_Parents'); if (sh.getLastRow() < 1) sh.appendRow(AC.H.MS_Parents); sh.appendRow(['V2MP1', 'Made-up Parent', 'x', 'y', '[]', '', true, '', '', '', '', 'Mr. Made']); })()", rt.ctx);
+    const rows = store.books[BOOK].tabs.V2_Boys.rows; rows.forEach(r => { if (r[0] === SID) r[8] = 'V2MP1'; });
+    const m = res('v2MoneySons', 'v2m-par'), st = res('v2MoneySons', 'v2m-staff');
+    if (!m || !m.sons || m.sons.length !== 1 || m.sons[0].id !== SID || m.sons[0].balance !== bal() || m.sons[0].lessons !== 2) f('a parent sees his own son\'s money only (got ' + JSON.stringify(m) + ')');
+    else if (!st || !st.error) f('staff must not see a boy\'s money (no money on staff screens)');
+    else ok('a parent sees his own son\'s 2.0 money ($' + (m.sons[0].balance / 100).toFixed(2) + ', ' + m.sons[0].lessons + ' lessons passed); staff never do'); }
   return { fails, oks };
 };

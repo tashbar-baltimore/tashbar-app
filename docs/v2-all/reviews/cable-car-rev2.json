@@ -1,0 +1,63 @@
+{
+  "reviewer": "fresh agent",
+  "date": "2026-12-21",
+  "commit": "4bfa65ada",
+  "how": "Served the built site and played with Playwright: T1-T3 from the lesson at 1366x768 (2 misses, the same slip 'five' twice -> 'Let's look at it again' with 'Back to the lesson') and at 390x844 (2 misses); U1-U2 at 1366 (slip 'ten' twice -> teaching) and at 390 (slip 'ten' twice -> teaching); U3-U5 at 1366 (2 misses incl. a two-part 'side' slip); FN (dusk finale, unlocked by localStorage) at 1366 with a miss; the no-query start, the 3-scene story and the map at both sizes. Looked at every saved screen at scale 1 (rev2 folder in the scratchpad). Ran node v2/tests/cable-car.js (4 ok, 0 fails) and game-mistakes.js cable-car (540 items clean). Checked the bank in node: 5000 runs of every job of every level, each answer worked out a second way (clock minutes mod 720, k*factor+r, a vs b): 0 wrong answers; every right answer is judged right. Also probed the 'why' lines on jobs that do not cross the hour and the finale times against 6:45.",
+  "scores": {
+    "1": { "score": 3, "why": "Big step up: Rebbe Adler stands beside every job and changes pose, the bunk walks the trail, the 3-scene opening (station, the watch handed over, the last car at 6:45) is shown with a voice line, and the finale payoff is the boys and Rebbe cheering at the dusk station. But a boy who comes from a lesson (the main way in) never sees the opening: he gets a card 'The Peak / Read and set the watch to the minute / Start'. The job lines do not follow the day: at the morning Treehouses 'The cable car comes at 3:46' and 'We start at 5:05'; at the Lake 'Out at 6:45. Back at 7:39' (after the last car). The finale breaks its own goal: 'The car doors open at 6:4x/6:5x' in about 1 run in 4 (1308 of 5000), after the 6:45 last car." },
+    "2": { "score": 2, "why": "Only the finale builds: the light dims job by job, the car comes in, and the last 3 jobs get the 'rush' class. The 8 lesson stops have nothing that builds at all: no clock moving toward 6:45, no car to catch, no closing gap. A boy from a lesson never reaches the finale." },
+    "3": { "score": 3, "why": "Now something lives: the boys take a step per right answer (back on a miss), Rebbe pops into a new pose, the car glides on the Peak, snow/glints drift, the boys walk across the between-stops screen. But Rebbe and the boys are still frames between pops (no idle motion, no reaction animation), the backgrounds are still, and nothing reacts in the place itself. At 1366 the walking boys pass in front of Rebbe's legs in the finale (overlap)." },
+    "4": { "score": 4, "why": "Real painted cast that matches in every picture (Rebbe Adler, the three boys, the red car, the painted pocket watch), striking story scenes and a lovely dusk payoff. Held back from 5: borrowed backgrounds (the finale is the Peak background tinted), the 'bench board' is a flat wood-grain swatch and the juice jugs are tiny, ft/m/km/kg/L have no real picture; on the phone the walking boys float in the sky above the card." },
+    "5": { "score": 3, "why": "Taps answer at once, the watch hands tick as they turn, the long hand now only goes forward on 'later', zoom plus 4 light tricks on a quick right, streak counter, Rebbe's thumbs up. No hit-stop, no camera kick, the tricks are overlays (rays/leaves/ring/sparks) not the world moving, and a run of rights feels the same as one." },
+    "6": { "score": 4, "why": "A miss: red card, a soft sound, the right hands shown in green / the right time beside his / the right number in the table, Rebbe thinks, the boys walk back one step, the trail dot goes back, the streak goes, and the job is replaced by a new one. 10 wrong in a row = no progress and two teaching stops. Passes the wrong-on-purpose test." },
+    "7": { "score": 3, "why": "A new place each stop and new job kinds (read, set, later, long; down, up, two, compare), Rebbe's poses vary. But the same right-hand card every job, no surprise, guest, secret or bonus anywhere, and nothing in the world changes as he works." },
+    "8": { "score": 3, "why": "Map of 9 stops with pictures, stars saved, 'Start: next stop', the trail dots, the boys' walk, the top 'trail' bar and the preview money jar. Nothing he unlocks or builds up; and the top bar (first-try count, never goes back) and the trail dots (go back on a miss) disagree on the same screen (seen: bar '2 of 18', dots 0)." },
+    "9": { "score": 3, "why": "Library music (boss track for the finale), right/miss/step/chapter/summit sounds, a click as the hands turn, mute always there, every line spoken by the stage voice. No character voices for Rebbe or the boys; music does not build with tension in the lesson stops." },
+    "10": { "score": 4, "why": "Time stops: turning the hands to the minute, winding forward from the start, reading, finding how long: the move is the skill. Unit stops: he fills the lesson's units table (the ? cell takes his typing; after the first job the middle columns hide so he must multiply). Levels climb and later stops mix earlier kinds. Weak spots: compare jobs (U2, most of U5, FN) are three bare sign buttons with no model he works in, and the first job of a stop shows the full table, so on an 'up' job (36 inches = ? feet: 1, 2, ?) he can count columns." },
+    "11": { "score": 3, "why": "Same slip twice opens 'Let's look at it again' with the picture, the steps one at a time and 'Back to the lesson' (seen working for 'five' and 'ten'). The old false lines are fixed. But two 'why' lines are still false on jobs that do not cross the hour (about 1 in 8 'how long' and 'later' jobs): slip 'count' says 'Count to the next hour. Then count to the end.' (e.g. 10:35 + 14 minutes; 9:40 to 9:56), and slip 'half' says 'Add the minutes after the hour too.' when there are none (9:40 to 9:56, he types 20). A third and fourth time of the same slip never sends him back again (the check is === 2)." }
+  },
+  "words": {
+    "score": 1,
+    "lines_to_fix": [
+      "Level 'does' T2 (on the map): 'Minutes later: wind the watch on' -> 'Minutes later: turn the hands on' (wind = the spring; rev1 flagged it, still there).",
+      "why() 'number': 'Past the 5 means 25 minutes, then the marks.' ('then the marks' says nothing) -> 'The long hand is past the 5. That is 25. Then count the small marks.'",
+      "FN long: 'We line up at 5:25. Back at 6:01. How many minutes?' (line up, then back from where?) -> 'We line up at 5:25. The car comes at 6:01. How many minutes?'",
+      "Default long: 'Out at 10:15. Back at 11:01.' (out where?) -> 'The walk starts at 10:15. It ends at 11:01. How many minutes?'",
+      "why() 'count' on a later/long job that does not reach the next hour: 'Count to the next hour. Then count to the end.' is false -> 'Count on from the start to the end.'",
+      "why() 'half' on a long job that does not reach the next hour: 'Add the minutes after the hour too.' is false -> only give it when the job crosses the hour.",
+      "FN set: 'The car doors open at 6:52' after 'The last car home leaves at 6:45' -> keep FN set times before 6:45.",
+      "Top bar label 'trail' beside the trail dots: two bars that disagree; one plain count ('3 of 18 jobs')."
+    ]
+  },
+  "feel": { "score": 3, "why": "Much warmer than rev1: the cast is there, the watch is a real painted pocket watch he turns, the payoffs are a joy. But on unit and compare stops the job is a worksheet card with a keypad or three signs on the right of a still painting; right answers flash light, the world itself does not react; the 8 lesson stops feel the same in pace from the first job to the last." },
+  "pairs": {
+    "time3": { "score": 4, "why": "T1 read/set to the minute (never on a 5), T2 minutes later (most cross the hour), T3 how long with two watches and the hop-to-the-hour model; matches the lesson's skill and numbers. Can give 56 minutes (lesson max 55, harmless). Two false 'why' lines on non-crossing jobs (see 11)." },
+    "unit3": { "score": 4, "why": "U1 big to small for all five customary facts in the lesson's table; U2 small to big, compare and review; the slips (10 not 12; added instead of multiplied) are the lesson's. First job's full table lets an 'up' answer be counted off." },
+    "unit5": { "score": 4, "why": "Now opens on multiply-then-add: U3 mixes one-unit metric/time changes with two-part amounts, U4 two parts, U5 compare with two parts. Matches 'I can change big units to small units: multiply, then add'. Minutes and seconds in two-part jobs are always multiples of 5; no saw-off/tie-on story jobs." }
+  },
+  "wrong_answers": [
+    "No made answer is wrong: 5000 runs of every job of every level, each worked a second way; every right answer is judged right.",
+    "WRONG FEEDBACK (must fix): bank.js why() slip 'count' gives 'Count to the next hour. Then count to the end.' on later/long jobs that do not cross the hour (about 12-15% of them; e.g. 'We start the bridges at 10:35. It takes 14 minutes.', 'Out at 9:40. Back at 9:56.').",
+    "WRONG FEEDBACK (must fix): bank.js judge() gives slip 'half' ('Add the minutes after the hour too.') on a long job that does not cross the hour when he types 60 minus the start minutes (9:40 to 9:56, he types 20).",
+    "STORY CONTRADICTION (must fix): FN set job 'The car doors open at 6:xx' with xx up to 58 (tm1(6,6)): after the 6:45 last car in 26% of runs."
+  ],
+  "weakest3": [
+    "2 suspense (nothing builds in any lesson stop; the boy from a lesson never reaches the finale)",
+    "11 teaches (two false 'why' lines on non-crossing time jobs) and words (wind, 'then the marks', 'line up ... back at')",
+    "1 story (no opening from a lesson; job times do not follow the day; finale doors after 6:45)"
+  ],
+  "one_change_per_weak_score_ordered": [
+    { "score": "11", "change": "Make 'count' and 'half' depend on whether the job crosses the hour (non-crossing: 'Count on from the start to the end.'; no 'half' slip), and send him back to the teaching on every 2nd repeat of a slip (>= 2), not only the 2nd." },
+    { "score": "words", "change": "Fix the 8 lines listed in words.lines_to_fix (wind, 'then the marks', 'line up ... back at', 'Out at', the two false why lines, FN doors after 6:45, the 'trail' label)." },
+    { "score": "2", "change": "Put a corner pocket watch showing the trip's real time that moves toward 6:45 as stops pass, and in each stop's last 2 jobs the next car is seen coming in on the cable (it leaves on a right answer)." },
+    { "score": "1", "change": "Play the 3-scene opening (with Skip) before the first stop of a lesson trip too, and make each stop's job times fit its time of day and end before 6:45 (no 3:46 at the morning Treehouses, no 'Out at 6:45', no doors at 6:52)." },
+    { "score": "feel", "change": "Make the compare and units jobs act on the scene: pour quarts into the gallon jug / lay the rope along the yard marks / put both amounts on a balance that tips, so the right answer moves the world, not only flashes light." },
+    { "score": "5", "change": "On a right: a 100 ms hit-stop, a small camera kick toward the boys, the boys hop and Rebbe cheers for a run of 3+, with a streak sound that climbs." },
+    { "score": "3", "change": "Give Rebbe and the boys idle motion (breathing bob, the boys look at the watch while he thinks, wave on a right) and fix the boys walking in front of Rebbe in the finale and floating in the sky on the phone." },
+    { "score": "7", "change": "A surprise every 2 stops: a guest (the farmer asks for 3 gallons, the dock man's rope is short), a stopped watch he has to reset, or a bonus job to catch an earlier car." },
+    { "score": "8", "change": "Something builds that he keeps: a souvenir per stop on the map (an apple, a shell, a ticket) and one trip count instead of two disagreeing bars." },
+    { "score": "9", "change": "Recorded voice lines for Rebbe (the job line and the cheer) and music that speeds up in each stop's last jobs." }
+  ],
+  "best_20s": "The Last Cable Car at dusk: the sky goes pink, the red car slides in job by job, Rebbe holds up the watch: 'The car doors open at 6:22. Set the watch.' He drags the painted long hand round, the short hand creeps toward the 6, Set, a thumbs up, the boys take their last step, and the payoff fills the screen: the three boys jumping, Rebbe with both arms up, the glowing station behind them.",
+  "dullest_20s": "The Dock (U5): a still lake painting, Rebbe with his hand on his chin, and the card 'Compare 4 meters 54 centimeters and 454 centimeters. Tap <, = or >.' with three blue buttons; tap, a flash of light, the next compare card, four times in six jobs."
+}
