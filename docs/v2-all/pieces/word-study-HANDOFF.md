@@ -23,3 +23,25 @@
   (build the word to open the gate), and gates that differ by the rule (ws9: cap / cape / cop, not game / same / name). The intro words
   ("buried in snow", "Slope challenge") are too hard for Grade 1.
 - Next (WS1): a second fresh review of ws8, ws15, ws16b (feel) once WS7 has the spelling step in; then take g1-words off mistakes-baseline.json.
+- 2026-12-20 (WS1): WS2's ask is IN: fill the gap and fix it (CHANGES.md). Played: g2 ws1, ws12; g4 ws5, ws12; g5 ws20; g8 ws3; g1 ws9 (14 oks, 0 fails), reteach path on g4 ws12; mistakes counts unchanged. Split / snap parts already exist (`C.build`). Next for WS1: Level 1 second review after WS7's spelling step; then help where a seat is quiet (Level 3 waits only for its pictures WS3-1/2).
+
+## 2026-12-20, Kindergarten reading K-R1..K-R15 (WS1)
+- Built `v2/app/k-read/` (maker `kr-unit.js`; edit the table in `mk.js`, then `node v2/app/k-read/mk.js`). Acts: tap the pictures that start like the key picture; put pictures on two piles on the scene by first sound; find the letter among look-alikes; rhyme; clap and sort 1/2/3; order left to right; build a word on the scene board.
+- Checks: mistakes k-read 15 lessons 0 found; play test all 15 at 1366 and 390 with misses (30 oks, 0 fails); reteach path (r3, r5, r14) 0 fails; half.js passes.
+- Program: Word Study grade K = 15 built rungs + 16 planned rows (K-R16..K-R46, waiting for their K ABC games, Units 4-14).
+- Open: (1) a fresh review of K-R lessons; (2) the scenes are the Grade 1 storybook scenes (order WS1-1); K-only scenes would keep K and Grade 1 apart; (3) K-R16 on: the lesson maker is ready, each rung needs only its table line once its K ABC game exists (Unit 4 is on branch `v2-k-abc-unit4`).
+
+### K reading: review 1 fixes (2026-12-20)
+- Look-alike pictures (soup, noodles, cap, hat, bun, dish, mitten) are never cards; kitten gone; bun/dish/cap rhyme families gone.
+- The voice says words only, never letter names. two() never shows the key picture as a card.
+- New acts: letter from memory (key picture only), rhyme sort on two piles, clap find, READ (written words; he hears audio cards and puts each on its word), COUNT (audio cards onto 2 or 3 sound boxes). r9 blend and r14 boxes now differ; r15 reads words.
+- r1's game half is now The Picture Train (u1 train).
+- Checks: mistakes k-read 0 found; all 15 played at both sizes, 30 oks, 0 fails.
+- NEXT: second fresh review of K-R1..K-R15 (`docs/v2-all/reviews/kread-rev2.json`); then K-R16..R46 when KR-1 pictures arrive.
+
+### K reading: review 2 (2026-12-20, `docs/v2-all/reviews/kread-rev2.json`) and its fixes
+- Scores: correct 2-4, words 4-5, feel 3 on all 15, pair 3-4. Feel is still below the bar (4): K-R1..R15 are labelled BELOW THE FEEL BAR until a re-review gives 4.
+- Fixed: r1 asks only its own task (no clapping); cup (a mug), top (a dreidel), faucet, cupcake never shown; t's key picture is now tent; new act "hear the sound, tap the letter" in every letter rung (letter mix: two piles, hear-letter, start, letter from memory, hear-letter, shape find); r14 watch-me line reworded; smaller letter cards on a phone.
+- Open: the i pictures (ink, inchworm, iguana) may be named another way; KR-1 has more i pictures? (no: add some in the next order). On a phone the Check button sits just under the fold on letter finds (page scrolls).
+- NEXT for feel: the scene must grow with each right answer in a way a 5-year-old sees (e.g. each right picture walks onto the scene); then review 3.
+- Picture order WS1-2 (30 cards for G1-R22 two-part words and G1-R23 endings) SENT 2026-12-20.

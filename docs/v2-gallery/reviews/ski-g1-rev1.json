@@ -1,0 +1,83 @@
+{
+  "game": "cedar-peak",
+  "chapter": 1,
+  "reviewer": "fresh agent",
+  "date": "2026-12-21",
+  "scores": {
+    "1 story": 4,
+    "2 suspense": 4,
+    "3 movement": 4,
+    "4 graphics": 3,
+    "5 feel": 4,
+    "6 a miss costs": 4,
+    "7 something new": 4,
+    "8 progress": 4,
+    "9 sound": 4,
+    "10 skill is the action": 4,
+    "11 it teaches": 3
+  },
+  "pairs": { "P1 pv1": 4, "P2 pv2": 4, "P3 pv3": 3, "P4 pv4": 3 },
+  "wrong_answers": [],
+  "answer_check": "All 177 items (P1 44, P2 44, P3 45, P4 44) checked by script against the math: every right key is right, no wrong gate is also right, the 3 gates are always different, every miss line is 10 words or fewer. 60+ items read by hand with their miss lines.",
+  "under_4": {
+    "4 graphics": "Known stand-ins: rider, coach and the Pine Ridge rival are pictures from another game, and the rival uses the same picture as the player (snow-skier-back.webp for both in the final stretch). One change: bring in the SKI1 order (docs/art-orders/SKI1.md) so the rival is a different, painted racer.",
+    "11 it teaches": "P4's across-a-hundred items (the part pv4 teaches in teach3/teach4: 395+10=405, 403-10=393) never offer the real mistake (forgetting to trade: 693+10 -> 603, 401-10 -> 491), and P3's main miss line blames the sign instead of the place. One change: the two fixes below in bank.js P4 and help.js 'flip'."
+  },
+  "must_fix": [
+    {
+      "what": "P4 across-a-hundred items (i%8>=4, 10 more/less, e.g. '10 more than 693', '10 less than 401', '10 less than 300') have near-miss gates like 793 and 694 (100 more, 1 more). The mistake pv4 teaches against, not trading (693+10 -> 603, 401-10 -> 491, 300-10 -> 390), is never a gate, so the level does not practice its hardest step.",
+      "where": "v2/app/games/cedar-peak/bank.js:68-70",
+      "fix": "When cross is true and k<2, make one near-miss the no-trade answer: num(d[0], (d[1] + (up?1:9)) % 10, d[2]) with a new mistake key 'trade', and in help.js missSay add case 'trade': up ? '10 tens make a new hundred.' : 'No tens to take. Break a hundred.' (and light the hundreds in why())."
+    },
+    {
+      "what": "On across-a-hundred items the 'hundred' line 'That changed the hundreds. 10 changes the tens.' is not true as written: the right answer (703 for 10 more than 693, 290 for 10 less than 300) also changes the hundreds.",
+      "where": "v2/app/games/cedar-peak/help.js:35",
+      "fix": "Say what he did instead: 'That is 100 more, not 10 more.' / 'That is 100 less, not 10 less.' (x.up picks the word)."
+    },
+    {
+      "what": "P3: the line for the wrong-direction gate is always 'The open side faces the bigger number.' A boy who picks < for 843 ? 834 or > for 95 ? 104 usually compared the wrong place (looked at the ones, or at the bigger digits), not the sign; the line does not say which number is bigger or why. The same key 'flip' also lumps both mistakes together for the send-back.",
+      "where": "v2/app/games/cedar-peak/help.js:32 (and bank.js P3 mistake keys)",
+      "fix": "Name the bigger number and the place that decides it, from x.n1/x.n2: e.g. '843 is bigger. 4 tens beat 3 tens.' / '104 has 1 hundred. 95 has none.' Keep the sign rule in How to do it."
+    },
+    {
+      "what": "P1 'worth' miss line 'Look at its place: ones, tens or hundreds?' is a question, not the why. It is the only line on both wrong gates when the digit is in the ones, and on the second gate otherwise.",
+      "where": "v2/app/games/cedar-peak/help.js:27 (worth branch); bank.js:32 m keys",
+      "fix": "Use the same true line as the 'digit' case: 'The 3 is in the ones. It is worth 3.'"
+    },
+    {
+      "what": "Plain words: the level payoff lines use 'sponsor' and 'oxygen tank', which a Grade 2 boy may not read or know.",
+      "where": "v2/app/games/cedar-peak/game.js:107",
+      "fix": "e.g. 'A store gives money for the ambulance!', 'The fund buys the bed on wheels.', 'The fund buys the air tank.'"
+    }
+  ],
+  "should_fix": [
+    {
+      "what": "P2 'stack' decoy 6103 for 600 + 10 + 3 is not what children write; the real mistake is writing the parts side by side (600103).",
+      "where": "v2/app/games/cedar-peak/bank.js:40",
+      "fix": "String(h*100) + (t*10) + o, i.e. 600103."
+    },
+    {
+      "what": "No climb inside a level: all 44 items of a level are shuffled flat, so P4's across-a-hundred and P1's zero items can come first.",
+      "where": "v2/app/games/cedar-peak/game.js:168 (ord = shuffle(...))",
+      "fix": "Order the run plain items first, then zero/across items in the second half."
+    },
+    {
+      "what": "P3 is close to a coin flip: = is right only when the two numbers are the same (2 of 9 items), so most gates are a choice between < and >.",
+      "where": "v2/app/games/cedar-peak/bank.js P3",
+      "fix": "Acceptable with the costly miss; the 'flip' fix above makes each miss teach. Optional: a share of items where he skis the gate with the bigger number instead of a sign."
+    },
+    {
+      "what": "Old Snowline words left in comments (Reb Nosson, the hollow, Chanukah, the supply sled). Comments only; nothing on screen.",
+      "where": "v2/app/games/cedar-peak/game.js:104-105, 196, 287",
+      "fix": "Update the comments to Cedar Peak."
+    }
+  ],
+  "checks": {
+    "focus_training_words": "No ADHD, attention or health words on any screen or in the strings.",
+    "boy_on_screen": "No on-screen string calls the player 'boy'; screens say 'you' ('You skied', 'You beat the racer', 'You made this mistake two times').",
+    "teach_again": "Same mistake on the same kind twice in a run opens 'Let us learn it again' with the place chart and the lesson's steps, and posts half-teach to the lesson. Present and correct.",
+    "mixed_review": "Levels after P1 bring back 3-6 earlier-skill gates per 20, weighted to his misses.",
+    "screens_looked_at": "1366: story, gates (P1 worth), miss (710 vs 71, place chart with the 0 lit), end card. 390: gates (P1 build). Text fits; gates read clearly at both sizes."
+  },
+  "notes": "A good game on a sound bank: every key is right and most near-misses are the real place-value mistakes (dropped zero, tens/ones switched, writing parts in the order said, 100 for 10). The miss card is strong: his gate crossed out, the right gate, one line and a place chart with the place lit. It stops short of 4 on 'it teaches' because P4 never tests the across-a-hundred trade its lesson teaches and P3's miss line names the sign rather than the place. Graphics stay at 3 until the SKI1 pictures arrive (known, accepted for now); the rival must not share the player's picture."
+}

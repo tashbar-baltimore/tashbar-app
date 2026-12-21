@@ -33,28 +33,72 @@ const nextLevel = () => B.levels.find(l => !passed(l.id)) || B.levels[B.levels.l
 const open = (l) => l.n === 0 || passed(B.levels[l.n - 1].id) || passed(l.id);
 
 /* ---------- the people and places (all from art/: the harbour cast, PICTURES ONLY, RULES 17) ---------- */
-const PIC = { title: '/pics/game-harbour-title.webp', storm: '/pics/game-harbour-title-storm.webp', keeper: '/pics/game-harbour-keeper.webp',
+/* the river paintings (orders GAME-RIVER-1 and -2): /pics/game-river-title.webp /pics/game-river-open-1.webp /pics/game-river-open-2.webp
+   /pics/game-river-open-3.webp /pics/game-river-map.webp /pics/game-river-pay-c1.webp /pics/game-river-pay-c2.webp /pics/game-river-pay-c3.webp
+   /pics/game-river-pay-c4.webp /pics/game-river-timber-yard.webp */
+const PIC = { title: '/pics/game-river-title.webp', open1: '/pics/game-river-open-1.webp', flood: '/pics/game-river-open-2.webp', dock: '/pics/game-river-open-3.webp',
+  map: '/pics/game-river-map.webp', yard: '/pics/game-river-timber-yard.webp',
+  pay: { c1: '/pics/game-river-pay-c1.webp', c2: '/pics/game-river-pay-c2.webp', c3: '/pics/game-river-pay-c3.webp', c4: '/pics/game-river-pay-c4.webp' }, keeper: '/pics/game-harbour-keeper.webp',
   yossi: '/pics/game-harbour-pilot-front.webp', men: '/pics/game-harbour-men-group.webp', boy: '/pics/game-harbour-boy-rope.webp' };
 const SOUND = { right: 'game-sfx-water', glide: 'game-sfx-glide', miss: 'game-sfx-soft-miss', bell: 'game-sfx-horn', page: 'game-sfx-page' };   /* /sounds/game-sfx-water.mp3 /sounds/game-sfx-glide.mp3 /sounds/game-sfx-horn.mp3 /sounds/game-music-play.mp3 /sounds/game-music-boss.mp3 /sounds/sfx-whoosh-2.mp3 /sounds/game-sfx-sparkle.mp3 */
-const MOOD = { W1: 'c1', W2: 'c2', W3: 'c3', W4: 'c4' };   /* review 1 (ingredient 7): each level its own stretch: morning pines, the golden bend, the misty narrows, the evening approach */
+const MOOD = { W0: 'c1', W1: 'c1', W2: 'c2', W3: 'c3', W4: 'c4', W5: 'c5', W6: 'c6', W7: 'c7', W8: 'c8', W9: 'c9', W10: 'c10', W11: 'c11', W12: 'c12', W13: 'c13', W14: 'c14', W15: 'c15', W16: 'c16' };   /* chapter 2: bright noon, grey clouds, red evening */   /* review 1 (ingredient 7): each level its own stretch: morning pines, the golden bend, the misty narrows, the evening approach */
 const LINE = {   /* Reb Shimon at the start of each level: what this stretch of river is */
+  W0: 'The rope from 0 to 1 is cut in 10 tenths.',
   W1: 'One place on the rope can have two names.',
   W2: 'The river widens. The ropes run past 1 now.',
   W3: 'These ropes show tenths, hundredths and thousandths.',
-  W4: 'Last stretch! Add the parts, then find the place.'
+  W4: 'Last stretch! Add the parts, then find the place.',
+  W5: 'New job: carry wood for the new aron. Make the bottoms the same.',
+  W6: 'Here we multiply. Tops times tops, bottoms times bottoms.',
+  W7: 'Last stretch! Flip the number you divide by, then multiply.',
+  W8: 'New job: bring oil for the shul lamps. Line up the points.',
+  W9: 'Here we multiply decimals. Count the places after the point.',
+  W10: 'Last stretch! Count the places. To divide, move both points.',
+  W11: 'New job: bring new sefarim. Make each number out of 100.',
+  W12: 'Last stretch! Divide the top by the bottom.',
+  W13: 'Out to sea! These ropes go below zero. 0 is in the middle.',
+  W14: 'Times below zero. Find the sign first.',
+  W15: 'Decimals below zero. Different signs: take away.',
+  W16: 'Last stretch! The sign first, then times or divide.'
 };
 /* review 4 (ingredient 1): each level's payoff its own scene: far up the river, the bend, the keeper's rope, then the whole harbour (finale) */
-const PAY = {
-  W1: { focus: { x: 22, y: 70, zoom: 1.8 }, alt: 'The river boat on its way', who: [{ pic: PIC.yossi, alt: 'Yossi waving', side: 'left' }] },
-  W2: { focus: { x: 62, y: 48, zoom: 1.5 }, alt: 'The water steps up to the town', who: [{ pic: PIC.keeper, alt: 'Reb Shimon cheering', side: 'right' }, { pic: PIC.yossi, alt: 'Yossi waving', side: 'left' }] },
-  W3: { focus: { x: 70, y: 22, zoom: 1.5 }, alt: 'The shul in sight across the water', who: [{ pic: PIC.boy, alt: 'A student pulling the rope', side: 'right' }, { pic: PIC.yossi, alt: 'Yossi waving', side: 'left' }] },
-  W4: { focus: null, alt: 'The harbour town and its shul', who: [{ pic: PIC.men, alt: 'The men of the shul dancing', side: 'right' }, { pic: PIC.keeper, alt: 'Reb Shimon cheering', side: 'right' }, { pic: PIC.yossi, alt: 'Yossi waving', side: 'left' }] }
+const PAY = {   /* the river painting: a part of it for each level on the way, the chapter's own painting at its end (the people are in it) */
+  W0: { bg: PIC.dock, focus: null, alt: 'The river boat at the dock, ready to go', who: [{ pic: PIC.keeper, alt: 'Reb Shimon cheering', side: 'right' }] },
+  W1: { bg: PIC.title, focus: { x: 27, y: 75, zoom: 1.8 }, alt: 'The river boat on its way', who: [{ pic: PIC.yossi, alt: 'Yossi waving', side: 'left' }] },
+  W2: { bg: PIC.title, focus: { x: 50, y: 57, zoom: 1.5 }, alt: 'The rope of floats across the wide river', who: [{ pic: PIC.keeper, alt: 'Reb Shimon cheering', side: 'right' }, { pic: PIC.yossi, alt: 'Yossi waving', side: 'left' }] },
+  W3: { bg: PIC.title, focus: { x: 72, y: 28, zoom: 1.6 }, alt: 'The town and the shul in sight', who: [{ pic: PIC.boy, alt: 'A student pulling the rope', side: 'right' }, { pic: PIC.yossi, alt: 'Yossi waving', side: 'left' }] },
+  W4: { bg: PIC.pay.c1, focus: null, alt: 'The men dance with the new Sefer Torah at the quay', who: [] },
+  W5: { bg: PIC.yard, focus: null, alt: 'The timber yard by the river, the wood loaded', who: [{ pic: PIC.yossi, alt: 'Yossi waving', side: 'left' }] },
+  W6: { bg: PIC.title, focus: { x: 35, y: 30, zoom: 1.5 }, alt: 'The green hills along the river', who: [{ pic: PIC.keeper, alt: 'Reb Shimon cheering', side: 'right' }, { pic: PIC.yossi, alt: 'Yossi waving', side: 'left' }] },
+  W7: { bg: PIC.pay.c2, focus: null, alt: 'The men carry the wood in to build the aron', who: [] },
+  W8: { bg: PIC.dock, focus: { x: 50, y: 60, zoom: 1.5 }, alt: 'The boat at the dock, loaded with oil', who: [{ pic: PIC.yossi, alt: 'Yossi waving', side: 'left' }] },
+  W9: { bg: PIC.title, focus: { x: 53, y: 35, zoom: 1.8 }, alt: 'The lighthouse at the bend', who: [{ pic: PIC.boy, alt: 'A student pulling the rope', side: 'right' }, { pic: PIC.yossi, alt: 'Yossi waving', side: 'left' }] },
+  W10: { bg: PIC.pay.c3, focus: null, alt: 'The shul windows lit with the new oil', who: [] },
+  W11: { bg: PIC.title, focus: { x: 55, y: 50, zoom: 1.4 }, alt: 'The wide water near the town', who: [{ pic: PIC.yossi, alt: 'Yossi waving', side: 'left' }] },
+  W12: { bg: PIC.pay.c4, focus: null, alt: 'The men put the new sefarim on the shelves', who: [] },
+  W13: { bg: PIC.title, focus: { x: 53, y: 35, zoom: 1.8 }, alt: 'The lighthouse past the river mouth', who: [{ pic: PIC.yossi, alt: 'Yossi waving', side: 'left' }] },
+  W14: { bg: PIC.title, focus: { x: 78, y: 30, zoom: 1.5 }, alt: 'The harbour town seen from the water', who: [{ pic: PIC.keeper, alt: 'Reb Shimon cheering', side: 'right' }, { pic: PIC.yossi, alt: 'Yossi waving', side: 'left' }] },
+  W15: { bg: PIC.dock, focus: null, alt: 'The dock, almost home', who: [{ pic: PIC.boy, alt: 'A student pulling the rope', side: 'right' }, { pic: PIC.yossi, alt: 'Yossi waving', side: 'left' }] },
+  W16: { bg: PIC.pay.c1, focus: null, alt: 'Home from the sea: the men dance at the quay', who: [] }
 };
 const STORY = {   /* the payoff line when a level is marked (12 words at most) */
+  W0: 'You know tenths! The boat is ready to go.',
   W1: 'You passed the first ropes! The boat is on its way.',
   W2: 'Past the wide bend! The harbour is closer now.',
   W3: 'You passed the decimals! The shul is in sight.',
-  W4: 'The Sefer Torah is home! The whole shul is dancing.'
+  W4: 'The Sefer Torah is home! The whole shul is dancing.',
+  W5: 'You passed different bottoms! The wood is on its way.',
+  W6: 'You passed multiply! The harbour is closer now.',
+  W7: 'The wood is home! Now the shul can build the aron.',
+  W8: 'You passed adding decimals! The oil is on its way.',
+  W9: 'You passed multiply! The harbour is closer now.',
+  W10: 'The oil is home! The shul lamps are lit.',
+  W11: 'You passed percents! The sefarim are on their way.',
+  W12: 'The sefarim are home! The whole river is done.',
+  W13: 'You passed below zero! The sea is calm.',
+  W14: 'You passed times below zero! The harbour is close.',
+  W15: 'You passed decimals below zero! Almost home.',
+  W16: 'Home from the sea! The whole shul is waiting.'
 };
 
 /* ---------- screens ---------- */
@@ -67,21 +111,21 @@ function title() {
 }
 function story(then) {
   K.opening({ title: 'The River Run', music: 'game-music-play', onDone: then, scenes: [
-    { bg: PIC.title, alt: 'The harbour town with its shul on the hill', line: 'The harbour shul is waiting for its new Sefer Torah.', who: [{ pic: PIC.men, alt: 'The men of the shul', side: 'right' }] },
-    { bg: PIC.storm, alt: 'The harbour town in a storm', line: 'The big flood washed away every sign on the river.', who: [] },
-    { bg: PIC.title, alt: 'The river boat at the foot of the town', focus: { x: 22, y: 70, zoom: 1.7 }, line: 'Reb Shimon put number ropes across the river.', who: [{ pic: PIC.keeper, alt: 'Reb Shimon, the river keeper', side: 'left' }, { pic: PIC.yossi, alt: 'Yossi, the pilot', side: 'right' }] }
+    { bg: PIC.open1, alt: 'The men of the shul wait on the steps', line: 'The harbour shul is waiting for its new Sefer Torah.', who: [] },
+    { bg: PIC.flood, alt: 'The river after a big flood, a float torn loose', line: 'The big flood washed away every sign on the river.', who: [] },
+    { bg: PIC.dock, alt: 'The river boat at the dock, a rope of floats across the river', line: 'Reb Shimon put number ropes across the river.', who: [{ pic: PIC.keeper, alt: 'Reb Shimon, the river keeper', side: 'left' }, { pic: PIC.yossi, alt: 'Yossi, the pilot', side: 'right' }] }
   ] });
 }
 function stars(n) { return '<span class="rv-stars">' + [1, 2, 3].map(i => '<b class="' + (i <= n ? 'on' : '') + '">★</b>').join('') + '</span>'; }
 function map() {
-  W.ride(false); K.music.play('game-music-play'); W.goal(B.levels.filter(l => passed(l.id)).length / B.levels.length);
-  const nx = nextLevel(), ch = B.chapters[0];
+  W.ride(false); K.music.play('game-music-play'); W.goal(chOf(nextLevel().id).lv.filter(l => passed(l.id)).length / chOf(nextLevel().id).lv.length);
+  const nx = nextLevel(), ch = chOf(nx.id);
   /* the way down the river: a stop per level, the boat at his place, the harbour shul at the end (the painted map, order GAME-RIVER-1 item 7, replaces this) */
   /* FOCUS-TRAINING 2.4 (review 3): the day's session ends on its own: after 5 rides the map offers no new ride (a student sent from a lesson still gets his level) */
   const rest = !FROM && P.day && P.day.d === new Date().toDateString() && P.day.runs >= DAY_RUNS;
   const here = ch.lv.indexOf(nx), path = '<div class="rv-path" aria-label="Your way down the river">' + ch.lv.map((l, i) => '<span class="rv-stop' + (passed(l.id) ? ' done' : '') + (l === nx ? ' here' : '') + '"><i></i><small>' + esc(l.short) + '</small></span>').join('<b class="rv-water"></b>') +
     '<b class="rv-water"></b><img class="rv-port" src="/pics/game-harbour-shul-front.webp" alt="The harbour shul at the end of the river"></div>';
-  ui.innerHTML = '<div class="rv-map"><div class="rv-mapcard"><h2>' + esc(ch.name) + '</h2>' + path + (P.cargo ? '<p class="rv-cargo">Crates for the shul: <b>' + P.cargo + '</b></p>' : '') + '<ol class="rv-levels">' +
+  ui.innerHTML = '<img class="rv-mapbg" src="' + PIC.map + '" alt="The map of the river down to the harbour"><div class="rv-map"><div class="rv-mapcard"><h2>' + esc(ch.name) + '</h2>' + path + (P.cargo ? '<p class="rv-cargo">Crates for the shul: <b>' + P.cargo + '</b></p>' : '') + '<ol class="rv-levels">' +
     ch.lv.map(l => '<li class="' + (passed(l.id) ? 'done' : open(l) ? 'open' : 'shut') + (l.id === nx.id ? ' here' : '') + '"><button class="rv-lv" data-lv="' + l.id + '"' + (open(l) ? '' : ' disabled') + '>' +
       '<b>' + esc(l.name) + '</b><span>' + esc(l.short) + '</span>' + stars((P.lv[l.id] || {}).stars || 0) + '</button></li>').join('') + '</ol>' +
     '<div class="rv-mapgo">' + (rest ? '<p class="rv-rest">That is ' + DAY_RUNS + ' rides today. The river opens again tomorrow.</p>' : go('Ride: ' + nx.name)) + '<label class="rv-calm"><input type="checkbox" id="calm"' + (P.calm ? ' checked' : '') + '> Calm water (no speed-up, no crates)</label></div>' +
@@ -113,7 +157,7 @@ function start(id) {
   const L = B.level(id); K.hush();
   R = { lv: id, q: pickRun(id), k: 0, right: 0, asked: 0, again: [], streak: 0, best: 0, answers: [], slips: {}, pressure: 0, bumps: 0, dodges: 0 };
   S.mount({ grower: { label: 'River', slots: RUN }, key: 'river' });
-  W.setMood(MOOD[id] || 'c1'); W.calm(P.calm); W.speed(speedNow()); W.ride(true);
+  W.cargo({ c1: 'torah', c2: 'wood', c3: 'oil', c4: 'books', c5: 'torah' }[chOf(id).id] || 'wood'); W.setMood(MOOD[id] || 'c1'); W.calm(P.calm); W.speed(speedNow()); W.ride(true);
   K.music.play('game-music-play'); K.music.level(0);
   ui.innerHTML = '<div class="rv-run"><div id="hud"></div><div class="rv-card" id="card"></div><div class="rv-why" id="why" hidden></div><div class="rv-hint" id="hint" hidden></div></div>';
   hud();
@@ -124,7 +168,7 @@ function start(id) {
 function speedNow() { return (P.calm ? 8 : 9 + (R ? R.pressure : 0) * 1.6) + (has('oars') ? 1.2 : 0); }
 function hud() { const h = $('#hud'); if (!h) return; h.innerHTML = S.hud() + '<div class="rv-tag" id="tag"></div>'; S.wire(); tag(); home(); }
 /* review 1 (ingredients 1 and 8): the harbour shul at the end of the bar grows nearer with every rope and every marked level */
-function home() { const g = document.querySelector('#hud .st-grow'); if (!g || !R) return; const done = B.levels.filter(l => passed(l.id)).length, f = Math.min(1, (done + R.asked / RUN) / B.levels.length);
+function home() { const g = document.querySelector('#hud .st-grow'); if (!g || !R) return; const ch = chOf(R.lv), done = ch.lv.filter(l => passed(l.id)).length, f = Math.min(1, (done + R.asked / RUN) / ch.lv.length);
   W.goal(f);   /* the same shul on the 3D horizon */
   const im = document.createElement('img'); im.className = 'rv-home'; im.src = '/pics/game-harbour-shul-front.webp'; im.alt = 'The harbour shul, ' + Math.round(f * 100) + '% of the way';
   im.style.height = Math.round((innerWidth < 600 ? 30 : 26) + 22 * f) + 'px'; im.style.filter = 'brightness(' + (0.75 + 0.4 * f).toFixed(2) + ')'; g.appendChild(im); }
@@ -152,9 +196,11 @@ function next() {
   setTimeout(() => { if (cur === it && R) W.spawnGate(it, R.asked === 0 && !again && !more ? 0 : 1 + (R.k % 3)); }, 500);   /* Reb Shimon waits at the first rope; the river's people at the others */
 }
 /* the rapids: the last ropes of every run. Win them with at most one miss: the harbour hears the boat's horn */
-function rapidsStart() { R.rapids = { got: 0, miss: 0, done: false }; W.rapids(!P.calm, R.lv === 'W4'); K.music.play('game-music-boss'); const boss = R.lv === 'W4';
+function rapidsStart() { R.rapids = { got: 0, miss: 0, done: false }; W.rapids(!P.calm, isBoss(R.lv)); K.music.play('game-music-boss'); const boss = isBoss(R.lv);
   S.banner(boss ? '<b>The gorge!</b> ' + rapidsN() + ' ropes in fast water' : '<b>Fast water!</b> ' + rapidsN() + ' ropes, no stopping'); SP(boss ? 'The gorge! Six ropes in fast water.' : 'Fast water! Four ropes, no stopping.'); }
-function rapidsN() { return R && R.lv === 'W4' ? 6 : RAPIDS; }   /* the chapter's last level is the boss: the gorge, longer and wilder */
+const chOf = (id) => B.chapters.find(c => c.levels.indexOf(id) >= 0) || B.chapters[0];
+const isBoss = (id) => { const c = chOf(id); return c.levels[c.levels.length - 1] === id; };
+function rapidsN() { return R && isBoss(R.lv) ? 6 : RAPIDS; }   /* the chapter's last level is the boss: the gorge, longer and wilder */
 function rapidsStep(ok) { const r = R && R.rapids; if (!r || r.done) return; if (ok) r.got++; else r.miss++; W.gorgeStep();
   if (r.got + r.miss >= rapidsN() || r.miss > 1) { r.done = true; r.won = r.miss <= 1; W.rapids(false); K.music.play('game-music-play');
     if (r.won) { K.sound(SOUND.bell, 0.6); S.banner('<b>You got through the fast water!</b>'); } } }
@@ -270,7 +316,7 @@ function bumped(hit, good, label) { if (!R) return; const c = R.crate || { right
   if (hit && good) { R.crates = (R.crates || 0) + 1; P.cargo = (P.cargo || 0) + 1; K.sound('game-sfx-sparkle', 0.5); S.banner('<b>Crate caught!</b> ' + HP.nums(label + ' = ' + c.right), true); }
   else if (hit) { R.crateMiss = (R.crateMiss || 0) + 1; K.sound(SOUND.miss, 0.35); hint(label + ' is not ' + c.right + '. Skip that one.'); }
   else if (good) hint(label + ' was ' + c.right + '. Catch it next time!');
-  else { R.skips = (R.skips || 0) + 1; S.banner('<b>Good skip!</b>', true); }
+  else { R.skips = (R.skips || 0) + 1; S.banner('<b>Right! You let it go by.</b>', true); }
   save(); tag(); }
 
 function finish() {
@@ -286,11 +332,11 @@ function finish() {
     '<p class="rv-res">' + ok + ' of ' + n + ' ropes right on the first try' + (r.best >= 4 ? ' · best: ' + Math.min(r.best, n) + ' in a row' : '') + '.</p>' +
     '<p class="rv-res2">' + (pass ? 'You passed ' + esc(L.name) + '. The boat goes on!' : 'Get ' + need + ' of ' + n + ' right to pass. Ride it again!') + '</p>' +
     (r.rapids ? '<p class="rv-chal' + (r.rapids.won ? ' done' : '') + '">' + (r.rapids.won ? '✓ You got through the fast water.' : 'The fast water was too hard this time. Try again next run!') + '</p>' : '') +
-    (r.crates ? '<p class="rv-chal done">Crates for the shul: ' + r.crates + (r.skips ? ' · good skips: ' + r.skips : '') + '</p>' : '') +
+    (r.crates ? '<p class="rv-chal done">Crates for the shul: ' + r.crates + (r.skips ? ' · crates you let go by: ' + r.skips : '') + '</p>' : '') +
     (dayDone && !FROM ? '<p class="rv-chal done">That is today’s river. Well done! Come back tomorrow.</p>' : '') +
     (gear ? '<div class="rv-newgear"><small>You keep</small><b>' + esc(gear.name) + '</b><span>' + esc(gear.what) + '</span></div>' : '');
   const end = () => endCard(r, html, pass, dayDone);
-  if (pass) { ui.innerHTML = ''; const pay = PAY[r.lv] || PAY.W4; K.payoff({ bg: PIC.title, focus: pay.focus, alt: pay.alt, who: pay.who,
+  if (pass) { ui.innerHTML = ''; const pay = PAY[r.lv] || PAY.W4; K.payoff({ bg: pay.bg, focus: pay.focus, alt: pay.alt, who: pay.who,
     line: STORY[r.lv] || 'You passed!', stars: st, go: 'Next', onDone: end }); }
   else { K.sound(SOUND.miss, 0.5); end(); SP('Good run! Get ' + need + ' right to pass. Ride it again!'); }
 }

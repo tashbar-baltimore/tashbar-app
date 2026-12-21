@@ -10,12 +10,12 @@
    Game half: The Sky Bridges (games/half.js, MATH.OPS.L03.12). */
 (function () {
   var R = PV.rnd, BG = G1M.big;
-  /* g baskets of c apples on the stand (stand-in scene g1-harvest-market-bg until L23-FARM: the baskets are dashed outlines until
+  /* g baskets of c apples on the stand (scene g2-farm-stand-wide (order L23-FARM): the baskets are dashed outlines until
      the basket picture arrives). Inside a basket the apples sit 2 across. */
-  var groups = function (g, c) { var sl = [], rings = '', W = c === 2 ? 11 : 12, gap = Math.min(16, 64 / g), x0 = 50 - (g - 1) * gap / 2, rowsN = Math.ceil(c / 2), top = 50;
+  var groups = function (g, c) { var ac = c > 6 ? 3 : 2, sl = [], rings = '', W = ac === 3 ? 15 : c === 2 ? 11 : 12, gap = Math.min(16, 64 / g), x0 = 50 - (g - 1) * gap / 2, rowsN = Math.ceil(c / ac), top = 70 - (rowsN - 1) * 6.5;   /* on the counter of g2-farm-stand-wide; 3 across in a basket of more than 6 */
     for (var i = 0; i < g; i++) { var cx = x0 + i * gap;
-      rings += '<span class="pv-slot pv-ring" style="left:' + cx + '%;top:' + (top + (rowsN - 1) * 3.6) + '%;width:' + W + '%;height:' + (rowsN * 7.2 + 6) + '%"></span>';
-      for (var k = 0; k < c; k++) sl.push([cx + (k % 2 ? 2.6 : -2.6), top + Math.floor(k / 2) * 7.2]); }
+      rings += '<span class="pv-slot pv-ring" style="left:' + cx + '%;top:' + (top + (rowsN - 1) * 3.25) + '%;width:' + W + '%;height:' + (rowsN * 6.5 + 6) + '%"></span>';
+      for (var k = 0; k < c; k++) sl.push([cx + (ac === 3 ? (k % 3 - 1) * 4.4 : k % 2 ? 2.6 : -2.6), top + Math.floor(k / ac) * 6.5]); }
     return { slots: sl, rings: rings }; };
   var APPLE = ['/pics/kabc-pic-apple.webp'];
   var BARREL = { src: '/pics/kabc-pic-apple.webp', x: 91, y: 82, w: 10, label: 'the apple barrel: fill one basket', cue: 'Tap the apple to fill a basket.' };
@@ -24,7 +24,7 @@
   var whyBy = function (g, c) { return g + ' baskets of ' + c + '. Count by ' + c + 's: ' + by(g, c).join(', ') + '. <b>' + (g * c) + '</b> apples.'; };
   /* sizes 2, 5 and 10; never the three the guide showed (3 of 2, 4 of 5, 3 of 10) */
   var gc = function (c) { var g, t = 0, shown = { 2: 3, 5: 4, 10: 3 }; c = c || [2, 5, 10][R(0, 2)];
-    do { g = c === 10 ? R(2, 5) : c === 5 ? R(2, 5) : R(2, 5); } while (g === shown[c] && ++t < 20); return [g, c]; };
+    do { g = c === 10 ? R(2, 5) : c === 5 ? R(2, 5) : R(2, 5); } while ((g === shown[c] || g === c) && ++t < 20); return [g, c]; };
   var I = {
     fill: function (c) { var p = gc(c), g = p[0]; c = p[1];
       return fill({ op: '+', a: 0, b: g * c, g: g, c: c, n: g * c, say: 'Fill ' + g + ' baskets. Put ' + c + ' in each.', qsay: g + ' baskets of ' + c + '. How many apples?', short: g + ' baskets of ' + c, why: whyBy(g, c) }); },
@@ -37,7 +37,7 @@
         opts: [by(g, c).join(', '), one.join(', '), by(g + 1, c).join(', ')], right: 0, n: by(g, c).join(', '), short: 'count ' + g + ' of ' + c, why: 'Each basket has ' + c + '. Count by ' + c + 's: ' + by(g, c).join(', ') + '.' };
       return it; },
     /* the usual mistake (check): he counts the baskets by 1s */
-    oops: function () { var g = R(3, 5), c = [5, 10][R(0, 1)], nm = ['Eli', 'Chaim', 'Naftali'][R(0, 2)], one = []; for (var i = 1; i <= g; i++) one.push(c + i - 1);
+    oops: function () { var c = [5, 10][R(0, 1)], g = c === 5 ? R(3, 4) : R(3, 5), nm = ['Eli', 'Chaim', 'Naftali'][R(0, 2)], one = []; for (var i = 1; i <= g; i++) one.push(c + i - 1);
       var L = groups(g, c);
       return { keepScene: { op: '+', a: 0, b: g * c, slots: L.slots, underHtml: L.rings, pieces: APPLE, size: 4.6, frame: true }, kind: 'pick', say: nm + ' counts ' + g + ' baskets of ' + c + '. He says ' + one.join(', ') + '. What went wrong?',
         opts: ['He counted by 1s, not by ' + c + 's.', 'He left out one of the baskets.', 'He put too many apples in each.'], right: 0, n: 'by 1s',
@@ -73,13 +73,13 @@
   /* TEACH IT AGAIN, ANOTHER WAY (TEACH-PRACTICE-DEEPEN 1, F3): the first teaching filled baskets; now hops on the number line, one hop
      for each basket (hops of 2 to 10; a hop of 5 or 10 is too long for the strip of 11 numbers, so he hops 2s, then adds tens). */
   var reteach = function (sc, back) {
-    PV.show(sc, STAGE.say('Let\'s do it <em>another way</em>: hops!') + '<p class="hline">One basket of 2 is one hop of 2.</p>');
+    PV.show(sc, STAGE.say('Let\'s do it <em>another way</em>: hops!') + '<p class="hline">Each hop is 2. One hop for each basket.</p>');
     PV.next('Show me', function () { var g = R(3, 5);
-      PV.nextHint = ['Hop 2 for each basket: 2, 4, 6 ...', false];
-      PV.ask(sc, { kind: 'nline', from: 0, by: 2 * g, max: 20, say: g + ' baskets of 2. Start at 0. Hop ' + (2 * g) + '.', short: g + ' of 2 hop', why: 'Count by 2s: ' + by(g, 2).join(', ') + '. <b>' + (2 * g) + '</b>.',
+      PV.nextHint = ['Tap 2, then 4, then 6.', false];
+      PV.ask(sc, { kind: 'nline', from: 0, by: 2 * g, step: 2, max: 20, say: g + ' baskets of 2. Hop 2 for each basket.', short: g + ' of 2 hop', why: 'Count by 2s: ' + by(g, 2).join(', ') + '. <b>' + (2 * g) + '</b>.',
         then: { kind: 'pad', n: g * 10, max: 2, say: 'Now ' + g + ' baskets of 10. Count by 10s. How many?', show: BG(g + ' baskets of 10 = ?'), short: g + ' of 10', why: 'Count by 10s: ' + by(g, 10).join(', ') + '. <b>' + (g * 10) + '</b>.' } }, 'learn', back);
     });
   };
-  var SCENE = { pic: '/pics/g1-harvest-market-bg.webp', alt: 'An autumn harvest market in a field: striped stalls with crates of apples, pumpkins and hay bales around an open middle', work: true };   /* the apples he puts are what grows (mistakes.js S1: scene.work) */
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, scene: SCENE, reteach: reteach, grower: { label: 'Baskets', slots: 20 }, id: 'g2-times0', game: { game: 'sky-bridges', skill: 'MATH.OPS.L03.12' }, skill: 'I can count equal groups by 2s, 5s and 10s.', builds: 'num2: rows that are the same', screens: S }); });
+  var SCENE = { pic: '/pics/g2-farm-stand-wide.webp', alt: 'Zeidy in a green apron and two boys with a basket at a wooden farm stand, an apple tree and pumpkin crates behind, an empty counter in front', work: true };   /* the apples he puts are what grows (mistakes.js S1: scene.work) */
+  window.addEventListener('DOMContentLoaded', function () { var st = document.createElement('style'); st.textContent = '.pv-slot.pv-ring{border:0;background:url(/pics/g2-farm-basket.webp) center bottom/contain no-repeat}'; document.head.appendChild(st); PV.run({ shufPicks: true, scene: SCENE, reteach: reteach, grower: { label: 'Baskets', slots: 20 }, id: 'g2-times0', game: { game: 'sky-bridges', skill: 'MATH.OPS.L03.12' }, skill: 'I can count equal groups by 2s, 5s and 10s.', builds: 'num2: rows that are the same', screens: S }); });
 })();

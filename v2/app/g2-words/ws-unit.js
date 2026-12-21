@@ -157,12 +157,32 @@
     var gi = function (k) { return k % G.length; };
     /* cfg.perLevel (optional, Levels 6-8: 5, so the ladder has 15, STANDARD.md Grades 6-8); every older unit keeps 4 */
     var PER = C.perLevel || 4;
+    /* FILL THE GAP and FIX IT (2026-12-20, WS2's ask; engine pv.js it.parts/it.gap/it.fix): the word is shown in parts, the part its
+       group's rule decides (g.blank) is empty (gap) or wrong (fix); the tiles are that part and the same-sound parts of the other groups,
+       so he must know which spelling this word takes. A look-alike that makes another word of this unit is never a tile. */
+    var keyOf = function (g, w) { if (!g) return null; if (g.blank) { var q = new RegExp(g.blank).exec(w); return q && q[0] ? { index: q.index, 0: q[0] } : null; }   /* no blank: the letters its label names ("short e", "ck") */
+      var t = String(g.tap || '').replace(/^(short|long)\s+/, '').split(/[\s,]+/).filter(function (x) { return /^[a-z]+$/.test(x) && w.indexOf(x) >= 0; })[0]; return t ? { index: w.indexOf(t), 0: t } : null; };
+    var GAPON = !/\/g[6-8]-words\//.test(location.pathname);   /* Levels 6-8 (roots and word parts) keep their own build act (seat WS6) */
+    var ruleOf = function (w) { var g = G[gOf(w)], m = GAPON && keyOf(g, w); if (!m || m[0].length > 4) return null;
+      var MAGIC = /^[aeiouy][^aeiouy]e$/; if (MAGIC.test(m[0])) return null;   /* magic e (o_e) is not one part: those words are spelled whole */
+      var pre = w.slice(0, m.index), post = w.slice(m.index + m[0].length), parts = [pre, m[0], post].filter(Boolean), at = pre ? 1 : 0;
+      var alt = [], ok = function (a) { return a && a !== m[0] && alt.indexOf(a) < 0 && !MAGIC.test(a) && ALL.indexOf(pre + a + post) < 0 && Math.abs(a.length - m[0].length) <= 1; };
+      G.forEach(function (h, j) { if (j === gOf(w)) return; h.words.forEach(function (x) { var q = keyOf(h, x); if (q && ok(q[0])) alt.push(q[0]); }); });
+      /* too few look-alikes: the same part with another vowel (a: e, i, o, u; ance: ence, ince) */
+      shuffle(['a', 'e', 'i', 'o', 'u']).forEach(function (v) { if (alt.length >= 3) return; var k = m[0].search(/[aeiou]/); if (k < 0 || !/^([aeiou]|[aeiou]n[ct]e?)$/.test(m[0])) return;   /* only a short vowel (a: i, o) or an ending like ance (ence): never nonsense like agh */ var a = m[0].slice(0, k) + v + m[0].slice(k + 1); if (ok(a)) alt.push(a); });
+      return alt.length >= 2 ? { parts: parts, at: at, part: m[0], alt: shuffle(alt).slice(0, 3) } : null; };
+    var PART = function (o, w) { var pc = picOf(w); if (pc) o.show = pc; if (SCN && SCN.at) { o.at = SCN.at; o.act = true; } return o; };
+    var gapItem = function (w) { var r = ruleOf(w); if (!r) return spellHear(w);
+      return PART({ kind: 'spell', n: w, parts: r.parts, gap: [r.at], tiles: shuffle([r.part].concat(r.alt)), say: 'Listen. Put in the missing part.', hear: hearOf(w), why: spellWhy(w), short: 'Fill in "' + w + '"', pay: w + ' is on the word wall!' }, w); };
+    var fixItem = function (w) { var r = ruleOf(w); if (!r) return spellHear(w);
+      return PART({ kind: 'spell', n: w, parts: r.parts, fix: { at: r.at, put: r.alt[0] }, tiles: shuffle([r.part].concat(r.alt)), say: 'Listen. One part is wrong. Tap it, then fix it.', hear: hearOf(w), why: spellWhy(w), short: 'Fix "' + w + '"', pay: 'Fixed: ' + w + '!' }, w); };
+    window.__WSU = { gapItem: gapItem, fixItem: fixItem, ruleOf: ruleOf, ALL: ALL };   /* for checks and looks */
     var LEVELS = [
       { name: 'Level 1: hear it', n: PER, gen: function (k) { return [sortItem(4), sameGroup(gi(1)), rhyme(), sameGroup(gi(0)), sameGroup(gi(2))][k]; } },
-      { name: 'Level 2: spell it', n: PER, gen: function (k) { return spellHear(k < G.length ? P(G[k].words) : P(ALL)); } },
+      { name: 'Level 2: spell it', n: PER, gen: function (k) { var w = k < G.length ? P(G[k].words) : P(ALL); return [spellHear, gapItem, fixItem][k % 3](w); } },
       { name: 'Level 3: use it', n: PER, gen: function (k) { return k % 2 ? spellClue(P(Object.keys(CLUE))) : spellSent(P(Object.keys(SENT))); } }
     ];
-    var checkSet = function () { var w = shuffle(ALL); return [spellHear(w[0], 'Spell it.'), spellHear(w[1], 'Spell it.'), sortItem(4, 'Sort them.'), spellHear(w[2], 'Spell it.'), (C.build && buildFrom()) || rhyme(), spellHear(w[3], 'Spell it.')].map(function (it) { if (it.kind === 'spell') delete it.show; return it; }); };   /* the test shows no word pictures */
+    var checkSet = function () { var w = shuffle(ALL); return [spellHear(w[0], 'Spell it.'), spellHear(w[1], 'Spell it.'), sortItem(4, 'Sort them.'), spellHear(w[2], 'Spell it.'), (C.build && buildFrom()) || (LEAN ? sortItem(4, 'Sort them.') : rhyme()), spellHear(w[3], 'Spell it.')].map(function (it) { if (it.kind === 'spell') delete it.show; return it; }); };   /* the test shows no word pictures */
 
     var S = [];
     /* HoS 2026-12-16: "the point that should be highlighted ... sentence number 1, proudly, prominently displayed ...
@@ -220,7 +240,7 @@
     /* A SHORT TRY (HoS 2026-12-20, TEACH-PRACTICE-DEEPEN.md 1): a unit with a scene and a game level gets about 6 acts on the scene
        instead of the 18-step ladder; the Snowline level practices the rest. A unit with no game level keeps the full ladder. */
     var TRY = [{ name: 'Try it', n: 6, gen: function (k) { var w = shuffle(ALL);
-      return [sortItem(4), (C.build && buildFrom(G[0].words)) || spellHear(P(G[0].words)), spellSent(P(Object.keys(SENT))), (C.build && buildFrom(G[1 % G.length].words)) || spellHear(P(G[1 % G.length].words)), sortItem(Math.min(6, ALL.length)), (CLUE && Object.keys(CLUE).length ? spellClue(P(Object.keys(CLUE))) : spellHear(w[0]))][k]; } }];
+      return [sortItem(4), (C.build && buildFrom(G[0].words)) || gapItem(P(G[0].words)), spellSent(P(Object.keys(SENT))), (C.build && buildFrom(G[1 % G.length].words)) || fixItem(P(G[1 % G.length].words)), sortItem(Math.min(6, ALL.length)), (CLUE && Object.keys(CLUE).length ? spellClue(P(Object.keys(CLUE))) : spellHear(w[0]))][k]; } }];
     var SHORT = function () { var h = PV.half && PV.half(); return !!(SCN && h && h.ready); };   /* its Snowline level is there (games/half.js) */
     S.push({ id: 'practice', sec: 'practice', label: SCN ? 'Try it' : 'Practice', run: function (sc) { PV.ladder(sc, SHORT() ? TRY : LEVELS, PV.go); } });
     var PAR = C.par.fix, n = PAR.length;
@@ -248,16 +268,50 @@
       var i = 0, one = function () { if (i >= items.length) { PV.go(); return; } PV.ask(sc, items[i], 'learn', function () { i++; one(); }, { head: '<p style="margin:0 0 4px;font-weight:800;color:#2c6aad">Mixed review · ' + (i + 1) + ' of ' + items.length + '</p>' }); };
       one();
     } });
+    /* TEACH, PRACTICE, DEEPEN 1b (HoS 2026-12-20: "just simply teaching ... no busy work and empty slides"; docs/TEACH-PRACTICE-DEEPEN.md 1b,
+       model g1-math/frev.js): a unit with a scene whose Snowline level is ready (games/half.js MAP) only teaches and checks:
+       Today, Warm-up, Watch me + Together for each way, the try of 6 on the scene, the check. No pair box, no "The point", no Fix the note,
+       no What went wrong, no mixed review: the game practices and deepens. Read from the map itself, so the lesson tests play this shape too.
+       cfg.lean: false keeps the long shape; cfg.today: the one Today line (else hook.title). */
+    var LEAN = (function () { if (!SCN || C.lean === false || !window.HALF || !HALF.map) return false;
+      var m = location.pathname.match(/([a-z0-9-]+\/[a-z0-9-]+)\.html$/), h = m && HALF.map[m[1]]; return !!(h && HALF.games && HALF.games[h.game] && HALF.games[h.game].back !== false); })();
+    var groupOfTeach = function (t, i) { var w = t.parts.join('');
+      for (var j = 0; j < G.length; j++) if (G[j].words.indexOf(w) >= 0 || (G[j].blank && new RegExp(G[j].blank).test(w))) return j; return i % G.length; };
+    var watch = function (sc, t) {   /* My turn. Just watch: the boxes fill by themselves, each step said aloud */
+      var bxs = '<div class="spboxes' + (SCN.at ? ' pv-onboxes' : '') + '" id="tb">' + t.parts.map(function () { return '<span class="spbox' + (SCN.at && t.parts.some(function (q) { return q.length > 2; }) ? ' chunk' : '') + '"></span>'; }).join('') + '</div>';
+      PV.show(sc, '<p class="demo-mine">My turn. Just watch.</p>' + STAGE.say(t.title) + (SCN.at ? '' : bxs) + '<ol class="demo" id="dmo"></ol>');
+      var host = SCN.at && document.getElementById('pvspots');   /* on the scene (1b: "the picture is the math"): the parts go onto the sign he will write on */
+      if (host) host.innerHTML = '<div class="pv-onsc" style="left:' + SCN.at.x + '%;top:' + SCN.at.y + '%;width:' + (SCN.at.w || 40) + '%">' + bxs + '</div>';
+      else if (SCN.at) document.getElementById('dmo').insertAdjacentHTML('beforebegin', bxs.replace(' pv-onboxes', ''));
+      var k = 0, step = function () { var bx = PV.$$('#tb .spbox'), ol = document.getElementById('dmo'); if (!ol) return;
+        if (k >= t.notes.length) { for (var r = k; r < bx.length; r++) { bx[r].textContent = t.parts[r]; bx[r].classList.add('on'); }
+          ol.insertAdjacentHTML('beforeend', '<li><b>' + t.end + '</b></li>'); STAGE.speak(t.end); PV.next('Your turn! I will help', PV.go); return; }
+        if (bx[k]) { bx[k].textContent = t.parts[k]; bx[k].classList.add('on'); }
+        ol.insertAdjacentHTML('beforeend', '<li>' + t.notes[k] + '</li>'); STAGE.speak(t.notes[k]); STAGE.tone([[560 + k * 40, .05, .08, 'triangle']]); k++; setTimeout(step, 1500); };
+      setTimeout(step, 700);
+    };
+    if (LEAN) {
+      var L = [];
+      L.push({ id: 'hook', sec: 'warm', label: 'Today', run: function (sc) { PV.show(sc, STAGE.say(C.today || C.hook.title)); PV.next('Let\'s start'); } });
+      L = L.concat(S.filter(function (x) { return /^review/.test(x.id); }).slice(0, 2));
+      C.teach.forEach(function (t, i) { var g = G[groupOfTeach(t, i)];
+        L.push({ id: 'teach' + (i + 1), sec: 'learn', label: 'Watch me', run: function (sc) { watch(sc, t); } });
+        L.push({ id: 'we' + (i + 1), sec: 'together', label: 'Together', run: function (sc) { var ws = shuffle(g.words.filter(function (x) { return x !== t.parts.join(''); })), w = (t.we && t.we.w) || ws[0] || P(g.words), like = ws.filter(function (x) { return x !== w; })[0] || t.parts.join('');
+          var tl = (t.we && t.we.hint) || (g.reTry ? g.reTry.replace('#', like) : 'Like ' + like + ': ' + g.tap + '.');   /* the hint names a word of the SAME pile as the word he spells (review 15-28, E3) */ PV.nextHint = [tl, true]; PV.ask(sc, spellHear(w, 'Your turn. Spell it.'), 'learn', PV.go); } });
+      });
+      L.push({ id: 'practice', sec: 'practice', label: 'Try it', run: function (sc) { PV.ladder(sc, TRY, PV.go); } });
+      S = L;
+    }
     var stars = 1;
     S.push({ id: 'check', sec: 'check', label: 'Spelling test', run: function (sc) {
       PV.show(sc, STAGE.say('Now your <em>spelling test</em>. No hints.') + '<p style="font-size:22px">6 questions. Get 5 right to pass. Tap 🔊 to hear again.</p>');
       PV.next('Start', function () { PV.check(sc, checkSet, function (st) { stars = st; PV.go(); }); });
     } });
     S.push({ id: 'done', sec: 'done', label: 'Done', run: function (sc) {
-      PV.show(sc, STAGE.say(C.done.say) + '<div class="donepic"><img src="' + C.done.pic + '" alt="' + C.done.alt + '"><div>' + STAGE.finish(stars) + '</div></div>' +
+      PV.show(sc, STAGE.say(C.done.say) + '<div class="donepic"><img src="' + C.done.pic + '" alt="' + C.done.alt + '"><div>' + STAGE.finish(stars) + '</div></div>' + (LEAN ? '' :
         '<p style="font-size:20px;text-align:center;margin:0 0 8px"><b>The words you fixed in ' + C.par.who + '\'s note</b></p><div class="product">' +
-        PV.log.product.map(function (o) { return '<div class="slip"><s>' + o.from + '</s><b>' + o.to + '</b></div>'; }).join('') + '</div>' +
-        '<div class="home">🏠 <b>At home:</b> ' + C.done.home + '</div>');
+        PV.log.product.map(function (o) { return '<div class="slip"><s>' + o.from + '</s><b>' + o.to + '</b></div>'; }).join('') + '</div>') +
+        (LEAN ? '' : '<div class="home">🏠 <b>At home:</b> ' + C.done.home + '</div>'));
       window.__pv.done = true;
     } });
     /* TEACH IT AGAIN, ANOTHER WAY (F3): the unit's own cfg.reteach(sc, back), else this one: instead of sound boxes, he sees one word of
@@ -288,8 +342,8 @@
       PV.show(sc, STAGE.say('Let\'s <em>look at it again</em>.')); PV.next('Show me', one);
     };
     if (!document.getElementById('wsre-css')) { var rs = document.createElement('style'); rs.id = 'wsre-css'; rs.textContent = '.wsre{display:flex;gap:18px;align-items:center;justify-content:center;flex-wrap:wrap}.wsre .wspic img{max-height:180px}.wsbig{font-size:72px;font-weight:900;letter-spacing:4px;margin:10px 0;color:#2c3e66}.wslit{background:#ffe27a;color:#b5321b;border-radius:10px;padding:0 6px}'; document.head.appendChild(rs); }
-    window.addEventListener('DOMContentLoaded', function () { PV.run({ id: C.id, skill: C.skill, builds: C.builds, game: C.game, shufPicks: !!C.shufPicks,   /* cfg.shufPicks: picks come in a new order each time (WS6) */
-       guide: C.guide, grower: C.grower || { label: 'Word wall', slots: 40 }, screens: S, scene: SCN || undefined, reteach: reteach,
+    window.addEventListener('DOMContentLoaded', function () { PV.run({ id: C.id, skill: C.skill, builds: C.builds, game: C.game || (LEAN ? 'snowline' : undefined), lean: LEAN, shufPicks: !!C.shufPicks,   /* cfg.shufPicks: picks come in a new order each time (WS6) */
+      guide: C.guide, grower: C.grower || { label: 'Word wall', slots: 40 }, screens: S, scene: SCN || undefined, reteach: reteach,
       /* the unit's story pictures beside every screen that shows none of its own (STANDARD.md: no screen only words) */
       photos: C.photos || [[C.hook.pic, C.hook.alt], [C.par.pic, C.par.alt]] }); });
   };

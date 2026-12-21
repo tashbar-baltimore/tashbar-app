@@ -88,7 +88,7 @@
     G4.worked(sc, '<em>( )</em> still go first.', steps(['(2 + 3)<sup>2</sup>', '<u>5</u><sup>2</sup>', '25']),
       ['(2 + 3) to the 2nd power.', 'Inside first: 2 + 3 = 5.', '5 × 5 = 25. Not ' + sup(2, 2) + ' + ' + sup(3, 2) + '!'], '(2 + 3)<sup>2</sup> = 25.');
   } });
-  S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Tap the small 3 first.', false];
+  S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['The small 3 says how many 4s to multiply.', false];
     var it = ex(P(4, 3), 'What is ' + sup(4, 3) + '? Tap the small 3.'); it.why = '4 × 4 = 16. 16 × 4 = <b>64</b>.'; it.pay = '64!'; PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['Power first. Then ×.', true];
     PV.ask(sc, { kind: 'who', say: 'What is 2 × ' + sup(3, 2) + '? Who\'s right?', show: B('2 × ' + sup(3, 2)),

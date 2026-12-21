@@ -12,10 +12,15 @@ Session session_018i8rBvov6iy5BppMofqEJn, lock `claude/claim-game-C-GEO`, claime
 
 - Review rev1 (`docs/v2-gallery/reviews/c-geo-rev1.json`, on the GREAT-GAMES scoreboard): no wrong answers; 1 story 3, 2 suspense 3, 3 movement 3, 4 graphics 2, 5 feel 3, 6 mistakes 4, 7 new 3, 8 progress 3, 9 sound 4, 10 skill 4, 11 teaches 4; pair 4/4; words 3. Fixed after: the "0 lines" fold line, the flare ask ("Find the flare. Fly through the gate with its point."), side boards on the small fields sit by their own side, side boards on every quad name field (rhombus vs parallelogram by length), the plane's loop is low and in front (never under the card), each quick-answer trick now moves the plane (roll, loop, wing-over) with a camera swoop, the storm boss starts in rain. Crate is now the library model `game-crate-chute-2`. Played after: F2 (1366, one wrong) and G4 (390, one wrong) to the end, 0 errors, 0 warnings.
 
+- 2026-12-21: G1 and G4 got grid5's "Which house is at (4, 8)?" (three lettered houses at the point, its swap and a neighbour; gates A, B, C). Played G1 at 390 to the end, 0 errors. Checked: no GAME-FLIGHT-1 picture in the Art Inbox yet; no answer from G-MOTO / M5 on the STATUS line yet.
+
+## Waiting (and what waits on it)
+- Art order GAME-FLIGHT-1 (8 pictures, emailed 2026-12-20, not arrived 2026-12-21): the opening, payoff and boss-win pictures; graphics (2) and story (3) cannot reach 4 without it; then a fresh re-score; then RULES KEPT and its own pull request.
+- G-MOTO / M5 answer on geo3, per3, area5, cgrid6, quad7: chapter 3 (area and perimeter) waits on it.
+
 ## Next step
 1. When GAME-FLIGHT-1 arrives: pictures in, swap PIC in game.js, cut-outs as `who` in opening and payoff (three scenes, a voice line each; a painting for each boss win; say "chasuna" as the card has it); then a fresh re-score (graphics and story are capped by the stand-ins).
 2. Graphics that do not wait on art: painted valley ground (fields of crops, a river with the broken bridge in the scene).
-3. G1: add grid5's "what is at this point?" (lettered barns at points, gates with letters).
 4. If G-MOTO/M5 say yes: chapter 3 (geo3, per3, area5: fence posts and seed sacks; cgrid6, quad7: four quadrants).
 
 ## Decided

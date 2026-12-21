@@ -1,0 +1,158 @@
+{
+  "game": "trail",
+  "chapter": "c1",
+  "reviewer": "fresh (did not build it)",
+  "date": "2026-12-21",
+  "branch": "claude/v2-all",
+  "commit": "532b68921",
+  "ingredients": {
+    "1": {
+      "score": 3,
+      "why": "A good stake a boy understands (Zaidy's Tomchei Shabbos boxes must reach the families on the hills before Shabbos; the storm closed the road), a 3-scene voiced opening and a payoff line per level ending 'Every box is home before Shabbos!'. But during the run the story is not in the world: no families, no houses on the hills getting closer, no Shabbos clock or setting sun counting down (only R5 is at sunset); R1-R4 payoffs reuse the same valley photo. R4 'Coin Creek' asks about a 'fuel box' and pays off 'The bike is full of fuel' while the rider is on a bicycle: the story does not hold.",
+      "change": "Put the goal on the trail: a family's house at the end of each level that gets its box (a family at the door waving), a sun sinking toward Shabbos across the 5 levels; drop the 'fuel' idea for a bicycle (e.g. 'Coin Creek: pay the toll at the bridge' or 'buy a tire patch')."
+    },
+    "2": {
+      "score": 3,
+      "why": "Pressure exists (after 4 of the first 5, the bike creeps toward the ramp and rides faster, 'Faster!' banner) and the chapter's last level ends in a canyon boss (walls, boss music, 3 jumps, win with no miss). But R1-R4 have no rising-tension stretch of their own, every jump is the same gap, and the boss is the same jump with a backdrop; nothing is lost if he stalls.",
+      "change": "Give each level a last stretch that rises (a wider gap, a rope bridge, a stream jump) and make the R5 canyon jumps physically bigger, back to back, with the town visible across the last gap."
+    },
+    "3": {
+      "score": 3,
+      "why": "The bike rolls, climbs, flies in an arc, puffs sand or dust, wobbles in a crash; the camera follows; each level has its own light. But pines, rocks and peaks are still, there is no wind, no water in Coin Creek, and no people or animals anywhere; the rider is a flat cut-out that does not pedal. 60 fps not measurable here.",
+      "change": "Add life: trees swaying, birds lifting off at a landing, a running creek in R4, a family or a boy cheering at each landing ramp, and a pedalling rider (from the MOTO1 order)."
+    },
+    "4": {
+      "score": 2,
+      "why": "Stand-ins until order MOTO1: the rider is a 2D bicycle cut-out (bake-bike) pasted into a 3D low-poly world (faceted pines, grey rocks, code-built ramp boxes); the map and R1-R4 payoffs all use one real photo of an Israeli valley (Emek HaElah) that looks nothing like the 3D trail; the ruler, clock and coin badges are code-drawn math models (allowed as the model). Scored honestly as it is now.",
+      "change": "Bring in MOTO1 (rider on his bike with the boxes, the trail, each level's place, the families, the town) and a painted backdrop per level so the play screen matches the story screens."
+    },
+    "5": {
+      "score": 3,
+      "why": "A board tap answers at once (picked frame, whoosh), right answers sparkle and add to the jar, streak music levels climb, a quick answer (under 5 s) pops a trick name that never repeats twice. Missing: no hit-stop or camera kick on a landing seen, no 'zoom when he knows it' (the bike does not visibly speed through on a fast answer), and at 390 the trick text ('Clean landing!') lands on top of the answer boards.",
+      "change": "On a right landing: a short freeze, a small camera kick, dust; a fast answer makes the bike zoom and do a visible trick (wheelie, bunny hop) rather than only a word; place the trick word above the bike, never over the boards."
+    },
+    "6": {
+      "score": 4,
+      "why": "A wrong board sends the bike short into the sand pit or over into the rough; it stops, wobbles and pushes off slowly; a quieter sound; the boards turn green/red so he sees which was right; one line says why; the same jump returns 2 later and a new one like it 5 later; the streak resets; the same mistake twice opens that mistake's teaching. 10 wrong in a row is slower and further from the goal than 10 right.",
+      "change": "Keep. Make sure the sand-pit fall stays about a second and is never more showy than a right landing."
+    },
+    "7": {
+      "score": 3,
+      "why": "Each level is a new place and light (meadow, pine hollow, golden hill, hazy creek, red canyon), the flag job is a second move, three pieces of gear are earned. But every jump in every level is the same gate, same gap, same three boards (50 identical screens per chapter), there is no surprise (no hidden path, no guest), and the gear barely changes play (faster tires, a horn).",
+      "change": "One new trail feature per level (a log jump, a creek splash, a rope bridge, a switchback) and one surprise per chapter (a shortcut opened by a perfect run, a guest rider)."
+    },
+    "8": {
+      "score": 3,
+      "why": "Stars per level, a saved place, the money jar, gear kept, flags counted, a 5-stop dot row. But the 'map' is a list card on top of a photo, not a map of the trail ahead, and nothing builds up as he plays (no houses getting their boxes, no trail drawn on the map).",
+      "change": "Make the map a drawn trail over the hills with the 5 places, his bike at his stop, and each family's house lit when its level is passed."
+    },
+    "9": {
+      "score": 4,
+      "why": "Play and boss music, clear right / soft miss / horn / landing / whoosh sounds from the library, music level climbs with the streak, every line spoken, a mute button in the HUD. Not heard in this review (screens only), so scored from the code; spoken numbers say '7 in' and '7 cm' (see words).",
+      "change": "Have the voice say 'inches' and 'centimeters'; check the canyon music actually swells."
+    },
+    "10": {
+      "score": 4,
+      "why": "The board he rides is his answer and the judge decides; each run climbs h1 -> h3 (plain, then not at 0 / 30-45 minutes / quarters, then how-much-longer / 40-55 minutes / 6+ coins / odd prices); 2 review jumps from earlier levels, weighted to his misses; the skill never moves inside a run. A 1-in-3 guess is possible but a miss costs the jump and brings it back.",
+      "change": "Keep."
+    },
+    "11": {
+      "score": 3,
+      "why": "Each level practises its lesson's skill and most numbers; the look-alikes are the lessons' real mistakes (counting lines, reading the end when it starts at 1-4, adding for how-much-longer, long hand read as the number, hands swapped, next hour, dime/nickel swap, counting coins not cents, giving the price as change, one ten too many); a wrong answer shows one line and the boards; the same mistake twice shows that mistake's teaching. Below 4 because: (a) games/half.js still sends all five lessons to Market Street (lines 603-607), so no lesson opens this game yet; (b) none of the five lessons has reteachFor for this game's mistake keys, so a send-back from a lesson falls to the generic reteach; (c) R2's numbers stop at 15 cm while len2 goes to 25 cm, and R2 has no estimating; (d) some why lines do not fit the board (see wrong_answers); (e) 4 R3 tier-1 items offer the next hour at 5-15 minutes past, which is not a real mistake there.",
+      "change": "Point half.js at trail for the five lessons, add reteachFor in each lesson for this bank's slip keys, widen R2 to the lesson's cm range, and fix the lines in wrong_answers."
+    }
+  },
+  "pairs": {
+    "len1-R1": {
+      "score": 4,
+      "why": "Exactly len1: ribbon from 0 (9), not from 0 with starts 1-4 (26), how much longer (22), inch ruler 0-12 with the lesson's numbers (lengths 2-11); the look-alikes are the lesson's own (reads the end, counts the lines). The lesson's 'cut a ribbon' task is not in the game (fine for a practice half)."
+    },
+    "len2-R2": {
+      "score": 3,
+      "why": "Right skill (cm, not at 0, how much longer, inches vs cm more/fewer). But the cm ruler stops at 15 while len2 measures to 25 cm and longer pairs up to 23 cm; no estimating (crayon about 9 cm); and the 0-15 cm ruler is too small to read on a 390 phone (seen on the review card in combo.png)."
+    },
+    "time1-R3": {
+      "score": 4,
+      "why": "Exactly time1: read a clock to 5 minutes (5-25, then 30-45, then 40-55), hour hand moves with the minutes, the lesson's mistakes (long hand read as its number, hands swapped, next hour). Weak spots: 4 tier-1 items (3:15, 1:05, 2:10, 12:10) offer the next hour as a look-alike when the short hand is barely past; no set-the-clock move."
+    },
+    "money1-R4": {
+      "score": 4,
+      "why": "Exactly money1's hands (0-3 quarters, 0-4 dimes, 0-3 nickels, 0-4 pennies, under $1), plain dimes/nickels/pennies first, then quarters, then 6+ coins; real mistakes (dime/nickel swap, counted all by tens, counted coins not cents, left one out). The 'fuel box' card is off-story for a bicycle (words)."
+    },
+    "money2-R5": {
+      "score": 4,
+      "why": "Exactly money2: change from $1 by counting up; prices in tens, then fives, then odd cents; real mistakes (gave the price, one ten too many, stopped at the next ten). Tier 3 prices are 51-98 only while the lesson's hard prices are 21-94: add 21-49."
+    }
+  },
+  "focus_checklist": [
+    {
+      "item": "Focus training only in the game half, on a skill the lesson taught.",
+      "kept": true,
+      "why": "The game is built as the practice half of len1, len2, time1, money1, money2 (?from=lesson goes back) and pressure starts only after 4 of the first 5. But half.js does not open it yet (still Market Street, lines 603-607)."
+    },
+    {
+      "item": "Every catch and every skip is a real answer; the look-alikes are the skill's real mistakes.",
+      "kept": true,
+      "why": "Boards are answers; flags are the same answer another way (3 to 8, 20 after 3, 1 quarter + 3 pennies) or a real look-alike (one more, the next hour, one dime too many). Exceptions listed in wrong_answers. Coin and change flags are long word strings (68 items over 26 characters, e.g. '1 quarter + 1 dime + 1 nickel + 1 penny') that are hard to read on a moving flag."
+    },
+    {
+      "item": "Pressure adjusts every few answers; the skill never moves inside the game; repeated misses lead to 'How to do it'.",
+      "kept": true,
+      "why": "pressure() every 3 jumps up or down, skill fixed per level, same mistake twice -> teaching. It does not use the shared v2/app/stage/focus.js (FOCUS.pressure 'stuck', FOCUS.prefs ?steer=0&speed=0); no 'stuck at the easiest pressure' stop."
+    },
+    {
+      "item": "Session about 15 to 20 minutes and ends on its own.",
+      "kept": true,
+      "why": "5 rides of 10 jumps a day, then 'The trail opens again tomorrow' (DAY_RUNS = 5); about 12-18 minutes."
+    },
+    {
+      "item": "Steering and speed can be turned off.",
+      "kept": true,
+      "why": "'Calm ride' on the map turns off the creep, the speed-up and the flags, saved on the device."
+    },
+    {
+      "item": "No ADHD or health words anywhere.",
+      "kept": true,
+      "why": "grep of v2/app/games/trail for ADHD/attention found only the FOCUS-TRAINING code comments."
+    },
+    {
+      "item": "Measure what matters: right answers on the skill and which look-alikes caught him.",
+      "kept": true,
+      "why": "P.slips keeps level:slip counts and K.sameTwice logs send-backs; reaction time is used only for the trick word, never graded or paid."
+    }
+  ],
+  "wrong_answers": [
+    "No right-answer key is wrong. I loaded bank.js in node and checked all 276 items (R1 57, R2 59, R3 60, R4 60, R5 40): every ruler answer equals len (or len - len2), every clock answer equals h:mm, every coin answer equals the coin sum, every change answer equals 100 - price; every item has two wrong boards, none equal to the right one, no time with minutes 60+, no miss line over 10 words. The problems are in a few wrong boards and their lines:",
+    "R1 items 22, 33, 34 and R2 items 13, 19, 21 ('off' ribbons): the 'early' board (length - 1) equals the ribbon's START number, so a boy who picks it read the start, but the line says 'Read the number right where the ribbon ends.' Use the 'end' teaching here, or build 'early' as (s+n-1) - s only when it differs from s (bank.js line 49).",
+    "R3 tier-1 items 0 (3:15 -> 4:15), 8 (1:05 -> 2:05), 11 (2:10 -> 3:10), 12 (12:10 -> 1:10): when the swap board would equal the answer, the code falls back to the 'next hour' board, but at 5-15 minutes past the short hand is right by the hour, so the next hour is not a real mistake there and the line 'The short hand has not reached 4 yet' is odd. Fall back to another real slip (e.g. the minutes read as the hour's 5s, or h:(m+5)), bank.js line 98.",
+    "R5 'ten' board (every item): the line becomes 'Count up from 20 to 100 again.' (bank.js line 141) when the worked line is over 10 words; it does not say what went wrong. Say 'You counted one ten too many.' (6 words).",
+    "R1/R2 'early' on zero-start ribbons (length - 1) and 'empty' (12 - length) are plausible; 'lines' (length + 1) is the counting-the-numbers mistake and its line is right."
+  ],
+  "words": [
+    "Boards and flags say '7 in' (bank.js lines 38-60: n + ' ' + u). A weak Grade 2 reader reads 'in' as the word 'in', and the lessons say 'inches'. help.js spoken() (line 79) does not expand ' in' / ' cm', so the voice says 'seven in'. Show '7 inches' (or at least speak 'inches' and 'centimeters').",
+    "Flag job line 'Grab it only if it is the same as 7 in.' with a flag '0 to 7' (game.js line ~283, bank.js eq): '0 to 7' is not 'the same as' 7 inches in a Grade 2 boy's words. Say 'Grab it if it is another way to say 7 inches: from 0 to 7.' or drop the ruler flags.",
+    "Clock flags '45 after 7' (bank.js line 101): say '45 minutes after 7'.",
+    "R4 card 'How much money is in the fuel box?' and payoff 'Across Coin Creek! The bike is full of fuel.' (bank.js line 125, game.js STORY.R4): a bicycle has no fuel; confusing story word.",
+    "Teaching lines over 12 words: TEACH.next 'Before it reaches the next number, it is still the hour it just passed.' (14), TEACH.num 'For the long hand, count by 5s: 1 is 5, 2 is 10, 4 is 20.' (15), STEPS.R3[0] 'The short hand tells the hour. It is past the number it just left.' (two sentences, ok) (help.js lines 60-72).",
+    "R5 voice line 'It costs 20 cents. You pay with one dollar. How much change do you get back?' is 16 words in 3 short sentences: fine; keep sentences short.",
+    "R2 unit boards 'the same, 5' read oddly; say 'still 5'.",
+    "Flags for coins/change are long ('1 quarter + 1 dime + 1 nickel + 1 penny') for a flag that passes by; use coin pictures on the flag instead of words."
+  ],
+  "must_fix": [
+    "1. Wire it in: v2/app/games/half.js lines 603-607 still send len1, len2, time1, money1, money2 to Market Street; point them at trail (ingredient 11).",
+    "2. Each of the five lessons gets reteachFor for this bank's slip keys (lines, early, empty, end, one, blue, add, unitless, unitmore, unitsame, num, swap, next, count, dimenickel, tens, drop, price, ten, stop) so the same-mistake-twice send-back teaches that mistake (ingredient 11).",
+    "3. R2: widen the cm ruler and numbers to len2's range (to 20-25 cm, longer pairs to 23) and make the ruler readable at 390 (bigger, or scroll/zoom to the ribbon); it is unreadably small on the phone review card (pair len2-R2 = 3).",
+    "4. Fix the wrong-board lines: 'early' board = start number on 6 off items (bank.js 49); the 4 R3 'next hour' boards at 5-15 minutes (bank.js 98); R5 'ten' line -> 'You counted one ten too many.' (bank.js 141).",
+    "5. Words: 'inches'/'centimeters' on boards or at least in the voice (help.js spoken, line 79); ruler flag wording; '45 minutes after 7'; drop 'fuel box' and 'full of fuel' for a bicycle.",
+    "6. Story, suspense, movement, new, progress (all 3) and graphics (2): the MOTO1 picture order (rider, families, places) plus a level-end stretch that rises, trees and people that move, one new trail feature per level, a drawn trail map with each family's house lit when passed.",
+    "7. Feel (3): hit-stop and camera kick on a right landing, a visible bike trick/zoom on a fast answer, and keep the trick word off the boards at 390."
+  ],
+  "screens_looked_at": [
+    "1366x768 R1 jump 1 (ribbon 0-11, boards 11 in / 10 in / 12 in) wait and in the air (shots/1366-R1-1wait, 2air)",
+    "1366x768 R1 miss on 10 in: How to do it for 'early' with the ruler and 'This one: It starts at 0 and ends at 11' (t/trail-1366-miss2)",
+    "1366x768 R1 miss on jump 2 (ribbon 0-5, boards 4/5/7 in) (shots/1366-R1-4miss)",
+    "1366x768 R1 off-start ribbon 1-3, boards 3 in / 1 in / 2 in; tag showed 'Jump 7 of 10 · 5 in a row' while the HUD said 3 in a row and 4 of 10 (t/trail-1366-end; may be an older build)",
+    "1366x768 map: The Lower Trail list over the valley photo, Calm ride, gear (t/trail-1366-map)",
+    "390x844 R3 clock 7:25 with 5:35 / 7:25 / 7:05; right landing with 'Clean landing!' over the boards; miss on 5:40 for 8:25 with 'Short hand: the hour. Long hand: the minutes.'; R2 review ruler 0-15 cm too small to read (shots/390-R3-1wait, 4miss, combo)"
+  ]
+}

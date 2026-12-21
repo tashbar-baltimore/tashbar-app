@@ -76,6 +76,7 @@ Notes:
 - The richer acts need the maker (see Progress).
 
 ## The exact next step (now)
+**WS1 2026-12-20: (1) fill the gap and (2) fix it are in the maker (CHANGES.md); (3) split/snap parts is `C.build`. Go on to Unit 1 feel 4.**
 "Feel" needs more than spell-and-sort on a picture. Before more units: add, once, in the shared maker (`ws-unit.js`, tell WS1 in its HANDOFF), the acts from the table that make each unit its own: (1) fill the gap (drop the missing letters into the word on the scene, e.g. h_d), (2) fix the letter (tap the wrong letter on the word in the scene, then put the right one), (3) split / snap parts (Units 26-30). Use them in the try of 6 and the together screens, so no two screens in a row are the same act. Then bring Unit 1 to feel 4 (fresh review again), then Unit 2, then Units 3 onward from the table.
 
 ## How to run the checks

@@ -6,6 +6,20 @@
    API: STAGE.mount({grower:{label,slots}, key}) · STAGE.frame(sectionName, step, steps) -> HUD + progress HTML · STAGE.say(text)
         STAGE.item() (a new question: one pay per item, first try only) · STAGE.right(el) · STAGE.wrong(el) · STAGE.quiet(on) (checks: no live feedback)
         STAGE.finish(stars) -> summary HTML · STAGE.state() for tests. */
+/* PICTURE SPACE (2026-12-20): build.js writes window.V2PICS (name -> [width, height]) for the pictures this page names. Each picture
+   gets its shape before it arrives, so a late picture never pushes the buttons down. Only the shape is set: the page's own CSS still
+   sets the size, so nothing is stretched. */
+(function () {
+  var P = window.V2PICS; if (!P || !window.MutationObserver) return;
+  var fix = function (im) { var m = /\/pics\/([a-z0-9][a-z0-9-]*\.[a-z0-9]+)/.exec(im.getAttribute('src') || ''), s = m && P[m[1]];
+    if (!s || im.style.aspectRatio || im.hasAttribute('width') || im.hasAttribute('height')) return;
+    im.style.aspectRatio = s[0] + ' / ' + s[1]; };
+  var scan = function (n) { if (n.nodeType !== 1) return; if (n.tagName === 'IMG') fix(n); else if (n.firstElementChild) { var a = n.getElementsByTagName('img'); for (var i = 0; i < a.length; i++) fix(a[i]); } };
+  new MutationObserver(function (rs) { for (var i = 0; i < rs.length; i++) { var r = rs[i];
+    if (r.type === 'attributes') fix(r.target); else for (var j = 0; j < r.addedNodes.length; j++) scan(r.addedNodes[j]); } })
+    .observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ['src'] });
+  if (document.body) scan(document.body);
+})();
 (function () {
   var S = window.STAGE = {
     rates: { right: 10, streak: 100, best: 300, preview: true },   /* the server's published rates (GameCore: gameRight, gameStreak, gameBest) */
@@ -18,7 +32,7 @@
       S.noMoney = /[?&]nomoney=1(&|$)/.test(location.search); if (S.noMoney) document.body.classList.add('st-nomoney');   /* a 2.0 boy (sign-up, HoS 2026-12-20: no money for now): no jar, no amounts */
       if (window.TLS && o.lesson !== false && !/\/games\//.test(location.pathname)) {   /* the school server (stage/server.js): only pages that load it; a boy signed in */
         TLS.onAdjust = function (d) { S.cents = Math.max(0, S.cents + d); S.redraw(); };
-        TLS.lesson(location.pathname.replace(/^\/+|\.html$/g, ''), function () { S.rates.preview = false; S.redraw(); });
+        TLS.lesson(location.pathname.replace(/^\/+|\.html$/g, ''), function () { S.rates.preview = false; S.rates.wait = false; S.redraw(); }, function (w) { S.rates.wait = w; S.redraw(); });   /* wait: signed in, the server not reached yet (docs/v2-all/OUTAGE.md): the jar says saving */
       }
       document.addEventListener('pointerdown', function (e) { var b = e.target.closest && e.target.closest('button,[data-tap]'); if (b) S.last = b; }, true);
       if (window.speechSynthesis) { try { speechSynthesis.getVoices(); } catch (e) {} }
@@ -46,7 +60,7 @@
     hud: function () {
       return '<div class="st-hud"><div class="st-grow"><b>' + S.label + '</b>' + S.tray() + '<span>' + S.filled + ' of ' + S.slots + '</span></div>' +
         '<div class="st-streak' + (S.streak >= 3 ? ' hot' : '') + '"><b>' + S.streak + '</b><span>in a row</span></div>' +
-        '<div class="st-jar' + (S.jarUp ? ' up' : '') + '" id="st-jar"><b>$' + ((S.cents - (S.held || 0)) / 100).toFixed(2) + '</b><span>earned' + (S.rates.preview ? '<em class="st-preview">preview</em>' : '') + '</span></div>' +
+        '<div class="st-jar' + (S.jarUp ? ' up' : '') + '" id="st-jar"><b>$' + ((S.cents - (S.held || 0)) / 100).toFixed(2) + '</b><span>earned' + (S.rates.preview ? '<em class="st-preview">' + (S.rates.wait ? 'saving…' : 'preview') + '</em>' : '') + '</span></div>' +
         '<button class="st-mute" id="st-mute" aria-label="' + (S.mute ? 'Sound on' : 'Sound off') + '">' + (S.mute ? '🔇' : '🔊') + '</button></div>';
     },
     frame: function (sec, label, step, steps) {
@@ -101,7 +115,7 @@
       var nb = S.cents > old && old > 0;
       S.tone([[523, .12], [659, .12], [784, .12], [1047, .4]]);
       return '<div class="st-stars">' + [1, 2, 3].map(function (i) { return '<span class="' + (i <= stars ? 'on' : '') + '" style="animation-delay:' + i * 0.25 + 's">★</span>'; }).join('') + '</div>' +
-        '<p style="text-align:center;font-size:22px;margin:4px 0 14px">' + (S.noMoney ? '' : '<b>$' + (S.cents / 100).toFixed(2) + '</b> earned' + (S.rates.preview ? ' (preview)' : '') + ' · ') + '<b>' + S.filled + '</b> on the ' + S.label + (nb ? ' · <span class="st-nb">New best!</span>' : '') + '</p>' + S.dayBack();
+        '<p style="text-align:center;font-size:22px;margin:4px 0 14px">' + (S.noMoney ? '' : '<b>$' + (S.cents / 100).toFixed(2) + '</b> earned' + (S.rates.preview ? (S.rates.wait ? ' (saving…)' : ' (preview)') : '') + ' · ') + '<b>' + S.filled + '</b> on the ' + S.label + (nb ? ' · <span class="st-nb">New best!</span>' : '') + '</p>' + S.dayBack();
     },
     /* the day (BLEND, PROMPT-V6 3.4): a lesson opened from the day page ends with the way back to it: "Day done" when Learn and Play are both done */
     dayBack: function () {

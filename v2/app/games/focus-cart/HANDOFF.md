@@ -17,19 +17,40 @@ Claim: lock branch `claude/claim-game-C-FOCUS`. Work lands on `claude/v2-all` (a
 - `docs/games/FOCUS-TRAINING.md` (brought into v2-all from main): money line fixed (HoS 2026-12-20), shared-code section.
 - Card `docs/v2-all/pieces/focus-cart.md` with the checklist; STATUS.md B11; /all/ button.
 
-## Reviews so far
-- Review 1 and 2 (docs/v2-all/reviews/focus-cart.md): not ready; no wrong answers; checklist passes. Every review-1 and review-2 fix is in
-  (zoom on a quick steer with tricks, named repeat mistakes in the last 5, picture drawn for the factor the reason line names, phone n/10,
-  phone reason box full width, T2/T3 other factor 3-9, rising stretch line, the town scene: the cart rolls in and his 10 baskets go up
-  onto the stall, a strip of today's towns at each town and at the end, a camera push every 5 in a row).
+## 2026-12-21 (later): real race art and rivals ("do it don't wait, make it actually exciting for boys")
+- Art made now with the Canva image tool (no waiting for FOCUS-RACE-1, which is cancelled): his red kart, rival karts Max (green), Eli (yellow), Sam (blue), the race gate with a blank board for the number, the start line and finish line scenes, the trophy. All in `art/pics/game-race-*` with catalog rows; cut-outs made from white backgrounds (script idea: flood-fill the white from the edges).
+- Three rival karts race him (`RIVALS` in game.js): his place shows live (1st-4th), "You passed Max!" / "Max passed you!", a starting grid, rubber-band so the race stays close; after a win they get 5% faster, after 4th 6% slower (localStorage `focus-race-rivals`).
+- NITRO: 3 right in a row fills the meter; the next 2 gates come at him from closer, so he jumps ahead. A wrong gate empties it and spins the kart out.
+- Finish by place: 1st = 3 stars and the trophy, 2nd = 2, else 1; the payoff is the finish-line picture. The see-through "Best" kart is gone (the rivals replace it); best time is still kept.
+- Checks: v2/tests/focus-cart.js 7 ok; game-mistakes focus-cart clean; art-catalog --check 0 problems; played full races at 1366 and 390, no page errors.
+- NEXT: a fresh review (GREAT-GAMES, incl. 11 "It teaches"; also the calm-screen rule vs. shake/streaks), then refresh the look page artifact.
+
+## 2026-12-21: rebuilt as THE DOWNHILL RUN
+- Builder: "this game seems very boring ... not what [older] boys would want to play"; "it doesn't need to be Jewish. it should be exciting".
+  Decided with the builder: keep Grade 3 times facts and the lessons; make it a downhill race against his own best run.
+- Done: 12-gate races, 3-2-1-GO, race clock, ahead/behind his best at every gate, his best run as a see-through kart (par pace before
+  he has one), boost on a right gate (streaks, glow, road kick, shake), skid on a wrong one (time runs on), medals by time, new best kept
+  per level, 5 courses (Pine Pass, Eagle Ridge with the eagle, Gold Rush with gold gates on any gate, Sunset Drop with the fading fact,
+  Night Run with boss music). Everything else kept: look-alikes, pressure, Learn it, money for right answers only, calm way.
+- WAITING FOR ART: order FOCUS-RACE-1 (docs/art-orders/FOCUS-RACE-1.md, emailed 2026-12-21): the kart sheet, gates with blank boards,
+  a ramp, 3 opening scenes. Until then the racer is the Fruit Cart boy and the gates are dash-card boards; medals are CSS discs.
+- Next: when FOCUS-RACE-1 arrives, swap BOX.walk/cheer/oops to the kart cells (boost/skid/jump), BOX.board to the gate cells, the
+  opening to game-race-open-1..3; then a fresh review (the Fruit Cart reviews below no longer describe the game).
+
+## Reviews so far (of The Fruit Cart, before the rebuild)
+- Reviews 1-5 not ready; every fix is in (docs/v2-all/reviews/focus-cart.md). FOCUS-CART-1 art arrived and is in the game.
+- **Review 6: READY** (every GREAT-GAMES ingredient 4, 11 a-f all 4, Words 4, Feel 4, FOCUS-TRAINING checklist 7/7, no wrong answers).
+  Its non-blocking notes done after it: any fact with a 0 uses "Times 0 is always 0." (no "00" for 10 × 0), plainer "again" row line,
+  first road says "Tap a lane to move the cart.". Not done: a second picture for the roadside friend (stand, then jump).
 
 ## Next step (exact)
-1. Fresh review 3 (GREAT-GAMES 1-11 + words + feel), appended to docs/v2-all/reviews/focus-cart.md; fix every score under 4 not capped by art.
-2. When FOCUS-CART-1 arrives (Tashbar Art Inbox, issue #1489; order sent, Gmail thread 1a2948242f739f97): check each against the order,
-   add to art/pics with catalog rows (node tools/art-catalog.js), swap into BOX in game.js (cart boy sheet, fruit baskets, cart load).
-   Until then graphics are "waiting for art".
-3. Look page for the HoS (claude/v2-all-look mirror or an artifact).
-4. The BOARD.md C-FOCUS row on main still says "no money": fix it in the pull request to main when the piece goes live.
+1. Look page for the HoS: a private artifact copy of the game (https://claude.ai/artifact/WMhKPJ7sr2UdPDmUf3bUXK, owner shares it), because the
+   claude/v2-all-look mirror (refreshed, step 7) times out in its test kit (the last 4 runs were cancelled at about 90 minutes), so #1479 posts no link. Tell the HoS:
+   "The Fruit Cart is in the one spot: /all/ → The Fruit Cart."
+2. What the HoS sends back is fixed in the next pass.
+3. Going live: its own pull request to main (v2/ and art/ only) is opened only by a 2.0 seat allowed to (UPGRADE prompt says this
+   seat never opens one to main); the BOARD.md C-FOCUS row on main still says "no money": fix it in that pull request.
+4. Optional: a second friend picture (stand / jump on a right catch) for movement.
 
 ## Decisions
 - Side view road with 3 lanes; the fact is one row of baskets; what is in his lane when the row reaches the cart is caught.

@@ -1,0 +1,69 @@
+{
+ "reviewer": "fresh rev6",
+ "date": "2026-12-20",
+ "commit": "04ae78128",
+ "method": "Loaded both banks (and case help.js) in node and read the real cars/documents, levers/tiles, keys, why lines and How steps. Switch Yard read in full: CX5, CJ5, OWN3, IV6, LL6, CE4, CX4, SS6, FR6; sampled SU3, PV3, IT3, MS3, AR3, WW3, MM3, CA3, NG4, CB4, PH4, CS4, SC5, OS5, AP5, RF5, HO5, NC6, AV6, AC6, CS6; ran the game's own ruleOf()/pairKey() over every q3-q6 pick line. Case Files read in full: G341, G635, G514, G411, G437, G637, G639, G213, G505, G338; fix/pick/multi of G636, G542, G545, G440, G324; counted fix/pick keys in every lesson level; ran game.js ruleOf() over every document of every lesson level. Parsed case/game.js and switch-yard/game.js with acorn as modules and listed undeclared assignments/references (none, except the GKIT page global). Not played in a browser; test kit not run.",
+ "switch_yard": {
+  "a": 4,
+  "b": 4,
+  "c": 4,
+  "d": 3,
+  "e": 4,
+  "f": 4,
+  "feel": 4,
+  "words": 4,
+  "problems": [
+   "d, the same mistake twice is still often not caught across cars: pick lines key on ruleOf(), and the why line keeps the base word, so one rule splits per car. CE4: the y-to-i rule is 5 keys ('happy change y i' [3], 'busy ...' [8], 'funny ...' [13], 'tiny ...' [16], 'heavy ...' [17]) and the double-the-letter rule 4 keys; CE4 and CA6 have 17 keys of 20 cars (15 single), SC3 16, LL6 14, AG4 13, IN5 13. IJ6 still splits capital-after-! into 2 keys and small-letter-after-comma into 3. CX5: 10 cars have an empty rule and fall to 'word>'+right, which is case-sensitive ('If' car 7 vs 'if' cars 2, 12, 17; 'After' 4, 13, 18 vs 'after' 8); 'gives' [0,10,15] vs 'gives reason' [5]; 'tells what' [1] vs 'tells what time' [6,11,16]. Fix: a rule id per car (like Case Files LRULE) and lower-case the word key.",
+   "a / c / words, FR6 How step 1 teaches a false rule: 'Because, when or since at the start? Fragment.' 'When the snow fell, the boys went out.' (SS6 car 2, same grade) starts with When and is whole. Say: 'Only a because, when or since part, and nothing after it? Fragment.'",
+   "b, CX4 (Compound or Complex): every Complex car starts with the joining word (When/Because/After/If/Before/While/Until) and every Compound car has ', and/but/or' in the middle, so the first word alone decides all 20 cars. Add complex cars with the part at the end ('We saw the camp when the fog lifted.') like SS6 cars 5, 12, 13, 17.",
+   "b (partly fixed), CX5: brackets now describe the moment, and the before/after cars need thought ('(first the storm ended)' -> After). But the reason/maybe/time cars still match the How step word for word: '(The rain was the reason.)' / step 'The reason? because.'; '(Maybe it will be calm, maybe not.)' / 'Maybe, maybe not? if.'; '(At the same time.)', '(At the moment it rings.)' / 'At that time? when.' A boy matches the bracket to the step without reading the sentence.",
+   "b (minor, unchanged), PH4 and HO5: the bracket gives the meaning and the How step lists the same words ('(below it)' -> under; '(with my ears)' -> hear). Part of the skill, but a lookup.",
+   "b (minor, unchanged), SU3: every key is the doer form (He, I, We, They), so 'never him/them/us/me' wins every car.",
+   "e (minor, unchanged), climb() orders a run by sentence length + 1.5 x why length: a length guess, not a difficulty order.",
+   "words (minor): IV6 car 7 'Each means each one: has.' says nothing (better: 'Each of the boys is one boy at a time: has.'); AV6 lever 'Tells maybe' and step 'If? Tells maybe.' are odd for a weak reader ('Tells if it will happen').",
+   "minor, deal(): the REVIEW comment still says 'from lines he passed with the same levers'; for pick lines it takes any passed pick line."
+  ]
+ },
+ "case_files": {
+  "a": 4,
+  "b": 3,
+  "c": 4,
+  "d": 3,
+  "e": 4,
+  "f": 4,
+  "feel": 4,
+  "words": 4,
+  "problems": [
+   "d, 24 of 37 lesson levels have no LRULE table (G213, G232, G233, G303, G306, G314, G317, G320, G324, G328, G331, G335, G338, G363, G411, G436, G437, G438, G439, G440, G505, G508, G514, G635), so ruleOf() keys on the why line minus the document's words and splits one rule into many: G635 20 keys of 20 documents, G514 19, G338 18, G328 17, G317 15, G411 14. A document in a group keys 'r:...', a single one falls back to mistakeOf(); the two never match, so the same mistake on two documents is often not counted, and teachAgain gets no 'Another one' and no bold step. Add an LRULE table to each.",
+   "b, the fix tiles in comma levels are decided by looks: the wrong word glows and the only other tiles are a period and ! in mid-sentence, and the key is always the comma. G324 fix 14 'Detroit.|Detroit!' (key 'Detroit,'), 17 'Miami.|Miami!'; G505 all 6 fixes ('new.|new!', 'Wow.|Wow?', 'you.|you!', 'Oh.|Oh?', 'clock.|clock!', 'Dovid.|Dovid?'); G363 6 of 6 comma; G213 'rope.|rope!', 'socks.|socks?', '1.|1!'. pickRun puts picks and fixes first, so this is the start of every run in those levels. Use tiles that make him decide (comma / no mark / the comma in the wrong place).",
+   "b, G411 picks: the no-owner picks (0 'Two ___ hung...', 4 'three old ___', 8 'stacked the ___') are the only ones with no bracket; every owner pick has one ('(one editor)', '(two boys)', '(the men)', '(one owner: Zeidy)'). No bracket = no mark, by looks; '(one owner: Zeidy)' also names the answer type.",
+   "b (partly fixed), picks still mostly comma: G213 both picks (figs___, August 20___); G636 picks 16, 18, 19 comma. G636 pick 17 'Moshe, can you carry the tray___' (key ?) is now a non-comma pick, but it tests the end mark, not the lesson's commas (a, minor).",
+   "c / d, G635 How steps (the teaching that comes back) say nothing about book titles or quotes, yet 5 documents test them: 7 'The Lost Red Cap', 10 'A Gift For Zeidy', 17 'The Boy And the River', 5 and 18 the quote's first word. The lesson g6-35 teaches both; add them to LHOW G635.",
+   "words (minor), G505: seven documents use a colon frame, 'Avi says to his friend: Thank you Eli, for the map.' The colon is not part of the rule and is a mark he may think he must check. Write the line alone: 'Thank you Eli, for the map.'",
+   "words (minor), G338 multi 1 why 'Is is not on the small-word list.' reads as a typo to a weak reader ('Is gets a capital. It is not a small word.'); G542 pick 17 'I glued the last clue on by ___.' is clumsy ('I put up the last clue by ___.')."
+  ]
+ },
+ "rev5_fixed": {
+  "switch_yard": {
+   "CX5 brackets name the meaning / two right answers": "partly: the brackets now describe the moment and make each car one-answer; the before/after cars need thought, but the reason/maybe/time brackets still match the How step word for word",
+   "CJ5 brackets give the meaning": "fixed (no brackets; the sentence decides)",
+   "CJ5 'the other way' words": "fixed ('Not what you would expect: but.')",
+   "ruleOf() small words split rules": "partly: SMALLW list added and empty rule falls back to the word; CE4/CA6/SC3/LL6/IJ6/CX5 still split one rule into many keys, and the word key is case-sensitive",
+   "OWN3 wrong lever never an owner word": "fixed (their/his, our/my, its/their, my/his, their/its, their/our cars)",
+   "PH4 and HO5 bracket lookups": "not changed (minor)",
+   "SU3 always the doer form": "not changed (minor)",
+   "climb() by length": "not changed",
+   "LL6 How step 3": "fixed ('After is or was, use the -ing word: is lying. Every day, one boy: add -s ...')",
+   "IV6 'Everyone means one at a time'": "fixed ('Everyone is one word for all the boys: is.')",
+   "deal() REVIEW comment": "not changed"
+  },
+  "case_files": {
+   "CRASH: ws undeclared in ruleOf()": "fixed (const ws, e39fa3d66); acorn scan finds no other undeclared names in game.js",
+   "G636 / G213 picks always the comma": "partly: G636 pick 17 now keys ? (an end mark, off the lesson's comma skill); G636 picks 16, 18, 19 and both G213 picks are still the comma",
+   "G545 'his' capitalized against the How step": "fixed ('Zeidy's Map of the Town')",
+   "G542 'glued ... on myself'": "fixed ('on by myself', still clumsy)",
+   "G636 How step 2 long, 'sets it off'": "fixed (three short sentences, 'A comma after it')",
+   "f: review documents freeze on a miss": "fixed with the crash"
+  }
+ }
+}

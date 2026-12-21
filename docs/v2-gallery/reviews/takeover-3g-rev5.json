@@ -1,0 +1,62 @@
+{
+  "reviewer": "fresh rev5",
+  "date": "2026-12-20",
+  "commit": "8a9ab1db3",
+  "method": "Loaded both banks in node and dumped the real cars/documents, levers/tiles, keys, why lines and How steps. Switch Yard read in full: SU3, TH4, PF6, RI6, CJ6, MU6, IV6, IJ6, RO5, CA3, CJ5, CX5, NC6, SS6, GW6, PH4; sampled CS4, CX4, RO4, CN4, OWN3, MS3, PA6, LL6, DO6, LV6, IC5; lever sets of OWN3, PP4, PO5, PA4, HO5, SO6, PO6, AC6, ID6; brackets across all q3-q6 lines; ran the game's own ruleOf() over every pair line. Case Files read in full: G341, G505, G636, G637, G638, G639, G542, G545; sampled G436, G213; ran CASEHELP.rule() over every document of every lesson level. Read twice/ruleOf/pairKey/missedEx/howHtml/climb/deal/mixIn and pickRun/miss/ruleOf/sameRule/teachAgain. Not played in a browser.",
+  "switch_yard": {
+    "a": 4, "b": 3, "c": 4, "d": 3, "e": 3, "f": 4, "feel": 3, "words": 1,
+    "problems": [
+      "b / answer key, CX5 (Because, When, If): the bracket names the meaning in the How step's own words ('(why)' -> because, '(the time)' -> When, '(only maybe)' -> if, '(first wash, then eat)' -> before), so he matches bracket to step without reading. Without the bracket several cars have two right answers: car 0 'We stayed inside _ it rained.' (after is also right), car 7 '_ it snows, we will stay home.' (After also right), car 10 'The ship turned back _ the waves were huge.' (when also right), car 11 '_ the bell rings, the boys run.' (If also right), car 2 'We will sail _ the wind is calm.' (because also right). Drop the brackets and write sentences only one word fits.",
+      "b, CJ5 (And, But, Or): the same bracket problem rev4 found in CJ6 and was fixed there only: '(one more thing)' -> and, '(the other way)' -> but, '(a choice)' -> or on all 20 cars, and How step 1 says 'Read what it means in ( ).' The lesson is 'and, but or or, by what it means'; the bracket gives the meaning away.",
+      "words, CJ5: '(the other way)', How 'The other way: but.' and why 'The second part goes the other way: but.' are not literal (rev4 flagged the same words in CJ6, fixed there to 'Not what you would expect: but.').",
+      "d, ruleOf() takes out every word the car itself contains, so small words (a, the, of, very) split one rule into several keys and the same mistake twice is often not caught. IJ6 strong-feeling cars: 'and a capital letter after it' (0,2,4,6,10) vs 'and capital letter after it' (8, the car has 'a'); the capital-after-! cars split into 3 keys and the small-letter cars into 4. CA3: '-est' cars split 'three or more add est' (1) vs 'add est' (4,7,9,13,15); plain-word cars 'use the plain word' vs 'use plain word'. SU3's doer rule splits into 8 keys. Key on a stable rule id per car (like Case Files' LRULE), not on leftover words.",
+      "b, OWN3 (His, Its, Their; skill 'whose: my, his, its, our, their'): the wrong lever is never another owner word (him/his, it/its, them/their, we/our, I/my), so the How step 'One owner: my, his, its. More than one: our, their.' is never needed; he picks the owner-looking word. Add his/their, its/their, my/our cars.",
+      "b (smaller), PH4 and HO5: the bracket gives the meaning ('(below it)' -> under, '(at the back of it)' -> behind; '(with my ears)' -> hear, '(this place)' -> here), and the How step lists the same words, so it is a lookup. Less serious than CX5/CJ5 because the meaning-to-word match is part of these skills, but the sentence alone should decide.",
+      "b (minor), SU3: every key is the doer form (He, I, We, They), so 'never pick him/them/us/me' wins every car. The lesson teaches only the doer form, so this is small; mixing a few OB3 cars would make him decide.",
+      "e, climb() still orders by sentence length plus 1.5 x why length: a length guess, not a difficulty order (RO5 Fix 2 cars still come before Fix 1 cars because their why is shorter).",
+      "words, LL6 How step 3: 'Match the form: is ___ing, or every day with -s.' is shorthand a weak reader cannot follow. 'After is, use -ing: is laying. Every day, one boy: add -s: lays.'",
+      "words (minor), IV6 why 'Everyone means one at a time: is.' Everyone does not mean 'one at a time'. 'Everyone is one word for all the boys. Use is.'",
+      "minor, deal(): the REVIEW comment says 'from lines he passed with the same levers', but for pick lines it takes any passed pick line (different levers). It works because pick lines are sorted in cuts of 4-5, but the comment is wrong."
+    ]
+  },
+  "case_files": {
+    "a": 4, "b": 3, "c": 1, "d": 1, "e": 4, "f": 3, "feel": 2, "words": 1,
+    "problems": [
+      "c / d / everything, CRASH: game.js line 397 ruleOf() assigns 'ws = t => ...' with no const/let. game.js is loaded as type=\"module\" (index.html line 10), so this throws 'ReferenceError: ws is not defined' whenever CASEHELP.rule() returns null, which is every document of the 24 lesson levels with no LRULE table (G213, G232, G233, G303, G306, G314, G317, G320, G324, G328, G331, G335, G338, G363, G411, G436, G437, G438, G439, G440, G505, G508, G514, G635) and every map level (M1 ... Z1). miss() calls ruleOf() unconditionally on a first miss, before showOnPaper(); the buttons are already disabled and armed is false, so the first wrong answer freezes the game: no why line, no Next. Introduced in c2e70afba (the rev3 fix), still at HEAD. Fix: 'const ws = ...' (and give those 24 levels an LRULE table so d keys by rule). Checked in node: the same function in a module throws.",
+      "b, G636 picks 16-19 and G213 picks: the key is always the comma (G636 tiles , . ? on all 4 picks; G213 both picks). The fix half is fixed (G636 fixes 12, 13 now 'hats' / 'floor', no comma); the picks still need one whose answer is no mark or another mark.",
+      "a / words, G545 multi 14 'zeidy's map of his town': key capitalizes His, but HOW2 says 'capitals on the first word and the big words. Small words like a, the, of stay small.' To a young boy 'his' is a small word; the step never says pronouns get a capital. Add 'Words like his and is get a capital too.' or use another title.",
+      "words, G542 pick 17 'I glued the last clue on ___.' (myself): 'glued it on myself' reads as glued onto my body. 'I glued the last clue by ___.'",
+      "words, G636 How step 2: 'Yes, No or Well at the start, a name you talk to, or a part that starts with when, after or because? A comma sets it off.' is one long line, and 'sets it off' is a grown-up phrase. Split it into three lines and say 'Put a comma after it.'",
+      "f, mixed review in lesson runs (pickRun) draws from the same grade's other lesson levels, most of which hit the crash above on a miss; until the crash is fixed, the review documents are where a boy most often freezes."
+    ]
+  },
+  "rev4_fixed": {
+    "switch_yard": {
+      "PF6 two right answers (cars 2, 14, 17, 8)": "fixed: 'By next Friday', 'By six tonight', 'An hour from now', 'By tomorrow night'",
+      "RI6 take-it-out test wrong on cars 8, 14": "fixed: those cars replaced ('The puppy saw itself', 'The boys enjoyed themselves'); every car now passes the How test",
+      "d, pair lines keyed on the right word": "partly fixed: now keyed by ruleOf (the why without the car's words), but small words split one rule into several keys (IJ6, CA3, SU3)",
+      "b, CJ6 and MU6 brackets": "fixed in CJ6 and MU6; the same problem remains in CJ5 and CX5 (and PH4, HO5)",
+      "b, SU3 It/Them cars": "fixed: no It cars left",
+      "b, mixed review 2-lever cars alone": "fixed: mixIn takes only lines with 3 levers or more",
+      "c, RO5 Fix 1 why": "fixed: 'A comma alone is not enough.'",
+      "words, TH4 cars 4 and 18": "fixed: 'There goes with is: Is there a key?'",
+      "words, CJ6 'the other way'": "fixed in CJ6 ('Not what you would expect: but.'); still in CJ5",
+      "words, SU3 'The doer is He.'": "fixed: 'Eli is the doer. Use He.' ('Moshe is the doer: He swims.' style remains, acceptable)",
+      "words, IV6 shorthand": "fixed",
+      "words, MU6 How step 3": "fixed",
+      "e, climb by length": "not fixed",
+      "b, PH3 phrase cars": "not rechecked in detail (minor)",
+      "q4 and q6c both 'The Night Express'": "fixed: q6c is The Star Express"
+    },
+    "case_files": {
+      "d, stepOf bolds the wrong step": "fixed for the 13 levels with an LRULE table (G637, G638, G639, G545, G542 rules now match their How steps); the other 24 lesson levels have no table and crash (see problem 1)",
+      "G341 vs G505 'Wow, the bell is loud.' clash": "fixed: G341 cars now end in ? ('Wow, the bell is loud?'), so the mistake is unmistakable",
+      "b, G636 always comma": "half fixed: fixes 12, 13 have no-comma answers; picks 16-19 are still all comma",
+      "a, G341 capitals not in How": "fixed: HOW0 'Does it start with a capital?'",
+      "c/d, second redo any document": "fixed in code (the sister note is filtered to the same rule), but ruleOf crashes on the levels without LRULE",
+      "words, G639 'Its owns'": "fixed",
+      "words, G639 apostrophe shorthand": "fixed",
+      "words, 'Clean!' in why lines": "fixed: no why line says Clean (the stamp button is still labelled 'Clean')"
+    }
+  }
+}

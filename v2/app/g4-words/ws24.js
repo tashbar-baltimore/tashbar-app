@@ -30,7 +30,7 @@ scene: { pic: '/pics/ws4-sc-shop-row.webp', alt: 'Glen Avenue shops with four bl
  grows: { pieces: ['/pics/ws-w-ladder.webp', '/pics/ws-w-collar.webp'], size: 7, n: 8, path: [[40,92],[96,92],0] } },
 guide: '/pics/core-c45-avrumi-guide.webp',
 cast: [ { name: 'Avrumi', pic: '/pics/ws4-pose-avrumi-point.webp' }, { name: 'Tzvi Hirsch', pic: '/pics/ws4-pose-tzvi-worried.webp' } ],
-sortSay: 'Put each word on its shop sign.', sortHint: 'Picture it: er, or or ar?',
+sortSay: 'Put each word on its shop sign.', sortHint: 'Most: er. A job: often or. After l: often ar.',
 hook: { label: 'Glen Avenue shops', title: 'Same sound at the end.', pic: '/pics/ws4-sc-shop-row.webp', alt: 'Glen Avenue shops with four blank signs; two boys on the sidewalk',
  pair: [ { text: 'His shirt has a white <b>collar</b>.', pic: '/pics/ws-w-collar.webp', alt: 'A white shirt collar, close up' },
          { text: 'Abba climbed the <b>ladder</b>.', pic: '/pics/ws-w-ladder.webp', alt: 'A wooden ladder' } ],
@@ -38,9 +38,9 @@ hook: { label: 'Glen Avenue shops', title: 'Same sound at the end.', pic: '/pics
 hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="spsent">The ___ checked my ears.</p>', opts: ['docter', 'doctor'], right: 1, n: 'doctor',
  why: 'Many job words end in or: <b>doctor</b>, actor. But grocer is er. Learn each by look.', pay: 'It is or, like actor!' },
 teach: [
- { label: 'er', title: 'Watch me spell <em>danger</em>.', parts: ['d', 'a', 'n', 'g', 'er'], notes: ['/d/. Write <b>d</b>.', 'Long a. Write <b>a</b>.', '/n/. Write <b>n</b>.', '/j/. Here g says /j/. Write <b>g</b>.', '/er/. Most words use <b>er</b>.'], end: 'dan · ger: danger.' },
- { label: 'or', title: 'Now <em>anchor</em>.', parts: ['a', 'n', 'ch', 'or'], notes: ['Short a. Write <b>a</b>.', '/n/. Write <b>n</b>.', '/k/. Here it is <b>ch</b>.', '/er/. Here it is <b>or</b>, like odor.'], end: 'an · chor: anchor.' },
- { label: 'ar', title: 'Now <em>polar</em>.', parts: ['p', 'o', 'l', 'ar'], notes: ['/p/. Write <b>p</b>.', 'Long o, an open part. Write <b>o</b>.', '/l/. Write <b>l</b>.', '/er/. Here it is <b>ar</b>. Learn it by look.'], end: 'po · lar: polar.' }
+ { label: 'er', title: 'Watch me spell <em>danger</em>.', parts: ['d', 'a', 'n', 'g', 'er'], notes: ['/d/. Write <b>d</b>.', 'Long a. Write <b>a</b>.', '/n/. Write <b>n</b>.', '/j/. Here g says /j/. Write <b>g</b>.', '/er/. Most words use <b>er</b>.'], end: 'dan · ger: danger. Grocer is a job, but it uses er.', we: { w: 'winter', hint: 'Most words: er.' } },
+ { label: 'or', title: 'Now <em>doctor</em>.', parts: ['d', 'o', 'c', 't', 'or'], notes: ['/d/. Write <b>d</b>.', 'Short o. Write <b>o</b>.', '/k/. Write <b>c</b>.', '/t/. Write <b>t</b>.', '/er/. A job word often ends in <b>or</b>.'], end: 'doc · tor: doctor. Odor and anchor use or too.', we: { w: 'actor', hint: 'A job: often or, like doctor.' } },
+ { label: 'ar', title: 'Now <em>polar</em>.', parts: ['p', 'o', 'l', 'ar'], notes: ['/p/. Write <b>p</b>.', 'Long o. Write <b>o</b>.', '/l/. Write <b>l</b>.', '/er/. After l, it is often <b>ar</b>: polar, dollar.'], end: 'po · lar: polar.', we: { w: 'dollar', hint: 'After l: often ar.' } }
 ],
 who: { kind: 'who', say: 'How do you spell "dollar"? Who’s right?', show: '<p class="spsent">I gave a ___ to tzedakah.</p>',
  opts: [ { name: 'Dovid', pic: '/pics/core-c45-cast-dovid.webp', say: 'dollar' }, { name: 'Yehuda', pic: '/pics/core-c45-cast-yehuda.webp', say: 'doller' } ], right: 0, c: 'dollor',

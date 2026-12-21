@@ -480,3 +480,99 @@ or the step.
 FOCUS-TRAINING checklist passes, tests clean, no wrong math. It fails only on **words (1)**: "1 rows" and missing pictures on the
 T1 0 facts, the vague step bar, and three "again" lines that can be untrue. These are small code fixes in `focus.js` and `game.js`;
 after them, a quick re-check of the words is enough.
+
+## Review 6 (fresh, 2026-12-20)
+
+Reviewer: a sixth fresh Claude session that did not write the game or reviews 1-5. Judged the game at fb6f2de1c (the word fixes of
+f6b9ffb36 in). Read: GREAT-GAMES.md, ZOOM-AND-TRICKS.md, FOCUS-TRAINING.md, CLAUDE.md "Khan Academy level ... IRONCLAD" and "Plain
+words"; `focus-cart/game.js`, `bank.js`, `stage/focus.js`, the card, Review 5. Looked at all 26 screenshots (d-01..12 with d-02c,
+p-01..12 with p-02c). Ran `node v2/tests/focus-cart.js` (7 ok, 762 rows) and `game-mistakes.js focus-cart -v` (clean, 254 items).
+My own probe (scratch, not in the project): the sky bank, `focus.js` and the cart bank in a node vm; `way`, `mistake`, `KIND` and
+`again` lifted from game.js; every fact of T1-T4, 1 and 2 look-alikes at closeness 1-3, 8 rows each; every right basket against the
+judge and a × b; every "n rows of m", "a × b", "a + b", "n too many" line against its basket; every "n rows of m" line against the
+picture `way(it, k)` draws; every Learn-it first line and the steps for every fact; `again()` for pairs of same-kind misses across
+each level, each "again" checked against the miss before it. 805 different reason lines, 808 Learn-it lines, 43 bar shapes.
+
+**Review 5's "To reach 4", item by item:**
+- "1 rows" and 0 facts (focus.js): **done.** No "1 rows" anywhere; 0 facts get no row look-alike (their look-alike is "0 rows make
+  0."); every "n rows of m" line now matches its picture, including "That is 0 rows of 5. One row too few." on 5 × 1 (1 row drawn).
+- `again()` says "again" only when true: **done.** In every same-kind pair the probe built, "again" follows only the same number
+  (mixup), the same off-by (off), the same step line (way), or a kind that is itself the repeat (rows, digits, added). Otherwise it
+  names this one: "You took 1 too many. Count again.", "You took 32. 4 × 7 is 28. Double it.", "You took 20. Learn the steps." The
+  vague "The same step went wrong again." is gone.
+- `mistake()` for 0 and 1 facts: **done.** "1 row of 5 is 5. Count the rows."; no 0-row Learn-it line any more.
+- Phone, "10 × 4" on one line: **done** in code (`nb()` puts no-break spaces around × in the reason, the bar, the first line and the
+  steps).
+- Friend's second picture (not blocking): **not done.** He is still the jump-for-joy picture all the time.
+
+### Scores
+
+| # | Ingredient | Score | Why |
+|---|---|---|---|
+| 1 | Story with a goal | 4 | Friday, the towns need fruit for Shabbos; the cart boy in opening 3 is the one on the road; caught baskets ride in the cart; each town shows the heaped cart and the stall stack; towns strip; dusk last road; "Good Shabbos!". Thin: the end is a panel, not a scene. |
+| 2 | Suspense | 4 | "3 more to the town!" with the music up and the last 3 a little quicker, the sun going down over the session, boss music and lamps on the last road. |
+| 3 | Movement | 4 | His own walk, cheer and oops poses, parallax, scrolling road, hit-stop and road kick, the basket flies into the cart, camera push on streaks, tricks. Thin: the friend is one picture that hops in place; the waterfall and sea are still. |
+| 4 | Painted graphics | 4 | All library art: his boy and cart, real fruit baskets with a number tag, the heaped cart in town, painted towns. Small: the "Your cart" icon is a plain tan oval. |
+| 5 | Feel | 4 | Answer at once, hit-stop, kick, coin, sparkle, climbing music, streak names, 5 tricks never twice in a row, zoom. |
+| 6 | A miss costs | 4 | The cart stops, oops pose, stone sound, one basket out, streak ends, the fact comes back 2 rows later; quieter than a right. |
+| 7 | Something new | 4 | A new place and twist each road (friend, gold trap, lamps), dusk last road with boss music, the card fades at the top steps. |
+| 8 | Progress he keeps | 4 | "Town n · x/10" and "Your cart x of 10", stars per town, towns strip, towns kept per day and in total, money jar (PREVIEW). |
+| 9 | Sound and music | 4 | Climbing and boss music, clear right, wrong, whoosh and golden sounds, every line spoken, mute always there. |
+| 10 | Skill is the action | 4 | Every catch is a times fact at the lesson's numbers; 1 in 5 review in T2 and T3; only the pressure climbs. |
+| 11 | It teaches | 4 | Sub-scores below. |
+
+| 11 | Point | Score | Why |
+|---|---|---|---|
+| a | Lesson level = that lesson's skill and numbers | 4 | T1 0, 1, 2, 5, 10; T2 3, 4, 6 times 3-9 plus review; T3 7, 8, 9 times 3-9 plus review; T4 every fact. Step lines only for tables already taught. |
+| b | No passing by fast taps or guesses | 4 | Each row has one right basket and real look-alikes in random lanes; gold falls on any basket; zoom only after the answer. |
+| c | Wrong shows why, one plain line with the picture | 4 | One spoken line plus the rows picture, right basket ringed (d-05, p-05). Every row line matches its picture. 0 facts show no dots (nothing to draw), which is fair. |
+| d | Same mistake twice -> the lesson's teaching | 4 | Same fact twice: "You missed 3 × 4 again. Learn it now." then the lesson's way with this fact's rows (d-10, d-11, p-10, p-11). Same kind twice: a true line that names it (p-07 "You turned the digits around again."), then Learn it opens with that mistake in this fact's numbers (p-08 "The answer is 63, not 36. Look at the first digit."). |
+| e | Levels climb | 4 | Pressure climbs (speed, 2 look-alikes, closer, card fades), a new place each road, T1-T4 as lessons finish. |
+| f | Earlier skills mixed | 4 | T2 and T3 mix 1 in 5 earlier facts; T4 every fact. |
+
+- **Feel (Khan Academy level): 4.** Big painted road, his own boy and cart, real fruit baskets with the number on the tag, few
+  words, every catch is the fact, the cart fills and the town stack is worth seeing. Not higher: the friend never changes picture,
+  the Learn-it panel is a plain dots card.
+- **Words: 4.** I read every line (opening 3 scenes, start, chooser, fact card, Right!/This is the answer., the 805 reason lines,
+  the 43 bar shapes, the 808 Learn-it lines, the way steps for every fact, twist banners, streak names, tricks, town, end, Settings,
+  "Come back tomorrow"). Every line is true in the case it is shown, and the youngest Grade 3 reader can tell what it means. No line
+  counts against Words. Small things, not blocking (true and understandable, but could be plainer):
+  - T1 10 × 0 and 0 × 10, Learn it: "Write 0. Put a 0 after it. That is 0." Doing it gives "00". The lesson's own rule is "Zero
+    groups, or groups of zero: 0." Use the 0 way for any fact with a 0 (in `way()`, pick k = 0 first when a or b is 0); the same
+    makes 5 × 0 ("10 × 0 = 0. Half of 0 is 0.") and 2 × 0 ("Double 0.") plainer.
+  - "0 rows make 0." on 5 × 0 and 10 × 0 (the fact reads as 5 rows); "Times 0 is always 0." fits both ways round.
+  - "You took the wrong number of rows again." He took a basket, not rows; "Again, one row too many or too few." says it plainer.
+  - No line says how to move: "Catch the answer." A first-time boy finds it by tapping a basket or a lane; a short first-road line
+    ("Tap a lane to move the cart.") would remove the guess.
+  - (d-02c "You pull tne cart" is a frame of the caption drawing in; p-02c shows "the". Fine.)
+
+### FOCUS-TRAINING checklist
+
+| Item | Result |
+|---|---|
+| Only in the game half, on a skill the lesson taught | Pass |
+| Every catch and skip a real answer; look-alikes the real mistakes | Pass |
+| Pressure every few answers; skill never moves; repeated misses -> How to do it | Pass (d-07 "Let's learn this one.") |
+| About 15-20 minutes, ends on its own | Pass |
+| Steering and speed can be turned off | Pass (d-09, p-09) |
+| No ADHD or health words | Pass (test) |
+| Money set by the server, right answers only | Pass (PREVIEW jar) |
+
+### Wrong answers
+
+None. Every row has exactly one right basket, always a × b and the judge's answer; no look-alike equals the answer or another
+basket; every "That is a × b", "a + b", "n too many", "n rows of m", turned-digits, mix-up and way-step line is true; every "n rows
+of m" line matches its picture; every "again" is a real repeat.
+
+### To reach 4
+
+Nothing blocks. Every ingredient 1-11 and Words and Feel are at 4. Worth doing next (not blocking):
+- `way()`: use the 0 way for any fact with a 0 (no "Write 0. Put a 0 after it." for 10 × 0).
+- "0 rows make 0." -> "Times 0 is always 0."; "You took the wrong number of rows again." -> a plainer line.
+- A first-road line that says how to move the cart.
+- For 3 and feel: give the friend a second picture (stand, then jump on a right catch).
+
+### Verdict
+
+**Ready.** Every ingredient 1-11 is at 4, Words 4, Feel 4, the FOCUS-TRAINING checklist passes, tests clean, no wrong answers and
+no untrue lines. Review 5's word failures are all fixed. The small items above are for the next pass.

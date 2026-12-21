@@ -1,99 +1,64 @@
 /* v2/app/g0-math/num610.js: Level K Math, rung K-M5 (docs/v2-all/K1-MOVE.md): read and write 6 to 10 as 5 and some more (MATH.NUM.L01.03
    "Number Names"; 2.0 K Numbers Unit 5 "Numbers 6 to 10").
    I can read and write 6 to 10. Builds on: K-M4, read and write 0 to 5 (g0-math/num05).
-   Story: the bell in Zeidy's meadow. Each ring is a counter on the ten frame; a full top row is 5.
-   Kinds: tenf (5 are there, put some more), compare (hear a number's name, tap its card), pad (write how many), pick (which frame), who.
-   The mistake taught head-on: 6 and 9 mixed up (upside down), or one counted two times. Big moment: Zeidy's five rings, each a
-   different job. Every line he must follow is spoken; number names are said, never shown as digits in the ask. */
+   TEACH, PRACTICE, DEEPEN (seat L-K1, 2026-12-20; docs/TEACH-PRACTICE-DEEPEN.md 1b, the model g1-math/frev): the lesson only teaches
+   and checks; the game (K Numbers: Bead push) does the practice.
+   World (kworld.js): the picnic in the treehouse village. Things on the blanket sit in two rows of 5 (a ten frame). A full top row is 5,
+   so 8 is 5 and 3 more: he sees 5, then counts on 6, 7, 8. He taps the number, and puts a number in the rows himself.
+   Two ways: see it (5 on top, count on the rest); make it (fill the top row, then put the rest below).
+   The mistake taught head-on: counting only the bottom row (Eli says 3 for 8, in the check).
+   Teach it again, another way (L.reteach): two blankets, 5 on one and the rest on the other, like two hands: say 5, then count on.
+   Every line he must follow is spoken (L.hear; a K boy cannot read yet). */
 (function () {
-  var R = G1M.rnd, BG = G1M.big, F = G1M.frames;
-  var NAME = { 5: 'five', 6: 'six', 7: 'seven', 8: 'eight', 9: 'nine', 10: 'ten' };
-  var PIC = { scene: '/pics/g1-ding-cover.webp', alt: 'Shmuli and Eli run across a green meadow toward a big brass bell on a wooden post',
-    cover: '/pics/g1-ding-p7.webp', coverAlt: 'Eli points and laughs as Pita pulls the bell rope with his teeth, making the bell ring',
-    end: '/pics/g1-ding-p8.webp', endAlt: 'Abba, Zeidy, Shmuli and Eli laugh at the table with challah, apples and carrots',
-    dovid: '/pics/core-f-cast-dovid.webp', eli: '/pics/core-f-cast-eli.webp', avi: '/pics/core-f-cast-avi.webp' };
-  var fr = function (n) { return '<div style="zoom:.8">' + F(n, 0, { cells: 10 }) + '</div>'; };
-  var two = function (n) { var o = [6, 7, 8, 9, 10].filter(function (v) { return v !== n; }); var a = o.splice(R(0, o.length - 1), 1)[0]; return [n, a, o[R(0, o.length - 1)]]; };
-  /* 5 are there (a full row); he puts k more and writes how many */
-  var more = function (k, say) { var it = G1M.add(5, k, say || '5 rings are here. Put ' + k + ' more.', 'A full row is 5. Then ' + k + ' more: <b>' + (5 + k) + '</b>.'); it.cue = ''; it.cells = 10; return it; };
-  var hear = function (n) { return { kind: 'compare', say: 'Tap the number ' + NAME[n] + '.', opts: two(n), right: 0, n: String(n), short: 'tap ' + n,
-    why: NAME[n].charAt(0).toUpperCase() + NAME[n].slice(1) + ' looks like this: <b>' + n + '</b>.' }; };
-  var write = function (n, say) { return { kind: 'pad', n: n, max: 2, say: say || 'How many rings? Write the number.', show: fr(n), short: 'write ' + n,
-    why: 'A full row is 5. Count on: <b>' + n + '</b>.' }; };
-  var pickF = function (n) { return { kind: 'pick', say: 'Which frame shows ' + NAME[n] + '?', opts: two(n).map(fr), right: 0, n: String(n), short: 'frame ' + n,
-    why: '5 and ' + (n - 5) + ' more is <b>' + n + '</b>.' }; };
-  var I = { m: function () { return more(R(1, 5)); }, h: function () { return hear(R(6, 10)); }, w: function () { return write(R(6, 10)); }, f: function () { return pickF(R(6, 10)); } };
+  var R = G1M.rnd, K = KW;
+  var PIC = { end: '/pics/g1-ding-p8.webp', endAlt: 'Abba, Zeidy, Shmuli and Eli laugh at the table with challah, apples and carrots' };
+  var BIG = function (n) { return '<span style="font-size:1.6em">' + n + '</span>'; };
+  var on = function (n) { var r = []; for (var v = 6; v <= n; v++) r.push(v); return r.join(', '); };
+  var why = function (n) { return n === 10 ? 'Both rows are full: 5 and 5 more make <b>10</b>.' : 'The top row is 5. Then ' + on(n) + '. That is <b>' + n + '</b>.'; };
+  var see = function () { var n = R(6, 10), t = [[K.STAR, 'stars'], [K.APPLE, 'apples'], [K.CUPCAKE, 'cupcakes']][R(0, 2)];
+    return K.look(n, { shape: 'frame', hi: 10, lo: 5, src: t[0], say: 'How many ' + t[1] + '? Tap the number.', why: why(n) }); };
+  var put = function () { var n = R(6, 10); return K.give(n, { max: 10, src: K.DUCK, say: 'Put ' + BIG(n) + ' ducks.', why: 'Fill the top row: 5. Then ' + on(n) + '. Stop at <b>' + n + '</b>.' }); };
+  var cnt = function () { var n = R(6, 9); return K.count(n, { shape: 'frame', hi: 10, src: K.NUT, say: 'Touch each nut. How many?', why: why(n) }); };
+  var oops = function () { var n = R(7, 9); return K.look(n, { shape: 'frame', hi: 10, lo: 1, src: K.APPLE, say: 'Eli says ' + (n - 5) + '. How many apples?',
+    why: 'Eli counted only the bottom row. The top row is 5 too. 5 and ' + (n - 5) + ' more is <b>' + n + '</b>.' }); };
   var LEVELS = [
-    { name: 'Level 1', n: 3, gen: function (k) { return [I.m, I.h, I.m][k](); } },
-    { name: 'Level 2', n: 3, gen: function (k) { return [I.w, I.f, I.h][k](); } },
-    { name: 'Level 3', n: 2, gen: function (k) { return [I.f, I.w][k](); } }
+    { name: 'See it', n: 2, gen: see },
+    { name: 'Make it', n: 2, gen: put },
+    { name: 'Count on', n: 2, gen: function () { return R(0, 1) ? cnt() : see(); } }
   ];
-  var checkSet = function () { return [I.h(), I.w(), I.f(), I.m(), I.w(), I.h()]; };
-  var S = [], box = { stars: 1 };
-  S.push({ id: 'hook', sec: 'warm', label: 'The bell', run: function (sc) {
-    PV.show(sc, STAGE.say('Ding! Ding! Count the <em>rings</em>.') + '<div class="scene"><img src="' + PIC.scene + '" alt="' + PIC.alt + '"><div class="side">' +
-      '<p>' + fr(7) + '</p></div></div>' + '<div class="hpoint"><span>The point</span>' + BG('5 and 2 is 7') + '</div>');
-    PV.next('Let\'s count');
+  var checkSet = function () { return [see(), put(), oops(), cnt(), put(), see()]; };
+  var S = [], box = { stars: 1 }, FR = K.place('frame', 10, K.ONE);
+  var fr = function (k, src, tags) { return { boxes: [K.ONE], pieces: K.pieces(FR.slice(0, k), src).map(function (p, i) { if (tags && i >= 5) p.tag = i + 1; return p; }) }; };
+  S.push({ id: 'hook', sec: 'warm', label: 'Today', run: function (sc) {
+    PV.show(sc, STAGE.say('Today: the numbers <em>6 to 10</em>!')); K.draw(fr(8, K.STAR)); PV.next('Let\'s start');
   } });
-  S.push({ id: 'hookb', sec: 'warm', label: 'Rings', run: function (sc) {
-    var it = more(1, '5 rings are here. Put 1 more.'); it.pay = '6 rings!'; PV.ask(sc, it, 'learn', PV.go);
-  } });
-  /* review of K-M4 and K-M3 */
   S.push({ id: 'review1', sec: 'warm', label: 'Warm-up', run: function (sc) {
-    PV.ask(sc, { kind: 'compare', say: 'Warm-up! Tap the number four.', opts: [4, 1, 5], right: 0, n: '4', short: 'tap 4', why: 'Four looks like this: <b>4</b>.' }, 'learn', PV.go); } });
-  S.push({ id: 'review2', sec: 'warm', label: 'Warm-up', run: function (sc) {
-    PV.ask(sc, G1M.count(5, 'Warm-up! A full row. How many?', 'A full row is <b>5</b>.'), 'learn', PV.go); } });
-  S.push({ id: 'teach1', sec: 'learn', label: 'Learn: a full row is 5', run: function (sc) {
-    G4.worked(sc, 'A full row is <em>5</em>.', [fr(5) + BG('5'), fr(6) + BG('5 and 1'), fr(6) + BG('6')],
-      ['The top row is full. 5.', 'One more below.', '5 and 1 is 6.'], 'Start at 5. Count on.');
+    PV.ask(sc, K.look(5, { lo: 0, src: K.PEAR, say: 'Warm-up. How many pears? Tap the number.' }), 'learn', PV.go); } });
+  S.push({ id: 'teach1', sec: 'learn', label: 'Watch me see 8', run: function (sc) {
+    K.watch(sc, 'Watch me. How many <em>stars</em>?', [
+      { o: fr(8, K.STAR), line: 'The top row is full. That is 5.' }, { o: fr(8, K.STAR, 1), line: 'Then I count on: 6, 7, 8.' },
+      { o: fr(8, K.STAR, 1), line: '5 and 3 more is <b>8</b>.' }]);
   } });
-  S.push({ id: 'teach2', sec: 'learn', label: 'Learn: 7, 8, 9', run: function (sc) {
-    G4.worked(sc, 'Count on from <em>5</em>.', [fr(7) + BG('7'), fr(8) + BG('8'), fr(9) + BG('9')],
-      ['5 and 2 is 7.', '5 and 3 is 8.', '5 and 4 is 9.'], 'Say 5. Then count the bottom row.');
+  S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['The top row is 5. Count on: 6, 7.', false]; PV.ask(sc, K.look(7, { shape: 'frame', hi: 10, lo: 5, src: K.APPLE, say: 'How many apples? Tap the number.', why: why(7) }), 'learn', PV.go); } });
+  S.push({ id: 'teach2', sec: 'learn', label: 'Watch me make 9', run: function (sc) {
+    var st = [{ o: { boxes: [K.ONE] }, line: 'I need 9 ducks. First I fill the top row.' }];
+    for (var i = 1; i <= 9; i++) st.push({ o: fr(i, K.DUCK), line: i === 5 ? '5. The top row is full.' : i + '.', wait: i === 5 ? 1600 : 700 });
+    st.push({ o: fr(9, K.DUCK), line: '5 and 4 more is <b>9</b>.' });
+    K.watch(sc, 'Watch me make <em>9</em>.', st);
   } });
-  S.push({ id: 'teach3', sec: 'learn', label: 'Learn: 10, and 6 or 9', run: function (sc) {
-    G4.worked(sc, 'Ten fills the <em>frame</em>.', [fr(10) + BG('10'), BG('6'), BG('9')],
-      ['Two full rows: 10.', 'Six: the circle sits at the bottom.', 'Nine: the circle sits at the top.'], 'Ten is a full frame. Look where the circle is.');
-  } });
-  S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Start at 5. Count on.', false];
-    var it = more(3); it.pay = '8 rings!'; PV.ask(sc, it, 'learn', PV.go); } });
-  S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['A full row is 5.', true];
-    PV.ask(sc, { kind: 'who', say: 'How many rings? Who\'s right?', show: fr(9),
-      opts: [{ name: 'Eli', say: 'It is 9.', pic: PIC.eli }, { name: 'Avi', say: 'It is 4.', pic: PIC.avi }, { name: 'Dovid', say: 'It is 6.', pic: PIC.dovid }], right: 0,
-      why: '5 and 4 is <b>9</b>. Avi counted only the bottom row. Dovid turned the 9 upside down.', pay: 'Eli started at 5!' }, 'learn', PV.go);
-  } });
-  S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Listen to the number\'s name.', true]; PV.ask(sc, hear(10), 'learn', PV.go); } });
-  S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['A full row is 5. Count on.', true]; PV.ask(sc, write(7), 'learn', PV.go); } });
-  S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
-  var BIG = [function () { var it = more(2, 'Ring 1: 5 are here. Put 2 more.'); it.pay = '7!'; return it; },
-    function () { var it = hear(9); it.say = 'Ring 2: tap the number nine.'; it.pay = 'Nine!'; return it; },
-    function () { var it = write(10, 'Ring 3: how many? Write it.'); it.pay = '10! A full frame.'; return it; },
-    function () { var it = pickF(6); it.say = 'Ring 4: which frame shows six?'; it.pay = 'Six!'; return it; },
-    function () { var it = more(3, 'Ring 5: 5 are here. Put 3 more.'); it.pay = '8!'; return it; }], bi = 0;
-  S.push({ id: 'big', sec: 'build', label: 'Zeidy\'s rings', run: function bigRun(sc) {
-    var hd = G4.bigHead(PIC.cover, PIC.coverAlt, 'Count Zeidy\'s five rings.'); window.__big = { ask: true }; STAGE.item();
-    var it = BIG[bi]();
-    PV.ask(sc, it, 'learn', function (ok) { if (!ok) { bigRun(sc); return; } PV.log.product.push({ who: 'Ring ' + (bi + 1), slip: String(it.n) }); bi++; if (bi < BIG.length) bigRun(sc); else PV.go(); }, hd);
-  } });
-  /* What went wrong? Eli turns 6 and 9 around, or counts one ring two times, at random */
-  S.push({ id: 'oops', sec: 'build', label: 'What went wrong?', run: function (sc) {
-    var turned = R(0, 1) === 1, n = turned ? [6, 9][R(0, 1)] : R(6, 9), said = turned ? 15 - n : n + 1;
-    PV.ask(sc, { kind: 'pick', say: 'Eli wrote the number. What went wrong?', show: fr(n) + G4.oopsShow(PIC.eli, 'Eli', String(said)),
-      opts: ['He turned it upside down.', 'He counted one two times.', 'Nothing. It is right.'], right: turned ? 0 : 1, n: turned ? 'upside down' : 'twice',
-      why: 'There are ' + n + '. ' + (turned ? 'Eli wrote ' + said + ', the ' + n + ' upside down.' : 'Eli counted one ring two times.'), pay: turned ? 'Upside down!' : 'One two times!' }, 'learn', function () {
-      PV.ask(sc, write(n, 'Now you. Write how many.'), 'learn', PV.go);
-    });
-  } });
-  S.push({ id: 'mixed', sec: 'mixed', label: 'Mixed review', run: function (sc) {
-    var a = R(2, 5);
-    G4.mixed(sc, [
-      { kind: 'compare', say: 'Tap the number ' + ['zero', 'one', 'two', 'three', 'four', 'five'][a] + '.', opts: [a, a - 1, a === 5 ? 3 : a + 1], right: 0, n: String(a), short: 'tap ' + a, why: 'It is <b>' + a + '</b>.' },
-      G1M.count(R(3, 5), 'How many? Look fast.'),
-      { kind: 'pad', n: 0, max: 1, say: 'How many? Write the number.', show: fr(0), short: 'zero', why: 'An empty frame is <b>0</b>.' },
-      I.f()   /* today's skill in the mixed review (MISTAKES 7) */
-    ]);
-  } });
+  S.push({ id: 'we2', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Fill the top row: 5. Then put 6.', false]; PV.ask(sc, K.give(6, { max: 10, src: K.DUCK, say: 'Put ' + BIG(6) + ' ducks.' }), 'learn', PV.go); } });
+  S.push({ id: 'practice', sec: 'practice', label: 'Your turn', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
   G4.checkScreen(S, checkSet, box);
-  G4.done(S, { say: 'I can read and write <em>6 to 10</em>!', pic: PIC.end, alt: PIC.endAlt, title: 'Zeidy\'s bell', home: 'Show 7 with your fingers: 5 and 2.' }, box);
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [[PIC.scene, PIC.alt], [PIC.cover, PIC.coverAlt]], id: 'g0-num610', skill: 'I can read and write 6 to 10.', builds: 'Level K, read and write 0 to 5', grower: { label: 'Rings', slots: 30 }, hear: true, screens: S }); });
+  G4.done(S, { say: 'I can read and write <em>6 to 10</em>!', pic: PIC.end, alt: PIC.endAlt, title: 'The picnic', home: 'Show 7 fingers: 5 on one hand and 2 more.' }, box);
+  /* TEACH IT AGAIN, ANOTHER WAY (F3): two blankets like two hands: 5 on one, the rest on the other; say 5, then count on */
+  var reteach = function (sc, back) { var g = K.again(back), L5 = K.pieces(K.place('die', 5, K.LEFT), K.PEAR);
+    var two = function (k, tags) { return { boxes: [K.LEFT, K.RIGHT], pieces: L5.concat(K.pieces(K.place('row', k, K.RIGHT), K.PEAR).map(function (p, i) { if (tags) p.tag = 6 + i; return p; })) }; };
+    K.watch(sc, 'Let\'s use two blankets.', [
+      { o: two(0), line: 'This blanket has 5. Like one hand.' }, { o: two(3), line: 'This one has 3 more.' },
+      { o: two(3, 1), line: 'Say 5. Then 6, 7, 8.' }, { o: two(3, 1), line: '5 and 3 more is <b>8</b>.' }], function () {
+      g.we(); PV.nextHint = ['This blanket has 5. Count on from 5.', false];
+      var n = R(6, 9); PV.ask(sc, K.count(n, { two: [5, n - 5], src: K.PEAR, say: '5 pears here. More there. How many in all?', why: 'Say 5. Then count on. 5 and ' + (n - 5) + ' more is <b>' + n + '</b>.' }), 'learn', g.back);
+    });
+  };
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, scene: K.SCENE, reteach: reteach, id: 'g0-num610', game: { game: 'k-numbers', skill: 'MATH.NUM.L01.03' }, skill: 'I can read and write 6 to 10.', builds: 'Level K, read and write 0 to 5', grower: { label: 'Apples', slots: 24 }, hear: true, screens: S }); });
 })();

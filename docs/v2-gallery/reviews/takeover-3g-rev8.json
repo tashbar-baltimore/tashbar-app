@@ -1,0 +1,56 @@
+{
+"reviewer": "fresh rev8",
+"date": "2026-12-20",
+"commit": "f4a3da341",
+"method": "Loaded both banks (and case help.js) in node. Ran the Switch Yard functions from game.js (ruleOf, endOf, diffOf, carKey, pairKey, missedEx, stepHit) over every car of every q3-q6 line, and the Case Files functions (words, mistakeOf, guessStep, stepFor, gapText, ruleOf, sameRule) over all 740 documents of the 37 lesson levels: no throw, every key judged right by B.judge. Read the new Case Files code paths for No mark (gapText in right() and showOnPaper(), whyCard gap closing, hisStamp, teachAgain); none throws. Read cars, levers, keys, why lines and How steps of SU3, CT3, PL9, CX5, HO5, SO5, KS6, PG6, AO4, TT4, MM3, NG4, IN5; documents of G411, G213, G636, G324, G505, G363, G338, G635, G542, G233, G639, G437, G320, G306, G540. Every answer key read was right. Switch Yard and half.js are unchanged since rev7 (git diff 45f047fc4..HEAD). Not played in a browser; test kit not run.",
+"switch_yard": {
+"a": 4, "b": 4, "c": 4, "d": 4, "e": 4, "f": 4, "feel": 4, "words": 4,
+"problems": [
+"b, CX5 (unchanged): the bracket says the same words as the How step: 0 'We stayed inside _ it rained. (The rain was the reason.)' / step 'The reason? because.'; 2 '(Maybe it will be calm, maybe not.)' / 'Maybe, maybe not? if.'; 11 '(At the moment it rings.)' / 'At that time? when.' Car 6 '(At sunset.)' is the better kind.",
+"d, carKey still splits one mistake into many keys in some two-word lines: PL9 12 keys (mice, teeth, children... each its own key), IN5 12 keys (Each alone, 'w:each', apart from somebody/nobody), SB3 11, HO5 11, CT3 10. Fix: a rule id per car (as Case Files LRULE).",
+"d (minor): stepHit finds no bold step for many cars: SS4 20 of 20, NG4 15 (2 'Nobody saw _.' -> anything, step 'Already has one? Use an any-word' not bold), SC5 15, AC4 13, CS4 12, CT3 12 (4 '(I will)' -> I'll), OWN3 10, PR4 10, SP5 10.",
+"b (minor), HO5 and PH4: the bracket is the meaning the How step lists: HO5 1 'Put the bag _. (this place)' / step 'Here is a place.'",
+"b (minor), SU3: every key is the doer form (He, We, They); 'never him/us' wins every car.",
+"e (minor): climb() orders by text length + 1.5 x why length, a length guess, not a difficulty order.",
+"words (minor): AO4 step 'How many, then what you think, then size, then age, then color.'; KS6 step 'Does it tell about a question? Statement.'; TT4 step 'It points the way, to a place or an action? to.'; AV6 lever 'Tells maybe'; MM3 step 'Very: the plain word.'",
+"minor: deal() comment 'up to two cars from lines he passed with the same levers' is wrong for pick lines (any passed pick line)."
+]
+},
+"case_files": {
+"a": 4, "b": 4, "c": 4, "d": 4, "e": 4, "f": 4, "feel": 4, "words": 4,
+"problems": [
+"d (unchanged): the 15 levels with no LRULE still use guessStep, and it picks the wrong step: G324 7 'The box came on May 4 2026.' and fix 19 'Shimon wrote on June 9 2026.' -> step 0 (city and state), not step 2 'Lists and dates keep their commas too'; G324 8 and 11 'We packed pens paper, and stamps.' (lists) -> step 1 (letters); G505 6 'Abba says to his son: We can go now, Naftali.' -> step 1 (tag question); G338 multi 1 'a turtle is slow' (why: Is gets a capital) -> step 0. Wrong step in bold, and two different mistakes count as one. Add LRULE tables (G324, G505, G338 first).",
+"b (minor), G306 and G320: every period/! document is decided by one frame word: 'Abba says calmly: Please sit down___' -> . ; 'Avi shouts fast: Shut the gate___' -> ! (all 20 of G306). The words he says never matter. That is the lesson's taught cue, but some documents could make the words decide (Help! / Please sit.).",
+"b (minor), G411: the no-owner picks now carry a bracket, but only they say 'more than one': 0 '(more than one map)', 4 '(more than one photo)', 8 '(more than one box)'; owner picks say '(two boys)', '(three winners)'. 'more than one' = no mark, by looks. Use '(three maps)' style for both.",
+"b (minor): comma fix tiles are now word / word, / word. The period mid-sentence ('Bring rope. nails', G213 14 'rope|rope,|rope.') is never right and a Grade 2-5 boy rules it out at a glance, so it is a two-way choice (comma or not). Fine for the skill; the third tile adds nothing.",
+"c (minor), new: a wrong 'No mark' tap on a pick whose answer is a mark: hisStamp is 'No mark', gapText turns it into a thin space, and strike() wraps it in <s>, so nothing struck shows in the gap; the line explains it. Show 'No mark' struck instead.",
+"d (minor): G636 18 'The cocoa was hot___ and sweet.' (No mark; why 'Hot and sweet both tell about the cocoa. It is one sentence.') matches no How step (step 2 talks about two verbs) and no LRULE, so no bold step comes back; G505 9 and 17 and G324 14 ('no comma' cases) also get no step.",
+"words (unchanged), colon frames: G505 0 'Avi says to his friend: Thank you Eli, for the map.', 19 'Reb Tzvi says to his helper: Come here, Dovid and sit.'; also G306/G320 'Eli says calmly: ...'. The colon is not the rule here and is a mark he may think he must check.",
+"words (minor): G636 5 'A comma sets the name off.', 6 'A comma sets it off.' ('sets off' is a grown-up phrase: 'A comma goes before the name.')."
+]
+},
+"rev7_fixed": {
+"switch_yard": {
+"d split keys (PL9, CA6, IN5, SB3, CT3)": "not fixed (Switch Yard unchanged since rev7).",
+"d stepHit no bold step (SS4, NG4, SC5, AC4, CT3, OWN3, PR4)": "not fixed.",
+"b CX5 brackets match the step": "not fixed.",
+"b SU3 all doer form": "not fixed.",
+"b PH4/HO5 bracket = meaning": "not fixed.",
+"e climb by length": "not fixed.",
+"words AO4, KS6, TT4, AV6, MM3": "not fixed.",
+"deal() comment": "not fixed."
+},
+"case_files": {
+"b G411 no-owner picks with no bracket": "fixed: all three carry '(more than one ...)'; small new looks cue (only they say 'more than one').",
+"b G213 18-19, G636 16/18/19 comma by looks": "fixed: 'No mark' is a tile in all five, and G213 18 and G636 18 have No mark as the answer; the gap closes up (gapText).",
+"b comma fix tiles (untaught semicolon, as-is word always wrong)": "fixed: tiles are word / word, / word.; the semicolon is gone below G636, and G213 17, G324 14, G363 14, G505 17, G636 12-13 need the comma taken out, so the as-is word is sometimes right.",
+"d guessStep wrong steps in G324, G505, G338": "not fixed (no LRULE added for these levels).",
+"words G635 31-word step 0": "fixed: split into step 0 'Names of people, places, days, months and holidays get a capital.' and step 3 'When someone talks, his first word gets a capital. In a book title, the big words get a capital.'; LRULE title and his words now point to step 3.",
+"words G505 colon frame": "not fixed.",
+"words G338 1 / G233 5 'Is is not a small word'": "fixed: 'Is gets a capital. It is not a small word.'",
+"words G542 17": "fixed: 'I glued on the last clue all by ___.'",
+"d G232 17 question mark rule apart from 14": "not checked this round.",
+"old screenshots": "not checked (no pictures reviewed)."
+}
+}
+}
