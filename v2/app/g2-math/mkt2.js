@@ -23,6 +23,12 @@
     '#pvspots .coin{position:absolute;padding:0}#pvspots .coin span{font-size:clamp(10px,1.3vw,15px);line-height:1.4;bottom:-.9em;padding:0 4px}#pvspots .coin.new{animation:m2in .3s ease-out}' +
     '@media (max-width:600px){#rl2,.m2r{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:calc(100vw - 44px)}#rl2>svg.ruler,.m2r>svg.ruler{min-width:600px}}' +
     '.m2-rib{position:absolute;border-radius:5px;box-shadow:inset 0 3px 0 rgba(255,255,255,.3),0 2px 3px rgba(0,0,0,.25)}.m2-start{position:absolute;border-left:3px dashed #3a2510}' +
+    '.m2-bin{position:absolute;border:3px solid #6e4a26;border-radius:14px;background:linear-gradient(#f4dcae,#d9b47a);cursor:pointer;display:flex;flex-direction:column;align-items:center;padding:4px;font:inherit;color:#3a2510;box-shadow:0 3px 6px rgba(0,0,0,.25)}' +
+    '.m2-bin b{font-size:clamp(14px,2vw,24px)}.m2-bin i{font-style:normal;font-weight:800;font-size:clamp(11px,1.5vw,18px);color:#7a3e00}.m2-bin span{display:flex;flex-wrap:wrap;justify-content:center;gap:2px;margin-top:4px}.m2-bin img{height:clamp(26px,5vw,64px)}' +
+    '.m2-bin.on,.m2-bin:hover{box-shadow:0 0 0 4px #f2b705}.m2-thing{position:absolute;object-fit:contain;filter:drop-shadow(0 4px 6px rgba(0,0,0,.35))}' +
+    '.m2-wall{position:absolute;inset:0;background:radial-gradient(circle,rgba(255,248,230,.5),rgba(0,0,0,0) 70%)}.m2-clk{position:absolute;filter:drop-shadow(0 4px 8px rgba(0,0,0,.35))}.m2-clk svg{width:100%;height:100%;display:block}' +
+    '.m2-cn{position:absolute;border-radius:50%;border:0;background:transparent;padding:0}.m2-cn.tap{cursor:pointer}.m2-cn.tap:hover{background:rgba(242,183,5,.3)}.m2-cn.on{background:rgba(242,183,5,.45)}' +
+    '.m2-dot{display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:8px;vertical-align:-1px}#m2lh.on,#m2sh.on{outline:4px solid #f2b705;outline-offset:2px}' +
     '.m2-ruler{position:absolute;background:url(/pics/mkt-ruler.webp) 0 0/100% 100%;border-radius:6px;box-shadow:0 2px 5px rgba(0,0,0,.3);transition:left .2s}.m2-ruler.ok{box-shadow:0 0 0 3px #2e7a3c}' +
     '.m2-tk{position:absolute;top:0;border-left:2px solid #4a2e10}.m2-unit{position:absolute;right:6px;bottom:3px;font-weight:800;color:#4a2e10}' +
     '.m2-num{position:absolute;top:0;display:flex;align-items:flex-end;justify-content:center;padding:0 0 6%;border:0;background:none;font-weight:900;color:#3a2510;font-family:system-ui,sans-serif}' +
@@ -145,9 +151,63 @@
     if (t !== 100) { out = []; t = pr; ['q', 'd', 'n', 'p'].forEach(function (c) { while (t + CV[c] <= 100) { out.push(c); t += CV[c]; } }); }
     return out; };
   /* Watch me on the counter */
+  /* THE SHOP CLOCK (review 2026-12-21: the clock lessons were static demos and a row of buttons). A big clock on the scene (in the card on a phone,
+     where the scene is too small to tap); the 12 numbers are buttons. o = { h, m, ring (the 5-minute ring), tap (fn(k) on a number), glow (a number), from (a minute: the long hand steps from there by 5s) } */
+  var clkT = null;
+  M2.clk = function (o) { var card = window.innerWidth < 600 && $('#m2ck'), el = card ? $('#m2ck') : host(); if (!card && $('#m2ck')) $('#m2ck').style.display = 'none';
+    var W = el.clientWidth || 320, S = card ? Math.min(W * .92, 330) : Math.min((el.clientHeight || 340) * .94, W * .9), L = (W - S) / 2, T = card ? 0 : ((el.clientHeight || 340) - S) / 2;
+    if (card) el.style.height = S + 'px';
+    var paint = function (m) { var svg = (PV.clock(o.h, m, { ring: o.ring }).match(/<svg[\s\S]*<\/svg>/) || [''])[0].replace('viewBox="0 0 220 220"', 'viewBox="-24 -24 268 268"'), b = S * .14, out = '';
+      for (var k = 1; k <= 12; k++) { var a = k * Math.PI / 6, x = (110 + 72 * Math.sin(a) + 24) / 268 * S, y = (110 - 72 * Math.cos(a) + 24) / 268 * S;
+        out += '<' + (o.tap ? 'button' : 'span') + ' class="m2-cn' + (o.glow === k ? ' on' : '') + (o.tap ? ' tap' : '') + '" data-m2c="' + k + '" aria-label="' + k + '" style="left:' + (x - b / 2) + 'px;top:' + (y - b / 2) + 'px;width:' + b + 'px;height:' + b + 'px"></' + (o.tap ? 'button' : 'span') + '>'; }
+      el.innerHTML = (card ? '' : '<div class="m2-wall"></div>') + '<div class="m2-clk" style="left:' + L + 'px;top:' + T + 'px;width:' + S + 'px;height:' + S + 'px">' + svg + out + '</div>';
+      if (o.tap) $$('[data-m2c]').forEach(function (bt) { bt.onclick = function () { o.tap(+bt.dataset.m2c); }; }); };
+    clearInterval(clkT); if (o.from == null || o.from === o.m) { paint(o.m); return; }
+    var m = o.from, end = o.m < o.from ? o.m + 60 : o.m; paint(m % 60); clkT = setInterval(function () { m += 5; paint(m % 60); STAGE.tone([[520 + (m % 60) * 6, .03, .05, 'sine']]); if (m >= end) clearInterval(clkT); }, 260); };
+  /* SET THE CLOCK. o = { h, m, from: [h, m] (start there; default 12:00), ring, say, short, why }. He picks a hand, then taps the number it points to;
+     the long hand steps there by 5s and the minutes are counted under the clock. */
+  M2.setclock = function (o) { var T = PV.tstr;
+    var it = { kind: 'scene', act: true, drawn: 1, mode: 'mkt-clock', n: T(o.h, o.m), say: o.say || 'Set the clock to <em>' + T(o.h, o.m) + '</em>.', short: o.short, why: o.why };
+    it.draw = function (sc, head, finish, quiet) { var f = o.from || [12, 0], ch = f[0], cm = f[1], hand = 'long', done = false;
+      PV.show(sc, head + STAGE.say(it.say) + '<div class="hopbtns"><button class="trade" id="m2lh"><span class="m2-dot" style="background:#2c6aad"></span>Long hand</button><button class="trade" id="m2sh"><span class="m2-dot" style="background:#d9822b"></span>Short hand</button></div>' +
+        '<p class="rhint" style="text-align:center" id="m2tip"></p><div id="m2ck" style="position:relative"></div><div class="runline" id="m2run"></div><div style="text-align:right;margin-top:10px"><button class="trade" id="m2ok" style="font-size:22px;padding:12px 26px">Check</button></div>');
+      var draw = function (from) { $('#m2lh').classList.toggle('on', hand === 'long'); $('#m2sh').classList.toggle('on', hand === 'short');
+        $('#m2tip').innerHTML = hand === 'long' ? 'Tap where the long hand goes.' : 'Tap where the short hand goes.';
+        M2.clk({ h: ch, m: cm, from: from, ring: o.ring && !quiet, tap: done ? null : tap }); };
+      var tap = function (k) { if (hand === 'long') { var was = cm, run = [], v; cm = k === 12 ? 0 : k * 5;
+          for (v = was + 5; v <= (cm <= was ? cm + 60 : cm); v += 5) run.push(v % 60 === 0 ? 60 : v % 60); if (cm === was) run = [];
+          $('#m2run').innerHTML = run.length ? 'Count by 5s: ' + run.join(', ') + '.' : ''; hand = 'short'; draw(was); }
+        else { ch = k; STAGE.tone([[450, .04, .06, 'sine']]); draw(); } };
+      $('#m2lh').onclick = function () { hand = 'long'; draw(); }; $('#m2sh').onclick = function () { hand = 'short'; draw(); };
+      $('#m2ok').onclick = function () { if (done) return; it.res = 'Your clock says ' + T(ch, cm) + '.'; var ok = ch === o.h && cm === o.m; if (ok) done = true; finish(ok, T(ch, cm), $('#m2ok'), it.why); };
+      draw(); };
+    it.auto = function (wrong) { $('#m2lh').click(); $('[data-m2c="' + (o.m ? o.m / 5 : 12) + '"]').click(); $('#m2sh').click(); $('[data-m2c="' + (wrong ? o.h % 12 + 1 : o.h) + '"]').click(); $('#m2ok').click(); };
+    return it; };
+  /* LIGHT OR HEAVY (cap1; the game's m2-cap asks it). Things to weigh lie one by one on the counter; he puts each in the light basket
+     (ounces or grams) or the heavy basket (pounds or kilograms). o = { items: [{ w, pic, h (1 heavy) }], met (grams and kilograms), say, short, why } */
+  M2.THINGS = [{ w: 'a pin', pic: '/pics/px-pin.webp', h: 0 }, { w: 'a leaf', pic: '/pics/px-leaf.webp', h: 0 }, { w: 'an apple', pic: '/pics/cn-food-apple.webp', h: 0 }, { w: 'keys', pic: '/pics/px-keys.webp', h: 0 },
+    { w: 'a dog', pic: '/pics/px-dog.webp', h: 1 }, { w: 'a chair', pic: '/pics/px-chair.webp', h: 1 }, { w: 'a pony', pic: '/pics/px-pony.webp', h: 1 }, { w: 'hay', pic: '/pics/px-hay.webp', h: 1 }];   /* the game's own things (market/bank.js HEAVY) */
+  M2.wunits = function (met) { return met ? ['grams', 'kilograms'] : ['ounces', 'pounds']; };
+  M2.wshow = function (its, U, k, gl) { var h = host(), W = h.clientWidth || 600, H = h.clientHeight || 340, out = '<div class="m2-back"></div>', bw = W * .27, bh = H * .5, by = H * .38, s = Math.min(H * .42, W * .3);
+    [0, 1].forEach(function (b) { var x = b ? W * .97 - bw - W * .02 : W * .05, inb = its.slice(0, k).filter(function (t) { return t.h === b; });
+      out += '<button class="m2-bin' + (gl === b ? ' on' : '') + '" data-m2w="' + b + '" style="left:' + x + 'px;top:' + by + 'px;width:' + bw + 'px;height:' + bh + 'px"><b>' + (b ? 'Heavy' : 'Light') + '</b><i>' + U[b] + '</i><span>' +
+        inb.map(function (t) { return '<img src="' + t.pic + '" alt="' + t.w + '">'; }).join('') + '</span></button>'; });
+    if (k < its.length) out += '<img class="m2-thing" src="' + its[k].pic + '" alt="' + its[k].w + '" style="left:' + (W / 2 - s / 2) + 'px;top:' + (H * .36) + 'px;width:' + s + 'px;height:' + s + 'px">';
+    h.innerHTML = out; };
+  M2.weigh = function (o) { var its = o.items, U = M2.wunits(o.met);
+    var it = { kind: 'scene', act: true, drawn: 1, mode: 'mkt-weigh', n: its.map(function (x) { return x.h; }).join(''), say: o.say || 'Light or heavy? Tap its basket.', short: o.short, why: o.why };
+    it.draw = function (sc, head, finish, quiet) { var k = 0, done = false;
+      PV.show(sc, head + STAGE.say(it.say) + '<div class="runline" id="rl"></div>');
+      var paint = function () { M2.wshow(its, U, k); if (!quiet) $('#rl').innerHTML = k < its.length ? 'Where does <b>' + its[k].w + '</b> go?' : '';
+        $$('[data-m2w]').forEach(function (b) { b.onclick = function () { if (done) return; var t = its[k], v = +b.dataset.m2w;
+          if (v !== t.h) { done = true; it.res = (t.w.charAt(0).toUpperCase() + t.w.slice(1)) + (t.h ? ' is heavy: ' + U[1] : ' is light: ' + U[0]) + '.'; finish(false, v, b, it.why); return; }
+          k++; STAGE.tone([[420 + k * 60, .05, .08, 'triangle']]); if (k >= its.length) { done = true; paint(); finish(true, it.n, b, it.why); } else paint(); }; }); };
+      paint(); };
+    it.auto = function (wrong) { its.forEach(function (t, i) { var b = $('[data-m2w="' + (wrong && !i ? 1 - t.h : t.h) + '"]'); if (b) b.click(); }); };
+    return it; };
   M2.demo = function (sc, title, steps, end) {
     PV.show(sc, '<p class="demo-mine">My turn. Just watch.</p>' + STAGE.say(title) + '<div id="m2h"></div><ol class="demo" id="dmo"></ol>'); $('#nav').innerHTML = ''; var k = 0;
     var step = function () { if (k >= steps.length) { PV.next(end || 'Your turn! I will help', function () { PV.go(); }); return; }
-      var s = steps[k++]; if (s.rule) M2.rule(s.rule); else if (s.html != null) $('#m2h').innerHTML = s.html; else M2.coins(s); $('#dmo').insertAdjacentHTML('beforeend', '<li>' + s.line + '</li>'); STAGE.speak(s.line.replace(/<[^>]+>/g, '')); setTimeout(step, 1600); };
+      var s = steps[k++]; if (s.rule) M2.rule(s.rule); else if (s.clock) M2.clk(s.clock); else if (s.weigh) M2.wshow(s.weigh.items, M2.wunits(s.weigh.met), s.weigh.k, s.weigh.glow); else if (s.html != null) $('#m2h').innerHTML = s.html; else M2.coins(s); $('#dmo').insertAdjacentHTML('beforeend', '<li>' + s.line + '</li>'); STAGE.speak(s.line.replace(/<[^>]+>/g, '')); setTimeout(step, 1600); };
     setTimeout(step, 400); };
 })();
