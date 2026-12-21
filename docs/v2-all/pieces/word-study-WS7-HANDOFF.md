@@ -16,7 +16,7 @@ Owner: session_01BjtXCRejRF6GSzUycpfPpn · lock `claude/claim-word-study-WS7` ·
 7. (2026-12-20/21) **G6 random tapping, CPU 4x slower, 5 minutes each** (script `scratchpad/ws7/g6.js`, not kept): 1366 (G6U8 from a lesson) 258 taps, 0 page errors, longest still 23 s (a teaching card waiting for its button); 390 (WS7 from a lesson) 431 taps, 0 page errors, longest still 29 s. No freeze. `node v2/tests/snowline.js`: all ok, 0 fail (bank 19 + page at 1366 and 390).
 
 ## Next (exact next step first)
-1. Sixth fresh check of the review-5 fixes (file `docs/v2-all/reviews/snowline-ws7-rev6.md`), then its MUST notes, then a GREAT-GAMES scoreboard line and the card `pieces/snowline.md`.
+1. DONE (review 6: all 4, no MUST; scoreboard line and card written). Open SMALLs from review 6 (3: mistake keys for eer/ear and G4U27; 4: soft fits, word lines) when time allows.
 2. Level 3 (WS3) when its lessons are listed: re-run mk-ws.js, check answers, add half.js lines.
 
 ## Review 1 fixes (2026-12-21)
