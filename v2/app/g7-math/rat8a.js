@@ -96,11 +96,11 @@
     it.auto = function (wrong) { var d = w - a + (wrong ? (w < HI ? 1 : -1) : 0), k; for (k = 0; k < Math.abs(d); k++) $(d > 0 ? '#u1' : '#d1').click(); $('#tk').click(); };
     return it; };
   /* the act: how far apart? climb from the lower place to the higher one */
-  var PLACES = [['Yerushalayim', 8], ['Yam HaMelach', -4], ['Ein Gedi spring', -3], ['the top of Masada', 1], ['Arad', 6], ['Chevron', 9], ['the Kinneret', -2], ['Be\'er Sheva', 3]];
+  var PLACES = [['Yerushalayim', 8], ['Yam HaMelach', -4], ['Ein Gedi', -3], ['the top of Masada', 1], ['Arad', 6], ['Chevron', 9], ['the Kinneret', -2], ['Be\'er Sheva', 3]];
   var farAct = function () { var pr; for (;;) { pr = mix(PLACES).slice(0, 2); if (pr[0][1] * pr[1][1] < 0 || R(0, 3) === 0 && pr[0][1] !== pr[1][1]) break; }
     var hi = pr[0][1] > pr[1][1] ? pr[0] : pr[1], lo = hi === pr[0] ? pr[1] : pr[0], d = hi[1] - lo[1];
     var it = { kind: 'far', act: true, drawn: 1, hi: hi, lo: lo, ans: d, n: D(d), short: lo[0] + ' to ' + hi[0], pay: D(d) + ' km!',
-      say: 'How far up from ' + lo[0] + ' to ' + hi[0] + '?', show: tell('Start the bus at the lower place. Climb to the higher one.'),
+      say: 'From ' + lo[0] + ' to ' + hi[0] + '. How far up?', show: tell('Start the bus at the lower place. Climb to the higher one.'),
       why: 'The higher minus the lower: ' + D(hi[1]) + ' − ' + p(D(lo[1])) + ' = ' + D(hi[1]) + ' + ' + p(D(-lo[1])) + ' = <b>' + D(d) + '</b> km.' };
     it.draw = function (sc, head, finish) { var t = lo[1], mk = [[hi[1], hi[0] + ' ' + km(hi[1])], [lo[1], lo[0] + ' ' + km(lo[1])]];
       PV.show(sc, head + STAGE.say(it.say) + it.show + '<div class="runline" id="rl"></div><div class="hopbtns"><button class="trade" id="d1">▼ 0.1</button><button class="trade" id="u1">▲ 0.1</button><button class="trade" id="u5">▲ 0.5</button><button class="trade" id="tk">Check</button></div>');
