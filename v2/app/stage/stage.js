@@ -141,6 +141,7 @@
       if (S.streak) { S.streak = 0; setTimeout(S.redraw, 100); }
     },
     finish: function (stars) {
+      if (S.game && window.TLS && TLS.gameEnd) TLS.gameEnd(S.key, S.firstTry);   /* a game's run ends: the server pays a new best on this level (src/V2Money.js) */
       var key = 'stbest-' + S.key, old = 0; try { old = +(localStorage.getItem(key) || 0); if (S.cents > old) localStorage.setItem(key, S.cents); } catch (e) {}
       var nb = S.cents > old && old > 0;
       S.tone([[523, .12], [659, .12], [784, .12], [1047, .4]]);

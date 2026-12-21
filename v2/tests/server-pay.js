@@ -88,6 +88,9 @@ module.exports = async function (browser) {
       if (!calls.some(c => c.fn === 'v2GameStart' && c.args[2] === 'focus-cart')) out.fails.push('2.0 server pay (game): a game on the stage opens a 2.0 round (' + JSON.stringify(calls.map(c => c.fn)) + ')');
       if (sent.length !== 5 || sent.filter(x => x.ok).length !== 4 || sent.some((x, i) => x.n !== i)) out.fails.push('2.0 server pay (game): 4 rights and 1 miss sent as { n, ok, ms } (got ' + JSON.stringify(sent) + ')');
       if (st.right !== 2 || st.prev || st.cents !== 6) out.fails.push('2.0 server pay (game): game rates (2c), no preview, the jar shows what the server paid (6c): ' + JSON.stringify(st));
+      await pg.evaluate(() => STAGE.finish(3)); await pg.waitForTimeout(1500);   /* the end of a run: his score goes to the server (a new best pays) */
+      const end = calls.filter(c => c.fn === 'v2GameSave' && c.args[3].score != null).map(c => c.args[3]);
+      if (end.length !== 1 || end[0].score !== 4 || end[0].level !== 'focus-cart' || end[0].answers.length) out.fails.push('2.0 server pay (game): the end of a run sends { level, score } once (got ' + JSON.stringify(end) + ')');
       if (errs.length) out.fails.push('2.0 server pay (pages): page errors ' + errs.join(' | '));
     } catch (e) { out.fails.push('2.0 server pay (pages): ' + String(e).slice(0, 200)); }
     await ctx.close();

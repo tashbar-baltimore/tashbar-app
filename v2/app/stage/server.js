@@ -116,8 +116,10 @@
   var G = { game: '', id: null, s: null, q: [], n: 0, busy: false, dead: false, wait: 0, t: null };
   function gFlush() {
     if (!G.id || G.busy || G.dead || !G.q.length) return;
-    var batch = G.q.splice(0, 20), want = batch.reduce(function (t, x) { return t + x.want; }, 0); G.busy = true;
-    call('v2GameSave', [G.s.token, G.s.sid, G.game, { id: G.id, answers: batch.map(function (x) { return x.a; }) }]).then(function (r) {
+    var cut = 0; while (cut < G.q.length && cut < 20 && !G.q[cut].end) cut++; if (cut < G.q.length && G.q[cut].end) cut++;   /* a batch ends at the end of a run */
+    var batch = G.q.splice(0, cut), want = batch.reduce(function (t, x) { return t + x.want; }, 0), end = batch.filter(function (x) { return x.end; })[0]; G.busy = true;
+    var round = { id: G.id, answers: batch.filter(function (x) { return x.a; }).map(function (x) { return x.a; }) }; if (end) { round.level = end.end.level; round.score = end.end.score; }
+    call('v2GameSave', [G.s.token, G.s.sid, G.game, round]).then(function (r) {
       G.busy = false;
       if (r && r.ok) { G.wait = 0; if (r.cents !== want && TLS.onAdjust) TLS.onAdjust(r.cents - want); return gFlush(); }
       if (r && r.why === 'time') { G.q = batch.concat(G.q); G.wait = Math.min(60000, Math.max(4000, (G.wait || 2000) * 2)); setTimeout(gFlush, G.wait); return; }
@@ -153,6 +155,10 @@
       if (!G.game || G.dead || TLS.manual) return;
       G.q.push({ a: { n: G.n++, ok: !!ok, ms: Math.max(0, Math.round(ms || 0)) }, want: want || 0 }); if (G.q.length > 80) G.q.shift();
       clearTimeout(G.t); if (G.q.length >= 10) gFlush(); else G.t = setTimeout(gFlush, 4000);
+    },
+    gameEnd: function (level, score) {   /* the end of a run (STAGE.finish): his score on that level; a new best pays a little */
+      if (!G.game || G.dead || TLS.manual) return;
+      G.q.push({ end: { level: String(level || '').replace(/[^A-Za-z0-9_.-]/g, '').slice(0, 40), score: Math.max(0, Math.floor(score || 0)) }, want: 0 }); clearTimeout(G.t); gFlush();
     },
     gameStart: function (game) {
       TLS.manual = true;
