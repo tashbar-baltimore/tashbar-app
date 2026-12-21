@@ -18,7 +18,8 @@ WSU({
   { "label": "up", "title": "Say <em>up</em>. Hear u? Now say <em>hut</em>.", "parts": ["h", "u", "t"], "notes": ["Write <b>h</b>.", "The middle: u, like up. <b>u</b>.", "Write <b>t</b>."], "end": "h-u-t: <b>hut</b>." } ] },
 "groups": [
 {
-"bin": "short e (as in red)",
+"bin": "short e (as in egg)",
+"blank": "e",
 "tap": "short e",
 "words": [
 "went",
@@ -28,6 +29,7 @@ WSU({
 },
 {
 "bin": "short o (as in mop)",
+"blank": "o",
 "tap": "short o",
 "words": [
 "job",
@@ -37,6 +39,7 @@ WSU({
 },
 {
 "bin": "short u (as in nut)",
+"blank": "u",
 "tap": "short u",
 "words": [
 "tug",
