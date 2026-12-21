@@ -1243,17 +1243,22 @@ TOOLS.signup = async () => {
 };
 /* Boys' Levels (teachers): every boy signed up for 2.0, his level on each ladder; change a level (the server records who), add him to one of your classes */
 TOOLS.levels = async (r, open) => {
- const t = toolCard("Boys' Levels", 'Every boy signed up here: his level in each subject, and his classes.'), body = t.querySelector('.tbody'); t.querySelector('.tcard').classList.add('wide');
+ const t = toolCard("Boys' Levels", 'Every boy signed up here: what he is working on, what he finished, his level in each subject, and his classes.'), body = t.querySelector('.tbody'); t.querySelector('.tcard').classList.add('wide');
  body.innerHTML = '<p class="tnone">Loading...</p>';
  let L, list, cls; try { [L, list, cls] = await Promise.all([ladders(), api('v2bList'), api('v2bClasses')]); } catch (e) { body.innerHTML = '<p class="tmsg">The school server did not answer. Try again in a minute.</p>'; return; }
  const st = {boy:null, edit:null, pick:null, msg:''};
  if (open) try { st.boy = await api('v2bBoy', open); } catch (e) {}
  const when = ms => new Date(ms).toLocaleDateString([], {month:'short', day:'numeric'});
+ /* his work (LIVE-PROGRESS): what he opened and has not finished, what he finished, the games he played; read from what the lessons report */
+ const workView = w => !w ? '' : `<h3>Working on</h3>${w.working.map(x => `<div class="trow"><b>${esc(x.title)}</b><small>opened ${when(x.opened || x.last)}${x.answers ? ' \u00b7 ' + x.answers + ' answers so far' : ''}</small></div>`).join('') || '<p class="tnone">Nothing open right now.</p>'}
+   <h3>Done</h3>${w.done.map(x => `<div class="trow"><b>${esc(x.title)}</b>${x.last ? `<small>${when(x.last)}</small>` : ''}</div>`).join('') || '<p class="tnone">No lesson finished yet.</p>'}
+   ${w.games.length ? `<h3>Games</h3><div class="tchips">${w.games.map(g => `<span class="tpill">${esc(g.name)}</span>`).join('')}</div>` : ''}`;
  function render() {
-  if (!st.boy) { body.innerHTML = list.boys.length ? list.boys.map(b => `<button type="button" class="trow lvrow" data-boy="${esc(b.id)}"><span class="tmed">${esc(initials(b.name))}</span><b>${esc(b.name)}</b><small>${esc(b.gradeName)}${b.classes.length ? ' \u00b7 ' + esc(b.classes.map(c => c.name).join(', ')) : ' \u00b7 no class yet'}</small></button>`).join('')
+  if (!st.boy) { body.innerHTML = list.boys.length ? list.boys.map(b => `<button type="button" class="trow lvrow" data-boy="${esc(b.id)}"><span class="tmed">${esc(initials(b.name))}</span><b>${esc(b.name)}</b><small>${esc(b.gradeName)}${b.classes.length ? ' \u00b7 ' + esc(b.classes.map(c => c.name).join(', ')) : ' \u00b7 no class yet'}${b.working ? ' \u00b7 working on ' + esc(b.working) : ''}${b.doneCount ? ' \u00b7 ' + b.doneCount + ' done' : ''}</small></button>`).join('')
    : '<p class="tnone">No boys are signed up yet. Sign one up with "Sign up a new boy".</p>'; return; }
   const b = st.boy, S = k => L.subjects.find(x => x.key === k);
   body.innerHTML = `<button type="button" class="quiet" data-list>&#8249; All boys</button><h3 style="margin-top:12px">${esc(b.name)} <small class="tnone">${esc(b.gradeName)}${b.by ? ' \u00b7 signed up by ' + esc(b.by) : ''}</small></h3>
+   ${workView(b.work)}
    <h3>Levels</h3>${b.levels.map(x => st.edit === x.key ? `<div class="lvedit">${levelPick(S(x.key), st.pick, 'data-lv')}<div class="tgo"><button type="button" class="gold" data-save ${st.pick && st.pick.k ? '' : 'disabled'}>Save his ${esc(x.subject)} level</button><button type="button" class="quiet" data-cancel>Cancel</button></div></div>`
     : `<div class="trow"><b>${esc(x.words)}</b><button type="button" class="quiet" data-edit="${esc(x.key)}" style="margin-left:auto">Change</button></div>`).join('')}
    <h3>Classes</h3><div class="tchips">${b.classes.map(c => `<span class="tpill">${esc(c.name)}</span>`).join('') || '<span class="tnone">Not in a class yet.</span>'}</div>
