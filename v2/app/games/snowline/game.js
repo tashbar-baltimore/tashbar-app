@@ -224,7 +224,8 @@ function start(id, race) {
   const lines = race ? ['Race run! Every sound of this slope, fast.', 'Get ' + RACE_PASS + ' of ' + RACE + ' right to win the race.'] : again ? [CHALLENGE[ch] ? 'Slope challenge: ' + CHALLENGE[ch][0] : SLOPE[ch][0]] : SLOPE[ch].concat(CHALLENGE[ch] ? ['Slope challenge: ' + CHALLENGE[ch][0]] : []);
   card('<div class="sl-intro">' + guide(lines, 'small') + '</div>');
   SP(lines.join(' '));
-  const run = R; setTimeout(() => { if (R === run) next(); }, race ? 3800 : again ? 2600 : 4800);
+  const run = R, t0 = Date.now(), go = () => { if (R !== run) return; if (!S.mute && window.speechSynthesis && speechSynthesis.speaking && Date.now() - t0 < 10000) return setTimeout(go, 200); next(); };   /* SNOW-VT: the first gate waits until the intro is said in full (at most 10 s); its word used to cut the intro off */
+  setTimeout(go, race ? 3800 : again ? 2600 : 4800);
 }
 function hud() { $('#hud').innerHTML = S.hud() + '<div class="sl-tag" id="tag"></div>'; S.wire(); home(); }
 /* J4 review 3 MUST 6: the hollow comes nearer as he skis: the village at the end of the trail grows and lights up with every gate */
