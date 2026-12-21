@@ -454,6 +454,19 @@ const HANDSPELL = {
 rows.forEach((r) => { const H = HANDSPELL[r.id]; if (!H) return; let left = r.items.filter((it) => it && it[0] === 'read').length; const have = new Set(r.items.filter((it) => it && it[0] === 'spell').map((it) => it[1]));
   r.items = r.items.map((it) => { if (!it || it[0] !== 'read' || !H[it[1]] || have.has(it[1]) || left <= 5) return it; left--; have.add(it[1]); return ['spell', it[1]].concat(H[it[1]]); });
   Object.keys(H).forEach((w) => { if (!have.has(w)) { have.add(w); r.items.push(['spell', w].concat(H[w])); } }); });
+/* TEAMSPLIT (SNOW-VT, WS3 review: "Snowline G3U27 does not drill keeping a vowel team together"): Unit 27's skill is cutting a word into its
+   beats WITHOUT splitting a vowel team or an r team (pea-nut, cor-ner). Each of the unit's 10 words gets a "Where does it split?" gate: the right
+   cut, a cut through its team (pe-anut, co-rner) and one more wrong cut; all three are the same length, so the look tells nothing. Read by hand.
+   At most 5 reads stay ("which gate says it" is not the skill); game.js gives the split gates at least half of his own gates. */
+const TEAMSPLIT = {
+  G3U27: { peanut: ['pea-nut', 'pe-anut', 'pean-ut'], seaweed: ['sea-weed', 'se-aweed', 'seawe-ed'], sailboat: ['sail-boat', 'sa-ilboat', 'sailbo-at'],
+    raincoat: ['rain-coat', 'ra-incoat', 'rainco-at'], mushroom: ['mush-room', 'mushro-om', 'mus-hroom'], corner: ['cor-ner', 'co-rner', 'corne-r'],
+    perfect: ['per-fect', 'pe-rfect', 'perfe-ct'], teapot: ['tea-pot', 'te-apot', 'teap-ot'], farmer: ['farm-er', 'fa-rmer', 'farme-r'],
+    harbor: ['har-bor', 'ha-rbor', 'harbo-r'] } };
+rows.forEach((r) => { const T = TEAMSPLIT[r.id]; if (!T) return;
+  Object.keys(T).forEach((w) => { if (T[w].some((g) => g.replace('-', '') !== w)) throw new Error('TEAMSPLIT ' + r.id + ' ' + w + ': a gate is not the word'); r.items.push(['split', w].concat(T[w])); });
+  let left = r.items.filter((it) => it && it[0] === 'read').length;
+  r.items = r.items.filter((it) => { if (!(it && it[0] === 'read') || left <= 5) return true; left--; return false; }); });
 rows.forEach((r) => { r.name = String(r.name).replace(/\/([a-z]+)\//g, '$1'); });   /* J4 review 4 SMALL 13: no slashes on screen */
 const out = '/* made by mk-ws.js from v2/app/g2-words/wsN.js and g4-words/wsN.js (do not edit by hand): Snowline\'s Word Study levels, one per unit, in unit order */\nwindow.SNOW_WS = ' + JSON.stringify(rows) + ';\n';
 fs.writeFileSync(OUT, out);

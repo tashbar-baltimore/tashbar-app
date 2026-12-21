@@ -145,7 +145,7 @@
     if (k === 'loud') return '<div><b>' + esc(d[1]) + '</b> means <b>' + esc(a) + '</b>. The loud part tells you which.</div>';
     if (k === 'oc') return '<div><b>' + esc(d[1]) + '</b> ' + (a === 'open' ? 'ends with a vowel, so it is open. The vowel says its name.' : 'ends with a consonant, so it is closed. The vowel is short.') + '</div>';
     if (k === 'split' && String(d[1]).charAt(0) === '#') return '<div><b>' + esc(BEATS[a] || a) + '</b>: ' + esc(d[1].slice(1)) + (d[1] === '#1' ? ' beat' : ' beats') + '. Each beat has a vowel.</div>';
-    if (k === 'split') return '<div><b>' + esc(a) + '</b></div><div>' + esc(splitWhy(d[1], a)) + '</div>';
+    if (k === 'split') { WSTEAM = teamSplit(it); var sw = splitWhy(d[1], a); WSTEAM = false; return '<div><b>' + esc(a) + '</b></div><div>' + esc(sw) + '</div>'; }
     if (k === 'sort') return safe(d[1], it.lv) ? '<div>' + soundLine(d[1]) + '</div>' : '';
     if (k === 'find') return safe(a, it.lv) ? '<div>' + soundLine(a) + '</div>' : '';   /* the miss card's heading already says 'nest has s, not sh.' */
     if (k === 'fit') { var pre = d[1].split('_'), wd = pre[0] ? a : String(a).charAt(0).toUpperCase() + String(a).slice(1); return '<div>' + esc(pre[0]) + '<b>' + esc(wd) + '</b>' + esc(pre[1] || '') + '</div>'; }   /* the right word marked; a capital when it starts the sentence */
@@ -165,7 +165,7 @@
     if (k === 'loud') return loudSay(d[1]).replace(/\.$/, ',') + ' means ' + a + '.';
     if (k === 'oc') return d[1] + ' is ' + a + '.';
     if (k === 'split' && String(d[1]).charAt(0) === '#') return a + ' has ' + d[1].slice(1) + (d[1] === '#1' ? ' beat.' : ' beats.');
-    if (k === 'split') return d[1] + ' splits ' + a.replace('-', ', ') + '.';
+    if (k === 'split') return d[1] + ' splits ' + a.replace('-', ', ') + '.' + (teamSplit(it) && teamBroken(d[1], it.chosen) ? ' The team stays together.' : '');
     if (k === 'sort') { var TS2 = WSL[it.lv] && WSL[it.lv].tapSay; return d[1] + ': ' + (TS2 && TS2[a] ? TS2[a].replace(/\.$/, '').replace(/^./, function (c) { return c.toLowerCase(); }) : String(a).replace(/\//g, ' or ')) + '.'; }   /* a slash is never read aloud */   /* J4: the pile in the lesson's words, never a short label read aloud */
     if (k === 'find') return a + ' ' + findTail(it) + '.';
     if (k === 'fit') return fill(d[1], a);
@@ -265,6 +265,7 @@
     if (k === 'sort' && m) return m[1] + ' in the middle of a short word sounds like the ' + m[1] + ' in ' + SHORTEX[m[1]] + '.';
     if (k === 'sort' && l) return 'Long ' + l[1] + ' says its name.';
     var TS = WSL[it.lv] && WSL[it.lv].tapSay; if (k === 'sort' && TS && TS[a]) return TS[a];   /* Level 1 piles in the lesson's words: Sh, like fish. */
+    if (teamSplit(it)) { var tb = teamBroken(it.word, it.chosen); return tb ? tb + ' is a team. Never cut through a team.' : 'Cut between the two beats: ' + String(a).replace('-', ', ') + '.'; }
     if (k === 'fit') return 'Try each word in the gap. Pick the one that makes sense.';
     if (k === 'rhyme') return 'Rhymes end the same from the vowel on: ' + (/^G[5-8]U|^G4U/.test(String(it.lv)) ? 'station, nation.' : 'bag, wag.');
     var LG = WSL[it.lv] && WSL[it.lv].long;   /* the contractions unit: its rule is only for its contractions, not for review words like peel */
@@ -316,6 +317,7 @@
     if (k === 'oo') return { steps: ['Say ' + w + '.', 'Does oo sound like moon?', 'Or like book?'], example: 'food: like moon.' };
     if (k === 'loud') return { steps: ['Say it with the loud part in capitals.', 'Which meaning goes with it?', 'First part loud: often a thing. Last part loud: often an action.'], example: 'DES-ert: a sandy place. de-SERT: to leave.' };
     if (k === 'oc') return { steps: ['Look at the end of ' + w + '.', 'Ends with a vowel? It is open. The vowel says its name.', 'Ends with a consonant? It is closed.'], example: 'go: open. got: closed.' };
+    if (teamSplit(it)) return { steps: ['Say ' + w + '. Clap its two beats.', 'Find the team: two vowels together, or a vowel and r.', 'Cut between the beats. Never cut through a team.'], example: 'rain-bow: ai stays together.' };
     if (k === 'split') return String(d[1]).charAt(0) === '#' ? { steps: ['Find the vowels.', 'Each beat has one vowel.', 'Clap each word. Count the claps.'], example: 'ba-na-na: 3 claps.' }
       : { steps: ['Find the vowels. Each beat has one vowel.', 'Two consonants between them? Split between the two: rab-bit.', 'Only one? Try after the vowel, so it says its name: ti-ger. Not a word? Split after the consonant: cam-el.'], example: 'rab-bit, ti-ger, cam-el.' };
     var wex = (WSL[it.lv] && WSL[it.lv].example) || '';
@@ -329,9 +331,17 @@
     if (k === 'rhyme') return { steps: ['Say ' + w + '.', 'Say each gate.', 'Rhymes end the same from the vowel on: ' + (/^G[5-8]U|^G4U/.test(String(it.lv)) ? 'station, nation.' : 'bag, wag.')], example: '' };   /* review 5 SMALL 6: the level's vowel example is not about rhyme */
     return { steps: [], example: '' };
   }
+  var WSTEAM = false;
   var BEATS = { rabbit: 'rab-bit', banana: 'ba-na-na', pencil: 'pen-cil', computer: 'com-pu-ter', sunset: 'sun-set', caterpillar: 'cat-er-pil-lar', basketball: 'bas-ket-ball', basket: 'bas-ket', teacher: 'teach-er', tomato: 'to-ma-to', table: 'ta-ble', watermelon: 'wa-ter-mel-on', water: 'wa-ter', melon: 'mel-on', elephant: 'el-e-phant', elbow: 'el-bow', butterfly: 'but-ter-fly' };
+  /* SNOW-VT: a Word Study split level (G3U27) is about keeping a vowel team or r team whole: pea-nut, never pe-anut */
+  var TEAMRE = /(ea|ee|ai|ay|oa|oo|ou|ow|oi|oy|ar|or|er|ir|ur)/;
+  function teamSplit(it) { return it && it.kind === 'split' && !!WSL[it.lv] && String(it.word).charAt(0) !== '#'; }
+  function teamOf(a) { var m = TEAMRE.exec(String(a).split('-').join(' ')); return m ? m[1] : ''; }   /* the first team of the right cut (never across the cut) */
+  function teamBroken(w, c) { var i = String(c).indexOf('-'), lw = String(w).toLowerCase(), m, re = new RegExp(TEAMRE.source, 'g'); if (i < 0) return '';
+    while ((m = re.exec(lw))) { if (i > m.index && i < m.index + m[1].length) return m[1]; } return ''; }   /* the team his cut goes through, or '' */
   function splitWhy(w, a) {   /* why THIS split: the lesson's own step for the letters between the vowels */
     var parts = String(a).split('-'), mid = (parts[0].slice(-1) + (parts[1] || '').charAt(0)).toLowerCase();
+    if (WSTEAM && teamOf(a)) return teamOf(a) + ' is a team. A team stays together: ' + parts.join(', ') + '.';
     if (/[aeiouy]$/.test(parts[0])) return 'The first part ends with a vowel, so the vowel says its name: ' + parts[0] + '.';
     if (/[^aeiouy]{2}/.test(mid)) return 'Two consonants between the vowels: split between them. ' + parts.join(', ') + '.';
     return 'The first part ends with a consonant, so the vowel is short: ' + parts[0] + '.';
@@ -357,6 +367,7 @@
   function mistake(it, a) { var c = String(it.chosen || '').toLowerCase(), la = String(a || '').toLowerCase(), k = it.kind;
     if (k === 'sort') return it.lv + ':sort:' + c + '>' + la;
     if (k === 'find') return it.lv + ':find:' + String(it.word).toLowerCase();
+    if (teamSplit(it)) return it.lv + ':split:' + (teamBroken(it.word, it.chosen) ? 'team' : 'beat');   /* SNOW-VT: cutting through a team twice is one mistake */
     var p = /^(read|spell|non)$/.test(k) && /^[a-z]+$/.test(la) && /^[a-z]+$/.test(c) ? missPile(it.lv, la, c) : ''; if (p) return it.lv + ':' + k + ':part ' + p;
     /* one sound swapped for another (flat read as flit: i for a; rain spelled ran: a for ai) is the same mistake on any word */
     if (/^(read|spell|non)$/.test(k) && /^[a-z]+$/.test(la) && /^[a-z]+$/.test(c)) { var A = sounds(la), C = sounds(c), dif = [];
