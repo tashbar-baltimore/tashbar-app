@@ -24,11 +24,14 @@ until someone with a device runs it."
   the rooms are needed after sign-in, so moving them later only moves the wait. Left as built.
 
 ## Exact next step
-1. When the second full run is in, write its numbers into PERF.md (table) and push latest.json.
+1. Done 2026-12-21: full baseline in PERF.md and `docs/v2-all/perf/latest.json` (18 pages, first visit and next day).
 2. A real Chromebook run (needs a person with a device): open the 2.0 look link on a school Chromebook on school Wi-Fi, time
    the home keypad, one lesson's first button, and Snowline's Start; note whether the 3D games feel smooth. Until then 3D speed
    is an open gap.
-3. Then fix the worst confirmed item first (PERF.md, "Worst first").
+3. Then fix the worst confirmed item first (PERF.md, "Worst first"): it sits in files other seats own (the 3D games, the Royal
+   Road), so ask each owner on its card or take the job over only when it is quiet, and measure again with this tool after.
+4. Not done yet: the same measurement at phone size (390x844). Looked as a student only at the home page at 1366 (1.5 s: blue
+   sky and "Type your code" with no keys; 6 s: the painting and the coin keys).
 
 ## How to run
 `node v2/perf/chromebook.js` (about 15 minutes; builds the site first) · `PERF_ONLY=index,g2-math/pv1 node v2/perf/chromebook.js`
