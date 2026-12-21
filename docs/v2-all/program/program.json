@@ -606,16 +606,6 @@
       "source": "Mrs. Khaver Grade 1 book (order read in part; words added in the same pattern)",
       "code": "WS.G1.U16",
       "game": "Snowline"
-     }
-    ],
-    "2": [
-     {
-      "skill": "short a and i",
-      "lesson": "/g2-words/ws1.html",
-      "source": "Mrs. Khaver Grade 2 book",
-      "code": "WS.G2.U01",
-      "ladder": "READ.PA.L02.01",
-      "game": "Snowline, level WS1"
      },
      {
       "skill": "oo (moon, book)",
@@ -641,6 +631,16 @@
       "source": "Kindergarten-Grade 1 reading ladder (docs/v2-all/K1-MOVE.md, G1-R23); maker v2/app/k-read/kr-unit.js; pictures order WS1-2",
       "code": "WS.G1.R23",
       "game": "Snowline"
+     }
+    ],
+    "2": [
+     {
+      "skill": "short a and i",
+      "lesson": "/g2-words/ws1.html",
+      "source": "Mrs. Khaver Grade 2 book",
+      "code": "WS.G2.U01",
+      "ladder": "READ.PA.L02.01",
+      "game": "Snowline, level WS1"
      },
      {
       "skill": "short e, o, u",
