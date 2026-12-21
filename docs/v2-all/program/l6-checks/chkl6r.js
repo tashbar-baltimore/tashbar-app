@@ -1,0 +1,92 @@
+/* Level 6 math, the ratios unit (seat L-68: g6-math ratio7, pct7): every generated item worked again from the words the boy reads.
+   Stub engine copied from chkl6d.js. Run: N=300 node docs/v2-all/program/l6-checks/chkl6r.js g6-math/ratio7 (exit 1 on any bad) */
+const fs = require('fs'), path = require('path'), vm = require('vm');
+const APP = path.join(__dirname, '../../../../v2/app');
+let PG = '';
+const N = +process.env.N || 300;
+let items = 0, bad = [], hand = {};
+const strip = h => String(h).replace(/<br\s*\/?>/g, ' ').replace(/<\/?[a-zA-Z!][^>]*>/g, ' ').replace(/&nbsp;|\u00a0/g, ' ').replace(/\s+/g, ' ').trim().replace(/\? ([%/])/g, '?$1').replace(/\/ \?/g, '/?').replace(/: \?/g, ':?');
+const fail = (it, msg) => { if (bad.length < 60) bad.push(PG + ': ' + msg + ' | ' + strip(it.say) + ' | ' + strip(it.show || '').slice(0, 140)); };
+const near = (a, b) => Math.abs(a - b) < 1e-6;
+function load() {
+  const cap = { screens: null, levels: null, check: null, asked: [] }, win = { addEventListener(e, f) { f(); } };
+  const PV = { rnd: (a, b) => a + Math.floor(Math.random() * (b - a + 1)), pick: a => a[Math.floor(Math.random() * a.length)], show() {}, next(t, f) { if (f) f(); }, go() {}, fmt: v => String(v), signed: v => v < 0 ? '−' + (-v) : String(v),
+    ladder(sc, L) { cap.levels = L; },
+    ask(sc, it, mode, done) { cap.asked.push(it); if (!done) return; if (/What went wrong/.test(it.say || '')) return done(true); if (win.__big) { win.__big = null; done(true); } },
+    run(L) { cap.screens = L.screens; }, log: { product: [] }, gridDemo() {}, sceneDemo() {}, sceneGrid: () => '' };
+  const G4 = { big: t => '<div class="num">' + t + '</div>', worked() {}, mixed(sc, its) { its.forEach(i => cap.asked.push(i)); }, checkScreen(S, mk) { S.push({ id: 'check', run() { cap.check = mk; } }); }, done(S) { S.push({ id: 'done', run() {} }); },
+    shuf: it => it, bigHead: () => ({}), oopsShow: (p, n, t) => '<div class="num">' + t + '</div>' };
+  vm.runInNewContext(fs.readFileSync(path.join(APP, PG + '.js'), 'utf8'), { window: win, PV, G4, STAGE: { say: s => s, item() {}, speak() {}, tone() {} }, document: { querySelector: () => ({ innerHTML: '', classList: { add() {} }, insertAdjacentHTML() {} }), querySelectorAll: () => [] }, setTimeout() {}, Math, Object, Array, String, JSON, Number, Set, console });
+  return cap;
+}
+const num = s => +String(s).replace(/[$,%]/g, '').replace(/−/g, '-');
+const calc = e => { e = e.replace(/×/g, '*').replace(/÷/g, '/').replace(/−/g, '-'); if (!/^[\d.()+\-*/ ]+$/.test(e)) return NaN; return Function('return (' + e + ')')(); };
+const T = h => strip(h);
+const key = (it, v) => { items++; if (!near(+it.n, v)) fail(it, 'key ' + it.n + ' but worked ' + v); };
+function checkItem(it) {
+  if (!it || it.kind === 'who') return;
+  const say = T(it.say), show = T(it.show || ''); let m;
+  /* ratio7 at the bakery counter: worked again from the words he reads */
+  if (it.kind === 'batch') { items++;
+    m = show.match(/^(\d+) eggs? makes? (\d+) rolls: one box\.$/); if (!m) return fail(it, 'recipe not read');
+    const a = +m[1], b = +m[2]; if (a !== it.a || b !== it.b) fail(it, 'recipe words differ from the drawing');
+    if ((m = say.match(/^We need (\d+) rolls\. How many eggs\?$/))) { const k = +m[1] / b; if (k % 1 || k < 1 || k > 6) fail(it, 'rolls not a whole number of boxes on the counter');
+      if (it.ans !== k * a || !new RegExp('^' + k * a + ' eggs$').test(it.n)) fail(it, 'eggs key ' + it.n + ', worked ' + k * a); if (k - 2 < 0) fail(it, 'no wrong column'); return; }
+    if ((m = say.match(/^We have (\d+) eggs\. How many rolls\?$/))) { const k = +m[1] / a; if (k % 1 || k < 1 || k > 6) fail(it, 'eggs not a whole number of boxes');
+      if (it.ans !== k * b) fail(it, 'rolls key ' + it.ans + ', worked ' + k * b); return; }
+    return fail(it, 'batch ask not read'); }
+  if (it.kind === 'write') { items++;
+    m = say.match(/^Ratio of (eggs|rolls) to (rolls|eggs|all of them)\?$/); if (!m) return fail(it, 'write ask not read');
+    const V = { eggs: it.a, rolls: it.b, 'all of them': it.a + it.b }, want = V[m[1]] + ':' + V[m[2]];
+    if (it.ans !== want) fail(it, 'write key ' + it.ans + ', worked ' + want);
+    if (it.a === it.b) fail(it, 'eggs = rolls: two right orders'); return; }
+  if (it.kind === 'price') { items++;
+    m = say.match(/^A box of (\d+) rolls costs \$([\d.]+)\. Price of 1\?$/); if (!m) return fail(it, 'price ask not read');
+    const u = +m[2] / +m[1]; if (!near(u, it.ans)) fail(it, 'price key ' + it.ans + ', worked ' + u);
+    if (Math.abs(u / 0.25 - Math.round(u / 0.25)) > 1e-9 || u <= 0.25) fail(it, 'the price of 1 cannot be set with 25¢ steps from $0.25'); return; }
+  if (it.kind === 'buy') { items++;
+    const ua = it.A[1] / it.A[0], ub = it.B[1] / it.B[0], w = near(ua, ub) ? 2 : ua < ub ? 0 : 1;
+    if (w !== it.ans) fail(it, 'better buy key ' + it.n + ', worked ' + ['A', 'B', 'Same'][w]);
+    if (it.A[0] === it.B[0]) fail(it, 'same size boxes'); return; }
+  /* pct7 on the honey cake: the pieces he must tap, and the price, from the words */
+  if (it.kind === 'part' || it.kind === 'off') { items++;
+    m = it.kind === 'part' ? say.match(/^Find (\d+)% of \$(\d+)\.$/) : say.match(/^The cake costs \$(\d+)\. Today: (\d+)% off\.$/); if (!m) return fail(it, 'percent ask not read');
+    const p = it.kind === 'part' ? +m[1] : +m[2], P = it.kind === 'part' ? +m[2] : +m[1], k = p * it.parts / 100;
+    if (k % 1 || k < 1 || k >= it.parts) fail(it, p + '% is not a whole number of ' + it.parts + ' pieces');
+    if (it.ans !== k) fail(it, 'pieces key ' + it.ans + ', worked ' + k);
+    if (it.kind === 'part' && !/^Tap (\d+)%\.$/.test(show.replace(/^The cake is cut in \d+ equal pieces\. /, ''))) fail(it, 'show not read');
+    if (it.kind === 'part' && +show.match(/cut in (\d+)/)[1] !== it.parts) fail(it, 'pieces in the words differ from the cake');
+    const part = P * p / 100, want = it.kind === 'part' ? part : P - part; if (!near(num(it.n), Math.round(want * 100) / 100)) fail(it, 'price key ' + it.n + ', worked ' + want); return; }
+  if (it.kind === 'least') { items++;
+    const f = it.cakes.map(c => c.P * (100 - c.p) / 100), lo = Math.min(...f);
+    if (f.filter(v => v - lo < 1).length !== 1) fail(it, 'two cakes within $1 of the least'); if (f[it.ans] !== lo) fail(it, 'least key ' + it.n); return; }
+  if (it.kind === 'pad') {
+    if ((m = say.match(/^Find (\d+)% of (\d+)\.$/))) return key(it, m[1] * m[2] / 100);
+    if ((m = show.match(/costs \$([\d.]+)\. The tax is 6%\./))) return key(it, Math.round(m[1] * 106) / 100);
+    if ((m = show.match(/earned \$(\d+) shoveling snow\. He gives 10% as maaser\./))) return key(it, /keep/.test(say) ? m[1] * 0.9 : m[1] / 10);
+    if ((m = show.match(/^(\d+)\/(\d+) = \?%$/))) return key(it, m[1] / m[2] * 100);
+    if ((m = show.match(/^(\d+)% = \?$/))) return key(it, m[1] / 100);
+  }
+  if (it.kind === 'pad') {
+    if ((m = show.match(/On the map, 1 cm stands for (\d+) miles\. Two towns are (\d+) cm apart on the map\./))) return key(it, m[1] * m[2]);
+    if ((m = show.match(/On the map, 1 cm stands for (\d+) miles\. Two towns are (\d+) miles apart\./))) return key(it, m[2] / m[1]);
+    if ((m = show.match(/100 amos long and 50 amos wide\. Draw it with 1 cm for (\d+) amos\./))) return key(it, (/wide/.test(say) ? 50 : 100) / m[1]);
+    if ((m = say.match(/Rule: times (\d+)\. Find y\./)) && (m = [m[1], show.match(/x = (\d+)/)[1]])) return key(it, m[0] * m[1]);
+    if ((m = show.match(/^(.*) = \?$/))) return key(it, calc(m[1]));
+  }
+  hand[say] = (hand[say] || 0) + 1;
+}
+const PAGES = process.argv.slice(2).length ? process.argv.slice(2) : ['g6-math/ratio7', 'g6-math/pct7'];
+PAGES.forEach(pg => { PG = pg;
+  for (let r = 0; r < N; r++) {
+    const cap = load();
+    cap.screens.forEach(sc => { if (!/^(practice|check|done)$/.test(sc.id)) sc.run({}); });
+    cap.screens.find(s => s.id === 'practice').run({}); cap.screens.find(s => s.id === 'check').run({});
+    cap.asked.forEach(it => { try { checkItem(it); } catch (e) { fail(it, 'error ' + e.message); } });
+    cap.levels.forEach(L => { for (let k = 0; k < L.n; k++) { const it = L.gen(k); try { checkItem(it); } catch (e) { fail(it, 'error ' + e.message); } } });
+    cap.check().forEach(it => { try { checkItem(it); } catch (e) { fail(it, 'error ' + e.message); } });
+  }
+});
+console.log('pages', PAGES.join(' '), '| items', items, '| bad', bad.length); bad.slice(0, 25).forEach(b => console.log('  BAD', b));
+console.log('not worked by the checker (by hand):', Object.keys(hand).map(k => k + ' ×' + hand[k]).join(' | ').slice(0, 900));
+process.exit(bad.length ? 1 : 0);
