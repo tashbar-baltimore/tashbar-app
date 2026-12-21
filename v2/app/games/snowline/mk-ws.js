@@ -18,6 +18,9 @@ const OWNFIT = { 'G5U20:reluctance': 'distance', 'G5U20:hesitance': 'ambulance',
 const EXID = { G8U6: 'Say the word. Listen for the sh sound at the end.' };
 const BLOCK = {
   /* WS7 review 2 MUST 1: classify also fits 'put into groups'; identify nearly fits 'point it out'; soft second answers from review 1 */
+  'G7U12:fit:musician': 'physician also fits', 'G5U19:fit:searcher': 'rancher also fits', 'G8U9:fit:laboratory': 'library also fits', 'G5U20:fit:hesitance': 'persistence nearly fits',
+  'G6U14:fit:excitement': 'activity nearly fits', 'G6U11:fit:courageous': 'furious nearly fits', 'G7U12:fit:confusion': 'attention nearly fits', 'G5U19:fit:moisture': 'mixture nearly fits',
+  'G6U13:fit:attractive': 'every an- wrong gate also fits a window display', 'WS18:fit:oar': 'only oar takes an (no other vowel word fits)', 'G8U9:fit:ordinary': 'only ordinary takes an',
   'G8U4:fit:categorize': 'classify also fits', 'G8U4:fit:indicate': 'identify nearly fits', 'G6U8:fit:inactive': 'incapable nearly fits', 'G7U12:fit:action': 'attention nearly fits',
   /* WS7 answer-key read (2026-12-20, Levels 6-7 and Level 2 Units 26-30): a decoy also fits, or sounds the same */
   'G7U3:read:accept': 'except sounds almost the same', 'G7U3:read:except': 'accept sounds almost the same',
@@ -356,11 +359,17 @@ function spellOf(w, pile, other, lv, items) { if (/^G1U/.test(lv)) return null; 
   let v3 = ''; const dbl = /([b-df-hj-np-tv-z])\1/.exec(lw);
   if (dbl && (dbl.index + 1 < at || dbl.index >= at + mine.length)) v3 = lw.slice(0, dbl.index) + lw.slice(dbl.index + 1);
   else { for (let i = 1; i < lw.length; i++) { if (i >= at && i < at + mine.length) continue; if (/[b-df-hj-np-tv-z]/.test(lw[i]) && /[aeiouy]/.test(lw[i - 1] || '')) { v3 = lw.slice(0, i) + lw[i] + lw.slice(i); break; } } }
-  if (!v3) for (let i = lw.length - 1; i > 0; i--) { if ((i < at || i >= at + mine.length) && /[b-df-hj-np-tv-z]/.test(lw[i]) && lw[i] !== lw[i - 1] && lw[i] !== lw[i + 1]) { v3 = lw.slice(0, i) + lw[i] + lw.slice(i); break; } }
+  if (!v3) for (let i = lw.length - 2; i > 0; i--) { if ((i < at || i >= at + mine.length) && /[b-df-hj-np-tv-z]/.test(lw[i]) && lw[i] !== lw[i - 1] && lw[i] !== lw[i + 1]) { v3 = lw.slice(0, i) + lw[i] + lw.slice(i); break; } }
   /* real words the swap can make that are not in any level (read and checked by hand, WS7 2026-12-21) */
-  if (/^(dependance|fulness|warn|fart|spork|dear|hear|wear|bear|pear|tear|near|year|fear|cord|bard|lord|ward|word|form|farm|core|card|stork|stark|sport|sow|cow|now|town|gown|foul|tout|toy|boy|bay|day|ray|gain|main|lain)$/.test(swap)) return null;
+  if (/^(dependance|fulness|stilness|harn|stear|warn|fart|spork|dear|hear|wear|bear|pear|tear|near|year|fear|cord|bard|lord|ward|word|form|farm|core|card|stork|stark|sport|sow|cow|now|town|gown|foul|tout|toy|boy|bay|day|ray|gain|main|lain)$/.test(swap)) return null;
+  if (/^(dependance|fulness|stilness)$/.test(v3)) return null;
   if (!v3 || v3 === lw || v3 === swap || ALLW.has(swap) || ALLW.has(v3) || swap === lw) return null;
-  return ['spell', w, swap, v3]; }
+  /* WS7 review 3 SMALL: the third gate is built on the right word half the time and on the swap the other half, so the right spelling is not
+     always the one 'between' the other two (pick the gate most like both) */
+  let v4 = v3; if ([...lw].reduce((t, ch) => t + ch.charCodeAt(0), 0) % 2) { const sh = v3.length - lw.length, pos = [...v3].findIndex((ch, i) => ch !== lw[i]);
+    const cand = pos >= 0 && pos < at ? (sh > 0 ? swap.slice(0, pos) + v3[pos] + swap.slice(pos) : swap.slice(0, pos) + swap.slice(pos + 1)) : '';
+    if (cand && cand !== swap && cand !== lw && !ALLW.has(cand) && Math.abs(cand.length - lw.length) <= 1) v4 = cand; }
+  return ['spell', w, swap, v4]; }
 const askOf = (id, p) => FINDASK[id + ':' + p] || (/^ends like /.test(p) ? 'Which word ' + p + '?' : 'Which word has ' + p + '?');
 rows.forEach((r) => r.items.forEach((d) => d.slice(1).forEach((x) => { if (/^[a-z]+$/.test(String(x))) ALLW.add(String(x)); })));
 rows.forEach((r) => {
@@ -390,6 +399,19 @@ rows.forEach((r) => {
   r.items = r.items.filter((it) => it && (it[0] !== 'find' || !named(it)));
   const asks = {}; r.items.forEach((it) => { if (it[0] === 'find') asks[it[1]] = askOf(r.id, it[1]); }); if (Object.keys(asks).length) r.findAsk = asks;
 });
+/* WS7 review 3 MUST 4a: WS28 sorts by ear (one beat, or two with le); as a find the answer shows by its length (lit / little). He spells the le
+   words instead: little, littel, litle (le at the end after a double) */
+/* WS7 review 3 MUST 4b: 'an _' with one vowel gate (or 'a _' with one consonant gate) is done by the article; one wrong gate is swapped for a
+   word of the level that fits the article (ANFIX by hand where that word would also fit; every change read by hand, WS7_SHOW) */
+const ANFIX = {};
+const anW = (w) => (/^[aeiou]/i.test(w) && !/^(u[nr]?[aeiou]|uni|use|usu|one|eu)/i.test(w)) || /^(hour|honest|honor)/i.test(w);
+rows.forEach((r) => { const pool = [...new Set(r.items.filter(Boolean).map((d) => (d[0] === 'fit' || d[0] === 'find' ? d[2] : d[1])).filter((x) => /^[a-z]{3,}$/.test(x)))];
+  r.items.forEach((d) => { if (!d || d[0] !== 'fit') return; const m = /\b(a|an) _/i.exec(d[1]); if (!m) return; const need = m[1].toLowerCase() === 'an';
+    if (d.slice(2).filter((w) => anW(String(w)) === need).length !== 1) return;
+    const fx = ANFIX[r.id + ':' + d[2]], alt = fx !== undefined ? fx : nearest(d[2], pool.filter((x) => anW(x) === need && !d.includes(x) && x !== d[2]), 1)[0];
+    if (alt) { d[3] = alt; if (process.env.WS7_SHOW) console.log('ANFIX', r.id, d.join(' | ')); } }); });
+rows.filter((r) => r.id === 'WS28').forEach((r) => { const le = [...new Set(r.items.filter((d) => d && d[0] !== 'find').flatMap((d) => d.slice(1)).filter((x) => /^[a-z]*([b-df-hj-np-tv-z])\1le$/.test(x)))];
+  r.items = r.items.filter((d) => d && d[0] !== 'find').concat(le.map((w) => { const sg = w.replace(/([b-df-hj-np-tv-z])\1le$/, '$1le'); return ['spell', w, w.slice(0, -2) + 'el', sg]; })); });
 rows.forEach((r) => { r.name = String(r.name).replace(/\/([a-z]+)\//g, '$1'); });   /* J4 review 4 SMALL 13: no slashes on screen */
 const out = '/* made by mk-ws.js from v2/app/g2-words/wsN.js and g4-words/wsN.js (do not edit by hand): Snowline\'s Word Study levels, one per unit, in unit order */\nwindow.SNOW_WS = ' + JSON.stringify(rows) + ';\n';
 fs.writeFileSync(OUT, out);

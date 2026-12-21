@@ -16,7 +16,7 @@ Owner: session_01BjtXCRejRF6GSzUycpfPpn · lock `claude/claim-word-study-WS7` ·
 7. (2026-12-20/21) **G6 random tapping, CPU 4x slower, 5 minutes each** (script `scratchpad/ws7/g6.js`, not kept): 1366 (G6U8 from a lesson) 258 taps, 0 page errors, longest still 23 s (a teaching card waiting for its button); 390 (WS7 from a lesson) 431 taps, 0 page errors, longest still 29 s. No freeze. `node v2/tests/snowline.js`: all ok, 0 fail (bank 19 + page at 1366 and 390).
 
 ## Next (exact next step first)
-1. Third fresh check of the review-2 fixes (file `docs/v2-all/reviews/snowline-ws7-rev3.md`), then its MUST notes, then a GREAT-GAMES scoreboard line and the card `pieces/snowline.md`.
+1. Fourth fresh check of the review-3 fixes (file `docs/v2-all/reviews/snowline-ws7-rev4.md`), then its MUST notes, then a GREAT-GAMES scoreboard line and the card `pieces/snowline.md`.
 2. Level 3 (WS3) when its lessons are listed: re-run mk-ws.js, check answers, add half.js lines.
 
 ## Review 1 fixes (2026-12-21)
@@ -31,6 +31,13 @@ Owner: session_01BjtXCRejRF6GSzUycpfPpn · lock `claude/claim-word-study-WS7` ·
 - MUST 3: leftover look-alike finds (Levels 2-8) dropped; where 'pick the odd ending' passed most fits, one wrong gate is from the answer's own ending (OWNFIT in mk-ws.js; every changed fit read by hand, '' where the own-ending word also fits). dependance/fulness never a wrong spelling.
 - MUST 4: in spelling-choice levels, reads of the same words make way (G5U20: 19 spell + 19 fits of 53; G5U24 20 + 18 of 52).
 - SMALL: Learn it again not offered for rhyme or fit slips; Grades 4+ rhyme example station, nation.
+
+## Review 3 fixes (2026-12-21, `reviews/snowline-ws7-rev3.md`)
+- MUST 1: 8 more fits with a near second answer out (BLOCK). MUST 2: the third spelling is checked too (fulness, stilness never a wrong gate; harn, stear out).
+- MUST 3: pickRun: in a spelling-choice level at least 8 of his own gates (half or more) are spell gates.
+- MUST 4: WS28 finds gone, le spelling gates instead (little / littel / litle); no fit left where a/an gives it away (ANFIX swaps a wrong gate for a level word with the same article; 3 with no such word are out).
+- MUST 5: spellMiss says "guard has ar, not or" (r-controlled first; u after g/q is not a vowel team).
+- SMALL: third spelling built on the swap half the time (the right one is not always 'between'); no doubled last letter; Learn it again in a spelling level only for spelling slips.
 
 ## Decided (and why)
 - Level 6-7 labels: the root alone when "root (meaning)" does not fit 12 letters, the same for every gate of that level (a mix of glossed and bare gates would be a clue).

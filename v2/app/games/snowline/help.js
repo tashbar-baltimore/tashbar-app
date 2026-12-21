@@ -197,8 +197,10 @@
     var sf = /(ance|ence|less|ness|ant|ent|able|ible|tion|sion)$/.exec(la);
     if (sf && la.length - k <= sf[1].length && c.slice(la.length - sf[1].length - (la.length - c.length)).length) { r = la.slice(-sf[1].length); x = c.slice(c.length - r.length); }   /* ance, not ence */
     else { var V = /[aeiouwy]/;
-      while (k > 0 && r.length < 2 && V.test(la.charAt(k - 1)) && V.test(r.charAt(0) + x.charAt(0))) { k--; r = la.charAt(k) + r; x = c.charAt(k) + x; }   /* ou, not ow */
-      var e = la.length - m; if (m > 0 && la.charAt(e) === 'r' && /[aeiou]$/.test(r)) { r += 'r'; x += 'r'; } }   /* ar, not or */
+      var e = la.length - m, rc = m > 0 && la.charAt(e) === 'r' && /^[aeiou]$/.test(r) && /^[aeiou]$/.test(x);
+      if (rc && !/[aeiou]/.test(la.charAt(k - 1)) || (rc && /[gq]u/.test(la.slice(k - 2, k)))) { r += 'r'; x += 'r'; }   /* ar, not or (guard: ar, never uar) */
+      else { while (k > 0 && r.length < 2 && V.test(la.charAt(k - 1)) && !/[gq]/.test(la.charAt(k - 2)) && V.test(r.charAt(0) + x.charAt(0))) { k--; r = la.charAt(k) + r; x = c.charAt(k) + x; }   /* ou, not ow */
+        if (m > 0 && la.charAt(e) === 'r' && /[aeiou]$/.test(r)) { r += 'r'; x += 'r'; } } }   /* eer, not ear */
     return la + ' has ' + r + ', not ' + x + '.'; }
   function readMiss(it, a) { var c = String(it.chosen || '').toLowerCase(), la = String(a).toLowerCase(); if (!c || c === la) return '';
     if (it.kind === 'spell') { var sl = spellMiss(la, c); if (sl) return sl; }   /* WS7 review 2 MUST 2: say just what differs (ance, not ence; one s) */
