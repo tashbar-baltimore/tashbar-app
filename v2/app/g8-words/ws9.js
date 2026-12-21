@@ -25,7 +25,7 @@ groups: [
 ],
 SENT: {
  library: 'We borrow books from the ___.', dictionary: 'Look up the word in the ___.', secretary: 'The school ___ answers the phone.', ordinary: 'It was an ___ day: nothing special happened.', vocabulary: 'All the words you know are your ___.',
- bakery: 'We buy challah at the ___.', bravery: 'The firefighter got a medal for his ___.', scenery: 'The ___ on the mountain trip was beautiful.', machinery: 'The factory is full of loud ___.', greenery: 'The garden is full of ___: plants and trees.',
+ bakery: 'We buy challah at the ___.', bravery: 'The firefighter got a medal for his ___.', scenery: 'The play had painted ___: a forest and a castle behind the actors.', machinery: 'The factory is full of loud ___.', greenery: 'The garden is full of ___: plants and trees.',
  history: 'In ___ class we learn about long ago.', laboratory: 'The scientist works in a ___.', factory: 'Cars are made in a ___.', memory: 'I have a happy ___ of that trip.', territory: 'The wolf guards its ___.'
 },
 CLUE: { secretary: 'a person who runs an office', ordinary: 'plain, not special', scenery: 'what you see outside: hills, trees, sky', greenery: 'green plants and leaves', laboratory: 'a room where scientists work', territory: 'land that belongs to someone' },
