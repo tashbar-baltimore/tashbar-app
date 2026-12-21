@@ -84,11 +84,11 @@
         board(d); cols(function (i) { board(d, { lit: (function () { var l = {}; l[i] = 1; return l; })() }); end(d.lo + i === o.ans, d.lo + i, $('#pvspots')); }); return;
       }
       if (ask === 'median') {
-        var gone = {}, n0 = sum(d.c);
-        PV.show(sc, head + (o.show || '') + STAGE.say(it.say) + '<div class="runline" id="rl"></div><p class="hline">The median is:</p><div class="p5-rb" id="p5rb">' +
-          heights(d).map(function (v) { return '<button data-md="' + v + '">' + v + ' cm</button>'; }).join('') + '</div>');
+        var gone = it._gone = {}, n0 = sum(d.c);
+        PV.show(sc, head + (o.show || '') + STAGE.say(it.say) + '<div class="runline" id="rl"></div><div id="p5mq" hidden><p class="hline">The median is:</p><div class="p5-rb" id="p5rb">' +
+          heights(d).map(function (v) { return '<button data-md="' + v + '">' + v + ' cm</button>'; }).join('') + '</div></div>');
         var drawD = function () { var l = left(d, gone), one = l.length === 1 ? l[0] : l.length === 2 && l[0] === l[1] ? l[0] : -1;
-          board(d, { gone: gone, glow: l.length === 1 ? l[0] : -1 });
+          board(d, { gone: gone, glow: l.length === 1 ? l[0] : -1 }); if (l.length === 1) $('#p5mq').hidden = false;
           $('#rl').innerHTML = quiet ? (n0 - l.length ? 'Crossed off: ' + (n0 - l.length) + '. ' : '') + 'Tap a stack to cross off. Then tap the median.' : l.length === 1 ? 'One is left: the middle seedling.' : (n0 - l.length ? 'Crossed off: ' + (n0 - l.length) + '. ' : '') + 'Cross off one from each end: tap the lowest stack, then the highest.';
           cols(function (i) { var l2 = left(d, gone); if (l2.length <= 1) return;
             if (i !== l2[0] && i !== l2[l2.length - 1]) { STAGE.tone([[300, .06, .1, 'triangle']]); if (!quiet) PV.info('Cross off from the ends: the lowest or the highest stack.'); return; }
@@ -116,7 +116,7 @@
           $('#rl').innerHTML = 'Tap each stack taller than ' + o.v + ' cm. Then tap Done.';
           cols(function (i) { if (lit[i]) delete lit[i]; else lit[i] = 1; STAGE.tone([[560, .05, .08, 'triangle']]); drawT(); }); };
         drawT();
-        $('#p5done').onclick = function () { var n = 0; for (var i in lit) n += d.c[i]; end(Object.keys(lit).length === o.cols.length && o.cols.every(function (i) { return lit[i]; }), n, $('#p5done')); };
+        $('#p5done').onclick = function () { var n = 0; for (var i in lit) n += d.c[i]; end(n === o.ans && Object.keys(lit).every(function (i) { return +i > o.v - d.lo; }), n, $('#p5done')); };
         return;
       }
     };
@@ -125,16 +125,16 @@
       var tapc = function (i) { var g = $('[data-col="' + i + '"]'); if (g) g.dispatchEvent(new MouseEvent('click', { bubbles: true })); };
       if (o.ask === 'make') { var L = o.order.slice(); if (wrong) { L[0] = L[0] === d.lo ? d.lo + 1 : d.lo; } L.forEach(function (v) { tapc(v - d.lo); }); return; }
       if (o.ask === 'mode') { tapc(wrong ? (o.ans - d.lo + 1) % 6 : o.ans - d.lo); return; }
-      if (o.ask === 'median') { $('[data-md="' + (wrong ? (o.ans === d.lo ? d.lo + 1 : o.ans - 1) : o.ans) + '"]').click(); return; }
+      if (o.ask === 'median') { for (var g = 0; g < 30 && $('#p5mq').hidden; g++) { var lf = left(d, it._gone); tapc(g % 2 ? lf[lf.length - 1] : lf[0]); }   /* cross off from both ends until one is left */ $('[data-md="' + (wrong ? (o.ans === d.lo ? d.lo + 1 : o.ans - 1) : o.ans) + '"]').click(); return; }
       if (o.ask === 'range') { var Lr = list(d); tapc(Lr[0] - d.lo); tapc(Lr[Lr.length - 1] - d.lo); String(wrong ? o.ans + 1 : o.ans).split('').forEach(function (ch) { $('[data-k="' + ch + '"]').click(); }); $('[data-k="ck"]').click(); return; }
-      if (o.ask === 'taller') { o.cols.forEach(function (i) { tapc(i); }); if (wrong) tapc(o.cols[0] - 1); $('#p5done').click(); }
+      if (o.ask === 'taller') { o.cols.forEach(function (i) { tapc(i); }); if (wrong) tapc(o.v - d.lo); $('#p5done').click(); }
     };
     return it;
   };
   var shuf = function (a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; };
   var I = {
     make: function (d) { d = d || data({ n: [5, 8] }); var L = shuf(list(d));
-      return act({ ask: 'make', d: d, order: L, say: 'Put one X for each seedling.', short: 'make the plot of ' + L.length, pay: 'Every seedling has its X!',
+      return act({ ask: 'make', d: d, order: L, ans: d.c.map(function (k, i) { return k ? (d.lo + i) + ' cm: ' + k : ''; }).filter(Boolean).join(', '), say: 'Put one X for each seedling.', short: 'make the plot of ' + L.length, pay: 'Every seedling has its X!',
         why: 'One X over each height: ' + d.c.map(function (k, i) { return k ? (d.lo + i) + ' cm: ' + k : ''; }).filter(Boolean).join(', ') + '.' }); },
     mode: function (d) { d = d || data(); var m = modeOf(d);
       return act({ ask: 'mode', d: d, ans: m, say: 'Which height has the most seedlings?', short: 'mode', pay: 'The mode is ' + m + ' cm!',
