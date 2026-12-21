@@ -57,3 +57,28 @@
 | WS3-2-6 | `ws3-g-berries.webp` | 15 fruit stand | A small green paper carton full of fresh strawberries and blueberries. |
 | WS3-2-7 | `ws3-g-violin.webp` | 6 music room | A violin with its bow, lying at a slight angle. |
 | WS3-2-8 | `ws3-g-lamp-lit.webp` | 4 street at dusk | The top of an old iron street lamp, glowing warm yellow, with a soft halo of light. |
+
+## Order WS3-3: Level 3 Word Study, growing pieces for 5 scenes (16 pictures)
+
+**Why (fresh review `docs/v2-all/reviews/ws3-g3-r1.json`, 2026-12-21):** in units 2, 16, 17, 21 and 27 the scene grows by the same one or two pieces repeated eight times, with no link to the words ("feel" 3). These pieces are the unit's own words or the place's own things, so the place fills with what he spells. **Status: SENT 2026-12-21 by session_018i8rBvbTFErWYRpi4WkiFq, subject "Picture order WS3-3: Level 3 Word Study growing pieces (16 pictures)".**
+
+**Each:** 800 x 800, transparent background, one object filling most of the square, the same warm watercolor storybook look as `ws3-g-paintcan.webp` (attached). No people, no words or letters.
+
+| # | File name (art/pics/) | For | Prompt |
+|---|---|---|---|
+| WS3-3-01 | `ws3-g-plane.webp` | 2 paint shop | A small wooden toy airplane painted sky blue, seen from the side. |
+| WS3-3-02 | `ws3-g-crate.webp` | 2 paint shop | A small wooden crate with three paint brushes and a roller in it. |
+| WS3-3-03 | `ws3-g-rainbow-jar.webp` | 2 paint shop | A row of five small open paint jars in rainbow colors. |
+| WS3-3-04 | `ws3-g-baseball.webp` | 16 ball field | A baseball and a wooden bat lying crossed. |
+| WS3-3-05 | `ws3-g-mitt.webp` | 16 ball field | A brown leather baseball mitt. |
+| WS3-3-06 | `ws3-g-fishing-rod.webp` | 16 ball field | A simple fishing rod with a red and white float. |
+| WS3-3-07 | `ws3-g-jump-rope.webp` | 16 ball field | A jump rope with wooden handles, loosely coiled. |
+| WS3-3-08 | `ws3-g-swim-ring.webp` | 17 pool | A red and white swim ring. |
+| WS3-3-09 | `ws3-g-kickboard.webp` | 17 pool | A blue foam kickboard. |
+| WS3-3-10 | `ws3-g-towel.webp` | 17 pool | A folded striped beach towel. |
+| WS3-3-11 | `ws3-g-lunchbox.webp` | 21 bus | A green metal lunch box with a handle. |
+| WS3-3-12 | `ws3-g-backpack.webp` | 21 bus | A navy school backpack. |
+| WS3-3-13 | `ws3-g-sailboat.webp` | 27 seashore | A small sailboat with a white sail on calm water. |
+| WS3-3-14 | `ws3-g-seaweed.webp` | 27 seashore | A clump of green seaweed on a wet rock. |
+| WS3-3-15 | `ws3-g-raincoat.webp` | 27 seashore | A yellow raincoat on a wooden peg. |
+| WS3-3-16 | `ws3-g-teapot.webp` | 27 seashore | A round blue teapot on a small picnic blanket corner. |

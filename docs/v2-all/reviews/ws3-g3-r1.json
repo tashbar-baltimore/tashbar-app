@@ -1,0 +1,311 @@
+{
+ "reviewer": "fresh, did not write it",
+ "date": "2026-12-21",
+ "units": {
+  "ws1": {
+   "answers": 4,
+   "words": 4,
+   "feel": 4,
+   "pair": 4,
+   "pics": 5,
+   "must": [],
+   "small": [
+    "Hook title \"Bins\" label is vague; fine for a child."
+   ]
+  },
+  "ws2": {
+   "answers": 4,
+   "words": 4,
+   "feel": 3,
+   "pair": 4,
+   "pics": 4,
+   "must": [
+    "Scene grows by 8 IDENTICAL paint-can pieces (ws3-g-paintcan x8) on a shelf. Nothing in it is about long a, so it is a counter, not a meaningful growing scene. Use 8 different things or a story that builds (e.g. paint a fence in steps)."
+   ],
+   "small": []
+  },
+  "ws3": {
+   "answers": 4,
+   "words": 3,
+   "feel": 4,
+   "pair": 4,
+   "pics": 4,
+   "must": [
+    "Teach 1 closing line: \"Beach has ea. Learn which one.\" - \"Learn which one\" is unclear to a Grade 3 reader. Say: \"Beach has ea. Look at the word. Remember it.\""
+   ],
+   "small": [
+    "Hook uses puppy; fine."
+   ]
+  },
+  "ws4": {
+   "answers": 4,
+   "words": 4,
+   "feel": 4,
+   "pair": 4,
+   "pics": 4,
+   "must": [],
+   "small": [
+    "Teach covers igh, y, ie but never i_e (slide, prize) or single i (behind); both appear in practice."
+   ]
+  },
+  "ws5": {
+   "answers": 4,
+   "words": 4,
+   "feel": 4,
+   "pair": 4,
+   "pics": 4,
+   "must": [],
+   "small": []
+  },
+  "ws6": {
+   "answers": 4,
+   "words": 4,
+   "feel": 4,
+   "pair": 4,
+   "pics": 4,
+   "must": [],
+   "small": [
+    "Skill \"I can spell oo four ways\" - only the sound is meant, but the group named \"oo\" is also one of the four ways. Say \"the oo sound\"."
+   ]
+  },
+  "ws7": {
+   "answers": 4,
+   "words": 4,
+   "feel": 4,
+   "pair": 4,
+   "pics": 4,
+   "must": [],
+   "small": []
+  },
+  "ws8": {
+   "answers": 4,
+   "words": 4,
+   "feel": 4,
+   "pair": 4,
+   "pics": 4,
+   "must": [],
+   "small": []
+  },
+  "ws9": {
+   "answers": 4,
+   "words": 4,
+   "feel": 4,
+   "pair": 4,
+   "pics": 4,
+   "must": [],
+   "small": [
+    "Teach shows kn, wr, mb but not gn, yet gnaw is in the words."
+   ]
+  },
+  "ws10": {
+   "answers": 4,
+   "words": 4,
+   "feel": 4,
+   "pair": 4,
+   "pics": 4,
+   "must": [],
+   "small": []
+  },
+  "ws11": {
+   "answers": 4,
+   "words": 4,
+   "feel": 4,
+   "pair": 4,
+   "pics": 4,
+   "must": [],
+   "small": [
+    "Teach notes for er: \"f.\" \"er.\" \"n.\" say nothing; add what to listen for."
+   ]
+  },
+  "ws12": {
+   "answers": 4,
+   "words": 4,
+   "feel": 4,
+   "pair": 4,
+   "pics": 4,
+   "must": [],
+   "small": [
+    "Teach notes say \"then a vowel comes next\" - vowel idea is assumed."
+   ]
+  },
+  "ws13": {
+   "answers": 4,
+   "words": 3,
+   "feel": 4,
+   "pair": 4,
+   "pics": 4,
+   "must": [
+    "Teach 3 note: \"a before l says this sound.\" - \"this sound\" points at nothing. Say \"a before l sounds like aw: tall, salt.\""
+   ],
+   "small": []
+  },
+  "ws14": {
+   "answers": 2,
+   "words": 4,
+   "feel": 4,
+   "pair": 4,
+   "pics": 4,
+   "must": [
+    "CLUE for glasses: \"more than one cup made of glass\" but the sentence is \"Zaidy wears ___ to read.\" (eyeglasses). The clue points at a different thing than the sentence. Change clue to \"what you wear to see better\" (or drop the clue)."
+   ],
+   "small": []
+  },
+  "ws15": {
+   "answers": 4,
+   "words": 4,
+   "feel": 4,
+   "pair": 4,
+   "pics": 4,
+   "must": [],
+   "small": [
+    "Done screen (phone) shows the empty fruit stand: none of the grown fruit is shown."
+   ]
+  },
+  "ws16": {
+   "answers": 4,
+   "words": 4,
+   "feel": 3,
+   "pair": 4,
+   "pics": 4,
+   "must": [
+    "Scene grows with medal/cap alternating x8 on a board; tiny, no story, not linked to -ed/-ing. Give pieces that build one thing the boy can see."
+   ],
+   "small": [
+    "Group name \"-ed is a new beat\": \"beat\" is only explained by rest-ed; say \"-ed adds a part: rest-ed\"."
+   ]
+  },
+  "ws17": {
+   "answers": 4,
+   "words": 4,
+   "feel": 3,
+   "pair": 4,
+   "pics": 4,
+   "must": [
+    "8 identical goggles pieces in the pool; counter only, and the letter box sits on the pool lanes where the pieces land (see grow.png)."
+   ],
+   "small": []
+  },
+  "ws18": {
+   "answers": 4,
+   "words": 4,
+   "feel": 4,
+   "pair": 4,
+   "pics": 4,
+   "must": [],
+   "small": [
+    "Letter box overlaps the bakery counter pieces in grow.png; check it does not cover bun/pretzel."
+   ]
+  },
+  "ws19": {
+   "answers": 4,
+   "words": 3,
+   "feel": 4,
+   "pair": 4,
+   "pics": 4,
+   "must": [
+    "Teach 3 note: \"ing: keep the y! No i next to i.\" - unclear. Say \"ing already has an i, so keep the y: carrying.\""
+   ],
+   "small": [
+    "\"We stayed home on Sunday\" - use Shabbos or another day for this school."
+   ]
+  },
+  "ws20": {
+   "answers": 4,
+   "words": 4,
+   "feel": 4,
+   "pair": 4,
+   "pics": 4,
+   "must": [],
+   "small": []
+  },
+  "ws21": {
+   "answers": 4,
+   "words": 4,
+   "feel": 3,
+   "pair": 4,
+   "pics": 4,
+   "must": [
+    "Scene grows with cap/bag alternating x8 on the bus seats; no link to apostrophes; box overlaps pieces in grow.png."
+   ],
+   "small": []
+  },
+  "ws22": {
+   "answers": 3,
+   "words": 4,
+   "feel": 4,
+   "pair": 4,
+   "pics": 4,
+   "must": [
+    "Sort bins read \"un- (not)\" and \"dis- (not)\": two bins with the same meaning, and undo/unpack are not \"not\" (teach itself says \"not, or the other way\"). A boy cannot sort by meaning. Label un- \"the other way\" and keep dis- \"not\"."
+   ],
+   "small": [
+    "Sort items \"? do\" and \"? pack\" fit both un/re (undo/redo, unpack/repack); they rely on the audio only."
+   ]
+  },
+  "ws23": {
+   "answers": 4,
+   "words": 4,
+   "feel": 4,
+   "pair": 4,
+   "pics": 4,
+   "must": [],
+   "small": []
+  },
+  "ws24": {
+   "answers": 4,
+   "words": 4,
+   "feel": 4,
+   "pair": 4,
+   "pics": 4,
+   "must": [],
+   "small": []
+  },
+  "ws25": {
+   "answers": 4,
+   "words": 3,
+   "feel": 4,
+   "pair": 4,
+   "pics": 4,
+   "must": [
+    "Skill line shown on the first screen: \"I can split a word between two consonants.\" \"Consonants\" is not taught with a picture. Say \"between two letters that are not a, e, i, o, u\" or \"between the two middle letters\"."
+   ],
+   "small": []
+  },
+  "ws26": {
+   "answers": 4,
+   "words": 4,
+   "feel": 4,
+   "pair": 4,
+   "pics": 4,
+   "must": [],
+   "small": [
+    "RHY has only 2 rows (others 3)."
+   ]
+  },
+  "ws27": {
+   "answers": 4,
+   "words": 3,
+   "feel": 3,
+   "pair": 3,
+   "pics": 4,
+   "must": [
+    "Skill: \"I can keep a vowel team or an r team in one part.\" \"Vowel team\" and \"r team\" are grown-up terms not taught with a picture. Say \"letters that work together: ai, oa, ar, or\".",
+    "Scene grows with surf/dock alternating x8, no link to the rule.",
+    "Game level G3U27 is 12 read, 5 spell, 10 fit, 2 rhyme: never asks the boy to keep a team in one part (cut), so it does not practise the lesson act."
+   ],
+   "small": []
+  },
+  "ws28": {
+   "answers": 4,
+   "words": 3,
+   "feel": 4,
+   "pair": 4,
+   "pics": 4,
+   "must": [
+    "Skill line: \"I can split a word before the last consonant and le.\" \"Consonant\" untaught. Say \"I can split a word before the last letter and le\" or show with candle: can | dle."
+   ],
+   "small": []
+  }
+ },
+ "overall": "All 28 lessons have correct answer keys in the data I read apart from ws14 (clue for glasses) and ws22 (bin labels). The stage is Khan-Kids-like and the lesson act (build the word from letters, fix a part, sort) is the skill. Passes (every score 4+): 21 units. Under 4: ws2 feel, ws3 words, ws13 words, ws14 answers, ws16 feel, ws17 feel, ws19 words, ws21 feel, ws22 answers, ws25 words, ws27 words/feel/pair, ws28 words. Across all units: the Done screen shows the scene as a small thumbnail WITHOUT the grown pieces (ws8, ws15, ws22 shots; empty stand on phone), so the payoff of growing is lost; and the growing pieces are tiny. Show the full grown scene on Done. Not reviewed: every screen of all 28 (I saw units 8, 15, 22 screens, all 28 scenes in grow.png, all 28 data files, and game bank rules); other answers were checked from the data only."
+}

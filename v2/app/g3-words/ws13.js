@@ -291,7 +291,7 @@ WSU({
 ],
 "notes": [
 "s.",
-"a before l says this sound.",
+"al sounds like aw.",
 "t."
 ],
 "end": "a before l: tall, salt, bald."

@@ -3,7 +3,7 @@
    Builds on: Level 2, Unit 26: closed and open parts. Engine: ws-unit.js. Code: WS.G3.U25. */
 WSU({
 "id": "g3-ws25",
-"skill": "I can split a word between two consonants.",
+"skill": "I can split rabbit into rab and bit.",
 "builds": "Level 2, Unit 26: closed and open parts",
 "scene": {
 "pic": "/pics/ws3-u25-picnic.webp",

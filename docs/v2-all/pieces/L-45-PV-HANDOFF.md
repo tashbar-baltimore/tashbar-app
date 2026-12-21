@@ -27,3 +27,7 @@ Spec: `docs/v2-all/MATH-FINISH-PROMPT.md` section 4 (lesson shape 1b of `docs/TE
 ## Checks
 - `node docs/v2-all/program/mistakes.js -v g4-math/pv5a g4-math/pv5b g4-math/pv5c g4-math/pv5d`
 - Play: a script calling `require('v2/tests/g2-math-pv.js')(browser)` with `G2ONLY=g4-math/pv5a` (add `G2FAILB=1` for the reteach, `G2SHOTS=<dir>` for pictures).
+
+## Next job: L-45-WE (word5, expr5), same session
+- word5 BUILT 2026-12-21: on the trip picture (core-math-ops0505-today) he taps the waiting line to fill one van (bag, team, row) at a time, sees the full ones and the left over, then answers what the story asks (one more / only full / the left over). Boys = Midbar Dash cast cells (dash-act-*-3, waving), rolls = kabc-pic-bun. Watch me 27 boys / 6 a van = 5 vans; Watch me 45 rolls / 7 a bag = 6 full, 3 left; short try 6 and check 6 all acts (check has "4 vans" for the boys left at home); own reteach (count by the van size). mistakes 0, Done at 1366 and 390.
+- NEXT: expr5 (expressions with ( )), then a fresh review of word5 + expr5.

@@ -132,7 +132,7 @@ WSU({
 "CLUE": {
 "benches": "long seats in the park",
 "lunches": "more than one midday meal",
-"glasses": "more than one cup made of glass",
+"glasses": "what you wear to see better",
 "foxes": "more than one fox",
 "classes": "more than one group of boys in school"
 },
