@@ -14,4 +14,4 @@ The game works without these today (plain unit tiles, no keepsakes); they make i
 | 4 | cc-keepsakes.webp | the map, one keepsake per stop, 9 small objects in one row, 2304x256, transparent background | Painted sheet of 9 small objects side by side, evenly spaced, each about the same size, transparent background: a pine cone, a small wooden treehouse key on a string, a smooth lake stone, a red apple, a striped paper pennant on a stick (no writing), a sea shell, a small coil of rope, a brass bell, a tiny red toy cable car. No text, letters or numbers. | TO SEND |
 
 Voice (item 9, not a picture): Rebbe Adler's spoken lines ("Good! Next job.", "Look again.", "The car is coming!", "We made it!") need a
-recorded voice; until then the game reads its lines with the device voice. HOS QUESTION: is there a voice we may record for Rebbe Adler?
+recorded voice; until then the game reads its lines with the device voice. Answer (2026-12-21): no voices are made yet; they come in a few days. Do not order a voice now; place Rebbe's lines when the voices arrive.
