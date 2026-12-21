@@ -5,7 +5,8 @@
    The world never judges: the game tells it what happened (commit(lane, ok, rightLane, fast)).
    Pictures and models named here (so v2/build.js copies them): /pics/game-tex-water.webp /pics/game-tex-meadow.webp
    /pics/game-tex-gravel.webp /pics/game-tex-rope.webp /pics/game-tex-planks.webp /pics/game-tex-bark.webp /pics/game-tex-sand.webp
-   /pics/game-tex-lacquer.webp /models/game-boat-3.glb /pics/kkriyah-torah.webp /models/game-pine-2.glb /models/game-rock-2.glb /models/game-peak-2.glb
+   /pics/game-tex-lacquer.webp /pics/game-river-tex-buoy.webp /pics/game-river-pano-day.webp /pics/game-river-cargo-wood.webp
+   /pics/game-river-cargo-oil.webp /pics/game-river-cargo-books.webp /models/game-boat-3.glb /pics/kkriyah-torah.webp /models/game-pine-2.glb /models/game-rock-2.glb /models/game-peak-2.glb
    /models/game-lantern-2.glb */
 if (document.fonts && document.fonts.load) document.fonts.load('900 40px Andika');
 import * as THREE from '../../lib/three.module.min.js';
@@ -40,7 +41,7 @@ export async function createWorld(canvas) {
   const texL = new THREE.TextureLoader();
   function tex(u, rx, ry) { const t = texL.load(u); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy()); if (rx) t.repeat.set(rx, ry || rx); return t; }
   const T = { water: tex('/pics/game-tex-water.webp', 4, 30), meadow: tex('/pics/game-tex-meadow.webp'), gravel: tex('/pics/game-tex-gravel.webp'), rope: tex('/pics/game-tex-rope.webp', 30, 1),
-    planks: tex('/pics/game-tex-planks.webp'), bark: tex('/pics/game-tex-bark.webp', 1, 3), sand: tex('/pics/game-tex-sand.webp', 2, 2), lacquer: tex('/pics/game-tex-lacquer.webp') };
+    planks: tex('/pics/game-tex-planks.webp'), bark: tex('/pics/game-tex-bark.webp', 1, 3), sand: tex('/pics/game-tex-sand.webp', 2, 2), lacquer: tex('/pics/game-tex-lacquer.webp'), buoy: tex('/pics/game-river-tex-buoy.webp') };
 
   /* ---------- sky and light ---------- */
   const skyU = { top: { value: new THREE.Color() }, hor: { value: new THREE.Color() }, glow: { value: new THREE.Color() }, sunDir: { value: new THREE.Vector3(0.35, 0.3, -1).normalize() } };
@@ -48,6 +49,10 @@ export async function createWorld(canvas) {
     vertexShader: 'varying vec3 vP; void main(){ vP = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }',
     fragmentShader: 'uniform vec3 top; uniform vec3 hor; uniform vec3 glow; uniform vec3 sunDir; varying vec3 vP; void main(){ float h = max(vP.y, 0.0); vec3 c = mix(hor, top, pow(h, 0.55)); float s = max(dot(vP, sunDir), 0.0); c += glow * (pow(s, 60.0) * 0.9 + pow(s, 6.0) * 0.18); if (vP.y < 0.0) c = hor; gl_FragColor = vec4(c, 1.0); }' }));
   sky.renderOrder = -10; scene.add(sky);
+  /* the far hills (GAME-RIVER-1 item 6): a painted strip all round the horizon, behind the peaks, its sky clear so the sky shows through */
+  { const pt = texL.load('/pics/game-river-pano-day.webp'); pt.colorSpace = THREE.SRGBColorSpace; pt.wrapS = THREE.RepeatWrapping; pt.repeat.set(6, 1);
+    const pano = new THREE.Mesh(new THREE.CylinderGeometry(800, 800, 160, 64, 1, true), new THREE.MeshBasicMaterial({ map: pt, transparent: true, side: THREE.BackSide, depthWrite: false, fog: false }));
+    pano.position.y = 50; pano.renderOrder = -9; scene.add(pano); }
   const hemi = new THREE.HemisphereLight(0xe4efff, 0x8a9a6a, 1); scene.add(hemi);
   const sun = new THREE.DirectionalLight(0xffffff, 2); sun.position.set(30, 50, -40); scene.add(sun);
   scene.fog = new THREE.Fog(0xcfe2ea, 50, 320);
@@ -156,15 +161,12 @@ export async function createWorld(canvas) {
   { const bb = new THREE.Box3().setFromObject(boat), t = texL.load('/pics/kkriyah-torah.webp'); t.colorSpace = THREE.SRGBColorSpace;
     const torah = cargoSt.torah = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, transparent: true })); torah.scale.set(1.5, 1.5, 1);
     torah.position.set(0, bb.min.y + (bb.max.y - bb.min.y) * 0.42 + 0.55, bb.max.z - 0.75); torah.center.set(0.5, 0.1); boatRoot.add(torah);
-    /* chapter 2: the wood for the new aron, a stack of planks on the deck */
-    const wood = cargoSt.wood = new THREE.Group(); [0, 1, 2].forEach(k => { const p = new THREE.Mesh(new THREE.BoxGeometry(1.5, 0.16, 0.34), new THREE.MeshStandardMaterial({ map: T.planks, color: 0xd9a066 })); p.position.set(0, k * 0.17, (k - 1) * 0.36); wood.add(p); });
-    wood.position.set(0, bb.min.y + (bb.max.y - bb.min.y) * 0.42 + 0.6, bb.max.z - 0.75); wood.visible = false; boatRoot.add(wood);
-    /* chapter 3: barrels of olive oil for the shul's lamps (a stand-in until the GAME-RIVER-2 picture comes) */
-    const oil = cargoSt.oil = new THREE.Group(); [-0.42, 0.42].forEach(x => { const b = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.3, 0.62, 14), new THREE.MeshStandardMaterial({ map: T.planks, color: 0xb57a45 })); b.position.set(x, 0.31, 0); oil.add(b); [0.1, 0.52].forEach(y => { const h = new THREE.Mesh(new THREE.TorusGeometry(0.305, 0.025, 6, 18), new THREE.MeshStandardMaterial({ color: 0x3a3a3a })); h.rotation.x = Math.PI / 2; h.position.set(x, y, 0); oil.add(h); }); });
-    oil.position.copy(wood.position); oil.visible = false; boatRoot.add(oil);
-    /* chapter 4: boxes of new sefarim for the shul (a stand-in until the GAME-RIVER-2 picture comes) */
-    const books = cargoSt.books = new THREE.Group(); [0x7a2e2e, 0x2e4a7a, 0x6a5a2e].forEach((c, k) => { const b = new THREE.Mesh(new THREE.BoxGeometry(0.9 - k * 0.12, 0.3, 0.6 - k * 0.06), new THREE.MeshStandardMaterial({ color: c })); b.position.set((k - 1) * 0.08, k * 0.31 + 0.15, 0); books.add(b); });
-    books.position.copy(wood.position); books.visible = false; boatRoot.add(books); }
+    /* chapters 2-4: the wood for the new aron, barrels of olive oil for the lamps, crates of new sefarim (the GAME-RIVER-2 cut-outs) */
+    const at = torah.position.clone();
+    [['wood', '/pics/game-river-cargo-wood.webp'], ['oil', '/pics/game-river-cargo-oil.webp'], ['books', '/pics/game-river-cargo-books.webp']].forEach(([k, u]) => {
+      const tx = texL.load(u); tx.colorSpace = THREE.SRGBColorSpace;
+      const sp = cargoSt[k] = new THREE.Sprite(new THREE.SpriteMaterial({ map: tx, transparent: true })); sp.scale.set(1.7, 1.7, 1); sp.center.set(0.5, 0.1);
+      sp.position.copy(at); sp.visible = false; boatRoot.add(sp); }); }
   /* the wake: foam drops behind and beside the boat */
   const NW = 160, wakeG = new THREE.BufferGeometry(), wakeP = new Float32Array(NW * 3), wakeV = []; for (let i = 0; i < NW; i++) wakeV.push({ x: 0, y: -5, z: 0, vx: 0, vz: 0, life: 0 });
   wakeG.setAttribute('position', new THREE.BufferAttribute(wakeP, 3));
@@ -199,7 +201,7 @@ export async function createWorld(canvas) {
   }
   const ropeMat = new THREE.MeshStandardMaterial({ map: T.rope, color: 0xd9b98a, roughness: 0.9, transparent: true });
   const archMat = new THREE.MeshStandardMaterial({ color: 0xffc23a, emissive: 0x6a4200, roughness: 0.4 });
-  const corkMat = new THREE.MeshStandardMaterial({ map: T.lacquer, color: 0xd8442e, roughness: 0.6, transparent: true });
+  const corkMat = new THREE.MeshStandardMaterial({ map: T.buoy, color: 0xffffff, roughness: 0.6, transparent: true });   /* the painted river float (GAME-RIVER-1 item 8) */
   const floatMat = new THREE.MeshStandardMaterial({ map: T.planks, color: 0xffffff, roughness: 0.8, transparent: true });
   const lanTpl = lanS ? fit(lanS, 1.9) : null;
   /* the people of the river (painted cut-outs from art/, RULES 17): one stands on the bank at each rope and cheers a right channel */
