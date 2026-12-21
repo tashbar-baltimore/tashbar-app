@@ -8,7 +8,7 @@ id: 'g4-ws2', say: { ache: 'a · ch (here ch says /k/) + silent e (it makes a sa
 groups: [
  { blank: 'a(?<k>[^aeiou]+)e$', bin: 'a_e', tap: 'a and silent e', words: ['pale', 'slate', 'face', 'ache', 'gate'] },
  { blank: 'ai|ay', bin: 'ai, ay', tap: 'ai or ay', words: ['rail', 'drain', 'paint', 'clay', 'tray'] },
- { blank: 'eigh|ey$|a(?=j)', bin: 'eigh, ey, a', tap: 'eigh, ey, or a alone', words: ['eight', 'weigh', 'they', 'obey', 'major'] }
+ { blank: 'eigh|ey$|a(?=j)', bin: 'eigh, ey, a', tap: 'eigh, ey, or a', words: ['eight', 'weigh', 'they', 'obey', 'major'] }
 ],
 SENT: {
  pale: 'He looked ___ when he was sick.', slate: 'The roof is made of gray ___.', face: 'Wash your ___ and hands.', ache: 'My legs ___ after the long hike.', gate: 'Close the ___ so the dog stays in.',
@@ -21,9 +21,15 @@ warm: [ ['build', 'Let’s build a sukkah.'], ['gym', 'We play ball in the gym.'
 review: [ ['wealth', 'Torah is worth more than wealth.'], ['shelf', 'Put it on the shelf.'] ],
 heart: [ ['great', 'What a great day!'], ['straight', 'Stand up straight.'], ['break', 'Don’t break the cup.'] ],
 sortSay: 'Sort by the long a spelling.', sortHint: 'Tap 🔊. Is it a_e, ai, ay, eigh or ey?',
+/* THE SCENE (WS4, order WS4-1 #2, arrived 2026-12-21): the yeshiva office. He puts each word in the top cubby of its long a spelling and writes each word on the brass plates of the bottom row. What grows: the pictures of the words come in. */
+scene: { pic: '/pics/ws4-sc-mail-cubbies.webp', alt: 'A yeshiva office: a rebbe with envelopes and a boy by six empty mail cubbies',
+ places: [ { x: 50.5, y: 22, w: 17, h: 22 }, { x: 69.5, y: 22, w: 17, h: 22 }, { x: 88, y: 22, w: 17, h: 22 } ],
+ at: { x: 69, y: 50, w: 52 },
+ grows: { pieces: ['/pics/ws-w-gate.webp', '/pics/ws-w-rail.webp', '/pics/ws-w-clay.webp', '/pics/ws-w-tray.webp'], size: 7, n: 10, path: [[34, 92], [58, 92], 0] } },
+today: 'Long a has many spellings.',
 guide: '/pics/core-c45-avrumi-guide.webp',
 cast: [ { name: 'Binyamin', pic: '/pics/core-c45-cast-binyamin.webp' }, { name: 'Tzvi Hirsch', pic: '/pics/ws4-pose-tzvi-worried.webp' }, { name: 'Dovid', pic: '/pics/ws4-pose-dovid-cheer.webp' } ],
-hook: { label: 'Eight cars', title: 'Long a, many ways.', pic: '/pics/b-and-o-steam-locomotive.webp', alt: 'An old steam train engine on rails',
+hook: { label: 'Eight cars', title: 'Long a, many ways.', pic: '/pics/ws4-sc-mail-cubbies.webp', alt: 'A rebbe and a boy by six empty mail cubbies',
  pair: [ { text: 'The train had <b>eight</b> cars.', pic: '/pics/ws-w-train.webp', alt: 'A red steam train engine' },
          { text: 'Hold on to the <b>rail</b>.', pic: '/pics/ws-w-rail.webp', alt: 'A wooden stair rail along a few steps' } ],
  point: 'Eight and rail both say long a. Long a can be spelled eigh, ai, ay or a_e.' },

@@ -25,16 +25,15 @@ RHY: [ ['spell', ['bell', 'shell'], ['bill', 'band']], ['hand', ['band', 'sand']
 warm: [ ['spring', 'Flowers grow in the spring.'], ['catch', 'Catch the ball.'] ],
 review: [ ['black', 'The night was black.'], ['stuck', 'The door is stuck.'] ],
 heart: [ ['friend', 'Chaim is my friend.'], ['said', 'Rebbi said to sit.'], ['again', 'Read it again.'] ],
-/* THE SCENE (WS4, 2026-12-20): the shul library in Elul. He shelves each word on the shelf of its vowel sound, and writes each word
-   on the spine of the top book on the table. WAITING FOR ART: ws-bg-library stands in until ws4-sc-shul-library (order WS4-1 #1) arrives;
-   then only pic, alt, places and at change. What grows: the pictures of the words he spelled come into the room. */
-scene: { pic: '/pics/ws-bg-library.webp', alt: 'A quiet shul library: a tall bookcase, a table with a stack of seforim, a sunny window',
- places: [ { x: 17, y: 80, w: 31, h: 22 }, { x: 50, y: 80, w: 31, h: 22 }, { x: 83, y: 80, w: 31, h: 22 } ],
- at: { x: 32, y: 38, w: 58 },
- grows: { pieces: ['/pics/ws-w-shelf.webp', '/pics/ws-w-bell.webp', '/pics/ws-w-mill.webp', '/pics/ws-w-dock.webp', '/pics/ws-w-plum.webp'], size: 9, n: 12, path: [[6, 52], [40, 52], 0] } },
+/* THE SCENE (WS4, order WS4-1 #1, arrived 2026-12-21): the shul library in Elul. He puts each word on the shelf of its vowel sound and writes each word on the cabinet under the shelves. What grows: the pictures of the words come in. */
+scene: { pic: '/pics/ws4-sc-shul-library.webp', alt: 'A shul library: a boy on a step stool looks up at a tall bookcase with three empty shelves',
+ places: [ { x: 52, y: 17, w: 44, h: 15 }, { x: 52, y: 36, w: 44, h: 13 }, { x: 52, y: 55, w: 44, h: 13 } ],
+ at: { x: 52, y: 70, w: 34 },
+ grows: { pieces: ['/pics/ws-w-shelf.webp', '/pics/ws-w-bell.webp', '/pics/ws-w-mill.webp', '/pics/ws-w-dock.webp', '/pics/ws-w-plum.webp'], size: 7, n: 10, path: [[34, 95], [62, 95], 0] } },
+today: 'Hear the short vowel. Spell it.',
 guide: '/pics/core-c45-avrumi-guide.webp',
 sortSay: 'Put each word on its shelf.', sortHint: 'Say the word. Listen to the vowel sound.',
-hook: { label: 'The shul library', title: 'Short i, a new way.', pic: '/pics/ws-bg-library.webp', alt: 'A quiet shul library with a tall bookcase',
+hook: { label: 'The shul library', title: 'Short i, a new way.', pic: '/pics/ws4-sc-shul-library.webp', alt: 'A shul library with a tall bookcase and three empty shelves',
  pair: [ { text: 'We play ball in the <b>gym</b>.' },
          { text: 'Let’s <b>build</b> a sukkah.' } ],
  point: 'Gym and build both say short i, like pin. Short i can be spelled y or ui.' },

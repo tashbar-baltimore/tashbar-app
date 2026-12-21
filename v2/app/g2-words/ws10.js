@@ -184,11 +184,11 @@ WSU({
 "e"
 ],
 "notes": [
-"s. Write <b>s</b>.",
-"t. Write <b>t</b>.",
-"r. Write <b>r</b>. Three sounds: str!",
+"Write <b>s</b>.",
+"Write <b>t</b>.",
+"Write <b>r</b>. Three sounds: str!",
 "Long i. Write <b>i</b>.",
-"p. Write <b>p</b>.",
+"Write <b>p</b>.",
 "Add a silent <b>e</b>."
 ],
 "end": "The str is a three-letter blend: stripe."
@@ -203,10 +203,10 @@ WSU({
 "b"
 ],
 "notes": [
-"sh. Two letters, one sound. Write <b>sh</b>.",
-"r. Write <b>r</b>.",
+"You hear sh. Two letters, one sound. Write <b>sh</b>.",
+"Write <b>r</b>.",
 "Short u. Write <b>u</b>.",
-"b. Write <b>b</b>."
+"Write <b>b</b>."
 ],
 "end": "It is sh + r: shrub."
 },
@@ -221,9 +221,9 @@ WSU({
 "tch"
 ],
 "notes": [
-"s. Write <b>s</b>.",
-"k. Write <b>c</b>.",
-"r. Write <b>r</b>.",
+"Write <b>s</b>.",
+"You hear k. Write <b>c</b>.",
+"Write <b>r</b>.",
 "Short a. Write <b>a</b>.",
 "Short a, e, i, o or u, then ch? Here it is <b>tch</b>."
 ],

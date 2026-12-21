@@ -4,7 +4,7 @@
    New rule: three consonants together at the start, and you hear every one: scr, str, spr, spl, shr, thr (sh and th count as one sound).
    Builds on: Unit 7 (digraphs); Grade 2 Unit 10. Engine: ../g2-words/ws-unit.js. */
 WSU({
-id: 'g4-ws8', skill: 'I can spell scr, str, spr, spl, shr and thr.', builds: 'Unit 7: digraphs; Level 2 Unit 10: three-letter blends', teams: 'ie|ew|oa|ay',
+id: 'g4-ws8', skill: 'I can spell str, spr, scr and more.', builds: 'Unit 7: digraphs; Level 2 Unit 10: three-letter blends', teams: 'ie|ew|oa|ay',
 groups: [
  { blank: 'scr|str', bin: 'scr, str', tap: 'scr or str', words: ['script', 'screw', 'straps', 'strand'] },
  { blank: 'spr|spl', bin: 'spr, spl', tap: 'spr or spl', words: ['sprang', 'spray', 'splash', 'split'] },
@@ -44,5 +44,5 @@ par: { who: 'Yehuda', pic: '/pics/brown-rushing-river.webp', alt: 'A rushing riv
 oops: { say: 'Tzvi Hirsch spelled split as spit. Why is it wrong?', pic: '/pics/core-c45-cast-tzvi.webp', alt: 'Tzvi Hirsch',
  wrote: 'We <b>spit</b> the apple in two.', opts: ['He lost the l. Say all three: s, p, l.', 'split needs a silent e.', 'split has two t\u2019s.'], right: 0, n: 'spl',
  why: 'Say each sound: s \u00b7 p \u00b7 <b>l</b> \u00b7 i \u00b7 t: <b>split</b>.', pay: 'spl!', w: 'split' },
-done: { say: 'I can spell scr, str, spr, spl, shr, thr!', pic: '/pics/core-c45-p-spell.webp', alt: 'A spelling bee on a stage', home: 'Ask someone to read you 10 of the words. Spell each one.' }
+done: { say: 'I can spell str, spr, scr and more!', pic: '/pics/core-c45-p-spell.webp', alt: 'A spelling bee on a stage', home: 'Ask someone to read you 10 of the words. Spell each one.' }
 });

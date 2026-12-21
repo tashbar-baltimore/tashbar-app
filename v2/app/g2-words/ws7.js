@@ -183,9 +183,9 @@ WSU({
 "b"
 ],
 "notes": [
-"k. Write <b>c</b>.",
+"You hear k. Write <b>c</b>.",
 "Short u, like up. Write <b>u</b>.",
-"b. Write <b>b</b>."
+"Write <b>b</b>."
 ],
 "end": "Short u: cub."
 },
@@ -199,9 +199,9 @@ WSU({
 "e"
 ],
 "notes": [
-"m. Write <b>m</b>.",
+"Write <b>m</b>.",
 "The u says its name: /ū/. Write <b>u</b>.",
-"l. Write <b>l</b>.",
+"Write <b>l</b>.",
 "Add a silent <b>e</b>. It makes u say its name."
 ],
 "end": "Silent e: the u says its name: mule."
@@ -216,9 +216,9 @@ WSU({
 "t"
 ],
 "notes": [
-"m. Write <b>m</b>.",
+"Write <b>m</b>.",
 "Short u. Write <b>u</b>.",
-"s. Write <b>s</b>.",
+"Write <b>s</b>.",
 "t right after it. Write <b>t</b>. A blend!"
 ],
 "end": "It ends with st: must."

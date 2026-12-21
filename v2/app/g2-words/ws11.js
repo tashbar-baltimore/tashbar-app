@@ -184,9 +184,9 @@ WSU({
 "l"
 ],
 "notes": [
-"n. Write <b>n</b>.",
+"Write <b>n</b>.",
 "Long a in the middle? Often <b>ai</b>.",
-"l. Write <b>l</b>."
+"Write <b>l</b>."
 ],
 "end": "The ai is often in the middle: nail. The ay is often at the end: hay."
 },
@@ -199,8 +199,8 @@ WSU({
 "ay"
 ],
 "notes": [
-"s. Write <b>s</b>.",
-"t. Write <b>t</b>.",
+"Write <b>s</b>.",
+"Write <b>t</b>.",
 "Long a at the end? Most often <b>ay</b>."
 ],
 "end": "Long a at the end is most often ay: stay."
@@ -213,7 +213,7 @@ WSU({
 "eigh"
 ],
 "notes": [
-"w. Write <b>w</b>.",
+"Write <b>w</b>.",
 "Long a here is spelled <b>eigh</b>. Learn it by heart."
 ],
 "end": "Weigh: long a spelled eigh."

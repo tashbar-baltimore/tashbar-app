@@ -202,7 +202,7 @@ WSU({
 "aw"
 ],
 "notes": [
-"p. Write <b>p</b>.",
+"Write <b>p</b>.",
 "aw at the end. In paw it is <b>aw</b>."
 ],
 "end": "At the end, aw is often aw: paw."
@@ -217,8 +217,8 @@ WSU({
 "e"
 ],
 "notes": [
-"s. Write <b>s</b>.",
-"aw. In sauce it is <b>au</b>.",
+"Write <b>s</b>.",
+"You hear aw. In sauce it is <b>au</b>.",
 "s again. This time write <b>c</b>.",
 "Add <b>e</b>. It makes the c say s."
 ],
@@ -233,9 +233,9 @@ WSU({
 "t"
 ],
 "notes": [
-"t. Write <b>t</b>.",
-"aw. In taught it is <b>augh</b>. The g and h are silent.",
-"t. Write <b>t</b>."
+"Write <b>t</b>.",
+"You hear aw. In taught it is <b>augh</b>. The g and h are silent.",
+"Write <b>t</b>."
 ],
 "end": "Taught has augh. Sought has ough."
 }

@@ -190,7 +190,7 @@ WSU({
 ],
 "notes": [
 "gar. ar: write <b>ar</b>.",
-"den. Short e. Write <b>den</b>."
+"You hear den. Short e. Write <b>den</b>."
 ],
 "end": "Keep ar in one part: gar · den."
 },
@@ -202,7 +202,7 @@ WSU({
 "ner"
 ],
 "notes": [
-"din. Short i. The n closes it.",
+"You hear din. Short i. The n closes it.",
 "ner. er at the end: <b>er</b>."
 ],
 "end": "er at the end is most often er."
@@ -215,8 +215,8 @@ WSU({
 "tor"
 ],
 "notes": [
-"doc. Short o. The c closes it.",
-"tor. Here er is <b>or</b>."
+"You hear doc. Short o. The c closes it.",
+"You hear tor. Here er is <b>or</b>."
 ],
 "end": "Doctor ends in or. Learn it."
 }

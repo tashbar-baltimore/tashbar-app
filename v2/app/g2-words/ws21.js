@@ -183,10 +183,10 @@ WSU({
 "d"
 ],
 "notes": [
-"k. Write <b>c</b>.",
-"l. Write <b>l</b>.",
-"ow. In cloud it is <b>ou</b>.",
-"d. Write <b>d</b>."
+"You hear k. Write <b>c</b>.",
+"Write <b>l</b>.",
+"You hear ow. In cloud it is <b>ou</b>.",
+"Write <b>d</b>."
 ],
 "end": "Before d or t, ow is often ou: cloud."
 },
@@ -200,10 +200,10 @@ WSU({
 "n"
 ],
 "notes": [
-"k. Write <b>c</b>.",
-"r. Write <b>r</b>.",
-"ow. In crown it is <b>ow</b>.",
-"n. Write <b>n</b>."
+"You hear k. Write <b>c</b>.",
+"Write <b>r</b>.",
+"You hear ow. In crown it is <b>ow</b>.",
+"Write <b>n</b>."
 ],
 "end": "Before n or l, ow is often ow: crown."
 },
@@ -216,9 +216,9 @@ WSU({
 "t"
 ],
 "notes": [
-"sh. Write <b>sh</b>.",
-"ow. In shout it is <b>ou</b>.",
-"t. Write <b>t</b>."
+"Write <b>sh</b>.",
+"You hear ow. In shout it is <b>ou</b>.",
+"Write <b>t</b>."
 ],
 "end": "In shout, ou says ow."
 }
