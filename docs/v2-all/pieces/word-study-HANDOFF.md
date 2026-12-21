@@ -74,3 +74,8 @@ I claimed K-R16..R20 at 04:05 (WS1 had been quiet since 21:45) and built them; W
 - Checks: mistakes k-read 46, g1-words 23: 0 found; all 46 K rungs + parts + ends played to Done at 1366 and 390: 96 oks, 0 fails (then r41, r44-46 again after the sentence fix: 0 fails).
 - Open: K-R21..R46 and G1-R22/23 have no game half (K ABC Units 5-14 are not built in 2.0); the K-R33 voice says letter names (that is the lesson).
 - NEXT: review 5 (fresh) of K-R33..R46; then Level 1 second review when WS7 adds the Snowline spelling step; Level 3 when WS3-1/WS3-2 pictures arrive.
+
+## Review 5 (K-R33..K-R46), fixed 2026-12-21
+- Every answer was right. Fixed: r33 teach shows a, b, c once each; sentence-order cards (r41, stories) have no big first letter and no dot, so he orders them by reading; r43 teaches and practises only sh, ch, th (shell, not the boat-like ship; 4 cards, all above Check); r44-r46 are now one connected little story each (no "cups").
+- Left for later (scores 3, not below): the scene does not grow with each right answer in the K maker; listen-only cards are all ear icons.
+- Grade 1 parts/ends stay on their own 18-question practice: Snowline has no level for READ.PHON.L02.03/04 in its Word Study map (the handoff test checks SNOW_WS only).

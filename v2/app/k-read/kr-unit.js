@@ -232,11 +232,12 @@
       return on({ kind: 'sort', say: 'Read each word. Put its picture on it.', bins: ws.map(wd), cards: shuffle(ws.map(function (w, i) { return [card(w), i]; })),
         why: ws.map(function (w) { return '<b>' + w + '</b>'; }).join(', ') + '.', short: 'Read ' + ws.join(', '), ansText: ws.join(', ') }); };
     /* sentences: word cards go on places 1, 2, 3, 4 (left to right) */
-    var SENTS = C.sents || [['I', 'see', 'cats'], ['We', 'see', 'ducks'], ['Eli', 'has', 'eggs'], ['I', 'like', 'fish'], ['Abba', 'has', 'pots'], ['We', 'like', 'cats']];   /* 3 words: one for each place on the scene */
+    var SENTS = C.sents || [['We', 'see', 'ducks'], ['The', 'hen', 'sat'], ['I', 'like', 'fish'], ['We', 'like', 'cats'], ['The', 'cat', 'naps'], ['We', 'see', 'eggs']];
+    var bare = function (w) { return /^(I|Eli|Abba|Shmuli)$/.test(w) ? w : w.toLowerCase(); };   /* no big first letter and no dot on the cards: he orders them by reading */   /* 3 words: one for each place on the scene */
     var sentOrder = function () { var t = pick(SENTS), last = t[t.length - 1];
       var lab = function (n) { return '<span class="krbin"><b>' + n + '</b>' + (n === 1 ? '<span class="krclap">👉</span>' : '') + '</span>'; };
       return on({ kind: 'sort', say: 'Make the sentence. Start on the left.', show: PIC[last] ? '<div class="krkey"><img src="' + PIC[last] + '" alt=""></div>' : '', hear: t.join(' ') + '.',
-        bins: t.map(function (w, j) { return lab(j + 1); }), cards: shuffle(t.map(function (w, j) { return ['<b class="krwd">' + w + (j === t.length - 1 ? '.' : '') + '</b>', j]; })),
+        bins: t.map(function (w, j) { return lab(j + 1); }), cards: shuffle(t.map(function (w, j) { return ['<b class="krwd">' + bare(w) + '</b>', j]; })),
         why: '<b>' + t.join(' ') + '.</b> A sentence starts with a big letter and ends with a dot.', short: t.join(' '), ansText: t.join(' ') }); };
     /* a sentence and its picture: two sentences, he reads them and puts each picture on its sentence */
     var sentPic = function () { var two2 = shuffle(SENTS.filter(function (t) { return PIC[t[t.length - 1]]; })).slice(0, 2);
@@ -249,8 +250,8 @@
       return on({ kind: 'sort', say: 'Read it. Is it a thing, or something you do?', bins: [lab(0), lab(1)], cards: cs.map(function (c) { return ['<b class="krwd">' + c[0] + '</b>', c[1]]; }),
         why: 'Things: <b>' + a.join(', ') + '</b>. Things you do: <b>' + b.join(', ') + '</b>.', short: 'Thing or do', ansText: a.join(', ') + ' | ' + b.join(', ') }); };
     /* sh, ch, th at the start */
-    var DIG = { sh: ['ship', 'shoe', 'shell'], ch: ['chair', 'cheese'], th: ['thumb'] };
-    var digSort = function () { var ks = ['sh', 'ch'], cs = []; ks.forEach(function (k, j) { shuffle(DIG[k]).slice(0, 2).forEach(function (w) { cs.push([w, j]); }); }); if (Math.random() < .5) { ks.push('th'); cs.push(['thumb', 2]); } cs = shuffle(cs);
+    var DIG = { sh: ['shoe', 'shell'], ch: ['chair', 'cheese'], th: ['thumb'] };
+    var digSort = function () { var ks = ['sh', 'ch'], cs = []; if (Math.random() < .5) ks.push('th'); ks.forEach(function (k, j) { shuffle(DIG[k]).slice(0, ks.length === 3 && k !== 'th' ? (j ? 1 : 2) : 2).forEach(function (w) { cs.push([w, j]); }); }); cs = shuffle(cs);   /* four cards: all fit above the Check button */
       return on({ kind: 'sort', say: 'Listen to the start. Put each one there.', bins: ks.map(wd), cards: cs.map(function (q) { return [card(q[0]), q[1]]; }),
         why: ks.map(function (k, j) { return '<b>' + k + '</b>: ' + cs.filter(function (q) { return q[1] === j; }).map(function (q) { return q[0]; }).join(', '); }).join('. ') + '.', short: 'sh, ch, th', ansText: ks.join('/') }); };
     /* little stories: he hears the story, then reads each sentence and puts its picture on it */
@@ -262,7 +263,7 @@
     var storyOrder = function () { var t = pick(STORY.filter(function (q) { return q[0].split(' ').length <= 3; }).concat(STORY.filter(function (q) { return q[0].split(' ').length === 4; }).slice(0, 1))), ws = t[0].replace(/\.$/, '').split(' '); return sentOrderOf(ws, t[1]); };
     var sentOrderOf = function (t, pic) { var lab = function (n) { return '<span class="krbin"><b>' + n + '</b>' + (n === 1 ? '<span class="krclap">👉</span>' : '') + '</span>'; };
       return on({ kind: 'sort', say: 'Make the sentence. Start on the left.', show: PIC[pic] ? '<div class="krkey"><img src="' + PIC[pic] + '" alt=""></div>' : '', hear: t.join(' ') + '.',
-        bins: t.map(function (w, j) { return lab(j + 1); }), cards: shuffle(t.map(function (w, j) { return ['<b class="krwd">' + w + '</b>', j]; })), why: '<b>' + t.join(' ') + '.</b>', short: t.join(' '), ansText: t.join(' ') }); };
+        bins: t.map(function (w, j) { return lab(j + 1); }), cards: shuffle(t.map(function (w, j) { return ['<b class="krwd">' + bare(w) + '</b>', j]; })), why: '<b>' + t.join(' ') + '.</b>', short: t.join(' '), ansText: t.join(' ') }); };
 
     var lastFam = null;
     var rhyme = function () { var fam = pick(RIME.filter(function (f) { return f !== lastFam; })); lastFam = fam; var t = fam[0], yes = fam.slice(1, 3), no = [];
@@ -324,7 +325,7 @@
       heart: function (k) { return [read, read, build, read, build, read][k](); },
       sent: function (k) { return [sentOrder, sentPic, sentOrder, read, sentPic, sentOrder][k](); },
       nameact: function (k) { return [nameAct, nameAct, sentOrder, nameAct, readPic, nameAct][k](); },
-      digraph: function (k) { return [digSort, readPic, digSort, readE, digSort, readPic][k](); },
+      digraph: function (k) { return [digSort, readPic, digSort, readPic, digSort, readPic][k](); },
       story: function (k) { return [storyPic, storyOrder, storyPic, read, storyOrder, storyPic][k](); },
       parts: function (k) { return [joinW, readP, partsCount, joinW, readP, joinW][k](); },
       ends: function (k) { return [buildE, readE, sOrIng, edSpell, readE, buildE][k](); },
@@ -357,14 +358,14 @@
       order: [{ title: 'Watch me. We read from left to right.', steps: [{ html: pc('sun'), line: 'I start on the left.' }, { html: pc('cat'), line: 'Then I go this way.' }, { html: pc('hat'), line: 'Then I go on, to the end. Sun, cat, hat.' }] }],
       blend: [{ title: 'Watch me. Put the sounds together.', steps: ((C.words || [])[1] || 'sat').split('').map(function (c) { return { html: '<b>' + c + '</b>' + (KEY[c] ? pc(KEY[c]) : ''), line: HOLD[c] ? HOLD[c] + '.' : 'The first sound in ' + KEY[c] + '.' }; }).concat([{ html: '<b>' + ((C.words || [])[1] || 'sat') + '</b>', line: 'Now I say them fast: ' + ((C.words || [])[1] || 'sat') + '!' }]) }],
       boxes: [{ title: 'Watch me. One box for each sound.', steps: ((C.words || [])[0] || 'mat').split('').map(function (c, i, a) { return { html: '<span class="krbin krbx"><i>' + c + '</i></span>', line: (HOLD[c] ? HOLD[c] + '. One sound, one box.' : 'The first sound in ' + KEY[c] + ' goes in one box.') }; }).concat([{ html: '<b>' + ((C.words || [])[0] || 'mat') + '</b>', line: ((C.words || [])[0] || 'mat') + ' has 3 sounds: 3 boxes.' }]) }],
-      names: [{ title: 'Watch me. Every letter has a name.', steps: [{ html: '<b>a</b>', line: 'This letter is named a.' }, { html: '<b>b</b>', line: 'This one is named b.' }, { html: '<b>a b c</b>', line: 'a, b, c. The names go in ABC order.' }] }],
+      names: [{ title: 'Watch me. Every letter has a name.', steps: [{ html: '<b>a</b>', line: 'This letter is named a.' }, { html: '<b>b</b>', line: 'Next is b.' }, { html: '<b>c</b>', line: 'Then c. a, b, c. That is ABC order.' }] }],
       caps: [{ title: 'Watch me. Big letters and small letters.', steps: [{ html: '<b>B b</b>', line: 'Big B and small b. The same letter.' }, { html: '<b>M m</b>', line: 'Big M, small m.' }, { html: '<b>Eli</b>', line: 'A name starts with a big letter.' }] }],
       vowels: [{ title: 'Watch me. Listen to the middle.', steps: [{ html: pc('cat'), line: 'Cat. c, a, t. The middle sound is like apple.' }, { html: pc('pot'), line: 'Pot. The middle sound is like octopus.' }, { html: pc('bug'), line: 'Bug. The middle sound is like umbrella.' }] }],
       cvc: [{ title: 'Watch me read a word.', steps: [{ html: wd('sun'), line: 'I say each sound.' }, { html: wd('sun') + pc('sun'), line: 'Then I say it fast. Sun!' }] }],
       heart: [{ title: 'Watch me. Some words we know by heart.', steps: (C.words || []).slice(0, 3).map(function (w) { return { html: wd(w) + '<span class="krclap">❤️</span>', line: w + '. I know it by heart: ' + w + '.' }; }) }],
       sent: [{ title: 'Watch me read a sentence.', steps: [{ html: wd('I see cats.'), line: 'I see cats.' }, { html: pc('cats'), line: 'It starts with a big letter. It ends with a dot.' }] }],
       nameact: [{ title: 'Watch me. Things, and things you do.', steps: [{ html: pc('cat') + wd('cat'), line: 'Cat. A cat is a thing.' }, { html: pc('jumping') + wd('jump'), line: 'Jump. Jump is something you do.' }] }],
-      digraph: [{ title: 'Watch me. Two letters, one sound.', steps: [{ html: wd('sh') + pc('ship'), line: 'Ship. s and h say shh.' }, { html: wd('ch') + pc('chair'), line: 'Chair. c and h say ch.' }, { html: wd('th') + pc('thumb'), line: 'Thumb. t and h say th.' }] }],
+      digraph: [{ title: 'Watch me. Two letters, one sound.', steps: [{ html: wd('sh') + pc('shell'), line: 'Shell. s and h say shh.' }, { html: wd('ch') + pc('chair'), line: 'Chair. c and h say ch.' }, { html: wd('th') + pc('thumb'), line: 'Thumb. t and h say th.' }] }],
       story: [{ title: 'Watch me. Listen, then read.', steps: (STORY || []).slice(0, 3).map(function (t) { return { html: pc(t[1]) + '<b class="krsent">' + t[0] + '</b>', line: t[0] }; }) }],
       parts: [{ title: 'Watch me. A long word has parts.', steps: [{ html: pc('sunset'), line: 'Sunset.' }, { html: wd('sun'), line: 'Sun.' }, { html: wd('set'), line: 'Set.' }, { html: wd('sunset'), line: 'Sun, set. Sunset!' }] },
         { title: 'Watch me read one.', steps: [{ html: wd('nap'), line: 'Nap.' }, { html: wd('kin'), line: 'Kin.' }, { html: wd('napkin') + pc('napkin'), line: 'Nap, kin. Napkin!' }] }],
