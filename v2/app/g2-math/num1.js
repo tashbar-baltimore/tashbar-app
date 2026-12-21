@@ -1,115 +1,94 @@
-/* v2/app/g2-math/num1.js: Grade 2 Math, Unit 7 (odd/even and arrays), Lesson 1, from 1.0 MATH.NUM (Grade 2 "Odd and even").
-   I can tell if a number is odd or even. Builds on Unit 2 (doubles in add within 20) and Unit 1 (the ones place).
-   Story: pairs of socks, then learning partners in the beis medrash. Counters are drawn as the math model; scenes come from the library. Same order of parts as every lesson (STANDARD.md). */
+/* v2/app/g2-math/num1.js: Level 2 Math, odd and even (MATH.OPS.L03.11, Grade 2 "Odd and even").
+   I can tell if a number is odd or even. Builds on fact1 (doubles: 6 + 6) and Level 1 counting by 2s.
+   Teach, practice, deepen (docs/TEACH-PRACTICE-DEEPEN.md 1b, seat L-23 2026-12-20): the lesson teaches and checks; The Sky Bridges
+   level OE does the practice. The world of the unit (num1, num2, times0, share0): Zeidy's farm stand.
+   He puts eggs in Zeidy's tray of two rows. Each egg goes next to a partner, column by column, so he SEES the pairs:
+     7 eggs: 3 pairs and 1 egg alone: odd.  8 eggs: 4 pairs, no egg alone: even, and 8 = 4 + 4 (the two rows match).
+   Plain words (HoS 2026-12-20): "Does every egg have a partner?"; "odd" and "even" are the words the lesson teaches, shown first on the eggs.
+   The mistake taught head-on: he counts the pairs and forgets the egg left alone (15: 7 pairs, so "even").
+   Teach it again another way (L.reteach): counters he pairs himself, two at a time (kind pairs).
+   Game half: The Sky Bridges OE (games/half.js). */
 (function () {
-  var R = PV.rnd;
-  var PIC = { scene: '/pics/core-math-ops0404-today.webp', bm: '/pics/core-math-ops0406-today.webp', zaidy: '/pics/core-f-cast-zaidy.webp', chaim: '/pics/core-f-cast-chaim.webp', avi: '/pics/core-f-cast-avi.webp', naftali: '/pics/core-f-cast-naftali.webp', eli: '/pics/core-f-cast-eli.webp' };
+  var R = PV.rnd, BG = G1M.big;
+  /* Zeidy's egg tray: 10 columns of 2, filled column by column (top, then bottom), on the stand's table (stand-in scene g1-harvest-market-bg until L23-FARM) */
+  var TRAY = []; for (var c = 0; c < 10; c++) { TRAY.push([19 + c * 6.9, 66]); TRAY.push([19 + c * 6.9, 81]); }
+  var EGG = ['/pics/kabc-pic-egg.webp'];
+  var BOX = { src: '/pics/kabc-pic-egg.webp', x: 91, y: 73, w: 10, label: 'the egg basket: take one egg', cue: 'Tap the egg to put one in the tray.' };
+  var tray = function (o) { o.kind = 'scene'; o.frame = true; o.pname = 'egg'; o.slots = TRAY; o.pieces = EGG; o.size = 6.2; o.pile = BOX; return o; };
   var OE = function (n) { return n % 2 ? 'odd' : 'even'; };
+  var PICK = ['Even: no egg is alone.', 'Odd: one egg is alone.'];
+  var oeWhy = function (n) { var p = Math.floor(n / 2); return n % 2 ? p + ' pairs and 1 egg alone. ' + n + ' is <b>odd</b>.' : p + ' pairs. Every egg has a partner. ' + n + ' is <b>even</b>. ' + n + ' = ' + p + ' + ' + p + '.'; };
+  /* he puts n eggs, writes how many pairs, then says odd or even */
+  var pairUp = function (n, say, qsay) { n = n || R(7, 15);
+    var it = tray({ op: '+', a: 0, b: n, n: Math.floor(n / 2), say: say || 'Put ' + n + ' eggs in the tray.', qsay: qsay || n + ' eggs. How many pairs?', short: n + ' eggs', why: oeWhy(n), cue: 'The eggs go in pairs, top and bottom.' });
+    it.then = { keepScene: { op: '+', a: 0, b: n, slots: TRAY, pieces: EGG, size: it.size, frame: true, pname: 'egg' }, kind: 'pick', say: n + ' eggs. Odd or even?', opts: PICK.slice(), right: n % 2, n: OE(n), short: n + ' odd or even', why: oeWhy(n) };
+    return it; };
   var I = {
-    pairs: function (lo, hi) { var n = R(lo, hi); return { kind: 'pairs', n: n, ansText: OE(n), say: 'Tap two at a time to make <em>pairs</em>.', short: 'pair up ' + n,
-      why: n % 2 ? n + ' makes ' + Math.floor(n / 2) + ' pairs and 1 left: <b>odd</b>.' : n + ' makes ' + n / 2 + ' pairs, none left: <b>even</b>.' }; },
-    look: function (lo, hi) { var n = R(lo, hi), o = PV.oe(n); return { kind: 'pick', say: 'Odd or even? Count the pairs.', show: '<div class="partshow">' + PV.toks(n, { rows: 2 }) + '</div>', opts: o.opts, right: o.right, keep: true, n: o.n, short: n + ' in two rows',
-      why: n % 2 ? 'One has no partner: <b>odd</b>.' : 'Every one has a partner: <b>even</b>.' }; },
-    digit: function () { return PV.oeAll(R(0, 1) ? 'odd' : 'even', R(11, 99), 11, 99); },
-    double: function () { var h = R(2, 9), n = h * 2; return { kind: 'pad', act: 'onerow', n: h, say: 'Two equal rows make ' + n + '. Each row?', show: '<div class="partshow">' + PV.toks(n, { rows: 2 }) + '</div>', short: n + ' as a double',
-      why: 'Two equal rows of ' + h + '. ' + h + ' + ' + h + ' = ' + n + '. <b>' + h + '</b>.' }; },
-    skip: function () { var s = R(1, 6) * 2, seq = [s, s + 2, s + 4]; return { kind: 'pad', n: s + 6, say: 'Count by 2s. What comes next?', show: '<div class="num" style="text-align:center">' + seq.join(', ') + ', <span style="color:#e0452b">?</span></div>', short: 'count by 2s from ' + s,
-      why: 'Add 2 each time: ' + (s + 4) + ' + 2 = <b>' + (s + 6) + '</b>.' }; }
+    pair: function () { return pairUp(); },
+    /* an even number is a double: the two rows match */
+    dbl: function () { var p = R(4, 7), n = 2 * p;
+      return tray({ op: '+', a: 0, b: n, n: p, say: 'Put ' + n + ' eggs in the tray.', qsay: n + ' = ? + ?. How many in each row?', short: n + ' = ' + p + ' + ' + p, why: 'The two rows match: ' + p + ' and ' + p + '. ' + n + ' = ' + p + ' + ' + p + '. ' + n + ' is <b>even</b>.' }); },
+    /* which number is even? the ones tell (numbers past 20, as in the game) */
+    ones: function () { var ev = [0, 2, 4, 6, 8][R(0, 4)], od = [1, 3, 5, 7, 9], t = R(2, 9), o1 = od[R(0, 4)], o2;
+      do { o2 = od[R(0, 4)]; } while (o2 === o1);
+      var e = t * 10 + ev, a = R(2, 9) * 10 + o1, b = R(2, 9) * 10 + o2;
+      return { kind: 'pick', say: 'Which number is even?', opts: [String(e), String(a), String(b)], right: 0, n: String(e), short: 'even ' + e, why: 'Look at the ones. ' + e + ' has ' + ev + ' ones: <b>even</b>. ' + a + ' and ' + b + ' have odd ones.' }; },
+    story: function () { var n = R(9, 15), nm = ['Shmuli', 'Avi', 'Dovid'][R(0, 2)];
+      return pairUp(n, nm + ' brings ' + n + ' eggs. Put them in the tray.', nm + ' has ' + n + ' eggs. How many pairs?'); },
+    /* the usual mistake (check): he counts the pairs and forgets the egg left alone */
+    oops: function () { var p = R(4, 7), n = 2 * p + 1, nm = ['Eli', 'Chaim', 'Naftali'][R(0, 2)];
+      return { keepScene: { op: '+', a: 0, b: n, slots: TRAY, pieces: EGG, size: 6.2, frame: true, pname: 'egg' }, kind: 'pick', say: nm + ' says ' + n + ' is even. He made ' + p + ' pairs. What went wrong?',
+        opts: ['1 egg is alone. ' + n + ' is odd.', 'There are only ' + (2 * p) + ' eggs in all.', 'He made ' + (p - 1) + ' pairs, not ' + p + '.'], right: 0, n: '1 egg alone',
+        short: 'oops ' + n, why: p + ' pairs make ' + (2 * p) + '. 1 more egg is alone. ' + n + ' is <b>odd</b>.' }; }
   };
   var LEVELS = [
-    { name: 'Level 1: make pairs', n: 4, gen: function (k) { return [function () { return I.pairs(4, 7); }, function () { return I.pairs(6, 9); }, function () { return I.look(4, 10); }, function () { return I.pairs(8, 11); }][k](); } },
-    { name: 'Level 2: doubles', n: 4, gen: function (k) { return [I.double, function () { return I.look(9, 16); }, function () { return I.pairs(11, 15); }, I.skip][k](); } },
-    { name: 'Level 3: look at the ones', n: 4, gen: function (k) { return [I.digit, I.skip, I.double, I.digit][k](); } }
+    { name: 'Make pairs', n: 2, gen: function () { return I.pair(); } },
+    { name: 'Rows that match', n: 2, gen: function (k) { return k ? I.story() : I.dbl(); } },
+    { name: 'Look at the ones', n: 2, gen: function () { return I.ones(); } }
   ];
-  var checkSet = function () { return [I.pairs(9, 15), I.look(10, 18), I.digit(), I.double(), I.skip(), I.digit()]; };
-
-  var S = [];
-  S.push({ id: 'hook', sec: 'warm', label: 'Pairs of socks', run: function (sc) {
-    PV.show(sc, STAGE.say('Laundry day! Every sock needs a <em>partner</em>.') +
-      '<div class="scene"><img src="' + PIC.scene + '" alt="A small boy holds up his hands beside pairs of socks"><div class="side">' +
-      '<p>Socks come in pairs.</p><p>Sometimes one is left over.</p><p>Can you tell before you look?</p></div></div>');
-    PV.next('Let\'s see');
+  var checkSet = function () { return uniq(function () { return [I.pair(), I.dbl(), I.oops(), I.ones(), I.story(), I.pair()]; }); };
+  /* no number twice in one check set (fresh review 2026-12-20) */
+  var uniq = function (mk) { var set, t = 0, k; do { set = mk(); k = set.map(function (x) { return (String(x.short).match(/\d+/g) || [])[0]; }); t++; } while (t < 60 && k.some(function (x, i) { return k.indexOf(x) !== i; })); return set; };
+  var S = [], box = { stars: 1 };
+  S.push({ id: 'hook', sec: 'warm', label: 'Today', run: function (sc) {
+    PV.show(sc, STAGE.say('Today: <em>odd</em> and <em>even</em>.') + '<p class="hline">Zeidy puts eggs in pairs. Does every egg get a partner?</p>');
+    PV.next('Let\'s start');
   } });
-  S.push({ id: 'hookb', sec: 'warm', label: 'Pairs of socks', run: function (sc) {
-    var it = I.pairs(6, 6); it.say = 'Pair up the socks!'; it.pay = 'Every sock has a partner!'; PV.ask(sc, it, 'learn', PV.go);
+  /* warm-up: a double (fact1, the lesson it builds on) */
+  S.push({ id: 'review1', sec: 'warm', label: 'Warm-up', run: function (sc) { var d = R(5, 9);
+    PV.ask(sc, { kind: 'pad', n: 2 * d, max: 2, say: 'Warm-up. ' + d + ' + ' + d + ' = ?', show: BG(d + ' + ' + d + ' = ?'), short: d + ' + ' + d, why: d + ' and ' + d + ' make <b>' + (2 * d) + '</b>.' }, 'learn', PV.go); } });
+  S.push({ id: 'teach1', sec: 'learn', label: 'Watch me', run: function (sc) {
+    PV.sceneDemo(sc, 'Watch me put <em>7</em> eggs.', tray({ a: 0, end: 'Your turn! I will help' }), [
+      { line: 'Each egg goes next to a partner.' }, { put: 6, line: '6 eggs: 3 pairs.' },
+      { put: 1, line: 'The 7th egg is alone. It has no partner.' }, { line: 'One egg is alone, so 7 is <b>odd</b>.' }]);
   } });
-  S.push({ id: 'review1', sec: 'warm', label: 'Warm-up', run: function (sc) {
-    PV.ask(sc, { kind: 'pad', n: 14, say: 'Warm-up! What is 7 + 7?', show: '<div class="num" style="text-align:center">7 + 7 = <span style="color:#e0452b">?</span></div>', why: 'A double: 7 + 7 = <b>14</b>.', pay: '14!' }, 'learn', PV.go);
+  S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { var it = pairUp(2 * R(4, 6) + 1); PV.nextHint = ['Look at the last egg. Does it have a partner?', false]; PV.ask(sc, it, 'learn', PV.go); } });
+  S.push({ id: 'teach2', sec: 'learn', label: 'Watch me', run: function (sc) {
+    PV.sceneDemo(sc, 'Watch me put <em>8</em> eggs.', tray({ a: 0, end: 'Your turn! I will help' }), [
+      { put: 8, line: '8 eggs: 4 pairs.' }, { line: 'Every egg has a partner, so 8 is <b>even</b>.' },
+      { line: 'The two rows match: 4 and 4. 8 = 4 + 4.' }, { line: 'Count the pairs by 2s: 2, 4, 6, <b>8</b>.' }]);
   } });
-  S.push({ id: 'review2', sec: 'warm', label: 'Warm-up', run: function (sc) {
-    PV.ask(sc, { kind: 'pad', n: 8, say: 'Warm-up! How many ones in 58?', show: '<div class="num" style="text-align:center">5<span style="color:#e0452b">8</span></div>', why: '58 is 5 tens and <b>8</b> ones.', pay: '8 ones!' }, 'learn', PV.go);
+  S.push({ id: 'we2', sec: 'together', label: 'Together', run: function (sc) { var it = pairUp(2 * R(4, 7)); PV.nextHint = ['Do the two rows match?', false]; PV.ask(sc, it, 'learn', PV.go); } });
+  /* the ones (The Sky Bridges OE asks about numbers past 20: 37, 52, 41) */
+  S.push({ id: 'teach3', sec: 'learn', label: 'Watch me', run: function (sc) {
+    PV.sceneDemo(sc, 'Watch me look at <em>16</em>.', tray({ a: 0, end: 'Your turn! I will help' }), [
+      { put: 16, line: '16 eggs: 8 pairs. 16 is even.' }, { line: 'Look at the ones in 16: 6. 6 is even.' },
+      { line: 'So 26, 36 and 46 are even too.' }, { line: 'If the ones is 0, 2, 4, 6 or 8, the number is <b>even</b>.' }]);
   } });
-  var worked = function (sc, title, body, notes, end) {
-    var k = 0;
-    PV.show(sc, STAGE.say(title) + body + '<ul class="steps">' + notes.map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ul>');
-    var mark = function () { var li = PV.$$('.steps li')[k]; if (li) { li.classList.add('on'); STAGE.speak(li.innerHTML); }
-      if (k < notes.length - 1) PV.next('Show me', function () { k++; mark(); }); else { var ul = PV.$$('.steps')[0]; if (ul) ul.insertAdjacentHTML('afterend', '<div class="hpoint">' + end + '</div>'); else PV.fb('ok', end, false); PV.next(); var nb = document.getElementById('next'); if (nb && nb.scrollIntoView) nb.scrollIntoView({ block: 'nearest' }); } };   /* rule 14: the end of the worked example in its own box (no label: it is often the answer); Next scrolls into view when the screen is tall (FIX3-C review) */
-    mark();
-  };
-  S.push({ id: 'teach1', sec: 'learn', label: 'Learn: even', run: function (sc) {
-    worked(sc, '<em>Even</em>: everyone has a partner.', '<div class="partshow">' + PV.toks(8, { rows: 2 }) + '</div>', ['8 socks. Put them in pairs.', '4 pairs. None left over.', '8 is even.'], 'Even: no one left over.');
-  } });
-  S.push({ id: 'teach2', sec: 'learn', label: 'Learn: odd', run: function (sc) {
-    worked(sc, '<em>Odd</em>: one is left over.', '<div class="partshow">' + PV.toks(7, { rows: 2 }) + '</div>', ['7 socks. Put them in pairs.', '3 pairs. One sock is alone.', '7 is odd.'], 'Odd: one left over.');
-  } });
-  S.push({ id: 'teach3', sec: 'learn', label: 'Learn: the ones digit', run: function (sc) {
-    worked(sc, 'Big numbers? Look at the <em>ones</em>.', '<div class="num" style="text-align:center">3<span style="color:#e0452b">6</span> &nbsp; 4<span style="color:#e0452b">7</span></div>',
-      ['Even ones: 0, 2, 4, 6, 8.', 'Odd ones: 1, 3, 5, 7, 9.', '36 ends in 6. 36 is even.', '47 ends in 7. 47 is odd.'], 'The ones digit tells you.');
-  } });
-  S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Tap two. Then tap two more.', false]; var it = I.pairs(9, 9); it.say = 'Pair them with me. Odd or even?'; PV.ask(sc, it, 'learn', PV.go); } });
-  S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['Look at the ones digit.', true];
-    PV.ask(sc, { kind: 'who', say: 'Is 10 odd or even? Who\'s right?', show: '<div class="num" style="text-align:center">1<span style="color:#e0452b">0</span></div>',
-      opts: [{ name: 'Avi', say: 'Even, look at the 0', pic: PIC.avi }, { name: 'Chaim', say: 'Odd, because 1 is odd', pic: PIC.chaim }, { name: 'Eli', say: 'Not odd or even: 2 digits', pic: PIC.eli }], right: 0,
-      why: 'Look at the ones, not the tens. 0 is even. Every number is odd or even.', pay: 'Avi looked at the ones!' }, 'learn', PV.go);
-  } });
-  S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Count one row.', true]; PV.ask(sc, I.double(), 'learn', PV.go); } });
-  S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.ask(sc, I.digit(), 'learn', PV.go); } });
-  S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
-  /* the big moment: pair the boys at three tables into learning partners */
-  var TB = [12, 9, 14, 7, 16], ti = 0;
-  S.push({ id: 'big', sec: 'build', label: 'Learning partners', run: function bigRun(sc) {
-    PV.tok(PIC.avi);   /* in the beis medrash the counters are boys, not socks */
-    var n = TB[ti]; window.__big = { ask: true }; STAGE.item();
-    var it = { kind: 'pairs', n: n, ansText: OE(n), say: 'Table ' + (ti + 1) + ': ' + n + ' boys. Make partners!', pay: n % 2 ? 'One boy learns with the Rebbi.' : 'Everyone has a partner!',
-      why: n % 2 ? Math.floor(n / 2) + ' pairs and 1 left: <b>odd</b>.' : n / 2 + ' pairs, none left: <b>even</b>.' };
-    PV.ask(sc, it, 'learn', function (ok) { if (!ok) { bigRun(sc); return; } PV.log.product.push({ who: n + ' boys', slip: OE(n) }); ti++; if (ti < TB.length) bigRun(sc); else PV.go(); },
-      { head: '<div class="guide"><img src="' + PIC.bm + '" alt="Rows of shtenders in a beis medrash" style="border-radius:12px;width:96px;height:64px;object-fit:cover"><p style="margin:0;font-size:20px">Learning time in the beis medrash.</p></div>' });
-  } });
-  S.push({ id: 'big2', sec: 'build', label: 'Learning partners', run: function (sc) {
-    PV.tok(PIC.avi);
-    var o10 = PV.oe(10); PV.ask(sc, { kind: 'pick', say: 'Now 10 boys. Odd or even?', show: '<div class="partshow">' + PV.toks(10, { rows: 2 }) + '</div>', opts: o10.opts, right: o10.right, keep: true, n: o10.n, why: '5 pairs: 5 + 5 = 10. Everyone has a partner: <b>even</b>.', pay: '10 is even!' }, 'learn', PV.go);
-  } });
-  S.push({ id: 'oops', sec: 'build', label: 'What went wrong?', run: function (sc) {
-    PV.tok();
-    PV.ask(sc, { kind: 'pick', say: 'Naftali says 7 is even. What went wrong?', show: '<div class="guide" style="justify-content:center"><img src="' + PIC.naftali + '" alt="Naftali"><div class="partshow">' + PV.toks(7, { rows: 2 }) + '</div></div>',
-      opts: ['One is left over, so it is odd.', 'He needs more pairs.', '7 is a double.'], right: 0, n: 'one left over',
-      why: '3 pairs and 1 alone. That makes 7 odd.', pay: 'One left over means odd!' }, 'learn', function () {
-      var it = I.pairs(7, 7); it.say = 'Fix it. Pair the 7.'; PV.ask(sc, it, 'learn', PV.go);
+  S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Look at the ones. Is it 0, 2, 4, 6 or 8?', false]; PV.ask(sc, I.ones(), 'learn', PV.go); } });
+  S.push({ id: 'practice', sec: 'practice', label: 'Your turn', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
+  G4.checkScreen(S, checkSet, box);
+  G4.done(S, { say: 'I can tell <em>odd</em> and <em>even</em>!', pic: '/pics/hen-in-nest-box-with-eggs.webp', alt: 'A brown hen sitting in a wooden nest box, with eggs in the straw', title: 'Every egg in its place', home: 'Put 11 spoons in pairs. Is 11 odd or even?' }, box);
+  /* TEACH IT AGAIN, ANOTHER WAY (TEACH-PRACTICE-DEEPEN 1, F3): the first teaching was the tray that pairs the eggs for him; now he
+     pairs the counters himself, two at a time, and sees if one is left. Then back to a new check. */
+  var reteach = function (sc, back) {
+    PV.show(sc, STAGE.say('Let\'s do it <em>another way</em>.') + '<p class="hline">Tap two at a time to make a pair.</p>');
+    PV.next('Show me', function () { var n = 2 * R(4, 6) + 1;
+      PV.nextHint = ['Make pairs. Is one left over?', false];
+      PV.ask(sc, { kind: 'pairs', n: n, ansText: OE(n), say: n + ' counters. Tap two at a time to make pairs.', short: 'pair up ' + n, why: oeWhy(n) }, 'learn', function () { var m = 2 * R(4, 7);
+        PV.ask(sc, { kind: 'pairs', n: m, ansText: OE(m), say: m + ' counters. Tap two at a time to make pairs.', short: 'pair up ' + m, why: oeWhy(m) }, 'learn', back); });
     });
-  } });
-  S.push({ id: 'mixed', sec: 'mixed', label: 'Mixed review', run: function (sc) {
-    var TV = [6, 3, 8, 5];
-    var items = [
-      { kind: 'pad', act: 'gap', gi: 2, vi: TV[2], vj: TV[1], n: 5, say: 'How many more Apple than Lokshen?', show: '<div class="partshow">' + PV.bars(['Potato', 'Lokshen', 'Apple', 'Rice'], TV) + '</div>', why: 'Apple 8, Lokshen 3. 8 − 3 = <b>5</b>.' },
-      { kind: 'pick', say: 'Count the sides. What shape is it?', show: '<div class="partshow">' + PV.poly(PV.SHP.hex) + '</div>', opts: ['triangle', 'quadrilateral', 'pentagon', 'hexagon'], right: 3, n: 'hexagon', why: '6 sides: a <b>hexagon</b>.' },
-      { kind: 'count', coins: ['q', 'q', 'd', 'n'], n: 65, say: 'How much money?', why: '25, 50, 60, 65. <b>65¢</b>.' },
-      I.digit()
-    ];
-    var i = 0, one = function () { if (i >= items.length) { PV.go(); return; } PV.ask(sc, items[i], 'learn', function () { i++; one(); }, { head: '<p style="margin:0 0 4px;font-weight:800;color:#2c6aad">Mixed review · ' + (i + 1) + ' of 4</p>' }); };
-    one();
-  } });
-  var stars = 1;
-  S.push({ id: 'check', sec: 'check', label: 'On your own', run: function (sc) {
-    PV.show(sc, STAGE.say('Now <em>on your own</em>. 6 questions. No hints.') + '<p style="font-size:22px">Get 5 right to pass. Take your time.</p>');
-    PV.next('Start', function () { PV.check(sc, checkSet, function (st) { stars = st; PV.go(); }); });
-  } });
-  S.push({ id: 'done', sec: 'done', label: 'Done', run: function (sc) {
-    PV.show(sc, STAGE.say('I can tell <em>odd</em> from <em>even</em>!') +
-      '<div class="donepic"><img src="' + PIC.bm + '" alt="Rows of shtenders in a beis medrash"><div>' + STAGE.finish(stars) + '</div></div>' +
-      '<p style="font-size:20px;text-align:center;margin:0 0 8px"><b>Your learning partners</b></p><div class="product">' +
-      PV.log.product.map(function (o) { return '<div class="slip">' + o.who + '<b>' + o.slip + '</b></div>'; }).join('') + '</div>' +
-      '<div class="home"><b>At home:</b> pair the socks. Odd or even?</div>');
-    window.__pv.done = true;
-  } });
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ token: '/pics/g2m-sock-cutout.webp', photos: [['/pics/g2m-three-socks.webp','Three socks: gray, navy and blue'],['/pics/g2m-striped-socks.webp','A pair of striped wool socks']], id: 'g2-num1', skill: 'I can tell if a number is odd or even.', builds: 'Doubles, and the ones place', grower: { label: 'Sock pairs', slots: 40 }, screens: S }); });
+  };
+  var SCENE = { pic: '/pics/g1-harvest-market-bg.webp', alt: 'An autumn harvest market in a field: striped stalls with crates of apples, pumpkins and hay bales around an open middle', work: true };   /* the eggs he puts are what grows (mistakes.js S1: scene.work) */
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, scene: SCENE, reteach: reteach, grower: { label: 'Eggs', slots: 20 }, id: 'g2-num1', game: { game: 'sky-bridges', skill: 'MATH.OPS.L03.11', lv: 'OE' }, skill: 'I can tell if a number is odd or even.', builds: 'fact1: doubles', screens: S }); });
 })();

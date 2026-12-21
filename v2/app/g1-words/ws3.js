@@ -3,7 +3,7 @@
    hop top mop pot dog log hot not got dot jog nod. Our own sentences (6 words or fewer).
    Builds on: Unit 2, short i (pin, sit). Engine: l1-unit.js. */
 L1U({
-id: 'g1-ws3', skill: 'I can hear, read and spell short o words.', builds: 'Short i words (pin, sit)',
+id: 'g1-ws3', scene: 'ship', skill: 'I can hear, read and spell short o words.', builds: 'Short i words (pin, sit)',
 game: { game: 'snowline', skill: 'WS.G1.U03' },
 v: 'o', known: ['a', 'i'],
 words: ['hop', 'top', 'mop', 'pot', 'dog', 'log', 'hot', 'not', 'got', 'dot', 'jog', 'nod'],

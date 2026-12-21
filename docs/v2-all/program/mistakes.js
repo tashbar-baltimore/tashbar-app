@@ -192,7 +192,8 @@ function analyse(L) {
     const hit = got.mixedRuns.some(items => items.some(it => it.short && shortsToday.has(tmpl(it.short))));
     if (!hit) F.push({ code: 'M7', where: 'mixed', msg: `no mixed review question is of today's skill (none matches a practice or check question; kinds today: ${[...kindsToday].join(', ')})` });
   }
-  if (!got.mixedRuns.length && (lesson.screens || []).length && got.ladders.length) F.push({ code: 'M7', where: 'mixed', msg: 'the lesson has no mixed review screen (sec: \'mixed\')' });
+  /* a lesson whose game level follows has no mixed review: the game mixes earlier skills back in (HoS 2026-12-20: no busy work, the game reinforces) */
+  if (!got.mixedRuns.length && !lesson.game && (lesson.screens || []).length && got.ladders.length) F.push({ code: 'M7', where: 'mixed', msg: 'the lesson has no mixed review screen (sec: \'mixed\')' });
   /* per maker: answer place, middle, always the same answer */
   let choiceMakers = 0, longestMakers = 0; const longestList = [];
   for (const [key, items] of Object.entries(makers)) {
@@ -228,13 +229,13 @@ function analyse(L) {
   for (const [id, items] of Object.entries(got.screens)) items.forEach(it => { if (Array.isArray(it.opts) && it.opts.length >= 2 && it.kind !== 'who' && rightIndex(it) >= 0 && it.opts.every(o => !Array.isArray(o) && optText(o))) { choiceMakers++; const Ls = it.opts.map(o => optText(o).length), r = Ls[rightIndex(it)]; if (r === Math.max(...Ls) && Ls.filter(x => x === r).length === 1) { longestMakers++; longestList.push(id); } } });
   if (choiceMakers >= 3 && longestMakers > choiceMakers / 3) F.push({ code: 'M7c', where: 'lesson', msg: `the right choice is the longest in ${longestMakers} of ${choiceMakers} choice questions (at most a third): ${longestList.slice(0, 6).join(', ')}` });
   /* S1 (HoS 2026-12-20, the scene is the lesson; LESSON-STAGE.md section 0): the lesson has one big story scene that stays the
-     middle of the screen (PV.run({ scene: { pic, grows } })), and at least two of every three practice and check questions are
+     middle of the screen (PV.run({ scene: { pic, grows } }), or scene.work: true when the pieces he moves are what grows, HoS 2026-12-20), and at least two of every three practice and check questions are
      acts on it (a kind in ACT, or an item marked act: true), not a keypad or a row of choice boxes. */
   { const keys = Object.keys(makers).filter(k => /^(practice|check)/.test(k)), acts = keys.filter(k => makers[k].some(it => ACT.test(it.kind) || it.act === true));
     const sc = lesson && lesson.scene, miss = [], why = lesson && lesson.look && String(lesson.look.why || '').trim();
     if (why && why.split(/\s+/).length >= 8) { /* a written reason a scene does not fit; the reviewer's "feel" score judges it */ } else {
     if (!sc || !sc.pic) miss.push('no scene (PV.run needs scene: { pic, grows }: one big story picture that stays the middle of every screen)');
-    else if (!sc.grows) miss.push('the scene has nothing that grows with each right answer (scene.grows)');
+    else if (!sc.grows && !sc.work) miss.push('the scene has nothing that grows with each right answer (scene.grows)');
     if (keys.length && acts.length * 3 < keys.length * 2) miss.push(`only ${acts.length} of ${keys.length} practice and check questions are acts on the scene (at least two of every three)`);
     if (miss.length) F.push({ code: 'S1', where: 'scene', msg: miss.join('; ') + ' (or PV.run({ look: { why } }): why a scene does not fit this lesson)' }); } }
   /* W1 (HoS 2026-12-20, plain words): a grown-up name for a method or idea in a line he sees, unless the lesson teaches that word

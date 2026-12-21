@@ -156,13 +156,19 @@ function checkItem(it) {
     return one(it, it.opts.map(o => o === 'A slide' ? isSlide : o === 'A flip' ? isFlip : o === 'A turn' ? isTurn : false), 'which move'); }
   const dir = s => { let dx = 0, dy = 0; for (const q of s.matchAll(/(\d+) (right|left|up|down)/g)) { const n = +q[1]; if (q[2] === 'right') dx += n; if (q[2] === 'left') dx -= n; if (q[2] === 'up') dy += n; if (q[2] === 'down') dy -= n; } return [dx, dy]; };
   /* tran9 on the hall floor (scene mode): he puts the moved tile; the key is worked again from A and the words */
+  /* big move 4: two moves make one flip; only the sign that changed tells the axis */
+  if (/make one flip\. Over which axis/.test(say) && (m = txt.match(/\((−?\d+), (−?\d+)\) → \((−?\d+), (−?\d+)\)/))) { const a = [sgn(m[1]), sgn(m[2])], c = [sgn(m[3]), sgn(m[4])];
+    const ax = c[0] === -a[0] && c[1] === a[1] ? 'The y-axis' : c[0] === a[0] && c[1] === -a[1] ? 'The x-axis' : null; return one(it, it.opts.map(o => o === ax), 'one flip'); }
   if (it.kind === 'plot') { const A = (it.pts || []).find(q => q[2] === 'A'), p = A && [A[0], A[1]]; let r = null;
     if (!p) fail(it, 'a tile to move with no A');
     else if (/[Ss]lide/.test(say)) { const [dx, dy] = dir(say); r = [p[0] + dx, p[1] + dy]; }
-    else if ((m = say.match(/[Ff]lip (?:it |the tile )?over the (x|y)-axis/))) r = m[1] === 'x' ? [p[0], -p[1]] : [-p[0], p[1]];
+    else if ((m = say.match(/[Ff]lip (?:it |the tile |the L )?over the (x|y)-axis/))) r = m[1] === 'x' ? [p[0], -p[1]] : [-p[0], p[1]];
     else if (/halfway/.test(say)) r = [-p[0], -p[1]];
     else if ((m = say.match(/[Qq]uarter turn round \(0, 0\), (clockwise|counterclockwise)/))) r = m[1] === 'clockwise' ? [p[1], -p[0]] : [-p[1], p[0]];
     if (r && !same(r, it.at)) fail(it, 'tile key ' + it.at + ' but the words give ' + r);
+    /* the whole L (his piece and the see-through one) stays on the floor, -5..5 */
+    (it.pinCells || []).forEach(c => { if (Math.abs(it.at[0] + c[0]) > 5 || Math.abs(it.at[1] + c[1]) > 5) fail(it, 'L cell off the floor'); });
+    (it.pins || []).forEach(q => { if (Math.abs(q[0]) > 5 || Math.abs(q[1]) > 5) fail(it, 'shown tile off the floor'); });
     if (r) return; }
   if (D.length === 1 && /^Slide it/.test(say)) { const [dx, dy] = dir(say), r = [D[0].p[0] + dx, D[0].p[1] + dy];
     if ((m = say.match(/New (x|y)\?/))) { const wantQ = m[1] === 'x' ? /→ A′\(\?, (−?\d+)\)/ : /→ A′\((−?\d+), \?\)/, mm = txt.match(wantQ); if (!mm || sgn(mm[1]) !== (m[1] === 'x' ? D[0].p[1] : D[0].p[0])) fail(it, 'the kept number shown wrong'); return key(m[1] === 'x' ? r[0] : r[1]); }

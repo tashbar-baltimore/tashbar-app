@@ -3,7 +3,7 @@
    home bone rope nose hope note joke stone cute cube mule tube. Our own sentences (6 words or fewer).
    Builds on: Units 9-10, magic e with a and i. Engine: l1-unit.js (pattern mode). */
 L1U({
-id: 'g1-ws11', skill: 'I can read and spell long o and long u words with magic e.', builds: 'Long i with magic e (kite, pine)',
+id: 'g1-ws11', scene: 'hop', skill: 'I can read and spell long o and long u words with magic e.', builds: 'Long i with magic e (kite, pine)',
 game: { game: 'snowline', skill: 'WS.G1.U11' },
 v: 'o', known: ['a', 'i', 'o', 'e', 'u'],
 words: ['home', 'bone', 'rope', 'nose', 'hope', 'note', 'joke', 'stone', 'cute', 'cube', 'mule', 'tube'],

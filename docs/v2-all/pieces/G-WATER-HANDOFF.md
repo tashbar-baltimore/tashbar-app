@@ -1,0 +1,143 @@
+# G-WATER HANDOFF: the water race (math: fractions, decimals, percents, integers, number line)
+
+Seat from `docs/v2-all/MATH-FINISH-PROMPT.md` section 3. Lock `claude/claim-math-finish-G-WATER`.
+Session: session_01XZmJ1bEH2v8bRuYzH2NKJY. Working branch `claude/brave-carson-lfxquw`, merged into `claude/v2-all` after each step.
+
+## Done
+- 2026-12-20: seat claimed (lock branch + STATUS F line).
+- 2026-12-20: **chapter 1 "The Upper River" playable** in `v2/app/games/river/` (bank.js, help.js, world.js, game.js, river.css, index.html):
+  - bank: W1 efr5 (35 ropes), W2 mix5 (18), W3 dec5 (28), W4 afr5 (57) = 138; every right answer checked by a script (0 errors),
+    every miss line 10 words or fewer, `game-mistakes.js river` clean (registered there).
+  - 3D river (three.js): banks, pines, rocks, peaks, flowing water, wake; the marker rope = a number line with cork floats at every
+    mark and boards at the labelled marks; lantern floats mark each channel; the boat waits 12 m before the rope (every mark readable);
+    a wrong channel: the boat runs aground on a sand bar 7.5 m before the rope, every channel shows its number (his red, the right one
+    green), one line why, "Row on" rows off and through the right channel; the rope comes back 2 later and one like it 6 later.
+  - run of 12 (3 review ropes from earlier levels), pass 10; pressure every 3 ropes after 4 of the first 5; driftwood to steer around;
+    "Calm water" switch; the rapids (last 4 ropes: faster, white water, boss music; won with at most 1 miss); trick names on fast
+    right answers; gear (brass bell, long oars, keeper's flag); story opening (GKIT, harbour cast) and payoff; handoff `?lv=` /
+    `?skill=` with "Back to the lesson"; the same mistake twice opens "How to do it" with "Back to the lesson" (until F4 lands).
+  - checks: `v2/tests/river-monkey.js` (random tapping) 60 s per size: 0 page errors, no freeze. Looked at 1366 and 390: run, miss,
+    reveal, title, opening, map.
+
+## Review 1 (docs/v2-gallery/reviews/river-rev1.json): NOT DONE, scores 3,2,3,3,3,4,3,3,3,3,2; pairs 3,3,4,4
+Fixed after it (2026-12-20):
+- Bank rebuilt (243 ropes): every wrong channel comes from the number he sees, with its own why line (W1 compare: "3/4 is 9/12.
+  5/6 is 10/12."; W3 compare: "Line them up: 0.200 is less than 0.250."); on a spot rope the wrong channels are on marks exactly when
+  the right one is (none can be ruled out by place); no channel at 0; "1 tenth" grammar; W2 has 2-whole numbers (2 3/4 vs 11/4 vs
+  5/4) and "which mixed number" boards; W3 has word boards ("Steer to 7 tenths": 0.7 / 0.07 / 0.007); W4 ropes in half-size parts so
+  "added the bottoms" sits on a mark. Checked by script: 0 wrong keys, 0 untrue why lines, all 10 words or fewer, game-mistakes clean.
+- Second job is academic: crates float down with a number; catch only the one equal to your last answer (6/8 for 3/4, 0.70 for 0.7,
+  9/4 for 2 1/4), steer around the look-alike (the rope's own wrong channels). Driftwood is gone. Calm water turns crates off.
+- Boss: W4's last 6 ropes are the gorge (the boat never fully stops, the rope swings, white water, boss music); other levels 4 rapids.
+- World: people of the river on the bank at each rope (Reb Shimon at the first), cheering a right channel; spray from the lanterns and
+  a camera kick on a right channel; a stretch per level (W1 morning pines, W2 golden bend, W3 misty narrows, W4 evening approach);
+  the harbour shul in the bar grows nearer with every rope and level; the map has a river path with the shul at the end and the
+  crates kept; reveal boards staggered and pulled in at the rope ends (phone); boards drop away after a right rope.
+- Daily session: 5 runs a day, then "That is today's river" and only the map (FOCUS 2.4). Which look-alike caught him: P.slips
+  (localStorage `riverrun1`), for F-LOOP F7 to send to the teacher's view.
+
+## Review 2 (docs/v2-gallery/reviews/river-rev2.json): NOT DONE, scores 3,3,4,3,4,4,3,4,3,4,3; pairs 3,4,3,3
+Bank: all items right, every why true. Fixed after it (2026-12-20):
+- each run climbs easy -> hard (bank items carry h 1-3; game.js pickRun takes a third of each, in order);
+- the same mistake twice teaches THAT mistake (help.js TEACH per level:slip) plus "This one: <rule>";
+- W1 compares only efr5's kinds (one bottom a multiple of the other); mirror channels gone; near channels vary sides (G3c clean);
+- W3 thousandths ropes and 0.5 = 0.50; W4 take away with mixed numbers, at most 10 adds + 5 takes per bottom;
+- words: no "times", no ÷ in W2, no "shot the rapids"/"pushed"/"decide", "1 mark", same-bottom compare line;
+- the gorge: rock walls close in, light darker; the harbour shul on the 3D horizon, nearer with progress; lanterns keep clear of boards.
+Still open: "no lesson opens the game" (half.js lines come only after the level passes review: the rule); recorded voices (9);
+painted scenery (4) and the painted map (8) wait on GAME-RIVER-1; one surprise per level (7).
+
+## Review 3 (docs/v2-gallery/reviews/river-rev3.json): NOT DONE, scores 3,4,4,3,4,4,3,4,3,4,3; pairs 3,4,3,3
+Fixed after it (2026-12-20):
+- W4: take away that breaks a whole (2 1/4 − 3/4), sums within 1 on a 0-1 rope;
+- W3: no mirror channels; thousandths on a 0.x-0.x+1 hundredths rope with swapped-digit look-alikes;
+- W1: multiply lines only; compare ropes cut in the biggest bottom;
+- the map ends the day after 5 rides (not when sent from a lesson);
+- the twin rope is gold;
+- revealed boards get their own heights when close;
+- words: flood/keeper opening lines, level and payoff lines, plain trick names, "Pick the right number", map stop names.
+Still open: W4 finale scene and painted backdrop (art: GAME-RIVER-1); recorded voices; lesson picture on the same slip twice.
+
+## Review 4 (docs/v2-gallery/reviews/river-rev4.json): NOT DONE, scores 3,4,4,3,4,4,3,4,3,4,3; pairs 4,4,4,3
+Fixed after it (2026-12-20):
+- W4 take-away from a mixed number in afr5's words ("change it to a fraction first"), right lines whole;
+- W2 boards: each wrong board has its own line; "You need 3 tenths";
+- the question stays up during a miss;
+- each stretch its own place (W2 the old lock gates, W3 an eagle, W4 the town's houses: library models);
+- each level's payoff its own scene (focus on the harbour painting: the boat, the water steps, the shul, the whole harbour);
+- end card "12 ropes right"; plain first hint.
+Still open: recorded voices (9); painted scenery/finale/map (art order GAME-RIVER-1); the teacher's view of the look-alikes (F-LOOP F7).
+
+## Review 5 (docs/v2-gallery/reviews/river-rev5.json): scores 3,4,4,3,4,4,4,4,4,4,4; pairs 4,4,4,4 (fun and feel 4)
+Fixed after it (2026-12-20):
+- each channel is one gold arch;
+- "Show me how" draws this rope (marks, the right place green, his choice red);
+- the gorge walls close in rope by rope;
+- bigger boards in the mist on phones;
+- no sevenths or ninths;
+- take-away ropes 0 to 1;
+- best streak capped at the ropes;
+- hints match the rope kind; item 76 line fixed.
+Under 4 and waiting on art (GAME-RIVER-1): story (its own finale and on-the-way paintings) and graphics (painted backdrop).
+Also waiting: the teacher's view of P.slips waits on F-LOOP F7.
+
+## Review 6 (docs/v2-gallery/reviews/river-rev6.json): 3,4,4,3,4,4,4,4,4,4,4; pairs 4,4,4,4
+Story (1) and graphics (4) are the two points under 4: story waits on art; graphics' code part (boards on the phone) fixed after it.
+Done since: half.js lines g4-math/efr5 mix5 dec5 afr5 -> river W1-W4 (dec5 moved from the Harbour Pilot); GAMES 'river'.
+Chapter 2 The Middle River BUILT (bank W5 ufr6 61 ropes, W6 mfr6 41, W7 dfr6 37; all answers checked; game-mistakes clean; moods c5-c7;
+cargo: wood for the new aron; How to do it + per-mistake teaching). NOT yet reviewed; no half.js lines for g5 yet.
+
+## Next step (exact)
+1. Review 7 (chapter 2, `docs/v2-gallery/reviews/river-rev7.json`): 3,4,4,3,4,4,3,4,4,3,3; pairs ufr6-W5 3, mfr6-W6 2, dfr6-W7 3.
+   FIXED after it (commit "review 7 fixes"): the broken W6 board (16/3 shown as a decimal over 1); W5 in ufr6's words ("Change it too",
+   "Make both sixths first", "Wholes with wholes", "Count by each bottom" in steps), right lines end with the answer, the made-up
+   extra-whole channel is now "forgot the whole", 1/2 - 1/6 = 3/6 has its own line; W6 tops-only board (Eli's mistake), "Times less
+   than 1 makes it less" (mfr6's words), no w+1 board; W7 dfr6's own decoys (flipped the wrong one, did not divide, one whole only);
+   ropes show the model: W5 boards at the two fractions he adds, W6 boards at the second fraction's pieces, small W6 answers on a 0 to 1/2
+   rope, W7 1/b / w on 0-1 when it fits. NOT done: a new kind of rope for chapter 2 (ingredient 7, e.g. pieces dropping onto a 0-4 rope
+   for 4 / 1/3), the phone board placement under the question card (ingredient 4).
+2. Chapters 3 and 4 are BUILT (W8 adec5, W9 mdec6, W10 dec7; W11 fdp7, W12 dec8; 12 levels, 566 items, game-mistakes clean, chk PROBS []).
+   W12 writes repeating decimals with the bar (0.3 with a combining overline, as dec8 does). Cargo stand-ins: oil barrels (c3), sefarim
+   boxes (c4). Next: screens of chapter 2 again + chapters 3-4, then ONE fresh review of chapters 2-4 -> river-rev8.json; fix under 4;
+   then half.js: ufr6 mfr6 dfr6 -> W5 W6 W7, adec5 mdec6 dec7 -> W8 W9 W10, fdp7 dec8 -> W11 W12 (move them off the Harbour Pilot,
+   as dec5 was), and `node v2/tests/half.js`.
+3. Then g3-math/dec3 (own level) and the Grade 6-8 integer and number-line rows (needs negative channels: push() now refuses n <= 0).
+4. Art: GAME-RIVER-1 and GAME-RIVER-2 (both SENT 2026-12-20, docs/art-orders/) not arrived; swap them in when they land in the Art Inbox.
+5. Still waiting: recorded voices; the teacher's view of P.slips (F-LOOP F7).
+
+## Chapter 1 plan (decided 2026-12-20)
+**Name: The River Run.** Folder `v2/app/games/river/` (bank.js, help.js, world.js, game.js, river.css, index.html), built like Snowline
+(3D three.js world from `v2/app/lib`, STAGE + GKIT, `?lv=`/`?skill=` handoff, `postMessage('half-done')`), its own look.
+- **Story (shown, cast reused):** Yossi (the harbour pilot boy, `game-harbour-pilot-*`) brings the new Sefer Torah down the river to the
+  harbour shul for its hachnasas Sefer Torah. The spring flood washed away the channel buoys. The river keeper (Reb Shimon,
+  `game-harbour-keeper`) strung marker ropes across the river, marked like a number line. Only the right channel is deep enough.
+  Payoff: the men of the shul (`game-harbour-men-group`) at `game-harbour-shul-front`.
+- **The move IS the math:** across the river floats a marker rope = a number line (0, 1, 2 ... and its tick marks). Three channels
+  (buoy pairs) sit at their TRUE places on that line. Two kinds of gate:
+  - `spot`: the rope's marks show, the channels carry no number; "Steer to 3/4" = find the place. The two wrong channels sit where the
+    usual mistakes land (counted from the wrong end, counted the marks not the spaces, added tops and bottoms, 0.07 for 0.7 ...).
+  - `pick`: the channels carry boards with numbers in shuffled lanes, the rope is in mist; "Which is more?" After he steers, the mist
+    lifts and every buoy shows its number on the rope (the line teaches why).
+- **Levels of chapter 1 (one per lesson that has NO game now):** W1 efr5 (equal fractions, compare), W2 mix5 (mixed numbers on 0-3),
+  W3 dec5 (+dec3: tenths, hundredths, thousandths; compare), W4 afr5 (add and take away fractions, like bottoms). Later chapters:
+  ufr6 mfr6 dfr6 (c2), adec5 mdec6 dec7 (c3), fdp7 dec8 (c4), then the G1-3 Bakery rows and Grade 6-8 integer rows.
+- **Run:** 12 gates (short daily session), pass 10; 3 of 12 from earlier levels (his misses first). A miss: the boat scrapes the shallows
+  and slows (the wrong channel is shallow: sand shows), one line why, the gate comes back 2 later and a new one like it 6 later.
+- **Focus training:** pressure (river speed, how close the look-alike channels sit) moves every 3 gates toward ~8 of 10 right; starts
+  only after 4 of the first 5 right; skill never moves; "Calm water" switch turns off speed-up and the logs to steer around.
+- **Second job:** between gates, driftwood logs float down; he steers left/right around them (bump costs speed, never money).
+- **Money:** only the stage/server (S.right / S.wrong; GameCore gameRight/gameStreak/gameBest).
+
+## Decisions
+- Chapter 1 uses only art already in `art/` (boat-3 glb, pines, rocks, peaks, water texture, harbour cast and paintings): no wait.
+  A river world kit (raft or river boat from behind, painted buoys, the river paintings for openings) is ordered as ONE kit after
+  chapter 1 plays, if the fresh review asks for it.
+- The lessons it takes get their `half.js` line only when the level passes its review (rule: "add each line when the level passes").
+
+## Open problems
+- M6 started The Harbour Pilot in 2.0 (`v2/app/games/harbour/`) for decimals; the finish prompt says no new work on it as designed. Check what exists and reuse its item bank.
+
+## Checks
+- `node docs/v2-all/program/game-mistakes.js river -v` (bank check), `node v2/tests/game-mistakes.js` (all banks vs baseline).
+- `MONKEY_MS=60000 node v2/tests/river-monkey.js` (random tapping at 1366 and 390, CPU 4x slower).
+- Look: build with `V2_OUT=<dir> node v2/build.js`, open `<dir>/games/river/index.html?lv=W1` through a route (see river-monkey.js).

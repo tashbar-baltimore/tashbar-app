@@ -231,7 +231,9 @@
     return PV.whyNum(it.n, ans);
   };
   /* feedback line */
-  PV.fb = function (cls, html, speak) { var f = $('#fb'); if (!f) return; f.className = 'st-fb ' + cls; f.innerHTML = html; if (speak !== false) STAGE.speak(html); };
+  PV.fb = function (cls, html, speak) { var f = $('#fb'); if (!f) return; f.className = 'st-fb ' + cls; f.innerHTML = html; if (speak !== false) STAGE.speak(html);
+    /* the message must be on the screen (audit 2026-12-20: on a 1366x768 Chromebook the red message of a spelling miss sat below the fold) */
+    if (f.getBoundingClientRect && f.scrollIntoView) { var r = f.getBoundingClientRect(), vh = window.innerHeight || 768; if (r.bottom > vh || r.top < 0) f.scrollIntoView({ block: 'nearest' }); } };
   PV.info = function (html) { PV.fb('info', html); };
 
   /* THE RUNNER: screens in order; a screen is {sec, label, run(next)} */
@@ -312,18 +314,24 @@
      it.pieces [src for the first ten, src for the next ten, ...] (so he sees the ten), it.size in %. st = { n: pieces there, gone: {i: 1}, tap: '+'|'-'|'' } */
   PV.scenePieces = function (it, st) {
     var host = $('#pvspots'); if (!host) { $('.st-nav').insertAdjacentHTML('beforebegin', '<div class="pv-scene solo" id="pvsc"><img class="pv-scene-bg" src="' + (PV.L.scene || {}).pic + '" alt=""><div class="pv-spots" id="pvspots"></div></div>'); host = $('#pvspots'); }
-    var h = '';
-    for (var i = 0; i < st.n; i++) { var p = it.slots[i], tap = st.tap === '-' && i < it.a || st.tap === '+' && i >= it.a;
-      h += '<button class="pv-pc' + (st.gone[i] ? ' gone' : '') + (i === st.fresh ? ' new' : '') + (tap ? ' tap' : '') + '" data-scp="' + i + '" style="left:' + p[0] + '%;top:' + p[1] + '%;width:' + (it.size || 5) + '%"' + (tap ? '' : ' tabindex="-1"') + ' aria-label="link ' + (i + 1) + '"><img src="' + it.pieces[Math.floor(i / 10) % it.pieces.length] + '" alt=""></button>'; }
-    if (st.tap === '+' && it.pile) h += '<button class="pv-pile" id="pvpile" style="left:' + it.pile.x + '%;top:' + it.pile.y + '%;width:' + (it.pile.w || 14) + '%" aria-label="' + (it.pile.label || 'add one') + '"><img src="' + it.pile.src + '" alt=""></button>';
+    var h = it.underHtml || '';   /* it.underHtml: html drawn under the pieces (a tray, a shelf; seat L-K1 2026-12-20) */
+    /* it.frame: every empty place shows as an outline, so he sees the row of 10 fill (HoS 2026-12-20: the picture is the math) */
+    if (it.frame) for (var e = st.n; e < it.slots.length; e++) h += '<span class="pv-slot" style="left:' + it.slots[e][0] + '%;top:' + it.slots[e][1] + '%;width:' + (it.size || 5) + '%"></span>';
+    var lastLive = -1; if (it.fromEnd) for (var j = 0; j < st.n; j++) if (!st.gone[j]) lastLive = j;   /* it.fromEnd: he takes the last one each time (the bottom bridge first) */
+    for (var i = 0; i < st.n; i++) { var p = it.slots[i], tap = st.tap === '-' && i < it.a && (!it.fromEnd || i === lastLive) || st.tap === '+' && i >= it.a;
+      h += '<button class="pv-pc' + (st.gone[i] ? ' gone' : '') + (i === st.fresh ? ' new' : '') + (tap ? ' tap' : '') + '" data-scp="' + i + '" style="left:' + p[0] + '%;top:' + p[1] + '%;width:' + (it.size || 5) + '%"' + (tap ? '' : ' tabindex="-1"') + ' aria-label="' + (it.pname || 'link') + ' ' + (i + 1) + '"><img src="' + it.pieces[p[2] != null ? p[2] : Math.floor(i / 10) % it.pieces.length] + '" alt=""></button>'; }   /* p[2]: this place's piece (two rows that match: a double) */
+    if (st.tap === '+' && it.pile) h += '<button class="pv-pile" id="pvpile" style="left:' + it.pile.x + '%;top:' + it.pile.y + '%;width:' + (it.pile.w || 14) + '%' + (it.pile.half ? ';aspect-ratio:1' : '') + '" aria-label="' + (it.pile.label || 'add one') + '"><img src="' + it.pile.src + '" alt=""' + (it.pile.half ? ' style="object-fit:cover;object-position:' + it.pile.half + ' center"' : '') + '></button>';   /* pile.half 'left'|'right': one cell of a two-cell sheet */
     host.innerHTML = h;
   };
   /* "I do" in the scene: the guide does it, step by step (it.a pieces there, then each step puts or takes some, with its line) */
+  /* "Watch me" in the scene (HoS 2026-12-20, the Why? lesson shape: "This one is MY turn. Just watch me."): it plays by itself, one short
+     line at a time, the pieces moving in the picture; it.end names the button after it (e.g. 'Your turn! I will help'). it.tap: true keeps
+     the old "Show me" tap before it plays. */
   PV.sceneDemo = function (sc, title, it, steps, done) {
-    PV.show(sc, STAGE.say(title) + '<ol class="demo" id="dmo"></ol>');
+    PV.show(sc, '<p class="demo-mine">My turn. Just watch.</p>' + STAGE.say(title) + '<ol class="demo" id="dmo"></ol>');
     var st = { n: it.a, gone: {}, tap: '' }, k = 0; PV.scenePieces(it, st);
     var step = function () {
-      if (k >= steps.length) { PV.next('Next', done || function () { PV.go(); }); return; }
+      if (k >= steps.length) { PV.next(it.end || 'Next', done || function () { PV.go(); }); return; }
       var s = steps[k++], add = s.put || 0, take = s.take || 0, t = 0;
       $('#dmo').insertAdjacentHTML('beforeend', '<li>' + s.line + '</li>'); STAGE.speak(s.line);
       var one = function () {
@@ -332,7 +340,8 @@
         STAGE.tone([[520 + st.n * 25, .05, .08, 'triangle']]); PV.scenePieces(it, st); setTimeout(one, 420); };
       setTimeout(one, 700);
     };
-    PV.next('Show me', function () { $('#nav').innerHTML = ''; step(); });
+    if (it.tap) PV.next('Show me', function () { $('#nav').innerHTML = ''; step(); });
+    else { $('#nav').innerHTML = ''; setTimeout(step, 600); }
   };
   /* a coordinate grid drawn over the scene picture (seat M2, g6-math quad7: the fair yard from above). o = { box: [x0, y0, x1, y1] in % of the
      scene (where the lines from min to max sit), min, max, pts: [[x, y, label]], pins: [[x, y, src]] (pictures standing on points),
@@ -536,6 +545,7 @@
   PV.ask = function (sc, it, mode, done, extra) {
     if (it.then && done) { var done0 = done; done = function (ok, i0, ans) { if (!ok) { done0(false, it, ans); return; } var t = it.then; PV.ask(sc, t, mode, function (ok2, i2, a2) { done0(ok2, it, a2); }, extra); }; }   /* it.then: he shades or counts first, then answers (one item) */
     var quiet = mode === 'check'; STAGE.item(); STAGE.quiet(quiet); window.__ai = it;
+    if (it.keepScene) setTimeout(function () { if ($('#pvspots')) PV.scenePieces(it.keepScene, { n: it.keepScene.a + (it.keepScene.op === '+' ? it.keepScene.b : 0), gone: {}, tap: '' }); }, 0);   /* it.keepScene: a follow-up question keeps the pieces he just put in the scene (num1: odd or even?) */
     var nh = PV.nextHint; PV.nextHint = null;   /* a Together screen can set PV.nextHint = [text, behindButton] before it asks */
     if (nh && !it.hint) { it.hint = nh[0]; it.hintBtn = nh[1]; }
     PV._hint = (!quiet && it.hint && typeof it.hint === 'string') ? { text: it.hint, open: !it.hintBtn } : null;
@@ -551,14 +561,16 @@
     var body = '';
     if (it.kind === 'scene' && it.op) {   /* he puts it.b pieces onto it.a (op '+': tap the pile) or takes it.b away (op '-': tap a piece), in the scene
        itself, then writes how many. In the check they are already put or taken, so he only writes (like tenf). */
-      var st = { n: it.a + (quiet && it.op === '+' ? it.b : 0), gone: {}, tap: quiet ? '' : it.op }, padOn = false;
+      var st = { n: it.a + (quiet && it.op === '+' && !it.qleave ? it.b : 0), gone: {}, tap: quiet ? '' : it.op }, padOn = false;   /* it.qleave: the check leaves the empty places showing (the missing number) */
       if (quiet && it.op === '-') for (var q = it.a - it.b; q < it.a; q++) st.gone[q] = 1;
       var ngone = function () { return Object.keys(st.gone).length; }, put = function () { return st.n - it.a; };
-      var line = function () { return it.op === '+' ? (put() ? it.a + ' and ' + put() + ' more' : (it.pile && it.pile.cue) || 'Tap the pile to put one.') : (ngone() ? it.a + ' take away ' + ngone() : 'Tap one to take it away.'); };
+      var line = function () { if (it.quietLine) return put() ? '' : (it.pile && it.pile.cue) || ''; return it.op === '+' ? (put() && !it.hideCount ? (it.step ? (put() / it.step) + ' ' + (it.gname || 'group') + (put() > it.step ? 's' : '') : it.upTo ? st.n + ' ' + (it.pname || 'piece') + 's' : it.a ? it.a + ' and ' + put() + ' more' : put() + ' ' + (it.pname || 'piece') + (put() > 1 ? 's' : '')) : (it.pile && it.pile.cue) || 'Tap the pile to put one.') : (ngone() ? it.a + ' take away ' + ngone() : 'Tap one to take it away.'); };
       PV.show(sc, head + STAGE.say((quiet && it.qsay) || it.say) + (it.show || '') + (it.cue && !quiet ? '<p class="tf-cue">' + it.cue + '</p>' : '') + '<div class="runline" id="rl"></div><div id="tfp" hidden></div>');
-      var padUp = function () { if (padOn) return; if (quiet || (it.op === '+' && put() === it.b) || (it.op === '-' && ngone() === it.b)) { padOn = true; $('#tfp').hidden = false; } };
+      var padUp = function () { if (padOn) return; if (quiet || (it.op === '+' && put() === it.b) || (it.op === '-' && ngone() === it.b)) { padOn = true; $('#tfp').hidden = false;
+        /* the keypad comes with its question (fresh review L-23 2026-12-20: '13 eggs' over the keypad, when he must write the pairs) */
+        var h1 = $('.st-cmd h1'), sb = $('.st-cmd .st-say'); if (!quiet && it.qsay && h1) { h1.innerHTML = it.qsay; if (sb) sb.setAttribute('data-say', String(it.qsay).replace(/<[^>]+>/g, '')); STAGE.speak && STAGE.speak(it.qsay); } } };
       var draw = function () { PV.scenePieces(it, st); $('#rl').innerHTML = quiet ? '' : line();
-        var pl = $('#pvpile'); if (pl) pl.onclick = function () { if (put() >= it.b) { PV.info('That is ' + it.b + ' more already.'); return; } st.n++; st.fresh = st.n - 1; STAGE.tone([[520 + st.n * 25, .05, .08, 'triangle']]); draw(); padUp(); };
+        var pl = $('#pvpile'); if (pl) pl.onclick = function () { if (put() >= it.b) { PV.info(it.hideCount ? 'Every place is full.' : it.upTo ? 'That makes ' + st.n + ' already.' : 'That is ' + it.b + ' more already.'); return; } var k0 = it.step || 1; while (k0-- > 0 && put() < it.b) { st.n++; st.fresh = st.n - 1; } STAGE.tone([[520 + st.n * 25, .05, .08, 'triangle']]); draw(); padUp(); };   /* it.step: one tap puts a whole group */
         $$('.pv-pc.tap').forEach(function (b) { b.onclick = function () { var i = +b.dataset.scp;
           if (it.op === '+') { st.n--; st.fresh = -1; }
           else if (st.gone[i]) delete st.gone[i]; else if (ngone() < it.b) st.gone[i] = 1; else { PV.info('You took away ' + it.b + ' already.'); return; }
@@ -644,6 +656,7 @@
     if (it.kind === 'nline') {   /* Level 1 (seat 2L0): count on or back on a number line of 11 numbers. it.from is gold; he taps each number
        he lands on, one hop at a time (it.by hops; minus counts back). Tapping the start again, or skipping a number, is a miss. */
       var top = Math.max(it.from, it.from + it.by), bot = Math.min(it.from, it.from + it.by), lo = Math.max(it.neg ? -99 : 0, Math.min(bot - 2, top + 2 - 10)), nat = 0, hits = [];   /* it.neg (Level 6 integers): the strip goes below 0 */
+      if (top > lo + 10) lo = top - 10;   /* a hop of 9 (17 − 9): keep the start on the strip */
       if (it.max != null && lo + 10 > it.max) lo = Math.max(0, it.max - 10);   /* it.max: the strip never shows a number past it (count back within 20) */
       PV.show(sc, head + STAGE.say(it.say) + (it.show || '') + '<div class="nl" id="nl"></div><div class="nlh">' + (quiet ? '' : 'Tap where each hop lands.') + '</div>');
       var drawL = function () { var h = ''; for (var v = lo; v < lo + 11; v++) { var hi = hits.indexOf(v);
@@ -1032,7 +1045,7 @@
         finish(ok, '(' + at.map(sg).join(', ') + ')', $('#plk'), it.why || ('Across ' + it.at[0] + ', then up ' + it.at[1] + '.')); };
       if (it.box && $('#pvspots')) {   /* on the scene (quad7): the grid lies on the picture; his dot is it.pin, the thing he puts there */
         $('#plb').style.display = 'none';
-        drawP = function () { $('#pvspots').innerHTML = PV.sceneGrid({ box: it.box, min: lo, max: M, tap: true, pinSize: it.pinSize, pts: (it.pts || []).concat(at && !it.pin ? [[at[0], at[1], '']] : []), pins: (it.pins || []).concat(at && it.pin ? [[at[0], at[1], it.pin, it.pinT]] : []) });
+        drawP = function () { $('#pvspots').innerHTML = PV.sceneGrid({ box: it.box, min: lo, max: M, tap: true, pinSize: it.pinSize, pts: (it.pts || []).concat(at && !it.pin ? [[at[0], at[1], '']] : []), pins: (it.pins || []).concat(at && it.pin ? [[at[0], at[1], it.pin, it.pinT]].concat((it.pinCells || []).map(function (c) { return [at[0] + c[0], at[1] + c[1], it.pin, it.pinT]; }).filter(function (q) { return q[0] >= lo && q[0] <= M && q[1] >= lo && q[1] <= M; })) : []) });   /* it.pinCells: the other cells of his piece (tran9's L) */
           $('#pvsc').classList.add('asking');
           $$('[data-pl]').forEach(function (g) { g.onclick = function () { at = g.dataset.pl.split(',').map(Number); STAGE.tone([[560, .04, .06, 'sine']]); drawP(); }; }); };
       }
@@ -1119,25 +1132,39 @@
     }
     if (it.kind === 'spell') {   /* WORD STUDY: hear a word (or read a clue) and spell it. Tap a letter tile to put it in the next empty box; tap a box to take its letter back; Check.
          it.n = the word; it.tiles = the letter tiles (default: the word's letters + 3 decoys, shuffled); it.hear = what the guide reads ("sat. Dan sat down. sat."); it.sent = a sentence with ___ (optional); it.clue = a meaning clue (optional) */
-      var wd = String(it.n), tl = it.tiles || PV.tilesFor(wd), sx = [], hear = it.hear || wd, nb = Math.max(wd.length, it.boxes || 0);   /* it.boxes: more boxes than letters, so the boxes do not give away the word's length */
+      var wd = String(it.n), tl = it.tiles || PV.tilesFor(wd), sx = [], hear = it.hear || wd, nb = it.chunk ? (it.boxes || 1) : Math.max(wd.length, it.boxes || 0);
+      /* A GROWING LINE (audit 2026-12-20: "cat" showed 5 boxes right after Watch me taught 3 sounds, 3 boxes): when a maker asks for more
+         boxes than letters so the count does not give the word away, he sees one box per letter he has put, plus one empty box for the next.
+         The sound boxes of Watch me stay the only boxes whose number means something. */
+      var grow = !it.chunk && (it.boxes || 0) > wd.length, nbMax = nb;
+      var nbNow = function () { if (!grow) return nb; var last = -1; for (var i = 0; i < nbMax; i++) if (sx[i] != null) last = i; return Math.min(nbMax, last + 2); };   /* it.chunk: the tiles are word parts (con, vert), one part per box (Word Study 6-8, WS6) */   /* it.boxes: more boxes than letters, so the boxes do not give away the word's length */
       it.tiles = tl;
+      /* FILL THE GAP and FIX IT (Word Study 2026-12-20, WS2's ask): it.parts = the word in parts (['h', 'ea', 'd']); it.gap = the parts left
+         empty (he drops only those in: the tiles are the right part and its look-alikes). it.fix = {at, put}: every part is shown, but part
+         "at" shows the wrong "put"; he taps the wrong one to take it out, then puts the right one. Tapping a right part is a slip (it is not first-try right). */
+      var fx = {}, slip = false;
+      if (it.parts) { nb = it.parts.length; it.parts.forEach(function (p, i) { if (!it.gap || it.gap.indexOf(i) < 0) fx[i] = p; }); }
+      if (it.fix) fx[it.fix.at] = it.fix.put;
       PV.show(sc, head + STAGE.say(it.say) + (it.show || '') + (it.sent ? '<p class="spsent">' + it.sent.replace('___', '<span class="spgap">' + (it.boxes ? '_____' : wd.replace(/./g, '_ ')) + '</span>') + '</p>' : '') +
         (it.clue ? '<p class="spsent"><b>Clue:</b> ' + it.clue + '</p>' : '') + '<div id="spw"></div>');
       /* ON THE SCENE (Word Study 2026-12-20, check S1): it.at = {x, y, w} in % of the scene picture: the boxes sit on that thing in the
          scene (the sign, the jar's label, the door), so he writes the word onto the place where it belongs; tiles stay beside it. */
-      var onSc = null, boxH = function () { return '<div class="spboxes' + (onSc ? ' pv-onboxes' : '') + '">' + Array.apply(null, Array(nb)).map(function (c, i) { return '<button class="spbox' + (sx[i] != null ? ' on' : '') + '" data-sx="' + i + '" aria-label="box ' + (i + 1) + '">' + (sx[i] != null ? tl[sx[i]] : '') + '</button>'; }).join('') + '</div>'; };
+      var onSc = null, boxH = function () { return '<div class="spboxes' + (onSc ? ' pv-onboxes' : '') + '">' + Array.apply(null, Array(nbNow())).map(function (c, i) { return fx[i] != null ? '<button class="spbox on given' + (it.parts ? ' chunk' : '') + '" data-sx="' + i + '" aria-label="box ' + (i + 1) + '">' + fx[i] + '</button>' : '<button class="spbox' + (it.chunk || it.parts ? ' chunk' : '') + (grow ? ' grow' : '') + (sx[i] == null && grow ? ' next' : '') + (sx[i] != null ? ' on' : '') + '" data-sx="' + i + '" aria-label="box ' + (i + 1) + '">' + (sx[i] != null ? tl[sx[i]] : '') + '</button>'; }).join('') + '</div>'; };
       var drawSp = function () {
         if (onSc) onSc.innerHTML = '<div class="pv-onsc" style="left:' + it.at.x + '%;top:' + it.at.y + '%;width:' + (it.at.w || 40) + '%">' + boxH() + '</div>';
         $('#spw').innerHTML = '<div class="sphear"><button class="trade" id="sph">🔊 Hear it</button></div>' + (onSc ? '' : boxH()) +
-          '<div class="sptiles">' + tl.map(function (t, i) { return '<button class="sptile" data-st="' + i + '"' + (sx.indexOf(i) >= 0 ? ' disabled' : '') + '>' + t + '</button>'; }).join('') + '</div>' +
+          '<div class="sptiles">' + tl.map(function (t, i) { return '<button class="sptile' + (it.chunk ? ' chunk' : '') + '" data-st="' + i + '"' + (sx.indexOf(i) >= 0 ? ' disabled' : '') + '>' + t + '</button>'; }).join('') + '</div>' +
           '<div style="text-align:right"><button class="trade" id="spk" style="font-size:22px;padding:12px 26px">Check</button></div>';
         $('#sph').onclick = function () { STAGE.speak(hear); };
-        $$('[data-st]', $('#spw')).forEach(function (b) { b.onclick = function () { var e = -1; for (var i = 0; i < nb; i++) if (sx[i] == null) { e = i; break; } if (e < 0) return; sx[e] = +b.dataset.st; STAGE.tone([[560 + 40 * e, .05, .08, 'sine']]); drawSp(); }; });
-        $$('[data-sx]', onSc || $('#spw')).forEach(function (b) { b.onclick = function () { var i = +b.dataset.sx; if (sx[i] == null) return; sx[i] = null; drawSp(); }; });
-        $('#spk').onclick = function (e) { var got = ''; for (var i = 0; i < nb; i++) { if (sx[i] == null) { if (i < wd.length && !it.boxes) { PV.info('Fill every box.'); return; } continue; } got += tl[sx[i]]; } if (!got) { PV.info('Tap the letters.'); return; }
-          finish(got === wd, got, e.currentTarget, it.why); };
+        $$('[data-st]', $('#spw')).forEach(function (b) { b.onclick = function () { var e = -1; for (var i = 0; i < nb; i++) if (sx[i] == null && fx[i] == null) { e = i; break; } if (e < 0) return; sx[e] = +b.dataset.st; STAGE.tone([[560 + 40 * e, .05, .08, 'sine']]); drawSp(); }; });
+        $$('[data-sx]', onSc || $('#spw')).forEach(function (b) { b.onclick = function () { var i = +b.dataset.sx;
+          if (fx[i] != null) { if (it.fix && i === it.fix.at) { delete fx[i]; STAGE.tone([[420, .05, .08, 'sine']]); drawSp(); } else if (it.fix) { slip = true; STAGE.tone([[200, .08, .12, 'square']]); PV.info('That one is right.'); } return; }
+          if (sx[i] == null) return; sx[i] = null; drawSp(); }; });
+        $('#spk').onclick = function (e) { var got = ''; for (var i = 0; i < nb; i++) { if (fx[i] != null) { got += fx[i]; continue; } if (sx[i] == null) { if ((it.parts || i < wd.length) && !it.boxes) { PV.info('Fill every box.'); return; } continue; } got += tl[sx[i]]; } if (!got) { PV.info('Tap the letters.'); return; }
+          var okS = got === wd && !slip; $$('.spbox', onSc || $('#spw')).forEach(function (bx) { if (bx.textContent) bx.classList.add(okS ? 'good' : 'bad'); else if (grow) bx.remove(); });   /* the letters he put show right or wrong with the message (audit 2026-12-20: a wrong spelling stayed the 'put' colour under a red message) */
+          finish(okS, got, e.currentTarget, it.why); };
       };
-      onSc = it.at ? $('#pvspots') : null; if (onSc && $('#pvsc')) $('#pvsc').classList.add('asking');   /* after PV.show: the scene of THIS screen */
+      onSc = it.at ? $('#pvspots') : null; if (onSc && $('#pvsc')) $('#pvsc').classList.add('asking'); if (onSc && $('#spw')) $('#spw').parentNode.classList.add('pv-sponsc');   /* boxes are on the scene: a smaller clue picture and tiles keep Check on the screen (review 2026-12-20) */   /* after PV.show: the scene of THIS screen */
       drawSp(); setTimeout(function () { STAGE.speak(hear); }, 450); return;
     }
     if (it.kind === 'sort') {   /* WORD STUDY: sort word cards into piles. Tap a card, then its pile (tap a card in a pile to take it back); Check when every card is in a pile.
@@ -1147,7 +1174,7 @@
          scene (three shelves, three carts, three doors), and the cards go onto them there. */
       var soSc = null;
       var drawSo = function () {
-        var binsH = it.bins.map(function (b, j) { var pl = soSc ? it.places[j] : null; return '<div class="sobin' + (pl ? ' pv-onbin' : '') + '" data-sb="' + j + '" role="button" tabindex="0"' + (pl ? ' style="left:' + pl.x + '%;top:' + pl.y + '%;width:' + (pl.w || 28) + '%;min-height:' + (pl.h || 20) + '%"' : '') + '><b>' + b + '</b><span>' + it.cards.map(function (c, i) { return place[i] === j ? '<button class="sochip" data-sr="' + i + '">' + c[0] + '</button>' : ''; }).join('') + '</span></div>'; }).join('');
+        var binsH = it.bins.map(function (b, j) { var pl = soSc ? it.places[j] : null; return '<div class="sobin' + (pl ? ' pv-onbin' : '') + '" data-sb="' + j + '" role="button" tabindex="0"' + (pl ? ' style="left:' + pl.x + '%;top:' + pl.y + '%;width:' + (pl.w || 28) + '%;min-height:' + (pl.h || 20) + '%' + (pl.top ? ';transform:translate(-50%,0)' : '') + '"' : '')   /* pl.top: y is the top edge, it grows down (stacked shelves) */ + '><b>' + b + '</b><span>' + it.cards.map(function (c, i) { return place[i] === j ? '<button class="sochip" data-sr="' + i + '">' + c[0] + '</button>' : ''; }).join('') + '</span></div>'; }).join('');
         if (soSc) soSc.innerHTML = binsH;
         $('#sow').innerHTML = '<div class="socards">' + it.cards.map(function (c, i) { return place[i] < 0 ? '<button class="card socard' + (selS === i ? ' pick' : '') + '" data-so="' + i + '">' + c[0] + '</button>' : ''; }).join('') + '</div>' +
           (soSc ? '' : '<div class="sobins">' + binsH + '</div>') +
@@ -1160,7 +1187,7 @@
           finish(ok, place.slice(), e.currentTarget, it.why); };
       };
       PV.show(sc, head + STAGE.say(it.say) + (it.show || '') + '<div class="sortw" id="sow"></div>');
-      soSc = it.places && it.places.length === it.bins.length ? $('#pvspots') : null; if (soSc && $('#pvsc')) $('#pvsc').classList.add('asking');   /* after PV.show: the scene of THIS screen */
+      soSc = it.places && it.places.length >= it.bins.length ? $('#pvspots') : null; if (soSc && $('#pvsc')) $('#pvsc').classList.add('asking');   /* after PV.show: the scene of THIS screen */
       drawSo(); return;
     }
     if (it.kind === 'wbuild') {   /* GRAMMAR: build a sentence from word tiles. Tap a tile to add it to the line; tap a word in the line to take it back; Check.
@@ -1605,15 +1632,32 @@
   /* TEACH IT AGAIN (HoS 2026-12-20, docs/TEACH-PRACTICE-DEEPEN.md F3): he did not pass set A or B, so the game stays closed and the
      guide teaches it again before set C. A lesson's own L.reteach(sc, back) teaches it another way; without one, the lesson's
      learn and together screens play again. */
-  PV.reteach = function (sc, back) {
+  PV.reteach = function (sc, back, m) {   /* m: the game's mistake when the send-back (PV.reteachFor) calls it */
     var L = PV.L || {};
-    if (typeof L.reteach === 'function') { L.reteach(sc, back); return; }
+    if (typeof L.reteach === 'function') { L.reteach(sc, back, m); return; }
     var ls = (L.screens || []).filter(function (x) { return x.sec === 'learn' || x.sec === 'together'; }), k = 0, realGo = PV.go, keep = window.__pv;
     if (!ls.length) { back(); return; }
     PV.go = function () { k++; if (k < ls.length) { window.__pv = { idx: -1, id: ls[k].id }; ls[k].run(ls[k]); } else { PV.go = realGo; window.__pv = keep; back(); } };
     var ph = (L.photos || [])[0];
+    if (m) { window.__pv = { idx: -1, id: ls[0].id }; ls[0].run(ls[0]); return; }   /* from the send-back: its own first line already said "learn it again" */
     PV.show(sc, STAGE.say('Let\'s <em>learn it again</em>. You can do it!') + (ph ? '<div class="scene"><img src="' + ph[0] + '" alt="' + ph[1] + '"></div>' : ''));
     PV.next('Show me', function () { window.__pv = { idx: -1, id: ls[0].id }; ls[0].run(ls[0]); });
+  };
+
+  /* THE SEND-BACK (F4, seat F-LOOP 2026-12-20): in his game he made the same mistake twice, so the game steps aside (games/half.js) and
+     the lesson teaches that mistake: m = { mistake, skill, line }. The lesson's own teaching for that mistake, L.reteachFor[mistake](sc, back, m),
+     if it has one; else its L.reteach(sc, back, m) ("another way"); else its learn and together screens again. Then one gold button back to
+     the game. A lesson that knows its game's mistake keys writes them in reteachFor (the keys are the game's, named in its bank). */
+  PV.reteachFor = function (m, back) {
+    m = m || {}; var L = PV.L || {}, sc = { id: 'sendback', sec: 'learn', label: 'Learn it again' }, own = L.reteachFor && L.reteachFor[m.mistake];
+    (PV.log.sendBack = PV.log.sendBack || []).push({ mistake: m.mistake || '', skill: m.skill || '' });
+    var home = function () {
+      PV.show(sc, STAGE.say('Now you have it. <em>Back to the game!</em>'));
+      PV.next('Back to the game', back);
+    };
+    var teach = function () { if (typeof own === 'function') own(sc, home, m); else PV.reteach(sc, home, m); };
+    PV.show(sc, STAGE.say((m.line ? m.line.replace(/[<>]/g, '') + ' ' : '') + 'Let\'s <em>learn it again</em>.'));
+    PV.next('Show me', teach);
   };
 
   /* CHECK: 6 items, no hints, no live feedback; pass at 5 of 6; a fail shows what slipped and gives set B; a second fail teaches
@@ -1635,7 +1679,7 @@
       PV.log['check' + which] = right;
       var slips = res.filter(function (r) { return !r.ok; }).map(function (r) { return '<li>' + (r.it.short || r.it.say).replace(/<[^>]+>/g, '') + ' → <b>' + (r.it.ansText != null ? r.it.ansText : r.it.n) + '</b><br><small>' + PV.whyOf(r.it, r.ans) + '</small></li>'; }).join('');
       PV.show(sc, STAGE.say(pass ? 'You got <em>' + right + ' of ' + res.length + '</em>. You have it!' : 'You got <em>' + right + ' of ' + res.length + '</em>. Let\'s look.') +
-        (slips ? '<div class="order"><b>What slipped:</b><ul class="why">' + slips + '</ul></div>' : '<div class="big3">' + PV.pieces(1, 0, 0, 12) + '</div>'));
+        (slips ? '<div class="order"><b>What slipped:</b><ul class="why">' + slips + '</ul></div>' : (PV.L && PV.L.scene ? '' : '<div class="big3">' + PV.pieces(1, 0, 0, 12) + '</div>')));   /* a scene lesson shows no stray hundred block (HoS 2026-12-20: nothing decorative) */
       if (pass) { STAGE.burst($('.st-cmd')); STAGE.glow(); STAGE.tone([[660, .12], [880, .12], [1320, .22]]);
         var D = window.HALF && window.HALF.day; if (D) D.mark('learn');   /* the day (BLEND, PROMPT-V6 3.4): Learn is done; Play is done when the game (or Coming soon) hands back */
         var half = PV.half(), fin = function () { if (D) D.mark('play'); done(which === 'A' ? 3 : 2); };   /* the handoff: part two is his game (games/half.js) */

@@ -189,17 +189,25 @@ function pickRun(lv, race) {
     return shuffle(q);
   }
   const L = B.level(lv), ord = shuffle(L.items.map((_, i) => i));
+  /* THE COMEBACK (WS7, TEACH-PRACTICE-DEEPEN F5): a unit he marked 2 weeks ago, and again 4 weeks ago, comes back first among the review gates
+     (2 gates each, at most 3 units a run); each window is done once it has come back (marked in finish) */
+  const due = comeback(lv).slice(0, 3);
   const prev = B.levels.slice(0, L.n);   /* every earlier skill of the family comes back (launch prompt: level N = skill N mixed with every earlier skill); his misses weigh most */
-  const nRev = prev.length ? Math.min(REVIEW + 2, REVIEW - 1 + Math.floor(L.n / 4)) : 0;   /* old skills come back more as he climbs: 3 to 6 of 20 */
+  const nRev = Math.max(due.length * 2, prev.length ? Math.min(REVIEW + 2, REVIEW - 1 + Math.floor(L.n / 4)) : 0);   /* old skills come back more as he climbs: 3 to 6 of 20; more when units are due back */
   for (let k = 0; k < RUN - nRev; k++) q.push({ lv: lv, i: ord[k % ord.length] });
   /* review: weakest first (his misses), spread over the run */
   for (let k = 0; k < nRev; k++) {
-    const w = prev.map(l => ({ l, w: 1 + (P.miss[l.id] || 0) * 3 + (l.n > L.n - 6 ? 2 : 0) })), tot = w.reduce((a, b) => a + b.w, 0); let r = Math.random() * tot, pick = w[0].l;
+    const w = prev.map(l => ({ l, w: 1 + (P.miss[l.id] || 0) * 3 + (l.n > L.n - 6 ? 2 : 0) })), tot = w.reduce((a, b) => a + b.w, 0); let r = Math.random() * tot, pick = w.length ? w[0].l : null;
     for (const x of w) { r -= x.w; if (r <= 0) { pick = x.l; break; } }
-    q.splice(3 + k * 4, 0, { lv: pick.id, i: Math.floor(Math.random() * pick.items.length), review: true });
+    if (k < due.length * 2) pick = B.level(due[Math.floor(k / 2)].id); if (!pick) break;
+    q.splice(Math.min(q.length, 2 + k * 3), 0, { lv: pick.id, i: Math.floor(Math.random() * pick.items.length), review: true, back: k < due.length * 2 ? due[Math.floor(k / 2)].win : 0 });
   }
   return q.slice(0, RUN);
 }
+const DAY = 864e5;
+function comeback(lv) {   /* the units due back now: marked 14+ days ago (window 14) or 28+ days ago (window 28), that window not yet done */
+  const now = Date.now(); return B.levels.filter(l => l.id !== lv && P.lv[l.id] && P.lv[l.id].pass && P.lv[l.id].at).map(l => { const x = P.lv[l.id], d = (now - x.at) / DAY, b = x.back || {};
+    return { id: l.id, win: d >= 28 && !b[28] ? 28 : d >= 14 && !b[14] ? 14 : 0, d }; }).filter(x => x.win).sort((a, b) => b.d - a.d); }
 function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
 
 function start(id, race) {
@@ -231,7 +239,7 @@ function next() {
   let it = null, again = false, more = false;
   const due = R.again.findIndex(a => a.at <= R.k);
   if (due >= 0 && R.asked >= 1 && !(cur && R.again[due].it.lv === cur.lv && R.again[due].it.i === cur.i && R.k < R.q.length)) { const a = R.again.splice(due, 1)[0]; it = a.it; again = !a.more; more = !!a.more; }   /* never the gate he just had, twice in a row */
-  else if (R.k < R.q.length) { const x = R.q[R.k]; it = B.item(x.lv, x.i); it.review = x.review; R.k++; }
+  else if (R.k < R.q.length) { const x = R.q[R.k]; it = B.item(x.lv, x.i); it.review = x.review; it.back = x.back || 0; R.k++; }
   else if (R.again.length) { const a = R.again.shift(); it = a.it; again = !a.more; more = !!a.more; }   /* review 5 SMALL 7: a NEW gate with the same rule is a real gate: it counts and pays */
   else return afterBanner(finish);   /* the end card waits until a banner ('20 in a row! +$1.00') has gone, so it never covers the summary (review 3) */
   if (!again && !R.race && !R.stretch && R.q.length >= STRETCH * 2 && R.k === R.q.length - STRETCH + 1) stretchStart();
@@ -239,12 +247,12 @@ function next() {
   if (!again && !R.race && !R.twist && R.q.length >= 15 && R.k === 9) twistStart();   /* the 5th gate from the end */
   it.again = again; it.more = more; cur = it; armed = false; seq++; S.item(); if (again) { S.paid = true; }   /* a gate that comes back does not pay twice */
   const p = HP.prompt(it), lvName = (B.level(it.lv) || {}).name || '';
-  card('<div class="sl-q"><img class="sl-face" src="/pics/snow-nosson.webp" alt=""><div class="sl-qt"><small>' + esc(again ? 'Again: ' + p.tag : more ? 'One more like it' : it.review ? (('Review: ' + lvName).length > 24 ? 'Review: ' + p.tag : 'Review: ' + lvName) : p.tag) + '</small><h2>' + p.html + '</h2></div>' +
+  card('<div class="sl-q"><img class="sl-face" src="/pics/snow-nosson.webp" alt=""><div class="sl-qt"><small>' + esc(again ? 'Again: ' + p.tag : more ? 'One more like it' : it.back ? 'From ' + (it.back / 7) + ' weeks ago' : it.review ? (('Review: ' + lvName).length > 24 ? 'Review: ' + p.tag : 'Review: ' + lvName) : p.tag) + '</small><h2>' + p.html + '</h2></div>' +
     '<button class="sl-hear" id="hear" aria-label="Hear it again"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#5a3d0a"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="#5a3d0a" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button><button class="sl-how" id="how">How to do it</button></div>');
   $('#hear').onclick = () => SP(p.say);
   $('#how').onclick = () => howTo(it);
   SP(p.say);
-  const rise = () => { if (cur !== it) return; if (W.moundAhead() || document.querySelector('.st-banner')) return setTimeout(rise, 120); const hn = $('#hint'); if (hn && /Snow ahead/.test(hn.textContent)) hn.hidden = true; W.spawnGates(it.gates); };   /* J4 review 2: the steer hint is gone before the gates arm */   /* never while a snow mound is still ahead, nor under a banner (review 3: Big air, Final stretch sat over live gate words) */
+  const rise = () => { if (cur !== it) return; if (W.moundAhead() || document.querySelector('.st-banner')) return setTimeout(rise, 120); const hn = $('#hint'); if (hn && /ahead!/.test(hn.textContent)) hn.hidden = true; W.spawnGates(it.gates); };   /* J4 review 2: the steer hint is gone before the gates arm */   /* never while a snow mound is still ahead, nor under a banner (review 3: Big air, Final stretch sat over live gate words) */
   setTimeout(rise, R && R.twist && !R.twist.done && R.twist.kind === 'rush' ? 150 : 700);   /* the voice leads, then the gates rise; he may choose once he can read them (onNear) */
 }
 function hint() {
@@ -260,6 +268,7 @@ function howTo(it, after) {   /* after: what Got it does next (from the miss car
   w.innerHTML = '<h3>How to do it</h3>' + (lm ? HP.why(lm.it, lm.it.right) + '<p class="sl-rem"><b>Remember:</b> ' + esc(lm.rem) + '</p>' : '') + '<ol>' + h.steps.filter(s => !lm || (lm.rem.indexOf(s.replace(/\.$/, '')) < 0 && !(lm.it.kind === 'read' && / has /.test(s) && / (has|is) /.test(lm.rem))))   /* review 13: his miss line once (Remember), not again as a step */.map(s => '<li>' + esc(s) + '</li>').join('') + '</ol>' + (lm && lm.it.kind === 'fit' && HP.safe(lm.it.right, lm.it.lv) ? '<p class="sl-ex">' + esc(lm.it.right) + ': ' + esc(HP.sounds(lm.it.right).join(' · ')) + '.</p>' : '') + (h.example && !lm ? '<p class="sl-ex">' + esc(h.example) + '</p>' : '') + go('Got it', 'gotit');
   SP(h.steps.join(' ')); $('#gotit').onclick = () => { w.hidden = true; W.pause(false); if (after) after(); };
 }
+let ob = null;   /* WS7: the obstacle just placed (a painted rock or a snow mound) */
 function choose(lane) {
   if (!armed || !cur || !W.gatesUp()) return;
   const words = W.stats().gates, it = cur, chosen = words[lane]; if (chosen == null) return;
@@ -270,7 +279,7 @@ function choose(lane) {
   W.commit(lane, v.ok, rightLane, fast); SFX.carve();
   /* a snow mound behind the gate (not in the first gates, not after a miss): steering around it is the move; a bump costs speed, never money */
   if (v.ok && !it.again && (R.streak + 1) % 3 === 0) W.ramp();   /* every 3rd clean gate in a row earns a jump ramp behind the gate (review 2: a jump that needs a right gate first) */
-  else if (v.ok && R.asked >= 2 && Math.random() < (R.ch === 'c7' ? 0.7 : 0.35) && W.mound()) moundHint();
+  else if (v.ok && R.asked >= 2 && Math.random() < (R.ch === 'c7' ? 0.7 : 0.35) && (ob = W.mound())) moundHint(ob);
   it.ok = v.ok; it.right = v.right; it.chosen = chosen;
 }
 /* one challenge per slope (seat 1G, excitement): shown when the run starts, cheered when he does it, named on the end card; no money (the server sets money) */
@@ -294,9 +303,9 @@ function challenge() {   /* checked after every gate and mound; cheers once */
   S.banner('<b>Slope challenge done!</b> ' + esc(c[0])); SFX.pole();
 }
 let moundTold = false;
-function moundHint() {
-  if (moundTold) return; moundTold = true;
-  const h = $('#hint'); if (!h) return; h.hidden = false; h.innerHTML = 'Snow ahead! Tap left or right to steer around it.';
+function moundHint(o) {
+  const rock = !!(o && o.rock); if (moundTold === true || moundTold === (rock ? 'rock' : 'snow')) return; moundTold = moundTold ? true : rock ? 'rock' : 'snow';   /* once for snow, once for a rock */
+  const h = $('#hint'); if (!h) return; h.hidden = false; h.innerHTML = (rock ? 'A rock ahead!' : 'Snow ahead!') + ' Tap left or right to steer around it.';
   setTimeout(() => { if (h) h.hidden = true; }, 4500);
 }
 function jumped(on) {
@@ -345,6 +354,7 @@ function bumped(hit) {
 function passed(ok) {
   const it = cur; if (!it) return;
   if (R && R.pt && R.pt.ok == null) R.pt.ok = !!ok;
+  if (it.back && P.lv[it.lv]) { P.lv[it.lv].back = P.lv[it.lv].back || {}; P.lv[it.lv].back[it.back] = 1; }   /* WS7 comeback: this window is done (a miss also weighs the unit more: P.miss) */
   if (ok) {
     if (!it.again && !it.more) { R.right++; R.answers.push(1); } R.asked += it.again || it.more ? 0 : 1;   /* review 13: 'One more like it' pays and counts in the race, but the score stays out of the run's 20 */
     if (!it.again && R.twist && !R.twist.done && R.twist.kind === 'crystal') { R.twist.got++; R.crystals = (R.crystals || 0) + 1; }
@@ -369,6 +379,9 @@ function passed(ok) {
     const qc = $('#card'); if (qc) qc.style.visibility = 'hidden';   /* J4 review 1: the question card never peeks out under the miss card */
     const h = HP.howTo(it), w = $('#why'); w.hidden = false; w.className = 'sl-why miss' + (R.stretch && !R.stretch.done ? ' race' : '');   /* review 10: in the race the miss card sits under the race strip */
     const rem = HP.remember(it, it.right);   /* his gate crossed out beside the right one (review 2), the sounds, the real rule */
+    /* THE SEND-BACK (WS7, F4): the same mistake twice in a run stops the slope and teaches it again (never a show: quiet, no tumble replay) */
+    const mk = HP.mistake(it, it.right); R.mist = R.mist || {}; R.mist[mk] = (R.mist[mk] || 0) + 1;
+    if (R.mist[mk] === 2) { lastMiss = null; const qc0 = $('#card'); if (qc0) qc0.style.visibility = 'hidden'; teachAgain(it, rem, mk); tag(); save(); return; }
     w.innerHTML = '<div class="sl-whyrow">' + guide([], 'tiny') + '<div><h3>' + HP.missSay(it, it.right).replace(/^./, c => c.toUpperCase()) + '</h3>'   /* a fit card says its sentence once, under the gates (re-review) */ +
       '<div class="sl-pair"><span class="sl-mine"><small>You skied</small><s>' + esc(it.chosen) + '</s></span><span class="sl-good"><small>The right gate</small><b>' + esc(it.right) + '</b></span></div></div></div>' + '<div class="sl-missgo"><button class="sl-how" id="mhow">How to do it</button>' + go('Ski on', 'skion') + '</div>';
     lastMiss = { it, rem };   /* GDIR 1: the sounds and the rule wait behind How to do it; the card is one line and the two gates */
@@ -382,6 +395,26 @@ function passed(ok) {
 }
 /* ZOOM AND TRICKS (HoS 2026-12-18): a right gate within FAST_MS of the gates coming up zooms him through and earns a trick; its name pops by him */
 const FAST_MS = 3500;
+/* THE SEND-BACK card (WS7, TEACH-PRACTICE-DEEPEN F4; the pattern of sky-bridges and harbour): the gate he skied beside the right one, the
+   rule in the lesson's words, the steps, the lesson's example. Keep skiing goes on; from a lesson, Back to the lesson asks the lesson to teach
+   it again (message 'half-teach' with go: true, for games/half.js); if the lesson does not take it within 0.6 s, the game hands back as at the end. */
+function teachAgain(it, rem, mk) {
+  W.pause(true);
+  const skill = (B.level(it.lv) || {}).skill || '';
+  if (FROM) try { window.parent.postMessage({ type: 'half-teach', game: 'snowline', skill, kind: mk, lv: it.lv }, location.origin); } catch (e) {}
+  const h = HP.howTo(it), ex = HP.howTo(it, it.right).example, w = $('#why');
+  const steps = h.steps.filter(x => rem.indexOf(x.replace(/\.$/, '')) < 0);
+  const rule0 = HP.rule(it), rule = /:(word|sound) /.test(mk) || /\?$/.test(rule0) || rem.indexOf(rule0) >= 0 || steps.some(x => x.indexOf(rule0) >= 0) ? '' : rule0;   /* the unit's rule in the lesson's words (not a question, not said already) */
+  w.hidden = false; w.className = 'sl-why miss teach' + (R.stretch && !R.stretch.done ? ' race' : '');
+  w.innerHTML = '<h3>The same mistake again. Let\u2019s look at how.</h3>' +
+    '<div class="sl-pair"><span class="sl-mine"><small>You skied</small><s>' + esc(it.chosen) + '</s></span><span class="sl-good"><small>The right gate</small><b>' + esc(it.right) + '</b></span></div>' +
+    HP.why(it, it.right) + '<p class="sl-rem"><b>Remember:</b> ' + esc(rem) + '</p>' + (rule ? '<p class="sl-rule"><b>The lesson\u2019s rule:</b> ' + esc(rule) + '</p>' : '') + '<ol>' + steps.map(x => '<li>' + esc(x) + '</li>').join('') + '</ol>' +
+    (ex ? '<p class="sl-ex">' + esc(ex) + '</p>' : '') +
+    '<div class="sl-missgo">' + (FROM ? '<button class="sl-how" id="relearn">Back to the lesson</button>' : '') + go('Keep skiing', 'gotit') + '</div>';
+  SP('The same mistake again. Let\u2019s look at how. ' + rem + ' ' + (rule ? rule + ' ' : '') + steps.join(' '));
+  const run = R; $('#gotit').onclick = () => { if (R !== run) return; w.hidden = true; W.pause(false); next(); };
+  if (FROM) $('#relearn').onclick = () => { try { window.parent.postMessage({ type: 'half-teach', game: 'snowline', skill, kind: mk, lv: it.lv, go: true }, location.origin); } catch (e) {} setTimeout(backToLesson, 600); };
+}
 /* THE MID-RUN TWIST (J4 review 1: 'the same screen 20+ times'): at gate 9 of a run, 3 gates that play differently, by slope.
    crystal: the boards turn to ice; each right one first try is a crystal he keeps (no money). whiteout: the boards come out of the snow late.
    rush: downhill rush, the gates come quickly one after another. Never in a race or the final stretch. */
@@ -418,7 +451,7 @@ function finish() {
     say = win ? 'You won the race! The sleds are on their way.' + (g ? ' New gear: ' + g.name + '.' : '') : 'So close! Try the race again.';
   } else {
     const L = B.level(r.lv), stars = ok >= n - 1 ? 3 : ok >= need ? 2 : 1, pass = ok >= need, old = P.lv[r.lv] || {};
-    P.lv[r.lv] = { pass: old.pass || pass, best: Math.max(old.best || 0, ok), stars: Math.max(old.stars || 0, stars) };
+    P.lv[r.lv] = { pass: old.pass || pass, best: Math.max(old.best || 0, ok), stars: Math.max(old.stars || 0, stars), at: old.at || (pass ? Date.now() : 0), back: old.back || {} };   /* WS7 comeback: the day he first marked it */
     if (pass && P.miss[r.lv]) P.miss[r.lv] = Math.max(0, P.miss[r.lv] - 2);
     win = pass;
     S.filled = Math.min(S.filled, ok);   /* review 15 SMALL 4: the trail count matches 'ok of n gates right' (extra 'one more' gates paid but are not trail) */

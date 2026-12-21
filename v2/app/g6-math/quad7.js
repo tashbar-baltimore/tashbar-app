@@ -47,7 +47,7 @@
   var pt = function (q) { var x, y; do { x = R(1, 4); y = R(1, 4); } while (x === y); q = q === undefined ? R(0, 3) : q; return [q === 0 || q === 3 ? x : -x, q < 2 ? y : -y]; };
   var bagK = {}, kb = function (n, id) { var b = bagK[id] = bagK[id] || []; if (!b.length) { for (var i = 0; i < n; i++) b.push(i); b.sort(function () { return Math.random() - .5; }); } return b.pop(); };
   var WORDS = [['more than', '>'], ['at least', '≥'], ['less than', '<'], ['at most', '≤']];
-  var STORY = [['A boy must be ', ' 12 years old to run the cash box.', 12], ['A plate holds ', ' 8 sufganiyot.', 8], ['The ring toss line is ', ' 3 meters away.', 3], ['A raffle ticket costs ', ' 2 dollars.', 2]];
+  var STORY = [['A boy must be ', ' 12 years old to run the cash box.', 12], ['A plate holds ', ' 8 sufganiyot.', 8], ['A boy stands ', ' 3 meters from the ring toss pegs.', 3], ['A raffle ticket costs ', ' 2 dollars.', 2]];
   var I = {
     /* he draws it: x op a on the line (the dot, open or filled, and the arrow) */
     draw: function () { var k = kb(4, 'dr'), a = R(-6, 6);
@@ -64,9 +64,9 @@
     /* how far: one booth is there; he puts the next one so many steps away, across 0 or on one side */
     far: function () { var cross = kb(2, 'fr'), y = PV.pick([-3, -2, 2, 3]), a, d, side = PV.pick([1, -1]);
       if (cross) { a = -side * R(1, 3); d = R(Math.abs(a) + 1, Math.abs(a) + 3); } else { a = side * R(1, 2); d = R(1, 2); }
-      var b2 = a + side * d, go = side > 0 ? 'right' : 'left';
-      return onYard({ at: [b2, y], pins: [[a, y, BOOTH[0][1]]], pin: BOOTH[1][1], say: 'Put the games booth ' + d + ' steps ' + go + '.', show: tell('Count from the food booth.'), short: 'far ' + a + ' ' + d,
-        why: 'The food booth is at ' + P(a, y) + '. ' + d + ' steps ' + go + ': ' + sg(a) + (side > 0 ? ' + ' : ' − ') + d + ' = ' + sg(b2) + '. <b>' + P(b2, y) + '</b>.' }); },
+      var b2 = a + side * d, go = side > 0 ? 'right' : 'left', stp = d === 1 ? ' step ' : ' steps ';
+      return onYard({ at: [b2, y], pins: [[a, y, BOOTH[0][1]]], pin: BOOTH[1][1], say: 'Put the games booth ' + d + stp + go + '.', show: tell('Count from the food booth.'), short: 'far ' + a + ' ' + d,
+        why: 'The food booth is at ' + P(a, y) + '. ' + d + stp + go + ': ' + sg(a) + (side > 0 ? ' + ' : ' − ') + d + ' = ' + sg(b2) + '. <b>' + P(b2, y) + '</b>.' }); },
     /* which inequality does the line show? */
     read: function () { var k = kb(4, 'rd'), a = R(-6, 9), ch = [k, k ^ 1, PV.pick([k ^ 2, k ^ 3])];
       return G4.shuf({ kind: 'pick', say: 'Which one does the line show?', show: nline(OPS[k], a), opts: ch.map(function (j) { return 'x ' + OPS[j] + ' ' + sg(a); }), right: 0, n: 'x ' + OPS[k] + ' ' + sg(a), short: 'read x ' + OPS[k] + ' ' + a,
@@ -82,7 +82,7 @@
         why: sg(yes) + ' ' + (yes === a ? '= ' + sg(a) + ', and ' + OPS[k] + ' lets it in' : (yes > a ? '> ' : '< ') + sg(a)) + '. <b>' + sg(yes) + '</b> makes it true.' }); },
     /* words to an inequality */
     words: function () { var k = kb(4, 'wd'), s = PV.pick(STORY), ch = [k, k ^ 1, PV.pick([k ^ 2, k ^ 3])];
-      return G4.shuf({ kind: 'pick', say: 'Which one says it? x is the number.', show: tell(s[0] + WORDS[k][0] + s[1]), opts: ch.map(function (j) { return 'x ' + OPS[j] + ' ' + s[2]; }), right: 0, n: 'x ' + OPS[k] + ' ' + s[2], short: WORDS[k][0] + ' ' + s[2],
+      return G4.shuf({ kind: 'pick', say: 'Which one matches the words?', show: tell(s[0] + WORDS[k][0] + s[1] + ' Call the number x.'), opts: ch.map(function (j) { return 'x ' + OPS[j] + ' ' + s[2]; }), right: 0, n: 'x ' + OPS[k] + ' ' + s[2], short: WORDS[k][0] + ' ' + s[2],
         why: '"' + WORDS[k][0] + '" is <b>' + OPS[k] + '</b>' + (k % 2 ? ': ' + s[2] + ' itself is allowed.' : ': ' + s[2] + ' itself is not.') }); },
     /* name the point on the grid */
     name: function () { var p = pt(), sw = [p[1], p[0]], sn = PV.pick([[-p[0], p[1]], [p[0], -p[1]]]);
@@ -93,8 +93,8 @@
       return { kind: 'pick', keep: true, say: 'Which quadrant is it in?', show: B(P(p[0], p[1])) + grid([], true), opts: Qn.slice(), right: q, n: Qn[q], short: 'quadrant ' + P(p[0], p[1]),
         why: (p[0] < 0 ? 'Left' : 'Right') + ' and ' + (p[1] < 0 ? 'down' : 'up') + ': quadrant <b>' + Qn[q] + '</b>.' }; },
     /* distance between two points on one line */
-    dist: function () { var across = R(0, 1), a = R(1, 5), b = R(1, 5), c = R(-5, 5), cross = kb(2, 'ds'), p, q, d;
-      if (cross) { p = -a; q = b; d = a + b; } else { var s = PV.pick([1, -1]); while (a === b) b = R(1, 5); p = s * Math.min(a, b); q = s * Math.max(a, b); d = Math.abs(a - b); }
+    dist: function () { var across = R(0, 1), a = R(1, 4), b = R(1, 4), c = R(-4, 4), cross = kb(2, 'ds'), p, q, d;
+      if (cross) { p = -a; q = b; d = a + b; } else { var s = PV.pick([1, -1]); while (a === b) b = R(1, 4); p = s * Math.min(a, b); q = s * Math.max(a, b); d = Math.abs(a - b); }
       var A = across ? [p, c] : [c, p], Bp = across ? [q, c] : [c, q];
       return { kind: 'pad', n: d, max: 2, say: 'How far apart are the two dots?', show: grid([[A[0], A[1], 'A'], [Bp[0], Bp[1], 'B']]) + B('<span style="font-size:.7em">A ' + P(A[0], A[1]) + ' · B ' + P(Bp[0], Bp[1]) + '</span>'), short: 'dist ' + P(A[0], A[1]) + ' ' + P(Bp[0], Bp[1]),
         why: cross ? 'One is ' + a + ' from 0, the other ' + b + ' on the other side: ' + a + ' + ' + b + ' = <b>' + d + '</b>.' : 'Both on one side of 0: ' + Math.max(a, b) + ' − ' + Math.min(a, b) + ' = <b>' + d + '</b>.' }; }
@@ -178,9 +178,9 @@
     ]);
   } });
   G4.checkScreen(S, checkSet, bx);
-  G4.done(S, { say: 'Across, then <em>up or down</em>. Filled dot: equal too.', pic: PIC.fair, alt: PIC.fairAlt, title: 'Your fair', home: 'Draw a map of your street. Put your house at (0, 0).' }, bx);
+  G4.done(S, { say: 'Across, then <em>up or down</em>. Filled dot: that number is in.', pic: PIC.fair, alt: PIC.fairAlt, title: 'Your fair', home: 'Draw a map of your street. Put your house at (0, 0).' }, bx);
   window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, scene: { pic: PIC.scene, alt: PIC.alt, tall: true,
     /* the booths he gets right stand round the yard, on the grass */
-    grows: { pieces: [BOOTH[0][1], BOOTH[1][1], BOOTH[2][1]], size: 9, n: 12, at: [[9, 28], [91, 28], [9, 48], [91, 48], [9, 66], [91, 66], [20, 88], [80, 88], [33, 92], [67, 92], [30, 10], [70, 10]] } },
-    game: { game: 'sky-bridges', skill: 'MATH.NUM.L07.05' }, id: 'g6-quad7', skill: 'I can graph an inequality on a number line and name points in all four quadrants.', builds: 'Level 6: negative numbers', grower: { label: 'Booths up', slots: 12 }, screens: S }); });
+    grows: { pieces: [BOOTH[0][1], BOOTH[1][1], BOOTH[2][1]], size: 7, n: 24, at: (function () { var a = []; for (var i = 0; i < 8; i++) { a.push([7, 16 + i * 10.5]); a.push([93, 16 + i * 10.5]); } for (var j = 0; j < 8; j++) a.push([22 + j * 8, 94]); return a; })() } },
+    game: { game: 'sky-bridges', skill: 'MATH.NUM.L07.05' }, id: 'g6-quad7', skill: 'I can graph an inequality on a number line and name points in all four quadrants.', builds: 'Level 6: negative numbers', grower: { label: 'Booths up', slots: 24 }, screens: S }); });
 })();

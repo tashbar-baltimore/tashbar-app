@@ -51,7 +51,7 @@ function checkItem(it) {
   { const sg2 = v => +String(v).replace(/−/g, '-'), say0 = String(it.say || '').replace(/<[^>]+>/g, ''), shw = String(it.show || '').replace(/<\/?[a-z][^>]*>/gi, ' ').replace(/\s+/g, ' ').trim();
     if (it.kind === 'plot') { items++; let m, r = null;
       if ((m = say0.match(/at \((−?\d+), (−?\d+)\)\.$/))) r = [sg2(m[1]), sg2(m[2])];
-      else if ((m = say0.match(/(\d+) steps (right|left)/)) && it.pins && it.pins[0]) { const f = it.pins[0], d = +m[1] * (m[2] === 'right' ? 1 : -1); r = [f[0] + d, f[1]];
+      else if ((m = say0.match(/(\d+) steps? (right|left)/)) && it.pins && it.pins[0]) { const f = it.pins[0], d = +m[1] * (m[2] === 'right' ? 1 : -1); r = [f[0] + d, f[1]];
         const told = shw.match(/food booth at \((−?\d+), (−?\d+)\)/); if (told && (sg2(told[1]) !== f[0] || sg2(told[2]) !== f[1])) fail(it, 'the words name the food booth at ' + told[0] + ' but it stands at ' + f); }
       if (!r) fail(it, 'a booth to put with no place in the words'); else if (r[0] !== it.at[0] || r[1] !== it.at[1]) fail(it, 'booth key ' + it.at + ' but the words give ' + r);
       if (Math.abs(it.at[0]) > it.max || Math.abs(it.at[1]) > it.max) fail(it, 'the booth is off the yard');
@@ -114,7 +114,7 @@ function checkItem(it) {
   if (/Which one does the line show/.test(say) && NL.length === 1) return one(it, it.opts.map(o => o === 'x ' + NL[0].op + ' ' + (NL[0].a < 0 ? '−' + -NL[0].a : NL[0].a)), 'read line');
   if ((m = say.match(/^Which graph shows x (\S) (−?\d+)\?$/))) { const op = m[1], a = sgn(m[2]); return one(it, it.opts.map((o, i) => NL[i] && NL[i].op === op && NL[i].a === a && o === 'Graph ' + 'ABC'[i]), 'graph'); }
   if (/Which number makes it true/.test(say) && (m = txt.match(/^x (\S) (−?\d+)$/))) return one(it, it.opts.map(o => holds(m[1], sgn(o), sgn(m[2]))), 'solution');
-  if (/Which one says it|Which one\?$/.test(say)) { const W = [['more than', '>'], ['at least', '≥'], ['less than', '<'], ['at most', '≤']].find(w => txt.includes(w[0]) || say.includes(w[0]));
+  if (/Which one says it|Which one matches the words|Which one\?$/.test(say)) { const W = [['more than', '>'], ['at least', '≥'], ['less than', '<'], ['at most', '≤']].find(w => txt.includes(w[0]) || say.includes(w[0]));
     const n = (txt.match(/(\d+) (?:years|boys|feet|hours|mile)/) || [])[1]; return one(it, it.opts.map(o => o === 'x ' + W[1] + ' ' + n), 'words'); }
   const PT = ptsOf(show);
   if (/^Where is/.test(say) && PT.length === 1) return one(it, it.opts.map(o => { const p = P(o); return p && p[0] === PT[0][0] && p[1] === PT[0][1]; }), 'name point');

@@ -2,10 +2,7 @@
 
 Made by `node docs/v2-all/program/game-mistakes.js --md docs/v2-all/GAME-MISTAKE-CHECKS.md` (seat claude/claim-v2fix-1). Codes: G0b two choices (MISTAKES 0b, 43) · G3 right answer missing or two same choices (3, 3b) · G3d one answer most of the time (3d, 94) · G118 a fixed button almost never right (118) · G7c right is the only longest (7c) · G3f the same question twice in a level (3f) · G3c fixed order, right always one place (3c, 97). Each game's owner fixes its own lines; the baseline (`game-mistakes-baseline.json`) may only go down.
 
-## case: 45 levels, 1016 items: G7c 2
-
-- G7c F1: the right choice is the only longest in 6 of 10 items
-- G7c W2: the right choice is the only longest in 13 of 20 items
+## case: 45 levels, 1016 items: clean (2026-12-20, session_019CjfB3: F1 and W2 decoys lengthened)
 
 ## switch-yard: 91 levels, 2017 items: clean
 

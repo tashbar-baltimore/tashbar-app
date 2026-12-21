@@ -1,0 +1,303 @@
+/* v2/app/games/cable-car/game.js: THE LAST CABLE CAR (board row C-MEAS, the measurement game; HoS 2026-12-20).
+   STORY: the bunk's big trip, one day, from the snowy peak down through the treehouses, the lake, the farm, the fair and the island to the
+   dock. He carries Rebbe's watch and keeps the trip on time; the last cable car home leaves at 6:45. The day moves on as he works: the light
+   goes from morning to dusk stop by stop, and the finale is the last car, at dusk.
+   THE SKILL IS THE ACTION: he turns the hands of the watch (set it to the minute; wind it on from the start to the end), reads it, works out
+   how long a job took, and changes the units of what the bunk carries (rope, juice, apples, sand, water) by typing the amount.
+   THE MISS (RULES 15, 20; GREAT-GAMES 6): what he wants is the trail marker moving on to the next stop. A miss sends it back one flag and the
+   job comes again as a new one; the world shows what was right first (the hands swing to the right time and glow; the hop to the hour; the
+   units table), one short line, "How to do it" for the steps. The same slip twice opens the teaching (the steps, one at a time), and from a
+   lesson, "Back to the lesson".
+   ZOOM AND TRICKS (docs/v2-all/ZOOM-AND-TRICKS.md): a quick first-try right answer zooms the place in and plays one trick, a different one
+   each time (light rays, leaves, a ring of light, sparks). No money for speed.
+   PICTURES (RULES 17): library paintings g1-cable-car-mountain-bg, g1-treehouse-village-bg, g1-mirror-lake-bg, g1-harvest-market-bg,
+   g1-fair-carousel-bg, g1-lighthouse-island-bg; the watch face kabc-pic-clock-nohands; the things he measures wood-board-grain-lines,
+   coiled-rope-on-boards, px-pitcher, px-milk, kabc-pic-apple, tape-measure-hook, bake-scale, cn-food-water. Code draws only light,
+   the watch's hands and marks, the numbers he reads, and the trail dots. The game's own cast and places are ordered (GAME-MEAS-1).
+   SOUND: /sounds/game-music-play.mp3 /sounds/game-music-boss.mp3 /sounds/game-sfx-step.mp3 /sounds/game-sfx-click.mp3 /sounds/game-sfx-crystal.mp3
+   /sounds/game-sfx-sparkle.mp3 /sounds/game-sfx-glide.mp3 /sounds/game-jingle-start.mp3 /sounds/game-jingle-summit.mp3 /sounds/game-jingle-chapter.mp3
+   /sounds/game-sfx-soft-miss.mp3 /sounds/game-sfx-wind.mp3
+   Money: the stage shows the server's rates (STAGE.item / right / wrong); the page never sets an amount. Right or wrong: only CABLEBANK.judge.
+   THE HANDOFF (games/half.js): ?skill=<code>&lv=T1,T2,T3&from=lesson plays those stops in a row (6 jobs each), then the payoff and the end
+   card, whose gold button is "Back to the lesson" (posts 'half-done'). */
+(function () {
+  'use strict';
+  var B = window.CABLEBANK, S = window.STAGE, K = window.GKIT, $ = function (q, r) { return (r || document).querySelector(q); };
+  var esc = function (t) { return String(t == null ? '' : t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  var P = {
+    peak: ['/pics/g1-cable-car-mountain-bg.webp', 'A snowy mountain slope with pine trees and red cable cars on a cable', '72% 40%', 'morning'],
+    trees: ['/pics/g1-treehouse-village-bg.webp', 'Three treehouses in big oak trees joined by rope bridges', '50% 40%', 'late'],
+    lake: ['/pics/g1-mirror-lake-bg.webp', 'A still lake reflecting green hills, with a small wooden dock', '60% 50%', 'noon'],
+    farm: ['/pics/g1-harvest-market-bg.webp', 'A farm stand in a field with crates of apples, pumpkins and hay bales', '40% 55%', 'after'],
+    fair: ['/pics/g1-fair-carousel-bg.webp', 'A fair field with a carousel and a striped booth under pennant flags', '40% 50%', 'after2'],
+    beach: ['/pics/g1-lighthouse-island-bg.webp', 'A sandy island beach by the sea', '78% 60%', 'golden'],
+    light: ['/pics/g1-lighthouse-island-bg.webp', 'A red-and-white lighthouse on the rocks of the island', '25% 30%', 'golden2'],
+    dock: ['/pics/g1-mirror-lake-bg.webp', 'The wooden dock on the lake in the evening', '12% 55%', 'evening'],
+    dusk: ['/pics/g1-cable-car-mountain-bg.webp', 'The mountain at dusk, the red cable cars on the cable', '80% 30%', 'dusk']
+  };
+  var THING = { ft: ['/pics/wood-board-grain-lines.webp', 'A long wooden board'], yd: ['/pics/coiled-rope-on-boards.webp', 'A long rope, coiled up'],
+    gal: ['/pics/px-pitcher.webp', 'A pitcher of juice'], qt: ['/pics/px-milk.webp', 'A bottle of milk'], lb: ['/pics/kabc-pic-apple.webp', 'A red apple'],
+    m: ['/pics/tape-measure-hook.webp', 'A measuring tape'], km: ['/pics/tape-measure-hook.webp', 'A measuring tape'], kg: ['/pics/bake-scale.webp', 'A scale with a dial'],
+    L: ['/pics/cn-food-water.webp', 'A bottle of water'] };   /* hours and minutes: no picture (a watch with no hands would look broken) */
+  var FACE = '/pics/kabc-pic-clock-nohands.webp';
+  var CX = 251, CY = 289, VB = '40 78 422 422';   /* the watch face in kabc-pic-clock-nohands (512 x 512): centre and the square around the dial */
+  var Q = new URLSearchParams(location.search), FROM = Q.get('from') === 'lesson', ZOOM = 6, ZOOMW = 11;
+  var STARS = {}; try { STARS = JSON.parse(localStorage.getItem('cc-stars') || '{}') || {}; } catch (e) {}
+  var seen = false; try { seen = localStorage.getItem('cc-seen') === '1'; } catch (e) {}
+  var R = null, cur = null, armed = false, seq = 0, typed = '', watch = null, trick = 0;
+  var ui = function () { return document.getElementById('ui'); };
+
+  /* ---------- the watch: an SVG over the painted face; code draws the marks, the numbers and the hands ---------- */
+  function face(o) {
+    o = o || {}; var s = '<svg class="cc-watch' + (o.small ? ' small' : '') + '" viewBox="' + VB + '" role="img" aria-label="' + esc(o.label || 'A watch') + '"><image href="' + FACE + '" x="0" y="0" width="512" height="512"/>';
+    for (var i = 0; i < 60; i++) { var a = i * 6 * Math.PI / 180, r1 = i % 5 ? 128 : 121, r2 = 136;
+      s += '<line x1="' + (CX + r1 * Math.sin(a)).toFixed(1) + '" y1="' + (CY - r1 * Math.cos(a)).toFixed(1) + '" x2="' + (CX + r2 * Math.sin(a)).toFixed(1) + '" y2="' + (CY - r2 * Math.cos(a)).toFixed(1) + '" stroke="#5a3b1c" stroke-width="' + (i % 5 ? 2 : 4.5) + '" stroke-linecap="round"/>'; }
+    for (i = 1; i <= 12; i++) { var b = i * 30 * Math.PI / 180; s += '<text x="' + (CX + 100 * Math.sin(b)).toFixed(1) + '" y="' + (CY - 100 * Math.cos(b) + 12).toFixed(1) + '" text-anchor="middle" font-size="34" font-weight="800" fill="#3a2510" font-family="Andika,system-ui,sans-serif">' + i + '</text>'; }
+    s += '<path class="cc-arc" d="" fill="none" stroke="rgba(46,158,79,.55)" stroke-width="16" stroke-linecap="round"/>';
+    s += '<g class="cc-ghost" opacity="0"><line class="gh" x1="' + CX + '" y1="' + CY + '" x2="' + CX + '" y2="' + (CY - 62) + '" stroke="#2e9e4f" stroke-width="11" stroke-linecap="round"/><line class="gm" x1="' + CX + '" y1="' + CY + '" x2="' + CX + '" y2="' + (CY - 112) + '" stroke="#2e9e4f" stroke-width="7" stroke-linecap="round"/></g>';
+    s += '<line class="hh" x1="' + CX + '" y1="' + CY + '" x2="' + CX + '" y2="' + (CY - 62) + '" stroke="#24170b" stroke-width="11" stroke-linecap="round"/>';
+    s += '<line class="mh" x1="' + CX + '" y1="' + CY + '" x2="' + CX + '" y2="' + (CY - 114) + '" stroke="#b3361f" stroke-width="7" stroke-linecap="round"/>';
+    s += '<circle cx="' + CX + '" cy="' + CY + '" r="10" fill="#24170b"/></svg>';
+    return s;
+  }
+  function hands(svg, total, which) {   /* total: minutes after 12:00 (0..719); which: '' (the real hands) or 'ghost' */
+    var m = ((total % 60) + 60) % 60, h = ((total % 720) + 720) % 720 / 60;
+    var am = m * 6, ah = h * 30, sel = which === 'ghost' ? ['.gm', '.gh'] : ['.mh', '.hh'];
+    $(sel[0], svg).setAttribute('transform', 'rotate(' + am + ' ' + CX + ' ' + CY + ')');
+    $(sel[1], svg).setAttribute('transform', 'rotate(' + ah + ' ' + CX + ' ' + CY + ')');
+  }
+  function arc(svg, from, to) {   /* the minutes he has wound, as a green band on the rim (one lap at most) */
+    var p = $('.cc-arc', svg); if (to <= from) { p.setAttribute('d', ''); return; }
+    var span = Math.min(to - from, 59.9), a0 = (from % 60) * 6 * Math.PI / 180, a1 = ((from % 60) + span) * 6 * Math.PI / 180, r = 146;
+    p.setAttribute('d', 'M' + (CX + r * Math.sin(a0)).toFixed(1) + ' ' + (CY - r * Math.cos(a0)).toFixed(1) + ' A' + r + ' ' + r + ' 0 ' + (span > 30 ? 1 : 0) + ' 1 ' + (CX + r * Math.sin(a1)).toFixed(1) + ' ' + (CY - r * Math.cos(a1)).toFixed(1));
+  }
+  var tot = function (h, m) { return (h % 12) * 60 + m; };
+  /* turning the hands: drag the long hand (the short hand follows, like a real watch), or the short hand alone */
+  function wire(svg, start, onMove, fwd) {   /* fwd (minutes later): the hands only go on from the start, never back past it */
+    var W = { total: start, start: start, svg: svg, u: 0 }, drag = null, lastTick = 0;
+    var ang = function (ev) { var r = svg.getBoundingClientRect(), x = ev.clientX - (r.left + r.width * (CX - 40) / 422), y = ev.clientY - (r.top + r.height * (CY - 78) / 422);
+      return { a: (Math.atan2(x, -y) * 180 / Math.PI + 360) % 360, d: Math.sqrt(x * x + y * y) / (r.width / 422) }; };
+    var set = function (t) { t = ((t % 720) + 720) % 720; var du = ((t - W.total + 360 + 720) % 720) - 360; if (fwd) { if (W.u + du < 0) { du = -W.u; t = W.start; } W.u += du; } if (t === W.total) return; W.total = t; hands(svg, t); if (Date.now() - lastTick > 45) { lastTick = Date.now(); K.sound('game-sfx-click', 0.25); } if (onMove) onMove(t); };
+    svg.addEventListener('pointerdown', function (ev) { if (!armed) return; ev.preventDefault(); var p = ang(ev), hA = ((W.total % 720) / 60) * 30, d = Math.abs(((p.a - hA + 540) % 360) - 180);
+      drag = p.d < 78 && d < 25 ? 'h' : 'm'; try { svg.setPointerCapture(ev.pointerId); } catch (e) {} move(ev); });
+    var move = function (ev) { if (!drag || !armed) return; var p = ang(ev);
+      if (drag === 'm') { var nm = Math.round(p.a / 6) % 60, om = W.total % 60, dm = ((nm - om + 90) % 60) - 30; set(W.total + dm); }
+      else { var nh = Math.round((p.a - (W.total % 60) / 2) / 30); set((((nh % 12) + 12) % 12) * 60 + W.total % 60); } };
+    svg.addEventListener('pointermove', move);
+    svg.addEventListener('pointerup', function () { drag = null; }); svg.addEventListener('pointercancel', function () { drag = null; });
+    W.nudge = function (d) { if (armed) set(W.total + d); };
+    hands(svg, start); return W;
+  }
+
+  /* ---------- the screen ---------- */
+  /* the weather of each place (light only): snow on the mountain, glints on the water, seeds drifting over the fields */
+  var AMB = { peak: 'snow', dusk: 'snow', lake: 'glint', dock: 'glint', beach: 'glint', light: 'glint', trees: 'seeds', farm: 'seeds', fair: 'seeds' };
+  function bgHtml(lv) { var p = P[lv.place]; return '<div class="cc-place"><img class="cc-bg" src="' + p[0] + '" alt="' + esc(p[1]) + '" style="object-position:' + p[2] + '"><i class="cc-amb a-' + AMB[lv.place] + '"></i><i class="cc-amb b a-' + AMB[lv.place] + '"></i><i class="cc-light l-' + p[3] + '"></i><i class="cc-fx"></i></div>'; }
+  function trail() {
+    var l = R.lv, h = ''; for (var i = 0; i < l.jobs; i++) h += '<i class="' + (i < R.done ? 'on' : '') + (i === R.done ? ' here' : '') + '"></i>';
+    return '<div class="cc-trail"><b>' + esc(l.name) + '</b><span class="cc-dots" role="img" aria-label="' + R.done + ' of ' + l.jobs + ' jobs done">' + h + '<em class="cc-flag"></em></span>' +
+      (R.path.length > 1 ? '<small>Stop ' + (R.pi + 1) + ' of ' + R.path.length + '</small>' : '') + '</div>';
+  }
+  function redrawTrail() { var t = $('.cc-trail'); if (t) t.outerHTML = trail(); }
+  function amountHtml(e) {
+    if (e.kind === 'cmp') return '<div class="cc-cmp"><span>' + esc(e.left) + '</span><span class="cc-q">?</span><span>' + esc(e.right) + '</span></div>';
+    var th = THING[e.u] || ['', ''];
+    return '<div class="cc-amt">' + (th[0] ? '<img src="' + th[0] + '" alt="' + esc(th[1]) + '">' : '') + '<b>' + esc(e.ask.replace(/\.$/, '')) + '</b></div>';
+  }
+  /* the units table he fills (the lesson's model): big units over the small ones they hold; the cell with ? is his answer, typed into it.
+     The first job of a stop shows every column; after that only 1 and his column, so he multiplies (or divides) instead of adding on. */
+  function fill(e) {
+    var x = B.U[e.u], k = e.k, all = R && R.done === 0 && k <= 6, cols = all ? Array.from({ length: k }, function (_, i) { return i + 1; }) : k > 2 ? [1, '…', k] : k === 2 ? [1, 2] : [1];
+    var top = '', bot = '';
+    cols.forEach(function (c) { var me = c === k, gap = c === '…';
+      top += '<td class="' + (gap ? 'gap' : me ? 'me' : '') + '">' + (gap ? '…' : me && e.kind === 'up' ? '<span class="cc-cell">?</span>' : c) + '</td>';
+      bot += '<td class="' + (gap ? 'gap' : me ? 'me' : '') + '">' + (gap ? '…' : me ? (e.kind === 'up' ? B.fmt(e.small) : '<span class="cc-cell">?</span>') : B.fmt(c * x[4])) + '</td>'; });
+    var plus = e.kind === 'two' ? '<p class="cc-plus">then add ' + B.fmt(e.r) + ' ' + x[3] + '</p>' : '';
+    return '<div class="cc-fill"><table><tr><th>' + x[1] + '</th>' + top + '</tr><tr><th>' + x[3] + '</th>' + bot + '</tr></table>' + plus + '</div>';
+  }
+  function padHtml(e) {
+    var k = ''; ['1', '2', '3', '4', '5', '6', '7', '8', '9', 'del', '0'].forEach(function (d) { k += '<button type="button" class="cc-key' + (d === 'del' ? ' del' : '') + '" data-k="' + d + '" aria-label="' + (d === 'del' ? 'Take back' : d) + '">' + (d === 'del' ? '⌫' : d) + '</button>'; });
+    return '<div class="cc-pad"><div class="cc-out" aria-live="polite"><span class="cc-typed"></span><small>' + esc(e.kind === 'read' ? '' : e.unit || '') + '</small></div><div class="cc-keys">' + k + '</div></div>';
+  }
+  function jobHtml(e) {
+    var tool = '';
+    if (e.kind === 'set' || e.kind === 'later') tool = '<div class="cc-tool"><figure class="cc-wfig">' + face({ label: 'Rebbe\'s watch. Drag the long hand.' }) + (e.kind === 'later' ? '<figcaption>Start ' + B.T(e.sh, e.sm) + '</figcaption>' : '') + '</figure>' +
+      '<div class="cc-nudge"><button type="button" class="cc-n" data-n="-1" aria-label="Back one minute">−1</button><span>minute</span><button type="button" class="cc-n" data-n="1" aria-label="On one minute">+1</button></div></div>';
+    else if (e.kind === 'read') tool = '<div class="cc-tool"><figure class="cc-wfig">' + face({ label: 'Rebbe\'s watch' }) + '</figure></div>';
+    else if (e.kind === 'long') tool = '<div class="cc-tool cc-twotool">' + [['Start', e.sh, e.sm], ['End', e.h, e.m]].map(function (x) { return '<figure class="cc-wfig sm"><figcaption><b>' + x[0] + '</b> ' + B.T(x[1], x[2]) + '</figcaption>' + face({ small: true, label: x[0] + ' ' + B.T(x[1], x[2]) }) + '</figure>'; }).join('') + '</div>';
+    else tool = '<div class="cc-tool">' + amountHtml(e) + (e.kind === 'cmp' ? '' : fill(e)) + '</div>';
+    var act = e.kind === 'set' || e.kind === 'later' ? '<button type="button" class="st-go cc-go" id="cc-go">Set</button>' :
+      e.kind === 'cmp' ? '<div class="cc-signs">' + e.opts.map(function (o) { return '<button type="button" class="cc-sign" data-s="' + o + '" aria-label="' + ({ '<': 'less than', '=': 'the same as', '>': 'more than' })[o] + '">' + o + '</button>'; }).join('') + '</div>' :
+      padHtml(e) + '<button type="button" class="st-go cc-go" id="cc-go">Go</button>';
+    return '<section class="cc-card k-' + e.kind + '">' + S.say(esc(e.say)) + '<div class="cc-work">' + tool + '<div class="cc-act">' + act + '</div></div></section>';
+  }
+  function screen() {
+    var l = R.lv;
+    ui().innerHTML = '<div class="cc-root' + (l.boss ? ' boss' : '') + '">' + bgHtml(l) + '<header class="cc-top">' + S.hud() + trail() + '</header><main class="cc-main"></main></div>';
+    S.wire();
+  }
+
+  /* ---------- a run: one stop, or the lesson's stops in a row ---------- */
+  function startRun(path, i) {
+    var total = 0; path.forEach(function (l) { total += l.jobs; });
+    R = { path: path, pi: i || 0, lv: path[i || 0], done: 0, misses: 0, slips: {}, taught: 0, t0: Date.now() };
+    S.mount({ grower: { label: 'trail', slots: total }, key: 'cable-car' });
+    screen(); K.music.play(R.lv.boss ? 'game-music-boss' : 'game-music-play'); K.sound('game-jingle-start', 0.5);
+    S.banner('<b>' + esc(R.lv.name) + '</b>'); setTimeout(next, 900);
+  }
+  function next() {
+    var l = R.lv; if (R.done >= l.jobs) return stopDone();
+    cur = B.make(l.id, R.done); typed = ''; seq++; S.item(); R.tJob = Date.now();
+    var m = $('.cc-main'); m.innerHTML = jobHtml(cur); S.wire();
+    if (l.boss) { var dk = R.done / l.jobs; $('.cc-light').style.opacity = String(0.55 + dk * 0.4); if (l.jobs - R.done <= 3) document.querySelector('.cc-root').classList.add('rush'); }
+    var svg = $('.cc-card .cc-watch');
+    if (cur.kind === 'set' || cur.kind === 'later') {
+      var st = tot(cur.sh, cur.sm); watch = wire(svg, st, cur.kind === 'later' ? function () { arc(svg, st, st + watch.u); } : null, cur.kind === 'later');
+      document.querySelectorAll('.cc-n').forEach(function (b) { b.onclick = function () { watch.nudge(+b.dataset.n); }; });
+    } else if (cur.kind === 'read') { hands(svg, tot(cur.h, cur.m)); watch = null; }
+    else if (cur.kind === 'long') { var ws = document.querySelectorAll('.cc-twotool .cc-watch'); hands(ws[0], tot(cur.sh, cur.sm)); hands(ws[1], tot(cur.h, cur.m)); watch = null; }
+    else watch = null;
+    document.querySelectorAll('.cc-key').forEach(function (b) { b.onclick = function () { key(b.dataset.k); }; });
+    document.querySelectorAll('.cc-sign').forEach(function (b) { b.onclick = function () { if (armed) answer(b.dataset.s, b); }; });
+    var go = $('#cc-go'); if (go) go.onclick = function () { if (!armed) return; if (cur.kind === 'set' || cur.kind === 'later') { var t = watch.total, h = Math.floor(t / 60) || 12; answer({ h: h, m: t % 60 }, go); } else if (typed) answer(typed, go); };
+    showTyped(); armed = true; S.speak(cur.say);
+  }
+  function key(k) { if (!armed) return; if (k === 'del') typed = typed.slice(0, -1); else if (typed.length < 5) typed += k; K.sound('game-sfx-click', 0.3); showTyped(); }
+  function showTyped() {
+    var o = $('.cc-typed'); if (!o) return; var t = typed;
+    if (cur.kind === 'read') t = typed.length >= 3 ? typed.slice(0, -2) + ':' + typed.slice(-2) : typed;
+    else if (+typed >= 1000) t = B.fmt(+typed);
+    o.textContent = t || ' '; o.parentNode.classList.toggle('empty', !typed); var c = $('.cc-cell'); if (c && cur.kind !== 'two') { c.textContent = t || '?'; c.classList.toggle('in', !!typed); } var g = $('#cc-go'); if (g && cur.kind !== 'set' && cur.kind !== 'later') g.disabled = !typed;
+  }
+  addEventListener('keydown', function (ev) { if (!armed || !cur || cur.kind === 'set' || cur.kind === 'later' || cur.kind === 'cmp') return;
+    if (/^[0-9]$/.test(ev.key)) key(ev.key); else if (ev.key === 'Backspace') key('del'); else if (ev.key === 'Enter') { var g = $('#cc-go'); if (g && !g.disabled) g.click(); } });
+
+  function answer(v, el) {
+    armed = false; var j = B.judge(cur, v), quick = (Date.now() - R.tJob) / 1000 < (cur.kind === 'set' || cur.kind === 'later' || cur.kind === 'long' ? ZOOMW : ZOOM);
+    if (j.ok) {
+      var first = !S.miss; S.right(el); K.sound('game-sfx-crystal', 0.6); K.music.level(S.streak);
+      if (watch) { $('.cc-card .cc-watch').classList.add('ok'); }
+      $('.cc-card').classList.add('ok');
+      R.done++; redrawTrail(); K.sound('game-sfx-step', 0.5);
+      if (first && quick) zoom();
+      setTimeout(next, first && quick ? 1500 : 1100);
+    } else {
+      S.wrong(el); R.misses++; showRight(j);
+      if (R.done > 0) { R.done--; setTimeout(redrawTrail, 350); }   /* the cost: the marker goes back one flag */
+      var twice = (R.slips[j.slip] = (R.slips[j.slip] || 0) + 1) === 2 && j.slip !== 'other';
+      var go = $('#cc-go'); if (go) go.style.visibility = 'hidden';
+      setTimeout(function () {
+        K.miss({ line: j.why, at: matchMedia('(max-width:700px)').matches ? 'top' : 'bottom', howTo: function () { K.miss.close(true); teach(cur, false); },
+          onGo: function () { if (twice) teach(cur, true); else next(); } });
+      }, 650);
+    }
+  }
+  /* the world shows the right answer: the hands swing there and glow; the hop to the hour; the units table */
+  function showRight(j) {
+    var svg = $('.cc-card .cc-watch'), c = $('.cc-card'); c.classList.add('miss');
+    if (cur.kind === 'set' || cur.kind === 'later') { var g = $('.cc-ghost', svg); g.setAttribute('opacity', '1'); hands(svg, tot(cur.h, cur.m), 'ghost'); svg.classList.add('show'); }
+    else if (cur.kind === 'read') { var o = $('.cc-out'); if (o) o.insertAdjacentHTML('beforeend', '<em class="cc-was">' + esc(cur.ans) + '</em>'); }
+    else if ($('.cc-fill')) { var cl = $('.cc-cell'), f = $('.cc-fill'); if (cl) { cl.textContent = cur.kind === 'two' ? B.fmt(cur.k * B.U[cur.u][4]) : cur.ans; cl.className = 'cc-cell ok'; }   /* the table shows the right number */
+      f.insertAdjacentHTML('beforeend', '<b class="cc-step">' + esc(B.steps(cur).slice(-1)[0]) + '</b>'); }
+    else { var w = $('.cc-tool'); if (w) w.insertAdjacentHTML('beforeend', model(cur)); }
+  }
+  /* the picture of the math: the hop to the hour (time), or the units table (1, 2, 3 big over the small they hold) */
+  function model(e) {
+    if (e.kind === 'long') { var up = 60 - e.sm, cross = e.sm + e.n >= 60;
+      return '<div class="cc-hops">' + (cross ? '<span>' + B.T(e.sh, e.sm) + '</span><i>+' + up + '</i><span>' + B.T(e.h, 0) + '</span><i>+' + e.m + '</i><span>' + B.T(e.h, e.m) + '</span><b>= ' + e.n + ' minutes</b>' :
+        '<span>' + B.T(e.sh, e.sm) + '</span><i>+' + e.n + '</i><span>' + B.T(e.h, e.m) + '</span><b>= ' + e.n + ' minutes</b>') + '</div>'; }
+    if (e.kind === 'cmp' || e.kind === 'down' || e.kind === 'up' || e.kind === 'two') { var x = B.U[e.u], n = Math.min(e.k || 3, 4), td = '';
+      for (var i = 1; i <= n; i++) td += '<td>' + i + '</td>'; var tb = ''; for (i = 1; i <= n; i++) tb += '<td>' + B.fmt(i * x[4]) + '</td>';
+      return '<div class="cc-table"><table><tr><th>' + x[6] + '</th>' + td + '</tr><tr><th>' + x[7] + '</th>' + tb + '</tr></table><b>' + esc(B.steps(e).slice(-1)[0]) + '</b></div>'; }
+    return '';
+  }
+  /* the teaching: the steps one at a time, with the picture; from a lesson, the way back to it */
+  function teach(e, again) {
+    R.taught++; var st = B.steps(e), d = document.createElement('div'); d.className = 'cc-teach'; d.setAttribute('role', 'dialog');
+    var pic = (e.kind === 'set' || e.kind === 'later' || e.kind === 'read') ? face({ label: 'The watch at ' + e.ans }) : model(e);
+    d.innerHTML = '<div class="cc-tbox"><h2>' + (again ? 'Let\'s look at it again.' : 'How to do it') + '</h2><div class="cc-tpic">' + pic + '</div><ol>' + st.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ol>' +
+      '<div class="cc-tgo">' + (FROM && again ? '<button type="button" class="cc-back">Back to the lesson</button>' : '') + '<button type="button" class="st-go">Got it</button></div></div>';
+    document.body.appendChild(d); var sv = $('.cc-tpic .cc-watch', d); if (sv) hands(sv, tot(e.h, e.m));
+    var lis = d.querySelectorAll('li'), k = 0, iv = setInterval(function () { if (k >= lis.length) return clearInterval(iv); lis[k].classList.add('on'); S.speak(st[k]); k++; }, 1500);
+    lis[0].classList.add('on'); S.speak(st[0]); k = 1;
+    d.querySelector('.st-go').onclick = function () { clearInterval(iv); K.hush(); d.remove(); next(); };
+    var bk = d.querySelector('.cc-back'); if (bk) bk.onclick = function () { clearInterval(iv); backToLesson(); };
+  }
+  var TRICKS = ['rays', 'leaves', 'ring', 'sparks'];
+  function zoom() {
+    var p = $('.cc-place'); if (!p || K.still()) return; var t = TRICKS[trick++ % TRICKS.length];
+    p.classList.remove('zoom'); void p.offsetWidth; p.classList.add('zoom'); var fx = $('.cc-fx'); fx.className = 'cc-fx t-' + t; void fx.offsetWidth; fx.classList.add('go');
+    K.sound(t === 'leaves' ? 'game-sfx-wind' : t === 'ring' ? 'game-sfx-glide' : 'game-sfx-sparkle', 0.45);
+    setTimeout(function () { p.classList.remove('zoom'); fx.classList.remove('go'); }, 1400);
+  }
+
+  /* ---------- the end of a stop, of a run ---------- */
+  function stars() { return R.misses === 0 ? 3 : R.misses <= 2 ? 2 : 1; }
+  function stopDone() {
+    var l = R.lv, s = stars(); STARS[l.id] = Math.max(STARS[l.id] || 0, s); try { localStorage.setItem('cc-stars', JSON.stringify(STARS)); } catch (e) {}
+    K.sound('game-jingle-chapter', 0.6);
+    if (R.pi + 1 < R.path.length) {   /* on to the next stop of the lesson's trip */
+      var n = R.path[R.pi + 1], d = document.createElement('div'); d.className = 'cc-move';
+      d.innerHTML = '<img src="' + P[n.place][0] + '" alt="' + esc(P[n.place][1]) + '" style="object-position:' + P[n.place][2] + '"><div class="cc-mbox"><p>' + esc(l.name) + ': done!</p><h2>Next: ' + esc(n.name) + '</h2><button type="button" class="st-go">Go on</button></div>';
+      document.body.appendChild(d);
+      d.querySelector('.st-go').onclick = function () { d.remove(); R.pi++; R.lv = n; R.done = 0; R.slips = {}; screen(); K.music.play(n.boss ? 'game-music-boss' : 'game-music-play'); next(); };
+      return;
+    }
+    var last = R.lv, line = last.boss ? 'We made the last cable car! What a trip!' : 'Right on time. Well done!';
+    K.music.play(null); K.sound('game-jingle-summit', 0.6);
+    var pp = P[last.place];
+    K.payoff({ bg: pp[0], alt: pp[1], line: line, stars: s, go: 'Next', onDone: endCard });
+  }
+  function endCard() {
+    var s = stars(), l = R.lv, nxt = B.levels[l.n + 1];
+    ui().innerHTML = '<div class="cc-root">' + bgHtml(l) + '<main class="cc-end st-card"><h1>' + esc(R.path.length > 1 ? 'The trip is on time!' : l.name + ': done!') + '</h1>' + S.finish(s) +
+      '<p class="cc-endgo">' + (FROM ? '<button type="button" class="st-go" id="go">Back to the lesson</button>' : '<button type="button" class="st-go" id="go">' + (nxt && open(nxt) ? 'Next stop: ' + esc(nxt.name) : 'The map') + '</button>') +
+      '<button type="button" class="cc-again" id="again">Play again</button></p></main></div>';
+    $('#go').onclick = function () { if (FROM) return backToLesson(); if (nxt && open(nxt)) startRun([nxt]); else map(); };
+    $('#again').onclick = function () { startRun(R.path, 0); };
+  }
+  function backToLesson() { try { K.hush(); } catch (e) {} K.music.stop(); window.parent.postMessage('half-done', location.origin); }
+
+  /* ---------- the map (played on its own): the trip's stops, stars, the next stop ---------- */
+  function open(l) { if (!l) return false; if (/^(T1|U1|U3)$/.test(l.id)) return true; if (l.boss) return !!(STARS.T3 && STARS.U2); var p = B.levels[l.n - 1]; return !!STARS[p.id]; }
+  function map() {
+    K.music.play('game-music-play'); var nextL = B.levels.filter(function (l) { return open(l) && !STARS[l.id]; })[0] || B.levels[0];
+    ui().innerHTML = '<div class="cc-root cc-maproot">' + bgHtml(B.levels[0]) + '<header class="cc-top cc-title"><h1>The Last Cable Car</h1><p>Keep the trip on time. The last car home leaves at 6:45.</p></header>' +
+      '<main class="cc-map">' + B.levels.map(function (l) { var p = P[l.place], o = open(l), s = STARS[l.id] || 0;
+        return '<button type="button" class="cc-stop' + (o ? '' : ' locked') + (l === nextL ? ' next' : '') + '" data-lv="' + l.id + '"' + (o ? '' : ' disabled') + '><i style="background-image:url(' + p[0] + ');background-position:' + p[2] + '"></i><b>' + esc(l.name) + '</b><small>' + esc(l.does) + '</small><span class="cc-st">' + [1, 2, 3].map(function (k) { return '<em class="' + (k <= s ? 'on' : '') + '">★</em>'; }).join('') + '</span></button>'; }).join('') +
+      '</main><footer class="cc-mapgo"><button type="button" class="cc-again" id="story">Watch the story</button><button type="button" class="st-go" id="start">Start: ' + esc(nextL.name) + '</button></footer></div>';
+    document.querySelectorAll('.cc-stop').forEach(function (b) { b.onclick = function () { startRun([B.level(b.dataset.lv)]); }; });
+    $('#start').onclick = function () { startRun([nextL]); };
+    $('#story').onclick = function () { story(map); };
+  }
+  function story(done) {
+    K.opening({ title: 'The Last Cable Car', music: 'game-music-play', scenes: [
+      { bg: P.peak[0], alt: P.peak[1], focus: { x: 75, y: 25, zoom: 1.5 }, line: 'Our bunk\'s big trip! Up the mountain by cable car.' },
+      { bg: P.lake[0], alt: P.lake[1], line: 'You carry Rebbe\'s watch. You keep the trip on time.' },
+      { bg: P.dusk[0], alt: P.dusk[1], focus: { x: 80, y: 20, zoom: 1.8 }, line: 'The last cable car home leaves at 6:45!' }],
+      onDone: function () { try { localStorage.setItem('cc-seen', '1'); } catch (e) {} seen = true; done(); } });
+  }
+
+  /* ---------- start ---------- */
+  function boot() {
+    var code = Q.get('skill') || '', named = (Q.get('lv') || '').split(',').map(function (x) { return B.level(x.trim()); }).filter(Boolean), rung = code ? B.rung(code) : [];
+    var path = named.length ? named : rung.length ? [rung[0]] : null;
+    if (path) { S.mount({ key: 'cable-car' }); ui().innerHTML = '<div class="cc-root">' + bgHtml(path[0]) + '<main class="cc-start st-card"><h1>' + esc(path[0].name) + '</h1><p>' + esc(path[0].does) + '</p><button type="button" class="st-go" id="go">Start</button></main></div>';
+      $('#go').onclick = function () { startRun(path, 0); }; return; }
+    S.mount({ key: 'cable-car' });
+    ui().innerHTML = '<div class="cc-root">' + bgHtml(B.levels[0]) + '<main class="cc-start st-card"><h1>The Last Cable Car</h1><p>Keep the bunk\'s trip on time.</p><button type="button" class="st-go" id="go">Start</button></main></div>';
+    $('#go').onclick = function () { if (seen) map(); else story(map); };
+  }
+  window.__cable = {
+    state: function () { return { R: R && { lv: R.lv.id, done: R.done, jobs: R.lv.jobs, misses: R.misses, taught: R.taught, path: R.path.map(function (l) { return l.id; }), pi: R.pi }, cur: cur, armed: armed, seq: seq,
+      end: !!$('.cc-end'), move: !!$('.cc-move'), teach: !!$('.cc-teach'), miss: !!$('.gk-miss'), payoff: !!$('.gk-pay') }; },
+    /* a test plays like a boy: the watch is turned to { h, m }, a number is typed, a sign is tapped */
+    send: function (v) { if (!armed) return false;
+      if (cur.kind === 'set' || cur.kind === 'later') { watch.total = tot(v.h, v.m); hands(watch.svg, watch.total); $('#cc-go').click(); }
+      else if (cur.kind === 'cmp') { var b = document.querySelector('.cc-sign[data-s="' + v + '"]'); if (b) b.click(); }
+      else { typed = String(v).replace(/[^0-9]/g, ''); showTyped(); $('#cc-go').click(); } return true; },
+    right: function () { return cur && (cur.kind === 'set' || cur.kind === 'later' ? { h: cur.h, m: cur.m } : cur.kind === 'read' ? cur.ans.replace(':', '') : cur.ans); },
+    B: B
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+})();

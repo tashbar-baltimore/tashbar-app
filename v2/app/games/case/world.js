@@ -140,9 +140,9 @@ export async function createTown(canvas) {
     const sg = new THREE.Mesh(new THREE.PlaneGeometry(2.2, 2.2), new THREE.MeshStandardMaterial({ map: t, emissiveMap: t, emissive: 0xffffff, emissiveIntensity: 0.3, transparent: true, alphaTest: 0.05 }));
     sg.position.set(0, 3.75, z0 + d / 2 + 0.14); placeG.add(sg); }
   const PLACES = {
-    c1: () => { [[-3.5, 0, '#b8442f'], [0, -1.6, '#2f6ea8'], [3.5, 0, '#3f8a4a']].forEach(s => placeG.add(stall(s[0], s[1], s[2]))); cut('baker', 2.0, 733 / 1100, -4.6, 0, 0.2, placeG); },
+    c1: () => { [[-3.6, 0], [0, -1.6], [3.6, 0]].forEach(s => cut('stall', 2.4, 1100 / 733, s[0], 0, s[1], placeG));   /* the painted market stall /pics/game-e4-stall.webp (GAME-E4-3; REV2 graphics), not code stripes */ cut('baker', 2.0, 733 / 1100, -4.6, 0, 0.2, placeG); },
     c2: () => { const h = hall(9, 5.5, 6, brickM, slateM); h.position.z = -4; placeG.add(h); frontSign('post', 6, -4); cut('/pics/kabc-pic-mailbox.webp', 1.5, 1, 3.2, 0, -0.4, placeG);   /* the post box: the library's painted mailbox, not a red box (RULES 17) */  cut('clerk', 2.0, 733 / 1100, -3.6, 0, 0.8, placeG); },
-    c3: () => { const h = hall(10, 7.5, 7, plasterM, tileM); h.position.z = -4; placeG.add(h); frontSign('herald', 7, -4); const press = box(1.4, 1.6, 1, brassM); press.position.set(-3.2, 0.8, 0); placeG.add(press); },
+    c3: () => { const h = hall(10, 7.5, 7, plasterM, tileM); h.position.z = -4; placeG.add(h); frontSign('herald', 7, -4); cut('press', 2.0, 1, -3.4, 0, 0, placeG);   /* the painted press /pics/game-e4-press.webp (GAME-E4-3), not a brass box */ },
     c4: () => { const h = hall(14, 7, 8, sandM, slateM); h.position.z = -6; placeG.add(h); const tw = box(3, 17, 3, sandM); tw.position.set(0, 8.5, -6);   /* tall enough that the clock clears the hall's roof */ placeG.add(tw);
       /* the clock face: the library's painted clock (kabc-pic-clock-nohands, RULES 17); code turns its two hands */
       const ct = TL.load('/pics/kabc-pic-clock-nohands.webp'); ct.colorSpace = THREE.SRGBColorSpace;
@@ -293,6 +293,7 @@ export async function createTown(canvas) {
     /* the lantern that puffs out is the one by the walkers, where his eye is (CASE-GDIR-1 review), never a lit one */
     miss() { let L = null; if (guide) lanterns.forEach((q, k) => { if (k >= lit && (!L || Math.abs(q.z - guide.position.z) < Math.abs(L.z - guide.position.z))) L = q; }); L = L || lanterns[Math.min(N - 1, lit)]; const P = lanterns[Math.max(0, lit - 1)]; if (L) { puff(L.x, 3.2, L.z); if (L.want === 0) L.on = 0.9; L.flick = 0.8; }   /* it flares, sputters and goes out */ if (P && lit) P.flick = 1.4;
       blow(); shake = 1.3; slump = 0.9; sway = 0.5; },
+    crew(v) { if (guide) guide.visible = v; if (boy) boy.visible = v; },   /* REV3: on a wide screen the cast stands big beside the desk, so the small pair in the street hides */
     cheer() { cheer = 1.4; }, talk() { talk = 2.2; }, note, visit, visitors: () => visitors.length, dark(k) { darkT = k || 0; }, pace(streak) { walk.pace = Math.min(2.2, 1 + (streak || 0) * 0.15); },
     zoom(on) { walk.zoom = on ? 1.8 : 1; if (!on) combo = 0; }, zooming() { return walk.zoom > 1; },
     trick() { combo++; tr.big = combo >= 4 && combo % 4 === 0; let k = 0; if (!tr.big) { do { k = Math.floor(Math.random() * TRICKS.length); } while (k === lastTrick); lastTrick = k; }

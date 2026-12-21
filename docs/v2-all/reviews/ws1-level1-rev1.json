@@ -1,0 +1,79 @@
+{
+  "reviewer": "fresh reviewer (did not build it)",
+  "date": "2026-12-20",
+  "checks": {
+    "mistakes.js g1-words": "21 lessons, 0 found, 0 with parts not read",
+    "check-keys.js": "0 fails (last lines: ws15 READ car star scarf torch; ws16b READ moon spoon tooth)"
+  },
+  "lessons": {
+    "g1-words/ws1": {
+      "correct": 5, "words": 4, "feel": 4, "pair": 3, "fit": 5,
+      "notes": [
+        "Best of the six. Hop hutch: spelling goes on the blank plaque on the hutch, sort cards go in the garden boxes. 1366 and 390 both clean.",
+        "Hook line 'Can Shmuli nab Hop?': 'nab' is a word a weak Grade 1 reader will not know. Change to 'catch'.",
+        "'Sort by the vowel sound.' uses 'vowel' with no picture teaching it first in this lesson; say 'Which has a, like apple?' or teach the word.",
+        "Mobile spell and chain screens: tiles wrap to two rows and the Check button is below the fold at 390x844 (chain screen shows the picture, Hear it, tiles, then Check off screen). Shrink tiles or move Check up.",
+        "Pair: the Snowline level (gates map/mat/man, 'Listen. Which gate says it?') only reads and picks a word. The lesson's act is spelling it onto the board. The skill 'spell' is not practiced. Game intro ('The road to Pinewood Hollow is buried in snow ... Slope challenge') is 3 long lines, too hard for Grade 1."
+      ]
+    },
+    "g1-words/ws4": {
+      "correct": 5, "words": 4, "feel": 4, "pair": 3, "fit": 4,
+      "notes": [
+        "Reading room: shelves take the vowel cards (i, o, e labels fit the shelves well); spelling goes on the chalkboard. Good fit.",
+        "Spell screens have no picture (bed, pen), so the boy hears only. Fine for a hear-and-spell, but the sort cards and spell screens feel different in picture richness.",
+        "Mobile: chain and spell screens push Check below the fold (tiles wrap to 2 rows).",
+        "we4 rhyme 'went' is on-skill, good.",
+        "Pair: Snowline G1U4 asks 'l___g: Which vowel sound?' on gates 'short i / short o / short e'. The blank-and-gate-label line is odd for Grade 1 and no spelling is practiced; same intro-text problem as ws1."
+      ]
+    },
+    "g1-words/ws8": {
+      "correct": 4, "words": 4, "feel": 3, "pair": 3, "fit": 3,
+      "notes": [
+        "Sort cards: several are photos that are tiny, dark or ambiguous at both sizes (lit match on black = could be 'fire'; chess pieces; chicks in shell; sheep herd; crumpled yellow bag for chips could read as foil). A boy who cannot name the card cannot sort it (MISTAKES 7c). Use clear drawn pictures or drop these cards. Also 'match' is spelled tch but is sorted under 'ch, like chips', which is right by sound but the lesson then has to say so.",
+        "Scene: street of three doors with a signpost. Sort uses only the outer two doors, labels are tiny (about 9 px) on the doors at 1366; the middle door is just dead space. Spelling on the signpost works. Fit is only fair: nothing about doors or a sign has to do with ch/sh.",
+        "we4 rhyme 'gum' is not ch/tch/wh/ph (random review draw). Off the lesson's skill.",
+        "Today line is long ('ch, tch, wh and ph') and wraps to two lines on both sizes.",
+        "Pair: game G1U8 gates 'patch/match/catch' practice reading tch words, which matches. 'ch or sh' sort lines match. Same long intro text."
+      ]
+    },
+    "g1-words/ws9": {
+      "correct": 5, "words": 4, "feel": 4, "pair": 3, "fit": 4,
+      "notes": [
+        "Bakery: cake stands as places for 'long a' and 'short a' (two outer stands), round board on the wall for the word. Strong fit and a warm scene.",
+        "Desktop spell screen 'cake': tiles wrap to a second row and Check is cut off at the bottom of 1366x768 (seen in the spell and chain screens). Mobile too.",
+        "Sort card for bat is a dark cave photo (tiny, hard to name); the cape card could be named 'cloak'. Replace with drawn pictures.",
+        "Pair: gates 'game / same / name' are all long a, so he cannot go wrong by the rule; the level does not test long vs short, which is the lesson's point. Needs gates like cap / cape / cop. Same intro text."
+      ]
+    },
+    "g1-words/ws15": {
+      "correct": 5, "words": 4, "feel": 3, "pair": 4, "fit": 3,
+      "notes": [
+        "Barn scene, plaque over the barn doors for spelling, three stalls for sorting (only two used, label 'or, like fork' / 'o, like fox'). Nice picture, but nothing in a barn has to do with ar/or except Hook words; fit fair.",
+        "Sort cards: the 'horse' card is a tiny wide landscape photo of a herd, unreadable at 110 px and could be named 'horses' or 'field'; a dark photo of cards/scarf on the ar side is unreadable at both sizes. Fix both (MISTAKES 7c).",
+        "we4 rhyme asked 'Tap the pictures that rhyme with sat' (and 'dock' on another draw): not ar/or. Off skill.",
+        "Oops line 'We ate con on the cob.' is fine and fixable.",
+        "Pair: game opens with 'Which word rhymes with far?' on gates corn/car/cart: right words and the rhyme works as ar practice. Good."
+      ]
+    },
+    "g1-words/ws16b": {
+      "correct": 5, "words": 4, "feel": 3, "pair": 4, "fit": 3,
+      "notes": [
+        "Tooth/mirror scene: spelling goes onto the mirror (works), sort labels sit on top of the cups on the shelf, hiding them. A boy 'sorting cards onto cups' fits weakly; oo vs long o has nothing to do with teeth or cups.",
+        "we4 rhyme asks 'rhyme with dock' or 'hop': off the oo skill (there is no oo family in the rhyme table, so it falls back to old vowels). Replace with an oo find (Tap the pictures with oo) or a real oo rhyme (moon, spoon).",
+        "Review2 screen 'c ? i n' (coin) in an oo lesson is review of another skill; fine, but hooks 'Hop sat on my fut' needs the boy to know foot has oo; teach3 does cover book.",
+        "Tile set for 'moon': 'ow' and 'oa' as decoys beside 'oo' is a fair test.",
+        "Mobile: spell and chain screens again push Check below the fold.",
+        "Pair: gates 'room / rope / road' require oo vs long o; matches the lesson. Intro text too long for Grade 1."
+      ]
+    }
+  },
+  "overall": "needs work",
+  "fix_first": [
+    "Pair on ws1, ws4, ws8, ws9 (under 4 fails): Snowline only reads and picks a word at gates; the lesson's act is spelling. Add a spell-it or a missing-letter gate level for these units, and for ws9 change gates so long a and short a are both there (cap/cape/cop), not three long-a words.",
+    "Replace unreadable photo cards in the sorts: ws8 (lit match, chess, chicks, sheep, chips bag), ws9 (bat in cave), ws15 (horse herd, dark card photo). Use clear drawn pictures a Grade 1 boy names at once, or drop them.",
+    "we4 rhyme step is off the lesson's skill in ws8 (gum), ws15 (sat, dock), ws16b (dock, hop). In a pattern unit, replace it with an on-skill 'Tap the pictures with ...' find or keep only rhyme families that contain today's pattern.",
+    "Mobile 390x844 and desktop (ws9): Check is below the fold on spell and chain screens. Smaller tiles or one row, so the Check button shows without scrolling.",
+    "Scene fit for ws8, ws15, ws16b: the sort places are small and unrelated to the skill (doors, stalls, cups). Make the labels larger and keep them off the objects; ws8 uses only two of three doors.",
+    "Words: 'nab' (ws1 hook), 'vowel' (ws1, ws4 sort line), game intro ('buried', 'Slope challenge', 'tuck for speed') are too hard for a weak Grade 1 reader. Simplify to one short line."
+  ]
+}

@@ -20,7 +20,7 @@ function load() {
     run(L) { cap.screens = L.screens; }, log: { product: [] } };
   const G4 = { big: t => '<div class="num">' + t + '</div>', worked() {}, mixed(sc, its) { its.forEach(i => cap.asked.push(i)); }, checkScreen(S, mk) { S.push({ id: 'check', run() { cap.check = mk; } }); }, done(S) { S.push({ id: 'done', run() {} }); },
     shuf: it => it, bigHead: () => ({}), oopsShow: (p, n, t) => '<div class="num">' + t + '</div>' };
-  vm.runInNewContext(fs.readFileSync(path.join(APP, PG + '.js'), 'utf8'), { window: win, PV, G4, STAGE: { say: s => s, item() {} }, Math, Object, Array, String, JSON, Number, Set, console });
+  vm.runInNewContext(fs.readFileSync(path.join(APP, PG + '.js'), 'utf8'), { window: win, PV, G4, STAGE: { say: s => s, item() {}, speak() {} }, document: { querySelector: () => ({ insertAdjacentHTML() {}, classList: { add() {} } }), querySelectorAll: () => [] }, setTimeout() {}, Math, Object, Array, String, JSON, Number, Set, console });
   return cap;
 }
 const gcd = (a, b) => b ? gcd(b, a % b) : a;
@@ -45,6 +45,12 @@ function checkItem(it) {
   let m, f;
   if (/What went wrong/.test(say)) return;   /* oops reasons: by hand */
   /* ---- pyth9: the drawn triangle's labels ---- */
+  /* the ladder act: the story's numbers are the two known sides; the key is worked from them alone */
+  if (it.kind === 'ladder') { const ns = (txt.match(/\d+ ft/g) || []).map(x => parseInt(x)), t = it.t, sq = x => x * x;
+    if (sq(t[0]) + sq(t[1]) !== sq(t[2])) return fail(it, 'not a right triangle ' + t);
+    let k; if (it.mode === 'long') { if (ns.join() !== [t[0], t[1]].join()) fail(it, 'story ' + ns); k = Math.sqrt(sq(ns[0]) + sq(ns[1])); }
+    else { if (ns.join() !== [t[2], it.mode === 'top' ? t[0] : t[1]].join()) fail(it, 'story ' + ns); k = Math.sqrt(sq(ns[0]) - sq(ns[1])); }
+    if (!Number.isInteger(k) || k !== it.ans) fail(it, 'ladder key ' + it.ans + ' vs ' + k); if (/^(\d+)/.test(it.n) && +it.n.match(/^(\d+)/)[1] !== k) fail(it, 'n'); return; }
   const tr = show.match(/aria-label="a right triangle: legs (\?|\d+) and (\?|\d+), long side (\?|\d+)"/);
   if (tr) { const L = [tr[1], tr[2], tr[3]], q = L.indexOf('?'), v = L.map(Number), sq = x => x * x;
     if (L.filter(x => x === '?').length !== 1) return fail(it, 'triangle does not have one ?');
@@ -61,6 +67,16 @@ function checkItem(it) {
   if ((m = txt.match(/Mark (\d+) ft on one wall and (\d+) ft on the other/))) return key(Math.hypot(+m[1], +m[2]));
   if ((m = txt.match(/^\((\d+), (\d+)\) and \((\d+), (\d+)\)$/)) && /How far apart/.test(say)) return key(Math.hypot(m[3] - m[1], m[4] - m[2]));
   /* ---- est9 ---- */
+  /* the floor acts: n tiles; the biggest square, the nearer square, the tenth (worked again from the tile count he is told) */
+  if (/^(sqfit|sqnear|tenth)$/.test(it.kind)) { const n = it.tiles, k = Math.floor(Math.sqrt(n)), shown = +((txt.match(/(\d+) tiles/) || [])[1]);
+    if (it.kind !== 'tenth' && shown !== n) return fail(it, 'tiles shown ' + shown + ' vs ' + n);
+    if (k * k === n) return fail(it, 'a perfect square'); if (it.k !== k) return fail(it, 'k ' + it.k + ' vs ' + k);
+    if (it.kind === 'sqfit') { if (it.ans !== k) fail(it, 'square key ' + it.ans); if (strip(it.why).indexOf('between ' + k + ' and ' + (k + 1)) < 0) fail(it, 'why pair'); return; }
+    if (it.kind === 'sqnear') { const nr = n - k * k < (k + 1) * (k + 1) - n ? k : k + 1; if (n - k * k === (k + 1) * (k + 1) - n) fail(it, 'a tie'); if (it.ans !== nr) fail(it, 'nearer key ' + it.ans + ' vs ' + nr); return; }
+    /* tenth: of all the tenths on the line, his key's square is nearest n, and clearly (the next best is 0.05 further away at least) */
+    if ((m = say.match(/√(\d+)/)) && +m[1] !== n) fail(it, 'say names √' + m[1]);
+    const d = []; for (let i = 0; i <= 10; i++) { const t = Math.round((k + i / 10) * 10) / 10; d.push([Math.abs(t * t - n), t]); } d.sort((x, y) => x[0] - y[0]);
+    if (!near(d[0][1], it.ans)) fail(it, 'tenth key ' + it.ans + ' but nearest square is ' + d[0][1]); if (d[1][0] - d[0][0] < 0.05) fail(it, 'tenth nearly a tie'); return; }
   if ((m = txt.match(/^(\?|\d+) < √(\d+) < (\?|\d+)$/))) { const n = +m[2], k = Math.floor(Math.sqrt(n)); if (k * k === n) return fail(it, 'a perfect square');
     if (m[1] === '?') { if (+m[3] !== k + 1) fail(it, 'above shown ' + m[3]); return key(k); } if (+m[1] !== k) fail(it, 'below shown ' + m[1]); return key(k + 1); }
   if ((m = txt.match(/√(\d+) ≈ \?$/))) return key(Math.round(Math.sqrt(+m[1])));
@@ -79,6 +95,16 @@ function checkItem(it) {
   if (/Solve\. What is x/.test(say)) { const e = txt.replace(/−/g, '-'); let sol = null; for (let x = -50; x <= 50; x++) { const [l, r] = e.split('=').map(s => Function('x', 'return ' + s.replace(/(\d)x/g, '$1*x'))(x)); if (l === r) sol = x; } return key(sol); }
   if ((m = txt.match(/^2³ × 2² = 2\^\?$/))) return key(5);
   /* ---- rep9 ---- */
+  /* the board acts, worked a second way: the digits before the repeat = the most 2s or 5s in the bottom; the repeat's length =
+     the smallest k with 10^k - 1 a multiple of what is left of the bottom (number theory, not long division) */
+  if (it.kind === 'barput' || it.kind === 'times10') { const g = gcd(it.a, it.b), b = it.b / g; let t = b, p2 = 0, p5 = 0; while (t % 2 === 0) { t /= 2; p2++; } while (t % 5 === 0) { t /= 5; p5++; }
+    const pre = Math.max(p2, p5); let per = 1, x = 10 % t; while (x !== 1 % t) { x = x * 10 % t; per++; } if (t === 1) return fail(it, 'it ends');
+    if (it.pre !== undefined && it.pre !== pre) fail(it, 'pre ' + it.pre + ' vs ' + pre); if (it.per !== per) fail(it, 'per ' + it.per + ' vs ' + per);
+    const ds = digits(it.a, it.b, 12); if (!ds.startsWith(it.digits.slice(0, 9))) fail(it, 'digits shown ' + it.digits + ' vs ' + ds);
+    if (it.kind === 'barput') { if (it.ans !== ds.substr(pre, per)) fail(it, 'bar key ' + it.ans); const st = txt.match(/Cut 1 m into (\d+)\. Take (\d+) piece/);
+      if (st && (+st[1] !== it.b || +st[2] !== it.a)) fail(it, 'story ' + st[0]); if (!(m = txt.match(/(\d+) ÷ (\d+)$/)) || +m[1] !== it.a || +m[2] !== it.b) fail(it, 'a ÷ b shown'); return; }
+    if (pre) fail(it, 'line up with a digit first'); if (it.ans !== per) fail(it, 'times key ' + it.ans);
+    const tp = txt.match(/reads (0\.\d+\.\.\.) m/); if (tp) { const fq = dec(tp[1]); if (!fq || fq[0] * it.b !== fq[1] * it.a) fail(it, 'tape ' + tp[1] + ' is not ' + it.a + '/' + it.b); } return; }
   if ((m = txt.match(/^(\d+) ÷ (\d+)$/)) && /digits repeat/.test(say)) { const a = +m[1], b = +m[2], ds = digits(a, b, 12), r = dec('0.' + ds + '...');
     if (!r || !near(val(r), a / b)) return fail(it, 'no repeat found'); /* the repeating block */ for (let per = 1; per <= 2; per++) if (ds.slice(0, per).repeat(12).slice(0, 12) === ds) return key(+ds.slice(0, per)); return fail(it, 'repeat has a digit first'); }
   if ((m = txt.match(/^(\d+)\/(\d+) = 0\.\?\?\?\.\.\.$/))) { const ds = digits(+m[1], +m[2], 6); if (!/^(\d)\1+$/.test(ds)) return fail(it, 'not one repeating digit'); return key(+ds[0]); }

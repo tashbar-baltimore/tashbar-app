@@ -8,3 +8,40 @@
 - **2026-12-20 later: maker upgrade LANDED** (CHANGES.md, same date). Engine `spell.at`, `sort.places`; maker `cfg.scene`, short try, default reteach. A stand-in scene (`mkt-shopfronts`, 3:1) was tried on g2-words/ws2 and taken out again: too small, the boxes tiny, the shops do not fit the words; it would pass S1 without meeting the bar. Every level needs its own tall scene: picture order WS1-1.
 - **Picture order WS1-1 SENT 2026-12-20** (22 pictures, `docs/art-orders/WS1.md`); watch issue #1489 and the Art Inbox.
 - **Next step (exact):** upgrade `v2/app/g1-words/l1-unit.js` the same way (Level 1 has its own maker); design one scene and act per Level 1 unit (list in this file); K rows `WS.GK.*` and the door to `k-abc`.
+- **2026-12-20 evening: WS1-1 arrived (22, by email replies to the order, not the Art Inbox).** Checked every one against the order and the picture rules (no text, boys and men only, blank boards, three places). Scenes resized to 1100 x 825 (library limit), pieces 300 x 300 transparent. Catalog rows filled.
+- **Level 1 maker (`l1-unit.js`) upgraded:** `cfg.scene` names a world (hop, pita, ship, reads, snack, tooth, ding, cake, sukkah, snow, barn); spelling and one-sound items go onto the world's blank board, sorts onto its three places (two piles use the outer two), the world's piece grows; short try of 6 when the Snowline level is there; its own "teach it again" (the word big with its vowel lit, said sound by sound, then he spells another). Every unit has its world; neighbours never share one. Practice step 3 in pattern units now mixes other words (M3d on ws16b fixed).
+- **Checks:** `mistakes.js g1-words`: 21 lessons, 0 found. Looked at ws1, ws4, ws9, ws15 at 1366 and 390 (spell on the board, sort onto shelves and stands).
+- **Engine:** `sort.places` may be longer than the piles; placed cards shrink to fit the place.
+
+## 2026-12-20, review 1 of Level 1 (docs/v2-all/reviews/ws1-level1-rev1.json) and fixes (WS1)
+- Scores: correct 4-5, words 4, feel 3-4, pair 3-4, fit 3-5. Fail: feel under 4 on ws8, ws15, ws16b; pair under 4 on ws1, ws4, ws8, ws9.
+- FIXED (WS1): pattern units no longer ask an off-skill rhyme (they find today's pattern instead); unclear photo cards out of the sorts
+  (match, chess, chicks, sheep, bat, horse; in: chips bowl, chair, shelf, popcorn, milk); "nab" and "Sort by the vowel sound" reworded;
+  spelling on the scene keeps Check on the screen (pv.js `pv-sponsc`, 390x844 and 1366x768 measured); ws16b piles on the mirror, bigger doors (ding) and barn openings.
+- Checks after: check-keys 0 fails; mistakes g1-words 21 lessons 0 found; play test of the 10 changed lessons 20 oks, 0 fails; the full Level 1 play test before these fixes 42 oks, 0 fails.
+- FOR WS7 (Snowline, pair): the Level 1 Snowline levels only read a word and pick a gate; the lessons' act is spelling. The game needs a spelling step
+  (build the word to open the gate), and gates that differ by the rule (ws9: cap / cape / cop, not game / same / name). The intro words
+  ("buried in snow", "Slope challenge") are too hard for Grade 1.
+- Next (WS1): a second fresh review of ws8, ws15, ws16b (feel) once WS7 has the spelling step in; then take g1-words off mistakes-baseline.json.
+- 2026-12-20 (WS1): WS2's ask is IN: fill the gap and fix it (CHANGES.md). Played: g2 ws1, ws12; g4 ws5, ws12; g5 ws20; g8 ws3; g1 ws9 (14 oks, 0 fails), reteach path on g4 ws12; mistakes counts unchanged. Split / snap parts already exist (`C.build`). Next for WS1: Level 1 second review after WS7's spelling step; then help where a seat is quiet (Level 3 waits only for its pictures WS3-1/2).
+
+## 2026-12-20, Kindergarten reading K-R1..K-R15 (WS1)
+- Built `v2/app/k-read/` (maker `kr-unit.js`; edit the table in `mk.js`, then `node v2/app/k-read/mk.js`). Acts: tap the pictures that start like the key picture; put pictures on two piles on the scene by first sound; find the letter among look-alikes; rhyme; clap and sort 1/2/3; order left to right; build a word on the scene board.
+- Checks: mistakes k-read 15 lessons 0 found; play test all 15 at 1366 and 390 with misses (30 oks, 0 fails); reteach path (r3, r5, r14) 0 fails; half.js passes.
+- Program: Word Study grade K = 15 built rungs + 16 planned rows (K-R16..K-R46, waiting for their K ABC games, Units 4-14).
+- Open: (1) a fresh review of K-R lessons; (2) the scenes are the Grade 1 storybook scenes (order WS1-1); K-only scenes would keep K and Grade 1 apart; (3) K-R16 on: the lesson maker is ready, each rung needs only its table line once its K ABC game exists (Unit 4 is on branch `v2-k-abc-unit4`).
+
+### K reading: review 1 fixes (2026-12-20)
+- Look-alike pictures (soup, noodles, cap, hat, bun, dish, mitten) are never cards; kitten gone; bun/dish/cap rhyme families gone.
+- The voice says words only, never letter names. two() never shows the key picture as a card.
+- New acts: letter from memory (key picture only), rhyme sort on two piles, clap find, READ (written words; he hears audio cards and puts each on its word), COUNT (audio cards onto 2 or 3 sound boxes). r9 blend and r14 boxes now differ; r15 reads words.
+- r1's game half is now The Picture Train (u1 train).
+- Checks: mistakes k-read 0 found; all 15 played at both sizes, 30 oks, 0 fails.
+- NEXT: second fresh review of K-R1..K-R15 (`docs/v2-all/reviews/kread-rev2.json`); then K-R16..R46 when KR-1 pictures arrive.
+
+### K reading: review 2 (2026-12-20, `docs/v2-all/reviews/kread-rev2.json`) and its fixes
+- Scores: correct 2-4, words 4-5, feel 3 on all 15, pair 3-4. Feel is still below the bar (4): K-R1..R15 are labelled BELOW THE FEEL BAR until a re-review gives 4.
+- Fixed: r1 asks only its own task (no clapping); cup (a mug), top (a dreidel), faucet, cupcake never shown; t's key picture is now tent; new act "hear the sound, tap the letter" in every letter rung (letter mix: two piles, hear-letter, start, letter from memory, hear-letter, shape find); r14 watch-me line reworded; smaller letter cards on a phone.
+- Open: the i pictures (ink, inchworm, iguana) may be named another way; KR-1 has more i pictures? (no: add some in the next order). On a phone the Check button sits just under the fold on letter finds (page scrolls).
+- NEXT for feel: the scene must grow with each right answer in a way a 5-year-old sees (e.g. each right picture walks onto the scene); then review 3.
+- Picture order WS1-2 (30 cards for G1-R22 two-part words and G1-R23 endings) SENT 2026-12-20.

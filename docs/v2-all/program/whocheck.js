@@ -17,7 +17,7 @@ function report(level, list) {   /* list: [[lesson, name]] in order */
   }
 }
 /* Word Study */
-for (const d of ['g1-words', 'g2-words', 'g4-words', 'g5-words', 'g6-words', 'g7-words']) {
+for (const d of ['g1-words', 'g2-words', 'g4-words', 'g5-words', 'g6-words', 'g7-words', 'g8-words']) {
   const D = path.join(APP, d); if (!fs.existsSync(D)) continue;
   const list = [];
   fs.readdirSync(D).filter(f => /^ws\d+[a-z]?\.js$/.test(f)).sort(order).forEach(f => {

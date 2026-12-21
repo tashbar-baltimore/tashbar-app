@@ -1,0 +1,63 @@
+{
+  "reviewer": "fresh rev4",
+  "date": "2026-12-20",
+  "commit": "c2e70afba",
+  "method": "Dumped the real cars/documents, keys, levers/tiles and why lines from the banks in node. Switch Yard sampled: SU3, OB3, WS3, IT3, PH3, CA3, AV4, TH4, FR5, RO5, IC5, PA6, DO6, PF6, RI6, CJ6, IJ6, CL6, AC6, AV6, NC6, SS6, IV6, MU6. Case Files sampled: G341, G348, G372, G505, G536, G540, G542, G545, G636, G637, G638, G639, and ran the new stepOf() over every document of G341, G542, G545, G636-G639. Read twice/missedEx/howHtml/climb/deal/mixIn/nextCut and pickRun/miss/stepOf/teachFor. Not played in a browser: feel is scored from the code and the cars only.",
+  "switch_yard": {
+    "a": 4, "b": 2, "c": 3, "d": 3, "e": 3, "f": 4, "feel": 3, "words": 1,
+    "problems": [
+      "b / answer key, PF6: three cars have two right answers, and the game marks the second one wrong. Car 2 'By Friday, we _ finished the paper.' (will have), car 14 'By six, we _ waited three hours.' (will have), car 17 'In an hour, the snow _ melted.' (will have): 'had' is also correct in each (a story told in the past: 'By six, we had waited three hours.'). Car 8 'By tonight, I _ shoveled the whole path.' is weaker the same way. Put the future in the sentence: 'By Friday, we _ finished the paper, so we can rest on Shabbos.' / 'By six tonight, we _ waited three hours.' / 'In an hour from now, the snow _ melted.'",
+      "c / a, RI6: the How test the line teaches gives the wrong answer on two cars. Step 2-3: 'Take it out. The sentence does not work? Reflexive. ... still works? Intensive.' Car 8 'The heater turned *itself* off.' -> 'The heater turned off.' works, key Reflexive, why 'The doer did it to itself.'; car 14 'The boys kept *themselves* warm.' -> 'The boys kept warm' works, key Reflexive, why 'The meaning changes.' Replace both cars with ones where taking it out breaks the sentence ('Ezra taught *himself* to skate.' style), or add the step 'It points back to the doer, after the verb? Reflexive.'",
+      "d, every two-word (pick) line whose right word changes from car to car: twice() keys a pair car on its exact right word ('pair>' + right), so two cars missed by the same rule never count as the same mistake. CA3 'faster' and 'higher' (both 'Than: two boys. Add -er.'), IJ6 'Wow! The' and 'Hooray! We' (both 'Strong feeling: ! and a capital letter after it.'), CJ6 'or' vs 'or', MU6, PA6, IV6 and more. The fix keyed only whole-sentence answers (RO5) on the why; key every pair line on its why line.",
+      "b, CJ6 and MU6: the bracket names the meaning in the words of the How step, so he matches the bracket to the step without reading the sentence. CJ6 '(one more thing)' -> and, '(a choice)' -> or, '(the other way)' -> but, '(a result)' -> so (cars 0, 2, 8, 10, 16); MU6 '(take)' -> accept, '(change)' -> affect, '(the result)' -> effect (cars 0, 2, 8, 9, 12, 14, 15). Same problem rev3 found in G639 '(a number word)'. Drop the brackets; the sentence shows it.",
+      "b, SU3 (He or Him?): the It cars offer It/Them (cars 3, 10, 13, 18), so he picks by one-or-many (the turtle is one) and never by doer vs not-doer, the lesson's skill. Offer It only against a case pair the lesson teaches, or use He/Him, They/Them, We/Us, I/Me cars only.",
+      "b, mixed review (new mixIn): on a cut line the 3 review cars come one at a time; a review car from a 2-lever line (e.g. IC5, RI6, PH3, any pick line) is then a 50/50 tap, which NEVER BEND 12 (cuts) was built to stop. Send 2-lever review cars as a cut, or take review cars only from 3- and 4-lever lines.",
+      "c, RO5 Fix 1 cars: the wrong choice is now the comma run-on ('Nosson lit the lamp, the room was bright.'), but the why only says 'A period and a capital make two sentences.'; it never says why his pick is wrong. Add 'A comma alone cannot join two sentences.'",
+      "words, TH4 cars 4 and 18: 'Is _ a key in the box?' why 'Is there a key? It starts there is.' and 'I hope _ is a clue.' why 'There is a clue. It starts there is.' Neither sentence starts with 'there is'; a weak reader is told something untrue. 'Say there is: there is a key. There.'",
+      "words, CJ6 '(the other way)' and why 'The other way: but.' are not literal; a young reader does not know what 'the other way' means. 'But: the second part is a surprise.' or drop the bracket.",
+      "words, SU3 why lines 'Eli is the doer. The doer is He.', 'The doers are They.', 'The doers are We.' read as broken sentences (a capital pronoun mid-sentence). 'Eli did it. Use He.'",
+      "words, IV6 why 'Some follows snow, one thing: is.' and 'Most follows cocoa, one thing: is.', 'Cover of the boys: each has.' are shorthand. 'Some of the snow: snow is one thing. Use is.'",
+      "words, MU6 How step 3: 'Change: affect. The result: effect. Compares: than. When: then.' is four shorthand pairs in one line. Split and say it: 'Affect means to change. Effect is the result.'",
+      "e, climb() now orders by sentence length plus 1.5 times the why length. Longer why lines are a better guess at the twist cars (AV4 'map showed' now comes later), but it is still a length guess, not a difficulty order: RO5 puts every Fix 2 car before every Fix 1 car because its why is shorter.",
+      "b, PH3: 2 of 10 'Whole phrase' cars still end at a mark ('We ate *after the long walk*.', '*In the morning*, we pray.') while every 'Stops too soon' car is followed by its noun; small, the noun check still decides it.",
+      "minor: the q4 chapter and q6c are both named 'The Night Express'."
+    ]
+  },
+  "case_files": {
+    "a": 4, "b": 3, "c": 4, "d": 3, "e": 4, "f": 4, "feel": 3, "words": 1,
+    "problems": [
+      "d, the new stepOf() (shared-word match between the why line and the How steps) bolds the wrong step on many documents, and because the same-mistake key is now 's' + step, different rules again count as the same mistake. G637: time items 5, 9, 14 ('Time: a colon between the hour and the minutes.') and 17 ('A letter to Zeidy: a comma after his name.') -> step 2 (lists); G638: items 4, 6, 7, 9, 12, 14 (comma or ? inside the marks, comma after said) -> step 1 ('His exact words? Marks around them.') instead of step 2; G639: its items 4, 13 -> step 1 (owners) instead of step 2 ('Its owns'); G545: question items 4, 7, 16, 19 -> step 1 (line capitals) instead of step 2 (end mark); G542: one-owner items 1, 8, 12 -> step 2 (more than one) instead of step 1; G636: no-comma items 4, 11 -> step 2 (openers). Items with no shared word get -1 (G341 every question item 0, 4, 7, 10, 13, 14; G638 0; G639 0; G542 7, 17, 18). Give each document its step number in the bank instead of guessing from words.",
+      "answer key conflict, G341 vs G505: the exact sentence 'Wow, the bell is loud.' is a mistake in G341 (fix 15, key 'loud!') and correct in G505 (fix 15, fixed text 'Wow, the bell is loud.'). G341 spots 8 'Help, the cart is rolling.' and 11 'Oh no, the ink spilled.' are also marked mistakes though a period is correct English. Rev3 flagged this; only spot 2 was changed (Wow -> Ouch). Make the G341 feeling unmistakable ('Help! The cart is rolling!' style, fix the second word) or drop these.",
+      "b, G636 picks 16-19 and fixes 12-15: the answer is always the comma (tiles , . ? / word, word. word;), in a level called Commas; he can tap the comma without reading. Add pick/fix documents whose right answer is no comma ('Dov set up the tables___ and swept the floor.' with none as a tile).",
+      "a, G341: items 3 and 9 test a capital at the start ('did the baker see the cart?', 'the baker opened his shop.') but the level's How steps (LHOW G341) never mention capitals, so the teaching shown after a miss cannot help.",
+      "c / d, miss(): the second redo is described as 'a new one of the same rule' but is any free document of the level; in multi-rule lesson levels (G636-G639, G542, G545) it is often a different rule.",
+      "words, G639 LHOW step 2: 'Its owns; it's means it is.' is not a sentence a weak reader can follow. 'Its shows who owns it: its rope. It's means it is.'",
+      "words, G639 LHOW step 1: 'How many own it? One: 's. Many, ending in s: just '. No s, like men: 's.' is mark shorthand; G542 says the same thing in plain words ('One: add 's.' / 'More than one, and the word ends in s? Add just '.'); use those.",
+      "words (minor), every lesson level: 'Clean!' at the end of the why of a correct document is game slang for 'no mistake'; 'No mistake here!' says it plainly."
+    ]
+  },
+  "rev3_fixed": {
+    "switch_yard": {
+      "1 (f, review cars)": "yes: mixIn() ends every run with 3 cars from earlier lines of his grade or lines he passed, other levers first, tracks switched per car. New gap: on a cut line a 2-lever review car comes alone (50/50).",
+      "2 (NC6 if)": "yes: 'It tells if we will sled. Adverb clause.'",
+      "3 (PF6 words)": "yes: step 2 'Done now, or started before and still going on? have.' and the three since-lines rewritten plainly.",
+      "4 (e, climb by length)": "in part: climb adds 1.5 x why length; still a length guess.",
+      "5 (IJ6 end mark gives it away)": "yes: every feeling car now ends with a period; the (feeling) label decides.",
+      "6 (RO5 nonsense choices)": "yes: Fix 1 wrong choices are comma run-ons, Fix 2 'and,' placement.",
+      "7 (d, RO5 keyed on exact sentence)": "yes for whole-sentence answers (keyed on why); other pick lines still key on the exact word (new problem above).",
+      "8 (PH3 mark at the end)": "in part: 3 more whole phrases mid-sentence; 2 of 10 still end at a mark.",
+      "9 (MU6 step 1)": "yes: 'Read the sentence. Some cars tell the meaning in ( ).'"
+    },
+    "case_files": {
+      "1 (e, random runs)": "yes: lesson runs sort pick, fix, spot, multi.",
+      "2 (d, multi-rule)": "in part: key and bold now follow stepOf(), but stepOf() picks the wrong step on many documents (problem 1 above).",
+      "3 (f, fresh from a lesson)": "yes: earlier lesson levels of the same grade are mixed in even if not passed.",
+      "4 (G536 words)": "yes: 'His words first? A comma inside the marks, then said. If he asks, a ? goes there instead.'",
+      "5 (G639 brackets)": "yes: '(a number word)' and '(a sudden break)' removed.",
+      "6 (G341 Wow)": "in part: spot 2 now Ouch; spots 8, 11 and fix 15 remain, and fix 15 contradicts G505.",
+      "7 (G545 why)": "yes: 'Zeidy found the map at last is a whole sentence that tells. A period ends it.'",
+      "8 (G638 italics)": "yes.",
+      "9 (G638 repeat)": "yes: replaced by 'Avi asked \"Where are the chairs?\"' (comma before the quote)."
+    }
+  }
+}

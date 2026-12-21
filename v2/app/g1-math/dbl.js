@@ -1,92 +1,63 @@
 /* v2/app/g1-math/dbl.js: Level 1 Math, Lesson 9: doubles and doubles + 1 (MATH.OPS.L02.04; her book 1.2: doubles and doubles + 1).
    I can use doubles to add. Builds on Lesson 2 (adding and taking away within 10).
-   Story: the little red toy ship in the tub; Eli and Shmuli load the same number of toys. Counters on ten frames (tenf): red = one boy, blue = the other.
-   Big moment: load five boats (three doubles, two doubles + 1). Shared pieces: g4.js, g1m.js. */
+   TEACH, PRACTICE, DEEPEN (seat L-K1, 2026-12-20; docs/TEACH-PRACTICE-DEEPEN.md 1b, the model g1-math/frev): the lesson only teaches
+   and checks; The Sky Bridges does the practice.
+   Story (the unit world, yard.js: the sukkah yard): two pear trays on the grass, Eli's on the left and Shmuli's on the right. Eli's
+   tray has some pears; he puts the second number in Shmuli's tray. A double: the two trays match, row for row. A double + 1: one more.
+   The mistake taught head-on: 7 + 8 is the double 7 + 7 and ONE MORE (Eli says 7 + 8 = 14 in the check).
+   Teach it again, another way (L.reteach): the stepping stones. Stand on the first number, hop the second. */
 (function () {
-  var R = G1M.rnd, FR = G1M.frames, BG = G1M.big, A = G1M.add;
-  var PIC = { scene: '/pics/g1-ship-p5.webp', alt: 'Shmuli puts a toy fish and Eli puts a yellow duck on a little red ship in the tub',
-    cover: '/pics/g1-ship-p2.webp', coverAlt: 'Shmuli proudly holds up a little red toy sailboat',
-    end: '/pics/g1-ship-p8.webp', endAlt: 'Hop sleeps on a towel in the sun while Shmuli and Eli tiptoe away with the ship',
-    dovid: '/pics/core-f-cast-dovid.webp', eli: '/pics/core-f-cast-eli.webp', avi: '/pics/core-f-cast-avi.webp' };
-  var dWhy = function (a) { return a + ' + ' + a + ' is a double: <b>' + 2 * a + '</b>.'; };
-  var nWhy = function (a) { return a + ' + ' + a + ' = ' + 2 * a + '. One more is <b>' + (2 * a + 1) + '</b>.'; };
-  var pad = function (a, b, pic, say) { return { kind: 'pad', n: a + b, max: 2, say: say || (a === b ? 'Add the double.' : 'Use the double. Then add 1.'), show: (pic ? FR(a, b) : '') + BG(a + ' + ' + b + ' = ?'), short: a + ' + ' + b, why: a === b ? dWhy(a) : nWhy(a) }; };
-  var I = {
-    dbl: function () { var a = R(2, 7); var it = A(a, a, 'Put ' + a + ' more. How many?', dWhy(a)); return it; },
-    dblPad: function (pic) { var a = R(2, 9); return pad(a, a, pic); },
-    near: function (pic) { var a = R(2, 8); return pad(a, a + 1, pic); },
-    /* which double helps with a + (a+1)? (only the smaller double is a choice: a+1 doubled and taking 1 away also works, so it is left out) */
-    nearPick: function () { var a = R(3, 8);
-      return G4.shuf({ kind: 'pick', say: 'Which double helps with ' + a + ' + ' + (a + 1) + '?', show: BG(a + ' + ' + (a + 1)), opts: [a + ' + ' + a, a + ' + 1', (a - 2) + ' + ' + (a - 2)], right: 0, n: a + ' + ' + a, short: 'helps ' + a + ' + ' + (a + 1),
-        why: a + ' + ' + (a + 1) + ' is ' + a + ' + ' + a + ' and 1 more. <b>' + a + ' + ' + a + '</b> helps.' }); },
-    isDouble: function () { var a = R(3, 8);
-      return G4.shuf({ kind: 'pick', say: 'Which one is a double?', opts: [a + ' + ' + a, a + ' + ' + (a + 1), (a - 1) + ' + ' + (a + 1)], right: 0, n: a + ' + ' + a, short: 'double ' + a,
-        why: 'A double adds the same number twice: <b>' + a + ' + ' + a + '</b>.' }); }
-  };
+  var R = G1M.rnd, BG = G1M.big, Y = YARD;
+  var PIC = { end: '/pics/g1-sukkah-p8.webp', endAlt: 'Eli laughs as a drop of rain splashes on his kippah in the sukkah while Abba, Shmuli and Zeidy laugh' };
+  var LT = Y.tray(10, 12, 66, 7.2, 13), RT = Y.tray(10, 52, 66, 7.2, 13), PILE = { src: Y.PEARBASKET, x: 91, y: 86, w: 8, label: 'the pear box: put one pear', cue: 'Tap the pear box to put one.' };
+  var UNDER = Y.trayBox(12, 66, 7.2, 13, 'Eli', 6.2) + Y.trayBox(52, 66, 7.2, 13, 'Shmuli', 6.2);
+  var W = function (a, b) { return a === b ? a + ' and ' + a + ' make <b>' + (a + b) + '</b>. The trays match.' : a + ' + ' + a + ' = ' + (2 * a) + '. One more: <b>' + (a + b) + '</b>.'; };
+  /* Eli's tray has a; he puts b in Shmuli's tray (b = a, or a + 1) */
+  var trays = function (a, b, say, qsay, why) { return Y.fruit({ op: '+', a: a, b: b, n: a + b, slots: LT.slice(0, a).concat(RT.slice(0, b)), pieces: [Y.PEAR], size: 6.2, frame: false, pile: PILE, underHtml: UNDER,
+    say: say || (a + ' + ' + b + '. Put ' + b + ' pears in Shmuli\'s tray.'), qsay: qsay || (a + ' + ' + b + '. How many pears in all?'),
+    cue: b === a ? 'Make his tray match Eli\'s.' : 'Match Eli\'s tray. Then one more.', short: a + ' + ' + b, why: why || W(a, b) }); };
+  var dbl = function () { var d = R(4, 9); return trays(d, d); };
+  var plus1 = function () { var d = R(4, 8); return trays(d, d + 1); };
+  var story = function () { var d = R(4, 8), one = R(0, 1);
+    return trays(d, d + one, 'Eli picks ' + d + ' pears. Shmuli picks ' + (d + one) + '. Put Shmuli\'s pears.', 'Eli picks ' + d + '. Shmuli picks ' + (d + one) + '. How many?'); };
+  var oops = function () { var d = R(5, 8);
+    return trays(d, d + 1, 'Eli says ' + d + ' + ' + (d + 1) + ' = ' + (2 * d) + '. Put the pears.', 'Eli says ' + d + ' + ' + (d + 1) + ' = ' + (2 * d) + '. How many really?',
+      d + ' + ' + d + ' = ' + (2 * d) + '. But ' + (d + 1) + ' is one more than ' + d + '. So it is <b>' + (2 * d + 1) + '</b>.'); };
   var LEVELS = [
-    { name: 'Level 1: doubles', n: 4, gen: function (k) { return [I.dbl, function () { return I.dblPad(true); }, I.dbl, I.isDouble][k](); } },
-    { name: 'Level 2: double + 1', n: 4, gen: function (k) { return [function () { return I.near(true); }, function () { return I.dblPad(false); }, function () { return I.near(true); }, I.nearPick][k](); } },
-    { name: 'Level 3: just numbers', n: 4, gen: function (k) { return [function () { return I.dblPad(false); }, function () { return I.near(false); }, I.nearPick, function () { return I.near(false); }][k](); } }
+    { name: 'Doubles', n: 2, gen: dbl },
+    { name: 'One more', n: 2, gen: plus1 },
+    { name: 'Stories', n: 2, gen: story }
   ];
-  var checkSet = function () { return [I.isDouble(), I.dblPad(true), I.near(true), I.nearPick(), I.dblPad(false), I.near(false)]; };
+  var checkSet = function () { var d = R(5, 9); return [dbl(), plus1(), oops(), story(),
+    { kind: 'pad', n: 2 * d, max: 2, say: 'Add. Write the answer.', show: BG(d + ' + ' + d + ' = ?'), short: d + ' + ' + d, why: W(d, d) }, plus1()]; };
   var S = [], box = { stars: 1 };
-  S.push({ id: 'hook', sec: 'warm', label: 'The little ship', run: function (sc) {
-    PV.show(sc, STAGE.say('Load the <em>little ship</em>!') + '<div class="scene"><img src="' + PIC.scene + '" alt="' + PIC.alt + '"><div class="side">' +
-      '<p>Eli puts on 3 ducks.</p><p>Shmuli puts on 3 fish.</p><p>The same number!</p></div></div>');
-    PV.next('Let\'s load');
+  S.push({ id: 'hook', sec: 'warm', label: 'Today', run: function (sc) {
+    PV.show(sc, STAGE.say('Today: <em>doubles</em>. The same and the same!') + '<p class="hline">Eli\'s tray is on the left. Shmuli\'s is on the right.</p>');
+    PV.scenePieces(trays(5, 5), { n: 10, gone: {}, tap: '' }); PV.next('Let\'s start');
   } });
-  S.push({ id: 'hookb', sec: 'warm', label: 'The little ship', run: function (sc) {
-    var it = A(3, 3, 'Eli has 3. Put Shmuli\'s 3. How many?', dWhy(3)); it.pay = '6 toys!'; PV.ask(sc, it, 'learn', PV.go);
+  S.push({ id: 'review1', sec: 'warm', label: 'Warm-up', run: function (sc) {
+    PV.ask(sc, { kind: 'pad', n: 8, max: 2, say: 'Warm-up. Add. Write the answer.', show: BG('3 + 5 = ?'), short: '3 + 5', why: '3 and 5 more make <b>8</b>.' }, 'learn', PV.go); } });
+  S.push({ id: 'teach1', sec: 'learn', label: 'Watch me do a double', run: function (sc) {
+    PV.sceneDemo(sc, 'Watch me do <em>6 + 6</em>.', trays(6, 6), [
+      { line: 'Eli has 6 pears.' }, { put: 6, line: 'I put 6 in Shmuli\'s tray. The same!' }, { line: 'The trays match. 6 and 6 make <b>12</b>.' }]);
   } });
-  S.push({ id: 'review1', sec: 'warm', label: 'Warm-up', run: function (sc) { PV.ask(sc, A(5, 3, 'Warm-up! Put 3 more. How many?'), 'learn', PV.go); } });
-  S.push({ id: 'review2', sec: 'warm', label: 'Warm-up', run: function (sc) {
-    PV.ask(sc, { kind: 'pad', n: 9, max: 2, say: 'Warm-up! What is 1 more than 8?', show: BG('8 + 1 = ?'), short: '8 + 1', why: '1 more than 8 is <b>9</b>.' }, 'learn', PV.go); } });
-  S.push({ id: 'teach1', sec: 'learn', label: 'Learn: doubles', run: function (sc) {
-    G4.worked(sc, 'A <em>double</em> is the same number twice.', [FR(3, 3) + BG('3 + 3 = 6'), FR(4, 4) + BG('4 + 4 = 8'), FR(5, 5) + BG('5 + 5 = 10')],
-      ['3 ducks and 3 fish: 6.', '4 and 4: 8.', '5 and 5: 10. A full frame!'], 'A double adds the same number twice.');
+  S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Make Shmuli\'s tray look like Eli\'s.', false]; PV.ask(sc, trays(7, 7), 'learn', PV.go); } });
+  S.push({ id: 'teach2', sec: 'learn', label: 'Watch me do one more', run: function (sc) {
+    PV.sceneDemo(sc, 'Watch me do <em>6 + 7</em>.', trays(6, 7), [
+      { line: '7 is one more than 6.' }, { put: 6, line: 'I put 6. The trays match: 12.' }, { put: 1, line: 'I put 1 more.' }, { line: '12 and 1 more: <b>13</b>. So 6 + 7 = 13.' }]);
   } });
-  S.push({ id: 'teach2', sec: 'learn', label: 'Learn: big doubles', run: function (sc) {
-    G4.worked(sc, 'Learn the <em>big doubles</em>.', [FR(6, 6) + BG('6 + 6 = 12'), FR(7, 7) + BG('7 + 7 = 14'), BG('8 + 8 = 16, 9 + 9 = 18')],
-      ['6 and 6: 12.', '7 and 7: 14.', 'Then 16, then 18.'], 'Doubles: 2, 4, 6, 8, 10, 12, 14, 16, 18.');
-  } });
-  S.push({ id: 'teach3', sec: 'learn', label: 'Learn: double + 1', run: function (sc) {
-    G4.worked(sc, 'Use a double for <em>4 + 5</em>.', [FR(4, 5) + BG('4 + 5'), FR(4, 4) + BG('4 + 4 = 8'), FR(4, 5) + BG('8 + 1 = 9')],
-      ['4 + 5: the numbers are next to each other.', '5 is 4 and 1 more. So start with 4 + 4 = 8.', 'Then 1 more: 9.'], '4 + 5 is 4 + 4 and 1 more: 9.');
-  } });
-  S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Put the same number.', false];
-    var it = A(4, 4, 'Put 4 more. How many?', dWhy(4)); it.pay = '4 + 4 = 8!'; PV.ask(sc, it, 'learn', PV.go); } });
-  S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['5 + 5, then 1 more.', true];
-    PV.ask(sc, { kind: 'who', say: 'What is 5 + 6? Who\'s right?', show: FR(5, 6) + BG('5 + 6'),
-      opts: [{ name: 'Dovid', say: '11', pic: PIC.dovid }, { name: 'Eli', say: '12', pic: PIC.eli }, { name: 'Avi', say: '10', pic: PIC.avi }], right: 0,
-      why: '5 + 5 = 10, and 1 more: <b>11</b>. 12 is 6 + 6. 10 is 5 + 5.', pay: 'Dovid used the double!' }, 'learn', PV.go);
-  } });
-  S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['A big double.', true]; PV.ask(sc, pad(7, 7, true), 'learn', PV.go); } });
-  S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['3 + 3, then 1 more.', true]; PV.ask(sc, pad(3, 4, false), 'learn', PV.go); } });
-  S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
-  /* five boats: three doubles and two doubles + 1 */
-  var ORD = [[3, 3, 'Boat 1: 3 ducks and 3 fish.'], [5, 5, 'Boat 2: 5 ducks and 5 fish.'], [4, 5, 'Boat 3: 4 ducks and 5 fish.'], [6, 6, 'Boat 4: 6 ducks and 6 fish.'], [7, 8, 'Boat 5: 7 ducks and 8 fish.']], oi = 0;
-  S.push({ id: 'big', sec: 'build', label: 'Load the boats', run: function bigRun(sc) {
-    var o = ORD[oi], hd = G4.bigHead(PIC.cover, PIC.coverAlt, 'Load five boats. How many toys on each?'); window.__big = { ask: true }; STAGE.item();
-    var it = A(o[0], o[1], o[2] + ' Put the fish.', o[0] === o[1] ? dWhy(o[0]) : nWhy(o[0])); it.pay = o[0] + ' + ' + o[1] + ' = ' + (o[0] + o[1]) + '!';
-    PV.ask(sc, it, 'learn', function (ok) { if (!ok) { bigRun(sc); return; } PV.log.product.push({ who: 'Boat ' + (oi + 1), slip: o[0] + ' + ' + o[1] + ' = ' + (o[0] + o[1]) }); oi++; if (oi < ORD.length) bigRun(sc); else PV.go(); }, hd);
-  } });
-  S.push({ id: 'oops', sec: 'build', label: 'What went wrong?', run: function (sc) {
-    PV.ask(sc, { kind: 'pick', say: 'Dovid wrote this. What went wrong?', show: FR(6, 7) + G4.oopsShow(PIC.dovid, 'Dovid', '6 + 7 = 12 ?'),
-      opts: ['He forgot 1 more.', 'Nothing. It is right.', 'He needs 7 + 7.'], right: 0, n: '1 more',
-      why: '6 + 6 = 12. But 7 is 6 and 1 more, so 6 + 7 = 13.', pay: 'Double, then 1 more!' }, 'learn', function () {
-      PV.ask(sc, pad(6, 7, true, 'Fix it. What is 6 + 7?'), 'learn', PV.go);
-    });
-  } });
-  S.push({ id: 'mixed', sec: 'mixed', label: 'Mixed review', run: function (sc) {
-    var ta = R(1, 7), oa = R(1, 9), tb = R(1, 8 - ta), a = R(4, 9);
-    G4.mixed(sc, [
-      { kind: 'pad', n: ta * 10 + oa + tb * 10, max: 2, say: 'Add. Tens with tens, ones with ones.', show: BG((ta * 10 + oa) + ' + ' + tb * 10 + ' = ?'), short: (ta * 10 + oa) + ' + ' + tb * 10, why: 'Add the tens. The ones stay: <b>' + (ta * 10 + oa + tb * 10) + '</b>.' },
-      G1M.take(a, R(1, a - 1)),
-      { kind: 'stretch', n: ta * 10 + oa, under: 100, say: 'Make ' + (ta * 10 + oa) + ' with tens plus ones.', show: BG(String(ta * 10 + oa)), short: 'stretch ' + (ta * 10 + oa), why: '<b>' + (ta * 10 + oa) + ' = ' + ta * 10 + ' + ' + oa + '</b>.' },
-      I.near(false)   /* today's skill in the mixed review (MISTAKES 7) */
-    ]);
-  } });
+  S.push({ id: 'we2', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['5 + 5 = 10. Then one more.', false]; PV.ask(sc, trays(5, 6), 'learn', PV.go); } });
+  S.push({ id: 'practice', sec: 'practice', label: 'Your turn', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
   G4.checkScreen(S, checkSet, box);
-  G4.done(S, { say: 'I can use <em>doubles</em>!', pic: PIC.end, alt: PIC.endAlt, title: 'Your boats', home: 'Say the doubles: 1 + 1, 2 + 2 ... up to 9 + 9.' }, box);
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [[PIC.scene, PIC.alt], [PIC.cover, PIC.coverAlt]], id: 'g1-dbl', skill: 'I can use doubles to add.', builds: 'Level 1, Lesson 2: adding and taking away within 10', game: { game: 'sky-bridges', skill: 'MATH.OPS.L02.04' }, grower: { label: 'Toys', slots: 40 }, screens: S }); });
+  G4.done(S, { say: 'I can use <em>doubles</em> to add!', pic: PIC.end, alt: PIC.endAlt, title: 'The pear trays', home: 'Find doubles at home: 2 shoes, 10 toes!' }, box);
+  /* TEACH IT AGAIN, ANOTHER WAY (F3): the stepping stones. Stand on the first number, hop the second. */
+  var reteach = function (sc, back) { var g = Y.again(back);
+    Y.watch(sc, 'Let\'s hop it. <em>5 + 5</em>.', 5, [
+      { line: 'Eli is on 5. Hop 5 more.' }, { to: 6, line: '6,' }, { to: 7, line: '7,' }, { to: 8, line: '8,' }, { to: 9, line: '9,' }, { to: 10, line: '10. Five hops.' },
+      { line: '5 + 5 = <b>10</b>. So 5 + 6 is one more: 11.' }], function () {
+      g.we(); var d = R(4, 6), b = d + R(0, 1); PV.nextHint = ['Do not tap ' + d + '. Tap ' + (d + 1) + ' first.', false];
+      PV.ask(sc, Y.hop(d, b, d + ' + ' + b + '. Eli is on ' + d + '. Hop ' + b + '.', null, d + ' + ' + d + ' = ' + (2 * d) + (b > d ? '. One more: <b>' + (d + b) + '</b>.' : '. Eli lands on <b>' + (2 * d) + '</b>.')), 'learn', g.back);
+    });
+  };
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, scene: Y.SCENE, reteach: reteach, id: 'g1-dbl', skill: 'I can use doubles to add.', builds: 'Level 1, Lesson 2: adding and taking away within 10', game: { game: 'sky-bridges', skill: 'MATH.OPS.L02.04' }, grower: { label: 'Pears', slots: 24 }, screens: S }); });
 })();

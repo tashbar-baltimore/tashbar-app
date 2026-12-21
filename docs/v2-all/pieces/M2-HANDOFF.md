@@ -44,3 +44,15 @@ How to check: node docs/v2-all/program/game-mistakes.js sky-bridges; node docs/v
 - Sample: g1-math/frev on g1-chain-sukkah-wide (links red/green hang from Shmuli to Eli; 24 links = a full chain). Short try of 6 (F6); stories done with counters; check 4 of 6 acts. mistakes.js 0 (taken off mistakes-baseline), play test 0 fails both sizes, audit meets every rule.
 - audit.py: a lesson with a game half aims for a short try of 5+ (F6); g2-math-pv.js records `game` in the audit file.
 - NEXT: fresh review (feel 4+) of frev; then the 12 M2 lessons onto their scenes (M2-SCENES.md), each with a short try; kit pictures ordered (M2-MATH-KITS.md): until they come, a lesson uses an existing art/ picture that fits, or waits.
+
+## 2026-12-20 (later): lessons on their scenes
+- DONE on scenes, short try, play test 0 fails at 1366 and 390, mistakes 0, answer checkers 0 bad:
+  g6-math/quad7 (fair yard), g8-math/tran9 (hall floor, an L of four tiles), g8-math/est9 (hall floor: lay the biggest square,
+  tap the nearer square, the tenth line), g8-math/rep9 (yard board: put the bar on the repeat; times 10 until the repeats line up).
+- Reviews: m2-scene-rev2.json: est9 PASS (4,3,4,5,4). tran9 (words) and quad7 (QU game pair: negative answers) failed; both fixed
+  (tran9 lines rewritten; QU move cards now land above zero, slips positive). Re-review pending: tran9, quad7, rep9 -> m2-scene-rev3.json.
+- Engine: pv.js plot it.pinCells (the other cells of the piece he puts); pv.css .pv-digs/.pv-dig (bar over digits), .pv-rows
+  (x and 10x lined up), and the keypad under the sum in a wide scene (.pv-sc:not(.tallsc) .ask2).
+- NEXT: pyth9 (ladder at the wall: tap the height / the foot / the ladder that reaches), then ang9, vol9, data9, table9, vol7,
+  prob7, int8 (plan: M2-SCENES.md). Each: scene + acts in 2 of every 3 practice/check keys, short try (n:2 x 3), minPaid 21 in
+  v2/tests/g2-math-pv.js, drop its mistakes-baseline line, extend its l*-checks checker, play both sizes, fresh review.
