@@ -71,3 +71,10 @@ GAME6-1 is asked (GDIR score and review). While it waits: change 3 (progress: ea
   Also: R3-5's G7c fixed (the wrong lanterns are as long as the right one); `game-mistakes-baseline.json` word-tower 1 -> 0.
   Checks: word-tower.js FAILS 0 (22 floors, 176 messages); half.js 0; game-mistakes 17 banks, none new; looked at R1-3 at 1366 and R1-2 at 390.
 - **Next:** a fresh review of the cut-outs and the 3 new floors (GAME6-ART-2), then its notes; floors for new reading lessons as RD builds them.
+
+## 2026-12-21 07:10 UTC: fresh review GAME6-ART-2 (`docs/v2-gallery/reviews/game6-art-2.json`) and its fixes
+- Review: ingredients 1-10 at 4, 11 (teaches) 3, words 1, feel 4; pairs r1-1 3, r1-2 4, r1-3 2. Two must-fixes (R1-3 items 4 and 7 had a second word that fit).
+- FIXED: R1-3 items 4 and 7; the word bank (pond, duck, net, fish) now shows on every R1-3 message card; every line on the words list (streak names, crew lines, boy lines, title, miss line, "What quacks", "Abba runs", R3-5 "Who is a message for?" and its lantern); the grower label is "trip home" (the end card reads "6 on the trip home"; the shared stage's "on the" wording belongs to the stage owner); R1-1 items 3, 5, 7 take their wrong lanterns from the message in the wrong role; the second miss on a floor opens How to do it by itself, and from a lesson it offers "Back to the lesson" (tested in `v2/tests/word-tower.js`).
+- 07:20 FIXED: R1-3 item 8 (the answer "ducks" was not a bank word; now "duck"); crew heads sit inside the card at 1366.
+- Still open (smaller): at 390 the crew is small and Reb Shimon is hidden; the payoff dock boat is white, not the orange workboat (art); the tower map is a plain list with Level 1 floors below the fold at 1366.
+- NEXT: the open list above, then a fresh review GAME6-ART-3.

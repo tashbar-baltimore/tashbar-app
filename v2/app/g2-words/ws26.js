@@ -166,7 +166,7 @@ WSU({
 ],
 "right": 0,
 "n": "magnet",
-"why": "<b>mag</b> · net: the g closes it. The a is short.",
+"why": "<b>mag</b> · net: it ends with g, so a is short.",
 "pay": "Magnet starts short!"
 },
 "teach": [
@@ -178,7 +178,7 @@ WSU({
 "net"
 ],
 "notes": [
-"You hear mag. The g closes it. Short a.",
+"You hear mag. It ends with g. Short a.",
 "You hear net. Short e. Write <b>net</b>."
 ],
 "end": "mag ends with g, so a is short."
@@ -204,7 +204,7 @@ WSU({
 "per"
 ],
 "notes": [
-"You hear sup. The p closes it. Short u.",
+"You hear sup. It ends with p. Short u.",
 "Write <b>per</b>."
 ],
 "end": "In supper, the p comes twice."
