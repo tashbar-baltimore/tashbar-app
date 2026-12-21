@@ -178,8 +178,8 @@ WSU({
 "net"
 ],
 "notes": [
-"mag. The g closes it. Short a.",
-"net. Short e. Write <b>net</b>."
+"You hear mag. The g closes it. Short a.",
+"You hear net. Short e. Write <b>net</b>."
 ],
 "end": "Closed part: the vowel is short."
 },
@@ -191,8 +191,8 @@ WSU({
 "dy"
 ],
 "notes": [
-"la. It ends with a. A says its name.",
-"dy. Here y says long e."
+"You hear la. It ends with a. A says its name.",
+"You hear dy. Here y says long e."
 ],
 "end": "Open part: the vowel says its name."
 },
@@ -204,8 +204,8 @@ WSU({
 "per"
 ],
 "notes": [
-"sup. The p closes it. Short u.",
-"per. Write <b>per</b>."
+"You hear sup. The p closes it. Short u.",
+"Write <b>per</b>."
 ],
 "end": "In supper, the p comes twice."
 }

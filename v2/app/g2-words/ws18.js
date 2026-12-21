@@ -198,9 +198,9 @@ WSU({
 "th"
 ],
 "notes": [
-"n. Write <b>n</b>.",
-"or. Write <b>or</b>.",
-"th. Write <b>th</b>."
+"Write <b>n</b>.",
+"Write <b>or</b>.",
+"Write <b>th</b>."
 ],
 "end": "The or says or: north."
 },
@@ -213,8 +213,8 @@ WSU({
 "ore"
 ],
 "notes": [
-"s. Write <b>s</b>.",
-"t. Write <b>t</b>.",
+"Write <b>s</b>.",
+"Write <b>t</b>.",
 "or at the end. This time it is <b>ore</b>. The e is silent."
 ],
 "end": "Store ends with ore."
@@ -228,9 +228,9 @@ WSU({
 "d"
 ],
 "notes": [
-"b. Write <b>b</b>.",
-"or. This time it is <b>oar</b>.",
-"d. Write <b>d</b>."
+"Write <b>b</b>.",
+"You hear or. This time it is <b>oar</b>.",
+"Write <b>d</b>."
 ],
 "end": "The oar says or: board."
 }

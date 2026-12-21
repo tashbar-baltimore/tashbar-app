@@ -185,9 +185,9 @@ WSU({
 "e"
 ],
 "notes": [
-"k. Write <b>c</b>.",
+"You hear k. Write <b>c</b>.",
 "Long u. Write <b>u</b>.",
-"b. Write <b>b</b>.",
+"Write <b>b</b>.",
 "Add a silent <b>e</b>."
 ],
 "end": "Silent e: cube."
@@ -200,7 +200,7 @@ WSU({
 "ew"
 ],
 "notes": [
-"f. Write <b>f</b>.",
+"Write <b>f</b>.",
 "Long u at the end? Often <b>ew</b>. Sometimes <b>ue</b>: cues."
 ],
 "end": "The ew is often at the end: few."
@@ -216,9 +216,9 @@ WSU({
 "c"
 ],
 "notes": [
-"m. Write <b>m</b>.",
+"Write <b>m</b>.",
 "Long u at the end of a part: just <b>u</b>.",
-"z. Write <b>s</b>.",
+"You hear z. Write <b>s</b>.",
 "Short i. Write <b>i</b>.",
 "k at the end of a two-part word: often <b>c</b>."
 ],

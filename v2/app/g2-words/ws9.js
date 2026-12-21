@@ -184,9 +184,9 @@ WSU({
 "n"
 ],
 "notes": [
-"th. Two letters, one sound. Write <b>th</b>.",
+"You hear th. Two letters, one sound. Write <b>th</b>.",
 "Short i. Write <b>i</b>.",
-"n. Write <b>n</b>."
+"Write <b>n</b>."
 ],
 "end": "The th is a team: thin."
 },
@@ -199,7 +199,7 @@ WSU({
 "tch"
 ],
 "notes": [
-"k. Write <b>c</b>.",
+"You hear k. Write <b>c</b>.",
 "Short a. Write <b>a</b>.",
 "Short a, e, i, o or u, then ch at the end? Often <b>tch</b>."
 ],
@@ -215,9 +215,9 @@ WSU({
 "e"
 ],
 "notes": [
-"f. Here, <b>ph</b> says f.",
+"You hear f. Here, <b>ph</b> says f.",
 "Long o. Write <b>o</b>.",
-"n. Write <b>n</b>.",
+"Write <b>n</b>.",
 "Add a silent <b>e</b>. It makes o say its name."
 ],
 "end": "The ph says f: phone."

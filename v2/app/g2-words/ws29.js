@@ -186,8 +186,8 @@ WSU({
 "way"
 ],
 "notes": [
-"a. Open: say it fast.",
-"way. Long a at the end: <b>ay</b>."
+"You hear a. Open: say it fast.",
+"You hear way. Long a at the end: <b>ay</b>."
 ],
 "end": "Long a at the end? Most often ay: away."
 },
@@ -199,7 +199,7 @@ WSU({
 "plain"
 ],
 "notes": [
-"ex. Closed: short e.",
+"You hear ex. Closed: short e.",
 "plain. Long a inside: <b>ai</b>."
 ],
 "end": "Inside, it is often ai: explain."
@@ -212,8 +212,8 @@ WSU({
 "loon"
 ],
 "notes": [
-"bal. Closed: short a.",
-"loon. The oo team, as in moon."
+"You hear bal. Closed: short a.",
+"You hear loon. The oo team, as in moon."
 ],
 "end": "Keep the team in one part."
 }

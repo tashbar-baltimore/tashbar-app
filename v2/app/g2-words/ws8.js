@@ -183,7 +183,7 @@ WSU({
 ],
 "notes": [
 "Long i: /ī/. Write <b>i</b>.",
-"s. Before e, c says s. Write <b>c</b>.",
+"You hear s. Before e, c says s. Write <b>c</b>.",
 "Add <b>e</b>. It makes c soft and i long."
 ],
 "end": "The c before e says s: ice."
@@ -198,9 +198,9 @@ WSU({
 "e"
 ],
 "notes": [
-"k. Write <b>c</b>.",
+"You hear k. Write <b>c</b>.",
 "Long a. Write <b>a</b>.",
-"j. Here g says j. Write <b>g</b>.",
+"You hear j. Here g says j. Write <b>g</b>.",
 "Add <b>e</b>. It makes this g soft."
 ],
 "end": "Before e, g often says j: cage. (Not always: get.)"
@@ -214,7 +214,7 @@ WSU({
 "dge"
 ],
 "notes": [
-"b. Write <b>b</b>.",
+"Write <b>b</b>.",
 "Short a. Write <b>a</b>.",
 "Short a, e, i, o or u, then j at the end? Write <b>dge</b>."
 ],

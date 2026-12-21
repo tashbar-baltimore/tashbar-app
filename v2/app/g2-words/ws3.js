@@ -180,7 +180,7 @@ WSU({
 "ss"
 ],
 "notes": [
-"g. Write <b>g</b>.",
+"Write <b>g</b>.",
 "r right after it. Write <b>r</b>. You hear both: a blend.",
 "Short a. Write <b>a</b>.",
 "s at the end. Grass has two: <b>ss</b>."
@@ -197,9 +197,9 @@ WSU({
 "k"
 ],
 "notes": [
-"m. Write <b>m</b>.",
+"Write <b>m</b>.",
 "Short a. Write <b>a</b>.",
-"s. Write <b>s</b>.",
+"Write <b>s</b>.",
 "k right after it. Write <b>k</b>. A blend at the end!"
 ],
 "end": "The blend sk is at the end: mask."
