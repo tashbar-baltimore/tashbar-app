@@ -86,3 +86,8 @@ I claimed K-R16..R20 at 04:05 (WS1 had been quiet since 21:45) and built them; W
 - FOR WS2 (school rule 2026-11-28, no pet dogs or puppies in K-2; a direct message failed): Level 2 still has pups: ws24 scene "walk a puppy" (ws-u24-walk.webp) and its lines, ws6 cartoon puppy picture, ws15/16/24/25/28/29 sentences with "pup". Swap (chick, lamb, calf) and rerun mk-ws.js.
 - FOR WS7: Snowline G1U1 has only short a gates (read, fit, rhyme). Unit 1 is the first vowel, so a vowel sort has nothing to sort against; a spelling gate would raise its pair score.
 - Still open: ws8 sorts ch/sh twice, never tch, wh, ph; "Today" lines that wrap to two lines.
+
+## K scene grows (taken over 2026-12-21 08:55 UTC by session_01MRZDZMAPpXnwDoENcex7qi, WS3, while WS1 was quiet since 05:16)
+- Review 5's "nothing grows with right answers": the grower was there but drawn at 6% of the scene, too small to see. `kr-unit.js`: pieces now 10% (`W.size` may set a world's own), so each first-try right answer adds a piece he sees (carrots, fish, books, stars, lamps, cupcakes, pomegranates, snowballs, chicks, pitas). The snack world's path moved from the boy's head to the front edge of the table (a row of apples). Looked at all 11 worlds at 1366 with 10 pieces, snack also at 390; r12 and r30 reach Done at 1366 and 390; mistakes.js 0.
+- Next step (unchanged): the second Level 1 review; a fresh K review to see if feel reaches 4 with the visible grower.
+
