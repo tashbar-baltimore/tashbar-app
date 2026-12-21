@@ -54,7 +54,7 @@ Counts from current code (a65064fb6 plus both patches):
 | Math K-8 | 196 | 196 | 97 | 193 | **96** (K 21, 1 26, 2 23, 3 13, 4 3, 5 0, 6 2, 7 1, 8 7) |
 | Word Study K-8 | 225 | 197 | 109 | 132 | **109** (Level 3: 0 built) |
 
-Math not ready, by cause: 99 lessons fail S1 (no story scene); the rest lack review or a game half. Biggest gaps: Grade 4 (3 of 29 ready), Grade 5 (0 of 14), Grades 6-7 (3 of 30).
+Math not ready, by cause: 99 lessons do not meet the rules, 93 of them for S1 (no story scene, mistakes.js); the rest lack review, a game half or a play. Biggest gaps: Grade 4 (3 of 29 ready), Grade 5 (0 of 14), Grades 6-7 (3 of 30).
 
 ## 3. Word Study: WS3-1 scenes 1-5 delivered (Meir 2026-12-21). ROUTED to WS3; COORD is not placing them.
 - Delivered and verified in the Art Inbox: `ws3-u01-hardware`, `ws3-u02-paint`, `ws3-u03-snack`, `ws3-u04-lamps`, `ws3-u05-boatyard` (order lines WS3-1-01..05, `docs/art-orders/WS3.md`).
