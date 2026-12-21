@@ -97,6 +97,7 @@ Notes:
 - The richer acts need the maker (see Progress).
 
 ## The exact next step (now, 2026-12-21 morning)
+0. (2026-12-21, WS3 session) THE MAKER NOW LETS IT: `cfg.tryActs` / `cfg.ladderActs` in ws-unit.js (docs/v2-all/CHANGES.md, same date); piles already sit on the scene with `cfg.scene.places` (one place per group).
 1. When the maker lets a unit choose its Try it acts and show piles as things in the picture (asked of WS1 on the card), set them in Units 1-10, 24 and 29 first, then a fresh review of feel.
 2. Until then: answer any new review findings; keep the Snowline bank rebuilt after a merge (`cd v2/app/games/snowline && node mk-ws.js`).
 3. Feel stays at 3 until the shared maker gives each unit its own acts (every unit plays the same 26 screens). Ask WS1 in its HANDOFF; do not fork the maker.

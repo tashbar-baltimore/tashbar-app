@@ -197,10 +197,21 @@
     var fixItem = function (w) { var r = ruleOf(w); if (!r) return C.trySort && SENT[w] ? spellSent(w) : spellHear(w);   /* trySort: one sort in place of the gap, the fix spells the word in its sentence (WS5 review 5: not 9 sorts) */
       return PART({ kind: 'spell', n: w, parts: r.parts, fix: { at: r.at, put: r.alt[0] }, tiles: shuffle([r.part].concat(r.alt)), say: 'Listen. One part is wrong. Tap it, then fix it.', hear: hearOf(w), why: spellWhy(w), short: 'Fix "' + w + '"', pay: 'Fixed: ' + w + '!' }, w); };
     window.__WSU = { gapItem: gapItem, fixItem: fixItem, ruleOf: ruleOf, ALL: ALL };   /* for checks and looks */
+    /* cfg.tryActs (WS2 ask, built 2026-12-21 by the WS3 session for WS1): a unit names its own Try it acts, in order, so units do not all
+       play alike. Names: sort (4 cards), sortBig (up to 6), gap (fill the missing part), fix (one part is wrong), sent (spell in a sentence),
+       clue (read the clue, spell it), hear (listen, spell it), find (tap every word of one pile), rhyme, build (put the parts in order).
+       cfg.ladderActs: the same for the 18-item ladder, three lists (one per level).
+       A name may end in :N to use pile N for gap, fix, find and build (e.g. 'gap:1'). An act that cannot be made here falls back to hear. */
+    var ACT = function (a, k) { var nm = String(a).split(':')[0], gn = +String(a).split(':')[1] || 0, g = G[gn % G.length], w = shuffle(ALL)[0], ks = Object.keys(SENT || {}), kc = Object.keys(CLUE || {});
+      var it = { sort: function () { return sortItem(4); }, sortBig: function () { return sortItem(Math.min(6, ALL.length)); }, gap: function () { return gapItem(P(g.words)); }, fix: function () { return fixItem(P(g.words)); },
+        sent: function () { return ks.length ? spellSent(P(ks)) : null; }, clue: function () { return kc.length ? spellClue(P(kc)) : null; }, hear: function () { return spellHear(w); },
+        find: function () { return sameGroup(gn % G.length); }, rhyme: function () { return C.RHY && C.RHY.length ? rhyme() : null; }, build: function () { return C.build ? buildFrom(g.words) : null; } }[nm];
+      return (it && it()) || spellHear(w); };
+    var LACT = function (lv, k) { var L = C.ladderActs[lv] || C.ladderActs[0]; return ACT(L[k % L.length], k); };
     var LEVELS = [
-      { name: 'Level 1: hear it', n: PER, gen: function (k) { return [sortItem(4), sameGroup(gi(1)), rhyme(), sameGroup(gi(0)), sameGroup(gi(2))][k]; } },
-      { name: 'Level 2: spell it', n: PER, gen: function (k) { var w = k < G.length ? P(G[k].words) : P(ALL); return [spellHear, gapItem, fixItem][k % 3](w); } },
-      { name: 'Level 3: use it', n: PER, gen: function (k) { return k % 2 ? spellClue(P(Object.keys(CLUE))) : spellSent(P(Object.keys(SENT))); } }
+      { name: 'Level 1: hear it', n: PER, gen: function (k) { if (C.ladderActs) return LACT(0, k); return [sortItem(4), sameGroup(gi(1)), rhyme(), sameGroup(gi(0)), sameGroup(gi(2))][k]; } },
+      { name: 'Level 2: spell it', n: PER, gen: function (k) { if (C.ladderActs) return LACT(1, k); var w = k < G.length ? P(G[k].words) : P(ALL); return [spellHear, gapItem, fixItem][k % 3](w); } },
+      { name: 'Level 3: use it', n: PER, gen: function (k) { if (C.ladderActs) return LACT(2, k); return k % 2 ? spellClue(P(Object.keys(CLUE))) : spellSent(P(Object.keys(SENT))); } }
     ];
     var checkSet = function () { var w = shuffle(ALL); return [spellHear(w[0], 'Spell it.'), spellHear(w[1], 'Spell it.'), sortItem(4, 'Sort them.'), spellHear(w[2], 'Spell it.'), (C.build && buildFrom()) || (LEAN ? (LD ? loudItem() : sortItem(4, 'Sort them.')) : rhyme()), spellHear(w[3], 'Spell it.')].map(function (it) { if (it.kind === 'spell' && !it.keepShow) delete it.show; return it; }); };   /* the test shows no word pictures (a sentence pick keeps its sentence: review 6) */
 
@@ -259,7 +270,7 @@
     S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { var bp = C.build && buildFrom(); PV.nextHint = [bp ? 'Put the parts in order.' : 'Rhymes end the same.', true]; PV.ask(sc, bp || rhyme(1), 'learn', PV.go); } });   /* cfg.build: we4 builds a word from its parts (the rhyme does not test a root unit's rule) */
     /* A SHORT TRY (HoS 2026-12-20, TEACH-PRACTICE-DEEPEN.md 1): a unit with a scene and a game level gets about 6 acts on the scene
        instead of the 18-step ladder; the Snowline level practices the rest. A unit with no game level keeps the full ladder. */
-    var TRY = [{ name: 'Try it', n: 6, gen: function (k) { var w = shuffle(ALL);
+    var TRY = [{ name: 'Try it', n: 6, gen: function (k) { if (C.tryActs) return ACT(C.tryActs[k % C.tryActs.length], k); var w = shuffle(ALL);
       return [sortItem(4), (C.build && buildFrom(G[0].words)) || gapItem(P(G[0].words)), spellSent(P(Object.keys(SENT))), (C.build && buildFrom(G[1 % G.length].words)) || fixItem(P(G[1 % G.length].words)), sortItem(Math.min(6, ALL.length)), (CLUE && Object.keys(CLUE).length ? spellClue(P(Object.keys(CLUE))) : spellHear(w[0]))][k]; } }];
     var SHORT = function () { var h = PV.half && PV.half(); return !!(SCN && h && h.ready); };   /* its Snowline level is there (games/half.js) */
     S.push({ id: 'practice', sec: 'practice', label: SCN ? 'Try it' : 'Practice', run: function (sc) { PV.ladder(sc, SHORT() ? TRY : LEVELS, PV.go); } });
