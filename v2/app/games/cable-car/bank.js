@@ -77,13 +77,14 @@
       return { kind: 'cmp', u: u, a: a, b: b, ask: left + ' ? ' + right, say: 'Compare ' + spoken + ' and ' + right + '. Tap <, = or >.', show: { cmp: [left, right] }, ans: sign, opts: ['<', '=', '>'], left: left, right: right }; }
   };
   /* the scene line before the job, by stop (plain words: what the bunk is doing) */
+  /* rev2 story: each stop's times fit its time of day (the Peak 8-11, the Treehouses 9-12, the Lake 12-2, the finale before 6:45) */
   var LV = [
     { id: 'T1', name: 'The Peak', does: 'Read and set the watch to the minute', place: 'peak', skill: 'MATH.MEAS.L04.07', lesson: 'g3-math/time3',
-      make: function (k) { return [J.read(8, 11), J.set(8, 11, 'The next car comes at'), J.read(), J.read(8, 11), J.set(), J.read()][k % 6]; } },
+      make: function (k) { return [J.read(8, 11), J.set(8, 11, 'The next car comes at'), J.read(8, 11), J.read(8, 11), J.set(8, 11), J.read(8, 11)][k % 6]; } },
     { id: 'T2', name: 'The Treehouses', does: 'Minutes later: turn the hands on', place: 'trees', skill: 'MATH.MEAS.L04.07', lesson: 'g3-math/time3',
-      make: function (k) { return [J.later('We start the bridges at', 9, 11), J.later('Lunch starts at', 11, 12), J.read(), J.later('The climb starts at', 9, 11), J.later(), J.set()][k % 6]; } },
-    { id: 'T3', name: 'The Lake', does: 'How long? Count to the next hour, then to the end', place: 'lake', skill: 'MATH.MEAS.L04.07', lesson: 'g3-math/time3',
-      make: function (k) { return [J.long('The canoes go out at', 12, 2), J.long('The swim starts at', 12, 2), J.later('The boat leaves at', 1, 2), J.long('Fishing starts at', 1, 2), J.long(), J.read()][k % 6]; } },
+      make: function (k) { return [J.later('We start the bridges at', 9, 11), J.later('Lunch starts at', 11, 12), J.read(10, 12), J.later('The climb starts at', 9, 11), J.later(null, 9, 11), J.set(10, 12)][k % 6]; } },
+    { id: 'T3', name: 'The Lake', does: 'How long? Count on from the start to the end', place: 'lake', skill: 'MATH.MEAS.L04.07', lesson: 'g3-math/time3',
+      make: function (k) { return [J.long('The canoes go out at', 12, 2), J.long('The swim starts at', 12, 2), J.later('The boat leaves at', 1, 2), J.long('Fishing starts at', 1, 2), J.long(null, 12, 2), J.read(12, 2)][k % 6]; } },
     { id: 'U1', name: 'The Farm', does: 'Big units to small: multiply', place: 'farm', skill: 'MATH.MEAS.L05.01', lesson: 'g3-math/unit3',
       make: function (k) { return [J.down('lb'), J.down('gal'), J.down('yd'), J.down('ft'), J.down('qt'), J.down()][k % 6]; } },
     { id: 'U2', name: 'The Fair', does: 'Small units to big: divide. Compare.', place: 'fair', skill: 'MATH.MEAS.L05.01', lesson: 'g3-math/unit3',
