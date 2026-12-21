@@ -29,6 +29,8 @@
     '.bw-pile span{position:absolute;left:50%;bottom:-2px;transform:translate(-50%,100%);font:900 clamp(10px,1.3vw,16px)/1.2 system-ui,sans-serif;color:#fff;background:rgba(60,40,20,.85);border-radius:8px;padding:1px 7px;white-space:nowrap}' +
     '.bw-chalk{position:absolute;left:5.2%;top:27%;width:15.3%;height:21%;display:flex;align-items:center;justify-content:center;font:700 clamp(14px,3vw,38px)/1 "Comic Sans MS","Chalkboard SE",system-ui,sans-serif;color:#fff;text-shadow:0 0 2px rgba(255,255,255,.6);pointer-events:none;white-space:nowrap}' +
     '.bw-chalk.sm{font-size:clamp(10px,1.7vw,21px);white-space:normal;text-align:center;line-height:1.2}' +
+    '.bw-plank{position:absolute;top:93.5%;height:3.6%;border-radius:4px;background:#8a5a2b url(/pics/game-tex-planks.webp) center/cover;z-index:0;box-shadow:0 3px 6px rgba(0,0,0,.4);pointer-events:none}' +
+    '.bw-eqs{position:absolute;top:72%;transform:translate(-50%,-50%);font:900 clamp(26px,5vw,60px)/1 system-ui,sans-serif;color:#fff;text-shadow:0 0 6px #000,0 0 3px #000;pointer-events:none}' +
     '.bw-load{position:absolute;border:0;padding:0;background:transparent;border-radius:12px;transform:translateY(-100%)}.bw-load.tap{cursor:pointer}.bw-load.on{outline:4px solid #ffd23f}' +
     '.bw-lab{position:absolute;transform:translate(-50%,0);font:900 clamp(12px,1.8vw,22px)/1.2 system-ui,sans-serif;color:#fff;background:rgba(45,108,223,.9);border-radius:9px;padding:1px 9px;pointer-events:none}' +
     '.bw-eq{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px;font:900 clamp(22px,3vw,34px)/1.2 system-ui,sans-serif;margin:8px 0}' +
@@ -41,9 +43,9 @@
   B.width = function (t, k) { return t * B.GAP + Math.ceil(k / 5) * (B.W + .5) + 1; };
   B.load = function (t, k, x, o) { o = o || {}; var h = '', i, gb = (o.gone || {}).b || [], gk = (o.gone || {}).k || [], tb = (o.tags || {}).b || 0, tk = (o.tags || {}).k || 0, id = o.id || 0;
     for (i = 0; i < t; i++) h += '<button class="bw-beam' + (o.tap ? ' tap' : '') + (gb.indexOf(i) >= 0 ? ' gone' : '') + (i >= t - (o.newb || 0) ? ' new' : '') + '" data-bb="' + id + ',' + i + '" aria-label="a beam" style="left:' + (x + i * B.GAP + B.W / 2) + '%;top:' + B.BASE + '%">' + (i < tb ? '<i' + (i % 2 ? ' class="hi"' : '') + '>' + (i + 1) * 10 + '</i>' : '') + '</button>';
-    var x0 = x + t * B.GAP + .6;
+    var x0 = x + t * B.GAP + .6, w = o.big || B.W;
     for (i = 0; i < k; i++) { var c = Math.floor(i / 5), r = i % 5;
-      h += '<button class="bw-blk' + (o.tap ? ' tap' : '') + (gk.indexOf(i) >= 0 ? ' gone' : '') + (i >= k - (o.newk || 0) ? ' new' : '') + '" data-bk="' + id + ',' + i + '" aria-label="a block" style="left:' + (x0 + c * (B.W + .5) + B.W / 2) + '%;top:' + (B.BASE - r * B.W * 2) + '%">' + (i < tk ? '<i>' + ((o.from != null ? o.from : t * 10) + i + 1) + '</i>' : '') + '</button>'; }
+      h += '<button class="bw-blk' + (o.tap ? ' tap' : '') + (gk.indexOf(i) >= 0 ? ' gone' : '') + (i >= k - (o.newk || 0) ? ' new' : '') + '" data-bk="' + id + ',' + i + '" aria-label="a block" style="width:' + w + '%;left:' + (x0 + c * (w + .5) + w / 2) + '%;top:' + (B.BASE - r * w * 2) + '%">' + (i < tk ? '<i>' + ((o.from != null ? o.from : t * 10) + i + 1) + '</i>' : '') + '</button>'; }
     return h; };
   B.piles = function () { return '<button class="bw-pile" id="bwbeam" aria-label="put a beam" style="left:85%;top:86%;width:' + B.W + '%"><div class="bw-beam" style="position:static;transform:none;width:100%"></div><span>10</span></button>' +
     '<button class="bw-pile" id="bwblk" aria-label="put a block" style="left:93%;top:86%;width:' + (B.W * 1.4) + '%"><div class="bw-blk" style="position:static;transform:none;width:100%"></div><span>1</span></button>'; };
@@ -122,6 +124,25 @@
       B.draw({ board: o.board, loads: [{ t: Math.floor(a / 10), k: a % 10, btn: 0, lab: a }, { t: Math.floor(b / 10), k: b % 10, btn: 1, lab: b }] });
       $$('[data-bl]').forEach(function (el) { el.onclick = function () { el.classList.add('on'); finish(+el.dataset.bl === t, [a, b][+el.dataset.bl], el, it.why); }; }); };
     it.auto = function (wrong) { click($('[data-bl="' + (wrong ? 1 - t : t) + '"]')); };
+    return it; };
+  /* SAME ON BOTH SIDES: a + b on the left; c and d0 blocks on the right. He puts on (pile) or takes off (tap) the last group's blocks
+     until both sides are the same, then Done. The answer is d = a + b - c. o.say, o.why from the lesson. */
+  B.drawEq = function (a, b, c, d, o) { o = o || {}; var h = B.chalk(o.board), g = function (k, x, lab, extra) { extra = extra || {}; extra.big = 3.6; return B.load(0, k, x, extra) + '<span class="bw-lab" style="left:' + (x + Math.max(1, Math.ceil(k / 5)) * 4 / 2 + .6) + '%;top:' + (B.BASE - 44) + '%">' + lab + '</span>'; };
+    h += '<div class="bw-plank" style="left:23%;width:29%"></div><div class="bw-plank" style="left:57%;width:29%"></div><span class="bw-eqs" style="left:54.5%">=</span>';
+    h += g(a, 25, a) + g(b, 39, b) + g(c, 59, c) + g(d, 73, o.q ? '?' : d, { tap: o.tap, id: 3, newk: o.newk || 0 });
+    if (o.piles) h += B.piles(); host(h); };
+  B.eq = function (a, b, c, d0, o) { o = o || {}; var s = a + b, d = s - c;
+    var it = { kind: 'bweq', q: ++Q, act: true, drawn: 1, n: d, say: o.say || (a + ' + ' + b + ' = ' + c + ' + ?. Make both sides the same.'), short: o.short || 'eq ' + a + b + c + ':' + d0,
+      why: o.why || ('Left: ' + a + ' + ' + b + ' = ' + s + '. Right: ' + c + ' + ' + d + ' = ' + s + '. <b>' + d + '</b>.') };
+    it.draw = function (sc, head, finish, quiet) { var k = d0;
+      PV.show(sc, head + STAGE.say(it.say) + '<div class="runline" id="rl"></div><div class="hopbtns"><button class="trade" id="bwok">Done</button></div>');
+      var draw = function () { B.drawEq(a, b, c, k, { board: o.board || (a + '+' + b + '=' + c + '+?'), tap: true, piles: true, q: !k });
+        $('#bwbeam').style.display = 'none'; $('#rl').textContent = quiet ? '' : (k ? 'The right side: ' + c + ' + ' + k + '.' : 'Tap the pile to put blocks on the right.');
+        $('#bwblk').onclick = function () { if (k >= 9) { PV.info('That is too many.'); return; } k++; STAGE.tone([[640, .05, .08, 'triangle']]); draw(); };
+        $$('[data-bk^="3,"]').forEach(function (el) { el.onclick = function () { k--; STAGE.tone([[360, .05, .08, 'triangle']]); draw(); }; }); };
+      $('#bwok').onclick = function () { finish(k === d, k, $('#bwok'), it.why); };
+      draw(); };
+    it.auto = function (wrong) { var want = wrong ? (d === 9 ? 8 : d + 1) : d, k = d0; while (k < want) { click($('#bwblk')); k++; } while (k > want) { click($('[data-bk^="3,"]')); k--; } click($('#bwok')); };
     return it; };
   /* SIGN: two loads; he puts >, < or = between the numbers on the chalkboard */
   B.sign = function (a, b, o) { o = o || {}; var s = a > b ? '>' : a < b ? '<' : '=';
