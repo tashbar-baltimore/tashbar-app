@@ -54,7 +54,8 @@
     shoe: '/pics/kabc-pic-shoe.webp',
     chair: '/pics/kabc-pic-chair.webp',
     cheese: '/pics/kabc-pic-cheese.webp',
-    thumb: '/pics/kabc-pic-thumb.webp'
+    thumb: '/pics/kabc-pic-thumb.webp',
+    digging: '/pics/kabc-pic-digging.webp'
   };
   /* first sounds: pictures whose first sound is plain (no blend), by the sound (c and k are one sound: 'k') */
   var FIRST = {

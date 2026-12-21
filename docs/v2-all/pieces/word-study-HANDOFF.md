@@ -67,3 +67,10 @@ I claimed K-R16..R20 at 04:05 (WS1 had been quiet since 21:45) and built them; W
 - Engine note: picture labels on scene places are capped small by pv.css (.pv-onbin>b img); kr-unit overrides it for its own bins.
 - Checks: mistakes k-read 32 / g1-words 23 lessons, 0 found; play test K-R21..R32 24 oks, parts+ends 4 oks, 0 fails.
 - NEXT: review 4 (fresh) of K-R16..R32 and G1-R22/R23; then K-R33+ (letter names, capitals, short vowels, CVC, heart words, sentences): need new acts; game halves for K ABC Units 5-6 do not exist yet.
+
+### 2026-12-21 (night 2): K-R33..K-R46 built; Kindergarten reading complete (46 rungs)
+- New kinds in kr-unit.js: names (ABC order, hear a letter name), caps, vowels (middle sound), cvc, heart, sent (3-word sentences on 3 places), nameact, digraph (sh ch th + one/more), story (hear the story, put pictures on sentences, build a sentence).
+- Review 4 (`reviews/kread-rev4.json`) fixes: banned two-name cards (pin, kippah, nut, hen, bug, pan, vase, pinwheel, juice, zipper, kitten); h key is horse; j, v, z read words (too few clear pictures); Grade 1 endings never offer s for a doing picture, one box per part, decoys of the same kind; Level 3 of the 18-question practice is listen-only (picture cards become hear cards).
+- Checks: mistakes k-read 46, g1-words 23: 0 found; all 46 K rungs + parts + ends played to Done at 1366 and 390: 96 oks, 0 fails (then r41, r44-46 again after the sentence fix: 0 fails).
+- Open: K-R21..R46 and G1-R22/23 have no game half (K ABC Units 5-14 are not built in 2.0); the K-R33 voice says letter names (that is the lesson).
+- NEXT: review 5 (fresh) of K-R33..R46; then Level 1 second review when WS7 adds the Snowline spelling step; Level 3 when WS3-1/WS3-2 pictures arrive.
