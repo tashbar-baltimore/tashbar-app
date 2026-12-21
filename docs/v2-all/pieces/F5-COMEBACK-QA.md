@@ -1,5 +1,11 @@
 # F5 comeback: QA finding and private fix proof (COORD → F-LOOP)
 
+**F5 is OPEN.** Card version **v3** (2026-12-21; patch `F5-COMEBACK.patch` v3, made against `claude/v2-all` a65064fb6, sha256 starts `7410228da2db`).
+**Current handoff (v3):** the prototype is gated to ONE pair, `g1-math/add1` + The Sky Bridges (`V2CB_PAIRS` in `v2/app/index.html`,
+`PAIRS` in `stage/comeback.html`, `V2L.CB_PAIRS` in `src/V2Loop.js`). Every other due game opens exactly as on a65064fb6 and keeps today's
+server rules. Next step for F-LOOP: give the comeback its real look (game art, mixed practice in the game's world; kept separate from this
+flow proof), then widen the three pair lists one game at a time.
+
 **Verdict: Needs fixes, not a rollout stop.** Found by Dot (independent QA), verified by COORD on `claude/v2-all` 9add63709 (2026-12-21 09:55).
 **Owner: F-LOOP** (active seat: session_01T4M7XnvSJFG5MkRFjCG3Ec, took the seat over 2026-12-21 05:30). This is a routed finding, not a second
 claim: COORD changed nothing on `claude/v2-all`. A direct message to that session failed ("not found", 2026-12-21, not retried): **this card is the handoff**; Dot posts it to the F-LOOP line. The proof is a patch, `docs/v2-all/pieces/F5-COMEBACK.patch`, on branch `claude/sharp-pasteur-fsa9zw`.
@@ -11,43 +17,61 @@ claim: COORD changed nothing on `claude/v2-all`. A direct message to that sessio
 | G2 | §3 "A miss sends him to a short reteach" | a miss closes the window (`ok:false` stored, never due again) and only sends the teacher note | `v2ComebackDone` |
 | G3 | §3 it comes back "in lesson warm-ups and in mixed rounds of his games" | the day page opens the regular game rung (`games/<game>/index.html?skill=<rung>&back=..&page=..`); no warm-up, no mixed round | `v2/app/index.html` kid2Day |
 
-## The private fix (one existing pair: `g1-math/add1` ↔ The Sky Bridges, MATH.OPS.L02.01, add facts to 20)
-Kept: the scheduler (windows 14 and 28, at most 3 a day, oldest first), the teacher note on a miss ("Needs me now"), no money, the API shape.
-- **Server** (`src/V2Loop.js`, `src/ApiRoute.js`): new `v2GamePassed(token, sid, page, game)` records the first game-level pass, only for the
-  lesson's own game and only after the lesson's own pass; `v2lDue_` counts from that day (a lesson pass alone starts nothing);
-  `v2ComebackDone` closes a window only when right; a miss keeps it open, counts the miss, still sends the teacher note, and answers
-  `{ done:false, reteach:true, tries }`.
-- **Client**: `stage/stage.js` reports a game level passed from its lesson (`TLS.gamePassed`, 2+ stars, opened by half.js with
-  `from=lesson`); `stage/server.js` adds `gamePassed` and returns the server's answer from `comebackDone`; the day page opens
-  `stage/comeback.html` for a due skill.
-- **`stage/comeback.html`**: warm-up (2 questions of that skill), then a mixed round (6: 3 of that skill and 3 of other skills of the same game,
-  never two of the skill in a row); items and the judge are the game's own bank (`SKYBANK`), so skill and range match the game level.
-  Got it = every question of that skill right but at most one. Not yet: the server keeps the window open; the lesson's own "learn it again"
-  (`<lesson>.html?sendback=comeback`, F-LOOP step 4) plays full screen; then "Try again" with new numbers.
+## The private fix (ONE pair only: `g1-math/add1` ↔ The Sky Bridges, MATH.OPS.L02.01, add facts to 20)
+Kept for every game: the scheduler (windows 14 and 28, at most 3 a day, oldest first), the teacher note on a miss, no money, the API shape.
+- **Gate (v3).** The pair list is `{'g1-math/add1':'sky-bridges'}` in three places that must match. The page lists are checked by `v2/tests/comeback-gate.js`; the server list is checked by `tests/lib/v2loop.js`.
+- **Server, pair only** (`src/V2Loop.js`, `src/ApiRoute.js`):
+  - `v2GamePassed` records the first pass of a game level. It counts only for the lesson's own game, only after the lesson's own pass, and only for a pair (any other lesson gets `why:'not in the proof'`).
+  - The windows count from that day; a lesson pass alone starts nothing.
+  - `v2ComebackDone` closes a window only when he gets it right. A miss keeps the window open, counts the miss, still tells his teacher, and answers `{done:false, reteach:true, tries}`.
+- **Server, every other lesson.** Today's rules are unchanged: the clock starts at the lesson pass, a played window is done whether right or not, and a miss sends the teacher note. The answer is the same `{ok:true}`.
+- **Client:**
+  - `stage/stage.js` reports a game level passed from its lesson (2+ stars, `from=lesson`). For a game that is not a pair, the server refuses this, harmlessly: nothing is stored.
+  - `stage/server.js` adds `gamePassed`.
+  - The day page opens `stage/comeback.html` only for the pair; every other game opens its own rung as before (same URL).
+- **`stage/comeback.html`:**
+  - A warm-up (2), then a mixed round (6: 3 of the skill, never two in a row), from the game's own bank and judge (`SKYBANK`).
+  - Not yet: the lesson's own "learn it again" plays full screen, then "Try again" with new numbers.
+  - Any other pair is refused: "This game cannot come back here yet."
 
-## Evidence
-- **Server, real server code with made-up people** (`node -e "require('./tests/lib/v2loop.js')()"` with the patch): 28 of 28 pass (18 before).
-  The new checks are: a lesson pass alone gives nothing at day 27; a game pass before the lesson pass is refused; another game's pass is refused;
-  the game pass starts the clock, and passing again does not move it; day 13 nothing; **day 14 due**; a miss gives reteach,
-  a teacher note, and the window stays due for a retry with no mastery logged; the retry got right closes it; day 27 nothing; **day 28 due**;
-  right at 28 → done; the stored record is `{ gp:'2026-12-03', 14:{ok:true}, 28:{ok:true}, miss:{14:1} }`.
-  `tests/lib/v2money.js` 17 of 17 and `bonustests` 1 of 1 still pass.
-- **Browser** (Playwright on the worktree, `?demo=1`, 1366x768 and 390x844, 0 page errors at both sizes):
-  - Win at 28: warm-up 2/2, mixed 6/6, "5 of 5 right · You still know it. Well learned!".
-  - Miss at 14: 0/5 on the skill → "Learn it again" → the add1 lesson's own reteach full screen ("Some were hard. Let's learn it again.",
-    then "8 + 3. Eli is on 8. Hop 3. Tap each stone he lands on.") → "Try again" with new numbers → 5/5 → done.
-  - **Simulated:** the test did not solve the lesson's picture taps; after showing the reteach it sent the lesson's own end message
-    (`{half:'reteach-done'}`, `pv.js` 290). The reteach screens themselves are F-LOOP step 4, tested by `v2/tests/sendback.js`.
-  - Demo mode sends nothing to the server; the server half is the test above.
-- Screenshots are kept outside the project (no screenshots in the repository).
+## Evidence (v3, a65064fb6 + patch, clean worktree)
+- **Server regression** (`tests/lib/v2loop.js`, real server code, made-up people): **35 of 35** pass.
+  - The live list is exactly the one pair.
+  - **Supported pair** (made-up pv1 + yard, added to the list in the test):
+    - a lesson pass alone gives nothing at day 27;
+    - a game pass before the lesson pass is refused, and so is another game's pass;
+    - the game pass starts the clock, and passing again does not move it;
+    - day 13: nothing due; day 14: due;
+    - a miss: reteach and a teacher note, and the window stays due;
+    - the retry, got right, closes the window; day 28: due; right at 28: done;
+    - the stored record is `{gp, 14:{ok}, 28:{ok}, miss:{14:1}}`.
+  - **Unsupported due game** (made-up pv2 + yard, not on the list):
+    - the game pass is refused ("not in the proof");
+    - day 13 after the lesson pass: nothing due; day 14: due;
+    - a miss closes the window and tells the teacher, with no reteach;
+    - day 28 after the lesson pass: due;
+    - the record keeps today's shape.
+  - `tests/lib/v2money.js` still passes, 17 of 17.
+- **Day-page regression** (`node v2/tests/comeback-gate.js`): **6 of 6**.
+  - add1 + sky-bridges opens `stage/comeback.html?game=sky-bridges&skill=MATH.OPS.L02.01&back=14&page=g1-math%2Fadd1`.
+  - These open their own game exactly as before (`games/<game>/index.html?skill=..&back=..&page=..`): g2-math/pv1 + yard, g1-math/dbl + sky-bridges (a lesson that is not on the list), g2-words/ws3 + snowline, and add1 with a game that is not its pair.
+  - comeback.html refuses every other pair.
+- **Browser, the reteach with REAL taps** (Playwright, `?demo=1`, 1366x768 and 390x844, 0 page errors at both sizes):
+  1. He misses at day 14 (0 of 5 on the skill). The server answer is "reteach".
+  2. "Learn it again" opens the add1 lesson's own reteach full screen. The test taps **Show me**, and Eli hops 6 + 3 on his own.
+  3. The test taps **Your turn! I will help** and gets "4 + 2. Eli is on 4. Hop 2." (1366) or "7 + 3" (390). It taps the real stones (5, 6 / 8, 9, 10): "Right!".
+  4. The test taps **Next**, then **Back to the game**.
+  5. The lesson ITSELF posted `{half:'reteach-done'}` from its frame (caught on the page; the test sent nothing).
+  6. "Try again" with new numbers: 5 of 5, done (2 tries). The day-28 win (from v2) still holds.
+  - Demo mode sends nothing to the server; the server half is the regression above. Screenshots are kept outside the project.
 
-## Not done, and why
-- **Look:** the warm-up and mixed round are plain (number, dots, keypad). That fails the Khan Academy / "the picture is the math" bar. The mixed
-  round belongs inside the game's world (The Sky Bridges run with the due level mixed in), and the warm-up inside the next lesson's
-  warm-up screen (PV). This proves the flow, not the final look. Label: **waiting for its real look, not done**.
-- Only The Sky Bridges has a bank the comeback page can read. Other games say "This game cannot come back here yet."
-- The game pass is reported by the page (2+ stars), the same trust as `comebackDone` today; the server checks the lesson pass and the game name.
-- Not run: the whole test kit (GitHub runs it), a real Chromebook, a real student.
+## Not done, and why (F5 stays open)
+- **Look (kept apart from this proof):** the warm-up and mixed round are plain (number, dots, keypad). That fails the Khan Academy / "the picture is the math" bar.
+  - The final warm-up art and the mixed practice in the game's world are F-LOOP's next piece. Label: **waiting for its real look, not done**.
+- **Money inside the reteach:** in the reteach frame, the lesson's money jar showed "$0.50 earned (preview)". Before widening, check on a real (made-up) session whether a reteach opened from a comeback pays lesson money, and whether it should.
+- Only The Sky Bridges has a bank the comeback page can read.
+- The game pass is reported by the page, the same trust as `comebackDone`.
+- Not run: the whole test kit (GitHub runs it), a real Chromebook, a real student. `v2/tests/comeback-gate.js` is not yet wired into a runner.
 
 ## Snowline (separate)
 Snowline keeps its own on-device comeback (`games/snowline/game.js` `comeback()`, windows 14/28, `localStorage`). It does not follow a student
@@ -55,5 +79,5 @@ across shared Chromebooks and is not on the server list. F-LOOP's own next step 
 Snowline move is: call `TLS.gamePassed` when a Word Study level passes from its lesson, and read `v2Comeback` instead of `localStorage`.
 
 ## Adoption (F-LOOP decides; nothing merged)
-`git apply --3way docs/v2-all/pieces/F5-COMEBACK.patch` on `claude/v2-all` (made against 9add63709; checked on a clean worktree of that commit: applies, `tests/lib/v2loop.js` 28 of 28), then
-`node -e "const r=require('./tests/lib/v2loop.js')();console.log(r)"`.
+`git apply --3way docs/v2-all/pieces/F5-COMEBACK.patch` on `claude/v2-all`. It was made against a65064fb6 and checked on a clean worktree of that commit: it applies; v2loop passes 35 of 35 and comeback-gate 6 of 6.
+Then run `node -e "const r=require('./tests/lib/v2loop.js')();console.log(r.fails)"` and `node v2/tests/comeback-gate.js`.

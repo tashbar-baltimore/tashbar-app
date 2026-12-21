@@ -12,10 +12,10 @@ index e147e424d..a3b9b2759 100644
    var out = function (o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); };
    try {
 diff --git a/src/V2Loop.js b/src/V2Loop.js
-index a0711cab8..2189b6983 100644
+index a0711cab8..505410bfb 100644
 --- a/src/V2Loop.js
 +++ b/src/V2Loop.js
-@@ -57,20 +57,23 @@ function v2Now(token) {
+@@ -57,20 +57,37 @@ function v2Now(token) {
    return { at: gcNow_(), list: list };
  }
  
@@ -30,39 +30,62 @@ index a0711cab8..2189b6983 100644
 +   Kept in V2_PayState under 'CB': { <page>: { gp: day of the game pass, 14|28: { day, ok:true }, miss: { 14|28: count } } }. No money. */
  V2L.WINDOWS = [14, 28];
  V2L.DUE_MAX = 3;
++/* F5 proof (COORD for F-LOOP): the new rules (clock from the game pass; a miss keeps the window open for a reteach and a retry) apply ONLY to
++   these lesson -> game pairs. Every other lesson keeps today's rules (clock from the lesson pass; a played window is done, right or not). */
++V2L.CB_PAIRS = { 'g1-math/add1': 'sky-bridges' };
++function v2lNew_(page, game) { return !!V2L.CB_PAIRS[page] && V2L.CB_PAIRS[page] === String(game || ''); }
  function v2lDays_(a, b) { return Math.round((Date.parse(b + 'T00:00:00Z') - Date.parse(a + 'T00:00:00Z')) / 86400000); }
  function v2lDue_(bid) {
    var today = gcDay_(), done = v2mState_(bid, 'CB'), ap = v2bApproved_(), out = [];
--  v2mLedger_(bid).forEach(function (r) {
--    var m = /^v2m:[^:]+:(.+):pass$/.exec(r.key); if (!m || !r.day) return;
++  var lessonOf = function (page) { return ap.filter(function (a) { return String(a.page || '').replace(/\.html$/, '') === page; })[0]; };
++  var push = function (page, L, start, mine, isNew) {
++    var d = v2lDays_(start, today);
++    var w = V2L.WINDOWS.filter(function (x) { return d >= x && !(isNew ? (mine[x] && mine[x].ok) : mine[x]); }).pop();   /* the latest window past and not yet done (it covers an earlier one) */
++    if (w != null) out.push({ page: page, title: String(L.title || page), skill: String(L.id), game: String(L.game || ''), rung: String(L.gameRung || ''), window: w, passed: start, days: d, tries: isNew ? ((mine.miss || {})[w] || 0) : 0 });
++  };
++  /* today's rules, for every lesson that is not a proof pair: from the lesson's pass in the 2.0 ledger (src/V2Money.js, key '<page>:pass') */
+   v2mLedger_(bid).forEach(function (r) {
+     var m = /^v2m:[^:]+:(.+):pass$/.exec(r.key); if (!m || !r.day) return;
 -    var page = m[1], L = ap.filter(function (a) { return String(a.page || '').replace(/\.html$/, '') === page; })[0]; if (!L || !L.game) return;   /* the comeback is played in its game */
 -    var d = v2lDays_(r.day, today), mine = done[page] || {};
 -    var w = V2L.WINDOWS.filter(function (x) { return d >= x && !mine[x]; }).pop();   /* the latest window past and not yet played (it covers an earlier one) */
 -    if (w != null) out.push({ page: page, title: String(L.title || page), skill: String(L.id), game: String(L.game || ''), rung: String(L.gameRung || ''), window: w, passed: r.day, days: d });
++    var page = m[1], L = lessonOf(page); if (!L || !L.game || v2lNew_(page, L.game)) return;   /* the comeback is played in its game */
++    push(page, L, r.day, done[page] || {}, false);
++  });
++  /* the proof pairs: from the game pass (v2GamePassed); a lesson pass alone starts nothing */
 +  Object.keys(done).forEach(function (page) {
-+    var mine = done[page] || {}; if (!mine.gp) return;   /* the clock starts at the game pass, never at the lesson pass alone */
-+    var L = ap.filter(function (a) { return String(a.page || '').replace(/\.html$/, '') === page; })[0]; if (!L || !L.game) return;   /* the comeback is played in its game */
-+    var r = { day: mine.gp }, d = v2lDays_(r.day, today);
-+    var w = V2L.WINDOWS.filter(function (x) { return d >= x && !(mine[x] && mine[x].ok); }).pop();   /* the latest window past and not yet got right (it covers an earlier one) */
-+    if (w != null) out.push({ page: page, title: String(L.title || page), skill: String(L.id), game: String(L.game || ''), rung: String(L.gameRung || ''), window: w, passed: r.day, days: d, tries: ((mine.miss || {})[w] || 0) });
++    var mine = done[page] || {}, L = lessonOf(page); if (!mine.gp || !L || !v2lNew_(page, L.game)) return;
++    push(page, L, mine.gp, mine, true);
    });
    return out.sort(function (a, b) { return b.days - a.days; }).slice(0, V2L.DUE_MAX);
  }
-@@ -85,11 +88,30 @@ function v2ComebackDone(token, sid, page, win, right) {
+@@ -79,17 +96,41 @@ function v2Comeback(token, sid) {
+   var w = v2mWho_(token, sid); if (w.look) return { ok: true, look: true, due: [] };
+   return { ok: true, due: v2lDue_(w.bid) };
+ }
+-/* he played a skill that came back: the window is done; a miss tells his teacher */
++/* he played a skill that came back. Proof pairs: right closes the window; a miss keeps it open, tells his teacher and asks for the reteach.
++   Every other lesson (today's rules): the window is done once played; a miss tells his teacher. */
+ function v2ComebackDone(token, sid, page, win, right) {
+   var w = v2mWho_(token, sid); if (w.look) return { ok: true, look: true };
    page = String(page || '').replace(/^\/+|\.html$/g, ''); win = Number(win);
    var due = v2lDue_(w.bid).filter(function (x) { return x.page === page && x.window === win; })[0];
    if (!due) return { ok: false, why: 'not due' };
 -  sgLock_(function () {
++  var isNew = v2lNew_(page, due.game);
 +  var tries = sgLock_(function () {
      var st = v2mState_(w.bid, 'CB'); st[page] = st[page] || {};
 -    V2L.WINDOWS.forEach(function (x) { if (x <= win) st[page][x] = st[page][x] || { day: gcDay_(), ok: x === win ? !!right : null }; });   /* a later window covers an earlier one he missed */
-+    if (right) V2L.WINDOWS.forEach(function (x) { if (x <= win && !(st[page][x] && st[page][x].ok)) st[page][x] = { day: gcDay_(), ok: true }; });   /* got right: this window (and an earlier one it covers) is done */
++    if (!isNew) V2L.WINDOWS.forEach(function (x) { if (x <= win) st[page][x] = st[page][x] || { day: gcDay_(), ok: x === win ? !!right : null }; });   /* today's rules: a later window covers an earlier one */
++    else if (right) V2L.WINDOWS.forEach(function (x) { if (x <= win && !(st[page][x] && st[page][x].ok)) st[page][x] = { day: gcDay_(), ok: true }; });   /* got right: done */
 +    else { st[page].miss = st[page].miss || {}; st[page].miss[win] = (st[page].miss[win] || 0) + 1; }   /* a miss: the window stays open */
      v2mPutState_(w.bid, 'CB', st);
 +    return (st[page].miss || {})[win] || 0;
 +  });
++  if (!right) v2LoopNote(token, sid, page, { kind: 'back', skill: due.skill, what: 'came back ' + win + ' days' });   /* his teacher hears of a miss */
++  if (!isNew) return { ok: true };
 +  if (right) return { ok: true, done: true };
-+  v2LoopNote(token, sid, page, { kind: 'back', skill: due.skill, what: 'came back ' + win + ' days' });   /* his teacher still hears of it */
 +  return { ok: true, done: false, reteach: true, tries: tries };   /* teach it again (the lesson's reteach), then he may try again */
 +}
 +
@@ -73,6 +96,7 @@ index a0711cab8..2189b6983 100644
 +  page = String(page || '').replace(/^\/+|\.html$/g, '');
 +  var L = v2bApproved_().filter(function (a) { return String(a.page || '').replace(/\.html$/, '') === page; })[0];
 +  if (!L || !L.game || String(game || '') !== String(L.game)) return { ok: false, why: 'not its game' };
++  if (!v2lNew_(page, L.game)) return { ok: false, why: 'not in the proof' };   /* other lessons keep today's rules (clock from the lesson pass) */
 +  var key = 'v2m:' + w.bid + ':' + page + ':pass';
 +  if (!v2mLedger_(w.bid).some(function (r) { return r.key === key; })) return { ok: false, why: 'lesson first' };
 +  return sgLock_(function () {
@@ -84,26 +108,33 @@ index a0711cab8..2189b6983 100644
 -  return { ok: true };
  }
 diff --git a/tests/lib/v2loop.js b/tests/lib/v2loop.js
-index af468c110..fa62d8bf9 100644
+index af468c110..bb02f60f2 100644
 --- a/tests/lib/v2loop.js
 +++ b/tests/lib/v2loop.js
-@@ -5,7 +5,8 @@
+@@ -5,7 +5,9 @@
       - staff see today's notes, one row per boy and skill, stuck first; a boy and a parent cannot read them;
       - no money moves (1.0's and 2.0's ledgers stay empty);
       - both calls are on API_ALLOW; the teacher's "Needs me now" asks v2Now, and the stage sends the notes;
 -     - the comeback (F5): a passed lesson's skill comes back at 2 and 4 weeks (v2Comeback), a played window is done, a miss tells his teacher.
-+     - the comeback (F5): the clock starts at the game pass (v2GamePassed), not the lesson pass; at 14 and 28 days the skill comes back
-+       (v2Comeback); a miss tells his teacher, reteaches and leaves the window open; only a right answer closes it.
++     - the comeback (F5 proof, ONE pair only, V2L.CB_PAIRS): for a proof pair the clock starts at the game pass (v2GamePassed), not the
++       lesson pass; at 14 and 28 days the skill comes back (v2Comeback); a miss tells his teacher, reteaches and leaves the window open;
++       only a right answer closes it. Every other lesson keeps today's rules: clock from the lesson pass, a played window is done.
     Returns { fails, oks }. */
  const fs = require('fs'), path = require('path'), vm = require('vm');
  const ROOT = path.join(__dirname, '..', '..'), R = path.join(ROOT, 'server') + '/';
-@@ -95,27 +96,47 @@ module.exports = function v2loop() {
+@@ -95,28 +97,71 @@ module.exports = function v2loop() {
    const m2 = ev("v2mRows_(V2M.TAB).length");
    if (m2 !== 0) f('the loop must not pay (V2_Money has ' + m2 + ' rows)'); else ok('no money moves');
  
 -  /* THE COMEBACK (F5): a lesson passed 20 days ago comes back (2 weeks); played, it waits for 4 weeks; a lesson passed 50 days ago comes back once */
-+  /* THE COMEBACK (F5, TEACH-PRACTICE-DEEPEN sections 2-3): the clock starts at the GAME pass, not the lesson pass; a miss reteaches and the
-+     window stays open for a retry; only a right answer closes it */
++  /* THE COMEBACK (F5 proof, TEACH-PRACTICE-DEEPEN sections 2-3), for a proof pair only: the clock starts at the GAME pass, not the
++     lesson pass; a miss reteaches and the window stays open for a retry; only a right answer closes it. The live list names one real pair
++     (g1-math/add1 + sky-bridges); here the made-up pv1 + yard is added to it, and the made-up pv2 + yard stays off it (today's rules). */
++  { const live = ev('V2L.CB_PAIRS'); if (JSON.stringify(live) !== '{"g1-math/add1":"sky-bridges"}') f('the proof list is the one pair g1-math/add1 + sky-bridges (got ' + JSON.stringify(live) + ')'); else ok('the proof list is the one pair g1-math/add1 + sky-bridges'); }
++  vm.runInContext("V2L.CB_PAIRS['g2-math/pv1'] = 'yard'", rt.ctx);
++  rt.ctx.__v2lDay = '2026-11-30';
++  r = res('v2GamePassed', A.token, A.sid, 'g2-math/pv1', 'yard');
++  if (!r || r.ok || r.why !== 'lesson first') f('a game pass before its lesson pass does not count (got ' + JSON.stringify(r) + ')'); else ok('a game pass before its lesson pass does not count');
    vm.runInContext("v2mPost_('" + A.sid + "', 'lesson', 1000, 'g2-math/pv1:pass', 'made-up pass', 'g2-math/pv1', '2026-12-01')", rt.ctx);
 -  vm.runInContext("v2mPost_('" + A.sid + "', 'lesson', 1000, 'g2-math/pv2:pass', 'made-up pass', 'g2-math/pv2', '2026-11-01')", rt.ctx);
    const due = (day) => { rt.ctx.__v2lDay = day; const x = res('v2Comeback', A.token, A.sid); return x && x.due ? x.due.map(d => d.page + '@' + d.window).join(',') : JSON.stringify(x); };
@@ -116,8 +147,6 @@ index af468c110..fa62d8bf9 100644
 +  let d1 = due('2026-12-28');
 +  if (d1 !== '') f('a lesson pass alone starts no comeback, even 27 days later (got ' + d1 + ')'); else ok('a lesson pass alone starts no comeback (27 days later: nothing due)');
 +  rt.ctx.__v2lDay = '2026-12-03';
-+  r = res('v2GamePassed', A.token, A.sid, 'g2-math/pv2', 'yard');
-+  if (!r || r.ok || r.why !== 'lesson first') f('a game pass before its lesson pass does not count (got ' + JSON.stringify(r) + ')'); else ok('a game pass before its lesson pass does not count');
 +  r = res('v2GamePassed', A.token, A.sid, 'g2-math/pv1', 'sky-bridges');
 +  if (!r || r.ok) f('a pass in some other game does not count'); else ok('only the lesson\'s own game starts the clock');
 +  r = res('v2GamePassed', A.token, A.sid, '/g2-math/pv1.html', 'yard');
@@ -158,29 +187,64 @@ index af468c110..fa62d8bf9 100644
 +  else ok('the record: game pass day, 14 and 28 right, one miss at 14');
 +  r = res('v2ComebackDone', A.token, A.sid, 'g2-math/pv1', 14, true);
    if (!r || r.ok) f('a window that is not due cannot be marked'); else ok('a window that is not due cannot be marked');
+-  rt.ctx.__v2lDay = null;
+-  if (res('v2Comeback', B.token, B.sid).due.length) f('another boy has nothing come back'); else ok('another boy has nothing come back');
 +  { const allow = ev('API_ALLOW'); if (allow.indexOf('v2GamePassed') < 0) f('v2GamePassed must be on API_ALLOW'); else ok('v2GamePassed is on API_ALLOW'); }
-   rt.ctx.__v2lDay = null;
-   if (res('v2Comeback', B.token, B.sid).due.length) f('another boy has nothing come back'); else ok('another boy has nothing come back');
++
++  /* an unsupported due game (made-up pv2 + yard, not on the proof list) keeps TODAY's rules exactly */
++  vm.runInContext("v2mPost_('" + B.sid + "', 'lesson', 1000, 'g2-math/pv2:pass', 'made-up pass', 'g2-math/pv2', '2026-12-01')", rt.ctx);
++  const dueB = (day) => { rt.ctx.__v2lDay = day; const x = res('v2Comeback', B.token, B.sid); return x && x.due ? x.due.map(d => d.page + '@' + d.window).join(',') : JSON.stringify(x); };
++  rt.ctx.__v2lDay = '2026-12-02'; r = res('v2GamePassed', B.token, B.sid, 'g2-math/pv2', 'yard');
++  if (!r || r.ok || r.why !== 'not in the proof') f('a lesson off the proof list gets no game-pass clock (got ' + JSON.stringify(r) + ')'); else ok('unsupported game: no game-pass clock (not in the proof)');
++  d1 = dueB('2026-12-14');
++  if (d1 !== '') f('unsupported: day 13 after the lesson pass nothing is due (got ' + d1 + ')'); else ok('unsupported: day 13 after the lesson pass, nothing due');
++  d1 = dueB('2026-12-15');
++  if (d1 !== 'g2-math/pv2@14') f('unsupported: day 14 after the LESSON pass is due, as today (got ' + d1 + ')'); else ok('unsupported: day 14 after the lesson pass is due, as today');
++  const notesB = rows().length;
++  r = res('v2ComebackDone', B.token, B.sid, 'g2-math/pv2', 14, false); d1 = dueB('2026-12-15');
++  if (!r || !r.ok || r.reteach || r.done !== undefined || d1 !== '') f('unsupported: a miss closes the window, as today, with no reteach (got ' + JSON.stringify(r) + ' due ' + d1 + ')');
++  else if (rows().length !== notesB + 1 || rows().slice(-1)[0].kind !== 'back') f('unsupported: a miss is a note for his teacher, as today');
++  else ok('unsupported: a miss closes the window and tells the teacher, as today (no reteach, no retry)');
++  d1 = dueB('2026-12-29');
++  if (d1 !== 'g2-math/pv2@28') f('unsupported: day 28 after the lesson pass is due (got ' + d1 + ')'); else ok('unsupported: day 28 after the lesson pass is due, as today');
++  const cbB = ev("v2mState_('" + B.sid + "', 'CB')")['g2-math/pv2'];
++  if (!cbB || cbB.gp || cbB.miss || !cbB[14] || cbB[14].ok !== false) f('unsupported: the record is today\'s shape (got ' + JSON.stringify(cbB) + ')'); else ok('unsupported: the record keeps today\'s shape (14 played, ok false; no game-pass day)');
++  rt.ctx.__v2lDay = null; vm.runInContext("delete V2L.CB_PAIRS['g2-math/pv1']", rt.ctx);
++  if (res('v2Comeback', A.token, A.sid).due.length) f('with pv1 off the list again and windows done, nothing comes back'); else ok('pv1 off the list: nothing new comes back for boy A');
    return { fails, oks };
+ };
 diff --git a/v2/app/index.html b/v2/app/index.html
-index b8c4cc4ff..4da82e7a8 100644
+index b8c4cc4ff..c70b1b338 100644
 --- a/v2/app/index.html
 +++ b/v2/app/index.html
-@@ -1480,7 +1480,7 @@ async function kid2Day(b) {
+@@ -1475,12 +1475,20 @@ async function loadToday(b) {
+    (v2bMyDay, src/V2Boys.js) gives, on each subject, the next approved lesson at his level and then its game; a subject with nothing approved at his
+    level says so plainly and never falls back to something else. The lesson is core (the Morning Door glows for it); its game is lit beside it. */
+ const GAME_PIECES = {}, V2GAME_NAMES = {yard:"The Builders' Yard", 'sky-bridges':'The Sky Bridges', snowline:'Snowline', 'case-files':'The Case Files', bakery:'The Bakery', market:'Market Street', 'word-tower':'The Word Tower', 'switch-yard':'The Switch Yard', 'cedar-peak':'The Cedar Peak Cup', river:'The River Run', 'focus-cart':'The Downhill Run', 'cable-car':'The Last Cable Car', trail:'The Trail Riders', case:'The Case Files', flight:'The Valley Flight'};   /* names the server's V2B_GAMES gives on his day */
++/* F5 comeback page (stage/comeback.html): a flow proof for ONE pair only, g1-math/add1 + The Sky Bridges. Every other due game keeps
++   its current way in (its own game at its rung, with &back= and &page=), until F-LOOP widens this list. */
++const V2CB_PAIRS = {'g1-math/add1': 'sky-bridges'};
++function v2cbPage(x) {
++  const q = '&skill=' + encodeURIComponent(x.rung || '') + '&back=' + x.window + '&page=' + encodeURIComponent(x.page);
++  if (V2CB_PAIRS[x.page] && V2CB_PAIRS[x.page] === x.game) return 'stage/comeback.html?game=' + encodeURIComponent(x.game) + q;
++  return 'games/' + x.game + '/index.html?skill=' + encodeURIComponent(x.rung || '') + '&back=' + x.window + '&page=' + encodeURIComponent(x.page);
++}
+ async function kid2Day(b) {
+  const [d, cb] = await Promise.all([kapi('v2bMyDay'), kapi('v2Comeback').catch(() => null)]); if (boy !== b) return null;
   b.grade = d.grade; b.mine = []; const core = [], addons = [], lines = [];
   /* a skill he passed 2 or 4 weeks ago comes back first (TEACH-PRACTICE-DEEPEN F5, src/V2Loop.js): its game at its level */
   ((cb && cb.due) || []).forEach(x => { if (!x.game) return; const id = 'CB.' + x.page + '.' + x.window, name = (V2GAME_NAMES[x.game] || x.game);
 -  GAME_PIECES[id] = {title:name, subject:'', page:'games/' + x.game + '/index.html?skill=' + encodeURIComponent(x.rung || '') + '&back=' + x.window + '&page=' + encodeURIComponent(x.page)};
-+  GAME_PIECES[id] = {title:name, subject:'', page:'stage/comeback.html?game=' + encodeURIComponent(x.game) + '&skill=' + encodeURIComponent(x.rung || '') + '&back=' + x.window + '&page=' + encodeURIComponent(x.page)};   /* F5: warm-up, then a mixed round; a miss teaches it again and he tries again */
++  GAME_PIECES[id] = {title:name, subject:'', page:v2cbPage(x)};   /* F5: the one proven pair gets the comeback page; every other game opens as before */
    addons.push({id, name:'Play again: ' + name, subj:'GAME', kind:'game'}); });
   (d.subjects || []).forEach(x => {
    if (x.lesson && LESSONS.some(l => l.id === x.lesson.id)) { b.mine.push(x.lesson.id); core.push({id:'V2.' + x.lesson.id, name:x.lesson.title});
 diff --git a/v2/app/stage/comeback.html b/v2/app/stage/comeback.html
 new file mode 100644
-index 000000000..5722dd7aa
+index 000000000..f5286d0e2
 --- /dev/null
 +++ b/v2/app/stage/comeback.html
-@@ -0,0 +1,145 @@
+@@ -0,0 +1,146 @@
 +<!doctype html>
 +<html lang="en">
 +<head>
@@ -312,7 +376,8 @@ index 000000000..5722dd7aa
 +  ['1','2','3','4','5','6','7','8','9','0','⌫','OK'].forEach(function (c) { var b = document.createElement('button'); b.className = 'k'; b.textContent = c; if (c === 'OK') b.style.gridColumn = 'span 2';
 +    b.onclick = function () { key(c); }; $('pad').appendChild(b); });
 +  window.addEventListener('keydown', function (e) { if (/^[0-9]$/.test(e.key)) key(e.key); else if (e.key === 'Backspace') key('⌫'); else if (e.key === 'Enter') key('OK'); });
-+  if (GAME !== 'sky-bridges' || !PAGE) { $('say').textContent = 'This game cannot come back here yet.'; return; }
++  var PAIRS = { 'g1-math/add1': 'sky-bridges' };   /* the one proven pair (same list as v2cbPage in index.html) */
++  if (!PAGE || PAIRS[PAGE] !== GAME) { $('say').textContent = 'This game cannot come back here yet.'; log({ refused: PAGE + '+' + GAME }); return; }
 +  load('../games/sky-bridges/bank.js', function () {
 +    B = window.SKYBANK; var L = B.levels.filter(function (l) { return l.skill === SKILL || (l.also || []).indexOf(SKILL) >= 0; });
 +    mine = L.map(function (l) { return l.id; }); if (!mine.length) { $('say').textContent = 'This skill is not in the game yet.'; return; }
@@ -360,3 +425,35 @@ index 0ef84c531..13b3b1df4 100644
        if (S.game && window.TLS && TLS.comebackDone) { var q = new URLSearchParams(location.search); if (q.get('back') && q.get('page')) TLS.comebackDone(q.get('page'), +q.get('back'), (stars || 0) >= 2); }   /* a skill that came back (F5, src/V2Loop.js): the window is played */   /* a game's run ends: the server pays a new best on this level (src/V2Money.js) */
        var key = 'stbest-' + S.key, old = 0; try { old = +(localStorage.getItem(key) || 0); if (S.cents > old) localStorage.setItem(key, S.cents); } catch (e) {}
        var nb = S.cents > old && old > 0;
+diff --git a/v2/tests/comeback-gate.js b/v2/tests/comeback-gate.js
+new file mode 100644
+index 000000000..e69880fde
+--- /dev/null
++++ b/v2/tests/comeback-gate.js
+@@ -0,0 +1,26 @@
++/* F5 comeback gate (private proof, seat COORD for F-LOOP): only the one proven pair (g1-math/add1 + The Sky Bridges) is sent to
++   stage/comeback.html; every other due game opens exactly as before (its game at its rung with &back= and &page=), and comeback.html
++   itself refuses any other pair. Reads the real day page (v2/app/index.html); no browser needed.
++   Run: node v2/tests/comeback-gate.js   (exit 1 on a fail) */
++const fs = require('fs'), path = require('path');
++const html = fs.readFileSync(path.join(__dirname, '..', 'app', 'index.html'), 'utf8');
++const cb = fs.readFileSync(path.join(__dirname, '..', 'app', 'stage', 'comeback.html'), 'utf8');
++const fails = [], oks = [], f = m => fails.push(m), ok = m => oks.push(m);
++const a = html.indexOf('const V2CB_PAIRS'), b = html.indexOf('async function kid2Day');
++if (a < 0 || b < a) { console.log('FAIL: v2cbPage not found before kid2Day'); process.exit(1); }
++const v2cbPage = new Function(html.slice(a, b) + '; return v2cbPage;')();
++/* the way in before F5 (v2/app/index.html at a65064fb6), kept for every game that is not the proven pair */
++const before = x => 'games/' + x.game + '/index.html?skill=' + encodeURIComponent(x.rung || '') + '&back=' + x.window + '&page=' + encodeURIComponent(x.page);
++const cases = [
++  { x: { page: 'g1-math/add1', game: 'sky-bridges', rung: 'MATH.OPS.L02.01', window: 14 }, want: 'stage/comeback.html?game=sky-bridges&skill=MATH.OPS.L02.01&back=14&page=g1-math%2Fadd1', why: 'the proven pair goes to the comeback page' },
++  { x: { page: 'g2-math/pv1', game: 'yard', rung: 'MATH.NBT.L03.01', window: 28 }, want: 'before', why: 'an unsupported due game (The Builders\' Yard) opens as before' },
++  { x: { page: 'g1-math/dbl', game: 'sky-bridges', rung: 'MATH.OPS.L02.04', window: 14 }, want: 'before', why: 'another Sky Bridges lesson (not the proven pair) opens as before' },
++  { x: { page: 'g2-words/ws3', game: 'snowline', rung: 'WS.L2.U3', window: 14 }, want: 'before', why: 'Snowline opens as before' },
++  { x: { page: 'g1-math/add1', game: 'yard', rung: 'X', window: 14 }, want: 'before', why: 'the right lesson with another game is not the pair' },
++];
++for (const c of cases) { const got = v2cbPage(c.x), want = c.want === 'before' ? before(c.x) : c.want;
++  if (got !== want) f(c.why + ': got ' + got + ', want ' + want); else ok(c.why + ' (' + got.split('?')[0] + ')'); }
++if (!/PAIRS = \{ 'g1-math\/add1': 'sky-bridges' \}/.test(cb) || !/PAIRS\[PAGE\] !== GAME/.test(cb)) f('comeback.html must refuse every pair but g1-math/add1 + sky-bridges');
++else ok('comeback.html refuses every other pair');
++oks.forEach(m => console.log('ok   ' + m)); fails.forEach(m => console.log('FAIL ' + m));
++console.log(fails.length + ' fails, ' + oks.length + ' oks'); process.exit(fails.length ? 1 : 0);
