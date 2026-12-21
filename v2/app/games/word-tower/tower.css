@@ -82,7 +82,7 @@ button{font-family:inherit}
 @keyframes wt-bolt{0%{opacity:.85}12%{opacity:.1}22%{opacity:.6}100%{opacity:0}}
 /* the boy of the crew at the lamp (ch6), who reacts */
 .wt-lamprow{display:flex;align-items:center;gap:10px;margin:0 0 8px}
-.wt-boy{flex:none;width:104px;height:104px;margin:-22px 0 -12px -10px;object-fit:contain;filter:drop-shadow(0 4px 6px rgba(0,0,0,.55))}
+.wt-boy{flex:none;width:100px;height:100px;margin:-6px 0 -14px -10px;object-fit:contain;filter:drop-shadow(0 4px 6px rgba(0,0,0,.55))}
 .wt-boy.go.happy{animation:wt-jump .6s ease-out}.wt-boy.go.sad{animation:wt-shake .5s ease-out}
 @keyframes wt-jump{40%{transform:translateY(-12px) scale(1.08)}}
 @keyframes wt-shake{20%{transform:translateX(-6px) rotate(-6deg)}50%{transform:translateX(6px) rotate(5deg)}80%{transform:translateX(-3px)}}

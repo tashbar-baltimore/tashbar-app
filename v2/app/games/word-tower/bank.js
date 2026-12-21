@@ -41,7 +41,7 @@
       ['pick','Avi lets the ___ swim off.','Which bank word fits?',['fish','net','pond'],'Avi lets the <b>fish</b> swim off. A net can not swim.'],
       ['word','The duck quacks at Zeidy. Zeidy grins.','What quacks at Zeidy? Tap the bank word.',['duck'],'The <b>duck</b> quacks at Zeidy.'],
       ['pick','They sit by the ___. Ducks swim in it.','Which bank word fits?',['pond','fish','net'],'They sit by the <b>pond</b>.'],
-      ['pick','Avi waves to the ducks. Then they go home.','Which bank word is in it?',['ducks','pond','net'],'It says: Avi waves to the <b>ducks</b>.']
+      ['pick','Avi waves to the duck. It swims off.','Which bank word is in it?',['duck','pond','net'],'It says: Avi waves to the <b>duck</b>.']
     ] },
     { id: 'R3-1', skill: 'RDG.L03.01', lesson: 'reading/r3-1', name: 'Who, what, where, when', items: [
       ['word', 'It is the first snow of the winter. Shmuli and Eli look out the window.', 'Tap the word that tells when.', ['winter'], 'It is the first snow of the <b>winter</b>. Winter tells the time of year.'],
