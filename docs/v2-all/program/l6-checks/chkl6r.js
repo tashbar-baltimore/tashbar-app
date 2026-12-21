@@ -51,6 +51,13 @@ function checkItem(it) {
     const ua = it.A[1] / it.A[0], ub = it.B[1] / it.B[0], w = near(ua, ub) ? 2 : ua < ub ? 0 : 1;
     if (w !== it.ans) fail(it, 'better buy key ' + it.n + ', worked ' + ['A', 'B', 'Same'][w]);
     if (it.A[0] === it.B[0]) fail(it, 'same size boxes'); return; }
+  /* pct8: the price bar */
+  if (it.kind === 'bar') { items++; let want;
+    if ((m = say.match(/^(\d+)% of \$(\d+)\. How much is it\?$/))) want = m[1] * m[2] / 100;
+    else if ((m = say.match(/^.+ costs \$(\d+)\. It is (\d+)% off\. What does it cost now\?$/))) want = m[1] - m[1] * m[2] / 100;
+    else if ((m = say.match(/^.+ went from \$(\d+) to \$(\d+)\. What is the percent of change\?$/))) want = (m[2] - m[1]) / m[1] * 100;
+    else return fail(it, 'bar ask not read');
+    if (Math.abs(want - it.ans) > 1e-9 || want % 1) fail(it, 'bar key ' + it.ans + ', worked ' + want); return; }
   /* prop8: the price table */
   if (it.kind === 'table') { items++; let q, c, t;
     if ((m = say.match(/^(\d+) cups? of flour make (\d+) challahs\. How many cups for (\d+)\?$/))) { c = +m[1]; q = +m[2]; t = +m[3]; }
