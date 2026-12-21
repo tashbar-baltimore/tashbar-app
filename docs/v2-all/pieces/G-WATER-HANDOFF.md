@@ -121,7 +121,11 @@ cargo: wood for the new aron; How to do it + per-mistake teaching). NOT yet revi
    help.spoken says "negative" for a minus before a number. Checks: scratch chk5.js bad 0 long 0, game-mistakes clean (16 levels, 655).
    Still to review (rev9). half.js after it passes: int7a int7b rat8a rat8b -> W13-W16 (now on sky-bridges). Then g3-math/dec3 (its own
    level) and g4-math/neg5 (temperatures below zero) if it fits.
-4. Art: GAME-RIVER-1 and GAME-RIVER-2 (both SENT 2026-12-20, docs/art-orders/) not arrived; swap them in when they land in the Art Inbox.
+4. Art: GAME-RIVER-1 and GAME-RIVER-2 ARRIVED (brought into art/ on claude/v2-all by the art lane: cde41d48d, f5c0456be, c9d0c452a).
+   2026-12-21: put in the game: title, the 3 opening scenes (open-1 shul waiting, open-2 flood, open-3 dock), the map backdrop,
+   a painting per level payoff (pay-c1..c4 at the chapter ends, the timber yard for W5, parts of the title painting between), the
+   painted float texture on every cork, the far-hills strip round the horizon, and the wood/oil/books cut-outs on the deck.
+   GAME-RIVER-3 (sea: pano, pay-c5, sea-open; SENT 2026-12-21) not arrived: W16 uses pay-c1 until pay-c5 comes.
 5. Still waiting: recorded voices; the teacher's view of P.slips (F-LOOP F7).
 
 ## Chapter 1 plan (decided 2026-12-20)

@@ -144,8 +144,8 @@
   } });
   S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['Over the x-axis, which one changes?', true];
     PV.ask(sc, { kind: 'who', say: 'Flip (4, 1) over the x-axis. Who\'s right?', show: grid([[4, 1, 'A']]),
-      opts: [{ name: 'Binyamin', say: '(−4, 1). The x changes.', pic: PIC.binyamin }, { name: 'Tzvi', say: '(−4, −1). Both change.', pic: PIC.tzvi }, { name: 'Binyamin', say: '(4, −1). The y changes.', pic: PIC.binyamin }], right: 2,
-      why: 'The x-axis is the mirror: the point goes down, so y changes: <b>(4, −1)</b>. Binyamin flipped over the y-axis. Tzvi made a half turn.', pay: 'Binyamin is right!' }, 'learn', PV.go);
+      opts: [{ name: 'Tzvi', say: '(−4, 1). The x changes.', pic: PIC.tzvi }, { name: 'Dovid', say: '(−4, −1). Both change.', pic: PIC.dovid }, { name: 'Binyamin', say: '(4, −1). The y changes.', pic: PIC.binyamin }], right: 2,
+      why: 'The x-axis is the mirror: the point goes down, so y changes: <b>(4, −1)</b>. Tzvi flipped over the y-axis. Dovid made a half turn.', pay: 'Binyamin is right!' }, 'learn', PV.go);
   } });
   S.push({ id: 'teach3', sec: 'learn', label: 'Watch me: half turn', run: function (sc) {
     demo(sc, 'Watch: a <em>half turn</em> round (0, 0).', [{ line: 'The corner tile is at A (3, 2).', pins: [tile(3, 2)], pts: [[3, 2, 'A']] },

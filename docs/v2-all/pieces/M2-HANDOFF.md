@@ -63,3 +63,15 @@ How to check: node docs/v2-all/program/game-mistakes.js sky-bridges; node docs/v
 - Done for est9, tran9, quad7, rep9, pyth9, ang9, vol9 with scratchpad tool reshape.py (kept here in words): screens reordered so each Watch me is followed by its Together; new Togethers where a way had none (tran9 quarter turn, rep9 a digit first, ang9 vertical angle); ang9 teach5 and vol9 teach4 (3.14) dropped; pyth9 check: I.dist (never taught) replaced; boy "Yehuda" renamed Binyamin where the guide is Reb Yehuda; tests minPaid = reviews + Togethers + 6 - 1, product 0.
 - Sky Bridges PA: corresponding, vertical and side-by-side cards added (ang9 names four kinds).
 - NEXT: play test of all 7 (both sizes), fresh review of all 7 against 1b + feel + words; then data9, table9, vol7, prob7, int8 onto scenes in the 1b shape from the start.
+
+## 2026-12-21 (later): all 12 M2 lessons on scenes in the 1b shape
+- data9 (brick stacks on the yard), table9 (the sign-up board), vol7 (prize booth: layers of candy cubes; the box opened flat),
+  prob7 (games booth: winning marbles cut from the bag picture; the spinner's chance on the 0-to-1 line; the 16 dreidel pairs),
+  int8 (bank counter: one year built from $-stacks on the savings book, how long tapped on the counter's timeline; the ribbis and
+  heter iska screen kept, after the first Together).
+- Review rev5 (docs/v2-gallery/reviews/m2-scene-rev5.json): est9, ang9, data9 pass; must-fixes done for tran9 (two Binyamins),
+  quad7 (number line and dots on the yard via PV ineq `yard` and `sceneGrid`; one Watch me then a Together; plainer Today), rep9
+  (we4 after teach3; we5 asks 1/6-type fractions), pyth9 (no "ft" on squares; one rule screen), vol9 (hint).
+- Checks: chkl6d (vol7 prob7 quad7), chkl8d (est9 rep9 pyth9), chkl8e (tran9 ang9 vol9 data9 table9 int8): 0 bad; mistakes.js 0.
+- NEXT: fresh review (rev6) of tran9 quad7 rep9 pyth9 vol9 (re-check) and table9 vol7 prob7 int8 (new); fix; then MATH SEAT M2 DONE
+  with the proof; then take over the oldest unfinished math seat (M3, M5 or M6; see STATUS.md).

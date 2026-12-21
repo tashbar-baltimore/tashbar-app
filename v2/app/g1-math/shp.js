@@ -18,7 +18,7 @@
     return R(0, 1) ? M.findSign(l, t) : M.findSign(l, t, { say: 'Tap the sign with ' + n + ' corners.' }); };
   var make = function () { return M.make([3, 4, 5, 6][R(0, 3)]); };
   var oops = function () { var l = [['tri2', 140], ['sq', 0], ['hex', 0]].sort(function () { return Math.random() - .5; }), t = l.map(function (s) { return s[0]; }).indexOf('tri2');
-    return M.findSign(l, t, { say: 'This triangle is turned. Eli says it is not one. Tap the triangle.', why: 'It has 3 sides and 3 corners. Turned or skinny, it is still a <b>triangle</b>.' }); };
+    return M.findSign(l, t, { say: 'Eli says turned ones do not count. Tap the triangle.', why: 'It has 3 sides and 3 corners. Turned or skinny, it is still a <b>triangle</b>.' }); };
   var LEVELS = [
     { name: 'Count sides and corners', n: 2, gen: count },
     { name: 'Make the sign', n: 2, gen: make },

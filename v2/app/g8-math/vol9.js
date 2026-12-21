@@ -161,7 +161,7 @@
       { t: { n: 6, other: 'ball', br: 3, tr: 3, lvl: 4 }, line: 'One metre is 9π, so the ball is 4 × 9π = 36π.' },
       { t: { n: 6, other: 'ball', br: 3, tr: 3, lvl: 4 }, line: 'The rule: ⁴⁄₃πr³ = ⁴⁄₃ × 27π = 36π.' }]);
   } });
-  S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Find the ball: ⁴⁄₃πr³. Then ÷ one metre of tank.', true]; PV.ask(sc, I.ball(), 'learn', PV.go); } });
+  S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Find the ball: ⁴⁄₃πr³. Divide by πr²: what 1 m of tank holds.', true]; PV.ask(sc, I.ball(), 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
   G4.checkScreen(S, checkSet, bx);
   G4.done(S, { say: 'Cylinder πr²h. Cone: <em>a third</em>. Sphere ⁴⁄₃πr³.', pic: PIC.done, alt: PIC.doneAlt, title: 'The tank is full', home: 'Measure a can at home. Find its volume in π.' }, bx);
