@@ -5,8 +5,8 @@
    Engine: ws-unit.js. Code: WS.G2.U18. */
 WSU({
 "id": "g2-ws18",
-"skill": "I can spell /or/ with or, ore and oar, and /ar/ with ar.",
-"builds": "Unit 17: /er/ with er, ir, ur and or (her, bird, fur, work)",
+"skill": "I can spell the sound in for with or, ore and oar, and the sound in car with ar.",
+"builds": "Unit 17: er with er, ir, ur and or (her, bird, fur, work)",
 "groups": [
 {
 "bin": "or",
@@ -46,7 +46,7 @@ WSU({
 "start",
 "park"
 ],
-"tapSay": "Tap the words that say /ar/, like car."
+"tapSay": "Tap the words that say ar, like car."
 }
 ],
 "SENT": {
@@ -170,19 +170,19 @@ WSU({
 "text": "Row with an <b>oar</b>."
 }
 ],
-"point": "<b>Store</b> has ore. <b>Oar</b> has oar. Both say /or/."
+"point": "<b>Store</b> has ore. <b>Oar</b> has oar. Both say or."
 },
 "hookb": {
 "kind": "pick",
 "say": "Which word has oar?",
-"show": "<p class=\"spsent\">/or/ with <b>oar</b>.</p>",
+"show": "<p class=\"spsent\">or with <b>oar</b>.</p>",
 "opts": [
 "roar",
 "more"
 ],
 "right": 0,
 "n": "roar",
-"why": "r · <b>oar</b>. The oar says /or/.",
+"why": "r · <b>oar</b>. The oar says or.",
 "pay": "Roar has oar!"
 },
 "teach": [
@@ -195,11 +195,11 @@ WSU({
 "th"
 ],
 "notes": [
-"/n/. Write <b>n</b>.",
-"/or/. Write <b>or</b>.",
-"/th/. Write <b>th</b>."
+"n. Write <b>n</b>.",
+"or. Write <b>or</b>.",
+"th. Write <b>th</b>."
 ],
-"end": "The or says /or/: north."
+"end": "The or says or: north."
 },
 {
 "label": "ore",
@@ -210,9 +210,9 @@ WSU({
 "ore"
 ],
 "notes": [
-"/s/. Write <b>s</b>.",
-"/t/. Write <b>t</b>.",
-"/or/ at the end. This time it is <b>ore</b>. The e is silent."
+"s. Write <b>s</b>.",
+"t. Write <b>t</b>.",
+"or at the end. This time it is <b>ore</b>. The e is silent."
 ],
 "end": "Store ends with ore."
 },
@@ -225,11 +225,11 @@ WSU({
 "d"
 ],
 "notes": [
-"/b/. Write <b>b</b>.",
-"/or/. This time it is <b>oar</b>.",
-"/d/. Write <b>d</b>."
+"b. Write <b>b</b>.",
+"or. This time it is <b>oar</b>.",
+"d. Write <b>d</b>."
 ],
-"end": "The oar says /or/: board."
+"end": "The oar says or: board."
 }
 ],
 "who": {

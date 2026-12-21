@@ -1,4 +1,5 @@
-/* v2/app/g2-words/ws10.js: Grade 2 Word Study, Unit 10 (Three-letter blends).
+/* PLAIN-WORDS-TAUGHT: blend (taught in Unit 3; Watch me here shows s-t-r side by side)
+   v2/app/g2-words/ws10.js: Grade 2 Word Study, Unit 10 (Three-letter blends).
    SOURCE: Mrs. Khaver's Grade 2 spelling book, Unit 10: her word list, review and heart words, word sort, rhymes, meanings, sentences, proofread paragraph and spelling test.
    Changes from the book: boys' names; Ima/Abba in sentences. Builds on: Unit 3: two-letter blends; Unit 9: letter teams. Engine: ws-unit.js. */
 WSU({
@@ -180,11 +181,11 @@ WSU({
 "e"
 ],
 "notes": [
-"/s/. Write <b>s</b>.",
-"/t/. Write <b>t</b>.",
-"/r/. Write <b>r</b>. Three sounds: str!",
+"s. Write <b>s</b>.",
+"t. Write <b>t</b>.",
+"r. Write <b>r</b>. Three sounds: str!",
 "Long i. Write <b>i</b>.",
-"/p/. Write <b>p</b>.",
+"p. Write <b>p</b>.",
 "Add a silent <b>e</b>."
 ],
 "end": "The str is a three-letter blend: stripe."
@@ -199,10 +200,10 @@ WSU({
 "b"
 ],
 "notes": [
-"/sh/. Two letters, one sound. Write <b>sh</b>.",
-"/r/. Write <b>r</b>.",
+"sh. Two letters, one sound. Write <b>sh</b>.",
+"r. Write <b>r</b>.",
 "Short u. Write <b>u</b>.",
-"/b/. Write <b>b</b>."
+"b. Write <b>b</b>."
 ],
 "end": "It is sh + r: shrub."
 },
@@ -217,11 +218,11 @@ WSU({
 "tch"
 ],
 "notes": [
-"/s/. Write <b>s</b>.",
-"/k/. Write <b>c</b>.",
-"/r/. Write <b>r</b>.",
+"s. Write <b>s</b>.",
+"k. Write <b>c</b>.",
+"r. Write <b>r</b>.",
 "Short a. Write <b>a</b>.",
-"Short vowel, then /ch/? Here it is <b>tch</b>."
+"Short a, e, i, o or u, then ch? Here it is <b>tch</b>."
 ],
 "end": "It is scr at the start, tch at the end: scratch."
 }

@@ -10,6 +10,7 @@ scene: { pic: '/pics/ws6-sc-bindery.webp', alt: 'The bindery: bundles of papers 
  at: { x: 53, y: 62, w: 18 },
  grows: { pieces: ['/pics/ws6-cut-paper.webp'], size: 6, n: 12, path: [[4,97],[40,97],0] } },
 cast: [ { name: 'Akiva', pic: '/pics/ws6-cast-akiva.webp' } ],
+shufPicks: true,
 guide: '/pics/guide-m68-gavriel-talk.webp',
 id: 'g6-ws16', skill: 'I can double the last letter or not.', builds: 'Unit 15: drop the silent e or keep it', teams: 'ing|ed|en',
 say: { hopping: 'hop + p + ing', stopped: 'stop + p + ed', planned: 'plan + n + ed', beginning: 'be + gin + n + ing', admitted: 'ad + mit + t + ed', forgotten: 'for + got + t + en',
@@ -46,11 +47,11 @@ who: { kind: 'who', say: 'Who spelled the missing word right?', show: '<p class=
  opts: [ { name: 'Benny', pic: '/pics/ws6-cast-benny.webp', say: 'forgotten' }, { name: 'Yoni', pic: '/pics/ws6-cast-yoni.webp', say: 'forgoten' } ], right: 0, c: 'fergotten',
  why: 'for-GOT-ten: the loud part is got. Double the t. <b>forgotten</b>.', pay: 'Benny doubled the t!', hint: 'Say it: for-GOT-ten.' },
 we3: { w: 'admitted', hint: 'It is ad, then mit, then t, then ed.' },
-par: { who: 'Levi', pic: '/pics/ws6-sc-bindery.webp', alt: 'The bindery: bundles of papers with blank tags and a cork board',
+par: { who: 'Levi', pic: '/pics/autumn-forest-path-red-leaves.webp', alt: 'A path through a forest of trees with red and orange leaves',
  text: 'Last week we visitted Zeidy. He was busy gardenning. We were jumpping in the leaves. Then it rainned! We stoped and ran inside. It was a fun begining to the week.',
  fix: [['visitted', 'visited'], ['gardenning', 'gardening'], ['jumpping', 'jumping'], ['rainned', 'rained'], ['stoped', 'stopped'], ['begining', 'beginning']] },
 oops: { say: 'Eli spelled opening as openning. Why is it wrong?', pic: '/pics/ws6-cast-eli.webp', alt: 'Eli',
- wrote: 'Abba is <b>openning</b> the door.', opts: ['O-pen is loud first, so do not double.', 'Opening starts with u.', 'Opening ends in ink.'], right: 0, n: 'n',
+ wrote: 'Abba is <b>openning</b> the door.', opts: ['O-pen is loud first, so do not double.', 'The last part is loud, so double the n.', 'Pen ends in one vowel and one n, so double.'], right: 0, n: 'n',
  why: 'open + ing: <b>opening</b>.', pay: 'No double!', w: 'opening' },
 done: { say: 'I can double the last letter or not!', pic: '/pics/ws6-sc-bindery.webp', alt: 'The bindery: bundles of papers with blank tags and a cork board', home: 'Spell two words you did today, like stopped or visited.' }
 });

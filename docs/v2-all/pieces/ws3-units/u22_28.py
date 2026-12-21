@@ -29,7 +29,7 @@ U[22] = dict(
  hookb={'kind': 'pick', 'say': 'Fill it again. Which word?', 'show': '<p class="spsent">___ my cup, please.</p>', 'opts': ['unfill', 'refill'], 'right': 1, 'n': 'refill',
   'why': '<b>re</b> means again: refill = fill again.', 'pay': 'Re means again!'},
  teach=[
-  {'label': 'un', 'title': 'Watch me: <em>un</em> + pack.', 'parts': ['un', 'pack'], 'notes': ['un means not, or the other way.', 'pack.'], 'end': 'unpack: take things out.'},
+  {'label': 'un', 'title': '<em>un</em> + pack.', 'parts': ['un', 'pack'], 'notes': ['un means not, or the other way.', 'pack.'], 'end': 'unpack: take things out.'},
   {'label': 're', 'title': 'Now <em>re</em> + read.', 'parts': ['re', 'read'], 'notes': ['re means again.', 'read.'], 'end': 'reread: read again. Two e\'s meet: keep both.'},
   {'label': 'pre', 'title': 'Now <em>pre</em> + heat.', 'parts': ['pre', 'heat'], 'notes': ['pre means before.', 'heat.'], 'end': 'preheat: heat before.'}],
  who={'kind': 'who', 'say': 'How do you spell "dislike"? Who\'s right?', 'show': '<p class="spsent">I ___ cold soup.</p>',
@@ -71,7 +71,7 @@ U[23] = dict(
  hookb={'kind': 'pick', 'say': 'Which one is spelled right?', 'show': '<p class="spsent">He is a ___ boy.</p>', 'opts': ['helpfull', 'helpful'], 'right': 1, 'n': 'helpful',
   'why': 'The end part <b>ful</b> has one l.', 'pay': 'Helpful has one l!'},
  teach=[
-  {'label': 'ful', 'title': 'Watch me: thank + <em>ful</em>.', 'parts': ['thank', 'ful'], 'notes': ['thank.', 'ful: one l.'], 'end': 'thankful: full of thanks.'},
+  {'label': 'ful', 'title': 'thank + <em>ful</em>.', 'parts': ['thank', 'ful'], 'notes': ['thank.', 'ful: one l.'], 'end': 'thankful: full of thanks.'},
   {'label': 'less', 'title': 'Now end + <em>less</em>.', 'parts': ['end', 'less'], 'notes': ['end.', 'less: two s\'s.'], 'end': 'endless: without an end.'},
   {'label': 'ly', 'title': 'Now quick + <em>ly</em>.', 'parts': ['quick', 'ly'], 'notes': ['quick.', 'ly.'], 'end': 'quickly: in a quick way.'}],
  who={'kind': 'who', 'say': 'How do you spell "spotless"? Who\'s right?', 'show': '<p class="spsent">The floor is ___.</p>',
@@ -114,7 +114,7 @@ U[25] = dict(
  hookb={'kind': 'pick', 'say': 'Where do you cut it?', 'show': '<p class="spsent">basket</p>', 'opts': ['bas | ket', 'ba | sket'], 'right': 0, 'n': 'bas | ket',
   'why': 's and k in the middle: cut between them. bas | ket.', 'pay': 'bas | ket!'},
  teach=[
-  {'label': 'same', 'title': 'Watch me cut <em>kitten</em>.', 'parts': ['kit', 'ten'], 'notes': ['t, t in the middle. Cut between them. kit.', 'ten.'], 'end': 'Each part has a short vowel.'},
+  {'label': 'same', 'title': 'Cut <em>kitten</em>.', 'parts': ['kit', 'ten'], 'notes': ['t, t in the middle. Cut between them. kit.', 'ten.'], 'end': 'Each part has a short vowel.'},
   {'label': 'diff', 'title': 'Now <em>insect</em>.', 'parts': ['in', 'sect'], 'notes': ['n, s in the middle. Cut between. in.', 'sect.'], 'end': 'in | sect.'},
   {'label': 'spell', 'title': 'Now spell <em>muffin</em>.', 'parts': ['muf', 'fin'], 'notes': ['muf: short u, f.', 'fin.'], 'end': 'Spell each part. Two f\'s.'}],
  who={'kind': 'who', 'say': 'How do you spell "tennis"? Who\'s right?', 'show': '<p class="spsent">Abba plays ___.</p>',
@@ -154,7 +154,7 @@ U[26] = dict(
  hookb={'kind': 'pick', 'say': 'Where do you cut it?', 'show': '<p class="spsent">robot</p>', 'opts': ['ro | bot', 'rob | ot'], 'right': 0, 'n': 'ro | bot',
   'why': 'ro | bot: the o is at the end of the part, so it says its name.', 'pay': 'ro | bot!'},
  teach=[
-  {'label': 'open', 'title': 'Watch me cut <em>tiger</em>.', 'parts': ['ti', 'ger'], 'notes': ['ti: the i is at the end. It says its name.', 'ger.'], 'end': 'One letter between: try long first.'},
+  {'label': 'open', 'title': 'Cut <em>tiger</em>.', 'parts': ['ti', 'ger'], 'notes': ['ti: the i is at the end. It says its name.', 'ger.'], 'end': 'One letter between: try long first.'},
   {'label': 'vs', 'title': '<em>tiger</em> or <em>kitten</em>?', 'parts': ['ti', 'ger', 'kit', 'ten'], 'notes': ['ti: the i is last. Long i.', 'ger.', 'kit: t closes it. Short i.', 'ten.'], 'end': 'One letter: long. Two letters: short.'},
   {'label': 'spell', 'title': 'Now spell <em>pilot</em>.', 'parts': ['pi', 'lot'], 'notes': ['pi: long i.', 'lot.'], 'end': 'pilot: one l.'}],
  who={'kind': 'who', 'say': 'How do you spell "paper"? Who\'s right?', 'show': '<p class="spsent">Write on the ___.</p>',
@@ -194,7 +194,7 @@ U[27] = dict(
  hookb={'kind': 'pick', 'say': 'Where do you cut it?', 'show': '<p class="spsent">seaweed</p>', 'opts': ['sea | weed', 'se | aweed'], 'right': 0, 'n': 'sea | weed',
   'why': 'ea is a team: keep it together. sea | weed.', 'pay': 'sea | weed!'},
  teach=[
-  {'label': 'team', 'title': 'Watch me cut <em>raincoat</em>.', 'parts': ['rain', 'coat'], 'notes': ['rain: ai stays together.', 'coat: oa stays together.'], 'end': 'Both teams stay whole.'},
+  {'label': 'team', 'title': 'Cut <em>raincoat</em>.', 'parts': ['rain', 'coat'], 'notes': ['rain: ai stays together.', 'coat: oa stays together.'], 'end': 'Both teams stay whole.'},
   {'label': 'r', 'title': 'Now <em>harbor</em>.', 'parts': ['har', 'bor'], 'notes': ['har: ar stays together.', 'bor: or stays together.'], 'end': 'har | bor.'},
   {'label': 'spell', 'title': 'Now spell <em>teapot</em>.', 'parts': ['tea', 'pot'], 'notes': ['tea: ea.', 'pot.'], 'end': 'teapot.'}],
  who={'kind': 'who', 'say': 'How do you spell "farmer"? Who\'s right?', 'show': '<p class="spsent">The ___ grows corn.</p>',
@@ -234,7 +234,7 @@ U[28] = dict(
  hookb={'kind': 'pick', 'say': 'Where do you cut it?', 'show': '<p class="spsent">candle</p>', 'opts': ['can | dle', 'cand | le'], 'right': 0, 'n': 'can | dle',
   'why': 'le takes the letter before it: dle. can | dle.', 'pay': 'can | dle!'},
  teach=[
-  {'label': 'closed', 'title': 'Watch me cut <em>puzzle</em>.', 'parts': ['puz', 'zle'], 'notes': ['zle: le takes the z.', 'puz: short u.'], 'end': 'puz | zle: two z\'s.'},
+  {'label': 'closed', 'title': 'Cut <em>puzzle</em>.', 'parts': ['puz', 'zle'], 'notes': ['zle: le takes the z.', 'puz: short u.'], 'end': 'puz | zle: two z\'s.'},
   {'label': 'open', 'title': 'Now <em>maple</em>.', 'parts': ['ma', 'ple'], 'notes': ['ple: le takes the p.', 'ma: the a says its name.'], 'end': 'ma | ple: one p.'},
   {'label': 'team', 'title': 'Now <em>needle</em>.', 'parts': ['nee', 'dle'], 'notes': ['dle.', 'nee: ee is a team, long e.'], 'end': 'nee | dle.'}],
  who={'kind': 'who', 'say': 'How do you spell "giggle"? Who\'s right?', 'show': '<p class="spsent">The baby will ___.</p>',

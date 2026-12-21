@@ -209,7 +209,7 @@ WSU({
 "pad. Short a. The d closes it.",
 "dle. Write d, l, e."
 ],
-"end": "Short vowel, then one sound before le? Often it comes twice: pad · dle."
+"end": "Short a, e, i, o or u, then one sound before le? Often it comes twice: pad · dle."
 },
 {
 "label": "bb",

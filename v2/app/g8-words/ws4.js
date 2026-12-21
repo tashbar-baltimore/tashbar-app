@@ -9,6 +9,7 @@ scene: { pic: '/pics/ws6-sc-headline.webp', alt: 'The newsroom: five blank headl
  places: [ { x: 52, y: 5, w: 14, h: 12, top: true }, { x: 67, y: 5, w: 14, h: 12, top: true }, { x: 82, y: 5, w: 14, h: 12, top: true } ],
  at: { x: 64, y: 20, w: 28 },
  grows: { pieces: ['/pics/ws6-cut-paper.webp'], size: 6, n: 12, path: [[8,93],[55,93],0] } },
+shufPicks: true,
 guide: '/pics/guide-m68-gavriel-talk.webp',
 cast: [ { name: 'Eli', pic: '/pics/ws6-cast-eli.webp' } ],
 id: 'g8-ws4', skill: 'I can spell the words in test directions.', builds: 'Unit 3: phys, astr and cycl', teams: 'ize|ate|ify',
@@ -53,7 +54,7 @@ par: { who: 'Eli', pic: '/pics/ws6-sc-headline.webp', alt: 'The newsroom: five b
  text: 'Mr. Gross gave us a long assignment. First, sumarize the article. Next, identafy the main idea. Then evaluat the facts. Last, justafy your answer. He said to organise our notes. He will demonstrait how to do it on Monday.',
  fix: [['sumarize', 'summarize'], ['identafy', 'identify'], ['evaluat', 'evaluate'], ['justafy', 'justify'], ['organise', 'organize'], ['demonstrait', 'demonstrate']] },
 oops: { say: 'Yoni spelled clarify as clarafy. Why is it wrong?', pic: '/pics/ws6-cast-yoni.webp', alt: 'Yoni',
- wrote: 'Please <b>clarafy</b> the question.', opts: ['Inside is clear: clar, then ify.', 'Clarify ends in ate.', 'Clarify starts with k.'], right: 0, n: 'ify',
+ wrote: 'Please <b>clarafy</b> the question.', opts: ['Inside is clear: clar, then ify.', 'Inside is clara: clara + fy.', 'It ends in ize: clarize.'], right: 0, n: 'ify',
  why: 'clar + i + fy: <b>clarify</b>.', pay: 'Clear: clar + ify!', w: 'clarify' },
 done: { say: 'I can spell the words in test directions!', pic: '/pics/ws6-sc-headline.webp', alt: 'The newsroom: five blank headline strips on a cork board', home: 'Read the directions on a page of homework. Find one of these words.' }
 });

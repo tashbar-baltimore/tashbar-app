@@ -27,7 +27,7 @@ U[15] = dict(
  hookb={'kind': 'pick', 'say': 'Which one is spelled right?', 'show': '<p class="spsent">I have five ___.</p>', 'opts': ['pennys', 'pennies'], 'right': 1, 'n': 'pennies',
   'why': 'n comes before the y. Change y to i, add es: <b>pennies</b>.', 'pay': 'Pennies has ies!'},
  teach=[
-  {'label': 'ies', 'title': 'Watch me: <em>city</em> to <em>cities</em>.', 'parts': ['cit', 'ies'], 'notes': ['city: take off the y. cit.', 't is not a vowel. Put ies.'], 'end': 'Not a vowel before y: ies.'},
+  {'label': 'ies', 'title': '<em>city</em> to <em>cities</em>.', 'parts': ['cit', 'ies'], 'notes': ['city: take off the y. cit.', 't is not a vowel. Put ies.'], 'end': 'Not a vowel before y: ies.'},
   {'label': 's', 'title': 'Now <em>toy</em> to <em>toys</em>.', 'parts': ['toy', 's'], 'notes': ['toy: o is a vowel. Keep the y.', 'Add s.'], 'end': 'A vowel before y: just s.'},
   {'label': 'ies2', 'title': 'Now <em>pony</em> to <em>ponies</em>.', 'parts': ['pon', 'ies'], 'notes': ['pony: take off the y. pon.', 'n is not a vowel. Put ies.'], 'end': 'Ponies.'}],
  who={'kind': 'who', 'say': 'How do you spell "donkeys"? Who\'s right?', 'show': '<p class="spsent">The ___ carry bags.</p>',
@@ -70,7 +70,7 @@ U[16] = dict(
  hookb={'kind': 'pick', 'say': 'Which one is spelled right?', 'show': '<p class="spsent">He ___ over the rope.</p>', 'opts': ['jumpt', 'jumped'], 'right': 1, 'n': 'jumped',
   'why': 'It sounds like t, but it is spelled <b>ed</b>: jump + ed.', 'pay': 'Jumped ends with ed!'},
  teach=[
-  {'label': 't', 'title': 'Watch me: <em>help</em> + ed.', 'parts': ['help', 'ed'], 'notes': ['help.', 'Add ed. It sounds like t.'], 'end': 'Sounds like t, spelled ed.'},
+  {'label': 't', 'title': '<em>help</em> + ed.', 'parts': ['help', 'ed'], 'notes': ['help.', 'Add ed. It sounds like t.'], 'end': 'Sounds like t, spelled ed.'},
   {'label': 'd', 'title': 'Now <em>pull</em> + ed.', 'parts': ['pull', 'ed'], 'notes': ['pull.', 'Add ed. It sounds like d.'], 'end': 'Sounds like d, spelled ed.'},
   {'label': 'id', 'title': 'Now <em>rest</em> + ed.', 'parts': ['rest', 'ed'], 'notes': ['rest ends with t.', 'Add ed. It is a new beat: rest-ed.'], 'end': 'After t or d: a new beat.'}],
  who={'kind': 'who', 'say': 'How do you spell "melted"? Who\'s right?', 'show': '<p class="spsent">The ice ___.</p>',
@@ -113,9 +113,9 @@ U[20] = dict(
  hookb={'kind': 'pick', 'say': 'Which one is spelled right?', 'show': '<p class="spsent">Ring the ___.</p>', 'opts': ['door bell', 'doorbell'], 'right': 1, 'n': 'doorbell',
   'why': 'door + bell join into one word, no space: <b>doorbell</b>.', 'pay': 'Doorbell is one word!'},
  teach=[
-  {'label': 'join', 'title': 'Watch me: <em>bed</em> + <em>time</em>.', 'parts': ['bed', 'time'], 'notes': ['bed.', 'time.'], 'end': 'bedtime: the time for bed.'},
+  {'label': 'join', 'title': '<em>bed</em> + <em>time</em>.', 'parts': ['bed', 'time'], 'notes': ['bed.', 'time.'], 'end': 'bedtime: the time for bed.'},
   {'label': 'join2', 'title': 'Now <em>gold</em> + <em>fish</em>.', 'parts': ['gold', 'fish'], 'notes': ['gold.', 'fish.'], 'end': 'goldfish: a gold fish.'},
-  {'label': 'join3', 'title': 'Now <em>air</em> + <em>plane</em>.', 'parts': ['air', 'plane'], 'notes': ['air: spell it like the word air.', 'plane: a_e.'], 'end': 'Spell each word the way it is spelled alone.'}],
+  {'label': 'join3', 'title': 'Now <em>air</em> + <em>plane</em>.', 'parts': ['air', 'plane'], 'notes': ['air: spell it like the word air.', 'plane: a_e.'], 'end': 'Spell each word just as it is.'}],
  who={'kind': 'who', 'say': 'How do you spell "homework"? Who\'s right?', 'show': '<p class="spsent">Do your ___.</p>',
   'opts': [dict(pose('dovid', 'think'), say='homwork'), dict(pose('chaim', 'think'), say='homework')], 'c': 'home work', 'right': 1,
   'why': 'home keeps its e: home + work.', 'pay': 'Chaim kept both words whole!', 'hint': 'Spell home, then work.'},

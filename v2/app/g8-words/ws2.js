@@ -8,6 +8,7 @@ scene: { pic: '/pics/ws6-sc-election.webp', alt: 'A school hallway on election d
  places: [ { x: 51, y: 5, w: 12.5, h: 12, top: true }, { x: 64, y: 5, w: 12.5, h: 12, top: true }, { x: 77, y: 5, w: 12.5, h: 12, top: true }, { x: 91, y: 5, w: 12.5, h: 12, top: true } ],
  at: { x: 82, y: 50, w: 16 },
  grows: { pieces: ['/pics/ws6-cut-poster.webp'], size: 6, n: 12, path: [[6,93],[60,93],0] } },
+shufPicks: true,
 guide: '/pics/guide-m68-gavriel-talk.webp',
 cast: [ { name: 'Yoni', pic: '/pics/ws6-cast-yoni.webp' } ],
 id: 'g8-ws2', skill: 'I can spell words with grad, gress, sequ and secu.', builds: 'Unit 1: ten, tain and ver', teams: 'grad|gress|sequ|secu',
@@ -56,7 +57,7 @@ par: { who: 'Yoni', pic: '/pics/ws6-sc-election.webp', alt: 'A school hallway on
  text: 'The school election is next week. Each boy made a poster. The posters show his progres on the chess team. Benny won three consequtive games. The next step is graduel. First we put the speeches in seqence. The subsecuent vote is on Friday. Mr. Gross said the race is not agressive.',
  fix: [['progres', 'progress'], ['consequtive', 'consecutive'], ['graduel', 'gradual'], ['seqence', 'sequence'], ['subsecuent', 'subsequent'], ['agressive', 'aggressive']] },
 oops: { say: 'Gavriel spelled sequel as secuel. Why is it wrong?', pic: '/pics/ws6-cast-gavriel.webp', alt: 'Gavriel',
- wrote: 'The second book is a <b>secuel</b>.', opts: ['You hear kw, so write qu.', 'Sequel ends in al.', 'Sequel starts with c.'], right: 0, n: 'qu',
+ wrote: 'The second book is a <b>secuel</b>.', opts: ['You hear kw, so write qu.', 'You hear k-yoo, so write secu.', 'You hear kw, so write cw.'], right: 0, n: 'qu',
  why: 'se + quel: <b>sequel</b>.', pay: 'kw is qu!', w: 'sequel' },
 done: { say: 'I can spell grad, gress, sequ, secu words!', pic: '/pics/ws6-sc-election.webp', alt: 'A school hallway on election day: four blank posters and a ballot box', home: 'Tell the sequence of your morning: first, next, last.' }
 });

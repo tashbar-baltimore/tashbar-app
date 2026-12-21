@@ -3,8 +3,12 @@ Run: python3 docs/v2-all/pieces/ws3-units/mk.py [emit]"""
 import json, os, sys, glob, re, subprocess
 H = os.path.dirname(os.path.abspath(__file__)); REPO = os.path.abspath(os.path.join(H, '../../../..'))
 U = {}
-for f in sorted(glob.glob(os.path.join(H, 'u*.py'))):
+for f in sorted(glob.glob(os.path.join(H, 'u[0-9]*.py'))):
     g = {}; exec(open(f).read(), g); U.update(g['U'])
+g = {}; exec(open(os.path.join(H, 'retry.py')).read(), g)
+for n, lines in g['RT'].items():
+    assert len(lines) == len(U[n]['groups']), n
+    for gr, t in zip(U[n]['groups'], lines): gr['reTry'] = t
 prog = json.load(open(os.path.join(REPO, 'docs/v2-all/program/program.json')))
 rows = {r['code']: r for r in prog['subjects'][0]['grades']['3']}
 out = {}

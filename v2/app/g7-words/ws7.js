@@ -9,6 +9,7 @@ scene: { pic: '/pics/ws6-sc-archive.webp', alt: 'The archive: two boys with flas
  at: { x: 50, y: 90, w: 30 },
  grows: { pieces: ['/pics/ws6-cut-card.webp'], size: 6, n: 12, path: [[26,94],[74,94],0] } },
 cast: [ { name: 'Akiva', pic: '/pics/ws6-cast-akiva.webp' } ],
+shufPicks: true,
 guide: '/pics/guide-m68-gavriel-talk.webp',
 id: 'g7-ws7', skill: 'I can spell a vowel that changes in a family.', builds: 'Unit 6: silent letters in word families', teams: 'tion|sion|al|ity',
 say: { national: 'national: nation', sanity: 'sanity: sane', natural: 'natural: nature', gratitude: 'gratitude: grateful',
@@ -45,11 +46,11 @@ who: { kind: 'who', say: 'Who spelled the missing word right?', show: '<p class=
  opts: [ { name: 'Eli', pic: '/pics/ws6-cast-eli.webp', say: 'decision' }, { name: 'Benny', pic: '/pics/ws6-cast-benny.webp', say: 'desision' } ], right: 0, c: 'decishun',
  why: 'Think of decide: d, e, c, i. <b>decision</b>.', pay: 'Eli thought of decide!', hint: 'Think of decide.' },
 we3: { w: 'athletic', hint: 'Think of athlete. Then add ic.' },
-par: { who: 'Yaakov', pic: '/pics/ws6-sc-archive.webp', alt: 'The archive: two boys with flashlights by a cork board with four blank cards',
+par: { who: 'Yaakov', pic: '/pics/baseball-home-plate-chalk-lines.webp', alt: 'Home plate on a ball field, with white chalk lines on the dirt',
  text: 'Our team was in a big compitition. Every boy was athlatic and fast. Benny has a natral swing. The coach gave a clear defenition of each rule. His desision was fair. We felt real gratatude to him.',
  fix: [['compitition', 'competition'], ['athlatic', 'athletic'], ['natral', 'natural'], ['defenition', 'definition'], ['desision', 'decision'], ['gratatude', 'gratitude']] },
 oops: { say: 'Yoni spelled criminal as cruminal. Why is it wrong?', pic: '/pics/ws6-cast-yoni.webp', alt: 'Yoni',
- wrote: 'The police caught the <b>cruminal</b>.', opts: ['Think of crime: it has an i. criminal.', 'Criminal starts with k.', 'Criminal ends in ul.'], right: 0, n: 'i',
+ wrote: 'The police caught the <b>cruminal</b>.', opts: ['Think of crime: it has an i. criminal.', 'Think of cruel: it has a u.', 'Think of crumb: it has a u.'], right: 0, n: 'i',
  why: 'crime, criminal: the i stays. <b>criminal</b>.', pay: 'The i stays!', w: 'criminal' },
 done: { say: 'I can spell vowels that change!', pic: '/pics/ws6-sc-archive.webp', alt: 'The archive: two boys with flashlights by a cork board with four blank cards', home: 'Say wise and wisdom. Spell both. Which letter stays?' }
 });

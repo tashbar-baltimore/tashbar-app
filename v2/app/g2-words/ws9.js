@@ -4,7 +4,7 @@
 WSU({
 "id": "g2-ws9",
 "skill": "I can spell words with ch, tch, sh, th, ph, ng and wh.",
-"builds": "Unit 3: two letters side by side (blends)",
+"builds": "Unit 3: blends, two sounds side by side",
 "groups": [
 {
 "bin": "sh, ch, tch",
@@ -156,7 +156,7 @@ WSU({
 {"text": "I like <b>chips</b>.", "pic": "/pics/px-chips-bowl.webp", "alt": "Ridged potato chips in a white bowl, on a white background"},
 {"text": "The <b>phone</b> rang.", "pic": "/pics/ws-w-phone.webp", "alt": "An old-style home telephone"}
 ],
-"point": "In <b>chips</b>, c and h make one sound. In <b>phone</b>, p and h make the sound /f/."
+"point": "In <b>chips</b>, c and h make one sound. In <b>phone</b>, p and h make the sound f."
 },
 "hookb": {
 "kind": "pick",
@@ -181,9 +181,9 @@ WSU({
 "n"
 ],
 "notes": [
-"/th/. Two letters, one sound. Write <b>th</b>.",
+"th. Two letters, one sound. Write <b>th</b>.",
 "Short i. Write <b>i</b>.",
-"/n/. Write <b>n</b>."
+"n. Write <b>n</b>."
 ],
 "end": "The th is a team: thin."
 },
@@ -196,11 +196,11 @@ WSU({
 "tch"
 ],
 "notes": [
-"/k/. Write <b>c</b>.",
+"k. Write <b>c</b>.",
 "Short a. Write <b>a</b>.",
-"Short vowel, then /ch/ at the end? Often <b>tch</b>."
+"Short a, e, i, o or u, then ch at the end? Often <b>tch</b>."
 ],
-"end": "After a short vowel, /ch/ is often tch: catch. (much, rich: ch.)"
+"end": "After short a, e, i, o or u, ch is often tch: catch. (much, rich: ch.)"
 },
 {
 "label": "ph, ng",
@@ -212,12 +212,12 @@ WSU({
 "e"
 ],
 "notes": [
-"/f/. Here, <b>ph</b> says /f/.",
+"f. Here, <b>ph</b> says f.",
 "Long o. Write <b>o</b>.",
-"/n/. Write <b>n</b>.",
+"n. Write <b>n</b>.",
 "Add a silent <b>e</b>. It makes o say its name."
 ],
-"end": "The ph says /f/: phone."
+"end": "The ph says f: phone."
 }
 ],
 "who": {
@@ -238,9 +238,9 @@ WSU({
 ],
 "c": "kach",
 "right": 0,
-"why": "After short a, /ch/ at the end is <b>tch</b>. <b>catch</b>.",
+"why": "After short a, ch at the end is <b>tch</b>. <b>catch</b>.",
 "pay": "Chaim used the tch rule!",
-"hint": "Short vowel, then /ch/: often tch."
+"hint": "Short a, e, i, o or u, then ch: often tch."
 },
 "we3": {
 "w": "bring",
@@ -284,13 +284,13 @@ WSU({
 "alt": "Avi",
 "wrote": "Ring me on your <b>fone</b>.",
 "opts": [
-"In phone, ph says /f/.",
+"In phone, ph says f.",
 "He left out the e at the end.",
 "Phone needs two n's."
 ],
 "right": 0,
 "n": "ph",
-"why": "In <b>phone</b>, the /f/ sound is spelled <b>ph</b>.",
+"why": "In <b>phone</b>, the f sound is spelled <b>ph</b>.",
 "pay": "Phone has ph!",
 "w": "phone"
 },
