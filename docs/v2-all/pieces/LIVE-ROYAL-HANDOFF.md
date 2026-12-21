@@ -6,6 +6,10 @@
 
 ## HANDOFF (newest first)
 
+### 2026-12-21 15:20 UTC
+- Fresh review (sonnet helper, did not build it): staff 4, parent 3, words 4, looks 4, behaviour 4, house rules 3; 0 wrong. Its false line ("His Morning Door shows his own work") fixed; "Open Boys' Levels"; a parent is told his teacher adds the class. Settled re-shots of the parent path and the new boy at both sizes: done (a tap skips the parent's walk).
+- Pull request https://github.com/tashbar-baltimore/tashbar-app/pull/1533 (only v2/ and art/); #1524 and #1526 told. Next: when its `test` check passes on the newest commit, post `RULES KEPT FOR 2.0 — ...` on #1533; after v2-gate puts it live, sign in on https://tashbar-learning-v2.web.app with a test staff code and tell LIVE-STAFF.
+
 ### 2026-12-21 14:45 UTC
 **Done**
 - #1526 (with #1524 under it) combined on `claude/vibrant-davinci-5bcyjq` and main merged in (clean). Checks pass: `v2/tests/royal-sound.js`, `v2/tests/royal-today.js`, `tests/lib/v2check.js`, `tests/lib/v2signup.js` (14), `tests/lib/v2give.js` (12); `node v2/build.js` builds.
