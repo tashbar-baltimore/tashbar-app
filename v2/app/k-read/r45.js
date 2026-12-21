@@ -7,5 +7,5 @@ known: ["s","a","t","p","i","n","m","d","g","o","c","k","e","u","r","h","b","f",
 story: [["Eli can dig.","digging"],["He sees a bug.","bug"],["Eli has a jar.","jar"],["We see a web.","web"],["The hen sat.","hen"],["We see eggs.","eggs"]],
 today: "Today: another <em>story</em>.", todayPic: ["He sees a bug.","bug"],
 warm: function () { return __KR.build(); },
-done: { say: "I read two stories!", home: "Tell Abba the story of the jar." }
+done: { say: "I read two stories!", home: "Tell Abba about Eli and the bug." }
 });

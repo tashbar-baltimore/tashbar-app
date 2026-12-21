@@ -1,0 +1,66 @@
+{
+ "reviewer": "fresh reviewer 6",
+ "date": "2026-12-21",
+ "looked": "v2/dist k-read r4 r12 r19 r30 r41 r45 played in Chromium: every screen at 1366x768 (hook, warm-up, watch me with all steps shown for r12 and r45, together x2, practice before and after 4 right answers, check, done), r4 and r45 also at 390x844, and r45's 4-word 'make the sentence' item; lesson data rN.js and kr-unit.js (MIX, TEACH, WE, letterSort, hearSort, sentOrder, storyOrder, storyPic, read, build).",
+ "scores": {
+  "r4": {
+   "correct": 5,
+   "words": 1,
+   "feel": 3,
+   "pair": 4,
+   "fit": 4,
+   "notes": "Keys right (s: sock snake; m: milk mop mailbox mouse; n: net). Grower now works: a row of 4 apples along the table edge after 4 right, plain at 1366 and on the phone. Words 1: 'Like sun, moon or nest? Put each one there.' (we9 and the 3-pile items) never says 'starts like'; also 'Does it start like sun or like moon? Put each one there.' mixes 'it' and 'each one'. Under 4 for feel: all 6 practice items are only s/m/n (sun-or-moon twice in a row: we1 and Try it 1 are the same sort), the middle plate sits empty in every 2-pile sort, and the warm-up 'boat' card is a sailboat (2 claps if he names it). To reach 4: 'Does it start like sun, moon or nest? Put each picture on its plate.', add 2-3 more sounds (t, p, b), use the middle plate."
+  },
+  "r12": {
+   "correct": 5,
+   "words": 1,
+   "feel": 3,
+   "pair": 4,
+   "fit": 4,
+   "notes": "Keys right (milk mop map mouse to m; iguana inchworm to i; penguin pear to p). Teach 'It says mmm, like moon' with map is clear. Apples grow, easy to see. Words 1: practice item 3 is letterSort: 'Which picture starts with this letter? Put it there.' There are 4 letter cards and 2 letters, so 'this letter' points at nothing, and he moves letters, not pictures. Under 4 for feel: a card-to-plate sort on every screen; the watch-me runs beside the scene, not on it; iguana and inchworm are names a K boy may not have (lizard, worm). To reach 4: 'Put each letter on the picture that starts with its sound.', swap iguana/inchworm for igloo-type everyday words, and let the teach put m on a plate in the scene."
+  },
+  "r19": {
+   "correct": 5,
+   "words": 1,
+   "feel": 3,
+   "pair": 4,
+   "fit": 3,
+   "notes": "Keys right (kettle key to k; olive otter to o; c kept out of every k sort). Pitas grow, but they stack at the far left behind the boy and the counter edge, so they are easier to miss than the apples. Words 1: same letterSort line, 'Which picture starts with this letter? Put it there.' Fit 3: it comes right after K-R18 (c for cat) and never says that k and c make the same sound; a boy who just put car on c is not told why kite goes on k. To reach 4: one watch-me step 'kite and cat start the same. Kite uses this letter.' and move the pita stack to the open counter."
+  },
+  "r30": {
+   "correct": 5,
+   "words": 1,
+   "feel": 2,
+   "pair": 3,
+   "fit": 4,
+   "notes": "Keys right (y to yarn; yam yap yum read; y vs v/g/j shapes). Pitas grow. Words 1: 'Which picture starts with this letter? Put it there.' (we1 and Try it 1) and 'Read each word. Tap a card to hear it. Put it on its word.' (three steps; 'it' is an ear card that looks the same as the other two). Feel 2: y has only one picture (yarn), so every letter item is y onto the same yarn picture that he just saw in the teach; the read items are three identical ear cards; yarn card has a white square around it on the tray. yap and yip are not words a 5-year-old knows. No game half: a 12-item ladder (Level 1-3 x 4), not the 18 the docs name. To reach 4: get yo-yo/yak art cleared, words yes yum yam only, show the picture of the word on the card."
+  },
+  "r41": {
+   "correct": 5,
+   "words": 3,
+   "feel": 3,
+   "pair": 3,
+   "fit": 3,
+   "notes": "Keys right (we see ducks, I like fish, we like cats, the hen sat). Best scene use: the words go on the hanging sukkah boards and pomegranates grow along the top beam, very plain to see. Words 3: lines are short, but 'Read each word. Tap a card to hear it. Put it on its word.' (practice item 4) is unclear, and the teach says 'It starts with a big letter. It ends with a dot.' while every word card has no big letter and no dot. Feel 3: the spoken sentence and the picture give the answer, so the order task is solved by ear; 'I' keeps its capital and is always first; sentPic is solved from the last word. Fit 3: no warm-up screen at all (no review of K-R40). No game half; 12 items, not 18. To reach 4: add a warm-up, do not speak the sentence before he builds it (speak it as the reward), and give sentPic two sentences that end the same."
+  },
+  "r45": {
+   "correct": 5,
+   "words": 2,
+   "feel": 2,
+   "pair": 3,
+   "fit": 4,
+   "notes": "Keys right (sentences to dig/bug/jar/web/hen/eggs pictures). Chicks grow on the barnyard, easy to see at 1366 and phone. Two layout faults: (1) the watch-me (three big sentences with pictures) is 1245px tall at 1366x768, so the third sentence and Next are below the fold; (2) the 4-word item 'He sees a bug.' has 4 slots but the barn has 3 places, so the slots fall off the scene into a 2x2 grid (1 2 / 3 4) under the cards and Check is off screen; 'Start on the left' is then wrong for 3 and 4. Words 2: 'Tell Abba the story of the jar.' (there is no story of a jar; the story is Eli, a bug, a jar, a web, a hen, eggs), and 'Listen to the story. Then read. Put each picture on its sentence.' is three steps. Feel 2 for the broken screens; also the 'story' is six loose lines. To reach 4: fix both layouts, make the story one thread (Eli digs, finds a bug, puts it in the jar), home line 'Tell Abba what Eli found.'"
+  }
+ },
+ "top_fixes": [
+  "r45: the 4-word sentence item puts its 4 slots off the scene in a 2x2 grid with Check below the fold; give the barn 4 places in one row (or use only 3-word sentences). The r45 watch-me is 1245px tall at 1366x768; show the three sentences smaller or one at a time.",
+  "Rewrite the unclear lines in kr-unit.js: letterSort 'Which picture starts with this letter? Put it there.' -> 'Put each letter on the picture that starts with its sound.'; three() 'Like sun, moon or nest?' -> 'Does it start like sun, moon or nest? Put each picture there.'; read 'Read each word. Tap a card to hear it. Put it on its word.' -> 'Tap the ear. Hear the word. Put the ear on that word.'; r45 home -> 'Tell Abba what Eli found.'",
+  "Growers: now plain to see (apples, pomegranates, chicks); move the r19/r30 pita stack off the far-left edge behind the boy onto the open counter so it is as clear as the others.",
+  "In every 2-pile sort the middle plate/tray sits empty; use the middle place or hide it.",
+  "r41: add a warm-up (review K-R40); stop speaking the sentence before he builds it, or the build is done by ear; the teach line about a big letter and a dot does not match the bare word cards.",
+  "r19: one watch-me step that k makes the same sound as c (kite, cat), since it follows c for cat.",
+  "r4: only s/m/n in all 12 items and the same sun-or-moon sort twice in a row; add more sounds. r30: only one y picture (yarn, with a white box); drop yap/yip.",
+  "No-game lessons (r30, r41, r45) give 12 items (Level 1-3 x 4), not the 18 the K1-MOVE table says; fix the ladder or the docs.",
+  "Phone (390): picture cards are 50px and the speaker button covers about half of each picture; make the speaker smaller or move it."
+ ]
+}

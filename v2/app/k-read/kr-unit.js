@@ -120,7 +120,8 @@
     var L = C.L, KN = C.known || [], W = WORLDS[C.scene];
     if (C.scene && !W) throw new Error('KRU ' + C.id + ': no world ' + C.scene);
     var SCN = W ? { pic: W.pic, alt: W.alt, at: W.at, places: W.places.map(function (q) { return { x: q[0], y: q[1], w: q[2], h: q[3], top: !!q[4] }; }), grows: { pieces: [W.piece], size: W.size || 10, n: 10, path: W.path } } : null;
-    var on = function (it) { if (!SCN) return it; if (it.kind === 'sort') it.places = it.bins.length === 2 ? [SCN.places[0], SCN.places[2]] : SCN.places.slice(0, it.bins.length); if (it.kind === 'spell') { it.at = SCN.at; it.act = true; } return it; };
+    var on = function (it) { if (!SCN) return it; if (it.kind === 'sort') it.places = it.bins.length === 2 ? [SCN.places[0], SCN.places[2]] : it.bins.length <= SCN.places.length ? SCN.places.slice(0, it.bins.length) : (function (n, a, b) {   /* more cards than the world's places (a 4-word sentence, review 6): n places spread across the same band */
+        var L0 = a.x - a.w / 2, R0 = b.x + b.w / 2, w = (R0 - L0) / n; return Array.apply(null, Array(n)).map(function (_, i) { return { x: L0 + w * (i + .5), y: a.y, w: w - 1.5, h: a.h, top: a.top }; }); })(it.bins.length, SCN.places[0], SCN.places[SCN.places.length - 1]); if (it.kind === 'spell') { it.at = SCN.at; it.act = true; } return it; };
     /* the other sounds of a sort or a find: the letters taught before, then any (never the same sound) */
     var ok2 = function (x) { return KEY[x] && FIRST[x] && FIRST[x].length >= 2; };   /* a pile needs its key picture and two pictures */
     var same = function (a, b) { return a === b || (a + b === 'ck') || (a + b === 'kc'); };   /* c and k say one sound: never piles or decoys against each other */
@@ -135,7 +136,7 @@
         why: '<b>' + yes.join(', ') + '</b> start like ' + KEY[s] + '.', short: 'Starts like ' + KEY[s], ansText: yes.join(', ') }); };
     var two = function (s, t) { s = s || L; t = t || pick(others(s)); var nk = function (x) { return FIRST[x].filter(function (w) { return w !== KEY[x]; }); }, a = shuffle(nk(s)).slice(0, 2), b = shuffle(nk(t)).slice(0, 2), cs = shuffle(a.map(function (w) { return [w, 0]; }).concat(b.map(function (w) { return [w, 1]; })));
       var lab = function (x) { return '<span class="krbin"><b>' + (NOLET ? '' : x) + '</b><img src="' + PIC[KEY[x]] + '" alt=""></span>'; };
-      return on({ kind: 'sort', say: 'Does it start like ' + KEY[s] + ' or like ' + KEY[t] + '? Put each one there.', bins: [lab(s), lab(t)], cards: cs.map(function (c) { return [card(c[0]), c[1]]; }),
+      return on({ kind: 'sort', say: 'Does it start like ' + KEY[s] + ' or like ' + KEY[t] + '? Put it with that one.', bins: [lab(s), lab(t)], cards: cs.map(function (c) { return [card(c[0]), c[1]]; }),
         why: 'Like ' + KEY[s] + ': <b>' + a.join(', ') + '</b>. Like ' + KEY[t] + ': <b>' + b.join(', ') + '</b>.', short: 'Sort ' + KEY[s] + ' or ' + KEY[t], ansText: a.join(', ') + ' | ' + b.join(', ') }); };
     var letter = function (s) { s = s || L; var nr = (NEAR[s] || 'xzqv').split('').filter(function (c) { return !same(c, s); }), no = shuffle(nr).slice(0, 3), cs = shuffle([s, s, s].concat(no)).map(function (c, i) { return '<span class="krlt" data-k="' + i + '">' + c + '</span>'; });
       return on({ kind: 'findall', say: 'Find this letter. Tap every one.', show: big(s, KEY[s]), cards: cs, find: cs.filter(function (h) { return h.indexOf('>' + s + '<') >= 0; }),
@@ -154,7 +155,7 @@
     var three = function (a, b, c) { var xs = [a, b, c], cs = [];
       xs.forEach(function (x, j) { shuffle(nkey(x)).slice(0, 2).forEach(function (w) { cs.push([w, j]); }); }); cs = shuffle(cs);
       var lab = function (x) { return '<span class="krbin"><b>' + (NOLET ? '' : x) + '</b><img src="' + PIC[KEY[x]] + '" alt=""></span>'; };
-      return on({ kind: 'sort', say: 'Like ' + KEY[a] + ', ' + KEY[b] + ' or ' + KEY[c] + '? Put each one there.', bins: xs.map(lab), cards: cs.map(function (q) { return [card(q[0]), q[1]]; }),
+      return on({ kind: 'sort', say: 'Does it start like ' + KEY[a] + ', ' + KEY[b] + ' or ' + KEY[c] + '? Put it with that one.', bins: xs.map(lab), cards: cs.map(function (q) { return [card(q[0]), q[1]]; }),
         why: xs.map(function (x, j) { return 'Like ' + KEY[x] + ': <b>' + cs.filter(function (q) { return q[1] === j; }).map(function (q) { return q[0]; }).join(', ') + '</b>.'; }).join(' '), short: 'Sort 3 sounds', ansText: xs.join('/') }); };
     /* LETTER piles: pictures go on the letter for their first sound (letters only, no key picture: he must know the sound of the letter) */
     var hearSort = function (s) { s = s || L; var t = pick(others(s)), a = shuffle(nkey(s)).slice(0, 2), b = shuffle(nkey(t)).slice(0, 2), cs = shuffle(a.map(function (w) { return [w, 0]; }).concat(b.map(function (w) { return [w, 1]; })));
@@ -164,7 +165,7 @@
     /* LETTER to its picture: letter cards go on the key picture that starts with their sound */
     var letterSort = function (s) { s = s || L; var t = pick(others(s)), cs = shuffle([[s, 0], [s, 0], [t, 1], [t, 1]]);
       var lab = function (x) { return '<span class="krbin krbig"><img src="' + PIC[KEY[x]] + '" alt=""></span>'; };
-      return on({ kind: 'sort', say: 'Which picture starts with this letter? Put it there.', bins: [lab(s), lab(t)], cards: cs.map(function (c, i) { return [lt(c[0], i), c[1]]; }),
+      return on({ kind: 'sort', say: 'Say it. Put it on its first letter.', bins: [lab(s), lab(t)], cards: cs.map(function (c, i) { return [lt(c[0], i), c[1]]; }),
         why: 'This letter starts ' + KEY[s] + '. That one starts ' + KEY[t] + '.', short: 'Letters to ' + KEY[s] + ', ' + KEY[t], ansText: s + ' ' + t }); };
     /* SHAPE: the new letter and a look-alike, each card on its own letter */
     var shapeSort = function (s) { s = s || L; var d = pick((NEAR[s] || 'xzqv').split('').filter(function (c) { return !same(c, s); })), cs = shuffle([[s, 0], [s, 0], [s, 0], [d, 1], [d, 1]]);
@@ -308,7 +309,7 @@
     var ear = function (w) { return '<span class="krpc krau" data-w="' + w + '"><span class="krear">👂</span><span class="krspk" role="button" aria-label="Hear it" data-krsay="' + w + '">🔊</span></span>'; };
     /* READ (blend): three words written on the scene; he hears each card and puts it on the word it says, so he must sound out each written word */
     var read = function () { var ws = shuffle(C.words).slice(0, 3);
-      return on({ kind: 'sort', say: 'Read each word. Tap a card to hear it. Put it on its word.', bins: ws.map(function (w) { return '<b class="krwd">' + w + '</b>'; }), cards: shuffle(ws.map(function (w, i) { return [ear(w), i]; })),
+      return on({ kind: 'sort', say: 'Tap a card to hear it. Put it on that word.', bins: ws.map(function (w) { return '<b class="krwd">' + w + '</b>'; }), cards: shuffle(ws.map(function (w, i) { return [ear(w), i]; })),
         why: ws.map(function (w) { return '<b>' + w + '</b>'; }).join(', ') + '.', short: 'Read ' + ws.join(', '), ansText: ws.join(', ') }); };
     /* COUNT the sounds: each word he hears goes on 2 boxes or 3 boxes */
     var TWO = ['at', 'in', 'it', 'an', 'am'];
