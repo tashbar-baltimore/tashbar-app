@@ -48,3 +48,7 @@ Only approved lessons pay (`v2bApproved_`, from `LESSONS.json`); only known 2.0 
 4. **The new money system** (HoS: the store, the canteen and the staff sign-out sheets): spending from the 2.0 ledger. Today a 2.0 student's Store, Canteen and Locked prizes rooms still call 1.0's store, which does not know him.
 5. ~~A parent sees his son's 2.0 money~~ BUILT 2026-12-21: `v2MoneySons` (a parent's own sons only), shown under "Your sons" in the Parent Clubhouse's sign-up room (not yet looked at in the preview: the preview parent has no son until one is signed up). Never on staff screens (CLAUDE.md: no money on staff or admin screens).
 6. **Writing** (`v2/app/writing/index.html`, its own player) shows the 2.0 lesson rates (2026-12-21) but is a preview only: it is paid when it moves onto the shared stage.
+
+## Fresh review (2026-12-21) and what was fixed
+- Fixed: the pass is timed over the whole lesson (first opened, 3 real answers), so a reload near the end loses nothing; "10 in a row" counts only newly paid items (reopening cannot farm it); the jar takes back cents from a game round the server never saw; at most 60 game levels kept per boy; a game round's count is capped at 1000.
+- Still open (small): a lesson save that fails for a reason other than the network is retried at the next save, without end; each save reads the boy's ledger (fine at school size; an index if it grows); a pass needs real answers and 3 minutes, but a boy who taps the check without reading can still pass it (the check itself is the guard).
