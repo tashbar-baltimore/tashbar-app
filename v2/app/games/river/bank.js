@@ -553,6 +553,16 @@
         { x: Dn(Math.round((r - o) * 10) / 10, 1), slip: 'count', why: Math.round(a * 10) + ' × ' + w + ' = ' + n + ' tenths.' }],
         why: a + ' × ' + w + ' = ' + r + '.' });
     });
+    /* (b3) review 8: the rope is the model. 0.4 × 3 is 3 jumps of 0.4 on a rope cut in tenths */
+    [[0.4, 3], [0.3, 4], [0.6, 2], [0.2, 5], [0.7, 2], [0.5, 3], [0.3, 6], [0.4, 4]].forEach(function (x, i) {
+      var a = x[0], w = x[1], k = Math.round(a * 10), r = k * w / 10, jumps = [];
+      for (var j = 1; j <= Math.min(w, 3); j++) jumps.push(String(k * j / 10));
+      push(W9, { kind: 'spot', h: 1, t: 'Steer to ' + a + ' × ' + w + '.', say: 'Steer to ' + say(Dn(a)) + ' times ' + w + '.', line: { lo: [0, 1], hi: [2, 1], tick: [1, 10], marks: [N(0, 1, 'd', 0), N(1, 1, 'd', 0), N(2, 1, 'd', 0)] }, right: Dn(r), cands: [
+        { x: Dn((k + w) / 10), slip: 'add', why: 'Times, not plus: ' + w + ' jumps of ' + a + '.' },
+        { x: Dn(k * (w + (i % 2 ? 1 : -1)) / 10), slip: 'count', why: 'That is ' + (w + (i % 2 ? 1 : -1)) + ' jumps. Make ' + w + '.' },
+        { x: Dn(k * (w - (i % 2 ? 1 : -1)) / 10), slip: 'count', why: 'That is ' + (w - (i % 2 ? 1 : -1)) + ' jumps. Make ' + w + '.' }],
+        why: w + ' jumps of ' + a + ': ' + jumps.join(', ') + (w > 3 ? ' … ' + r : '') + '.' });
+    });
     /* (c) the head-on mistake: decimal times decimal: count the places in BOTH */
     [[1.5, 0.3], [2.4, 0.2], [1.2, 0.4], [3.5, 0.2], [0.8, 0.6], [1.6, 0.3], [2.5, 0.5], [0.7, 0.5]].forEach(function (x) {
       var a = x[0], b = x[1], n = Math.round(a * 10) * Math.round(b * 10), r = n / 100;
@@ -633,9 +643,19 @@
     [[1, 2], [3, 5], [1, 4], [2, 5], [3, 4], [4, 5], [1, 5], [7, 10], [3, 10], [9, 10], [3, 20], [9, 20]].forEach(function (f, i) {
       var a = f[0], b = f[1], v = a / b, glue = Number(a + '' + b) / 100, o = i % 2 ? 0.1 : -0.1, k = 100 / b;
       push(W11, { kind: 'spot', h: 1, t: 'Steer to ' + a + '/' + b + '.', say: 'Steer to ' + say(N(a, b)) + ' on the percent rope.', line: PROPE, right: P(v), cands: [
-        { x: P(v + o), slip: 'count', why: a + '/' + b + ' = ' + (a * k) + '/100 = ' + pct(v) + '%.' },
-        { x: P(v - o), slip: 'count', why: a + '/' + b + ' = ' + (a * k) + '/100 = ' + pct(v) + '%.' }],
+        { x: P(v + [0.1, 0.1, -0.1][i % 3]), slip: 'count', why: 'That is ' + pct(v + [0.1, 0.1, -0.1][i % 3]) + '%. ' + a + '/' + b + ' = ' + (a * k) + '/100.' },
+        { x: P(v + [-0.1, 0.2, -0.2][i % 3]), slip: 'count', why: 'That is ' + pct(v + [-0.1, 0.2, -0.2][i % 3]) + '%. ' + a + '/' + b + ' = ' + (a * k) + '/100.' },
+        { x: P(v - [0.1, 0.1, -0.1][i % 3]), slip: 'count', why: 'That is ' + pct(v - [0.1, 0.1, -0.1][i % 3]) + '%. ' + a + '/' + b + ' = ' + (a * k) + '/100.' }],
         why: a + '/' + b + ' = ' + (a * k) + '/100 = ' + pct(v) + '%.' });
+    });
+    /* (a2) review 8: a decimal on the percent rope */
+    [0.35, 0.6, 0.45, 0.8, 0.15, 0.7, 0.25, 0.55].forEach(function (x, i) {
+      var oo = [[0.1, -0.1], [0.1, 0.2], [-0.1, -0.2]][i % 3];
+      push(W11, { kind: 'spot', h: 1, t: 'Steer to ' + x + '.', say: 'Steer to ' + say(Dn(x)) + ' on the percent rope.', line: PROPE, right: P(x), cands: [
+        { x: P(x + oo[0]), slip: 'count', why: 'That is ' + pct(x + oo[0]) + '%. ' + x + ' = ' + pct(x) + '%.' },
+        { x: P(x + oo[1]), slip: 'count', why: 'That is ' + pct(x + oo[1]) + '%. ' + x + ' = ' + pct(x) + '%.' },
+        { x: P(x - oo[0]), slip: 'count', why: 'That is ' + pct(x - oo[0]) + '%. ' + x + ' = ' + pct(x) + '%.' }],
+        why: x + ' = ' + Math.round(x * 100) + ' hundredths = ' + pct(x) + '%.' });
     });
     /* (b) a decimal as a percent: move the point 2 places right */
     [0.4, 0.35, 0.07, 0.6, 0.25, 0.9, 0.05, 0.72, 0.3, 0.08].forEach(function (x) {
