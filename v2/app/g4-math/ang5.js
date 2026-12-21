@@ -159,7 +159,7 @@
     var steps = [{ floor: 0, ray: 30, line: 'First look: is it smaller than a square corner?' }, { floor: 0, ray: 30, line: 'Yes. So it is less than 90.' },
       { floor: 0, ray: 30, line: 'The rows say 30 and 150. Less than 90? <b>30°</b>.', cap: '30°' }, { floor: 180, ray: 30, line: 'This one is wider than a square corner.' },
       { floor: 180, ray: 30, line: 'The rows say 30 and 150. More than 90? <b>150°</b>.', cap: '150°' }], k = 0;
-    PV.show(sc, STAGE.say('Let\'s see it <em>another way</em>: the square corner first.') + '<ol class="demo" id="dmo"></ol>');
+    PV.show(sc, STAGE.say('<em>Another way</em>: the square corner first.') + '<ol class="demo" id="dmo"></ol>');
     var one = function () { var s = steps[k++]; prot(s); $('#dmo').insertAdjacentHTML('beforeend', '<li>' + s.line + '</li>'); STAGE.speak(s.line);
       if (k < steps.length) PV.next('Next', one); else PV.next('Try again', function () { PV.ask(sc, I.measure(), 'learn', function () { back(); }); }); };
     one();

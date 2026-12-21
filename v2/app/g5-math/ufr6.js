@@ -25,6 +25,8 @@
   var PAIRS = [[2, 3], [2, 4], [2, 6], [3, 4], [3, 6], [4, 6], [4, 8], [2, 5], [5, 10], [3, 9], [3, 5], [4, 12], [2, 8], [6, 8]];
   var pair = function () { var p = PV.pick(PAIRS); return R(0, 1) ? p : [p[1], p[0]]; };
   var $ = function (s) { return document.querySelector(s); }, $$ = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
+  /* never the same question twice in a row (MISTAKES M3f): a maker runs again until its question differs from the last one */
+  var LAST = '', nodup = function (mk) { return function () { var it, k = 0; do { it = mk.apply(null, arguments); k++; } while (it.short === LAST && k < 20); LAST = it.short; return it; }; };
   var tell = function (t) { return '<div class="tstory">' + t + '</div>'; };
   var PL = { 2: 'half', 3: 'third', 4: 'fourth', 5: 'fifth', 6: 'sixth', 8: 'eighth', 9: 'ninth', 10: 'tenth', 12: 'twelfth' };
   var JUICE = '#7b2d8e', JUICE2 = '#c08ad6', OUT = 'repeating-linear-gradient(45deg,#c08ad6 0 8px,#fff 8px 14px)';
@@ -99,6 +101,7 @@
     return { kind: 'who', say: F(1, b) + ' + ' + F(1, d) + ' = ? Who\'s right?', show: B(F(1, b) + ' + ' + F(1, d)), sceneHtml: function () { counter(1, b, 1, d, 1, 0, false, ''); return $('#pvspots').innerHTML; },
       opts: [{ name: 'Avi', say: F(2, b + d) + ': I added the tops and the bottoms.', pic: PIC.avi }, { name: 'Chaim', say: F(n, L) + ': ' + F(1, b) + ' is ' + F(A, L) + ', and ' + F(A, L) + ' + ' + F(1, d) + ' = ' + F(n, L) + '.', pic: PIC.chaim }, { name: 'Eli', say: F(2, d) + ': 1 + 1 = 2 parts.', pic: PIC.eli }], right: 1, n: 'Chaim',
       short: F(1, b) + ' + ' + F(1, d) + ' who', why: F(1, b) + ' = ' + F(A, L) + '. ' + F(A, L) + ' + ' + F(1, d) + ' = <b>' + F(n, L) + '</b>. Avi added the bottoms. Eli did not change the ' + F(1, b) + '.', pay: 'Chaim made the parts the same!' }; };
+  pour = nodup(pour);
   var LEVELS = [
     { name: 'Pour together', n: 2, gen: function (k) { return [function () { return pour('+'); }, function () { return pour('-'); }][k](); } },
     { name: 'Stories', n: 2, gen: function (k) { return [function () { return pour('story'); }, function () { return pour('+'); }][k](); } },
