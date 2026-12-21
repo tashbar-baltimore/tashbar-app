@@ -28,6 +28,7 @@
     '.mw-box{position:absolute;box-sizing:border-box;border:3px solid rgba(70,40,15,.85);background:rgba(255,240,210,.55);border-radius:6px;padding:0;pointer-events:none}' +
     '.mw-box.tap{pointer-events:auto;cursor:pointer}.mw-box.tap:hover{box-shadow:inset 0 0 0 4px #ffd23f}.mw-box img{width:78%;height:78%;object-fit:contain;filter:drop-shadow(0 2px 2px rgba(0,0,0,.35))}' +
     '.mw-box.on{box-shadow:inset 0 0 0 5px #ffd23f}.mw-box.bad{box-shadow:inset 0 0 0 5px #f08080}' +
+    '.mw-sign{position:absolute;transform:translate(-50%,-50%);aspect-ratio:1}.mw-sign svg,.mw-dots svg{width:100%;height:100%;display:block;overflow:visible;filter:drop-shadow(0 4px 6px rgba(0,0,0,.35))}.mw-sign.tap{cursor:pointer}.mw-sign.on{outline:4px solid #ffd23f;border-radius:12px}.mw-dots{position:absolute;transform:translate(-50%,-50%);aspect-ratio:100/60}' +
     '.mw-tray{position:absolute;left:5%;top:80%;width:90%;height:16%;border-radius:14px;background:rgba(60,35,15,.45);box-shadow:inset 0 3px 8px rgba(0,0,0,.4)}' +
     '.mw-tag{position:absolute;transform:translate(-50%,-50%);font:900 clamp(11px,1.6vw,18px)/1.2 system-ui,sans-serif;color:#fff;background:rgba(60,40,20,.8);border-radius:8px;padding:1px 8px;pointer-events:none;white-space:nowrap}' +
     '.mw-nums{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px 0}.mw-nums .key{min-width:58px;min-height:58px;font-size:28px}';
@@ -118,6 +119,77 @@
       $('#mwok').onclick = function () { if (!tray.length) { PV.info('Pay some coins first.'); return; } var sum = tray.reduce(function (a, b) { return a + b; }, 0); finish(sum === price, sum, $('#mwok'), it.why); };
       draw(); };
     it.auto = function (wrong) { var left = price + (wrong ? 1 : 0); use.forEach(function (v) { while (left >= v) { $('[data-mp="' + v + '"]').click(); left -= v; } }); $('#mwok').click(); };
+    return it; };
+  /* ---- signs: shapes on wooden signs (the sign-maker's stall) ---- */
+  M.SH = { tri: [3, 'triangle'], tri2: [3, 'triangle'], sq: [4, 'square'], rect: [4, 'rectangle'], pent: [5, 'pentagon'], hex: [6, 'hexagon'] };
+  var rot = function (p, t) { var a = t * Math.PI / 180, c = Math.cos(a), s2 = Math.sin(a); return [Math.round(50 + (p[0] - 50) * c - (p[1] - 50) * s2), Math.round(50 + (p[0] - 50) * s2 + (p[1] - 50) * c)]; };
+  M.pts = function (key, turn) { var n = M.SH[key][0], pts = [], i; turn = turn || 0;
+    if (key === 'rect') pts = [[6, 26], [94, 26], [94, 74], [6, 74]];
+    else if (key === 'tri2') pts = [[30, 94], [70, 94], [52, 4]];
+    else for (i = 0; i < n; i++) { var a = -Math.PI / 2 + i * 2 * Math.PI / n + (n === 4 ? Math.PI / 4 : 0); pts.push([Math.round(50 + 46 * Math.cos(a)), Math.round(50 + 46 * Math.sin(a))]); }
+    return pts.map(function (p) { return rot(p, turn); }); };
+  var PAT = '<defs><pattern id="mwwd" patternUnits="userSpaceOnUse" width="100" height="100"><image href="' + M.WOOD + '" width="100" height="100" preserveAspectRatio="xMidYMid slice"/></pattern></defs>';
+  /* o.sides / o.corners: the order he tapped them in (numbers show); o.tap: tap targets on */
+  M.signSvg = function (pts, o) { o = o || {}; var h = '<svg viewBox="-8 -8 116 116">' + PAT + '<polygon points="' + pts.map(function (p) { return p.join(','); }).join(' ') + '" fill="url(#mwwd)" stroke="#5a3a1a" stroke-width="3.5" stroke-linejoin="round"/>', n = pts.length;
+    pts.forEach(function (p, i) { var q = pts[(i + 1) % n], k = (o.sides || []).indexOf(i);
+      if (k >= 0) h += '<line x1="' + p[0] + '" y1="' + p[1] + '" x2="' + q[0] + '" y2="' + q[1] + '" stroke="#2d6cdf" stroke-width="6" stroke-linecap="round"/>';
+      if (o.tap === 'side') h += '<line data-ms="' + i + '" x1="' + p[0] + '" y1="' + p[1] + '" x2="' + q[0] + '" y2="' + q[1] + '" stroke="transparent" stroke-width="16" style="cursor:pointer;pointer-events:stroke"/>'; });
+    pts.forEach(function (p, i) { var q = pts[(i + 1) % n], k = (o.sides || []).indexOf(i);
+      if (k >= 0) { var mx = (p[0] + q[0]) / 2, my = (p[1] + q[1]) / 2, dx = mx - 50, dy = my - 50, d = Math.sqrt(dx * dx + dy * dy) || 1; mx += dx / d * 9; my += dy / d * 9;
+        h += '<circle cx="' + mx + '" cy="' + my + '" r="7" fill="#2d6cdf"/><text x="' + mx + '" y="' + (my + 3.5) + '" text-anchor="middle" font-size="10" font-weight="900" fill="#fff">' + (k + 1) + '</text>'; } });
+    pts.forEach(function (p, i) { var k = (o.corners || []).indexOf(i);
+      if (k >= 0) h += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="7.5" fill="#ffd23f" stroke="#5a3a1a" stroke-width="1.5"/><text x="' + p[0] + '" y="' + (p[1] + 3.5) + '" text-anchor="middle" font-size="10" font-weight="900" fill="#3a2a10">' + (k + 1) + '</text>';
+      if (o.tap === 'corner') h += '<circle data-mk="' + i + '" cx="' + p[0] + '" cy="' + p[1] + '" r="11" fill="transparent" style="cursor:pointer;pointer-events:all"/>'; });
+    return h + '</svg>'; };
+  M.sign = function (pts, cx, cy, w, o) { o = o || {}; return '<div class="mw-sign' + (o.btn != null ? ' tap' : '') + (o.on ? ' on' : '') + '"' + (o.btn != null ? ' data-mg="' + o.btn + '" role="button" aria-label="a sign"' : '') + ' style="left:' + cx + '%;top:' + cy + '%;width:' + w + '%">' + M.signSvg(pts, o) + '</div>'; };
+  M.drawSigns = function (list, o) { o = o || {}; var xs = list.length === 1 ? [50] : list.length === 2 ? [32, 68] : [20, 50, 80];
+    host(list.map(function (s, i) { return M.sign(M.pts(s[0], s[1]), xs[i], 52, list.length === 1 ? 32 : 23, { btn: o.tap ? i : null, sides: s[2], corners: s[3] }); }).join('')); };
+  /* COUNT: he taps each side (or corner) to number it, then types how many */
+  M.countSides = function (key, what, o) { o = o || {}; var turn = o.turn || 0, n = M.SH[key][0];
+    var it = { kind: 'mwsides', q: ++Q, act: true, drawn: 1, n: n, say: o.say || ('How many ' + what + 's? Tap each ' + what + ' to count.'), short: o.short || what + 's ' + key + turn,
+      why: o.why || ('Count each ' + what + ' once: <b>' + n + ' ' + what + 's</b>. ' + n + ' ' + what + 's make a ' + M.SH[key][1] + '.') };
+    it.draw = function (sc, head, finish, quiet) { var got = [], pts = M.pts(key, turn);
+      PV.show(sc, head + STAGE.say(it.say) + '<div class="runline" id="rl"></div><div id="mwpad"></div>');
+      var draw = function () { var mk = {}; mk[what === 'side' ? 'sides' : 'corners'] = got; mk.tap = what;
+        host(M.sign(pts, 50, 50, 34, mk));
+        $$(what === 'side' ? '[data-ms]' : '[data-mk]').forEach(function (b) { b.onclick = function () { var i = +(b.dataset.ms || b.dataset.mk); if (got.indexOf(i) >= 0) return; got.push(i); STAGE.tone([[480 + got.length * 60, .05, .08, 'triangle']]); if (!quiet) STAGE.speak(String(got.length)); draw(); }; }); };
+      draw(); PV.pad($('#mwpad'), function (v, b) { finish(v === n, v, b, it.why); }, 1); };
+    it.auto = function (wrong) { for (var i = 0; i < n; i++) { var b = $((what === 'side' ? '[data-ms="' : '[data-mk="') + i + '"]'); if (b) b.dispatchEvent(new MouseEvent('click', { bubbles: true })); }
+      $('#mwpad [data-k="' + (wrong ? n + 1 : n) + '"]').click(); $('#mwpad [data-k="ck"]').click(); };
+    return it; };
+  /* FIND: three signs; he taps the one asked for (by name, or by how many sides or corners) */
+  M.findSign = function (list, t, o) { o = o || {}; var k = list[t][0], n = M.SH[k][0];
+    var it = { kind: 'mwfind', q: ++Q, act: true, drawn: 1, n: t, say: o.say || ('Tap the ' + M.SH[k][1] + '.'), short: o.short || 'find ' + list.map(function (s) { return s[0] + s[1]; }).join(','),
+      why: o.why || ('Count the corners: ' + n + '. ' + n + ' corners make a <b>' + M.SH[k][1] + '</b>. Turning does not change it.') };
+    it.draw = function (sc, head, finish) { PV.show(sc, head + STAGE.say(it.say)); M.drawSigns(list, { tap: true });
+      $$('[data-mg]').forEach(function (b) { b.onclick = function () { b.classList.add('on'); finish(+b.dataset.mg === t, +b.dataset.mg, b, it.why); }; }); };
+    it.auto = function (wrong) { $('[data-mg="' + (wrong ? (t + 1) % list.length : t) + '"]').dispatchEvent(new MouseEvent('click', { bubbles: true })); };
+    return it; };
+  /* MAKE: dots on the sign board; he taps dots to put corners, taps the first dot to close it, then Done */
+  var DOTS = { 3: ['0,0', '2,2', '0,2'], 4: ['1,0', '3,0', '3,2', '1,2'], 5: ['2,0', '4,1', '3,2', '1,2', '0,1'], 6: ['1,0', '3,0', '4,1', '3,2', '1,2', '0,1'] };
+  var dxy = function (k) { var a = k.split(','); return [10 + 20 * a[0], 10 + 20 * a[1]]; };
+  M.realCorners = function (ks) { var p = ks.map(dxy), n = p.length; return p.filter(function (q, i) { var a = p[(i + n - 1) % n], b = p[(i + 1) % n]; return (q[0] - a[0]) * (b[1] - q[1]) - (q[1] - a[1]) * (b[0] - q[0]) !== 0; }).length; };
+  M.dotsSvg = function (ks, shut) { var h = '<svg viewBox="0 0 100 60">' + PAT, p = ks.map(dxy);
+    if (shut) h += '<polygon points="' + p.map(function (q) { return q.join(','); }).join(' ') + '" fill="url(#mwwd)" stroke="#5a3a1a" stroke-width="2.5" stroke-linejoin="round"/>';
+    else if (p.length > 1) h += '<polyline points="' + p.map(function (q) { return q.join(','); }).join(' ') + '" fill="none" stroke="#5a3a1a" stroke-width="2.5" stroke-linecap="round"/>';
+    for (var r = 0; r < 3; r++) for (var c = 0; c < 5; c++) { var k = c + ',' + r, q = dxy(k), on = ks.indexOf(k);
+      h += '<circle cx="' + q[0] + '" cy="' + q[1] + '" r="' + (on >= 0 ? 3.6 : 2.6) + '" fill="' + (on === 0 && !shut ? '#2d6cdf' : on >= 0 ? '#ffd23f' : '#fff') + '" stroke="#5a3a1a" stroke-width="1"/>' +
+        '<circle data-md="' + k + '" cx="' + q[0] + '" cy="' + q[1] + '" r="8" fill="transparent" style="cursor:pointer;pointer-events:all"/>'; }
+    return h + '</svg>'; };
+  M.drawDots = function (ks, shut) { host(M.table() + '<div class="mw-dots" style="left:50%;top:56%;width:62%">' + M.dotsSvg(ks || [], shut) + '</div>'); };
+  M.make = function (n, o) { o = o || {}; var name = M.SH[{ 3: 'tri', 4: 'rect', 5: 'pent', 6: 'hex' }[n]][1];
+    var it = { kind: 'mwmake', q: ++Q, act: true, drawn: 1, n: n, say: o.say || ('Make a ' + name + '. Tap the dots. Close it.'), short: o.short || 'make ' + n,
+      why: o.why || ('A ' + name + ' has <b>' + n + ' corners</b> and ' + n + ' sides. Put ' + n + ' corners, then close it.') };
+    it.draw = function (sc, head, finish, quiet) { var ks = [], shut = false;
+      PV.show(sc, head + STAGE.say(it.say) + '<div class="runline" id="rl"></div><div class="hopbtns"><button class="trade" id="mwclr">Start again</button><button class="trade" id="mwok">Done</button></div>');
+      var draw = function () { M.drawDots(ks, shut); $('#rl').textContent = quiet ? '' : (shut ? M.realCorners(ks) + ' corners' : ks.length ? ks.length + ' dots' : 'Tap a dot to start.');
+        $$('[data-md]').forEach(function (b) { b.onclick = function () { if (shut) return; var k = b.dataset.md;
+          if (k === ks[0] && ks.length >= 3) shut = true; else if (ks.indexOf(k) < 0 && ks.length < 8) ks.push(k); else return;
+          STAGE.tone([[520 + ks.length * 50, .05, .08, 'triangle']]); draw(); }; }); };
+      $('#mwclr').onclick = function () { ks = []; shut = false; draw(); };
+      $('#mwok').onclick = function () { if (!shut) { PV.info('Tap the first dot to close it.'); return; } var c = M.realCorners(ks); finish(c === n, c, $('#mwok'), it.why); };
+      draw(); };
+    it.auto = function (wrong) { var ks = DOTS[wrong ? (n === 6 ? 5 : n + 1) : n]; ks.concat([ks[0]]).forEach(function (k) { $('[data-md="' + k + '"]').dispatchEvent(new MouseEvent('click', { bubbles: true })); }); $('#mwok').click(); };
     return it; };
   /* ---- the shelf: 3 rows, 3 boxes ---- */
   var BX = function (c, r) { return { x: 26 + c * 16, y: 52 + r * 15, w: 15, h: 14 }; };
