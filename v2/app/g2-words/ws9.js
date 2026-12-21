@@ -302,7 +302,7 @@ WSU({
 "w": "phone"
 },
 "done": {
-"say": "I can spell sh, ch, th, ph, ng and wh!",
+"say": "I can spell words like chop and phone!",
 "pic": "/pics/ws-bg-park.webp",
 "alt": "A sunny park bench with balloons",
 "home": "Ask Ima or Abba to quiz you on the 10 words. Spell each one."
