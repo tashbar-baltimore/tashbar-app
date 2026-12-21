@@ -530,7 +530,7 @@ TOOLS.today = async () => {
  body.innerHTML = '<p class="tnone">Loading...</p>';
  let C, cat, mine, run, now;
  try { [C, cat, mine, run] = await Promise.all([api('crClasses'), api('crCatalog'), api('crLessons'), api('crRunning')]); } catch (e) { body.innerHTML = '<p class="tmsg">The school server did not answer. Try again in a minute.</p>'; return; }
- const names = {}; (cat || []).forEach(x => { names[x[0]] = x[1]; }); (mine || []).forEach(l => { names['TCH.' + l.id] = l.title; });
+ const names = Object.create(null); (cat || []).forEach(x => { names[x[0]] = x[1]; }); (mine || []).forEach(l => { names['TCH.' + l.id] = l.title; });
  const lessons = [...(mine || []).map(l => ({id:'TCH.' + l.id, name:l.title, own:true})), ...(cat || []).map(x => ({id:x[0], name:x[1]}))];
  const pick = {cls:null, skills:[], min:30};
  { const cs = C.classes || []; let last = null; try { last = JSON.parse(localStorage.getItem('tl2-gcls') || 'null'); } catch (e) {} pick.cls = cs.length === 1 ? cs[0].id : cs.some(c => c.id === last) ? last : null; }   /* his class is already picked */

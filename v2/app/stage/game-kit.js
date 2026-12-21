@@ -186,7 +186,7 @@
       var end = function (how) { if (done) return; done = true; clearTimeout(t); window.removeEventListener('message', hear); d.remove(); if (how === 'lesson') back('lesson'); else local(); };
       var hear = function (e) { if (e.source === f.contentWindow && e.origin === location.origin && e.data && e.data.half === 'reteach-done') end('lesson'); };
       window.addEventListener('message', hear);
-      x.onclick = function () { end('lesson'); };
+      x.onclick = function () { end('none'); };   /* he left before the end: not taught; the game's own steps */
       t = setTimeout(function () { if (!f.contentWindow || !f.contentWindow.PV) end('none'); }, 20000);   /* the lesson did not load */
       f.src = '/' + page + '.html?sendback=' + encodeURIComponent(o.mistake || '') + '&sbskill=' + encodeURIComponent(o.skill || '') + '&sbline=' + encodeURIComponent(String(o.line || '').slice(0, 120));
       document.body.appendChild(d);
