@@ -83,5 +83,6 @@ hide, so he multiplies instead of adding on; a miss puts the right number in the
 - Review: 1-11 = 4 4 4 4 3 4 3 3 3 4 4; words 3 (was 1); feel 4 (was 3); pairs 4/4/4; 0 wrong answers in 76,000 jobs.
 - FIXED: every finale time is before the 6:45 last car (`by645` in bank.js; tested); "The car comes in N jobs"; the slips "same" ("You wrote the same number. Change it to quarts.") and "other" ("Read the job again. Check each number."); the start card "Keep the trip on time."; the payoff "We made the last cable car home!"; at 390 the stop name stays on one line and the tag sits under it.
 - 10:30: rev3 5 DONE: the scene pushes in a little on every right answer; on every 3 in a row the Rebbe cheers and the boys jump high, with a sparkle.
+- Preview page of tonight's screens (both games, version 1b07f502e): https://claude.ai/artifact/SSiCwzzYeTHuVAwm5hemgz
 - 10:45: rev3 7 DONE for units stops: on every second stop, job 3 is "Someone needs help!": a man at the stand asks for the same kind of job.
 - Still open, in rev3.s order: 8 keepsakes and 9 recorded Rebbe lines (order GAME-MEAS-2, TO SEND); 10 compare jobs on a balance or a strip (needs cc-balance from GAME-MEAS-2); the shared banner covers the start of the question for about 2 s at 1366 (stage owner); the "then add N" line could wait until the first miss.
