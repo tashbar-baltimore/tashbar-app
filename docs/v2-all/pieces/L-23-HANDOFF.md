@@ -19,12 +19,15 @@ Session: session_019CjfB7V7iMvuKUk3MgxuAE, lock `claude/claim-math-finish-L-23`,
 - **g2-math/times0** (equal groups of 2, 5 and 10: apples into baskets, one tap puts a basket) and **g2-math/share0** (fair shares: deal apples into bags, or fill bags of q) are rebuilt on the farm stand. Engine: `it.step`/`it.gname` put a whole group per tap; `it.quietLine`; `.pv-slot.pv-ring` outlines. Merged with another seat's `hideCount` in the same lines.
 - num1, num2, times0, share0: `mistakes.js` finds 0; all are off the baseline; G2FAILB=1 reaches Done at 1366 and 390 (0 fails); audit is ok except the review score for num2, which waits for round 4.
 
+- **Round 4 review:** num1 and num2 PASS (lowest score 3, no wrong answer). Their small must-fix items are now fixed: lines of 8 words or fewer, num2's column line hidden, a distinct decoy. times0 failed: its reteach only hopped by 1, a wrong answer. That is fixed with the engine option `nline it.step` (hops of 2), and there is no more g = c. share0 failed: its answer showed before he worked. It is rebuilt with its own act (it.draw): he deals into the bags himself, bags appear only as he fills them, the uneven bags show in What went wrong, and the reteach is hops of q.
+
 ## Next step (exact)
-1. Read round 4 of the fresh review (num1, num2, times0, share0), the "round4" key in `docs/v2-gallery/reviews/l23-g2-facts-fresh.json`, which the same reviewer agent is writing. Fix every must-fix item, re-run, and get any lesson with a score under 4 on feel or pair re-scored.
+1. Read round 5 of the fresh review (times0 and share0 scored, plus a quick look at num1 and num2): the "round5" key in `docs/v2-gallery/reviews/l23-g2-facts-fresh.json`. Fix what it finds, re-run, then run audit.py.
 2. Optional (round 3, num1): show the number in the picture on the "which is even" screens.
 3. Then Grade 3, Sky Bridges units first: times1-5, div1-4, sq1, pat1, unit3, per3, meas3a, time3. Then the yard, bakery and market units.
 
 ## Open problems
+- Game side (not this seat): Sky Bridges level E1 shows "4 × 5" and 1-6 groups after times0; it should say "groups of" and stay at 2-5 (fresh review round 4).
 - Engine (not mine to change alone): the "10 in a row! +$1.00" toast covers the What went wrong? question; in reteach `pairs` the counter left alone is the same colour as a pair; the "How many hops?" keypad hides the number line just hopped.
 - Pictures: fact1/fact2 and num1/num2/times0/share0 are "waiting for art" (L23-FACTS, L23-FARM).
 - `g1-math/frev` (L-K1's) fails its own g2-math-pv entry (minPaid 21, product 5; it now pays 9, shows 0): the entry was not updated when frev was reshaped. Told in STATUS, for L-K1.
