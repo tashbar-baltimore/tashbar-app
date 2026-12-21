@@ -8,7 +8,7 @@ WSU({
 "skill": "I can spell the sound in cow with ou and ow.",
 "builds": "Level 1: ou, ow, oi and oy (out, cow)",
 "scene": {"pic": "/pics/ws-u21-cloud.webp", "alt": "Dovid in a paper crown laughs on a grassy mound under one big cloud", "places": [{"x": 16, "y": 25, "w": 28, "h": 20}, {"x": 16, "y": 75, "w": 28, "h": 20}], "at": {"x": 22, "y": 55, "w": 34}, "grows": {"pieces": ["/pics/ws-w-cloud.webp"], "size": 10, "n": 8, "at": [[10, 8, 0], [30, 6, 0], [78, 8, 0], [92, 18, 0], [6, 22, 0], [60, 4, 0], [96, 6, 0], [22, 20, 0]]}},
-"today": "The sound in cow: ou inside, ow at the end.",
+"today": "Listen for the sound in cow. ou in cloud, ow in clown.",
 "reteach": {"way": "where the sound is", "teach": [{"label": "cloud", "title": "Say <em>cloud</em>. Inside.", "parts": ["c", "l", "ou", "d"], "notes": ["c.", "l.", "ou inside.", "d."], "end": "<b>cloud</b>."}, {"label": "clown", "title": "Say <em>clown</em>. Before n, it is ow.", "parts": ["c", "l", "ow", "n"], "notes": ["c.", "l.", "ow before n.", "n."], "end": "<b>clown</b>."}]},
 "groups": [
 {

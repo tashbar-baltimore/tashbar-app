@@ -68,6 +68,14 @@ Notes:
 - **Units 3-30 on their own scenes** (script kept in the session scratchpad; the data is in each `wsN.js`): `scene` (its opening picture, sort places: a row of piles along the bottom for 3-5 piles, a column on the calm side for 2; `at` where the letters land; the growing piece from WS2-1 or the library), a `today` line, and its own `reteach` (another way, 2 steps, from the table above). Changes from the table: Unit 6 grows paw prints, Unit 24 boot prints; Unit 19 grows ducks; Unit 20 grows pears on the mantel (pear is a unit word); Unit 29 grows meadow flowers (no balloon was ordered).
 - `mistakes.js g2-words`: 30 lessons, 0 found.
 
+## Progress (2026-12-21, early morning)
+- Play test, Units 3-30: every unit reaches Done at 1366 (3 stars) and at 390 with misses (2 stars). The only fails were Today and skill lines over 8 words (Units 4-7, 21, 22, 27, 29), now shortened.
+- Fresh review of Units 3-10 (`docs/v2-all/reviews/ws2-g2-ws3-10-fresh.json`): its wrong notes and plain-word lines are fixed in the lessons (Unit 8 now says "c says s / g says j"; Unit 4 "Write e. You do not hear it."; Unit 9 "Three sounds, four boxes"; Unit 10 "Three sounds side by side").
+- Sort cards in Units 3-15 hide the part that decides the pile (group `blank`), so he sorts by ear: "ma?" for mask, "spa?" for space. Units 16-30 already had it.
+- Unit 21's Today line was wrong ("ow at the end", but clown and brown have ow inside): now "ou in cloud, ow in clown."
+- Unit 26 has no "vowel", "closed" or "open" for the boy: "I can spell words like magnet and lady"; piles "short, like mag" and "says its name, like la".
+- Snowline WS lines rebuilt from the lessons with `mk-ws.js` (safe again since WS4/WS7 rebuilt the bank). `v2/tests/snowline.js` skipped nothing of ours; it now passes over reading lessons kept in a words folder (`g1-words/parts.html`, `ends.html`), which had stopped it.
+
 ## The exact next step (old, kept for the record)
 1. `git fetch origin claude/v2-all` and look whether WS1's maker upgrade landed (`git log origin/claude/v2-all -- v2/app/g2-words/ws-unit.js`; WS1 HANDOFF). Not yet: keep doing what does not wait (check arrivals for WS2-1 in the Art Inbox / issue #1489; add each arrival to `art/` with a catalog row).
 2. When it lands: build Unit 1 (`ws1.js`) on it from the table above (scene, grows, act, reteach, short try of 6); `mistakes.js g2-words/ws1` 0; play it at 1366x768 and 390x844 with misses; fresh review (feel, pair 4+); take it off `mistakes-baseline.json`. Then the units in order.
@@ -81,7 +89,12 @@ Notes:
 - For WS4/WS7: re-running `mk-ws.js` would copy Level 4 Units 15-19 scene lines ("Put each word on its sign", "in its bowl") into Snowline, which has no signs or bowls. WS2 did not re-run it; it changed only the WS1 line by hand.
 - The richer acts need the maker (see Progress).
 
-## The exact next step (now)
+## The exact next step (now, 2026-12-21 morning)
+1. Read the fresh review of Units 11-20 (`docs/v2-all/reviews/ws2-g2-ws11-20-fresh.json`), fix every wrong answer and words-1 line, play those units again.
+2. Then a fresh review of Units 2 and 21-30, then a re-review of 1 and 3-10.
+3. Feel stays at 3 until the shared maker gives each unit its own acts (every unit plays the same 26 screens). Ask WS1 in its HANDOFF; do not fork the maker.
+
+## The exact next step (2026-12-20, kept)
 **WS1 2026-12-20: (1) fill the gap and (2) fix it are in the maker (CHANGES.md); (3) split/snap parts is `C.build`. Go on to Unit 1 feel 4.**
 "Feel" needs more than spell-and-sort on a picture. Before more units: add, once, in the shared maker (`ws-unit.js`, tell WS1 in its HANDOFF), the acts from the table that make each unit its own: (1) fill the gap (drop the missing letters into the word on the scene, e.g. h_d), (2) fix the letter (tap the wrong letter on the word in the scene, then put the right one), (3) split / snap parts (Units 26-30). Use them in the try of 6 and the together screens, so no two screens in a row are the same act. Then bring Unit 1 to feel 4 (fresh review again), then Unit 2, then Units 3 onward from the table.
 
