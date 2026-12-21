@@ -80,6 +80,8 @@
   function howKey(e) { return (e.kind === 'tset' || e.kind === 'tread') && e.m % 30 ? e.kind + '5' : e.kind === 'pay' && e.change ? 'change' :
     e.kind === 'pay' && e.coinset && e.coinset.indexOf('q') >= 0 ? 'qpay' : e.kind === 'count' && e.coins.indexOf('q') >= 0 ? 'qcount' :
     e.kind === 'sname' && (e.g2 || e.opts.indexOf('quadrilateral') >= 0) ? 'sname2' : e.kind === 'graph' && e.q === 'all' ? 'graphall' : e.kind === 'graph' && e.q === 'set' ? 'gset' : e.kind === 'bar' && (e.q === 'two' || e.q === 'all') ? 'barall' : e.kind; }
+  /* MKT-DIME: the steps for THIS errand (its price, his coins); the fixed lists stay for every other kind */
+  function howFor(e) { return e && e.kind === 'pay' && !e.change ? B.paySteps(e.n, !!e.coinset) : e && e.kind === 'count' ? B.countSteps(e.coins) : HOW[howKey(e)] || []; }
   function hush() { if (K && K.hush) K.hush(); else S.speak(''); }
 
   /* ---------- the title, the story, the street map ---------- */
@@ -414,7 +416,7 @@
       line = e.trap ? 'Line up the ends first!' : (e.most ? 'That one is not the longest.' : 'That one is not the shortest.'); }
     if (e.kind === 'tset') { var g = $('#ghost'); hands(v.right, ['gh', 'gm']); if (g) g.classList.add('on'); line = 'The hands go where they glow.'; }
     if (e.kind === 'tread') { var t = document.querySelector('.mk-pick[data-v="' + v.right + '"]'); if (t) t.classList.add('mk-glow'); line = 'The long hand tells the minutes. Where is it?'; }
-    if (e.kind === 'pay') { line = e.change ? 'You gave ' + v.have + '¢. Count up from ' + e.price + '¢ to 100¢.' : 'You paid ' + v.have + '¢. The price is ' + e.n + '¢.'; }
+    if (e.kind === 'pay') { line = e.change ? 'You gave ' + v.have + '¢. Count up from ' + e.price + '¢ to 100¢.' : 'You paid ' + v.have + '¢. That is ' + (v.have > e.n ? 'too much' : 'not enough') + ' for ' + e.n + '¢.'; }
     if (e.kind === 'rread' || e.kind === 'rdiff' || e.kind === 'bar') { var rp = document.querySelector('.mk-pick[data-v="' + v.right + '"]'); if (rp) rp.classList.add('mk-glow');
       line = e.kind === 'rread' ? (e.s ? 'It starts at ' + e.s + ', not 0. Count the jumps.' : 'Read the mark at the end.') : e.kind === 'rdiff' ? 'Red is ' + e.a + '. Blue is ' + e.b + '. Take ' + e.b + ' away from ' + e.a + '.' : e.q === 'more' ? 'Count from the top of the short one to the top of the tall one.' : 'Look across from the top of the bar.'; }
     if (e.kind === 'rcut') { var rt = document.querySelector('.mk-tk[data-v="' + v.right + '"]'); if (rt) rt.classList.add('mk-glow'); line = 'Start at 0 and count the jumps.'; }
@@ -436,12 +438,12 @@
     var pl = $('#play'); if (pl && innerWidth >= 760) pl.classList.add('mk-missing');   /* the card lifts above the bar, so he sees what glows */
     /* TEACH, PRACTICE, DEEPEN (HoS 2026-12-20): the same mistake twice in a run sends him back to the teaching for it before the next errand */
     var key = howKey(e); R.mk = R.mk || {}; R.mk[key] = (R.mk[key] || 0) + 1;
-    var go = R.mk[key] >= 2 ? function () { R.mk[key] = 0; teachAgain(key); } : function () { next(); };
+    var go = R.mk[key] >= 2 ? function () { R.mk[key] = 0; teachAgain(key, e); } : function () { next(); };
     if (K) K.miss({ line: line, at: innerWidth < 760 ? 'top' : undefined, howTo: function (h) { why(h); }, onGo: go });
     else go();
   }
-  function teachAgain(key) {
-    var st = HOW[key] || [], d = document.createElement('div'); d.className = 'mk-why mk-again';
+  function teachAgain(key, e) {
+    var st = howFor(e), d = document.createElement('div'); d.className = 'mk-why mk-again';
     d.innerHTML = '<div><h3>Let us learn it again</h3><p class="mk-againline">You missed this kind two times. Here is how.</p><ol>' + st.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ol><button class="mk-gold">Got it</button></div>';
     document.body.appendChild(d); S.speak('Let us learn it again. ' + st.join(' '));
     if (FROM) try { window.parent.postMessage({ type: 'half-teach', game: 'market', skill: R.l.skill, kind: key }, location.origin); } catch (x) {}   /* for the shared send-back (F4): the lesson may reopen its teaching */
@@ -449,7 +451,7 @@
     d.querySelector('button').onclick = function () { d.remove(); hush(); next(); };
   }
   function why(h) {
-    cur.how = true; var st = HOW[howKey(cur.e)] || [], d = document.createElement('div'); d.className = 'mk-why';
+    cur.how = true; var st = howFor(cur.e), d = document.createElement('div'); d.className = 'mk-why';
     d.innerHTML = '<div><h3>How to do it</h3><ol>' + st.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ol><button class="mk-gold">Got it</button></div>';
     document.body.appendChild(d); S.speak(st.join(' '));
     d.querySelector('button').onclick = function () { d.remove(); hush(); if (h) h.close(false); else next(); };

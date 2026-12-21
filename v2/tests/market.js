@@ -20,6 +20,12 @@ module.exports = async function (browser) {
     else if (l.skill.indexOf('MKT.') !== 0 && fs.readFileSync(path.join(R, 'v2', 'app', l.lesson + '.js'), 'utf8').indexOf(l.skill) < 0) bad.push(l.id + ': ' + l.lesson + ' is not ' + l.skill);
     for (let r = 0; r < 50; r++) for (let k = 0; k < 8; k++) { const e = l.make(k), t = l.id + '#' + k + ' ' + JSON.stringify(e);
       if (!e.ask || e.ask.split(/\s+/).length > 8) bad.push(t + ': no ask, or more than 8 words');
+      if ((e.kind === 'pay' && !e.change) || e.kind === 'count') {   /* MKT-DIME: How to do it is this errand's own, and true */
+        const st = e.kind === 'pay' ? B.paySteps(e.n, !!e.coinset) : B.countSteps(e.coins), tx = st.join(' '), tot = e.kind === 'pay' ? e.n : B.sum(e.coins);
+        const nums = (tx.match(/(?:Dimes|Quarters|Nickels|Pennies|A dime|A quarter|A nickel|A penny): [\d, ]+/g) || []).map(g => g.replace(/^[^:]+: /, '').split(', ').map(Number));
+        const flat = [].concat(...nums); if (flat[flat.length - 1] !== tot || flat.some((x, i) => i && x <= flat[i - 1])) bad.push(t + ': How to do it does not count up to ' + tot + ': ' + tx);
+        if (e.kind === 'pay' && e.n < 10 && /Dimes:|A dime:/.test(tx)) bad.push(t + ': a dime for a price under 10¢: ' + tx);
+        if (/10, 20, 30/.test(tx) && tot < 30) bad.push(t + ': the old made-up 10, 20, 30: ' + tx); }
       if (e.kind === 'len') { if (new Set(e.lens).size !== 3) bad.push(t + ': two ribbons the same length');
         const yes = [0, 1, 2].filter(i => B.judge(e, i).ok); if (yes.length !== 1) bad.push(t + ': ' + yes.length + ' ribbons judged right'); }
       else if (e.kind === 'tread' || e.kind === 'count') { if (new Set(e.opts.map(String)).size !== 3) bad.push(t + ': not 3 different choices');
