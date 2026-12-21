@@ -553,6 +553,226 @@
     "grid(): 5 rows run from 50% to 92% and the apples touch; start higher or use a smaller step for 5 rows.",
     "pair (game side, not this lesson's file): keep R1 within the lesson (rows of 2-5, totals to 20) or teach rows of 6 first."
    ]
+  },
+  "round4": {
+   "reviewer": "fresh (did not write these lessons)",
+   "date": "2026-12-20",
+   "build": "c645c776a (branch claude/charming-tesla-0uh6a0)",
+   "method": "Read num1 diff, num2, times0, share0 whole and the scene engine parts (step, gname, quietLine, underHtml, nline, deal); worked every kind over every draw; simulated the check-set uniq loops (share0 gives up in 0.02% of sets, times0 never); played all four with v2/tests/g2-math-pv.js (G2ONLY, G2SHOTS, G2FAILB): 0 FAILs, Done at 1366 and 390; looked at 16 screens. Scanned every boy-facing line for sentences over 8 words (Grade 2).",
+   "g2-math/num1": {
+    "scores": {
+     "1 skill stated": 5,
+     "2 builds on": 5,
+     "3 proven order": 5,
+     "4 every tap thinks": 3,
+     "5 words a weak reader gets": 4,
+     "6 How to do it": 5,
+     "7 right answers": 5,
+     "8 pictures": 3,
+     "9 frum, warm, kosher": 5,
+     "feel": 4,
+     "pair": 4,
+     "words": 4
+    },
+    "lowest score": 3,
+    "wrongAnswers": 0,
+    "proofCheck": [
+     {
+      "q": "pair, dbl, story, ones, oops, reteach pairs (unchanged since round 3)",
+      "yes": true
+     }
+    ],
+    "why": {
+     "4 every tap thinks": "He still taps the egg n times (7-15) and the tray makes the pairs for him.",
+     "5 words a weak reader gets": "Three lines run past 8 words (see words).",
+     "8 pictures": "Painted market stand-in; eggs lie on bare ground (no tray), the 'ones' screens are empty.",
+     "feel": "A real lesson; tapping the eggs one by one is the weak part.",
+     "pair": "OE's 'Count by 2s: 11, 13, 15, __' gets one Watch me line, no try.",
+     "words": "Over 8 words: teach2 'Every egg has a partner, so 8 is even.' (9); teach3 'If the ones is 0, 2, 4, 6 or 8, the number is even.' (9 words and 5 numbers); reteach 'Tap two at a time to make a pair.' (9); pile cue 'Tap the egg to put one in the tray.' (9)."
+    },
+    "mustFix": [
+     "Shorten to 8 words or fewer: 'Every egg has a partner. 8 is even.'; 'Ones of 0, 2, 4, 6, 8? Even!' is shorthand, so split: 'Look at the ones. 0, 2, 4, 6, 8 are even.'; 'Tap two to make a pair.'; cue 'Tap the egg. One goes in.'"
+    ],
+    "verified": "Both round-3 must-fix items are in: we2 draws 8-14 eggs; teach3 line 4 rewritten (but now 9 words)."
+   },
+   "g2-math/num2": {
+    "scores": {
+     "1 skill stated": 5,
+     "2 builds on": 5,
+     "3 proven order": 5,
+     "4 every tap thinks": 4,
+     "5 words a weak reader gets": 4,
+     "6 How to do it": 5,
+     "7 right answers": 5,
+     "8 pictures": 3,
+     "9 frum, warm, kosher": 5,
+     "feel": 4,
+     "pair": 4,
+     "words": 4
+    },
+    "lowest score": 3,
+    "wrongAnswers": 0,
+    "proofCheck": [
+     {
+      "q": "build: one tap a row, '3 rows of 5. How many apples?' (why 5 + 5 + 5 = 15); run line shows '3 rows', not the total",
+      "yes": true
+     },
+     {
+      "q": "pickAdd: '5 + 5 + 5' / '3 + 3 + 3' / '3 + 5', one right for every r ≠ c",
+      "yes": true
+     },
+     {
+      "q": "cols: 5 rows of 2, look down a column (5)",
+      "yes": true
+     },
+     {
+      "q": "story",
+      "yes": true
+     },
+     {
+      "q": "oops: 'He did r + c.' / 'He counted one row two times.' / 'He counted r+1 rows, not r.' — both decoys give (r+1)c, never r + c (rc = r is impossible)",
+      "yes": true
+     },
+     {
+      "q": "reteach arr then pad",
+      "yes": true
+     }
+    ],
+    "why": {
+     "4 every tap thinks": "One tap puts a row and he adds the rows: good. In 'Columns' the run line reads '5 rows' over the keypad while he is asked how many in a column (num2-1366-010); the same number by definition, but he can copy it without looking down.",
+     "5 words a weak reader gets": "Clear; one why line runs to 9 words.",
+     "8 pictures": "Painted market; the apples (now smaller, rows 10.6 apart) sit on bare ground, no stand; oops now shows the apples.",
+     "feel": "Rows by taps, then adding: real. The toast is known, owned elsewhere.",
+     "pair": "Sky Bridges R1 goes to 5 rows of 6 (30) and has squares, past the lesson.",
+     "words": "cols why 'Each column has 5 apples, one from each row.' is 9 words; skill line is 11 (the 'I can' line)."
+    },
+    "mustFix": [
+     "cols: hide the run line (quietLine) so '5 rows' is not over the keypad when he is asked how many in a column.",
+     "oops decoys: both say the same thing ((r+1) × c); make one different, e.g. 'He counted only one row.' (c, never r + c).",
+     "cols why: split into two short lines: 'Each column has 5. One from each row.'"
+    ],
+    "verified": "Wrong answer gone (no decoy can equal r + c); no answer leak on build/story/pickAdd (one tap a row, line shows rows); check keys are ordered (r,c) with uniq, so no array twice; rows spaced (y step 10.6, size 5); oops shows the apples."
+   },
+   "g2-math/times0": {
+    "scores": {
+     "1 skill stated": 5,
+     "2 builds on": 5,
+     "3 proven order": 5,
+     "4 every tap thinks": 4,
+     "5 words a weak reader gets": 4,
+     "6 How to do it": 5,
+     "7 right answers": 1,
+     "8 pictures": 3,
+     "9 frum, warm, kosher": 5,
+     "feel": 4,
+     "pair": 3,
+     "words": 1
+    },
+    "lowest score": 1,
+    "wrongAnswers": 1,
+    "proofCheck": [
+     {
+      "q": "review1: 3 + 3 + 3 + 3 = ?",
+      "yes": true
+     },
+     {
+      "q": "fill 2/5/10: one tap a basket, '4 baskets of 5. How many apples?' (why: Count by 5s: 5, 10, 15, 20. 20 apples.)",
+      "yes": true
+     },
+     {
+      "q": "which: '5, 10, 15, 20' / '5, 6, 7, 8' / '5, 10, 15, 20, 25'; one right for every g, c",
+      "yes": true
+     },
+     {
+      "q": "story",
+      "yes": true
+     },
+     {
+      "q": "oops: Eli counts 3 baskets of 5, says 5, 6, 7: 'counted by 1s' right; 'left out a basket' false (3 numbers for 3 baskets); 'too many in each' false",
+      "yes": true
+     },
+     {
+      "q": "reteach: '4 baskets of 2. Start at 0. Hop 8.' with hint 'Hop 2 for each basket: 2, 4, 6 ...'",
+      "yes": false
+     }
+    ],
+    "why": {
+     "4 every tap thinks": "One tap fills a basket, the run line shows baskets, and he counts by 2s, 5s, 10s: good. The 2s are only in Watch me, Together and one check item (practice is 5s, 10s, mixed).",
+     "5 words a weak reader gets": "Mostly short. 'Which count fits 5 baskets of 5?' is a little grown-up; when g = c (5 baskets of 5) baskets and apples are the same number.",
+     "7 right answers": "The reteach is broken: the number line (kind nline) takes one tap per number (1, 2, 3 ...), but the hint says 'Hop 2 for each basket: 2, 4, 6 ...'. A boy who follows the hint and taps 2 is marked wrong at once, and the right way to pass is to count by 1s, the very mistake this lesson teaches against. Every other answer is right.",
+     "8 pictures": "Painted market; the baskets are dashed outlines until L23-FARM; 5 baskets of 10 fill the stand neatly.",
+     "feel": "Filling baskets and counting by 5s and 10s is real and calm.",
+     "pair": "Sky Bridges E1 shows '4 × 5 = __' with the × sign, which the lesson never shows (Grade 2 uses 'groups of'), and goes to 6 groups and to 1 group.",
+     "words": "One unclear line: the reteach hint 'Hop 2 for each basket: 2, 4, 6 ...' asks for something the screen will not take. Also 'One basket of 2 is one hop of 2.' is 9 words."
+    },
+    "mustFix": [
+     "reteach: the nline kind counts by 1s. Either give the number line hops of 2 (an engine option, e.g. it.hop = 2: the right taps are 2, 4, 6 ...) or use a different kind; never a hint that the screen marks wrong.",
+     "Avoid g = c (5 baskets of 5, 2 baskets of 2) in gc(): baskets and apples should not be the same number.",
+     "'One basket of 2 is one hop of 2.' (9 words) -> 'One basket is one hop of 2.'",
+     "pair (game side): E1 should say '4 groups of 5' on the screen, not '4 × 5', and stay at 2-5 groups, as the lesson."
+    ]
+   },
+   "g2-math/share0": {
+    "scores": {
+     "1 skill stated": 5,
+     "2 builds on": 5,
+     "3 proven order": 5,
+     "4 every tap thinks": 2,
+     "5 words a weak reader gets": 3,
+     "6 How to do it": 5,
+     "7 right answers": 3,
+     "8 pictures": 3,
+     "9 frum, warm, kosher": 5,
+     "feel": 3,
+     "pair": 4,
+     "words": 1
+    },
+    "lowest score": 1,
+    "wrongAnswers": 0,
+    "proofCheck": [
+     {
+      "q": "review1: 3 baskets of 5",
+      "yes": true
+     },
+     {
+      "q": "share: 15 apples into 3 bags, how many in each (why: Each bag gets 5. Check: 3 bags of 5 is 15.)",
+      "yes": true
+     },
+     {
+      "q": "bags: 20 apples, 5 in each bag, how many bags (why: Count by 5s to 20: 5, 10, 15, 20. That is 4 bags.)",
+      "yes": true
+     },
+     {
+      "q": "story: Avi shares 12 apples with 3 friends",
+      "yes": true
+     },
+     {
+      "q": "oops: 6 into 2 bags as 4, 2: 'Each bag must get 3.' right; 'too many apples in all' false (6); 'one more bag' false",
+      "yes": true
+     },
+     {
+      "q": "reteach deal to plates",
+      "yes": true
+     }
+    ],
+    "why": {
+     "4 every tap thinks": "The answer is in the picture before he starts. Share: frame:true draws every empty place, so each bag shows its 5 dashed places before he deals (share0-1366-005). Bags: all 4 bag outlines are drawn at the start, so 'How many bags?' is answered by counting outlines (share0-1366-009). And in share the barrel deals round and round for him; he only taps up to 20 times.",
+     "5 words a weak reader gets": "'He puts 4, 2.' and the big '4 · 2' (a dot, not words) are hard to read as 'one bag got 4, the other 2'.",
+     "7 right answers": "Keys are right for every draw. 'Avi shares 12 apples with 3 friends' can mean 4 people (Avi too); the picture of 3 bags settles it, but the words should not need it. The What went wrong item shows no apples or bags (empty scene).",
+     "8 pictures": "Painted market; bags are dashed outlines until L23-FARM; the oops screen is empty.",
+     "feel": "With the answer drawn before he works, practice becomes tap and count the outlines: under 4.",
+     "pair": "Sky Bridges H1 'Share 12 into 3 groups' matches the share way; the 'how many bags' way is not in the game; H1 goes to 5 groups and 1 each.",
+     "words": "One unclear line: oops 'He puts 4, 2.' with '4 · 2' shown. Say 'He puts 4 in one bag and 2 in the other.' Also the story mixes bags and friends."
+    },
+    "mustFix": [
+     "share: no dashed places inside the bags (frame off for share), so the number in each bag is not shown before he deals.",
+     "bags: draw a bag outline only when a bag is filled (or draw more outlines than needed), so the number of bags is not shown before he works.",
+     "share: let him deal (tap a bag to give it the next apple, like the reteach's deal kind) instead of the barrel dealing round and round for him.",
+     "oops: 'He puts 4, 2.' -> 'He puts 4 in one bag, 2 in the other.' and show the bags with 4 and 2 (keepScene), not '4 · 2'.",
+     "story: 'Avi shares 12 apples with 3 friends.' -> 'Avi gives 12 apples to 3 friends. Each gets the same.'; why 'Each friend gets 4. 3 friends, 4 each, is 12.' (not 'bags').",
+     "oops right choice 'Each bag must get 3.' says the fix, not what went wrong: 'The bags are not the same.' (keep it not the longest)."
+    ]
+   }
   }
  }
 }
