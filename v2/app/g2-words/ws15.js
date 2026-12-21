@@ -42,7 +42,7 @@ WSU({
 }
 ],
 "SENT": {
-"music": "What ___ do you like?",
+"music": "We sing songs and play ___.",
 "fuel": "Gas is one kind of ___.",
 "unit": "We did a ___ on time in math.",
 "menu": "Pick a dish from the ___.",
@@ -220,10 +220,10 @@ WSU({
 ],
 "notes": [
 "Write <b>m</b>.",
-"Long u at the end of a part: just <b>u</b>.",
+"Long u. Write just <b>u</b>.",
 "You hear z. Write <b>s</b>.",
 "Short i. Write <b>i</b>.",
-"k at the end of a two-part word: often <b>c</b>."
+"You hear k. Write <b>c</b>."
 ],
 "end": "In mu · sic, u alone says long u."
 }
@@ -231,7 +231,7 @@ WSU({
 "who": {
 "kind": "who",
 "say": "How do you spell \"music\"? Who's right?",
-"show": "<p class=\"spsent\">What ___ do you like?</p>",
+"show": "<p class=\"spsent\">We sing songs and play ___.</p>",
 "opts": [
 {
 "name": "Avi",
@@ -246,7 +246,7 @@ WSU({
 ],
 "c": "musik",
 "right": 1,
-"why": "Music is mu · sic. Long u at the end of a part is often just <b>u</b>. <b>music</b>.",
+"why": "In mu · sic, long u is just <b>u</b>. <b>music</b>.",
 "pay": "Chaim wrote u alone!",
 "hint": "Say mu · sic. What is at the end of mu?"
 },
@@ -303,7 +303,7 @@ WSU({
 "w": "fuel"
 },
 "done": {
-"say": "I can spell long u teams!",
+"say": "I can spell long u words!",
 "pic": "/pics/ws-bg-park.webp",
 "alt": "A sunny park bench with balloons",
 "home": "Ask Ima or Abba to quiz you on the 10 words. Spell each one."
