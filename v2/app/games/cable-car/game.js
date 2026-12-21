@@ -221,7 +221,10 @@
       if (watch) { $('.cc-card .cc-watch').classList.add('ok'); }
       $('.cc-card').classList.add('ok');
       R.done++; redrawTrail(); pose('yes'); K.sound('game-sfx-step', 0.5);
-      var wk = $('.cc-walk'); if (wk) { wk.classList.remove('hop'); void wk.offsetWidth; wk.classList.add('hop'); }   /* rev2 6: the boys jump on a right answer */
+      var wk = $('.cc-walk'); if (wk) { wk.classList.remove('hop'); void wk.offsetWidth; wk.classList.add('hop'); }
+      /* rev3 5: the scene pushes in a little on every right answer; on every 3 in a row the Rebbe and the boys cheer */
+      var rt = $('.cc-root'); if (rt) { rt.classList.remove('kick'); void rt.offsetWidth; rt.classList.add('kick'); }
+      if (S.streak && S.streak % 3 === 0) { pose('cheer'); if (wk) wk.classList.add('cheer'); K.sound('game-sfx-sparkle', 0.5); setTimeout(function () { var w2 = $('.cc-walk'); if (w2) w2.classList.remove('cheer'); }, 900); }   /* rev2 6: the boys jump on a right answer */
       if (first && quick) zoom();
       var shown = proof(cur);
       setTimeout(next, shown ? 2300 : first && quick ? 1500 : 1100);
