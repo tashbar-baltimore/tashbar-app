@@ -11,6 +11,8 @@ const OUT = path.join(__dirname, 'ws-bank.js');
 const CH = (n) => 'c' + Math.min(8, Math.ceil(n / 4));   /* 4 units a slope: units 1-4 slope 1 ... units 29-30 slope 8 */
 /* WS7: a fit's longer wrong gate, when the first word of another pile also fits the sentence ('' = leave the fit as it is) */
 const FITLEN = {};
+/* WS7: a level's example that would show the answer before he skis (the lesson's example is a word of one pile) */
+const EXID = { G8U6: 'Say the word. Listen for the sh sound at the end.' };
 const BLOCK = {
   /* WS7 answer-key read (2026-12-20, Levels 6-7 and Level 2 Units 26-30): a decoy also fits, or sounds the same */
   'G7U3:read:accept': 'except sounds almost the same', 'G7U3:read:except': 'accept sounds almost the same',
@@ -201,7 +203,7 @@ const LABEL = {   /* J4 review 1: a gate label he can read at speed (12 letters 
   'oo like moon': 'oo (moon)', 'ew, u or ui': 'ew/u/ui', 'oo like book': 'oo (book)', 'oo as in book': 'oo (book)',
   'er at the end': '-er', 'or at the end': '-or', 'ar at the end': '-ar', 'en at the end': '-en', 'in at the end': '-in', 'on at the end': '-on',
   'a double letter': 'double', 'ck before le': 'ck', 'no double and no ck': 'neither',
-  /* WS7 (Levels 6-7): */ 'dropped the e': 'drop the e', 'loud first part': 'loud start', 'like jump/rain': 'jump, rain', 'like jump or rain': 'jump, rain', 'like jump, rain': 'jump, rain', 'mono (one)': 'mono', 'poly or multi (many)': 'poly/multi', 'a describing word': 'describing', 'a small linking word': 'linking', 'a small word': 'small word',
+  /* WS7 (Levels 6-7): */ 'dropped the e': 'drop the e', 'loud first part': 'loud start', 'like jump/rain': 'jump, rain', 'like jump or rain': 'jump, rain', 'like jump, rain': 'jump, rain', 'mono (one)': 'mono', 'a quiet letter': 'quiet letter', 'y for short i': 'y (short i)', 'sion that says “zhun”': 'sion (zhun)', 'tells the same': 'same', 'tells different': 'different', 'tells why': 'why', 'tells what came after': 'after', 'ch for sh': 'ch (sh)', 'poly or multi (many)': 'poly/multi', 'a describing word': 'describing', 'a small linking word': 'linking', 'a small word': 'small word',
   'a prefix only': 'prefix', 'a suffix only': 'suffix', 'a prefix and a suffix': 'both',
   'a long a sound': 'long a', 'a long e sound': 'long e', 'a long i sound': 'long i', 'a long o sound': 'long o',
   '/yoo/, as in you': 'yoo (you)', '/oo/, as in moon': 'oo (moon)', '/ar/, as in car': 'ar (car)', '/air/, as in care': 'air (care)', '/or/, as in for': 'or (for)',
@@ -262,7 +264,7 @@ units.forEach(({ g, n, U, newRule }) => {
   /* rhyme: her rhymes (a word, the rhymes, the words that do not) */
   (U.RHY || []).forEach((r) => { const rt = clean(r[1][0]), wr = (r[2] || []).map(clean).filter(Boolean).slice(0, 2); if (!rt || !clean(r[0]) || wr.length < 2 || skip('rhyme', rt)) return; items.push(['rhyme', clean(r[0]), rt].concat(nearMiss(clean(r[0]), rt, wr, pool, (r[1] || []).map(clean)))); });
   const EX = g !== 2 ? {} : { 1: 'Short a: cat. Short i: sit.', 3: 'gr is an r-blend: grab. st is an s-blend: stop. fl is an l-blend: flag.' };   /* review 2: the lesson's first example did not help him sort */
-  const ex = EX[n] || (U.teach && U.teach[0] ? String(U.teach[0].end).replace(/<[^>]+>/g, '') : '').replace(/says \/([a-z]+)\//g, 'says the $1 sound').replace(/\/([a-z]+)\//g, '$1');
+  const ex = EXID[id] !== undefined ? EXID[id] : EX[n] || (U.teach && U.teach[0] ? String(U.teach[0].end).replace(/<[^>]+>/g, '') : '').replace(/says \/([a-z]+)\//g, 'says the $1 sound').replace(/\/([a-z]+)\//g, '$1');
   /* a contraction's two long words, from her sentence's hint: doesn’t → does not (help shows doesn’t = does + not) */
   const long = {}; Object.keys(U.SENT || {}).forEach((w0) => { const w = clean(w0), m = /\(([a-z]+ [a-z]+)\)\s*$/i.exec(String(U.SENT[w0])); if (w && w.indexOf('\u2019') > 0 && m) long[w] = m[1]; });
   const LONGX = { 'won\u2019t': 'will not', 'aren\u2019t': 'are not', 'can\u2019t': 'can not', 'I\u2019m': 'I am', 'it\u2019s': 'it is' };   /* review words with no sentence */
