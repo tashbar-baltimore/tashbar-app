@@ -2,12 +2,13 @@
    Reb Avraham's stone yard (the world of the game The Builders' Yard). Stones come in stacks of 10 and as single stones:
    a stack is a ten, a stone is a one. Adding: the cart brings stones to the yard; stacks go with stacks, stones with stones; 10 loose
    stones make a new stack. Taking away: he loads stones onto the cart; when there are not enough loose stones he opens a stack.
-   Art: scene game-e5-quarry, stones game-tex-dressed-stone (both from the library). Order L23-YARD for a stack and a cart piece.
+   Art: scene game-e5-quarry, stones game-tex-dressed-stone (both from the library). Nothing ordered: the library art fits.
    Y2.show(o)   draws the yard: o.yard [stacks, stones], o.cart [stacks, stones] (or null), o.tags (numbers under the piles), o.glow (stones to pack).
    Y2.add(o)    the act: tap the cart's stacks and stones to bring them over, Make a stack when 10 or more stones, then type the sum.
    Y2.sub(o)    the act: tap stacks and stones to load them on the cart, Open a stack when needed, Done, then type what is left.
    Y2.trio(o)   the act: three carts; tap the two whose stones make 10 first, then the last; make a stack; type the sum.
    Y2.mat(o), Y2.add3(o), Y2.sub3(o): within 1,000 the yard and the cart each have 3 bins (blocks of 100, stacks, stones).
+   Y2.story(o)  a story: he picks + Add or − Take away, then does it in the yard.
    Y2.up(o)     the act: + 10 and + 1 until the yard has o.s, Done, then type how many were added.
    Y2.demo(sc, title, steps) a Watch me: steps { yard, cart, tags, glow, line }. */
 (function () {
@@ -105,14 +106,15 @@
   Y2.up = function (o) { var a = o.a, s = o.s, n = s - a;
     var it = { kind: 'scene', act: true, drawn: 1, mode: 'yard-up', n: n, say: o.say, short: o.short, why: o.why };
     it.draw = function (sc, head, finish, quiet) { var Y = [Math.floor(a / 10), a % 10], add = [0, 0], stop = false, padOn = false;
-      PV.show(sc, head + STAGE.say(it.say) + padHtml('How many did you add?', btn('y2t', '+ 10') + btn('y2o', '+ 1') + btn('y2b', '− 1', true) + btn('y2dn', 'Done')));
+      PV.show(sc, head + STAGE.say(it.say) + padHtml('How many did you add?', btn('y2t', '+ 10') + btn('y2o', '+ 1') + btn('y2bt', '− 10', true) + btn('y2b', '− 1', true) + btn('y2dn', 'Done')));
       var tot = function () { return Y[0] * 10 + Y[1]; };
-      var draw = function (fr) { Y2.show({ yard: Y, cart: null, tags: true, fresh: fr }); $('#y2b').hidden = stop || !(add[0] || add[1]);
+      var draw = function (fr) { Y2.show({ yard: Y, cart: null, tags: true, fresh: fr }); $('#y2b').hidden = stop || !add[1]; $('#y2bt').hidden = stop || !add[0];
         if (!quiet) $('#rl').innerHTML = stop ? '' : add[0] || add[1] ? (o.tags ? 'Added: ' + (add[0] * 10 + add[1]) + '.' : 'Stop at ' + s + '.') : 'Fill the yard to ' + s + '.'; };
       $('#y2t').onclick = function () { if (stop) return; if (tot() + 10 > s + 20) { PV.info('That is too many.'); return; } Y[0]++; add[0]++; tone(Y[0]); draw([Y[0] - 1, null]); };
       $('#y2o').onclick = function () { if (stop) return; if (Y[1] === 9) { Y[1] = 0; Y[0]++; } else Y[1]++; add[1]++; tone(Y[1]); draw([null, Y[1] - 1]); };
-      $('#y2b').onclick = function () { if (stop) return; if (add[1]) { add[1]--; if (Y[1] === 0) { Y[0]--; Y[1] = 9; } else Y[1]--; } else if (add[0]) { add[0]--; Y[0]--; } draw(); };
-      $('#y2dn').onclick = function () { if (stop) return; stop = true; ['#y2t', '#y2o', '#y2b', '#y2dn'].forEach(function (q) { $(q).hidden = true; });
+      $('#y2b').onclick = function () { if (stop || !add[1]) return; add[1]--; if (Y[1] === 0) { Y[0]--; Y[1] = 9; } else Y[1]--; draw(); };
+      $('#y2bt').onclick = function () { if (stop || !add[0]) return; add[0]--; Y[0]--; draw(); };
+      $('#y2dn').onclick = function () { if (stop) return; stop = true; ['#y2t', '#y2o', '#y2bt', '#y2b', '#y2dn'].forEach(function (q) { $(q).hidden = true; });
         if (tot() !== s) { it.res = 'The yard has ' + tot() + ', not ' + s + '.'; draw(); finish(false, tot(), $('#rl'), it.why); return; }
         draw(); padOn = true; $('#y2p').hidden = false; $('#y2q').hidden = false; };
       PV.pad($('#y2p'), function (val, el) { finish(val === n, val, el, it.why); }, 3);
@@ -193,6 +195,25 @@
       if (B[1] > A[1]) $('#y2ob').click();
       for (i = 0; i < B[2]; i++) $('button[data-y2m="0-2"]').click(); for (i = 0; i < B[1]; i++) $('button[data-y2m="0-1"]').click(); for (i = 0; i < B[0]; i++) $('button[data-y2m="0-0"]').click();
       $('#y2dn').click(); type(wrong ? n + 1 : n); };
+    return it; };
+  /* A STORY. o = { kind (0 more came, 1 went away, 2 how many more does one have, 3 how many more he needs), a, b, big (within 1,000), say, short, why }.
+     He picks: Add (bring stones in) or Take away (load the cart); then he does it in the yard. Kind 3 takes either: count up, or take away. */
+  Y2.story = function (o) { var k = o.kind, a = o.a, b = o.b, n = k ? a - b : a + b, plus = k === 0 || k === 3, minus = k !== 0;
+    var it = { kind: 'scene', act: true, drawn: 1, mode: 'yard-story', n: n, say: o.say, short: o.short, why: o.why };
+    var make = function (add) { var q = { tags: false, say: o.say, short: o.short, why: o.why };
+      if (add && k === 0) { q.a = a; q.b = b; return o.big ? Y2.add3(q) : Y2.add(q); }
+      if (add) { q.a = b; q.s = a; return Y2.up(q); }
+      q.a = a; q.b = b; return o.big ? Y2.sub3(q) : Y2.sub(q); };
+    it.draw = function (sc, head, finish, quiet) {
+      PV.show(sc, head + STAGE.say(it.say) + '<p class="hline">Add or take away?</p><div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">' +
+        '<button class="trade" id="y2plus" style="font-size:22px;padding:12px 20px">+ Add</button><button class="trade" id="y2minus" style="font-size:22px;padding:12px 20px">− Take away</button></div>');
+      if (o.big) Y2.mat({ rows: [[Math.floor(a / 100), Math.floor(a / 10) % 10, a % 10], null], tags: true }); else Y2.show({ yard: [Math.floor(a / 10), a % 10], cart: null, tags: true });
+      var go = function (add) { if (add ? !plus : !minus) { it.res = k === 0 ? 'More came: add.' : k === 1 ? 'Some went away: take away.' : 'How many more: take away.'; finish(false, add ? '+' : '−', $(add ? '#y2plus' : '#y2minus'), it.why); return; }
+        if (add && k === 3 && o.big) { it.res = 'Take away here.'; finish(false, '+', $('#y2plus'), it.why); return; }
+        var inner = make(add); it.innerAuto = inner.auto; STAGE.tone([[660, .05, .08, 'triangle']]); inner.draw(sc, head, finish, quiet); };
+      $('#y2plus').onclick = function () { go(true); }; $('#y2minus').onclick = function () { go(false); }; };
+    it.auto = function (wrong) { if (wrong) { $(plus && !minus ? '#y2minus' : '#y2plus').click(); if (it.innerAuto) it.innerAuto(true); return; }
+      $(k === 0 ? '#y2plus' : '#y2minus').click(); it.innerAuto(false); };
     return it; };
   /* Watch me in the yard */
   Y2.demo = function (sc, title, steps, end) {
