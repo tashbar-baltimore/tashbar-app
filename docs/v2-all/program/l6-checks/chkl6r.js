@@ -51,6 +51,17 @@ function checkItem(it) {
     const ua = it.A[1] / it.A[0], ub = it.B[1] / it.B[0], w = near(ua, ub) ? 2 : ua < ub ? 0 : 1;
     if (w !== it.ans) fail(it, 'better buy key ' + it.n + ', worked ' + ['A', 'B', 'Same'][w]);
     if (it.A[0] === it.B[0]) fail(it, 'same size boxes'); return; }
+  /* ineq8: bags on both sides; the answer line */
+  if (it.kind === 'bags2') { items++; m = say.match(/^Solve (\d*)n(?: \+ (\d+))? = (\d*)n \+ (\d+)\. Get n alone\.$/); if (!m) return fail(it, 'bags2 ask not read');
+    const A = m[1] === '' ? 1 : +m[1], b = +(m[2] || 0), C = m[3] === '' ? 1 : +m[3], d = +m[4], n = (d - b) / (A - C);
+    if (A <= C || n !== it.ans || n % 1 || n <= 0) fail(it, 'bags2 key ' + it.ans + ', worked ' + n); return; }
+  if (it.kind === 'stretch') { items++; m = say.match(/^Solve (−?\d*)n(?: ([+−]) (\d+))? ([<>≤≥]) (−?\d+)\. Show every answer\.$/); if (!m) return fail(it, 'stretch ask not read');
+    const num = function (s) { return +String(s).replace('−', '-'); }, A = m[1] === '' ? 1 : m[1] === '−' ? -1 : num(m[1]), b = m[2] ? (m[2] === '+' ? 1 : -1) * +m[3] : 0, c = num(m[5]);
+    const k = (c - b) / A, FL = { '<': '>', '>': '<', '≤': '≥', '≥': '≤' }, sol = A < 0 ? FL[m[4]] : m[4], want = 'n ' + sol + ' ' + (k < 0 ? '−' + -k : k);
+    if (k % 1 || it.ans !== want) fail(it, 'stretch key ' + it.ans + ', worked ' + want);
+    const T = { '<': (x, y) => x < y, '>': (x, y) => x > y, '≤': (x, y) => x <= y, '≥': (x, y) => x >= y };   /* test by value on both sides of k */
+    if (!T[m[4]](A * (k + (/>|≥/.test(sol) ? 1 : -1)) + b, c) || T[m[4]](A * (k + (/>|≥/.test(sol) ? -1 : 1)) + b, c)) fail(it, 'stretch direction wrong ' + it.ans);
+    return; }
   /* eq8: two steps on the table */
   if (it.kind === 'sides2') { items++; m = say.match(/^Solve (\d+)n ([+−]) (\d+) = (\d+)\. Get one box alone\.$/); if (!m) return fail(it, 'sides2 ask not read');
     const n = ((m[2] === '+' ? +m[4] - +m[3] : +m[4] + +m[3])) / +m[1]; if (n !== it.ans || n % 1 || n <= 0) fail(it, 'sides2 key ' + it.ans + ', worked ' + n); return; }
