@@ -13,6 +13,7 @@
     avrumi: '/pics/core-c45-cast-avrumi.webp', binyamin: '/pics/core-c45-cast-binyamin.webp', dovid: '/pics/core-c45-cast-dovid.webp' };
   var Q = '<span style="color:#e0452b">?</span>';
   var p = function (t) { return t.charAt(0) === '−' ? '(' + t + ')' : t; };   /* a minus number after a sign goes in ( ) */
+  var PL = { 2: 'halves', 3: 'thirds', 4: 'fourths', 5: 'fifths', 6: 'sixths', 7: 'sevenths', 8: 'eighths', 9: 'ninths', 10: 'tenths', 12: 'twelfths', 15: 'fifteenths', 20: 'twentieths', 24: 'twenty-fourths' };
   var D = function (t) { return sg(t / 10); };   /* tenths as a decimal: 25 -> 2.5, -5 -> −0.5 */
   var nz = function (a, b) { var v; do { v = R(a, b); } while (!v); return v; };
   var gcd = function (a, b) { return b ? gcd(b, a % b) : Math.abs(a); };
@@ -52,7 +53,7 @@
       if (out.length < 3 || new Set(out).size < out.length) continue; out = [out[0]].concat(mix(out.slice(1)).slice(0, 2));
       var shw = F(n1, d1) + (minus ? ' − ' : ' + ') + p(F(n2, d2));
       return G4.shuf({ kind: 'pick', say: minus ? 'Subtract. Add the opposite.' : 'Add. Make the bottoms the same.', show: B(shw + ' = ' + Q), opts: out, right: 0, n: out[0], short: shw,
-        why: (RegExp('/' + L + '$').test(F(n1, d1)) && RegExp('/' + L + '$').test(F(n2, d2)) ? '' : 'In ' + L + 'ths: ' + sg(a) + '/' + L + (minus ? ' − ' : ' + ') + p(sg(b) + '/' + L) + '. ') + (minus ? 'Add the opposite. ' : '') + 'The tops: ' + sg(a) + ' + ' + p(sg(s * b)) + ' = ' + sg(r) + '. So <b>' + out[0] + '</b>.' }); } }
+        why: (RegExp('/' + L + '$').test(F(n1, d1)) && RegExp('/' + L + '$').test(F(n2, d2)) ? '' : 'In ' + PL[L] + ': ' + sg(a) + '/' + L + (minus ? ' − ' : ' + ') + p(sg(b) + '/' + L) + '. ') + (minus ? 'Add the opposite. ' : '') + 'The tops: ' + sg(a) + ' + ' + p(sg(s * b)) + ' = ' + sg(r) + '. So <b>' + out[0] + '</b>.' }); } }
   };
   /* ---- the height line (scene mode, 2026-12-21, seat L-68): over the Yam HaMelach photo, a tall line of heights from −1.0 km to 1.0 km,
      with sea level (0) marked. The class trip bus (m2-cut-trip-bus) stands at a height; he drives it up and down by tenths to work out a
@@ -74,7 +75,8 @@
     if (o.start != null) h += '<div style="position:absolute;left:38%;width:12%;top:' + Y(o.start) + '%;border-top:3px dashed #1d5fb0;pointer-events:none"></div><div class="pv-vlab" style="left:56%;top:' + Y(o.start) + '%">start ' + km(o.start) + '</div>';
     (o.marks || []).forEach(function (m) { h += '<div style="position:absolute;left:38%;width:14%;top:' + Y(m[0]) + '%;border-top:3px solid #c0392b;pointer-events:none"></div><div class="pv-vlab" style="left:62%;top:' + Y(m[0]) + '%">' + m[1] + '</div>'; });
     if (o.at != null) h += '<img src="' + BUS + '" alt="" style="position:absolute;left:41.5%;width:9%;top:' + (Y(o.at) - 7) + '%;pointer-events:none;transition:top .35s ease">' +
-      '<div class="pv-vlab big" style="left:' + (o.start != null && o.start !== o.at ? 68 : 58) + '%;top:' + Y(o.at) + '%">' + km(o.at) + '</div>';
+      ((o.marks || []).some(function (m) { return Math.abs(m[0] - o.at) <= 1; }) || o.start != null && o.start !== o.at && Math.abs(o.start - o.at) <= 1 ? '' :   /* rev11: never cover a place's label */
+      '<div class="pv-vlab big" style="left:' + (o.start != null && o.start !== o.at ? 68 : 58) + '%;top:' + Y(o.at) + '%">' + km(o.at) + '</div>');
     if (o.note) h += '<div class="pv-vlab big" style="left:50%;top:95%">' + o.note + '</div>';
     var el = $('#pvspots'); if (el) el.innerHTML = h; };
   /* the act: drive the bus. type 'add' (a + b, b below zero or a below zero), 'sub' (a − b, b may be below zero) */
@@ -100,17 +102,23 @@
   var farAct = function () { var pr; for (;;) { pr = mix(PLACES).slice(0, 2); if (pr[0][1] * pr[1][1] < 0 || R(0, 3) === 0 && pr[0][1] !== pr[1][1]) break; }
     var hi = pr[0][1] > pr[1][1] ? pr[0] : pr[1], lo = hi === pr[0] ? pr[1] : pr[0], d = hi[1] - lo[1];
     var it = { kind: 'far', act: true, drawn: 1, hi: hi, lo: lo, ans: d, n: D(d), short: lo[0] + ' to ' + hi[0], pay: D(d) + ' km!',
-      say: 'From ' + lo[0] + ' to ' + hi[0] + '. How far up?', show: tell('Start the bus at the lower place. Climb to the higher one.'),
+      say: 'From ' + lo[0] + ' to ' + hi[0] + '. How far up?', show: tell('Work it out. Type how far. Then the bus climbs.'),
       why: 'The higher minus the lower: ' + D(hi[1]) + ' − ' + p(D(lo[1])) + ' = ' + D(hi[1]) + ' + ' + p(D(-lo[1])) + ' = <b>' + D(d) + '</b> km.' };
-    it.draw = function (sc, head, finish) { var t = lo[1], mk = [[hi[1], hi[0] + ' ' + km(hi[1])], [lo[1], lo[0] + ' ' + km(lo[1])]];
-      PV.show(sc, head + STAGE.say(it.say) + it.show + '<div class="runline" id="rl"></div><div class="hopbtns"><button class="trade" id="d1">▼ 0.1</button><button class="trade" id="u1">▲ 0.1</button><button class="trade" id="u5">▲ 0.5</button><button class="trade" id="tk">Check</button></div>');
+    /* rev11: he types how far first; then the bus climbs and shows it */
+    it.draw = function (sc, head, finish) { var t = lo[1], mk = [[hi[1], hi[0] + ' ' + km(hi[1])], [lo[1], lo[0] + ' ' + km(lo[1])]], typed = '', keys = '';
+      for (var q = 1; q <= 10; q++) keys += '<button class="trade pv-key" data-fk="' + (q % 10) + '">' + (q % 10) + '</button>';
+      PV.show(sc, head + STAGE.say(it.say) + it.show + '<div class="runline" id="rl"></div><div class="hopbtns">' + keys + '<button class="trade pv-key" id="fkd">.</button><button class="trade pv-key" id="fkb">⌫</button><button class="trade" id="tk">Climb and see</button></div>');
       if ($('#pvsc')) $('#pvsc').classList.add('asking');
-      var show = function () { line({ at: t, marks: mk }); $('#rl').textContent = 'Climbed ' + D(t - lo[1]) + ' km'; };
-      var go = function (dd) { if (t + dd < lo[1] || t + dd > HI) return; t += dd; STAGE.tone([[480 + t * 12, .05, .08, 'sine']]); show(); };
-      $('#d1').onclick = function () { go(-1); }; $('#u1').onclick = function () { go(1); }; $('#u5').onclick = function () { go(5); };
-      $('#tk').onclick = function () { finish(t === hi[1], 'climbed ' + D(t - lo[1]), $('#tk'), t === hi[1] ? it.why : 'The bus is not at ' + hi[0] + ' yet. ' + it.why); };
+      var show = function () { line({ at: t, marks: mk }); $('#rl').textContent = 'How far up: ' + (typed || '?') + ' km'; };
+      document.querySelectorAll('[data-fk]').forEach(function (k) { k.onclick = function () { if (typed.length < 4) { typed += k.dataset.fk; show(); } }; });
+      $('#fkd').onclick = function () { if (typed.indexOf('.') < 0) { typed += typed ? '.' : '0.'; show(); } };
+      $('#fkb').onclick = function () { typed = typed.slice(0, -1); show(); };
+      $('#tk').onclick = function () { if (!typed) { PV.info('How far up? Type it first.'); return; } var v = Math.round(+typed * 10), ok = v === d;
+        finish(ok, typed + ' km', $('#tk'), ok ? it.why : typed + ' km is not it. ' + it.why);
+        var climb = function () { if (t >= hi[1]) { $('#rl').textContent = 'Climbed ' + D(d) + ' km'; return; } t++; line({ at: t, marks: mk }); $('#rl').textContent = 'Climbed ' + D(t - lo[1]) + ' km'; setTimeout(climb, 180); };
+        climb(); };
       show(); };
-    it.auto = function (wrong) { for (var k = 0; k < (wrong ? d - 1 : d); k++) $('#u1').click(); $('#tk').click(); };
+    it.auto = function (wrong) { String(D(wrong ? d + 1 : d)).split('').forEach(function (ch) { if (ch === '.') $('#fkd').click(); else $('[data-fk="' + ch + '"]').click(); }); $('#tk').click(); };
     return it; };
   var LEVELS = [
     { name: 'Level 1: add below zero', n: 2, gen: function (k) { return [function () { return tripAct('add'); }, I.most][k](); } },
@@ -150,7 +158,7 @@
       { draw: L({ at: 0, start: 8, note: 'Down 0.8 to sea level' }), line: '+ (−1.2) means go down 1.2. Down 0.8 to sea level.' },
       { draw: L({ at: -4, start: 8, note: '0.8 + (−1.2) = −0.4' }), line: 'Down 0.4 more: −0.4 km. Below the sea.' }]);
   } });
-  S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Plus a minus number: go down.', false]; PV.ask(sc, tripAct('add'), 'learn', PV.go); } });
+  S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Plus a plus number: go up. Plus a minus number: go down.', false]; PV.ask(sc, tripAct('add'), 'learn', PV.go); } });
   S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['Different signs: take the smaller size away.', true];
     PV.ask(sc, { kind: 'who', say: 'What is −2.5 + 4? Who\'s right?', show: B('−2.5 + 4'),
       opts: [{ name: 'Avrumi', say: '1.5. 4 − 2.5. The 4 is bigger.', pic: PIC.avrumi }, { name: 'Binyamin', say: '−6.5. I added the sizes.', pic: PIC.binyamin }, { name: 'Dovid', say: '−1.5. I kept the minus.', pic: PIC.dovid }], right: 0,
@@ -163,7 +171,7 @@
       { draw: L({ at: 1, start: -4, note: '−0.4 + 0.5 = 0.1' }), line: 'Go up 0.5: 0.1 km. The top of Masada.' }]);
   } });
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Minus a plus: down. Minus a minus: up.', false]; PV.ask(sc, tripAct('sub'), 'learn', PV.go); } });
-  S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Change − to + the opposite.', true]; PV.ask(sc, I.same(), 'learn', PV.go); } });
+  S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Change − to +. Then change the sign of the second number.', true]; PV.ask(sc, I.same(), 'learn', PV.go); } });
   S.push({ id: 'we5', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Climb from the low place to the high place.', false]; PV.ask(sc, farAct(), 'learn', PV.go); } });
   S.push({ id: 'teach3', sec: 'learn', label: 'Watch me: fractions', run: function (sc) {
     G4.worked(sc, 'Fractions with signs: <em>same bottoms</em> first.', [B('−3/4 + 1/2'), B('−3/4 + 2/4'), B('−3 + 2 = −1'), B('−1/4')],
