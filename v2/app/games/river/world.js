@@ -23,6 +23,10 @@ const MOODS = {   /* sky top, horizon, fog, sun colour and strength, hemi light,
   c10: { top: 0x1d2a5a, hor: 0xc98ab0, fog: 0xb78aa0, sun: 0xffb27a, sunI: 1.5, hemi: 0.8, water: 0x364f75, trees: 0.5, rocks: 0.9 },   /* purple dusk */
   c11: { top: 0x3f86d8, hor: 0xf4ecd0, fog: 0xe8e2cc, sun: 0xfff0c8, sunI: 2.3, hemi: 1.1, water: 0x3a92a8, trees: 0.5, rocks: 0.5 },   /* chapter 4: the wide sunny mouth, */
   c12: { top: 0x23305e, hor: 0xffb070, fog: 0xe6a684, sun: 0xff9050, sunI: 1.6, hemi: 0.85, water: 0x3a5a80, trees: 0.4, rocks: 0.8 },   /* sunset at the sea */
+  c13: { top: 0x2a6fd0, hor: 0xd9eef6, fog: 0xcfe6ee, sun: 0xffffff, sunI: 2.4, hemi: 1.1, water: 0x2a7fa8, trees: 0.3, rocks: 0.6 },   /* chapter 5: the open sea, bright, */
+  c14: { top: 0x48607c, hor: 0xc2ccd6, fog: 0xb8c4ce, sun: 0xe6eef4, sunI: 1.4, hemi: 1.0, water: 0x3a6478, trees: 0.3, rocks: 1.0, near: 30, far: 200 },   /* grey squall, */
+  c15: { top: 0x3570b8, hor: 0xf0e2c0, fog: 0xe4dcc4, sun: 0xfff0cc, sunI: 2.1, hemi: 1.05, water: 0x2f86a0, trees: 0.3, rocks: 0.6 },   /* golden afternoon, */
+  c16: { top: 0x1b2450, hor: 0xff9a6a, fog: 0xd89880, sun: 0xff8848, sunI: 1.5, hemi: 0.8, water: 0x34507a, trees: 0.3, rocks: 0.8 },   /* the last sunset */
   c4: { top: 0x3a4f8f, hor: 0xffc999, fog: 0xe8c9b0, sun: 0xffbf80, sunI: 1.9, hemi: 0.9, water: 0x4a6f8a, trees: 0.7, rocks: 0.6 }
 };
 const RW = 9, RA = 7, WAIT = 12, AGROUND = 7.5;   /* AGROUND: a wrong channel's sand bar stops the boat here, every channel's number in view */   /* WAIT: how far before the rope the boat stops and waits for his choice (close enough to read every mark) */   /* the river's half width; the rope's half length (where 'lo' and 'hi' sit) */
@@ -99,7 +103,7 @@ export async function createWorld(canvas) {
   { const r = rnd(555); for (let i = 0; i < 12; i++) { const side = i % 2 ? 1 : -1; land.push({ k: 'house', i, x: side * (RW + 5 + r() * 9), off: i * 24 + r() * 10, sc: 5 + r() * 2, rot: (side > 0 ? -1.2 : 1.2) + r() * 0.5, s: 0 }); }
     for (let i = 0; i < 4; i++) { const side = i % 2 ? 1 : -1; land.push({ k: 'lock', i, x: side * (RW + 0.6), off: 40 + Math.floor(i / 2) * 140, sc: 6, rot: side > 0 ? Math.PI : 0, s: 0 }); } }
   function placeLand() {
-    const mood = M === MOODS.c2 || M === MOODS.c5 || M === MOODS.c8 || M === MOODS.c11 ? 'c2' : M === MOODS.c3 || M === MOODS.c6 || M === MOODS.c9 ? 'c3' : M === MOODS.c4 || M === MOODS.c7 || M === MOODS.c10 || M === MOODS.c12 ? 'c4' : 'c1';   /* chapter 2 meets the same places again */
+    const mood = M === MOODS.c2 || M === MOODS.c5 || M === MOODS.c8 || M === MOODS.c11 || M === MOODS.c13 ? 'c2' : M === MOODS.c3 || M === MOODS.c6 || M === MOODS.c9 || M === MOODS.c14 || M === MOODS.c15 ? 'c3' : M === MOODS.c4 || M === MOODS.c7 || M === MOODS.c10 || M === MOODS.c12 || M === MOODS.c16 ? 'c4' : 'c1';   /* chapter 2 meets the same places again */
     for (const p of land) { const set = p.k === 'house' ? houses : locks, on = (p.k === 'house' && mood === 'c4') || (p.k === 'lock' && mood === 'c2');
       if (!on) { set.hide(p.i); continue; }
       if (!p.s || p.s < Tr - 25) p.s = (p.s ? p.s + (p.k === 'house' ? 300 : 280) : Tr + p.off);

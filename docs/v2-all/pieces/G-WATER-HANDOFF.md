@@ -101,7 +101,13 @@ cargo: wood for the new aron; How to do it + per-mistake teaching). NOT yet revi
    boxes (c4). Next: screens of chapter 2 again + chapters 3-4, then ONE fresh review of chapters 2-4 -> river-rev8.json; fix under 4;
    then half.js: ufr6 mfr6 dfr6 -> W5 W6 W7, adec5 mdec6 dec7 -> W8 W9 W10, fdp7 dec8 -> W11 W12 (move them off the Harbour Pilot,
    as dec5 was), and `node v2/tests/half.js`.
-3. Then g3-math/dec3 (own level) and the Grade 6-8 integer and number-line rows (needs negative channels: push() now refuses n <= 0).
+3. Chapter 5 "The Open Sea" is BUILT (below zero; ropes with 0 in the middle): W13 int7a (add, take away = add the opposite, the
+   biggest below zero), W14 int7b (drops on the rope, times and divide signs), W15 rat8a (decimals and fourths below zero), W16 rat8b
+   (decimals, fractions times wholes, divide fractions, signs). Slips from the lessons: added the sizes, kept the wrong sign, took away
+   instead of adding the opposite, times-not-plus, divided instead of times, did not flip. bank text writes the real minus (U+2212);
+   help.spoken says "negative" for a minus before a number. Checks: scratch chk5.js bad 0 long 0, game-mistakes clean (16 levels, 655).
+   Still to review (rev9). half.js after it passes: int7a int7b rat8a rat8b -> W13-W16 (now on sky-bridges). Then g3-math/dec3 (its own
+   level) and g4-math/neg5 (temperatures below zero) if it fits.
 4. Art: GAME-RIVER-1 and GAME-RIVER-2 (both SENT 2026-12-20, docs/art-orders/) not arrived; swap them in when they land in the Art Inbox.
 5. Still waiting: recorded voices; the teacher's view of P.slips (F-LOOP F7).
 
