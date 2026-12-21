@@ -51,6 +51,16 @@ function checkItem(it) {
     const ua = it.A[1] / it.A[0], ub = it.B[1] / it.B[0], w = near(ua, ub) ? 2 : ua < ub ? 0 : 1;
     if (w !== it.ans) fail(it, 'better buy key ' + it.n + ', worked ' + ['A', 'B', 'Same'][w]);
     if (it.A[0] === it.B[0]) fail(it, 'same size boxes'); return; }
+  /* story8: the height board; the map grid */
+  if (it.kind === 'height') { items++; const H = { 'Har Meron': 1200, 'Yerushalayim': 750, "Be'er Sheva": 260, 'the sea': 0, 'the Kinneret': -210, 'the Yam HaMelach': -430 };
+    m = it.mode === 'far' ? say.match(/^(.+) and (.+)\. How far apart\?$/) : say.match(/^From (.+) to (.+)\. What is the change\?$/); if (!m) return fail(it, 'height ask not read');
+    const lc = s => s[0].toLowerCase() + s.slice(1), a = H[m[1]] != null ? H[m[1]] : H[lc(m[1])], b = H[m[2]]; if (a == null || b == null) return fail(it, 'height place not known: ' + m[1] + ' / ' + m[2]);
+    const want = it.mode === 'far' ? Math.abs(b - a) : b - a; if (want !== it.ans || !want) fail(it, 'height key ' + it.ans + ', worked ' + want); return; }
+  if (it.kind === 'grid') { items++; const T = { 'Teverya': [1, 4], 'Tzfas': [1, 5], 'the Yarden': [1, 2], 'Haifa': [-1, 4], 'Tel Aviv': [-2, 2], 'Ashkelon': [-3, -1], "Be'er Sheva": [-1, -2], 'the Yam HaMelach': [1, -1], 'the Arava': [1, -3] };
+    const sgn = v => (v < 0 ? '−' + -v : String(v)), pr = q => '(' + sgn(q[0]) + ', ' + sgn(q[1]) + ')';
+    if (it.mode === 'name') { m = say.match(/^Which pair names (.+)\?$/); if (!m || !T[m[1]]) return fail(it, 'grid town not read'); if (it.ans !== pr(T[m[1]])) fail(it, 'grid key ' + it.ans + ', town at ' + pr(T[m[1]])); }
+    else { m = say.match(/^Drive the bus to (\(.+\))\.$/); if (!m || m[1] !== it.ans) fail(it, 'grid put key ' + it.ans); }
+    if (it.X === it.Y) fail(it, 'pair turned round is the same point'); return; }
   /* ineq8: bags on both sides; the answer line */
   if (it.kind === 'bags2') { items++; m = say.match(/^Solve (\d*)n(?: \+ (\d+))? = (\d*)n \+ (\d+)\. Get n alone\.$/); if (!m) return fail(it, 'bags2 ask not read');
     const A = m[1] === '' ? 1 : +m[1], b = +(m[2] || 0), C = m[3] === '' ? 1 : +m[3], d = +m[4], n = (d - b) / (A - C);
@@ -200,6 +210,8 @@ function checkItem(it) {
     if ((m = show.match(/On the map, 1 cm stands for (\d+) miles\. Two towns are (\d+) miles apart\./))) return key(it, m[2] / m[1]);
     if ((m = show.match(/100 amos long and 50 amos wide\. Draw it with 1 cm for (\d+) amos\./))) return key(it, (/wide/.test(say) ? 50 : 100) / m[1]);
     if ((m = say.match(/Rule: times (\d+)\. Find y\./)) && (m = [m[1], show.match(/x = (\d+)/)[1]])) return key(it, m[0] * m[1]);
+    if ((m = show.match(/(?:A diver goes down|The water rises) ([\d.]+) m each (?:minute|day)\. (?:He goes|It rises) for (\d+) (?:minutes|days)\./))) return key(it, Math.round((/diver/.test(show) ? -1 : 1) * m[1] * m[2] * 10) / 10);   /* story8 */
+    if ((m = show.match(/At night it is (−?[\d.]+)°\. By (?:noon|morning) it is ([\d.]+)° (warmer|colder)\./))) return key(it, Math.round((+m[1].replace('−', '-') + (m[3] === 'warmer' ? 1 : -1) * +m[2]) * 10) / 10);   /* story8 */
     if ((m = show.match(/^(.*) = \?$/))) return key(it, calc(m[1]));
   }
   hand[say] = (hand[say] || 0) + 1;
