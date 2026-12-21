@@ -1,0 +1,461 @@
+{
+ "reviewer": "fresh reviewer (did not write these lessons)",
+ "date": "2026-12-21",
+ "build": "e2d034024 (branch claude/charming-tesla-0uh6a0)",
+ "method": "Read tray3.js and every lesson file (times1-5, div1-4, sq1) and the pv.js parts used (findall, quiet check mode). Worked every question kind by hand over all its random draws: answers, every 'What went wrong?' decoy (algebra over the draw ranges), both-true choices, card duplicates, and every line a boy sees for the 8-word and plain-words rules. Looked at the robot screens (1366 and 390) in scratchpad sh9-sh15: Watch me, Together, practice, the oops check item and Done. Matched each lesson to its Sky Bridges level in games/sky-bridges/bank.js. Not re-run.",
+ "lessons": {
+  "g3-math/times1": {
+   "scores": {
+    "1 skill stated": 5,
+    "2 builds on": 5,
+    "3 proven order": 5,
+    "4 every tap thinks": 3,
+    "5 words a weak reader gets": 4,
+    "6 How to do it": 5,
+    "7 right answers": 5,
+    "8 pictures": 3,
+    "9 frum, warm, kosher": 5,
+    "feel": 4,
+    "pair": 4,
+    "words": 4
+   },
+   "lowest score": 3,
+   "wrongAnswers": 0,
+   "proofCheck": [
+    {
+     "q": "ten/five/two/one/zero: answer a*b for every draw (a 3-9, b 3-9)",
+     "yes": true
+    },
+    {
+     "q": "zero: no pile, keypad at once, answer 0",
+     "yes": true
+    },
+    {
+     "q": "oops 0 x b = b: 'He forgot to add 1' (b+1) and 'He should say b0' (10b) are false for b 4-9",
+     "yes": true
+    },
+    {
+     "q": "any two choices both true",
+     "yes": false
+    },
+    {
+     "q": "any instruction over 8 words",
+     "yes": false
+    }
+   ],
+   "why": "Clear Today, warm-up, three ways each with Watch me and Together on the tray, a ladder of 6 and a check of 6 with the 0 x b mistake. Answers right for every draw. Pile taps only repeat the row count he was told, and the first practice level (tags on) prints the total at the last row, so 2 of 6 tries show the answer. The oops item has no tray picture. Level 'Times 2' can serve a story of 5s or 10s.",
+   "mustFix": [
+    "times1.js LEVELS[1] 'Times 2': its second item is I.story(), which draws b from [2,5,10] and a from 3-9, so a level named 'Times 2' often asks 7 x 5. Make that story 2 rows (put(2, b, ...)) or rename the level."
+   ],
+   "verified": [],
+   "round": 1
+  },
+  "g3-math/times2": {
+   "scores": {
+    "1 skill stated": 5,
+    "2 builds on": 5,
+    "3 proven order": 5,
+    "4 every tap thinks": 4,
+    "5 words a weak reader gets": 3,
+    "6 How to do it": 5,
+    "7 right answers": 5,
+    "8 pictures": 3,
+    "9 frum, warm, kosher": 5,
+    "feel": 4,
+    "pair": 4,
+    "words": 3
+   },
+   "lowest score": 3,
+   "wrongAnswers": 0,
+   "proofCheck": [
+    {
+     "q": "3/4/6 x c: left part = split*c, total a*c, for every c (cOf skips c=a and the Watch me facts)",
+     "yes": true
+    },
+    {
+     "q": "oops a+c: decoy a(c+1)=a+c needs a=1; (a-1)c=a+c needs c=3 when a=3, which cOf skips",
+     "yes": true
+    },
+    {
+     "q": "any two choices both true",
+     "yes": false
+    },
+    {
+     "q": "oops choices at most 8 words",
+     "yes": false
+    }
+   ],
+   "why": "Builds well on the double: the split tray and the 'left part first' keypad make him use 2 rows, then the rest. Answers right for every draw. The oops choices run to 10 words ('He did 6 rows of 9, not 6 rows of 8.').",
+   "mustFix": [
+    "times2.js I.oops opts: shorten to 8 words or fewer, e.g. 'He added ' + a + ' and ' + c + '.', 'He did ' + a + ' rows of ' + (c + 1) + '.', 'He did ' + (a - 1) + ' rows of ' + c + '.'"
+   ],
+   "verified": [],
+   "round": 1
+  },
+  "g3-math/times3": {
+   "scores": {
+    "1 skill stated": 5,
+    "2 builds on": 5,
+    "3 proven order": 4,
+    "4 every tap thinks": 4,
+    "5 words a weak reader gets": 3,
+    "6 How to do it": 4,
+    "7 right answers": 5,
+    "8 pictures": 3,
+    "9 frum, warm, kosher": 5,
+    "feel": 4,
+    "pair": 4,
+    "words": 3
+   },
+   "lowest score": 3,
+   "wrongAnswers": 0,
+   "proofCheck": [
+    {
+     "q": "7 x c (5+2), 8 x c (4+4), 9 x c (10 rows less 1): parts and totals right for every c",
+     "yes": true
+    },
+    {
+     "q": "oops 10c-9: '2 rows' gives 8c (needs c=4.5), '1 row of c-1' gives 9c+1 (needs c=10); both false",
+     "yes": true
+    },
+    {
+     "q": "any two choices both true",
+     "yes": false
+    },
+    {
+     "q": "oops choices at most 8 words",
+     "yes": false
+    }
+   ],
+   "why": "Strong 9s act: 10 rows, write 10c, then take one row away. Answers right for every draw. But the reteach only cuts 7s and 8s, while the check's mistake is about 9s (its header promises a 'minus' act that is not there). Choices run to 9 words. The Together hint 'Tap a row to take it away.' shows while the rows are locked ('First write how many.'). On the phone a tray row is about 10 px tall, too small to tap.",
+   "mustFix": [
+    "times3.js reteach: add the 9s way the check tests (10 rows less 1), e.g. a second PV.ask that shows A(10, c), asks 10 x c, then takes one row away, as the header comment says.",
+    "times3.js I.oops opts: shorten to 8 words or fewer, e.g. 'He took away 9, not ' + c + '.', 'He took away 2 rows.', 'He took away ' + (c - 1) + '.'",
+    "tray3.js T3.act modes 'fix' and 'div' with start: tray rows are about 10 px tall at 390 wide; add a 'Take a row away' button beside the pile so taking rows away works on a phone."
+   ],
+   "verified": [],
+   "round": 1
+  },
+  "g3-math/times4": {
+   "scores": {
+    "1 skill stated": 5,
+    "2 builds on": 5,
+    "3 proven order": 5,
+    "4 every tap thinks": 4,
+    "5 words a weak reader gets": 3,
+    "6 How to do it": 5,
+    "7 right answers": 5,
+    "8 pictures": 3,
+    "9 frum, warm, kosher": 5,
+    "feel": 4,
+    "pair": 4,
+    "words": 2
+   },
+   "lowest score": 2,
+   "wrongAnswers": 0,
+   "proofCheck": [
+    {
+     "q": "break apart a (6-9) x c: part 5c, total ac for every draw",
+     "yes": true
+    },
+    {
+     "q": "turn: small rows of big, total big*small",
+     "yes": true
+    },
+    {
+     "q": "oops 5c+k: '(k+1) rows' needs (k+1)c=k, 'k rows of c+1' needs k(c+1)=k; both impossible",
+     "yes": true
+    },
+    {
+     "q": "any two choices both true",
+     "yes": false
+    },
+    {
+     "q": "every line grammatical for every draw",
+     "yes": false
+    }
+   ],
+   "why": "Two clear ways (5 rows and the rest; turn it around) on the tray. Answers right for every draw. When a = 6 (k = 1) the oops choices read 'not 1 rows of 7' and 'added 1 rows of 8', and every oops choice is 10-11 words.",
+   "mustFix": [
+    "times4.js I.oops: k = a - 5 can be 1, giving '1 rows' in opts[0] and opts[2]; use (k === 1 ? 'row' : 'rows'), or draw a from 7-8 only.",
+    "times4.js I.oops opts: shorten to 8 words or fewer, e.g. 'He added ' + k + ', not ' + k + ' rows.', 'He added ' + (k + 1) + ' rows.', 'He used rows of ' + (c + 1) + '.'"
+   ],
+   "verified": [],
+   "round": 1
+  },
+  "g3-math/times5": {
+   "scores": {
+    "1 skill stated": 5,
+    "2 builds on": 5,
+    "3 proven order": 5,
+    "4 every tap thinks": 4,
+    "5 words a weak reader gets": 3,
+    "6 How to do it": 5,
+    "7 right answers": 1,
+    "8 pictures": 3,
+    "9 frum, warm, kosher": 5,
+    "feel": 4,
+    "pair": 4,
+    "words": 3
+   },
+   "lowest score": 1,
+   "wrongAnswers": 1,
+   "proofCheck": [
+    {
+     "q": "k x t0: bags kt, rolls 10kt for every draw (kt <= 60, Watch me facts skipped)",
+     "yes": true
+    },
+    {
+     "q": "oops kt*100: every decoy is a false statement",
+     "yes": false
+    },
+    {
+     "q": "any two choices both true",
+     "yes": true
+    },
+    {
+     "q": "warm-up why grammatical when a = 6",
+     "yes": false
+    }
+   ],
+   "why": "Bags of 10 on the tray, bags first then rolls, is a good model. But in the oops item the third choice is true arithmetic: the robot run shows '10 bags are 100 rolls, not 1,000.' (right) beside '20 bags are 200 rolls, not 1,000.', which is also true, so a boy who checks each line finds two true ones and is marked wrong. Counted as a wrong answer. Watch me line '30 already ends in 0.' does not say why it matters. Warm-up why says '1 more rows' when a = 6. The game also asks 30 x 6 (both orders); the lesson shows only 6 x 30 (pair note, game closed).",
+   "mustFix": [
+    "times5.js I.oops opts[2]: replace the true line (k*t+10) + ' bags are ' + ... + ' rolls' with a false one, e.g. k * t + ' bags are ' + PV.fmt(bad) + ' rolls.' or 'He needs ' + PV.fmt(k * t * 10) + ' bags.'",
+    "times5.js teach2: replace '30 already ends in 0.' with a plain step, e.g. '30 bags. Each bag has 10.'",
+    "times5.js review1 why: (a - 5) + ' more rows' reads '1 more rows' when a = 6; use row/rows."
+   ],
+   "verified": [],
+   "round": 1
+  },
+  "g3-math/div1": {
+   "scores": {
+    "1 skill stated": 5,
+    "2 builds on": 5,
+    "3 proven order": 5,
+    "4 every tap thinks": 2,
+    "5 words a weak reader gets": 3,
+    "6 How to do it": 5,
+    "7 right answers": 5,
+    "8 pictures": 3,
+    "9 frum, warm, kosher": 5,
+    "feel": 3,
+    "pair": 4,
+    "words": 3
+   },
+   "lowest score": 2,
+   "wrongAnswers": 0,
+   "proofCheck": [
+    {
+     "q": "share k plates (2-5), q each (2-6): answer q; rows of q to n: answer k",
+     "yes": true
+    },
+    {
+     "q": "oops plates q+1 ... q-1 (k,q >= 3): 'used n+2 rolls' and 'needed k+1 plates' are false",
+     "yes": true
+    },
+    {
+     "q": "any two choices both true",
+     "yes": false
+    },
+    {
+     "q": "story line means exactly k plates",
+     "yes": false
+    }
+   ],
+   "why": "Two right ways (share one at a time; rows of the same) and a good oops item drawn on the tray. Answers right for every draw. But the share act is one tap per roll (up to 30 taps, all alike after the first round), and in the rows items In the check the keypad ('How many rows?') appears only when the rows reach the total (tray3.js T3.act: ready/up), so he can tap the pile until the keypad shows and count the rows, with no idea of the fact; the act stops him, he never decides when to stop. Story 'Avi shares 12 rolls with 3 friends.' reads as 4 people (Avi and 3 friends) while the act has 3 plates.",
+   "mustFix": [
+    "div1.js I.story say: 'with ' + k + ' friends' can mean k+1 people; say nm + ' gives ' + n + ' rolls to ' + k + ' friends.'",
+    "tray3.js T3.act mode 'div': show the keypad from the start (or after a 'Done' button he taps), not only when rows x b reaches the total, so he must decide when to stop; a wrong stop gets its own why ('4 rows of 8 is 32, not 40').",
+    "tray3.js T3.share: after he has given one to each plate himself, let one tap deal a whole round (one to every plate), so he counts rounds instead of tapping up to 30 single rolls."
+   ],
+   "verified": [],
+   "round": 1
+  },
+  "g3-math/div2": {
+   "scores": {
+    "1 skill stated": 5,
+    "2 builds on": 5,
+    "3 proven order": 5,
+    "4 every tap thinks": 2,
+    "5 words a weak reader gets": 4,
+    "6 How to do it": 5,
+    "7 right answers": 5,
+    "8 pictures": 3,
+    "9 frum, warm, kosher": 5,
+    "feel": 3,
+    "pair": 4,
+    "words": 4
+   },
+   "lowest score": 2,
+   "wrongAnswers": 0,
+   "proofCheck": [
+    {
+     "q": "n / q for k,q 3-9 (k != q, Watch me facts skipped): answer k",
+     "yes": true
+    },
+    {
+     "q": "oops n-q: claimed answer never equals k (q(k-1)=k needs k=2); '+' and 'x' decoys false",
+     "yes": true
+    },
+    {
+     "q": "any two choices both true",
+     "yes": false
+    },
+    {
+     "q": "any instruction over 8 words",
+     "yes": false
+    }
+   ],
+   "why": "The times line ('3 x 8 = 24. Not 32 yet.') ties dividing to the times fact well in Watch me and Together, and the oops item is the real mistake. Answers right for every draw. But in the check the times line is hidden and In the check the keypad ('How many rows?') appears only when the rows reach the total (tray3.js T3.act: ready/up), so he can tap the pile until the keypad shows and count the rows, with no idea of the fact; the act stops him, he never decides when to stop. So 'The times question' items test counting rows, not asking ? x q.",
+   "mustFix": [
+    "tray3.js T3.act mode 'div': show the keypad from the start (or after a 'Done' button he taps), not only when rows x b reaches the total, so he must decide when to stop; a wrong stop gets its own why ('4 rows of 8 is 32, not 40').",
+    "div2.js I.times in the check: ask the missing factor on a keypad first ('? x ' + q + ' = ' + n), then let him put the rows to check it, so the times question is what is checked."
+   ],
+   "verified": [],
+   "round": 1
+  },
+  "g3-math/div3": {
+   "scores": {
+    "1 skill stated": 5,
+    "2 builds on": 5,
+    "3 proven order": 3,
+    "4 every tap thinks": 2,
+    "5 words a weak reader gets": 4,
+    "6 How to do it": 4,
+    "7 right answers": 4,
+    "8 pictures": 3,
+    "9 frum, warm, kosher": 5,
+    "feel": 3,
+    "pair": 4,
+    "words": 4
+   },
+   "lowest score": 2,
+   "wrongAnswers": 0,
+   "proofCheck": [
+    {
+     "q": "/10, /5 rows: answer q; /2 share: q; /1 share: n",
+     "yes": true
+    },
+    {
+     "q": "fam decoys (n/n=a, a+b=n, b/a=n) false for a in 2,5,10, b 3-9",
+     "yes": true
+    },
+    {
+     "q": "fam cards all different for every draw",
+     "yes": false
+    },
+    {
+     "q": "oops x10: '+10' and '-10' decoys false",
+     "yes": true
+    },
+    {
+     "q": "four facts taught before practice",
+     "yes": false
+    }
+   ],
+   "why": "Rows of 10 and 5, sharing on 2 plates, and a good x10 oops item. But the 'tap each true fact' item (four facts of 3 numbers) appears in practice and the check with no Watch me or Together; when a = 5 and b = 5 (about 1 in 21 fam draws) two pairs of cards are the same ('5 x 5 = 25' twice, '25 / 5 = 5' twice) and he must tap both copies; / 1 is one line in Watch me with no Together, and its practice item is n taps on one plate. In the rows items In the check the keypad ('How many rows?') appears only when the rows reach the total (tray3.js T3.act: ready/up), so he can tap the pile until the keypad shows and count the rows, with no idea of the fact; the act stops him, he never decides when to stop.",
+   "mustFix": [
+    "div3.js I.fam: b = R(3, 9) can equal a = 5, which doubles two cards; draw b with b !== a.",
+    "div3.js: the four-facts item (I.fam) is in practice and the check but never taught; add a Watch me step and a Together with it (e.g. on the tray: 5 rows of 10 gives 5 x 10, 10 x 5, 50 / 10, 50 / 5), or take it out of LEVELS and checkSet.",
+    "tray3.js T3.act mode 'div': show the keypad from the start (or after a 'Done' button he taps), not only when rows x b reaches the total, so he must decide when to stop; a wrong stop gets its own why ('4 rows of 8 is 32, not 40')."
+   ],
+   "verified": [],
+   "round": 1
+  },
+  "g3-math/div4": {
+   "scores": {
+    "1 skill stated": 5,
+    "2 builds on": 5,
+    "3 proven order": 5,
+    "4 every tap thinks": 2,
+    "5 words a weak reader gets": 4,
+    "6 How to do it": 5,
+    "7 right answers": 5,
+    "8 pictures": 3,
+    "9 frum, warm, kosher": 5,
+    "feel": 3,
+    "pair": 4,
+    "words": 4
+   },
+   "lowest score": 2,
+   "wrongAnswers": 0,
+   "proofCheck": [
+    {
+     "q": "up: n/9 for q 2-9 (not 3, 8): answer q; down from 90 for q 5,6,7,9: answer q",
+     "yes": true
+    },
+    {
+     "q": "oops q-1: 'n-9' needs q=1, 'ones digit 10-q' needs q=5.5; both false",
+     "yes": true
+    },
+    {
+     "q": "any two choices both true",
+     "yes": false
+    },
+    {
+     "q": "story question matches the keypad question",
+     "yes": false
+    }
+   ],
+   "why": "Count up by 9s and start at 90 are both real ways, and the oops item (the tens digit, one row short) with his q-1 rows on the tray is excellent. Answers right for every draw. But In the check the keypad ('How many rows?') appears only when the rows reach the total (tray3.js T3.act: ready/up), so he can tap the pile until the keypad shows and count the rows, with no idea of the fact; the act stops him, he never decides when to stop. In 'down' items the keypad appears exactly at n, so he can take rows away until it shows. Story says 'How many bags?' while the keypad asks 'How many rows?'. Tapping the pile in a 'down' item says 'You have 45 already.' while 90 are on the tray. Rows are too small to tap on a phone.",
+   "mustFix": [
+    "tray3.js T3.act mode 'div': show the keypad from the start (or after a 'Done' button he taps), not only when rows x b reaches the total, so he must decide when to stop; a wrong stop gets its own why ('4 rows of 8 is 32, not 40').",
+    "div4.js I.story say: '9 go in a bag. How many bags?' but the act asks 'How many rows?'; say '9 in a row. How many rows?'",
+    "tray3.js pile onclick in mode 'div' with o.start: the message 'You have ' + total + ' already.' is wrong when the tray holds more (90); say 'Take rows away.'",
+    "tray3.js T3.act modes 'fix' and 'div' with start: tray rows are about 10 px tall at 390 wide; add a 'Take a row away' button beside the pile so taking rows away works on a phone."
+   ],
+   "verified": [],
+   "round": 1
+  },
+  "g3-math/sq1": {
+   "scores": {
+    "1 skill stated": 4,
+    "2 builds on": 3,
+    "3 proven order": 5,
+    "4 every tap thinks": 4,
+    "5 words a weak reader gets": 2,
+    "6 How to do it": 5,
+    "7 right answers": 5,
+    "8 pictures": 3,
+    "9 frum, warm, kosher": 5,
+    "feel": 3,
+    "pair": 4,
+    "words": 1
+   },
+   "lowest score": 1,
+   "wrongAnswers": 0,
+   "proofCheck": [
+    {
+     "q": "a x a for a 3-9 (not 4, 6): answer a^2; (a+1) x a: part a^2, answer a(a+1)",
+     "yes": true
+    },
+    {
+     "q": "oops 2a: 'a x a + 1' needs a=1, 'a x 10' needs a=0; both false",
+     "yes": true
+    },
+    {
+     "q": "any two choices both true",
+     "yes": false
+    },
+    {
+     "q": "every line plain for a weak reader",
+     "yes": false
+    },
+    {
+     "q": "the square is drawn as a square",
+     "yes": false
+    }
+   ],
+   "why": "Square facts and 'one more row' are well chosen, and the a + a oops item shows his 2 rows. Answers right for every draw. But the tray puts rows 6-9 in a second column, so 7 x 7 shows as 5 rows and 2 rows, not a square: the picture breaks the idea of the lesson. Reteach line 'Make the rows as long as they are many.' and hook 'As many rows as rolls in a row.' are not plain; the skill line 'use it for the fact next to it' points at something instead of saying it. Warm-up 2 x 3 / 2 x 4 is too easy for Grade 3 and is not the lesson it names (times4).",
+   "mustFix": [
+    "sq1.js reteach: replace 'Make the rows as long as they are many.' with 'Make ' + a + ' rows. Put ' + a + ' in each.'",
+    "sq1.js hook: replace 'As many rows as rolls in a row.' with '6 × 6 is 6 rows of 6.'",
+    "sq1.js PV.run skill: replace 'and use it for the fact next to it' with a plain line, e.g. 'I can find 6 × 6, then 7 × 6.'",
+    "tray3.js T3.tray: add an option (e.g. o.oneCol) that stacks up to 10 rows in one column with tighter spacing, and use it in sq1 so a x a is drawn as a square.",
+    "sq1.js review1: warm up on what it builds on, e.g. a break-apart fact from times4 (7 x 6), not 2 x 3."
+   ],
+   "verified": [],
+   "round": 1
+  }
+ }
+}

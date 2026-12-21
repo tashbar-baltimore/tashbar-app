@@ -118,4 +118,49 @@
       one(); };
     setTimeout(step, 500);
   };
+
+  /* PATTERNS (pat1): one row a day. A row is bags of 10 and rolls, its total on its badge. The new row starts as a copy of the row before (faded);
+     he adds rolls (+1) or bags (+10) until it follows the rule, taps a row to take the last one back, then Check.
+     vals: the totals, null = the row he builds. */
+  var patRow = function (v, i, o) { var y = 47 + i * 10.2, t = Math.floor(v / 10), r = v % 10, h = '';
+    for (var a = 0; a < t; a++) h += '<span class="t3-pt' + (o && o.base != null && a * 10 >= o.base ? ' add' : '') + '"><img src="' + PILE + '" alt=""><em>10</em></span>';
+    for (var b = 0; b < r; b++) h += '<img class="' + (o && o.base != null && t * 10 + b >= o.base ? 'add' : '') + '" src="' + ROLL + '" alt="">';
+    return '<button class="t3-row t3-prow' + (o && o.cls ? ' ' + o.cls : '') + '" data-t3d="' + i + '" style="left:4%;top:' + y + '%"' + (o && o.tap ? '' : ' tabindex="-1"') + ' aria-label="day ' + (i + 1) + ': ' + (v == null ? 'empty' : v) + '">' +
+      '<i>' + (i + 1) + '</i>' + h + (o && o.hide ? '<b>?</b>' : '<b>' + v + '</b>') + '</button>'; };
+  var patCss = function () { css(); if ($('#t3pcss')) return; var s = document.createElement('style'); s.id = 't3pcss'; s.textContent =
+    '.t3-prow{width:76%;gap:.4%}.t3-prow img{flex:0 0 3.6%;width:3.6%}.t3-prow i{font:800 clamp(8px,1vw,13px)/1 system-ui,sans-serif;font-style:normal;color:#7a3e00;width:4%;flex:0 0 4%}' +
+    '.t3-pt{flex:0 0 5%;width:5%;position:relative}.t3-pt img{width:100%;aspect-ratio:1}.t3-pt em{position:absolute;left:50%;top:86%;transform:translate(-50%,-50%);font:900 clamp(6px,.75vw,11px)/1 system-ui,sans-serif;font-style:normal;color:#fff;background:rgba(122,62,0,.85);border-radius:5px;padding:0 2px}' +
+    '.t3-prow .add,.t3-prow img.add{outline:2px solid #2e7a3c;outline-offset:-1px;border-radius:50%}.t3-prow.build{border:2px dashed #2e7a3c;border-radius:8px;cursor:pointer}' +
+    '.t3-pile.p10{top:74%}.t3-pile.p1{top:50%;width:11%}';
+    document.head.appendChild(s); };
+  T3.patShow = function (vals, o) { o = o || {}; if (!$('#pvspots')) PV.scenePieces({ slots: [], pieces: [ROLL] }, { n: 0, gone: {}, tap: '' }); patCss();
+    var h = '<div class="t3-tray"></div>'; vals.forEach(function (v, i) { if (v != null) h += patRow(v, i, { hide: o.hide === i }); }); $('#pvspots').innerHTML = h;
+    if ($('#pvsc')) $('#pvsc').classList.add('asking'); };
+  /* o = { vals, at (the row he builds), want, rule '+d' | '×2', say, short, why, from (the row it copies; default at-1) } */
+  T3.pat = function (o) { var it = { kind: 'scene', act: true, drawn: 1, mode: 'pat', n: o.want, short: o.short, say: o.say, why: o.why };
+    it.draw = function (sc, head, finish, quiet) { var from = o.from != null ? o.from : o.at - 1, base = o.vals[from], cur = base, hist = [], done = false;
+      PV.show(sc, head + STAGE.say(it.say) + (o.show || '') + '<div class="runline" id="rl"></div><div style="text-align:right"><button class="trade" id="t3ck" style="font-size:22px;padding:12px 26px">Check</button></div>');
+      var draw = function () { if (!$('#pvspots')) PV.scenePieces({ slots: [], pieces: [ROLL] }, { n: 0, gone: {}, tap: '' }); patCss();
+        var h = '<div class="t3-tray"></div>';
+        o.vals.forEach(function (v, i) { if (i === o.at) h += patRow(cur, i, { base: base, tap: true, cls: 'build' }); else if (v != null) h += patRow(v, i); });
+        h += '<button class="t3-pile p1" id="t3p1" aria-label="add 1 roll"><img src="' + ROLL + '" alt=""><span>+1</span></button><button class="t3-pile p10" id="t3p10" aria-label="add a bag of 10"><img src="' + PILE + '" alt=""><span>+10</span></button>';
+        $('#pvspots').innerHTML = h; if ($('#pvsc')) $('#pvsc').classList.add('asking');
+        if (!quiet) $('#rl').innerHTML = 'Day ' + (o.at + 1) + ': ' + cur + (cur > base ? ' (you put ' + (cur - base) + ' more)' : '');
+        var add = function (k) { if (done) return; if (cur + k > 99) { PV.info('That is too many.'); return; } cur += k; hist.push(k); STAGE.tone([[460 + (cur % 20) * 20, .05, .08, 'triangle']]); draw(); };
+        $('#t3p1').onclick = function () { add(1); }; $('#t3p10').onclick = function () { add(10); };
+        $$('.t3-prow.build').forEach(function (r) { r.onclick = function () { if (done || !hist.length) return; cur -= hist.pop(); draw(); }; }); };
+      $('#t3ck').onclick = function () { if (done) return; if (cur === base && !quiet) { PV.info('Put more rolls first.'); return; } done = true;
+        it.res = cur === o.want ? '' : 'Your row has ' + cur + '. ' + o.rule + ' makes ' + o.want + '.'; finish(cur === o.want, cur, $('#t3ck'), it.why); };
+      draw(); };
+    it.auto = function (wrong) { var d = o.want - o.vals[o.from != null ? o.from : o.at - 1], t = 0;
+      while (d >= 10 && t++ < 20) { $('#t3p10').click(); d -= 10; } while (d > 0 && t++ < 40) { $('#t3p1').click(); d--; }
+      if (wrong) $('#t3p1').click(); $('#t3ck').click(); };
+    return it; };
+  /* Watch me: steps { vals, at (a row being built, shown green), line } */
+  T3.patDemo = function (sc, title, steps, end) {
+    PV.show(sc, '<p class="demo-mine">My turn. Just watch.</p>' + STAGE.say(title) + '<ol class="demo" id="dmo"></ol>'); $('#nav').innerHTML = ''; var k = 0;
+    var step = function () { if (k >= steps.length) { PV.next(end || 'Your turn! I will help', function () { PV.go(); }); return; }
+      var s = steps[k++]; T3.patShow(s.vals); if (s.at != null && s.base != null) { var rows = $$('.t3-prow'); rows[s.at] && (rows[s.at].outerHTML = patRow(s.vals[s.at], s.at, { base: s.base, cls: 'build' })); }
+      $('#dmo').insertAdjacentHTML('beforeend', '<li>' + s.line + '</li>'); STAGE.speak(s.line.replace(/<[^>]+>/g, '')); setTimeout(step, 1500); };
+    setTimeout(step, 400); };
 })();
