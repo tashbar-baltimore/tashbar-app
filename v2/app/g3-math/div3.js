@@ -23,7 +23,7 @@
     two: function (t) { return halves(qOf(2), { tags: t }); },
     one: function () { var n = R(4, 9); return T3.share({ k: 1, n: n, say: n + ' ÷ 1. Put ' + n + ' rolls on 1 plate.', short: n + ' ÷ 1', why: 'One plate gets them all: <b>' + n + '</b>. 1 × ' + n + ' = ' + n + '.' }); },
     /* the four facts of a, b, n; decoys mix up the numbers */
-    fam: function () { var a = [2, 5, 10][R(0, 2)], b = R(3, 9), n = a * b,
+    fam: function () { var a = [2, 5, 10][R(0, 2)], b = R(3, 9), n; if (b === a) b++; n = a * b;
         good = [a + ' × ' + b + ' = ' + n, b + ' × ' + a + ' = ' + n, n + ' ÷ ' + a + ' = ' + b, n + ' ÷ ' + b + ' = ' + a],
         bad = [n + ' ÷ ' + n + ' = ' + a, a + ' + ' + b + ' = ' + n, b + ' ÷ ' + a + ' = ' + n];
       return { kind: 'findall', cards: shuf(good.concat(bad)), find: good, say: 'Tap each true fact: ' + a + ', ' + b + ', ' + n + '.', short: 'facts ' + a + ',' + b + ',' + n, keepDraw: function () { var r = []; for (var i = 0; i < b; i++) r.push(a); T3.showRows(r); },
@@ -37,9 +37,9 @@
   var LEVELS = [
     { name: '÷ 10 and ÷ 5', n: 2, gen: function (k) { return k ? I.five(true) : I.ten(true); } },
     { name: '÷ 2 and ÷ 1', n: 2, gen: function (k) { return k ? I.one() : I.two(); } },
-    { name: 'Check with times', n: 2, gen: function (k) { return k ? I.ten() : I.fam(); } }
+    { name: 'Mixed', n: 2, gen: function (k) { return k ? I.five() : I.two(); } }
   ];
-  var checkSet = function () { var set, t = 0, ks; do { set = [I.five(), I.ten(), I.oops(), I.two(), I.fam(), I.ten()];
+  var checkSet = function () { var set, t = 0, ks; do { set = [I.five(), I.ten(), I.oops(), I.two(), I.one(), I.ten()];
       ks = set.map(function (x) { return x.short.replace('oops ', ''); }); } while (++t < 60 && ks.some(function (x, i) { return ks.indexOf(x) !== i; })); return set; };
   var S = [], box = { stars: 1 };
   S.push({ id: 'hook', sec: 'warm', label: 'Today', run: function (sc) {

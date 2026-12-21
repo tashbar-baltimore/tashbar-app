@@ -26,7 +26,7 @@
     /* the usual mistake: after 5 rows he adds the number of rows left, not the rows */
     oops: function () { var a = R(6, 8), c = R(4, 9), nm = ['Naftali', 'Dovid', 'Eli'][R(0, 2)], k = a - 5, bad = 5 * c + k;
       return { kind: 'pick', say: nm + ' says ' + a + ' × ' + c + ' = ' + bad + '. What went wrong?', show: BG(a + ' × ' + c + ' = ' + bad + ' ?'),
-        opts: ['After 5 rows he added ' + k + ', not ' + k + ' rows of ' + c + '.', 'After 5 rows he added ' + (k + 1) + ' rows of ' + c + ', not ' + k + '.', 'After 5 rows he added ' + k + ' rows of ' + (c + 1) + ', not ' + c + '.'], right: 0, n: 'added ' + k,
+        opts: ['He added ' + k + ', not ' + k + (k === 1 ? ' row' : ' rows') + ' of ' + c + '.', 'He added ' + (k + 1) + ' rows of ' + c + '.', 'He added ' + k + (k === 1 ? ' row' : ' rows') + ' of ' + (c + 1) + '.'], right: 0, n: 'added ' + k,
         short: 'oops ' + a + ' × ' + c, why: whyB(a, c) }; }
   };
   var LEVELS = [

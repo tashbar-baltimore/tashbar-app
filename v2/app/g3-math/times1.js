@@ -25,8 +25,8 @@
     two: function (t) { var b = R(3, 9); return put(2, b, { tags: t }); },
     one: function () { return put(1, R(3, 9)); },
     zero: function () { var b = R(3, 9); return put(0, b, { say: '0 × ' + b + '. 0 rows of ' + b + '.' }); },
-    story: function () { var a = R(3, 9), b = [2, 5, 10][R(0, 2)];
-      return put(a, b, { say: 'Tzvi Hirsch bakes ' + a + ' rows of ' + b + '. Put them.' }); },
+    story: function () { var b = R(3, 9);   /* the level is Times 2: 2 rows */
+      return put(2, b, { say: 'Tzvi Hirsch bakes 2 rows of ' + b + '. Put them.' }); },
     /* the usual mistake: 0 × b = b */
     oops: function () { var b = R(4, 9), nm = ['Eli', 'Chaim', 'Dovid'][R(0, 2)];
       return { kind: 'pick', say: nm + ' says 0 × ' + b + ' = ' + b + '. What went wrong?', show: BG('0 × ' + b + ' = ' + b + ' ?'),

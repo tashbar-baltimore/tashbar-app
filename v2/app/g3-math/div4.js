@@ -18,7 +18,7 @@
   var I = {
     up: function (t) { return up(qOf(2), { tags: t }); },
     down: function (t) { return down(qOf(5), { tags: t }); },
-    story: function () { var q = qOf(4), n = 9 * q; return up(q, { say: 'Tzvi Hirsch has ' + n + ' rolls. 9 go in a bag. How many bags?' }); },
+    story: function () { var q = qOf(4), n = 9 * q; return up(q, { say: 'Tzvi Hirsch has ' + n + ' rolls. 9 in a row.' }); },
     /* the usual mistake: the tens digit of 9 × q is q − 1, one row short */
     oops: function () { var q = qOf(4), n = 9 * q, nm = ['Shmuel', 'Yossi', 'Akiva'][R(0, 2)];
       return { kind: 'pick', say: nm + ' says ' + n + ' ÷ 9 = ' + (q - 1) + '. What went wrong?', show: BG(n + ' ÷ 9 = ' + (q - 1) + ' ?'),
