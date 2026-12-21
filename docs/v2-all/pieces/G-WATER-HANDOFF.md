@@ -101,7 +101,18 @@ cargo: wood for the new aron; How to do it + per-mistake teaching). NOT yet revi
    Then: rope boards give way where a channel stands after the reveal (the pile-up), W10 picks alternate plus / 3-place slips,
    cargo pictures smaller. Monkey ok at 1366 and 390, 0 page errors. (A student who taps "Show me how" then "Got it" goes on; the
    scratch play.js only clicks .gk-gotit once, so its later shots repeat: not a game bug.)
-   NEXT: fresh review rev10 (running; writes docs/v2-gallery/reviews/river-rev10.json): fix everything under 4.
+   Review 10 (`river-rev10.json`): ingredients 3,4,3,2,4,3,3,4,4,3,2; pairs W0 3, W9 1, W10 1, W12 3, W15 4, W16 1 (false place-count
+   lines: '4 has 1 place'). FIXED after it: place-count slips shown with their places (4.0, 0.040) and true lines; a teaching card per
+   slip (W9 tenx/tcount/jump/add, W10 part/end/halves/tcount/count3, W8 count, W11 count); W0 money slips are the lesson's own
+   ($1.03 for $1.30, $4.52 for $4.25, $4.50 for 45 cents), 0.18 for 81 hundredths, 0.03 for 30 hundredths, '1 tenth'; W9 'Too big.
+   Point straight up: 4.8 / 4 = 1.2.'; W10 halves rope asks one thing; W12 'greatest', 'top' slip on the spot ropes; W15 wider rope
+   with the sizes slip (-6.5 for -2.5 + 4); W16 '1 jump', 'minus'; decimals sit on the line (no raised full stop); 'Calm water';
+   chapter 5 job: bring the old Sefer Torah home (W12 no longer says the river is done). Movement: pines sway, the bank group slumps
+   on a miss. Graphics: floating crates are the painted crate cut-out, channel floats wear the painted float texture.
+   Ordered GAME-RIVER-4 (SENT 2026-12-21): painted cut-outs for the boat from behind, 2 pines, rocks, 2 houses (review 10 holds
+   ingredient 4 at 2 while the boat/trees/houses are library models made in code). Monkey ok both sizes, game-mistakes clean (764).
+   NEXT: one new move per chapter (ingredient 7; e.g. chapter 3 a two-rope stretch, chapter 5 a tide that slides the rope's 0), then
+   a fresh review rev11. When GAME-RIVER-3/-4 arrive: bring in, swap, review, then half.js lines and the HoS look link.
 
 0. Review 8 (chapters 2-4, `river-rev8.json`): ingredients 3,4,4,2,4,4,3,4,4,1,3; pairs W5 4, W6 4, W7 4, W8 3, W9 1, W10 1, W11 1, W12 1.
    The 1s came from a real bug: fit() wrote pick-rope boards with 0 places (2.5 showed as 3). FIXED: boards only at 0, middle, end,
