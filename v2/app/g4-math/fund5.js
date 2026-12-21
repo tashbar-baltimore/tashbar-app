@@ -40,6 +40,7 @@
     '.f5-c.ring .f5-d{outline:3px solid #e0452b;outline-offset:-3px;border-radius:6px}' +
     '.f5-keys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:8px 0}.f5-keys button{display:flex;align-items:center;gap:6px;justify-content:center;font:800 18px/1 system-ui,sans-serif;white-space:nowrap;padding:9px 6px;border-radius:12px;border:2px solid #c9b48e;background:#fff;cursor:pointer}' +
     '.f5-keys button i{width:20px;height:20px;border-radius:50%;flex:0 0 20px}.f5-keys i.k0{background:#1f8a8a}.f5-keys i.k1{background:#8a5cc8}.f5-keys i.k2{background:#d0533c}.f5-keys i.k3{background:#2e9a5a}.f5-keys i.k4{background:#4a8fd8}.f5-keys i.k5{background:#e0a020}' +
+    '.f5-cnt{display:flex;flex-wrap:wrap;gap:5px;align-items:center;justify-content:center;margin:0 0 6px}.f5-cnt span{font:800 16px/1 system-ui,sans-serif;color:#5a3e1b;width:100%;text-align:center}.f5-cnt button{min-width:36px;padding:7px 0;font:800 18px/1 system-ui,sans-serif;border-radius:10px;border:2px solid #c9b48e;background:#fffaf0;cursor:pointer}.f5-cnt button.on{background:#ffd34d;border-color:#e07a1f}' +
     '#rl.f5-run{font-size:clamp(15px,1.5vw,20px);line-height:1.3}@media (max-width:700px){.f5-keys button{font-size:13px;padding:8px 3px;gap:3px}.f5-keys button i{width:14px;height:14px;flex-basis:14px}.f5-b{top:18%}}' +
     '@keyframes f5in{from{transform:scale(.2);opacity:0}to{transform:none;opacity:1}}';
     document.head.appendChild(s); };
@@ -72,11 +73,15 @@
     var it = { kind: 'scene', act: true, drawn: 1, n: F(o.n), say: o.say, show: o.show, short: o.short || 'make ' + F(o.n), why: o.why || F5.whyOf(o.n), pay: o.pay };
     it.draw = function (sc, head, finish, quiet) {
       var d = (o.start || [0, 0, 0, 0, 0, 0]).slice(), stop = false, fresh = [];
-      PV.show(sc, head + STAGE.say(it.say) + (o.show || '') + keyHtml('f5k') + '<div class="runline f5-run" id="rl"></div>' + goBtn('f5dn'));
+      PV.show(sc, head + STAGE.say(it.say) + (o.show || '') + keyHtml('f5k') + '<div class="f5-cnt" id="f5n" style="display:none"></div><div class="runline f5-run" id="rl"></div>' + goBtn('f5dn'));
+      /* a place is picked: he can set how many of it in one tap (no 7 taps for 7 discs; the count is the thinking) */
+      var cur = -1, strip = function () { var n = $('#f5n'); if (cur < 0 || stop) { n.style.display = 'none'; return; } n.style.display = '';
+        n.innerHTML = '<span>How many ' + F5.LAB[cur] + 's?</span>' + [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map(function (k) { return '<button data-f5n="' + k + '"' + (d[cur] === k ? ' class="on"' : '') + '>' + k + '</button>'; }).join('');
+        $$('#f5n [data-f5n]').forEach(function (b) { b.onclick = function () { if (stop) return; var k = +b.dataset.f5n; fresh = k > d[cur] ? [cur] : []; d[cur] = k; tone(6 - cur); draw(); }; }); };
       var draw = function () { F5.board({ rows: [d], names: o.names, tap: stop ? '' : 'take', fresh: { 0: fresh }, digits: false }); fresh = [];
         if (!quiet && !stop) $('#rl').innerHTML = F5.val(d) ? 'On the board: ' + d.map(function (k, c) { return k ? F5.pl(k, c) : ''; }).filter(Boolean).join(', ') + '.' : 'Tap a disc to put it on the board.';
-        $$('#f5b .f5-st.tap').forEach(function (b) { b.onclick = function () { if (stop) return; var c = +b.dataset.f5s.split('-')[1]; if (d[c]) { d[c]--; tone(1); draw(); } }; }); };
-      $$('#f5k [data-f5k]').forEach(function (b) { b.onclick = function () { if (stop) return; var c = +b.dataset.f5k; if (d[c] >= 9) { PV.info('9 is the most in one place. 10 of them make 1 in the place to the left.'); return; } d[c]++; fresh = [c]; tone(6 - c); draw(); }; });
+        $$('#f5b .f5-st.tap').forEach(function (b) { b.onclick = function () { if (stop) return; var c = +b.dataset.f5s.split('-')[1]; if (d[c]) { d[c]--; tone(1); draw(); } }; }); strip(); };
+      $$('#f5k [data-f5k]').forEach(function (b) { b.onclick = function () { if (stop) return; var c = +b.dataset.f5k; cur = c; if (d[c] >= 9) { PV.info('9 is the most in one place. 10 of them make 1 in the place to the left.'); return; } d[c]++; fresh = [c]; tone(6 - c); draw(); }; });
       $('#f5dn').onclick = function (e) { if (stop) return; var v = F5.val(d);
         if (!v) { PV.info('Put the discs on the board first.'); return; }
         stop = true; $('#f5k').style.pointerEvents = 'none'; draw(); finish(v === o.n, F(v), e.currentTarget, o.why || F5.whyOf(o.n, d)); };
@@ -118,7 +123,7 @@
      When every column is moved, he writes the new number. */
   F5.move = function (o) {
     var L = o.dir !== 'right', top = F5.dig(o.n), goal = L ? o.n * 10 : o.n / 10;
-    var it = { kind: 'scene', act: true, drawn: 1, n: goal, say: o.say, short: o.short || (L ? '10 × ' : '÷ 10 ') + F(o.n), why: o.why, pay: o.pay };
+    var it = { kind: 'scene', act: true, drawn: 1, n: goal, ansText: F(goal), say: o.say, short: o.short || (L ? '10 × ' : '÷ 10 ') + F(o.n), why: o.why, pay: o.pay };
     it.draw = function (sc, head, finish, quiet) {
       var bot = [0, 0, 0, 0, 0, 0], left = top.map(function (k) { return k > 0; }), padOn = false;
       PV.show(sc, head + STAGE.say(it.say) + '<div class="runline" id="rl"></div><p class="hline" id="f5q" style="font-size:24px;font-weight:800" hidden>' + (o.ask || 'What number is in the bottom row?') + '</p><div id="f5p" hidden></div>');
@@ -147,8 +152,9 @@
         '<div class="runline f5-run" id="rl"></div><div style="display:' + (got ? 'flex' : 'none') + ';gap:12px;justify-content:center" id="f5sg">' +
         ['&lt;', '=', '&gt;'].map(function (t, i) { return '<button class="trade" data-f5sg="' + i + '" style="font-size:30px;padding:8px 26px" aria-label="' + ['less than', 'equal to', 'more than'][i] + '">' + t + '</button>'; }).join('') + '</div>');
       var draw = function () { F5.board({ rows: [A, Bd], names: names, digits: true, tap: got ? '' : 'col', glow: got && place != null ? [place] : [] });
-        $('#rl').innerHTML = quiet && !got ? '' : got ? (place != null ? 'The ' + F5.NAME[place] + ': ' + A[place] + ' and ' + Bd[place] + '. Tap the sign.' : 'Every place is the same. Tap the sign.') : 'Start at the left. Tap the first place that is different.';
+        $('#rl').innerHTML = quiet ? '' : got ? (place != null ? 'The ' + F5.NAME[place] + ': ' + A[place] + ' and ' + Bd[place] + '. Tap the sign.' : 'Every place is the same. Tap the sign.') : 'Start at the left. Tap the first place that is different.';
         $$('#f5b [data-f5c]').forEach(function (e) { e.onclick = function () { var c = +e.dataset.f5c;
+          if (c !== place && quiet) { got = true; $$('#f5b [data-f5c]').forEach(function (x) { x.disabled = true; }); finish(false, 'place ' + F5.LAB[c], e, it.why); return; }   /* the check: no help, a wrong place is a miss */
           if (c !== place) { PV.info(A[c] === Bd[c] ? 'Both have ' + A[c] + ' there. Look one place to the right.' : 'Start at the left. A place before it is different.'); return; }
           got = true; $('#f5sg').style.display = 'flex'; tone(6); draw(); }; }); };
       $$('#f5sg [data-f5sg]').forEach(function (e) { e.onclick = function () { $$('#f5sg [data-f5sg]').forEach(function (x) { x.disabled = true; }); finish(+e.dataset.f5sg === w, ['<', '=', '>'][+e.dataset.f5sg], e, it.why); }; });

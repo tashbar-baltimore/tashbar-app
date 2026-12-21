@@ -30,4 +30,6 @@ Spec: `docs/v2-all/MATH-FINISH-PROMPT.md` section 4 (lesson shape 1b of `docs/TE
 
 ## Next job: L-45-WE (word5, expr5), same session
 - word5 BUILT 2026-12-21: on the trip picture (core-math-ops0505-today) he taps the waiting line to fill one van (bag, team, row) at a time, sees the full ones and the left over, then answers what the story asks (one more / only full / the left over). Boys = Midbar Dash cast cells (dash-act-*-3, waving), rolls = kabc-pic-bun. Watch me 27 boys / 6 a van = 5 vans; Watch me 45 rolls / 7 a bag = 6 full, 3 left; short try 6 and check 6 all acts (check has "4 vans" for the boys left at home); own reteach (count by the van size). mistakes 0, Done at 1366 and 390.
-- NEXT: expr5 (expressions with ( )), then a fresh review of word5 + expr5.
+- DONE: expr5 rebuilt on the toy store picture (receipt act: tap the sign to do first, write what it makes); own reteach (two small questions). mistakes 0; Done at 1366 and 390; reteach path plays.
+- DONE: pv5 fresh review (l45-pv-fresh.json) must-fixes: pv5c check gives no help; pv5a count row (pick a place, then how many); donor -> Zeidy; worth never a 1.
+- NEXT: fresh review of word5 + expr5 (docs/v2-gallery/reviews/l45-we-fresh.json), fix its must-fixes. Then the pv5 should-fixes: Yard M2 ÷10 items, commas in Look again, a number line in the pv5d reteach.

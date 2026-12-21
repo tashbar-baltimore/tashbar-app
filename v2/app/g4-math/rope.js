@@ -48,9 +48,9 @@
     for (var k = 0; k <= n; k++) { var x = X(o, k);
       if (k % o.d === 0) { h += '<rect x="' + (x - 8) + '" y="' + (y - 34) + '" width="16" height="66" rx="4" fill="#7a4f26" stroke="#3a220e" stroke-width="3"/><text class="ro-t" x="' + x + '" y="' + (y + 92) + '" text-anchor="middle">' + k / o.d + '</text>'; continue; }
       h += '<circle class="f" cx="' + x + '" cy="' + y + '" r="14" fill="' + (k === o.ghost ? '#ffd84a' : '#d93a2b') + '" stroke="#fff3d8" stroke-width="3"/>';
-      if (o.labels) h += '<text class="ro-s" x="' + x + '" y="' + (y + (n > 8 && k % 2 ? 68 : 40)) + '" text-anchor="middle">' + k + '/' + o.d + '</text>';
+      if (o.labels && !(o.oldLabels && n > 8 && k % 2)) h += '<text class="ro-s" x="' + x + '" y="' + (y + (n > 8 && k % 2 ? 68 : 40)) + '" text-anchor="middle">' + (o.lab ? o.lab(k) : k + '/' + o.d) + '</text>';
     }
-    if (o.tap) for (k = 1; k <= n; k++) h += '<g class="ro-hit" data-rf="' + k + '" tabindex="0" role="button" aria-label="float ' + k + '"><circle cx="' + X(o, k) + '" cy="' + y + '" r="' + Math.min(30, 430 / n) + '" fill="transparent"/></g>';
+    if (o.tap) for (k = 1; k <= n; k++) h += '<g class="ro-hit" data-rf="' + k + '" tabindex="0" role="button" aria-label="float ' + k + '"><circle cx="' + X(o, k) + '" cy="' + y + '" r="' + Math.min(44, 450 / n) + '" fill="transparent"/></g>';
     if (o.flag) { var fx = X(o, o.flag.k); h += '<line x1="' + fx + '" y1="' + (y - 6) + '" x2="' + fx + '" y2="' + (y - 62) + '" stroke="#3a220e" stroke-width="4"/><path d="M' + fx + ' ' + (y - 62) + ' l34 10 l-34 10 z" fill="#ffd84a" stroke="#6a4a00" stroke-width="2"/>' +
       (o.flag.text ? '<text class="ro-g" x="' + (fx + 6) + '" y="' + (y - 70) + '" text-anchor="middle">' + o.flag.text + '</text>' : ''); }
     var boat = function (k, ghost) { var bx = X(o, k); return '<g transform="translate(' + bx + ' ' + y + ') scale(1.3) translate(' + (-bx) + ' ' + (-y) + ')"' + (ghost ? ' opacity=".45"' : '') + '><path d="M' + (bx - 26) + ' ' + (y - 30) + ' h52 l-9 16 h-34 z" fill="#2f7a46" stroke="#123a20" stroke-width="3"/><rect x="' + (bx - 12) + '" y="' + (y - 50) + '" width="24" height="20" rx="3" fill="#f6e3b0" stroke="#6b4a22" stroke-width="3"/><line x1="' + bx + '" y1="' + (y - 14) + '" x2="' + bx + '" y2="' + (y - 4) + '" stroke="#123a20" stroke-width="3"/></g>'; };
@@ -67,17 +67,17 @@
   RO.act = function (o) {
     var it = { kind: 'scene', act: true, drawn: 1, say: o.say, short: o.short, why: o.why, pay: o.pay, n: o.then && o.then.kind === 'pad' ? o.then.n : o.ans };
     var txt = o.text || function (k) { return k + '/' + o.d; };
-    var base = function (quiet) { return { W: o.W, d: o.d, old: quiet ? 0 : o.old, oldLabels: o.help && !quiet, labels: o.help && !quiet, start: o.start, flag: o.flag }; };
+    var base = function (quiet) { return { W: o.W, d: o.d, old: quiet ? 0 : o.old, oldLabels: o.help && !quiet, labels: o.help && !quiet, lab: o.lab, start: o.start, flag: o.flag }; };
     it.draw = function (sc, head, finish, quiet) {
-      PV.show(sc, head + STAGE.say(o.say) + (o.show || '') + '<div class="runline" id="rl">' + (quiet ? (o.qline || 'Tap the float.') : (o.line || 'Tap the float.')) + '</div><p class="hline" id="roq" style="font-size:24px;font-weight:800;margin:6px 0" hidden></p><div id="rop" hidden></div>');
+      PV.show(sc, head + STAGE.say(o.say) + '<div id="rosh">' + (o.show || '') + '</div><div class="runline" id="rl">' + (quiet ? (o.qline || 'Tap the float.') : (o.line || 'Tap the float.')) + '</div><p class="hline" id="roq" style="font-size:24px;font-weight:800;margin:6px 0" hidden></p><div id="rop" hidden></div>');
       var b = base(quiet); b.tap = true; RO.put(b);
       $$('[data-rf]').forEach(function (g) { var go = function () {
         var k = +g.getAttribute('data-rf'), s = base(quiet); s.boat = k; s.boatText = txt(k); RO.put(s); STAGE.tone([[420 + k * 18, .05, .09, 'triangle']]);
         if (k !== o.ans) { finish(false, txt(k).replace(/<[^>]+>/g, ''), $('#rl'), o.why); return; }
         if (!o.then) { finish(true, txt(k), $('#rl'), o.why); return; }
-        var t = o.then; $('#roq').hidden = false; $('#roq').innerHTML = t.q; $('#rop').hidden = false; $('#rl').innerHTML = '';
+        var t = o.then; $('#roq').hidden = false; $('#roq').innerHTML = t.q || 'Now tap the sign.'; if (t.kind === 'pad' && $('#rosh')) $('#rosh').hidden = true; $('#rop').hidden = false; $('#rl').innerHTML = '';
         if (t.kind === 'pad') PV.pad($('#rop'), function (val, el) { finish(val === t.n, val, el, o.why); }, 2);
-        else { $('#rop').innerHTML = '<div class="cmp fc"><b class="num">' + t.left + '</b><div class="signs">' + ['<', '=', '>'].map(function (g2) { return '<button class="sg" data-g="' + g2 + '">' + g2 + '</button>'; }).join('') + '</div><b class="num">' + t.right + '</b></div>';
+        else { $('#rop').innerHTML = '<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px"><b class="num" style="font-size:36px">' + t.left + '</b><div class="signs" style="display:flex;flex-direction:row;gap:8px;flex-wrap:nowrap">' + ['<', '=', '>'].map(function (g2) { return '<button class="sg" data-g="' + g2 + '">' + g2 + '</button>'; }).join('') + '</div><b class="num" style="font-size:36px">' + t.right + '</b></div>';
           $$('#rop [data-g]').forEach(function (bt) { bt.onclick = function () { var ok = bt.dataset.g === t.want; bt.classList.add(ok ? 'pick' : 'nope'); $$('#rop [data-g]').forEach(function (z) { z.disabled = true; }); finish(ok, bt.dataset.g, bt, o.why); }; }); }
       }; g.onclick = go; g.onkeydown = function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } }; });
     };
