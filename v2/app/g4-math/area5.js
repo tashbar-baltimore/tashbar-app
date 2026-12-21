@@ -1,129 +1,138 @@
-/* v2/app/g4-math/area5.js: Level 4 Math, area and perimeter rules for any rectangle
-   (program.json Level 4 "Area and perimeter", MATH.MEAS.L05.02; 4.MD.A.3).
-   I can use the area and perimeter rules for any rectangle, and find a missing side.
-   Builds on g3-math/per3 (perimeter: add every side) and area by counting squares (Level 3).
-   Story: Abba and the boys fix up the patio: a rug covers it (area), a little fence goes around it (perimeter).
-   Model: a rectangle drawn to its own lengths, with its labels; square feet shown as a faint grid when the lesson teaches area.
-   Kinds: pad (area = length × width; perimeter = 2 lengths + 2 widths; a missing side from the area or the perimeter), pick (which number answers
-   the job: area, perimeter or the two sides added), pick (two rugs with the same area: which needs more trim), who.
-   Two-right test: the 'which number' choices are the area, the perimeter and length + width, and rectangles where two of them are equal
-   (4 × 4, 3 × 6) are never drawn; the two rugs always have different perimeters; missing sides come from whole sides.
-   Mistake met head-on: perimeter = length + width (only two sides). Big moment: the patio job, five steps. */
+/* v2/app/g4-math/area5.js: Grade 4 Math, the area of a big floor, and a missing side (program.json Level 4 "Area and perimeter",
+   MATH.MEAS.L05.02; 4.MD.A.3). I can find the area of a big floor: one row times the rows. Builds on g3-math/meas3a and per3
+   (Grade 3: he laid every mat and every board on the sukkah floor).
+   TEACH, PRACTICE, DEEPEN (seat L-45-MEAS, 2026-12-21; docs/TEACH-PRACTICE-DEEPEN.md 1b): the lesson only teaches and checks; The Sky
+   Bridges (level AR: rugs, fences, missing sides) does the practice.
+   The world: the same sukkah floor as Grade 3 (floor3.js, art L23-SUKKAH: scene, mat, board), now a big sukkah: up to 12 by 9 feet.
+   THE ONE MOVE: the floor is too big to lay every mat. Lay ONE row (that is the long side) and ONE side (that is how many rows), then
+   multiply: 9 rows of 12 = 9 x 12 = 108 mats. When he types it right, the whole floor fills in: the picture is the multiplication.
+   The same move backward: the mats are counted (42) and a row is 7; he lays rows of 7 until 42, so the side is 6 (42 / 7).
+   And the choice: mats cover the floor (multiply); boards go around it (long + short, 2 times; per3).
+   The mistake taught head-on (in the check): Eli added the two sides (7 + 4 = 11) instead of multiplying.
+   Teach it again, another way (L.reteach): lay the rows one at a time with a running count (6, 12, 18, 24) so he sees 4 rows of 6 = 4 x 6. */
 (function () {
-  var R = PV.rnd, B = G4.big;
-  var PIC = { scene: '/pics/core-math-meas0502-today.webp', alt: 'A father unrolls a rug on a patio while two boys set up a small picket fence',
-    end: '/pics/garden-with-wooden-fence.webp', ealt: 'A green garden with a wooden fence around it',
-    shmuli: '/pics/core-f-cast-shmuli.webp', avi: '/pics/core-f-cast-avi.webp', naftali: '/pics/core-f-cast-naftali.webp', dovid: '/pics/core-f-cast-dovid.webp' };
-  var Q = '<span style="color:#e0452b">?</span>';
-  /* a rectangle l by w drawn to scale; o.grid: faint unit squares; o.lq / o.wq: a ? in place of that side's label */
-  var rect = function (l, w, o) { o = o || {}; var s = Math.min(230 / l, 130 / w), W = l * s, H = w * s, x0 = 40, y0 = 14;
-    var h = '<svg viewBox="0 0 ' + (W + 80) + ' ' + (H + 50) + '" style="width:' + Math.round(W + 80) + 'px;max-width:' + (o.small ? 42 : 86) + 'vw;height:auto" role="img" aria-label="a rectangle ' + l + ' by ' + w + '">';
-    h += '<rect x="' + x0 + '" y="' + y0 + '" width="' + W + '" height="' + H + '" fill="#f6e3b8" stroke="#3a2510" stroke-width="3"/>';
-    if (o.grid) { for (var i = 1; i < l; i++) h += '<line x1="' + (x0 + i * s) + '" y1="' + y0 + '" x2="' + (x0 + i * s) + '" y2="' + (y0 + H) + '" stroke="#b98a4a" stroke-width="1"/>';
-      for (var j = 1; j < w; j++) h += '<line x1="' + x0 + '" y1="' + (y0 + j * s) + '" x2="' + (x0 + W) + '" y2="' + (y0 + j * s) + '" stroke="#b98a4a" stroke-width="1"/>'; }
-    var lab = function (x, y, t) { return '<text x="' + x + '" y="' + y + '" text-anchor="middle" font-size="17" font-weight="800" fill="' + (t === '?' ? '#e0452b' : '#2a1a08') + '" font-family="inherit">' + t + '</text>'; };
-    h += lab(x0 + W / 2, y0 + H + 26, o.lq ? '?' : l + ' ft') + lab(x0 - 20, y0 + H / 2 + 6, o.wq ? '?' : w + ' ft');
-    return '<div style="text-align:center">' + h + '</svg></div>'; };
-  /* sides where area, perimeter and l + w are three different numbers, l > w */
-  var sides = function (maxL) { for (;;) { var l = R(3, maxL || 12), w = R(2, l - 1); if (l * w !== 2 * (l + w) && l * w !== l + w) return [l, w]; } };
+  var R = PV.rnd;
+  var $ = function (q) { return document.querySelector(q); }, $$ = function (q) { return Array.prototype.slice.call(document.querySelectorAll(q)); };
+  var MAT = '/pics/g3-sukkah-mat.webp';
+  var css = function () { if ($('#a5css')) return; var s = document.createElement('style'); s.id = 'a5css'; s.textContent =
+    '.a5-hit{position:absolute;background:none;border:3px dashed #e08a00;border-radius:8px;padding:0;cursor:pointer;animation:a5p 1.3s ease-in-out infinite}' +
+    '.a5-hit span{position:absolute;white-space:nowrap;font:900 clamp(10px,1.3vw,16px)/1 system-ui,sans-serif;color:#fff;background:#e08a00;border-radius:8px;padding:3px 7px}' +
+    '.a5-n{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;font:900 clamp(11px,1.5vw,20px)/1 system-ui,sans-serif;color:#fff;background:#2e7a3c;border-radius:9px;padding:3px 7px;pointer-events:none}' +
+    '@keyframes a5p{50%{border-color:#ffcf5a}}';
+    document.head.appendChild(s); };
+  /* the floor r rows by c mats. o = { row: top row laid, col: left side laid, all: every mat, q: 'h' (the side is ?), tap: show the hit box } */
+  var floor = function (r, c, o) { o = o || {}; css();
+    F3.show(r, c, { mats: o.all ? true : 0, labels: 'all', q: o.q });
+    if (!o.all) $$('.f3-cell').forEach(function (el) { var k = +el.dataset.f3c, i = Math.floor(k / c), j = k % c;
+      if ((o.row && i === 0) || (o.col && j === 0)) { el.classList.add('on'); el.innerHTML = '<img src="' + MAT + '" alt="">'; } });
+    var a = $('.f3-cell[data-f3c="0"]'); if (!a) return;
+    var x0 = a.offsetLeft, y0 = a.offsetTop, s = a.offsetWidth, h = '';
+    if (o.row && !o.all) h += '<span class="a5-n" style="left:' + (x0 + c * s / 2) + 'px;top:' + (y0 + s / 2) + 'px">' + c + ' in a row</span>';
+    if (o.col && !o.all) h += '<span class="a5-n" style="left:' + (x0 + s / 2 + 34) + 'px;top:' + (y0 + (r + 1) * s / 2) + 'px">' + r + ' rows</span>';
+    if (o.tap && !o.row) h += '<button class="a5-hit" data-a5="row" aria-label="lay the top row" style="left:' + (x0 - 3) + 'px;top:' + (y0 - 3) + 'px;width:' + (c * s + 6) + 'px;height:' + (s + 6) + 'px"><span style="left:50%;top:50%;transform:translate(-50%,-50%)">Tap: lay one row</span></button>';
+    if (o.tap && o.row && !o.col) h += '<button class="a5-hit" data-a5="col" aria-label="lay the side" style="left:' + (x0 - 3) + 'px;top:' + (y0 + s - 3) + 'px;width:' + (s + 6) + 'px;height:' + ((r - 1) * s + 6) + 'px"><span style="left:' + (s + 10) + 'px;top:50%;transform:translateY(-50%)">Tap: lay the side</span></button>';
+    $('#pvspots').insertAdjacentHTML('beforeend', h); };
+  var type = function (v) { String(v).split('').forEach(function (d) { $('#a5p [data-k="' + d + '"]').click(); }); $('#a5p [data-k="ck"]').click(); };
+
+  /* THE ACT: lay one row, lay the side, then how many mats in all. o = { r, c, say, short, why } */
+  var edge = function (o) { var r = o.r, c = o.c, n = r * c;
+    var it = { kind: 'scene', act: true, drawn: 1, n: n, say: o.say || r + ' by ' + c + ' feet. How many mats?', short: o.short || 'area ' + r + ' by ' + c, why: o.why || r + ' rows of ' + c + '. ' + r + ' × ' + c + ' = <b>' + n + '</b> mats.' };
+    it.draw = function (sc, head, finish, quiet) { var st = { row: 0, col: 0 }, padOn = false;
+      PV.show(sc, head + STAGE.say(it.say) + '<div class="runline" id="rl"></div><p class="hline" id="a5q" style="font-size:24px;font-weight:800" hidden>How many mats cover the floor?</p><div id="a5p" hidden></div>');
+      var draw = function () { floor(r, c, { row: st.row, col: st.col, tap: true });
+        if (!quiet) $('#rl').innerHTML = !st.row ? 'Lay one row. It is ' + c + ' feet long.' : !st.col ? 'Now lay the side. It is ' + r + ' feet.' : r + ' rows of ' + c + '. Multiply.';
+        $$('[data-a5]').forEach(function (b) { b.onclick = function () { st[b.dataset.a5] = 1; STAGE.tone([[520 + (st.col ? 140 : 0), .05, .09, 'triangle']]); draw(); up(); }; }); };
+      var up = function () { if (padOn || !st.row || !st.col) return; padOn = true; $('#a5p').hidden = false; $('#a5q').hidden = false; };
+      PV.pad($('#a5p'), function (val, el) { if (val === n) { floor(r, c, { all: true }); STAGE.tone([[660, .06, .1, 'triangle'], [880, .06, .14, 'triangle']]); } finish(val === n, val, el, it.why); }, 3);
+      draw(); };
+    it.auto = function (wrong) { if ($('[data-a5="row"]')) $('[data-a5="row"]').click(); if ($('[data-a5="col"]')) $('[data-a5="col"]').click(); type(wrong ? n + 1 : n); };
+    return it; };
+  /* the same move backward: the mats are counted, a row is c: lay rows of c until the total (floor3 'side' mode) */
+  var side = function (r, c, o) { o = o || {}; var n = r * c;
+    return F3.area({ mode: 'side', r: r, c: c, total: n, say: o.say || n + ' mats. A row is ' + c + '. How long is the ? side?', short: 'side ' + n + ' by ' + c,
+      why: '? × ' + c + ' = ' + n + '. ' + n + ' ÷ ' + c + ' = <b>' + r + '</b> feet.' }); };
+  /* boards around (per3's move: one long and one short board, the other two follow, then 2 times) */
+  var around = function (r, c, o) { o = o || {}; var p = 2 * (r + c);
+    return F3.per({ mode: 'two', r: r, c: c, area: false, say: o.say || 'Boards go around ' + r + ' by ' + c + '. How many feet?', short: 'around ' + r + ' by ' + c,
+      why: c + ' + ' + r + ' = ' + (c + r) + '. 2 times: <b>' + p + '</b> feet.' }); };
+  /* sizes: big enough that laying every mat is slow; area, perimeter and the two sides added are 3 different numbers; never a Watch me or Together floor */
+  var lastBig = '', big = function (maxR) { var r, c, t = 0; do { r = R(3, maxR || 9); c = R(5, 12); } while ((c <= r || r * c === 2 * (r + c) || r + 'x' + c === lastBig || (r === 7 && c === 12) || (r === 5 && c === 11) || (r === 4 && c === 9) || (r === 3 && c === 10)) && ++t < 80); lastBig = r + 'x' + c; return [r, c]; };   /* never the same floor twice in a row (the reteach try, then the check) */
   var I = {
-    area: function (p) { p = p || sides(); var l = p[0], w = p[1];
-      return { kind: 'pad', n: l * w, max: 3, say: 'Find the area.', show: rect(l, w) + B(Q + ' square feet'), short: 'area ' + l + ' × ' + w,
-        why: 'Area = length × width. ' + l + ' × ' + w + ' = <b>' + l * w + '</b> square feet.' }; },
-    peri: function (p) { p = p || sides(); var l = p[0], w = p[1];
-      return { kind: 'pad', n: 2 * (l + w), max: 2, say: 'Find the perimeter.', show: rect(l, w) + B(Q + ' feet'), short: 'perimeter ' + l + ' × ' + w,
-        why: 'Every side: ' + l + ' + ' + w + ' + ' + l + ' + ' + w + ' = <b>' + 2 * (l + w) + '</b> feet.' }; },
-    /* the job decides: cover it (area) or go around it (perimeter) */
-    job: function (k) { k = k || PV.pick(['rug', 'fence', 'tiles', 'trim']); var p = sides(9), l = p[0], w = p[1], A = l * w, P = 2 * (l + w), cover = k === 'rug' || k === 'tiles';
-      var say = { rug: 'A rug covers the patio. How many square feet?', fence: 'A fence goes around it. How many feet?', tiles: 'Tiles cover the floor. How many square feet?', trim: 'Trim goes around the rug. How many feet?' }[k];
-      return { kind: 'pick', say: say, show: rect(l, w), opts: cover ? [String(A), String(P), String(l + w)] : [String(P), String(A), String(l + w)], right: 0, n: String(cover ? A : P), short: k + ' ' + l + ' × ' + w,
-        why: cover ? 'Covering is area: ' + l + ' × ' + w + ' = <b>' + A + ' square feet</b>.' : 'Going around is perimeter: ' + l + ' + ' + w + ' + ' + l + ' + ' + w + ' = <b>' + P + ' feet</b>.' }; },
-    /* a missing side from the area */
-    sideA: function () { var p = sides(), l = p[0], w = p[1];
-      return { kind: 'pad', n: l, max: 2, say: 'The area is ' + l * w + ' square feet. Find the missing side.', show: rect(l, w, { lq: true }), short: 'area ' + l * w + ', side ' + w,
-        why: '? × ' + w + ' = ' + l * w + '. ' + l * w + ' ÷ ' + w + ' = <b>' + l + '</b>.' }; },
-    /* a missing side from the perimeter */
-    sideP: function () { var p = sides(), l = p[0], w = p[1], P = 2 * (l + w);
-      return { kind: 'pad', n: l, max: 2, say: 'The perimeter is ' + P + ' feet. Find the missing side.', show: rect(l, w, { lq: true }), short: 'perimeter ' + P + ', side ' + w,
-        why: 'Two widths: ' + w + ' + ' + w + ' = ' + 2 * w + '. ' + P + ' − ' + 2 * w + ' = ' + 2 * l + ' for two lengths. Half: <b>' + l + '</b>.' }; },
-    /* two rugs, the same area: which needs more trim */
-    trim: function () { var ps = PV.pick([[24, [4, 6], [3, 8]], [36, [6, 6], [4, 9]], [12, [3, 4], [2, 6]], [18, [3, 6], [2, 9]], [20, [4, 5], [2, 10]], [30, [5, 6], [3, 10]]]),
-        turn = !R(0, 3), a = turn ? ps[2] : ps[1], b = turn ? [ps[2][1], ps[2][0]] : ps[2], Pa = 2 * (a[0] + a[1]), Pb = 2 * (b[0] + b[1]), more = Pa > Pb ? a : b;
-      return { kind: 'pick', say: 'Both rugs are ' + ps[0] + ' square feet. Which needs more trim?', show: '<div style="display:flex;gap:6px;justify-content:center;flex-wrap:wrap">' + rect(a[0], a[1], { small: true }) + rect(b[0], b[1], { small: true }) + '</div>',
-        opts: [a.join(' by '), b.join(' by '), 'The same'], right: Pa === Pb ? 2 : Pa > Pb ? 0 : 1, n: Pa === Pb ? 'the same' : more.join(' by '), short: 'trim ' + ps[0],
-        why: Pa === Pb ? 'It is the same rug, turned: ' + Pa + ' ft around each. <b>The same</b>.' : a.join(' by ') + ': ' + Pa + ' ft around. ' + b.join(' by ') + ': ' + Pb + ' ft around. Same area, different perimeter: <b>' + more.join(' by ') + '</b>.' }; }
+    edge: function () { var p = big(); return edge({ r: p[0], c: p[1] }); },
+    side: function () { var r, c; do { r = R(3, 8); c = R(4, 9); } while ((r === 6 && c === 7) || (r === 5 && c === 8)); return side(r, c); },
+    around: function () { var p = big(); return around(p[0], p[1]); },
+    /* which job: mats or boards (the number he needs) */
+    job: function () { var p = big(), r = p[0], c = p[1], A = r * c, P = 2 * (r + c), cover = !R(0, 1);
+      return { kind: 'pick', say: cover ? 'Mats cover the whole floor. How many mats?' : 'Boards go all around. How many feet?', keepDraw: function () { floor(r, c, {}); },
+        opts: cover ? [String(A), String(P), String(r + c)] : [String(P), String(A), String(r + c)], right: 0, n: String(cover ? A : P), short: (cover ? 'cover ' : 'go around ') + r + ' by ' + c,
+        why: cover ? 'Cover: multiply. ' + r + ' × ' + c + ' = <b>' + A + '</b> mats.' : 'Around: ' + c + ' + ' + r + ' = ' + (r + c) + ', 2 times = <b>' + P + '</b> feet.' }; },
+    /* Eli added the two sides */
+    eli: function () { var p = big(7), r = p[0], c = p[1]; return edge({ r: r, c: c, say: 'Eli says ' + r + ' by ' + c + ' is ' + (r + c) + ' mats. Lay it and see.', short: 'eli ' + r + ' by ' + c,
+      why: 'Eli added the sides. ' + r + ' rows of ' + c + ': ' + r + ' × ' + c + ' = <b>' + r * c + '</b> mats.' }); }
   };
   var LEVELS = [
-    { name: 'Level 1: area and perimeter', n: 6, gen: function (k) { return [I.area, I.peri, I.area, I.peri, I.job, I.area][k](); } },
-    { name: 'Level 2: which one?', n: 6, gen: function (k) { return [function () { return I.job('fence'); }, function () { return I.job('rug'); }, I.peri, function () { return I.job(); }, I.area, I.trim][k](); } },
-    { name: 'Level 3: a missing side', n: 6, gen: function (k) { return [I.sideA, I.sideP, I.trim, I.sideA, function () { return I.job(); }, I.sideP][k](); } }
+    { name: 'Big floors', n: 2, gen: function () { return I.edge(); } },
+    { name: 'The ? side', n: 2, gen: function (k) { return k ? I.edge() : I.side(); } },
+    { name: 'Mats or boards', n: 2, gen: function (k) { return k ? I.side() : I.around(); } }
   ];
-  var checkSet = function () { return [I.area(), I.peri(), I.job(), I.sideA(), I.sideP(), I.trim()]; };
-  var S = [], bx = { stars: 1 };
-  S.push({ id: 'hook', sec: 'warm', label: 'The patio', run: function (sc) {
-    PV.show(sc, STAGE.say('A new <em>rug</em> and a little <em>fence</em>.') + '<div class="scene"><img src="' + PIC.scene + '" alt="' + PIC.alt + '"><div class="side">' +
-      '<p>The patio is 8 ft by 5 ft.</p><p>The rug covers it.</p><p>The fence goes around it.</p></div></div>');
-    PV.next('Let\'s see');
+  var checkSet = function () { var set, t = 0, ks; do { set = [I.edge(), I.side(), I.eli(), I.job(), I.around(), I.edge()];
+      ks = set.map(function (x) { return x.short.replace(/^\D+/, ''); }); } while (++t < 60 && ks.some(function (x, i) { return ks.indexOf(x) !== i; })); return set; };
+
+  /* Watch me on the floor: each step { r, c, row, col, all, f3 (draw with F3.show instead), line } */
+  var demo = function (sc, title, steps) {
+    PV.show(sc, '<p class="demo-mine">My turn. Just watch.</p>' + STAGE.say(title) + '<ol class="demo" id="dmo"></ol>'); $('#nav').innerHTML = ''; var k = 0;
+    var step = function () { if (k >= steps.length) { PV.next('Your turn! I will help', function () { PV.go(); }); return; }
+      var s = steps[k++]; if (s.f3) F3.show(s.r, s.c, s.f3); else floor(s.r, s.c, s); $('#dmo').insertAdjacentHTML('beforeend', '<li>' + s.line + '</li>'); STAGE.speak(s.line.replace(/<[^>]+>/g, '')); setTimeout(step, 1600); };
+    setTimeout(step, 400); };
+
+  var S = [], box = { stars: 1 };
+  S.push({ id: 'hook', sec: 'warm', label: 'Today', run: function (sc) {
+    PV.show(sc, STAGE.say('Today: a <em>big</em> floor. Lay one row and one side. Then multiply.') + '<p class="hline">The mats that cover the floor are its <em>area</em>.</p>');
+    floor(6, 10, { row: 1, col: 1 }); PV.next('Let\'s start');
   } });
-  S.push({ id: 'hookb', sec: 'warm', label: 'The patio', run: function (sc) {
-    PV.ask(sc, { kind: 'pick', say: 'The fence goes around. How many feet?', show: rect(8, 5), opts: ['26', '40', '13'], right: 0, n: '26', short: 'fence 8 × 5',
-      why: 'Around: 8 + 5 + 8 + 5 = <b>26 feet</b>. 40 covers it; that is the rug.', pay: '26 feet of fence!' }, 'learn', PV.go);
+  /* warm-up: Grade 3 area (meas3a), rows of mats */
+  S.push({ id: 'review1', sec: 'warm', label: 'Warm-up', run: function (sc) { var c = PV.pick([4, 5]);
+    PV.ask(sc, { kind: 'pad', n: 3 * c, max: 2, say: 'Warm-up. How many mats?', short: 'mats 3 by ' + c, keepDraw: function () { F3.show(3, c, { mats: true, labels: true }); },
+      why: '3 rows of ' + c + ': <b>' + 3 * c + '</b> mats.' }, 'learn', PV.go); } });
+  S.push({ id: 'teach1', sec: 'learn', label: 'Watch me: a big floor', run: function (sc) {
+    demo(sc, 'Watch me: a floor <em>7 by 12</em> feet.', [
+      { r: 7, c: 12, line: 'So many mats! I will not lay them all.' },
+      { r: 7, c: 12, row: 1, line: 'I lay one row: 12 mats.' },
+      { r: 7, c: 12, row: 1, col: 1, line: 'I lay the side: 7 rows.' },
+      { r: 7, c: 12, row: 1, col: 1, line: '7 rows of 12. 7 × 12 = 84.' },
+      { r: 7, c: 12, all: true, line: 'The area is <b>84</b> square feet.' }]);
   } });
-  S.push({ id: 'review1', sec: 'warm', label: 'Warm-up', run: function (sc) {
-    PV.ask(sc, { kind: 'pad', n: 12, max: 2, say: 'Warm-up! Count the squares.', show: rect(4, 3, { grid: true }), short: 'count 4 × 3', why: '3 rows of 4: <b>12</b> squares.' }, 'learn', PV.go);
+  S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Lay one row. Lay the side. Then multiply.', false]; PV.ask(sc, edge({ r: 5, c: 11 }), 'learn', PV.go); } });
+  S.push({ id: 'teach2', sec: 'learn', label: 'Watch me: the ? side', run: function (sc) { var f = function (m, q) { return { mats: m, labels: true, q: q }; };
+    demo(sc, 'Watch me: <em>42</em> mats. A row is 7. The ? side?', [
+      { r: 2, c: 7, f3: f(0, 'h'), line: '42 mats. Each row has 7.' },
+      { r: 2, c: 7, f3: f(2, 'h'), line: '2 rows: 14.' },
+      { r: 4, c: 7, f3: f(4, 'h'), line: '4 rows: 28.' },
+      { r: 6, c: 7, f3: f(6, 'h'), line: '6 rows: 42. Stop!' },
+      { r: 6, c: 7, f3: f(true), line: '? × 7 = 42. 42 ÷ 7 = <b>6</b> feet.' }]);
   } });
-  S.push({ id: 'review2', sec: 'warm', label: 'Warm-up', run: function (sc) {
-    PV.ask(sc, { kind: 'pad', n: 14, max: 2, say: 'Warm-up! Add every side.', show: rect(4, 3), short: 'around 4 × 3', why: '4 + 3 + 4 + 3 = <b>14</b> feet.' }, 'learn', PV.go);
+  S.push({ id: 'we2', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Lay rows of 8. Stop at 40. Count the rows.', false]; PV.ask(sc, side(5, 8), 'learn', PV.go); } });
+  S.push({ id: 'teach3', sec: 'learn', label: 'Watch me: mats or boards?', run: function (sc) {
+    demo(sc, 'Watch me: <em>mats</em> or <em>boards</em>?', [
+      { r: 4, c: 9, all: true, line: 'Mats cover the floor. Multiply: 4 × 9 = 36.' },
+      { r: 4, c: 9, f3: { mats: 0, boards: [1, 1, 0, 0], labels: 'all' }, line: 'Boards go around. Long + short: 9 + 4 = 13.' },
+      { r: 4, c: 9, f3: { mats: 0, boards: [1, 1, 1, 1], labels: 'all' }, line: '2 times: 13 + 13 = <b>26</b> feet.' }]);
   } });
-  S.push({ id: 'teach1', sec: 'learn', label: 'Learn: the area rule', run: function (sc) {
-    G4.worked(sc, 'Area: the squares that <em>cover</em> it.', [rect(6, 4, { grid: true }), rect(6, 4, { grid: true }), rect(6, 4)],
-      ['4 rows of 6 squares.', '4 × 6 = 24. No counting!', 'Area = length × width.'], 'Area = length × width = <b>24 square feet</b>.');
-  } });
-  S.push({ id: 'teach2', sec: 'learn', label: 'Learn: the perimeter rule', run: function (sc) {
-    G4.worked(sc, 'Perimeter: the way <em>around</em> it.', [rect(6, 4), B('6 + 4 + 6 + 4'), B('2 × 6 + 2 × 4 = 20')],
-      ['A rectangle has 4 sides.', 'Two lengths, two widths.', 'Double each, then add.'], 'Perimeter = 2 lengths + 2 widths = <b>20 feet</b>.');
-  } });
-  S.push({ id: 'teach3', sec: 'learn', label: 'Learn: a missing side', run: function (sc) {
-    G4.worked(sc, 'The area is 35. One side is 5. <em>The other?</em>', [rect(7, 5, { lq: true }), B('? × 5 = 35'), B('35 ÷ 5 = 7')],
-      ['The area rule, with a gap.', 'What times 5 makes 35?', 'Divide: 7 feet.'], 'Use the rule backward: <b>7 feet</b>.');
-  } });
-  S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Length times width.', true]; PV.ask(sc, I.area(), 'learn', PV.go); } });
-  S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['A fence goes all the way around.', true];
-    PV.ask(sc, { kind: 'who', say: 'A 6 by 4 garden. How much fence?', show: rect(6, 4),
-      opts: [{ name: 'Avi', say: '24 ft. 6 × 4.', pic: PIC.avi }, { name: 'Naftali', say: '10 ft. 6 + 4.', pic: PIC.naftali }, { name: 'Shmuli', say: '20 ft. 6 + 4 + 6 + 4.', pic: PIC.shmuli }], right: 2,
-      why: 'A fence goes around all 4 sides: <b>20 feet</b>. Avi found the area. Naftali went around only half.', pay: 'Shmuli went all the way around!' }, 'learn', PV.go); } });
-  S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Cover it, or go around it?', true]; PV.ask(sc, I.job(), 'learn', PV.go); } });
-  S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['What times the side makes the area?', true]; PV.ask(sc, I.sideA(), 'learn', PV.go); } });
-  S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
-  /* the patio job: five steps */
-  var ORD = [
-    ['The rug', function () { var it = I.area(); it.say = 'The rug. Find the area.'; return it; }],
-    ['The fence', function () { var it = I.peri(); it.say = 'The fence. Find the perimeter.'; return it; }],
-    ['The tiles', function () { return I.job('tiles'); }],
-    ['The flower bed', function () { var it = I.sideA(); return it; }],
-    ['The trim', function () { return I.trim(); }]
-  ], oi = 0;
-  S.push({ id: 'big', sec: 'build', label: 'The patio job', run: function bigRun(sc) {
-    var o = ORD[oi], it = o[1](), hd = G4.bigHead(PIC.scene, PIC.alt, 'Five jobs on the patio.'); window.__big = { ask: true }; STAGE.item(); it.pay = o[0] + ': done!';
-    PV.ask(sc, it, 'learn', function (ok) { if (!ok) { bigRun(sc); return; } PV.log.product.push({ who: o[0], slip: String(it.short) }); oi++; if (oi < ORD.length) bigRun(sc); else PV.go(); }, hd);
-  } });
-  S.push({ id: 'oops', sec: 'build', label: 'What went wrong?', run: function (sc) {
-    PV.ask(sc, { kind: 'pick', say: 'Dovid got 8 feet of fence. What went wrong?', show: G4.oopsShow(PIC.dovid, 'Dovid', '5 by 3: 5 + 3 = 8 ft ?'),
-      opts: ['He added only two sides. A rectangle has four.', 'He should multiply: 15 feet.', 'He should take away: 2 feet.'], right: 0, n: 'added only two sides',
-      why: 'The fence goes around all 4 sides: 5 + 3 + 5 + 3 = 16. 15 is the area.', pay: 'All four sides!' }, 'learn', function () {
-      PV.ask(sc, { kind: 'pad', n: 16, max: 2, say: 'Fix it. Find the perimeter.', show: rect(5, 3), short: 'perimeter 5 × 3', why: '5 + 3 + 5 + 3 = <b>16</b> feet.' }, 'learn', PV.go);
+  S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Boards go around. Long + short, 2 times.', false]; PV.ask(sc, around(3, 10), 'learn', PV.go); } });
+  S.push({ id: 'practice', sec: 'practice', label: 'Your turn', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
+  G4.checkScreen(S, checkSet, box);
+  G4.done(S, { say: 'A big floor? <em>One row times the rows.</em>', pic: F3.END.pic, alt: F3.END.alt, title: 'The big sukkah', home: 'Find a tiled floor. Count one row and one side. Multiply.' }, box);
+
+  /* TEACH IT AGAIN, ANOTHER WAY: lay the rows one at a time, with the count at each row: 6, 12, 18, 24. 4 rows of 6 = 4 × 6. Then a fresh try. */
+  var reteach = function (sc, back) {
+    PV.show(sc, STAGE.say('Let\'s learn it again: <em>row by row</em>.') + '<p class="hline">Tap each row. Watch the count.</p>');
+    PV.next('Show me', function () {
+      PV.nextHint = ['Each row adds the same number.', false];
+      PV.ask(sc, F3.area({ mode: 'rows', r: 4, c: 6, tags: true, say: '4 rows of 6. Lay each row.', short: 'rows 4 by 6', why: '6, 12, 18, 24. 4 rows of 6 = 4 × 6 = <b>24</b>.' }), 'learn', function () {
+        PV.ask(sc, I.edge(), 'learn', function () { back(); }); });
     });
-  } });
-  S.push({ id: 'mixed', sec: 'mixed', label: 'Mixed review', run: function (sc) {
-    G4.mixed(sc, [
-      { kind: 'pad', n: 40, max: 2, say: 'Change it all to inches.', show: B('3 ft 4 in = ' + Q + ' in'), short: '3 ft 4 in', why: '3 × 12 = 36. 36 + 4 = <b>40</b>.' },
-      { kind: 'pad', n: 2.75, max: 3, dec: true, say: 'Take away.', show: B('4.5 − 1.75 = ' + Q), short: '4.5 − 1.75', why: '4.50 − 1.75 = <b>2.75</b>.' },
-      I.area(),   /* today's skill in the mixed review (MISTAKES 7) */
-      I.peri(),
-      { kind: 'pick', say: 'Which is not equal to 2/3?', opts: ['3/4', '4/6', '6/9'], right: 0, n: '3/4', short: 'not 2/3', why: '4/6 and 6/9 multiply 2/3 by 2 and 3. <b>3/4</b> adds 1 to each.' }
-    ]);
-  } });
-  G4.checkScreen(S, checkSet, bx);
-  G4.done(S, { say: 'Cover it: <em>area</em>. Go around it: <em>perimeter</em>.', pic: PIC.end, alt: PIC.ealt, title: 'Your patio job', home: 'Find a rug or a table. Find its area and perimeter.' }, bx);
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [[PIC.scene, PIC.alt]], id: 'g4-area5', skill: 'I can use the area and perimeter rules for any rectangle.', builds: 'Perimeter and area by counting squares (Level 3)', grower: { label: 'Fence posts', slots: 40 }, screens: S }); });
+  };
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, scene: F3.SCENE, reteach: reteach, grower: { label: 'Mats', slots: 20 }, id: 'g4-area5',
+    game: { game: 'sky-bridges', skill: 'MATH.MEAS.L05.02', lv: 'AR' },
+    skill: 'I can find the area of a big floor: one row times the rows.', builds: 'Grade 3: area and perimeter of the sukkah floor', screens: S }); });
 })();

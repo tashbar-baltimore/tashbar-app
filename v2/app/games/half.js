@@ -498,7 +498,7 @@
     'g8-math/data9': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.STAT.L09.01', does: 'box plots and spread' },
     'g8-math/table9': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.STAT.L09.02', does: 'two-way tables' },
     /* passed lessons that had no game (seat 2G2, 2026-12-18): Level 4 in chapter c7, Level 7 in chapter c9 */
-    'g4-math/area5': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.MEAS.L05.02', does: 'area and perimeter' },
+    'g4-math/area5': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.MEAS.L05.02', lv: 'AR', does: 'area and perimeter' },
     'g4-math/plot5': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.STAT.L05.01', does: 'mode, median and range' },
     'g4-math/neg5': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'g4-math/neg5', lv: 'NG', does: 'temperatures below zero' },
     'g4-math/ang5': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.GEO.L05.01', does: 'angles in degrees' },
