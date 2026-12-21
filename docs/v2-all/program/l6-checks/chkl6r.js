@@ -51,6 +51,17 @@ function checkItem(it) {
     const ua = it.A[1] / it.A[0], ub = it.B[1] / it.B[0], w = near(ua, ub) ? 2 : ua < ub ? 0 : 1;
     if (w !== it.ans) fail(it, 'better buy key ' + it.n + ', worked ' + ['A', 'B', 'Same'][w]);
     if (it.A[0] === it.B[0]) fail(it, 'same size boxes'); return; }
+  /* stat7: the mishnayos chart */
+  if (it.kind === 'chart') { items++; const a = it.a, srt2 = a.slice().sort((x, y) => x - y), tot = a.reduce((p, v) => p + v, 0), hi = Math.max(...a), lo = Math.min(...a);
+    if (it.mode === 'even') { if (it.ans !== tot / a.length) fail(it, 'mean key ' + it.ans + ', worked ' + tot / a.length); if (new Set(a).size < 2) fail(it, 'already even'); return; }
+    if (it.mode === 'order') { if (a.length % 2 === 0) fail(it, 'even count'); const md = srt2[(a.length - 1) / 2]; if (it.ans !== md) fail(it, 'median key ' + it.ans + ', worked ' + md);
+      if (new Set(a).size !== a.length) fail(it, 'two columns the same'); if (a[(a.length - 1) / 2] === md) fail(it, 'middle already in place'); return; }
+    if (it.mode === 'most') { const c = {}; a.forEach(v => c[v] = (c[v] || 0) + 1); const tp = Math.max(...Object.values(c)), ms = Object.keys(c).filter(k => c[k] === tp);
+      if (ms.length !== 1 || tp < 2) fail(it, 'mode not single'); if (it.ans !== +ms[0]) fail(it, 'mode key ' + it.ans + ', worked ' + ms[0]); return; }
+    if (it.mode === 'far') { if (it.ans !== hi - lo) fail(it, 'range key ' + it.ans + ', worked ' + (hi - lo)); if (a.filter(v => v === hi).length > 1 || a.filter(v => v === lo).length > 1) fail(it, 'two tallest or shortest'); return; }
+    if (it.mode === 'out') { const rest = a.slice(); rest.splice(rest.indexOf(it.ans), 1); const rh = Math.max(...rest), rl = Math.min(...rest), d = rh - rl;
+      if (a.filter(v => v === it.ans).length > 1) fail(it, 'outlier twice'); if (!(it.ans >= rh + 3 * d || it.ans <= rl - 3 * d) || d < 1) fail(it, 'outlier not far: ' + it.ans + ' vs ' + rl + '-' + rh); return; }
+    return fail(it, 'chart mode ' + it.mode); }
   /* area7: the wood piece: which lengths, and its area */
   if (it.kind === 'cut' && it.g) { items++; const g = it.g;
     m = say.match(/^Find the area of the (parallelogram|triangle|trapezoid)\.$/); if (!m) return fail(it, 'cut ask not read');
