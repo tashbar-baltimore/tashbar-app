@@ -18,7 +18,7 @@ groups: [
  { blank: 'ence$', bin: 'ence', tap: 'ence at the end', tapSay: 'Tap words that end in ence.', words: ['absence', 'dependence', 'residence', 'persistence'] }
 ],
 SENT: {
- distance: 'The ___ to school is two miles.', importance: 'Rebbi spoke about the ___ of davening.', ignorance: 'His mistake came from ___, not from meanness.', brilliance: 'We were amazed by the ___ of the stars.', radiance: 'The ___ of the lamp lit the dark room.', resistance: 'The rusty door gave ___ when we pushed.', reluctance: 'He went to bed with ___.', hesitance: 'After a little ___, he jumped in the pool.', assistance: 'Ask for ___ if you are stuck.',
+ distance: 'The ___ to school is two miles.', importance: 'Rebbi spoke about the ___ of davening.', ignorance: 'His mistake came from ___, not from meanness.', brilliance: 'We were amazed by the ___ of the stars.', radiance: 'The ___ of the lamp lit the dark room.', resistance: 'The rusty door gave ___ when we pushed.', reluctance: 'He did not want to stop. He went to bed with ___.', hesitance: 'After a little ___, he jumped in the pool.', assistance: 'Ask for ___ if you are stuck.',
  attendance: 'Rebbi takes ___ every morning.', performance: 'The choir gave a great ___.', disturbance: 'The loud noise caused a ___.', appearance: 'Comb your hair; your ___ matters.', balance: 'Hold your arms out to keep your ___.', substance: 'Glue is a sticky ___.', ambulance: 'The ___ raced to the hospital.',
  absence: 'His ___ from class was noticed.', dependence: 'A baby has total ___ on his parents.', residence: 'The rav’s ___ is near the shul.', persistence: 'With ___, he finished the hard puzzle.'
 },
@@ -35,9 +35,9 @@ hook: { label: 'Far away', title: 'Ance or ence?', pic: '/pics/andes-mountains.w
 hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="spsent">We were amazed by the ___ of the stars.</p>', opts: ['brillience', 'brilliance'], right: 1, n: 'ance',
  why: 'Brilliant ends with ant, so <b>brilliance</b>.', pay: 'brilliance!' },
 teach: [
- { label: 'ant', title: 'Watch me spell <em>importance</em>.', parts: ['import', 'ance'], notes: ['I know <b>important</b>. It ends with ant.', 'So add <b>ance</b>.'], end: 'import + ance: importance.' },
- { label: 'ent', title: 'Now <em>residence</em>.', parts: ['resid', 'ence'], notes: ['I know <b>resident</b>. It ends with ent.', 'So add <b>ence</b>.'], end: 'resid + ence: residence.' },
- { label: 'appear', title: 'Now <em>appearance</em>.', parts: ['appear', 'ance'], notes: ['Action word: <b>appear</b>.', 'Some action words take <b>ance</b>. Learn this one.'], end: 'appear + ance: appearance.' }
+ { label: 'ant', title: 'Watch me spell <em>importance</em>.', parts: ['import', 'ance'], notes: ['I know <b>important</b>. It ends with ant.', 'So add <b>ance</b>.'], end: 'import + ance: importance.', we: { w: 'distance', hint: 'Distant ends with ant. So ance.' } },
+ { label: 'ent', title: 'Now <em>residence</em>.', parts: ['resid', 'ence'], notes: ['I know <b>resident</b>. It ends with ent.', 'So add <b>ence</b>.'], end: 'resid + ence: residence.', we: { w: 'absence', hint: 'Absent ends with ent. So ence.' } },
+ { label: 'appear', title: 'Now <em>appearance</em>.', parts: ['appear', 'ance'], notes: ['Action word: <b>appear</b>.', 'Some action words take <b>ance</b>. Learn this one.'], end: 'appear + ance: appearance.', we: { w: 'attendance', hint: 'Attend + ance.' } }
 ],
 who: { kind: 'who', say: 'How do you spell "distance"? Who’s right?', show: '<p class="spsent">The ___ to school is two miles.</p>',
  opts: [ { name: 'Chaim', pic: '/pics/core-f-cast-chaim.webp', say: 'distence' }, { name: 'Dovid', pic: '/pics/core-f-cast-dovid.webp', say: 'distance' } ], right: 1, c: 'distanse',

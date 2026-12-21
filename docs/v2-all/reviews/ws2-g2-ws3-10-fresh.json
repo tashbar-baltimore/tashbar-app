@@ -1,0 +1,120 @@
+{
+  "reviewer": "fresh reviewer (Claude subagent; did not write these lessons)",
+  "date": "2026-12-21",
+  "build": "9474925b0",
+  "method": "Read the current wsN.js (3-10) through a WSU stub, the LEAN path of ws-unit.js (Today, 2 warm-ups, Watch me + Together per teach step, Try it of 6 = sort4, gap/fix of pile 1, sentence, gap/fix of pile 2, sort6, clue; test of 6; data reteach after a 2nd failed test), docs/TEACH-PRACTICE-DEEPEN.md 1b. Checked every group word, sentence, clue, warm-up word, Watch me and reteach step (parts join to the word, notes true), and every Snowline WS3-WS10 item (read/find/fit/rhyme/sort) from ws-bank.js. Looked at contact sheets of the existing screenshots: 1366 (Today, warm-up, Together, sort, gap, fix, sentence, clue, test, done) and 390 (Watch me, sort with miss, test miss screen) for all 8. Some Watch me screenshots predate the current text; the current file was scored. Hidden long-shape data (hook pair, hookb, who, par, oops, RHY) is not played in this shape and was not scored.",
+  "shared": {
+    "found": [
+      {"where": "every unit, ws-unit.js LEAN", "problem": "All 8 lessons play exactly the same 26 screens in the same order with the same acts (spell, spell, watch/spell x3, sort, gap, sentence, fix, sort, clue, test). 8 units in a row feel the same: against 'never repetitive, no two lessons in a row feel the same'.", "fix": "Give each unit its own act that fits its rule (e.g. ws4-7: drag the silent e onto cap/cape on the scene and watch the picture change; ws8: c/g word before e vs a/o/u; ws10: add one sound at a time s+t+r onto rip)."},
+      {"where": "every unit, 1366", "problem": "The scene is a 615x345 box in the top-left; the bottom third of the screen is empty. The scene does not visibly change except small pieces; the word goes into a small slot floating on the picture (ws10: over the night sky).", "fix": "Bigger scene, the slot on a real thing in it (sign, board, jar label), and a growth he can see."},
+      {"where": "every sort (lesson and Snowline 'sort'/'find')", "problem": "Piles are decided by letters he can see on the card (e at the end, c vs g, sh vs th, scr vs spl): sorted by looks, not by the sound or the rule. Units 4-8 have no 'blank' on their groups.", "fix": "Use group 'blank' (hide the deciding part, tap to hear) as WS4/WS5 reviews asked, or sort by hearing."}
+    ]
+  },
+  "lessons": {
+    "g2-words/ws3": {
+      "scores": {"1 skill stated": 5, "2 builds on": 5, "3 proven order": 5, "4 every tap thinks": 3, "5 words a weak reader gets": 3, "6 How to do it": 4, "7 right answers": 5, "8 pictures": 4, "9 frum, warm, kosher": 5, "feel": 3, "pair": 4, "words": 1},
+      "wrongAnswers": [],
+      "found": [
+        {"where": "teach[2] (crack) note 1", "problem": "\"k r: a blend. Write c.\" A Grade 2 boy sees k but must write c; unclear.", "fix": "\"You hear k and r. Write c.\""},
+        {"where": "gap/fix acts", "problem": "Group tap 'an r-blend' has no letters keyOf can find, so both gap and fix fall back to plain spell: the try is 4 spellings + 2 sorts.", "fix": "Add a blank per group (e.g. '^(gr|cr|tr)') so gap/fix test the blend."},
+        {"where": "bins on phone", "problem": "\"r-blend (gr, cr, tr)\" labels are tiny on the 390 scene.", "fix": "Shorter labels: \"gr cr tr\", \"st sk\", \"cl pl lk lt\"."}
+      ],
+      "good": ["Purim scene with mishloach manos, all boys", "Sentences and clues all fit only their word", "Reteach (take away the first sound) is a real other way and true"],
+      "verdict": "not ready (feel 3, words 1)"
+    },
+    "g2-words/ws4": {
+      "scores": {"1 skill stated": 5, "2 builds on": 5, "3 proven order": 5, "4 every tap thinks": 3, "5 words a weak reader gets": 3, "6 How to do it": 4, "7 right answers": 1, "8 pictures": 4, "9 frum, warm, kosher": 5, "feel": 3, "pair": 4, "words": 1},
+      "wrongAnswers": ["reteach[1] (cape) note 4: \"You hear e. We do not hear it.\" contradicts itself; the e is silent."],
+      "found": [
+        {"where": "reteach[1] note 4", "problem": "False/contradictory note.", "fix": "\"Write e. You do not hear it.\""},
+        {"where": "teach[1] note 2", "problem": "\"/ā/\" is a sound written between slashes.", "fix": "\"Now a says its name. Write a.\""},
+        {"where": "bin 'long a, a_e (as in plane)'", "problem": "a_e notation never taught.", "fix": "\"long a + silent e (as in plane)\""},
+        {"where": "CLUE mad", "problem": "\"cross, not glad\": 'cross' is a grown-up word here.", "fix": "\"not glad; upset\""}
+      ],
+      "good": ["cap -> cape Watch me is the rule itself", "ck vs k+e step is clear", "Leaf-raking scene; 'jam' kosher swap"],
+      "verdict": "not ready (wrong note, feel 3, words 1)"
+    },
+    "g2-words/ws5": {
+      "scores": {"1 skill stated": 5, "2 builds on": 5, "3 proven order": 5, "4 every tap thinks": 3, "5 words a weak reader gets": 3, "6 How to do it": 4, "7 right answers": 5, "8 pictures": 4, "9 frum, warm, kosher": 5, "feel": 3, "pair": 4, "words": 1},
+      "wrongAnswers": [],
+      "found": [
+        {"where": "teach[1] note 2", "problem": "\"/ī/\" between slashes.", "fix": "\"The i says its name. Write i.\""},
+        {"where": "bin 'long i, i_e (as in time)'", "problem": "i_e notation not taught.", "fix": "\"long i + silent e (as in time)\""},
+        {"where": "CLUE five", "problem": "\"the sum of four and one\": 'sum' is harder than needed.", "fix": "\"four and one more\""}
+      ],
+      "good": ["Painter scene: the word goes on his canvas, the best fit of the eight", "Reteach counts sounds vs letters (line: 3 sounds, 4 letters) and is true"],
+      "verdict": "not ready (feel 3, words 1)"
+    },
+    "g2-words/ws6": {
+      "scores": {"1 skill stated": 5, "2 builds on": 5, "3 proven order": 5, "4 every tap thinks": 3, "5 words a weak reader gets": 3, "6 How to do it": 4, "7 right answers": 5, "8 pictures": 4, "9 frum, warm, kosher": 5, "feel": 3, "pair": 4, "words": 1},
+      "wrongAnswers": [],
+      "found": [
+        {"where": "teach[1] note 2", "problem": "\"/ō/\" between slashes.", "fix": "\"The o says its name. Write o.\""},
+        {"where": "bin 'long o, o_e (as in note)'", "problem": "o_e notation not taught.", "fix": "\"long o + silent e (as in note)\""},
+        {"where": "CLUE home", "problem": "Starts with a capital (\"The place...\") unlike the others.", "fix": "\"the place where you live\""}
+      ],
+      "good": ["not/note reteach is the clearest pair", "lock/poke step teaches ck vs k+e"],
+      "verdict": "not ready (feel 3, words 1)"
+    },
+    "g2-words/ws7": {
+      "scores": {"1 skill stated": 5, "2 builds on": 5, "3 proven order": 5, "4 every tap thinks": 3, "5 words a weak reader gets": 3, "6 How to do it": 4, "7 right answers": 5, "8 pictures": 4, "9 frum, warm, kosher": 5, "feel": 3, "pair": 4, "words": 1},
+      "wrongAnswers": [],
+      "found": [
+        {"where": "teach[1] note 2", "problem": "\"/ū/\" between slashes.", "fix": "\"The u says its name. Write u.\""},
+        {"where": "bin 'long u, u_e (as in mule)'", "problem": "u_e notation not taught.", "fix": "\"long u + silent e (as in mule)\""},
+        {"where": "SENT mule / fuse (lesson and Snowline fit)", "problem": "\"A ___ can tote a big load.\" ('tote') and \"Heat can ___ two bits of tin.\" are grown-up lines for Grade 2.", "fix": "\"A ___ can carry a big load.\"; \"Heat can ___ two bits of tin into one.\" or \"We ___ the two bits into one.\""}
+      ],
+      "good": ["cub -> cube reteach: the picture changes with the e", "must step links back to blends"],
+      "verdict": "not ready (feel 3, words 1)"
+    },
+    "g2-words/ws8": {
+      "scores": {"1 skill stated": 5, "2 builds on": 4, "3 proven order": 5, "4 every tap thinks": 2, "5 words a weak reader gets": 3, "6 How to do it": 3, "7 right answers": 1, "8 pictures": 5, "9 frum, warm, kosher": 5, "feel": 3, "pair": 3, "words": 1},
+      "wrongAnswers": ["Snowline WS8 fit \"A _ floats on the lake.\" choices barge / ice / mice: ice also floats on a lake (two right)."],
+      "found": [
+        {"where": "Snowline WS8 fit (from SENT barge)", "problem": "Two words fit.", "fix": "SENT barge: \"A ___ is a flat boat for big loads.\" or \"The ___ took the logs down the river.\""},
+        {"where": "teach[0] note 1", "problem": "\"Long i: /ī/.\" between slashes.", "fix": "\"i says its name. Write i.\""},
+        {"where": "'soft c' / 'soft g' (bins, sort line, teach notes, hints)", "problem": "'soft' is a grown-up name never taught with a picture.", "fix": "Teach it once (\"c that says s: soft c\", with ice) or say \"c says s\" / \"g says j\"."},
+        {"where": "sort (lesson and game)", "problem": "Every word is soft; piles are just 'has c' vs 'has g', so the sort tests nothing about the rule.", "fix": "Sort c says s / c says k (ice, cap) and g says j / g says g, or hide the letter after c/g."},
+        {"where": "test miss line for place", "problem": "\"silent e (it makes a say its name)\": in place the e also makes c say s; the why line misses this unit's rule.", "fix": "Per-unit why for ce/ge words: \"c before e says s.\""}
+      ],
+      "good": ["Mice in a cage scene ties to mice/cage", "dge rule step is clear; 'Not always: get' is honest", "Reteach (look at the letter after c or g) is a real other way"],
+      "verdict": "not ready (wrong game item, feel 3, pair 3, words 1)"
+    },
+    "g2-words/ws9": {
+      "scores": {"1 skill stated": 5, "2 builds on": 5, "3 proven order": 5, "4 every tap thinks": 3, "5 words a weak reader gets": 4, "6 How to do it": 4, "7 right answers": 1, "8 pictures": 5, "9 frum, warm, kosher": 5, "feel": 3, "pair": 4, "words": 3},
+      "wrongAnswers": ["reteach[0] title: \"Say shape. Four sounds.\" shape has three sounds (sh, a, p); the e is silent (Unit 5's reteach teaches exactly this)."],
+      "found": [
+        {"where": "reteach[0] title", "problem": "Wrong count.", "fix": "\"Say shape. Three sounds, four boxes.\" and note 4 \"e: no sound.\""},
+        {"where": "group 1 tap 'sh, ch or tch'", "problem": "keyOf finds 'ch' before 'tch', so the gap/fix for catch shows \"cat + ?\" and never tests tch.", "fix": "Order the tap \"tch, sh or ch\" or add a blank."},
+        {"where": "Snowline WS9 sort labels", "problem": "\"sh/ch/tch\" written with slashes.", "fix": "\"sh ch tch\" as in the lesson."}
+      ],
+      "good": ["Kitchen scene with Abba; word sits on the cutting board", "phone: 'ph says f' taught plainly", "'team' taught in Watch me before it is used"],
+      "verdict": "not ready (wrong note, feel 3)"
+    },
+    "g2-words/ws10": {
+      "scores": {"1 skill stated": 5, "2 builds on": 5, "3 proven order": 5, "4 every tap thinks": 3, "5 words a weak reader gets": 3, "6 How to do it": 4, "7 right answers": 1, "8 pictures": 3, "9 frum, warm, kosher": 4, "feel": 3, "pair": 4, "words": 2},
+      "wrongAnswers": ["Today: \"Three sounds side by side: str, spl, thr.\" thr is two sounds (th + r), as the shrub step itself says (sh + r)."],
+      "found": [
+        {"where": "today", "problem": "False example.", "fix": "\"Three sounds side by side: str, spl, scr.\""},
+        {"where": "sortHint \"Say the first three sounds.\"", "problem": "Wrong for shr/thr words (shrub: sh, r, u).", "fix": "\"Look at the first three letters.\" or a separate line for shr/thr."},
+        {"where": "CLUE strange", "problem": "\"odd\" is unclear for Grade 2 (an odd number).", "fix": "\"not like the rest; it makes you look twice\""},
+        {"where": "reteach[1] title", "problem": "\"Say lit, plit, split.\" asks him to say a made-up word.", "fix": "\"Say it. Now add p: ...\" or use lit, slit, split."},
+        {"where": "scene", "problem": "A skunk family at night has nothing to do with the words; the word slot floats in the sky.", "fix": "A scene where the words live (a spring garden: shrub, stripe, splash, scrape)."}
+      ],
+      "good": ["Reteach rip, trip, strip adds one sound at a time", "scratch step joins scr and tch", "Warm-ups are Unit 9 words"],
+      "verdict": "not ready (wrong Today line, feel 3)"
+    }
+  },
+  "mustFix": [
+    "ws4 reteach cape note 4: \"You hear e. We do not hear it.\" -> \"Write e. You do not hear it.\"",
+    "ws9 reteach: \"Say shape. Four sounds.\" -> three sounds, four boxes",
+    "ws10 today: thr is not three sounds -> str, spl, scr",
+    "ws8 SENT barge -> Snowline fit has two right (ice floats)",
+    "ws4-ws8 Watch me notes: remove /ā/ /ī/ /ō/ /ū/ /ī/ slashes",
+    "ws4-ws7 bins: a_e, i_e, o_e, u_e notation -> 'long a + silent e'",
+    "ws3 crack note \"k r: a blend. Write c.\" -> \"You hear k and r. Write c.\"",
+    "ws8 'soft c/g' taught first or replaced; ws8 sort tests nothing (all soft)",
+    "ws7 'tote', fuse sentence; ws10 'odd'; ws4 'cross'",
+    "Feel (all 8): same 26-screen template every unit, small static scene, sorts by looks: give each unit its own act on a bigger scene that changes"
+  ]
+}

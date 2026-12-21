@@ -16,7 +16,7 @@ const { createRuntime } = require(R + 'runtime.js');
 
 module.exports = function v2money() {
   const fails = [], oks = [], f = m => fails.push('2.0 money: ' + m), ok = m => oks.push(m), BOOK = 'SELFTEST_V2M1';
-  const MADE = [1, 2].map(n => ({ id: 'made-up-pv' + n, title: 'Made-up Lesson ' + n, subject: 'MATH', page: 'g2-math/pv' + n + '.html', rung: '/g2-math/pv' + n + '.html', game: 'yard', gameRung: 'MADE.UP.' + n, approvedBy: 'Made-up Approver' }));
+  const MADE = [1, 2, 3].map(n => ({ id: 'made-up-pv' + n, title: 'Made-up Lesson ' + n, subject: 'MATH', page: 'g2-math/pv' + n + '.html', rung: '/g2-math/pv' + n + '.html', game: 'yard', gameRung: 'MADE.UP.' + n, approvedBy: 'Made-up Approver' }));
   const store = { books: {}, props: { SCHOOL_STAGING_DATABASE_ID: BOOK, V2B_TEST_APPROVED: JSON.stringify(MADE) } };
   const rt = createRuntime({ store });
   if (rt.loadErrors.length) return { fails: rt.loadErrors.map(e => 'server file failed to load: ' + e), oks: [] };
@@ -84,10 +84,20 @@ module.exports = function v2money() {
   if (!r || r.ok !== false || r.why !== 'round') f('a sitting the server did not open must be refused (got ' + JSON.stringify(r) + ')');
   if (!fails.length) ok('answers faster than a boy can read, and a sitting the server did not open, are refused');
   /* 6. passing the check: too soon pays nothing; then once, with the no-miss extra on set A */
-  const id4 = start(); tick(20000);
-  r = res('v2LessonSave', K.token, SID, L, { id: id4, answers: ans(40, 3), check: { set: 'A', right: 6, of: 6 } });
-  if (!r || r.cents !== 3 * P.lessonRight) f('a pass 20 seconds into a sitting must not pay the pass (got ' + JSON.stringify(r) + ')');
-  tick(4 * 60000);
+  { const L3 = 'g2-math/pv3', a = res('v2LessonStart', K.token, SID, L3).id; tick(20000);
+    const soon = res('v2LessonSave', K.token, SID, L3, { id: a, answers: ans(0, 3), check: { set: 'A', right: 6, of: 6 } });
+    if (!soon || soon.cents !== 3 * P.lessonRight) f('a pass 20 seconds into a lesson must not pay the pass (got ' + JSON.stringify(soon) + ')');
+    /* review finding 1: a reload near the end opens a new sitting; the pass right after still pays (the time is the lesson's, not the sitting's) */
+    tick(4 * 60000); const b = res('v2LessonStart', K.token, SID, L3).id; tick(5000);
+    const late = res('v2LessonSave', K.token, SID, L3, { id: b, answers: [], check: { set: 'B', right: 6, of: 6 } });
+    if (!late || late.cents !== P.lessonPassed) f('a pass right after a reload, in a lesson open 4 minutes, pays (got ' + JSON.stringify(late) + ')');
+    else ok('the pass waits for real time in the lesson as a whole: too soon pays nothing; a reload near the end loses nothing'); }
+  /* review finding 2: a new sitting with 9 items already paid and 1 new one pays no "10 in a row" */
+  { const a = start(); tick(60000); const b1 = bal();
+    const rr = res('v2LessonSave', K.token, SID, L, { id: a, answers: ans(0, 9).concat(ans(60, 1)) });
+    if (!rr || rr.cents !== P.lessonRight || bal() !== b1 + P.lessonRight) f('items already paid must not count toward 10 in a row (got ' + JSON.stringify(rr) + ')');
+    else ok('items already paid do not count toward 10 in a row (no bonus farming by reopening the lesson)'); }
+  const id4 = start(); tick(60000);
   const b0 = bal(); r = res('v2LessonSave', K.token, SID, L, { id: id4, answers: [], check: { set: 'A', right: 6, of: 6 } });
   if (!r || r.cents !== P.lessonPassed + P.lessonClean || bal() !== b0 + P.lessonPassed + P.lessonClean) f('passing the check on the first set with no miss pays ' + (P.lessonPassed + P.lessonClean) + 'c (got ' + JSON.stringify(r) + ')');
   else ok('passing the check pays $' + (P.lessonPassed / 100).toFixed(2) + ', and $' + (P.lessonClean / 100).toFixed(2) + ' more with no miss on the first set');
@@ -138,7 +148,7 @@ module.exports = function v2money() {
     vm.runInContext("(function () { var ss = msBook_(), sh = ss.getSheetByName('MS_Parents') || ss.insertSheet('MS_Parents'); if (sh.getLastRow() < 1) sh.appendRow(AC.H.MS_Parents); sh.appendRow(['V2MP1', 'Made-up Parent', 'x', 'y', '[]', '', true, '', '', '', '', 'Mr. Made']); })()", rt.ctx);
     const rows = store.books[BOOK].tabs.V2_Boys.rows; rows.forEach(r => { if (r[0] === SID) r[8] = 'V2MP1'; });
     const m = res('v2MoneySons', 'v2m-par'), st = res('v2MoneySons', 'v2m-staff');
-    if (!m || !m.sons || m.sons.length !== 1 || m.sons[0].id !== SID || m.sons[0].balance !== bal() || m.sons[0].lessons !== 2) f('a parent sees his own son\'s money only (got ' + JSON.stringify(m) + ')');
+    if (!m || !m.sons || m.sons.length !== 1 || m.sons[0].id !== SID || m.sons[0].balance !== bal() || m.sons[0].lessons !== 3) f('a parent sees his own son\'s money only (got ' + JSON.stringify(m) + ')');
     else if (!st || !st.error) f('staff must not see a boy\'s money (no money on staff screens)');
     else ok('a parent sees his own son\'s 2.0 money ($' + (m.sons[0].balance / 100).toFixed(2) + ', ' + m.sons[0].lessons + ' lessons passed); staff never do'); }
   return { fails, oks };

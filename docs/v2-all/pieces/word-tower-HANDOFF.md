@@ -65,5 +65,9 @@ GAME6-1 is asked (GDIR score and review). While it waits: change 3 (progress: ea
   catalog rows; the sheets stay, Harbour uses the workboat sheet).
 - Not given to the opening or payoff `who`: those paintings (ch5, ch12) already show Reb Shimon and the boys, so cut-outs would double them.
 - Checks: word-tower.js page plays pass at 1366 and 390; art.js 0 fails; looked at 1366 and 390.
-- **Open (pre-existing, this seat's):** word-tower.js bank FAILS: reading/r1-1, r1-2, r1-3 are built with the Word Tower as their game and
-  have no floor. Next step: build floors R1-1..R1-3 from those lessons. game-mistakes G7c 1 (R3-5 right lantern the only longest) still open.
+- 05:55 UTC: **floors R1-1, R1-2, R1-3** built for reading/r1-1..r1-3 (who and what; the spot and the time; bank words), 8 messages each,
+  in each lesson's question shapes and cast (Dov, Avi, Eli, Chaim, Zeidy, Ima, Abba). Rule 11 checked with check-read.js's `ok()` at
+  n = 16.5 (0 untaught words; heart words the, they; names), sentences at most 6 words, messages at most 12. half.js names the 3 lessons.
+  Also: R3-5's G7c fixed (the wrong lanterns are as long as the right one); `game-mistakes-baseline.json` word-tower 1 -> 0.
+  Checks: word-tower.js FAILS 0 (22 floors, 176 messages); half.js 0; game-mistakes 17 banks, none new; looked at R1-3 at 1366 and R1-2 at 390.
+- **Next:** a fresh review of the cut-outs and the 3 new floors (GAME6-ART-2), then its notes; floors for new reading lessons as RD builds them.

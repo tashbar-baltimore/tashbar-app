@@ -40,7 +40,7 @@ var V2M = {
     gameRight: 'right answer', gameRow: '10 right in a row', gameBest: 'new best' },
   MAX_PAID: 40, MAX_ANS: 120, ROUND_MS: 3 * 3600 * 1000, MIN_GAP_MS: 1500, FAST_MS: 400, OPEN: 5,
   PASS_MIN_MS: 3 * 60 * 1000, PASS_MIN_CHECK: 4, PASS_MAX_CHECK: 12, PASS_MIN_WORK: 3,
-  GAME_MIN_GAP_MS: 650, GAME_MAX_ANS: 80,
+  GAME_MIN_GAP_MS: 650, GAME_MAX_ANS: 80, GAME_MAX_N: 1000,
   /* the 2.0 games that pay (v2/app/games/<id>/); a game id not here is refused */
   GAMES: ['yard', 'sky-bridges', 'snowline', 'case', 'case-files', 'bakery', 'market', 'word-tower', 'switch-yard', 'midbar-dash', 'cedar-peak',
     'cable-car', 'flight', 'focus-cart', 'harbour', 'quiz-show', 'river', 'trail']
@@ -109,7 +109,7 @@ function v2LessonStart(token, sid, lesson) {
   var w = v2mWho_(token, sid), L = v2mLesson_(lesson);
   if (w.look) return { ok: true, id: v2mLook_(), pay: v2mLessonPay_() };
   return sgLock_(function () {
-    var what = 'L:' + L.page, st = v2mState_(w.bid, what), id = v2mOpen_(st, 'l');
+    var what = 'L:' + L.page, st = v2mState_(w.bid, what), id = v2mOpen_(st, 'l'); if (!st.first) st.first = gcNow_();   /* when he first opened this lesson */
     v2mPutState_(w.bid, what, st);
     return { ok: true, id: id, pay: v2mLessonPay_() };
   });
@@ -140,20 +140,19 @@ function v2LessonSave(token, sid, lesson, round) {
     fresh.forEach(function (a) {
       R.seen[a.n] = 1; R.used += msOf(a);
       if (a.phase !== 'learn' && a.phase !== 'practice') return;          /* the check pays only as a whole, below */
-      R.work = (R.work || 0) + 1;
+      R.work = (R.work || 0) + 1; st.work = (st.work || 0) + 1;
       var good = a.ok === true && a.first === true && msOf(a) >= V2M.FAST_MS;
       if (!good) { R.row = 0; return; }
-      R.row++;
-      if (st.paid[a.n] || paidN >= V2M.MAX_PAID) return;                   /* paid once for this item of this lesson, ever */
-      st.paid[a.n] = day; paidN++;
+      if (st.paid[a.n] || paidN >= V2M.MAX_PAID) return;                   /* paid once for this item of this lesson, ever (and it does not add to the row) */
+      st.paid[a.n] = day; paidN++; R.row++;
       pay('lessonRight', 'i' + a.n);
-      if (R.row % 10 === 0) pay('lessonRow', 'r' + rid + ':' + a.n);
+      if (R.row % 10 === 0) pay('lessonRow', 'r' + paidN);               /* keyed by how many items are paid: at most MAX_PAID / 10 a lesson, ever */
     });
     var c = round.check;
     if (c && typeof c === 'object' && !st.passed) {
       var of = Math.floor(Number(c.of) || 0), right = Math.floor(Number(c.right) || 0), set = String(c.set || '');
       var real = of >= V2M.PASS_MIN_CHECK && of <= V2M.PASS_MAX_CHECK && right <= of && right >= of - 1 && /^[ABC]$/.test(set);
-      var long = now - R.at >= V2M.PASS_MIN_MS && (R.work || 0) >= V2M.PASS_MIN_WORK;
+      var long = now - (st.first || R.at) >= V2M.PASS_MIN_MS && (st.work || 0) >= V2M.PASS_MIN_WORK;   /* over the whole lesson: a reload near the end opens a new sitting but loses nothing */
       if (real && !long) return v2mDone_(bid, what, st, paid, cents, 'time');
       if (real) {
         st.passed = day;
@@ -197,7 +196,7 @@ function v2GameSave(token, sid, game, round) {
     st.open = st.open || {}; st.best = st.best || {};
     var R = st.open[rid]; if (!R) return { ok: false, why: 'round' };
     if (now - R.at > V2M.ROUND_MS) { delete st.open[rid]; v2mPutState_(bid, what, st); return { ok: false, why: 'round' }; }
-    var fresh = answers.filter(function (a) { return a && Number.isInteger(a.n) && a.n >= 0 && a.n < V2M.GAME_MAX_ANS && !R.seen[a.n]; })
+    var fresh = answers.filter(function (a) { return a && Number.isInteger(a.n) && a.n >= 0 && a.n < V2M.GAME_MAX_N && !R.seen[a.n]; })
       .sort(function (a, b) { return a.n - b.n; });
     var msOf = function (a) { return Math.max(0, Math.min(600000, Number(a.ms) || 0)); };
     var ms = fresh.reduce(function (t, a) { return t + msOf(a); }, 0);
@@ -219,7 +218,7 @@ function v2GameSave(token, sid, game, round) {
     });
     var score = Math.floor(Number(round.score) || 0), seenN = Object.keys(R.seen).length;
     if (level && score > 0 && score <= seenN) {                           /* a best can only count answers the server saw in this round */
-      var old = st.best[level] || 0;
+      var old = st.best[level] || 0; if (!(level in st.best) && Object.keys(st.best).length >= 60) old = Infinity;   /* at most 60 levels a game, so the saved state stays small */
       if (score > old) { st.best[level] = score; if (old > 0) pay('gameBest', 'best:' + level + ':' + day); }
     }
     v2mPutState_(bid, what, st);
