@@ -5,8 +5,8 @@
    The sort hides the silent letter; the 🔊 cannot help (it is silent), so he must think of the family word. Engine: ../g2-words/ws-unit.js. */
 WSU({ perLevel: 5,
 scene: { pic: '/pics/ws6-sc-courthouse.webp', alt: 'The courthouse steps: the five boys and a rabbi by three blank bronze plaques',
- places: [ { x: 60, y: 5, w: 15, h: 12, top: true }, { x: 76, y: 5, w: 15, h: 12, top: true }, { x: 91, y: 5, w: 15, h: 12, top: true } ],
- at: { x: 47, y: 30, w: 18 },
+ places: [ { x: 56, y: 5, w: 15, h: 12, top: true }, { x: 73.5, y: 5, w: 15, h: 12, top: true }, { x: 91, y: 5, w: 15, h: 12, top: true } ],
+ at: { x: 22, y: 10, w: 24 },
  grows: { pieces: ['/pics/ws6-cut-paper.webp'], size: 6, n: 12, path: [[8,94],[60,94],0] } },
 cast: [ { name: 'Benny', pic: '/pics/ws6-cast-benny.webp' } ],
 shufPicks: true,
@@ -29,8 +29,8 @@ SENT: {
 },
 CLUE: { assign: 'to give someone a job to do', solemn: 'serious and quiet', condemn: 'to say something is very wrong', crumb: 'a tiny piece of bread', autumn: 'the season when leaves fall', debt: 'money you still owe' },
 RHY: [ ['mine', ['sign', 'design'], ['sing', 'signal']], ['some', ['crumb', 'thumb'], ['crumble', 'same']], ['them', ['condemn', 'gem'], ['theme', 'solemn']] ],
-warm: [ ['chronological', 'Put the events in chronological order.'], ['autograph', 'The author signed his autograph.'] ],
-review: [ ['thermometer', 'The thermometer shows that it is cold.'], ['hydrant', 'The firefighters used the fire hydrant.'] ],
+warm: [ ['thermometer', 'The thermometer shows that it is cold.'], ['hydrant', 'The firefighters used the fire hydrant.'] ],
+review: [ ['chronological', 'Put the events in chronological order.'], ['autograph', 'The author signed his autograph.'] ],
 heart: [ ['listen', 'Listen to the story.'], ['wrist', 'He hurt his wrist.'] ],
 sortSay: 'Sort by the silent letter.', sortHint: 'Think of the family word: signal, crumble, autumnal.',
 hook: { label: 'Silent letters', title: 'Hear the silent letter.', pic: '/pics/ws6-sc-courthouse.webp', alt: 'The courthouse steps: the five boys and a rabbi by three blank bronze plaques',
@@ -40,7 +40,7 @@ hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="sps
  why: 'Think of designate: you hear the g. <b>design</b>.', pay: 'design!' },
 teach: [
  { label: 'silent g', title: 'Watch me spell <em>sign</em>.', parts: ['si', 'g', 'n'], notes: ['You do not hear the g.', 'Think of <b>signal</b>: you hear the g.', 'So sign has a <b>g</b>.'], end: 'sign, signal: the g is there.' },
- { label: 'silent b', title: 'Now <em>crumb</em>.', parts: ['crum', 'b'], notes: ['You do not hear the b.', 'Think of <b>crumble</b>: you hear the b.'], end: 'crumb, crumble: the b is there.' },
+ { label: 'silent b', title: 'Now <em>crumb</em>.', parts: ['crum', 'b'], notes: ['You do not hear the b.', 'Think of <b>crumble</b>: you hear the b.'], end: 'crumb, crumble: the b is there.', we: { w: 'debt', hint: 'Think of debit: you hear the b.' } },
  { label: 'silent n', title: 'Now <em>solemn</em>.', parts: ['solem', 'n'], notes: ['You do not hear the n.', 'Think of <b>solemnity</b>: you hear the n.'], end: 'solemn, solemnity: the n is there.' }
 ],
 who: { kind: 'who', say: 'Who spelled the missing word right?', show: '<p class="spsent">We all ___ stealing.</p>',

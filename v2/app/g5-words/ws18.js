@@ -32,6 +32,7 @@ RHY: [ ['effect', ['select', 'neglect'], ['expand', 'extract']], ['dessert', ['a
 warm: [ ['unusual', 'Snow in May is unusual.'], ['rewrap', 'Please rewrap the gift.'] ],
 review: [ ['dishonest', 'Cheating is dishonest.'], ['effect', 'The medicine had a good effect.'] ],
 heart: [ ['affect', 'Noise can affect your sleep.'], ['dessert', 'We had cake for dessert.'] ],
+trySort: true,   /* no part to fill: the Try sorts by the loud part instead of plain spelling (review 4) */
 sortSay: 'Say it with its meaning. Which part is loud?', sortHint: 'Say it in its sentence. Clap the parts. Which clap is louder?',
 hook: { label: 'The present', title: 'Same letters, two meanings.', pic: '/pics/g2m-gift-box-ribbon.webp', alt: 'A wrapped box tied with a ribbon',
  pair: [ { text: 'Bubby gave me a <b>present</b>.' },
@@ -40,9 +41,9 @@ hook: { label: 'The present', title: 'Same letters, two meanings.', pic: '/pics/
 hookb: { kind: 'pick', say: 'Which meaning fits here?', show: '<p class="spsent">Bubby gave me a present.</p>', opts: ['PRES-ent: a gift', 'pre-SENT: to show'], right: 0, n: 'present',
  why: 'A gift: <b>PRES-ent</b>. Same spelling either way.', pay: 'A gift!' },
 teach: [
- { label: 'desert', title: 'Watch me spell <em>desert</em>.', parts: ['des', 'ert'], notes: ['DES-ert: a sandy place.', 'de-SERT means to leave. Same spelling, one s.'], end: 'des · ert: desert.' },
- { label: 'minute', title: 'Now <em>minute</em>.', parts: ['min', 'ute'], notes: ['MIN-ute: sixty seconds.', 'my-NUTE means very tiny. Same spelling!'], end: 'min · ute: minute.' },
- { label: 'conduct', title: 'Now <em>conduct</em>.', parts: ['con', 'duct'], notes: ['CON-duct: how you behave.', 'con-DUCT means to lead a band. Same spelling.'], end: 'con · duct: conduct.' }
+ { label: 'desert', title: 'Watch me spell <em>desert</em>.', parts: ['des', 'ert'], notes: ['DES-ert: a sandy place.', 'de-SERT means to leave. Same spelling, one s.'], end: 'des · ert: desert.', we: { sort: true, say: 'Your turn. Sort them.', hint: 'Say each one with its meaning. Which part is loud?' } },
+ { label: 'minute', title: 'Now <em>minute</em>.', parts: ['min', 'ute'], notes: ['MIN-ute: sixty seconds.', 'my-NUTE means very tiny. Same spelling!'], end: 'min · ute: minute.', we: { sort: true, say: 'Your turn. Sort them.', hint: 'Say each one with its meaning. Which part is loud?' } },
+ { label: 'conduct', title: 'Now <em>conduct</em>.', parts: ['con', 'duct'], notes: ['CON-duct: how you behave.', 'con-DUCT means to lead a band. Same spelling.'], end: 'con · duct: conduct.', we: { sort: true, say: 'Your turn. Sort them.', hint: 'Say each one with its meaning. Which part is loud?' } }
 ],
 who: { kind: 'who', say: 'How do you spell "research"? Who’s right?', show: '<p class="spsent">He did ___ for his report.</p>',
  opts: [ { name: 'Shmuli', pic: '/pics/core-f-cast-shmuli.webp', say: 'research' }, { name: 'Eli', pic: '/pics/core-f-cast-eli.webp', say: 'reserch' } ], right: 0, c: 'reaserch',
