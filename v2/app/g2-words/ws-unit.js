@@ -144,12 +144,17 @@
     var cardOf = function (w) { var g = G[gOf(w)]; if (!g || !g.blank) return w + cueOf(w);
       var re = new RegExp(g.blank), m = re.exec(w); return '<span class="wsc">' + (TOEND ? w.slice(0, m.index) + GAP : w.replace(re, GAP)) + '</span><span class="wsspk" role="button" aria-label="Hear it" data-wssay="' + w + '">🔊</span>' + cueOf(w); };
     var tapHear = BLANKED ? '<p class="spsent">Tap 🔊 to hear a word.</p>' : '';
-    var sortItem = function (n, say) {
+    /* cfg.twins { word: [its sound-alike, a misspelling] } (WS5 review 4, Level 5 Unit 22): a sound-alike unit sorts by nothing he can see;
+       each sort becomes the real choice: the sentence, the gap on the scene, three tiles (the word, its twin, a misspelling) */
+    var TW = C.twins || null, twinItem = function () { var w = P(Object.keys(TW).filter(function (x) { return SENT[x]; })), o = TW[w];
+      var it = ({ kind: 'spell', n: w, chunk: true, parts: [w], gap: [0], tiles: shuffle([w].concat(o)), say: 'Which spelling fits? Put it in.', show: '<p class="spsent">' + SENT[w] + '</p>', hear: hearOf(w),
+        why: SENT[w].replace('___', '<b>' + w + '</b>') + (CUE[w] ? ' (' + CUE[w] + ')' : ''), short: 'Fill in "' + w + '"', pay: w + ' fits!' }); if (SCN && SCN.at) { it.at = SCN.at; it.act = true; } return it; };   /* the sentence stays (no word picture: it would show the meaning) */
+    var sortItem = function (n, say) { if (TW) return twinItem();
       var per = Math.ceil(n / G.length), ws = [];
       var seen = {};   /* never two cards that look the same (?judge for prejudge and misjudge: WS5 review 3) */
       G.forEach(function (g) { var k = 0; shuffle(g.words).forEach(function (w) { if (k >= per) return; var c = cardOf(w).replace(/data-wssay="[^"]*"/g, ''); if (seen[c]) return; seen[c] = 1; ws.push(w); k++; }); });
       ws = shuffle(ws).slice(0, n);
-      return { kind: 'sort', say: say || C.sortSay || 'Sort the words.', show: tapHear || undefined, bins: G.map(function (g) { return g.bin; }), places: SCN && SCN.places && SCN.places.length === G.length ? SCN.places : undefined, cards: ws.map(function (w) { return [cardOf(w), gOf(w)]; }),
+      return { kind: 'sort', say: say || C.sortSay || 'Sort the words.', show: tapHear || undefined, bins: G.map(function (g) { return g.bin; }), places: SCN && SCN.places && SCN.places.length === G.length ? SCN.places : undefined, cards: ws.map(function (w) { return [cardOf(w), gOf(w), '<b>' + w + '</b>']; }),   /* [2]: the whole word, shown once he sorts right */
         why: G.map(function (g) { var f = ws.filter(function (w) { return g.words.indexOf(w) >= 0; }); return f.length ? g.tap + ': <b>' + f.join(', ') + '</b>' : ''; }).filter(Boolean).join('. ') + '.',
         short: 'Sort ' + ws.join(', '), ansText: G.map(function (g) { return g.tap; }).join(' | ') }; };
     /* her "compare vowel sounds" / "find the pattern": tap every word of one group */

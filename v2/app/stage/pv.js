@@ -1200,6 +1200,7 @@
         $$('[data-sb]').forEach(function (b) { b.onclick = function () { if (selS < 0) { PV.info('Tap a card first.'); return; } place[selS] = +b.dataset.sb; selS = -1; STAGE.tone([[700, .05, .08, 'triangle']]); drawSo(); }; });
         $('#sok').onclick = function (e) { if (place.indexOf(-1) >= 0) { PV.info('Put every card in a pile.'); return; }
           var ok = it.cards.every(function (c, i) { return place[i] === c[1]; });
+          if (ok) $$('[data-sr]').forEach(function (b) { var c = it.cards[+b.dataset.sr]; if (c && c[2]) b.innerHTML = c[2]; });   /* a card with a gap (Word Study) shows its whole word once sorted right */
           finish(ok, place.slice(), e.currentTarget, it.why); };
       };
       PV.show(sc, head + STAGE.say(it.say) + (it.show || '') + '<div class="sortw" id="sow"></div>');

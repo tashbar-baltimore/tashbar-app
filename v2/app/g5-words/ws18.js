@@ -4,9 +4,10 @@
    The spelling never changes, so learn each word once. Sorted by which part is loud for the meaning on the card (review WS-G5-D: not by its letters). Builds on: Unit 17. Engine: ../g2-words/ws-unit.js. */
 WSU({
 id: 'g5-ws18', skill: 'I can spell words that have one spelling and two meanings.', builds: 'Unit 17: prefixes', teams: 'con|com|pro|per|re|ex|en|in|ar|er|ur|ct|ch',
+today: 'Say it right. The loud part tells the meaning.',
 scene: { pic: '/pics/ws5-u18-stage.webp', alt: 'Tzvi stands on a school stage before a Chanukah play, a blank banner above him and a spotlight at the side',
  /* the piles sit on the blank signs in the picture (one per group); he spells each word on the sign at `at`; a piece is added with each first-try right answer */
- places: [{ x: 40, y: 28, w: 26, h: 16 }, { x: 84, y: 30, w: 26, h: 16 }],
+ places: [{ x: 17, y: 40, w: 24, h: 16 }, { x: 84, y: 30, w: 26, h: 16 }],
  at: { x: 62, y: 12, w: 58 },
  grows: { pieces: ['/pics/ws5-u18-light.webp'], size: 6, n: 8, path: [[30,4], [94,4], 0] } },
 say: { contest: 'con · test', content: 'con · tent', combat: 'com · bat', compact: 'com · pact', conduct: 'con · duct', contract: 'con · tract', conflict: 'con · flict',
@@ -17,8 +18,8 @@ say: { contest: 'con · test', content: 'con · tent', combat: 'com · bat', com
 cue: { contest: 'a game', combat: 'fighting', conduct: 'how you act', contract: 'a deal', conflict: 'a fight', protest: 'a march', present: 'a gift', rebel: 'a fighter', entrance: 'a door', desert: 'sand', subject: 'a topic', minute: '60 seconds',
  content: 'happy', permits: 'lets', refuse: 'say no', extract: 'pull out', insert: 'put in', excuse: 'a reason' },
 groups: [
- { bin: 'first part loud: PRES-ent', tap: 'the first part loud', tapSay: 'Tap words with the first part loud.', words: ['contest', 'combat', 'conduct', 'contract', 'conflict', 'protest', 'present', 'rebel', 'entrance', 'desert', 'subject', 'minute'] },
- { bin: 'last part loud: pre-SENT', tap: 'the last part loud', tapSay: 'Tap words with the last part loud.', words: ['content', 'permits', 'refuse', 'extract', 'insert'] }
+ { bin: 'PRES-ent', tap: 'the first part loud', tapSay: 'Tap words with the first part loud.', words: ['contest', 'combat', 'conduct', 'contract', 'conflict', 'protest', 'present', 'rebel', 'entrance', 'desert', 'subject', 'minute'] },
+ { bin: 'pre-SENT', tap: 'the last part loud', tapSay: 'Tap words with the last part loud.', words: ['content', 'permits', 'refuse', 'extract', 'insert'] }
 ],
 SENT: {
  contest: 'Yossi won the spelling ___.', content: 'He was ___ with a simple meal.', combat: 'Soldiers train hard for ___ in battle.', compact: 'The tent folds up small and ___.', conduct: 'Rebbi praised his good ___.', contract: 'Both sides signed the ___.', conflict: 'The two boys solved their ___ calmly.',

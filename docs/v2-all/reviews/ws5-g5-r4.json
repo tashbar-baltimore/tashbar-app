@@ -1,0 +1,37 @@
+{
+  "reviewer": "fresh agent (fourth review, Units 16, 18, 21, 22, 28)",
+  "date": "2026-12-21",
+  "read": "v2/app/g5-words/ws16.js, ws18.js, ws21.js, ws22.js, ws28.js; g2-words/ws-unit.js (LEAN list, Together, TRY, checkSet, cardOf/sortItem, keyOf/ruleOf, gapItem/fixItem, hearOf); games/snowline/mk-ws.js (TWIN, SORTBLANK, NOFIT, NOSORT, LOUD, TWINFOCUS, HANDSPELL); ws-bank.js item counts per level; help.js prompt() for read, spell, sort (blankOf/ownBlank), fit, rhyme, loud, rendered through SNOWBANK.item. Screenshots sh8 (ws18, ws21, ws28) and sh9 (ws16, ws22): Today, Watch me, Together, Try 1 at 1366; ws18 Try at 390 with a miss.",
+  "r3_points": [
+    "Fixed: ws18 conduct note now 'con-DUCT means to lead a band. Same spelling.'",
+    "Fixed: ws16 skill line and the G5U16 level name now 'words that end in en, an, al, el or le'; Today 'Spell the endings: en, an, al, el, le.' (small gap: on and ain are piles but not in the line).",
+    "Fixed: ws22 Today now 'Same sound, two spellings. Pick by meaning.'",
+    "Fixed: G5U18 has 18 'loud' rounds (DES-ert / de-SERT, three meanings) that need the skill.",
+    "Fixed: G5U21 and G5U28 sorts are now blanked by sortBlank (usual___, poss___, lov___); G5U28 sort needs 'is the first part a whole word?'.",
+    "Fixed: G5U22 reads cut to 11 of 35 (earlier units' words only); 20 fits set each word against its twin.",
+    "Not done: ws22 lesson sort is still answered by reading the cue under each word (council (a group that leads a town) -> people); the game itself drops this sort because council, counsel, poll, waste fit two piles (mk-ws.js NOSORT).",
+    "Not done: G5U16 and G5U18 reads are still 42% of each level (32 of 76, 31 of 73); G5U16 fits and G5U18 fits are vocabulary only.",
+    "Not done: ws18, ws21, ws28 have no cfg.today; the Today line falls back to hook.title ('Same letters, two meanings.', 'Find the base word.', 'Able or ible?')."
+  ],
+  "units": {
+    "ws16": { "answers": 5, "words": 4, "feel": 4, "pair": 3, "pics": 4,
+      "why": "Keys right; blanked sort on the trail signs (fab?, her?, fright?, marv?), Watch me lis-ten, cap-tain, pret-zel. Game G5U16: only the 20 sorts need the ending; 32 reads (frighten/brighten/tighten, slogan/scan/scorn) and 20 vocabulary fits do not." },
+    "ws18": { "answers": 5, "words": 4, "feel": 3, "pair": 3, "pics": 3,
+      "why": "Stress sort with meaning cues is right and makes him think. But each Together after a Watch me about two meanings is a plain spelling of a word (hint 'Like contest: the first part loud.'), and 4 of 6 Try acts are plain spelling. The 'first part loud: PRES-ent' pile covers Tzvi's face at 1366 and his whole upper body at 390, and wraps 'PRES- ent'. Game: 18 loud rounds are good, but 31 reads and 20 vocabulary fits never ask the two meanings." },
+    "ws21": { "answers": 5, "words": 4, "feel": 4, "pair": 4, "pics": 4,
+      "why": "Watch me complete + ly on the science-fair cards, Together carefully/finally/eruption. Try gap tiles (ly, ic, ty, ion) are picked by ear, not by the keep-the-e rule; spelling items carry the rule. Game: 16 rule spell gates (completly, usualy) and 19 blanked suffix sorts; 14 reads and 18 fits are vocabulary." },
+    "ws22": { "answers": 3, "words": 2, "feel": 3, "pair": 4, "pics": 4,
+      "why": "Today plain now. The sort is meaning piles answered by reading the cue, never by choosing a spelling; council (a group that leads a town) and counsel (advice) can each go in two piles (the game's own NOSORT note says so). Pile name 'not a thing' does not tell him what goes there (sweet, pray, presence). Try gap/fix fall back to spelling; spellSent and the clue items are the real skill. Game G5U22 is now strong: 20 twin fits (pray/prey, waist/waste)." },
+    "ws28": { "answers": 5, "words": 3, "feel": 4, "pair": 4, "pics": 4,
+      "why": "Best of the five: blanked sort comfort? / lov? / poss? with three rule piles on the yard-sale table. Today line is the question 'Able or ible?', not what to do. gap/fix never appear (ruleOf finds only one other tile, ible), so those Try acts are plain spelling. Game: 14 able/ible spell gates and 13 blanked rule sorts; reads are review words." }
+  },
+  "fixes": [
+    "ws22.js (unit data) + ws-unit.js (maker): replace the meaning sort in Together, Try and the check with a twin pick: the sentence from SENT and the word's two spellings (a cfg.twin map like mk-ws TWIN), so every act chooses a spelling for a meaning; drop the 'not a thing' pile.",
+    "mk-ws.js (game) G5U16: add a HANDSPELL row (captin/capten, pretzle/pretzal, sandle/sandel, signle/signel, lisen/listin, mountin/mountian, fabel, nozzel; no real words) so reads become ending gates.",
+    "mk-ws.js (game) G5U18: turn the unit-word reads into loud rounds set in a sentence ('Camels can cross the desert.' -> DES-ert / de-SERT); check the voice for 'DESert' and 'myNUTE' says the word with the stress, not letters.",
+    "ws18.js (unit data): move scene.places[0] off Tzvi (to the banner or the left curtain) and shorten both pile names so they do not wrap at 390. Maker: let teach[].we be a loud pick so Together practises the two meanings.",
+    "ws18.js, ws21.js, ws28.js (unit data): add cfg.today, e.g. ws28 'Add able or ible to a word.', ws18 'Say each word with its meaning.', ws21 'Add an ending to a base word.'",
+    "ws-unit.js (maker) ruleOf/gapItem: allow a one-twin tile set (able/ible) and a hand gap per word (complete|ly vs complet|ly, usual|ly vs usua|ly) so ws28 and ws21 gap/fix ask the rule, not the ear."
+  ],
+  "overall": "Pass: ws21, ws28. Fail: ws16 (pair 3), ws18 (feel 3, pair 3), ws22 (feel 3; answers 3 and words 2 to fix first)."
+}

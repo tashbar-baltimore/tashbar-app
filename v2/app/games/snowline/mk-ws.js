@@ -423,6 +423,23 @@ rows.forEach((r) => { const pool = [...new Set(r.items.filter(Boolean).map((d) =
     if (alt) { d[3] = alt; if (process.env.WS7_SHOW) console.log('ANFIX', r.id, d.join(' | ')); } }); });
 rows.filter((r) => r.id === 'WS28').forEach((r) => { const le = [...new Set(r.items.filter((d) => d && d[0] !== 'find').flatMap((d) => d.slice(1)).filter((x) => /^[a-z]*([b-df-hj-np-tv-z])\1le$/.test(x)))];
   r.items = r.items.filter((d) => d && d[0] !== 'find').concat(le.map((w) => { const sg = w.replace(/([b-df-hj-np-tv-z])\1le$/, '$1le'); return ['spell', w, w.slice(0, -2) + 'el', sg]; })); });
+/* LOUD (WS5 review 3 of Level 5, 2026-12-21): Unit 18 is one spelling with two meanings, and which part is loud tells them apart; no word gate
+   can ask that. These rounds show the word as it is said (the loud part in capitals) and ask what it means: the gates are its meaning, the
+   meaning it has with the other part loud, and a meaning of another word of the unit (three choices). Read by hand. */
+const LOUD = { G5U18: [
+  ['DES-ert', 'a sandy place', 'to leave', 'a gift'], ['de-SERT', 'to leave', 'a sandy place', 'a deal'],
+  ['MIN-ute', '60 seconds', 'very tiny', 'a door'], ['my-NUTE', 'very tiny', '60 seconds', 'to say no'],
+  ['PRES-ent', 'a gift', 'to show', 'a topic'], ['pre-SENT', 'to show', 'a gift', 'to pull out'],
+  ['CON-duct', 'how you act', 'to lead a band', 'a march'], ['con-DUCT', 'to lead a band', 'how you act', 'a sandy place'],
+  ['CON-tract', 'a deal', 'to get smaller', 'how you act'], ['con-TRACT', 'to get smaller', 'a deal', 'to leave'],
+  ['re-FUSE', 'to say no', 'trash', '60 seconds'], ['REF-use', 'trash', 'to say no', 'very tiny'],
+  ['PRO-test', 'a march', 'to complain', 'a gift'], ['pro-TEST', 'to complain', 'a march', 'to lead a band'],
+  ['REB-el', 'a fighter', 'to fight back', 'a door'], ['re-BEL', 'to fight back', 'a fighter', 'to show'],
+  ['CON-tent', 'what is inside', 'happy', 'a deal'], ['con-TENT', 'happy', 'what is inside', 'trash'] ] };
+rows.forEach((r) => { const L = LOUD[r.id]; if (!L) return; L.forEach((x) => r.items.push(['loud'].concat(x)));
+  /* a read of a word he meets in a loud round is not the skill (review 4): left out while at least 5 reads stay */
+  const lw = new Set(L.map((x) => x[0].replace('-', '').toLowerCase())); let left = r.items.filter((it) => it && it[0] === 'read').length;
+  r.items = r.items.filter((it) => { if (!(it && it[0] === 'read' && lw.has(it[1])) || left <= 5) return true; left--; return false; }); });
 /* TWINFOCUS (WS5 review 3 of Level 5, 2026-12-21): in a sound-alike level, reading a word he will meet in a fit (against its partner) is not
    the skill, so that read is left out; reads of earlier units' words stay */
 const TWINFOCUS = { G5U22: true };
@@ -435,6 +452,9 @@ const HANDSPELL = {
   G5U21: { usually: ['usualy', 'usally'], finally: ['finaly', 'finnally'], apparently: ['apparantly', 'aparently'], completely: ['completly', 'completley'], eventually: ['eventualy', 'eventully'], carefully: ['carefuly', 'carfully'],
     serious: ['serius', 'seriouse'], furious: ['furius', 'furios'], forgetful: ['forgetfull', 'forgettful'], comfortable: ['comfortible', 'confortable'], safety: ['safty', 'safeity'], activity: ['activaty', 'activety'],
     sickness: ['sicknes', 'sickniss'], microscopic: ['microscopick', 'microscopik'], allergic: ['allergick', 'alergic'], scientific: ['sientific', 'scientifick'] },
+  G5U16: { woolen: ['woolin', 'woolan'], listen: ['listin', 'lissen'], frighten: ['frightin', 'frightan'], lengthen: ['lengthin', 'lengthan'], slogan: ['slogen', 'slogin'], heron: ['heren', 'herin'],
+    captain: ['captin', 'capten'], mountain: ['mountin', 'mounten'], sandal: ['sandle', 'sandel'], signal: ['signle', 'signel'], global: ['globle', 'globel'], practical: ['practicle', 'practicel'],
+    bushel: ['bushle', 'bushal'], marvel: ['marvle', 'marval'], barrel: ['barrle', 'barral'], pretzel: ['pretzle', 'pretzal'], fable: ['fabel', 'fabal'], chuckle: ['chuckel', 'chuckal'], angle: ['angal', 'angul'], nozzle: ['nozzel', 'nozzal'] },
   G5U28: { enjoyable: ['enjoyible', 'enjoiable'], breakable: ['breakible', 'brakeable'], respectable: ['respectible', 'respecktable'], affordable: ['affordible', 'afordable'], laughable: ['laughible', 'laffable'],
     comfortable: ['comfortible', 'comfortabel'], suitable: ['suitible', 'sutable'], honorable: ['honorible', 'honerable'], likable: ['likible', 'likabel'], lovable: ['lovible', 'luvable'],
     unbelievable: ['unbelieveable', 'unbelievible'], possible: ['possable', 'posible'], invisible: ['invisable', 'invisibel'], usable: ['usible', 'usabel'] } };

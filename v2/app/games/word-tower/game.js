@@ -70,11 +70,12 @@
      GAME6-1 review (REV4): the painting fills the screen (mirrored, so its painted beam points at the messages), the message card sits
      over the sea, the beam swings onto what he taps, the workboat (in the spyglass, painted: ch2) comes closer with each right answer,
      and a boy of the crew (ch6) at the lamp reacts. A miss never shows the answer: the wave hits, his choice goes dim, and he finds it. */
-  var BOY = { right: ['Good aim!', 'Closer!', 'The boat is closer!', 'I see the boat!', 'Keep reading!'], wrong: ['Whoa, a wave!', 'Look again!', 'Hold on!'], again: 'There it is!' };
+  var BOY = { right: ['Right!', 'Closer!', 'The boat is closer!', 'I see the boat!', 'Keep reading!'], wrong: ['Read it again!', 'Look again!', 'Hold on!'], again: 'There it is!' };
   var HOW = {
-    pick: ['Read the message again, slowly.', 'Find the words that answer the question.', 'Light the lantern that says the same.'],
-    word: ['Read the question: what must you find?', 'Read the message word by word.', 'Aim at the word that shows it.'],
-    line: ['Read the question first.', 'Read each sentence of the message.', 'Aim at the sentence that answers it.'] };
+    pick: ['Read the message again, slowly.', 'Find the words that answer the question.', 'Tap the lantern that says the same.'],
+    fill: ['Read the sentence.', 'Try each bank word in the blank.', 'Tap the word that makes it true.'],
+    word: ['Read the question: what must you find?', 'Read the message word by word.', 'Tap the word that answers it.'],
+    line: ['Read the question first.', 'Read each sentence of the message.', 'Tap the sentence that answers it.'] };
   function start(lv) {
     var l = B.by[lv]; if (!l) return map();
     S.mount({ grower: { label: 'trip home', slots: RUN }, key: 'word-tower' });
@@ -152,7 +153,7 @@
   /* ZOOM AND TRICKS (HoS 2026-12-18, docs/v2-all/ZOOM-AND-TRICKS.md): a quick right first try makes the beam snap and the boat surge, the next
      message comes sooner, and a trick plays that is never the same twice in a row (a big one every 4th quick right in a row). A slow boy is
      never hurried: the message always waits for him; zoom only shortens the wait after he answers. A miss stops it all; no money for speed. */
-  var FAST_MS = 9000, TRICKS = [{ n: 'Full sweep!', c: 'sweep' }, { n: 'Lamp flare!', c: 'flare' }, { n: 'Wave jump!', c: 'jump' }, { n: 'Spyglass spin!', c: 'spin' }, { n: 'Bell ring!', c: 'bell' }],
+  var FAST_MS = 9000, TRICKS = [{ n: 'Fast and right!', c: 'sweep' }, { n: 'Quick read!', c: 'flare' }, { n: 'Right away!', c: 'jump' }, { n: 'Fast reading!', c: 'spin' }, { n: 'Quick and right!', c: 'bell' }],
     STREAKN = ['3 in a row!', '6 in a row!', '9 in a row!', '12 in a row!'];
   function trick() {
     var big = R.quick > 0 && R.quick % 4 === 0, t, k;
@@ -208,7 +209,8 @@
   }
   /* the miss: one short line; his choice stays dim, the same message stays, and he finds the answer himself. How to do it holds the steps. */
   function show(v) {
-    var line = cur.d[0] === 'word' ? 'A wave! That word does not answer it. Try again.' : cur.d[0] === 'line' ? 'A wave! Read each sentence again.' : 'A wave! That lantern was not it.';
+    var line = cur.d[0] === 'word' ? 'That word does not answer it. Try again.' : cur.d[0] === 'line' ? 'That sentence does not answer it. Read each one again.' : /___/.test(cur.d[1]) ? 'That word does not make sense there. Try again.' : 'That lantern does not answer it. Try again.';
+    if (cur.d[5]) line = cur.d[5];   /* the message's own reason (review GAME6-ART-3) */
     var go = function () { busy = false; S.speak(cur.d[2]); };
     /* review GAME6-ART-2 (it teaches): the second miss on a floor opens How to do it by itself; from a lesson it offers "Back to the lesson" */
     R.misses = (R.misses || 0) + 1;
@@ -217,7 +219,7 @@
     else why(null);
   }
   function why(h, again) {
-    var st = HOW[cur.d[0]] || HOW.pick, d = document.createElement('div'); d.className = 'wt-why';
+    var st = (cur.d[0] === 'pick' && /___/.test(cur.d[1]) ? HOW.fill : HOW[cur.d[0]]) || HOW.pick, d = document.createElement('div'); d.className = 'wt-why';
     d.innerHTML = '<div><img class="wt-whyimg" src="' + PIC.shimon + '" alt="Reb Shimon holds up his lantern"><h3>How to do it</h3><ol>' + st.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ol><p class="wt-q">' + esc(cur.d[2]) + '</p>' + (again && FROM ? '<button class="wt-plain" id="wt-back">Back to the lesson</button>' : '') + '<button class="wt-gold">Got it</button></div>';
     document.body.appendChild(d); S.speak(st.join(' '));
     var bk = d.querySelector('#wt-back'); if (bk) bk.onclick = function () { d.remove(); backToLesson(); };

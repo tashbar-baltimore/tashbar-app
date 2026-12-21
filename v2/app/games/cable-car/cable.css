@@ -170,6 +170,7 @@ body.st{background:#1d2a3d;overflow:hidden}
 @media (max-width:700px){
   .cc-left{font-size:12px;white-space:nowrap;margin:0 4px;padding:1px 6px}
   .cc-trail{padding:4px 8px;gap:8px}.cc-trail b{font-size:17px}.cc-trail small{display:none}
+  .cc-trail{flex-wrap:wrap;row-gap:2px}.cc-trail b{white-space:nowrap}.cc-left{order:3}
   .cc-dots{gap:6px;padding:5px 8px}.cc-dots i{width:15px;height:15px}
   .cc-main{left:6px;right:6px;width:auto;top:102px;bottom:6px;align-items:flex-end}
   .cc-card{padding:10px 10px 12px;border-radius:18px}
@@ -208,3 +209,11 @@ body.st{background:#1d2a3d;overflow:hidden}
 .cc-cmp.big-l span:first-child,.cc-cmp.big-r span:last-child{transform:scale(1.2);color:#2e7d32}
 .cc-cmp.same span:first-child,.cc-cmp.same span:last-child{color:#2e7d32}
 @media (max-width:700px){.cc-proof i{font-size:13px;padding:4px 6px}.cc-proof b{font-size:13px}}
+
+/* rev3 5: a small push-in of the whole scene on a right answer; a bigger jump on 3 in a row */
+.cc-root.kick{animation:cc-kick .38s cubic-bezier(.2,.9,.3,1)}
+@keyframes cc-kick{30%{transform:scale(1.012) translateY(-3px)}100%{transform:none}}
+.cc-walk.cheer img{animation:cc-hop2 .8s cubic-bezier(.3,.9,.4,1.2)}
+@keyframes cc-hop2{25%{transform:translateY(-8vh)}50%{transform:none}75%{transform:translateY(-4vh)}100%{transform:none}}
+.gk-still .cc-root.kick,.gk-still .cc-walk.cheer img{animation:none}
+@media (prefers-reduced-motion:reduce){.cc-root.kick,.cc-walk.cheer img{animation:none}}

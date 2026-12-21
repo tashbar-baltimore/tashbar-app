@@ -78,6 +78,8 @@
   };
   /* the scene line before the job, by stop (plain words: what the bunk is doing) */
   /* rev2 story: each stop's times fit its time of day (the Peak 8-11, the Treehouses 9-12, the Lake 12-2, the finale before 6:45) */
+  /* rev3: every finale time is before the 6:45 last car (the end of a later or how-long job, the time on a read or set watch) */
+  var by645 = function (f) { for (;;) { var e = f(); if (!/^(later|long|read|set)$/.test(e.kind) || (e.h % 12) * 60 + e.m < 6 * 60 + 45) return e; } };
   var LV = [
     { id: 'T1', name: 'The Peak', does: 'Read and set the watch to the minute', place: 'peak', skill: 'MATH.MEAS.L04.07', lesson: 'g3-math/time3',
       make: function (k) { return [J.read(8, 11), J.set(8, 11, 'The next car comes at'), J.read(8, 11), J.read(8, 11), J.set(8, 11), J.read(8, 11)][k % 6]; } },
@@ -96,7 +98,7 @@
     { id: 'U5', name: 'The Dock', does: 'Compare: change to the small unit first', place: 'dock', skill: 'MATH.MEAS.L05.01', lesson: 'g4-math/unit5',
       make: function (k) { return [J.cmp(['ft', 'lb', 'hr', 'm'], true), J.cmp(['m', 'kg', 'L', 'km']), J.two(), J.cmp(['ft', 'yd', 'min'], true), J.cmp(MET), J.cmp(['hr', 'lb', 'm'], true)][k % 6]; } },
     { id: 'FN', name: 'The Last Cable Car', does: 'Everything, before the last car home', place: 'dusk', skill: 'MATH.MEAS.L04.07', also: [], lesson: 'g3-math/time3', boss: true,
-      make: function (k) { return [J.later('The walk to the car starts at', 5, 5), J.long('We line up at', 5, 5), J.down(), J.read(5, 6), J.up(), J.later('The last snack starts at', 5, 5), J.cmp(), before45()][k % 8]; } }
+      make: function (k) { return by645(function () { return [J.later('The walk to the car starts at', 5, 5), J.long('We line up at', 5, 5), J.down(), J.read(5, 6), J.up(), J.later('The last snack starts at', 5, 5), J.cmp(), before45()][k % 8]; }); } }
   ];
   LV.forEach(function (l, n) { l.n = n; l.jobs = l.boss ? 8 : 6; });
 
@@ -133,9 +135,9 @@
       hour: 'Look at the short hand. It shows the hour.', number: 'Past the ' + Math.floor(e.m / 5) + ' is ' + Math.floor(e.m / 5) * 5 + '. Then count the small marks.', past: 'Past the 12, it is the next hour.', five: 'Count by 5s, then the small marks.', ones: 'Count the small marks, one by one.',
       hundred: 'An hour has 60 minutes, not 100.', half: 'Add the minutes after the hour too.',
       count: e.kind === 'read' || e.kind === 'set' ? 'Short hand: the hour. Long hand: the minutes.' : (e.kind === 'later' ? e.sm + e.d : e.sm + e.n) >= 60 ? 'Count to the next hour. Then count to the end.' : 'Count on from the start to the end.',   /* rev2: only a job that crosses the hour hears 'next hour' */   /* read and set: no 'how long' line (C-MEAS 2026-12-21) */
-      ten: '1 ' + x[0] + ' is ' + fmt(x[4]) + ' ' + x[3] + ', not 10.', plus: 'Big to small: multiply, do not add.', same: 'Change the units. The number changes.',
+      ten: '1 ' + x[0] + ' is ' + fmt(x[4]) + ' ' + x[3] + ', not 10.', plus: 'Big to small: multiply, do not add.', same: 'You wrote the same number. Change it to ' + x[3] + '.',
       fact: fact(e.u) + '.', times: 'Small to big: divide.', side: 'Multiply by ' + fmt(x[4]) + ', then add.', part: 'Add the ' + fmt(e.r) + ' ' + x[3] + ' too.',
-      cmp: 'Change both to ' + x[3] + ' first.', other: 'Look again.' };
+      cmp: 'Change both to ' + x[3] + ' first.', other: 'Read the job again. Check each number.' };
     return W[slip] || W.other;
   }
   function steps(e) {
