@@ -162,10 +162,21 @@
   /* "Watch me" at the booth: each step { line, draw: function } */
   var demo = function (sc, title, steps) {
     PV.show(sc, STAGE.say(title) + '<ol class="demo" id="dmo"></ol>'); var k = 0; steps[0].draw();
-    var step = function () { if (k >= steps.length) { PV.next('Your turn! I will help', function () { PV.go(); }); return; } var o = steps[k++]; o.draw();
+    var step = function () { if (k >= steps.length) { PV.next('Your turn! I will help', steps.done || function () { PV.go(); }); return; } var o = steps[k++]; o.draw();
       $('#dmo').insertAdjacentHTML('beforeend', '<li>' + o.line + '</li>'); STAGE.speak(o.line); setTimeout(step, 1800); };
     PV.next('Show me', function () { $('#nav').innerHTML = ''; step(); });
   };
+  /* teach it again, another way (L.reteach): screen ids teach9, then we9, as PV.reteach names them; then back to set C */
+  var again = function (sc, back, title, steps, item, hint) { var keep = window.__pv; window.__pv = { idx: -1, id: 'teach9' };
+    steps.done = function () { window.__pv = { idx: -1, id: 'we9' }; PV.nextHint = [hint, false]; PV.ask(sc, item(), 'learn', function () { window.__pv = keep; back(); }); };
+    demo(sc, title, steps); };
+  var reteach = function (sc, back) { again(sc, back, 'Another way: <em>add</em> one layer at a time.', [
+      { draw: function () { crate({ l: 4, w: 3, hmax: 5, at: 0 }); }, line: 'One layer: 4 × 3 = 12 candies.' },
+      { draw: function () { crate({ l: 4, w: 3, hmax: 5, at: 1 }); }, line: '1 layer: 12.' },
+      { draw: function () { crate({ l: 4, w: 3, hmax: 5, at: 2 }); }, line: '2 layers: 12 + 12 = 24.' },
+      { draw: function () { crate({ l: 4, w: 3, hmax: 5, at: 3 }); }, line: '3 layers: 24 + 12 = 36.' },
+      { draw: function () { crate({ l: 4, w: 3, hmax: 5, at: 3 }); }, line: '36 candies fill it: 3 layers.' }],
+    I.layers, 'Add one layer at a time until you reach the candies.'); };
   var S = [], bx = { stars: 1 };
   S.push({ id: 'hook', sec: 'warm', label: 'Today', run: function (sc) {
     PV.show(sc, STAGE.say('Fill a box. <em>Wrap</em> a box.') + '<p class="hline">The prize booth packs boxes with candy cubes.</p>');
@@ -207,5 +218,5 @@
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
   G4.checkScreen(S, checkSet, bx);
   G4.done(S, { say: 'Cover it: <em>surface area</em>. Fill it: <em>volume</em>.', pic: PIC.gift, alt: PIC.giftAlt, title: 'The prizes are packed', home: 'Measure a cereal box. Find its volume and its surface area.' }, bx);
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ scene: { pic: PIC.scene, alt: PIC.alt, work: true }, game: { game: 'sky-bridges', skill: 'MATH.GEO.L07.02', lv: 'BX' }, shufPicks: true, id: 'g6-vol7', skill: 'I can find the surface area and the volume of a box.', builds: 'Level 5: volume of a box by cube layers', grower: { label: 'Boxes packed', slots: 24 }, screens: S }); });
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ scene: { pic: PIC.scene, alt: PIC.alt, work: true }, game: { game: 'sky-bridges', skill: 'MATH.GEO.L07.02', lv: 'BX' }, shufPicks: true, id: 'g6-vol7', skill: 'I can find the surface area and the volume of a box.', builds: 'Level 5: volume of a box by cube layers', grower: { label: 'Boxes packed', slots: 24 }, reteach: reteach, screens: S }); });
 })();

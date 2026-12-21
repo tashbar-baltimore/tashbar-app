@@ -137,10 +137,22 @@
   /* "Watch me" at the counter: each step { line, draw: function } */
   var demo = function (sc, title, steps) {
     PV.show(sc, STAGE.say(title) + '<ol class="demo" id="dmo"></ol>'); var k = 0; steps[0].draw();
-    var step = function () { if (k >= steps.length) { PV.next('Your turn! I will help', function () { PV.go(); }); return; } var o = steps[k++]; o.draw();
+    var step = function () { if (k >= steps.length) { PV.next('Your turn! I will help', steps.done || function () { PV.go(); }); return; } var o = steps[k++]; o.draw();
       $('#dmo').insertAdjacentHTML('beforeend', '<li>' + o.line + '</li>'); STAGE.speak(o.line); setTimeout(step, 1800); };
     PV.next('Show me', function () { $('#nav').innerHTML = ''; step(); });
   };
+  /* teach it again, another way (L.reteach): screen ids teach9, then we9, as PV.reteach names them; then back to set C */
+  var again = function (sc, back, title, steps, item, hint) { var keep = window.__pv; window.__pv = { idx: -1, id: 'teach9' };
+    steps.done = function () { window.__pv = { idx: -1, id: 'we9' }; PV.nextHint = [hint, false]; PV.ask(sc, item(), 'learn', function () { window.__pv = keep; back(); }); };
+    demo(sc, title, steps); };
+  var reteach = function (sc, back) {
+    again(sc, back, 'Another way: <em>year by year</em>.', [
+      { draw: function () { bank({ P: 400, d: 10, pk: 2, at: null }); }, line: '$400 in the jar. 5% a year is $20.' },
+      { draw: function () { bank({ P: 420, d: 10, pk: 2, at: 1, ledger: ['Year 1', '+ $20'] }); }, line: 'Year 1: the bank adds $20. $420.' },
+      { draw: function () { bank({ P: 440, d: 10, pk: 2, at: 2, ledger: ['Year 2', '+ $20'] }); }, line: 'Year 2: the same $20 again. $440.' },
+      { draw: function () { bank({ P: 460, d: 10, pk: 2, at: 3, ledger: ['Year 3', '+ $20'] }); }, line: 'Year 3: $20 again. $460.' },
+      { draw: function () { bank({ P: 460, d: 10, pk: 2, at: 3, ledger: ['3 years', '$20 × 3', '= $60'] }); }, line: 'Interest: $20 + $20 + $20 = $60.' }],
+    I.stack, 'Each year the bank adds the same amount. Add it year by year.'); };
   var S = [], bx = { stars: 1 };
   S.push({ id: 'hook', sec: 'warm', label: 'Today', run: function (sc) {
     PV.show(sc, STAGE.say('Find the <em>interest</em> a bank pays.') + '<p class="hline">Moshe puts his bar mitzvah money in the bank.</p>');
@@ -186,5 +198,5 @@
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
   G4.checkScreen(S, checkSet, bx);
   G4.done(S, { say: '<em>I = P × r × t</em>. Total = P + I.', pic: PIC.scene, alt: PIC.alt, title: 'Moshe\'s savings', home: 'Ask a parent what percent a year a bank pays on savings.' }, bx);
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ scene: { pic: PIC.bank, alt: PIC.bankAlt, work: true }, game: { game: 'sky-bridges', skill: 'MATH.ALG.L08.06', lv: 'SI' }, shufPicks: true, id: 'g7-int8', skill: 'I can find simple interest.', builds: 'Level 7: percent of change', grower: { label: 'Coins', slots: 24 }, screens: S }); });
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ scene: { pic: PIC.bank, alt: PIC.bankAlt, work: true }, game: { game: 'sky-bridges', skill: 'MATH.ALG.L08.06', lv: 'SI' }, shufPicks: true, id: 'g7-int8', skill: 'I can find simple interest.', builds: 'Level 7: percent of change', grower: { label: 'Coins', slots: 24 }, reteach: reteach, screens: S }); });
 })();

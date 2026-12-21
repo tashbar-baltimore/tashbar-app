@@ -146,10 +146,21 @@
   /* "Watch me" on the yard: each step { line, y: yard() options } */
   var demo = function (sc, title, steps) {
     PV.show(sc, STAGE.say(title) + '<ol class="demo" id="dmo"></ol>'); var k = 0; yard(steps[0].y);
-    var step = function () { if (k >= steps.length) { PV.next('Your turn! I will help', function () { PV.go(); }); return; } var o = steps[k++]; yard(o.y);
+    var step = function () { if (k >= steps.length) { PV.next('Your turn! I will help', steps.done || function () { PV.go(); }); return; } var o = steps[k++]; yard(o.y);
       $('#dmo').insertAdjacentHTML('beforeend', '<li>' + o.line + '</li>'); STAGE.speak(o.line); setTimeout(step, 1800); };
     PV.next('Show me', function () { $('#nav').innerHTML = ''; step(); });
   };
+  /* teach it again, another way (L.reteach): screen ids teach9, then we9, as PV.reteach names them; then back to set C */
+  var again = function (sc, back, title, steps, item, hint) { var keep = window.__pv; window.__pv = { idx: -1, id: 'teach9' };
+    steps.done = function () { window.__pv = { idx: -1, id: 'we9' }; PV.nextHint = [hint, false]; PV.ask(sc, item(), 'learn', function () { window.__pv = keep; back(); }); };
+    demo(sc, title, steps); };
+  var cross = function (out, mid) { return WS.map(function (v, i) { return [v, SX(i, 7), i === mid ? 'red' : out.indexOf(i) >= 0 ? 'blue' : '']; }); };
+  var reteach = function (sc, back) { again(sc, back, 'Another way: take one from <em>each end</em>.', [
+      { y: { stacks: cross([], -1) }, line: 'Short to tall: 2, 4, 6, 7, 9, 10, 12.' },
+      { y: { stacks: cross([0, 6], -1) }, line: 'Take off the shortest and the tallest: 2 and 12.' },
+      { y: { stacks: cross([0, 6, 1, 5, 2, 4], -1) }, line: 'Again: 4 and 10. Again: 6 and 9.' },
+      { y: { stacks: cross([0, 6, 1, 5, 2, 4], 3) }, line: 'One is left: 7. That is the median.' }],
+    I.sort, 'Sort them. Then take one from each end.'); };
   var S = [], bx = { stars: 1 };
   var WALL = [9, 4, 12, 6, 2, 10, 7], WS = [2, 4, 6, 7, 9, 10, 12], WF = five(WS);
   var row = function (r, k) { return r.map(function (v, i) { return [v, SX(i, 7), i < k ? 'blue' : '']; }); };
@@ -195,5 +206,5 @@
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
   G4.checkScreen(S, checkSet, bx);
   G4.done(S, { say: 'Sort, find the middle. The box is the <em>middle half</em>.', pic: PIC.done, alt: PIC.doneAlt, title: 'The wall is up', home: 'Ask five friends how many brothers they have. Find the median.' }, bx);
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ scene: { pic: PIC.scene, alt: PIC.alt, work: true }, game: { game: 'sky-bridges', skill: 'MATH.STAT.L09.01' }, shufPicks: true, id: 'g8-data9', skill: 'I can make a box plot and tell which data is more spread out.', builds: 'Level 6: mean, median and mode', grower: { label: 'Stacks', slots: 24 }, screens: S }); });
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ scene: { pic: PIC.scene, alt: PIC.alt, work: true }, game: { game: 'sky-bridges', skill: 'MATH.STAT.L09.01' }, shufPicks: true, id: 'g8-data9', skill: 'I can make a box plot and tell which data is more spread out.', builds: 'Level 6: mean, median and mode', grower: { label: 'Stacks', slots: 24 }, reteach: reteach, screens: S }); });
 })();
