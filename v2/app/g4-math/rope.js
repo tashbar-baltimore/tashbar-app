@@ -9,6 +9,9 @@
   var $ = function (s) { return document.querySelector(s); }, $$ = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
   RO.SCENE = { pic: '/pics/game-river-open-3.webp', alt: 'A wooden dock on the river in the morning, a small river boat tied up, and a rope of red floats across the water',
     grows: { pieces: ['/pics/game-river-cargo-wood.webp', '/pics/game-river-cargo-oil.webp', '/pics/game-river-cargo-books.webp'], size: 6, n: 16, path: [[5, 91], [95, 91], 0] } };
+  /* never the same numbers as one of the last few questions (MISTAKES 3f: the same question twice in a row) */
+  var recent = [];
+  RO.fresh = function (make) { var v, k, t = 0; do { v = make(); k = JSON.stringify(v); } while (recent.indexOf(k) >= 0 && ++t < 40); recent.push(k); if (recent.length > 4) recent.shift(); return v; };
   /* a mixed number in html, the fraction small and stacked (never "2 3/4" on one line, which reads like 23/4) */
   RO.mn = function (w, a, b) { return '<span style="display:inline-flex;align-items:center;gap:4px;vertical-align:middle">' + (w ? w : '') + (a ? '<span style="display:inline-flex;flex-direction:column;font-size:.62em;line-height:1.05;text-align:center"><span style="border-bottom:3px solid currentColor;padding:0 2px">' + a + '</span><span>' + b + '</span></span>' : '') + '</span>'; };
   RO.big = function (h) { return '<div class="num" style="text-align:center;font-size:44px">' + h + '</div>'; };
