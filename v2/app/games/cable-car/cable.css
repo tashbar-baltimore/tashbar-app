@@ -148,6 +148,11 @@ body.st{background:#1d2a3d;overflow:hidden}
 .cc-walk{position:absolute;z-index:3;left:2vw;right:calc(3vw + min(640px,52vw) + 1vw);bottom:1vh;height:14vh;pointer-events:none}
 .cc-walk img{position:absolute;bottom:0;height:100%;left:calc((100% - 37vh) * var(--cc-p,0));filter:drop-shadow(0 6px 8px rgba(0,0,0,.4));transition:left .9s cubic-bezier(.3,.8,.3,1);animation:cc-step .5s ease-in-out infinite alternate}
 @keyframes cc-step{to{transform:translateY(-4px)}}
+/* rev2 6-7: the boys jump on a right answer; the Rebbe breathes while he waits */
+.cc-walk.hop img{animation:cc-hop .6s cubic-bezier(.3,.9,.4,1.2)}
+@keyframes cc-hop{40%{transform:translateY(-5vh)}100%{transform:none}}
+.cc-rebbe{transform-origin:50% 100%;animation:cc-breathe 3.6s ease-in-out infinite}
+@keyframes cc-breathe{50%{transform:scale(1.012) rotate(-.6deg)}}
 /* the cable car: it glides on the peak; at dusk it comes in from the right, job by job */
 .cc-car{position:absolute;z-index:1;top:16vh;height:22vh;pointer-events:none;filter:drop-shadow(0 8px 10px rgba(0,0,0,.35))}
 .cc-car.glide{left:-12vw;animation:cc-glide 26s linear infinite}
@@ -191,4 +196,4 @@ body.st{background:#1d2a3d;overflow:hidden}
   .cc-car.come{left:calc(100vw - 110px)}
   .cc-trebbe{height:96px}
 }
-.gk-still .cc-bg,.gk-still .cc-move img,.gk-still .cc-amb,.gk-still .cc-walk img,.gk-still .cc-car{animation:none}
+.gk-still .cc-bg,.gk-still .cc-move img,.gk-still .cc-amb,.gk-still .cc-walk img,.gk-still .cc-car,.gk-still .cc-rebbe{animation:none}

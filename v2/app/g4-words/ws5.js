@@ -21,10 +21,10 @@ warm: [ ['bright', 'The sun is bright.'], ['reply', 'Write a reply.'] ],
 review: [ ['money', 'Put money in the box.'], ['slate', 'The roof is slate.'] ],
 heart: [ ['though', 'It rained, though.'], ['sew', 'Ima can sew a button.'], ['both', 'Both boys came.'] ],
 sortSay: 'Sort by the long o spelling.', sortHint: 'Tap 🔊. Is it o_e, oa, ow, or o alone?',
-/* THE SCENE (WS4, order WS4-1 #5, arrived 2026-12-21): moving day on Glen Avenue. He puts each word on the truck shelf of its long o spelling and writes each word on the big box by the ramp. What grows: the pictures of the words come in. */
+/* THE SCENE (WS4, order WS4-1 #5, arrived 2026-12-21): moving day on Glen Avenue. He puts each word on the truck shelf of its long o spelling and writes each word on the boxes by the ramp. What grows: the pictures of the words come in. */
 scene: { pic: '/pics/ws4-sc-moving-truck.webp', alt: 'Moving day: two boys carry a box to a truck with three empty shelves',
  places: [ { x: 77, y: 14, w: 26, h: 12 }, { x: 77, y: 30, w: 26, h: 12 }, { x: 77, y: 44, w: 26, h: 11 } ],
- at: { x: 74, y: 77, w: 22 },
+ at: { x: 80, y: 72, w: 32 },
  grows: { pieces: ['/pics/ws-w-mole.webp', '/pics/ws-w-scroll.webp', '/pics/ws-w-cone.webp', '/pics/ws-w-coat.webp', '/pics/ws-w-rope.webp'], size: 7, n: 10, path: [[18, 95], [55, 95], 0] } },
 today: 'Long o has many spellings.',
 guide: '/pics/core-c45-avrumi-guide.webp',

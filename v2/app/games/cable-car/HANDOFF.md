@@ -71,4 +71,5 @@ hide, so he multiplies instead of adding on; a miss puts the right number in the
 ## 2026-12-21 06:30 UTC: rev2 items 3 and 4 done
 - 3 suspense: in every stop's last 3 jobs "The car is coming!" (banner once), the stronger music, the light pulses, a red tag "The car: N more" in the trail, and a cable car comes in on the cable one step a right answer (`--cc-q`; the finale keeps the whole-level car). No timer. Looked at 1366 and 390.
 - 4 story: each stop's times fit its time of day (Peak 8-11, Treehouses 9-12, Lake 12-2; the finale's doors before 6:45, tested).
-- NEXT: rev2 items 5-10 (units/compare act on the scene, right-answer kick, idle motion, a surprise every two stops, souvenir per stop on the map, Rebbe voice lines), then fresh review rev3.
+- 06:45: 6 (the boys jump on a right answer) and 7 (the Rebbe breathes while he waits) DONE.
+- NEXT: rev2 items 5, 8-10 (units/compare act on the scene, a surprise every two stops, souvenir per stop on the map, Rebbe voice lines), then fresh review rev3.
