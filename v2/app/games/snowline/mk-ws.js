@@ -22,6 +22,7 @@ const BLOCK = {
   'G6U14:fit:excitement': 'activity nearly fits', 'G6U11:fit:courageous': 'furious nearly fits', 'G7U12:fit:confusion': 'attention nearly fits', 'G5U19:fit:moisture': 'mixture nearly fits',
   'G6U13:fit:attractive': 'every an- wrong gate also fits a window display', 'WS18:fit:oar': 'only oar takes an (no other vowel word fits)', 'G8U9:fit:ordinary': 'only ordinary takes an',
   'G6U13:fit:repetitive': 'creative also fits a long song', 'G6U13:fit:positive': 'active nearly fits',
+  'G6U16:fit:gardening': 'helping also fits Zeidy in the spring',
   'G8U4:fit:categorize': 'classify also fits', 'G8U4:fit:indicate': 'identify nearly fits', 'G6U8:fit:inactive': 'incapable nearly fits', 'G7U12:fit:action': 'attention nearly fits',
   /* WS7 answer-key read (2026-12-20, Levels 6-7 and Level 2 Units 26-30): a decoy also fits, or sounds the same */
   'G7U3:read:accept': 'except sounds almost the same', 'G7U3:read:except': 'accept sounds almost the same',
