@@ -59,7 +59,7 @@ Kept for every game: the scheduler (windows 14 and 28, at most 3 a day, oldest f
 - **Browser, the reteach with REAL taps** (Playwright, `?demo=1`, 1366x768 and 390x844, 0 page errors at both sizes):
   1. He misses at day 14 (0 of 5 on the skill). The server answer is "reteach".
   2. "Learn it again" opens the add1 lesson's own reteach full screen. The test taps **Show me**, and Eli hops 6 + 3 on his own.
-  3. The test taps **Your turn! I will help** and gets "4 + 2. Eli is on 4. Hop 2." (1366) or "7 + 3" (390). It taps the real stones (5, 6 / 8, 9, 10): "Right!".
+  3. The test taps **Your turn! I will help** and gets "7 + 3. Eli is on 7. Hop 3." at both sizes. It taps the real stones 8, 9 and 10: "Right!".
   4. The test taps **Next**, then **Back to the game**.
   5. The lesson ITSELF posted `{half:'reteach-done'}` from its frame (caught on the page; the test sent nothing).
   6. "Try again" with new numbers: 5 of 5, done (2 tries). The day-28 win (from v2) still holds.
