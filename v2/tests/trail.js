@@ -72,7 +72,7 @@ module.exports = async function (browser) {
       }
       if (full) {
         if (misses === 2 && taught) out.oks.push(tag + ': the same mistake twice (' + slip + ') opens its teaching'); else out.fails.push(tag + ': same mistake twice: misses ' + misses + ', teaching ' + taught);
-        for (let k = 0; k < 40 && !(await pg.$('.tr-end')); k++) {
+        for (const t1 = Date.now() + 420000; Date.now() < t1 && !(await pg.$('.tr-end'));) {
           if (await pg.$('.gk-pay .gk-payok')) { await shot('payoff'); await pg.click('.gk-pay .gk-payok'); break; }
           const ok = await pg.evaluate(() => { const s = window.__trail.state(); if (!s.armed || !document.querySelector('.tr-board:not(:disabled)')) return false; const r = window.__trail.B.judge(s.cur.lv, s.cur.i, '').right; window.__trail.choose(s.cur.keys.indexOf(r)); return true; });
           await pg.waitForTimeout(ok ? 1500 : 800); const m = await pg.$('.gk-miss .gk-gotit'); if (m) await m.click().catch(() => {});

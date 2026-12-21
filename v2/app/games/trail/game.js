@@ -124,7 +124,7 @@ function start(id) {
 function speedNow() { return (P.calm ? 6 : 7 + (R ? R.pressure : 0) * 1.3) + (has('tires') ? 1.2 : 0); }
 function creepNow() { return P.calm || !R ? 0 : [0, 0.45, 0.8, 1.2][R.pressure] || 0; }
 function hud() { const h = $('#hud'); if (!h) return; h.innerHTML = S.hud() + '<div class="tr-tag" id="tag"></div>'; S.wire(); tag(); }
-function tag() { const t = $('#tag'); if (t && R) t.textContent = 'Jump ' + Math.min(RUN, R.asked + 1) + ' of ' + RUN + (R.streak >= 3 ? ' · ' + R.streak + ' in a row' : '') + (R.flags ? ' · flags: ' + R.flags : ''); }
+function tag() { const t = $('#tag'); if (t && R) t.textContent = 'Jump ' + Math.min(RUN, R.asked + 1) + ' of ' + RUN + (R.flags ? ' · flags: ' + R.flags : '');   /* the streak is the stage's own (one count on the screen) */ }
 function card(html) { const c = $('#card'); if (c) { c.innerHTML = html; c.style.visibility = ''; } }
 
 /* the three ramp boards, hung on the gate over the trail (on a narrow screen, in a row under the card) */
