@@ -63,7 +63,7 @@
         var back = function () { if (lock) { PV.info('First write how many.'); return; } if (stop || rows <= 0) return; rows--; draw(); up(); };
         $$('.t3-row.tap').forEach(function (r) { r.onclick = back; }); if ($('#t3back')) $('#t3back').onclick = back;
         if ($('#t3dn')) $('#t3dn').onclick = function () { if (stop) return; if (lock) { PV.info('First write how many.'); return; } if (!rows) { PV.info('Put rows first.'); return; }
-          stop = true; if (rows * b !== o.total) { $$('.t3-row, #t3pile, #t3back').forEach(function (r) { r.style.pointerEvents = 'none'; }); it.res = rows + ' rows of ' + b + ' make ' + rows * b + ', not ' + o.total + '.'; finish(false, rows * b, $('#t3dn'), it.why); return; }
+          stop = true; if (rows * b !== o.total) { $$('.t3-row, #t3pile, #t3back').forEach(function (r) { r.style.pointerEvents = 'none'; }); it.res = rows + (rows === 1 ? ' row of ' : ' rows of ') + b + (rows === 1 ? ' makes ' : ' make ') + rows * b + ', not ' + o.total + '.'; finish(false, rows * b, $('#t3dn'), it.why); return; }
           $('#t3dn').hidden = true; up(); };
       };
       var up = function () { if (padOn || !ready()) return; padOn = true; $('#t3p').hidden = false; $('#t3q').hidden = false; };
@@ -131,10 +131,10 @@
      he adds rolls (+1) or bags (+10) until it follows the rule, taps a row to take the last one back, then Check.
      vals: the totals, null = the row he builds. */
   var patRow = function (v, i, o) { var y = 47 + i * 10.2, t = Math.floor(v / 10), r = v % 10, h = '';
-    for (var a = 0; a < t; a++) h += '<span class="t3-pt' + (o && o.base != null && a * 10 >= o.base ? ' add' : '') + '"><img src="' + PILE + '" alt=""><em>10</em></span>';
-    for (var b = 0; b < r; b++) h += '<img class="' + (o && o.base != null && t * 10 + b >= o.base ? 'add' : '') + '" src="' + ROLL + '" alt="">';
+    for (var a = 0; a < t; a++) h += '<span class="t3-pt' + '' + '"><img src="' + PILE + '" alt=""><em>10</em></span>';
+    for (var b = 0; b < r; b++) h += '<img src="' + ROLL + '" alt="">';
     return '<button class="t3-row t3-prow' + (o && o.cls ? ' ' + o.cls : '') + '" data-t3d="' + i + '" style="left:4%;top:' + y + '%"' + (o && o.tap ? '' : ' tabindex="-1"') + ' aria-label="day ' + (i + 1) + ': ' + (v == null ? 'empty' : v) + '">' +
-      '<i>' + (i + 1) + '</i>' + h + (o && o.hide ? '<b>?</b>' : '<b>' + v + '</b>') + '</button>'; };
+      '<i>' + (i + 1) + '</i>' + h + (o && o.hide ? '<b>?</b>' : o && o.base != null && v > o.base ? '<b>' + o.base + ' <span style="color:#2e7a3c">+ ' + (v - o.base) + '</span> = ' + v + '</b>' : '<b>' + v + '</b>') + '</button>'; };
   var patCss = function () { css(); if ($('#t3pcss')) return; var s = document.createElement('style'); s.id = 't3pcss'; s.textContent =
     '.t3-prow{width:76%;gap:.4%}.t3-prow img{flex:0 0 3.6%;width:3.6%}.t3-prow i{font:800 clamp(8px,1vw,13px)/1 system-ui,sans-serif;font-style:normal;color:#7a3e00;width:4%;flex:0 0 4%}' +
     '.t3-pt{flex:0 0 5%;width:5%;position:relative}.t3-pt img{width:100%;aspect-ratio:1}.t3-pt em{position:absolute;left:50%;top:86%;transform:translate(-50%,-50%);font:900 clamp(6px,.75vw,11px)/1 system-ui,sans-serif;font-style:normal;color:#fff;background:rgba(122,62,0,.85);border-radius:5px;padding:0 2px}' +

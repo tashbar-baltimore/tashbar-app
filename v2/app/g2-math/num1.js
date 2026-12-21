@@ -10,7 +10,7 @@
    Game half: The Sky Bridges OE (games/half.js). */
 (function () {
   var R = PV.rnd, BG = G1M.big;
-  /* Zeidy's egg tray: 10 columns of 2, filled column by column (top, then bottom), on the stand's table (stand-in scene g1-harvest-market-bg until L23-FARM) */
+  /* Zeidy's egg tray: 10 columns of 2, filled column by column (top, then bottom), on the stand's table (scene g2-farm-stand-wide (order L23-FARM)) */
   var TRAY = []; for (var c = 0; c < 10; c++) { TRAY.push([19 + c * 6.9, 66]); TRAY.push([19 + c * 6.9, 81]); }
   var EGG = ['/pics/kabc-pic-egg.webp'];
   var BOX = { src: '/pics/kabc-pic-egg.webp', x: 91, y: 73, w: 10, label: 'the egg basket: take one egg', cue: 'Tap the egg. Put it in the tray.' };
@@ -89,6 +89,6 @@
         PV.ask(sc, { kind: 'pairs', n: m, ansText: OE(m), say: m + ' counters. Tap two at a time to make pairs.', short: 'pair up ' + m, why: oeWhy(m) }, 'learn', back); });
     });
   };
-  var SCENE = { pic: '/pics/g1-harvest-market-bg.webp', alt: 'An autumn harvest market in a field: striped stalls with crates of apples, pumpkins and hay bales around an open middle', work: true };   /* the eggs he puts are what grows (mistakes.js S1: scene.work) */
+  var SCENE = { pic: '/pics/g2-farm-stand-wide.webp', alt: 'Zeidy in a green apron and two boys with a basket at a wooden farm stand, an apple tree and pumpkin crates behind, an empty counter in front', work: true };   /* the eggs he puts are what grows (mistakes.js S1: scene.work) */
   window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, scene: SCENE, reteach: reteach, grower: { label: 'Eggs', slots: 20 }, id: 'g2-num1', game: { game: 'sky-bridges', skill: 'MATH.OPS.L03.11', lv: 'OE' }, skill: 'I can tell if a number is odd or even.', builds: 'fact1: doubles', screens: S }); });
 })();

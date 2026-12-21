@@ -31,7 +31,7 @@
     { name: 'Stories', n: 2, gen: function (k) { return k ? I.up() : I.story(); } }
   ];
   var checkSet = function () { var set, t = 0, ks; do { set = [I.up(), I.ask(), I.oops(), I.story(), I.up(), I.times()];
-      ks = set.map(function (x) { return (x.q || x.b) + ',' + (x.k || x.n); }); } while (++t < 80 && ks.some(function (x, i) { return ks.indexOf(x) !== i; })); return set; };
+      ks = set.map(function (x) { return x.short.replace('oops ', ''); }); } while (++t < 80 && ks.some(function (x, i) { return ks.indexOf(x) !== i; })); return set; };
   var S = [], box = { stars: 1 };
   S.push({ id: 'hook', sec: 'warm', label: 'Today', run: function (sc) {
     PV.show(sc, STAGE.say('Today: divide with a <em>times</em> fact.') + '<p class="hline">32 ÷ 8 asks: ? × 8 = 32.</p>');
