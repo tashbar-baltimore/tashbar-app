@@ -1,0 +1,80 @@
+{
+  "reviewer": "fresh independent reviewer (did not write the change)",
+  "date": "2026-12-21",
+  "commit": "fd85d57af",
+  "how": "Loaded each lesson JS plus the real pv.js and g4.js in Node with a stubbed window/document and captured every maker (screens, practice ladder levels, mixed review, check set): 400 draws each, 12,000-14,800 items per lesson, 0 maker errors. Checked every pick: right index in range, options unique; then the changed makers by arithmetic (add5 est recomputed from the shown sum; mul5a size and mul5b est recomputed; div5b 'Where does the answer start?' checked against the first digit vs divisor; pv5b red/blue and top-digit ratios recomputed from the red/blue spans and place values; dec5 150 degrees; pv5a worth and pv5c sign read in code). Played each lesson in Playwright at 1366x768 and 390x844 (deviceScaleFactor 1): we2 Who's right, every practice pick (right and wrong click), the oops screen, and the new mixed-review item of pv5a and pv5c; checked scrollWidth and any element past the screen edge. Ran mistakes.js -v on the 8 lessons. Shots in /tmp/claude-0/s/908818346272/scratchpad/rev-g4/.",
+  "lessons": {
+    "add5": {
+      "answers_ok": true,
+      "wrong_answers": [],
+      "words_score": 5,
+      "lines_to_fix": [],
+      "looks": "OK at 1366 and 390. Estimate pick (e.g. 61,000 / 71,000 / 81,000, right 81,000) fits, feedback line readable, no overflow. 1,600 est draws: right one is smallest 555, middle 545, largest 500; every decoy differs from the sum by more than 4,000 (a fair estimate is within about 2,000), 0 bad."
+    },
+    "mul5a": {
+      "answers_ok": true,
+      "wrong_answers": [],
+      "words_score": 5,
+      "lines_to_fix": [],
+      "looks": "OK at both sizes, no overflow. 1,600 'What is a x b?' draws: right equals a x b every time, decoys are a place off (never equal, never zero), right is smallest 516, middle 537, largest 547."
+    },
+    "mul5b": {
+      "answers_ok": true,
+      "wrong_answers": [],
+      "words_score": 5,
+      "lines_to_fix": [],
+      "looks": "OK at both sizes, no overflow. 1,600 estimate draws: right equals round-to-thousand x digit every time; decoys are a place off, so none is a fair estimate (all differ from the real product by at least 30 percent). Right is smallest 379, middle 822, largest 399 (middle is higher because the old fixed items are always middle before the page shuffles; the new maker alone is about a third each)."
+    },
+    "dec5": {
+      "answers_ok": true,
+      "wrong_answers": [],
+      "words_score": 4,
+      "lines_to_fix": [
+        "'What is the 1 worth?' choices read '1 tenths' (wrong grammar for 1; old line, not new)."
+      ],
+      "looks": "OK at both sizes, no overflow. 150 degrees: Acute / Straight / Obtuse, only Obtuse is right (Straight is exactly 180, taught in ang5 and the why line says 'less than 180'). Oops decoy '0.29 has more digits, so it must be bigger.' is really wrong (0.29 < 0.3) and wraps to 2 lines at 390 without trouble."
+    },
+    "div5b": {
+      "answers_ok": true,
+      "wrong_answers": [],
+      "words_score": 4,
+      "lines_to_fix": [
+        "Decoy 'In the hundreds: 9 fits in 4' is a false sentence and reads oddly; 'In the hundreds: 9 goes into 4' or '4 is the hundreds digit' would be plainer (old wording, now shown next to a new longer decoy).",
+        "Oops decoy 'He should start the answer in the tens.' is close to what his answer 13 already did (two digits, starts in the tens), so it can confuse a child; 'He should start the answer in the ones.' or a clearer wrong claim would be safer."
+      ],
+      "looks": "OK at both sizes, no overflow. 1,200 'Where does the answer start?' draws: right place always correct (tens when the first digit is less than the divisor, hundreds otherwise); the other two options are never also right; 0 bad. The oops screen wraps cleanly at 390."
+    },
+    "pv5a": {
+      "answers_ok": true,
+      "wrong_answers": [],
+      "words_score": 5,
+      "lines_to_fix": [],
+      "looks": "Who's right? on 305,060 now fits at 390 (cards 'Three hundred five thousand, sixty' wrap inside the card, scrollWidth equals the screen width, no element past the edge); text is smaller but readable. New mixed-review item 'Tap the digit worth 5,000.' (I.worth) shows six digits with place labels, right one is unique, fits both sizes. Place labels under the digits are very small at 390 (old)."
+    },
+    "pv5b": {
+      "answers_ok": true,
+      "wrong_answers": [],
+      "words_score": 5,
+      "lines_to_fix": [],
+      "looks": "OK at both sizes, no overflow. 2,000 red/blue draws and 1,600 top-digit draws: the ratio is always 10 or 100 (checked from the digit places), so '1,000 times' and 'They are the same' are never right where offered; 0 bad. Oops decoy 'He should just add 10 to it: 315.' is plainly wrong and fits."
+    },
+    "pv5c": {
+      "answers_ok": true,
+      "wrong_answers": [],
+      "words_score": 5,
+      "lines_to_fix": [],
+      "looks": "OK at both sizes, no overflow. New mixed-review item 'Tap the right sign.' (I.sign) shows two numbers and <, =, > buttons; the sign is derived from a and b in code (equal numbers give =). Fits 390."
+    }
+  },
+  "must_fix": [],
+  "should_fix": [
+    "div5b: the two decoy lines named above (false 'fits in' sentence; the oops decoy that matches his own answer).",
+    "The length fix now leans the other way: in div5b, pv5b and pv5c the right choice is strictly the longest in 0 percent of picks (div5b 'Where does the answer start?', pv5b top digit '1,000 times'). A child could learn 'never the longest'. Make the longest decoy sometimes a right answer's length, or let the right one be longest about a third of the time."
+  ],
+  "notes": [
+    "All 8 lessons: 0 wrong or double-right answers in 400 draws of every maker (add5 est, mul5a size, mul5b est, div5b start and oops, dec5 150 degrees and oops, pv5b top digit, red/blue, oops, pv5a worth, pv5c sign).",
+    "The pages shuffle pick choices (shufPicks), so G4.near changes the numeric order (right is sometimes the smallest, middle or largest), not the screen position; its comment about 'shown in number order' is not true but does no harm.",
+    "mistakes.js -v: each of the 8 lessons shows only S1 (no scene; add5 0 of 18, dec5 3 of 24, div5b 0 of 18, mul5a 0 of 18, mul5b no scene, pv5a 2 of 18, pv5b 2 of 18, pv5c 7 of 18 act on a scene). No M3e, M7c or M7. 8 found in 8 lessons, all S1, as the handoff says. These lessons are not 'done': they still need a scene.",
+    "Not tested: the check screen and the Done screen (not part of this change)."
+  ]
+}

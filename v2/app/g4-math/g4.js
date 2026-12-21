@@ -12,7 +12,7 @@
     mark();
   };
   /* P3 (M3e): two wrong numbers around a right one, so the right one is sometimes the smallest, the middle or the largest
-     (choices are shown in number order). by: 'times' (a place too big or small: ÷10, ×10, ×100, ÷100) or a step to add (10,000). */
+     (when choices are listed in number order; most pages shuffle them, so this mostly varies the order of sizes). by: 'times' (a place too big or small: ÷10, ×10, ×100, ÷100) or a step to add (10,000). */
   G4.near = function (n, by) {
     var sets = by === 'times' ? [[n / 10, n * 10], [n * 10, n * 100], [n / 100, n / 10]] : [[n - by, n + by], [n + by, n + 2 * by], [n - 2 * by, n - by]];
     sets = sets.filter(function (d) { return d.every(function (x) { return x > 0 && Math.round(x) === x; }); });
