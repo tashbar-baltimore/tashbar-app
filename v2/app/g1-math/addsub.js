@@ -10,7 +10,7 @@
   var R = G1M.rnd, BG = G1M.big, Y = YARD;
   var $ = function (s) { return document.querySelector(s); }, $$ = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
   var PIC = { end: '/pics/g1-sukkah-p7.webp', endAlt: 'Abba, Shmuli, Eli and Zeidy eat soup in the sukkah with challah, chicken and salads on the table' };
-  var SL = Y.tray(10, 22, 66, 9.4, 15), PILE = { src: Y.PUMPKIN, x: 88, y: 86, w: 10, label: 'the pumpkin pile: put one pumpkin' };
+  var SL = Y.tray(10, 22, 66, 9.4, 15), PILE = { src: Y.PUMPKINS, x: 88, y: 86, w: 10, label: 'the pumpkin pile: put one pumpkin' };
   var UNDER = Y.trayBox(22, 66, 9.4, 15, '', 8);
   var W = function (a, b, add) { return add ? a + ' and ' + b + ' more make <b>' + (a + b) + '</b>.' : a + ' take away ' + b + ' leaves <b>' + (a - b) + '</b>.'; };
   /* the engine's put or take (one way only), for the watch-me and together screens */
@@ -73,9 +73,9 @@
     Y.watch(sc, 'Let\'s hop it. <em>7 − 3</em>.', 7, [
       { line: 'The sign is −. Hop back.' }, { line: 'Eli is on 7.' }, { to: 6, line: 'Hop: 6.' }, { to: 5, line: 'Hop: 5.' }, { to: 4, line: 'Hop: 4.' },
       { line: '+ would hop on. − hops back. 7 − 3 = <b>4</b>.' }], function () {
-      g.we(); var add = R(0, 1) === 1, a = add ? R(3, 6) : R(6, 10), b = R(2, 3); PV.nextHint = [add ? '+ : hop on.' : '− : hop back.', false];
+      g.we(); var add = R(0, 1) === 1, a = add ? R(3, 6) : R(6, 10), b = R(2, 3); PV.nextHint = [add ? 'Plus: hop on.' : 'Minus: hop back.', false];
       PV.ask(sc, Y.hop(a, add ? b : -b), 'learn', g.back);
     });
   };
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, scene: Y.SCENE, reteach: reteach, id: 'g1-addsub', skill: 'I can add or take away within 10.', builds: 'Level 1, Lesson 1: adding with counters', game: { game: 'sky-bridges', skill: 'MATH.OPS.L02.02' }, grower: { label: 'Pumpkins', slots: 24 }, screens: S }); });
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, scene: Y.SCENE, reteach: reteach, id: 'g1-addsub', skill: 'I can add or take away within 10.', builds: 'Level 1, Lesson 1: adding with counters', game: { game: 'sky-bridges', skill: 'MATH.OPS.L02.02', lv: 'S1,C1' }, grower: { label: 'Pumpkins', slots: 24 }, screens: S }); });
 })();

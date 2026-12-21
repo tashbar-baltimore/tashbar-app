@@ -66,6 +66,8 @@
         '<div class="runline" id="rl"></div><p class="hline" id="kgq" hidden>' + o.q + '</p><div id="kgp" hidden></div>');
       var tot = function () { return boxes.reduce(function (a, c) { return a + c; }, 0) + loose; };
       var ready = function () { return o.ask === 'big' ? boxes.length === o.k : o.ask === 'small' ? left === 0 : o.ask === 'times' ? tot() >= o.T : boxes.length + loose > 0; };
+      /* build: what he built counts too (review fix 3): more = one box like Tzvi's and k single pans; times = k boxes */
+      var built = function () { return o.ask !== 'build' || (o.more ? (boxes.length === 1 && loose === o.k) || (boxes.length === 0 && loose === o.v + o.k) : boxes.length === o.k && loose === 0); };
       var draw = function (fresh) {
         tray({ t: o.ask === 'small' ? (left ? '?' : boxes[0]) : o.v, boxes: boxes, loose: loose, tags: !quiet, fresh: fresh, pile: o.ask === 'small' ? left : null });
         $('#rl').innerHTML = quiet ? '' : o.ask === 'small' ? (left < o.T ? 'Each box has ' + boxes[0] + '.' : 'Tap to put 1 pan in each box.') : (boxes.length || loose ? 'Abba has ' + tot() + '.' : '');
@@ -74,32 +76,32 @@
       $$('#kgb button').forEach(function (b) { b.onclick = function () { var k = b.dataset.kg;
         if (k === 'sh') { if (!left) { PV.info('All shared.'); return; } for (var i = 0; i < o.k; i++) boxes[i]++; left -= o.k; }
         else if (k === 'bx') { if (o.ask === 'big' && boxes.length >= o.k) { PV.info('That is ' + o.k + ' boxes already.'); return; } if (o.ask === 'times' && tot() >= o.T) { PV.info('Abba has ' + o.T + ' already.'); return; } if (boxes.length + loose >= 6) { PV.info('That is a lot! Take one back.'); return; } boxes.push(o.v); }
-        else if (k === 'pn') { if (boxes.length + loose >= 9) { PV.info('That is a lot! Take one back.'); return; } loose++; }
+        else if (k === 'pn') { if (boxes.length + loose >= 11) { PV.info('That is a lot! Take one back.'); return; } loose++; }
         else if (k === 'un') { if (loose) loose--; else if (boxes.length) boxes.pop(); }
         STAGE.tone([[480 + tot() * 12, .05, .08, 'triangle']]); draw(k === 'bx' ? boxes.length - 1 : -1); }; });
-      PV.pad($('#kgp'), function (val, el) { $$('#kgb button').forEach(function (x) { x.style.pointerEvents = 'none'; }); finish(val === it.n, val, el, it.why); }, 3);
+      PV.pad($('#kgp'), function (val, el) { $$('#kgb button').forEach(function (x) { x.style.pointerEvents = 'none'; }); finish(val === it.n && built(), val, el, (val === it.n && !built() ? 'Your tray does not show it yet. ' : '') + it.why); }, 3);
       draw();
     };
     it.auto = function (wrong) {
       var tap = function (k, n) { for (var i = 0; i < n; i++) $('[data-kg="' + k + '"]').click(); };
       if (o.ask === 'big') tap('bx', o.k); else if (o.ask === 'small') tap('sh', o.T / o.k); else if (o.ask === 'times') tap('bx', o.T / o.v);
-      else if (o.more) tap('pn', o.k); else tap('bx', o.k);
+      else if (o.more) { tap('bx', 1); tap('pn', o.k); } else tap('bx', o.k);
       String(wrong ? it.n + 1 : it.n).split('').forEach(function (d) { $('#kgp [data-k="' + d + '"]').click(); }); $('#kgp [data-k="ck"]').click();
     };
     return it;
   };
   var I = {
-    big: function (k, v) { k = k || R(2, 5); v = v || R(2, 6); return act({ ask: 'big', k: k, v: v, n: k * v, say: 'Tzvi has ' + v + ' pans. Abba has ' + k + ' times as many.', show: Q(k + ' × ' + v + ' = ?'), q: 'How many pans does Abba have?',
-      short: k + ' times as many as ' + v, pay: k * v + ' pans!', why: k + ' boxes of ' + v + ': ' + k + ' × ' + v + ' = <b>' + k * v + '</b>.' }); },
-    small: function (k, v) { k = k || R(2, 4); v = v || R(2, 6); var T = k * v; return act({ ask: 'small', k: k, v: v, T: T, n: v, say: 'Abba has ' + T + ' pans. That is ' + k + ' times as many as Tzvi.', show: Q(T + ' ÷ ' + k + ' = ?'), q: 'How many pans does Tzvi have?',
-      short: T + ' is ' + k + ' times n', pay: 'Tzvi has ' + v + '!', why: T + ' in ' + k + ' same boxes: ' + T + ' ÷ ' + k + ' = <b>' + v + '</b> in each. Tzvi has one box.' }); },
-    times: function () { var k = R(2, 5), v = R(2, 6), T = k * v; return act({ ask: 'times', k: k, v: v, T: T, n: k, say: 'Abba has ' + T + ' pans. Tzvi has ' + v + '.', show: Q(T + ' = ? × ' + v), q: 'How many times as many?',
-      short: T + ' is ? times ' + v, pay: k + ' times!', why: 'Boxes of ' + v + ' until ' + T + ': ' + k + ' boxes. ' + T + ' ÷ ' + v + ' = <b>' + k + '</b>.' }); },
+    big: function (k, v) { k = k || R(2, 5); v = v || R(2, 6); return act({ ask: 'big', k: k, v: v, n: k * v, say: 'Tzvi has ' + v + ' pans. Abba has ' + k + ' times as many.', q: 'How many pans does Abba have?',
+      short: 'Tzvi ' + v + ', Abba ' + k + ' times as many', pay: k * v + ' pans!', why: k + ' boxes of ' + v + ': ' + k + ' × ' + v + ' = <b>' + k * v + '</b>.' }); },
+    small: function (k, v) { k = k || R(2, 4); v = v || R(2, 6); var T = k * v; return act({ ask: 'small', k: k, v: v, T: T, n: v, say: 'Abba has ' + T + ' pans. That is ' + k + ' times as many as Tzvi.', q: 'How many pans does Tzvi have?',
+      short: 'Abba ' + T + ', ' + k + ' times as many as Tzvi', pay: 'Tzvi has ' + v + '!', why: T + ' in ' + k + ' same boxes: ' + T + ' ÷ ' + k + ' = <b>' + v + '</b> in each. Tzvi has one box.' }); },
+    times: function () { var k = R(2, 5), v = R(2, 6), T = k * v; return act({ ask: 'times', k: k, v: v, T: T, n: k, say: 'Abba has ' + T + ' pans. Tzvi has ' + v + '.', q: 'How many times as many?',
+      short: 'Abba ' + T + ', Tzvi ' + v + ': how many times?', pay: k + ' times!', why: 'Boxes of ' + v + ' until ' + T + ': ' + k + ' boxes. ' + T + ' ÷ ' + v + ' = <b>' + k + '</b>.' }); },
     build: function (more, k, v, say) { k = k || R(2, 4); v = v || R(3, 6); var n = more ? v + k : k * v;
-      return act({ ask: 'build', more: more, k: k, v: v, n: n, say: say || 'Tzvi has ' + v + '. Abba has ' + (more ? k + ' more' : k + ' times as many') + '.', q: 'How many pans does Abba have?',
-        short: more ? k + ' more than ' + v : k + ' times as many as ' + v + ' (build)', pay: n + ' pans!',
-        why: more ? k + ' more: ' + k + ' single pans. ' + v + ' + ' + k + ' = <b>' + n + '</b>.' : k + ' times as many: ' + k + ' boxes of ' + v + '. ' + k + ' × ' + v + ' = <b>' + n + '</b>.' }); },
-    eli: function () { var v = R(5, 6), k = 4; return I.build(true, k, v, 'Tzvi has ' + v + '. Abba has 4 more. Eli says ' + k * v + '. Build it.'); }
+      return act({ ask: 'build', more: more, k: k, v: v, n: n, say: say || 'Tzvi has ' + v + '. Abba has ' + (more ? k + ' more than Tzvi' : k + ' times as many') + '.', q: 'How many pans does Abba have?',
+        short: more ? 'Tzvi ' + v + ', Abba ' + k + ' more than Tzvi' : 'Tzvi ' + v + ', Abba ' + k + ' times as many (build)', pay: n + ' pans!',
+        why: more ? k + ' more than Tzvi: a box like his and ' + k + ' single pans. ' + v + ' + ' + k + ' = <b>' + n + '</b>.' : k + ' times as many: ' + k + ' boxes of ' + v + '. ' + k + ' × ' + v + ' = <b>' + n + '</b>.' }); },
+    eli: function () { var v = R(5, 6), k = 4; var it = I.build(true, k, v, 'Tzvi has ' + v + '. Abba has 4 more than Tzvi. Eli did 4 × ' + v + '. Build it right.'); it.short = 'Eli did 4 × ' + v + ' for 4 more than ' + v; return it; }
   };
 
   /* "Watch me" on the tray: each step sets the tray and says one short line */
@@ -138,11 +140,11 @@
   } });
   S.push({ id: 'we2', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Share until no pans are left.', false]; PV.ask(sc, I.small(), 'learn', PV.go); } });
   S.push({ id: 'teach3', sec: 'learn', label: 'Watch me: more, or times?', run: function (sc) {
-    watch(sc, 'Tzvi has 5. <em>3 more</em>, or <em>3 times as many</em>?', [
-      { t: 5, loose: 3, line: '3 more: 3 single pans. 5 + 3 = <b>8</b>.', sum: '3 more: 8' },
+    watch(sc, 'Tzvi has 5. Abba: <em>3 more</em>, or <em>3 times as many</em>?', [
+      { t: 5, boxes: [5], loose: 3, line: '3 more than Tzvi: a box like his, and 3 single pans. 5 + 3 = <b>8</b>.', sum: '3 more: 8' },
       { t: 5, boxes: [5, 5, 5], line: '3 times as many: 3 boxes. 3 × 5 = <b>15</b>.', sum: '3 times: 15' }]);
   } });
-  S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['More: single pans. Times: whole boxes.', false]; PV.ask(sc, I.build(true), 'learn', PV.go); } });
+  S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['More: his box and single pans. Times: whole boxes.', false]; PV.ask(sc, I.build(true), 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Your turn', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
   G4.checkScreen(S, checkSet, box);
   G4.done(S, { say: 'I can solve <em>times as many</em>!', pic: END.pic, alt: END.alt, title: 'Kugel for the simcha', home: 'Find something at home that is 2 times as long as your hand.' }, box);
@@ -154,7 +156,7 @@
       { line: '6 + 6 + 6 = 18. That is 3 × 6 = <b>18</b>.', t: 6, boxes: [6, 6, 6], nums: true, sum: '3 × 6 = 18' },
       { line: 'Back the other way: 18 in 3 boxes. 18 ÷ 3 = <b>6</b>.', t: '?', boxes: [6, 6, 6], nums: true, sum: '18 ÷ 3 = 6' }], k = 0;
     var one = function () { var s = steps[k++]; $('#dmo').insertAdjacentHTML('beforeend', '<li>' + s.line + '</li>'); STAGE.speak(s.line); tray(s);
-      if (k < steps.length) PV.next('Next', one); else PV.next('Try again', function () { PV.ask(sc, I.big(), 'learn', function () { back(); }); }); };
+      if (k < steps.length) PV.next('Next', one); else PV.next('Try again', function () { PV.ask(sc, I.small(), 'learn', function () { back(); }); }); };
     one();
   };
   window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, scene: SCENE, reteach: reteach, id: 'g4-cmp5', skill: 'I can solve "times as many" with same-size boxes.', builds: 'Facts to 12, and expressions', game: { game: 'sky-bridges', skill: 'MATH.OPS.L05.04', lv: 'TA' }, grower: { label: 'Kugels baked', slots: 40 }, screens: S }); });

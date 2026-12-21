@@ -1,0 +1,38 @@
+{
+  "game": "The Valley Flight",
+  "commit": "947121292",
+  "reviewer": "fresh independent agent (did not build it), 2026-12-20; played G1 at 1366, F2 at 390, G4 boss at 390, F1 at 1366, title at both sizes, opening story, map at 390, F2 payoff/end card, miss bars; screenshots in the session scratchpad review/ folder",
+  "scores": {
+    "1 story": 3,
+    "2 suspense": 3,
+    "3 movement": 3,
+    "4 graphics": 2,
+    "5 feel": 3,
+    "6 mistakes": 4,
+    "7 new": 3,
+    "8 progress": 3,
+    "9 sound": 4,
+    "10 skill": 4,
+    "11 teaches": 4
+  },
+  "pair": { "grid5": 4, "shp5": 4 },
+  "words": 3,
+  "wrong_answers": [],
+  "weakest": [
+    { "point": "4 graphics (2): the valley is flat green with low-poly library pines, rocks and houses; the fields, hedges, gates, crates and roads are code-drawn props; the title has no painting; the plane is the only hero and at 1366 it flies hidden behind the prompt card (rv-g1-fly).", "change": "Get the GAME-FLIGHT-1 kit in (painted title, Dovi and Zeidy, waving farmers, painted valley ground texture with real hedgerows), and keep the plane's path below the prompt card so it is always seen." },
+    { "point": "1 story (3): the opening uses stand-in library pictures that do not tell this story (scene 2 is a donkey in a party hat; Zeidy's head is cut off at 1366); no Dovi, no plane, no bridge; the design card's chasuna became a vague 'simcha'; no one speaks in a character's voice.", "change": "Three real opening scenes (broken bridge, Dovi and Zeidy at the red plane, the valley grid from the air) with a voiced line each, and a chapter painting at each boss payoff (the crates in before the storm, the night landing under lanterns)." },
+    { "point": "5 feel / 7 new (3, capped): the 'tricks' are only praise words; no zoom on a run of right answers, no trick move; the storm boss looks almost the same as G1 on a phone (slightly darker sky); the map is a plain list and the village does not visibly fill with what he dropped.", "change": "Add the ZOOM-AND-TRICKS layer: after 3 right in a row the camera swoops to the drop and the plane does a real move (barrel roll, low pass) that changes each time; make the storm boss visibly different (rain, wind on trees, clouds darkening the grid edge by edge as misses bring it in)." }
+  ],
+  "notes": [
+    "game-mistakes.js flight -v: 8 levels, 162 items: clean.",
+    "Bank checked by hand: every shape in SH matches its side labels and corner type (iso apex 44 deg, obt apex 117 deg, r345 3-4-5, rhombus all 60, para 70/52, trap isosceles 40/80); every decoy set has exactly one right field (no square/rhombus/rectangle overlap, no equilateral as an isosceles decoy); gate swap and one-off are always different points (x never equals y); far wrong choices d+1 and d-1; corner and walk answers correct. No wrong answer found.",
+    "Words to fix: the symmetry miss line for a 0-fold shape reads 'Fold it: 0 lines make halves match.' (says the opposite of what it means; use 'No fold makes the halves match. 0.'); the right-answer line '0 fold lines.' is bare; 'Find the red flare. Fly through its gate.' (the flare has no gate; say 'Which gate names the red flare's point?'); 'Count the jumps, not the posts' needs the picture to make sense.",
+    "F1 at 1366: the side boards of neighbouring triangles crowd together (a '40 m' board sits between two fields), so a boy can read a side length onto the wrong triangle. Space the fields or pull the boards inside.",
+    "F2 byName fields have no side boards, so the rhombus vs parallelogram difference (equal sides) is judged by eye; the lesson shows the cm labels. Turn labels on for rhombus/parallelogram asks.",
+    "grid5 pair: G1-G3 match the lesson's levels and numbers (points 1-9, x != y, same decoys); G1 lacks the lesson's 'which letter is at the point' kind. shp5 pair: F1-F3 match the lesson's level kinds one for one; F2 and F4 mix earlier-level turns back in (seen as 'Review: sides and roads').",
+    "Phone 390: the grid shrinks to about 29 px between crossings; workable with the Drop confirm, but the 'across' sign is cut off at the right edge and the posts are small. The title at 390 shows big dark pine blobs at the bottom.",
+    "Ingredient 6: a miss costs (streak lost, one-line why with the path drawn, the same turn comes back 2 later and a new one 6 later, a run of misses fails the level and Fly it again); the second same slip changes the button to 'Show me how'. Wrong-on-purpose run of G4 was slower and further from the goal than right.",
+    "Map: a plain list of levels with stars and gear, not a picture of the valley; progress saved on the device.",
+    "Sound not heard in headless play; scored from code (music levels with streak, right/miss/bell/whoosh, spoken lines, mute button present)."
+  ]
+}

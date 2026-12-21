@@ -248,8 +248,12 @@ p > .slip{display:inline-block}p > .slip b{white-space:nowrap}@media (max-width:
 .spboxes{display:flex;justify-content:center;gap:10px;margin:12px 0}
 .spbox{display:inline-flex;align-items:center;justify-content:center;line-height:1;min-width:70px;width:auto;box-sizing:border-box;height:82px;border:4px solid #3a2400;border-radius:14px;background:#fff;font-size:48px;font-weight:900;color:#2c6aad;padding:0 8px;cursor:pointer;font-family:inherit}
 .spbox.on{background:#fff2c4}
+.spbox.grow.next{border-style:dashed;border-color:#8a6a3a;background:#fffaf0}
+.spbox.good{background:#dff5d8;border-color:#2e8b3a}
+.spbox.bad{background:#fde3df;border-color:#c0392b;color:#8e2a1f}
 .sptiles{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin:14px 0}
 .sptile{width:66px;height:66px;border:0;border-radius:14px;background:#f0b429;box-shadow:0 5px 0 #a8770c;font-size:40px;font-weight:900;color:#3a2400;cursor:pointer;font-family:inherit}
+.sptile.chunk{width:auto;min-width:66px;padding:0 14px;font-size:34px}
 .sptile:disabled{opacity:.25;box-shadow:none;cursor:default}
 .socards{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:10px 0 14px}
 .socard b,.socard{font-size:30px;font-weight:900}
@@ -466,10 +470,14 @@ ol.demo{font-size:22px;line-height:1.45;margin:6px 0 0 1.2em;padding:0}ol.demo l
 /* Word Study on the scene (2026-12-20): spelling boxes and sort piles placed on things in the scene picture */
 .pv-onsc{position:absolute;transform:translate(-50%,-50%);display:flex;justify-content:center}
 .pv-onsc .spboxes{margin:0;gap:4px;flex-wrap:nowrap;width:100%}
-.pv-onsc .spbox{min-width:0;flex:1 1 0;height:auto;aspect-ratio:.86;padding:0;font-size:clamp(18px,3vw,40px);border-width:3px;box-shadow:0 3px 10px rgba(0,0,0,.35)}
+.pv-onsc .spbox{min-width:0;flex:1 1 0;max-width:clamp(34px,7vw,72px);height:auto;aspect-ratio:.86;padding:0;font-size:clamp(18px,3vw,40px);border-width:3px;box-shadow:0 3px 10px rgba(0,0,0,.35)}
 .pv-onbin{position:absolute;transform:translate(-50%,-50%);background:rgba(255,255,255,.82);border-width:3px;padding:4px;min-height:0;box-shadow:0 3px 12px rgba(0,0,0,.3)}
-.pv-onbin>b{font-size:clamp(14px,2vw,22px);margin-bottom:2px}
+.pv-onbin>b{font-size:clamp(11px,1.6vw,19px);margin-bottom:2px;line-height:1.1}
 .pv-onbin .sochip{font-size:clamp(12px,1.6vw,18px)}
+.pv-onbin>span{display:flex;flex-wrap:wrap;justify-content:center;gap:2px}
+.pv-onbin .sochip{padding:1px 4px;margin:0;line-height:1.1}
+.pv-onbin .sochip img{max-height:clamp(16px,2.6vw,30px);width:auto;display:block}
+.pv-onbin .sochip [data-wssay],.pv-onbin .sochip .l1spk{display:none}
 /* a grid on the scene picture (PV.sceneGrid) */
 .pv-ongrid{position:absolute}.pv-ongrid svg{width:100%;height:100%;display:block;overflow:visible}
 /* a tall scene (a map from above) never runs off a wide screen */
@@ -484,6 +492,7 @@ ol.demo{font-size:22px;line-height:1.45;margin:6px 0 0 1.2em;padding:0}ol.demo l
 .demo-mine{display:inline-block;margin:0 0 6px;padding:4px 14px;border-radius:999px;background:#2e7a3c;color:#fff;font-weight:800;font-size:18px}
 /* an empty place in a scene frame (it.frame) */
 .pv-slot{position:absolute;transform:translate(-50%,-50%);aspect-ratio:1;border:3px dashed rgba(90,50,10,.55);border-radius:50%;background:rgba(255,255,255,.35);pointer-events:none}
+.pv-slot.pv-ring{aspect-ratio:auto;border-radius:22px;background:rgba(255,255,255,.22)}   /* a group's outline (times0), drawn by a lesson's underHtml */
 /* digits he puts a bar over, and rows of x times 10 lined up at the point (seat M2, g8-math rep9) */
 .pv-digs{display:flex;justify-content:center;align-items:flex-end;flex-wrap:wrap;gap:4px;margin:18px 0 6px;font-size:34px;font-weight:900}
 .pv-dig0{padding:0 2px}
@@ -499,3 +508,14 @@ ol.demo{font-size:22px;line-height:1.45;margin:6px 0 0 1.2em;padding:0}ol.demo l
 .pv-tp{min-width:38px;height:40px;border:0;border-left:2px solid #3a2510;background:#ffe680;font-weight:800;font-size:18px;line-height:1;font-family:inherit;color:#2a1a08;cursor:pointer;border-radius:3px}
 .pv-tp.on{background:#e0452b;color:#fff}
 @media (max-width:600px){.pv-tp{min-width:30px;height:36px;font-size:16px}}
+.pv-onbin>b img{max-height:clamp(14px,2.2vw,26px);width:auto;vertical-align:middle;margin-right:3px}
+/* spell on the scene (2026-12-20): the boxes are up on the picture, so the clue picture and tiles below stay small enough that Check is on the screen */
+.pv-onsc .spbox.chunk{max-width:none;flex:1 1 auto;aspect-ratio:auto;min-width:clamp(40px,6vw,80px);height:clamp(36px,6vw,70px);padding:0 6px;font-size:clamp(16px,2.4vw,32px)}
+.pv-onsc .spboxes:has(.chunk){width:auto;min-width:100%}
+@media (max-width:600px){.sptile.chunk{width:auto;min-width:54px;padding:0 10px;font-size:26px}.pv-sponsc .sptile.chunk{width:auto;min-width:44px;padding:0 9px;font-size:22px}.spbox.chunk{padding:0 8px}}
+.pv-sponsc img{max-height:clamp(70px,14vh,120px);width:auto}
+.pv-sponsc .sptiles{margin:8px 0}
+.pv-sponsc .sphear{margin:2px 0}
+@media (max-width:600px){.pv-sponsc .sptile{width:44px;height:46px;font-size:28px}.pv-sponsc .sptiles{gap:6px}}
+/* fill the gap / fix it (2026-12-20): the parts already in the word look printed, not like a tile he put */
+.spbox.given{background:#fff8e6;color:#5a3d0a;border-style:solid}

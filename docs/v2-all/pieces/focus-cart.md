@@ -12,14 +12,21 @@
 It is Friday; the towns need fruit for Shabbos. The student pulls the farm cart down a road of three lanes. Each fact (7 × 8) rolls toward the cart as a row of fruit baskets with numbers: one is the answer, the others are look-alikes, the real mistakes (54, 49, 64, 42 for 7 × 8). What is in the student's lane when the row reaches the cart goes in the cart. 10 baskets fill a town's stall; the sun goes down as the session goes on; after about 15 minutes the last town gets its fruit before Shabbos and the game ends by itself.
 
 ## FOCUS-TRAINING checklist (`docs/games/FOCUS-TRAINING.md`)
-- [x] Focus training only in the game half, on a skill the lesson taught: it opens only from g3-math times1-4 after SHOW ME, on that lesson's facts (times3: 7, 8 and 9 times 2 to 10).
+- [x] Focus training only in the game half, on a skill the lesson taught: it opens only from g3-math times1-4 after SHOW ME, on that lesson's facts (times2: 3, 4 and 6 times 3 to 9; times3: 7, 8 and 9 times 3 to 9, as the lessons ask).
 - [x] Every catch and every skip is a real answer; the look-alikes are the skill's real mistakes (`FOCUS.lures`: the next fact in the table, the facts students mix up such as 54 for 7 × 8, the lesson's own quick way done wrong (9 × 6: 10 × 6 take away 10), adding instead of times, the digits turned around), each with its one-line reason.
-- [x] Pressure adjusts every 4 answers (speed, 1 or 2 look-alikes, how close they look, the fact card fades at the top); the skill never moves inside the game; 3 misses of 5 at the easiest pressure stop the road and show "How to do it"; the same fact missed twice shows the lesson's way for it.
+- [x] A stall fills only with baskets caught right; a wrong basket knocks one out of the cart.
+- [x] Pressure adjusts every 4 answers (speed, 1 or 2 look-alikes, how close they look, the fact card fades at the top); the skill never moves inside the game; 3 misses of 5 at the easiest pressure stop the road and show "How to do it"; the same fact, or the same kind of mistake, missed twice opens the lesson's way for it (gold button "Learn it"), with the fact's own numbers and its rows picture.
 - [x] Session about 15 minutes and ends on its own (`FOCUS.session`, kept per day; "Come back tomorrow" after).
 - [x] Steering and speed can be turned off (Settings, or `?steer=0&speed=0` from a teacher or parent link): the student taps the basket with the answer, with no clock.
 - [x] No ADHD or health words anywhere (`v2/tests/focus-cart.js` checks).
 - [x] No pressure on a shaky skill: the warm-up stays easy until 8 of the first 10 are right.
 - [x] What it reports: right answers and which look-alikes caught the student (`FOCUS.report`, kept as `focus-cart-report`); reaction time is never a grade.
+
+## Reviews
+- Reviews 1-5 (fresh, 2026-12-20): not ready; every change taken (`docs/v2-all/reviews/focus-cart.md`).
+- **Review 6 (fresh, 2026-12-20): READY.** GREAT-GAMES 1-11 all 4 (11 a-f all 4), Words 4, Feel 4, FOCUS-TRAINING checklist 7/7, no wrong answers.
+- Look page: https://claude.ai/artifact/WMhKPJ7sr2UdPDmUf3bUXK (private copy; the owner shares it with the HoS).
+- game-mistakes: clean (254 items). Played at 1366x768 and 390x844. Art: FOCUS-CART-1 in.
 
 ## Open questions
 - None for the HoS yet.

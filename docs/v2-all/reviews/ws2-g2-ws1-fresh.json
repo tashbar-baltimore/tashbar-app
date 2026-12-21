@@ -1,0 +1,52 @@
+{
+  "reviewer": "fresh reviewer (Claude subagent, did not write g2-words/ws1 or ws-unit.js)",
+  "date": "2026-12-20",
+  "build": "ad14b5c5d",
+  "method": "Read the lesson data v2/app/g2-words/ws1.js in full and the parts of the shared maker v2/app/g2-words/ws-unit.js that build its screens (sounds, BOX/tilesOf, spellHear/spellSent/spellClue, sortItem, sameGroup, rhyme, hook/hookAsk, whoAsk, boxes, TRY, LEVELS, big/big2/oops/mixed/check/done, reteach). Checked every answer by hand: both word groups, all 10 sentences (blank against its word and the other 9; spellSent says the word first), 5 clues, 5 rhyme sets and their foils, warm-up/review/heart words, the hook pair and point, the Who's right (will / wil / wel), the 6 note mistakes and fixes, the oops item and its 3 choices, and the reteach (had, fix). Read the Snowline level WS1 in v2/app/games/snowline/ws-bank.js (all 43 items: read, find, fit, rhyme) and the head of mk-ws.js plus the run/miss/send-back parts of game.js. Looked at the existing screenshots (not re-run): 1366 game-on (hook, hookb, teach1, we1 before/after, Try it spell, Try it clue, big, big2, oops), 1366 done (game-off run), and 390 (hook, we1, ladder sort, find, Who's right, we3, big2, oops, check, done). No wrong-answer screen was opened, so the miss lines were judged from the data (why/spellWhy), not seen.",
+  "lessons": {
+    "g2-words/ws1": {
+      "scores": {
+        "1 skill stated": 5,
+        "2 builds on": 5,
+        "3 proven order": 5,
+        "4 every tap thinks": 4,
+        "5 words a weak reader gets": 3,
+        "6 How to do it": 4,
+        "7 right answers": 5,
+        "8 pictures": 3,
+        "9 frum, warm, kosher": 5,
+        "feel": 3,
+        "pair": 4,
+        "words": 1
+      },
+      "wrongAnswers": 0,
+      "found": [
+        "WORDS (oops, ws1.js oops.say): 'Dovid spelled six as sax. Why?' asks why he did it, but the choices say what is wrong with the word. A Grade 2 boy will not know what to answer. Fix: 'Dovid wrote sax. What is wrong?' and choices 'It has a. Six has i.' / 'It has no x.' / 'It needs 2 x's.'",
+        "WORDS (teach1-3, hookb show, oops why, reteach notes): sounds are written between slashes on screen ('/s/', '/a/ as in apple', '/ks/'). A weak Grade 2 reader does not know slash marks; the slashes are a grown-up notation never taught. Fix: show the sound as the letter he hears in plain words, e.g. 'First sound: s.', 'Middle sound: a, like apple.', 'x says ks.' (keep the spoken line the same).",
+        "WORDS / STAGE (hook, ws-unit.js hook with C.hook.point): the green box labelled 'The point' is the kind of extra writing box CLAUDE.md bans ('No extra boxes of writing (\"The point\", ...)'). Fix in the shared maker (seat WS1): drop the 'The point' label; let the guide say the one line, or put it under the two pictures with no label.",
+        "WORDS ('short a', 'short i' bins and hookb): the names 'short a' and 'short i' are used before any picture teaches them; the bin says 'as in apple' / 'as in igloo' but no apple or igloo picture is ever shown (art/pics/ws-w-apple.webp exists; igloo would need an order). Fix: put the apple picture on the short a place and an igloo picture on the short i place (and on hookb and the reteach), so the name is taught with a picture.",
+        "PICTURES / PHONE (we1 and every sort at 390x844, scene.places): the two sort places overlap on the phone: the short a place runs into the short i place and the sorted cards ('sat', 'bad') sit hidden under the short i label (ws1-390-020-we1.png, ws1-390-030-practice.png). Fix: on narrow screens size the places to the picture height (or put the two places side by side under the picture) so each pile and its cards are fully seen.",
+        "PICTURES / PHONE (spell items at 390): the letter boxes written on the cabinet are tiny (about 20 px), so he can hardly read what he built (ws1-390-056-big2.png, ws1-390-081-check.png). Fix: at 390 make the at-box bigger (scene.at w larger on phone) or repeat the built word big under the picture.",
+        "FEEL (whole lesson): the same layout (fish tank on the left, task on the right) repeats on about 25 screens; the act is always 'put letter tiles in boxes on the cabinet' or 'drop cards on two dashed boxes on the wall'. Writing the word on the cabinet front and sorting into boxes floating over the window do not mean anything in the fish tank story, and the teach screens do not use the scene at all. Fix (scene design, seat WS1 owns the maker): make the acts belong to the tank, e.g. each built word is a label he hangs on a fish/plant he adds; the two places are two real things in the picture (two jars of fish food, two sides of the tank); show the sound boxes being written on the tank's sign in 'Watch me'.",
+        "PICTURES (big, ws1.js par.pic): the note screen shows a small picture of an empty workshop table ('a blank sheet under a lamp') beside the note, unrelated to Dovid or the fish tank, and the line 'Read Dovid's note. Tap each word he spelled wrong.' repeats the title 'Dovid's note has 6 mistakes. Tap them.' Fix: show the note as a paper in the fish-tank scene (or Dovid holding it: ws-pose-dovid-write.webp) and keep one line.",
+        "PICTURES (done, ws1.js done.pic): the Done screen shows an empty park bench with balloons beside the fish tank; it has nothing to do with the lesson. Fix: end on the full tank (all 10 fish) with the boys; drop the park picture.",
+        "DONE (1366, ws1-1366-085-done.png): no stars are visible between the picture and the money line after an all-right run (the phone run shows one grey star). Check that STAGE.finish(stars) draws the stars at 1366.",
+        "CLUE (ws1.js CLUE.bad): 'not fine' is a weak clue (sick, sad also fit). Fix: 'not good'.",
+        "SENTENCE (ws1.js SENT.wag, and the game fit 'The dog can _.'): 'The dog can wag.' is odd English; a dog wags its tail. Fix: 'The dog can ___ its tail.' (in the lesson and re-make ws-bank.js).",
+        "WHO'S RIGHT (we2): the three spellings are drawn in light grey on white (ws1-390-022-we2.png), hard to read for the thing he must judge. Fix in the maker: dark text for the spelled word.",
+        "PAIR (Snowline WS1): same words, same sentences, same rhymes and the short a / short i rule, and a miss shows why with the same mistake twice sending him back; but the game never asks him to spell (he picks a gate he hears or reads), and inside the level the 43 items come in a random order (no easy-to-hard steps; the climb is only across levels, the rush/whiteout twists and review gates). Fix: order the run read -> find -> rhyme -> fit (or add a harder last third, e.g. gates that differ only in the vowel: had/hid, sat/sit, wag/wig), and say so in mk-ws.js. Also 'if' and 'six' have no fit gate (the lesson has sentences for both)."
+      ],
+      "good": [
+        "Every answer is right: both groups, all 10 sentences (spellSent says the word first, so had/has in 'Max ___ a red hat.' is settled by ear), clues, rhyme sets and foils, the 6 note fixes, the oops item and the reteach.",
+        "Clear skill line ('I can spell words with short a and short i.') and a real builds-on (Grade 1 short a and short i, with cat and pin as warm-up).",
+        "Proven order is complete: warm-up, three 'Watch me' sound-box teaches, four together screens, a short Try it of 6, the proofread note, mixed review, a 6-item spelling test, and a reteach that teaches another way (apple / igloo sound first).",
+        "He handles the word itself: builds it letter by letter from tiles with real lures (the other vowel, a doubled letter, a silent-e lure), sorts words to two places on the scene, and fixes Dovid's misspellings one by one.",
+        "The ll rule for 'will' is taught, checked in Who's right with two wrong spellers, and used again in the note ('wil').",
+        "The scene grows: a fish goes into the tank with each right answer (10 fish by the end).",
+        "Frum and warm: two boys with kippot and tzitzis at a class fish tank, 'I have six sefarim', boys' names throughout.",
+        "The Snowline level uses the lesson's own words, sentences and rhymes, has a miss panel with the rule and a send-back to the lesson after the same mistake twice, and brings the unit back at 2 and 4 weeks."
+      ]
+    }
+  },
+  "verdict": "needs work"
+}

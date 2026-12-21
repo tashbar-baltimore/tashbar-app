@@ -11,10 +11,10 @@
   var R = G1M.rnd, BG = G1M.big, Y = YARD;
   var PIC = { end: '/pics/g1-sukkah-p2.webp', endAlt: 'Shmuli stands on a step stool and hangs the paper chain across the sukkah while Eli holds the other end' };
   var SL = Y.tray(20, 12, 66), UNDER = Y.trayBox(12, 66, 7.4, 12) + Y.trayBox(53, 66, 7.4, 12);
-  var BOX = { src: Y.GRAPES, x: 90, y: 86, w: 9, label: 'the grape basket: put one bunch', cue: 'Tap the basket to put one bunch.' };
+  var BOX = { src: Y.GRAPEBASKET, x: 90, y: 86, w: 9, label: 'the grape basket: put one bunch', cue: 'Tap the basket to put one bunch.' };
   var W = function (a, t) { return a + ' and ' + (t - a) + ' more make ' + t + '. You put <b>' + (t - a) + '</b>.'; };
   /* a bunches there, t places in all (only t places show); he fills them, then writes how many he put */
-  var fill = function (a, t, say, qsay, why, sub) { return Y.fruit({ op: '+', a: a, b: t - a, n: t - a, slots: SL.slice(0, t), pieces: [Y.GRAPES], pile: BOX, underHtml: UNDER, qleave: true,
+  var fill = function (a, t, say, qsay, why, sub) { return Y.fruit({ op: '+', a: a, b: t - a, n: t - a, slots: SL.slice(0, t), pieces: [Y.GRAPES], pile: BOX, underHtml: UNDER, qleave: true, hideCount: true,
     say: say || (a + ' + ? = ' + t + '. Fill every place.'), qsay: qsay || (a + ' + ? = ' + t + '. How many more?'),
     cue: 'Count only the ones you put.', short: sub ? t + ' − ' + a : a + ' + ? = ' + t, why: why || W(a, t) }); };
   var to10 = function () { var a = R(3, 8); return fill(a, 10); };
@@ -55,14 +55,21 @@
   G4.checkScreen(S, checkSet, box);
   G4.done(S, { say: 'I can find the <em>missing number</em>!', pic: PIC.end, alt: PIC.endAlt, title: 'The grape trays', home: 'Ask at home: 6 and what make 10?' }, box);
   /* TEACH IT AGAIN, ANOTHER WAY (F3): the stepping stones. Start on the part you have, hop to the total, count the hops. */
+  /* after the hops: the stones stay with his hops on them while he writes how many (review l-k1-unit1-rev1) */
+  var hops = function (a, b) { var t = a + b, it = { kind: 'hopsn', act: true, drawn: 1, n: b, say: 'How many hops? That is the missing number.', short: a + ' + ? = ' + t,
+      why: 'You hopped ' + b + ' times. ' + a + ' + <b>' + b + '</b> = ' + t + '.' };
+    it.draw = function (sc, head, finish) { PV.show(sc, head + STAGE.say(it.say) + BG(a + ' + ? = ' + t) + '<div id="tfp"></div>');
+      Y.stones({ from: a, eli: t, hits: Y.seq(a, b) }); PV.pad(document.querySelector('#tfp'), function (val, el) { finish(val === b, val, el, it.why); }, 2); };
+    it.auto = function (wrong) { String(wrong ? b + 1 : b).split('').forEach(function (d) { document.querySelector('#tfp [data-k="' + d + '"]').click(); }); document.querySelector('#tfp [data-k="ck"]').click(); };
+    return it; };
   var reteach = function (sc, back) { var g = Y.again(back);
     Y.watch(sc, 'Let\'s hop it. <em>9 + ? = 13</em>.', 9, [
       { line: 'Eli is on 9. He hops to 13.' }, { to: 10, line: '10,' }, { to: 11, line: '11,' }, { to: 12, line: '12,' }, { to: 13, line: '13!' },
       { line: '4 hops. So 9 + <b>4</b> = 13.' }], function () {
       g.we(); var a = R(6, 10), b = R(2, 4), it = Y.hop(a, b, 'Eli is on ' + a + '. Hop to ' + (a + b) + '.', null, 'From ' + a + ' to ' + (a + b) + ' is <b>' + b + '</b> hops.');
-      it.then = { kind: 'pad', n: b, max: 2, say: 'How many hops? That is the missing number.', show: BG(a + ' + ? = ' + (a + b)), short: a + ' + ? = ' + (a + b), why: 'You hopped ' + b + ' times. ' + a + ' + <b>' + b + '</b> = ' + (a + b) + '.' };
+      it.then = hops(a, b);
       PV.nextHint = ['Do not tap ' + a + '. Tap ' + (a + 1) + ' first.', false]; PV.ask(sc, it, 'learn', g.back);
     });
   };
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, scene: Y.SCENE, reteach: reteach, id: 'g1-miss', skill: 'I can find the missing number.', builds: 'Level 1, Lesson 13: make a ten to add', game: { game: 'sky-bridges', skill: 'MATH.OPS.L02.06' }, grower: { label: 'Grapes', slots: 24 }, screens: S }); });
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, scene: Y.SCENE, reteach: reteach, id: 'g1-miss', skill: 'I can find the missing number.', builds: 'Level 1, Lesson 13: make a ten to add', game: { game: 'sky-bridges', skill: 'MATH.OPS.L02.06', lv: 'A7' }, grower: { label: 'Grapes', slots: 24 }, screens: S }); });
 })();

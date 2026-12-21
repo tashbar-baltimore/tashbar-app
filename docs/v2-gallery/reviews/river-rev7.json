@@ -1,0 +1,144 @@
+{
+  "game": "river",
+  "chapter": "c2",
+  "reviewer": "fresh reviewer 7",
+  "date": "2026-12-20",
+  "branch": "claude/brave-carson-lfxquw",
+  "ingredients": {
+    "1": {
+      "score": 3,
+      "why": "Chapter 2 moves the story on: a new job is said by Reb Shimon at the first rope of W5 ('New job: carry wood for the new aron. Make the bottoms the same.', w5/a) and the W7 end says 'The wood is home! Now the shul can build the aron.' (game.js PAYOFF_LINE). But it is told, not shown: there is no opening scene for the chapter (only a card over the first rope), the wood on the deck is a stack of three code-drawn boxes that reads as a dark red slab (w5 g0, w7 g0), and the payoffs are crops of chapter 1's paintings (W5 'the lighthouse at the river mouth', W7 the same harbour town with the men cheering). He never sees the wood arrive or the aron. The place is also confusing: the 'Middle River' heads for the same harbour shul chapter 1 already reached, and W5's payoff is the river mouth.",
+      "change": "When the paintings arrive: a 2-3 shot chapter opening (the men loading planks at a timber yard up the river, Reb Shimon: 'The shul needs wood for its new aron.'), a picture of real planks on the deck, and a W7 finale of the planks carried into the shul and the aron being built. Until then, make W5's payoff a place in the middle of the river, not the river mouth.",
+      "waits_on_art": true
+    },
+    "2": {
+      "score": 4,
+      "why": "Every run ends in fast water; W7 is the chapter's boss: banner 'The gorge! 6 ropes in fast water', boss music, rock walls that close in rope by rope (w7 g8, g9: the walls fill both sides). Pressure every 3 ropes after a steady start; Calm water turns it off. Same gaps as chapter 1 (no foam or darker light per gorge rope).",
+      "change": "A foam burst at both banks as each gorge rope comes up, and a little darker light per rope."
+    },
+    "3": {
+      "score": 4,
+      "why": "Water flows, the boat rocks with a wake, spray in the fast water, the cheering men and Reb Shimon at the rope (w7 g5), the eagle over the evening stretch (w7 g0). The pines, peaks and houses still never move (same as review 6). 60 fps not measured.",
+      "change": "Sway the pine instances a little with st.clock."
+    },
+    "4": {
+      "score": 3,
+      "why": "Chapter 2 gets its own light (W5 bright noon, W6 grey mist, W7 red evening) and the gorge, but the places are chapter 1's again (world.js line 100: 'chapter 2 meets the same places again') in low-poly (faceted pines and peaks). New problems: (a) the wood cargo is code-drawn boxes, not a picture that shows at a glance it is planks for an aron; (b) W6 and W7 answers are small fractions, so on a 0-1 or 0-2 rope the three arches pile up at the left end and touch (w6phone m0: four lantern posts touching between 0 and 1/4; w7 p0: 1/6, 2/6 arches touching the 0 board, the rope from 1 to 2 empty); (c) on the phone, after the mist lifts, the third board hides behind the question card ('2/7' peeks out at its right edge, w6phone p3), the 0 board and the green 1/10 board are cut off at the left edge; (d) at 1366 the lanterns cover the number boards on the gorge rope (w7 p9: the arch over 6 and 10).",
+      "change": "Fit each W6/W7 rope to its answers (W7 1/b ÷ w: rope 0 to 1 whenever the 'times' channel fits, else drop it for a channel that does) so the channels spread out; on the phone keep revealed boards under the question card and inside the screen; raise the end boards above the lanterns. When art comes: a painted plank stack and the timber-yard and middle-river scenery.",
+      "waits_on_art": false
+    },
+    "5": {
+      "score": 4,
+      "why": "Same feel as chapter 1: instant glide, the arch lights, foam, camera kick, streak music, the bell at 5 in a row, zoom and trick lines on quick answers, the HUD streak goes red-hot (w7 g9 '9 in a row'). Still no hit-stop and the cheer does not grow with the streak.",
+      "change": "A 0.1 s freeze as the bow crosses a right arch; more people cheer on the bank at 5 and 10 in a row."
+    },
+    "6": {
+      "score": 4,
+      "why": "A wrong channel runs aground on a sand bar (w5 m0, w6phone m0): boat stops, quiet sound, the boards turn red and green, one line says why, the question stays up, streak to 0, the rope comes back ('AGAIN: PICK THE RIGHT NUMBER', w5 m3); the same slip twice gives 'Show me how' (w5 m3). Ten wrong in a row: no money, streak, crates or stars.",
+      "change": "None needed for 4."
+    },
+    "7": {
+      "score": 3,
+      "why": "Chapter 2 brings a new job (wood), new light per level, the gorge at W7 and the twin rope each run (w7 g5: 1/3 ÷ 2 then 'Twin rope: the same place' 1/2 ÷ 3, both 1/6, a nice fit for the skill). But nothing in the chapter is new to play: the same spot and pick ropes, the same places as chapter 1 (locks, misty narrows, houses, gorge), the same twin rope. Three levels after four, a boy sees the same screen with new numbers.",
+      "change": "Give chapter 2 one new thing to do that uses its skill: for W6, a 'cutting' rope that shows thirds, then splits each third in half as he steers to 1/2 × 1/3 (the lesson's own picture of half of a third); for W7, a 'how many fit' rope where 1/3 pieces drop onto a 0-4 rope and he steers to the count. And one new place (the timber yard, a log raft to pass) when the art comes."
+    },
+    "8": {
+      "score": 4,
+      "why": "The path strip and stars per level carry on; HUD crates and money from the stage marked 'preview' (w7 g9 '$0.90 earned preview', 'crates: 2'); map stops for chapter 2 in plain words ('Make the bottoms the same', 'Tops times tops', 'Flip, then multiply'); saved place and gear as in chapter 1; the cargo changes to wood.",
+      "change": "None needed for 4."
+    },
+    "9": {
+      "score": 4,
+      "why": "Play music, boss music in the gorge, climbing streak sounds, right/glide/miss/bell sounds, mute always in the HUD, Reb Shimon's chapter 2 line spoken by the browser voice. Recorded voices accepted as not yet in any game.",
+      "change": "Record Reb Shimon's and Yossi's lines when the school records voices."
+    },
+    "10": {
+      "score": 3,
+      "why": "Every rope needs the skill and runs climb by h with review ropes from chapter 1 (w5 m2 'Review: decimals on the line'). My checker: all 139 right channels match the prompt's value (W5 61, W6 41, W7 37). But: (a) W6 item 37 (3/4 × 4, a 'pick' rope) shows a broken board: its wrong channel is 4 × 4 / 3 = 16/3, written '5 0.33333333333333304/1' (bank.js W6 (d): N(w * b / a, 1) is not a whole number when a > 1); (b) W7 is 25 picks of 37 (three boards in the mist, a 3-way choice), and its 'spot' ropes for w ÷ 1/b (w7 g9, 3 ÷ 1/2 on a 0-12 rope labelled every 2) only ask him to find 6 on a numbered rope, so the rope does no work; (c) W5's ropes are already cut in the shared bottom, so the lesson's first step (find the bottom both go into) is never needed on a spot rope.",
+      "change": "Fix W6 (d): use the lesson's mistake 'did w × b' only when it is a whole number (or write it as a fraction board, 16/3), and filter non-whole tops in push(). Make some W5 spot ropes show only 0, 1 and the two given bottoms' marks (e.g. thirds and fourths floats) so he must find the twelfths himself. Turn half of W7's picks into spot ropes where the rope is the model (4 ÷ 1/3 on a 0-4 rope cut in thirds, steer to the board that counts the pieces)."
+    },
+    "11": {
+      "score": 3,
+      "why": "Credit: each level is its lesson's skill; each lesson's head-on mistake is a channel (W5 bottoms added on all 20 picks, W6 'half of 8 is 16' on the (d) ropes, W7 4 ÷ 1/3 = 4/3 on 31 ropes); the same slip twice opens 'Show me how' with that slip's teaching (help.js TEACH W5-W7). Gaps: (a) W5's miss lines and help say 'Rename' (64 wrong-channel lines, help.js W5 steps and teaching), a word ufr6 never shows a boy (it says 'Make the bottoms the same', 'Change both to the bottom you see'); (b) the 'How to do it' card is the same for every rope (how-1366x768: 'Steer to 1/4 ÷ 3', a bare 0-2 rope with no place lit, fixed examples; the card covers half the question), and W5's steps say 'Find a bottom both fractions can have' without ufr6's how ('Count by each bottom. The first number in both lists is the bottom.'); (c) right lines stop short: W5 'Steer to 1/2 + 2/3' right line is '1/2 is 3/6. 2/3 is 4/6. 3 + 4 = 7.' with no '7/6 = 1 1/6', and '1/2 is 2/4.  2 + 1 = 3.' never says 3/4; (d) W6 never uses mfr6's 'tops only' mistake (Eli's 8/5): the 'bottoms' candidates are always crowded out by two 'add' channels (0 of 41 items).",
+      "change": "Write W5's lines in ufr6's words ('1/3 is 2/6. Change it too.', 'Make both sixths first: 3/6 and 4/6.'); end every right line with the answer (' = 7/6 = 1 1/6.', ' 3/4.'); build the 'How to do it' example from the rope on screen and put ufr6's count-by line in W5's steps; in W6 picks put the tops-only board (T over b or d) before the second 'add' board."
+    }
+  },
+  "pairs": {
+    "ufr6-W5": {
+      "score": 3,
+      "why": "61 items, all right. ufr6's head-on mistake (add the bottoms, 1/2 + 1/3 = 2/5) is a board on every pick and a channel on the spot ropes where it lands on a mark; 'renamed only one' (Eli in ufr6's Who's right) on most ropes; take away and a mixed number plus a fraction as in ufr6. Weak: the miss lines use 'Rename', not the lesson's words; the mixed-number 'whole' channels (2 5/6 for 1 1/2 + 1/3: one whole too many) are not a slip a boy makes, and their line says 'parts' where ufr6 says 'pieces'; items 12 and 30 (1/2 − 1/6, 1/2 − 3/10) give both wrong channels the same 'Count again' line, and 3/6 there is 'did not take away', not a count slip; ufr6's 'find the bottom' step is never needed (the rope is already cut in it); right lines for sums past 1 stop at '3 + 4 = 7.'",
+      "change": "'Rename' to ufr6's 'Change it too' / 'Make the bottoms the same'; replace the extra-whole channel with 'forgot the whole' (5/6 for 1 1/2 + 1/3, line 'Add the 1 whole too.'); give the 1/2 channel on take-away ropes its own line ('That is 1/2. Take 1/6 away.'); end right lines with the answer."
+    },
+    "mfr6-W6": {
+      "score": 2,
+      "why": "41 items, all right answers right, but item 37 (3/4 × 4) shows a broken board '5 0.33333333333333304/1' to the boy: a must-fix. mfr6's head-on mistake ('1/2 × 8 = 16: he did 8 × 2') is a board on all 8 (d) ropes, the add-tops-and-bottoms mistake on every (a)/(b) rope, and 'the bottom times 1 stays 4' meets the times-the-top-and-bottom slip on the whole-number ropes. Not met: Eli's 'multiplied the tops only' (in mfr6's Who's right) is in the bank but never reaches a rope (0 of 41). Weak: the second 'bigger' board w + 1 (9 for 1/2 × 8) is not a slip anyone makes, and four (d) items (33, 34, 37, 38) give both boards the same line; 'Times a part makes it smaller' is not mfr6's wording ('1/2 is less than 1, so the answer is less than 8').",
+      "change": "Fix item 37 (no non-whole tops; build the 'did w × b' board as a fraction or skip it). Put the tops-only board before the second 'add' board in (b). Replace w + 1 with mfr6's 'same' (8) or 'added 1/2 + 8'; write the line in mfr6's words: '1/2 is less than 1. So the answer is less than 8.'"
+    },
+    "dfr6-W7": {
+      "score": 3,
+      "why": "37 items, all right. dfr6's head-on mistake (4 ÷ 1/3 = 4/3, did not flip) is a channel on 31 ropes with 'That is times 1/3. Flip it: 4 × 3.' in the lesson's words; flip-then-multiply lines match dfr6 ('Flip the 3 ... Change ÷ to ×'). Weak: the other channels are mostly not dfr6's mistakes: 'add' (7 for 4 ÷ 1/3, 1/5 for 1/2 ÷ 3) on 29 ropes and 'count' (2/6, 3/12) on 12 spot ropes; dfr6's 'flipped the wrong one' (b/1 × w, or 1/w × b) shows only twice; on 1/2 ÷ 2 the 'count' channel 2/4 is the start number (did not divide) with the line '1/2 × 1/2 = 1/4.'; the w ÷ 1/b spot ropes only ask him to find a labelled whole number.",
+      "change": "Use dfr6's own decoys: for 1/b ÷ w, 'flipped the first' (b × w, on a longer rope or a pick) and 'did not divide' (1/b, line 'Sharing makes each part smaller.'); for w ÷ 1/b, 'flipped the whole' (b/w, 'Flip only 1/3.') and 'one whole only' (b, 'Each whole has 3 thirds. 4 wholes: 4 × 3.') in place of w + b."
+    }
+  },
+  "focus_checklist": [
+    {
+      "item": "Focus training only in the game half, on a skill the lesson taught.",
+      "kept": true,
+      "why": "W5-W7 practise ufr6, mfr6, dfr6 only, with their numbers (bottoms up to 12, unit-fraction division as in dfr6)."
+    },
+    {
+      "item": "Every catch and every skip is a real answer; the look-alikes are the skill's real mistakes.",
+      "kept": false,
+      "why": "The head-on mistakes are there, but many second channels are not real slips: W5 extra-whole channels, W6 'w + 1', W7 'add' (29) and 'count' (12); and W6 item 37 shows a broken board."
+    },
+    {
+      "item": "Pressure adjusts every few answers; the skill never moves inside the game; repeated misses lead to 'How to do it'.",
+      "kept": true,
+      "why": "pressure() every 3 ropes after a steady start; skill fixed per level; the same slip twice opens 'Show me how' (w5 m3)."
+    },
+    {
+      "item": "Session about 15 to 20 minutes and ends on its own.",
+      "kept": true,
+      "why": "DAY_RUNS = 5, unchanged."
+    },
+    {
+      "item": "Steering and speed can be turned off.",
+      "kept": true,
+      "why": "Calm water turns off speed-up, crates and the gorge."
+    },
+    {
+      "item": "No ADHD or health words anywhere.",
+      "kept": true,
+      "why": "None in v2/app/games/river."
+    },
+    {
+      "item": "Measure what matters: right answers and which look-alikes caught him.",
+      "kept": false,
+      "why": "P.slips still only in this browser's localStorage (game.js line 262); a teacher cannot see it. Unchanged since review 5."
+    }
+  ],
+  "wrong_answers": [
+    "No right answer is wrong. My checker (scratchpad r7/check.js) parsed every W5-W7 prompt, worked out its value and compared it with the right channel for all 139 items (W5 61, W6 41, W7 37): every right channel matches, no wrong channel has the right value, every channel is on its rope, judge() returns ok for the right key and the item's own line for each wrong key.",
+    "Broken board: W6 item 37 'Steer to 3/4 × 4.' (pick): one wrong board is N(16/3, 1) and shows '5 0.33333333333333304/1'. Must be fixed before it goes live.",
+    "Every wrong-choice line is 10 words or fewer.",
+    "Same line for both wrong channels in 6 items: W5 12, 30 ('Count again: ...'), W6 33, 34, 37, 38 ('Times a part makes it smaller: ...').",
+    "Not real slips: W5 mixed-number 'whole' channels one whole too many (2 5/6 for 1 1/2 + 1/3); W6 (d) w + 1 (9 for 1/2 × 8); W7 'add' w + b (7 for 4 ÷ 1/3) and 1/(b + w) (1/5 for 1/2 ÷ 3); W7 'count' 2/D and 3/D; W7 item 0, the 2/4 channel for 1/2 ÷ 2 is the start number with a count line.",
+    "Lesson mistakes missing: mfr6 'tops only' (0 of 41 W6 items); dfr6 'flipped the wrong one' (2 of 37 W7 items, b/w only)."
+  ],
+  "words": [
+    "W5 wrong lines: 'Rename it too.' (64 times) and 'Rename first: 3/6 and 4/6.'; help.js W5: 'Rename each fraction to that bottom.', 'Rename BOTH fractions'. 'Rename' is a method name ufr6 never shows a boy; it says 'Make the bottoms the same' and 'Change both to the bottom you see'.",
+    "W6 'Times a part makes it smaller' (lines and help.js): 'a part' does not say what it means; mfr6 says '1/2 is less than 1, so the answer is less than 8' and 'Times less than 1 makes it less.'",
+    "W5 'Keep the 1 whole. Add the parts.' and help 'Keep the wholes. Add the parts.': ufr6 says 'Wholes with wholes. Pieces with the same bottom.' Use 'pieces'.",
+    "help.js 'W5:count': 'Then add the new tops again, slowly.' also shows on take-away ropes; say 'add or take away'.",
+    "W5 right lines end on a number that is not the answer ('1/2 is 2/4.  2 + 1 = 3.' with a double space; '3 + 4 = 7.' for 1 1/6).",
+    "Plain and in the lessons' words: 'Steer to 1/3 ÷ 2.', 'That is times 2. Flip 2 to 1/2.', 'Times, not plus: 2 × 1 = 2.', 'Do not add the bottoms. Make them the same.', 'Flip 1/3 to 3. Then multiply: 4 × 3.', '12 thirds fit in 4.', 'New job: carry wood for the new aron.', 'Twin rope! The same place, another name.'",
+    "Screens say 'you'; money only from the stage, marked 'preview'; no ADHD or health words."
+  ],
+  "screens_looked_at": [
+    "1366x768 w5 a, g0, m0, m2, m3: Reb Shimon's chapter line over rope 1; mist boards 3/6 | 2/6 | 2/9 for 1/3 + 1/6; miss on 2/6 ('1/3 is 2/6. Rename it too.'), three arches touching between 0 and 1/2, labels only 0 and 1; a review rope 0.53 with its own miss; the same slip twice gives 'Show me how' with the question still up.",
+    "390x844 w6phone g1, m0, p3: mist boards in one strip, big and readable (3/7 | 3/12 | 2/12); the miss 'Times, not plus: 2 × 1 = 2.' with four lantern posts touching near 0; p3: the 0 board and green 1/10 cut at the left edge, the third board (2/7) behind the question card.",
+    "1366x768 w7 g0, p0, g5, g6, g9, p9: red evening light, houses and eagle; 1/3 ÷ 2 on a 0-2 sixths rope with all channels left of 1; the twin rope (1/2 ÷ 3, gold, the men cheering); mist boards 1/7 | 2/5 | 1/10; the gorge (g9, p9: 3 ÷ 1/2 on a 0-12 rope, rock walls both sides, lanterns over the 6 and 10 boards).",
+    "1366x768 how: 'How to do it' on 'Steer to 1/4 ÷ 3': a bare 0-2 rope, fixed steps and two examples; the card covers the lower half of the question.",
+    "Code read: bank.js W5-W7 (all items via my checker), help.js STEPS and TEACH for W5-W7, game.js intro/payoff lines, MOOD, cargo, rapids and boss, twin, slips; world.js moods c5-c7, places reuse, wood cargo, gorge."
+  ]
+}

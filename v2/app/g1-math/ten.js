@@ -11,7 +11,7 @@
   var R = G1M.rnd, BG = G1M.big, Y = YARD;
   var $ = function (s) { return document.querySelector(s); }, $$ = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
   var PIC = { end: '/pics/g1-sukkah-p5.webp', endAlt: 'Shmuli and Eli lean on their hands at the table and look happily out at the rain' };
-  var CRATE = Y.tray(10, 12, 64, 7.4, 13), GRASS = Y.row(9, 52, 84, 5), UNDER = Y.trayBox(12, 64, 7.4, 13, 'The crate: 10', 6.4);
+  var CRATE = Y.tray(10, 12, 64, 7.4, 13), GRASS = Y.row(9, 52, 84, 5), UNDER = Y.trayBox(12, 64, 7.4, 13, 'The crate: 10', 6.4, Y.CRATE);
   var W = function (a, b) { var g = 10 - a; return a + ' needs ' + g + ' to make 10. ' + b + ' is ' + g + ' and ' + (b - g) + '. 10 + ' + (b - g) + ' = <b>' + (a + b) + '</b>.'; };
   /* draw: crate with c pumpkins, w waiting on the grass */
   var yard = function (c, w, tap) { var h = UNDER, i;
@@ -89,5 +89,5 @@
       PV.ask(sc, Y.hop(a, b, a + ' + ' + b + '. Eli is on ' + a + '. Hop ' + b + '.', null, W(a, b)), 'learn', g.back);
     });
   };
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, scene: Y.SCENE, reteach: reteach, id: 'g1-ten', skill: 'I can make a ten to add.', builds: 'Level 1, Lesson 9: doubles and doubles + 1', game: { game: 'sky-bridges', skill: 'MATH.OPS.L02.05' }, grower: { label: 'Pumpkins', slots: 24 }, screens: S }); });
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, scene: Y.SCENE, reteach: reteach, id: 'g1-ten', skill: 'I can make a ten to add.', builds: 'Level 1, Lesson 9: doubles and doubles + 1', game: { game: 'sky-bridges', skill: 'MATH.OPS.L02.05', lv: 'A3,A5' }, grower: { label: 'Pumpkins', slots: 24 }, screens: S }); });
 })();

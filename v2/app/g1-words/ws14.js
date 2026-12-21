@@ -3,7 +3,7 @@
    my fly cry dry sky try high night light right might tight. Our own sentences (6 words or fewer). Left out: hi (high), by (buy, bye).
    Builds on: Unit 13 (more than one spelling of a long vowel) and Unit 10 (i_e). Engine: l1-unit.js (pattern mode; igh is one tile). */
 L1U({
-id: 'g1-ws14', skill: 'I can read and spell long i words with y and igh.', builds: 'Long o (boat, snow)',
+id: 'g1-ws14', scene: 'sukkah', skill: 'I can read and spell long i words with y and igh.', builds: 'Long o (boat, snow)',
 game: { game: 'snowline', skill: 'WS.G1.U14' },
 v: 'i', known: ['a', 'i', 'o', 'e', 'u'],
 words: ['my', 'fly', 'cry', 'dry', 'sky', 'try', 'high', 'night', 'light', 'right', 'might', 'tight'],
@@ -13,7 +13,7 @@ SENT: {
  light: 'Shut off the ___.', right: 'That is ___!', might: 'It ___ snow.', tight: 'My hat is ___.'
 },
 pat: { test: /igh|^[^aeiou]+y$/, isLong: /igh|y$|i[^aeiou]e$/, ls: ['short i, like pin', 'long i, like kite'],
- sort: [['long i, like kite', ['kite', 'pipe', 'ice', 'bike', 'spider', 'light']], ['short i, like pin', ['pin', 'fish', 'chicks', 'ink']]],
+ sort: [['long i, like kite', ['kite', 'pipe', 'ice', 'bike', 'spider', 'light']], ['short i, like pin', ['pin', 'fish', 'milk', 'ink']]],
  findSay: 'Tap the pictures with long i.', sortSay: 'Sort: long i or short i?',
  near: ['t', 'n', 'l', 'r', 'f', 's', 'k', 'd'],
  other: ['pin', 'kit', 'hid', 'rid', 'fin', 'bit', 'dim', 'rip'],

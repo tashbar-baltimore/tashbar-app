@@ -4,7 +4,7 @@
    most often the sound in moon (moon, food, pool), and in some words the sound in book (book, look, good, foot). Not every oo word
    says one of them (door, floor: not in Level 1). Builds on: Unit 16, ou ow oi oy. Engine: l1-unit.js (pattern mode, team oo). */
 L1U({
-id: 'g1-ws16b', skill: 'I can read and spell words with oo.', builds: 'ou, ow, oi and oy (cow, coin)',
+id: 'g1-ws16b', scene: 'tooth', skill: 'I can read and spell words with oo.', builds: 'ou, ow, oi and oy (cow, coin)',
 game: { game: 'snowline', skill: 'WS.G1.U16B' },
 v: '', known: ['a', 'i', 'o', 'e', 'u'], teams: ['oo'],
 words: ['moon', 'spoon', 'room', 'food', 'pool', 'tooth', 'boot', 'zoo', 'book', 'look', 'good', 'foot'],
