@@ -67,3 +67,9 @@ hide, so he multiplies instead of adding on; a miss puts the right number in the
 ## How to check
 - `node v2/tests/cable-car.js` · `node -e "require('./v2/tests/half.js')().then(r=>console.log(r.fails))"` · `node docs/v2-all/program/game-mistakes.js cable-car -v`
 - Look: `V2_OUT=/tmp/x node v2/build.js`, serve it, open /games/cable-car/index.html?skill=MATH.MEAS.L04.07&lv=T1,T2,T3&from=lesson at 1366x768 and 390x844.
+
+## 2026-12-21 06:30 UTC: rev2 items 3 and 4 done
+- 3 suspense: in every stop's last 3 jobs "The car is coming!" (banner once), the stronger music, the light pulses, a red tag "The car: N more" in the trail, and a cable car comes in on the cable one step a right answer (`--cc-q`; the finale keeps the whole-level car). No timer. Looked at 1366 and 390.
+- 4 story: each stop's times fit its time of day (Peak 8-11, Treehouses 9-12, Lake 12-2; the finale's doors before 6:45, tested).
+- 06:45: 6 (the boys jump on a right answer) and 7 (the Rebbe breathes while he waits) DONE.
+- NEXT: rev2 items 5, 8-10 (units/compare act on the scene, a surprise every two stops, souvenir per stop on the map, Rebbe voice lines), then fresh review rev3.

@@ -25,7 +25,7 @@ sortSay: 'Sort by soft c, ge or dge.', sortHint: 'Does c say /s/? Is it a short 
 /* THE SCENE (WS4, order WS4-1 #13, arrived 2026-12-21): the Purim play stage. He puts each word on the costume tag of its spelling and writes each word on the bridge. What grows: the pictures of the words come in. */
 scene: { pic: '/pics/ws4-sc-purim-stage.webp', alt: 'A Purim play stage: two boys peek from the curtain at four costumes with blank tags and a crown',
  places: [ { x: 26.4, y: 46, w: 9, h: 22 }, { x: 36, y: 46, w: 9, h: 22 }, { x: 45.3, y: 46, w: 9, h: 22 } ],
- at: { x: 79, y: 44, w: 32 },
+ at: { x: 79, y: 44, w: 36 },
  grows: { pieces: ['/pics/ws-w-cage.webp', '/pics/ws-w-badge.webp', '/pics/ws-w-wedge.webp', '/pics/ws-w-bridge.webp'], size: 7, n: 10, path: [[20, 96], [58, 96], 0] } },
 today: 'c can say /s/. g can say /j/.',
 guide: '/pics/core-c45-avrumi-guide.webp',
