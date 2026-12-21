@@ -11,7 +11,7 @@
     add: function (p) { p = p || pair(10000, 99999); return { kind: 'col', op: '+', a: p[0], b: p[1], n: p[0] + p[1], say: 'Add in columns.', short: F(p[0]) + ' + ' + F(p[1]), why: F(p[0]) + ' + ' + F(p[1]) + ' = <b>' + F(p[0] + p[1]) + '</b>.' }; },
     big: function () { return I.add(pair(100000, 499999, 3)); },
     mixlen: function () { var a = R(100000, 899999), b; for (;;) { b = R(10000, 99999); if (a + b <= 999999 && carries(a, b) >= 2) break; } return I.add([a, b]); },
-    est: function () { var p = pair(10000, 99999), r = function (x) { return Math.round(x / 1000) * 1000; }, e = r(p[0]) + r(p[1]), o = [e, e + 10000, e - 10000].map(F);
+    est: function () { var p = pair(10000, 99999), r = function (x) { return Math.round(x / 1000) * 1000; }, e = r(p[0]) + r(p[1]), o = [e].concat(G4.near(e, 10000)).map(F);
       return G4.shuf({ kind: 'pick', say: 'About how much? Round to thousands.', show: B(F(p[0]) + ' + ' + F(p[1])), opts: o, right: 0, n: F(e), short: 'about ' + F(p[0]) + ' + ' + F(p[1]),
         why: F(p[0]) + ' is about ' + F(r(p[0])) + '. ' + F(p[1]) + ' is about ' + F(r(p[1])) + '. About <b>' + F(e) + '</b>.' }); },
     sense: function () { var p = pair(10000, 99999), s = p[0] + p[1], bad = s + PV.pick([9000, -9000, 90000, -9000]), sh = R(0, 2) === 0, shown = sh ? s : bad, r = function (x) { return Math.round(x / 1000) * 1000; }, e = r(p[0]) + r(p[1]);
