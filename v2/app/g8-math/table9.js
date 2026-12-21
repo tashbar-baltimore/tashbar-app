@@ -10,8 +10,9 @@
    Two-right test (PROMPT-V6 section 4): totals are 10, 20, 25 or 50 so every percent is whole; the link pick uses rows whose zoo
    percents are equal or 25 points or more apart, so one choice is right; every key is worked from the table's cells (one unknown,
    solved from the rows and columns) by docs/v2-all/program/l8-checks/chkl8e.js.
-   Mistake met head-on: dividing by the wrong total (the column, not the row). Big moment: the rebbe's trip table, five steps.
-   Who's right? turn: Dovid (data9 Avrumi). Oops: Yehuda. */
+   Mistake met head-on: dividing by the wrong total (the column, not the row).
+   Lesson shape TEACH-PRACTICE-DEEPEN 1b (a game follows): no big moment, oops or mixed review.
+   Who's right? turn: Dovid (data9 Avrumi). */
 (function () {
   var lastR = {}, R = function (a, b) { var v, k = a + ',' + b; do { v = PV.rnd(a, b); } while (b > a && v === lastR[k]); lastR[k] = v; return v; }, B = G4.big;
   var PIC = { scene: '/pics/m2-site-bg.webp', alt: 'A sunny building site beside a brick shul: the first walls of a new hall, bricks, boards and a cement mixer',

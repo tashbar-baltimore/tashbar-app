@@ -46,7 +46,7 @@
     if (o.timeline !== false) { h += '<div style="position:absolute;left:' + TX(0.5) + '%;width:' + (TX(5) - TX(0.5)) + '%;top:89.4%;height:1.2%;background:#5a3308;border-radius:4px;pointer-events:none"></div>';
       TL.forEach(function (t) { var whole = t % 1 === 0, cls = 'pv-tlb' + (whole ? '' : ' hf') + (o.at === t ? ' on' : '');
         h += o.tap ? '<button class="' + cls + '" data-tl="' + t + '" aria-label="' + yrsH(t) + '" style="left:' + TX(t) + '%">' + half(t) + '</button>' : '<div class="' + cls + '" style="left:' + TX(t) + '%">' + half(t) + '</div>'; });
-      h += lab(50, 82.5, 'years'); }
+      h += lab(TX(0.5), 82, 'years'); }
     var e = $('#pvspots'); if (e) e.innerHTML = h; };
   /* an account whose one-year interest is k stacks of $d (2 to 6 stacks); even: the half year is whole dollars too */
   var DS = [5, 10, 20, 50];
@@ -185,6 +185,6 @@
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['One year first. Then goal ÷ one year.', false]; PV.ask(sc, I.goal(), 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
   G4.checkScreen(S, checkSet, bx);
-  G4.done(S, { say: '<em>I = P × r × t</em>. Total = P + I.', pic: PIC.scene, alt: PIC.alt, title: 'Moshe\'s savings', home: 'Ask a parent what rate a bank pays on savings.' }, bx);
+  G4.done(S, { say: '<em>I = P × r × t</em>. Total = P + I.', pic: PIC.scene, alt: PIC.alt, title: 'Moshe\'s savings', home: 'Ask a parent what percent a year a bank pays on savings.' }, bx);
   window.addEventListener('DOMContentLoaded', function () { PV.run({ scene: { pic: PIC.bank, alt: PIC.bankAlt, work: true }, game: { game: 'sky-bridges', skill: 'MATH.ALG.L08.06', lv: 'SI' }, shufPicks: true, id: 'g7-int8', skill: 'I can find simple interest.', builds: 'Level 7: percent of change', grower: { label: 'Coins', slots: 24 }, screens: S }); });
 })();

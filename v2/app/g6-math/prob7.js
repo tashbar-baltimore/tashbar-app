@@ -206,9 +206,9 @@
       { draw: function () { spinLine({ parts: ['green', 'red', 'blue', 'yellow'], at: 1 }); }, line: 'Spin it 40 times.' },
       { draw: function () { spinLine({ parts: ['green', 'red', 'blue', 'yellow'], at: 1 }); }, line: '40 ÷ 4 = 10. About 10 greens. Not always 10!' }]);
   } });
-  S.push({ id: 'we5', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Spins ÷ all the parts × the winning parts.', true]; PV.ask(sc, I.expect(), 'learn', PV.go); } });
+  S.push({ id: 'we5', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Find the chance first. Then spins × the chance.', true]; PV.ask(sc, I.expect(), 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
   G4.checkScreen(S, checkSet, bx);
   G4.done(S, { say: 'Chance: <em>winners</em> ÷ all. Two at once: multiply.', pic: PIC.tickets, alt: PIC.ticketsAlt, title: 'The games booth', home: 'Toss a coin 20 times. Count the heads. Is it about 10?' }, bx);
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ scene: { pic: PIC.scene, alt: PIC.alt, work: true }, game: { game: 'sky-bridges', skill: 'MATH.STAT.L08.02', lv: 'CH' }, shufPicks: true, id: 'g6-prob7', skill: 'I can find the chance of an event, and count the outcomes of two events.', builds: 'Level 6: fractions, decimals and percents', grower: { label: 'Tickets', slots: 24 }, screens: S }); });
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ scene: { pic: PIC.scene, alt: PIC.alt, work: true }, game: { game: 'sky-bridges', skill: 'MATH.STAT.L08.02', lv: 'CH' }, shufPicks: true, id: 'g6-prob7', skill: 'I can find the chance of a pick, and count the pairs for two dreidels.', builds: 'Level 6: fractions, decimals and percents', grower: { label: 'Tickets', slots: 24 }, screens: S }); });
 })();
