@@ -21,12 +21,14 @@ export function makeDemo(app) {
   const GAMES = {yard:"The Builders' Yard", 'sky-bridges':'The Sky Bridges', snowline:'Snowline', 'case-files':'The Case Files', bakery:'The Bakery', market:'Market Street'};
   const SUBJ = {math:'MATH', 'word study and spelling':'WORDS', grammar:'GRAMMAR', 'reading comprehension':'READING'};
   const classes = [{id:'c1', name:'5th grade Math', teacher:'Preview Rebbe'}, {id:'c2', name:'5th grade Reading', teacher:'Preview Rebbe'}];
-  const used = ['7777', '5555', '2222', '1111', '6666', '3333', '4444'], boys = [], log = [];
+  const used = ['7777', '5555', '2222', '1111', '6666', '3333', '4444'], boys = [], log = [], work = [];   /* work: given 2.0 lessons (LIVE1, src/V2Boys.js v2bGive) */
   const who = () => { const a = app.adult; return a ? {kind:a.kind, name:a.name, id: a.kind === 'parent' ? 'PP1' : 'PS1'} : null; };
   const mine = (w, b) => w && (w.kind === 'staff' || b.parent === w.id);
   const card = async (b, withLog) => { const L = await lad();
    return {id:b.id, name:b.first + ' ' + b.li + '.', grade:b.grade, gradeName:gw(b.grade), classes:b.classes, by:b.by, levels:L.map(S => ({key:S.key, subject:S.name, k:b.levels[S.key], words:words(S, b.levels[S.key])})),
-    log: withLog ? log.filter(x => x.id === b.id).slice().reverse() : undefined}; };
+    log: withLog ? log.filter(x => x.id === b.id).slice().reverse() : undefined, work: withLog ? work.filter(w => w.boyId === b.id && w.active).map(wout) : undefined}; };
+  const wout = w => ({id:w.id, boyId:w.boyId, boy:w.boy, lesson:w.lesson, title:w.title, subject:w.subject, due:w.due, givenAt:w.givenAt, givenBy:w.givenBy, opened:w.opened, done:w.done, right:w.right, of:w.of, state: w.done ? 'done' : w.opened ? 'started' : 'given'});
+  const wlog = (b, w, ev, by, byKind) => log.push({id:b.id, at:Date.now(), subject:'', from:'', to:w ? w.title : '', why:ev, by, byKind, work:true});
   const seed = (async () => { const L = await lad(), at = g => k => (L.find(S => S.key === k).rungs.find(r => r.g === g) || {}).k;
    boys.push({id:'V2B0001', first:'Preview', li:'N', grade:2, code:'8888', parent:'', classes:[], by:'Preview Rebbe', done:[],
     levels:{MATH:'/g2-math/pv1.html', WORDS:at(2)('WORDS'), GRAMMAR:at(2)('GRAMMAR'), READING:at(2)('READING')}});
@@ -59,14 +61,32 @@ export function makeDemo(app) {
     v2bSetLevel: async (t, id, key, k) => { const w = who(); if (!w || w.kind !== 'staff') throw new Error('Only a teacher can do that.'); if (!k) throw new Error('Pick his new level.');
      const b = boys.find(x => x.id === id), S = (await lad()).find(x => x.key === key); const from = b.levels[key]; if (from !== k) { b.levels[key] = k; log.push({id, at:Date.now(), subject:key, from:words(S, from), to:words(S, k), why:'teacher change', by:w.name, byKind:'staff'}); }
      return {ok:true, boy: await card(b, true)}; },
+    v2bGive: async (t, ids, lessons, due) => { const w = who(); if (!w || w.kind !== 'staff') throw new Error('Only a teacher can do that.'); if (!(ids || []).length) throw new Error('Pick at least one student.'); if (!(lessons || []).length) throw new Error('Pick at least one lesson.');
+     const A = await appr(); let given = 0, skipped = 0; const out = [];
+     ids.forEach(bid => { const b = boys.find(x => x.id === bid); if (!b) throw new Error('That student is not on the list.');
+      lessons.forEach(lid => { const l = A.find(x => x.id === lid); if (!l) throw new Error('That lesson is not approved for 2.0 yet.');
+       if (work.some(x => x.boyId === bid && x.lesson === lid && x.active && !x.done)) { skipped++; return; }
+       const x = {id:'V2W' + String(work.length + 1).padStart(5, '0'), boyId:bid, boy:b.first + ' ' + b.li + '.', lesson:lid, title:l.title, subject:l.subject, due:due || '', givenAt:Date.now(), givenBy:w.name, opened:null, done:null, right:null, of:null, active:true};
+       work.push(x); out.push(x.id); given++; wlog(b, x, 'given', w.name, 'staff'); }); });
+     return {ok:true, given, skipped, ids:out}; },
+    v2bTakeBack: async (t, id) => { const w = who(), x = work.find(y => y.id === id && y.active); if (!w || w.kind !== 'staff') throw new Error('Only a teacher can do that.'); if (!x) throw new Error('That work is not on the list.'); if (x.done) throw new Error('It is already done, so it stays.');
+     x.active = false; wlog(boys.find(b => b.id === x.boyId), x, 'taken back', w.name, 'staff'); return {ok:true}; },
+    v2bProgress: async () => { const w = who(); await seed; const W = work.filter(x => x.active && mine(w, boys.find(b => b.id === x.boyId))).map(wout).sort((a, b) => (a.done ? 1 : 0) - (b.done ? 1 : 0) || (b.done || b.opened || b.givenAt) - (a.done || a.opened || a.givenAt));
+     return {kind:w && w.kind, work:W, counts:{given:W.filter(x => x.state === 'given').length, started:W.filter(x => x.state === 'started').length, done:W.filter(x => x.state === 'done').length}}; },
+    v2bOpened: async (kid, id) => { const b = boys.find(x => x.id === (kid && kid.sid)); if (!b) throw new Error('Please sign in with your code.');
+     const mineW = work.filter(x => x.boyId === b.id && x.lesson === id && x.active), open = mineW.filter(x => !x.done); open.forEach(x => { if (!x.opened) x.opened = Date.now(); });
+     const x = open[0] || mineW[mineW.length - 1], l = (await appr()).find(y => y.id === id); wlog(b, x || {title: l ? l.title : id}, x && x.done ? 'opened again' : 'opened', b.first + ' ' + b.li + '.', 'kid2'); return {ok:true, given:open.length > 0}; },
     v2bClasses: async () => ({classes}),
     v2bAddToClass: async (t, id, cid) => { const b = boys.find(x => x.id === id), c = classes.find(x => x.id === cid); if (!c) throw new Error('Pick one of your classes.');
      if (!b.classes.some(x => x.id === cid)) b.classes.push({...c, by:(who() || {}).name}); return {ok:true, boy: await card(b, true)}; },
     v2bMyDay: async kid => { const b = boys.find(x => x.id === (kid && kid.sid)), L = await lad(); if (!b) throw new Error('Please sign in with your code.');
-     return {name:b.first + ' ' + b.li + '.', first:b.first, grade:b.grade, subjects: await Promise.all(L.map(async S => { const n = await next(b, S), o = {key:S.key, subject:S.name, level:words(S, b.levels[S.key])};
+     const A = await appr(), given = work.filter(w => w.boyId === b.id && w.active && !w.done).map(w => { const l = A.find(x => x.id === w.lesson); return l && {work:w.id, due:w.due, by:w.givenBy, subject:w.subject, lesson:{id:l.id, title:l.title, page:l.page}, game: l.game ? {id:l.game, name:GAMES[l.game] || l.game, rung:l.rung} : undefined}; }).filter(Boolean);
+     return {name:b.first + ' ' + b.li + '.', first:b.first, grade:b.grade, given, subjects: await Promise.all(L.map(async S => { const n = await next(b, S), o = {key:S.key, subject:S.name, level:words(S, b.levels[S.key])};
       if (n.l) { o.lesson = {id:n.l.id, title:n.l.title, page:n.l.page}; if (n.l.game) o.game = {id:n.l.game, name:GAMES[n.l.game] || n.l.game, rung:n.l.rung}; } else { o.note = n.note; if (n.off) o.off = true; } return o; }))}; },
-    v2bFinished: async (kid, id) => { const b = boys.find(x => x.id === (kid && kid.sid)), L = await lad(), A = await appr(), l = A.find(x => x.id === id); if (!b || !l) throw new Error('That lesson is not in 2.0.');
-     const S = L.find(x => x.key === SUBJ[String(l.subject).toLowerCase()]), n = await next(b, S); if (!n.l || n.l.id !== id) return {ok:true, moved:false};
+    v2bFinished: async (kid, id, right, of) => { const b = boys.find(x => x.id === (kid && kid.sid)), L = await lad(), A = await appr(), l = A.find(x => x.id === id); if (!b || !l) throw new Error('That lesson is not in 2.0.');
+     const open = work.filter(w => w.boyId === b.id && w.lesson === id && w.active && !w.done), sc = +of > 0 ? {right:Math.min(+right || 0, +of), of:+of} : {right:null, of:null};
+     open.forEach(w => { Object.assign(w, {done:Date.now()}, sc); wlog(b, w, 'finished' + (sc.of ? ' ' + sc.right + ' of ' + sc.of : ''), b.first + ' ' + b.li + '.', 'kid2'); });
+     const S = L.find(x => x.key === SUBJ[String(l.subject).toLowerCase()]), n = await next(b, S); if (!n.l || n.l.id !== id) { if (open.length && !b.done.includes(id)) b.done.push(id); return {ok:true, moved:false, work:open.length}; }
      const from = b.levels[S.key], to = (S.rungs[n.j + 1] || S.rungs[n.j]).k; b.done.push(id); b.levels[S.key] = to;
      log.push({id:b.id, at:Date.now(), subject:S.key, from:words(S, from), to:words(S, to), why:'finished ' + l.title, by:b.first + ' ' + b.li + '.', byKind:'kid2'}); return {ok:true, moved:true, level:words(S, to)}; }}};
  })();
