@@ -32,17 +32,17 @@
   /* ---- (1) the height board: y for a height in m; the places on it ---- */
   var HTS = [['Har Meron', 1200], ['Yerushalayim', 750], ['Be\'er Sheva', 260], ['the sea', 0], ['the Kinneret', -210], ['the Yam HaMelach', -430]];
   var HY = function (m) { return 560 - (m + 500) / 1800 * 500; };
-  var board = function (o) { var s = '<rect x="690" y="24" width="396" height="572" rx="22" fill="rgba(255,250,235,.95)"/>', m;
-    s += '<line x1="760" y1="' + HY(-500) + '" x2="760" y2="' + HY(1300) + '" stroke="#3a2a1a" stroke-width="5"/>';
-    for (m = -500; m <= 1300; m += 100) s += '<line x1="' + (m % 500 ? 752 : 744) + '" y1="' + HY(m) + '" x2="768" y2="' + HY(m) + '" stroke="#3a2a1a" stroke-width="' + (m % 500 ? 2 : 4) + '"/>' +
-      (m % 500 ? '' : '<text x="736" y="' + (HY(m) + 9) + '" text-anchor="end" font-size="24" fill="#3a2a1a">' + M(m) + '</text>');
-    s += '<rect x="768" y="' + HY(0) + '" width="300" height="' + (HY(-500) - HY(0)) + '" fill="#4a9fd0" fill-opacity=".18"/>';
+  var board = function (o) { var s = '<rect x="540" y="20" width="546" height="580" rx="22" fill="rgba(255,250,235,.96)"/>', m;
+    s += '<line x1="640" y1="' + HY(-500) + '" x2="640" y2="' + HY(1300) + '" stroke="#3a2a1a" stroke-width="5"/>';
+    for (m = -500; m <= 1300; m += 100) s += '<line x1="' + (m % 500 ? 632 : 624) + '" y1="' + HY(m) + '" x2="648" y2="' + HY(m) + '" stroke="#3a2a1a" stroke-width="' + (m % 500 ? 2 : 4) + '"/>' +
+      (m % 500 ? '' : '<text x="616" y="' + (HY(m) + 10) + '" text-anchor="end" font-size="28" fill="#3a2a1a">' + M(m) + '</text>');
+    s += '<rect x="648" y="' + HY(0) + '" width="430" height="' + (HY(-500) - HY(0)) + '" fill="#4a9fd0" fill-opacity=".18"/>';
     HTS.forEach(function (h, i) { var y = HY(h[1]), on = o.on && o.on.indexOf(i) >= 0;
-      s += '<line x1="768" y1="' + y + '" x2="800" y2="' + y + '" stroke="' + (on ? '#e0452b' : '#3a2a1a') + '" stroke-width="4"/><text x="806" y="' + (y + 8) + '" font-size="' + (on ? 26 : 23) + '" fill="' + (on ? '#c0321a' : '#3a2a1a') + '">' + cap(h[0]) + ' ' + M(h[1]) + '</text>'; });
-    if (o.from != null && o.to != null) { var y1 = HY(HTS[o.from][1]), y2 = HY(HTS[o.to][1]), d = y2 > y1 ? 1 : -1, x = 784;
+      s += '<line x1="648" y1="' + y + '" x2="684" y2="' + y + '" stroke="' + (on ? '#e0452b' : '#3a2a1a') + '" stroke-width="4"/><text x="692" y="' + (y + 10) + '" font-size="' + (on ? 31 : 28) + '" fill="' + (on ? '#c0321a' : '#3a2a1a') + '">' + cap(h[0]) + ' ' + M(h[1]) + '</text>'; });
+    if (o.from != null && o.to != null) { var y1 = HY(HTS[o.from][1]), y2 = HY(HTS[o.to][1]), d = y2 > y1 ? 1 : -1, x = 666;
       s += '<line x1="' + x + '" y1="' + y1 + '" x2="' + x + '" y2="' + (y2 - d * 16) + '" stroke="#e0452b" stroke-width="10"/><polygon points="' + x + ',' + y2 + ' ' + (x - 13) + ',' + (y2 - d * 22) + ' ' + (x + 13) + ',' + (y2 - d * 22) + '" fill="#e0452b"/>';
       if (o.mode === 'far') s += '<line x1="' + (x - 18) + '" y1="' + y1 + '" x2="' + (x - 18) + '" y2="' + y2 + '" stroke="#1f6fb0" stroke-width="4" stroke-dasharray="8 6"/>'; }
-    if (o.note) s += '<text x="888" y="590" text-anchor="middle" font-size="26" fill="#3a2a1a">' + o.note + '</text>';
+    if (o.note) s += '<text x="813" y="590" text-anchor="middle" font-size="30" fill="#3a2a1a">' + o.note + '</text>';
     svgWrap(s, 'a board of heights from −500 m to 1,300 m'); };
   /* the act: from one place to another; mode 'change' (end − start, with its sign) or 'far' (how far apart) */
   var heightAct = function (mode) { var i, j; do { i = R(0, 5); j = R(0, 5); } while (i === j);
@@ -80,9 +80,10 @@
     s += '<circle cx="' + OX + '" cy="' + OY + '" r="9" fill="#2a1a08"/><text x="' + (OX + 12) + '" y="' + (OY - 12) + '" font-size="24" fill="#2a1a08" style="' + HALO + '">Yerushalayim</text>';
     TOWNS.forEach(function (t, k) { var on = o.hi === k, x = OX + t[1] * U, y = OY - t[2] * U;
       s += '<circle cx="' + x + '" cy="' + y + '" r="' + (on ? 13 : 8) + '" fill="' + (on ? '#e0452b' : '#2a1a08') + '" stroke="#fff" stroke-width="3"/>' +
-        (o.names === false && !on ? '' : '<text x="' + (x + (t[1] < 0 ? -14 : 14)) + '" y="' + (y - 12) + '" text-anchor="' + (t[1] < 0 ? 'end' : 'start') + '" font-size="' + (on ? 28 : 22) + '" fill="' + (on ? '#c0321a' : '#2a1a08') + '" style="' + HALO + '">' + cap(t[0]) + '</text>'); });
+        (o.names === false && !on ? '' : '<text x="' + (x + (t[1] < 0 ? -14 : 14)) + '" y="' + (t[2] < 0 ? y + 34 : y - 12) + '" text-anchor="' + (t[1] < 0 ? 'end' : 'start') + '" font-size="' + (on ? 28 : 22) + '" fill="' + (on ? '#c0321a' : '#2a1a08') + '" style="' + HALO + '">' + cap(t[0]) + '</text>'); });
     if (o.path) s += '<polyline points="' + o.path.map(function (q) { return (OX + q[0] * U) + ',' + (OY - q[1] * U); }).join(' ') + '" fill="none" stroke="#e0452b" stroke-width="8" stroke-dasharray="14 8"/>';
-    if (o.bus) s += '<image href="' + BUS + '" x="' + (OX + o.bus[0] * U - 42) + '" y="' + (OY - o.bus[1] * U - 34) + '" width="84" height="68"/>';
+    if (o.bus) { var bx = OX + o.bus[0] * U, by = OY - o.bus[1] * U;   /* a red ring on the point, the bus just above it */
+      s += '<circle cx="' + bx + '" cy="' + by + '" r="17" fill="none" stroke="#e0452b" stroke-width="7"/><image href="' + BUS + '" x="' + (bx - 70) + '" y="' + (by - 112) + '" width="140" height="100"/>'; }
     if (o.note) s += '<text x="550" y="606" text-anchor="middle" font-size="28" fill="#2a1a08" style="' + HALO + '">' + o.note + '</text>';
     svgWrap(s, 'a map of Eretz Yisroel with a grid; Yerushalayim is (0, 0)'); };
   /* the act: 'put' drives the bus to a pair; 'name' builds the pair of a lit town */
