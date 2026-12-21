@@ -98,7 +98,10 @@ cargo: wood for the new aron; How to do it + per-mistake teaching). NOT yet revi
    2026-12-21 later: the rest of rev9's asks done: W0 money swap ($5.02 for $2.05; 45 cents is not $4.50); W10 "That is times." lines and a halves rope (Count the halves in 3: 3 / 0.5 = 6); W12 "0.3 is 3/10." lines, 0.16 for 1/6 is 'stop'; W15
    answers simplified (-2/4 = -1/2); W9 "4.5 has 1 place. You need 2.", "12 is too big. 4.8 / 4 is about 1.", 0.45 x 10 on a 0-5 rope;
    W14 drops "That is -9. 4 drops of 3 is -12." game-mistakes clean (767 items).
-   NEXT: screens (scratch rev12) and a fresh review (rev10) of the levels under 4: W0, W9, W10, W12, W15, W16.
+   Then: rope boards give way where a channel stands after the reveal (the pile-up), W10 picks alternate plus / 3-place slips,
+   cargo pictures smaller. Monkey ok at 1366 and 390, 0 page errors. (A student who taps "Show me how" then "Got it" goes on; the
+   scratch play.js only clicks .gk-gotit once, so its later shots repeat: not a game bug.)
+   NEXT: fresh review rev10 (running; writes docs/v2-gallery/reviews/river-rev10.json): fix everything under 4.
 
 0. Review 8 (chapters 2-4, `river-rev8.json`): ingredients 3,4,4,2,4,4,3,4,4,1,3; pairs W5 4, W6 4, W7 4, W8 3, W9 1, W10 1, W11 1, W12 1.
    The 1s came from a real bug: fit() wrote pick-rope boards with 0 places (2.5 showed as 3). FIXED: boards only at 0, middle, end,
