@@ -10,14 +10,14 @@
    Two-right test (PROMPT-V6 section 4): n is never a perfect square, so only one square fits; 'nearest' is never a tie (n is a whole
    number, and the halfway point k² + k + ½ is not); the tenth line's nearest tenth is never within 0.05 of a tie (checked from the
    item by docs/v2-all/program/l8-checks/chkl8d.js).
-   Mistake met head-on: halving (√50 between 24 and 26). Big moment: five square floors.
-   Who's right? turn: Tzvi (root9 Binyamin, real9 Yehuda; rep9 Dovid, pyth9 Avrumi). Oops: Avrumi. */
+   Mistake met head-on: halving (√50 between 24 and 26). Shape (TEACH-PRACTICE-DEEPEN 1b): a game follows, so no big moment, oops or mixed review.
+   Who's right? turn: Tzvi (root9 Binyamin, real9 Yehuda; rep9 Dovid, pyth9 Avrumi). */
 (function () {
   var lastR = {}, R = function (a, b) { var v, k = a + ',' + b; do { v = PV.rnd(a, b); } while (b > a && v === lastR[k]); lastR[k] = v; return v; }, B = G4.big;
   var PIC = { scene: '/pics/m2-site-floor-top.webp', alt: 'The bare concrete floor of the new hall seen from above',
     site: '/pics/m2-site-bg.webp', siteAlt: 'A sunny building site beside a brick shul: the first walls of a new hall, bricks, boards and a cement mixer',
     done: '/pics/m2-site-hall-done.webp', doneAlt: 'The new hall finished, with a tiled entrance, and men and boys at the door in the evening light',
-    tzvi: '/pics/core-c45-cast-tzvi.webp', avrumi: '/pics/core-c45-cast-avrumi.webp', yehuda: '/pics/core-c45-cast-yehuda.webp', dovid: '/pics/core-c45-cast-dovid.webp' };
+    tzvi: '/pics/core-c45-cast-tzvi.webp', avrumi: '/pics/core-c45-cast-avrumi.webp', binyamin: '/pics/core-c45-cast-binyamin.webp', yehuda: '/pics/core-c45-cast-yehuda.webp', dovid: '/pics/core-c45-cast-dovid.webp' };
   var TILE = '/pics/m2-cut-floor-tile.webp';
   var Bs = function (t) { var n = t.replace(/<[^>]*>/g, '').length; return B('<span style="font-size:' + (n > 22 ? '.52' : n > 16 ? '.6' : '.68') + 'em;white-space:nowrap">' + t + '</span>'); };
   var Q = '<span style="color:#e0452b">?</span>';
@@ -123,17 +123,14 @@
   /* "I do" on the floor: each step { line, r, ring, lab } shows, one after another */
   var demo = function (sc, title, G, steps) {
     PV.show(sc, STAGE.say(title) + '<ol class="demo" id="dmo"></ol>'); var k = 0; floor({ G: G, r: 0 });
-    var step = function () { if (k >= steps.length) { PV.next('Next', function () { PV.go(); }); return; } var o = steps[k++]; floor({ G: G, r: o.r, ring: o.ring, extra: o.extra, lab: o.lab });
+    var step = function () { if (k >= steps.length) { PV.next('Your turn! I will help', function () { PV.go(); }); return; } var o = steps[k++]; floor({ G: G, r: o.r, ring: o.ring, extra: o.extra, lab: o.lab });
       $('#dmo').insertAdjacentHTML('beforeend', '<li>' + o.line + '</li>'); STAGE.speak(o.line); setTimeout(step, 1700); };
     PV.next('Show me', function () { $('#nav').innerHTML = ''; step(); });
   };
   var S = [], bx = { stars: 1 };
-  S.push({ id: 'hook', sec: 'warm', label: 'Square floors', run: function (sc) {
-    PV.show(sc, STAGE.say('Tile <em>square floors</em> with Reb Yehuda!') + '<p class="hline">A room gets a square floor of tiles.</p><p class="hline">50 tiles. How long is a side?</p>');
-    PV.next('Let\'s find out');
-  } });
-  S.push({ id: 'hookb', sec: 'warm', label: 'Square floors', run: function (sc) {
-    PV.ask(sc, sqfit({ n: 50, k: 7, say: 'Lay the biggest square floor you can.', pay: 'A bit more than 7 a side!' }), 'learn', PV.go);
+  S.push({ id: 'hook', sec: 'warm', label: 'Today', run: function (sc) {
+    PV.show(sc, STAGE.say('Find a <em>square root</em>.') + '<p class="hline">A square floor of tiles: how long is a side?</p>');
+    PV.next('Let\'s start');
   } });
   S.push({ id: 'review1', sec: 'warm', label: 'Warm-up', run: function (sc) {
     PV.ask(sc, { kind: 'pad', n: 12, max: 2, say: 'Warm-up! What is the square root?', show: Bs('√144 = ' + Q), short: '√144', why: '12 × 12 = 144: <b>12</b>.' }, 'learn', PV.go);
@@ -141,56 +138,34 @@
   S.push({ id: 'review2', sec: 'warm', label: 'Warm-up', run: function (sc) {
     PV.ask(sc, { kind: 'pad', n: 81, max: 2, say: 'Warm-up! What is it?', show: Bs('9² = ' + Q), short: '9²', why: '9 × 9 = <b>81</b>.' }, 'learn', PV.go);
   } });
-  S.push({ id: 'teach1', sec: 'learn', label: 'Learn: between two', run: function (sc) {
+  S.push({ id: 'teach1', sec: 'learn', label: 'Watch me: between two', run: function (sc) {
     demo(sc, 'Find the <em>square numbers</em> below and above.', 9, [
       { line: '50 tiles. Lay the biggest square.', r: 0 },
       { line: '7 × 7 = 49 tiles. It fits!', r: 7, lab: '7 × 7 = 49' },
       { line: '8 × 8 needs 64. Too many.', r: 7, ring: true, lab: '8 × 8 = 64' },
       { line: 'So the side √50 is between 7 and 8.', r: 7, ring: true, lab: '7 < √50 < 8' }]);
   } });
-  S.push({ id: 'teach2', sec: 'learn', label: 'Learn: which is nearer?', run: function (sc) {
+  S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Try a corner. Is it too many?', false]; PV.ask(sc, I.fit(), 'learn', PV.go); } });
+  S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['Times itself, not half.', true];
+    PV.ask(sc, { kind: 'who', say: '√30 is between which two? Who\'s right?', show: Bs('√30'),
+      opts: [{ name: 'Binyamin', say: '15 and 16. Half of 30 is 15.', pic: PIC.binyamin }, { name: 'Dovid', say: '6 and 7. 6 × 6 = 36 is close.', pic: PIC.dovid }, { name: 'Tzvi', say: '5 and 6. 25 < 30 < 36.', pic: PIC.tzvi }], right: 2,
+      why: '5 × 5 = 25 and 6 × 6 = 36: <b>5 and 6</b>. Binyamin halved it. 36 is past 30, so Dovid is too high.', pay: 'Tzvi is right!' }, 'learn', PV.go);
+  } });
+  S.push({ id: 'teach2', sec: 'learn', label: 'Watch me: which is nearer?', run: function (sc) {
     demo(sc, 'Which square is <em>nearer</em>?', 9, [
       { line: '50 is 1 more than 49.', r: 7, ring: true, extra: 1, lab: '50 − 49 = 1' },
       { line: '50 is 14 less than 64.', r: 7, ring: true, extra: 1, lab: '64 − 50 = 14' },
       { line: '49 is nearer. So √50 is nearer 7.', r: 7, ring: true, extra: 1, lab: '√50 is nearer 7' }]);
   } });
-  S.push({ id: 'teach3', sec: 'learn', label: 'Learn: to a tenth', run: function (sc) {
+  S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Left over, or still empty: which is less?', true]; PV.ask(sc, I.near(), 'learn', PV.go); } });
+  S.push({ id: 'teach3', sec: 'learn', label: 'Watch me: to a tenth', run: function (sc) {
     G4.worked(sc, 'Get closer: try a <em>tenth</em>.', [Bs('√20: between 4 and 5'), Bs('4.5 × 4.5 = 20.25'), Bs('4.4 × 4.4 = 19.36'), Bs('√20 ≈ 4.5')],
       ['16 < 20 < 25.', '4.5 makes 20.25. Just 0.25 over.', '4.4 makes 19.36. 0.64 under: further.', 'So √20 is about 4.5.'], 'Times the tenth by itself to check.');
   } });
-  S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Try a corner. Is it too many?', false]; PV.ask(sc, I.fit(), 'learn', PV.go); } });
-  S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['Times itself, not half.', true];
-    PV.ask(sc, { kind: 'who', say: '√30 is between which two? Who\'s right?', show: Bs('√30'),
-      opts: [{ name: 'Yehuda', say: '15 and 16. Half of 30 is 15.', pic: PIC.yehuda }, { name: 'Dovid', say: '6 and 7. 6 × 6 = 36 is close.', pic: PIC.dovid }, { name: 'Tzvi', say: '5 and 6. 25 < 30 < 36.', pic: PIC.tzvi }], right: 2,
-      why: '5 × 5 = 25 and 6 × 6 = 36: <b>5 and 6</b>. Yehuda halved it. 36 is past 30, so Dovid is too high.', pay: 'Tzvi is right!' }, 'learn', PV.go);
-  } });
-  S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Left over, or still empty: which is less?', true]; PV.ask(sc, I.near(), 'learn', PV.go); } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Over or under? Move a tenth.', true]; PV.ask(sc, I.tenth(), 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
   /* five rooms: lay the biggest square, then the nearest whole tile */
   var ROOMS = [[30, 5], [60, 7], [90, 9], [22, 4], [70, 8]], bi = 0, bst = 0;
-  S.push({ id: 'big', sec: 'build', label: 'Five square floors', run: function bigRun(sc) {
-    var o = ROOMS[bi], n = o[0], k = o[1], near = n - k * k < (k + 1) * (k + 1) - n ? k : k + 1, hd = G4.bigHead(PIC.site, PIC.siteAlt, 'Five rooms. Five square floors.'); window.__big = { ask: true }; STAGE.item();
-    if (!bst) { PV.ask(sc, sqfit({ n: n, k: k, say: 'Room ' + (bi + 1) + ': lay the biggest square.', who: 'Room ' + (bi + 1) }), 'learn', function (ok) { if (ok) bst = 1; bigRun(sc); }, hd); return; }
-    PV.ask(sc, sqnear({ n: n, k: k, near: near, say: 'Room ' + (bi + 1) + ': which square is nearer?' }),
-      'learn', function (ok) { if (!ok) { bigRun(sc); return; } PV.log.product.push({ who: 'Room ' + (bi + 1) + ' (' + n + ' tiles)', slip: 'side about ' + near }); bi++; bst = 0; if (bi < ROOMS.length) bigRun(sc); else PV.go(); }, hd);
-  } });
-  S.push({ id: 'oops', sec: 'build', label: 'What went wrong?', run: function (sc) {
-    PV.ask(sc, G4.shuf({ kind: 'pick', say: 'What went wrong here?', show: G4.oopsShow(PIC.avrumi, 'Avrumi', '√50 is between 24 and 26 ?'),
-      opts: ['He halved 50. Find the squares: 49 and 64.', 'He should double 50 to 100 and use 10.', 'Nothing. 25 is half of 50, so it is right.'], right: 0, n: 'halved',
-      why: '25 × 25 = 625, far past 50. A root times itself makes the number.', pay: 'Squares, not halves!' }), 'learn', function () {
-      PV.ask(sc, { kind: 'pad', n: 7, max: 2, say: 'Fix it. Which number goes in the box?', show: Bs(Q + ' < √50 < 8'), short: 'fix', why: '49 < 50: <b>7</b>.' }, 'learn', PV.go);
-    });
-  } });
-  S.push({ id: 'mixed', sec: 'mixed', label: 'Mixed review', run: function (sc) {
-    G4.mixed(sc, [
-      I.pair(),   /* today's skill in the mixed review (MISTAKES 7) */
-      { kind: 'pad', n: 4, max: 2, neg: true, say: 'What is the cube root?', show: Bs('∛64 = ' + Q), short: '∛64', why: '4 × 4 × 4 = 64: <b>4</b>.' },
-      G4.shuf({ kind: 'pick', say: 'What kind of number is it?', show: Bs('√36'), opts: ['A whole number', 'Rational, not whole', 'Irrational'], right: 0, n: 'whole', short: '√36 kind', why: '√36 = 6: <b>a whole number</b>.' }),
-      { kind: 'pad', n: 3, max: 2, neg: true, say: 'What is the slope?', show: Bs('(1, 2) and (3, 8)'), short: 'slope', why: '(8 − 2) ÷ (3 − 1) = 6 ÷ 2 = <b>3</b>.' },
-      { kind: 'pad', n: 5, max: 2, neg: true, say: 'Solve. What is x?', show: Bs('3x + 4 = 19'), short: '3x + 4 = 19', why: '3x = 15. x = <b>5</b>.' }
-    ]);
-  } });
   G4.checkScreen(S, checkSet, bx);
   G4.done(S, { say: 'Find the <em>square numbers</em> below and above.', pic: PIC.done, alt: PIC.doneAlt, title: 'Your square floors', home: 'Find √40 without a calculator. Check it with one.' }, bx);
   window.addEventListener('DOMContentLoaded', function () { PV.run({ scene: { pic: PIC.scene, alt: PIC.alt, tall: true,

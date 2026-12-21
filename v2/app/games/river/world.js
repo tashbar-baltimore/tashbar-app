@@ -234,7 +234,7 @@ export async function createWorld(canvas) {
       { const rad = (dl + dr) / 2, arch = new THREE.Mesh(new THREE.TorusGeometry(rad, 0.07, 6, 18, Math.PI), archMat); arch.position.set((dr - dl) / 2, 2.05, 0.3); lg.add(arch); }
       [-dl, dr].forEach(dx => { const fl = new THREE.Mesh(new THREE.CylinderGeometry(0.38, 0.46, 0.6, 14), floatMat); fl.position.set(dx, 0.15, 0.3); lg.add(fl);
         if (lanTpl) { const L = lanTpl.clone(); L.position.set(dx, 0.45, 0.3); lg.add(L); } });
-      if (it.kind === 'pick') { const b = new THREE.Mesh(new THREE.PlaneGeometry(2.4, 1.6), new THREE.MeshBasicMaterial({ map: boardTex(l.label, 360, 240, true), transparent: true })); b.scale.setScalar(Math.max(1, BS() * 1.25)); b.position.set(0, 2.9 + 0.8 * (Math.max(1, BS() * 1.25) - 1), 0.3); lg.add(b); l.board = b; }
+      if (it.kind === 'pick') { const b = new THREE.Mesh(new THREE.PlaneGeometry(2.4, 1.6), new THREE.MeshBasicMaterial({ map: boardTex(l.label, 360, 240, true), transparent: true })); b.scale.setScalar(Math.max(1, BS() * 1.25)); b.position.set(0, 3.2 + 0.8 * (Math.max(1, BS() * 1.25) - 1), 0.5); lg.add(b); l.board = b; }
       g.add(lg); return lg; });
     const side = Math.random() < 0.5 ? -1 : 1, ppl = who == null ? null : person(who, side); if (ppl) g.add(ppl);
     g.position.z = -(s - Tr); scene.add(g);

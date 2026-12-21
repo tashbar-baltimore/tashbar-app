@@ -146,7 +146,7 @@ WSU({
 ]
 ],
 "sortSay": "Tap 🔊 to hear it. Which short sound?",
-"sortHint": "Short e, short u, or short i?",
+"sortHint": "Say the word slowly. Listen for the vowel sound.",
 "hook": {
 "label": "Lunch",
 "title": "Bread and gym.",
