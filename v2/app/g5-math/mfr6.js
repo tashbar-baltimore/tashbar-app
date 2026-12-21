@@ -1,140 +1,171 @@
 /* v2/app/g5-math/mfr6.js: Level 5 Math, multiply fractions (program.json Level 5 "Multiply fractions"; 5.NF.B.4, 5).
    I can multiply fractions: tops times tops, bottoms times bottoms. Builds on g5-math/ufr6 (fractions with different bottoms) and g4-math/efr5 (equal fractions).
-   RULES 18: the standard rule is the method. A cut bar is shown once, in teach 1, as the reason that 'of' means times; it is never checked.
-   A whole number is the whole over 1. 'Simplest form': divide the top and the bottom by the same number (efr5's equal fractions, backwards).
-   Story: pizza for the class siyum (the boys order, cut and share).
-   Kinds: pad (the top of a product with its bottom shown; the bottom with its top shown; a whole times a fraction; a fraction of a number;
-   a product in simplest form with its bottom shown), pick (the product: the answer, tops and bottoms added, tops times tops over bottoms added;
-   more than, less than or the same as the whole number: each of the three is right somewhere: a fraction under 1, equal to 1, over 1), who.
-   Two-right test: every pad shows the other half of the answer, so one number is right; every pick decoy is checked by its value (chkl5a.js).
-   Mistake met head-on: "times always makes it bigger" (1/2 × 8 = 16). Big moment: five pizza orders for the siyum. */
+   RULES 18: the standard rule is the method; the pan shows why (a part of a part). A whole number is the whole over 1.
+   UNIT WORLD (seat L-45-G5FRAC, 2026-12-21): the shul kitchen before the kiddush (g3-kiddush-kitchen-wide); ufr6 grape juice in jugs,
+   mfr6 kugel pans and kiddush cups, dfr6 sharing the kugel. Lesson shape TEACH-PRACTICE-DEEPEN 1b (a game follows: The River Run W6).
+   THE ACTS. serve (a part of a part): a pan with a/b of the kugel left (columns). Abba serves c/d of what is left: he cuts across into
+     d rows, taps c rows to serve, then counts the pieces of the WHOLE pan (b × d, the bottom) and the pieces served (a × c, the top).
+   cups (a fraction of a number): N cups on a tray in b rows; he fills a/b of them (a rows), so a/b × N = (N ÷ b) × a.
+   Mistake met head-on: "times always makes it bigger" (1/2 × 8 = 16) in the check's "Who's right?"; and the bottom counted only in the
+   part left (1/2 of 3/4 = 3/4?) in the serve act, whose "How to do it" says the whole pan. */
 (function () {
-  var R = PV.rnd;
-  var PIC = { scene: '/pics/core-math-frac0501-today.webp', alt: 'A boy cuts a pizza into smaller slices while his friend watches, next to another pizza already cut into slices',
-    end: '/pics/cheese-pizza-basil.webp', ealt: 'A round pizza with tomato sauce, cheese and green basil leaves',
-    shmuli: '/pics/core-f-cast-shmuli.webp', avi: '/pics/core-f-cast-avi.webp', eli: '/pics/core-f-cast-eli.webp' };
-  var box = function (s) { return '<div style="text-align:center">' + s + '</div>'; };
-  var big = function (h) { return '<div class="num" style="text-align:center;font-size:34px">' + h + '</div>'; };
-  var bars = function (rows) { return '<div class="fbars">' + rows.map(function (r) { return '<div class="fbrow"><span class="fbl">' + r[0] + '/' + r[1] + '</span><div class="fbar">' + PV.fbarH(r[1], r[0]) + '</div></div>'; }).join('') + '</div>'; };
+  var R = PV.rnd, B = G4.big;
+  var PIC = { scene: '/pics/g3-kiddush-kitchen-wide.webp', alt: 'A shul kitchen with a big empty wooden counter in front: a man fills an urn, and two boys bring a water pitcher and a bag of pretzels',
+    chaim: '/pics/core-f-cast-chaim.webp', avi: '/pics/core-f-cast-avi.webp', eli: '/pics/core-f-cast-eli.webp' };
+  var Q = '<span style="color:#e0452b">?</span>';
+  var F = function (a, b) { return a + '/' + b; };
   var gcd = function (a, b) { return b ? gcd(b, a % b) : a; };
   var top = function (b) { var a; do { a = R(1, b - 1); } while (gcd(a, b) !== 1); return a; };   /* a top in lowest terms */
-  var BOT = [2, 3, 4, 5, 6, 8];
-  var two = function () { var b = PV.pick(BOT), d = PV.pick(BOT); return [top(b), b, top(d), d]; };
-  var I = {
-    /* tops times tops: the bottom is shown */
-    mulT: function () { var f = two(), a = f[0], b = f[1], c = f[2], d = f[3];
-      return { kind: 'pad', n: a * c, max: 2, say: 'Multiply. Tops times tops.', show: big(a + '/' + b + ' × ' + c + '/' + d + ' = ?/' + (b * d)), short: a + '/' + b + ' × ' + c + '/' + d,
-        why: 'Tops: ' + a + ' × ' + c + ' = <b>' + (a * c) + '</b>. Bottoms: ' + b + ' × ' + d + ' = ' + (b * d) + '. ' + (a * c) + '/' + (b * d) + '.' }; },
-    /* bottoms times bottoms: the top is shown */
-    mulB: function () { var f = two(), a = f[0], b = f[1], c = f[2], d = f[3];
-      return { kind: 'pad', n: b * d, max: 2, say: 'Multiply. Bottoms times bottoms.', show: big(a + '/' + b + ' × ' + c + '/' + d + ' = ' + (a * c) + '/?'), short: a + '/' + b + ' × ' + c + '/' + d,
-        why: 'Bottoms: ' + b + ' × ' + d + ' = <b>' + (b * d) + '</b>. Tops: ' + a + ' × ' + c + ' = ' + (a * c) + '. ' + (a * c) + '/' + (b * d) + '.' }; },
-    /* a whole number times a fraction: the whole over 1 */
-    whole: function () { var b = PV.pick(BOT), a = top(b), w = R(2, 9);
-      return { kind: 'pad', n: w * a, max: 2, say: 'Multiply. The whole number is over 1.', show: big(w + ' × ' + a + '/' + b + ' = ?/' + b), short: w + ' × ' + a + '/' + b,
-        why: w + ' = ' + w + '/1. Tops: ' + w + ' × ' + a + ' = ' + (w * a) + '. Bottoms: 1 × ' + b + ' = ' + b + '. <b>' + (w * a) + '/' + b + '</b>.' }; },
-    /* a fraction of a number that the bottom goes into */
-    of: function () { var b = PV.pick([2, 3, 4, 5, 6, 8]), a = top(b), N = b * R(2, 6);
-      return { kind: 'pad', n: N / b * a, max: 2, say: 'What is it? Of means times.', show: big(a + '/' + b + ' of ' + N + ' = ?'), short: a + '/' + b + ' of ' + N, res: String(N / b * a),
-        why: N + ' ÷ ' + b + ' = ' + (N / b) + '. ' + (N / b) + ' × ' + a + ' = <b>' + (N / b * a) + '</b>.' }; },
-    /* the product picked: the answer; tops and bottoms added; tops times tops over bottoms added (all different values) */
-    pick: function () { var f = two(), a = f[0], b = f[1], c = f[2], d = f[3], n = [a * c, b * d], cand = [n, [a + c, b + d], [a * c, b + d], [a * d, b * c], [a * c + 1, b * d]], opts = [];
-      cand.forEach(function (x) { if (opts.length < 3 && !opts.some(function (y) { return y[0] * x[1] === x[0] * y[1]; })) opts.push(x); });
-      return { kind: 'pick', say: 'Multiply. Which one is right?', show: big(a + '/' + b + ' × ' + c + '/' + d), opts: opts.map(function (x) { return x[0] + '/' + x[1]; }), right: 0, n: n[0] + '/' + n[1], short: 'pick ' + a + '/' + b + ' × ' + c + '/' + d,
-        why: 'Tops: ' + a + ' × ' + c + ' = ' + n[0] + '. Bottoms: ' + b + ' × ' + d + ' = ' + n[1] + '. <b>' + n[0] + '/' + n[1] + '</b>.' }; },
-    /* more, less or the same: a fraction under 1 makes it less, equal to 1 the same, over 1 more */
-    size: function () { var w = R(4, 12), k = R(0, 2), b = PV.pick([2, 3, 4, 5]), a = k === 0 ? top(b) : k === 1 ? b : b + top(b);
-      var ans = ['Less than ' + w, 'The same as ' + w, 'More than ' + w][k];
-      return { kind: 'pick', say: 'Is it more or less than ' + w + '?', show: big(a + '/' + b + ' × ' + w), opts: ['Less than ' + w, 'More than ' + w, 'The same as ' + w], right: [0, 2, 1][k], n: ans, short: 'size ' + a + '/' + b + ' × ' + w, keep: true,
-        why: a + '/' + b + (k === 0 ? ' is less than 1. Times less than 1 makes it <b>less</b>.' : k === 1 ? ' is 1 whole. Times 1 keeps it <b>the same</b>.' : ' is more than 1. Times more than 1 makes it <b>more</b>.') }; },
-    /* a product in simplest form: the bottom is shown */
-    simp: function () { var P = [[2, 3, 3, 4], [1, 2, 2, 3], [3, 4, 2, 5], [2, 5, 5, 6], [1, 2, 4, 5], [3, 8, 2, 3], [4, 5, 1, 2], [2, 3, 3, 8], [5, 6, 3, 5], [3, 4, 4, 9]], p = PV.pick(P);
-      if (R(0, 1)) p = [p[2], p[3], p[0], p[1]];
-      var t = p[0] * p[2], u = p[1] * p[3], g = gcd(t, u);
-      return { kind: 'pad', n: t / g, max: 2, say: 'Multiply. Then make it simplest.', show: big(p[0] + '/' + p[1] + ' × ' + p[2] + '/' + p[3] + ' = ?/' + (u / g)), short: p[0] + '/' + p[1] + ' × ' + p[2] + '/' + p[3], res: (t / g) + '/' + (u / g),
-        why: t + '/' + u + '. Divide the top and the bottom by ' + g + ': <b>' + (t / g) + '/' + (u / g) + '</b>.' }; },
-    /* a pizza story, worked from its words */
-    story: function (k) { k = k == null ? R(0, 2) : k; var tale, b, a, w, n, L, ex;
-      if (k === 0) { b = PV.pick([3, 4, 6, 8]); a = top(b); tale = 'The tray has ' + a + '/' + b + ' of a pizza. Avi eats 1/2 of it.'; n = a; L = 2 * b; ex = '1/2 × ' + a + '/' + b; }
-      else if (k === 1) { b = PV.pick([3, 4]); a = top(b); w = R(3, 8); tale = 'Each boy gets ' + a + '/' + b + ' of a pizza. There are ' + w + ' boys.'; n = w * a; L = b; ex = w + ' × ' + a + '/' + b; }
-      else { b = PV.pick([2, 3, 4]); a = top(b); w = b * R(2, 5); tale = 'There are ' + w + ' slices. Eli eats ' + a + '/' + b + ' of them.'; n = w / b * a; L = 0; ex = a + '/' + b + ' of ' + w; }
-      return { kind: 'pad', n: n, max: 2, say: k === 1 ? 'How much pizza in all?' : k === 0 ? 'How much of a pizza does he eat?' : 'How many slices does he eat?', show: '<div class="tstory">' + tale + '</div>' + big(L ? '?/' + L : '? slices'), short: ex, res: L ? n + '/' + L : n + ' slices',
-        why: ex + ' = <b>' + (L ? n + '/' + L : n) + '</b>' + (L ? '' : ' slices') + '.' }; }
-  };
+  var $ = function (s) { return document.querySelector(s); }, $$ = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
+  /* never the same question twice in a row (MISTAKES M3f): a maker runs again until its question differs from the last one */
+  var LAST = '', nodup = function (mk) { return function () { var it, k = 0; do { it = mk.apply(null, arguments); k++; } while (it.short === LAST && k < 20); LAST = it.short; return it; }; };
+  var tell = function (t) { return '<div class="tstory">' + t + '</div>'; };
+  var BACK = '<div style="position:absolute;left:3%;top:14%;width:94%;height:84%;border-radius:18px;background:rgba(255,250,240,.6);pointer-events:none"></div>';
+  var note = function (t) { return t ? '<div class="pv-vlab big" style="left:50%;top:9%">' + t + '</div>' : ''; };
+  var KUGEL = '#e0a83a', SERVED = 'repeating-linear-gradient(45deg,#e0a83a 0 9px,#3f7fd0 9px 15px)';
+  /* ---- the pan: b columns (a with kugel), d rows (cut across), the first `srv` rows served; tap: rows can be tapped ---- */
+  var pan = function (b, a, d, srv, msg, tap) { var el = $('#pvspots'); if (!el) return;
+    var X = 18, Y = 20, W = 64, H = 62, h = BACK + '<div style="position:absolute;left:' + (X - 1.2) + '%;top:' + (Y - 2) + '%;width:' + (W + 2.4) + '%;height:' + (H + 4) + '%;border-radius:14px;background:#8a8f99;box-shadow:0 6px 0 #5b606a;pointer-events:none"></div>', i, j;
+    for (i = 0; i < b; i++) for (j = 0; j < d; j++) { var k = i < a, s = k && j < srv;
+      h += '<div style="position:absolute;left:' + (X + W * i / b) + '%;top:' + (Y + H * j / d) + '%;width:' + W / b + '%;height:' + H / d + '%;box-sizing:border-box;pointer-events:none;' +
+        'border-left:' + (i ? '4px solid #4a3a20' : 'none') + ';border-top:' + (j ? '3px dashed #6b4a1a' : 'none') + ';background:' + (s ? SERVED : k ? KUGEL : '#d9dce2') + '"></div>'; }
+    if (tap) for (j = 0; j < d; j++) h += '<div class="g5row" data-row="' + j + '" style="position:absolute;left:' + X + '%;top:' + (Y + H * j / d) + '%;width:' + W + '%;height:' + H / d + '%;cursor:pointer;z-index:3" role="button" aria-label="row ' + (j + 1) + '"></div>';
+    h += '<div class="pv-vlab big" style="left:50%;top:91%">' + F(a, b) + ' of the pan has kugel</div>';
+    el.innerHTML = h + note(msg); };
+  /* ---- the cups tray: N cups in b rows, `full` of them filled; tap: cups can be tapped ---- */
+  var cups = function (b, N, full, msg, tap) { var el = $('#pvspots'); if (!el) return;
+    var k = N / b, X = 14, Y = 22, W = 72, H = 60, cw = W / k, ch = H / b, h = BACK + '<div style="position:absolute;left:' + (X - 2) + '%;top:' + (Y - 3) + '%;width:' + (W + 4) + '%;height:' + (H + 6) + '%;border-radius:14px;background:#b88a4a;box-shadow:0 6px 0 #7a5a2a;pointer-events:none"></div>', i;
+    for (i = 0; i < N; i++) { var r = Math.floor(i / k), c = i % k, on = full[i];
+      h += '<div class="' + (tap ? 'g5cup' : '') + '" data-cup="' + i + '" style="position:absolute;left:' + (X + cw * c + cw * .18) + '%;top:' + (Y + ch * r + ch * .1) + '%;width:' + cw * .64 + '%;height:' + ch * .8 + '%;box-sizing:border-box;border:3px solid #5a6270;border-top-width:5px;border-radius:4px 4px 14px 14px;background:' +
+        (on ? 'linear-gradient(#fff 0 22%,#7b2d8e 22%)' : 'rgba(255,255,255,.9)') + ';' + (tap ? 'cursor:pointer;z-index:3' : 'pointer-events:none') + '" ' + (tap ? 'role="button" aria-label="cup"' : '') + '></div>'; }
+    for (i = 1; i < b; i++) h += '<div style="position:absolute;left:' + X + '%;top:' + (Y + ch * i) + '%;width:' + W + '%;border-top:3px dashed #5a3a10;pointer-events:none"></div>';
+    el.innerHTML = h + note(msg); };
+  var keys = function (id) { var s = ''; for (var k = 1; k <= 10; k++) s += '<button class="trade pv-key" data-fk="' + (k % 10) + '">' + (k % 10) + '</button>';
+    return s + '<button class="trade pv-key" id="fkb">⌫</button><button class="trade" id="' + id + '">Check</button>'; };
+  /* THE SERVE ACT: c/d of the a/b that is left */
+  var serve = function () { var b, a, d, c;
+    do { b = R(2, 5); d = R(2, 4); } while (b * d > 20);
+    a = top(b); c = top(d); if (a === 1 && c === 1 && R(0, 1)) a = b - 1;
+    var T = a * c, Bt = b * d, q = F(c, d) + ' × ' + F(a, b);
+    var it = { kind: 'serve', act: true, drawn: 1, n: F(T, Bt), short: q, pay: F(T, Bt) + ' of the pan!',
+      say: 'Serve ' + F(c, d) + ' of the kugel left.', show: B(F(c, d) + ' of ' + F(a, b) + ' = ' + Q),
+      why: 'Cut across in ' + d + ' rows. Serve ' + c + ' rows. The whole pan has ' + b + ' × ' + d + ' = ' + Bt + ' pieces. Served: ' + a + ' × ' + c + ' = ' + T + '. <b>' + F(T, Bt) + '</b>. Tops times tops, bottoms times bottoms.' };
+    it.draw = function (sc, head, finish) { var d0 = 1, marked = {}, ph = 0, typed = '', bot = 0;
+      PV.show(sc, head + STAGE.say(it.say) + it.show + '<div class="runline" id="rl"></div><div class="hopbtns" id="pbt"><button class="trade" id="cu">− cut</button><button class="trade" id="cp">Cut across</button><button class="trade" id="sv">Serve</button></div>');
+      if ($('#pvsc')) $('#pvsc').classList.add('asking');
+      var nm = function () { return Object.keys(marked).length; };
+      var show = function () {
+        if (!ph) { pan(b, a, d0, 0, d0 > 1 ? d0 + ' rows. Tap the rows to serve.' : 'Cut the kugel across', d0 > 1);
+          Object.keys(marked).forEach(function (j) { var el = $('[data-row="' + j + '"]'); if (el) el.style.background = 'rgba(63,127,208,.55)'; });
+          $$('.g5row').forEach(function (el) { el.onclick = function () { var j = el.dataset.row; if (marked[j]) delete marked[j]; else marked[j] = 1; STAGE.tone([[520 + nm() * 40, .05, .08, 'triangle']]); show(); }; });
+          $('#rl').innerHTML = d0 > 1 ? d0 + ' rows. ' + nm() + ' to serve.' : 'Tap Cut across.'; return; }
+        pan(b, a, d, c, ph === 1 ? 'How many pieces in the WHOLE pan?' : 'How many pieces are served?', false);
+        $('#rl').innerHTML = ph === 1 ? 'Whole pan: ' + (typed || '?') + ' pieces' : F(typed || '?', bot); };
+      $('#cp').onclick = function () { if (d0 < 8) { d0++; marked = {}; STAGE.tone([[300, .04, .06, 'square']]); show(); } };
+      $('#cu').onclick = function () { if (d0 > 1) { d0--; marked = {}; show(); } };
+      $('#sv').onclick = function () {
+        if (d0 !== d || nm() !== c) { finish(false, d0 + ' rows, ' + nm() + ' served', $('#sv'), F(c, d) + ' means ' + d + ' equal rows, serve ' + c + '. ' + it.why); return; }
+        ph = 1; STAGE.tone([[523, .08, .1, 'sine'], [784, .1, .12, 'sine']]); $('#pbt').innerHTML = keys('fkk'); show();
+        var h1 = $('.st-cmd h1'); if (h1) h1.innerHTML = 'Count the pieces.';
+        $$('[data-fk]').forEach(function (x) { x.onclick = function () { if (typed.length < 2) { typed += x.dataset.fk; show(); } }; });
+        $('#fkb').onclick = function () { typed = typed.slice(0, -1); show(); };
+        $('#fkk').onclick = function () { if (!typed) { PV.info('Count the pieces first. Type how many.'); return; } var v = +typed;
+          if (ph === 1) { if (v !== Bt) { finish(false, F('?', v), $('#fkk'), 'Count every piece of the pan, empty ones too: ' + b + ' × ' + d + ' = ' + Bt + '. ' + it.why); return; }
+            bot = v; typed = ''; ph = 2; STAGE.tone([[660, .06, .08, 'sine']]); show(); return; }
+          finish(v === T, F(v, Bt), $('#fkk'), v === T ? it.why : F(v, Bt) + ' is not it. ' + it.why); }; };
+      show(); };
+    it.auto = function (wrong) { var i; for (i = 1; i < (wrong ? (d < 8 ? d + 1 : d - 1) : d); i++) $('#cp').click();
+      for (i = 0; i < c; i++) $('[data-row="' + i + '"]').click(); $('#sv').click(); if (wrong) return;
+      String(Bt).split('').forEach(function (x) { $('[data-fk="' + x + '"]').click(); }); $('#fkk').click();
+      String(T).split('').forEach(function (x) { $('[data-fk="' + x + '"]').click(); }); $('#fkk').click(); };
+    return it; };
+  /* THE CUPS ACT: fill a/b of N cups */
+  var fill = function (story) { var b = R(2, 4), k = R(2, 5), N = b * k, a = top(b), n = a * k;
+    var it = { kind: 'cups', act: true, drawn: 1, n: String(n), short: F(a, b) + ' × ' + N, pay: n + ' cups!',
+      say: story ? 'How many cups get grape juice?' : 'Fill ' + F(a, b) + ' of the ' + N + ' cups.', show: story ? tell('There are ' + N + ' cups for the kiddush. Abba says: fill ' + F(a, b) + ' of them with grape juice.') : B(F(a, b) + ' × ' + N + ' = ' + Q),
+      why: N + ' cups in ' + b + ' equal rows: ' + N + ' ÷ ' + b + ' = ' + k + ' in a row. Fill ' + a + ' rows: ' + a + ' × ' + k + ' = <b>' + n + '</b>. ' + F(a, b) + ' × ' + N + ' = ' + F(a * N, b) + ' = ' + n + '.' };
+    it.draw = function (sc, head, finish) { var full = {};
+      PV.show(sc, head + STAGE.say(it.say) + it.show + '<div class="runline" id="rl"></div><div class="hopbtns" id="pbt"><button class="trade" id="fk">Check</button></div>');
+      if ($('#pvsc')) $('#pvsc').classList.add('asking');
+      var cnt = function () { return Object.keys(full).length; };
+      var show = function () { cups(b, N, full, b + ' rows of ' + k, true); $('#rl').innerHTML = cnt() + ' filled';
+        $$('.g5cup').forEach(function (el) { el.onclick = function () { var i = el.dataset.cup; if (full[i]) delete full[i]; else full[i] = 1; STAGE.tone([[440 + cnt() * 25, .04, .07, 'sine']]); show(); }; }); };
+      $('#fk').onclick = function () { if (!cnt()) { PV.info('Tap the cups to fill them.'); return; } finish(cnt() === n, cnt() + ' cups', $('#fk'), cnt() === n ? it.why : cnt() + ' is not it. ' + it.why); };
+      show(); };
+    it.auto = function (wrong) { for (var i = 0; i < (wrong ? n + 1 : n); i++) $('[data-cup="' + i + '"]').click(); $('#fk').click(); };
+    return it; };
+  /* a whole number times a fraction: the whole over 1 */
+  var whole = function () { var b = PV.pick([3, 4, 5, 6, 8]), a = top(b), w = R(2, 6);
+    return { kind: 'pad', n: w * a, max: 2, say: w + ' boys each eat ' + F(a, b) + ' of a pan. How much?', show: B(w + ' × ' + F(a, b) + ' = ?/' + b), short: w + ' × ' + F(a, b),
+      sceneHtml: function () { pan(b, a, 1, 0, w + ' boys, ' + F(a, b) + ' each', false); return $('#pvspots').innerHTML; },
+      why: w + ' = ' + w + '/1. Tops: ' + w + ' × ' + a + ' = ' + (w * a) + '. Bottoms: 1 × ' + b + ' = ' + b + '. <b>' + F(w * a, b) + '</b>.' }; };
+  /* the check finds the usual mistake: times always makes it bigger */
+  var who = function () { var b = PV.pick([2, 3, 4]), a = top(b), N = b * R(2, 4), n = N / b * a;
+    return { kind: 'who', say: F(a, b) + ' × ' + N + ' = ? Who\'s right?', show: B(F(a, b) + ' × ' + N),
+      opts: [{ name: 'Avi', say: (N * b) + ': times makes it bigger.', pic: PIC.avi }, { name: 'Chaim', say: n + ': ' + N + ' ÷ ' + b + ' = ' + (N / b) + ', then × ' + a + '.', pic: PIC.chaim }, { name: 'Eli', say: F(a, b * N) + ': I put the ' + N + ' on the bottom.', pic: PIC.eli }], right: 1, n: 'Chaim',
+      short: F(a, b) + ' × ' + N + ' who', why: F(a, b) + ' of ' + N + ' is less than ' + N + '. ' + N + ' ÷ ' + b + ' = ' + (N / b) + '. × ' + a + ' = <b>' + n + '</b>. A part of something is smaller.', pay: 'Chaim is right!' }; };
+  serve = nodup(serve);
+  fill = nodup(fill);
   var LEVELS = [
-    { name: 'Level 1: tops and bottoms', n: 6, gen: function (k) { return [I.mulT, I.mulB, I.whole, I.mulT, I.pick, I.mulB][k](); } },
-    { name: 'Level 2: of, and more or less', n: 6, gen: function (k) { return [I.of, I.size, I.whole, I.pick, I.of, I.size][k](); } },
-    { name: 'Level 3: simplest form and stories', n: 6, gen: function (k) { return [I.simp, I.story, I.size, I.simp, I.story, I.pick][k](); } }
+    { name: 'Serve the kugel', n: 2, gen: function (k) { return [serve, function () { return fill(false); }][k](); } },
+    { name: 'Pans and cups', n: 2, gen: function (k) { return [serve, whole][k](); } },
+    { name: 'Stories', n: 2, gen: function (k) { return [function () { return fill(true); }, serve][k](); } }
   ];
-  var checkSet = function () { return [I.mulT(), I.whole(), I.of(), I.pick(), I.size(), I.story()]; };
+  var checkSet = function () { return [serve(), fill(false), who(), serve(), fill(true), whole()]; };
   var S = [], bx = { stars: 1 };
-  S.push({ id: 'hook', sec: 'warm', label: 'Pizza for the siyum', run: function (sc) {
-    PV.show(sc, STAGE.say('Pizza for the <em>siyum</em>!') + '<div class="scene"><img src="' + PIC.scene + '" alt="' + PIC.alt + '"><div class="side">' +
-      '<p>We cut the slices smaller.</p><p>Half of a half is how much?</p><p>Let\'s find out.</p></div></div>');
-    PV.next('Let\'s see');
-  } });
-  S.push({ id: 'hookb', sec: 'warm', label: 'Pizza for the siyum', run: function (sc) {
-    PV.ask(sc, { kind: 'pick', say: 'Which is more?', show: bars([[1, 2], [1, 4]]), opts: ['1/2', '1/4', 'They are the same.'], right: 0, n: '1/2', keep: true,
-      why: 'Halves are bigger pieces than fourths. <b>1/2</b> is more.', pay: '1/2!' }, 'learn', PV.go);
+  var demo = function (sc, title, steps) {
+    PV.show(sc, STAGE.say(title) + '<ol class="demo" id="dmo"></ol>'); var k = 0; steps[0].draw();
+    var step = function () { if (k >= steps.length) { PV.next('Your turn! I will help', steps.done || function () { PV.go(); }); return; } var o = steps[k++]; o.draw();
+      $('#dmo').insertAdjacentHTML('beforeend', '<li>' + o.line + '</li>'); STAGE.speak(o.line); setTimeout(step, 1900); };
+    PV.next('Show me', function () { $('#nav').innerHTML = ''; step(); });
+  };
+  /* another way: one long strip of kugel, each piece cut in half */
+  var strip = function (b, a, sub, srv, msg) { var el = $('#pvspots'); if (!el) return; var X = 10, W = 80, Y = 40, H = 22, n = b * sub, h = BACK, i;
+    for (i = 0; i < n; i++) { var k = i < a * sub, s = k && (i % sub) < srv;
+      h += '<div style="position:absolute;left:' + (X + W * i / n) + '%;top:' + Y + '%;width:' + W / n + '%;height:' + H + '%;box-sizing:border-box;border:2px solid #4a3a20;border-left-width:' + (i % sub ? 2 : 5) + 'px;background:' + (s ? SERVED : k ? KUGEL : '#d9dce2') + '"></div>'; }
+    el.innerHTML = h + note(msg); };
+  var reteach = function (sc, back) { var keep = window.__pv; window.__pv = { idx: -1, id: 'teach9' };
+    var steps = [
+      { draw: function () { strip(4, 3, 1, 0, '3/4 of a long pan'); }, line: 'A long pan. 3/4 has kugel.' },
+      { draw: function () { strip(4, 3, 2, 0, 'Cut every piece in half'); }, line: 'I want 1/2 of it. Cut every piece in half.' },
+      { draw: function () { strip(4, 3, 2, 1, '3 small pieces served'); }, line: 'Serve one half of each piece. That is 3 small pieces.' },
+      { draw: function () { strip(4, 3, 2, 1, '3 of 8: 1/2 × 3/4 = 3/8'); }, line: 'The pan has 8 small pieces. 3 of 8. So 1/2 × 3/4 = 3/8.' }];
+    steps.done = function () { window.__pv = { idx: -1, id: 'we9' }; PV.nextHint = ['Cut across. Tap the rows. Count every piece of the pan.', false]; PV.ask(sc, serve(), 'learn', function () { window.__pv = keep; back(); }); };
+    demo(sc, 'Another way: cut the pieces <em>smaller</em>.', steps); };
+  S.push({ id: 'hook', sec: 'warm', label: 'Today', run: function (sc) {
+    PV.show(sc, STAGE.say('Today: <em>multiply</em> fractions.') + '<p class="hline">3/4 of the kugel is left. Abba serves half of it. How much of the pan is that?</p>');
+    pan(4, 3, 1, 0, 'Half of what is left?', false); PV.next('Let\'s see');
   } });
   S.push({ id: 'review1', sec: 'warm', label: 'Warm-up', run: function (sc) {
-    PV.ask(sc, { kind: 'pad', n: 7, max: 2, say: 'Warm-up! Add. Make the bottoms the same.', show: big('1/3 + 1/4 = ?/12'), short: '1/3 + 1/4', why: '1/3 = 4/12. 1/4 = 3/12. 4 + 3 = <b>7</b>. 7/12.' }, 'learn', PV.go);
+    PV.ask(sc, { kind: 'pad', n: 4, max: 2, say: 'Warm-up! What is half of 8?', show: B('8 ÷ 2 = ?'), short: 'half of 8', why: '8 in 2 equal rows: <b>4</b> in each.',
+      sceneHtml: function () { cups(2, 8, {}, '8 cups in 2 rows', false); return $('#pvspots').innerHTML; } }, 'learn', PV.go);
   } });
-  S.push({ id: 'review2', sec: 'warm', label: 'Warm-up', run: function (sc) {
-    PV.ask(sc, { kind: 'pad', n: 21, max: 2, say: 'Warm-up! Multiply.', show: big('3 × 7 = ?'), short: '3 × 7', why: '3 × 7 = <b>21</b>.' }, 'learn', PV.go);
+  S.push({ id: 'teach1', sec: 'learn', label: 'Watch me: part of a part', run: function (sc) {
+    demo(sc, 'Watch me do <em>1/2 of 3/4</em>.', [
+      { draw: function () { pan(4, 3, 1, 0, '3/4 of the pan is left'); }, line: '3/4 of the pan has kugel.' },
+      { draw: function () { pan(4, 3, 2, 0, 'Cut across: 2 rows'); }, line: 'Half: I cut across into 2 rows.' },
+      { draw: function () { pan(4, 3, 2, 1, 'Serve 1 row'); }, line: 'I serve 1 row. That is 3 pieces.' },
+      { draw: function () { pan(4, 3, 2, 1, '3 pieces of 8: 3/8'); }, line: 'The whole pan has 4 × 2 = 8 pieces. 3 of 8.' },
+      { draw: function () { pan(4, 3, 2, 1, '1/2 × 3/4 = 3/8'); }, line: 'Tops: 1 × 3 = 3. Bottoms: 2 × 4 = 8. 3/8.' }]);
   } });
-  S.push({ id: 'teach1', sec: 'learn', label: 'Learn: of means times', run: function (sc) {
-    G4.worked(sc, 'What is <em>1/2 of 1/3</em>?', [bars([[1, 3]]), bars([[1, 3], [1, 6]]), box(big('1/2 × 1/3 = 1/6'))],
-      ['Here is 1/3 of a pizza.', 'Cut each third in half. Half of 1/3 is 1/6.', 'Of means times: 1/2 × 1/3 = 1/6.'], '<b>Of</b> means <b>times</b>.');
+  S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Cut across: the bottom tells how many rows. Tap the rows the top tells.', false]; PV.ask(sc, serve(), 'learn', PV.go); } });
+  S.push({ id: 'teach2', sec: 'learn', label: 'Watch me: part of a number', run: function (sc) {
+    var f = {}; demo(sc, 'Watch me do <em>2/3 of 12</em> cups.', [
+      { draw: function () { cups(3, 12, f, '12 cups'); }, line: '12 cups. I put them in 3 equal rows.' },
+      { draw: function () { cups(3, 12, f, '3 rows of 4'); }, line: '12 ÷ 3 = 4 cups in each row.' },
+      { draw: function () { for (var i = 0; i < 8; i++) f[i] = 1; cups(3, 12, f, 'Fill 2 rows: 8 cups'); }, line: 'I fill 2 rows: 2 × 4 = 8 cups.' },
+      { draw: function () { cups(3, 12, f, '2/3 × 12 = 24/3 = 8'); }, line: 'So 2/3 × 12 = 8. Less than 12.' }]);
   } });
-  S.push({ id: 'teach2', sec: 'learn', label: 'Learn: the rule', run: function (sc) {
-    G4.worked(sc, 'Multiply <em>2/3 × 4/5</em>.', [box(big('2/3 × 4/5')), box(big('2/3 × 4/5 = 8/?')), box(big('2/3 × 4/5 = 8/15'))],
-      ['Two fractions. No need to match the bottoms.', 'Tops times tops: 2 × 4 = 8.', 'Bottoms times bottoms: 3 × 5 = 15. 8/15.'], 'Tops times tops. <b>Bottoms times bottoms.</b>');
+  S.push({ id: 'we2', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['The bottom tells how many rows. Fill the rows the top tells.', false]; PV.ask(sc, fill(false), 'learn', PV.go); } });
+  S.push({ id: 'teach3', sec: 'learn', label: 'Watch me: a whole number', run: function (sc) {
+    demo(sc, 'Watch me do <em>3 × 3/4</em>.', [
+      { draw: function () { pan(4, 3, 1, 0, '3 boys, 3/4 each'); }, line: '3 boys each eat 3/4 of a pan.' },
+      { draw: function () { pan(4, 3, 1, 0, '3 = 3/1'); }, line: 'A whole number is over 1: 3 = 3/1.' },
+      { draw: function () { pan(4, 3, 1, 0, '3/1 × 3/4 = 9/4'); }, line: 'Tops: 3 × 3 = 9. Bottoms: 1 × 4 = 4. 9/4 pans.' }]);
   } });
-  S.push({ id: 'teach3', sec: 'learn', label: 'Learn: a whole number', run: function (sc) {
-    G4.worked(sc, 'Multiply <em>3 × 2/5</em>.', [box(big('3 × 2/5')), box(big('3/1 × 2/5')), box(big('3/1 × 2/5 = 6/5'))],
-      ['A whole number times a fraction.', 'Write 3 as 3/1.', 'Tops: 3 × 2 = 6. Bottoms: 1 × 5 = 5. 6/5.'], 'A whole number is <b>over 1</b>.');
-  } });
-  S.push({ id: 'teach4', sec: 'learn', label: 'Learn: simplest form', run: function (sc) {
-    G4.worked(sc, 'Multiply <em>2/3 × 3/4</em>.', [box(big('2/3 × 3/4 = 6/12')), box(big('6/12: 6 goes into both')), box(big('6/12 = 1/2'))],
-      ['Tops: 2 × 3 = 6. Bottoms: 3 × 4 = 12.', '6 goes into 6 and into 12.', 'Divide both by 6: 1/2.'], 'Divide the top and the bottom <b>by the same number</b>.');
-  } });
-  S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Multiply the two top numbers. The bottom is done for you.', true]; PV.ask(sc, I.mulT(), 'learn', PV.go); } });
-  S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['Do we add, or multiply?', true];
-    PV.ask(sc, { kind: 'who', say: '2/3 × 4/5 = ? Who\'s right?', show: big('2/3 × 4/5'),
-      opts: [{ name: 'Avi', say: '6/8: I added the tops and the bottoms.', pic: PIC.avi }, { name: 'Shmuli', say: '8/15: tops times tops, bottoms times bottoms.', pic: PIC.shmuli }, { name: 'Eli', say: '8/5: I multiplied the tops only.', pic: PIC.eli }], right: 1,
-      why: '2 × 4 = 8. 3 × 5 = 15. <b>8/15</b>. Avi added. Eli forgot the bottoms.', pay: 'Shmuli multiplied both!' }, 'learn', PV.go); } });
-  S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Write the whole number over 1.', true]; PV.ask(sc, I.whole(), 'learn', PV.go); } });
-  S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Is the fraction less than 1, 1, or more?', true]; PV.ask(sc, I.size(), 'learn', PV.go); } });
-  S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
-  var ORD = [
-    ['Grade 5', function () { return I.story(1); }],
-    ['The rebbeim', function () { var it = I.of(); it.say = 'The rebbeim. Of means times.'; return it; }],
-    ['Left on the tray', function () { return I.story(0); }],
-    ['Slices', function () { return I.story(2); }],
-    ['The last box', function () { var it = I.simp(); it.say = 'The last box. Multiply, then make it simplest.'; return it; }]
-  ], oi = 0;
-  S.push({ id: 'big', sec: 'build', label: 'Pizza orders', run: function bigRun(sc) {
-    var o = ORD[oi], it = o[1](), hd = G4.bigHead(PIC.end, PIC.ealt, 'Five pizza orders for the siyum.'); window.__big = { ask: true }; STAGE.item(); it.pay = o[0] + ': served!';
-    PV.ask(sc, it, 'learn', function (ok) { if (!ok) { bigRun(sc); return; } PV.log.product.push({ who: o[0], slip: it.short + ' = ' + (it.res || it.n) }); oi++; if (oi < ORD.length) bigRun(sc); else PV.go(); }, hd);
-  } });
-  S.push({ id: 'oops', sec: 'build', label: 'What went wrong?', run: function (sc) {
-    PV.ask(sc, { kind: 'pick', say: 'Avi says 1/2 × 8 = 16. What went wrong?', show: G4.oopsShow(PIC.avi, 'Avi', '1/2 × 8 = 16 ?'),
-      opts: ['He did 8 × 2. Half of 8 is 4.', 'He should add 1/2 + 8.', 'Nothing. It is right.'], right: 0, n: 'did 8 × 2',
-      why: '1/2 is less than 1, so the answer is less than 8. 1/2 × 8 = 8/2 = 4.', pay: 'Times a half is half!' }, 'learn', function () {
-      var it = { kind: 'pad', n: 4, max: 2, say: 'Fix it. What is 1/2 × 8?', show: big('1/2 × 8 = ?'), short: '1/2 × 8', why: '8 ÷ 2 = 4. 4 × 1 = <b>4</b>.' }; PV.ask(sc, it, 'learn', PV.go);
-    });
-  } });
-  S.push({ id: 'mixed', sec: 'mixed', label: 'Mixed review', run: function (sc) {
-    G4.mixed(sc, [
-      { kind: 'pad', n: 5, max: 2, say: 'Add. Make the bottoms the same.', show: G4.big('1/2 + 1/3 = ?/6'), short: '1/2 + 1/3', why: '3/6 + 2/6 = <b>5</b>/6.' },
-      I.mulT(),   /* today's skill in the mixed review (MISTAKES 7) */
-      { kind: 'pad', n: 9, max: 2, say: 'Find the missing top.', show: G4.big('3/4 = ?/12'), short: '3/4 = ?/12', why: '4 × 3 = 12, so 3 × 3 = <b>9</b>.' },
-      { kind: 'pad', n: 840, max: 3, say: 'Multiply.', show: G4.big('35 × 24'), short: '35 × 24', why: 'Row 1: 35 × 4 = 140. Row 2: 35 × 20 = 700. 140 + 700 = <b>840</b>.' },
-      I.of()
-    ]);
-  } });
+  S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Times the top by the whole number. The bottom stays.', true]; PV.ask(sc, whole(), 'learn', PV.go); } });
+  S.push({ id: 'practice', sec: 'practice', label: 'Your turn', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
   G4.checkScreen(S, checkSet, bx);
-  G4.done(S, { say: 'Tops times tops. <em>Bottoms times bottoms.</em>', pic: PIC.end, alt: PIC.ealt, title: 'Your pizza orders', home: 'Fold a paper in half, then in half again. What part is one piece?' }, bx);
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [[PIC.scene, PIC.alt]], id: 'g5-mfr6', skill: 'I can multiply fractions: tops times tops, bottoms times bottoms.', builds: 'Adding fractions with different bottoms (Level 5)', grower: { label: 'Slices served', slots: 40 }, screens: S }); });
+  G4.done(S, { say: 'Tops times tops. <em>Bottoms times bottoms.</em>', pic: PIC.scene, alt: PIC.alt, title: 'The kugel is served', home: 'At supper, take 1/2 of 1/2 of a slice of bread. How much of the slice is that?' }, bx);
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ scene: { pic: PIC.scene, alt: PIC.alt, work: true }, game: { game: 'river', skill: 'MATH.FRAC.L06.02', lv: 'W6' }, shufPicks: true, id: 'g5-mfr6', skill: 'I can multiply fractions.', builds: 'Fractions with different bottoms (Level 5)', grower: { label: 'Kugel served', slots: 24 }, reteach: reteach, screens: S }); });
 })();
