@@ -108,6 +108,7 @@
     '.krclap{font-size:clamp(18px,2.6vw,30px);letter-spacing:2px;color:#b5321b}' +
     '.krw{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:center}.krw .krst{opacity:.15;transition:opacity .3s}.krw .krst.on{opacity:1}' +
     '.krw .krst img{width:clamp(80px,13vw,140px);height:clamp(80px,13vw,140px);object-fit:contain}.krw .krst b{display:block;text-align:center;font:800 clamp(40px,7vw,80px)/1.1 Andika,system-ui,sans-serif;color:#b5321b}';
+    s.textContent += '.st-cmd h1{line-height:1.32}';   /* review 10: a highlighted word on line 2 no longer covers the y of Today on line 1 */
     s.textContent += 'img.krwhite{background:#fff;border-radius:16%;box-shadow:0 1px 5px rgba(60,40,20,.3)}';
     /* review 6: some K pictures have a solid white back (no see-through edge); give those a rounded card look so no stray white square sits on the scene */
     document.addEventListener('load', function (e) { var im = e.target; if (!im || im.tagName !== 'IMG' || !/kabc-pic-/.test(im.src) || im.krSeen) return; im.krSeen = 1;
@@ -254,7 +255,7 @@
         bins: t.map(function (w, j) { return lab(j + 1); }), cards: shuffle(t.map(function (w, j) { return ['<b class="krwd">' + bare(w) + '</b>', j]; })),
         why: '<b>' + t.join(' ') + '.</b> A sentence starts with a big letter and ends with a dot.', short: t.join(' '), ansText: t.join(' ') }); };
     /* a sentence and its picture: two sentences, he reads them and puts each picture on its sentence */
-    var sentPic = function () { var two2 = shuffle(SENTS.filter(function (t) { return PIC[t[t.length - 1]]; })).slice(0, 2);
+    var sentPic = function () { var sp = shuffle(SENTS.filter(function (t) { return PIC[t[t.length - 1]]; })), two2 = [sp[0]].concat(sp.filter(function (t) { var a0 = sp[0], la = a0[a0.length - 1], lb = t[t.length - 1]; return lb !== la && a0.map(function (x) { return x.toLowerCase(); }).indexOf(lb) < 0 && t.map(function (x) { return x.toLowerCase(); }).indexOf(la) < 0; }).slice(0, 1));   /* review 10: two pictures that fit one sentence each */
       return on({ kind: 'sort', say: 'Read each sentence. Put its picture on it.', bins: two2.map(function (t) { return '<b class="krsent" style="font-size:clamp(18px,2.4vw,28px)">' + t.join(' ') + '.</b>'; }),
         cards: shuffle(two2.map(function (t, j) { return [card(t[t.length - 1]), j]; })), why: two2.map(function (t) { return '<b>' + t.join(' ') + '.</b>'; }).join(' '), short: 'Read sentences', ansText: two2.map(function (t) { return t.join(' '); }).join(' | ') }); };
     /* naming words and action words */
@@ -270,7 +271,8 @@
         why: ks.map(function (k, j) { return '<b>' + k + '</b>: ' + cs.filter(function (q) { return q[1] === j; }).map(function (q) { return q[0]; }).join(', '); }).join('. ') + '.', short: 'sh, ch, th', ansText: ks.join('/') }); };
     /* little stories: he hears the story, then reads each sentence and puts its picture on it */
     var STORY = C.story || null;
-    var storyPic = function () { var ss = shuffle(STORY.map(function (t, i) { return i; })).slice(0, 3).sort();
+    var storyPic = function () { var ss = [], fits = function (i, j) { return STORY[i][0].toLowerCase().replace(/[.]/g, '').split(' ').indexOf(STORY[j][1]) >= 0; };   /* review 10: no picture fits two of the sentences shown */
+      shuffle(STORY.map(function (t, i) { return i; })).forEach(function (i) { if (ss.length < 3 && STORY[i][1] && ss.every(function (j) { return STORY[j][1] !== STORY[i][1] && !fits(i, j) && !fits(j, i); })) ss.push(i); }); ss.sort();
       return on({ kind: 'sort', say: 'Put each picture on its sentence.', hear: STORY.map(function (t) { return t[0]; }).join(' '),
         bins: ss.map(function (i) { return '<b class="krsent" style="font-size:clamp(16px,2.2vw,26px)">' + STORY[i][0] + '</b>'; }), cards: shuffle(ss.map(function (i, j) { return [card(STORY[i][1]), j]; })),
         why: ss.map(function (i) { return '<b>' + STORY[i][0] + '</b>'; }).join(' '), short: 'The story', ansText: ss.join(',') }); };
@@ -340,7 +342,7 @@
       return { kind: 'findall', say: 'Tap every word that starts with ' + x + '.', cards: shuffle(yes.concat(no)).map(wd), find: yes.map(wd), why: '<b>' + yes.join(', ') + '</b> start with ' + x + '.', n: x, short: 'Words with ' + x, ansText: yes.join(', '), pay: 'You found every one!' }; };
     /* review 8: read three sentences, tap the one that goes with the picture */
     var findSent = function () { var src = (STORY && STORY.length ? STORY.map(function (t) { return [t[0].replace(/\.$/, ''), t[1]]; }) : SENTS.map(function (t) { return [t.join(' '), t[t.length - 1]]; })).filter(function (t) { return PIC[t[1]]; });
-      var three = shuffle(src).slice(0, 3), right = three[0], sn = function (t) { return '<b class="krsent" style="font-size:clamp(18px,2.4vw,28px)">' + t[0] + '.</b>'; };
+      var sh = shuffle(src), right = sh[0], three = [right].concat(sh.filter(function (t) { return t[1] !== right[1] && t[0].toLowerCase().split(' ').indexOf(right[1]) < 0 && right[0].toLowerCase().split(' ').indexOf(t[1]) < 0; }).slice(0, 2)),   /* review 10: no second sentence that fits the picture */ sn = function (t) { return '<b class="krsent" style="font-size:clamp(18px,2.4vw,28px)">' + t[0] + '.</b>'; };
       return { kind: 'findall', say: 'Read. Tap the sentence for this picture.', show: '<div class="krkey"><img src="' + PIC[right[1]] + '" alt=""></div>', cards: shuffle(three).map(sn), find: [sn(right)], why: '<b>' + right[0] + '.</b>', n: right[0], short: 'Read and match', ansText: right[0], pay: 'You read it!' }; };
     var FEW = C.kind === 'letter' && FIRST[L].filter(function (w) { return w !== KEY[L]; }).length < 2;   /* a letter with too few pictures (u, l, y): words he reads instead */
     var MIX = {
