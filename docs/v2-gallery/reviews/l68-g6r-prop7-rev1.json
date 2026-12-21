@@ -1,0 +1,37 @@
+{
+ "reviewer": "fresh independent reviewer, rev1 (2026-12-21); v2/app/g6-math/prop7.js as it is now on the checked-out branch (bakery-counter scene rebuild, P8-L68-G6R); screenshots shots/g6-math prop7-1366-* and prop7-390-* (hook, teach1, teach2, we1, we4, we6, check, done)",
+ "method": "prop7.js loaded in node with stub PV/G4/STAGE/document; 300 rounds of every maker (I.cut, I.pair, I.join, I.split, I.same, I.name, I.miss) worked again from what the boy sees: every gap of every cut tray, every pair of every tag set (x: product a multiple of 10; +: sum a multiple of 10 or 100), join total and buttons, every pick option evaluated, every 0..99 value tried in the missing-number pad. Fixed items (review1 34 x 12, review2, we2, we3, teach1-3, reteach) worked by hand. Every boy-facing line (say, show, hints, why, wrong lines, pay, demo lines, Today, Done, at-home) read as the weakest Grade 6 reader. Game half: sky-bridges bank.js EX7.P7.",
+ "lessons": {
+  "g6-math/prop7": {
+   "scores": {
+    "goal": 4,
+    "teaching": 4,
+    "progression": 4,
+    "thinking": 4,
+    "mistakes": 4,
+    "variety": 4,
+    "taught": 2,
+    "correct": 2,
+    "warm": 4,
+    "feel": 4,
+    "words": 4,
+    "answers": 1,
+    "pair": 4
+   },
+   "verdict": "FAIL",
+   "must_fix": [
+    "I.cut / cutAct (we1, short try slots 1 and 6, check item 1, reteach we9): a second right answer is marked wrong in 300 of 300 items. Cutting after c gives the parts a x c and a x b, the same two parts in the other order (e.g. 2 x (4 + 3): the cut after 3 gives 2 x 3 = 6 and 2 x 4 = 8, total 14), but finish(k === b) marks it wrong and says 'That cut gives 2 x 3 and 2 x 4. We need 2 x 4 and 2 x 3.' This punishes the swap the lesson itself teaches. Fix: accept k === b || k === c (b != c already), and change it.auto's wrong gap so it is never b or c (b - 1 can equal c, e.g. 2 x (4 + 3)); update the header 'Two-right test' line.",
+    "check (checkSet): I.same ('Which one has the same value?') and I.miss ('What number is missing?' pad) are used only in the check; no Watch me, Together or short-try screen gives him either kind first. Fix: put I.same and I.miss into the short try (e.g. Level 1 [I.cut, I.miss], Level 3 [I.join, I.same], moving I.name to a Together that already exists) or replace those two check items with kinds he has done (cut/pair/join/name)."
+   ],
+   "notes": [
+    "Answers: apart from the cut bug, 0 wrong keys in 300 rounds of every maker: pair always has exactly one round pair (x: 25 and 4, 5 and 2, 125 and 8; +: exactly one pair summing to 100, no other sum a multiple of 10); join answer = b + c, always 10 or 12, inside the 8..12 buttons; split, same, name, miss keys right, no decoy equal in value, no second missing number; every why line is true. Fixed items right (34 x 12 = 408; 3 + 2^2 x 5 = 23; 5 x (8 + 2) = 50, decoys 42 and 21; 4 x 23 = 92; 25 x 7 x 4 = 700; 36 + 19 + 64 = 119; 5 x 9 + 5 x 1 = 50; 40 - 4 = 36).",
+    "Should fix (taught): we5 / I.name 'Group another way' shows '(a x b) x c = a x (b x c)', and I.same k=2 shows '(a + b) + c = a + (b + c)'. teach2 never shows the ( ) moving; it only lights two tags. Add a teach2 line such as '(25 x 7) x 4 = 25 x (7 x 4)? The ( ) moved.' or draw the ( ) on the tags.",
+    "Should fix (reteach): the reteach teaches 'fill to 10, take some away' (4 x 9 = 40 - 4), but its try is I.cut, which never uses fill-and-take-away. Either end on a cut item framed as 'one part of a full tray', or make the try a fill item (e.g. a x 9 = a x 10 - a).",
+    "Should fix (phone): at 390 the scissor buttons are width 3.2% with min-width 0, about 11 px wide on a 10-column tray (prop7-390-008-we1). Too small to tap on a phone; give them a min width (e.g. 28px) or tap the gap between columns.",
+    "Pair with the game: P7 'Smart order' has a x 25 x 4, a x 2-digit split, a + b + c regrouped to make a ten (38 + 2), and 5 x a x 2. The lesson matches all four moves, but its + pairs always make 100, while the game's make a ten (40, 30, 60, 70 ...). Add some + pairs that make a ten (e.g. 38, 47, 2) so the game's third family is practised.",
+    "Words: big instruction lines are short and plain ('Cut it: 2 x (4 + 3).', 'Tap the two to do first.', 'Find 3 x 3 + 3 x 7.'). 'Round number' is never said in a Watch me; teach2 line 3 could say '100 is a round number.' Today 'I can change how it looks and keep its value.' is plain. No method words found.",
+    "Look: hook, teach1, we1, we4, we6, teach2, check and done read well at 1366 and 390; trays, tags and labels are clear; the join buttons show the rolls so he can count one row. On the missing-number check (prop7-1366-044) the bakery picture is plain while the problem is only text; a tray drawn on the counter would help."
+   ]
+  }
+ }
+}

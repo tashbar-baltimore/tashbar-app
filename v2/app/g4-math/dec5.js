@@ -17,6 +17,7 @@
   var Q = '<span style="color:#e0452b">?</span>';
   var mix = function (a) { return a.slice().sort(function () { return Math.random() - .5; }); };
   var PL = ['tenths', 'hundredths', 'thousandths'];
+  var pl = function (dg, p) { return +dg === 1 ? PL[p].slice(0, -1) : PL[p]; };   /* 1 tenth, 2 tenths */
   /* a number as thousandths (an integer): t = 2473 is 2.473; txt(t, places) writes it with that many places after the point */
   var txt = function (t, p) { p = p == null ? 3 : p; var s = String(t % 1000 + 1000).slice(1, 1 + p); return Math.floor(t / 1000) + (p ? '.' + s : ''); };
   var short = function (t) { return t % 10 ? txt(t, 3) : t % 100 ? txt(t, 2) : txt(t, 1); };   /* no zeros at the end */
@@ -36,8 +37,8 @@
         why: o + ' ones, the point, then tenths, hundredths, thousandths: <b>' + txt(t) + '</b>.' }; },
     /* what is the digit worth: the same digit named in three places */
     worth: function () { var t = num(), p = R(0, 2), dg = [Math.floor(t / 100) % 10, Math.floor(t / 10) % 10, t % 10][p];
-      return { kind: 'pick', say: 'What is the <em>' + dg + '</em> worth?', show: chart(t, p + 1), opts: [dg + ' ' + PL[p], dg + ' ' + PL[(p + 1) % 3], dg + ' ' + PL[(p + 2) % 3]], right: 0, n: dg + ' ' + PL[p], short: dg + ' in ' + txt(t),
-        why: 'The ' + dg + ' is ' + ['1', '2', '3'][p] + ' place' + (p ? 's' : '') + ' after the point: <b>' + dg + ' ' + PL[p] + '</b>.' }; },
+      return { kind: 'pick', say: 'What is the <em>' + dg + '</em> worth?', show: chart(t, p + 1), opts: [dg + ' ' + pl(dg, p), dg + ' ' + pl(dg, (p + 1) % 3), dg + ' ' + pl(dg, (p + 2) % 3)], right: 0, n: dg + ' ' + pl(dg, p), short: dg + ' in ' + txt(t),
+        why: 'The ' + dg + ' is ' + ['1', '2', '3'][p] + ' place' + (p ? 's' : '') + ' after the point: <b>' + dg + ' ' + pl(dg, p) + '</b>.' }; },
     /* write thousandths: 7, 45 or 425 thousandths (never a whole hundredth) */
     thou: function () { var w = R(0, 2), k = w === 0 ? R(1, 9) : w === 1 ? R(11, 99) : R(101, 999); while (k % 10 === 0) k++;
       return { kind: 'pad', n: k / 1000, max: 4, dec: true, say: 'Write it as a decimal.', show: B(k + ' thousandths = ' + Q), short: k + ' thousandths',
