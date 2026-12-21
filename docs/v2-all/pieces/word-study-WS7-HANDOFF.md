@@ -16,7 +16,7 @@ Owner: session_01BjtXCRejRF6GSzUycpfPpn · lock `claude/claim-word-study-WS7` ·
 7. (2026-12-20/21) **G6 random tapping, CPU 4x slower, 5 minutes each** (script `scratchpad/ws7/g6.js`, not kept): 1366 (G6U8 from a lesson) 258 taps, 0 page errors, longest still 23 s (a teaching card waiting for its button); 390 (WS7 from a lesson) 431 taps, 0 page errors, longest still 29 s. No freeze. `node v2/tests/snowline.js`: all ok, 0 fail (bank 19 + page at 1366 and 390).
 
 ## Next (exact next step first)
-1. Fourth fresh check of the review-3 fixes (file `docs/v2-all/reviews/snowline-ws7-rev4.md`), then its MUST notes, then a GREAT-GAMES scoreboard line and the card `pieces/snowline.md`.
+1. Fifth fresh check of the review-4 fixes (file `docs/v2-all/reviews/snowline-ws7-rev5.md`), then its MUST notes, then a GREAT-GAMES scoreboard line and the card `pieces/snowline.md`.
 2. Level 3 (WS3) when its lessons are listed: re-run mk-ws.js, check answers, add half.js lines.
 
 ## Review 1 fixes (2026-12-21)
@@ -38,6 +38,10 @@ Owner: session_01BjtXCRejRF6GSzUycpfPpn · lock `claude/claim-word-study-WS7` ·
 - MUST 4: WS28 finds gone, le spelling gates instead (little / littel / litle); no fit left where a/an gives it away (ANFIX swaps a wrong gate for a level word with the same article; 3 with no such word are out).
 - MUST 5: spellMiss says "guard has ar, not or" (r-controlled first; u after g/q is not a vowel team).
 - SMALL: third spelling built on the swap half the time (the right one is not always 'between'); no doubled last letter; Learn it again in a spelling level only for spelling slips.
+
+## Review 4 fixes (2026-12-21, `reviews/snowline-ws7-rev4.md`)
+- MUST 1: the third spelling is the same word with a third spelling of the taught part (sound / sownd / sawnd; distance / distence / distince): all three differ only in that part, so no gate is 'between' and no odd double; spellMiss names the whole taught part ("harmless has less, not lis").
+- MUST 2: G6U13 repetitive and positive fits out (creative / active also fit).
 
 ## Decided (and why)
 - Level 6-7 labels: the root alone when "root (meaning)" does not fit 12 letters, the same for every gate of that level (a mix of glossed and bare gates would be a clue).

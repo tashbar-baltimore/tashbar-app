@@ -194,6 +194,10 @@
     if (!r && x.length === 1 && (c.charAt(k - 1) === x || c.charAt(k + 1) === x)) return la + ' has one ' + x + '.';
     if (!x && r.length === 1 && (la.charAt(k - 1) === r || la.charAt(k + 1) === r)) return la + ' has ' + r + r + '.';
     if (!r || !x) return '';
+    /* WS7 review 4: the taught part the slip is in, whole (ance, not ince; less, not lis; ou, not aw) */
+    var TP = ['ance', 'ence', 'less', 'ness', 'eer', 'ear', 'ere', 'ou', 'ow', 'oi', 'oy', 'ai', 'ay', 'ar', 'or'], d0 = la.length - c.length;
+    for (var t = 0; t < TP.length; t++) { var p0 = la.lastIndexOf(TP[t]); if (p0 < 0 || p0 > k || p0 + TP[t].length < la.length - m) continue;
+      var xs = c.slice(p0, p0 + TP[t].length - d0); if (xs && xs !== TP[t] && la.slice(0, p0) === c.slice(0, p0)) return la + ' has ' + TP[t] + ', not ' + xs + '.'; }
     var sf = /(ance|ence|less|ness|ant|ent|able|ible|tion|sion)$/.exec(la);
     if (sf && la.length - k <= sf[1].length && c.slice(la.length - sf[1].length - (la.length - c.length)).length) { r = la.slice(-sf[1].length); x = c.slice(c.length - r.length); }   /* ance, not ence */
     else { var V = /[aeiouwy]/;

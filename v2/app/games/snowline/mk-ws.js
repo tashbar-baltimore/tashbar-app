@@ -21,6 +21,7 @@ const BLOCK = {
   'G7U12:fit:musician': 'physician also fits', 'G5U19:fit:searcher': 'rancher also fits', 'G8U9:fit:laboratory': 'library also fits', 'G5U20:fit:hesitance': 'persistence nearly fits',
   'G6U14:fit:excitement': 'activity nearly fits', 'G6U11:fit:courageous': 'furious nearly fits', 'G7U12:fit:confusion': 'attention nearly fits', 'G5U19:fit:moisture': 'mixture nearly fits',
   'G6U13:fit:attractive': 'every an- wrong gate also fits a window display', 'WS18:fit:oar': 'only oar takes an (no other vowel word fits)', 'G8U9:fit:ordinary': 'only ordinary takes an',
+  'G6U13:fit:repetitive': 'creative also fits a long song', 'G6U13:fit:positive': 'active nearly fits',
   'G8U4:fit:categorize': 'classify also fits', 'G8U4:fit:indicate': 'identify nearly fits', 'G6U8:fit:inactive': 'incapable nearly fits', 'G7U12:fit:action': 'attention nearly fits',
   /* WS7 answer-key read (2026-12-20, Levels 6-7 and Level 2 Units 26-30): a decoy also fits, or sounds the same */
   'G7U3:read:accept': 'except sounds almost the same', 'G7U3:read:except': 'accept sounds almost the same',
@@ -356,20 +357,15 @@ function spellOf(w, pile, other, lv, items) { if (/^G1U/.test(lv)) return null; 
   /* the other pile's letters must really be in its words (ou/ow yes; 'one beat' no) */
   if ((items || []).filter((d) => d[0] === 'sort' && d[2] === other && String(d[1]).toLowerCase().includes(op)).length < 2) return null;
   const at = /at the end/.test(pile) ? lw.lastIndexOf(mine) : lw.indexOf(mine), swap = lw.slice(0, at) + op + lw.slice(at + mine.length);
-  let v3 = ''; const dbl = /([b-df-hj-np-tv-z])\1/.exec(lw);
-  if (dbl && (dbl.index + 1 < at || dbl.index >= at + mine.length)) v3 = lw.slice(0, dbl.index) + lw.slice(dbl.index + 1);
-  else { for (let i = 1; i < lw.length; i++) { if (i >= at && i < at + mine.length) continue; if (/[b-df-hj-np-tv-z]/.test(lw[i]) && /[aeiouy]/.test(lw[i - 1] || '')) { v3 = lw.slice(0, i) + lw[i] + lw.slice(i); break; } } }
-  if (!v3) for (let i = lw.length - 2; i > 0; i--) { if ((i < at || i >= at + mine.length) && /[b-df-hj-np-tv-z]/.test(lw[i]) && lw[i] !== lw[i - 1] && lw[i] !== lw[i + 1]) { v3 = lw.slice(0, i) + lw[i] + lw.slice(i); break; } }
+  /* WS7 review 4 MUST 1: the third gate is the same word with a third spelling of the taught part (sound / sownd / sawnd): all three differ only
+     there, so no gate sits 'between' the others and every miss line names that part */
+  const THIRD = { ou: 'aw', ow: 'aw', oi: 'oe', oy: 'oe', ai: 'ae', ay: 'ey', eer: 'ere', ear: 'ere', ere: 'eir', ar: 'er', or: 'ur', ance: 'ince', ence: 'ince', less: 'lis', ness: 'nis' };
+  const v3 = THIRD[mine] && THIRD[mine] !== op ? lw.slice(0, at) + THIRD[mine] + lw.slice(at + mine.length) : '';
   /* real words the swap can make that are not in any level (read and checked by hand, WS7 2026-12-21) */
   if (/^(dependance|fulness|stilness|harn|stear|warn|fart|spork|dear|hear|wear|bear|pear|tear|near|year|fear|cord|bard|lord|ward|word|form|farm|core|card|stork|stark|sport|sow|cow|now|town|gown|foul|tout|toy|boy|bay|day|ray|gain|main|lain)$/.test(swap)) return null;
-  if (/^(dependance|fulness|stilness)$/.test(v3)) return null;
+  if (/^(heir|brawn|joe|dependance|fulness|stilness|sawn|lawn|dawn|herd|turn|burn|curl|hurt|bern)$/.test(v3)) return null;
   if (!v3 || v3 === lw || v3 === swap || ALLW.has(swap) || ALLW.has(v3) || swap === lw) return null;
-  /* WS7 review 3 SMALL: the third gate is built on the right word half the time and on the swap the other half, so the right spelling is not
-     always the one 'between' the other two (pick the gate most like both) */
-  let v4 = v3; if ([...lw].reduce((t, ch) => t + ch.charCodeAt(0), 0) % 2) { const sh = v3.length - lw.length, pos = [...v3].findIndex((ch, i) => ch !== lw[i]);
-    const cand = pos >= 0 && pos < at ? (sh > 0 ? swap.slice(0, pos) + v3[pos] + swap.slice(pos) : swap.slice(0, pos) + swap.slice(pos + 1)) : '';
-    if (cand && cand !== swap && cand !== lw && !ALLW.has(cand) && Math.abs(cand.length - lw.length) <= 1) v4 = cand; }
-  return ['spell', w, swap, v4]; }
+  return ['spell', w, swap, v3]; }
 const askOf = (id, p) => FINDASK[id + ':' + p] || (/^ends like /.test(p) ? 'Which word ' + p + '?' : 'Which word has ' + p + '?');
 rows.forEach((r) => r.items.forEach((d) => d.slice(1).forEach((x) => { if (/^[a-z]+$/.test(String(x))) ALLW.add(String(x)); })));
 rows.forEach((r) => {
