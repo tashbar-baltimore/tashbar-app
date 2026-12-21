@@ -31,8 +31,9 @@ hookb: { kind: 'pick', say: 'Which word ends with long e?', show: '<p class="sps
  why: '<b>Honey</b>: h · o · n · ey. Here ey at the end says long e.', pay: 'The team ey can say long e!' },
 teach: [
  { label: 'ee', title: 'Watch me spell <em>reef</em>.', parts: ['r', 'ee', 'f'], notes: ['/r/. Write <b>r</b>.', 'Long e. Write <b>ee</b>.', '/f/. Write <b>f</b>.'], end: 'The team ee says long e: reef.', we: { w: 'sleep', hint: 'Long e: ee, like reef.' } },
- { label: 'ea', title: 'Now <em>peach</em>.', parts: ['p', 'ea', 'ch'], notes: ['/p/. Write <b>p</b>.', 'Long e. Here it is <b>ea</b>.', '/ch/. After two vowels, ch, not tch. Write <b>ch</b>.'], end: 'The team ea says long e: peach.', we: { w: 'cheap', hint: 'Long e: ea, like peach.' } },
- { label: 'ey', title: 'Now <em>valley</em>.', parts: ['v', 'a', 'll', 'ey'], notes: ['/v/. Write <b>v</b>.', 'Short a. Write <b>a</b>.', '/l/. Write <b>ll</b>.', 'Long e at the end. Here it is <b>ey</b>.'], end: 'The ey at the end can say long e: valley, honey. (In they, ey says long a.)', we: { w: 'honey', hint: 'Long e at the end: ey.' } }
+ { label: 'ea', title: 'Now <em>peach</em>.', parts: ['p', 'ea', 'ch'], notes: ['/p/. Write <b>p</b>.', 'Long e. Here it is <b>ea</b>.', '/ch/. After ea, write just <b>ch</b>.'], end: 'The team ea says long e: peach.', we: { w: 'cheap', hint: 'Long e: ea, like peach.' } },
+ { label: 'ey', title: 'Now <em>valley</em>.', parts: ['v', 'a', 'll', 'ey'], notes: ['/v/. Write <b>v</b>.', 'Short a. Write <b>a</b>.', '/l/. Write <b>ll</b>.', 'Long e at the end. Here it is <b>ey</b>.'], end: 'The ey at the end can say long e: valley, honey.', we: { w: 'honey', hint: 'Long e at the end: ey.' } },
+ { label: 'e_e', title: 'Now <em>these</em>.', parts: ['th', 'e', 's', 'e'], notes: ['/th/. Write <b>th</b>.', 'Long e. Write <b>e</b>.', '/z/. Here it is <b>s</b>.', 'Add a silent <b>e</b>. It makes e say its name.'], end: 'e, then s, then silent e: these.', we: { w: 'scene', hint: 'e, then n, then silent e.' } }
 ],
 who: { kind: 'who', say: 'How do you spell "money"? Who’s right?', show: '<p class="spsent">Put your ___ in the tzedakah box.</p>',
  opts: [ { name: 'Dovid', pic: '/pics/core-c45-cast-dovid.webp', say: 'money' }, { name: 'Tzvi Hirsch', pic: '/pics/core-c45-cast-tzvi.webp', say: 'monee' } ], right: 0, c: 'muney',

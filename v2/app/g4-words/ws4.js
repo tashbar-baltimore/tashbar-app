@@ -30,19 +30,20 @@ hook: { label: 'Up high', title: 'Long i, many ways.', pic: '/pics/diamond-kite-
 hookb: { kind: 'pick', say: 'Which word says long i?', show: '<p class="spsent">Long i says its name: i, like <b>kite</b>.</p>', opts: ['flight', 'flit'], right: 0, n: 'flight',
  why: '<b>Flight</b>: f · l · igh · t. The letters igh say long i.', pay: 'The letters igh say long i!' },
 teach: [
- { label: 'igh', title: 'Watch me spell <em>bright</em>.', parts: ['b', 'r', 'igh', 't'], notes: ['/b/. Write <b>b</b>.', '/r/. Write <b>r</b>.', 'Long i. Write <b>igh</b>. The g and h are quiet.', '/t/. Write <b>t</b>.'], end: 'It is igh before t: bright, flight, sight.', we: { w: 'flight', hint: 'igh before t, like bright.' } },
- { label: 'y', title: 'Now <em>reply</em>.', parts: ['r', 'e', 'p', 'l', 'y'], notes: ['/r/. Write <b>r</b>.', 'A quick, soft e. Write <b>e</b>.', '/p/. Write <b>p</b>.', '/l/. Write <b>l</b>.', 'Long i at the end. Here it is <b>y</b>.'], end: 'The y at the end can say long i: reply, shy, pry. (In happy and baby, y says long e.)', we: { w: 'shy', hint: 'Long i at the end: y.' } },
- { label: 'i + mb', title: 'Now <em>climb</em>.', parts: ['c', 'l', 'i', 'mb'], notes: ['/k/. Write <b>c</b>.', '/l/. Write <b>l</b>.', 'Long i, all alone. Write <b>i</b>.', '/m/, with a quiet b. Write <b>mb</b>.'], end: 'Climb: long i, then mb with a quiet b.', we: { w: 'child', hint: 'Just i: ch, i, l, d.' } }
+ { label: 'i_e', title: 'Now <em>smile</em>.', parts: ['s', 'm', 'i', 'l', 'e'], notes: ['/s/. Write <b>s</b>.', '/m/. Write <b>m</b>.', 'Long i. Write <b>i</b>.', '/l/. Write <b>l</b>.', 'Add a silent <b>e</b>. It makes i say its name.'], end: 'i, then l, then silent e: smile.', we: { w: 'prize', hint: 'i, then z, then silent e.' } },
+ { label: 'igh', title: 'Watch me spell <em>bright</em>.', parts: ['b', 'r', 'igh', 't'], notes: ['/b/. Write <b>b</b>.', '/r/. Write <b>r</b>.', 'Long i. Write <b>igh</b>. The g and h are quiet.', '/t/. Write <b>t</b>.'], end: 'Long i, then t: often igh. Bright, flight, sight. Height is eight with h.', we: { w: 'flight', hint: 'igh before t, like bright.' } },
+ { label: 'y', title: 'Now <em>reply</em>.', parts: ['r', 'e', 'p', 'l', 'y'], notes: ['/r/. Write <b>r</b>.', 'A quick, soft e. Write <b>e</b>.', '/p/. Write <b>p</b>.', '/l/. Write <b>l</b>.', 'Long i at the end. Here it is <b>y</b>.'], end: 'The y at the end can say long i: reply, shy, pry.', we: { w: 'shy', hint: 'Long i at the end: y.' } },
+ { label: 'i + mb', title: 'Now <em>climb</em>.', parts: ['c', 'l', 'i', 'mb'], notes: ['/k/. Write <b>c</b>.', '/l/. Write <b>l</b>.', 'Long i, all alone. Write <b>i</b>.', '/m/, with a quiet b. Write <b>mb</b>.'], end: 'Just i says long i here: climb, child, wild.', we: { w: 'child', hint: 'Just i: ch, i, l, d.' } }
 ],
 who: { kind: 'who', say: 'How do you spell "height"? Who’s right?', show: '<p class="spsent">Measure the ___ of the door.</p>',
  opts: [ { name: 'Yehuda', pic: '/pics/core-c45-cast-yehuda.webp', say: 'hight' }, { name: 'Binyamin', pic: '/pics/core-c45-cast-binyamin.webp', say: 'height' } ], right: 1, c: 'hite',
  why: 'Height is h + eight, with long i: <b>height</b>.', pay: 'Binyamin remembered eigh!', hint: 'It is spelled like eight, plus h.' },
 we3: { w: 'smile', hint: 'Spell it: i, then silent e at the end.' },
 par: { who: 'Avrumi', pic: '/pics/diamond-kite-in-sky.webp', alt: 'A kite in the sky',
- text: 'We went to clime a big hill. The sun was brite. My little brother was shi, but he held my hand. At the top we saw a wyld deer. What a site! I could not stop my smyle.',
- fix: [['clime', 'climb'], ['brite', 'bright'], ['shi', 'shy'], ['wyld', 'wild'], ['site', 'sight'], ['smyle', 'smile']] },
+ text: 'We went to climm a big hill. The sun was brite. My little brother was shi, but he held my hand. At the top we saw a wyld deer. What a sigt! I could not stop my smyle.',
+ fix: [['climm', 'climb'], ['brite', 'bright'], ['shi', 'shy'], ['wyld', 'wild'], ['sigt', 'sight'], ['smyle', 'smile']] },
 oops: { say: 'Tzvi Hirsch spelled flight as flite. Why is it wrong?', pic: '/pics/core-c45-cast-tzvi.webp', alt: 'Tzvi Hirsch',
  wrote: 'Our <b>flite</b> left at night.', opts: ['Long i before t is often igh.', 'Flight ends in y.', 'Flight has a short i.'], right: 0, n: 'igh',
- why: 'Like night and bright: <b>flight</b>.', pay: 'It is igh before t!', w: 'flight' },
+ why: 'Like night and bright: <b>flight</b>.', pay: 'Long i before t: often igh!', w: 'flight' },
 done: { say: 'I can spell long i many ways!', pic: '/pics/core-c45-p-spell.webp', alt: 'A spelling bee on a stage', home: 'Ask someone to read you 10 of the words. Spell each one.' }
 });
