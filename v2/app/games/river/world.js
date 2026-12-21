@@ -116,7 +116,11 @@ export async function createWorld(canvas) {
     houses.done(); locks.done();
     if (eagle) { eagle.visible = mood === 'c3' || mood === 'c4'; const a = st.clock * 0.35; eagle.position.set(Math.sin(a) * 12, 9.5 + Math.sin(a * 2) * 1.2, -34 + Math.cos(a) * 10); eagle.rotation.set(0, -a + Math.PI / 2, Math.sin(a) * 0.3); }
   }
-  const pines = instanced(pineS, NP, 1), rocks = instanced(rockS, NR, 1), peaks = instanced(peakS, 12, 1, m => { m.fog = false; });
+  /* review 10 (ingredient 3): the pines sway in the wind, each one a little out of step */
+  const windU = { value: 0 };
+  const sway = m => { m.onBeforeCompile = sh => { sh.uniforms.uWind = windU; sh.vertexShader = 'uniform float uWind;\n' + sh.vertexShader.replace('#include <begin_vertex>',
+    '#include <begin_vertex>\n#ifdef USE_INSTANCING\n float ph = instanceMatrix[3][0] * 0.13 + instanceMatrix[3][2] * 0.07;\n#else\n float ph = 0.0;\n#endif\n float hy = max(transformed.y, 0.0); transformed.x += sin(uWind * 1.6 + ph) * 0.05 * hy * hy; transformed.z += cos(uWind * 1.1 + ph) * 0.02 * hy * hy;'); }; };
+  const pines = instanced(pineS, NP, 1, sway), rocks = instanced(rockS, NR, 1), peaks = instanced(peakS, 12, 1, m => { m.fog = false; });
   /* review 2 (ingredient 2): the gorge is a real place: tall rock walls close in at both edges of the river while it lasts */
   const NWALL = 56, walls = instanced(rockS && rockS.clone(), NWALL, 1, m => { if (m.color) m.color.multiplyScalar(0.75); }), wall = [], gorge = { on: false, k: 0, kTo: 0 };
   { const r = rnd(97); for (let i = 0; i < NWALL; i++) { const side = i % 2 ? 1 : -1; wall.push({ i, side, x: side * (RW + 1.2 + r() * 2.2), off: Math.floor(i / 2) * 5.2 + r() * 2, w: 3.5 + r() * 2.5, h: 7 + r() * 9, rot: r() * 6.28, s: 0 }); } }
@@ -176,8 +180,8 @@ export async function createWorld(canvas) {
   /* ---------- crates: the second job (review 1: it must be academic). A crate floats down between ropes with a number on its board;
      he steers into it only when it equals his last answer, and steers around a look-alike. The game says which is which. ---------- */
   const logMat = new THREE.MeshStandardMaterial({ map: T.bark, roughness: 0.9 });
-  const crateMat = new THREE.MeshStandardMaterial({ map: T.planks, color: 0xe8d2a8, roughness: 0.85 });
-  const logs = []; for (let i = 0; i < 2; i++) { const m = new THREE.Group(), box = new THREE.Mesh(new THREE.BoxGeometry(1.5, 1.1, 1.5), crateMat); box.position.y = 0.25; m.add(box);
+  const crateT = texL.load('/pics/game-river-cargo-books.webp'); crateT.colorSpace = THREE.SRGBColorSpace;   /* review 10: the painted crates of sefarim (GAME-RIVER-2), not a box drawn in code */
+  const logs = []; for (let i = 0; i < 2; i++) { const m = new THREE.Group(), box = new THREE.Sprite(new THREE.SpriteMaterial({ map: crateT, transparent: true })); box.scale.set(1.9, 1.9, 1); box.center.set(0.5, 0.15); box.position.y = 0; m.add(box);
     const bd = new THREE.Mesh(new THREE.PlaneGeometry(1.9, 1.33), new THREE.MeshBasicMaterial({ transparent: true })); bd.position.set(0, 1.75, 0); m.add(bd);
     m.visible = false; scene.add(m); logs.push({ m, bd, s: 0, x: 0, live: false, hit: false }); }
 
@@ -202,7 +206,7 @@ export async function createWorld(canvas) {
   const ropeMat = new THREE.MeshStandardMaterial({ map: T.rope, color: 0xd9b98a, roughness: 0.9, transparent: true });
   const archMat = new THREE.MeshStandardMaterial({ color: 0xffc23a, emissive: 0x6a4200, roughness: 0.4 });
   const corkMat = new THREE.MeshStandardMaterial({ map: T.buoy, color: 0xffffff, roughness: 0.6, transparent: true });   /* the painted river float (GAME-RIVER-1 item 8) */
-  const floatMat = new THREE.MeshStandardMaterial({ map: T.planks, color: 0xffffff, roughness: 0.8, transparent: true });
+  const floatMat = new THREE.MeshStandardMaterial({ map: T.buoy, color: 0xffffff, roughness: 0.7, transparent: true });   /* the painted river float */
   const lanTpl = lanS ? fit(lanS, 1.9) : null;
   /* the people of the river (painted cut-outs from art/, RULES 17): one stands on the bank at each rope and cheers a right channel */
   const PPL = ['/pics/game-harbour-keeper.webp', '/pics/game-harbour-docker.webp', '/pics/game-harbour-boy-rope.webp', '/pics/game-harbour-men-group.webp'].map(u => { const t = texL.load(u); t.colorSpace = THREE.SRGBColorSpace; return t; });
@@ -297,7 +301,8 @@ export async function createWorld(canvas) {
       if (G && G.stuck && !G.freed) { Tr = G.s - AGROUND; st.speed = 0; }
       if (G && !G.done && G.chosen < 0 && G.s - Tr < (st.rapids > 0.5 ? AGROUND + 1 : WAIT)) { Tr = G.s - (st.rapids > 0.5 ? AGROUND + 1 : WAIT); st.speed = 0; }
       if (G && st.rapids > 0.3) G.group.rotation.z = Math.sin(st.clock * 2.6) * 0.03 * st.rapids;   /* the rope swings in the white water */
-      if (G && G.ppl) { if (G.cheer > 0) { G.cheer -= dt; G.ppl.position.y = G.ppl.userData.y0 + Math.abs(Math.sin(G.cheer * 9)) * 0.45; G.ppl.material.rotation = Math.sin(G.cheer * 12) * 0.08; } else { G.ppl.position.y = G.ppl.userData.y0 + Math.sin(st.clock * 1.5) * 0.03; G.ppl.material.rotation = 0; } }
+      windU.value = st.clock;
+      if (G && G.ppl) { if (G.slump > 0) { G.slump -= dt; G.ppl.position.y = G.ppl.userData.y0 - 0.22 * Math.min(1, G.slump * 2); G.ppl.material.rotation = 0.1 * Math.min(1, G.slump * 2); } else if (G.cheer > 0) { G.cheer -= dt; G.ppl.position.y = G.ppl.userData.y0 + Math.abs(Math.sin(G.cheer * 9)) * 0.45; G.ppl.material.rotation = Math.sin(G.cheer * 12) * 0.08; } else { G.ppl.position.y = G.ppl.userData.y0 + Math.sin(st.clock * 1.5) * 0.03; G.ppl.material.rotation = 0; } }
       if (G) { G.group.position.z = -(G.s - Tr);
         if (G.reveal != null && G.reveal < 1) { G.reveal = Math.min(1, G.reveal + dt * 1.4); setMist((G.mist || 0) * (1 - G.reveal));
           G.lanes.forEach((l, i) => { G.lanG[i].position.x += (l.to - G.lanG[i].position.x) * Math.min(1, dt * 4); G.tags[i].material.opacity = Math.min(1, G.reveal * 1.6); }); }
@@ -340,7 +345,7 @@ export async function createWorld(canvas) {
     /* he chose a lane: the boat steers there; on a wrong one the water is shallow (a sand bar shows) and the boat scrapes and slows */
     commit(lane, ok, rightLane, fast) { if (!G || G.chosen >= 0) return; G.chosen = lane; G.ok = ok; st.xTo = G.lanes[lane].x * 0.98;
       if (ok && fast) st.zoom = 1.4;
-      if (!ok) { G.sandX = G.lanes[lane].x; sandMat.opacity = 0.75; G.right = rightLane; }
+      if (!ok) { G.sandX = G.lanes[lane].x; sandMat.opacity = 0.75; G.right = rightLane; G.slump = 1.4; }   /* the bank group slumps for a moment */
       else { G.cheer = 2.2; const lx = G.lanes[lane].x; setTimeout(() => { foam(lx - 0.75, -11, 26, 0.5, 3.2); foam(lx + 0.75, -11, 26, 0.5, 3.2); }, 250); setTimeout(() => { foam(st.x, -1, 40, 2.4, 2.2); st.kick = 0.35; }, 600); }
       reveal(rightLane); },
     gateDist: () => (G ? G.s - Tr : null),

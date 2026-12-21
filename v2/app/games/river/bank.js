@@ -746,6 +746,7 @@
       var a = f[0], b = f[1], v = a / b, glue = Number(a + '' + b) / 100, o = i % 2 ? 0.1 : -0.1;
       push(W12, { kind: 'spot', h: 1, t: 'Steer to ' + a + '/' + b + '.', say: 'Steer to ' + say(N(a, b)) + '.', line: DROPE, right: Dn(v), cands: [
         { x: Dn(glue), slip: 'glue', why: a + '/' + b + ' is not ' + glue + '. Divide: ' + a + ' ÷ ' + b + '.' },
+        { x: Dn(a / 10), slip: 'top', why: a + '/' + b + ' is not ' + pl(a, 'tenth') + '. Divide: ' + a + ' ÷ ' + b + '.' },
         { x: Dn(v + o), slip: 'count', why: isF(v + o) + ' ' + a + ' ÷ ' + b + ' = ' + v + '.' },
         { x: Dn(v - o), slip: 'count', why: isF(v - o) + ' ' + a + ' ÷ ' + b + ' = ' + v + '.' }],
         why: a + ' ÷ ' + b + ' = ' + v + '.' });
@@ -882,7 +883,7 @@
   (function () {
     [[-2.5, 4], [1.5, -4], [-3.5, 1], [-1.5, -2], [2, -4.5], [-0.5, 3], [3.5, -1.5], [-4, 2.5], [-1, -2.5], [4.5, -2]].forEach(function (x, i) {
       var a = x[0], b = x[1], s = Math.round((a + b) * 10) / 10, o = i % 2 ? 1 : -1;
-      push(W15, { kind: 'spot', h: a * b < 0 ? 2 : 1, t: 'Steer to ' + nm(a) + ' + ' + sg(b) + '.', say: 'Steer to ' + say(Z1(a)) + ' plus ' + say(Z1(b)) + '.', line: zr(5, 0.5, 5), right: Z1(s),
+      push(W15, { kind: 'spot', h: a * b < 0 ? 2 : 1, t: 'Steer to ' + nm(a) + ' + ' + sg(b) + '.', say: 'Steer to ' + say(Z1(a)) + ' plus ' + say(Z1(b)) + '.', line: zr(10, 0.5, 10), right: Z1(s),   /* review 10: room for the sizes slip (−2.5 + 4 is not −6.5) */
         cands: plusSlips(a, b, s).concat([{ x: Z1(s + o), slip: 'count', why: 'Start at ' + nm(a) + '. Go ' + Math.abs(b) + (b < 0 ? ' left.' : ' right.') }]),
         why: rule(a, b, s) });
     });
