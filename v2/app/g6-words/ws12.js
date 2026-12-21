@@ -42,7 +42,7 @@ hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="sps
 teach: [
  { label: 'ant', title: 'Watch me spell <em>important</em>.', parts: ['import', 'ant'], notes: ['The family word is import<b>ance</b>.', 'Ance goes with <b>ant</b>.'], end: 'import + ant: important.' },
  { label: 'ent', title: 'Now <em>different</em>.', parts: ['differ', 'ent'], notes: ['The family word is differ<b>ence</b>.', 'Ence goes with <b>ent</b>.'], end: 'differ + ent: different.' },
- { label: 'ient', title: 'Now <em>patient</em>.', parts: ['pa', 'tient'], notes: ['Say it: pay-shent.', 'Write shent as <b>tient</b>. Some words use <b>cient</b>.'], end: 'pa + tient: patient.', we: { w: 'ancient', hint: 'Like efficient: shent is cient.' } }
+ { label: 'ient', title: 'Now <em>patient</em> and <em>ancient</em>.', parts: ['pa', 'tient'], notes: ['Say it: pay-shent.', 'Write shent as <b>tient</b>. Some words use <b>cient</b>.'], end: 'pa + tient: patient. an + cient: ancient.', we: { w: 'ancient', hint: 'Like efficient: shent is cient.' } }
 ],
 who: { kind: 'who', say: 'Who spelled the missing word right?', show: '<p class="spsent">You did an ___ job!</p>',
  opts: [ { name: 'Yoni', pic: '/pics/ws6-cast-yoni.webp', say: 'excellent' }, { name: 'Eli', pic: '/pics/ws6-cast-eli.webp', say: 'excellant' } ], right: 0, c: 'exelent',

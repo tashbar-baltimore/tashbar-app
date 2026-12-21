@@ -252,7 +252,7 @@ WSU({
 "Write <b>s</b>.",
 "Write <b>t</b>."
 ],
-"end": "The wr says r: wrist."
+"end": "The wr says r: wrist. In gnat and sign, gn says n. In scene and scent, sc says s."
 }
 ],
 "who": {

@@ -20,6 +20,7 @@ body.st{background:#1d2a3d;overflow:hidden}
 .l-dusk{background:linear-gradient(rgba(30,25,90,.62),rgba(255,100,60,.38));opacity:.55}
 .cc-root.rush .cc-light{animation:cc-rush 1.6s ease-in-out infinite}
 @keyframes cc-rush{50%{filter:brightness(.8)}}
+.cc-left{display:inline-block;margin:0 8px;padding:2px 10px;border-radius:12px;background:#c8442f;color:#fff;font-style:normal;font-weight:800;animation:cc-rush 1.6s ease-in-out infinite}
 /* the weather (light only): snow, water glints, drifting seeds; two layers at two speeds */
 .cc-amb{position:absolute;inset:-20% 0 0 0;pointer-events:none}
 .a-snow{background-image:radial-gradient(circle,rgba(255,255,255,.95) 0 2.5px,transparent 3.5px),radial-gradient(circle,rgba(255,255,255,.8) 0 1.8px,transparent 2.8px);background-size:90px 110px,140px 130px;animation:cc-snow 14s linear infinite}
@@ -151,7 +152,7 @@ body.st{background:#1d2a3d;overflow:hidden}
 .cc-car{position:absolute;z-index:1;top:16vh;height:22vh;pointer-events:none;filter:drop-shadow(0 8px 10px rgba(0,0,0,.35))}
 .cc-car.glide{left:-12vw;animation:cc-glide 26s linear infinite}
 @keyframes cc-glide{from{transform:translate(0,9vh)}to{transform:translate(70vw,-6vh)}}
-.cc-car.come{left:calc(100vw - 3vw - min(640px,52vw) - 22vh);transform:translate(calc((1 - var(--cc-p,0)) * 60vw),calc((1 - var(--cc-p,0)) * -6vh));transition:transform 1.2s cubic-bezier(.3,.8,.3,1)}
+.cc-car.come{left:calc(100vw - 3vw - min(640px,52vw) - 22vh);transform:translate(calc((1 - var(--cc-q,0)) * 60vw),calc((1 - var(--cc-q,0)) * -6vh));transition:transform 1.2s cubic-bezier(.3,.8,.3,1)}
 /* the teaching: Rebbe thinks it through with him */
 .cc-tbox{position:relative}
 .cc-trebbe{float:right;height:150px;margin:-6px -6px 0 8px;object-fit:contain}
@@ -162,6 +163,7 @@ body.st{background:#1d2a3d;overflow:hidden}
 .l-none{display:none}
 /* phone */
 @media (max-width:700px){
+  .cc-left{font-size:12px;white-space:nowrap;margin:0 4px;padding:1px 6px}
   .cc-trail{padding:4px 8px;gap:8px}.cc-trail b{font-size:17px}.cc-trail small{display:none}
   .cc-dots{gap:6px;padding:5px 8px}.cc-dots i{width:15px;height:15px}
   .cc-main{left:6px;right:6px;width:auto;top:102px;bottom:6px;align-items:flex-end}

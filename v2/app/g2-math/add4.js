@@ -64,7 +64,7 @@
   G4.done(S, { say: 'You can add <em>3-digit</em> numbers!', pic: Y2.END.pic, alt: Y2.END.alt, title: 'The stone yard', home: 'Add 2 big numbers at home. Start with the ones.' }, box);
   /* TEACH IT AGAIN, ANOTHER WAY (TEACH-PRACTICE-DEEPEN 1, Y2): the bins in the yard; now three short sums: hundreds, tens, ones, then put them together. */
   var reteach = function (sc, back) { var p = pair(1), a = p[0], b = p[1], H = Math.floor(a / 100) * 100 + Math.floor(b / 100) * 100, T = a % 100 - a % 10 + b % 100 - b % 10, O = a % 10 + b % 10;
-    PV.show(sc, STAGE.say('Let\'s do it <em>another way</em>: part by part!') + '<p class="hline">' + a + ' + ' + b + '. Hundreds, tens, ones.</p>');
+    PV.show(sc, STAGE.say('Let\'s do it <em>another way</em>: bin by bin!') + '<p class="hline">' + a + ' + ' + b + '. Blocks, then stacks, then stones.</p>');
     PV.next('Show me', function () {
       PV.nextHint = [H + ' + ' + T + ' + ' + O + '.', false];
       PV.ask(sc, { kind: 'pad', n: a + b, max: 3, say: 'Add the 3 parts.', show: '<div class="num" style="text-align:center">' + H + ' + ' + T + ' + ' + O + ' = ' + Q + '</div>', short: 'parts ' + a + ' + ' + b,
