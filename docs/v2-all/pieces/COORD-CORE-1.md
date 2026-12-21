@@ -10,7 +10,7 @@ Base: `claude/v2-all` **a65064fb6** (the shared branch had no new commit between
 - **Messages:** to WS3 (session_01MRZDZMAPpXnwDoENcex7qi), 14:10 UTC, it failed "not found" and was not retried. LEDGER and F-LOOP failed the same way earlier.
 
 ## 1. P3 + P4: answer patterns a boy could pass without the skill. DONE (needs the independent look)
-Patch: `docs/v2-all/pieces/P3P4-ANSWER-PATTERNS.patch` (against a65064fb6, sha256 `8fd9b97b0e59…`; 14 files, small).
+**SUPERSEDED 16:20 (see COORD-ROUTE-2.md): the seats fixed P3/P4 on claude/v2-all; do not apply.** Patch: `docs/v2-all/pieces/P3P4-ANSWER-PATTERNS.patch` (against a65064fb6, sha256 `8fd9b97b0e59…`; 14 files, small).
 
 **The shared cause, fixed once.** Each maker put its two wrong numbers one step below and one step above the answer (±1,000, ±1, ÷10 and ×10), so the right answer was always the middle-sized number. A boy who always picked the middle one passed the check, which is the gate to the game.
 - New in the shared stage: `PV.around3(v, up, down, ok)` in `stage/pv.js`. The wrong numbers come from the same slip, and the right number is at random the smallest, the middle or the biggest.
