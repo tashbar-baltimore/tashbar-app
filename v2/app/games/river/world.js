@@ -263,7 +263,7 @@ export async function createWorld(canvas) {
       t.renderOrder = 5; t.scale.setScalar(BS()); t.position.set(cxOf[i], 2.5 + BS() * (1.4 + rowOf[i] * 1.45), 0.4); G.lanG[i].add(t); G.tags.push(t); if (l.board) l.board.visible = false;
       t.userData.right = i === rightLane; });
     /* review 9 (the pile-up): a rope board a channel now stands on gives way to the channel's own number */
-    G.boards.forEach(b => { if (G.lanes.some(l => Math.abs(l.to - b.position.x) < 1.1 * BS())) b.visible = false; });
+    G.boards.forEach(b => { if (G.lanes.some(l => Math.abs(l.to - b.position.x) < 1.5 * BS())) b.visible = false; });
     G.reveal = 0;
   }
 
