@@ -118,7 +118,7 @@
   function trail() {
     var l = R.lv, h = ''; for (var i = 0; i < l.jobs; i++) h += '<i class="' + (i < R.done ? 'on' : '') + (i === R.done ? ' here' : '') + '"></i>';
     return '<div class="cc-trail"><b>' + esc(l.name) + '</b><span class="cc-dots" role="img" aria-label="' + R.done + ' of ' + l.jobs + ' jobs done">' + h + '<em class="cc-flag"></em></span>' +
-      (R.rush && R.done < l.jobs ? '<em class="cc-left">The car: ' + (l.jobs - R.done) + ' more</em>' : '') +
+      (R.rush && R.done < l.jobs ? '<em class="cc-left">The car comes in ' + (l.jobs - R.done) + (l.jobs - R.done === 1 ? ' job' : ' jobs') + '</em>' : '') +
       (R.path.length > 1 ? '<small>Stop ' + (R.pi + 1) + ' of ' + R.path.length + '</small>' : '') + '</div>';
   }
   function redrawTrail() { var t = $('.cc-trail'); if (t) t.outerHTML = trail(); walk(); }
@@ -287,7 +287,7 @@
       d.querySelector('.st-go').onclick = function () { d.remove(); R.pi++; R.lv = n; R.done = 0; R.slips = {}; R.rush = false; screen(); K.music.play(n.boss ? 'game-music-boss' : 'game-music-play'); next(); };
       return;
     }
-    var last = R.lv, line = last.boss ? 'We made the last cable car! What a trip!' : 'Right on time. Well done!';
+    var last = R.lv, line = last.boss ? 'We made the last cable car home!' : 'Right on time. Well done!';
     K.music.play(null); K.sound('game-jingle-summit', 0.6);
     var pp = P[last.place];
     K.payoff({ bg: last.boss ? '/pics/cc-open-3.webp' : pp[0], alt: last.boss ? 'The last red cable car glows at the top station at dusk' : pp[1], line: line, stars: s, go: 'Next', onDone: endCard,
@@ -331,7 +331,7 @@
       /* rev2 1: a boy who comes from a lesson sees the story once too (it has Skip) */
       $('#go').onclick = function () { if (seen) startRun(path, 0); else story(function () { startRun(path, 0); }); }; return; }
     S.mount({ key: 'cable-car' });
-    ui().innerHTML = '<div class="cc-root">' + bgHtml({ place: 'home' }) + '<main class="cc-start st-card"><h1>The Last Cable Car</h1><p>Keep the bunk\'s trip on time.</p><button type="button" class="st-go" id="go">Start</button></main></div>';
+    ui().innerHTML = '<div class="cc-root">' + bgHtml({ place: 'home' }) + '<main class="cc-start st-card"><h1>The Last Cable Car</h1><p>Keep the trip on time.</p><button type="button" class="st-go" id="go">Start</button></main></div>';
     $('#go').onclick = function () { if (seen) map(); else story(map); };
   }
   window.__cable = {

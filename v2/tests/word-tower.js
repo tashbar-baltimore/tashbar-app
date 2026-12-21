@@ -20,6 +20,9 @@ module.exports = async function (browser) {
     if (l.items.length < 8) bad.push(l.id + ': ' + l.items.length + ' items (want 8)');
     l.items.forEach((d, i) => { const t = l.id + '#' + i;
       if (!d[2] || !d[4]) bad.push(t + ': no ask or no why');
+      /* review GAME6-ART-3: a Level 1 message has its own miss reason, and the reason never holds the answer */
+      if (/^R1-/.test(l.id)) { if (!d[5]) bad.push(t + ': no miss reason'); else { const ans = d[0] === 'pick' ? d[3][0] : d[0] === 'word' ? d[3][0] : '';
+        if (ans && new RegExp('\\b' + ans.replace(/[^A-Za-z ]/g, '') + '\\b', 'i').test(d[5])) bad.push(t + ': the miss reason gives the answer (' + ans + ')'); } }
       let screen = [];
       if (d[0] === 'pick') { if (new Set(d[3]).size !== 3) bad.push(t + ': not 3 different lanterns'); screen = d[3]; }
       else if (d[0] === 'word') { const toks = d[1].split(/\s+/).map(w => w.replace(/^[“"']+|[.,!?;:”"']+$/g, '')).filter(Boolean); d[3].forEach(k => { if (!toks.some(w => B.norm(w) === B.norm(k))) bad.push(t + ': key ' + k + ' is not in the message'); }); screen = toks; }

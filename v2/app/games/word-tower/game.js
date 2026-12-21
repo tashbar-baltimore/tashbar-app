@@ -210,6 +210,7 @@
   /* the miss: one short line; his choice stays dim, the same message stays, and he finds the answer himself. How to do it holds the steps. */
   function show(v) {
     var line = cur.d[0] === 'word' ? 'That word does not answer it. Try again.' : cur.d[0] === 'line' ? 'That sentence does not answer it. Read each one again.' : /___/.test(cur.d[1]) ? 'That word does not make sense there. Try again.' : 'That lantern does not answer it. Try again.';
+    if (cur.d[5]) line = cur.d[5];   /* the message's own reason (review GAME6-ART-3) */
     var go = function () { busy = false; S.speak(cur.d[2]); };
     /* review GAME6-ART-2 (it teaches): the second miss on a floor opens How to do it by itself; from a lesson it offers "Back to the lesson" */
     R.misses = (R.misses || 0) + 1;

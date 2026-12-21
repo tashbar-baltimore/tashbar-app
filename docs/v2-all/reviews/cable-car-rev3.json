@@ -1,0 +1,130 @@
+{
+ "reviewer": "fresh agent (rev3, did not build it)",
+ "date": "2026-12-21",
+ "commit": "dc688fec0",
+ "how": "Served the built copy on port 8742 and played with Playwright (GKIT_SPEED=20, deviceScaleFactor 1): T1-T3 from the lesson at 1366x768 (2 misses, slip 'five' twice -> 'Let's look at it again' with 'Back to the lesson') and at 390x844 (2 misses); U1-U2 at 1366 (slip 'ten' twice -> teaching) and at 390; U3-U5 at 1366 (misses incl. 'side') and 390; FN with cc-stars set at 1366 with a miss; the 3-scene story at both sizes and the map (locked stops, Watch the story). Looked at job, miss, teaching, right-answer/units table, 'The car is coming!', 'The watch stopped!', between-stops, payoff, end card, compare job. Ran node v2/tests/cable-car.js (4 ok, 0 fail) and node v2/tests/game-mistakes.js (17 banks, 1 left to fix, none new). Bank: 56,000 generated jobs (1,000 runs of every job of all 9 stops) plus 20,000 extra FN/T2 jobs, each answer re-worked a second way (clock minutes mod 720, k*factor+r, a vs b), every right answer judged right, wrong answers judged wrong; 10,000 'why' lines checked on non-crossing jobs; time of day checked against each stop's window and the 6:45 last car.",
+ "tests": {
+  "cable-car.js": "4 ok, 0 fails",
+  "game-mistakes.js": "17 banks, 1 left to fix, none new"
+ },
+ "scores": {
+  "1": {
+   "score": 4,
+   "why": "The story is now whole: a 3-scene opening (station, Rebbe hands over the watch, 'The last cable car home leaves at 6:45!') is seen from a lesson too (with Skip); Rebbe Adler stands by every job; stop times fit the day (Peak 8-11, Treehouses 9-12, Lake 12-2, no more 3:46 in the morning); the dusk finale and its payoff are a real ending. Held back from 5: in the finale about 1 'We line up at 5:xx. The car comes at 6:xx' job in 70 shows 6:46-6:54 after the 6:45 last car (and 6:45 itself in about 1 in 50); the finale 'Look at the watch' read job shows 6:46-6:58 (no words, mild); unit stops (apples, juice, boat ride) have no time or story at all; the no-query start card says 'the bunk's trip' while the map says 'the trip'."
+  },
+  "2": {
+   "score": 4,
+   "why": "Something builds in every stop now: in each stop's last 3 jobs a banner 'The car is coming!', a red tag 'The car: N more' and a red cable car sliding in one step per right answer (seen at 11 in a row, car over the card), stronger music, no timer. The finale dims to dusk job by job. Held back: the tag 'The car: 3 more' does not say more of what (jobs); the banner sits over the first line of the question for about 2 seconds at 1366 ('How many ... minutes?' hidden); there is still no trip clock moving to 6:45 across the stops."
+  },
+  "3": {
+   "score": 4,
+   "why": "Rebbe breathes while he waits and pops into poses (thinking, pointing with the watch, cheering), the three boys walk a step per right answer and jump on a right one, the car glides on the cable, snow and leaves drift, the boys walk across the between-stops screen, the payoff has all three jumping. Held back: backgrounds are still, the boys walk in front of Rebbe's legs in the finale (kept on purpose, but it reads as an overlap), the card text at 390 sits under the miss bar so the stop name 'The Treehouses' wraps and is cut by the miss bar, and nothing in the place reacts."
+  },
+  "4": {
+   "score": 4,
+   "why": "Real painted cast that is the same in every picture (Rebbe, three boys, red cars, painted pocket watch with gold rim and correct hands), warm story scenes and a lovely dusk payoff. Held back from 5: the units pictures are tiny (a flat wood-grain swatch for the board shown at 1366 on every board job, three little jugs, one sack), there is no rope, no scale, no balance; the finale background is the Peak tinted; the locked map cards are washed out."
+  },
+  "5": {
+   "score": 3,
+   "why": "Taps answer at once, the hands tick as they turn, the right answer lays out the units one by one, the boys hop on a right, streak counter, the money jar updates. No hit-stop or camera kick, a run of rights feels like one right, and the world does not move when he is right."
+  },
+  "6": {
+   "score": 4,
+   "why": "A miss: red card, a soft sound, one plain line of what went wrong (at most 10 words), the right answer shown on the card (right hands in green; '= 28 quarts.' in the units table; '36 + 6 = 42 inches.'), Rebbe thinks, the boys step back, the streak goes, and the job is replaced by a new one. 'How to do it' shows steps. 10 wrong in a row = no progress. On the phone the miss bar covers the stop name and trail."
+  },
+  "7": {
+   "score": 3,
+   "why": "A new place each stop, new job kinds (read, set, later, long; down, up, two, compare) and one surprise per two stops in the time trip ('The watch stopped!' at job 3 of the Treehouses: set the stopped watch by the station clock; its orange banner hides the first words of the question for about 2 seconds). The unit stops have no surprise, guest or bonus, and compare jobs are three bare sign buttons."
+  },
+  "8": {
+   "score": 3,
+   "why": "Map of 9 stops with pictures, stars, locked stops, 'Start: The Peak', 'Watch the story', one plain 'Whole trip' bar (the old 'trail' contradiction is fixed: bar 4 of 18 beside this-stop dots), a preview money jar. Nothing he collects or builds across stops (no keepsakes yet); a stop's stars are the only memory."
+  },
+  "9": {
+   "score": 3,
+   "why": "Music (stronger in the last 3 jobs and the finale), right/miss/step/summit sounds, a click as the hands turn, mute always there, every line spoken by the stage voice. No voices for Rebbe or the boys; no recorded lines yet."
+  },
+  "10": {
+   "score": 4,
+   "why": "Time stops: he turns the hands to the minute, winds on from the start, reads, finds how long; unit stops: he fills the lesson's units table (first job shows 1, 2, 3 and the ?; later jobs show 1 ... N; two-part jobs show 'then add 30 minutes'). Small-to-big jobs no longer show the full table, so he cannot count the columns. Levels climb and the finale mixes everything. Weak spots: compare jobs (U2, most of U5, FN) are still three bare sign buttons with no model he works in; the 'then add 30 minutes' blue line gives the second step away on every two-part job."
+  },
+  "11": {
+   "score": 4,
+   "why": "Same slip twice opens 'Let's look at it again.' with the picture, the three steps, 'Back to the lesson' and 'Got it' (seen for 'five' on the watch and 'ten' on units, at both sizes), and now it opens on every repeat. Checked 10,000 why lines on jobs that do not cross the hour: 0 false lines ('Count to the next hour' and 'Add the minutes after the hour' only on crossing jobs). Weak: slip 'same' says 'Change the units. The number changes.' (vague), 'other' says only 'Look again.'; the 'five' line 'Count by 5s, then the small marks.' is shown for a wrong minute even when his hour was wrong."
+  }
+ },
+ "words": {
+  "score": 3,
+  "lines_to_fix": [
+   "The red tag 'The car: 3 more' does not say more what -> 'The car comes in 3 jobs.'",
+   "Slip 'same' (he typed the same number): 'Change the units. The number changes.' -> '1 pound is 16 ounces. Multiply.' (say the fact and the move)",
+   "Slip 'other': 'Look again.' -> say what to look at.",
+   "No-query start card: 'Keep the bunk's trip on time.' but the map says 'Keep the trip on time.'; 'bunk' is a camp word, use one plain line.",
+   "Finale 'Look at the watch' read job can show 6:46-6:58 (after the last car).",
+   "Finale 'We line up at 5:50. The car comes at 6:46' -> keep the car time at or before 6:45 (it is the 'last car leaves' time).",
+   "'What a trip!' in the payoff is an exclamation, not a plain true line -> 'We made the last cable car!' alone.",
+   "Map card for the finale 'Everything, before the last car home' and U5 'change to the small unit first' are fine; 'Set the end' never shown; no word found that is a method name.",
+   "Every other line seen (job lines, 'Turn the hands to the end time.', 'The watch stopped. The station clock says 11:32. Set the watch.', miss lines, teaching steps, 'Back to the lesson', 'Right on time. Well done!') is plain and literal."
+  ]
+ },
+ "feel": {
+  "score": 4,
+  "why": "Clearly better than rev2: Rebbe and the boys are on every screen and move, the watch is a real painted watch he turns, the units table is filled by his typing and then lays itself out, the car comes in on the cable in the last 3 jobs, and the payoff and story are a joy. Still worksheet-like on unit and compare stops: a card on the right of a still painting with a keypad or three signs; right answers lay out a table but do not pour, tip or measure anything."
+ },
+ "pairs": {
+  "time3": {
+   "score": 4,
+   "why": "T1 read/set to the minute (never on a 5, 8-11 am), T2 minutes later (most cross the hour, 12 to 55 minutes), T3 how long with two watches. Matches the lesson's skill and numbers. Every answer verified in 56,000 jobs. In 6% of 'minutes later' jobs the length is 56 minutes (the lesson's max is 55; harmless, but it is a number the lesson never shows)."
+  },
+  "unit3": {
+   "score": 4,
+   "why": "U1 big to small for all five customary facts, U2 small to big and compare, slips are the lesson's ('ten', 'plus', 'times'). Table help is right: first job shows the columns, later ones '1 ... N', small-to-big not countable. The bench board picture is a flat wood swatch."
+  },
+  "unit5": {
+   "score": 4,
+   "why": "U3 mixes one-unit metric/time with two-part amounts, U4 two parts, U5 compare with two parts, matching 'multiply, then add'. The 'then add 30 minutes' line is a given step on every two-part job. Hours/minutes in two-part jobs are multiples of 5 (small note). Boat ride of 5 hours 30 minutes has no time-of-day."
+  }
+ },
+ "wrong_answers": [
+  "No wrong answer: 56,000 generated jobs (every job of every level, 1,000 runs each), each answer worked a second way; every right answer is judged right and the other signs/answers wrong. 6% of T2/T3/FN 'later' jobs have 56 minutes (lesson max 55); the answer is right.",
+  "STORY CONTRADICTION (must fix, small): FN 'We line up at 5:5x. The car comes at 6:46...6:54' in about 1.4% of finale 'how long' jobs (69 of 5000), and 6:45 itself in about 1 in 50. The last car leaves at 6:45; keep the 'car comes' time at or before 6:44.",
+  "Mild: FN read job (J.read(5,6)) shows 6:46-6:58 on the watch (119 of 1,000 finale runs); no sentence says the time, so no contradiction, but it is a time after the last car."
+ ],
+ "weakest3": [
+  "5 right-answer feel: nothing in the world moves; no hit-stop, camera kick or run-of-3 reaction",
+  "7 surprise and 9 music: unit stops have no surprise and nothing to collect; no character voices",
+  "10 skill is the action on compare jobs (three bare signs, no model) and the given 'then add' line on two-part jobs"
+ ],
+ "one_change_per_weak_score_ordered": [
+  {
+   "score": "5",
+   "change": "On a right answer: a 100 ms hit-stop and a small camera push toward the boys; on 3 in a row the boys hop together and Rebbe cheers with a rising streak sound."
+  },
+  {
+   "score": "7",
+   "change": "Add a surprise to unit stops too (a stopped scale or a short rope: the farmer asks for a different amount) and a souvenir per stop on the map (order GAME-MEAS-2)."
+  },
+  {
+   "score": "9",
+   "change": "Add Rebbe's recorded lines (right, miss, car coming) once the HoS question in GAME-MEAS-2 is answered; let the music build across stops, not only in the last 3 jobs."
+  },
+  {
+   "score": "10",
+   "change": "Make compare jobs act: put both amounts on a balance or measuring strip that he fills in the smaller unit before tapping a sign; hide 'then add N minutes' until after the first miss."
+  },
+  {
+   "score": "words",
+   "change": "Fix the lines above: 'The car: 3 jobs', slip 'same' and 'other', the bunk line, 'What a trip!', and the FN times after 6:45."
+  },
+  {
+   "score": "2",
+   "change": "Move the banner 'The car is coming!' and 'The watch stopped!' off the question line (to the top of the stage); add one trip clock in the corner that moves toward 6:45."
+  },
+  {
+   "score": "1",
+   "change": "Cap FN 'long' and read jobs at 6:44 (the car time in the sentence) and give unit stops a time-of-day line."
+  }
+ ],
+ "best_20s": "The dusk finale: the sky goes pink, the red car slides in job by job, Rebbe holds up the watch: 'The car doors open at 6:28. Set the watch.' He drags the hands round, Set, a thumbs up, the three boys jump with their arms up in front of the lit station, and 'We made the last cable car!' fills the screen.",
+ "dullest_20s": "The Dock (U5): a still painting, Rebbe with his hand on his chin, and the card 'Compare 5 meters 24 centimeters and 474 centimeters. Tap <, = or >.' with three blue buttons; tap, the next compare card, four times in six jobs."
+}
