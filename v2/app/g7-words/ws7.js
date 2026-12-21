@@ -18,9 +18,9 @@ say: { national: 'national: nation', sanity: 'sanity: sane', natural: 'natural: 
  definition: 'definition: define', decision: 'decision: decide', wisdom: 'wisdom: wise', criminal: 'criminal: crime',
  thermos: 'therm + os', sympathy: 'sym + path + y', sign: 'sign: silent g (signal)', autumn: 'autumn: silent n (autumnal)' },
 groups: [
- { blank: '(?<=^(n|s|gr))a', bin: 'a, like nation', tap: 'a (nation, sane)', tapSay: 'Tap the words from a long a word.', words: ['national', 'sanity', 'natural', 'gratitude'] },
- { blank: '(?<=^(comp|athl|ser))e', bin: 'e, like compete', tap: 'e (compete, athlete)', tapSay: 'Tap the words from a long e word.', words: ['competition', 'athletic', 'serenity'] },
- { blank: '(?<=^(def|dec|w|cr))i', bin: 'i, like define', tap: 'i (define, wise)', tapSay: 'Tap the words from a long i word.', words: ['definition', 'decision', 'wisdom', 'criminal'] }
+ { blank: '(?<=^(n|s|gr))a', bin: 'a: nation', tap: 'a (nation, sane)', tapSay: 'Tap the words that keep the a of nation, sane or nature.', words: ['national', 'sanity', 'natural', 'gratitude'] },
+ { blank: '(?<=^(comp|athl|ser))e', bin: 'e: compete', tap: 'e (compete, athlete)', tapSay: 'Tap the words that keep the e of compete, athlete or serene.', words: ['competition', 'athletic', 'serenity'] },
+ { blank: '(?<=^(def|dec|w|cr))i', bin: 'i: define', tap: 'i (define, wise)', tapSay: 'Tap the words that keep the i of define, decide or wise.', words: ['definition', 'decision', 'wisdom', 'criminal'] }
 ],
 SENT: {
  national: 'We sang the ___ anthem.', sanity: 'The doctor said his ___ was fine: his mind was clear and healthy.', natural: 'Honey is a ___ food.', gratitude: 'He showed his ___ by saying thank you.',

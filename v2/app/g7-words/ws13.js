@@ -24,7 +24,7 @@ groups: [
 ],
 SENT: {
  account: 'Abba opened a bank ___.', accurate: 'His count was ___: not one mistake.', accompany: 'I will ___ Zeidy to shul.', accuse: 'Do not ___ him without proof.',
- appear: 'The stars ___ at night.', approve: 'Did the rebbe ___ the trip?', applause: 'The crowd gave loud ___.', appoint: 'The rav will ___ a new gabbai.',
+ appear: 'The stars ___ at night.', approve: 'Abba signed the form, so he did ___ of the trip.', applause: 'The crowd gave loud ___.', appoint: 'The rav will ___ Moshe to be the new gabbai.',
  attach: 'Please ___ the picture to the letter.', attempt: 'He will ___ to climb the rope.', attract: 'Flowers ___ bees.', attend: 'All the boys will ___ the siyum.'
 },
 CLUE: { accurate: 'exactly right', accompany: 'to go along with someone', applause: 'clapping', attract: 'to pull toward', appoint: 'to choose someone for a job', attempt: 'to try' },
@@ -33,8 +33,8 @@ warm: [ ['musician', 'The musician played the piano.'], ['vision', 'Glasses help
 review: [ ['advise', 'I advise you to wear a coat.'], ['breathless', 'After the race, he was breathless.'] ],
 heart: [ ['guarantee', 'The watch has a guarantee.'], ['yacht', 'A yacht sailed by.'] ],
 sortSay: 'Sort by the doubled letter.', sortHint: 'Tap 🔊. After a, which sound do you hear?',
-hook: { label: 'The prefix ad', title: 'The d changes. A letter doubles.', pic: '/pics/ws6-sc-print.webp', alt: 'The print room: a type case, a press, and three blank plaques on the wall',
- pair: [ { text: 'A boy will <b>appear</b> on the stage.', pic: '/pics/grand-piano-on-stage.webp', alt: 'A shiny black grand piano and its bench alone on a lit stage' },
+hook: { label: 'The prefix ad', title: 'Ad + count = account. The d turns into the next letter.', pic: '/pics/ws6-sc-print.webp', alt: 'The print room: a type case, a press, and three blank plaques on the wall',
+ pair: [ { text: 'The boys <b>appear</b> on the stage.', pic: '/pics/read-flu-chanukah-play-rehearsal.webp', alt: 'Boys act a play on a stage while their rebbe watches' },
          { text: 'Flowers <b>attract</b> bees.', pic: '/pics/bees-on-flower-pollen.webp', alt: 'Two honey bees on a white flower with a yellow middle' } ] },
 hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="spsent">The crowd gave loud ___.</p>', opts: ['aplause', 'applause'], right: 1, n: 'pp',
  why: 'Ad + plause: the d turns to p. <b>applause</b>.', pay: 'applause!' },

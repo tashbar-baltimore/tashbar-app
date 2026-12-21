@@ -1,0 +1,318 @@
+{
+ "reviewer": "fresh reviewer, sample 11 (did not write these units)",
+ "date": "2026-12-21",
+ "read": [
+  "v2/app/g7-words/ws7.js",
+  "v2/app/g7-words/ws8.js",
+  "v2/app/g7-words/ws11.js",
+  "v2/app/g7-words/ws13.js",
+  "v2/app/g8-words/ws2.js",
+  "v2/app/g2-words/ws-unit.js (PARTS, partOK, buildParts, cardOf/cue, twins, spellHear)",
+  "v2/app/stage/pv.js (scene sort piles, pl.top)",
+  "v2/app/games/snowline/ws-bank.js rows G7U7, G7U8, G7U11, G7U13, G8U2; games/snowline/help.js sort lines",
+  "warm-up words checked against the builds units: g7-words/ws6.js (sign, autumn), ws7.js (competition, wisdom), ws10.js (loose, quite), ws12.js (musician, vision), g8-words/ws1.js (maintain, verify)",
+  "art/CATALOG.md rows for a choir picture; scene pictures ws6-sc-headline, -election, -print, -archive, -letters with a grid",
+  "screens: all 5 units at 1366x768 (every screen); g7-words/ws11 and g8-words/ws2 at 390x844; the try sort filled pile by pile at both sizes; the proposed scene/place fixes tried in the browser (file not changed) at 1366 and 390; no page errors"
+ ],
+ "across_all": [
+  "No wrong answer key in the 5 lessons or the 5 game levels: every sort word is in its right pile, every family word is right (nation/national, compete/competition, memorial/memory, preside/president, ad+count...), every Watch me word is spelled right, every 'Fix the mistakes' pair is right.",
+  "Sentences that fit a second unit word: G7U8 president (resident), G7U13 approve (attend), G7U13 appoint (approve), G8U2 subsequent (consecutive, nearly). None is a live game gate today except president/resident, but mk-ws picks gates from unit words.",
+  "Warm-ups are all from the unit each builds on (U6 sign/autumn, U7 competition/wisdom, U10 loose/quite, U12 musician/vision, U1 maintain/verify).",
+  "Faces: G7U8 headline scene: the Watch me/Together word boxes (at x 56 y 20) cover the face of the boy at the board in every Watch me and Together screen at 1366; the third pile covers the red-haired boy. Election hallway (G7U11, G8U2): faces in the middle band at every x; at 390 G8U2's grad pile covers a face with one card and G7U11's piles cover faces with two. Print room (G7U13): clean at 1366; at 390 the acc pile with 2 cards reaches the red-haired boy's forehead (no field fix found that clears it at 390 without covering another boy: it needs the stage to keep scene piles shorter on a phone, e.g. smaller cards in a pv-onbin pile). Archive (G7U7): no face covered at either size.",
+  "G8U2 build: gradient builds from letter tiles (say 'gra + di + ent'), and the reteach shows se + quence / pro + se + cute, not the sequ / secu tiles he builds with. The other 14 words build from parts; Together 4 (secu vs sequ tile for prosecute) is a strong thinking step.",
+  "G7U11: the sort card cue 'a thing: ...' names the pile, so the try sort can be done by reading the cue; every Together spells from sound only, never choosing by a sentence (the skill). The engine's twins field fixes this.",
+  "Rhyme rows: G7U8 (pose/nose, hide/side, tire/fire) use no unit word and nothing of the skill. G7U7, G7U11, G7U13, G8U2 rows put a unit word in each row. The ws-bank rows for G7U8 (recede) and G7U13 (debt) differ from the files: rebuild the bank after these fixes.",
+  "Hook pairs whose picture does not show the meaning: G7U8 'Two guitars play in harmony' (one guitar lying down), G7U11 'breathe slowly' (an empty mountain), G7U13 'A boy will appear on the stage' (an empty stage). Today titles that do not say what he learns: G7U8 'Make the quiet vowel loud.', G7U11 'Advice or advise?', G7U13 'The d changes. A letter doubles.', G8U2 'One step follows the next.'",
+  "Short shape kept in all 5 (Today, 2 warm-ups, Watch me then Together for each way, a try of 6, the spelling test, then the game); 'Let's start' is above the fold at 1366x768 and 390x844. Art: same cast throughout; boys and men only; no text in the pictures seen; modest and kosher."
+ ],
+ "units": {
+  "G7U7 (g7-words/ws7)": {
+   "answers": 5,
+   "words": 4,
+   "teach": 5,
+   "feel": 4,
+   "pair": 5,
+   "fixes": [
+    {
+     "file": "v2/app/g7-words/ws7.js",
+     "field": "groups[0].tapSay",
+     "old": "tapSay: 'Tap the words from a long a word.'",
+     "new": "tapSay: 'Tap the words that keep the a of nation, sane or nature.'",
+     "why": "'From a long a word' does not say what to tap; name the short words he says."
+    },
+    {
+     "file": "v2/app/g7-words/ws7.js",
+     "field": "groups[1].tapSay",
+     "old": "tapSay: 'Tap the words from a long e word.'",
+     "new": "tapSay: 'Tap the words that keep the e of compete, athlete or serene.'",
+     "why": "Same: name the short words."
+    },
+    {
+     "file": "v2/app/g7-words/ws7.js",
+     "field": "groups[2].tapSay",
+     "old": "tapSay: 'Tap the words from a long i word.'",
+     "new": "tapSay: 'Tap the words that keep the i of define, decide or wise.'",
+     "why": "Same: name the short words."
+    },
+    {
+     "file": "v2/app/g7-words/ws7.js",
+     "field": "groups[1].bin",
+     "old": "bin: 'e, like compete'",
+     "new": "bin: 'e: compete'",
+     "why": "At 390 the pile label is cut to 'e, like compet' (pile w 13 at x 79); the shorter label fits. Do the same for the other two bins (next fixes)."
+    },
+    {
+     "file": "v2/app/g7-words/ws7.js",
+     "field": "groups[0].bin",
+     "old": "bin: 'a, like nation'",
+     "new": "bin: 'a: nation'",
+     "why": "At 390 'a, like nation' wraps to three lines; shorter label, same meaning."
+    },
+    {
+     "file": "v2/app/g7-words/ws7.js",
+     "field": "groups[2].bin",
+     "old": "bin: 'i, like define'",
+     "new": "bin: 'i: define'",
+     "why": "Same as the other two bins."
+    }
+   ],
+   "pass": true
+  },
+  "G7U8 (g7-words/ws8)": {
+   "answers": 4,
+   "words": 4,
+   "teach": 5,
+   "feel": 3,
+   "pair": 4,
+   "fixes": [
+    {
+     "file": "v2/app/g7-words/ws8.js",
+     "field": "scene.at",
+     "old": "at: { x: 56, y: 20, w: 26 }",
+     "new": "at: { x: 57, y: 45, w: 22 }",
+     "why": "SEEN at 1366: the Watch me and Together boxes (mem, o, blank) sit right on the face of the boy pinning the strip, in every Watch me/Together screen. At y 45 the boxes sit on the lower blank strips of the board, below every face (x 62 y 45 was tried and is clear of faces; x 57 keeps the 3-box row off the red-haired boy's chin)."
+    },
+    {
+     "file": "v2/app/g7-words/ws8.js",
+     "field": "scene.places",
+     "old": "places: [ { x: 52, y: 5, w: 14, h: 12, top: true }, { x: 67, y: 5, w: 14, h: 12, top: true }, { x: 82, y: 5, w: 14, h: 12, top: true } ]",
+     "new": "places: [ { x: 51.5, y: 5, w: 9.5, h: 12, top: true }, { x: 62, y: 5, w: 9.5, h: 12, top: true }, { x: 72.5, y: 5, w: 9.5, h: 12, top: true } ]",
+     "why": "SEEN at 1366 and 390: the i pile at x 82 grows down over the red-haired boy's face with 1-2 cards. The cork board (x 47-77) is the only column free of faces to the bottom; three narrower piles side by side fit in it (tried at 1366 and 390: no face covered). Needs the short bins below."
+    },
+    {
+     "file": "v2/app/g7-words/ws8.js",
+     "field": "groups[0].bin",
+     "old": "bin: 'o, like compose'",
+     "new": "bin: 'o'",
+     "why": "Needed for the narrow piles (the label 'a, like grammatical' is already cut to 'a, like grammat' at 1366). The sortHint already names compose, grammatical, preside."
+    },
+    {
+     "file": "v2/app/g7-words/ws8.js",
+     "field": "groups[1].bin",
+     "old": "bin: 'a, like grammatical'",
+     "new": "bin: 'a'",
+     "why": "Same."
+    },
+    {
+     "file": "v2/app/g7-words/ws8.js",
+     "field": "groups[2].bin",
+     "old": "bin: 'i, like preside'",
+     "new": "bin: 'i'",
+     "why": "Same."
+    },
+    {
+     "file": "v2/app/g7-words/ws8.js",
+     "field": "SENT.president",
+     "old": "president: 'The ___ of the country gave a speech.'",
+     "new": "president: 'The ___ runs the country. He gave a speech.'",
+     "why": "resident is a game gate on this row, and 'The resident of the country gave a speech' also reads right; only a president runs the country. Then rebuild ws-bank (node v2/app/games/snowline/mk-ws.js)."
+    },
+    {
+     "file": "v2/app/g7-words/ws8.js",
+     "field": "hook.title",
+     "old": "title: 'Make the quiet vowel loud.'",
+     "new": "title: 'Say a family word to hear the quiet vowel.'",
+     "why": "A vowel cannot be made loud; say plainly what he does."
+    },
+    {
+     "file": "v2/app/g7-words/ws8.js",
+     "field": "hook.pair[0]",
+     "old": "{ text: 'Two guitars play in <b>harmony</b>.', pic: '/pics/classical-guitar.webp', alt: 'A wooden guitar lying on its side' }",
+     "new": "{ text: 'The boys sing together in <b>harmony</b>.', pic: '/pics/lang-mech7-choir-concert.webp', alt: 'A boys’ choir sings on a small stage' }",
+     "why": "The picture is one guitar lying still: it does not show two guitars or harmony. The library choir picture shows boys singing together."
+    },
+    {
+     "file": "v2/app/g7-words/ws8.js",
+     "field": "RHY",
+     "old": "RHY: [ ['pose', ['nose', 'rose'], ['pass', 'pine']], ['hide', ['side', 'wide'], ['hid', 'heed']], ['tire', ['fire', 'wire'], ['tear', 'tore']] ]",
+     "new": "RHY: [ ['pose', ['compose', 'oppose'], ['composition', 'opposite']], ['side', ['preside', 'reside'], ['president', 'resident']], ['tire', ['inspire', 'fire'], ['inspiration', 'tear']] ]",
+     "why": "Rhyme rows with no unit word and nothing of the skill (pose/nose, hide/side, tire/fire). The new rows put each family word (loud vowel, rhymes) against its unit word (quiet vowel, does not rhyme): the game row now practices the rule. The game bank also differs from the file today (hide row has 'recede', pact row in ws13 has 'debt'); rebuild ws-bank after the change."
+    }
+   ],
+   "pass": false
+  },
+  "G7U11 (g7-words/ws11)": {
+   "answers": 5,
+   "words": 4,
+   "teach": 4,
+   "feel": 3,
+   "pair": 5,
+   "fixes": [
+    {
+     "file": "v2/app/g7-words/ws11.js",
+     "field": "scene.pic/alt, hook.pic/alt, done.pic/alt (all three: replace all)",
+     "old": "pic: '/pics/ws6-sc-election.webp', alt: 'A school hallway on election day: four blank posters and a ballot box'",
+     "new": "pic: '/pics/ws6-sc-letters.webp', alt: 'The letters board: five blank sheets on a cork board and a letter box'",
+     "why": "SEEN at 390: in the try sort the things pile (x 57) covers the red-haired boy's face with 2 cards, and actions (x 72) and describing (x 88) grow over the dark-haired boy and the man at the table. The hallway has faces in the middle band at every x; the letters board has a clear top band (faces from y 45). Units 9 and 11 then share it, with Unit 10 between."
+    },
+    {
+     "file": "v2/app/g7-words/ws11.js",
+     "field": "scene.places, scene.at",
+     "old": "places: [ { x: 57, y: 5, w: 14, h: 12, top: true }, { x: 72, y: 5, w: 14, h: 12, top: true }, { x: 88, y: 5, w: 14, h: 12, top: true } ],\n at: { x: 78, y: 66, w: 30 },",
+     "new": "places: [ { x: 46, y: 5, w: 13, h: 12, top: true }, { x: 63, y: 5, w: 13, h: 12, top: true }, { x: 82.5, y: 5, w: 13, h: 12, top: true } ],\n at: { x: 50, y: 30, w: 14 },",
+     "why": "With the letters picture and the short cues below: tried at 1366 and 390 with 2 cards in a pile, no face covered; the word box sits on the blank sheets."
+    },
+    {
+     "file": "v2/app/g7-words/ws11.js",
+     "field": "cue",
+     "old": "cue: { advice: 'a thing: help', advise: 'to help decide', breath: 'a thing: air', breathe: 'to take in air', device: 'a tool', devise: 'to plan' },",
+     "new": "cue: { advice: 'help', advise: 'to help', breath: 'air', breathe: 'to take in air', device: 'a tool', devise: 'to plan' },",
+     "why": "SEEN on the sort card: 'breath (a thing: air)' names the pile 'things', so he sorts by reading the cue, not by the word. Shorter cues also keep the piles off the faces at 390."
+    },
+    {
+     "file": "v2/app/g7-words/ws11.js",
+     "field": "sortSay",
+     "old": "sortSay: 'Sort by what each word does.'",
+     "new": "sortSay: 'Sort by what each word means.'",
+     "why": "Snowline keeps the word whole and drops the letter line only when sortSay says 'mean' (games/snowline/help.js 109, 133); 'means' is also plainer than 'does' for a thing."
+    },
+    {
+     "file": "v2/app/g7-words/ws11.js",
+     "field": "twins (new, before we3)",
+     "old": "we3: { w: 'breathless', hint: 'Breath, then less.' },",
+     "new": "twins: { advice: ['advise', 'advize'], advise: ['advice', 'advize'], breath: ['breathe', 'breth'], breathe: ['breath', 'breeth'], device: ['devise', 'devize'], devise: ['device', 'devize'], prophecy: ['prophesy', 'profecy'], prophesy: ['prophecy', 'profesy'] },\nwe3: { w: 'breathless', hint: 'Breath, then less.' },",
+     "why": "SEEN: every Together is 'Your turn. Spell it.' from sound alone, so he never chooses advice or advise by the sentence, which is the skill. With twins the engine's Together for advice, breathe and device is 'Which spelling fits?' with the sentence (ws-unit.js 149, 347), and spell items show the sentence."
+    },
+    {
+     "file": "v2/app/g7-words/ws11.js",
+     "field": "hook.title",
+     "old": "title: 'Advice or advise?'",
+     "new": "title: 'Advice is a thing. Advise is what you do.'",
+     "why": "The Today title is a question, not what he will learn."
+    },
+    {
+     "file": "v2/app/g7-words/ws11.js",
+     "field": "hook.pair[1]",
+     "old": "{ text: 'Up high, <b>breathe</b> slowly. Take a deep <b>breath</b>.', pic: '/pics/alaska-snowy-mountain-forest.webp', alt: 'A huge snowy mountain in Alaska above a green forest and a lake' }",
+     "new": "{ text: 'The boys sing. They take a deep <b>breath</b>, then they <b>breathe</b> out.', pic: '/pics/lang-mech7-choir-concert.webp', alt: 'A boys’ choir sings on a small stage' }",
+     "why": "A mountain with nobody on it does not show breath or breathe; singers do. (Unit 8 also gets this picture in its fix; they are three units apart.)"
+    }
+   ],
+   "pass": false
+  },
+  "G7U13 (g7-words/ws13)": {
+   "answers": 4,
+   "words": 4,
+   "teach": 5,
+   "feel": 4,
+   "pair": 5,
+   "fixes": [
+    {
+     "file": "v2/app/g7-words/ws13.js",
+     "field": "SENT.approve",
+     "old": "approve: 'Did the rebbe ___ the trip?'",
+     "new": "approve: 'Abba signed the form, so he did ___ of the trip.'",
+     "why": "attend also fits 'Did the rebbe ___ the trip?' (and accompany nearly). 'did ___ of' fits only approve. Then rebuild ws-bank."
+    },
+    {
+     "file": "v2/app/g7-words/ws13.js",
+     "field": "SENT.appoint",
+     "old": "appoint: 'The rav will ___ a new gabbai.'",
+     "new": "appoint: 'The rav will ___ Moshe to be the new gabbai.'",
+     "why": "approve also fits 'will ___ a new gabbai'; 'appoint Moshe to be' fits only appoint."
+    },
+    {
+     "file": "v2/app/g7-words/ws13.js",
+     "field": "hook.title",
+     "old": "title: 'The d changes. A letter doubles.'",
+     "new": "title: 'Ad + count = account. The d turns into the next letter.'",
+     "why": "'The d' points to a word he has not been shown yet; say the rule with its example."
+    },
+    {
+     "file": "v2/app/g7-words/ws13.js",
+     "field": "hook.pair[0]",
+     "old": "{ text: 'A boy will <b>appear</b> on the stage.', pic: '/pics/grand-piano-on-stage.webp', alt: 'A shiny black grand piano and its bench alone on a lit stage' }",
+     "new": "{ text: 'The boys <b>appear</b> on the stage.', pic: '/pics/read-flu-chanukah-play-rehearsal.webp', alt: 'Boys act a play on a stage while their rebbe watches' }",
+     "why": "The picture is an empty stage: nobody appears. The library rehearsal picture shows boys on a stage."
+    }
+   ],
+   "pass": true
+  },
+  "G8U2 (g8-words/ws2)": {
+   "answers": 4,
+   "words": 4,
+   "teach": 4,
+   "feel": 3,
+   "pair": 5,
+   "fixes": [
+    {
+     "file": "v2/app/g8-words/ws2.js",
+     "field": "scene (pic, alt, places, at)",
+     "old": "scene: { pic: '/pics/ws6-sc-election.webp', alt: 'A school hallway on election day: four blank posters and a ballot box',\n places: [ { x: 51, y: 5, w: 12.5, h: 12, top: true }, { x: 64, y: 5, w: 12.5, h: 12, top: true }, { x: 77, y: 5, w: 12.5, h: 12, top: true }, { x: 91, y: 5, w: 12.5, h: 12, top: true } ],\n at: { x: 66, y: 84, w: 16 },",
+     "new": "scene: { pic: '/pics/ws6-sc-letters.webp', alt: 'The letters board: five blank sheets on a cork board and a letter box',\n places: [ { x: 20, y: 5, w: 18, h: 12, top: true }, { x: 40, y: 5, w: 18, h: 12, top: true }, { x: 60, y: 5, w: 18, h: 12, top: true }, { x: 80, y: 5, w: 18, h: 12, top: true } ],\n at: { x: 55.3, y: 15, w: 14 },",
+     "why": "SEEN at 390: four piles of w 12.5 wrap each card letter by letter ('?' / 'el', 'con' / '?' / 'tive'), and the grad pile at x 51 covers the red-haired boy's face with ONE card; gress covers the dark-haired boy. The letters board has the ballot box (still an election) and a free top band: tried at 1366 and 390, 4 piles of w 18 hold one-line cards and cover no face. at y 15 keeps the 4-5 build boxes off the clipboard boy's hair (y 23 grazed it at 1366)."
+    },
+    {
+     "file": "v2/app/g8-words/ws2.js",
+     "field": "hook (title, pic, alt)",
+     "old": "hook: { label: 'Step, go, follow', title: 'One step follows the next.', pic: '/pics/ws6-sc-election.webp', alt: 'A school hallway on election day: four blank posters and a ballot box',",
+     "new": "hook: { label: 'Step, go, follow', title: 'Grad and gress mean step or go. Sequ and secu mean follow.', pic: '/pics/ws6-sc-letters.webp', alt: 'The letters board: five blank sheets on a cork board and a letter box',",
+     "why": "The Today title is a riddle; it must say what he learns. The picture follows the scene."
+    },
+    {
+     "file": "v2/app/g8-words/ws2.js",
+     "field": "done (pic, alt)",
+     "old": "done: { say: 'I can spell grad, gress, sequ, secu words!', pic: '/pics/ws6-sc-election.webp', alt: 'A school hallway on election day: four blank posters and a ballot box',",
+     "new": "done: { say: 'I can spell grad, gress, sequ, secu words!', pic: '/pics/ws6-sc-letters.webp', alt: 'The letters board: five blank sheets on a cork board and a letter box',",
+     "why": "Follows the scene (par keeps the hallway: its story is the election)."
+    },
+    {
+     "file": "v2/app/g8-words/ws2.js",
+     "field": "say.gradient",
+     "old": "gradient: 'gra + di + ent: a slope'",
+     "new": "gradient: 'grad + i + ent: a slope'",
+     "why": "No grad part, so partOK fails and every build of gradient falls back to letter tiles, though the pile is grad."
+    },
+    {
+     "file": "v2/app/g8-words/ws2.js",
+     "field": "reteach.teach",
+     "old": "{ title: 'kw: <em>sequence</em>.', parts: ['se', 'quence'], notes: ['Say it slowly: se, kwence.', 'kw is spelled <b>qu</b>.'], end: 'kw: sequ.' },\n { title: 'k-yoo: <em>prosecute</em>.', parts: ['pro', 'se', 'cute'], notes: ['Say it slowly: pro, se, kyoot.', 'k-yoo is spelled <b>cu</b>.'], end: 'k-yoo: secu.' }",
+     "new": "{ title: 'kw: <em>sequence</em>.', parts: ['sequ', 'ence'], notes: ['Say it slowly: see, kwence.', 'kw is spelled <b>qu</b>: sequ.'], end: 'kw: sequ.' },\n { title: 'k-yoo: <em>prosecute</em>.', parts: ['pro', 'secu', 'te'], notes: ['Say it slowly: pro, se, kyoot.', 'k-yoo is spelled <b>cu</b>: secu.'], end: 'k-yoo: secu.' }",
+     "why": "The reteach splits se + quence and pro + se + cute, but every build tile is sequ / secu; teaching again must show the same parts he will build with."
+    },
+    {
+     "file": "v2/app/g8-words/ws2.js",
+     "field": "SENT.subsequent",
+     "old": "subsequent: 'It rained on Sunday and on the ___ days too.'",
+     "new": "subsequent: 'First came the storm. The ___ flood came a day later.'",
+     "why": "consecutive nearly fits 'on the ___ days too'; only subsequent fits 'the ___ flood came a day later'. Then rebuild ws-bank."
+    },
+    {
+     "file": "v2/app/g8-words/ws2.js",
+     "field": "hook.pair[1].text",
+     "old": "text: 'Bundle by bundle, we make <b>progress</b>.'",
+     "new": "text: 'The boys carry the bundles, one by one. They go forward: <b>progress</b>.'",
+     "why": "'Bundle by bundle' is a figure of speech; say what the boys do and what progress means."
+    },
+    {
+     "file": "v2/app/g8-words/ws2.js",
+     "field": "par.text",
+     "old": "The posters show his progres on the chess team. Benny won three consequtive games. The next step is graduel.",
+     "new": "Benny’s poster shows his progres on the chess team. He won three consequtive games. His climb to the top was graduel, one win at a time.",
+     "why": "'Each boy made a poster. The posters show his...' mixes many and one, and 'The next step is gradual' means nothing. The six fixes stay the same."
+    }
+   ],
+   "pass": false
+  }
+ }
+}

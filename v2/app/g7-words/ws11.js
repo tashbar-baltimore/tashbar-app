@@ -4,9 +4,9 @@
    The action ends in se or adds an e: advise, devise, prophesy, breathe. The sort is by meaning (thing / action / describing word);
    the real work is choosing the spelling the sentence needs. Engine: ../g2-words/ws-unit.js. */
 WSU({ perLevel: 5,
-scene: { pic: '/pics/ws6-sc-election.webp', alt: 'A school hallway on election day: four blank posters and a ballot box',
- places: [ { x: 57, y: 5, w: 14, h: 12, top: true }, { x: 72, y: 5, w: 14, h: 12, top: true }, { x: 88, y: 5, w: 14, h: 12, top: true } ],
- at: { x: 78, y: 66, w: 30 },
+scene: { pic: '/pics/ws6-sc-letters.webp', alt: 'The letters board: five blank sheets on a cork board and a letter box',
+ places: [ { x: 46, y: 5, w: 13, h: 12, top: true }, { x: 63, y: 5, w: 13, h: 12, top: true }, { x: 82.5, y: 5, w: 13, h: 12, top: true } ],
+ at: { x: 55, y: 16, w: 36 },
  grows: { pieces: ['/pics/ws6-cut-poster.webp'], size: 6, n: 12, path: [[6,93],[60,93],0] } },
 cast: [ { name: 'Benny', pic: '/pics/ws6-cast-benny.webp' } ],
 shufPicks: true,
@@ -32,11 +32,11 @@ RHY: [ ['nice', ['advice', 'rice'], ['advise', 'nose']], ['wise', ['advise', 'pr
 warm: [ ['loose', 'My front tooth is loose.'], ['quite', 'The test was quite easy.'] ],
 review: [ ['effect', 'The medicine had a good effect.'], ['memory', 'I have a good memory of that trip.'] ],
 heart: [ ['rhythm', 'Clap to the rhythm.'], ['sword', 'The knight held a sword.'] ],
-cue: { advice: 'a thing: help', advise: 'to help decide', breath: 'a thing: air', breathe: 'to take in air', device: 'a tool', devise: 'to plan' },
-sortSay: 'Sort by what each word does.', sortHint: 'Thing, action or describing word?',
-hook: { label: 'Thing or action?', title: 'Advice or advise?', pic: '/pics/ws6-sc-election.webp', alt: 'A school hallway on election day: four blank posters and a ballot box',
+cue: { advice: 'help', advise: 'to help', breath: 'air', breathe: 'to take in air', device: 'a tool', devise: 'to plan' },
+sortSay: 'Sort by what each word means.', sortHint: 'Thing, action or describing word?',
+hook: { label: 'Thing or action?', title: 'Advice is a thing. Advise is what you do.', pic: '/pics/ws6-sc-letters.webp', alt: 'The letters board: five blank sheets on a cork board and a letter box',
  pair: [ { text: 'The rabbi gives <b>advice</b>. He <b>advises</b> the boys.', pic: '/pics/ws6-sc-courthouse.webp', alt: 'A rabbi talks with the boys on the courthouse steps' },
-         { text: 'Up high, <b>breathe</b> slowly. Take a deep <b>breath</b>.', pic: '/pics/alaska-snowy-mountain-forest.webp', alt: 'A huge snowy mountain in Alaska above a green forest and a lake' } ] },
+         { text: 'The boys sing. They take a deep <b>breath</b>, then they <b>breathe</b> out.', pic: '/pics/lang-mech7-choir-concert.webp', alt: 'A boys’ choir sings on a small stage' } ] },
 hookb: { kind: 'pick', say: 'Which word fits?', show: '<p class="spsent">Zeidy gave me good ___.</p>', opts: ['advise', 'advice'], right: 1, n: 'c',
  why: 'A thing he gave: <b>advice</b>, with c.', pay: 'advice!' },
 teach: [
@@ -47,6 +47,7 @@ teach: [
 who: { kind: 'who', say: 'Which word fits? Who’s right?', show: '<p class="spsent">Take a deep ___.</p>',
  opts: [ { name: 'Akiva', pic: '/pics/ws6-cast-akiva.webp', say: 'breathe' }, { name: 'Yoni', pic: '/pics/ws6-cast-yoni.webp', say: 'breath' } ], right: 1, c: 'breth',
  why: 'A thing you take: <b>breath</b>, no e.', pay: 'Yoni read the sentence!', hint: 'Is it a thing or an action?' },
+twins: { advice: ['advise', 'advize'], advise: ['advice', 'advize'], breath: ['breathe', 'breth'], breathe: ['breath', 'breeth'], device: ['devise', 'devize'], devise: ['device', 'devize'], prophecy: ['prophesy', 'profecy'], prophesy: ['prophecy', 'profesy'] },
 we3: { w: 'breathless', hint: 'Breath, then less.' },
 par: { who: 'Moshe', pic: '/pics/alaska-snowy-mountain-forest.webp', alt: 'A huge snowy mountain in Alaska above a green forest and a lake',
  text: 'We went on a hike up a mountain. Abba gave us good advise. He said to breath slowly. At the top I was out of breathe. The view was breathtakeing. We had to devize a way down. Abba used a small devise to find the trail.',
@@ -54,5 +55,5 @@ par: { who: 'Moshe', pic: '/pics/alaska-snowy-mountain-forest.webp', alt: 'A hug
 oops: { say: 'Gavriel wrote advice for an action. Why is it wrong?', pic: '/pics/ws6-cast-gavriel.webp', alt: 'Gavriel',
  wrote: 'I <b>advice</b> you to wear a coat.', opts: ['The action is advise, with s.', 'Advice is the action: I advice you.', 'Both are spelled with c.'], right: 0, n: 's',
  why: 'An action: <b>advise</b>.', pay: 'advise!', w: 'advise' },
-done: { say: 'I can choose advice or advise!', pic: '/pics/ws6-sc-election.webp', alt: 'A school hallway on election day: four blank posters and a ballot box', home: 'Say one sentence with breath and one with breathe.' }
+done: { say: 'I can choose advice or advise!', pic: '/pics/ws6-sc-letters.webp', alt: 'The letters board: five blank sheets on a cork board and a letter box', home: 'Say one sentence with breath and one with breathe.' }
 });
