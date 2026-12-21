@@ -5,7 +5,7 @@
    Engine: ws-unit.js. Code: WS.G2.U17. */
 WSU({
 "id": "g2-ws17",
-"skill": "I can spell /er/ with er, ir, ur and or.",
+"skill": "I can spell the sound in her with er, ir, ur and or.",
 "builds": "Level 1: words with ar and or (car, for)",
 "groups": [
 {
@@ -164,7 +164,7 @@ WSU({
 "Today is a fun day."
 ]
 ],
-"sortSay": "Tap 🔊 to hear it. Sort by the /er/ part.",
+"sortSay": "Tap 🔊 to hear it. Sort by the er part.",
 "sortHint": "Think of the word. Is it er, ir, ur or or?",
 "hook": {
 "label": "On the farm",
@@ -179,19 +179,19 @@ WSU({
 "text": "See the <b>herd</b> of cows."
 }
 ],
-"point": "<b>Shirt</b> has ir. <b>Herd</b> has er. Both say /er/."
+"point": "<b>Shirt</b> has ir. <b>Herd</b> has er. Both say er."
 },
 "hookb": {
 "kind": "pick",
 "say": "Which word has ir?",
-"show": "<p class=\"spsent\">/er/ with <b>ir</b>, as in bird.</p>",
+"show": "<p class=\"spsent\">er with <b>ir</b>, as in bird.</p>",
 "opts": [
 "first",
 "hurt"
 ],
 "right": 0,
 "n": "first",
-"why": "f · <b>ir</b> · s · t. The ir says /er/.",
+"why": "f · <b>ir</b> · s · t. The ir says er.",
 "pay": "First has ir!"
 },
 "teach": [
@@ -205,12 +205,12 @@ WSU({
 "t"
 ],
 "notes": [
-"/f/. Write <b>f</b>.",
-"/er/. This time it is <b>ir</b>.",
-"/s/. Write <b>s</b>.",
-"/t/. Write <b>t</b>."
+"f. Write <b>f</b>.",
+"er. This time it is <b>ir</b>.",
+"s. Write <b>s</b>.",
+"t. Write <b>t</b>."
 ],
-"end": "The ir says /er/: first."
+"end": "The ir says er: first."
 },
 {
 "label": "ur",
@@ -221,11 +221,11 @@ WSU({
 "n"
 ],
 "notes": [
-"/ch/. Write <b>ch</b>.",
-"/er/. This time it is <b>ur</b>.",
-"/n/. Write <b>n</b>."
+"ch. Write <b>ch</b>.",
+"er. This time it is <b>ur</b>.",
+"n. Write <b>n</b>."
 ],
-"end": "The ur says /er/: churn."
+"end": "The ur says er: churn."
 },
 {
 "label": "or after w",
@@ -236,11 +236,11 @@ WSU({
 "k"
 ],
 "notes": [
-"/w/. Write <b>w</b>.",
-"/er/ right after w? It is often <b>or</b>.",
-"/k/. Write <b>k</b>."
+"w. Write <b>w</b>.",
+"er right after w? It is often <b>or</b>.",
+"k. Write <b>k</b>."
 ],
-"end": "After w, /er/ is often or: work."
+"end": "After w, er is often or: work."
 }
 ],
 "who": {
@@ -307,7 +307,7 @@ WSU({
 "alt": "Dovid",
 "wrote": "We <b>wurk</b> hard in class.",
 "opts": [
-"After w, /er/ is often or.",
+"After w, er is often or.",
 "He left out the k.",
 "Work needs an e at the end."
 ],

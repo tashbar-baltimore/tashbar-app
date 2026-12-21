@@ -1,0 +1,100 @@
+{
+  "reviewer": "fresh independent reviewer, rev5 (2026-12-21); code on claude/v2-all read as it is now; screenshots shS (7 lessons) and shD (data9) at 1366 and 390",
+  "method": "Every item maker loaded in node with stub PV/G4/STAGE/document and worked again from what the boy sees (say/show text, drawn svg labels and positions, act fields): 60 rounds of every short-try slot and check set per lesson (about 725 items per lesson, 5,800 in all) plus every fixed item on the screens. The checker was tested by changing every key by one: it caught every changed key in all eight lessons. Game cards for ES, PY, RD, RD2, MV, MV2, QU, QU2, PA, PA2, CS, CS2, BP, BP2 were dumped from bank.js and worked by hand. Result: 0 wrong keys anywhere.",
+  "lessons": {
+    "g8-math/est9": {
+      "scores": {"goal": 5, "teaching": 4, "progression": 4, "thinking": 4, "mistakes": 4, "variety": 4, "taught": 5, "correct": 5, "warm": 4, "feel": 4, "words": 4, "answers": 5, "pair": 4},
+      "verdict": "PASS",
+      "must_fix": [],
+      "notes": [
+        "Answers: 0 wrong in about 725 items (sqfit, sqnear, tenth, low/up pad, pair pick, nearPad) plus the fixed items. The tenth line: the tenth whose square is nearest n is always the key, and it is never within 0.05 of a tie.",
+        "Shape is 1b: Today, 2 warm-ups, Watch me then Together for each way (between, nearer, tenth), short try of 6, check, done. Who's right names are Binyamin, Dovid, Tzvi (all different).",
+        "Should fix: teach3 (to a tenth) is worked panels next to an empty grey floor. Put the tenth line on the floor, as the tenth act does. we2 hint 'Times itself, not half.' is short; 'Times the number by itself. Do not halve it.' is plainer.",
+        "Pair: the ES game level practises between and nearest but not tenths. That is fine, because the lesson teaches tenths. The unused ROOMS variable can go."
+      ]
+    },
+    "g8-math/tran9": {
+      "scores": {"goal": 5, "teaching": 4, "progression": 4, "thinking": 4, "mistakes": 4, "variety": 4, "taught": 4, "correct": 2, "warm": 4, "feel": 4, "words": 4, "answers": 5, "pair": 5},
+      "verdict": "FAIL",
+      "must_fix": [
+        "we2 (Together · Who's right?): two of the three boys are named 'Binyamin' (opts[0] '(−4, 1). The x changes.' and opts[2] '(4, −1). The y changes.'). The screen then says 'Binyamin is right!' and the why says 'Binyamin flipped over the y-axis.' Rename opts[0] (for example Dovid), and change the why to '<that name> flipped over the y-axis.'"
+      ],
+      "notes": [
+        "Answers: 0 wrong in about 725 items. Every placed L is worked from A and the move in the words. The whole L and its ghost stay on the −5..5 grid. Each 'which move' triangle has exactly one move that fits.",
+        "Shape is 1b: five Watch me screens, each followed by its Together (slide, flip, half turn, quarter turn, same size then which move). The short try of 6 is all acts on the floor.",
+        "Feel: he puts the L of tiles on the hall floor himself, which is meaningful. The grid's number labels are small at 1366."
+      ]
+    },
+    "g6-math/quad7": {
+      "scores": {"goal": 4, "teaching": 3, "progression": 3, "thinking": 4, "mistakes": 4, "variety": 4, "taught": 4, "correct": 5, "warm": 4, "feel": 3, "words": 1, "answers": 5, "pair": 5},
+      "verdict": "FAIL",
+      "must_fix": [
+        "Shape (1b): teach1 'Watch me: more than' and teach2 'Watch me: less than' come one right after the other, before he touches anything. Put a Together after teach1 (draw x > a or x ≥ a), or make one Watch me of the two.",
+        "hook (Today): 'Put more than, less than on a line. Put points on the grid.' A boy cannot tell what to do from 'put more than on a line'. Say for example 'Draw x > 3 on a number line. Put booths on the grid.'",
+        "Feel / the picture is the math: on every inequality screen (teach1, teach2, we1, and short-try level 1 'The fair rules', draw and rule) and on teach4/we4 (how far), the yard sits empty and the number line or grid is a small drawing in the side panel. Put the number line on the yard (for example along the fence, with the booths or the rule's dot on it), as the booth screens already put the grid on it."
+      ],
+      "notes": [
+        "Answers: 0 wrong in about 725 items (ineq draw and rule from words, put, far, sol, quad, dist). The rule stories ('at least', 'at most' and the rest) match their signs. The far booth always stays inside the yard.",
+        "Who's right: Dovid, Avrumi, Tzvi (all different). The swapped-numbers mistake is met head-on.",
+        "At 1366 the Who's right page is 1672 px tall, so he has to scroll down to the third boy. The engine does this the same way in every lesson."
+      ]
+    },
+    "g8-math/rep9": {
+      "scores": {"goal": 5, "teaching": 4, "progression": 3, "thinking": 4, "mistakes": 4, "variety": 4, "taught": 2, "correct": 4, "warm": 4, "feel": 4, "words": 4, "answers": 5, "pair": 5},
+      "verdict": "FAIL",
+      "must_fix": [
+        "we4 (Together, 'Which fraction is it, in simplest form?') comes right after 'Watch me: over 9' and before 'Watch me: line them up' (over 99). But I.simp gives a two-digit repeat half the time (for example 0.272727... with 3/11), which he has not been taught yet. At we4, use only one-digit repeats (simp with w = 1), or move we4 after teach3.",
+        "teach4 'Watch me: a digit first' teaches x = 0.1666... becomes 1/6. Its Together, we5, only puts the bar on 1 ÷ 6 and never asks for the fraction, and no short-try or check item does either (I.mixed is never used). Give we5 a fraction to find (for example I.mixed, '0.1666... = 1/?'), or stop teaching the conversion here."
+      ],
+      "notes": [
+        "Answers: 0 wrong in about 725 items. Every barput's digits were worked by long division, and the bar is the real repeat. times10 is per 1 or 2. Every pad top or bottom was worked from the decimal on the screen. Each simplest-form pick has exactly one simplest right fraction and three different values.",
+        "Should fix: in the times10 why for 1/11 (and 1/11 cuts), the line reads '100x = 09.0909...'. Drop the leading 0 ('9.0909...'). teach3 and teach4 are word-and-symbol panels next to an idle yard.",
+        "Who's right: Avrumi, Dovid, Tzvi (all different)."
+      ]
+    },
+    "g8-math/pyth9": {
+      "scores": {"goal": 5, "teaching": 3, "progression": 3, "thinking": 4, "mistakes": 5, "variety": 4, "taught": 4, "correct": 2, "warm": 4, "feel": 4, "words": 4, "answers": 5, "pair": 5},
+      "verdict": "FAIL",
+      "must_fix": [
+        "teach3 'Watch me: the long side' and teach4 'Watch me: a missing leg': the picture labels put ' ft' after every label that is not '?'. So the yard shows '6² = 36 ft' and '8² = 64 ft', and the ladder is labelled '100 ft' at the step 'Add them: 36 + 64 = 100.'. In teach4 it shows '5² = 25 ft', '13² = 169 ft' and '144 ft' on the wall. Those are squares, not lengths: the ladder is 10 ft. Show squares without 'ft' (for example '36', '64', 'c² = 100'), or keep the lengths and put the squares only in the step lines.",
+        "Shape (1b): teach1 'Watch me: the sides' and teach2 'Watch me: the rule' come one right after the other, before he touches anything. Make them one Watch me, or put a short Together after teach1 (tap the long side on the ladder picture)."
+      ],
+      "notes": [
+        "Answers: 0 wrong in about 725 items. Ladder long/top/foot were worked from the story's feet. The tape always reaches the answer. The right-triangle pick has exactly one real triple. In the 'between which two' pick, the sum of squares is never a perfect square. Game PY: all 24 cards are right.",
+        "teach1 and teach2 are worked panels; the yard shows no ladder until teach3.",
+        "Who's right: Avrumi, Tzvi, Dovid (all different). The adding-the-legs mistake is met head-on."
+      ]
+    },
+    "g8-math/ang9": {
+      "scores": {"goal": 5, "teaching": 4, "progression": 4, "thinking": 5, "mistakes": 4, "variety": 4, "taught": 4, "correct": 5, "warm": 4, "feel": 4, "words": 4, "answers": 5, "pair": 5},
+      "verdict": "PASS",
+      "must_fix": [],
+      "notes": [
+        "Answers: 0 wrong in about 725 items. Angle names (corresponding, alternate inside, vertical, same-side inside) were worked from my own model of the 8 places: exactly one angle fits each name, and each 'tap every angle' set is right. Each par pad was worked from the label places in the svg, each triangle and outside angle from the aria label, and each reason pick has exactly one right reason. Game PA and PA2: all cards are right.",
+        "Shape is 1b: one crossing (we5), parallel (we1), inside angles (we4 and Who's right), triangles (we3).",
+        "Should fix: at 390 the 8 tap circles on the frame sit close together; check that each one can be tapped. The Done line 'Equal, or add to 180°? Say why.' could be 'Equal angles, or angles that add to 180°.'"
+      ]
+    },
+    "g8-math/vol9": {
+      "scores": {"goal": 5, "teaching": 5, "progression": 4, "thinking": 5, "mistakes": 4, "variety": 4, "taught": 4, "correct": 5, "warm": 4, "feel": 5, "words": 1, "answers": 5, "pair": 5},
+      "verdict": "FAIL",
+      "must_fix": [
+        "we4 (Together, the ball) hint: 'Find the ball: ⁴⁄₃πr³. Then ÷ one metre of tank.' The '÷' does the job of a verb, and 'one metre of tank' stands for an amount, so a boy cannot tell what to divide by. Say 'Find the ball: ⁴⁄₃πr³. Then divide by what 1 m of the tank holds: πr².'"
+      ],
+      "notes": [
+        "Answers: 0 wrong in about 725 items. Tank level, pour and ball were worked from the story numbers: the key is always a whole metre within the tank's height. The cylinder, cone and sphere pads were worked from the aria label and checked against the drawn r/d text. Game CS and CS2: all cards are right.",
+        "This is the strongest of the batch. He pours and taps the height, and sees where πr², ⅓ and ⁴⁄₃ come from. The one line above is the only problem."
+      ]
+    },
+    "g8-math/data9": {
+      "scores": {"goal": 5, "teaching": 4, "progression": 4, "thinking": 5, "mistakes": 4, "variety": 4, "taught": 4, "correct": 5, "warm": 4, "feel": 4, "words": 4, "answers": 5, "pair": 5},
+      "verdict": "PASS",
+      "must_fix": [],
+      "notes": [
+        "Answers: 0 wrong in about 725 items. Sort and median were worked from the 7 stacks in the words, Q1 and Q3 from the stacks, the IQR from the sorted list, read-the-plot from the aria label and checked against the drawn box, and the wider-box pick from the two plots (the gap is always 2 or more). Game BP and BP2: all cards are right.",
+        "Shape is 1b, and the act really makes him sort before he finds the median.",
+        "Should fix: Today 'Show how the stacks spread out.' could say what he will do: 'Make a box plot of the brick stacks.' The header comment still says 'Big moment' and 'Oops: Tzvi', but the code has neither. The shD shots show the grower 'Seedlings, of 40' from before the last commit; the code now says 'Stacks', 24."
+      ]
+    }
+  }
+}

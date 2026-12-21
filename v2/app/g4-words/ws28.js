@@ -7,12 +7,12 @@
 WSU({
 id: 'g4-ws28', skill: 'I can spell words with prefixes and suffixes.', builds: 'Unit 6: prefixes; Unit 10: suffixes; Unit 17: y to i', teams: 'ea|ie|ion',
 say: { route: 'r · ou · t + silent e (a way to go)', flour: 'fl · our (for baking)', carefully: 'care + ful + ly', incorrect: 'in + correct', beautiful: 'beauty: y to i, + ful (a heart word)', different: 'dif · fer · ent', favorite: 'fa · vor · ite (a heart word)', infrequent: 'in + frequent', interstate: 'inter + state', unkind: 'un + kind', interview: 'inter + view',
- action: 'act + ion (ion says /shun/)', happily: 'happy: y to i, + ly', kindly: 'kind + ly', sadly: 'sad + ly',
- unchanged: 'un + change + d (change already ends in e)', reaction: 're + act + ion (ion says /shun/)', unhappily: 'un + happy: y to i, + ly', unkindly: 'un + kind + ly' },
+ action: 'act + ion', happily: 'happy: y to i, + ly', kindly: 'kind + ly', sadly: 'sad + ly',
+ unchanged: 'un + change + d (change already ends in e)', reaction: 're + act + ion', unhappily: 'un + happy: y to i, + ly', unkindly: 'un + kind + ly' },
 groups: [
- { bin: 'prefix only', tap: 'a prefix only', words: ['infrequent', 'interstate', 'unkind', 'interview'] },
- { bin: 'suffix only', tap: 'a suffix only', words: ['action', 'happily', 'kindly', 'sadly'] },
- { bin: 'prefix and suffix', tap: 'a prefix and a suffix', tapSay: 'Tap words with a prefix and a suffix.', words: ['unchanged', 'reaction', 'unhappily', 'unkindly'] }
+ { blank: '^(inter|in|un)', bin: 'prefix only', tap: 'a prefix only', words: ['infrequent', 'interstate', 'unkind', 'interview'] },
+ { blank: '(ion|ly)$', bin: 'suffix only', tap: 'a suffix only', words: ['action', 'happily', 'kindly', 'sadly'] },
+ { blank: '^(un|re)', bin: 'prefix and suffix', tap: 'a prefix and a suffix', tapSay: 'Tap words with a prefix and a suffix.', words: ['unchanged', 'reaction', 'unhappily', 'unkindly'] }
 ],
 SENT: {
  infrequent: 'Snow is ___ here. It rarely snows.', interstate: 'We drove on the ___ to New York.', unkind: 'Teasing is ___.', interview: 'We will ___ the new rebbe for the paper.',
@@ -27,11 +27,13 @@ heart: [ ['beautiful', 'What a beautiful day!'], ['enough', 'We have enough chai
 /* THE SCENE (WS4): the science fair (order WS4-1 #28). Each word goes on the board of the parts added to it; he writes each word on the tablecloth. */
 scene: { pic: '/pics/ws4-sc-science-fair.webp', alt: 'The school science fair: Dovid holds up his project, a judge with a clipboard, three blank boards on a table',
  places: [ { x: 31, y: 50, w: 18, h: 22 }, { x: 50, y: 50, w: 18, h: 22 }, { x: 69, y: 50, w: 18, h: 22 } ],
- at: { x: 50, y: 72, w: 52 },
+ at: { x: 50, y: 51, w: 56 },   /* on the three boards (review 4) */
  grows: { pieces: ['/pics/ws4-cut-ribbon.webp'], size: 6, n: 8, path: [[3, 95], [24, 95], 0] } },
 guide: '/pics/core-c45-avrumi-guide.webp',
 cast: [ { name: 'Avrumi', pic: '/pics/ws4-pose-avrumi-point.webp' }, { name: 'Tzvi Hirsch', pic: '/pics/ws4-pose-tzvi-worried.webp' } ],
 sortSay: 'Put each word on its board.', sortHint: 'Find the base word. What was added?',
+build: true,   /* he builds each word from its parts on the board (review 3) */
+today: 'Add a part to the front or end.',
 hook: { label: 'The science fair', title: 'At the front, at the end.', pic: '/pics/ws4-sc-science-fair.webp', alt: 'The school science fair: Dovid holds up his project, a judge with a clipboard, three blank boards on a table',
  pair: [ { text: 'We drove on the <b>interstate</b>.' },
          { text: 'We sang <b>happily</b> all the way.' } ],

@@ -1,0 +1,223 @@
+{
+  "reviewer": "fresh agent (did not write these lessons)",
+  "date": "2026-12-21",
+  "unit": "Level K picnic lessons (kworld.js: count, join, take, teen, ten, tens) and market lessons (mworld.js: g0 long, where; g1 meas, coins, shp, graph), review 1",
+  "method": "Read the 12 lesson files and the parts of kworld.js, mworld.js, stage/pv.js (quiet = check mode) and g4.js they use; checked every generator, key, why line, Eli item and reteach by hand; checked the game pairing in games/half.js, yard/bank.js and market/bank.js. Played all 12 with G2FAILB=1 at 1366 and 390: 11 reach Done (3 stars / 2 stars, FAILS 0); g1-math/graph CRASHED at 390 in the check (TypeError: null .click, see graph mustFix). Looked at hook, together, practice and check screens at 1366 for every lesson and a few at 390 (where, coins).",
+  "lessons": {
+    "g0-math/count": {
+      "scores": { "answers": 5, "feel": 3, "pair": 4, "words": 3, "teach": 4, "check": 3, "reteach": 3 },
+      "notes": {
+        "answers": "mess 6-10, ring 5-9, oops n+1 for n 6-8; pad 1-10 holds every answer; why lines right.",
+        "feel": "He touches each one and it gets its number, on the blanket: good. But the circle at 1366 is a flat oval squeezed into the wide blanket (we2: tag 6 is hidden under tag 7), so it does not read as a circle. And K.count refuses a second tap ('You counted that one'), so the one thing the circle way teaches (do not count the first one again) cannot happen: the circle plays exactly like mixed up.",
+        "pair": "Yard K1/K8/K2: count blocks, find the wagon with 7, and 11-20. The game has no circles and K2 is teen numbers; close enough, not exact.",
+        "words": "we2 hint 'Start at one. Go around. Stop at the first one.' says the opposite of the teaching ('stop BEFORE the first one'); a boy who follows it counts the first one twice. 'Start at one' (ring why) can be heard as 'start at the number 1'.",
+        "teach": "Watch mixed up (touch each, 7), watch circle (pick a start, stop before it, 6); together for each. Clear.",
+        "check": "Eli says n+1 for the circle, but the app blocks the double count and numbers each one, so the last tag is the answer; the Eli item tests nothing the other items do not.",
+        "reteach": "Demo moves each star to the other blanket (a real other way), but his try is ring(): the same touch-count, nothing moves."
+      },
+      "mustFix": [
+        "v2/app/g0-math/count.js line 39 (we2 hint): 'Stop at the first one.' -> 'Stop before the first one.' (matches teach2 and the why line).",
+        "kworld.js K.count with shape 'ring': let a second tap on a counted piece count again (or mark the start piece and say 'You came back to the start'), so the circle mistake can happen and the Eli item and the circle way mean something; and lay the ring out round (taller blanket or smaller radius) so no tag hides another.",
+        "v2/app/g0-math/count.js reteach: his try should move the pieces too (each one he touches moves to the other blanket), not plain ring()."
+      ],
+      "suggest": [ "ring why: 'Start at one cupcake.' instead of 'Start at one.'", "Builds-on line names 'numbers 11 to 20' but the warm-up is counting ducks to 7; name count10." ],
+      "pass": false
+    },
+    "g0-math/join": {
+      "scores": { "answers": 5, "feel": 4, "pair": 5, "words": 4, "teach": 5, "check": 4, "reteach": 5 },
+      "notes": {
+        "answers": "both a 2-5 + b 1-5 (pad 1-10), put a 2-6 + b 1..min(4,10-a), oops a 3-4 + 2 with Eli a+b+1; why lines right.",
+        "feel": "Two blankets of ducks, he touches them all and the numbers keep going across; then he puts more apples from the pile. The picture is the sum.",
+        "pair": "Yard K6 Put together.",
+        "words": "Short, spoken. 'Touch every duck on both blankets. Keep counting.' is clear.",
+        "teach": "Count all (3 and 2), put more (4 and 3 more): two real ways, each with a together.",
+        "check": "Fair mix. Eli's double count cannot happen in K.count (same as count), but the item still asks for the total and the why names the mistake.",
+        "reteach": "Rock path: start on 3, hop 2; his try is a real hop. A different way."
+      },
+      "mustFix": [],
+      "suggest": [ "Eli item: show Eli's numbers on the stars (one star with two numbers) so the boy sees the mistake, not just hears it." ],
+      "pass": true
+    },
+    "g0-math/take": {
+      "scores": { "answers": 5, "feel": 4, "pair": 5, "words": 3, "teach": 4, "check": 3, "reteach": 5 },
+      "notes": {
+        "answers": "story a 4-9, b <= a-1, sign a 5-10, oops 8-3=5; K.give compares what stays; why lines right.",
+        "feel": "He takes the pears off the blanket himself and what stays is the answer. But the 'put' basket stays on the screen beside the blanket, and tapping a pear removes the LAST pear, not the one he tapped.",
+        "pair": "Yard K7 Take away.",
+        "words": "The sign items and we2 never say what to tap: '9 − 4. Take away 4. Then tap Done.' with a basket beside it; the run line only shows '9'. A K boy does not know to tap a pear (the basket says 'put more').",
+        "teach": "Story (Eli eats 2), the minus sign (8 − 3): two ways with a together each.",
+        "check": "Eli says 3 for 8 − 3, but his task is the same take-away as the other sign items, and Eli's answer is never shown; it does not test the mistake.",
+        "reteach": "Rock path, hop back; his try is a hop back. Different and real."
+      },
+      "mustFix": [
+        "kworld.js K.give when start > n (take away): run line 'Tap a pear to take it away.' (not the count only) and hide the pile, or v2/app/g0-math/take.js sign()/we2/oops say: add 'Tap 4 pears.'",
+        "kworld.js K.give: tapping a piece should remove that piece (or say 'Tap the last one'), so what he taps is what goes."
+      ],
+      "suggest": [ "Eli item: let him tap Eli's 3 or the 5 left (two piles), so the mistake is a real choice." ],
+      "pass": true
+    },
+    "g0-math/teen": {
+      "scores": { "answers": 5, "feel": 4, "pair": 5, "words": 4, "teach": 5, "check": 4, "reteach": 4 },
+      "notes": {
+        "answers": "see 11-19, make 11-18 (10 there, put n-10), oops 14; pad 11-20; why lines right.",
+        "feel": "A full blanket of 10 and some more; he puts the rest from the pile and hears 11, 12. The pile (a big walnut) floats up in the tree at 1366.",
+        "pair": "Yard K2 build 11 to 20.",
+        "words": "Plain; 'Put the rest.' is clear with the hint.",
+        "teach": "See 13 (full is 10, count on), make 16: two real ways.",
+        "check": "Fair. 'Eli says 41' cannot be tapped on an 11-20 pad, but the item is fair and the why line teaches it.",
+        "reteach": "Count every one from 1 to see the full blanket end on 10: a real other way; his try is see(), a number tap, not counting from 1."
+      },
+      "mustFix": [],
+      "suggest": [ "Put the pile at the side of the right blanket, not in the tree.", "Reteach try: let him touch-count every one (K.count with two: [10, k])." ],
+      "pass": true
+    },
+    "g0-math/ten": {
+      "scores": { "answers": 5, "feel": 3, "pair": 4, "words": 4, "teach": 4, "check": 4, "reteach": 5 },
+      "notes": {
+        "answers": "fill a 2-8 (got = c - start), hide a 2-8 (pad 0-10), oops 6 -> 4; why lines right.",
+        "feel": "'Fill every empty place' but the empty places (ghost pieces, opacity .22, grey) cannot be seen on the striped blanket at 1366 (we1 screenshot shows 6 stars and nothing else). And in fill he never says the number that makes 10: he fills until full, taps Done.",
+        "pair": "Yard K3 make a beam (hop to 10); the reteach (hop to 10) matches the game better than the two taught ways. Good enough.",
+        "words": "Plain.",
+        "teach": "Fill to 10 and the part under the cloth (count on): two real ways.",
+        "check": "Fair; Eli says the visible part (6).",
+        "reteach": "Rock path: hop to 10, count the hops. Real and different."
+      },
+      "mustFix": [
+        "kworld.js css .ghost img{opacity:.22;filter:grayscale(1)}: make the empty places plainly visible on the blanket (e.g. a dashed ring per place, opacity .5), since 'Fill every empty place' depends on them."
+      ],
+      "suggest": [ "After Done in fill, ask 'How many did you put?' so he names the number that makes 10." ],
+      "pass": false
+    },
+    "g0-math/tens": {
+      "scores": { "answers": 5, "feel": 4, "pair": 4, "words": 4, "teach": 5, "check": 2, "reteach": 4 },
+      "notes": {
+        "answers": "cnt 3-10 boxes (pad 10-100 by 10), make 3-9 boxes, oops 6 boxes = 60; why lines right.",
+        "feel": "Real apple boxes on a wide blanket; he touches each box and it says 10, 20, 30; he puts boxes to make 70.",
+        "pair": "Yard K5 count by tens.",
+        "words": "Plain.",
+        "teach": "Count boxes by tens; make a number with boxes. Clear.",
+        "check": "In the check (quiet), K.tens still tags each box 10, 20, 30 and still SPEAKS them (STAGE.speak is not behind quiet), so the last tag is the answer: the check does not test counting by tens, and Eli's '51' item is answered by the app.",
+        "reteach": "Open one box and count 10 apples, then boxes as jumps of 10: real; his try is the same K.tens."
+      },
+      "mustFix": [
+        "kworld.js K.tens: in quiet (check) mode, no tags and no voice on the boxes (or only a dot to show which he touched), so he must say the tens himself."
+      ],
+      "suggest": [],
+      "pass": false
+    },
+    "g0-math/long": {
+      "scores": { "answers": 5, "feel": 4, "pair": 5, "words": 4, "teach": 4, "check": 4, "reteach": 5 },
+      "notes": {
+        "answers": "lens3 3-10, differences >= 2; shifted/oops: the top ribbon starts further over and ends further but is 2 shorter; measure 3-9; why lines right.",
+        "feel": "Ribbons on the stall table with a start line; he taps one, and lays cubes under one. Good. The cubes are drawn with visible gaps between them while the line says 'End to end, no gaps' (mworld cube art).",
+        "pair": "Market: the ribbon shop, longest and shortest plus cubes.",
+        "words": "Plain. 'This one goes the furthest.' is fine.",
+        "teach": "Line up the ends; count cubes. Two real ways.",
+        "check": "Fair; Eli's shifted ribbon is a real trap.",
+        "reteach": "Slide the ribbon to the line; his try is a shifted pair. Different and right."
+      },
+      "mustFix": [
+        "mworld.js M.cubes / .mw-cube: cubes must touch (the cube picture has a clear margin, so 8 cubes show 7 gaps); draw them with no space, as the lesson says 'no gaps'. Shared with meas."
+      ],
+      "suggest": [],
+      "pass": true
+    },
+    "g0-math/where": {
+      "scores": { "answers": 1, "feel": 3, "pair": 4, "words": 4, "teach": 4, "check": 3, "reteach": 4 },
+      "notes": {
+        "answers": "M.put 'above' accepts only the box straight over (r-1) and 'below' only r+1, but upDown puts the thing on the bottom shelf for 'above' (r 1-2) and the top shelf for 'below' (r 0-1). Then the box two shelves up is also above the apple and is marked wrong. The together item has it: the apple is at (2,2) bottom right, 'Put the pear above the apple', the top-right box is above it and is marked wrong.",
+        "feel": "The shelf picture is right for the skill, but the things in it are tiny (the apple ~20px in a 90px box at 1366; the gift ~10px at 390, cannot tell what it is), and the pear he must put is never shown.",
+        "pair": "Market: the fruit shelf, put above/below/beside/between. The lesson's 'Find it' level is not in the game.",
+        "words": "Plain. 'Above is the box over it.'",
+        "teach": "Above/below, beside/between: two ways, each with a together.",
+        "check": "Eli 'put it on the shelf above' is only words; his pear is not shown on the shelf.",
+        "reteach": "Start at the apple, move one box: a real other way."
+      },
+      "mustFix": [
+        "v2/app/g0-math/where.js upDown and we1 (and mworld.js REL above/below): either accept every box in the same column above/below, or put the reference on the middle shelf (r = 1) so there is only one box above or below. we1 now marks a right answer wrong.",
+        "mworld.js .mw-box img / the shelf: draw the things big enough to see at 390 (the shelf is ~35% of the scene width; items ~10-20px).",
+        "v2/app/g0-math/where.js oops: show Eli's pear in the box above (o.more with a 'bad' mark), so he sees the mistake."
+      ],
+      "suggest": [ "Show the pear to put beside the shelf (the thing he is placing)." ],
+      "pass": false
+    },
+    "g1-math/meas": {
+      "scores": { "answers": 5, "feel": 3, "pair": 5, "words": 4, "teach": 3, "check": 4, "reteach": 5 },
+      "notes": {
+        "answers": "measure 3-10 (pile max 12), diff a 3-10, b 2-10 (pad 0-9), oops n 6-8, Eli n-2; why lines right.",
+        "feel": "He lays cubes under a ribbon from the pile; two ribbons with cubes for how much longer. But every cube row is drawn with clear gaps between the cubes (screens we1, check 2), the very thing the lesson says is wrong.",
+        "pair": "Market: the ribbon counter, measure with cubes and how much longer.",
+        "words": "Plain.",
+        "teach": "Measure end to end; compare (the extra cubes). Two ways. The picture contradicts 'end to end, no gaps'.",
+        "check": "Fair; Eli's gaps item is the same task as measure and his gaps are not shown.",
+        "reteach": "One cube moved along the ribbon, step by step: a real other way."
+      },
+      "mustFix": [
+        "mworld.js M.cubes / .mw-cube: cubes must touch with no gap (see long).",
+        "v2/app/g1-math/meas.js oops: show Eli's cubes with gaps under the ribbon so he sees why Eli got n-2."
+      ],
+      "suggest": [],
+      "pass": false
+    },
+    "g1-math/coins": {
+      "scores": { "answers": 5, "feel": 4, "pair": 5, "words": 4, "teach": 4, "check": 2, "reteach": 3 },
+      "notes": {
+        "answers": "hand: 1-3 dimes, 0-1 nickel, 1-4 pennies (max 39); pay 11-39; oops 26; why lines right.",
+        "feel": "Real coins on the stall; he pays into a tray from coin piles. Good.",
+        "pair": "Market: the fruit stall, count coins and pay.",
+        "words": "Plain.",
+        "teach": "Count biggest first; pay 16 with dime, nickel, penny. Clear.",
+        "check": "M.coins puts the running total ('10¢, 20¢, 25¢, 26¢') under each coin he taps, in the check too (quiet hides only the voice), and in any order. He taps every coin and copies the last tag: the app does the counting, and Eli's '4 coins' item is answered by the tags.",
+        "reteach": "Dimes as tens, then pennies as ones: close to teach1, and his try is the same tap-and-the-app-adds."
+      },
+      "mustFix": [
+        "mworld.js M.coins: in quiet (check) mode show only the coin's own value (or nothing) under each coin, not the running total; in practice the running total should only appear when he taps the biggest first, or he says each total himself."
+      ],
+      "suggest": [ "Reteach: start from a pile of only pennies, group 10 pennies into a dime, so the different way is real." ],
+      "pass": false
+    },
+    "g1-math/shp": {
+      "scores": { "answers": 1, "feel": 4, "pair": 5, "words": 4, "teach": 4, "check": 3, "reteach": 4 },
+      "notes": {
+        "answers": "The why lines say a count names a 4-sided shape: countSides on 'sq' says '4 sides make a square.' and findSign says '4 corners make a square.' (same for 'rectangle'). Both are false: 4 sides or corners do not make a square. M.make(4) says 'Make a rectangle' and accepts any 4-corner shape (a slanted 4-sided shape on the dots passes as a rectangle), and its why says 'A rectangle has 4 corners and 4 sides', as if that is enough.",
+        "feel": "Wooden signs he taps side by side and corner by corner; dots he joins to make a sign. Good. The top row of dots on the make screen sits over the sky, off the board.",
+        "pair": "Market: the sign-maker, sides, corners, make, name.",
+        "words": "Plain. 'A corner is where two sides meet.'",
+        "teach": "Count sides and corners of a pentagon; make a triangle on dots. Clear.",
+        "check": "The Eli item says 'This triangle is turned ... Tap the triangle.' and it is the only 3-sided sign: the question gives the answer.",
+        "reteach": "Walk along the edge, each turn is a corner: a real other way."
+      },
+      "mustFix": [
+        "mworld.js M.countSides / M.findSign why for 'sq' and 'rect': do not say '4 sides make a square' / '4 corners make a square'; say '4 sides, all the same: a square' and '4 sides, square corners: a rectangle', or use 'a shape with 4 sides' when only the count is taught.",
+        "mworld.js M.make(4): either ask 'Make a shape with 4 corners' or check square corners for 'rectangle'.",
+        "v2/app/g1-math/shp.js oops: do not name it in the question ('Eli says this sign is not a triangle. Is it? Tap the triangle.' with two 3-sided signs, one turned, or with a 4-sided one that looks similar)."
+      ],
+      "suggest": [ "Keep the dot board inside the wooden table (move the top row down)." ],
+      "pass": false
+    },
+    "g1-math/graph": {
+      "scores": { "answers": 5, "feel": 4, "pair": 4, "words": 4, "teach": 4, "check": 4, "reteach": 3 },
+      "notes": {
+        "answers": "gdata 3 different numbers 2-9; set, read, most/fewest, more (top minus other) and the Eli item (hi 7-9, lo 2-4) are right; teach2 7-4=3 and reteach 6-4=2 right.",
+        "feel": "He builds the column picture by picture from the bottom, and counts a column; good. The pictures are small (about 20px at 1366) on a big pale board.",
+        "pair": "Market: what we sold (read, most, set, fewest, more, all). 'all' (total) is not taught here.",
+        "words": "Plain.",
+        "teach": "Make a column; read it (count, how many more). Most/fewest is in the practice but not in a watch.",
+        "check": "Fair, with Eli's 'top, not the extra'.",
+        "reteach": "Called 'match them up', but it shows the same line at 4 and the extra marks as teach2; there is no matching picture to picture, and bananas are not next to apples (pears are between)."
+      },
+      "mustFix": [
+        "mworld.js M.gset it.auto: with wrong and n = 9 it clicks [data-gc=\"c,9\"], which does not exist (the column has rows 0-8), so the test robot crashes (my run: g1-math/graph 390, check, 'Cannot read properties of null (reading click)'). Use n - 2 when n = 9. The full kit will fail at random until fixed."
+      ],
+      "suggest": [ "Reteach: draw a line from each banana to an apple (real matching), with the two columns side by side.", "Bigger fruit pictures in the graph cells." ],
+      "pass": false
+    }
+  },
+  "unit_notes": [
+    "Pass: join, take (two must-fix lines), teen, long (one shared must-fix). Fail: count (feel, words), ten (empty places cannot be seen), tens (check gives the answer), where (answers: a right box marked wrong), meas (cubes drawn with gaps), coins (check gives the answer), shp (answers: false why lines about squares), graph (test robot crashes).",
+    "Shared: in check mode the counting helpers still do the skill for him. K.tens tags and speaks 10, 20, 30; M.coins tags the running total; K.count numbers each one and blocks a second count. Where the skill IS that counting (tens, coins, the circle in count), quiet mode should show no running numbers.",
+    "Shared mworld.js: cubes drawn with gaps (long, meas); shelf things too small (where).",
+    "All 11 that ran reach Done at 1366 and 390 with FAILS 0; graph crashed (see its must-fix)."
+  ],
+  "summary": "4 of 12 pass (join, take, teen, long). Must-fix: where (above/below marks a right box wrong; tiny items), shp (why lines '4 sides make a square'; 'rectangle' accepts any 4-sided shape; Eli item names the answer), coins and tens (check shows the running total/tens), count (we2 hint 'stop at the first one'; double count impossible; reteach try), ten (empty places invisible), meas/long (cubes drawn with gaps), graph (M.gset auto crashes the test at n = 9), take (no 'tap a pear' line; wrong piece removed)."
+}

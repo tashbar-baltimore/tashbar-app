@@ -29,6 +29,8 @@
     '.kw-duck{position:absolute;width:8%;transform:translate(-50%,-100%);pointer-events:none}.kw-duck img{width:100%}' +
     '.kw-cloth{position:absolute;border-radius:12px;background:repeating-linear-gradient(90deg,#3d7fc4 0 12px,#336fae 12px 24px);box-shadow:0 3px 6px rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center;font:900 clamp(20px,4vw,46px)/1 system-ui,sans-serif;color:#fff;pointer-events:none}' +
     '.kw-pc.kw-lbl{width:5%;opacity:.95}.kw-pc.kw-lbl img{filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0 3px #fff)}.kw-pc.on img{filter:drop-shadow(0 0 7px #ffd23f) drop-shadow(0 0 4px #ffd23f)}.kw-pc.on{transform:translate(-50%,-60%) scale(1.15)}' +
+    '.kw-pc.ghost img{opacity:.5;filter:grayscale(1) brightness(1.7)}.kw-pc.ghost{outline:3px dashed #fff;outline-offset:-2px;border-radius:50%;background:rgba(40,30,20,.35)}' +
+    '.kw-pc.kw-ten{width:9.5%}.kw-pc.kw-ten i{right:auto;left:50%;top:auto;bottom:-14%;transform:translateX(-50%);width:auto;padding:0 .3em;border-radius:8px}' +
     '.kw-nums{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px 0}.kw-nums .key{min-width:62px;min-height:62px;font-size:30px}';
     document.head.appendChild(s); };
   /* ---- where the pieces sit in a blanket ---- */
@@ -38,7 +40,7 @@
   K.place = function (shape, n, b) { var p = [], i;
     if (shape === 'die' && DIE[n]) p = DIE[n];
     else if (shape === 'row') for (i = 0; i < n; i++) p.push([(i + .5) / n, .5]);
-    else if (shape === 'ring') for (i = 0; i < n; i++) { var t = i / n * 2 * Math.PI - Math.PI / 2; p.push([.5 + .36 * Math.cos(t), .5 + .36 * Math.sin(t)]); }
+    else if (shape === 'ring') for (i = 0; i < n; i++) { var t = i / n * 2 * Math.PI - Math.PI / 2; p.push([.5 + .3 * Math.cos(t), .5 + .4 * Math.sin(t)]); }
     else if (shape === 'frame') for (i = 0; i < n; i++) p.push([(i % 5 + .5) / 5, i < 5 ? .3 : .72]);
     else if (shape === 'pack') for (i = 0; i < n; i++) p.push([.3 + .2 * (i % 3), .22 + .28 * Math.floor(i / 3)]);
     else if (shape === 'pair') for (i = 0; i < n; i++) p.push([(i + .5) / 10, .3]);
@@ -54,7 +56,7 @@
     var host = $('#pvspots'); if (host) host.innerHTML = h; if ($('#pvsc')) $('#pvsc').classList.add('asking'); };
   var pieces = function (spots, src, extra) { return spots.map(function (s) { var p = { x: s[0], y: s[1], src: src }; for (var k in extra || {}) p[k] = extra[k]; return p; }); };
   K.pieces = pieces;
-  var nums = function (lo, hi) { var h = '<div class="kw-nums keys">'; for (var v = lo; v <= hi; v++) h += '<button class="key" data-kn="' + v + '">' + v + '</button>'; return h + '</div>'; };
+  var nums = function (lo, hi, by) { var h = '<div class="kw-nums keys">'; for (var v = lo; v <= hi; v += (by || 1)) h += '<button class="key" data-kn="' + v + '">' + v + '</button>'; return h + '</div>'; };
   var pressNum = function (v) { var b = $('[data-kn="' + v + '"]'); if (b) b.click(); };
   /* LOOK: n pieces in a shape on the blanket; he taps how many (no counting one by one needed) */
   K.look = function (n, o) { o = o || {}; var src = o.src || K.APPLE, shape = o.shape || 'die', hi = o.hi || 5;
@@ -67,31 +69,34 @@
   /* COUNT: he touches each one (it gets its number), then taps how many */
   K.count = function (n, o) { o = o || {}; var src = o.src || K.APPLE, shape = o.shape || 'scatter', hi = o.hi || 10;
     var it = { kind: 'kwcount', q: ++Q, act: true, drawn: 1, n: n, say: o.say || 'Touch each one. How many?', short: o.short || 'count ' + n, why: o.why || 'Touch each one once: 1 to ' + n + '. There are <b>' + n + '</b>.' };
-    it.draw = function (sc, head, finish, quiet) { var tags = {}, k = 0, sp = K.place(shape, n, K.ONE);
+    it.draw = function (sc, head, finish, quiet) { var tags = {}, k = 0, two = o.two, sp = two ? K.place(two[0] > 5 ? 'frame' : 'row', two[0], K.LEFT).concat(K.place(two[1] > 5 ? 'frame' : 'row', two[1], K.RIGHT)) : K.place(shape, n, K.ONE),
+        bx = two || o.move ? [K.LEFT, K.RIGHT] : [K.ONE], dest = o.move ? K.place(n > 5 ? 'frame' : 'row', n, K.RIGHT) : null; if (o.move) sp = K.place('ring', n, K.LEFT);
       PV.show(sc, head + STAGE.say(it.say) + '<div class="runline" id="rl">' + (quiet ? '' : 'Touch each one. Then tap the number.') + '</div>' + nums(o.lo == null ? 1 : o.lo, hi));
-      var draw = function () { K.draw({ boxes: [K.ONE], pieces: pieces(sp, src, { tap: true }).map(function (p, i) { if (tags[i]) p.tag = tags[i]; return p; }) });
-        $$('[data-kp]').forEach(function (b) { b.onclick = function () { var i = +b.dataset.kp; if (tags[i]) { PV.info('You counted that one.'); return; } tags[i] = ++k; STAGE.tone([[500 + k * 40, .05, .08, 'triangle']]); STAGE.speak(String(k)); draw(); }; }); };
+      var draw = function () { K.draw({ boxes: bx, pieces: pieces(sp, src, { tap: true }).map(function (p, i) { if (two && i >= two[0] && o.src2) p.src = o.src2; if (tags[i]) { p.tag = tags[i]; if (dest) { var d = dest[parseInt(tags[i], 10) - 1]; p.x = d[0]; p.y = d[1]; } } return p; }) });
+        $$('[data-kp]').forEach(function (b) { b.onclick = function () { var i = +b.dataset.kp; if (tags[i] && (shape !== 'ring' || o.move)) { PV.info('You counted that one.'); return; } tags[i] = tags[i] ? tags[i] + ', ' + (++k) : ++k; STAGE.tone([[500 + k * 40, .05, .08, 'triangle']]); STAGE.speak(String(k)); draw(); }; }); };
       draw(); $$('[data-kn]').forEach(function (b) { b.onclick = function () { finish(+b.dataset.kn === n, +b.dataset.kn, b, it.why); }; }); };
     it.auto = function (wrong) { for (var i = 0; i < n; i++) { var b = $('[data-kp="' + i + '"]'); if (b) b.click(); } pressNum(wrong ? (n === hi ? n - 1 : n + 1) : n); };
     return it; };
   /* GIVE: put n on the blanket (tap the pile; tap one to take it back), then Done */
   K.give = function (n, o) { o = o || {}; var src = o.src || K.APPLE, max = o.max || 10;
     var it = { kind: 'kwgive', q: ++Q, act: true, drawn: 1, n: n, say: o.say || 'Put ' + n + ' on the blanket.', short: o.short || 'put ' + n, why: o.why || 'Count as you put: 1 to ' + n + '. Stop at <b>' + n + '</b>.' };
-    it.draw = function (sc, head, finish, quiet) { var c = o.start || 0;
+    it.draw = function (sc, head, finish, quiet) { var add = o.ten ? 10 : 0, c = (o.start || add) - add;
       PV.show(sc, head + STAGE.say(it.say) + '<div class="runline" id="rl"></div><div class="hopbtns"><button class="trade" id="kwok">Done</button></div>');
-      var sp = K.place(max > 5 ? 'frame' : 'row', max, K.ONE);
-      var draw = function () { K.draw({ boxes: [K.ONE], pieces: pieces(sp.slice(0, c), src, { tap: true }), pile: { src: o.pile || PILES[src] || src, x: 90, y: 74, w: PILES[src] ? 15 : 13 } });
-        $('#rl').textContent = quiet ? '' : (c ? String(c) : 'Tap the big one to put one.');
-        $('#kwpile').onclick = function () { if (c >= max) { PV.info('The blanket is full.'); return; } c++; STAGE.tone([[500 + c * 40, .05, .08, 'triangle']]); if (!quiet) STAGE.speak(String(c)); draw(); };
-        $$('[data-kp]').forEach(function (b) { b.onclick = function () { c--; draw(); }; }); };
-      $('#kwok').onclick = function () { if (!c) { PV.info('Put some on the blanket first.'); return; } finish(c === n, c, $('#kwok'), it.why); };
+      var bx = o.ten ? K.RIGHT : K.ONE, sp = o.wide ? K.wide(max) : K.place(max > 5 ? 'frame' : 'row', max, bx), tenP = o.ten ? pieces(K.place('frame', 10, K.LEFT), src) : [];
+      var have = []; for (var hi = 0; hi < c; hi++) have.push(hi);
+      var draw = function () { c = have.length; var ghosts = o.empty ? sp.filter(function (q, j) { return have.indexOf(j) < 0; }).map(function (q) { return { x: q[0], y: q[1], src: src, cls: 'ghost' }; }) : [];
+        K.draw({ boxes: o.wide ? [K.WIDE] : o.ten ? [K.LEFT, K.RIGHT] : [K.ONE], pieces: pieces(have.map(function (j) { return sp[j]; }), src, { tap: true }).concat(ghosts).concat(tenP), pile: { src: o.pile || PILES[src] || src, x: 90, y: (o.ten || o.wide) ? 40 : 74, w: PILES[src] ? 15 : 13 } });
+        $('#rl').textContent = quiet ? '' : (c ? String((c + add) * (o.by || 1)) : 'Tap the pile on the right to put one.');
+        $('#kwpile').onclick = function () { if (c >= max) { PV.info('The blanket is full.'); return; } var fr = 0; while (have.indexOf(fr) >= 0) fr++; have.push(fr); have.sort(function (x, y) { return x - y; }); c++; STAGE.tone([[500 + c * 40, .05, .08, 'triangle']]); if (!quiet) STAGE.speak(String((c + add) * (o.by || 1))); draw(); };
+        $$('[data-kp]').forEach(function (b) { if (+b.dataset.kp >= c) return; b.onclick = function () { have.splice(+b.dataset.kp, 1); STAGE.tone([[360, .05, .08, 'triangle']]); draw(); }; }); };
+      $('#kwok').onclick = function () { if (!c && !add) { PV.info('Put some on the blanket first.'); return; } var got = c + add - (o.added ? (o.start || 0) : 0); finish(got === n, got, $('#kwok'), it.why); };
       draw(); };
-    it.auto = function (wrong) { var c0 = o.start || 0, want = wrong ? (n < max ? n + 1 : n - 1) : n; while (c0 < want) { $('#kwpile').click(); c0++; } while (c0 > want) { $('[data-kp="' + (c0 - 1) + '"]').click(); c0--; } $('#kwok').click(); };
+    it.auto = function (wrong) { var add = o.ten ? 10 : 0, c0 = (o.start || add) - add, nn = o.added ? n + (o.start || 0) : n, want = (wrong ? (nn - add < max ? nn + 1 : nn - 1) : nn) - add; while (c0 < want) { $('#kwpile').click(); c0++; } while (c0 > want) { $('[data-kp="' + (c0 - 1) + '"]').click(); c0--; } $('#kwok').click(); };
     return it; };
   /* PATH: rocks 1 to 10 across the grass; the duck stands on one. HOP: start at s, tap each rock to e (counting on, or back when e < s) */
   var B = 1, rockAt = function (v) { return [6 + (v - B) * 9.8, 84]; };
   K.path = function (o) { o = o || {}; var hits = o.hits || [], ps = []; B = o.base || 1;
-    for (var v = B; v <= B + 9; v++) { var q = rockAt(v); ps.push({ x: q[0], y: q[1], src: '/pics/g1y-stone.webp', tag: o.hide === v ? '?' : v, tap: !!o.tap, cls: 'kw-rock' + (hits.indexOf(v) >= 0 ? ' hit' : '') + ((o.bad || {})[v] ? ' bad' : '') }); }
+    for (var v = B; v <= B + 9; v++) { var q = rockAt(v); ps.push({ x: q[0], y: q[1], src: '/pics/g1y-stone.webp', tag: o.hide === v ? '?' : (o.only != null && v !== o.only ? '' : v), tap: !!o.tap, cls: 'kw-rock' + (hits.indexOf(v) >= 0 ? ' hit' : '') + ((o.bad || {})[v] ? ' bad' : '') }); }
     K.draw({ pieces: ps }); var on = o.duck; if (on) { var d = rockAt(on); $('#pvspots').insertAdjacentHTML('beforeend', '<div class="kw-duck" style="left:' + d[0] + '%;top:' + (d[1] - 4) + '%"><img src="' + K.DUCK + '" alt="the duck"></div>'); } };
   K.hop = function (s, e, o) { o = o || {}; var base = Math.max(s, e) > 10 ? 11 : 1, d = e < s ? -1 : 1, k = Math.abs(e - s), list = [];
     for (var v = s + d; d > 0 ? v <= e : v >= e; v += d) list.push(v);
@@ -131,7 +136,7 @@
   K.gap = function (v, o) { o = o || {};
     var it = { kind: 'kwgap', q: ++Q, act: true, drawn: 1, n: v, say: o.say || 'One rock lost its number. Which number goes there?', short: o.short || 'gap ' + v,
       why: o.why || ('Count along the rocks: ' + (v - 1) + ', <b>' + v + '</b>, ' + (v + 1) + '. ' + v + ' comes just after ' + (v - 1) + '.') };
-    it.draw = function (sc, head, finish) { var base = v > 10 ? 11 : 1; PV.show(sc, head + STAGE.say(it.say) + nums(base, base + 9)); K.path({ base: base, hide: v, duck: o.duck });
+    it.draw = function (sc, head, finish) { var base = v > 10 ? 11 : 1; PV.show(sc, head + STAGE.say(it.say) + nums(base, base + 9)); K.path({ base: base, hide: v, duck: o.duck, only: o.alone ? o.duck : null });
       $$('[data-kn]').forEach(function (b) { b.onclick = function () { finish(+b.dataset.kn === v, +b.dataset.kn, b, it.why); }; }); };
     it.auto = function (wrong) { pressNum(wrong ? (v === 10 ? 9 : v + 1) : v); };
     return it; };
@@ -177,7 +182,7 @@
         K.draw({ boxes: [{ x: K.LEFT.x, y: K.LEFT.y, w: K.LEFT.w, h: K.LEFT.h, tap: phase === 1, label: kinds[0][1], icon: kinds[0][0] }, { x: K.RIGHT.x, y: K.RIGHT.y, w: K.RIGHT.w, h: K.RIGHT.h, tap: phase === 1, label: kinds[1][1], icon: kinds[1][0] }], pieces: ps });
         $$('[data-kp]').forEach(function (el) { var i = +el.dataset.kp; if (i >= mix.length) return; el.onclick = function () { if (phase !== 1 || where[i] >= 0) return; sel = i; draw(); }; });
         $$('[data-kb]').forEach(function (el) { el.onclick = function () { if (phase !== 1) return; if (sel < 0) { PV.info('Tap one on the grass first.'); return; }
-          var b = +el.dataset.kb; if (mix[sel] !== b) { finish(false, b, el, 'That one is ' + kinds[mix[sel]][1].replace(/s$/, '') + '. It goes on the ' + kinds[mix[sel]][1] + ' blanket. ' + it.why); return; }
+          var b = +el.dataset.kb; if (mix[sel] !== b) { finish(false, b, el, 'That one is ' + one(kinds[mix[sel]][1]) + '. It goes on the ' + kinds[mix[sel]][1].replace(/s$/, '') + ' blanket. ' + it.why); return; }
           where[sel] = b; sel = -1; STAGE.tone([[600, .05, .08, 'triangle']]);
           if (where.every(function (w) { return w >= 0; })) { phase = 2; draw(); $('#rl').textContent = ''; $('#kwq').innerHTML = STAGE.say('How many ' + kinds[ask][1] + '?') + nums(0, 10);
             $$('[data-kn]').forEach(function (k) { k.onclick = function () { finish(+k.dataset.kn === cnt, +k.dataset.kn, k, it.why); }; }); }
@@ -196,6 +201,7 @@
     it.auto = function (wrong) { $('[data-kp="' + (wrong ? (bad === 0 ? 1 : 0) : bad) + '"]').click(); };
     return it; };
   K.named = function (kinds) { return [K.LEFT, K.RIGHT].map(function (b, i) { return { x: b.x, y: b.y, w: b.w, h: b.h, label: kinds[i][1], icon: kinds[i][0] }; }); };
+  var one = function (pl) { var w = pl.replace(/s$/, ''); return (/^[aeiou]/.test(w) ? 'an ' : 'a ') + w; };
   var R2 = function (a) { return Math.floor(Math.random() * a); };
   /* TEEN: a full blanket of 10 and some more on the other blanket; he taps the number (11 to 20) */
   K.teen = function (n, o) { o = o || {}; var src = o.src || K.STAR;
@@ -206,6 +212,21 @@
       $$('[data-kn]').forEach(function (b) { b.onclick = function () { finish(+b.dataset.kn === n, +b.dataset.kn, b, it.why); }; }); };
     it.auto = function (wrong) { pressNum(wrong ? (n === 20 ? 19 : n + 1) : n); };
     return it; };
+  /* TENS: k boxes of 10 apples on the blanket; he touches each box (it gets 10, 20, 30 ...), then taps how many apples */
+  K.TENBOX = '/pics/g1y-apple-box.webp';
+  K.WIDE = { x: 2, y: 66, w: 96, h: 30 };
+  K.wide = function (k) { var r = []; for (var i = 0; i < k; i++) r.push([6.5 + i * 9.6, 81]); return r; };
+  K.tens = function (k, o) { o = o || {}; var n = k * 10;
+    var it = { kind: 'kwtens', q: ++Q, act: true, drawn: 1, n: n, say: o.say || ('Each box has 10 apples. How many apples? Touch each box.'), short: o.short || 'tens ' + k,
+      why: o.why || ('Count by tens: ' + tensTo(k) + '. <b>' + n + '</b> apples.') };
+    it.draw = function (sc, head, finish, quiet) { var tags = {}, c = 0, sp = K.wide(k);
+      PV.show(sc, head + STAGE.say(it.say) + '<div class="runline" id="rl">' + (quiet ? '' : 'Touch each box. Say 10, 20, 30 ...') + '</div>' + nums(10, 100, 10));
+      var draw = function () { K.draw({ boxes: [K.WIDE], pieces: sp.map(function (q, i) { return { x: q[0], y: q[1], src: K.TENBOX, tap: true, tag: quiet ? (tags[i] ? '✓' : 0) : tags[i] || 0, cls: 'kw-ten' }; }) });
+        $$('[data-kp]').forEach(function (b) { b.onclick = function () { var i = +b.dataset.kp; if (tags[i]) { PV.info('You counted that box.'); return; } tags[i] = ++c * 10; STAGE.tone([[500 + c * 40, .05, .08, 'triangle']]); if (!quiet) STAGE.speak(String(c * 10)); draw(); }; }); };
+      draw(); $$('[data-kn]').forEach(function (b) { b.onclick = function () { finish(+b.dataset.kn === n, +b.dataset.kn, b, it.why); }; }); };
+    it.auto = function (wrong) { for (var i = 0; i < k; i++) { var b = $('[data-kp="' + i + '"]'); if (b) b.click(); } pressNum(wrong ? (n === 100 ? 90 : n + 10) : n); };
+    return it; };
+  var tensTo = function (k) { var r = []; for (var i = 1; i <= k; i++) r.push(i * 10); return r.join(', '); };
   /* MORE: two blankets; he taps the one with more (o.fewer: the one with fewer) */
   K.more = function (a, b, o) { o = o || {}; var src = o.src || K.DUCK, fewer = !!o.fewer, ans = o.find != null ? (a === o.find ? 0 : 1) : fewer ? (a < b ? 0 : 1) : (a > b ? 0 : 1);
     if (o.same && a === b) ans = 2;

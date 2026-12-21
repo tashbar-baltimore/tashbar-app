@@ -9,6 +9,7 @@ scene: { pic: '/pics/ws6-sc-boiler.webp', alt: 'The boiler room: four blank gaug
  grows: { pieces: ['/pics/ws6-cut-card.webp'], size: 6, n: 12, path: [[4,96],[60,96],0] } },
 cast: [ { name: 'Yoni', pic: '/pics/ws6-cast-yoni.webp' } ],
 build: true,
+shufPicks: true,
 guide: '/pics/guide-m68-gavriel-talk.webp',
 id: 'g7-ws5', skill: 'I can spell words with therm, hydr and path.', builds: 'Unit 4: chron, auto, micro and photo', teams: 'therm|hydr|path|th|ph',
 say: { thermometer: 'therm + o + me + ter', thermos: 'therm + os', thermostat: 'therm + o + stat', thermal: 'therm + al',
@@ -16,9 +17,9 @@ say: { thermometer: 'therm + o + me + ter', thermos: 'therm + os', thermostat: '
  sympathy: 'sym + path + y', empathy: 'em + path + y', sympathetic: 'sym + pa + thet + ic', apathy: 'a + path + y',
  capture: 'cap + ture', accept: 'ac + cept', microscope: 'micro + scope', photograph: 'photo + graph' },
 groups: [
- { blank: 'therm', bin: 'therm: heat', tap: 'therm (heat)', tapSay: 'Tap the words with therm: heat.', words: ['thermometer', 'thermos', 'thermostat', 'thermal'] },
- { blank: 'hydr', bin: 'hydr: water', tap: 'hydr (water)', tapSay: 'Tap the words with hydr: water.', words: ['hydrant', 'hydrate', 'dehydrated', 'hydrogen'] },
- { blank: 'path', bin: 'path: feeling', tap: 'path (feeling)', tapSay: 'Tap the words with path: feeling.', words: ['sympathy', 'empathy', 'sympathetic', 'apathy'] }
+ { blank: 'therm', bin: 'therm: heat', tap: 'therm (heat)', tapSay: 'Tap the words with therm. Therm means heat.', words: ['thermometer', 'thermos', 'thermostat', 'thermal'] },
+ { blank: 'hydr', bin: 'hydr: water', tap: 'hydr (water)', tapSay: 'Tap the words with hydr. Hydr means water.', words: ['hydrant', 'hydrate', 'dehydrated', 'hydrogen'] },
+ { blank: 'path', bin: 'path: feeling', tap: 'path (feeling)', tapSay: 'Tap the words with path. Path means feeling.', words: ['sympathy', 'empathy', 'sympathetic', 'apathy'] }
 ],
 SENT: {
  thermometer: 'Put the ___ under his tongue to check for a fever.', thermos: 'Abba keeps hot tea in a ___.', thermostat: 'Turn up the ___ to warm the house.', thermal: 'Wear ___ socks in the snow.',
@@ -45,11 +46,11 @@ who: { kind: 'who', say: 'Who spelled the missing word right?', show: '<p class=
  opts: [ { name: 'Eli', pic: '/pics/ws6-cast-eli.webp', say: 'empathee' }, { name: 'Benny', pic: '/pics/ws6-cast-benny.webp', say: 'empathy' } ], right: 1, c: 'empethy',
  why: 'em + path + y: path means feeling. <b>empathy</b>.', pay: 'Benny used path!', hint: 'The root is path.' },
 we3: { w: 'dehydrated', hint: 'It is de, then hydr, then ated.' },
-par: { who: 'Shloimy', pic: '/pics/ws6-sc-boiler.webp', alt: 'The boiler room: four blank gauges, a red valve and the custodian',
+par: { who: 'Shloimy', pic: '/pics/thermometer.webp', alt: 'An old wall thermometer with numbers on its scale',
  text: 'It was a hot day at camp. The thermomiter showed it was very hot. I felt dehidrated. I needed to hidrate. I drank from my thermus. Then the counselor opened the fire hydrent so we could cool off. He was very simpathetic.',
  fix: [['thermomiter', 'thermometer'], ['dehidrated', 'dehydrated'], ['hidrate', 'hydrate'], ['thermus', 'thermos'], ['hydrent', 'hydrant'], ['simpathetic', 'sympathetic']] },
 oops: { say: 'Akiva spelled thermos as thurmos. Why is it wrong?', pic: '/pics/ws6-cast-akiva.webp', alt: 'Akiva',
- wrote: 'Abba keeps hot tea in a <b>thurmos</b>.', opts: ['The root therm is spelled with er: thermos.', 'Thermos starts with f.', 'Thermos ends in us.'], right: 0, n: 'e',
+ wrote: 'Abba keeps hot tea in a <b>thurmos</b>.', opts: ['The root therm is spelled with er: thermos.', 'The root is thurm, like hurt.', 'The root is hydr: hydrmos.'], right: 0, n: 'e',
  why: 'therm + os: <b>thermos</b>.', pay: 'Therm means heat!', w: 'thermos' },
 done: { say: 'I can spell therm, hydr and path words!', pic: '/pics/ws6-sc-boiler.webp', alt: 'The boiler room: four blank gauges, a red valve and the custodian', home: 'Find a thermometer or a thermos. Spell both words.' }
 });

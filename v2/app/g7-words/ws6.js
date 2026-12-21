@@ -9,6 +9,7 @@ scene: { pic: '/pics/ws6-sc-courthouse.webp', alt: 'The courthouse steps: the fi
  at: { x: 47, y: 30, w: 18 },
  grows: { pieces: ['/pics/ws6-cut-paper.webp'], size: 6, n: 12, path: [[8,94],[60,94],0] } },
 cast: [ { name: 'Benny', pic: '/pics/ws6-cast-benny.webp' } ],
+shufPicks: true,
 guide: '/pics/guide-m68-gavriel-talk.webp',
 id: 'g7-ws6', skill: 'I can spell a silent letter by its family word.', builds: 'Unit 5: therm, hydr and path', teams: 'gn|mb|mn|bt',
 say: { sign: 'sign: silent g (signal)', design: 'design: silent g (designate)', resign: 'resign: silent g (resignation)', assign: 'assign: silent g (sign is inside: signal)',
@@ -45,11 +46,11 @@ who: { kind: 'who', say: 'Who spelled the missing word right?', show: '<p class=
  opts: [ { name: 'Yoni', pic: '/pics/ws6-cast-yoni.webp', say: 'condemn' }, { name: 'Akiva', pic: '/pics/ws6-cast-akiva.webp', say: 'condem' } ], right: 0, c: 'kondemn',
  why: 'Think of condemnation: you hear the n. <b>condemn</b>.', pay: 'Yoni heard the n!', hint: 'Think of condemnation.' },
 we3: { w: 'resign', hint: 'It is re, then sign, with a silent g.' },
-par: { who: 'Yosef', pic: '/pics/ws6-sc-courthouse.webp', alt: 'The courthouse steps: the five boys and a rabbi by three blank bronze plaques',
+par: { who: 'Yosef', pic: '/pics/autumn-forest-path-red-leaves.webp', alt: 'A path through a forest of trees with red and orange leaves',
  text: 'In the autum we took a long walk. A sighn on the path showed the way. Abba brought challah, but only a crum was left. The trail had a pretty desine of red leaves. It was a quiet, solem walk. Nobody had to asine us a job.',
  fix: [['autum', 'autumn'], ['sighn', 'sign'], ['crum', 'crumb'], ['desine', 'design'], ['solem', 'solemn'], ['asine', 'assign']] },
 oops: { say: 'Gavriel spelled debt as det. Why is it wrong?', pic: '/pics/ws6-cast-gavriel.webp', alt: 'Gavriel',
- wrote: 'He paid back his <b>det</b>.', opts: ['Think of debit: debt has a silent b.', 'Debt starts with t.', 'Debt ends in ed.'], right: 0, n: 'b',
+ wrote: 'He paid back his <b>det</b>.', opts: ['Think of debit: debt has a silent b.', 'Debt has a silent n, like autumn.', 'Debt has a silent g, like sign.'], right: 0, n: 'b',
  why: 'debt, debit: the b is there. <b>debt</b>.', pay: 'The b is silent!', w: 'debt' },
 done: { say: 'I can spell silent letters in word families!', pic: '/pics/ws6-sc-courthouse.webp', alt: 'The courthouse steps: the five boys and a rabbi by three blank bronze plaques', home: 'Spell sign and signal. Which letter is silent?' }
 });

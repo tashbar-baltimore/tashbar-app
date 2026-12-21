@@ -10,6 +10,7 @@ scene: { pic: '/pics/ws6-sc-debate.webp', alt: 'The debate stage: two podiums an
  grows: { pieces: ['/pics/ws6-cut-score.webp'], size: 6, n: 12, path: [[22,60],[78,60],0] } },
 cast: [ { name: 'Yoni', pic: '/pics/ws6-cast-yoni.webp' } ],
 build: true,
+shufPicks: true,
 guide: '/pics/guide-m68-gavriel-talk.webp',
 id: 'g6-ws14', skill: 'I can spell words with ment, ity and ship.', builds: 'Unit 13: ive, ative and itive', teams: 'ment|ity|ship',
 say: { equipment: 'e + quip + ment', agreement: 'a + gree + ment', excitement: 'ex + cite + ment', payment: 'pay + ment', movement: 'move + ment', amusement: 'a + muse + ment',
@@ -50,7 +51,7 @@ par: { who: 'Ari', pic: '/pics/ws6-sc-debate.webp', alt: 'The debate stage: two 
  text: 'Our class went on a trip. The excitment was huge! We packed our equipmint. The rides gave us lots of amusment. Our Rebbi showed great leadershipp. It was the best activety of the year. Our frendship grew too.',
  fix: [['excitment', 'excitement'], ['equipmint', 'equipment'], ['amusment', 'amusement'], ['leadershipp', 'leadership'], ['activety', 'activity'], ['frendship', 'friendship']] },
 oops: { say: 'Benny spelled generosity as generousity. Why is it wrong?', pic: '/pics/ws6-cast-benny.webp', alt: 'Benny',
- wrote: 'We thanked Zeidy for his <b>generousity</b>.', opts: ['Generous drops its u: generosity.', 'Generosity starts with j.', 'Generosity ends in ment.'], right: 0, n: 'o',
+ wrote: 'We thanked Zeidy for his <b>generousity</b>.', opts: ['Generous drops its u: generosity.', 'Keep generous whole: generousity.', 'Add ship: generousship.'], right: 0, n: 'o',
  why: 'generos + ity: <b>generosity</b>.', pay: 'The u drops!', w: 'generosity' },
 done: { say: 'I can spell ment, ity and ship words!', pic: '/pics/ws6-sc-debate.webp', alt: 'The debate stage: two podiums and four blank score cards', home: 'Find some equipment at home. Spell equipment and friendship.' }
 });

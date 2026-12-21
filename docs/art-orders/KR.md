@@ -52,3 +52,6 @@ Seat WS1 (session_016N866vVn9ddNo1i3zy2wkE). Why: the Kindergarten reading lesso
 | 42 | `kabc-pic-chair.webp` | ch | a wooden chair |
 | 43 | `kabc-pic-cheese.webp` | ch | a wedge of yellow cheese with holes |
 | 44 | `kabc-pic-thumb.webp` | th | a boy's hand giving a thumbs-up |
+
+
+IN art/ 2026-12-21: 74 pictures (kabc-pic-fishes ... kabc-pic-horse), each 13 to 30 KB, copied unchanged (all at most 1,100 wide and 150 KB).

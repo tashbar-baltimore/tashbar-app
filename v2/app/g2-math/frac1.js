@@ -63,7 +63,7 @@
       opts: [{ name: 'Avi', say: 'No, not equal', pic: PIC.avi }, { name: 'Chaim', say: 'Yes, 2 parts', pic: PIC.chaim }, { name: 'Eli', say: 'Yes, it is a circle', pic: PIC.eli }], right: 0,
       why: 'Halves must be equal. One part is bigger. Not halves! A circle can be cut in parts that are not equal.', pay: 'Avi checked: not equal.' }, 'learn', PV.go);
   } });
-  S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Count the parts first.', true]; var it = I.name(3, 'circle'); it.say = 'Count the parts. Then name it.'; PV.ask(sc, it, 'learn', PV.go); } });
+  S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Count the equal parts. The name comes from that number.', true]; var it = I.name(3, 'circle'); it.say = 'Count the parts. Then name it.'; PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.ask(sc, I.equal(3), 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
   /* the big moment: pick how to cut for the boys at the table, then shade one boy's share */

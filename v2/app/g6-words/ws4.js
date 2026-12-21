@@ -9,6 +9,7 @@ scene: { pic: '/pics/ws6-sc-lab.webp', alt: 'The science lab: five jars with bla
  grows: { pieces: ['/pics/ws6-cut-card.webp'], size: 6, n: 12, path: [[4,96],[40,96],0] } },
 cast: [ { name: 'Benny', pic: '/pics/ws6-cast-benny.webp' } ],
 build: true,
+shufPicks: true,
 guide: '/pics/guide-m68-gavriel-talk.webp',
 id: 'g6-ws4', skill: 'I can spell words with the Latin roots rupt, struct and mot.', builds: 'Unit 3: Latin roots dict and scribe', teams: 'rupt|struct|mot|tion|ion|ive',
 say: { erupt: 'e + rupt', interrupt: 'inter + rupt (keep both r’s)', disrupt: 'dis + rupt', abrupt: 'ab + rupt', rupture: 'rupt + ure', eruption: 'e + rupt + ion',
@@ -16,9 +17,9 @@ say: { erupt: 'e + rupt', interrupt: 'inter + rupt (keep both r’s)', disrupt: 
  motor: 'mot + or', motion: 'mot + ion', promote: 'pro + mote', emotion: 'e + mot + ion', locomotive: 'loco + mot + ive',
  predict: 'pre + dict', description: 'de + script + ion', tractor: 'tract + or', mission: 'miss + ion' },
 groups: [
- { blank: 'rupt[a-z]*', bin: 'rupt: break', tap: 'rupt (break)', tapSay: 'Tap the words with rupt: break.', words: ['erupt', 'interrupt', 'disrupt', 'abrupt', 'rupture', 'eruption'] },
- { blank: 'struct[a-z]*', bin: 'struct: build', tap: 'struct (build)', tapSay: 'Tap the words with struct: build.', words: ['construct', 'structure', 'instruct', 'instructor', 'destruction', 'obstruct'] },
- { blank: 'mot[a-z]*', bin: 'mot: move', tap: 'mot (move)', tapSay: 'Tap the words with mot: move.', words: ['motor', 'motion', 'promote', 'emotion', 'locomotive'] }
+ { blank: 'rupt', bin: 'rupt: break', tap: 'rupt (break)', tapSay: 'Tap the words with rupt. Rupt means break.', words: ['erupt', 'interrupt', 'disrupt', 'abrupt', 'rupture', 'eruption'] },
+ { blank: 'struct', bin: 'struct: build', tap: 'struct (build)', tapSay: 'Tap the words with struct. Struct means build.', words: ['construct', 'structure', 'instruct', 'instructor', 'destruction', 'obstruct'] },
+ { blank: 'mot', bin: 'mot: move', tap: 'mot (move)', tapSay: 'Tap the words with mot. Mot means move.', words: ['motor', 'motion', 'promote', 'emotion', 'locomotive'] }
 ],
 SENT: {
  erupt: 'The volcano may ___ soon.', interrupt: 'Please don’t ___ when Abba is talking.', disrupt: 'Loud noise will ___ the class.', abrupt: 'The bus came to an ___ stop.', rupture: 'A pipe can ___ when the water freezes.', eruption: 'The ___ sent smoke high into the sky.',
@@ -45,11 +46,11 @@ who: { kind: 'who', say: 'Who spelled the missing word right?', show: '<p class=
  opts: [ { name: 'Gavriel', pic: '/pics/ws6-cast-gavriel.webp', say: 'destruction' }, { name: 'Akiva', pic: '/pics/ws6-cast-akiva.webp', say: 'distruction' } ], right: 0, c: 'destrucsion',
  why: 'de + struct + ion. <b>Destruction</b>.', pay: 'Gavriel found the root!', hint: 'Find the root struct.' },
 we3: { w: 'abrupt', hint: 'It is ab, then rupt.' },
-par: { who: 'Yisroel', pic: '/pics/ws6-sc-lab.webp', alt: 'The science lab: five jars with blank labels and a blank whiteboard',
+par: { who: 'Yisroel', pic: '/pics/b-and-o-steam-locomotive.webp', alt: 'An old steam train engine with a tall smokestack, standing on rails in a museum in Baltimore',
  text: 'We went to see where they will construckt a new train station. A big locomotiv pulled in. The moter was so loud! A man came to instrukt us where to stand. I did not want to interupt him. The train left with a sudden, abrubt jerk.',
  fix: [['construckt', 'construct'], ['locomotiv', 'locomotive'], ['moter', 'motor'], ['instrukt', 'instruct'], ['interupt', 'interrupt'], ['abrubt', 'abrupt']] },
 oops: { say: 'Yoni spelled motion as moshun. Why is it wrong?', pic: '/pics/ws6-cast-yoni.webp', alt: 'Yoni',
- wrote: 'The <b>moshun</b> of the waves made me sleepy.', opts: ['Motion ends in sion.', 'The root is mot: then the ending ion.', 'Motion starts with mo-sh.'], right: 1, n: 't',
+ wrote: 'The <b>moshun</b> of the waves made me sleepy.', opts: ['The root is mot: then the ending ion.', 'The root is mosh: moshun.', 'The ending is tion, so write mottion.'], right: 0, n: 't',
  why: 'mot + ion: <b>motion</b>.', pay: 'Keep the root whole!', w: 'motion' },
 done: { say: 'I can spell rupt, struct and mot words!', pic: '/pics/ws6-sc-lab.webp', alt: 'The science lab: five jars with blank labels and a blank whiteboard', home: 'Spell 5 words from this unit for someone at home.' }
 });

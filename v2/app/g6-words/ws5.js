@@ -9,6 +9,7 @@ scene: { pic: '/pics/ws6-sc-photowall.webp', alt: 'The photo wall: six school ph
  grows: { pieces: ['/pics/ws6-cut-photo.webp'], size: 6, n: 12, path: [[40,93],[90,93],0] } },
 cast: [ { name: 'Akiva', pic: '/pics/ws6-cast-akiva.webp' } ],
 build: true,
+shufPicks: true,
 guide: '/pics/guide-m68-gavriel-talk.webp',
 id: 'g6-ws5', skill: 'I can spell words with the Latin roots vis, vid and aud.', builds: 'Unit 4: Latin roots rupt, struct and mot', teams: 'vis|vid|aud|ible|ence|ion',
 say: { visible: 'vis + ible', vision: 'vis + ion', visitor: 'vis + it + or', revise: 're + vise', supervise: 'super + vise', visual: 'vis + u + al',
@@ -16,9 +17,9 @@ say: { visible: 'vis + ible', vision: 'vis + ion', visitor: 'vis + it + or', rev
  audience: 'aud + i + ence', audio: 'aud + i + o', audible: 'aud + ible', auditorium: 'aud + i + tor + i + um', audition: 'aud + i + tion',
  interrupt: 'inter + rupt', locomotive: 'loco + mot + ive', dictionary: 'dict + ion + ary', microscope: 'micro + scope' },
 groups: [
- { blank: 'vis[a-z]*', bin: 'vis: see', tap: 'vis (see)', tapSay: 'Tap the words spelled with vis.', words: ['visible', 'vision', 'visitor', 'revise', 'supervise', 'visual'] },
- { blank: 'vid[a-z]*', bin: 'vid: see', tap: 'vid (see)', tapSay: 'Tap the words spelled with vid.', words: ['video', 'evident', 'evidence', 'provide'] },
- { blank: 'aud[a-z]*', bin: 'aud: hear', tap: 'aud (hear)', tapSay: 'Tap the words with aud: hear.', words: ['audience', 'audio', 'audible', 'auditorium', 'audition'] }
+ { blank: 'vis', bin: 'vis: see', tap: 'vis (see)', tapSay: 'Tap the words spelled with vis.', words: ['visible', 'vision', 'visitor', 'revise', 'supervise', 'visual'] },
+ { blank: 'vid', bin: 'vid: see', tap: 'vid (see)', tapSay: 'Tap the words spelled with vid.', words: ['video', 'evident', 'evidence', 'provide'] },
+ { blank: 'aud', bin: 'aud: hear', tap: 'aud (hear)', tapSay: 'Tap the words with aud. Aud means hear.', words: ['audience', 'audio', 'audible', 'auditorium', 'audition'] }
 ],
 SENT: {
  visible: 'The stars are ___ on a clear night.', vision: 'The eye doctor checked my ___.', visitor: 'We had a ___ for Shabbos.', revise: 'Read your story again and ___ it.', supervise: 'A lifeguard will ___ the swimmers.', visual: 'A map is a ___ way to show a place.',
@@ -49,7 +50,7 @@ par: { who: 'Ari', pic: '/pics/ws6-sc-photowall.webp', alt: 'The photo wall: six
  text: 'Last night we went to a big siyum. The audiance was huge. We sat in the back of the awditorium. The speech was barely audable. A man came to supervize the crowd. They will provid a vidio of it soon.',
  fix: [['audiance', 'audience'], ['awditorium', 'auditorium'], ['audable', 'audible'], ['supervize', 'supervise'], ['provid', 'provide'], ['vidio', 'video']] },
 oops: { say: 'Gavriel spelled vision as vizion. Why is it wrong?', pic: '/pics/ws6-cast-gavriel.webp', alt: 'Gavriel',
- wrote: 'The eye doctor checked my <b>vizion</b>.', opts: ['Vision ends in tion.', 'Vision starts with ph.', 'The root is vis: spell it with an s.'], right: 2, n: 's',
+ wrote: 'The eye doctor checked my <b>vizion</b>.', opts: ['The root is vis: spell it with an s.', 'The root is viz: vizion.', 'The root is vid: vidion.'], right: 0, n: 's',
  why: 'vis + ion: <b>vision</b>.', pay: 'Keep the root whole!', w: 'vision' },
 done: { say: 'I can spell vis, vid and aud words!', pic: '/pics/ws6-sc-photowall.webp', alt: 'The photo wall: six school photos with blank caption plates', home: 'Name 3 things you see and 3 you hear. Spell a root word for each.' }
 });

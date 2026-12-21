@@ -1,0 +1,303 @@
+{
+  "reviewer": "fresh agent (did not write these lessons)",
+  "date": "2026-12-20",
+  "unit": "Level K counting unit (treehouse-village picnic, kworld.js), review 1",
+  "method": "Read kworld.js and all 13 lesson files; checked every generator by hand (ranges, answer, keys hold the answer, why lines, Eli's mistake in the check, reteach). Played all 13 with G2FAILB=1 at 1366 and 390 (reteach teach9/we9 at 390): 26 runs reached Done (3 stars / 2 stars); FAILS 2, both g0-math/which (instruction sentences over 8 words, at both sizes). Looked at hook, together, practice, check and teach9/we9 screens for most lessons at both sizes. mistakes.js g0-math/<name> -v: 0 for all 13. Reviewed against HEAD 8de03d266 (kworld.js has other uncommitted edits in the tree from another lesson; they do not change these 13).",
+  "lessons": {
+    "g0-math/look5": {
+      "scores": {
+        "feel": 4,
+        "words": 4,
+        "teach": 5,
+        "answers": 5,
+        "pair": 5
+      },
+      "notes": {
+        "feel": "Apples, ducks and stars set like die dots on the blanket; he looks and taps how many, then puts that many from the pile. The picture is the number. Ladder: 1-3, 4-5, put them.",
+        "words": "Short and spoken ('How many? Look!', 'Two on top. Two below.'). The shared runline 'Tap the big one to put one.' is vague (see unit notes).",
+        "teach": "Watch 1-2-3 at a glance, then 4 as 2 and 2 and 5 as 4 and 1 in the middle; together for each. Eli says 5 for the 4 shape in the check. Reteach is a different way: touch each and the last number is how many, then he counts 3-5 in a row.",
+        "answers": "look 1-3 and 4-5 (keys 1-5), give 3-5 (max 5), oops always 4: all keys hold the answer; why lines right.",
+        "pair": "K-M1, game K Numbers Peek; first rung, next is say10."
+      },
+      "mustFix": [],
+      "suggest": [
+        "teach1 says 'Three in a line' for the die 3 (it is a slant line); fine, or say 'Three in a slant line'.",
+        "Practice is look, look, give: a third act (e.g. look then put the same number) would deepen."
+      ],
+      "pass": true
+    },
+    "g0-math/say10": {
+      "scores": {
+        "feel": 4,
+        "words": 1,
+        "teach": 4,
+        "answers": 5,
+        "pair": 5
+      },
+      "notes": {
+        "feel": "The rock path 1-10 is the number line; the duck stands on a rock and he taps each rock he hops to and hears its number. Count on, count far, count back.",
+        "words": "The check item for Eli is unclear: 'Eli said 4, 5, 6. Count to 7 the right way.' The screen never says the duck is on 4 or what Eli did wrong; a K boy hears that Eli just stopped early. The mistake the lesson teaches (counting the rock the duck is on) is not in the words.",
+        "teach": "Count on from 4 (watch, together 3 to 6), count back from 10 (watch, together 10 to 7): two clear ways. Reteach with apples one more at a time is a different picture, but its try (we9) starts from an empty blanket ('Put 6 apples') so it does not practise counting on from 4; the variable s = 4 is set and not used; the hint 'Put one more. Say the next number.' does not fit an empty blanket.",
+        "answers": "on s 2-6 to s+2..3, far 3-5 to 8-10, back 10 to 5-8, next 3-8 +1, oops 3-6 +3: all on rocks 1-10; tapping the duck's own rock gives the 'The duck is on s already' line. Right.",
+        "pair": "K-M2 after look5, game K Numbers Count and jump. Good."
+      },
+      "mustFix": [
+        "v2/app/g0-math/say10.js line 18 (oops): say what the duck is on and what Eli did, e.g. say: 'The duck is on ' + s + '. Eli taps ' + s + ' first. Count to ' + (s + 3) + '.' (keep the why line).",
+        "v2/app/g0-math/say10.js line 56 (reteach we9): K.give(s + 2, { start: s, max: 10, src: K.APPLE, say: 'There are 4 apples. Put more to make 6.' }) so the try starts at 4 like the watch, and the hint fits."
+      ],
+      "suggest": [
+        "Level 3 or the check could hide the numbers on the rocks past the duck so he must say them, not read them."
+      ],
+      "pass": false
+    },
+    "g0-math/count10": {
+      "scores": {
+        "feel": 4,
+        "words": 4,
+        "teach": 5,
+        "answers": 5,
+        "pair": 5
+      },
+      "notes": {
+        "feel": "He touches each thing on the blanket (it gets its number, a tone, the word spoken), then taps how many; then puts 6-10 from the pile. Real counting, every tap is a count.",
+        "words": "Plain. Three lines say the same ('Touch each one. How many?', runline 'Touch each one. Then tap the number.', hint) on the together screens; fine but wordy.",
+        "teach": "Count what is there (touch once, last number is how many) and count out a number (put, say, stop at 8). Eli says one more than there are. Reteach: put them in a line first, then count along it. Clear and different.",
+        "answers": "row 5-8, mixed 6-10 (10 scatter spots exist), give 6-10, oops 6-8 with Eli n+1: keys 1-10 hold every answer.",
+        "pair": "K-M3 after say10, game Give me. Good."
+      },
+      "mustFix": [],
+      "suggest": [
+        "The together screens show the same instruction three times (say line, runline, hint box); drop the runline when a hint shows."
+      ],
+      "pass": true
+    },
+    "g0-math/num05": {
+      "scores": {
+        "feel": 4,
+        "words": 4,
+        "teach": 5,
+        "answers": 5,
+        "pair": 5
+      },
+      "notes": {
+        "feel": "Number to things (read 3, put 3), things to number (tap how many, 0 for none) and find the blanket that shows a number. Zero is shown by pears being eaten away one by one: very clear.",
+        "words": "Plain. Level name 'Write the number' while he taps a number; 'It says: put 3.' is a little odd. Not confusing.",
+        "teach": "Two ways with watch + together each; Eli says 1 for an empty blanket. Reteach builds 0 to 5 one apple at a time, saying each number. Good.",
+        "answers": "see 0-5 (keys 0-5, 0 uses an empty blanket and its own why), put 2-5, find n 1-5 vs m 0-5 (answer side computed right in K.more find), oops 0. Right.",
+        "pair": "K-M4 after count10, game Match the number. Good."
+      },
+      "mustFix": [],
+      "suggest": [
+        "Rename level 'Write the number' to 'Tap the number' (he does not write).",
+        "oops is the same item every time (0); fine by its nature."
+      ],
+      "pass": true
+    },
+    "g0-math/num610": {
+      "scores": {
+        "feel": 4,
+        "words": 4,
+        "teach": 4,
+        "answers": 5,
+        "pair": 5
+      },
+      "notes": {
+        "feel": "Ten-frame rows on the blanket: the full top row is 5, then he counts on. See it, make it (fill the top row first), count. The picture is the math.",
+        "words": "Plain ('The top row is full. That is 5.', '5 and 3 more is 8').",
+        "teach": "See it and make it, each with watch and together; Eli counts only the bottom row (says 3 for 8). Reteach uses two blankets like two hands, but its try (we9) is see() on the ten frame again, not the two-blanket picture just taught.",
+        "answers": "see 6-10 (keys 5-10), put 6-10, cnt 6-9, oops 7-9 with keys 1-10 so Eli's 2-4 is on the keys. Right.",
+        "pair": "K-M5 after num05, game Bead push. Good."
+      },
+      "mustFix": [],
+      "suggest": [
+        "Reteach we9: ask a two-blanket item (5 on one, the rest on the other) so he does what was just shown, then the frame comes back in the check."
+      ],
+      "pass": true
+    },
+    "g0-math/order10": {
+      "scores": {
+        "feel": 4,
+        "words": 4,
+        "teach": 5,
+        "answers": 5,
+        "pair": 5
+      },
+      "notes": {
+        "feel": "The rock path is counting order: just before/after (hop 1), the rock that lost its number (tap the number), and number rocks moved into a line smallest first. Good mix of acts.",
+        "words": "Plain ('Tap the smallest first', 'The one you say first goes first').",
+        "teach": "Just before (watch 7 to 6, together 5 to 4) and in order (watch 8, 3, 5; together 6, 2, 4). Eli swaps two (3, 5, 4). Reteach walks the path from 1 and meets each number in turn. Clear.",
+        "answers": "before 3-10, after 2-8, gap 2-9 (keys 1-10, why lines stay on the path), order 3-4 distinct numbers never already sorted, oops a, a+2, a+1 with a 2-6. Right.",
+        "pair": "K-M6 after num610, game Path race. Good."
+      },
+      "mustFix": [],
+      "suggest": [
+        "teach2 uses /pics/kabc-pic-rock.webp, practice uses /pics/g1y-stone.webp: use the same rock in both.",
+        "Just before/after: the answer rock sits next to the duck with its number on it, so it can be tapped by looks; gap items cover the real skill, but see the must-fix in next.js."
+      ],
+      "pass": true
+    },
+    "g0-math/more10": {
+      "scores": {
+        "feel": 4,
+        "words": 4,
+        "teach": 5,
+        "answers": 5,
+        "pair": 5
+      },
+      "notes": {
+        "feel": "Two blankets: tap the one with more or fewer, or 'The same'; one more / one less on one blanket. Eli's long thin row against a packed group is a real K trap and it is drawn that way.",
+        "words": "Plain ('Take one away. Tap an apple. Then tap Done.').",
+        "teach": "Count both (the later number is more) and one more / one less, each watch + together. Reteach matches stars one under one; leftovers mean more. Different and strong.",
+        "answers": "two distinct 2-9, same 4-8 (answer 'The same'), up 3-8 start a to a+1, down 3-9 start a to a-1, oops a 3-5 row vs b a+2..a+3 packed. K.more answer index right in every case.",
+        "pair": "K-M7 after order10 (one more = next number ties back), game More or less. Good."
+      },
+      "mustFix": [],
+      "suggest": [
+        "Reteach we9 reuses the check's Eli item ('Eli says this long row has more'); give it its own line, e.g. 'Which blanket has more? Match them up in your head.'"
+      ],
+      "pass": true
+    },
+    "g0-math/parts5": {
+      "scores": {
+        "feel": 5,
+        "words": 4,
+        "teach": 5,
+        "answers": 5,
+        "pair": 4
+      },
+      "notes": {
+        "feel": "He moves apples from one blanket to the other and counts what stays (5 is 3 and 2), then a cloth hides one part and he counts on to 5. The move is the math; strong K lesson.",
+        "words": "Plain. 'How many stay here?' after moving is clear enough with the picture.",
+        "teach": "Split 5 and find the hidden part, watch + together each; Eli says 5 (the whole) for the hidden part. Reteach steps through every way 5 and 0 to 0 and 5. Good.",
+        "answers": "split b 1-4 (answer 5-b, keys 0-5), hide a 1-4 (answer 5-a, keys 0-5 so Eli's 5 is a key), oops a 2-3. Right.",
+        "pair": "K-M8 after more10; game half shake8. The 'builds on more10' link is weak (it really builds on look5/count10), but the order is the rung order."
+      },
+      "mustFix": [],
+      "suggest": [
+        "builds: name 'see how many, 1 to 5' (look5) as well, which the split uses."
+      ],
+      "pass": true
+    },
+    "g0-math/parts": {
+      "scores": {
+        "feel": 4,
+        "words": 4,
+        "teach": 4,
+        "answers": 5,
+        "pair": 4
+      },
+      "notes": {
+        "feel": "Same two acts as parts5 with 6-10 (move some, count what stays; count on to the hidden part). Deepens parts5 rather than repeating it.",
+        "words": "Plain. Eli's '9 under the cloth' is understandable.",
+        "teach": "Break 8 (5 and 3, also 4 and 4) and the hidden part of 9, watch + together each. Reteach on the rock path (start on the part you see, count the hops) is a good different way, but its try (we9) is a cloth item with keys and the hint 'Start on 4. Count the hops to 7.' talks about hops that are not on the screen. Eli's '9 when there are 7' is an unlikely K mistake and the same item (7, 5 -> 2) every time.",
+        "answers": "split n 6-10, b 2..n-2 (keys 0-n); hide n 6-10, a 2..n-1 (h >= 1); oops 7, 5 -> 2. Right.",
+        "pair": "After parts5; the builds field still says 'Level K, Lesson 6: take away' and the header uses the old 'Lesson 7' numbering."
+      },
+      "mustFix": [],
+      "suggest": [
+        "Reteach we9: either show the rock path (K.hop from a to n and ask how many hops) or change the hint to 'Say 4. Count on to 7.'",
+        "Eli's mistake: use the common one (adds the two numbers: 7 and 5, says 12) or the whole (says 7), and vary the numbers.",
+        "builds: 'Level K, two parts that make 5'; align the header to the K-M rung number."
+      ],
+      "pass": true
+    },
+    "g0-math/which": {
+      "scores": {
+        "feel": 4,
+        "words": 1,
+        "teach": 4,
+        "answers": 5,
+        "pair": 4
+      },
+      "notes": {
+        "feel": "Each story is read aloud and he acts it out on the blanket: tap the pile to put more, tap items to take away, then Done. Deciding put or take IS the skill, and the pile is always there, so a wrong choice is possible. Good.",
+        "words": "The test FAILS on this lesson at both sizes: 'instruction sentences over 8 words: Today: does the story put more or take away | I can tell if a story puts more or takes away'. Reteach we9 line 'Hop to how many now.' is not plain for a K boy.",
+        "teach": "More come (watch 4 + 3, together 3 + 2) and take away (watch 6 - 2, together 5 - 2). Eli puts more when ducks fly away. Reteach on the path (more is a hop on, fewer a hop back) is different and good.",
+        "answers": "up a 2-6, b 1-4 (sum <= 10); down a 4-9, b 1..min(4, a-1); oops a 5-7, b 2-3. Start count and answers right; why lines right.",
+        "pair": "After the parts lessons, game Story builder; builds field names the old 'Lesson 6'."
+      },
+      "mustFix": [
+        "v2/app/g0-math/which.js line 36: shorten the hook to 8 words or fewer, e.g. 'Today: <em>put more</em> or <em>take away</em>?'",
+        "v2/app/g0-math/which.js line 56: shorten the Done line, e.g. 'I can tell: <em>put more</em> or <em>take away</em>!' (and line 66 skill 'I can tell if a story adds or takes away.' if the test reads it). Then re-run G2ONLY=g0-math/which until FAILS 0.",
+        "v2/app/g0-math/which.js line 63: change the say line to a + ' ducks. 2 fly away. Hop back 2.' (drop 'Hop to how many now.')"
+      ],
+      "suggest": [],
+      "pass": false
+    },
+    "g0-math/next": {
+      "scores": {
+        "feel": 3,
+        "words": 4,
+        "teach": 4,
+        "answers": 5,
+        "pair": 4
+      },
+      "notes": {
+        "feel": "After and before are one hop on the rock path, with numbers 11-20. But every rock shows its number and the answer rock sits right next to the duck, so after/before items (4 of the 6 check items, 2 of 3 practice levels) can be done by looks alone: tap the rock to the right or left. Only the gap items make him know the number.",
+        "words": "Plain ('What comes after? Hop 1.').",
+        "teach": "After (watch 14 to 15, together 16 to 17) and before (watch 18 to 17, together 13 to 12). Eli says 10 after 19. Reteach: after is one more, before is one less, with apples (6, 7, 5), then 'It works with big numbers too' without showing one.",
+        "answers": "after 2-9 or 11-19, before 3-10 or 12-20, gap 12-19 (keys 11-20), oops 19 to 20. All right.",
+        "pair": "After the teen-number lesson, game Path race to 20. Fine."
+      },
+      "mustFix": [
+        "v2/app/g0-math/next.js lines 15-17 and 24: make after/before need the number, not the look. kworld already has it: K.gap(s + 1, { duck: s, say: 'The duck is on ' + s + '. What comes after?', why: ... }) and K.gap(s - 1, { duck: s, say: '... What comes before?', why: ... }) hide the number on that rock and ask for it on the number keys. Use these in levels 2-3 and at least 3 of the 6 check items (keep one hop item each)."
+      ],
+      "suggest": [
+        "Reteach: show one big number with the apples (15 then 16) instead of only saying it."
+      ],
+      "pass": false
+    },
+    "g0-math/sort": {
+      "scores": {
+        "feel": 4,
+        "words": 3,
+        "teach": 5,
+        "answers": 5,
+        "pair": 4
+      },
+      "notes": {
+        "feel": "Mixed things on the grass; he taps one, then the blanket with its kind, then counts a group. Also find the one on the wrong blanket and which group has more. Sorting by kind is the skill, so tapping by kind is right here.",
+        "words": "Spoken wrong-answer line has no 'a/an': 'That one is pear. It goes on the pears blanket.' (and 'That one is apple.'). Otherwise plain.",
+        "teach": "Sort (watch apples and pears, together ducks and fish) and count each group and compare. Eli put a pear with the apples. Reteach: one at a time, ask 'apple or pear?'. Good.",
+        "answers": "srt a, b 2-5 (sum <= 9), ask 0 or 1, keys 0-10; cmp distinct 2-8; odd a 4-6 with one odd piece on the left, b 3-5; oops random odd position. Right.",
+        "pair": "K-M22 after count10, game K Shapes Clean-up boxes. Good."
+      },
+      "mustFix": [
+        "v2/app/g0-math/kworld.js K.sort wrong-blanket line ('That one is ' + ...): add the article, e.g. 'That one is a pear. It goes on the pear blanket.' (use the singular name, and 'an' before apple)."
+      ],
+      "suggest": [
+        "K.odd always puts the odd piece on the left blanket; let it be on either side."
+      ],
+      "pass": true
+    },
+    "g0-math/kreview": {
+      "scores": {
+        "feel": 4,
+        "words": 4,
+        "teach": 4,
+        "answers": 5,
+        "pair": 5
+      },
+      "notes": {
+        "feel": "Every job of the year on the same blankets and rocks: 10 and some more, count, order, after, more come / some go, the part under the cloth. Varied and meaningful.",
+        "words": "Plain.",
+        "teach": "10 and some more (watch 14, together 16) and story acting (watch 5 + 2 - 3, together 6 - 2). Eli says 3 for 13. Reteach counts all 13 from 1, then 10 and 3. Fine for a review.",
+        "answers": "teen 11-19 (keys 11-20), count 6-10, order 3 from 1-10, after 11-19, up a 2-6 + 1-3, down 5-9 - 1-3, hide n 5-10 a 2..n-1, oops 13. Right.",
+        "pair": "K-M23 last rung, game Graduation. Good."
+      },
+      "mustFix": [],
+      "suggest": [
+        "The check has no plain teen item besides Eli's; swap one cnt for teen().",
+        "Done picture is the same as parts5 (g1-barn-p7)."
+      ],
+      "pass": true
+    }
+  },
+  "unit_notes": [
+    "Pass: look5, count10, num05, num610, order10, more10, parts5, parts, kreview. Fail: say10 (words), which (words + test fail), next (feel), sort passes on scores but has one must-fix line.",
+    "kworld.js K.give runline 'Tap the big one to put one.' is vague for a K boy; say what it is ('Tap the box to put one.' or name the thing). Used in look5, count10, num05, num610, more10, which, kreview.",
+    "At 390 the scene is about 356px wide, so pieces are about 28px and rocks about 32px with 11px numbers: below a 44px tap target. Worth a bigger scene on phones.",
+    "All 13 share one stage and one blanket; acts vary well inside the unit, but say10, order10, next and two reteaches all use the same rock path."
+  ],
+  "summary": "9 of 13 pass. Must-fix: say10 (Eli line unclear; reteach try ignores start 4), which (test fails on two lines over 8 words; 'Hop to how many now'), next (after/before can be done by looks; use K.gap with the duck), sort (missing a/an in the wrong-blanket line in kworld.js)."
+}

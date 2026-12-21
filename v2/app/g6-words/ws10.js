@@ -9,6 +9,7 @@ scene: { pic: '/pics/ws6-sc-layout.webp', alt: 'The layout table: a big page wit
  grows: { pieces: ['/pics/ws6-cut-photo.webp'], size: 6, n: 12, path: [[12,96],[88,96],0] } },
 cast: [ { name: 'Akiva', pic: '/pics/ws6-cast-akiva.webp' } ],
 build: true,
+shufPicks: true,
 guide: '/pics/guide-m68-gavriel-talk.webp',
 id: 'g6-ws10', skill: 'I can spell words with con, com, col and cor.', builds: 'Unit 8: in, im, il and ir', teams: 'con|com|col|cor|tion',
 say: { concert: 'con + cert', contain: 'con + tain', confirm: 'con + firm', connect: 'con + nect (two n’s)',
@@ -48,11 +49,11 @@ who: { kind: 'who', say: 'Who spelled the missing word right?', show: '<p class=
  opts: [ { name: 'Gavriel', pic: '/pics/ws6-cast-gavriel.webp', say: 'community' }, { name: 'Yoni', pic: '/pics/ws6-cast-yoni.webp', say: 'comunity' } ], right: 0, c: 'conmunity',
  why: 'The next letter is m, so com: com + mun + i + ty. <b>Community</b>, two m’s.', pay: 'Gavriel used the rule!', hint: 'Before m, write com.' },
 we3: { w: 'correspond', hint: 'It is cor, then respond.' },
-par: { who: 'Tzvi', pic: '/pics/ws6-sc-layout.webp', alt: 'The layout table: a big page with four blank columns',
+par: { who: 'Tzvi', pic: '/pics/cucumbers-growing-on-soil.webp', alt: 'Green cucumbers growing on a plant in the garden',
  text: 'Our comunity has a garden. We colect seeds each fall. My brother is a great companyon for the work. We conbine the dirt and the seeds. Then we compair the tall plants. Zeidy says everything we did was corect.',
  fix: [['comunity', 'community'], ['colect', 'collect'], ['companyon', 'companion'], ['conbine', 'combine'], ['compair', 'compare'], ['corect', 'correct']] },
 oops: { say: 'Eli spelled collapse as colapse. Why is it wrong?', pic: '/pics/ws6-cast-eli.webp', alt: 'Eli',
- wrote: 'The old shed may <b>colapse</b> in the storm.', opts: ['Collapse is col + lapse: keep both l’s.', 'Collapse starts with k.', 'Collapse ends in a z.'], right: 0, n: 'l',
+ wrote: 'The old shed may <b>colapse</b> in the storm.', opts: ['Collapse is col + lapse: keep both l’s.', 'Before l, write con: conlapse.', 'Col has one l, so write colapse.'], right: 0, n: 'l',
  why: 'col + lapse: <b>collapse</b>.', pay: 'Both l’s stay!', w: 'collapse' },
 done: { say: 'I can spell con, com, col and cor!', pic: '/pics/ws6-sc-layout.webp', alt: 'The layout table: a big page with four blank columns', home: 'Find something to collect at home. Spell collect and correct.' }
 });

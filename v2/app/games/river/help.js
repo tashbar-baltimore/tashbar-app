@@ -9,11 +9,12 @@
     if (!m) return '<span class="rv-n">' + esc(s) + '</span>';
     return '<span class="rv-n">' + (m[1] ? '<span class="rv-w">' + esc(m[1].trim()) + '</span>' : '') + '<span class="rv-f"><span>' + esc(m[2]) + '</span><span>' + esc(m[3]) + '</span></span></span>';
   }
-  var NUM = '(?:\\d+ )?\\d+\\/\\d+|\\d*\\.\\d+|\\d+';
+  var NUM = '\\(?\u2212?(?:(?:\\d+ )?\\d+\\/\\d+|\\d*\\.\\d+|\\d+)\\)?';   /* a number below zero keeps its minus and brackets: (−3/4) */
   /* every number in a line of text, shown as a number; a sum like 5/6 + 4/6 stays on one line */
   function nums(t) { return esc(t).replace(new RegExp('(' + NUM + ')(?: [+\u2212×÷] (?:' + NUM + '))*', 'g'), function (x) {
-    return '<span class="rv-x">' + x.split(/ ([+\u2212×÷]) /).map(function (p, i) { return i % 2 ? ' ' + p + ' ' : /[\/.]/.test(p) ? num(p) : p; }).join('') + '</span>'; }); }
+    return '<span class="rv-x">' + x.split(/ ([+\u2212×÷]) /).map(function (p, i) { if (i % 2) return ' ' + p + ' '; var m = /^(\(?\u2212?)(.*?)(\)?)$/.exec(p); return /[\/.]/.test(m[2]) ? m[1] + num(m[2]) + m[3] : p; }).join('') + '</span>'; }); }
   var STEPS = {
+    W0: ['From 0 to 1 is cut in 10 tenths.', 'Count the tenths from 0.', 'Tenths: one place after the point. 6 tenths = 0.6.', 'Hundredths: two places after the point. 6 hundredths = 0.06.', 'Money: dollars, the point, then 2 places of cents. 5 cents = $0.05.'],
     W1: ['Find 0 and 1 on the rope.', 'Count the parts from 0 to 1. That is the bottom.', 'Multiply the top and the bottom by the same number.', 'Two names, one place: 1/2 = 2/4 = 3/6.', 'Never add the same number to top and bottom.'],
     W2: ['Each whole is a jump from one big board to the next.', 'Example: 2 1/4 is 2 whole jumps, then 1 more fourth.', 'Example: 4 fourths make 1 whole, so 9/4 = 2 1/4.', 'A whole is never 1 piece: 2 wholes are 8 fourths.'],
     W3: ['Tenths are the big steps from 0 to 1.', '0.7 is 7 tenths. 0.07 is only 7 hundredths.', '0.45 is 4 tenths and 5 more hundredths.', 'To compare, look at the tenths first. More digits is not bigger.'],
@@ -25,6 +26,10 @@
     W10: ['Tenths times tenths are hundredths.', 'Example: 0.3 × 0.2 = 0.06.', 'To divide by a decimal, move both points the same.', 'Example: 1.2 ÷ 0.3 = 12 ÷ 3 = 4.', 'Divide by less than 1: the answer gets bigger.'],
     W11: ['Percent means out of 100.', 'A fraction: make the bottom 100. 3/5 = 60/100 = 60%.', 'A decimal: move the point 2 places right. 0.4 = 40%.', 'A percent: move the point 2 places left. 28% = 0.28.', 'To compare, make each a percent.'],
     W12: ['A fraction is top ÷ bottom.', 'Example: 3/5 = 3 ÷ 5 = 0.6.', 'Some stop: 3/8 = 0.375.', 'Some never stop: 1/3 = 0.333… We write 0.3\u0305.', '0.3 is a little less than 1/3.'],
+    W13: ['0 is in the middle. Below zero is to the left.', 'Plus: go right. Plus a negative: go left.', 'Different signs: take the smaller size away. The bigger size gives the sign.', 'Take away a number: add its opposite. 4 − (−2) = 4 + 2.'],
+    W14: ['The sign first.', 'Same signs: positive. Different signs: negative.', 'Then times or divide the sizes.', 'Example: −4 × 3 = −12. −4 × (−3) = 12.'],
+    W15: ['Same rules with decimals and fractions.', 'Different signs: take the smaller size away. The bigger size gives the sign.', 'Example: −2.5 + 4 = 1.5.', 'Take away a number: add its opposite.'],
+    W16: ['The sign first: same signs plus, different signs negative.', 'Then times or divide the sizes.', 'To divide by a fraction, flip it, then multiply.', 'Example: −1/2 × (−4) = 2.'],
     W4: ['The bottom says the size of the parts.', 'Add or take away the tops only.', 'Example: the bottom stays the same: 2/5 + 1/5 = 3/5.', 'More than the bottom? That is 1 whole and some more.']
   };
   /* review 2 (ingredient 11): the same mistake twice: the teaching for THAT mistake, in the lesson's own words, then this rope worked out */
@@ -71,13 +76,45 @@
     'W11:one': ['Percent is out of 100: 2 places.', '0.4 = 0.40 = 40%.'],
     'W11:none': ['Move the point 2 places right.', '0.4 = 40%.'],
     'W11:three': ['Move the point 2 places left, not 3.', '28% = 0.28.'],
-    'W11:flip': ['40% is 40 out of 100: 40/100.', 'Then make it smaller: 2/5.'],
+    'W11:ten': ['Percent means out of 100.', '40% = 40/100 = 2/5.'],
     'W11:most': ['Make each one a percent.', 'Then the biggest percent is the most.'],
     'W12:glue': ['3/5 is not 0.35.', 'Divide the top by the bottom: 3 ÷ 5 = 0.6.'],
     'W12:top': ['3/5 is not 3 tenths.', 'Divide the top by the bottom.'],
     'W12:stop': ['1 ÷ 3 never stops: 0.333… = 0.3\u0305', '0.3 is a little less.'],
-    'W12:count': ['Divide the top by the bottom, slowly.'],
+    'W12:over': ['Divide the top by the bottom: 1 ÷ 3 = 0.333…', 'It is just past 0.33, less than 0.4.'],
     'W12:most': ['Make each one a decimal.', 'Then compare the tenths, then the hundredths.'],
+    'W13:sizes': ['Different signs: take the smaller size away.', '−3 + 5: 5 − 3 = 2.'],
+    'W13:sign': ['The bigger size gives the sign.', '−8 + 3: 8 is bigger and below zero. −5.'],
+    'W13:opp': ['Take away a number: add its opposite.', '4 − (−2) = 4 + 2 = 6.'],
+    'W13:count': ['Start at the first number. Plus goes right. Below zero goes left.'],
+    'W13:most': ['Below zero, a bigger size is less.', '−1 is more than −8.'],
+    'W14:sign': ['Same signs: positive. Different signs: negative.'],
+    'W14:add': ['Times, not plus. The sign first, then times.'],
+    'W14:count': ['Count the drops: 3 × (−4) is −4, −8, −12.'],
+    'W15:sizes': ['Different signs: take the smaller size away.', '−2.5 + 4: 4 − 2.5 = 1.5.'],
+    'W15:sign': ['The bigger size gives the sign.'],
+    'W15:opp': ['Take away a number: add its opposite.'],
+    'W15:count': ['Start at the first number. Plus goes right. Below zero goes left.'],
+    'W16:sign': ['Same signs: plus. Different signs: minus.', '−1/2 × (−4) = 2.'],
+    'W16:add': ['Times, not plus. The sign first.'],
+    'W16:div': ['Times 4 means 4 of them, not divide by 4.'],
+    'W16:flip': ['Flip the second fraction, then multiply.', '−1/2 ÷ 1/4 = −1/2 × 4 = −2.'],
+    'W0:end': ['Start at 0. Count the tenths from there.'],
+    'W0:hund': ['Tenths: one place after the point.', '6 tenths = 0.6. 6 hundredths = 0.06.'],
+    'W0:tenth': ['Hundredths: two places after the point.', '45 hundredths = 0.45.'],
+    'W0:whole': ['Tenths and hundredths are less than 1 whole.', 'Write 0, the point, then the digits.'],
+    'W0:cents': ['Cents take 2 places after the point.', '5 cents = $0.05.'],
+    'W0:dollars': ['Dollars go before the point. Cents go after it.', '45 cents = $0.45.'],
+    'W0:swap': ['Dollars go before the point. Cents go after it.', '2 dollars 5 cents = $2.05.'],
+    'W0:tcount': ['Start at 0. Count the parts one by one.', '7 tenths: 0.1, 0.2 ... 0.7.'],
+    'W9:count3': ['Count the places after the point in both.', '1.5 × 0.3: 1 + 1 = 2 places.'],
+    'W9:point3': ['The point goes straight up into the answer.', '4.8 ÷ 4 = 1.2.'],
+    'W12:count': ['Divide the top by the bottom, slowly.', '3 ÷ 5 = 0.6.'],
+    'W16:places': ['Multiply as if there were no points.', 'Count the places in both. 1 + 1 = 2.'],
+    'W16:point': ['Move both points the same, then divide.', '−1.2 ÷ 0.3 = −12 ÷ 3 = −4.'],
+    'W16:count': ['Count the jumps from 0.', '3 × (−0.5): −0.5, −1, −1.5.'],
+    'W15:half': ['Make the bottoms the same first.', '1/2 = 2/4. Then add the fourths.'],
+    'W9:share': ['Share it in equal jumps.', 'Check: the number of jumps × the jump = the start.'],
     'W5:bottoms': ['Never add the bottoms.', 'Count by each bottom to find one they share. Change both. Add the tops.'],
     'W5:one': ['Change BOTH fractions to the same bottom.', 'Then add or take away the tops.'],
     'W5:tops': ['First make the bottoms the same.', 'Then add the new tops.'],
@@ -107,6 +144,6 @@
     steps: function (lv) { return STEPS[lv] || []; },
     teach: function (lv, slip) { return TEACH[lv + ':' + slip] || null; },
     /* the voice never reads a symbol: 3/4 is said as the bank says it; − as take away */
-    spoken: function (t) { return String(t || '').replace(/−/g, ' take away ').replace(/\+/g, ' plus ').replace(/\s+/g, ' ').trim(); }
+    spoken: function (t) { return String(t || '').replace(/(^|[\s(])−(?=\d)/g, '$1negative ').replace(/−/g, ' take away ').replace(/\+/g, ' plus ').replace(/\s+/g, ' ').trim(); }
   };
 })();

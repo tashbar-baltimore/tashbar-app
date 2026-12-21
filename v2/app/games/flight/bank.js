@@ -71,6 +71,17 @@
         { x: P(off[0], off[1]), slip: 'off', why: 'Count the posts again: ' + P(p[0], p[1]) + '.' }],
       why: 'Across ' + p[0] + ', then up ' + p[1] + ': ' + P(p[0], p[1]) + '.', path: [[0, 0], [p[0], 0], p] });
   }
+  /* "what is at this point?": three houses stand at three points, each with a letter; he reads the point and flies through that letter's gate */
+  function what(id) {
+    var p = pt(), sw = [p[1], p[0]], off = R(0, 1) ? [p[0] + (p[0] < 9 ? 1 : -1), p[1]] : [p[0], p[1] + (p[1] < 9 ? 1 : -1)];
+    if (K(off[0], off[1]) === K(sw[0], sw[1])) return false;
+    var L3 = ['A', 'B', 'C'].sort(function () { return R(0, 1) ? 1 : -1; });
+    return push(id, { kind: 'what', t: 'Which house is at ' + P(p[0], p[1]) + '?', say: 'Which house is at ' + p[0] + ', ' + p[1] + '?',
+      d: { houses: [[p[0], p[1], L3[0]], [sw[0], sw[1], L3[1]], [off[0], off[1], L3[2]]] },
+      right: L3[0], wrong: [{ x: L3[1], slip: 'swap', why: 'Across first: ' + p[0] + '. Then up: ' + p[1] + '.' },
+        { x: L3[2], slip: 'off', why: 'Count the posts again: ' + P(p[0], p[1]) + '.' }],
+      why: 'Across ' + p[0] + ', then up ' + p[1] + ': house ' + L3[0] + '.', path: [[0, 0], [p[0], 0], p] });
+  }
   function drop(id) {
     var p = pt();
     return push(id, { kind: 'drop', t: 'Drop the crate at ' + P(p[0], p[1]) + '.', say: 'Drop the crate at ' + p[0] + ', ' + p[1] + '.', d: { at: p },
@@ -98,10 +109,10 @@
       d: { from: s, at: e }, right: K(e[0], e[1]), swap: K(sw[0], sw[1]), why: a + ' across, then ' + b + ' up: ' + P(e[0], e[1]) + '.', path: [s, [e[0], s[1]], e] });
   }
   function fill(id, makers, n) { var tries = 0, k = 0; while (lvl(id).items.length < n && tries++ < 4000) { makers[k % makers.length](id); k++; } }
-  fill('G1', [gate, gate, drop], 18);
+  fill('G1', [gate, what, drop], 18);
   fill('G2', [drop, drop, far, gate], 18);
   fill('G3', [corner, walk, far, corner, walk], 18);
-  fill('G4', [gate, drop, far, corner, walk], 24);
+  fill('G4', [gate, drop, far, what, corner, walk], 24);
 
   /* ---------- chapter 2: the fields (g4-math/shp5) ---------- */
   var TURN = [0, 0, 8, -8, 14, -14];
@@ -171,7 +182,7 @@
 
   /* ---------- one item, as the game shows it (gates and fields shuffled each time) ---------- */
   function shuf(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
-  var PICKS = { gate: 1, far: 1, land: 1, count: 1, roads: 1 };
+  var PICKS = { gate: 1, what: 1, far: 1, land: 1, count: 1, roads: 1 };
   function item(lv, i) {
     var L = lvl(lv), s = L && L.items[i]; if (!s) return null;
     var o = { lv: lv, i: i, kind: s.kind, t: s.t, say: s.say, d: JSON.parse(JSON.stringify(s.d)), path: s.path || null };

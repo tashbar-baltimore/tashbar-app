@@ -49,7 +49,7 @@
     PV.sceneDemo(sc, 'Watch me do <em>12 − 9</em>.', fill(9, 12, null, null, null, true), [
       { line: 'Start with 9. Fill up to 12.' }, { put: 3, line: 'I put 3.' }, { line: 'From 9 up to 12 is 3. So 12 − 9 = <b>3</b>.' }]);
   } });
-  S.push({ id: 'we2', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Start with 8. Fill up to 14.', false];
+  S.push({ id: 'we2', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Count each one you add: 9, 10, and on up to 14.', false];
     PV.ask(sc, fill(8, 14, '14 − 8. Start with 8. Fill up to 14.', null, 'From 8 up to 14 is 6. So 14 − 8 = <b>6</b>.', true), 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Your turn', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
   G4.checkScreen(S, checkSet, box);

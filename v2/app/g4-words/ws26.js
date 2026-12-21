@@ -32,7 +32,7 @@ scene: { pic: '/pics/ws4-sc-frozen-pond.webp', alt: 'Two boys skate on a frozen 
  grows: { pieces: ['/pics/ws-w-robin.webp', '/pics/ws-w-penguin.webp', '/pics/ws-w-raisin.webp', '/pics/ws-w-wagon.webp'], size: 7, n: 8, path: [[64,40],[95,40],0] } },
 guide: '/pics/core-c45-avrumi-guide.webp',
 cast: [ { name: 'Avrumi', pic: '/pics/ws4-pose-avrumi-point.webp' }, { name: 'Tzvi Hirsch', pic: '/pics/ws4-pose-tzvi-worried.webp' } ],
-sortSay: 'Put each word on the ice.', sortHint: 'Made from another word? Try en.',
+sortSay: 'Put each word on the ice.', sortHint: 'Made from another word? en. Else: in like robin, on like wagon.',
 hook: { label: 'The frozen pond', title: 'Spell the end: en, in or on.', pic: '/pics/ws4-sc-frozen-pond.webp', alt: 'Two boys skate on a frozen pond in winter; a robin on a branch, a red wagon on the bank, four smooth circles on the ice',
  pair: [ { text: 'A <b>robin</b> sat on the fence.', pic: '/pics/ws-w-robin.webp', alt: 'A robin on a branch' },
          { text: 'Ima cut a <b>lemon</b>.', pic: '/pics/ws-w-lemon.webp', alt: 'A yellow lemon' } ],
@@ -41,8 +41,8 @@ hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="sps
  why: 'Frozen comes from freeze. Made from a word: <b>en</b>.', pay: 'It ends in en, from freeze!' },
 teach: [
  { label: 'en', title: 'Watch me spell <em>widen</em>.', parts: ['wid', 'en'], notes: ['The base word is <b>wide</b>. Drop the e: <b>wid</b>.', 'Add <b>en</b>. It means to make wide.'], end: 'wide + en: widen.', we: { w: 'golden', hint: 'gold + en.' } },
- { label: 'in', title: 'Now <em>robin</em>.', parts: ['rob', 'in'], notes: ['First part: <b>rob</b>. Short o.', 'Robin is a bird. Birds and people often end in <b>in</b>.'], end: 'rob · in: robin.', we: { w: 'raisin', hint: 'rais, then in.' } },
- { label: 'on', title: 'Now <em>wagon</em>.', parts: ['wag', 'on'], notes: ['First part: <b>wag</b>. Short a.', 'A wagon is a thing. Things often end in <b>on</b>.'], end: 'wag · on: wagon.', we: { w: 'lemon', hint: 'lem, then on.' } }
+ { label: 'in', title: 'Now <em>robin</em>.', parts: ['rob', 'in'], notes: ['First part: <b>rob</b>. Short o.', 'Then <b>in</b>. Learn it: robin, the bird.'], end: 'rob · in: robin. Penguin, cousin and raisin use in too.', we: { w: 'penguin', hint: 'pen, then guin. In, like robin.' } },
+ { label: 'on', title: 'Now <em>wagon</em>.', parts: ['wag', 'on'], notes: ['First part: <b>wag</b>. Short a.', 'Then <b>on</b>. Learn this one: wagon, like the red wagon.'], end: 'wag · on: wagon. Lemon and dragon use on too.', we: { w: 'lemon', hint: 'lem, then on.' } }
 ],
 who: { kind: 'who', say: 'How do you spell "golden"? Who’s right?', show: '<p class="spsent">The challah came out ___ brown.</p>',
  opts: [ { name: 'Yehuda', pic: '/pics/core-c45-cast-yehuda.webp', say: 'golden' }, { name: 'Avrumi', pic: '/pics/core-c45-cast-avrumi.webp', say: 'goldin' } ], right: 0, c: 'goldun',

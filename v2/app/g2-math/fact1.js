@@ -14,7 +14,7 @@
   var R = PV.rnd, BG = G1M.big;
   /* two bridges, top and bottom, 10 places each, across the gap in the scene (stand-in scene until order L23-FACTS arrives) */
   var A = [], B = []; for (var c = 0; c < 10; c++) { A.push([27 + c * 7.2, 43, 0]); B.push([27 + c * 7.2, 62, 1]); }
-  var PLANKS = ['/pics/game-plank-2-flat.webp', '/pics/game-plank-flat.webp'];
+  var PLANKS = ['/pics/g2-sky-plank-blue.webp', '/pics/g2-sky-plank-gold.webp'];   /* L23-FACTS-2, -3 */
   var CART = { src: '/pics/game-sky-cart.webp', half: 'left', x: 87, y: 85, w: 17, label: 'the plank cart: take one plank', cue: 'Tap the cart to put a plank.' };
   /* lay: the top bridge, then the bottom (make a ten); match: a on the top bridge, the rest on the bottom from its start (a double) */
   var lay = function (o) { o.kind = 'scene'; o.frame = true; o.pname = 'plank'; o.slots = A.concat(B); o.pieces = PLANKS; o.size = 7.6; o.pile = CART; return o; };

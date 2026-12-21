@@ -19,7 +19,8 @@ let s = ''; process.stdin.on('data', c => s += c).on('end', () => {
     if (!u.reteach || !u.reteach.teach.length) err(n, 'no reteach');
     u.teach.concat(u.reteach.teach).forEach(t => t.parts.forEach(p => { if (p.length > 6) err(n, 'box part too long: ' + p); }));
     if (!/^I can /.test(u.skill)) err(n, 'skill does not start I can');
-    const lines = [u.sortSay, u.sortHint, hb.say, wo.say, u.oops.say].concat(u.groups.map(g => g.tapSay));
+    const lines = [u.sortSay, u.sortHint, hb.say, wo.say, u.oops.say].concat(u.groups.map(g => g.tapSay), u.groups.map(g => (g.reTry || '').replace('#', 'word')), u.teach.map(t => t.end));
+    u.groups.forEach(g => { if (!g.reTry) err(n, 'group with no reTry: ' + g.bin); });
     lines.forEach(l => { if (GROWN.test(l)) err(n, 'grown-up word in a line: ' + l); });
     lines.concat([u.done.say]).forEach(l => l.split(/[.?!]/).forEach(x => { if (x.trim().split(/\s+/).length > 8) err(n, 'line over 8 words: ' + x.trim()); }));
     Object.values(u.SENT).forEach(l => { if (l.split(/\s+/).length > 8) err(n, 'sentence over 8 words: ' + l); });

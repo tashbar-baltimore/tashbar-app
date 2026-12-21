@@ -49,7 +49,7 @@
       { o: ap(5), line: '5 apples.' }, { o: ap(6), line: 'One more: 6. The next number.' },
       { o: ap(5), line: 'Take one away: 5 again.' }, { o: ap(4), line: 'One less: 4. The number just before.' }]);
   } });
-  S.push({ id: 'we2', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Tap the big apple one time.', false]; PV.ask(sc, K.give(7, { start: 6, max: 10, src: K.APPLE, say: 'There are 6 apples. Put one more. Then tap Done.' }), 'learn', PV.go); } });
+  S.push({ id: 'we2', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Tap the apple box one time.', false]; PV.ask(sc, K.give(7, { start: 6, max: 10, src: K.APPLE, say: 'There are 6 apples. Put one more. Then tap Done.' }), 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Your turn', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
   G4.checkScreen(S, checkSet, box);
   G4.done(S, { say: 'I can tell which has <em>more</em>!', pic: PIC.end, alt: PIC.endAlt, title: 'The picnic', home: 'Put out 4 spoons and 6 forks. Which has more?' }, box);

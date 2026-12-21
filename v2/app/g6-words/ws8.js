@@ -9,6 +9,7 @@ scene: { pic: '/pics/ws6-sc-headline.webp', alt: 'The newsroom: five blank headl
  grows: { pieces: ['/pics/ws6-cut-paper.webp'], size: 6, n: 12, path: [[8,93],[55,93],0] } },
 cast: [ { name: 'Yoni', pic: '/pics/ws6-cast-yoni.webp' } ],
 build: true,
+shufPicks: true,
 guide: '/pics/guide-m68-gavriel-talk.webp',
 id: 'g6-ws8', skill: 'I can spell words with in, im, il and ir, which mean not.', builds: 'Level 5, Unit 23: pre, dis, mis and in', teams: 'in|im|il|ir|ible|able',
 say: { invisible: 'in + visible', inactive: 'in + active', incomplete: 'in + complete', informal: 'in + formal', incapable: 'in + capable',
@@ -52,7 +53,7 @@ par: { who: 'Yaakov', pic: '/pics/ws6-sc-headline.webp', alt: 'The newsroom: fiv
  text: 'I checked my brother’s page. His writing was ilegible. Some lines were incompleet. One answer was imposible. He was very inpashent with me. He said my notes were irelevant. Still, it was not polite to be so inmature!',
  fix: [['ilegible', 'illegible'], ['incompleet', 'incomplete'], ['imposible', 'impossible'], ['inpashent', 'impatient'], ['irelevant', 'irrelevant'], ['inmature', 'immature']] },
 oops: { say: 'Benny spelled irregular as iregular. Why is it wrong?', pic: '/pics/ws6-cast-benny.webp', alt: 'Benny',
- wrote: 'The rock had an <b>iregular</b> shape.', opts: ['Irregular starts with ear.', 'Irregular ends in er.', 'Ir + regular: keep both r’s.'], right: 2, n: 'r',
+ wrote: 'The rock had an <b>iregular</b> shape.', opts: ['Ir + regular: keep both r’s.', 'It is in + regular: inregular.', 'It is im + regular, like impossible.'], right: 0, n: 'r',
  why: 'ir + regular: <b>irregular</b>.', pay: 'Both r’s stay!', w: 'irregular' },
 done: { say: 'I can spell in, im, il and ir!', pic: '/pics/ws6-sc-headline.webp', alt: 'The newsroom: five blank headline strips on a cork board', home: 'Put not in front: legal, polite, regular. Write the new words.' }
 });

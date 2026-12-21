@@ -114,7 +114,7 @@
       why: '30 − 6 = 24. 24 ÷ 4 = <b>6</b>. Check: 4 × 6 + 6 = 30. Avrumi added the 6. Yehuda divided only the 30.', pay: 'Binyamin undid + 6 first!' }, 'learn', PV.go);
   } });
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Who pays what? Say it in words first.', true]; PV.ask(sc, I.story(), 'learn', PV.go); } });
-  S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Put each one back in.', true]; PV.ask(sc, I.chk(), 'learn', PV.go); } });
+  S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Swap n for each number. Work it out. Does it match?', true]; PV.ask(sc, I.chk(), 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
   /* five trip costs: pick the equation, then solve it */
   var TRIP = [

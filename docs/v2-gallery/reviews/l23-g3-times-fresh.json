@@ -1,0 +1,499 @@
+{
+ "reviewer": "fresh reviewer (did not write these lessons)",
+ "date": "2026-12-21",
+ "build": "f0b060e9e (branch claude/charming-tesla-0uh6a0)",
+ "method": "Round 2: read the diff from e2d034024 for tray3.js and every lesson, and the new pat1.js and T3.pat/patShow/patDemo; re-worked every changed question kind over all its draws (new decoys by algebra), checked each round-1 mustFix, matched pat1 to Sky Bridges level PT (bank.js EX7.PT). Looked at robot screens in sh17 (pat1 Watch me and Together, div4 at 390) and sh18 (sq1 one column). Not re-run. Round 1 reasons are kept short in 'verified'. Round 3 (f0b060e9e): read the diff from 5959ca3bc (tray3.js wrong-Done line, patRow badge, pat1 level name, div2 check key); re-scored pat1 (round 2) and div1-div4 (round 3).",
+ "lessons": {
+  "g3-math/times1": {
+   "scores": {
+    "1 skill stated": 5,
+    "2 builds on": 5,
+    "3 proven order": 5,
+    "4 every tap thinks": 3,
+    "5 words a weak reader gets": 4,
+    "6 How to do it": 5,
+    "7 right answers": 5,
+    "8 pictures": 3,
+    "9 frum, warm, kosher": 5,
+    "feel": 4,
+    "pair": 4,
+    "words": 4
+   },
+   "lowest score": 3,
+   "wrongAnswers": 0,
+   "proofCheck": [
+    {
+     "q": "answers right for every draw",
+     "yes": true
+    },
+    {
+     "q": "'Times 2' level now all 2 rows",
+     "yes": true
+    },
+    {
+     "q": "any two choices both true",
+     "yes": false
+    }
+   ],
+   "why": "Unchanged and sound. Lowest 3: pile taps repeat the given row count, and stand-in art.",
+   "mustFix": [],
+   "verified": [
+    "r1: 'Times 2' level story was 5s/10s; now put(2, b) (fixed)"
+   ],
+   "round": 2
+  },
+  "g3-math/times2": {
+   "scores": {
+    "1 skill stated": 5,
+    "2 builds on": 5,
+    "3 proven order": 5,
+    "4 every tap thinks": 4,
+    "5 words a weak reader gets": 4,
+    "6 How to do it": 5,
+    "7 right answers": 5,
+    "8 pictures": 3,
+    "9 frum, warm, kosher": 5,
+    "feel": 4,
+    "pair": 4,
+    "words": 4
+   },
+   "lowest score": 3,
+   "wrongAnswers": 0,
+   "proofCheck": [
+    {
+     "q": "answers right for every draw",
+     "yes": true
+    },
+    {
+     "q": "oops decoys false: a(c+1) and (a-1)c never a+c (c=a=3 skipped)",
+     "yes": true
+    },
+    {
+     "q": "oops choices at most 8 words",
+     "yes": true
+    }
+   ],
+   "why": "Choices are now 'He added 6 + 8.' / 'He put 6 rows of 9.' / 'He put 5 rows of 8.': short, plain, one true. Lowest 3: stand-in art.",
+   "mustFix": [],
+   "verified": [
+    "r1: oops choices 10 words (fixed)"
+   ],
+   "round": 2
+  },
+  "g3-math/times3": {
+   "scores": {
+    "1 skill stated": 5,
+    "2 builds on": 5,
+    "3 proven order": 5,
+    "4 every tap thinks": 4,
+    "5 words a weak reader gets": 4,
+    "6 How to do it": 5,
+    "7 right answers": 5,
+    "8 pictures": 3,
+    "9 frum, warm, kosher": 5,
+    "feel": 4,
+    "pair": 4,
+    "words": 4
+   },
+   "lowest score": 3,
+   "wrongAnswers": 0,
+   "proofCheck": [
+    {
+     "q": "answers right for every draw",
+     "yes": true
+    },
+    {
+     "q": "oops decoys false: 8c and 9c+1 never 10c-9",
+     "yes": true
+    },
+    {
+     "q": "reteach covers 9s",
+     "yes": true
+    },
+    {
+     "q": "oops choices at most 8 words",
+     "yes": true
+    }
+   ],
+   "why": "Reteach now cuts 7 x c, then 9 x d as 5 + 4 rows, so the 9s are taught again (not the tray's 10-less-1 way, but a real second way). Choices short. A '− 1 row' button now sits under the pile; on the phone it is small (about 46 x 18 px) but usable. Lowest 3: stand-in art.",
+   "mustFix": [],
+   "verified": [
+    "r1: reteach had no 9s (fixed)",
+    "r1: choices 9 words (fixed)",
+    "r1: rows too small to tap on phone ('− 1 row' button added)"
+   ],
+   "round": 2
+  },
+  "g3-math/times4": {
+   "scores": {
+    "1 skill stated": 5,
+    "2 builds on": 5,
+    "3 proven order": 5,
+    "4 every tap thinks": 4,
+    "5 words a weak reader gets": 4,
+    "6 How to do it": 5,
+    "7 right answers": 5,
+    "8 pictures": 3,
+    "9 frum, warm, kosher": 5,
+    "feel": 4,
+    "pair": 4,
+    "words": 4
+   },
+   "lowest score": 3,
+   "wrongAnswers": 0,
+   "proofCheck": [
+    {
+     "q": "answers right for every draw",
+     "yes": true
+    },
+    {
+     "q": "oops decoys false: (k+1)c and k(c+1) never k",
+     "yes": true
+    },
+    {
+     "q": "row/rows right when k = 1",
+     "yes": true
+    },
+    {
+     "q": "oops choices at most 8 words",
+     "yes": true
+    }
+   ],
+   "why": "Choices now 'He added 1, not 1 row of 6.' etc.: grammatical and 8 words or fewer. Lowest 3: stand-in art.",
+   "mustFix": [],
+   "verified": [
+    "r1: '1 rows' (fixed)",
+    "r1: choices 11 words (fixed)"
+   ],
+   "round": 2
+  },
+  "g3-math/times5": {
+   "scores": {
+    "1 skill stated": 5,
+    "2 builds on": 5,
+    "3 proven order": 5,
+    "4 every tap thinks": 4,
+    "5 words a weak reader gets": 4,
+    "6 How to do it": 5,
+    "7 right answers": 5,
+    "8 pictures": 3,
+    "9 frum, warm, kosher": 5,
+    "feel": 4,
+    "pair": 4,
+    "words": 4
+   },
+   "lowest score": 3,
+   "wrongAnswers": 0,
+   "proofCheck": [
+    {
+     "q": "answers right for every draw",
+     "yes": true
+    },
+    {
+     "q": "any two choices both true",
+     "yes": false
+    },
+    {
+     "q": "decoy 'kt bags are 10kt+10 rolls' false",
+     "yes": true
+    },
+    {
+     "q": "warm-up why grammatical for a = 6",
+     "yes": true
+    }
+   ],
+   "why": "The third choice is now false ('30 bags are 310 rolls, not 3,000.'), so only one choice is true. Watch me line now '30 bags. Each bag has 10.' Lowest 3: stand-in art. Pair note (game asks both orders) stands; game is closed.",
+   "mustFix": [],
+   "verified": [
+    "r1: both-true choice in oops (fixed; was the one wrong answer)",
+    "r1: '30 already ends in 0.' (fixed)",
+    "r1: '1 more rows' (fixed)"
+   ],
+   "round": 2
+  },
+  "g3-math/div1": {
+   "scores": {
+    "1 skill stated": 5,
+    "2 builds on": 5,
+    "3 proven order": 5,
+    "4 every tap thinks": 4,
+    "5 words a weak reader gets": 4,
+    "6 How to do it": 5,
+    "7 right answers": 5,
+    "8 pictures": 3,
+    "9 frum, warm, kosher": 5,
+    "feel": 4,
+    "pair": 4,
+    "words": 4
+   },
+   "lowest score": 3,
+   "wrongAnswers": 0,
+   "proofCheck": [
+    {
+     "q": "answers right for every draw",
+     "yes": true
+    },
+    {
+     "q": "keypad only after he taps Done; a wrong stop is a miss",
+     "yes": true
+    },
+    {
+     "q": "story means exactly k plates",
+     "yes": true
+    },
+    {
+     "q": "wrong-stop line grammatical for 1 row",
+     "yes": true
+    }
+   ],
+   "why": "Done button: he must decide when to stop, and a wrong stop is a miss with its own line. Sharing: after his first round, one tap deals a round, so no long tapping. Story 'gives n rolls to k friends'. Lowest 3: stand-in art (dashed rows stand for plates). One line slip left (below).",
+   "mustFix": [],
+   "verified": [
+    "r1: keypad appeared at the total (fixed: Done)",
+    "r1: one tap per roll up to 30 (fixed: a tap deals a round)",
+    "r1: 'shares with k friends' (fixed)",
+    "r2: '1 rows of 9 make 9' wrong-stop line now '1 row of 9 makes 9' (fixed)"
+   ],
+   "round": 3
+  },
+  "g3-math/div2": {
+   "scores": {
+    "1 skill stated": 5,
+    "2 builds on": 5,
+    "3 proven order": 5,
+    "4 every tap thinks": 4,
+    "5 words a weak reader gets": 4,
+    "6 How to do it": 5,
+    "7 right answers": 5,
+    "8 pictures": 3,
+    "9 frum, warm, kosher": 5,
+    "feel": 4,
+    "pair": 4,
+    "words": 4
+   },
+   "lowest score": 3,
+   "wrongAnswers": 0,
+   "proofCheck": [
+    {
+     "q": "answers right for every draw",
+     "yes": true
+    },
+    {
+     "q": "check asks ? x q = n itself (I.ask)",
+     "yes": true
+    },
+    {
+     "q": "keypad only after Done",
+     "yes": true
+    },
+    {
+     "q": "wrong-stop line grammatical for 1 row",
+     "yes": true
+    }
+   ],
+   "why": "The check now asks the times question on the keypad in one slot, and the rows items need Done. Lowest 3: stand-in art.",
+   "mustFix": [],
+   "verified": [
+    "r1: keypad appeared at the total (fixed)",
+    "r1: check did not ask the times question (fixed: I.ask)",
+    "r2: '1 rows of 9 make 9' wrong-stop line now '1 row of 9 makes 9' (fixed)",
+    "r2 note: check key now the item's short, so I.ask cannot repeat an 'up' fact (fixed)"
+   ],
+   "round": 3
+  },
+  "g3-math/div3": {
+   "scores": {
+    "1 skill stated": 5,
+    "2 builds on": 5,
+    "3 proven order": 4,
+    "4 every tap thinks": 4,
+    "5 words a weak reader gets": 4,
+    "6 How to do it": 5,
+    "7 right answers": 5,
+    "8 pictures": 3,
+    "9 frum, warm, kosher": 5,
+    "feel": 4,
+    "pair": 4,
+    "words": 4
+   },
+   "lowest score": 3,
+   "wrongAnswers": 0,
+   "proofCheck": [
+    {
+     "q": "answers right for every draw",
+     "yes": true
+    },
+    {
+     "q": "four-facts item out of practice and check",
+     "yes": true
+    },
+    {
+     "q": "keypad only after Done",
+     "yes": true
+    },
+    {
+     "q": "wrong-stop line grammatical for 1 row",
+     "yes": true
+    }
+   ],
+   "why": "The untaught four-facts item is gone; the last level is now / 5 and / 2. / 1 is still only one Watch me line with no Together, yet it is in the check (an easy item, so proven order 4, not a fail). Lowest 3: stand-in art.",
+   "mustFix": [],
+   "verified": [
+    "r1: four-facts item untaught (removed)",
+    "r1: duplicate cards a = b = 5 (fixed)",
+    "r1: keypad appeared at the total (fixed)",
+    "r2: '1 rows of 9 make 9' wrong-stop line now '1 row of 9 makes 9' (fixed)"
+   ],
+   "round": 3
+  },
+  "g3-math/div4": {
+   "scores": {
+    "1 skill stated": 5,
+    "2 builds on": 5,
+    "3 proven order": 5,
+    "4 every tap thinks": 4,
+    "5 words a weak reader gets": 4,
+    "6 How to do it": 5,
+    "7 right answers": 5,
+    "8 pictures": 3,
+    "9 frum, warm, kosher": 5,
+    "feel": 4,
+    "pair": 4,
+    "words": 4
+   },
+   "lowest score": 3,
+   "wrongAnswers": 0,
+   "proofCheck": [
+    {
+     "q": "answers right for every draw",
+     "yes": true
+    },
+    {
+     "q": "story question matches keypad",
+     "yes": true
+    },
+    {
+     "q": "pile message true when the tray holds 90",
+     "yes": true
+    },
+    {
+     "q": "keypad only after Done",
+     "yes": true
+    },
+    {
+     "q": "wrong-stop line grammatical for 1 row",
+     "yes": true
+    }
+   ],
+   "why": "Done button, story now '9 in a row.', the pile caps at a full tray ('The tray is full.'), '− 1 row' button for the phone. Lowest 3: stand-in art.",
+   "mustFix": [],
+   "verified": [
+    "r1: keypad appeared at the total (fixed)",
+    "r1: bags vs rows (fixed)",
+    "r1: 'You have 45 already' (fixed)",
+    "r1: rows too small on phone (button added)",
+    "r2: '1 rows of 9 make 9' wrong-stop line now '1 row of 9 makes 9' (fixed)"
+   ],
+   "round": 3
+  },
+  "g3-math/sq1": {
+   "scores": {
+    "1 skill stated": 5,
+    "2 builds on": 5,
+    "3 proven order": 5,
+    "4 every tap thinks": 4,
+    "5 words a weak reader gets": 4,
+    "6 How to do it": 5,
+    "7 right answers": 5,
+    "8 pictures": 3,
+    "9 frum, warm, kosher": 5,
+    "feel": 4,
+    "pair": 4,
+    "words": 4
+   },
+   "lowest score": 3,
+   "wrongAnswers": 0,
+   "proofCheck": [
+    {
+     "q": "answers right for every draw",
+     "yes": true
+    },
+    {
+     "q": "a x a drawn as a square (one column)",
+     "yes": true
+    },
+    {
+     "q": "every line plain",
+     "yes": true
+    }
+   ],
+   "why": "One column now: 7 x 7 shows 7 short rows of 7, square on screen (robot shot we2). Hook '5 rows. 5 in each row.', skill 'I can do 6 × 6, and then 7 × 6.', reteach 'Make a rows. Put a in each.' Warm-up is now a break-apart 6 x b (b may be 6, a square itself; fine). Lowest 3: stand-in art.",
+   "mustFix": [],
+   "verified": [
+    "r1: square not square (fixed: split 'col')",
+    "r1: unplain reteach/hook/skill lines (fixed)",
+    "r1: warm-up 2 x 3 (fixed)"
+   ],
+   "round": 2
+  },
+  "g3-math/pat1": {
+   "scores": {
+    "1 skill stated": 5,
+    "2 builds on": 4,
+    "3 proven order": 5,
+    "4 every tap thinks": 4,
+    "5 words a weak reader gets": 4,
+    "6 How to do it": 5,
+    "7 right answers": 5,
+    "8 pictures": 3,
+    "9 frum, warm, kosher": 5,
+    "feel": 4,
+    "pair": 4,
+    "words": 4
+   },
+   "lowest score": 3,
+   "wrongAnswers": 0,
+   "proofCheck": [
+    {
+     "q": "add: want a+3d for a 2-12, d 3-9 (a != d)",
+     "yes": true
+    },
+    {
+     "q": "2 times: want 8a for a in 2,5,6,7",
+     "yes": true
+    },
+    {
+     "q": "missing day: want a+d, built from day 1",
+     "yes": true
+    },
+    {
+     "q": "rule pick: decoys false ('a more' fails 2a to 4a; '2 times' needs d = a, skipped; 'd+1 more' false)",
+     "yes": true
+    },
+    {
+     "q": "oops 5a: 'added 2a to 4a' (6a) and 'added 4a to 4a' (8a) are false descriptions of 5a",
+     "yes": true
+    },
+    {
+     "q": "any two choices both true",
+     "yes": false
+    },
+    {
+     "q": "the building row's badge is base + added = total for every value",
+     "yes": true
+    },
+    {
+     "q": "every level name plain",
+     "yes": true
+    }
+   ],
+   "why": "One row a day on the tray; the new day starts as a copy and he puts +1 rolls or +10 bags until it follows the rule. Add-the-same and 2-times each have a Watch me and a Together, plus a missing-day and a which-rule deepen and the real mistake (adding a to a 2-times pattern). Answers right for every draw. The building row's badge now reads 'base + added = total', so the picture never miscounts; it also shows the sum in the check, but the thinking (how much to add) is still his. Lowest 3: stand-in art. Pair 4: the game's PT level also asks 'times 3' rules the lesson does not teach (game closed).",
+   "mustFix": [],
+   "verified": [
+    "r1: green 'added' marks miscounted when a bag was added (fixed: no per-piece marks; the row he builds shows 'base + added = total', e.g. '12 + 12 = 24')",
+    "r1: level name 'The same more' (fixed: 'Add the same')"
+   ],
+   "round": 2
+  }
+ }
+}

@@ -1,0 +1,55 @@
+{
+"reviewer": "fresh rev7",
+"date": "2026-12-20",
+"commit": "45f047fc4",
+"method": "Loaded both banks (and case help.js) in node. Ran the game's own Switch Yard functions (ruleOf, endOf, diffOf, carKey, pairKey, missedEx, stepHit, from game.js lines 384-415) over every car of every q3-q6 two-word line, and the Case Files functions (words, mistakeOf, guessStep, stepFor, ruleOf, sameRule, from game.js) over all 1294 documents of every level: no throw. Both game.js files parse (case as a module). Read cars, levers, keys, why lines and How steps of CX4, CX5, FR6, CE4, CA6, PL9, PO4, RO5, PF6, SU3, IV6, AV6, PH4, HO5, OB3, CT3, MM3, NG4, AO4, SC5, OS5, PA6, LL6, ID6, MU6, KS6, NN6, IC5, TT4, IN5, SB3; documents of G635, G338, G505, G324, G440, G436, G363, G508, G232, G213, G306, G233, G545, G639, G437, G411, G542. Every answer key read was right. Checked half.js: all 59 Switch Yard lessons in Grades 3-6 resolve to a level. Looked at ce4-twice.png and case-teach2.png (current); mix-nc6, mix-ro5, ro5-twice and pf6-twice were taken before the last 3-4 fix commits (22:43-22:58 vs 23:01-23:30) and show older code (RO5 with no bold step, a CA6 pick car in an NC6 mixed review that mixIn no longer allows), so they were not used to score. Not played in a browser; test kit not run.",
+"switch_yard": {
+"a": 4, "b": 4, "c": 4, "d": 4, "e": 4, "f": 4, "feel": 4, "words": 4,
+"problems": [
+"d (much better, some splits left): carKey now gives 2-9 keys in most two-word lines (CE4 5 keys: y>i, double, -er, -est; CX5 5, one per word, case fixed; PO4 2). Still split: PL9 12 keys/10 single: the 'adds -s to a word that changes' mistake is a separate key per word (w:mice, w:teeth, w:children, w:geese, w:feet, w:men, w:oxen), and team/audience/family are apart from the other group words; CA6 12/9: 'more exciting' (5) and 'more careful' (14) are two keys though both are 'Two ..., a long word: more', and better/worse/best/worst are 4 singles of the 'good, better, best' step; IN5 12/6 (both, many, few, several each alone though all mean more than one); SB3 11/6; CT3 10 keys. Fix: a rule id per car in these lines (as Case Files LRULE).",
+"d (minor): stepHit finds no bold step for many cars: SS4 20 of 20, NG4 15, SC5 15, AC4 13, CT3 12, OWN3 10, PR4 10 (e.g. PL9 1 'Tooth changes inside: one tooth, two teeth.' shares no word with step 1 'Some plurals change: mouse, mice'). The teaching still comes back, just without the bold.",
+"b (unchanged), CX5: reason/maybe/time brackets still match the How step word for word: 0 '(The rain was the reason.)' / step 'The reason? because.'; 2, 7, 12, 17 '(Maybe ..., maybe not.)' / 'Maybe, maybe not? if.'; 1 '(At the same time.)', 11, 16 '(At the moment ...)' / 'At that time? when.' Cars 5 '(Finding the key made him smile.)' and 6 '(At sunset.)' show the better way.",
+"b (minor, unchanged), SU3: every key is the doer form (He, I, We, They); ask 'Which word is the doer?' so 'never him/them/us/me' wins all 20. Add cars where the gap is after the action (OB3 has them).",
+"b (minor, unchanged), PH4 and HO5: the bracket gives the meaning and the How step lists the same words ('(below it)' -> under; '(with my ears)' -> hear).",
+"e (minor, unchanged): climb() orders by text length + 1.5 x why length, a length guess, not a difficulty order.",
+"words (minor): AO4 step 'How many, then what you think, then size, then age, then color.' ('what you think' is unclear: 'a word that says if you like it: nice'); KS6 step 'Does it tell about a question? Statement.'; TT4 step 'It points the way, to a place or an action? to.'; AV6 lever 'Tells maybe' (step now explains it: 'If? It may happen or it may not: Tells maybe.'); MM3 step 'Very: the plain word.'",
+"minor: deal() comment 'from lines he passed with the same levers' is still wrong for pick lines."
+]
+},
+"case_files": {
+"a": 4, "b": 3, "c": 4, "d": 4, "e": 4, "f": 4, "feel": 4, "words": 4,
+"problems": [
+"b, G411 picks (unchanged): the no-owner picks 0 'Two ___ hung in the Herald office.', 4 'We found three old ___ in the box.', 8 'Reb Tzvi stacked the ___ by the press.' are the only ones with no bracket; every owner pick has one ('(one editor)', '(two boys)', '(the men)', '(one owner: Zeidy)'). No bracket = no mark, by looks; picks come first in every run.",
+"b, G213 picks (unchanged): 18 'Eli bought figs___ plums, and nuts.' and 19 'The fair is on August 20___ 2025.' have tiles , . ! with the gap mid-sentence: comma by looks. Same in G636 picks 16, 18, 19 (key ,).",
+"b (partly fixed), fix tiles in comma levels now give the word as it is, with a comma, and with a semicolon (G324 14 'Detroit|Detroit,|Detroit;', G505 15 'Wow;|Wow,|Wow', G363 16 'Wednesday|Wednesday;|Wednesday,'). Better, but in Grades 2-5 the semicolon is not yet taught (it is taught in G637), and the glowing word as it is is wrong in all 6 fixes of G324, G505 and G363, so the comma is often the only real choice. G324 15/18 'Chaim,|Chaim:|Chaim' (comma or colon after a greeting) is the good kind.",
+"d (fixed mostly, some wrong guesses): 22 lesson levels now have an LRULE table and the other 15 (G232 G306 G314 G320 G324 G328 G331 G335 G338 G363 G436 G439 G440 G505 G508) use guessStep; every lesson level has 2-6 mistake keys. But guessStep has no plural/stem match and sometimes picks the wrong step, so two different mistakes count as one and the wrong step is bold: G324 date docs 7 'The box came on May 4 2026.' and 19 -> step 0 (city and state), not step 2 'Lists and dates keep their commas too'; list docs 8 and 11 'We packed pens paper, and stamps.' -> step 1 (letters); G505 6 'The name is at the end, with a comma before it.' -> step 1 (tag question); G338 1 'Is is not a small word' -> step 0 (first and last word), not step 1 (important words); G338 10 'Every title word is right' -> step 1. Add LRULE tables to the 15 levels (G324 first).",
+"words, G635 How step 0 (the one that comes back bold, case-teach2.png) is 31 words: 'Names, places, days, months and holidays get a capital. So do the first word of his words and the big words of a book title.' 'the first word of his words' is unclear to a weak reader ('When someone talks, his first word gets a capital.'). Split into two steps.",
+"words (unchanged), G505: 8 documents use a colon frame, e.g. 0 'Avi says to his friend: Thank you Eli, for the map.', 19 'Reb Tzvi says to his helper: Come here, Dovid and sit.' The colon is not part of the rule and is a mark he may think he must check.",
+"words (minor): G338 1 and G233 5 why 'Is is not a small word, so it gets a capital.' still reads like a typo ('The word Is is not a small word...' or 'Is gets a capital. It is not a small word.'); G542 pick 17 'I glued the last clue on by ___.' (unchanged).",
+"d (minor): G232 17 'The question mark goes inside the talking marks.' gets no step (-1) and is apart from 14 'The end mark goes inside the talking marks.', the same rule.",
+"note: mix-nc6.png, mix-ro5.png, ro5-twice.png, pf6-twice.png are older than the last fix commits; retake them for the HoS look."
+]
+},
+"rev6_fixed": {
+"switch_yard": {
+"d same mistake split across cars (CE4 y-to-i 5 keys, CX5 case-sensitive, IJ6)": "fixed mostly: carKey (same right word x3, same spelling change, same why, same ending), lower case; CE4 5 keys, CX5 5, IJ6 4. Left: PL9, CA6, IN5, SB3 splits.",
+"FR6 How step 1 false rule": "fixed: 'Only a part that starts with because, when or since, with nothing after it? Fragment.'",
+"CX4 first word decides": "fixed: Complex cars 0, 5, 6 have the part at the end; Compound cars 10, 14, 19 start with Later/Soon/Then.",
+"CX5 reason/maybe/time brackets match the step": "not fixed.",
+"PH4 and HO5 bracket lookup": "not fixed (minor).",
+"SU3 all doer form": "not fixed (minor).",
+"climb by length": "not fixed (minor).",
+"IV6 car 7 and AV6 words": "IV6 fixed ('Each is one boy at a time: has.'); AV6 step now explains Tells maybe, lever unchanged: partly.",
+"deal() REVIEW comment": "not fixed."
+},
+"case_files": {
+"d 24 levels with no LRULE": "fixed mostly: 9 more tables (22 in all) plus guessStep for the rest; 2-6 keys per level, no crash. Left: wrong guesses in G324, G505, G338.",
+"b comma fix tiles decided by looks (. and ! mid-sentence)": "partly fixed: tiles are now word / word, / word; but the semicolon is untaught before G637 and the as-is word is wrong in every G324, G505, G363 fix.",
+"b G411 no-owner picks have no bracket": "not fixed.",
+"b picks still mostly comma (G213, G636)": "partly: G636 17 is ?, G213 18-19 and G636 16, 18, 19 unchanged.",
+"c/d G635 steps say nothing about titles or quotes": "fixed: step 0 now names the first word of his words and the big words of a book title (but is 31 words long).",
+"words G505 colon frame": "not fixed.",
+"words G338 'Is is not...' and G542 pick 17": "G338 partly (now 'Is is not a small word, so it gets a capital.'); G542 not fixed."
+}
+}
+}
