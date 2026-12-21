@@ -93,6 +93,7 @@ J3 ready for the HoS to look at: https://claude.ai/artifact/QcqcWAQF8gK4uX9H3QYg
 | Job | What | State |
 |---|---|---|
 | SIGNUP | **Sign up a new boy for 2.0** (one at a time; HoS 2026-12-20) | MOVING (session_01JPKZXFr3ZXoSNG8nCrq5JK): server done and tested (branch `claude/v2-signup-server`); Royal Road doors next. HANDOFF `docs/v2-all/pieces/signup.md` |
+| STAFF2 | **Staff loop for a 2.0 student, live test** (the one way staff add a student, give them work and see it in progress; then a real run on the 2.0 site with test accounts) | session_01T5wrcmH2z8Dg2ruXkM9Baw, lock `claude/claim-v2-staff2`, work branch `claude/compassionate-lovelace-qv26pb`, 2026-12-21 | CLAIMED: builds on SIGNUP (server #1525 live; Royal Road #1524 and #1526 wait for an approver). Gap found: Give Work knows only 1.0 students, so a new 2.0 student cannot be given a lesson, and staff cannot see it started or finished. Next: server `v2bGive`/`v2bStarted` + work on the student's card and day, test, then the live run. HANDOFF `docs/v2-all/pieces/STAFF2-HANDOFF.md` |
 
 ## F. Math seats (HoS 2026-12-20: "We'll 100% finish math")
 
