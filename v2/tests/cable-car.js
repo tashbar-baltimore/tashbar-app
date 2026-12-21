@@ -47,6 +47,10 @@ module.exports = async function (browser) {
       const w = B.judge(e, e.kind === 'set' || e.kind === 'later' ? { h: e.h, m: (e.m + 7) % 60 } : e.kind === 'cmp' ? (e.ans === '<' ? '>' : '<') : '1');
       if (w.ok || !w.why || w.why.split(/\s+/).length > 10) bad.push(t + ': the miss line "' + w.why + '"');
       if ((e.kind === 'read' || e.kind === 'set') && /next hour|to the end/.test(B.judge(e, e.kind === 'set' ? { h: e.h % 12 + 1, m: (e.m + 23) % 60 } : '1200').why)) bad.push(t + ': a "how long" line on a read or set job');   /* C-MEAS 2026-12-21 */
+      if (e.kind === 'later' || e.kind === 'long') { const cross = e.sm + (e.kind === 'later' ? e.d : e.n) >= 60;   /* rev2 must-fixes */
+        const ws = e.kind === 'later' ? [B.judge(e, { h: e.h % 12 + 1, m: (e.m + 23) % 60 }).why] : ['1', String(60 - e.sm), String(e.n + 23)].map(v => B.judge(e, v).why);
+        if (!cross && ws.some(w => /next hour|after the hour/.test(w))) bad.push(t + ': a "next hour" line on a job that stays in its hour'); }
+      if (/doors open at 6:(4[5-9]|5\d)/.test(e.say || '')) bad.push(t + ': the doors open after the 6:45 last car');
       if (!B.steps(e).length) bad.push(t + ': no steps');
     }
   });
