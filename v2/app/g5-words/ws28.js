@@ -23,10 +23,10 @@ groups: [
 SENT: {
  enjoyable: 'The trip was very ___.', breakable: 'Glass is ___, so be careful.', respectable: 'He wore a ___ suit to the wedding.', affordable: 'The shoes were ___.', laughable: 'His silly excuse was ___.', comfortable: 'This chair is ___.', suitable: 'Is this coat ___ for snow?', honorable: 'Keeping a promise is ___.',
  likable: 'The new boy is very ___.', lovable: 'The puppy is soft and ___.', usable: 'The old pen is still ___.', unbelievable: 'The story sounded ___.',
- possible: 'Is it ___ to finish today?', invisible: 'The air is ___.', sensible: 'Wearing a coat in the cold is ___.',
- favorable: 'The weather is ___ for a picnic.', bearable: 'The heat was ___ in the shade.', unreasonable: 'It is ___ to want everything now.', convertible: 'The sofa is ___ into a bed.', collapsible: 'We took a ___ chair to the park.', capable: 'He is a ___ helper.'
+ possible: 'Is it ___ to finish today?', invisible: 'The air is ___.',
+ favorable: 'The weather is ___ for a picnic.', bearable: 'The heat was ___ in the shade.', unreasonable: 'It is ___ to want everything now.',
 },
-CLUE: { affordable: 'not too costly', bearable: 'not too hard to put up with', convertible: 'can be changed into something else', collapsible: 'can fold down flat', sensible: 'smart and careful', honorable: 'good and honest' },
+CLUE: { affordable: 'not too costly', bearable: 'not too hard to put up with', honorable: 'good and honest' },
 RHY: [ ['shake', ['break', 'lake'], ['back', 'like']], ['bike', ['like', 'hike'], ['bake', 'use']], ['fuse', ['choose', 'news'], ['fuss', 'like']] ],
 warm: [ ['tripod', 'The camera stood on a tripod.'], ['century', 'A century is a hundred years.'] ],
 review: [ ['uniform', 'Wear your school uniform.'], ['manageable', 'The job is manageable.'] ],

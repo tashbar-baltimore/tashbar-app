@@ -55,7 +55,7 @@ WSU({
 "herd": "A ___ of cows ran on the hill.",
 "first": "Dovid was ___ in line.",
 "shirt": "Avi has a clean white ___.",
-"stir": "Abba will ___ the pot of beans.",
+"stir": "Abba will ___ the soup with a spoon.",
 "churn": "We ___ the cream till it gets thick.",
 "hurt": "I fell and ___ my leg.",
 "burst": "The bag will ___ if you fill it up.",
@@ -208,10 +208,10 @@ WSU({
 "t"
 ],
 "notes": [
-"f. Write <b>f</b>.",
-"er. This time it is <b>ir</b>.",
-"s. Write <b>s</b>.",
-"t. Write <b>t</b>."
+"Write <b>f</b>.",
+"You hear er. This time it is <b>ir</b>.",
+"Write <b>s</b>.",
+"Write <b>t</b>."
 ],
 "end": "The ir says er: first."
 },
@@ -224,9 +224,9 @@ WSU({
 "n"
 ],
 "notes": [
-"ch. Write <b>ch</b>.",
-"er. This time it is <b>ur</b>.",
-"n. Write <b>n</b>."
+"Write <b>ch</b>.",
+"You hear er. This time it is <b>ur</b>.",
+"Write <b>n</b>."
 ],
 "end": "The ur says er: churn."
 },
@@ -239,9 +239,9 @@ WSU({
 "k"
 ],
 "notes": [
-"w. Write <b>w</b>.",
+"Write <b>w</b>.",
 "er right after w? It is often <b>or</b>.",
-"k. Write <b>k</b>."
+"Write <b>k</b>."
 ],
 "end": "After w, er is often or: work."
 }

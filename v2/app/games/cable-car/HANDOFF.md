@@ -39,6 +39,21 @@ hide, so he multiplies instead of adding on; a miss puts the right number in the
 - Look page (screens at 1366 and 390, private): https://claude.ai/artifact/LjPJDcEU1jynud1QVsD2N6
 - Not changed: ft still uses wood-board-grain-lines, m/km tape-measure-hook, kg bake-scale, L cn-food-water (no GAME-MEAS-1 picture for them).
 
+## 2026-12-21 05:40 UTC: fresh review 2 (`docs/v2-all/reviews/cable-car-rev2.json`, a fresh agent) and its must-fixes
+- Scores 1-11: 3 2 3 4 3 4 3 3 3 4 3; words 1; feel 3; pairs time3 4, unit3 4, unit5 4; 0 wrong answers (5000 runs a job).
+- FIXED (must-fixes): "Count to the next hour..." only on a later/long job that crosses the hour (else "Count on from the start to the end.");
+  the 'half' slip ("Add the minutes after the hour too.") only when it crosses; finale doors open before 6:45 (`before45`). Test lines added
+  (the old bank fails them: 560 problems).
+- FIXED (words): T2 "turn the hands on" (not "wind"); "Past the 5 is 25. Then count the small marks."; how-long lines say where it ends
+  ("The walk starts at 10:15. It ends at 11:01." / "We line up at 5:15. The car comes at 5:51."); the top bar is "Whole trip" (the dots are
+  this stop). Also: the teaching opens on every repeat of a mistake (was only the 2nd); no full table on small-to-big jobs (he could count the
+  columns); the bunk is hidden on a phone (it floated in the sky).
+- Still open from rev2 (in its order): 3 suspense (a corner watch with the trip's real time moving to 6:45; the next car coming in on the
+  last 2 jobs of a stop), 4 story (the opening on a lesson trip too; each stop's times fit its time of day and end before 6:45), 5 feel (units
+  and compare jobs act on the scene: pour quarts into the gallon jug, a balance that tips), 6 right-answer kick, 7 idle motion for Rebbe and
+  the boys (and the boys passing in front of Rebbe), 8 a surprise every two stops, 9 a souvenir per stop on the map, 10 Rebbe's voice lines.
+  Two-part hours and minutes are always multiples of 5 (small note).
+
 ## Next (in order)
 0. **Fresh review 2 (asked 2026-12-21, CABLE-ART-2):** a reviewer who did not build it plays it at 1366 and 390 and scores the 11 GREAT-GAMES
    ingredients; the graphics, story and movement scores were waiting on these pictures. Then fix its notes.
@@ -52,3 +67,9 @@ hide, so he multiplies instead of adding on; a miss puts the right number in the
 ## How to check
 - `node v2/tests/cable-car.js` · `node -e "require('./v2/tests/half.js')().then(r=>console.log(r.fails))"` · `node docs/v2-all/program/game-mistakes.js cable-car -v`
 - Look: `V2_OUT=/tmp/x node v2/build.js`, serve it, open /games/cable-car/index.html?skill=MATH.MEAS.L04.07&lv=T1,T2,T3&from=lesson at 1366x768 and 390x844.
+
+## 2026-12-21 06:30 UTC: rev2 items 3 and 4 done
+- 3 suspense: in every stop's last 3 jobs "The car is coming!" (banner once), the stronger music, the light pulses, a red tag "The car: N more" in the trail, and a cable car comes in on the cable one step a right answer (`--cc-q`; the finale keeps the whole-level car). No timer. Looked at 1366 and 390.
+- 4 story: each stop's times fit its time of day (Peak 8-11, Treehouses 9-12, Lake 12-2; the finale's doors before 6:45, tested).
+- 06:45: 6 (the boys jump on a right answer) and 7 (the Rebbe breathes while he waits) DONE.
+- NEXT: rev2 items 5, 8-10 (units/compare act on the scene, a surprise every two stops, souvenir per stop on the map, Rebbe voice lines), then fresh review rev3.

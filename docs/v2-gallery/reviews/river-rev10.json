@@ -1,0 +1,172 @@
+{
+ "game": "The River Run (v2/app/games/river)",
+ "chapter": "all (c1-c5, W0-W16); pairs W0, W9, W10, W12, W15, W16",
+ "reviewer": "fresh reviewer 10",
+ "date": "2026-12-21",
+ "branch": "claude/brave-carson-lfxquw (640388ddb)",
+ "ingredients": {
+  "1": {
+   "score": 3,
+   "why": "Painted opening in three scenes with a voice line ('The harbour shul is waiting for its new Sefer Torah.' / 'The big flood washed away every sign on the river.' / 'Reb Shimon put number ropes across the river.'), and each chapter now has a cargo job and a painted payoff (pay: 'The wood is home! Now the shul can build the aron.'). But the goal of the opening is paid off at W4 ('The Sefer Torah is home!'), so chapters 2-5 are errands; W12 says 'The sefarim are home! The whole river is done.' and then chapter 5 sails on to 'The Open Sea' carrying a Torah again (game.js line 160: c5: 'torah') with no new reason; the sea chapter is still the river between pine hills (rev12 w14phone g0) until GAME-RIVER-3 arrives.",
+   "change": "Give chapter 5 its own stake in one line and cargo (e.g. the harbour shul's new lamps from a ship offshore before Shabbos), drop 'The whole river is done' at W12, and put the GAME-RIVER-3 sea paintings in when they arrive.",
+   "waits_on_art": true
+  },
+  "2": {
+   "score": 4,
+   "why": "Fast water every chapter and a longer 'gorge' boss at each chapter's last level ('The gorge! Six ropes in fast water.') with boss music; calm water turns it off for a shaky student.",
+   "change": "Let the gorge look different on screen (narrow walls, spray, darker light) as well as faster, so the boss feels like a new place."
+  },
+  "3": {
+   "score": 3,
+   "why": "Water, wake and spray move, the camera glides and the payoff has sparkles. But much is still: the low-poly pines, rocks, houses and mountains never move (t0, a, w9 g1), and the bank crowd is one flat painted cut-out that does not react (w9 g1/m1).",
+   "change": "Sway the trees in the wind, make the bank group bob/cheer on a right channel and slump on a miss, and add birds or a moving cloud layer."
+  },
+  "4": {
+   "score": 2,
+   "why": "The paintings are striking (title t0, map backdrop, payoff pay). But the play screen, where the student spends almost all his time, is code-drawn: the boat is a box with a box cabin (a, w9 g1), the pines, rocks and mountains are flat low-poly shapes, the houses are boxes (w12 g2). GREAT-GAMES ingredient 4: a game with a code-drawn prop scores at most 2. After the reveal the boards on pick ropes still pile up at one end (w9 m1: 6.5 and 0.065 stacked over the 0 board, the 0 hidden behind two arches; w10phone p0: 0.04 over 0.4 over a hidden 0), taken before the pile-up fix, so re-check.",
+   "change": "Order (or take from the library) a painted/modelled river boat and use library tree and house models or painted billboards; keep code for water, light and effects only.",
+   "waits_on_art": true
+  },
+  "5": {
+   "score": 4,
+   "why": "Instant steer, glide, bell on a right channel, climbing streak sounds, zoom on a quick right rope, and a pop-up praise by the boat. The 'tricks' are only words ('Nice turn!', 'Fast and right!'); nothing the boat does changes.",
+   "change": "Make the trick a move the boat does (a jump over a wave, a spin through the arch) that changes each time."
+  },
+  "6": {
+   "score": 3,
+   "why": "Mechanics are right: aground, a quiet miss sound, a red and a green board, one line why, the rope comes back, and the same slip twice opens How to do it. But the one line is sometimes false or says nothing about the mistake: '4 has 1 place. You need 2.' (W10 #6), '0.07 has 3 places.' (W9 #38), '2: That has 1 place. It needs 2.' (W16 #0); and W9 #8-11 say only the right working for 3.5 ('0.45 × 10 = 45 tenths = 4.5.'), so the student does not see what was wrong.",
+   "change": "Every miss line names what this channel did, in true words (see wrong_answers); no line may only restate the right answer."
+  },
+  "7": {
+   "score": 3,
+   "why": "New ropes come in (cents, hundredths, the 0.2-cut-in-10-parts rope, the halves rope, repeating-bar ropes, ropes through zero) and moods per chapter, but the play is spot or pick on all 17 levels and the sea chapter still looks like the river.",
+   "change": "Add one new move per chapter (e.g. chapter 3 a two-rope stretch where the second answer depends on the first; chapter 5 tide that slides the rope's 0), plus a surprise (a hidden crate or a guest boat)."
+  },
+  "8": {
+   "score": 4,
+   "why": "Painted map with a stop per level in plain words, stars, path strip, 'Rope 1 of 12', crates counted for the shul, saved place, money jar marked preview from the stage.",
+   "change": "Show the shul building up on the map as cargo arrives (aron, lamps, sefarim shelves)."
+  },
+  "9": {
+   "score": 4,
+   "why": "Play and boss music, water/glide/horn sounds, soft miss, streak sounds, mute always there, voice for every prompt and the opening lines.",
+   "change": "A sea theme for chapter 5 once its art lands."
+  },
+  "10": {
+   "score": 3,
+   "why": "Every rope needs the math, the levels follow the lessons in ladder order, and every right channel is right (checked below). But many wrong channels are not real mistakes: neighbours one mark away ('3.5' for 0.45 × 10, W9 #8-11; '4.3' for 1.5 × 3, #13; '3.7'/'3.3' for 0.7 × 5, #26; W12 #0 and #4-9 '0.1'/'0.3' for 1/5; W15 '0.5' for −2.5 + 4), '$30.01' for 1 dollar 30 cents (W0 #29, #32, #33), and pick ropes too long to show the difference (0.04, 0.4 on a 0-5 rope).",
+   "change": "Replace neighbour lures with the lessons' own slips; size each pick rope so the right and the slip boards land apart, or zoom the rope on reveal."
+  },
+  "11": {
+   "score": 2,
+   "why": "Credit: How to do it draws this rope with his choice red and the right place green, gives the teaching for his slip and 'This one:' worked out (w10phone m2, w12 g2), and offers Back to the lesson. Gaps: (a) false miss lines in W9, W10 and W16 (wrong_answers); (b) wrong teaching after the same slip twice: one slip key 'count' covers different mistakes, so the W10 parts rope ('That is 2 parts. Take 3.') and the halves rope ('3 has 6 halves, not 5.') open 'Tenths times tenths are hundredths. 0.3 × 0.2: 3 × 2 = 6.', and the W9 ×10 spot rope ('3.5' for 0.45 × 10) opens 'Count the places in both numbers. 1.5 × 0.3'; (c) W9 'add' and W10 'end' slips have no card, so they fall back to the level's general steps; (d) 'Times, not plus' for 0.7 on 0.4 × 3 (W9 #27, W10 #44) names a mistake that does not give 0.7 (0.4 + 3 = 3.4); (e) the W10 steps teach 'Divide means how many fit' but dec7 teaches 'move both points'.",
+   "change": "Fix the false lines; give each slip its own key and card (W9:shift-count, W10:parts, W10:halves, W9:add, W10:end); use 3.4 (0.4 + 3) as the plus lure."
+  }
+ },
+ "pairs": {
+  "W0": {
+   "lesson": "g3-math/dec3",
+   "score": 3,
+   "why": "34 items, all right answers right. dec3's skill is exactly the level: tenths and hundredths spot ropes (count from 0), tenths/hundredths as decimals (0.06 and 6 for 6 tenths; 4.5 and 45 for 45 hundredths), and money ($0.50 and $5.00 for 5 cents, $2.50 for 2 dollars 5 cents is the lesson's own '$2.5' slip). Gaps: the lesson's 'digits swapped' slip (0.18 for 0.81, dec3 line 30) never appears; '$30.01' for 1 dollar 30 cents, '$25.04', '$50.02' (#29, #32, #33) are not slips a student makes; #23 offers '3' for 30 hundredths with the line 'Hundredths: two places after the point.' (should be 3.0 or 0.03); #7 why still says '1 tenths = 0.1.'; spot ropes' 'tcount' lure is just the rope's 0.5 board.",
+   "change": "Add swapped-digit picks (0.18 / 0.81); replace the $30.01-type lures with $1.03 (30 cents as 03) or $13.00; fix '1 tenth = 0.1.'; use 0.03 instead of 3 on #23."
+  },
+  "W9": {
+   "lesson": "g5-math/mdec6",
+   "score": 1,
+   "why": "Right answers all right, and the level fits mdec6 (×10 moves the point, decimal × whole, decimal × decimal, ÷ whole), with the lesson's own 1.5 × 0.3 = 4.5 slip (#35). But a miss line is false: #38 'Steer to 3.5 × 0.2' (right 0.7): '7 (count): 7 has 1 place. You need 2.' (7 has no places) and '0.07 (count3): 0.07 has 3 places. You need 2.' (0.07 has 2). Also: 'Times, not plus' for 0.7 on 0.4 × 3 (#27; 0.4 + 3 = 3.4), same for #28-34; ÷ picks check by 'about 1' ('2.5 ÷ 5 is about 1.' #46, the answer is 0.5), while mdec6 teaches 'put the point straight up' and says an estimate is only a check; neighbour lures with lines that only restate the right working (#8-11 '3.5', #13 '4.3', #26 '3.7'/'3.3').",
+   "change": "#38: right 0.70 = 0.7, lures 7.0 '7.0 has 1 place. You need 2.' and 0.070 / or pick other numbers; plus lure 3.4; divide lines 'Point straight up: 2.5 ÷ 5 = 0.5.'; real slips for the spot lures."
+  },
+  "W10": {
+   "lesson": "g6-math/dec7",
+   "score": 1,
+   "why": "dec7's skill and its head-on mistake (0.3 × 0.2 = 0.6) are the heart of the level; plus-slip picks now in (0.6 for 0.4 × 0.2, 1 for 0.7 × 0.3) are real and right; 'move both points' divide picks with 0.4/40 and the times slip (1.44 for 2.4 ÷ 0.6) are real. But #6 'Steer to the answer: 0.8 × 0.5.' (right 0.4): '4 (count): 4 has 1 place. You need 2.' and '0.04 (count3): 0.04 has 3 places. You need 2.' are both false. Also the parts rope and halves rope slips open the 'Tenths times tenths' card (help.js W10:count); W10 steps teach 'how many fit' (not dec7's words); #44-50 are decimal × whole (mdec6) with 'Times, not plus' for 0.7; '1.4 (count): 4 tenths × 3 = 12 tenths.' says nothing about 1.4. Pick reveal: 0.04, 0.4 stacked at 0 on a 0-5 rope (w10phone p0).",
+   "change": "Fix #6 (show 4.0 and 0.040, or drop the 0.8 × 0.5 item); give the parts and halves ropes their own cards; use dec7's 'move both points' in the steps; pick ropes 0-1 for hundredths answers."
+  },
+  "W12": {
+   "lesson": "g7-math/dec8",
+   "score": 3,
+   "why": "32 items, all right (bars placed right: 1/6 = 0.16̅, 5/6 = 0.83̅; spot ropes 0.2-0.5 cut in thirtieths put 1/3 on a mark). dec8's two named mistakes are the channels: 'glue' (0.13 for 1/3, 0.18 for 1/8) and 'stop' (0.3 for 1/3), and the compare picks (2/3 vs 0.6 vs 0.65) are its greatest/least task. Gaps: 10 of 32 items (#0, #4-9) have neighbour lures that are not slips ('0.1 is 1/10. 1 ÷ 5 = 0.2.'); the 'glue' miss line on #14-21 only repeats the answer ('0.13: 1 ÷ 3 = 0.333… = 0.3̅.'), not that he wrote the top and bottom as digits; 'biggest'/'the most' where dec8 says 'greatest'; no 'ends or repeats' rope.",
+   "change": "Use glue lures on the spot ropes (0.15 for 1/5, 0.14 for 1/4); glue line 'You wrote the 1 and the 3. Divide: 1 ÷ 3.'; say 'greatest'."
+  },
+  "W15": {
+   "lesson": "g7-math/rat8a",
+   "score": 4,
+   "why": "32 items, all right. Exactly rat8a: decimals and fourths across zero, both its head-on slips as channels (added the sizes and kept the minus: −4.5 for −3.5 + 1, −7/4 for −5/4 + 2/4; took away a minus as plus: 1 for 2.5 − (−1.5)), the sign slip, and the change-1/2-first slip with fourths (−2/4 for −3/4 + 1/2). Gaps: on the lesson's own item −2.5 + 4 the lures are −1.5 and '0.5: Start at −2.5. Go 4 right.' (0.5 is 3 right, not a slip), the lesson's −6.5 is off the −5..5 rope; four 'count' lures are not real; #3 and #8 are h1 after h2 items.",
+   "change": "Put −2.5 + 4 on a −10..10 rope with −6.5 as a channel; replace the count lures with sizes slips."
+  },
+  "W16": {
+   "lesson": "g7-math/rat8b",
+   "score": 1,
+   "why": "Right answers all right, and rat8b's head-on mistake is the first rope (−0.2 for −0.5 × (−0.4)); sign, plus, divide-instead-of-times and no-flip lures are all real and right (1/8 for −1/2 × (−4), −1/8 for −1/2 ÷ 1/4). But a miss line is false: #0 '2 (places): That has 1 place. It needs 2.' (2 has none), and the same on #2 '−3', #4 '−2', #6 '−4'. Also 'That is 1 jumps.' (#15); STEPS say 'different signs negative', TEACH says 'minus'; the fraction picks on a −10..10 rope put −1/18, 2/9, 1/32 next to 0 so the reveal shows nothing.",
+   "change": "Show those slips as 2.0 / −3.0 or reword ('20 with 1 place is 2.0. Count 2 places: 0.20.'); 'That is 1 jump.'; one word for the sign; shorter ropes for the fraction picks."
+  }
+ },
+ "focus_checklist": [
+  {
+   "item": "Focus training only in the game half, on a skill the lesson taught.",
+   "kept": true,
+   "why": "Each lesson opens its own level; W10's halves/parts ropes go a little beyond dec7's model but on its skill."
+  },
+  {
+   "item": "Every catch and every skip is a real answer; the look-alikes are the skill's real mistakes.",
+   "kept": false,
+   "why": "Many neighbour lures are not mistakes (W9 #8-11, #13, #26; W12 #0, #4-9; W0 $30.01); 'plus' lure 0.7 for 0.4 × 3 is not what plus gives."
+  },
+  {
+   "item": "Pressure adjusts every few answers; the skill never moves inside the game; repeated misses lead to 'How to do it'.",
+   "kept": true,
+   "why": "Works; but the card shown is sometimes for a different mistake (one 'count' key for several slips)."
+  },
+  {
+   "item": "Session about 15 to 20 minutes and ends on its own.",
+   "kept": true,
+   "why": "DAY_RUNS = 5; the map says 'The river opens again tomorrow.'"
+  },
+  {
+   "item": "Steering and speed can be turned off.",
+   "kept": true,
+   "why": "'Calm water (no speed-up, no crates)' on the map."
+  },
+  {
+   "item": "No ADHD or health words anywhere.",
+   "kept": true,
+   "why": "None found in game.js, bank.js, help.js."
+  }
+ ],
+ "wrong_answers": [
+  "W9 #38 'Steer to 3.5 × 0.2.' (right 0.7): miss line '7 has 1 place. You need 2.' is false (7 has no places after the point); '0.07 has 3 places. You need 2.' is false (0.07 has 2).",
+  "W10 #6 'Steer to the answer: 0.8 × 0.5.' (right 0.4): '4 has 1 place. You need 2.' is false; '0.04 has 3 places. You need 2.' is false (0.04 has 2).",
+  "W16 #0 '−0.5 × (−0.4)': '2: That has 1 place. It needs 2.' is false (2 has none); same false line on #2 (−3), #4 (−2), #6 (−4).",
+  "Misleading, not a wrong number: 'Times, not plus' for 0.7 on 0.4 × 3 (W9 #27-34, W10 #44-50): plus gives 0.4 + 3 = 3.4, not 0.7.",
+  "Misleading: W9 #46 '2.5 ÷ 5 is about 1.' (it is 0.5); '5 is too big' and '0.05 is too small' stand, but 'about 1' does not point to 0.5.",
+  "All right answers checked: every right channel equals the prompt in W0, W9, W10, W12, W15, W16 (192 items); every wrong channel differs from the right value."
+ ],
+ "words": [
+  "'1 tenths = 0.1.' (W0 #7 why line).",
+  "'That is 1 jumps.' (W16 #15).",
+  "'35 × 2 = 70. 1 place after the point: 7.' (W9 #18): say '7.0 = 7'.",
+  "'0.45 × 10 = 45 tenths = 4.5.' as the line for the 3.5 channel (W9 #8; also #9-11, #13 '15 × 3 = 45 tenths.', #26): it does not say what is wrong with his choice.",
+  "'Count the halves in 3. Steer to 3 ÷ 0.5.' is two asks on one screen; dec7 says 'move both points'.",
+  "'Steer to the biggest.' / 'It is the most.' (W12): dec8 says 'greatest'.",
+  "W16 How to do it: 'same signs plus, different signs negative' mixes the words; rat8b and the miss lines say 'minus'.",
+  "'Steer to the answer: 0.3 × 0.2.' and 'Steer to 1.2 ÷ 0.3.' in the same level: one way of asking.",
+  "The sentence's full stop after a number renders as a raised dot that reads like part of the number ('0.8 × 0.5·', '0.06·', w10phone g0/m2).",
+  "Map: 'Calm water (no speed-up, no crates)' is about the app; 'Calm water' alone with a picture is enough.",
+  "Screens say 'you' and 'student' (game.js alt 'A student pulling the rope'); no 'boy' on screen."
+ ],
+ "screens_looked_at": [
+  "shots2/t0-1366x768",
+  "shots2/map-1366x768",
+  "shots2/pay-1366x768",
+  "shots2/a-1366x768",
+  "rev13/w10phone/g0",
+  "rev13/w10phone/p0",
+  "rev13/w10phone/m2",
+  "rev13/w10phone/g3",
+  "rev13/w9/g1",
+  "rev13/w9/m1",
+  "rev13/w12/g2",
+  "rev13/w12/m3",
+  "rev12/w14phone/g0"
+ ]
+}

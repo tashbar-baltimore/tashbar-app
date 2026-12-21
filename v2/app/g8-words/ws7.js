@@ -5,26 +5,27 @@
    (WS6-2); the scene, its places and the page are in. Engine: ../g2-words/ws-unit.js. */
 WSU({ perLevel: 5,
 scene: { pic: '/pics/ws6-sc-courthouse.webp', alt: 'The courthouse steps: the five boys and a rabbi by three blank bronze plaques',
- places: [ { x: 60, y: 5, w: 15, h: 12, top: true }, { x: 76, y: 5, w: 15, h: 12, top: true }, { x: 91, y: 5, w: 15, h: 12, top: true } ],
- at: { x: 47, y: 30, w: 18 },
+ places: [ { x: 64, y: 5, w: 14, h: 12, top: true }, { x: 78.5, y: 5, w: 14, h: 12, top: true }, { x: 93, y: 5, w: 13, h: 12, top: true } ],
+ at: { x: 38, y: 13, w: 22 },
  grows: { pieces: ['/pics/ws6-cut-paper.webp'], size: 6, n: 12, path: [[8,94],[60,94],0] } },
 shufPicks: true,
 guide: '/pics/guide-m68-gavriel-talk.webp',
 cast: [ { name: 'Eli', pic: '/pics/ws6-cast-eli.webp' } ],
+todayPair: true,
 id: 'g8-ws7', skill: 'I can spell words from Greek: ph, ch and y.', builds: 'Unit 6: words from French', teams: 'ph|ch|y',
 say: { phrase: 'ph + rase: f is ph', sphere: 'sph + ere: f is ph', pharmacy: 'phar + ma + cy', alphabet: 'al + pha + bet',
  chorus: 'cho + rus: k is ch', character: 'char + ac + ter: k is ch', chemistry: 'chem + is + try', orchestra: 'or + ches + tra', scheme: 'sch + eme: k is ch',
  rhythm: 'rhy + thm: short i is y', myth: 'm + y + th: short i is y', gym: 'g + y + m', system: 'sys + tem', symbol: 'sym + bol', crystal: 'crys + tal',
  unique: 'u + nique', chef: 'chef: sh is ch', astronomy: 'as + tron + o + my', physics: 'phys + ics' },
 groups: [
- { blank: 'ph', bin: 'ph: says f', tap: 'ph', tapSay: 'Tap the words where ph says f.', words: ['phrase', 'sphere', 'pharmacy', 'alphabet'] },
- { blank: 'ch', bin: 'ch: says k', tap: 'ch for k', tapSay: 'Tap the words where ch says k.', words: ['chorus', 'character', 'chemistry', 'orchestra', 'scheme'] },
- { blank: 'y', bin: 'y: says short i', tap: 'y for short i', tapSay: 'Tap the words where y says short i.', words: ['rhythm', 'myth', 'gym', 'system', 'symbol', 'crystal'] }
+ { blank: 'ph', bin: 'ph = f', tap: 'ph', tapSay: 'Tap the words where ph says f.', words: ['phrase', 'sphere', 'pharmacy', 'alphabet'] },
+ { blank: 'ch', bin: 'ch = k', tap: 'ch for k', tapSay: 'Tap the words where ch says k.', words: ['chorus', 'character', 'chemistry', 'orchestra', 'scheme'] },
+ { blank: 'y', bin: 'y = short i', tap: 'y for short i', tapSay: 'Tap the words where y says short i.', words: ['rhythm', 'myth', 'gym', 'system', 'symbol', 'crystal'] }
 ],
 SENT: {
  phrase: 'Read the whole ___, not just one word.', sphere: 'A ball has the shape of a ___.', pharmacy: 'Abba picked up the medicine at the ___.', alphabet: 'There are 26 letters in the English ___.',
- chorus: 'The whole ___ sang the last song together.', character: 'The main ___ in the story is a brave boy.', chemistry: 'In ___ class we mixed two liquids.', orchestra: 'The ___ played violins, drums and horns.', scheme: 'The thief had a ___ to steal the gold.',
- rhythm: 'Clap to the ___ of the song.', myth: 'A ___ is an old made-up story.', gym: 'We play ball in the ___.', system: 'Our school has a new computer ___.', symbol: 'A plus sign is a ___ for add.', crystal: 'The ___ sparkled in the sun.'
+ chorus: 'The whole ___ sang the last song together.', character: 'The main ___ in the story is a brave boy.', chemistry: 'In ___ class we mixed two liquids.', orchestra: 'The ___ played violins, drums and horns.', scheme: 'The thief made a sneaky plan, a ___, to steal the gold.',
+ rhythm: 'The drum keeps the ___ of the song.', myth: 'A ___ is an old made-up story.', gym: 'We play ball in the ___.', system: 'Our school has a new computer ___.', symbol: 'A plus sign is a ___ for add.', crystal: 'The ___ sparkled in the sun.'
 },
 CLUE: { sphere: 'the shape of a ball', pharmacy: 'a store that sells medicine', scheme: 'a secret plan', myth: 'an old made-up story', symbol: 'a sign that stands for something', chorus: 'a group that sings together' },
 RHY: [ ['clear', ['sphere', 'near'], ['spare', 'phrase']], ['him', ['gym', 'swim'], ['germ', 'game']], ['dream', ['scheme', 'team'], ['school', 'chem']] ],

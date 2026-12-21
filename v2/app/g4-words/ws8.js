@@ -4,7 +4,7 @@
    New rule: three consonants together at the start, and you hear every one: scr, str, spr, spl, shr, thr (sh and th count as one sound).
    Builds on: Unit 7 (digraphs); Grade 2 Unit 10. Engine: ../g2-words/ws-unit.js. */
 WSU({
-id: 'g4-ws8', skill: 'I can spell scr, str, spr, spl, shr and thr.', builds: 'Unit 7: digraphs; Level 2 Unit 10: three-letter blends', teams: 'ie|ew|oa|ay',
+id: 'g4-ws8', skill: 'I can spell str, spr, scr and more.', builds: 'Unit 7: digraphs; Level 2 Unit 10: three-letter blends', teams: 'ie|ew|oa|ay',
 groups: [
  { blank: 'scr|str', bin: 'scr, str', tap: 'scr or str', words: ['script', 'screw', 'straps', 'strand'] },
  { blank: 'spr|spl', bin: 'spr, spl', tap: 'spr or spl', words: ['sprang', 'spray', 'splash', 'split'] },
@@ -21,9 +21,15 @@ warm: [ ['kitchen', 'We bake in the kitchen.'], ['reach', 'I can\u2019t reach it
 review: [ ['unlock', 'Unlock the door.'], ['whisper', 'Please whisper.'] ],
 heart: [ ['straight', 'Draw a straight line.'], ['shoe', 'Tie your shoe.'], ['thought', 'I thought so.'] ],
 sortSay: 'Sort by the first letters.', sortHint: 'Tap 🔊. Listen to how it starts.',
+/* THE SCENE (WS4, order WS4-1 #8, arrived 2026-12-21): the park sprinkler in summer. He puts each word on the splash pad of how it starts and writes each word on the wet ground. What grows: the pictures of the words come in. */
+scene: { pic: '/pics/ws4-sc-sprinkler.webp', alt: 'A park sprinkler: two boys run through the water past four round splash pads',
+ places: [ { x: 13.5, y: 82, w: 22, h: 18 }, { x: 37.5, y: 82, w: 22, h: 18 }, { x: 61.5, y: 82, w: 22, h: 18 } ],
+ at: { x: 50, y: 64, w: 46 },
+ grows: { pieces: ['/pics/ws-w-screw.webp', '/pics/ws-w-straw.webp', '/pics/ws-w-shrub.webp', '/pics/ws-w-throne.webp'], size: 7, n: 10, path: [[38, 5], [70, 5], 0] } },
+today: 'Hear all three letters at the start.',
 guide: '/pics/core-c45-avrumi-guide.webp',
 cast: [ { name: 'Yehuda', pic: '/pics/ws4-pose-yehuda-think.webp' }, { name: 'Tzvi Hirsch', pic: '/pics/ws4-pose-tzvi-worried.webp' }, { name: 'Dovid', pic: '/pics/ws4-pose-dovid-cheer.webp' } ],
-hook: { label: 'The river', title: 'Three letters together at the start.', pic: '/pics/brown-rushing-river.webp', alt: 'Fast brown water rushing and splashing in a river',
+hook: { label: 'The river', title: 'Three letters together at the start.', pic: '/pics/ws4-sc-sprinkler.webp', alt: 'Two boys run through a park sprinkler',
  pair: [ { text: 'Sip it with a <b>straw</b>.', pic: '/pics/ws-w-straw.webp', alt: 'A glass of juice with a bendy straw' },
          { text: 'The water went <b>splash</b>!', pic: '/pics/px-splash.webp', alt: 'Drops of water falling and splashing, black and white drawing' } ],
  point: 'Str and spl are three letters with three sounds. Say them fast, together.' },
@@ -44,5 +50,5 @@ par: { who: 'Yehuda', pic: '/pics/brown-rushing-river.webp', alt: 'A rushing riv
 oops: { say: 'Tzvi Hirsch spelled split as spit. Why is it wrong?', pic: '/pics/core-c45-cast-tzvi.webp', alt: 'Tzvi Hirsch',
  wrote: 'We <b>spit</b> the apple in two.', opts: ['He lost the l. Say all three: s, p, l.', 'split needs a silent e.', 'split has two t\u2019s.'], right: 0, n: 'spl',
  why: 'Say each sound: s \u00b7 p \u00b7 <b>l</b> \u00b7 i \u00b7 t: <b>split</b>.', pay: 'spl!', w: 'split' },
-done: { say: 'I can spell scr, str, spr, spl, shr, thr!', pic: '/pics/core-c45-p-spell.webp', alt: 'A spelling bee on a stage', home: 'Ask someone to read you 10 of the words. Spell each one.' }
+done: { say: 'I can spell str, spr, scr and more!', pic: '/pics/core-c45-p-spell.webp', alt: 'A spelling bee on a stage', home: 'Ask someone to read you 10 of the words. Spell each one.' }
 });

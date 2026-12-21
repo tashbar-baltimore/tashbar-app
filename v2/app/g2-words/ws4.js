@@ -6,10 +6,11 @@ WSU({
 "skill": "I can spell short a, and long a with a silent e.",
 "builds": "Unit 1: short a",
 "scene": {"pic": "/pics/ws-u04-park.webp", "alt": "Three boys rake autumn leaves into a bag in a city park", "places": [{"x": 16, "y": 25, "w": 28, "h": 20}, {"x": 16, "y": 75, "w": 28, "h": 20}], "at": {"x": 22, "y": 55, "w": 34}, "grows": {"pieces": ["/pics/ws-w-leaf.webp"], "size": 5, "n": 10, "at": [[60, 88, 0], [65, 92, 0], [70, 87, 0], [75, 91, 0], [80, 86, 0], [85, 90, 0], [63, 82, 0], [73, 82, 0], [83, 82, 0], [90, 93, 0]]}},
-"today": "Short a, or long a with a silent e.",
-"reteach": {"way": "the silent e jumps on and changes the word", "teach": [{"label": "cap", "title": "Look: <em>cap</em>.", "parts": ["c", "a", "p"], "notes": ["c.", "a, like apple.", "p."], "end": "<b>cap</b>: short a."}, {"label": "cape", "title": "Now put e at the end.", "parts": ["c", "a", "p", "e"], "notes": ["c.", "a now says its name.", "p.", "e. We do not hear it."], "end": "The e makes a say its name: <b>cape</b>."}]},
+"today": "Short a, or long a with silent e.",
+"reteach": {"way": "the silent e jumps on and changes the word", "teach": [{"label": "cap", "title": "Look: <em>cap</em>.", "parts": ["c", "a", "p"], "notes": ["c.", "a, like apple.", "p."], "end": "<b>cap</b>: short a."}, {"label": "cape", "title": "Now put e at the end.", "parts": ["c", "a", "p", "e"], "notes": ["c.", "a now says its name.", "p.", "Write e. You do not hear it."], "end": "The e makes a say its name: <b>cape</b>."}]},
 "groups": [
 {
+"blank": "a[^aeiou]+$",
 "bin": "short a (as in plan)",
 "tap": "short a",
 "words": [
@@ -21,7 +22,8 @@ WSU({
 ]
 },
 {
-"bin": "long a, a_e (as in plane)",
+"blank": "a(?<k>[^aeiou]+)e$",
+"bin": "long a + silent e (as in plane)",
 "tap": "long a",
 "words": [
 "bake",
@@ -47,7 +49,7 @@ WSU({
 "CLUE": {
 "cap": "a hat that keeps the sun off",
 "ate": "had lunch",
-"mad": "cross, not glad",
+"mad": "angry, not glad",
 "jam": "sweet, from grapes; put it on a bun"
 },
 "RHY": [
@@ -157,7 +159,7 @@ WSU({
 "hookb": {
 "kind": "pick",
 "say": "Which word says the name of a?",
-"show": "<p class=\"spsent\">a says its name: /ā/ as in <b>plane</b></p>",
+"show": "<p class=\"spsent\">a says its name, as in <b>plane</b></p>",
 "opts": [
 "cap",
 "cape"
@@ -177,9 +179,9 @@ WSU({
 "p"
 ],
 "notes": [
-"k. Write <b>c</b>.",
+"You hear k. Write <b>c</b>.",
 "Short a, like plan. Write <b>a</b>.",
-"p. Write <b>p</b>."
+"Write <b>p</b>."
 ],
 "end": "Short a: cap."
 },
@@ -193,9 +195,9 @@ WSU({
 "e"
 ],
 "notes": [
-"k. Write <b>c</b>.",
-"Now a says its name: /ā/. Write <b>a</b>.",
-"p. Write <b>p</b>.",
+"You hear k. Write <b>c</b>.",
+"Now a says its name. Write <b>a</b>.",
+"Write <b>p</b>.",
 "Add <b>e</b>. You don't hear it. It makes a say its name."
 ],
 "end": "Silent e: cap becomes cape."
@@ -209,7 +211,7 @@ WSU({
 "ck"
 ],
 "notes": [
-"b. Write <b>b</b>.",
+"Write <b>b</b>.",
 "Short a. Write <b>a</b>.",
 "Short a, e, i, o or u, then k? Write <b>ck</b>. Long a? Write k + silent e: bake."
 ],
@@ -286,7 +288,7 @@ WSU({
 ],
 "right": 0,
 "n": "silent e",
-"why": "Made says /ā/. Long a needs a silent e: <b>made</b>.",
+"why": "Made has long a. Long a needs a silent e: <b>made</b>.",
 "pay": "Made has a silent e!",
 "w": "made"
 },

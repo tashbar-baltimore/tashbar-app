@@ -65,7 +65,7 @@
   G4.done(S, { say: 'You can add <em>three</em> numbers!', pic: Y2.END.pic, alt: Y2.END.alt, title: 'The stone yard', home: 'Add 3 numbers at home. Find 2 that make a ten first.' }, box);
   /* TEACH IT AGAIN, ANOTHER WAY (TEACH-PRACTICE-DEEPEN 1, Y2): the carts came in; now two at a time on paper: the ten pair, then the last number. */
   var reteach = function (sc, back) { var N = trio(true), p = pairOf(N), a = N[p[0]], b = N[p[1]], l = N[3 - p[0] - p[1]];
-    PV.show(sc, STAGE.say('Let\'s do it <em>another way</em>: 2, then 1!') + '<p class="hline">' + N.join(' + ') + '. Add ' + a + ' + ' + b + ' first.</p>');
+    PV.show(sc, STAGE.say('Let\'s do it <em>another way</em>.') + '<p class="hline">Add 2 numbers. Then the last one.</p>' + '<p class="hline">' + N.join(' + ') + '. Add ' + a + ' + ' + b + ' first.</p>');
     PV.next('Show me', function () {
       PV.nextHint = [a % 10 + ' + ' + b % 10 + ' = 10.', false];
       PV.ask(sc, { kind: 'pad', n: a + b, max: 2, say: a + ' + ' + b + ' = ?', show: '<div class="num" style="text-align:center">' + a + ' + ' + b + ' = ' + Q + '</div>', short: 'pair ' + a + ' + ' + b, why: a + ' + ' + b + ' = <b>' + (a + b) + '</b>.' }, 'learn', function () {

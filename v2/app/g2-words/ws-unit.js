@@ -119,7 +119,11 @@
     var partOK = function (w) { var p = PARTS(w); if (!p || p.join('') !== w) return false;   /* one part must be the pile's own root or ending (its blank): never a syllable puzzle */
       var g = G.filter(function (x) { return x.words.indexOf(w) >= 0; })[0]; if (!g || !g.blank) return false;
       var re = new RegExp('^(?:' + g.blank.replace(/^\^/, '').replace(/\$$/, '') + ')$'); return p.some(function (q) { return re.test(q); }); };
+    var blankRe = function (g) { return new RegExp('^(?:' + g.blank.replace(/^\^/, '').replace(/\$$/, '') + ')$'); };
     var buildParts = function (w, say) { var p = PARTS(w), others = [];
+      /* review 3: one decoy is always ANOTHER pile's own part (import + ent), so he must choose by the rule, not by which syllables fit */
+      shuffle(G.filter(function (h) { return h.blank && h.words.indexOf(w) < 0; })).forEach(function (h) { if (others.length) return;
+        shuffle(h.words.filter(partOK)).forEach(function (x) { if (others.length) return; var q = PARTS(x).filter(function (r) { return blankRe(h).test(r); })[0]; if (q && p.indexOf(q) < 0) others.push(q); }); });
       shuffle(ALL.filter(partOK)).forEach(function (x) { PARTS(x).forEach(function (q) { if (q.length > 1 && p.indexOf(q) < 0 && others.indexOf(q) < 0 && others.length < 2) others.push(q); }); });
       var o = BOX({ kind: 'spell', n: w, say: say || 'Build the word from its parts.', hear: hearOf(w), why: '<b>' + p.join(' + ') + '</b> = <b>' + w + '</b>.', short: 'Build "' + w + '"', pay: p.join(' + ') + ' = ' + w + '!' });
       o.tiles = shuffle(p.concat(others)); o.boxes = p.length + 1; o.chunk = true; return o; };
@@ -161,7 +165,8 @@
        group's rule decides (g.blank) is empty (gap) or wrong (fix); the tiles are that part and the same-sound parts of the other groups,
        so he must know which spelling this word takes. A look-alike that makes another word of this unit is never a tile. */
     var keyOf = function (g, w) { if (!g) return null; if (g.blank) { var q = new RegExp(g.blank).exec(w); return q && q[0] ? { index: q.index, 0: q[0] } : null; }   /* no blank: the letters its label names ("short e", "ck") */
-      var t = String(g.tap || '').replace(/^(short|long)\s+/, '').split(/[\s,]+/).filter(function (x) { return /^[a-z]+$/.test(x) && w.indexOf(x) >= 0; })[0]; return t ? { index: w.indexOf(t), 0: t } : null; };
+      var vow = /^(short|long)\s/.test(String(g.tap || ''));   /* a lone letter is the key only for a vowel pile ("short e"), never the "a" of "a prefix that means ..." (WS5 review 2, 2026-12-21) */
+      var t = String(g.tap || '').replace(/^(short|long)\s+/, '').split(/[\s,]+/).filter(function (x) { return /^[a-z]+$/.test(x) && (vow || x.length > 1) && w.indexOf(x) >= 0; })[0]; return t ? { index: w.indexOf(t), 0: t } : null; };
     var GAPON = !/\/g[6-8]-words\//.test(location.pathname);   /* Levels 6-8 (roots and word parts) keep their own build act (seat WS6) */
     var ruleOf = function (w) { var g = G[gOf(w)], m = GAPON && keyOf(g, w); if (!m || m[0].length > 4) return null;
       var MAGIC = /^[aeiouy][^aeiouy]e$/; if (MAGIC.test(m[0])) return null;   /* magic e (o_e) is not one part: those words are spelled whole */
@@ -292,7 +297,8 @@
     };
     if (LEAN) {
       var L = [];
-      L.push({ id: 'hook', sec: 'warm', label: 'Today', run: function (sc) { PV.show(sc, STAGE.say(C.today || C.hook.title)); PV.next('Let\'s start'); } });
+      L.push({ id: 'hook', sec: 'warm', label: 'Today', run: function (sc) { PV.show(sc, STAGE.say(C.today || C.hook.title) + (C.todayPair && C.hook.pair ? '<div class="hpair">' + C.hook.pair.map(function (p, k) {   /* cfg.todayPair (WS6): the two pictures that show what the words mean */
+          return '<div class="hpc">' + (p.pic ? '<img src="' + p.pic + '" alt="' + p.alt + '">' : '') + '<p><span class="hpn">' + (k + 1) + '</span>' + p.text + '</p></div>'; }).join('<div class="hpvs" aria-hidden="true">⇄</div>') + '</div>' : '')); PV.next('Let\'s start'); } });
       L = L.concat(S.filter(function (x) { return /^review/.test(x.id); }).slice(0, 2));
       C.teach.forEach(function (t, i) { var g = G[groupOfTeach(t, i)];
         L.push({ id: 'teach' + (i + 1), sec: 'learn', label: 'Watch me', run: function (sc) { watch(sc, t); } });

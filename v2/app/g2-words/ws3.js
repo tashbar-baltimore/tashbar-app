@@ -11,6 +11,7 @@ WSU({
 "reteach": {"way": "take away the first sound, then put it back", "teach": [{"label": "grass", "title": "Say <em>grass</em> without the g.", "parts": ["g", "r", "a", "ss"], "notes": ["Without g it says rass.", "Put g back: g, r. Two sounds.", "a.", "ss."], "end": "You hear g and r: <b>grass</b>."}, {"label": "mask", "title": "Say <em>mask</em>. Hear the end.", "parts": ["m", "a", "s", "k"], "notes": ["m.", "a.", "s.", "k. s and k, side by side."], "end": "Two sounds at the end: <b>mask</b>."}]},
 "groups": [
 {
+"blank": "gr|cr|tr",
 "bin": "r-blend (gr, cr, tr)",
 "tap": "an r-blend",
 "words": [
@@ -20,6 +21,7 @@ WSU({
 ]
 },
 {
+"blank": "st|sk",
 "bin": "s-blend (st, sk)",
 "tap": "an s-blend",
 "words": [
@@ -29,6 +31,7 @@ WSU({
 ]
 },
 {
+"blank": "cl|pl|lk|lt",
 "bin": "l-blend (cl, pl, lk, lt)",
 "tap": "an l-blend",
 "words": [
@@ -180,7 +183,7 @@ WSU({
 "ss"
 ],
 "notes": [
-"g. Write <b>g</b>.",
+"Write <b>g</b>.",
 "r right after it. Write <b>r</b>. You hear both: a blend.",
 "Short a. Write <b>a</b>.",
 "s at the end. Grass has two: <b>ss</b>."
@@ -197,9 +200,9 @@ WSU({
 "k"
 ],
 "notes": [
-"m. Write <b>m</b>.",
+"Write <b>m</b>.",
 "Short a. Write <b>a</b>.",
-"s. Write <b>s</b>.",
+"Write <b>s</b>.",
 "k right after it. Write <b>k</b>. A blend at the end!"
 ],
 "end": "The blend sk is at the end: mask."
@@ -214,7 +217,7 @@ WSU({
 "ck"
 ],
 "notes": [
-"k r: a blend. Write <b>c</b>.",
+"You hear k and r. Write <b>c</b>.",
 "Write <b>r</b>.",
 "Short a. Write <b>a</b>.",
 "Short a, e, i, o or u, then k at the end? Write <b>ck</b>."

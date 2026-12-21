@@ -10,6 +10,7 @@ WSU({
 "reteach": {"way": "where the sound is", "teach": [{"label": "cry", "title": "Say <em>cry</em>. Long i at the end of a short word.", "parts": ["c", "r", "y"], "notes": ["c.", "r.", "y says long i."], "end": "<b>cry</b>."}, {"label": "light", "title": "Say <em>light</em>. Long i inside.", "parts": ["l", "igh", "t"], "notes": ["l.", "igh: three letters, long i.", "t."], "end": "<b>light</b>."}]},
 "groups": [
 {
+"blank": "igh",
 "bin": "igh (as in night)",
 "tap": "igh",
 "words": [
@@ -19,6 +20,7 @@ WSU({
 ]
 },
 {
+"blank": "y$",
 "bin": "y (as in my)",
 "tap": "y",
 "words": [
@@ -28,6 +30,7 @@ WSU({
 ]
 },
 {
+"blank": "ie|i",
 "bin": "i or ie",
 "tap": "i or ie",
 "words": [
@@ -179,11 +182,12 @@ WSU({
 "t"
 ],
 "notes": [
-"l. Write <b>l</b>.",
+"Write <b>l</b>.",
 "Long i, then t? Often <b>igh</b>.",
-"t. Write <b>t</b>."
+"Write <b>t</b>."
 ],
-"end": "The igh says long i: light."
+"end": "The igh says long i: light.",
+"we": {"w": "sight", "hint": "Like light: igh."}
 },
 {
 "label": "y at the end",
@@ -194,11 +198,12 @@ WSU({
 "y"
 ],
 "notes": [
-"d. Write <b>d</b>.",
-"r. Write <b>r</b>.",
+"Write <b>d</b>.",
+"Write <b>r</b>.",
 "Long i at the end? Often <b>y</b>."
 ],
-"end": "The y at the end often says long i: dry, my."
+"end": "The y at the end often says long i: dry, my.",
+"we": {"w": "cry", "hint": "Like dry: y at the end."}
 },
 {
 "label": "i alone",
@@ -210,12 +215,13 @@ WSU({
 "d"
 ],
 "notes": [
-"w. Write <b>w</b>.",
+"Write <b>w</b>.",
 "Long i before ld or nd? Just <b>i</b>.",
-"l. Write <b>l</b>.",
-"d. Write <b>d</b>."
+"Write <b>l</b>.",
+"Write <b>d</b>."
 ],
-"end": "Before ld or nd, i often says long i: wild, mind. (Not in wind, the air.)"
+"end": "Before ld or nd, i often says long i: wild, mind. Tie and lie have ie.",
+"we": {"w": "mind", "hint": "Like wild: just i."}
 }
 ],
 "who": {
@@ -293,7 +299,7 @@ WSU({
 "w": "light"
 },
 "done": {
-"say": "I can spell long i teams!",
+"say": "I can spell long i words!",
 "pic": "/pics/ws-bg-park.webp",
 "alt": "A sunny park bench with balloons",
 "home": "Ask someone to read you the 10 words. Spell each one."

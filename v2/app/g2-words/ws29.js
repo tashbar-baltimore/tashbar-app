@@ -7,7 +7,7 @@
    Engine: ws-unit.js. Code: WS.G2.U29. */
 WSU({
 "id": "g2-ws29",
-"skill": "I can spell long words with ai and ay.",
+"skill": "I can spell long ai and ay words.",
 "builds": "Unit 28: words that end in le; Unit 11: ai and ay",
 "scene": {"pic": "/pics/ws-u29-meadow.webp", "alt": "Naftali reaches for a floating blue balloon while friends fly a kite", "places": [{"x": 16, "y": 25, "w": 28, "h": 20}, {"x": 16, "y": 75, "w": 28, "h": 20}], "at": {"x": 52, "y": 11, "w": 28}, "grows": {"pieces": ["/pics/ws2-g-blossom.webp"], "size": 3, "n": 10, "at": [[6, 80, 0], [12, 86, 0], [18, 80, 0], [24, 88, 0], [30, 82, 0], [8, 92, 0], [16, 95, 0], [26, 94, 0], [36, 90, 0], [4, 72, 0]]}},
 "today": "Long words with ai and ay.",
@@ -186,8 +186,8 @@ WSU({
 "way"
 ],
 "notes": [
-"a. Open: say it fast.",
-"way. Long a at the end: <b>ay</b>."
+"You hear a. Open: say it fast.",
+"You hear way. Long a at the end: <b>ay</b>."
 ],
 "end": "Long a at the end? Most often ay: away."
 },
@@ -199,7 +199,7 @@ WSU({
 "plain"
 ],
 "notes": [
-"ex. Closed: short e.",
+"You hear ex. Closed: short e.",
 "plain. Long a inside: <b>ai</b>."
 ],
 "end": "Inside, it is often ai: explain."
@@ -212,8 +212,8 @@ WSU({
 "loon"
 ],
 "notes": [
-"bal. Closed: short a.",
-"loon. The oo team, as in moon."
+"You hear bal. Closed: short a.",
+"You hear loon. The oo team, as in moon."
 ],
 "end": "Keep the team in one part."
 }
@@ -293,7 +293,7 @@ WSU({
 "w": "enjoy"
 },
 "done": {
-"say": "I can spell long words with ai and ay!",
+"say": "I can spell long ai and ay words!",
 "pic": "/pics/ws-bg-park.webp",
 "alt": "A sunny park bench with balloons",
 "home": "Ask Ima or Abba to quiz you on the 10 words. Spell each one."

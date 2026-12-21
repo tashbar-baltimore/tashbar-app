@@ -215,9 +215,9 @@ WSU({
 "e"
 ],
 "notes": [
-"n. This time it is <b>kn</b>. We do not say the k.",
+"You hear n. This time it is <b>kn</b>. We do not say the k.",
 "Long i. Write <b>i</b>.",
-"f. Write <b>f</b>.",
+"Write <b>f</b>.",
 "Add a silent <b>e</b>."
 ],
 "end": "The kn says n: knife."
@@ -231,7 +231,7 @@ WSU({
 "mb"
 ],
 "notes": [
-"k. Write <b>c</b>.",
+"You hear k. Write <b>c</b>.",
 "Long o. Write <b>o</b>.",
 "m at the end. This time it is <b>mb</b>. We do not say the b."
 ],
@@ -247,12 +247,12 @@ WSU({
 "t"
 ],
 "notes": [
-"r. This time it is <b>wr</b>. We do not say the w.",
+"You hear r. This time it is <b>wr</b>. We do not say the w.",
 "Short i. Write <b>i</b>.",
-"s. Write <b>s</b>.",
-"t. Write <b>t</b>."
+"Write <b>s</b>.",
+"Write <b>t</b>."
 ],
-"end": "The wr says r: wrist."
+"end": "The wr says r: wrist. In gnat and sign, gn says n. In scene and scent, sc says s."
 }
 ],
 "who": {

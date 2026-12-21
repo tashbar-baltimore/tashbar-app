@@ -12,29 +12,30 @@ scene: { pic: '/pics/ws6-sc-letters.webp', alt: 'The letters board: five blank s
 cast: [ { name: 'Benny', pic: '/pics/ws6-cast-benny.webp' } ],
 shufPicks: true,
 guide: '/pics/guide-m68-gavriel-talk.webp',
+todayPair: true,
 id: 'g7-ws9', skill: 'I can choose affect or effect, accept or except.', builds: 'Unit 8: the quiet vowel', teams: 'ff|cc|ct|pt',
-say: { affect: 'affect: an action, to change', affected: 'affected: changed', accept: 'accept: an action, to take', accepted: 'accepted: took',
+say: { affect: 'affect: an action, to change', affects: 'affects: changes', accept: 'accept: an action, to take', accepted: 'accepted: took',
  effect: 'effect: a thing, the result', effects: 'effects: results', acceptance: 'acceptance: taking it', exception: 'exception: one that is left out',
  effective: 'effective: it works well', acceptable: 'acceptable: good enough', exceptional: 'exceptional: very special', unaffected: 'unaffected: not changed',
  except: 'except: but not', athletic: 'athletic: athlete', criminal: 'criminal: crime', memory: 'memory: memorial', popular: 'popular: popularity' },
 groups: [
- { bin: 'actions', tap: 'an action', tapSay: 'Tap the action words.', words: ['affect', 'affected', 'accept', 'accepted'] },
+ { bin: 'actions', tap: 'an action', tapSay: 'Tap the action words.', words: ['affect', 'affects', 'accept', 'accepted'] },
  { bin: 'things', tap: 'a thing', tapSay: 'Tap the words for things.', words: ['effect', 'effects', 'acceptance', 'exception'] },
- { bin: 'describing words', tap: 'a describing word', tapSay: 'Tap the describing words.', words: ['effective', 'acceptable', 'exceptional', 'unaffected'] }
+ { bin: 'describing', tap: 'a describing word', tapSay: 'Tap the describing words.', words: ['effective', 'acceptable', 'exceptional', 'unaffected'] }
 ],
 SENT: {
- affect: 'Rain will ___ our trip.', affected: 'The cold ___ his voice.', accept: 'Please ___ this gift.', accepted: 'He ___ the job and started Monday.',
+ affect: 'Rain will ___ our trip.', affects: 'The cold ___ his voice.', accept: 'Please ___ this gift.', accepted: 'He ___ the job and started Monday.',
  effect: 'The medicine had a good ___.', effects: 'The storm had many bad ___.', acceptance: 'He got a letter of ___.', exception: 'Everyone came, with one ___.',
  effective: 'Soap is ___ on dirt.', acceptable: 'Is it ___ to come late? No.', exceptional: 'His reading is the best in the class. It is ___.', unaffected: 'Our street stayed dry and ___.',
  except: 'Everyone came ___ Moshe.'
 },
 CLUE: { effect: 'the result of something', accept: 'to take what is given', exception: 'one that is left out', effective: 'it works well', exceptional: 'very special', unaffected: 'not changed at all' },
-RHY: [ ['fact', ['act', 'pact'], ['fat', 'effect']], ['kept', ['slept', 'swept'], ['kit', 'cap']], ['nation', ['station', 'vacation'], ['nature', 'exception']] ],
+RHY: [ ['accept', ['except', 'intercept'], ['affect', 'effect']], ['effect', ['affect', 'collect'], ['accept', 'except']], ['except', ['accept', 'intercept'], ['expect', 'effect']] ],
 warm: [ ['athletic', 'Moshe is fast and athletic.'], ['criminal', 'The police caught the criminal.'] ],
 review: [ ['memory', 'I have a good memory of that trip.'], ['popular', 'Soccer is a popular game.'] ],
 heart: [ ['except', 'Everyone came except Moshe.'] ],
 cue: { affect: 'to change something', effect: 'the result', accept: 'to take it', except: 'but not', acceptable: 'good enough', unaffected: 'not changed' },
-sortSay: 'Sort by what each word does.', sortHint: 'Action, thing or describing word?',
+sortSay: 'Action, thing or describing word?', sortHint: 'Affect is an action. Effect is a thing.',
 hook: { label: 'After the rain', title: 'Affect or effect?', pic: '/pics/ws6-sc-letters.webp', alt: 'The letters board: five blank sheets on a cork board and a letter box',
  pair: [ { text: 'A storm can <b>affect</b> our day.', pic: '/pics/lightning.webp', alt: 'Lightning flashes from a dark cloud' },
          { text: 'A rainbow is an <b>effect</b> of rain.', pic: '/pics/rainbow-over-field.webp', alt: 'A rainbow over a green field' } ] },
@@ -43,7 +44,7 @@ hookb: { kind: 'pick', say: 'Which word fits?', show: '<p class="spsent">The med
 teach: [
  { label: 'affect', title: 'Watch me use <em>affect</em>.', parts: ['a', 'ffect'], notes: ['<b>A</b> for action.', 'Affect means to change.'], end: 'Rain will affect our trip.' },
  { label: 'effect', title: 'Now <em>effect</em>.', parts: ['e', 'ffect'], notes: ['<b>E</b> for end result.', 'An effect is a thing.'], end: 'The rain had an effect.' },
- { label: 'accept', title: 'Now <em>accept</em> and <em>except</em>.', parts: ['acc', 'ept'], notes: ['Accept means to take.', 'Except means but not.'], end: 'I accept all the gifts, except one.' }
+ { label: 'accept', title: 'Now <em>accept</em> and <em>except</em>.', parts: ['acc', 'ept'], notes: ['Accept means to take.', 'Except means but not.'], end: 'I accept all the gifts, except one.', we: { w: 'except', hint: 'But not: except.' } }
 ],
 who: { kind: 'who', say: 'Which word fits? Who’s right?', show: '<p class="spsent">Everyone came ___ Moshe.</p>',
  opts: [ { name: 'Yoni', pic: '/pics/ws6-cast-yoni.webp', say: 'accept' }, { name: 'Gavriel', pic: '/pics/ws6-cast-gavriel.webp', say: 'except' } ], right: 1, c: 'exsept',

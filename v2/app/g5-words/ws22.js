@@ -6,7 +6,7 @@ WSU({
 id: 'g5-ws22', skill: 'I can choose the right homophone.', builds: 'Level 4 Unit 27: homophones', teams: 'ee|ui|ay|ey|ai|ie|ou|er|or|ar|ll',
 scene: { pic: '/pics/ws5-u22-seaside.webp', alt: 'Yehuda and Avrumi walk through a seaside town with a pier, a manor, a train and a sweet shop, each with a blank tag',
  /* the piles sit on the blank signs in the picture (one per group); he spells each word on the sign at `at`; a piece is added with each first-try right answer */
- places: [{ x: 19, y: 60, w: 18, h: 14 }, { x: 33, y: 40, w: 18, h: 14 }, { x: 86, y: 74, w: 18, h: 14 }],
+ places: [{ x: 14, y: 44, w: 18, h: 14 }, { x: 74, y: 28, w: 18, h: 14 }, { x: 86, y: 74, w: 18, h: 14 }],
  at: { x: 58, y: 12, w: 52 },
  grows: { pieces: ['/pics/ws5-u22-gull.webp'], size: 5, n: 8, path: [[8,30], [45,22], -4] } },
 say: { sweet: 'sweet: a taste, like sugar', suite: 'suite: a set of rooms (ui says “wee”)', pray: 'pray: talk to Hashem', prey: 'prey: an animal that is hunted', poll: 'poll: a vote (two l’s)', pole: 'pole: a long stick (o, silent e)', waste: 'waste: to use up for nothing', waist: 'waist: the middle of your body (ai)',
@@ -14,9 +14,9 @@ say: { sweet: 'sweet: a taste, like sugar', suite: 'suite: a set of rooms (ui sa
  presence: 'pres · ence: being there', presents: 'pres · ents: gifts', council: 'coun · cil: a group that decides', counsel: 'coun · sel: advice', stationery: 'sta · tion · er · y: paper (e for envelope)', stationary: 'sta · tion · ar · y: not moving (a for stay)',
  eruption: 'erupt + ion', forgetful: 'forget + ful', allergic: 'al · ler · gic', kernel: 'ker · nel: a seed of corn', colonel: 'col · o · nel: an army officer (Says kernel!)' },
 groups: [
- { bin: 'a person, animal or group', tap: 'a person, an animal or a group of people', tapSay: 'Tap words for a person, animal or group.', words: ['prey', 'peer', 'council'] },
- { bin: 'you can touch it', tap: 'a thing or place you can touch', tapSay: 'Tap words for things you can touch.', words: ['suite', 'pole', 'waist', 'manor', 'pier', 'currant', 'presents', 'stationery'] },
- { bin: 'you can’t touch it', tap: 'something you can’t touch', tapSay: 'Tap words for things you can’t touch.', words: ['pray', 'waste', 'manner', 'presence', 'counsel', 'poll', 'sweet', 'stationary'] }
+ { bin: 'people or an animal', tap: 'people or an animal', tapSay: 'Tap words for people or an animal.', words: ['prey', 'peer', 'council'] },
+ { bin: 'a thing or place', tap: 'a thing or a place', tapSay: 'Tap words for a thing or place.', words: ['suite', 'pole', 'waist', 'manor', 'pier', 'currant', 'presents', 'stationery'] },
+ { bin: 'not a thing', tap: 'not a thing (what you do, how it is)', tapSay: 'Tap words that are not a thing.', words: ['pray', 'waste', 'manner', 'presence', 'counsel', 'poll', 'sweet', 'stationary'] }
 ],
 SENT: {
  sweet: 'The cake tasted very ___.', suite: 'The family stayed in a hotel ___.', pray: 'We ___ three times a day.', prey: 'The owl swooped down on its ___.', poll: 'The class took a ___ to pick a trip.', pole: 'The flag waved on a tall ___.', waste: 'Don’t ___ food.', waist: 'He tied a belt around his ___.',
@@ -28,7 +28,7 @@ RHY: [ ['pole', ['goal', 'hole'], ['pale', 'pier']], ['peer', ['steer', 'cheer']
 warm: [ ['eruption', 'The volcano had an eruption.'], ['forgetful', 'Zeidy is forgetful.'] ],
 review: [ ['allergic', 'He is allergic to nuts.'], ['kernel', 'A corn kernel popped.'] ],
 heart: [ ['colonel', 'The colonel led the army.'] ],
-cue: { peer: 'a boy your age', prey: 'an animal that is hunted', waste: 'to use up for nothing', presents: 'gifts', counsel: 'advice', poll: 'to ask many people' },
+cue: { peer: 'a boy your age', prey: 'an animal that is hunted', council: 'a group that leads a town', suite: 'a set of rooms', pole: 'a long stick', waist: 'the middle of your body', manor: 'a big house', pier: 'a dock at the sea', currant: 'a small dried fruit', presents: 'gifts', stationery: 'paper and envelopes', pray: 'to daven', waste: 'to use up for nothing', manner: 'the way you act', presence: 'being there', counsel: 'advice', poll: 'to ask many people', sweet: 'tastes like sugar', stationary: 'not moving' },
 sortSay: 'Sort by what each word means.', sortHint: 'Think of its meaning. The spelling tells you which one.',
 hook: { label: 'The bakery', title: 'Same sound, two words.', pic: '/pics/bakery-bread-shelves.webp', alt: 'Shelves of fresh bread and cakes in a bakery',
  pair: [ { text: 'The cake tastes <b>sweet</b>.' },

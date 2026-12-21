@@ -11,6 +11,7 @@ scene: { pic: '/pics/ws6-sc-print.webp', alt: 'The print room: a type case, a pr
 cast: [ { name: 'Eli', pic: '/pics/ws6-cast-eli.webp' } ],
 shufPicks: true,
 guide: '/pics/guide-m68-gavriel-talk.webp',
+todayPair: true,
 id: 'g7-ws13', skill: 'I can spell words where ad becomes acc, app, att.', builds: 'Unit 12: tion, sion and cian', teams: 'cc|pp|tt',
 say: { account: 'ac + count: double c', accurate: 'ac + cu + rate: double c', accompany: 'ac + com + pa + ny: double c', accuse: 'ac + cuse: double c',
  appear: 'ap + pear: double p', approve: 'ap + prove: double p', applause: 'ap + plause: double p', appoint: 'ap + point: double p',

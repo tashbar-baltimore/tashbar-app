@@ -56,9 +56,9 @@ WSU({
 "fare": "for the bus",
 "bear": "big and brown",
 "there": "not here",
-"where": "what spot?",
+"where": "Where is it?",
 "stare": "look and look",
-"hair": "on top of you"
+"hair": "on your head"
 },
 "SENT": {
 "dare": "Do you ___ to go first?",
@@ -205,7 +205,7 @@ WSU({
 "air"
 ],
 "notes": [
-"ch. Write <b>ch</b>.",
+"Write <b>ch</b>.",
 "The sound in air. In chair it is <b>air</b>."
 ],
 "end": "Chair: ch · air."
@@ -219,8 +219,8 @@ WSU({
 "are"
 ],
 "notes": [
-"s. Write <b>s</b>.",
-"t. Write <b>t</b>.",
+"Write <b>s</b>.",
+"Write <b>t</b>.",
 "The sound in air, at the end. In stare it is <b>are</b>. The e is silent."
 ],
 "end": "Stare ends with are."
@@ -233,10 +233,10 @@ WSU({
 "ear"
 ],
 "notes": [
-"b. Write <b>b</b>.",
+"Write <b>b</b>.",
 "The sound in air. In bear it is <b>ear</b>."
 ],
-"end": "Bear has ear, like pear."
+"end": "Bear has ear, like pear. Where and there have ere."
 }
 ],
 "who": {

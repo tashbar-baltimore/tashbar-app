@@ -1,0 +1,503 @@
+{
+ "rounds": [
+  {
+   "reviewer": "fresh reviewer (did not write these lessons)",
+   "date": "2026-12-21",
+   "build": "0c074b417 (branch claude/charming-tesla-0uh6a0)",
+   "method": "Read yard2.js (Y2.show, showCarts, add, sub, up, trio, demo), add1.js, sub1.js, add2.js, add3.js, docs/TEACH-PRACTICE-DEEPEN.md 1b, and The Builders' Yard levels D1, D2, D5, D6 in v2/app/games/yard/bank.js (and the 'hop' handling in game.js). Worked every question kind over its whole random range by brute force in node: answers, every oops decoy (add1 a+b+10 and a-b vs a+b-10; sub1 a+b and a-b-10 vs (A-B)10+ob-oa; add2 k=floor(d/10) and the two other decoys over every ten() draw; add3 trio uniqueness over all 1,664 trios and both decoys). Counted the game items outside the lesson range (D1 38 of 139 over 89, 7 equal 100; D2 6 start at 100). Counted words in every instruction sentence. Checked tags (no totals) in practice and check. Robot: G2SHOTS=rv5 G2FAILB=1 G2ONLY=add1,sub1,add2,add3 one.js: all four reach Done at 1366 and at 390 with misses, FAILS 0; looked at 390 Together, practice, check (oops and story), the miss list and reteach, Done. mistakes.js on the four: 0 found.",
+   "lessons": {
+    "g2-math/add1": {
+     "scores": {
+      "1 skill stated": 5,
+      "2 builds on": 5,
+      "3 proven order": 5,
+      "4 every tap thinks": 4,
+      "5 words a weak reader gets": 4,
+      "6 How to do it": 4,
+      "7 right answers": 5,
+      "8 pictures": 4,
+      "9 frum, warm, kosher": 5,
+      "feel": 4,
+      "pair": 4,
+      "words": 4,
+      "math": 5,
+      "pictures": 4
+     },
+     "lowest score": 4,
+     "wrongAnswers": 0,
+     "proofCheck": [
+      {
+       "q": "answers right for every draw (pair(): a 12-68, b 11 to 89-a, plain and trade; story; warm-up a+10 for a 21-79; reteach mat)",
+       "yes": true
+      },
+      {
+       "q": "any oops decoy that could also be true ('added b and 10 more' = a+b+10, 'took b away' = a-b; neither is ever a+b-10; brute force over all 1,000+ trade pairs)",
+       "yes": false
+      },
+      {
+       "q": "answer readable off the screen in practice or check (no tags: he counts stacks and stones; tags only in Watch me and Together)",
+       "yes": false
+      },
+      {
+       "q": "each way (no new stack, a new stack) has its own Watch me and Together",
+       "yes": true
+      },
+      {
+       "q": "every instruction sentence 8 words or fewer",
+       "yes": true
+      },
+      {
+       "q": "'boy' on any screen",
+       "yes": false
+      }
+     ],
+     "why": "Bringing the cart's stacks to the yard's stacks and the stones to the stones, then pressing 'Make a stack of 10' when 13 stones glow, is the regrouping itself; the student types what he sees (6 stacks, 3 stones). Watch me and Together for both ways, a short try of 6, a check whose oops (38 + 25 = 53, he lost the new stack) is the usual mistake; reteach on the place-value mat. All answers right. Pair 4: The Builders' Yard D1 goes to sums of 90-100 (38 of 139 items over 89, 7 make exactly 100, i.e. 10 beams) and calls a ten a 'beam' and a one a 'block', while the lesson stops at 89 and says stack/stone. Words 4: reteach hint says 'Put 1 trays and 5 ones.' whenever b is in the teens; Done says '2-digit', a word the lesson does not teach. Scene game-e5-quarry and stone texture game-tex-dressed-stone, both library art; stacks and stones are code boxes filled with the library texture and read clearly as stone; the cart is a labelled area behind a dashed line, not a drawn cart. Nothing is ordered: the yard2.js header says 'Order L23-YARD for a stack and a cart piece' but no L23-YARD order is in docs/art-orders or the catalog (stale comment).",
+     "mustFix": [],
+     "shouldFix": [
+      "reteach hint: 'Put ' + t + ' trays' gives 'Put 1 trays' (b 11-19); use 'tray' for 1.",
+      "Let one story or level-3 item reach 90-99, and say once (Today or the last Watch me line) that 10 stacks make 100, since D1 has sums to 100.",
+      "Tell the student once that the game calls a stack a 'beam' and a stone a 'block' (or use the game's words), so the pair reads as the same skill.",
+      "Done line: 'You can add 2-digit numbers!' -> 'You can add big numbers!' (or teach 'digit').",
+      "Shared (G4, not this lesson): the check-result title 'What slipped:' is a figure of speech under the plain-words rule; 'What was wrong:' says it."
+     ],
+     "verdict": "pass (feel 4, pair 4, lowest 4; 0 wrong answers)."
+    },
+    "g2-math/sub1": {
+     "scores": {
+      "1 skill stated": 5,
+      "2 builds on": 5,
+      "3 proven order": 5,
+      "4 every tap thinks": 4,
+      "5 words a weak reader gets": 4,
+      "6 How to do it": 4,
+      "7 right answers": 5,
+      "8 pictures": 4,
+      "9 frum, warm, kosher": 5,
+      "feel": 4,
+      "pair": 4,
+      "words": 4,
+      "math": 5,
+      "pictures": 4
+     },
+     "lowest score": 4,
+     "wrongAnswers": 0,
+     "proofCheck": [
+      {
+       "q": "answers right for every draw (pair(): a 31-98, b 11 to a-10, ones never equal; break and no break; story; warm-up a-10; reteach tens then ones)",
+       "yes": true
+      },
+      {
+       "q": "any oops decoy that could also be true (bad = a-b+2(ob-oa) is never a+b nor a-b-10, never negative; brute force over every break pair)",
+       "yes": false
+      },
+      {
+       "q": "answer readable off the screen in practice or check (no tags; run line shows only 'On the cart: n', which is b, not the answer)",
+       "yes": false
+      },
+      {
+       "q": "each way (no stack to open, open a stack) has its own Watch me and Together",
+       "yes": true
+      },
+      {
+       "q": "every instruction sentence 8 words or fewer",
+       "yes": true
+      },
+      {
+       "q": "'boy' on any screen",
+       "yes": false
+      }
+     ],
+     "why": "Loading stacks and stones onto the cart and pressing 'Open a stack' when there are too few stones is the take-away and the regrouping; Done checks the cart holds exactly b, then he counts what is left. Both ways taught and done together; check oops (52 - 27 = 35, he did 7 - 2) is the usual mistake and its decoys are always false. Pair 4: D2 has 6 items that start at 100 (open a hundred into 10 stacks) that the lesson never shows; otherwise the same skill. Words 4: the 'why' lines end 'Stacks: 4 - 2.' with no result before the answer. Feel 4: there is no way to take a stone back off the cart, so one extra tap is a wrong answer ('The cart has 28, not 27'). Scene game-e5-quarry and stone texture game-tex-dressed-stone, both library art; stacks and stones are code boxes filled with the library texture and read clearly as stone; the cart is a labelled area behind a dashed line, not a drawn cart. Nothing is ordered: the yard2.js header says 'Order L23-YARD for a stack and a cart piece' but no L23-YARD order is in docs/art-orders or the catalog (stale comment).",
+     "mustFix": [],
+     "shouldFix": [
+      "why(): finish the stacks sentence: 'Stacks: 4 − 2 = 2.' (both branches).",
+      "Let the student tap the cart to put a stone or stack back before Done (no undo now: one extra tap is a miss).",
+      "Show 100 - b once (10 stacks, open one) or say that 10 stacks are 100, since D2 has 100 - 11, 100 - 24 ... (6 items).",
+      "Game names: stack = beam, stone = block (as add1).",
+      "Done line '2-digit' as add1."
+     ],
+     "verdict": "pass (feel 4, pair 4, lowest 4; 0 wrong answers)."
+    },
+    "g2-math/add2": {
+     "scores": {
+      "1 skill stated": 5,
+      "2 builds on": 5,
+      "3 proven order": 5,
+      "4 every tap thinks": 4,
+      "5 words a weak reader gets": 3,
+      "6 How to do it": 4,
+      "7 right answers": 5,
+      "8 pictures": 4,
+      "9 frum, warm, kosher": 5,
+      "feel": 4,
+      "pair": 5,
+      "words": 3,
+      "math": 5,
+      "pictures": 4
+     },
+     "lowest score": 3,
+     "wrongAnswers": 0,
+     "proofCheck": [
+      {
+       "q": "answers right for every draw (ten(): a 21-68 not a ten, s the next ten + 10-30, s <= 90; any(): a 21-64, s a+15 to 96, no tens, ones differ; story; warm-up to the next ten; reteach s - a on the cart)",
+       "yes": true
+      },
+      {
+       "q": "any oops decoy that could also be true ('He put k+1 stacks, not k' is right with k = floor(d/10) for every ten() draw; 'took a away from s' gives d, not d+10; 'added a and s' > d+10)",
+       "yes": false
+      },
+      {
+       "q": "answer readable off the screen in practice or check (yard tag shows the total s, not the part added; 'Added: n' only in Together)",
+       "yes": false
+      },
+      {
+       "q": "each way (to a ten, to any number) has its own Watch me and Together",
+       "yes": true
+      },
+      {
+       "q": "every instruction sentence 8 words or fewer",
+       "yes": true
+      },
+      {
+       "q": "every control does what its label says",
+       "yes": false
+      },
+      {
+       "q": "'boy' on any screen",
+       "yes": false
+      }
+     ],
+     "why": "Filling the yard from a to s with + 1 and + 10 is counting up, and the game D5 is the same act on the same ranges (pair 5). Watch me and Together for both ways; oops (one stack too many) is the usual mistake and the decoys are false. Two problems. (1) The '− 1' button takes away a whole stack when no single stones were added (yard2.js Y2.up: else if (add[0]) { add[0]--; Y[0]--; }), e.g. 47 + 10 + 10 + 10 + 10 = 87, '− 1' gives 77: the picture and the label disagree. (2) After Done the yard shows only s; the stones he added look like the ones that were there, so 'How many did you add?' is answered from memory, not from the picture (feel stays 4 because the count-up act is real and the Together shows 'Added: n'). Words 3: the oops line 'Avi says 38 + ? = 70 is 42.' is hard for a weak reader (the screen already shows '38 + 42 = 70 ?'). Scene game-e5-quarry and stone texture game-tex-dressed-stone, both library art; stacks and stones are code boxes filled with the library texture and read clearly as stone; the cart is a labelled area behind a dashed line, not a drawn cart. Nothing is ordered: the yard2.js header says 'Order L23-YARD for a stack and a cart piece' but no L23-YARD order is in docs/art-orders or the catalog (stale comment).",
+     "mustFix": [
+      "yard2.js Y2.up: '− 1' must take away 1 stone only (open a stack when there are no loose stones), never a whole stack; if a way back from too many tens is wanted, add a '− 10' button.",
+      "add2.js oops say: 'Avi says ' + a + ' + ? = ' + s + ' is ' + (d+10) + '.' -> 'Avi says ' + a + ' + ' + (d+10) + ' = ' + s + '. What went wrong?'"
+     ],
+     "shouldFix": [
+      "Mark the stones he adds (another shade, or the added ones sit apart) so the part he adds is in the picture when he types it.",
+      "Decoy 'He took a away from s stones.' describes the right way (s − a, taught in the reteach); a false wrong-way decoy such as 'He put ' + (k+1) + ' stones, not ...' or 'He counted from ' + s + '.' would be cleaner.",
+      "Reteach line 'a + ? = s is s − a.' -> 'a + ? = s. Take a from s.'"
+     ],
+     "verdict": "pass after the 2 mustFix (feel 4, pair 5, lowest 3 words; 0 wrong answers; the '− 1' control is a picture/label bug, not a wrong answer)."
+    },
+    "g2-math/add3": {
+     "scores": {
+      "1 skill stated": 5,
+      "2 builds on": 5,
+      "3 proven order": 5,
+      "4 every tap thinks": 5,
+      "5 words a weak reader gets": 3,
+      "6 How to do it": 4,
+      "7 right answers": 5,
+      "8 pictures": 4,
+      "9 frum, warm, kosher": 5,
+      "feel": 4,
+      "pair": 5,
+      "words": 3,
+      "math": 5,
+      "pictures": 4
+     },
+     "lowest score": 3,
+     "wrongAnswers": 0,
+     "proofCheck": [
+      {
+       "q": "answers right for every draw (trio(): u 1-9, x and y make a ten in the ones, z makes no ten with either, sum <= 99; side and apart orders; story; warm-up u + ? = 10; reteach pair then last)",
+       "yes": true
+      },
+      {
+       "q": "exactly one pair makes a ten in every draw (1,664 trios checked)",
+       "yes": true
+      },
+      {
+       "q": "any oops decoy that could also be true ('took z away from the rest' and 'added z two times' never give the sum of the other two)",
+       "yes": false
+      },
+      {
+       "q": "answer readable off the screen in practice or check (no tags)",
+       "yes": false
+      },
+      {
+       "q": "each way (the ten side by side, the ten apart) has its own Watch me and Together",
+       "yes": true
+      },
+      {
+       "q": "every instruction sentence 8 words or fewer",
+       "yes": true
+      },
+      {
+       "q": "'boy' on any screen",
+       "yes": false
+      }
+     ],
+     "why": "The best act of the four: he looks at three carts, taps the two whose stones make 10 (a wrong pair says 'Those stones do not make 10. Try another cart.'), packs the new stack, then brings the last cart. The tap is the thinking. Both ways taught and done together; game D6 uses the same trio rule (pair 5). Words 3: the reteach opens 'Let's do it another way: 2, then 1!', which a weak reader cannot follow. At 390 the stones in three carts are about 6-7 px; 4 and 5 stones are hard to tell apart on a phone (pictures 4). Warm-up has no picture. Scene game-e5-quarry and stone texture game-tex-dressed-stone, both library art; stacks and stones are code boxes filled with the library texture and read clearly as stone; the cart is a labelled area behind a dashed line, not a drawn cart. Nothing is ordered: the yard2.js header says 'Order L23-YARD for a stack and a cart piece' but no L23-YARD order is in docs/art-orders or the catalog (stale comment).",
+     "mustFix": [
+      "add3.js reteach title: 'another way: 2, then 1!' -> 'Let\\'s do it another way. Add 2 numbers. Then the last one.'"
+     ],
+     "shouldFix": [
+      "Give the carts more room at 390 (or a bigger stone) so 4 vs 5 loose stones can be told apart.",
+      "Warm-up u + ? = 10: show u stones in the yard (keepDraw), as the other three lessons do.",
+      "Game names: stack = beam, stone = block (as add1)."
+     ],
+     "verdict": "pass after the 1 mustFix (feel 4, pair 5, lowest 3 words; 0 wrong answers)."
+    }
+   }
+  },
+  {
+   "reviewer": "fresh reviewer (did not write these lessons)",
+   "date": "2026-12-21",
+   "build": "cedc55cbd (branch claude/charming-tesla-0uh6a0); working tree also had another seat's uncommitted pv1/yard2 Y2.build and Y2.cmp, which no lesson here uses",
+   "method": "Read yard2.js (mat, add3, sub3, story, up), add4.js, sub2.js, word1.js, word2.js, the add2/add3 lines named in round 1, docs/TEACH-PRACTICE-DEEPEN.md 1b, and The Builders' Yard D3, D4, W1, W2 in v2/app/games/yard/bank.js with their story lines in help.js. Brute force in node: add4 oops decoys (a-b, a+b+100) against a+b-100 over every kind-2 pair: never equal; sub2 oops decoys (a+b, a-b-100) against the per-bin bad answer over every across-zero pair: never equal; sub2 pair(2) edge draws (a = 200..207): never a 2-digit answer; word1/word2 oops decoys (a-b-10, a-b+10) against a+b: never equal; D3 146 items, all need a trade, 96 need two; D4 305 items, 86 need no trade, 25 across a zero, 45 have a 2-digit number taken away. Worked Y2.story by hand for all 4 kinds at both sizes. Robot: G2SHOTS=rv6 G2FAILB=1 G2ONLY=add4,sub2,word1,word2,add2,add3 one.js: all six reach Done at 1366 and at 390 with misses (500 screens); looked at 390 practice, Together, Watch me, check (oops, story choice), reteach.",
+   "confirmRound1": {
+    "Y2.up '− 1' and '− 10'": {
+     "fixed": true,
+     "how": "y2b takes one stone (add[1]--, opens a stack when the yard has 0 loose stones: Y[0]--, Y[1]=9); a new y2bt '− 10' takes one stack (add[0]--, Y[0]--); each shows only when he has added that kind."
+    },
+    "add2 oops line": {
+     "fixed": true,
+     "how": "add2.js line 27: nm + ' says ' + a + ' + ' + (d + 10) + ' = ' + s + '. What went wrong?'"
+    },
+    "add3 reteach": {
+     "fixed": true,
+     "how": "add3.js line 68: \"Let's do it another way.\" then 'Add 2 numbers. Then the last one.'"
+    }
+   },
+   "lessons": {
+    "g2-math/add4": {
+     "scores": {
+      "1 skill stated": 5,
+      "2 builds on": 5,
+      "3 proven order": 5,
+      "4 every tap thinks": 4,
+      "5 words a weak reader gets": 4,
+      "6 How to do it": 4,
+      "7 right answers": 5,
+      "8 pictures": 4,
+      "9 frum, warm, kosher": 5,
+      "feel": 4,
+      "pair": 5,
+      "words": 4,
+      "math": 5,
+      "pictures": 4
+     },
+     "lowest score": 4,
+     "wrongAnswers": 0,
+     "proofCheck": [
+      {
+       "q": "answers right for every draw (pair(1|2): a 112-689, b 111 to 899-a, no 0 ones; story; warm-up h blocks + 11-14 stacks; reteach H + T + O)",
+       "yes": true
+      },
+      {
+       "q": "any oops decoy that could also be true (a-b, a+b+100 vs a+b-100; brute force)",
+       "yes": false
+      },
+      {
+       "q": "answer readable off the screen in practice or check (tags only in Watch me and Together)",
+       "yes": false
+      },
+      {
+       "q": "each way (a new stack; a new stack and a new block) has its own Watch me and Together",
+       "yes": true
+      },
+      {
+       "q": "every instruction sentence 8 words or fewer",
+       "yes": true
+      },
+      {
+       "q": "'boy' on any screen",
+       "yes": false
+      }
+     ],
+     "why": "Tapping a cart bin brings its pieces over; 14 stones glow and he must press 'Make a stack of 10', 13 stacks and he must press 'Make a block of 100', then reads the bins and types the sum: the regrouping is in his hands, though a bin comes over whole (3 taps, then the trades), so the thinking is in the trades and the reading, not in the bringing. Watch me and Together for both ways, a short try of 6, a check whose oops (456 + 278 = 634, he lost the block) is the usual mistake with decoys never true; reteach adds hundreds, tens and ones as 3 short sums on the mat. Pair 5: D3 is 3-digit + 3-digit, every item needs a trade, 2 in 3 need two. Words 4: reteach says 'Hundreds, tens, ones.' and 'part by part!' while the lesson says blocks, stacks, stones.",
+     "mustFix": [],
+     "shouldFix": [
+      "reteach: 'Let\\'s do it another way: part by part!' + 'Hundreds, tens, ones.' -> \"Let's do it another way.\" + 'Blocks, then stacks, then stones.' (the lesson's own words)."
+     ],
+     "verdict": "pass (feel 4, pair 5, lowest 4; 0 wrong answers)."
+    },
+    "g2-math/sub2": {
+     "scores": {
+      "1 skill stated": 5,
+      "2 builds on": 5,
+      "3 proven order": 5,
+      "4 every tap thinks": 4,
+      "5 words a weak reader gets": 4,
+      "6 How to do it": 4,
+      "7 right answers": 5,
+      "8 pictures": 4,
+      "9 frum, warm, kosher": 5,
+      "feel": 4,
+      "pair": 4,
+      "words": 4,
+      "math": 5,
+      "pictures": 4
+     },
+     "lowest score": 4,
+     "wrongAnswers": 0,
+     "proofCheck": [
+      {
+       "q": "answers right for every draw (pair(1) open a stack; pair(2) a has 0 stacks, ones too few: across a zero; answers 100+; story; warm-up within 100; reteach count up)",
+       "yes": true
+      },
+      {
+       "q": "any oops decoy that could also be true (a+b, a-b-100 vs the per-bin bad answer; brute force over every across-zero pair)",
+       "yes": false
+      },
+      {
+       "q": "answer readable off the screen in practice or check (run line shows only 'On the cart: n')",
+       "yes": false
+      },
+      {
+       "q": "each way (open a stack; across a zero) has its own Watch me and Together",
+       "yes": true
+      },
+      {
+       "q": "every instruction sentence 8 words or fewer",
+       "yes": true
+      },
+      {
+       "q": "'boy' on any screen",
+       "yes": false
+      }
+     ],
+     "why": "He loads the cart one piece at a time from the yard bins and presses 'Open a block' / 'Open a stack' when a bin is empty ('No stones. Open a stack.'), Done checks the cart holds exactly b, then he counts what is left: across a zero is done with his hands (403: open a block, then a stack). Watch me 403 − 157 shows each step on the mat and matches the lines. Check oops (706 − 128 = 622: 'He did 8 − 6 in the stones') is the real mistake; decoys never true. Pair 4: D4 is the same skill, but 86 of 305 items need no trade, 45 take away a 2-digit number and only 25 (8%) are across a zero, the lesson's deepen. Words 4: the story says 'He sends 157.' (sends where?) while the why says 'went away'. Feel 4: a 3-digit take-away is up to ~20 single taps; each is a piece he counts, so it is not empty tapping, but it is long.",
+     "mustFix": [],
+     "shouldFix": [
+      "story: 'He sends ' + b + '.' -> 'He sends ' + b + ' away.' (also word1/word2 kind 1).",
+      "D4 (game): raise the across-a-zero share (8% now) so the game climbs to the lesson's deepen."
+     ],
+     "verdict": "pass (feel 4, pair 4, lowest 4; 0 wrong answers)."
+    },
+    "g2-math/word1": {
+     "scores": {
+      "1 skill stated": 5,
+      "2 builds on": 5,
+      "3 proven order": 5,
+      "4 every tap thinks": 4,
+      "5 words a weak reader gets": 2,
+      "6 How to do it": 4,
+      "7 right answers": 1,
+      "8 pictures": 3,
+      "9 frum, warm, kosher": 5,
+      "feel": 3,
+      "pair": 4,
+      "words": 2,
+      "math": 1,
+      "pictures": 3
+     },
+     "lowest score": 1,
+     "wrongAnswers": 1,
+     "proofCheck": [
+      {
+       "q": "Y2.story kind 0 (more came): + Add right, − wrong; add in the yard",
+       "yes": true
+      },
+      {
+       "q": "Y2.story kind 1 (went away): − right, + wrong; take away in the yard",
+       "yes": true
+      },
+      {
+       "q": "Y2.story kind 2 (how many more has Shimon): only − accepted",
+       "yes": true
+      },
+      {
+       "q": "a choice marked wrong that is also true (kind 2: '+ Add' = count up from Levi's 23 to Shimon's 58, the add2 way this lesson builds on, and the very way kind 3 accepts)",
+       "yes": true
+      },
+      {
+       "q": "Y2.story kind 3 within 100: both + (count up from b to a) and − accepted",
+       "yes": true
+      },
+      {
+       "q": "any oops decoy that could also be true (a-b-10, a-b+10 vs a+b; brute force)",
+       "yes": false
+      },
+      {
+       "q": "answer readable off the screen in practice or check",
+       "yes": false
+      },
+      {
+       "q": "every instruction sentence 8 words or fewer",
+       "yes": true
+      },
+      {
+       "q": "'boy' on any screen",
+       "yes": false
+      }
+     ],
+     "why": "Picking + Add or − Take away and then doing it in the yard is the right idea and kinds 0 and 1 work well (the pile grows; he loads the cart). But kinds 2 and 3, the heart of the lesson, do not match their stories: (1) kind 2 rejects '+ Add' ('How many more: take away.') although counting up from the smaller pile is a correct way (kind 3 accepts it; word1 says it builds on add2, count up): a correct choice marked wrong, math 1. (2) Kind 3 ('Reb Avraham needs 70 stones. He has 18. How many more?'): the yard starts at 70, the stones he does not have, he loads 18 away and is asked 'How many stones are left?': the picture and the question say something the story does not (screen word1-390-022). Kind 2 also asks 'How many stones are left?'. (3) Watch me 2 ('how many more?') shows only Shimon's 58 shrinking to 35: Levi's 23 is never drawn, so the picture says Shimon lost stones (word1-390-008). (4) 'How many more has Avraham?' drops 'Reb' and is a formal word order; plain: 'How many more does Shimon have?'. (5) The reteach ('Does the pile grow? Add. Smaller? Take away.') only gives kinds 0 and 1; a student who missed 'how many more' gets no new way for it, and in a compare no pile grows or shrinks. Pair 4: W1 has the same 4 kinds within 100 and he builds the answer (the game does not ask add or take away; its why lines say take away for kinds 2 and 3).",
+     "mustFix": [
+      "yard2.js Y2.story: accept '+ Add' in kind 2 too (count up from b to a with Y2.up, as kind 3), and in both kinds 2 and 3 say why in the right line ('Count up from 23 to 58, or take away.').",
+      "yard2.js Y2.story kinds 2 and 3: draw what the story says: kind 2 both piles (the yard: Shimon's a; the cart: Levi's b); kind 3 the yard starts with what he has (b), not what he needs (a); and the pad question matches the story ('How many more?'), never 'How many stones are left?'.",
+      "word1.js teach2 (Watch me 'how many more?'): show Levi's pile next to Shimon's, match them, the extra stones are the answer; never Shimon's pile shrinking.",
+      "word1.js say kind 2: 'How many more has ' + last name + '?' -> 'How many more does ' + nm + ' have?' (keeps 'Reb Avraham').",
+      "word1.js reteach: give a kind 2 or 3 story too (two piles side by side; or count up), not only grow/smaller."
+     ],
+     "shouldFix": [
+      "kind 1: 'He sends ' + b + '.' -> 'He sends ' + b + ' away.'",
+      "Watch me 1: show the 25 arriving on the cart, not only the yard number changing."
+     ],
+     "verdict": "FAIL: math 1 (kind 2 marks the correct '+ Add' wrong), feel 3 (kind 2 and 3 scenes and questions do not match the story). Fix the 5 mustFix and re-review."
+    },
+    "g2-math/word2": {
+     "scores": {
+      "1 skill stated": 5,
+      "2 builds on": 5,
+      "3 proven order": 5,
+      "4 every tap thinks": 4,
+      "5 words a weak reader gets": 2,
+      "6 How to do it": 4,
+      "7 right answers": 1,
+      "8 pictures": 3,
+      "9 frum, warm, kosher": 5,
+      "feel": 3,
+      "pair": 4,
+      "words": 2,
+      "math": 1,
+      "pictures": 3
+     },
+     "lowest score": 1,
+     "wrongAnswers": 2,
+     "proofCheck": [
+      {
+       "q": "Y2.story kind 0 big: + Add right (add3); kind 1 big: − right (sub3)",
+       "yes": true
+      },
+      {
+       "q": "Y2.story kind 3 big: '+ Add' accepted",
+       "yes": false
+      },
+      {
+       "q": "a choice marked wrong that is also true (kind 3: 'Moshe needs 563. He has 248. How many more?' + Add gets 'Take away here.': 248 + ? = 563 is the plainest correct way; kind 2: + Add, as in word1)",
+       "yes": true
+      },
+      {
+       "q": "any oops decoy that could also be true (brute force)",
+       "yes": false
+      },
+      {
+       "q": "answer readable off the screen in practice or check",
+       "yes": false
+      },
+      {
+       "q": "every instruction sentence 8 words or fewer",
+       "yes": true
+      },
+      {
+       "q": "'boy' on any screen",
+       "yes": false
+      }
+     ],
+     "why": "The same Y2.story as word1 on the 3-bin mat, so the same problems, plus one more: within 1,000, kind 3 rejects '+ Add' with 'Take away here.' because the yard has no 3-bin count up, so the most natural correct choice for 'He needs 563. He has 248. How many more?' is marked wrong (and 'here' says nothing to a 2nd grader). Kind 2 also rejects + (math 1). The choice screen shows 'How many more has Avraham?' (word2-390-031). Watch me 2 shows only Shimon's 378 shrinking to 233. Kind 3 starts the yard at what he needs and asks 'How many stones are left?'. Reteach is grow/smaller only (word2-390-040). Pair 4: W2 has the same 4 kinds within 1,000, numbers 128-899 and 105-799, he builds the answer.",
+     "mustFix": [
+      "yard2.js Y2.story big kind 3 (and kind 2): accept '+ Add' and lead it into a count up on the 3 bins (Y2.build, now in yard2.js, does it: start v3(b), n a, ask 'How many more?', ans a - b); remove 'Take away here.'.",
+      "The same 4 story fixes as word1 (kinds 2 and 3 draw what the story says and ask 'How many more?'; Watch me 2 shows both piles; 'How many more does Reb Avraham have?'; a reteach for kinds 2 and 3)."
+     ],
+     "shouldFix": [
+      "kind 1: 'He sends ' + b + ' away.'"
+     ],
+     "verdict": "FAIL: math 1 (kind 3 and kind 2 mark '+ Add' wrong), feel 3. Fix the mustFix and re-review."
+    }
+   },
+   "summary": "add4 pass (4/5/4, 0 wrong); sub2 pass (4/4/4, 0 wrong); word1 FAIL (math 1: kind 2 '+ Add' marked wrong; feel 3); word2 FAIL (math 1: kinds 2 and 3 '+ Add' marked wrong, 'Take away here.'; feel 3). Round-1 mustFix all 3 confirmed fixed. No 'boy' on any screen; every instruction sentence 8 words or fewer."
+  }
+ ]
+}

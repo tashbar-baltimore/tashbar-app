@@ -10,6 +10,7 @@ WSU({
 "reteach": {"way": "where the sound is", "teach": [{"label": "coat", "title": "Say <em>coat</em>. Long o inside.", "parts": ["c", "oa", "t"], "notes": ["c.", "oa: long o inside.", "t."], "end": "<b>coat</b>."}, {"label": "grow", "title": "Say <em>grow</em>. Long o at the end.", "parts": ["g", "r", "ow"], "notes": ["g.", "r.", "ow: long o at the end."], "end": "<b>grow</b>."}]},
 "groups": [
 {
+"blank": "oa",
 "bin": "oa (as in boat)",
 "tap": "oa",
 "words": [
@@ -19,6 +20,7 @@ WSU({
 ]
 },
 {
+"blank": "ow",
 "bin": "ow (as in snow)",
 "tap": "ow",
 "words": [
@@ -28,6 +30,7 @@ WSU({
 ]
 },
 {
+"blank": "oe|o",
 "bin": "o or oe",
 "tap": "o or oe",
 "words": [
@@ -192,11 +195,12 @@ WSU({
 "t"
 ],
 "notes": [
-"k. Write <b>c</b>.",
+"You hear k. Write <b>c</b>.",
 "Long o in the middle? Often <b>oa</b>.",
-"t. Write <b>t</b>."
+"Write <b>t</b>."
 ],
-"end": "The oa is often in the middle: coat."
+"end": "The oa is often in the middle: coat.",
+"we": {"w": "float", "hint": "Like coat: oa."}
 },
 {
 "label": "ow",
@@ -207,11 +211,12 @@ WSU({
 "ow"
 ],
 "notes": [
-"g. Write <b>g</b>.",
-"r. Write <b>r</b>.",
+"Write <b>g</b>.",
+"Write <b>r</b>.",
 "Long o at the end? Often <b>ow</b>."
 ],
-"end": "The ow is often at the end: grow."
+"end": "The ow is often at the end: grow.",
+"we": {"w": "show", "hint": "Like grow: ow."}
 },
 {
 "label": "o alone",
@@ -223,12 +228,13 @@ WSU({
 "t"
 ],
 "notes": [
-"m. Write <b>m</b>.",
+"Write <b>m</b>.",
 "Here long o is just <b>o</b>. Learn <b>most</b> by heart.",
-"s. Write <b>s</b>.",
-"t. Write <b>t</b>."
+"Write <b>s</b>.",
+"Write <b>t</b>."
 ],
-"end": "The o before ld says long o: told, cold. Learn most too."
+"end": "In most, long o is just o. Told and cold too. Toe and Joe have oe.",
+"we": {"w": "told", "hint": "Like most: just o."}
 }
 ],
 "who": {
@@ -306,7 +312,7 @@ WSU({
 "w": "coat"
 },
 "done": {
-"say": "I can spell long o teams!",
+"say": "I can spell long o words!",
 "pic": "/pics/ws-bg-park.webp",
 "alt": "A sunny park bench with balloons",
 "home": "Ask someone to read you the 10 words. Spell each one."
