@@ -1695,9 +1695,9 @@
     var after = function (res, which) {
       var right = res.filter(function (r) { return r.ok; }).length, pass = right >= res.length - 1;
       PV.log['check' + which] = right;
-      var slips = res.filter(function (r) { return !r.ok; }).map(function (r) { return '<li>' + (r.it.short || r.it.say).replace(/<[^>]+>/g, '') + ' → <b>' + (r.it.ansText != null ? r.it.ansText : r.it.n) + '</b><br><small>' + PV.whyOf(r.it, r.ans) + '</small></li>'; }).join('');
+      var slips = res.filter(function (r) { return !r.ok; }).map(function (r) { return '<li>' + (r.it.say || r.it.short || '').replace(/<[^>]+>/g, '') + ' <b>' + (r.it.ansText != null ? r.it.ansText : r.it.opts && typeof r.it.opts[r.it.right] === 'string' ? r.it.opts[r.it.right] : r.it.n) + '</b><br><small>' + PV.whyOf(r.it, r.ans) + '</small></li>'; }).join('');
       PV.show(sc, STAGE.say(pass ? 'You got <em>' + right + ' of ' + res.length + '</em>. You have it!' : 'You got <em>' + right + ' of ' + res.length + '</em>. Let\'s look.') +
-        (slips ? '<div class="order"><b>What slipped:</b><ul class="why">' + slips + '</ul></div>' : (PV.L && PV.L.scene ? '' : '<div class="big3">' + PV.pieces(1, 0, 0, 12) + '</div>')));   /* a scene lesson shows no stray hundred block (HoS 2026-12-20: nothing decorative) */
+        (slips ? '<div class="order"><b>Look again:</b><ul class="why">' + slips + '</ul></div>' : (PV.L && PV.L.scene ? '' : '<div class="big3">' + PV.pieces(1, 0, 0, 12) + '</div>')));   /* a scene lesson shows no stray hundred block (HoS 2026-12-20: nothing decorative) */
       if (pass) { STAGE.burst($('.st-cmd')); STAGE.glow(); STAGE.tone([[660, .12], [880, .12], [1320, .22]]); if (STAGE.passed) STAGE.passed(which, right, res.length);   /* the pass pays (src/V2Money.js) */
         var D = window.HALF && window.HALF.day; if (D) D.mark('learn');   /* the day (BLEND, PROMPT-V6 3.4): Learn is done; Play is done when the game (or Coming soon) hands back */
         var half = PV.half(), fin = function () { if (D) D.mark('play'); done(which === 'A' ? 3 : 2); };   /* the handoff: part two is his game (games/half.js) */

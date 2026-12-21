@@ -44,4 +44,92 @@
   "'more' item: one side is only words ('3 cups'), the other a picture; show both the same way.",
   "Math checked: down QP 2-4, PC 2-5, QC 2-3; up uses the same ranges; more has c 2-5 against 1 quart, 1 pint or 2 pints with right index 0/1/2 computed correctly; oops options all computed from k. No wrong answers found."]}
 },
-"verdict":"Not ready to ship. No wrong typed answers were found in any generator (ranges, decoys, change coins and clock hands all check out), but each lesson has at least one blocking problem. money1: the order rule is worded 'biggest coin' while the dime is drawn smallest, and the reteach prints '3 penny'. len1: a check item tells him to slide a ruler that cannot slide; how-much-longer is practiced and checked but never taught. len1 and len2: rulers are tiny with tap targets of 10 to 17 px at 1366. time1 and cap1: feel is 3 (static demos, repeated screens, bars drawn in code), and cap1 never teaches the weight question it checks and the game asks. money2 passes with should-fixes only."}]}
+"verdict":"Not ready to ship. No wrong typed answers were found in any generator (ranges, decoys, change coins and clock hands all check out), but each lesson has at least one blocking problem. money1: the order rule is worded 'biggest coin' while the dime is drawn smallest, and the reteach prints '3 penny'. len1: a check item tells him to slide a ruler that cannot slide; how-much-longer is practiced and checked but never taught. len1 and len2: rulers are tiny with tap targets of 10 to 17 px at 1366. time1 and cap1: feel is 3 (static demos, repeated screens, bars drawn in code), and cap1 never teaches the weight question it checks and the game asks. money2 passes with should-fixes only."}],
+"round2":{
+ "reviewer": "fresh reviewer, round 2",
+ "date": "2026-12-21",
+ "scores": {
+  "money1": {
+   "feel": 4,
+   "pair": 3,
+   "words": 1,
+   "math": 5,
+   "notes": "Feel: coins on the counter moved worth-the-most first with a running count; real coin art; the act is the thinking. Practice is still 5 of 6 the same count screen, 1 pay. Pair: the game level m2-coins is half pay (qpay in 4 of 8 errands) and the check has 2 pay items, but Pay has no Watch me or Together; he meets it cold in the last practice round. Words: Words 1 by the school rule (one unclear line a boy sees scores words 1): after a missed check, 'What slipped' (v2/app/stage/pv.js line ~1698) prints each item's internal short code and answer, 'count 34 → 34' (seen in money1-390 check). Without it words would be 3: 'the till' still on every coin screen and in the hook ('count the coins in the till'). Math: hand() sums 11-99, at most 8 coins; reteach now says '3 pennies'; pay why uses PV.fewest; all right."
+  },
+  "money2": {
+   "feel": 4,
+   "pair": 4,
+   "words": 1,
+   "math": 5,
+   "notes": "Feel: coins laid from the price up to 100 with the running line; real coins; good. Practice is the same screen 6 times with new prices. Reteach 'hop to 100' is a text line of numbers (60 → 70 → ...), no drawn hops. Words: slip screen shows 'ch 65 → 35'. Without it 4: level names 'To the next 10' and 'Pennies first' are method talk. Math: M2.up always ends at 100 (checked 15, 25, 45, 55, 65, 85, 21, 83, 94), at most 10 coins; decoys in oops now plainly false. Prices 15/25/35 still go nickel-then-dimes (25 → 30 → 40 → 50 → 75 → 100): right but awkward."
+  },
+  "len1": {
+   "feel": 3,
+   "pair": 4,
+   "words": 1,
+   "math": 5,
+   "notes": "Fixed: check item no longer asks to slide a ruler that cannot slide; how-much-longer now has Watch me + Together; ruler drawn big on the counter at 1366 (number buttons about 39-54 px). Still under 4 in feel: on the 390 phone the ruler numbers are the tap targets and are about 21-30 px wide (N up to 12), well under 44 px; the warm-up still shows a tiny bare line with three ticks and no numbers or hops for 'How many hops from 4 to 8?'; 'Cut a ribbon' is up to 8 taps of '+ 1 inch' from 1. Pair: game rread (start not at 0, to 12), rcut (to 11), rdiff all taught. Words: slip screen shows '0-5 → 5', '2-8 → 6'. Without it 3: level names 'Line up 0' and 'Not at 0' (and the 'Not at 0' level opens with a put-0-at-the-start item). Math: zero 2-9, off s 1-3 with end at most 9, longer a 5-9 minus b with gap at least 2, oops end at most 8; ribbon x and ruler 0 line up (x0 + at*u). All right."
+  },
+  "len2": {
+   "feel": 3,
+   "pair": 4,
+   "words": 1,
+   "math": 5,
+   "notes": "Ruler is now on the counter, full width: at 1366 numbers about 32-40 px (N up to 15). On the 390 phone the cm numbers are 18-25 px wide (screens len2-390-010, -013): a second grader cannot tap 13 vs 14 there. That is the round 1 must-fix, half done. Teach is fine; warm-up now says 'in inches'. Words: slip screen shows 'match 13-6 → 7', '0-8 → 8'. Without it 4. Math: zero 4-12, off end at most 13, longer and match differences 2-9 inside the ruler, oops a+b decoy; dedupe keeps the six check answers apart. All right."
+  },
+  "time1": {
+   "feel": 4,
+   "pair": 4,
+   "words": 1,
+   "math": 5,
+   "notes": "Big improvement: big shop clock on the scene, he picks a hand and taps its number, the long hand steps there by 5s with 'Count by 5s: 5, 10, ... 45' under it; demos animate the hand; the 5-minute ring is on in the first steps and gone later. Phone puts the clock in the card with about 42 px number taps. 5 of 6 practice rounds are still 'Set the clock', though 'Show 15 minutes later' starts from a set time. Pair: game tread (pick with the m/5 and next-hour traps) and tset both covered; the check's oops is the same trap. Words: slip screen shows 'set 2:35 → 2:35', 'oops 4:25 → count by 5s'. Without it 4. Math: early 5-25, late 35-55, later m 5-25 plus 10-20 (never past :45, no hour wrap), hour hand drawn at h + m/60; oops decoys never equal the true time. All right."
+  },
+  "cap1": {
+   "feel": 3,
+   "pair": 3,
+   "words": 1,
+   "math": 5,
+   "notes": "Fixed: real glass, bottle and pitcher pictures; weight now taught (Watch me, Together, practice, check); no 'urn'. Still under 4: the cup/bottle/pitcher pieces are tiny (about 25-30 px at 1366); 'Fill the big jug with 6 pints' shows only an empty dashed box, no jug; the light-or-heavy act is answerable by looks (pin vs dog) and the baskets are labelled 'Light / ounces' and 'Heavy / pounds', so he never has to read a unit word and decide. Pair: the game's heavy errand asks 'Which one do we weigh in kilograms?' (unit word first, pick the thing); the lesson never practices or checks that direction. 'Which holds more?' (game jugmore, 2 of 8 errands) has no Watch me or Together and sits in the level named 'Light or heavy'. Words: slip screen shows 'down quartcup3 → 12', 'up pintcup2 → 2' (cap1-390-036). Without it 3: skill line 'I can weigh things.' is untrue (nothing is weighed); up why reads '2 pints hold 4. 2 pints.' (4 what?). Math: down/up ranges match the game; more computes right index for 1 quart, 1 pint, 2 pints; oops options from k. All right."
+  }
+ },
+ "mustFix": [
+  "ALL SIX (one fix in v2/app/stage/pv.js after(), ~line 1698, or readable shorts in each lesson): the 'What slipped' screen a boy sees after a missed check prints internal codes: 'count 34 → 34' (money1), 'ch 65 → 35' (money2), '0-5 → 5' (len1), 'match 13-6 → 7' (len2), 'set 2:35 → 2:35' / 'oops 4:25 → count by 5s' (time1), 'down quartcup3 → 12', 'up pintcup2 → 2' (cap1). Show the question's own say line (or a plain line) and the right answer.",
+  "money1 pair: add a Watch me and a Together for Pay (put coins on the counter to make 47¢: a quarter first, then dimes ...). The game level is half pay errands and the check has 2 pay items; today Pay is first met in the last practice round.",
+  "len1 and len2 feel: on the 390 phone the ruler number buttons are 18-30 px wide (len2 about 18 px with N up to 15). Make them at least 44 px on a phone: draw the ruler in the card at phone size as M2.clk already does, or let it scroll sideways at 44 px per number, or cap N for phone.",
+  "len1: warm-up shows a tiny bare line with three ticks and no numbers for 'How many hops from 4 to 8?'. Draw the hops (or use the big ruler on the counter).",
+  "cap1 pair: practice and check the game's direction 'Which one do we weigh in pounds / kilograms?' (unit word given, he picks the thing), or drop the Light/Heavy words from the baskets in the last practice round and the check so he must match the unit word himself. As it is, the sort is done by looks.",
+  "cap1 pair: teach 'Which holds more?' (2 cups or 1 pint) with one Watch me step and a Together, and move it out of the level named 'Light or heavy'.",
+  "cap1 feel: make the glass, bottle and pitcher pieces big enough to see and tap (they are about 25-30 px at 1366) and draw the big jug that 'Fill the big jug' names (today an empty dashed box).",
+  "cap1 words: skill line 'I can measure milk. I can weigh things.' is untrue (he weighs nothing). Say what he does, e.g. 'I can count cups, pints and quarts.' plus a weight line he really does."
+ ],
+ "shouldFix": [
+  "money1: 'the till' (hook line and the label on every coin screen) is not a Grade 2 word; say 'the box' or 'Eli's box'.",
+  "money1: practice is 5 count screens and 1 pay; add a twist (a coin missing, pay the same amount two ways).",
+  "Game (tell the game owner): v2/app/games/market/game.js line 53 help still says 'Biggest first: dimes, then nickels, then pennies.' while the dime is the smallest coin; say 'Most cents first'.",
+  "money2: level names 'To the next 10' and 'Pennies first' are method talk; prices 15/25/35 count up nickel-then-dimes instead of quarters from 25/50/75 (M2.up).",
+  "money2: reteach 'hop to 100' shows only a text row of numbers; draw the hops on a number line.",
+  "len1: level names 'Line up 0' and 'Not at 0' (len2 too); the 'Not at 0' level opens with a put-0-at-the-start item. Name levels by what he does ('Start at 0', 'Start at 3').",
+  "len1/len2: 'Cut a ribbon' is up to 8-11 taps of '+ 1' from 1; let him drag the end or tap the ruler number to cut.",
+  "len1/len2/money: the scene does not grow; only the bar at the top fills. Let cut ribbons or paid fruit pile up on the counter.",
+  "time1: 5 of 6 practice rounds are 'Set the clock'; give one more read round with the game's traps.",
+  "time1: tread hour/minute buttons on the phone are about 25 px (engine pad); check they are big enough.",
+  "cap1: why line for 'up' reads '2 pints hold 4. 2 pints.'; say '2 pints hold 4 cups.'",
+  "cap1: the Light/Heavy Together uses an apple picture on a white square; use a cut-out like the others.",
+  "Engine: 'What slipped:' is a figure of speech; say 'Look again:' or 'Let's fix these:'."
+ ],
+ "ready": false,
+ "roundOneFixed": {
+  "money1 'Biggest coin first' wording": "yes: lesson says 'the coin worth the most first' everywhere (game.js help line 53 still says 'Biggest first')",
+  "money1 reteach '3 penny'": "yes: the .replace now turns '3 penny:' into '3 pennies:' (regex checked)",
+  "len1 check says slide a ruler that cannot slide": "yes: a start above 0 now says 'It starts at N. How many inches long?' and shows the pad",
+  "len1 how much longer never taught": "yes: teach3 Watch me and we3 Together added",
+  "len1 ruler tiny, taps at least 44 px": "partly: big on the counter at 1366 (about 39-54 px), but 21-30 px on the 390 phone; scene still does not grow",
+  "len1 'Not at 0!' and 'Line up 0' jargon": "partly: the engine line is no longer used, but level names 'Line up 0' and 'Not at 0' remain",
+  "len2 ruler tiny (10 px taps)": "partly: 32-40 px at 1366, still 18-25 px on the 390 phone",
+  "time1 static demo, button rows": "yes: hands animate by 5s, he taps where each hand goes, ring fades out",
+  "cap1 weight checked but not taught": "yes: Watch me, Together, practice and check now teach light/heavy with ounces, pounds, grams, kilograms (but the game's unit-first question is not practiced; see mustFix)",
+  "cap1 bars drawn in code": "yes: the game's glass, bottle and pitcher pictures (but small)",
+  "cap1 three same practice screens; heavy item by looks": "partly: level 3 mixes 'which holds more' and the basket sort, but the sort is still by looks"
+ }
+}
+}

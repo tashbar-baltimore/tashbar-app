@@ -32,7 +32,7 @@
   var LEVELS = [
     { name: 'Centimeters', n: 2, gen: function (k) { return k ? I.cut() : I.zero(); } },
     { name: 'How much longer', n: 2, gen: function (k) { return k ? I.longer() : I.match(); } },
-    { name: 'Not at 0', n: 2, gen: function (k) { return k ? I.match() : I.off(); } }
+    { name: 'Not from 0', n: 2, gen: function (k) { return k ? I.match() : I.off(); } }
   ];
   var prev1 = null;   /* a new check never starts with the question the last one started with */
   var checkSet = function () { var set, t = 0, ks; do { set = [I.zero(), I.match(), I.oops(), I.off(), I.cut(), I.longer()];
