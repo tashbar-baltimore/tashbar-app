@@ -290,34 +290,34 @@
     o.signs.forEach(function (s, si) { var x0 = (g.W - S * n) / 2 + si * S, id = 'm2wd' + (++SGID), m = S * .1, sc = (S - 2 * m) / 100, P = s.pts.map(function (p) { return [p[0] * sc + m, p[1] * sc + m]; }), pp = P.map(function (p) { return p.join(','); }).join(' ');
       var svg = '<svg class="m2-sign' + (s.tap === 'sign' ? ' tap' : '') + (s.glow ? ' on' : '') + '" data-m2sg="' + si + '" viewBox="0 0 ' + S + ' ' + S + '" style="left:' + x0 + 'px;top:' + y0 + 'px;width:' + S + 'px;height:' + S + 'px">' +
         '<defs><pattern id="' + id + '" patternUnits="userSpaceOnUse" width="' + S + '" height="' + S + '"><image href="/pics/mkt-sign-wood.webp" width="' + S + '" height="' + S + '" preserveAspectRatio="xMidYMid slice"/></pattern></defs>';
-      if (o.sticks) P.forEach(function (p, i) { var q = P[(i + 1) % P.length], d = Math.hypot(q[0] - p[0], q[1] - p[1]), y = S * .12 + i * S * .8 / P.length, len = Math.min(d, S * .8);
-          svg += '<line x1="' + (S - len) / 2 + '" y1="' + y + '" x2="' + (S + len) / 2 + '" y2="' + y + '" stroke="#8a5a2b" stroke-width="' + S * .045 + '" stroke-linecap="round"/><text x="' + (S - len) / 2 * .5 + '" y="' + (y + S * .02) + '" font-size="' + S * .07 + '" font-weight="900" fill="#3a2510" text-anchor="middle">' + (i + 1) + '</text>'; });
+      if (o.sticks) P.forEach(function (p, i) { var q = P[(i + 1) % P.length], d = Math.hypot(q[0] - p[0], q[1] - p[1]), th = S * .09, y = S * .08 + i * (S * .84) / P.length, len = Math.min(Math.max(d, S * .35), S * .9);   /* the sign taken apart: one wooden stick for each side, no numbers (review round 4) */
+          svg += '<rect x="' + (S - len) / 2 + '" y="' + y + '" width="' + len + '" height="' + th + '" rx="' + th / 2 + '" fill="url(#' + id + ')" stroke="#6e4a26" stroke-width="2" transform="rotate(' + ((i % 2 ? 1 : -1) * 3) + ' ' + S / 2 + ' ' + (y + th / 2) + ')"/>'; });
       else { svg += '<polygon points="' + pp + '" fill="url(#' + id + ')" stroke="#6e4a26" stroke-width="' + S * .012 + '" stroke-linejoin="round"/>';
         P.forEach(function (p, i) { var q = P[(i + 1) % P.length], on = (s.sides || []).indexOf(i) >= 0, mx = (p[0] + q[0]) / 2, my = (p[1] + q[1]) / 2, k = (s.sides || []).indexOf(i);
-          if (on) svg += '<line x1="' + p[0] + '" y1="' + p[1] + '" x2="' + q[0] + '" y2="' + q[1] + '" stroke="#2c6aad" stroke-width="' + S * .03 + '" stroke-linecap="round"/><circle cx="' + mx + '" cy="' + my + '" r="' + S * .045 + '" fill="#2c6aad"/><text x="' + mx + '" y="' + (my + S * .02) + '" font-size="' + S * .055 + '" font-weight="900" fill="#fff" text-anchor="middle">' + (k + 1) + '</text>';
-          if (s.tap === 'side' && !on) svg += '<line class="m2-sd" data-m2sd="' + i + '" x1="' + p[0] + '" y1="' + p[1] + '" x2="' + q[0] + '" y2="' + q[1] + '" stroke="rgba(242,183,5,.01)" stroke-width="' + S * .1 + '" stroke-linecap="round"/>'; });
+          if (on) svg += '<line x1="' + p[0] + '" y1="' + p[1] + '" x2="' + q[0] + '" y2="' + q[1] + '" stroke="#2c6aad" stroke-width="' + S * .03 + '" stroke-linecap="round"/>' + (s.plain ? '' : '<circle cx="' + mx + '" cy="' + my + '" r="' + S * .045 + '" fill="#2c6aad"/><text x="' + mx + '" y="' + (my + S * .02) + '" font-size="' + S * .055 + '" font-weight="900" fill="#fff" text-anchor="middle">' + (k + 1) + '</text>');
+          if (s.tap === 'side') svg += '<line class="m2-sd" data-m2sd="' + i + '" x1="' + p[0] + '" y1="' + p[1] + '" x2="' + q[0] + '" y2="' + q[1] + '" stroke="rgba(242,183,5,.01)" stroke-width="' + S * .1 + '" stroke-linecap="round"/>'; });
         P.forEach(function (p, i) { var on = (s.corners || []).indexOf(i) >= 0, k = (s.corners || []).indexOf(i);
-          if (on) svg += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="' + S * .045 + '" fill="#d9822b"/><text x="' + p[0] + '" y="' + (p[1] + S * .02) + '" font-size="' + S * .055 + '" font-weight="900" fill="#fff" text-anchor="middle">' + (k + 1) + '</text>';
-          else if (s.tap === 'corner') svg += '<circle class="m2-cr" data-m2cr="' + i + '" cx="' + p[0] + '" cy="' + p[1] + '" r="' + S * .06 + '" fill="rgba(255,255,255,.55)" stroke="#d9822b" stroke-width="3" stroke-dasharray="5 4"/>'; }); }
+          if (on) svg += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="' + S * .045 + '" fill="#d9822b"/>' + (s.plain ? '' : '<text x="' + p[0] + '" y="' + (p[1] + S * .02) + '" font-size="' + S * .055 + '" font-weight="900" fill="#fff" text-anchor="middle">' + (k + 1) + '</text>');
+          if (s.tap === 'corner') svg += '<circle class="m2-cr" data-m2cr="' + i + '" cx="' + p[0] + '" cy="' + p[1] + '" r="' + S * .08 + '" fill="' + (on ? 'rgba(0,0,0,0)' : 'rgba(255,255,255,.55)') + '" stroke="' + (on ? 'none' : '#d9822b') + '" stroke-width="3" stroke-dasharray="5 4"/>'; }); }
       out += svg + '</svg>'; });
     g.el.innerHTML = out; };
   var shHead = function (sc, head, say, extra) { PV.show(sc, head + STAGE.say(say) + '<div id="m2ck" style="position:relative"></div>' + (extra || '') + '<div class="runline" id="rl"></div><div id="m2nm"></div>'); };
   var NAMES = ['triangle', 'quadrilateral', 'pentagon', 'hexagon'];
   var nameRow = function (finish, right, why, it) { $('#m2nm').innerHTML = '<div class="hopbtns">' + NAMES.map(function (w) { return '<button class="trade" data-m2nm="' + w + '">' + w + '</button>'; }).join('') + '</div>';
     $$('[data-m2nm]').forEach(function (b) { b.onclick = function () { it.res = b.dataset.m2nm === right ? null : 'It has ' + it.cnt + ' sides. It is a ' + right + '.'; finish(b.dataset.m2nm === right, b.dataset.m2nm, b, why); }; }); };
-  /* COUNT the sides (what 'side') or the corners ('corner'): he taps each one, they get numbers; then he names the shape (o.name) or types how many.
-     o = { shape (M2.shp), what, name, say, short, why } */
-  M2.scount = function (o) { var s = o.shape, n = s.n, w = o.what || 'side', nm = M2.SH[n];
-    var it = { kind: 'scene', act: true, drawn: 1, mode: 'mkt-scount', n: o.name ? nm : n, cnt: n, say: o.say || (o.name ? 'Count the ' + w + 's. Name the shape.' : 'Tap each ' + w + '. How many?'), short: o.short,
+  /* COUNT the sides (what 'side') or the corners ('corner'): he taps each one (it turns blue or orange; a second tap takes it back), then Done;
+     then he names the shape (o.name) or types how many. No numbers on the sign and no running count: the count is his (review round 4). o = { shape (M2.shp), what, name, say, short, why } */
+  M2.scount = function (o) { var s = o.shape, n = s.n, w = o.what || 'side', nm = M2.SH[n], A = w === 'side' ? 'data-m2sd' : 'data-m2cr';
+    var it = { kind: 'scene', act: true, drawn: 1, mode: 'mkt-scount', n: o.name ? nm : n, ansText: o.name ? 'a ' + nm : n + ' ' + w + 's', cnt: n, say: o.say || (o.name ? 'Tap each ' + w + '. Name the shape.' : 'Tap each ' + w + '. How many?'), short: o.short,
       why: o.why || n + ' ' + w + 's: a <b>' + nm + '</b>.' };
-    it.draw = function (sc, head, finish, quiet) { var got = [];
-      shHead(sc, head, it.say, '<p class="hline" id="m2q" hidden>How many ' + w + 's?</p><div id="m2p" hidden></div>');
-      var draw = function () { var d = { pts: s.pts, tap: got.length < n ? w : null }; d[w === 'side' ? 'sides' : 'corners'] = got; M2.signs({ signs: [d] });
-        if (!quiet) $('#rl').innerHTML = got.length ? got.length + ' ' + (got.length === 1 ? w : w + 's') + '.' + (got.length < n ? ' Keep going.' : '') : 'Tap a ' + w + '.';
-        $$(w === 'side' ? '[data-m2sd]' : '[data-m2cr]').forEach(function (b) { b.onclick = function () { got.push(+b.getAttribute(w === 'side' ? 'data-m2sd' : 'data-m2cr')); tone(got.length); draw(); if (got.length === n) done(); }; }); };
-      var done = function () { if (o.name) { nameRow(finish, nm, it.why, it); return; } $('#m2q').hidden = false; $('#m2p').hidden = false; PV.pad($('#m2p'), function (v, el) { finish(v === n, v, el, it.why); }, 2); };
+    it.draw = function (sc, head, finish, quiet) { var got = [], shut = false;
+      shHead(sc, head, it.say, '<div class="hopbtns"><button class="trade" id="m2sdn">Done</button></div><p class="hline" id="m2q" hidden>How many ' + w + 's?</p><div id="m2p" hidden></div>');
+      var draw = function () { var d = { pts: s.pts, plain: true, tap: shut ? null : w }; d[w === 'side' ? 'sides' : 'corners'] = got; M2.signs({ signs: [d] });
+        $$('[' + A + ']').forEach(function (b) { b.onclick = function () { if (shut) return; var v = +b.getAttribute(A), j = got.indexOf(v); if (j >= 0) got.splice(j, 1); else got.push(v); tone(got.length); draw(); }; }); };
+      $('#m2sdn').onclick = function () { if (shut) return; if (!got.length && !quiet) { PV.info('Tap each ' + w + ' first.'); return; } shut = true; $('#m2sdn').hidden = true; draw();
+        if (o.name) { nameRow(finish, nm, it.why, it); return; } $('#m2q').hidden = false; $('#m2p').hidden = false; PV.pad($('#m2p'), function (v, el) { finish(v === n, v, el, it.why); }, 2); };
       draw(); };
-    it.auto = function (wrong) { for (var i = 0; i < n; i++) { var b = $(w === 'side' ? '[data-m2sd]' : '[data-m2cr]'); if (b) b.dispatchEvent(new MouseEvent('click')); }
+    it.auto = function (wrong) { for (var i = 0; i < n; i++) { var b = $('[' + A + '="' + i + '"]'); if (b) b.dispatchEvent(new MouseEvent('click')); } $('#m2sdn').click();
       if (o.name) { var x = $('[data-m2nm="' + (wrong ? NAMES[(NAMES.indexOf(nm) + 1) % 4] : nm) + '"]'); if (x) x.click(); } else type(wrong ? n + 1 : n); };
     return it; };
   /* FIND the sign: three signs, he taps the one with o.n sides (or corners). o = { n, what, say, short, why } */

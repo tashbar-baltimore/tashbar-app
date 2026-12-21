@@ -34,7 +34,7 @@
   var LEVELS = [
     { name: 'Read and make', n: 2, gen: function (k) { return k ? I.set() : I.read(); } },
     { name: 'How many more', n: 2, gen: function (k) { return k ? I.read() : I.more(); } },
-    { name: 'In all', n: 2, gen: function (k) { return k ? I.more() : I.all(); } }
+    { name: 'In all', n: 2, gen: function (k) { return k ? I.all4() : I.all(); } }
   ];
   var prev1 = null;   /* a new check never starts with the question the last one started with */
   var checkSet = function () { var set, t = 0, ks; do { set = [I.read(), I.set(), I.oops(), I.more(), PV.rnd(0, 1) ? I.all() : I.all4(), I.set()];

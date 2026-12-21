@@ -44,7 +44,7 @@
     M2.demo(sc, 'Watch me count <em>sides</em>.', [{ signs: { signs: [{ pts: p }] }, line: 'A side is a straight edge.' }, { signs: { signs: [{ pts: p, sides: [0, 1] }] }, line: 'Tap each side: 1, 2.' },
       { signs: { signs: [{ pts: p, sides: [0, 1, 2, 3, 4] }] }, line: 'Then 3, 4, 5. That is all.' }, { signs: { signs: [{ pts: p, sides: [0, 1, 2, 3, 4] }] }, line: 'It has <b>5 sides</b>.' }]);
   } });
-  S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Tap each side once. Count them.', false];
+  S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Tap each side once. Count as you tap.', false];
     PV.ask(sc, M2.scount({ shape: M2.shp('hex'), what: 'side', short: 'we1', why: '<b>6 sides</b>.' }), 'learn', PV.go); } });
   S.push({ id: 'teach2', sec: 'learn', label: 'Watch me', run: function (sc) { var p = PEN.pts;
     M2.demo(sc, 'Watch me count <em>corners</em>.', [{ signs: { signs: [{ pts: p }] }, line: 'A corner is where two sides meet.' }, { signs: { signs: [{ pts: p, corners: [0, 1, 2] }] }, line: 'Tap each corner: 1, 2, 3.' },
@@ -54,7 +54,7 @@
     PV.ask(sc, M2.scount({ shape: M2.shp('quad'), what: 'corner', short: 'we2', why: '<b>4 corners</b>.' }), 'learn', PV.go); } });
   S.push({ id: 'teach3', sec: 'learn', label: 'Watch me', run: function (sc) {
     M2.demo(sc, 'Watch me <em>name</em> them.', [{ signs: { signs: [M2.shp('tri')] }, line: '3 sides: a <b>triangle</b>.' },
-      { signs: { signs: [M2.shp('sq'), M2.shp('rect'), M2.shp('quad')] }, line: '4 sides: a <b>quadrilateral</b>. All three!' },
+      { signs: { signs: [M2.shp('sq'), M2.shp('rect'), M2.shp('quad')] }, line: '4 sides: a <b>quadrilateral</b>. Each one has 4 sides.' },
       { signs: { signs: [M2.shp('pent')] }, line: '5 sides: a <b>pentagon</b>.' }, { signs: { signs: [M2.shp('hex')] }, line: '6 sides: a <b>hexagon</b>.' }]);
   } });
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['A pentagon has 5 corners.', false];
@@ -64,9 +64,9 @@
   G4.done(S, { say: 'You can name shapes by <em>sides and corners</em>!', pic: M2.END.pic, alt: M2.END.alt, title: 'Market Street', home: 'Find a shape at home. Count its sides.' }, box);
   /* TEACH IT AGAIN, ANOTHER WAY (TEACH-PRACTICE-DEEPEN 1, M2): lay the sides out as sticks and count them. */
   var reteach = function (sc, back) { var s = any();
-    PV.show(sc, STAGE.say('Let\'s do it <em>another way</em>: sticks!') + '<p class="hline">Each side is one stick.</p>'); M2.signs({ signs: [{ pts: s.pts, sides: s.pts.map(function (p, i) { return i; }) }] });
+    PV.show(sc, STAGE.say('Let\'s do it <em>another way</em>: sticks!') + '<p class="hline">Each side is one stick.</p>'); M2.signs({ signs: [{ pts: s.pts }] });
     PV.next('Show me', function () { PV.nextHint = ['Count the sticks.', false];
-      PV.ask(sc, { kind: 'pad', n: s.n, max: 1, say: 'How many sticks? That many sides.', short: 'sticks ' + s.k, keepDraw: function () { M2.signs({ signs: [{ pts: s.pts }], sticks: true }); },
+      PV.ask(sc, { kind: 'pad', n: s.n, max: 1, say: 'How many sticks? Each stick is one side.', short: 'sticks ' + s.k, keepDraw: function () { M2.signs({ signs: [{ pts: s.pts }], sticks: true }); },
         why: '<b>' + s.n + '</b> sticks: ' + s.n + ' sides, a ' + SH[s.n] + '.' }, 'learn', back); });
   };
   window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, scene: M2.SCENE, reteach: reteach, grower: { label: 'Signs', slots: 20 }, id: 'g2-geo1', game: { game: 'market', skill: 'MKT.GEO.L03' },
