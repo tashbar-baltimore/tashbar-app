@@ -1,122 +1,79 @@
-/* v2/app/g2-math/add3.js: Grade 2 Math, Unit 2 (add and subtract within 100), Lesson 5, from 1.0 MATH.OPS (Grade 2 add up to four 2-digit numbers).
-   I can add three numbers by finding a ten first. Builds on Unit 2 Lesson 1 (add with a trade) and Lesson 4 (word problems).
-   Story: Zeidy counts the rugelach on three trays for the Kiddush. Same order of parts as every lesson (STANDARD.md). */
+/* v2/app/g2-math/add3.js: Grade 2 Math, add three numbers (from 1.0 MATH.OPS Grade 2 add up to four 2-digit numbers; game The Builders' Yard D6, MATH.OPS.L03.05).
+   I can add three numbers. I find a ten first. Builds on add1 (add two 2-digit numbers) and fact2 (make a ten).
+   Teach, practice, deepen (docs/TEACH-PRACTICE-DEEPEN.md 1b, seat L-23 2026-12-21): the lesson teaches and checks; The Builders' Yard (D6)
+   does the practice. The world of the unit: Reb Avraham's stone yard (yard2.js). Three carts come in; the two whose stones make 10 come first.
+   Two ways, each a Watch me then a Together:
+     the ten is side by side: 14 + 16 + 23: 4 + 6 = 10: a new stack; then 23: 53.
+     the ten is apart: 27 + 15 + 13: 7 + 3 = 10 (the first and the last cart); then 15: 55.
+   Deepen: a story with three loads. The mistake taught head-on (check): he left out a number.
+   Teach it again another way (L.reteach): two at a time: the ten pair first, then the last number.
+   Game half: The Builders' Yard (MATH.OPS.L03.05, level D6). */
 (function () {
-  var R = PV.rnd;
-  var PIC = { scene: '/pics/core-f-l0306-today.webp', zaidy: '/pics/core-f-cast-zaidy.webp', chaim: '/pics/core-f-cast-chaim.webp', avi: '/pics/core-f-cast-avi.webp', naftali: '/pics/core-f-cast-naftali.webp', eli: '/pics/core-f-cast-eli.webp' };
-  var big = function (s) { return '<div class="num" style="text-align:center;font-size:44px">' + s + '</div>'; };
-  var shuffle = function (a) { for (var i = a.length - 1; i > 0; i--) { var j = R(0, i), t = a[i]; a[i] = a[j]; a[j] = t; } return a; };
-  /* three numbers: two whose ones make 10, one more; the ten pair is never next to each other in the same order twice */
-  var trio = function (hard) { for (;;) { var o = R(1, 9), x = R(1, hard ? 3 : 2) * 10 + o, y = R(1, hard ? 3 : 2) * 10 + (10 - o), z = R(hard ? 15 : 11, hard ? 39 : 25);
-    if ((x + z) % 10 === 0 || (y + z) % 10 === 0 || z % 10 === 0 || x + y + z > 99) continue; return shuffle([x, y, z]); } };
-  var why = function (ns) { var p = [], k = [0, 1, 2]; k.forEach(function (i) { k.forEach(function (j) { if (j > i && (ns[i] + ns[j]) % 10 === 0) p = [i, j]; }); });
-    var x = ns[p[0]], y = ns[p[1]], z = ns.filter(function (v, i) { return p.indexOf(i) < 0; })[0];
-    return (x % 10) + ' + ' + (y % 10) + ' make a ten. ' + x + ' + ' + y + ' = ' + (x + y) + '. ' + (x + y) + ' + ' + z + ' = <b>' + (x + y + z) + '</b>.'; };
+  var R = PV.rnd, Q = '<span style="color:#e0452b">?</span>';
+  var SEEN = ['14+16+23', '21+19+34', '27+15+13', '32+24+18'];
+  /* x, y make a ten in the ones; z does not with either; apart: the pair is not side by side */
+  var trio = function (apart) { for (var t = 0; ; t++) { var u = R(1, 9), x = R(1, 3) * 10 + u, y = R(1, 3) * 10 + 10 - u, z = R(11, 39);
+    if (!(z % 10) || !((x + z) % 10) || !((y + z) % 10) || x + y + z > 99) continue;
+    var o = apart ? (R(0, 1) ? [x, z, y] : [y, z, x]) : (R(0, 1) ? [x, y, z] : [z, x, y]); if (SEEN.indexOf(o.join('+')) < 0 || t > 50) return o; } };
+  var pairOf = function (N) { return [[0, 1], [0, 2], [1, 2]].filter(function (q) { return (N[q[0]] + N[q[1]]) % 10 === 0; })[0]; };
+  var why = function (N) { var p = pairOf(N), l = 3 - p[0] - p[1], a = N[p[0]], b = N[p[1]];
+    return a % 10 + ' + ' + b % 10 + ' = 10. ' + a + ' + ' + b + ' = ' + (a + b) + '. ' + (a + b) + ' + ' + N[l] + ' = <b>' + (a + b + N[l]) + '</b>.'; };
+  var add = function (N, o) { o = o || {}; return Y2.trio({ nums: N, tags: o.tags, say: o.say || N.join(' + ') + '. Find a ten.', short: N.join(' + '), why: why(N) }); };
+  var NM = ['Reb Avraham', 'Shimon', 'Yehuda'];
   var I = {
-    three: function (ns, say) { return { kind: 'three', nums: ns, n: ns[0] + ns[1] + ns[2], say: say, short: ns.join(' + '), why: why(ns) }; },
-    head: function (ns) { return { kind: 'sum', n: ns[0] + ns[1] + ns[2], places: 2, say: 'Add all three.', show: big(ns.join(' + ')), short: ns.join(' + '), why: why(ns) }; },
-    story: function (ns) { return { kind: 'sum', n: ns[0] + ns[1] + ns[2], places: 2, say: 'How many on all 3 trays?', short: 'trays ' + ns.join(', '),
-      show: '<div class="story"><div><p>Tray 1 has ' + ns[0] + '.</p><p>Tray 2 has ' + ns[1] + '.</p><p>Tray 3 has ' + ns[2] + '.</p></div></div>', why: why(ns) }; }
+    side: function () { return add(trio(false)); },
+    apart: function () { return add(trio(true)); },
+    story: function () { var N = trio(R(0, 1) === 1), nm = NM[R(0, 2)]; return add(N, { say: nm + ' gets 3 loads: ' + N.join(', ') + '.' }); },
+    /* the usual mistake: he left out a number */
+    oops: function () { var N = trio(R(0, 1) === 1), k = R(0, 2), z = N[k], rest = N.filter(function (v, i) { return i !== k; }), bad = rest[0] + rest[1], nm = ['Dovid', 'Avi', 'Eli'][R(0, 2)];
+      return { kind: 'pick', say: nm + ' says it is ' + bad + '. What went wrong?', show: '<div class="num" style="text-align:center">' + N.join(' + ') + ' = ' + bad + ' ?</div>',
+        opts: ['He left out ' + z + '.', 'He took ' + z + ' away from the rest.', 'He added ' + z + ' two times.'], right: 0, n: 'left out ' + z, short: 'oops ' + N.join(' + '),
+        keepDraw: function () { Y2.showCarts({ yard: [0, 0], carts: N.map(function (v) { return [Math.floor(v / 10), v % 10]; }), tags: true }); },
+        why: 'All 3 numbers: ' + why(N).replace(/<b>(\d+)<\/b>/, '<b>$1</b>, not ' + bad) }; }
   };
   var LEVELS = [
-    { name: 'Level 1: find the ten', n: 4, gen: function (k) { return I.three(trio(false)); } },
-    { name: 'Level 2: bigger numbers', n: 4, gen: function (k) { var t = trio(true); return k === 3 ? I.story(t) : I.three(t); } },
-    { name: 'Level 3: in your head', n: 4, gen: function (k) { var t = trio(k > 1); return k % 2 ? I.story(t) : I.head(t); } }
+    { name: 'Find a ten', n: 2, gen: function () { return I.side(); } },
+    { name: 'Look for the ten', n: 2, gen: function () { return I.apart(); } },
+    { name: 'Stories', n: 2, gen: function (k) { return k ? I.apart() : I.story(); } }
   ];
-  var checkSet = function () { return [I.head(trio(false)), I.head(trio(true)), I.story(trio(false)), I.head(trio(true)), I.story(trio(true)), I.head(trio(true))]; };
-
-  var S = [];
-  S.push({ id: 'hook', sec: 'warm', label: 'Three trays', run: function (sc) {
-    PV.show(sc, STAGE.say('Zeidy has <em>3 trays</em> of rugelach.') +
-      '<div class="scene"><img src="' + PIC.scene + '" alt="Dovid and Zeidy take a tray out of the oven"><div class="side">' +
-      '<p>Tray 1: <b>26</b>. Tray 2: <b>31</b>. Tray 3: <b>14</b>.</p><p>How many in all?</p><p>Here is a trick: find a ten!</p></div></div>');
-    PV.next('Let\'s see');
+  var checkSet = function () { var set, t = 0, ks; do { set = [I.side(), I.apart(), I.oops(), I.story(), I.apart(), I.side()];
+      ks = set.map(function (x) { return x.short.replace('oops ', ''); }); } while (++t < 60 && ks.some(function (x, i) { return ks.indexOf(x) !== i; })); return set; };
+  var S = [], box = { stars: 1 };
+  var C = function (N) { return N.map(function (v) { return [Math.floor(v / 10), v % 10]; }); };
+  S.push({ id: 'hook', sec: 'warm', label: 'Today', run: function (sc) {
+    PV.show(sc, STAGE.say('Today: add three numbers.') + '<p class="hline">Find 2 that make a ten.</p>');
+    Y2.showCarts({ yard: [0, 0], carts: C([14, 16, 23]), tags: true }); PV.next('Let\'s start');
   } });
-  S.push({ id: 'hookb', sec: 'warm', label: 'Three trays', run: function (sc) {
-    var it = I.three([26, 31, 14], 'Which two make a ten? Tap them.'); it.pay = '6 + 4 made a ten. 71 in all!'; PV.ask(sc, it, 'learn', PV.go);
+  /* warm-up: make a ten (fact2) */
+  S.push({ id: 'review1', sec: 'warm', label: 'Warm-up', run: function (sc) { var u = R(2, 8);
+    PV.ask(sc, { kind: 'pad', n: 10 - u, max: 1, say: 'Warm-up. ' + u + ' + ? = 10', show: '<div class="num" style="text-align:center">' + u + ' + ' + Q + ' = 10</div>', short: u + ' + ? = 10',
+      why: u + ' + ' + (10 - u) + ' = 10: <b>' + (10 - u) + '</b>.' }, 'learn', PV.go); } });
+  S.push({ id: 'teach1', sec: 'learn', label: 'Watch me', run: function (sc) {
+    Y2.demo(sc, 'Watch me: <em>14 + 16 + 23</em>.', [{ yard: [0, 0], carts: C([14, 16, 23]), tags: true, line: '4 + 6 = 10. A ten!' },
+      { yard: [2, 10], carts: [null, null, [2, 3]], glow: true, line: 'Bring 14 and 16 first.' }, { yard: [3, 0], carts: [null, null, [2, 3]], fresh: [2, null], line: '10 stones make a stack: 30.' },
+      { yard: [5, 3], carts: [null, null, null], tags: true, line: '30 + 23 = <b>53</b>.' }]);
   } });
-  S.push({ id: 'review1', sec: 'warm', label: 'Warm-up', run: function (sc) {
-    PV.ask(sc, { kind: 'pick', say: 'Warm-up! Which two make 10?', opts: ['7 and 3', '6 and 5', '8 and 1'], right: 0, n: '7 and 3', why: '7 + 3 = 10. The others make 11 and 9.', pay: '7 + 3 = 10!' }, 'learn', PV.go);
+  S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { var it = add([21, 19, 34], { tags: true }); PV.nextHint = ['1 + 9 = 10. Tap those 2 carts.', false]; PV.ask(sc, it, 'learn', PV.go); } });
+  S.push({ id: 'teach2', sec: 'learn', label: 'Watch me', run: function (sc) {
+    Y2.demo(sc, 'Watch me: <em>27 + 15 + 13</em>.', [{ yard: [0, 0], carts: C([27, 15, 13]), tags: true, line: '7 + 5? No. 7 + 3 = 10!' },
+      { yard: [3, 10], carts: [null, [1, 5], null], glow: true, line: 'Bring 27 and 13 first.' }, { yard: [4, 0], carts: [null, [1, 5], null], fresh: [3, null], line: 'A new stack: 40.' },
+      { yard: [5, 5], carts: [null, null, null], tags: true, line: '40 + 15 = <b>55</b>.' }]);
   } });
-  S.push({ id: 'review2', sec: 'warm', label: 'Warm-up', run: function (sc) {
-    PV.ask(sc, { kind: 'sum', n: 63, places: 2, say: 'Warm-up! Add them.', show: big('38 + 25'), why: '8 + 5 = 13: trade a tray. 3 + 2 + 1 = 6 tens. <b>63</b>.', pay: '63: you traded!' }, 'learn', PV.go);
-  } });
-  var worked = function (sc, title, ns, notes, lit, end) {
-    var k = 0;
-    PV.show(sc, STAGE.say(title) + '<div class="cards three" id="wc"></div><div class="num" id="wn" style="text-align:center;min-height:56px"></div><ul class="steps">' + notes.map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ul>');
-    var draw = function () { var f = lit[Math.min(k, lit.length - 1)]; PV.$('#wc').innerHTML = ns.map(function (v, i) { return '<div class="card' + (f[0].indexOf(i) >= 0 ? ' pick' : '') + '"><b class="num">' + v + '</b></div>'; }).join(''); PV.$('#wn').innerHTML = f[1]; };
-    draw();
-    var more = function () { k++; draw(); var li = PV.$$('.steps li')[k - 1]; if (li) { li.classList.add('on'); STAGE.speak(li.innerHTML); }
-      if (k < notes.length) PV.next('Show me', more); else { var ul = PV.$$('.steps')[0]; if (ul) ul.insertAdjacentHTML('afterend', '<div class="hpoint">' + end + '</div>'); else PV.fb('ok', end, false); PV.next(); var nb = document.getElementById('next'); if (nb && nb.scrollIntoView) nb.scrollIntoView({ block: 'nearest' }); } };   /* rule 14: the end of the worked example in its own box (no label: it is often the answer); Next scrolls into view when the screen is tall (FIX3-C review) */
-    PV.next('Show me', more);
-  };
-  S.push({ id: 'teach1', sec: 'learn', label: 'Learn', run: function (sc) {
-    worked(sc, 'Watch me add <em>26 + 31 + 14</em>.', [26, 31, 14],
-      ['Look at the ones: 6, 1, 4.', '6 + 4 make a ten! Add 26 + 14 first.', '26 + 14 = 40. A round number!', '40 + 31 = <b>71</b>.'],
-      [[[], ''], [[], '6 · 1 · 4'], [[0, 2], '26 + 14'], [[0, 2], '26 + 14 = 40'], [[0, 1, 2], '40 + 31 = 71']], '26 + 31 + 14 = 71');
-  } });
-  S.push({ id: 'teach2', sec: 'learn', label: 'Learn: any order', run: function (sc) {
-    worked(sc, 'Order does not matter in adding.', [17, 25, 13],
-      ['7 + 3 make a ten. They are not side by side.', 'That is fine! Add 17 + 13 first: 30.', '30 + 25 = <b>55</b>.'],
-      [[[], ''], [[0, 2], '7 + 3 = 10'], [[0, 2], '17 + 13 = 30'], [[0, 1, 2], '30 + 25 = 55']], 'Any order gives the same total.');
-  } });
-  S.push({ id: 'teach3', sec: 'learn', label: 'Learn: why find the ten?', run: function (sc) {
-    worked(sc, 'Why find the ten first?', [24, 35, 16],
-      ['In order: 24 + 35 = 59.', '59 + 16 = 75. A trade! Hard.', 'Ten first: 24 + 16 = 40.', '40 + 35 = <b>75</b>. Same total, easy!'],
-      [[[], ''], [[0, 1], '24 + 35 = 59'], [[0, 1, 2], '59 + 16 = 75'], [[0, 2], '24 + 16 = 40'], [[0, 1, 2], '40 + 35 = 75']], 'Ten first is easier. The total is the same.');
-  } });
-  S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { var it = I.three([18, 24, 12], 'Look at the ones. Which make a ten?'); PV.ask(sc, it, 'learn', PV.go); } });
-  S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['Find two that make a ten.', true];
-    PV.ask(sc, { kind: 'who', say: '<em>35 + 21 + 15</em>. Who\'s right?', show: big('35 + 21 + 15'),
-      opts: [{ name: 'Avi', say: '71', pic: PIC.avi }, { name: 'Chaim', say: '61', pic: PIC.chaim }, { name: 'Eli', say: '70', pic: PIC.eli }], right: 0,
-      why: '5 + 5 make a ten. 35 + 15 = 50. 50 + 21 = <b>71</b>. Chaim forgot the ten. Eli added 35 + 15 as 49.', pay: 'Avi found the ten: 71.' }, 'learn', PV.go);
-  } });
-  S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Look for two that make 10.', true]; PV.ask(sc, I.three(trio(false)), 'learn', PV.go); } });
-  S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { var it = I.story(trio(false)); PV.ask(sc, it, 'learn', PV.go); } });
-  S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
-  /* five tables: the ten in the first and last, the last two, the first and last again with a small total, the first and last of 5s, the first two */
-  var TABLES = [[[23, 31, 17], 'Table 1'], [[16, 22, 34], 'Table 2'], [[28, 19, 12], 'Table 3'], [[45, 26, 15], 'Table 4'], [[37, 13, 24], 'Table 5']], ti = 0;
-  S.push({ id: 'big', sec: 'build', label: 'Set the tables', run: function bigRun(sc) {
-    var t = TABLES[ti], it = I.three(t[0], t[1] + ' gets 3 trays. Find the ten!');
-    it.pay = t[1] + ' gets ' + it.n + ' rugelach.';
-    PV.ask(sc, it, 'learn', function (ok) { if (!ok) { bigRun(sc); return; } PV.log.product.push({ who: t[1], slip: t[0].join(' + ') + ' = ' + it.n }); ti++; if (ti < TABLES.length) bigRun(sc); else PV.go(); },
-      { head: '<p style="margin:0 0 4px;font-weight:800;color:#b5651d">Table ' + (ti + 1) + ' of ' + TABLES.length + '</p>' });
-  } });
-  S.push({ id: 'big2', sec: 'build', label: 'Set the tables', run: function (sc) {
-    PV.ask(sc, { kind: 'pick', say: 'Which table got the most?', opts: ['Table 2: 72', 'Table 4: 86', 'Table 5: 74'], right: 1, n: 'Table 4',
-      why: '86 is the biggest. 8 tens beats 7 tens.', pay: 'Table 4: 86!' }, 'learn', PV.go);
-  } });
-  S.push({ id: 'oops', sec: 'build', label: 'What went wrong?', run: function (sc) {
-    PV.ask(sc, { kind: 'pick', say: 'Naftali got 70. What went wrong?', show: '<div class="guide" style="justify-content:center"><img src="' + PIC.naftali + '" alt="Naftali"><b class="num">27 + 40 + 13 = 70</b></div>',
-      opts: ['He lost the ten from 7 + 3.', 'He took away.', 'He added 40 twice.'], right: 0, n: 'lost the ten',
-      why: '7 + 3 = 10: that is one more ten. 27 + 13 = 40. 40 + 40 = 80.', pay: 'Never lose the ten!' }, 'learn', function () {
-      PV.ask(sc, { kind: 'sum', n: 80, places: 2, say: 'Fix it. What is 27 + 40 + 13?', show: big('27 + 40 + 13'), why: why([27, 40, 13]), pay: '80!' }, 'learn', PV.go);
+  S.push({ id: 'we2', sec: 'together', label: 'Together', run: function (sc) { var it = add([32, 24, 18], { tags: true }); PV.nextHint = ['2 + 8 = 10. Cart 1 and cart 3.', false]; PV.ask(sc, it, 'learn', PV.go); } });
+  S.push({ id: 'practice', sec: 'practice', label: 'Your turn', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
+  G4.checkScreen(S, checkSet, box);
+  G4.done(S, { say: 'You can add <em>three</em> numbers!', pic: Y2.END.pic, alt: Y2.END.alt, title: 'The stone yard', home: 'Add 3 numbers at home. Find 2 that make a ten first.' }, box);
+  /* TEACH IT AGAIN, ANOTHER WAY (TEACH-PRACTICE-DEEPEN 1, Y2): the carts came in; now two at a time on paper: the ten pair, then the last number. */
+  var reteach = function (sc, back) { var N = trio(true), p = pairOf(N), a = N[p[0]], b = N[p[1]], l = N[3 - p[0] - p[1]];
+    PV.show(sc, STAGE.say('Let\'s do it <em>another way</em>: 2, then 1!') + '<p class="hline">' + N.join(' + ') + '. Add ' + a + ' + ' + b + ' first.</p>');
+    PV.next('Show me', function () {
+      PV.nextHint = [a % 10 + ' + ' + b % 10 + ' = 10.', false];
+      PV.ask(sc, { kind: 'pad', n: a + b, max: 2, say: a + ' + ' + b + ' = ?', show: '<div class="num" style="text-align:center">' + a + ' + ' + b + ' = ' + Q + '</div>', short: 'pair ' + a + ' + ' + b, why: a + ' + ' + b + ' = <b>' + (a + b) + '</b>.' }, 'learn', function () {
+        PV.nextHint = ['Stacks, then stones.', false];
+        PV.ask(sc, { kind: 'pad', n: a + b + l, max: 2, say: (a + b) + ' + ' + l + ' = ?', show: '<div class="num" style="text-align:center">' + (a + b) + ' + ' + l + ' = ' + Q + '</div>', short: 'last ' + (a + b) + ' + ' + l, why: (a + b) + ' + ' + l + ' = <b>' + (a + b + l) + '</b>.' }, 'learn', back);
+      });
     });
-  } });
-  S.push({ id: 'mixed', sec: 'mixed', label: 'Mixed review', run: function (sc) {
-    var a = R(31, 89), b = R(11, a - 10); while (a % 10 >= b % 10) { a = R(31, 89); b = R(11, a - 10); }
-    var lo = R(23, 57); while (lo % 10 === 0) lo++; var hi = (Math.floor(lo / 10) + R(2, 3)) * 10;
-    var items = [
-      { kind: 'diff', n: a - b, places: 2, say: 'Take away.', show: big(a + ' − ' + b) },
-      { kind: 'pad', n: hi - lo, say: 'Count up.', show: big(lo + ' + <span style="color:#e0452b">?</span> = ' + hi), why: 'Hop to the next ten, then by tens: <b>' + (hi - lo) + '</b>.' },
-      { kind: 'story', lines: ['Eli has ' + a + ' cups.', 'He gives ' + b + ' away.', 'How many are <b>left</b>?'], op: '-', a: a, b: b, n: a - b, whyOp: 'Some went away: <b>take away</b>.', why: a + ' − ' + b + ' = <b>' + (a - b) + '</b>.' },
-      I.head(trio(false))
-    ];
-    var i = 0, one = function () { if (i >= items.length) { PV.go(); return; } PV.ask(sc, items[i], 'learn', function () { i++; one(); }, { head: '<p style="margin:0 0 4px;font-weight:800;color:#2c6aad">Mixed review · ' + (i + 1) + ' of 4</p>' }); };
-    one();
-  } });
-  var stars = 1;
-  S.push({ id: 'check', sec: 'check', label: 'On your own', run: function (sc) {
-    PV.show(sc, STAGE.say('Now <em>on your own</em>. 6 questions. No hints.') + '<p style="font-size:22px">Get 5 right to pass. Take your time.</p>');
-    PV.next('Start', function () { PV.check(sc, checkSet, function (st) { stars = st; PV.go(); }); });
-  } });
-  S.push({ id: 'done', sec: 'done', label: 'Done', run: function (sc) {
-    PV.show(sc, STAGE.say('I can add 3 numbers. <em>Find the ten!</em>') +
-      '<div class="donepic"><img src="' + PIC.scene + '" alt="Dovid and Zeidy bake together"><div>' + STAGE.finish(stars) + '</div></div>' +
-      '<p style="font-size:20px;text-align:center;margin:0 0 8px"><b>Your Kiddush tables</b></p><div class="product">' +
-      PV.log.product.map(function (o) { return '<div class="slip">' + o.who + '<b>' + o.slip + '</b></div>'; }).join('') + '</div>' +
-      '<div class="home"><b>At home:</b> add the ages of 3 people in your family.</div>');
-    window.__pv.done = true;
-  } });
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ photos: [['/pics/g2m-rugelach-plate.webp','A plate piled with rugelach'],['/pics/g2m-pinwheel-pastries-tray.webp','Rolled pastries on a baking tray'],['/pics/g2m-croissants-baking-tray.webp','Rows of croissants on a baking tray'],['/pics/g2m-cookies-cooling-rack.webp','Cookies cooling on a wire rack']], id: 'g2-add3', skill: 'I can add three numbers by finding a ten first.', builds: 'Adding with a trade', grower: { label: 'Kiddush tray', slots: 40 }, screens: S }); });
+  };
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, scene: Y2.SCENE, reteach: reteach, grower: { label: 'Stones', slots: 20 }, id: 'g2-add3', game: { game: 'yard', skill: 'MATH.OPS.L03.05' },
+    skill: 'I can add three numbers. I find a ten first.', builds: 'add1: add two 2-digit numbers', screens: S }); });
 })();

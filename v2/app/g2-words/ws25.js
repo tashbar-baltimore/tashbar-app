@@ -7,6 +7,9 @@ WSU({
 "id": "g2-ws25",
 "skill": "I can spell short e with ea, short u with ou, and short i with y.",
 "builds": "Unit 14: long e with ea (leaf, mean)",
+"scene": {"pic": "/pics/ws-u25-thread.webp", "alt": "Zaidy threads a needle to sew a button on Naftali's jacket", "places": [{"x": 17, "y": 85, "w": 29, "h": 20}, {"x": 50, "y": 85, "w": 29, "h": 20}, {"x": 83, "y": 85, "w": 29, "h": 20}], "at": {"x": 17, "y": 20, "w": 30}, "grows": {"pieces": ["/pics/ws2-g-button.webp"], "size": 3, "n": 10, "at": [[50, 72, 0], [54, 78, 0], [58, 84, 0], [62, 72, 0], [66, 78, 0], [70, 84, 0], [48, 86, 0], [56, 90, 0], [64, 90, 0], [72, 90, 0]]}},
+"today": "ea can say e. ou can say u. y can say i.",
+"reteach": {"way": "it looks long but sounds short", "teach": [{"label": "head", "title": "Say <em>head</em>.", "parts": ["h", "ea", "d"], "notes": ["h.", "ea says e here.", "d."], "end": "<b>head</b>."}, {"label": "touch", "title": "Say <em>touch</em>.", "parts": ["t", "ou", "ch"], "notes": ["t.", "ou says u here.", "ch."], "end": "<b>touch</b>."}]},
 "say": {
 "trouble": "t · r · ou · b · le"
 },

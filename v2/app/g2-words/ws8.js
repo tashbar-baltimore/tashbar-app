@@ -5,6 +5,9 @@ WSU({
 "id": "g2-ws8",
 "skill": "I can spell words with soft c and soft g.",
 "builds": "Units 1-7: c as in cat and g as in got",
+"scene": {"pic": "/pics/ws-u08-mice.webp", "alt": "Naftali and Chaim watch two white pet mice in a cage on a class shelf", "places": [{"x": 16, "y": 25, "w": 28, "h": 20}, {"x": 16, "y": 75, "w": 28, "h": 20}], "at": {"x": 76, "y": 86, "w": 32}, "grows": {"pieces": ["/pics/ws2-g-peanut.webp"], "size": 3, "n": 10, "at": [[72, 63, 0], [75, 62, 0], [78, 63, 0], [81, 62, 0], [84, 63, 0], [87, 62, 0], [90, 63, 0], [93, 62, 0], [96, 63, 0], [74, 60, 0]]}},
+"today": "c can say s. g can say j.",
+"reteach": {"way": "look at the letter after c or g", "teach": [{"label": "ice", "title": "Look at <em>ice</em>.", "parts": ["i", "c", "e"], "notes": ["i.", "c, then e: c says s.", "e."], "end": "e after c: c says s. <b>ice</b>."}, {"label": "cage", "title": "Look at <em>cage</em>.", "parts": ["c", "a", "g", "e"], "notes": ["c, then a: c says k.", "a.", "g, then e: g says j.", "e."], "end": "<b>cage</b>."}]},
 "groups": [
 {
 "bin": "soft c: ce (as in spice)",
