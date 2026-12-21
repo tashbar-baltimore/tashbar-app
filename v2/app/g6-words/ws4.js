@@ -23,7 +23,7 @@ groups: [
  { blank: 'mot', bin: 'mot: move', tap: 'mot (move)', tapSay: 'Tap the words with mot. Mot means move.', words: ['motor', 'motion', 'promote', 'emotion', 'locomotive'] }
 ],
 SENT: {
- erupt: 'The volcano may ___ soon.', interrupt: 'Please don’t ___ when Abba is talking.', disrupt: 'Loud noise will ___ the class.', abrupt: 'The bus came to an ___ stop.', rupture: 'A pipe can ___ when the water freezes.', eruption: 'The ___ sent smoke high into the sky.',
+ erupt: 'The volcano may ___ soon.', interrupt: 'Please don’t ___ Abba when he is talking. Wait until he stops.', disrupt: 'The big snow will ___ the bus times. All the buses will be late.', abrupt: 'The bus came to an ___ stop.', rupture: 'A pipe can ___ when the water freezes.', eruption: 'The ___ sent smoke high into the sky.',
  construct: 'The workers will ___ a new school.', structure: 'A bridge is a strong ___.', instruct: 'The coach will ___ us in swimming.', instructor: 'Our swimming ___ is very patient.', destruction: 'The storm caused a lot of ___.', obstruct: 'A fallen tree can ___ the road.',
  motor: 'The boat has a loud ___.', motion: 'The ___ of the waves made me sleepy.', promote: 'Rebbi will ___ him to the top reading group.', emotion: 'Joy is a happy ___.', locomotive: 'The ___ pulled the long train.'
 },
@@ -33,9 +33,9 @@ warm: [ ['predict', 'Can you predict who will win?'], ['description', 'Write a d
 review: [ ['tractor', 'The farmer drove his tractor.'], ['mission', 'Our mission is to help Bubby move.'] ],
 heart: [ ['honest', 'Always be honest.'], ['muscle', 'Lifting makes a strong muscle.'] ],
 sortSay: 'Sort by the root.', sortHint: 'Tap 🔊. Do you hear rupt, struct or mot?',
-hook: { label: 'Break, build, move', title: 'Three Latin roots.', pic: '/pics/ws6-sc-lab.webp', alt: 'The science lab: five jars with blank labels and a blank whiteboard',
+hook: { label: 'Break, build, move', title: 'Rupt means break. Struct means build. Mot means move.', pic: '/pics/ws6-sc-lab.webp', alt: 'The science lab: five jars with blank labels and a blank whiteboard',
  pair: [ { text: 'A volcano can <b>erupt</b>.', pic: '/pics/model-volcano-pink-foam.webp', alt: 'A model volcano covered in bubbly foam' },
-         { text: 'We <b>construct</b> the page, one column at a time.', pic: '/pics/ws6-sc-layout.webp', alt: 'Boys lay out a big page with four columns' } ] },
+         { text: 'Abba and his son <b>construct</b> a sukkah.', pic: '/pics/core-c45-p-sukkah.webp', alt: 'A father and his son build a sukkah at night' } ] },
 hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="spsent">The ___ sent smoke high into the sky.</p>', opts: ['erupshun', 'eruption'], right: 1, n: 'eruption',
  why: 'e + rupt + ion: <b>eruption</b>.', pay: 'eruption!' },
 teach: [

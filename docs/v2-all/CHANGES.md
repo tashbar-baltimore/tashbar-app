@@ -370,3 +370,4 @@ Every change to `v2/app/stage/` (the lesson core) or the one look and button kit
 - 2026-12-21 (WS6): ws-unit.js `PARTS`: a note in brackets in a say line is not a part.
 - 2026-12-21 WS6: mk-ws.js: dropped the four G6U11 'also fits' entries (nervous, curious, furious, courageous); their sentences now have one word that fits (review 9). Level 6 Unit 11 game has 15 fit rows again.
 - 2026-12-21 WS6: ws-unit.js PARTS removes bracket notes before it cuts at the colon, so a note with a colon in it ('(vary: y to i)', '(keep the e: soft g)') no longer turns a build into letter tiles (review 9 rescore).
+- 2026-12-21 WS6: mk-ws.js: dropped three G6U14 'also fits' entries (excitement, generosity, friendship); their sentences now have one word that fits (review 10). G6U14 game has 18 fit rows.

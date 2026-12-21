@@ -23,7 +23,7 @@ const BLOCK = {
   'G4U2:fit:rail': 'gate also fits (a stair gate)', 'G4U6:fit:unpack': 'rewash also fits',   /* WS4 review of the Unit 1-14 scenes */
   /* WS7 review 2 MUST 1: classify also fits 'put into groups'; identify nearly fits 'point it out'; soft second answers from review 1 */
   'G7U12:fit:musician': 'physician also fits', 'G5U19:fit:searcher': 'rancher also fits', 'G8U9:fit:laboratory': 'library also fits', 'G5U20:fit:hesitance': 'persistence nearly fits',
-  'G6U14:fit:excitement': 'activity nearly fits', 'G7U12:fit:confusion': 'attention nearly fits', 'G5U19:fit:moisture': 'mixture nearly fits',
+  'G7U12:fit:confusion': 'attention nearly fits', 'G5U19:fit:moisture': 'mixture nearly fits',
   'G6U13:fit:attractive': 'every an- wrong gate also fits a window display', 'WS18:fit:oar': 'only oar takes an (no other vowel word fits)', 'G8U9:fit:ordinary': 'only ordinary takes an',
   'G6U13:fit:repetitive': 'creative also fits a long song', 'G6U13:fit:positive': 'active nearly fits',
   'G6U16:fit:gardening': 'helping also fits Zeidy in the spring',
@@ -33,7 +33,7 @@ const BLOCK = {
   'WS27:fit:ninety': 'nine also fits', 'WS29:fit:explain': 'display also fits', 'WS26:fit:lady': 'a magnet or letter can sit there too', 'WS28:fit:paddle': 'pad nearly fits',
   'G6U3:fit:transcribe': 'dictate also fits', 
   'G6U12:fit:distant': 'different also fits', 'G6U12:fit:elegant': 'excellent also fits', 'G6U12:fit:excellent': 'efficient also fits', 'G6U12:fit:efficient': 'excellent also fits',
-  'G6U13:fit:informative': 'attractive also fits', 'G6U13:fit:decorative': 'attractive also fits', 'G6U14:fit:generosity': 'leadership also fits', 'G6U14:fit:friendship': 'generosity also fits',
+  'G6U13:fit:informative': 'attractive also fits', 'G6U13:fit:decorative': 'attractive also fits', 
   'G6U14:rhyme:chip': 'friendship also rhymes with ship', 'G6U16:fit:hopping': 'jumping also fits', 'G7U3:fit:vocabulary': 'capacity nearly fits',
   'G7U4:fit:autograph': 'photograph also fits', 'G7U4:fit:photograph': 'autograph also fits', 'G7U7:fit:sanity': 'serenity also fits', 'G7U10:fit:loosen': 'loose is a verb too', 'G7U10:sort:quite': 'quite is not plainly a describing word',
   /* WS7: words not for our boys' cards (violence); told the lesson owner (WS6) */
