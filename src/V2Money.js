@@ -157,6 +157,7 @@ function v2LessonSave(token, sid, lesson, round) {
       if (real) {
         st.passed = day;
         pay('lessonPassed', 'pass');
+        if (typeof v2bPassedPage_ === 'function') v2bPassedPage_(bid, L.page);   /* he moves up his ladder (src/V2Boys.js; LIVE-STAFF) */
         if (set === 'A' && right === of) pay('lessonClean', 'clean');
       }
     }

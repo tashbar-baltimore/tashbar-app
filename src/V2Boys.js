@@ -202,7 +202,9 @@ function v2bApproved_() {
 }
 /* ---------- his day: the next approved lesson at his level on each subject, then its game ---------- */
 var V2B_GAMES = { yard: "The Builders' Yard", 'sky-bridges': 'The Sky Bridges', snowline: 'Snowline', 'case-files': 'The Case Files', bakery: 'The Bakery', market: 'Market Street',
-  'word-tower': 'The Word Tower', 'switch-yard': 'The Switch Yard', 'midbar-dash': 'Midbar Dash' };
+  'word-tower': 'The Word Tower', 'switch-yard': 'The Switch Yard', 'midbar-dash': 'Midbar Dash',
+  'cedar-peak': 'The Cedar Peak Cup', trail: 'The Trail Riders', 'cable-car': 'The Last Cable Car', 'focus-cart': 'The Downhill Run', river: 'The River Run', flight: 'The Valley Flight',
+  harbour: 'The Harbour Pilot', case: 'The Case Files', 'quiz-show': 'Quiz Showdown' };   /* staff see the game's name, never its folder (LIVE-STAFF) */
 function v2bKid_(token) {
   var s = msSession_(token); if (s.role !== 'kid2') throw new Error('Please sign in with your code.');
   var b = v2bBoys_().filter(function (x) { return x.id === String(s.sid); })[0]; if (!b) throw new Error('Please sign in again.');
@@ -234,13 +236,23 @@ function v2bFinished(token, lessonId) {
   var s = msSession_(token); if (s.role !== 'kid2') throw new Error('Please sign in with your code.');
   lessonId = String(lessonId || '');
   var L = v2bApproved_().filter(function (x) { return x.id === lessonId; })[0]; if (!L) throw new Error('That lesson is not in 2.0.');
-  return sgLock_(function () {
-    var b = v2bKid_(token), S = v2bSubj_(L.subject), n = v2bNext_(b, S);
-    if (!n.lesson || n.lesson.id !== L.id) return { ok: true, moved: false };
-    var from = b.levels[S.key], to = n.rung + 1 < S.rungs.length ? S.rungs[n.rung + 1].k : S.rungs[n.rung].k;
-    b.done.push(L.id); b.levels[S.key] = to;
-    var sh = v2bTab_(V2B.BOYS); sh.getRange(b.row, 7, 1, 2).setValues([[JSON.stringify(b.levels), JSON.stringify(b.done)]]);
-    v2bTab_(V2B.LOG).appendRow([new Date(), b.id, S.key, from, to, 'finished ' + L.title, 'kid2', b.id, v2bName_(b)]);
-    return { ok: true, moved: true, level: v2bLevelWords_(S.key, to) };
-  });
+  return sgLock_(function () { return v2bMoveUp_(v2bKid_(token), L); });
+}
+/* move boy b up past lesson L when L is his next lesson on its subject (call inside sgLock_) */
+function v2bMoveUp_(b, L) {
+  var S = v2bSubj_(L.subject), n = S ? v2bNext_(b, S) : {};
+  if (!n.lesson || n.lesson.id !== L.id) return { ok: true, moved: false };
+  var from = b.levels[S.key], to = n.rung + 1 < S.rungs.length ? S.rungs[n.rung + 1].k : S.rungs[n.rung].k;
+  b.done.push(L.id); b.levels[S.key] = to;
+  var sh = v2bTab_(V2B.BOYS); sh.getRange(b.row, 7, 1, 2).setValues([[JSON.stringify(b.levels), JSON.stringify(b.done)]]);
+  v2bTab_(V2B.LOG).appendRow([new Date(), b.id, S.key, from, to, 'finished ' + L.title, 'kid2', b.id, v2bName_(b)]);
+  return { ok: true, moved: true, level: v2bLevelWords_(S.key, to) };
+}
+/* LIVE-STAFF 2026-12-21: the server recorded his pass (src/V2Money.js v2LessonSave: a real check, a sitting long enough), so he moves up
+   here too. The lesson engine never sends the Royal Road a {tl2:'done'} (it goes straight on to the game half), so without this a boy who
+   passed was given the same lesson again the next day. Call inside sgLock_. */
+function v2bPassedPage_(bid, page) {
+  var pg = String(page || '').replace(/^\/+|\.html$/g, ''), b = v2bBoys_().filter(function (x) { return x.id === String(bid); })[0];
+  var L = v2bApproved_().filter(function (x) { return String(x.page || '').replace(/^\/+|\.html$/g, '') === pg; })[0];
+  return b && L ? v2bMoveUp_(b, L) : { ok: true, moved: false };
 }
