@@ -181,8 +181,8 @@
       { draw: function () { cups(3, 4, 12, 3, 4, 'Empty! 4 scoops'); }, line: 'Empty after 4 scoops. 3 ÷ 3/4 = 4.' },
       { draw: function () { cups(3, 4, 12, 3, 4, '3 × 4/3 = 12/3 = 4'); }, line: 'Flip the second and multiply: 3 × 4/3 = 4.' }]);
   } });
-  S.push({ id: 'we5', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Scoop until the cups are empty. Count the scoops.', false]; PV.ask(sc, fitAct('unit'), 'learn', PV.go); } });
-  S.push({ id: 'we6', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Each scoop takes the same parts. Keep going until empty.', false]; PV.ask(sc, fitAct('frac'), 'learn', PV.go); } });
+  S.push({ id: 'we5', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['How many scoops fill one cup? Then times the cups.', false]; PV.ask(sc, fitAct('unit'), 'learn', PV.go); } });
+  S.push({ id: 'we6', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Count the parts in all. How many parts does one scoop take?', false]; PV.ask(sc, fitAct('frac'), 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
   G4.checkScreen(S, checkSet, bx);
   G4.done(S, { say: 'Times: a part of a part. Divide: how many fit.', pic: PIC.scene, alt: PIC.alt, title: 'The latke stand is ready', home: 'Take a recipe. Make half of it. Write the new amounts.' }, bx);

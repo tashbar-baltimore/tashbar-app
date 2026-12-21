@@ -77,10 +77,11 @@
     for (v = LO; v <= HI; v += 5) { var big = v % 10 === 0;
       h += '<div style="position:absolute;left:' + (big ? 42 : 43.5) + '%;width:' + (big ? 6.5 : 3.5) + '%;top:' + Y(v) + '%;border-top:' + (v === 0 ? 4 : big ? 3 : 2) + 'px solid ' + (v === 0 ? '#c0392b' : '#2a1a08') + ';pointer-events:none"></div>';
       if (big) h += '<div class="pv-tlab" style="left:37%;top:' + Y(v) + '%">' + T(v / 10, 10) + '</div>'; }
-    h += '<div class="pv-vlab" style="left:62%;top:' + Y(0) + '%;background:#fde3de">today 0</div>';
+    var near = function (v) { return (o.marks || []).some(function (m) { return Math.abs(m[0] - v) <= 2; }); };   /* rev11: labels never cover each other */
+    if (!near(0) && Math.abs(o.lv) > 2) h += '<div class="pv-vlab" style="left:62%;top:' + Y(0) + '%;background:#fde3de">today 0</div>';
     (o.dots || []).forEach(function (d) { h += '<div class="pv-hopdot" style="left:47%;top:' + Y(d) + '%"></div>'; });
     (o.marks || []).forEach(function (m) { h += '<div style="position:absolute;left:42%;width:22%;top:' + Y(m[0]) + '%;border-top:3px dashed #1d5fb0;pointer-events:none"></div><div class="pv-vlab" style="left:68%;top:' + Y(m[0]) + '%">' + m[1] + '</div>'; });
-    h += '<div class="pv-vlab big" style="left:' + (o.lv === 0 ? 30 : 62) + '%;top:' + Y(o.lv) + '%">water ' + M(o.lv) + '</div>';
+    if (!near(o.lv)) h += '<div class="pv-vlab big" style="left:' + (o.lv === 0 ? 30 : 62) + '%;top:' + Y(o.lv) + '%">water ' + M(o.lv) + '</div>';
     if (o.note) h += '<div class="pv-vlab big" style="left:50%;top:95%">' + o.note + '</div>';
     var el = $('#pvspots'); if (el) el.innerHTML = h; };
   var path = function (e, n) { var ds = []; for (var i = 1; i < n; i++) ds.push(i * e); return ds; };

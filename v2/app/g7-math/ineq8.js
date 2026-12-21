@@ -129,7 +129,7 @@
   var lineAct = function (neg) { var a, k, b, op, c;
     for (;;) { a = neg ? -R(2, 5) : R(1, 4); k = R(-5, 6); b = R(0, 2) ? R(-9, 9) : 0; op = PV.pick(['<', '>', '≤', '≥']); c = a * k + b; if (a === 1 && !b) continue; if (Math.abs(c) <= 40) break; }
     var sol = a < 0 ? FLIP[op] : op, ineq = T(a, 'n') + (b ? plus(b) : '') + ' ' + op + ' ' + sg(c), ans = 'n ' + sol + ' ' + sg(k), lo = k - R(3, 9);
-    var it = { kind: 'stretch', act: true, drawn: 1, a: a, b: b, c: c, op: op, k: k, sol: sol, ans: ans, n: ans, say: 'Solve ' + ineq + '. Show every answer.', show: tell('Tap a number on the line to test it.'), short: ineq, pay: ans + '!',
+    var it = { kind: 'stretch', act: true, drawn: 1, a: a, b: b, c: c, op: op, k: k, sol: sol, ans: ans, n: ans, say: 'Solve ' + ineq + '. Show every answer.', show: tell('Solve it. Then test 2 numbers to see if you are right.'), short: ineq, pay: ans + '!',
       why: (b ? (b > 0 ? 'Take ' + b + ' from both: ' : 'Add ' + -b + ' to both: ') + T(a, 'n') + ' ' + op + ' ' + sg(c - b) + '. ' : '') + (a !== 1 ? 'Divide by ' + p(a) + (a < 0 ? '. A minus flips the sign' : '') + ': ' : '') + '<b>' + ans + '</b>. ' +
         (sol === '≤' || sol === '≥' ? 'Filled dot: ' + sg(k) + ' is an answer.' : 'Open dot: ' + sg(k) + ' is not an answer.') };
     it.draw = function (sc, head, finish) { var x = lo + 6 === k ? lo + 3 : lo + 6, filled = false, dir = 0, marks = {}, done = false;
@@ -138,6 +138,7 @@
       var show = function () { lineDraw({ ineq: ineq, lo: lo, x: x, filled: filled, dir: dir, marks: marks, tap: !done, note: 'Your answer: n ' + signOf(dir, filled) + ' ' + sg(x) });
         $('#lf').textContent = filled ? 'Empty the dot' : 'Fill the dot';
         document.querySelectorAll('[data-tk]').forEach(function (t) { t.onclick = function () { var v = +t.dataset.tk, val = a * v + b, ok = TEST[op](val, c);
+          if (marks[v] == null && Object.keys(marks).length >= 2) { PV.info('You tested 2 numbers. Now set the dot and the arrow.'); return; }
           marks[v] = ok; STAGE.tone([[ok ? 660 : 300, .05, .1, 'sine']]);
           $('#rl').textContent = 'n = ' + sg(v) + ': ' + (a === 1 ? '' : a === -1 ? '−' : a + ' × ') + p(v) + (b ? plus(b) : '') + ' = ' + sg(val) + '. ' + sg(val) + ' ' + op + ' ' + sg(c) + (ok ? ' is true.' : ' is not true.'); show(); }; }); };
       $('#ld').onclick = function () { if (x > lo) { x--; show(); } };
@@ -149,7 +150,7 @@
         var got = 'n ' + signOf(dir, filled) + ' ' + sg(x), ok = got === ans, wantF = sol === '≤' || sol === '≥', wantD = sol === '>' || sol === '≥' ? 1 : -1;
         done = true; show();
         finish(ok, got, $('#lk'), ok ? it.why : (x !== k ? 'The dot goes on ' + sg(k) + '. ' : filled !== wantF ? 'Open for < and >. Filled for ≤ and ≥. ' : a < 0 ? 'You divided by a minus. Flip the sign. ' : 'Test a number on each side. ') + it.why); };
-      $('#rl').textContent = 'Test a number. Then set the dot and the arrow.'; show(); };
+      $('#rl').textContent = 'Solve it. Then test 2 numbers.'; show(); };
     it.auto = function (wrong) { var i, from = lo + 6 === k ? lo + 3 : lo + 6, wantD = sol === '>' || sol === '≥' ? 1 : -1;
       var t = $('[data-tk="' + k + '"]'); if (t) t.dispatchEvent(new MouseEvent('click', { bubbles: true }));
       for (i = from; i < k; i++) $('#lu').click(); for (i = from; i > k; i--) $('#ld').click();
@@ -213,12 +214,12 @@
       { draw: LD(Object.assign({}, L, { marks: { 5: true, 4: false } })), line: 'Test 4: 4 + 3 = 7. Not more than 7.' },
       { draw: LD(Object.assign({}, L, { marks: { 5: true, 4: false }, x: 4, note: 'n > 4' })), line: 'The dot goes on 4. Open: 4 is not an answer.' },
       { draw: LD(Object.assign({}, L, { marks: { 5: true, 4: false }, x: 4, dir: 1, note: 'n > 4' })), line: 'The arrow shows every answer above 4.' },
-      { draw: LD({ ineq: 'n + 3 ≥ 7', lo: -2, marks: { 4: true }, x: 4, filled: true, dir: 1, note: 'n ≥ 4' }), line: 'At least 7? Then 4 works. Fill the dot.' }]);
+      { draw: LD({ ineq: 'n + 3 ≥ 7', lo: -2, marks: { 4: true }, x: 4, filled: true, dir: 1, note: 'n ≥ 4' }), line: 'n + 3 ≥ 7 means 7 or more. 4 + 3 = 7 works. Fill the dot.' }]);
   } });
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Solve it like an equation. Then test a number.', false]; PV.ask(sc, lineAct(false), 'learn', PV.go); } });
   S.push({ id: 'teach3', sec: 'learn', label: 'Watch me: the minus flips it', run: function (sc) { var L = { ineq: '−2n < 6', lo: -7 };
     demo(sc, 'Divide by a minus: <em>flip</em> the sign.', [
-      { draw: LD(L), line: 'n is times −2. Divide both sides by −2.' },
+      { draw: LD(L), line: 'n is multiplied by −2. Divide both sides by −2: 6 ÷ (−2) = −3.' },
       { draw: LD(Object.assign({}, L, { marks: { 0: true } })), line: 'Test 0: −2 × 0 = 0. 0 < 6. True.' },
       { draw: LD(Object.assign({}, L, { marks: { 0: true, '-5': false } })), line: 'Test −5: −2 × (−5) = 10. Not less than 6.' },
       { draw: LD(Object.assign({}, L, { marks: { 0: true, '-5': false }, x: -3, dir: 1, note: 'n > −3' })), line: 'The answers go up. < turned into >: n > −3.' }]);
