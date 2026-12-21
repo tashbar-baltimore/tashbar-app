@@ -123,7 +123,7 @@
       var bot = [0, 0, 0, 0, 0, 0], left = top.map(function (k) { return k > 0; }), padOn = false;
       PV.show(sc, head + STAGE.say(it.say) + '<div class="runline" id="rl"></div><p class="hline" id="f5q" style="font-size:24px;font-weight:800" hidden>' + (o.ask || 'What number is in the bottom row?') + '</p><div id="f5p" hidden></div>');
       var draw = function (fr) { var rest = left.some(Boolean);
-        F5.board({ rows: [top, bot], names: o.names || ['Gave', L ? '10 times' : '÷ 10'], tap: rest ? 'row0' : '', fresh: { 1: fr || [] }, digits: rest ? [0] : true, faded: { 0: top.map(function (k, c) { return k && !left[c] ? c : -1; }) } });
+        F5.board({ rows: [top, bot], names: o.names || ['Gave', L ? '10 times' : '÷ 10'], tap: rest ? 'row0' : '', fresh: { 1: fr || [] }, digits: [0], faded: { 0: top.map(function (k, c) { return k && !left[c] ? c : -1; }) } });
         if (!quiet) $('#rl').innerHTML = rest ? (L ? 'Tap each place. Its discs move one place left.' : 'Tap each place. Its discs move one place right.') : (L ? 'Every disc moved one place left.' : 'Every disc moved one place right.');
         $$('#f5b .f5-st.tap').forEach(function (b) { b.onclick = function () { var c = +b.dataset.f5s.split('-')[1]; if (!left[c]) return;
           var to = L ? c - 1 : c + 1;
@@ -131,7 +131,7 @@
           if (to > 5) { PV.info('A 1 cannot be cut into ten parts here. Only numbers that end in 0 here.'); return; }
           bot[to] = top[c]; left[c] = false; STAGE.tone([[520, .06], [700 + to * 20, .1]]); draw([to]); up(); }; }); };
       var up = function () { if (padOn || left.some(Boolean)) return; padOn = true; $('#f5p').hidden = false; $('#f5q').hidden = false; };
-      PV.pad($('#f5p'), function (val, el) { finish(val === goal, val, el, it.why); }, 3);
+      PV.pad($('#f5p'), function (val, el) { finish(val === goal, val, el, it.why); }, 6);
       draw(); up(); };
     it.auto = function (wrong) { for (var c = 0; c < 6; c++) if (top[c]) { var b = $('#f5b [data-f5s="0-' + c + '"]'); if (b) b.click(); } typeIn($('#f5p'), wrong ? goal + 1 : goal); };
     return it;
