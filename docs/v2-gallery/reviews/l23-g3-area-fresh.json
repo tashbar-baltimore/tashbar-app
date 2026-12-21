@@ -1,0 +1,81 @@
+{
+ "reviewer": "fresh reviewer (did not write these lessons)",
+ "date": "2026-12-21",
+ "build": "dda977a5d (branch claude/charming-tesla-0uh6a0)",
+ "method": "Round 1: read meas3a.js, per3.js, floor3.js (F3.show, F3.area, F3.per, F3.demo), G4.checkScreen/G4.done, PV.ask keepDraw, half.js pairings and Sky Bridges level AR (bank.js EX7.AR). Worked every question kind over every draw of rc() (meas3a: r 2-6, c 3-8, 23 floors; per3: 21 floors) by algebra: answers, oops decoys (r+c vs c and (r+1)c; rc vs r+c, 2c+r, c+2r, and vs the right perimeter 2(r+c)). Counted words in every line a boy sees. Looked at robot screens (scale 1): sh23 meas3a 1366 teach2, practice 014 and 016 (side mode), done; sh24 per3 1366 practice 012, 014, 016 (missing side), check 026 (oops), 027, and 390 check 029 and 031.",
+ "lessons": {
+  "g3-math/meas3a": {
+   "scores": {
+    "1 skill stated": 5,
+    "2 builds on": 5,
+    "3 proven order": 3,
+    "4 every tap thinks": 4,
+    "5 words a weak reader gets": 3,
+    "6 How to do it": 4,
+    "7 right answers": 5,
+    "8 pictures": 3,
+    "9 frum, warm, kosher": 5,
+    "feel": 4,
+    "pair": 3,
+    "words": 3
+   },
+   "lowest score": 3,
+   "wrongAnswers": 0,
+   "proofCheck": [
+    { "q": "answers right for every draw (rows r*c, side r, story r*c, reteach r*c, warm-up a*b)", "yes": true },
+    { "q": "oops decoys false for every draw: 'only one row' = c and 'one row too many' = (r+1)c never equal r+c (r >= 2, c >= 3)", "yes": true },
+    { "q": "any two choices both true", "yes": false },
+    { "q": "the missing side (side mode) has its own Watch me and Together", "yes": false },
+    { "q": "every instruction line 8 words or fewer", "yes": false }
+   ],
+   "why": "Sound core: laying the floor row by row on the picture is the math, and the side mode (lay rows of c, stop at the total, Done) is a real decision. All answers right. Below 4: (1) the missing side is in practice level 2-3 and in 2 of the 6 check items but is never shown in a Watch me or done in a Together (1b: a Watch me and a Together for each way). (2) 'How long is the floor?' asks for the row count with no side labels drawn; when r < c (e.g. 2 rows of 8) the answer is the SHORT side, so 'long' misleads, and the lesson never says that each row is 1 foot. (3) 'square feet' is used from the first Watch me but never taught. (4) The game level AR is half perimeter (fence around, perimeter missing side, the word 'perimeter'), which meas3a never teaches, so pair is 3. Practice and art otherwise fine for stand-ins.",
+   "mustFix": [
+    "meas3a.js: add a Watch me + Together for the missing side before the practice (e.g. teach3: F3.demo 'Watch me: 12 mats, 4 in a row.' steps laying rows of 4 with tags 4, 8, 12, then '3 rows. The side is 3 feet.'; we3: side(2, 7, { tags: true }) with PV.nextHint). Keep the Watch me/Together floors out of rc().",
+    "floor3.js F3.area side mode + meas3a.js side(): ask the side, not 'how long'. Draw the floor with labels { c ft on top, ? ft on the side } (q: 'h') and change the pad line 'How long is the floor?' to 'How many feet is the ? side?'; change say to n + ' mats, ' + c + ' in a row. Find the ? side.'; why: '... The ? side is <b>r</b> feet.' (matches the game's 'How long is the other side?').",
+    "meas3a.js hook: teach 'square feet' on the picture: hline 'Each mat is 1 foot on each side.' then a second line 'One mat is 1 square foot.' (or add it as the last Watch me 1 step before '12 mats ...').",
+    "meas3a.js G4.done home: 12-word sentence; split, e.g. 'Look at your kitchen floor tiles. Count the rows. Times the tiles in one row.'",
+    "pair (half.js 'g3-math/meas3a', level AR): half of AR is perimeter, not yet taught. Since the game is closed, open the game half only after per3 (one game half for the pair, on per3, and meas3a gets its short try + check only), or have the next lesson's game level begin after per3; write the choice in the pull request."
+   ],
+   "verified": [],
+   "round": 1
+  },
+  "g3-math/per3": {
+   "scores": {
+    "1 skill stated": 5,
+    "2 builds on": 5,
+    "3 proven order": 3,
+    "4 every tap thinks": 3,
+    "5 words a weak reader gets": 3,
+    "6 How to do it": 4,
+    "7 right answers": 1,
+    "8 pictures": 3,
+    "9 frum, warm, kosher": 5,
+    "feel": 3,
+    "pair": 4,
+    "words": 3
+   },
+   "lowest score": 1,
+   "wrongAnswers": 1,
+   "proofCheck": [
+    { "q": "answers right for every draw", "yes": false },
+    { "q": "oops: Shmuel's number r*c is never the right perimeter 2(r+c)", "yes": false },
+    { "q": "oops decoys false: r+c, 2c+r, c+2r never equal r*c (rc() excludes them)", "yes": true },
+    { "q": "missing side answer hidden from the picture", "yes": false },
+    { "q": "the missing side has its own Watch me and Together", "yes": false },
+    { "q": "every instruction line plain and 8 words or fewer", "yes": false }
+   ],
+   "why": "WRONG ANSWER: rc() allows r=3,c=6 and r=6,c=3, where the area 18 equals the perimeter 2(3+6)=18. The oops then says 'Shmuel says the boards are 18 feet. What went wrong?' and marks 'He counted the 18 mats inside.' right, but 18 feet IS right: nothing went wrong (2 of 21 floors, about 1 oops in 10). Also: the missing-side floor (practice and check) draws the dashed mat grid, so he counts the rows of squares beside the '? ft' label and reads the answer by looks (seen in sh24 per3 016 and 390-029). The missing side is in practice and the check but has no Watch me or Together. Practice is per, per, miss, per, story, miss: 4 of 6 the same tap-4-sides-then-add screen with new numbers (story is the same act with another line), and the second way (long + short, 2 times) is never an act he does; tapping the 4 sides in any order is not thinking. 'Boards around?' and 'Long + short, 2 times.' are shorthand, not a plain ask. Good: the Watch me board-by-board on the picture, the oops (else) finds the real mistake, why lines are clear, the game level fits (fence and perimeter missing side).",
+   "mustFix": [
+    "per3.js rc(): add r * c === 2 * (r + c) to the excluded floors (removes 3 by 6 and 6 by 3, where the area equals the perimeter and the oops has no mistake).",
+    "floor3.js F3.show: add an option to draw no mat grid (e.g. o.grid === false skips the dashed f3-cell spans), and use it in per3.js I.miss keepDraw (F3.show(r, c, { boards: [1,1,1,1], labels: 'all', q: 'h', grid: false })) so the ? side cannot be counted off the picture.",
+    "per3.js: add a Watch me + Together for the missing side (e.g. 'Watch me: boards 16 feet. Top 5.' steps: 5 + 5 = 10; 16 − 10 = 6 for the 2 ? sides; each is 3) before the practice; keep its floor out of rc().",
+    "per3.js second way as an act: make we2 (or practice level 3) an F3 act where he lays one long and one short board, the line shows c + r = s, then the other two appear and he types s + s (e.g. an F3.per option o.half that lays the matching side when he taps one). Replace one of the per() items in LEVELS with it so the practice changes as it goes (no more 4 of 6 the same screen).",
+    "per3.js I.story say: 'A floor ' + r + ' by ' + c + ' feet. Boards around?' -> 'A floor ' + r + ' by ' + c + ' feet. Put boards all around.'",
+    "per3.js we2 say: '4 by 7. Long + short, 2 times.' -> '4 by 7. Add a long and a short side. Then do it 2 times.' split into two short lines, e.g. 'Add 7 + 4. Then add it 2 times.'",
+    "per3.js reteach ('another way'): it is the same adding as Watch me 1. Make it a different way, e.g. walk the edge: tap foot by foot along the boards and count 1, 2, 3 ... all the way around (each tap one foot of board), then type the total."
+   ],
+   "verified": [],
+   "round": 1
+  }
+ }
+}

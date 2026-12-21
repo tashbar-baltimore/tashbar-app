@@ -479,7 +479,6 @@
     'g1-math/eqs': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.OPS.L02.08', lv: 'EQ', does: 'make both sides the same' },
     'g2-math/num1': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.OPS.L03.11', lv: 'OE', does: 'odd and even' },
     'g3-math/pat1': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.OPS.L04.10', lv: 'PT', does: 'find the rule' },
-    'g3-math/meas3a': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.MEAS.L05.02', lv: 'AR', does: 'area: rows times columns' },
     'g8-math/nonlin9': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'g8-math/nonlin9', lv: 'NL', does: 'linear or not' },
     'g8-math/root9': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.NUM.L09.02', does: 'square and cube roots' },
     'g8-math/real9': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.NUM.L09.01', does: 'rational or irrational' },

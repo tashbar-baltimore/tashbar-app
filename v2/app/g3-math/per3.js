@@ -4,22 +4,27 @@
    does the practice. The world of the unit: the sukkah floor (floor3.js, order L23-SUKKAH): boards go along the edge of the floor.
    Two ways, each a Watch me then a Together:
      board by board: tap each side to lay its board; add the 4 sides (5 + 3 + 5 + 3 = 16).
-     long + short, then 2 times: 6 + 4 = 10; 10 + 10 = 20.
+     long + short, then 2 times: 6 + 4 = 10; 10 + 10 = 20 (an act: he lays one long and one short board, the other two follow).
    Deepen: the missing side (boards 20 feet in all, one side 6: the other side?). The mistake taught head-on (check): he counted the mats (the area).
-   Teach it again another way (L.reteach): write the 4 sides as one adding sentence.
+   The ? side: Watch me 3 by 4 with 14 feet of boards; Together 2 by 5.
+   Teach it again another way (L.reteach): lay the boards foot by foot all around, and count each foot.
    Game half: The Sky Bridges (MATH.MEAS.L05.02, level AR). */
 (function () {
   var R = PV.rnd, BG = G1M.big;
-  var rc = function () { var r, c, t = 0; do { r = R(2, 6); c = R(3, 8); } while ((r === c || r === 3 && c === 5 || r === 2 && c === 6 || r === 4 && c === 6 || r === 4 && c === 7 || r * c === 2 * r + c || r * c === r + 2 * c) && ++t < 80); return [r, c]; };   /* never the Watch me / Together; the area never equals 3 sides */
+  var rc = function () { var r, c, t = 0; do { r = R(2, 6); c = R(3, 8); } while ((r === c || r === 3 && c === 5 || r === 2 && c === 6 || r === 4 && c === 6 || r === 4 && c === 7 || r === 3 && c === 4 || r === 2 && c === 5 || r * c === 2 * (r + c) || r * c === 2 * r + c || r * c === r + 2 * c) && ++t < 80); return [r, c]; };   /* never the Watch me / Together; the area never equals 3 sides */
   var per = function (r, c, o) { o = o || {}; var p = 2 * (r + c); return F3.per({ r: r, c: c, say: o.say || r + ' by ' + c + '. Lay the boards.', short: r + ' by ' + c,
     why: c + ' + ' + r + ' + ' + c + ' + ' + r + ' = <b>' + p + '</b> feet.' }); };
+  var two = function (r, c, o) { o = o || {}; var p = 2 * (r + c); return F3.per({ mode: 'two', r: r, c: c, say: o.say || r + ' by ' + c + '. Lay one long and one short board.', short: r + ' by ' + c,
+    why: c + ' + ' + r + ' = ' + (c + r) + '. ' + (c + r) + ' + ' + (c + r) + ' = <b>' + p + '</b> feet.' }); };
   var I = {
     per: function () { var p = rc(); return per(p[0], p[1]); },
-    story: function () { var p = rc(); return per(p[0], p[1], { say: 'A floor ' + p[0] + ' by ' + p[1] + ' feet. Boards around?' }); },
+    /* the second way as an act: one long and one short board; the other two follow; he adds it 2 times */
+    two: function () { var p = rc(); return two(p[0], p[1]); },
+    story: function () { var p = rc(); return per(p[0], p[1], { say: 'A floor ' + p[0] + ' by ' + p[1] + ' feet. Put boards all around.' }); },
     /* the missing side: the boards are laid; one side is ? */
     miss: function () { var p = rc(), r = p[0], c = p[1], P = 2 * (r + c);
       return { kind: 'pad', n: r, max: 2, say: 'Boards: ' + P + ' feet. How long is the ? side?', show: BG(c + ' + ? + ' + c + ' + ? = ' + P), short: 'miss ' + r + ' by ' + c,
-        keepDraw: function () { F3.show(r, c, { boards: [1, 1, 1, 1], labels: 'all', q: 'h' }); },
+        keepDraw: function () { F3.show(r, c, { boards: [1, 1, 1, 1], labels: 'all', q: 'h', grid: false }); },
         why: c + ' + ' + c + ' = ' + 2 * c + '. ' + P + ' − ' + 2 * c + ' = ' + 2 * r + ' for the two ? sides. Each is <b>' + r + '</b>.' }; },
     /* the usual mistake: he counted the mats (the area) */
     oops: function () { var p = rc(), r = p[0], c = p[1], nm = ['Shmuel', 'Yossi', 'Akiva'][R(0, 2)];
@@ -29,11 +34,11 @@
         why: 'The boards go around: ' + c + ' + ' + r + ' + ' + c + ' + ' + r + ' = <b>' + 2 * (r + c) + '</b>. ' + r * c + ' is the mats inside.' }; }
   };
   var LEVELS = [
-    { name: 'Board by board', n: 2, gen: function () { return I.per(); } },
+    { name: 'Board by board', n: 2, gen: function (k) { return k ? I.two() : I.per(); } },
     { name: 'The missing side', n: 2, gen: function (k) { return k ? I.per() : I.miss(); } },
     { name: 'Floors', n: 2, gen: function (k) { return k ? I.miss() : I.story(); } }
   ];
-  var checkSet = function () { var set, t = 0, ks; do { set = [I.per(), I.story(), I.oops(), I.miss(), I.per(), I.story()];
+  var checkSet = function () { var set, t = 0, ks; do { set = [I.per(), I.story(), I.oops(), I.miss(), I.two(), I.story()];
       ks = set.map(function (x) { return x.short.replace(/^(oops|miss) /, ''); }); } while (++t < 60 && ks.some(function (x, i) { return ks.indexOf(x) !== i; })); return set; };
   var S = [], box = { stars: 1 };
   S.push({ id: 'hook', sec: 'warm', label: 'Today', run: function (sc) {
@@ -55,19 +60,27 @@
       { r: 4, c: 6, mats: true, boards: [1, 1, 1, 1], labels: 'all', line: 'The other two sides are the same: 10.' }, { r: 4, c: 6, mats: true, boards: [1, 1, 1, 1], labels: 'all', line: '10 + 10 = <b>20</b> feet.' }]);
   } });
   S.push({ id: 'we2', sec: 'together', label: 'Together', run: function (sc) {
-    PV.nextHint = ['7 + 4 = 11. Then 11 + 11.', false];
-    PV.ask(sc, { kind: 'pad', n: 22, max: 2, say: '4 by 7. Long + short, 2 times.', show: BG('(7 + 4) + (7 + 4) = ?'), short: 'two 4 by 7', keepDraw: function () { F3.show(4, 7, { mats: true, boards: [1, 1, 1, 1], labels: 'all' }); },
-      why: '7 + 4 = 11. 11 + 11 = <b>22</b> feet.' }, 'learn', PV.go); } });
+    var it = two(4, 7, { say: '4 by 7. Lay one long and one short board.' }); PV.nextHint = ['7 + 4 = 11. Then 11 + 11.', false]; PV.ask(sc, it, 'learn', PV.go); } });
+  S.push({ id: 'teach3', sec: 'learn', label: 'Watch me', run: function (sc) { var B = [1, 1, 1, 1];
+    F3.demo(sc, 'Watch me: boards <em>14 feet</em>. The ? side?', [{ r: 3, c: 4, boards: B, labels: 'all', q: 'h', grid: false, line: 'The boards are 14 feet in all.' },
+      { r: 3, c: 4, boards: B, labels: 'all', q: 'h', grid: false, line: 'Top and bottom: 4 + 4 = 8.' }, { r: 3, c: 4, boards: B, labels: 'all', q: 'h', grid: false, line: '14 − 8 = 6 for the two ? sides.' },
+      { r: 3, c: 4, boards: B, labels: 'all', grid: false, line: '3 + 3 = 6. Each ? side is <b>3</b> feet.' }]);
+  } });
+  S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) {
+    PV.nextHint = ['5 + 5 = 10. 14 − 10 = 4. 4 = 2 + 2.', false];
+    PV.ask(sc, { kind: 'pad', n: 2, max: 2, say: 'Boards: 14 feet. How long is the ? side?', show: BG('5 + ? + 5 + ? = 14'), short: 'miss 2 by 5',
+      keepDraw: function () { F3.show(2, 5, { boards: [1, 1, 1, 1], labels: 'all', q: 'h', grid: false }); }, why: '5 + 5 = 10. 14 − 10 = 4. Each ? side is <b>2</b> feet.' }, 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Your turn', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
   G4.checkScreen(S, checkSet, box);
   G4.done(S, { say: 'You can find the <em>perimeter</em>!', pic: F3.END.pic, alt: F3.END.alt, title: 'The sukkah floor', home: 'Walk around a rug at home. Count the steps on each side.' }, box);
   /* TEACH IT AGAIN, ANOTHER WAY (TEACH-PRACTICE-DEEPEN 1, F3): the boards were laid one by one; now he writes the 4 sides as one adding sentence. */
-  var reteach = function (sc, back) { var r = R(2, 4), c = R(3, 6);
-    PV.show(sc, STAGE.say('Let\'s do it <em>another way</em>: add them!') + '<p class="hline">Top, side, bottom, side.</p>');
+  /* TEACH IT AGAIN, ANOTHER WAY (TEACH-PRACTICE-DEEPEN 1, F3): he added whole sides; now he lays the boards foot by foot all the way around and counts each foot. */
+  var reteach = function (sc, back) { var r = R(2, 3), c = R(3, 4);
+    PV.show(sc, STAGE.say('Let\'s do it <em>another way</em>: foot by foot!') + '<p class="hline">Tap each foot of board. Go all around.</p>');
     PV.next('Show me', function () {
-      PV.nextHint = [c + ' + ' + r + ' = ' + (c + r) + '. Then the other two.', false];
-      PV.ask(sc, { kind: 'pad', n: 2 * (r + c), max: 2, say: 'Add the 4 sides.', show: BG(c + ' + ' + r + ' + ' + c + ' + ' + r + ' = ?'), short: 'add ' + r + ' by ' + c,
-        keepDraw: function () { F3.show(r, c, { boards: [1, 1, 1, 1], labels: 'all' }); }, why: c + ' + ' + r + ' + ' + c + ' + ' + r + ' = <b>' + 2 * (r + c) + '</b> feet.' }, 'learn', back);
+      PV.nextHint = ['Count each foot. Top, side, bottom, side.', false];
+      PV.ask(sc, F3.per({ mode: 'feet', r: r, c: c, say: 'Lay the boards foot by foot.', short: 'feet ' + r + ' by ' + c,
+        why: c + ' + ' + r + ' + ' + c + ' + ' + r + ' = <b>' + 2 * (r + c) + '</b> feet.' }), 'learn', back);
     });
   };
   window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, scene: F3.SCENE, reteach: reteach, grower: { label: 'Boards', slots: 20 }, id: 'g3-per3', game: { game: 'sky-bridges', skill: 'MATH.MEAS.L05.02' },
