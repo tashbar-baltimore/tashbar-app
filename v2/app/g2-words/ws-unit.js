@@ -181,11 +181,12 @@
       G.forEach(function (h, j) { if (j === gOf(w)) return; h.words.forEach(function (x) { var q = keyOf(h, x); if (q && ok(q[0])) alt.push(q[0]); }); });
       /* too few look-alikes: the same part with another vowel (a: e, i, o, u; ance: ence, ince) */
       shuffle(['a', 'e', 'i', 'o', 'u']).forEach(function (v) { if (alt.length >= 3) return; var k = m[0].search(/[aeiou]/); if (k < 0 || !/^([aeiou]|[aeiou]n[ct]e?)$/.test(m[0])) return;   /* only a short vowel (a: i, o) or an ending like ance (ence): never nonsense like agh */ var a = m[0].slice(0, k) + v + m[0].slice(k + 1); if (ok(a)) alt.push(a); });
+      ({ able: ['ible', 'abel'], ible: ['able', 'ibel'] }[m[0]] || []).forEach(function (a) { if (alt.length < 3 && ok(a)) alt.push(a); });   /* able or ible: the other ending and the usual slip (WS5 review 4) */
       return alt.length >= 2 ? { parts: parts, at: at, part: m[0], alt: shuffle(alt).slice(0, 3) } : null; };
-    var PART = function (o, w) { var pc = picOf(w); if (pc) o.show = pc; if (SCN && SCN.at) { o.at = SCN.at; o.act = true; } return o; };
-    var gapItem = function (w) { var r = ruleOf(w); if (!r) return spellHear(w);
+    var PART = function (o, w) { var pc = picOf(w); if (pc) o.show = pc; if ((o.tiles || []).some(function (x) { return String(x).length > 2; })) o.chunk = true;   /* tiles of 3+ letters (able, ance) get word-part width (WS5: abel showed as abe) */ if (SCN && SCN.at) { o.at = SCN.at; o.act = true; } return o; };
+    var gapItem = function (w) { var r = ruleOf(w); if (!r) return C.trySort ? sortItem(3) : spellHear(w);   /* cfg.trySort: no part to fill (a stress or meaning unit): he sorts (WS5 review 4) */
       return PART({ kind: 'spell', n: w, parts: r.parts, gap: [r.at], tiles: shuffle([r.part].concat(r.alt)), say: 'Listen. Put in the missing part.', hear: hearOf(w), why: spellWhy(w), short: 'Fill in "' + w + '"', pay: w + ' is on the word wall!' }, w); };
-    var fixItem = function (w) { var r = ruleOf(w); if (!r) return spellHear(w);
+    var fixItem = function (w) { var r = ruleOf(w); if (!r) return C.trySort ? sortItem(3) : spellHear(w);
       return PART({ kind: 'spell', n: w, parts: r.parts, fix: { at: r.at, put: r.alt[0] }, tiles: shuffle([r.part].concat(r.alt)), say: 'Listen. One part is wrong. Tap it, then fix it.', hear: hearOf(w), why: spellWhy(w), short: 'Fix "' + w + '"', pay: 'Fixed: ' + w + '!' }, w); };
     window.__WSU = { gapItem: gapItem, fixItem: fixItem, ruleOf: ruleOf, ALL: ALL };   /* for checks and looks */
     var LEVELS = [
@@ -310,7 +311,7 @@
         L.push({ id: 'teach' + (i + 1), sec: 'learn', label: 'Watch me', run: function (sc) { watch(sc, t); } });
         L.push({ id: 'we' + (i + 1), sec: 'together', label: 'Together', run: function (sc) { var ws = shuffle(g.words.filter(function (x) { return x !== t.parts.join(''); })), w = (t.we && t.we.w) || ws[0] || P(g.words), like = ws.filter(function (x) { return x !== w; })[0] || t.parts.join('');
           var own = /^g[678]-/.test(C.id) && SAY[w] && SAY[w].indexOf(':') > 0 ? SAY[w].split(':').slice(1).join(':').trim().replace(/\.$/, '') : '';   /* review 4 (WS6): Levels 6-8 hint at THIS word's hard part (its say line), not at another word's */
-          var tl = (t.we && t.we.hint) || (g.reTry ? g.reTry.replace('#', like) : own ? 'Hint: ' + own + '.' : 'Like ' + like + ': ' + g.tap + '.');   /* the hint names a word of the SAME pile as the word he spells (review 15-28, E3) */ PV.nextHint = [tl, true]; PV.ask(sc, (C.build && partOK(w) && buildParts(w, 'Your turn. Build it.')) || spellHear(w, 'Your turn. Spell it.'), 'learn', PV.go); } });   /* review 4 (WS6): in a build unit, Together builds the word from its parts, so he chooses the part Watch me taught; parts he was never shown come as tiles */
+          var tl = (t.we && t.we.hint) || (g.reTry ? g.reTry.replace('#', like) : own ? 'Hint: ' + own + '.' : 'Like ' + like + ': ' + g.tap + '.');   /* the hint names a word of the SAME pile as the word he spells (review 15-28, E3) */ PV.nextHint = [tl, true]; PV.ask(sc, (t.we && t.we.sort && sortItem(2, t.we.say)) || (C.build && partOK(w) && buildParts(w, 'Your turn. Build it.')) || spellHear(w, 'Your turn. Spell it.'), 'learn', PV.go); } });   /* we.sort: his turn is a small sort (a stress unit, WS5 review 4) */   /* review 4 (WS6): in a build unit, Together builds the word from its parts, so he chooses the part Watch me taught; parts he was never shown come as tiles */
       });
       L.push({ id: 'practice', sec: 'practice', label: 'Try it', run: function (sc) { PV.ladder(sc, TRY, PV.go); } });
       S = L;
