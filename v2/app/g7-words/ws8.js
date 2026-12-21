@@ -9,6 +9,7 @@ scene: { pic: '/pics/ws6-sc-headline.webp', alt: 'The newsroom: five blank headl
  at: { x: 64, y: 20, w: 28 },
  grows: { pieces: ['/pics/ws6-cut-paper.webp'], size: 6, n: 12, path: [[8,93],[55,93],0] } },
 cast: [ { name: 'Benny', pic: '/pics/ws6-cast-benny.webp' } ],
+shufPicks: true,
 guide: '/pics/guide-m68-gavriel-talk.webp',
 id: 'g7-ws8', skill: 'I can spell a quiet vowel by its family word.', builds: 'Unit 7: vowels that change in a family', teams: 'tion|ar|ent|or',
 say: { composition: 'composition: compose', opposite: 'opposite: oppose', harmony: 'harmony: harmonic', memory: 'memory: memorial',
@@ -45,11 +46,11 @@ who: { kind: 'who', say: 'Who spelled the missing word right?', show: '<p class=
  opts: [ { name: 'Yoni', pic: '/pics/ws6-cast-yoni.webp', say: 'populer' }, { name: 'Akiva', pic: '/pics/ws6-cast-akiva.webp', say: 'popular' } ], right: 1, c: 'popuyler',
  why: 'Say popularity: you hear the a. <b>popular</b>.', pay: 'Akiva said popularity!', hint: 'Say popularity.' },
 we3: { w: 'opposite', hint: 'Say oppose. Then spell opposite.' },
-par: { who: 'Mendel', pic: '/pics/ws6-sc-headline.webp', alt: 'The newsroom: five blank headline strips on a cork board',
+par: { who: 'Mendel', pic: '/pics/classical-guitar.webp', alt: 'A wooden guitar lying on its side',
  text: 'Our class wrote a song. It was a happy compasition. We sang in harmeny. One part was the oppasite of the other. The song was very populer. Our rebbe said it was an insperation. It is my best memery of the year.',
  fix: [['compasition', 'composition'], ['harmeny', 'harmony'], ['oppasite', 'opposite'], ['populer', 'popular'], ['insperation', 'inspiration'], ['memery', 'memory']] },
 oops: { say: 'Gavriel spelled resident as resadent. Why is it wrong?', pic: '/pics/ws6-cast-gavriel.webp', alt: 'Gavriel',
- wrote: 'Every <b>resadent</b> of the street came out.', opts: ['Say reside: you hear an i. resident.', 'Resident starts with z.', 'Resident ends in int.'], right: 0, n: 'i',
+ wrote: 'Every <b>resadent</b> of the street came out.', opts: ['Say reside: you hear an i. resident.', 'Say resadent fast: you hear an a.', 'Think of grammatical: it has an a.'], right: 0, n: 'i',
  why: 'reside, resident: the i. <b>resident</b>.', pay: 'Reside has an i!', w: 'resident' },
 done: { say: 'I can find the quiet vowel!', pic: '/pics/ws6-sc-headline.webp', alt: 'The newsroom: five blank headline strips on a cork board', home: 'Say memory and memorial. Spell both.' }
 });

@@ -10,6 +10,7 @@ scene: { pic: '/pics/ws6-sc-letters.webp', alt: 'The letters board: five blank s
  grows: { pieces: ['/pics/ws6-cut-card.webp'], size: 6, n: 12, path: [[24,94],[76,94],0] } },
 cast: [ { name: 'Yoni', pic: '/pics/ws6-cast-yoni.webp' } ],
 build: true,
+shufPicks: true,
 guide: '/pics/guide-m68-gavriel-talk.webp',
 id: 'g6-ws13', skill: 'I can spell words with ive, ative and itive.', builds: 'Unit 12: ant, ent and ient', teams: 'ive|ative|itive',
 say: { active: 'act + ive', massive: 'mass + ive', expensive: 'ex + pens + ive', attractive: 'at + tract + ive', protective: 'pro + tect + ive', effective: 'ef + fect + ive',
@@ -46,11 +47,11 @@ who: { kind: 'who', say: 'Who spelled the missing word right?', show: '<p class=
  opts: [ { name: 'Akiva', pic: '/pics/ws6-cast-akiva.webp', say: 'repetative' }, { name: 'Eli', pic: '/pics/ws6-cast-eli.webp', say: 'repetitive' } ], right: 1, c: 'repititive',
  why: 'The family word is repetition: <b>repetitive</b>.', pay: 'Eli thought of repetition!', hint: 'Think of repetition.' },
 we3: { w: 'cooperative', hint: 'It is co, then oper, then ative.' },
-par: { who: 'Yossi', pic: '/pics/ws6-sc-letters.webp', alt: 'The letters board: five blank sheets on a cork board and a letter box',
+par: { who: 'Yossi', pic: '/pics/bees-on-flower-pollen.webp', alt: 'Two honey bees on a white flower with a yellow middle',
  text: 'I read an informitive book about bees. Bees are very activ. They are protecktive of their hive. The book was not repetative. It was creitive too. I gave it a posative review.',
  fix: [['informitive', 'informative'], ['activ', 'active'], ['protecktive', 'protective'], ['repetative', 'repetitive'], ['creitive', 'creative'], ['posative', 'positive']] },
 oops: { say: 'Gavriel spelled positive as posative. Why is it wrong?', pic: '/pics/ws6-cast-gavriel.webp', alt: 'Gavriel',
- wrote: 'Stay <b>posative</b> and try again.', opts: ['The family word is position: positive.', 'Positive starts with b.', 'Positive ends in a v.'], right: 0, n: 'i',
+ wrote: 'Stay <b>posative</b> and try again.', opts: ['The family word is position: positive.', 'It ends in ative, like creative.', 'It ends in ive: posive.'], right: 0, n: 'i',
  why: 'pos + itive: <b>positive</b>.', pay: 'Ition gives itive!', w: 'positive' },
 done: { say: 'I can spell ive, ative and itive words!', pic: '/pics/ws6-sc-letters.webp', alt: 'The letters board: five blank sheets on a cork board and a letter box', home: 'Find something decorative at home. Spell decorative and positive.' }
 });

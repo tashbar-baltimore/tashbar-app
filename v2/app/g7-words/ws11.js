@@ -9,6 +9,7 @@ scene: { pic: '/pics/ws6-sc-election.webp', alt: 'A school hallway on election d
  at: { x: 82, y: 50, w: 16 },
  grows: { pieces: ['/pics/ws6-cut-poster.webp'], size: 6, n: 12, path: [[6,93],[60,93],0] } },
 cast: [ { name: 'Benny', pic: '/pics/ws6-cast-benny.webp' } ],
+shufPicks: true,
 guide: '/pics/guide-m68-gavriel-talk.webp',
 id: 'g7-ws11', skill: 'I can choose advice or advise, breath or breathe.', builds: 'Unit 10: than, then, lose, loose', teams: 'ce|se|th|cy|sy',
 say: { advice: 'ad · vice: a thing, says ice', breath: 'breath: a thing, short e', device: 'de · vice: a thing, says ice', prophecy: 'proph · e · cy: a thing, ends see',
@@ -46,11 +47,11 @@ who: { kind: 'who', say: 'Which word fits? Who’s right?', show: '<p class="sps
  opts: [ { name: 'Akiva', pic: '/pics/ws6-cast-akiva.webp', say: 'breathe' }, { name: 'Yoni', pic: '/pics/ws6-cast-yoni.webp', say: 'breath' } ], right: 1, c: 'breth',
  why: 'A thing you take: <b>breath</b>, no e.', pay: 'Yoni read the sentence!', hint: 'Is it a thing or an action?' },
 we3: { w: 'breathless', hint: 'Breath, then less.' },
-par: { who: 'Moshe', pic: '/pics/ws6-sc-election.webp', alt: 'A school hallway on election day: four blank posters and a ballot box',
+par: { who: 'Moshe', pic: '/pics/alaska-snowy-mountain-forest.webp', alt: 'A huge snowy mountain in Alaska above a green forest and a lake',
  text: 'We went on a hike up a mountain. Abba gave us good advise. He said to breath slowly. At the top I was out of breathe. The view was breathtakeing. We had to devize a way down. Abba used a small devise to find the trail.',
  fix: [['advise', 'advice'], ['breath', 'breathe'], ['breathe', 'breath'], ['breathtakeing', 'breathtaking'], ['devize', 'devise'], ['devise', 'device']] },
 oops: { say: 'Gavriel wrote advice for an action. Why is it wrong?', pic: '/pics/ws6-cast-gavriel.webp', alt: 'Gavriel',
- wrote: 'I <b>advice</b> you to wear a coat.', opts: ['The action is advise, with s.', 'Advice has two d’s.', 'Advise ends in ize.'], right: 0, n: 's',
+ wrote: 'I <b>advice</b> you to wear a coat.', opts: ['The action is advise, with s.', 'Advice is the action: I advice you.', 'Both are spelled with c.'], right: 0, n: 's',
  why: 'An action: <b>advise</b>.', pay: 'advise!', w: 'advise' },
 done: { say: 'I can choose advice or advise!', pic: '/pics/ws6-sc-election.webp', alt: 'A school hallway on election day: four blank posters and a ballot box', home: 'Say one sentence with breath and one with breathe.' }
 });

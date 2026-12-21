@@ -29,7 +29,7 @@ U[17] = dict(
  hookb={'kind': 'pick', 'say': 'Which one is spelled right?', 'show': '<p class="spsent">He is ___ fast.</p>', 'opts': ['runing', 'running'], 'right': 1, 'n': 'running',
   'why': 'run: short u, one n. Double it: <b>running</b>.', 'pay': 'Running has nn!'},
  teach=[
-  {'label': 'ing', 'title': 'Watch me: <em>hop</em> + ing.', 'parts': ['hop', 'p', 'ing'], 'notes': ['hop: short o, one p at the end.', 'Double the p.', 'Add ing.'], 'end': 'hopping. Two p\'s keep the o short.'},
+  {'label': 'ing', 'title': '<em>hop</em> + ing.', 'parts': ['hop', 'p', 'ing'], 'notes': ['hop: short o, one p at the end.', 'Double the p.', 'Add ing.'], 'end': 'hopping. Two p\'s keep the o short.'},
   {'label': 'ed', 'title': 'Now <em>plan</em> + ed.', 'parts': ['plan', 'n', 'ed'], 'notes': ['plan: short a, one n.', 'Double the n.', 'Add ed.'], 'end': 'planned.'},
   {'label': 'no', 'title': 'But <em>camp</em> + ing.', 'parts': ['camp', 'ing'], 'notes': ['camp ends with two letters, m and p.', 'No doubling. Just add ing.'], 'end': 'Two last letters: do not double.'}],
  who={'kind': 'who', 'say': 'How do you spell "kicked"? Who\'s right?', 'show': '<p class="spsent">He ___ the ball.</p>',
@@ -70,7 +70,7 @@ U[18] = dict(
  hookb={'kind': 'pick', 'say': 'Which one is spelled right?', 'show': '<p class="spsent">Ima is ___ challah.</p>', 'opts': ['bakeing', 'baking'], 'right': 1, 'n': 'baking',
   'why': 'Drop the e. The a still says its name: <b>baking</b>.', 'pay': 'Baking drops the e!'},
  teach=[
-  {'label': 'ing', 'title': 'Watch me: <em>ride</em> + ing.', 'parts': ['rid', 'ing'], 'notes': ['ride: drop the silent e. rid.', 'Add ing. The i still says its name.'], 'end': 'riding.'},
+  {'label': 'ing', 'title': '<em>ride</em> + ing.', 'parts': ['rid', 'ing'], 'notes': ['ride: drop the silent e. rid.', 'Add ing. The i still says its name.'], 'end': 'riding.'},
   {'label': 'ed', 'title': 'Now <em>smile</em> + ed.', 'parts': ['smil', 'ed'], 'notes': ['smile: drop the e. smil.', 'Add ed.'], 'end': 'smiled: one e, not two.'},
   {'label': 'vs', 'title': '<em>hoping</em> or <em>hopping</em>?', 'parts': ['hope', 'hop'], 'notes': ['hope has silent e: drop it. hoping.', 'hop is short: double it. hopping.'], 'end': 'One p: long o. Two p\'s: short o.'}],
  who={'kind': 'who', 'say': 'How do you spell "skating"? Who\'s right?', 'show': '<p class="spsent">We went ___.</p>',
@@ -111,7 +111,7 @@ U[19] = dict(
  hookb={'kind': 'pick', 'say': 'Which one is spelled right?', 'show': '<p class="spsent">I ___ my best.</p>', 'opts': ['tryed', 'tried'], 'right': 1, 'n': 'tried',
   'why': 'try: r before y. Change y to i, add ed: <b>tried</b>.', 'pay': 'Tried has i!'},
  teach=[
-  {'label': 'ed', 'title': 'Watch me: <em>carry</em> + ed.', 'parts': ['carr', 'ied'], 'notes': ['carry: r before y. y goes. carr.', 'Put i, then ed.'], 'end': 'carried.'},
+  {'label': 'ed', 'title': '<em>carry</em> + ed.', 'parts': ['carr', 'ied'], 'notes': ['carry: r before y. y goes. carr.', 'Put i, then ed.'], 'end': 'carried.'},
   {'label': 'er', 'title': 'Now <em>happy</em> + er.', 'parts': ['happ', 'ier'], 'notes': ['happy: p before y. y goes. happ.', 'Put i, then er.'], 'end': 'happier.'},
   {'label': 'ing', 'title': 'But <em>carry</em> + ing.', 'parts': ['carry', 'ing'], 'notes': ['carry.', 'ing: keep the y! No i next to i.'], 'end': 'carrying keeps the y.'}],
  who={'kind': 'who', 'say': 'How do you spell "studying"? Who\'s right?', 'show': '<p class="spsent">I am ___ my words.</p>',

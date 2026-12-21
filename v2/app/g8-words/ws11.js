@@ -9,6 +9,7 @@ scene: { pic: '/pics/ws6-sc-letters.webp', alt: 'The letters board: five blank s
  places: [ { x: 28.6, y: 5, w: 13, h: 12, top: true }, { x: 55.3, y: 5, w: 13, h: 12, top: true }, { x: 82.5, y: 5, w: 13, h: 12, top: true } ],
  at: { x: 55.3, y: 23, w: 14 },
  grows: { pieces: ['/pics/ws6-cut-card.webp'], size: 6, n: 12, path: [[24,94],[76,94],0] } },
+shufPicks: true,
 guide: '/pics/guide-m68-gavriel-talk.webp',
 cast: [ { name: 'Yoni', pic: '/pics/ws6-cast-yoni.webp' } ],
 id: 'g8-ws11', skill: 'I can spell words people often misspell.', builds: 'Unit 10: ance and ence', teams: 'ie|ei|cc|mm|ss|rr|tt',
@@ -53,7 +54,7 @@ par: { who: 'Yoni', pic: '/pics/ws6-sc-letters.webp', alt: 'The letters board: f
  text: 'Dear Editor, I recieved your paper today. I beleive it is the best one yet. The new sports page is definately good. The comittee did great work. Please print a seperate page for jokes. It is not neccessary, but it would be fun. From a happy reader.',
  fix: [['recieved', 'received'], ['beleive', 'believe'], ['definately', 'definitely'], ['comittee', 'committee'], ['seperate', 'separate'], ['neccessary', 'necessary']] },
 oops: { say: 'Gavriel spelled embarrass as embarass. Why is it wrong?', pic: '/pics/ws6-cast-gavriel.webp', alt: 'Gavriel',
- wrote: 'Please do not <b>embarass</b> him.', opts: ['The hard part: two r and two s.', 'Embarrass ends in ess.', 'Embarrass starts with im.'], right: 0, n: 'rr',
+ wrote: 'Please do not <b>embarass</b> him.', opts: ['The hard part: two r and two s.', 'It needs two r’s and one s.', 'It needs one r and one s.'], right: 0, n: 'rr',
  why: 'em + bar + rass: <b>embarrass</b>.', pay: 'Two r, two s!', w: 'embarrass' },
 done: { say: 'I can spell words people often misspell!', pic: '/pics/ws6-sc-letters.webp', alt: 'The letters board: five blank sheets on a cork board and a letter box', home: 'Write a short letter. Use necessary and receive.' }
 });

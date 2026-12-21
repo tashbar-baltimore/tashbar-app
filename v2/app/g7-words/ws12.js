@@ -9,6 +9,8 @@ scene: { pic: '/pics/ws6-sc-debate.webp', alt: 'The debate stage: two podiums an
  at: { x: 45, y: 25, w: 34 },
  grows: { pieces: ['/pics/ws6-cut-score.webp'], size: 6, n: 12, path: [[22,60],[78,60],0] } },
 cast: [ { name: 'Akiva', pic: '/pics/ws6-cast-akiva.webp' } ],
+build: true,
+shufPicks: true,
 guide: '/pics/guide-m68-gavriel-talk.webp',
 id: 'g7-ws12', skill: 'I can spell words ending in tion, sion and cian.', builds: 'Unit 11: advice, advise, breath, breathe', teams: 'tion|sion|cian',
 say: { action: 'ac + tion: shun', vacation: 'va + ca + tion: shun', fraction: 'frac + tion: shun', attention: 'at + ten + tion: shun', invention: 'in + ven + tion: shun', celebration: 'cel + e + bra + tion: shun',
@@ -45,11 +47,11 @@ who: { kind: 'who', say: 'Who spelled the missing word right?', show: '<p class=
  opts: [ { name: 'Gavriel', pic: '/pics/ws6-cast-gavriel.webp', say: 'electrition' }, { name: 'Eli', pic: '/pics/ws6-cast-eli.webp', say: 'electrician' } ], right: 1, c: 'electrishun',
  why: 'Electric, then a person: <b>electrician</b>.', pay: 'Eli thought of electric!', hint: 'Is it a person?' },
 we3: { w: 'explosion', hint: 'Ex, plo, then zhun: sion.' },
-par: { who: 'Shimon', pic: '/pics/ws6-sc-debate.webp', alt: 'The debate stage: two podiums and four blank score cards',
+par: { who: 'Shimon', pic: '/pics/electrician-pliers-and-bulbs.webp', alt: 'Pliers and screwdrivers lying with two light bulbs on a wooden table',
  text: 'The lights in our house went out. There was a lot of confution. Abba made a quick desision. He called an electrition. The man fixed the wires with great attension. Then the lights came on. We had a little celebrasion. Abba said electricity was a great invension.',
  fix: [['confution', 'confusion'], ['desision', 'decision'], ['electrition', 'electrician'], ['attension', 'attention'], ['celebrasion', 'celebration'], ['invension', 'invention']] },
 oops: { say: 'Benny spelled vision as vition. Why is it wrong?', pic: '/pics/ws6-cast-benny.webp', alt: 'Benny',
- wrote: 'Glasses help his <b>vition</b>.', opts: ['It says zhun, so it ends in sion.', 'Vision starts with f.', 'Vision has two s’s.'], right: 0, n: 's',
+ wrote: 'Glasses help his <b>vition</b>.', opts: ['It says zhun, so it ends in sion.', 'It ends in tion, like nation.', 'It is a person, so cian: vician.'], right: 0, n: 's',
  why: 'Zhun: sion. <b>vision</b>.', pay: 'vision!', w: 'vision' },
 done: { say: 'I can spell tion, sion and cian!', pic: '/pics/ws6-sc-debate.webp', alt: 'The debate stage: two podiums and four blank score cards', home: 'Spell three jobs that end in cian.' }
 });

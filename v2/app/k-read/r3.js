@@ -5,6 +5,6 @@ id: 'k-r3', rung: 'K-R3', kind: 'claps', scene: 'barn', skill: "I can clap the p
 game: { game: 'k-abc', skill: 'WS.GK.R03' },
 known: [],
 today: "Today: <em>clap</em> the parts of a word.", todayPic: null,
-warm: function () { return __KR.rhyme(); },
+warm: function () { return __KR.rhymeSort(); },
 done: { say: "I can clap the parts!", home: "Clap your name. How many claps?" }
 });
