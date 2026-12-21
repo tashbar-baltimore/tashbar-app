@@ -9,8 +9,8 @@
    Kinds: pad (the number before π; a 3.14 answer), pick (which formula), who.
    Two-right test (PROMPT-V6 section 4): the formula pick offers the three formulas, one per shape; every key is worked from the
    drawn shape's labels (aria-label read with the drawn text) by docs/v2-all/program/l8-checks/chkl8e.js.
-   Mistake met head-on: using the diameter as the radius. Big moment: the hall's water tank, five parts.
-   Who's right? turn: Yehuda (ang9 Tzvi). Oops: Binyamin. */
+   Mistake met head-on: using the diameter as the radius. Shape (TEACH-PRACTICE-DEEPEN 1b): a game follows, so no big moment, oops or mixed review.
+   Who's right? turn: Yehuda (ang9 Tzvi). */
 (function () {
   var lastR = {}, R = function (a, b) { var v, k = a + ',' + b; do { v = PV.rnd(a, b); } while (b > a && v === lastR[k]); lastR[k] = v; return v; }, B = G4.big;
   var PIC = { scene: '/pics/m2-site-bg.webp', alt: 'A sunny building site beside a brick shul: the first walls of a new hall, bricks, boards and a cement mixer',
@@ -117,18 +117,15 @@
   /* "I do" on the tank: each step { line, t: tank() options } */
   var demo = function (sc, title, steps) {
     PV.show(sc, STAGE.say(title) + '<ol class="demo" id="dmo"></ol>'); var k = 0; tank(steps[0].t);
-    var step = function () { if (k >= steps.length) { PV.next('Next', function () { PV.go(); }); return; } var o = steps[k++]; tank(o.t);
+    var step = function () { if (k >= steps.length) { PV.next('Your turn! I will help', function () { PV.go(); }); return; } var o = steps[k++]; tank(o.t);
       $('#dmo').insertAdjacentHTML('beforeend', '<li>' + o.line + '</li>'); STAGE.speak(o.line); setTimeout(step, 1800); };
     PV.next('Show me', function () { $('#nav').innerHTML = ''; step(); });
   };
   var S = [], bx = { stars: 1 };
-  S.push({ id: 'hook', sec: 'warm', label: 'The water tank', run: function (sc) {
-    PV.show(sc, STAGE.say('A <em>water tank</em> for the new hall!') + '<p class="hline">It is a cylinder: r = 3 m, 6 m tall.</p><p class="hline">The hopper beside it is a cone.</p><p class="hline">How much water do they hold?</p>');
+  S.push({ id: 'hook', sec: 'warm', label: 'Today', run: function (sc) {
+    PV.show(sc, STAGE.say('Find the <em>volume</em> of round shapes.') + '<p class="hline">How much water does the tank hold?</p>');
     tank({ n: 6, r: 3, other: 'hopper' });
-    PV.next('Let\'s find out');
-  } });
-  S.push({ id: 'hookb', sec: 'warm', label: 'The water tank', run: function (sc) {
-    PV.ask(sc, levelAct({ mode: 'pour', n: 3, c: 1, say: 'Guess! Pour the full hopper in. Tap the height.', story: 'Same radius and same height as the tank: 3 m.', pay: 'Only 1 m: a third!' }), 'learn', PV.go);
+    PV.next('Let\'s start');
   } });
   S.push({ id: 'review1', sec: 'warm', label: 'Warm-up', run: function (sc) {
     PV.ask(sc, { kind: 'pad', n: 25, max: 3, say: 'Warm-up! Area of the circle, in π.', show: Bs('r = 5. A = ' + Q + 'π'), short: 'circle', why: 'πr² = π × 25 = <b>25π</b>.' }, 'learn', PV.go);
@@ -136,68 +133,36 @@
   S.push({ id: 'review2', sec: 'warm', label: 'Warm-up', run: function (sc) {
     PV.ask(sc, { kind: 'pad', n: 60, max: 3, say: 'Warm-up! Volume of the box?', show: Bs('3 × 4 × 5 = ' + Q), short: 'box', why: '3 × 4 × 5 = <b>60</b>.' }, 'learn', PV.go);
   } });
-  S.push({ id: 'teach1', sec: 'learn', label: 'Learn: cylinder', run: function (sc) {
+  S.push({ id: 'teach1', sec: 'learn', label: 'Watch me: cylinder', run: function (sc) {
     demo(sc, 'Cylinder: <em>base × height</em>.', [
       { t: { n: 5, r: 3 }, line: 'The tank: r = 3 m, 5 m tall.' },
       { t: { n: 5, r: 3, lvl: 1 }, line: 'One metre of water is a circle 1 m thick: π × 3² = 9π.' },
       { t: { n: 5, r: 3, lvl: 3 }, line: 'Three metres: 3 × 9π = 27π.' },
       { t: { n: 5, r: 3, lvl: 5 }, line: 'Full: 5 × 9π = 45π m³. V = πr²h.' }]);
   } });
-  S.push({ id: 'teach2', sec: 'learn', label: 'Learn: cone', run: function (sc) {
+  S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['One metre holds π × r². How many metres?', false]; PV.ask(sc, I.level(false), 'learn', PV.go); } });
+  S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['Is that the radius or the diameter?', true];
+    PV.ask(sc, { kind: 'who', say: 'Find the volume. Who\'s right?', show: cyl(2, 5, true),
+      opts: [{ name: 'Binyamin', say: '20π. r = 2, so 4 × 5.', pic: PIC.binyamin }, { name: 'Dovid', say: '80π. 16 × 5.', pic: PIC.dovid }, { name: 'Avrumi', say: '10π. 2 × 5.', pic: PIC.avrumi }], right: 0,
+      why: 'd = 4, so r = 2. π × 4 × 5 = <b>20π</b>. Dovid squared the diameter. Avrumi did not square.', pay: 'Binyamin is right!' }, 'learn', PV.go);
+  } });
+  S.push({ id: 'teach2', sec: 'learn', label: 'Watch me: cone', run: function (sc) {
     demo(sc, 'Cone: <em>a third</em> of the cylinder.', [
       { t: { n: 3, other: 'hopper' }, line: 'The hopper is a cone. Same radius, same height as the tank.' },
       { t: { n: 3, other: 'hopper', lvl: 1 }, line: 'Pour it in: the water comes to 1 m. A third!' },
       { t: { n: 3, other: 'hopper', lvl: 3 }, line: 'Three hoppers fill the tank.' },
       { t: { n: 3, other: 'hopper', lvl: 3 }, line: 'So a cone is ⅓ of its cylinder: V = ⅓πr²h.' }]);
   } });
-  S.push({ id: 'teach3', sec: 'learn', label: 'Learn: sphere', run: function (sc) {
+  S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['A cone is a third of its tank.', true]; PV.ask(sc, I.pour(), 'learn', PV.go); } });
+  S.push({ id: 'teach3', sec: 'learn', label: 'Watch me: sphere', run: function (sc) {
     demo(sc, 'Sphere: <em>⁴⁄₃πr³</em>.', [
       { t: { n: 6, other: 'ball', br: 3, tr: 3 }, line: 'A ball of water: r = 3 m. A tank just as wide and tall: r = 3 m, 6 m tall.' },
       { t: { n: 6, other: 'ball', br: 3, tr: 3, lvl: 4 }, line: 'Pour the ball in: 4 m of the 6. Two thirds!' },
       { t: { n: 6, other: 'ball', br: 3, tr: 3, lvl: 4 }, line: 'One metre is 9π, so the ball is 4 × 9π = 36π.' },
       { t: { n: 6, other: 'ball', br: 3, tr: 3, lvl: 4 }, line: 'The rule: ⁴⁄₃πr³ = ⁴⁄₃ × 27π = 36π.' }]);
   } });
-  S.push({ id: 'teach4', sec: 'learn', label: 'Learn: 3.14', run: function (sc) {
-    G4.worked(sc, 'π is about <em>3.14</em>.', [Bs('45π'), Bs('45 × 3.14 = 141.3')],
-      ['The answer in π: 45π.', 'Times 3.14: about 141.3 cubic units.'], 'Answer in π, then times 3.14.');
-  } });
-  S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['One metre holds π × r². How many metres?', false]; PV.ask(sc, I.level(false), 'learn', PV.go); } });
-  S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['Is that the radius or the diameter?', true];
-    PV.ask(sc, { kind: 'who', say: 'Find the volume. Who\'s right?', show: cyl(2, 5, true),
-      opts: [{ name: 'Yehuda', say: '20π. r = 2, so 4 × 5.', pic: PIC.yehuda }, { name: 'Dovid', say: '80π. 16 × 5.', pic: PIC.dovid }, { name: 'Avrumi', say: '10π. 2 × 5.', pic: PIC.avrumi }], right: 0,
-      why: 'd = 4, so r = 2. π × 4 × 5 = <b>20π</b>. Dovid squared the diameter. Avrumi did not square.', pay: 'Yehuda is right!' }, 'learn', PV.go);
-  } });
-  S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['A cone is a third of its tank.', true]; PV.ask(sc, I.pour(), 'learn', PV.go); } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Find the ball: ⁴⁄₃πr³. Then ÷ one metre of tank.', true]; PV.ask(sc, I.ball(), 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
-  /* the hall's water tank, in metres */
-  var MY = [
-    levelAct({ mode: 'level', n: 4, tr: 5, V: 75, who: 'First fill', say: 'The truck pours 75π m³. Tap the height.', story: 'The hall tank: r = 5 m. It is 4 m tall.', pay: '3 m!' }),
-    { kind: 'pad', n: 100, max: 3, who: 'Full tank', say: 'Full: how much water, in π?', show: tell('The tank is a cylinder: r = 5 m, 4 m tall.') + cyl(5, 4) + V('V'), short: 'tank', why: 'π × 25 × 4 = <b>100π</b> m³.', pay: '100π!' },
-    { kind: 'pad', n: 314, max: 4, dec: true, who: 'In numbers', say: 'Use 3.14. About how many m³?', show: Bs('100π ≈ ' + Q), short: 'tank 3.14', why: '100 × 3.14 = <b>314</b> m³.', pay: 'About 314 m³!' },
-    { kind: 'pad', n: 25, max: 3, who: 'The hopper', say: 'The hopper: how much sand, in π?', show: tell('The hopper is a cone: r = 5 m, 3 m tall.') + cone(5, 3) + V('V'), short: 'hopper', why: '⅓ × π × 25 × 3 = <b>25π</b> m³.', pay: '25π!' },
-    { kind: 'pad', n: 18, max: 3, who: 'The dome', say: 'The dome is half a ball. Its volume, in π?', show: tell('The dome on the roof: r = 3 m.') + sph(3) + V('½ V'), short: 'dome', why: 'The ball: ⁴⁄₃ × 27 = 36π. Half: <b>18π</b> m³.', pay: '18π!' }
-  ], mi = 0;
-  S.push({ id: 'big', sec: 'build', label: 'The hall tank', run: function bigRun(sc) {
-    var hd = G4.bigHead(PIC.tank, PIC.tankAlt, 'The hall tank: five parts.'); window.__big = { ask: true }; STAGE.item();
-    PV.ask(sc, MY[mi].draw ? MY[mi] : Object.assign({}, MY[mi]), 'learn', function (ok) { if (!ok) { bigRun(sc); return; } PV.log.product.push({ who: MY[mi].who, slip: MY[mi].pay.replace('!', '') }); mi++; if (mi < MY.length) bigRun(sc); else PV.go(); }, hd);
-  } });
-  S.push({ id: 'oops', sec: 'build', label: 'What went wrong?', run: function (sc) {
-    PV.ask(sc, G4.shuf({ kind: 'pick', say: 'Volume of this can. What went wrong?', show: cyl(3, 2, true) + G4.oopsShow(PIC.binyamin, 'Binyamin', 'π × 6² × 2 = 72π ?'),
-      opts: ['He used the diameter. r = 3: 9 × 2 = 18π.', 'He should halve the height: 36π.', 'Nothing. 6² × 2 = 72, so 72π is right.'], right: 0, n: 'diameter',
-      why: 'The 6 goes all the way across. The radius is half: 3.', pay: 'Halve the diameter!' }), 'learn', function () {
-      PV.ask(sc, { kind: 'pad', n: 18, max: 3, say: 'Fix it. The volume, in π?', show: cyl(3, 2, true) + V('V'), short: 'fix', why: 'r = 3. π × 9 × 2 = <b>18π</b>.' }, 'learn', PV.go);
-    });
-  } });
-  S.push({ id: 'mixed', sec: 'mixed', label: 'Mixed review', run: function (sc) {
-    G4.mixed(sc, [
-      I.cone(),   /* today's skill in the mixed review (MISTAKES 7) */
-      { kind: 'pad', n: 70, max: 3, say: 'Find the third angle.', show: tell('A triangle has angles of 50° and 60°.') + Bs('third angle = ' + Q + '°'), short: 'third angle', why: '180 − 50 − 60 = <b>70°</b>.' },
-      { kind: 'pad', n: -2, max: 2, neg: true, say: 'Flip over the y-axis. New x?', show: Bs('(2, −5) → (' + Q + ', −5)'), short: 'flip y', why: 'Over the y-axis, x changes sign: <b>−2</b>.' },
-      { kind: 'pad', n: 2, max: 1, say: 'What number goes on top?', show: Bs('0.222... = ' + Q + '/9'), short: '0.222...', why: 'One digit repeats: over 9. <b>2/9</b>.' },
-      { kind: 'pad', n: 15, max: 2, say: 'How long is the long side?', show: Bs('9² + 12² = c²'), short: 'c', why: '81 + 144 = 225. √225 = <b>15</b>.' }
-    ]);
-  } });
   G4.checkScreen(S, checkSet, bx);
   G4.done(S, { say: 'Cylinder πr²h. Cone: <em>a third</em>. Sphere ⁴⁄₃πr³.', pic: PIC.done, alt: PIC.doneAlt, title: 'The tank is full', home: 'Measure a can at home. Find its volume in π.' }, bx);
   window.addEventListener('DOMContentLoaded', function () { PV.run({ scene: { pic: PIC.scene, alt: PIC.alt,

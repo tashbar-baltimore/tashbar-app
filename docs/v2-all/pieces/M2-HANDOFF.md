@@ -56,3 +56,10 @@ How to check: node docs/v2-all/program/game-mistakes.js sky-bridges; node docs/v
 - NEXT: pyth9 (ladder at the wall: tap the height / the foot / the ladder that reaches), then ang9, vol9, data9, table9, vol7,
   prob7, int8 (plan: M2-SCENES.md). Each: scene + acts in 2 of every 3 practice/check keys, short try (n:2 x 3), minPaid 21 in
   v2/tests/g2-math-pv.js, drop its mistakes-baseline line, extend its l*-checks checker, play both sizes, fresh review.
+
+## 2026-12-21: ang9, vol9 on the yard; every scene lesson in the 1b shape
+- ang9: the roof frame (two parallel beams and a rafter, from m2-cut-board, at the real angle); acts angall (tap every angle of one size) and angname (tap the angle with that name). vol9: the hall's water tank (m2-cut-water-tank cropped; the hopper cropped from the same picture); act tanklevel: he taps the height the water comes to (pour in Vπ, one full hopper = a third, a ball of water = ⁴⁄₃πr³ ÷ πr²).
+- Review rev4 (docs/v2-gallery/reviews/m2-scene-rev4.json): no wrong answers; all three FAIL on the lesson shape of TEACH-PRACTICE-DEEPEN 1b (a game follows: Today, warm-up, Watch me then Together for each way, short try, check; no hookb, big, oops, mixed).
+- Done for est9, tran9, quad7, rep9, pyth9, ang9, vol9 with scratchpad tool reshape.py (kept here in words): screens reordered so each Watch me is followed by its Together; new Togethers where a way had none (tran9 quarter turn, rep9 a digit first, ang9 vertical angle); ang9 teach5 and vol9 teach4 (3.14) dropped; pyth9 check: I.dist (never taught) replaced; boy "Yehuda" renamed Binyamin where the guide is Reb Yehuda; tests minPaid = reviews + Togethers + 6 - 1, product 0.
+- Sky Bridges PA: corresponding, vertical and side-by-side cards added (ang9 names four kinds).
+- NEXT: play test of all 7 (both sizes), fresh review of all 7 against 1b + feel + words; then data9, table9, vol7, prob7, int8 onto scenes in the 1b shape from the start.
