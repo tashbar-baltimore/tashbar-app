@@ -326,100 +326,144 @@
       "builds_on": "WS.GK.R31"
      },
      {
-      "skill": "Letter names, the ABC song",
-      "lesson": "",
-      "status": "planned (K-R33; lesson maker k-read/kr-unit.js, game half K ABC Unit 7)",
+      "skill": "Letter names, the ABC",
+      "lesson": "/k-read/r33.html",
+      "ican": "I can name the letters in ABC order.",
+      "status": "built (seat WS1)",
       "source": "Kindergarten reading ladder (docs/v2-all/K1-MOVE.md 2.3, K ABC year map v2/curriculum/k-abc/MAP.md); lesson maker v2/app/k-read/kr-unit.js (seat WS1)",
       "code": "WS.GK.R33",
-      "game": "K ABC"
+      "game": "K ABC",
+      "builds_on": "WS.GK.R32"
      },
      {
-      "skill": "Capital and small letters; write my name",
-      "lesson": "",
-      "status": "planned (K-R34; lesson maker k-read/kr-unit.js, game half K ABC Unit 7)",
+      "skill": "Big and small letters",
+      "lesson": "/k-read/r34.html",
+      "ican": "I can match big and small letters.",
+      "status": "built (seat WS1)",
       "source": "Kindergarten reading ladder (docs/v2-all/K1-MOVE.md 2.3, K ABC year map v2/curriculum/k-abc/MAP.md); lesson maker v2/app/k-read/kr-unit.js (seat WS1)",
       "code": "WS.GK.R34",
-      "game": "K ABC"
+      "game": "K ABC",
+      "builds_on": "WS.GK.R33"
      },
      {
       "skill": "Short vowel sounds",
-      "lesson": "",
-      "status": "planned (K-R35; lesson maker k-read/kr-unit.js, game half K ABC Unit 8)",
+      "lesson": "/k-read/r35.html",
+      "ican": "I can hear the middle sound of a word.",
+      "status": "built (seat WS1)",
       "source": "Kindergarten reading ladder (docs/v2-all/K1-MOVE.md 2.3, K ABC year map v2/curriculum/k-abc/MAP.md); lesson maker v2/app/k-read/kr-unit.js (seat WS1)",
       "code": "WS.GK.R35",
-      "game": "K ABC"
+      "game": "K ABC",
+      "builds_on": "WS.GK.R34"
      },
      {
       "skill": "Read a short word",
-      "lesson": "",
-      "status": "planned (K-R36; lesson maker k-read/kr-unit.js, game half K ABC Unit 8)",
+      "lesson": "/k-read/r36.html",
+      "ican": "I can read a short word.",
+      "status": "built (seat WS1)",
       "source": "Kindergarten reading ladder (docs/v2-all/K1-MOVE.md 2.3, K ABC year map v2/curriculum/k-abc/MAP.md); lesson maker v2/app/k-read/kr-unit.js (seat WS1)",
       "code": "WS.GK.R36",
-      "game": "K ABC"
+      "game": "K ABC",
+      "builds_on": "WS.GK.R35"
      },
      {
-      "skill": "Every sound in a word",
-      "lesson": "",
-      "status": "planned (K-R37; lesson maker k-read/kr-unit.js, game half K ABC Unit 9)",
+      "skill": "Every sound in a longer word",
+      "lesson": "/k-read/r37.html",
+      "ican": "I can hear every sound in a longer word.",
+      "status": "built (seat WS1)",
       "source": "Kindergarten reading ladder (docs/v2-all/K1-MOVE.md 2.3, K ABC year map v2/curriculum/k-abc/MAP.md); lesson maker v2/app/k-read/kr-unit.js (seat WS1)",
       "code": "WS.GK.R37",
-      "game": "K ABC"
+      "game": "K ABC",
+      "builds_on": "WS.GK.R36"
      },
      {
-      "skill": "Heart words",
-      "lesson": "",
-      "status": "planned (K-R38..R39; lesson maker k-read/kr-unit.js, game half K ABC Unit 10)",
+      "skill": "Heart words 1",
+      "lesson": "/k-read/r38.html",
+      "ican": "I can read 6 heart words.",
+      "status": "built (seat WS1)",
       "source": "Kindergarten reading ladder (docs/v2-all/K1-MOVE.md 2.3, K ABC year map v2/curriculum/k-abc/MAP.md); lesson maker v2/app/k-read/kr-unit.js (seat WS1)",
-      "code": "WS.GK.R38-R39",
-      "game": "K ABC"
+      "code": "WS.GK.R38",
+      "game": "K ABC",
+      "builds_on": "WS.GK.R37"
+     },
+     {
+      "skill": "Heart words 2",
+      "lesson": "/k-read/r39.html",
+      "ican": "I can read 6 more heart words.",
+      "status": "built (seat WS1)",
+      "source": "Kindergarten reading ladder (docs/v2-all/K1-MOVE.md 2.3, K ABC year map v2/curriculum/k-abc/MAP.md); lesson maker v2/app/k-read/kr-unit.js (seat WS1)",
+      "code": "WS.GK.R39",
+      "game": "K ABC",
+      "builds_on": "WS.GK.R38"
      },
      {
       "skill": "Review C",
-      "lesson": "",
-      "status": "planned (K-R40; lesson maker k-read/kr-unit.js, game half Review C)",
+      "lesson": "/k-read/r40.html",
+      "ican": "I can read short words and heart words.",
+      "status": "built (seat WS1)",
       "source": "Kindergarten reading ladder (docs/v2-all/K1-MOVE.md 2.3, K ABC year map v2/curriculum/k-abc/MAP.md); lesson maker v2/app/k-read/kr-unit.js (seat WS1)",
       "code": "WS.GK.R40",
-      "game": "K ABC"
+      "game": "K ABC",
+      "builds_on": "WS.GK.R39"
      },
      {
       "skill": "My first sentence",
-      "lesson": "",
-      "status": "planned (K-R41; lesson maker k-read/kr-unit.js, game half K ABC Unit 11)",
+      "lesson": "/k-read/r41.html",
+      "ican": "I can read and make a sentence.",
+      "status": "built (seat WS1)",
       "source": "Kindergarten reading ladder (docs/v2-all/K1-MOVE.md 2.3, K ABC year map v2/curriculum/k-abc/MAP.md); lesson maker v2/app/k-read/kr-unit.js (seat WS1)",
       "code": "WS.GK.R41",
-      "game": "K ABC"
+      "game": "K ABC",
+      "builds_on": "WS.GK.R40"
      },
      {
-      "skill": "Naming words and action words",
-      "lesson": "",
-      "status": "planned (K-R42; lesson maker k-read/kr-unit.js, game half K ABC Unit 11)",
+      "skill": "Things and doing words",
+      "lesson": "/k-read/r42.html",
+      "ican": "I can tell a thing from something we do.",
+      "status": "built (seat WS1)",
       "source": "Kindergarten reading ladder (docs/v2-all/K1-MOVE.md 2.3, K ABC year map v2/curriculum/k-abc/MAP.md); lesson maker v2/app/k-read/kr-unit.js (seat WS1)",
       "code": "WS.GK.R42",
-      "game": "K ABC"
+      "game": "K ABC",
+      "builds_on": "WS.GK.R41"
      },
      {
-      "skill": "sh, ch, th; -s for more than one",
-      "lesson": "",
-      "status": "planned (K-R43; lesson maker k-read/kr-unit.js, game half K ABC Unit 12)",
+      "skill": "sh, ch, th; s for more than one",
+      "lesson": "/k-read/r43.html",
+      "ican": "I can hear sh, ch and th.",
+      "status": "built (seat WS1)",
       "source": "Kindergarten reading ladder (docs/v2-all/K1-MOVE.md 2.3, K ABC year map v2/curriculum/k-abc/MAP.md); lesson maker v2/app/k-read/kr-unit.js (seat WS1)",
       "code": "WS.GK.R43",
-      "game": "K ABC"
+      "game": "K ABC",
+      "builds_on": "WS.GK.R42"
      },
      {
-      "skill": "Little stories: listen, then read",
-      "lesson": "",
-      "status": "planned (K-R44..R45; lesson maker k-read/kr-unit.js, game half K ABC Unit 13)",
+      "skill": "A little story",
+      "lesson": "/k-read/r44.html",
+      "ican": "I can listen to a little story, then read it.",
+      "status": "built (seat WS1)",
       "source": "Kindergarten reading ladder (docs/v2-all/K1-MOVE.md 2.3, K ABC year map v2/curriculum/k-abc/MAP.md); lesson maker v2/app/k-read/kr-unit.js (seat WS1)",
-      "code": "WS.GK.R44-R45",
-      "game": "K ABC"
+      "code": "WS.GK.R44",
+      "game": "K ABC",
+      "builds_on": "WS.GK.R43"
      },
      {
-      "skill": "Graduation",
-      "lesson": "",
-      "status": "planned (K-R46; lesson maker k-read/kr-unit.js, game half K ABC Unit 14)",
+      "skill": "Another little story",
+      "lesson": "/k-read/r45.html",
+      "ican": "I can read another little story.",
+      "status": "built (seat WS1)",
+      "source": "Kindergarten reading ladder (docs/v2-all/K1-MOVE.md 2.3, K ABC year map v2/curriculum/k-abc/MAP.md); lesson maker v2/app/k-read/kr-unit.js (seat WS1)",
+      "code": "WS.GK.R45",
+      "game": "K ABC",
+      "builds_on": "WS.GK.R44"
+     },
+     {
+      "skill": "Graduation: I can read!",
+      "lesson": "/k-read/r46.html",
+      "ican": "I can read!",
+      "status": "built (seat WS1)",
       "source": "Kindergarten reading ladder (docs/v2-all/K1-MOVE.md 2.3, K ABC year map v2/curriculum/k-abc/MAP.md); lesson maker v2/app/k-read/kr-unit.js (seat WS1)",
       "code": "WS.GK.R46",
-      "game": "K ABC"
+      "game": "K ABC",
+      "builds_on": "WS.GK.R45"
      }
     ],
     "1": [
@@ -562,16 +606,6 @@
       "source": "Mrs. Khaver Grade 1 book (order read in part; words added in the same pattern)",
       "code": "WS.G1.U16",
       "game": "Snowline"
-     }
-    ],
-    "2": [
-     {
-      "skill": "short a and i",
-      "lesson": "/g2-words/ws1.html",
-      "source": "Mrs. Khaver Grade 2 book",
-      "code": "WS.G2.U01",
-      "ladder": "READ.PA.L02.01",
-      "game": "Snowline, level WS1"
      },
      {
       "skill": "oo (moon, book)",
@@ -597,6 +631,16 @@
       "source": "Kindergarten-Grade 1 reading ladder (docs/v2-all/K1-MOVE.md, G1-R23); maker v2/app/k-read/kr-unit.js; pictures order WS1-2",
       "code": "WS.G1.R23",
       "game": "Snowline"
+     }
+    ],
+    "2": [
+     {
+      "skill": "short a and i",
+      "lesson": "/g2-words/ws1.html",
+      "source": "Mrs. Khaver Grade 2 book",
+      "code": "WS.G2.U01",
+      "ladder": "READ.PA.L02.01",
+      "game": "Snowline, level WS1"
      },
      {
       "skill": "short e, o, u",

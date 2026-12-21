@@ -76,6 +76,10 @@ Notes:
 - Unit 26 has no "vowel", "closed" or "open" for the boy: "I can spell words like magnet and lady"; piles "short, like mag" and "says its name, like la".
 - Snowline WS lines rebuilt from the lessons with `mk-ws.js` (safe again since WS4/WS7 rebuilt the bank). `v2/tests/snowline.js` skipped nothing of ours; it now passes over reading lessons kept in a words folder (`g1-words/parts.html`, `ends.html`), which had stopped it.
 
+- Fresh review Units 11-20 (`ws2-g2-ws11-20-fresh.json`, feel 4 in all ten) and Units 2, 21-30 (`ws2-g2-ws2-21-30-fresh.json`): every must-fix is done. Every spelling he sorts or spells is named in a Watch me line; each Together (`teach[i].we`) asks a word with the spelling just shown (Units 11-14, 29); Unit 21's rule says ou before d, nd or t, and ow with n or l at the end; Unit 29 is back to the book's skill ("words like away and balloon"); no "teams", "vowel", "closed", "open", "two-part word"; sentences and clues with one answer (game too); Unit 2 sorts by ear.
+- Replayed Units 2 and 11-30 after the fixes: all reach Done at 1366 and 390 with misses; `snowline.js` 38 ok, `half.js` 12 ok.
+- Left for WS7 (card): Snowline gate labels with slashes (mk-ws.js LABEL); WS20's game sort shows whole words.
+
 ## The exact next step (old, kept for the record)
 1. `git fetch origin claude/v2-all` and look whether WS1's maker upgrade landed (`git log origin/claude/v2-all -- v2/app/g2-words/ws-unit.js`; WS1 HANDOFF). Not yet: keep doing what does not wait (check arrivals for WS2-1 in the Art Inbox / issue #1489; add each arrival to `art/` with a catalog row).
 2. When it lands: build Unit 1 (`ws1.js`) on it from the table above (scene, grows, act, reteach, short try of 6); `mistakes.js g2-words/ws1` 0; play it at 1366x768 and 390x844 with misses; fresh review (feel, pair 4+); take it off `mistakes-baseline.json`. Then the units in order.
@@ -90,8 +94,8 @@ Notes:
 - The richer acts need the maker (see Progress).
 
 ## The exact next step (now, 2026-12-21 morning)
-1. Read the fresh review of Units 11-20 (`docs/v2-all/reviews/ws2-g2-ws11-20-fresh.json`), fix every wrong answer and words-1 line, play those units again.
-2. Then a fresh review of Units 2 and 21-30, then a re-review of 1 and 3-10.
+1. Re-review Units 1 and 3-10 (fresh reviewer) now that their sorts hide the deciding part; fix what it finds.
+2. Units with feel 3 (2, 24, 29 and maybe 3-10): give each its own act once WS1 lets a unit choose its Try it acts.
 3. Feel stays at 3 until the shared maker gives each unit its own acts (every unit plays the same 26 screens). Ask WS1 in its HANDOFF; do not fork the maker.
 
 ## The exact next step (2026-12-20, kept)

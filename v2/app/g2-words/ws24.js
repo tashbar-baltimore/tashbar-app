@@ -83,7 +83,7 @@ WSU({
 "chalk": "you write on a board with it",
 "small": "not big",
 "paw": "the foot of a cat or dog",
-"sought": "went to find"
+"sought": "looked for"
 },
 "RHY": [
 [
@@ -205,7 +205,7 @@ WSU({
 "Write <b>p</b>.",
 "aw at the end. In paw it is <b>aw</b>."
 ],
-"end": "At the end, aw is often aw: paw."
+"end": "Paw ends with aw. Ball and small have all. Chalk and walk have alk."
 },
 {
 "label": "au",

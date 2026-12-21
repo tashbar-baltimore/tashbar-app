@@ -3,11 +3,12 @@
    Words even grown-ups get wrong, sorted by their hard part: a double letter (accommodate), ie or ei (receive: i before e, except
    after c), or a letter you hardly hear (separate: there is a rat in it). He finds the hard part, then writes it. Scene: P14, the
    letters-to-the-editor wall (WS6-2); the scene, its places and the page are in.
+   New rule: Find the hard part, then spell it. Necessary has one c and two s. After c, write ei: receive. Say the quiet letter: sep a rate.
    Engine: ../g2-words/ws-unit.js. */
 WSU({ perLevel: 5,
 scene: { pic: '/pics/ws6-sc-letters.webp', alt: 'The letters board: five blank sheets on a cork board and a letter box',
  places: [ { x: 28.6, y: 5, w: 13, h: 12, top: true }, { x: 55.3, y: 5, w: 13, h: 12, top: true }, { x: 82.5, y: 5, w: 13, h: 12, top: true } ],
- at: { x: 55.3, y: 23, w: 14 },
+ at: { x: 55.3, y: 15, w: 14 },
  grows: { pieces: ['/pics/ws6-cut-card.webp'], size: 6, n: 12, path: [[24,94],[76,94],0] } },
 shufPicks: true,
 guide: '/pics/guide-m68-gavriel-talk.webp',
@@ -19,9 +20,9 @@ say: { necessary: 'ne + ces + sar + y: one c, two s', accommodate: 'ac + com + m
  separate: 'sep + a + rate: a rat inside', definitely: 'def + i + nite + ly: finite inside', environment: 'en + vi + ron + ment: n before ment', government: 'gov + ern + ment: govern inside', privilege: 'priv + i + lege: no d',
  importance: 'im + por + tance', patience: 'pa + tience', history: 'his + to + ry', machine: 'ma + chine' },
 groups: [
- { blank: '(.)\\1', bin: 'a double letter', tap: 'a double letter', tapSay: 'Tap the words with a hard double letter.', words: ['necessary', 'accommodate', 'embarrass', 'occasion', 'committee', 'recommend'] },
- { blank: '[ie][ie]', bin: 'ie or ei', tap: 'ie or ei', tapSay: 'Tap the words with ie or ei.', words: ['receive', 'believe', 'weird', 'seize', 'achieve', 'ceiling'] },
- { blank: 'a(?=rate$)|ite(?=ly$)|n(?=ment$)|i(?=lege$)', bin: 'a letter you hardly hear', tap: 'a quiet letter', tapSay: 'Tap the words with a quiet letter.', words: ['separate', 'definitely', 'environment', 'government', 'privilege'] }
+ { blank: '(.)\\1.*$', bin: 'double letter', tap: 'a double letter', tapSay: 'Tap the words with a hard double letter.', words: ['necessary', 'accommodate', 'embarrass', 'occasion', 'committee', 'recommend'] },
+ { blank: '[ie][ie].*$', bin: 'ie or ei', tap: 'ie or ei', tapSay: 'Tap the words with ie or ei.', words: ['receive', 'believe', 'weird', 'seize', 'achieve', 'ceiling'] },
+ { blank: '(?:a(?=rate$)|ite(?=ly$)|n(?=ment$)|i(?=lege$)).*$', bin: 'quiet letter', tap: 'a quiet letter', tapSay: 'Tap the words with a quiet letter.', words: ['separate', 'definitely', 'environment', 'government', 'privilege'] }
 ],
 SENT: {
  necessary: 'A warm coat is ___ in the snow.', accommodate: 'The hall can ___ two hundred guests.', embarrass: 'Please do not ___ him in front of the class.', occasion: 'A bar mitzvah is a happy ___.', committee: 'The ___ planned the school dinner.', recommend: 'I ___ this book; it is great.',
@@ -35,14 +36,14 @@ review: [ ['history', 'In history class we learn about long ago.'], ['machine', 
 heart: [ ['conscience', 'His conscience told him to return the money.'], ['February', 'Purim is sometimes in February.'] ],
 sortSay: 'Sort by the hard part.', sortHint: 'Tap 🔊. A double letter, ie or ei, or a letter you hardly hear?',
 hook: { label: 'Often misspelled', title: 'Find the hard part.', pic: '/pics/ws6-sc-letters.webp', alt: 'The letters board: five blank sheets on a cork board and a letter box',
- pair: [ { text: 'Gavriel checks his letter for words like <b>necessary</b>.', pic: '/pics/lang-gram-thank-you-letter.webp', alt: 'Gavriel at a wooden desk by a window rereads his letter' },
+ pair: [ { text: 'A boy checks his letter for words like <b>necessary</b>.', pic: '/pics/lang-gram-thank-you-letter.webp', alt: 'A boy at a wooden desk by a window rereads his letter' },
          { text: 'Did you <b>receive</b> my letter? E before i after c.', pic: '/pics/fanned-white-envelopes.webp', alt: 'A row of plain white envelopes spread out on a table' } ] },
 hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="spsent">Please ___ the white socks from the dark ones.</p>', opts: ['seperate', 'separate'], right: 1, n: 'a',
  why: 'There is a rat in separate: sep + a + rate. <b>separate</b>.', pay: 'separate!' },
 teach: [
- { label: 'double', title: 'Watch me spell <em>necessary</em>.', parts: ['ne', 'ces', 'sar', 'y'], notes: ['The hard part: one c, two s.', 'Say it slowly: ne, ces, sar, y.'], end: 'ne + ces + sar + y: necessary.' },
- { label: 'ie, ei', title: 'Now <em>receive</em>.', parts: ['re', 'ceive'], notes: ['The hard part: ie or ei?', 'After c, write <b>ei</b>.'], end: 're + ceive: receive.' },
- { label: 'quiet', title: 'Now <em>separate</em>.', parts: ['sep', 'a', 'rate'], notes: ['The hard part: the a you hardly hear.', 'There is <b>a rat</b> in separate.'], end: 'sep + a + rate: separate.' }
+ { label: 'double', title: 'Watch me spell <em>necessary</em>.', parts: ['ne', 'ces', 'sar', 'y'], notes: ['The hard part: one c, two s.', 'Say it slowly: ne, ces, sar, y.'], end: 'ne + ces + sar + y: necessary.', we: { w: 'accommodate', hint: 'Two c, two m: ac, com, mo, date.' } },
+ { label: 'ie, ei', title: 'Now <em>receive</em>.', parts: ['re', 'ceive'], notes: ['The hard part: ie or ei?', 'After c, write <b>ei</b>.'], end: 're + ceive: receive.', we: { w: 'ceiling', hint: 'After c, write ei: ceil, ing.' } },
+ { label: 'quiet', title: 'Now <em>separate</em>.', parts: ['sep', 'a', 'rate'], notes: ['The hard part: the a you hardly hear.', 'There is <b>a rat</b> in separate.'], end: 'sep + a + rate: separate.', we: { w: 'definitely', hint: 'Finite is inside: def, i, nite, ly.' } }
 ],
 reteach: { way: 'Find the hard part, then write it twice', teach: [
  { title: 'The hard part of <em>occasion</em>.', parts: ['oc', 'ca', 'sion'], notes: ['Two c, one s.', 'Say it: oc, ca, sion. Write it twice.'], end: 'oc + ca + sion.' },

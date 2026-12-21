@@ -58,7 +58,7 @@ WSU({
 "rip": "Do not ___ the page.",
 "ripple": "The rock made a ___ in the pond.",
 "pad": "Write it on a ___.",
-"mid": "The ___ part of the day is noon.",
+"mid": "It is ___night, and we are asleep.",
 "but": "I ran, ___ I was late.",
 "paddle": "Dip the ___ in the lake.",
 "middle": "Stand in the ___ of the line.",
@@ -67,7 +67,7 @@ WSU({
 "CLUE": {
 "settle": "to come to rest",
 "ripple": "a small wave",
-"paddle": "a flat stick to row a boat",
+"paddle": "a flat stick to move a canoe",
 "middle": "not the end, not the start"
 },
 "RHY": [
@@ -196,7 +196,7 @@ WSU({
 "tle"
 ],
 "notes": [
-"You hear lit. Short i. The t closes it.",
+"You hear lit. It ends with t. Short i.",
 "You hear tle. Write t, l, e. The e is quiet."
 ],
 "end": "lit + tle = little."
@@ -209,10 +209,10 @@ WSU({
 "dle"
 ],
 "notes": [
-"You hear pad. Short a. The d closes it.",
+"You hear pad. It ends with d. Short a.",
 "You hear dle. Write d, l, e."
 ],
-"end": "Short a, e, i, o or u, then one sound before le? Often it comes twice: pad · dle."
+"end": "Short a, then d, then le. So d comes twice: pad · dle."
 },
 {
 "label": "bb",
@@ -222,7 +222,7 @@ WSU({
 "ble"
 ],
 "notes": [
-"You hear bub. Short u. The b closes it.",
+"You hear bub. It ends with b. Short u.",
 "You hear ble. Write b, l, e."
 ],
 "end": "bub + ble = bubble."

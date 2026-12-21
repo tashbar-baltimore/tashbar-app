@@ -3,7 +3,7 @@
    Changes from the book: boys' names; Ima/Abba in sentences; her unit has no proofread page, so the note is written in her style. Builds on: Units 4-7: the silent e. Engine: ws-unit.js. */
 WSU({
 "id": "g2-ws8",
-"skill": "I can spell words where c says s and g says j.",
+"skill": "I can spell words like ice and cage.",
 "builds": "Units 1-7: c as in cat and g as in got",
 "scene": {"pic": "/pics/ws-u08-mice.webp", "alt": "Naftali and Chaim watch two white pet mice in a cage on a class shelf", "places": [{"x": 16, "y": 25, "w": 28, "h": 20}, {"x": 16, "y": 75, "w": 28, "h": 20}], "at": {"x": 76, "y": 86, "w": 32}, "grows": {"pieces": ["/pics/ws2-g-peanut.webp"], "size": 3, "n": 10, "at": [[72, 63, 0], [75, 62, 0], [78, 63, 0], [81, 62, 0], [84, 63, 0], [87, 62, 0], [90, 63, 0], [93, 62, 0], [96, 63, 0], [74, 60, 0]]}},
 "today": "c can say s. g can say j.",
@@ -298,7 +298,7 @@ WSU({
 "w": "place"
 },
 "done": {
-"say": "I can spell words where c says s and g says j!",
+"say": "I can spell words like ice and cage!",
 "pic": "/pics/ws-bg-park.webp",
 "alt": "A sunny park bench with balloons",
 "home": "Ask someone to read you the 10 words. Spell each one."

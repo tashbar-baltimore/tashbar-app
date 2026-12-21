@@ -50,7 +50,7 @@ WSU({
 "toy": "Dovid got a new ___ truck.",
 "joy": "We sang with ___.",
 "boy": "The ___ ran to class.",
-"coin": "I found a ___ on the rug.",
+"coin": "I put a ___ in the tzedakah box.",
 "noise": "The drum made a lot of ___."
 },
 "CLUE": {

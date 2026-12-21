@@ -65,7 +65,21 @@
         r('K-R29', 'The sound w', 'k-read/r29', null),
         r('K-R30', 'The sound y', 'k-read/r30', null),
         r('K-R31', 'The sound z', 'k-read/r31', null),
-        r('K-R32', 'Review B: x and qu', 'k-read/r32', null)
+        r('K-R32', 'Review B: x and qu', 'k-read/r32', null),
+        r('K-R33', 'Letter names', 'k-read/r33', null),
+        r('K-R34', 'Big and small letters', 'k-read/r34', null),
+        r('K-R35', 'Middle sounds', 'k-read/r35', null),
+        r('K-R36', 'Read a short word', 'k-read/r36', null),
+        r('K-R37', 'Every sound', 'k-read/r37', null),
+        r('K-R38', 'Heart words 1', 'k-read/r38', null),
+        r('K-R39', 'Heart words 2', 'k-read/r39', null),
+        r('K-R40', 'Review C', 'k-read/r40', null),
+        r('K-R41', 'My first sentence', 'k-read/r41', null),
+        r('K-R42', 'Things and doing words', 'k-read/r42', null),
+        r('K-R43', 'sh, ch, th', 'k-read/r43', null),
+        r('K-R44', 'A little story', 'k-read/r44', null),
+        r('K-R45', 'Another story', 'k-read/r45', null),
+        r('K-R46', 'I can read!', 'k-read/r46', null)
       ],
       Kriyah: 'kingdom'
     },

@@ -4,7 +4,7 @@
    con? can be convert or conversation, in? invert or independent, so he must hear it. Engine: ../g2-words/ws-unit.js. */
 WSU({ perLevel: 5,
 scene: { pic: '/pics/ws6-sc-bindery.webp', alt: 'The bindery: bundles of papers with blank tags and a cork board',
- places: [ { x: 64, y: 5, w: 12.5, h: 12, top: true }, { x: 77.5, y: 5, w: 12.5, h: 12, top: true }, { x: 91, y: 5, w: 12.5, h: 12, top: true } ],
+ places: [ { x: 64, y: 2, w: 12.5, h: 12, top: true }, { x: 77.5, y: 2, w: 12.5, h: 12, top: true }, { x: 91, y: 2, w: 12.5, h: 12, top: true } ],
  at: { x: 53, y: 62, w: 18 },
  grows: { pieces: ['/pics/ws6-cut-paper.webp'], size: 6, n: 12, path: [[4,97],[40,97],0] } },
 cast: [ { name: 'Benny', pic: '/pics/ws6-cast-benny.webp' } ],
@@ -39,9 +39,9 @@ hook: { label: 'Turn and hang', title: 'Roots that move.', pic: '/pics/ws6-sc-bi
 hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="spsent">Abba put the car in ___ to back out.</p>', opts: ['reverce', 'reverse'], right: 1, n: 'reverse',
  why: 're + verse: <b>reverse</b>.', pay: 'reverse!' },
 teach: [
- { label: 'vert', title: 'Watch me spell <em>convert</em>.', parts: ['con', 'vert'], notes: ['First part: <b>con</b>, with.', 'Root: <b>vert</b>, turn. It ends in t.'], end: 'con + vert: convert. Turn it into something new.' },
- { label: 'vers', title: 'Now <em>reverse</em>.', parts: ['re', 'verse'], notes: ['First part: <b>re</b>, back.', 'Root: <b>vers</b>, turn, then a silent e.'], end: 're + verse: reverse. Turn back.' },
- { label: 'pend', title: 'Now <em>suspend</em>.', parts: ['sus', 'pend'], notes: ['First part: <b>sus</b>, under.', 'Root: <b>pend</b>, hang. It ends in d.'], end: 'sus + pend: suspend. Hang it up.' }
+ { label: 'vert', title: 'Watch me spell <em>convert</em>.', parts: ['con', 'vert'], notes: ['First part: <b>con</b>, with.', 'Root: <b>vert</b>, turn. It ends in t.'], end: 'con + vert: convert. Turn it into something new.', we: { w: 'invert', hint: 'Like convert: in, then vert.' } },
+ { label: 'vers', title: 'Now <em>reverse</em>.', parts: ['re', 'verse'], notes: ['First part: <b>re</b>, back.', 'Root: <b>vers</b>, turn, then a silent e.'], end: 're + verse: reverse. Turn back.', we: { w: 'universe', hint: 'Like reverse: uni, then verse.' } },
+ { label: 'pend', title: 'Now <em>suspend</em>.', parts: ['sus', 'pend'], notes: ['First part: <b>sus</b>, under.', 'Root: <b>pend</b>, hang. It ends in d.'], end: 'sus + pend: suspend. Hang it up.', we: { w: 'depend', hint: 'Like suspend: de, then pend.' } }
 ],
 who: { kind: 'who', say: 'Who spelled the missing word right?', show: '<p class="spsent">Bubby and Zeidy had their 50th ___.</p>',
  opts: [ { name: 'Gavriel', pic: '/pics/ws6-cast-gavriel.webp', say: 'aniversary' }, { name: 'Yoni', pic: '/pics/ws6-cast-yoni.webp', say: 'anniversary' } ], right: 1, c: 'anniversery',
