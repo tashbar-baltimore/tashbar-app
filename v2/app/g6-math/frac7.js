@@ -32,7 +32,7 @@
     /* a mixed number to a fraction (slips: added the whole to the top; multiplied the whole by the top) */
     imp: function () { for (;;) { var d = R(2, 8), n = R(1, d - 1), w = R(1, 5), o = three([w * d + n, d], [[w + n, d], [w * n + d, d], [w * d, d]]); if (!o) continue;
       return { kind: 'pick', say: 'Write it as one fraction.', show: B(w + ' ' + F(n, d) + ' = ' + Q), opts: mix(o), right: -1, n: o[0], short: w + ' ' + F(n, d),
-        why: w + ' wholes are ' + w * d + ' ' + d + 'ths. Plus ' + n + ': <b>' + o[0] + '</b>.' }; } },
+        why: w + ' wholes are ' + w * d + ' ' + PL[d] + '. Plus ' + n + ': <b>' + o[0] + '</b>.' }; } },
     /* how many fit: a whole number divided by a unit fraction (pad) */
     fit: function () { var c = R(2, 6), d = R(2, 6);
       return { kind: 'pad', n: c * d, max: 2, say: 'How many ' + F(1, d) + 's fit in ' + c + '?', show: B(c + ' ÷ ' + F(1, d) + ' = ' + Q), short: c + ' ÷ ' + F(1, d),
@@ -95,22 +95,29 @@
           (by >= 0 ? (by % 2 ? '#fde7c0' : '#fff6e3') : left ? '#f2c066' : 'transparent') + '">' + (by >= 0 && s % k === 0 ? '<span style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-weight:900;color:#b5541c;font-size:clamp(9px,1.4vw,16px)">' + (by + 1) + '</span>' : '') + '</div>'; }
       h += '</div>'; }
     put(h, note); };
+  var PL = { 2: 'halves', 3: 'thirds', 4: 'fourths', 5: 'fifths', 6: 'sixths', 7: 'sevenths', 8: 'eighths', 10: 'tenths', 12: 'twelfths' };
   var fitAct = function (kind) { var D, k, N, full;
     for (;;) { if (kind === 'unit') { D = [2, 3, 4][R(0, 2)]; k = 1; N = D * R(2, 8 / D | 0); }
       else { D = [3, 4, 6, 8][R(0, 3)]; k = R(2, D - 1); N = R(2, 8); }
       full = N * k; if (gcd(k, D) === 1 && Math.ceil(full / D) <= 4 && N >= 2 && N <= 8) break; }
     var dv = nice(full, D), sv = F(k, D), it = { kind: 'fit', act: true, drawn: 1, D: D, k: k, full: full, ans: N, n: String(N), short: dv + ' ÷ ' + sv, pay: N + ' scoops!',
-      say: 'How many ' + sv + 's fit in ' + dv + '?', show: B(dv + ' ÷ ' + sv + ' = ' + Q) + tell('Scoop ' + sv + ' cup at a time until the cups are empty.'),
-      why: dv + ' is ' + full + ' ' + D + 'ths. Each scoop takes ' + k + '. ' + full + ' ÷ ' + k + ' = <b>' + N + '</b> scoops. Flip and multiply: ' + F(full, D) + ' × ' + F(D, k) + ' = ' + N + '.' };
-    it.draw = function (sc, head, finish) { var s = 0;
-      PV.show(sc, head + STAGE.say(it.say) + it.show + '<div class="runline" id="rl"></div><div class="hopbtns"><button class="trade" id="sb">Back</button><button class="trade" id="sp">Scoop ' + sv + '</button><button class="trade" id="sk">Empty! Check</button></div>');
+      say: 'How many ' + sv + 's fit in ' + dv + '?', show: B(dv + ' ÷ ' + sv + ' = ' + Q) + tell('How many scoops empty the cups? Type it.'),
+      why: dv + ' is ' + full + ' ' + PL[D] + '. Each scoop takes ' + k + '. ' + full + ' ÷ ' + k + ' = <b>' + N + '</b> scoops. Flip and multiply: ' + F(full, D) + ' × ' + F(D, k) + ' = ' + N + '.' };
+    /* rev10 (2026-12-21): he works out the number of scoops first and types it; then the scoops run and show it */
+    it.draw = function (sc, head, finish) { var typed = '';
+      var keys = ''; for (var d = 1; d <= 10; d++) keys += '<button class="trade pv-key" data-fk2="' + (d % 10) + '">' + (d % 10) + '</button>';
+      PV.show(sc, head + STAGE.say(it.say) + it.show + '<div class="runline" id="rl"></div><div class="hopbtns" id="fbt">' + keys + '<button class="trade pv-key" id="fkb">⌫</button><button class="trade" id="fkk">Scoop and see</button></div>');
       if ($('#pvsc')) $('#pvsc').classList.add('asking');
-      var show = function () { cups(Math.ceil(full / D), D, full, k, s, s * k === full ? 'Empty! ' + s + ' scoops' : s + (s === 1 ? ' scoop' : ' scoops')); $('#rl').textContent = 'Scoops: ' + s; };
-      $('#sp').onclick = function () { if ((s + 1) * k > full) { PV.info('Not enough is left for a whole scoop.'); return; } s++; STAGE.tone([[400 + s * 30, .05, .08, 'sine']]); show(); };
-      $('#sb').onclick = function () { if (s) { s--; show(); } };
-      $('#sk').onclick = function () { var ok = s * k === full; finish(ok, s + ' scoops', $('#sk'), ok ? it.why : 'The cups are not empty yet. ' + it.why); };
-      show(); };
-    it.auto = function (wrong) { for (var i = 0; i < (wrong ? N - 1 : N); i++) $('#sp').click(); $('#sk').click(); };
+      var line = function () { $('#rl').textContent = 'Scoops: ' + (typed || '?'); };
+      cups(Math.ceil(full / D), D, full, k, 0, 'Each scoop is ' + sv.replace(/<[^>]+>/g, '') + ' cup'); line();
+      document.querySelectorAll('[data-fk2]').forEach(function (b) { b.onclick = function () { if (typed.length < 2) { typed += b.dataset.fk2; line(); } }; });
+      $('#fkb').onclick = function () { typed = typed.slice(0, -1); line(); };
+      $('#fkk').onclick = function () { if (!typed) { PV.info('How many scoops? Type it first.'); return; } var v = +typed, s = 0;
+        finish(v === N, v + ' scoops', $('#fkk'), v === N ? it.why : v + ' is not it. ' + it.why);
+        var run = function () { if (s >= N) return; s++; cups(Math.ceil(full / D), D, full, k, s, s === N ? 'Empty! ' + N + ' scoops' : s + (s === 1 ? ' scoop' : ' scoops'));
+          STAGE.tone([[400 + s * 30, .05, .08, 'sine']]); setTimeout(run, 380); };
+        run(); }; };
+    it.auto = function (wrong) { String(wrong ? N + 1 : N).split('').forEach(function (d) { $('[data-fk2="' + d + '"]').click(); }); $('#fkk').click(); };
     return it; };
   var LEVELS = [
     { name: 'Level 1: a part of a part', n: 2, gen: function (k) { return [partAct, I.whole][k](); } },

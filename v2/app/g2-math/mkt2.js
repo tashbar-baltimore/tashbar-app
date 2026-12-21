@@ -41,7 +41,8 @@
       '<span class="m2-lb" style="left:' + (xl + wl / 2) + 'px;top:' + (H * .27) + 'px">' + (o.label || 'the counter') + '</span><span class="m2-lb" style="left:' + (xt + wt / 2) + 'px;top:' + (H * .27) + 'px">' + (o.tillLabel || 'the till') + '</span>';
     out += lay(L, xl, wl, top, H, u, o.tapLeft ? function (i) { return 'data-m2l="' + i + '"'; } : null);
     out += lay(T, xt, wt, top, H, u * .9, o.tapTill ? function (i) { return 'data-m2t="' + i + '"'; } : null, o.fresh);
-    if (o.run) out += '<span class="m2-run" style="left:' + (String(o.run).length > 14 ? W / 2 : xt + wt / 2) + 'px;top:' + (H * .84) + 'px">' + o.run + '</span>';
+    if (o.run) out += String(o.run).length > 14 ? '<span class="m2-run" style="left:4%;right:4%;transform:none;white-space:normal;text-align:center;top:' + (H * .8) + 'px">' + o.run + '</span>'
+      : '<span class="m2-run" style="left:' + (xt + wt / 2) + 'px;top:' + (H * .84) + 'px">' + o.run + '</span>';
     h.innerHTML = out; };
   var padHtml = function (q) { return '<div class="runline" id="rl"></div><p class="hline" id="m2q" style="font-size:24px;font-weight:800" hidden>' + q + '</p><div id="m2p" hidden></div>'; };
   var type = function (v) { String(v).split('').forEach(function (d) { $('#m2p [data-k="' + d + '"]').click(); }); $('#m2p [data-k="ck"]').click(); };

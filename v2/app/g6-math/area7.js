@@ -77,7 +77,7 @@
   var NAME = { para: 'parallelogram', tri: 'triangle', trap: 'trapezoid' };
   var mk = function (type) { var t, g;
     for (;;) { t = TR[R(0, TR.length - 1)];
-      if (type === 'para') g = { type: type, o: t[0], h: t[1], s: t[2], b: R(Math.max(4, t[0] - 2), 13) };
+      if (type === 'para') g = { type: type, o: t[0], h: t[1], s: t[2], b: R(Math.max(4, t[0] + 1), 13) };
       else if (type === 'tri') g = { type: type, o: t[0], h: t[1], s: t[2], b: t[0] + R(2, 8) };
       else { var a = R(2, 8); g = { type: type, a: a, b: a + t[0], h: t[1], s: t[2] }; }
       var labs = type === 'trap' ? [g.a, g.b, g.h, g.s] : [g.b, g.h, g.s];
