@@ -187,9 +187,9 @@ WSU({
 "n"
 ],
 "notes": [
-"k. Write <b>c</b>.",
+"You hear k. Write <b>c</b>.",
 "oi in the middle. In coin it is <b>oi</b>.",
-"n. Write <b>n</b>."
+"Write <b>n</b>."
 ],
 "end": "In the middle, oi is often oi: coin."
 },
@@ -201,7 +201,7 @@ WSU({
 "oy"
 ],
 "notes": [
-"t. Write <b>t</b>.",
+"Write <b>t</b>.",
 "oi at the end. It is <b>oy</b>."
 ],
 "end": "At the end, oi is oy: toy."
@@ -216,10 +216,10 @@ WSU({
 "t"
 ],
 "notes": [
-"m. Write <b>m</b>.",
-"oi. In moist it is <b>oi</b>.",
-"s. Write <b>s</b>.",
-"t. Write <b>t</b>."
+"Write <b>m</b>.",
+"You hear oi. In moist it is <b>oi</b>.",
+"Write <b>s</b>.",
+"Write <b>t</b>."
 ],
 "end": "In moist, oi says oi."
 }

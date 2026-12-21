@@ -182,9 +182,9 @@ WSU({
 "t"
 ],
 "notes": [
-"p. Write <b>p</b>.",
+"Write <b>p</b>.",
 "Short o, like on. Write <b>o</b>.",
-"t. Write <b>t</b>."
+"Write <b>t</b>."
 ],
 "end": "Short o: pot."
 },
@@ -198,9 +198,9 @@ WSU({
 "e"
 ],
 "notes": [
-"r. Write <b>r</b>.",
+"Write <b>r</b>.",
 "The o says its name: /ō/. Write <b>o</b>.",
-"p. Write <b>p</b>.",
+"Write <b>p</b>.",
 "Add a silent <b>e</b>. It makes o say its name."
 ],
 "end": "Silent e: o says its name. rope."
@@ -214,7 +214,7 @@ WSU({
 "ck"
 ],
 "notes": [
-"l. Write <b>l</b>.",
+"Write <b>l</b>.",
 "Short o. Write <b>o</b>.",
 "Short a, e, i, o or u, then k? Write <b>ck</b>. Long o? Write k + silent e: poke."
 ],
