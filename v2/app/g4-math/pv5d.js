@@ -27,14 +27,14 @@
       return F5.make({ n: n, say: 'Round to the nearest ' + NM[p] + '. Put it on the board.', show: B(F(v)), short: 'round ' + F(v) + ' to the ' + NM[p], why: whyR(v, p) }); },
     /* on the number line: the dot is placed; he taps the nearer end */
     line: function (p, v) { p = p || PV.pick([1000, 10000]); v = v || mk(p); var lo = Math.floor(v / p) * p, n = rnd(v, p);
-      return { kind: 'round', act: true, v: v, lo: lo, st: p / 10, nop: true, n: n, say: 'Round to the nearest ' + NM[p] + '. Tap the nearer end.', short: 'line ' + F(v) + ' to the ' + NM[p], why: whyR(v, p) }; },
+      return { kind: 'round', act: true, v: v, lo: lo, st: p / 10, nop: true, n: n, ansText: F(n), say: 'Round to the nearest ' + NM[p] + '. Tap the nearer end.', short: 'line ' + F(v) + ' to the ' + NM[p], why: whyR(v, p) }; },
     /* tap the place you look at */
     look: function () { var p = PV.pick([1000, 10000, 100000]), v = R(100000, 999999), c = COL[p] + 1;
       return F5.tap({ rows: [D(v)], ans: c, n: F5.LAB[c], say: 'Round to the nearest ' + NM[p] + '. Tap the place you look at.', short: 'look at, ' + F(v) + ' to the ' + NM[p], cue: 'Tap the top of a column.',
         why: 'To round to the ' + NM[p] + ', look one place right: the <b>' + F5.NAME[c] + '</b>.' }); },
     /* the place is a 9 and it goes up */
     nine: function () { var p = PV.pick([1000, 10000]), lo = (R(1, 8) * 10 + 9) * p, v = lo + R(5, 9) * p / 10 + R(1, p / 10 - 1), n = rnd(v, p);
-      return { kind: 'pad', n: n, max: 7, say: 'Round to the nearest ' + NM[p] + '.', show: B(F(v)), short: 'nine ' + F(v) + ' to the ' + NM[p],
+      return { kind: 'pad', n: n, ansText: F(n), max: 7, say: 'Round to the nearest ' + NM[p] + '.', show: B(F(v)), short: 'nine ' + F(v) + ' to the ' + NM[p],
         keepDraw: function () { F5.board({ rows: [D(v)], digits: true, glow: [COL[p]] }); },
         why: 'The 9 goes up to 10: that makes 1 more in the place to the left. ' + F(lo) + ' becomes <b>' + F(n) + '</b>.' }; },
     /* tap every total that rounds to t */

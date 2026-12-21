@@ -123,7 +123,7 @@
      When every column is moved, he writes the new number. */
   F5.move = function (o) {
     var L = o.dir !== 'right', top = F5.dig(o.n), goal = L ? o.n * 10 : o.n / 10;
-    var it = { kind: 'scene', act: true, drawn: 1, n: goal, say: o.say, short: o.short || (L ? '10 × ' : '÷ 10 ') + F(o.n), why: o.why, pay: o.pay };
+    var it = { kind: 'scene', act: true, drawn: 1, n: goal, ansText: F(goal), say: o.say, short: o.short || (L ? '10 × ' : '÷ 10 ') + F(o.n), why: o.why, pay: o.pay };
     it.draw = function (sc, head, finish, quiet) {
       var bot = [0, 0, 0, 0, 0, 0], left = top.map(function (k) { return k > 0; }), padOn = false;
       PV.show(sc, head + STAGE.say(it.say) + '<div class="runline" id="rl"></div><p class="hline" id="f5q" style="font-size:24px;font-weight:800" hidden>' + (o.ask || 'What number is in the bottom row?') + '</p><div id="f5p" hidden></div>');
