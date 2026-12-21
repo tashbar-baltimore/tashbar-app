@@ -102,6 +102,18 @@ function checkItem(it) {
     return one(it, it.opts.map(o => o === 'The sun bed' ? a > b : o === 'The shade bed' ? b > a : a === b), 'tallest'); }
   if ((m = txt.match(/^r = (\d+), h = (\d+)\. V = \?π$/))) return key(m[1] * m[1] * m[2]);
   if ((m = txt.match(/A bag has (\d+) red and (\d+) blue tiles\. \?\/(\d+)$/))) { if (+m[3] !== +m[1] + +m[2]) fail(it, 'bottom'); return key(+m[1]); }
+  /* ---- vol9 on the yard (scene mode, 2026-12-21): the tank; the key worked again from the words he reads. Water in a tank of radius r
+     rises V ÷ r² metres (one metre holds πr²); a full cone fills a third of a tank with its radius and height; a ball of radius a holds
+     ⁴⁄₃πa³. The height must be a whole metre on the gauge (1 .. the tank's height). ---- */
+  if (it.kind === 'tanklevel') { const all = say + ' ' + txt; let want = null, n = null;
+    if ((m = all.match(/(?:Pour in|pours) (\d+)π m³\..*tank: (r|d) = (\d+) m\. It is (\d+) m tall\./))) { const r = m[2] === 'r' ? +m[3] : m[3] / 2; want = +m[1] / (r * r); n = +m[4]; }
+    else if ((m = all.match(/Pour (one|two|the) full hoppers? in\..*same height as the tank: (\d+) m\./))) { n = +m[2]; want = (m[1] === 'two' ? 2 : 1) * n / 3; }
+    else if ((m = all.match(/The ball: r = (\d+) m\. The tank: r = (\d+) m, (\d+) m tall\./))) { n = +m[3]; want = 4 * m[1] ** 3 / 3 / (m[2] * m[2]); }
+    else return fail(it, 'tank words not read: ' + all);
+    if (n !== it.N) fail(it, 'the drawn tank is ' + it.N + ' m but the words say ' + n);
+    if (!Number.isInteger(want) || want < 1 || want > n) fail(it, 'the water height ' + want + ' is not on the gauge 1..' + n);
+    if (want !== it.ans) fail(it, 'key ' + it.ans + ' but the words give ' + want); return; }
+  if (/½ V = \?π$/.test(txt) && (m = show.match(/aria-label="a sphere: radius (\d+)"/))) return key(2 * m[1] ** 3 / 3);
   /* ---- vol9: the shape's label, and the drawn text must agree ---- */
   const SHP = [...show.matchAll(/aria-label="a (cylinder|cone|sphere): (radius|diameter) (\d+)(?:, height (\d+))?"/g)];
   if (SHP.length) { for (const s1 of SHP) { const want = (s1[2] === 'radius' ? 'r = ' : 'd = ') + s1[3]; if (!show.includes('>' + want + '<')) fail(it, 'drawn ' + want + ' missing'); }
