@@ -52,6 +52,7 @@ export function makeDemo(app) {
      if (used.includes(code) || boys.some(b => b.code === code)) throw new Error('That code is already used. Pick a different 4-digit code.');
      const b = {id:'V2B' + String(boys.length + 1).padStart(4, '0'), first:first[0].toUpperCase() + first.slice(1), li, grade:Number(f.grade), code, parent: w.kind === 'parent' ? w.id : '', classes:[], by:w.name + (w.kind === 'parent' ? ' (parent)' : ''), done:[], levels:{...lv}};
      boys.push(b); L.forEach(S => log.push({id:b.id, at:Date.now(), subject:S.key, from:'', to:words(S, lv[S.key]), why:'sign-up', by:w.name, byKind:w.kind})); return {ok:true, id:b.id, name:b.first + ' ' + li + '.'}; },
+    v2MoneySons: async () => { const w = who(); if (!w || w.kind !== 'parent') throw new Error('Only a parent sees his sons\' money.'); await seed; return {ok:true, sons: boys.filter(b => mine(w, b)).map((b, i) => ({id:b.id, balance:3052 + i * 1500, week:2052, lessons:2}))}; },   /* made-up 2.0 money (src/V2Money.js) */
     v2bList: async () => { const w = who(); await seed; return {kind:w && w.kind, boys: await Promise.all(boys.filter(b => mine(w, b)).map(b => card(b, false)))}; },
     v2bBoy: async (t, id) => { const w = who(), b = boys.find(x => x.id === id); if (!b || !mine(w, b)) throw new Error('That boy is not on your list.'); return card(b, true); },
     v2bSetLevel: async (t, id, key, k) => { const w = who(); if (!w || w.kind !== 'staff') throw new Error('Only a teacher can do that.'); if (!k) throw new Error('Pick his new level.');
