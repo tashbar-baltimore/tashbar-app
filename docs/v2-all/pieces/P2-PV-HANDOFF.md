@@ -8,8 +8,19 @@ Owner: session_01RHWB49BwenB74QoccBGqs7, branch `claude/focused-bohr-kosy5n` (me
 - Should-fix items done: pv1 "The 0 shows no tens." and a Watch me line for what a digit is worth (the 5 in 253 is worth 50, Cedar Peak P1 asks it); pv2 says once what stretch and squeeze mean, and practice level 2 now stretches a number with no tens (503 = 500 + 3, as Cedar Peak P2 asks); pv4's 100-more Watch me now also shows 10 less across a hundred (603 − 10: open a block, 593). pv4's oops no longer leaks (L-23 fixed it).
 - **P2 (J2-PV pictures): NOT placed, on purpose.** The four J2-PV pictures (`g2pv-*`: Zeidy's bakery, the van) were ordered for the old J2 bakery story. L-23 rebuilt pv1-pv4 on 2026-12-21 in Reb Avraham's stone yard (yard2.js, scene `game-e5-quarry`), so the bakery pictures no longer show these lessons' story. They stay in the library (never delete); any later bakery lesson with Zeidy and Dovid may use them.
 
+- After review round 2: pv1 and pv4 "What went wrong?" choices all name his number (mistakes.js M3d clean); pv2's says what he squeezed; the compare hint says "Look at the hundreds first." (yard2.js).
+- **Phone fix (yard2.js, shared by the 12 stone-yard lessons):** the opening screen drew the bins while the scene was still resizing, so at 390 wide the blocks were cut off and the stacks and stones hidden. A mat with nothing to tap now draws again once the size settles. Seen fixed at 390.
+- **Fresh review round 2** (`l23-g2-pv-fresh.json`): pv1 4/5/4/5, pv2 4/4/4/5, pv3 4/5/4/5, pv4 4/5/4/5 (feel/pair/words/math), no wrong answer, no must-fix; 177 Cedar Peak P1-P4 items run, all right.
+
+## Proof (version tested: the commit that adds this line on `claude/focused-bohr-kosy5n`, local `v2/build.js` build, the same code the look mirror shows once refreshed)
+- `mistakes.js` pv1-pv4: 0 found.
+- Robot `g2-math-pv.js`: all 12 stone-yard lessons (add1-4, sub1-2, word1-2, pv1-4) reach Done at 1366 and 390 with misses, 0 fails; `G2FAILB=1` (reteach path) pv1-pv4 0 fails.
+- `half.js`: 0 fails, 11 oks (the pv1 "Learn it again" failure is gone).
+- Looked at myself: pv1 Watch me (the 5 is worth 50) at 1366; pv2 opening at 390 (before and after the fix); pv4 Watch me (603 − 10 = 593) at 1366 and 390.
+- NOT done here: the look link (`claude/v2-all-look`, PR #1479) was not refreshed and nothing was published (the person running this session said not to publish). Graphics still score 3 for these lessons (one quarry scene).
+
 ## Next step (exact)
-1. Ask a fresh review round 2 of pv1-pv4 (a reviewer that did not write them), on this commit, and add it to `l23-g2-pv-fresh.json`; fix any must-fix.
+1. (done) Fresh review round 2 passed. Next owner: when the look mirror is next refreshed, look at pv1-pv4 there at 1366 and 390 and then these four meet the RULES KEPT bar (graphics 3 noted).
 2. Should-fix left open (a design change, bigger than a fix): pv1, pv2 and pv4 all use the same + 100 / + 10 / + 1 build control. Give pv4's "10 more" a one-tap "put in a stack" action, or pv2's squeeze a drag from a pile.
 3. Pictures: these four lessons still use the quarry scene for every screen (graphics score). If the review asks for lesson pictures, order them in the stone-yard world (search `art/CATALOG.md` first).
 

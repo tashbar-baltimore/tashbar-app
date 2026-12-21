@@ -1,21 +1,124 @@
-{"rounds":[{"date":"2026-12-21","reviewer":"fresh","lessons":{
-"pv1":{"feel":4,"pair":4,"words":4,"math":5,"wrong":[],"mustFix":[],"shouldFix":[
-"Build screens are a row of + 100 / + 10 / + 1 taps (up to 22 taps for 985); pv1, pv2 and pv4 practice all use this same control, so three lessons in a row feel alike. Vary one of them (drag a block from a pile, or a cart delivers the stones).",
-"Game P1 asks 'What is the 5 in 253 worth?' (1 in 4 items), but only the practice and check teach it, never a Watch me. Add one line in teach1 ('the 5 is in the tens bin: 5 tens = 50').",
-"'The 0 holds the tens place.' is a figure of speech; say 'The 0 shows no tens.'"]},
-"pv2":{"feel":4,"pair":4,"words":4,"math":5,"wrong":[],"mustFix":[],"shouldFix":[
-"Game P2 has stretch items with a zero (Stretch 503 = 500 + 3, 1 in 8 items, wrong gates 500 + 30 and 50 + 3); the lesson only stretches numbers with no zero (gap is squeeze only). Add a Together or practice item that stretches a number with a 0 in the tens.",
-"Same + / - build control as pv1 and pv4 (see pv1). Squeeze 300 + 40 + 5 takes about 12 taps for no extra thinking.",
-"'Squeeze' and 'stretch' are never defined on a screen; say once 'Squeeze: parts to a number. Stretch: number to parts.'"]},
-"pv3":{"feel":4,"pair":3,"words":3,"math":5,"wrong":[],"mustFix":[
-"PAIR: Cedar Peak P3 has about 2 in 9 items where the answer is '=' (same number twice) and about 1 in 9 comparing a 2-digit with a 3-digit number (95 and 104). The lesson never teaches either in Watch me or Together (equal appears only inside practice and check, and the 2-digit against 3-digit case nowhere). Add a short Watch me or Together with two equal numbers (the bins match, so the sign is =), and either teach 2-digit against 3-digit (no hundreds bin, so the 3-digit one is more) or remove k===4 from bank.js P3.",
-"WORDS: 'Which bin tells? Tap it.' (yard2.js Y2.cmp), the level name 'The hundreds tell' and the why line 'The hundreds tell.' use 'tell' in a figurative way a Grade 2 student will not read as 'decides'. Use 'Tap the bin that is different.' and 'Hundreds first'.",
-"WORDS: the P3 game says 'Is 482 less than, equal to, or greater than 428?' (bank.js), but the lesson says 'is more than'. Use the lesson's words ('more than')."],
-"shouldFix":[
-"The 'Look closely' level name is vague; use 'Same or different'.",
-"The oops distractors 'He counted the digits in 497.' and 'He has to add 497 and 502 first.' are obviously silly; replace them with real mistakes (he looked at the ones first; he looked at the biggest digit)."]},
-"pv4":{"feel":4,"pair":4,"words":4,"math":5,"wrong":[],"mustFix":[],"shouldFix":[
-"Same + / - build control as pv1 and pv2 (see pv1). Here a 1-tap 'add a stack' would be the real thought; the - 10 across a hundred gives the best moment, so keep it, but give the 10-more levels a different action.",
-"Game P4 includes 100 more or less across a hundred and 10 less across a hundred (401 - 10 = 391, 693 + 10 = 703); the lesson teaches both (395 + 10, 507 - 10 in we2 and practice), so the pair holds, but 10 less across a hundred starting from n with 0 tens is shown only in practice; add it to teach2 as a short step.",
-"The oops screen leaks its own answer: the right option reads '10 more is 1 stack: 446.'; rewrite so the numbers are not given away."]}},
-"verdict":"Math is right in all four lessons and all four Cedar Peak levels: every random range was checked by hand (digits distinct where a digit is asked about, no carries in the plain 10 more or less cases, 3-digit results only, all three gates always distinct, no decoy that could also be true). No wrong answers found. The one blocking item is pv3: the game asks for '=' and for 2-digit against 3-digit numbers that the lesson does not teach, and the lesson words 'Which bin tells?' and 'greater than' break the plain-words rule. pv1, pv2 and pv4 pass; their shouldFix items are the same + / - control in three lessons in a row and one untaught case each in P1 (worth) and P2 (stretch with a zero). Not viewed: the 390 wide deliberate-miss runs beyond the 1366 screens of each lesson; screenshots show the scene and bins as designed (pv1 1366 run reached Done with 0 fails)."}]}
+{
+ "rounds": [
+  {
+   "date": "2026-12-21",
+   "reviewer": "fresh",
+   "lessons": {
+    "pv1": {
+     "feel": 4,
+     "pair": 4,
+     "words": 4,
+     "math": 5,
+     "wrong": [],
+     "mustFix": [],
+     "shouldFix": [
+      "Build screens are a row of + 100 / + 10 / + 1 taps (up to 22 taps for 985); pv1, pv2 and pv4 practice all use this same control, so three lessons in a row feel alike. Vary one of them (drag a block from a pile, or a cart delivers the stones).",
+      "Game P1 asks 'What is the 5 in 253 worth?' (1 in 4 items), but only the practice and check teach it, never a Watch me. Add one line in teach1 ('the 5 is in the tens bin: 5 tens = 50').",
+      "'The 0 holds the tens place.' is a figure of speech; say 'The 0 shows no tens.'"
+     ]
+    },
+    "pv2": {
+     "feel": 4,
+     "pair": 4,
+     "words": 4,
+     "math": 5,
+     "wrong": [],
+     "mustFix": [],
+     "shouldFix": [
+      "Game P2 has stretch items with a zero (Stretch 503 = 500 + 3, 1 in 8 items, wrong gates 500 + 30 and 50 + 3); the lesson only stretches numbers with no zero (gap is squeeze only). Add a Together or practice item that stretches a number with a 0 in the tens.",
+      "Same + / - build control as pv1 and pv4 (see pv1). Squeeze 300 + 40 + 5 takes about 12 taps for no extra thinking.",
+      "'Squeeze' and 'stretch' are never defined on a screen; say once 'Squeeze: parts to a number. Stretch: number to parts.'"
+     ]
+    },
+    "pv3": {
+     "feel": 4,
+     "pair": 3,
+     "words": 3,
+     "math": 5,
+     "wrong": [],
+     "mustFix": [
+      "PAIR: Cedar Peak P3 has about 2 in 9 items where the answer is '=' (same number twice) and about 1 in 9 comparing a 2-digit with a 3-digit number (95 and 104). The lesson never teaches either in Watch me or Together (equal appears only inside practice and check, and the 2-digit against 3-digit case nowhere). Add a short Watch me or Together with two equal numbers (the bins match, so the sign is =), and either teach 2-digit against 3-digit (no hundreds bin, so the 3-digit one is more) or remove k===4 from bank.js P3.",
+      "WORDS: 'Which bin tells? Tap it.' (yard2.js Y2.cmp), the level name 'The hundreds tell' and the why line 'The hundreds tell.' use 'tell' in a figurative way a Grade 2 student will not read as 'decides'. Use 'Tap the bin that is different.' and 'Hundreds first'.",
+      "WORDS: the P3 game says 'Is 482 less than, equal to, or greater than 428?' (bank.js), but the lesson says 'is more than'. Use the lesson's words ('more than')."
+     ],
+     "shouldFix": [
+      "The 'Look closely' level name is vague; use 'Same or different'.",
+      "The oops distractors 'He counted the digits in 497.' and 'He has to add 497 and 502 first.' are obviously silly; replace them with real mistakes (he looked at the ones first; he looked at the biggest digit)."
+     ]
+    },
+    "pv4": {
+     "feel": 4,
+     "pair": 4,
+     "words": 4,
+     "math": 5,
+     "wrong": [],
+     "mustFix": [],
+     "shouldFix": [
+      "Same + / - build control as pv1 and pv2 (see pv1). Here a 1-tap 'add a stack' would be the real thought; the - 10 across a hundred gives the best moment, so keep it, but give the 10-more levels a different action.",
+      "Game P4 includes 100 more or less across a hundred and 10 less across a hundred (401 - 10 = 391, 693 + 10 = 703); the lesson teaches both (395 + 10, 507 - 10 in we2 and practice), so the pair holds, but 10 less across a hundred starting from n with 0 tens is shown only in practice; add it to teach2 as a short step.",
+      "The oops screen leaks its own answer: the right option reads '10 more is 1 stack: 446.'; rewrite so the numbers are not given away."
+     ]
+    }
+   },
+   "verdict": "Math is right in all four lessons and all four Cedar Peak levels: every random range was checked by hand (digits distinct where a digit is asked about, no carries in the plain 10 more or less cases, 3-digit results only, all three gates always distinct, no decoy that could also be true). No wrong answers found. The one blocking item is pv3: the game asks for '=' and for 2-digit against 3-digit numbers that the lesson does not teach, and the lesson words 'Which bin tells?' and 'greater than' break the plain-words rule. pv1, pv2 and pv4 pass; their shouldFix items are the same + / - control in three lessons in a row and one untaught case each in P1 (worth) and P2 (stretch with a zero). Not viewed: the 390 wide deliberate-miss runs beyond the 1366 screens of each lesson; screenshots show the scene and bins as designed (pv1 1366 run reached Done with 0 fails)."
+  },
+  {
+   "date": "2026-12-21",
+   "reviewer": "fresh",
+   "lessons": {
+    "pv1": {
+     "feel": 4,
+     "pair": 5,
+     "words": 4,
+     "math": 5,
+     "wrong": [],
+     "mustFix": [],
+     "shouldFix": [
+      "Round 1 item still open: pv1, pv2 and pv4 all use the same +/- 100, 10, 1 build buttons (Y2.build), so three lessons in a row feel alike. Fixed in round 2: teach1 now says the 5 is worth 50; 'The 0 shows no tens.'",
+      "Check oops: the two wrong reasons ('He wrote 7 hundreds and 4 ones.', 'He added 4 + 7 = 11.') do not match the 47 he wrote, so a boy finds the right one by checking the number, not by thinking about the zero. Make one a closer real mistake (for example 'He wrote the 7 in the tens.' for 470)."
+     ]
+    },
+    "pv2": {
+     "feel": 4,
+     "pair": 4,
+     "words": 4,
+     "math": 5,
+     "wrong": [],
+     "mustFix": [],
+     "shouldFix": [
+      "Same build buttons as pv1 and pv4 (round 1, still open). Fixed in round 2: stretch with a 0 (stretch0, practice level 2) and the hook now names stretch and squeeze.",
+      "Check oops says only 'Dovid wrote 300405. What went wrong?' with no task; a weak reader does not know he was squeezing 300 + 40 + 5. Add 'He squeezed 300 + 40 + 5.' first.",
+      "Pair 4, not 5: Cedar Peak P2 'Stretch 437' asks for the whole sum (pick 400 + 30 + 7), while the lesson stretch asks for one missing part. Close, but one Together or practice item could pick the whole stretch."
+     ]
+    },
+    "pv3": {
+     "feel": 4,
+     "pair": 5,
+     "words": 4,
+     "math": 5,
+     "wrong": [],
+     "mustFix": [],
+     "shouldFix": [
+      "All round-1 mustFix items are fixed: teach3 and we3 teach 95 vs 104 and an equal pair; Y2.cmp says 'Tap the first bin that is different.'; level names 'Hundreds first' and 'Close numbers'; the game says 'more than'; oops distractors are now real misreadings.",
+      "Y2.cmp wrong-tap hint 'Look at the biggest bin first.' can be read as 'the bin with the most', which is the very mistake taught. Say 'Look at the hundreds first.'",
+      "Game P3 spoken question 'Is 482 less than, equal to, or more than 428?' is 11 words; shorter: '482 and 428. Which sign?'"
+     ]
+    },
+    "pv4": {
+     "feel": 4,
+     "pair": 5,
+     "words": 4,
+     "math": 5,
+     "wrong": [],
+     "mustFix": [],
+     "shouldFix": [
+      "Same build buttons as pv1 and pv2 (round 1, still open); across a hundred the machine trades by itself ('I opened a block.'), so the trade thought is in the Watch me only. Fixed in round 2: teach2 now shows 603 - 10 (open a block), and the oops right option no longer gives 446.",
+      "Check oops: the right option is the only one that contains the number he said ('n + 1 = 437'); the wrong ones show 536 and 435, which he did not say. A boy can match numbers instead of thinking. Give each option the number he said, or none of them."
+     ]
+    }
+   },
+   "verdict": "Round 2: every round-1 mustFix (pv3: equal and 2-digit vs 3-digit taught, 'tells' replaced, 'more than' in the game) and every round-1 shouldFix except the shared +/- build control is fixed. Math is right in all four lessons and all four Cedar Peak levels: every lesson generator was checked by reasoning (distinct digits where a digit is asked, no hidden carries in the plain 10/100 items, 3-digit results, eq level mixes equal and same-hundreds-and-tens) and all 177 bank items P1-P4 were run in node: every right gate is right, no wrong gate is also true, no duplicate gates (0 bad). No score below 4, no mustFix. Remaining shouldFix: the same build control in pv1, pv2, pv4; oops options in pv1 and pv4 that can be solved by matching numbers; pv2 oops missing its task line; the 'biggest bin' hint in Y2.cmp. Not viewed on screen: this round read code and ran the banks only.",
+   "fixedAfter": "pv1/pv4 oops choices all name his number (M3d clean); pv2 oops says what he squeezed; yard2 compare hint 'Look at the hundreds first.' (session_01RHWB49BwenB74QoccBGqs7). Left: same +/- build control in pv1, pv2, pv4; game P3 spoken question 11 words; game P2 stretch asks the whole sum."
+  }
+ ]
+}

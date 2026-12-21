@@ -24,7 +24,7 @@
     /* the usual mistake: he changed the ones, not the tens */
     oops: function () { var n = pick(function () { return R(1, 8) * 100 + R(1, 8) * 10 + R(0, 8); }), nm = ['Dovid', 'Avi', 'Eli'][R(0, 2)], bad = n + 1;
       return { kind: 'pick', say: '10 more than ' + n + '. ' + nm + ' says ' + bad + '. What went wrong?', show: '<div class="num" style="text-align:center">' + n + ' + 10 = ' + bad + ' ?</div>',
-        opts: ['He put in 1 stone, not 1 stack of 10. ' + n + ' + 1 = ' + bad + '.', 'He put in 1 block: ' + (n + 100) + '.', 'He took 1 stone out: ' + (n - 1) + '.'], right: 0, n: 'one stone', short: 'oops ' + n,
+        opts: ['He put 1 stone on ' + n + ', not 1 stack.', 'He put 1 block on ' + n + ', not 1 stack.', 'He took 1 stack off ' + n + '.'], right: 0, n: 'one stone', short: 'oops ' + n,
         keepDraw: function () { Y2.mat({ rows: [v3(n), null], labels: [String(n)], glow: [1] }); }, why: '10 more is 1 more stack. ' + n + ' + 10 = <b>' + (n + 10) + '</b>, not ' + bad + '.' }; }
   };
   var LEVELS = [

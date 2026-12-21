@@ -29,7 +29,7 @@
     gap: function () { var p = num(true); return squeeze(p, null, { why: p[0] * 100 + ' + ' + p[2] + ': no tens, so a 0. <b>' + p[3] + '</b>.' }); },
     /* the usual mistake: he wrote the parts side by side */
     oops: function () { var p = num(false), P = parts(p), bad = P.join(''), nm = ['Dovid', 'Avi', 'Eli'][R(0, 2)];
-      return { kind: 'pick', say: nm + ' wrote ' + bad + '. What went wrong?', show: '<div class="num" style="text-align:center">' + bad + ' ?</div>',
+      return { kind: 'pick', say: nm + ' squeezed ' + P.join(' + ') + '. He wrote ' + bad + '. What went wrong?', show: '<div class="num" style="text-align:center">' + bad + ' ?</div>',
         opts: ['He wrote ' + P.join(', ') + ' side by side.', 'He added only ' + P[0] + ' + ' + P[2] + '.', 'He swapped the ' + p[1] + ' and the ' + p[2] + '.'], right: 0, n: 'side by side', short: 'oops ' + p[3],
         keepDraw: function () { Y2.mat({ rows: [[p[0], p[1], p[2]], null], labels: [String(p[3])] }); },
         why: 'Each part goes in its bin: ' + P.join(' + ') + ' = <b>' + p[3] + '</b>, not ' + bad + '.' }; }

@@ -27,7 +27,7 @@
     /* the usual mistake: 4 hundreds and 7 ones written 47 */
     oops: function () { var p = num(1), bad = p[0] * 10 + p[2], nm = ['Dovid', 'Avi', 'Eli'][R(0, 2)];
       return { kind: 'pick', say: nm + ' built ' + pl(p[0], 0) + ' and ' + pl(p[2], 2) + '. He wrote ' + bad + '. What went wrong?', show: '<div class="num" style="text-align:center">' + bad + ' ?</div>',
-        opts: ['He left out the 0 in ' + p[3] + '.', 'He wrote ' + p[2] + ' hundreds and ' + p[0] + ' ones.', 'He added ' + p[0] + ' + ' + p[2] + ' = ' + (p[0] + p[2]) + '.'], right: 0, n: 'the 0', short: 'oops ' + p[3],
+        opts: ['He left out the 0 in ' + p[3] + '.', 'He wrote the ' + p[2] + ' before the ' + p[0] + '.', 'He forgot the ' + p[0] + ' hundreds.'], right: 0, n: 'the 0', short: 'oops ' + p[3],
         keepDraw: function () { Y2.mat({ rows: [[p[0], 0, p[2]], null], glow: [1], labels: ['the yard'] }); },
         why: 'The tens bin is empty: write 0 there. <b>' + p[3] + '</b>, not ' + bad + '.' }; }
   };

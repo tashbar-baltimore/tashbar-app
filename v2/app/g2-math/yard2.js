@@ -253,7 +253,7 @@
       var draw = function () { Y2.mat({ rows: [A, B], labels: [String(a), String(b)], tap: { r0: !got, r1: !got }, glow: got && place != null ? [place] : [] });
         if (!quiet) $('#rl').innerHTML = got ? a + ' ? ' + b + '. Tap the sign.' : 'Tap the first bin that is different.';
         $$('button[data-y2m]').forEach(function (e) { e.onclick = function () { var k = +e.dataset.y2m.split('-')[1];
-          if (k !== place) { PV.info(A[k] === B[k] ? 'Those are the same. Look at another bin.' : 'Look at the biggest bin first.'); return; } got = true; $('#y2sg').hidden = false; tone(6); draw(); }; }); };
+          if (k !== place) { PV.info(A[k] === B[k] ? 'Those are the same. Look at another bin.' : 'Look at the hundreds first.'); return; } got = true; $('#y2sg').hidden = false; tone(6); draw(); }; }); };
       $$('button[data-y2sg]').forEach(function (e) { e.onclick = function () { finish(+e.dataset.y2sg === w, ['<', '=', '>'][+e.dataset.y2sg], e, it.why); }; });
       draw(); };
     it.auto = function (wrong) { if (place != null) $('button[data-y2m="0-' + place + '"]').click(); $('button[data-y2sg="' + (wrong ? (w + 1) % 3 : w) + '"]').click(); };
