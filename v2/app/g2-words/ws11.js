@@ -8,6 +8,7 @@ WSU({
 "scene": {"pic": "/pics/ws-u11-train.webp", "alt": "Naftali with a suitcase and Zaidy wait on a country platform as a steam train comes in", "places": [{"x": 17, "y": 85, "w": 29, "h": 20}, {"x": 50, "y": 85, "w": 29, "h": 20}, {"x": 83, "y": 85, "w": 29, "h": 20}], "at": {"x": 22, "y": 15, "w": 36}, "grows": {"pieces": ["/pics/ws2-g-suitcase.webp"], "size": 6, "n": 10, "at": [[46, 90, 0], [52, 93, 0], [58, 90, 0], [44, 96, 0], [50, 97, 0], [56, 96, 0], [93, 90, 0], [97, 94, 0], [62, 95, 0], [40, 93, 0]]}},
 "today": "Long a: ai inside, ay at the end.",
 "reteach": {"way": "where the sound is: inside or at the end", "teach": [{"label": "rain", "title": "Say <em>rain</em>. Long a is inside.", "parts": ["r", "ai", "n"], "notes": ["r.", "ai: long a inside.", "n."], "end": "<b>rain</b>."}, {"label": "stay", "title": "Say <em>stay</em>. Long a is at the end.", "parts": ["s", "t", "ay"], "notes": ["s.", "t.", "ay: long a at the end."], "end": "<b>stay</b>."}]},
+"tryActs": ["gap:0", "sort", "gap:1", "sent", "fix:2", "clue"],
 "groups": [
 {
 "blank": "ai",

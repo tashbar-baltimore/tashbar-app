@@ -11,6 +11,7 @@ WSU({
 "scene": {"pic": "/pics/ws-u23-glue.webp", "alt": "Chaim glues paper fruit shapes onto a card at his desk", "places": [{"x": 16, "y": 25, "w": 28, "h": 20}, {"x": 16, "y": 75, "w": 28, "h": 20}], "at": {"x": 22, "y": 22, "w": 34}, "grows": {"pieces": ["/pics/ws-w-peach.webp", "/pics/ws-w-apple.webp", "/pics/ws-w-plum.webp", "/pics/ws-w-lemon.webp"], "size": 4, "n": 10, "at": [[50, 70, 0], [56, 74, 0], [62, 70, 0], [68, 74, 0], [74, 70, 0], [53, 78, 0], [59, 80, 0], [65, 78, 0], [71, 80, 0], [77, 76, 0]]}},
 "today": "Two sounds: moon and book.",
 "reteach": {"way": "two pictures, moon and book", "teach": [{"label": "glue", "title": "Say <em>moon</em>. Now <em>glue</em>.", "parts": ["g", "l", "ue"], "notes": ["g.", "l.", "ue: the sound in moon."], "end": "<b>glue</b>."}, {"label": "push", "title": "Say <em>book</em>. Now <em>push</em>.", "parts": ["p", "u", "sh"], "notes": ["p.", "u: the sound in book.", "sh."], "end": "<b>push</b>."}]},
+"tryActs": ["sort", "sortBig", "hear", "sent", "clue", "sort"],
 "groups": [
 {
 "bin": "the sound in moon",

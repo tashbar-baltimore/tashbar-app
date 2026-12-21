@@ -17,7 +17,7 @@ WSU({
 "sauce": "s · au · c · e (the e makes c say s)",
 "pause": "p · au · s · e (the s says z, the e is silent)"
 },
-"tryActs": ["sort", "gap:0", "gap:2", "sent", "fix:3", "sortBig"],
+"tryActs": ["gap:0", "gap:2", "sent", "gap:4", "fix:1", "sort"],
 "groups": [
 {
 "bin": "all",
@@ -164,7 +164,7 @@ WSU({
 ]
 ],
 "heart": [],
-"sortSay": "Tap 🔊 to hear it. Sort by the aw part.",
+"sortSay": "Tap 🔊 to hear it. Put it with its spelling.",
 "sortHint": "Think of the word. Which letters make aw?",
 "hook": {
 "label": "A walk",

@@ -13,6 +13,7 @@ WSU({
 "say": {
 "noise": "n · oi · s · e (the s says z, the e is silent)"
 },
+"tryActs": ["hear", "sort", "clue", "sent", "sortBig", "hear"],
 "groups": [
 {
 "bin": "oi",
