@@ -38,7 +38,7 @@
     { name: 'Times 6', n: 2, gen: function (k) { return k ? I.story() : I.six(); } }
   ];
   /* no fact twice in one check (the same a and c) */
-  var checkSet = function () { var set, t = 0, ks; do { set = [I.three(), I.four(), I.oops(), I.six(), I.story(), I.three()];
+  var checkSet = function () { var set, t = 0, ks; do { set = [I.three(), I.four(), I.oops(), I.six(), I.three(), I.story()];
       ks = set.map(function (x) { return x.short.replace('oops ', ''); }); } while (++t < 60 && ks.some(function (x, i) { return ks.indexOf(x) !== i; })); return set; };
   var S = [], box = { stars: 1 };
   S.push({ id: 'hook', sec: 'warm', label: 'Today', run: function (sc) {
