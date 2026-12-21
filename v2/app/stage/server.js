@@ -144,6 +144,16 @@
     answer: function (a, want) { if (!L.id || L.dead) return; L.q.push({ a: a, want: want || 0 }); if (L.q.length > 80) L.q.shift(); keep(); flush(); },
     passed: function (c, want) { if (!L.id || L.dead) return; L.q.push({ c: { set: c.set, right: c.right, of: c.of }, want: want || 0 }); keep(); flush(); },   /* he passed the check: c = { set:'A'|'B'|'C', right, of } */
     onAdjust: null,
+    /* the loop's teacher side (src/V2Loop.js, no money): kind 'back' (a game sent him back to the teaching) or 'stuck' (the check not passed
+       after the teaching again); his teacher sees it under "Needs me now". Sent once, tried once more if the server cannot be reached. */
+    note: function (kind, o) {
+      o = o || {}; var page = location.pathname, ev = { kind: String(kind || ''), skill: String(o.skill || ''), what: String(o.what || '') };
+      session().then(function (s) {
+        if (!s) return;
+        var go = function (again) { call('v2LoopNote', [s.token, s.sid, page, ev]).catch(function (e) { if (e && e.net && !again) setTimeout(function () { go(true); }, 30000); }); };
+        go(false);
+      }).catch(function () {});
+    },
 
     /* ---------- games ---------- */
     /* a game page on the shared stage (stage.js): every right or wrong answer goes to one server round, sent in small batches. A game that

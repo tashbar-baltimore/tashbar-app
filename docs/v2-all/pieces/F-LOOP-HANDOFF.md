@@ -3,7 +3,7 @@
 - Piece: the rest of the loop in `docs/TEACH-PRACTICE-DEEPEN.md` (F4, F5, F7), shared by every game and lesson.
 - What the HoS asked, in his words: "The same mistake twice sends him back." / "Two weeks and four weeks after he learns a skill, it comes back." / "A boy who keeps being sent back ... shows up for his rebbe or teacher on the staff side."
 - Seat: session_01RHWB49YomLnnViMuGoqBnM, lock `claude/claim-math-finish-F-LOOP`, 2026-12-20. Works directly on `claude/v2-all`.
-- Status: F4 built and tested; F5 and F7 not started.
+- Status: F4 built and tested; F7 first part built 2026-12-21 (server notes + the teacher's list); F5 not started.
 
 ## Done
 - **F4 the send-back** (2026-12-20):
@@ -12,6 +12,11 @@
   - `v2/app/stage/pv.js`: `PV.reteachFor(m, back)`: says the game's line + "Let's learn it again.", Show me, then the lesson's `reteachFor[key]`, else `L.reteach(sc, back, m)`, else learn + together; ends "Now you have it. Back to the game!" with one gold "Back to the game". `PV.reteach(sc, back, m)` (third argument new). `PV.log.sendBack`.
   - The Sky Bridges: its "same mistake twice" (`teachAgain`) now calls `GKIT.sendBack`; its old steps screen is the fallback when played on its own.
   - How to use: `v2/app/stage/README.md`, "The send-back". Test: `node v2/tests/sendback.js` (passes: lesson → game → same mistake twice → lesson teaches → back in the game → Done; and on its own).
+
+## Taken over 2026-12-21 05:30 UTC by session_01T4M7XnvSJFG5MkRFjCG3Ec (seat MONEY; F-LOOP quiet since 12-20 17:29, no open pull request)
+**Done (F7 first part):** `src/V2Loop.js` keeps each send-back (`GKIT.sendBack`, kind 'back') and each stuck check (PV set C not passed, kind 'stuck') for a 2.0 boy in its own tab `V2_Loop` (no money; a stuck note names the lesson from the server's own approved list; at most 40 notes a boy a day; a resend in a minute kept once). `v2Now` (staff only) lists today's, one row per boy and skill, stuck first, in sgNow's row shape; the teacher's Today screen ("Needs me now") shows them above the 1.0 rows: "still stuck after learning it again · <lesson>", "sent back to learn it again (2 times) · <lesson>". Client: `TLS.note` in `stage/server.js`, called from `game-kit.js` keep() and `pv.js` set C. Test `tests/lib/v2loop.js` (11 checks, in `tests/run.js`); looked at in the preview (staff 7777, Today) at 1366 and 390.
+**Checks run:** `tests/lib/v2loop.js` 0 fails; `v2/tests/sendback.js`, `game-kit.js` pass; `v2/tests/half.js` has one failure that is there without this change too ("Learn it again" on g2-math/pv1, rebuilt by L-23 into the 1b shape): for L-23.
+**Next (exact):** step 3 below (F5 the comeback), then step 4.
 
 ## NEXT (exact)
 1. Tell the three action-game seats (G-SKI, G-WATER, G-MOTO) in STATUS section F: call `GKIT.sameTwice(key, ...)` on every miss with a mistake key from the item's near miss (e.g. the ski race: `'carry'` for 42 for 38 + 5, `'neighbour'` for 54 for 7 x 8).
