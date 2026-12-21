@@ -12,7 +12,7 @@
     var b1 = function (n, c) { return '<b style="color:' + c + '">' + n + '</b>'; };
     /* the map's word kinds (seat 2G2): the same fact, said the way its lesson says it */
     if (it.kind === 'rows') return { html: '<span class="sk-words">' + b1(a, BLUE) + ' rows of ' + b1(b, GOLD) + ' = {in}</span>', say: a + ' rows of ' + b + ' chairs. How many chairs?', tag: '' };
-    if (it.kind === 'groups') return { html: '<span class="sk-words">' + a + ' groups of ' + b + ' = {in}</span>',   /* words, not the × sign times0 never shows (fresh review L-23) */ say: a + (a === 1 ? ' group of ' : ' groups of ') + b, tag: '' };
+    if (it.kind === 'groups') return { html: a + ' × ' + b + ' = {in}', say: a + (a === 1 ? ' group of ' : ' groups of ') + b, tag: '' };
     if (it.kind === 'share') return { html: '<span class="sk-words">Share ' + a + ' into ' + b1(b, BLUE) + ' groups: {in} each</span>', say: 'Share ' + a + ' into ' + b + ' equal groups. How many in each?', tag: '' };
     if (it.kind === 'many') return { html: '<span class="sk-words">' + b1(a, BLUE) + ' times as many as ' + b1(b, GOLD) + ' = {in}</span>', say: a + ' times as many as ' + b, tag: '' };
     if (it.kind === 'pair') return { html: a + ' = ' + b + ' × {in}', say: a + ' equals ' + b + ' times what?', tag: '' };
