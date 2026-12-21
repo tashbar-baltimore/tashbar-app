@@ -9,13 +9,13 @@
    The mistake taught head-on (in the check): 11 x 12 is 12 rows of 11; Eli stopped at 11 rows (121).
    Teach it again, another way (L.reteach): the same tray split in two: the tens on the left, the extra column on the right
    (12 x 7 = 70 + 14), then a fresh try.
-   Art: bake-counter-wide (the scene), kabc-pic-bun (one roll), px-bun (the pile he taps). The tray under the rows is a plain helper
-   panel until the unit kit (order G4-BAKE, docs/art-orders/QUEUE.md) brings a real baking sheet seen from above. */
+   Art (L45-BAKE): g4-bake-sheet-top (the scene: the sheet is the tray), g4-bake-roll-top (one roll), px-bun (the pile he taps). Was a plain helper
+   tray over the counter picture before it arrived. */
 (function () {
   var R = PV.rnd, B = G4.big;
   var $ = function (s) { return document.querySelector(s); }, $$ = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
-  var ROLL = '/pics/kabc-pic-bun.webp', PILE = '/pics/px-bun.webp';
-  var SCENE = { pic: '/pics/bake-counter-wide.webp', alt: 'A warm bakery counter with shelves of challah, a glass case of rugelach and a big tray in front', work: true };
+  var ROLL = '/pics/g4-bake-roll-top.webp', PILE = '/pics/px-bun.webp';
+  var SCENE = { pic: '/pics/g4-bake-sheet-top.webp', alt: 'A big baking sheet on the bakery table, seen from above', work: true };
   var END = { pic: '/pics/bake-shabbos-street.webp', alt: 'Men and boys walk home on Friday with white bakery boxes and challah while the bakery window glows' };
   var Q = function (t) { return B(t.replace('?', '<span style="color:#e0452b">?</span>')); };
   var F = PV.fmt;
@@ -23,18 +23,18 @@
   /* THE TRAY: up to 12 rows, two columns of 6. Each row is `per` rolls (11 or 12), with a gap after the 10th.
      o = { per, rows, tags (show the running total at each row's end), tap (rows can be taken back), pile, split (color the tens and the rest) } */
   var css = function () { if ($('#bkcss')) return; var s = document.createElement('style'); s.id = 'bkcss'; s.textContent =
-    '.bk-tray{position:absolute;left:3%;right:3%;top:47%;bottom:2.5%;background:rgba(255,248,232,.93);border:3px solid #b98a4e;border-radius:14px;box-shadow:0 4px 10px rgba(0,0,0,.25)}' +
-    '.bk-row{position:absolute;width:45%;height:6.4%;display:flex;flex-wrap:nowrap;align-items:center;background:none;border:0;padding:0;cursor:default}' +
-    '.bk-row.tap{cursor:pointer}.bk-row img{flex:0 0 6.5%;width:6.5%;aspect-ratio:1;filter:drop-shadow(0 1px 1px rgba(0,0,0,.3))}' +
-    '.bk-row i{flex:0 0 2.2%}.bk-row.new img{animation:bkin .35s ease-out}' +
+    '.bk-tray{display:none}' +   /* L45-BAKE: the painted baking sheet is the tray */
+    '.bk-row{position:absolute;width:69%;height:6.8%;display:flex;flex-wrap:nowrap;align-items:center;background:none;border:0;padding:0;cursor:default}' +
+    '.bk-row.tap{cursor:pointer}.bk-row img{flex:0 0 5.5%;width:5.5%;aspect-ratio:1;filter:drop-shadow(0 1px 1px rgba(0,0,0,.3))}' +
+    '.bk-row i{flex:0 0 2%}.bk-row.new img{animation:bkin .35s ease-out}' +
     '.bk-row b{margin-left:4px;font:900 clamp(10px,1.35vw,18px)/1 system-ui,sans-serif;color:#7a3e00;background:#ffe6a8;border-radius:8px;padding:2px 5px}' +
     '.bk-row.split img.t{filter:drop-shadow(0 0 3px #1f7aff) drop-shadow(0 0 2px #1f7aff)}.bk-row.split img.o{filter:drop-shadow(0 0 3px #ff8a00) drop-shadow(0 0 2px #ff8a00)}' +
-    '.bk-pile{position:absolute;right:3%;top:14%;width:14%;background:none;border:0;padding:0;cursor:pointer;animation:bkp 1.4s ease-in-out infinite}' +
+    '.bk-pile{position:absolute;right:.5%;top:6%;width:12.5%;background:none;border:0;padding:0;cursor:pointer;animation:bkp 1.4s ease-in-out infinite}' +
     '.bk-pile img{width:100%;filter:drop-shadow(0 3px 4px rgba(0,0,0,.4))}.bk-pile span{display:block;font:800 clamp(10px,1.2vw,15px)/1.1 system-ui,sans-serif;color:#fff;text-shadow:0 0 3px #000,0 0 2px #000;text-align:center}' +
-    '.bk-sum{position:absolute;left:4%;top:31%;font:900 clamp(13px,2vw,26px)/1 system-ui,sans-serif;color:#fff;background:rgba(80,40,10,.82);border-radius:10px;padding:5px 10px}' +
+    '.bk-sum{position:absolute;left:16.5%;bottom:.5%;font:900 clamp(13px,2vw,26px)/1 system-ui,sans-serif;color:#fff;background:rgba(80,40,10,.82);border-radius:10px;padding:5px 10px}' +
     '@keyframes bkin{from{transform:translateX(-30px);opacity:0}to{transform:none;opacity:1}}@keyframes bkp{50%{transform:scale(1.06)}}';
     document.head.appendChild(s); };
-  var rowAt = function (i) { var col = i < 6 ? 0 : 1, r = i % 6; return [col ? 51.5 : 5, 49 + r * 7.7]; };
+  var rowAt = function (i) { return [16.5, 7 + i * 6.85]; };   /* L45-BAKE: one column of up to 12 rows on the sheet's parchment (x 15-86%, y 6-89%) */
   var tray = function (o) {
     var host = $('#pvspots'); if (!host) return; css();
     var h = '<div class="bk-tray"></div>';

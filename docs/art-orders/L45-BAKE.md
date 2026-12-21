@@ -1,5 +1,7 @@
 # Picture order L45-BAKE: the Grade 4 times unit kit, Tzvi Hirsch's bakery (3 pictures)
 
+**PLACED 2026-12-21** (seat L-45, session_019CjfB3ShzTC9mC3EAbLWVX): the sheet is the tray in fact12, fact5, cmp5; the roll in fact12, fact5; the box in cmp5.
+
 Seat L-45 (MATH-FINISH-PROMPT), 2026-12-20. One world kit for the Grade 4 times unit (g4-math fact12, fact5, cmp5).
 Sent by email to the image account on 2026-12-20, subject "Picture order L45-BAKE: Grade 4 times unit, the bakery tray (3 pictures)".
 References attached: bake-counter-wide (the bakery's look), bk-tzvi-stand (Tzvi Hirsch, cast), kabc-pic-bun (the roll style).

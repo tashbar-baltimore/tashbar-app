@@ -9,37 +9,40 @@
    PLAIN-WORDS-TAUGHT: times as many (taught first with the boxes).
    The mistake taught head-on (in the check): Eli read "4 more than 6" as 4 times as many and said 24; he builds what Abba really has.
    Teach it again, another way (L.reteach): the same boxes with numbers in them, no pans: 5 | 5 | 5 = 15, and 15 ÷ 3 = 5 back.
-   Art: bake-counter-wide (scene), bake-kugel-pan (each pan). The tray and the boxes are plain helpers until order L45-BAKE. */
+   Art: g4-bake-sheet-top (scene: the sheet is the tray), g4-bake-box-top (each box), bake-kugel-pan (each pan); L45-BAKE. */
 (function () {
   var R = PV.rnd, B = G4.big;
   var $ = function (s) { return document.querySelector(s); }, $$ = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
   var PAN = '/pics/bake-kugel-pan.webp';
-  var SCENE = { pic: '/pics/bake-counter-wide.webp', alt: 'A warm bakery counter with shelves of challah, a glass case of rugelach and a big tray in front', work: true };
+  var SCENE = { pic: '/pics/g4-bake-sheet-top.webp', alt: 'A big baking sheet on the bakery table, seen from above', work: true };
+  var BOX = '/pics/g4-bake-box-top.webp';
   var END = { pic: '/pics/bake-shabbos-street.webp', alt: 'Men and boys walk home on Friday with white bakery boxes and challah while the bakery window glows' };
   var Q = function (t) { return B(t.replace('?', '<span style="color:#e0452b">?</span>')); };
 
   /* THE TRAY: two lanes. o = { t: Tzvi's box (count, or '?'), boxes: [counts] in Abba's lane, loose: single pans in Abba's lane,
      nums: true (numbers in the boxes, no pans: the reteach), tags: show the totals, sum } */
   var css = function () { if ($('#kgcss')) return; var s = document.createElement('style'); s.id = 'kgcss'; s.textContent =
-    '.kg-tray{position:absolute;left:3%;right:3%;top:27%;bottom:2.5%;background:rgba(255,248,232,.93);border:3px solid #b98a4e;border-radius:14px;box-shadow:0 4px 10px rgba(0,0,0,.25)}' +
-    '.kg-lane{position:absolute;left:4.5%;font:900 clamp(10px,1.4vw,18px)/1 system-ui,sans-serif;color:#5a3000;transform:translateY(-50%)}' +
-    '.kg-box{position:absolute;border:2.5px dashed #2d6cdf;border-radius:10px;background:rgba(220,235,255,.55);transform:translateY(-50%);display:grid;grid-template-columns:repeat(2,1fr);place-items:center;padding:1.5% .5%;box-sizing:border-box}' +
-    '.kg-box.q{border-color:#e0452b;background:rgba(255,225,215,.6)}.kg-box.new{animation:kgin .35s ease-out}.kg-box img{width:92%;filter:drop-shadow(0 1px 1px rgba(0,0,0,.3))}' +
+    '.kg-tray{display:none}' +   /* L45-BAKE: the painted baking sheet is the tray */
+    '.kg-lane{position:absolute;left:1.5%;font:900 clamp(10px,1.4vw,18px)/1 system-ui,sans-serif;color:#5a3000;background:#ffe6a8;border-radius:8px;padding:3px 6px;transform:translateY(-50%)}' +
+    '.kg-box{position:absolute;border-radius:8px;background:url(' + BOX + ') center/100% 100% no-repeat;filter:drop-shadow(0 2px 3px rgba(0,0,0,.3));transform:translateY(-50%);box-sizing:border-box}' +   /* the real open bakery box (L45-BAKE) */
+    '.kg-in{position:absolute;left:9%;right:9%;top:30%;bottom:5%;display:grid;grid-template-columns:repeat(2,1fr);grid-auto-rows:minmax(0,1fr);align-content:center;place-items:center}' +   /* its pans sit inside, below the lid */
+    '.kg-box.q{outline:3px solid #e0452b;outline-offset:-2px}.kg-box.new{animation:kgin .35s ease-out}.kg-box img{width:92%;height:100%;object-fit:contain;filter:drop-shadow(0 1px 1px rgba(0,0,0,.3))}' +
     '.kg-box b{grid-column:1/-1;font:900 clamp(14px,2.4vw,30px)/1 system-ui,sans-serif;color:#1b4fa8}.kg-box.q b{color:#e0452b}' +
     '.kg-one{position:absolute;transform:translateY(-50%);filter:drop-shadow(0 0 3px #ff8a00)}' +
     '.kg-t{position:absolute;transform:translateY(-50%);font:900 clamp(11px,1.5vw,20px)/1 system-ui,sans-serif;color:#7a3e00;background:#ffe6a8;border-radius:8px;padding:3px 6px}' +
-    '.kg-sum{position:absolute;left:4%;top:13%;font:900 clamp(13px,2vw,26px)/1 system-ui,sans-serif;color:#fff;background:rgba(80,40,10,.82);border-radius:10px;padding:5px 10px}' +
-    '.kg-pile{position:absolute;right:4%;top:8%;font:900 clamp(12px,1.6vw,20px)/1 system-ui,sans-serif;color:#fff;background:rgba(80,40,10,.82);border-radius:10px;padding:5px 9px;display:flex;align-items:center;gap:6px}.kg-pile img{width:clamp(22px,4vw,48px)}' +
+    '.kg-sum{position:absolute;left:16.5%;bottom:.5%;font:900 clamp(13px,2vw,26px)/1 system-ui,sans-serif;color:#fff;background:rgba(80,40,10,.82);border-radius:10px;padding:5px 10px}' +
+    '.kg-pile{position:absolute;right:1%;top:2%;font:900 clamp(12px,1.6vw,20px)/1 system-ui,sans-serif;color:#fff;background:rgba(80,40,10,.82);border-radius:10px;padding:5px 9px;display:flex;align-items:center;gap:6px}.kg-pile img{width:clamp(22px,4vw,48px)}' +
     '.kg-btns{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:8px 0}.kg-btns button{font:800 19px system-ui,sans-serif;padding:10px 14px;border-radius:14px;border:2px solid #c9a46a;background:#fff8e8;cursor:pointer}' +
     '@keyframes kgin{from{transform:translateY(-50%) scale(.6);opacity:0}to{transform:translateY(-50%);opacity:1}}';
     document.head.appendChild(s); };
-  var BW = 13.2, PW = 5.6;   /* a box's width and a single pan's width, in % of the scene */
+  var BW = 11.5, PW = 5.2;   /* a box's width and a single pan's width, in % of the scene */
   var boxH = function (o) { var w = '<div class="kg-box' + (o.q ? ' q' : '') + (o.fresh ? ' new' : '') + '" style="left:' + o.x + '%;top:' + o.y + '%;width:' + BW + '%;height:' + o.h + '%">';
-    if (o.nums || o.q) return w + '<b>' + (o.q ? '?' : o.c) + '</b></div>';
-    for (var i = 0; i < o.c; i++) w += '<img src="' + PAN + '" alt="">'; return w + '</div>'; };
+    w += '<div class="kg-in">';
+    if (o.nums || o.q) return w + '<b>' + (o.q ? '?' : o.c) + '</b></div></div>';
+    for (var i = 0; i < o.c; i++) w += '<img src="' + PAN + '" alt="">'; return w + '</div></div>'; };
   var tray = function (o) {
     var host = $('#pvspots'); if (!host) return; css();
-    var TY = 42, AY = 76, H = 26, X = 15, h = '<div class="kg-tray"></div><span class="kg-lane" style="top:' + TY + '%">Tzvi</span><span class="kg-lane" style="top:' + AY + '%">Abba</span>';
+    var TY = 31, AY = 68, H = 28, X = 16.5, h = '<div class="kg-tray"></div><span class="kg-lane" style="top:' + TY + '%">Tzvi</span><span class="kg-lane" style="top:' + AY + '%">Abba</span>';
     if (o.t != null) h += boxH({ x: X, y: TY, h: H, c: o.t, q: o.t === '?', nums: o.nums });
     var boxes = o.boxes || [], x = X;
     boxes.forEach(function (c, i) { h += boxH({ x: x, y: AY, h: H, c: c, q: c === '?', nums: o.nums, fresh: i === o.fresh }); x += BW + 1; });

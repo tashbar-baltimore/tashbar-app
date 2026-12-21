@@ -10,12 +10,12 @@
    The mistake taught head-on (in the check): Eli found 2 × 12, 3 × 8 and 4 × 6 for 24 and forgot 1 × 24.
    Teach it again, another way (L.reteach): the times facts, not the tray: 1 × 18, 2 × 9, 3 × 6, then 4? 4 × 4 = 16, 4 × 5 = 20,
    so 4 is not one, and once the two numbers meet you have them all.
-   Art: bake-counter-wide (scene), kabc-pic-bun (each roll), px-bun (the pile). Tray panel is a plain helper until order L45-BAKE. */
+   Art (L45-BAKE): g4-bake-sheet-top (scene: the sheet is the tray), g4-bake-roll-top (each roll), px-bun (the pile). */
 (function () {
   var R = PV.rnd, B = G4.big;
   var $ = function (s) { return document.querySelector(s); }, $$ = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
-  var ROLL = '/pics/kabc-pic-bun.webp', PILE = '/pics/px-bun.webp';
-  var SCENE = { pic: '/pics/bake-counter-wide.webp', alt: 'A warm bakery counter with shelves of challah, a glass case of rugelach and a big tray in front', work: true };
+  var ROLL = '/pics/g4-bake-roll-top.webp', PILE = '/pics/px-bun.webp';
+  var SCENE = { pic: '/pics/g4-bake-sheet-top.webp', alt: 'A big baking sheet on the bakery table, seen from above', work: true };
   var END = { pic: '/pics/bake-shabbos-street.webp', alt: 'Men and boys walk home on Friday with white bakery boxes and challah while the bakery window glows' };
   var pairs = function (n) { var o = []; for (var a = 1; a * a <= n; a++) if (n % a === 0) o.push([a, n / a]); return o; };
   var isPrime = function (n) { return n > 1 && pairs(n).length === 1; };
@@ -24,19 +24,19 @@
 
   /* THE TRAY: n rolls in r equal rows (the rest apart, orange). o = { n, r, per (rows of `per`, for multiples: r rows of per, with totals) } */
   var css = function () { if ($('#bk5css')) return; var s = document.createElement('style'); s.id = 'bk5css'; s.textContent =
-    '.b5-tray{position:absolute;left:3%;right:3%;top:27%;bottom:2.5%;background:rgba(255,248,232,.93);border:3px solid #b98a4e;border-radius:14px;box-shadow:0 4px 10px rgba(0,0,0,.25)}' +
+    '.b5-tray{display:none}' +   /* L45-BAKE: the painted baking sheet is the tray */
     '.b5-r{position:absolute;aspect-ratio:1;transform:translate(-50%,-50%);filter:drop-shadow(0 1px 1px rgba(0,0,0,.3));transition:left .35s,top .35s}' +
     '.b5-r.lo{filter:drop-shadow(0 0 4px #ff7a00) drop-shadow(0 0 3px #ff7a00)}' +
     '.b5-t{position:absolute;transform:translateY(-50%);font:900 clamp(10px,1.35vw,18px)/1 system-ui,sans-serif;color:#7a3e00;background:#ffe6a8;border-radius:8px;padding:2px 5px}' +
-    '.b5-sum{position:absolute;left:4%;top:13%;font:900 clamp(13px,2vw,26px)/1 system-ui,sans-serif;color:#fff;background:rgba(80,40,10,.82);border-radius:10px;padding:5px 10px}' +
-    '.b5-pile{position:absolute;right:3%;top:5%;width:13%;background:none;border:0;padding:0;cursor:pointer}.b5-pile img{width:100%;filter:drop-shadow(0 3px 4px rgba(0,0,0,.4))}' +
+    '.b5-sum{position:absolute;left:16.5%;bottom:.5%;font:900 clamp(13px,2vw,26px)/1 system-ui,sans-serif;color:#fff;background:rgba(80,40,10,.82);border-radius:10px;padding:5px 10px}' +
+    '.b5-pile{position:absolute;right:.5%;top:6%;width:12.5%;background:none;border:0;padding:0;cursor:pointer}.b5-pile img{width:100%;filter:drop-shadow(0 3px 4px rgba(0,0,0,.4))}' +
     '.b5-pile span{display:block;font:800 clamp(10px,1.2vw,15px)/1.1 system-ui,sans-serif;color:#fff;text-shadow:0 0 3px #000,0 0 2px #000;text-align:center}' +
     '.b5-rb{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:8px 0}.b5-rb button{min-width:46px;font:800 20px system-ui,sans-serif;padding:8px 10px;border-radius:12px;border:2px solid #c9a46a;background:#fff8e8;cursor:pointer}' +
     '.b5-rb button.on{background:#2d6cdf;color:#fff;border-color:#2d6cdf}.b5-rb button.no{background:#ffe1c4}.b5-rb button.yes{background:#d6f5d6}' +
     '.b5-found{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:6px 0;min-height:30px}.b5-found span{font:800 18px system-ui,sans-serif;padding:4px 10px;border-radius:10px;background:#d6f5d6;color:#145214}' +
     '.b5-yn{display:flex;gap:10px;justify-content:center;margin:10px 0}.b5-yn button{font:800 20px system-ui,sans-serif;padding:10px 18px;border-radius:14px;border:2px solid #c9a46a;background:#fff;cursor:pointer}';
     document.head.appendChild(s); };
-  var X0 = 4, W = 92, Y0 = 29, H = 66, ASP = 0.5627;   /* tray inside, in % of the scene; 1% of height = ASP % of width */
+  var X0 = 15.5, W = 70, Y0 = 6.5, H = 82, ASP = 0.5627;   /* the sheet's parchment (L45-BAKE), in % of the scene; 1% of height = ASP % of width */
   var tray = function (o) {
     var host = $('#pvspots'); if (!host) return; css();
     var h = '<div class="b5-tray"></div>', n = o.n, r = o.r || 0;
@@ -46,7 +46,7 @@
         h += '<span class="b5-t" style="left:' + (X0 + 3 + w * o.per) + '%;top:' + (Y0 + 1 + hh * (i + .5)) + '%">' + o.per * (i + 1) + '</span>'; }
       if (o.pile) h += '<button class="b5-pile" id="b5pile" aria-label="put a row of ' + o.per + '"><img src="' + PILE + '" alt=""><span>Tap: a row of ' + o.per + '</span></button>';
     } else if (!r) {   /* not in rows yet: the pile of n rolls */
-      h += '<div class="b5-sum" style="left:40%;top:52%">' + n + ' rolls</div><img src="' + PILE + '" alt="" style="position:absolute;left:30%;top:36%;width:14%"><img src="' + PILE + '" alt="" style="position:absolute;left:54%;top:40%;width:13%">';
+      h += '<div class="b5-sum" style="left:40%;top:52%;bottom:auto">' + n + ' rolls</div><img src="' + PILE + '" alt="" style="position:absolute;left:30%;top:36%;width:14%"><img src="' + PILE + '" alt="" style="position:absolute;left:54%;top:40%;width:13%">';
     } else {
       var c = Math.floor(n / r), lo = n - r * c, span = c + (lo ? 1.6 : 0), w2 = Math.min(W / span, H * ASP / r) * 0.9, h2 = w2 / ASP,
         left0 = X0 + (W - w2 * span) / 2, top0 = Y0 + (H - h2 * r) / 2;
@@ -60,7 +60,7 @@
 
   /* THE ACT on the tray.
      ask 'pairs': he tries row counts; each even one adds its pair; he taps "I have them all". Right = every pair found.
-     ask 'factor': is k a factor of n? he puts the rolls in k rows, then taps Yes or No.
+     ask 'factor': is k a factor of n? he puts the rolls in k rows, says how many are left over (a wrong count is the miss), then taps Yes or No.
      ask 'prime': he tries rows, then taps Prime or Composite.
      ask 'mult': is m a multiple of k? he puts rows of k (totals show), then taps Yes or No. */
   var act = function (o) {
@@ -71,18 +71,25 @@
       var btns = o.ask === 'factor' ? [o.k] : o.ask === 'mult' ? [] : (function () { var a = []; for (var i = 1; i <= maxR; i++) a.push(i); return a; })();
       var yn = o.ask === 'pairs' ? [['all', 'I have them all']] : o.ask === 'prime' ? [['Prime', 'Prime'], ['Composite', 'Composite']] : [['Yes', 'Yes'], ['No', 'No']];
       PV.show(sc, head + STAGE.say(it.say) + (o.show || '') + (btns.length ? '<p class="hline">' + (o.ask === 'factor' ? 'Put them in rows:' : 'How many rows?') + '</p><div class="b5-rb" id="b5rb"></div>' : '') +
-        (o.ask === 'pairs' ? '<div class="b5-found" id="b5f"></div>' : '') + '<div class="runline" id="rl"></div><div class="b5-yn" id="b5yn" hidden></div>');
+        (o.ask === 'pairs' ? '<div class="b5-found" id="b5f"></div>' : '') + '<div class="runline" id="rl"></div>' + (o.ask === 'factor' ? '<div id="b5lw" hidden><p class="hline">How many are left over?</p><div class="b5-rb" id="b5lo"></div></div>' : '') + '<div class="b5-yn" id="b5yn" hidden></div>');
       var draw = function () {
         if (o.ask === 'mult') tray({ per: o.k, rows: rows, pile: o.k * rows < o.m + o.k && rows < 12 });
         else tray({ n: n, r: r });
         if ($('#b5rb')) $('#b5rb').innerHTML = btns.map(function (b) { return '<button data-rw="' + b + '" class="' + (b === r ? 'on' : tried[b] ? (n % b ? 'no' : 'yes') : '') + '">' + b + '</button>'; }).join('');
         if ($('#b5f')) $('#b5f').innerHTML = Object.keys(found).map(Number).sort(function (a, b) { return a - b; }).map(function (a) { return '<span>' + a + ' × ' + n / a + '</span>'; }).join('');
-        $('#rl').innerHTML = o.ask === 'mult' ? (rows ? 'Rows of ' + o.k + ': ' + o.k * rows + '.' : 'Tap the rolls to put a row of ' + o.k + '.') : r ? says(n, r) : '';
+        $('#rl').innerHTML = o.ask === 'mult' ? (rows ? 'Rows of ' + o.k + ': ' + o.k * rows + '.' : 'Tap the rolls to put a row of ' + o.k + '.') : o.ask === 'factor' ? (r ? r + ' rows of ' + Math.floor(n / r) + '.' : '') : r ? says(n, r) : '';
         $$('#b5rb button').forEach(function (b) { b.onclick = function () { r = +b.dataset.rw; tried[r] = 1; if (n % r === 0) found[Math.min(r, n / r)] = 1;
           STAGE.tone([[n % r ? 330 : 620, .06, .1, 'triangle']]); draw(); open(); }; });
         var pl = $('#b5pile'); if (pl) pl.onclick = function () { rows++; STAGE.tone([[480 + rows * 30, .05, .08, 'triangle']]); draw(); open(); };
       };
-      var open = function () { var ok = o.ask === 'mult' ? rows * o.k >= o.m : o.ask === 'pairs' || o.ask === 'prime' ? Object.keys(tried).length >= 2 : Object.keys(tried).length >= 1;   /* prime: two tries first (review fix 9) */
+      var lo = false;   /* factor (re-review fix 2): he says how many are left over before Yes or No, so Yes or No is his conclusion */
+      var open = function () { if (o.ask === 'factor' && r && !lo) { if (!$('#b5lw').hidden) return; $('#b5lw').hidden = false;
+          var outs = []; for (var q = 0; q < o.k; q++) outs.push(q);
+          $('#b5lo').innerHTML = outs.map(function (q) { return '<button data-lo="' + q + '">' + q + '</button>'; }).join('');
+          $$('#b5lo button').forEach(function (b) { b.onclick = function () { $$('#b5lo button').forEach(function (x) { x.style.pointerEvents = 'none'; });
+            if (+b.dataset.lo !== n % o.k) { $$('#b5rb button').forEach(function (x) { x.style.pointerEvents = 'none'; }); finish(false, 'left ' + b.dataset.lo, b, it.why); return; }
+            b.classList.add('yes'); lo = true; STAGE.tone([[620, .06, .1, 'triangle']]); open(); }; }); return; }
+        var ok = o.ask === 'mult' ? rows * o.k >= o.m : o.ask === 'pairs' || o.ask === 'prime' ? Object.keys(tried).length >= 2 : Object.keys(tried).length >= 1;   /* prime: two tries first (review fix 9) */
         if (!ok || !$('#b5yn').hidden) return; $('#b5yn').hidden = false;
         $('#b5yn').innerHTML = yn.map(function (y) { return '<button data-yn="' + y[0] + '">' + y[1] + '</button>'; }).join('');
         $$('#b5yn button').forEach(function (b) { b.onclick = function () { $$('#b5yn button, #b5rb button, #b5pile').forEach(function (x) { x.style.pointerEvents = 'none'; });
@@ -93,7 +100,7 @@
     it.auto = function (wrong) {
       var tap = function (k) { var b = $('[data-rw="' + k + '"]'); if (b) b.click(); };
       if (o.ask === 'mult') { var need = Math.ceil(o.m / o.k); for (var i = 0; i < need; i++) $('#b5pile').click(); }
-      else if (o.ask === 'factor') tap(o.k);
+      else if (o.ask === 'factor') { tap(o.k); var lb = $('[data-lo="' + (n % o.k) + '"]'); if (lb) lb.click(); }
       else if (o.ask === 'pairs') { if (wrong) tap(2 + (n % 2)); else pairs(n).forEach(function (p) { tap(p[0]); }); if (!$('[data-yn]')) tap(n % 5 ? 5 : 7); }
       else { tap(2); tap(3); }
       var pick = o.ask === 'pairs' ? 'all' : wrong ? { Yes: 'No', No: 'Yes', Prime: 'Composite', Composite: 'Prime' }[o.ans] : o.ans;
