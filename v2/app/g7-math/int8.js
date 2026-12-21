@@ -42,11 +42,11 @@
     for (var i = 0; i < o.pk; i++) { var c = i % 3, r = Math.floor(i / 3);
       h += '<img src="' + COIN + '" alt="" style="position:absolute;left:' + (33 + c * 5.6) + '%;top:' + (57 + r * 9) + '%;width:5.2%;pointer-events:none">'; }
     h += lab(40.5, 50, o.pk ? 'One year: ' + M(o.pk * o.d) : 'One year: $0');
-    (o.ledger || []).forEach(function (l, k) { h += '<div class="pv-ledger" style="top:' + (54 + k * 5.5) + '%">' + l + '</div>'; });
+    if ((o.ledger || []).length) h += '<div class="pv-ledger" style="top:54%">' + o.ledger.join('<br>') + '</div>';
     if (o.timeline !== false) { h += '<div style="position:absolute;left:' + TX(0.5) + '%;width:' + (TX(5) - TX(0.5)) + '%;top:89.4%;height:1.2%;background:#5a3308;border-radius:4px;pointer-events:none"></div>';
       TL.forEach(function (t) { var whole = t % 1 === 0, cls = 'pv-tlb' + (whole ? '' : ' hf') + (o.at === t ? ' on' : '');
         h += o.tap ? '<button class="' + cls + '" data-tl="' + t + '" aria-label="' + yrsH(t) + '" style="left:' + TX(t) + '%">' + half(t) + '</button>' : '<div class="' + cls + '" style="left:' + TX(t) + '%">' + half(t) + '</div>'; });
-      h += lab(TX(0.5), 82, 'years'); }
+      h += lab(TX(0.5), 79, 'years'); }
     var e = $('#pvspots'); if (e) e.innerHTML = h; };
   /* an account whose one-year interest is k stacks of $d (2 to 6 stacks); even: the half year is whole dollars too */
   var DS = [5, 10, 20, 50];

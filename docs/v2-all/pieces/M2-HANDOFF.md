@@ -75,3 +75,9 @@ How to check: node docs/v2-all/program/game-mistakes.js sky-bridges; node docs/v
 - Checks: chkl6d (vol7 prob7 quad7), chkl8d (est9 rep9 pyth9), chkl8e (tran9 ang9 vol9 data9 table9 int8): 0 bad; mistakes.js 0.
 - NEXT: fresh review (rev6) of tran9 quad7 rep9 pyth9 vol9 (re-check) and table9 vol7 prob7 int8 (new); fix; then MATH SEAT M2 DONE
   with the proof; then take over the oldest unfinished math seat (M3, M5 or M6; see STATUS.md).
+
+## 2026-12-21: MATH SEAT M2 DONE
+- **MATH SEAT M2 DONE (2026-12-21, session_01Ub8m78pXi2xXNNvttUtgyX).** Proof: 12 lessons on their scenes in the 1b shape, each opening its Sky Bridges level: G6 vol7 prob7 quad7, G7 int8 (ribbis + heter iska per HoS; a rebbe should look at that screen), G8 est9 rep9 pyth9 tran9 ang9 vol9 data9 table9. Checks: mistakes.js 0 found on all 12; answer checkers chkl6d / chkl8d / chkl8e 0 bad (3,000-10,000 items each); play tests at 1366 and 390 (with misses) FAILS 0, every screen looked at. Fresh reviews (docs/v2-gallery/reviews/): rev5 PASS est9 ang9 data9; rev6 PASS tran9 quad7 rep9 pyth9 vol9 vol7; rev7 PASS table9, and prob7 int8 failed only on one untaught word each (Today line, at-home line), fixed with the reviewer's own wording; no wrong answer key in any review. HANDOFF `docs/v2-all/pieces/M2-HANDOFF.md`
+- Should-fix notes left (not blocking, in rev6/rev7 JSON): table9 one I.rel in the short try, board on the yard for the link question;
+  prob7 the bag picture holds more marbles than he counts; int8 a months Together and the total on the scene; vol7 teach4 on the scene.
+- NEXT: this session takes over the next unfinished math seat (see STATUS.md: M3, M5, M6).
