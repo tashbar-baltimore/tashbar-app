@@ -13,7 +13,9 @@
      a failed v2LessonStart no longer turns the sitting into a preview). Unsent answers are kept in this tab (sessionStorage 'tl2-wait'),
      so a reload or the next page sends them, each in its own sitting. Only the server's own "no" makes a preview. A game round whose
      gcSave cannot reach the server is kept the same way and sent later (the end card says nothing was paid yet). Test: v2/tests/outage.js.
-   Only pages that load this file talk to the server: the lessons on lessons/LESSONS.json and their game halves. */
+   - A game on the shared stage: TLS.gameAuto(game) opens one round when the page mounts, and each STAGE.right / STAGE.wrong is sent with
+     TLS.gameAnswer (in batches; the jar is corrected to what the server paid, e.g. at the day cap).
+   stage.js loads this file on every lesson and game page (HoS 2026-12-20: every lesson and game pays); only a signed-in 2.0 student is paid. */
 (function () {
   var API = '__V2_API_URL__', KEY = 'tl2-session';
   var on = API.indexOf('__') !== 0 && typeof fetch === 'function';
@@ -110,6 +112,18 @@
     return { id: id, level: String(r.level || r.lv || ''), score: Math.max(0, Math.floor(Number(r.score) || 0)),
       answers: a.slice(0, 80).map(function (x, i) { return { n: i, ok: x === 1 || x === true || !!(x && x.ok === true), ms: Math.max(0, Math.round(Number(x && x.ms) || 0)) }; }) };
   }
+  /* the shared stage's game round (TLS.gameAuto / gameAnswer) */
+  var G = { game: '', id: null, s: null, q: [], n: 0, busy: false, dead: false, wait: 0, t: null };
+  function gFlush() {
+    if (!G.id || G.busy || G.dead || !G.q.length) return;
+    var batch = G.q.splice(0, 20), want = batch.reduce(function (t, x) { return t + x.want; }, 0); G.busy = true;
+    call('v2GameSave', [G.s.token, G.s.sid, G.game, { id: G.id, answers: batch.map(function (x) { return x.a; }) }]).then(function (r) {
+      G.busy = false;
+      if (r && r.ok) { G.wait = 0; if (r.cents !== want && TLS.onAdjust) TLS.onAdjust(r.cents - want); return gFlush(); }
+      if (r && r.why === 'time') { G.q = batch.concat(G.q); G.wait = Math.min(60000, Math.max(4000, (G.wait || 2000) * 2)); setTimeout(gFlush, G.wait); return; }
+      G.dead = true; var all = want + G.q.reduce(function (t, x) { return t + x.want; }, 0); G.q = []; if (all && TLS.onAdjust) TLS.onAdjust(-all);   /* the round is closed: nothing more is paid */
+    }).catch(function () { G.busy = false; G.q = batch.concat(G.q); G.wait = Math.min(60000, (G.wait || 2000) * 2); setTimeout(gFlush, G.wait); });   /* the server cannot be reached: try again later */
+  }
   var TLS = window.TLS = {
     live: function () { return L.live; },
     session: session,
@@ -125,7 +139,23 @@
     onAdjust: null,
 
     /* ---------- games ---------- */
+    /* a game page on the shared stage (stage.js): every right or wrong answer goes to one server round, sent in small batches. A game that
+       opens its own rounds (TLS.gameStart, e.g. The Builders' Yard) is left alone. */
+    gameAuto: function (game, onLive) {
+      if (G.game) return; G.game = String(game || '');
+      session().then(function (s) { if (!s || TLS.manual) { G.dead = true; return; } G.s = s;
+        return call('v2GameStart', [s.token, s.sid, G.game]).then(function (r) {
+          if (!r || !r.ok || !r.id || /^look/.test(r.id)) { G.dead = true; return; }
+          G.id = r.id; if (onLive) onLive(); gFlush();
+        }); }).catch(function () { G.dead = true; });
+    },
+    gameAnswer: function (ok, ms, want) {
+      if (!G.game || G.dead || TLS.manual) return;
+      G.q.push({ a: { n: G.n++, ok: !!ok, ms: Math.max(0, Math.round(ms || 0)) }, want: want || 0 }); if (G.q.length > 80) G.q.shift();
+      clearTimeout(G.t); if (G.q.length >= 10) gFlush(); else G.t = setTimeout(gFlush, 4000);
+    },
     gameStart: function (game) {
+      TLS.manual = true;
       return session().then(function (s) {
         if (!s) return null;
         return call('v2GameStart', [s.token, s.sid, game]).then(function (r) { return r && r.ok && r.id && !/^look/.test(r.id) ? { id: r.id, s: s } : null; });

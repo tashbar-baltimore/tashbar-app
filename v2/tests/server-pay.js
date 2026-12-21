@@ -8,6 +8,7 @@
    3. The Builders' Yard (B1) with a boy signed in: the run is a 2.0 server round (v2GameStart, then v2GameSave with the level, the score and
       every answer as { n, ok, ms }), and the end card's amount is what the server paid.
    4. The launch list (lessons/LESSONS.json): the Yard's Gate Raising and plan offer only the launch rungs.
+   5. Every lesson and game page talks to the server: a lesson that does not load server.js, and a game on the shared stage (a 2.0 round).
    Returns { fails, oks }. */
 const path = require('path'), fs = require('fs'), os = require('os'), cp = require('child_process');
 const R = path.join(__dirname, '..', '..');
@@ -64,6 +65,31 @@ module.exports = async function (browser) {
       }
       if (errs.length) out.fails.push('2.0 server pay (lesson, ' + tag + '): page errors ' + errs.join(' | '));
     } catch (e) { out.fails.push('2.0 server pay (lesson, ' + tag + '): ' + String(e).slice(0, 200)); }
+    await ctx.close();
+  }
+
+  /* 5: every lesson and game page talks to the server (stage.js loads server.js): a lesson that does not load it, and a game on the
+     shared stage (its right and wrong answers make one 2.0 round, game rates, the jar corrected to what the server paid) */
+  { const calls = []; let paid = 0;
+    const { ctx, pg, errs } = await page(1366, 768, calls, (fn, a) => fn === 'v2LessonStart' ? { ok: true, id: 'lmadeup0002' } : fn === 'v2LessonSave' ? { ok: true, cents: 0, paid: [] }
+      : fn === 'v2GameStart' ? { ok: true, id: 'gmadeup0002' } : fn === 'v2GameSave' ? { ok: true, cents: a[3].answers.filter(x => x.ok).length * 2 - (paid++ ? 0 : 2), paid: [] } : { ok: false }, BOY);
+    try {
+      await pg.goto('http://v2.test/g3-math/times1.html'); await pg.waitForFunction(() => window.STAGE && window.TLS, null, { timeout: 30000 });
+      await pg.waitForTimeout(1500);
+      if (!calls.some(c => c.fn === 'v2LessonStart' && c.args[2] === 'g3-math/times1')) out.fails.push('2.0 server pay: a lesson page that does not load server.js itself still opens a sitting (' + JSON.stringify(calls.map(c => c.fn)) + ')');
+      calls.length = 0;
+      await pg.goto('http://v2.test/games/focus-cart/index.html'); await pg.waitForFunction(() => window.STAGE && window.TLS, null, { timeout: 30000 });
+      await pg.waitForTimeout(1500);
+      await pg.evaluate(() => { const b = document.createElement('button'); document.body.appendChild(b);
+        for (let i = 0; i < 4; i++) { STAGE.item(); STAGE.right(b); } STAGE.item(); STAGE.wrong(b); });
+      await pg.waitForTimeout(6000);
+      const st = await pg.evaluate(() => ({ cents: STAGE.state().cents, prev: STAGE.rates.preview, right: STAGE.rates.right }));
+      const sent = calls.filter(c => c.fn === 'v2GameSave').reduce((a, c) => a.concat(c.args[3].answers), []);
+      if (!calls.some(c => c.fn === 'v2GameStart' && c.args[2] === 'focus-cart')) out.fails.push('2.0 server pay (game): a game on the stage opens a 2.0 round (' + JSON.stringify(calls.map(c => c.fn)) + ')');
+      if (sent.length !== 5 || sent.filter(x => x.ok).length !== 4 || sent.some((x, i) => x.n !== i)) out.fails.push('2.0 server pay (game): 4 rights and 1 miss sent as { n, ok, ms } (got ' + JSON.stringify(sent) + ')');
+      if (st.right !== 2 || st.prev || st.cents !== 6) out.fails.push('2.0 server pay (game): game rates (2c), no preview, the jar shows what the server paid (6c): ' + JSON.stringify(st));
+      if (errs.length) out.fails.push('2.0 server pay (pages): page errors ' + errs.join(' | '));
+    } catch (e) { out.fails.push('2.0 server pay (pages): ' + String(e).slice(0, 200)); }
     await ctx.close();
   }
 
