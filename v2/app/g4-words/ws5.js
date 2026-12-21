@@ -26,7 +26,7 @@ scene: { pic: '/pics/ws4-sc-moving-truck.webp', alt: 'Moving day: two boys carry
  places: [ { x: 77, y: 14, w: 26, h: 12 }, { x: 77, y: 30, w: 26, h: 12 }, { x: 77, y: 44, w: 26, h: 11 } ],
  at: { x: 80, y: 72, w: 32 },
  grows: { pieces: ['/pics/ws-w-mole.webp', '/pics/ws-w-scroll.webp', '/pics/ws-w-cone.webp', '/pics/ws-w-coat.webp', '/pics/ws-w-rope.webp'], size: 7, n: 10, path: [[18, 95], [55, 95], 0] } },
-today: 'Spell long o: oa, ow, o_e or just o.',
+today: 'Spell long o four ways.',
 guide: '/pics/core-c45-avrumi-guide.webp',
 cast: [ { name: 'Avrumi', pic: '/pics/ws4-pose-avrumi-point.webp' }, { name: 'Yehuda', pic: '/pics/ws4-pose-yehuda-think.webp' }, { name: 'Binyamin', pic: '/pics/core-c45-cast-binyamin.webp' } ],
 hook: { label: 'Snow peak', title: 'Long o, many ways.', pic: '/pics/ws4-sc-moving-truck.webp', alt: 'Two boys carry a box to a moving truck',
