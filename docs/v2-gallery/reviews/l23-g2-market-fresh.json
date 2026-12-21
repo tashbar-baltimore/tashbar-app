@@ -217,5 +217,95 @@
   "cap1 pieces big + the big jug": "partly: pieces bigger at 1366 (about 40 px); 'Fill the big jug' reworded to 'Make 6 pints. Use quarts.' but still opens on an empty dashed box; phone rows about 20 px for 5 pints.",
   "cap1 skill line": "partly: now 'I can measure milk. I know ounces and pounds.'; vague and leaves out grams and kilograms."
  }
+},
+"round4":{
+ "reviewer": "fresh reviewer, round 4",
+ "date": "2026-12-21",
+ "scores": {
+  "money1": {
+   "feel": 4,
+   "pair": 4,
+   "words": 4,
+   "math": 5,
+   "notes": "Not changed this round. Round 3 shouldFix items still open (both pay areas called 'the counter'; level names do not match their items; reteach group rows hidden on the phone; 'Most first:' shorthand)."
+  },
+  "money2": {
+   "feel": 4,
+   "pair": 4,
+   "words": 3,
+   "math": 5,
+   "notes": "Math fixed: oops price now 21-89 (tens 2-8), so 'He thinks a dollar is 10c' (10 - ones) never equals 100 - p (that needs p > 90); 'p + bad is not 100' is always true (p + bad = 100 + 2 x ones); 'counted up from bad' is never true. Words 3 unchanged: reteach is still a text row with 'How far?' over a bare street; level names 'To the next 10' and 'Pennies first' are method talk."
+  },
+  "len1": {
+   "feel": 4,
+   "pair": 4,
+   "words": 4,
+   "math": 5,
+   "notes": "Phone ruler fixed: with nothing to tap the whole ruler fits in the card (both ends in view, len1-390-009/011/013); with numbers to tap it is 34 px a number and scrolls to the ribbon end once 0 is at the start (len1-390-016: ribbon end at 8 in view). Warm-up and reteach use the new M2.hops: on the phone numbers about 30 px, at 1366 about 16 px in the text column (len1-1366-001), dot at the end. Left: the fitted phone ruler has 12 px numbers; 'Cut a ribbon' still many '+ 1' taps."
+  },
+  "len2": {
+   "feel": 4,
+   "pair": 4,
+   "words": 4,
+   "math": 5,
+   "notes": "'Make blue as long as red' now shows the whole 16 cm ruler with both ribbon ends (len2-390-009/010), so the match can be done by looking. But numbers on that fitted ruler are about 12 px font and 17 px apart on a phone (hard to read; shouldFix). Reteach hop line is M2.hops, dot at the end. Math unchanged and right."
+  },
+  "time1": {
+   "feel": 4,
+   "pair": 4,
+   "words": 4,
+   "math": 5,
+   "notes": "Math fixed: oops re-picks when m/5 equals h, the only case where 'The short hand is the minutes. T(m/5, 5h)' equals the right time; 'He has to say the next hour' T(h+1, m/5) never equals T(h, m). Phone check read item (engine pad, about 20 px hour/minute buttons) still open."
+  },
+  "cap1": {
+   "feel": 4,
+   "pair": 4,
+   "words": 3,
+   "math": 5,
+   "notes": "Not changed this round. Round 3 shouldFix items still open (vague skill line 'I can measure milk. I know ounces and pounds.', 'hay', apple on a white square, 'Which holds more' draws one side, 'Make 6 pints' opens on an empty box, phone pint rows about 20 px)."
+  },
+  "data1": {
+   "feel": 4,
+   "pair": 4,
+   "words": 3,
+   "math": 5,
+   "notes": "Fixed: warm-up 'Warm-up. How many hops from 2 to 8?' on M2.hops (data1-1366-001, data1-390-001); teach1 'One picture for each apple he sold.'; teach4 adds 'All four: 4 + 6 + 3 + 7 = 20.' (right); check item 5 is two bars or all four (sum of four distinct 1-9, at most 30). Oops re-picks when a = 2b, the only case where 'He read the <short>. It is b more.' is right; 'He must add them' (a + b) never equals a - b. Left: the all-four sum is only watched, never done together or in practice before the check asks it; oops option 'He read the pears.' still vague; phone tap rows about 22 px."
+  },
+  "geo1": {
+   "feel": 3,
+   "pair": 4,
+   "words": 1,
+   "math": 5,
+   "notes": "New. Good: a wooden sign cut from the wood picture, big on the board at 1366 and in the card on a phone; he taps each side (it turns blue and gets a number) or each corner, names it from four word buttons, makes a sign with + 1 corner / - 1 corner, and finds the sign with n sides among three; Watch me for sides, corners and names; check of 6 with the usual mistake (a 4-sided sign that is uneven, a rectangle or a square is still a quadrilateral). Game m2-shapes (find by sides/corners, make 3-6, name from 3 words with quadrilateral always offered) is all taught. FEEL 3: (1) the count items do the counting for him: each tapped side or corner is numbered on the sign, the taps stop by themselves at exactly n, and the line under it says '6 sides.' before the pad asks 'How many sides?' (geo1-1366-006, geo1-390-016); in the check the line is hidden but the numbers 1..n stay on the sign, so 'Tap each side. How many?' is answered by reading the last number: a tapping step, and it can never catch a miscount. (2) The reteach ('another way: sticks') shows the same sign with numbered sides, then 'How many sticks?' with each code-drawn stick labelled 1..n beside it (geo1-390-049/050): the answer is printed, and on a phone the sticks are about 40 px with 5 px numbers in the small top scene. It is the same counting, not another way. (3) Phone: find-the-sign signs are about 60 px each (telling 5 from 6 sides is hard, geo1-390-018/026); the oops sign sits in the small top scene with tiny side numbers (geo1-390-032/046); corner targets about 26 px; hook signs cut off at the bottom of the board (geo1-390-000). (4) The make tool (+ 1 corner) is never shown in a Watch me; the name buttons first appear in practice. WORDS 1: teach3 '4 sides: a quadrilateral. All three!' (what is 'All three!'?) and reteach 'How many sticks? That many sides.' (a fragment, no plain ask). MATH 5: shapes right (quad generator convex, triangle never flat, rotated square still a square), find has one right sign, oops decoys never true for quad, rectangle or square, make checks c === n, why lines right."
+  }
+ },
+ "mustFix": [
+  "geo1 count items: stop the tool from doing the count. Mark a tapped side or corner with a colour only (no number on the sign), do not show the running 'n sides.' line before the pad, and do not end the tapping by itself at n (let him tap Done, and let a second tap on a marked side undo it), so 'How many?' needs his own count and a miscount can happen and be caught. At least in the check and practice.",
+  "geo1 reteach: make it really another way and not print the answer: show the sign coming apart into its sides (wood sticks, big, in the card on a phone), no numbers beside the sticks while he is asked 'How many sticks?'; after he answers, put them back into the sign.",
+  "geo1 words: teach3 '4 sides: a quadrilateral. All three!' -> '4 sides: a quadrilateral. Each one has 4 sides.'; reteach 'How many sticks? That many sides.' -> 'How many sticks? Each stick is one side.' (or 'Count the sticks.')."
+ ],
+ "shouldFix": [
+  "geo1 phone: find-the-sign signs about 60 px (draw them bigger, e.g. two rows, or a taller card); the oops sign is in the small top scene with tiny numbers (put it in the card); corner tap circles about 26 px (make them 44 px); hook signs are cut off at the bottom of the board.",
+  "geo1: add a Watch me step for the + 1 corner tool (or make the make Together follow a demo), and let a Together use the four name buttons before practice. The made quadrilateral is always a square; show the uneven one sometimes.",
+  "data1: the all-four total ('How much fruit in all?') is asked in half of the checks and is the game's last errand but is only watched: add it as a Together or a practice item. Oops 'He read the pears.' -> 'He read only the pears bar.' Phone tap rows about 22 px.",
+  "len1/len2 phone: when the whole ruler is fitted in the card (no numbers to tap), the numbers are 12 px font about 17 px apart for 15-16 cm (len2-390-009/010); make the card taller/wider or the numbers at least 18 px.",
+  "M2.hops at 1366 sits in the text column at about 290 px wide (numbers about 16 px) next to an empty street scene (data1-1366-001, len1-1366-001); draw it on the scene where there is room.",
+  "Engine end-of-check list (pv.js after()): still a bare answer after the say line ('Tap each side. How many? 6', 'Make 8 cups. Use pints. 4'); add the unit via ansText.",
+  "time1 phone: the check's read item has hour/minute buttons about 20 px.",
+  "money2: reteach text row with 'How far?' over a bare street; level names 'To the next 10', 'Pennies first'.",
+  "cap1: round 3 shouldFix list still open (skill line, 'hay', apple on a white square, 'Which holds more' draws one side, 'Make 6 pints' empty box, level 'Light or heavy' order, phone pint rows).",
+  "money1: round 3 shouldFix list still open (two areas called 'the counter', level names, reteach rows hidden on the phone, 'Most first:').",
+  "Game owner: market/game.js line 53 help 'Biggest first: dimes, then nickels, then pennies.' at a quarters level; 'kiddush urn' in jugfill."
+ ],
+ "ready": false,
+ "roundThreeFixed": {
+  "len1/len2 phone ruler ends in view": "yes: fitted ruler shows both ends when nothing is tapped (len1-390-009/013, len2-390-009/010); tap ruler scrolls to the ribbon end after 0 is at the start (len1-390-016). New smaller issue: fitted numbers are 12 px (shouldFix).",
+  "big hop line instead of PV.hopline": "yes: M2.hops in len1 warm-up and reteach, len2 reteach, data1 warm-up; one arc per hop, dot at the end; about 30 px numbers on a phone, about 16 px at 1366 (could be bigger there, shouldFix).",
+  "time1 oops decoy equals answer": "yes: re-picks when m/5 === h; no decoy can equal T(h, m) now.",
+  "money2 oops decoy equals answer": "yes: tens digit 2-8, so 10 - ones never equals 100 - p.",
+  "data1 oops decoy equals answer": "yes: re-picks when a === 2b; the 50-try fallback is practically never reached.",
+  "data1 words (warm-up ask, teach1 line)": "yes: 'Warm-up. How many hops from b to a?' with drawn hops; 'One picture for each apple he sold.'",
+  "data1 all four bars taught": "partly: a Watch me step adds all four (4 + 6 + 3 + 7 = 20) and the check may ask it, but there is no Together or practice item for it (shouldFix)."
+ }
 }
 }
