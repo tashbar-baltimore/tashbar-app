@@ -1410,7 +1410,8 @@ function playLesson(L) {
   if (d.tl2 === 'ready') f.contentWindow.postMessage({tl2:'hello', token: DEMO ? null : (boy && boy.token) || null, sid: (boy && boy.sid) || null, name: (boy && boy.name) || '', grade: boy ? boy.grade : null}, to);
   else if (d.tl2 === 'close') close();
   else if (d.tl2 === 'done') { doneToday[L.id] = 1; setToday();
-   if (boy && boy.kind === 'kid2' && d.passed !== false && !L.game2) { const b = boy; kapi('v2bFinished', L.id).then(() => boy === b && loadToday(b)).catch(() => {}); }   /* he finished: the server moves him up his ladder */ const n = Number(d.of) || 0, k = Math.min(n, Number(d.right) || 0), dn = p.querySelector('.ldone');
+   if (boy && boy.kind === 'kid2' && d.passed !== false && !L.game2) { const b = boy; kapi('v2bFinished', L.id).then(() => boy === b && loadToday(b)).catch(() => {}); }   /* he finished: the server moves him up his ladder */
+   if (boy && boy.kind === 'kid2' && !DEMO) { const b = boy; setTimeout(() => kapi('v2Money').then(m => { if (boy === b && m && typeof m.balance === 'number') setMoney(m.balance / 100); }).catch(() => {}), 3000); }   /* his jar after the lesson (the last answers reach the server first) */ const n = Number(d.of) || 0, k = Math.min(n, Number(d.right) || 0), dn = p.querySelector('.ldone');
    dn.innerHTML = `<div class="ldcard"><small>${esc(L.subject)}</small><h2>${d.passed === false ? 'Good work. Try it again soon.' : 'You did it!'}</h2>${n ? `<p class="ldscore"><b>${k}</b> of ${n} right</p>` : ''}<p>${esc(L.title)}</p><button type="button" class="gold">Back to ${esc(L.subject)}</button></div>`;
    dn.hidden = false; dn.querySelector('button').addEventListener('click', close); dn.querySelector('button').focus(); } };
  window.addEventListener('message', onMsg); document.addEventListener('keydown', onKey, true); p.querySelector('.lclose').addEventListener('click', close);
