@@ -1,0 +1,98 @@
+{
+ "reviewer": "fresh independent reviewer, rev7 (2026-12-21); re-check of the three rev6 fails after commits ed4fe2dd3 and 2c3d9db9d on claude/v2-all (code read as it is now); screenshots shR6 (table9, prob7) and shR7 (int8, newest), 1366 and 390",
+ "method": "Every item maker loaded in node with stub PV/G4/STAGE/document and worked again from what the boy sees (rev6 checker chk6.js copied to rev7/, limited to these three lessons): 250 rounds of every short-try slot and check set per lesson (about 3,000 items per lesson) plus the fixed items. Mutation test (every key changed by one step, 60 rounds): caught 726/726 (table9), 726/726 (prob7), 725/725 (int8). Result: 0 wrong keys. The two table9 warm-ups the checker does not parse were worked by hand: 12 of 20 = 60%; Q1 of 3..15 = 5. Every boy-facing line (say, show, hints, why, Today, Done, at-home) read as the youngest boy in the grade.",
+ "lessons": {
+  "g8-math/table9": {
+   "scores": {
+    "goal": 5,
+    "teaching": 4,
+    "progression": 4,
+    "thinking": 3,
+    "mistakes": 4,
+    "variety": 3,
+    "taught": 4,
+    "correct": 4,
+    "warm": 4,
+    "feel": 4,
+    "words": 3,
+    "answers": 5,
+    "pair": 4
+   },
+   "verdict": "PASS",
+   "must_fix": [],
+   "rev6_must_fix": [
+    "we1s last-slip line: FIXED. After the last slip the line reads 'Every slip is on its card.' (seen in table9-1366-009-we1s).",
+    "we4 / I.assoc wording: FIXED. Choices are now 'Yes: a bigger percent of Grade 7 chose the zoo.' / '... of Grade 8 ...' / 'No: about the same percent.' The count-order trap still happens in about 9% of items (45 of 501), but the words now say percent, so only one choice is right (seen in table9-390-026-we4: 4 of 20 = 20% vs 25 of 50 = 50%, key Grade 8)."
+   ],
+   "notes": [
+    "Answers: 0 wrong in about 3,000 items.",
+    "Should fix (words): Today says 'I can fill in a two-way table and compare its rows.' The lesson calls it 'the board' and never says 'two-way table'. Say it once in teach1: 'This board is a two-way table: rows and columns.'",
+    "Still open from rev6 (should fix): he never works a percent himself after the warm-up (the row act does the division); the check has two sort acts; the link pick and missing-number pad are a plain table in the panel while the board on the yard is empty; the at-home line 'tea or coffee? Make a table.' has only one question; the header comment still says 'Big moment' and 'Oops: Yehuda'."
+   ]
+  },
+  "g6-math/prob7": {
+   "scores": {
+    "goal": 5,
+    "teaching": 4,
+    "progression": 4,
+    "thinking": 3,
+    "mistakes": 4,
+    "variety": 4,
+    "taught": 4,
+    "correct": 4,
+    "warm": 4,
+    "feel": 4,
+    "words": 1,
+    "answers": 5,
+    "pair": 4
+   },
+   "verdict": "FAIL",
+   "must_fix": [
+    "hook (Today line, shown in the green bar on the first screen, from PV.run skill): 'Today: I can find the chance of an event, and count the outcomes of two events.' The words 'event' and 'outcomes' are never taught or used anywhere else in the lesson (the rev6 must-fix was this same word; the check question was removed but the word stays on the first screen). Fix: skill: 'I can find the chance of a pick, and count the pairs for two dreidels.' (or 'I can find a chance from 0 to 1, and count all the pairs when two things spin.')."
+   ],
+   "rev6_must_fix": [
+    "check item 4 (I.outs, 'How many outcomes in all?'): FIXED. The check is now bag, spin, pairs, bag, pairs, expect; every kind is taught by a Watch me and done in a Together and the short try before the check. I.outs is no longer used (dead code)."
+   ],
+   "notes": [
+    "Answers: 0 wrong in about 3,000 items.",
+    "Should fix: we5 hint 'Spins ÷ all the parts × the winning parts.' but about half of I.expect items are a dreidel ('Spin a dreidel 40 times'), which has sides, not parts. Say 'Spins ÷ all the ways × the ways that win.' or give each kind its own hint.",
+    "Still open from rev6 (should fix): the marble act writes the fraction for him ('Winners: 2 of 8. Chance: 2/8'), so the wrong-bottom-number mistake is never met by his own work; the bag picture beside the marbles is full of many more marbles (prob7-1366-009-we1), so a boy may count the bag; some pair events take 12 taps.",
+    "The '10 in a row! +$1.00' toast covers the dreidel board for a moment (prob7-1366-042-check); engine, passing."
+   ]
+  },
+  "g7-math/int8": {
+   "scores": {
+    "goal": 5,
+    "teaching": 4,
+    "progression": 3,
+    "thinking": 4,
+    "mistakes": 4,
+    "variety": 4,
+    "taught": 4,
+    "correct": 5,
+    "warm": 4,
+    "feel": 4,
+    "words": 1,
+    "answers": 5,
+    "pair": 4
+   },
+   "verdict": "FAIL",
+   "must_fix": [
+    "done (At home line): 'Ask a parent what rate a bank pays on savings.' The word 'rate' is never taught (rev6 must-fix named this word; teach1 now says 'r: the percent a year' but never 'rate'). The plain-words rule covers the at-home line. Fix: 'Ask a parent what percent a year a bank pays on savings.'"
+   ],
+   "rev6_must_fix": [
+    "teach1 letters I, P, r, t: FIXED. Two new lines: 'Interest: the money the bank adds. I is the interest.' and 'P: the money in the jar. r: the percent a year. t: the years.' (seen in int8-1366-007-teach1 and int8-390-007-teach1).",
+    "check item 4 (I.rate): FIXED. The check is now stack, tot, goal, tot, stackM, goal; every kind is taught and done before the check. I.rate is no longer used (dead code)."
+   ],
+   "notes": [
+    "Answers: 0 wrong in about 3,000 items.",
+    "The book's last line now fits on the page at 1366 and 390 (int8-1366-007-teach1, int8-1366-009-we1).",
+    "Ribbis screen (teach3) is plainer now: 'A rav can set up a heter iska. The lender then shares in the business. Then he may get more back. Ask a rav each time.' A rebbe should still look at it (Kodesh review).",
+    "Should fix (progression): teach2 teaches months and how long in one Watch me, but its Together (we4) is only how long; months first come in short-try level 3. Add a Together with I.stackM.",
+    "Should fix (feel): the total question (I.tot: we3, short try, now twice in the check) is a plain pad while the bank counter sits idle (empty jar, blank book; int8-1366-015-we3). Put the total on the scene: the interest stacks go into the jar and he reads P + I.",
+    "At 390 the 'years' label on the counter covers part of the 2½ button (int8-390-007-teach1); small.",
+    "Today 'I can find simple interest.': 'simple' is never explained; passable for Grade 7."
+   ]
+  }
+ }
+}

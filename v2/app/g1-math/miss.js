@@ -11,7 +11,7 @@
   var R = G1M.rnd, BG = G1M.big, Y = YARD;
   var PIC = { end: '/pics/g1-sukkah-p2.webp', endAlt: 'Shmuli stands on a step stool and hangs the paper chain across the sukkah while Eli holds the other end' };
   var SL = Y.tray(20, 12, 66), UNDER = Y.trayBox(12, 66, 7.4, 12) + Y.trayBox(53, 66, 7.4, 12);
-  var BOX = { src: Y.GRAPES, x: 90, y: 86, w: 9, label: 'the grape basket: put one bunch', cue: 'Tap the basket to put one bunch.' };
+  var BOX = { src: Y.GRAPEBASKET, x: 90, y: 86, w: 9, label: 'the grape basket: put one bunch', cue: 'Tap the basket to put one bunch.' };
   var W = function (a, t) { return a + ' and ' + (t - a) + ' more make ' + t + '. You put <b>' + (t - a) + '</b>.'; };
   /* a bunches there, t places in all (only t places show); he fills them, then writes how many he put */
   var fill = function (a, t, say, qsay, why, sub) { return Y.fruit({ op: '+', a: a, b: t - a, n: t - a, slots: SL.slice(0, t), pieces: [Y.GRAPES], pile: BOX, underHtml: UNDER, qleave: true, hideCount: true,
@@ -49,7 +49,7 @@
     PV.sceneDemo(sc, 'Watch me do <em>12 − 9</em>.', fill(9, 12, null, null, null, true), [
       { line: 'Start with 9. Fill up to 12.' }, { put: 3, line: 'I put 3.' }, { line: 'From 9 up to 12 is 3. So 12 − 9 = <b>3</b>.' }]);
   } });
-  S.push({ id: 'we2', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Start with 8. Fill up to 14.', false];
+  S.push({ id: 'we2', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Count each one you add: 9, 10, and on up to 14.', false];
     PV.ask(sc, fill(8, 14, '14 − 8. Start with 8. Fill up to 14.', null, 'From 8 up to 14 is 6. So 14 − 8 = <b>6</b>.', true), 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Your turn', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
   G4.checkScreen(S, checkSet, box);

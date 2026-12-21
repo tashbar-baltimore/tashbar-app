@@ -10,12 +10,13 @@
   if (!SB) SB = NONE;
   var LV = [
     { id: 'T1', lesson: 'g3-math/times1', skill: 'MATH.OPS.L04.04', name: 'Times 0, 1, 2, 5 and 10', sky: ['M1', 'M2', 'M3'], review: [] },
-    { id: 'T2', lesson: 'g3-math/times2', skill: 'MATH.OPS.L04.05', name: 'Times 3, 4 and 6', sky: ['M4', 'M5', 'M6'], review: ['M2', 'M3'], min: 2, max: 9 },
+    { id: 'T2', lesson: 'g3-math/times2', skill: 'MATH.OPS.L04.05', name: 'Times 3, 4 and 6', sky: ['M4', 'M5', 'M6'], review: ['M2', 'M3'], min: 3, max: 9 },
     { id: 'T3', lesson: 'g3-math/times3', skill: 'MATH.OPS.L04.06', name: 'Times 7, 8 and 9', sky: ['M7', 'M8', 'M9'], review: ['M4', 'M5', 'M6'], min: 3, max: 9 },
     { id: 'T4', lesson: 'g3-math/times4', skill: 'MATH.OPS.L04.01', name: 'Every times fact to 10 × 10', sky: ['MX'], review: [] }
   ];
   /* every fact of a level, once: [sky level, item number, review?]; a fact and its turnaround both stay (7 × 8 and 8 × 7) */
   var CACHE = {};
+  var TAUGHT = { T1: [0, 1, 2, 5, 10], T2: [0, 1, 2, 3, 4, 5, 6, 10] };   /* the tables taught by this lesson and the ones before it (T3, T4: all) */
   function facts(id) {
     if (CACHE[id]) return CACHE[id];
     var L = null; LV.forEach(function (x) { if (x.id === id) L = x; }); if (!L) return [];
@@ -39,8 +40,10 @@
     /* a row of crates: the right value and n look-alikes (n 1-2), as close as the pressure asks; shuffled, so its lane gives nothing away */
     row: function (id, i, n, close, rnd) {
       var f = facts(id)[i]; if (!f) return null; var it = SB.item(f[0], f[1]), r = rightOf(f[0], f[1]);
-      var lures = F.pick(F.lures({ a: it.a, b: it.b, op: '×', right: r }), n || 2, close || 1, rnd);
-      return F.shuffle([{ v: String(r) }].concat(lures.map(function (x) { return { v: String(x.v), kind: x.kind, why: x.why }; })), rnd);
+      /* a "way" reason only for a table this lesson or an earlier one taught (no "Double it" for 6 × 1 in times1) */
+      var taught = TAUGHT[id], all = F.lures({ a: it.a, b: it.b, op: '×', right: r }).filter(function (x) { return x.kind !== 'way' || !taught || taught.indexOf(x.k) >= 0; });
+      var lures = F.pick(all, n || 2, close || 1, rnd);
+      return F.shuffle([{ v: String(r) }].concat(lures.map(function (x) { return { v: String(x.v), kind: x.kind, why: x.why, k: x.k }; })), rnd);
     },
     /* the choices only (for v2/tests and docs/v2-all/program/game-mistakes.js) */
     choices: function (id, i, k) { var r = this.row(id, i, (k || 3) - 1, 2); return r ? r.map(function (x) { return x.v; }) : null; },

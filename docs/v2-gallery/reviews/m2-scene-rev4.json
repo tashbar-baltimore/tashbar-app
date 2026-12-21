@@ -1,0 +1,57 @@
+{
+ "reviewer": "fresh agent",
+ "date": "2026-12-21",
+ "method": "Code at 9ba3a0d65 (rep9.js and pyth9.js unchanged since 30e714708; ang9.js new). Each lesson loaded in node with stubs; 40 items per item maker, 30 check sets and 20 short-try runs worked again by an independent checker (long division with remainders for rep9; a^2 + b^2 = c^2 and the tape range for pyth9; the angle at each of the 8 places and each pair's name, worked from the geometry, for ang9). Big moment, oops, mixed and the Sky Bridges cards RD/RD2, PY, PA/PA2 worked by hand. Screens: fresh rep9 shots (both sizes, after the lumber-pile change), shP/pyth9 and shC/ang9 at 1366 and 390. Points 1-9 are the HoS 9-point standard (goal, teaching, progression, thinking, mistakes, variety, taught, correct, warm).",
+ "rule_for_all_three": "CLAUDE.md and docs/TEACH-PRACTICE-DEEPEN.md section 1b (HoS 2026-12-20, binding): when a game follows, the lesson is only Today, warm-up, Watch me then Together for each way, a short try of about 6, the check. No big moment, no 'What went wrong?', no mixed review, no take-home slips, no screen with only words. All three lessons have a game half and still carry hook (words only), big, oops and mixed, and teach every way before the first Together. This is a must-fix in each lesson below, and the verdict is FAIL on it alone. On content alone (scores below), rep9 and pyth9 would pass and ang9 would not.",
+ "lessons": {
+  "g8-math/rep9": {
+   "scores": { "goal": 5, "teaching": 4, "progression": 4, "thinking": 4, "mistakes": 4, "variety": 4, "taught": 4, "correct": 5, "warm": 4, "feel": 4, "words": 4, "answers": 5, "pair": 4 },
+   "verdict": "FAIL",
+   "must_fix": [
+    "Shape (section 1b): remove the hook (words only), 'Five boards' (big), 'What went wrong?' (oops) and the mixed review; put each Together right after its Watch me (teach1 -> we1 cut, teach2 -> one over-9 pad, teach3 -> we3 line, teach4 -> a cutPre); keep the short try and the check. The oops mistake (27/100) moves to the game slip and a why line."
+   ],
+   "notes": [
+    "Answers: 0 wrong in 40 each of cut, cutPre, line, one, two, simp (plus div, back, mixed makers), 30 check sets, 20 short tries. Every bar start and length matches long division; every times10 key is the first power that lines up. Big (5/9, 9/11, 2/3, 5/11, 1/11), oops and RD (19 cards) / RD2 (12) right.",
+    "Rev3 must-fixes: big keeps the yard and the board with its tape label (fixed, though it is one pale board); lumber pile moved to the empty bottom right and visible (fixed; pieces look washed out, make them full opacity); '- 10' is now '÷ 10' (fixed); pay 'The 3 repeats!', mixed 'Which whole number goes in the box?', we2 boys Avrumi/Dovid/Tzvi, Done 'Two digits repeat: over 99.' (all fixed); simp decoys are now simplest fractions (fixed); times10 'Too far. 10x already lines up.' and barput 'Start where the repeat starts.' (fixed); RD card 5 is now 0.0833... = 1/12 and 100x shows 9.0909 (fixed).",
+    "Teach, teach1 (Watch me): the board does not change over the 4 steps (b 3, take 1 each time); only the label changes. Show the 0.1 m left cut into 3 so he sees the remainder.",
+    "Feel, teach3/teach4: the x / 10x / 100x rows play on the yard with nothing on the board; put the tape value on the board label as in the times10 act.",
+    "Pair: RD2 has filler cards (1/8, 3/4, 7/20, 0.6, √49) that are not today's skill; fine as review, but the climb would be stronger with more digit-before-the-repeat cards."
+   ]
+  },
+  "g8-math/pyth9": {
+   "scores": { "goal": 5, "teaching": 4, "progression": 4, "thinking": 4, "mistakes": 4, "variety": 4, "taught": 3, "correct": 5, "warm": 4, "feel": 4, "words": 3, "answers": 5, "pair": 4 },
+   "verdict": "FAIL",
+   "must_fix": [
+    "Shape (section 1b): remove the hook (words only), 'Four ladders' (big), 'What went wrong?' and the mixed review; Together right after each Watch me (teach3 -> we1 long, teach4 -> we3 top); teach1/teach2 should play on the ladder, not a bare svg.",
+    "Taught, check item 5 (I.dist) 'How far apart are the points?' (e.g. (1, 0) and (4, 4)): distance on a grid is never taught or done together. Add a Watch me (across 3, up 4: the legs) and a Together, or take dist out of checkSet.",
+    "Words, hook: 'The wall is 4 ft high.' The wall in the picture is far taller than the ladder; the 4 ft is where the ladder's top touches. -> 'The top of the ladder is 4 ft up the wall. The foot is 3 ft out.'",
+    "Words, big step 4 (Sukkah corner): 'Marks at 3 ft and 4 ft.' / 'how long is the rope?' The sukkah, its marks and the rope are never shown or taught. -> 'Mark 3 ft on one wall and 4 ft on the other. How long is the rope from mark to mark?' (the unused I.corner line), or drop the step with the big moment."
+   ],
+   "notes": [
+    "Answers: 0 wrong in 40 each of long, top, foot, right, est, dist (and sq, corner), 30 check sets, 20 short tries. Every ladder triple is right, the answer is always on the tape (long: up to a + b − 1; top/foot: up to c − 1), every 'right' pick has exactly one triple, every est pick exactly one true pair. Big (10, 12, 12, 5, 17), oops and PY (24 cards) right.",
+    "Feel: the ladder on the brick wall with the tape is real and good, and the brick pile grows where he can see it. But the 'right' and 'est' picks (2 of 6 in the short try, 1 of 6 in the check) and the sukkah step are plain choices on a bare yard; put the three side lengths on the ladder/wall for 'right'.",
+    "Teach, top and foot modes: each tap draws a ladder of a different length while its label still says 13 ft, so the picture shows a ladder that is not 13 ft. Keep the ladder 13 ft long and slide its top (or foot) to the tapped mark; the runline already compares the squares.",
+    "Words, screen label 'A square corner' on the hook and hookb is about a ladder -> 'The ladder'. Labels '13 ft' and the tapped height overlap near the wall top at 1366 (big step 2).",
+    "Pair: half.js maps pyth9 to PY only; there is no PY2 (the brief named X.PY2; it does not exist). PY has no ladder or sukkah story cards. Add PY2: ladder and sukkah stories, then the missing leg with bigger numbers."
+   ]
+  },
+  "g8-math/ang9": {
+   "scores": { "goal": 5, "teaching": 4, "progression": 4, "thinking": 3, "mistakes": 4, "variety": 3, "taught": 4, "correct": 5, "warm": 4, "feel": 3, "words": 2, "answers": 5, "pair": 3 },
+   "verdict": "FAIL",
+   "must_fix": [
+    "Shape (section 1b): remove the hook (words only), 'The roof frame' (big), 'What went wrong?' and the mixed review; Together right after each Watch me (teach1 -> a vertical nameAct, teach2 -> we1 all, teach3 -> we4 same, teach4 -> we3 tri).",
+    "Words, hook: 'Each cut needs the right angle.' In this lesson 'right angle' means 90°, and none of the angles is 90°. -> 'Each cut must match its angle.'",
+    "Words, we2 Who's right?: the wrong boy 'Yehuda' ('20°. 90 − 70.') shares the guide's name, Reb Yehuda (flagged in rep9 and tran9 before). Use Binyamin or another boy.",
+    "Feel/thinking, the allAct 'Tap every angle that is N°' is 3 of 6 in the short try, 2 of 6 in the check, 2 of 5 in the big moment and we1: the same screen with new numbers, and once he sees the gold angle he can tap every box that looks the same (or the other kind) by looks. Cut it to one per set and make the rest nameAct (which needs the name) or a pad where he types the angle at a place the gold one does not show by looks (for example the beams' angle given only in words).",
+    "Pair: the game level (PA/PA2) has no corresponding-angle and no vertical-angle cards, which are 2 of the lesson's 4 names and its main act. Add them to PA; 'One angle 70°. Its alternate angle' with no picture should say 'inside angle'."
+   ],
+   "notes": [
+    "Answers: 0 wrong. 40 each of all, name, tri, ext, par, why, same, part; 30 check sets; 20 short tries. Each angle and each pair name was worked from the geometry (slant up to the right: places 1, 2, 5, 6 sharp; inside places 2, 3, 4, 5) and matches; each 'why' pick has one right reason; the outside-angle dashes are the extension of BC, so outside = A + B. Teach1-5 lines, hookb (place 5), we4 (place 5), big (2,5,6 / 0,3,4,7 / alternate / 55 / 125), oops (110) right. PA (24) and PA2 (12) cards right.",
+    "Feel: the roof frame of real boards drawn at the true angle, tapping the angle on it, is a good idea. But the tap boxes cover the corners, so the angle he is judging is hidden (at 390 the 8 boxes crowd the frame); show a small arc in each opening and put the box just outside it. Triangles (teach4, we3, big 4-5, check) and the 'why' picks are bare svgs on an empty yard; draw the corner brace as a triangle on the frame.",
+    "Words, mixed: 'Turn halfway round (0, 0). New x?' -> 'Give (4, 1) a half turn around (0, 0). What is the new x?' Done line 'Equal, or add to 180°? Say why.' asks him to talk; -> 'Same place: equal. Same side inside: add to 180°.'",
+    "Teach5 step 4 'Congruent triangles: the letters match in order.' with 'ABC ≅ DEF' is taught in one line with no picture and never asked; drop it or give it a picture and a Together.",
+    "Big step 1 pay 'Four sharp cuts!' after he taps 3: say 'All four sharp angles: 55°!'."
+   ]
+  }
+ }
+}

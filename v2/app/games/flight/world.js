@@ -147,6 +147,10 @@ export async function createWorld(canvas) {
       smoke.forEach(k => { k.t = (k.t + dt * 0.35) % 1; k.s.position.set(Math.sin(k.t * 6 + t) * 0.6 + k.t * 2.5, 1.4 + k.t * 9, -k.t * 1.5); k.s.scale.setScalar(1.2 + k.t * 4); k.s.material.opacity = 0.55 * (1 - k.t) * Math.min(1, k.t * 6); }); } });
     return g; }
   function lantern(p, lit) { const l = copy('lantern-2', 3.2); l.position.set(gx(p[0]), 0, gz(p[1])); const gw = glow('gold', lit === false ? 0 : 4); gw.position.y = 3; l.add(gw); turn.add(l); return l; }
+  /* houses at points, each with its letter board on a pole (grid5: "what is at this point?") */
+  function houses(list) { list.forEach(h => { const g = new THREE.Group(), m = copy('house-2', 2.6); g.add(m);
+      const b = sprite(h[2], 2.4, 2.4, { size: 0.8, bg: '#fff6dc' }); b.position.set(0, 4.4, 0); g.add(b);
+      g.position.set(gx(h[0]), 0, gz(h[1])); turn.add(g); }); }
   /* sky gates: brass rings on the near side, each with its board; G holds them for picking */
   const G = [];
   const ringMat = new THREE.MeshStandardMaterial({ map: T.brass, color: 0xd9b25a, metalness: 0.5, roughness: 0.4, emissive: 0x2a1c00 });
@@ -326,6 +330,7 @@ export async function createWorld(canvas) {
       await fly([[X - 2, 12, Z + 26], [X, 9, Z + 3], [X + 1, 9.5, Z - 10], [X + 6, 15, Z - 28]], ok === false ? 3.4 : 3.0, { at: [{ u: 0.5, fn: () => { fell = fall(crate(what), planeRoot.position.clone().add(new THREE.Vector3(0, -1.2, 0)), new THREE.Vector3(X, 0, Z)); } }] });
       if (fell) await fell; return { x: X, z: Z };
     },
+    houses,
     trick(n) { if (!flight && !still && !trick) trick = { t: 0, k: n % 3 }; },
     land: () => { hitStop = still ? 0 : 0.09; kick = 0.5; },
     async through(i, ok) { const g = G[i]; if (!g) return; const p = g.g.position;

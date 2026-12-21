@@ -5,6 +5,12 @@
    or when the word ends in two consonants or two vowels and a consonant (jump: jumping; rain: rained).
    The sort hides the last consonant and the ending: he hears sto? and picks a pile by the rule. Engine: ../g2-words/ws-unit.js. */
 WSU({ perLevel: 5,
+scene: { pic: '/pics/ws6-sc-bindery.webp', alt: 'The bindery: bundles of papers with blank tags and a cork board',
+ places: [ { x: 64, y: 5, w: 12.5, h: 12, top: true }, { x: 77.5, y: 5, w: 12.5, h: 12, top: true }, { x: 91, y: 5, w: 12.5, h: 12, top: true } ],
+ at: { x: 53, y: 62, w: 18 },
+ grows: { pieces: ['/pics/ws6-cut-paper.webp'], size: 6, n: 12, path: [[4,97],[40,97],0] } },
+cast: [ { name: 'Akiva', pic: '/pics/ws6-cast-akiva.webp' } ],
+guide: '/pics/guide-m68-gavriel-talk.webp',
 id: 'g6-ws16', skill: 'I can double the last letter or not.', builds: 'Unit 15: drop the silent e or keep it', teams: 'ing|ed|en',
 say: { hopping: 'hop + p + ing', stopped: 'stop + p + ed', planned: 'plan + n + ed', beginning: 'be + gin + n + ing', admitted: 'ad + mit + t + ed', forgotten: 'for + got + t + en',
  opening: 'o + pen + ing', visited: 'vis + it + ed', happened: 'hap + pen + ed', listening: 'lis + ten + ing', limited: 'lim + it + ed', gardening: 'gar + den + ing',
@@ -16,7 +22,7 @@ groups: [
  { blank: '[^aeiou]+(ing|ed)$', bin: 'like jump, rain: add', tap: 'like jump, rain', tapSay: 'Tap the ones like jump and rain.', words: ['jumping', 'helping', 'rained', 'cleaned', 'painted', 'looking'] }
 ],
 SENT: {
- hopping: 'The bunny is ___ in the yard.', stopped: 'The bus ___ at the corner.', planned: 'We ___ a trip to the zoo.', beginning: 'This is the ___ of the story.', admitted: 'He ___ that he broke the cup.', forgotten: 'I have ___ my lunch at home.',
+ hopping: 'The bunny is ___ in the yard.', stopped: 'The bus ___ at the corner.', planned: 'We ___ a trip to the zoo.', beginning: 'This is the ___ of the story.', admitted: 'He ___ that he broke the cup.', forgotten: 'Oh no, I have ___ my lunch!',
  opening: 'Abba is ___ the door.', visited: 'We ___ Bubby and Zeidy on Sunday.', happened: 'What ___ at school today?', listening: 'He is ___ to the shiur.', limited: 'There is only a ___ amount of cake.', gardening: 'Zeidy loves ___ in the spring.',
  jumping: 'The boys are ___ rope.', helping: 'Thank you for ___ me.', rained: 'It ___ all day.', cleaned: 'We ___ the house for Shabbos.', painted: 'He ___ the fence white.', looking: 'I am ___ for my shoe.'
 },
@@ -26,10 +32,9 @@ warm: [ ['equipment', 'We packed our camping equipment.'], ['curiosity', 'His cu
 review: [ ['careful', 'Be careful with the hot tray.'], ['noticeable', 'The stain was very noticeable.'] ],
 heart: [ ['restaurant', 'We ate at a kosher restaurant.'], ['eighth', 'My brother is in eighth grade.'] ],
 sortSay: 'Sort by the rule.', sortHint: 'Tap 🔊. One short vowel and one consonant? Which part is loud?',
-hook: { label: 'Double it?', title: 'Double the last letter?', pic: '/pics/core-math-ops0505-today.webp', alt: 'A rebbe with a clipboard watches boys climb into vans',
- pair: [ { text: 'The vans <b>stopped</b> to pick us up.', pic: '/pics/core-math-ops0505-today.webp', alt: 'A rebbe with a clipboard watches boys climb into vans' },
-         { text: 'We love <b>gardening</b> with Zeidy.', pic: '/pics/core-f-flu0301-today.webp', alt: 'Two boys in a garden with corn and a big pumpkin' } ],
- point: 'One short vowel, one consonant, loud last part? Double it. Otherwise, just add.' },
+hook: { label: 'Double it?', title: 'Double the last letter?', pic: '/pics/ws6-sc-bindery.webp', alt: 'The bindery: bundles of papers with blank tags and a cork board',
+ pair: [ { text: 'The train <b>stopped</b> at the station.', pic: '/pics/freight-train-cars.webp', alt: 'A long freight train' },
+         { text: 'We love <b>gardening</b>: we grow cucumbers.', pic: '/pics/cucumbers-growing-on-soil.webp', alt: 'Green cucumbers growing in a garden' } ] },
 hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="spsent">This is the ___ of the story.</p>', opts: ['begining', 'beginning'], right: 1, n: 'beginning',
  why: 'be-GIN is loud at the end: double the n. <b>beginning</b>.', pay: 'beginning!' },
 teach: [
@@ -37,15 +42,15 @@ teach: [
  { label: 'two letters', title: 'Now <em>jumping</em>.', parts: ['jump', 'ing'], notes: ['Jump ends in two consonants: m, p.', 'Do not double. Add <b>ing</b>.'], end: 'jump + ing: jumping.' },
  { label: 'loud first', title: 'Now <em>visited</em>.', parts: ['visit', 'ed'], notes: ['Say it: VIS-it. The first part is loud.', 'Do not double. Add <b>ed</b>.'], end: 'visit + ed: visited.' }
 ],
-who: { kind: 'who', say: 'How do you spell "forgotten"? Who’s right?', show: '<p class="spsent">I have ___ my lunch at home.</p>',
- opts: [ { name: 'Dovid', pic: '/pics/core-f-cast-dovid.webp', say: 'forgotten' }, { name: 'Chaim', pic: '/pics/core-f-cast-chaim.webp', say: 'forgoten' } ], right: 0, c: 'fergotten',
- why: 'for-GOT-ten: the loud part is got. Double the t. <b>forgotten</b>.', pay: 'Dovid doubled the t!', hint: 'Say it: for-GOT-ten.' },
+who: { kind: 'who', say: 'Who spelled the missing word right?', show: '<p class="spsent">I have ___ my lunch at home.</p>',
+ opts: [ { name: 'Benny', pic: '/pics/ws6-cast-benny.webp', say: 'forgotten' }, { name: 'Yoni', pic: '/pics/ws6-cast-yoni.webp', say: 'forgoten' } ], right: 0, c: 'fergotten',
+ why: 'for-GOT-ten: the loud part is got. Double the t. <b>forgotten</b>.', pay: 'Benny doubled the t!', hint: 'Say it: for-GOT-ten.' },
 we3: { w: 'admitted', hint: 'It is ad, then mit, then t, then ed.' },
-par: { who: 'Levi', pic: '/pics/core-f-flu0301-today.webp', alt: 'Two boys in a garden with corn and a big pumpkin',
+par: { who: 'Levi', pic: '/pics/ws6-sc-bindery.webp', alt: 'The bindery: bundles of papers with blank tags and a cork board',
  text: 'Last week we visitted Zeidy. He was busy gardenning. We were jumpping in the leaves. Then it rainned! We stoped and ran inside. It was a fun begining to the week.',
  fix: [['visitted', 'visited'], ['gardenning', 'gardening'], ['jumpping', 'jumping'], ['rainned', 'rained'], ['stoped', 'stopped'], ['begining', 'beginning']] },
-oops: { say: 'Eli spelled opening as openning. Why is it wrong?', pic: '/pics/core-f-cast-eli.webp', alt: 'Eli',
+oops: { say: 'Eli spelled opening as openning. Why is it wrong?', pic: '/pics/ws6-cast-eli.webp', alt: 'Eli',
  wrote: 'Abba is <b>openning</b> the door.', opts: ['O-pen is loud first, so do not double.', 'Opening starts with u.', 'Opening ends in ink.'], right: 0, n: 'n',
  why: 'open + ing: <b>opening</b>.', pay: 'No double!', w: 'opening' },
-done: { say: 'I can double the last letter or not!', pic: '/pics/core-c45-p-spell.webp', alt: 'A spelling bee on a stage', home: 'Spell two words you did today, like stopped or visited.' }
+done: { say: 'I can double the last letter or not!', pic: '/pics/ws6-sc-bindery.webp', alt: 'The bindery: bundles of papers with blank tags and a cork board', home: 'Spell two words you did today, like stopped or visited.' }
 });

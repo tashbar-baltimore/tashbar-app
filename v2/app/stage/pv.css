@@ -248,8 +248,12 @@ p > .slip{display:inline-block}p > .slip b{white-space:nowrap}@media (max-width:
 .spboxes{display:flex;justify-content:center;gap:10px;margin:12px 0}
 .spbox{display:inline-flex;align-items:center;justify-content:center;line-height:1;min-width:70px;width:auto;box-sizing:border-box;height:82px;border:4px solid #3a2400;border-radius:14px;background:#fff;font-size:48px;font-weight:900;color:#2c6aad;padding:0 8px;cursor:pointer;font-family:inherit}
 .spbox.on{background:#fff2c4}
+.spbox.grow.next{border-style:dashed;border-color:#8a6a3a;background:#fffaf0}
+.spbox.good{background:#dff5d8;border-color:#2e8b3a}
+.spbox.bad{background:#fde3df;border-color:#c0392b;color:#8e2a1f}
 .sptiles{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin:14px 0}
 .sptile{width:66px;height:66px;border:0;border-radius:14px;background:#f0b429;box-shadow:0 5px 0 #a8770c;font-size:40px;font-weight:900;color:#3a2400;cursor:pointer;font-family:inherit}
+.sptile.chunk{width:auto;min-width:66px;padding:0 14px;font-size:34px}
 .sptile:disabled{opacity:.25;box-shadow:none;cursor:default}
 .socards{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:10px 0 14px}
 .socard b,.socard{font-size:30px;font-weight:900}
@@ -466,10 +470,14 @@ ol.demo{font-size:22px;line-height:1.45;margin:6px 0 0 1.2em;padding:0}ol.demo l
 /* Word Study on the scene (2026-12-20): spelling boxes and sort piles placed on things in the scene picture */
 .pv-onsc{position:absolute;transform:translate(-50%,-50%);display:flex;justify-content:center}
 .pv-onsc .spboxes{margin:0;gap:4px;flex-wrap:nowrap;width:100%}
-.pv-onsc .spbox{min-width:0;flex:1 1 0;height:auto;aspect-ratio:.86;padding:0;font-size:clamp(18px,3vw,40px);border-width:3px;box-shadow:0 3px 10px rgba(0,0,0,.35)}
+.pv-onsc .spbox{min-width:0;flex:1 1 0;max-width:clamp(34px,7vw,72px);height:auto;aspect-ratio:.86;padding:0;font-size:clamp(18px,3vw,40px);border-width:3px;box-shadow:0 3px 10px rgba(0,0,0,.35)}
 .pv-onbin{position:absolute;transform:translate(-50%,-50%);background:rgba(255,255,255,.82);border-width:3px;padding:4px;min-height:0;box-shadow:0 3px 12px rgba(0,0,0,.3)}
-.pv-onbin>b{font-size:clamp(14px,2vw,22px);margin-bottom:2px}
+.pv-onbin>b{font-size:clamp(11px,1.6vw,19px);margin-bottom:2px;line-height:1.1}
 .pv-onbin .sochip{font-size:clamp(12px,1.6vw,18px)}
+.pv-onbin>span{display:flex;flex-wrap:wrap;justify-content:center;gap:2px}
+.pv-onbin .sochip{padding:1px 4px;margin:0;line-height:1.1}
+.pv-onbin .sochip img{max-height:clamp(16px,2.6vw,30px);width:auto;display:block}
+.pv-onbin .sochip [data-wssay],.pv-onbin .sochip .l1spk{display:none}
 /* a grid on the scene picture (PV.sceneGrid) */
 .pv-ongrid{position:absolute}.pv-ongrid svg{width:100%;height:100%;display:block;overflow:visible}
 /* a tall scene (a map from above) never runs off a wide screen */
@@ -500,3 +508,76 @@ ol.demo{font-size:22px;line-height:1.45;margin:6px 0 0 1.2em;padding:0}ol.demo l
 .pv-tp{min-width:38px;height:40px;border:0;border-left:2px solid #3a2510;background:#ffe680;font-weight:800;font-size:18px;line-height:1;font-family:inherit;color:#2a1a08;cursor:pointer;border-radius:3px}
 .pv-tp.on{background:#e0452b;color:#fff}
 @media (max-width:600px){.pv-tp{min-width:30px;height:36px;font-size:16px}}
+/* ang9: angle places on the roof frame */
+.pv-ang{position:absolute;transform:translate(-50%,-50%);min-width:clamp(30px,4.4vw,50px);height:clamp(24px,3.6vw,40px);padding:0 3px;border:3px dashed #fff;border-radius:10px;background:rgba(255,236,170,.55);font-weight:900;font-size:clamp(11px,1.6vw,18px);font-family:inherit;color:#2a1a08;cursor:pointer;box-shadow:0 0 0 2px rgba(60,35,0,.45)}
+.pv-ang.on{border-style:solid;border-color:#e0452b;background:#ffd23f}
+.pv-ang.lab{display:flex;align-items:center;justify-content:center;border-style:solid;background:#fff;cursor:default}
+.pv-ang.gold{background:#ffd23f;border-color:#c99a10}
+.pv-onbin>b img{max-height:clamp(14px,2.2vw,26px);width:auto;vertical-align:middle;margin-right:3px}
+/* spell on the scene (2026-12-20): the boxes are up on the picture, so the clue picture and tiles below stay small enough that Check is on the screen */
+.pv-onsc .spbox.chunk{max-width:none;flex:1 1 auto;aspect-ratio:auto;min-width:clamp(40px,6vw,80px);height:clamp(36px,6vw,70px);padding:0 6px;font-size:clamp(16px,2.4vw,32px)}
+.pv-onsc .spboxes:has(.chunk){width:auto;min-width:100%}
+@media (max-width:600px){.sptile.chunk{width:auto;min-width:54px;padding:0 10px;font-size:26px}.pv-sponsc .sptile.chunk{width:auto;min-width:44px;padding:0 9px;font-size:22px}.spbox.chunk{padding:0 8px}}
+.pv-sponsc img{max-height:clamp(70px,14vh,120px);width:auto}
+.pv-sponsc .sptiles{margin:8px 0}
+.pv-sponsc .sphear{margin:2px 0}
+@media (max-width:600px){.pv-sponsc .sptile{width:44px;height:46px;font-size:28px}.pv-sponsc .sptiles{gap:6px}}
+/* fill the gap / fix it (2026-12-20): the parts already in the word look printed, not like a tile he put */
+.spbox.given{background:#fff8e6;color:#5a3d0a;border-style:solid}
+/* vol9: the tank gauge (he taps the height the water comes to) and labels on the tank */
+.pv-gauge{display:flex;flex-direction:column;gap:3px;width:min(220px,70%);margin:8px auto;padding:6px;border-radius:12px;background:#e8eef5;box-shadow:inset 0 0 0 3px #8aa3bd}
+.pv-gl{height:clamp(28px,4.4vh,38px);border:0;border-radius:6px;background:#fff;font-weight:800;font-size:17px;font-family:inherit;color:#1d3b5e;cursor:pointer}
+.pv-gl.on{background:#7fb6ee;color:#fff}.pv-gl.top{background:#1d5fae;color:#fff;box-shadow:0 0 0 3px #ffd23f}
+.pv-vlab{position:absolute;transform:translate(-50%,-50%);background:#fff;border:2px solid #5a3a1a;border-radius:8px;padding:1px 6px;font-weight:900;font-size:clamp(10px,1.4vw,16px);white-space:nowrap;pointer-events:none;color:#2a1a08}
+/* data9: brick stacks on the yard (a stack's number on top; he taps the stack) and the box plot drawn above them */
+.pv-dlab{position:absolute;transform:translate(-50%,-50%);min-width:clamp(18px,2.4vw,30px);padding:0 3px;text-align:center;background:#fff;border:2px solid #5a3a1a;border-radius:8px;font-weight:900;font-size:clamp(10px,1.4vw,16px);color:#2a1a08;pointer-events:none}
+.pv-dlab.blue{background:#cfe3f5;border-color:#2f6fc0}.pv-dlab.red{background:#d9473b;border-color:#8a1f15;color:#fff}.pv-dlab.gold{background:#ffd23f}
+.pv-dst{position:absolute;border:3px dashed transparent;border-radius:10px;background:transparent;cursor:pointer;padding:0}
+.pv-dst:hover,.pv-dst:focus{border-color:#fff;background:rgba(255,236,170,.3)}
+.pv-dax{position:absolute;transform:translate(-50%,-50%);font-weight:800;font-size:clamp(9px,1.2vw,14px);color:#3a2510;pointer-events:none}
+.pv-dbx{position:absolute;box-sizing:border-box;pointer-events:none}
+/* table9: the sign-up board (cards he taps; the slip he is holding) */
+.pv-tcell{position:absolute;display:flex;align-items:center;justify-content:center;box-sizing:border-box;border:3px solid transparent;border-radius:6px;background:transparent;font-weight:900;font-size:clamp(14px,2.6vw,32px);font-family:inherit;color:#2a1a08;padding:0}
+.pv-tcell.ledge{background:#fff;border-color:#5a3a1a;font-size:clamp(11px,1.6vw,20px)}
+.pv-tcell.tap{cursor:pointer;border:3px dashed rgba(90,58,26,.55)}.pv-tcell.tap:hover,.pv-tcell.tap:focus{background:rgba(255,236,170,.55)}
+.pv-tcell.blue{background:rgba(120,180,240,.6);border:3px solid #2f6fc0}.pv-tcell.gold{background:rgba(255,210,63,.7);border:3px solid #c99a10}.pv-tcell.red{background:rgba(224,69,43,.5)}
+.pv-tlab{position:absolute;transform:translate(-50%,-50%);background:#fff;border:2px solid #5a3a1a;border-radius:8px;padding:1px 6px;font-weight:900;font-size:clamp(9px,1.3vw,15px);white-space:nowrap;pointer-events:none;color:#2a1a08}
+.pv-tlab.row{transform:translate(-100%,-50%)}
+.pv-slip{display:flex;justify-content:center;gap:8px;margin:8px auto}.pv-slip span{background:#fffbe8;border:2px solid #c9a86b;border-radius:8px;padding:6px 12px;font-weight:900;font-size:20px;box-shadow:0 2px 0 #c9a86b}
+/* vol7: layer buttons beside the box, faces of the box net */
+.pv-lyr{position:absolute;min-width:30px;padding:0 6px;box-sizing:border-box;border:2px dashed #7a4a12;border-radius:8px;background:rgba(255,248,230,.9);color:#5a3308;font:700 15px/1 system-ui,sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.pv-lyr:hover,.pv-lyr:focus{background:#ffe7a8}
+.pv-lyr.on{border-style:solid;background:#ffd24a;color:#3a2000}
+.pv-face{position:absolute;box-sizing:border-box;border:2px solid #7a4a12;background:#f6d79a;display:flex;align-items:center;justify-content:center;padding:0}
+.pv-face b{font:800 15px/1.1 system-ui,sans-serif;color:#3a2000;background:rgba(255,255,255,.75);border-radius:6px;padding:2px 5px}
+button.pv-face{cursor:pointer}
+button.pv-face:hover,button.pv-face:focus{background:#ffe7a8;outline:3px solid #ffb300}
+.pv-face.c0{background:#9fd3f0}
+.pv-face.c1{background:#b6e3a0}
+.pv-face.c2{background:#f5b5c8}
+.pv-face.pick{background:#ffd24a;outline:3px solid #ff8f00}
+.pv-iqyard{position:absolute;left:4%;width:92%;top:38%;box-sizing:border-box;padding:4px 8px;background:rgba(255,250,235,.92);border:3px solid #7a4a12;border-radius:14px;box-shadow:0 4px 12px rgba(0,0,0,.25)}
+.pv-iqyard svg{width:100%;height:auto;display:block}
+/* prob7: marbles cut from the bag picture, the 0-to-1 line, the board of dreidel pairs */
+.pv-mb{position:absolute;border-radius:50%;overflow:hidden;padding:0;border:3px solid transparent;box-sizing:border-box;background:none}
+.pv-mb img{position:absolute;max-width:none;pointer-events:none}
+button.pv-mb{cursor:pointer}
+button.pv-mb:hover,button.pv-mb:focus{border-color:#ffe7a8}
+.pv-mb.win{border-color:#ffb300;box-shadow:0 0 0 4px #ffd24a}
+.pv-cst{position:absolute;transform:translate(-50%,-50%);min-width:clamp(28px,3.2vw,42px);height:clamp(28px,3.2vw,42px);padding:0 3px;box-sizing:border-box;border-radius:21px;border:3px solid #7a4a12;background:#fff8e6;color:#3a2000;font:800 clamp(12px,1.3vw,17px)/1 system-ui,sans-serif;display:flex;align-items:center;justify-content:center}
+button.pv-cst{cursor:pointer}
+button.pv-cst:hover,button.pv-cst:focus{background:#ffe7a8}
+.pv-cst.on{background:#ffd24a;border-color:#ff8f00}
+.pv-pcell{position:absolute;box-sizing:border-box;border:2px solid #b08a4a;background:#fffdf6;display:flex;align-items:center;justify-content:center;gap:4px;font:800 20px/1 system-ui,sans-serif;color:#3a2000;padding:0}
+.pv-pcell.hd{background:#f1dfb5;font-size:22px}
+button.pv-pcell{cursor:pointer}
+button.pv-pcell:hover,button.pv-pcell:focus{background:#ffe7a8}
+.pv-pcell.win{background:#ffd24a;border-color:#ff8f00}
+/* int8: the timeline along the bank counter and the lines on the savings book's right page */
+.pv-tlb{position:absolute;top:90%;transform:translate(-50%,-50%);min-width:34px;height:34px;padding:0 4px;box-sizing:border-box;border-radius:17px;border:3px solid #5a3308;background:#fff8e6;color:#3a2000;font:800 16px/1 system-ui,sans-serif;display:flex;align-items:center;justify-content:center}
+.pv-tlb.hf{min-width:24px;height:24px;font-size:12px;border-width:2px}
+button.pv-tlb{cursor:pointer}
+button.pv-tlb:hover,button.pv-tlb:focus{background:#ffe7a8}
+.pv-tlb.on{background:#ffd24a;border-color:#ff8f00}
+.pv-ledger{position:absolute;left:52%;width:17%;text-align:center;font:800 clamp(8px,1.6vw,19px)/1.15 system-ui,sans-serif;color:#1d3d6b;pointer-events:none}
+.pv-vlab.big{font-size:clamp(12px,1.8vw,20px)}

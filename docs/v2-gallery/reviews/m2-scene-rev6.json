@@ -1,0 +1,129 @@
+{
+  "reviewer": "fresh independent reviewer, rev6 (2026-12-21); code on claude/v2-all read as it is now (prob7 and int8 have uncommitted changes in the working tree; those were read); screenshots shR5 (quad7, rep9, pyth9, tran9, vol9), shV7c (vol7), shPI (prob7, int8; int8's book lines moved after the shots) and my own run of table9 (rev6/sh), at 1366 and 390",
+  "method": "Every item maker loaded in node with stub PV/G4/STAGE/document and worked again from what the boy sees (say/show text, the table cells, drawn labels, slips, marbles, spinner parts, dreidel events, story numbers, act fields): 60 rounds of every short-try slot and check set per lesson (about 725 items per lesson, about 6,500 in all) plus every fixed item on the screens. My own checker (rev6/chk6.js) was tested by changing every key by one step: it caught 726/726, 725/725, 726/726 and 725/725 changed keys in table9, vol7, prob7 and int8. The rev5 checker was rerun on the five fixed lessons: 0 wrong. The builder's checkers chkl8e.js and chkl6d.js also report 0 wrong on the four new lessons. Result: 0 wrong keys; one two-right wording risk in table9 (see there).",
+  "lessons": {
+    "g8-math/tran9": {
+      "scores": {"goal": 5, "teaching": 4, "progression": 4, "thinking": 4, "mistakes": 4, "variety": 4, "taught": 4, "correct": 5, "warm": 4, "feel": 4, "words": 4, "answers": 5, "pair": 5},
+      "verdict": "PASS",
+      "must_fix": [],
+      "rev5_must_fix": ["we2 names: FIXED. The three boys are now Tzvi (−4, 1), Dovid (−4, −1), Binyamin (4, −1); the why says 'Tzvi flipped over the y-axis. Dovid made a half turn.', which matches their answers."],
+      "notes": [
+        "Answers: 0 wrong in about 725 items (rev5 checker rerun).",
+        "Shape is 1b: each Watch me is followed by its Together."
+      ]
+    },
+    "g6-math/quad7": {
+      "scores": {"goal": 4, "teaching": 4, "progression": 4, "thinking": 4, "mistakes": 4, "variety": 4, "taught": 4, "correct": 5, "warm": 4, "feel": 4, "words": 4, "answers": 5, "pair": 5},
+      "verdict": "PASS",
+      "must_fix": [],
+      "rev5_must_fix": [
+        "Two Watch me in a row: FIXED. teach1 'Watch me: more than, less than' is one screen, then we1 (he draws x op a).",
+        "Today: FIXED. 'Draw x > 3 on a number line. Put booths on the grid.'",
+        "Number line on the yard: FIXED. lineDemo and the ineq act (it.yard) paint the line across the yard (pv-iqyard); seen in shots 007 teach1 and 009 we1."
+      ],
+      "notes": [
+        "Answers: 0 wrong in about 725 items.",
+        "Should fix: we1 hint 'Tap the number. Tap it again to fill it. Then pick the arrow.' but the buttons say '◀ Smaller' and 'Bigger ▶'. Say 'Then tap Smaller or Bigger.'",
+        "teach1 shows four signs in one Watch me (>, ≥, <, ≤). It is one way, so it is allowed, but it is a lot before he touches anything.",
+        "The number line is a cream box laid on the yard, not part of the fair; it works, but a line along the fence with the booths on it would feel more like the fair."
+      ]
+    },
+    "g8-math/rep9": {
+      "scores": {"goal": 5, "teaching": 4, "progression": 4, "thinking": 4, "mistakes": 4, "variety": 4, "taught": 4, "correct": 4, "warm": 4, "feel": 4, "words": 4, "answers": 5, "pair": 5},
+      "verdict": "PASS",
+      "must_fix": [],
+      "rev5_must_fix": [
+        "we4 before over 99: FIXED. we4 (simplest form, with two-digit repeats) now comes after teach3 and we3.",
+        "0.1666... never practised: FIXED. we5 is I.mixed: '0.1666... = 1/?' style, from ONE (all ten decimals checked by hand: 1/6, 1/12, 1/15, 2/15, 1/18, 7/18, 1/30, 7/30, 1/45, 5/6).",
+        "'100x = 09.0909...': FIXED (the leading 0 is dropped)."
+      ],
+      "notes": [
+        "Answers: 0 wrong in about 725 items.",
+        "Should fix: we5 can give 0.08333... = 1/? (two digits before the repeat). The hint says 'Times 10, times 100, take away', but the why says 'Times 100 and times 1,000'. Drop [1, 12] from ONE, or make the hint match.",
+        "teach3 and teach4 are still word-and-symbol panels next to an idle yard."
+      ]
+    },
+    "g8-math/pyth9": {
+      "scores": {"goal": 5, "teaching": 4, "progression": 4, "thinking": 4, "mistakes": 5, "variety": 4, "taught": 4, "correct": 5, "warm": 4, "feel": 4, "words": 4, "answers": 5, "pair": 5},
+      "verdict": "PASS",
+      "must_fix": [],
+      "rev5_must_fix": [
+        "' ft' on squares: FIXED. ' ft' is added only to number labels; the squares read '6² = 36', '8² = 64', '?² = 100', '5² = 25', '13² = 169', '?² = 144'.",
+        "teach1 and teach2 in a row: FIXED. One Watch me ('the sides and the rule'), then we4 (which is a right triangle)."
+      ],
+      "notes": [
+        "Answers: 0 wrong in about 725 items.",
+        "The shR5 teach1 shot shows the older title ('Two legs, one long side: a² + b² = c²'); the code now says 'The rule: a² + b² = c².' Both are fine.",
+        "teach1 is a worked panel next to an empty yard; the ladder first shows in teach3."
+      ]
+    },
+    "g8-math/vol9": {
+      "scores": {"goal": 5, "teaching": 5, "progression": 4, "thinking": 5, "mistakes": 4, "variety": 4, "taught": 4, "correct": 5, "warm": 4, "feel": 5, "words": 4, "answers": 5, "pair": 5},
+      "verdict": "PASS",
+      "must_fix": [],
+      "rev5_must_fix": ["we4 hint: FIXED. 'Find the ball: ⁴⁄₃πr³. Divide by πr²: what 1 m of tank holds.'"],
+      "notes": ["Answers: 0 wrong in about 725 items."]
+    },
+    "g8-math/table9": {
+      "scores": {"goal": 5, "teaching": 4, "progression": 4, "thinking": 3, "mistakes": 4, "variety": 3, "taught": 4, "correct": 2, "warm": 4, "feel": 4, "words": 2, "answers": 4, "pair": 4},
+      "verdict": "FAIL",
+      "must_fix": [
+        "we1s, short try level 1 and check (the sort act, kind tsort): after the last slip the line under the question reads 'Slip 6 of 5. Tap its card.' (seen in table9-1366-009-we1s). In sortAct's draw(), when k === slips.length, write 'Every slip is on its card.' (or nothing) instead.",
+        "we4, short try level 3 and check (I.assoc, 'Is grade linked to the choice?'): the choices 'Yes: Grade 7 chose the zoo more.' / 'Yes: Grade 8 chose the zoo more.' can be read as a count. In about 6% of these items the count goes the other way from the percent (for example Grade 7: 16 of 20 zoo, Grade 8: 20 of 50 zoo; the key is 'Grade 7 chose the zoo more', but more Grade 8 boys chose the zoo), and in about 3% the counts are equal. A boy who reads it plainly picks the other one. Say what is compared: 'Yes: a bigger percent of Grade 7 chose the zoo.' / '... of Grade 8 ...' / 'No: about the same percent.'"
+      ],
+      "notes": [
+        "Answers: 0 wrong keys in about 725 items (slips counted, row-percent cells and percent worked from the table, every missing cell solved from its row or column, every link pick worked from the two row percents). The warm-ups (12 of 20 = 60%, Q1 of 3..15 = 5) are right. Who's right: 15 of 20 Grade 8 = 75% is right; Binyamin's 15 of 25 museum boys = 60% is the column mistake; names Binyamin, Dovid, Tzvi are all different.",
+        "Shape is 1b: each Watch me is followed by its Together; no big moment or oops in the code (the header comment still says 'Big moment' and 'Oops: Yehuda'; remove those words).",
+        "Should fix (thinking): in the row-percent act he taps the part and the total, and the act works out the percent for him ('7 ÷ 25 × 100 = 28%'). He never works a percent himself in the whole lesson after the warm-up (I.rel, I.col and I.total are never used). Put one I.rel (he types the percent) in the short try or the check.",
+        "Should fix (variety): the check has two sort acts (5 slips each). For Grade 8 that is easy tapping. Change one to I.rel or I.cell.",
+        "The link pick and the missing-number pad are a plain table in the side panel while the board on the yard sits empty. Put them on the board.",
+        "Done line: 'Ask your family: tea or coffee? Make a table.' has only one question; a two-way table needs two (for example grown-ups and children).",
+        "At 390 the totals on the ledge are small but readable."
+      ]
+    },
+    "g6-math/vol7": {
+      "scores": {"goal": 5, "teaching": 4, "progression": 4, "thinking": 4, "mistakes": 4, "variety": 4, "taught": 4, "correct": 4, "warm": 4, "feel": 4, "words": 4, "answers": 5, "pair": 4},
+      "verdict": "PASS",
+      "must_fix": [],
+      "notes": [
+        "Answers: 0 wrong in about 725 items (candies ÷ one layer, all three face pairs with l, w, h always different, box pads from the drawn labels, every need story maps to one choice). Who's right: 2 × (12 + 18 + 6) = 72 is right; Dovid's 36 is the volume, Avrumi forgot the twins.",
+        "Shape is 1b: Today, 2 warm-ups, volume (watch, together), surface area (watch, together, Who's right), fill or wrap (watch, together), short try with acts in 4 of 6, check with acts in 4 of 6.",
+        "Feel: he taps the layer the candies reach, and finds the two faces of each size on the opened box, which then fill with their areas. Meaningful.",
+        "Should fix: teach4 'Watch me: fill or wrap?' is three word boxes next to an idle fair (screen 017). Show the box: paper going round it, candy going in, a ribbon round the lid.",
+        "Should fix: teach1 goes from '60 candies' to '60 cubic inches' without saying each candy cube is 1 inch on a side. Add that line. The candy picture looks like wrapped sweets, not cubes.",
+        "The header comment still says 'Big moment: five mishloach manos boxes' and 'Oops: Tzvi', and I.aron, I.half, I.miss and I.which are never used."
+      ]
+    },
+    "g6-math/prob7": {
+      "scores": {"goal": 5, "teaching": 4, "progression": 4, "thinking": 3, "mistakes": 4, "variety": 4, "taught": 2, "correct": 4, "warm": 4, "feel": 4, "words": 2, "answers": 5, "pair": 4},
+      "verdict": "FAIL",
+      "must_fix": [
+        "check (item 4, I.outs): 'How many outcomes in all?' with 'Spin or toss a coin and a number cube (1 to 6).' The word 'outcomes' is never taught (teach3 says '16 pairs'), and this kind of question (two different things: coin, number cube, 3- or 5-part spinner) is never done in a Together or the short try; it first comes in the check. Say 'How many pairs in all?', and put one I.outs in we4 or the short try (for example level 3), or use I.pairs in the check instead."
+      ],
+      "notes": [
+        "Answers: 0 wrong in about 725 items (winning marbles worked from the colours and the event, the spinner chance from its parts, every dreidel event worked over the 16 pairs, the outcomes and the about-how-many from the words). Who's right: 3 red of 8 = 3/8 is right; names Dovid, Tzvi, Avrumi are all different.",
+        "Shape is 1b: each Watch me is followed by its Together.",
+        "Should fix (thinking): in the marble act he taps the winners and the act shows the fraction for him ('Winners: 4 of 5. Chance: 4/5'). The mistake the lesson meets head-on (the wrong bottom number) is never tested by his own work. After the winners, have him tap or type the bottom number (all the marbles).",
+        "Should fix (the picture): the bag picture next to the marbles is full of many marbles (screen 008), but the chance counts only the 5 to 12 drawn marbles. A boy may count the bag. Say 'These are all the marbles in the bag.' or use a bag that shows none inside.",
+        "Some pair events take 12 taps ('the two are different'); that is busy. Prefer events with 4 to 7 winning pairs in the short try.",
+        "The prob7 file changed after the shPI shots (00:57); I read the code as it is now."
+      ]
+    },
+    "g7-math/int8": {
+      "scores": {"goal": 5, "teaching": 3, "progression": 4, "thinking": 4, "mistakes": 4, "variety": 4, "taught": 2, "correct": 4, "warm": 4, "feel": 4, "words": 2, "answers": 5, "pair": 4},
+      "verdict": "FAIL",
+      "must_fix": [
+        "teach1 'Watch me: interest' (title 'I = P × r × t'), we1 hint 'One year: the percent of P.', we2 hint 'Interest, then add P.', we3 hint 'Find the interest, then add P.', Done 'Total = P + I.': the letters I, P, r and t are never said in words to the boy. Add one line in teach1, on the counter: 'I is the interest. P is the money in the jar. r is the percent a year. t is the years.' (and say what interest is: 'the money the bank adds')."
+        ,
+        "check (item 4, I.rate): 'What rate did the bank pay?' ('$600 earned $72 in 3 years. r = ?% a year'). Finding the rate is never taught or done before (teach2 teaches months and the time only; I.rate is in no Together and no short-try slot), and the word 'rate' is not taught. Use I.goal or I.tot in that check slot, or teach the rate with a Watch me and a Together."
+      ],
+      "notes": [
+        "Answers: 0 wrong in about 725 items (stacks × size = P × r, the time and months worked from the words, every goal a whole year from 1 to 5, totals and rates from the words). Who's right: $500 at 4% for 2 years: $540 is right; Dovid stopped at $40, Binyamin took one year ($520); names all different.",
+        "The ribbis screen (teach3, 'The Torah's rule'): the words are short and clear: 'A Jew may not charge a Jew interest. This is the issur of ribbis. Paying it is forbidden too.' and 'A heter iska makes the loan a partnership. A rav sets it up. Then a profit is allowed. Ask a rav each time.' 'partnership' and 'profit' are hard words for Grade 7; 'makes the lender a partner in the business' and 'then he may get part of the gain' are plainer. Right after it, the lesson has Moshe earn interest from a bank, so a boy may ask whether that is allowed; a rebbe should look at this screen (Kodesh is reviewed by a rebbe).",
+        "Should fix: teach2 teaches months and how long in one Watch me, but its Together (we4) is only how long; months first come in short-try level 3. Make we4 a months act (I.stackM) or add a Together for it.",
+        "Feel: he builds one year of interest out of coin stacks on the savings book and taps the years on the counter; meaningful. The act then works out stacks × years for him; the thinking is the one year and the time.",
+        "In the shPI shots the book's last line ('= $60', '= $300') runs off the page; the builder says these lines were moved up after the shots; I did not see it fixed."
+      ]
+    }
+  }
+}

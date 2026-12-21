@@ -136,12 +136,13 @@ function next() {
   build(it);
   setTimeout(() => { if (cur === it && R) { armed = true; it.t0 = performance.now(); if (!P['taught_' + it.kind]) hint(TAP[it.kind]); } }, 700);
 }
-const TAP = { gate: 'Tap a gate to fly through it.', far: 'Tap a gate to fly through it.', count: 'Tap a gate to fly through it.', roads: 'Tap a gate to fly through it.',
+const TAP = { gate: 'Tap a gate to fly through it.', what: 'Tap a gate to fly through it.', far: 'Tap a gate to fly through it.', count: 'Tap a gate to fly through it.', roads: 'Tap a gate to fly through it.',
   drop: 'Tap a crossing on the farm. Then tap Drop.', corner: 'Tap a crossing for the lantern. Then tap Drop.', walk: 'Tap a crossing on the farm. Then tap Drop.', land: 'Tap a field to land on it.' };
 /* the turn's things on the farm */
 function build(it) {
-  W.clear(); const d = it.d, ch1 = ['gate', 'drop', 'far', 'corner', 'walk'].indexOf(it.kind) >= 0; W.grid(ch1);
+  W.clear(); const d = it.d, ch1 = ['gate', 'what', 'drop', 'far', 'corner', 'walk'].indexOf(it.kind) >= 0; W.grid(ch1);
   if (it.kind === 'gate') { W.flare(d.flare, 'red'); W.gates(it.labels); }
+  else if (it.kind === 'what') { W.houses(d.houses); W.gates(it.labels); }
   else if (it.kind === 'far') { W.flare(d.a, 'red'); W.flare(d.b, 'blue'); W.gates(it.labels); }
   else if (it.kind === 'corner') d.lit.forEach(p => W.lantern(p));
   else if (it.kind === 'walk') W.flare(d.from, 'red');
@@ -168,7 +169,7 @@ function tap(x, y) {
   if (!armed || cur.ok != null) return;
   const h = W.pickAt(x, y); if (!h) return;
   const k = cur.kind;
-  if ((k === 'gate' || k === 'far' || k === 'count' || k === 'roads') && h.type === 'gate') return choose(cur.keys[h.i], { gate: h.i });
+  if ((k === 'gate' || k === 'what' || k === 'far' || k === 'count' || k === 'roads') && h.type === 'gate') return choose(cur.keys[h.i], { gate: h.i });
   if (k === 'land' && h.type === 'field') return choose(cur.keys[h.i], { field: h.i });
   if ((k === 'drop' || k === 'corner' || k === 'walk') && h.type === 'cross') {
     if (k === 'corner' && cur.d.lit.some(p => p[0] === h.x && p[1] === h.y)) return hint('A lantern is there. Pick the empty corner.');

@@ -4,11 +4,16 @@
    The sort hides the root: he hears the word, finds the root by its meaning and sound. Builds on: Unit 23. Engine: ../g2-words/ws-unit.js. */
 WSU({
 id: 'g5-ws26', skill: 'I can spell words with the roots port, spect, tract and miss.', builds: 'Unit 23: prefixes', teams: 'port|spect|tract|miss|mitt|tion|ion',
+scene: { pic: '/pics/ws5-u26-port.webp', alt: 'Dovid and a dock worker watch a crane lift a crate at a busy harbor',
+ /* the piles sit on the blank signs in the picture (one per group); he spells each word on the sign at `at`; a piece is added with each first-try right answer */
+ places: [{ x: 42, y: 22, w: 18, h: 14 }, { x: 78, y: 30, w: 16, h: 14 }, { x: 58, y: 64, w: 16, h: 14 }, { x: 90, y: 72, w: 16, h: 14 }],
+ at: { x: 46, y: 90, w: 70 },
+ grows: { pieces: ['/pics/ws5-u26-crate.webp'], size: 5, n: 6, path: [[66,96], [98,96], 0] } },
 say: { transport: 'trans + port', transportation: 'trans + port + a + tion', portable: 'port + able', export: 'ex + port', import: 'im + port',
  respect: 're + spect', inspect: 'in + spect', inspector: 'in + spect + or', spectator: 'spect + a + tor', spectacle: 'spect + a + cle', suspect: 'su + spect',
  subtraction: 'sub + tract + ion', tractor: 'tract + or', attraction: 'at + tract + ion', distract: 'dis + tract',
  missile: 'miss + ile', mission: 'miss + ion', dismiss: 'dis + miss', intermission: 'inter + miss + ion', committee: 'com + mitt + ee',
- telescope: 'tele + scope', photograph: 'photo + graph (ph says /f/)', location: 'locate: drop e, + ion', decoration: 'decorate: drop e, + ion' },
+ telescope: 'tele + scope', photograph: 'photo + graph (ph says “f”)', location: 'locate: drop e, + ion', decoration: 'decorate: drop e, + ion' },
 groups: [
  { blank: 'port', bin: 'port: carry', tap: 'port (carry)', tapSay: 'Tap the words with port: carry.', words: ['transportation', 'portable', 'transport', 'export', 'import'] },
  { blank: 'spect', bin: 'spect: look', tap: 'spect (look)', tapSay: 'Tap the words with spect: look.', words: ['respect', 'spectator', 'inspector', 'spectacle', 'inspect', 'suspect'] },
@@ -26,7 +31,7 @@ RHY: [ ['act', ['tract', 'fact'], ['track', 'miss']], ['kiss', ['miss', 'dismiss
 warm: [ ['location', 'We found a good location.'], ['decoration', 'We hung a decoration.'] ],
 review: [ ['telescope', 'Look through the telescope.'], ['photograph', 'Take a photograph of us.'] ],
 heart: [ ['science', 'We learn science in class.'], ['sword', 'The knight had a sword.'] ],
-sortSay: 'Sort by the root.', sortHint: 'Tap 🔊. Which root do you hear?',
+sortSay: 'Sort by the main part.', sortHint: 'Tap 🔊. Which main part do you hear?',
 hook: { label: 'The train', title: 'Roots keep their spelling.', pic: '/pics/ws-w-train.webp', alt: 'A red steam train engine',
  pair: [ { text: 'Trains <b>transport</b> people.' },
          { text: 'Workers <b>inspect</b> the engine.' } ],

@@ -186,7 +186,28 @@
   /* review 12: ONE line for a read miss, used by the miss card and Remember. Always true: a sound for a sound, or a real word part
      (the rest is a real word: ill + ness, never re + d), or the unit's pile his pick does not have */
   var NOTPART = ' present presence presents pressure pretzel prequel recent regal rebel reptile reptiles remainder reason really ready reach real union unit uniform unicorn unison universe distance substance pigment news relied interest insect inch under dismiss display import insert respect distract mistaken ';   /* review 17: they only look like a part + a word */
+  /* WS7: a spell miss in plain words, from the two spellings themselves (never a rule that is not about this word) */
+  function spellMiss(la, c) { if (!/^[a-z]+$/.test(la + c)) return '';
+    var k = 0; while (k < la.length && k < c.length && la.charAt(k) === c.charAt(k)) k++;
+    var m = 0; while (m < la.length - k && m < c.length - k && la.charAt(la.length - 1 - m) === c.charAt(c.length - 1 - m)) m++;
+    var r = la.slice(k, la.length - m), x = c.slice(k, c.length - m);
+    if (!r && x.length === 1 && (c.charAt(k - 1) === x || c.charAt(k + 1) === x)) return la + ' has one ' + x + '.';
+    if (!x && r.length === 1 && (la.charAt(k - 1) === r || la.charAt(k + 1) === r)) return la + ' has ' + r + r + '.';
+    if (!r || !x) return '';
+    /* WS7 review 4: the taught part the slip is in, whole (ance, not ince; less, not lis; ou, not aw) */
+    var TP = ['ance', 'ence', 'less', 'ness', 'eer', 'ear', 'ere', 'ou', 'ow', 'oi', 'oy', 'ai', 'ay', 'ar', 'or'], d0 = la.length - c.length;
+    for (var t = 0; t < TP.length; t++) { var p0 = la.lastIndexOf(TP[t]); if (p0 < 0 || p0 > k || p0 + TP[t].length < la.length - m) continue;
+      var xs = c.slice(p0, p0 + TP[t].length - d0); if (xs && xs !== TP[t] && la.slice(0, p0) === c.slice(0, p0)) return la + ' has ' + TP[t] + ', not ' + xs + '.'; }
+    var sf = /(ance|ence|less|ness|ant|ent|able|ible|tion|sion)$/.exec(la);
+    if (sf && la.length - k <= sf[1].length && c.slice(la.length - sf[1].length - (la.length - c.length)).length) { r = la.slice(-sf[1].length); x = c.slice(c.length - r.length); }   /* ance, not ence */
+    else { var V = /[aeiouwy]/;
+      var e = la.length - m, rc = m > 0 && la.charAt(e) === 'r' && /^[aeiou]$/.test(r) && /^[aeiou]$/.test(x);
+      if (rc && !/[aeiou]/.test(la.charAt(k - 1)) || (rc && /[gq]u/.test(la.slice(k - 2, k)))) { r += 'r'; x += 'r'; }   /* ar, not or (guard: ar, never uar) */
+      else { while (k > 0 && r.length < 2 && V.test(la.charAt(k - 1)) && !/[gq]/.test(la.charAt(k - 2)) && V.test(r.charAt(0) + x.charAt(0))) { k--; r = la.charAt(k) + r; x = c.charAt(k) + x; }   /* ou, not ow */
+        if (m > 0 && la.charAt(e) === 'r' && /[aeiou]$/.test(r)) { r += 'r'; x += 'r'; } } }   /* eer, not ear */
+    return la + ' has ' + r + ', not ' + x + '.'; }
   function readMiss(it, a) { var c = String(it.chosen || '').toLowerCase(), la = String(a).toLowerCase(); if (!c || c === la) return '';
+    if (it.kind === 'spell') { var sl = spellMiss(la, c); if (sl) return sl; }   /* WS7 review 2 MUST 2: say just what differs (ance, not ence; one s) */
     var VE = /^([a-z]*?)([aeiou])([^aeiouy]{1,2})e$/, va = VE.exec(la), vc = VE.exec(c);
     if (va && vc && !oddW(la) && !oddW(c)) { if (va[1] === vc[1] && va[3] === vc[3] && va[2] !== vc[2]) return 'It has ' + va[2] + '_e, not ' + vc[2] + '_e.';   /* bike / bake */
       var dv = diffOf(la.slice(0, -1), c.slice(0, -1)); if (dv && !/[aeiou]/.test(dv.r + dv.c)) return 'It has ' + dv.r + ' ' + { 'At the start': 'at the start', 'At the end': 'before the e', 'In the middle': 'in the middle' }[dv.at] + (dv.c ? ', not ' + dv.c : '') + '.'; }   /* gate / late */
@@ -239,8 +260,9 @@
     if (k === 'sort' && l) return 'Long ' + l[1] + ' says its name.';
     var TS = WSL[it.lv] && WSL[it.lv].tapSay; if (k === 'sort' && TS && TS[a]) return TS[a];   /* Level 1 piles in the lesson's words: Sh, like fish. */
     if (k === 'fit') return 'Try each word in the gap. Pick the one that makes sense.';
-    if (k === 'rhyme') return 'Rhymes end the same from the vowel on: bag, wag.';
+    if (k === 'rhyme') return 'Rhymes end the same from the vowel on: ' + (/^G[5-8]U|^G4U/.test(String(it.lv)) ? 'station, nation.' : 'bag, wag.');
     var LG = WSL[it.lv] && WSL[it.lv].long;   /* the contractions unit: its rule is only for its contractions, not for review words like peel */
+    if (k === 'spell' && it.chosen) { var sm = spellMiss(String(a).toLowerCase(), String(it.chosen).toLowerCase()); if (sm) return sm + (/, not /.test(sm) && (RULE[it.lv] || (WSL[it.lv] && WSL[it.lv].rule)) ? ' ' + (RULE[it.lv] || WSL[it.lv].rule) : ''); }   /* WS7 review 2 MUST 2: the miss itself; the level's rule only when the miss is the lesson's choice */
     if (k === 'read' && it.chosen) { var rmr = readMiss(it, a); if (rmr) return rmr.replace(/^It /, a + ' '); }   /* review 12: How to do it after a miss keeps the miss card's lesson */   /* review 16 SMALL 3: before the generic line */
     if (LG && k === 'read' && !LG[a]) return 'Say each sound. Find the letters for each sound.';
     if (k === 'read' && WSL[it.lv]) { var pl = readPile(it.lv, a), rr = rule(it);   /* J4 review 4 MUST 3: the same as How to do it: his own pile, or no unit rule */
@@ -297,7 +319,7 @@
       return { steps: ['Say ' + w + ' slowly.', rule(it), /sound|vowel|hear/i.test(ss0) ? 'Ski the gate with that sound.' : 'Ski the gate that fits it.'], example: wex }; }
     if (k === 'find') { var fr = pileRule(D(it)[1]) || rule(it); return { steps: ['Say each word on the gates.'].concat(/^say each/i.test(fr) ? [] : [fr]).concat(['Ski the word that ' + findTail(it) + '.']), example: wex }; }   /* J4 review 1: 'Say each word' said once */
     if (k === 'fit') return { steps: ['Read the sentence. Say blank for the gap.', 'Try each word in the gap.', 'Pick the one that makes sense.'], example: wex };
-    if (k === 'rhyme') return { steps: ['Say ' + w + '.', 'Say each gate.', 'Rhymes end the same from the vowel on: bag, wag.'], example: '' };   /* review 5 SMALL 6: the level's vowel example is not about rhyme */
+    if (k === 'rhyme') return { steps: ['Say ' + w + '.', 'Say each gate.', 'Rhymes end the same from the vowel on: ' + (/^G[5-8]U|^G4U/.test(String(it.lv)) ? 'station, nation.' : 'bag, wag.')], example: '' };   /* review 5 SMALL 6: the level's vowel example is not about rhyme */
     return { steps: [], example: '' };
   }
   var BEATS = { rabbit: 'rab-bit', banana: 'ba-na-na', pencil: 'pen-cil', computer: 'com-pu-ter', sunset: 'sun-set', caterpillar: 'cat-er-pil-lar', basketball: 'bas-ket-ball', basket: 'bas-ket', teacher: 'teach-er', tomato: 'to-ma-to', table: 'ta-ble', watermelon: 'wa-ter-mel-on', water: 'wa-ter', melon: 'mel-on', elephant: 'el-e-phant', elbow: 'el-bow', butterfly: 'but-ter-fly' };

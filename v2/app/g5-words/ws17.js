@@ -4,9 +4,14 @@
    un, non, dis = not; re = again; mis = wrongly; under = below; over = too much; sub = under. Builds on: Grade 4 Unit 28. Engine: ../g2-words/ws-unit.js. */
 WSU({
 id: 'g5-ws17', skill: 'I can add a prefix without changing the word.', builds: 'Level 4 Unit 28: prefixes and suffixes', teams: 'un|under|re|dis|non|mis|over|sub',
+scene: { pic: '/pics/ws5-u17-lab.webp', alt: 'Dovid wires a robot made of cans while Yehuda reads the manual; three blank slots hang above the bench',
+ /* the piles sit on the blank signs in the picture (one per group); he spells each word on the sign at `at`; a piece is added with each first-try right answer */
+ places: [{ x: 39, y: 26, w: 18, h: 18 }, { x: 59, y: 26, w: 18, h: 18 }, { x: 79, y: 26, w: 18, h: 18 }],
+ at: { x: 59, y: 14, w: 58 },
+ grows: { pieces: ['/pics/ws5-u17-bolt.webp'], size: 6, n: 8, path: [[44,90], [96,90], 0] } },
 say: { unusual: 'un + usual', underwater: 'under + water', unaware: 'un + aware', unfriendly: 'un + friendly', unfinished: 'un + finished', unimportant: 'un + important',
- regain: 're + gain', repaired: 'repair + ed (re is part of repair)', refreeze: 're + freeze', replenish: 're + plenish (to fill again)', reunite: 're + unite', rediscover: 're + discover', rewrap: 're + wrap (silent w)',
- disconnect: 'dis + connect', discourage: 'dis + courage', dishonest: 'dis + honest (silent h)', nonspecific: 'non + specific', misguide: 'mis + guide (silent u)', overwhelm: 'over + whelm', submerge: 'sub + merge',
+ regain: 're + gain', repaired: 'repair + ed (re is part of repair)', refreeze: 're + freeze', replenish: 're · plen · ish (re means again: fill it again)', reunite: 're + unite', rediscover: 're + discover', rewrap: 're + wrap (silent w)',
+ disconnect: 'dis + connect', discourage: 'dis + courage', dishonest: 'dis + honest (silent h)', nonspecific: 'non + specific', misguide: 'mis + guide (silent u)', overwhelm: 'over · whelm (over means too much)', submerge: 'sub + merge',
  listen: 'lis · ten (silent t)', signal: 'sig · nal', fable: 'fa · ble', impatiently: 'im + patient + ly', inaccurate: 'in + accurate', misspell: 'mis + spell (so two s’s)', unnecessary: 'un + necessary (so two n’s)' },
 groups: [
  { bin: 'not, or undo it', tap: 'a prefix that means not or undo', tapSay: 'Tap: the prefix means not, or undo.', words: ['unusual', 'unaware', 'unfriendly', 'unfinished', 'unimportant', 'dishonest', 'nonspecific', 'disconnect', 'discourage'] },
@@ -16,9 +21,9 @@ groups: [
 SENT: {
  unusual: 'Snow in May is ___.', underwater: 'Fish can breathe ___.', unaware: 'He was ___ that we were behind him.', unfriendly: 'The guard dog looked ___.', unfinished: 'He left his homework ___.', unimportant: 'Skip the ___ details.',
  regain: 'Rest will help you ___ your strength.', repaired: 'Abba ___ the broken chair.', refreeze: 'Do not ___ melted ice cream.', replenish: 'We must ___ the food in the pantry.', reunite: 'The brothers will ___ at the wedding.', rediscover: 'He was happy to ___ his old toys.', rewrap: 'Please ___ the gift neatly.',
- disconnect: 'Please ___ the cord before you fix the lamp.', discourage: 'Do not let one mistake ___ you.', dishonest: 'Cheating on a test is ___.', nonspecific: 'His answer was vague and ___.', misguide: 'A wrong map can ___ you.', overwhelm: 'A huge wave can ___ a small boat.', submerge: 'A submarine can ___ deep under the sea.'
+ disconnect: 'Please ___ the cord before you fix the lamp.', discourage: 'Do not let one mistake ___ you.', dishonest: 'Cheating on a test is ___.', nonspecific: 'His answer was ___. It did not say which one.', misguide: 'A wrong map can ___ you.', overwhelm: 'A huge wave can ___ a small boat.', submerge: 'A submarine can ___ deep under the sea.'
 },
-CLUE: { replenish: 'to fill up again', nonspecific: 'not exact, vague', misguide: 'to lead the wrong way', overwhelm: 'to be too much for someone', submerge: 'to go under water', unaware: 'not knowing' },
+CLUE: { replenish: 'to fill up again', nonspecific: 'not exact', misguide: 'to lead the wrong way', overwhelm: 'to be too much for someone', submerge: 'to go under water', unaware: 'not knowing' },
 RHY: [ ['regain', ['remain', 'explain'], ['region', 'dishonest']], ['unaware', ['beware', 'repair'], ['unwell', 'submerge']], ['submerge', ['emerge', 'urge'], ['submit', 'rewrap']], ['reunite', ['ignite', 'polite'], ['reunion', 'misguide']], ['misguide', ['provide', 'decide'], ['mistake', 'refreeze']] ],
 warm: [ ['listen', 'Please listen to Rebbi.'], ['fable', 'The fable ended with a lesson.'] ],
 review: [ ['inaccurate', 'The old map was inaccurate.'], ['impatiently', 'He waited impatiently for the bus.'] ],

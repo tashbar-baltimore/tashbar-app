@@ -166,7 +166,20 @@ module.exports = async function (browser) {
   await play(390, 844, 'Q1', 5, [1]);
   await play(390, 844, 'X1', 4, [0]);
   await play(390, 844, 'F1', 6, [0]);
-  await play(1366, 768, 'M2', 6, [0], true);   /* F1: miss a note and its re-ask: the teaching comes back */
+  await play(1366, 768, 'M2', 6, [0], true);
+  { /* REV2 Suspense: the chapter test can be lost: two slips and the trail goes cold, the end card says so */
+    const ctx = await browser.newContext({ viewport: { width: 1366, height: 768 } }), pg = await ctx.newPage();
+    await pg.route('**/*', r => { const u = new URL(r.request().url()); const f = path.join(dist, decodeURIComponent(u.pathname.slice(1))); if (u.host === 'v2.test' && f.startsWith(dist) && fs.existsSync(f)) return r.fulfill({ body: fs.readFileSync(f), contentType: TYPES[path.extname(f)] || 'application/octet-stream' }); return r.abort(); });
+    try { await pg.goto('http://v2.test/games/case/index.html?lv=M1'); await pg.waitForFunction(() => window.__case, null, { timeout: 60000 });
+      await pg.evaluate(() => window.__case.start(null, 'c1'));
+      for (let k = 0; k < 2; k++) { await pg.waitForFunction(() => window.__case.state().armed, null, { timeout: 60000 });
+        if (k === 0 && !/One slip left/.test(await pg.textContent('#case'))) out.fails.push('Case chapter test: no "One slip left" on the case strip');
+        await pg.evaluate(() => window.__case.send('__wrong__')); await pg.waitForSelector('#gotit', { timeout: 30000 }); await pg.click('#gotit');
+        const tc = await pg.waitForSelector('#keepon', { timeout: 1500 }).then(() => true, () => false); if (tc) await pg.click('#keepon'); }
+      await pg.waitForSelector('.cf-endcard', { timeout: 30000 });
+      if (/trail went cold/.test(await pg.textContent('.cf-endcard'))) out.oks.push('Case chapter test: two slips and the trail goes cold (the test can be lost)'); else out.fails.push('Case chapter test: two slips did not end it');
+    } catch (e) { out.fails.push('Case chapter test: ' + String(e).slice(0, 200)); }
+    await ctx.close(); }   /* F1: miss a note and its re-ask: the teaching comes back */
   return out;
 };
 if (require.main === module) (async () => {

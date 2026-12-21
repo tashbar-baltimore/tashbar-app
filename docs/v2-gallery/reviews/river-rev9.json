@@ -1,0 +1,198 @@
+{
+  "game": "river",
+  "chapter": "W0, c2-c5",
+  "reviewer": "fresh reviewer 9",
+  "date": "2026-12-21",
+  "branch": "claude/brave-carson-lfxquw",
+  "ingredients": {
+    "1": {
+      "score": 3,
+      "why": "Each chapter has a job and an end line, and W0 opens chapter 1 ('You know tenths! The boat is ready to go.'). But chapter 5 'The Open Sea' is the same river between pine hills and mountains (w13phone g0), carries the same Torah cargo as chapter 1 (game.js cargo c5: 'torah'), and no sea painting is on order in GAME-RIVER-1/-2. Chapters 2-4 cargo and payoffs still wait on GAME-RIVER-2.",
+      "change": "Order a sea scene (open water, lighthouse, harbour ahead) and a chapter 5 cargo/job, and show the chapter 2-4 jobs when GAME-RIVER-2 arrives.",
+      "waits_on_art": false
+    },
+    "2": {
+      "score": 4,
+      "why": "Fast water and the gorge boss at each chapter's last level, now also W12 and W16; calm water turns it off.",
+      "change": "A foam burst and darker light per gorge rope."
+    },
+    "3": {
+      "score": 4,
+      "why": "Moving water, wake, spray, people on the banks, Reb Shimon; a new light per level (c13-c16 sea moods). Trees and houses still do not move.",
+      "change": "Sway the pines."
+    },
+    "4": {
+      "score": 3,
+      "why": "Better: no wrong rope boards anywhere (fit() fixed), pick boards now above their arches, sea ropes show only the ends and 0. Still: after a pick the answers pile at one end of a long rope, two boards stacked and the 0 board hidden behind an arch (w10 p1: 0.21 and 0.021 at 0 on a 0-5 rope; same for W0 0.6/0.06 on 0-10 and W9 45/0.45 on 0-500); chapter 5 looks like chapter 1 (not art on order).",
+      "change": "Fit the revealed pick rope to the three answers (0-1 for 0.21/0.021/2.1 is still too wide: use a rope where all three spread, or zoom on the left end); keep arches off the rope boards; give chapter 5 real open water.",
+      "waits_on_art": false
+    },
+    "5": {
+      "score": 4,
+      "why": "Same glide, bell, streak music and red-hot streak as before.",
+      "change": "A short freeze as the bow crosses a right arch."
+    },
+    "6": {
+      "score": 4,
+      "why": "Aground, red/green boards, one line why, 'Show me how' on the same slip twice (w13phone m1, w0 m1). Most wrong channels now have their own line. Still 24 items give both wrong channels one line (W9 #22, #31-38, #39-46; W12 #0, #4-9).",
+      "change": "Give each of those channels its own line ('4.5 has 1 place. 1.5 × 0.3 needs 2.'; '12 is too big: 4.8 ÷ 4 is about 1.')."
+    },
+    "7": {
+      "score": 3,
+      "why": "Chapter 5 brings ropes centred at 0 that go below zero, and W10 brings a 'part' rope (0.2 cut in 10 parts); W12 a repeating-decimal spot rope. But the play is still only spot and pick across 17 levels; no zoom or trick per ZOOM-AND-TRICKS.",
+      "change": "One new play per chapter that is the skill (chapter 5: a sign gate before the size, or a rope that flips round 0 for 'take away a negative')."
+    },
+    "8": {
+      "score": 4,
+      "why": "Path strip, stars, HUD, preview money, map stops in plain words.",
+      "change": "None needed for 4."
+    },
+    "9": {
+      "score": 4,
+      "why": "Play and boss music, streak sounds, miss sound, mute; browser voice says the minus as 'negative'.",
+      "change": "Recorded voices when the school records them."
+    },
+    "10": {
+      "score": 3,
+      "why": "My checker (scratchpad r9/check.js, 473 items: W0 25, W5 60, W6 39, W7 40, W8 34, W9 47, W10 45, W11 50, W12 32, W13 28, W14 25, W15 26, W16 22): every right channel equals the prompt's value (biggest items: the biggest), no wrong channel has the right value, judge() right for every key, every board and rope label well formed and equal to its value (no '2.5/100', no rounded boards), every miss line 10 words or fewer. No wrong number anywhere. But the rope does no work on many levels: picks are W16 22/22, W14 17/25, W0 17/25, W9 32/47, W10 30/45, W11 31/50, W7 26/40.",
+      "change": "Make at least half of each of these levels spot ropes where the rope is the model: W16 −0.5 × 4 on a −5..5 rope in halves; W14 −12 ÷ 3 as 3 equal drops to −12; W0 45 hundredths on a 0-1 rope with tenth boards; W9 0.45 × 10 on a 0-5 rope."
+    },
+    "11": {
+      "score": 3,
+      "why": "Credit: How to do it is now built from this rope (his choice red, the right place green) with the teaching for his slip and 'This one:' the worked line (w10 m2, w16 m2). Gaps: (a) wrong teaching: W0 'count' is used both for the tenths spot ropes (0.5 for 3 tenths) and the money item, so after two tenths slips the card says 'Dollars first, then the point, then the cents.' over a 0-1 tenths rope (w0 m3); (b) no TEACH for W8:count, W10:end; (c) in W9/W10 two different mistakes share one slip key ('count', 'point'), so 'the same mistake twice' fires on two different mistakes; (d) grammar a boy sees and hears: 'Steer to 1 tenths.', 'Count 1 tenths from 0', '1 tenths = 0.1.' (W0 #7), 'That is 1 jumps.' (W9 #25, #27), 'That is 1 parts.' (W10 #14).",
+      "change": "Give the W0 tenths 'count' its own slip key and card ('Count the tenths from 0, one mark at a time.'); add W8:count and W10:end cards; split W9/W10 slip keys by what he did; fix '1 tenth', '1 jump', '1 part' (singular when the number is 1)."
+    }
+  },
+  "pairs": {
+    "dec3-W0": {
+      "score": 3,
+      "why": "25 items, all right. dec3's own mistakes are the channels: 0.06 (Chaim wrote hundredths) and 6 (Naftali wrote 6 wholes) on every tenths pick, $2.50 for 2 dollars 5 cents ('5 cents is 05'), $45.00 for 45 cents; 'Count from 0' spot ropes on a 0-1 rope cut in tenths. But: 'Steer to 1 tenths.' (#7, shown and spoken); How to do it on a tenths rope teaches dollars (w0 m3); '$1.45 / There are 0 dollars.' is not a slip a boy makes; hundredths are only picks (on 0-50 or 0-100 ropes where 0.45 and 0.045 sit at 0), never placed on a rope.",
+      "change": "Fix '1 tenth'; split the slip key so the tenths card is about counting tenths; replace $1.45 with $0.54 or $4.50 (a real swap) or a near miss; add hundredths spot ropes (0.45 on a 0-1 rope marked in tenths, 0.07 just past 0)."
+    },
+    "ufr6-W5": {
+      "score": 4,
+      "why": "60 items, all right; unchanged since review 8 (lesson words, 'Change it too', marked ropes with only the two bottoms).",
+      "change": "None needed for 4."
+    },
+    "mfr6-W6": {
+      "score": 4,
+      "why": "39 items, all right; unchanged since review 8 (add-tops-and-bottoms, tops-only, 'half of 8 is 16').",
+      "change": "None needed for 4."
+    },
+    "dfr6-W7": {
+      "score": 4,
+      "why": "40 items, all right; dfr6's decoys (flipped the first, did not divide, one whole only). Still 26 of 40 are picks (asked in reviews 7 and 8).",
+      "change": "Turn half the picks into spot ropes cut in the pieces (4 ÷ 1/3 on a 0-4 rope in thirds)."
+    },
+    "adec5-W8": {
+      "score": 4,
+      "why": "34 items, all right. Review 8 done: the brought-down slip is now a channel (4.3 for 5 − 1.3, '5 is 5.0. Take from the 0s too.'), the trade line is 'Only 2 tenths. Trade 1 whole for 10 tenths.', ends-lined-up (1.50) on every pick, 2.05 slip, carry. Small: 'Take away the wholes again.' is still vague for 4.7; no TEACH card for 'count'.",
+      "change": "Say 'You traded 1 whole. 5 is now 4.' for 4.7; add a W8:count card."
+    },
+    "mdec6-W9": {
+      "score": 3,
+      "why": "47 items, all right, no wrong boards now. mdec6's head-on mistake (one place counted: 4.5 for 1.5 × 0.3) on every two-decimal pick; new spot ropes (3 jumps of 0.4 on a 0-2 rope, 1.5 × 3 on a 3-5 rope) are the model. But 16 picks give both channels one line ('Count the places in both: 1 + 1 = 2.', 'The point goes straight up into the answer.'), both under one slip key; 'That is 1 jumps.' (#25, #27); #22 both channels 'count' with one line; times-10 picks on a 0-500 rope (45 and 0.45 at 0).",
+      "change": "Own line per channel ('4.5 has 1 place. You need 2.', '0.045 has 3 places. You need 2.'; '12 is too big. 4.8 ÷ 4 is about 1.'); '1 jump'; place 0.45 × 10 on a 0-5 rope as a spot rope."
+    },
+    "dec7-W10": {
+      "score": 3,
+      "why": "45 items, all right, no wrong boards. New spot ropes are the model ('0.2 cut in 10 parts. 3 parts is 0.06.') and tenths × whole in tenths; dec7's head-on 0.3 × 0.2 = 0.6 on all ten tenths-times-tenths picks; 'move both points'. But 'That is 1 parts.' (#14); 'how many 0.5s fit?' still (not dec7's words: 'Move both points'); 30 of 45 picks; after the pick 0.21 and 0.021 stack at 0 and the 0 board is behind an arch (w10 p1); no card for the 'end' slip.",
+      "change": "'That is 1 part.'; 'That is times 0.5. Divide: 6 ÷ 0.5 is 60 ÷ 5.'; spot ropes for 3 ÷ 0.5 on a 0-6 rope cut in halves; fix the pile-up."
+    },
+    "fdp7-W11": {
+      "score": 4,
+      "why": "50 items, all right. Review 8 done: no decimal-top boards, no 1/40, compare lines say something ('1/4 = 25%. 0.3 = 30% is more.'), 19 spot ropes put fractions and decimals on the 0-100% rope; fdp7's head-on 0.4 = 4% / 0.4% and 28% = 2.8 on every pick. Small: the 'out of 1000' channels (25/1000, 75/1000) and 4/100 for 40% are not fdp7 slips; '28%. 0.3 = 30% is more.' starts with a bare number.",
+      "change": "Swap the 'out of 1000' and 4/100 channels for fdp7 slips or near misses (40% as 4/10, 25% as 25/10); write '28% is less. 0.3 = 30%.'"
+    },
+    "dec8-W12": {
+      "score": 3,
+      "why": "32 items, all right, bar notation as dec8 writes it; head-on 1/3 = 0.3 (stopped too soon) and the 'glue' slip 0.13; '1/8 is not 1 tenth.' fixed; new spot ropes place 1/3, 2/3, 5/6, 1/6. But those ropes are cut in thirtieths with boards 0.2, 0.35, 0.5, so 0.33 is never shown and 'Just past 0.33' cannot be seen; 7 spot items share one line for both channels ('1 ÷ 5 = 0.2.'); 0.16 for 1/6 is tagged 'glue' but is stopping too soon.",
+      "change": "Cut the repeating ropes in hundredths (0.30-0.40 with 0.33 and 0.34 boards) so 1/3 sits just past 0.33; own lines ('0.1 is 1/10. 1 ÷ 5 = 0.2.'); tag 0.16 as 'stop'."
+    },
+    "int7a-W13": {
+      "score": 4,
+      "why": "28 items, all right; 22 spot ropes on a −10..10 rope with boards −10, 0, 10 only. int7a's mistakes: wrong sign, added the sizes, take away a negative as a take away, and the lesson's own 'What went wrong' (−8 > −3 because 8 > 3) on the compare picks ('Below zero, a bigger size is less.'). Small: the game says 'biggest' and 'farthest to the right'; int7a says 'greatest' and 'furthest right'.",
+      "change": "Say 'Steer to the greatest.' and 'furthest right' as the lesson does."
+    },
+    "int7b-W14": {
+      "score": 4,
+      "why": "25 items, all right; int7b's words ('3 drops of 4', 'Same signs: positive. Different signs: negative.', 'What times 3 is −12?') and its named mistakes (Avrumi kept the minus, Yehuda added) on every pick. 17 of 25 are picks.",
+      "change": "Make the divide items spot ropes too (−12 ÷ 3: three equal drops to −12)."
+    },
+    "rat8a-W15": {
+      "score": 3,
+      "why": "26 items, all right; rat8a's head-on mistakes are channels (added the sizes and kept the minus; 3.5 − (−2) taken as 1.5) and its words ('The 4 is bigger, and it is plus.'). But the fraction ropes are only fourths plus fourths: rat8a teaches −3/4 + 1/2 (make the bottoms the same) and that is never asked; answers stay unsimplified (−2/4, −4/4 as a board) where rat8a writes −1/4 and −1/2.",
+      "change": "Add spot ropes with different bottoms (−3/4 + 1/2, 1/2 + (−3/4) on a −2..2 rope in fourths) and show answers simplified (−1/2, −1)."
+    },
+    "rat8b-W16": {
+      "score": 2,
+      "why": "22 items, all right, but every one is a pick and the lesson's head-on mistake is missing: rat8b meets −0.5 × (−0.4) = −0.2 (two decimals, kept the minus) and teaches 'Sign first. Then count the places' (−1.2 × 0.3 = −0.36) and −4.8 ÷ 0.6 = −8; W16 has only decimal × whole number (one place), no decimal ÷ decimal, no zero factor. Words mix 'Same signs: plus.' with 'Different signs: negative.' (rat8b: 'minus'); lines like '3/4 × −2/1 = −3/2.' lack the brackets the prompts use.",
+      "change": "Add decimal × decimal items with the kept-minus and wrong-places channels (−0.5 × (−0.4): 0.2, −0.2, 2), decimal ÷ decimal (−4.8 ÷ 0.6), make half spot ropes (−5..5 in halves); use 'Different signs: minus.'; write '3/4 × (−2/1)'."
+    }
+  },
+  "focus_checklist": [
+    {
+      "item": "Focus training only in the game half, on a skill the lesson taught.",
+      "kept": true,
+      "why": "W0 and W5-W16 practise only their lessons' skills."
+    },
+    {
+      "item": "Every catch and every skip is a real answer; the look-alikes are the skill's real mistakes.",
+      "kept": false,
+      "why": "No wrong numbers now; head-on mistakes present except rat8b's; W0 $1.45, W11 25/1000 are not real slips."
+    },
+    {
+      "item": "Pressure adjusts every few answers; the skill never moves inside the game; repeated misses lead to 'How to do it'.",
+      "kept": true,
+      "why": "Working (w13phone m1 'Show me how'); but the W0 tenths card is the money card."
+    },
+    {
+      "item": "Session about 15 to 20 minutes and ends on its own.",
+      "kept": true,
+      "why": "Unchanged."
+    },
+    {
+      "item": "Steering and speed can be turned off.",
+      "kept": true,
+      "why": "Calm water."
+    },
+    {
+      "item": "No ADHD or health words anywhere.",
+      "kept": true,
+      "why": "None found."
+    },
+    {
+      "item": "Measure what matters: right answers and which look-alikes caught him.",
+      "kept": false,
+      "why": "Slips still only in localStorage."
+    }
+  ],
+  "wrong_answers": [
+    "No wrong number: all 473 items of W0 and W5-W16 checked by scratchpad r9/check.js (prompt worked out exactly, including below zero, money, percents and repeating bars; right board equals it; no wrong board equals it; judge() right for every key; every rope board's label equals its value).",
+    "Review 8's wrong rope boards (fit() rounding) are gone: 0 rope boards wrong, 0 malformed boards.",
+    "Every miss line is 10 words or fewer.",
+    "Same line for both wrong channels in 24 items (W9 17, W12 7).",
+    "Grammar: 'Steer to 1 tenths.', 'Count 1 tenths from 0: 0.1.', '1 tenths = 0.1.' (W0 #7), 'That is 1 jumps.' (W9 #25, #27), 'That is 1 parts.' (W10 #14).",
+    "Wrong teaching card: W0 'count' slip on a tenths rope opens the money card (w0 m3).",
+    "Check after the minus-on-one-line fix: in rev10 w16 m2 the How to do it line breaks '= −' / '3.6'; make sure the card's rule line keeps −3.6 together too."
+  ],
+  "words": [
+    "Plain and in the lessons' words: 'Count 3 tenths from 0: 0.3.', '5 cents is 05 after the point.', 'Only 2 tenths. Trade 1 whole for 10 tenths.', '0.2 cut in 10 parts. 3 parts is 0.06.', 'Below zero, a bigger size is less.', '3 drops of 4: −12.', 'Take away (−5) means add 5.'",
+    "Not the lesson's word: 'biggest' (int7a: 'greatest'), 'Different signs: negative' in W16 (rat8b: 'minus'), 'how many 0.5s fit?' (dec7: 'move both points').",
+    "Not plain: '28%. 0.3 = 30% is more.', 'Take away the wholes again.', 'There are 0 dollars.' for $1.45.",
+    "Screens say 'you'; money from the stage only, marked 'preview'."
+  ],
+  "screens_looked_at": [
+    "1366x768 rev11 w0 g0: 'Steer to 9 tenths.', 0-1 rope with 0, 0.5, 1 boards, three arches.",
+    "1366x768 rev11 w0 m1: miss on 0.4 for 2 tenths, 'Count 2 tenths from 0: 0.2.', boards above arches.",
+    "1366x768 rev11 w0 m3: How to do it for 3 tenths after two 'count' slips: 'Dollars first, then the point, then the cents.' (wrong card).",
+    "390x844 rev11 w9phone p1: 0.4 × 4 spot rope 0-2, boards clear.",
+    "1366x768 rev11 w10 p1: 0.7 × 0.3 revealed on 0-5: 0.21 and 0.021 stacked at 0, the 0 board behind an arch.",
+    "1366x768 rev11 w10 m2: How to do it from this rope with 'This one: 7 × 3 = 21. 2 places: 0.21.'",
+    "390x844 rev11 w12phone p2: review rope 'Steer to 0.2.', boards stacked but readable.",
+    "390x844 rev10 w13phone m1: −1 + (−6), miss on 5 'Same signs: add the sizes.', 'Show me how'; old crowded boards (since fixed to ends and 0); river and pines, not a sea.",
+    "1366x768 rev10 w15 g2: review 3/10 on the 0-100% rope.",
+    "1366x768 rev10 w16 m2: How to do it 1.2 × (−3), rule line breaks '−' from '3.6'.",
+    "Code read: bank.js (all items by checker), help.js STEPS/TEACH, game.js moods/cargo/boss/howTo, world.js moods; lessons dec3, int7a, int7b, rat8a, rat8b (skill line, words, named mistakes); W5-W12 lessons via review 8."
+  ]
+}

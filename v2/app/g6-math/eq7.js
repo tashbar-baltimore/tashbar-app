@@ -89,7 +89,7 @@
       why: '15 − 7 = <b>8</b>. Check: 8 + 7 = 15. Avrumi added the 7. Binyamin did nothing to it.', pay: 'Yehuda undid the + 7!' }, 'learn', PV.go);
   } });
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['What undoes it?', true]; PV.ask(sc, I.undo(), 'learn', PV.go); } });
-  S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Put each one back in.', true]; PV.ask(sc, I.chk(), 'learn', PV.go); } });
+  S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Swap n for each number. Work it out. Does it match?', true]; PV.ask(sc, I.chk(), 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
   /* five mystery prices: pick the equation, then solve it on the bar */
   var MY = [
