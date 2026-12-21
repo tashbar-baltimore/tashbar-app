@@ -21,7 +21,7 @@ export function makeDemo(app) {
   const GAMES = {yard:"The Builders' Yard", 'sky-bridges':'The Sky Bridges', snowline:'Snowline', 'case-files':'The Case Files', bakery:'The Bakery', market:'Market Street'};
   const SUBJ = {math:'MATH', 'word study and spelling':'WORDS', grammar:'GRAMMAR', 'reading comprehension':'READING'};
   const classes = [{id:'c1', name:'5th grade Math', teacher:'Preview Rebbe'}, {id:'c2', name:'5th grade Reading', teacher:'Preview Rebbe'}];
-  const used = ['7777', '5555', '2222', '1111', '6666', '3333', '4444'], boys = [], log = [];
+  const used = ['7777', '5555', '2222', '1111', '6666', '3333', '4444'], boys = [], log = [], gave = [], opened = new Set();   /* gave: Give Work's 2.0 lessons; opened: boy|lesson he opened */
   const who = () => { const a = app.adult; return a ? {kind:a.kind, name:a.name, id: a.kind === 'parent' ? 'PP1' : 'PS1'} : null; };
   const mine = (w, b) => w && (w.kind === 'staff' || b.parent === w.id);
   const card = async (b, withLog) => { const L = await lad();
@@ -62,11 +62,31 @@ export function makeDemo(app) {
     v2bClasses: async () => ({classes}),
     v2bAddToClass: async (t, id, cid) => { const b = boys.find(x => x.id === id), c = classes.find(x => x.id === cid); if (!c) throw new Error('Pick one of your classes.');
      if (!b.classes.some(x => x.id === cid)) b.classes.push({...c, by:(who() || {}).name}); return {ok:true, boy: await card(b, true)}; },
-    v2bMyDay: async kid => { const b = boys.find(x => x.id === (kid && kid.sid)), L = await lad(); if (!b) throw new Error('Please sign in with your code.');
-     return {name:b.first + ' ' + b.li + '.', first:b.first, grade:b.grade, subjects: await Promise.all(L.map(async S => { const n = await next(b, S), o = {key:S.key, subject:S.name, level:words(S, b.levels[S.key])};
-      if (n.l) { o.lesson = {id:n.l.id, title:n.l.title, page:n.l.page}; if (n.l.game) o.game = {id:n.l.game, name:GAMES[n.l.game] || n.l.game, rung:n.l.rung}; } else { o.note = n.note; if (n.off) o.off = true; } return o; }))}; },
+    v2bMyDay: async kid => { const b = boys.find(x => x.id === (kid && kid.sid)), L = await lad(), A = await appr(); if (!b) throw new Error('Please sign in with your code.');
+     return {name:b.first + ' ' + b.li + '.', first:b.first, grade:b.grade, subjects: await Promise.all(L.map(async S => { let n = await next(b, S); const o = {key:S.key, subject:S.name, level:words(S, b.levels[S.key])};
+      const g = gave.filter(x => x.boy === b.id && x.on && !x.done).sort((p, q) => p.due < q.due ? -1 : 1).map(x => [x, A.find(l => l.id === x.lesson)]).find(([, l]) => l && SUBJ[String(l.subject).toLowerCase()] === S.key);
+      if (g) n = {l:g[1], given:{by:g[0].by, due:g[0].due}};   /* Give Work: a given lesson comes first on its subject (src/V2Give.js) */
+      if (n.l) { o.lesson = {id:n.l.id, title:n.l.title, page:n.l.page}; if (n.given) o.given = n.given; if (n.l.game) o.game = {id:n.l.game, name:GAMES[n.l.game] || n.l.game, rung:n.l.rung}; } else { o.note = n.note; if (n.off) o.off = true; } return o; }))}; },
+    /* GIVE WORK GIVES 2.0 LESSONS (HoS 2026-12-20 decision 5; server src/V2Give.js; board line LIVE-GIVE). Same rules: staff only, approved lessons, 2.0 boys, not twice. */
+    v2bGiveSetup: async () => { const w = who(); if (!w || w.kind !== 'staff') throw new Error('Only a teacher can do that.'); await seed; const L = await lad(), A = await appr();
+     const cls = classes.map(c => ({id:c.id, name:c.name, sids: boys.filter(b => b.classes.some(x => x.id === c.id)).map(b => b.id)})).filter(c => c.sids.length);
+     return {by:w.name, boys: boys.map(b => ({id:b.id, name:b.first + ' ' + b.li + '.', grade:b.grade, gradeName:gw(b.grade)})).sort((a, b) => a.name.localeCompare(b.name)), classes:cls,
+      lessons: A.map(l => { const S = L.find(x => x.key === SUBJ[String(l.subject).toLowerCase()]); return {id:l.id, title:l.title, subject:S ? S.key : '', subjectName:S ? S.name : String(l.subject), level:S ? words(S, '/' + l.page) : ''}; })}; },
+    v2bGive: async (t, f) => { const w = who(); if (!w || w.kind !== 'staff') throw new Error('Only a teacher can do that.'); f = f || {}; const A = await appr();
+     if (!(f.boys || []).length) throw new Error('Pick at least one student.'); if (!(f.lessons || []).length) throw new Error('Pick at least one lesson.'); if (!/^\d{4}-\d{2}-\d{2}$/.test(f.due || '')) throw new Error('Pick the day it is due.');
+     let n = 0, already = 0, fin = 0;
+     f.boys.forEach(bid => { const b = boys.find(x => x.id === bid); if (!b) throw new Error('That student is not signed up for 2.0.'); f.lessons.forEach(lid => { if (!A.some(l => l.id === lid)) throw new Error('That lesson is not ready in 2.0 yet.');
+      if (gave.some(x => x.boy === bid && x.lesson === lid && x.on && !x.done)) already++; else if (b.done.includes(lid)) fin++; else { gave.push({id:'G' + (gave.length + 1), boy:bid, lesson:lid, due:f.due, by:w.name, at:Date.now(), on:true, done:0}); n++; } }); });
+     let msg = n === 0 ? 'Nothing new to give.' : n === 1 ? 'Given: 1 lesson.' : 'Given: ' + n + ' lessons.'; if (already) msg += ' ' + already + (already === 1 ? ' was' : ' were') + ' already given.'; if (fin) msg += ' ' + fin + (fin === 1 ? ' was' : ' were') + ' already finished.';
+     return {ok:true, given:n, already, done:fin, msg}; },
+    v2bGiven: async (t, f) => { const w = who(); if (!w || w.kind !== 'staff') throw new Error('Only a teacher can do that.'); const A = await appr(), only = f && f.boy;
+     return {list: gave.filter(x => x.on && (!only || x.boy === only)).map(x => { const b = boys.find(y => y.id === x.boy), l = A.find(y => y.id === x.lesson) || {};
+      return {id:x.id, boy:x.boy, name:b.first + ' ' + b.li + '.', lesson:x.lesson, title:l.title || x.lesson, due:x.due, by:x.by, at:x.at, state: x.done ? 'done' : opened.has(x.boy + '|' + x.lesson) ? 'started' : 'given', doneAt:x.done}; }).sort((a, b) => b.at - a.at)}; },
+    v2bDemoOpened: async (kid, id) => { if (kid && kid.sid) opened.add(kid.sid + '|' + id); return {ok:true}; },
+    v2bUngive: async (t, ids) => { let n = 0; gave.forEach(x => { if ([].concat(ids).includes(x.id) && x.on && !x.done) { x.on = false; n++; } }); return {ok:true, taken:n, msg: n === 1 ? 'Taken back.' : n ? n + ' taken back.' : 'Nothing to take back.'}; },
     v2bFinished: async (kid, id) => { const b = boys.find(x => x.id === (kid && kid.sid)), L = await lad(), A = await appr(), l = A.find(x => x.id === id); if (!b || !l) throw new Error('That lesson is not in 2.0.');
-     const S = L.find(x => x.key === SUBJ[String(l.subject).toLowerCase()]), n = await next(b, S); if (!n.l || n.l.id !== id) return {ok:true, moved:false};
+     const S = L.find(x => x.key === SUBJ[String(l.subject).toLowerCase()]), n = await next(b, S), mine = gave.filter(x => x.boy === b.id && x.lesson === id && x.on && !x.done); mine.forEach(x => { x.done = Date.now(); });
+     if (!n.l || n.l.id !== id) { if (mine.length) { if (!b.done.includes(id)) b.done.push(id); log.push({id:b.id, at:Date.now(), subject:S.key, from:words(S, b.levels[S.key]), to:words(S, b.levels[S.key]), why:'finished ' + l.title + ' (given)', by:b.first + ' ' + b.li + '.', byKind:'kid2'}); } return {ok:true, moved:false, given:mine.length > 0}; }
      const from = b.levels[S.key], to = (S.rungs[n.j + 1] || S.rungs[n.j]).k; b.done.push(id); b.levels[S.key] = to;
      log.push({id:b.id, at:Date.now(), subject:S.key, from:words(S, from), to:words(S, to), why:'finished ' + l.title, by:b.first + ' ' + b.li + '.', byKind:'kid2'}); return {ok:true, moved:true, level:words(S, to)}; }}};
  })();
