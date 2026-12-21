@@ -25,7 +25,8 @@ Session: session_019CjfB7V7iMvuKUk3MgxuAE, lock `claude/claim-math-finish-L-23`,
 - Sky Bridges E1: I changed it, then reverted it the same day. MATH-FINISH-PROMPT says The Sky Bridges "stays as it is (done). No new work on it beyond keeping its tests green."
 
 ## Next step (exact)
-1. Grade 3, Sky Bridges units first: g3-math times1-5, div1-4, sq1, pat1, unit3, per3, meas3a, time3. Start with g3 times1: read it, and its test entry in v2/tests (find which robot plays g3-math). Rebuild it in the 1b shape on one world for the unit, order the unit's art kit, then run the checks and a fresh review.
+1. DECIDED (2026-12-21): the Grade 3 times-and-divide unit (times1-5, div1-4, sq1) uses Tzvi Hirsch's bakery tray, reusing L-45's kit order L45-BAKE (g4-bake-sheet-top, g4-bake-roll-top, g4-bake-box-top), so no new order is needed. Grade 3 and Grade 4 boys see it a year apart, and catalog rule (a) says to reuse. Stand-ins until then: bake-counter-wide, kabc-pic-bun and px-bun, with a helper tray panel (L-45's pattern in v2/app/g4-math/fact12.js). Plan: one shared file, v2/app/g3-math/tray3.js, holds the tray and the acts (times: put r rows of c; div: rows of c until n; share: n into k boxes; fix), used by all 10 lessons.
+2. Grade 3, Sky Bridges units first: g3-math times1-5, div1-4, sq1, pat1, unit3, per3, meas3a, time3. Start with g3 times1: read it, and its test entry in v2/tests (find which robot plays g3-math). Rebuild it in the 1b shape on one world for the unit, order the unit's art kit, then run the checks and a fresh review.
 2. Optional (round 3, num1): show the number in the picture on the "which is even" screens.
 3. Then Grade 3, Sky Bridges units first: times1-5, div1-4, sq1, pat1, unit3, per3, meas3a, time3. Then the yard, bakery and market units.
 
