@@ -195,7 +195,14 @@
         why: 'One part: <b>' + a.join(', ') + '</b>. Two parts: <b>' + b.join(', ') + '</b>.', short: 'One or two parts', ansText: a.join(', ') + ' | ' + b.join(', ') }); };
     var buildE = function (w) { w = w || pick(Object.keys(ENDS)); var e = ENDS[w];
       var ob = pick(Object.keys(ENDS).filter(function (x) { return x !== w && ENDS[x][0] !== e[0]; }));   /* never s for a doing picture: he kicks would fit it too */
-      return chunkSpell(w, e, [BASE1[w] ? 'ing' : 'ed', ENDS[ob][0]], 'Look at the picture. Build the word.'); };
+      var ob2 = pick(Object.keys(ENDS).filter(function (x) { return x !== w && x !== ob && ENDS[x][0] !== e[0] && ENDS[x][0] !== ENDS[ob][0]; }));   /* review L1-2: no ed tile on a doing picture (jumped is a real word too) */
+      return chunkSpell(w, e, [BASE1[w] ? 'ing' : ENDS[ob2][0], ENDS[ob][0]], 'Look at the picture. Build the word.'); };
+    /* read -ed and -ing: each word goes on the sentence it fits (now, or done) */
+    var nowDone = function () { var two = shuffle(ED).slice(0, 2), cs = [];
+      two.forEach(function (e) { cs.push([e[1] + 'ing', 0]); cs.push([e[0], 1]); }); cs = shuffle(cs);
+      var lab = function (t) { return '<b class="krsent" style="font-size:clamp(16px,2.2vw,26px)">' + t + '</b>'; };
+      return on({ kind: 'sort', say: 'Read each word. Put it on its sentence.', bins: [lab('Now I am ___.'), lab('Yesterday I ___.')], cards: cs.map(function (c) { return ['<b class="krwd">' + c[0] + '</b>', c[1]]; }),
+        why: 'ing: now. ed: it is done. ' + two.map(function (e) { return '<b>' + e[1] + 'ing</b>, <b>' + e[0] + '</b>'; }).join('. ') + '.', short: 'ing or ed', ansText: cs.map(function (c) { return c[0] + ':' + c[1]; }).join(' ') }); };
     var readE = function () { var pl = pick(Object.keys(BASE1)), ing = pick(Object.keys(ENDS).filter(function (w) { return !BASE1[w]; })), ws = shuffle([BASE1[pl], pl, ing]);
       return on({ kind: 'sort', say: 'Read each word. Put its picture on it.', bins: ws.map(wd), cards: shuffle(ws.map(function (w, i) { return [card(w), i]; })),
         why: '<b>' + BASE1[pl] + '</b> is one. <b>' + pl + '</b>: s means more than one. <b>' + ing + '</b>: he is doing it now.', short: 'Read ' + ws.join(', '), ansText: ws.join(', ') }); };
@@ -327,8 +334,8 @@
       nameact: function (k) { return [nameAct, nameAct, sentOrder, nameAct, readPic, nameAct][k](); },
       digraph: function (k) { return [digSort, readPic, digSort, readPic, digSort, readPic][k](); },
       story: function (k) { return [storyPic, storyOrder, storyPic, read, storyOrder, storyPic][k](); },
-      parts: function (k) { return [joinW, readP, partsCount, joinW, readP, joinW][k](); },
-      ends: function (k) { return [buildE, readE, sOrIng, edSpell, readE, buildE][k](); },
+      parts: function (k) { return [function () { return joinW(pick(REALP)); }, readP, partsCount, joinW, readP, joinW][k](); },
+      ends: function (k) { return [buildE, readE, sOrIng, edSpell, nowDone, buildE][k](); },
       blend: function (k) { return [read, build, read, build, read, build][k](); },
       boxes: function (k) { return [count, build, count, read, count, build][k](); },
       review: function (k) { var ks = C.known.filter(ok2); return [read(), build(), hearSort(pick(ks)), read(), letterSort(pick(ks)), build()][k]; }
