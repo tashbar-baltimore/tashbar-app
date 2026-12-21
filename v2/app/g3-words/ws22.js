@@ -101,7 +101,7 @@ WSU({
 },
 "groups": [
 {
-"bin": "un- (not)",
+"bin": "un- (the other way)",
 "tap": "un",
 "tapSay": "Tap the words that start with un.",
 "blank": "^un",

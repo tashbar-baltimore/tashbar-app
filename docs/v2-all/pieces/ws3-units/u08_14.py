@@ -237,7 +237,7 @@ U[13] = dict(
  teach=[
   {'label': 'aw', 'title': '<em>hawk</em>.', 'parts': ['h', 'aw', 'k'], 'notes': ['h.', 'aw.', 'k.'], 'end': 'aw before k, n, l: hawk, lawn, crawl.'},
   {'label': 'au', 'title': 'Now <em>launch</em>.', 'parts': ['l', 'au', 'nch'], 'notes': ['l.', 'au in the middle.', 'n, ch.'], 'end': 'au in the middle: author, fault.'},
-  {'label': 'al', 'title': 'Now <em>salt</em>.', 'parts': ['s', 'al', 't'], 'notes': ['s.', 'a before l says this sound.', 't.'], 'end': 'a before l: tall, salt, bald.'}],
+  {'label': 'al', 'title': 'Now <em>salt</em>.', 'parts': ['s', 'al', 't'], 'notes': ['s.', 'al sounds like aw.', 't.'], 'end': 'a before l: tall, salt, bald.'}],
  who={'kind': 'who', 'say': 'How do you spell "author"? Who\'s right?', 'show': '<p class="spsent">The ___ wrote this book.</p>',
   'opts': [dict(pose('dovid', 'think'), say='author'), dict(pose('chaim', 'think'), say='awthor')], 'c': 'other', 'right': 0,
   'why': 'Author has <b>au</b> in the middle.', 'pay': 'Dovid wrote au!', 'hint': 'Which one is in the middle?'},
@@ -264,7 +264,7 @@ U[14] = dict(
  SENT={'cups': 'I drank two ___ of hot tea.', 'hats': 'We wear black ___ on our heads.', 'boxes': 'The shoes came in ___.', 'foxes': 'Two ___ ran by.',
   'dishes': 'We wash the ___ after supper.', 'wishes': 'He blew the candles and made ___.', 'benches': 'Sit on the ___.', 'lunches': 'Ima packed our ___ for school.',
   'glasses': 'Zaidy wears ___ to read.', 'classes': 'Our ___ went on a trip.'},
- CLUE={'benches': 'long seats in the park', 'lunches': 'more than one midday meal', 'glasses': 'more than one cup made of glass', 'foxes': 'more than one fox', 'classes': 'more than one group of boys in school'},
+ CLUE={'benches': 'long seats in the park', 'lunches': 'more than one midday meal', 'glasses': 'what you wear to see better', 'foxes': 'more than one fox', 'classes': 'more than one group of boys in school'},
  RHY=[['fishes', ['dishes', 'wishes'], ['cups', 'boxes']], ['bats', ['hats', 'cats'], ['glasses', 'benches']], ['munches', ['lunches', 'bunches'], ['foxes', 'classes']]],
  warm=[['salt', 'Add salt.'], ['lawn', 'The lawn is green.']],
  review=[['stamp', 'Put on a stamp.'], ['trunk', 'The trunk is thick.']],

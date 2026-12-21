@@ -86,7 +86,7 @@
       why: la + ' = ' + F(big) + ' ' + x[7] + '. So <b>' + L1 + ' ' + sg[gn] + ' ' + L2 + '</b>.' };
     it.draw = function (sc, head, finish, quiet) { var stage = 0;
       PV.show(sc, head + STAGE.say(it.say) + '<div class="runline" id="rl"></div><p class="hline" id="u5q" style="font-size:24px;font-weight:800" hidden>' + full(u, a, 0) + ' = how many ' + x[3] + '?</p><div id="u5p" hidden></div>' +
-        '<div id="u5g" hidden style="text-align:center"><p class="hline" style="font-size:24px;font-weight:800">' + L1 + ' &nbsp;?&nbsp; ' + L2 + '</p>' +
+        '<div id="u5g" hidden style="text-align:center"><p class="hline">Tap the sign.</p><p class="hline" style="font-size:24px;font-weight:800">' + L1 + ' &nbsp;?&nbsp; ' + L2 + '</p>' +
         ['<', '=', '>'].map(function (k) { return '<button class="trade" data-u5g="' + k + '" style="font-size:30px;padding:8px 26px;margin:0 6px">' + sg[k] + '</button>'; }).join('') + '</div>');
       var sum = function (st) { return 'Compare with ' + lb; };
       PV.pad($('#u5p'), function (val, el) { if (val !== big) { it.res = la + ' is ' + F(big) + ' ' + x[3] + ', not ' + F(val) + '.'; finish(false, val, el, it.why); return; }
@@ -108,7 +108,7 @@
       var s = k === 0 ? big : k === 1 ? big + d : big - d; if (u === 'ft' && k) s = a * 10 + R(1, 9);   /* near 10 × a: the "10 inches in a foot" trap (4 ft or 45 in) */
       if (u === 'kg' && a === 3 && s === 2800) s = 2900; if (u === 'ft' && a === 4 && s === 45) s = 46; return cmp(u, a, s, !!R(0, 1)); },
     dovid: function () { var a, b, t = 0; do { a = R(2, 4); b = R(2, 9); } while (('ft' + a + b === last || (a === 2 && b === 5) || (a === 3 && b === 7) || (a === 3 && b === 4)) && ++t < 50); last = 'ft' + a + b;
-      return act('ft', a, b, { say: 'Dovid: ' + a + ' feet ' + b + ' inches = ' + a + b + ' inches. How many inches?', short: two('ft', a, b),
+      return act('ft', a, b, { say: 'Dovid: ' + a + ' feet ' + b + ' inches = ' + a + b + ' inches. That is wrong. How many inches is it really?', short: two('ft', a, b),
       why: 'A foot is 12 inches, not 10. ' + a + ' × 12 = ' + a * 12 + '. ' + a * 12 + ' + ' + b + ' = <b>' + (a * 12 + b) + '</b> inches.' }); }
   };
   var LEVELS = [
@@ -144,11 +144,15 @@
       { u: 'ft', a: 2, b: 5, open: 2, added: true, sum: '2 ft 5 in = 29 in', line: '<b>29 inches</b>. Not 25! A foot is 12 inches.' }]);
   } });
   S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Open 1 foot. Open all. Then add.', false]; PV.ask(sc, act('ft', 3, 7, { guide: true }), 'learn', PV.go); } });
-  S.push({ id: 'teach2', sec: 'learn', label: 'Watch me: hours', run: function (sc) {
+  S.push({ id: 'teach2', sec: 'learn', label: 'Watch me: more units', run: function (sc) {
     demo(sc, 'Watch me: <em>2 hr 15 min</em>. How many minutes?', [
-      { u: 'hr', a: 2, b: 15, open: 1, line: '1 hour is 60 minutes. (1 minute is 60 seconds.)' },
+      { u: 'hr', a: 2, b: 15, open: 1, line: '1 hour is 60 minutes.' },
       { u: 'hr', a: 2, b: 15, open: 2, line: '2 × 60 = 120 minutes.' },
-      { u: 'hr', a: 2, b: 15, open: 2, added: true, sum: '2 hr 15 min = 135 min', line: '120 + 15 = <b>135 minutes</b>.' }]);
+      { u: 'hr', a: 2, b: 15, open: 2, added: true, sum: '2 hr 15 min = 135 min', line: '120 + 15 = <b>135 minutes</b>.' },
+      { u: 'min', a: 1, b: 0, open: 1, line: 'More big units: 1 minute is 60 seconds.' },
+      { u: 'lb', a: 1, b: 0, open: 1, line: '1 pound is 16 ounces.' },
+      { u: 'L', a: 1, b: 0, open: 1, line: '1 liter is 1,000 milliliters.' },
+      { u: 'kg', a: 1, b: 0, open: 1, line: '1 kilogram is 1,000 grams.' }]);
   } });
   S.push({ id: 'we2', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['1 meter is 100 centimeters. Multiply, then add.', false]; PV.ask(sc, act('m', 4, 30, { guide: true }), 'learn', PV.go); } });
   S.push({ id: 'teach3', sec: 'learn', label: 'Watch me: which is more?', run: function (sc) {

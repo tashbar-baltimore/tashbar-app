@@ -354,8 +354,8 @@
       PV.show(sc, STAGE.say('Now your <em>spelling test</em>. No hints.') + '<p style="font-size:22px">6 questions. Get 5 right to pass. Tap 🔊 to hear again.</p>');
       PV.next('Start', function () { PV.check(sc, checkSet, function (st) { stars = st; PV.go(); }); });
     } });
-    S.push({ id: 'done', sec: 'done', label: 'Done', run: function (sc) {
-      PV.show(sc, STAGE.say(C.done.say) + '<div class="donepic"><img src="' + C.done.pic + '" alt="' + C.done.alt + '"><div>' + STAGE.finish(stars) + '</div></div>' + (LEAN ? '' :
+    S.push({ id: 'done', sec: 'done', label: 'Done', run: function (sc) {   /* with a scene, Done shows the scene he grew, every piece in place (WS3 review r1: "something he made", LESSON-STAGE.md 11) */
+      PV.show(sc, STAGE.say(C.done.say) + '<div class="donepic">' + (SCN && SCN.grows ? '<div class="pv-scene solo donesc"><img class="pv-scene-bg" src="' + SCN.pic + '" alt="' + (SCN.alt || C.done.alt) + '"><div class="pv-grow" aria-hidden="true">' + PV.growHtml() + '</div></div>' : '<img src="' + C.done.pic + '" alt="' + C.done.alt + '">') + '<div>' + STAGE.finish(stars) + '</div></div>' + (LEAN ? '' :
         '<p style="font-size:20px;text-align:center;margin:0 0 8px"><b>The words you fixed in ' + C.par.who + '\'s note</b></p><div class="product">' +
         PV.log.product.map(function (o) { return '<div class="slip"><s>' + o.from + '</s><b>' + o.to + '</b></div>'; }).join('') + '</div>') +
         (LEAN ? '' : '<div class="home">🏠 <b>At home:</b> ' + C.done.home + '</div>'));

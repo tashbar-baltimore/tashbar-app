@@ -113,7 +113,7 @@ U[19] = dict(
  teach=[
   {'label': 'ed', 'title': '<em>carry</em> + ed.', 'parts': ['carr', 'ied'], 'notes': ['carry: r before y. y goes. carr.', 'Put i, then ed.'], 'end': 'carried.'},
   {'label': 'er', 'title': 'Now <em>happy</em> + er.', 'parts': ['happ', 'ier'], 'notes': ['happy: p before y. y goes. happ.', 'Put i, then er.'], 'end': 'happier.'},
-  {'label': 'ing', 'title': 'But <em>carry</em> + ing.', 'parts': ['carry', 'ing'], 'notes': ['carry.', 'ing: keep the y! No i next to i.'], 'end': 'carrying keeps the y.'}],
+  {'label': 'ing', 'title': 'But <em>carry</em> + ing.', 'parts': ['carry', 'ing'], 'notes': ['carry.', 'ing has an i. So keep the y.'], 'end': 'carrying keeps the y.'}],
  who={'kind': 'who', 'say': 'How do you spell "studying"? Who\'s right?', 'show': '<p class="spsent">I am ___ my words.</p>',
   'opts': [dict(pose('avi', 'think'), say='studiing'), dict(pose('dovid', 'think'), say='studying')], 'c': 'studing', 'right': 1,
   'why': 'Before ing, keep the y: study + ing.', 'pay': 'Dovid kept the y!', 'hint': 'Which ending is it?'},

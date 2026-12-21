@@ -271,7 +271,7 @@ WSU({
 ],
 "notes": [
 "carry.",
-"ing: keep the y! No i next to i."
+"ing has an i. So keep the y."
 ],
 "end": "carrying keeps the y."
 }
