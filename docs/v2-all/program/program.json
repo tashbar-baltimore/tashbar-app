@@ -206,28 +206,124 @@
       "builds_on": "WS.GK.R19"
      },
      {
-      "skill": "u, r, h, b, f, l (ff ll ss)",
-      "lesson": "",
-      "status": "planned (K-R21..R26; lesson maker k-read/kr-unit.js, game half K ABC Unit 5)",
+      "skill": "The sound u",
+      "lesson": "/k-read/r21.html",
+      "ican": "I can find the letter for the start of umbrella.",
+      "status": "built (seat WS1)",
       "source": "Kindergarten reading ladder (docs/v2-all/K1-MOVE.md 2.3, K ABC year map v2/curriculum/k-abc/MAP.md); lesson maker v2/app/k-read/kr-unit.js (seat WS1)",
-      "code": "WS.GK.R21-R26",
-      "game": "K ABC"
+      "code": "WS.GK.R21",
+      "game": "K ABC",
+      "builds_on": "WS.GK.R20"
      },
      {
-      "skill": "j, v, w, x, y, z, zz, qu",
-      "lesson": "",
-      "status": "planned (K-R27..R31; lesson maker k-read/kr-unit.js, game half K ABC Unit 6)",
+      "skill": "The sound r",
+      "lesson": "/k-read/r22.html",
+      "ican": "I can find the letter for the start of rabbit.",
+      "status": "built (seat WS1)",
       "source": "Kindergarten reading ladder (docs/v2-all/K1-MOVE.md 2.3, K ABC year map v2/curriculum/k-abc/MAP.md); lesson maker v2/app/k-read/kr-unit.js (seat WS1)",
-      "code": "WS.GK.R27-R31",
-      "game": "K ABC"
+      "code": "WS.GK.R22",
+      "game": "K ABC",
+      "builds_on": "WS.GK.R21"
      },
      {
-      "skill": "Review B",
-      "lesson": "",
-      "status": "planned (K-R32; lesson maker k-read/kr-unit.js, game half Review B)",
+      "skill": "The sound h",
+      "lesson": "/k-read/r23.html",
+      "ican": "I can find the letter for the start of hen.",
+      "status": "built (seat WS1)",
+      "source": "Kindergarten reading ladder (docs/v2-all/K1-MOVE.md 2.3, K ABC year map v2/curriculum/k-abc/MAP.md); lesson maker v2/app/k-read/kr-unit.js (seat WS1)",
+      "code": "WS.GK.R23",
+      "game": "K ABC",
+      "builds_on": "WS.GK.R22"
+     },
+     {
+      "skill": "The sound b",
+      "lesson": "/k-read/r24.html",
+      "ican": "I can find the letter for the start of bee.",
+      "status": "built (seat WS1)",
+      "source": "Kindergarten reading ladder (docs/v2-all/K1-MOVE.md 2.3, K ABC year map v2/curriculum/k-abc/MAP.md); lesson maker v2/app/k-read/kr-unit.js (seat WS1)",
+      "code": "WS.GK.R24",
+      "game": "K ABC",
+      "builds_on": "WS.GK.R23"
+     },
+     {
+      "skill": "The sound f",
+      "lesson": "/k-read/r25.html",
+      "ican": "I can find the letter for the start of fish.",
+      "status": "built (seat WS1)",
+      "source": "Kindergarten reading ladder (docs/v2-all/K1-MOVE.md 2.3, K ABC year map v2/curriculum/k-abc/MAP.md); lesson maker v2/app/k-read/kr-unit.js (seat WS1)",
+      "code": "WS.GK.R25",
+      "game": "K ABC",
+      "builds_on": "WS.GK.R24"
+     },
+     {
+      "skill": "The sound l",
+      "lesson": "/k-read/r26.html",
+      "ican": "I can find the letter for the start of lock.",
+      "status": "built (seat WS1)",
+      "source": "Kindergarten reading ladder (docs/v2-all/K1-MOVE.md 2.3, K ABC year map v2/curriculum/k-abc/MAP.md); lesson maker v2/app/k-read/kr-unit.js (seat WS1)",
+      "code": "WS.GK.R26",
+      "game": "K ABC",
+      "builds_on": "WS.GK.R25"
+     },
+     {
+      "skill": "The sound j",
+      "lesson": "/k-read/r27.html",
+      "ican": "I can find the letter for the start of jar.",
+      "status": "built (seat WS1)",
+      "source": "Kindergarten reading ladder (docs/v2-all/K1-MOVE.md 2.3, K ABC year map v2/curriculum/k-abc/MAP.md); lesson maker v2/app/k-read/kr-unit.js (seat WS1)",
+      "code": "WS.GK.R27",
+      "game": "K ABC",
+      "builds_on": "WS.GK.R26"
+     },
+     {
+      "skill": "The sound v",
+      "lesson": "/k-read/r28.html",
+      "ican": "I can find the letter for the start of van.",
+      "status": "built (seat WS1)",
+      "source": "Kindergarten reading ladder (docs/v2-all/K1-MOVE.md 2.3, K ABC year map v2/curriculum/k-abc/MAP.md); lesson maker v2/app/k-read/kr-unit.js (seat WS1)",
+      "code": "WS.GK.R28",
+      "game": "K ABC",
+      "builds_on": "WS.GK.R27"
+     },
+     {
+      "skill": "The sound w",
+      "lesson": "/k-read/r29.html",
+      "ican": "I can find the letter for the start of web.",
+      "status": "built (seat WS1)",
+      "source": "Kindergarten reading ladder (docs/v2-all/K1-MOVE.md 2.3, K ABC year map v2/curriculum/k-abc/MAP.md); lesson maker v2/app/k-read/kr-unit.js (seat WS1)",
+      "code": "WS.GK.R29",
+      "game": "K ABC",
+      "builds_on": "WS.GK.R28"
+     },
+     {
+      "skill": "The sound y",
+      "lesson": "/k-read/r30.html",
+      "ican": "I can find the letter for the start of yarn.",
+      "status": "built (seat WS1)",
+      "source": "Kindergarten reading ladder (docs/v2-all/K1-MOVE.md 2.3, K ABC year map v2/curriculum/k-abc/MAP.md); lesson maker v2/app/k-read/kr-unit.js (seat WS1)",
+      "code": "WS.GK.R30",
+      "game": "K ABC",
+      "builds_on": "WS.GK.R29"
+     },
+     {
+      "skill": "The sound z",
+      "lesson": "/k-read/r31.html",
+      "ican": "I can find the letter for the start of zebra.",
+      "status": "built (seat WS1)",
+      "source": "Kindergarten reading ladder (docs/v2-all/K1-MOVE.md 2.3, K ABC year map v2/curriculum/k-abc/MAP.md); lesson maker v2/app/k-read/kr-unit.js (seat WS1)",
+      "code": "WS.GK.R31",
+      "game": "K ABC",
+      "builds_on": "WS.GK.R30"
+     },
+     {
+      "skill": "Review B: x and qu",
+      "lesson": "/k-read/r32.html",
+      "ican": "I can read words with x and qu.",
+      "status": "built (seat WS1)",
       "source": "Kindergarten reading ladder (docs/v2-all/K1-MOVE.md 2.3, K ABC year map v2/curriculum/k-abc/MAP.md); lesson maker v2/app/k-read/kr-unit.js (seat WS1)",
       "code": "WS.GK.R32",
-      "game": "K ABC"
+      "game": "K ABC",
+      "builds_on": "WS.GK.R31"
      },
      {
       "skill": "Letter names, the ABC song",
