@@ -363,3 +363,4 @@ Every change to `v2/app/stage/` (the lesson core) or the one look and button kit
 - 2026-12-21 (Word Study WS4): the last 7 Level 4 scenes arrived. Units 5-9, 12 and 13 now play on them and pass a fresh review after its fixes (`reviews/g4-words-ws5-13-scenes.md`). The maker's fix-it item now skips words listed in `cfg.notFix` (real words such as stray, thrash and cadge). **All 28 Level 4 units are at the bar.**
 - 2026-12-21 (WS6): pv.css: on a phone the Today pair (`.hpair.today`) sits side by side with small pictures.
 - 2026-12-21 (Word Study WS4): after a right sort, the Word Study cards in the piles show their whole word, not the gap (`ws-unit.js` card [2], a guarded line in `pv.js`; nothing changes for sorts without it). This applies to every Word Study level.
+- 2026-12-21 (WS6): ws-unit.js `groupOfTeach`: a teach step's pile is found by the piles' word lists first, then by blanks (a wide blank like ive$ took ative/itive steps).

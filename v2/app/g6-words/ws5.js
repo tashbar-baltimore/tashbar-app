@@ -25,7 +25,7 @@ groups: [
 SENT: {
  visible: 'The stars are ___ on a clear night.', vision: 'The eye doctor checked my ___.', visitor: 'We had a ___ for Shabbos.', revise: 'Read your story again and ___ it.', supervise: 'A lifeguard will ___ the swimmers.', visual: 'A map is a ___ way to show a place.',
  video: 'We watched a short ___ about bees.', evident: 'It was ___ that he worked hard.', evidence: 'His muddy shoes were ___ that he went outside.', provide: 'Our shul will ___ food for the poor.',
- audience: 'The ___ clapped at the end of the play.', audio: 'Turn up the ___ so we can hear.', audible: 'His voice was barely ___ in the noisy room.', auditorium: 'The play was in the school ___.', audition: 'He sang at the ___ for the boys’ choir.'
+ audience: 'The ___ clapped at the end of the play.', audio: 'Turn up the ___ so we can hear.', audible: 'His voice was barely ___ in the noisy room.', auditorium: 'The play was in the school ___.', audition: 'He sang at his ___ and got into the choir.'
 },
 CLUE: { audible: 'loud enough to hear', evidence: 'facts that show something is true', supervise: 'to watch over others', auditorium: 'a big room where people watch a show', visible: 'able to be seen', audition: 'a short try-out to sing or act' },
 RHY: [ ['size', ['revise', 'supervise'], ['sees', 'visit']], ['hide', ['provide', 'wide'], ['hid', 'video']], ['decision', ['vision', 'division'], ['visit', 'motion']] ],
@@ -35,12 +35,12 @@ heart: [ ['whistle', 'The coach blew his whistle.'], ['sugar', 'Put sugar in the
 sortSay: 'Sort by the root.', sortHint: 'Tap 🔊. Do you hear vis, vid or aud?',
 hook: { label: 'See and hear', title: 'Roots for eyes and ears.', pic: '/pics/ws6-sc-photowall.webp', alt: 'The photo wall: six school photos with blank caption plates',
  pair: [ { text: 'Glasses help my <b>vision</b>.', pic: '/pics/eyeglasses-wooden-frame.webp', alt: 'A pair of eyeglasses on a wooden table' },
-         { text: 'Eli\'s voice is <b>audible</b> across the room.', pic: '/pics/ws6-cast-eli.webp', alt: 'Eli talks with his hand out' } ] },
+         { text: 'You hear <b>audio</b> through headphones.', pic: '/pics/px-music-headphones.webp', alt: 'A pair of headphones' } ] },
 hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="spsent">The ___ clapped at the end of the play.</p>', opts: ['awdience', 'audience'], right: 1, n: 'audience',
  why: 'aud + i + ence: <b>audience</b>.', pay: 'audience!' },
 teach: [
- { label: 'vis', title: 'Watch me spell <em>visible</em>.', parts: ['vis', 'ible'], notes: ['Root: <b>vis</b>, see.', 'Ending: <b>ible</b>, able to be. You know it from Level 5.'], end: 'vis + ible: visible. Able to be seen.' },
- { label: 'vid', title: 'Now <em>evidence</em>.', parts: ['e', 'vid', 'ence'], notes: ['First part: <b>e</b>, out.', 'Root: <b>vid</b>, see.', 'Ending: <b>ence</b>.'], end: 'e + vid + ence: evidence. It lets you see what is true.' },
+ { label: 'vis', title: 'Watch me spell <em>visible</em>.', parts: ['vis', 'ible'], notes: ['Root: <b>vis</b>, see.', 'Ending: <b>ible</b>, able to be. You know it from Level 5.', 'Vis can sound like vize: revise.'], end: 'vis + ible: visible. Able to be seen.' },
+ { label: 'vid', title: 'Now <em>evidence</em>.', parts: ['e', 'vid', 'ence'], notes: ['First part: <b>e</b>, out.', 'Root: <b>vid</b>, see.', 'Ending: <b>ence</b>.', 'Vid can sound like vide: provide.'], end: 'e + vid + ence: evidence. It lets you see what is true.' },
  { label: 'aud', title: 'Now <em>auditorium</em>.', parts: ['aud', 'itorium'], notes: ['Root: <b>aud</b>, hear. Au says /aw/.', 'Ending: <b>itorium</b>, a place.'], end: 'aud + itorium: auditorium. A place to hear a show.' }
 ],
 who: { kind: 'who', say: 'Who spelled the missing word right?', show: '<p class="spsent">We had a ___ for Shabbos.</p>',

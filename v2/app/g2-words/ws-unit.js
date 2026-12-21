@@ -288,7 +288,8 @@
     var LEAN = (function () { if (!SCN || C.lean === false || !window.HALF || !HALF.map) return false;
       var m = location.pathname.match(/([a-z0-9-]+\/[a-z0-9-]+)\.html$/), h = m && HALF.map[m[1]]; return !!(h && HALF.games && HALF.games[h.game] && HALF.games[h.game].back !== false); })();
     var groupOfTeach = function (t, i) { var w = t.parts.join('');
-      for (var j = 0; j < G.length; j++) if (G[j].words.indexOf(w) >= 0 || (G[j].blank && new RegExp(G[j].blank).test(w))) return j; return i % G.length; };
+      for (var j = 0; j < G.length; j++) if (G[j].words.indexOf(w) >= 0) return j;   /* review 6 (WS6): a pile's own word list first; a wide blank (ive$) must not take another pile's word */
+      for (j = 0; j < G.length; j++) if (G[j].blank && new RegExp(G[j].blank).test(w)) return j; return i % G.length; };
     var watch = function (sc, t) {   /* My turn. Just watch: the boxes fill by themselves, each step said aloud */
       var bxs = '<div class="spboxes' + (SCN.at ? ' pv-onboxes' : '') + '" id="tb">' + t.parts.map(function () { return '<span class="spbox' + (SCN.at && t.parts.some(function (q) { return q.length > 2; }) ? ' chunk' : '') + '"></span>'; }).join('') + '</div>';
       PV.show(sc, '<p class="demo-mine">My turn. Just watch.</p>' + STAGE.say(t.title) + (SCN.at ? '' : bxs) + '<ol class="demo" id="dmo"></ol>');
