@@ -186,7 +186,8 @@ WSU({
 "Long i, then t? Often <b>igh</b>.",
 "Write <b>t</b>."
 ],
-"end": "The igh says long i: light."
+"end": "The igh says long i: light.",
+"we": {"w": "sight", "hint": "Like light: igh."}
 },
 {
 "label": "y at the end",
@@ -201,7 +202,8 @@ WSU({
 "Write <b>r</b>.",
 "Long i at the end? Often <b>y</b>."
 ],
-"end": "The y at the end often says long i: dry, my."
+"end": "The y at the end often says long i: dry, my.",
+"we": {"w": "cry", "hint": "Like dry: y at the end."}
 },
 {
 "label": "i alone",
@@ -218,7 +220,8 @@ WSU({
 "Write <b>l</b>.",
 "Write <b>d</b>."
 ],
-"end": "Before ld or nd, i often says long i: wild, mind. (Not in wind, the air.)"
+"end": "Before ld or nd, i often says long i: wild, mind. Tie and lie have ie.",
+"we": {"w": "mind", "hint": "Like wild: just i."}
 }
 ],
 "who": {
@@ -296,7 +299,7 @@ WSU({
 "w": "light"
 },
 "done": {
-"say": "I can spell long i teams!",
+"say": "I can spell long i words!",
 "pic": "/pics/ws-bg-park.webp",
 "alt": "A sunny park bench with balloons",
 "home": "Ask someone to read you the 10 words. Spell each one."
