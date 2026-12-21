@@ -7,7 +7,7 @@ id: 'g5-ws24', skill: 'I can add less and ness.', builds: 'Unit 21: suffixes on 
 today: 'Add less or ness to a word.',
 scene: { pic: '/pics/ws5-u24-camp.webp', alt: 'Binyamin and Yehuda sit by a campfire at a lake at dusk beside three blank wooden boards',
  /* the piles sit on the blank signs in the picture (one per group); he spells each word on the sign at `at`; a piece is added with each first-try right answer */
- places: [{ x: 83, y: 22, w: 22, h: 14 }, { x: 22, y: 62, w: 22, h: 14 }],
+ places: [{ x: 83, y: 22, w: 22, h: 14 }, { x: 82, y: 62, w: 22, h: 14 }],
  at: { x: 66, y: 38, w: 50 },
  grows: { pieces: ['/pics/ws5-u24-star.webp'], size: 2.5, n: 14, path: [[4,6], [52,8], 6] } },
 say: { needless: 'need + less', harmless: 'harm + less', hopeless: 'hope + less (keep the e)', fearless: 'fear + less', bottomless: 'bottom + less', effortless: 'effort + less', meaningless: 'meaning + less', motionless: 'motion + less', ceaseless: 'cease + less (keep the e)',

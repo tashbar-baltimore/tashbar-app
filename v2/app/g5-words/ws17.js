@@ -4,6 +4,7 @@
    un, non, dis = not; re = again; mis = wrongly; under = below; over = too much; sub = under. Builds on: Grade 4 Unit 28. Engine: ../g2-words/ws-unit.js. */
 WSU({
 id: 'g5-ws17', skill: 'I can add a prefix without changing the word.', builds: 'Level 4 Unit 28: prefixes and suffixes', teams: 'un|under|re|dis|non|mis|over|sub',
+today: 'Put a part on the front.',
 scene: { pic: '/pics/ws5-u17-lab.webp', alt: 'Dovid wires a robot made of cans while Yehuda reads the manual; three blank slots hang above the bench',
  /* the piles sit on the blank signs in the picture (one per group); he spells each word on the sign at `at`; a piece is added with each first-try right answer */
  places: [{ x: 12, y: 30, w: 18, h: 18 }, { x: 50, y: 32, w: 18, h: 18 }, { x: 68, y: 32, w: 18, h: 18 }],
