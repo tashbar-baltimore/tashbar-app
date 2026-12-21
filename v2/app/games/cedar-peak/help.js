@@ -24,21 +24,26 @@
     var x = it.x || {};
     switch (m) {
       case 'zero': return it.kind === 'stretch' ? 'The ' + dg(x.n)[0] + ' is in the hundreds. It is worth ' + dg(x.n)[0] * 100 + '.' : 'The empty place still needs a 0.';
-      case 'place': return it.kind === 'worth' ? 'Look at its place: ones, tens or hundreds?' : it.kind === 'stretch' ? 'The ' + dg(x.n)[2] + ' is in the ones. It is worth ' + dg(x.n)[2] + '.' : it.kind === 'unsaid' ? 'No ones were said, so the ones get the 0.' : it.kind === 'gap' ? 'No tens part, so the tens place gets the 0.' : '0 tens means the 0 goes in the tens.';
+      case 'place': return it.kind === 'worth' ? 'The ' + dg(x.n)[x.p] + ' is in the ' + ['hundreds', 'tens', 'ones'][x.p] + '. It is worth ' + a + '.' : it.kind === 'stretch' ? 'The ' + dg(x.n)[2] + ' is in the ones. It is worth ' + dg(x.n)[2] + '.' : it.kind === 'unsaid' ? 'No ones were said, so the ones get the 0.' : it.kind === 'gap' ? 'No tens part, so the tens place gets the 0.' : '0 tens means the 0 goes in the tens.';
       case 'asSaid': return 'Put each part in its own place.';
       case 'swap': return 'The tens and the ones got switched.';
       case 'stack': return 'One digit for each place: squeeze the parts.';
       case 'digit': return it.kind === 'worth' ? 'The ' + dg(x.n)[x.p] + ' is in the ' + ['hundreds', 'tens', 'ones'][x.p] + '. It is worth ' + a + '.' : 'The ' + dg(x.n)[1] + ' is in the tens. It is worth ' + dg(x.n)[1] * 10 + '.';
-      case 'flip': return 'The open side faces the bigger number.';
-      case 'same': return 'They are not the same. Look place by place.';
+      case 'flip': case 'same': return bigger(x.n1, x.n2);
       case 'notSame': return 'Every digit matches, so they are equal.';
-      case 'hundred': return 'That changed the hundreds. 10 changes the tens.';
-      case 'ten': return 'That changed the tens. 100 changes the hundreds.';
+      case 'hundred': return 'That is 100 ' + (x.up ? 'more' : 'less') + ', not 10 ' + (x.up ? 'more.' : 'less.');
+      case 'ten': return 'That is 10 ' + (x.up ? 'more' : 'less') + ', not 100 ' + (x.up ? 'more.' : 'less.');
+      case 'trade': return x.up ? '10 tens make a new hundred.' : 'No tens to take. Break a hundred.';
       case 'one': return 'That changed the ones. Jump by ' + (x.by === 100 ? 'hundreds.' : 'tens.');
       case 'direction': return x.up ? 'More goes up, not down.' : 'Less goes down, not up.';
       default: return 'The right gate was ' + a + '.';
     }
   }
+  /* which number is bigger, and the place that decides it: 843 is bigger. 4 tens beat 3 tens. */
+  function bigger(p, q) { var b = Math.max(p, q), s = Math.min(p, q), B = dg(b), S = dg(s), W = ['hundred', 'ten', 'one'];
+    if (s < 100) return b + ' has ' + B[0] + ' ' + W[0] + (B[0] === 1 ? '' : 's') + '. ' + s + ' has none.';
+    var k = B[0] !== S[0] ? 0 : B[1] !== S[1] ? 1 : 2, nm = function (d) { return d + ' ' + W[k] + (d === 1 ? '' : 's'); };
+    return b + ' is bigger. ' + nm(B[k]) + ' beat' + (B[k] === 1 ? 's ' : ' ') + nm(S[k]) + '.'; }
   function remember(it, a, m) { return missSay(it, a, m); }
   /* THE PICTURE (rule: a wrong answer shows why with the picture): a place chart, the place that matters lit */
   function chart(rows, lit) {
@@ -50,7 +55,7 @@
     var x = it.x || {};
     if (it.kind === 'cmp') { var A = dg(x.n1), Bd = dg(x.n2), k = x.n1 < 100 || x.n2 < 100 ? 0 : A[0] !== Bd[0] ? 0 : A[1] !== Bd[1] ? 1 : 2;
       return chart([{ n: x.n1 }, { n: x.n2 }], m === 'notSame' ? -1 : k) + '<p class="cp-sum">' + esc(x.n1 + ' ' + a + ' ' + x.n2) + '</p>'; }
-    if (it.kind === 'jump') { var r = +a, ch = x.by === 100 ? 0 : 1; return chart([{ n: x.n, lab: 'start' }, { n: r, lab: (x.up ? '+' : '\u2212') + x.by }], ch); }
+    if (it.kind === 'jump') { var r = +a, ch = x.by === 100 || m === 'trade' ? 0 : 1; return chart([{ n: x.n, lab: 'start' }, { n: r, lab: (x.up ? '+' : '\u2212') + x.by }], ch); }
     if (it.kind === 'worth') return chart([{ n: x.n }], x.p) + '<p class="cp-sum">The ' + esc(dg(x.n)[x.p]) + ' is worth ' + esc(a) + '.</p>';
     if (it.kind === 'stretch') return chart([{ n: x.n }], -1) + '<p class="cp-sum">' + esc(x.n + ' = ' + a) + '</p>';
     return chart([{ n: +a }], m === 'zero' || m === 'place' ? String(a).indexOf('0') : m === 'swap' ? 1 : -1);

@@ -104,7 +104,7 @@ function story(then) {
 /* the end of a marked slope or a won race SHOWN (GKIT.payoff): the village, Reb Nosson and the sled cheer; then the run card */
 /* J4 review 1 (story): every marked slope brings the hollow something of its own, a step toward Chanukah; the last one is the finale */
 const STORY = {   /* each level done brings the town something toward the ambulance; the last line of a run is its payoff */
-  c1: ['The first sponsor signs up!', 'The fund buys the stretcher.', 'The fund buys the oxygen tank.', 'Lodge Run is done! The ambulance fund is growing.'] };
+  c1: ['A family gives money for the ambulance!', 'The money buys a bed for the ambulance.', 'The money buys a big first-aid kit.', 'Lodge Run is done! The ambulance fund is growing.'] };
 const SCENE = {};
 function storyLine(r) { const c = chOf(r.ch), k = c ? Math.max(0, c.levels.indexOf(r.lv)) : 0, L = STORY[r.ch] || STORY.c8; return k === c.levels.length - 1 ? L[3] : L[Math.min(2, k)]; }
 function payoff(stars, line, then, scene) {
@@ -169,6 +169,7 @@ function pickRun(lv, race) {
   const prev = B.levels.slice(0, L.n);   /* every earlier skill of the family comes back (launch prompt: level N = skill N mixed with every earlier skill); his misses weigh most */
   const nRev = prev.length ? Math.min(REVIEW + 2, REVIEW - 1 + Math.floor(L.n / 4)) : 0;   /* old skills come back more as he climbs: 3 to 6 of 20 */
   for (let k = 0; k < RUN - nRev; k++) q.push({ lv: lv, i: ord[k % ord.length] });
+  q.sort((x, y) => (L.items[x.i].h || 0) - (L.items[y.i].h || 0));   /* the climb (review ski-g1-rev1): the plain problems first, the harder kinds after */
   /* review: weakest first (his misses), spread over the run */
   for (let k = 0; k < nRev; k++) {
     const w = prev.map(l => ({ l, w: 1 + (P.miss[l.id] || 0) * 3 + (l.n > L.n - 6 ? 2 : 0) })), tot = w.reduce((a, b) => a + b.w, 0); let r = Math.random() * tot, pick = w[0].l;
