@@ -98,7 +98,9 @@
       if (r && r.ok) { L.wait = 0; keep(); if (r.cents !== want && TLS.onAdjust) TLS.onAdjust(r.cents - want); return flush(); }
       if (r && r.why === 'time') { L.q = batch.concat(L.q); L.wait = Math.min(60000, Math.max(4000, (L.wait || 2000) * 2)); setTimeout(flush, L.wait); return; }   /* faster than the server allows yet: send again later */
       L.dead = true; var all = want + L.q.reduce(function (t, x) { return t + x.want; }, 0); L.q = []; wPut({ k: L.k, a: [] }); if (all && TLS.onAdjust) TLS.onAdjust(-all);   /* the sitting is closed: nothing more is paid */
-    }).catch(function () { L.busy = false; L.fly = []; L.q = batch.concat(L.q); L.wait = Math.min(60000, (L.wait || 2000) * 2); setTimeout(flush, L.wait); });
+    }).catch(function (e) { L.busy = false; L.fly = []; L.q = batch.concat(L.q);
+      if (e && !e.net) { var all = L.q.reduce(function (t, x) { return t + x.want; }, 0); L.dead = true; L.q = []; wPut({ k: L.k, a: [] }); if (all && TLS.onAdjust) TLS.onAdjust(-all); return; }   /* the server said no (signed out, a mistake): closed, not tried again forever */
+      L.wait = Math.min(60000, (L.wait || 2000) * 2); setTimeout(flush, L.wait); });
   }
   function open(wait) {   /* open the sitting; if the server cannot be reached, keep his answers and try again */
     call('v2LessonStart', [L.s.token, L.s.sid, L.id]).then(function (r) {
@@ -125,7 +127,9 @@
       if (r && r.ok) { G.wait = 0; if (r.cents !== want && TLS.onAdjust) TLS.onAdjust(r.cents - want); return gFlush(); }
       if (r && r.why === 'time') { G.q = batch.concat(G.q); G.wait = Math.min(60000, Math.max(4000, (G.wait || 2000) * 2)); setTimeout(gFlush, G.wait); return; }
       G.dead = true; var all = want + G.q.reduce(function (t, x) { return t + x.want; }, 0); G.q = []; if (all && TLS.onAdjust) TLS.onAdjust(-all);   /* the round is closed: nothing more is paid */
-    }).catch(function () { G.busy = false; G.q = batch.concat(G.q); G.wait = Math.min(60000, (G.wait || 2000) * 2); setTimeout(gFlush, G.wait); });   /* the server cannot be reached: try again later */
+    }).catch(function (e) { G.busy = false; G.q = batch.concat(G.q);
+      if (e && !e.net) return gDie();   /* the server said no (signed out, a mistake): closed, not tried again forever */
+      G.wait = Math.min(60000, (G.wait || 2000) * 2); setTimeout(gFlush, G.wait); });   /* the server cannot be reached: try again later */
   }
   var TLS = window.TLS = {
     live: function () { return L.live; },
