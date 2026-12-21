@@ -57,9 +57,11 @@
       ['Before "thousand": 206.', 'After "thousand": forty, so 040.', 'Every group after the comma has 3 digits.', '206,040.'], 'Two hundred six thousand, forty = 206,040.');
   } });
   S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['3 ten thousands, 4 thousands, 2 hundreds, 5 ones.', false]; var it = I.discs(34205); it.pay = '34,205!'; PV.ask(sc, it, 'learn', PV.go); } });
+  /* long number words: a size that fits three cards on a 390 phone (the stage's 34px "thousand" spilled out of the card) */
+  var W = function (t) { return '<span style="font-size:clamp(16px,4.4vw,32px);line-height:1.15;display:block">' + t + '</span>'; };
   S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['Read the group left of the comma.', true];
     PV.ask(sc, { kind: 'who', say: 'How do we read 305,060? Who\'s right?', show: B('305,060'),
-      opts: [{ name: 'Dovid', say: 'Three hundred five thousand, sixty', pic: PIC.dovid }, { name: 'Chaim', say: 'Thirty-five thousand sixty', pic: PIC.chaim }, { name: 'Eli', say: 'Three hundred five thousand, six hundred', pic: PIC.eli }], right: 0,
+      opts: [{ name: 'Dovid', say: W('Three hundred five thousand, sixty'), pic: PIC.dovid }, { name: 'Chaim', say: W('Thirty-five thousand sixty'), pic: PIC.chaim }, { name: 'Eli', say: W('Three hundred five thousand, six hundred'), pic: PIC.eli }], right: 0,
       why: 'The left group is 305: <b>three hundred five thousand</b>, then sixty. The 6 is in the tens: sixty, not six hundred.', pay: 'Dovid read the whole group!' }, 'learn', PV.go);
   } });
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['After the comma: always 3 digits.', true]; PV.ask(sc, I.words(470008), 'learn', PV.go); } });
