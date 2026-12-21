@@ -92,7 +92,8 @@ module.exports = async (browser) => {
             const before = root.querySelector('.qbox').innerHTML; await solve(); await sleep(400); if (root.querySelector('.qbox') && root.querySelector('.qbox').innerHTML === before) { out.bad.push(label + ': stuck at a question'); break; } }
           if (wrong) out.bad.push(label + ': ' + wrong + ' right answer(s) were not accepted'); return n; };
         const P = () => X.prog();
-        /* Shorashim group 1 */
+        /* Shorashim group 1. Her gems (M. Heinemann 2026-12-21): a made-up girl's records stand in for girl.js, so every Shorashim step's answers are seen */
+        const realKG = window.KGIRL, kgLog = out.kgLog = []; window.KGIRL = { on: true, me: () => ({}), step: (l, q, ok) => kgLog.push({ s: 1, l, ok: !!ok }), done: l => kgLog.push({ d: 1, l }) };
         root.querySelector('[data-lab=sh]').click(); await sleep(10); scan(); root.querySelector('[data-u="0"]').click(); await sleep(10); scan();
         root.querySelector('[data-s=meet]').click(); await sleep(10);
         for (let i = 0; i < 10; i++) { scan(); click('[data-a=next]'); await sleep(5); /* spell from memory */
@@ -101,6 +102,18 @@ module.exports = async (browser) => {
         await runAll('Shorashim practice', 120); out.played.shPractice = !!(P().steps.sh0 && P().steps.sh0.practice);
         click('.qbox [data-a=go]'); await sleep(10); await runAll('Shorashim quiz', 40); out.played.sh = P().done.sh.indexOf(0) >= 0;
         click('.qbox [data-a=bk]'); await sleep(10);
+        /* Shorashim Match-Up: flip by taps, remembering each card, until all 6 pairs are matched */
+        if (click('[data-s="g:match"]')) { await sleep(10); const seen = {}, mean = {}; G.SHG[0].forEach(x => { mean[strip(x.r)] = x.m; });
+          const txt = j => (root.querySelector('.mc[data-k="' + j + '"]') || {}).textContent || '', isHe = t => /[א-ת]/.test(t), pairOf = (t, u) => isHe(t) ? mean[strip(t)] === u : mean[strip(u)] === t;
+          const n = root.querySelectorAll('.mc').length; let guard = 0;
+          while (root.querySelector('.mc:not([disabled])') && guard++ < 60) {
+            const left = [...root.querySelectorAll('.mc:not([disabled])')].map(b => +b.dataset.k); let a = left.find(j => seen[j] !== undefined && left.some(k => k !== j && seen[k] !== undefined && pairOf(seen[j], seen[k])));
+            if (a !== undefined) { const b2 = left.find(k => k !== a && seen[k] !== undefined && pairOf(seen[a], seen[k])); click('.mc[data-k="' + a + '"]'); await sleep(5); click('.mc[data-k="' + b2 + '"]'); await sleep(20); continue; }
+            a = left.find(j => seen[j] === undefined); click('.mc[data-k="' + a + '"]'); await sleep(5); seen[a] = txt(a);
+            let b2 = left.find(k => k !== a && seen[k] !== undefined && pairOf(seen[a], seen[k])); if (b2 === undefined) b2 = left.find(k => k !== a && seen[k] === undefined);
+            click('.mc[data-k="' + b2 + '"]'); await sleep(5); seen[b2] = txt(b2); await sleep(1000); }
+          out.played.shMatch = n === 12 && !root.querySelector('.mc:not([disabled])'); click('[data-a=bk]'); await sleep(10); }
+        window.KGIRL = realKG;
         /* Prefix & Suffix unit 1 */
         X.openLab('ps'); await sleep(10); scan(); root.querySelector('[data-u="0"]').click(); await sleep(10); scan();
         root.querySelector('[data-s=practice]').click(); await sleep(10); await runAll('Prefix & Suffix practice', 80);
@@ -167,7 +180,13 @@ module.exports = async (browser) => {
       if (r.hub && r.hub.crowns) fails.push('Keser Kodesh lab: the Keser banners must not be on the lab home (M. Heinemann 2026-11-27)');
     if (!r.hub || r.hub.tiles !== 5 || !r.hub.house || r.hub.x) fails.push('Keser Kodesh lab: the lab home must show 5 labs (no Timeline tile, M. Heinemann 2026-11-27) and the house top left (got ' + JSON.stringify(r.hub) + ')');
       if (!r.runX) fails.push('Keser Kodesh lab: a question screen must have the lesson X top left');
-      const pl = r.played || {}, want = ['shPractice', 'sh', 'ps', 'tr', 'trBreak', 'pw', 'tl_en', 'tl_he', 'game'], miss = want.filter(k => !pl[k]);
+      { const L = r.kgLog || [], ofL = re => L.filter(x => re.test(x.l)), right = re => ofL(re).filter(x => x.s && x.ok).length, fin = re => ofL(re).some(x => x.d);
+        const meet = /^Shorashim Meet them · Group 1$/, mt = /^Shorashim Match-Up · Group 1$/, pr = /^Shorashim Practice · Group 1/, qz = /^Shorashim Quiz · Group 1/;
+        const got = { meetRight: right(meet), meetDone: fin(meet), matchRight: right(mt), matchDone: fin(mt), practice: right(pr), practiceDone: fin(pr), quiz: right(qz), quizDone: fin(qz), other: L.filter(x => !/^Shorashim /.test(x.l)).length };
+        if (got.meetRight !== 10 || !got.meetDone || got.matchRight !== 6 || !got.matchDone || !got.practice || !got.practiceDone || !got.quiz || !got.quizDone || got.other)
+          fails.push('Keser Shorashim gems: Meet them, Practice, Match-Up and the Quiz must each send her right answers and a finished lesson, every one named Shorashim (M. Heinemann 2026-12-21) (got ' + JSON.stringify(got) + ')');
+        else oks.push('Keser Shorashim gems: Meet them (10 right), Practice, Match-Up (6 pairs) and the Quiz each send her right answers and a finished lesson, all named Shorashim'); }
+      const pl = r.played || {}, want = ['shPractice', 'sh', 'shMatch', 'ps', 'tr', 'trBreak', 'pw', 'tl_en', 'tl_he', 'game'], miss = want.filter(k => !pl[k]);
       if (miss.length) fails.push('Keser Kodesh lab: did not play to the end by taps: ' + miss.join(', '));
       if (r.noHow) fails.push('Keser Kodesh lab: ' + r.noHow + ' question screen(s) with no "How to do it" box');
       if (r.nonKit && r.nonKit.length) fails.push('Keser Kodesh lab: buttons not from the button system: ' + [...new Set(r.nonKit)].slice(0, 3).join(' | '));
