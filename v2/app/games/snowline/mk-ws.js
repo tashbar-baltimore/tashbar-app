@@ -264,8 +264,9 @@ units.forEach(({ g, n, U, newRule }) => {
   const seen = SEEN[g] = SEEN[g] || [];   /* the closest words come from this unit and the earlier units of the same book */
   const id = g === 2 ? 'WS' + n : 'G' + g + 'U' + n, words = [], groupOf = {};
   U.groups.forEach((g) => g.words.forEach((w) => { w = clean(w); if (w && words.indexOf(w) < 0) { words.push(w); groupOf[w] = gate(g.tap); } }));
+  /* review 4 (WS6): at Levels 6-8 a rhyme word becomes a reading item only when it holds the unit's root or ending (never hurt, phone) */
   const rhy = []; (U.RHY || []).forEach((r) => [r[0]].concat(r[1] || []).forEach((x) => { x = clean(x); if (x && words.indexOf(x) < 0 && rhy.indexOf(x) < 0) rhy.push(x); }));   /* her rhyme words (fill, rag) */
-  const extra = (U.review || []).concat(U.heart || []).map((x) => clean(x[0])).concat(SPELLGATE[id] ? [] : rhy).filter((w, k, a) => w && words.indexOf(w) < 0 && a.indexOf(w) === k);
+  const extra = (U.review || []).concat(U.heart || []).map((x) => clean(x[0])).concat(SPELLGATE[id] ? [] : g >= 6 ? rhy.filter((x) => U.groups.some((q) => q.blank && new RegExp(q.blank).test(x))) : rhy).filter((w, k, a) => w && words.indexOf(w) < 0 && a.indexOf(w) === k);
   extra.forEach((w) => seen.push(w)); words.forEach((w) => seen.push(w));
   const pool = Array.from(new Set(seen)), items = [], skip = (k, w) => BLOCK[id + ':' + k + ':' + w];
   /* read: every word of the unit (and its review and heart words) */

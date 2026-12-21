@@ -1,0 +1,78 @@
+{
+ "reviewer": "fresh agent (did not write these units)",
+ "date": "2026-12-21",
+ "read": "Read v2/app/g6-words/ws7.js, g7-words/ws12.js, g8-words/ws3.js, g8-words/ws11.js in full; in g2-words/ws-unit.js the LEAN path (Today, warm, Watch me, Together with t.we, TRY, checkSet), sortItem/cardOf blanks, buildParts/partOK, rhyme; the 'builds' units' word lists (g6 ws6, g7 ws11, g8 ws2, g8 ws10); every Snowline row of G6U7, G7U12, G8U3, G8U11 in games/snowline/ws-bank.js and the rule/RHY code in mk-ws.js (lines 180-184, 267, 291). Played all 12 screens of each unit at 1366x768 and G8U11 at 390x844 (no page errors, no missing files); looked at Today, Watch me, Try (sort) screens and the hook-pair pictures. In the LEAN shape hookb, who, we3, par and oops are not shown; their data was checked but weighs less.",
+ "across_all": [
+  "The scene is acted on (pile labels on the board, parts land on the scene, the cut pieces grow), so the bar is met in shape; but in 3 of 4 units the write-on box or pile labels cover faces (G7, G8U3, G8U11). Check every scene.at and places at 1366x768 and 390x844.",
+  "Together without t.we picks a random word from the pile; in root units that word often has a part Watch me never showed (anniversary, physician, disaster, and in G8U11 every word). Set we: {w, hint} on every teach step; the top-level we3 is not used in LEAN.",
+  "Today at 1366x768: in G7U12 and G8U3 the pair cards are so tall that 'Let's start' is pushed below the fold. Shorten the pair lines (fixes below).",
+  "Game (mk-ws.js line 267): RHY anchor and rhyme words that are not unit words become 'read' gates (hurt, purse, friend, master, faster, zone, phone, leave, feeling, healing): off-skill. Engine fix: for Levels 6-8 do not add RHY words to the read gates unless they hold the unit's root or ending.",
+  "Game rule line (mk-ws.js 181-184) takes the header's 'New rule/roots:' text: in G8U3 a builder note leaks to the boy; G8U11 has no such line, so its rule is the sort question."
+ ],
+ "units": {
+  "g6-words/ws7": {
+   "scores": { "answers": 5, "words": 5, "teach": 4, "feel": 4, "pair": 4 },
+   "pass": true,
+   "notes": "All sort words fit one pile; every SENT has one fit; RHY true (con-VERT/hurt, reverse/purse, depend/friend); warm-up uses Unit 6 words (project, produce). Watch me boxes sit on the cart, clear of faces. Pile labels at y 5 touch the kippot of the two boys on the right. Sort cards ending in '?e' (re?e, uni?e) are always vers.",
+   "fixes": [
+    { "file": "v2/app/g6-words/ws7.js", "field": "teach[0].we", "new": "{ w: 'invert', hint: 'Like convert: in, then vert.' }" },
+    { "file": "v2/app/g6-words/ws7.js", "field": "teach[1].we", "new": "{ w: 'universe', hint: 'Like reverse: uni, then verse.' }", "why": "random Together can ask anniversary (two n) or version (no e), never shown" },
+    { "file": "v2/app/g6-words/ws7.js", "field": "teach[2].we", "new": "{ w: 'depend', hint: 'Like suspend: de, then pend.' }" },
+    { "file": "v2/app/g6-words/ws7.js", "field": "scene.places[*].y", "new": "2 (was 5), so the vers and pend labels clear the boys' heads" },
+    { "file": "v2/app/games/snowline/mk-ws.js", "field": "read gates from RHY", "new": "drop hurt, purse, verse, friend read gates (see across_all)" }
+   ]
+  },
+  "g7-words/ws12": {
+   "scores": { "answers": 4, "words": 3, "teach": 3, "feel": 3, "pair": 4 },
+   "pass": false,
+   "notes": "FAIL on feel. Watch me boxes (at y 25) cover the faces of the 2nd boy and the boy with the clipboard; the 'cian (a person)' label wraps to 3 lines, runs past its sheet and covers the clipboard boy's face. The title 'Three ways to say shun.' is not true by the unit's own rule (sion says zhun). Warm-up uses than and loosen (Unit 10), not Unit 11 (builds). SENT: 'The game was full of ___.' also fits confusion; 'He made a ___ to fix his essay.' also fits decision; 'The ___ fixed the wires.' also fits technician (the lesson says the word first and the game choices exclude these, so no wrong answer, but fix).",
+   "fixes": [
+    { "file": "v2/app/g7-words/ws12.js", "field": "warm", "new": "[ ['advice', 'Zeidy gave me good advice.'], ['breathe', 'Fish breathe through their gills.'] ]" },
+    { "file": "v2/app/g7-words/ws12.js", "field": "review", "new": "[ ['advise', 'I advise you to rest.'], ['breath', 'Take a deep breath.'] ]" },
+    { "file": "v2/app/g7-words/ws12.js", "field": "hook.title", "new": "Endings that say shun or zhun." },
+    { "file": "v2/app/g7-words/ws12.js", "field": "hook.pair[0].text", "new": "The light bulb is an <b>invention</b>." },
+    { "file": "v2/app/g7-words/ws12.js", "field": "SENT.action", "new": "We need to take ___ now." },
+    { "file": "v2/app/g7-words/ws12.js", "field": "SENT.revision", "new": "My second ___ of the essay is better." },
+    { "file": "v2/app/g7-words/ws12.js", "field": "SENT.electrician", "new": "Call an ___ when the lights go out." },
+    { "file": "v2/app/g7-words/ws12.js", "field": "scene.at", "new": "{ x: 47, y: 35, w: 28 } (on the blank board, below the heads)" },
+    { "file": "v2/app/g7-words/ws12.js", "field": "groups[*].bin", "new": "'tion: shun', 'sion: zhun', 'cian: a person'" },
+    { "file": "v2/app/g7-words/ws12.js", "field": "scene.places", "new": "on the score cards: [ { x: 31.3, y: 72, w: 11.5, h: 14, top: true }, { x: 43.7, y: 72, w: 11.5, h: 14, top: true }, { x: 56.5, y: 72, w: 11.5, h: 14, top: true } ]; look again at both sizes" },
+    { "file": "v2/app/g7-words/ws12.js", "field": "teach[1].we", "new": "{ w: 'division', hint: 'Like vision: di, vi, then sion.' }" },
+    { "file": "v2/app/g7-words/ws12.js", "field": "teach[2].we", "new": "{ w: 'electrician', hint: 'Electric, then a person: cian.' }", "why": "random Together can ask physician (ph) or technician (tech), never shown" }
+   ]
+  },
+  "g8-words/ws3": {
+   "scores": { "answers": 1, "words": 3, "teach": 3, "feel": 3, "pair": 3 },
+   "pass": false,
+   "notes": "FAIL. Wrong answer in the game: rhyme row ['rhyme','cycle','bicycle','circle','cyclone'] makes bicycle (BI-sick-ul) the only right rhyme for cycle (SY-kul); it is not a true rhyme. Game rule shows the builder note 'Scene: P8, the rooftop telescope (WS6-2); the scene, its places and the page are in.' Watch me splits the root it names: 'The root astr' over boxes as + tro + naut; 'The root cycl' over bi + cy + cle. Together from astr can ask asteroid/disaster (aster never shown). Pile labels (3 lines each) cover the teacher's face and the glasses boy's face. No build act, so the check sorts twice. Warm-up (progress, sequence) is Unit 2: good.",
+   "fixes": [
+    { "file": "v2/app/g8-words/ws3.js", "field": "RHY[0]", "new": "['cycle', ['recycle', 'motorcycle'], ['circle', 'cyclone']]" },
+    { "file": "v2/app/g8-words/ws3.js", "field": "header comment", "new": "move 'Scene: P8, the rooftop telescope (WS6-2); the scene, its places and the page are in.' to after 'Engine: ../g2-words/ws-unit.js.'; then rerun node v2/app/games/snowline/mk-ws.js" },
+    { "file": "v2/app/g8-words/ws3.js", "field": "teach[1].parts / we", "new": "parts: ['astr', 'o', 'naut']; we: { w: 'asteroid', hint: 'Star can be aster: aster, then oid.' }" },
+    { "file": "v2/app/g8-words/ws3.js", "field": "teach[2].parts / end / we", "new": "parts: ['bi', 'cycl', 'e']; end: 'bi + cycl + e: bicycle.'; we: { w: 'recycle', hint: 'Like bicycle: re, then cycl, then e.' }" },
+    { "file": "v2/app/g8-words/ws3.js", "field": "teach[0].we", "new": "{ w: 'physics', hint: 'Like physical: phys, then ics.' }" },
+    { "file": "v2/app/g8-words/ws3.js", "field": "reteach.teach parts", "new": "asteroid ['aster', 'oid']; recycle ['re', 'cycl', 'e']" },
+    { "file": "v2/app/g8-words/ws3.js", "field": "groups[*].bin", "new": "'phys: body', 'astr, aster: star', 'cycl: circle'" },
+    { "file": "v2/app/g8-words/ws3.js", "field": "scene.places", "new": "in the sky above the heads: [ { x: 20, y: 2, w: 16, h: 10, top: true }, { x: 44, y: 2, w: 16, h: 10, top: true }, { x: 88, y: 2, w: 16, h: 10, top: true } ]; look again at both sizes" },
+    { "file": "v2/app/g8-words/ws3.js", "field": "build + say", "new": "add build: true; say.astronaut 'astr + o + naut: star sailor', say.asteroid 'aster + oid: like a star', say.disaster 'dis + aster: a bad star', say.bicycle 'bi + cycl + e: two wheels', say.recycle 're + cycl + e: around again', so a build act replaces the second sort" },
+    { "file": "v2/app/g8-words/ws3.js", "field": "hook.pair text", "new": "'An <b>astronaut</b> on the moon.' and 'A <b>bicycle</b> has two wheels.' (so Let's start shows at 1366x768)" }
+   ]
+  },
+  "g8-words/ws11": {
+   "scores": { "answers": 5, "words": 4, "teach": 2, "feel": 3, "pair": 4 },
+   "pass": false,
+   "notes": "FAIL. Teach: each pile's words have different hard parts, so a random Together word (accommodate, committee, embarrass; weird, seize, believe; definitely, environment, government, privilege) asks a spelling Watch me never showed. Feel: Watch me boxes (at y 23) cover the glasses boy's face; 'a letter you hardly hear' wraps to 5 lines and covers the red-haired boy's face (desktop and phone); the double pile can be sorted by looks: the blank hides only the first double, so co?ittee still shows tt and ee, a?ommodate shows mm, emba?ass shows ss. Words: Today line 1 names Gavriel, but the picture is a different boy (not the cast Gavriel with glasses). Game rule is the sort question, not a rule. All SENT, CLUE and RHY right; warm-up (importance, patience) is Unit 10: good.",
+   "fixes": [
+    { "file": "v2/app/g8-words/ws11.js", "field": "teach[0].we", "new": "{ w: 'accommodate', hint: 'Two c, two m: ac, com, mo, date.' }" },
+    { "file": "v2/app/g8-words/ws11.js", "field": "teach[1].we", "new": "{ w: 'ceiling', hint: 'After c, write ei: ceil, ing.' }" },
+    { "file": "v2/app/g8-words/ws11.js", "field": "teach[2].we", "new": "{ w: 'definitely', hint: 'Finite is inside: def, i, nite, ly.' }" },
+    { "file": "v2/app/g8-words/ws11.js", "field": "scene.at", "new": "{ x: 55.3, y: 15, w: 14 } (on the sheets, above the heads)" },
+    { "file": "v2/app/g8-words/ws11.js", "field": "groups[*].bin / tap", "new": "bins 'double letter', 'ie or ei', 'quiet letter'" },
+    { "file": "v2/app/g8-words/ws11.js", "field": "groups[*].blank", "new": "hide from the hard part to the end, so no card shows a second double: '(.)\\\\1.*$', '[ie][ie].*$', '(?:a(?=rate$)|ite(?=ly$)|n(?=ment$)|i(?=lege$)).*$'" },
+    { "file": "v2/app/g8-words/ws11.js", "field": "hook.pair[0].text", "new": "A boy checks his letter for words like <b>necessary</b>." },
+    { "file": "v2/app/g8-words/ws11.js", "field": "header comment", "new": "add a line: 'New rule: Find the hard part, then spell it. Necessary has one c and two s. After c, write ei: receive. Say the quiet letter: sep a rate.' then rerun mk-ws.js" },
+    { "file": "v2/app/games/snowline/mk-ws.js", "field": "read gates from RHY", "new": "drop leave, feeling, healing read gates (see across_all)" }
+   ]
+  }
+ }
+}

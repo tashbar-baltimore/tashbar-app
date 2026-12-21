@@ -297,13 +297,13 @@
     };
     if (LEAN) {
       var L = [];
-      L.push({ id: 'hook', sec: 'warm', label: 'Today', run: function (sc) { PV.show(sc, STAGE.say(C.today || C.hook.title) + (C.todayPair && C.hook.pair ? '<div class="hpair">' + C.hook.pair.map(function (p, k) {   /* cfg.todayPair (WS6): the two pictures that show what the words mean */
+      L.push({ id: 'hook', sec: 'warm', label: 'Today', run: function (sc) { PV.show(sc, STAGE.say(C.today || C.hook.title) + (C.todayPair && C.hook.pair ? '<div class="hpair today">' + C.hook.pair.map(function (p, k) {   /* cfg.todayPair (WS6): the two pictures that show what the words mean */
           return '<div class="hpc">' + (p.pic ? '<img src="' + p.pic + '" alt="' + p.alt + '">' : '') + '<p><span class="hpn">' + (k + 1) + '</span>' + p.text + '</p></div>'; }).join('<div class="hpvs" aria-hidden="true">⇄</div>') + '</div>' : '')); PV.next('Let\'s start'); } });
       L = L.concat(S.filter(function (x) { return /^review/.test(x.id); }).slice(0, 2));
       C.teach.forEach(function (t, i) { var g = G[groupOfTeach(t, i)];
         L.push({ id: 'teach' + (i + 1), sec: 'learn', label: 'Watch me', run: function (sc) { watch(sc, t); } });
         L.push({ id: 'we' + (i + 1), sec: 'together', label: 'Together', run: function (sc) { var ws = shuffle(g.words.filter(function (x) { return x !== t.parts.join(''); })), w = (t.we && t.we.w) || ws[0] || P(g.words), like = ws.filter(function (x) { return x !== w; })[0] || t.parts.join('');
-          var tl = (t.we && t.we.hint) || (g.reTry ? g.reTry.replace('#', like) : 'Like ' + like + ': ' + g.tap + '.');   /* the hint names a word of the SAME pile as the word he spells (review 15-28, E3) */ PV.nextHint = [tl, true]; PV.ask(sc, spellHear(w, 'Your turn. Spell it.'), 'learn', PV.go); } });
+          var tl = (t.we && t.we.hint) || (g.reTry ? g.reTry.replace('#', like) : 'Like ' + like + ': ' + g.tap + '.');   /* the hint names a word of the SAME pile as the word he spells (review 15-28, E3) */ PV.nextHint = [tl, true]; PV.ask(sc, (C.build && partOK(w) && buildParts(w, 'Your turn. Build it.')) || spellHear(w, 'Your turn. Spell it.'), 'learn', PV.go); } });   /* review 4 (WS6): in a build unit, Together builds the word from its parts, so he chooses the part Watch me taught; parts he was never shown come as tiles */
       });
       L.push({ id: 'practice', sec: 'practice', label: 'Try it', run: function (sc) { PV.ladder(sc, TRY, PV.go); } });
       S = L;
