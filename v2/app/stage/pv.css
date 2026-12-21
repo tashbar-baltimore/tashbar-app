@@ -584,5 +584,7 @@ button.pv-tlb:hover,button.pv-tlb:focus{background:#ffe7a8}
 .pv-vlab.big{font-size:clamp(12px,1.8vw,20px)}
 
 /* Who's right? (review L1-2, 2026-12-21): the people stand in one row, so the third is never below the fold */
+/* on a phone the three cards are narrow: the words shrink so a long word (thousand) stays inside its card (2026-12-21, pv10k at 390) */
+@media(max-width:640px){.cards.who .card b{font-size:clamp(17px,5.6vw,30px);line-height:1.15}}
 .cards.who{flex-wrap:nowrap;gap:12px}.cards.who .card{min-width:0;flex:1 1 0;max-width:200px;padding:8px}.cards.who .card img{width:100%;max-width:130px;height:auto;aspect-ratio:1}
 @media(max-width:640px){.hpair.today{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}.hpair.today .hpc{padding:6px}.hpair.today .hpc img{max-height:84px}.hpair.today .hpc p{font-size:16px}}   /* WS6: the Today pair side by side on a phone, so Let's start stays on screen */
