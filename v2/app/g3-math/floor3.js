@@ -1,8 +1,8 @@
 /* v2/app/g3-math/floor3.js: the world of the Grade 3 area-and-perimeter unit (meas3a, per3; seat L-23, 2026-12-21).
    The boys get the sukkah ready: they cover the floor with square mats (1 foot on a side) and lay boards along its edge.
    Area is how many mats cover the floor (rows times mats in a row); perimeter is how many feet of boards go all the way around.
-   Art: order L23-SUKKAH (docs/art-orders/L23-SUKKAH.md). Stand-ins until it arrives: scene core-math-meas0401-today, the boards
-   plain wood strips, the mats plain straw squares ("waiting for art").
+   Art: order L23-SUKKAH (docs/art-orders/L23-SUKKAH.md), in the library and placed 2026-12-21: scene g3-sukkah-floor-wide, mat g3-sukkah-mat,
+   board g3-sukkah-board.
    F3.show(r, c, o)  draws the floor: o.mats (how many rows are covered; true = all), o.cells (a count laid one by one), o.boards [top, right, bottom, left],
                      o.labels (side lengths), o.q (the side marked ?).
    F3.area(o)        the act: mode 'rows' (tap a row to lay a whole row; then how many mats), mode 'one' (tap each square; then how many),
@@ -11,10 +11,10 @@
    F3.demo(sc, title, steps) a Watch me: steps { r, c, mats, cells, boards, labels, line }. */
 (function () {
   var $ = function (q) { return document.querySelector(q); }, $$ = function (q) { return Array.prototype.slice.call(document.querySelectorAll(q)); };
-  var MAT = '';   /* MAT: L23-SUKKAH-2 and the board L23-SUKKAH-3 when they arrive (plain straw squares and wood strips until then) */
+  var MAT = '/pics/g3-sukkah-mat.webp', BOARD = '/pics/g3-sukkah-board.webp';   /* L23-SUKKAH-2 (mat) and L23-SUKKAH-3 (board), placed 2026-12-21 */
   var F3 = window.F3 = {};
-  F3.SCENE = { pic: '/pics/core-math-meas0401-today.webp', alt: 'Boys lay square straw mats edge to edge to cover a sukkah floor', work: true };
-  F3.END = { pic: '/pics/core-math-meas0401-today.webp', alt: 'Boys lay square straw mats edge to edge to cover a sukkah floor' };
+  F3.SCENE = { pic: '/pics/g3-sukkah-floor-wide.webp', alt: 'Inside a sukkah with an empty wooden floor: a man carries straw mats, two boys carry a long board, fruit and paper chains hang up', work: true };
+  F3.END = { pic: '/pics/g3-sukkah-floor-wide.webp', alt: 'Inside a sukkah with an empty wooden floor: a man carries straw mats, two boys carry a long board, fruit and paper chains hang up' };
   var css = function () { if ($('#f3css')) return; var s = document.createElement('style'); s.id = 'f3css'; s.textContent =
     '.f3-back{position:absolute;left:3%;right:3%;top:24%;bottom:3%;background:rgba(255,248,232,.9);border:3px solid #b98a4e;border-radius:14px;box-shadow:0 4px 10px rgba(0,0,0,.25)}' +
     '.f3-cell{position:absolute;box-sizing:border-box;border:1.5px dashed rgba(122,62,0,.45);background:none;padding:0}' +
@@ -22,7 +22,7 @@
     '.f3-cell.on img{width:100%;height:100%;display:block}.f3-cell.tap{cursor:pointer}.f3-cell.new{animation:f3in .3s ease-out}' +
     '.f3-row{position:absolute;background:none;border:0;padding:0;cursor:pointer}' +
     '.f3-bd{position:absolute;box-sizing:border-box;border:2px dashed #2e7a3c;border-radius:6px;background:rgba(46,122,60,.08);padding:0;cursor:pointer}' +
-    '.f3-bd.on{border:1px solid #7a4a1c;border-radius:3px;background:linear-gradient(180deg,#c99559,#a8743c 55%,#8f5f2e);cursor:default}.f3-bd.on.v{background:linear-gradient(90deg,#c99559,#a8743c 55%,#8f5f2e)}' +
+    '.f3-bd.on{border:1px solid #7a4a1c;border-radius:3px;background:url(' + BOARD + ') 0 0/100% 100%;cursor:default}' +
     '.f3-bd:not(.on)::before{content:"";position:absolute;inset:-12px}' +
     '.f3-lb{position:absolute;transform:translate(-50%,-50%);font:900 clamp(10px,1.4vw,18px)/1 system-ui,sans-serif;color:#7a3e00;background:#ffe6a8;border-radius:8px;padding:2px 6px;white-space:nowrap;pointer-events:none}' +
     '.f3-ft{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font:900 clamp(9px,1.1vw,14px)/1 system-ui,sans-serif;color:#fff;text-shadow:0 1px 2px #000;pointer-events:none}' +
