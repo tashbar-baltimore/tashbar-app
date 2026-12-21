@@ -1,0 +1,480 @@
+{
+ "when": "2026-12-21T01:48:02.929Z",
+ "profile": {
+  "cpu": 4,
+  "down": 200000,
+  "up": 93750,
+  "rtt": 150
+ },
+ "viewport": "1366x768",
+ "rows": [
+  {
+   "page": "index",
+   "threeD": true,
+   "first": {
+    "ready": 10558,
+    "kbReady": 1153,
+    "fps": 4,
+    "settle": 34295,
+    "kb": 6055,
+    "files": 74,
+    "lcp": 656,
+    "cls": 0,
+    "block": 23398
+   },
+   "second": {
+    "ready": 10953,
+    "kbReady": 8,
+    "fps": 4,
+    "settle": 14502,
+    "kb": 11,
+    "files": 73,
+    "lcp": 456,
+    "cls": 0,
+    "block": 10819
+   }
+  },
+  {
+   "page": "g2-math/pv1",
+   "threeD": false,
+   "first": {
+    "ready": 1061,
+    "kbReady": 108,
+    "fps": 60,
+    "settle": 2382,
+    "kb": 358,
+    "files": 13,
+    "lcp": 2412,
+    "cls": 0.01,
+    "block": 0
+   },
+   "second": {
+    "ready": 590,
+    "kbReady": 1,
+    "fps": 60,
+    "settle": 707,
+    "kb": 2,
+    "files": 13,
+    "lcp": 720,
+    "cls": 0.009,
+    "block": 0
+   }
+  },
+  {
+   "page": "g2-math/add1",
+   "threeD": false,
+   "first": {
+    "ready": 927,
+    "kbReady": 85,
+    "fps": 60,
+    "settle": 2356,
+    "kb": 354,
+    "files": 12,
+    "lcp": 2384,
+    "cls": 0.01,
+    "block": 0
+   },
+   "second": {
+    "ready": 455,
+    "kbReady": 1,
+    "fps": 60,
+    "settle": 593,
+    "kb": 2,
+    "files": 12,
+    "lcp": 596,
+    "cls": 0.01,
+    "block": 0
+   }
+  },
+  {
+   "page": "g4-math/fact12",
+   "threeD": false,
+   "first": {
+    "ready": 1069,
+    "kbReady": 107,
+    "fps": 61,
+    "settle": 2452,
+    "kb": 372,
+    "files": 14,
+    "lcp": 2476,
+    "cls": 0.013,
+    "block": 0
+   },
+   "second": {
+    "ready": 578,
+    "kbReady": 1,
+    "fps": 61,
+    "settle": 698,
+    "kb": 2,
+    "files": 14,
+    "lcp": 672,
+    "cls": 0.017,
+    "block": 0
+   }
+  },
+  {
+   "page": "g6-math/vol7",
+   "threeD": false,
+   "first": {
+    "ready": 1100,
+    "kbReady": 110,
+    "fps": 61,
+    "settle": 2368,
+    "kb": 357,
+    "files": 14,
+    "lcp": 2384,
+    "cls": 0.014,
+    "block": 0
+   },
+   "second": {
+    "ready": 587,
+    "kbReady": 1,
+    "fps": 61,
+    "settle": 711,
+    "kb": 2,
+    "files": 14,
+    "lcp": 688,
+    "cls": 0.014,
+    "block": 0
+   }
+  },
+  {
+   "page": "reading/r3-1",
+   "threeD": false,
+   "first": {
+    "ready": 978,
+    "kbReady": 90,
+    "fps": 61,
+    "settle": 2189,
+    "kb": 321,
+    "files": 13,
+    "lcp": 928,
+    "cls": 0.009,
+    "block": 0
+   },
+   "second": {
+    "ready": 470,
+    "kbReady": 1,
+    "fps": 60,
+    "settle": 594,
+    "kb": 2,
+    "files": 13,
+    "lcp": 608,
+    "cls": 0.009,
+    "block": 0
+   }
+  },
+  {
+   "page": "g2-words/ws1",
+   "threeD": false,
+   "first": {
+    "ready": 1064,
+    "kbReady": 116,
+    "fps": 60,
+    "settle": 2137,
+    "kb": 311,
+    "files": 13,
+    "lcp": 2164,
+    "cls": 0.008,
+    "block": 0
+   },
+   "second": {
+    "ready": 574,
+    "kbReady": 1,
+    "fps": 60,
+    "settle": 695,
+    "kb": 2,
+    "files": 13,
+    "lcp": 684,
+    "cls": 0.008,
+    "block": 0
+   }
+  },
+  {
+   "page": "g6-words/ws5",
+   "threeD": false,
+   "first": {
+    "ready": 1001,
+    "kbReady": 97,
+    "fps": 60,
+    "settle": 2773,
+    "kb": 436,
+    "files": 15,
+    "lcp": 2796,
+    "cls": 0.015,
+    "block": 0
+   },
+   "second": {
+    "ready": 482,
+    "kbReady": 1,
+    "fps": 60,
+    "settle": 740,
+    "kb": 2,
+    "files": 15,
+    "lcp": 588,
+    "cls": 0.015,
+    "block": 0
+   }
+  },
+  {
+   "page": "grammar/g3-1",
+   "threeD": false,
+   "first": {
+    "ready": 997,
+    "kbReady": 90,
+    "fps": 60,
+    "settle": 2082,
+    "kb": 296,
+    "files": 13,
+    "lcp": 952,
+    "cls": 0.054,
+    "block": 0
+   },
+   "second": {
+    "ready": 467,
+    "kbReady": 1,
+    "fps": 60,
+    "settle": 604,
+    "kb": 2,
+    "files": 13,
+    "lcp": 452,
+    "cls": 0.01,
+    "block": 0
+   }
+  },
+  {
+   "page": "games/snowline/index",
+   "threeD": true,
+   "first": {
+    "ready": 9840,
+    "kbReady": 1486,
+    "fps": 4,
+    "settle": 17393,
+    "kb": 3088,
+    "files": 50,
+    "lcp": 13856,
+    "cls": 0.001,
+    "block": 8277
+   },
+   "second": {
+    "ready": 2751,
+    "kbReady": 8,
+    "fps": 4,
+    "settle": 2999,
+    "kb": 8,
+    "files": 50,
+    "lcp": 3012,
+    "cls": 0.001,
+    "block": 4625
+   }
+  },
+  {
+   "page": "games/cedar-peak/index",
+   "threeD": true,
+   "first": {
+    "ready": 9169,
+    "kbReady": 1366,
+    "fps": 4,
+    "settle": 16846,
+    "kb": 2988,
+    "files": 49,
+    "lcp": 9188,
+    "cls": 0.002,
+    "block": 8266
+   },
+   "second": {
+    "ready": 2889,
+    "kbReady": 8,
+    "fps": 4,
+    "settle": 3173,
+    "kb": 8,
+    "files": 49,
+    "lcp": 2896,
+    "cls": 0.002,
+    "block": 4462
+   }
+  },
+  {
+   "page": "games/sky-bridges/index",
+   "threeD": true,
+   "first": {
+    "ready": 4498,
+    "kbReady": 577,
+    "fps": 4,
+    "settle": 16464,
+    "kb": 2956,
+    "files": 48,
+    "lcp": 3608,
+    "cls": 0.01,
+    "block": 12483
+   },
+   "second": {
+    "ready": 5076,
+    "kbReady": 8,
+    "fps": 4,
+    "settle": 2382,
+    "kb": 8,
+    "files": 48,
+    "lcp": 2408,
+    "cls": 0.01,
+    "block": 7184
+   }
+  },
+  {
+   "page": "games/yard/index",
+   "threeD": true,
+   "first": {
+    "ready": 11702,
+    "kbReady": 1647,
+    "fps": 3,
+    "settle": 23501,
+    "kb": 4299,
+    "files": 62,
+    "lcp": 15744,
+    "cls": 0.001,
+    "block": 12851
+   },
+   "second": {
+    "ready": 3380,
+    "kbReady": 10,
+    "fps": 2,
+    "settle": 3380,
+    "kb": 10,
+    "files": 62,
+    "lcp": 3744,
+    "cls": 0.001,
+    "block": 5081
+   }
+  },
+  {
+   "page": "games/focus-cart/index",
+   "threeD": true,
+   "first": {
+    "ready": 1081,
+    "kbReady": 97,
+    "fps": 36,
+    "settle": 4903,
+    "kb": 830,
+    "files": 25,
+    "lcp": 3816,
+    "cls": 0.011,
+    "block": 175
+   },
+   "second": {
+    "ready": 701,
+    "kbReady": 2,
+    "fps": 24,
+    "settle": 1469,
+    "kb": 4,
+    "files": 25,
+    "lcp": 940,
+    "cls": 0.011,
+    "block": 2
+   }
+  },
+  {
+   "page": "games/case/index",
+   "threeD": true,
+   "first": {
+    "ready": 15396,
+    "kbReady": 2344,
+    "fps": 3,
+    "settle": 21425,
+    "kb": 3873,
+    "files": 70,
+    "lcp": 15404,
+    "cls": 0.001,
+    "block": 9345
+   },
+   "second": {
+    "ready": 5106,
+    "kbReady": 11,
+    "fps": 3,
+    "settle": 5102,
+    "kb": 11,
+    "files": 70,
+    "lcp": 5108,
+    "cls": 0.001,
+    "block": 6967
+   }
+  },
+  {
+   "page": "games/word-tower/index",
+   "threeD": false,
+   "first": {
+    "ready": 683,
+    "kbReady": 45,
+    "fps": 60,
+    "settle": 1608,
+    "kb": 228,
+    "files": 11,
+    "lcp": 632,
+    "cls": 0.004,
+    "block": 0
+   },
+   "second": {
+    "ready": 574,
+    "kbReady": 1,
+    "fps": 60,
+    "settle": 682,
+    "kb": 2,
+    "files": 11,
+    "lcp": 552,
+    "cls": 0.004,
+    "block": 0
+   }
+  },
+  {
+   "page": "games/market/index",
+   "threeD": false,
+   "first": {
+    "ready": 714,
+    "kbReady": 54,
+    "fps": 61,
+    "settle": 1629,
+    "kb": 233,
+    "files": 11,
+    "lcp": 664,
+    "cls": 0.003,
+    "block": 0
+   },
+   "second": {
+    "ready": 566,
+    "kbReady": 1,
+    "fps": 60,
+    "settle": 675,
+    "kb": 2,
+    "files": 11,
+    "lcp": 540,
+    "cls": 0.003,
+    "block": 0
+   }
+  },
+  {
+   "page": "games/bakery/index",
+   "threeD": false,
+   "first": {
+    "ready": 698,
+    "kbReady": 45,
+    "fps": 60,
+    "settle": 1836,
+    "kb": 272,
+    "files": 11,
+    "lcp": 652,
+    "cls": 0.008,
+    "block": 0
+   },
+   "second": {
+    "ready": 573,
+    "kbReady": 1,
+    "fps": 60,
+    "settle": 676,
+    "kb": 2,
+    "files": 11,
+    "lcp": 564,
+    "cls": 0.008,
+    "block": 0
+   }
+  }
+ ]
+}
