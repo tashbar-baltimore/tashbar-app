@@ -21,6 +21,7 @@
   /* long division of a/b (a < b): the digits before the repeat, and the digits that repeat */
   function rep(a, b) { var seen = {}, ds = '', r = a % b; while (r && seen[r] == null) { seen[r] = ds.length; r *= 10; ds += Math.floor(r / b); r %= b; } return r ? [ds.slice(0, seen[r]), ds.slice(seen[r])] : [ds, '']; }
   function text(x) {
+    if (x.n < 0) return '\u2212' + text(N(-x.n, x.d, x.form, x.p));   /* below zero: the real minus sign */
     if (x.form === 'd') { var v = x.n / x.d, s = v.toFixed(x.p); return s; }
     if (x.form === 'p') return String(Math.round(x.n / x.d * 100000) / 1000) + '%';   /* a percent */
     if (x.form === 'r') { var q = rep(x.n, x.d); return '0.' + q[0] + q[1].split('').join('\u0305') + '\u0305'; }   /* digits that never stop, with the bar as dec8 writes it: 0.3̅ */
@@ -35,7 +36,8 @@
     { id: 'c1', name: 'The Upper River', levels: ['W1', 'W2', 'W3', 'W4'] },
     { id: 'c2', name: 'The Middle River', levels: ['W5', 'W6', 'W7'] },
     { id: 'c3', name: 'The Lower River', levels: ['W8', 'W9', 'W10'] },
-    { id: 'c4', name: 'The River Mouth', levels: ['W11', 'W12'] }
+    { id: 'c4', name: 'The River Mouth', levels: ['W11', 'W12'] },
+    { id: 'c5', name: 'The Open Sea', levels: ['W13', 'W14', 'W15', 'W16'] }
   ];
   var LV = [];
   function level(o) { o.n = LV.length; o.items = []; LV.push(o); return o; }
@@ -51,7 +53,7 @@
     var rm = onMark(it.right, it.line), took = [it.right];
     it.wrong = [];
     (it.cands || []).forEach(function (c) {
-      if (it.wrong.length >= 2 || c.x.n <= 0 || c.x.d <= 0) return;   /* never a channel at 0 (0/2 is no answer a student gives) */
+      if (it.wrong.length >= 2 || c.x.n === 0 || c.x.d <= 0 || (c.x.n < 0 && val(it.line.lo) >= 0)) return;   /* never a channel at 0 (0/2 is no answer a student gives); below zero only on a rope that goes there */
       var v = val(fr(c.x)); if (v < lo - 1e-9 || v > hi + 1e-9) return;
       if (it.kind === 'spot' && onMark(c.x, it.line) !== rm) return;
       if (it.kind === 'spot' && (Math.abs(v - hi) < 1e-9 || Math.abs(v - lo) < 1e-9)) return;   /* no wrong channel under the rope's end board */
@@ -67,6 +69,7 @@
   var PARTS = { 2: ['half', 'halves'], 3: ['third', 'thirds'], 4: ['fourth', 'fourths'], 5: ['fifth', 'fifths'], 6: ['sixth', 'sixths'], 8: ['eighth', 'eighths'], 10: ['tenth', 'tenths'], 12: ['twelfth', 'twelfths'], 20: ['twentieth', 'twentieths'], 9: ['ninth', 'ninths'] };
   function sayF(n, d) { return (NAMES[n] || n) + ' ' + PARTS[d][n === 1 ? 0 : 1]; }
   function say(x) {
+    if (x.n < 0) return 'negative ' + say(N(-x.n, x.d, x.form, x.p));
     if (x.form === 'p') return Math.round(x.n / x.d * 100000) / 1000 + ' percent';
     if (x.form === 'r') { var q = rep(x.n, x.d); return 'zero point ' + (q[0] + q[1]).split('').join(' ') + ', the ' + q[1] + ' goes on and on'; }
     if (x.form === 'd') return text(x).replace(/^0\./, 'zero point ').replace(/\./, ' point ').replace(/(\d)(?=\d)/g, '$1 ');
@@ -654,6 +657,141 @@
       push(W12, { kind: 'pick', h: 3, t: 'Steer to the biggest.', say: 'Steer to the biggest one.', line: 'auto', right: r, cands: g.slice(1).map(function (c) {
         return { x: c, slip: 'most', why: (c.form === 'f' ? eqs(c) + '. That is' : text(c) + ' is') + ' less than ' + dec(r) + '.' };
       }), why: (r.form === 'f' ? eqs(r) + '. It is' : text(r) + ' is') + ' the most.' });
+    });
+  })();
+
+  /* ================= CHAPTER 5: The Open Sea (below zero: g6-math int7a, int7b; g7-math rat8a, rat8b) ================= */
+  /* the sea ropes run below zero: 0 in the middle, negatives to the left */
+  function zr(H, t, lab) { var m = []; for (var v = -H; v <= H + 1e-9; v += lab) m.push(Z1(v)); return { lo: [-H * 1000, 1000], hi: [H * 1000, 1000], tick: [Math.round(t * 1000), 1000], marks: m }; }
+  function Z1(v) { v = Math.round(v * 1000) / 1000; return v === Math.round(v) ? N(v, 1, 'm') : Dn(v); }   /* a whole number, or a decimal */
+  function sg(v) { return v < 0 ? '(\u2212' + Math.abs(v) + ')' : String(v); }   /* a number after a sign: 4 − (−2) */
+  function nm(v) { return v < 0 ? '\u2212' + Math.abs(v) : String(v); }
+  function sz(a, b) { return Math.max(Math.abs(a), Math.abs(b)); }
+  /* the wrong channels the lessons name for a + b: added the sizes (signs differ), the wrong sign, and same signs that dropped the minus */
+  function plusSlips(a, b, s) {
+    var c = [];
+    if (a * b < 0) {
+      var big = Math.abs(a) > Math.abs(b) ? a : b, sizes = Math.round((a < 0 ? -1 : 1) * (Math.abs(a) + Math.abs(b)) * 1000) / 1000;
+      c.push({ x: Z1(sizes), slip: 'sizes', why: 'Different signs: take the smaller size away.' });
+      if (s) c.push({ x: Z1(-s), slip: 'sign', why: 'The ' + Math.abs(big) + ' is bigger, and it is ' + (big > 0 ? 'plus.' : 'below zero.') });
+    } else {
+      c.push({ x: Z1(-s), slip: 'sign', why: 'Both are ' + (s < 0 ? 'below zero' : 'plus') + ', so the answer is too.' });
+      c.push({ x: Z1(Math.round((Math.abs(a) - Math.abs(b)) * (s < 0 ? -1 : 1) * 1000) / 1000), slip: 'sizes', why: 'Same signs: add the sizes.' });
+    }
+    return c;
+  }
+  function rule(a, b, s) { return a * b < 0 ? 'Different signs: ' + sz(a, b) + ' − ' + Math.min(Math.abs(a), Math.abs(b)) + ' = ' + Math.abs(s) + '. ' + nm(a) + ' + ' + sg(b) + ' = ' + nm(s) + '.' : nm(a) + ' + ' + sg(b) + ' = ' + nm(s) + '.'; }
+
+  /* W13 Add and take away below zero (g6-math/int7a, MATH.NUM.L07.01). Head-on: added the sizes; kept the wrong sign; subtract a negative. */
+  var W13 = level({ id: 'W13', ch: 'c5', skill: 'MATH.NUM.L07.01', lesson: 'g6-math/int7a', name: 'Below zero', short: 'Add and take away below zero' });
+  (function () {
+    [[-3, 5], [-6, 2], [4, -7], [-2, -5], [3, -8], [-7, 4], [5, -2], [-4, -3], [-8, 6], [2, -6], [-1, -6], [6, -9]].forEach(function (x, i) {
+      var a = x[0], b = x[1], s = a + b, o = i % 2 ? 2 : -2;
+      push(W13, { kind: 'spot', h: a * b < 0 ? 2 : 1, t: 'Steer to ' + nm(a) + ' + ' + sg(b) + '.', say: 'Steer to ' + say(Z1(a)) + ' plus ' + say(Z1(b)) + '.', line: zr(10, 1, 5), right: Z1(s),
+        cands: plusSlips(a, b, s).concat([{ x: Z1(s + o), slip: 'count', why: 'Start at ' + nm(a) + '. Go ' + Math.abs(b) + (b < 0 ? ' left.' : ' right.') }, { x: Z1(s - o), slip: 'count', why: 'Start at ' + nm(a) + '. Go ' + Math.abs(b) + (b < 0 ? ' left.' : ' right.') }]),
+        why: rule(a, b, s) });
+    });
+    /* take away: add the opposite */
+    [[-2, -5], [3, -4], [-6, -2], [4, 7], [-1, -6], [5, -3], [-7, 2], [2, -5], [-3, 4], [1, -7]].forEach(function (x, i) {
+      var a = x[0], b = x[1], r = a - b, o = i % 2 ? 2 : -2;
+      push(W13, { kind: 'spot', h: b < 0 ? 3 : 2, t: 'Steer to ' + nm(a) + ' − ' + sg(b) + '.', say: 'Steer to ' + say(Z1(a)) + ' take away ' + say(Z1(b)) + '.', line: zr(10, 1, 5), right: Z1(r), cands: [
+        { x: Z1(a + b), slip: 'opp', why: 'Take away ' + sg(b) + ' means add ' + nm(-b) + '.' },
+        { x: Z1(-r), slip: 'sign', why: nm(a) + ' + ' + sg(-b) + ' = ' + nm(r) + '.' },
+        { x: Z1(r + o), slip: 'count', why: 'Add the opposite: ' + nm(a) + ' + ' + sg(-b) + '.' }],
+        why: nm(a) + ' − ' + sg(b) + ' = ' + nm(a) + ' + ' + sg(-b) + ' = ' + nm(r) + '.' });
+    });
+    /* which is the most? below zero, a bigger size is less */
+    [[-1, -8, -3], [-2, -9, -5], [0, -6, -4], [-4, -7, -10], [-3, -12, -6], [1, -9, -2]].forEach(function (x) {
+      var r = x[0];
+      push(W13, { kind: 'pick', h: 2, t: 'Steer to the biggest.', say: 'Steer to the biggest number.', line: zr(20, 2, 10), right: Z1(r), cands: x.slice(1).map(function (v) {
+        return { x: Z1(v), slip: 'most', why: 'Below zero, a bigger size is less. ' + nm(v) + ' < ' + nm(r) + '.' }; }),
+        why: nm(r) + ' is the farthest to the right.' });
+    });
+  })();
+
+  /* W14 Times and divide below zero (g6-math/int7b, MATH.NUM.L08.02). Head-on: the sign (different signs: negative; same signs: positive); added. */
+  var W14 = level({ id: 'W14', ch: 'c5', skill: 'MATH.NUM.L08.02', lesson: 'g6-math/int7b', name: 'Times below zero', short: 'The sign first' });
+  (function () {
+    function sign(a, b) { return a * b < 0 ? 'Different signs: negative.' : 'Same signs: positive.'; }
+    /* drops on the rope: 3 × (−4) is three drops of 4 */
+    [[3, -4], [2, -6], [4, -3], [5, -2], [2, -8], [3, -6], [4, -4], [6, -3]].forEach(function (x, i) {
+      var a = x[0], b = x[1], p = a * b, o = (i % 2 ? 1 : -1) * (Math.abs(b) >= 3 ? b : 2 * b);
+      push(W14, { kind: 'spot', h: 1, t: 'Steer to ' + a + ' × ' + sg(b) + '.', say: 'Steer to ' + a + ' times ' + say(Z1(b)) + '.', line: zr(20, 1, 10), right: Z1(p), cands: [
+        { x: Z1(-p), slip: 'sign', why: a + ' drops of ' + Math.abs(b) + ' go below zero.' },
+        { x: Z1(p + o), slip: 'count', why: a + ' drops of ' + Math.abs(b) + ': ' + a + ' × ' + Math.abs(b) + ' = ' + Math.abs(p) + '.' },
+        { x: Z1(p - o), slip: 'count', why: a + ' drops of ' + Math.abs(b) + ': ' + a + ' × ' + Math.abs(b) + ' = ' + Math.abs(p) + '.' }],
+        why: a + ' drops of ' + Math.abs(b) + ': ' + nm(p) + '.' });
+    });
+    [[-4, 3], [-5, -2], [6, -2], [-3, -3], [-7, 2], [4, -5], [-2, -8], [-6, -1], [-9, -2], [3, -7]].forEach(function (x) {
+      var a = x[0], b = x[1], p = a * b;
+      push(W14, { kind: 'pick', h: a < 0 && b < 0 ? 3 : 2, t: 'Steer to ' + nm(a) + ' × ' + sg(b) + '.', say: 'Steer to ' + say(Z1(a)) + ' times ' + say(Z1(b)) + '.', line: zr(20, 2, 10), right: Z1(p), cands: [
+        { x: Z1(-p), slip: 'sign', why: sign(a, b) + ' ' + Math.abs(a) + ' × ' + Math.abs(b) + ' = ' + Math.abs(p) + '.' },
+        { x: Z1(a + b), slip: 'add', why: 'Times, not plus. ' + sign(a, b) }],
+        why: sign(a, b) + ' ' + nm(a) + ' × ' + sg(b) + ' = ' + nm(p) + '.' });
+    });
+    [[-12, 3], [-20, -4], [18, -6], [-15, -5], [16, -8], [-16, 2], [10, -5], [-14, -7]].forEach(function (x, i) {
+      var a = x[0], b = x[1], q = a / b;
+      push(W14, { kind: 'pick', h: 2, t: 'Steer to ' + nm(a) + ' ÷ ' + sg(b) + '.', say: 'Steer to ' + say(Z1(a)) + ' divided by ' + say(Z1(b)) + '.', line: zr(20, 2, 10), right: Z1(q), cands: [
+        { x: Z1(-q), slip: 'sign', why: sign(a, b) + ' ' + Math.abs(a) + ' ÷ ' + Math.abs(b) + ' = ' + Math.abs(q) + '.' },
+        { x: Z1(q + (i % 2 ? 1 : -1) * (q < 0 ? -1 : 1)), slip: 'count', why: 'What times ' + sg(b) + ' is ' + nm(a) + '? ' + nm(q) + '.' }],
+        why: nm(q) + ' × ' + sg(b) + ' = ' + nm(a) + '. So ' + nm(a) + ' ÷ ' + sg(b) + ' = ' + nm(q) + '.' });
+    });
+  })();
+
+  /* W15 Decimals and fractions below zero, plus and take away (g7-math/rat8a, MATH.NUM.L08.01). Head-on: −2.5 + 4 = −6.5 (added the sizes), −1.5 (kept the minus). */
+  var W15 = level({ id: 'W15', ch: 'c5', skill: 'MATH.NUM.L08.01', lesson: 'g7-math/rat8a', name: 'Decimals below zero', short: 'Different signs: take away' });
+  (function () {
+    [[-2.5, 4], [1.5, -4], [-3.5, 1], [-1.5, -2], [2, -4.5], [-0.5, 3], [3.5, -1.5], [-4, 2.5], [-1, -2.5], [4.5, -2]].forEach(function (x, i) {
+      var a = x[0], b = x[1], s = Math.round((a + b) * 10) / 10, o = i % 2 ? 1 : -1;
+      push(W15, { kind: 'spot', h: a * b < 0 ? 2 : 1, t: 'Steer to ' + nm(a) + ' + ' + sg(b) + '.', say: 'Steer to ' + say(Z1(a)) + ' plus ' + say(Z1(b)) + '.', line: zr(5, 0.5, 5), right: Z1(s),
+        cands: plusSlips(a, b, s).concat([{ x: Z1(s + o), slip: 'count', why: 'Start at ' + nm(a) + '. Go ' + Math.abs(b) + (b < 0 ? ' left.' : ' right.') }]),
+        why: rule(a, b, s) });
+    });
+    [[-1.5, -4], [2.5, -1.5], [-3, -0.5], [0.5, 2.5], [-2.5, 1.5], [1.5, -2], [-0.5, -3.5], [3, 4.5]].forEach(function (x) {
+      var a = x[0], b = x[1], r = Math.round((a - b) * 10) / 10;
+      push(W15, { kind: 'pick', h: 3, t: 'Steer to ' + nm(a) + ' − ' + sg(b) + '.', say: 'Steer to ' + say(Z1(a)) + ' take away ' + say(Z1(b)) + '.', line: zr(10, 1, 5), right: Z1(r), cands: [
+        { x: Z1(Math.round((a + b) * 10) / 10), slip: 'opp', why: 'Take away ' + sg(b) + ' means add ' + nm(-b) + '.' },
+        { x: Z1(-r), slip: 'sign', why: nm(a) + ' + ' + sg(-b) + ' = ' + nm(r) + '.' }],
+        why: nm(a) + ' − ' + sg(b) + ' = ' + nm(a) + ' + ' + sg(-b) + ' = ' + nm(r) + '.' });
+    });
+    /* fourths below zero, on a rope cut in fourths */
+    [[-3, 1], [1, -3], [-2, -3], [3, -5], [-5, 2], [2, -7], [-1, -2], [6, -1]].forEach(function (x, i) {
+      var a = x[0], b = x[1], s = a + b, Q = { lo: [-2, 1], hi: [2, 1], tick: [1, 4], marks: [-2, -1, 0, 1, 2].map(function (w) { return N(w, 1, 'm'); }) };
+      var sl = plusSlips(a, b, s).map(function (c) { return { x: N(Math.round(val(fr(c.x))), 4), slip: c.slip, why: c.why }; });
+      push(W15, { kind: 'spot', h: 2, t: 'Steer to ' + nm(a) + '/4 + ' + (b < 0 ? '(\u2212' + -b + '/4)' : b + '/4') + '.', say: 'Steer to ' + say(N(a, 4)) + ' plus ' + say(N(b, 4)) + '.', line: Q, right: N(s, 4),
+        cands: sl.concat([{ x: N(s + (i % 2 ? 1 : -1), 4), slip: 'count', why: 'Count fourths: ' + nm(a) + ' + ' + sg(b) + ' = ' + nm(s) + '.' }]),
+        why: 'In fourths: ' + nm(a) + ' + ' + sg(b) + ' = ' + nm(s) + '. So ' + text(N(s, 4)) + '.' });
+    });
+  })();
+
+  /* W16 Times and divide decimals and fractions below zero (g7-math/rat8b, MATH.NUM.L08.03). Head-on: −1/2 × (−4) = −2 (kept the minus); 1/2 ÷ 4 for 1/2 × 4. */
+  var W16 = level({ id: 'W16', ch: 'c5', skill: 'MATH.NUM.L08.03', lesson: 'g7-math/rat8b', name: 'Times below zero', short: 'The sign first' });
+  (function () {
+    function sign(a, b) { return a * b < 0 ? 'Different signs: negative.' : 'Same signs: plus.'; }
+    [[-0.5, 4], [-1.5, -2], [2.5, -2], [-0.4, -5], [1.2, -3], [-0.3, -4], [-2, 0.5], [0.6, -5]].forEach(function (x) {
+      var a = x[0], b = x[1], p = Math.round(a * b * 100) / 100;
+      push(W16, { kind: 'pick', h: 2, t: 'Steer to ' + nm(a) + ' × ' + sg(b) + '.', say: 'Steer to ' + say(Z1(a)) + ' times ' + say(Z1(b)) + '.', line: zr(10, 1, 5), right: Z1(p), cands: [
+        { x: Z1(-p), slip: 'sign', why: sign(a, b) + ' ' + Math.abs(a) + ' × ' + Math.abs(b) + ' = ' + Math.abs(p) + '.' },
+        { x: Z1(Math.round((a + b) * 10) / 10), slip: 'add', why: 'Times, not plus. ' + sign(a, b) }],
+        why: sign(a, b) + ' ' + nm(a) + ' × ' + sg(b) + ' = ' + nm(p) + '.' });
+    });
+    /* a fraction times a whole number below zero */
+    [[-1, 2, -4], [-1, 3, 6], [2, 3, -3], [-3, 4, -8], [-1, 4, 12], [1, 2, -10], [-2, 5, -10], [3, 4, -4]].forEach(function (x) {
+      var n = x[0], d = x[1], w = x[2], r = n * w / d, f = (n < 0 ? '(\u2212' + -n : '' + n) + '/' + d + (n < 0 ? ')' : '');
+      push(W16, { kind: 'pick', h: 3, t: 'Steer to ' + (n < 0 ? '\u2212' + -n : n) + '/' + d + ' × ' + sg(w) + '.', say: 'Steer to ' + say(N(n, d)) + ' times ' + say(Z1(w)) + '.', line: zr(10, 1, 5), right: Z1(r), cands: [
+        { x: Z1(-r), slip: 'sign', why: sign(n, w) + ' ' + Math.abs(n) + '/' + d + ' of ' + Math.abs(w) + ' is ' + Math.abs(r) + '.' },
+        { x: N(n * (w < 0 ? -1 : 1), d * Math.abs(w)), slip: 'div', why: 'Times ' + nm(w) + ', not divide by ' + Math.abs(w) + '.' }],
+        why: sign(n, w) + ' ' + Math.abs(n) + '/' + d + ' of ' + Math.abs(w) + ' is ' + Math.abs(r) + (r < 0 ? ', so ' + nm(r) : '') + '.' });
+    });
+    /* divide a fraction below zero: flip the second, then multiply */
+    [[-1, 2, 1, 4], [3, 4, -1, 2], [-2, 3, -1, 3], [1, 2, -1, 6], [-3, 5, 1, 5], [-1, 4, -1, 8]].forEach(function (x) {
+      var a = x[0], b = x[1], c = x[2], d = x[3], q = F(a * d, b * c), qv = q[0] / q[1];
+      var R2 = q[1] === 1 ? Z1(qv) : N(q[0], q[1]);
+      function fx(n, dd) { return (n < 0 ? '\u2212' + -n : n) + '/' + dd; }
+      push(W16, { kind: 'pick', h: 3, t: 'Steer to ' + fx(a, b) + ' ÷ ' + (c < 0 ? '(' + fx(c, d) + ')' : fx(c, d)) + '.', say: 'Steer to ' + say(N(a, b)) + ' divided by ' + say(N(c, d)) + '.', line: zr(10, 1, 5), right: R2, cands: [
+        { x: q[1] === 1 ? Z1(-qv) : N(-q[0], q[1]), slip: 'sign', why: sign(a, c) + ' Then flip and multiply.' },
+        { x: N(a * c * (b * d < 0 ? -1 : 1), b * d), slip: 'flip', why: 'Flip ' + fx(Math.abs(c), d) + ' to ' + d + '/' + Math.abs(c) + '. Then multiply.' }],
+        why: fx(a, b) + ' × ' + fx(d * (c < 0 ? -1 : 1), Math.abs(c)) + ' = ' + text(R2) + '.' });
     });
   })();
   /* an empty level never ships: the console tells the builder */
