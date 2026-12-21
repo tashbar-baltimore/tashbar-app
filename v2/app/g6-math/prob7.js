@@ -154,10 +154,21 @@
   /* "Watch me" at the booth: each step { line, draw: function } */
   var demo = function (sc, title, steps) {
     PV.show(sc, STAGE.say(title) + '<ol class="demo" id="dmo"></ol>'); var k = 0; steps[0].draw();
-    var step = function () { if (k >= steps.length) { PV.next('Your turn! I will help', function () { PV.go(); }); return; } var o = steps[k++]; o.draw();
+    var step = function () { if (k >= steps.length) { PV.next('Your turn! I will help', steps.done || function () { PV.go(); }); return; } var o = steps[k++]; o.draw();
       $('#dmo').insertAdjacentHTML('beforeend', '<li>' + o.line + '</li>'); STAGE.speak(o.line); setTimeout(step, 1800); };
     PV.next('Show me', function () { $('#nav').innerHTML = ''; step(); });
   };
+  /* teach it again, another way (L.reteach): screen ids teach9, then we9, as PV.reteach names them; then back to set C */
+  var again = function (sc, back, title, steps, item, hint) { var keep = window.__pv; window.__pv = { idx: -1, id: 'teach9' };
+    steps.done = function () { window.__pv = { idx: -1, id: 'we9' }; PV.nextHint = [hint, false]; PV.ask(sc, item(), 'learn', function () { window.__pv = keep; back(); }); };
+    demo(sc, title, steps); };
+  var reteach = function (sc, back) { var P5 = ['red', 'blue', 'blue', 'red', 'blue'];
+    again(sc, back, 'Another way: one marble, <em>one part</em>.', [
+      { draw: function () { marbles({ list: P5 }); }, line: '2 red and 3 blue marbles.' },
+      { draw: function () { spinLine({ parts: P5 }); }, line: 'Make each marble one equal part: 5 parts.' },
+      { draw: function () { spinLine({ parts: P5 }); }, line: '2 of the 5 parts are red.' },
+      { draw: function () { marbles({ list: P5, on: { 0: 1, 3: 1 } }); }, line: 'Chance of red: 2 of 5 = 2/5.' }],
+    I.bag, 'How many win? How many in all? Winners over all.'); };
   var S = [], bx = { stars: 1 }, D5 = ['red', 'blue', 'blue', 'red', 'blue'];
   S.push({ id: 'hook', sec: 'warm', label: 'Today', run: function (sc) {
     PV.show(sc, STAGE.say('Find the <em>chance</em>: from 0 to 1.') + '<p class="hline">The games booth at the Chanukah fair.</p>');
@@ -210,5 +221,5 @@
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
   G4.checkScreen(S, checkSet, bx);
   G4.done(S, { say: 'Chance: <em>winners</em> ÷ all. Two at once: multiply.', pic: PIC.tickets, alt: PIC.ticketsAlt, title: 'The games booth', home: 'Toss a coin 20 times. Count the heads. Is it about 10?' }, bx);
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ scene: { pic: PIC.scene, alt: PIC.alt, work: true }, game: { game: 'sky-bridges', skill: 'MATH.STAT.L08.02', lv: 'CH' }, shufPicks: true, id: 'g6-prob7', skill: 'I can find the chance of a pick, and count the pairs for two dreidels.', builds: 'Level 6: fractions, decimals and percents', grower: { label: 'Tickets', slots: 24 }, screens: S }); });
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ scene: { pic: PIC.scene, alt: PIC.alt, work: true }, game: { game: 'sky-bridges', skill: 'MATH.STAT.L08.02', lv: 'CH' }, shufPicks: true, id: 'g6-prob7', skill: 'I can find the chance of a pick, and count the pairs for two dreidels.', builds: 'Level 6: fractions, decimals and percents', grower: { label: 'Tickets', slots: 24 }, reteach: reteach, screens: S }); });
 })();

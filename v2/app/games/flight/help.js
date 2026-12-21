@@ -15,7 +15,7 @@
     F3: ['A line of symmetry folds the field into two halves that match.', 'Try each fold: up and down, side to side, corner to corner.', 'A rectangle folds 2 ways. Not on the slant.', 'A square folds 4 ways.'],
     F4: ['Read the sides and the corners first.', 'Count the pairs of parallel sides.', 'Fold it in your mind. Do the halves match?']
   };
-  var TAG = { gate: 'Name the point', drop: 'Drop the crate', far: 'How far?', corner: 'The 4th lantern', walk: 'Fly the path', land: 'Land', count: 'Count', roads: 'Two roads' };
+  var TAG = { gate: 'Name the point', what: 'Which house?', drop: 'Drop the crate', far: 'How far?', corner: 'The 4th lantern', walk: 'Fly the path', land: 'Land', count: 'Count', roads: 'Two roads' };
   window.FLIGHTHELP = {
     esc: esc, nums: nums,
     prompt: function (it) { return { html: nums(it.t), say: it.say, tag: TAG[it.kind] || '' }; },

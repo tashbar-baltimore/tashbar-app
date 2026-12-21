@@ -116,6 +116,16 @@
     { name: 'All the moves', n: 2, gen: function (k) { return [I.flipP, I.quarterP][k](); } }
   ];
   var checkSet = function () { return [I.slideP(), I.flipP(), I.half(), I.which(), I.ang(), I.quarterP()]; };
+  /* teach it again, another way (L.reteach): screen ids teach9, then we9, as PV.reteach names them; then back to set C */
+  var again = function (sc, back, title, steps, item, hint) { var keep = window.__pv; window.__pv = { idx: -1, id: 'teach9' };
+    steps.done = function () { window.__pv = { idx: -1, id: 'we9' }; PV.nextHint = [hint, false]; PV.ask(sc, item(), 'learn', function () { window.__pv = keep; back(); }); };
+    demo(sc, title, steps); };
+  var reteach = function (sc, back) { again(sc, back, 'Another way: <em>count</em> to the line.', [
+      { line: 'A is at (2, 3). Flip it over the x-axis.', pins: [tile(2, 3)], pts: [[2, 3, 'A']] },
+      { line: 'A is 3 above the x-axis.', pins: [tile(2, 3)], path: [[2, 3], [2, 0]] },
+      { line: 'Go 3 more, below it.', pins: [ghost(2, 3)], path: [[2, 3], [2, 0], [2, -3]] },
+      { line: 'It lands at <b>(2, −3)</b>. The same distance on the other side.', pins: [ghost(2, 3), tile(2, -3, 'flipx')], pts: [[2, -3, 'A′']] }],
+    I.flipP, 'Count to the line. Go the same number past it.'); };
   var S = [], bx = { stars: 1 };
   S.push({ id: 'hook', sec: 'warm', label: 'Today', run: function (sc) {
     PV.show(sc, STAGE.say('<em>Slide, flip and turn</em> a tile.') + '<p class="hline">You move an L of four tiles on the hall floor.</p>');
@@ -128,7 +138,7 @@
     PV.ask(sc, { kind: 'pick', keep: true, say: 'Warm-up! Which quadrant is (−3, 4) in?', show: grid([[-3, 4]]), opts: ['I', 'II', 'III', 'IV'], right: 1, n: 'II', short: 'quadrant', why: 'Left and up: <b>II</b>.' }, 'learn', PV.go);
   } });
   var ghost = function (x, y) { return Lp(x, y, '', .45); }, tile = function (x, y, t) { return Lp(x, y, t); };
-  var demo = function (sc, title, steps) { steps.forEach(function (o) { if (o.pins) o.pins = [].concat.apply([], o.pins); }); PV.gridDemo(sc, title, FLOOR, steps); };
+  var demo = function (sc, title, steps) { steps.forEach(function (o) { if (o.pins) o.pins = [].concat.apply([], o.pins); }); PV.gridDemo(sc, title, FLOOR, steps, steps.done); };
   S.push({ id: 'teach1', sec: 'learn', label: 'Watch me: slide', run: function (sc) {
     demo(sc, 'Watch: a <em>slide</em>.', [{ line: 'The corner tile is at A (−2, −1).', pins: [tile(-2, -1)], pts: [[-2, -1, 'A']] },
       { line: '3 right: x is −2 + 3 = 1.', pins: [ghost(-2, -1), tile(1, -1)], path: [[-2, -1], [1, -1]] },
@@ -171,5 +181,5 @@
   window.addEventListener('DOMContentLoaded', function () { PV.run({ scene: { pic: PIC.scene, alt: PIC.alt, tall: true,
     /* the tiles he lays right line the floor's edge */
     grows: { pieces: [TILE], size: 6.5, n: 24, at: (function () { var a = []; for (var i = 0; i < 12; i++) a.push([5 + i * 8.2, 4.5]); for (var j = 0; j < 12; j++) a.push([5 + j * 8.2, 95.5]); return a; })() } },
-    game: { game: 'sky-bridges', skill: 'MATH.GEO.L09.01' }, shufPicks: true, id: 'g8-tran9', skill: 'I can slide, flip and turn a shape on a grid.', builds: 'Level 6: the four quadrants', grower: { label: 'Tiles laid', slots: 24 }, screens: S }); });
+    game: { game: 'sky-bridges', skill: 'MATH.GEO.L09.01' }, shufPicks: true, id: 'g8-tran9', skill: 'I can slide, flip and turn a shape on a grid.', builds: 'Level 6: the four quadrants', grower: { label: 'Tiles laid', slots: 24 }, reteach: reteach, screens: S }); });
 })();

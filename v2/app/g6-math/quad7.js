@@ -123,10 +123,20 @@
     PV.show(sc, STAGE.say(title) + '<ol class="demo" id="dmo"></ol>'); var k = 0;
     var paint = function (o) { if ($('#pvspots')) $('#pvspots').innerHTML = '<div class="pv-iqyard">' + nline(o.op, o.a, '', o.lo).replace('width="300" height="72"', 'style="width:100%;height:auto"') + '</div>'; };
     paint(steps[0]);
-    var step = function () { if (k >= steps.length) { PV.next('Your turn! I will help', function () { PV.go(); }); return; } var o = steps[k++]; paint(o);
+    var step = function () { if (k >= steps.length) { PV.next('Your turn! I will help', steps.done || function () { PV.go(); }); return; } var o = steps[k++]; paint(o);
       $('#dmo').insertAdjacentHTML('beforeend', '<li>' + o.line + '</li>'); STAGE.speak(o.line); setTimeout(step, 1800); };
     PV.next('Show me', function () { $('#nav').innerHTML = ''; step(); });
   };
+  /* teach it again, another way (L.reteach): screen ids teach9, then we9, as PV.reteach names them; then back to set C */
+  var again = function (sc, back, title, steps, item, hint) { var keep = window.__pv; window.__pv = { idx: -1, id: 'teach9' };
+    steps.done = function () { window.__pv = { idx: -1, id: 'we9' }; PV.nextHint = [hint, false]; PV.ask(sc, item(), 'learn', function () { window.__pv = keep; back(); }); };
+    lineDemo(sc, title, steps); };
+  var reteach = function (sc, back) {
+    again(sc, back, 'Another way: <em>test</em> a number.', [
+      { line: 'x &gt; 2. Is 3 in? 3 is more than 2. Yes.', op: '>', a: 2, lo: -3 },
+      { line: 'Is 2 in? 2 is not more than 2. Open dot.', op: '>', a: 2, lo: -3 },
+      { line: 'Is 1 in? No. The numbers in are to the right.', op: '>', a: 2, lo: -3 }],
+    I.draw, 'Test a number. Is it in? Then draw.'); };
   S.push({ id: 'teach1', sec: 'learn', label: 'Watch me: more than, less than', run: function (sc) {
     lineDemo(sc, 'x &gt; 3: every number <em>past 3</em>.', [
       { line: 'x &gt; 3: 4, 5, 6 all work. The arrow goes right.', op: '>', a: 3, lo: -2 },
@@ -164,5 +174,5 @@
   window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, scene: { pic: PIC.scene, alt: PIC.alt, tall: true,
     /* the booths he gets right stand round the yard, on the grass */
     grows: { pieces: [BOOTH[0][1], BOOTH[1][1], BOOTH[2][1]], size: 7, n: 24, at: (function () { var a = []; for (var i = 0; i < 8; i++) { a.push([7, 16 + i * 10.5]); a.push([93, 16 + i * 10.5]); } for (var j = 0; j < 8; j++) a.push([22 + j * 8, 94]); return a; })() } },
-    game: { game: 'sky-bridges', skill: 'MATH.NUM.L07.05' }, id: 'g6-quad7', skill: 'I can graph an inequality on a number line and name points in all four quadrants.', builds: 'Level 6: negative numbers', grower: { label: 'Booths up', slots: 24 }, screens: S }); });
+    game: { game: 'sky-bridges', skill: 'MATH.NUM.L07.05' }, id: 'g6-quad7', skill: 'I can graph an inequality on a number line and name points in all four quadrants.', builds: 'Level 6: negative numbers', grower: { label: 'Booths up', slots: 24 }, reteach: reteach, screens: S }); });
 })();

@@ -132,10 +132,20 @@
   /* "I do" on the frame: each step { line, A, marks, gold } */
   var demo = function (sc, title, steps) {
     PV.show(sc, STAGE.say(title) + '<ol class="demo" id="dmo"></ol>'); var k = 0, sh = function (o) { frame({ A: o.A, marks: o.marks, gold: o.gold }); }; sh(steps[0]);
-    var step = function () { if (k >= steps.length) { PV.next('Your turn! I will help', function () { PV.go(); }); return; } var o = steps[k++]; sh(o);
+    var step = function () { if (k >= steps.length) { PV.next('Your turn! I will help', steps.done || function () { PV.go(); }); return; } var o = steps[k++]; sh(o);
       $('#dmo').insertAdjacentHTML('beforeend', '<li>' + o.line + '</li>'); STAGE.speak(o.line); setTimeout(step, 1800); };
     PV.next('Show me', function () { $('#nav').innerHTML = ''; step(); });
   };
+  /* teach it again, another way (L.reteach): screen ids teach9, then we9, as PV.reteach names them; then back to set C */
+  var again = function (sc, back, title, steps, item, hint) { var keep = window.__pv; window.__pv = { idx: -1, id: 'teach9' };
+    steps.done = function () { window.__pv = { idx: -1, id: 'we9' }; PV.nextHint = [hint, false]; PV.ask(sc, item(), 'learn', function () { window.__pv = keep; back(); }); };
+    demo(sc, title, steps); };
+  var reteach = function (sc, back) { again(sc, back, 'Another way: the crossings are <em>copies</em>.', [
+      { A: 50, marks: { 1: '50°' }, gold: 1, line: 'The top crossing: one angle is 50°.' },
+      { A: 50, marks: { 1: '50°', 0: '130°', 2: '50°', 3: '130°' }, gold: 1, line: 'Its four angles: 50, 130, 50, 130.' },
+      { A: 50, marks: { 1: '50°', 0: '130°', 2: '50°', 3: '130°', 5: '50°', 4: '130°', 6: '50°', 7: '130°' }, gold: 5, line: 'The beams are parallel. The bottom crossing is a copy.' },
+      { A: 50, marks: { 1: '50°', 0: '130°', 2: '50°', 3: '130°', 5: '50°', 4: '130°', 6: '50°', 7: '130°' }, gold: 5, line: 'Sharp ones: 50°. Wide ones: 130°.' }],
+    I.all, 'The two crossings are copies. Sharp angles are all the same.'); };
   var S = [], bx = { stars: 1 };
   S.push({ id: 'hook', sec: 'warm', label: 'Today', run: function (sc) {
     PV.show(sc, STAGE.say('Find <em>angles</em> on parallel beams.') + '<p class="hline">Two beams lie parallel. A rafter crosses both.</p>');
@@ -188,5 +198,5 @@
   window.addEventListener('DOMContentLoaded', function () { PV.run({ scene: { pic: PIC.scene, alt: PIC.alt,
     /* every board he earns goes on the pile in the yard */
     grows: { pieces: ['/pics/m2-cut-board.webp'], size: 12, n: 24, at: (function () { var a = []; for (var i = 0; i < 24; i++) a.push([8 + (i % 3) * 13, 96 - Math.floor(i / 3) * 2.2]); return a; })() } },
-    game: { game: 'sky-bridges', skill: 'MATH.GEO.L09.02' }, shufPicks: true, id: 'g8-ang9', skill: 'I can find angles with parallel lines and triangles, and say why.', builds: 'Level 8: slide, flip and turn', grower: { label: 'Boards', slots: 24 }, screens: S }); });
+    game: { game: 'sky-bridges', skill: 'MATH.GEO.L09.02' }, shufPicks: true, id: 'g8-ang9', skill: 'I can find angles with parallel lines and triangles, and say why.', builds: 'Level 8: slide, flip and turn', grower: { label: 'Boards', slots: 24 }, reteach: reteach, screens: S }); });
 })();

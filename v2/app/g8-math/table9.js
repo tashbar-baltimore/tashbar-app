@@ -125,10 +125,19 @@
   /* "Watch me" on the board: each step { line, b: board() options } */
   var demo = function (sc, title, steps) {
     PV.show(sc, STAGE.say(title) + '<ol class="demo" id="dmo"></ol>'); var k = 0; board(steps[0].b);
-    var step = function () { if (k >= steps.length) { PV.next('Your turn! I will help', function () { PV.go(); }); return; } var o = steps[k++]; board(o.b);
+    var step = function () { if (k >= steps.length) { PV.next('Your turn! I will help', steps.done || function () { PV.go(); }); return; } var o = steps[k++]; board(o.b);
       $('#dmo').insertAdjacentHTML('beforeend', '<li>' + o.line + '</li>'); STAGE.speak(o.line); setTimeout(step, 1800); };
     PV.next('Show me', function () { $('#nav').innerHTML = ''; step(); });
   };
+  /* teach it again, another way (L.reteach): screen ids teach9, then we9, as PV.reteach names them; then back to set C */
+  var again = function (sc, back, title, steps, item, hint) { var keep = window.__pv; window.__pv = { idx: -1, id: 'teach9' };
+    steps.done = function () { window.__pv = { idx: -1, id: 'we9' }; PV.nextHint = [hint, false]; PV.ask(sc, item(), 'learn', function () { window.__pv = keep; back(); }); };
+    demo(sc, title, steps); };
+  var reteach = function (sc, back) { again(sc, back, 'Another way: <em>out of 10</em>.', [
+      { b: { v: TV, on: { '00': 'blue', '0t': 'gold' } }, line: 'Grade 7: 18 of 30 boys chose the zoo.' },
+      { b: { v: TV, on: { '00': 'blue', '0t': 'gold' } }, line: '30 boys is 3 groups of 10. 18 is 3 groups of 6.' },
+      { b: { v: TV, on: { '00': 'blue', '0t': 'gold' } }, line: 'So 6 in every 10: 60%.' }],
+    I.row, 'Which row? Its part over its total.'); };
   var S = [], bx = { stars: 1 }, TRIP = [[18, 12], [6, 14]];
   var TV = vals(TRIP), only = function (keys, extra) { var o = {}; keys.forEach(function (k) { o[k] = TV[k]; }); for (var k in extra || {}) o[k] = extra[k]; return o; };
   S.push({ id: 'hook', sec: 'warm', label: 'Today', run: function (sc) {
@@ -181,5 +190,5 @@
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
   G4.checkScreen(S, checkSet, bx);
   G4.done(S, { say: 'Divide by the <em>row total</em>. Compare the rows.', pic: PIC.bus, alt: PIC.busAlt, title: 'Off on the trip', home: 'Ask your family: tea or coffee? Make a table.' }, bx);
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ scene: { pic: PIC.scene, alt: PIC.alt, work: true }, game: { game: 'sky-bridges', skill: 'MATH.STAT.L09.02' }, shufPicks: true, id: 'g8-table9', skill: 'I can fill in a two-way table and compare its rows.', builds: 'Level 8: box plots and spread', grower: { label: 'Slips', slots: 24 }, screens: S }); });
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ scene: { pic: PIC.scene, alt: PIC.alt, work: true }, game: { game: 'sky-bridges', skill: 'MATH.STAT.L09.02' }, shufPicks: true, id: 'g8-table9', skill: 'I can fill in a two-way table and compare its rows.', builds: 'Level 8: box plots and spread', grower: { label: 'Slips', slots: 24 }, reteach: reteach, screens: S }); });
 })();

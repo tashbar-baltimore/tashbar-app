@@ -131,10 +131,20 @@
   /* "I do" on the board: each step { line, b, take, lab } shows, one after another */
   var demo = function (sc, title, steps) {
     PV.show(sc, STAGE.say(title) + '<ol class="demo" id="dmo"></ol>'); var k = 0; board(1, 0, '1 m');
-    var step = function () { if (k >= steps.length) { PV.next('Your turn! I will help', function () { PV.go(); }); return; } var o = steps[k++]; board(o.b, o.take || 0, o.lab);
+    var step = function () { if (k >= steps.length) { PV.next('Your turn! I will help', steps.done || function () { PV.go(); }); return; } var o = steps[k++]; board(o.b, o.take || 0, o.lab);
       $('#dmo').insertAdjacentHTML('beforeend', '<li>' + o.line + '</li>'); STAGE.speak(o.line); setTimeout(step, 1800); };
     PV.next('Show me', function () { $('#nav').innerHTML = ''; step(); });
   };
+  /* teach it again, another way (L.reteach): screen ids teach9, then we9, as PV.reteach names them; then back to set C */
+  var again = function (sc, back, title, steps, item, hint) { var keep = window.__pv; window.__pv = { idx: -1, id: 'teach9' };
+    steps.done = function () { window.__pv = { idx: -1, id: 'we9' }; PV.nextHint = [hint, false]; PV.ask(sc, item(), 'learn', function () { window.__pv = keep; back(); }); };
+    demo(sc, title, steps); };
+  var reteach = function (sc, back) { again(sc, back, 'Another way: <em>ninths</em>.', [
+      { line: 'Cut 1 m into 9. One piece: 0.111... m.', b: 9, take: 1, lab: '1/9 = 0.111...' },
+      { line: 'Four pieces: 0.444... m. That is 4/9.', b: 9, take: 4, lab: '4/9 = 0.444...' },
+      { line: 'Seven pieces: 0.777... m. That is 7/9.', b: 9, take: 7, lab: '7/9 = 0.777...' },
+      { line: 'One digit repeats: put it over 9.', b: 9, take: 7, lab: '0.777... = 7/9' }],
+    I.one, 'One digit repeats: that digit over 9.'); };
   var S = [], bx = { stars: 1 };
   S.push({ id: 'hook', sec: 'warm', label: 'Today', run: function (sc) {
     PV.show(sc, STAGE.say('Turn a <em>repeating decimal</em> into a fraction.') + '<p class="hline">Cut 1 m of board into equal pieces.</p>');
@@ -182,5 +192,5 @@
   window.addEventListener('DOMContentLoaded', function () { PV.run({ scene: { pic: PIC.scene, alt: PIC.alt,
     /* every piece he gets right goes on the lumber pile */
     grows: { pieces: [BOARD], size: 12, n: 24, at: (function () { var a = []; for (var i = 0; i < 24; i++) a.push([62 + (i % 3) * 12.5, 95 - Math.floor(i / 3) * 3.2]); return a; })() } },
-    game: { game: 'sky-bridges', skill: 'MATH.NUM.L09.04' }, shufPicks: true, id: 'g8-rep9', skill: 'I can turn a repeating decimal into a fraction.', builds: 'Level 8: rational or irrational', grower: { label: 'Pieces cut', slots: 24 }, screens: S }); });
+    game: { game: 'sky-bridges', skill: 'MATH.NUM.L09.04' }, shufPicks: true, id: 'g8-rep9', skill: 'I can turn a repeating decimal into a fraction.', builds: 'Level 8: rational or irrational', grower: { label: 'Pieces cut', slots: 24 }, reteach: reteach, screens: S }); });
 })();
