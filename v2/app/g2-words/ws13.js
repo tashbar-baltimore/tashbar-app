@@ -199,7 +199,8 @@ WSU({
 "Long o in the middle? Often <b>oa</b>.",
 "Write <b>t</b>."
 ],
-"end": "The oa is often in the middle: coat."
+"end": "The oa is often in the middle: coat.",
+"we": {"w": "float", "hint": "Like coat: oa."}
 },
 {
 "label": "ow",
@@ -214,7 +215,8 @@ WSU({
 "Write <b>r</b>.",
 "Long o at the end? Often <b>ow</b>."
 ],
-"end": "The ow is often at the end: grow."
+"end": "The ow is often at the end: grow.",
+"we": {"w": "show", "hint": "Like grow: ow."}
 },
 {
 "label": "o alone",
@@ -231,7 +233,8 @@ WSU({
 "Write <b>s</b>.",
 "Write <b>t</b>."
 ],
-"end": "The o before ld says long o: told, cold. Learn most too."
+"end": "In most, long o is just o. Told and cold too. Toe and Joe have oe.",
+"we": {"w": "told", "hint": "Like most: just o."}
 }
 ],
 "who": {
@@ -309,7 +312,7 @@ WSU({
 "w": "coat"
 },
 "done": {
-"say": "I can spell long o teams!",
+"say": "I can spell long o words!",
 "pic": "/pics/ws-bg-park.webp",
 "alt": "A sunny park bench with balloons",
 "home": "Ask someone to read you the 10 words. Spell each one."

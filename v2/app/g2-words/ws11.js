@@ -57,7 +57,7 @@ WSU({
 "steak": "meat you can grill",
 "stay": "not go",
 "break": "to crack into pieces",
-"main": "the top one",
+"main": "the big road in town",
 "hay": "grass for a horse to eat"
 },
 "RHY": [
@@ -191,7 +191,8 @@ WSU({
 "Long a in the middle? Often <b>ai</b>.",
 "Write <b>l</b>."
 ],
-"end": "The ai is often in the middle: nail. The ay is often at the end: hay."
+"end": "The ai is often in the middle: nail. The ay is often at the end: hay.",
+"we": {"w": "train", "hint": "Like nail: ai."}
 },
 {
 "label": "ay at the end",
@@ -206,7 +207,8 @@ WSU({
 "Write <b>t</b>.",
 "Long a at the end? Most often <b>ay</b>."
 ],
-"end": "Long a at the end is most often ay: stay."
+"end": "Long a at the end is most often ay: stay.",
+"we": {"w": "hay", "hint": "Like stay: ay at the end."}
 },
 {
 "label": "eigh",
@@ -219,7 +221,8 @@ WSU({
 "Write <b>w</b>.",
 "Long a here is spelled <b>eigh</b>. Learn it by heart."
 ],
-"end": "Weigh: long a spelled eigh."
+"end": "Weigh has eigh. Break and steak have ea. Prey has ey.",
+"we": {"w": "sleigh", "hint": "Like weigh: eigh."}
 }
 ],
 "who": {
@@ -297,7 +300,7 @@ WSU({
 "w": "train"
 },
 "done": {
-"say": "I can spell long a teams!",
+"say": "I can spell long a words!",
 "pic": "/pics/ws-bg-park.webp",
 "alt": "A sunny park bench with balloons",
 "home": "Ask Ima or Abba to quiz you on the 10 words. Spell each one."

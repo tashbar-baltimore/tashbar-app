@@ -6,7 +6,7 @@
 WSU({ perLevel: 5,
 scene: { pic: '/pics/ws6-sc-courthouse.webp', alt: 'The courthouse steps: the five boys and a rabbi by three blank bronze plaques',
  places: [ { x: 64, y: 5, w: 14, h: 12, top: true }, { x: 78.5, y: 5, w: 14, h: 12, top: true }, { x: 93, y: 5, w: 13, h: 12, top: true } ],
- at: { x: 38, y: 8, w: 22 },
+ at: { x: 38, y: 13, w: 22 },
  grows: { pieces: ['/pics/ws6-cut-paper.webp'], size: 6, n: 12, path: [[8,94],[60,94],0] } },
 shufPicks: true,
 guide: '/pics/guide-m68-gavriel-talk.webp',

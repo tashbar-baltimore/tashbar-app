@@ -132,8 +132,8 @@ WSU({
 "Do it again."
 ]
 ],
-"sortSay": "Tap 🔊 to hear it. Is it eer, or ear?",
-"sortHint": "Think of the word. Does it have two e's?",
+"sortSay": "Tap 🔊 to hear it. eer, ear or ere?",
+"sortHint": "Think of the word. Are two e's side by side?",
 "hook": {
 "label": "A trip",
 "title": "Deer and dear.",

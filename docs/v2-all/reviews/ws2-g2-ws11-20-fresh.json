@@ -1,0 +1,143 @@
+{
+  "reviewer": "fresh reviewer (Claude, did not write Units 11-20 or ws-unit.js)",
+  "date": "2026-12-21",
+  "build": "e3e5af3a3",
+  "method": "Read ws11.js-ws20.js in full and the LEAN parts of ws-unit.js (Today, warm-up, Watch me + Together per teach, Try it = sort 4, gap (pile 1), sentence, fix (pile 2), sort 6, clue; check = 4 spell + 2 sort; Done without the home line). Ran every group's blank regex on every word and listed the hidden part; checked every Watch me / reteach parts join to the word; read every SENT, CLUE, RHY, warm, review line. Loaded games/snowline/ws-bank.js with node and read every WS11-WS20 item (read, sort, fit, rhyme, spell) for one right answer; checked help.js blankOf / SOUNDALIKE for how game sort cards show. Looked at contact sheets of the 1366 screenshots (Today, Watch me, Together, sorts, gap, sentence, test, Done) for all 10 units and three 390 phone screens. NOTE: the screenshots (04:18 UTC) are older than HEAD e3e5af3a3 (04:41 UTC), which added the hidden-part sort cards to Units 3-15 and the short Today lines; Units 11-15 screens still show whole-word cards and old Today lines (u_e), so cards were judged from the code. LEAN shape confirmed: every unit has a scene and games/half.js maps g2-words/ws11..ws20 to Snowline.",
+  "shared": [
+    "GOOD: every LEAN unit follows TEACH-PRACTICE-DEEPEN 1b: Today, 2 warm-ups, Watch me + Together x3 on the scene, a try of 6 on the scene, the 6-question test. Every blank regex hides exactly the part that decides the pile (checked for all 100 words; ws15 uses the magic-e named group, so every card is cut from the vowel to the end). Sort piles sit on the picture; the spelled word goes onto the scene; one piece grows per right answer.",
+    "MUST (Units 11, 12, 13, 14, 16, 20): some piles are never taught. 1b says Watch me 'for each way of the skill', but a unit has only 3 Watch me screens while its piles hold more ways: ws11 ea (break, steak) and ey (prey); ws12 ie (tie, lie); ws13 oe (toe, Joe); ws14 ie, ey, e (thief, chief, keys, we); ws16 the whole gn pile (gnat, sign) and sc pile (scene, scent); ws20 the whole ere pile (where, there). He is then asked to sort and spell them. Fix: add the missing way to a Watch me end line, as ws15 teach 2 already does ('Sometimes ue: cues.'), or add a 4th Watch me + Together.",
+    "MUST (all units): no teach entry sets `we`, so Together picks a random other word of the same pile with the hint 'Like <word>: <pile label>.' For a mixed pile this means he is asked to spell a way he was not just shown (ws11 Watch me weigh, then Together may be 'break' with 'Like steak: ea, eigh or ey.'; ws14 Watch me pony, then 'thief' with 'Like keys: ie, y, ey, e.'). Fix: give each teach a `we: { w, hint }` with a word of the SAME spelling just taught (ws11 teach3 we: {w:'sleigh', hint:'Like weigh: eigh.'}; ws12 teach3 {w:'mind', hint:'Like wild: just i.'}; ws13 teach3 {w:'told', hint:'Like most: just o.'}; ws14: pony is the only y word, so teach 3 should show thief (ie) with we {w:'chief', hint:'Like thief: ie.'}).",
+    "MUST (game, all WS levels): Snowline sort gates show slash labels: 'ea/eigh/ey' (WS11), 'i/ie' (WS12), 'o/oe' (WS13), 'ie/y/ey/e' (WS14), 'ew/ue' (WS15). The plain-words rule bans slash notation; help.js already reads them aloud as 'or'. Fix in mk-ws.js gate(): join with ', ' or ' or ' (e.g. 'ea, eigh, ey') and rebuild ws-bank.js.",
+    "SHOULD (game): a sort word with a sound-alike in another pile is shown whole (help.js blankOf + SOUNDALIKE), so the pile is found by looks: WS20 stare, fare, hair, pair, bear, pear, where (7 of 10 sorts); also WS11 hay, weigh, sleigh, prey; WS18 oar, board. Give WS20 'spell' items like WS19 (pair, pare, pear with the sentence) instead of whole-word sorts.",
+    "SHOULD (game pair): read items are reading (hear it, ski the gate that says it), not spelling; only WS19 has 'pick the right spelling' items, which practise the lesson's skill best. Add spell items (word + two same-sound misspellings from the other piles) to every WS level.",
+    "SHOULD (lesson): a blanked sort shows 'Tap 🔊 to hear it.' in sortSay AND the maker adds 'Tap 🔊 to hear a word.' under it (ws16-20): one line is enough; drop it from sortSay.",
+    "SHOULD (feel): all ten units play the same six-step try (sort, gap, sentence, fix, sort, clue) with the same test; only the picture changes. The HoS asks that no two lessons in a row feel the same. The game does the practice, so this is acceptable, but a different act now and then (build the word on the sign, put the piece where it belongs in the scene) would help.",
+    "SHOULD (reteach): the data reteach plays the same sound-box screens as Watch me with two of the piles only; it is not really 'another way' (pictures, word meaning, covering the quiet letter are named in `way` but not shown).",
+    "NOTE: spellClue does not say the word: he hears only the clue, so the clue alone must point to one word (see ws11 main)."
+  ],
+  "lessons": [
+    {
+      "id": "g2-ws11",
+      "scores": { "answers": 3, "words": 1, "feel": 4, "pictures": 5, "pair": 4 },
+      "verdict": "not ready",
+      "problems": [
+        "CLUE main: 'the top one' does not lead to main (top, first, best...), and the word is not said with a clue. Fix: 'the big road in town: the ___ road' or drop main from CLUE.",
+        "Done line 'I can spell long a teams!': 'teams' is a grown-up name (vowel team) never taught in the lesson. Fix: 'I can spell long a words: rain, day, weigh!'",
+        "ea (break, steak) and ey (prey) are never taught (third pile 'ea, eigh, ey'); teach 3 shows only eigh. Fix: teach 3 end 'Weigh: long a spelled eigh. Break and steak use ea. Prey uses ey.' and teach3.we = {w:'sleigh', hint:'Like weigh: eigh.'}.",
+        "Game WS11 sort gate label 'ea/eigh/ey' (slash).",
+        "Scene alt says 'Zaidy', hook alt 'Zeidy' (alt only, not seen)."
+      ]
+    },
+    {
+      "id": "g2-ws12",
+      "scores": { "answers": 5, "words": 1, "feel": 4, "pictures": 5, "pair": 4 },
+      "verdict": "not ready",
+      "problems": [
+        "Done line 'I can spell long i teams!': 'teams' untaught. Fix: 'I can spell long i words: light, dry, wild!'",
+        "Teach 3 end 'Before ld or nd, i often says long i: wild, mind. (Not in wind, the air.)': the bracket line is a side note a weak reader cannot use. Fix: 'Before ld or nd, i says long i: wild, mind.'",
+        "ie (tie, lie) never taught (pile 'i or ie'). Fix: add to teach 3 end 'Tie and lie end with ie.' and teach3.we = {w:'mind', hint:'Like wild: just i.'}.",
+        "Game WS12 gate 'i/ie' (slash)."
+      ]
+    },
+    {
+      "id": "g2-ws13",
+      "scores": { "answers": 5, "words": 1, "feel": 4, "pictures": 4, "pair": 4 },
+      "verdict": "not ready",
+      "problems": [
+        "Done line 'I can spell long o teams!': 'teams' untaught. Fix: 'I can spell long o words: coat, grow, most!'",
+        "Teach 3 (most) end 'The o before ld says long o: told, cold. Learn most too.' talks about a word he did not watch. Fix: 'In most, long o is just o. Told and cold too.'",
+        "oe (toe, Joe) never taught. Fix: add 'Toe ends with oe.' to teach 3, teach3.we = {w:'told', hint:'Like most: just o.'}.",
+        "Joe is a name: Together/try may ask him to spell 'Joe' with a capital J tile; consider leaving it out of the spelling items (the game already drops it).",
+        "Game WS13 gate 'o/oe' (slash)."
+      ]
+    },
+    {
+      "id": "g2-ws14",
+      "scores": { "answers": 3, "words": 1, "feel": 4, "pictures": 5, "pair": 4 },
+      "verdict": "not ready",
+      "problems": [
+        "Game WS14 fit 'Esther was the _.' gates queen, mean, chief: chief nearly fits (a leader). Fix: wrong gates mean, leaf (FITLEN/BLOCK in mk-ws.js).",
+        "CLUE leaf 'part of a plant' also fits stem, root, flower. Fix: 'it is green and falls from a tree'.",
+        "Done line 'I can spell long e teams!': 'teams' untaught. Fix: 'I can spell long e words: need, leaf, pony!'",
+        "Third pile 'ie, y, ey, e' holds four ways; only y (pony) is taught; thief, chief (ie), keys (ey), we (e) never shown. Fix: add a Watch me for thief (ie) or teach 3 end lines for ie and ey, and set teach3.we.",
+        "Teach 3 'Long e at the end of a two-part word? Often y.': 'two-part word' is not shown. Fix: 'Long e at the end of pony? Write y.'",
+        "Game WS14 gate 'ie/y/ey/e' (slash)."
+      ]
+    },
+    {
+      "id": "g2-ws15",
+      "scores": { "answers": 3, "words": 1, "feel": 4, "pictures": 5, "pair": 4 },
+      "verdict": "not ready",
+      "problems": [
+        "Game WS15 fit 'What _ do you like?' gates music, mew, cube: 'What cube do you like?' also fits. Fix: change ws15 SENT music to 'We sing and play ___.' and rebuild, or BLOCK 'WS15:fit:music'.",
+        "Done line 'I can spell long u teams!': 'teams' untaught. Fix: 'I can spell long u words: cube, music, few!'",
+        "Teach 3 (music) notes 'Long u at the end of a part: just u.' and 'k at the end of a two-part word: often c.': 'part' and 'two-part word' are not shown. Fix: 'Long u. Write u.' / 'You hear z. Write s.' / 'Write i.' / 'You hear k. Write c.'",
+        "CLUE fumes 'gases or smoke' could be spelled 'smoke'; CLUE cute 'sweet and nice' is weak. Fix: fumes 'bad smoke from a car'; cute 'nice to look at, like a pup'.",
+        "Game WS15 gate 'ew/ue' (slash). Screens at this build still show the old 'u_e' Today line; code now says 'u + silent e' (fine)."
+      ]
+    },
+    {
+      "id": "g2-ws16",
+      "scores": { "answers": 5, "words": 4, "feel": 4, "pictures": 5, "pair": 4 },
+      "verdict": "not ready",
+      "problems": [
+        "Two of five piles are never taught: gn (gnat, sign) and sc (scene, scent). Watch me covers kn, mb, wr only, yet the sort has 5 piles and the try gaps/fixes use gn and sc tiles. Fix: add 'gnat: the g is quiet' and 'scene: the c is quiet' (a 4th and 5th short Watch me, or end lines on teach 1 and 3).",
+        "sortSay 'Tap 🔊 to hear it. Sort by the silent part.' plus the maker's 'Tap 🔊 to hear a word.' (twice). Fix: sortSay 'Sort by the quiet letters.'"
+      ]
+    },
+    {
+      "id": "g2-ws17",
+      "scores": { "answers": 3, "words": 4, "feel": 4, "pictures": 5, "pair": 4 },
+      "verdict": "not ready",
+      "problems": [
+        "Game WS17 fit 'Abba will _ the pot of beans.' gates stir, churn, clerk: churn (taught as 'to mix fast and hard') nearly fits. Fix: wrong gates herd, first (FITLEN) or BLOCK 'WS17:fit:stir'.",
+        "Teach 1 end 'The ir says er: first.' and 'You hear er.': fine. Builds line says 'Level 1' while the rest of Grade 2 says 'Unit' (not shown to the boy)."
+      ]
+    },
+    {
+      "id": "g2-ws18",
+      "scores": { "answers": 5, "words": 4, "feel": 4, "pictures": 5, "pair": 4 },
+      "verdict": "ready",
+      "problems": [
+        "SHOULD: teach 1 end 'The or says or: north.' says nothing he can use. Fix: 'In the middle, it is or: north.' (ore is at the end).",
+        "SHOULD: 'Sort by the r part.' Fix: 'Sort by how or and ar are spelled.' ar (part, start, park) is not in Watch me; acceptable because the unit builds on ar (car), but a one-line reminder would help.",
+        "Game: oar and board sorts are shown whole (sound-alikes or, bored), so found by looks."
+      ]
+    },
+    {
+      "id": "g2-ws19",
+      "scores": { "answers": 2, "words": 3, "feel": 4, "pictures": 5, "pair": 5 },
+      "verdict": "not ready",
+      "problems": [
+        "sortHint (the game's level rule) 'Think of the word. Does it have two e's?' is false for here: h-e-r-e has two e's but goes in the 'ear or ere' pile. Fix: 'Think of the word. Are the two e's side by side (ee)?'",
+        "sortSay 'Tap 🔊 to hear it. Is it eer, or ear?' leaves out ere (here) and has a stray comma. Fix: 'Is it eer? Or ear or ere?'",
+        "GOOD: the game has 'spell' items (cheers / chears / cheres) - the best match to the lesson in this batch."
+      ]
+    },
+    {
+      "id": "g2-ws20",
+      "scores": { "answers": 5, "words": 2, "feel": 4, "pictures": 4, "pair": 3 },
+      "verdict": "not ready",
+      "problems": [
+        "Sort card cues: hair '(on top of you)' is not true or clear; where '(what spot?)' is odd. Fix: hair '(on your head)', where '(Where is it?)'.",
+        "The ere pile (where, there) is never taught (Watch me: chair air, stare are, bear ear). Fix: a short 4th Watch me for there, or teach 3 end 'Where and there end with ere.'",
+        "sortHint 'Read the small words. They tell you which one.' is fine; sortSay duplicates 'Tap 🔊' (shared).",
+        "Game WS20: 7 of 10 sorts are shown whole (sound-alikes stair, fair, hare, pear/pair, bare, wear), so he sorts by looks; and there are no spell items in a homophone unit. Fix: replace those sorts with spell items like WS19 (pair / pare / pear with the sentence).",
+        "Grows piece is a peach in the armchair scene: harmless but not part of the story (a stack of picture books would fit)."
+      ]
+    }
+  ],
+  "mustFix": [
+    "v2/app/g2-words/ws11.js CLUE main 'the top one' -> a clue that points only to main (e.g. 'the big road in town').",
+    "v2/app/g2-words/ws11.js-ws15.js done.say 'I can spell long a/i/o/e/u teams!' -> no 'teams' (e.g. 'I can spell long a words!').",
+    "v2/app/g2-words/ws12.js teach 3 end '(Not in wind, the air.)' -> remove.",
+    "v2/app/g2-words/ws13.js teach 3 end 'The o before ld says long o: told, cold. Learn most too.' -> 'In most, long o is just o. Told and cold too.'",
+    "v2/app/g2-words/ws14.js teach 3 note 'Long e at the end of a two-part word? Often y.' and ws15.js teach 3 notes 'Long u at the end of a part: just u.' / 'k at the end of a two-part word: often c.' -> plain lines (see lessons).",
+    "Untaught ways that are sorted and spelled: ws11 ea/ey, ws12 ie, ws13 oe, ws14 ie/ey/e, ws16 gn and sc piles, ws20 ere pile -> teach each (end line or extra Watch me).",
+    "All units: set teach[i].we = {w, hint} so Together spells the way just shown (ws11, ws12, ws13, ws14 at least).",
+    "v2/app/g2-words/ws19.js sortHint 'Think of the word. Does it have two e's?' -> 'Are the two e's side by side (ee)?' (here has two e's); sortSay 'Is it eer, or ear?' -> include ere.",
+    "v2/app/g2-words/ws20.js cue hair '(on top of you)' -> '(on your head)'; where '(what spot?)' -> '(Where is it?)'.",
+    "Snowline (mk-ws.js, rebuild ws-bank.js): WS15 fit 'What _ do you like?' (cube also fits); WS17 fit 'Abba will _ the pot of beans.' (churn nearly fits); WS14 fit 'Esther was the _.' (chief nearly fits) -> new wrong gates or BLOCK.",
+    "Snowline gate labels with slashes 'ea/eigh/ey', 'i/ie', 'o/oe', 'ie/y/ey/e', 'ew/ue' -> commas or 'or'."
+  ]
+}

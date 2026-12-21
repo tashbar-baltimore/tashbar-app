@@ -56,9 +56,9 @@ WSU({
 "fare": "for the bus",
 "bear": "big and brown",
 "there": "not here",
-"where": "what spot?",
+"where": "Where is it?",
 "stare": "look and look",
-"hair": "on top of you"
+"hair": "on your head"
 },
 "SENT": {
 "dare": "Do you ___ to go first?",
@@ -236,7 +236,7 @@ WSU({
 "Write <b>b</b>.",
 "The sound in air. In bear it is <b>ear</b>."
 ],
-"end": "Bear has ear, like pear."
+"end": "Bear has ear, like pear. Where and there have ere."
 }
 ],
 "who": {
