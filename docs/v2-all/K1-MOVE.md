@@ -229,18 +229,18 @@ Lessons in `v2/app/k-read/` on the engine (K: every line spoken, pictures carry 
 | K-R21..K-R26 | u, r, h, b, f, l | U5 | BUILT 2026-12-21 (WS1; 18-question practice until the U5 game exists; ff ll ss wait for the U5 game) |
 | K-R27..K-R31 | j, v, w, y, z | U6 | BUILT 2026-12-21 (WS1; x and qu are read in K-R32) |
 | K-R32 | review B: read words with x and qu | Review B | BUILT 2026-12-21 (WS1) |
-| K-R33 | letter names, the ABC song | U7 | to build |
-| K-R34 | capital and small letters; write my name | U7 | to build |
-| K-R35 | short vowel sounds | U8 | to build |
-| K-R36 | read a short word (CVC) | U8 | to build |
-| K-R37 | every sound in a word | U9 | to build |
-| K-R38, K-R39 | heart words (two rungs) | U10 | to build |
-| K-R40 | review C | Review C | to build |
-| K-R41 | my first sentence | U11 | to build |
-| K-R42 | naming words and action words | U11 | to build |
-| K-R43 | sh, ch, th; -s for more than one | U12 | to build |
-| K-R44, K-R45 | little stories: listen, then read | U13 | to build |
-| K-R46 | graduation | U14 | to build |
+| K-R33 | letter names, the ABC song | U7 | BUILT 2026-12-21 (WS1; 18-question practice, no game half yet) |
+| K-R34 | capital and small letters; write my name | U7 | BUILT 2026-12-21 (WS1; 18-question practice, no game half yet) |
+| K-R35 | short vowel sounds | U8 | BUILT 2026-12-21 (WS1; 18-question practice, no game half yet) |
+| K-R36 | read a short word (CVC) | U8 | BUILT 2026-12-21 (WS1; 18-question practice, no game half yet) |
+| K-R37 | every sound in a word | U9 | BUILT 2026-12-21 (WS1; 18-question practice, no game half yet) |
+| K-R38, K-R39 | heart words (two rungs) | U10 | BUILT 2026-12-21 (WS1; 18-question practice, no game half yet) |
+| K-R40 | review C | Review C | BUILT 2026-12-21 (WS1; 18-question practice, no game half yet) |
+| K-R41 | my first sentence | U11 | BUILT 2026-12-21 (WS1; 18-question practice, no game half yet) |
+| K-R42 | naming words and action words | U11 | BUILT 2026-12-21 (WS1; 18-question practice, no game half yet) |
+| K-R43 | sh, ch, th; -s for more than one | U12 | BUILT 2026-12-21 (WS1; 18-question practice, no game half yet) |
+| K-R44, K-R45 | little stories: listen, then read | U13 | BUILT 2026-12-21 (WS1; 18-question practice, no game half yet) |
+| K-R46 | graduation | U14 | BUILT 2026-12-21 (WS1; 18-question practice, no game half yet) |
 
 ### 2.4 Math, Grade 1 (G1-M): `v2/app/g1-math/`, all built (book order, program.json Math grade 1)
 G1-M1 count20 · G1-M2 tens1 · G1-M3 count to 120 (lesson to build: `g1-math/c120`; game Orchard Hill `unit1.html` on the stage frame) · G1-M4 tens2 · G1-M5 tens3 · G1-M6 tens4 · G1-M7 addt · G1-M8 dbl · G1-M9 pv1 · G1-M10 cback · G1-M11 clock · G1-M12 ten · G1-M13 add1 · G1-M14 addsub · G1-M15 miss · G1-M16 add3n · G1-M17 cmp · G1-M18 tenml · G1-M19 takt · G1-M20 eqs · G1-M21 story · G1-M22 coins · G1-M23 meas · G1-M24 shp · G1-M25 half · G1-M26 graph · G1-M27 review (to build). Game halves as in 1.2; Harbor `unit2.html` becomes the game half of cback (with Sky Bridges C1). Missing game levels: add3n, eqs, story, clock-to-hour fine (Market), review.
