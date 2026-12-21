@@ -82,6 +82,7 @@
   S.push({ id: 'mixed', sec: 'mixed', label: 'Mixed review', run: function (sc) {
     G4.mixed(sc, [
       { kind: 'col', op: '+', a: 3468, b: 2753, n: 6221, say: 'Add in columns.', why: '3,468 + 2,753 = <b>6,221</b>.' },
+      I.worth(),   /* P4 (M7): one question of today's skill, made fresh */
       { kind: 'pad', n: 63, say: 'What is 9 × 7?', show: B('9 × 7 = <span style="color:#e0452b">?</span>'), why: '9 × 7 = <b>63</b>.' },
       { kind: 'pad', n: 3500, say: 'Round 3,462 to the nearest hundred.', show: B('3,462'), why: '3,462 is between 3,400 and 3,500. 62 is past halfway: <b>3,500</b>.' },
       { kind: 'pad', n: 8, say: 'What is 64 ÷ 8?', show: B('64 ÷ 8 = <span style="color:#e0452b">?</span>'), why: '8 × 8 = 64: <b>8</b>.' }

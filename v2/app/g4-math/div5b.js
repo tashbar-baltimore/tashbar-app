@@ -16,7 +16,7 @@
     four: function () { var b = R(3, 9), a = R(1000, 9999); return ld(a, b); },
     /* where does the answer start? The first digit fits, or he must use two */
     first: function () { var b = R(4, 9), up = R(0, 1), d1 = up ? R(b, 9) : R(1, b - 1), a = d1 * 100 + R(10, 99), T = 'In the tens: ' + d1 + ' is less than ' + b, H = 'In the hundreds: ' + b + ' fits in ' + d1;
-      return { kind: 'pick', say: 'Where does the answer start?', show: B(a + ' ÷ ' + b), opts: [up ? H : T, up ? T : H, 'In the ones: the last digit'], right: 0, n: up ? 'hundreds' : 'tens', short: 'start of ' + a + ' ÷ ' + b,
+      return { kind: 'pick', say: 'Where does the answer start?', show: B(a + ' ÷ ' + b), opts: [up ? H : T, up ? T : H, 'In the ones: start with the last digit'], right: 0, n: up ? 'hundreds' : 'tens', short: 'start of ' + a + ' ÷ ' + b,
         why: up ? b + ' fits in ' + d1 + ', so the answer <b>starts in the hundreds</b>.' : d1 + ' is less than ' + b + ', so no ' + b + 's fit in the hundreds. Use ' + String(a).slice(0, 2) + ': the answer <b>starts in the tens</b>.' }; },
     /* about how big? */
     est: function () { var b = R(3, 9), q = R(100, 400), a = q * b, e = Math.round(q / 100) * 100 || 100, right = 'About ' + F(e);
@@ -90,7 +90,7 @@
   } });
   S.push({ id: 'oops', sec: 'build', label: 'What went wrong?', run: function (sc) {
     PV.ask(sc, { kind: 'pick', say: 'What went wrong here?', show: G4.oopsShow(PIC.dovid, 'Dovid', '927 ÷ 9 = 13 ?'),
-      opts: ['He skipped the 0 in the tens.', 'He should start in the tens.', 'Nothing. It is right.'], right: 0, n: 'skipped the 0',
+      opts: ['He skipped the 0 in the tens.', 'He should start the answer in the tens.', 'Nothing. It is right.'], right: 0, n: 'skipped the 0',
       why: '9 ÷ 9 = 1. 2 ÷ 9: none, so 0. 27 ÷ 9 = 3. 927 ÷ 9 = 103. Check: 13 × 9 = 117.', pay: 'Keep the 0!' }, 'learn', function () {
       var it = ld(927, 9, 'Fix it. Divide 927 ÷ 9.'); PV.ask(sc, it, 'learn', PV.go);
     });
