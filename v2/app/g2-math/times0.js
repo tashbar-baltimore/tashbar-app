@@ -10,12 +10,12 @@
    Game half: The Sky Bridges (games/half.js, MATH.OPS.L03.12). */
 (function () {
   var R = PV.rnd, BG = G1M.big;
-  /* g baskets of c apples on the stand (stand-in scene g1-harvest-market-bg until L23-FARM: the baskets are dashed outlines until
+  /* g baskets of c apples on the stand (scene g2-farm-stand-wide (order L23-FARM): the baskets are dashed outlines until
      the basket picture arrives). Inside a basket the apples sit 2 across. */
-  var groups = function (g, c) { var sl = [], rings = '', W = c === 2 ? 11 : 12, gap = Math.min(16, 64 / g), x0 = 50 - (g - 1) * gap / 2, rowsN = Math.ceil(c / 2), top = 50;
+  var groups = function (g, c) { var ac = c > 6 ? 3 : 2, sl = [], rings = '', W = ac === 3 ? 15 : c === 2 ? 11 : 12, gap = Math.min(16, 64 / g), x0 = 50 - (g - 1) * gap / 2, rowsN = Math.ceil(c / ac), top = 70 - (rowsN - 1) * 6.5;   /* on the counter of g2-farm-stand-wide; 3 across in a basket of more than 6 */
     for (var i = 0; i < g; i++) { var cx = x0 + i * gap;
-      rings += '<span class="pv-slot pv-ring" style="left:' + cx + '%;top:' + (top + (rowsN - 1) * 3.6) + '%;width:' + W + '%;height:' + (rowsN * 7.2 + 6) + '%"></span>';
-      for (var k = 0; k < c; k++) sl.push([cx + (k % 2 ? 2.6 : -2.6), top + Math.floor(k / 2) * 7.2]); }
+      rings += '<span class="pv-slot pv-ring" style="left:' + cx + '%;top:' + (top + (rowsN - 1) * 3.25) + '%;width:' + W + '%;height:' + (rowsN * 6.5 + 6) + '%"></span>';
+      for (var k = 0; k < c; k++) sl.push([cx + (ac === 3 ? (k % 3 - 1) * 4.4 : k % 2 ? 2.6 : -2.6), top + Math.floor(k / ac) * 6.5]); }
     return { slots: sl, rings: rings }; };
   var APPLE = ['/pics/kabc-pic-apple.webp'];
   var BARREL = { src: '/pics/kabc-pic-apple.webp', x: 91, y: 82, w: 10, label: 'the apple barrel: fill one basket', cue: 'Tap the apple to fill a basket.' };
@@ -80,6 +80,6 @@
         then: { kind: 'pad', n: g * 10, max: 2, say: 'Now ' + g + ' baskets of 10. Count by 10s. How many?', show: BG(g + ' baskets of 10 = ?'), short: g + ' of 10', why: 'Count by 10s: ' + by(g, 10).join(', ') + '. <b>' + (g * 10) + '</b>.' } }, 'learn', back);
     });
   };
-  var SCENE = { pic: '/pics/g1-harvest-market-bg.webp', alt: 'An autumn harvest market in a field: striped stalls with crates of apples, pumpkins and hay bales around an open middle', work: true };   /* the apples he puts are what grows (mistakes.js S1: scene.work) */
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, scene: SCENE, reteach: reteach, grower: { label: 'Baskets', slots: 20 }, id: 'g2-times0', game: { game: 'sky-bridges', skill: 'MATH.OPS.L03.12' }, skill: 'I can count equal groups by 2s, 5s and 10s.', builds: 'num2: rows that are the same', screens: S }); });
+  var SCENE = { pic: '/pics/g2-farm-stand-wide.webp', alt: 'Zeidy in a green apron and two boys with a basket at a wooden farm stand, an apple tree and pumpkin crates behind, an empty counter in front', work: true };   /* the apples he puts are what grows (mistakes.js S1: scene.work) */
+  window.addEventListener('DOMContentLoaded', function () { var st = document.createElement('style'); st.textContent = '.pv-slot.pv-ring{border:0;background:url(/pics/g2-farm-basket.webp) center bottom/contain no-repeat}'; document.head.appendChild(st); PV.run({ shufPicks: true, scene: SCENE, reteach: reteach, grower: { label: 'Baskets', slots: 20 }, id: 'g2-times0', game: { game: 'sky-bridges', skill: 'MATH.OPS.L03.12' }, skill: 'I can count equal groups by 2s, 5s and 10s.', builds: 'num2: rows that are the same', screens: S }); });
 })();

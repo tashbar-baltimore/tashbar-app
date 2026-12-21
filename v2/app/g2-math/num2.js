@@ -10,8 +10,8 @@
    Game half: The Sky Bridges (games/half.js, MATH.OPS.L03.04). */
 (function () {
   var R = PV.rnd, BG = G1M.big;
-  /* r rows of c on the stand's table, row after row (stand-in scene g1-harvest-market-bg until L23-FARM) */
-  var grid = function (r, c) { var g = [], x0 = 50 - (c - 1) * 4.6; for (var i = 0; i < r; i++) for (var j = 0; j < c; j++) g.push([x0 + j * 9.2, 44 + i * 10.6]); return g; };
+  /* r rows of c on the stand's table, row after row (scene g2-farm-stand-wide (order L23-FARM)) */
+  var grid = function (r, c) { var g = [], x0 = 50 - (c - 1) * 4.6; for (var i = 0; i < r; i++) for (var j = 0; j < c; j++) g.push([x0 + j * 9.2, 58 + i * 8]); return g; };
   var APPLE = ['/pics/kabc-pic-apple.webp'];
   var BOX = { src: '/pics/kabc-pic-apple.webp', x: 91, y: 82, w: 10, label: 'the apple barrel: put one row', cue: 'Tap the apple to put a row.' };
   var rows = function (o) { o.kind = 'scene'; o.frame = true; o.pname = 'apple'; o.slots = grid(o.r, o.c); o.pieces = APPLE; o.size = 5; o.pile = BOX; o.step = o.c; o.gname = 'row'; return o; };   /* one tap puts a whole row: he adds the rows (fresh review 2026-12-20) */
@@ -79,6 +79,6 @@
         then: { kind: 'pad', n: r * c, max: 2, say: 'Add the rows. How many?', show: BG(sum(c, r) + ' = ?'), short: sum(c, r), why: rowWhy(r, c) } }, 'learn', back);
     });
   };
-  var SCENE = { pic: '/pics/g1-harvest-market-bg.webp', alt: 'An autumn harvest market in a field: striped stalls with crates of apples, pumpkins and hay bales around an open middle', work: true };   /* the apples he puts are what grows (mistakes.js S1: scene.work) */
+  var SCENE = { pic: '/pics/g2-farm-stand-wide.webp', alt: 'Zeidy in a green apron and two boys with a basket at a wooden farm stand, an apple tree and pumpkin crates behind, an empty counter in front', work: true };   /* the apples he puts are what grows (mistakes.js S1: scene.work) */
   window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, scene: SCENE, reteach: reteach, grower: { label: 'Apples', slots: 25 }, id: 'g2-num2', game: { game: 'sky-bridges', skill: 'MATH.OPS.L03.04' }, skill: 'I can find how many in rows that are the same.', builds: 'num1: two rows that match', screens: S }); });
 })();

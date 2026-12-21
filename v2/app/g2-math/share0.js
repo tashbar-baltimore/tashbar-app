@@ -13,8 +13,8 @@
   var R = PV.rnd, BG = G1M.big, $ = PV.$, $$ = PV.$$;
   /* k bags; inside a bag the apples sit 2 across. order 'deal': apple i goes to bag i % k (round and round); 'fill': bag after bag.
      The bags are dashed outlines (pv-ring) until the bag picture (order L23-FARM) arrives; stand-in scene g1-harvest-market-bg. */
-  var bags = function (k, q, order) { var sl = [], rings = '', gap = Math.min(17, 66 / k), x0 = 50 - (k - 1) * gap / 2, rowsN = Math.ceil(q / 2), top = 48;
-    for (var b = 0; b < k; b++) rings += '<span class="pv-slot pv-ring" style="left:' + (x0 + b * gap) + '%;top:' + (top + (rowsN - 1) * 3.5) + '%;width:12%;height:' + (rowsN * 7 + 6) + '%"></span>';
+  var bags = function (k, q, order) { var sl = [], rings = '', gap = Math.min(17, 66 / k), x0 = 50 - (k - 1) * gap / 2, rowsN = Math.ceil(q / 2), top = 57;
+    for (var b = 0; b < k; b++) rings += '<span class="pv-slot pv-ring" style="left:' + (x0 + b * gap) + '%;top:58.5%;width:12%;height:34%"></span>';
     for (var i = 0; i < k * q; i++) { var bi = order === 'deal' ? i % k : Math.floor(i / q), pos = order === 'deal' ? Math.floor(i / k) : i % q;
       sl.push([x0 + bi * gap + (pos % 2 ? 2.6 : -2.6), top + Math.floor(pos / 2) * 7]); }
     return { slots: sl, rings: rings }; };
@@ -27,7 +27,7 @@
      ahead of the others by more than one (one for each bag, round and round). mode 'fill': no bags yet; each tap on the barrel fills a
      new bag with q, and the apples left go down by q. When the apples are gone, the keypad asks. */
   var GAP = function (k) { return Math.min(17, 66 / k); }, X0 = function (k) { return 50 - (k - 1) * GAP(k) / 2; };
-  var spot = function (b, j, k) { return [X0(k) + b * GAP(k) + (j % 2 ? 2.6 : -2.6), 48 + Math.floor(j / 2) * 7]; };
+  var spot = function (b, j, k) { return [X0(k) + b * GAP(k) + (j % 2 ? 2.6 : -2.6), 57 + Math.floor(j / 2) * 7]; };
   var ring = function (b, k, tap) { var tg = tap ? 'button' : 'span';
     return '<' + tg + ' class="pv-slot pv-ring"' + (tap ? ' data-bag="' + b + '" aria-label="bag ' + (b + 1) + '"' : '') + ' style="left:' + (X0(k) + b * GAP(k)) + '%;top:58.5%;width:12%;height:34%' + (tap ? ';pointer-events:auto;cursor:pointer' : '') + '"></' + tg + '>'; };
   var apples = function (cnt, k) { var h = ''; cnt.forEach(function (c, b) { for (var j = 0; j < c; j++) { var p = spot(b, j, k);
@@ -126,6 +126,6 @@
           why: 'Each friend gets <b>' + q2 + '</b>. ' + k2 + ' plates of ' + q2 + ' is ' + (k2 * q2) + '.' }, 'learn', back); });
     });
   };
-  var SCENE = { pic: '/pics/g1-harvest-market-bg.webp', alt: 'An autumn harvest market in a field: striped stalls with crates of apples, pumpkins and hay bales around an open middle', work: true };   /* the apples he gives out are what grows (mistakes.js S1: scene.work) */
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, scene: SCENE, reteach: reteach, grower: { label: 'Bags', slots: 20 }, id: 'g2-share0', game: { game: 'sky-bridges', skill: 'MATH.OPS.L03.13' }, skill: 'I can share so every bag gets the same.', builds: 'times0: equal groups', screens: S }); });
+  var SCENE = { pic: '/pics/g2-farm-stand-wide.webp', alt: 'Zeidy in a green apron and two boys with a basket at a wooden farm stand, an apple tree and pumpkin crates behind, an empty counter in front', work: true };   /* the apples he gives out are what grows (mistakes.js S1: scene.work) */
+  window.addEventListener('DOMContentLoaded', function () { var st = document.createElement('style'); st.textContent = '.pv-slot.pv-ring{border:0;background:url(/pics/g2-farm-bag.webp) center bottom/contain no-repeat}'; document.head.appendChild(st); PV.run({ shufPicks: true, scene: SCENE, reteach: reteach, grower: { label: 'Bags', slots: 20 }, id: 'g2-share0', game: { game: 'sky-bridges', skill: 'MATH.OPS.L03.13' }, skill: 'I can share so every bag gets the same.', builds: 'times0: equal groups', screens: S }); });
 })();

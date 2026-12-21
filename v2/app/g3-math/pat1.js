@@ -40,7 +40,7 @@
         why: a + ', ' + 2 * a + ', ' + 4 * a + ': each day is 2 times. ' + 4 * a + ' + ' + 4 * a + ' = <b>' + 8 * a + '</b>.' }; }
   };
   var LEVELS = [
-    { name: 'The same more', n: 2, gen: function () { return I.add(); } },
+    { name: 'Add the same', n: 2, gen: function () { return I.add(); } },
     { name: '2 times', n: 2, gen: function () { return I.dbl(); } },
     { name: 'The missing day', n: 2, gen: function (k) { return k ? I.rule() : I.miss(); } }
   ];
