@@ -7,7 +7,7 @@
  "commit": "530f44bfc",
  "look": "https://tashbar-learning-v2--board-att1d7su.web.app/reading/<id>.html at 1366x768 and 390x844 (looked at locally built pages at both sizes; this session's network cannot open the board host)",
  "how": "Robot played all 14 at 1366 (all right) and 390 (with misses): 28/28 reach Done, 0 fails (base cf60bfc06). Looked at the 390 contact sheet of t0008 and the 1366 sheet of t0027. After the fixes: t0034 t0041 t0048 replayed both sizes 6 ok, 0 fails; t0015 t0022 t0029 t0050 replay below. mistakes.js reading: none of these 14 flagged.",
- "summary": "14/14 pass, 0 wrong keys. 7 must-fixes (two premise/logic contradictions, two keys a careful reader could argue, one title mismatch, two wrong labels) fixed in 530f44bfc. Scores of 3 listed in threes. Should-fixes are for the owner (RD-CORE / the Review Room source); none blocks.",
+ "summary": "14/14 pass, 0 wrong keys. 7 must-fixes fixed in 530f44bfc; teach/words 3s fixed in t0013 t0015 t0022 t0036 (7d50aaa90, 8d2bf8daa) and re-checked fresh. Look records: 13 of 14. t0050 waits on the owner: practice drifts from its three devices (together/practice/fit 3).",
  "common": [
   "The watch usually models only the first part of a multi-part skill; the rest is met first in practice (t0013, t0015, t0020, t0022, t0027).",
   "Check is always on a new text; the 'because' screen reuses the main story (recap, fine).",
@@ -46,7 +46,7 @@
     "skill": 4,
     "hook": 4,
     "review": 4,
-    "teach": 3,
+    "teach": 4,
     "together": 4,
     "practice": 4,
     "mistakes": 4,
@@ -60,7 +60,9 @@
    "verdict": "pass",
    "ready": true,
    "wrong_answers": [],
-   "must_fix": [],
+   "must_fix": [
+    "FIXED 7d50aaa90/8d2bf8daa: teach/words items from should_fix (see commit); fresh re-check (separate agent): teach 4, words 4, feel 4, thinks 4, passes the teaching gate"
+   ],
    "should_fix": [
     "teach 3: the watch models only character details, not problem / turning point / theme; add one demo step",
     "no 'fair summary' item on the main story",
@@ -68,9 +70,7 @@
     "scene 6 'Then he walked home' -> 'Then Mr. Weiss walked home'",
     "scene 10 '\"The company,\" he said, \"I would like too.\"' is hard to read"
    ],
-   "threes": [
-    "teach: see should_fix"
-   ],
+   "threes": [],
    "rebbe_check": [
     "Natan carries a cake on Shabbos after Minchah (eruv assumed)",
     "'raffle tickets' in a twin"
@@ -257,13 +257,13 @@
     "skill": 4,
     "hook": 4,
     "review": 4,
-    "teach": 3,
+    "teach": 4,
     "together": 4,
     "practice": 4,
     "mistakes": 4,
     "check": 3,
     "walkaway": 4,
-    "words": 3,
+    "words": 4,
     "fit": 4,
     "appeal": 5
    },
@@ -272,7 +272,8 @@
    "ready": true,
    "wrong_answers": [],
    "must_fix": [
-    "FIXED 530f44bfc: check summary key said 'its owner thanks him' but the text never said the old man was the owner; the text now says so"
+    "FIXED 530f44bfc: check summary key said 'its owner thanks him' but the text never said the old man was the owner; the text now says so",
+    "FIXED 7d50aaa90/8d2bf8daa: teach/words items from should_fix (see commit); fresh re-check (separate agent): teach 4, words 4, feel 4, thinks 4, passes the teaching gate"
    ],
    "should_fix": [
     "teach 3: big skill (push, turning point, theme, testing 'lucky', summary), one worked example",
@@ -282,9 +283,7 @@
     "scene 7 asks about the theme before the theme is taught"
    ],
    "threes": [
-    "teach: see should_fix",
-    "check: see should_fix",
-    "words: see should_fix"
+    "check: see should_fix"
    ],
    "rebbe_check": [
     "Minchah standing between train cars"
@@ -295,7 +294,7 @@
     "skill": 4,
     "hook": 4,
     "review": 4,
-    "teach": 3,
+    "teach": 4,
     "together": 4,
     "practice": 4,
     "mistakes": 4,
@@ -310,16 +309,15 @@
    "ready": true,
    "wrong_answers": [],
    "must_fix": [
-    "FIXED 530f44bfc: twin alibi did not cover when the gate was left open ('could not have done it' over-claimed); Aharon now says the gate was left open at noon"
+    "FIXED 530f44bfc: twin alibi did not cover when the gate was left open ('could not have done it' over-claimed); Aharon now says the gate was left open at noon",
+    "FIXED 7d50aaa90/8d2bf8daa: teach/words items from should_fix (see commit); fresh re-check (separate agent): teach 4, words 4, feel 4, thinks 4, passes the teaching gate"
    ],
    "should_fix": [
     "teach 3: the watch models only one of the three jobs of a line",
     "scene 5 asks about dramatic irony, not a taught job",
     "'How does Yoni's short answer...': his lines are not short"
    ],
-   "threes": [
-    "teach: see should_fix"
-   ],
+   "threes": [],
    "rebbe_check": []
   },
   "reading/t0029": {
@@ -364,7 +362,7 @@
     "mistakes": 4,
     "check": 3,
     "walkaway": 4,
-    "words": 3,
+    "words": 4,
     "fit": 5,
     "appeal": 4
    },
@@ -372,7 +370,9 @@
    "verdict": "pass",
    "ready": true,
    "wrong_answers": [],
-   "must_fix": [],
+   "must_fix": [
+    "FIXED 7d50aaa90/8d2bf8daa: teach/words items from should_fix (see commit); fresh re-check (separate agent): teach 4, words 4, feel 4, thinks 4, passes the teaching gate"
+   ],
    "should_fix": [
     "check 3: 3 items, one compares",
     "words 3: span, deck, truss, girders undefined; long pages",
@@ -380,8 +380,7 @@
     "sailors sick 'a few days' before the parade (about three weeks)"
    ],
    "threes": [
-    "check: see should_fix",
-    "words: see should_fix"
+    "check: see should_fix"
    ],
    "rebbe_check": []
   },
@@ -435,9 +434,11 @@
    "ready": true,
    "wrong_answers": [],
    "must_fix": [
-    "FIXED 530f44bfc: the Shimshon item showed the label 'Dovid and Golyas:'"
+    "FIXED 530f44bfc: the Shimshon item showed the label 'Dovid and Golyas:'",
+    "FIXED 8d2bf8daa: the check's allusion item reused the watch's Dovid and Golyas; now a new allusion (Noach, night sukkah picture)"
    ],
    "should_fix": [
+    "STILL OPEN (owner): practice screens in the speech and newsroom play (scenes 5, 7-11) drill teasing, analogy and callbacks, not the three taught devices; add one irony item and one allusion item in the speech, cut or tie scene 11. No look record until then.",
     "together/practice/fit 3: most practice screens (scenes 5,7-11) test teasing, analogy, callbacks, not the three taught devices; irony and allusion get almost no practice before the case",
     "case main ask reuses the Dovid and Golyas allusion the watch modeled (no transfer)",
     "scene 11 is a page with no question",

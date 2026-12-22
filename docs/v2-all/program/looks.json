@@ -7675,6 +7675,86 @@
    "teaching": "pass",
    "date": "2026-12-22T20:08Z",
    "note": "REV-RDT68: robot both sizes Done (28/28 base, fixed pages replayed); looked at 1366 and 390 on local build; rev-rdt68-1.json"
+  },
+  {
+   "lesson": "reading/t0013",
+   "commit": "8d2bf8daa",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/reading/t0013.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01BjE2DdCNdE5tUAN1p9Ny6u",
+   "builder": "RD-CORE (rr2stage.js) / WS1-CONNEC",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T20:17Z",
+   "note": "REV-RDT68: teach/words fixed (7d50aaa90, 8d2bf8daa), fresh re-check 4/4/4/4 passes the gate; robot both sizes Done; looked at 1366 and 390 on local build"
+  },
+  {
+   "lesson": "reading/t0015",
+   "commit": "8d2bf8daa",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/reading/t0015.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01BjE2DdCNdE5tUAN1p9Ny6u",
+   "builder": "RD-CORE (rr2stage.js) / WS1-CONNEC",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T20:17Z",
+   "note": "REV-RDT68: teach/words fixed (7d50aaa90, 8d2bf8daa), fresh re-check 4/4/4/4 passes the gate; robot both sizes Done; looked at 1366 and 390 on local build"
+  },
+  {
+   "lesson": "reading/t0022",
+   "commit": "8d2bf8daa",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/reading/t0022.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01BjE2DdCNdE5tUAN1p9Ny6u",
+   "builder": "RD-CORE (rr2stage.js) / WS1-CONNEC",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T20:17Z",
+   "note": "REV-RDT68: teach/words fixed (7d50aaa90, 8d2bf8daa), fresh re-check 4/4/4/4 passes the gate; robot both sizes Done; looked at 1366 and 390 on local build"
+  },
+  {
+   "lesson": "reading/t0036",
+   "commit": "8d2bf8daa",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/reading/t0036.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01BjE2DdCNdE5tUAN1p9Ny6u",
+   "builder": "RD-CORE (rr2stage.js) / WS1-CONNEC",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T20:17Z",
+   "note": "REV-RDT68: teach/words fixed (7d50aaa90, 8d2bf8daa), fresh re-check 4/4/4/4 passes the gate; robot both sizes Done; looked at 1366 and 390 on local build"
   }
  ]
 }
