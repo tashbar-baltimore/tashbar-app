@@ -89,7 +89,7 @@ GRU({
     ] },
   oops: { who: 'Binyamin', say: 'Binyamin wrote this. What went wrong?', wrote: 'Binyamin wrote: <b>In "Cody rang the bell loudly," the adverb is bell.</b>',
     opts: ['loudly tells how he rang.', 'rang is the adverb.', 'Nothing is wrong. bell is the adverb.'], right: 0,
-    why: 'Ask how he rang: <b>loudly</b>.', pay: 'Sharp!',
+    why: 'Ask how he rang: <b>loudly</b>.', pay: 'You got it!',
     fix: T('Cody rang the bell loudly.', ['loudly'], TA, 'How did he ring? <b>loudly</b>.') },
   mixed: [
     P('Which word fits?', S('Of the two lamps, this one is ___. (good)'), ['better', 'best', 'more good'], 0, 'Two lamps: <b>better</b>.'),

@@ -84,7 +84,7 @@ GRU({
     ] },
   oops: { who: 'Avrumi', say: 'Avrumi wrote this. What went wrong?', wrote: 'Avrumi wrote: <b>We sat in Zeidys attic.</b>',
     opts: ['It needs \'s: Zeidy\'s.', 'It needs es: Zeidyes.', 'Nothing. It is right.'], right: 0,
-    why: 'Zeidy owns the attic: <b>Zeidy\'s attic</b>.', pay: 'Sharp!',
+    why: 'Zeidy owns the attic: <b>Zeidy\'s attic</b>.', pay: 'You got it!',
     fix: B('We sat in Zeidy\'s attic.', FIX, 'Zeidy owns it: <b>Zeidy\'s</b>.', ['Zeidys']) },
   mixed: [
     P('Which one has the commas right?', '', ['Cody, our friend, waved.', 'Cody our friend, waved.', 'Cody, our friend waved.'], 0, 'In the middle: a comma on each side.'),

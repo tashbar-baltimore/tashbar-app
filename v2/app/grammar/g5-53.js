@@ -80,7 +80,7 @@ GRU({
     ] },
   oops: { who: 'Yehuda', say: 'Yehuda wrote this. What went wrong?', wrote: 'Yehuda wrote: <b>We rode in a red little boat.</b>',
     opts: ['Size comes before color: little red.', 'Red needs a capital.', 'Nothing. It is right.'], right: 0,
-    why: 'Size, then color: <b>a little red boat</b>.', pay: 'Sharp!',
+    why: 'Size, then color: <b>a little red boat</b>.', pay: 'You got it!',
     fix: B('We rode in a little red boat.', FIX, 'Size, then color: <b>little red</b>.', []) },
   mixed: [
     P('Which word is an adjective?', S('The sea was calm.'), ['calm', 'sea', 'was'], 0, '<b>calm</b> tells about the sea.'),

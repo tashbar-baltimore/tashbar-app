@@ -83,7 +83,7 @@ GRU({
     ] },
   oops: { who: 'Tzvi Hirsch', say: 'Tzvi Hirsch wrote this. What went wrong?', wrote: 'Tzvi Hirsch wrote: <b>The boat red rocked.</b>',
     opts: ['Red goes before boat: the red boat.', 'Red needs a capital.', 'Nothing. It is right.'], right: 0,
-    why: 'An adjective goes before the noun, or after is: <b>The red boat rocked.</b>', pay: 'Sharp!',
+    why: 'An adjective goes before the noun, or after is: <b>The red boat rocked.</b>', pay: 'You got it!',
     fix: B('The red boat rocked.', FIX, '<b>red</b> goes before the noun.', []) },
   mixed: [
     P('Which one has the comma right?', '', ['When the fog came, we waited.', 'When the fog came we, waited.', 'When, the fog came we waited.'], 0, 'The when clause is first: a comma after it.'),

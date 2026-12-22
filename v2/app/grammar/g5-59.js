@@ -73,7 +73,7 @@ GRU({
     ] },
   oops: { who: 'Dovid', say: 'Dovid wrote this. What went wrong?', wrote: 'Dovid wrote: <b>In "The slope was very steep," very tells about slope.</b>',
     opts: ['very tells how steep.', 'very tells about was.', 'Nothing is wrong with what he wrote.'], right: 0,
-    why: '<b>very</b> tells about the next word: <b>steep</b>.', pay: 'Sharp!',
+    why: '<b>very</b> tells about the next word: <b>steep</b>.', pay: 'You got it!',
     fix: T('The slope was very steep.', ['very', 'steep'], TB, '<b>very</b> tells how <b>steep</b>.') },
   mixed: [
     P('Which word is the adverb?', S('The drone flew overhead.'), ['overhead', 'flew', 'the drone'], 0, '<b>overhead</b> tells where it flew.'),

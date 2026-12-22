@@ -79,7 +79,7 @@ GRU({
     ] },
   oops: { who: 'Yehuda', say: 'Yehuda wrote this. What went wrong?', wrote: 'Yehuda wrote: <b>Dovid went fast down the stairs.</b>',
     opts: ['One strong verb says it better: raced.', 'It needs a question mark.', 'Fast should come first.'], right: 0,
-    why: 'Went fast is two weak words. <b>Dovid raced down the stairs.</b>', pay: 'Sharp!',
+    why: 'Went fast is two weak words. <b>Dovid raced down the stairs.</b>', pay: 'You got it!',
     fix: B('Dovid raced down the stairs.', BS, '<b>raced</b>: he went fast.', ['went', 'walked'], { show: S('Dovid went fast down the stairs.') }) },
   mixed: [
     P('Which greeting is right?', '', ['Dear Zeidy,', 'Dear Zeidy.', 'dear Zeidy,'], 0, 'Capitals on Dear and Zeidy. A comma after it.'),

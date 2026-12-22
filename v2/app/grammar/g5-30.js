@@ -83,7 +83,7 @@ GRU({
     ] },
   oops: { who: 'Tzvi Hirsch', say: 'Tzvi Hirsch wrote this. What went wrong?', wrote: 'Tzvi Hirsch wrote: <b>In "Dovid felt the radiator," felt links.</b>',
     opts: ['Felt is an action there. He touched it.', 'Radiator is the linking verb.', 'Nothing is wrong. It is right.'], right: 0,
-    why: 'Dovid was the radiator? No. So <b>felt</b> is an action.', pay: 'Sharp!',
+    why: 'Dovid was the radiator? No. So <b>felt</b> is an action.', pay: 'You got it!',
     fix: So(LA, LB, [['Dovid felt the radiator.', 1], ['Dovid felt cold.', 0]], 'Put in was. If it makes sense, it links.') },
   mixed: [
     P('Which word fits?', S('Scout has ___ the cap.'), ['found', 'finding', 'find'], 0, 'Has, then the past form: <b>found</b>.'),

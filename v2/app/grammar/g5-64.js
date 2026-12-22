@@ -85,7 +85,7 @@ GRU({
     ] },
   oops: { who: 'Nosson', say: 'Nosson wrote this. What went wrong?', wrote: 'Nosson wrote: <b>The box was empty it was silver.</b>',
     opts: ['Move silver in: The silver box was empty.', 'It needs a capital on box.', 'Nothing is wrong with this sentence.'], right: 0,
-    why: 'Taking out a period is not combining. <b>The silver box was empty.</b>', pay: 'Sharp!',
+    why: 'Taking out a period is not combining. <b>The silver box was empty.</b>', pay: 'You got it!',
     fix: B('The silver box was empty.', CB, 'silver moves in before box.', ['it', 'is'], { show: S('The box was empty. It was silver.') }) },
   mixed: [
     P('Which word fits?', S('We didn\'t see ___. (one no-word only)'), ['anything', 'nothing', 'nobody'], 0, 'didn\'t is the no-word. Then <b>anything</b>.'),

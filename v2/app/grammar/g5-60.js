@@ -78,7 +78,7 @@ GRU({
     ] },
   oops: { who: 'Avrumi', say: 'Avrumi wrote this. What went wrong?', wrote: 'Avrumi wrote: <b>Your Friend, Avrumi</b>',
     opts: ['Only the first word: Your friend,', 'Avrumi needs no capital.', 'Nothing is wrong with it.'], right: 0,
-    why: 'Only the first word of the closing: <b>Your friend,</b>', pay: 'Sharp!',
+    why: 'Only the first word of the closing: <b>Your friend,</b>', pay: 'You got it!',
     fix: P(WR, '', ['Your friend,', 'Your Friend,', 'your friend'], 0, 'Only the first word: <b>Your friend,</b>') },
   mixed: [
     P('Which word fits?', S('Of all the clues, this one is the ___. (good)'), ['best', 'better', 'most good'], 0, 'All the clues: <b>best</b>.'),

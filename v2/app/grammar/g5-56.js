@@ -78,7 +78,7 @@ GRU({
     ] },
   oops: { who: 'Avrumi', say: 'Avrumi wrote this. What went wrong?', wrote: 'Avrumi wrote: <b>Yehuda is more taller than Dovid.</b>',
     opts: ['tall is short: taller. No more.', 'It needs most taller.', 'Nothing is wrong with this sentence.'], right: 0,
-    why: 'Never both: <b>Yehuda is taller than Dovid.</b>', pay: 'Sharp!',
+    why: 'Never both: <b>Yehuda is taller than Dovid.</b>', pay: 'You got it!',
     fix: B('Yehuda is taller than Dovid.', BC, 'tall is short: <b>taller</b>.', ['more', 'tallest'], { show: S('Yehuda is ___ than Dovid. (tall)') }) },
   mixed: [
     P('Which word fits?', S('Of all the stairs, these were the ___. (muddy)'), ['muddiest', 'muddyest', 'muddier'], 0, 'All: -est. y to i: <b>muddiest</b>.'),

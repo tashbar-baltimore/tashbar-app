@@ -82,7 +82,7 @@ GRU({
     ] },
   oops: { who: 'Binyamin', say: 'Binyamin wrote this. What went wrong?', wrote: 'Binyamin wrote: <b>The radio was\'nt on.</b>',
     opts: ['The mark takes the o\'s place: wasn\'t.', 'It needs won\'t.', 'Nothing is wrong with this sentence.'], right: 0,
-    why: 'was not: <b>The radio wasn\'t on.</b>', pay: 'Sharp!',
+    why: 'was not: <b>The radio wasn\'t on.</b>', pay: 'You got it!',
     fix: B('The radio wasn\'t on.', BS, 'was not: <b>wasn\'t</b>.', ['was\'nt', 'wasnt'], { show: S('The radio was not on.') }) },
   mixed: [
     P('Which word tells how much?', S('The night was very dark.'), ['very', 'dark', 'the night'], 0, '<b>very</b> tells how dark.'),

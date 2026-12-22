@@ -77,7 +77,7 @@ GRU({
     ] },
   oops: { who: 'Yehuda', say: 'Yehuda wrote this. What went wrong?', wrote: 'Yehuda wrote: <b>Dovid ran more faster than Nosson.</b>',
     opts: ['fast is short: faster. No more.', 'It needs most faster.', 'Nothing is wrong with this sentence.'], right: 0,
-    why: 'Never both: <b>Dovid ran faster than Nosson.</b>', pay: 'Sharp!',
+    why: 'Never both: <b>Dovid ran faster than Nosson.</b>', pay: 'You got it!',
     fix: B('Dovid ran faster than Nosson.', BC, 'fast is short: <b>faster</b>.', ['more', 'fastest'], { show: S('Dovid ran ___ than Nosson. (fast)') }) },
   mixed: [
     P('Which word tells how much?', S('Zeidy was so happy.'), ['so', 'happy', 'Zeidy'], 0, '<b>so</b> tells how happy.'),

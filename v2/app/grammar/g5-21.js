@@ -99,7 +99,7 @@ GRU({
     ] },
   oops: { who: 'Binyamin', say: 'Binyamin wrote this. What went wrong?', wrote: 'Binyamin wrote: <b>In "We sat near the fire," the phrase is near.</b>',
     opts: ['The phrase goes on to the noun: near the fire.', 'The phrase is We sat.', 'Nothing. It is right.'], right: 0,
-    why: 'near starts it. The noun ends it: <b>near the fire</b>.', pay: 'Sharp!',
+    why: 'near starts it. The noun ends it: <b>near the fire</b>.', pay: 'You got it!',
     fix: B('We sat near the fire.', 'Add the noun. Build it.', 'near starts it. <b>fire</b> ends it.', ['fires'], { show: S('We sat near ___. (the fire)') }) },
   mixed: [
     P('Which one is right?', S('Two boys own the packs.'), ['the boys\' packs', 'the boy\'s packs', 'the boys packs'], 0, 'Many owners that end in s: <b>boys\'</b>.'),

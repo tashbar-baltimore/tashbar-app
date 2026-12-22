@@ -84,7 +84,7 @@ GRU({
     ] },
   oops: { who: 'Tzvi Hirsch', say: 'Tzvi Hirsch wrote this. What went wrong?', wrote: 'Tzvi Hirsch wrote: <b>Of the two caps, mine is the reddest.</b>',
     opts: ['Two caps: -er. redder.', 'red needs only one d.', 'Nothing is wrong with this sentence.'], right: 0,
-    why: 'Two caps: <b>Of the two caps, mine is redder.</b>', pay: 'Sharp!',
+    why: 'Two caps: <b>Of the two caps, mine is redder.</b>', pay: 'You got it!',
     fix: B('Of the two caps, mine is redder.', BC, 'Two caps: -er. red: double the d. <b>redder</b>.', ['reddest', 'reder'], { show: S('Of the two caps, mine is ___. (red)') }) },
   mixed: [
     P('Which word is an adjective?', S('The boys slept under a wide ledge.'), ['wide', 'slept', 'boys'], 0, '<b>wide</b> tells what kind of ledge.'),

@@ -80,7 +80,7 @@ GRU({
     ] },
   oops: { who: 'Avrumi', say: 'Avrumi wrote this. What went wrong?', wrote: 'Avrumi wrote: <b>Those is my notebook.</b> (one, far)',
     opts: ['One thing: that, not those.', 'It needs a question mark.', 'Nothing is wrong. It is right.'], right: 0,
-    why: 'One thing, far: <b>That is my notebook.</b>', pay: 'Sharp!',
+    why: 'One thing, far: <b>That is my notebook.</b>', pay: 'You got it!',
     fix: B('That is my notebook.', 'Fix the pronoun. Build it.', 'One thing, far: <b>That</b>.', ['Those', 'These'], { show: S('___ is my notebook. (one, far)') }) },
   mixed: [
     P(FIT, S('Avrumi lost ___ pencil.'), ['his', 'their', 'them'], 0, 'One boy: <b>his</b>.'),

@@ -96,7 +96,7 @@ GRU({
     ] },
   oops: { who: 'Nosson', say: 'Nosson wrote this. What went wrong?', wrote: 'Nosson wrote: <b>Yesterday we goed to the Rav.</b>',
     opts: ['go changes: went.', 'It needs will go.', 'Nothing is wrong with this sentence.'], right: 0,
-    why: 'go changes: <b>Yesterday we went to the Rav.</b>', pay: 'Sharp!',
+    why: 'go changes: <b>Yesterday we went to the Rav.</b>', pay: 'You got it!',
     fix: B('Yesterday we went to the Rav.', BT, 'go changes: <b>went</b>.', ['goed', 'go'], { show: S('Yesterday we ___ to the Rav. (go)') }) },
   mixed: [
     P(VF, S('Avrumi and Yehuda ___ ready.'), ['are', 'is', 'was'], 0, 'Two subjects joined by and: <b>are</b>.'),

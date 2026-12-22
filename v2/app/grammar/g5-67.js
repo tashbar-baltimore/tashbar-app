@@ -86,7 +86,7 @@ GRU({
     ] },
   oops: { who: 'Dovid', say: 'Dovid wrote this. What went wrong?', wrote: 'Dovid wrote: <b>In "Scout ran up the trail," up the trail tells which Scout.</b>',
     opts: ['It tells where Scout ran.', 'It tells which trail.', 'Nothing is wrong with what he wrote.'], right: 0,
-    why: '<b>up the trail</b> tells about <b>ran</b>: where.', pay: 'Sharp!',
+    why: '<b>up the trail</b> tells about <b>ran</b>: where.', pay: 'You got it!',
     fix: P(WK, S('Scout ran up the trail.'), ['where', 'when', 'how'], 0, '<b>up the trail</b> tells where.') },
   mixed: [
     P('Which noun does the phrase tell about?', S('The man in the cap waved.'), ['man', 'cap', 'waved'], 0, '<b>in the cap</b> tells which <b>man</b>.'),

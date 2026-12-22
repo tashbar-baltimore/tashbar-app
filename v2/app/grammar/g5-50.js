@@ -89,7 +89,7 @@ GRU({
     ] },
   oops: { who: 'Binyamin', say: 'Binyamin wrote this. What went wrong?', wrote: 'Binyamin wrote: <b>We stayed inside although it was raining.</b>',
     opts: ['The rain is why. Use because.', 'It needs a comma before although.', 'Nothing. It is right.'], right: 0,
-    why: 'The rain is the reason, not a surprise: <b>because</b>.', pay: 'Sharp!',
+    why: 'The rain is the reason, not a surprise: <b>because</b>.', pay: 'You got it!',
     fix: B('We stayed inside because it was raining.', FIX, 'Why: <b>because</b>.', ['although']) },
   mixed: [
     P('Which one is a phrase?', '', ['up the dark stairs', 'we went up the stairs', 'the stairs were dark'], 0, 'No subject and verb: <b>up the dark stairs</b>.'),

@@ -83,7 +83,7 @@ GRU({
     ] },
   oops: { who: 'Dovid', say: 'Dovid wrote this. What went wrong?', wrote: 'Dovid wrote: <b>We looked at the old paper. Nosson points at the ship.</b>',
     opts: ['points slips to now: pointed.', 'looked should be looks.', 'Nothing is wrong with these sentences.'], right: 0,
-    why: 'looked is the past: <b>Nosson pointed at the ship.</b>', pay: 'Sharp!',
+    why: 'looked is the past: <b>Nosson pointed at the ship.</b>', pay: 'You got it!',
     fix: B('Nosson pointed at the ship.', FB, 'looked is the past. Stay there: <b>pointed</b>.', ['points', 'will'], { from: 'Nosson points at the ship.', to: '*' }) },
   mixed: [
     P('Which verb fits?', S('Tomorrow we ___ the Rav.'), ['will ask', 'asked', 'will asked'], 0, '<b>Tomorrow</b> is later: <b>will ask</b>.'),

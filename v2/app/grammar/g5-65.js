@@ -83,7 +83,7 @@ GRU({
     ] },
   oops: { who: 'Dovid', say: 'Dovid wrote this. What went wrong?', wrote: 'Dovid wrote: <b>Bring: a lamp, a rope, and a box.</b>',
     opts: ['Bring is not a whole sentence. Take the colon out.', 'The colon goes after lamp.', 'Nothing is wrong with this sentence.'], right: 0,
-    why: 'A colon comes after a whole sentence: <b>Bring three things: a lamp, a rope, and a box.</b>', pay: 'Sharp!',
+    why: 'A colon comes after a whole sentence: <b>Bring three things: a lamp, a rope, and a box.</b>', pay: 'You got it!',
     fix: P(WR, '', ['Bring three things: a lamp, a rope, and a box.', 'Bring: a lamp, a rope, and a box.', 'Bring three things, a lamp: a rope, and a box.'], 0, 'A whole sentence, then the colon.') },
   mixed: [
     P('Which one sentence is right?', S('The map was old. It was on the shelf.'), ['The map on the shelf was old.', 'On the map shelf was old.', 'The map was old it was on the shelf.'], 0, 'The phrase goes after map.'),

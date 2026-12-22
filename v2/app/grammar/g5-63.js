@@ -91,7 +91,7 @@ GRU({
     ] },
   oops: { who: 'Dovid', say: 'Dovid wrote this. What went wrong?', wrote: 'Dovid wrote: <b>Nobody didn\'t see the arrow.</b>',
     opts: ['Two no-words: Nobody saw the arrow.', 'It needs nothing too.', 'Nothing is wrong with this sentence.'], right: 0,
-    why: 'One no-word: <b>Nobody saw the arrow.</b>', pay: 'Sharp!',
+    why: 'One no-word: <b>Nobody saw the arrow.</b>', pay: 'You got it!',
     fix: B('Nobody saw the arrow.', FX, 'Keep Nobody. Take out didn\'t.', ['didn\'t', 'see'], { from: 'Nobody didn\'t see the arrow.', show: S('Nobody didn\'t see the arrow.') }) },
   mixed: [
     P('Which short form is right?', S('The drone ___ come back. (will not)'), ['won\'t', 'willn\'t', 'wont'], 0, 'will not: <b>won\'t</b>.'),

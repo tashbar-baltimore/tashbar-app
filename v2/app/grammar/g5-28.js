@@ -79,7 +79,7 @@ GRU({
     ] },
   oops: { who: 'Binyamin', say: 'Binyamin wrote this. What went wrong?', wrote: 'Binyamin wrote: <b>In "Cody has not seen it," the verbs are has and not.</b>',
     opts: ['not is not a verb. The main verb is seen.', 'has is not a verb.', 'Nothing is wrong. has and not are the verbs.'], right: 0,
-    why: '<b>has</b> helps. Skip not. <b>seen</b> is the main verb.', pay: 'Sharp!',
+    why: '<b>has</b> helps. Skip not. <b>seen</b> is the main verb.', pay: 'You got it!',
     fix: T('Cody has not seen it.', ['has', 'seen'], TH, '<b>has</b> helps. Skip not. <b>seen</b> is the main verb.') },
   mixed: [
     P('Keep it in the past. Which verb?', S('Cody came up. He ___ the lamp.'), ['fixed', 'fixes', 'will fix'], 0, 'came is the past. Stay there: <b>fixed</b>.'),

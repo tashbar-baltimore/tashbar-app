@@ -86,7 +86,7 @@ GRU({
     ] },
   oops: { who: 'Tzvi Hirsch', say: 'Tzvi Hirsch wrote this. What went wrong?', wrote: 'The note from the boys was kind.<br>Tzvi Hirsch wrote: the subject is <b>boys</b>.',
     opts: ['boys is in the phrase. The subject is note.', 'The subject is kind.', 'Nothing. It is right.'], right: 0,
-    why: 'Cover <b>from the boys</b>. The note was kind.', pay: 'Sharp!',
+    why: 'Cover <b>from the boys</b>. The note was kind.', pay: 'You got it!',
     fix: B('The note was kind.', COV, 'Cover <b>from the boys</b>. The subject: <b>note</b>.', ['boys'], { show: S('The note from the boys was kind.') }) },
   mixed: [
     P('Which one is a prepositional phrase?', '', ['under the desk', 'the wooden desk', 'he sat'], 0, '<b>under</b> starts it. <b>desk</b> ends it.'),
