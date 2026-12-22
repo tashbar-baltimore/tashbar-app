@@ -1007,7 +1007,7 @@
    "GRAM.L05.54",
    "GRAM.L05.55"
   ],
-  "owner": "MON-GR",
+  "owner": "GR-BUILD",
   "rev": "WS4",
   "due": "2026-12-25"
  },
@@ -1049,7 +1049,7 @@
    "grammar/g5-48",
    "grammar/g5-49"
   ],
-  "owner": "MON-GR",
+  "owner": "GR-BUILD",
   "rev": "WS4",
   "due": "2026-12-25"
  },
