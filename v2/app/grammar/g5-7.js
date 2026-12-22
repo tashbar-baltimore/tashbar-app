@@ -19,6 +19,8 @@
    Builds on: Level 5, Lesson 6: compound sentences. Engine: gr-unit.js.
    Story: Book B4, The Map in Zeidy's Attic (the library machine and the 1904 newspaper on film, the archive). */
 var T = GR.tap, B = GR.build, So = GR.sort, P = GR.pick, W = GR.who, F = GR.find;
+var NS = 'Tap where each new sentence starts.';
+var FW = 'Put in the right fix.';
 var RO = 'What is it?', ROO = ['a run-on', 'one whole sentence', 'a fragment'];
 var FX = 'Which one fixes it?', WHY = 'What is wrong with it?', WO = ['It has two sentences and only a comma.', 'It has two sentences and no stop.', 'It has no subject.'];
 var JW = 'Which joining word fits the meaning?', JWO = ['and', 'but', 'or'];
@@ -76,7 +78,9 @@ GRU({
     P(RO, '<b>Because the film was dark.</b>', ROO, 2, 'It has a subject and a verb, but it is not whole: a <b>fragment</b>.'),
     P(RO, '<b>The light was bright, we shaded our eyes.</b>', ROO, 0, 'Two whole sentences with only a comma: a <b>run-on</b>.'),
     F('Tap every run-on.', ['The bus was late we waited', 'The bus was late. We waited', 'It rained, we stayed inside', 'It rained, and we stayed inside', 'Zeidy laughed we laughed too'], ['The bus was late we waited', 'It rained, we stayed inside', 'Zeidy laughed we laughed too'], 'Run-ons: <b>late we</b> (no stop), <b>rained, we</b> (only a comma), <b>laughed we</b> (no stop).'),
-    P(RO, '<b>Yehuda wound the film and found the page.</b>', ROO, 1, 'One subject, two verbs: <b>one whole sentence</b>.')
+    P(RO, '<b>Yehuda wound the film and found the page.</b>', ROO, 1, 'One subject, two verbs: <b>one whole sentence</b>.'),
+    So('Sort: what is it?', ROO, [['The lamp was dim we read slowly.', 0], ['The lamp was dim, so we read slowly.', 1], ['After the lamp went dim.', 2]], 'Run-on: <b>The lamp was dim we read slowly</b> (no stop). Whole: joined with a comma and <b>so</b>. Fragment: <b>After the lamp went dim</b> (then what?).', { hint: 'Two sentences with no right stop? A piece? Or one whole?' }),
+    So('Sort: what is it?', ROO, [['Avrumi read the page and smiled.', 1], ['The ink was faded, we could not read it.', 0], ['Because the page was torn.', 2]], 'Whole: <b>Avrumi read the page and smiled</b> (one subject, two verbs). Run-on: only a comma between two sentences. Fragment: <b>Because the page was torn</b>.', { hint: 'Two sentences with no right stop? A piece? Or one whole?' })
   ],
   L2: [
     P(FX, '<b>The archive was quiet we whispered.</b>', ['The archive was quiet, we whispered.', 'The archive was quiet. We whispered.', 'The archive was quiet we, whispered.'], 1, 'A period and a capital: <b>quiet. We whispered.</b>'),
@@ -85,7 +89,10 @@ GRU({
     P(WHY, '<b>The trunk was heavy, we pushed it.</b>', WO, 0, '<b>The trunk was heavy</b> and <b>we pushed it</b> are whole. A comma alone cannot join them.'),
     P(WHY, '<b>Climbed up to the attic.</b>', WO, 2, 'Who climbed? It has no subject, so it is a fragment.'),
     P(WHY, '<b>Zeidy opened the lid the hinges creaked.</b>', WO, 1, '<b>Zeidy opened the lid</b> and <b>the hinges creaked</b> run together with no stop.'),
-    P(FX, '<b>The key was gold it was tiny.</b>', ['The key was gold, and it was tiny.', 'The key was gold, it was tiny.', 'The key was gold and, it was tiny.'], 0, 'A comma, then a joining word: <b>gold, and it was tiny.</b>')
+    P(FX, '<b>The key was gold it was tiny.</b>', ['The key was gold, and it was tiny.', 'The key was gold, it was tiny.', 'The key was gold and, it was tiny.'], 0, 'A comma, then a joining word: <b>gold, and it was tiny.</b>'),
+    T('The trunk was heavy we pushed it a hinge creaked.', ['we', 'a'], NS, 'The trunk was heavy. <b>We</b> pushed it. <b>A</b> hinge creaked. Each new sentence needs a period before it and a capital.', { mark: 'find', hint: 'Find each new subject: who or what did something?' }),
+    P(FW, '<b>The page was torn ___ Zeidy fixed it.</b>', [', but', ',', 'but,'], 0, 'Torn, yet fixed: a comma, then <b>but</b>. A comma alone is a run-on.', { hint: 'A comma alone cannot join two sentences.' }),
+    P(FW, '<b>The film was dark ___ we turned up the light.</b>', ['so,', ', so', 'so'], 1, 'A comma, then <b>so</b>: <b>The film was dark, so we turned up the light.</b>', { hint: 'Where does the comma go: before or after the joining word?' })
   ],
   L3: [
     B('The film was old. Its words were faint.', 'Fix it with a period.', 'End the first sentence: <b>old.</b> Then <b>Its</b>.', ['and'], { show: sp('The film was old its words were faint.') }),
@@ -125,7 +132,8 @@ GRU({
     F('Tap every run-on.', ['The van came we got in', 'The van came, and we got in', 'The van was full, we squeezed in', 'We got in the van'], ['The van came we got in', 'The van was full, we squeezed in'], 'Run-ons: <b>came we</b> (no stop) and <b>full, we</b> (only a comma).'),
     B('It was late. The street was dark.', 'Fix it with a period.', 'End the first sentence: <b>late.</b> Then <b>The</b>.', [','], { show: sp('It was late the street was dark.') }),
     B('Zeidy waited, but the bus never came.', 'Fix it with a comma and but.', 'Keep the comma and add <b>but</b>.', ['and'], { show: sp('Zeidy waited, the bus never came.') }),
-    W('Who is right?', '<b>The archive was big, the room was quiet.</b> How do you fix it?', ['Avrumi', 'Take out the comma.<br>Then it is one sentence.'], ['Tzvi Hirsch', 'Add and after the comma.<br>A comma alone cannot join them.'], 1, 'Keep the comma and add a joining word: <b>big, and the room was quiet</b>.', { c: ['Yehuda', 'Add another comma.<br>More commas make it clear.'] })
+    W('Who is right?', '<b>The archive was big, the room was quiet.</b> How do you fix it?', ['Avrumi', 'Take out the comma.<br>Then it is one sentence.'], ['Tzvi Hirsch', 'Add and after the comma.<br>A comma alone cannot join them.'], 1, 'Keep the comma and add a joining word: <b>big, and the room was quiet</b>.', { c: ['Yehuda', 'Add another comma.<br>More commas make it clear.'] }),
+    So('Sort: what is it?', ROO, [['The bell rang we ran outside.', 0], ['The bell rang, and we ran outside.', 1], ['When the bell rang.', 2]], 'Run-on: <b>The bell rang we ran outside</b>. Whole: <b>The bell rang, and we ran outside</b>. Fragment: <b>When the bell rang</b>.')
   ],
   done: { say: 'I can find and fix a run-on!', pic: '/pics/core-c45-b4-ch4-archive.webp', alt: 'The archivist opens a water-stained minute book',
     made: 'Yehuda\'s diary, fixed', home: 'Say two sentences about your day. Stop between them.' }

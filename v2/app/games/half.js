@@ -493,6 +493,9 @@
     'grammar/g5-22': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L05.19', does: "cover the phrase and find the subject" },
     'grammar/g5-21': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L05.18', does: "find the preposition that starts the phrase" },
     'grammar/g5-20': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L05.17', does: "many owners: the boys' boat, the men's shul" },
+    'grammar/g5-16': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L05.13', does: "tomatoes or radios; the crew is, the team runs" },   /* level OG5 (made by Z-GRAM-G5) */
+    'grammar/g5-17': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L05.14', lv: 'IP5', does: 'geese, mice, children; sheep stays sheep' },
+    'grammar/g5-18': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L05.15', lv: 'AP5', does: 'commas around an appositive' },
     'grammar/g5-19': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L05.16', does: "one owner: Zeidy's map, the boss's desk" },
     'grammar/g5-34': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L05.29', does: "this, that, these, those point; who, what, which ask" },
     'grammar/g5-33': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L05.28', does: "the pronoun that matches its noun: one or many" },
