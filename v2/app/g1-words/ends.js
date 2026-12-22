@@ -1,5 +1,5 @@
 /* v2/app/g1-words/ends.js: Grade 1 reading, rung G1-R23 (docs/v2-all/K1-MOVE.md). I can read words that end in s, ing and ed. Builds on: G1-R22: two-part words.
-   Maker: ../k-read/kr-unit.js, kind 'ends' (pictures: order WS1-2). No game half yet: the lesson gives its own 18-question practice. */
+   Maker: ../k-read/kr-unit.js, kind 'ends' (pictures: order WS1-2). Game half: Snowline level G1R23 (games/half.js, made by games/snowline/mk-ws.js from this maker's word lists). */
 KRU({
 id: 'g1-ends', rung: 'G1-R23', kind: 'ends', scene: 'snack', skill: "I can read words that end in s, ing and ed.", builds: "G1-R22: two-part words",
 game: { game: 'snowline', skill: 'WS.G1.R23' },
