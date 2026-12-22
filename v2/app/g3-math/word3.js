@@ -109,7 +109,7 @@
   window.addEventListener('DOMContentLoaded', function () { PV.run({ lean: true, game: { game: 'yard', skill: 'MATH.OPS.L04.09' }, shufPicks: true, scene: { pic: PIC.scene, alt: 'A boy buys packs of juice boxes, and then the friends share them on a bench',
     grows: { drawn: true },   /* every first-try right answer stacks a juice box on the counter (drawn below) */
     draw: function (grew) { var P = KEPT.slice(-18), k = P.length, h = '';
-      for (var i = 0; i < k; i++) { var row = Math.floor(i / 6), x = 2.5 + (i % 6) * 3.9, y = 60 - row * 7.5;
+      for (var i = 0; i < k; i++) { var row = Math.floor(i / 4), x = 2.5 + (i % 4) * 3.9, y = 60 - row * 7.5   /* review 7: left of the board, none hidden */;
         h += '<span class="' + (grew && i === k - 1 ? 'pv-piece new' : 'pv-piece') + '" style="' + PV.keepTag + 'left:' + x + '%;top:' + y + '%;width:3.6%;height:7%;transform:translate(-50%,-50%);border-radius:2px;' +
           'background:linear-gradient(#f39c12 0 30%,#fff 30% 42%,#f39c12 42%);border:1px solid #a85d00">' + P[i] + '</span>'; }
       return h; } }, photos: [['/pics/core-math-ops0409-today.webp', 'Friends share juice boxes on a bench']], id: 'g3-word3', skill: 'I can solve a two-step story: find the number the story does not tell, then use it.', builds: 'Dividing, and checking if an answer makes sense', grower: { label: 'Juice stand jobs', slots: 40 }, screens: S }); });

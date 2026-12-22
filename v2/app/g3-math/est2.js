@@ -111,7 +111,7 @@
     PV.next('Start', function () { PV.check(sc, checkSet, function (st) { stars = st; PV.go(); }); });
   } });
   S.push({ id: 'done', sec: 'done', label: 'Done', run: function (sc) {
-    PV.show(sc, STAGE.say('Round first. Then you can tell a <em>wrong</em> answer.') +
+    PV.show(sc, STAGE.say('Round first. Then you see if it is <em>wrong</em>.') +
       '<div class="donepic"><img src="' + PIC.scene + '" alt="Rabbi Toledano holds the class tzedakah box while boys drop in coins"><div>' + STAGE.finish(stars) + '</div></div>' +
       (PV.log.product.length ? '<p style="font-size:20px;text-align:center;margin:0 0 8px"><b>Your case file</b></p><div class="product">' +
       PV.log.product.map(function (o) { return '<div class="slip">' + o.who + '<b>' + o.slip + '</b></div>'; }).join('') + '</div>' : '') +   /* no big moment in the lean lesson: no empty report (review 4) */
@@ -121,8 +121,8 @@
   window.addEventListener('DOMContentLoaded', function () { PV.run({ lean: true, game: { game: 'yard', skill: 'MATH.OPS.L04.03' }, shufPicks: true, scene: { pic: PIC.scene, alt: 'Rabbi Toledano holds the class tzedakah box while boys drop in coins',
     grows: { drawn: true },   /* every right answer pins a slip with his answer along the top of the bookshelf (drawn below) */
     draw: function (grew) { var P = KEPT.slice(-20), k = P.length, h = '', C = ['#2c6aad', '#c0392b', '#2e7a3c', '#d4a017', '#7d3c98'];
-      for (var i = 0; i < k; i++) { var row = Math.floor(i / 10), x = 31 + (i % 10) * 3.7 + row * 1.85, y = 4 + row * 5;
-        h += '<span class="' + (grew && i === k - 1 ? 'pv-piece new' : 'pv-piece') + '" style="' + PV.keepTag + 'left:' + x + '%;top:' + y + '%;width:3.5%;height:4.4%;transform:translate(-50%,-50%) rotate(' + (i % 2 ? 3 : -3) + 'deg);border-radius:2px;color:#3a2400;text-shadow:none;' +
+      for (var i = 0; i < k; i++) { var row = Math.floor(i / 7), x = 30 + (i % 7) * 5.1 + row * 1.2, y = 4 + row * 5.5;   /* review 7: slips apart, so each number reads */
+        h += '<span class="' + (grew && i === k - 1 ? 'pv-piece new' : 'pv-piece') + '" style="' + PV.keepTag + 'left:' + x + '%;top:' + y + '%;width:4.6%;height:4.6%;transform:translate(-50%,-50%) rotate(' + (i % 2 ? 3 : -3) + 'deg);border-radius:2px;color:#3a2400;text-shadow:none;' +
           'background:#fff8e0;border:1px solid #a8864a;box-shadow:0 1px 2px rgba(0,0,0,.3)">' + P[i] + '</span>'; }
       return h; } }, photos: [['/pics/dollar-bills-and-coins.webp', 'Dollar bills and coins']], id: 'g3-est2', skill: 'I can estimate a sum or difference and check if an answer makes sense.', builds: 'Rounding to the nearest 10 and 100', grower: { label: 'Slips checked', slots: 40 }, screens: S }); });
 })();
