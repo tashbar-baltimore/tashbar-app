@@ -4,13 +4,18 @@
    sword has a silent w. Builds on: Grade 4 Unit 9. Engine: ../g2-words/ws-unit.js. */
 WSU({
 id: 'g5-ws4', skill: 'I can spell ar, air and or sounds.', builds: 'Level 4 Unit 9: ar and or', teams: 'ear|are|oar|our|ore|ar|or|ch|sh|rc|ce|ge',
+scene: { pic: '/pics/ws4-sc-campout.webp', alt: 'A campout at dusk: two boys roast marshmallows at a campfire, tents, a lookout tower and four blank signboards',
+ /* S1-FIX 2026-12-22: library scene (art rule a) while order WS5-1 never came: each pile goes on its own trail sign; he spells each word on the last sign; a piece is added with each first-try right answer */
+ places: [{ x: 15, y: 22, w: 26, h: 20 }, { x: 13, y: 53, w: 24, h: 20 }, { x: 85, y: 21, w: 22, h: 20 }],
+ at: { x: 82, y: 55, w: 32 },
+ grows: { pieces: ['/pics/ws-w-thorn.webp', '/pics/ws-w-barge.webp'], size: 7, n: 8, path: [[26,91],[74,91],0] } },
 say: { fare: 'f · are (are says /air/)', flare: 'f · l · are (are says /air/)', swore: 's · w · ore (ore says /or/)', bruise: 'b · r · ui · s · e (ui says /oo/)', view: 'v · iew (says /yoo/)', bear: 'b · ear (ear says /air/)', wear: 'w · ear (ear says /air/)', four: 'f · our (our says /or/)', heart: 'h · ear · t (ear says /ar/ here)', swear: 's · w · ear (ear says /air/ here)', sword: 's · or · d (w is silent)', source: 's · our · ce (our says /or/, c says /s/)', course: 'c · our · se (our says /or/)',
  coarse: 'c · oar · se (oar says /or/)', aboard: 'a · board (oar says /or/)', scarce: 's · c · ar · ce (ar says /air/ here; ce says /s/)', squares: 's · qu · are · s', force: 'f · or · ce (c says /s/)', barge: 'b · ar · ge (g says /j/)',
  soothe: 's · oo · th · e', prove: 'p · r · o · v · e (o says /oo/)', uproar: 'up · roar' },
 groups: [
- { bin: '/ar/ as in car', tap: '/ar/, as in car', words: ['heart', 'chart', 'starch', 'barge', 'marsh', 'harsh'] },
- { bin: '/air/ as in care', tap: '/air/, as in care', words: ['swear', 'squares', 'fare', 'scarce', 'flare'] },
- { bin: '/or/ as in for', tap: '/or/, as in for', words: ['aboard', 'swore', 'scorn', 'source', 'thorn', 'force', 'coarse', 'course', 'sword'] }
+ { blank: 'ear|ar', bin: '/ar/ as in car', tap: '/ar/, as in car', words: ['heart', 'chart', 'starch', 'barge', 'marsh', 'harsh'] },
+ { blank: 'ear|are|ar', bin: '/air/ as in care', tap: '/air/, as in care', words: ['swear', 'squares', 'fare', 'scarce', 'flare'] },
+ { blank: 'oar|our|ore|or', bin: '/or/ as in for', tap: '/or/, as in for', words: ['aboard', 'swore', 'scorn', 'source', 'thorn', 'force', 'coarse', 'course', 'sword'] }
 ],
 SENT: {
  heart: 'Learn the poem by ___.', chart: 'Mark your reading on the ___.', starch: 'Potatoes have a lot of ___.', barge: 'A long ___ carried coal down the river.', marsh: 'Frogs live in the wet ___.', harsh: 'The desert sun was ___ and hot.',

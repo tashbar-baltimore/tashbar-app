@@ -4,6 +4,11 @@
    If that is not a real word, split AFTER the consonant: pan · ic. Then the first part is closed and its vowel is short. Builds on: Unit 10 (closed syllables). Engine: ../g2-words/ws-unit.js. */
 WSU({
 id: 'g5-ws11', skill: 'I can spell words with open syllables.', builds: 'Unit 10: closed syllables', teams: 'or|er|ar|y',
+scene: { pic: '/pics/ws4-sc-shop-row.webp', alt: 'Glen Avenue shops with four blank signs; two boys on the sidewalk',
+ /* S1-FIX 2026-12-22: library scene (art rule a) while order WS5-1 never came: open and closed piles go on two shop signs; he spells each word on the shop signs; a piece is added with each first-try right answer */
+ places: [{ x: 16, y: 24, w: 22, h: 22 }, { x: 41, y: 24, w: 22, h: 22 }],
+ at: { x: 54, y: 24, w: 48 },
+ grows: { pieces: ['/pics/ws-w-comet.webp', '/pics/ws-w-cavern.webp'], size: 7, n: 8, path: [[40,92],[96,92],0] } },
 say: { minus: 'mi · nus (open: long i)', loser: 'lo · ser (open: o says /oo/, like lose; s says /z/)', humor: 'hu · mor (open: long u)', recent: 're · cent (open: long e, c says /s/)', student: 'stu · dent (open: long u)', equal: 'e · qual (open: long e, qu)', profile: 'pro · file (open: long o; file has silent e)', local: 'lo · cal (open: long o)', vacant: 'va · cant (open: long a)', decent: 'de · cent (open: long e, c says /s/)', legal: 'le · gal (open: long e)', smoky: 'smo · ky (open: long o; y says /ee/)', tyrant: 'ty · rant (open: y says long i)',
  closet: 'clos · et (closed: short o, s says /z/)', comet: 'com · et (closed: short o)', punish: 'pun · ish (closed: short u)', cavern: 'cav · ern (closed: short a)', shiver: 'shiv · er (closed: short i)', linen: 'lin · en (closed: short i)', panic: 'pan · ic (closed: short a)',
  valley: 'val · ley', fifteen: 'fif · teen', culture: 'cul · ture', fatigue: 'fa · tigue (gue at the end, like league)', fugitive: 'fu · gi · tive', league: 'league (gue at the end, like fatigue)' },

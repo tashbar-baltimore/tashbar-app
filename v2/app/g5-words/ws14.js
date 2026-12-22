@@ -4,6 +4,11 @@
    /ul/ at the end can also be al or el (royal, label): learn those. terrible (three parts) is spelled in the "We do" step, not sorted. Builds on: Unit 11. Engine: ../g2-words/ws-unit.js. */
 WSU({
 id: 'g5-ws14', skill: 'I can spell words that end in le, al or el.', builds: 'Unit 11: open syllables', teams: 'ea|ee|our|al|el|le',
+scene: { pic: '/pics/ws1-scene-barn.webp', alt: 'A red barn with a blank board and three empty stalls; a farmer and two boys at the fence',
+ /* S1-FIX 2026-12-22: library scene (art rule a) while order WS5-1 never came: each ending pile goes into its own stall; he spells each word on the board above the stalls; a piece is added with each first-try right answer */
+ places: [{ x: 43, y: 56, w: 19, h: 26 }, { x: 62, y: 56, w: 19, h: 26 }, { x: 81, y: 56, w: 19, h: 26 }],
+ at: { x: 62, y: 29, w: 40 },
+ grows: { pieces: ['/pics/ws-w-saddle.webp', '/pics/ws-w-cattle.webp', '/pics/ws-w-hay.webp'], size: 7, n: 8, path: [[44,80],[96,80],0] } },
 say: { stable: 'sta · ble (open: long a)', table: 'ta · ble (open: long a)', noble: 'no · ble (open: long o)', beetle: 'bee · tle (ee)', eagle: 'ea · gle (ea)',
  saddle: 'sad · dle (short a: dd)', cattle: 'cat · tle (short a: tt)', stumble: 'stum · ble (short u: mb)', kettle: 'ket · tle (short e: tt)', ripple: 'rip · ple (short i: pp)', sample: 'sam · ple (short a: mp)',
  royal: 'roy · al (ends with al)', hospital: 'hos · pi · tal (ends with al)', legal: 'le · gal (ends with al)', label: 'la · bel (ends with el)', vocal: 'vo · cal (ends with al)', journal: 'jour · nal (our says /er/; ends with al)', medal: 'med · al (ends with al)', several: 'sev · er · al (ends with al)',

@@ -4,13 +4,18 @@
    Long o: oa, ow, o before lk or ld (yolk, folks). Builds on: Unit 1. Engine: ../g2-words/ws-unit.js. */
 WSU({
 id: 'g5-ws2', skill: 'I can spell long vowels in many ways.', builds: 'Unit 1: short vowels; Level 4 Units 2-5: long vowels', teams: 'ai|ey|ee|ea|oa|ow|ch|th|nd|lk',
+scene: { pic: '/pics/ws4-sc-mail-cubbies.webp', alt: 'A yeshiva office: a rebbe with envelopes and a boy by six empty mail cubbies with blank brass plates',
+ /* S1-FIX 2026-12-22: library scene (art rule a) while order WS5-1 never came: each long-vowel pile goes into its own cubby; he spells each word on the two empty cubbies; a piece is added with each first-try right answer */
+ places: [{ x: 50.5, y: 22, w: 17, h: 22 }, { x: 69.5, y: 22, w: 17, h: 22 }, { x: 88, y: 22, w: 17, h: 22 }, { x: 88, y: 50, w: 17, h: 22 }],
+ at: { x: 60, y: 50, w: 36 },
+ grows: { pieces: ['/pics/ws-w-oak.webp', '/pics/ws-w-yolk.webp'], size: 7, n: 8, path: [[34,92],[58,92],0] } },
 say: { rough: 'r · ou · gh (ou says short u, gh says /f/)', eight: 'eigh · t (eigh says long a)', great: 'g · r · ea · t (ea says long a)', prey: 'p · r · ey (ey says long a)', type: 't · y · p + silent e (y says long i)', grind: 'g · r · i · nd (i is long before nd)', yolk: 'y · o · lk (l is silent; o is long)', folks: 'f · o · lk · s (l is silent; o is long)',
  theme: 'th · e · m + silent e', paste: 'p · a · s · t + silent e', growth: 'g · r · ow · th (grow + th)', tenth: 't · e · n · th', decay: 'de · cay' },
 groups: [
- { bin: 'long a', tap: 'a long a sound', words: ['paste', 'shave', 'paid', 'aim', 'prey'] },
- { bin: 'long e', tap: 'a long e sound', words: ['greed', 'plead', 'greet', 'heap', 'theme'] },
- { bin: 'long i', tap: 'a long i sound', words: ['bride', 'spice', 'type', 'grind'] },
- { bin: 'long o', tap: 'a long o sound', words: ['coach', 'oak', 'growth', 'yolk', 'folks', 'tow'] }
+ { blank: 'ai|ey|a', bin: 'long a', tap: 'a long a sound', words: ['paste', 'shave', 'paid', 'aim', 'prey'] },
+ { blank: 'ee|ea|e', bin: 'long e', tap: 'a long e sound', words: ['greed', 'plead', 'greet', 'heap', 'theme'] },
+ { blank: 'i|y', bin: 'long i', tap: 'a long i sound', words: ['bride', 'spice', 'type', 'grind'] },
+ { blank: 'oa|ow|o', bin: 'long o', tap: 'a long o sound', words: ['coach', 'oak', 'growth', 'yolk', 'folks', 'tow'] }
 ],
 SENT: {
  paste: 'Mix flour and water to make ___.', shave: 'Zeidy does not ___ his beard.', paid: 'Abba ___ for the groceries.', aim: 'Take ___ and throw the ball.', prey: 'The hawk caught its ___.',
