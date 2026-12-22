@@ -86,6 +86,8 @@ export async function createWorld(canvas) {
     if (k) { const sy = sprite(String(k), 3, 3, { size: 0.74 }); sy.position.set(gx(0) - 2.8, 2.8, gz(k)); posts.add(sy);
       const py = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.12, 1.4, 6), postMat); py.position.set(gx(0) - 2.6, 0.7, gz(k)); posts.add(py); } }
   const acrossSign = sprite('across →', 7.6, 2.4, { bg: '#fff6dc', size: 0.56 }); acrossSign.position.set(gx(N) + 7, 2.2, gz(0) + 1); posts.add(acrossSign);
+  /* REV-G-FLIGHT (12-22): on a phone the camera cuts the sign off past 10, so there it sits under the middle of the across numbers */
+  if (innerWidth < 700) { acrossSign.position.set(gx(N / 2), 1.2, gz(0) + 5.4); }
   const upSign = sprite('up ↑', 4.4, 2.4, { bg: '#fff6dc', size: 0.56 }); upSign.position.set(gx(0) - 3, 4.6, gz(N) - 3); posts.add(upSign);
 
   /* ---------- the shared painted models ---------- */
@@ -333,7 +335,7 @@ export async function createWorld(canvas) {
     /* a drop over a crossing; the crate lands there (his answer), dust, a short freeze, a camera kick */
     async drop(p, what, ok) {
       const X = gx(p[0]), Z = gz(p[1]); let fell = null;
-      await fly([[X - 2, 12, Z + 26], [X, 9, Z + 3], [X + 1, 9.5, Z - 10], [X + 6, 15, Z - 28]], ok === false ? 3.4 : 3.0, { at: [{ u: 0.5, fn: () => { fell = fall(crate(what), planeRoot.position.clone().add(new THREE.Vector3(0, -1.2, 0)), new THREE.Vector3(X, 0, Z)); } }] });
+      await fly([[X - 2, 12, Z + 26], [X, 9, Z + 3], [X + 1, 9.5, Z - 10], [X + 6, 15, Z - 28]], ok === false ? 2.6 : 2.1, { at: [{ u: 0.5, fn: () => { fell = fall(crate(what), planeRoot.position.clone().add(new THREE.Vector3(0, -1.2, 0)), new THREE.Vector3(X, 0, Z)); } }] });
       if (fell) await fell; return { x: X, z: Z };
     },
     houses,
@@ -345,11 +347,11 @@ export async function createWorld(canvas) {
     fireworks(n) { if (still) return; const C = [0xffd23c, 0xff6b6b, 0x6bc5ff, 0x9bff8a, 0xffffff];
       for (let k = 0; k < (n || 3); k++) setTimeout(() => { burst((Math.random() - 0.5) * 34, 22 + Math.random() * 8, -6 - Math.random() * 16, 55, C[(k + Math.floor(Math.random() * 5)) % 5], 5, 18); }, k * 260); },
     async through(i, ok) { const g = G[i]; if (!g) return; const p = g.g.position;
-      if (ok) await fly([[p.x, p.y + 4, p.z + 18], [p.x, p.y, p.z], [p.x * 0.5, p.y + 8, p.z - 30]], 2.6, { at: [{ u: 0.5, fn: () => { hitStop = still ? 0 : 0.07; kick = 0.4; } }] });
-      else await fly([[p.x, p.y + 4, p.z + 18], [p.x + 1.2, p.y - 0.5, p.z + 2], [p.x + 3, p.y + 2, p.z - 20]], 3.2, { wobble: 0.8, at: [{ u: 0.48, fn: () => { kick = 0.25; burst(p.x, p.y, p.z, 14, 0x9a9a9a, 1, 4); } }] }); },
+      if (ok) await fly([[p.x, p.y + 4, p.z + 18], [p.x, p.y, p.z], [p.x * 0.5, p.y + 8, p.z - 30]], 1.9, { at: [{ u: 0.5, fn: () => { hitStop = still ? 0 : 0.07; kick = 0.4; } }] });
+      else await fly([[p.x, p.y + 4, p.z + 18], [p.x + 1.2, p.y - 0.5, p.z + 2], [p.x + 3, p.y + 2, p.z - 20]], 2.4, { wobble: 0.8, at: [{ u: 0.48, fn: () => { kick = 0.25; burst(p.x, p.y, p.z, 14, 0x9a9a9a, 1, 4); } }] }); },
     async touchdown(i, ok) { const f = F[i]; if (!f) return; const cx = f.cx, cz = f.cz;
-      if (ok) await fly([[cx, 10, cz + 30], [cx, 1.2, cz + 6], [cx, 0.5, cz], [cx, 0.6, cz - 5], [cx + 4, 14, cz - 30]], 4.2, { at: [{ u: 0.5, fn: () => { hitStop = still ? 0 : 0.09; kick = 0.5; burst(cx, 0.5, cz, 40, 0xd9c290, 3, 9); } }] });
-      else await fly([[cx, 10, cz + 30], [cx, 2.4, cz + 4], [cx, 3.6, cz - 6], [cx - 6, 14, cz - 30]], 3.6, { wobble: 0.6, at: [{ u: 0.45, fn: () => { kick = 0.25; burst(cx, 1, cz, 14, 0xb0a080, 1.5, 5); } }] }); },
+      if (ok) await fly([[cx, 10, cz + 30], [cx, 1.2, cz + 6], [cx, 0.5, cz], [cx, 0.6, cz - 5], [cx + 4, 14, cz - 30]], 2.9, { at: [{ u: 0.5, fn: () => { hitStop = still ? 0 : 0.09; kick = 0.5; burst(cx, 0.5, cz, 40, 0xd9c290, 3, 9); } }] });
+      else await fly([[cx, 10, cz + 30], [cx, 2.4, cz + 4], [cx, 3.6, cz - 6], [cx - 6, 14, cz - 30]], 2.7, { wobble: 0.6, at: [{ u: 0.45, fn: () => { kick = 0.25; burst(cx, 1, cz, 14, 0xb0a080, 1.5, 5); } }] }); },
     birds: sendBirds, climb, flying: () => !!flight || !!flock, flockLive: () => !!flock,
     pickAt, planeScreen, screenAtPoint(p) { return screenOf(new THREE.Vector3(gx(p[0]), 0, gz(p[1]))); },
     screenOfGate(i) { const g = G[i]; return g ? screenOf(g.g.position.clone()) : null; }, screenOfField(i) { const f = F[i]; return f ? screenOf(new THREE.Vector3(f.cx, 1, f.cz)) : null; }

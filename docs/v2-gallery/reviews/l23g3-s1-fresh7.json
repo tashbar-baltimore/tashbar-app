@@ -1,0 +1,66 @@
+{
+  "reviewer": "fresh subagent (review 7)",
+  "date": "2026-12-22",
+  "build": "6835d83c1",
+  "method": "Read each of the 6 lesson files in full (I/T generators, LEVELS, check set, Together items, Watch me demos) and worked every answer by hand: est2 rounding (the x50 cases are excluded, so a right answer is always within 98 of the estimate and a wrong one 310+ away), frac3b PAIRS (every d/b whole), frac3c line off-by-one cases and NM names, frac3e fair/name items, word3 story makers including the rev (c - step 1) stories and the stepq decoys. Read pv.js only where needed (two at 918-935, fcut at 1031-1046). Checked that each lean lesson has a game level for its skill (yard R3/R4 and Q6, bakery B3E/B3/B3B/B3C). Looked at 3-5 robot screenshots per lesson in rev9/g3-math at 1366 (Watch me, Together, practice, check, Done) and the page heights of the Watch me screens at 1366 and 390. Scored against CLAUDE.md IRONCLAD and Plain words, TEACH-PRACTICE-DEEPEN 1b and STANDARD.md.",
+  "common": [
+    "Not scored here (shared files other seats own): the shared praise lines ('That's real skill!', 'Way to go!') and the '10 in a row! +$1.00' toast in stage.js, which covers the board for a moment (frac3b-1366-030, frac3c-1366-032); the shared opening (story screen, hook question, two warm-ups) before the first Watch me; the lean flag in pv.js.",
+    "A 'then' question still appears without the board he just worked on (frac3a shade -> 'What fraction did you shade?', frac3a jumps -> 'How many jumps make 1?', est2 build -> 'Is it close to your estimate?' at est2-1366-021). Shared pv.js behaviour; noted, not scored.",
+    "PV.playDemo with the place-value mat or a number pad makes the page taller than 768 px at 1366 (est2 teach 884-918 px, word3 teach 932-949 px), so 'Your turn! I will help' sits at or below the fold. Shared pv.js layout.",
+    "No answer key is wrong in any of the 6 lessons. Blockers: one plain-words line (est2 Done). Fix-before-ship pictures: est2 slips unreadable, frac3c rolls over a boy's face, word3 juice boxes hidden behind the board. frac3b needs its level name and one hint in plainer words."
+  ],
+  "lessons": {
+    "g3-math/est2": {
+      "scores": {"1 skill stated": 5, "2 builds on": 5, "3 proven order": 4, "4 every tap thinks": 4, "5 words a weak reader gets": 3, "6 How to do it": 4, "7 right answers": 5, "8 pictures": 3, "9 frum/warm/kosher": 5, "feel": 4, "pair": 5, "words": 1},
+      "lowest score": 1,
+      "wrongAnswers": 0,
+      "why": "Rounding on the line laid on the tzedakah-box picture, then building the estimate with hundreds and tens on the mat, is a real model, and the try moves from round, to build, to take away, to judging Sam's answer and finding the slips to count again. Every answer key is right. But the Done line 'Round first. Then you can tell a wrong answer.' uses 'tell' to mean 'spot'; a weak reader hears 'say a wrong answer'. The slips pinned on the bookshelf still run together into one unreadable strip ('700200500' at est2-1366-020/024), and the mat sits beside the picture, not in it.",
+      "mustFix": [
+        "v2/app/g3-math/est2.js, done screen STAGE.say: change 'Round first. Then you can tell a <em>wrong</em> answer.' to 'Round first. Then you can see if an answer is <em>wrong</em>.'",
+        "v2/app/g3-math/est2.js, scene draw(): make the slips readable: fewer per row (e.g. 6, spacing 5.5%) and wider (5% x 5%), so no two labels touch."
+      ]
+    },
+    "g3-math/frac3a": {
+      "scores": {"1 skill stated": 5, "2 builds on": 5, "3 proven order": 4, "4 every tap thinks": 4, "5 words a weak reader gets": 4, "6 How to do it": 4, "7 right answers": 5, "8 pictures": 4, "9 frum/warm/kosher": 5, "feel": 4, "pair": 5, "words": 4},
+      "lowest score": 4,
+      "wrongAnswers": 0,
+      "why": "The bus route from home (0) to yeshiva (1) is the number line, on a board in the picture, and the Watch me counts 5 jumps mark by mark to 5/8 (frac3a-1366-016) before he does one. Shading jumps then naming the fraction, and tapping marks for thirds to eighths, all need counting equal jumps; every key is right and the decoys (2/4 from counting marks, 3/2 upside down) are real mistakes. The stop signs that grow on the road carry the fractions he made and are readable. The 'jumps' item (shade every jump to 1) is the weakest act, since the shading itself needs no choice.",
+      "mustFix": []
+    },
+    "g3-math/frac3b": {
+      "scores": {"1 skill stated": 5, "2 builds on": 5, "3 proven order": 4, "4 every tap thinks": 4, "5 words a weak reader gets": 3, "6 How to do it": 4, "7 right answers": 5, "8 pictures": 4, "9 frum/warm/kosher": 5, "feel": 4, "pair": 5, "words": 3},
+      "lowest score": 3,
+      "wrongAnswers": 0,
+      "why": "Two trays on the board over the pizza picture, the top one showing the fraction and his cut in more pieces, make equal fractions something he sees and does; teach2 now says '3 x 2 = 6 pieces ... 2 x 2 = 4' so the ?/d items rest on what was taught. All PAIRS give whole numbers and the 'same share?' keys compare n x b with a x d correctly. Two lines are shorthand: the level name 'Level 3: times top and bottom' and the we3 hint 'Times the bottom. Then the top.', which is also given on a screen where the first act is shading, not multiplying. The growing slices at top left are small but readable.",
+      "mustFix": [
+        "v2/app/g3-math/frac3b.js, LEVELS[2].name: change 'Level 3: times top and bottom' to 'Level 3: more pieces, the same share'.",
+        "v2/app/g3-math/frac3b.js, we3 PV.nextHint: change 'Times the bottom. Then the top.' to 'Shade it. Then look: do both trays cover the same?'"
+      ]
+    },
+    "g3-math/frac3c": {
+      "scores": {"1 skill stated": 5, "2 builds on": 5, "3 proven order": 5, "4 every tap thinks": 4, "5 words a weak reader gets": 4, "6 How to do it": 4, "7 right answers": 5, "8 pictures": 3, "9 frum/warm/kosher": 5, "feel": 4, "pair": 5, "words": 4},
+      "lowest score": 3,
+      "wrongAnswers": 0,
+      "why": "Three ways, each shown then done: fill challah trays (4/4 = 1, 6/3 = 2), say who is right about 6/3, then find 6/3 on a line to 3; the try adds lines that are now and then one jump off a whole, so he must count. Every key is right and 'fifths' is now in NM. The rolls that grow with right answers sit in a row across the second boy's head (frac3c-1366-038: '8/4 4/2 5/5 ...' over his kippah and forehead), and the board covers the challah the story is about.",
+      "mustFix": [
+        "v2/app/g3-math/frac3c.js, scene draw(): move the rolls off the boys, to the bookshelf at top right (e.g. x 62-96%, y 8-16%), as frac3b and frac3e put theirs at the top."
+      ]
+    },
+    "g3-math/frac3e": {
+      "scores": {"1 skill stated": 5, "2 builds on": 4, "3 proven order": 4, "4 every tap thinks": 4, "5 words a weak reader gets": 4, "6 How to do it": 4, "7 right answers": 5, "8 pictures": 4, "9 frum/warm/kosher": 5, "feel": 4, "pair": 5, "words": 4},
+      "lowest score": 4,
+      "wrongAnswers": 0,
+      "why": "He cuts the honey-cake strip into equal parts with Fewer/More and shades the parts, so bottom = all the parts and top = shaded parts is something he makes; the check now has two items where he counts the bottom and then the top himself, plus a fair-cut item, and in the check the strip label hides the fraction. Every key is right. The second warm-up ('What is 36 ÷ 4?') is not on halves, thirds or fourths, the skill this lesson builds on; and in practice the run line ('3 equal parts. We need 6.') makes the cutting step close to tapping until the numbers match.",
+      "mustFix": []
+    },
+    "g3-math/word3": {
+      "scores": {"1 skill stated": 5, "2 builds on": 5, "3 proven order": 5, "4 every tap thinks": 4, "5 words a weak reader gets": 4, "6 How to do it": 4, "7 right answers": 5, "8 pictures": 3, "9 frum/warm/kosher": 5, "feel": 4, "pair": 5, "words": 4},
+      "lowest score": 3,
+      "wrongAnswers": 0,
+      "why": "Each two-step story is planned on a board in the juice-stand picture: pick the sign for step 1, work it out, the answer drops into step 2, pick its sign, work it out. Three Watch me screens (times then plus, plus then share, times then take away) each say the full thought ('3 benches. 4 boys on each one. That is 3 x 4.'), and the try adds the 'how many more does he need' and 'cups used a day' stories, where step 2 is the big number minus step 1. Every key is right. The juice boxes that grow sit at x 2.5-22%, but the board starts at 16%, so the 5th, 6th, 11th and 12th boxes are hidden behind it (word3-1366-035).",
+      "mustFix": [
+        "v2/app/g3-math/word3.js, scene draw(): keep the juice boxes left of the board (4 per row: x = 2.5 + (i % 4) * 3.4, more rows upward), so every box he earns is seen."
+      ]
+    }
+  }
+}

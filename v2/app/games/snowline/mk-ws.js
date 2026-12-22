@@ -227,6 +227,7 @@ const LABEL = {   /* J4 review 1: a gate label he can read at speed (12 letters 
   'a double letter': 'double', 'ck before le': 'ck', 'no double and no ck': 'neither',
   /* WS7 (Levels 6-7): */ 'dropped the e': 'drop the e', 'loud first part': 'loud start', 'like jump/rain': 'jump, rain', 'like jump or rain': 'jump, rain', 'like jump, rain': 'jump, rain', 'mono (one)': 'mono', 'consonant ending': 'keep e: -ful', 'a quiet letter': 'quiet letter', 'y for short i': 'y (short i)', 'sion that says “zhun”': 'sion (zhun)', 'tells the same': 'same', 'tells different': 'different', 'tells why': 'why', 'tells what came after': 'after', 'ch for sh': 'ch (sh)', 'poly or multi (many)': 'poly/multi', 'a describing word': 'describing', 'a small linking word': 'linking', 'a small word': 'small word',
   'a prefix only': 'prefix', 'a suffix only': 'suffix', 'a prefix and a suffix': 'both',
+  'compare, next, very': 'small word', 'compare, next or very': 'small word',   /* G-SNOW 2026-12-22: g7-words ws10 (than, then, quite) */
   'a long a sound': 'long a', 'a long e sound': 'long e', 'a long i sound': 'long i', 'a long o sound': 'long o',
   '/yoo/, as in you': 'yoo (you)', '/oo/, as in moon': 'oo (moon)', '/ar/, as in car': 'ar (car)', '/air/, as in care': 'air (care)', '/or/, as in for': 'or (for)',
   '/oi/, as in boy': 'oi (boy)', '/ou/, as in out': 'ou (out)', '/aw/, as in saw': 'aw (saw)',

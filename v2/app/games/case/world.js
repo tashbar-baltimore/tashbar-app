@@ -12,7 +12,7 @@
    /models/game-boat-2.glb */
 import * as THREE from '../../lib/three.module.min.js';
 import { GLTFLoader } from '../../lib/GLTFLoader.js';
-import { fx as gfxFx } from '../../stage/gfx-kit.js';   /* G-CASE: the shared pooled sparks and fireworks (one draw call, Calm cuts them) */
+import { fx as gfxFx, meter as gfxMeter } from '../../stage/gfx-kit.js';   /* G-CASE: the shared pooled sparks and fireworks (one draw call, Calm cuts them) */
 
 function rnd(seed) { let t = seed >>> 0; return function () { t += 0x6D2B79F5; let r = Math.imul(t ^ (t >>> 15), 1 | t); r ^= r + Math.imul(r ^ (r >>> 7), 61 | r); return ((r ^ (r >>> 14)) >>> 0) / 4294967296; }; }
 
@@ -229,7 +229,9 @@ export async function createTown(canvas) {
   let t = 0, last = performance.now(), slowT = 0, cheer = 0, talk = 0, sway = 0, lit = 0, shake = 0, slump = 0;
   let dark = 0, darkT = 0;   /* the big clue: the street darkens, the newest lantern burns brighter (GDIR change 4, Suspense) */
   const visitors = [];   /* a witness steps into the street beside the walkers, says his line, and goes (GDIR change 7, New) */
-  function visit(name) { if (!guide) return; const g = cut(name, 2.0, 733 / 1100, 5.2, 0, walk.z - AHEAD - 1.6); visitors.push({ g, t: 0 }); }
+  /* G-CASE: on a wide screen the walkers' spot is behind the desk, so the witness steps out farther up the street and bigger (stands above the desk) */
+  function visit(name, aspect, h) { if (!guide) return; const wide = camera.aspect >= 0.8, dz = wide ? 13 : 1.6, k = wide ? 1.9 : 1;
+    const g = cut(name, (h || 2.0) * k, aspect || 733 / 1100, 5.2 * k, 0, walk.z - AHEAD - dz); visitors.push({ g, t: 0, dz, k }); }
   /* a case note: Reb Tzvi holds up a paper; it flutters up toward the boy's view and away (CASE-1-FIX2 review: the note happens in the town) */
   /* the painted pinned note (GAME-E4-3, /pics/game-e4-note.webp) in place of a plain cream square (J5 REV1); a false note is the same paper, red with shame */
   const noteT = TL.load('/pics/game-e4-note.webp'); noteT.colorSpace = THREE.SRGBColorSpace;
@@ -264,11 +266,12 @@ export async function createTown(canvas) {
   function calmNow() { return /[?&]calm=1(&|$)/.test(location.search) || document.documentElement.classList.contains('gk-still') || !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches); }
   const FX = gfxFx(scene, camera, null); FX.night = true;
   function blow() { if (!boy) return; const m = new THREE.Mesh(new THREE.PlaneGeometry(1.4, 1.4), falseM.clone()); m.position.set(boy.position.x + 0.8, 2.2, boy.position.z + 5); scene.add(m); flying.push({ m, a: 0, blow: true, z0: m.position.z }); }
+  const MET = gfxMeter();   /* MEASURE: frame timing for the pace log and the Chromebook check */
   function loop(now) {
-    requestAnimationFrame(loop);
+    requestAnimationFrame(loop); MET.tick(now);
     const raw = Math.min((now - last) / 1000, 0.25), dt = Math.min(raw, 0.05); last = now; t += dt;
-    for (let i = visitors.length - 1; i >= 0; i--) { const v = visitors[i]; v.t += raw; const tx = v.t < 4.2 ? 2.6 : 7, mv = Math.abs(tx - v.g.position.x) > 0.05;
-      v.g.position.x += (tx - v.g.position.x) * Math.min(1, raw * 2.2); v.g.position.z = walk.z - AHEAD - 1.6; v.g.position.y = mv ? Math.abs(Math.sin(t * 8)) * 0.07 : 0;
+    for (let i = visitors.length - 1; i >= 0; i--) { const v = visitors[i]; v.t += raw; const tx = (v.t < 4.2 ? 2.6 : 7) * v.k, mv = Math.abs(tx - v.g.position.x) > 0.05;
+      v.g.position.x += (tx - v.g.position.x) * Math.min(1, raw * 2.2); v.g.position.z = walk.z - AHEAD - v.dz; v.g.position.y = mv ? Math.abs(Math.sin(t * 8)) * 0.07 : 0;
       if (v.t > 6) { scene.remove(v.g); const k = faces.indexOf(v.g); if (k >= 0) faces.splice(k, 1); visitors.splice(i, 1); } }
     dark += (darkT - dark) * Math.min(1, raw * 1.5); hemi.intensity = 1.25 * (1 - 0.6 * dark); moon.intensity = 1.25 * (1 - 0.55 * dark); scene.fog.near = 40 - 28 * dark; scene.fog.far = 190 - 130 * dark; sky.material.color.setScalar(1 - 0.62 * dark); renderer.toneMappingExposure = 1.1 - 0.4 * dark;
     /* lanterns glow up, a miss makes the newest one flicker */
@@ -337,7 +340,7 @@ export async function createTown(canvas) {
     crew(v) { if (guide) guide.visible = v; if (boy) boy.visible = v; },   /* REV3: on a wide screen the cast stands big beside the desk, so the small pair in the street hides */
     chase, chaseTo, gust, chasing() { return !!ch$.m && ch$.catch < 0 ? +ch$.tgap.toFixed(2) : ch$.catch >= 0 ? 'catch' : 0; },
     /* a milestone (a streak name, a case note, the case closed): fireworks over the street ahead (the GFX kit's pooled shells) */
-    fireworks(n) { FX.fireworks(new THREE.Vector3(0, 3.5, walk.z - 24), n || 3); }, fxLive() { return FX.live; }, chaseLog() { return { caught: ch$.caught, gusts: ch$.gusts, steps: ch$.steps }; },
+    fireworks(n) { FX.fireworks(new THREE.Vector3(0, 3.5, walk.z - 24), n || 3); }, fxLive() { return FX.live; }, fps() { return MET.fps; }, meter() { return MET.report(); }, chaseLog() { return { caught: ch$.caught, gusts: ch$.gusts, steps: ch$.steps }; },
     cheer() { cheer = 1.4; }, talk() { talk = 2.2; }, note, visit, visitors: () => visitors.length, dark(k) { darkT = k || 0; }, pace(streak) { walk.pace = Math.min(2.2, 1 + (streak || 0) * 0.15); },
     zoom(on) { walk.zoom = on ? 1.8 : 1; if (!on) combo = 0; }, zooming() { return walk.zoom > 1; },
     trick() { combo++; tr.big = combo >= 4 && combo % 4 === 0; let k = 0; if (!tr.big) { do { k = Math.floor(Math.random() * TRICKS.length); } while (k === lastTrick); lastTrick = k; }

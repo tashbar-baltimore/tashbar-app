@@ -151,7 +151,8 @@ function pickRun(lv, boss) {
 }
 function start(id, boss) {
   const ch = boss || B.level(id).ch, n = boss ? BOSS : RUN; armed = false; cur = null; inp = null;
-  R = { lv: id, boss: boss || null, ch, q: pickRun(id, boss), k: 0, right: 0, again: [], streak: 0, best: 0, t0: Date.now(), mist: {}, teach: null };
+  R = { lv: id, boss: boss || null, ch, q: pickRun(id, boss), k: 0, right: 0, again: [], streak: 0, best: 0, t0: Date.now(), mist: {}, teach: null, pace: [], idle: 0, lastIn: performance.now() };
+  P.plays = P.plays || {}; const pk = id || 'boss-' + boss; P.plays[pk] = (P.plays[pk] || 0) + 1;   /* replays: how often he chose to play it again */
   S.mount({ grower: { label: boss ? 'Clue board' : 'Lantern row', slots: n }, key: 'case' });
   W.setChapter(ch); W.light(0); W.shot('walk');
   SND.preload(); W.dark(0); W.chase(false, true); W.pace(0); SND.tension(0); SND.music(boss ? 'mus-rock-think' : 'mus-silly-think', boss ? 0.22 : 0.3);
@@ -167,7 +168,11 @@ function start(id, boss) {
 /* the case stays on screen while he reads: the clues pinned so far, the place, and now and then a word from Reb Tzvi (CASE-1 review) */
 /* every 4 first-try right documents he finds a note for the case (5 in a run): the case grows on screen, not once a chapter (CASE-1-FIX) */
 /* a witness per place who has a picture; Town Hall, the Herald and the Print Shop get theirs when GAME-E4-3 brings the townsmen */
-const WITNESS = { c1: ['baker', 'The baker', 'I saw something at dawn. Keep reading!'], c2: ['clerk', 'The clerk', 'A letter came this morning. Keep reading!'] };
+/* G-CASE: chapters 3 and 4 get witnesses too, from library cut-outs of unnamed townsmen (no cast character from another game):
+   /pics/game-harbour-men-group.webp (the men by the Herald) /pics/game-harbour-docker.webp (a porter at Town Hall). Each line only teases its chapter's clue. */
+const WITNESS = { c1: ['baker', 'The baker', 'I saw something at dawn. Keep reading!'], c2: ['clerk', 'The clerk', 'A letter came this morning. Keep reading!'],
+  c3: ['/pics/game-harbour-men-group.webp', 'The men by the Herald', 'We saw someone near that cart! Keep reading!', 1100 / 803, 1.9],
+  c4: ['/pics/game-harbour-docker.webp', 'The porter', 'Something went in the back door! Keep reading!', 510 / 984, 2.1] };
 const NOTE = 4, TZVI = ['A note for the case! Five notes finish this street.', 'Two notes. Someone moved that box.', 'Three notes. The clue is close.', 'Four notes! One more case note finishes the street.'];
 /* G-CASE humor (MONDAY 2026-12-22): Reb Tzvi chases his runaway note with the boys; warm and a little silly, never about a wrong answer */
 const CHASE = { start: ['Whoosh! The wind took my note! After it!', 'My note is flying away! Read fast and run!', 'Oh no, my note! Quick, boys, after it!'],
@@ -184,7 +189,7 @@ function caseStrip(line, fresh, who) { const c = $('#case'); if (!c || !R) retur
       Array.from({ length: BOSS_PASS }, (_, k) => '<i class="' + (k < R.right ? 'on' : '') + (fresh && k === R.right - 1 ? ' new' : '') + '"></i>').join('') + ' · <b class="cf-slips' + (slips <= 0 ? ' last' : '') + '">' + (slips > 0 ? 'One slip left' : 'No slips left!') + '</b></span>' +
       (line ? '<span class="cf-tzvi"><b>' + esc(who || 'Reb Tzvi') + ':</b> ' + esc(line) + '</span>' : ''); return; }
   const notes = R.boss ? '' : ' · <b>Case notes ' + got + ' of ' + RUN / NOTE + '</b> ' + Array.from({ length: RUN / NOTE }, (_, k) => '<i class="' + (k < got ? 'on' : '') + (fresh && k === got - 1 ? ' new' : '') + '"></i>').join('');
-  c.innerHTML = '<span class="cf-pins cf-notes" aria-label="' + got + ' of ' + RUN / NOTE + ' case notes; ' + n + ' of ' + B.chapters.length + ' clues on the board">Clues ' + n + ' of ' + B.chapters.length + '<em class="cf-place-n"> · ' + esc(H.STORY[R.ch][0]) + '</em>' + notes + '</span>' +
+  c.innerHTML = '<span class="cf-pins cf-notes" aria-label="' + got + ' of ' + RUN / NOTE + ' case notes; ' + n + ' of ' + B.chapters.length + ' clues on the board">' + (n ? 'Clues ' + n + ' of ' + B.chapters.length + '<em class="cf-place-n"> · ' + esc(H.STORY[R.ch][0]) + '</em>' : esc(H.STORY[R.ch][0]) + '<em class="cf-place-n"> · first clue here</em>') + notes + '</span>' +
     (line ? '<span class="cf-tzvi"><b>' + esc(who || 'Reb Tzvi') + ':</b> ' + esc(line) + '</span>' : ''); }
 function hud() { const h = $('#hud'); if (h) { h.innerHTML = S.hud(); S.wire(); } }
 
@@ -269,7 +274,7 @@ function sendNow() {
 function send(val, el) {
   if (!armed || !cur) return; armed = false;
   const it = cur, v = B.judge(it.lv, it.i, val);
-  it.sent = val;
+  it.sent = val; if (it.t0) R.pace.push(Math.round((performance.now() - it.t0) / 100) / 10);   /* MEASURE: seconds from the note to his answer */
   document.querySelectorAll('#desk button:not(#hear):not(#how)').forEach(b => b.disabled = true);
   if (el && el.classList) el.classList.add(v.ok ? 'ok' : 'no');
   SFX.stamp();
@@ -289,7 +294,7 @@ function right(it, el) {
   react('yes');
   if (!it.again) R.right++;
   if (!it.again && !R.boss && R.right % NOTE === 0) { const wit = R.right === 2 * NOTE && WITNESS[R.ch];   /* the second note brings the place's witness into the street (GDIR change 7, New) */
-    caseStrip(wit ? wit[2] : TZVI[R.right / NOTE - 1] || '', true, wit && wit[1]); if (wit) W.visit(wit[0]); W.note(); SND.play('game-sfx-page', 0.6); }
+    caseStrip(wit ? wit[2] : TZVI[R.right / NOTE - 1] || '', true, wit && wit[1]); if (wit) W.visit(wit[0], wit[3], wit[4]); W.note(); SND.play('game-sfx-page', 0.6); }
   else if (!it.again && R.boss) caseStrip(R.right >= BOSS_PASS ? 'Cracked! Finish the last notes.' : BOSS_PASS - R.right + ' more to crack the clue.', true);
   R.streak++; R.best = Math.max(R.best, R.streak); P.docs++; W.pace(R.streak);   /* the walkers speed up with his streak; 5 in a row and they jog */
   const fast = !it.again && !it.how && !!it.t0 && performance.now() - it.t0 < fastMs(it);   /* he knew it: zoom and a trick (no money for speed: the server pays only for right) */
@@ -458,8 +463,14 @@ function howTo(it) {
 /* ---------- 4. the end of a run ---------- */
 let FROM = false;   /* true: opened by a lesson (games/half.js); 'on' after the bridge line */
 function backToLesson() { SND.music(null); try { S.speak(''); if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) {} window.parent.postMessage('half-done', location.origin); }
+/* MEASURE (MONDAY section 2): his answer pace, the quiet gaps over 8 s, replays and the frame rate, kept on this device only (never shown to him), for the Chromebook check */
+function input() { if (!R) return; const t = performance.now(); if (R.lastIn && t - R.lastIn > 8000) R.idle += Math.round((t - R.lastIn) / 1000); R.lastIn = t; }
+addEventListener('pointerdown', input, true); addEventListener('keydown', input, true);
+function logRun(r) { const pc = r.pace.slice().sort((a, b) => a - b);
+  P.log = (P.log || []).concat([{ at: Date.now(), lv: r.lv || 'boss-' + r.boss, n: r.pace.length, right: r.right, secs: Math.round((Date.now() - r.t0) / 1000), paceMed: pc.length ? pc[Math.floor(pc.length / 2)] : 0,
+    idle: r.idle, plays: (P.plays || {})[r.lv || 'boss-' + r.boss] || 1, fps: W.fps ? W.fps() : 0, gfx: W.meter ? W.meter() : null }]).slice(-12); }
 function finish() {
-  const r = R; R = null; cur = null; armed = false;
+  const r = R; R = null; cur = null; armed = false; logRun(r);
   const ok = r.right; let html, say, win;
   if (r.boss) {
     win = ok >= BOSS_PASS; if (win) P.boss[r.ch] = true;
@@ -506,7 +517,7 @@ addEventListener('keydown', e => {
 
 (async function () {
   W = await createTown($('#world'));
-  window.__case = { W, B, state: () => ({ seq, R, cur: cur && { lv: cur.lv, i: cur.i, kind: cur.kind }, armed, P, stage: S.state() }), send, sendNow, start, board, title, block, part, inp: () => inp, snd: () => SND.state(), tricks: () => W.tricks(), zooming: () => W.zooming() };
+  window.__case = { log: () => (P.log || []).slice(), W, B, state: () => ({ seq, R, cur: cur && { lv: cur.lv, i: cur.i, kind: cur.kind }, armed, P, stage: S.state() }), send, sendNow, start, board, title, block, part, inp: () => inp, snd: () => SND.state(), tricks: () => W.tricks(), zooming: () => W.zooming() };
   const q = new URLSearchParams(location.search), rung = B.levels.filter(l => l.skill === q.get('skill'));   /* the handoff from a 2.0 lesson (games/half.js) */
   FROM = q.get('from') === 'lesson' && window.parent !== window;
   const want = B.level(q.get('lv') || '') || rung.find(l => !(P.lv[l.id] || {}).pass) || rung[0];

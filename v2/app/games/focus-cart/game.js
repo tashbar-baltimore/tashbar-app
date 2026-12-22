@@ -63,11 +63,11 @@
   /* THE RIVALS TALK (MONDAY section 2, humor): short, warm, never about his mistakes. When he passes one, that rival says something
      funny about himself; when one passes him, a friendly dare. Never the same line twice in a row. */
   var QUIP = {
-    Max: { passed: ['Hey! Who put a rocket on your kart?', 'I was just checking my mirror!', 'My shoelace! Wait for me!', 'Okay, okay. That was fast.'],
-      pass: ['Beep beep! Coming through!', 'See you at the bottom!'], spin: ['Whoa! I am okay!', 'Round and round I go!'] },
+    Max: { passed: ['Hey! Who put a rocket on your kart?', 'You are so fast!', 'Wait for me!', 'Okay, okay. That was fast.'],
+      pass: ['Beep beep! Coming through!', 'See you at the bottom!'], spin: ['Whoa! I am okay!', 'I spun around! I am okay!'] },
     Eli: { passed: ['I let you pass. To be nice.', 'My kart is still waking up.', 'Hey! That was my lane!', 'Too fast! My hat almost flew off!'],
-      pass: ['Race you to the finish!', 'Zoom! Catch me if you can!'], spin: ['Oops! Round I go!', 'I meant to do that!'] },
-    Sam: { passed: ['I need more cookies in my engine.', 'Wow! You zoomed by me!', 'My kart needs a nap.', 'Hey, wait up!'],
+      pass: ['Race you to the finish!', 'Zoom! Here I go!'], spin: ['Oops! Round I go!', 'I meant to do that!'] },
+    Sam: { passed: ['My kart is too slow today.', 'Wow! You zoomed by me!', 'My kart needs a nap.', 'Hey, wait up!'],
       pass: ['Here I come!', 'Wheee! Downhill!'], spin: ['Dizzy, dizzy! I am fine!', 'That was a twirl!'] } };
   var lastQuip = '';
   function quip(r, kind) {
@@ -296,7 +296,7 @@
   }
   /* ZOOM AND TRICKS (docs/v2-all/ZOOM-AND-TRICKS.md): a quick right first try makes the kart fly for a moment and he does a trick;
      never the same trick twice in a row; no money for speed; a miss never gets one */
-  var TRICKS = [['fc-t-hop', 'Hop!'], ['fc-t-spin', 'Spin!'], ['fc-t-flip', 'Flip!'], ['fc-t-wiggle', 'Wheelie!'], ['fc-t-jump', 'Big air!']], lastTrick = -1;
+  var TRICKS = [['fc-t-hop', 'Hop!'], ['fc-t-spin', 'Spin!'], ['fc-t-flip', 'Flip!'], ['fc-t-wiggle', 'Wheelie!'], ['fc-t-jump', 'Jump!']], lastTrick = -1;
   function trick(big) {
     var n; do { n = Math.floor(Math.random() * TRICKS.length); } while (n === lastTrick); lastTrick = n;
     var t = TRICKS[n], el = cart.boy; el.classList.remove.apply(el.classList, TRICKS.map(function (x) { return x[0]; })); void el.offsetWidth; el.classList.add(t[0]);
@@ -533,7 +533,7 @@
     G.places = (G.places || []).concat([place]); setRivalK(rivalK() * (place === 1 ? 0.95 : place === 4 ? 1.06 : 1));
     if (G.bestToday == null || T < G.bestToday) G.bestToday = T;
     var last = session.done();
-    var line = (place === 1 ? 'You won! ' : PLACE[place] + ' place. ') + secs(T) + ' seconds.' + (isBest ? ' New best!' : '');
+    var line = (place === 1 ? 'You won! Your name goes on the Cup! ' : PLACE[place] + ' place. ') + secs(T) + ' seconds.' + (isBest ? ' New best!' : '');   /* the stakes (G-CART review 1, story): a win puts his name on the Mountain Cup */
     K.payoff({ bg: 'game-race-finish', alt: 'A boy in a red kart crosses the finish line', who: [], stars: medal, line: line,
       go: last ? 'Next' : 'Race again',
       onDone: function () { if (last) return end(); G.race++; resetRace(); countdown(); } });
@@ -543,7 +543,8 @@
   function resetRace() { resetRivals(); if (G.goat && G.goat.el) G.goat.el.remove(); G.goat = null; G.haz = []; G.beat = null; G.air = 0; G.landed = null; G.parts = []; G.finWait = false; G.nitro = 0; G.nitroOn = 0; G.gates = 0; G.gateRight = 0; G.inRoadRight = 0; G.splits = []; G.clock = 0; G.boost = 0; G.skid = 0; S.filled = 0; S.redraw(); top(); }
   function end() {
     G.mode = 'end'; K.music.stop(); var rep = F.report(), n = G.medals.length, gold = G.medals.filter(function (m) { return m === 3; }).length;
-    ui.innerHTML = '<div class="fc-cover"><div class="fc-panel"><h1>Great racing!</h1><p class="fc-big">' + n + ' ' + (n === 1 ? 'race' : 'races') + (G.bestToday != null ? ' · best ' + secs(G.bestToday) + ' s' : '') + '</p>' +
+    var wins = (G.places || []).filter(function (x) { return x === 1; }).length;
+    ui.innerHTML = '<div class="fc-cover"><div class="fc-panel">' + (wins ? '<img class="fc-cup" src="' + pic('game-race-trophy') + '" alt="The Mountain Cup">' : '') + '<h1>' + (wins ? 'Your name is on the Cup!' : 'Great racing!') + '</h1><p class="fc-big">' + n + ' ' + (n === 1 ? 'race' : 'races') + (G.bestToday != null ? ' · best ' + secs(G.bestToday) + ' s' : '') + '</p>' +
       ((G.places || []).filter(function (x) { return x === 1; }).length ? '<p class="fc-big">' + G.places.filter(function (x) { return x === 1; }).length + ' ' + (G.places.filter(function (x) { return x === 1; }).length === 1 ? 'win' : 'wins') + '!</p>' : '') +
       '<p>' + rep.right + ' right gates. ' + G.skipped + ' wrong gates you did not take.' + (gold ? ' ' + gold + ' gold ' + (gold === 1 ? 'medal' : 'medals') + '.' : '') + '</p>' +
       S.finish(Math.max(0, Math.max.apply(null, G.medals.concat([0])))) + '<button class="st-go" type="button">' + (FROM_LESSON ? 'Back to the lesson' : 'Done') + '</button></div></div>';
@@ -601,9 +602,9 @@
     if (seen || Q.get('skip') === '1') return play();
     ui.innerHTML = '';
     K.opening({ title: 'The Downhill Run', scenes: [
-      { bg: 'game-race-start', alt: 'Four karts at the top of a mountain road', line: 'Four karts. One big race down the mountain.' },
+      { bg: 'game-race-start', alt: 'Four karts at the top of a mountain road', line: 'The Mountain Cup! Four karts race down the mountain.' },
       { bg: 'game-race-start', focus: { x: 14, y: 38, zoom: 1.8 }, alt: 'The red kart at the start', line: 'You drive the red kart. Each gate has a number.' },
-      { bg: 'game-race-finish', alt: 'A boy in a red kart crosses the finish line', line: 'Drive through the right answer. Right answers make you fast!' }
+      { bg: 'game-race-finish', alt: 'A boy in a red kart crosses the finish line', line: 'Drive through the right answer. Win, and your name goes on the Cup!' }
     ], onDone: function () { try { localStorage.setItem('focus-race-opened', new Date().toDateString()); } catch (e) {} play(); } });
     var sc = document.querySelector('.gk-scene[data-i="1"]');
     if (sc) { var box = document.createElement('div'); box.className = 'fc-opcart'; sc.appendChild(box);
