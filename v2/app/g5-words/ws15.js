@@ -49,8 +49,8 @@ we3: { w: 'perform', hint: 'Spell it: per, then form.' },
 par: { who: 'Yehuda', pic: '/pics/full-moon.jpg', alt: 'The full moon',
  text: 'We read about the moon. It has a deep crator. Our profesor showed us a globe. He found the equater on it. I made an eror in my notes. I fixed it in the margen. Then he boiled water, and we saw vaper rise.',
  fix: [['crator', 'crater'], ['profesor', 'professor'], ['equater', 'equator'], ['eror', 'error'], ['margen', 'margin'], ['vaper', 'vapor']] },
-oops: { say: 'Avi spelled scissors as sissors. Why is it wrong?', pic: '/pics/core-f-cast-avi.webp', alt: 'Avi',
- wrote: 'Cut the paper with <b>sissors</b>.', opts: ['Scissors starts with sc. Learn it!', 'Scissors ends with ers.', 'Scissors has one s.'], right: 0, n: 'sc',
- why: 'Here sc says “s”: <b>scissors</b>.', pay: 'sc!', w: 'scissors' },
+oops: { say: 'Avi spelled scissors as scissers. Why is it wrong?', pic: '/pics/core-f-cast-avi.webp', alt: 'Avi',
+ wrote: 'Cut the paper with <b>scissers</b>.', opts: ['The end says “er” but is spelled or: scissors.', 'Scissors ends with er, like danger.', 'Scissors ends with ar, like pillar.'], right: 0, n: 'or',
+ why: 'The end says “er”, spelled <b>or</b>: <b>scissors</b>. (And sc says “s”.)', pay: 'or!', w: 'scissors' },
 done: { say: 'I can spell er, or and ar endings!', pic: '/pics/core-c45-p-spell.webp', alt: 'A spelling bee on a stage', home: 'Ask someone to read you 10 of the words. Spell each one.' }
 });
