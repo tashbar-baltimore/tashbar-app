@@ -10,7 +10,7 @@ const types = {'.html':'text/html','.js':'text/javascript','.css':'text/css','.j
 const HOST = `<!DOCTYPE html><html><body style="margin:0"><iframe id="kk" src="/?from=v2" style="border:0;width:100vw;height:100vh" allow="microphone"></iframe><script>
 window.got = {hello:0, states:[], summaries:[], exit:0}; window.record = JSON.parse(sessionStorage.getItem('rec') || 'null');
 addEventListener('message', e => { const m = e.data || {}, f = document.getElementById('kk').contentWindow; if(e.source !== f) return;
-  if(m.kk === 'hello'){ got.hello++; f.postMessage({kk:'boy', v:1, boy:{id:'v2-test-boy', name:'Shmuli', grade:'K'}, state:window.record}, location.origin); }
+  if(m.kk === 'hello'){ got.hello++; f.postMessage({kk:'boy', v:1, boy:{id:'v2-test-boy', name:'Shmuli', grade:'K', kk:{units:[1,2,3]}}, state:window.record}, location.origin); }
   if(m.kk === 'state'){ got.states.push(m); window.record = m.S; sessionStorage.setItem('rec', JSON.stringify(m.S)); f.postMessage({kk:'saved', v:1, seq:m.seq, ok:true}, location.origin); }
   if(m.kk === 'summary') got.summaries.push(m.sum);
   if(m.kk === 'exit') got.exit++; });
@@ -34,6 +34,7 @@ const ok = (c,m) => { if(!c){ console.log('FAIL', m); process.exitCode = 1; } el
     ok(await f.evaluate(() => KriahStore.mode) === 'school', vp.width+': ?from=v2 in a frame runs the school store');
     ok(!await f.$('[data-role], #em, #g, .kkdock [data-kk=join]') && /Where does Shmuli start\?/.test(await f.textContent('.joincard h2')) && !await f.$('#jback'),
       vp.width+': no sign-in, no "Who is bringing him?": a new boy gets only "Where does Shmuli start?" (no Back)');
+    ok(/passed units 1 to 3/.test(await f.textContent('.joincard')) && /He reads some Hebrew/.test(await f.textContent('.kkdone')), vp.width+': his 2.0 K Kriyah units show on the start card, pointing to the checkup (never sent back)');
     await f.click('[data-start=new]'); await KK.passGate(f); await f.waitForTimeout(800); await snap('2-court');
     ok(/Alef/.test(await f.textContent(vp.width>1000 ? '.kkdoor[data-door=read]' : '.kkdock .first')), vp.width+': his gate, then the golden door is his first lesson');
     await p.waitForFunction(() => got.states.length > 0, null, {timeout:15000});

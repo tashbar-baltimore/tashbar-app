@@ -111,8 +111,8 @@ function joinStep(){ if(!JOIN) return; const step = JOIN.flow[JOIN.i]; Voice.can
   if(step==='start') return startStep();
 }
 /* the last step for one new boy: where he starts. Just starting: his first lesson. Reads some already: the checkup finds the exact lesson (placement). */
-function startStep(){ const b = JOIN.boys[0], one = esc(b.name);
-  joinCard(`<h2>Where does ${one} start?</h2><p>Tap one.</p><div class="choices"><button data-start="new">He is just starting</button><button data-start="place">He reads some Hebrew</button></div>
+function startStep(){ const b = JOIN.boys[0], one = esc(b.name), U = b.kk && b.kk.units && b.kk.units.length ? b.kk.units.slice().sort((x,y)=>x-y) : null;
+  joinCard(`<h2>Where does ${one} start?</h2>${U?`<p class="kkdone">In K Kriyah ${one} passed unit${U.length>1?'s':''} ${U.length>2?U[0]+' to '+U[U.length-1]:U.join(' and ')}${U.includes(10)?': every letter':''}. Tap "He reads some Hebrew": a short checkup finds his lesson, so he never goes back.</p>`:''}<p>Tap one.</p><div class="choices"><button data-start="new">He is just starting</button><button data-start="place">He reads some Hebrew</button></div>
     <p class="muted">Reads some already? A short checkup finds his exact lesson. He reads, you tap.</p>`);
   app.querySelectorAll('[data-start]').forEach(x=>x.onclick=()=>{ const place = x.dataset.start==='place'; JOIN = null;
     openBoy(b, place ? () => firstTime(placePage) : null).catch(fail); }); }
