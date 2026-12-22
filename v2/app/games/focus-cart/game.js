@@ -75,6 +75,7 @@
     var t = a[Math.floor(Math.random() * a.length)]; if (t === lastQuip && a.length > 1) t = a[(a.indexOf(t) + 1) % a.length]; lastQuip = t;
     if (!r.say) { r.say = document.createElement('div'); r.say.className = 'fc-say'; road.appendChild(r.say); }
     r.say.textContent = t; r.say.classList.remove('on'); void r.say.offsetWidth; r.say.classList.add('on'); r.sayT = performance.now();
+    if (S.sayIdle) S.sayIdle(t);   /* heard too, only when the voice is free (never over a question): a slow reader gets the joke (rev2, sound) */
   }
   function pic(n) { return '/pics/' + n + '.webp'; }
   var IMG = {};
@@ -190,17 +191,18 @@
       r.el.style.display = show ? '' : 'none'; if (!show) return;
       if (r.w !== w) { r.w = w; sprite(r.el, [r.pic, 0, 0].concat(r.sz), w); }
       var y = L.top + r.lane * L.lh + L.lh * 0.15 - h + Math.sin(G.clock * 9 + r.ph) * 1.5;
-      r.el.style.transform = 'translate(' + x + 'px,' + y + 'px)' + (r.spin > 0 ? ' rotate(' + Math.round(360 * (1 - r.spin / 1.1)) + 'deg)' : ''); r.el.style.zIndex = 11 + r.lane * 10; r.el.style.opacity = G.beat ? '0.45' : '';
+      r.el.style.transform = 'translate(' + x + 'px,' + y + 'px)' + (r.spin > 0 ? ' rotate(' + Math.round(360 * (1 - r.spin / 1.1)) + 'deg)' : ''); r.el.style.zIndex = 11 + r.lane * 10; var op = G.beat ? '0.45' : ''; if (r.op !== op) { r.op = op; r.el.style.opacity = op; }
     });
   }
   /* a rival out of view still shows: a small tag at the edge of the road, with how far ahead or behind he is (suspense: he sees the race) */
   function edgeTag(r, on, ahead, d) {
     if (!r.tag) { r.tag = document.createElement('div'); r.tag.className = 'fc-edge'; road.appendChild(r.tag); }
-    r.tag.style.display = on ? '' : 'none'; if (!on) return;
-    var gates = Math.max(1, Math.round(Math.abs(d))), y = L.top - 34 + r.lane * 30;
-    r.tag.className = 'fc-edge ' + (ahead ? 'ahead' : 'behind');
-    r.tag.textContent = ahead ? r.name + ' \u25b6 ' + gates + (gates === 1 ? ' gate' : ' gates') + ' ahead' : '\u25c0 ' + r.name;
-    r.tag.style.transform = 'translate(' + (ahead ? L.W - 16 - (r.tag.offsetWidth || 150) : 10) + 'px,' + y + 'px)';
+    if (r.tagOn !== on) { r.tagOn = on; r.tag.style.display = on ? '' : 'none'; } if (!on) return;
+    /* written only when it changes, and measured only then: no layout every frame (speed on a Chromebook) */
+    var gates = Math.max(1, Math.round(Math.abs(d))), y = L.top - 34 + r.lane * 30,
+      t = ahead ? r.name + ' \u25b6 ' + gates + (gates === 1 ? ' gate' : ' gates') + ' ahead' : '\u25c0 ' + r.name;
+    if (r.tagT !== t) { r.tagT = t; r.tag.className = 'fc-edge ' + (ahead ? 'ahead' : 'behind'); r.tag.textContent = t; r.tagW = r.tag.offsetWidth || 150; }
+    var tf = 'translate(' + (ahead ? L.W - 16 - r.tagW : 10) + 'px,' + y + 'px)'; if (r.tagF !== tf) { r.tagF = tf; r.tag.style.transform = tf; }
   }
   /* where he is: gates passed and how far to the next one; where his best run was at the same time on the clock */
   function myPos() { var f = 0; if (G.row && !G.row.done) f = Math.max(0, Math.min(1, 1 - (G.row.x - L.catchX) / (L.W + 30 - L.catchX))); return G.gates + f; }
@@ -397,11 +399,11 @@
     var g = G.goat; g.x -= L.W / 1.4 * dt * (0.4 + 0.6 * G.stall);
     if (!g.said && g.x < cart.x + cart.w * 2.4) { g.said = true; K.sound('sfx-animal-goats', 0.5);
       if (!g.el) { g.el = document.createElement('div'); g.el.className = 'fc-say fc-goat-say'; road.appendChild(g.el); }
-      g.el.textContent = GOATSAY[Math.floor(Math.random() * GOATSAY.length)]; g.el.classList.remove('on'); void g.el.offsetWidth; g.el.classList.add('on');
+      g.el.textContent = GOATSAY[Math.floor(Math.random() * GOATSAY.length)]; g.el.classList.remove('on'); void g.el.offsetWidth; g.el.classList.add('on'); if (S.sayIdle) S.sayIdle(g.el.textContent);
       setTimeout(function () { var near = RIVALS.filter(function (r) { return r.el && r.el.style.display !== 'none'; }); if (!near.length || G.mode !== 'play') return;
         var rv = near[Math.floor(Math.random() * near.length)], t = GOATQ[Math.floor(Math.random() * GOATQ.length)];
         if (!rv.say) { rv.say = document.createElement('div'); rv.say.className = 'fc-say'; road.appendChild(rv.say); }
-        rv.say.textContent = t; rv.say.classList.remove('on'); void rv.say.offsetWidth; rv.say.classList.add('on'); rv.sayT = performance.now(); }, 900); }
+        rv.say.textContent = t; rv.say.classList.remove('on'); void rv.say.offsetWidth; rv.say.classList.add('on'); rv.sayT = performance.now(); if (S.sayIdle) S.sayIdle(t); }, 900); }
     if (g.el) g.el.style.transform = 'translate(' + Math.max(8, Math.min(L.W - 200, g.x)) + 'px,' + (L.top - L.lh * 1.05) + 'px)';
     if (g.x < -L.lh * 1.5) { if (g.el) g.el.remove(); G.goat = null; }
   }

@@ -15,8 +15,8 @@
   var cnt = function () { return K.count(R(6, 10), { src: K.FISH, say: 'How many fish? Touch each one.' }); };
   var ord = function () { var r = []; while (r.length < 3) { var v = R(1, 10); if (r.indexOf(v) < 0) r.push(v); } return K.order(r); };
   var after = function () { var s = R(11, 19); return K.hop(s, s + 1, { say: 'The duck is on ' + s + '. What comes after? Hop 1.' }); };
-  var up = function () { var a = R(2, 6), b = R(1, 3); return K.give(a + b, { start: a, max: 10, src: K.DUCK, say: a + ' ducks. ' + b + ' more come. Show it. Then tap Done.', why: 'More come: put ' + b + '. ' + a + ' + ' + b + ' = <b>' + (a + b) + '</b>.' }); };
-  var down = function () { var a = R(5, 9), b = R(1, 3); return K.give(a - b, { start: a, max: 10, src: K.APPLE, say: a + ' apples. Eli eats ' + b + '. Show it. Then tap Done.', why: 'Eats takes away: take ' + b + '. ' + a + ' − ' + b + ' = <b>' + (a - b) + '</b>.' }); };
+  var up = function () { var a = R(2, 6), b = R(1, 3); return K.give(a + b, { start: a, max: 10, src: K.DUCK, say: a + ' ducks. ' + b + ' more come. Show it. Then tap Done.', why: 'More come, so put ' + b + '. ' + a + ' + ' + b + ' = <b>' + (a + b) + '</b>.' }); };
+  var down = function () { var a = R(5, 9), b = R(1, 3); return K.give(a - b, { start: a, max: 10, src: K.APPLE, say: a + ' apples. Eli eats ' + b + '. Show it. Then tap Done.', why: 'Eli eats them, so take ' + b + '. ' + a + ' − ' + b + ' = <b>' + (a - b) + '</b>.' }); };
   var hide = function () { var n = R(5, 10); return K.part(n, R(2, n - 1), { src: K.PEAR }); };
   var oops = function () { return K.teen(13, { src: K.STAR, say: 'Eli says 3. How many stars in all?', why: 'Eli counted only the 3. The full blanket is 10. 10 and 3 is <b>13</b>.' }); };
   var LEVELS = [
@@ -41,10 +41,10 @@
   S.push({ id: 'teach2', sec: 'learn', label: 'Watch me: more come, some go', run: function (sc) {
     var FR = K.place('frame', 10, K.ONE), bl = function (k) { return { boxes: [K.ONE], pieces: K.pieces(FR.slice(0, k), K.DUCK) }; };
     K.watch(sc, 'Watch me act out a <em>story</em>.', [
-      { o: bl(5), line: '5 ducks.' }, { o: bl(7), line: '2 more come: 6, 7. More come makes more.' },
-      { o: bl(4), line: '3 fly away: 6, 5, 4. Fly away makes fewer.' }, { o: bl(4), line: 'Now there are <b>4</b>.' }]);
+      { o: bl(5), line: '5 ducks.' }, { o: bl(7), line: '2 more come: 6, 7. When more come, there are more.' },
+      { o: bl(4), line: '3 fly away: 6, 5, 4. When some fly away, there are fewer.' }, { o: bl(4), line: 'Now there are <b>4</b>.' }]);
   } });
-  S.push({ id: 'we2', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Eats takes away. Tap 2 apples.', false]; PV.ask(sc, K.give(4, { start: 6, max: 10, src: K.APPLE, say: '6 apples. Eli eats 2. Show it. Then tap Done.' }), 'learn', PV.go); } });
+  S.push({ id: 'we2', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Eli eats 2. Tap 2 apples to take them away.', false]; PV.ask(sc, K.give(4, { start: 6, max: 10, src: K.APPLE, say: '6 apples. Eli eats 2. Show it. Then tap Done.' }), 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Your turn', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
   G4.checkScreen(S, checkSet, box);
   G4.done(S, { say: 'I can use <em>all</em> my Level K math!', pic: PIC.end, alt: PIC.endAlt, title: 'The picnic', home: 'Count 14 steps: 10, then 4 more.' }, box);
