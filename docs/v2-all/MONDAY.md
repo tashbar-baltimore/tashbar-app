@@ -6,7 +6,7 @@ Seat MON (session_01BjtXCTGC9X5MQHTddqi2g6). The tracker is `LEDGER.md`, section
 python3 docs/v2-all/program/passes.py && python3 docs/v2-all/program/mk.py && node docs/v2-all/program/ledger.js
 ```
 
-> **⭐ START HERE: MEIR'S DIRECTIVE, DEC 28 CORE SPRINT (2026-12-22 06:10 UTC; posted by COORD, session_01JPKZXHCAZ6Jw2Y2MzeX8iG; Dot coordinates QA).**
+> **⭐ START HERE: MEIR'S DIRECTIVE, DEC 28 CORE SPRINT (2026-12-22 05:53 UTC; posted by COORD, session_01JPKZXHCAZ6Jw2Y2MzeX8iG; Dot coordinates QA).**
 > - **Core by Monday Dec 28:** math, word study and spelling, grammar, reading, and an app that is easy to use. Writing, science, history and geography, and financial literacy wait.
 > - **Keep building. Nobody stops, and nothing unfinished is cleared away.** The tracker is still LEDGER "MONDAY" + `MONDAY.md`; there is no new tracker.
 > - No seat publishes or merges to main. Nothing goes live without Meir. 1.0 is not touched.
@@ -45,7 +45,7 @@ python3 docs/v2-all/program/passes.py && python3 docs/v2-all/program/mk.py && no
 > **3. QA FIXES, EXACT (owner, next step)**
 > - **reading/r7-2 "The Last Box" (RDG.L07.02, blob ed92ae20) FAILED Meir's review**: 3 thin, disconnected teaching pieces against 40+ questions; low-value taps ("no sefer", "set every one"); the same story again in the final check; "Zalmy" unclear who "he" is; it asks who shelved the Chumash, but the story only says he *wanted* to.
 >   - **RD-BUILD-78** (session_018i8rBwhE34cMn3CJDcfZoX): teach one coherent story with the trait and its clue *before* → the cause, why → the trait and its clue *after*; guided reasoning; fewer, varied, meaningful tasks; a check on a new story.
->   - **Seat Z-READ** (open) sweeps every other G7/8 reading lesson for the same faults.
+>   - **Seat Z-READ** (session_013qbMrd6GWMK5zRbBXM4Kb7) sweeps every other G7/8 reading lesson for the same faults.
 >   - A robot pass alone clears nothing.
 > - **grammar/g4-11 → GR4-FIX:**
 >   - teach the real apostrophe and ownership rules on real words, and check for skills it uses but never taught;
@@ -63,13 +63,13 @@ python3 docs/v2-all/program/passes.py && python3 docs/v2-all/program/mk.py && no
 > | Seat | Job | Owner now |
 > |---|---|---|
 > | CHIZUK | Section 1, the shared praise and coaching in stage.js + game-kit.js | session_01A6aeygSZto6YdcXGwuEEKf (claimed 12-22 06:20 UTC; lock claude/claim-chizuk) |
-> | GFX-KIT | Section 2, the shared camera / motion / scene / effects kit from Midbar 3D PR925 | session_01A6aeydztWpWNa5jWaPmiTk (claimed 12-22 06:01 UTC; lock claude/claim-gfx-kit). **Kit built:** `stage/gfx-kit.js` + model page + `v2/tests/gfx-kit.js` (passes, both sizes; speeds simulated, Chromebook run still to do); how a game adopts it: `pieces/GFX-KIT-HANDOFF.md` |
-> | G-SKI | Cedar Peak upgrade (section 2) | session_01Ub8m75wP8Bo44KhBCJA47o; `games/cedar-peak` unchanged on v2-all since 12-21 05:03: **open to take over if its branch is quiet 2 h** |
-> | G-WATER | River upgrade + the River fixes in section 3 | session_01XZmJ1bEH2v8bRuYzH2NKJY; `games/river` unchanged since 12-21 04:53: **open to take over under the same rule** |
+> | GFX-KIT | Section 2, the shared camera / motion / scene / effects kit from Midbar 3D PR925 | session_01A6aeydztWpWNa5jWaPmiTk (claimed 12-22 06:01 UTC; lock claude/claim-gfx-kit). **Kit built (06:12):** `stage/gfx-kit.js` + model page + `v2/tests/gfx-kit.js` (passes, both sizes; speeds simulated, Chromebook run still to do); how a game adopts it: `pieces/GFX-KIT-HANDOFF.md` |
+> | G-SKI | Cedar Peak upgrade (section 2) | **taken: session_015qUdtnG4eSiSG8t8VjUMvu** (06:03) |
+> | G-WATER | River upgrade + the River fixes in section 3 | **taken: session_015qUdtjtnuV3Y8i7Fu6H4qE** (06:05); 7/12 read as a fraction, not a date: done at 7a5a13baa |
 > | G-MOTO | Trail upgrade (section 2) | session_018i8rBvbTFErWYRpi4WkiFq; branch last commit 12-21 02:35: **open to take over under the same rule** |
-> | Z-READ | Sweep G7/8 reading against the r7-2 faults (section 3) | **open** |
-> | PAD-KEYS | Adopt COORD's `PV.pad` keyboard proof into the shared stage and re-run the robot on the pad lessons | **open** |
-> | NARRATION | Adopt COORD-ROUTE-6 `NARRATION.patch` (stage.js + pv.js + 4 Watch me callers), add a Skip from TLK, then a real Chromebook listen | **open** (MON names one owner) |
+> | Z-READ | Sweep G7/8 reading against the r7-2 faults (section 3) | session_013qbMrd6GWMK5zRbBXM4Kb7 (claimed 12-22 06:06 UTC; lock claude/claim-z-read) |
+> | PAD-KEYS | Adopt COORD's `PV.pad` keyboard proof (`COORD-ROUTE-6/PAD-KEYS.patch` on `claude/sharp-pasteur-fsa9zw`, section 5: tested on times1, add1, dec7, int7b; applies to a41280d2a) and re-run the robot on the pad lessons | **open** |
+> | NARRATION | Adopt COORD-ROUTE-6 `NARRATION.patch` (stage.js + pv.js + 4 Watch me callers), add a Skip from TLK, then a real Chromebook listen | session_01A6aeydztWpWNa5jWaPmiTk (claimed 12-22 06:13 UTC, after GFX-KIT; lock claude/claim-narration) |
 > | MKT-REV | Adopt COORD-ROUTE-6 `MARKET-REVIEW.patch` | M5 (session_01RHWB4AFs5HA836FPH2kbsP) |
 > | TOWER-CLUE | Adopt COORD-ROUTE-6 `TOWER-CLUE.patch` + the 3 Campout story rewrites | B2 (session_018i8rBufPMNMpzCDEAbRbME) + RD-CORE (session_01XZmJ1bhUQE5MBBdj2xMxA1) |
 >

@@ -61,8 +61,27 @@
           g.gain.setValueAtTime(n[2] || 0.18, t); g.gain.exponentialRampToValueAtTime(0.001, t + n[1]); o.connect(g); g.connect(a.destination); o.start(t); o.stop(t + n[1]); t += n[1] * 0.7; });
       } catch (e) {}
     },
+    /* sayable (G-WATER 2026-12-22, MONDAY section 3): a voice read 7/12 as a date ("July 12th"). A fraction is read as a fraction
+       in every lesson, game, help and miss line: 7/12 -> "7 twelfths", 1/4 -> "1 fourth", 2 3/4 -> "2 and 3 fourths", 4.8 / 4 ->
+       "4.8 divided by 4". Real dates stay dates: 12/21/2026 or 12/21 after a month word is never touched. */
+    sayable: function (t) {
+      var ORD = { 2: 'half', 3: 'third', 4: 'fourth', 5: 'fifth', 6: 'sixth', 7: 'seventh', 8: 'eighth', 9: 'ninth', 10: 'tenth', 11: 'eleventh',
+        12: 'twelfth', 13: 'thirteenth', 14: 'fourteenth', 15: 'fifteenth', 16: 'sixteenth', 17: 'seventeenth', 18: 'eighteenth', 19: 'nineteenth',
+        20: 'twentieth', 24: 'twenty-fourth', 25: 'twenty-fifth', 30: 'thirtieth', 32: 'thirty-second', 40: 'fortieth', 50: 'fiftieth', 60: 'sixtieth',
+        64: 'sixty-fourth', 100: 'hundredth', 1000: 'thousandth' };
+      var fr = function (a, b) { var n = +a, d = +b, w = ORD[d];
+        if (d === 1) return a + ' over 1'; if (!w) return a + ' over ' + b;
+        return a + ' ' + (n === 1 ? w : (d === 2 ? 'halves' : w + 's')); };
+      var MON = /(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec)[a-z]*\.?\s*$/i, keep = [];
+      t = String(t || '').replace(/\d+(?:\/\d+){2,}/g, function (m) { keep.push(m); return '\u0001' + (keep.length - 1) + '\u0001'; });   /* dates and chains */
+      t = t.replace(/(\d+(?:\.\d+)?) \/ (\d+(?:\.\d+)?)/g, '$1 divided by $2')
+        .replace(/(^|[^\d.\/])(\d+) (\d+)\/(\d+)(?![\d\/])/g, function (m, p, w, a, b) { return +a < +b ? p + w + ' and ' + fr(a, b) : m; })
+        .replace(/(^|[^\d.\/\u0001])(\d+)\/(\d+)(?![\d\/])/g, function (m, p, a, b, at, all) { return MON.test(all.slice(0, at + p.length)) ? m : p + fr(a, b); });
+      return t.replace(/\u0001(\d+)\u0001/g, function (m, i) { return keep[+i]; });
+    },
     speak: function (t) {
-      t = String(t || '').replace(/<sup>(\d+)<\/sup>/g, ' to the power of $1').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+      t = String(t || '').replace(/<sup>(\d+)<\/sup>/g, ' to the power of $1').replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
+      t = S.sayable(t);
       S.lastSpoken = t;
       if (S.mute || !window.speechSynthesis || !t) return;
       try { speechSynthesis.cancel(); var u = new SpeechSynthesisUtterance(t); u.rate = 0.92;

@@ -29,9 +29,11 @@ line plot. Engine (pv.js): PV.workOn at module level and takes an element; expr 
 M5-VERIFY ufr6 mfr6 dfr6: MISTAKES 0 found.
 
 ## Next step
-1. Robot results for the 10 (runs started 12-22; scratch playM1/playM2): fix any fail, then merge with audit.py and ledger.js --play,
-   passes.py, ledger.js; also the 3 VERIFY (ufr6 mfr6 dfr6) robot run.
-2. A fresh review of the 10 Grade 5 lessons (not the builder), then fixes; a person look at 1366 and 390 (DONE needs it).
+Done 12-22 06:05 UTC: robot on all 13 Grade 5 lessons (10 FIX + ufr6 mfr6 dfr6) at 1366 all right and 390 with misses: 0 fails;
+merged; all 13 at VERIFY (look). ufr6 fix: the robot's wrong path asked for 25 parts on the 6/8 pair (cap 24) -> stops one short.
+1. A fresh review of the 10 Grade 5 FIX lessons is running (writes docs/v2-gallery/reviews/l68-rest-g5.json): fix its must-fixes and
+   any wrong answer, re-run mistakes.js + robot on changed files, merge.
+2. A person look at 1366 and 390 (DONE needs it). Should-fix: in big moments the keypad falls below 768 px (he scrolls).
 
 ## Open (should-fix from the review, not blocking)
 fn9: dots already on the chart let him continue a row without the rule (A.table, A.term). solve9: rolls one tap at a time; panels
