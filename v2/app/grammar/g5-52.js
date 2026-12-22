@@ -28,7 +28,7 @@ GRU({
   hookb: P(TN, S('The steep stairs went up.'), ['stairs', 'went', 'up'], 0, '<b>steep</b> tells about the <b>stairs</b>.', { pay: 'Yes!' }),
   warm: [
     So('Does it need a comma?', ['Needs a comma', 'No comma'], [['When the bell rang we ran.', 0], ['We ran when the bell rang.', 1], ['If it rains we stay in.', 0], ['We stay in if it rains.', 1]], 'The clause first: a comma. Last: no comma.'),
-    P('Which word fits?', S('We will sail ___ the sea is calm. (it must happen first)'), ['if', 'although', 'because'], 0, 'It must happen first: <b>if</b>.')
+    P('Which word fits?', S('We will sail ___ the sea is calm. (it must happen first)'), ['if', 'when', 'before'], 0, 'It must happen first: <b>if</b>.')
   ],
   teach: [
     { label: 'what kind', title: 'An <em>adjective</em>', text: 'The old keeper climbed the steep stairs.',
@@ -87,7 +87,7 @@ GRU({
     fix: B('The red boat rocked.', FIX, '<b>red</b> goes before the noun.', []) },
   mixed: [
     P('Which one has the comma right?', '', ['When the fog came, we waited.', 'When the fog came we, waited.', 'When, the fog came we waited.'], 0, 'The when clause is first: a comma after it.'),
-    P('Which word fits?', S('We stayed up ___ the storm was loud. (why)'), ['because', 'although', 'if'], 0, 'Why: <b>because</b>.'),
+    P('Which word fits?', S('We swam ___ the water was cold. (a surprise)'), ['although', 'because', 'if'], 0, 'A surprise: <b>although</b>.'),
     P('Which one is a phrase?', '', ['on the steep stairs', 'we climbed the stairs', 'the stairs were steep'], 0, 'No subject and verb: a <b>phrase</b>.'),
     P('Which one has the commas right?', '', ['Reb Shimon, the keeper, smiled.', 'Reb Shimon the keeper, smiled.', 'Reb Shimon, the keeper smiled.'], 0, 'A comma on each side of the appositive.')
   ],
