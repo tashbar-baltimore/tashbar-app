@@ -454,8 +454,24 @@
   "id": "WS3-VERIFY-WS3-VER",
   "sn": "Word Study and Spelling",
   "g": "3",
+  "m": "VERIFY (checks)",
+  "n": 4,
+  "ids": [
+   "g3-words/ws8",
+   "g3-words/ws21",
+   "g3-words/ws24",
+   "g3-words/ws28"
+  ],
+  "owner": "WS3-VER",
+  "rev": "WS4",
+  "due": "2026-12-26"
+ },
+ {
+  "id": "WS3-VERIFY-WS3-VER",
+  "sn": "Word Study and Spelling",
+  "g": "3",
   "m": "VERIFY (look)",
-  "n": 28,
+  "n": 24,
   "ids": [
    "g3-words/ws1",
    "g3-words/ws2",
@@ -464,7 +480,6 @@
    "g3-words/ws5",
    "g3-words/ws6",
    "g3-words/ws7",
-   "g3-words/ws8",
    "g3-words/ws9",
    "g3-words/ws10",
    "g3-words/ws11",
@@ -477,14 +492,11 @@
    "g3-words/ws18",
    "g3-words/ws19",
    "g3-words/ws20",
-   "g3-words/ws21",
    "g3-words/ws22",
    "g3-words/ws23",
-   "g3-words/ws24",
    "g3-words/ws25",
    "g3-words/ws26",
-   "g3-words/ws27",
-   "g3-words/ws28"
+   "g3-words/ws27"
   ],
   "owner": "WS3-VER",
   "rev": "WS4",
@@ -893,13 +905,18 @@
   "sn": "Reading comprehension",
   "g": "2",
   "m": "VERIFY (checks)",
-  "n": 6,
+  "n": 11,
   "ids": [
    "reading/r2-2",
    "reading/r2-3",
    "reading/t0044",
    "reading/r2-5",
+   "reading/t0001",
+   "reading/t0009",
+   "reading/t0016",
+   "reading/t0023",
    "reading/t0030",
+   "reading/t0037",
    "reading/t0044"
   ],
   "owner": "WS1-CONNEC",
@@ -918,23 +935,6 @@
   "owner": "RD-BUILD",
   "rev": "RD-FIX",
   "due": "2026-12-26"
- },
- {
-  "id": "RD2-VERIFY-WS1-CONNEC",
-  "sn": "Reading comprehension",
-  "g": "2",
-  "m": "VERIFY (look)",
-  "n": 5,
-  "ids": [
-   "reading/t0001",
-   "reading/t0009",
-   "reading/t0016",
-   "reading/t0023",
-   "reading/t0037"
-  ],
-  "owner": "WS1-CONNEC",
-  "rev": "WS4",
-  "due": "2026-12-27"
  },
  {
   "id": "RD3-VERIFY-WS1-CONNEC",
@@ -1019,9 +1019,13 @@
   "sn": "Reading comprehension",
   "g": "5",
   "m": "VERIFY (checks)",
-  "n": 1,
+  "n": 5,
   "ids": [
-   "reading/r5-2"
+   "reading/r5-2",
+   "reading/t0004",
+   "reading/t0012",
+   "reading/t0026",
+   "reading/t0040"
   ],
   "owner": "WS1-CONNEC",
   "rev": "WS4",
@@ -1032,14 +1036,10 @@
   "sn": "Reading comprehension",
   "g": "5",
   "m": "VERIFY (look)",
-  "n": 7,
+  "n": 3,
   "ids": [
-   "reading/t0004",
-   "reading/t0012",
    "reading/t0019",
-   "reading/t0026",
    "reading/t0033",
-   "reading/t0040",
    "reading/t0047"
   ],
   "owner": "WS1-CONNEC",
