@@ -20,7 +20,7 @@ for(const vp of [{width:1366,height:768},{width:390,height:844}]){const p=await 
   if(st.orb){ for(let i=0;i<3;i++){ await p.click('.qorb:not(.on)',{force:true}); await p.waitForTimeout(60);} await p.waitForTimeout(700); continue; }
   const tw=await p.$('[data-tw]:not([data-tw=""])'); if(tw){ if(!twin) await p.screenshot({path:out+'/course-twin-'+vp.width+'.png'}); twin=await tw.getAttribute('data-tw'); await tw.click({force:true}); await p.waitForTimeout(900); continue; }
   if(st.ok){ reads++; const no=(!slipped&&reads===3)||(slipped&&!twin&&slips<4&&reads%4===0&&!/check/.test(st.cls)); await p.click(no?'.qno':'.qok',{force:true}); if(no){ slipped=true; slips++; } await p.waitForTimeout(no?900:850); continue; }
-  if(st.go){ if(/courtyard/.test(st.go)) break; await p.click('.qgo',{force:true}); await p.waitForTimeout(450); continue; }
+  if(st.go){ if(KK.END.test(st.go)) break; await p.click('.qgo',{force:true}); await p.waitForTimeout(450); continue; }
   await p.waitForTimeout(250); }
  chest=+(await p.textContent('.qchest b'));
  if(vp.width<1000) await p.screenshot({path:out+'/course-end-'+vp.width+'.png'});
@@ -37,7 +37,7 @@ for(const vp of [{width:1366,height:768},{width:390,height:844}]){const p=await 
  if(twin) ok(await p.evaluate(c=>{ const r=(window.__kriah.K.S.sys||{}).r||{}, ls=c.slice(5).split('|').map(x=>'L:'+x); return ls.some(id=>(r[id]||[]).some(x=>!x[1])); }, twin), vp.width+': the grown-up taps which look-alike he said, and his record has the slip on that letter ('+twin+')');
  ok(await p.evaluate(()=>{ const r=(window.__kriah.K.S.sys||{}).r||{}; return Object.values(r).some(h=>h.some(x=>x[3]==='l')); }), vp.width+': every read goes into his one record per skill (THE ONE SYSTEM)');
  ok(await p.evaluate(()=>window.__kriah.K.S.course.at)===LI+1, vp.width+': passing moves him to the next lesson');
- await p.click('.qgo',{force:true}); await p.waitForSelector('.kkdoor',{timeout:15000});
+ await KK.endLesson(p);
  ok((LI===0?/Veis/:/Yud/).test(await p.textContent('.kkdoor[data-door=read]')), vp.width+': the golden door now names the next lesson');
  if(LI===14){   // the Treasury shows the castles he won
   await p.click('.kkdock [data-door=treasury]',{force:true}); await p.waitForSelector('.tiles.jewels',{timeout:15000});

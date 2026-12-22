@@ -30,7 +30,7 @@ for(const vp of [{width:1366,height:768},{width:390,height:844}]){const W=vp.wid
   const st=await p.evaluate(()=>({orb:!!document.querySelector('.qorb:not(.on)'),ok:!!document.querySelector('.qadult:not([hidden]) .qok'),go:(document.querySelector('.qgo.in:not(.gone):not([disabled])')||{}).textContent||'',end:!!document.querySelector('.qcard.end')}));
   if(st.orb){ for(let i=0;i<3;i++){ await p.click('.qorb:not(.on)',{force:true}); await p.waitForTimeout(60);} await p.waitForTimeout(700); continue; }
   if(st.end && /chest/.test(st.go)){ ends=true; break; }
-  if(st.end && /courtyard/.test(st.go)){ ends=true; break; }
+  if(st.end && KK.END.test(st.go)){ ends=true; break; }
   if(await p.$('.qcard.breathe.in:not(.out)') && !breathed){ breathed=true; await p.waitForTimeout(1500); await p.screenshot({path:out+'/heart-breathe-'+W+'.png'}); }
   const tw=await p.$('[data-tw]'); if(tw){ await p.click('[data-tw=""]',{force:true}); await p.waitForTimeout(900); continue; }
   if(st.ok){ reads++; await p.click(reads===5||reads===6?'.qno':'.qok',{force:true}); await p.waitForTimeout(900); continue; }
@@ -47,7 +47,7 @@ for(const vp of [{width:1366,height:768},{width:390,height:844}]){const W=vp.wid
    return {w, fits:r.left>=0&&r.right<=innerWidth+1&&r.bottom<=innerHeight, real:KriahCourse.WORDS.some(x=>x.show===w), mine:[...KriahCourse.skillsOf(w)].every(id=>['solid','once'].includes(KriahSystem.state(S,id))), kept:(S.heart.found||[]).some(f=>f.show===w)}; });
  ok(cw.real && cw.mine && cw.kept && cw.fits, W+': inside, a real word he can read, kept in his treasury ('+cw.w+')');
  await p.screenshot({path:out+'/heart-chest-'+W+'.png'});
- await p.waitForSelector('.qgo.in:not(.gone)',{timeout:8000}); await p.click('.qgo',{force:true}); await p.waitForSelector('.kkdoor',{timeout:15000}); await p.waitForTimeout(2600);
+ await p.waitForSelector('.qgo.in:not(.gone)',{timeout:8000}); await KK.endLesson(p); await p.waitForTimeout(2600);
  ok(!/Welcome back/.test(await p.textContent('.kkguide')), W+': back from the lesson, no second welcome');
  await door(p,'treasury'); await p.waitForSelector('.tiles.jewels',{timeout:15000});
  ok((await p.textContent('#app')).includes(cw.w) && !!await p.$('.chestwords'), W+': the chest word is in his Treasury');

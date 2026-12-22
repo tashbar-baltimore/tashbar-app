@@ -54,9 +54,9 @@ const ok = (c,m) => { if(!c){ console.log('FAIL', m); process.exitCode = 1; } el
           if (veis) { await p.waitForTimeout(300); const tw = await p.$('[data-tw^="TWIN:"]'); if (tw) { await tw.click({force:true}); mixed = true; } }
           await p.waitForTimeout(800); continue; }
         if (/\bend\b/.test(st.cls)) { const e = await p.textContent('.qcard.end'); if (/crown jewel/.test(e)) jewels = true; stars = Math.max(stars, (await p.$$('.qstars i.on')).length); }
-        if (st.go) { if (/courtyard/i.test(st.go)) break; await p.click('.qgo', {force:true}); await p.waitForTimeout(450); continue; }
+        if (st.go) { if (KK.END.test(st.go)) break; await p.click('.qgo', {force:true}); await p.waitForTimeout(450); continue; }
         await p.waitForTimeout(250); }
-      await p.click('.qgo', {force:true}); await p.waitForSelector('.kkdoor', {timeout:15000}); };
+      await KK.endLesson(p); };
     await lesson(true);
     await p.waitForTimeout(1500); ok(/Great work today/.test(await p.textContent('.kkguide')), 'out of the door with his lesson done, the courtyard cheers him (WORLD-PLAN 1.5)');
     ok(sky, 'the lesson happens in the kingdom: his card above, the grown-up taps below');

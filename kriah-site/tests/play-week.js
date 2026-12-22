@@ -66,7 +66,7 @@ for(const B of BOYS){ const ctx=await b.newContext({viewport:VP, reducedMotion:'
    if(st.orb){ for(let k=0;k<3;k++){ await p.click('.qorb:not(.on)',{force:true}); await p.waitForTimeout(40);} await p.waitForTimeout(400); stuck=0; continue; }
    if(st.tws.length){ B.tw=(B.tw||0)+1; const bv=B.twin && B.tw%2 && st.tws.find(x=>/^TWIN:(ב\|בּ|בּ\|ב)$/.test(x.c));   /* every other slip the parent taps the Beis/Veis choice (when there is one), else "Something else" */ await p.click(bv?`[data-tw="${bv.c}"]`:'[data-tw=""]',{force:true}); await p.waitForTimeout(400); stuck=0; continue; }
    if(st.ok){ reads++; const no=B.wrong(st.heb, day, reads, B); if(no) D.nos.push(st.heb); await p.click(no?'.qno':'.qok',{force:true}); await p.waitForTimeout(no?500:450); stuck=0; continue; }
-   if(st.go){ if(/courtyard|chest/i.test(st.go)){ done=true; break; } await p.click('.qgo',{force:true}); await p.waitForTimeout(250); stuck=0; continue; }
+   if(st.go){ if(/courtyard|Garden!|chest/i.test(st.go)){ done=true; break; } await p.click('.qgo',{force:true}); await p.waitForTimeout(250); stuck=0; continue; }
    if(++stuck>60){ await shot('STUCK'); break; }
    await p.waitForTimeout(150); }
   ok(done, `${tag}: "${D.banner}" plays to the end (${n} steps)`);
@@ -76,8 +76,8 @@ for(const B of BOYS){ const ctx=await b.newContext({viewport:VP, reducedMotion:'
   const bad1=[...new Set(D.seen)].filter(x=>!taughtBy(yard.repair ? yard.at-1 : yard.at)(x));
   ok(!bad1.length, `${tag}: every card uses only what he has been taught (${bad1.join(' ')})`);
   if(done){ D.end=(await p.textContent('.qcard.end')).replace(/\s+/g,' ').trim(); D.praise=(await p.evaluate(()=>{ const a=document.querySelector('.qadult:not([hidden])'); return a?a.innerText.replace(/\s+/g,' ').trim():''; }));
-   await shot('end'); if(/chest/i.test(await p.textContent('.qgo'))){ D.chest=true; await p.click('.qgo',{force:true}); for(let k=0;k<40 && !/courtyard/i.test(await p.textContent('.qgo').catch(()=>'')); k++){ await p.click('.qgo',{force:true}).catch(()=>{}); await p.waitForTimeout(300); } }
-   await p.click('.qgo',{force:true}); await p.waitForSelector('.kkdoor',{timeout:15000}); }
+   await shot('end'); if(/chest/i.test(await p.textContent('.qgo'))){ D.chest=true; await p.click('.qgo',{force:true}); for(let k=0;k<40 && !KK.END.test(await p.textContent('.qgo').catch(()=>'')); k++){ await p.click('.qgo',{force:true}).catch(()=>{}); await p.waitForTimeout(300); } }
+   await KK.endLesson(p); }
   // the grown-up's card: the map's "In the course" card, as the parent reads it at the end of the day
   await p.waitForTimeout(600); D.after=await p.evaluate(()=>{ const S=window.__kriah.K.S; return {at:KriahCourse.at(S), next:KriahCourse.next(S), jewels:(S.sys.jewels||[]).map(j=>j.id+'@'+j.day), solid:Object.keys(S.sys.r).filter(id=>KriahSystem.state(S,id)==='solid'), rB:JSON.stringify(S.sys.r['L:בּ'])}; });
   await p.click('#kkgrown',{force:true}).catch(()=>{}); await p.waitForTimeout(800);

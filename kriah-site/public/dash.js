@@ -126,7 +126,7 @@ function run(o){
     [a, b].forEach((g, i) => { g.style.left = '50%'; g.style.transform = `translateX(${(i ? 1 : -1) * 4}vw) scale(.16)`; g.style.opacity = '0'; el.querySelector('.kr-view').appendChild(g);
       g.addEventListener('pointerdown', e => { e.preventDefault(); pick(g); }); g.addEventListener('click', e => { if(e.detail === 0) pick(g); }); });
     el.style.setProperty('--sp', (R.ms / 3400).toFixed(2) + 's'); el.classList.add('moving');
-    requestAnimationFrame(() => requestAnimationFrame(() => { [a, b].forEach((g, i) => {
+    requestAnimationFrame(() => requestAnimationFrame(() => { if(!R || R.el !== el) return; [a, b].forEach((g, i) => {
       g.style.transition = `transform ${R.ms}ms cubic-bezier(.25,.6,.4,1), opacity ${Math.min(500, R.ms/2)}ms`; g.style.opacity = '1';
       g.style.transform = `translateX(${(lane(i) - 50)}vw) scale(1)`; }); }));
     R.arrive = setTimeout(() => { if(!R || !R.gates || R.gates[0] !== a) return; el.classList.remove('moving'); a.classList.add('wait'); b.classList.add('wait'); }, still() ? 0 : R.ms); }
