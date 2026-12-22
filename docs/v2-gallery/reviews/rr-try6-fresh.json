@@ -1,0 +1,439 @@
+{
+ "batch": "RR-TRY6 fresh review of the 34 new Try it stories (case.more)",
+ "reviewer": "fresh reviewer agent for session_016N866w1UakZ7PjeXrUbgpR (wrote none)",
+ "date": "2026-12-22",
+ "kind": "fresh independent review of new content only",
+ "after_review": "Re-run docs/v2-all/program/rr2stage.js for T-0001 T-0007 T-0010 T-0026 T-0028 T-0029 T-0030 T-0034 T-0035 T-0048 T-0049 T-0052 so v2/app/reading/t00NN.js match the fixed Review Room files.",
+ "stories": {
+  "T-0001": {
+   "verdict": "Pass, fixed by reviewer",
+   "correct": 5,
+   "skill": 5,
+   "words": 5,
+   "picture": 4,
+   "wrong_answers": [],
+   "must": [],
+   "reviewer_fixes": [
+    "Story said 'Gad had a red kite' but the picture shows a many-colored striped kite: changed 'red' to 'new'."
+   ],
+   "notes": [
+    "Picture shows the kite flying, the story ends with it stuck in a tree; fine for a who/where tap ask (no choices)."
+   ]
+  },
+  "T-0003": {
+   "verdict": "Pass",
+   "correct": 5,
+   "skill": 5,
+   "words": 5,
+   "picture": 5,
+   "wrong_answers": [],
+   "must": [],
+   "reviewer_fixes": [],
+   "notes": [
+    "Same fact-vs-guess shape as the case; 'must have' guess and 'I rode it this morning' know both prove cleanly."
+   ]
+  },
+  "T-0004": {
+   "verdict": "Pass",
+   "correct": 5,
+   "skill": 5,
+   "words": 5,
+   "picture": 5,
+   "wrong_answers": [],
+   "must": [],
+   "reviewer_fixes": [],
+   "notes": [
+    "Dust and rust are inference clues; 'Only one.' is the stated reason, matches the case's outright + worked-out pair."
+   ]
+  },
+  "T-0006": {
+   "verdict": "Pass",
+   "correct": 5,
+   "skill": 5,
+   "words": 5,
+   "picture": 5,
+   "wrong_answers": [],
+   "must": [],
+   "reviewer_fixes": [],
+   "notes": []
+  },
+  "T-0007": {
+   "verdict": "Pass, fixed by reviewer",
+   "correct": 5,
+   "skill": 5,
+   "words": 5,
+   "picture": 3,
+   "wrong_answers": [],
+   "must": [],
+   "reviewer_fixes": [
+    "Picture core-math-meas0501-today (boys measuring a board in a lumber store) shows the wrong thing for a worn sefer left in shul: changed to t2c-worn-old-book, alt 'A small, very old, worn book.'"
+   ],
+   "notes": [
+    "Optional later: a picture of a worn blue sefer with taped spine would fit even better (none in the library now)."
+   ]
+  },
+  "T-0008": {
+   "verdict": "Pass",
+   "correct": 5,
+   "skill": 5,
+   "words": 5,
+   "picture": 4,
+   "wrong_answers": [],
+   "must": [],
+   "reviewer_fixes": [],
+   "notes": [
+    "Fact checked: swimming was in the first modern Olympics, 1896."
+   ]
+  },
+  "T-0009": {
+   "verdict": "Pass",
+   "correct": 5,
+   "skill": 5,
+   "words": 5,
+   "picture": 5,
+   "wrong_answers": [],
+   "must": [],
+   "reviewer_fixes": [],
+   "notes": []
+  },
+  "T-0010": {
+   "verdict": "Pass, fixed by reviewer",
+   "correct": 5,
+   "skill": 5,
+   "words": 5,
+   "picture": 5,
+   "wrong_answers": [],
+   "must": [],
+   "reviewer_fixes": [
+    "Moral answer 'Own up to what you did...' uses a saying (own up) in a Grade 3 non-figurative lesson: changed to 'Tell the truth about what you did, even when nobody saw.' (answer and its choice)."
+   ],
+   "notes": []
+  },
+  "T-0013": {
+   "verdict": "Pass",
+   "correct": 5,
+   "skill": 5,
+   "words": 5,
+   "picture": 5,
+   "wrong_answers": [],
+   "must": [],
+   "reviewer_fixes": [],
+   "notes": [
+    "Theme proof lists only the ending change, like the case (turning-point sentence not listed there either)."
+   ]
+  },
+  "T-0014": {
+   "verdict": "Pass",
+   "correct": 5,
+   "skill": 5,
+   "words": 5,
+   "picture": 5,
+   "wrong_answers": [],
+   "must": [],
+   "reviewer_fixes": [],
+   "notes": []
+  },
+  "T-0015": {
+   "verdict": "Pass",
+   "correct": 5,
+   "skill": 5,
+   "words": 5,
+   "picture": 4,
+   "wrong_answers": [],
+   "must": [],
+   "reviewer_fixes": [],
+   "notes": [
+    "'face went hot' is carried over from the case (Grade 8), acceptable."
+   ]
+  },
+  "T-0016": {
+   "verdict": "Pass",
+   "correct": 5,
+   "skill": 5,
+   "words": 5,
+   "picture": 4,
+   "wrong_answers": [],
+   "must": [],
+   "reviewer_fixes": [],
+   "notes": [
+    "Picture shows the block tower still standing while the story says it fell; alt is true to the picture. Acceptable."
+   ]
+  },
+  "T-0017": {
+   "verdict": "Pass",
+   "correct": 5,
+   "skill": 5,
+   "words": 5,
+   "picture": 5,
+   "wrong_answers": [],
+   "must": [],
+   "reviewer_fixes": [],
+   "notes": []
+  },
+  "T-0023": {
+   "verdict": "Pass",
+   "correct": 5,
+   "skill": 5,
+   "words": 5,
+   "picture": 5,
+   "wrong_answers": [],
+   "must": [],
+   "reviewer_fixes": [],
+   "notes": []
+  },
+  "T-0024": {
+   "verdict": "Pass",
+   "correct": 5,
+   "skill": 5,
+   "words": 5,
+   "picture": 5,
+   "wrong_answers": [],
+   "must": [],
+   "reviewer_fixes": [],
+   "notes": []
+  },
+  "T-0025": {
+   "verdict": "Pass",
+   "correct": 5,
+   "skill": 5,
+   "words": 5,
+   "picture": 4,
+   "wrong_answers": [],
+   "must": [],
+   "reviewer_fixes": [],
+   "notes": []
+  },
+  "T-0026": {
+   "verdict": "Pass, fixed by reviewer",
+   "correct": 5,
+   "skill": 5,
+   "words": 5,
+   "picture": 4,
+   "wrong_answers": [],
+   "must": [],
+   "reviewer_fixes": [
+    "'How does the teller feel?' (Scared, but making himself think): added 'Which branch had I stepped on last?' to proof; it shows him making himself think, and a boy tapping it would have been marked wrong."
+   ],
+   "notes": []
+  },
+  "T-0027": {
+   "verdict": "Pass",
+   "correct": 5,
+   "skill": 5,
+   "words": 5,
+   "picture": 4,
+   "wrong_answers": [],
+   "must": [],
+   "reviewer_fixes": [],
+   "notes": [
+    "Aharon's 'eleven shots' line also casts doubt but does not prove the listed answer (team left him alone); same as the case."
+   ]
+  },
+  "T-0028": {
+   "verdict": "Pass, fixed by reviewer",
+   "correct": 5,
+   "skill": 5,
+   "words": 5,
+   "picture": 3,
+   "wrong_answers": [],
+   "must": [],
+   "reviewer_fixes": [
+    "Picture kabc-pic-candles (Shabbos candles in silver candlesticks) is wrong for a weeknight power cut with a board game: changed to black-flashlight, alt 'A black flashlight lying on a wooden table.'"
+   ],
+   "notes": []
+  },
+  "T-0029": {
+   "verdict": "Pass, fixed by reviewer",
+   "correct": 5,
+   "skill": 5,
+   "words": 5,
+   "picture": 4,
+   "wrong_answers": [],
+   "must": [],
+   "reviewer_fixes": [
+    "'What feeling does this gap build?': added 'He pushed in front of the shelf.' to proof; it shows the suspense as much as 'dropped his spoon and ran'."
+   ],
+   "notes": [
+    "Gift paper is blue in the story; the box in the picture is dark navy. Alt is true."
+   ]
+  },
+  "T-0030": {
+   "verdict": "Pass, fixed by reviewer",
+   "correct": 5,
+   "skill": 5,
+   "words": 5,
+   "picture": 5,
+   "wrong_answers": [],
+   "must": [],
+   "reviewer_fixes": [
+    "Bold-word answer 'joined together, with no gaps' was vague (what is joined?): changed to 'toes joined by skin' (answer and choice), true to the word box."
+   ],
+   "notes": []
+  },
+  "T-0032": {
+   "verdict": "Pass",
+   "correct": 5,
+   "skill": 5,
+   "words": 5,
+   "picture": 5,
+   "wrong_answers": [],
+   "must": [],
+   "reviewer_fixes": [],
+   "notes": [
+    "Fact checked: snowshoe hares have big furry hind feet that spread their weight on snow."
+   ]
+  },
+  "T-0033": {
+   "verdict": "Pass",
+   "correct": 5,
+   "skill": 5,
+   "words": 5,
+   "picture": 4,
+   "wrong_answers": [],
+   "must": [],
+   "reviewer_fixes": [],
+   "notes": [
+    "Stanza 2 proof lists the sun and rain lines only, like the case; the hint points there."
+   ]
+  },
+  "T-0034": {
+   "verdict": "Pass, fixed by reviewer",
+   "correct": 5,
+   "skill": 5,
+   "words": 5,
+   "picture": 4,
+   "wrong_answers": [],
+   "must": [],
+   "reviewer_fixes": [
+    "'What job do the first two sentences do?': added 'Only a small part of its weight comes from the soil.' to proof; it is part of the explanation, and the case lists every explaining sentence."
+   ],
+   "notes": [
+    "Fact checked: most of a tree's dry mass comes from carbon dioxide in the air."
+   ]
+  },
+  "T-0035": {
+   "verdict": "Pass, fixed by reviewer",
+   "correct": 5,
+   "skill": 5,
+   "words": 5,
+   "picture": 5,
+   "wrong_answers": [],
+   "must": [],
+   "reviewer_fixes": [
+    "Paragraph 2 job: added 'At noon, when the sun was highest, sailors compared the two times.' and 'Each hour of difference meant the ship had gone a set distance east or west.' to proof; both show how the clock solved the problem."
+   ],
+   "notes": [
+    "Small fact nuance for the writer (not a must): an hour of time difference is a set part of the way around the world (15 degrees), not a fixed distance in miles."
+   ]
+  },
+  "T-0037": {
+   "verdict": "Pass",
+   "correct": 5,
+   "skill": 5,
+   "words": 5,
+   "picture": 5,
+   "wrong_answers": [],
+   "must": [],
+   "reviewer_fixes": [],
+   "notes": []
+  },
+  "T-0044": {
+   "verdict": "Pass",
+   "correct": 5,
+   "skill": 5,
+   "words": 5,
+   "picture": 5,
+   "wrong_answers": [],
+   "must": [],
+   "reviewer_fixes": [],
+   "notes": []
+  },
+  "T-0045": {
+   "verdict": "Pass",
+   "correct": 5,
+   "skill": 5,
+   "words": 5,
+   "picture": 5,
+   "wrong_answers": [],
+   "must": [],
+   "reviewer_fixes": [],
+   "notes": [
+    "Idioms all ears / hit the hay are the lesson's point."
+   ]
+  },
+  "T-0046": {
+   "verdict": "Pass",
+   "correct": 5,
+   "skill": 5,
+   "words": 5,
+   "picture": 5,
+   "wrong_answers": [],
+   "must": [],
+   "reviewer_fixes": [],
+   "notes": []
+  },
+  "T-0047": {
+   "verdict": "Pass",
+   "correct": 5,
+   "skill": 5,
+   "words": 5,
+   "picture": 5,
+   "wrong_answers": [],
+   "must": [],
+   "reviewer_fixes": [],
+   "notes": []
+  },
+  "T-0048": {
+   "verdict": "Pass, fixed by reviewer",
+   "correct": 5,
+   "skill": 5,
+   "words": 5,
+   "picture": 5,
+   "wrong_answers": [],
+   "must": [],
+   "reviewer_fixes": [
+    "'Why does the writer say the wind howled, not blew?': added the whispered line 'I want this storm to be over,' to proof; it shows Pinchas was afraid."
+   ],
+   "notes": []
+  },
+  "T-0049": {
+   "verdict": "Pass, fixed by reviewer",
+   "correct": 5,
+   "skill": 5,
+   "words": 5,
+   "picture": 5,
+   "wrong_answers": [],
+   "must": [],
+   "reviewer_fixes": [
+    "'Scratch, scratch, scratch. Why say those sounds again?': added 'At bedtime, he finally closed his notebook on the last page.' to proof; it shows the work was slow."
+   ],
+   "notes": []
+  },
+  "T-0050": {
+   "verdict": "Pass",
+   "correct": 5,
+   "skill": 5,
+   "words": 5,
+   "picture": 5,
+   "wrong_answers": [],
+   "must": [],
+   "reviewer_fixes": [],
+   "notes": [
+    "Allusion true: Shimshon is known for his strength."
+   ]
+  },
+  "T-0052": {
+   "verdict": "Pass, fixed by reviewer",
+   "correct": 5,
+   "skill": 5,
+   "words": 5,
+   "picture": 5,
+   "wrong_answers": [],
+   "must": [],
+   "reviewer_fixes": [
+    "'How did the new boots feel?': added 'He limped back to the house and pulled them off.' to proof; reading on proves it too."
+   ],
+   "notes": []
+  }
+ }
+}

@@ -568,6 +568,54 @@ RDR(Object.assign({ code: 'RDG.RR0035.L07', game: { game: 'word-tower', skill: '
       "hint": "Is the lock safe? What could a patient person do?"
      }
     }
+   ],
+   "more": [
+    {
+     "text": "Three hundred years ago, sailors had a problem that cost many lives. At sea, they could tell how far north or south they were by the sun and the stars. But they could not tell how far east or west they had gone. A ship that guessed wrong could crash on rocks in the dark.\n\nThe answer was a clock. A ship could carry a clock set to the time at its home port. At noon, when the sun was highest, sailors compared the two times. Each hour of difference meant the ship had gone a set distance east or west.\n\nBut a clock at sea has a serious weakness. A ship rocks, gets wet and sails from hot places to cold ones. A clock that ran fast or slow by just a few minutes could put a ship many miles off course.",
+     "pic": "/pics/old-sailing-ship-at-sea.webp",
+     "alt": "An old wooden sailing ship with big cloth sails out on the open sea.",
+     "asks": [
+      {
+       "q": "Paragraph 1 tells the sailors' problem. What job does paragraph 2 do?",
+       "choices": [
+        "It tells how ships crashed on rocks.",
+        "It shows how the problem was solved.",
+        "It shows the weak spot in the plan."
+       ],
+       "answer": "It shows how the problem was solved.",
+       "proof": [
+        "The answer was a clock.",
+        "A ship could carry a clock set to the time at its home port."
+       ],
+       "pickHint": "Paragraph 1 ends in danger. Does paragraph 2 add more danger, or deal with it?",
+       "hint": "Find the sentence that turns from the problem to the answer.",
+       "slot": "p2",
+       "icon": "what",
+       "label": "Paragraph 2:",
+       "kind": "job of a section: the solution (trap: the next paragraph's job)"
+      },
+      {
+       "q": "What job does paragraph 3 do in the article?",
+       "choices": [
+        "It repeats the danger from paragraph 1.",
+        "It tells how sailors used the stars.",
+        "It shows what could make the clock plan fail."
+       ],
+       "answer": "It shows what could make the clock plan fail.",
+       "proof": [
+        "But a clock at sea has a serious weakness.",
+        "A ship rocks, gets wet and sails from hot places to cold ones.",
+        "A clock that ran fast or slow by just a few minutes could put a ship many miles off course."
+       ],
+       "pickHint": "Does paragraph 3 agree with paragraph 2, or turn against it? What could go wrong?",
+       "hint": "Find what is wrong with the clock plan, and what could happen to the ship.",
+       "slot": "p3",
+       "icon": "glass",
+       "label": "Paragraph 3:",
+       "kind": "job of a section: the turn (trap: ruled out by the text)"
+      }
+     ]
+    }
    ]
   },
   {

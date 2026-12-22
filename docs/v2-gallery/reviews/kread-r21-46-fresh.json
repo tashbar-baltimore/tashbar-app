@@ -1,0 +1,509 @@
+{
+ "reviewer": "fresh agent for session_016N866w1UakZ7PjeXrUbgpR (did not build it)",
+ "date": "2026-12-22",
+ "looked": "Read v2/app/k-read/mk.js rows 21-46 and all of kr-unit.js (PIC, FIRST, BAN, MIX, TEACH, WE, warm-ups). Contact sheets of 16 screens at 1366 per lesson (hook, warm-up, Watch me 1-2, Together, 6 Try it, 4 check, Done) and 5 at 390 (warm-up, 2 Try it, a check, Done) from the robot shots, plus r21 at 1366 in full and its 390 we1/we2, an 8-lesson phone sheet, and every card picture used in these lessons side by side (sheets in /tmp/claude-0/s/052892344217/scratchpad/kr/sheets/). Did not hear audio: spoken-line findings come from STAGE.say (stage.js line 154 reads the title aloud). A lesson with a must_fix is FAIL.",
+ "common": [
+  "Pictures read two ways (art): rug = target (r22, r23, r35, r36), tin = can (r35), boat = sailboat (r24), jeep = car/truck (r27, r28), zucchini = cucumber (r31), gum pack (r35), kettle next to teapot (r22, r29), feather (r25). Add a maker check: every card has an 'other names' list and no other name may start with a sound offered in the same question.",
+  "Letter names spoken in sound lessons: the LW title (line 419) and findWord (line 349) say the letter alone; r32 hook, r35 Watch me 'c, a, t'. One fix in the maker covers r21, r26-r28, r30, r31.",
+  "FEW letters (u, l, j, v, y, z): after BAN each has 1-2 pictures, so letterSort repeats the same picture up to 6 times and both Together screens are the same act (r21 robot fail). Give each Watch me its own Together and order pictures.",
+  "Warm-up 'build' uses the lesson's own words, so in r32, r37, r39 the warm-up asks for today's new skill before Watch me. Warm-ups must review the lesson before.",
+  "BAN is applied to FIRST/CLAP/VOW/readPic but not to SENTS, STORY, TEACH or todayPic: hen and bug appear in r35, r41, r42, r45.",
+  "Repetition across lessons: r22-r25 and r29 run the identical six acts in the identical order; r38-r40 are word cards only; r43 recycles five pictures. The HoS bar says no two lessons in a row feel the same.",
+  "Scene places of the 'reads' and 'tooth' worlds are small: placed cards become dots at 390 and word labels are cut at 1366 (r25, r43, r46)."
+ ],
+ "lessons": {
+  "k-read/r21": {
+   "scores": {
+    "correct": 4,
+    "teach": 2,
+    "words": 2,
+    "feel": 2,
+    "fit": 3,
+    "phone": 2
+   },
+   "wrong_answers": [],
+   "must_fix": [
+    "ROBOT FAIL, what goes wrong at 390 we2 (r21-390-007-we1 and r21-390-013-we2): we1 and we2 are the SAME question: 'Find the picture that starts with each letter', u + d tiles, umbrella and duck. v2/app/k-read/kr-unit.js line 421: for FEW letters WE[0] = letterSort and line 428-429 uses WE[0] for every Watch me section; FIRST.u after BAN is only ['umbrella'] (up, under are on BAN), so the only change letterSort can make is the partner letter, and at 390 it drew d twice. The robot sees no new question, stops, and so the 390 'with misses' play never reaches Done (r21-390 shots end at 013-we2). A boy gets the identical screen twice. Fix: we2 (after 'Watch me read a word with ...') must be read() of the lesson's u words (sun, cut, mud), and letterSort must pick a partner letter different from the last screen's.",
+    "v2/app/k-read/kr-unit.js lines 354-356 and 421: for a letter with too few pictures (FEW: u, l, j, v, y, z after BAN) both Together screens and Try it 1, 5 and check 2, 4 are letterSort, and letterSort can only show the one or two key pictures, so he places the letter on the same picture up to 6 times. Fix: give each Watch me its own Together (WE[i], not WE[0] for every section; the 'read a word with' section gets read() of words with the letter) and never repeat a partner letter on the next screen",
+    "Watch me teaches u with ONE picture (r21-1366-003-teach1: u + umbrella, no second picture): line 394-395 adds a second picture only from FIRST.u, which is empty after BAN. Fix: for u, show the sound in words he can see: sun, duck, gum pictures with 'Sun. The middle sound is like umbrella.' (or order two clear initial-u pictures).",
+    "v2/app/k-read/kr-unit.js line 419 (LW title 'Watch me read a word with ' + L) and line 349 (findWord say 'Tap every word that starts with ' + x): these lines are read aloud, so the voice says the letter NAME ('you', 'el', 'jay', 'vee', 'why', 'zee') in a lesson that teaches the SOUND, against the rule at the top of mk.js. Fix: 'Watch me read a word with this letter.' and 'Tap every word that starts like ' + KEY[x] + '.' (r21: 'Watch me read a word with u.' is said 'with you')."
+   ],
+   "should_fix": [
+    "'sum' is a math word a K boy may not know; use 'hug' or 'bun' (word only).",
+    "shapeSort (pure shape copying) comes twice in Try it and twice in the check."
+   ],
+   "verdict": "FAIL"
+  },
+  "k-read/r22": {
+   "scores": {
+    "correct": 3,
+    "teach": 4,
+    "words": 4,
+    "feel": 3,
+    "fit": 4,
+    "phone": 3
+   },
+   "wrong_answers": [],
+   "must_fix": [
+    "v2/app/k-read/kr-unit.js line 38 (PIC.rug -> art/pics/kabc-pic-rug-cut.webp): the round ringed rug reads as a target or dartboard (t), so a boy who names it 'target' puts it on the wrong pile. Fix: order a plain oblong rug with a fringe (or a rug on a floor) and swap the file; until then add 'rug' to BAN (line 135) and drop it from VOW.u (line 238) (r22-1366-009-we9, r22-1366-013, r22-1366-028: the target picture is a right answer for r)."
+   ],
+   "should_fix": [
+    "kettle (k) sits next to teapot (t) as decoys (r22-1366-028): a boy may call the kettle a teapot; drop kettle or never show both letters' piles together.",
+    "Same six-act order as r23, r24, r25, r29 (two, findStart, letterSort, two, hearSort, shapeSort): the letter lessons feel the same day after day; rotate the order or add one new act per letter.",
+    "390: placed picture cards shrink to ~20px in the hutch boxes (r22-390-012)."
+   ],
+   "verdict": "FAIL"
+  },
+  "k-read/r23": {
+   "scores": {
+    "correct": 3,
+    "teach": 4,
+    "words": 4,
+    "feel": 3,
+    "fit": 4,
+    "phone": 4
+   },
+   "wrong_answers": [],
+   "must_fix": [
+    "v2/app/k-read/kr-unit.js line 38 (PIC.rug -> art/pics/kabc-pic-rug-cut.webp): the round ringed rug reads as a target or dartboard (t), so a boy who names it 'target' puts it on the wrong pile. Fix: order a plain oblong rug with a fringe (or a rug on a floor) and swap the file; until then add 'rug' to BAN (line 135) and drop it from VOW.u (line 238) (r23-1366-001-review: the warm-up r pile shows the target picture)."
+   ],
+   "should_fix": [
+    "Same six-act sequence as r22 (see r22)."
+   ],
+   "verdict": "FAIL"
+  },
+  "k-read/r24": {
+   "scores": {
+    "correct": 3,
+    "teach": 4,
+    "words": 4,
+    "feel": 3,
+    "fit": 4,
+    "phone": 4
+   },
+   "wrong_answers": [],
+   "must_fix": [
+    "v2/app/k-read/kr-unit.js line 65 FIRST.b 'boat': kabc-pic-boat is a sailboat; many boys say 'sailboat' (s) and b is the sound being taught; it is one of only three b pictures, so it is in almost every screen (r24-1366-007, 011, 013, 017, 024). Fix: order a rowboat with oars (no sail) or drop boat and add another clear b picture (ball, bed, bus)."
+   ],
+   "should_fix": [
+    "Same six-act sequence as r22."
+   ],
+   "verdict": "FAIL"
+  },
+  "k-read/r25": {
+   "scores": {
+    "correct": 4,
+    "teach": 4,
+    "words": 4,
+    "feel": 3,
+    "fit": 4,
+    "phone": 3
+   },
+   "wrong_answers": [],
+   "must_fix": [],
+   "should_fix": [
+    "feather reads as quill (already in review r1-20) and fork is a thin line at card size (r25-1366-013).",
+    "the 'reads' world places are four small boards high on the shelf: at 390 the placed pictures are dots (r25-390-012) and at 1366 the bins are small; use bigger places for this world.",
+    "Same six-act sequence as r22."
+   ],
+   "verdict": "PASS"
+  },
+  "k-read/r26": {
+   "scores": {
+    "correct": 4,
+    "teach": 3,
+    "words": 2,
+    "feel": 3,
+    "fit": 3,
+    "phone": 4
+   },
+   "wrong_answers": [],
+   "must_fix": [
+    "v2/app/k-read/kr-unit.js line 419 (LW title 'Watch me read a word with ' + L) and line 349 (findWord say 'Tap every word that starts with ' + x): these lines are read aloud, so the voice says the letter NAME ('you', 'el', 'jay', 'vee', 'why', 'zee') in a lesson that teaches the SOUND, against the rule at the top of mk.js. Fix: 'Watch me read a word with this letter.' and 'Tap every word that starts like ' + KEY[x] + '.' (r26-1366-008 'Watch me read a word with l.', r26-1366-025 'Tap every word that starts with l.').",
+    "v2/app/k-read/kr-unit.js lines 354-356 and 421: for a letter with too few pictures (FEW: u, l, j, v, y, z after BAN) both Together screens and Try it 1, 5 and check 2, 4 are letterSort, and letterSort can only show the one or two key pictures, so he places the letter on the same picture up to 6 times. Fix: give each Watch me its own Together (WE[i], not WE[0] for every section; the 'read a word with' section gets read() of words with the letter) and never repeat a partner letter on the next screen (only lock: r26-1366-006, 013, 017 are the same lock picture)."
+   ],
+   "should_fix": [
+    "'lug' is not a word a K boy knows (r26-1366-015, 019); use lip, lid, leg, log, let, lot.",
+    "Only one l picture; order two (leaf, lamp, ladder)."
+   ],
+   "verdict": "FAIL"
+  },
+  "k-read/r27": {
+   "scores": {
+    "correct": 3,
+    "teach": 3,
+    "words": 2,
+    "feel": 3,
+    "fit": 3,
+    "phone": 4
+   },
+   "wrong_answers": [],
+   "must_fix": [
+    "v2/app/k-read/kr-unit.js line 40 / 66 FIRST.j 'jeep': the green jeep reads as 'car' or 'truck' (c/t, both letters he knows); it is the Watch me second picture ('jeep starts the same way', r27-1366-003) and a Together answer (r27-1366-014). Fix: drop jeep (BAN) and order a clear j picture (jelly jar is taken; jacket, juggler, jump rope).",
+    "v2/app/k-read/kr-unit.js line 419 (LW title 'Watch me read a word with ' + L) and line 349 (findWord say 'Tap every word that starts with ' + x): these lines are read aloud, so the voice says the letter NAME ('you', 'el', 'jay', 'vee', 'why', 'zee') in a lesson that teaches the SOUND, against the rule at the top of mk.js. Fix: 'Watch me read a word with this letter.' and 'Tap every word that starts like ' + KEY[x] + '.' (r27-1366-009, r27-1366-026).",
+    "v2/app/k-read/kr-unit.js lines 354-356 and 421: for a letter with too few pictures (FEW: u, l, j, v, y, z after BAN) both Together screens and Try it 1, 5 and check 2, 4 are letterSort, and letterSort can only show the one or two key pictures, so he places the letter on the same picture up to 6 times. Fix: give each Watch me its own Together (WE[i], not WE[0] for every section; the 'read a word with' section gets read() of words with the letter) and never repeat a partner letter on the next screen"
+   ],
+   "should_fix": [
+    "'jab' (to punch) is in the words and on most read screens; replace with jog, jug, jam, jet.",
+    "r28 warm-up also shows the jeep."
+   ],
+   "verdict": "FAIL"
+  },
+  "k-read/r28": {
+   "scores": {
+    "correct": 3,
+    "teach": 3,
+    "words": 2,
+    "feel": 2,
+    "fit": 3,
+    "phone": 4
+   },
+   "wrong_answers": [],
+   "must_fix": [
+    "v2/app/k-read/kr-unit.js line 419 (LW title 'Watch me read a word with ' + L) and line 349 (findWord say 'Tap every word that starts with ' + x): these lines are read aloud, so the voice says the letter NAME ('you', 'el', 'jay', 'vee', 'why', 'zee') in a lesson that teaches the SOUND, against the rule at the top of mk.js. Fix: 'Watch me read a word with this letter.' and 'Tap every word that starts like ' + KEY[x] + '.' (r28-1366-009, r28-1366-026).",
+    "v2/app/k-read/mk.js row 28 words ['van','vet','vat']: 'vat' is not a word a 5-year-old knows, and with only 3 words every read and findWord screen shows the same three (r28-1366-016, 020, 026, 028, 033, 035). Fix: drop vat, add review words from BANK with v taught (van, vet) plus known words, and give Try it a picture act (van, violin).",
+    "Warm-up (letter:j -> hearSort('j')) shows the jeep as the only j picture (r28-1366-001); fixed by removing jeep (see r27)."
+   ],
+   "should_fix": [
+    "violin may be called 'fiddle' or 'guitar'; fine but watch it."
+   ],
+   "verdict": "FAIL"
+  },
+  "k-read/r29": {
+   "scores": {
+    "correct": 4,
+    "teach": 4,
+    "words": 4,
+    "feel": 3,
+    "fit": 4,
+    "phone": 4
+   },
+   "wrong_answers": [],
+   "must_fix": [],
+   "should_fix": [
+    "kettle in the k pile next to w (r29-1366-017): may be called teapot.",
+    "Only window and watch for w besides web; add one more (wagon, worm, wall).",
+    "Same six-act sequence as r22."
+   ],
+   "verdict": "PASS"
+  },
+  "k-read/r30": {
+   "scores": {
+    "correct": 4,
+    "teach": 3,
+    "words": 2,
+    "feel": 3,
+    "fit": 3,
+    "phone": 4
+   },
+   "wrong_answers": [],
+   "must_fix": [
+    "v2/app/k-read/kr-unit.js line 419 (LW title 'Watch me read a word with ' + L) and line 349 (findWord say 'Tap every word that starts with ' + x): these lines are read aloud, so the voice says the letter NAME ('you', 'el', 'jay', 'vee', 'why', 'zee') in a lesson that teaches the SOUND, against the rule at the top of mk.js. Fix: 'Watch me read a word with this letter.' and 'Tap every word that starts like ' + KEY[x] + '.' (r30-1366-009 'with y' is said 'with why'; r30-1366-026).",
+    "v2/app/k-read/kr-unit.js lines 354-356 and 421: for a letter with too few pictures (FEW: u, l, j, v, y, z after BAN) both Together screens and Try it 1, 5 and check 2, 4 are letterSort, and letterSort can only show the one or two key pictures, so he places the letter on the same picture up to 6 times. Fix: give each Watch me its own Together (WE[i], not WE[0] for every section; the 'read a word with' section gets read() of words with the letter) and never repeat a partner letter on the next screen"
+   ],
+   "should_fix": [
+    "'yak' and 'yam' are not K words (r30-1366-016, 020, 026); use yes, yet, yum, yell, yap only if known; better fewer words, more pictures.",
+    "yarn (red ball) may be called 'ball' (b, known): never show it with a b pile."
+   ],
+   "verdict": "FAIL"
+  },
+  "k-read/r31": {
+   "scores": {
+    "correct": 3,
+    "teach": 3,
+    "words": 2,
+    "feel": 3,
+    "fit": 3,
+    "phone": 4
+   },
+   "wrong_answers": [],
+   "must_fix": [
+    "v2/app/k-read/kr-unit.js line 42 / 66 FIRST.z 'zucchini': a 5-year-old calls it cucumber or pickle (c/p); it is the Watch me second picture and the z answer in letterSort (r31-1366-007, 014, 018). Fix: BAN zucchini; order one more clear z picture (zipper and zigzag are already banned).",
+    "v2/app/k-read/kr-unit.js line 419 (LW title 'Watch me read a word with ' + L) and line 349 (findWord say 'Tap every word that starts with ' + x): these lines are read aloud, so the voice says the letter NAME ('you', 'el', 'jay', 'vee', 'why', 'zee') in a lesson that teaches the SOUND, against the rule at the top of mk.js. Fix: 'Watch me read a word with this letter.' and 'Tap every word that starts like ' + KEY[x] + '.' (r31-1366-009, r31-1366-026).",
+    "v2/app/k-read/kr-unit.js lines 354-356 and 421: for a letter with too few pictures (FEW: u, l, j, v, y, z after BAN) both Together screens and Try it 1, 5 and check 2, 4 are letterSort, and letterSort can only show the one or two key pictures, so he places the letter on the same picture up to 6 times. Fix: give each Watch me its own Together (WE[i], not WE[0] for every section; the 'read a word with' section gets read() of words with the letter) and never repeat a partner letter on the next screen"
+   ],
+   "should_fix": [
+    "'zag' and 'zap' are not words he knows on their own (r31-1366-016, 020, 028); use zip, zap only with a picture, or review words."
+   ],
+   "verdict": "FAIL"
+  },
+  "k-read/r32": {
+   "scores": {
+    "correct": 4,
+    "teach": 2,
+    "words": 3,
+    "feel": 2,
+    "fit": 3,
+    "phone": 4
+   },
+   "wrong_answers": [],
+   "must_fix": [
+    "v2/app/k-read/kr-unit.js line 401 (TEACH.blend): Watch me only blends 'fox' (r32-1366-003); qu, half of today's skill ('I can read words with x and qu'), is never taught, but quit and quiz are read and built (r32-1366-008, 016, 020, 022). Fix: a second Watch me for qu: 'q and u stay together. They say kw. kw-i-t, quit.' with a picture.",
+    "v2/app/k-read/mk.js row 32 warm: 'build' runs __KR.build() with THIS lesson's words and tiles, so the warm-up asks him to build box with an x tile before x is taught (r32-1366-001). Fix: warm-up from r31 (e.g. __KR.build('zip')) or a letterSort of z.",
+    "Hook 'Today: x and qu.' is read aloud as letter names before letter names are taught (r33), and Watch me says 'ks.' for x (HOLD.x, line 70), which the voice may spell as 'k s'. Fix: 'Today: two new letters.' and say 'x says ks, like the end of fox' with fox shown."
+   ],
+   "should_fix": [
+    "No picture on any screen after the hook (all word cards); add fox, box, six pictures to the read act."
+   ],
+   "verdict": "FAIL"
+  },
+  "k-read/r33": {
+   "scores": {
+    "correct": 5,
+    "teach": 3,
+    "words": 4,
+    "feel": 3,
+    "fit": 4,
+    "phone": 4
+   },
+   "wrong_answers": [],
+   "must_fix": [],
+   "should_fix": [
+    "Watch me 'This letter is named a.' (line 403): the voice may read lone 'a' as 'uh'; write 'This letter is named ay.' for the voice.",
+    "Only two acts (abcOrder, nameHear) for 14 screens; fine for a names lesson but feels the same."
+   ],
+   "verdict": "PASS"
+  },
+  "k-read/r34": {
+   "scores": {
+    "correct": 5,
+    "teach": 3,
+    "words": 4,
+    "feel": 3,
+    "fit": 4,
+    "phone": 4
+   },
+   "wrong_answers": [],
+   "must_fix": [],
+   "should_fix": [
+    "capSort is 8 of the 14 screens; mix in nameHear with capitals.",
+    "Watch me third step 'A name starts with a big letter' (Eli) is a new idea not practiced here; drop it or practice it."
+   ],
+   "verdict": "PASS"
+  },
+  "k-read/r35": {
+   "scores": {
+    "correct": 2,
+    "teach": 2,
+    "words": 2,
+    "feel": 3,
+    "fit": 4,
+    "phone": 3
+   },
+   "wrong_answers": [],
+   "must_fix": [
+    "v2/app/k-read/kr-unit.js line 52 / 238 VOW.i 'tin': kabc-pic-tin is a tin can; a boy says 'can' (middle a) and puts it on a, which is marked wrong (r35-1366-009, 017). Fix: drop tin from VOW.i; i has only fish left, so order pig, lid or bib pictures, or use only a/o/u/e piles until then.",
+    "v2/app/k-read/kr-unit.js line 38 (PIC.rug -> art/pics/kabc-pic-rug-cut.webp): the round ringed rug reads as a target or dartboard (t), so a boy who names it 'target' puts it on the wrong pile. Fix: order a plain oblong rug with a fringe (or a rug on a floor) and swap the file; until then add 'rug' to BAN (line 135) and drop it from VOW.u (line 238) (r35-1366-007, 009, 017: rug on the u pile).",
+    "v2/app/k-read/kr-unit.js line 405 (TEACH.vowels): Watch me shows pc('bug'), the BAN ladybug (r35-1366-003), and says 'Cat. c, a, t.', which the voice reads as letter names 'see, ay, tee' in a lesson about the vowel SOUND. Fix: use duck or sun for u; say 'Cat. c... a... t. The middle sound is like apple.' with the sounds written for the voice ('k... a... t').",
+    "v2/app/k-read/kr-unit.js line 244 vowSort why: 'pot, fox: the middle sound of octopus' (r35-390-012) is false; the a/o sound is the FIRST sound of apple/octopus. Fix: 'pot, fox: the middle sound is like octopus.'"
+   ],
+   "should_fix": [
+    "gum (a pack of gum) is hard to name (r35-1366-011); prefer duck, sun, bus.",
+    "390: placed pictures are tiny in the hutch boxes (r35-390-012)."
+   ],
+   "verdict": "FAIL"
+  },
+  "k-read/r36": {
+   "scores": {
+    "correct": 3,
+    "teach": 2,
+    "words": 4,
+    "feel": 3,
+    "fit": 4,
+    "phone": 4
+   },
+   "wrong_answers": [],
+   "must_fix": [
+    "v2/app/k-read/kr-unit.js line 406 (TEACH.cvc): Watch me says 'I say each sound.' and then 'Then I say it fast. Sun!' but never says the sounds (r36-1366-003): the one thing the lesson teaches is not modelled. Fix: steps s / u / n with 'sss.', 'The first sound in umbrella.', 'nnn.' then 'sun!' (as TEACH.blend does).",
+    "v2/app/k-read/kr-unit.js line 38 (PIC.rug -> art/pics/kabc-pic-rug-cut.webp): the round ringed rug reads as a target or dartboard (t), so a boy who names it 'target' puts it on the wrong pile. Fix: order a plain oblong rug with a fringe (or a rug on a floor) and swap the file; until then add 'rug' to BAN (line 135) and drop it from VOW.u (line 238) (r36-1366-016: rug picture in readPic)."
+   ],
+   "should_fix": [
+    "Word labels on the plates are small at 1366 (r36-1366-006, 010).",
+    "Watch me is the same 'sun' screen again in r40."
+   ],
+   "verdict": "FAIL"
+  },
+  "k-read/r37": {
+   "scores": {
+    "correct": 5,
+    "teach": 3,
+    "words": 4,
+    "feel": 3,
+    "fit": 4,
+    "phone": 4
+   },
+   "wrong_answers": [],
+   "must_fix": [
+    "v2/app/k-read/mk.js row 37 warm: 'build' builds THIS lesson's 4-sound words (milk etc., r37-1366-001: 4 boxes) before Watch me teaches longer words. Fix: warm-up from r36 (__KR.readPic or build of a 3-letter word)."
+   ],
+   "should_fix": [
+    "count: the four ear cards look the same (1-4 numbers only); half the lesson is this one screen (r37-1366-009, 013, 017, 021, 026, 028, 030).",
+    "Hook shows 'n e s' then 't' alone on a second line at 1366 (r37-1366-000)."
+   ],
+   "verdict": "FAIL"
+  },
+  "k-read/r38": {
+   "scores": {
+    "correct": 3,
+    "teach": 3,
+    "words": 4,
+    "feel": 2,
+    "fit": 4,
+    "phone": 4
+   },
+   "wrong_answers": [],
+   "must_fix": [
+    "v2/app/k-read/mk.js row 38 tiles ['t','h','e','a','i','s','o','I'] with build(): 'is' is built with both 'i' and 'I' tiles on screen, and 'I' and 'a' are one-letter 'builds' (r38-1366-015, 026, 028). Fix: no build of 'I' or 'a'; never put i and I in the same tile set.",
+    "v2/app/k-read/kr-unit.js line 407 (TEACH.heart): Watch me shows only the, a, I; is, to, see are tested but never modelled (r38-1366-003). Fix: show all six (two Watch me screens of three).",
+    "Feel: 14 screens of read() and build() word cards, no picture, no scene act beyond word bins (r38-1366-007 to 028). Fix: add a picture act per heart word (sentPic with 'I see the cat.') so the words are read in use."
+   ],
+   "should_fix": [
+    "read() of the word 'a': the voice may say 'ay'."
+   ],
+   "verdict": "FAIL"
+  },
+  "k-read/r39": {
+   "scores": {
+    "correct": 4,
+    "teach": 2,
+    "words": 4,
+    "feel": 2,
+    "fit": 4,
+    "phone": 4
+   },
+   "wrong_answers": [],
+   "must_fix": [
+    "v2/app/k-read/mk.js row 39 warm: 'build' builds today's heart word 'and' before it is taught (r39-1366-001). Fix: warm-up reviews r38 words (the, see, is).",
+    "v2/app/k-read/kr-unit.js line 407: Watch me shows only and, my, we; go, like, you are tested but never modelled. Fix: show all six.",
+    "Feel: same read/build-only lesson as r38 (r39-1366-007 to 028). Fix as r38."
+   ],
+   "should_fix": [],
+   "verdict": "FAIL"
+  },
+  "k-read/r40": {
+   "scores": {
+    "correct": 5,
+    "teach": 3,
+    "words": 4,
+    "feel": 3,
+    "fit": 4,
+    "phone": 4
+   },
+   "wrong_answers": [],
+   "must_fix": [],
+   "should_fix": [
+    "Watch me is the identical 'sun' screen of r36; model a heart word and a short word together ('cat', 'the').",
+    "Word labels small on the cake stands at 1366 (r40-1366-006, 016)."
+   ],
+   "verdict": "PASS"
+  },
+  "k-read/r41": {
+   "scores": {
+    "correct": 4,
+    "teach": 3,
+    "words": 4,
+    "feel": 3,
+    "fit": 4,
+    "phone": 3
+   },
+   "wrong_answers": [],
+   "must_fix": [
+    "v2/app/k-read/kr-unit.js line 250 SENTS ['The','hen','sat']: sentOrder (show), sentPic and findSent use PIC.hen, the BAN chicken, with no BAN check (lines 254, 258, 351). Fix: filter SENTS pictures through BAN or change the sentence to 'The cat sat.'"
+   ],
+   "should_fix": [
+    "Pictures repeat: cats on 6 of 14 screens; add sentences with other pictures (van, sun, hat).",
+    "390: in 'Make the sentence' two cards can sit in one small place (r41-390-011)."
+   ],
+   "verdict": "FAIL"
+  },
+  "k-read/r42": {
+   "scores": {
+    "correct": 3,
+    "teach": 3,
+    "words": 4,
+    "feel": 2,
+    "fit": 4,
+    "phone": 4
+   },
+   "wrong_answers": [],
+   "must_fix": [
+    "v2/app/k-read/kr-unit.js line 262 NAMEW 'fish': fish is also something you do (the app has a 'fishing' picture); 'Is it a thing, or something you do?' has two right answers (r42-1366-016, 023, r43 warm-up). Fix: remove fish from NAMEW (use bed, hat, cup); also drop kick from ACTW (a kick is a thing too) and use run, sit, hop, dig.",
+    "Feel: nameAct is both Together screens, 4 of 6 Try it and most of the check: the same two bins (cat, jumping boy) with four words, 10+ times (r42-1366-006 to 023). Fix: add an act where he puts a picture of a thing or an action on its word, or builds 'Eli can ___'.",
+    "SENTS hen (see r41) is in this lesson's sentOrder too (r42-1366-014 'the hen sat')."
+   ],
+   "should_fix": [],
+   "verdict": "FAIL"
+  },
+  "k-read/r43": {
+   "scores": {
+    "correct": 4,
+    "teach": 4,
+    "words": 4,
+    "feel": 2,
+    "fit": 4,
+    "phone": 3
+   },
+   "wrong_answers": [],
+   "must_fix": [
+    "v2/app/k-read/kr-unit.js line 268 DIG = sh: shoe, shell; ch: chair, cheese; th: thumb: the same five pictures fill all 14 screens (r43-1366-007 to 028), so after two screens he places them from memory, not by the sound. Fix: add ship (already in PIC, line 53) and order 4 or more clear ones (sheep, shovel, chick, cherries, and a second th start such as three shown as 3 fingers)."
+   ],
+   "should_fix": [
+    "Word labels on the mirror places are cut ('thum', r43-1366-013) at 1366.",
+    "'Put each one there' is vague; say 'Put each picture on its first sound.'"
+   ],
+   "verdict": "FAIL"
+  },
+  "k-read/r44": {
+   "scores": {
+    "correct": 5,
+    "teach": 4,
+    "words": 4,
+    "feel": 3,
+    "fit": 4,
+    "phone": 3
+   },
+   "wrong_answers": [],
+   "must_fix": [],
+   "should_fix": [
+    "The six sentences are not one story (sun, hat, kick, ducks, cat, van); make them follow one another (Eli puts on a hat, goes out, sees ducks).",
+    "Sentence labels on the sleds are small at 1366 and 390 (r44-1366-007, r44-390-012)."
+   ],
+   "verdict": "PASS"
+  },
+  "k-read/r45": {
+   "scores": {
+    "correct": 3,
+    "teach": 4,
+    "words": 4,
+    "feel": 3,
+    "fit": 4,
+    "phone": 3
+   },
+   "wrong_answers": [],
+   "must_fix": [
+    "v2/app/k-read/mk.js row 45 story ['He sees a bug.','bug'] and ['A hen sees the jar.','hen'], ['The hen has eggs.','eggs']: the hook, Watch me and cards show PIC.bug (ladybug) and PIC.hen (chicken), both on BAN (r45-1366-000, 011, 021); storyPic, findSent and the Watch me never check BAN. Fix: either change the story (an ant, a duck) or write a one-line BAN exception in kr-unit.js for sentence tasks where the sentence names the thing, so the choice is on record."
+   ],
+   "should_fix": [
+    "4-word 'Make the sentence' on the barn uses four narrow places (r45-1366-019)."
+   ],
+   "verdict": "FAIL"
+  },
+  "k-read/r46": {
+   "scores": {
+    "correct": 5,
+    "teach": 4,
+    "words": 4,
+    "feel": 3,
+    "fit": 4,
+    "phone": 3
+   },
+   "wrong_answers": [],
+   "must_fix": [],
+   "should_fix": [
+    "4-word 'Make the sentence' on the 'reads' world squeezes into four tiny boxes high on the shelf (r46-1366-013); use a bigger band for 4 places.",
+    "Placed pictures on the shelf boards are dots at 390 (r46-390-012)."
+   ],
+   "verdict": "PASS"
+  }
+ }
+}

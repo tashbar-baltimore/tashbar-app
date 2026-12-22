@@ -534,6 +534,61 @@ RDR(Object.assign({ code: 'RDG.RR0032.L04', game: { game: 'word-tower', skill: '
       "hint": "Which part of the foot changes shape as the duck paddles?"
      }
     }
+   ],
+   "more": [
+    {
+     "text": "In the far north, the snow is deep and soft, and most animals sink when they run. A snowshoe hare has very big back feet covered with thick fur. When the hare hops, its wide feet spread out on top of the snow, like snowshoes. The fur also keeps its feet warm. A snowshoe hare can race across deep snow and hardly sink at all.",
+     "pic": "/pics/snowshoe-hare-winter.webp",
+     "alt": "A snowshoe hare sitting outside in winter.",
+     "asks": [
+      {
+       "q": "How is this paragraph built?",
+       "choices": [
+        "Problem and solution: deep snow, and the hare's feet",
+        "Time order: a hare's day in the snow from morning to night",
+        "Compare: a hare's feet and a snowshoe"
+       ],
+       "answer": "Problem and solution: deep snow, and the hare's feet",
+       "proof": [
+        [
+         "In the far north, the snow is deep and soft, and most animals sink when they run."
+        ],
+        [
+         "A snowshoe hare has very big back feet covered with thick fur.",
+         "its wide feet spread out on top of the snow, like snowshoes.",
+         "A snowshoe hare can race across deep snow and hardly sink at all."
+        ]
+       ],
+       "pickHint": "Something is hard here. What is it, and what helps?",
+       "hint": "First find what is hard about deep snow. Then find what the hare has for it.",
+       "partNote": "Yes, that is the problem. Now find the fix.",
+       "slot": "plan",
+       "icon": "where",
+       "label": "Plan:",
+       "kind": "structure: problem and solution",
+       "proofAll": true
+      },
+      {
+       "q": "What is the solution, in the hare's body?",
+       "choices": [
+        "Long ears that hear danger coming",
+        "Short legs that stay low on the snow",
+        "Big, furry back feet that spread out"
+       ],
+       "answer": "Big, furry back feet that spread out",
+       "proof": [
+        "When the hare hops, its wide feet spread out on top of the snow, like snowshoes.",
+        "A snowshoe hare has very big back feet covered with thick fur."
+       ],
+       "pickHint": "Which part of the body does the work?",
+       "hint": "Which part of the hare spreads out on the snow?",
+       "slot": "fix",
+       "icon": "what",
+       "label": "Fix:",
+       "kind": "solution detail"
+      }
+     ]
+    }
    ]
   },
   {
