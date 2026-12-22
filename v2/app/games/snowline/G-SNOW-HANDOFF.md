@@ -32,3 +32,16 @@
 - **Praise:** a right gate passes `{ what }` to the shared praise ("You found the sound!", "You got the spelling!").
 - **Bank:** `ws-bank.js` was stale on the shared build (Word Study units changed); remade. g7-words ws10's pile "compare, next or very" reads "small word" on a gate (was "compare/next/very", the test failed it 10 times).
 - Checks: `snowline.js` bank 0 fails; full play (23 gates 1366, 5 gates 390) ok before the pace change; `half.js` EXIT 0.
+
+## 2026-12-22 evening: GAME LOOP FIRST (session_015qUdti3RWUCMB5UbNoYZAh took the seat over at 18:55 UTC, quiet since 15:07; lock `claude/claim-g-snow-2`, work branch `claude/eloquent-darwin-7cjtp1`, merged into `claude/v2-all`)
+Meir 11:58 ET: "a real normal racing game, not a quiz with effects". **Before** (v2-all 1d1e5f9 and earlier): the gates rose, he tapped one (or pressed 1-3) and the slope steered him through it. **Now he skis it:**
+- Hold Left / Right (A / D, or a held side of the slope on touch) steers, between gates and across the gate line; the line is limited to the outer poles.
+- Space / Up / W, or the gold **Go!** (bottom right, only while gates wait and he has not pushed on) pushes on. A boy still reading glides to a stop 8 m before the gates and they wait (no clock).
+- **The gate his skis cross is his answer** (`world.js` `opt.free`, `onCross(lane, clipped)`): the judge decides, as before. Off the board's middle he clips a pole: a wobble and less speed ("Close one!"), never the answer. Near the line, still carving across, he slows so he reaches the gate he steers to.
+- Skill = advantage: a right answer pushed on within 3.5 s of reading (`it.goAt`) gives the zoom and a trick; a miss the snowbank tumble (unchanged).
+- A tap on a board, or 1-3, steers his line there and pushes on (keyboard and touch access); still decided at the line.
+- Phone: while he steers the camera follows him 70% (was fixed at the middle), so he and all three boards stay in view.
+- `world.js` is shared with Cedar Peak: all of this is behind `opt.free`; Cedar Peak is unchanged until its owner (G-SKI) adds `free: true` to its `createWorld` call and the same input block (game.js "input" section here).
+Checks: `node docs/v2-all/program/run-test.js $PWD/v2/tests/snowline.js` (new: arrow-key steering at gate 1, every push must cross the gate it steered to); `v2/tests/cedar-peak.js`.
+Fresh review rev1 (`docs/v2-gallery/reviews/snowline-loop-rev1.json`): 0 MUST; SHOULDs done (gate on his line grows, no aim while paused, phone hint at top 186 px). Cedar Peak switched on (`free: true`, same input block, hint, `goAt`): cedar-peak 0 fails.
+Next: (1) SHOULD: random start x before the gates; check the send-back card's way off (reviewer's script stuck, likely its own click order); (2) a real Chromebook FPS; (3) person look at both sizes.

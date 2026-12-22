@@ -92,7 +92,7 @@ GRU({
     P('Which time is written right?', '<p class="spsent">It is <b>five thirty</b>.</p>', ['530', '5:30', '5;30'], 1, 'The hour, a colon, the minutes: <b>5:30</b>.'),
     P('Which word is the action verb?', sh('Eli climbed the fence.'), ['climbed', 'Eli', 'fence'], 0, '<b>Climbed</b> tells what Eli did.'),
     P('Which one is written right?', '', ['Zeidy said, “Pita is muddy!”', 'Zeidy said “Pita is muddy!”', 'Zeidy said, “pita is muddy!”'], 0, 'A comma, a capital, and the ! inside: <b>Zeidy said, “Pita is muddy!”</b>'),
-    P('Where does the mark go? (two boys)', sh('the boys boots'), ['boy\'s', 'boys\'', 'no mark'], 1, 'Two boys: <b>boys\'</b>.')
+    P('Where does the apostrophe go? (two boys)', sh('the boys boots'), ['boy\'s', 'boys\'', 'no apostrophe'], 1, 'Two boys: <b>boys\'</b>.')
   ],
   check: [
     P(FIT, sh('Pita ___ in the mud.'), ['sit', 'sitting', 'sits'], 2, 'One donkey: <b>Pita sits</b>.'),

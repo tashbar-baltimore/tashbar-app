@@ -116,7 +116,7 @@ function mount(host, o) {
     const wd = host.clientWidth || innerWidth, H0 = host.clientHeight || innerHeight;
     const card = document.querySelector('#card'), cr = card && card.getBoundingClientRect(), phone = wd <= 760;
     let fx0 = 0, fx1 = wd, fy0 = 0, fy1 = H0;
-    if (cr && cr.width) { if (phone) fy1 = Math.max(H0 * 0.3, cr.top - 4); else fx1 = Math.max(wd * 0.4, cr.left - 8); }
+    if (cr && cr.width) { if (phone) fy1 = Math.max(150, cr.top - 4); else fx1 = Math.max(wd * 0.4, cr.left - 8); }
     /* a phone: the world is drawn only in the strip above the card (a wide view, so the whole reef shows) */
     const ht = phone ? Math.round(fy1) : H0; w.canvas.style.height = tags.style.height = ht + 'px'; tags.style.bottom = 'auto'; renderer.setSize(wd, ht, false); camera.aspect = wd / ht;
     if (phone) fy1 = ht;
@@ -129,6 +129,7 @@ function mount(host, o) {
     sayEl.style.left = V.cx + 'px'; timeEl.style.left = (fx1 - 12) + 'px';
   }
   resize(); window.addEventListener('resize', resize);
+  const cardEl = document.querySelector('#card'), RO = window.ResizeObserver && cardEl ? new ResizeObserver(() => resize()) : null; if (RO) RO.observe(cardEl);   /* review 1 MUST 1 */
   /* the state of the boat and the sea */
   const st = { s: 0, x: 0, vx: 0, v: 0, t: 0, boost: 0, kick: 0, lean: 0, base: 8.5, wave: 0, hits: 0, streak: 0, lit: 0, turnS: o.two ? 14 : -999, passedT: false, home: false, homeT: 0, lightning: 0 };
   const G = { s: STRETCH, kind: 'tap', state: 'none', lanes: [-SPAN, 0, SPAN], labels: null, safe: 1, out: [false, false, false], bumps: 0, final: false, done: false };
@@ -137,7 +138,7 @@ function mount(host, o) {
   function lay(from) {
     rk = []; const fin = G.final, big = fin ? 1.3 : 1;
     const nFree = fin ? 6 : 3 + Math.floor(r() * 3);
-    for (let i = 0; i < nFree; i++) { const s = from + 14 + (i + r() * 0.6) * (G.s - HOLD - 10 - from - 14) / nFree; rk.push({ s, x: (r() * 2 - 1) * (EDGE - 1.6), sc: (0.8 + r() * 0.4) * big }); }
+    for (let i = 0; i < nFree; i++) { const s = from + (from < 1 ? 24 : 14) + (i + r() * 0.6) * (G.s - HOLD - 10 - from - 14) / nFree; rk.push({ s, x: (r() * 2 - 1) * (EDGE - 1.6), sc: (0.8 + r() * 0.4) * big }); }
     [-1, 1].forEach((sg) => { rk.push({ s: G.s, x: sg * SPAN * 0.5, sc: 0.95 * big, reef: 1 }); rk.push({ s: G.s, x: sg * SPAN * 1.5, sc: 0.95 * big, reef: 1 }); rk.push({ s: G.s + 0.6, x: sg * (SPAN * 1.5 + 2.2), sc: 1.1, reef: 1 }); rk.push({ s: G.s - 0.4, x: sg * (SPAN * 1.5 + 4.4), sc: 1.2, reef: 1 }); });
     rk.forEach((k, i) => w.rocks.place(i, k.x, -0.25, -k.s, r() * 6, k.sc)); for (let i = rk.length; i < 60; i++) w.rocks.place(i, 0, -50, 0, 0, 0.001);
     G.hidden = [];   /* the rocks under the dark gaps, shown once the safe one is lit */
@@ -156,7 +157,12 @@ function mount(host, o) {
   function bump(back) { st.hits++; st.kick = calm() ? 0 : 1; st.v = -3; st.s = Math.min(st.s, G.s - (back || 4)); splash(st.x, -st.s - 1.5, 26, 0xffffff); gullFlap(); if (o.onRock) o.onRock(); }
   let gflap = 0; function gullFlap() { gflap = 1.2; }
   /* the sea's API for the page */
-  function go() { if (G.state === 'hold' || G.state === 'open') { if (G.kind === 'pick' && G.labels) { G.going = true; if (G.state === 'hold') say('Through the gap!', true, 900); } else if (G.state !== 'clear') say(G.kind === 'pick' ? 'Read it first.' : 'Tap the answer in the message.', false, 1400); } }
+  /* Go: she sails into the gap he is in now, and only that one (review 1 MUST 2: the wind never chooses for him) */
+  function go() { if (G.state !== 'open') return;
+    if (!(G.kind === 'pick' && G.labels)) { say(G.kind === 'pick' ? 'Read it first.' : 'Tap the answer in the message.', false, 1400); return; }
+    const l = lane(); if (!l.inGap) { say('Steer into a gap first.', false, 1400); return; }
+    if (G.out[l.j]) { say('That lantern is out. Pick another.', false, 1400); return; }
+    G.going = true; G.goLane = l.j; say('Through the gap!', true, 900); }
   const api = {
     /* a new message: its reef ahead. kind 'pick' (three lantern answers; labels may come later: clue step) or 'tap' (answer in the message) */
     gate(kind, labels, final) {
@@ -202,23 +208,24 @@ function mount(host, o) {
     /* steering: held keys, a held side, or the test robot (steers like a boy toward a lane) */
     let steer = held.R - held.L || side;
     if (robot) { const tj = robot.lane != null ? robot.lane : G.state === 'clear' ? G.safe : null; if (tj != null) { const tx = G.lanes[tj]; steer = Math.abs(tx - st.x) > 0.25 ? Math.sign(tx - st.x) : 0; } else steer = 0;
-      if (robot.go && G.state === 'open' && G.kind === 'pick' && G.labels && Math.abs(G.lanes[robot.lane] - st.x) < 0.4) G.going = true; }
+      if (robot.go && G.state === 'open' && !G.going && G.kind === 'pick' && G.labels && Math.abs(G.lanes[robot.lane] - st.x) < 0.4) go(); }
     st.vx += (steer * 7.5 - st.vx) * Math.min(1, dt * 8);
     const fin = G.final, wind = (fin ? 2.2 : 1.2) * Math.sin(st.s * 0.06 + 1.7) + (fin ? 0.6 * Math.sin(st.t * 2.1) : 0);
-    const calmWater = G.state === 'open' && st.s > G.s - HOLD - 3;   /* calm water by the reef: the gap he steered into holds while he reads */
-    const assist = G.state === 'clear' && G.bumps >= 2 ? (G.lanes[G.safe] - st.x) * 2.2 : 0;   /* after two bumps the beam's current carries her into the safe gap */
+    const calmWater = G.state === 'open' && (G.going || st.s > G.s - HOLD - 3);   /* calm water by the reef: the gap he steered into holds while he reads */
+    const assist = G.state === 'clear' && G.bumps >= 2 ? (G.lanes[G.safe] - st.x) * 2.2 : G.state === 'open' && G.going && !steer ? (G.lanes[G.goLane] - st.x) * 1.5 : 0;   /* after Go she holds the gap he chose */   /* after two bumps the beam's current carries her into the safe gap */
     st.x = clamp(st.x + (st.vx + (calmWater ? 0 : steer ? wind : wind * 0.6) + assist) * dt, -EDGE, EDGE);
     if (Math.abs(st.x) >= EDGE - 0.01 && Math.random() < dt * 3) splash(st.x + Math.sign(st.x), -st.s, 8, 0xffffff);
     /* speed: she sails at her base speed, faster with a boost; she always stops before the reef until he has answered */
     let target = st.base * (st.boost > 0 ? 1.55 : 1) * (held.U && G.state !== 'open' ? 1.15 : 1);
     const hold = G.s - HOLD, waiting = G.state === 'open' && !G.going;
     if (waiting) { const left = hold - st.s; target = Math.min(target, Math.sqrt(Math.max(0, 2 * 7 * left))); if (left < 0.4) { target = 0; if (G.state === 'open') G.idle = (G.idle || 0) + dt; } }
+    if (G.state === 'open' && G.going && steer && Math.abs(st.x - G.lanes[G.goLane]) > GAPH) G.going = false;   /* he steered away: he chooses again */
     if (G.state === 'open' && G.going) target = Math.max(6, Math.min(target, st.base));
     if (G.state === 'judge') target = 0;
     st.v += (target - st.v) * Math.min(1, dt * (target < st.v ? 3.2 : st.boost > 0 ? 3 : 1.6)); st.boost -= dt; st.kick = Math.max(0, st.kick - dt * 2); st.wave = Math.max(0, st.wave - dt * 1.5);
     if (waiting) st.s = Math.min(st.s + st.v * dt, hold); else st.s += st.v * dt;
     /* free rocks: a harmless bump */
-    for (const k of rk) if (!k.reef && !k.hit && Math.abs(k.s - st.s) < 1.2 && Math.abs(k.x - st.x) < 1.5 * k.sc) { k.hit = 1; st.hits++; st.v *= 0.35; st.kick = calm() ? 0 : 1; splash(st.x, -st.s - 1, 22, 0xffffff); gullFlap(); if (o.onRock) o.onRock(); say(st.hits === 1 ? 'Bump! Steer around the rocks.' : 'Bump!', false, 1200); }
+    for (const k of rk) if (!k.reef && !k.hit && Math.abs(k.s - st.s) < 1.2 && Math.abs(k.x - st.x) < 1.15 * k.sc) { k.hit = 1; st.hits++; st.v *= 0.35; st.kick = calm() ? 0 : 1; splash(st.x, -st.s - 1, 22, 0xffffff); gullFlap(); if (o.onRock) o.onRock(); say(st.hits === 1 ? 'Bump! Steer around the rocks.' : 'Bump!', false, 1200); }
     /* the reef */
     if (st.s >= G.s - 1.6 && G.state !== 'passed' && G.state !== 'home' && !(G.state === 'none')) {
       const l = lane();
@@ -274,7 +281,7 @@ function mount(host, o) {
     requestAnimationFrame(frame);
   }
   function finish() {
-    if (done) return; done = true; LB.clear(); document.removeEventListener('keydown', kd); document.removeEventListener('keyup', ku); window.removeEventListener('resize', resize); window.removeEventListener('blur', blur); document.removeEventListener('visibilitychange', blur);
+    if (done) return; done = true; LB.clear(); if (RO) RO.disconnect(); document.removeEventListener('keydown', kd); document.removeEventListener('keyup', ku); window.removeEventListener('resize', resize); window.removeEventListener('blur', blur); document.removeEventListener('visibilitychange', blur);
     w.plank.visible = w.shimon.visible = false; F.clear(); if (d.parentNode) d.remove();
   }
   api.resize = resize;

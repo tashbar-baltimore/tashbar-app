@@ -281,11 +281,11 @@ RDR(Object.assign({ code: 'RDG.RR0010.L03', game: { game: 'word-tower', skill: '
    "ask": {
     "q": "What is Pickle looking for?",
     "choices": [
-     "His home in the pond",
+     "The water he came from",
      "More apple to eat",
      "A place to hide from Hop"
     ],
-    "answer": "His home in the pond",
+    "answer": "The water he came from",
     "proof": [
      "His little nose pointed right at the pond.",
      "He wants to go home,"

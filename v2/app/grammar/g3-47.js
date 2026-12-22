@@ -83,7 +83,7 @@ GRU({
       P(MAY, S('<b>___ Shaul kicks hard, the ball will go over.</b>'), ['If', 'Because', 'When'], 0, 'It tells maybe: <b>If</b>.', { to: 'If Shaul kicks hard, the ball will go over.' }),
       T('Everyone laughed when the ball flew over again.', ['when'], TW('the time'), '<b>When</b> tells the time.')
     ] },
-  oops: { who: 'Chaim', say: 'Chaim wrote this. What went wrong?', wrote: 'Chaim wrote <b>Dov yawned if the game was long.</b>',
+  oops: { who: 'Chaim', say: 'Chaim wrote this. What went wrong?', wrote: '<b>Dov yawned if the game was long.</b>',
     opts: ['It tells why, so it needs because.', 'Game needs a capital.', 'It needs a question mark.'], right: 0,
     why: 'Why did Dov yawn? <b>Dov yawned because the game was long.</b>', pay: 'Because!',
     fix: P('Fix it. Which one tells why?', '', ['Dov yawned because the game was long.', 'Dov yawned if the game was long.', 'Dov yawned, or the game was long.'], 0, '<b>Dov yawned because the game was long.</b>') },

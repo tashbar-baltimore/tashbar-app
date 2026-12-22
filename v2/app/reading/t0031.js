@@ -672,7 +672,7 @@ RDR(Object.assign({ code: 'RDG.RR0031.L03', game: { game: 'word-tower', skill: '
   },
   {
    "from": "T-0017",
-   "text": "Before the siyum, Shlomo and Boruch set up the tables. Shlomo wanted to push them together fast. Boruch took out a tape measure. “Let’s measure first,” he said. Shlomo rolled his eyes, but he held the tape. The tables were too short for the cloth! They found one more table just in time.",
+   "text": "Before the siyum, Shlomo and Boruch set up the tables. Shlomo wanted to push them together fast. Boruch took out a tape. “Let’s measure first,” he said. Shlomo rolled his eyes, but he held the tape. The tables were too short for the cloth! They found one more table just in time.",
    "pic": "/pics/core-math-meas0402-today.webp",
    "alt": "In a beis medrash, two boys stretch a measuring tape along a long table while friends watch.",
    "ask": {

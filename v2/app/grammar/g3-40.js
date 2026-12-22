@@ -79,7 +79,7 @@ GRU({
       P(FIT, S('<b>Now Dov and I ___ happy.</b>'), ['are', 'am', 'was'], 0, 'Two boys, now: <b>are</b>.', { to: '4. Now Dov and I are happy.' }),
       T('Hop jumped out. He was the real bunny!', ['was'], TL, '<b>Was</b> links Hop to the real bunny.')
     ] },
-  oops: { who: 'Chaim', say: 'Chaim wrote about Robo-Hop. What went wrong?', wrote: 'Chaim wrote <b>The ears is brown.</b>',
+  oops: { who: 'Chaim', say: 'Chaim wrote about Robo-Hop. What went wrong?', wrote: '<b>The ears is brown.</b>',
     opts: ['Ears is more than one: are.', 'It needs am.', 'Brown should have a capital.'], right: 0,
     why: 'More than one ear: <b>The ears are brown.</b>', pay: 'Are!',
     fix: P('Fix it. Which one is right?', S('The ears is brown.'), ['The ears are brown.', 'The ears am brown.', 'The ears was brown.'], 0, 'More than one, now: <b>are</b>.') },

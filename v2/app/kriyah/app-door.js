@@ -43,7 +43,12 @@ async function startPage(){ BID = null; K = null; RUN = null;
     JOIN = newJoin(); return joinStep(); }
   if(!Gate) return boysPage();
   app.innerHTML = '';
-  Gate.readers({boys: boys.map(b=>({id:b.id, name:b.name, rank:b.summary&&b.summary.rank, land:b.summary&&b.summary.land, shield:b.summary&&b.summary.shield})),
+  // HOS-1222-5 ("Who is reading today? shows the same name many times"): each name once (the one chosen last, else the one furthest
+  // along); the last one chosen comes first (the gold plaque). Every boy is still on the grown-ups' list.
+  const last = localStorage.getItem('kriah:last'), nm = b => String(b.name||'').trim().toLowerCase(), far = b => (b.summary&&b.summary.lessons)||0, one = {};
+  boys.forEach(b => { const k = nm(b), o = one[k]; if(!o || (o.id!==last && (b.id===last || far(b) > far(o)))) one[k] = b; });
+  const shown = Object.values(one).sort((a,b) => (b.id===last) - (a.id===last) || a.name.localeCompare(b.name));
+  Gate.readers({boys: shown.map(b=>({id:b.id, name:b.name, rank:b.summary&&b.summary.rank, land:b.summary&&b.summary.land, shield:b.summary&&b.summary.shield})),
     pick: id => { picked = true; openBoy(boys.find(b=>b.id===id)).catch(fail); },
     add: () => { JOIN = newJoin(true); joinStep(); },
     grownups: () => boysPage().catch(fail)}); }

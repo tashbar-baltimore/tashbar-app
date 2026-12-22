@@ -69,7 +69,7 @@ GRU({
   big: { label: 'What happened at the party?', pic: '/pics/g1-barn-p7.webp', alt: 'Shmuli gently pets a soft baby goat while Eli claps his hands and the mother goat smiles',
     lines: ['<b>Shmuli\'s party list</b> tells who, but not what happened!', 'Give each one a predicate.'],
     steps: [
-      So('First, sort Shmuli\'s parts.', MS, [['the baby goat', 0], ['was so soft', 1], ['Eli', 0], ['clapped his hands', 1]], 'What happened: <b>was so soft, clapped his hands</b>.', { pay: 'All four!' }),
+      So('First, sort the parts of Shmuli\'s story.', MS, [['the baby goat', 0], ['was so soft', 1], ['Eli', 0], ['clapped his hands', 1]], 'What happened: <b>was so soft, clapped his hands</b>.', { pay: 'All four!' }),
       B('Shmuli petted the baby goat.', 'What did Shmuli do? Build it.', 'What did he do? <b>petted the baby goat</b>.', ['lantern'], { from: 'Shmuli ___.', to: 'Shmuli petted the baby goat.', show: sh('Shmuli ___. (pet the baby goat)') }),
       B('The baby goat was so soft.', 'What was the baby goat? Build it.', 'What was she? <b>was so soft</b>.', ['ran'], { from: 'The baby goat ___.', to: 'The baby goat was so soft.', show: sh('The baby goat ___. (so soft)') }),
       B('The mother goat will rest.', 'Use will. Build it.', 'Will helps rest: <b>The mother goat will rest.</b>', ['can'], { from: 'The mother goat ___.', to: 'The mother goat will rest.', show: sh('The mother goat ___. (will, rest)') }),

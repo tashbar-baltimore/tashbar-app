@@ -21,12 +21,19 @@ var CH = [
   'Now the cake is tall, with sweet white cream on top. Shmuli smiles. It is a gift for Zeidy!',
   'Hop smells the cake. He wants a taste. Hop jumps up, high in the air!',
   'Hop lands on the cake. The stand tips over. Now the cake is flat as a plate!',
-  'Shmuli throws up his hands. Oh no! The gift is a mess. But Abba just laughs.',
+  'Shmuli holds his head. Oh no! The gift is a mess. But Abba just laughs.',
   'Then the door opens. It is Zeidy! He sees the flat cake.',
   'Zeidy takes a big bite. “It is the best cake. You made it for me!”'
 ];
+/* RD3-FIX 2026-12-22 (REV-RD3 review: the check re-asked The Flat Cake): the check is on a NEW story, The Torn Bag, told on the
+   library picture g2-flour-bag-torn (flour spills off the counter; one boy stamps his foot, the other runs for the broom). */
+var NS = { title: 'The Torn Bag', pic: '/pics/g2-flour-bag-torn.webp',
+  alt: 'Flour spills off the kitchen counter onto the floor; one boy stamps his foot with a frown while the other runs to get the broom',
+  text: 'Moshe wants to bake a cake for Shabbos, so he pulls a bag of flour off the shelf. The bag is old, so it tears. Flour spills on the counter and on the floor! Moshe stamps his foot because he is upset. Yanky runs to get the broom. He wants to help clean up.' };
 RDU({
+  checkStory: NS,
   pages: CH, pics: ['/pics/g1-cake-p1.webp','/pics/g1-cake-p2.webp','/pics/g1-cake-p3.webp','/pics/g1-cake-p4.webp','/pics/g1-cake-p5.webp','/pics/g1-cake-p6.webp','/pics/g1-cake-p7.webp','/pics/g1-cake-p8.webp'],
+  alts: ['Shmuli and Abba pour flour and eggs into a big blue-patterned mixing bowl in the bakery, with Hop peeking out of a flour sack', 'Shmuli stirs the batter hard with a wooden spoon while Abba slides a cake pan into the brick oven and Hop sniffs the air from a stool', 'Shmuli rests his chin on his hands and imagines Zeidy smiling in a thought bubble, as he looks at a tall frosted cake on a stand with Hop\'s tail peeking out behind it', 'Hop leaps through the air toward the cake as Shmuli and Abba look on, startled', 'Shmuli and Hop stare in shock at the flat cake splattered on the table, with the empty cake stand tipped over beside it', 'Shmuli throws up his arms in dismay at the flat cake while Abba laughs behind his hand and Hop peeks out from under the tablecloth', 'Zeidy opens the bakery door with his arms wide and a big smile as Shmuli and Abba look on, with the flat cake on the table and Hop peeking from behind Abba', 'Zeidy holds up a plate with a piece of the flat cake while he, Shmuli and Abba laugh, with Hop sitting in a flour sack'],
   id: 'rd-r3-2', code: 'RDG.L03.02', game: { game: 'word-tower', skill: 'RDG.L03.02' }, shufPicks: true,
   grower: { label: 'Story shelf', slots: 40 },
   skill: 'I can tell why something happens in a story.',
@@ -68,7 +75,7 @@ RDU({
   ],
   L2: [
     P('Why does Hop jump up?', CH[3], ['He wants a taste.', 'He is afraid of the oven.', 'Abba calls him.'], 0, 'It says: <b>He wants a taste.</b>'),
-    P('Why does Shmuli throw up his hands?', CH[5], ['The gift is a mess.', 'He wants a hug.', 'He sees Zeidy.'], 0, 'It says: <b>The gift is a mess.</b>'),
+    P('Why does Shmuli hold his head?', CH[5], ['The gift is a mess.', 'He wants a hug.', 'He sees Zeidy.'], 0, 'It says: <b>The gift is a mess.</b>'),
     P('Why will Zeidy be glad?', CH[2], ['The cake is a gift for him.', 'He likes to bake cakes at home.', 'Hop is his pet.'], 0, 'It says: <b>It is a gift for Zeidy!</b>'),
     W(RT, 'Shmuli stirs and stirs. Abba puts the pan in the hot oven. The cake must bake a long time. Why does the pan go in the oven?', ['Dovid', 'So the cake can bake. It must bake a long time.'], ['Chaim', 'So the cake gets flat. Hop likes it flat.'], 0, 'It says: <b>The cake must bake</b> a long time.', { c: ['Yehuda', 'So Hop can not reach it. Hop jumps high.'], pay: 'Dovid got it!' }),
     P('Why is it the best cake for Zeidy?', CH[7], ['Shmuli made it for him.', 'It is so tall.', 'Hop gave it to him.'], 0, 'Zeidy says: <b>You made it for me!</b>'),
@@ -76,7 +83,7 @@ RDU({
   ],
   L3: [
     P(WS + ' Hop jumps?', '', ['He wants a taste.', 'Hop jumps up, high in the air!', 'Shmuli smiles.'], 0, '<b>He wants a taste.</b> That is the reason.'),
-    P(WS + ' the cake is flat?', '', ['Hop lands on the cake.', 'Now the cake is flat as a plate!', 'Shmuli throws up his hands.'], 0, '<b>Hop lands on the cake.</b> That made it flat.'),
+    P(WS + ' the cake is flat?', '', ['Hop lands on the cake.', 'Now the cake is flat as a plate!', 'Shmuli holds his head.'], 0, '<b>Hop lands on the cake.</b> That made it flat.'),
     P(WS + ' Shmuli bakes it?', '', ['It is a gift for Zeidy!', 'Shmuli stirs and stirs.', 'Hop sits in a sack of flour.'], 0, '<b>It is a gift for Zeidy!</b>'),
     P(WS + ' they use the oven?', '', ['The cake must bake a long time.', 'Shmuli smiles.', 'Then the door opens.'], 0, '<b>The cake must bake a long time.</b>'),
     P(WS + ' Zeidy loves it?', '', ['You made it for me!', 'Then the door opens.', 'Zeidy takes a big bite.'], 0, 'Zeidy says: <b>You made it for me!</b>'),
@@ -103,18 +110,19 @@ RDU({
     P('How does the cake look at the end?', CH[4], ['flat as a plate', 'tall and white', 'cut in half'], 0, 'It says: <b>flat as a plate</b>!')
   ],
   check: [
+    P('Why does Moshe pull down the flour?', NS.text, ['He wants to bake a cake.', 'He wants to play with it.', 'Yanky asks him to.'], 0, 'It says: <b>Moshe wants to bake a cake for Shabbos</b>.'),
+    P('Why does the bag tear?', NS.text, ['It is old.', 'Yanky pulls it.', 'It is too full.'], 0, 'It says: <b>The bag is old, so it tears.</b>'),
+    P('The bag is old. What happens because of that?', NS.text, ['It tears.', 'It is heavy.', 'It falls on Yanky.'], 0, 'It says: <b>The bag is old, so it tears.</b>'),
+    P('Why is there flour on the floor?', NS.text, ['The bag tears, and it spills.', 'Yanky throws it.', 'Moshe drops the cake.'], 0, 'It says: <b>Flour spills on the counter and on the floor!</b>'),
+    P('What happens because the bag tears?', NS.text, ['Flour spills.', 'Yanky laughs.', 'The cake bakes.'], 0, 'It says: <b>Flour spills on the counter and on the floor!</b>'),
+    P('Why does Moshe stamp his foot?', NS.text, ['He is upset.', 'He is cold.', 'He wants to dance.'], 0, 'It says: <b>Moshe stamps his foot because he is upset.</b>'),
+    P('How does Moshe feel? Find the proof.', NS.text, ['upset', 'glad', 'sleepy'], 0, 'It says: <b>Moshe stamps his foot because he is upset.</b>'),
+    P('Why does Yanky run?', NS.text, ['to get the broom', 'to hide', 'to go out and play'], 0, 'It says: <b>Yanky runs to get the broom.</b>'),
+    P('Why does Yanky get the broom?', NS.text, ['He wants to help clean up.', 'He wants to sweep the yard.', 'Moshe tells him to.'], 0, 'It says: <b>He wants to help clean up.</b>'),
+    P('What does Yanky want to do?', NS.text, ['help clean up', 'bake a cake', 'go to bed'], 0, 'It says: <b>He wants to help clean up.</b>'),
     P('Why does Shmuli bake the cake?', CH[2], ['It is a gift for Zeidy.', 'He wants to sell it in the shop.', 'Hop is hungry.'], 0, 'It says: <b>It is a gift for Zeidy!</b>'),
-    P('Why does Hop jump up?', 'Hop smells the cake. He wants a taste. Hop jumps up, high in the air!', ['He wants a taste.', 'He is afraid.', 'He wants to nap.'], 0, 'It says: <b>He wants a taste.</b>'),
-    P(WS + ' the stand tips?', '', ['Hop lands on the cake.', 'The cake is a gift.', 'But Abba just laughs.'], 0, '<b>Hop lands on the cake.</b>'),
     P('Why must the cake stay in the oven?', CH[1], ['It must bake a long time.', 'The oven is cold and will not work.', 'Abba forgets it.'], 0, 'It says: <b>The cake must bake a long time.</b>'),
-    W(RT, 'Zeidy takes a big bite. “It is the best cake. You made it for me!” Why is it the best cake for Zeidy?', ['Avi', 'Shmuli made it for him. He says so.'], ['Naftali', 'It is so tall. Tall cakes are best.'], 0, 'Zeidy says: <b>You made it for me!</b>', { c: ['Chaim', 'Hop made it. Hop jumps on it.'] }),
-    P('Why is Shmuli so happy at first?', CH[2], ['The cake is tall, with sweet cream.', 'Zeidy is at the door.', 'Hop sits in a big sack of white flour.'], 0, 'It says: <b>Now the cake is tall, with sweet white cream on top. Shmuli smiles.</b>'),
-    T('Hop smells the cake. He wants a taste.', ['smells', 'cake'], 'Why does he want a taste? Tap 2 words.', 'He <b>smells</b> the <b>cake</b>. That is why.'),
-    P('Why does Shmuli say oh no?', CH[5], ['The gift is a mess.', 'He sees Zeidy at the door.', 'The oven is hot.'], 0, 'It says: <b>The gift is a mess.</b>'),
-    P('Which word comes right before a reason?', '', ['because', 'finally', 'but'], 0, '<b>Because</b> comes right before the reason.'),
-    P('Why is the cake flat?', 'The cake is flat because Hop lands on it.', ['Hop lands on it.', 'It bakes too long.', 'Abba drops it.'], 0, 'After because: <b>Hop lands on it</b>.'),
-    P('Why does the cake fall?', 'Hop lands on the cake. The stand tips over.', ['The stand tips over.', 'Abba cuts it.', 'Shmuli drops it.'], 0, 'It says: <b>The stand tips over.</b>'),
-    P('What happens because Hop jumps?', '', ['The cake is flat.', 'Zeidy comes in.', 'The oven gets hot.'], 0, 'Hop lands on it, so <b>the cake is flat</b>.')
+    P('Why does Shmuli say oh no?', CH[5], ['The gift is a mess.', 'He sees Zeidy at the door.', 'The oven is hot.'], 0, 'It says: <b>The gift is a mess.</b>')
   ],
   done: { say: 'I can tell why it happens!', pic: '/pics/g1-cake-p8.webp', alt: 'Zeidy holds up a plate with a piece of the flat cake while he, Shmuli and Abba laugh, with Hop sitting in a flour sack',
     made: 'The why chain', home: 'Tell your family one thing that happens today, and why.' }

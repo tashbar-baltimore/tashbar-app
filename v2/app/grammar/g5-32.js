@@ -96,7 +96,7 @@ GRU({
     T('The boys have flown a kite.', ['have', 'flown'], TH, '<b>have flown</b>: the helper, then the third form.'),
     F(PT, ['gave', 'given', 'took', 'taken', 'saw'], ['gave', 'took', 'saw'], 'Past forms: <b>gave, took, saw</b>. Given and taken need a helper.'),
     B('Captain Turner knew the way.', 'No helper. Build it.', 'No helper: the past form, <b>knew</b>.', ['known', 'knowed'], { show: S('Captain Turner ___ the way. (know)') }),
-    P(FIT, S('The boys have ___ the candles. (bring)'), ['brought', 'bringed', 'brang'], 0, 'Bring, brought, brought. <b>brought</b>.'),
+    P(FIT, S('The boys have ___ the candles. (bring)'), ['brought', 'bringed', 'brang'], 0, 'After have: <b>brought</b>.'),
     T('Cody has seen the green light.', ['has', 'seen'], TH, '<b>has seen</b>: the helper, then the third form.'),
     So('Which form fits?', ['began', 'begun'], [['The rain ___ at night.', 0], ['The rain had ___ by then.', 1], ['Zemiros ___ at eight.', 0], ['Zemiros have ___.', 1]], 'No helper: <b>began</b>. After has, have or had: <b>begun</b>.'),
     B('Reb Shimon gave us the log.', 'No helper. Build it.', 'No helper: the past form, <b>gave</b>.', ['given', 'gived'], { show: S('Reb Shimon ___ us the log. (give)') }),

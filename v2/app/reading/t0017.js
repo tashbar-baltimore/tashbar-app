@@ -510,7 +510,7 @@ RDR(Object.assign({ code: 'RDG.RR0017.L03', game: { game: 'word-tower', skill: '
    "title": "New story: The Long Table",
    "pic": "/pics/core-math-meas0402-today.webp",
    "alt": "In a beis medrash, two boys stretch a measuring tape along a long table while friends watch.",
-   "text": "Before the siyum, Shlomo and Boruch set up the tables. Shlomo wanted to push them together fast. Boruch took out a tape measure. “Let’s measure first,” he said. Shlomo rolled his eyes, but he held the tape. The tables were too short for the cloth! They found one more table just in time.",
+   "text": "Before the siyum, Shlomo and Boruch set up the tables. Shlomo wanted to push them together fast. Boruch took out a tape. “Let’s measure first,” he said. Shlomo rolled his eyes, but he held the tape. The tables were too short for the cloth! They found one more table just in time.",
    "asks": [
     {
      "q": "What is Boruch like?",
@@ -630,7 +630,7 @@ RDR(Object.assign({ code: 'RDG.RR0017.L03', game: { game: 'word-tower', skill: '
    "pic": "/pics/core-math-geo0501-today.webp",
    "alt": "Two boys hold a big metal carpenter square against the corner of a sukkah wall.",
    "picAfter": true,
-   "text": "Yehuda wanted the sukkah up before dark. He banged the wall in fast. “Wait,” said Ari. “It looks crooked.” He held a level up to the wall. Yehuda sighed. “Fine.” The wall was crooked! They fixed it, and the sukkah stood straight all Yom Tov.",
+   "text": "Yehuda wanted the sukkah up before dark. He banged the wall in fast. “Wait,” said Ari. “It looks crooked.” He held the big square to the corner. Yehuda sighed. “Fine.” The wall was crooked! They fixed it, and the sukkah stood straight all Yom Tov.",
    "asks": [
     {
      "q": "Why does Yehuda rush?",
@@ -671,7 +671,7 @@ RDR(Object.assign({ code: 'RDG.RR0017.L03', game: { game: 'word-tower', skill: '
      ],
      "answer": "Careful. He checks the work.",
      "proof": [
-      "He held a level up to the wall."
+      "He held the big square to the corner."
      ],
      "slot": "who",
      "label": "Ari is:",
