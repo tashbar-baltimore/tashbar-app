@@ -387,6 +387,17 @@
       ['pick', '', 'To explain a quote, what comes first?', ['who said it, and to whom', 'how many words it has', 'which page of the book it is on'], 'First: <b>who said it, and to whom</b>.'],
       ['pick', 'A job done well is its own prize.', 'What does it mean?', ['doing it well is the reward', 'you get money for jobs', 'jobs are never fun'], 'In plain words: <b>doing it well is the reward</b>.'],
       ['pick', '', 'Why does his quote matter?', ['it came true in 1492', 'it is very short to say', 'a king said it'], 'It <b>came true</b> when he left Spain.']
+    ] },
+    { id: 'R8-3', skill: 'RDG.L08.03', lesson: 'reading/r8-3', name: 'History through a novel', items: [
+      ['pick', '', 'What is historical fiction?', ['real history with made-up people', 'a diary someone kept every single day', 'a list of dates'], 'A novel with <b>real history and made-up people</b>.'],
+      ['word', 'Toledo, Spain, in the summer of 1492. Yosef was twelve.', 'Tap the year.', ['1492'], 'When: <b>1492</b>.'],
+      ['pick', 'Yosef hid the Gemara under the bread.', 'Real history, or made up?', ['made up by the author', 'real history', 'the history book says so'], 'Yosef is the author\u2019s: <b>made up</b>.'],
+      ['pick', 'Jews could not take gold or silver.', 'Real history, or made up?', ['real history', 'made up by the author', 'only Yosef did it'], 'The history book says so: <b>real</b>.'],
+      ['line', 'Yosef wrapped the Gemara. Sultan Bayezid welcomed the Jews. Yosef climbed aboard.', 'Tap the sentence that is real history.', 'Sultan Bayezid welcomed the Jews.', 'The Sultan is in the history book: <b>real</b>.'],
+      ['pick', '', 'Where do you check the history?', ['in a nonfiction book', 'in a comic book', 'in another novel about him'], 'Check it <b>in a nonfiction book</b>.'],
+      ['word', 'New York, in the winter of 1905. Shmuel sold apples.', 'Tap the season.', ['winter'], 'When: the <b>winter</b> of 1905.'],
+      ['pick', '', 'Why read a historical novel?', ['to feel what it was like', 'to skip all of the history', 'it has no facts']
+, 'To <b>feel what it was like</b>.']
     ] }
   ];
   var BY = {};
