@@ -13,7 +13,7 @@
    The game owns right and wrong (ch.buoys[i].ok, made by channel.js); this file only moves, lights and splashes.
    Pictures and models named here (so v2/build.js copies them): /models/game-boat-3.glb /models/game-rock-2.glb /models/game-pine-2.glb
    /models/game-lantern-2.glb /models/game-lockgate-2.glb /pics/game-tex-water.webp /pics/game-harbour-tex-limestone.webp
-   /pics/game-tex-meadow.webp /pics/game-river-pano-day.webp */
+   /pics/game-tex-meadow.webp /pics/game-river-pano-day.webp /pics/game-harbour-pilot-back.webp */
 import * as THREE from '../../lib/three.module.min.js';
 import { GLTFLoader } from '../../lib/GLTFLoader.js';
 
@@ -52,6 +52,8 @@ async function world() {
       done() { parts.forEach((p) => { p.im.instanceMatrix.needsUpdate = true; }); } };
   }
   const boat = new THREE.Group(), hull = fit(boatS, 3.6); hull.rotation.y = Math.PI; boat.add(hull); scene.add(boat);
+  { const bb = new THREE.Box3().setFromObject(hull), pt = TL.load('/pics/game-harbour-pilot-back.webp'); pt.colorSpace = THREE.SRGBColorSpace;   /* Yossi the pilot at the stern, the same boy as in the locks */
+    const pilot = new THREE.Sprite(new THREE.SpriteMaterial({ map: pt, transparent: true })); pilot.center.set(0.5, 0); pilot.scale.set(0.75, 1.5, 1); pilot.position.set(0, bb.max.y * 0.55, bb.max.z - 0.5); boat.add(pilot); }
   const ghost = fit(boatS, 3.6); ghost.rotation.y = Math.PI; const ghostG = new THREE.Group(); ghostG.add(ghost); scene.add(ghostG);
   ghost.traverse((o) => { if (o.isMesh) { o.material = o.material.clone(); o.material.transparent = true; o.material.opacity = 0.35; o.material.depthWrite = false; } });
   const rocks = inst(rockS, 40, 2.2), pines = inst(pineS, 90, 7), lanterns = inst(lanS, 10, 2.2);
@@ -59,7 +61,8 @@ async function world() {
   /* spray: a small pool of drops (code draws only light and drops) */
   const NP = 120, pg = new THREE.BufferGeometry(), pp = new Float32Array(NP * 3), pv = new Float32Array(NP * 3), pl = new Float32Array(NP), pc = new Float32Array(NP * 3);
   pg.setAttribute('position', new THREE.BufferAttribute(pp, 3)); pg.setAttribute('color', new THREE.BufferAttribute(pc, 3));
-  const drops = new THREE.Points(pg, new THREE.PointsMaterial({ size: 0.28, vertexColors: true, transparent: true, opacity: 0.95, depthWrite: false })); drops.frustumCulled = false; scene.add(drops);
+  const dc = document.createElement('canvas'); dc.width = dc.height = 32; { const g = dc.getContext('2d'), gr = g.createRadialGradient(16, 16, 0, 16, 16, 16); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(0.6, 'rgba(255,255,255,.8)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, 32, 32); }
+  const drops = new THREE.Points(pg, new THREE.PointsMaterial({ size: 0.34, map: new THREE.CanvasTexture(dc), vertexColors: true, transparent: true, opacity: 0.95, depthWrite: false })); drops.frustumCulled = false; scene.add(drops);
   W = { canvas, renderer, scene, camera, hemi, sun, sky, T, boat, ghostG, rocks, pines, lanterns, lockgate, drops, pp, pv, pl, pc, pg, meshes: [], spans: [] };
   return W;
 }
@@ -150,7 +153,7 @@ export async function run(host, ch, o) {
       if (robot) { const tx = robot.x != null ? robot.x : robot.lane != null ? (robot.lane - 1) * SPAN : st.x; steer = Math.abs(tx - st.x) > 0.3 ? Math.sign(tx - st.x) : 0; thr = robot.thr || 0; }
       st.vx += (steer * 8 - st.vx) * Math.min(1, dt * 7);                     /* responsive: full sideways speed in about a tenth of a second */
       st.cut = st.s > S1 && st.s < S2 && sg * st.x > 4.8;
-      const push = (st.cut ? 0 : drift(st.s)) - bend(st.s) * st.v * st.v * 7;   /* the cross-current and the bend push him outward */
+      const push = clamp((st.cut ? 0 : drift(st.s)) - bend(st.s) * st.v * st.v * 2.5, -4, 4);   /* never more than half his steering: he can always hold his line */   /* the cross-current and the bend push him outward */
       st.x = clamp(st.x + (st.vx + push) * dt, -RW + 1.3, RW - 1.3);
       if (Math.abs(st.x) >= RW - 1.31 && st.s - st.hitAt > 1.2) { st.hitAt = st.s; st.v *= 0.8; splash(st.x + Math.sign(st.x) * 0.8, st.s, 10); }   /* the wall scrapes */
       const target = base * (thr > 0 ? 1.35 : thr < 0 ? 0.5 : 1) * (st.cut ? 1.3 : 1) * (st.boost > 0 ? 1.6 : 1);
