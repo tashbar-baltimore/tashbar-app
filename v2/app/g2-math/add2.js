@@ -50,7 +50,7 @@
       { yard: [5, 0], cart: null, tags: true, fresh: [4, null], line: '3 stones make 50.' }, { yard: [8, 0], cart: null, tags: true, fresh: [5, null], line: '3 stacks make 80.' },
       { yard: [8, 0], cart: null, tags: true, line: '3 + 30 = <b>33</b> more.' }]);
   } });
-  S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { var it = up([43, 70], { tags: true }); PV.nextHint = ['+ 1 to 50. Then + 10 to 70.', false]; PV.ask(sc, it, 'learn', PV.go); } });
+  S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { var it = up([43, 70], { tags: true }); PV.nextHint = ['7 stones make 50. Then 2 stacks make 70.', false]; PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'teach2', sec: 'learn', label: 'Watch me', run: function (sc) {
     Y2.demo(sc, 'Watch me: <em>36 + ? = 82</em>.', [{ yard: [3, 6], cart: null, tags: true, line: '36 in the yard. I need 82.' },
       { yard: [4, 0], cart: null, tags: true, fresh: [3, null], line: '4 stones make 40.' }, { yard: [8, 0], cart: null, tags: true, fresh: [4, null], line: '4 stacks make 80.' },
