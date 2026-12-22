@@ -42,7 +42,7 @@
     return { page: at, text: text, ss: ss, right: hit[0], also: it.also || [] };
   }
 
-  window.RDU_proofOf = proofOf; window.RDU_sents = sents;
+  window.RDU_proofOf = proofOf; window.RDU_sents = sents; window.RDU_norm = norm; window.RDU_WORDQ = WORDQ;
   window.RDU = function (C) {
     var story = C.story || (C.pages || []).map(function (t, i) { return { text: t, pic: (C.pics || [])[i] || C.hook.pic, alt: (C.alts || [])[i] || C.hook.alt }; });
     var marks = {};   /* page index -> { sentence index: true }: the sentences he proved; they stay starred (what grows) */
@@ -67,8 +67,34 @@
         auto: function (wrong) { var k = P.right; if (wrong) k = [0, 1, 2, 3, 4].filter(function (x) { return x !== P.right && P.also.indexOf(x) < 0 && x < P.ss.length; })[0]; var b = document.querySelector('[data-rs="' + k + '"]'); if (b) b.click(); }
       }, extra || {});
     };
-    var make = function (it) { var P = proofOf(it, story); if (!P) { var c = copy(it); return c; } return proofItem(it, P); };
-    var isAct = function (it) { return !!proofOf(it, story) || /^(findall|sort|wbuild|build)$/.test(it.kind); };
+    /* TAP THE ANSWER IN THE STORY: a who / where / when question whose answer stands in the text he is shown (Hop, in the yard,
+       after lunch): he taps the answer word right where it stands. Words like the, in, on are never the answer. */
+    var STOPW = /^(a|an|the|to|on|in|at|of|by|it|he|his|is|and|was|for|with|from|up|out)$/;
+    var wordOf = function (it) {
+      if (!it || it.kind !== 'pick' || it.proof === false || WORDQ.test(strip(it.say))) return null;
+      var T = strip(it.show); if (!T || /^(Fix it|The note says):/.test(T)) return null;
+      var key = norm(it.opts[it.right]).split(' ').filter(function (w) { return w && !STOPW.test(w); }), toks = T.split(/\s+/);
+      if (!key.length || key.length > 3) return null;
+      var has = function (w) { return toks.some(function (t) { return norm(t) === w; }); };
+      if (!key.every(has)) return null;
+      if (it.opts.some(function (o, i) { return i !== it.right && norm(o).split(' ').filter(function (w) { return w && !STOPW.test(w); }).every(has); })) return null;   /* a wrong choice also stands in the text whole: keep the choice */
+      return { T: T, toks: toks, key: key };
+    };
+    var wordItem = function (src, W) {
+      var why = src.why || ('It says: <b>' + strip(src.opts[src.right]) + '</b>');
+      return { kind: 'proof', act: true, drawn: 1, say: src.say, n: strip(src.opts[src.right]), ansText: strip(src.opts[src.right]), why: why, short: strip(src.say) + ' / tap', pay: src.pay,
+        draw: function (sc, head, finish, quiet) {
+          PV.show(sc, head + STAGE.say(src.say) + '<p class="rdtap">👆 Tap the answer in the story.</p><div class="rdpage">' + W.toks.map(function (t, i) { return '<button class="rds rdw" data-rw="' + i + '">' + t + '</button>'; }).join(' ') + '</div>');
+          PV.$$('[data-rw]').forEach(function (b) { b.onclick = function () { var pg = b.closest('.rdpage'); if (pg.classList.contains('done')) return; pg.classList.add('done');
+            var ok = W.key.indexOf(norm(W.toks[+b.dataset.rw])) >= 0; b.classList.add('pick');
+            if (!ok && !quiet) PV.$$('[data-rw]').forEach(function (x) { if (W.key.indexOf(norm(W.toks[+x.dataset.rw])) >= 0) x.classList.add('show'); });
+            finish(ok, W.toks[+b.dataset.rw], b, why); }; });
+        },
+        auto: function (wrong) { var j = -1; W.toks.forEach(function (t, i) { var v = norm(t); if (j < 0 && v && (wrong ? W.key.indexOf(v) < 0 && !STOPW.test(v) : W.key.indexOf(v) >= 0)) j = i; }); var b = document.querySelector('[data-rw="' + j + '"]'); if (b) b.click(); } };
+    };
+    var make = function (it) { var P = proofOf(it, story); if (P) return proofItem(it, P); var W = wordOf(it); if (W) return wordItem(it, W); return copy(it); };
+    var isAct = function (it) { return !!proofOf(it, story) || !!wordOf(it) || /^(findall|sort|wbuild|build)$/.test(it.kind); };
+    window.RDU_isAct = isAct;   /* for the count in the HANDOFF tools */
 
     var LEAN = C.lean !== false;
     if (!LEAN) { GRU(C); return; }

@@ -54,7 +54,7 @@
           var miss = false, stage = choices ? 0 : 1, got = {}, gHit = {}, nextT = null;
           it._toProof = function () { if (stage === 0 && nextT) { clearTimeout(nextT); nextT = null; stage = 1; paint(); } };
           var paint = function () {
-            var ask = stage === 0 ? 'Read it. Tap the answer.' : G ? (a.proofAll ? 'Now show me. Tap the 2 sentences that prove it.' : 'Now show me. Tap the sentence that proves it.') : 'Tap the answer in the story.';
+            var ask = stage === 0 ? 'Read it. Tap the answer.' : G ? (a.proofAll ? 'Now tap the 2 sentences that show it.' : 'Now show me where it says so.') : 'Tap the answer in the story.';
             PV.show(sc, head + STAGE.say(ask) + '<div class="rdq">' + esc(a.q) + (stage === 1 && choices ? '<span class="rdans">' + esc(a.answer) + ' ✔</span>' : '') + '</div>' +
               pageHtml(text, leaf, stage === 1 ? (G ? 's' : 'w') : '') + (stage === 0 ? '<div class="picks">' + choices.map(function (c, i) { return '<button class="pk" data-c="' + i + '">' + esc(c) + '</button>'; }).join('') + '</div>' : ''));
             PV.$$('[data-rs]').forEach(function (b) { if (got[b.dataset.rs]) b.classList.add('pick'); });
@@ -131,15 +131,16 @@
         window.__ai = { kind: 'guess', drawn: 1, n: s.title, auto: function () { var b = document.querySelector('[data-g="0"]'); if (b) b.click(); } }; } });   /* his guess: no right answer, no pay; the reply says what the clues show */
       else if (s.type === 'twins') S.push({ id: id('twin'), sec: 'together', label: 'One more like it', run: function (sc) {
         var list = missed.splice(0); if (!list.length) { PV.go(); return; } var i = 0, one = function () { if (i >= list.length) { PV.go(); return; } var it = twinItem(list[i][0], null, list[i][1]); PV.nextHint = it.hint ? [esc(it.hint), true] : null; PV.ask(sc, it, 'learn', function () { i++; one(); }, { head: H('One more like it · ' + (i + 1) + ' of ' + list.length) }); }; one(); } });
-      else if (s.type === 'because') S.push({ id: 'big', sec: 'build', label: 'Say it with proof', run: function (sc) { PV.ask(sc, because(s), 'learn', PV.go); } });
+      else if (s.type === 'because') S.push({ id: 'we-proof', sec: 'together', label: 'Say it with proof', run: function (sc) { PV.ask(sc, because(s), 'learn', PV.go); } });
       else if (s.type === 'case') { caseAsks = s.asks.map(function (a) { return { text: s.text, P: P, a: a }; });
         S.push({ id: 'practice', sec: 'practice', label: 'Try it', run: function (sc) { var lastK = -1, list = caseAsks;
-          PV.ladder(sc, [{ name: 'Try it: ' + (s.title || '').replace(/^New (case|story): /, ''), n: list.length, gen: function (k) { var c = list[k % list.length]; if (k === lastK && c.a.twin) { lastK = -1; return twinItem(c.a.twin, null, c.a.kind); } lastK = k; return askItem(c.text, c.P, c.a, {}); } }], PV.go); } }); }
+          PV.ladder(sc, [{ name: 'Try it: ' + (s.title || '').replace(/^New [a-z]+: /i, ''), n: list.length, gen: function (k) { var c = list[k % list.length]; if (k === lastK && c.a.twin) { lastK = -1; return twinItem(c.a.twin, null, c.a.kind); } lastK = k; return askItem(c.text, c.P, c.a, {}); } }], PV.go); } }); }
       else if (s.type === 'check') checkS = s;
     });
     /* MIXED REVIEW (no game level follows yet): today's skill twice (the case's twin stories), earlier lessons of his grade three times (L.mix, made by rr2stage.js) */
     if (!(L.mix || []).length && warmDone) L.mix = [{ text: warmDone.text, pic: warmDone.pic, alt: warmDone.alt, ask: warmDone.ask }];   /* first lesson of a grade: the warm-up's earlier skill comes back */
-    if ((L.mix || []).length) S.splice(S.map(function (x) { return x.id; }).indexOf('practice') + 1, 0, { id: 'mixed', sec: 'mixed', label: 'Mixed review', run: function (sc) {
+    var LEAN = !!(L.game && L.game.skill);   /* its Word Tower floor is there (rr2tower.js wrote it with the MAP line): the lesson only teaches and checks */
+    if (!LEAN && (L.mix || []).length) S.splice(S.map(function (x) { return x.id; }).indexOf('practice') + 1, 0, { id: 'mixed', sec: 'mixed', label: 'Mixed review', run: function (sc) {
       var tw = shuf(caseAsks.filter(function (c) { return c.a.twin; })).slice(0, 2).map(function (c) { return twinItem(c.a.twin, null, c.a.kind); }), ol = L.mix.slice(0, 3).map(function (m) { return askItem(m.text, { src: pic(m.pic), alt: m.alt }, m.ask, {}); });
       var list = [ol[0], tw[0], ol[1], tw[1], ol[2]].filter(Boolean), i = 0, one = function () { if (i >= list.length) { PV.go(); return; } var it = list[i]; PV.nextHint = it.hint ? [esc(it.hint), true] : null;
         PV.ask(sc, it, 'learn', function () { i++; one(); }, { head: H('Mixed review · ' + (i + 1) + ' of ' + list.length) }); }; one(); } });
@@ -164,7 +165,7 @@
     window.addEventListener('DOMContentLoaded', function () {
       var css = document.createElement('style'); css.textContent = RR_CSS; document.head.appendChild(css);
       var hook = sc0[0];
-      PV.run({ id: L.id, skill: L.skill, builds: L.builds, game: L.game, grower: { label: 'Proof shelf', slots: 40 }, photos: [], scene: { pic: pic(hook.pic), alt: hook.alt, work: true, off: /^done$/ }, screens: S });
+      PV.run({ id: L.id, lean: LEAN, code: L.code, skill: L.skill, builds: L.builds, game: L.game, grower: { label: 'Proof shelf', slots: 40 }, photos: [], scene: { pic: pic(hook.pic), alt: hook.alt, work: true, off: /^done$/ }, screens: S });
     });
   };
   var RR_CSS = '.rdpage{background:#fffaf0;border:2px solid #e8d9b5;border-radius:16px;padding:14px 16px;font-size:22px;line-height:1.75;margin:8px 0}' +

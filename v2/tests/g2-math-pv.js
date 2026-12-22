@@ -254,7 +254,7 @@ module.exports = async function (browser) {
       const s = r.end.s, base = s.firstTry * 50 + s.bonuses * 100, expect = [base, base + 1000, base + 1500].includes(s.cents) ? s.cents : base;   /* 2.0 lesson rates (src/V2Money.js): 50c a first-try right, $1 per 10 in a row, $10 for the pass, $5 more with no miss on set A */
       if (!miss && s.misses.length) bad('a wrong tap in the all-right run at ' + s.misses.join(', '));
       if (!miss && s.cents !== expect) bad(`money ${s.cents} cents, expected ${expect} from ${s.firstTry} first-try answers`);
-      if (!miss && r.end.log.checkA !== 6) bad('all-right run should pass the check 6 of 6');
+      { const n = (r.end.aud && r.end.aud.check) || 6; if (!miss && r.end.log.checkA !== n) bad(`all-right run should pass the check ${n} of ${n}`); }
       if (!miss && s.firstTry < LMIN) bad(`only ${s.firstTry} first-try answers paid; expected ${LMIN}`);
       { const n = (r.end.aud && r.end.aud.check) || 6; if (miss && (r.end.log.checkA !== n - 2 || r.end.log.checkB == null)) bad(`a failed check (${n - 2} of ${n}) should give set B`); }   /* RD-CORE: a Review Room check has 4 questions (one unseen story) */
       if (miss && r.end.log.practiceMiss < 1) bad('the practice miss was not counted');

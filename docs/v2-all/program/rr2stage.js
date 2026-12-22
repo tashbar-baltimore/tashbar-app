@@ -7,6 +7,7 @@ const R = path.join(__dirname, '..', '..', '..'), RR = path.join(R, 'review-room
 const ext = n => ['webp', 'png', 'jpg'].find(e => fs.existsSync(path.join(R, 'art', 'pics', n + '.' + e)));
 const rows = {}; for (const x of JSON.parse(fs.readFileSync(path.join(RR, 'index.json'), 'utf8'))) rows[x.job] = { grade: String(x.grade) };
 const want = process.argv.slice(2);
+const FLOOR = {}; try { JSON.parse(fs.readFileSync(path.join(__dirname, 'rr-tower-map.json'), 'utf8')).forEach(m => { FLOOR[m[0]] = m[1]; }); } catch (e) {}   /* its Word Tower floor (rr2tower.js) */
 const ids = fs.readdirSync(RR).filter(f => /^T-\d{4}\.json$/.test(f)).map(f => f.slice(0, 6)).filter(t => want.length ? want.includes(t) : t !== 'T-0002');
 for (const t of ids) {
   const L = JSON.parse(fs.readFileSync(path.join(RR, t + '.json'), 'utf8')), name = 't' + t.slice(2), info = rows[t] || {};
@@ -20,7 +21,7 @@ for (const t of ids) {
   fs.writeFileSync(path.join(OUT, name + '.js'), `/* v2/app/reading/${name}.js: Reading Grade ${info.grade || '?'}, Review Room ${t} (version ${data.version}) on the shared stage.
    MADE BY docs/v2-all/program/rr2stage.js from review-room/lessons/${t}.json: do not edit here; change the Review Room file and run it again.
    Player: rd-room.js (seat RD-CORE). */
-RDR(${JSON.stringify(data, null, 1)});
+RDR(Object.assign(${FLOOR['reading/' + name] ? `{ code: '${FLOOR['reading/' + name]}', game: { game: 'word-tower', skill: '${FLOOR['reading/' + name]}' } }` : '{}'}, ${JSON.stringify(data, null, 1)}));
 `);
   fs.writeFileSync(path.join(OUT, name + '.html'), `<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">

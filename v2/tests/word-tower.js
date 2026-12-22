@@ -12,7 +12,7 @@ const R = path.join(__dirname, '..', '..');
 module.exports = async function (browser) {
   const out = { fails: [], oks: [] }, D = path.join(R, 'v2', 'app', 'games', 'word-tower');
   /* ---------- 1. the bank ---------- */
-  const win = {}; new Function('window', fs.readFileSync(path.join(D, 'bank.js'), 'utf8'))(win); const B = win.TOWERBANK, bad = [];
+  const win = {}; if (fs.existsSync(path.join(D, 'rr-bank.js'))) new Function('window', fs.readFileSync(path.join(D, 'rr-bank.js'), 'utf8'))(win); new Function('window', fs.readFileSync(path.join(D, 'bank.js'), 'utf8'))(win); const B = win.TOWERBANK, bad = [];
   B.levels.forEach((l, n) => {
     if (l.n !== n) bad.push(l.id + ' out of order');
     if (!fs.existsSync(path.join(R, 'v2', 'app', l.lesson + '.html'))) bad.push(l.id + ': no lesson page ' + l.lesson);

@@ -1,0 +1,247 @@
+[
+ [
+  "reading/t0009",
+  "RDG.RR0009.L02",
+  "Retell It"
+ ],
+ [
+  "reading/t0016",
+  "RDG.RR0016.L02",
+  "When Trouble Comes"
+ ],
+ [
+  "reading/t0023",
+  "RDG.RR0023.L02",
+  "How They See It"
+ ],
+ [
+  "reading/t0030",
+  "RDG.RR0030.L02",
+  "Text tools"
+ ],
+ [
+  "reading/t0037",
+  "RDG.RR0037.L02",
+  "Two Rain Stories"
+ ],
+ [
+  "reading/t0044",
+  "RDG.RR0044.L02",
+  "Clue Spotter"
+ ],
+ [
+  "reading/t0003",
+  "RDG.RR0003.L03",
+  "The Case of the Tower Clock"
+ ],
+ [
+  "reading/t0010",
+  "RDG.RR0010.L03",
+  "Moral of the Story"
+ ],
+ [
+  "reading/t0017",
+  "RDG.RR0017.L03",
+  "Why They Act"
+ ],
+ [
+  "reading/t0024",
+  "RDG.RR0024.L03",
+  "Whose View"
+ ],
+ [
+  "reading/t0031",
+  "RDG.RR0031.L03",
+  "How the parts link"
+ ],
+ [
+  "reading/t0038",
+  "RDG.RR0038.L03",
+  "Two Texts, One Owl"
+ ],
+ [
+  "reading/t0045",
+  "RDG.RR0045.L03",
+  "Literal or Not"
+ ],
+ [
+  "reading/t0006",
+  "RDG.RR0006.L04",
+  "Prove it"
+ ],
+ [
+  "reading/t0011",
+  "RDG.RR0011.L04",
+  "What Did Binyamin Learn"
+ ],
+ [
+  "reading/t0018",
+  "RDG.RR0018.L04",
+  "Trait Detective"
+ ],
+ [
+  "reading/t0025",
+  "RDG.RR0025.L04",
+  "Who's Telling"
+ ],
+ [
+  "reading/t0032",
+  "RDG.RR0032.L04",
+  "Pick the plan"
+ ],
+ [
+  "reading/t0039",
+  "RDG.RR0039.L04",
+  "Two Accounts, One Flight"
+ ],
+ [
+  "reading/t0046",
+  "RDG.RR0046.L04",
+  "Similes and Metaphors"
+ ],
+ [
+  "reading/t0051",
+  "RDG.RR0051.L04",
+  "Signal Words"
+ ],
+ [
+  "reading/t0052",
+  "RDG.RR0052.L04",
+  "Clarify It"
+ ],
+ [
+  "reading/t0004",
+  "RDG.RR0004.L05",
+  "Shabbos at the Lighthouse"
+ ],
+ [
+  "reading/t0019",
+  "RDG.RR0019.L05",
+  "Changed by Each Other"
+ ],
+ [
+  "reading/t0026",
+  "RDG.RR0026.L05",
+  "The Narrator's View"
+ ],
+ [
+  "reading/t0033",
+  "RDG.RR0033.L05",
+  "Stanzas and Scenes"
+ ],
+ [
+  "reading/t0040",
+  "RDG.RR0040.L05",
+  "One Event, Many Accounts"
+ ],
+ [
+  "reading/t0047",
+  "RDG.RR0047.L05",
+  "Figurative Language"
+ ],
+ [
+  "reading/t0007",
+  "RDG.RR0007.L06",
+  "The Locked Archive"
+ ],
+ [
+  "reading/t0013",
+  "RDG.RR0013.L06",
+  "The Lesson of the Story"
+ ],
+ [
+  "reading/t0020",
+  "RDG.RR0020.L06",
+  "Plot File"
+ ],
+ [
+  "reading/t0027",
+  "RDG.RR0027.L06",
+  "Witness File"
+ ],
+ [
+  "reading/t0034",
+  "RDG.RR0034.L06",
+  "Author's Build"
+ ],
+ [
+  "reading/t0041",
+  "RDG.RR0041.L06",
+  "Claim Spotter"
+ ],
+ [
+  "reading/t0048",
+  "RDG.RR0048.L06",
+  "Word Feelings and Tone"
+ ],
+ [
+  "reading/t0005",
+  "RDG.RR0005.L07",
+  "Enough evidence"
+ ],
+ [
+  "reading/t0014",
+  "RDG.RR0014.L07",
+  "Theme Tracker"
+ ],
+ [
+  "reading/t0021",
+  "RDG.RR0021.L07",
+  "Setting File"
+ ],
+ [
+  "reading/t0028",
+  "RDG.RR0028.L07",
+  "Whose View"
+ ],
+ [
+  "reading/t0035",
+  "RDG.RR0035.L07",
+  "How the Parts Fit"
+ ],
+ [
+  "reading/t0042",
+  "RDG.RR0042.L07",
+  "Side by Side"
+ ],
+ [
+  "reading/t0049",
+  "RDG.RR0049.L07",
+  "Word Choice and Sound"
+ ],
+ [
+  "reading/t0008",
+  "RDG.RR0008.L08",
+  "The Fact-Checker"
+ ],
+ [
+  "reading/t0015",
+  "RDG.RR0015.L08",
+  "What It Means to Me"
+ ],
+ [
+  "reading/t0022",
+  "RDG.RR0022.L08",
+  "Line File"
+ ],
+ [
+  "reading/t0029",
+  "RDG.RR0029.L08",
+  "Dramatic Irony"
+ ],
+ [
+  "reading/t0036",
+  "RDG.RR0036.L08",
+  "Long Book Builder"
+ ],
+ [
+  "reading/t0043",
+  "RDG.RR0043.L08",
+  "Check a Claim"
+ ],
+ [
+  "reading/t0050",
+  "RDG.RR0050.L08",
+  "Irony, Word Play and Allusion"
+ ]
+]
