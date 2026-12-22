@@ -34,7 +34,7 @@
   "GR-FIX": "session_019CjfB6LkQVzEZfxBe8PKG8 (CORE-28 seat: grammar 2, 3, 4, 6 FIX; CORE-28 board batches.json)",
   "A8/J3": "session_01WBvMWymsziSWuQW6gMYBVh (quiet since 2026-12-18; two-hour rule applies)",
   "RD-FIX": "session_019CjfB43Q4WgRzbr44nvxFv: its rr-stage port was retired 2026-12-22 03:40 (RD-CORE's port kept: 0 MISTAKES, Word Tower on 49); now the fresh reviewer of reading t pages and RD-BUILD pages",
-  "RD-BUILD": "session_011zsETHq1c8ruE8eJ72u3hB (RD-BUILD-2A; took over RD-BUILD session_019CjfB7TnqrweK5ngBHPyJm, quiet since 02:53, at 06:10 UTC 2026-12-22): RDG.L02.03, RDG.L02.05",
+  "RD-BUILD": "session_011zsETHq1c8ruE8eJ72u3hB (RD-BUILD-2A; took over RD-BUILD session_019CjfB7TnqrweK5ngBHPyJm, quiet since 02:53, at 05:28 UTC 2026-12-22): RDG.L02.03, RDG.L02.05",
   "RD-BUILD-78": "session_018i8rBwhE34cMn3CJDcfZoX: Grades 7-8 all 10 built 03:32; next RDG.L05.04-07",
   "COORD": "coordinator seat (STATUS I)",
   "MON": "session_01BjtXCSiPiWEN8HuEZUV5Aw (coordinator; took over MON/MON-RD from session_01BjtXCTGC9X5MQHTddqi2g6 at 2026-12-22 03:40 UTC)",
@@ -57,7 +57,8 @@
   "L23-VER": "session_015qpxB7YViKddtndJpY8BC1 (taken over 2026-12-22 05:25 UTC from L-23, quiet since 12-21 16:05; L23-G3 keeps the g3 FIX part): M2-VERIFY (all g2-math) and M3-VERIFY g3-math times/div/pat/sq/time3/unit3: rules check and robot play at both sizes on current files, fix what fails; branch claude/vigilant-archimedes-oc2ac1, merged into v2-all; lock claude/claim-m2-verify",
   "GR3-FIX": "session_015qpxB9RjEc4MiHpYMHajvV (taken over 2026-12-22 05:35 UTC from GR-FIX, no grammar commit since 02:53): grammar g3 FIX (18 S1: g3-1 2 9 14 18 19 22 25 28 29 30 31 35 38 39 41 45 48) and GR3 VERIFY (checks); lock claude/claim-gr3-fix",
   "WS3-VER": "session_01AAtYyoqZhSTVbPSg8HsHsb (taken over 2026-12-22 05:55 UTC from WS3, no commit since 01:36, two-hour rule): WS3-VERIFY, all 28 g3-words: rules count, pictures, robot play at 1366 and 390, fix what fails; lock claude/claim-ws3-verify",
-  "GR5-FIX2": "session_01CJTs1epcLF4T32djrnbZUq (taken over 2026-12-22 05:45 UTC from GR-BUILD, no commit since 02:48, two-hour rule; G5-TAIL took only its build rows): grammar g5 FIX (g5-1 2 4 5 7 8 9 11 12 14 36 39 40 45 46 47 48), CONNECT GAME (g5-16 17 18), VERIFY checks (g5-3 15 49); not g5-37 (REV-GR3-FIX); lock claude/claim-gr5-fix2"
+  "GR5-FIX2": "session_01CJTs1epcLF4T32djrnbZUq (taken over 2026-12-22 05:45 UTC from GR-BUILD, no commit since 02:48, two-hour rule; G5-TAIL took only its build rows): grammar g5 FIX (g5-1 2 4 5 7 8 9 11 12 14 36 39 40 45 46 47 48), CONNECT GAME (g5-16 17 18), VERIFY checks (g5-3 15 49); not g5-37 (REV-GR3-FIX); lock claude/claim-gr5-fix2",
+  "GR2-FIX": "session_01AAtYykvnPrEcxqcoYczSUf (taken over 2026-12-22 05:25 UTC from GR-FIX, no grammar commit since 02:53): grammar g2 FIX (done: M7c g2-9; S1 g2-10, g2-32, g2-33; g2-2 scene back) and GR2 VERIFY (checks); lock claude/claim-gr2-fix; handoff pieces/GR2-FIX-HANDOFF.md"
  },
  "owner": {
   "Math": {
@@ -127,7 +128,8 @@
   "L23-VER": "L-45",
   "GR3-FIX": "GR6-FIX",
   "WS3-VER": "WS4",
-  "GR5-FIX2": "GR-FIX"
+  "GR5-FIX2": "GR-FIX",
+  "GR2-FIX": "GR-BUILD"
  },
  "split": [
   {
@@ -147,6 +149,12 @@
    "re": "^g3-words/ws[0-9]+$",
    "seat": "WS3-VER",
    "why": "2026-12-22 05:55: WS3 quiet since 01:36 (two-hour rule); WS3-VER takes WS3-VERIFY (checks) of all 28 Grade 3 Word Study lessons."
+  },
+  {
+   "sn": "Grammar, capitals and punctuation",
+   "re": "^grammar/g2-[0-9]+$",
+   "seat": "GR2-FIX",
+   "why": "2026-12-22 05:25: GR-FIX quiet since 02:53 (two-hour rule); GR2-FIX takes all of Grade 2 grammar (FIX and VERIFY checks)."
   },
   {
    "sn": "Grammar, capitals and punctuation",

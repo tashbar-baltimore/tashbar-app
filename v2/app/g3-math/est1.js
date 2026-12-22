@@ -22,12 +22,12 @@
       return { kind: 'findall', cards: cards, find: find.map(String), say: 'Tap every number that rounds to ' + T + '.', short: 'rounds to ' + T,
         why: 'From ' + (T - 5) + ' up to ' + (T + 4) + ' rounds to ' + T + ': <b>' + find.join(', ') + '</b>.' }; }
   };
-  var LEVELS = [
-    { name: 'Level 1: find it, then round', n: 4, gen: function (k) { return [function () { return I.ten(); }, function () { return I.ten(); }, function () { return I.half(); }, function () { return I.ten(); }][k](); } },
-    { name: 'Level 2: halfway and tens', n: 4, gen: function (k) { return [function () { return I.ten(); }, function () { return I.half(true); }, function () { return I.rounds(); }, function () { return I.ten(R(101, 189)); }][k](); } },
-    { name: 'Level 3: hundreds', n: 4, gen: function (k) { return [function () { return I.hund(); }, function () { return I.ten(R(201, 289)); }, function () { return I.hund(); }, function () { return I.hund(); }][k](); } }
+  var LEVELS = [   /* F6: a short try of 6 on the can-drive wall; The Builders' Yard does the rest of the practice */
+    { name: 'Tens', n: 2, gen: function (k) { return k ? I.half() : I.ten(); } },
+    { name: 'Bigger numbers', n: 2, gen: function (k) { return k ? I.ten(R(101, 189)) : I.half(true); } },
+    { name: 'Hundreds', n: 2, gen: function () { return I.hund(); } }
   ];
-  var checkSet = function () { return [I.ten(0, true), I.hund(), I.half(true), I.ten(R(11, 39), true), I.hund(), I.ten(R(61, 94), true)]; };
+  var checkSet = function () { return [I.ten(), I.hund(), I.half(true), I.ten(R(11, 39), true), I.hund(), I.ten(R(61, 94))]; };   /* fresh review 2: some check items he places the number himself */
 
   var S = [];
   S.push({ id: 'hook', sec: 'warm', label: 'The can drive', run: function (sc) {
@@ -75,36 +75,6 @@
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Look at the tens digit.', true]; var it = I.hund(262); PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Five or more rounds up.', true]; PV.ask(sc, I.half(true), 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
-  /* the big moment: the can report; each class's cans, rounded; a wrong end shows how far each end is */
-  var REP = [['Rabbi Toledano\'s class', 67, 'ten'], ['Rabbi Weiss\'s class', 85, 'ten'], ['The whole school', 342, 'hundred'], ['Rabbi Sasson\'s class', 96, 'ten']], ri = 0;
-  S.push({ id: 'big', sec: 'build', label: 'The can report', run: function bigRun(sc) {
-    var r = REP[ri]; window.__big = { ask: true }; STAGE.item();
-    var it = r[2] === 'ten' ? I.ten(r[1], true) : I.hund(r[1]); it.say = r[0] + ': ' + r[1] + ' cans. Round it.'; it.pay = 'About ' + it.n + ' cans!';
-    PV.ask(sc, it, 'learn', function (ok) { if (!ok) { bigRun(sc); return; } PV.log.product.push({ who: r[0], slip: 'about ' + it.n + ' cans' }); ri++; if (ri < REP.length) bigRun(sc); else PV.go(); },
-      { head: '<div class="guide"><img src="' + PIC.scene + '" alt="Boys pack cans into boxes" style="border-radius:12px;width:96px;height:64px;object-fit:cover"><p style="margin:0">Rabbi Toledano writes a report. Round each count.</p></div>' });
-  } });
-  S.push({ id: 'big2', sec: 'build', label: 'The can report', run: function (sc) {
-    var it = I.rounds(50); it.say = 'Which classes have about 50 cans?'; it.pay = 'All the 50s found!';
-    PV.ask(sc, it, 'learn', function () { PV.log.product.push({ who: 'about 50 cans', slip: it.find.join(', ') }); PV.go(); });
-  } });
-  S.push({ id: 'oops', sec: 'build', label: 'What went wrong?', run: function (sc) {
-    PV.ask(sc, { kind: 'pick', say: 'Shmuli rounded 43 to 50. What went wrong?', show: '<div class="guide" style="justify-content:center"><img src="' + PIC.shmuli + '" alt="Shmuli" style="width:84px;height:84px;border-radius:50%;object-fit:cover"><div class="num">43 → 50 ?</div></div>',
-      opts: ['The 3 is 0 to 4, so round down: 40.', 'He should round to the hundred: 100.', 'He should round to the five: 45.'], right: 0, n: 'round down',
-      why: '43 is 3 from 40 and 7 from 50. It rounds to 40.', pay: 'Round down!' }, 'learn', function () {
-      var it = I.ten(43); it.say = 'Fix it. Round 43 on the line.'; PV.ask(sc, it, 'learn', PV.go);
-    });
-  } });
-  S.push({ id: 'mixed', sec: 'mixed', label: 'Mixed review', run: function (sc) {
-    var items = [
-      { kind: 'pad', n: 280, say: 'What is 7 × 40?', show: '<div class="num" style="text-align:center">7 × 40 = <span style="color:#e0452b">?</span></div>', why: '7 × 4 = 28. 28 tens = <b>280</b>.' },
-      { kind: 'pad', n: 7, say: 'What is 56 ÷ 8?', show: '<div class="num" style="text-align:center">56 ÷ 8 = <span style="color:#e0452b">?</span></div>', why: '8 × 7 = 56: <b>7</b>.' },
-      { kind: 'pad', n: 49, say: 'What is 7 × 7?', show: '<div class="num" style="text-align:center">7 × 7 = <span style="color:#e0452b">?</span></div>', why: '7 × 7 = <b>49</b>.' },
-      { kind: 'pad', n: 345, say: 'What is 300 + 40 + 5?', show: '<div class="num" style="text-align:center">300 + 40 + 5 = <span style="color:#e0452b">?</span></div>', why: '<b>345</b>.' },
-      I.hund()   /* today's skill in the mixed review (MISTAKES 7) */
-    ];
-    var i = 0, one = function () { if (i >= items.length) { PV.go(); return; } PV.ask(sc, items[i], 'learn', function () { i++; one(); }, { head: '<p style="margin:0 0 4px;font-weight:800;color:#2e7a3c">Mixed review<span class="lvl">' + (i + 1) + ' of ' + items.length + '</span></p>' }); };
-    one();
-  } });
   var stars = 1;
   S.push({ id: 'check', sec: 'check', label: 'On your own', run: function (sc) {
     PV.show(sc, STAGE.say('Now <em>on your own</em>. 6 questions. No hints.') + '<p style="font-size:22px">Get 5 right to pass. Take your time.</p>');
@@ -118,7 +88,7 @@
       '<div class="home"><b>At home:</b> count the cans in your kitchen. About how many, to the nearest ten?</div>');
     window.__pv.done = true;
   } });
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, scene: { pic: PIC.scene, alt: 'Boys pack cans and boxes of pasta into cardboard boxes while their rebbe tapes one shut',
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ lean: true, game: { game: 'yard', skill: 'MATH.PV.L04.01' }, shufPicks: true, scene: { pic: PIC.scene, alt: 'Boys pack cans and boxes of pasta into cardboard boxes while their rebbe tapes one shut',
     /* every first-try right answer puts a can in the big box */
     grows: { drawn: true },   /* the cans are drawn by draw() below (no picture pieces) */
     draw: function (grew) { var k = Math.min(18, STAGE.state ? STAGE.state().filled : 0), h = '', C = ['#c0392b', '#2e7a3c', '#d4a017'];
