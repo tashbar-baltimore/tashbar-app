@@ -58,6 +58,7 @@
   "L23-VER": "session_015qpxB7YViKddtndJpY8BC1 (taken over 2026-12-22 05:25 UTC from L-23, quiet since 12-21 16:05; L23-G3 keeps the g3 FIX part): M2-VERIFY (all g2-math) and M3-VERIFY g3-math times/div/pat/sq/time3/unit3: rules check and robot play at both sizes on current files, fix what fails; branch claude/vigilant-archimedes-oc2ac1, merged into v2-all; lock claude/claim-m2-verify",
   "GR3-FIX": "G5-TAIL session_018i8rBwim55m2qdX1ffV1cc took the VERIFY (checks) replays over 2026-12-22 09:00 UTC (quiet since 05:59, nothing unmerged); was: session_015qpxB9RjEc4MiHpYMHajvV (taken over 2026-12-22 05:35 UTC from GR-FIX, no grammar commit since 02:53): grammar g3 FIX (18 S1: g3-1 2 9 14 18 19 22 25 28 29 30 31 35 38 39 41 45 48) and GR3 VERIFY (checks); lock claude/claim-gr3-fix",
   "WS3-VER": "session_01AAtYyoqZhSTVbPSg8HsHsb (taken over 2026-12-22 05:55 UTC from WS3, no commit since 01:36, two-hour rule): WS3-VERIFY, all 28 g3-words: rules count, pictures, robot play at 1366 and 390, fix what fails; lock claude/claim-ws3-verify",
+  "M678-S1": "session_01CJTs1epcLF4T32djrnbZUq (2026-12-22 13:40 UTC; S1-FIX session_01BjtXCSm242N5Ftc7dM72 quiet since about 05:00, two-hour rule): math S1-only FIX g6-math dec7 gcf7, g7-math dec8 circ8 geo8, g8-math root9 real9 (scene that grows and acts on it); lock claude/claim-m678-s1",
   "GR5-FIX2": "G5-TAIL session_018i8rBwim55m2qdX1ffV1cc took this over 2026-12-22 08:40 UTC (GR5-FIX2 session_01CJTs1epcLF4T32djrnbZUq quiet since 06:00, its finished work on claude/elegant-planck-mg8py6 brought into v2-all; was: taken over 2026-12-22 05:45 UTC from GR-BUILD, no commit since 02:48, two-hour rule; G5-TAIL took only its build rows): grammar g5 FIX (g5-1 2 4 5 7 8 9 11 12 14 36 39 40 45 46 47 48), CONNECT GAME (g5-16 17 18), VERIFY checks (g5-3 15 49); not g5-37 (REV-GR3-FIX); lock claude/claim-gr5-fix2",
   "GFX-KIT": "session_01A6aeydztWpWNa5jWaPmiTk (claimed 2026-12-22 06:01 UTC): section 2 of MONDAY START HERE, the shared camera / motion / scene / effects kit from Midbar 3D PR925; lock claude/claim-gfx-kit",
   "NARRATION": "session_01A6aeydztWpWNa5jWaPmiTk (claimed 2026-12-22 06:13 UTC, after GFX-KIT): adopt COORD-ROUTE-6 NARRATION.patch (stage.js + pv.js + 4 Watch me callers), a Skip from TLK, then a real Chromebook listen; lock claude/claim-narration",
@@ -253,6 +254,12 @@
    "re": "^g3-math/(est1|est2|frac3[a-e]|word3|pv10k|col3|mul3|rem3|geo3|dec3|per3|meas3a)$",
    "seat": "L23-G3",
    "why": "2026-12-22 04:45: L-23 quiet since 12-21 16:05 (two-hour rule); S1-FIX had it next, L23-G3 takes it so S1-FIX goes on to L-45"
+  },
+  {
+   "sn": "Math",
+   "re": "^(g6-math/(dec7|gcf7)|g7-math/(dec8|circ8|geo8)|g8-math/(root9|real9))$",
+   "seat": "M678-S1",
+   "why": "2026-12-22 13:40 UTC: S1-FIX quiet since about 05:00 (two-hour rule); its S1-only math FIX rows"
   },
   {
    "sn": "Math",
