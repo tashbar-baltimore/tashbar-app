@@ -235,7 +235,10 @@ module.exports = async function (browser) {
       let missed = how !== 'right', waited = false, coached = '', shots = 0, n = 0;
       while (n++ < 3000) { const st = await pg.evaluate(() => window.BAKERIDE.state()); if (!st || st.mode === 'end' || st.got >= goal) break;
         if (st.waiting) { waited = true; if (SHOTS && shots < 3) await pg.screenshot({ path: path.join(SHOTS, tag + '-' + shots++ + '-wait.png') }); }
-        if (how === 'middle') { if (st.waiting) await pg.keyboard.press('Enter'); await pg.waitForTimeout(60); continue; }
+        if (how === 'middle') { if (st.waiting) { if (!coached) coached = await pg.$eval('#rhint', e => e.textContent); await pg.keyboard.press('Enter'); await pg.waitForTimeout(400); const s3 = await pg.evaluate(() => window.BAKERIDE.state());   /* rev2 MUST 1: Enter frees the bike */
+            if (s3 && s3.mode !== 'end' && s3.got === st.got && s3.misses === st.misses && s3.waiting && s3.v < 1) { out.fails.push('Bakery ' + tag + ': Enter did not free the waiting bike'); break; }
+          }
+          await pg.waitForTimeout(60); continue; }
         const r = st.labels.indexOf(st.right), wrong = st.labels.findIndex((t, i) => t != null && i !== r), aim = !missed ? wrong : r;
         if (st.gap != null && st.gap < w * 0.9 && aim >= 0) {
           if (how === 'tap') { const ok = await pg.evaluate(t => { const e = [].slice.call(document.querySelectorAll('.bk-rsign')).filter(x => x.textContent === t && x.parentNode.style.visibility !== 'hidden')[0]; if (!e) return false; e.click(); return true; }, st.labels[aim]); if (ok) { await pg.waitForTimeout(500); continue; } }
@@ -253,6 +256,7 @@ module.exports = async function (browser) {
           else { await pg.keyboard.press('Enter'); await pg.waitForTimeout(400); const again = await pg.evaluate(() => window.BAKERIDE.state());
             if (!again || again.got !== 0) out.fails.push('Bakery ' + tag + ': Enter on the end card did not ride again');
             else out.oks.push('Bakery ' + tag + ': 10 boxes in ' + d.t.toFixed(1) + ' s (test speed x3), a wrong family coached ("' + coached + '"), pace ' + d.adapt.map(a => a[2]).join(' > ') + ', Enter rides again'); } }
+        else if (!/bottom|count/i.test(coached)) out.fails.push('Bakery ' + tag + ': the wait after 2 misses does not show how (' + coached + ')');
         else if (d.firsts >= 8 || !waited) out.fails.push('Bakery ' + tag + ': never steering earned ' + d.firsts + ' first tries (2 stars need 8) or the bike never waited (' + waited + ')');
         else out.oks.push('Bakery ' + tag + ': never steering: ' + d.firsts + ' of 10 first tries (cannot earn 2 stars), the bike waited after 2 misses'); }
       else { const st = await pg.evaluate(() => window.BAKERIDE.state()); if (!st || st.got < goal) out.fails.push('Bakery ' + tag + ': only ' + (st && st.got) + ' of ' + goal + ' boxes'); else out.oks.push('Bakery ' + tag + ': first ' + goal + ' boxes by tapping the labels'); }

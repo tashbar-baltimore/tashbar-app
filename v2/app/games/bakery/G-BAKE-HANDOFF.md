@@ -71,7 +71,15 @@
 - Opens: the map row "Delivery Run" (any morning he finished), "Ride the deliveries" on every morning's end card, `?ride=<level>`.
 - Checks: `BK_LV=B1,RUSH,RIDE node v2/tests/bakery.js` FAILS 0 (RIDE: 10 boxes by keys with one coached miss and Enter rides again; never-steering cannot earn 2 stars and the bike waits; 390 by tapping the labels). game-mistakes: bakery clean. Looked at 1366 and 390 (headless, 60 fps simulated; not a Chromebook).
 
-## Next (exact, after step 5)
-1. Fix every MUST in the fresh review `docs/v2-gallery/reviews/bakery-gbake-rev2.json` (REV of the Delivery Run).
+## Step 6 (2026-12-22, ~20:15 UTC): fresh review rev2 must-fixes done
+`docs/v2-gallery/reviews/bakery-gbake-rev2.json` (independent reviewer): 0 wrong answers in 20,000 rounds per level; scores 3-4, none below 3; ships:false for MUST 1. Fixed:
+- MUST 1 soft lock: `go()` no longer clears `stopFor`, so Enter / a family tap frees the waiting bike for good. Test: the never-steering ride presses Enter at each wait and fails if the bike stays stopped.
+- MUST 2 phone: the bike waits where the families are on screen (`min(1.9 bike widths, 80% of the width)`); looked at 390 waiting (3 labels visible) and Enter rides on.
+- MUST 3: after 2 misses the wait keeps the how ("Take your time. Bottom: count all the pieces. Top: count the dark ones. Then tap that family."); the test checks it.
+- Nice-to-haves (gaming): the right lane is now random each row, never the same lane 3 rows running (the bag of 3 gave away each group's last lane); look-alikes with the top smaller than the bottom come first, so skipping top-heavy labels is no shortcut in Grade 3.
+- Checks: `BK_LV=RIDE node v2/tests/bakery.js` FAILS 0 (never steering: 4 of 10). Still open from rev2: the pedal change is hard to see, the label covers the bike at the answer, lanes tight at 390.
+
+## Next (exact, after step 6)
+1. A re-check of rev2's MUSTs by a reviewer who did not build it (rev3), then the RULES KEPT line can be considered.
 2. Level-matched rides for Grade 3 (now every level rides on naming the part, like Ticket Rush): B3B equal fractions (the label that is the same amount), B3C wholes, B3D compare (ride to the bigger share).
 3. A person look on the board link `/games/bakery/index.html?ride=B1` at both sizes, and a real Chromebook frame rate.
