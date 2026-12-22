@@ -1815,12 +1815,16 @@
 "play": {
 "at": "eb39917a2",
 "both": true,
-"stale": []
+"stale": [
+"v2/app/g3-math/dec3.js"
+]
 },
 "rules": {
 "at": "506ad6308",
 "ok": true,
-"stale": []
+"stale": [
+"v2/app/g3-math/dec3.js"
+]
 }
 },
 "g3-math/div1": {
@@ -1868,11 +1872,9 @@
 "stale": []
 },
 "rules": {
-"at": "1f2f95e9f",
+"at": "8849cc977",
 "ok": true,
-"stale": [
-"v2/app/g3-math/div3.js"
-]
+"stale": []
 }
 },
 "g3-math/div4": {
@@ -2164,11 +2166,9 @@
 "stale": []
 },
 "rules": {
-"at": "1f2f95e9f",
+"at": "8849cc977",
 "ok": true,
-"stale": [
-"v2/app/g3-math/times1.js"
-]
+"stale": []
 }
 },
 "g3-math/times2": {
