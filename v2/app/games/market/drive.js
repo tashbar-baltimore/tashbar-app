@@ -97,17 +97,19 @@
     var play = document.getElementById('play'); if (!play) return done({ rival: o.rival, secs: 0 });
     mount(play); var calm = still(); o.calm = calm;
     var bg = new Image(); bg.src = o.bg;
-    var L = o.short ? 34 : 60, v0 = (o.lvl2 ? 14 : 11.5) * (1 + 0.035 * o.k) * (o.final ? 1.08 : 1) * (calm ? 0.8 : 1);
+    var pr = play.getBoundingClientRect(), phone = pr.height > pr.width * 1.1;   /* REV-G-MARKET: a phone street runs a little slower */
+    var L = o.short ? 34 : 60, v0 = (phone ? 0.85 : 1) * (o.lvl2 ? 14 : 11.5) * (1 + 0.035 * o.k) * (o.final ? 1.08 : 1) * (calm ? 0.8 : 1);
     var boost = o.boost === 2 ? 1.42 : o.boost === 1 ? 1.3 : 1, T0 = 60 / ((o.lvl2 ? 14 : 11.5) * (1 + 0.035 * o.k) * (calm ? 0.8 : 1));   /* seconds a plain clean stretch takes */
     var things = deal(o, L), me = 0, spd = v0 * boost, slow = 0, burst = 0, t = 0, SPEED = o.speed || 1, shake = 0;
     var rival = o.rival, rvBase = 0.86 / T0;   /* Dovi rides a steady bike: about 0.86 of a shop in the time a plain stretch takes */
     var S = (GFX && GFX.steer ? GFX.steer : steer0)({ lanes: [0, 1, 2], lane: o.lane == null ? 1 : o.lane, slide: 12, jumpV: 7.2, gravity: 26, onLand: function () { snd('sfx-pop-2', 0.25); } });
     var M = (GFX && GFX.meter ? GFX.meter : meter0)();
-    var sparks = [], words = [], stats = { bumps: 0, apples: 0, near: 0 }, rivalLane = 0, rivalWob = 0, wasAhead = null, finished = false;
+    var sparks = [], words = [], stats = { bumps: 0, apples: 0, near: 0 }, rivalLane = 0, rivalWob = 0, rivalGo = 0, wasAhead = null, finished = false;
     D.running = true; D.stats.stretches++; if (o.short) { D.stats.shortcuts++; note('shortcut'); } if (o.boost) { D.stats.boosts++; note('boost' + o.boost); }
     play.classList.add('mk-driving'); cv.classList.remove('out'); hopBtn.hidden = false;
     var line = o.short ? 'The shortcut! Through the alley!' : o.boost === 2 ? 'Shmuli races ahead!' : o.boost ? 'First try! Shmuli runs faster!' : o.final ? 'Faster now: the clock is ticking toward four!' : '';
-    hint.innerHTML = o.first ? '<b>Steer:</b> ↑ ↓ or tap a lane. <b>Hop:</b> Space.' : line ? '<b>' + line + '</b>' : '';
+    var touch = !!(window.matchMedia && matchMedia('(pointer: coarse)').matches);
+    hint.innerHTML = o.first ? (touch ? '<b>Steer:</b> tap a lane or swipe. <b>Hop:</b> tap Hop.' : '<b>Steer:</b> ↑ ↓ or tap a lane. <b>Hop:</b> Space.') : line ? '<b>' + line + '</b>' : '';
     hint.classList.toggle('on', !!hint.innerHTML); clearTimeout(hint._t); hint._t = setTimeout(function () { hint.classList.remove('on'); }, o.first ? 4000 / SPEED : 1800 / SPEED);
     if (o.boost || o.short) snd('sfx-whoosh', 0.45);
     D.race = { rival: rival, me: o.at, L: L };
@@ -137,7 +139,7 @@
     var LS = [0.84, 0.93, 1.04];   /* things farther away are a little smaller */
     function geo() { var z = size(), portrait = z.h > z.w * 1.1;
       if (portrait) { LY = [0.66, 0.765, 0.875]; } else LY = [0.715, 0.815, 0.925];
-      var hS = Math.min(z.h * (portrait ? 0.15 : 0.24), z.w * 0.32), view = portrait ? 17 : 27;
+      var hS = Math.min(z.h * (portrait ? 0.15 : 0.24), z.w * 0.32), view = portrait ? 23 : 27;   /* REV-G-MARKET: a wider view on a phone, so a young boy sees things in time */
       return { w: z.w, h: z.h, k: z.k, hS: hS, ppm: z.w / view, px: z.w * (portrait ? 0.24 : 0.2) }; }
     function laneY(g, l) { var i = Math.floor(clamp(l, 0, 1.999)), f = l - i; return g.h * (LY[i] + (LY[Math.min(2, i + 1)] - LY[i]) * f); }
     function laneS(l) { var i = Math.floor(clamp(l, 0, 1.999)), f = l - i; return LS[i] + (LS[Math.min(2, i + 1)] - LS[i]) * f; }
@@ -155,13 +157,13 @@
       for (var i = i0; i * w - off < g.w; i++) { var x = i * w - off + (g.w - w) / 2;   /* every other copy is mirrored, so the street runs on without a seam */
         if (((i % 2) + 2) % 2) { cx.save(); cx.translate(x + w, y); cx.scale(-1, 1); cx.drawImage(bg, 0, 0, w, h); cx.restore(); } else cx.drawImage(bg, x, y, w, h); }
       /* shade over the street (light only): the painting's own planters and stalls step back, so what is on the street stands out */
-      var sh = cx.createLinearGradient(0, g.h * (LY[0] - 0.12), 0, g.h); sh.addColorStop(0, 'rgba(40,24,8,0)'); sh.addColorStop(0.35, 'rgba(40,24,8,0.30)'); sh.addColorStop(1, 'rgba(40,24,8,0.42)');
+      var sh = cx.createLinearGradient(0, g.h * (LY[0] - 0.12), 0, g.h); sh.addColorStop(0, 'rgba(40,24,8,0)'); sh.addColorStop(0.3, 'rgba(40,24,8,0.36)'); sh.addColorStop(1, 'rgba(40,24,8,0.5)');
       cx.fillStyle = sh; cx.fillRect(0, g.h * (LY[0] - 0.12), g.w, g.h);
       if (o.final) { cx.fillStyle = 'rgba(120,40,70,0.22)'; cx.fillRect(0, 0, g.w, g.h); }   /* the light goes toward Shabbos */
     }
 
     function bump(th, g, sx, sy) { if (th.hit) return; th.hit = true; stats.bumps++; D.stats.bumps++; note('bump-' + th.kind);
-      slow = 0.9; shake = calm ? 0 : 0.35; snd('sfx-bump-1', 0.4);
+      slow = 0.9; shake = calm ? 0 : 0.35; rivalGo = 1.4;   /* while Shmuli picks himself up, Dovi pedals on hard: a bump can let him pass */ snd('sfx-bump-1', 0.4);
       var L2 = th.kind === 'goat' ? ['Oof! Sorry, goat!', 'Baa! The goat is not moving!', 'Bonk! That goat is stubborn!'] : th.kind === 'pumpkin' ? ['Boing! A bouncy pumpkin!', 'Oops! Pumpkin!'] : ['Quack! Excuse us, ducks!', 'Whoa, ducklings!'];
       say(L2[(Math.random() * L2.length) | 0], sx, sy - g.hS * 1.1);
       if (th.kind === 'goat') { th.off = 1; snd('sfx-animal-goats', 0.35); } else if (th.kind === 'pumpkin') { th.off = 1; th.vy = -6; snd('sfx-boing-1', 0.35); } else th.off = 1; }
@@ -179,8 +181,8 @@
       S.tick(dt);
       /* Dovi: steady, a little help when far behind and a little brake when far ahead, so the race stays close and exciting;
          he is still beaten by a clean run and first-try errands (the test plays both) */
-      var gap = rival - (o.at + me / L), rv = rvBase * (gap < -1.5 ? 1.2 : gap > 1.5 ? 0.8 : 1) * (rivalWob > 0 ? 0.5 : 1);
-      rival += rv * dt; rivalWob = Math.max(0, rivalWob - dt);
+      var gap = rival - (o.at + me / L), rv = rvBase * (gap < -1.5 ? 1.2 : gap > 1.5 ? 0.8 : gap < 0 && gap > -0.6 ? 1.15 : 1) * (rivalWob > 0 ? 0.5 : 1) * (rivalGo > 0 ? 2.2 : 1);
+      rival += rv * dt; rivalGo = Math.max(0, rivalGo - dt); rivalWob = Math.max(0, rivalWob - dt);
       var mine = o.at + me / L, ahead = rival > mine; if (wasAhead !== null && ahead !== wasAhead && Math.abs(rival - mine) < 0.3) {
         if (!ahead) { D.stats.passed++; note('pass'); say('You passed Dovi!', g.px + g.ppm * 2, g.h * 0.55, true); snd('sfx-bell-1', 0.4); spark(g.px + g.ppm * 2, g.h * 0.6, 14); }
         else { D.stats.passedBy++; note('passed-by'); say('Dovi zooms past! Catch him!', g.px + g.ppm * 3, g.h * 0.55); snd('sfx-bell-1', 0.5); } }
@@ -204,7 +206,7 @@
           else if (!th.near && dl < 1.05) { th.near = true; if (over) { note('hop-over'); say(th.kind === 'ducks' ? 'Hop! Over the ducklings!' : 'Hop! Right over it!', x, laneY(g, l) - g.hS); spark(x, laneY(g, l) - g.hS * 0.3, 10); }
             else { stats.near++; D.stats.near++; note('near'); say('Close one!', x, laneY(g, l) - g.hS * 1.05); spark(x, laneY(g, l) - g.hS * 0.4, 8); } } }
         draw.push({ l: l, f: function () {
-          var y = laneY(g, l), s = laneS(l), h = g.hS * s * (th.kind === 'goat' ? 0.7 : th.kind === 'ducks' ? 0.42 : th.kind === 'pumpkin' ? 0.42 : 0.25);
+          var y = laneY(g, l), s = laneS(l), h = g.hS * s * (th.kind === 'goat' ? 0.7 : th.kind === 'ducks' ? 0.6 : th.kind === 'pumpkin' ? 0.42 : 0.25);
           var ox = th.off ? th.off * g.ppm * (th.kind === 'goat' ? 2.5 : 4) : 0, oy = th.kind === 'pumpkin' && th.off ? Math.min(0, -th.off * 120 + th.off * th.off * 140) : 0;
           shadow(x + ox, y, h * (th.kind === 'ducks' ? 2.6 : 0.9));
           var rot = th.kind === 'pumpkin' ? -(th.x * 1.6 + (th.off || 0) * 8) : th.kind === 'ducks' ? Math.sin(t * 9) * 0.06 : th.kind === 'apple' ? Math.sin(t * 3 + th.x) * 0.15 : 0;

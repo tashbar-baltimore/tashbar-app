@@ -519,10 +519,10 @@
   }
   /* the race result: a line of its own, never instead of the stars (MONDAY: medals never stand in for getting the math right) */
   function race() { var won = R.race.rival < RUN, best = {}; try { best = JSON.parse(localStorage.getItem('mk-race') || '{}') || {}; } catch (x) {}
-    var b = best[R.lv] || { wins: 0, apples: 0 }, rec = R.race.apples > b.apples; if (won) b.wins++; if (rec) b.apples = R.race.apples; best[R.lv] = b;
+    var b = best[R.lv] || { wins: 0, apples: 0 }, had = !!best[R.lv], rec = R.race.apples > b.apples; if (won) b.wins++; if (rec) b.apples = R.race.apples; best[R.lv] = b;
     try { localStorage.setItem('mk-race', JSON.stringify(best)); } catch (x) {}
     return '<p class="mk-race' + (won ? ' won' : '') + '"><img src="' + PIC.dovi + '" alt="">' + (won ? 'You beat Dovi to Zeidy\'s door!' : 'Dovi got there first with the challos. Race him again!') +
-      '<span>' + R.race.apples + (R.race.apples === 1 ? ' apple' : ' apples') + ' picked up' + (rec && R.race.apples ? ' · a new best!' : '') + (b.wins ? ' · races won here: ' + b.wins : '') + '</span></p>'; }
+      '<span>' + R.race.apples + (R.race.apples === 1 ? ' apple' : ' apples') + ' picked up' + (had && rec && R.race.apples ? ' · a new best!' : '') + (b.wins ? ' · races won here: ' + b.wins : '') + '</span></p>'; }
   function backToLesson() { hush(); window.parent.postMessage('half-done', location.origin); }
 
   window.addEventListener('resize', place);

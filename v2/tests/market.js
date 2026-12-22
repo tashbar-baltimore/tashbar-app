@@ -108,7 +108,7 @@ module.exports = async function (browser) {
       await pg.click('#go');
       await pg.waitForSelector('.gk-open', { timeout: 8000 }).catch(() => {}); await pg.waitForTimeout(500); await shot('opening');
       const skip = await pg.$('.gk-skip'); if (skip) await skip.click();
-      let missed = 0, seen = 0, wide = 0, cover = 0; const mk = {};
+      let missed = 0, seen = 0, wide = 0, cover = 0, rights = 0; const mk = {};
       for (let step = 0; step < 30; step++) {
         await pg.waitForFunction(() => document.querySelector('.mk-card .mk-ask') && !document.querySelector('.gk-miss') || document.querySelector('.gk-pay') || document.querySelector('.mk-end'), null, { timeout: 15000 });
         if (await pg.$('.gk-pay, .mk-end')) break;
@@ -135,7 +135,7 @@ module.exports = async function (browser) {
           if (!wantTeach && await pg.$('.mk-again')) out.fails.push('Market Street ' + tag + ': the teaching came back after one miss');
           if (await pg.$('.mk-again')) { await pg.waitForTimeout(300); await shot('teach-again'); await pg.click('.mk-again button');   /* the same mistake twice: back to the teaching */
             await pg.waitForFunction(q => (window.__market.state().cur || {}).seq !== q, st.cur.seq, { timeout: 8000 }); }
-        } else { await pg.waitForTimeout(400); if (seen === 1) await shot('right');
+        } else { rights++; await pg.waitForTimeout(400); if (seen === 1) await shot('right');
           await pg.waitForFunction(q => (window.__market.state().cur || {}).seq !== q || document.querySelector('.gk-pay, .mk-end'), st.cur.seq, { timeout: 15000 }); }
         seen++;
       }
@@ -150,7 +150,7 @@ module.exports = async function (browser) {
         if (want.length) out.fails.push('Market Street ' + tag + ': street life missing ' + want.join(', ') + ' (log: ' + sl.join(' ') + ')');
         if (s.stage.firstTry !== s.firsts) out.fails.push('Market Street ' + tag + ': paid ' + s.stage.firstTry + ' times for ' + s.firsts + ' first-try right answers');
         /* G-MARKET THE RUN: he drove every stretch (one more than the errands: Zeidy's house to the first shop), and the end card says the race apart from the stars */
-        const run = 8 + missed * (lv.boss ? 2 : 1);
+        const run = rights;   /* every right answer drives one stretch */
         if (!s.drive || s.drive.stats.stretches < run + 1) out.fails.push('Market Street ' + tag + ': drove ' + (s.drive ? s.drive.stats.stretches : 0) + ' stretches, want ' + (run + 1) + ' (THE RUN)');
         const legs = await pg.evaluate(() => window.MKDRIVE.legs), avg = f => { const x = legs.filter(f).map(l => l.secs / Math.max(1, 1 + l.bumps * 0.25)); return x.length ? x.reduce((p, q) => p + q, 0) / x.length : null; };
         const plain = avg(l => !l.boost && !l.short), boosted = avg(l => l.boost && !l.short), cut = avg(l => l.short);
