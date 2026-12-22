@@ -1,0 +1,1375 @@
+{
+ "meta": {
+  "jobId": "W-0001",
+  "version": 2,
+  "status": "DRAFT, not reviewed",
+  "subject": "WRIT",
+  "grade": "4",
+  "unit": "4 Paragraphs",
+  "skill": "I can write a topic sentence that covers every detail.",
+  "buildsOn": "A paragraph has one big idea and details",
+  "from1": {
+   "lessonId": "WRIT.PARA.L05.06",
+   "title": "Umbrella sentence",
+   "sourceFile": "src/U_G4_WRIT_PARA.html"
+  },
+  "art": [
+   "w48-bakery-friday",
+   "w48-g4u1-opener",
+   "w48-umbrella",
+   "kabc-pic-umbrella",
+   "core-c45-p-bakery",
+   "core-c45-cast-yehuda",
+   "core-c45-cast-dovid",
+   "core-c45-cast-binyamin"
+  ],
+  "bg": "w48-umbrella"
+ },
+ "caseCard": {
+  "title": "The Crew's newsletter",
+  "slots": [
+   {
+    "id": "idea",
+    "label": "Big idea:",
+    "icon": "what"
+   },
+   {
+    "id": "small",
+    "label": "Too small:",
+    "icon": "what"
+   },
+   {
+    "id": "big",
+    "label": "Too big:",
+    "icon": "what"
+   },
+   {
+    "id": "mine",
+    "label": "My sentence:",
+    "icon": "who"
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "type": "hook",
+   "kick": "Writing",
+   "pic": "w48-bakery-friday",
+   "alt": "Friday morning in a kosher bakery: a boy braids challah while his friends watch",
+   "title": "Friday at the Bakery",
+   "say": "It is Friday at Abba Gold's bakery. The Glen Avenue Crew is helping. Avrumi needs one strong sentence for the Crew's newsletter.",
+   "button": "Start"
+  },
+  {
+   "type": "tapone",
+   "part": "Warm-up",
+   "title": "Quick look back",
+   "pic": "w48-g4u1-opener",
+   "alt": "Five boys around a kitchen table making a club newsletter",
+   "say": "Last time: a paragraph has one big idea and details. Tap the big idea.",
+   "items": [
+    {
+     "q": "Tap the big idea.",
+     "o": [
+      "The Crew makes a newsletter.",
+      "Avrumi draws the pictures.",
+      "Dovid staples the pages."
+     ],
+     "a": "The Crew makes a newsletter.",
+     "why": {
+      "Avrumi draws the pictures.": "That is one detail. Which one tells about all of them?",
+      "Dovid staples the pages.": "That is one detail. Which one tells about all of them?"
+     }
+    },
+    {
+     "q": "Tap the big idea.",
+     "o": [
+      "Yehuda sweeps the steps.",
+      "The boys clean up the shul.",
+      "Binyamin stacks the chairs."
+     ],
+     "a": "The boys clean up the shul.",
+     "why": {
+      "Yehuda sweeps the steps.": "That is one detail. Which one tells about all of them?",
+      "Binyamin stacks the chairs.": "That is one detail. Which one tells about all of them?"
+     }
+    }
+   ]
+  },
+  {
+   "type": "tip",
+   "say": "I can write a topic sentence that covers every detail.",
+   "rows": [
+    {
+     "say": "A topic sentence is an umbrella."
+    },
+    {
+     "say": "It must cover every detail."
+    },
+    {
+     "say": "Too small leaves some details out in the rain."
+    },
+    {
+     "say": "Too big talks about things not in the list."
+    }
+   ],
+   "pic": "w48-umbrella",
+   "alt": "A smiling boy in a bakery apron holds a big umbrella over three cards: a challah, a broom and a box of rugelach",
+   "button": "Show me",
+   "guide": "Watch how an umbrella sentence works.",
+   "part": "Learn"
+  },
+  {
+   "type": "umbrella",
+   "demo": true,
+   "slot": "idea",
+   "title": "Watch me test three sentences",
+   "say": "Here are Tzvi Hirsch's three jobs. Watch me hold up three sentences.",
+   "details": [
+    "Tzvi Hirsch braids the challah.",
+    "He sweeps the floor.",
+    "He packs the rugelach."
+   ],
+   "choices": [
+    {
+     "t": "Tzvi Hirsch helps at the bakery on Friday.",
+     "fit": "right",
+     "why": "Just right! It covers all three jobs."
+    },
+    {
+     "t": "Tzvi Hirsch sweeps the floor.",
+     "fit": "small",
+     "covers": 1,
+     "why": "Too small. It covers only the broom. Two jobs get wet."
+    },
+    {
+     "t": "Everyone is busy on Friday.",
+     "fit": "big",
+     "why": "Too big. It is about everyone, not Tzvi Hirsch."
+    }
+   ],
+   "part": "Watch me"
+  },
+  {
+   "type": "worked",
+   "title": "How I write one",
+   "slot": "",
+   "say": "Now watch me write my own. I do it in three steps.",
+   "details": [
+    "Avrumi writes the headline.",
+    "He draws the pictures.",
+    "He staples the pages."
+   ],
+   "steps": [
+    {
+     "say": "Step 1. I read every detail.",
+     "light": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "say": "Step 2. What job do all three share? Making the newsletter!",
+     "piece": "makes the club newsletter."
+    },
+    {
+     "say": "Step 3. Who is it about? Avrumi. I put who first.",
+     "piece": "Avrumi",
+     "first": true
+    },
+    {
+     "say": "Avrumi makes the club newsletter. It covers all three. Just right!",
+     "done": true
+    }
+   ],
+   "part": "Watch me"
+  },
+  {
+   "type": "worked",
+   "title": "One more, with Abba",
+   "say": "One more. Watch the same three steps.",
+   "details": [
+    "Abba lights the big ovens.",
+    "He mixes the dough.",
+    "He bakes the rolls."
+   ],
+   "steps": [
+    {
+     "say": "Step 1. I read every detail.",
+     "light": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "say": "Step 2. The job they share: making the bread.",
+     "piece": "makes the bread at the bakery."
+    },
+    {
+     "say": "Step 3. Who is it about? Abba. I put who first.",
+     "piece": "Abba",
+     "first": true
+    },
+    {
+     "say": "Abba makes the bread at the bakery. Why not 'Abba mixes the dough'? That is only one job.",
+     "done": true
+    }
+   ],
+   "part": "Watch me"
+  },
+  {
+   "type": "build",
+   "title": "Together: Dovid's jobs",
+   "say": "Build one sentence for Dovid. Start with who it is about.",
+   "details": [
+    "Dovid counts the coins.",
+    "He gives back change.",
+    "He writes each sale."
+   ],
+   "words": [
+    "Dovid",
+    "runs",
+    "the cash register."
+   ],
+   "extra": [
+    "gives back change",
+    "Everyone"
+   ],
+   "hint": 2,
+   "part": "Try it together"
+  },
+  {
+   "type": "build",
+   "title": "Together: Binyamin's jobs",
+   "say": "Build one sentence for Binyamin.",
+   "details": [
+    "Binyamin washes the trays.",
+    "He dries the pans.",
+    "He stacks the bowls."
+   ],
+   "words": [
+    "Binyamin",
+    "cleans",
+    "the dishes."
+   ],
+   "extra": [
+    "dries the pans",
+    "The bakery"
+   ],
+   "hint": 1,
+   "part": "Try it together"
+  },
+  {
+   "type": "whosright",
+   "title": "Who's right?",
+   "say": "Yehuda and Dovid each wrote a sentence. Who's right?",
+   "details": [
+    "Tzvi Hirsch cracks the eggs.",
+    "He pours in the flour.",
+    "He mixes the batter."
+   ],
+   "boys": [
+    {
+     "name": "Yehuda",
+     "pic": "core-c45-cast-yehuda",
+     "t": "Tzvi Hirsch mixes the batter.",
+     "ok": false,
+     "why": "Yehuda's covers only one job. The eggs and flour are left out."
+    },
+    {
+     "name": "Dovid",
+     "pic": "core-c45-cast-dovid",
+     "t": "Tzvi Hirsch makes the cake batter.",
+     "ok": true,
+     "why": "Dovid is right. Eggs, flour and mixing are all part of making the batter."
+    }
+   ],
+   "part": "Try it together"
+  },
+  {
+   "type": "build",
+   "title": "Together: Yehuda's jobs",
+   "say": "Build it on your own now.",
+   "details": [
+    "Yehuda hands out samples.",
+    "He holds the door.",
+    "He says good Shabbos."
+   ],
+   "words": [
+    "Yehuda",
+    "welcomes",
+    "the people",
+    "in line."
+   ],
+   "extra": [
+    "holds the door",
+    "The bakery"
+   ],
+   "hint": 0,
+   "part": "Try it together"
+  },
+  {
+   "type": "build",
+   "title": "Together: Avrumi's jobs",
+   "say": "Last one together. No words will light up this time.",
+   "details": [
+    "Avrumi carries the bags.",
+    "He walks them to each house.",
+    "He rings each bell."
+   ],
+   "words": [
+    "Avrumi",
+    "delivers",
+    "the orders."
+   ],
+   "extra": [
+    "rings each bell",
+    "Everyone",
+    "the bakery"
+   ],
+   "hint": 0,
+   "part": "Try it together"
+  },
+  {
+   "type": "sortfit",
+   "part": "Practice · Level 1",
+   "title": "Sort them: too small, just right, too big",
+   "say": "Tzvi Hirsch closes up. Sort each sentence onto the right umbrella.",
+   "details": [
+    "Tzvi Hirsch wipes the counter.",
+    "He sweeps the floor.",
+    "He turns off the lights."
+   ],
+   "slots": [
+    "small",
+    "",
+    "big"
+   ],
+   "cards": [
+    [
+     "He turns off the lights.",
+     0,
+     "That is only one job."
+    ],
+    [
+     "Tzvi Hirsch closes up the bakery.",
+     1,
+     "It covers all three jobs."
+    ],
+    [
+     "Friday is a busy day.",
+     2,
+     "That is about the whole day, not his jobs."
+    ],
+    [
+     "Tzvi Hirsch cleans up at the end of the day.",
+     1,
+     "Also just right: all three jobs."
+    ]
+   ],
+   "spares": [
+    [
+     "Tzvi Hirsch wipes the counter.",
+     0,
+     "That is only one job."
+    ],
+    [
+     "Bakeries sell bread.",
+     2,
+     "That is about every bakery."
+    ]
+   ]
+  },
+  {
+   "type": "umbrella",
+   "part": "Practice · Level 2",
+   "title": "Pick the umbrella for Binyamin",
+   "say": "Drag the sentence that covers all three onto the umbrella.",
+   "details": [
+    "Binyamin ties the boxes.",
+    "He writes each name.",
+    "He lines them up by the door."
+   ],
+   "choices": [
+    {
+     "t": "Binyamin gets the orders ready.",
+     "fit": "right",
+     "why": "Yes! It covers all three."
+    },
+    {
+     "t": "Binyamin ties the boxes.",
+     "fit": "small",
+     "covers": 0,
+     "why": "Too small. That is only one detail."
+    },
+    {
+     "t": "The bakery sells many things.",
+     "fit": "big",
+     "why": "Too big. It is not about Binyamin's jobs."
+    }
+   ],
+   "spare": {
+    "type": "umbrella",
+    "part": "Practice · Level 2",
+    "title": "A fresh one: Dovid",
+    "say": "Here is a fresh one. Which covers all three?",
+    "details": [
+     "Dovid wraps the challah.",
+     "He puts it in a bag.",
+     "He hands it over."
+    ],
+    "choices": [
+     {
+      "t": "Dovid packs the challah for each customer.",
+      "fit": "right",
+      "why": "Yes! It covers all three."
+     },
+     {
+      "t": "He puts it in a bag.",
+      "fit": "small",
+      "covers": 1,
+      "why": "Too small. That is only one detail."
+     },
+     {
+      "t": "Challah is soft.",
+      "fit": "big",
+      "why": "Too big. It is not about Dovid's jobs."
+     }
+    ]
+   }
+  },
+  {
+   "type": "umbrella",
+   "part": "Practice · Level 2",
+   "title": "Pick the umbrella for Yehuda",
+   "say": "Drag the sentence that covers all three onto the umbrella.",
+   "details": [
+    "Yehuda fills the sugar jar.",
+    "He puts out napkins.",
+    "He sets out the cups."
+   ],
+   "choices": [
+    {
+     "t": "Yehuda sets up the snack table.",
+     "fit": "right",
+     "why": "Yes! It covers all three."
+    },
+    {
+     "t": "Yehuda puts out napkins.",
+     "fit": "small",
+     "covers": 1,
+     "why": "Too small. That is only one detail."
+    },
+    {
+     "t": "People like to eat.",
+     "fit": "big",
+     "why": "Too big. It is not about Yehuda's jobs."
+    }
+   ],
+   "spare": {
+    "type": "umbrella",
+    "part": "Practice · Level 2",
+    "title": "A fresh one: Binyamin",
+    "say": "Here is a fresh one. Which covers all three?",
+    "details": [
+     "Binyamin pours the milk.",
+     "He sets out the cups.",
+     "He hands out the cookies."
+    ],
+    "choices": [
+     {
+      "t": "Binyamin serves the snack.",
+      "fit": "right",
+      "why": "Yes! It covers all three."
+     },
+     {
+      "t": "Binyamin sets out the cups.",
+      "fit": "small",
+      "covers": 1,
+      "why": "Too small. That is only one detail."
+     },
+     {
+      "t": "Snacks are yummy.",
+      "fit": "big",
+      "why": "Too big. It is not about Binyamin's jobs."
+     }
+    ]
+   }
+  },
+  {
+   "type": "umbrella",
+   "part": "Practice · Level 2",
+   "title": "Pick the umbrella for Abba",
+   "say": "Drag the sentence that covers all three onto the umbrella.",
+   "details": [
+    "Abba checks the oven heat.",
+    "He watches the clock.",
+    "He pulls out the trays on time."
+   ],
+   "choices": [
+    {
+     "t": "Abba makes sure nothing burns.",
+     "fit": "right",
+     "why": "Yes! It covers all three."
+    },
+    {
+     "t": "Abba watches the clock.",
+     "fit": "small",
+     "covers": 1,
+     "why": "Too small. That is only one detail."
+    },
+    {
+     "t": "Ovens are very hot.",
+     "fit": "big",
+     "why": "Too big. It is not about Abba's jobs."
+    }
+   ],
+   "spare": {
+    "type": "umbrella",
+    "part": "Practice · Level 2",
+    "title": "A fresh one: Yehuda",
+    "say": "Here is a fresh one. Which covers all three?",
+    "details": [
+     "Yehuda counts the rolls.",
+     "He puts six in a bag.",
+     "He writes the price on it."
+    ],
+    "choices": [
+     {
+      "t": "Yehuda bags the rolls for sale.",
+      "fit": "right",
+      "why": "Yes! It covers all three."
+     },
+     {
+      "t": "Yehuda counts the rolls.",
+      "fit": "small",
+      "covers": 0,
+      "why": "Too small. That is only one detail."
+     },
+     {
+      "t": "Rolls are made from dough.",
+      "fit": "big",
+      "why": "Too big. It is not about Yehuda's jobs."
+     }
+    ]
+   }
+  },
+  {
+   "type": "umbrella",
+   "part": "Practice · Level 2",
+   "title": "Pick the umbrella for Avrumi",
+   "say": "Drag the sentence that covers all three onto the umbrella.",
+   "details": [
+    "Avrumi writes the price signs.",
+    "He tapes them up.",
+    "He fixes a wrong price."
+   ],
+   "choices": [
+    {
+     "t": "Avrumi takes care of the price signs.",
+     "fit": "right",
+     "why": "Yes! It covers all three."
+    },
+    {
+     "t": "Avrumi fixes a wrong price.",
+     "fit": "small",
+     "covers": 2,
+     "why": "Too small. That is only one detail."
+    },
+    {
+     "t": "Signs are everywhere.",
+     "fit": "big",
+     "why": "Too big. It is not about Avrumi's jobs."
+    }
+   ],
+   "spare": {
+    "type": "umbrella",
+    "part": "Practice · Level 2",
+    "title": "A fresh one: Avrumi",
+    "say": "Here is a fresh one. Which covers all three?",
+    "details": [
+     "Avrumi wipes the windows.",
+     "He sweeps the steps.",
+     "He waters the plant by the door."
+    ],
+    "choices": [
+     {
+      "t": "Avrumi makes the front of the bakery look nice.",
+      "fit": "right",
+      "why": "Yes! It covers all three."
+     },
+     {
+      "t": "Avrumi sweeps the steps.",
+      "fit": "small",
+      "covers": 1,
+      "why": "Too small. That is only one detail."
+     },
+     {
+      "t": "Stores have windows.",
+      "fit": "big",
+      "why": "Too big. It is not about Avrumi's jobs."
+     }
+    ]
+   }
+  },
+  {
+   "type": "write",
+   "part": "Practice · Level 3",
+   "slot": "mine",
+   "title": "Write it: Binyamin",
+   "say": "Type one sentence that covers all three of Binyamin's jobs.",
+   "details": [
+    "Binyamin sifts the flour.",
+    "He measures the sugar.",
+    "He cracks the eggs."
+   ],
+   "min": 3,
+   "max": 14,
+   "keys": [
+    {
+     "w": [
+      "Binyamin",
+      "he"
+     ],
+     "tip": "Name who it is about."
+    },
+    {
+     "w": [
+      "cake",
+      "bake",
+      "baking",
+      "batter",
+      "ingredients",
+      "recipe",
+      "ready",
+      "makes",
+      "getting",
+      "gets",
+      "prepares",
+      "mix",
+      "bakes",
+      "helps",
+      "cooks",
+      "boxes",
+      "prepares",
+      "makes",
+      "serves",
+      "works"
+     ],
+     "tip": "Tell the one job all three share."
+    }
+   ],
+   "traps": [
+    {
+     "w": [
+      "sifts the flour",
+      "measures the sugar",
+      "cracks the eggs"
+     ],
+     "tip": "That is one detail. Cover all three."
+    },
+    {
+     "w": [
+      "everyone",
+      "everything",
+      "all day"
+     ],
+     "tip": "Too big. Tell about Binyamin's job."
+    }
+   ],
+   "model": "Binyamin gets the cake ready."
+  },
+  {
+   "type": "write",
+   "part": "Practice · Level 3",
+   "slot": "mine",
+   "title": "Write it: Dovid",
+   "say": "Type one sentence that covers all three of Dovid's jobs.",
+   "details": [
+    "Dovid takes each order.",
+    "He finds the right challah.",
+    "He puts it in a bag."
+   ],
+   "min": 3,
+   "max": 14,
+   "keys": [
+    {
+     "w": [
+      "Dovid",
+      "he"
+     ],
+     "tip": "Name who it is about."
+    },
+    {
+     "w": [
+      "order",
+      "orders",
+      "customer",
+      "customers",
+      "serves",
+      "helps",
+      "fills",
+      "packs",
+      "sells",
+      "gives",
+      "bakes",
+      "helps",
+      "cooks",
+      "boxes",
+      "prepares",
+      "makes",
+      "serves",
+      "works"
+     ],
+     "tip": "Tell the one job all three share."
+    }
+   ],
+   "traps": [
+    {
+     "w": [
+      "takes each order",
+      "finds the right",
+      "puts it in a bag"
+     ],
+     "tip": "That is one detail. Cover all three."
+    },
+    {
+     "w": [
+      "everyone",
+      "everything",
+      "all day"
+     ],
+     "tip": "Too big. Tell about Dovid's job."
+    }
+   ],
+   "model": "Dovid fills each customer's order."
+  },
+  {
+   "type": "tapone",
+   "part": "What went wrong?",
+   "title": "What went wrong?",
+   "say": "Binyamin wrote this sentence for Yehuda's jobs. What is wrong with it?",
+   "items": [
+    {
+     "details": [
+      "Yehuda wipes the trays.",
+      "He sweeps the floor.",
+      "He takes out the trash."
+     ],
+     "wrote": {
+      "who": "Binyamin",
+      "t": "Yehuda wipes the trays."
+     },
+     "q": "What went wrong?",
+     "o": [
+      "It covers only one job.",
+      "It is too big.",
+      "It has no end mark."
+     ],
+     "a": "It covers only one job.",
+     "why": {
+      "It is too big.": "Look again. It tells only one job, the trays.",
+      "It has no end mark.": "It has a period. Count the jobs it covers."
+     }
+    }
+   ]
+  },
+  {
+   "type": "build",
+   "title": "Fix it",
+   "say": "Now fix Binyamin's sentence. Build one that covers all three.",
+   "details": [
+    "Yehuda wipes the trays.",
+    "He sweeps the floor.",
+    "He takes out the trash."
+   ],
+   "words": [
+    "Yehuda",
+    "cleans up",
+    "the bakery."
+   ],
+   "extra": [
+    "wipes the trays",
+    "Everyone"
+   ],
+   "hint": 0,
+   "part": "What went wrong?"
+  },
+  {
+   "type": "write",
+   "part": "Practice · Level 3",
+   "slot": "mine",
+   "title": "Write it: Yehuda",
+   "say": "Type one sentence for Yehuda's three jobs.",
+   "details": [
+    "Yehuda folds the boxes.",
+    "He puts in the rugelach.",
+    "He tapes each box shut."
+   ],
+   "min": 3,
+   "max": 14,
+   "keys": [
+    {
+     "w": [
+      "Yehuda",
+      "he"
+     ],
+     "tip": "Name who it is about."
+    },
+    {
+     "w": [
+      "pack",
+      "packs",
+      "packing",
+      "ready",
+      "boxes up",
+      "fills",
+      "gets",
+      "bakes",
+      "helps",
+      "cooks",
+      "boxes",
+      "prepares",
+      "makes",
+      "serves",
+      "works"
+     ],
+     "tip": "Tell the one job all three share."
+    }
+   ],
+   "traps": [
+    {
+     "w": [
+      "folds the boxes",
+      "puts in the rugelach",
+      "tapes each box"
+     ],
+     "tip": "That is one detail. Cover all three."
+    },
+    {
+     "w": [
+      "everyone",
+      "everything",
+      "all day"
+     ],
+     "tip": "Too big. Tell about Yehuda's job."
+    }
+   ],
+   "model": "Yehuda packs the rugelach boxes.",
+   "why": {
+    "q": "Why not “He tapes each box shut”?",
+    "o": [
+     "It is only one detail.",
+     "It is too big.",
+     "It asks a question."
+    ],
+    "a": "It is only one detail."
+   }
+  },
+  {
+   "type": "bigpara",
+   "part": "Big moment",
+   "say": "Now write the Crew's paragraph for the newsletter. Five steps.",
+   "pic": "w48-g4u1-opener",
+   "topic": {
+    "say": "Step 1. Write the umbrella sentence for the whole Crew's Friday.",
+    "min": 3,
+    "max": 14,
+    "keys": [
+     {
+      "w": [
+       "crew",
+       "boys",
+       "we",
+       "friends",
+       "glen avenue"
+      ],
+      "tip": "Name who: the Crew, or the boys."
+     },
+     {
+      "w": [
+       "help",
+       "helps",
+       "helped",
+       "helping",
+       "work",
+       "works",
+       "worked",
+       "bakery",
+       "friday",
+       "makes",
+       "bakes",
+       "busy"
+      ],
+      "tip": "Tell the one job they all share."
+     }
+    ],
+    "traps": [
+     {
+      "w": [
+       "braids",
+       "cash register",
+       "dishes",
+       "welcomes"
+      ],
+      "tip": "That is one boy's job. Cover the whole Crew."
+     }
+    ],
+    "model": "The Glen Avenue Crew helps at the bakery on Friday."
+   },
+   "strips": [
+    [
+     "Tzvi Hirsch braids the challah.",
+     true
+    ],
+    [
+     "Dovid runs the cash register.",
+     true
+    ],
+    [
+     "Binyamin cleans the dishes.",
+     true
+    ],
+    [
+     "Yehuda welcomes the people in line.",
+     true
+    ],
+    [
+     "Dovid's brother got a new bike.",
+     false,
+     "That is not about the bakery. It sticks out of the umbrella."
+    ],
+    [
+     "The bus was late on Monday.",
+     false,
+     "That is not about Friday at the bakery. It gets wet."
+    ]
+   ],
+   "closing": {
+    "say": "Step 3. Pick a closing sentence. It says the big idea in new words.",
+    "o": [
+     "Working together made Friday fun for the Crew.",
+     "Tzvi Hirsch braids the challah.",
+     "Dovid likes red bikes."
+    ],
+    "a": "Working together made Friday fun for the Crew.",
+    "why": {
+     "Tzvi Hirsch braids the challah.": "That repeats one detail. A closing says the big idea in new words.",
+     "Dovid likes red bikes.": "That is off topic. Close with the big idea."
+    }
+   },
+   "head": {
+    "say": "Step 4. Pick a headline for the page.",
+    "o": [
+     "The Crew Helps at the Bakery",
+     "Bikes and Buses",
+     "My Favorite Color"
+    ],
+    "a": "The Crew Helps at the Bakery",
+    "why": {
+     "Bikes and Buses": "That is not what the paragraph is about.",
+     "My Favorite Color": "That is not what the paragraph is about."
+    }
+   },
+   "title": "Write the newsletter paragraph"
+  },
+  {
+   "type": "tapone",
+   "part": "Mixed review",
+   "title": "Mixed review",
+   "pic": "core-c45-p-bakery",
+   "alt": "Friday morning in a kosher bakery",
+   "say": "Mixed review. Some from today, some from before.",
+   "items": [
+    {
+     "q": "Which is a complete sentence?",
+     "o": [
+      "Braids the challah.",
+      "Tzvi Hirsch braids the challah.",
+      "The challah on Friday."
+     ],
+     "a": "Tzvi Hirsch braids the challah.",
+     "why": {
+      "Braids the challah.": "Who braids it? A sentence needs a who.",
+      "The challah on Friday.": "What happens? A sentence needs an action."
+     }
+    },
+    {
+     "q": "Which sentence is written right?",
+     "o": [
+      "dovid sweeps the floor",
+      "Dovid sweeps the floor",
+      "Dovid sweeps the floor."
+     ],
+     "a": "Dovid sweeps the floor.",
+     "why": {
+      "dovid sweeps the floor": "Start with a capital. End with a mark.",
+      "Dovid sweeps the floor": "It needs a period at the end."
+     }
+    },
+    {
+     "q": "Yehuda sings. He claps. He dances at the wedding. Which covers all three?",
+     "o": [
+      "Yehuda claps.",
+      "Yehuda has fun at the wedding.",
+      "Weddings are long."
+     ],
+     "a": "Yehuda has fun at the wedding.",
+     "why": {
+      "Yehuda claps.": "Too small. Only one detail.",
+      "Weddings are long.": "Too big. It is not about Yehuda."
+     }
+    },
+    {
+     "q": "The big idea: Binyamin cleans the dishes. Which detail does NOT fit?",
+     "o": [
+      "He washes the trays.",
+      "He dries the pans.",
+      "He eats a roll."
+     ],
+     "a": "He eats a roll.",
+     "why": {
+      "He washes the trays.": "Washing trays is cleaning dishes. It fits.",
+      "He dries the pans.": "Drying pans is cleaning dishes. It fits."
+     }
+    }
+   ]
+  },
+  {
+   "type": "checkset",
+   "part": "On your own",
+   "title": "On your own",
+   "say": "Six on your own. No hints. Drag the umbrella sentence for each.",
+   "pass": 5,
+   "sets": [
+    [
+     {
+      "details": [
+       "Dovid hands out siddurim.",
+       "He puts out chairs.",
+       "He turns on the lights."
+      ],
+      "choices": [
+       {
+        "t": "Dovid sets up the shul.",
+        "fit": "right",
+        "why": "Yes! It covers all three."
+       },
+       {
+        "t": "Dovid puts out chairs.",
+        "fit": "small",
+        "covers": 1,
+        "why": "Too small. That is only one detail."
+       },
+       {
+        "t": "Shul is a special place.",
+        "fit": "big",
+        "why": "Too big. It is not about Dovid's jobs."
+       }
+      ],
+      "who": "Dovid"
+     },
+     {
+      "details": [
+       "Binyamin reads the chapter.",
+       "He answers the questions.",
+       "He checks his spelling."
+      ],
+      "choices": [
+       {
+        "t": "Binyamin does his homework.",
+        "fit": "right",
+        "why": "Yes! It covers all three."
+       },
+       {
+        "t": "Binyamin checks his spelling.",
+        "fit": "small",
+        "covers": 2,
+        "why": "Too small. That is only one detail."
+       },
+       {
+        "t": "School has a lot of work.",
+        "fit": "big",
+        "why": "Too big. It is not about Binyamin's jobs."
+       }
+      ],
+      "who": "Binyamin"
+     },
+     {
+      "details": [
+       "Yehuda hangs the paper chains.",
+       "He puts up the pictures.",
+       "He ties on the fruit."
+      ],
+      "choices": [
+       {
+        "t": "Yehuda decorates the sukkah.",
+        "fit": "right",
+        "why": "Yes! It covers all three."
+       },
+       {
+        "t": "Yehuda ties on the fruit.",
+        "fit": "small",
+        "covers": 2,
+        "why": "Too small. That is only one detail."
+       },
+       {
+        "t": "Sukkos is a happy time.",
+        "fit": "big",
+        "why": "Too big. It is not about Yehuda's jobs."
+       }
+      ],
+      "who": "Yehuda"
+     },
+     {
+      "details": [
+       "Avrumi packs a snack.",
+       "He fills his water bottle.",
+       "He finds his hat."
+      ],
+      "choices": [
+       {
+        "t": "Avrumi packs his things for the trip.",
+        "fit": "right",
+        "why": "Yes! It covers all three."
+       },
+       {
+        "t": "Avrumi packs a snack.",
+        "fit": "small",
+        "covers": 0,
+        "why": "Too small. That is only one detail."
+       },
+       {
+        "t": "Trips are fun.",
+        "fit": "big",
+        "why": "Too big. It is not about Avrumi's jobs."
+       }
+      ],
+      "who": "Avrumi"
+     },
+     {
+      "details": [
+       "Tzvi Hirsch digs holes.",
+       "He drops in seeds.",
+       "He waters the rows."
+      ],
+      "choices": [
+       {
+        "t": "Tzvi Hirsch plants a garden.",
+        "fit": "right",
+        "why": "Yes! It covers all three."
+       },
+       {
+        "t": "Tzvi Hirsch digs holes.",
+        "fit": "small",
+        "covers": 0,
+        "why": "Too small. That is only one detail."
+       },
+       {
+        "t": "Plants need sun.",
+        "fit": "big",
+        "why": "Too big. It is not about Tzvi Hirsch's jobs."
+       }
+      ],
+      "who": "Tzvi Hirsch"
+     },
+     {
+      "details": [
+       "Abba checks the tires.",
+       "He fills the gas tank.",
+       "He packs the trunk."
+      ],
+      "choices": [
+       {
+        "t": "Abba gets the car ready for the trip.",
+        "fit": "right",
+        "why": "Yes! It covers all three."
+       },
+       {
+        "t": "Abba checks the tires.",
+        "fit": "small",
+        "covers": 0,
+        "why": "Too small. That is only one detail."
+       },
+       {
+        "t": "Cars take people places.",
+        "fit": "big",
+        "why": "Too big. It is not about Abba's jobs."
+       }
+      ],
+      "who": "Abba"
+     }
+    ],
+    [
+     {
+      "details": [
+       "Binyamin feeds the fish.",
+       "He cleans the tank.",
+       "He changes the water."
+      ],
+      "choices": [
+       {
+        "t": "Binyamin takes care of his fish.",
+        "fit": "right",
+        "why": "Yes! It covers all three."
+       },
+       {
+        "t": "Binyamin feeds the fish.",
+        "fit": "small",
+        "covers": 0,
+        "why": "Too small. That is only one detail."
+       },
+       {
+        "t": "Fish live in water.",
+        "fit": "big",
+        "why": "Too big. It is not about Binyamin's jobs."
+       }
+      ],
+      "who": "Binyamin"
+     },
+     {
+      "details": [
+       "Dovid puts out the candlesticks.",
+       "He sets the plates.",
+       "He folds the napkins."
+      ],
+      "choices": [
+       {
+        "t": "Dovid sets the Shabbos table.",
+        "fit": "right",
+        "why": "Yes! It covers all three."
+       },
+       {
+        "t": "Dovid folds the napkins.",
+        "fit": "small",
+        "covers": 2,
+        "why": "Too small. That is only one detail."
+       },
+       {
+        "t": "Erev Shabbos is busy.",
+        "fit": "big",
+        "why": "Too big. It is not about Dovid's jobs."
+       }
+      ],
+      "who": "Dovid"
+     },
+     {
+      "details": [
+       "Yehuda shovels the steps.",
+       "He salts the path.",
+       "He clears off the car."
+      ],
+      "choices": [
+       {
+        "t": "Yehuda clears away the snow.",
+        "fit": "right",
+        "why": "Yes! It covers all three."
+       },
+       {
+        "t": "Yehuda salts the path.",
+        "fit": "small",
+        "covers": 1,
+        "why": "Too small. That is only one detail."
+       },
+       {
+        "t": "Winter is cold.",
+        "fit": "big",
+        "why": "Too big. It is not about Yehuda's jobs."
+       }
+      ],
+      "who": "Yehuda"
+     },
+     {
+      "details": [
+       "Avrumi sets up the board.",
+       "He teaches the rules.",
+       "He plays a game with his brother."
+      ],
+      "choices": [
+       {
+        "t": "Avrumi teaches his brother chess.",
+        "fit": "right",
+        "why": "Yes! It covers all three."
+       },
+       {
+        "t": "Avrumi sets up the board.",
+        "fit": "small",
+        "covers": 0,
+        "why": "Too small. That is only one detail."
+       },
+       {
+        "t": "Games are fun.",
+        "fit": "big",
+        "why": "Too big. It is not about Avrumi's jobs."
+       }
+      ],
+      "who": "Avrumi"
+     },
+     {
+      "details": [
+       "Tzvi Hirsch pumps the tires.",
+       "He oils the chain.",
+       "He tightens the seat."
+      ],
+      "choices": [
+       {
+        "t": "Tzvi Hirsch fixes up his bike.",
+        "fit": "right",
+        "why": "Yes! It covers all three."
+       },
+       {
+        "t": "Tzvi Hirsch oils the chain.",
+        "fit": "small",
+        "covers": 1,
+        "why": "Too small. That is only one detail."
+       },
+       {
+        "t": "Bikes have two wheels.",
+        "fit": "big",
+        "why": "Too big. It is not about Tzvi Hirsch's jobs."
+       }
+      ],
+      "who": "Tzvi Hirsch"
+     },
+     {
+      "details": [
+       "Dovid sorts the sefarim.",
+       "He wipes the shelves.",
+       "He puts back each sefer."
+      ],
+      "choices": [
+       {
+        "t": "Dovid takes care of the sefarim shelf.",
+        "fit": "right",
+        "why": "Yes! It covers all three."
+       },
+       {
+        "t": "Dovid wipes the shelves.",
+        "fit": "small",
+        "covers": 1,
+        "why": "Too small. That is only one detail."
+       },
+       {
+        "t": "There are many books in the world.",
+        "fit": "big",
+        "why": "Too big. It is not about Dovid's jobs."
+       }
+      ],
+      "who": "Dovid"
+     }
+    ]
+   ]
+  },
+  {
+   "type": "done",
+   "title": "Paragraph done!",
+   "alone": "right on my own",
+   "say": "You wrote the Crew's paragraph. Every detail is under the umbrella.",
+   "pic": "w48-g4u1-opener",
+   "alt": "Five boys around a kitchen table making a club newsletter",
+   "home": "At home: tell your family one umbrella sentence about your Friday. Then tell three details it covers."
+  }
+ ]
+}

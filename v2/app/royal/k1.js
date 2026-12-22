@@ -22,7 +22,7 @@ export function isK1(boy) { return !!boy && boy.kind === 'kid' && boy.grade != n
 /* Lane 3's day (royal/today.js loadDay: {core, addons}) -> the K-1 path's {assigned, done}. One place says what is assigned.
    An item names a K piece as "K Numbers/<id>", "nk:<id>" or "kk:<id>", or by its bare id when only one pack has it; anything else is not a K-1 piece. */
 export function k1FromDay(day, packs) {
-  const tag = {nk:'K Numbers', kk:'K Kriyah'}, assigned = [], done = [];
+  const tag = {nk:'K Numbers', kk:'K Kriyah', kq:'Kriyah Kingdom'}, assigned = [], done = [];
   [...((day && day.core) || []), ...((day && day.addons) || [])].forEach(it => {
     const raw = String((it && it.id) || '').replace(/#\d+$/, ''); let pack = null, id = raw, m;
     if ((m = raw.match(/^(nk|kk):(.+)$/))) { pack = tag[m[1]]; id = m[2]; }
@@ -63,8 +63,11 @@ export const FRONT = {pics:['world-k1-castle-1', 'world-k1-castle-2'], w:2200, h
 /* ---------- his grade's packs, each in its own skill order (only K has 2.0 packs today; Grade 1 joins as its games come to 2.0) ----------
    A stone's picture borrows a library icon by the stop's kind until each game has its own stone picture. */
 const KIND_PIC = k => ({book:'ycw-ic-lessons', trophy:'ycw-ic-trophy'}[k] || 'ycw-ic-games');
-export async function k1Packs(grade, base, pics) {
+export async function k1Packs(grade, base, pics, opt) {
   base = base || './'; pics = pics || '/pics/'; const out = {};
+  /* Kriyah Kingdom (docs/kriah/INTO-2.0.md step 5): THE K-1 Kriyah course, Grade 1 too. Shown only on a look link (?kingdom) until an approver's
+     own APPROVED FOR 2.0 line; then it takes K Kriyah's place in one step (the live K Kriyah stays exactly as it is until then). */
+  if (opt && opt.kingdom && isK1Grade(grade)) { try { const {kriyahStone} = await import('./kriyah.js'); out['Kriyah Kingdom'] = [kriyahStone(base, pics)]; } catch (e) {} }
   if (!(grade === 0 || grade === '0' || grade === 'K' || grade === 'k')) return out;
   try {
     if (!self.NK_UNITS) await new Promise(res => { const sc = document.createElement('script'); sc.src = base + 'k-numbers/units.js'; sc.onload = sc.onerror = res; document.head.appendChild(sc); });
@@ -86,10 +89,12 @@ export function k1Passed(packs) {
 export function k1Game(stone, opts) {
   opts = opts || {};
   const p = document.createElement('div'); p.className = 'k1-game'; p.setAttribute('role', 'dialog'); p.setAttribute('aria-label', stone.name);
-  p.innerHTML = `<iframe title="${String(stone.name).replace(/"/g, '&quot;')}" allow="autoplay; fullscreen" src="${stone.url}"></iframe><button type="button" class="quiet k1-gback">&larr; My Path</button>`;
+  p.innerHTML = `<iframe title="${String(stone.name).replace(/"/g, '&quot;')}" allow="autoplay; fullscreen${stone.kingdom ? '; microphone' : ''}" src="${stone.url}"></iframe><button type="button" class="quiet k1-gback">&larr; My Path</button>`;
   if (!document.getElementById('k1-game-css')) { const s = document.createElement('style'); s.id = 'k1-game-css'; s.textContent = '.k1-game{position:fixed;inset:0;z-index:60;background:#FFF8E8}.k1-game iframe{position:absolute;inset:0;width:100%;height:100%;border:0}.k1-game .k1-gback{position:absolute;left:12px;bottom:12px;z-index:2}'; document.head.appendChild(s); }
   const onMsg = e => { const d = e.data || {}; if (e.source === p.querySelector('iframe').contentWindow && d.tl2game && opts.onStars) opts.onStars(d.stars); };
-  const close = () => { window.removeEventListener('message', onMsg); p.remove(); if (opts.onClose) opts.onClose(); };
+  let host = null;   /* Kriyah Kingdom: this page answers it and keeps his record on the 2.0 server (royal/kriyah.js) */
+  const close = () => { window.removeEventListener('message', onMsg); if (host) host.stop(); p.remove(); if (opts.onClose) opts.onClose(); };
+  if (stone.kingdom && opts.call) import('./kriyah.js').then(K => { if (p.isConnected) host = K.kriyahHost(p.querySelector('iframe'), opts.call, opts.token, {onExit: close}); });
   window.addEventListener('message', onMsg); p.querySelector('.k1-gback').addEventListener('click', close);
   document.body.appendChild(p); p.querySelector('.k1-gback').focus({preventScroll:true});
   return {close};

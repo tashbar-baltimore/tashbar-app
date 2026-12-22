@@ -1,0 +1,112 @@
+/* 2.0 TEST: The Cedar Peak Cup (v2/app/games/cedar-peak/), the math ski race (seat G-SKI), played as a made-up student.
+   1. The bank: every level names a built lesson and a skill; every item has 3 different gates with its key among them, two near-miss gates
+      that are each a named mistake, a prompt, a "How to do it" and a one-line WHY of at most 10 words for each wrong gate; every lesson that
+      half.js sends here opens a level that exists.
+   2. The page: builds v2/, plays the opening and one run at 1366x768 (two misses of the SAME mistake: the miss card shows the place chart,
+      the second brings "Let us learn it again"), to the end card; then 4 gates at 390x844. No page errors; the page never holds the key;
+      nothing wider than the screen. SHOTS=<dir> saves pictures of each screen.
+   3. The course (MONDAY 2026-12-22): in the run the course bends, mogul rows come and a jump clears them, and the section changes.
+   4. The fun (MONDAY 2026-12-22 humor, danger, suspense): a snow slide comes in The Wall, the Pine Ridge racer shows off and tumbles.
+   Run alone: node v2/tests/cedar-peak.js. Returns { fails, oks }. */
+const path = require('path'), fs = require('fs'), cp = require('child_process');
+const R = path.join(__dirname, '..', '..'), D = path.join(R, 'v2', 'app', 'games', 'cedar-peak');
+module.exports = async function (browser) {
+  const out = { fails: [], oks: [] };
+  /* ---------- 1. the bank ---------- */
+  const win = {}; win.window = win; ['bank.js', 'help.js'].forEach(f => new Function('window', fs.readFileSync(path.join(D, f), 'utf8'))(win));
+  const B = win.PEAKBANK, H = win.PEAKHELP; let n = 0;
+  B.levels.forEach(l => {
+    if (!fs.existsSync(path.join(R, 'v2', 'app', l.lesson + '.html'))) out.fails.push('Cedar Peak ' + l.id + ': no lesson page ' + l.lesson);
+    if (!/^MATH\./.test(l.skill)) out.fails.push('Cedar Peak ' + l.id + ': no skill code');
+    if (l.items.length < 30) out.fails.push('Cedar Peak ' + l.id + ': only ' + l.items.length + ' items');
+    l.items.forEach((d, i) => { n++; const it = B.item(l.id, i), a = B.judge(l.id, i, '').right, tag = 'Cedar Peak ' + l.id + '#' + i + ' (' + d.q + ')';
+      if (JSON.stringify(it).indexOf('"a":') >= 0) out.fails.push(tag + ': the item on the page holds its key');
+      if (it.gates.length !== 3 || new Set(it.gates).size !== 3) out.fails.push(tag + ': gates ' + it.gates.join(' / '));
+      if (it.gates.indexOf(a) < 0) out.fails.push(tag + ': the right answer ' + a + ' is not a gate');
+      if (!H.prompt(it).say || !H.howTo(it).steps.length) out.fails.push(tag + ': no prompt or How to do it');
+      it.gates.filter(g => g !== a).forEach(g => { const j = B.judge(l.id, i, g), line = H.missSay(it, j.right, j.mistake);
+        if (!j.mistake || j.mistake === 'other') out.fails.push(tag + ': gate ' + g + ' is not a named mistake');
+        if (line.split(/\s+/).length > 10) out.fails.push(tag + ': WHY line over 10 words: ' + line);
+        if (!/cp-chart/.test(H.why(it, j.right, j.mistake))) out.fails.push(tag + ': the miss shows no place chart'); });
+      if (!B.judge(l.id, i, a).ok) out.fails.push(tag + ': the judge says its own key is wrong'); });
+  });
+  /* the handoff: every half.js line for cedar-peak opens a level that exists */
+  const hw = { location: { pathname: '/x', search: '' } }; hw.window = hw; new Function('window', 'location', 'localStorage', fs.readFileSync(path.join(R, 'v2', 'app', 'games', 'half.js'), 'utf8'))(hw, hw.location, { getItem() { return null; }, setItem() {} });
+  const HALF = hw.HALF || hw.TLHALF; const map = HALF && HALF.map ? HALF.map : null;
+  if (map) Object.keys(map).filter(k => map[k].game === 'cedar-peak').forEach(k => { const h = map[k], lv = (h.lv || '').split(',')[0];
+    const L = lv ? B.level(lv) : B.levels.find(x => x.skill === h.skill);
+    if (!L) out.fails.push('Cedar Peak: ' + k + ' opens no level (' + (h.lv || h.skill) + ')'); else if (L.lesson !== k) out.fails.push('Cedar Peak: ' + k + ' opens ' + L.id + ', the level of ' + L.lesson); });
+  if (!out.fails.length) out.oks.push('Cedar Peak bank: ' + B.levels.length + ' levels, ' + n + ' items, every wrong gate a named mistake with its line and picture');
+
+  /* ---------- 2. the page ---------- */
+  const dist = path.join(R, 'v2', 'dist'); if (!process.env.V2_BUILT) cp.execFileSync('node', [path.join(R, 'v2', 'build.js')], { stdio: 'ignore' });
+  const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.webp': 'image/webp', '.glb': 'model/gltf-binary', '.mp3': 'audio/mpeg' };
+  const SH = process.env.SHOTS;
+  async function play(w, h, gates) {
+    const ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 1 }), pg = await ctx.newPage(), errs = [], tag = 'Cedar Peak ' + w + 'x' + h;
+    pg.on('pageerror', e => errs.push(String(e).slice(0, 160)));
+    await pg.addInitScript(() => { if (window.speechSynthesis) window.speechSynthesis.speak = () => {}; });
+    await pg.route('**/*', r => { const u = new URL(r.request().url());
+      if (u.host === 'v2.test') { const f = path.join(dist, decodeURIComponent(u.pathname.slice(1))); if (f.startsWith(dist) && fs.existsSync(f)) return r.fulfill({ body: fs.readFileSync(f), contentType: TYPES[path.extname(f)] || 'application/octet-stream' }); return r.fulfill({ status: 404, body: '' }); }
+      return r.abort(); });
+    const shot = async (nm) => { if (SH) await pg.screenshot({ path: path.join(SH, 'cp-' + w + '-' + nm + '.png') }); };
+    try {
+      await pg.goto('http://v2.test/games/cedar-peak/index.html'); await pg.waitForFunction(() => window.__peak && document.querySelector('#go'), null, { timeout: 30000 });
+      await shot('title'); await pg.click('#go');
+      await pg.waitForSelector('.gk-skip', { timeout: 8000 }).catch(() => {});
+      const op = await pg.evaluate(() => ({ st: window.GKIT && window.GKIT.state.opening, warn: window.GKIT ? window.GKIT.warnings.slice() : ['no GKIT'] }));
+      if (!op.st || op.st.of !== 3) out.fails.push(tag + ': a first Start shows no 3-scene story'); else if (op.warn.length) out.fails.push(tag + ': game kit warnings: ' + op.warn.join(' | '));
+      await pg.waitForTimeout(1200); await shot('story');
+      await pg.click('.gk-skip').catch(() => {});
+      await pg.waitForFunction(() => window.__peak.state().R, null, { timeout: 15000 });
+      await pg.evaluate(() => { window.__peak.W.speed(40); const rec = window.__cpRec = { bend: 0, mog: 0, secs: {}, jump: 0, slide: 0, say: 0, oops: 0 };
+        new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(n => { if (n.classList && n.classList.contains('cp-say')) rec.say++; }))).observe(document.body, { childList: true });
+        setInterval(() => { const W = window.__peak.W, s = window.__peak.state(); rec.bend = Math.max(rec.bend, Math.abs(W.bendNow())); const m = W.moguls(); rec.mog = Math.max(rec.mog, m.length);
+          if (m.some(d => d > 1 && d < 8) && W.jump()) rec.jump++; if (s.R && s.R.sec != null) rec.secs[s.R.sec] = 1; if (s.R) { rec.slide = Math.max(rec.slide, s.R.slides || 0); rec.oops = Math.max(rec.oops, s.R.rivalOops || 0); } }, 100); });
+      let made = {}, missed = 0, again = false, sawChart = false;
+      for (let g = 0; g < gates; g++) {
+        await pg.waitForFunction(() => { const s = window.__peak.state(); return !s.R || (s.armed && window.__peak.W.gatesUp()); }, null, { timeout: 60000 });
+        const s = await pg.evaluate(() => { const s = window.__peak.state(); return { R: !!s.R, cur: s.cur }; });
+        if (!s.R) break;
+        if (JSON.stringify(s.cur).indexOf('"a"') >= 0) out.fails.push(tag + ': the item on the page holds its key');
+        const words = await pg.evaluate(() => window.__peak.W.stats().gates), j = B.judge(s.cur.lv, s.cur.i, '');
+        let lane = words.indexOf(j.right);
+        /* miss on purpose (big screen): the first two times a gate's mistake matches one he already made, or the first two misses */
+        let m = -1; if (gates > 10 && missed < 2 && g >= 2) words.forEach((x, k) => { if (k !== lane && m < 0) { const mk = s.cur.lv + ':' + H.family(s.cur.kind) + ':' + B.judge(s.cur.lv, s.cur.i, x).mistake; if (missed === 0 || made[mk]) m = k; } });
+        if (g === 3 && SH) await shot('gates');
+        const seq0 = await pg.evaluate(() => window.__peak.state().seq);
+        if (m >= 0) { made[s.cur.lv + ':' + H.family(s.cur.kind) + ':' + B.judge(s.cur.lv, s.cur.i, words[m]).mistake] = 1; missed++;
+          await pg.keyboard.press(String(m + 1)); await pg.waitForSelector('#skion', { timeout: 30000 });
+          sawChart = sawChart || await pg.evaluate(() => !!document.querySelector('#why .cp-chart')); if (missed === 1) await shot('miss');
+          await pg.click('#skion');
+          if (missed === 2) { await pg.waitForSelector('.cp-again', { timeout: 5000 }).then(() => { again = true; }).catch(() => {}); await shot('again'); await pg.click('#gotit').catch(() => {}); }
+        } else { await pg.keyboard.press(String(lane + 1)); await pg.waitForFunction(q => !window.__peak.state().R || window.__peak.state().seq !== q, seq0, { timeout: 30000 }); }
+      }
+      if (gates > 10) {
+        const rec = await pg.evaluate(() => window.__cpRec);   /* MONDAY section 2: the course bends, mogul rows come, he jumps them, the ground changes */
+        if (rec.bend < 3) out.fails.push(tag + ': the course never bent (' + rec.bend.toFixed(1) + ')'); else if (!rec.mog || !rec.jump) out.fails.push(tag + ': no mogul rows to jump');
+        else if (Object.keys(rec.secs).length < 3) out.fails.push(tag + ': the course changed ' + Object.keys(rec.secs).length + ' times in a run'); else out.oks.push(tag + ': the course bends, mogul rows come and he jumps them, ' + Object.keys(rec.secs).length + ' sections in a run');
+        /* HUMOR, DANGER, SUSPENSE (Meir 2026-12-22): a snow slide in The Wall, and the comic rival shows off, tumbles and talks (never about a miss) */
+        if (!rec.slide) out.fails.push(tag + ': no snow slide in The Wall'); else if (!rec.oops || !rec.say) out.fails.push(tag + ': the Pine Ridge racer never did his show-off tumble (' + rec.oops + ' tumbles, ' + rec.say + ' lines)');
+        else out.oks.push(tag + ': a snow slide in The Wall; the Pine Ridge racer tumbled ' + rec.oops + ' time(s), ' + rec.say + ' comic lines');
+        if (!sawChart) out.fails.push(tag + ': a miss shows no place chart'); else out.oks.push(tag + ': a miss names the mistake and shows the place chart');
+        if (!again) out.fails.push(tag + ': the same mistake twice did not bring "Let us learn it again"'); else out.oks.push(tag + ': the same mistake twice brings "Let us learn it again"');
+        await pg.waitForFunction(() => !window.__peak.state().R && document.querySelector('.gk-pay, .sl-end'), null, { timeout: 90000 }).catch(() => out.fails.push(tag + ': the run never ended'));
+        await pg.waitForTimeout(800); await shot('payoff');
+        if (await pg.$('.gk-pay button, .gk-go')) { await pg.click('.gk-pay button, .gk-go').catch(() => {}); await pg.waitForTimeout(600); }
+        await shot('end');
+        if (!await pg.$('.sl-end')) out.fails.push(tag + ': no end card'); else out.oks.push(tag + ': a full run plays to the end card');
+      }
+      if (await pg.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1)) out.fails.push(tag + ': wider than the screen');
+      if (errs.length) out.fails.push(tag + ': page errors: ' + errs.slice(0, 3).join(' | ')); else out.oks.push(tag + ': ' + gates + ' gates, no page errors');
+    } catch (e) { out.fails.push(tag + ': ' + String(e.message || e).slice(0, 200) + (errs.length ? ' (page: ' + errs[0] + ')' : '')); }
+    await ctx.close();
+  }
+  await play(1366, 768, 24);
+  await play(390, 844, 4);
+  return out;
+};
+if (require.main === module) (async () => {
+  const { chromium } = require('playwright'); const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
+  const r = await module.exports(b); await b.close(); r.oks.forEach(x => console.log('ok   ' + x)); r.fails.forEach(x => console.log('FAIL ' + x)); process.exit(r.fails.length ? 1 : 0);
+})();

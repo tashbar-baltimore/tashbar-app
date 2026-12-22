@@ -1,4 +1,61 @@
 {
- "note": "The lessons a boy can open in 2.0 (HoS 2026-12-15: 'don't add any lessons to it yet until we authorize which things are going in' ... 'things should be able to come into this 2.0 from anywhere, but just once it's authorized'). A lesson may come from anywhere: the v2-all branch (claude/v2-all), the '2.0 in one spot' Drive, or any other place. It goes on this list only after it is authorized: its page is copied into v2/app/<folder>/ and it gets one row here naming the approver (a name on v2/APPROVERS.json) and the day. How: docs/world-home/LESSON-PLAYER.md. tests/lib/v2check.js refuses a row with no approver or a page that is not there. HoS 2026-12-18, first launch set: Grade 2 Math place value (pv1-pv4) with The Builders' Yard as each lesson's game half ('rung' tells the Yard which of its levels to offer; docs/v2-all/LAUNCH.md). | Royal Road launch (HoS 2026-12-20): 'We're going to put the lessons as soon as we have them ... no need to put them in yet.' The list starts empty.",
- "lessons": []
+ "note": "The lessons a boy can open in 2.0 (HoS 2026-12-15: 'don't add any lessons to it yet until we authorize which things are going in' ... 'things should be able to come into this 2.0 from anywhere, but just once it's authorized'). A lesson may come from anywhere: the v2-all branch (claude/v2-all), the '2.0 in one spot' Drive, or any other place. It goes on this list only after it is authorized: its page is copied into v2/app/<folder>/ and it gets one row here naming the approver (a name on v2/APPROVERS.json) and the day. How: docs/world-home/LESSON-PLAYER.md. tests/lib/v2check.js refuses a row with no approver or a page that is not there. HoS 2026-12-18, first launch set: Grade 2 Math place value (pv1-pv4) with The Builders' Yard as each lesson's game half ('rung' tells the Yard which of its levels to offer; docs/v2-all/LAUNCH.md).",
+ "lessons": [
+  {
+   "id": "g2-math-pv1",
+   "title": "Zeidy's Kiddush",
+   "skill": "I can build and read numbers to 999.",
+   "subject": "Math",
+   "grade": 2,
+   "page": "g2-math/pv1.html",
+   "rung": "MATH.PV.L03.02",
+   "game": "yard",
+   "from": "claude/v2-all (v2/app/g2-math/pv1.html)",
+   "approvedBy": "Rabbi Khaver",
+   "approvedAt": "2026-12-18",
+   "why": "HoS 2026-12-18, first launch set"
+  },
+  {
+   "id": "g2-math-pv2",
+   "title": "Zeidy's Slips",
+   "skill": "I can stretch a number into hundreds + tens + ones.",
+   "subject": "Math",
+   "grade": 2,
+   "page": "g2-math/pv2.html",
+   "rung": "MATH.PV.L03.03",
+   "game": "yard",
+   "from": "claude/v2-all (v2/app/g2-math/pv2.html)",
+   "approvedBy": "Rabbi Khaver",
+   "approvedAt": "2026-12-18",
+   "why": "HoS 2026-12-18, first launch set"
+  },
+  {
+   "id": "g2-math-pv3",
+   "title": "Load the Van",
+   "skill": "I can compare two 3-digit numbers.",
+   "subject": "Math",
+   "grade": 2,
+   "page": "g2-math/pv3.html",
+   "rung": "MATH.PV.L03.01",
+   "game": "yard",
+   "from": "claude/v2-all (v2/app/g2-math/pv3.html)",
+   "approvedBy": "Rabbi Khaver",
+   "approvedAt": "2026-12-18",
+   "why": "HoS 2026-12-18, first launch set"
+  },
+  {
+   "id": "g2-math-pv4",
+   "title": "The Phone Rings",
+   "skill": "I can find 10 or 100 more or less.",
+   "subject": "Math",
+   "grade": 2,
+   "page": "g2-math/pv4.html",
+   "rung": "MATH.PV.L03.04",
+   "game": "yard",
+   "from": "claude/v2-all (v2/app/g2-math/pv4.html)",
+   "approvedBy": "Rabbi Khaver",
+   "approvedAt": "2026-12-18",
+   "why": "HoS 2026-12-18, first launch set"
+  }
+ ]
 }
