@@ -1898,11 +1898,9 @@
 "stale": []
 },
 "rules": {
-"at": "7f87a1dba",
+"at": "5b8428875",
 "ok": true,
-"stale": [
-"v2/app/g3-math/est2.js"
-]
+"stale": []
 }
 },
 "g3-math/frac3a": {
@@ -1932,11 +1930,9 @@
 "stale": []
 },
 "rules": {
-"at": "7f87a1dba",
+"at": "5b8428875",
 "ok": true,
-"stale": [
-"v2/app/g3-math/frac3b.js"
-]
+"stale": []
 }
 },
 "g3-math/frac3c": {
@@ -1950,11 +1946,9 @@
 "stale": []
 },
 "rules": {
-"at": "7f87a1dba",
+"at": "5b8428875",
 "ok": true,
-"stale": [
-"v2/app/g3-math/frac3c.js"
-]
+"stale": []
 }
 },
 "g3-math/frac3d": {
@@ -2240,11 +2234,9 @@
 "stale": []
 },
 "rules": {
-"at": "7f87a1dba",
+"at": "5b8428875",
 "ok": true,
-"stale": [
-"v2/app/g3-math/word3.js"
-]
+"stale": []
 }
 },
 "g3-words/ws1": {
@@ -7423,10 +7415,12 @@
 "play": {
 "at": "cd27f85a9",
 "both": true,
-"stale": []
+"stale": [
+"v2/app/grammar/g4-11.js"
+]
 },
 "rules": {
-"at": "bc446a4c4",
+"at": "901409ea5",
 "ok": true,
 "stale": []
 }
