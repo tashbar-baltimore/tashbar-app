@@ -335,9 +335,8 @@
   "sn": "Math",
   "g": "6",
   "m": "VERIFY (checks)",
-  "n": 14,
+  "n": 13,
   "ids": [
-   "g6-math/exp7",
    "g6-math/prop7",
    "g6-math/fdp7",
    "g6-math/frac7",
@@ -361,8 +360,9 @@
   "sn": "Math",
   "g": "6",
   "m": "VERIFY (look)",
-  "n": 1,
+  "n": 2,
   "ids": [
+   "g6-math/exp7",
    "g6-math/quad7"
   ],
   "owner": "L68-REST",

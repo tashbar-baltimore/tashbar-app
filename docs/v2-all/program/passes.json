@@ -4625,11 +4625,9 @@
 "stale": []
 },
 "rules": {
-"at": "a59be54ff",
+"at": "87685da10",
 "ok": true,
-"stale": [
-"v2/app/g6-math/exp7.js"
-]
+"stale": []
 }
 },
 "g6-math/expr7": {

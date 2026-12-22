@@ -6,7 +6,7 @@ Run (about 15 s a lesson):
   STDAUDIT=/tmp/aud.json STDAUDIT_FAST=1 G2ONLY=<pages, or leave out for all> node <runner> v2/tests/g2-math-pv.js
   python3 docs/v2-all/program/audit.py /tmp/aud.json
 (the runner: tests/run.js style, a script that launches chromium and calls the test with the browser.)"""
-import json, os, re, sys, glob
+import json, os, re, sys, glob, hashlib
 R = os.path.dirname(os.path.abspath(__file__)); REPO = os.path.abspath(os.path.join(R, '..', '..', '..'))
 OUT = os.path.join(R, 'audit.json')
 old = json.load(open(OUT)) if os.path.exists(OUT) else {}
@@ -128,7 +128,12 @@ for page, a in aud.items():
         if not ok and kind == 'aim' and e.get('accepted') is True:
             rules[i] = (r, kind, True, why); excused.append(f'{r}: exception: {e.get("why", "")}')
     fails = [f'{"NEVER BEND " if kind == "never" else "AIM FOR "}{r}: {why}' for r, kind, ok, why in rules if not ok]
-    old[page] = {'ok': not fails, 'fails': fails, 'exceptions': excused, 'meets': [r for r, kind, ok, why in rules if ok]}
+    # src (L68-REST 2026-12-22): a fingerprint of the lesson's own files when this ran, so a re-run on changed files is a new result and
+    # passes.py stamps the pass at the commit that records it (before, a re-run with the same counts kept the old, stale stamp)
+    _d, _n = os.path.split(page if '/' in page else 'g2-math/' + page); _full = os.path.join(REPO, 'v2', 'app', _d)
+    _h = hashlib.sha1()
+    for _f in (sorted(f for f in os.listdir(_full) if f.split('.')[0] == _n) if os.path.isdir(_full) else []): _h.update(open(os.path.join(_full, _f), 'rb').read())
+    old[page] = {'ok': not fails, 'fails': fails, 'exceptions': excused, 'meets': [r for r, kind, ok, why in rules if ok], 'src': _h.hexdigest()[:10]}
 json.dump(old, open(OUT, 'w'), indent=1, sort_keys=True)
 ok = sum(1 for v in old.values() if v['ok'])
 print(f'audit.json: {len(old)} lessons, {ok} meet every rule')

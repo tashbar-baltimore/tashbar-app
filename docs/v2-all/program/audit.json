@@ -5036,7 +5036,8 @@
    "a picture on every screen",
    "independent review, no score below 3"
   ],
-  "ok": true
+  "ok": true,
+  "src": "71540491c3"
  },
  "g6-math/expr7": {
   "exceptions": [],
@@ -5078,7 +5079,8 @@
    "a picture on every screen",
    "independent review, no score below 3"
   ],
-  "ok": true
+  "ok": true,
+  "src": "0a42f43e9f"
  },
  "g6-math/frac7": {
   "exceptions": [],
@@ -6426,7 +6428,8 @@
    "a picture on every screen",
    "independent review, no score below 3"
   ],
-  "ok": true
+  "ok": true,
+  "src": "b75218cf81"
  },
  "g8-math/sys9": {
   "exceptions": [],
@@ -6447,7 +6450,8 @@
    "a picture on every screen",
    "independent review, no score below 3"
   ],
-  "ok": true
+  "ok": true,
+  "src": "c81ca11546"
  },
  "g8-math/table9": {
   "exceptions": [],
