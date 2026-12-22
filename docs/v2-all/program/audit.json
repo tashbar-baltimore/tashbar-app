@@ -2115,7 +2115,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "a317886120"
+  "src": "cf6f7fce94"
  },
  "g3-math/dec3": {
   "exceptions": [],
@@ -2133,7 +2133,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "0619e88013"
+  "src": "dd5207c11a"
  },
  "g3-math/div1": {
   "exceptions": [],
@@ -2223,7 +2223,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "76f5fec127"
+  "src": "847716ffab"
  },
  "g3-math/est2": {
   "exceptions": [],
@@ -2241,7 +2241,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "6f8a32d8df"
+  "src": "f0cbd540d7"
  },
  "g3-math/frac3a": {
   "exceptions": [],
@@ -2259,7 +2259,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "101e22c4b6"
+  "src": "60c80a4370"
  },
  "g3-math/frac3b": {
   "exceptions": [],
@@ -2277,7 +2277,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "9b2ee9f82f"
+  "src": "fb84e72140"
  },
  "g3-math/frac3c": {
   "exceptions": [],
@@ -2295,7 +2295,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "10dc25a45c"
+  "src": "9b64baa63c"
  },
  "g3-math/frac3d": {
   "exceptions": [],
@@ -2313,7 +2313,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "83147bc4d4"
+  "src": "8d6661126b"
  },
  "g3-math/frac3e": {
   "exceptions": [],
@@ -2331,13 +2331,11 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "9f45a1a027"
+  "src": "5e28278185"
  },
  "g3-math/geo3": {
   "exceptions": [],
-  "fails": [
-   "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/l23g3-s1-fresh3.json: lowest score 2"
-  ],
+  "fails": [],
   "meets": [
    "a hook",
    "review of an earlier lesson",
@@ -2351,10 +2349,11 @@
    "walk away with",
    "something that grows",
    "pictures only from the art library",
-   "a picture on every screen"
+   "a picture on every screen",
+   "independent review, no score below 3"
   ],
-  "ok": false,
-  "src": "63c888f539"
+  "ok": true,
+  "src": "f5ab6411fd"
  },
  "g3-math/meas3a": {
   "exceptions": [],
@@ -2390,7 +2389,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "b582cef669"
+  "src": "f0f8303aeb"
  },
  "g3-math/pat1": {
   "exceptions": [],
@@ -2444,7 +2443,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "55a377072d"
+  "src": "dc03d03725"
  },
  "g3-math/rem3": {
   "exceptions": [],
@@ -2462,7 +2461,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "8f428de786"
+  "src": "b3fc843f6b"
  },
  "g3-math/sq1": {
   "exceptions": [],
@@ -2624,7 +2623,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "1577f48f8d"
+  "src": "3b50c1e020"
  },
  "g3-words/ws1": {
   "exceptions": [],

@@ -50,12 +50,84 @@
       return shuf({ kind: 'pick', say: 'Which one do you need?', show: '<div class="tstory">Plates come in packs of ' + a + '. Cups come in packs of ' + b + '. Buy the fewest so the plates and cups come out even.</div>',
         opts: ['The LCM', 'The GCF', 'Multiply them'], right: 0, n: 'LCM', short: 'packs ' + a + ', ' + b, why: 'Count up both packs until they meet: a multiple of both. The fewest: the <b>LCM</b>, ' + lcm(a, b) + '.' }); }
   };
+  /* ---- THE PACKING BOARD ON THE PICTURE (M678-S1 2026-12-22, check S1). Three models he works on, on a board over the hall's windows
+     (on a phone the board covers the picture, so every button is big enough for a finger):
+     TREE: he grows the factor tree: tap a prime that goes into the number at the end of the branch; it splits; stop when every end is prime.
+     BAGS: the GCF is the most equal bags. He taps how many bags; the board shows what goes in each bag, or what is left over.
+     PACKS: the LCM is where two counts meet. He hops packs of plates and packs of cups on two lines until they land on the same number. ---- */
+  var $1 = function (q) { return document.querySelector(q); }, $$1 = function (q) { return Array.prototype.slice.call(document.querySelectorAll(q)); };
+  var BOARD = [40, 3, 97, 72], boxes = function () { BOARD = window.innerWidth < 700 ? [2, 3, 98, 97] : [40, 3, 97, 72]; };
+  var onPic = function (inner) { var el = $1('#pvspots'); if (!el) return false; el.innerHTML = '<div style="position:absolute;left:' + BOARD[0] + '%;top:' + BOARD[1] + '%;width:' + (BOARD[2] - BOARD[0]) + '%;height:' + (BOARD[3] - BOARD[1]) + '%;background:rgba(255,250,240,.95);border:3px solid #7a5a2a;border-radius:8px;box-shadow:0 4px 12px rgba(40,25,5,.45)">' + inner + '</div>'; if ($1('#pvsc')) $1('#pvsc').classList.add('asking'); return true; };
+  var tap = function (q) { var e = $1(q); if (e) e.dispatchEvent(new MouseEvent('click', { bubbles: true })); };
+  var TN = [12, 18, 20, 28, 30, 36, 42, 45, 50, 60, 63, 70, 84, 90];
+  var ftree = function (n, say) {
+    var it = { kind: 'ftree', act: true, drawn: 1, n: pf(n).join(' × '), say: say || ('Grow the factor tree for ' + n + '.'), short: 'tree for ' + n,
+      why: 'Split until every end is prime: ' + n + ' = <b>' + pf(n).join(' × ') + '</b>.', pay: n + ' = ' + pf(n).join(' × ') + '!' };
+    it.draw = function (sc, head, finish) { var rest = [n], ps = []; boxes();
+      PV.show(sc, head + STAGE.say(it.say) + '<div class="runline" id="rl"></div><div class="hopbtns">' + [2, 3, 5, 7].map(function (p) { return '<button class="trade" data-fp="' + p + '">' + p + '</button>'; }).join('') + '<button class="trade brk" id="fun">Undo</button><button class="trade" id="hck">Check</button></div>');
+      var show = function () { var h = '<svg viewBox="0 0 360 300" style="width:100%;height:100%" role="img" aria-label="a factor tree for ' + n + '">';
+        rest.forEach(function (v, j) { var x = 80 + j * 62, y = 34 + j * 58, last = j === rest.length - 1;
+          if (j) { h += '<line x1="' + (x - 62) + '" y1="' + (y - 44) + '" x2="' + x + '" y2="' + (y - 14) + '" stroke="#7a5a2a" stroke-width="3"/><line x1="' + (x - 62) + '" y1="' + (y - 44) + '" x2="' + (x - 100) + '" y2="' + (y - 14) + '" stroke="#7a5a2a" stroke-width="3"/>';
+            h += '<circle cx="' + (x - 100) + '" cy="' + y + '" r="19" fill="#2e7a3c"/><text x="' + (x - 100) + '" y="' + (y + 7) + '" font-size="21" font-weight="800" text-anchor="middle" fill="#fff">' + ps[j - 1] + '</text>'; }
+          var pr = isP(v); h += '<rect x="' + (x - 26) + '" y="' + (y - 19) + '" width="52" height="38" rx="9" fill="' + (last ? (pr ? '#2e7a3c' : '#f2c14e') : '#fffaf0') + '" stroke="#3a2510" stroke-width="2.5"/><text x="' + x + '" y="' + (y + 8) + '" font-size="22" font-weight="800" text-anchor="middle" fill="' + (last && pr ? '#fff' : '#3a2510') + '">' + v + '</text>'; });
+        onPic(h + '</svg>'); var v = rest[rest.length - 1];
+        $1('#rl').innerHTML = isP(v) ? 'Every end is prime: <b>' + ps.concat([v]).join(' × ') + '</b>' : 'Which prime goes into <b>' + v + '</b>?'; };
+      $$1('[data-fp]').forEach(function (b) { b.onclick = function () { var p = +b.dataset.fp, v = rest[rest.length - 1];
+        if (isP(v)) { PV.info(v + ' is prime. It does not split.'); return; } if (v % p) { PV.info(p + ' does not go into ' + v + '.'); return; }
+        ps.push(p); rest.push(v / p); STAGE.tone([[480 + rest.length * 60, .05, .1, 'triangle']]); show(); }; });
+      $1('#fun').onclick = function () { if (ps.length) { ps.pop(); rest.pop(); } show(); };
+      $1('#hck').onclick = function () { var v = rest[rest.length - 1]; finish(isP(v), ps.concat([v]).join(' × '), $1('#hck'), (isP(v) ? '' : v + ' is not prime yet. Split it. ') + it.why); };
+      show(); };
+    it.auto = function (wrong) { var v = n, f = pf(n), k = wrong ? f.length - 2 : f.length - 1; for (var i = 0; i < k; i++) tap('[data-fp="' + f[i] + '"]'); $1('#hck').click(); };
+    return it; };
+  var bags = function (a, b, g, say) {
+    var it = { kind: 'bags', act: true, drawn: 1, n: g, say: say || ('Make the most bags. Nothing left over.'), show: '<div class="tstory">' + a + ' donuts and ' + b + ' latkes.</div>', short: 'bags ' + a + ', ' + b,
+      why: g + ' goes into both ' + a + ' and ' + b + ', and no bigger number does. <b>' + g + '</b> bags: ' + a / g + ' donuts and ' + b / g + ' latkes in each. ' + g + ' is the GCF.', pay: g + ' bags!' };
+    it.draw = function (sc, head, finish) { var k = 0; boxes();
+      PV.show(sc, head + STAGE.say(it.say) + it.show + '<div class="runline" id="rl"></div><div class="hopbtns"><button class="trade" id="hck">Check</button></div>');
+      var show = function () { var h = '<svg viewBox="0 0 360 300" style="width:100%;height:100%" role="img" aria-label="12 paper bags">';
+        h += '<text x="180" y="26" font-size="17" font-weight="800" text-anchor="middle" fill="#3a2510">Tap how many bags</text>';
+        for (var i = 1; i <= 12; i++) { var x = 12 + ((i - 1) % 6) * 57, y = 42 + Math.floor((i - 1) / 6) * 124, on = i <= k, ok = k && a % k === 0 && b % k === 0;
+          h += '<g data-bg="' + i + '" style="cursor:pointer"><path d="M' + (x + 4) + ' ' + (y + 18) + ' L' + (x + 48) + ' ' + (y + 18) + ' L' + (x + 44) + ' ' + (y + 108) + ' L' + (x + 8) + ' ' + (y + 108) + ' Z" fill="' + (on ? (ok ? '#d9b27c' : '#e9cfa6') : '#f6ecdc') + '" stroke="' + (on ? '#7a5a2a' : '#c9b48e') + '" stroke-width="2.5"/>' +
+            '<text x="' + (x + 26) + '" y="' + (y + 12) + '" font-size="14" font-weight="800" text-anchor="middle" fill="#7a5a2a">' + i + '</text>' +
+            (on && ok ? '<circle cx="' + (x + 15) + '" cy="' + (y + 50) + '" r="7" fill="none" stroke="#a0522d" stroke-width="5"/><text x="' + (x + 36) + '" y="' + (y + 56) + '" font-size="16" font-weight="800" text-anchor="middle" fill="#7a3d12">' + a / k + '</text><ellipse cx="' + (x + 15) + '" cy="' + (y + 78) + '" rx="10" ry="6" fill="#d9a441" stroke="#8a5a1a" stroke-width="1.5"/><text x="' + (x + 36) + '" y="' + (y + 84) + '" font-size="16" font-weight="800" text-anchor="middle" fill="#7a5a1a">' + b / k + '</text>' : '') + '</g>'; }
+        onPic(h + '</svg>');
+        var la = k ? a % k : 0, lb = k ? b % k : 0;
+        $1('#rl').innerHTML = !k ? 'Tap a bag number.' : (la || lb) ? k + ' bags: ' + [la ? la + ' donut' + (la > 1 ? 's' : '') : '', lb ? lb + ' latke' + (lb > 1 ? 's' : '') : ''].filter(Boolean).join(' and ') + ' left over.' : k + ' bags: ' + a / k + ' donuts and ' + b / k + ' latkes in each.';
+        $$1('[data-bg]').forEach(function (q) { q.onclick = function () { k = +q.dataset.bg; STAGE.tone([[440 + k * 30, .05, .08, 'triangle']]); show(); }; }); };
+      $1('#hck').onclick = function () { if (!k) { PV.info('Tap a bag number first.'); return; } finish(k === g, k + ' bags', $1('#hck'), (k < g && a % k === 0 && b % k === 0 ? k + ' bags work, but you can make more. ' : '') + it.why); };
+      show(); };
+    it.auto = function (wrong) { tap('[data-bg="' + (wrong ? (g > 2 ? g - 1 : g + 1) : g) + '"]'); $1('#hck').click(); };
+    return it; };
+  var packs = function (a, b, say) {
+    var l = lcm(a, b), top = l + Math.max(a, b), it = { kind: 'packs', act: true, drawn: 1, n: l, say: say || ('Hop both until they meet.'), show: '<div class="tstory">Plates come in packs of ' + a + '. Cups come in packs of ' + b + '.</div>', short: 'LCM ' + a + ', ' + b,
+      why: 'Plates: ' + mults(a, l / a).join(', ') + '. Cups: ' + mults(b, l / b).join(', ') + '. They first meet at <b>' + l + '</b>. ' + l + ' is the LCM.', pay: l + ' of each!' };
+    it.draw = function (sc, head, finish) { var p = 0, c = 0; boxes();
+      PV.show(sc, head + STAGE.say(it.say) + it.show + '<div class="runline" id="rl"></div><div class="hopbtns"><button class="trade" id="hpa">+' + a + ' plates</button><button class="trade" id="hpb">+' + b + ' cups</button><button class="trade brk" id="hun">Start over</button><button class="trade" id="hck">Check</button></div>');
+      var X = function (v) { return 18 + v * 324 / top; };
+      var line = function (y, step, at, col, name) { var h = '<text x="18" y="' + (y - 40) + '" font-size="17" font-weight="800" fill="' + col + '">' + name + '</text><line x1="18" y1="' + y + '" x2="342" y2="' + y + '" stroke="#3a2510" stroke-width="3"/>';
+        for (var v = 0; v <= top; v += step) h += '<line x1="' + X(v) + '" y1="' + (y - 8) + '" x2="' + X(v) + '" y2="' + (y + 8) + '" stroke="#3a2510" stroke-width="2"/>' + (v <= at ? '<text x="' + X(v) + '" y="' + (y + 28) + '" font-size="14" font-weight="800" text-anchor="middle" fill="' + col + '">' + v + '</text>' : '');
+        for (v = step; v <= at; v += step) h += '<path d="M' + X(v - step) + ' ' + (y - 3) + ' Q' + (X(v - step) + X(v)) / 2 + ' ' + (y - 36) + ' ' + X(v) + ' ' + (y - 3) + '" fill="none" stroke="' + col + '" stroke-width="3"/>';
+        return h + '<circle cx="' + X(at) + '" cy="' + y + '" r="7" fill="' + col + '"/>'; };
+      var show = function () { onPic('<svg viewBox="0 0 360 300" style="width:100%;height:100%" role="img" aria-label="two number lines, packs of ' + a + ' and packs of ' + b + '">' + line(110, a, p, '#a0522d', 'Plates') + line(240, b, c, '#2c6aad', 'Cups') + (p && p === c ? '<line x1="' + X(p) + '" y1="110" x2="' + X(p) + '" y2="240" stroke="#2e7a3c" stroke-width="3" stroke-dasharray="6 5"/>' : '') + '</svg>');
+        $1('#rl').innerHTML = !p && !c ? 'Hop the one that is behind.' : 'Plates <b>' + p + '</b> &nbsp; Cups <b>' + c + '</b>' + (p && p === c ? ' &nbsp; They meet!' : ''); };
+      $1('#hpa').onclick = function () { if (p + a > top) { PV.info('That is past the end. Start over.'); return; } p += a; STAGE.tone([[520, .05, .08, 'triangle']]); show(); };
+      $1('#hpb').onclick = function () { if (c + b > top) { PV.info('That is past the end. Start over.'); return; } c += b; STAGE.tone([[660, .05, .08, 'triangle']]); show(); };
+      $1('#hun').onclick = function () { p = 0; c = 0; show(); };
+      $1('#hck').onclick = function () { if (!p || p !== c) { PV.info('Hop until both land on the same number.'); return; } finish(p === l, p, $1('#hck'), it.why); };
+      show(); };
+    it.auto = function (wrong) { var p = 0, c = 0, n = 0; while ((p !== c || !p) && n++ < 40) { if (p <= c) { tap('#hpa'); p += a; } else { tap('#hpb'); c += b; } }
+      if (wrong) { tap('#hpa'); } $1('#hck').click(); };
+    return it; };
+  I.tree = function () { return ftree(TN[R(0, TN.length - 1)]); };
+  I.bags = function () { var p = gpair(); while (p[2] > 12) p = gpair(); return bags(p[0], p[1], p[2]); };
+  I.packs = function () { for (;;) { var a = R(2, 12), b = R(2, 12); if (a === b || a % b === 0 || b % a === 0) continue; var l = lcm(a, b); if (l > 48) continue; return packs(a, b); } };
   var LEVELS = [
-    { name: 'Level 1: primes and factor trees', n: 6, gen: function (k) { return [I.primes, I.split, I.pfac, I.primes, I.split, I.pfac][k](); } },
-    { name: 'Level 2: the GCF', n: 6, gen: function (k) { return [I.common, I.gcf, I.which, I.common, I.gcf, I.pfac][k](); } },
-    { name: 'Level 3: the LCM', n: 6, gen: function (k) { return [I.lcm, I.which, I.lcm, I.gcf, I.which, I.lcm][k](); } }
+    { name: 'Level 1: primes and factor trees', n: 6, gen: function (k) { return [I.primes, I.tree, I.pfac, I.primes, I.tree, I.tree][k](); } },
+    { name: 'Level 2: the GCF', n: 6, gen: function (k) { return [I.common, I.bags, I.gcf, I.common, I.bags, I.which][k](); } },
+    { name: 'Level 3: the LCM', n: 6, gen: function (k) { return [I.packs, I.which, I.packs, I.bags, I.packs, I.packs][k](); } }
   ];
-  var checkSet = function () { return [I.primes(), I.pfac(), I.common(), I.gcf(), I.lcm(), I.which()]; };
+  var checkSet = function () { return [I.primes(), I.tree(), I.common(), I.bags(), I.packs(), I.which()]; };
   var S = [], box = { stars: 1 };
   S.push({ id: 'hook', sec: 'warm', label: 'Packing bags', run: function (sc) {
     PV.show(sc, STAGE.say('Pack the <em>bags</em> for the sale!') + '<div class="scene"><img src="' + PIC.scene + '" alt="' + PIC.alt + '"><div class="side">' +
@@ -89,15 +161,15 @@
     G4.worked(sc, 'The <em>LCM</em>: the first shared multiple.', steps(['6: 6, 12, 18, 24', '8: 8, 16, 24', 'LCM = 24']),
       ['Count by 6s.', 'Count by 8s.', '24 is the first in both.'], 'Packs that come out even: the LCM.');
   } });
-  S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['What times 4 makes 36?', false];
-    PV.ask(sc, { kind: 'pad', n: 9, max: 2, say: 'Split 36 into a pair.', show: B('36 = 4 × <span style="color:#e0452b">?</span>'), short: '36 = 4 × ?', why: '4 × <b>9</b> = 36.', pay: '9!' }, 'learn', PV.go); } });
+  S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['36 is even, so 2 goes into it.', false];
+    PV.ask(sc, ftree(36, 'Grow the factor tree for 36.'), 'learn', PV.go); } });
   S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['The biggest factor of both.', true];
     PV.ask(sc, { kind: 'who', say: 'What is the GCF of 8 and 12? Who\'s right?', show: B('GCF of 8 and 12'),
       opts: [{ name: 'Avrumi', say: '2', pic: PIC.avrumi }, { name: 'Binyamin', say: '4', pic: PIC.binyamin }, { name: 'Yehuda', say: '24', pic: PIC.yehuda }], right: 1,
       why: '8: 1, 2, 4, 8. 12: 1, 2, 3, 4, 6, 12. The biggest in both: <b>4</b>. 2 is shared but not the biggest. 24 is the LCM.', pay: 'Binyamin found the biggest!' }, 'learn', PV.go);
   } });
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Only 1 and itself.', true]; PV.ask(sc, I.primes(), 'learn', PV.go); } });
-  S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Count by the bigger one.', true]; PV.ask(sc, I.lcm(), 'learn', PV.go); } });
+  S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Hop the one that is behind.', true]; PV.ask(sc, packs(6, 8), 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
   /* the big moment: grow the factor tree of 60, then pack 60 donuts and 48 latkes */
   var TREE = ['60', '6 × 10', '2 × 3 × 10', '2 × 3 × 2 × 5'];
@@ -134,5 +206,5 @@
   } });
   G4.checkScreen(S, checkSet, box);
   G4.done(S, { say: 'Bags: the <em>GCF</em>. Even packs: the <em>LCM</em>.', pic: PIC.scene, alt: PIC.alt, title: 'Your factor tree', home: 'Split a snack into equal plates for your family. Use the GCF.' }, box);
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [[PIC.scene, PIC.alt]], id: 'g6-gcf7', skill: 'I can find the GCF and LCM of two numbers.', builds: 'Factor pairs, and sharing the ×', grower: { label: 'Bags packed', slots: 40 }, screens: S }); });
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, scene: { pic: PIC.scene, alt: PIC.alt, work: true }, photos: [[PIC.scene, PIC.alt]], id: 'g6-gcf7', skill: 'I can find the GCF and LCM of two numbers.', builds: 'Factor pairs, and sharing the ×', grower: { label: 'Bags packed', slots: 40 }, screens: S }); });
 })();

@@ -26,7 +26,7 @@
     /* row 1 alone: the number times the ones digit, carrying */
     row1: function () { var a = two(23, 98), o = R(3, 9), b = R(1, 9) * 10 + o;
       return { kind: 'pad', n: a * o, max: 3, say: 'Row 1 of ' + a + ' × ' + b + '. Multiply by ' + o + '.', show: Q(a + ' × ' + o + ' = ?'), short: 'row 1 of ' + a + ' × ' + b,
-        why: (a % 10) + ' × ' + o + ' = ' + (a % 10) * o + ': write ' + ((a % 10) * o) % 10 + ', carry ' + Math.floor((a % 10) * o / 10) + '. ' + Math.floor(a / 10) + ' × ' + o + ' + ' + Math.floor((a % 10) * o / 10) + ' = ' + Math.floor(a * o / 10) + '. <b>' + F(a * o) + '</b>.' }; },
+        why: (a % 10) + ' × ' + o + ' = ' + (a % 10) * o + ': write ' + ((a % 10) * o) % 10 + ((a % 10) * o >= 10 ? ', carry ' + Math.floor((a % 10) * o / 10) : '') + '. ' + Math.floor(a / 10) + ' × ' + o + ((a % 10) * o >= 10 ? ' + ' + Math.floor((a % 10) * o / 10) : '') + ' = ' + Math.floor(a * o / 10) + '. <b>' + F(a * o) + '</b>.' }; },
     /* row 2 alone: the number times the tens, the 0 holds the ones place */
     row2: function () { var a = two(13, 98), t = R(2, 9), v = a * t * 10, right = F(v);
       return G4.shuf({ kind: 'pick', say: 'Row 2 of ' + a + ' × ' + t + R(2, 9) + '. Find ' + a + ' × ' + t + '0.', show: B(a + ' × ' + t + '0'), opts: G4.tens3(v, F), right: 0, n: right, short: a + ' × ' + t + '0',
