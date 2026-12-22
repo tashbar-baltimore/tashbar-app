@@ -1,5 +1,9 @@
 # Kriyah Kingdom: continue and fix the creep (prompt, 2026-12-20; newest Kriyah prompt, wins over older ones where they differ)
 
+## HoS 2026-12-22 11:33 ET: Monday December 28 parallel finish goal
+
+Kriyah Kingdom is a separate Monday goal alongside the core curriculum; do not divert the core builders. GATE owns the coherent child/adult journey, SHIP independently plays and fixes the real flow, and ONE-COURSE owns the integrated entry and record. Use existing claims only. By Sunday December 27, demonstrate the latest exact private build from new learner to first earned skill and from returning learner to the correct next skill, with a deliberate miss, fixed Right / Not yet controls, measurable placement and reading progress, save/reopen, short direct steps, and real Chromebook performance evidence distinct from simulated results. Resolve blockers before Monday; no release without the existing approval. Keep recording production on hold until wording is stable; preserve the course and genuine mastery. Work continuously in small playable steps, not a new plan.
+
 ## HoS 2026-12-22 11:30 ET: functional overhaul of the flow, not more art or animation (newest; wins where it differs)
 
 He played the latest pre-live:
