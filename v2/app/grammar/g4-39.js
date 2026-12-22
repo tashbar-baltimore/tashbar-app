@@ -30,7 +30,7 @@ GRU({
   hookb: P(SW, '<b>Mister</b>', ['Mr.', 'mr.', 'Mr'], 0, 'A capital and a period: <b>Mr.</b>', { pay: 'Mr.!' }),
   warm: [
     P('Which title is right?', '', ['Lost on Ridge Trail', 'Lost On Ridge Trail', 'lost on Ridge Trail'], 0, 'On stays small: <b>Lost on Ridge Trail</b>.'),
-    P('Which word stays small?', '<b>The Dog and the Drone</b>', ['Dog', 'and', 'Drone'], 1, '<b>and</b> is a small word inside the title.')
+    P('Which title is right?', '', ['The Dog And the Drone', 'The Dog and the Drone', 'the Dog and the Drone'], 1, 'The first word and the big words get capitals; <b>and</b> stays small: <b>The Dog and the Drone</b>.')
   ],
   teach: [
     { label: 'people', title: 'Short forms for <em>people</em>', text: 'Mr. Morales called Dr. Katz.',
@@ -56,7 +56,10 @@ GRU({
     P(SW, '<b>January</b>', ['Ja.', 'Jan.', 'jan'], 1, 'A capital and a period: <b>Jan.</b>'),
     P(SW, '<b>Road</b>', ['Rd.', 'rd.', 'Ro'], 0, 'A capital and a period: <b>Rd.</b>'),
     P(SW, '<b>Friday</b>', ['fri.', 'Fri', 'Fri.'], 2, 'A capital and a period: <b>Fri.</b>'),
-    P(SW, '<b>December</b>', ['Dec.', 'dec.', 'De'], 0, 'A capital and a period: <b>Dec.</b>')
+    P(SW, '<b>December</b>', ['Dec.', 'dec.', 'De'], 0, 'A capital and a period: <b>Dec.</b>'),
+    T('We met mr. Morales on Pine rd. at dawn.', ['mr', 'rd'], 'Tap the 2 short forms written wrong.', 'A short form of a name word starts with a capital: <b>Mr.</b> Morales, Pine <b>Rd.</b>', { hint: 'Look at the first letter of each short form.' }),
+    T('Our hike is on wed. in Dec at noon.', ['wed', 'Dec'], 'Tap the 2 short forms written wrong.', 'A capital and a period: <b>Wed.</b> and <b>Dec.</b>', { hint: 'Each short form needs a capital and a period.' }),
+    T('Dr Katz lives on Elm Ave near the camp.', ['Dr', 'Ave'], 'Tap the 2 short forms written wrong.', 'Each short form ends with a period: <b>Dr.</b> Katz, Elm <b>Ave.</b>', { hint: 'Look at the end of each short form.' })
   ],
   L2: [
     P('In Dr. Katz, what does Dr. stand for?', '', ['Drive', 'Doctor', 'Dovid'], 1, 'For a person: <b>Dr. Katz</b> is Doctor Katz.'),
@@ -64,7 +67,9 @@ GRU({
     P('What does Feb. stand for?', '', ['Friday', 'February', 'Fence'], 1, '<b>Feb.</b> is February.'),
     P('What does Sun. stand for?', '', ['Sunday', 'Sunny', 'Summer'], 0, '<b>Sun.</b> is Sunday.'),
     So('What does it name?', ['a person', 'a street', 'a day or month'], [['Mr.', 0], ['Ave.', 1], ['Nov.', 2], ['Rd.', 1], ['Jan.', 2], ['Mon.', 2]], 'A person: <b>Mr.</b> Streets: <b>Ave., Rd.</b> Days and months: <b>Nov., Jan., Mon.</b>'),
-    P('What does Oct. stand for?', '', ['October', 'Octopus', 'Often'], 0, '<b>Oct.</b> is October.')
+    P('What does Oct. stand for?', '', ['October', 'Octopus', 'Often'], 0, '<b>Oct.</b> is October.'),
+    So('What does it name?', ['a person', 'a street', 'a day or month'], [['Ave.', 1], ['Feb.', 2], ['Mr.', 0], ['Sun.', 2]], 'A person: <b>Mr.</b> A street: <b>Ave.</b> A month and a day: <b>Feb., Sun.</b>'),
+    So('What does it name?', ['a person', 'a street', 'a day or month'], [['Oct.', 2], ['Rd.', 1], ['Wed.', 2], ['Mr.', 0]], 'A person: <b>Mr.</b> A street: <b>Rd.</b> A month and a day: <b>Oct., Wed.</b>')
   ],
   L3: [
     P(WR, '', ['We met Mr. Morales.', 'We met mr. Morales.', 'We met Mr Morales.'], 0, 'A capital and a period: <b>Mr. Morales</b>.'),
@@ -72,7 +77,8 @@ GRU({
     P(WR, '', ['The office is on pine Rd. now.', 'The office is on Pine Rd. now.', 'The office is on Pine rd now.'], 1, 'Pine is a name; Road is <b>Rd.</b>'),
     B('We left on Mon. at dawn.', BA, 'Monday is <b>Mon.</b>, with a period.', ['mon'], { show: S('We left on Monday at dawn.') }),
     P(WR, '', ['The trip was in Feb. this year.', 'The trip was in feb. this year.', 'The trip was in Feb this year.'], 0, 'February is <b>Feb.</b>, with a capital and a period.'),
-    B('Mr. Morales lives on Oak St. now.', BA, 'Mister is <b>Mr.</b>, Street is <b>St.</b>', ['st'], { show: S('Mister Morales lives on Oak Street now.') })
+    B('Mr. Morales lives on Oak St. now.', BA, 'Mister is <b>Mr.</b>, Street is <b>St.</b>', ['st'], { show: S('Mister Morales lives on Oak Street now.') }),
+    T('Mr Gold drove to Oak st. on fri. morning.', ['Mr', 'st', 'fri'], 'Tap the 3 short forms written wrong.', 'Each needs a capital and a period: <b>Mr.</b> Gold, Oak <b>St.</b>, <b>Fri.</b>', { hint: 'Check each short form: a capital? a period?' })
   ],
   big: { label: 'Fix the ranger\'s note', pic: '/pics/core-c45-b2-ch9.webp', alt: 'Dovid watches the drone screen at the trailhead',
     lines: ['<b>Ranger Morales\'s note:</b>', 'On sun we found the boys. dr Katz came to see them. Mr Gold drove up from Pine Rd. to get them.'],
@@ -104,7 +110,8 @@ GRU({
     W('Who is right?', '<b>Which is the short way to write October?</b>', ['Dovid', 'oct.<br>A short form needs no capital.'], ['Yehuda', 'Oct<br>It needs no period.'], 2, 'A capital and a period: <b>Oct.</b> A month keeps its capital, and a short form ends with a period.', { c: ['Avrumi', 'Oct.<br>A capital and a period.'] }),
     B('Dr. Katz has a dog.', BA, 'Doctor is <b>Dr.</b>', [','], { show: S('Doctor Katz has a dog.') }),
     P(WR, '', ['The trip ends on sun. at noon.', 'The trip ends on Sun at noon.', 'The trip ends on Sun. at noon.'], 2, 'Sunday is <b>Sun.</b>'),
-    P('What does Dec. stand for?', '', ['December', 'Deck', 'Dear'], 0, '<b>Dec.</b> is December.')
+    P('What does Dec. stand for?', '', ['December', 'Deck', 'Dear'], 0, '<b>Dec.</b> is December.'),
+    T('The camp opens on mon. near Pine rd. today.', ['mon', 'rd'], 'Tap the 2 short forms written wrong.', 'A capital and a period: <b>Mon.</b> and Pine <b>Rd.</b>')
   ],
   done: { say: 'I can write short forms!', pic: '/pics/core-c45-b2-ch7.webp', alt: 'A search drone over the stone arrow',
     made: 'Ranger Morales\'s note, fixed', home: 'Write the short way for today and this month.' }

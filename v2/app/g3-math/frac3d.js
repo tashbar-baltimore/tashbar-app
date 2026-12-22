@@ -1,15 +1,16 @@
 /* v2/app/g3-math/frac3d.js: Grade 3 Math, Unit 4, Lesson 15, from 1.0 MATH.FRAC.L04.05 ("Compare fractions with the same top or bottom").
    I can compare two fractions with the same top or the same bottom. Builds on frac3b (equal fractions) and frac3c (wholes).
    Story: two kugel pans at the Shabbos table, cut into different numbers of pieces. New kind `fcmp` (pv.js): shade each fraction on its pan, then tap <, = or >.
-   Big moment: settle three kugel questions; a wrong sign shows the pans side by side. Template: docs/v2-g2-math/LESSON-TEMPLATE.md. */
+   Big moment: settle three kugel questions; a wrong sign shows the pans side by side. Template: docs/v2-g2-math/LESSON-TEMPLATE.md.
+   Scene (S1, seat L23-G3 2026-12-22): the story picture stays; the fraction model he works on sits on a board in it (PV.run board), and each first-try right answer adds a square of kugel. */
 (function () {
   var R = PV.rnd;
   var PIC = { scene: '/pics/core-math-frac0405-today.webp', naftali: '/pics/core-f-cast-naftali.webp', eli: '/pics/core-f-cast-eli.webp', avi: '/pics/core-f-cast-avi.webp' };
   var NM = { 2: 'halves', 3: 'thirds', 4: 'fourths', 5: 'fifths', 6: 'sixths', 8: 'eighths' }, turn = 0;
   var sg = function (a1, b1, a2, b2) { return a1 * b2 > a2 * b1 ? '>' : a1 * b2 < a2 * b1 ? '<' : '='; };
-  var mk = function (a1, b1, a2, b2, o) { var g = sg(a1, b1, a2, b2), it = { kind: 'fcmp', a1: a1, b1: b1, a2: a2, b2: b2, n: g, say: 'Which pan has more kugel?', short: a1 + '/' + b1 + ' ' + a2 + '/' + b2 };
+  var mk = function (a1, b1, a2, b2, o) { var g = sg(a1, b1, a2, b2), it = { kind: 'fcmp', act: !(o && o.bare), a1: a1, b1: b1, a2: a2, b2: b2, n: g, say: 'Which pan has more kugel?', short: a1 + '/' + b1 + ' ' + a2 + '/' + b2 };
     it.why = g === '=' ? 'They cover the same part of the pan: <b>' + a1 + '/' + b1 + ' = ' + a2 + '/' + b2 + '</b>.' : b1 === b2 ? 'Same size pieces. ' + Math.max(a1, a2) + ' pieces is more: <b>' + a1 + '/' + b1 + ' ' + g + ' ' + a2 + '/' + b2 + '</b>.'
-      : 'Both have ' + a1 + (a1 === 1 ? ' piece' : ' pieces') + '. ' + NM[Math.min(b1, b2)] + ' are bigger: <b>' + a1 + '/' + b1 + ' ' + g + ' ' + a2 + '/' + b2 + '</b>.';
+      : 'Both have ' + a1 + (a1 === 1 ? ' piece' : ' pieces') + '. ' + NM[Math.min(b1, b2)].charAt(0).toUpperCase() + NM[Math.min(b1, b2)].slice(1) + ' are bigger: <b>' + a1 + '/' + b1 + ' ' + g + ' ' + a2 + '/' + b2 + '</b>.';
     for (var k in o || {}) it[k] = o[k]; return it; };
   var I = {
     bottom: function (o) { var b = PV.pick([4, 6, 8]), a1 = R(1, b - 1), a2 = R(1, b - 1); while (a2 === a1) a2 = R(1, b - 1); return mk(a1, b, a2, b, o); },
@@ -22,7 +23,7 @@
     { name: 'Level 2: same number of pieces', n: 4, gen: function (k) { return [function () { return I.top(); }, function () { return I.top(); }, function () { return I.bottom({ pre: true }); }, function () { return I.top({ pre: true }); }][k](); } },
     { name: 'Level 3: no pans', n: 4, gen: function (k) { return [function () { return I.top({ bare: true }); }, function () { return I.bottom({ bare: true }); }, function () { return I.top({ bare: true }); }, function () { return I.bottom({ bare: true }); }][k](); } }
   ];
-  var checkSet = function () { return [I.bottom({ pre: true }), I.top({ bare: true }), I.top({ pre: true }), I.bottom({ bare: true }), I.top({ bare: true }), I.eq({ pre: true })].sort(function () { return Math.random() - .5; }); };   /* shuffled: '=' is not always last */
+  var checkSet = function () { return [I.bottom({ pre: true }), I.top({ bare: true }), I.top({ pre: true }), I.bottom(), I.top({ bare: true }), I.eq({ pre: true })].sort(function () { return Math.random() - .5; }); };   /* shuffled: '=' is not always last */
   var pans = function (a1, b1, a2, b2) { return '<div class="fbars"><div class="fbrow"><span class="fbl">' + a1 + '/' + b1 + '</span><div class="fbar mine">' + PV.fbarH(b1, a1) + '</div></div><div class="fbrow"><span class="fbl">' + a2 + '/' + b2 + '</span><div class="fbar mine">' + PV.fbarH(b2, a2) + '</div></div></div>'; };
 
   var S = [];
@@ -73,7 +74,7 @@
   var QS = [['Chaim: 2/3 or Avi: 2/8?', 2, 3, 2, 8], ['Dovid: 3/6 or Eli: 5/6?', 3, 6, 5, 6], ['Abba: 1/2 or Zeidy: 1/4?', 1, 2, 1, 4], ['Moshe: 4/5 or Yossi: 4/6?', 4, 5, 4, 6]], qi = 0;
   S.push({ id: 'big', sec: 'build', label: 'Kugel questions', run: function bigRun(sc) {
     var q = QS[qi]; window.__big = { ask: true }; STAGE.item();
-    var it = mk(q[1], q[2], q[3], q[4]); it.say = q[0]; it.pay = q[1] + '/' + q[2] + ' ' + it.n + ' ' + q[3] + '/' + q[4] + '!';
+    var it = mk(q[1], q[2], q[3], q[4]); it.say = q[0] + ' Who has more? Tap the sign.'; it.pay = q[1] + '/' + q[2] + ' ' + it.n + ' ' + q[3] + '/' + q[4] + '!';
     PV.ask(sc, it, 'learn', function (ok) { if (!ok) { bigRun(sc); return; } PV.log.product.push({ who: 'Question ' + (qi + 1), slip: q[1] + '/' + q[2] + ' ' + it.n + ' ' + q[3] + '/' + q[4] }); qi++; if (qi < QS.length) bigRun(sc); else PV.go(); },
       { head: '<div class="guide"><img src="' + PIC.scene + '" alt="Two boys hold kugel pieces" style="border-radius:12px;width:96px;height:64px;object-fit:cover"><p style="margin:0">Who gets more kugel? Shade both pans.</p></div>' });
   } });
@@ -112,5 +113,11 @@
       '<div class="home"><b>At home:</b> on Shabbos, which is more: 1/4 of the kugel or 1/8?</div>');
     window.__pv.done = true;
   } });
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [['/pics/potato-kugel-in-oven.webp', 'A potato kugel in the oven']], id: 'g3-frac3d', skill: 'I can compare two fractions with the same top or the same bottom.', builds: 'Equal fractions, and fractions that are wholes', grower: { label: 'Kugel pieces', slots: 40 }, screens: S }); });
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, board: [3, 74, 97, 99],   /* every fraction model of the lesson sits on a board in the scene (S1) */
+    scene: { pic: PIC.scene, alt: 'Two boys with forks look at two kugel pans on the Shabbos table',
+    /* every first-try right answer adds a square of kugel (drawn below) */
+    grows: { drawn: true },
+    draw: function (grew) { var k = Math.min(18, STAGE.state ? STAGE.state().filled : 0), h = '';
+      for (var i = 0; i < k; i++) { var x = 70 + (i % 9) * 2.9, y = 6 + Math.floor(i / 9) * 6; h += '<span class="' + (grew && i === k - 1 ? 'pv-piece new' : 'pv-piece') + '" style="left:' + x + '%;top:' + y + '%;transform:translate(-50%,-50%);width:2.6%;height:4.4%;border-radius:2px;background:linear-gradient(135deg,#f3c76b,#c98a2b);border:1px solid #7a4e0e"></span>'; }
+      return h; } }, photos: [['/pics/potato-kugel-in-oven.webp', 'A potato kugel in the oven']], id: 'g3-frac3d', skill: 'I can compare two fractions with the same top or the same bottom.', builds: 'Equal fractions, and fractions that are wholes', grower: { label: 'Kugel pieces', slots: 40 }, screens: S }); });
 })();

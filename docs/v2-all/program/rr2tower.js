@@ -22,6 +22,10 @@ for (const x of idx) {
   const tryOne = (q, text, d, fromPage) => {
     if (!text || !/[.!?]["”’']*$/.test(text.trim())) return null;
     const ls = lines(text);
+    if (loose && d.choices && new Set(d.choices).size === 4 && d.choices.indexOf(d.answer) >= 0) {   /* RD-BUILD-5A 2026-12-22 (only when a floor is short of 8): 4 choices -> keep the 2 wrong ones nearest the right one in length (three lanterns) */
+      const w = d.choices.filter(c => c !== d.answer).sort((x, y) => Math.abs(x.length - d.answer.length) - Math.abs(y.length - d.answer.length)).slice(0, 2);
+      d = Object.assign({}, d, { choices: d.choices.filter(c => c === d.answer || w.indexOf(c) >= 0) });
+    }
     if (d.choices && new Set(d.choices).size === 3 && d.choices.indexOf(d.answer) >= 0) {
       const pf = [].concat(d.proof || []).flat(), one = !d.proofAll && pf.length ? ls.filter(s => pf.some(p => inS(s, p) || inS(p, s))) : [];
       if ((k++ % 3 === 2) && one.length === 1 && ls.length >= 3 && ls.filter(s => s === one[0]).length === 1)
@@ -31,13 +35,20 @@ for (const x of idx) {
     if (fromPage) return null;
     const ans = [d.answer].concat(d.also || []), toks = text.split(/\s+/).map(w => w.replace(/^[“"']+|[.,!?;:”"']+$/g, '')).filter(Boolean);
     const oneWord = ans.filter(a => !/\s/.test(a.trim()) && toks.some(w => norm(w) === norm(a)));
+    if (loose && !oneWord.length && ans.length === 1 && /\s/.test(ans[0].trim()) && ans[0].trim().split(/\s+/).length <= 4) {   /* RD-BUILD-5A: a short phrase answer ("on the deck") -> tap its key word, each once in the message */
+      const SM = ['a', 'an', 'the', 'at', 'on', 'in', 'of', 'his', 'her', 'to', 'it', 'he'];
+      ans[0].trim().split(/\s+/).map(norm).filter(w => w && SM.indexOf(w) < 0 && toks.filter(t => norm(t) === w).length === 1).forEach(w => oneWord.push(w));
+    }
     if (oneWord.length) return ['word', text, q + ' Tap the word.', oneWord, 'It says: <b>' + d.answer + '</b>'];
     const hit = ls.filter(s => ans.some(a => inS(s, a)));
     if (hit.length === 1 && ls.length >= 3) return ['line', text, q + ' Tap the sentence.', hit[0], 'It says: <b>' + d.answer + '</b>'];
     return null;
   };
+  let loose = false;
+  for (const pass of [0, 1]) { if (pass) { if (items.length >= 8) break; loose = true; items.length = 0; k = 0; }
   asks.forEach(([a]) => { if (a.twin && items.length < 10) { const it = tryOne(a.twin.q, a.twin.text, a.twin, false); if (it && !items.some(y => y[1] === it[1])) items.push(it); } });
   asks.forEach(([a, s]) => { if (items.length < 8 && s.type === 'page' && !/review/i.test(s.title || '')) { const it = tryOne(a.q, s.text, a, true); if (it && !items.some(y => y[1] === it[1])) items.push(it); } });
+  }
   const skill = 'RDG.RR' + n + '.L0' + g, name = (x.title || '').split(/[:?]/)[0].trim().slice(0, 40);
   if (items.length < 8) { console.log('SKIP', x.job, 'only', items.length, 'items'); continue; }
   out.push({ id: 'RR-' + n, skill, lesson: 'reading/t' + n, name, items: items.slice(0, 8) });

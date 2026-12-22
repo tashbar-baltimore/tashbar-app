@@ -2,6 +2,90 @@
    One floor per reading/tNNNN lesson, its messages the lesson's own twin stories. bank.js adds these after its own floors. */
 window.TOWER_RR = [
  {
+  "id": "RR-0001",
+  "skill": "RDG.RR0001.L02",
+  "lesson": "reading/t0001",
+  "name": "Who took the pink cupcake",
+  "items": [
+   [
+    "word",
+    "Dov had a big kite. He gave it to Ari.",
+    "Who gave Ari a gift? Tap the word.",
+    [
+     "Dov"
+    ],
+    "It says: <b>Dov</b>"
+   ],
+   [
+    "word",
+    "At six, Dov ran to the den. His red cap was gone!",
+    "When did Dov find his cap was gone? Tap the word.",
+    [
+     "six"
+    ],
+    "It says: <b>At six</b>"
+   ],
+   [
+    "word",
+    "Ben had a cup. It had a bit of milk in it.",
+    "What was in the cup? Tap the word.",
+    [
+     "bit",
+     "milk"
+    ],
+    "It says: <b>a bit of milk</b>"
+   ],
+   [
+    "word",
+    "Sam had a dog. He sat down. He sat on the deck.",
+    "Where did Sam sit? Tap the word.",
+    [
+     "deck"
+    ],
+    "It says: <b>on the deck</b>"
+   ],
+   [
+    "word",
+    "“I like the big red ones,” said Tal. He got a plum.",
+    "What kind of plum does Tal like? Tap the word.",
+    [
+     "big",
+     "red",
+     "ones"
+    ],
+    "It says: <b>the big red ones</b>"
+   ],
+   [
+    "word",
+    "Mo spotted the cat. It sat on his bed.",
+    "Where did the cat sit? Tap the word.",
+    [
+     "bed"
+    ],
+    "It says: <b>on his bed</b>"
+   ],
+   [
+    "word",
+    "Mitz is a cat. He is fat. He can not fit in the box.",
+    "What can Mitz not do? Tap the word.",
+    [
+     "fit",
+     "box"
+    ],
+    "It says: <b>fit in the box</b>"
+   ],
+   [
+    "word",
+    "Zeidy came in with Dov. He had a mop. It had mud on it.",
+    "Who had the mop? Tap the word.",
+    [
+     "Zeidy"
+    ],
+    "It says: <b>Zeidy</b>"
+   ]
+  ]
+ },
+ {
   "id": "RR-0009",
   "skill": "RDG.RR0009.L02",
   "lesson": "reading/t0009",
@@ -2088,6 +2172,102 @@ window.TOWER_RR = [
      "He is waiting for his friend to come"
     ],
     "Yes: <b>He wants to choose the best prize carefully</b>. It says: You could trade a ticket only once, and he wanted it to count."
+   ]
+  ]
+ },
+ {
+  "id": "RR-0012",
+  "skill": "RDG.RR0012.L05",
+  "lesson": "reading/t0012",
+  "name": "Sum It Up",
+  "items": [
+   [
+    "pick",
+    "Pesach found a lost puppy behind the grocery. It had a red collar and one white ear. He carried it home and called the number on its tag.",
+    "Pesach's summary must be short. Which detail can he leave out?",
+    [
+     "What the puppy's ear looked like",
+     "That he found a lost puppy",
+     "That he called the number on its tag"
+    ],
+    "Yes: <b>What the puppy's ear looked like</b>. It says: It had a red collar and one white ear."
+   ],
+   [
+    "pick",
+    "Shimmy found a glove in the snow by the shul. It was too small for any grown-up. “Whose is it?” he asked. Nobody in the shul knew.",
+    "What does Shimmy want, and what stands in his way?",
+    [
+     "He wants to give it back, but nobody can say whose it is",
+     "He wants to keep the glove, but it is too small",
+     "He wants to go inside, but the snow is deep"
+    ],
+    "Yes: <b>He wants to give it back, but nobody can say whose it is</b>. It says: Nobody in the shul knew."
+   ],
+   [
+    "pick",
+    "Nobody knew whose glove it was. Shimmy looked inside it. A name tag was sewn in: “Y. Levin, Room 4.” The next day, he walked it to Room 4 at school.",
+    "How does Shimmy meet the challenge?",
+    [
+     "He finds a clue and follows it",
+     "He leaves the glove in the snow",
+     "He asks the rebbe to keep it for a while"
+    ],
+    "Yes: <b>He finds a clue and follows it</b>. It says: A name tag was sewn in"
+   ],
+   [
+    "pick",
+    "Ari saw old Mrs. Stein struggling with her bags. He carried them up her three steps. It took one minute. She told everyone on the street about that boy for a week.",
+    "What is the theme of the whole story?",
+    [
+     "A little help can mean a lot to someone.",
+     "News travels fast on a street.",
+     "People remember you best when you act fast."
+    ],
+    "Yes: <b>A little help can mean a lot to someone.</b>. It says: It took one minute"
+   ],
+   [
+    "pick",
+    "Moshe's library book was due, and he could not find it. He searched his room twice. His little brother asked, “Did you read it in the car?” The book was under the back seat.",
+    "Which is the best summary of this story?",
+    [
+     "Moshe had to return his library book, but he could not find it until his little brother asked about the car, and it was under the back seat.",
+     "Moshe had to return his library book, but he could not find it, so he searched his room twice and then searched it all over again and still found nothing.",
+     "Moshe's little brother asked if he read the book in the car, and then Moshe went to look at the back seat of the car for something."
+    ],
+    "Yes: <b>Moshe had to return his library book, but he could not find it until his little brother asked about the car, and it was under the back seat.</b>. It says: Moshe's library book was due, and he could not find it"
+   ],
+   [
+    "pick",
+    "Chezky's kite string tangled into a huge knot. His friend wanted to cut it. Chezky sat down and slowly picked at the loops, one by one. Soon the string was free.",
+    "What theme should end the summary?",
+    [
+     "Patience can untangle even a hard knot.",
+     "A friend always knows how to fix things.",
+     "Kite string is hard to keep from tangling."
+    ],
+    "Yes: <b>Patience can untangle even a hard knot.</b>. It says: Chezky sat down and slowly picked at the loops, one by one"
+   ],
+   [
+    "pick",
+    "Yitzy's model plane would not fly. It nosedived every time. Abba showed him that one wing was bent. Yitzy straightened it, and the plane glided across the yard.",
+    "Which is the best summary of this story?",
+    [
+     "Yitzy's model plane would not fly, but Abba showed him a bent wing, and Yitzy straightened it, so the plane glided across the yard.",
+     "Yitzy's model plane would not fly, and it nosedived every time, even when he threw it as hard as he could, again and again.",
+     "Yitzy's model plane would not fly, but Abba fixed it all by himself, and Yitzy only watched it glide."
+    ],
+    "Yes: <b>Yitzy's model plane would not fly, but Abba showed him a bent wing, and Yitzy straightened it, so the plane glided across the yard.</b>. It says: Yitzy's model plane would not fly"
+   ],
+   [
+    "pick",
+    "The faucet in Bubby's kitchen dripped all night. Instead of calling a plumber, Naftali watched how to fix it with Zeidy. Together they changed the washer. Now Naftali fixes every drip in the house.",
+    "What theme should end the summary?",
+    [
+     "Learning a new skill can turn a problem into a strength.",
+     "It is smart to do jobs yourself and never pay someone to do them.",
+     "A grandfather is the best teacher a boy can have."
+    ],
+    "Yes: <b>Learning a new skill can turn a problem into a strength.</b>. It says: Together they changed the washer"
    ]
   ]
  },

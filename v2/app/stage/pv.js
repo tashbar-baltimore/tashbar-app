@@ -560,12 +560,20 @@
     return t;
   };
   PV.FN = { 2: ['half', 'halves'], 3: ['third', 'thirds'], 4: ['fourth', 'fourths'] };
+  /* PV.toBoard(box, sels): move parts of a task onto a board drawn in the scene picture (L23-G3 2026-12-22, check S1: the model he works
+     on is in the story's place). box = [x0, y0, x1, y1] in % of the scene; a board low in the picture grows upward, so its min-height
+     never runs off the bottom. No scene panel on this screen: nothing moves. */
+  PV.BOARDSEL = { fline: '#fl', fbar: '.fbars', trays: '#trs', fcmp: '#fcb', fcut: '.fbars', deal: ['#pile', '#pls'] };   /* the model of each kind that goes onto the board */
+  PV.toBoard = function (box, sels) { var host = $('#pvspots'); if (!host) return false;
+    host.innerHTML = '<div class="pv-rboard" style="left:' + box[0] + '%;' + (box[3] > 60 ? 'bottom:' + (100 - box[3]) : 'top:' + box[1]) + '%;width:' + (box[2] - box[0]) + '%;min-height:max(var(--rbmin,128px),' + (box[3] - box[1]) + '%);max-height:100%"></div>';   /* grows with what is on it (three trays), never past the picture */
+    var bd = $('#pvspots .pv-rboard'); sels.forEach(function (q) { var el = $(q); if (el) bd.appendChild(el); }); if ($('#pvsc')) $('#pvsc').classList.add('asking'); return true; };
   PV.ask = function (sc, it, mode, done, extra) {
     if (it.then && done) { var done0 = done; done = function (ok, i0, ans) { if (!ok) { done0(false, it, ans); return; } var t = it.then; PV.ask(sc, t, mode, function (ok2, i2, a2) { done0(ok2, it, a2); }, extra); }; }   /* it.then: he shades or counts first, then answers (one item) */
     var quiet = mode === 'check'; STAGE.item(); STAGE.quiet(quiet); window.__ai = it;
     if (typeof it.keepDraw === 'function') setTimeout(it.keepDraw, 0);   /* a lesson's own picture stays in the scene during a question (L-23: the plates on the tray in What went wrong) */
     if (it.keepScene) setTimeout(function () { if ($('#pvspots')) PV.scenePieces(it.keepScene, { n: it.keepScene.a + (it.keepScene.op === '+' ? it.keepScene.b : 0), gone: {}, tap: '' }); }, 0);   /* it.keepScene: a follow-up question keeps the pieces he just put in the scene (num1: odd or even?) */
     if (it.sceneGrid) setTimeout(function () { if ($('#pvspots')) $('#pvspots').innerHTML = PV.sceneGrid(it.sceneGrid); }, 0);
+    var bbox = it.box || (PV.L && PV.L.board); if (bbox && PV.BOARDSEL[it.kind]) setTimeout(function () { PV.toBoard(bbox, [].concat(PV.BOARDSEL[it.kind])); }, 0);   /* PV.run({ board: box }) puts every such model of the lesson on the board */   /* fraction models on a board in the scene (L23-G3 2026-12-22, check S1) */
     if (it.sceneHtml) setTimeout(function () { if ($('#pvspots')) $('#pvspots').innerHTML = typeof it.sceneHtml === 'function' ? it.sceneHtml() : it.sceneHtml; }, 0);   /* it.sceneHtml (seat L-68, int7a): a lesson's own model drawn on the scene for any kind of question */   /* it.sceneGrid (seat M2, quad7): the grid and its dots drawn on the scene for any kind of question */
     var nh = PV.nextHint; PV.nextHint = null;   /* a Together screen can set PV.nextHint = [text, behindButton] before it asks */
     if (nh && !it.hint) { it.hint = nh[0]; it.hintBtn = nh[1]; }
@@ -806,12 +814,6 @@
         finish(fair && pl[0] === it.ans, pl.slice(), $('#dlk'), it.why); };
       drawD(); return;
     }
-    /* PV.toBoard(box, sels): move parts of a task onto a board drawn in the scene picture (L23-G3 2026-12-22, check S1: the model he works
-       on is in the story's place). box = [x0, y0, x1, y1] in % of the scene; a board low in the picture grows upward, so its min-height
-       never runs off the bottom. No scene panel on this screen: nothing moves. */
-    PV.toBoard = function (box, sels) { var host = $('#pvspots'); if (!host) return false;
-      host.innerHTML = '<div class="pv-rboard" style="left:' + box[0] + '%;' + (box[3] > 60 ? 'bottom:' + (100 - box[3]) : 'top:' + box[1]) + '%;width:' + (box[2] - box[0]) + '%;height:' + (box[3] - box[1]) + '%"></div>';
-      var bd = $('#pvspots .pv-rboard'); sels.forEach(function (q) { var el = $(q); if (el) bd.appendChild(el); }); if ($('#pvsc')) $('#pvsc').classList.add('asking'); return true; };
     if (it.kind === 'round') {   /* rounding: put it.v on the line (tap its tick), then tap the nearer end; it.st = tick step (1 or 10), it.lo..it.lo+10*st; it.nop = the dot is already placed */
       var rs = it.st || 1, rlo = it.lo, rhi = rlo + 10 * rs, placed = !!it.nop, rpos = function (v) { return (v - rlo) / (rhi - rlo) * 100; };
       PV.show(sc, head + STAGE.say(it.say) + (it.show || '') + '<div class="rline' + (rhi >= 10000 ? ' bigr' : '') + '" id="rln"></div><div class="runline" id="rl"></div>');
@@ -822,7 +824,7 @@
           h += '<button class="rt' + (end ? ' rend' + (placed ? ' tapme' : '') : '') + '" style="left:' + rpos(v) + '%" data-rt="' + v + '"' + (end ? ' data-re="' + v + '"' : '') + ' aria-label="' + v + '"><i></i>' + (end ? '<b>' + PV.big(v) + '</b>' : '') + '</button>'; }
         if (placed) h += '<div class="rdot" style="left:' + rpos(it.v) + '%"><span>' + PV.big(it.v) + '</span></div>';
         $('#rln').innerHTML = h;
-        if (!quiet) $('#rl').innerHTML = placed ? 'Which end is nearer? Tap it.' : 'Find ' + it.v + ' on the line. Tap it.';
+        if (!quiet) $('#rl').innerHTML = placed ? (it.v - rlo === 5 * rs ? 'Halfway rounds up. Tap where it rounds.' : 'Which end is nearer? Tap it.') : 'Find ' + it.v + ' on the line. Tap it.';   /* halfway: neither end is nearer (fresh review l23g3) */
         $$('#rln [data-rt]').forEach(function (b) { b.onclick = function () { var v = +b.dataset.rt;
           if (!placed) { if (v === it.v) { placed = true; STAGE.tone([[660, .05, .08, 'sine']]); drawR(); } else if (!quiet) PV.info('That is ' + v + '. Find ' + it.v + '.'); else { placed = true; drawR(); } return; }
           if (b.dataset.re === undefined) return;
@@ -1086,12 +1088,12 @@
       $$('[data-sh]').forEach(function (b) { b.onclick = function () { var i = +b.dataset.sh, ok = i === it.right; b.classList.add(ok ? 'pick' : 'nope'); finish(ok, i, b, it.why); }; });
       return;
     }
-    if (it.kind === 'trace') {   /* tap every side (or corner) to count it; Check */
+    if (it.kind === 'trace') {   /* tap every side (or corner) to count it; Check. it.find: only these corners or sides are right (tap every square corner; L23-G3 geo3) */
       var tm = [];
-      PV.show(sc, head + STAGE.say(it.say) + '<div class="partbox" id="tb"></div><p class="tcount" id="tc">0</p><div style="text-align:right"><button class="trade" id="trk" style="font-size:22px;padding:12px 26px">Done counting</button></div>');
+      PV.show(sc, head + STAGE.say(it.say) + '<div class="partbox" id="tb"></div><p class="tcount" id="tc">0</p><div style="text-align:right"><button class="trade" id="trk" style="font-size:22px;padding:12px 26px">' + (it.find ? 'Check' : 'Done counting') + '</button></div>');
       var drawT = function () { $('#tb').innerHTML = PV.poly(it.pts, { tap: it.what, marked: tm }); $('#tc').textContent = tm.length + ' ' + it.what + (tm.length === 1 ? '' : 's');
         $$('[data-tp]').forEach(function (g) { g.onclick = function () { var i = +g.dataset.tp; if (tm.indexOf(i) >= 0) tm = tm.filter(function (x) { return x !== i; }); else tm.push(i); STAGE.tone([[520 + tm.length * 60, .04, .06, 'sine']]); drawT(); }; }); };
-      $('#trk').onclick = function () { finish(tm.length === it.pts.length, tm.length, $('#trk'), it.why); };
+      $('#trk').onclick = function () { finish(it.find ? tm.length === it.find.length && it.find.every(function (x) { return tm.indexOf(x) >= 0; }) : tm.length === it.pts.length, tm.length, $('#trk'), it.why); };
       drawT(); return;
     }
     if (it.kind === 'dots') {   /* tap dots to make the corners of a shape; Check */
@@ -1117,6 +1119,20 @@
         }
         finish(ok, dp.length, $('#dtk'), bad && dp.length >= 3 ? 'Three dots in a line make one side. Try again.' : it.why); };
       drawD(); return;
+    }
+    if (it.kind === 'hsq') {   /* a square of 100 (L23-G3 dec3): he shades it.n hundredths. The tab at the left of a row shades the whole row (a tenth = 10 hundredths); a square shades one; Check */
+      var hs = {}, hsn = function () { return Object.keys(hs).filter(function (k) { return hs[k]; }).length; };
+      PV.show(sc, head + STAGE.say(it.say) + (it.show || '') + '<div class="hsqbox"><div class="hsq" id="hsq"></div></div><div class="runline" id="rl"></div><div style="text-align:right"><button class="trade" id="hsk" style="font-size:22px;padding:12px 26px">Check</button></div>');
+      var drawH = function () { var h = '';
+        for (var r = 0; r < 10; r++) { var full = true; for (var c = 0; c < 10; c++) if (!hs[r * 10 + c]) full = false;
+          h += '<button class="hsr' + (full ? ' on' : '') + '" data-hr="' + r + '" aria-label="shade row ' + (r + 1) + '">▸</button>';
+          for (c = 0; c < 10; c++) h += '<button class="hsc' + (hs[r * 10 + c] ? ' on' : '') + '" data-hc="' + (r * 10 + c) + '" aria-label="square ' + (r * 10 + c + 1) + '"></button>'; }
+        $('#hsq').innerHTML = h; var g = hsn();
+        $('#rl').innerHTML = quiet ? '' : g ? g + ' hundredth' + (g === 1 ? '' : 's') + ' = <b>' + (g === 100 ? '1.00' : '0.' + ('0' + g).slice(-2)) + '</b>' : 'Tap a row to shade 10. Tap a square to shade 1.';
+        $$('[data-hc]').forEach(function (b) { b.onclick = function () { var k = +b.dataset.hc; hs[k] = !hs[k]; STAGE.tone([[520 + (k % 10) * 30, .03, .05, 'sine']]); drawH(); }; });
+        $$('[data-hr]').forEach(function (b) { b.onclick = function () { var r0 = +b.dataset.hr, on = b.classList.contains('on'); for (var c0 = 0; c0 < 10; c0++) hs[r0 * 10 + c0] = !on; STAGE.tone([[420 + r0 * 40, .05, .08, 'triangle']]); drawH(); }; }); };
+      $('#hsk').onclick = function () { var g = hsn(); if (!g) { PV.info('Shade some squares first.'); return; } finish(g === it.n, g, $('#hsk'), it.why); };
+      drawH(); return;
     }
     if (it.kind === 'shade') {   /* tap parts to shade them; Check */
       var on = [];
@@ -1407,7 +1423,7 @@
     PV.workOn = function (it, sel) { var host = $('#pvspots'), el = $('#w ' + sel); if (!it.on || !host || !el || window.innerWidth < 700) return;
       var b = it.on; host.innerHTML = '<div class="pv-onwork" style="left:' + b[0] + '%;top:' + b[1] + '%;width:' + (b[2] - b[0]) + '%;height:' + (b[3] - b[1]) + '%"><div class="pv-onin"></div></div>';
       var box = $('#pvspots .pv-onwork'), inn = $('#pvspots .pv-onin'); inn.appendChild(el); if ($('#pvsc')) $('#pvsc').classList.add('asking');
-      var k = Math.min(1, (box.clientWidth - 6) / Math.max(1, inn.offsetWidth), (box.clientHeight - 6) / Math.max(1, inn.offsetHeight)); inn.style.transform = 'scale(' + k.toFixed(3) + ')'; };
+      var k = Math.min(1, (box.clientWidth - 6) / Math.max(1, inn.offsetWidth), (box.clientHeight - 6) / Math.max(1, inn.offsetHeight)); inn.style.transform = 'translate(-50%, -50%) scale(' + k.toFixed(3) + ')'; };
     if (it.kind === 'mul2') {   /* MULTIPLY BY 2 DIGITS, the standard way (Grade 5): it.a (2-4 digits) × it.b (2 digits). Row 1: a × the ones digit; row 2: a × the tens
          (a 0 holds the ones place); then he adds the two rows. it._steps = row 1, row 2, the total. */
       var mo = it.b % 10, mt = it.b - mo, mr = [it.a * mo, it.a * mt], mv = [], mi = 0, mbuf = '', mbad = false;
@@ -1542,10 +1558,13 @@
       drawA(); return;
     }
     if (it.kind === 'col') {   /* the column way: add or subtract big numbers place by place, from the ones. + : type the column's total (13 writes 3 and carries 1). − : when the top digit is smaller, tap Trade first (across zeros: each 0 becomes 9). it.a, it.b, it.op '+' or '-' */
-      var add = it.op !== '-' && it.op !== '−', As = String(it.a), Bs = String(it.b), L = Math.max(As.length, Bs.length);
+      /* it.dp (G4-FIX 2026-12-22, decimals): it.a and it.b are whole numbers of tenths (dp 1) or hundredths (dp 2), written with their zeros
+         (2.5 + 1.25 is 250 + 125, dp 2); the point stands in one line down every row; it.n is the decimal answer. */
+      var dp = it.dp || 0, add = it.op !== '-' && it.op !== '−', As = String(it.a).padStart(dp + 1, '0'), Bs = String(it.b).padStart(dp + 1, '0'), L = Math.max(As.length, Bs.length);
       var A = As.padStart(L, ' ').split('').map(function (x) { return x === ' ' ? null : +x; }), B = Bs.padStart(L, ' ').split('').map(function (x) { return x === ' ' ? null : +x; });
       var T = A.map(function (x) { return x || 0; }), was = A.map(function () { return null; }), carry = A.map(function () { return 0; }), ans = [], c = L - 1, buf = '', bad = false;
-      var cname = function (k) { return PV.PLACES7[7 - L + k]; };
+      var cname = function (k) { var pos = L - 1 - k; return pos < dp ? (dp - pos === 1 ? 'tenths' : 'hundredths') : PV.PLACES7[6 - (pos - dp)]; },
+        pt = function (k) { return dp && k === L - 1 - dp ? ' pt' : ''; };
       /* the steps (for the test and for the why): computed the same way he works */
       var steps = [], T0 = T.slice(), cr = 0;
       for (var k0 = L - 1; k0 >= 0; k0--) { var bt = B[k0] || 0;
@@ -1556,9 +1575,9 @@
       var drawC = function () {
         var cell = function (x, cls) { return '<span class="cc ' + (cls || '') + '">' + (x == null ? '' : x) + '</span>'; }, h = '<div class="colwrap"><div class="colgrid" style="--L:' + (L + 1) + '">';
         h += cell(''); for (var k = 0; k < L; k++) h += cell(add ? (carry[k] ? carry[k] : '') : (was[k] != null ? T[k] : ''), 'mk' + (k === c ? ' cur' : ''));
-        h += cell(''); for (k = 0; k < L; k++) h += cell(A[k] == null ? '' : (!add && was[k] != null ? '<s>' + was[k] + '</s>' : A[k]), 'tp' + (k === c ? ' cur' : ''));
-        h += cell(add ? '+' : '−', 'op'); for (k = 0; k < L; k++) h += cell(B[k], 'bt' + (k === c ? ' cur' : ''));
-        h += cell(ans.extra != null ? ans.extra : '', 'an ln'); for (k = 0; k < L; k++) h += cell(k === c ? (buf || '?') : ans[k], 'an ln' + (k === c ? ' cur' : '') + (k > c && ans.lead > k ? ' lead' : ''));
+        h += cell(''); for (k = 0; k < L; k++) h += cell(A[k] == null ? '' : (!add && was[k] != null ? '<s>' + was[k] + '</s>' : A[k]), 'tp' + (k === c ? ' cur' : '') + pt(k));
+        h += cell(add ? '+' : '−', 'op'); for (k = 0; k < L; k++) h += cell(B[k], 'bt' + (k === c ? ' cur' : '') + pt(k));
+        h += cell(ans.extra != null ? ans.extra : '', 'an ln'); for (k = 0; k < L; k++) h += cell(k === c ? (buf || '?') : ans[k], 'an ln' + (k === c ? ' cur' : '') + (k > c && ans.lead > k ? ' lead' : '') + pt(k));
         /* ON THE SCENE (G4-FIX 2026-12-22, check S1): it.on = [x0, y0, x1, y1] in % of the scene picture (the account sheet, the fund board):
            the columns are written there, in the story's own book; the keypad stays beside it. Same steps, same checks. On a phone (under 700 px)
            the sheet in the picture is too small to read, so the columns stay in the task card. */
@@ -1589,7 +1608,7 @@
           else ans[c] = v;
           STAGE.tone([[560 + 40 * (L - c), .05, .08, 'sine']]);
           c--;
-          if (c < 0) { var got = +(String(ans.extra || '') + ans.join('')); drawC(); finish(!bad && got === it.n, got, b, it.why || ('The answer is <b>' + PV.fmt(it.n) + '</b>.')); return; }
+          if (c < 0) { var got = +(String(ans.extra || '') + ans.join('')); if (dp) got = got / Math.pow(10, dp); drawC(); finish(!bad && Math.abs(got - it.n) < 1e-9, got, b, it.why || ('The answer is <b>' + PV.fmt(it.n) + '</b>.')); return; }
           drawC(); }; });
       };
       drawC(); return;

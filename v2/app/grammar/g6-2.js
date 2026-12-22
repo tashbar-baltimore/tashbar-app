@@ -1,4 +1,6 @@
 /* v2/app/grammar/g6-2.js: Grammar Level 6, Lesson 2: Fragments and run-ons (GRAM.L06.02). Seat 3L4.
+   GR6-FIX (2026-12-22, S1): 'What is it?' rows are sorts (three lines into sentence, fragment, run-on); the fixes in Level 2 are
+   builds (he places the period, or the comma and but, himself).
    SOURCE: skill and order from her Grade 6 grammar book (Glencoe order). Our own sentences (her rule). Story: The Winter Newsletter
    (the book sale in the rain).
    The rules taught, each checked against words that could break it:
@@ -15,7 +17,8 @@
    no mark); every build was tried in other orders: right swaps are in alt (the two halves of a but / and line; a
    fragment moved to the front with its comma); 'so' is never a decoy where it also makes sense.
    Builds on: Level 6, Lesson 1 (subject and predicate) and Level 4, Lesson 6 (run-ons). Engine: gr-unit.js (C.per 5). */
-var T = GR.tap, B = GR.build, P = GR.pick, W = GR.who, F = GR.find;
+var T = GR.tap, B = GR.build, P = GR.pick, W = GR.who, F = GR.find, So = GR.sort;
+var SORT = 'Sort each one: sentence, fragment or run-on?', SFR = ['Sentence', 'Fragment', 'Run-on'];
 var WHAT = 'What is it?';
 var S3 = ['a sentence', 'a fragment', 'a run-on'];
 var FIX = 'Which fix is right?';
@@ -71,17 +74,16 @@ GRU({
   ],
   levels: ['Level 1: sentence, fragment or run-on', 'Level 2: find and fix', 'Level 3: build it'],
   L1: [
-    P(WHAT, '<b>Carry the chairs inside.</b>', S3, 0, 'A command. You is the hidden subject: a <b>sentence</b>.'),
+    So(SORT, SFR, [['Carry the chairs inside.', 0], ['Carried the chairs inside.', 1], ['The rain fell hard, the boys ran in.', 2]], '<b>Carry the chairs inside</b> is a command: a sentence. <b>Carried the chairs inside</b> never says who: a fragment. Two sentences with only a comma: a run-on.'),
+    So(SORT, SFR, [['The rain fell hard, so the boys ran in.', 0], ['Because the roof was leaking.', 1], ['We sold many sefarim we sold few cookies.', 2]], 'A comma and <b>so</b> join two sentences: a sentence. <b>Because the roof was leaking</b> needs more: a fragment. Two sentences with no mark: a run-on.'),
+    So(SORT, SFR, [['Akiva smiled.', 0], ['The tables by the tall windows.', 1], ['The doors opened the boys came in.', 2]], '<b>Akiva smiled</b> has a subject and a predicate: a sentence. The tables have no predicate: a fragment. Two sentences with no mark: a run-on.'),
+    So(SORT, SFR, [['The boys with wet jackets set up forty chairs in rows.', 0], ['After the sale ended.', 1], ['It was late we stayed to help.', 2]], 'Long, but one subject and one predicate: a sentence. <b>After the sale ended</b> needs more: a fragment. Two sentences with no mark: a run-on.'),
     P(WHAT, '<b>Carried the chairs inside.</b>', S3, 1, 'Who carried them? It never says: a <b>fragment</b>.'),
-    P(WHAT, '<b>Because the roof was leaking.</b>', S3, 1, 'It needs more: a <b>fragment</b>.'),
-    P(WHAT, '<b>The rain fell hard, the boys ran in.</b>', S3, 2, 'Two sentences with only a comma: a <b>run-on</b>.'),
-    P(WHAT, '<b>The rain fell hard, so the boys ran in.</b>', S3, 0, 'A comma and <b>so</b> join them: a <b>sentence</b>.'),
-    P(WHAT, '<b>The tables by the tall windows.</b>', S3, 1, 'What about the tables? No predicate: a <b>fragment</b>.'),
     P(WHAT, '<b>Akiva smiled.</b>', S3, 0, 'A subject and a predicate: a <b>sentence</b>. Short is fine.')
   ],
   L2: [
-    P(FIX, '<b>The doors opened the boys came in.</b>', ['The doors opened, the boys came in.', 'The doors opened. The boys came in.', 'The doors opened the boys, came in.'], 1, 'Two sentences: <b>The doors opened. The boys came in.</b>'),
-    P(FIX, '<b>It was late we stayed to help.</b>', ['It was late, but we stayed to help.', 'It was late, we stayed to help.', 'It was late but, we stayed to help.'], 0, 'A comma and <b>but</b>: <b>It was late, but we stayed to help.</b>'),
+    B('The bell rang. Everyone sat down.', 'Fix the run-on. Make two sentences.', 'Two sentences, each with its own period: <b>The bell rang. Everyone sat down.</b>', [','], { show: S('The bell rang everyone sat down.') }),
+    B('It was late, but we stayed to help.', 'Fix it with a comma and but.', 'A comma and <b>but</b> join the two sentences: <b>It was late, but we stayed to help.</b>', [], { alt: ['We stayed to help, but it was late.'], show: S('It was late we stayed to help.') }),
     T('We set up tables. After the rain stopped. The sale began.', ['After', 'the', 'rain', 'stopped'], TF, '<b>After the rain stopped</b> needs more. Alone, it is a fragment.'),
     P(WHAT, '<b>We sold many sefarim we sold few cookies.</b>', S3, 2, 'Two sentences with no mark: a <b>run-on</b>.'),
     F('Tap every run-on.', ['It rained, we stayed.', 'It rained, so we stayed.', 'It rained we stayed.', 'It rained. We stayed.'], ['It rained, we stayed.', 'It rained we stayed.'], 'Run-ons: <b>It rained, we stayed.</b> (only a comma) and <b>It rained we stayed.</b> (no mark).'),
@@ -116,10 +118,8 @@ GRU({
   ],
   check: [
     P(WHAT, '<b>Carried the books in from the rain.</b>', S3, 1, 'Who carried them? It never says: a <b>fragment</b>.'),
-    P(WHAT, '<b>The rain poured, the boys ran inside.</b>', S3, 2, 'Two sentences with only a comma: a <b>run-on</b>.'),
-    P(WHAT, '<b>Set the books on the long table.</b>', S3, 0, 'A command. You is the hidden subject: a <b>sentence</b>.'),
-    P(WHAT, '<b>When the doors opened.</b>', S3, 1, 'What happened when they opened? It needs more: a <b>fragment</b>.'),
-    P(WHAT, '<b>The boys with wet jackets set up forty chairs beside the tables.</b>', S3, 0, 'Long, but one subject and one predicate: a <b>sentence</b>.'),
+    So(SORT, SFR, [['Set the books on the long table.', 0], ['When the doors opened.', 1], ['The rain poured, the boys ran inside.', 2]], '<b>Set the books on the long table</b> is a command: a sentence. <b>When the doors opened</b> needs more: a fragment. Two sentences with only a comma: a run-on.'),
+    So(SORT, SFR, [['The boys with wet jackets set up forty chairs beside the tables.', 0], ['Under the long table.', 1], ['The sale ended we went home.', 2]], 'Long, but one subject and one predicate: a sentence. <b>Under the long table</b> has no subject and no verb: a fragment. Two sentences with no mark: a run-on.'),
     P(WHAT, '<b>We sold many sefarim we sold few cookies.</b>', S3, 2, 'Two sentences with no mark: a <b>run-on</b>.'),
     P(FIX, '<b>The rain came the boys ran in.</b>', ['The rain came, the boys ran in.', 'The rain came, so the boys ran in.', 'The rain came so, the boys ran in.'], 1, 'A comma and <b>so</b>: <b>The rain came, so the boys ran in.</b>'),
     B('Two boys stacked the books.', SUBJ, 'Now it says who: <b>Two boys</b>.', ['because'], { show: S('___ stacked the books.') }),

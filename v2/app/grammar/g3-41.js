@@ -65,7 +65,9 @@ GRU({
     W('Which end mark? Who\'s right?', S('Help, the chain is falling'), ['Naftali', 'A period. It tells.'], ['Chaim', 'An exclamation mark. Help shows a strong feeling.'], 1, '<b>Help, the chain is falling!</b>', { c: ['Dovid', 'A question mark. It is about the chain.'], pay: 'Chaim is right!' }),
     SM([['Abba held the box', 0], ['Is it raining', 1], ['Oh no, the box is wet', 2], ['Zeidy came in', 0], ['Why is Eli sad', 1], ['Wow, a rainbow', 2]], 'Telling: a period. Asking: a question mark. Oh no and Wow: an exclamation mark.'),
     P(ONE, '', ['Wow, look at the rainbow!', 'Wow, look at the rainbow?', 'wow, look at the rainbow!'], 0, 'Wow shows a strong feeling: <b>Wow, look at the rainbow!</b>'),
-    P(ONE, '', ['Who made the paper chain?', 'Who made the paper chain.', 'who made the paper chain?'], 0, 'It asks: <b>Who made the paper chain?</b>')
+    P(ONE, '', ['Who made the paper chain?', 'Who made the paper chain.', 'who made the paper chain?'], 0, 'It asks: <b>Who made the paper chain?</b>'),
+    T('The wind shook the sukkah.', ['wind', 'shook'], TDV, '<b>Wind</b> is the doer. <b>Shook</b> is the verb.', { hint: 'What did it? What did it do?' }),
+    So('Whole sentence, or is a part missing?', BINS, [['Eli taped the chain.', 0], ['Under the table.', 1], ['Abba smiled at us.', 0], ['Ran to the sukkah.', 1]], 'Whole: a doer and a verb. <b>Under the table.</b> has no doer and no verb. <b>Ran to the sukkah.</b> has no doer.', { hint: 'Is there a doer? Is there a verb?' })
   ],
   L3: [
     P(ONE, '', ['The boys ran in the rain.', 'Ran in the rain.', 'The boys ran in the rain'], 0, 'A doer, a verb and a period: <b>The boys ran in the rain.</b>'),
@@ -73,7 +75,9 @@ GRU({
     P(ONE, '', ['Can we eat in the sukkah?', 'Can we eat in the sukkah.', 'Can we eat in the sukkah'], 0, 'It asks: <b>Can we eat in the sukkah?</b>'),
     P(ONE, '', ['Oh no, the box is wet!', 'Oh no, the box is wet?', 'oh no, the box is wet!'], 0, 'Oh no shows a strong feeling: <b>Oh no, the box is wet!</b>'),
     P(MISS, S('Splashed on his kippah.'), ['a doer', 'a verb', 'an end mark'], 0, 'What splashed? <b>A drop splashed on his kippah.</b>'),
-    T('The boys looked at the rain.', ['boys', 'looked'], TDV, '<b>Boys</b> is the doer. <b>Looked</b> is the verb.')
+    T('The boys looked at the rain.', ['boys', 'looked'], TDV, '<b>Boys</b> is the doer. <b>Looked</b> is the verb.'),
+    T('Zeidy hung the paper chain.', ['Zeidy', 'hung'], TDV, '<b>Zeidy</b> is the doer. <b>Hung</b> is the verb.', { hint: 'Who did it? What did he do?' }),
+    SM([['Hop sat in the box', 0], ['Where did the tape go', 1], ['Hooray, the sun is out', 2], ['Can we eat now', 1]], 'Telling: a period. Asking: a question mark. Hooray: an exclamation mark.', { hint: 'Does it tell, ask, or show a strong feeling?' })
   ],
   big: { label: 'Eli\'s sukkah note', pic: '/pics/g1-sukkah-p7.webp', alt: 'Abba, Shmuli, Eli and Zeidy eat soup in the sukkah with challah, chicken and salads on the table, while Hop peeks from under the tablecloth',
     lines: ['<b>Eli wrote a note about the sukkah.</b>', 'Fix each line.'],
@@ -106,7 +110,8 @@ GRU({
     P(ONE, '', ['Who is at the door?', 'Who is at the door', 'Who is at the door.'], 0, 'It asks: <b>Who is at the door?</b>'),
     T('The rain splashed his kippah.', ['rain', 'splashed'], TDV, '<b>Rain</b> is the doer. <b>Splashed</b> is the verb.'),
     P(WHOLE, '', ['Zeidy ate challah.', 'Ate challah.', 'Zeidy and challah.'], 0, 'A doer and a verb: <b>Zeidy ate challah.</b>'),
-    P(ONE, '', ['Can Hop come in?', 'Can Hop come in.', 'can Hop come in?'], 0, 'It asks: <b>Can Hop come in?</b>')
+    P(ONE, '', ['Can Hop come in?', 'Can Hop come in.', 'can Hop come in?'], 0, 'It asks: <b>Can Hop come in?</b>'),
+    T('The boys hung the chain.', ['boys', 'hung'], TDV, '<b>Boys</b> is the doer. <b>Hung</b> is the verb.')
   ],
   done: { say: 'I can use end marks!', pic: '/pics/g1-sukkah-p8.webp', alt: 'Eli laughs with his hands out as a drop of rain splashes on his kippah in the sukkah, while Abba, Shmuli and Zeidy laugh and Hop peeks from under the table',
     made: 'Eli\'s sukkah note', home: 'Say a telling, an asking and a Wow sentence.' }
