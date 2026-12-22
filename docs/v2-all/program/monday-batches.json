@@ -154,10 +154,16 @@
   "sn": "Math",
   "g": "3",
   "m": "VERIFY (checks)",
-  "n": 2,
+  "n": 8,
   "ids": [
    "g3-math/est1",
-   "g3-math/frac3a"
+   "g3-math/frac3a",
+   "g3-math/frac3b",
+   "g3-math/frac3c",
+   "g3-math/frac3d",
+   "g3-math/frac3e",
+   "g3-math/rem3",
+   "g3-math/dec3"
   ],
   "owner": "L23-G3",
   "rev": "COORD",
@@ -168,21 +174,15 @@
   "sn": "Math",
   "g": "3",
   "m": "VERIFY (look)",
-  "n": 13,
+  "n": 7,
   "ids": [
    "g3-math/est2",
-   "g3-math/frac3b",
-   "g3-math/frac3c",
-   "g3-math/frac3d",
-   "g3-math/frac3e",
    "g3-math/word3",
    "g3-math/meas3a",
    "g3-math/pv10k",
    "g3-math/col3",
    "g3-math/mul3",
-   "g3-math/rem3",
-   "g3-math/per3",
-   "g3-math/dec3"
+   "g3-math/per3"
   ],
   "owner": "L23-G3",
   "rev": "COORD",
@@ -308,31 +308,19 @@
   "id": "M5-VERIFY-L68-REST",
   "sn": "Math",
   "g": "5",
-  "m": "VERIFY (checks)",
-  "n": 6,
-  "ids": [
-   "g5-math/mul6",
-   "g5-math/ord6",
-   "g5-math/expr6",
-   "g5-math/dfr6",
-   "g5-math/mdec6",
-   "g5-math/vol6"
-  ],
-  "owner": "L68-REST",
-  "rev": "L-45-MEAS",
-  "due": "2026-12-26"
- },
- {
-  "id": "M5-VERIFY-L68-REST",
-  "sn": "Math",
-  "g": "5",
   "m": "VERIFY (look)",
-  "n": 6,
+  "n": 12,
   "ids": [
    "g5-math/pv6a",
+   "g5-math/mul6",
    "g5-math/div6a",
+   "g5-math/ord6",
+   "g5-math/expr6",
    "g5-math/ufr6",
    "g5-math/mfr6",
+   "g5-math/dfr6",
+   "g5-math/mdec6",
+   "g5-math/vol6",
    "g5-math/cgrid6",
    "g5-math/conv6"
   ],
@@ -519,7 +507,7 @@
   "sn": "Word Study and Spelling",
   "g": "K",
   "m": "FIX",
-  "n": 26,
+  "n": 19,
   "ids": [
    "k-read/r21",
    "k-read/r22",
@@ -533,24 +521,36 @@
    "k-read/r30",
    "k-read/r31",
    "k-read/r32",
-   "k-read/r33",
-   "k-read/r34",
-   "k-read/r35",
    "k-read/r36",
    "k-read/r37",
-   "k-read/r38",
    "k-read/r39",
    "k-read/r40",
    "k-read/r41",
-   "k-read/r42",
-   "k-read/r43",
-   "k-read/r44",
    "k-read/r45",
    "k-read/r46"
   ],
   "owner": "WSK-GAME",
   "rev": "WS4",
   "due": "2026-12-25"
+ },
+ {
+  "id": "WSK-VERIFY-WSK-GAME",
+  "sn": "Word Study and Spelling",
+  "g": "K",
+  "m": "VERIFY (checks)",
+  "n": 7,
+  "ids": [
+   "k-read/r33",
+   "k-read/r34",
+   "k-read/r35",
+   "k-read/r38",
+   "k-read/r42",
+   "k-read/r43",
+   "k-read/r44"
+  ],
+  "owner": "WSK-GAME",
+  "rev": "WS4",
+  "due": "2026-12-26"
  },
  {
   "id": "WSK-VERIFY-WSK1-VERIFY",
@@ -892,7 +892,7 @@
   "id": "GR2-VERIFY-GR2-FIX",
   "sn": "Grammar, capitals and punctuation",
   "g": "2",
-  "m": "VERIFY (look)",
+  "m": "VERIFY (checks)",
   "n": 33,
   "ids": [
    "grammar/g2-1",
@@ -931,41 +931,21 @@
   ],
   "owner": "GR2-FIX",
   "rev": "GR-BUILD",
-  "due": "2026-12-27"
- },
- {
-  "id": "GR3-FIX-GR3-FIX",
-  "sn": "Grammar, capitals and punctuation",
-  "g": "3",
-  "m": "FIX",
-  "n": 10,
-  "ids": [
-   "grammar/g3-5",
-   "grammar/g3-6",
-   "grammar/g3-14",
-   "grammar/g3-59",
-   "grammar/g3-66",
-   "grammar/g3-67",
-   "grammar/g3-69",
-   "grammar/g3-70",
-   "grammar/g3-71",
-   "grammar/g3-72"
-  ],
-  "owner": "GR3-FIX",
-  "rev": "GR6-FIX",
-  "due": "2026-12-25"
+  "due": "2026-12-26"
  },
  {
   "id": "GR3-VERIFY-GR3-FIX",
   "sn": "Grammar, capitals and punctuation",
   "g": "3",
-  "m": "VERIFY (look)",
-  "n": 62,
+  "m": "VERIFY (checks)",
+  "n": 72,
   "ids": [
    "grammar/g3-1",
    "grammar/g3-2",
    "grammar/g3-3",
    "grammar/g3-4",
+   "grammar/g3-5",
+   "grammar/g3-6",
    "grammar/g3-7",
    "grammar/g3-8",
    "grammar/g3-9",
@@ -973,6 +953,7 @@
    "grammar/g3-11",
    "grammar/g3-12",
    "grammar/g3-13",
+   "grammar/g3-14",
    "grammar/g3-15",
    "grammar/g3-16",
    "grammar/g3-17",
@@ -1017,23 +998,30 @@
    "grammar/g3-56",
    "grammar/g3-57",
    "grammar/g3-58",
+   "grammar/g3-59",
    "grammar/g3-60",
    "grammar/g3-61",
    "grammar/g3-62",
    "grammar/g3-63",
    "grammar/g3-64",
    "grammar/g3-65",
-   "grammar/g3-68"
+   "grammar/g3-66",
+   "grammar/g3-67",
+   "grammar/g3-68",
+   "grammar/g3-69",
+   "grammar/g3-70",
+   "grammar/g3-71",
+   "grammar/g3-72"
   ],
   "owner": "GR3-FIX",
   "rev": "GR6-FIX",
-  "due": "2026-12-27"
+  "due": "2026-12-26"
  },
  {
   "id": "GR4-VERIFY-GR4-FIX",
   "sn": "Grammar, capitals and punctuation",
   "g": "4",
-  "m": "VERIFY (look)",
+  "m": "VERIFY (checks)",
   "n": 40,
   "ids": [
    "grammar/g4-1",
@@ -1079,7 +1067,7 @@
   ],
   "owner": "GR4-FIX",
   "rev": "GR-BUILD",
-  "due": "2026-12-27"
+  "due": "2026-12-26"
  },
  {
   "id": "GR5-BUILD-G5-TAIL",
@@ -1127,7 +1115,7 @@
   "sn": "Grammar, capitals and punctuation",
   "g": "5",
   "m": "FIX",
-  "n": 17,
+  "n": 15,
   "ids": [
    "grammar/g5-1",
    "grammar/g5-2",
@@ -1143,9 +1131,7 @@
    "grammar/g5-39",
    "grammar/g5-40",
    "grammar/g5-45",
-   "grammar/g5-46",
-   "grammar/g5-47",
-   "grammar/g5-48"
+   "grammar/g5-47"
   ],
   "owner": "GR5-FIX2",
   "rev": "GR-FIX",
@@ -1180,9 +1166,15 @@
   "sn": "Grammar, capitals and punctuation",
   "g": "5",
   "m": "VERIFY (checks)",
-  "n": 1,
+  "n": 7,
   "ids": [
-   "grammar/g5-37"
+   "grammar/g5-35",
+   "grammar/g5-37",
+   "grammar/g5-38",
+   "grammar/g5-41",
+   "grammar/g5-42",
+   "grammar/g5-43",
+   "grammar/g5-44"
   ],
   "owner": "GR-BUILD session_019CjfB3zsWm4uSjFBSCM6Mq (build GRAM.L05.13-55, then fix g5-1..30)",
   "rev": "GR-FIX (fresh reviewer agent)",
@@ -1193,10 +1185,15 @@
   "sn": "Grammar, capitals and punctuation",
   "g": "5",
   "m": "VERIFY (checks)",
-  "n": 3,
+  "n": 8,
   "ids": [
    "grammar/g5-3",
+   "grammar/g5-6",
+   "grammar/g5-10",
+   "grammar/g5-13",
    "grammar/g5-15",
+   "grammar/g5-46",
+   "grammar/g5-48",
    "grammar/g5-49"
   ],
   "owner": "GR5-FIX2",
@@ -1217,39 +1214,6 @@
   "owner": "G5-TAIL",
   "rev": "COORD",
   "due": "2026-12-26"
- },
- {
-  "id": "GR5-VERIFY",
-  "sn": "Grammar, capitals and punctuation",
-  "g": "5",
-  "m": "VERIFY (look)",
-  "n": 6,
-  "ids": [
-   "grammar/g5-35",
-   "grammar/g5-38",
-   "grammar/g5-41",
-   "grammar/g5-42",
-   "grammar/g5-43",
-   "grammar/g5-44"
-  ],
-  "owner": "GR-BUILD session_019CjfB3zsWm4uSjFBSCM6Mq (build GRAM.L05.13-55, then fix g5-1..30)",
-  "rev": "GR-FIX (fresh reviewer agent)",
-  "due": "2026-12-27"
- },
- {
-  "id": "GR5-VERIFY-GR5-FIX2",
-  "sn": "Grammar, capitals and punctuation",
-  "g": "5",
-  "m": "VERIFY (look)",
-  "n": 3,
-  "ids": [
-   "grammar/g5-6",
-   "grammar/g5-10",
-   "grammar/g5-13"
-  ],
-  "owner": "GR5-FIX2",
-  "rev": "GR-FIX",
-  "due": "2026-12-27"
  },
  {
   "id": "GR5-VERIFY-G5-TAIL",
@@ -1274,13 +1238,28 @@
   "sn": "Grammar, capitals and punctuation",
   "g": "6",
   "m": "VERIFY (checks)",
-  "n": 9,
+  "n": 24,
   "ids": [
    "grammar/g6-2",
    "grammar/g6-3",
    "grammar/g6-6",
    "grammar/g6-8",
+   "grammar/g6-16",
+   "grammar/g6-17",
+   "grammar/g6-18",
+   "grammar/g6-19",
+   "grammar/g6-21",
+   "grammar/g6-22",
+   "grammar/g6-23",
+   "grammar/g6-25",
+   "grammar/g6-26",
+   "grammar/g6-27",
+   "grammar/g6-28",
+   "grammar/g6-29",
+   "grammar/g6-30",
    "grammar/g6-32",
+   "grammar/g6-33",
+   "grammar/g6-34",
    "grammar/g6-36",
    "grammar/g6-37",
    "grammar/g6-38",
@@ -1295,67 +1274,28 @@
   "sn": "Grammar, capitals and punctuation",
   "g": "6",
   "m": "VERIFY (checks)",
-  "n": 12,
+  "n": 16,
   "ids": [
    "grammar/g6-1",
    "grammar/g6-4",
    "grammar/g6-5",
    "grammar/g6-7",
    "grammar/g6-9",
+   "grammar/g6-10",
    "grammar/g6-11",
    "grammar/g6-12",
+   "grammar/g6-13",
    "grammar/g6-14",
    "grammar/g6-15",
+   "grammar/g6-20",
    "grammar/g6-24",
    "grammar/g6-31",
-   "grammar/g6-35"
-  ],
-  "owner": "GR6-M3C",
-  "rev": "COORD",
-  "due": "2026-12-26"
- },
- {
-  "id": "GR6-VERIFY",
-  "sn": "Grammar, capitals and punctuation",
-  "g": "6",
-  "m": "VERIFY (look)",
-  "n": 15,
-  "ids": [
-   "grammar/g6-16",
-   "grammar/g6-17",
-   "grammar/g6-18",
-   "grammar/g6-19",
-   "grammar/g6-21",
-   "grammar/g6-22",
-   "grammar/g6-23",
-   "grammar/g6-25",
-   "grammar/g6-26",
-   "grammar/g6-27",
-   "grammar/g6-28",
-   "grammar/g6-29",
-   "grammar/g6-30",
-   "grammar/g6-33",
-   "grammar/g6-34"
-  ],
-  "owner": "GR-FIX session_019CjfB6LkQVzEZfxBe8PKG8",
-  "rev": "GR-BUILD (fresh reviewer agent)",
-  "due": "2026-12-27"
- },
- {
-  "id": "GR6-VERIFY-GR6-M3C",
-  "sn": "Grammar, capitals and punctuation",
-  "g": "6",
-  "m": "VERIFY (look)",
-  "n": 4,
-  "ids": [
-   "grammar/g6-10",
-   "grammar/g6-13",
-   "grammar/g6-20",
+   "grammar/g6-35",
    "grammar/g6-40"
   ],
   "owner": "GR6-M3C",
   "rev": "COORD",
-  "due": "2026-12-27"
+  "due": "2026-12-26"
  },
  {
   "id": "RD1-BUILD-RD-CORE",
@@ -1608,29 +1548,16 @@
   "sn": "Reading comprehension",
   "g": "7",
   "m": "FIX",
-  "n": 1,
-  "ids": [
-   "reading/r7-2"
-  ],
-  "owner": "RD-BUILD-78",
-  "rev": "REV-RD78 (session_016N866w1UakZ7PjeXrUbgpR, took the Z-READ review 2026-12-22 05:15 UTC; Z-READ quiet since 02:50)",
-  "due": "2026-12-25"
- },
- {
-  "id": "RD7-VERIFY-RD-BUILD-78",
-  "sn": "Reading comprehension",
-  "g": "7",
-  "m": "VERIFY (checks)",
   "n": 4,
   "ids": [
    "reading/r7-1",
+   "reading/r7-2",
    "reading/r7-3",
-   "reading/r7-4",
    "reading/r7-5"
   ],
   "owner": "RD-BUILD-78",
   "rev": "REV-RD78 (session_016N866w1UakZ7PjeXrUbgpR, took the Z-READ review 2026-12-22 05:15 UTC; Z-READ quiet since 02:50)",
-  "due": "2026-12-26"
+  "due": "2026-12-25"
  },
  {
   "id": "RD7-VERIFY-RD-CORE",
@@ -1652,33 +1579,32 @@
   "due": "2026-12-26"
  },
  {
+  "id": "RD7-VERIFY-RD-BUILD-78",
+  "sn": "Reading comprehension",
+  "g": "7",
+  "m": "VERIFY (look)",
+  "n": 1,
+  "ids": [
+   "reading/r7-4"
+  ],
+  "owner": "RD-BUILD-78",
+  "rev": "REV-RD78 (session_016N866w1UakZ7PjeXrUbgpR, took the Z-READ review 2026-12-22 05:15 UTC; Z-READ quiet since 02:50)",
+  "due": "2026-12-27"
+ },
+ {
   "id": "RD8-FIX-RD-BUILD-78",
   "sn": "Reading comprehension",
   "g": "8",
   "m": "FIX",
-  "n": 1,
+  "n": 3,
   "ids": [
+   "reading/r8-1",
+   "reading/r8-2",
    "reading/r8-5"
   ],
   "owner": "RD-BUILD-78",
   "rev": "REV-RD78 (session_016N866w1UakZ7PjeXrUbgpR, took the Z-READ review 2026-12-22 05:15 UTC; Z-READ quiet since 02:50)",
   "due": "2026-12-25"
- },
- {
-  "id": "RD8-VERIFY-RD-BUILD-78",
-  "sn": "Reading comprehension",
-  "g": "8",
-  "m": "VERIFY (checks)",
-  "n": 4,
-  "ids": [
-   "reading/r8-1",
-   "reading/r8-2",
-   "reading/r8-3",
-   "reading/r8-4"
-  ],
-  "owner": "RD-BUILD-78",
-  "rev": "REV-RD78 (session_016N866w1UakZ7PjeXrUbgpR, took the Z-READ review 2026-12-22 05:15 UTC; Z-READ quiet since 02:50)",
-  "due": "2026-12-26"
  },
  {
   "id": "RD8-VERIFY-RD-CORE",
@@ -1698,5 +1624,19 @@
   "owner": "RD-CORE",
   "rev": "RD-FIX",
   "due": "2026-12-26"
+ },
+ {
+  "id": "RD8-VERIFY-RD-BUILD-78",
+  "sn": "Reading comprehension",
+  "g": "8",
+  "m": "VERIFY (look)",
+  "n": 2,
+  "ids": [
+   "reading/r8-3",
+   "reading/r8-4"
+  ],
+  "owner": "RD-BUILD-78",
+  "rev": "REV-RD78 (session_016N866w1UakZ7PjeXrUbgpR, took the Z-READ review 2026-12-22 05:15 UTC; Z-READ quiet since 02:50)",
+  "due": "2026-12-27"
  }
 ]
