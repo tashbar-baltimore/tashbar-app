@@ -45,7 +45,7 @@ var PIC = '/pics/mezuzah-case.jpg', ALT = 'A mezuzah case';
 GRU({
   id: 'rd-r8-5', code: 'RDG.L08.05', game: { game: 'word-tower', skill: 'RDG.L08.05' }, shufPicks: true, short: true,
   grower: { label: 'Check round', slots: 24 },
-  scene: { pic: PIC, alt: ALT },
+  scene: { pic: '/pics/mezuzah-on-stone-doorpost.webp', alt: 'An old dark metal mezuzah case on a stone doorpost' }  /* REV-RD1278: a landscape picture, so the question stays on a phone screen (the tall case photo filled it) */,
   skill: 'I can answer check questions: read, read again, cross out, choose.',
   builds: 'Level 8, Lesson 4: nonfiction and story side by side',
   photos: [[PIC, ALT], ['/pics/core-gm-world-chumash.webp', 'A closed sefer with a blue velvet cover and gold edges']],
