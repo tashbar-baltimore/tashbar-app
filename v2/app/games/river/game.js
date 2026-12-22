@@ -156,12 +156,14 @@ function pickRun(id) {
 }
 function start(id) {
   const L = B.level(id); K.hush();
-  R = { lv: id, q: pickRun(id), k: 0, right: 0, asked: 0, again: [], streak: 0, best: 0, answers: [], slips: {}, pressure: 0, bumps: 0, dodges: 0 };
+  R = { lv: id, q: pickRun(id), k: 0, right: 0, asked: 0, again: [], streak: 0, best: 0, answers: [], slips: {}, pressure: 0, bumps: 0, dodges: 0, rocks: 0, flown: 0, c0: W.clock() };
   S.mount({ grower: { label: 'River', slots: RUN }, key: 'river' });
   if (W.dockOff) W.dockOff();
   W.cargo({ c1: 'torah', c2: 'wood', c3: 'oil', c4: 'books', c5: 'torah' }[chOf(id).id] || 'wood'); W.setMood(MOOD[id] || 'c1'); W.calm(P.calm); W.speed(speedNow()); W.ride(true);
   K.music.play('game-music-play'); K.music.level(0);
-  ui.innerHTML = '<div class="rv-run"><div id="hud"></div><div class="rv-card" id="card"></div><div class="rv-why" id="why" hidden></div><div class="rv-hint" id="hint" hidden></div></div>';
+  ui.innerHTML = '<div class="rv-run"><div id="hud"></div><div class="rv-card" id="card"></div><div class="rv-why" id="why" hidden></div><div class="rv-hint" id="hint" hidden></div>' +
+    '<button class="st-go rv-row" id="row" hidden aria-label="Row through the channel you are in">Row ▲</button></div>';
+  $('#row').onclick = () => { W.row(); $('#row').hidden = true; };
   hud();
   card('<div class="rv-intro"><img src="' + PIC.keeper + '" alt="Reb Shimon"><p>' + HP.nums(LINE[id] || '') + '</p></div>');
   SP(LINE[id] || '');
@@ -263,7 +265,8 @@ function choose(lane) {
   const keys = W.keys(), it = cur, chosen = keys[lane]; if (chosen == null) return;
   const v = B.judge(it.lv, it.i, chosen);          /* THE JUDGE decides, never the screen */
   armed = false; P.taught = 1; const h = $('#hint'); if (h) h.hidden = true;
-  const fast = v.ok && !it.again && it.t0 && performance.now() - it.t0 < FAST_MS;
+  const flew = W.flew && W.flew(), fast = v.ok && !it.again && ((it.t0 && performance.now() - it.t0 < FAST_MS) || flew);   /* fluency: he rowed straight through without stopping */
+  if (v.ok && flew && !it.again && R) R.flown++;
   if (fast) setTimeout(() => trick(), 650);
   W.commit(lane, v.ok, keys.indexOf(v.right), fast);
   K.sound(SOUND.glide, 0.35);
@@ -305,6 +308,7 @@ function passedRope(ok) {
     if (counts) { pressure(); rapidsStep(true); }
     if (counts && R.asked === 5 && !R.twin) twin(it);
     else if (!P.calm && !(R.rapids && !R.rapids.done) && R.asked >= 2 && R.asked < RUN && !(counts && R.asked === SURGE_AT && !R.surged) && Math.random() < 0.6) crate(it);   /* the surge brings its own crate (rev1 MUST 4) */
+    if (!R.crate || R.crate.it !== it) { if (!P.calm && !(R.rapids && !R.rapids.done) && R.asked < RUN && Math.random() < 0.7) setTimeout(() => { if (R && W.snag()) { R.rocks++; if (!P.rockTold) { P.rockTold = 1; hint('A rock! Steer around it.'); } } }, 300); }   /* between ropes: a rock to steer around (no score) */
     const run = R; save(); tag();
     if (counts && R.asked === SURGE_AT && !P.calm && !R.surged && !R.rapids) return surge(() => { if (R === run) whenClear(next); });   /* danger between ropes: never while a rope waits */
     if (counts && (R.asked === 2 || R.asked === 4 || R.asked === 8) && !R.rapids) setTimeout(() => { if (R === run) bankLine(); }, 700);
@@ -338,6 +342,7 @@ const FUN = {
   surge: ['Sudden rapids! Hold the boat steady!', 'White water! Keep steering!', 'Whoa! The water is so fast!'],
   surgeOut: ['Whew! You got through the rapids!', 'The water is calm again.', 'That was fast water! Keep going.'],
   splash: [[PIC.boy, 'Splash! Now the keeper is all wet!'], [PIC.keeper, 'Splash! I wanted a bath, but not now!'], [PIC.boy, 'Whee! Can I ride next time?']],   /* rev2 SHOULD 3: one laugh in the rapids */
+  rock: ['Bonk! That rock did not move. Rocks never do!', 'Oops! Hello, rock. Goodbye, rock!', 'Bump! Steer around the next one.'],
   creak: ['Creak! The old rope groans. Find the safe channel.', 'Hear the rope creak? The right channel is safe.'],
   bank: [[PIC.keeper, 'My hat almost blew into the river!'], [PIC.men, 'We cheer so loud, the fish can hear!'], [PIC.boy, 'I rowed once. I went in circles!'], [PIC.keeper, 'The ducks say you row better than me.'], [PIC.men, 'Look! The shul is getting closer!'], [PIC.boy, 'Can I ride next time? Please?'], [PIC.keeper, 'A fish jumped! I think it was cheering.'], [PIC.men, 'Our shul will be so happy!'], [PIC.boy, 'I counted the ropes. You are fast!'], [PIC.keeper, 'I sneezed and scared a duck. Oops!']]
 };
@@ -368,9 +373,9 @@ function sameAs(k) { let m;
   return null; }
 function crate(it) { const right = it.v.right, eqv = sameAs(right), bad = it.keys.filter(k => k !== right);
   const good = eqv && Math.random() < 0.55, label = good ? eqv : bad[Math.floor(Math.random() * bad.length)]; if (!label) return;
-  if (W.crate(label, good)) { R.crate = { label, right, good };
+  if (W.crate(label, good)) { R.crate = { label, right, good, it };
     card('<div class="rv-q"><div class="rv-qt"><small>Crate coming</small><h2>Catch it only if it is ' + HP.nums(right) + '.</h2></div></div>');   /* the card names the crate job while it floats */
-    SP('Catch the crate only if it equals your answer.'); if (!P.crateTold) { P.crateTold = 1; hint('Steer into it, or steer around it: tap left or right.'); } } }
+    SP('Catch the crate only if it equals your answer.'); if (!P.crateTold) { P.crateTold = 1; hint('Steer into it, or steer around it: hold left or right.'); } } }
 function bumped(hit, good, label) { if (!R) return; const c = R.crate || { right: '' };
   if (hit && good) { R.crates = (R.crates || 0) + 1; P.cargo = (P.cargo || 0) + 1; K.sound('game-sfx-sparkle', 0.5); S.banner('<b>Crate caught!</b> ' + HP.nums(label + ' = ' + c.right), true); }
   else if (hit) { R.crateMiss = (R.crateMiss || 0) + 1; K.sound(SOUND.miss, 0.35); hint(label + ' is not ' + c.right + '. Skip that one.'); }
@@ -382,9 +387,10 @@ function finish() {
   /* MONDAY 2026-12-22 (G-WATER): the run ends at the dock: the shul close, the boat glides in, then the payoff */
   if (R && !R.docked && W.arrive) { const run = R; R.docked = true; cur = null; armed = false; const c = $('#card'); if (c) c.style.visibility = 'hidden'; hint('The dock! The shul is right there.');
     SP('The dock! The shul is right there.'); W.arrive(() => { if (R === run) finish(); }); return; }
-  const r = R; R = null; cur = null; W.ride(false); W.rapids(false); W.clear(); W.dockOff && W.dockOff(); K.music.stop();
+  const r = R, secs = Math.round(W.clock() - r.c0); R = null; cur = null; W.ride(false); W.rapids(false); W.clear(); W.dockOff && W.dockOff(); K.music.stop();
   const n = Math.max(1, r.asked), ok = r.right, need = Math.ceil(PASS * n / RUN), pass = ok >= need, st = ok >= n ? 3 : pass ? 2 : 1, old = P.lv[r.lv] || {};
-  P.lv[r.lv] = { pass: old.pass || pass, best: Math.max(old.best || 0, ok), stars: Math.max(old.stars || 0, st) };
+  const rec = pass && (!old.time || secs < old.time), hadTime = !!old.time;   /* the race: his own best time for this stretch (a passed run only) */
+  P.lv[r.lv] = { pass: old.pass || pass, best: Math.max(old.best || 0, ok), stars: Math.max(old.stars || 0, st), time: rec ? secs : old.time };
   if (pass && P.miss[r.lv]) P.miss[r.lv] = Math.max(0, P.miss[r.lv] - 2);
   const today = new Date().toDateString(); if (!P.day || P.day.d !== today) P.day = { d: today, runs: 0 }; P.day.runs++;
   const dayDone = P.day.runs >= DAY_RUNS;
@@ -393,6 +399,8 @@ function finish() {
   const html = '<h2>' + (pass ? 'You passed!' : 'Good run!') + '</h2>' + S.finish(st).replace('</b> on the River', '</b> ropes right') +
     '<p class="rv-res">' + ok + ' of ' + n + ' ropes right on the first try' + (r.best >= 4 ? ' · best: ' + Math.min(r.best, n) + ' in a row' : '') + '.</p>' +
     '<p class="rv-res2">' + (pass ? 'You passed ' + esc(L.name) + '. The boat goes on!' : 'Get ' + need + ' of ' + n + ' right to pass. Ride it again!') + '</p>' +
+    '<p class="rv-chal' + (rec ? ' done' : '') + '">' + (rec && hadTime ? '⏱ New best time! ' + clockOf(secs) : rec ? '⏱ Your time: ' + clockOf(secs) + '. Beat it next ride!' : '⏱ Time: ' + clockOf(secs) + (old.time ? ' · your best: ' + clockOf(old.time) : '')) +
+      (r.flown ? ' · straight through without stopping: ' + r.flown : '') + (r.dodges ? ' · rocks missed: ' + r.dodges : '') + '</p>' +
     (r.rapids ? '<p class="rv-chal' + (r.rapids.won ? ' done' : '') + '">' + (r.rapids.won ? '✓ You got through the fast water.' : 'The fast water was too hard this time. Try again next run!') + '</p>' : '') +
     (r.crates ? '<p class="rv-chal done">Crates for the shul: ' + r.crates + (r.skips ? ' · crates you let go by: ' + r.skips : '') + '</p>' : '') +
     (dayDone && !FROM ? '<p class="rv-chal done">That is today’s river. Well done! Come back tomorrow.</p>' : '') +
@@ -402,6 +410,7 @@ function finish() {
     line: STORY[r.lv] || 'You passed!', stars: st, go: 'Next', onDone: end }); }
   else { K.sound(SOUND.miss, 0.5); end(); SP('Good run! Get ' + need + ' right to pass. Ride it again!'); }
 }
+function clockOf(t) { return Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0'); }
 function endCard(r, html, pass, dayDone) {
   if (dayDone && !FROM) { ui.innerHTML = '<div class="rv-end"><div class="rv-endcard">' + html + '<div class="rv-endbtns">' + go('The river') + '</div></div></div>'; $('#go').onclick = map; return; }
   const btns = FROM ? go('Back to the lesson') + '<button class="rv-plain" id="again">' + (pass ? 'Ride on' : 'Ride it again') + '</button>'
@@ -413,25 +422,42 @@ function endCard(r, html, pass, dayDone) {
 }
 function backToLesson() { K.hush(); window.parent.postMessage('half-done', location.origin); }
 
-/* ---------- input: tap a channel, keys 1-3, arrows ---------- */
+/* ---------- input: HE PILOTS THE BOAT (G-WATER 12-22, GAME LOOP FIRST) ----------
+   Hold Left / Right (or A / D, or hold the left or right side of the water) to steer; the current pushes the boat, so he keeps
+   steering. Up / W rows hard (and on through the next rope); Down / S back-paddles. Space, Enter or the Row button rows on
+   through the rope. The channel he is in when he crosses the line before the rope is his answer: no tap and then autopilot. */
+const held = { l: 0, r: 0, up: 0, dn: 0, pl: 0, pr: 0 };
+function feed() { if (!W) return; W.input((held.r || held.pr ? 1 : 0) - (held.l || held.pl ? 1 : 0), held.up, held.dn); }
+const KMAP = { ArrowLeft: 'l', a: 'l', A: 'l', ArrowRight: 'r', d: 'r', D: 'r', ArrowUp: 'up', w: 'up', W: 'up', ArrowDown: 'dn', s: 'dn', S: 'dn' };
 addEventListener('keydown', e => {
-  const n = W ? W.lanes() : 0;
-  if (armed && n) { let l = -1; if (e.key === 'ArrowLeft') l = 0; else if (e.key === 'ArrowRight') l = n - 1; else if (e.key === 'ArrowUp' || e.key === 'ArrowDown') l = 1; else { const d = parseInt(e.key, 10); if (d >= 1 && d <= n) l = d - 1; }
-    if (l >= 0) { e.preventDefault(); choose(l); } return; }
-  if (R && (e.key === 'ArrowLeft' || e.key === 'ArrowRight') && W.steer(e.key === 'ArrowLeft' ? -1 : 1)) e.preventDefault();
+  if (!R || !W || e.target.closest && e.target.closest('button,input')) return;
+  const k = KMAP[e.key]; if (k) { e.preventDefault(); held[k] = 1; feed(); return; }
+  if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); W.row(); }
 });
+addEventListener('keyup', e => { const k = KMAP[e.key]; if (k) { held[k] = 0; feed(); } });
+addEventListener('blur', () => { Object.keys(held).forEach(k => { held[k] = 0; }); feed(); });
+const touches = new Map();
+function touchFeed() { held.pl = held.pr = 0; touches.forEach(d => { if (d < 0) held.pl = 1; else held.pr = 1; }); feed(); }
 $('#world').addEventListener('pointerdown', e => {
   if (!R || !W) return;
-  if (armed) { const l = W.laneAt(e.clientX); if (l >= 0) choose(l); return; }
-  const b = W.boatScreen(); W.steer(e.clientX < (b ? b.x : innerWidth / 2) ? -1 : 1);
+  const b = W.boatScreen(); touches.set(e.pointerId, e.clientX < (b ? b.x : innerWidth / 2) ? -1 : 1); touchFeed();
+  try { e.target.setPointerCapture(e.pointerId); } catch (x) {}
 });
+['pointerup', 'pointercancel', 'lostpointercapture'].forEach(t => $('#world').addEventListener(t, e => { if (touches.delete(e.pointerId)) touchFeed(); }));
+/* the Row button: up while a rope waits for him (or is coming and he has not rowed on) */
+setInterval(() => { const r = $('#row'); if (!r || !W) return; const sh = !!(R && armed && cur && cur.ok == null && !W.isPaused() && !W.stats().go); if (r.hidden === sh) r.hidden = !sh; }, 150);
 
 /* ---------- start ---------- */
 (async function () {
   W = await createWorld($('#world'));
   W.onPass(ok => passedRope(ok)); W.onBump(bumped);
-  W.onNear(() => { if (!cur || cur.ok != null) return; armed = true; cur.t0 = performance.now(); if (!P.taught) hint(cur.kind === 'pick' ? 'Tap the right number. The boat goes there.' : 'Tap the right place on the rope. The boat goes there.');
-    const it = cur, nudge = () => { if (cur !== it || it.ok != null || !R) return; if (!W.isPaused()) { SP(it.say); hint(it.kind === 'pick' ? 'Tap the right number.' : 'Tap the right place on the rope.'); } setTimeout(nudge, 12000); };
+  W.onCommit(l => { if (l >= 0) choose(l); });
+  W.onSnag(k => { if (!R) return;
+    if (k === 'rock') { R.bumps++; K.sound(SOUND.miss, 0.25); if (!P.calm && Math.random() < 0.5) say(PIC.keeper, pick(FUN.rock)); }
+    else if (k === 'dodged') { R.dodges++; K.sound('sfx-swish-1', 0.35); if (R.dodges === 1 || R.dodges % 3 === 0) S.banner('<b>Nice steering!</b>', true); }
+    else if (k === 'bank') K.sound(SOUND.miss, 0.15); });
+  W.onNear(() => { if (!cur || cur.ok != null) return; armed = true; cur.t0 = performance.now(); if (!P.taught) hint(cur.kind === 'pick' ? 'Steer to the right number. Then row!' : 'Steer to the right place on the rope. Then row!');
+    const it = cur, nudge = () => { if (cur !== it || it.ok != null || !R) return; if (!W.isPaused()) { SP(it.say); hint(it.kind === 'pick' ? 'Steer to the right number. Then row.' : 'Steer to the right place. Then row.'); } setTimeout(nudge, 12000); };
     setTimeout(nudge, 12000); });
   window.__river = { W, B, state: () => ({ R, cur: cur && { lv: cur.lv, i: cur.i, keys: W.keys(), kind: cur.kind }, armed, P, stage: S.state() }), choose, start, map, title };
   document.body.classList.add('rv-ready');
