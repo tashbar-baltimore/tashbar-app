@@ -51,26 +51,27 @@
       if (k < notes.length - 1) PV.next('Show me', function () { k++; mark(); }); else { var ul = PV.$$('.steps')[0]; if (ul) ul.insertAdjacentHTML('afterend', '<div class="hpoint">' + end + '</div>'); else PV.fb('ok', end, false); PV.next(); var nb = document.getElementById('next'); if (nb && nb.scrollIntoView) nb.scrollIntoView({ block: 'nearest' }); } };   /* rule 14: the end of the worked example in its own box (no label: it is often the answer); Next scrolls into view when the screen is tall (FIX3-C review) */
     mark();
   };
-  S.push({ id: 'teach1', sec: 'learn', label: 'Learn: a number line', run: function (sc) {
-    worked(sc, 'The route is a <em>number line</em>.', mini(4, 0),
-      ['Home is 0. Yeshiva is 1.', 'The line has 4 equal jumps.', 'Each jump is 1/4 of the way.', 'Two jumps make 2/4.'], 'Each equal jump is one part.');
+  /* TEACH (1b, review l23g3-s1-fresh3): for each way, Watch me plays it on the bus-route board (PV.playDemo), then Together right after */
+  S.push({ id: 'teach1', sec: 'learn', label: 'Watch me: jumps on the line', run: function (sc) {
+    PV.playDemo(sc, 'The dot is on the route. Shade to it.', I.shade(4, 3), [
+      { line: 'Home is 0. Yeshiva is 1. 4 equal jumps.' },
+      { line: 'I shade each jump from 0 to the dot.', sel: ['#fl [data-fs="1"]', '#fl [data-fs="2"]', '#fl [data-fs="3"]'] },
+      { line: '3 jumps of 4. The dot is at <b>3/4</b>.', wait: 1800 }]);
   } });
-  S.push({ id: 'teach2', sec: 'learn', label: 'Learn: jumps, not marks', run: function (sc) {
-    worked(sc, 'Count the <em>jumps</em>, not the marks.', mini(3, 2),
-      ['This line has 4 marks.', 'But only 3 jumps from 0 to 1.', 'The dot is 2 jumps from 0.', 'The dot is at 2/3.'], 'Jumps make the bottom number.');
-  } });
-  S.push({ id: 'teach3', sec: 'learn', label: 'Learn: top and bottom', run: function (sc) {
-    worked(sc, 'Two numbers name the <em>spot</em>.', mini(8, 5),
-      ['Bottom: jumps from 0 to 1. 8.', 'Top: jumps from 0 to the dot. 5.', 'The dot is at 5/8.', 'Read it: five eighths.'], 'Bottom: jumps to 1. Top: jumps to the dot.');
-  } });
-  S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Start at 0. Shade one jump at a time.', false]; var it = I.shade(4, 3); it.pay = '3/4 of the way!'; PV.ask(sc, it, 'learn', PV.go); } });
+  S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Start at 0. Shade one jump at a time.', false]; var it = I.shade(3, 2); it.pay = '2/3 of the way!'; PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['Count the spaces between the marks.', true];
     PV.ask(sc, { kind: 'who', say: 'Where is the dot? Who\'s right?', show: mini(3, 2),
       opts: [{ name: 'Avi', say: '2/4: 4 marks', pic: PIC.avi }, { name: 'Eli', say: '3/2: 3 jumps, dot on 2', pic: PIC.eli }, { name: 'Shmuli', say: '2/3: 3 jumps to 1', pic: PIC.shmuli }], right: 2,
       why: 'Avi counted the 4 marks. Count the 3 jumps: <b>2/3</b>. Eli turned it upside down.', pay: 'Shmuli counted jumps!' }, 'learn', PV.go);
   } });
-  S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Marks are one more than jumps.', true]; PV.ask(sc, I.jumps(), 'learn', PV.go); } });
-  S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Count jumps from 0.', true]; PV.ask(sc, I.place(6), 'learn', PV.go); } });
+  S.push({ id: 'teach2', sec: 'learn', label: 'Watch me: find the mark', run: function (sc) {
+    PV.playDemo(sc, 'Tap the mark for <em>5/8</em>.', I.place(8, 5), [
+      { line: 'The bottom is 8: 8 jumps from 0 to 1.' },
+      { line: 'The top is 5: I count 5 jumps from 0.' },
+      { line: 'This mark is <b>5/8</b>.', mark: '#fl [data-fm="5"]', wait: 1800 }]);
+  } });
+  S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Count jumps from 0.', false]; PV.ask(sc, I.place(6), 'learn', PV.go); } });
+  S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Marks are one more than jumps.', true]; PV.ask(sc, I.jumps(), 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
   var stars = 1;
   S.push({ id: 'check', sec: 'check', label: 'On your own', run: function (sc) {
