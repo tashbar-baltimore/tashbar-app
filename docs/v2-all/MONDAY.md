@@ -22,11 +22,12 @@ Rules for every seat until Monday:
 - **Add to 20 → Sky Bridges:** g1-math/add1 teaches sums to 20 by filling a tray of 10, but its game opened on "Add 0, 1 and 2". It now opens on "All facts to 20", then "Add 8 and 9" (`half.js`; `v2/tests/half.js` 0 fails; opened as a student: the first bridge is 8 + 7).
 - **Grammar, one shared fix:** every grammar lesson now shuffles its choices (`gr-unit.js`): "the answer is always in the same place" went from 40 grammar lessons to 3 (g4-4, g4-13, g4-20, single check items).
 - MISTAKES baseline shrunk: 21 lessons no longer fail S1 (the scene rule).
-- Running now: the rules check and robot play at both sizes on the 327 VERIFY (checks) lessons, on commit 8e1856c39 (3 runs in parallel; results go into audit.json, play.json and the ledger).
+- Running now: the rules check and robot play at both sizes on the 327 VERIFY (checks) lessons, on commit 8e1856c39 (3 runs in parallel, about 6 minutes a lesson each: done Wednesday morning; then `audit.py` on each result, `ledger.js --play 8e1856c39 <outputs>`, and the ledger is regenerated).
+- Started: seat MON-GR is making the scene rule pass in the shared grammar maker (gr-unit.js), which also makes the reading engine lessons.
 
 **Threats to Monday (flagged now)**
 1. **The scene rule (S1) fails in 307 lessons**, 215 of them grammar and 26 reading, all made by one maker (`grammar/gr-unit.js`). One shared fix (a story scene that stays in the middle, a sentence wall that grows in it, the tasks as taps on the story's own sentences) clears most of them; it then needs a fresh review and a look at both sizes. Started tonight (seat MON-GR).
-2. **Reading is the largest gap: 80 of 102 reading rungs are BUILD.** 51 are finished Review Room lessons (preview ready in their own player, not on the one lesson engine); 26 rungs are not written (RDG.L01.04-05, L02.01-05, L03.06-09, L05.01-07, L07.01-05, L08.01-05). Plan: one converter from Review Room lessons to the engine (seat MON-RD), then write the missing rungs. **If the converter is not playing by 12-24, the 26 unwritten rungs cannot all be ready on 12-26.**
+2. **Reading is the largest gap: 80 of 102 reading rungs are BUILD.** 51 are finished Review Room lessons (PREVIEW READY in their own player, with fresh reviews, but not on the one lesson engine); 26 rungs are "not written" (RDG.L01.04-05, L02.01-05, L03.06-09, L05.01-07, L07.01-05, L08.01-05). Sizing: a Review Room lesson has 12-17 questions; a full engine lesson has about 35 (warm-up, teach, together, an 18-item ladder, big moment, mixed review, check and second set), so each port is real writing (about 1-2 builder-hours), not a copy: **about 50-100 builder-hours for the 51, more than the reading seats can do by 12-25.** Some "not written" rungs repeat a Review Room lesson (RDG.L02.01 = T-0001 who/what/where/when; RDG.L02.04 = T-0044 word from the words around it; RDG.L02.05 lesson of a story is close to T-0009); CLAUDE.md names the Review Rooms as the 2.0 reading plan. **HOS QUESTION (decides Monday for reading): for Monday, may the 51 reviewed Review Room lessons be the reading core in their own player (each connected to its Word Tower round and checked at both sizes), moving onto the engine after Monday; and are the RDG rows that repeat a Review Room lesson dropped from the ladder?** Until he answers, MON-RD ports the Level 2 lessons first (T-0001, T-0009, T-0016) and writes the unique rungs (RDG.L02.03 Chazal retell, RDG.L02.05 middos lesson).
 3. **Grammar Grade 5: 38 rungs not built** (GRAM.L05.13-29, L05.41-51, MECH.L05.04, 05, 10, 11, 12 and others; full list in LEDGER.md batch GR5-BUILD).
 4. **A person look at every required rung (776) in two days** is not possible for one or two people. HOS QUESTION: may the look on 12-27 be a sample per batch (the first, the last and every changed lesson), with the robot play at both sizes on every lesson?
 5. **Word Study K: 26 rungs (k-read/r21-r46) have no game half**, and g1-words/parts and ends. Owner WS1.
@@ -35,6 +36,7 @@ Rules for every seat until Monday:
 
 **HOS QUESTIONS**
 - Are Writing (Grades 4 and 6), Science, History and geography, and Financial literacy out of the Monday core? They are listed on the tracker, not dropped.
+- Reading for Monday: the 51 reviewed Review Room lessons in their own player, onto the engine after Monday; drop RDG rows that repeat them (threat 2)?
 - May the 12-27 look be a sample per batch (threat 4)?
 - Who runs the Chromebook end-to-end test, and when (threat 7)?
 
