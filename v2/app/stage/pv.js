@@ -269,17 +269,17 @@
   PV.info = function (html) { PV.fb('info', html); };
   /* CHIZUK (stage.js STAGE.praise): the cheer names what he did (the lesson's own pay line), and a miss opens with warm coaching.
      The voice says the cheer with it when the two are 12 words or fewer together, else only the lesson's own line (spoken lines stay short). */
-  PV.words = function (h) { return String(h || '').replace(/<[^>]+>/g, ' ').trim().split(/\s+/).filter(Boolean).length; };
+  PV.nwords = function (h) { return String(h || '').replace(/<[^>]+>/g, ' ').trim().split(/\s+/).filter(Boolean).length; };   /* REV-M4 12-22: was PV.words, which wiped the number words above (PV.words(90) gave 1: 'Naftali wrote 1 thousand 1' in g4 pv5a, also g3 pv10k, g5 pv6a) */
   PV.GENERIC = /^\s*(yes|right|correct|exactly|good|nice|great|sharp|sharp eyes|good eye|that'?s it|you got it|nice work|well done|good job|right on)\s*[.!]*\s*$/i;   /* a lesson's pay line that only says "Right!": the shared cheer says it, varied */
   PV.cheer = function (line, pay) {
     if (PV.GENERIC.test(String(pay || '').replace(/<[^>]+>/g, ''))) pay = '';
     PV.fb('ok', line + (pay ? ' ' + pay : ''), false);
-    STAGE.speak(!pay ? line : PV.words(line) + PV.words(pay) <= 12 ? line + ' ' + pay : pay);
+    STAGE.speak(!pay ? line : PV.nwords(line) + PV.nwords(pay) <= 12 ? line + ' ' + pay : pay);
   };
   PV.coach = function (line, why) {
     var f = $('#fb'); if (!line || !f) { PV.fb('no', why); return; }
     PV.fb('no', '<span class="st-coach">' + line + '</span>' + why, false);
-    STAGE.speak(PV.words(line) + PV.words(why) <= 12 ? line + ' ' + why : why);
+    STAGE.speak(PV.nwords(line) + PV.nwords(why) <= 12 ? line + ' ' + why : why);
   };
 
   /* THE RUNNER: screens in order; a screen is {sec, label, run(next)} */
@@ -407,7 +407,7 @@
     var k = 0, press = function (sel) { var el = sel && document.querySelector(sel); if (!el) return; if (el.click) el.click(); else el.dispatchEvent(new MouseEvent('click', { bubbles: true })); };   /* SVG corners have no .click() */
     var step = function () {
       if (k >= moves.length) { var rl0 = $('#rl'); if (rl0) rl0.innerHTML = ''; document.body.classList.remove('pv-demoing'); [].forEach.call(document.querySelectorAll('.pv-task button,#pvspots button'), function (b) { if (!b.closest('#nav')) b.disabled = true; }); ['dlk', 'trk', 'hsk', 'fak', 'shk', 'mkc', 'dck', 'actok', 'flk', 'fck', 'agk', 'hck', 'matck', 'fbk'].forEach(function (id) { var b = document.getElementById(id); if (b) b.style.visibility = 'hidden'; });
-        [].forEach.call(document.querySelectorAll('.pv-task .keys'), function (kp) { kp.style.display = 'none'; });   /* the demo is over: its pad is shut, so it goes; Your turn stays in view, and one gold button */
+        [].forEach.call(document.querySelectorAll('.pv-task .keys, .pv-task .bins, .pv-task .mat-act'), function (kp) { kp.style.display = 'none'; if (kp.parentNode && kp.parentNode.classList.contains('mat')) kp.parentNode.style.gridTemplateColumns = '1fr'; });   /* the demo is over: its pad is shut, so it goes; Your turn stays in view, and one gold button */
         PV.next(it.end || 'Your turn! I will help', function () { document.body.classList.remove('pv-demoing'); (done || PV.go)(); }); return; }
       var m = moves[k++], sels = [].concat(m.sel || []), n = m.times || sels.length, q = 0, dmo = $('#dmo');   /* sel: one button (pressed `times` times) or a list pressed in turn */
       if (dmo && m.line) { var lis = dmo.children; for (var o = 0; o < lis.length - 1; o++) lis[o].classList.add('old');   /* two lines at a time: the work stays in sight at 1366 x 768 */

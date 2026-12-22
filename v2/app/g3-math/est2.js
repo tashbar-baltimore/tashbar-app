@@ -19,7 +19,7 @@
       if (op === '−' && b > a) { var t = a; a = b; b = t; }
       if (h ? a % 100 === 50 || b % 100 === 50 : a % 10 === 5 || b % 10 === 5) continue;
       var ra = rd(a), rb = rd(b), est = op === '+' ? ra + rb : ra - rb;
-      if (est > 0 && est <= 900 && (op === '+' || rb > 0)) break; } while (++g < 80);
+      if (est > 0 && est <= 900 && (op === '+' || (rb > 0 && 2 * (a - b) >= est && (!h || est >= 200)))) break;   /* review 9: a take-away answer is never under half its estimate (280 − 232 = 48 next to 100 does not look close) */ } while (++g < 80);
     return { a: a, b: b, op: op, ra: ra, rb: rb, est: est, exact: op === '+' ? a + b : a - b, h: !!h, unit: h ? 'hundred' : 'ten' };
   };
   var txt = function (s) { return s.a + ' ' + s.op + ' ' + s.b; };
@@ -54,13 +54,13 @@
 
   var S = [];
   S.push({ id: 'hook', sec: 'warm', label: 'A quick guess', run: function (sc) {
-    PV.show(sc, STAGE.say('Dovid added <em>296 + 412</em>.') +
+    PV.show(sc, STAGE.say('Sam added <em>296 + 412</em>.') +
       '<div class="scene"><img src="' + PIC.scene + '" alt="Rabbi Toledano holds the class tzedakah box while boys drop in coins"><div class="side">' +
-      '<p>He got 1,008.</p><p>296 is about 300.</p><p>412 is about 400.</p></div></div>');
+      '<p>He got 1,008.</p></div></div>');
     PV.next('Let\'s see');
   } });
   S.push({ id: 'hookb', sec: 'warm', label: 'A quick guess', run: function (sc) {
-    PV.ask(sc, { kind: 'pick', say: 'Sam adds the coins. Is 1,008 about right?', show: '<div class="num" style="text-align:center">296 + 412 = 1,008 ?</div>', opts: ['Too big', 'About right', 'Too small'], right: 0, n: 'too big',
+    PV.ask(sc, { kind: 'pick', say: 'Sam got 1,008. Is it about right?', show: '<div class="num" style="text-align:center">296 + 412 = 1,008 ?</div>', opts: ['Too big', 'About right', 'Too small'], right: 0, n: 'too big',
       why: '300 + 400 = 700. 1,008 is <b>too big</b>.', pay: 'Too big! About 700.' }, 'learn', PV.go);
   } });
   S.push({ id: 'review1', sec: 'warm', label: 'Warm-up', run: function (sc) {
@@ -101,7 +101,8 @@
     PV.playDemo(sc, 'Sam got <em>312 + 489 = 801</em>. Close?', I.build({ a: 312, b: 489, op: '+', ra: 300, rb: 500, est: 800, exact: 801, unit: 'hundred' }), [
       { line: '312 is about 300.', sel: '[data-add="0"]', times: 3 },
       { line: '489 is about 500.', sel: '[data-add="0"]', times: 5 },
-      { line: 'About 800. 801 is close: <b>it makes sense</b>.', wait: 1800 }]);
+      { line: 'About 800. 801 is less than 100 away: <b>close</b>. It makes sense.', wait: 2200 },
+      { line: 'If Sam got 1,301, that is 500 away: <b>too far</b>. Count again.', wait: 2400 }]);
   } });
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Estimate first. Is it close?', true]; PV.ask(sc, I.reas(), 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
