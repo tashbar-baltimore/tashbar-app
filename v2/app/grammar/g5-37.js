@@ -55,7 +55,7 @@ GRU({
     T('Dovid heard something in the woods.', ['something'], TAPI, 'It does not name the thing: <b>something</b>.'),
     P(WHICH, S('Many cheered at the trailhead.'), ['Many', 'cheered', 'trailhead'], 0, 'It stands for people: <b>Many</b>.'),
     T('Can anyone see the trail?', ['anyone'], TAPI, 'It does not name who: <b>anyone</b>.'),
-    P('Which one is not an indefinite pronoun?', '', ['Avrumi', 'everyone', 'somebody'], 0, '<b>Avrumi</b> names the boy: a noun.')
+    P('Which one is not an indefinite pronoun?', '', ['ranger', 'everyone', 'somebody'], 0, '<b>Ranger</b> names a person: a noun.')
   ],
   L2: [
     P(ONEM, S('<b>Both</b> slid down the hill.'), OM, 1, 'Two boys: <b>more than one</b>.'),
@@ -68,15 +68,15 @@ GRU({
   L3: [
     P(FIT, S('___ was left in the bunk. (no thing)'), ['Nothing', 'Nobody', 'Both'], 0, 'No thing: <b>Nothing</b>.'),
     P(FIT, S('___ cheered when Scout came. (all the people)'), ['Everyone', 'Nobody', 'Someone'], 0, 'All the people: <b>Everyone</b>.'),
-    B('Nobody was hurt.', 'Say no boy with one pronoun. Build it.', 'Not one person: <b>Nobody</b>.', ['Everybody'], { show: S('No boy was hurt.') }),
+    B('Nobody was hurt.', 'Change <b>no boy</b> to one pronoun. Build it.', 'Not one person: <b>Nobody</b>.', ['Everybody'], { show: S('No boy was hurt.') }),
     P(FIT, S('Avrumi and Tzvi Hirsch were wet. ___ were tired. (the two)'), ['Both', 'Each', 'Nobody'], 0, 'The two: <b>Both</b>.'),
-    B('Everyone got a blanket.', 'Say all the boys with one pronoun. Build it.', 'All the people: <b>Everyone</b>.', ['Nobody'], { show: S('All the boys got a blanket.') })
+    B('Everyone got a blanket.', 'Change <b>all the boys</b> to one pronoun. Build it.', 'All the people: <b>Everyone</b>.', ['Nobody'], { show: S('All the boys got a blanket.') })
   ],
   big: { label: 'Write the ranger\'s notes', pic: '/pics/core-c45-b2-ch9.webp', alt: 'Dovid watches the drone screen at the trailhead',
     lines: ['<b>Ranger Morales\'s notes, too long:</b>', 'All the boys were safe. No boy was hurt. One person, we do not know who, left a cap. Avrumi was wet, and Tzvi Hirsch was wet.'],
     steps: [
-      P('Say all the boys with one pronoun.', '', ['Everyone', 'Nobody', 'Someone'], 0, 'All the people: <b>Everyone</b>.', { from: 'All the boys were safe.', to: 'Everyone was safe.', pay: 'Shorter!' }),
-      P('Say no boy with one pronoun.', '', ['Nobody', 'Everybody', 'Several'], 0, 'Not one person: <b>Nobody</b>.', { from: 'No boy was hurt.', to: 'Nobody was hurt.' }),
+      P('Change <b>all the boys</b> to one pronoun.', '', ['Everyone', 'Nobody', 'Someone'], 0, 'All the people: <b>Everyone</b>.', { from: 'All the boys were safe.', to: 'Everyone was safe.', pay: 'Shorter!' }),
+      P('Change <b>no boy</b> to one pronoun.', '', ['Nobody', 'Everybody', 'Several'], 0, 'Not one person: <b>Nobody</b>.', { from: 'No boy was hurt.', to: 'Nobody was hurt.' }),
       P('Which pronoun means one person, not named?', '', ['Someone', 'Everyone', 'Many'], 0, 'One person, not named: <b>Someone</b>.', { from: 'One person, we do not know who, left a cap.', to: 'Someone left a cap.' }),
       B('Both were wet.', 'Say the two boys with one pronoun. Build it.', 'The two: <b>Both</b>.', ['Each'], { from: 'Avrumi was wet, and Tzvi Hirsch was wet.', to: 'Both were wet.' }),
       W('Who is right?', 'Is <b>several</b> one, or more than one?', ['Binyamin', 'One.<br>It has no s at the end.'], ['Yehuda', 'More than one.<br>Several means a few.'], 1, 'A few: <b>more than one</b>.', { c: ['Avrumi', 'It is not a pronoun.<br>It is a verb.'] })
@@ -98,10 +98,10 @@ GRU({
     P(ONEM, S('<b>Somebody</b> called the ranger.'), OM, 0, 'One person: <b>one</b>.'),
     P(FIT, S('___ answered the radio. (no person)'), ['Nobody', 'Everyone', 'Many'], 0, 'No person: <b>Nobody</b>.'),
     W('Who is right?', 'Which word in <b>Both waved at Scout</b> is an indefinite pronoun?', ['Yehuda', 'Scout.<br>It is a name.'], ['Tzvi Hirsch', 'Both.<br>It stands for two, not named.'], 1, 'Two people, not named: <b>Both</b>.', { c: ['Avrumi', 'waved.<br>It is what they did.'] }),
-    B('Everyone was safe.', 'Say all the boys with one pronoun. Build it.', 'All the people: <b>Everyone</b>.', ['Nobody'], { show: S('All the boys were safe.') }),
+    B('Everyone was safe.', 'Change <b>all the boys</b> to one pronoun. Build it.', 'All the people: <b>Everyone</b>.', ['Nobody'], { show: S('All the boys were safe.') }),
     P(ONEM, S('<b>Each</b> held a flashlight.'), OM, 0, 'Each one, one at a time: <b>one</b>.'),
     T('Did anybody see the drone?', ['anybody'], TAPI, 'It does not name who: <b>anybody</b>.'),
-    P('Which one is not an indefinite pronoun?', '', ['Scout', 'nobody', 'several'], 0, '<b>Scout</b> names the dog: a noun.')
+    P('Which one is not an indefinite pronoun?', '', ['poncho', 'nobody', 'several'], 0, '<b>Poncho</b> names a thing: a noun.')
   ],
   done: { say: 'I can find indefinite pronouns!', pic: '/pics/core-c45-b2-ch9.webp', alt: 'Dovid watches the drone screen at the trailhead',
     made: 'The ranger\'s notes', home: 'Say three things about your family with everyone, nobody and both.' }
