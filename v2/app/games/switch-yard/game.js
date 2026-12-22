@@ -276,7 +276,7 @@
     var goatImg = null; (function () { var i = new Image(); i.onload = function () { goatImg = i; }; i.src = '/pics/kabc-pic-goat.webp'; })();
     var gauge = document.getElementById('gauge');
     function top() { return (still() ? 10 : 12) + steamN * 2; }   /* 12, 14, 16, full steam 18 */
-    function stopAt(d) { var z = (d.pts < 0 || !d.ready) ? STOPZ : -1e9; if (d.goat && !d.goat.off) z = Math.max(z, d.goat.z + 2.4); return z; }
+    function stopAt(d) { var z = (d.pts < 0 || !d.ready) ? STOPZ : -1e9; if (d.goat && !d.goat.off) z = Math.max(z, d.goat.z + 7); return z; }   /* he stops well back, so he sees the goat over his car */
     function screech(d) { if (d.scr) return; d.scr = true; S.tone([[1760, .28, .03, 'sawtooth'], [1480, .24, .03, 'sawtooth']]);
       if (FX) [-0.6, 0.6].forEach(function (x) { FX.sparks(v1.copy(d.car.position).add(new T.Vector3(x, 0.25, -0.7)), 6, 0xffa53a); });
       camKick = Math.max(camKick, still() ? 0 : 0.2); }
@@ -298,19 +298,19 @@
       var d = D; if (!d || d.ph === 'cross') return;
       var brk = PED.br ? BRK * (d.wet ? 0.5 : 1) : 0, v = d.v, rem;
       if (d.ph === 'in') rem = d.z - stopAt(d); else rem = d.L - d.s;
-      if (PED.go && !PED.br) { v = Math.min(top(), v + ACC * dt); d.drove = true; }
+      if (PED.go && !PED.br) { v = Math.min(top(), v + ACC * dt); if (!d.drove) { d.drove = true; if (api.onDrove) api.onDrove(); } }
       else if (brk) v = Math.max(0, v - brk * dt);
       else if (d.down) v = Math.min(top() + 4, v + 2.6 * dt);   /* a down grade: it gathers speed unless he brakes */
       else { var want = d.ph === 'in' ? CRUISE : Math.max(2.6, Math.min(6, Math.sqrt(2 * 2.4 * Math.max(0, rem)) + 1)); v += (want - v) * Math.min(1, dt * (v > want ? (v > 6.2 ? 0.35 : 1.2) : 1.6)); }
       if (d.ph === 'in') {
         var lim = Math.sqrt(2 * BRK * 1.2 * Math.max(0, rem));   /* the stop board and the goat: the yard's own brake never lets him through */
-        if (v > lim + 0.05) { if (v > 5.5 && rem < 6) screech(d); v = lim; }
+        if (v > lim + 0.05) { if (v > 5.5 && rem < 6) { screech(d); if (d.goat && !d.goat.off) d.goat.hard = true; } v = lim; }
         if (rem < 0.03) v = 0;
         d.z = Math.max(d.z - v * dt, Math.min(d.z, stopAt(d))); d.v = v;
         d.car.position.set(0, 0, d.z); d.car.rotation.y = Math.PI;   /* the main line is straight: the car runs down it toward the points */
         if (v < 0.3) d.scr = false;
         if (d.goat && !d.goat.off) { var gd = d.z - d.goat.z;
-          if (gd < 4 && v < 0.4) { d.goat.wait = (d.goat.wait || 0) + dt; if (d.goat.wait > 0.5) goatOff(d); } }
+          if (gd < 8.5 && v < 0.4) { d.goat.wait = (d.goat.wait || 0) + dt; if (d.goat.wait > 0.5) goatOff(d); } }
         if (d.z <= SW.z + 0.35 && d.pts >= 0 && d.ready) { d.ph = 'cross'; if (api.onCross) api.onCross(d.pts); }
       } else {
         if (rem < 9 && v > 7.5 && v * v / (2 * Math.max(0.3, rem)) > BRK * 0.6) d.hot = true; else if (v <= 7.5) d.hot = false;
@@ -321,18 +321,18 @@
       }
     }
     function goatOn(d) {
-      if (!goatImg || still()) return; var g = St.cutout(goatImg, 1.5); g.position.set(-5, 0, 9.5); scene.add(g); d.goat = { o: g, z: 9.5, off: false };
+      if (!goatImg || still()) return; var g = St.cutout(goatImg, 1.9); g.position.set(-5, 0, 8); scene.add(g); d.goat = { o: g, z: 8, off: false };
       sfx('sfx-animal-goats', 0.35); tween(0.9, function (t) { g.position.x = -5 + 5 * ease(t); g.position.y = Math.abs(Math.sin(t * Math.PI * 3)) * 0.25; });
       setTimeout(function () { if (D === d && d.goat && !d.goat.off) quip(yona, pick(['A goat on the line! Brake!', 'Stop! A goat!', 'Who let the goat out?']), 1800); }, 500);
     }
     function goatOff(d) { var gt = d.goat; if (!gt || gt.off) return; gt.off = true; var g = gt.o; sfx('sfx-animal-goats', 0.3);
-      quip(yona, pick(['Good stop! Off you go, goat.', 'Thank you! The goat says so too.', 'Nice brakes, signalman!']), 1700);
+      quip(yona, d.scr || gt.hard ? pick(['Whoa! The yard brake saved that goat!', 'Close one! Brake sooner for goats.']) : pick(['Good stop! Off you go, goat.', 'Nice brakes, signalman!']), 1700);
       tween(0.8, function (t) { g.position.x = 5.5 * ease(t); g.position.y = Math.abs(Math.sin(t * Math.PI * 3)) * 0.3; }, function () { scene.remove(g); }); }
     function gaugeTick() {
       var on = !!(D && D.ph !== 'cross'); document.body.classList.toggle('sw-idle', !on); if (!gauge) return; gauge.classList.toggle('on', on); if (!on) return;
       var f = Math.min(1, D.v / 18), hot = !!(D.hot || (D.ph === 'in' && D.scr));
       gauge.style.setProperty('--v', f.toFixed(3)); gauge.classList.toggle('hot', hot);
-      var lb = gauge.querySelector('b'), tx = D.goat && !D.goat.off ? 'Goat on the line!' : hot ? 'Brake!' : D.ph === 'in' && D.pts < 0 && D.ready && D.v < 0.2 ? 'Set the points' : D.down ? 'Down grade' : D.wet ? 'Wet rails' : steamN >= 3 ? 'Full steam' : 'Speed';
+      var lb = gauge.querySelector('b'), tx = D.goat && !D.goat.off ? 'Goat on the line!' : hot ? 'Brake!' : D.ph === 'in' && D.pts < 0 && D.ready && D.v < 0.2 ? 'Set the points' : D.down ? 'Down grade' : D.wet ? 'Wet rails' : steamN >= 3 ? 'Full steam' : !PED.go && !PED.br && D.ph === 'in' && D.v < 6 ? 'Hold Go' : 'Speed';
       if (lb.textContent !== tx) lb.textContent = tx;
     }
     function setSteam(n) { var up = n > steamN; steamN = Math.max(0, Math.min(3, n)); if (gauge) gauge.querySelector('.sw-steam').setAttribute('data-n', steamN);
@@ -510,7 +510,7 @@
       if (blown > 0) { blown = Math.max(0, blown - dt); var wob = Math.sin(time * 18) * 0.12 * blown; if (yona) yona.rotation.z = wob; if (trav) trav.rotation.z = -wob; }
       var chT = D && D.ph !== 'cross' && !still() ? 1 : 0; chaseW += (chT - chaseW) * Math.min(1, dt * (chT ? 2.5 : 1.8));
       if (chaseW > 0.002 && D && D.car) { var cpD = D.car.getWorldPosition(new T.Vector3()), spd = D.v || 0;
-        camP.set(cpD.x * 0.7, (tall ? 6.2 : 5.0) + spd * 0.05, cpD.z + (tall ? 12.5 : 9.8) + spd * 0.12); camL.set(cpD.x * 0.9, 0.6, cpD.z - (tall ? 9 : 11)); }
+        camP.set(cpD.x * 0.7, (tall ? 9.0 : 7.6) + spd * 0.05, cpD.z + (tall ? 12.5 : 10.5) + spd * 0.12); camL.set(cpD.x * 0.9, 0.4, cpD.z - (tall ? 10 : 12)); }   /* high enough to see over the word plate down the line */
       if (chaseW > 0.002 && !ride) { cam.position.set(camBase.x + pan, camBase.y, camBase.z).lerp(camP, chaseW * 0.85); cam.position.x += Math.sin(time * 60) * camKick * 0.12; camKick = Math.max(0, camKick - dt);
         cam.lookAt(v1.set(look.x + pan, look.y, look.z).lerp(camL, chaseW * 0.85)); var fv = baseFov + (D ? Math.min(8, (D.v || 0) * 0.45) : 0) * chaseW; if (Math.abs(cam.fov - fv) > 0.05) { cam.fov = fv; cam.updateProjectionMatrix(); } }
       else if (chaseW <= 0.002 && Math.abs(cam.fov - baseFov) > 0.05 && !ride) { cam.fov = baseFov; cam.updateProjectionMatrix(); cam.position.set(camBase.x + pan, camBase.y, camBase.z); cam.lookAt(v1.set(look.x + pan, look.y, look.z)); }
@@ -644,7 +644,6 @@
     ui.innerHTML = '<div class="sw-panel sw-intro"><small>' + esc(chName(l.ch)) + '</small><h1>' + esc(l.name) + '</h1>' + (STORY[l.ch] ? bubble([STORY[l.ch]]) : '') + levs +
       '<ol class="sw-steps">' + h.steps.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ol>' +
       '<p class="sw-ex"><b>Example:</b> <q class="sw-exs">' + esc(h.exSent) + (/^(ask|cmd|kind4|ceq)$/.test(l.op) ? '<span class="sw-endbox" aria-label="end mark missing"></span>' : '') + '</q> ' + esc(h.exRest) + '</p>' + (function () { var g = [boss(lv) ? 'Chapter finale: more cars!' : '', twist(lv) ? TWIST[twist(lv)] : '', GOAL[l.ch] ? GOAL[l.ch].text : ''].filter(Boolean).join(' '); return g ? '<p class="sw-goal">' + esc(g) + '</p>' : ''; })()   /* one goal line (SW-GDIR-3) */ + go('Start the line') + '</div>';
-    if (W && W.setPoints) $('.sw-intro .sw-steps').insertAdjacentHTML('afterend', '<p class="sw-drivehow"><b>You drive:</b> hold <b>Go</b> to push your car. Hold <b>Brake</b> to slow it. Your lever sets the track.</p>');
     speak((STORY[l.ch] ? STORY[l.ch] + ' ' : '') + l.name + '. ' + h.steps.join(' '));
     $('#go').onclick = function () { start(lv); };
   }
@@ -686,6 +685,7 @@
     R = { lv: lv, queue: deal(lv), shown: 0, first: 0, fresh: 0, best: 0, streak: 0, seen: {}, used: {}, golds: 0, gold: 0, t0: Date.now(), steam: 0, cars: 0, gcyc: shuffle(['down', '', 'goat', '', 'down', '']),
       c0: W && W.couples ? { soft: W.couples.soft, ok: W.couples.ok, bump: W.couples.bump } : null };
     if (W && W.steam) W.steam(0); driving(true);
+    if (drivable() && !P.drove) setTimeout(function () { if (R && R.lv === lv) S.banner('<b>You drive!</b> Hold Go to push. Brake before your train.'); }, 600);
     R.queue.forEach(function (c) { R.used[c.lv + '#' + c.i] = 1; });
     ui.innerHTML = ''; $('#card').hidden = false; hud(); music(true); next();
   }
@@ -981,8 +981,9 @@
         $('#go').onclick = backToLesson; $('#again').onclick = function () { pass ? intro((nx || nextLevel()).id) : start(r.lv); };
         return;
       }
-      ui.innerHTML = '<div class="sw-panel sw-end">' + html + '<div class="sw-btns">' + go(pass ? 'Next line' : 'Try again') + plainBtn('The station', 'tomap') + '</div></div>';
+      ui.innerHTML = '<div class="sw-panel sw-end">' + html + '<div class="sw-btns">' + go(pass ? 'Next line' : 'Try again') + (pass && drivable() ? plainBtn('Beat your time', 'race') : '') + plainBtn('The station', 'tomap') + '</div></div>';
       $('#go').onclick = function () { pass ? intro(nextLevel().id) : start(r.lv); };
+      if ($('#race')) $('#race').onclick = function () { start(r.lv); };   /* fast replay: the same line again, straight onto the track */
       $('#tomap').onclick = map;
     });
   }
@@ -1017,7 +1018,7 @@
   function boot(St) {
     try { W = St && !St.flat ? makeWorld(St) : flatWorld(); } catch (e) { try { console.warn('Switch Yard: 3D did not start, flat yard', e); } catch (x) {} W = flatWorld(); }
     if (St && St.show) St.show();
-    if (W && W.setPoints) W.onCross = function (k) { choose(k); };   /* the car crossed the points: the track they were set to is his answer */
+    if (W && W.setPoints) { W.onCross = function (k) { choose(k); }; W.onDrove = function () { if (!P.drove) { P.drove = true; save(); } }; }   /* the car crossed the points: the track they were set to is his answer */
     hud();
     var q = new URLSearchParams(location.search), rung = q.get('skill') ? B.rung(q.get('skill')) : [];
     FROM = q.get('from') === 'lesson' && window.parent !== window;

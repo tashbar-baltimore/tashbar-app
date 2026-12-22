@@ -125,7 +125,6 @@ body.sw-driving .sw-pedals{display:block}
 .sw-steam[data-n="1"] u:nth-child(-n+1),.sw-steam[data-n="2"] u:nth-child(-n+2){background:#f0a020}
 .sw-steam[data-n="3"] u{background:#ff6a10;box-shadow:0 0 6px #ff9a40}
 .sw-lv.set{box-shadow:0 0 0 4px #fff,0 0 0 8px var(--c),0 6px 16px rgba(0,0,0,.3);transform:translateY(-3px)}
-.sw-drivehow{margin:6px 0 0;font-size:18px;color:#3a2a14}
 @media (max-width:900px){body.sw-driving .sw-levers{left:0;right:0}.sw-ped{width:92px;height:74px;font-size:20px;bottom:auto;top:auto}
   body.sw-driving .sw-ped{bottom:calc(var(--lvh,90px) + 18px)}body.sw-driving .sw-gauge{right:auto;left:50%;transform:translateX(-50%);bottom:calc(var(--lvh,90px) + 26px);width:140px}}
 @media (min-width:901px) and (max-width:1100px){.sw-ped{width:100px}}
