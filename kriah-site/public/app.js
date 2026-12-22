@@ -133,7 +133,7 @@ function home(){ if(window.KKGrown) KKGrown.hide();   // the grown-ups' page its
   <h2>${K.S.fromOld?'A new course: find his place':done?'Ready for today':'Start with the checkup'}</h2>
   <p class="muted">${K.S.fromOld?`${who?hisName():'He'} practiced here before. A short checkup (10 to 15 minutes) finds where he starts, so he never goes back to the beginning.`:done?'About 10 minutes: a warm-up of what slipped, then his next lesson.':'10 to 15 minutes. It finds the lesson he should start with.'}</p>
   ${done?homeGame():''}
-  <div class="row">${K.S.fromOld?`<button class="gold" data-go="check">${K.S.placeP&&(K.S.placeP.res||[]).length?'Go on with the checkup':'Find his place'}</button>`:done?`<button class="gold" data-go="lesson">Today's lesson</button>${catchN()?`<button data-go="catchup">A catch-up lesson (${catchN()} left)</button>`:''}<button data-go="palace">The palace</button><button data-go="map">${hisName()}'s gap map</button>`:`<button class="gold" data-go="check">${K.S.placeP&&(K.S.placeP.res||[]).length?'Go on with the checkup':'Start the checkup'}</button>`}</div>${K.S.placeP&&(K.S.placeP.res||[]).length?`<p class="muted">Checkup saved: ${K.S.placeP.res.length} cards read. It goes on from the card where he stopped. Nothing is set until the end.</p>`:''}
+  <div class="row">${K.S.fromOld?`<button class="gold" data-go="check">${K.S.placeP&&(K.S.placeP.res||[]).length?'Go on with the checkup':'Find his place'}</button>`:done?`<button class="gold" data-go="lesson">Today's lesson</button>${catchN()?`<button data-go="catchup">A catch-up lesson (${catchN()} left)</button>`:''}<button data-go="palace">The palace</button><button data-go="map">${hisName()}'s skill map</button>`:`<button class="gold" data-go="check">${K.S.placeP&&(K.S.placeP.res||[]).length?'Go on with the checkup':'Start the checkup'}</button><button data-go="map">${hisName()}'s skill map</button>`}</div>${K.S.placeP&&(K.S.placeP.res||[]).length?`<p class="muted">Checkup saved: ${K.S.placeP.res.length} cards read. It goes on from the card where he stopped. Nothing is set until the end.</p>`:''}
   ${done&&catchN()?`<p class="muted">The course got new short lessons before his place. Play them any day you like. His place stays where it is.</p>`:''}
   ${done&&H[0]?`<p style="margin-top:14px"><b>Working on now:</b> ${esc(H[0].t)} (${esc(H[0].where)})</p>`:''}
  </section>
@@ -147,7 +147,7 @@ function home(){ if(window.KKGrown) KKGrown.hide();   // the grown-ups' page its
   <li><b>Calm and kind.</b> A slip is information, not a failure. Say "Let's look again," never "No!"</li>
   <li><b>Tap what really happened,</b> even when he fixes it himself a moment later. That is how it finds what he still needs.</li>
   <li><b>Stop on a win.</b> If he is tired, tap <b>Grown-ups</b> (bottom right), then "Leave the lesson"; it is saved.</li>
-  <li><b>Once a week,</b> open his gap map and tap "Send to his rebbe."</li></ol>
+  <li><b>Once a week,</b> open his skill map and tap "Send to his rebbe."</li></ol>
   <div class="row"><button data-go="court">The courtyard</button><button data-go="tour">The kingdom tour</button>${doorsShut()?`<button data-go="opendoors">Open every door today</button>`:''}<button data-go="boys">Back to my boys</button><button data-go="grownups">For grown-ups: ${hisName()}'s report</button><button class="plain" data-go="reset">Start over for ${hisName()}</button></div></section>`;
 }
 let RUN = null;
@@ -324,6 +324,19 @@ function courseCard(){ const C=window.KriahCourse, Y=window.KriahSystem, S=K.S.c
    ${v.tomorrow.length?`<p>Comes back in tomorrow's warm-up:</p><ul class="tomorrow">${v.tomorrow.map(t=>`<li><bdi dir="rtl" lang="he" class="slip">${esc(t.show)}</bdi> ${esc(t.why)}</li>`).join('')}</ul>`:''}
    ${v.signs.length?`<p><b>Worth checking:</b> ${v.signs.map(x=>nm(x.id)).join(', ')} still slips after 2 repair lessons. Read it with him slowly for a week. If it still slips, ask his rebbe.</p>`:''}
    ${v.reps.length?`<p>Repair lessons: ${v.reps.map(r=>`${nm(r.id)} (${ago(r.day)}${r.pass?'':', again tomorrow'})`).join('; ')}.</p>`:''}</section>`; }
+/* the grown-up's LIVE SKILL MAP (HoS 2026-12-22 11:30 ET, FIX-PROMPT item 5): expected skill, his unaided right answers, the gap, the next action, time.
+   One row per skill the course has taught by his lesson now, gaps first, then today's lesson; the rest fold under one line. system.js skillMap reads the one record. */
+function skillCard(){ const Y=window.KriahSystem; if(!Y||!Y.skillMap||!window.KriahCourse) return '';
+  const m=Y.skillMap(K.S, today()), hx=t=>esc(t).replace(/[\u0590-\u05FF][\u0590-\u05FF\s\/+]*[\u0590-\u05FF]|[\u0590-\u05FF]/g, x=>'<bdi dir="rtl" lang="he" class="hx">'+x+'</bdi>');
+  const row=r=>`<tr class="${r.gap?'gap':r.now?'now':r.state==='solid'?'ok':''}"><td>${hx(r.name)}</td><td>${r.now?'today':'lesson '+(r.lesson+1)}</td><td>${r.reads?`<b>${r.right}</b> of ${r.reads}`:'<span class="muted">none yet</span>'}</td><td>${esc(r.word)}</td><td>${esc(r.next)}</td></tr>`;
+  const head='<tr><th>Skill</th><th>Expected by</th><th>Right, no help</th><th>Now</th><th>What happens next</th></tr>';
+  const first=m.rows.filter(r=>r.gap).concat(m.rows.filter(r=>r.now)), rest=m.rows.filter(r=>!r.gap&&!r.now).reverse();
+  return `<section class="panel skillmap"><h3 style="margin-top:0">${hisName()}'s skill map</h3>
+   <p class="smsum"><span><b>${m.solid}</b> of ${m.expected} expected skills solid</span><span class="${m.gaps.length?'bad':''}"><b>${m.gaps.length}</b> gap${m.gaps.length===1?'':'s'}</span><span>Reading time: <b>${m.today}</b> min today, <b>${m.week}</b> min this week</span></p>
+   <p><b>Next:</b> ${hx(m.next.replace(/^Today: ./, x=>x.slice(-1).toUpperCase()))} <span class="muted">(lesson ${m.at+1}, ${esc(m.land.name)})</span></p>
+   <table class="smtab">${head}${first.map(row).join('')}</table>
+   ${rest.length?`<details><summary>The other ${rest.length} skills he has had, newest first</summary><table class="smtab">${head}${rest.map(row).join('')}</table></details>`:''}
+   <p class="muted">Solid: right 3 times in a row, on 2 different days, with no help. A gap: a skill he has had that is slipping or not right yet. "Right, no help" counts his own reads (his last 10), not pointing or the checkup.</p></section>`; }
 function map(justDone){
  const R=rankOf(K), rose = justDone && R.i > (K.S.rank||0); if(R.i > (K.S.rank||0)){ K.S.rank=R.i; save(true); }
  const H=K.holes(), st=id=>K.status(id), cls=s=>s==='FAST'||s==='KEPT'?'g':s==='RIGHT'?'y':s==='LEARNING'?'r':'';
@@ -331,10 +344,10 @@ function map(justDone){
  /* the tiles read the one record (system.js), the same as the course card above them (REVIEW 2026-12-17: Hei 'right once' above, 'not yet' below) */
  const Y=window.KriahSystem, ycls={solid:'g',once:'y',slipping:'r',missed:'r',new:''}, ylab={solid:'solid',once:'right once',slipping:'slipping',missed:'not yet',new:'not met yet'};
  const tiles=step=>K.BANK.filter(i=>i.step===step).map(i=>{ const y=Y&&Y.state(K.S,i.id); return `<div class="tile ${y?ycls[y]:cls(st(i.id))}" title="${esc(i.say)}"><b>${esc(i.show)}</b><small>${esc(y?ylab[y]:lab[st(i.id)])}</small></div>`; }).join('');
- app.innerHTML=`${rose?`<section class="panel newrank"><div class="bigcrown">&#9819;</div><h2>${hisName()} is now ${esc(/^[AEIOU]/.test(R.name)?'an':'a')} ${esc(R.name)}!</h2><p>${hisName()} ${esc(RANKS[R.i].why)}. That is a real step up in the Kriyah Kingdom.</p></section>`:''}<section class="panel"><h2>${justDone?'Saved. ':''}${hisName()}'s gap map</h2>
+ app.innerHTML=`${skillCard()}${rose?`<section class="panel newrank"><div class="bigcrown">&#9819;</div><h2>${hisName()} is now ${esc(/^[AEIOU]/.test(R.name)?'an':'a')} ${esc(R.name)}!</h2><p>${hisName()} ${esc(RANKS[R.i].why)}. That is a real step up in the Kriyah Kingdom.</p></section>`:''}<section class="panel"><h2>${justDone?'Saved. ':''}Mix-ups to watch at home</h2>
   ${H.length?`<p class="muted">The top one is what to work on now. Today's lesson works on it by itself.</p>${H.slice(0,3).map((h,n)=>`<div class="hole ${n?'second':''}"><h3>${n?'Also: ':''}${esc(h.t)}${h.where?' — <span dir="auto">'+esc(h.where)+'</span>':''}</h3><p class="muted">${esc(h.ev)}</p>
    <dl>${h.cue?`<dt>What to look for</dt><dd><b>${esc(h.cue)}</b></dd>`:''}<dt>What it means</dt><dd>${esc(h.means)}</dd><dt>The fix</dt><dd>${esc(h.fix)}</dd>${courseFor(h)}<dt>Tonight (2 min)</dt><dd>${esc(h.tonight)}</dd></dl></div>`).join('')}`
-   :`<p>${Object.keys(K.S.items).length?'No clear gap from his answers so far. Keep the daily lesson going; the map sharpens with every day.':'No answers yet. Start with the checkup.'}</p>`}
+   :`<p>${Object.keys(K.S.items).length||Object.keys((K.S.sys||{}).r||{}).length?'No pattern of mistakes so far. Keep the daily lesson going.':'No reading yet. His first lesson starts the map.'}</p>`}
   ${courseCard()}<div class="row"><button class="gold" data-go="home">Back</button>${Object.keys(K.S.items).length?'<button data-go="send">Send to his rebbe</button>':''}</div><div id="sendbox"></div></section>
  <section class="panel"><h3 style="margin-top:0">Letters</h3><div class="tiles">${tiles('let')}</div><h3>Nekudos</h3><div class="tiles">${tiles('nek')}</div>
   <p class="muted" style="margin-top:12px">${window.KriahSystem?'Green: solid (right the last 3 times, on 2 days, with no help). Yellow: right once. Red: slipping or not yet. Grey: not met yet.':'Green: right and quick. Yellow: right, slow. Red: not right yet. Grey: not tried yet.'}</p></section>`;

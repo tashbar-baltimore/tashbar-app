@@ -1198,3 +1198,9 @@ body:has(#app > .panel.kkquest) > header{display:none}
  .pq-hi img{width:54px;height:54px}.pq-hi p{font-size:16px}
  .kkbarred #app > .panel.place{margin-bottom:150px}}
 @media (prefers-reduced-motion:reduce){.pq-lamp.now,.pq-hi{animation:none}}
+/* the grown-up's live skill map (app.js skillCard) */
+.panel.skillmap{text-align:left}.skillmap .smsum{display:flex;flex-wrap:wrap;gap:8px}.skillmap .smsum span{background:#f3ead6;border-radius:12px;padding:4px 10px}.skillmap .smsum .bad{background:#fde0d8}
+.smtab{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0}.smtab th{text-align:left;font-size:12px;color:#6b5a3a;border-bottom:2px solid #e8dcc0;padding:4px 6px}
+.smtab td{border-bottom:1px solid #eee3cc;padding:5px 6px;vertical-align:top}.smtab tr.gap td{background:#fdeee8}.smtab tr.now td{background:#fff6d6}.smtab tr.ok td:nth-child(4){color:#2f7a2f;font-weight:700}
+.smtab .hx{font:700 20px 'Frank Ruhl Libre','David Libre',serif}.skillmap details{margin:6px 0}.skillmap summary{cursor:pointer;font-weight:700}
+@media (max-width:600px){.smtab{font-size:12.5px}.smtab th:nth-child(2),.smtab td:nth-child(2){display:none}}

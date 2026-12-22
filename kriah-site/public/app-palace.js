@@ -16,7 +16,7 @@ function reward(r){
     ${r.jewels.length?`<li>&#9670; <b>${r.jewels.length} new crown ${r.jewels.length===1?'jewel':'jewels'}:</b> ${r.jewels.slice(0,12).map(id=>`<bdi dir="rtl" class="hx">${esc(K.ITEM[id].show)}</bdi>`).join(' &nbsp; ')}${r.jewels.length>12?` and ${r.jewels.length-12} more`:''}</li>`:''}
     ${r.streak>1?`<li>&#128293; ${r.streak} days in a row</li>`:''}</ul>
    <p>${crown(R.name)}</p>${nx}
-   <div class="row"><button class="gold" data-go="court">Done</button><button data-go="palace">The palace</button><button data-go="map">Gap map</button></div></section>`;
+   <div class="row"><button class="gold" data-go="court">Done</button><button data-go="palace">The palace</button><button data-go="map">Skill map</button></div></section>`;
 }
 /* The palace: each new rank opens a new room (2.0 Kingdom art). His own progress only, never other children. */
 const ROOMS = [
