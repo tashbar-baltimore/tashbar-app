@@ -22,7 +22,9 @@ Seat G5-TAIL, session_018i8rBwim55m2qdX1ffV1cc. Works straight on `claude/v2-all
 | g5-67 | GRAM.L05.54 | a phrase that tells where, when or how | B2 | Switch Yard WH5 | 3 | clean | 0 | 0 |
 | g5-68 | GRAM.L05.55 | me, him, us, them after with, to, for | B1 | Switch Yard PN5 | 3 | clean | 0 | 0 |
 Who's right follows plan 3L4 (55 A, 56 Y, 57 B, 58 T ... 68 Y; big = next, check = the one after). Robot after the review fixes: 55-68 all FAILS 0 (Done 1366 3 stars, 390 with misses 2 stars); `v2/tests/case.js` FAILS 0. `game-mistakes.js switch-yard` 206 levels clean.
-Review 1: `docs/v2-gallery/reviews/grammar-g5-tail-55-68-fresh1.json`: 5 Fix first (55, 58, 63, 64, 67: right sentences a build marked wrong; 62: cannot -> can't taught wrong). All fixed (alt orders, cannot rule, than Nosson, Zeidy, highlights, game rows CB5 17, NW5 3/14, AC5 13, DN5 18, PN5); 65's big moment now builds two lines. Second read of every fixed row (19, 21, 25, 52-55, 58, 62-65, 67): `grammar-g5-tail-fixed-second-read.json` (running). Earlier fixes found by review 2: highlight indices count punctuation as tokens (fixed in 26, 27, 30-33, 55-58).
+Review 1: `docs/v2-gallery/reviews/grammar-g5-tail-55-68-fresh1.json`: 5 Fix first (55, 58, 63, 64, 67: right sentences a build marked wrong; 62: cannot -> can't taught wrong). All fixed (alt orders, cannot rule, than Nosson, Zeidy, highlights, game rows CB5 17, NW5 3/14, AC5 13, DN5 18, PN5); 65's big moment now builds two lines. Second read of every fixed row: `grammar-g5-tail-fixed-second-read.json` (7 Fix first: more right sentences builds missed); fixed; third read `grammar-g5-tail-third-read.json` (all 7 overall 4, none below 3; its small items fixed too). 26-27: `grammar-g5-tail-26-27-third-read.json` then `-fourth-read.json`: Ready. Audit 2026-12-22 08:30: every G5-TAIL row (19-34, 50-68) meets every rule except 26-27 before the fourth read.
+Shared cause found by three reviews: a build marks a right sentence wrong when words can move or drop (tworight.js tries only time words and 'that'). Fixed row by row with alt / notRight; worth a tworight.js check for adverbs, phrases and droppable words (GR-A or the checker's owner).
+'Sharp!' praise changed to 'You got it!' in all 35 rows (plain words); robot replay of all 35 started 08:40 (rob.out ALLDONE6). Earlier fixes found by review 2: highlight indices count punctuation as tokens (fixed in 26, 27, 30-33, 55-58).
 
 ## Rows 24-28 (built by G5-TAIL from GR-B's plan rows)
 | Row | Code | Skill | Book | Switch Yard | gr-check | tworight | mistakes | robot |
@@ -52,9 +54,10 @@ Who's right? follows the plan's cycle (29 A, 30 Y, 31 B, 32 T, 33 A, 34 Y; big =
 **Shared fix (GR-B's level, found because it crashed case.js for every lesson):** Case Files G523 #6 "June, 9 1904" had no one-word key (the test crashed on null); now "June 9 1904". G523 #10 and #13 had the tapped word twice on the note (the ... the): now "the Night of a Storm", "the boat in a harbor". GR-B: please keep these when you merge.
 
 ## Exact next step
-1. Every Grade 5 grammar row (1-68) is built and in v2-all. Rows 19-34: reviewed, fixes in. Rows 24-28: second read done, fixes in, robot FAILS 0.
-2. Rows 55-68: fix what `grammar-g5-tail-55-68-fresh1.json` finds; robot 60-68 + `v2/tests/case.js`; `python3 docs/v2-all/program/audit.py`; ledger regen with --play; push.
-3. Then: the next unowned or stalled batch on the ledger. Left for a person: look at every rung at 1366 and phone; Chromebook end-to-end.
+1. Every Grade 5 grammar row (1-68) is built and in v2-all; every G5-TAIL row reviewed and fixed.
+2. When the robot replay of 19-34 and 50-68 finishes: audit.py with all d*.json, ledger.js --play, passes.py, mk.py, ledger.js; push.
+3. Not mine: g5-39, 46, 48 (GR5-FIX2) have fixes on branch claude/elegant-planck-mg8py6 (last commit 06:00) not yet in v2-all.
+4. Then: the next unowned or stalled batch on the ledger. Left for a person: look at every rung at 1366 and phone; Chromebook end-to-end.
 
 ## Decided and why
 - Built on core-gr-b's maker and wire script (not v2-all's), the same base as GR-B's 16-23 and 50-54, so the six land the same way.
