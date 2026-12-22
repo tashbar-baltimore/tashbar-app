@@ -561,8 +561,8 @@ RDR(Object.assign({ code: 'RDG.RR0007.L06', game: { game: 'word-tower', skill: '
    "more": [
     {
      "text": "After Maariv, Shimon found a small blue sefer left on the windowsill of the shul. Its cover was faded, and the spine was held together with old tape. Many pages had notes in tiny pencil writing along the edges. A folded paper marked the chapter on how to build a sukkah. On the paper, someone had drawn a frame of boards and written how long each side was.",
-     "pic": "/pics/core-math-meas0501-today.webp",
-     "alt": "Boys and a father measure a long wooden board in a lumber store; the father holds a drawing of a sukkah.",
+     "pic": "/pics/t2c-worn-old-book.webp",
+     "alt": "A small, very old, worn book.",
      "asks": [
       {
        "q": "What does the sefer show about its owner?",

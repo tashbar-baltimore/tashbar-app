@@ -63,7 +63,7 @@
     Max: { passed: ['Hey! Who put a rocket on your kart?', 'I was just checking my mirror!', 'My shoelace! Wait for me!', 'Okay, okay. That was fast.'],
       pass: ['Beep beep! Coming through!', 'See you at the bottom!'], spin: ['Whoa! I am okay!', 'Round and round I go!'] },
     Eli: { passed: ['I let you pass. To be nice.', 'My kart is still waking up.', 'Did you see that? Me neither!', 'Too fast! My hat almost flew off!'],
-      pass: ['Race you to the finish!', 'Zoom! Catch me if you can!'], spin: ['Oops! The rocks like me!', 'I meant to do that!'] },
+      pass: ['Race you to the finish!', 'Zoom! Catch me if you can!'], spin: ['Oops! Round I go!', 'I meant to do that!'] },
     Sam: { passed: ['I need more cookies in my engine.', 'Wow! You zoomed by me!', 'Next time I am packing a sail.', 'Hey, wait up!'],
       pass: ['Here I come!', 'Wheee! Downhill!'], spin: ['Dizzy, dizzy! I am fine!', 'That was a twirl!'] } };
   var lastQuip = '';
@@ -230,7 +230,7 @@
       var k = L.k(o.lane), w = L.bw * k, bk = document.createElement('i'); bk.className = 'fc-bk'; b.appendChild(bk);
       var h = sprite(bk, BOX.board, w); b.style.width = w + 'px'; b.style.height = h + 'px';
       var tg = BOX.tag; b.innerHTML += '<span class="fc-tag' + (o.gold ? ' gold' : '') + '" style="left:' + tg[0] + '%;top:' + tg[1] + '%;width:' + tg[2] + '%;height:' + tg[3] + '%;font-size:' + Math.round(h * tg[3] / 100 * 0.92) + 'px">' + esc(o.v) + '</span>';
-      b.style.zIndex = 12 + o.lane * 10; o.el = b; o.w = w; o.h = h;
+      b.style.zIndex = 45 + o.lane; o.el = b;   /* a gate is always on top: no kart or bubble ever hides a number */ o.w = w; o.h = h;
       b.addEventListener('pointerdown', function (e) { e.stopPropagation(); tapCrate(o); });
       b.style.transform = 'translate(' + (L.W + 30) + 'px,' + (L.lane(o.lane) + L.lh * 0.38 - h) + 'px)'; b.dataset.x = L.W + 30;
       road.appendChild(b); return b;
@@ -367,11 +367,14 @@
   function rocks(done) {
     var open = Math.floor(Math.random() * 3), lanes = [0, 1, 2].filter(function (l) { return l !== open; }), first = !G.rockSeen;
     G.rockSeen = true;
-    var f = $('.fc-fact'); if (f) { f.className = 'fc-fact haz'; f.innerHTML = 'Rocks ahead!<small>Steer to the open lane.</small>'; }
-    if (first) S.speak('Rocks! Steer to the open lane.');
-    K.sound('game-sfx-stone-3', 0.45); shake('fc-hit');
+    var bird = course().twist === 'eagle' || (G.race >= 2 && Math.random() < 0.3), f = $('.fc-fact');
+    if (f) { f.className = 'fc-fact haz'; f.innerHTML = (bird ? 'Eagle! Low!' : 'Rocks ahead!') + '<small>Steer to the open lane.</small>'; }
+    if (first || bird && !G.birdSeen) S.speak((bird ? 'The eagle is flying low!' : 'Rocks!') + ' Steer to the open lane.');
+    if (bird) { G.birdSeen = true; K.sound('game-sfx-wind', 0.5); } else { K.sound('game-sfx-stone-3', 0.45); shake('fc-hit'); }
     var sp = L.W - L.catchX;
-    G.haz = lanes.map(function (l, j) { var big = j === 0; return { lane: l, x: L.W + 60 + j * sp * 0.18, drop: 1, kind: big ? 0 : 1 + (l % 2), r: 0, hit: false, past: false }; });
+    G.haz = lanes.map(function (l, j) { var big = j === 0;
+      if (bird && j === 0) return { lane: l, x: L.W + 120, drop: 0, kind: 'eagle', r: 0, hit: false, past: false, landed: true };
+      return { lane: l, x: L.W + 60 + j * sp * 0.18, drop: 1, kind: big ? 0 : 1 + (l % 2), r: 0, hit: false, past: false }; });
     G.beat = { open: open, hits: 0, done: done, t: 0 };
     rivalSpin();
   }
@@ -379,20 +382,22 @@
     var b = G.beat; if (!b) return;
     b.t += dt;
     G.haz.forEach(function (h) {
-      h.x -= L.W / 1.4 * dt * (0.4 + 0.6 * G.stall); h.r += v * dt / 60; h.drop = Math.max(0, h.drop - dt * 2.2);
-      var size = L.lh * (h.kind ? 0.8 : 1.05);
+      h.x -= L.W / (h.kind === 'eagle' ? 1.15 : 1.4) * dt * (0.4 + 0.6 * G.stall); h.r += v * dt / 60; h.drop = Math.max(0, h.drop - dt * 2.2);
+      var size = L.lh * (h.kind === 'eagle' ? 0.9 : h.kind ? 0.8 : 1.05);
       if (!h.landed && h.drop <= 0) { h.landed = true; puff(h.x + size * 0.6, L.lane(h.lane) + L.lh * 0.3, 10, 'dust', 1.4); }
       if (!h.past && !h.hit && h.x < cart.x + cart.w * 0.85 && h.x + size * 1.2 > cart.x + cart.w * 0.15 && Math.round(G.laneY) === h.lane && G.air < 20) {
-        h.hit = true; b.hits++; tumble(); }
+        h.hit = true; b.hits++; tumble(h.kind === 'eagle'); }
       if (!h.past && h.x + size * 1.3 < cart.x) { h.past = true; }
     });
     if (G.haz.length && G.haz.every(function (h) { return h.past || h.hit; })) {
-      var clean = !b.hits; G.haz = []; G.beat = null;
-      if (clean) { S.banner('<b>' + pick(['Close one!', 'Nice steering!', 'Missed them all!', 'Smooth driving!']) + '</b>'); K.sound('sfx-whoosh-2', 0.45); G.boost = 1; }
+      var clean = !b.hits, wasBird = G.haz.some(function (h) { return h.kind === 'eagle'; }); G.haz = []; G.beat = null;
+      if (clean) { S.banner('<b>' + pick(wasBird ? ['Ducked it!', 'The eagle missed you!', 'Nice steering!'] : ['Close one!', 'Nice steering!', 'Missed them all!', 'Smooth driving!']) + '</b>'); K.sound('sfx-whoosh-2', 0.45); G.boost = 1; }
       crest(function () { b.done(); });
     }
   }
-  function tumble() {
+  function tumble(bird) {
+    if (bird) { K.sound('sfx-boing-2', 0.5); G.stall = 0.5; G.clock += 0.4; moveRivals(0.4); G.skid = 1.2; G.boost = 0; puff(cart.x + cart.w * 0.5, cart.y + cart.h * 0.3, 14, 'dust', 1);
+      S.banner(pick(['Whoosh! The eagle just wanted to say hi.', 'Ha! The eagle flew right over you!'])); return; }
     K.sound('sfx-bump-1', 0.6); G.stall = 0.35; G.clock += 0.6; moveRivals(0.6); G.skid = 1.2; G.boost = 0; shake('fc-hit');
     puff(cart.x + cart.w * 0.5, cart.y + cart.h * 0.8, 26, 'dust', 1.6);
     S.banner(pick(['Bump! You are okay.', 'Oof! Shake it off!', 'Bumpy! Keep going!']));
@@ -677,6 +682,7 @@
     if (G.boost > 0.05 && cart.x != null) { var bx = cart.x + 10, by = cart.y + cart.h * 0.75, rr = 40 + 60 * G.boost, bg = cx.createRadialGradient(bx, by, 2, bx, by, rr);
       bg.addColorStop(0, 'rgba(255,190,60,' + 0.7 * G.boost + ')'); bg.addColorStop(1, 'rgba(255,120,30,0)'); cx.fillStyle = bg; cx.fillRect(bx - rr, by - rr, rr * 2, rr * 2); }
     G.haz.forEach(function (h) {   /* the rocks: the library's boulders, rolling down onto the road (code adds only the roll) */
+      if (h.kind === 'eagle') { var eh = L.lh * 0.9; drawBox(BOX.eagle[Math.floor(G.clock * 8 + h.x / 40) % 2], h.x, L.lane(h.lane) - eh * 0.75 + Math.sin(h.x / 50) * 6, eh); return; }
       var size = L.lh * (h.kind ? 0.8 : 1.05), bx = ROCKS[h.kind], im = img(bx[0]); if (!im.naturalWidth) return;
       var w = size * (bx[3] - bx[1]) / (bx[4] - bx[2]), y = L.lane(h.lane) + L.lh * 0.36 - size - h.drop * L.lh * 1.4;
       cx.fillStyle = 'rgba(40,25,10,.25)'; cx.beginPath(); cx.ellipse(h.x + w / 2, L.lane(h.lane) + L.lh * 0.36, w * 0.45, 7, 0, 0, 6.283); cx.fill();

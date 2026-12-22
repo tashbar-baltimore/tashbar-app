@@ -436,64 +436,38 @@
   "due": "2026-12-27"
  },
  {
-  "id": "WSK-FIX-WSK1-VERIFY",
+  "id": "WSK-VERIFY-WSK-GAME",
   "sn": "Word Study and Spelling",
   "g": "K",
-  "m": "FIX",
-  "n": 2,
-  "ids": [
-   "k-read/r1",
-   "k-read/r10"
-  ],
-  "owner": "WSK1-VERIFY",
-  "rev": "WS4",
-  "due": "2026-12-25"
- },
- {
-  "id": "WSK-FIX-WSK-GAME",
-  "sn": "Word Study and Spelling",
-  "g": "K",
-  "m": "FIX",
-  "n": 26,
+  "m": "VERIFY (checks)",
+  "n": 13,
   "ids": [
    "k-read/r21",
-   "k-read/r22",
-   "k-read/r23",
-   "k-read/r24",
-   "k-read/r25",
    "k-read/r26",
    "k-read/r27",
    "k-read/r28",
-   "k-read/r29",
    "k-read/r30",
    "k-read/r31",
    "k-read/r32",
-   "k-read/r33",
-   "k-read/r34",
-   "k-read/r35",
-   "k-read/r36",
    "k-read/r37",
    "k-read/r38",
    "k-read/r39",
-   "k-read/r40",
-   "k-read/r41",
    "k-read/r42",
    "k-read/r43",
-   "k-read/r44",
-   "k-read/r45",
-   "k-read/r46"
+   "k-read/r45"
   ],
   "owner": "WSK-GAME",
   "rev": "WS4",
-  "due": "2026-12-25"
+  "due": "2026-12-26"
  },
  {
   "id": "WSK-VERIFY-WSK1-VERIFY",
   "sn": "Word Study and Spelling",
   "g": "K",
   "m": "VERIFY (look)",
-  "n": 18,
+  "n": 20,
   "ids": [
+   "k-read/r1",
    "k-read/r2",
    "k-read/r3",
    "k-read/r4",
@@ -502,6 +476,7 @@
    "k-read/r7",
    "k-read/r8",
    "k-read/r9",
+   "k-read/r10",
    "k-read/r11",
    "k-read/r12",
    "k-read/r13",
@@ -514,6 +489,31 @@
    "k-read/r20"
   ],
   "owner": "WSK1-VERIFY",
+  "rev": "WS4",
+  "due": "2026-12-27"
+ },
+ {
+  "id": "WSK-VERIFY-WSK-GAME",
+  "sn": "Word Study and Spelling",
+  "g": "K",
+  "m": "VERIFY (look)",
+  "n": 13,
+  "ids": [
+   "k-read/r22",
+   "k-read/r23",
+   "k-read/r24",
+   "k-read/r25",
+   "k-read/r29",
+   "k-read/r33",
+   "k-read/r34",
+   "k-read/r35",
+   "k-read/r36",
+   "k-read/r40",
+   "k-read/r41",
+   "k-read/r44",
+   "k-read/r46"
+  ],
+  "owner": "WSK-GAME",
   "rev": "WS4",
   "due": "2026-12-27"
  },

@@ -389,8 +389,8 @@ RDR(Object.assign({ code: 'RDG.RR0028.L07', game: { game: 'word-tower', skill: '
    "more": [
     {
      "text": "The power went out on a winter night, just as the boys sat down to play a board game. Mordechai groaned and kept flipping the light switch. Now the whole night was ruined. They could not even see the board.\n\nAcross the table, his brother Zalman lit two candles and opened his Tehillim. \"Listen how quiet it is,\" he said happily. \"No buzzing fridge, no phones.\"\n\nMordechai did not want quiet. He wanted the lights. When they blinked back on an hour later, Zalman looked almost sorry. He finished the perek by the candles anyway.",
-     "pic": "/pics/kabc-pic-candles.webp",
-     "alt": "Two white candles in silver candlesticks with small flames.",
+     "pic": "/pics/black-flashlight.webp",
+     "alt": "A black flashlight lying on a wooden table.",
      "asks": [
       {
        "q": "How does Mordechai see the dark?",
