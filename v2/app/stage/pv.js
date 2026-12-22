@@ -1088,12 +1088,12 @@
       $$('[data-sh]').forEach(function (b) { b.onclick = function () { var i = +b.dataset.sh, ok = i === it.right; b.classList.add(ok ? 'pick' : 'nope'); finish(ok, i, b, it.why); }; });
       return;
     }
-    if (it.kind === 'trace') {   /* tap every side (or corner) to count it; Check */
+    if (it.kind === 'trace') {   /* tap every side (or corner) to count it; Check. it.find: only these corners or sides are right (tap every square corner; L23-G3 geo3) */
       var tm = [];
-      PV.show(sc, head + STAGE.say(it.say) + '<div class="partbox" id="tb"></div><p class="tcount" id="tc">0</p><div style="text-align:right"><button class="trade" id="trk" style="font-size:22px;padding:12px 26px">Done counting</button></div>');
+      PV.show(sc, head + STAGE.say(it.say) + '<div class="partbox" id="tb"></div><p class="tcount" id="tc">0</p><div style="text-align:right"><button class="trade" id="trk" style="font-size:22px;padding:12px 26px">' + (it.find ? 'Check' : 'Done counting') + '</button></div>');
       var drawT = function () { $('#tb').innerHTML = PV.poly(it.pts, { tap: it.what, marked: tm }); $('#tc').textContent = tm.length + ' ' + it.what + (tm.length === 1 ? '' : 's');
         $$('[data-tp]').forEach(function (g) { g.onclick = function () { var i = +g.dataset.tp; if (tm.indexOf(i) >= 0) tm = tm.filter(function (x) { return x !== i; }); else tm.push(i); STAGE.tone([[520 + tm.length * 60, .04, .06, 'sine']]); drawT(); }; }); };
-      $('#trk').onclick = function () { finish(tm.length === it.pts.length, tm.length, $('#trk'), it.why); };
+      $('#trk').onclick = function () { finish(it.find ? tm.length === it.find.length && it.find.every(function (x) { return tm.indexOf(x) >= 0; }) : tm.length === it.pts.length, tm.length, $('#trk'), it.why); };
       drawT(); return;
     }
     if (it.kind === 'dots') {   /* tap dots to make the corners of a shape; Check */
