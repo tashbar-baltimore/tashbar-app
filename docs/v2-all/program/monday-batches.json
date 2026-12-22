@@ -779,19 +779,6 @@
   "due": "2026-12-27"
  },
  {
-  "id": "WS7-VERIFY-WS78-REV",
-  "sn": "Word Study and Spelling",
-  "g": "7",
-  "m": "VERIFY (checks)",
-  "n": 1,
-  "ids": [
-   "g7-words/ws14"
-  ],
-  "owner": "WS78-REV",
-  "rev": "COORD",
-  "due": "2026-12-26"
- },
- {
   "id": "WS7-VERIFY-WS1-CONNEC",
   "sn": "Word Study and Spelling",
   "g": "7",
@@ -817,12 +804,13 @@
   "sn": "Word Study and Spelling",
   "g": "7",
   "m": "VERIFY (look)",
-  "n": 4,
+  "n": 5,
   "ids": [
    "g7-words/ws10",
    "g7-words/ws11",
    "g7-words/ws12",
-   "g7-words/ws13"
+   "g7-words/ws13",
+   "g7-words/ws14"
   ],
   "owner": "WS78-REV",
   "rev": "COORD",
@@ -832,32 +820,20 @@
   "id": "WS8-VERIFY-WS78-REV",
   "sn": "Word Study and Spelling",
   "g": "8",
-  "m": "VERIFY (checks)",
-  "n": 2,
-  "ids": [
-   "g8-words/ws6",
-   "g8-words/ws11"
-  ],
-  "owner": "WS78-REV",
-  "rev": "COORD",
-  "due": "2026-12-26"
- },
- {
-  "id": "WS8-VERIFY-WS78-REV",
-  "sn": "Word Study and Spelling",
-  "g": "8",
   "m": "VERIFY (look)",
-  "n": 10,
+  "n": 12,
   "ids": [
    "g8-words/ws1",
    "g8-words/ws2",
    "g8-words/ws3",
    "g8-words/ws4",
    "g8-words/ws5",
+   "g8-words/ws6",
    "g8-words/ws7",
    "g8-words/ws8",
    "g8-words/ws9",
    "g8-words/ws10",
+   "g8-words/ws11",
    "g8-words/ws12"
   ],
   "owner": "WS78-REV",

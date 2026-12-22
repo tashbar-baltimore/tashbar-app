@@ -5085,11 +5085,9 @@
 "v2/app/g7-words/ws14.js"
 ],
 "play": {
-"at": "5b6466479",
+"at": "89ec4074b",
 "both": true,
-"stale": [
-"v2/app/g7-words/ws14.js"
-]
+"stale": []
 },
 "rules": {
 "at": "35fb0e447",
@@ -5537,11 +5535,9 @@
 "v2/app/g8-words/ws11.js"
 ],
 "play": {
-"at": "5b6466479",
+"at": "89ec4074b",
 "both": true,
-"stale": [
-"v2/app/g8-words/ws11.js"
-]
+"stale": []
 },
 "rules": {
 "at": "35fb0e447",
@@ -5635,11 +5631,9 @@
 "v2/app/g8-words/ws6.js"
 ],
 "play": {
-"at": "5b6466479",
+"at": "89ec4074b",
 "both": true,
-"stale": [
-"v2/app/g8-words/ws6.js"
-]
+"stale": []
 },
 "rules": {
 "at": "35fb0e447",
