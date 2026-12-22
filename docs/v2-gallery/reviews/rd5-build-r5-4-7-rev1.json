@@ -1,0 +1,73 @@
+{
+  "batch": "RD5-BUILD reading r5-4..r5-7",
+  "reviewer": "fresh reviewer agent (built none of the lessons)",
+  "date": "2026-12-22",
+  "how": "Read all four lesson files in full and the R5-4..R5-7 floors in word-tower/bank.js; did the two-right test by hand on every pick, who, sort and tap item (checked tap words are once per block, case-sensitive, in pv.js findall judge; checked the teach step word indexes against each text); fact-checked the bees and wasps text; looked at 8 laptop screenshots (r5-4 teach1, r5-5 practice L1, r5-6 we3 and practice, r5-7 hook, plus the scene notes) for picture rules and look.",
+  "lessons": {
+    "reading/r5-4": {
+      "kind": "lesson",
+      "scores": {"skill": 4, "hook": 4, "review": 4, "teach": 4, "together": 3, "practice": 4, "check": 4, "words": 3, "pair": 5, "correct": 2},
+      "verdict": "Fail",
+      "wrong_answers": [
+        "L3 tap: T(A, ['tenth','man'], 'What did the help make Reb Mendel? Tap 2.'). Block A begins 'The Tenth Man: Snow buried...' so the words Tenth and Man appear twice (title and the last sentence). The judge is case-sensitive and only accepts lowercase 'tenth' and 'man' in 'as the tenth man'. A boy who taps the title words 'Tenth Man' reads it correctly and is marked wrong. Two-right (arguably the title answers it)."
+      ],
+      "must": [
+        "Fix the L3 'tenth man' tap: drop the 'The Tenth Man:' prefix from that block (use a block without the title), or ask a different word that appears once (for example 'minyan' is not in A; use 'shul').",
+        "Fix the Reb Mendel / Reb Zalman mix-ups: the 'we' tap shows block A (Reb Mendel, Tenth Man) but the ask says 'Reb Zalman lives alone. Tap the word that is the same here.' The L1 tap shows CH[1] (Reb Zalman) but the ask says 'Reb Mendel lives alone too.' A weak reader sees one name on the screen and another in the ask. Make the ask name the man in the text."
+      ],
+      "should": [
+        "L1 and L2 taps 'saved', 'late', 'rolls', 'tenth man' and 'alone' are find-a-word recall, not comparing; swap two or three for a compare act (same or different).",
+        "Check repeats the L2 'Which word tells a difference? But / both / also' idea (check has two 'but' items); vary one.",
+        "'minyan' and 'Hamotzi' are not taught here; fine for this school but keep the lines short for the weakest reader."
+      ]
+    },
+    "reading/r5-5": {
+      "kind": "lesson",
+      "scores": {"skill": 4, "hook": 4, "review": 4, "teach": 4, "together": 4, "practice": 4, "check": 4, "words": 3, "pair": 5, "correct": 5},
+      "verdict": "Pass",
+      "wrong_answers": [],
+      "must": [],
+      "should": [
+        "Words: 'Is this part steps or a compare?' and 'Steps or compare?' use 'compare' as a noun and 'form' (title 'Steps or compare?', teach label 'which form'); a weak reader may not know 'a compare'. Say 'Does this part tell steps, or same and different?'.",
+        "Facts are true as written for honeybees and paper wasps (wax flakes from the belly, six-sided cells, wasps chew wood into paper, no honey). 'a wasp nest has no honey' is true for paper wasps; say 'a paper wasp nest' once to be exact.",
+        "The scene note carries 'The lesson: help a neighbor.' from the warm-up answer onto the bee hive picture; it is off-topic next to the bee steps.",
+        "Skill line names two skills (steps and compare); fine, but the L3 'which form' practice is mostly the clue-word match."
+      ]
+    },
+    "reading/r5-6": {
+      "kind": "lesson",
+      "scores": {"skill": 4, "hook": 4, "review": 4, "teach": 4, "together": 4, "practice": 3, "check": 4, "words": 4, "pair": 5, "correct": 2},
+      "verdict": "Fail",
+      "wrong_answers": [
+        "L2 pick: P(WF, 'Dovid wanted the sukkah up, ___ winds came.', ['but','so','then']). 'Dovid wanted the sukkah up, then winds came' is a normal time-order sentence; 'then' is arguably right. Two-right.",
+        "Check pick: P(WF, 'The bell rang. ___ the sukkah stood all Yom Tov.', ['Then','But','Unlike']). 'The bell rang. But the sukkah stood all Yom Tov.' reads correctly in English (a contrast), so 'But' is arguably right. Two-right."
+      ],
+      "must": [
+        "Replace the two decoys above with words that break the sentence (for example 'or' and 'Unlike', 'Both') so exactly one word fits.",
+        "Rename the Who's-right speaker 'Dovid' in L3 (W MS 'Dovid wanted the sukkah up...'): the story hero is Dovid, so 'Dovid checked all five' is confusing for a weak reader. Use another name (Moshe, Shloimy)."
+      ],
+      "should": [
+        "Practice has about 6 of 18 find-a-word taps with no summary skill (cloth, rope, night, stay up, neighbors, asleep). Swap several for more missing-point or sort items.",
+        "Then is used two ways: the story's Then (CH[5]) is 'the sukkah stood all Yom Tov', but sort cards, L3 W and the check say Then = 'the bell rang'. Make them agree.",
+        "Sort card 'He hooked a bell to a wheel.' does not match the text ('a spinning wheel hit a bell'). Use the text's words.",
+        "Check tap block 'Yossi wanted to say Kaddish.' brings in a mourner for a plain reading drill; pick a lighter sentence.",
+        "Halacha check for a rebbe: Abba and Dovid 'tied the frame down with rope' at night while the sukkah 'stood all Yom Tov'. Tying on Yom Tov is a question; say it happened on Chol Hamoed or use 'held the frame with a rope' as a rebbe decides.",
+        "Bank R5-6 item 6 (summary starts 'Reb Zalman wanted challah') gives a different Somebody than this lesson's sort (Somebody = Tzvi Hirsch). Pick one view."
+      ]
+    },
+    "reading/r5-7": {
+      "kind": "lesson",
+      "scores": {"skill": 4, "hook": 5, "review": 4, "teach": 4, "together": 4, "practice": 3, "check": 3, "words": 4, "pair": 4, "correct": 5},
+      "verdict": "Pass",
+      "wrong_answers": [],
+      "must": [],
+      "should": [
+        "Practice and check lean on literal find-a-word taps with no message skill (trail, cap, white stones, shared, run, drone, arrow, turns, Rain): 6 of 18 practice and 3 of 12 check. Replace some with 'does it show the message?' or 'which act goes against it?' items so the check measures the skill.",
+        "The check has near-duplicates: two 'Which act goes against the message?', two 'The message is...', two 'Does it show the message?' sorts. A boy can get a set with the same idea twice.",
+        "Names collide with the story: Avrumi is the wise boy in The Stone Arrow but is the wrong speaker in L3 W ('The ranger had a dog.'); Dovid is the right speaker while The Wind Alarm (same lesson) is about Dovid. Rename the Who's-right speakers.",
+        "Bank R5-7 item 2 ('What did Avrumi say to do? Tap stay') is recall; swap for a message item so the floor practices the skill.",
+        "Picture and story fine: two boys, no girls, no non-kosher food, no Divine Name; the arrow picture matches the story."
+      ]
+    }
+  }
+}
