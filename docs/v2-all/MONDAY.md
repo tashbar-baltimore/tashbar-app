@@ -93,6 +93,7 @@ python3 docs/v2-all/program/passes.py && python3 docs/v2-all/program/mk.py && no
 > | NARRATION | Narration waits for each line (`STAGE.speakThen`/`whenQuiet`) in the 4 Watch me engines | **landed with CHIZUK** 14a21d934 (stage.js, pv.js, mworld, rd-room, ws-unit); **still open: a real Chromebook listen** (Dot) |
 > | MKT-REV | Adopt COORD-ROUTE-6 `MARKET-REVIEW.patch` | M5 (session_01RHWB4AFs5HA836FPH2kbsP) |
 > | TOWER-CLUE | Adopt COORD-ROUTE-6 `TOWER-CLUE.patch` + the 3 Campout story rewrites | B2 (session_018i8rBufPMNMpzCDEAbRbME) + RD-CORE (session_01XZmJ1bhUQE5MBBdj2xMxA1) |
+> | G-SKY | The Sky Bridges upgrade (section 2 for the math game half: 76 lessons hand off to it) | **session_016N866sihBzQWEVfFuZuWMZ** (claimed 2026-12-22 13:55 UTC; no seat, quiet since 12-18); lock `claude/claim-g-sky`, work branch `claude/quirky-hopper-vh58j6`; handoff `v2/app/games/sky-bridges/HANDOFF.md` |
 >
 > The rest of the core work stays on its MONDAY batch owners. COORD-ROUTE-6: `docs/v2-all/pieces/COORD-ROUTE-6.md` on `claude/sharp-pasteur-fsa9zw`. Dot checks every 3 hours.
 >
