@@ -21,17 +21,19 @@
   "A8/J3": "session_01WBvMWymsziSWuQW6gMYBVh (quiet since 2026-12-18; two-hour rule applies)",
   "RD-FIX": "session_019CjfB43Q4WgRzbr44nvxFv",
   "RD-BUILD": "session_019CjfB7TnqrweK5ngBHPyJm",
+  "RD-BUILD-78": "session_018i8rBwhE34cMn3CJDcfZoX (split from RD-BUILD 2026-12-22 03:20 UTC: RDG.L07.01-05, RDG.L08.01-05; RD-BUILD keeps Grades 1, 2, 3, 5)",
   "COORD": "coordinator seat (STATUS I)"
  },
  "owner": {
   "Math": { "K": "L-K1", "1": "L-K1", "2": "L-23", "3": "L-23", "4": "L-45", "5": "L-45", "6": "L-68", "7": "L-68", "8": "L-68" },
   "Word Study and Spelling": { "K": "WS1", "1": "WS1", "2": "WS2", "3": "WS3", "4": "WS4", "5": "WS5", "6": "WS6", "7": "WS6", "8": "WS6" },
   "Grammar, capitals and punctuation": { "5": "GR-BUILD", "*": "MON-GR" },
-  "Reading comprehension": { "1": "RD-BUILD", "2": "RD-BUILD", "3": "RD-BUILD", "5": "RD-BUILD", "7": "RD-BUILD", "8": "RD-BUILD", "*": "MON-RD" }
+  "Reading comprehension": { "1": "RD-BUILD", "2": "RD-BUILD", "3": "RD-BUILD", "5": "RD-BUILD", "*": "MON-RD" }
  },
- "reviewer": { "L-K1": "L-23", "L-23": "L-45", "L-45": "L-68", "L-68": "L-K1", "WS1": "WS4", "WS2": "WS5", "WS3": "WS4", "WS4": "WS2", "WS5": "WS6", "WS6": "WS5", "MON-GR": "WS4", "GR-BUILD": "GR-FIX", "GR-FIX": "GR-BUILD", "MON-RD": "WS5", "RD-FIX": "RD-BUILD", "RD-BUILD": "RD-FIX" },
+ "reviewer": { "L-K1": "L-23", "L-23": "L-45", "L-45": "L-68", "L-68": "L-K1", "WS1": "WS4", "WS2": "WS5", "WS3": "WS4", "WS4": "WS2", "WS5": "WS6", "WS6": "WS5", "MON-GR": "WS4", "GR-BUILD": "GR-FIX", "GR-FIX": "GR-BUILD", "MON-RD": "WS5", "RD-FIX": "RD-BUILD", "RD-BUILD": "RD-FIX", "RD-BUILD-78": "RD-FIX" },
  "split": [
   { "sn": "Reading comprehension", "re": "^(T-|reading/)", "seat": "RD-FIX", "why": "CORE-28: existing reading/ pages to fix and Review Room lessons to move onto the stage" },
+  { "sn": "Reading comprehension", "re": "^RDG\\.L0[78]\\.", "seat": "RD-BUILD-78", "why": "split from RD-BUILD 2026-12-22: Grades 7-8 rungs to build" },
   { "sn": "Reading comprehension", "re": "^RDG\\.", "seat": "RD-BUILD", "why": "CORE-28: missing rungs to build" }
  ]
 }
