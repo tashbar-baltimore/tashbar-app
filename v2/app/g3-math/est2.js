@@ -93,7 +93,7 @@
   S.push({ id: 'teach2', sec: 'learn', label: 'Watch me: take away', run: function (sc) {
     PV.playDemo(sc, 'Estimate <em>538 − 207</em>.', I.build({ a: 538, b: 207, op: '−', ra: 500, rb: 200, est: 300, exact: 331, unit: 'hundred' }), [
       { line: '538 rounds to 500. I put 5 hundreds.', sel: '[data-add="0"]', times: 5 },
-      { line: '207 rounds to 200. I take 2 away.', sel: '[data-rm="0"]', times: 2 },
+      { line: '207 rounds to 200. I take 2 hundreds away.', sel: '[data-rm="0"]', times: 2 },
       { line: '538 − 207 is about <b>300</b>.', wait: 1800 }]);
   } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Round each to the nearest hundred.', true]; PV.ask(sc, I.build(slip(1, '−')), 'learn', PV.go); } });
@@ -102,7 +102,7 @@
       { line: '312 is about 300.', sel: '[data-add="0"]', times: 3 },
       { line: '489 is about 500.', sel: '[data-add="0"]', times: 5 },
       { line: 'About 800. 801 is less than 100 away: <b>close</b>. It makes sense.', wait: 2200 },
-      { line: 'If Sam got 1,301, that is 500 away: <b>too far</b>. Count again.', wait: 2400 }]);
+      { line: 'If Sam got 1,301, that is about 500 away: <b>too far</b>. Count again.', wait: 2400 }]);
   } });
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Estimate first. Is it close?', true]; PV.ask(sc, I.reas(), 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });

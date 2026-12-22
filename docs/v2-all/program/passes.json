@@ -1833,14 +1833,12 @@
 "v2/app/g3-math/div1.js"
 ],
 "play": {
-"at": "eb7f7551e",
+"at": "bbb487aea",
 "both": true,
-"stale": [
-"v2/app/g3-math/div1.js"
-]
+"stale": []
 },
 "rules": {
-"at": "a36a143a1",
+"at": "2308a17b8",
 "ok": true,
 "stale": []
 }
@@ -1883,14 +1881,12 @@
 "v2/app/g3-math/div4.js"
 ],
 "play": {
-"at": "eb7f7551e",
+"at": "bbb487aea",
 "both": true,
-"stale": [
-"v2/app/g3-math/div4.js"
-]
+"stale": []
 },
 "rules": {
-"at": "a36a143a1",
+"at": "2308a17b8",
 "ok": true,
 "stale": []
 }
@@ -1917,12 +1913,12 @@
 "v2/app/g3-math/est2.js"
 ],
 "play": {
-"at": "2441f87ae",
+"at": "bbb487aea",
 "both": true,
 "stale": []
 },
 "rules": {
-"at": "a36a143a1",
+"at": "2308a17b8",
 "ok": true,
 "stale": []
 }
@@ -2143,15 +2139,13 @@
 "v2/app/g3-math/time3.js"
 ],
 "play": {
-"at": "eb7f7551e",
+"at": "bbb487aea",
 "both": true,
-"stale": [
-"v2/app/g3-math/time3.js"
-]
+"stale": []
 },
 "rules": {
-"at": "a36a143a1",
-"ok": false,
+"at": "7f97491ca",
+"ok": true,
 "stale": []
 }
 },
@@ -2252,8 +2246,8 @@
 "stale": []
 },
 "rules": {
-"at": "a36a143a1",
-"ok": false,
+"at": "7f97491ca",
+"ok": true,
 "stale": []
 }
 },

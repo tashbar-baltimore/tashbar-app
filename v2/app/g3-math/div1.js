@@ -19,7 +19,7 @@
     share: function (t) { var p = kq(notShown); return share(p[0], p[1], { tags: t }); },
     groups: function (t) { var p = kq(notShown); return groups(p[0], p[1], { tags: t }); },
     story: function () { var p = kq(notShown), n = p[0] * p[1], nm = ['Avi', 'Shmuli', 'Dovid'][R(0, 2)];
-      return share(p[0], p[1], { say: nm + ' has ' + n + ' rolls. He gives them to ' + p[0] + ' friends. Each friend gets the same. How many each?' }); },
+      return share(p[0], p[1], { say: nm + ' has ' + n + ' rolls. He gives them to ' + p[0] + ' friends. One plate for each friend. Each gets the same. How many each?' }); },
     /* the usual mistake: the plates are not the same */
     oops: function () { var p = kq(function (k, q) { return q < 3 || k < 3; }), k = p[0], q = p[1], n = k * q, nm = ['Dovid', 'Eli', 'Chaim'][R(0, 2)], got = [];
       for (var i = 0; i < k; i++) got.push(q); got[0] = q + 1; got[k - 1] = q - 1;

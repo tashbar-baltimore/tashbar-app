@@ -1,151 +1,359 @@
 {
-  "reviewer": "fresh subagent, seat REV-M3",
-  "date": "2026-12-22",
-  "build": "47e69f8c2",
-  "batch": "M3-VERIFY-L23-VER",
-  "method": "I read each of the 13 lesson files in full (v2/app/g3-math/<id>.js) and the two shared world files they act through (tray3.js: T3.tray, T3.act, T3.share, T3.demo, T3.pat; u3.js: U3.down, U3.up), plus TEACH-PRACTICE-DEEPEN 1b, STANDARD.md and the CLAUDE.md teaching standard. I worked every generator by hand over its whole range: the number ranges and exclusions (kq, cOf, hard, kt, qOf, aOf, ad, tm1, kOf), every answer key (pad n, pick right index, act goal/total, share q, pattern want, clock h:m), every 'What went wrong?' option (each distractor checked so it can never also be true, e.g. div4 10-q never equals q-1, time3 'counted from h:00' never equals 100+m2-m1, sq1 a*a+1 never equals 2a), every Together and Watch me line against its numbers, and the why lines. I checked tray limits (10 rows, 9 in the 'col' split, 3-digit pad) against the largest generated item. I looked at these robot screenshots: div1-1366-004-teach1, -006-we1, -018-practice, -025-check, -027-check; div2-1366-010-we2; pat1-1366-010-we2, -021-practice; times3-1366-006-we1, -010-we2; times5-1366-008-teach2, -014-practice; time3-1366-005-we1, -030-check; unit3-1366-009-we2, -014-we3; at 390: div4-390-009-we2, sq1-390-010-we2, time3-390-005-we1. I confirmed each paired game level exists with the lesson's skill code (sky-bridges bank.js: D0, D1, D9, MQ, MT, PT, M-levels; cable-car bank.js: T1-T3 lesson g3-math/time3, U1-U2 lesson g3-math/unit3) but did not play the games, so 'pair' is from the bank data, not from play. Shared praise lines, toasts, coin animation and the baker guide were not scored.",
-  "common": [
-    "No wrong answer key found in any of the 13 lessons over the full generator ranges.",
-    "Rule question for the coordinator (not scored down): TEACH-PRACTICE-DEEPEN 1b says a lesson with a game has no 'What went wrong?' screen, yet every one of the 13 checks has one 'oops' pick (e.g. time3-1366-030-check). It is one item inside the check of 6, not a separate screen, and STANDARD.md asks that misconceptions be taught on purpose. Decide once for the unit; if 1b wins, replace each oops with a plain item of the same mistake (e.g. a tray act with the wrong number shown).",
-    "Engine (pv.js), not the lessons: during the check the progress bar and label read 'ON YOUR OWN' and 'On your own · n of 6' (div1-1366-025-check, time3-1366-030-check); a boy cannot tell the check from the try.",
-    "Engine (pv.js tset): at 390 the clock buttons wrap so '+ 5 min' and '+ 1 min' sit alone under their labels (time3-390-005-we1).",
-    "Shared tray (tray3.js): the rolls are very small on the tray, and tiny at 390 in the 'col' split (sq1-390-010-we2). The 'plates' in share items are dashed boxes, not plates; the kit L45-BAKE (sheet, roll, box) is still awaited (tray3.js header).",
-    "Shared tray (tray3.js): in the first item of several practice levels (tags on) the last row badge shows the product, so in times mode the answer can be read off the picture (times1 level 1 both items, times3 first 9s, times4 first turn-around, times5 first bags, sq1 first square). It is a planned first-try scaffold and never in the check, but it softens 'every tap thinks'.",
-    "Unit sameness: 11 of the 13 lessons (times1-5, div1-4, sq1, pat1) run on the same bakery tray with 'tap the pile, then type how many'. Each lesson adds a real new move (share, split, take a row away, bags of 10, start at 90, build a day), so each still meets the bar alone, but back to back they feel alike; the game half has to carry the variety.",
-    "Coin animation overlapped the Check button in pat1-1366-010-we2 (shared stage)."
-  ],
-  "lessons": {
-    "g3-math/div1": {
-      "1 skill stated": 5, "2 builds on": 4, "3 proven order": 5, "4 every tap thinks": 4, "5 words a weak reader gets": 2, "6 How to do it": 4, "7 right answers": 5, "8 pictures": 4, "9 frum/warm/kosher": 5,
-      "feel": 4, "pair": { "score": 4, "why": "Sky Bridges D0 'Share or make groups' (MATH.OPS.L04.07), groups of 2-6 up to 8, matches the lesson's share and rows of the same range." },
-      "words": 1, "lowest score": 1, "wrongAnswers": 0,
-      "why": "Two real ways on the tray (deal one to each plate; rows until n) with a clear Watch me and Together each (div1-1366-004-teach1, -006-we1, -018-practice). The story item reads 'Dovid gives 10 rolls to 2 friends.' (div1-1366-027-check): it never says the same to each and never asks a question, and the screen then says 'Tap a plate', so friends and plates do not match; a fair share is the whole point of the lesson.",
-      "mustFix": [
-        "v2/app/g3-math/div1.js line 21-22 (I.story say): say what is true and what to find, e.g. nm + ' shares ' + n + ' rolls with ' + k + ' friends, the same for each. Give each friend a plate.' or simply n + ' rolls, ' + k + ' plates, the same on each.'",
-        "Optional: oops (line 24) avoids notShown only through its own filter; 12 ÷ 3 / 12 ÷ 4 (the Watch me facts) can come up in the check."
-      ],
-      "pass": false
+ "reviewer": "fresh subagent, seat REV-M3",
+ "date": "2026-12-22",
+ "build": "47e69f8c2",
+ "batch": "M3-VERIFY-L23-VER",
+ "method": "I read each of the 13 lesson files in full (v2/app/g3-math/<id>.js) and the two shared world files they act through (tray3.js: T3.tray, T3.act, T3.share, T3.demo, T3.pat; u3.js: U3.down, U3.up), plus TEACH-PRACTICE-DEEPEN 1b, STANDARD.md and the CLAUDE.md teaching standard. I worked every generator by hand over its whole range: the number ranges and exclusions (kq, cOf, hard, kt, qOf, aOf, ad, tm1, kOf), every answer key (pad n, pick right index, act goal/total, share q, pattern want, clock h:m), every 'What went wrong?' option (each distractor checked so it can never also be true, e.g. div4 10-q never equals q-1, time3 'counted from h:00' never equals 100+m2-m1, sq1 a*a+1 never equals 2a), every Together and Watch me line against its numbers, and the why lines. I checked tray limits (10 rows, 9 in the 'col' split, 3-digit pad) against the largest generated item. I looked at these robot screenshots: div1-1366-004-teach1, -006-we1, -018-practice, -025-check, -027-check; div2-1366-010-we2; pat1-1366-010-we2, -021-practice; times3-1366-006-we1, -010-we2; times5-1366-008-teach2, -014-practice; time3-1366-005-we1, -030-check; unit3-1366-009-we2, -014-we3; at 390: div4-390-009-we2, sq1-390-010-we2, time3-390-005-we1. I confirmed each paired game level exists with the lesson's skill code (sky-bridges bank.js: D0, D1, D9, MQ, MT, PT, M-levels; cable-car bank.js: T1-T3 lesson g3-math/time3, U1-U2 lesson g3-math/unit3) but did not play the games, so 'pair' is from the bank data, not from play. Shared praise lines, toasts, coin animation and the baker guide were not scored.",
+ "common": [
+  "No wrong answer key found in any of the 13 lessons over the full generator ranges.",
+  "Rule question for the coordinator (not scored down): TEACH-PRACTICE-DEEPEN 1b says a lesson with a game has no 'What went wrong?' screen, yet every one of the 13 checks has one 'oops' pick (e.g. time3-1366-030-check). It is one item inside the check of 6, not a separate screen, and STANDARD.md asks that misconceptions be taught on purpose. Decide once for the unit; if 1b wins, replace each oops with a plain item of the same mistake (e.g. a tray act with the wrong number shown).",
+  "Engine (pv.js), not the lessons: during the check the progress bar and label read 'ON YOUR OWN' and 'On your own · n of 6' (div1-1366-025-check, time3-1366-030-check); a boy cannot tell the check from the try.",
+  "Engine (pv.js tset): at 390 the clock buttons wrap so '+ 5 min' and '+ 1 min' sit alone under their labels (time3-390-005-we1).",
+  "Shared tray (tray3.js): the rolls are very small on the tray, and tiny at 390 in the 'col' split (sq1-390-010-we2). The 'plates' in share items are dashed boxes, not plates; the kit L45-BAKE (sheet, roll, box) is still awaited (tray3.js header).",
+  "Shared tray (tray3.js): in the first item of several practice levels (tags on) the last row badge shows the product, so in times mode the answer can be read off the picture (times1 level 1 both items, times3 first 9s, times4 first turn-around, times5 first bags, sq1 first square). It is a planned first-try scaffold and never in the check, but it softens 'every tap thinks'.",
+  "Unit sameness: 11 of the 13 lessons (times1-5, div1-4, sq1, pat1) run on the same bakery tray with 'tap the pile, then type how many'. Each lesson adds a real new move (share, split, take a row away, bags of 10, start at 90, build a day), so each still meets the bar alone, but back to back they feel alike; the game half has to carry the variety.",
+  "Coin animation overlapped the Check button in pat1-1366-010-we2 (shared stage)."
+ ],
+ "lessons": {
+  "g3-math/div1": {
+   "scores": {
+    "1 skill stated": 5,
+    "2 builds on": 4,
+    "3 proven order": 5,
+    "4 every tap thinks": 4,
+    "5 words a weak reader gets": 2,
+    "6 How to do it": 4,
+    "7 right answers": 5,
+    "8 pictures": 4,
+    "9 frum/warm/kosher": 5,
+    "feel": 4,
+    "pair": {
+     "score": 4,
+     "why": "Sky Bridges D0 'Share or make groups' (MATH.OPS.L04.07), groups of 2-6 up to 8, matches the lesson's share and rows of the same range."
     },
-    "g3-math/div2": {
-      "1 skill stated": 5, "2 builds on": 4, "3 proven order": 5, "4 every tap thinks": 4, "5 words a weak reader gets": 4, "6 How to do it": 4, "7 right answers": 5, "8 pictures": 4, "9 frum/warm/kosher": 5,
-      "feel": 4, "pair": { "score": 4, "why": "Sky Bridges DIV level (MATH.OPS.L04.02) asks the same divide facts to 10 × 10." },
-      "words": 4, "lowest score": 4, "wrongAnswers": 0,
-      "why": "The times line under the tray ('6 × 4 = 24.', 'Not 24 yet.') makes the times question backwards visible as he puts each row (div2-1366-010-we2). Count up, then the times question, each with Watch me and Together; check has the bare '? × q = n' pad.",
-      "mustFix": [],
-      "pass": true
+    "words": 1
+   },
+   "lowest score": 1,
+   "wrongAnswers": 0,
+   "why": "Two real ways on the tray (deal one to each plate; rows until n) with a clear Watch me and Together each (div1-1366-004-teach1, -006-we1, -018-practice). The story item reads 'Dovid gives 10 rolls to 2 friends.' (div1-1366-027-check): it never says the same to each and never asks a question, and the screen then says 'Tap a plate', so friends and plates do not match; a fair share is the whole point of the lesson.",
+   "mustFix": [
+    "v2/app/g3-math/div1.js line 21-22 (I.story say): say what is true and what to find, e.g. nm + ' shares ' + n + ' rolls with ' + k + ' friends, the same for each. Give each friend a plate.' or simply n + ' rolls, ' + k + ' plates, the same on each.'",
+    "Optional: oops (line 24) avoids notShown only through its own filter; 12 ÷ 3 / 12 ÷ 4 (the Watch me facts) can come up in the check."
+   ],
+   "pass": false
+  },
+  "g3-math/div2": {
+   "scores": {
+    "1 skill stated": 5,
+    "2 builds on": 4,
+    "3 proven order": 5,
+    "4 every tap thinks": 4,
+    "5 words a weak reader gets": 4,
+    "6 How to do it": 4,
+    "7 right answers": 5,
+    "8 pictures": 4,
+    "9 frum/warm/kosher": 5,
+    "feel": 4,
+    "pair": {
+     "score": 4,
+     "why": "Sky Bridges DIV level (MATH.OPS.L04.02) asks the same divide facts to 10 × 10."
     },
-    "g3-math/pat1": {
-      "1 skill stated": 5, "2 builds on": 4, "3 proven order": 5, "4 every tap thinks": 4, "5 words a weak reader gets": 3, "6 How to do it": 4, "7 right answers": 5, "8 pictures": 4, "9 frum/warm/kosher": 5,
-      "feel": 4, "pair": { "score": 4, "why": "Sky Bridges PT 'Find the rule' (MATH.OPS.L04.10)." },
-      "words": 3, "lowest score": 3, "wrongAnswers": 0,
-      "why": "He builds day 4 from a copy of day 3 with +1 rolls and +10 bags, and the row badge shows '16 + 16 = 32' (pat1-1366-010-we2): the picture is the rule. The level named 'The missing day' gives a 'What is the rule?' pick as its second item (pat1-1366-021-practice), and that pick is plain multiple choice in the practice.",
-      "mustFix": [
-        "v2/app/g3-math/pat1.js line 45: the level name 'The missing day' does not fit its second item (I.rule); rename (e.g. 'Find the rule') or make both items I.miss.",
-        "Consider making I.rule (line 29) an act (build day 5 by the rule) instead of a 3-way pick, so the practice has no plain multiple choice."
-      ],
-      "pass": true
+    "words": 4
+   },
+   "lowest score": 4,
+   "wrongAnswers": 0,
+   "why": "The times line under the tray ('6 × 4 = 24.', 'Not 24 yet.') makes the times question backwards visible as he puts each row (div2-1366-010-we2). Count up, then the times question, each with Watch me and Together; check has the bare '? × q = n' pad.",
+   "mustFix": [],
+   "pass": true
+  },
+  "g3-math/pat1": {
+   "scores": {
+    "1 skill stated": 5,
+    "2 builds on": 4,
+    "3 proven order": 5,
+    "4 every tap thinks": 4,
+    "5 words a weak reader gets": 3,
+    "6 How to do it": 4,
+    "7 right answers": 5,
+    "8 pictures": 4,
+    "9 frum/warm/kosher": 5,
+    "feel": 4,
+    "pair": {
+     "score": 4,
+     "why": "Sky Bridges PT 'Find the rule' (MATH.OPS.L04.10)."
     },
-    "g3-math/times1": {
-      "1 skill stated": 5, "2 builds on": 4, "3 proven order": 5, "4 every tap thinks": 3, "5 words a weak reader gets": 4, "6 How to do it": 4, "7 right answers": 5, "8 pictures": 4, "9 frum/warm/kosher": 5,
-      "feel": 4, "pair": { "score": 4, "why": "Sky Bridges EASY level (MATH.OPS.L04.04) is times 0, 1, 2, 5, 10." },
-      "words": 4, "lowest score": 3, "wrongAnswers": 0,
-      "why": "Three ways (10s and 5s, doubles, 1 and 0), each Watch me then Together, and 0 × 9 is shown as no rows at all, which teaches the check's mistake honestly. Both items of level 1 have the row badges on, so the last badge is the answer he types.",
-      "mustFix": [
-        "v2/app/g3-math/times1.js line 37 (LEVELS[0]): turn the tags off on the second item (I.five() not I.five(true)) so at least one item of the level needs counting by 5s."
-      ],
-      "pass": true
+    "words": 3
+   },
+   "lowest score": 3,
+   "wrongAnswers": 0,
+   "why": "He builds day 4 from a copy of day 3 with +1 rolls and +10 bags, and the row badge shows '16 + 16 = 32' (pat1-1366-010-we2): the picture is the rule. The level named 'The missing day' gives a 'What is the rule?' pick as its second item (pat1-1366-021-practice), and that pick is plain multiple choice in the practice.",
+   "mustFix": [
+    "v2/app/g3-math/pat1.js line 45: the level name 'The missing day' does not fit its second item (I.rule); rename (e.g. 'Find the rule') or make both items I.miss.",
+    "Consider making I.rule (line 29) an act (build day 5 by the rule) instead of a 3-way pick, so the practice has no plain multiple choice."
+   ],
+   "pass": true
+  },
+  "g3-math/times1": {
+   "scores": {
+    "1 skill stated": 5,
+    "2 builds on": 4,
+    "3 proven order": 5,
+    "4 every tap thinks": 3,
+    "5 words a weak reader gets": 4,
+    "6 How to do it": 4,
+    "7 right answers": 5,
+    "8 pictures": 4,
+    "9 frum/warm/kosher": 5,
+    "feel": 4,
+    "pair": {
+     "score": 4,
+     "why": "Sky Bridges EASY level (MATH.OPS.L04.04) is times 0, 1, 2, 5, 10."
     },
-    "g3-math/times2": {
-      "1 skill stated": 5, "2 builds on": 5, "3 proven order": 5, "4 every tap thinks": 4, "5 words a weak reader gets": 3, "6 How to do it": 4, "7 right answers": 5, "8 pictures": 4, "9 frum/warm/kosher": 5,
-      "feel": 4, "pair": { "score": 4, "why": "Sky Bridges M4-M6 (MATH.OPS.L04.05) times 3, 4, 6." },
-      "words": 3, "lowest score": 3, "wrongAnswers": 0,
-      "why": "The tray splits into a left part he knows (a double) and the rest, and he writes the left part before the whole, which is exactly the method. The story item picks 3, 4 or 6 at random, so the level called 'Times 4' can show 6 × 7.",
-      "mustFix": [
-        "v2/app/g3-math/times2.js line 28 (I.story) and LEVELS lines 37-38: pass the level's number to story (story(4), story(6)) so a level's name matches its items."
-      ],
-      "pass": true
+    "words": 4
+   },
+   "lowest score": 3,
+   "wrongAnswers": 0,
+   "why": "Three ways (10s and 5s, doubles, 1 and 0), each Watch me then Together, and 0 × 9 is shown as no rows at all, which teaches the check's mistake honestly. Both items of level 1 have the row badges on, so the last badge is the answer he types.",
+   "mustFix": [
+    "v2/app/g3-math/times1.js line 37 (LEVELS[0]): turn the tags off on the second item (I.five() not I.five(true)) so at least one item of the level needs counting by 5s."
+   ],
+   "pass": true
+  },
+  "g3-math/times2": {
+   "scores": {
+    "1 skill stated": 5,
+    "2 builds on": 5,
+    "3 proven order": 5,
+    "4 every tap thinks": 4,
+    "5 words a weak reader gets": 3,
+    "6 How to do it": 4,
+    "7 right answers": 5,
+    "8 pictures": 4,
+    "9 frum/warm/kosher": 5,
+    "feel": 4,
+    "pair": {
+     "score": 4,
+     "why": "Sky Bridges M4-M6 (MATH.OPS.L04.05) times 3, 4, 6."
     },
-    "g3-math/times3": {
-      "1 skill stated": 5, "2 builds on": 5, "3 proven order": 5, "4 every tap thinks": 4, "5 words a weak reader gets": 3, "6 How to do it": 4, "7 right answers": 5, "8 pictures": 4, "9 frum/warm/kosher": 5,
-      "feel": 4, "pair": { "score": 4, "why": "Sky Bridges HARD level (MATH.OPS.L04.06) times 7, 8, 9." },
-      "words": 3, "lowest score": 3, "wrongAnswers": 0,
-      "why": "9s as 10 rows less one row is done with his own hands: he writes 10 rows, then taps a row away (times3-1366-006-we1); 8s as 4 and the same 4 (times3-1366-010-we2). The level named 'Times 8' can give a 7s story.",
-      "mustFix": [
-        "v2/app/g3-math/times3.js line 27 (I.story) and LEVELS lines 36-37: story(8) in 'Times 8', story(7) in 'Times 7'."
-      ],
-      "pass": true
+    "words": 3
+   },
+   "lowest score": 3,
+   "wrongAnswers": 0,
+   "why": "The tray splits into a left part he knows (a double) and the rest, and he writes the left part before the whole, which is exactly the method. The story item picks 3, 4 or 6 at random, so the level called 'Times 4' can show 6 × 7.",
+   "mustFix": [
+    "v2/app/g3-math/times2.js line 28 (I.story) and LEVELS lines 37-38: pass the level's number to story (story(4), story(6)) so a level's name matches its items."
+   ],
+   "pass": true
+  },
+  "g3-math/times3": {
+   "scores": {
+    "1 skill stated": 5,
+    "2 builds on": 5,
+    "3 proven order": 5,
+    "4 every tap thinks": 4,
+    "5 words a weak reader gets": 3,
+    "6 How to do it": 4,
+    "7 right answers": 5,
+    "8 pictures": 4,
+    "9 frum/warm/kosher": 5,
+    "feel": 4,
+    "pair": {
+     "score": 4,
+     "why": "Sky Bridges HARD level (MATH.OPS.L04.06) times 7, 8, 9."
     },
-    "g3-math/times4": {
-      "1 skill stated": 5, "2 builds on": 5, "3 proven order": 5, "4 every tap thinks": 4, "5 words a weak reader gets": 4, "6 How to do it": 4, "7 right answers": 5, "8 pictures": 4, "9 frum/warm/kosher": 5,
-      "feel": 4, "pair": { "score": 4, "why": "Sky Bridges ALL level (MATH.OPS.L04.01) every fact to 10 × 10." },
-      "words": 4, "lowest score": 4, "wrongAnswers": 0,
-      "why": "Break it apart at 5 rows and turn it around are both done on the tray, and 'Turn it around' is taught with its picture (2 rows of 9) before it is used. The oops (added 2, not 2 rows of 6) is the real error of the break-apart way.",
-      "mustFix": [],
-      "pass": true
+    "words": 3
+   },
+   "lowest score": 3,
+   "wrongAnswers": 0,
+   "why": "9s as 10 rows less one row is done with his own hands: he writes 10 rows, then taps a row away (times3-1366-006-we1); 8s as 4 and the same 4 (times3-1366-010-we2). The level named 'Times 8' can give a 7s story.",
+   "mustFix": [
+    "v2/app/g3-math/times3.js line 27 (I.story) and LEVELS lines 36-37: story(8) in 'Times 8', story(7) in 'Times 7'."
+   ],
+   "pass": true
+  },
+  "g3-math/times4": {
+   "scores": {
+    "1 skill stated": 5,
+    "2 builds on": 5,
+    "3 proven order": 5,
+    "4 every tap thinks": 4,
+    "5 words a weak reader gets": 4,
+    "6 How to do it": 4,
+    "7 right answers": 5,
+    "8 pictures": 4,
+    "9 frum/warm/kosher": 5,
+    "feel": 4,
+    "pair": {
+     "score": 4,
+     "why": "Sky Bridges ALL level (MATH.OPS.L04.01) every fact to 10 × 10."
     },
-    "g3-math/times5": {
-      "1 skill stated": 5, "2 builds on": 4, "3 proven order": 5, "4 every tap thinks": 4, "5 words a weak reader gets": 3, "6 How to do it": 4, "7 right answers": 5, "8 pictures": 4, "9 frum/warm/kosher": 5,
-      "feel": 4, "pair": { "score": 4, "why": "Sky Bridges MT (MATH.OPS.L04.08) times tens." },
-      "words": 3, "lowest score": 3, "wrongAnswers": 0,
-      "why": "Bags of 10 on the tray make 7 × 60 into 42 bags, then 420 rolls (times5-1366-014-practice, -008-teach2), a meaningful model of the small fact then the tens. The third level is named 'Orders', a word the lesson never explains to him.",
-      "mustFix": [
-        "v2/app/g3-math/times5.js line 30: rename the level 'Orders' to a plain name (e.g. 'Stories' or 'Bags for Shabbos')."
-      ],
-      "pass": true
+    "words": 4
+   },
+   "lowest score": 4,
+   "wrongAnswers": 0,
+   "why": "Break it apart at 5 rows and turn it around are both done on the tray, and 'Turn it around' is taught with its picture (2 rows of 9) before it is used. The oops (added 2, not 2 rows of 6) is the real error of the break-apart way.",
+   "mustFix": [],
+   "pass": true
+  },
+  "g3-math/times5": {
+   "scores": {
+    "1 skill stated": 5,
+    "2 builds on": 4,
+    "3 proven order": 5,
+    "4 every tap thinks": 4,
+    "5 words a weak reader gets": 3,
+    "6 How to do it": 4,
+    "7 right answers": 5,
+    "8 pictures": 4,
+    "9 frum/warm/kosher": 5,
+    "feel": 4,
+    "pair": {
+     "score": 4,
+     "why": "Sky Bridges MT (MATH.OPS.L04.08) times tens."
     },
-    "g3-math/sq1": {
-      "1 skill stated": 5, "2 builds on": 5, "3 proven order": 5, "4 every tap thinks": 4, "5 words a weak reader gets": 4, "6 How to do it": 4, "7 right answers": 5, "8 pictures": 3, "9 frum/warm/kosher": 5,
-      "feel": 4, "pair": { "score": 4, "why": "Sky Bridges MQ 'Square facts' (MATH.OPS.L04.11)." },
-      "words": 4, "lowest score": 3, "wrongAnswers": 0,
-      "why": "A square tray, then the square plus one more row (he writes 7 × 7 first, then puts one row: sq1-390-010-we2), a real link from 6 × 6 to 7 × 6. In the 'col' layout the rolls are tiny, very small at 390.",
-      "mustFix": [
-        "v2/app/g3-math/tray3.js 't3-sm' rows (shared with sq1): the rolls at 390 are hard to see; make the col rows taller or the tray wider on phones."
-      ],
-      "pass": true
+    "words": 3
+   },
+   "lowest score": 3,
+   "wrongAnswers": 0,
+   "why": "Bags of 10 on the tray make 7 × 60 into 42 bags, then 420 rolls (times5-1366-014-practice, -008-teach2), a meaningful model of the small fact then the tens. The third level is named 'Orders', a word the lesson never explains to him.",
+   "mustFix": [
+    "v2/app/g3-math/times5.js line 30: rename the level 'Orders' to a plain name (e.g. 'Stories' or 'Bags for Shabbos')."
+   ],
+   "pass": true
+  },
+  "g3-math/sq1": {
+   "scores": {
+    "1 skill stated": 5,
+    "2 builds on": 5,
+    "3 proven order": 5,
+    "4 every tap thinks": 4,
+    "5 words a weak reader gets": 4,
+    "6 How to do it": 4,
+    "7 right answers": 5,
+    "8 pictures": 3,
+    "9 frum/warm/kosher": 5,
+    "feel": 4,
+    "pair": {
+     "score": 4,
+     "why": "Sky Bridges MQ 'Square facts' (MATH.OPS.L04.11)."
     },
-    "g3-math/div3": {
-      "1 skill stated": 5, "2 builds on": 4, "3 proven order": 5, "4 every tap thinks": 4, "5 words a weak reader gets": 4, "6 How to do it": 4, "7 right answers": 5, "8 pictures": 4, "9 frum/warm/kosher": 5,
-      "feel": 4, "pair": { "score": 4, "why": "Sky Bridges D1 'Divide by 1, 2, 5 and 10' (MATH.OPS.L04.12)." },
-      "words": 4, "lowest score": 4, "wrongAnswers": 0,
-      "why": "Rows of 10 and 5, then sharing on 2 plates and on 1 plate, on the same tray as div1; it works and every answer is right, but it is the closest to repeating div1. The header promises a 'tap every true fact' item 'once in practice and once in the check' (I.fam), but fam is not used anywhere, and it assigns good and bad without var.",
-      "mustFix": [
-        "v2/app/g3-math/div3.js line 26 (I.fam) and header lines 8-9: either put fam into a level and the check as the header says (declare good and bad with var), or delete fam and the header claim."
-      ],
-      "pass": true
+    "words": 4
+   },
+   "lowest score": 3,
+   "wrongAnswers": 0,
+   "why": "A square tray, then the square plus one more row (he writes 7 × 7 first, then puts one row: sq1-390-010-we2), a real link from 6 × 6 to 7 × 6. In the 'col' layout the rolls are tiny, very small at 390.",
+   "mustFix": [
+    "v2/app/g3-math/tray3.js 't3-sm' rows (shared with sq1): the rolls at 390 are hard to see; make the col rows taller or the tray wider on phones."
+   ],
+   "pass": true
+  },
+  "g3-math/div3": {
+   "scores": {
+    "1 skill stated": 5,
+    "2 builds on": 4,
+    "3 proven order": 5,
+    "4 every tap thinks": 4,
+    "5 words a weak reader gets": 4,
+    "6 How to do it": 4,
+    "7 right answers": 5,
+    "8 pictures": 4,
+    "9 frum/warm/kosher": 5,
+    "feel": 4,
+    "pair": {
+     "score": 4,
+     "why": "Sky Bridges D1 'Divide by 1, 2, 5 and 10' (MATH.OPS.L04.12)."
     },
-    "g3-math/div4": {
-      "1 skill stated": 5, "2 builds on": 5, "3 proven order": 5, "4 every tap thinks": 4, "5 words a weak reader gets": 2, "6 How to do it": 3, "7 right answers": 5, "8 pictures": 4, "9 frum/warm/kosher": 5,
-      "feel": 4, "pair": { "score": 4, "why": "Sky Bridges D9 'Divide by 9' (MATH.OPS.L04.13)." },
-      "words": 1, "lowest score": 1, "wrongAnswers": 0,
-      "why": "Count up by 9s and start at 90 and take rows away (div4-390-009-we2) are two real ways on the tray, and the oops (the tens digit is one row short) is a true Grade 3 mistake. The third level is named 'Bags of 9', but there are no bags in this lesson (in times5 a bag means 10), so the name says something false. When q is 9 the why line reads 'Take away 1 rows of 9'.",
-      "mustFix": [
-        "v2/app/g3-math/div4.js line 32: rename the level 'Bags of 9' (e.g. 'Stories' or 'Rows of 9').",
-        "v2/app/g3-math/div4.js line 17 (down why): singular when 10 - q is 1 ('Take away 1 row of 9').",
-        "Optional: the story say (line 21) 'Tzvi Hirsch has 54 rolls. 9 in a row.' has no ask; add 'How many rows?'"
-      ],
-      "pass": false
+    "words": 4
+   },
+   "lowest score": 4,
+   "wrongAnswers": 0,
+   "why": "Rows of 10 and 5, then sharing on 2 plates and on 1 plate, on the same tray as div1; it works and every answer is right, but it is the closest to repeating div1. The header promises a 'tap every true fact' item 'once in practice and once in the check' (I.fam), but fam is not used anywhere, and it assigns good and bad without var.",
+   "mustFix": [
+    "v2/app/g3-math/div3.js line 26 (I.fam) and header lines 8-9: either put fam into a level and the check as the header says (declare good and bad with var), or delete fam and the header claim."
+   ],
+   "pass": true
+  },
+  "g3-math/div4": {
+   "scores": {
+    "1 skill stated": 5,
+    "2 builds on": 5,
+    "3 proven order": 5,
+    "4 every tap thinks": 4,
+    "5 words a weak reader gets": 2,
+    "6 How to do it": 3,
+    "7 right answers": 5,
+    "8 pictures": 4,
+    "9 frum/warm/kosher": 5,
+    "feel": 4,
+    "pair": {
+     "score": 4,
+     "why": "Sky Bridges D9 'Divide by 9' (MATH.OPS.L04.13)."
     },
-    "g3-math/time3": {
-      "1 skill stated": 5, "2 builds on": 4, "3 proven order": 5, "4 every tap thinks": 4, "5 words a weak reader gets": 2, "6 How to do it": 4, "7 right answers": 5, "8 pictures": 3, "9 frum/warm/kosher": 5,
-      "feel": 4, "pair": { "score": 4, "why": "Cable Car T1-T3 (MATH.MEAS.L04.07, lesson g3-math/time3): to the minute, minutes later, how long, the lesson's three ways." },
-      "words": 1, "lowest score": 1, "wrongAnswers": 0,
-      "why": "He sets the hands with 5-minute and 1-minute steps (time3-1366-005-we1), hops to the hour and then the rest, and the oops '1115 − 1050' is exactly the Grade 3 error (time3-1366-030-check). The tower clock picture is still: all the math is on a clock drawn beside it, so the scene does not grow. In the teach-again path, a hint reads e.g. '14 to 4:00. Then 12 more.', which in clock words means 3:46, not '14 minutes'.",
-      "mustFix": [
-        "v2/app/g3-math/time3.js line 98 (reteach hint): add the word minutes: (60 - m) + ' minutes to ' + T(nx(h), 0) + '. Then ' + e[1] + ' more minutes.'",
-        "Pictures: put the clock he sets on the tower clock in the scene (or let the scene's gears/grower track his clock), so the picture is the math (1b)."
-      ],
-      "pass": false
+    "words": 1
+   },
+   "lowest score": 1,
+   "wrongAnswers": 0,
+   "why": "Count up by 9s and start at 90 and take rows away (div4-390-009-we2) are two real ways on the tray, and the oops (the tens digit is one row short) is a true Grade 3 mistake. The third level is named 'Bags of 9', but there are no bags in this lesson (in times5 a bag means 10), so the name says something false. When q is 9 the why line reads 'Take away 1 rows of 9'.",
+   "mustFix": [
+    "v2/app/g3-math/div4.js line 32: rename the level 'Bags of 9' (e.g. 'Stories' or 'Rows of 9').",
+    "v2/app/g3-math/div4.js line 17 (down why): singular when 10 - q is 1 ('Take away 1 row of 9').",
+    "Optional: the story say (line 21) 'Tzvi Hirsch has 54 rolls. 9 in a row.' has no ask; add 'How many rows?'"
+   ],
+   "pass": false
+  },
+  "g3-math/time3": {
+   "scores": {
+    "1 skill stated": 5,
+    "2 builds on": 4,
+    "3 proven order": 5,
+    "4 every tap thinks": 4,
+    "5 words a weak reader gets": 2,
+    "6 How to do it": 4,
+    "7 right answers": 5,
+    "8 pictures": 3,
+    "9 frum/warm/kosher": 5,
+    "feel": 4,
+    "pair": {
+     "score": 4,
+     "why": "Cable Car T1-T3 (MATH.MEAS.L04.07, lesson g3-math/time3): to the minute, minutes later, how long, the lesson's three ways."
     },
-    "g3-math/unit3": {
-      "1 skill stated": 5, "2 builds on": 4, "3 proven order": 5, "4 every tap thinks": 3, "5 words a weak reader gets": 3, "6 How to do it": 4, "7 right answers": 5, "8 pictures": 4, "9 frum/warm/kosher": 5,
-      "feel": 4, "pair": { "score": 4, "why": "Cable Car U1-U2 (MATH.MEAS.L05.01, lesson g3-math/unit3): big to small, small to big and compare." },
-      "words": 3, "lowest score": 3, "wrongAnswers": 0,
-      "why": "Opening each gallon bar to see 4 quarts and laying yard bars until 15 feet (unit3-1366-009-we2) are real models of times and divide. The compare item says 'Change the big units first' but the bars are already opened for him and he only taps one of three symbol boxes (unit3-1366-014-we3), a plain multiple choice in the practice. Oops option 'He did 3 × 12 inches.' reads oddly.",
-      "mustFix": [
-        "v2/app/g3-math/unit3.js line 27 (I.cmp): open the bars himself first (keepDraw with open 0 and tap to open, as in U3.down), then pick the sign; or say 'The big units are open. Compare.'",
-        "v2/app/g3-math/unit3.js line 35 (oops opts): 'He did 3 × 12.' and 'He did 3 + 12.' (drop the stray 'inches')."
-      ],
-      "pass": true
-    }
+    "words": 1
+   },
+   "lowest score": 1,
+   "wrongAnswers": 0,
+   "why": "He sets the hands with 5-minute and 1-minute steps (time3-1366-005-we1), hops to the hour and then the rest, and the oops '1115 − 1050' is exactly the Grade 3 error (time3-1366-030-check). The tower clock picture is still: all the math is on a clock drawn beside it, so the scene does not grow. In the teach-again path, a hint reads e.g. '14 to 4:00. Then 12 more.', which in clock words means 3:46, not '14 minutes'.",
+   "mustFix": [
+    "v2/app/g3-math/time3.js line 98 (reteach hint): add the word minutes: (60 - m) + ' minutes to ' + T(nx(h), 0) + '. Then ' + e[1] + ' more minutes.'",
+    "Pictures: put the clock he sets on the tower clock in the scene (or let the scene's gears/grower track his clock), so the picture is the math (1b)."
+   ],
+   "pass": false
+  },
+  "g3-math/unit3": {
+   "scores": {
+    "1 skill stated": 5,
+    "2 builds on": 4,
+    "3 proven order": 5,
+    "4 every tap thinks": 3,
+    "5 words a weak reader gets": 3,
+    "6 How to do it": 4,
+    "7 right answers": 5,
+    "8 pictures": 4,
+    "9 frum/warm/kosher": 5,
+    "feel": 4,
+    "pair": {
+     "score": 4,
+     "why": "Cable Car U1-U2 (MATH.MEAS.L05.01, lesson g3-math/unit3): big to small, small to big and compare."
+    },
+    "words": 3
+   },
+   "lowest score": 3,
+   "wrongAnswers": 0,
+   "why": "Opening each gallon bar to see 4 quarts and laying yard bars until 15 feet (unit3-1366-009-we2) are real models of times and divide. The compare item says 'Change the big units first' but the bars are already opened for him and he only taps one of three symbol boxes (unit3-1366-014-we3), a plain multiple choice in the practice. Oops option 'He did 3 × 12 inches.' reads oddly.",
+   "mustFix": [
+    "v2/app/g3-math/unit3.js line 27 (I.cmp): open the bars himself first (keepDraw with open 0 and tap to open, as in U3.down), then pick the sign; or say 'The big units are open. Compare.'",
+    "v2/app/g3-math/unit3.js line 35 (oops opts): 'He did 3 × 12.' and 'He did 3 + 12.' (drop the stray 'inches')."
+   ],
+   "pass": true
   }
+ }
 }
