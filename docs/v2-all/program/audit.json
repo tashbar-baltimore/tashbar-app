@@ -11959,12 +11959,11 @@
  },
  "k-read/r1": {
   "exceptions": [],
-  "fails": [
-   "AIM FOR teach (I do): 1 teaching screens (aim 2+)"
-  ],
+  "fails": [],
   "meets": [
    "a hook",
    "review of an earlier lesson",
+   "teach (I do)",
    "together (we do)",
    "practice ladder",
    "check, no hints, new set on a fail",
@@ -11973,17 +11972,16 @@
    "a picture on every screen",
    "independent review, no score below 3"
   ],
-  "ok": false,
+  "ok": true,
   "src": "11783a846e"
  },
  "k-read/r10": {
   "exceptions": [],
-  "fails": [
-   "AIM FOR teach (I do): 1 teaching screens (aim 2+)"
-  ],
+  "fails": [],
   "meets": [
    "a hook",
    "review of an earlier lesson",
+   "teach (I do)",
    "together (we do)",
    "practice ladder",
    "check, no hints, new set on a fail",
@@ -11992,8 +11990,8 @@
    "a picture on every screen",
    "independent review, no score below 3"
   ],
-  "ok": false,
-  "src": "17bf8364d4"
+  "ok": true,
+  "src": "7df72d501d"
  },
  "k-read/r11": {
   "exceptions": [
