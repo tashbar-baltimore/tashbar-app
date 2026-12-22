@@ -1,23 +1,10 @@
 [
  {
-  "id": "MK-FIX",
-  "sn": "Math",
-  "g": "K",
-  "m": "FIX",
-  "n": 1,
-  "ids": [
-   "g0-math/kreview"
-  ],
-  "owner": "L-K1 session_01XZmJ1f9wT8uuWy1pRr3bZT",
-  "rev": "L-23 (fresh reviewer agent)",
-  "due": "2026-12-25"
- },
- {
   "id": "MK-VERIFY",
   "sn": "Math",
   "g": "K",
   "m": "VERIFY (look)",
-  "n": 20,
+  "n": 21,
   "ids": [
    "g0-math/look5",
    "g0-math/count10",
@@ -27,6 +14,7 @@
    "g0-math/more10",
    "g0-math/parts5",
    "g0-math/sort",
+   "g0-math/kreview",
    "g0-math/teen",
    "g0-math/next",
    "g0-math/more",
@@ -1057,14 +1045,9 @@
   "sn": "Reading comprehension",
   "g": "5",
   "m": "VERIFY (look)",
-  "n": 13,
+  "n": 8,
   "ids": [
    "reading/r5-2",
-   "reading/r5-3",
-   "reading/r5-4",
-   "reading/r5-5",
-   "reading/r5-6",
-   "reading/r5-7",
    "reading/t0004",
    "reading/t0012",
    "reading/t0019",
@@ -1094,24 +1077,6 @@
   ],
   "owner": "WS1-CONNEC",
   "rev": "WS4",
-  "due": "2026-12-27"
- },
- {
-  "id": "RD6-VERIFY-RD-CORE",
-  "sn": "Reading comprehension",
-  "g": "6",
-  "m": "VERIFY (look)",
-  "n": 6,
-  "ids": [
-   "reading/r6-1",
-   "reading/r6-2",
-   "reading/r6-3",
-   "reading/r6-4",
-   "reading/r6-5",
-   "reading/r6-6"
-  ],
-  "owner": "RD-CORE",
-  "rev": "RD-FIX",
   "due": "2026-12-27"
  },
  {

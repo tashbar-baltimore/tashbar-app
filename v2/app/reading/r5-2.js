@@ -41,7 +41,7 @@ GRU({
   warm: [
     P(WF, 'The note was tied with a ___ of string.', ['knot', 'not', 'note'], 0, 'A tie in a string: <b>knot</b>. Not means no.'),
     P(WF, 'Avrumi left a ___ in the desk.', ['note', 'knot', 'not'], 0, 'A short letter: <b>note</b>.'),
-    T('The lame guard is the neshama. The blind guard is the body.', ['neshama'], 'Last lesson: the lame guard? Tap it.', 'The nimshal: the lame guard is the <b>neshama</b>.')
+    T('The lame guard is the neshama. The blind guard is the body.', ['neshama'], 'Last lesson: what was the lame guard? Tap the word.', 'The nimshal: the lame guard is the <b>neshama</b>.')
   ],
   teach: [
     { label: 'list the clues', title: 'First, list the clues', text: 'Avrumi came on Friday. Yehuda came on Shabbos.',
