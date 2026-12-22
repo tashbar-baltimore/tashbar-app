@@ -84,5 +84,5 @@ GRU({
     W(RT, CH[4] + ' What is the mitzvah?', ['Shimon', 'tzedakah'], ['Yehuda', 'bikur cholim'], 1, 'Eli said: this is <b>bikur cholim</b>.', { c: ['Moshe', 'Shabbos'] }),
     P('How is Dovid at the end?', CH[5], ['not sad', 'sick and sad', 'mad at Eli'], 0, 'It says: Dovid is <b>not sad</b> now.')
   ],
-  done: { say: 'I can find the mitzvah!', pic: PIC, alt: ALT, made: '', home: 'At home: who can you do bikur cholim for?' }
+  done: { say: 'I can find the mitzvah!', pic: PIC, alt: ALT, made: '', home: 'Who can you do bikur cholim for?' }
 });

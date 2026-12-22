@@ -88,5 +88,5 @@ GRU({
     W(RT, CH[5] + ' Why does Avi save the seat?', ['Yehuda', 'Dov has no pals.'], ['Shimon', 'Dov has a big bag.'], 0, 'Avi says: <b>Dov has no pals in this class</b>.', { c: ['Naftali', 'The seat is wet.'] }),
     P('What does Avi say to Dov?', CH[3], ['Sit with me!', 'Go home!', 'Get a bag!'], 0, 'Avi says: <b>sit with me, Dov!</b>')
   ],
-  done: { say: 'I can find why he did it!', pic: PIC, alt: ALT, made: '', home: 'At home: tell a thing you did, and why.' }
+  done: { say: 'I can find why he did it!', pic: PIC, alt: ALT, made: '', home: 'Tell a thing you did, and why.' }
 });

@@ -645,11 +645,11 @@ RDR(Object.assign({ code: 'RDG.RR0028.L07', game: { game: 'word-tower', skill: '
      "text": "A blue umbrella hung on the coat rack in shul. It was there after Maariv. A tall man looked at it and frowned, then walked out into the rain.",
      "q": "Which of these does the story state directly?",
      "choices": [
-      "It was still hanging there late that evening",
+      "It was still hanging there after Maariv",
       "The umbrella belongs to the tall man who frowned",
       "The tall man forgot it"
      ],
-     "answer": "It was still hanging there late that evening",
+     "answer": "It was still hanging there after Maariv",
      "proof": [
       "It was there after Maariv."
      ],

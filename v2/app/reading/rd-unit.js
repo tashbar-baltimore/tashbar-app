@@ -20,7 +20,8 @@
   var strip = function (h) { return String(h == null ? '' : h).replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim(); };
   var norm = function (s) { return strip(s).toLowerCase().replace(/[\u201c\u201d"\u2018\u2019'.,!?:;\u2014()-]/g, ' ').replace(/\s+/g, ' ').trim(); };
   var sents = function (t) { t = strip(t); var m = t.match(/[^.!?]+[.!?]+[\u201d"]?(?=\s|$)/g) || [t]; var out = m.map(function (s) { return s.trim(); }).filter(Boolean);
-    var rest = t.slice(m.join(' ').length).trim(); if (rest && norm(out.join(' ')) !== norm(t)) out.push(rest); return out; };
+    var rest = t.slice(m.join(' ').length).trim(); if (rest && norm(out.join(' ')) !== norm(t)) out.push(rest);
+    return out.reduce(function (a, s) { if (a.length && /\b(Mr|Mrs|Dr)\.$/.test(a[a.length - 1])) a[a.length - 1] += ' ' + s; else a.push(s); return a; }, []); };   /* RD-NEWCHECK: 'Mr. Levy' stays one sentence */
   var copy = function (it) { return JSON.parse(JSON.stringify(it)); };
   var shuf = function (a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; };
 
@@ -93,7 +94,7 @@
         },
         auto: function (wrong) { var j = -1; W.toks.forEach(function (t, i) { var v = norm(t); if (j < 0 && v && (wrong ? W.key.indexOf(v) < 0 && !STOPW.test(v) : W.key.indexOf(v) >= 0)) j = i; }); var b = document.querySelector('[data-rw="' + j + '"]'); if (b) b.click(); } };
     };
-    var make = function (it) { var P = proofOf(it, story); if (P) return proofItem(it, P); var W = wordOf(it); if (W) return wordItem(it, W); return copy(it); };
+    var make = function (it) { var P = proofOf(it, story); if (P) return proofItem(it, P); var W = wordOf(it); if (W) return wordItem(it, W); var c = copy(it); if (freshQ(it)) c.keepDraw = function () { setPic(C.checkStory.pic, C.checkStory.alt); }; return c; };   /* RD-NEWCHECK: a plain choice on the new story shows its picture */
     var isAct = function (it) { return !!proofOf(it, story) || !!wordOf(it) || /^(findall|sort|wbuild|build)$/.test(it.kind); };
     window.RDU_isAct = isAct;   /* for the count in the HANDOFF tools */
 
