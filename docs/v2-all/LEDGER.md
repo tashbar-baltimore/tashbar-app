@@ -32,7 +32,7 @@ Seats are from STATUS.md (sections F, H). Grammar, Writing, Science, History and
 | Grammar, capitals and punctuation | 3 | 72 | 72 | 31 | 59 | 72 | 72 | 72 | no seat yet |
 | Grammar, capitals and punctuation | 4 | 40 | 40 | 40 | 40 | 40 | 40 | 40 | no seat yet |
 | Grammar, capitals and punctuation | 5 | 68 | 39 | 18 | 32 | 36 | 36 | 36 | no seat yet |
-| Grammar, capitals and punctuation | 6 | 40 | 40 | 27 | 35 | 40 | 40 | 40 | no seat yet |
+| Grammar, capitals and punctuation | 6 | 40 | 40 | 29 | 35 | 40 | 40 | 40 | no seat yet |
 | Reading comprehension | 1 | 6 | 6 | 0 | 0 | 5 | 3 | 3 | A8/J3 (Review Rooms) |
 | Reading comprehension | 2 | 12 | 10 | 0 | 0 | 10 | 0 | 0 | A8/J3 (Review Rooms) |
 | Reading comprehension | 3 | 16 | 16 | 9 | 9 | 16 | 9 | 9 | A8/J3 (Review Rooms) |
@@ -46,7 +46,7 @@ Seats are from STATUS.md (sections F, H). Grammar, Writing, Science, History and
 | Science (Niflaos HaBorei) | 1-8 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | no seat yet |
 | History and geography | 2-8 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | no seat yet |
 | Financial literacy | 6-8 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | no seat yet |
-| **All** | | **781** | **743** | **463** | **548** | **736** | **609** | **608** | |
+| **All** | | **781** | **743** | **465** | **548** | **736** | **609** | **608** | |
 
 ## MONDAY: what is left in every required unit (finish 2026-12-28)
 
@@ -78,7 +78,7 @@ Required: Math, Word Study and Spelling, Grammar, capitals and punctuation, Read
 | Grammar, capitals and punctuation | 3 | 72 | 0 | 0 | 32 | 25 | 15 |
 | Grammar, capitals and punctuation | 4 | 40 | 0 | 0 | 0 | 34 | 6 |
 | Grammar, capitals and punctuation | 5 | 68 | 29 | 3 | 18 | 3 | 15 |
-| Grammar, capitals and punctuation | 6 | 40 | 0 | 0 | 12 | 13 | 15 |
+| Grammar, capitals and punctuation | 6 | 40 | 0 | 0 | 10 | 15 | 15 |
 | Reading comprehension | 1 | 6 | 1 | 0 | 0 | 5 | 0 |
 | Reading comprehension | 2 | 12 | 2 | 0 | 0 | 10 | 0 |
 | Reading comprehension | 3 | 16 | 0 | 0 | 0 | 16 | 0 |
@@ -87,7 +87,7 @@ Required: Math, Word Study and Spelling, Grammar, capitals and punctuation, Read
 | Reading comprehension | 6 | 13 | 0 | 0 | 0 | 13 | 0 |
 | Reading comprehension | 7 | 12 | 0 | 0 | 4 | 8 | 0 |
 | Reading comprehension | 8 | 12 | 0 | 0 | 5 | 7 | 0 |
-| **All required** | | **776** | **36** | **3** | **143** | **463** | **131** |
+| **All required** | | **776** | **36** | **3** | **141** | **465** | **131** |
 
 **Not required for Monday:** Writing 4 (1), Writing 6 (1), Science (Niflaos HaBorei) 1-8 (1), History and geography 2-8 (1), Financial literacy 6-8 (1). Not in the Monday core (the Royal Road order, HoS 2026-12-20 decision 4: math, word study and spelling, grammar, reading comprehension). Listed, never dropped. HOS QUESTION: are Writing, Science, History and Financial literacy out of the Monday core?
 
@@ -146,8 +146,8 @@ Required: Math, Word Study and Spelling, Grammar, capitals and punctuation, Read
 | GR5-VERIFY | Grammar, capitals and punctuation | 5 | VERIFY (checks) | 3 | GR-BUILD session_019CjfB3zsWm4uSjFBSCM6Mq (build GRAM.L05.13-55, then fix g5-1..30) | GR-FIX (fresh reviewer agent) | 2026-12-26 | `grammar/g5-3` `grammar/g5-15` `grammar/g5-49` |
 | GR5-VERIFY | Grammar, capitals and punctuation | 5 | VERIFY (look) | 9 | GR-BUILD session_019CjfB3zsWm4uSjFBSCM6Mq (build GRAM.L05.13-55, then fix g5-1..30) | GR-FIX (fresh reviewer agent) | 2026-12-27 | `grammar/g5-6` `grammar/g5-10` `grammar/g5-13` `grammar/g5-35` `grammar/g5-38` `grammar/g5-41` `grammar/g5-42` `grammar/g5-43` `grammar/g5-44` |
 | GR5-VERIFY-G5-TAIL | Grammar, capitals and punctuation | 5 | VERIFY (look) | 6 | G5-TAIL (session_018i8rBwim55m2qdX1ffV1cc (new seat 2026-12-22 03:55 UTC, split from GR-B's 24-34 to balance Grade 5: builds g5-29..34 = GRAM.L05.25-29, MECH.L05.05 on core-gr-b's maker; branch claude/sharp-dijkstra-mhxke1; GR-B keeps 24-28)) | COORD | 2026-12-27 | `grammar/g5-29` `grammar/g5-30` `grammar/g5-31` `grammar/g5-32` `grammar/g5-33` `grammar/g5-34` |
-| GR6-FIX | Grammar, capitals and punctuation | 6 | FIX | 12 | GR-FIX session_019CjfB6LkQVzEZfxBe8PKG8 | GR-BUILD (fresh reviewer agent) | 2026-12-25 | `grammar/g6-4` `grammar/g6-5` `grammar/g6-6` `grammar/g6-9` `grammar/g6-10` `grammar/g6-13` `grammar/g6-20` `grammar/g6-32` `grammar/g6-36` `grammar/g6-37` `grammar/g6-38` `grammar/g6-39` |
-| GR6-VERIFY | Grammar, capitals and punctuation | 6 | VERIFY (checks) | 13 | GR-FIX session_019CjfB6LkQVzEZfxBe8PKG8 | GR-BUILD (fresh reviewer agent) | 2026-12-26 | `grammar/g6-1` `grammar/g6-2` `grammar/g6-3` `grammar/g6-7` `grammar/g6-8` `grammar/g6-11` `grammar/g6-12` `grammar/g6-14` `grammar/g6-15` `grammar/g6-24` `grammar/g6-31` `grammar/g6-35` `grammar/g6-40` |
+| GR6-FIX | Grammar, capitals and punctuation | 6 | FIX | 10 | GR-FIX session_019CjfB6LkQVzEZfxBe8PKG8 | GR-BUILD (fresh reviewer agent) | 2026-12-25 | `grammar/g6-4` `grammar/g6-5` `grammar/g6-9` `grammar/g6-10` `grammar/g6-13` `grammar/g6-20` `grammar/g6-36` `grammar/g6-37` `grammar/g6-38` `grammar/g6-39` |
+| GR6-VERIFY | Grammar, capitals and punctuation | 6 | VERIFY (checks) | 15 | GR-FIX session_019CjfB6LkQVzEZfxBe8PKG8 | GR-BUILD (fresh reviewer agent) | 2026-12-26 | `grammar/g6-1` `grammar/g6-2` `grammar/g6-3` `grammar/g6-6` `grammar/g6-7` `grammar/g6-8` `grammar/g6-11` `grammar/g6-12` `grammar/g6-14` `grammar/g6-15` `grammar/g6-24` `grammar/g6-31` `grammar/g6-32` `grammar/g6-35` `grammar/g6-40` |
 | GR6-VERIFY | Grammar, capitals and punctuation | 6 | VERIFY (look) | 15 | GR-FIX session_019CjfB6LkQVzEZfxBe8PKG8 | GR-BUILD (fresh reviewer agent) | 2026-12-27 | `grammar/g6-16` `grammar/g6-17` `grammar/g6-18` `grammar/g6-19` `grammar/g6-21` `grammar/g6-22` `grammar/g6-23` `grammar/g6-25` `grammar/g6-26` `grammar/g6-27` `grammar/g6-28` `grammar/g6-29` `grammar/g6-30` `grammar/g6-33` `grammar/g6-34` |
 | RD1-BUILD-RD-CORE | Reading comprehension | 1 | BUILD | 1 | RD-CORE (session_01XZmJ1bhUQE5MBBdj2xMxA1 (branch claude/core-rd, merged into v2-all 81d040bb3): the 51 Review Room pages reading/t00NN and the r1-r6 pages (rd-unit.js)) | RD-FIX | 2026-12-25 | `T-0002` |
 | RD1-VERIFY-RD-CORE | Reading comprehension | 1 | VERIFY (checks) | 5 | RD-CORE (session_01XZmJ1bhUQE5MBBdj2xMxA1 (branch claude/core-rd, merged into v2-all 81d040bb3): the 51 Review Room pages reading/t00NN and the r1-r6 pages (rd-unit.js)) | RD-FIX | 2026-12-26 | `reading/r1-1` `reading/r1-2` `reading/r1-3` `reading/r1-4` `reading/r1-5` |
@@ -169,8 +169,8 @@ Required: Math, Word Study and Spelling, Grammar, capitals and punctuation, Read
 
 | Next step | Rungs |
 |---|---|
-| a person looks at 1366 and phone size | 448 |
-| fix the rules it fails | 147 |
+| a person looks at 1366 and phone size | 450 |
+| fix the rules it fails | 145 |
 | run the rules check (audit.py) | 81 |
 | move onto the shared stage (a reading/ page), then the rules check | 52 |
 | write and build the lesson | 38 |
@@ -929,7 +929,7 @@ Required: Math, Word Study and Spelling, Grammar, capitals and punctuation, Read
 | GRAM.L06.03 | Compound subjects, predicates and sentences | `/grammar/g6-3.html` | yes | meets | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | **VERIFY (checks)** | rules pass at bc18a41d5 is stale (g6-3.js changed); play at dca802540 is stale | a person looks at 1366 and phone size | no seat yet |
 | GRAM.L06.04 | Common, proper, collective and compound nouns | `/grammar/g6-4.html` | yes | FAILS MISTAKES M3c (mistakes-baseline.json) | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | **FIX** | FAILS MISTAKES M3c (mistakes-baseline.json) | fix the rules it fails | no seat yet |
 | GRAM.L06.05 | Possessive nouns and appositives | `/grammar/g6-5.html` | yes | FAILS MISTAKES M3c, M7c (mistakes-baseline.json) | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | **FIX** | FAILS MISTAKES M3c, M7c (mistakes-baseline.json) | fix the rules it fails | no seat yet |
-| GRAM.L06.06 | Action verbs: direct and indirect objects | `/grammar/g6-6.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | **FIX** | FAILS MISTAKES S1 (mistakes-baseline.json) | fix the rules it fails | no seat yet |
+| GRAM.L06.06 | Action verbs: direct and indirect objects | `/grammar/g6-6.html` | yes | meets | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | **VERIFY (checks)** | rules pass at fc2488930 is stale (g6-6.js changed) | a person looks at 1366 and phone size | no seat yet |
 | GRAM.L06.07 | Transitive and intransitive verbs | `/grammar/g6-7.html` | yes | meets | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | **VERIFY (checks)** | rules pass at 03efbd10f is stale (g6-7.js changed) | a person looks at 1366 and phone size | no seat yet |
 | GRAM.L06.08 | Linking verbs, predicate nouns and adjectives | `/grammar/g6-8.html` | yes | meets | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | **VERIFY (checks)** | rules pass at fc2488930 is stale (g6-8.js changed); play at dca802540 is stale | a person looks at 1366 and phone size | no seat yet |
 | GRAM.L06.09 | Principal parts of verbs | `/grammar/g6-9.html` | yes | FAILS MISTAKES M3c (mistakes-baseline.json) | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | **FIX** | FAILS MISTAKES M3c (mistakes-baseline.json) | fix the rules it fails | no seat yet |
@@ -955,7 +955,7 @@ Required: Math, Word Study and Spelling, Grammar, capitals and punctuation, Read
 | GRAM.L06.29 | Adjective clauses (who, which, that) | `/grammar/g6-29.html` | yes | meets | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | **VERIFY (look)** | rules 9ea49dba8, play dca802540: kept, files unchanged | a person looks at 1366 and phone size | no seat yet |
 | GRAM.L06.30 | Adverb clauses | `/grammar/g6-30.html` | yes | meets | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | **VERIFY (look)** | rules 9ea49dba8, play dca802540: kept, files unchanged | a person looks at 1366 and phone size | no seat yet |
 | GRAM.L06.31 | Noun clauses | `/grammar/g6-31.html` | yes | meets | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | **VERIFY (checks)** | rules pass at 70eec25ba is stale (g6-31.js changed) | a person looks at 1366 and phone size | no seat yet |
-| GRAM.L06.32 | Simple, compound, complex sentences | `/grammar/g6-32.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | **FIX** | FAILS MISTAKES S1 (mistakes-baseline.json) | fix the rules it fails | no seat yet |
+| GRAM.L06.32 | Simple, compound, complex sentences | `/grammar/g6-32.html` | yes | meets | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | **VERIFY (checks)** | rules pass at 70eec25ba is stale (g6-32.js changed) | a person looks at 1366 and phone size | no seat yet |
 | GRAM.L06.33 | Subject-verb agreement: compound subjects | `/grammar/g6-33.html` | yes | meets | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | **VERIFY (look)** | rules a5bb180f5, play dca802540: kept, files unchanged | a person looks at 1366 and phone size | no seat yet |
 | GRAM.L06.34 | Agreement with indefinite pronouns and inverted sentences | `/grammar/g6-34.html` | yes | meets | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | **VERIFY (look)** | rules 70eec25ba, play dca802540: kept, files unchanged | a person looks at 1366 and phone size | no seat yet |
 | MECH.L06.01 | Capitalization: names, places, titles, first words | `/grammar/g6-35.html` | yes | meets | yes, none below 3 | yes: The Case Files | yes | yes (robot, 2026-12-21) | **VERIFY (checks)** | rules pass at 70eec25ba is stale (g6-35.js changed) | a person looks at 1366 and phone size | no seat yet |

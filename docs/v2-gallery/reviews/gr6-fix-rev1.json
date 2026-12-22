@@ -1,0 +1,198 @@
+{
+ "reviewer": "fresh agent (did not write these lessons)",
+ "date": "2026-12-22",
+ "unit": "GR6-FIX: Grade 6 grammar act questions (g6-2, g6-3, g6-6, g6-8, g6-32, g6-36, g6-37, g6-38, g6-39)",
+ "method": "Read each of the nine lesson files whole. Read gr-unit.js (GR.tap/build/sort/find/pick/who, NAMES, alt merge) and PV wbuild/findall in v2/app/stage/pv.js to learn how answers are matched: a build is right only if the built line equals the sentence or a listed alt (tokens: words, apostrophes, . ? ! ,), tiles may be left unused, and only a first tile of an item whose first word is not a name is auto-capitalised; a find-all/tap is right when the tapped word texts equal the answer texts (case-sensitive). Checked every sort card, find-all card, tap target and build (all reachable permutations of the tile pool) against the rule taught. No lesson file edited.",
+ "lessons": {
+  "grammar/g6-2": {
+   "scores": {
+    "answers": 3,
+    "ask": 5,
+    "why": 5,
+    "order": 5,
+    "think": 4,
+    "words": 5,
+    "variety": 4,
+    "story": 5,
+    "check": 4
+   },
+   "wrong_answers": [],
+   "must_fix": [
+    "FALSE REJECTION. L2 build 'It was late, but we stayed to help.' (ask: Fix it with a comma and but): the swapped line 'We stayed to help, but it was late.' is buildable from the tiles and is a right fix, but is not in alt, so it is marked wrong. Fix: add to alt in g6-2.js: 'It was late, but we stayed to help.': ['We stayed to help, but it was late.']."
+   ],
+   "notes": [
+    "Every L1/check sort has exactly one card per bin, so the last card can be placed by elimination. Consider one sort with two cards in one bin.",
+    "Other reversed builds ('The bell rang. Everyone sat down.', 'The doors opened. Everyone came in.') cannot be built (the lowercase 'the' tile cannot be capitalised mid-line), so their missing or dead alt does no harm.",
+    "All sort/find/pick answers checked and right; 'Sit down.' and 'Carry the chairs inside.' are consistently sentences (taught)."
+   ]
+  },
+  "grammar/g6-3": {
+   "scores": {
+    "answers": 3,
+    "ask": 5,
+    "why": 4,
+    "order": 5,
+    "think": 4,
+    "words": 5,
+    "variety": 4,
+    "story": 5,
+    "check": 5
+   },
+   "wrong_answers": [],
+   "must_fix": [
+    "FALSE REJECTION. big step 5 'Add a compound sentence. Pick cheered or clapped.' (to '*'; tiles: The boys bowed , and the fathers cheered . + clapped). The alt list claims 'every compound sentence the tiles can make' but misses four buildable ones: 'The boys cheered, and the fathers clapped.', 'The boys clapped, and the fathers cheered.', 'The fathers cheered, and the boys clapped.', 'The fathers clapped, and the boys cheered.' (tiles may be left unused, so 'bowed' need not be used). Fix: add these four to the alt for 'The boys bowed, and the fathers cheered.' in g6-3.js."
+   ],
+   "notes": [
+    "Sort/find-all sets (L1 sorts, L2 'needs a comma', check 'Tap every compound sentence') all verified: each card fits exactly one bin; 'It was late but nobody left.' really needs the comma by the lesson's rule.",
+    "Why lines in the sorts only restate the three definitions; fine but could name the word that decides each card."
+   ]
+  },
+  "grammar/g6-6": {
+   "scores": {
+    "answers": 3,
+    "ask": 5,
+    "why": 5,
+    "order": 5,
+    "think": 4,
+    "words": 5,
+    "variety": 3,
+    "story": 5,
+    "check": 4
+   },
+   "wrong_answers": [],
+   "must_fix": [
+    "FALSE REJECTION (3 builds, both names are capital tiles so the swap is buildable and is a right indirect-object sentence): 'Ezra sold Akiva a coat.' (L3) rejects 'Akiva sold Ezra a coat.'; 'Yisroel sent Zeidy a letter.' (L3) rejects 'Zeidy sent Yisroel a letter.'; 'Yisroel handed Rabbi Rosen the list.' (check) rejects 'Rabbi Rosen handed Yisroel the list.'. Fix: add each swap to the lesson alt (the header says names have no turned-round order, which is wrong for these three; the big step 'Akiva sold Menachem a hat.' already lists swaps). Or change the second name to a non-name noun (e.g. 'Ezra sold the boy a coat.')."
+   ],
+   "notes": [
+    "Variety: L1 is six taps plus one pick, L2 is five taps and two picks; no sort or find-all. Acceptable but repetitive.",
+    "oops fix 'Ezra gave Akiva a coat.' also accepts only the to-form alt; 'Akiva gave Ezra a coat.' is buildable but changes the meaning, so leaving it out is fine."
+   ]
+  },
+  "grammar/g6-8": {
+   "scores": {
+    "answers": 5,
+    "ask": 5,
+    "why": 5,
+    "order": 5,
+    "think": 4,
+    "words": 5,
+    "variety": 3,
+    "story": 5,
+    "check": 5
+   },
+   "wrong_answers": [],
+   "must_fix": [],
+   "notes": [
+    "All four find-all sets verified (looked tired / looked at the clock; grew quiet / grew tomatoes; felt the wall / felt happy; turned gray / turned the page; sounded great / sounded the alarm; looked for / looked happy; smelled fresh / smelled the bread): each card has one right kind by the is/was test.",
+    "Variety: L3 is three near-identical 'Tap every sentence with a linking verb' sets and the check repeats it; consider making one of them a sort (linking / action).",
+    "Taps with only 'is' (L1 'Menachem is the photographer.') can be done by looks; the other L1 taps (seemed, looked, became, smelled) make him think."
+   ]
+  },
+  "grammar/g6-32": {
+   "scores": {
+    "answers": 5,
+    "ask": 5,
+    "why": 5,
+    "order": 5,
+    "think": 4,
+    "words": 5,
+    "variety": 4,
+    "story": 5,
+    "check": 5
+   },
+   "wrong_answers": [],
+   "must_fix": [],
+   "notes": [
+    "Checked all sorts, both find-alls, six builds, taps (each target word appears once, so tap matching is safe) and the three-way picks: no card or answer wrong.",
+    "Reversed builds with a cause ('We stayed in because it snowed.' / 'It snowed because we stayed in.') are rejected, which is right because the cause is backwards; alt on 'When Yaakov called, Yosef came.' accepts a name swap that contradicts the 'Yaakov called' show line, harmless."
+   ]
+  },
+  "grammar/g6-36": {
+   "scores": {
+    "answers": 3,
+    "ask": 5,
+    "why": 5,
+    "order": 5,
+    "think": 4,
+    "words": 5,
+    "variety": 4,
+    "story": 5,
+    "check": 5
+   },
+   "wrong_answers": [],
+   "must_fix": [
+    "FALSE REJECTION (2 builds, both buildable): 'Thank you, Rabbi Gold.' rejects 'Rabbi Gold, thank you.'; 'Thank you for the soup, Zeidy.' rejects 'Zeidy, thank you for the soup.'. Both are right (name set off by a comma). Fix: add to alt: 'Thank you, Rabbi Gold.': ['Rabbi Gold, thank you.'], 'Thank you for the soup, Zeidy.': ['Zeidy, thank you for the soup.'] (as already done for 'Dov, please close the door.')."
+   ],
+   "notes": [
+    "Alts 'Please close the door, Dov.', 'Please pass the salt, Yehuda.', 'Please bring a broom, Ezra.' can never be built because the lowercase 'please' tile is not capitalised; harmless dead entries.",
+    "Every tap target is a single unique word; 'Tap the words a comma goes after' sets are consistent with the 'comma after each item but the last' rule taught."
+   ]
+  },
+  "grammar/g6-37": {
+   "scores": {
+    "answers": 4,
+    "ask": 5,
+    "why": 5,
+    "order": 5,
+    "think": 5,
+    "words": 5,
+    "variety": 4,
+    "story": 5,
+    "check": 5
+   },
+   "wrong_answers": [],
+   "must_fix": [],
+   "notes": [
+    "All six find-all sets verified (right/wrong/needs-colon/needs-semicolon): each card fits only the side it is placed on.",
+    "Builds 'Say it with and. Build it.' do not say to keep the order, but the reversed line is rejected through notRight (a message is shown); add 'Keep the order.' to the ask or put the reversed line in alt.",
+    "Header says no colon is ever offered between two whole sentences, but P 'Dov read a book ___ Ezra played chess.' offers 'a colon' as a wrong choice (and Who's right? offers a colon after book). The pair is side by side, so a colon is wrong here; update the header or swap the distractor for 'a comma'.",
+    "L1 and check each end with an 'and' build, which practises the comma-and fix, not the semicolon."
+   ]
+  },
+  "grammar/g6-38": {
+   "scores": {
+    "answers": 2,
+    "ask": 5,
+    "why": 5,
+    "order": 5,
+    "think": 4,
+    "words": 5,
+    "variety": 4,
+    "story": 5,
+    "check": 5
+   },
+   "wrong_answers": [
+    "L3 sort 'Marks or italics?' (bins: quotation marks, italics) card 'a poem' is placed in quotation marks. The lesson header says poems are kept out because a long poem takes italics, so the card fits both bins."
+   ],
+   "must_fix": [
+    "WRONG/AMBIGUOUS ANSWER. g6-38 L3 second sort, card ['a poem', 0] (quotation marks). A short poem takes marks but a long poem takes italics; the lesson says poems are kept out and the why line only says short works marks, long works italics. Fix: replace the card with an unambiguous one, e.g. ['a short story', 0] or ['a chapter', 0] (first sort already uses these, so use ['a magazine article', 0] or ['a song', 0] again and drop 'a poem' to keep two per bin: song, short story / magazine, book)."
+   ],
+   "notes": [
+    "Other find-all sets (period/! inside, comma inside, said that/asked if, newspaper italics, song marks) all verified right.",
+    "Marks-or-no-marks sort is balanced 2/2 and tests said-that vs exact words well.",
+    "'Glen Avenue News' echoes a real street; the header says every title is made up; consider 'The Winter News'."
+   ]
+  },
+  "grammar/g6-39": {
+   "scores": {
+    "answers": 5,
+    "ask": 5,
+    "why": 5,
+    "order": 5,
+    "think": 3,
+    "words": 4,
+    "variety": 4,
+    "story": 5,
+    "check": 4
+   },
+   "wrong_answers": [],
+   "must_fix": [],
+   "notes": [
+    "SHOULD FIX (think/words). Decoy tiles 'Its' (L2 'It's time for Maariv.', big 'It's a sled day!', check 'It's time to go.') and 'Dont' (big 'Don't forget your mittens.') are capitalised, but the right tile ('it's', 'don't') is shown lowercase because the engine shrinks the first word. The decoy stands out by case, and a capital tile also tempts a weak reader to put it first; the item then tests capitals, not apostrophes. Fix: use lowercase decoys ['its'] and ['dont'] in those four builds.",
+    "SHOULD FIX (think). The three mark sorts (L3 x2, check x1: hyphen, dash, parentheses) can be done by looks: the card shows the mark. Change the ask to what the mark is for, or show the marks missing and ask which goes in.",
+    "Owner builds all name the number of owners in the ask; reachable alternatives checked, none missed. All find-all sets right."
+   ]
+  }
+ },
+ "summary": "Nine lessons reviewed. Scores are 1-5 per point; no keyed answer is wrong except g6-38 sort card 'a poem'. Must-fix: (1) g6-38 L3 sort card 'a poem' (ambiguous with the lesson's own rule; replace it). (2) False rejections of right builds: g6-2 'It was late, but we stayed to help.' (add 'We stayed to help, but it was late.'); g6-3 big step 5 (add four missing compound sentences); g6-6 'Ezra sold Akiva a coat.', 'Yisroel sent Zeidy a letter.', 'Yisroel handed Rabbi Rosen the list.' (add name swaps); g6-36 'Thank you, Rabbi Gold.' and 'Thank you for the soup, Zeidy.' (add name-first orders). Should-fix: g6-39 capitalised decoy tiles 'Its'/'Dont' and look-alone mark sorts; g6-37 keep-order ask and colon-distractor header; g6-8 repeated find-all. g6-8 and g6-32 are clean."
+}
