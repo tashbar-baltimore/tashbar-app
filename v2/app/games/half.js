@@ -82,6 +82,9 @@
     'g0-math/say10': { game: 'k-numbers', page: '/k-numbers/jump.html', name: 'K Numbers: Count and jump', skill: 'MATH.NUM.L01.06', does: 'count and jump to 10' },
     'g0-math/parts': { game: 'k-numbers', page: '/k-numbers/shake9.html', name: 'K Numbers: Shake and Spill to Ten', skill: 'MATH.OPS.L01.03', does: 'spill 6 to 10 and find the two parts' },
     'g0-math/which': { game: 'k-numbers', page: '/k-numbers/story12.html', name: 'K Numbers: Story builder', skill: 'MATH.OPS.L01.01', does: 'act out each Shabbos table story, then build it' },
+    /* seat MK-FIX (2026-12-22): miss fills the numbers that fell off a 1-20 chart (the lesson's move: before the gap, count on); more lines up loads to 20, smallest first */
+    'g0-math/miss': { game: 'k-numbers', page: '/k-numbers/chart14.html?to=20', name: 'K Numbers: Number chart to 20', skill: 'MATH.NUM.L01.06', does: 'put the missing numbers back on the chart' },
+    'g0-math/more': { game: 'yard', name: 'The Builders’ Yard', skill: 'MATH.NUM.L01.04', lv: 'K9', does: 'line up loads to 20, smallest first' },
     'g0-math/next': { game: 'k-numbers', page: '/k-numbers/race13.html', name: 'K Numbers: Path race to 20', skill: 'MATH.NUM.L01.06', does: 'race along the path to 20' },
     'g0-math/look5': { game: 'k-numbers', page: '/k-numbers/peek.html', name: 'K Numbers: Peek', skill: 'MATH.NUM.L01.01', does: 'peek and say how many' },
     'g0-math/count': { game: 'yard', name: 'The Builders’ Yard', skill: 'MATH.NUM.L01.02', lv: 'K1,K8,K2', does: 'count blocks to 10' },
