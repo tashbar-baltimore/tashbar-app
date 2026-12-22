@@ -21,6 +21,7 @@
         opts: ['Yes, the same', 'No, ' + n + '/' + d + ' is more', 'No, ' + n + '/' + d + ' is less'], keep: true, right: ok ? 0 : (n * b > a * d ? 1 : 2), n: ok ? 'yes' : (n * b > a * d ? 'more' : 'less'), short: 'same ' + a + b + n + d,
         why: a + '/' + b + ' = ' + a * d / b + '/' + d + '. ' + (ok ? '<b>Yes</b>, the same.' : '<b>No</b>, ' + n + '/' + d + ' is ' + (n * b > a * d ? 'more' : 'less') + '.') }; return first; }
   };
+  var KEPT = PV.keep(I, function (it) { var k = it.kind; return k === 'fline' || k === 'fcut' ? it.a + '/' + it.d : k === 'fbar' ? it.n + '/' + it.d : k === 'trays' ? it.n + '/' + it.b : k === 'fcmp' ? it.a1 + '/' + it.b1 + it.n + it.a2 + '/' + it.b2 : null; });   /* the grower shows the fractions he made (review l23g3-s1-fresh3) */
   var LEVELS = [
     { name: 'Level 1: one piece', n: 2, gen: function (k) { return [function () { return I.cover([[1, 2, 4], [1, 2, 6], [1, 2, 8]][turn++ % 3]); }, function () { return I.cover([1, 3, 6]); }, function () { return I.cover([1, 4, 8]); }, function () { return I.cover([1, 2, 10]); }][k](); } },
     { name: 'Level 2: more than one piece', n: 2, gen: function (k) { return [function () { return I.cover(PV.pick([[2, 3, 6], [3, 4, 8], [2, 5, 10]])); }, I.same, function () { return I.name(); }, function () { return I.cover(); }][k](); } },
@@ -94,7 +95,7 @@
     scene: { pic: PIC.scene, alt: 'Two boys hold up slices of pizza over two pizzas on the table',
     /* every first-try right answer adds a slice of pizza on the shelf (drawn below) */
     grows: { drawn: true },
-    draw: function (grew) { var k = Math.min(18, STAGE.state ? STAGE.state().filled : 0), h = '';
-      for (var i = 0; i < k; i++) { var x = 3 + (i % 9) * 2.6, y = 8 + Math.floor(i / 9) * 6; h += '<span class="' + (grew && i === k - 1 ? 'pv-piece new' : 'pv-piece') + '" style="left:' + x + '%;top:' + y + '%;transform:translate(-50%,-50%);width:2.4%;aspect-ratio:1;clip-path:polygon(50% 100%,0 0,100% 0);background:linear-gradient(#c0392b 0 18%,#f5c542 18%)"></span>'; }
+    draw: function (grew) { var P = KEPT.slice(-18), k = P.length, h = '';
+      for (var i = 0; i < k; i++) { var x = 3 + (i % 9) * 3.9, y = 8 + Math.floor(i / 9) * 6; h += '<span class="' + (grew && i === k - 1 ? 'pv-piece new' : 'pv-piece') + '" style="' + PV.keepTag + 'left:' + x + '%;top:' + y + '%;transform:translate(-50%,-50%);width:3.7%;height:5%;border-radius:2px 2px 50% 50%/2px 2px 100% 100%;color:#3a2400;text-shadow:none;background:linear-gradient(#c0392b 0 18%,#f5c542 18%)">' + P[i] + '</span>'; }
       return h; } }, photos: [['/pics/cheese-pizza-basil.webp', 'A cheese pizza with basil']], id: 'g3-frac3b', skill: 'I can find equal fractions: the same share with a new name.', builds: 'Fractions on a number line', grower: { label: 'Fair shares', slots: 40 }, screens: S }); });
 })();

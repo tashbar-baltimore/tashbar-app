@@ -20,6 +20,7 @@
       return { kind: 'pick', say: 'This line has ' + (d + 1) + ' marks. How many jumps?', show: mini(d, 0), opts: opts, right: opts.indexOf(String(d)), n: String(d), short: 'jumps ' + d,
         why: (d + 1) + ' marks make <b>' + d + ' jumps</b>. Count the spaces.' }; }
   };
+  var KEPT = PV.keep(I, function (it) { var k = it.kind; return k === 'fline' || k === 'fcut' ? it.a + '/' + it.d : k === 'fbar' ? it.n + '/' + it.d : k === 'trays' ? it.n + '/' + it.b : k === 'fcmp' ? it.a1 + '/' + it.b1 + it.n + it.a2 + '/' + it.b2 : null; });   /* the grower shows the fractions he made (review l23g3-s1-fresh3) */
   var LEVELS = [
     { name: 'Level 1: halves and fourths', n: 2, gen: function (k) { return [function () { return I.place(4, 1 + (turn++ % 3)); }, function () { return I.shade(4); }, function () { return I.place(4); }, function () { return I.shade(PV.pick([2, 4])); }][k](); } },
     { name: 'Level 2: count the jumps', n: 2, gen: function (k) { return [function () { return I.shade(3); }, I.jumps, function () { return I.place(6); }, function () { return I.shade(6); }][k](); } },
@@ -90,7 +91,7 @@
     scene: { pic: PIC.scene, alt: 'A long road with bus stops in a row, and two boys at a bus stop',
     /* every first-try right answer adds a yellow stop sign on the road (drawn below) */
     grows: { drawn: true },
-    draw: function (grew) { var k = Math.min(18, STAGE.state ? STAGE.state().filled : 0), h = '';
-      for (var i = 0; i < k; i++) { var x = 4 + i * 5.3, y = 37; h += '<span class="' + (grew && i === k - 1 ? 'pv-piece new' : 'pv-piece') + '" style="left:' + x + '%;top:' + y + '%;transform:translate(-50%,-50%);width:2.2%;aspect-ratio:1;border-radius:50%;background:#f1c40f;border:2px solid #7a5a00"></span>'; }
+    draw: function (grew) { var P = KEPT.slice(-14), k = P.length, h = '';
+      for (var i = 0; i < k; i++) { var x = 5 + i * 6.6, y = 37; h += '<span class="' + (grew && i === k - 1 ? 'pv-piece new' : 'pv-piece') + '" style="' + PV.keepTag + 'left:' + x + '%;top:' + y + '%;transform:translate(-50%,-50%);width:5.4%;aspect-ratio:1;color:#3a2400;text-shadow:none;border-radius:50%;background:#f1c40f;border:2px solid #7a5a00">' + P[i] + '</span>'; }
       return h; } }, photos: [['/pics/city-bus-seats-inside.webp', 'Seats and yellow poles inside a city bus']], id: 'g3-frac3a', skill: 'I can show a fraction on a number line by counting equal jumps.', builds: 'frac3e: name a fraction, and est1: numbers on a line', grower: { label: 'Bus stops', slots: 40 }, screens: S }); });
 })();

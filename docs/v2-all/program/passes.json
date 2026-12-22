@@ -446,7 +446,7 @@
 },
 "rules": {
 "at": "90ff3337d",
-"ok": true,
+"ok": false,
 "stale": [
 "v2/app/g0-math/say10.html",
 "v2/app/g0-math/say10.js"
@@ -9290,6 +9290,17 @@
 ]
 }
 },
+"grammar/g5-28": {
+"files": [
+"v2/app/grammar/g5-28.html",
+"v2/app/grammar/g5-28.js"
+],
+"play": {
+"at": "6de64cd26",
+"both": true,
+"stale": []
+}
+},
 "grammar/g5-29": {
 "files": [
 "v2/app/grammar/g5-29.html",
@@ -10770,7 +10781,7 @@
 },
 "rules": {
 "at": "731df79ce",
-"ok": false,
+"ok": true,
 "stale": []
 }
 },
@@ -10786,7 +10797,7 @@
 },
 "rules": {
 "at": "731df79ce",
-"ok": false,
+"ok": true,
 "stale": []
 }
 },
@@ -10802,7 +10813,7 @@
 },
 "rules": {
 "at": "731df79ce",
-"ok": false,
+"ok": true,
 "stale": []
 }
 },
@@ -10818,7 +10829,7 @@
 },
 "rules": {
 "at": "731df79ce",
-"ok": false,
+"ok": true,
 "stale": []
 }
 },
@@ -10834,7 +10845,7 @@
 },
 "rules": {
 "at": "731df79ce",
-"ok": false,
+"ok": true,
 "stale": []
 }
 },
@@ -10850,7 +10861,7 @@
 },
 "rules": {
 "at": "731df79ce",
-"ok": false,
+"ok": true,
 "stale": []
 }
 },
@@ -10866,7 +10877,7 @@
 },
 "rules": {
 "at": "731df79ce",
-"ok": false,
+"ok": true,
 "stale": []
 }
 },
@@ -10882,7 +10893,7 @@
 },
 "rules": {
 "at": "731df79ce",
-"ok": false,
+"ok": true,
 "stale": []
 }
 },
@@ -10898,7 +10909,7 @@
 },
 "rules": {
 "at": "731df79ce",
-"ok": false,
+"ok": true,
 "stale": []
 }
 },
@@ -10914,7 +10925,7 @@
 },
 "rules": {
 "at": "731df79ce",
-"ok": false,
+"ok": true,
 "stale": []
 }
 },
@@ -10930,7 +10941,7 @@
 },
 "rules": {
 "at": "731df79ce",
-"ok": false,
+"ok": true,
 "stale": []
 }
 },
@@ -11090,7 +11101,7 @@
 },
 "rules": {
 "at": "731df79ce",
-"ok": false,
+"ok": true,
 "stale": []
 }
 },
@@ -11276,7 +11287,7 @@
 },
 "rules": {
 "at": "731df79ce",
-"ok": false,
+"ok": true,
 "stale": []
 }
 },
@@ -11426,7 +11437,7 @@
 },
 "rules": {
 "at": "731df79ce",
-"ok": false,
+"ok": true,
 "stale": []
 }
 },
@@ -11442,7 +11453,7 @@
 },
 "rules": {
 "at": "731df79ce",
-"ok": false,
+"ok": true,
 "stale": []
 }
 },
@@ -11458,7 +11469,7 @@
 },
 "rules": {
 "at": "731df79ce",
-"ok": false,
+"ok": true,
 "stale": []
 }
 },
@@ -11474,7 +11485,7 @@
 },
 "rules": {
 "at": "731df79ce",
-"ok": false,
+"ok": true,
 "stale": []
 }
 },
