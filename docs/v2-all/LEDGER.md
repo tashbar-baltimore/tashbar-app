@@ -17,7 +17,7 @@ Seats are from STATUS.md (sections F, H). Grammar, Writing, Science, History and
 | Math | 4 | 29 | 29 | 26 | 29 | 29 | 29 | 29 | L-45 |
 | Math | 5 | 14 | 14 | 13 | 14 | 14 | 14 | 14 | L-45 |
 | Math | 6 | 17 | 17 | 17 | 17 | 17 | 17 | 17 | L-68 |
-| Math | 7 | 13 | 13 | 11 | 13 | 13 | 13 | 13 | L-68 |
+| Math | 7 | 13 | 13 | 12 | 13 | 13 | 13 | 13 | L-68 |
 | Math | 8 | 17 | 17 | 15 | 17 | 17 | 17 | 17 | L-68 |
 | Word Study and Spelling | K | 46 | 46 | 18 | 20 | 46 | 46 | 46 | WS1 |
 | Word Study and Spelling | 1 | 23 | 23 | 23 | 23 | 23 | 23 | 23 | WS1 |
@@ -46,7 +46,7 @@ Seats are from STATUS.md (sections F, H). Grammar, Writing, Science, History and
 | Science (Niflaos HaBorei) | 1-8 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | no seat yet |
 | History and geography | 2-8 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | no seat yet |
 | Financial literacy | 6-8 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | no seat yet |
-| **All** | | **781** | **778** | **671** | **717** | **774** | **775** | **775** | |
+| **All** | | **781** | **778** | **672** | **717** | **774** | **775** | **775** | |
 
 ## MONDAY: what is left in every required unit (finish 2026-12-28)
 
@@ -63,7 +63,7 @@ Required: Math, Word Study and Spelling, Grammar, capitals and punctuation, Read
 | Math | 4 | 29 | 0 | 0 | 3 | 3 | 23 |
 | Math | 5 | 14 | 0 | 0 | 1 | 0 | 13 |
 | Math | 6 | 17 | 0 | 0 | 0 | 1 | 16 |
-| Math | 7 | 13 | 0 | 0 | 2 | 1 | 10 |
+| Math | 7 | 13 | 0 | 0 | 1 | 2 | 10 |
 | Math | 8 | 17 | 0 | 0 | 2 | 0 | 15 |
 | Word Study and Spelling | K | 46 | 0 | 0 | 28 | 0 | 18 |
 | Word Study and Spelling | 1 | 23 | 0 | 0 | 0 | 0 | 23 |
@@ -87,7 +87,7 @@ Required: Math, Word Study and Spelling, Grammar, capitals and punctuation, Read
 | Reading comprehension | 6 | 13 | 0 | 0 | 0 | 5 | 8 |
 | Reading comprehension | 7 | 12 | 0 | 0 | 2 | 4 | 6 |
 | Reading comprehension | 8 | 12 | 0 | 0 | 1 | 4 | 7 |
-| **All required** | | **776** | **1** | **1** | **69** | **40** | **665** |
+| **All required** | | **776** | **1** | **1** | **68** | **41** | **665** |
 
 **Not required for Monday:** Writing 4 (1), Writing 6 (1), Science (Niflaos HaBorei) 1-8 (1), History and geography 2-8 (1), Financial literacy 6-8 (1). Not in the Monday core (the Royal Road order, HoS 2026-12-20 decision 4: math, word study and spelling, grammar, reading comprehension). Listed, never dropped. HOS QUESTION: are Writing, Science, History and Financial literacy out of the Monday core?
 
@@ -111,8 +111,8 @@ Required: Math, Word Study and Spelling, Grammar, capitals and punctuation, Read
 | M6-VERIFY-M678-S1 | Math | 6 | VERIFY (checks) | 1 | M678-S1 (session_01CJTs1epcLF4T32djrnbZUq (2026-12-22 13:40 UTC; S1-FIX session_01BjtXCSm242N5Ftc7dM72 quiet since about 05:00, two-hour rule): math S1-only FIX g6-math dec7 gcf7, g7-math dec8 circ8 geo8, g8-math root9 real9 (scene that grows and acts on it); lock claude/claim-m678-s1) | COORD | 2026-12-26 | `g6-math/gcf7` |
 | M6-VERIFY-L68-REST | Math | 6 | VERIFY (look) | 15 | L68-REST (session_01MRZDZMb6rhpdKjXMsqWthH (new seat 2026-12-22 04:50 UTC; L-68 quiet since 12-21 15:37, two-hour rule): M6-FIX exp7 fdp7 quad7 and M8-FIX fn9 solve9 sys9 tran9 (not the S1-only ones S1-FIX took); branch claude/compassionate-cannon-x23m69, merged into v2-all; 2026-12-22 04:56 UTC also takes L-68's VERIFY batches M6-VERIFY, M7-VERIFY, M8-VERIFY (28 lessons: rules check and robot play on current files, fix what fails); 2026-12-22 05:20 UTC also takes L-45-G5MULDIV's M5-FIX (g5 pv6a mul6 div6a ord6 expr6 eq6 mdec6 vol6 cgrid6 conv6) and M5-VERIFY (ufr6 mfr6 dfr6): quiet since 12-21 17:34) | L-45-MEAS | 2026-12-27 | `g6-math/exp7` `g6-math/prop7` `g6-math/fdp7` `g6-math/frac7` `g6-math/int7a` `g6-math/int7b` `g6-math/expr7` `g6-math/eq7` `g6-math/ratio7` `g6-math/pct7` `g6-math/stat7` `g6-math/area7` `g6-math/vol7` `g6-math/prob7` `g6-math/quad7` |
 | M6-VERIFY-M678-S1 | Math | 6 | VERIFY (look) | 1 | M678-S1 (session_01CJTs1epcLF4T32djrnbZUq (2026-12-22 13:40 UTC; S1-FIX session_01BjtXCSm242N5Ftc7dM72 quiet since about 05:00, two-hour rule): math S1-only FIX g6-math dec7 gcf7, g7-math dec8 circ8 geo8, g8-math root9 real9 (scene that grows and acts on it); lock claude/claim-m678-s1) | COORD | 2026-12-27 | `g6-math/dec7` |
-| M7-FIX-M678-S1 | Math | 7 | FIX | 2 | M678-S1 (session_01CJTs1epcLF4T32djrnbZUq (2026-12-22 13:40 UTC; S1-FIX session_01BjtXCSm242N5Ftc7dM72 quiet since about 05:00, two-hour rule): math S1-only FIX g6-math dec7 gcf7, g7-math dec8 circ8 geo8, g8-math root9 real9 (scene that grows and acts on it); lock claude/claim-m678-s1) | COORD | 2026-12-25 | `g7-math/circ8` `g7-math/geo8` |
-| M7-VERIFY-M678-S1 | Math | 7 | VERIFY (checks) | 1 | M678-S1 (session_01CJTs1epcLF4T32djrnbZUq (2026-12-22 13:40 UTC; S1-FIX session_01BjtXCSm242N5Ftc7dM72 quiet since about 05:00, two-hour rule): math S1-only FIX g6-math dec7 gcf7, g7-math dec8 circ8 geo8, g8-math root9 real9 (scene that grows and acts on it); lock claude/claim-m678-s1) | COORD | 2026-12-26 | `g7-math/dec8` |
+| M7-FIX-M678-S1 | Math | 7 | FIX | 1 | M678-S1 (session_01CJTs1epcLF4T32djrnbZUq (2026-12-22 13:40 UTC; S1-FIX session_01BjtXCSm242N5Ftc7dM72 quiet since about 05:00, two-hour rule): math S1-only FIX g6-math dec7 gcf7, g7-math dec8 circ8 geo8, g8-math root9 real9 (scene that grows and acts on it); lock claude/claim-m678-s1) | COORD | 2026-12-25 | `g7-math/geo8` |
+| M7-VERIFY-M678-S1 | Math | 7 | VERIFY (checks) | 2 | M678-S1 (session_01CJTs1epcLF4T32djrnbZUq (2026-12-22 13:40 UTC; S1-FIX session_01BjtXCSm242N5Ftc7dM72 quiet since about 05:00, two-hour rule): math S1-only FIX g6-math dec7 gcf7, g7-math dec8 circ8 geo8, g8-math root9 real9 (scene that grows and acts on it); lock claude/claim-m678-s1) | COORD | 2026-12-26 | `g7-math/dec8` `g7-math/circ8` |
 | M7-VERIFY-L68-REST | Math | 7 | VERIFY (look) | 10 | L68-REST (session_01MRZDZMb6rhpdKjXMsqWthH (new seat 2026-12-22 04:50 UTC; L-68 quiet since 12-21 15:37, two-hour rule): M6-FIX exp7 fdp7 quad7 and M8-FIX fn9 solve9 sys9 tran9 (not the S1-only ones S1-FIX took); branch claude/compassionate-cannon-x23m69, merged into v2-all; 2026-12-22 04:56 UTC also takes L-68's VERIFY batches M6-VERIFY, M7-VERIFY, M8-VERIFY (28 lessons: rules check and robot play on current files, fix what fails); 2026-12-22 05:20 UTC also takes L-45-G5MULDIV's M5-FIX (g5 pv6a mul6 div6a ord6 expr6 eq6 mdec6 vol6 cgrid6 conv6) and M5-VERIFY (ufr6 mfr6 dfr6): quiet since 12-21 17:34) | L-45-MEAS | 2026-12-27 | `g7-math/rat8a` `g7-math/rat8b` `g7-math/simp8` `g7-math/eq8` `g7-math/story8` `g7-math/ineq8` `g7-math/prop8` `g7-math/scale8` `g7-math/pct8` `g7-math/int8` |
 | M8-FIX-M678-S1 | Math | 8 | FIX | 2 | M678-S1 (session_01CJTs1epcLF4T32djrnbZUq (2026-12-22 13:40 UTC; S1-FIX session_01BjtXCSm242N5Ftc7dM72 quiet since about 05:00, two-hour rule): math S1-only FIX g6-math dec7 gcf7, g7-math dec8 circ8 geo8, g8-math root9 real9 (scene that grows and acts on it); lock claude/claim-m678-s1) | COORD | 2026-12-25 | `g8-math/root9` `g8-math/real9` |
 | M8-VERIFY-L68-REST | Math | 8 | VERIFY (look) | 11 | L68-REST (session_01MRZDZMb6rhpdKjXMsqWthH (new seat 2026-12-22 04:50 UTC; L-68 quiet since 12-21 15:37, two-hour rule): M6-FIX exp7 fdp7 quad7 and M8-FIX fn9 solve9 sys9 tran9 (not the S1-only ones S1-FIX took); branch claude/compassionate-cannon-x23m69, merged into v2-all; 2026-12-22 04:56 UTC also takes L-68's VERIFY batches M6-VERIFY, M7-VERIFY, M8-VERIFY (28 lessons: rules check and robot play on current files, fix what fails); 2026-12-22 05:20 UTC also takes L-45-G5MULDIV's M5-FIX (g5 pv6a mul6 div6a ord6 expr6 eq6 mdec6 vol6 cgrid6 conv6) and M5-VERIFY (ufr6 mfr6 dfr6): quiet since 12-21 17:34) | L-45-MEAS | 2026-12-27 | `g8-math/fn9` `g8-math/solve9` `g8-math/sys9` `g8-math/est9` `g8-math/rep9` `g8-math/pyth9` `g8-math/tran9` `g8-math/ang9` `g8-math/vol9` `g8-math/data9` `g8-math/table9` |
@@ -169,8 +169,8 @@ Required: Math, Word Study and Spelling, Grammar, capitals and punctuation, Read
 
 | Next step | Rungs |
 |---|---|
-| a person looks at 1366 and phone size | 670 |
-| fix the rules it fails | 104 |
+| a person looks at 1366 and phone size | 671 |
+| fix the rules it fails | 103 |
 | write and build the lesson | 3 |
 | run the rules check (audit.py) | 2 |
 | wire its game half (half.js) | 1 |
@@ -274,33 +274,33 @@ Required: Math, Word Study and Spelling, Grammar, capitals and punctuation, Read
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | MATH.OPS.L04.07 | Divide: share or make groups | `/g3-math/div1.html` | yes | meets | yes, none below 3 | yes: The Sky Bridges | yes | yes (robot, 2026-12-22) | **VERIFY (look)** | rules 1f2f95e9f, play ddcde8431: kept, files unchanged | a person looks at 1366 and phone size | L-23 |
 | MATH.OPS.L04.02 | Divide: times backwards | `/g3-math/div2.html` | yes | meets | yes, none below 3 | yes: The Sky Bridges | yes | yes (robot, 2026-12-22) | **VERIFY (look)** | rules 1f2f95e9f, play ddcde8431: kept, files unchanged | a person looks at 1366 and phone size | L-23 |
-| MATH.PV.L04.01 | Round to the nearest 10 or 100 | `/g3-math/est1.html` | yes | meets | yes, none below 3 | yes: The Builders’ Yard | yes | yes (robot, 2026-12-22) | **VERIFY (look)** | rules 513c6adaf, play 80bfdea94: kept, files unchanged | a person looks at 1366 and phone size | L-23 |
-| MATH.OPS.L04.03 | Estimate first | `/g3-math/est2.html` | yes | meets | yes, none below 3 | yes: The Builders’ Yard R3,R4 | yes | yes (robot, 2026-12-22) | **VERIFY (look)** | rules 513c6adaf, play 80bfdea94: kept, files unchanged | a person looks at 1366 and phone size | L-23 |
-|  | Fractions on a number line | `/g3-math/frac3a.html` | yes | meets | yes, none below 3 | yes: The Bakery | yes | yes (robot, 2026-12-22) | **VERIFY (look)** | rules 513c6adaf, play 80bfdea94: kept, files unchanged | a person looks at 1366 and phone size | L-23 |
-|  | Equal fractions | `/g3-math/frac3b.html` | yes | meets | yes, none below 3 | yes: The Bakery | yes | yes (robot, 2026-12-22) | **VERIFY (look)** | rules 513c6adaf, play 80bfdea94: kept, files unchanged | a person looks at 1366 and phone size | L-23 |
-|  | Whole numbers as fractions | `/g3-math/frac3c.html` | yes | meets | yes, none below 3 | yes: The Bakery | yes | yes (robot, 2026-12-22) | **VERIFY (look)** | rules 513c6adaf, play 80bfdea94: kept, files unchanged | a person looks at 1366 and phone size | L-23 |
-|  | Compare fractions | `/g3-math/frac3d.html` | yes | meets | yes, none below 3 | yes: The Bakery | yes | yes (robot, 2026-12-22) | **VERIFY (look)** | rules 513c6adaf, play 80bfdea94: kept, files unchanged | a person looks at 1366 and phone size | L-23 |
-|  | What a fraction means | `/g3-math/frac3e.html` | yes | meets | yes, none below 3 | yes: The Bakery | yes | yes (robot, 2026-12-22) | **VERIFY (look)** | rules 513c6adaf, play 80bfdea94: kept, files unchanged | a person looks at 1366 and phone size | L-23 |
+| MATH.PV.L04.01 | Round to the nearest 10 or 100 | `/g3-math/est1.html` | yes | meets | yes, none below 3 | yes: The Builders’ Yard | yes | yes (robot, 2026-12-22) | **VERIFY (look)** | rules bc446a4c4, play 80bfdea94: kept, files unchanged | a person looks at 1366 and phone size | L-23 |
+| MATH.OPS.L04.03 | Estimate first | `/g3-math/est2.html` | yes | meets | yes, none below 3 | yes: The Builders’ Yard R3,R4 | yes | yes (robot, 2026-12-22) | **VERIFY (look)** | rules bc446a4c4, play 80bfdea94: kept, files unchanged | a person looks at 1366 and phone size | L-23 |
+|  | Fractions on a number line | `/g3-math/frac3a.html` | yes | meets | yes, none below 3 | yes: The Bakery | yes | yes (robot, 2026-12-22) | **VERIFY (look)** | rules bc446a4c4, play 80bfdea94: kept, files unchanged | a person looks at 1366 and phone size | L-23 |
+|  | Equal fractions | `/g3-math/frac3b.html` | yes | meets | yes, none below 3 | yes: The Bakery | yes | yes (robot, 2026-12-22) | **VERIFY (look)** | rules bc446a4c4, play 80bfdea94: kept, files unchanged | a person looks at 1366 and phone size | L-23 |
+|  | Whole numbers as fractions | `/g3-math/frac3c.html` | yes | meets | yes, none below 3 | yes: The Bakery | yes | yes (robot, 2026-12-22) | **VERIFY (look)** | rules bc446a4c4, play 80bfdea94: kept, files unchanged | a person looks at 1366 and phone size | L-23 |
+|  | Compare fractions | `/g3-math/frac3d.html` | yes | meets | yes, none below 3 | yes: The Bakery | yes | yes (robot, 2026-12-22) | **VERIFY (look)** | rules bc446a4c4, play 80bfdea94: kept, files unchanged | a person looks at 1366 and phone size | L-23 |
+|  | What a fraction means | `/g3-math/frac3e.html` | yes | meets | yes, none below 3 | yes: The Bakery | yes | yes (robot, 2026-12-22) | **VERIFY (look)** | rules bc446a4c4, play 80bfdea94: kept, files unchanged | a person looks at 1366 and phone size | L-23 |
 | MATH.OPS.L04.10 | Find the rule in a pattern | `/g3-math/pat1.html` | yes | meets | yes, none below 3 | yes: The Sky Bridges PT | yes | yes (robot, 2026-12-22) | **VERIFY (look)** | rules 1f2f95e9f, play ddcde8431: kept, files unchanged | a person looks at 1366 and phone size | L-23 |
 | MATH.OPS.L04.04 | Times 0, 1, 2, 5 and 10 | `/g3-math/times1.html` | yes | meets | yes, none below 3 | yes: The Downhill Run | yes | yes (robot, 2026-12-22) | **VERIFY (look)** | rules 1f2f95e9f, play ddcde8431: kept, files unchanged | a person looks at 1366 and phone size | L-23 |
 | MATH.OPS.L04.05 | Times 3, 4 and 6 | `/g3-math/times2.html` | yes | meets | yes, none below 3 | yes: The Downhill Run | yes | yes (robot, 2026-12-22) | **VERIFY (look)** | rules 1f2f95e9f, play ddcde8431: kept, files unchanged | a person looks at 1366 and phone size | L-23 |
 | MATH.OPS.L04.06 | Times 7, 8 and 9 | `/g3-math/times3.html` | yes | meets | yes, none below 3 | yes: The Downhill Run | yes | yes (robot, 2026-12-22) | **VERIFY (look)** | rules 1f2f95e9f, play ddcde8431: kept, files unchanged | a person looks at 1366 and phone size | L-23 |
 | MATH.OPS.L04.01 | Every fact to 10 × 10 | `/g3-math/times4.html` | yes | meets | yes, none below 3 | yes: The Downhill Run | yes | yes (robot, 2026-12-22) | **VERIFY (look)** | rules 1f2f95e9f, play ddcde8431: kept, files unchanged | a person looks at 1366 and phone size | L-23 |
 | MATH.OPS.L04.08 | Times tens: small fact, then the tens | `/g3-math/times5.html` | yes | meets | yes, none below 3 | yes: The Sky Bridges | yes | yes (robot, 2026-12-22) | **VERIFY (look)** | rules 1f2f95e9f, play ddcde8431: kept, files unchanged | a person looks at 1366 and phone size | L-23 |
-| MATH.OPS.L04.09 | Two-step stories | `/g3-math/word3.html` | yes | meets | yes, none below 3 | yes: The Builders’ Yard | yes | yes (robot, 2026-12-22) | **VERIFY (look)** | rules 513c6adaf, play 80bfdea94: kept, files unchanged | a person looks at 1366 and phone size | L-23 |
+| MATH.OPS.L04.09 | Two-step stories | `/g3-math/word3.html` | yes | meets | yes, none below 3 | yes: The Builders’ Yard | yes | yes (robot, 2026-12-22) | **VERIFY (look)** | rules bc446a4c4, play 80bfdea94: kept, files unchanged | a person looks at 1366 and phone size | L-23 |
 |  | Area: count the squares | `/g3-math/meas3a.html` | yes | meets | yes, none below 3 | yes: The Sky Bridges AA | yes | yes (robot, 2026-12-22) | **VERIFY (look)** | rules bc446a4c4, play f4d973654: kept, files unchanged | a person looks at 1366 and phone size | L-23 |
 | MATH.OPS.L04.11 | Square facts (3 x 3, 4 x 4 ...) | `/g3-math/sq1.html` | yes | meets | yes, none below 3 | yes: The Sky Bridges | yes | yes (robot, 2026-12-22) | **VERIFY (look)** | rules 1f2f95e9f, play ddcde8431: kept, files unchanged | a person looks at 1366 and phone size | L-23 |
 | MATH.OPS.L04.12 | Divide by 1, 2, 5, 10 with fact families (her Book 7) | `/g3-math/div3.html` | yes | meets | yes, none below 3 | yes: The Sky Bridges | yes | yes (robot, 2026-12-22) | **VERIFY (look)** | rules 1f2f95e9f, play ddcde8431: kept, files unchanged | a person looks at 1366 and phone size | L-23 |
 | MATH.OPS.L04.13 | Divide by 9 (her Book 7) | `/g3-math/div4.html` | yes | meets | yes, none below 3 | yes: The Sky Bridges | yes | yes (robot, 2026-12-22) | **VERIFY (look)** | rules 1f2f95e9f, play ddcde8431: kept, files unchanged | a person looks at 1366 and phone size | L-23 |
-| MATH.PV.L04.02 | Place value to 10,000 | `/g3-math/pv10k.html` | yes | meets | yes, none below 3 | yes: The Builders’ Yard | yes | yes (robot, 2026-12-22) | **VERIFY (look)** | rules 513c6adaf, play 80bfdea94: kept, files unchanged | a person looks at 1366 and phone size | L-23 |
-| MATH.OPS.L04.14 | Add and subtract 3- and 4-digit numbers | `/g3-math/col3.html` | yes | meets | yes, none below 3 | yes: The Builders’ Yard | yes | yes (robot, 2026-12-22) | **VERIFY (look)** | rules 513c6adaf, play 80bfdea94: kept, files unchanged | a person looks at 1366 and phone size | L-23 |
+| MATH.PV.L04.02 | Place value to 10,000 | `/g3-math/pv10k.html` | yes | meets | yes, none below 3 | yes: The Builders’ Yard | yes | yes (robot, 2026-12-22) | **VERIFY (look)** | rules bc446a4c4, play 80bfdea94: kept, files unchanged | a person looks at 1366 and phone size | L-23 |
+| MATH.OPS.L04.14 | Add and subtract 3- and 4-digit numbers | `/g3-math/col3.html` | yes | meets | yes, none below 3 | yes: The Builders’ Yard | yes | yes (robot, 2026-12-22) | **VERIFY (look)** | rules bc446a4c4, play 80bfdea94: kept, files unchanged | a person looks at 1366 and phone size | L-23 |
 |  | Time to the minute, elapsed time | `/g3-math/time3.html` | yes | meets | yes, none below 3 | yes: The Last Cable Car T1,T2,T3 | yes | yes (robot, 2026-12-22) | **VERIFY (look)** | rules 1f2f95e9f, play ddcde8431: kept, files unchanged | a person looks at 1366 and phone size | L-23 |
-| MATH.OPS.L04.15 | Multiply 2- and 3-digit by 1-digit | `/g3-math/mul3.html` | yes | meets | yes, none below 3 | yes: The Builders’ Yard | yes | yes (robot, 2026-12-22) | **VERIFY (look)** | rules 513c6adaf, play 80bfdea94: kept, files unchanged | a person looks at 1366 and phone size | L-23 |
-| MATH.OPS.L04.16 | Divide with remainders | `/g3-math/rem3.html` | yes | meets | yes, none below 3 | yes: The Builders’ Yard | yes | yes (robot, 2026-12-22) | **VERIFY (look)** | rules 513c6adaf, play 80bfdea94: kept, files unchanged | a person looks at 1366 and phone size | L-23 |
+| MATH.OPS.L04.15 | Multiply 2- and 3-digit by 1-digit | `/g3-math/mul3.html` | yes | meets | yes, none below 3 | yes: The Builders’ Yard | yes | yes (robot, 2026-12-22) | **VERIFY (look)** | rules bc446a4c4, play 80bfdea94: kept, files unchanged | a person looks at 1366 and phone size | L-23 |
+| MATH.OPS.L04.16 | Divide with remainders | `/g3-math/rem3.html` | yes | meets | yes, none below 3 | yes: The Builders’ Yard | yes | yes (robot, 2026-12-22) | **VERIFY (look)** | rules bc446a4c4, play 80bfdea94: kept, files unchanged | a person looks at 1366 and phone size | L-23 |
 |  | Lines, angles, polygons, triangles, quadrilaterals | `/g3-math/geo3.html` | yes | meets | yes, none below 3 | named, not wired: none yet: no game practices shapes (waits on a game for it) | yes | yes (robot, 2026-12-22) | **CONNECT GAME** | named, not wired: none yet: no game practices shapes (waits on a game for it) | wire its game half (half.js) | L-23 |
 |  | Perimeter | `/g3-math/per3.html` | yes | meets | yes, none below 3 | yes: The Sky Bridges AR | yes | yes (robot, 2026-12-22) | **VERIFY (look)** | rules bc446a4c4, play f4d973654: kept, files unchanged | a person looks at 1366 and phone size | L-23 |
 |  | Length, capacity, weight: change units | `/g3-math/unit3.html` | yes | meets | yes, none below 3 | yes: The Last Cable Car U1,U2 | yes | yes (robot, 2026-12-22) | **VERIFY (look)** | rules 1f2f95e9f, play ddcde8431: kept, files unchanged | a person looks at 1366 and phone size | L-23 |
-|  | Tenths and hundredths; money as decimals | `/g3-math/dec3.html` | yes | meets | yes, none below 3 | yes: The Harbour Pilot T1,T2,T3 | yes | yes (robot, 2026-12-22) | **VERIFY (look)** | rules 513c6adaf, play 80bfdea94: kept, files unchanged | a person looks at 1366 and phone size | L-23 |
+|  | Tenths and hundredths; money as decimals | `/g3-math/dec3.html` | yes | meets | yes, none below 3 | yes: The Harbour Pilot T1,T2,T3 | yes | yes (robot, 2026-12-22) | **VERIFY (look)** | rules bc446a4c4, play 80bfdea94: kept, files unchanged | a person looks at 1366 and phone size | L-23 |
 
 ## Math, Grade 4
 
@@ -361,7 +361,7 @@ Required: Math, Word Study and Spelling, Grammar, capitals and punctuation, Read
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | MATH.OPS.L07.03 | Exponents and order of operations | `/g6-math/exp7.html` | yes | meets | yes, none below 3 | yes: The Sky Bridges | yes | yes (robot, 2026-12-22) | **VERIFY (look)** | rules 6ced548bd, play 2be9a48c4: kept, files unchanged | a person looks at 1366 and phone size | L-68 |
 | MATH.ALG.L07.05 | Properties of numbers | `/g6-math/prop7.html` | yes | meets | yes, none below 3 | yes: The Sky Bridges | yes | yes (robot, 2026-12-22) | **VERIFY (look)** | rules 59bedcfe5, play 1fe66b5f3: kept, files unchanged | a person looks at 1366 and phone size | L-68 |
-| MATH.OPS.L07.02 | Multiply and divide decimals | `/g6-math/dec7.html` | yes | meets | yes, none below 3 | yes: The Harbour Pilot M1,M2 | yes | yes (robot, 2026-12-22) | **VERIFY (look)** | rules e3cb19b9d, play 7eb4f1d1c: kept, files unchanged | a person looks at 1366 and phone size | L-68 |
+| MATH.OPS.L07.02 | Multiply and divide decimals | `/g6-math/dec7.html` | yes | meets | yes, none below 3 | yes: The Harbour Pilot M1,M2 | yes | yes (robot, 2026-12-22) | **VERIFY (look)** | rules 31ca7d0ff, play 7eb4f1d1c: kept, files unchanged | a person looks at 1366 and phone size | L-68 |
 | MATH.NUM.L07.02 | Prime factorization, GCF and LCM | `/g6-math/gcf7.html` | yes | meets | yes, none below 3 | yes: The Builders’ Yard | yes | yes (robot, 2026-12-22) | **VERIFY (checks)** | rules pass at a59be54ff is stale (gcf7.js changed) | a person looks at 1366 and phone size | L-68 |
 | MATH.ALG.L07.07 | Fractions, decimals and percents | `/g6-math/fdp7.html` | yes | meets | yes, none below 3 | yes: The Harbour Pilot P1,P2 | yes | yes (robot, 2026-12-22) | **VERIFY (look)** | rules 6ced548bd, play ed3250fed: kept, files unchanged | a person looks at 1366 and phone size | L-68 |
 | MATH.FRAC.L07.01 | Multiply and divide fractions and mixed numbers | `/g6-math/frac7.html` | yes | meets | yes, none below 3 | yes: The Sky Bridges | yes | yes (robot, 2026-12-22) | **VERIFY (look)** | rules 59bedcfe5, play 1fe66b5f3: kept, files unchanged | a person looks at 1366 and phone size | L-68 |
@@ -392,7 +392,7 @@ Required: Math, Word Study and Spelling, Grammar, capitals and punctuation, Read
 | MATH.GEO.L08.01 | Scale drawings, similar figures | `/g7-math/scale8.html` | yes | meets | yes, none below 3 | yes: The Sky Bridges | yes | yes (robot, 2026-12-22) | **VERIFY (look)** | rules 59bedcfe5, play 408554ee0: kept, files unchanged | a person looks at 1366 and phone size | L-68 |
 | MATH.ALG.L08.02 | Percent: proportion, equation, percent of change | `/g7-math/pct8.html` | yes | meets | yes, none below 3 | yes: The Sky Bridges | yes | yes (robot, 2026-12-22) | **VERIFY (look)** | rules 59bedcfe5, play 5e3268dae: kept, files unchanged | a person looks at 1366 and phone size | L-68 |
 | MATH.ALG.L08.06 | Simple interest (rebbe checks: ribbis) | `/g7-math/int8.html` | yes | meets | yes, none below 3 | yes: The Sky Bridges | yes | yes (robot, 2026-12-22) | **VERIFY (look)** | rules 59bedcfe5, play 1fe66b5f3: kept, files unchanged | a person looks at 1366 and phone size | L-68 |
-| MATH.GEO.L08.02 | Circles: circumference and area | `/g7-math/circ8.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Sky Bridges | yes | yes (robot, 2026-12-21) | **FIX** | FAILS MISTAKES S1 (mistakes-baseline.json) | fix the rules it fails | L-68 |
+| MATH.GEO.L08.02 | Circles: circumference and area | `/g7-math/circ8.html` | yes | meets | yes, none below 3 | yes: The Sky Bridges | yes | yes (robot, 2026-12-22) | **VERIFY (checks)** | rules pass at cbeb15529 is stale (circ8.js changed) | a person looks at 1366 and phone size | L-68 |
 | MATH.GEO.L08.03 | Volume of prisms and cylinders | `/g7-math/geo8.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Sky Bridges | yes | yes (robot, 2026-12-21) | **FIX** | FAILS MISTAKES S1 (mistakes-baseline.json) | fix the rules it fails | L-68 |
 
 ## Math, Grade 8
