@@ -1893,12 +1893,12 @@
 "v2/app/g3-math/est2.js"
 ],
 "play": {
-"at": "798efc743",
+"at": "67030cb44",
 "both": true,
 "stale": []
 },
 "rules": {
-"at": "b8c72f2b8",
+"at": "7f87a1dba",
 "ok": true,
 "stale": []
 }
@@ -1909,12 +1909,12 @@
 "v2/app/g3-math/frac3a.js"
 ],
 "play": {
-"at": "798efc743",
+"at": "67030cb44",
 "both": true,
 "stale": []
 },
 "rules": {
-"at": "b8c72f2b8",
+"at": "7f87a1dba",
 "ok": true,
 "stale": []
 }
@@ -1925,12 +1925,12 @@
 "v2/app/g3-math/frac3b.js"
 ],
 "play": {
-"at": "798efc743",
+"at": "67030cb44",
 "both": true,
 "stale": []
 },
 "rules": {
-"at": "b8c72f2b8",
+"at": "7f87a1dba",
 "ok": true,
 "stale": []
 }
@@ -1941,12 +1941,12 @@
 "v2/app/g3-math/frac3c.js"
 ],
 "play": {
-"at": "798efc743",
+"at": "67030cb44",
 "both": true,
 "stale": []
 },
 "rules": {
-"at": "b8c72f2b8",
+"at": "7f87a1dba",
 "ok": true,
 "stale": []
 }
@@ -1973,12 +1973,12 @@
 "v2/app/g3-math/frac3e.js"
 ],
 "play": {
-"at": "798efc743",
+"at": "67030cb44",
 "both": true,
 "stale": []
 },
 "rules": {
-"at": "b8c72f2b8",
+"at": "7f87a1dba",
 "ok": true,
 "stale": []
 }
@@ -2229,12 +2229,12 @@
 "v2/app/g3-math/word3.js"
 ],
 "play": {
-"at": "798efc743",
+"at": "67030cb44",
 "both": true,
 "stale": []
 },
 "rules": {
-"at": "b8c72f2b8",
+"at": "7f87a1dba",
 "ok": true,
 "stale": []
 }
@@ -9957,7 +9957,7 @@
 "v2/app/k-read/r21.js"
 ],
 "play": {
-"at": "4dbc7183b",
+"at": "ae78be509",
 "both": true,
 "stale": []
 },
@@ -9973,9 +9973,11 @@
 "v2/app/k-read/r22.js"
 ],
 "play": {
-"at": "4dbc7183b",
+"at": "ae78be509",
 "both": true,
-"stale": []
+"stale": [
+"v2/app/k-read/r22.js"
+]
 },
 "rules": {
 "at": "38b33e489",
@@ -9989,9 +9991,11 @@
 "v2/app/k-read/r23.js"
 ],
 "play": {
-"at": "4dbc7183b",
+"at": "ae78be509",
 "both": true,
-"stale": []
+"stale": [
+"v2/app/k-read/r23.js"
+]
 },
 "rules": {
 "at": "38b33e489",
@@ -10005,9 +10009,11 @@
 "v2/app/k-read/r24.js"
 ],
 "play": {
-"at": "4dbc7183b",
+"at": "ae78be509",
 "both": true,
-"stale": []
+"stale": [
+"v2/app/k-read/r24.js"
+]
 },
 "rules": {
 "at": "38b33e489",
@@ -10021,9 +10027,11 @@
 "v2/app/k-read/r25.js"
 ],
 "play": {
-"at": "4dbc7183b",
+"at": "ae78be509",
 "both": true,
-"stale": []
+"stale": [
+"v2/app/k-read/r25.js"
+]
 },
 "rules": {
 "at": "38b33e489",
@@ -10037,7 +10045,7 @@
 "v2/app/k-read/r26.js"
 ],
 "play": {
-"at": "4dbc7183b",
+"at": "ae78be509",
 "both": true,
 "stale": []
 },
@@ -10053,7 +10061,7 @@
 "v2/app/k-read/r27.js"
 ],
 "play": {
-"at": "4dbc7183b",
+"at": "ae78be509",
 "both": true,
 "stale": []
 },
@@ -10069,7 +10077,7 @@
 "v2/app/k-read/r28.js"
 ],
 "play": {
-"at": "4dbc7183b",
+"at": "ae78be509",
 "both": true,
 "stale": []
 },
@@ -10085,9 +10093,11 @@
 "v2/app/k-read/r29.js"
 ],
 "play": {
-"at": "4dbc7183b",
+"at": "ae78be509",
 "both": true,
-"stale": []
+"stale": [
+"v2/app/k-read/r29.js"
+]
 },
 "rules": {
 "at": "38b33e489",
@@ -10117,7 +10127,7 @@
 "v2/app/k-read/r30.js"
 ],
 "play": {
-"at": "4dbc7183b",
+"at": "ae78be509",
 "both": true,
 "stale": []
 },
@@ -10133,7 +10143,7 @@
 "v2/app/k-read/r31.js"
 ],
 "play": {
-"at": "4dbc7183b",
+"at": "ae78be509",
 "both": true,
 "stale": []
 },
@@ -10149,7 +10159,7 @@
 "v2/app/k-read/r32.js"
 ],
 "play": {
-"at": "4dbc7183b",
+"at": "ae78be509",
 "both": true,
 "stale": []
 },
@@ -10165,7 +10175,7 @@
 "v2/app/k-read/r33.js"
 ],
 "play": {
-"at": "4dbc7183b",
+"at": "ae78be509",
 "both": true,
 "stale": []
 },
@@ -10181,7 +10191,7 @@
 "v2/app/k-read/r34.js"
 ],
 "play": {
-"at": "4dbc7183b",
+"at": "ae78be509",
 "both": true,
 "stale": []
 },
@@ -10197,7 +10207,7 @@
 "v2/app/k-read/r35.js"
 ],
 "play": {
-"at": "4dbc7183b",
+"at": "ae78be509",
 "both": true,
 "stale": []
 },
@@ -10213,7 +10223,7 @@
 "v2/app/k-read/r36.js"
 ],
 "play": {
-"at": "4dbc7183b",
+"at": "ae78be509",
 "both": true,
 "stale": []
 },
@@ -10229,7 +10239,7 @@
 "v2/app/k-read/r37.js"
 ],
 "play": {
-"at": "4dbc7183b",
+"at": "ae78be509",
 "both": true,
 "stale": []
 },
@@ -10245,7 +10255,7 @@
 "v2/app/k-read/r38.js"
 ],
 "play": {
-"at": "4dbc7183b",
+"at": "ae78be509",
 "both": true,
 "stale": []
 },
@@ -10261,7 +10271,7 @@
 "v2/app/k-read/r39.js"
 ],
 "play": {
-"at": "4dbc7183b",
+"at": "ae78be509",
 "both": true,
 "stale": []
 },
@@ -10293,7 +10303,7 @@
 "v2/app/k-read/r40.js"
 ],
 "play": {
-"at": "4dbc7183b",
+"at": "ae78be509",
 "both": true,
 "stale": []
 },
@@ -10309,7 +10319,7 @@
 "v2/app/k-read/r41.js"
 ],
 "play": {
-"at": "4dbc7183b",
+"at": "ae78be509",
 "both": true,
 "stale": []
 },
@@ -10325,7 +10335,7 @@
 "v2/app/k-read/r42.js"
 ],
 "play": {
-"at": "4dbc7183b",
+"at": "ae78be509",
 "both": true,
 "stale": []
 },
@@ -10341,7 +10351,7 @@
 "v2/app/k-read/r43.js"
 ],
 "play": {
-"at": "4dbc7183b",
+"at": "ae78be509",
 "both": true,
 "stale": []
 },
@@ -10357,7 +10367,7 @@
 "v2/app/k-read/r44.js"
 ],
 "play": {
-"at": "4dbc7183b",
+"at": "ae78be509",
 "both": true,
 "stale": []
 },
@@ -10373,7 +10383,7 @@
 "v2/app/k-read/r45.js"
 ],
 "play": {
-"at": "4dbc7183b",
+"at": "ae78be509",
 "both": true,
 "stale": []
 },
@@ -10389,7 +10399,7 @@
 "v2/app/k-read/r46.js"
 ],
 "play": {
-"at": "4dbc7183b",
+"at": "ae78be509",
 "both": true,
 "stale": []
 },

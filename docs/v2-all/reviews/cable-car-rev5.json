@@ -1,0 +1,76 @@
+{
+ "reviewer": "fresh agent (rev5, did not build it)",
+ "date": "2026-12-22",
+ "commit": "ace627704",
+ "how": "Built v2 to a scratch folder, served on port 8893, played with Playwright (deviceScaleFactor 1, normal speed). time3 trip T1-T3 from the lesson at 1366x768 (slip 'five' on a set job then a read job -> teaching with 'Back to the lesson'; a third 'five' on the T1->T2 ride job -> teaching again) and at 390x844 (two 'five' misses -> teaching). unit3 trip U1-U2 at 390x844 ('ten' twice on The Farm -> teaching, 'ten' again -> teaching, a step-2 compare miss). unit5 trip U3-U5 at 1366x768 ('side' miss on a two-part job with 'then add' shown only after it, 'ten' twice -> teaching on The Lighthouse, five two-step compares at The Dock). U5 alone by keyboard only (digits + Enter on step 1, < = > keys on step 2: all advanced). The plain index.html: start, map ('Postcards: 6 of 9', U5 locked, FN open with cc-stars set) and the finale FN at 1366 and 390 with one miss each, end card and back to the map. A bubble/card overlap probe ran full trips at 390 and 1366 and measured the Rebbe bubble against the job card's question line every 100 ms. Looked at screenshots of: start, story, job (read, set, later, long, down, up, two, compare step 1 and 2), miss bar (set, read, down, two, compare step 2), teaching, ride with gust and bump (car, label, bubble), arrival 'Go on', payoff, end card with postcards, map, finale (dusk tint, red tag, doors bubble). No page errors.",
+ "tests": {
+  "cable-car.js": "5 ok, 0 fails (bank; 1366 time3 trip; 390 unit3; G-CABLE keyboard + two-step compare + ride; map)",
+  "own bank check": "168,000 jobs (3,000 runs of every job of all 9 levels) plus 27,000 compare step-1 conv jobs: every answer re-worked a second way (clock minutes mod 720; k*factor+r; compare amounts parsed back from the left/right text), judge() takes the right answer and rejects a near-miss; conv: same number as the left amount, judged right, near-miss wrong, show.units now matches, spoken line has no hr/min/lb/oz/yd/ft/qt/pt/gal. 0 wrong. 0 'later'/'long' jobs outside 12-55 minutes. 0 finale times at or after 6:45. 0 two-part or compare minutes/seconds off the 5s. 0 'next hour' why lines on non-crossing how-long jobs. Compares come out '=' 33% of the time (9,050 of 27,000)."
+ },
+ "scores": {
+  "1": {"score": 4, "why": "The trip reads as one story: story scenes, the ride carries the bunk from stop to stop ('We ride on! Next stop: The Lighthouse.'), postcards from each place, the finale pays off ('We made the last cable car home!'). Held back: the finale's times jump about and contradict the story: 'We line up at 5:10. The car comes at 6:01.', then 'We line up at 5:21. The car comes at 6:04.', 'The last snack starts at 5:20', then 'The car doors open at 6:21', while the last car leaves at 6:45. Nothing moves the trip's clock forward; the unit stops still have no time of day."},
+  "2": {"score": 4, "why": "Fixed since rev4: the finale's last stretch now has its own cue ('The last car is in sight. Three more jobs!', the red tag 'The car comes in 3/2/1 job(s)', the scene darkens toward dusk) and its last job really says 'The doors are open. One more job and we ride!' / 'Last job, then everyone in!' (seen at 1366 and 390). The ride's gust/bump/slow stop is a gentle, kid-right danger. Held back from 5: tension never builds against the 6:45 deadline itself."},
+  "3": {"score": 4, "why": "The place slides away on the ride, the car sways and swings in the gust, the scene kicks in on right answers, the boys hop and cheer, zoom tricks on quick answers. On the phone the ride's car is now seen big for about 2 s before the card, and the trail turns into 'Whoa! A gust of wind!'. Still: the phone's ride label (.cc-rlabel) is hidden, and during the job the car is a small icon top-right."},
+  "4": {"score": 4, "why": "Same painted cast and red cars, lovely places, the finale now dusk-tinted, postcards use the real paintings. Held back: the finale's postcard and map tile are the Peak painting, not the dusk station; units pictures are still small (jugs, a wood swatch); a ride job on a units stop can have an empty picture area (the 'race is 2 minutes' card)."},
+  "5": {"score": 4, "why": "Taps answer at once; right answers push the scene in, sparkle, the boys hop; streak bubbles are now true ('Three', 'Six', 'Nine' only at 9; 'What a run. Keep it up!' at 12). MUST FIX: on the phone the Rebbe bubble covers the top of the job question for its 3.2 s: measured on unit trips at 390, overlap with the card's question line up to 44 px (two lines), e.g. 'Nine in a row! Maybe you should keep the watch.', 'I hear the cable. The car is close!', 'What a run. Keep it up!'; screenshot: 'Compare 6 gallons and 25 quarts' half under 'Here comes the car!'. At 1366 the ride bubble touches the card's top-left corner by up to 36 px (padding only)."},
+  "6": {"score": 4, "why": "Wrong-on-purpose passes: a miss is a red card, soft sound, one plain line, the right answer shown (ghost hands, units table, '36 + 5 = 41 inches.'), streak to 0, the marker back one flag, a Got it to press; the same slip twice opens the teaching. On the ride a miss gives a new ride job. Small: on the phone the miss bar still sits over the stop name row ('The Farm' cut)."},
+  "7": {"score": 4, "why": "The ride with three events in turn, two-step compares, the stopped watch on time stops, a visitor on units stops, The Farm now has a compare in the middle. Held back: The Farm is still five 'down' jobs plus a 'down' ride job; the visitor line is 'A man at the stand needs help.' everywhere (also at The Lighthouse), and after a miss sends the marker back to job 2 the visitor comes again (seen twice at The Lighthouse)."},
+  "8": {"score": 4, "why": "New: a postcard of each stop's painting, flipped in on the end card ('3 new postcards for your trip!') and kept on the map ('Postcards: 6 of 9', missing ones blank); map with stars and locks, Whole trip bar, money jar. MUST FIX: a stop's stars count the misses of the whole trip so far (R.misses is set once in startRun and never reset at 'Go on'): a perfect T3 after three misses at T1 is saved as 1 star on the map. No trip clock toward 6:45 yet."},
+  "9": {"score": 3, "why": "Music per place and a boss track, wind, glide, crystal/step/sparkle sounds, chapter and summit jingles, mute always there, the stage voice reads jobs and teaching steps. Rebbe's lines (jokes, ride events, doors) are silent text; no character voices (waits on the HoS voice question)."},
+  "10": {"score": 4, "why": "Every move is the skill: turn the hands, type the minutes, type the small unit, compare after converting. Fixed: 'then add N' on two-part jobs shows only after a miss. Held back: compare step 2 is a read-off once the strip prints both numbers; '=' is a third of all compares."},
+  "11": {"score": 4, "why": "Lesson levels match the lessons' skills and numbers (12-55 minutes, never on a 5 for to-the-minute, all five customary facts, metric and time two-part); the same slip twice opens the teaching for that slip with 'Back to the lesson'; the step-2 miss line is now true ('24 quarts is less than 25. Tap <.'). Weak spot: the compare's picture (miss card and teaching) draws the units table with 1, 2, 3 big units because model() reads e.k, which compares do not have: '6 gallons' shows 'gal 1 2 3 / qt 4 8 12' under '24 < 25.'."}
+ },
+ "words": {"score": 3, "lines_to_fix": [
+  "Finale: 'We line up at 5:10. The car comes at 6:01.' and 'The car doors open at 6:21. Set the watch.' contradict 'The last cable car home leaves at 6:45!' and each other -> make finale times climb in order and name what happens ('We reach the platform at 6:01', 'The doors open at 6:40').",
+  "T3 (carried from rev4): 'The canoes go out at 12:06. It ends at 1:01.' -> 'The canoes come back at 1:01.'",
+  "Visitor: 'A man at the stand needs help.' at The Beach and The Lighthouse (there is no stand) -> a line per place ('A fisherman needs help.').",
+  "Compare boxes and job line still show '4 hr 20 min', '4 lb 15 oz' (the spoken line is now full words): fine in the boxes, keep.",
+  "Fixed since rev4 and plain: step-2 miss line, streak lines, 'First change 4 hours 20 minutes to minutes.', the finale doors lines, ride lines, 'A new postcard for your trip!', end-card chizuk ('You stuck with it!', 'That took real thinking!', 'A hard one, and you did it!')."
+ ]},
+ "feel": {"score": 4, "why": "A real little trip: the ride and its stop, Rebbe's warm jokes, the finale that now darkens and counts down by jobs, postcards that pile up. Still mostly a card on a painting, and on a phone a joke bubble can sit on the question."},
+ "pairs": {
+  "time3": {"score": 4, "why": "T1 read/set to the minute (never on a 5), T2 minutes later (mostly across the hour), T3 how long with two watches; 12-55 minutes only (0 outside in 168,000 jobs); ride jobs review the stop just done; keyboard watch works. 'It ends at' for canoes still unclear."},
+  "unit3": {"score": 4, "why": "U1 big to small for all five facts with a compare in the middle, U2 small to big plus two-step compares; slips 'ten', 'plus', 'times', 'same' named and taught. The Farm still mostly 'down'; the compare's picture table stops at 3 big units."},
+  "unit5": {"score": 4, "why": "U3 metric/time and two-part, U4 two-part, U5 compare with parts done as the lesson's 'change to the small unit first'; minutes and seconds in 5s; step-2 miss line true; 'then add' only after a miss."}
+ },
+ "wrong_answers": [
+  "No wrong answer in the bank: 168,000 generated jobs over all 9 levels plus 27,000 compare step-1 jobs, each worked a second way; 0 mismatches; judge() right on the right answer and wrong on a near-miss.",
+  "Wrong picture (fix): compare miss/teaching table shows 1-3 big units whatever the amount (game.js model(): n = Math.min(e.k || 3, 4); cmp jobs have no k), e.g. '6 gallons' with 'gal 1 2 3 / qt 4 8 12' and '24 < 25.'.",
+  "Wrong stars (fix): stop stars use the trip's total misses (R.misses never reset per stop), so later perfect stops are saved with 1-2 stars.",
+  "Wrong story times (fix): finale times go backwards and 'The car comes at 6:01' conflicts with the 6:45 last car and 'doors open at 6:21'."
+ ],
+ "weakest3": [
+  "9 sound: Rebbe's lines are silent; no character voices",
+  "words 3: finale times contradict the story; canoes 'It ends at'; one visitor line for every place",
+  "5/feel on the phone: the Rebbe bubble covers the job question for 3 s (up to 44 px)"
+ ],
+ "one_change_per_weak_score_ordered": [
+  {"score": "5 (must fix)", "change": "Phone: never let .cc-bubble overlap .cc-card h1 (put it under the stop row and push the card down, or show it only while no job card is up); add the overlap check for every bubble, not only the one the test sees."},
+  {"score": "8 (must fix)", "change": "Count misses per stop for its stars (reset a stop counter at 'Go on'; leave R.misses for the trip's end card), so a perfect stop gets 3 stars on the map."},
+  {"score": "1/words/8", "change": "A trip clock: finale (and stop) times climb in order toward 6:45, shown as a small watch in the top bar; finale lines say what each time is ('We reach the platform at 6:01', 'The doors open at 6:40')."},
+  {"score": "11", "change": "Compare picture: model() uses k = floor(a / factor) for cmp (table '1 … 6 / 4 … 24'), so the miss card and teaching match '24 < 25'."},
+  {"score": "words/7", "change": "'The canoes come back at ...'; a visitor line per place; do not repeat the visitor after a miss sends the marker back to job 2."},
+  {"score": "9", "change": "Record Rebbe's lines (rides, rush, doors, streaks) once the HoS answers the voice question in GAME-MEAS-2."},
+  {"score": "7", "change": "Break up The Farm further: one 'up' review job, or make the ride job from The Farm a compare."}
+ ],
+ "rev4_fixes_checked": [
+  {"note": "Step-2 compare miss said 'Change both to <unit> first.'", "status": "fixed ('24 quarts is less than 25. Tap <.')"},
+  {"note": "'Nine in a row' at 12, 15, 18", "status": "fixed ('What a run. Keep it up!' at 12; 'Nine' only at 9)"},
+  {"note": "Finale 'doors' bubble was dead code; finale last stretch had no cue", "status": "fixed (doors bubble seen on the last job at 1366 and 390; 'The last car is in sight. Three more jobs!' and the red tag)"},
+  {"note": "'The car is coming!' banner over Rebbe's bubble (1366) and the jar/miss bar (390)", "status": "fixed (banner gone; the red tag and Rebbe say it) - but the bubble itself now covers the job question on the phone (new must-fix)"},
+  {"note": "Compare step 1 spoken with abbreviations", "status": "fixed ('First change 4 hours 20 minutes to minutes.'; boxes keep the short form)"},
+  {"note": "Two-part compare minutes not in 5s", "status": "fixed (0 off the 5s in 27,000 compares)"},
+  {"note": "'The canoes go out at 2:51. It ends at 3:08.'", "status": "not fixed"},
+  {"note": "Phone ride hidden behind the card; event label not shown", "status": "partly fixed (car big ~2 s before the card, trail says 'Whoa! A gust of wind!'; the label stays hidden on the phone)"},
+  {"note": "8: keepsake per stop and a trip clock", "status": "partly fixed (postcards per stop on the end card and map; no trip clock)"},
+  {"note": "9: record Rebbe's lines", "status": "not fixed (waits on the HoS voice question)"},
+  {"note": "7: The Farm six 'down' in a row", "status": "partly fixed (a compare in the middle; still five 'down' plus a 'down' ride job)"},
+  {"note": "10: 'then add N' printed before he answers", "status": "fixed (shows only after a miss)"},
+  {"note": "56-minute 'later'/'long' jobs", "status": "fixed (0 outside 12-55 in 168,000 jobs)"},
+  {"note": "conv() kept a stale show.units", "status": "fixed (show.units matches the left amount)"},
+  {"note": "Finale background was the Peak at midday", "status": "partly fixed (dusk tint that deepens job by job; still the Peak painting, and its postcard/map tile is the Peak)"},
+  {"note": "Phone miss bar over the stop name", "status": "not fixed (stop name row still covered; question visible)"}
+ ],
+ "best_20s": "The finale's last stretch: 'The last car is in sight. Three more jobs!', the red tag counts 3, 2, 1, the sky goes pink, a compare in two steps (4 gallons = 16 quarts, both bars the same length, '='), Rebbe: 'The doors are open. One more job and we ride!', set the watch to 6:21, payoff: 'We made the last cable car home!' and a new postcard.",
+ "dullest_20s": "The Farm on the phone: 'The bag holds 4 pounds of apples', 'The pitchers hold 6 gallons', 'The rope is 3 yards' - the same down card with the same pad, and 'Here comes the car!' sitting on the top line of the question."
+}

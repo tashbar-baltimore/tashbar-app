@@ -3867,7 +3867,7 @@ window.TOWER_RR = [
    ],
    [
     "pick",
-    "Shuey saw the sign too, and he thought it looked official and important, like something in a newspaper. Zeidy was moving to an apartment two blocks from them. Two blocks! That meant Zeidy for Shabbos lunch every week, Zeidy at every siyum, Zeidy walking him to shul on the dark winter mornings. Shuey ran up the porch steps two at a time.",
+    "Shuey saw the sign too, and he thought it looked official and important, like something in a newspaper. Zeidy was moving to an apartment two blocks from them. Two blocks! That meant Zeidy for Shabbos lunch every week, Zeidy at every siyum, Zeidy walking him to shul on the dark winter mornings. Shuey ran up the porch steps two at a time.\n\nBehind him, Shuey heard Nachum close the car door very slowly, as if it weighed a ton.",
     "How does Shuey see Zeidy's sale, compared with Nachum?",
     [
      "As good news, because Zeidy will live close by.",
@@ -4332,7 +4332,7 @@ window.TOWER_RR = [
    ],
    [
     "pick",
-    "\"You will not walk it,\" said Mr. Ashkenazi. \"You will ask.\"",
+    "\"Six miles,\" Benny said. \"In the rain.\"\n\n\"You will not walk it,\" said Mr. Ashkenazi. \"You will ask.\"",
     "What does Mr. Ashkenazi push Benny to do, instead of sitting still?",
     [
      "Take charge and go get help himself",

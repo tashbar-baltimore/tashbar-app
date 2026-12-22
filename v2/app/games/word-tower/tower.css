@@ -281,3 +281,8 @@ button{font-family:inherit}
 .wt-msg .wt-figpic { display: block; height: 86px; max-width: 60%; object-fit: cover; border-radius: 8px; border: 3px solid #fff; box-shadow: 0 2px 6px rgba(0,0,0,.25); margin: 0 0 4px; }
 .wt-msg .wt-fig i, .wt-msg .wt-s.wt-cap { font-style: italic; font-size: .92em; }
 @media (max-width: 600px) { .wt-msg .wt-figpic { height: 64px; } }
+/* review 2: a long message would push the last lantern below the fold: the card goes compact */
+.wt-card.wt-tight .wt-msg p{font-size:20px;line-height:1.4}
+.wt-card.wt-tight .wt-lantern{font-size:18px;padding:7px 12px}
+.wt-card.wt-tight .wt-ask{margin:6px 0 2px}.wt-card.wt-tight .wt-ask h2{font-size:19px}
+@media (max-width:600px){.wt-card.wt-tight .wt-msg p{font-size:17px}.wt-card.wt-tight .wt-lantern{font-size:16px;padding:6px 10px}}

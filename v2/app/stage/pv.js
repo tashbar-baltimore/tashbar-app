@@ -1330,13 +1330,18 @@
       var drawW = function () {
         $('#wbw').innerHTML = '<p class="wbline">' + (wl.length ? wl.map(function (ti, k) { return '<button class="wbw' + (/^[.?!,]$/.test(wtl[ti]) ? ' wbp' : '') + '" data-wl="' + k + '">' + (it.low && !k ? cap(wtl[ti]) : wtl[ti]) + '</button>'; }).join('') : '<span class="wbph">Tap the words in order.</span>') + '</p>' +
           '<div class="wbtiles">' + wtl.map(function (t, i) { return '<button class="wbt' + (/^[.?!,]$/.test(t) ? ' wbp' : '') + '" data-wb="' + i + '"' + (wl.indexOf(i) >= 0 ? ' disabled' : '') + '>' + t + '</button>'; }).join('') + '</div>' +
-          '<div style="text-align:right"><button class="trade" id="wbk" style="font-size:22px;padding:12px 26px">Check</button></div>';
+          '<div style="text-align:right">' + (it.undo ? '<button class="trade" id="wbu" style="font-size:20px;padding:12px 22px;margin-right:10px;background:#fff;color:#333"' + (wl.length ? '' : ' disabled') + '>Undo</button>' : '') + '<button class="trade" id="wbk" style="font-size:22px;padding:12px 26px">Check</button></div>';
         $$('[data-wb]', $('#wbw')).forEach(function (b) { b.onclick = function () { wl.push(+b.dataset.wb); STAGE.tone([[520 + 30 * wl.length, .04, .07, 'sine']]); drawW(); }; });
         $$('[data-wl]', $('#wbw')).forEach(function (b) { b.onclick = function () { wl.splice(+b.dataset.wl, 1); drawW(); }; });
+        if (it.undo) $('#wbu').onclick = function () { wl.pop(); drawW(); };   /* it.undo (MONDAY QA, g4-11): an Undo that takes the last word back */
         $('#wbk').onclick = function (e) { if (!wl.length) { PV.info('Tap a word first.'); return; }
           var got = wl.map(function (i, k) { return it.low && !k ? cap(wtl[i]) : wtl[i]; }); finish(oks.indexOf(got.join(' ')) >= 0, PV.wjoin(got), e.currentTarget, it.why); };
       };
-      drawW(); return;
+      drawW();
+      if (it.undo) { var wel = document.getElementById('wbw'), wkey = function (e) { if (document.getElementById('wbw') !== wel) { document.removeEventListener('keydown', wkey); return; }   /* keys: Backspace takes the last word back, Enter checks */
+        if (e.key === 'Backspace' && wl.length) { e.preventDefault(); wl.pop(); drawW(); } else if (e.key === 'Enter' && e.target && !/BUTTON/.test(e.target.tagName)) { e.preventDefault(); $('#wbk').click(); } };
+        if (PV._wkey) document.removeEventListener('keydown', PV._wkey); PV._wkey = wkey; document.addEventListener('keydown', wkey); }
+      return;
     }
     if (it.kind === 'pick') {   /* choose the reason: big text buttons */
       /* L.shufPicks (Grade 3-5 math): the choices come in a new order each time, so the right one is never always first (MISTAKES 3c). it.keep keeps the order (Yes / No) */

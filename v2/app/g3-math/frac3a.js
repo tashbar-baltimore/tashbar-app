@@ -67,7 +67,7 @@
   S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['Count the spaces between the marks.', true];
     PV.ask(sc, { kind: 'who', say: 'Where is the dot? Who\'s right?', show: mini(3, 2),
       opts: [{ name: 'Avi', say: '2/4: 4 marks', pic: PIC.avi }, { name: 'Eli', say: '3/2: 3 jumps, dot on 2', pic: PIC.eli }, { name: 'Shmuli', say: '2/3: 3 jumps to 1', pic: PIC.shmuli }], right: 2,
-      why: 'Avi counted the 4 marks. Count the 3 jumps: <b>2/3</b>. Eli turned it upside down.', pay: 'Shmuli counted jumps!' }, 'learn', PV.go);
+      why: 'Avi counted the 4 marks. Count the 3 jumps: <b>2/3</b>. Eli put the 3 on top.', pay: 'Shmuli counted jumps!' }, 'learn', PV.go);
   } });
   S.push({ id: 'teach2', sec: 'learn', label: 'Watch me: find the mark', run: function (sc) {
     PV.playDemo(sc, 'Tap the mark for <em>5/8</em>.', I.place(8, 5), [

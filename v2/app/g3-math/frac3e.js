@@ -9,7 +9,7 @@
   var turn = 0;
   var strip = function (w, a) { return '<div class="fbars" style="width:440px;max-width:86vw;margin:0 auto"><div class="fbrow" style="width:100%"><div class="fbar mine" style="flex:1;width:100%">' + w.map(function (x, i) { return '<span class="fbp' + (i < (a || 0) ? ' on' : '') + '" style="flex:' + x + '"></span>'; }).join('') + '</div></div></div>'; };
   var I = {
-    cut: function (d, a) { d = d || PV.pick([3, 4, 6, 8]); a = a || R(1, d - 1); return { kind: 'fcut', d: d, a: a, say: 'Cut it in ' + d + '. Shade ' + a + '.', short: 'cut ' + a + '/' + d,
+    cut: function (d, a) { d = d || PV.pick([3, 4, 6, 8]); a = a || R(1, d - 1); return { kind: 'fcut', d: d, a: a, say: 'Show <em>' + a + '/' + d + '</em>: cut, then shade.', short: 'cut ' + a + '/' + d,
       why: d + ' equal parts: the bottom is ' + d + '. ' + a + ' shaded: the top is ' + a + '. <b>' + a + '/' + d + '</b>.' }; },
     fair: function () { var ok = R(0, 1), n = R(3, 5), w = []; for (var i = 0; i < n; i++) w.push(ok ? 1 : PV.pick([1, 2, 3])); if (!ok && w.every(function (x) { return x === w[0]; })) w[0] = w[0] + 1;
       return { kind: 'pick', say: 'Is this cut into equal parts?', show: strip(w), opts: ['Yes, ' + n + ' equal parts', 'Yes, ' + (n + 1) + ' equal parts', 'No, not equal'], keep: true, right: ok ? 0 : 2, n: ok ? 'yes, ' + n : 'no', short: 'fair ' + w.join(''),
@@ -27,7 +27,7 @@
     { name: 'Top and bottom', n: 2, gen: function (k) { return k ? I.name() : I.cut(); } },
     { name: 'More parts', n: 2, gen: function (k) { return k ? I.cut(PV.pick([5, 6])) : I.cut(8); } }
   ];
-  var checkSet = function () { return [I.cut(4), I.name(), I.fair(), I.cut(6), I.cut(8), I.cut(3)]; };
+  var checkSet = function () { return [I.cut(4), I.name(), I.fair(), I.name(), I.cut(8), I.cut(3)]; };   /* review 6: two items where he names the fraction himself */
 
   var S = [];
   S.push({ id: 'hook', sec: 'warm', label: 'Zeidy\'s honey cake', run: function (sc) {

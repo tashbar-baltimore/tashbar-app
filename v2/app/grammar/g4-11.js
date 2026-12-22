@@ -8,8 +8,12 @@
    in s when there is one of him (James). Every blank that needs an owner says who owns it in brackets, so he decides
    by the meaning. Sorts and taps show the words with no marks (MISTAKES 32), so the answer never shows by its look.
    Builds on: Level 4, Lesson 10: possessive nouns.
+   MONDAY QA (Meir, 2026-12-22, seat GR4-11-QA): a fourth Watch me teaches many owners on real words (boys', men's) before any task uses it;
+   Together adds a men's item; builds show the first word with its capital, have an Undo, and take Backspace and Enter; archivists -> sailors.
    Engine: gr-unit.js. Story: Book B4, The Map in Zeidy's Attic (the box, the map, the old photo). */
-var T = GR.tap, B = GR.build, So = GR.sort, P = GR.pick, W = GR.who;
+var T = GR.tap, So = GR.sort, P = GR.pick, W = GR.who;
+/* MONDAY QA (Meir): every build shows its first word with its real capital, has an Undo, and takes keys (Backspace, Enter) */
+var B = function () { var it = GR.build.apply(null, arguments); it.low = false; it.undo = true; return it; };
 var BINS = ['Add \'s', 'Add just \'', 'No mark'];
 var SORT = 'Sort: what does the s word need?';
 var FITS = 'Which word fits?';
@@ -39,6 +43,11 @@ GRU({
     { label: 'an owner', title: 'An owner gets the <em>mark</em>.', text: 'Zeidy\'s map showed the harbor.',
       steps: [['Who owns the map? <b>Zeidy</b>.', [0], 'hA'], ['The owner gets <b>\'s</b>: <b>Zeidy\'s</b>.', [0], 'hD'], ['The next word is what he owns: <b>map</b>.', [1], 'hB']],
       end: 'Does it own the next word? Then add the mark.' },
+    { label: 'many owners', title: 'Many owners? Look at the <em>end</em>.', text: 'The boys\' notes and the men\'s caps were on the table.',
+      steps: [['Many <b>boys</b> own the notes. <b>Boys</b> ends in s, so add just <b>\'</b>: <b>boys\'</b>.', [1], 'hA'],
+        ['Many <b>men</b> own the caps. <b>Men</b> does not end in s, so add <b>\'s</b>: <b>men\'s</b>.', [5], 'hD'],
+        ['<b>Notes</b> and <b>caps</b> own nothing. No mark.', [2, 6], 'hB']],
+      end: 'Many owners: ends in s, add just \'. No s at the end, add \'s.' },
     { label: 'both in one', title: 'Ask: does it own the <em>next word</em>?', text: 'The boys\' notes filled two pages.',
       steps: [['<b>Boys\'</b> owns <b>notes</b>. It gets a mark.', [1], 'hD'], ['<b>Notes</b> owns nothing. No mark.', [2], 'hB'], ['<b>Pages</b> owns nothing. No mark.', [5], 'hB']],
       end: 'An owner gets a mark. Just more than one gets none.' }
@@ -47,6 +56,7 @@ GRU({
     T('Zeidys box had two of Yehudas maps.', ['Zeidys', 'Yehudas'], NEEDT, 'Owners: <b>Zeidy\'s</b> box, <b>Yehuda\'s</b> maps. <b>Maps</b> owns nothing.', { hint: 'Which word owns the next word?' }),
     P(FITS, '<b>Yehuda found three ___ in the box.</b>', ['photo\'s', 'photos', 'photos\''], 1, 'The photos own nothing. Just more than one: <b>photos</b>.', { hint: 'Do the photos own something?' }),
     B('The boys\' questions filled two pages.', FIXB, 'Many boys own the questions: <b>boys\'</b>. <b>Pages</b> owns nothing.', ['boys', 'pages\''], { show: S('(Many boys asked them.) The boys questions filled two pages.'), hint: 'Which word owns the next word?' }),
+    P(FITS, '<b>The ___ coats hung by the door.</b> (many men)', ['men\'s', 'mens\'', 'mens'], 0, '<b>Men</b> does not end in s: add \'s. <b>Men\'s</b>.', { hint: 'Does men end in s?' }),
     W('Who is right?', '<b>Two ___ were in the attic.</b>', ['Binyamin', 'boxes'], ['Tzvi Hirsch', 'box\'s'], 0, 'The boxes own nothing: <b>boxes</b>, no mark.', { c: ['Dovid', 'boxes\''], pay: 'Binyamin got it!' })
   ],
   levels: ['Level 1: find the owner', 'Level 2: pick the right word', 'Level 3: build it right'],
@@ -64,7 +74,7 @@ GRU({
     P(FITS, '<b>The ___ bikes were by the door.</b> (many boys)', ['boys', 'boys\'', 'boy\'s'], 1, 'Many boys own the bikes: <b>boys\'</b>.'),
     P(FITS, '<b>Zeidy kept old ___ in the attic.</b>', ['letter\'s', 'letters', 'letters\''], 1, 'The letters own nothing: <b>letters</b>, no mark.'),
     P(FITS, '<b>The ___ pages were brown.</b> (one newspaper)', ['newspapers', 'newspaper\'s', 'newspapers\''], 1, 'One newspaper owns the pages: <b>newspaper\'s</b>.'),
-    P(FITS, '<b>Two ___ helped the boys.</b>', ['archivist\'s', 'archivists\'', 'archivists'], 2, 'They own nothing here: <b>archivists</b>, no mark.')
+    P(FITS, '<b>Two ___ helped the boys.</b>', ['sailor\'s', 'sailors\'', 'sailors'], 2, 'The sailors own nothing here: <b>sailors</b>, no mark.')
   ],
   L3: [
     B('Zeidy\'s box held two maps.', FIXB, 'Zeidy owns the box: <b>Zeidy\'s</b>. <b>Maps</b> owns nothing.', ['Zeidys', 'map\'s'], { show: S('Zeidys box held two maps.') }),

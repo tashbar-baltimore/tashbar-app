@@ -2240,7 +2240,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "507116de95"
+  "src": "a3099e36c5"
  },
  "g3-math/frac3a": {
   "exceptions": [],
@@ -2258,7 +2258,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "1f5cbd566f"
+  "src": "949dbebc4b"
  },
  "g3-math/frac3b": {
   "exceptions": [],
@@ -2276,7 +2276,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "70d7aab91b"
+  "src": "647809f9c3"
  },
  "g3-math/frac3c": {
   "exceptions": [],
@@ -2294,7 +2294,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "bde5ab0020"
+  "src": "44ee27b16a"
  },
  "g3-math/frac3d": {
   "exceptions": [],
@@ -2330,7 +2330,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "2dd87e4311"
+  "src": "d08a9211c3"
  },
  "g3-math/geo3": {
   "exceptions": [],
@@ -2623,7 +2623,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "bedb154da8"
+  "src": "28bc25a6e4"
  },
  "g3-words/ws1": {
   "exceptions": [],
@@ -9059,7 +9059,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "6bf6449e01"
+  "src": "db30ee2335"
  },
  "grammar/g4-12": {
   "exceptions": [],

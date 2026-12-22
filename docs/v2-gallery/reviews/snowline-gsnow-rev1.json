@@ -1,0 +1,31 @@
+{
+ "game": "snowline",
+ "chapter": "WS3 two-letter blends (WS.G2.U03), the G-SNOW upgrade proof",
+ "reviewer": "fresh (did not build it): REV-G-SNOW, session_01DTZeS9JBFNr38SzyewA2MM (seat G-BAKE)",
+ "date": "2026-12-22",
+ "branch": "claude/v2-all",
+ "commit": "ab5702b (last change to v2/app/games/snowline on the shared build at the time of the review)",
+ "how": "Played headless (SwiftShader, NOT a Chromebook) as a boy from the lesson (?skill=WS.G2.U03&from=lesson): 22 gates at 1366x768 with one miss on purpose (gate 5), 8 gates at 390x844 with one miss; 23 pictures (gates, bends, miss, the snow-puff joke, later). Every one of the 47 WS3 items re-solved by hand from its own words (read, sort by blend, sentence fit, rhyme). Sound not heard (headless). Simulated frame rate 5 fps at 1366 and 18 fps at 390 on this machine: says nothing about a Chromebook.",
+ "ingredients": {
+  "1": { "score": 3, "why": "The run has a trail bar, Reb Nosson and the sled race at the end, but what he skis for is not in the world during the run.", "change": "Show the goal on the slope (the lodge, or the sled's load) getting nearer section by section, as the River shows the shul." },
+  "2": { "score": 4, "why": "Sections that change every 4 gates, Icicle Run faster, the horse sled race in the final stretch: tension builds." },
+  "3": { "score": 4, "why": "Bends read as turns (the corduroy and the trees curve), spray on every turn, bump rows to jump, the skier leans." },
+  "4": { "score": 4, "why": "Painted slope, trees and sky; the skier, Reb Nosson and the sled are finished models." },
+  "5": { "score": 3, "why": "A key or tap answers at once and the skier goes. But the stretch before each gate is long: 5-7 s a gate at 390 and 10-13 s at 1366 in this simulation (the slow simulated frame rate stretches it), against about 3-4 s on paper. The gate words are small when the gates first rise at 1366 (about 18-20 px letters), so he waits to read them.", "change": "Measure the pace on a real Chromebook; if it is over about 5 s a gate, shorten the stretch after a quick right answer (zoom) and make the boards bigger when they rise." },
+  "6": { "score": 4, "why": "A miss is a harmless tumble into a snowbank, the WHY card, and the gate comes back; never more fun than a right gate. Note: after the choice the right gate pulses at once, so the gate that comes back can be copied from memory; it comes back later in the run, which softens this." },
+  "7": { "score": 4, "why": "Patrol Bend, Bumpy Meadow, Twin Pines and Icicle Run each change the ground; a twist and the final race." },
+  "8": { "score": 4, "why": "Trail bar of 20, streak (with fireworks at 3, 6, 10), money preview, stars at the end." },
+  "9": { "score": 3, "why": "The recorded music and sounds are named and in the build, but I could not hear them headless.", "change": "A person listens once at a Chromebook (mute and Calm too)." },
+  "10": { "score": 4, "why": "Steering to the gate IS the answer; jumping bump rows is the second job, never a wrong answer." },
+  "11": { "score": 4, "why": "The level from WS.G2.U03 practises exactly two-letter blends with the unit's own words; How to do it on every gate." }
+ },
+ "pairs": { "WS.G2.U03-WS3": { "score": 4, "why": "Read, sort by blend (beginning and ending blends), sentence fit and rhyme, all on the unit's words." } },
+ "wrong_answers": "none (47 of 47 re-solved: e.g. west and mask sort as s-blends, milk and belt as l-blends, 'Cows give us _ to drink' = milk, jack rhymes with crack)",
+ "words": "Clear and short. 'west: Sort by the blend.' reads fine; the snow-puff lines are warm and never about a mistake.",
+ "humor_suspense": "The once-a-run 'Plop!' snow puff in Twin Pines landed on him in my run (harmless, funny, not over the gates). Fireworks only on streaks, never on a miss. Calm not tested by me.",
+ "must_fix": [],
+ "should_fix": ["Bigger gate boards when they first rise at 1366 (read at speed).", "Pace: measure on a Chromebook; shorten the stretch after a quick right answer if over ~5 s a gate.", "Put the run's goal in the world (ingredient 1)."],
+ "verdict": "Passes the ship rule: no score below 3, no wrong answer. Not DONE until a person plays it at 1366 and phone size and a real Chromebook frame rate is recorded.",
+ "not_done": "No Chromebook FPS, no person look or listen, Calm mode not played by me.",
+ "screens_looked_at": ["gates 1366 and 390", "bends (3)", "miss 1366 and 390", "the Plop! snow puff", "after the run"]
+}
