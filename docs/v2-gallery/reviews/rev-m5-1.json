@@ -1,0 +1,239 @@
+{
+ "batch": "M5-VERIFY-L68-REST + M5-VERIFY-G4-FIX (14 g5-math lessons)",
+ "reviewer": "fresh (session_0185JPkz1NDK6c12fpbT68Hm, the G-FLIGHT seat; built none of these lessons)",
+ "date": "2026-12-22",
+ "kind": "lesson",
+ "commit": "v2-all after REV-M4 + this review's pv.js fix",
+ "look": "Board preview https://tashbar-learning-v2--board-att1d7su.web.app/g5-math/<id>.html (after the next rebuild); live 2.0 once published: https://tashbar-learning-v2.web.app/g5-math/<id>.html",
+ "how": "Played all 14 lessons to Done with the shared robot (v2/tests/g2-math-pv.js, G2ONLY = the 14): 1366 all right and 390 with misses, 28 plays, FAILS 0. Recorded the text of every screen and read the lessons' lines (eq6 and expr6 line by line, the rest by their teach and check lines); a script re-did every arithmetic and fraction statement on screen (156 whole-number, 18 fraction; the only flags were chains like 2/3 × 12 = 24/3 = 8 and planted 'Is ... ?' answers, all right). Looked at the 390 contact sheet of mfr6. Claude look, not a person look.",
+ "common": [
+  "MUST, fixed here: stage/pv.js Look again list printed 'undefined' for items with no n (g5 cgrid6 plot items, after a failed check). Now blank there; the reason line names the answer."
+ ],
+ "summary": "14 of 14 pass after the pv.js fix: 0 wrong answers, no score below 3. Small: ufr6 one long line.",
+ "lessons": {
+  "g5-math/eq6": {
+   "scores": {
+    "1 skill stated": 5,
+    "2 builds on": 4,
+    "3 proven order": 5,
+    "4 every tap thinks": 4,
+    "5 words a weak reader gets": 4,
+    "6 How to do it": 4,
+    "7 right answers": 5,
+    "8 pictures": 4,
+    "9 frum/warm/kosher": 5
+   },
+   "lowest score": 4,
+   "wrongAnswers": 0,
+   "why": "Bar model to an equation with a letter, which sign finds n, put n back to check; savings-jar big task; 'What went wrong?' on 6 × n = 84 solved by subtracting."
+  },
+  "g5-math/expr6": {
+   "scores": {
+    "1 skill stated": 5,
+    "2 builds on": 4,
+    "3 proven order": 5,
+    "4 every tap thinks": 4,
+    "5 words a weak reader gets": 4,
+    "6 How to do it": 4,
+    "7 right answers": 5,
+    "8 pictures": 4,
+    "9 frum/warm/kosher": 5
+   },
+   "lowest score": 4,
+   "wrongAnswers": 0,
+   "why": "Words to an expression on the order slip, read one without working it out, compare by structure (7 × (642 + 709) or (642 + 709) × 7)."
+  },
+  "g5-math/ord6": {
+   "scores": {
+    "1 skill stated": 5,
+    "2 builds on": 4,
+    "3 proven order": 5,
+    "4 every tap thinks": 4,
+    "5 words a weak reader gets": 4,
+    "6 How to do it": 4,
+    "7 right answers": 5,
+    "8 pictures": 4,
+    "9 frum/warm/kosher": 5
+   },
+   "lowest score": 4,
+   "wrongAnswers": 0,
+   "why": "Order of operations: which do you do first."
+  },
+  "g5-math/div6b": {
+   "scores": {
+    "1 skill stated": 5,
+    "2 builds on": 4,
+    "3 proven order": 5,
+    "4 every tap thinks": 4,
+    "5 words a weak reader gets": 4,
+    "6 How to do it": 4,
+    "7 right answers": 5,
+    "8 pictures": 4,
+    "9 frum/warm/kosher": 5
+   },
+   "lowest score": 4,
+   "wrongAnswers": 0,
+   "why": "2-digit divisors: guess, times, take away, bring down; where the first digit goes; 'Is 1,472 ÷ 64 = 13?' checks by multiplying (each planted answer really too big or too small)."
+  },
+  "g5-math/div6a": {
+   "scores": {
+    "1 skill stated": 5,
+    "2 builds on": 4,
+    "3 proven order": 5,
+    "4 every tap thinks": 4,
+    "5 words a weak reader gets": 4,
+    "6 How to do it": 4,
+    "7 right answers": 5,
+    "8 pictures": 4,
+    "9 frum/warm/kosher": 5
+   },
+   "lowest score": 4,
+   "wrongAnswers": 0,
+   "why": "Divide by tens and hundreds (take a 0 off each), vans with what is left."
+  },
+  "g5-math/mul6": {
+   "scores": {
+    "1 skill stated": 5,
+    "2 builds on": 4,
+    "3 proven order": 5,
+    "4 every tap thinks": 4,
+    "5 words a weak reader gets": 4,
+    "6 How to do it": 4,
+    "7 right answers": 5,
+    "8 pictures": 4,
+    "9 frum/warm/kosher": 5
+   },
+   "lowest score": 4,
+   "wrongAnswers": 0,
+   "why": "Two rows, estimate first (414 × 97), chairs story."
+  },
+  "g5-math/vol6": {
+   "scores": {
+    "1 skill stated": 5,
+    "2 builds on": 4,
+    "3 proven order": 5,
+    "4 every tap thinks": 4,
+    "5 words a weak reader gets": 4,
+    "6 How to do it": 4,
+    "7 right answers": 5,
+    "8 pictures": 4,
+    "9 frum/warm/kosher": 5
+   },
+   "lowest score": 4,
+   "wrongAnswers": 0,
+   "why": "Layers of cubes; composite crates (5 × 3 × 3 + 3 × 4 × 1 = 57)."
+  },
+  "g5-math/cgrid6": {
+   "scores": {
+    "1 skill stated": 5,
+    "2 builds on": 4,
+    "3 proven order": 5,
+    "4 every tap thinks": 4,
+    "5 words a weak reader gets": 4,
+    "6 How to do it": 4,
+    "7 right answers": 5,
+    "8 pictures": 4,
+    "9 frum/warm/kosher": 5
+   },
+   "lowest score": 4,
+   "wrongAnswers": 0,
+   "why": "Rule to table to points. MUST (fixed in this review at the shared stage): after a failed check the Look again card printed 'undefined' after 'Use the rule. Put the missing point.' (plot items have no n). pv.js now prints nothing there; the reason line names the point ((3, 9)). Replayed at 1366 and 390: no 'undefined'."
+  },
+  "g5-math/conv6": {
+   "scores": {
+    "1 skill stated": 5,
+    "2 builds on": 4,
+    "3 proven order": 5,
+    "4 every tap thinks": 4,
+    "5 words a weak reader gets": 4,
+    "6 How to do it": 4,
+    "7 right answers": 5,
+    "8 pictures": 4,
+    "9 frum/warm/kosher": 5
+   },
+   "lowest score": 4,
+   "wrongAnswers": 0,
+   "why": "Big to small: times; gallons, grams, 2 1/2 kilograms."
+  },
+  "g5-math/ufr6": {
+   "scores": {
+    "1 skill stated": 5,
+    "2 builds on": 4,
+    "3 proven order": 5,
+    "4 every tap thinks": 4,
+    "5 words a weak reader gets": 3,
+    "6 How to do it": 4,
+    "7 right answers": 5,
+    "8 pictures": 4,
+    "9 frum/warm/kosher": 5
+   },
+   "lowest score": 3,
+   "wrongAnswers": 0,
+   "why": "Unlike fractions on jugs cut into equal parts. Small: 'The tenth lines do not land on a mark when the big jug has 9 parts.' is long for a weak reader."
+  },
+  "g5-math/mfr6": {
+   "scores": {
+    "1 skill stated": 5,
+    "2 builds on": 4,
+    "3 proven order": 5,
+    "4 every tap thinks": 4,
+    "5 words a weak reader gets": 4,
+    "6 How to do it": 4,
+    "7 right answers": 5,
+    "8 pictures": 4,
+    "9 frum/warm/kosher": 5
+   },
+   "lowest score": 4,
+   "wrongAnswers": 0,
+   "why": "Fraction of a number and of a fraction on cups and kugel pans he cuts himself; all products right (2/3 of 3/4 = 6/12, 3/4 of 1/4 = 3/16, 2/3 of 12 = 8)."
+  },
+  "g5-math/dfr6": {
+   "scores": {
+    "1 skill stated": 5,
+    "2 builds on": 4,
+    "3 proven order": 5,
+    "4 every tap thinks": 4,
+    "5 words a weak reader gets": 4,
+    "6 How to do it": 4,
+    "7 right answers": 5,
+    "8 pictures": 4,
+    "9 frum/warm/kosher": 5
+   },
+   "lowest score": 4,
+   "wrongAnswers": 0,
+   "why": "Divide a unit fraction by a whole and a whole by a unit fraction on the pan (1/2 ÷ 3 = 1/6; 3 ÷ 1/5 = 15)."
+  },
+  "g5-math/mdec6": {
+   "scores": {
+    "1 skill stated": 5,
+    "2 builds on": 4,
+    "3 proven order": 5,
+    "4 every tap thinks": 4,
+    "5 words a weak reader gets": 4,
+    "6 How to do it": 4,
+    "7 right answers": 5,
+    "8 pictures": 4,
+    "9 frum/warm/kosher": 5
+   },
+   "lowest score": 4,
+   "wrongAnswers": 0,
+   "why": "Move the point for 10 and 100; decimal times whole and decimal."
+  },
+  "g5-math/pv6a": {
+   "scores": {
+    "1 skill stated": 5,
+    "2 builds on": 4,
+    "3 proven order": 5,
+    "4 every tap thinks": 4,
+    "5 words a weak reader gets": 4,
+    "6 How to do it": 4,
+    "7 right answers": 5,
+    "8 pictures": 4,
+    "9 frum/warm/kosher": 5
+   },
+   "lowest score": 4,
+   "wrongAnswers": 0,
+   "why": "Periods to billions; what a digit is worth; number words read right again after the REV-M4 pv.js fix."
+  }
+ }
+}
