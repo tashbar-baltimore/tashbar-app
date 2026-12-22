@@ -323,9 +323,10 @@
   "sn": "Math",
   "g": "6",
   "m": "VERIFY (checks)",
-  "n": 12,
+  "n": 13,
   "ids": [
    "g6-math/prop7",
+   "g6-math/fdp7",
    "g6-math/frac7",
    "g6-math/int7a",
    "g6-math/int7b",
@@ -347,10 +348,9 @@
   "sn": "Math",
   "g": "6",
   "m": "VERIFY (look)",
-  "n": 3,
+  "n": 2,
   "ids": [
    "g6-math/exp7",
-   "g6-math/fdp7",
    "g6-math/quad7"
   ],
   "owner": "L68-REST",
@@ -413,9 +413,8 @@
   "sn": "Math",
   "g": "8",
   "m": "VERIFY (checks)",
-  "n": 8,
+  "n": 7,
   "ids": [
-   "g8-math/fn9",
    "g8-math/est9",
    "g8-math/rep9",
    "g8-math/pyth9",
@@ -433,11 +432,9 @@
   "sn": "Math",
   "g": "8",
   "m": "VERIFY (checks)",
-  "n": 3,
+  "n": 1,
   "ids": [
-   "g8-math/line9",
-   "g8-math/exp9",
-   "g8-math/nonlin9"
+   "g8-math/exp9"
   ],
   "owner": "S1-FIX",
   "rev": "WS6",
@@ -448,8 +445,9 @@
   "sn": "Math",
   "g": "8",
   "m": "VERIFY (look)",
-  "n": 3,
+  "n": 4,
   "ids": [
+   "g8-math/fn9",
    "g8-math/solve9",
    "g8-math/sys9",
    "g8-math/tran9"
@@ -463,9 +461,11 @@
   "sn": "Math",
   "g": "8",
   "m": "VERIFY (look)",
-  "n": 1,
+  "n": 3,
   "ids": [
-   "g8-math/slope9"
+   "g8-math/slope9",
+   "g8-math/line9",
+   "g8-math/nonlin9"
   ],
   "owner": "S1-FIX",
   "rev": "WS6",
@@ -1511,26 +1511,14 @@
   "due": "2026-12-25"
  },
  {
-  "id": "RD5-FIX-RD-CORE",
-  "sn": "Reading comprehension",
-  "g": "5",
-  "m": "FIX",
-  "n": 2,
-  "ids": [
-   "reading/r5-1",
-   "reading/r5-2"
-  ],
-  "owner": "RD-CORE",
-  "rev": "RD-FIX",
-  "due": "2026-12-25"
- },
- {
   "id": "RD5-VERIFY-RD-CORE",
   "sn": "Reading comprehension",
   "g": "5",
   "m": "VERIFY (checks)",
-  "n": 6,
+  "n": 8,
   "ids": [
+   "reading/r5-1",
+   "reading/r5-2",
    "reading/t0004",
    "reading/t0019",
    "reading/t0026",
