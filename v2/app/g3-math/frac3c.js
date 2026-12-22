@@ -36,7 +36,7 @@
   S.push({ id: 'hook', sec: 'warm', label: 'Challah orders', run: function (sc) {
     PV.show(sc, STAGE.say('Erev Shabbos <em>challah orders</em>!') +
       '<div class="scene"><img src="' + PIC.scene + '" alt="A boy lifts the cloth off a braided challah that is cut into pieces and pushed back together"><div class="side">' +
-      '<p>The baker cuts each challah in 4.</p><p>An order says: 8/4 challah.</p><p>How much is that?</p></div></div>');
+      '<p>The baker cuts each challah in 4.</p><p>Shmuel wants 8 pieces. That is 8/4.</p><p>How many challahs is that?</p></div></div>');
     PV.next('Let\'s see');
   } });
   S.push({ id: 'hookb', sec: 'warm', label: 'Challah orders', run: function (sc) {
@@ -81,7 +81,7 @@
       { line: '6 jumps reach 2. <b>6/3 = 2</b>.', mark: '#fl [data-fm="6"]', wait: 1800 }]);
   } });
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Count the jumps to each whole.', true]; PV.ask(sc, I.line(2, 2), 'learn', PV.go); } });
-  S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Top and bottom the same?', true]; PV.ask(sc, I.one(), 'learn', PV.go); } });
+  S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Is the top number the same as the bottom number?', true]; PV.ask(sc, I.one(), 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
   var stars = 1;
   S.push({ id: 'check', sec: 'check', label: 'On your own', run: function (sc) {

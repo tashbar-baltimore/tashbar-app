@@ -8,8 +8,9 @@
   var PIC = { scene: '/pics/core-math-frac0403-today.webp', eli: '/pics/core-f-cast-eli.webp', avi: '/pics/core-f-cast-avi.webp', shmuli: '/pics/core-f-cast-shmuli.webp' };
   var PAIRS = [[1, 2, 4], [1, 2, 6], [1, 2, 8], [1, 3, 6], [2, 3, 6], [1, 4, 8], [3, 4, 8], [2, 4, 8], [1, 2, 10], [2, 5, 10]];
   var turn = 0, NM = { 2: 'half', 3: 'third', 4: 'fourth', 5: 'fifth' };
+  document.head.insertAdjacentHTML('beforeend', '<style>.cards.who .card b{font-size:24px;line-height:1.2}.cards.who .card img{width:56px;height:84px}.cards.who .card{padding:6px 10px}</style>');   /* review 8: the Who's right cards fit at 768 */
   var bars = function (d1, a1, d2, a2) { return '<div class="fbars"><div class="fbrow"><span class="fbl">' + a1 + '/' + d1 + '</span><div class="fbar">' + PV.fbarH(d1, a1) + '</div></div>' +
-    '<div class="fbrow"><span class="fbl">' + a2 + '/' + d2 + '</span><div class="fbar mine">' + PV.fbarH(d2, a2) + '</div></div></div>'; };
+    '<div class="fbrow"><span class="fbl">' + (a2 || '?') + '/' + d2 + '</span><div class="fbar mine">' + PV.fbarH(d2, a2) + '</div></div></div>'; };
   var I = {
     cover: function (p) { p = p || PV.pick(PAIRS); var a = p[0], b = p[1], d = p[2], n = a * d / b; return { kind: 'fbar', a: a, b: b, d: d, n: n, say: 'Shade the same as ' + a + '/' + b + '.', short: 'cover ' + p.join('/'),
       why: 'Each ' + NM[b] + ' is cut in ' + d / b + '. ' + a + ' × ' + d / b + ' = ' + n + ': <b>' + a + '/' + b + ' = ' + n + '/' + d + '</b>.' }; },
@@ -25,7 +26,7 @@
   var LEVELS = [
     { name: 'Level 1: one piece', n: 2, gen: function (k) { return [function () { return I.cover([[1, 2, 4], [1, 2, 6], [1, 2, 8]][turn++ % 3]); }, function () { return I.cover([1, 3, 6]); }, function () { return I.cover([1, 4, 8]); }, function () { return I.cover([1, 2, 10]); }][k](); } },
     { name: 'Level 2: more than one piece', n: 2, gen: function (k) { return [function () { return I.cover(PV.pick([[2, 3, 6], [3, 4, 8], [2, 5, 10]])); }, I.same, function () { return I.name(); }, function () { return I.cover(); }][k](); } },
-    { name: 'Level 3: cut every piece', n: 2, gen: function (k) { return [function () { return I.name(); }, function () { return I.cover(); }, function () { return I.name(); }, I.same][k](); } }
+    { name: 'Level 3: find the same share', n: 2, gen: function (k) { return [function () { return I.name(); }, function () { return I.cover(); }, function () { return I.name(); }, I.same][k](); } }
   ];
   var checkSet = function () { return [I.cover([1, 2, 4]), I.name([1, 3, 6]), I.same(), I.cover([3, 4, 8]), I.name([2, 3, 6]), I.cover([1, 2, 6])]; };
 
