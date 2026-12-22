@@ -24,10 +24,10 @@ GRU({
   ],
   teach: [
     { label: 'belongs to', title: "Add <em>'s</em> to show who owns it.", text: "Shmuli's spoon is in the bowl.",
-      steps: [["Whose spoon? <b>Shmuli's</b>.", [0], 'hA'], ["The <b>'s</b> says: it belongs to Shmuli.", [0], 'hD'], ['The thing he owns comes next: <b>spoon</b>.', [1], 'hB']],
+      steps: [["Whose spoon? <b>Shmuli's</b>.", [0], 'hA'], ["This little sign <b>'</b> is an <b>apostrophe</b>. After it comes <b>s</b>.", [0], 'hD'], ["The <b>'s</b> says: it belongs to Shmuli.", [0], 'hD'], ['The thing he owns comes next: <b>spoon</b>.', [1], 'hB']],
       end: "One owner: add 's, then the thing he owns." },
-    { label: 'the apostrophe', title: 'This little sign <em>\'</em> is an apostrophe.', text: "Abba's oven is very hot.",
-      steps: [["<b>Abba</b> + <b>'s</b> = <b>Abba's</b>.", [0], 'hA'], ['This little sign \' is an <b>apostrophe</b>.', [0], 'hB'], ['Write the apostrophe up high, then the s.', []]],
+    { label: 'the apostrophe', title: 'The apostrophe goes up <em>high</em>.', text: "Abba's oven is very hot.",
+      steps: [["<b>Abba</b> + <b>'s</b> = <b>Abba's</b>.", [0], 'hA'], ['It sits up high, at the top of the letters.', [0], 'hB'], ['Write the apostrophe up high, then the s.', []]],
       end: 'The apostrophe goes up high, before the s.' },
     { label: 'not every s', title: 'Not every <em>s</em> gets an apostrophe.', text: "Zeidy's cakes are on the table.",
       steps: [["<b>Zeidy's</b>: the cakes belong to Zeidy. An apostrophe!", [0], 'hA'], ['<b>Cakes</b>: just more than one. No apostrophe!', [1], 'hB'], ["Owner? Add 's. More than one? Just s.", []]],
