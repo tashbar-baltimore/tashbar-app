@@ -4,6 +4,7 @@ KRU({
 id: 'g1-ends', rung: 'G1-R23', kind: 'ends', scene: 'snack', skill: "I can read words that end in s, ing and ed.", builds: "G1-R22: two-part words",
 game: { game: 'snowline', skill: 'WS.G1.R23' },
 known: [],
+warm: function () { return __KR.joinW(); },   /* the warm-up reviews G1-R22: build a two-part word */
 today: "Today: the <em>end</em> of a word.", todayPic: ['jump + ing', 'jumping'],
 done: { say: "I can read word endings!", home: "Find two cups at home. Say cup, cups." }
 });

@@ -4,6 +4,7 @@ KRU({
 id: 'g1-parts', rung: 'G1-R22', kind: 'parts', scene: 'ship', skill: "I can read a long word in two parts.", builds: "G1-R21: oo (moon, book)",
 game: { game: 'snowline', skill: 'WS.G1.R22' },
 known: [],
+warm: function () { return __KR.claps(); },   /* the warm-up: clap the parts of a word (K-R3), the step before reading them */
 today: "Today: long words have <em>parts</em>.", todayPic: ['sun + set', 'sunset'],
 done: { say: "I can read long words!", home: "Read napkin and sunset to Abba." }
 });

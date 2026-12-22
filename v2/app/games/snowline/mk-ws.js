@@ -362,12 +362,17 @@ units.forEach(({ g, n, U, newRule }) => {
 { const KR = fs.readFileSync(path.join(__dirname, '..', '..', 'k-read', 'kr-unit.js'), 'utf8'), grab = (nm) => new Function('return ' + new RegExp('var ' + nm + ' = ([\\[{][\\s\\S]*?[\\]}]);').exec(KR)[1])();
   const PARTS = grab('PARTS'), ONE = grab('ONE'), ENDS = grab('ENDS'), ED = grab('ED');
   const pw = Object.keys(PARTS), items = [], rot = (a, k, n) => Array.from({ length: n }, (_, j) => a[(k + j) % a.length]);
-  pw.forEach((w, i) => { const at = PARTS[w][0].length, cut = (k) => w.slice(0, k) + '-' + w.slice(k), wr = [at - 1, at + 1].filter((k) => k > 1 && k < w.length - 1);
-    if (wr.length < 2) wr.push(at + 2 < w.length - 1 ? at + 2 : at - 2);
-    wr.forEach((k, j) => { if (/^hell/.test(w.slice(k))) wr[j] = at + 2 < w.length - 1 ? at + 2 : at - 2; });   /* never a piece that reads as a rude word (eggs-hell) */
-    items.push(['split', w, cut(at)].concat(wr.slice(0, 2).map(cut)));
+  /* fresh review 1 (ws1-connec-g1r-rev1.json): a wrong cut must not also be two readable parts (muff-in, butt-on), and the right cut must not
+     always sit between the two wrong ones: half the words get both wrong cuts on one side */
+  const BADCUT = /^(muff|butt|hell)$|^(in|on|hell)$/;
+  pw.forEach((w, i) => { const at = PARTS[w][0].length, cut = (k) => w.slice(0, k) + '-' + w.slice(k), ok = (k) => k >= 1 && k < w.length && k !== at && !BADCUT.test(w.slice(0, k)) && !BADCUT.test(w.slice(k));
+    const pref = i % 2 ? [at + 1, at + 2, at - 1, at - 2, at + 3] : [at - 1, at + 1, at - 2, at + 2, at + 3], wr = pref.filter(ok).slice(0, 2);
+    if (i % 4 === 1) wr.reverse();
+    items.push(['split', w, cut(at)].concat(wr.map(cut)));
     const dd = nearest(w, pw, 2); if (dd.length === 2) items.push(['read', w].concat(dd)); });
+  /* beats: 'Which word has 1 beat?' and 'Which word has 2 beats?' in turn, so the shortest or the longest gate is not always right */
   ONE.forEach((w, i) => items.push(['split', '#1', w].concat(rot(pw, i * 3, 2))));
+  pw.slice(0, 5).forEach((w, i) => items.push(['split', '#2', w].concat(rot(ONE, i * 2 + 1, 2))));
   rows.push({ id: 'G1R22', g: 1, n: 22, ch: CH(22), skill: 'WS.G1.R22', lesson: 'g1-words/parts', name: 'read a long word in two parts',
     rule: 'A long word has two parts. Read each part. Then read them fast: sun, set, sunset.', sortSay: 'Which word?', example: 'sun + set = sunset', beats: pw.reduce((o, w) => (o[w] = PARTS[w].join('-'), o), {}), items });
   /* ends: the families of the lesson's words (cat, cats; jump, jumping, jumped) */
