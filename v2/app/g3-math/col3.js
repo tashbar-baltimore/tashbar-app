@@ -21,7 +21,7 @@
     est: function () { var p = addPair(), r = function (x) { return Math.round(x / 100) * 100; }, e = r(p[0]) + r(p[1]), dd = PV.pick(e > 2000 ? [[1000, -1000], [1000, 2000], [-1000, -2000]] : [[1000, -1000], [1000, 2000]]), o = [e, e + dd[0], e + dd[1]].map(F), sh = [0, 1, 2].sort(function () { return Math.random() - .5; });
       return { kind: 'pick', say: 'About how much? Round to hundreds.', show: big(F(p[0]) + ' + ' + F(p[1])), opts: sh.map(function (i) { return o[i]; }), right: sh.indexOf(0), n: F(e), short: 'about ' + F(p[0]) + ' + ' + F(p[1]),
         why: F(p[0]) + ' is about ' + F(r(p[0])) + '. ' + F(p[1]) + ' is about ' + F(r(p[1])) + '. About <b>' + F(e) + '</b>.' }; },
-    back: function () { var p = subPair(), d = p[0] - p[1]; return { kind: 'pad', n: p[0], say: 'Check it by adding.', show: big(F(p[0]) + ' − ' + F(p[1]) + ' = ' + F(d)) + '<p style="text-align:center;font-size:22px;margin:6px 0 0">' + F(d) + ' + ' + F(p[1]) + ' = ?</p>', short: 'check ' + F(d) + ' + ' + F(p[1]),
+    back: function () { var p = subPair(), d = p[0] - p[1]; return { kind: 'col', act: true, op: '+', a: d, b: p[1], n: p[0], sceneHtml: slip(p[0], '−', p[1]), say: 'Check ' + F(p[0]) + ' − ' + F(p[1]) + ' = ' + F(d) + '. Add back in columns.',   /* he checks in columns, not in his head (review l23g3-s1-fresh3) */ short: 'check ' + F(d) + ' + ' + F(p[1]),
       why: 'Add back: ' + F(d) + ' + ' + F(p[1]) + ' = <b>' + F(p[0]) + '</b>. It matches, so the take-away was right.' }; },
     /* four kinds: two where the word misleads ('more' takes away, 'left' adds), and the why comes from the story, not one word (MISTAKES 7b) */
     story: function () { var t = R(0, 3), p = t === 0 || t === 3 ? addPair() : subPair(), a = F(p[0]), b = F(p[1]), it;

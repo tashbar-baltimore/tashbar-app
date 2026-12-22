@@ -392,6 +392,11 @@
      `moves` by itself, one short line each: { line, sel (a button of the model to press), times (press it n times), mark (a button to
      light up, never pressed: the answer he will tap), wait (ms) }. Nothing he taps counts and nothing is paid; it never presses a button
      that checks. It ends 'Your turn! I will help' (or it.end) and goes to done (default PV.go). */
+  /* PV.keep(I, val): what he made, kept for the grower (review l23g3-s1-fresh3: "the grower is a counter, not the math").
+     Wraps each generator in I so a right answer pushes val(item) (a short label) on the list it returns; draw() shows the list on the pieces. */
+  PV.keep = function (I, val) { var L = []; Object.keys(I).forEach(function (k) { var g = I[k]; if (typeof g !== 'function') return;
+    I[k] = function () { var it = g.apply(null, arguments); if (it && typeof it === 'object' && !it.onRight) { var v = val(it); if (v != null && v !== '') it.onRight = function () { L.push(String(v)); }; } return it; }; }); return L; };
+  PV.keepTag = 'display:flex;align-items:center;justify-content:center;overflow:hidden;white-space:nowrap;font:900 clamp(7px,.85vw,12px)/1 system-ui,sans-serif;color:#fff;text-shadow:0 1px 2px #000;';
   PV.playDemo = function (sc, title, it, moves, done) {
     var d = {}; for (var k0 in it) d[k0] = it[k0]; d.say = title; d.hint = null; d.pay = ''; d.onRight = null; PV.nextHint = null;
     PV.ask(sc, d, 'learn', function () {});
@@ -399,7 +404,7 @@
     var cmd = document.querySelector('.st-cmd');
     if (cmd) { cmd.insertAdjacentHTML('beforebegin', '<p class="demo-mine">My turn. Just watch.</p>'); cmd.insertAdjacentHTML('afterend', '<ol class="demo" id="dmo"></ol>'); }
     var nav = $('#nav'); if (nav) nav.innerHTML = '';
-    var k = 0, press = function (sel) { var el = sel && document.querySelector(sel); if (el) el.click(); };
+    var k = 0, press = function (sel) { var el = sel && document.querySelector(sel); if (!el) return; if (el.click) el.click(); else el.dispatchEvent(new MouseEvent('click', { bubbles: true })); };   /* SVG corners have no .click() */
     var step = function () {
       if (k >= moves.length) { var rl0 = $('#rl'); if (rl0) rl0.innerHTML = ''; document.body.classList.remove('pv-demoing'); [].forEach.call(document.querySelectorAll('.pv-task button,#pvspots button'), function (b) { if (!b.closest('#nav')) b.disabled = true; }); ['dlk', 'trk', 'hsk', 'fak', 'shk', 'mkc', 'dck', 'actok', 'flk', 'fck', 'agk', 'hck', 'matck'].forEach(function (id) { var b = document.getElementById(id); if (b) b.style.visibility = 'hidden'; });
         PV.next(it.end || 'Your turn! I will help', function () { document.body.classList.remove('pv-demoing'); (done || PV.go)(); }); return; }

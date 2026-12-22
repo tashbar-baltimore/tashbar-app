@@ -22,6 +22,7 @@
       return { kind: 'findall', cards: cards, find: find.map(String), say: 'Tap every number that rounds to ' + T + '.', short: 'rounds to ' + T,
         why: 'From ' + (T - 5) + ' up to ' + (T + 4) + ' rounds to ' + T + ': <b>' + find.join(', ') + '</b>.' }; }
   };
+  var KEPT = PV.keep(I, function (it) { return typeof it.n === 'number' && it.kind !== 'pick' ? PV.fmt(it.n) : null; });   /* the grower shows what he made */
   var LEVELS = [   /* F6: a short try of 6 on the can-drive wall; The Builders' Yard does the rest of the practice */
     { name: 'Tens', n: 2, gen: function (k) { return k ? I.half() : I.ten(); } },
     { name: 'Bigger numbers', n: 2, gen: function (k) { return k ? I.ten(R(101, 189)) : I.half(true); } },
@@ -98,9 +99,9 @@
   window.addEventListener('DOMContentLoaded', function () { PV.run({ lean: true, game: { game: 'yard', skill: 'MATH.PV.L04.01' }, shufPicks: true, scene: { pic: PIC.scene, alt: 'Boys pack cans and boxes of pasta into cardboard boxes while their rebbe tapes one shut',
     /* every first-try right answer puts a can in the big box */
     grows: { drawn: true },   /* the cans are drawn by draw() below (no picture pieces) */
-    draw: function (grew) { var k = Math.min(18, STAGE.state ? STAGE.state().filled : 0), h = '', C = ['#c0392b', '#2e7a3c', '#d4a017'];
-      for (var i = 0; i < k; i++) { var row = Math.floor(i / 9), x = 38 + (i % 9) * 3.6 + row * 1.8, y = 79 - row * 6;
-        h += '<span class="' + (grew && i === k - 1 ? 'pv-piece new' : 'pv-piece') + '" style="left:' + x + '%;top:' + y + '%;width:3.2%;height:7%;transform:translate(-50%,-50%);border-radius:3px/6px;' +
-          'background:linear-gradient(90deg,#8d9096,#e8e9ec 40%,#9a9ca1);box-shadow:inset 0 -6px 0 ' + C[i % 3] + ',inset 0 6px 0 ' + C[i % 3] + ',0 2px 3px rgba(0,0,0,.35)"></span>'; }
+    draw: function (grew) { var P = KEPT.slice(-18), k = P.length, h = '', C = ['#c0392b', '#2e7a3c', '#d4a017'];
+      for (var i = 0; i < k; i++) { var row = Math.floor(i / 9), x = 37 + (i % 9) * 3.9 + row * 1.9, y = 79 - row * 6;
+        h += '<span class="' + (grew && i === k - 1 ? 'pv-piece new' : 'pv-piece') + '" style="' + PV.keepTag + 'left:' + x + '%;top:' + y + '%;width:3.7%;height:7%;transform:translate(-50%,-50%);border-radius:3px/6px;' +
+          'background:linear-gradient(90deg,#8d9096,#e8e9ec 40%,#9a9ca1);box-shadow:inset 0 -6px 0 ' + C[i % 3] + ',inset 0 6px 0 ' + C[i % 3] + ',0 2px 3px rgba(0,0,0,.35)">' + P[i] + '</span>'; }
       return h; } }, photos: [['/pics/plain-tin-can.webp', 'A plain metal can standing on a table']], id: 'g3-est1', skill: 'I can round a number to the nearest ten or hundred.', builds: 'Numbers on a number line, and times tens', grower: { label: 'Cans counted', slots: 40 }, screens: S }); });
 })();
