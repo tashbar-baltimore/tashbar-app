@@ -82,6 +82,7 @@ module.exports = async function (browser) {
       const id = st.pv.id, ai = st.ai || {}, inCheck = /On your own ·/.test(st.head), fresh = JSON.stringify(ai) !== lastAi;
       if (st.next && (/ok|no|info/.test(st.fb) || /^(hook|teach\d|check)$/.test(id) || /You got/.test(st.h1))) { await next(); continue; }
       if (id === 'hook2') { await clickAll('[data-a]'); await clickAll('[data-t]'); await clickAll('.dg:not(.pick)'); if (await pg.$('.card[data-c="1"]:not(.pick)')) await pg.click('.card[data-c="1"]'); continue; }
+      if (/^teach/.test(id) && !st.next && await pg.$('#dmo')) { await pg.waitForSelector('#next', { timeout: 30000 }); continue; }   /* PV.sceneDemo / PV.playDemo: the guide shows it, then Next */
       if (/^teach/.test(id) && await pg.$('[data-g]:not(.pick)')) { await clickAll('[data-g]:not(.pick)'); continue; }
       if (id === 'teach1' && await pg.$('[data-m]')) { for (const i of [0, 1, 2]) await pg.click(`[data-m="${i}"]`); continue; }
       if (id === 'oops' && await pg.$('#nc [data-p]')) { const k = await pg.evaluate(() => window.__oops); await pg.click(`#nc [data-p="${k}"]`); continue; }

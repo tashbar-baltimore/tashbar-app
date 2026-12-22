@@ -4,7 +4,7 @@
  "NOTE": "2.0 lesson format v4 (Story Case), Grade 7, the 'Prove it with the text' ladder (RL.x.1). He reads a whole library story as a case file. Each question is pick-and-prove: he decides what the text says outright, what he can infer, or whether one quote is enough, then taps the story words that prove it. The last case is a new text, alone, with no hints; its picture shows only after he answers.",
  "meta": {
   "jobId": "T-0005",
-  "version": 7,
+  "version": 8,
   "status": "PREVIEW READY",
   "from1": {
    "lessonId": "READ.COMP.L08.14",
@@ -19,7 +19,7 @@
   "pathPosition": "after READ.COMP.L08.13 Is It Sound?. Ladder 'Prove it with the text': Grade 6 READ.COMP.L07.01 Show Me the Proof, then this lesson, then Grade 8 READ.COMP.L09.15 Evidence That Does Not Belong.",
   "builder": "Claude Code session (Dec 13)",
   "reviewer": "",
-  "lastChanged": "2026-12-18",
+  "lastChanged": "2026-12-22 Z-READ: s8 decoy now ruled out by the text; check Q3 evidence reads as one clear sentence",
   "playedVersion": 7,
   "playedBy": "session play robot (build-kit/play-record.js): laptop 1366x768 and phone 390x844, 2+ misses on purpose",
   "playedDate": "2026-12-18"
@@ -302,7 +302,7 @@
     "q": "What can you infer about why Mama signs?",
     "choices": [
      "It is worth the risk, for everyone's sake",
-     "Tatty's argument finally won her over",
+     "Tatty told her she had to sign",
      "She has stopped worrying now that doctors will watch"
     ],
     "answer": "It is worth the risk, for everyone's sake",
@@ -686,11 +686,11 @@
     {
      "q": "Claim: Yaakov planned ahead to welcome the newcomer. Which evidence is enough?",
      "choices": [
-      "Once new, he kept a seat free for weeks",
+      "He kept a seat free for weeks, since he was once new",
       "He smiled at the new boy from his seat",
       "He sits in the third row with a clear view"
      ],
-     "answer": "Once new, he kept a seat free for weeks",
+     "answer": "He kept a seat free for weeks, since he was once new",
      "proof": [
       "the one he had kept free since Rosh Chodesh",
       "he had been the new boy"

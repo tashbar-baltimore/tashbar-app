@@ -133,5 +133,9 @@
    ],
    "notes": "Fixed: the skill line is now 'I can do 1/2 / 3 and 3 / 1/2.' (short, unit fractions); 'box' is gone ('What number is missing?'); the pieces story asks match ('How many boys get a piece?'). All keys right (share 1/(b x w), pieces w x b, flip w or b, who = Naftali). Robot plays to Done at both sizes, no page errors; share and pieces acts work at 390. Short try is 6 items (1b shape). Should fix: the file header still says the old skill line."
   }
- }
+ },
+ "supersedes": [
+  "l68-rest-g5.json",
+  "l45-g5frac-fresh.json"
+ ]
 }

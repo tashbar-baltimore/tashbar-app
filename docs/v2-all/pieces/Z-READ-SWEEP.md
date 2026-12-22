@@ -46,19 +46,19 @@ Shared pattern: some wrong choices are absurd or use absolutes (always, never, r
 
 | Page | Verdict | Exact items to fix |
 |---|---|---|
-| t0005 | MINOR | s8 decoy "Tatty's argument finally won her over" is partly supported: use one the text rules out; check Q3 stem reword ("He kept a seat free for weeks because he was once new.") |
-| t0008 | MINOR | s2 answer guessable from "always" in the wrong choice; case Q2 key lifted from the tip, decoy "Cards never charge interest to anyone" absurd |
-| t0014 | MINOR | F4 s5 "the two men", "Kenny" never introduced; F4 s6 "Inside" with no drawer; F4 check: say "his brother Chaim"; absurd theme decoys (s11, case Q2) |
-| t0015 | MINOR | s8 "fair, objective summary": option 1 is also objective, twin option 2 says "drives" (text: "brought"); s9 and case: two "luck" choices, odd one out is the key; check story repeats t0005's wallet plot |
-| t0021 | MINOR | check Q4 (why a bell, not the lights) not stated, and "Zeidy had taught him" also supported; Q2 = Q4; s6 says rain at noon, s3 says snow at lunch; absurd "sledding" decoys |
-| t0022 | MINOR | F5 s6 key "jealous about the front page": Eli's story is already on it; use "he treats a wish as proof" |
-| t0028 | MINOR | F5 s7 "where Nachum had put it down" should be Shuey; F4 s6 untagged "He's angry at something." and three he/him; check: Q1 = Q2, copy-the-sentence |
+| t0005 | FIXED 12-22 (v8) (was MINOR) | s8 decoy "Tatty's argument finally won her over" is partly supported: use one the text rules out; check Q3 stem reword ("He kept a seat free for weeks because he was once new.") |
+| t0008 | PART FIXED 12-22 (s2 "always" removed; case Q2 left) (was MINOR) | s2 answer guessable from "always" in the wrong choice; case Q2 key lifted from the tip, decoy "Cards never charge interest to anyone" absurd |
+| t0014 | FIXED 12-22 (v7; s11 theme decoys left) (was MINOR) | F4 s5 "the two men", "Kenny" never introduced; F4 s6 "Inside" with no drawer; F4 check: say "his brother Chaim"; absurd theme decoys (s11, case Q2) |
+| t0015 | PART FIXED 12-22 (s8 decoy, twin "brings"; luck pairs left) (was MINOR) | s8 "fair, objective summary": option 1 is also objective, twin option 2 says "drives" (text: "brought"); s9 and case: two "luck" choices, odd one out is the key; check story repeats t0005's wallet plot |
+| t0021 | FIXED 12-22 (snow; check Q4 new) (was MINOR) | check Q4 (why a bell, not the lights) not stated, and "Zeidy had taught him" also supported; Q2 = Q4; s6 says rain at noon, s3 says snow at lunch; absurd "sledding" decoys |
+| t0022 | FIXED 12-22 (v5) (was MINOR) | F5 s6 key "jealous about the front page": Eli's story is already on it; use "he treats a wish as proof" |
+| t0028 | FIXED 12-22 (v7) (was MINOR) | F5 s7 "where Nachum had put it down" should be Shuey; F4 s6 untagged "He's angry at something." and three he/him; check: Q1 = Q2, copy-the-sentence |
 | t0029 | MINOR (near clean) | check Q1 and Q2 the same question; absurd decoys |
-| t0035 | MINOR | s5 option 3 also partly in section 2; check Q1 option 2 is literally in paragraph 1 |
-| t0036 | MINOR (near clean) | case Q1/Q2 eliminate each other (each one's decoys are the other's key) |
-| t0042 | MINOR | s7 decoy 3 is a true description of both texts; s5 accepts 6 proof lines |
+| t0035 | FIXED 12-22 (v5) (was MINOR) | s5 option 3 also partly in section 2; check Q1 option 2 is literally in paragraph 1 |
+| t0036 | FIXED 12-22 (v+1) (was MINOR) | case Q1/Q2 eliminate each other (each one's decoys are the other's key) |
+| t0042 | FIXED 12-22 (s7; s5 proof lines left) (was MINOR) | s7 decoy 3 is a true description of both texts; s5 accepts 6 proof lines |
 | t0043 | MINOR | case Q1 and check solvable by "all/every/always" alone; check Q2, Q3 trivial |
-| t0049 | **MAJOR (check and case only)** | check is 3 sentences, 4 elimination questions (Q3 = Q4); case the same: replace with a real passage whose questions need a quote |
+| t0049 | FIXED 12-22 (v7: new check passage, case decoys) (was **MAJOR (check and case only)**) | check is 3 sentences, 4 elimination questions (Q3 = Q4); case the same: replace with a real passage whose questions need a quote |
 | t0050 | MINOR | s9-s11 switch to another skill, s11 has no question; case Q1 reuses the taught allusion; check Q1 copies the demo |
 
 Owner of the Review Room JSON fixes: RD-CORE / RD-FIX (the t pages' reviewers). Z-READ takes them after the 9 engine lessons if no one has.
