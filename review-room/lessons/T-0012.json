@@ -102,7 +102,7 @@
     "q": "What did Shaul learn?",
     "choices": [
      "Practicing with a friend can help you do better.",
-     "Studying alone is the best way to win a spelling bee.",
+     "Studying alone always wins a spelling bee.",
      "He missed an easy word on the big day."
     ],
     "answer": "Practicing with a friend can help you do better.",
@@ -479,7 +479,7 @@
       "choices": [
        "Patience can untangle even a hard knot.",
        "Cutting a tangle is always the quickest fix when you are in a hurry.",
-       "A friend always knows the best way to fix things.",
+       "A friend always knows how to fix things.",
        "Kite string is hard to keep from tangling."
       ],
       "answer": "Patience can untangle even a hard knot.",
@@ -653,7 +653,7 @@
      "q": "What theme should end the summary?",
      "choices": [
       "When you are stuck, asking friends can help you solve it.",
-      "Checking every wire carefully is the best way to fix any gadget.",
+      "Checking every wire carefully will fix any gadget.",
       "A gift for someone you love is worth building.",
       "Never give up, and keep working on it all by yourself."
      ],

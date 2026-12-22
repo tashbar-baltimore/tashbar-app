@@ -11,7 +11,8 @@ for s in d['subjects']:
         g = {k: list(v) for k, v in s['grades'].items()} if isinstance(s['grades'], dict) else {}
         for x in rr:
             if str(x.get('subject', '')).lower().startswith('read'):
-                g.setdefault(str(x['grade']), []).append({'skill': x['title'], 'lesson': '/board/', 'source': 'Reading Review Room ' + x['job'], 'status': x.get('lessonStatus', '')})
+                pg = '/reading/t' + x['job'][2:] + '.html'   # RD-CORE 2026-12-22: the Review Room on the shared stage (rr2stage.js), once built
+                g.setdefault(str(x['grade']), []).append({'skill': x['title'], 'lesson': pg if os.path.exists(os.path.join(REPO, 'v2/app' + pg)) else '/board/', 'source': 'Reading Review Room ' + x['job'], 'status': x.get('lessonStatus', '')})
         s['grades'] = dict(sorted(g.items(), key=lambda kv: int(kv[0]) if str(kv[0]).isdigit() else 99))
 games, seen = [], set()
 for subj in json.load(open(os.path.join(R, '..', 'board', 'board.json'))):
