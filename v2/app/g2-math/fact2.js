@@ -8,7 +8,7 @@
    Plain words (HoS 2026-12-20): he is never asked to name a method; he does it with the planks.
    The mistake taught head-on: 14 − 6 = 12 (he took 4 from 6, not 6 from 14).
    Teach it again another way (L.reteach): hops on the number line, back to 10 and then the rest; hops up from the small number.
-   Game half: The Sky Bridges A7, S1, S2, FX (games/half.js). */
+   Game half: The Sky Bridges C1, A7, S1, S2, FX (games/half.js): C1 counts on and back, so it follows this lesson, not fact1. */
 (function () {
   var R = PV.rnd, BG = G1M.big;
   /* the two bridges of fact1 (stand-in scene until order L23-FACTS arrives) */
