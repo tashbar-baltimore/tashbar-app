@@ -44,7 +44,7 @@ GRU({
       steps: [['<b>Rabbi Feldman</b>: one special person.', [0, 1], 'hA'], ['<b>Glen Avenue</b>: one special street.', [4, 5], 'hB'], ['Each main word gets a capital. Small words like <b>of</b> stay small.', []]],
       end: 'A proper noun names one special person, place, day or holiday.' },
     { label: 'the capital trap', title: 'A first capital does <em>not</em> make it proper.', text: 'Leaves fell on the stairs on Sunday.',
-      steps: [['<b>Leaves</b> has a capital only because it starts the sentence.', [0], 'hB'], ['<b>stairs</b> is common too.', [4], 'hB'], ['<b>Sunday</b> is one special day. Proper!', [6], 'hA']],
+      steps: [['<b>Leaves</b> has a capital only because it starts the sentence.', [0], 'hB'], ['<b>stairs</b> is common too.', [4], 'hB'], ['<b>Sunday</b> is one special day. Proper! Months are too: <b>July</b>.', [6], 'hA']],
       end: 'Ask: is it one special name? Then it is proper. Seasons like fall stay small.' }
   ],
   we: [

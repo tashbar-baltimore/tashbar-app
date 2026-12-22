@@ -147,6 +147,7 @@ WSU({
 "reTry": "oe, like toe."
 }
 ],
+"cue": { "grown": "got bigger" },
 "SENT": {
 "stone": "He threw a ___ in the lake.",
 "globe": "Find our city on the ___.",

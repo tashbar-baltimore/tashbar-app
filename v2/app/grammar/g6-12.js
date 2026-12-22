@@ -20,6 +20,8 @@ var PROG = ['present progressive', 'past progressive', 'future progressive'];
 var S = function (t) { return '<p class="spsent">' + t + '</p>'; };
 GRU({
   id: 'gr-g6-12', code: 'GRAM.L06.12', per: 5, shufPicks: true,
+  alt: {   /* REV-GR6A 2026-12-22: the when part moved to the end is right too (CHECK2 B5) */
+    'When the rebbe walks in, everyone rises.': ['Everyone rises when the rebbe walks in.'] },
   skill: 'I can tell which verbs need an object.',
   builds: 'Level 6, Lesson 11: progressive forms',
   game: { game: 'switch-yard', skill: 'GRAM.L06.12' },

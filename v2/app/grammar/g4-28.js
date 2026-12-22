@@ -39,7 +39,7 @@ GRU({
       steps: [['<b>In town</b>: more than two people.', [6, 7], 'hA'], ['<b>Famous</b> is long. Use <b>most famous</b>.', [3, 4], 'hB'], ['Not famousest.', []]],
       end: 'Three or more: most + a long word.' },
     { label: 'never both', title: 'Never use <em>both</em>.', text: 'The map is bigger than the photo.',
-      steps: [['<b>Bigger</b> has -er already.', [3], 'hA'], ['So no <b>more</b> before it.', []], ['Not more bigger. Just bigger.', []]],
+      steps: [['<b>Bigger</b> has -er already.', [3], 'hA'], ['So no <b>more</b> before it.', []], ['Not more bigger. Just bigger.', []], ['Short word, like big or dark? Add -er or -est. Long word, like careful? Use more or most.', []]],
       end: 'Use -er or more, never both.' }
   ],
   we: [

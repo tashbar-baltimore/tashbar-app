@@ -29,7 +29,7 @@ GRU({
   photos: [['/pics/lang-mech7-coat-rack.webp', 'At the chesed sale a boy in a navy sweater holds up a warm winter coat to show a younger boy'], ['/pics/lang-mech7-red-pen-proof.webp', 'A boy with glasses circles a word on a sale flyer with a red pen while a friend points']],
   hook: { label: 'One mark, two meanings', title: '<em>the boy\'s coats</em> or <em>the boys\' coats</em>?',
     pic: '/pics/lang-mech7-coat-rack.webp', alt: 'At the chesed sale a boy in a navy sweater holds up a warm winter coat to show a younger boy',
-    pair: [{ text: '<b>the boy\'s coats</b> One boy owns them.' }, { text: '<b>the boys\' coats</b> Many boys own them.' }],
+    pair: [{ text: '<b>the boy\'s coats</b>: one boy owns them.' }, { text: '<b>the boys\' coats</b>: many boys own them.' }],
     point: 'Where the apostrophe goes tells how many own it.',
     lines: ['The boy\'s coats: one boy owns them.', 'The boys\' coats: many boys own them.'] },
   hookb: P(RIGHTW, '', ['It\'s snowing!', 'Its snowing!', 'Its\' snowing!'], 0, 'It is snowing: <b>It\'s</b>.', { pay: 'It\'s!' }),
@@ -39,11 +39,11 @@ GRU({
   ],
   teach: [
     { label: 'owners', title: 'One owner, many owners', text: 'The boy\'s hat and the boys\' coats.',
-      steps: [['One boy owns it: <b>\'s</b>', [1], 'hA'], ['Many boys, ending in s: just <b>\'</b> after the s.', [5], 'hB']],
+      steps: [['One boy owns it: an apostrophe and s, <b>\'s</b>', [1], 'hA'], ['Many boys, ending in s: just an apostrophe <b>\'</b> after the s.', [5], 'hB']],
       end: 'No s at the end? Add \'s: the men\'s coats, the children\'s sleds.' },
     { label: 'short forms', title: 'Short forms, and its or it\'s', vs: 'The sled lost its rope.', text: 'It\'s cold, and we\'re ready.',
-      steps: [['<b>It\'s</b> = it is. The \' stands for the missing i.', [0], 'hB'], ['<b>we\'re</b> = we are.', [4], 'hB']],
-      end: 'In sentence 1 the sled owns the rope: <b>its</b>, with no \'.' },
+      steps: [['<b>It\'s</b> = it is. The apostrophe stands for the missing i.', [0], 'hB'], ['<b>we\'re</b> = we are.', [4], 'hB']],
+      end: 'In sentence 1 the sled owns the rope: <b>its</b>, with no apostrophe.' },
     { label: 'hyphens, dashes, parentheses', title: 'Hyphens, dashes, parentheses', marks: true, text: 'Rabbi Gold (our rebbe) has twenty-one sleds\u2014a lot!',
       steps: [['Extra facts go in parentheses.', [2, 3, 4, 5], 'hA'], ['A number word from 21 to 99 gets a hyphen.', [7], 'hB'], ['A dash shows a sudden break.', [9], 'hA']],
       end: 'A hyphen is short: -. A dash is long: \u2014.' }

@@ -8635,6 +8635,1007 @@
    "teaching": "pass",
    "date": "2026-12-22T20:17Z",
    "note": "REV-RDT68: teach/words fixed (7d50aaa90, 8d2bf8daa), fresh re-check 4/4/4/4 passes the gate; robot both sizes Done; looked at 1366 and 390 on local build"
+  },
+  {
+   "lesson": "k-read/r1",
+   "commit": "8e78958e8",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/k-read/r1.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01RanvkpnEoptNnp6r3MFxkw",
+   "builder": "session_01CJTs1fKDXCa2TRQG34uBsp",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "check": 4,
+    "pictures": 4,
+    "answers": 5,
+    "walkaway": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T20:19Z",
+   "note": "REV-WSK1 fresh look rev-wsk1-1.json; robot play at 1366 and 390 after the kr-unit fixes; Claude look"
+  },
+  {
+   "lesson": "k-read/r2",
+   "commit": "8e78958e8",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/k-read/r2.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01RanvkpnEoptNnp6r3MFxkw",
+   "builder": "session_01CJTs1fKDXCa2TRQG34uBsp",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "check": 4,
+    "pictures": 4,
+    "answers": 5,
+    "walkaway": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T20:19Z",
+   "note": "REV-WSK1 fresh look rev-wsk1-1.json; robot play at 1366 and 390 after the kr-unit fixes; Claude look"
+  },
+  {
+   "lesson": "k-read/r3",
+   "commit": "8e78958e8",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/k-read/r3.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01RanvkpnEoptNnp6r3MFxkw",
+   "builder": "session_01CJTs1fKDXCa2TRQG34uBsp",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "check": 4,
+    "pictures": 4,
+    "answers": 5,
+    "walkaway": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T20:19Z",
+   "note": "REV-WSK1 fresh look rev-wsk1-1.json; robot play at 1366 and 390 after the kr-unit fixes; Claude look"
+  },
+  {
+   "lesson": "k-read/r4",
+   "commit": "8e78958e8",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/k-read/r4.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01RanvkpnEoptNnp6r3MFxkw",
+   "builder": "session_01CJTs1fKDXCa2TRQG34uBsp",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "check": 4,
+    "pictures": 3,
+    "answers": 5,
+    "walkaway": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T20:19Z",
+   "note": "REV-WSK1 fresh look rev-wsk1-1.json; robot play at 1366 and 390 after the kr-unit fixes; Claude look"
+  },
+  {
+   "lesson": "k-read/r5",
+   "commit": "8e78958e8",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/k-read/r5.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01RanvkpnEoptNnp6r3MFxkw",
+   "builder": "session_01CJTs1fKDXCa2TRQG34uBsp",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "check": 4,
+    "pictures": 4,
+    "answers": 5,
+    "walkaway": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T20:19Z",
+   "note": "REV-WSK1 fresh look rev-wsk1-1.json; robot play at 1366 and 390 after the kr-unit fixes; Claude look"
+  },
+  {
+   "lesson": "k-read/r6",
+   "commit": "8e78958e8",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/k-read/r6.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01RanvkpnEoptNnp6r3MFxkw",
+   "builder": "session_01CJTs1fKDXCa2TRQG34uBsp",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "check": 4,
+    "pictures": 4,
+    "answers": 5,
+    "walkaway": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T20:19Z",
+   "note": "REV-WSK1 fresh look rev-wsk1-1.json; robot play at 1366 and 390 after the kr-unit fixes; Claude look"
+  },
+  {
+   "lesson": "k-read/r7",
+   "commit": "8e78958e8",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/k-read/r7.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01RanvkpnEoptNnp6r3MFxkw",
+   "builder": "session_01CJTs1fKDXCa2TRQG34uBsp",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "check": 4,
+    "pictures": 4,
+    "answers": 5,
+    "walkaway": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T20:19Z",
+   "note": "REV-WSK1 fresh look rev-wsk1-1.json; robot play at 1366 and 390 after the kr-unit fixes; Claude look"
+  },
+  {
+   "lesson": "k-read/r8",
+   "commit": "8e78958e8",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/k-read/r8.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01RanvkpnEoptNnp6r3MFxkw",
+   "builder": "session_01CJTs1fKDXCa2TRQG34uBsp",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "check": 4,
+    "pictures": 4,
+    "answers": 5,
+    "walkaway": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T20:19Z",
+   "note": "REV-WSK1 fresh look rev-wsk1-1.json; robot play at 1366 and 390 after the kr-unit fixes; Claude look"
+  },
+  {
+   "lesson": "k-read/r9",
+   "commit": "8e78958e8",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/k-read/r9.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01RanvkpnEoptNnp6r3MFxkw",
+   "builder": "session_01CJTs1fKDXCa2TRQG34uBsp",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "check": 4,
+    "pictures": 4,
+    "answers": 5,
+    "walkaway": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T20:19Z",
+   "note": "REV-WSK1 fresh look rev-wsk1-1.json; robot play at 1366 and 390 after the kr-unit fixes; Claude look"
+  },
+  {
+   "lesson": "k-read/r10",
+   "commit": "8e78958e8",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/k-read/r10.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01RanvkpnEoptNnp6r3MFxkw",
+   "builder": "session_01CJTs1fKDXCa2TRQG34uBsp",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "check": 4,
+    "pictures": 4,
+    "answers": 5,
+    "walkaway": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T20:19Z",
+   "note": "REV-WSK1 fresh look rev-wsk1-1.json; robot play at 1366 and 390 after the kr-unit fixes; Claude look"
+  },
+  {
+   "lesson": "k-read/r11",
+   "commit": "8e78958e8",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/k-read/r11.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01RanvkpnEoptNnp6r3MFxkw",
+   "builder": "session_01CJTs1fKDXCa2TRQG34uBsp",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "check": 4,
+    "pictures": 4,
+    "answers": 5,
+    "walkaway": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T20:19Z",
+   "note": "REV-WSK1 fresh look rev-wsk1-1.json; robot play at 1366 and 390 after the kr-unit fixes; Claude look"
+  },
+  {
+   "lesson": "k-read/r12",
+   "commit": "8e78958e8",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/k-read/r12.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01RanvkpnEoptNnp6r3MFxkw",
+   "builder": "session_01CJTs1fKDXCa2TRQG34uBsp",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "check": 4,
+    "pictures": 4,
+    "answers": 5,
+    "walkaway": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T20:19Z",
+   "note": "REV-WSK1 fresh look rev-wsk1-1.json; robot play at 1366 and 390 after the kr-unit fixes; Claude look"
+  },
+  {
+   "lesson": "k-read/r13",
+   "commit": "8e78958e8",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/k-read/r13.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01RanvkpnEoptNnp6r3MFxkw",
+   "builder": "session_01CJTs1fKDXCa2TRQG34uBsp",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "check": 4,
+    "pictures": 4,
+    "answers": 5,
+    "walkaway": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T20:19Z",
+   "note": "REV-WSK1 fresh look rev-wsk1-1.json; robot play at 1366 and 390 after the kr-unit fixes; Claude look"
+  },
+  {
+   "lesson": "k-read/r14",
+   "commit": "8e78958e8",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/k-read/r14.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01RanvkpnEoptNnp6r3MFxkw",
+   "builder": "session_01CJTs1fKDXCa2TRQG34uBsp",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "check": 4,
+    "pictures": 4,
+    "answers": 5,
+    "walkaway": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T20:19Z",
+   "note": "REV-WSK1 fresh look rev-wsk1-1.json; robot play at 1366 and 390 after the kr-unit fixes; Claude look"
+  },
+  {
+   "lesson": "k-read/r15",
+   "commit": "8e78958e8",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/k-read/r15.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01RanvkpnEoptNnp6r3MFxkw",
+   "builder": "session_01CJTs1fKDXCa2TRQG34uBsp",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "check": 4,
+    "pictures": 4,
+    "answers": 5,
+    "walkaway": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T20:19Z",
+   "note": "REV-WSK1 fresh look rev-wsk1-1.json; robot play at 1366 and 390 after the kr-unit fixes; Claude look"
+  },
+  {
+   "lesson": "k-read/r16",
+   "commit": "8e78958e8",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/k-read/r16.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01RanvkpnEoptNnp6r3MFxkw",
+   "builder": "session_01CJTs1fKDXCa2TRQG34uBsp",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "check": 4,
+    "pictures": 3,
+    "answers": 5,
+    "walkaway": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T20:19Z",
+   "note": "REV-WSK1 fresh look rev-wsk1-1.json; robot play at 1366 and 390 after the kr-unit fixes; Claude look"
+  },
+  {
+   "lesson": "k-read/r17",
+   "commit": "8e78958e8",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/k-read/r17.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01RanvkpnEoptNnp6r3MFxkw",
+   "builder": "session_01CJTs1fKDXCa2TRQG34uBsp",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "check": 4,
+    "pictures": 4,
+    "answers": 5,
+    "walkaway": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T20:19Z",
+   "note": "REV-WSK1 fresh look rev-wsk1-1.json; robot play at 1366 and 390 after the kr-unit fixes; Claude look"
+  },
+  {
+   "lesson": "k-read/r18",
+   "commit": "8e78958e8",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/k-read/r18.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01RanvkpnEoptNnp6r3MFxkw",
+   "builder": "session_01CJTs1fKDXCa2TRQG34uBsp",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "check": 4,
+    "pictures": 4,
+    "answers": 5,
+    "walkaway": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T20:19Z",
+   "note": "REV-WSK1 fresh look rev-wsk1-1.json; robot play at 1366 and 390 after the kr-unit fixes; Claude look"
+  },
+  {
+   "lesson": "k-read/r19",
+   "commit": "8e78958e8",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/k-read/r19.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01RanvkpnEoptNnp6r3MFxkw",
+   "builder": "session_01CJTs1fKDXCa2TRQG34uBsp",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "check": 4,
+    "pictures": 4,
+    "answers": 5,
+    "walkaway": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T20:19Z",
+   "note": "REV-WSK1 fresh look rev-wsk1-1.json; robot play at 1366 and 390 after the kr-unit fixes; Claude look"
+  },
+  {
+   "lesson": "k-read/r20",
+   "commit": "8e78958e8",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/k-read/r20.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01RanvkpnEoptNnp6r3MFxkw",
+   "builder": "session_01CJTs1fKDXCa2TRQG34uBsp",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "check": 4,
+    "pictures": 4,
+    "answers": 5,
+    "walkaway": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T20:19Z",
+   "note": "REV-WSK1 fresh look rev-wsk1-1.json; robot play at 1366 and 390 after the kr-unit fixes; Claude look"
+  },
+  {
+   "lesson": "grammar/g4-2",
+   "commit": "9588f2eee",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/grammar/g4-2.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01DTZeS9mmBhL1gvHGBtd5ue",
+   "builder": "GR4-FIX / GR-BUILD builder seats",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T20:23Z",
+   "note": "Claude look, robot played to Done at both sizes; review docs/v2-gallery/reviews/rev-gr4-1.json"
+  },
+  {
+   "lesson": "grammar/g4-3",
+   "commit": "9588f2eee",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/grammar/g4-2.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01DTZeS9mmBhL1gvHGBtd5ue",
+   "builder": "GR4-FIX / GR-BUILD builder seats",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T20:23Z",
+   "note": "Claude look, robot played to Done at both sizes; review docs/v2-gallery/reviews/rev-gr4-1.json"
+  },
+  {
+   "lesson": "grammar/g4-4",
+   "commit": "9588f2eee",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/grammar/g4-2.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01DTZeS9mmBhL1gvHGBtd5ue",
+   "builder": "GR4-FIX / GR-BUILD builder seats",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T20:23Z",
+   "note": "Claude look, robot played to Done at both sizes; review docs/v2-gallery/reviews/rev-gr4-1.json"
+  },
+  {
+   "lesson": "grammar/g4-5",
+   "commit": "9588f2eee",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/grammar/g4-2.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01DTZeS9mmBhL1gvHGBtd5ue",
+   "builder": "GR4-FIX / GR-BUILD builder seats",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T20:23Z",
+   "note": "Claude look, robot played to Done at both sizes; review docs/v2-gallery/reviews/rev-gr4-1.json"
+  },
+  {
+   "lesson": "grammar/g4-6",
+   "commit": "9588f2eee",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/grammar/g4-2.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01DTZeS9mmBhL1gvHGBtd5ue",
+   "builder": "GR4-FIX / GR-BUILD builder seats",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T20:23Z",
+   "note": "Claude look, robot played to Done at both sizes; review docs/v2-gallery/reviews/rev-gr4-1.json"
+  },
+  {
+   "lesson": "grammar/g4-9",
+   "commit": "9588f2eee",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/grammar/g4-2.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01DTZeS9mmBhL1gvHGBtd5ue",
+   "builder": "GR4-FIX / GR-BUILD builder seats",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T20:23Z",
+   "note": "Claude look, robot played to Done at both sizes; review docs/v2-gallery/reviews/rev-gr4-1.json"
+  },
+  {
+   "lesson": "grammar/g4-13",
+   "commit": "9588f2eee",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/grammar/g4-2.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01DTZeS9mmBhL1gvHGBtd5ue",
+   "builder": "GR4-FIX / GR-BUILD builder seats",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T20:23Z",
+   "note": "Claude look, robot played to Done at both sizes; review docs/v2-gallery/reviews/rev-gr4-1.json"
+  },
+  {
+   "lesson": "grammar/g4-15",
+   "commit": "9588f2eee",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/grammar/g4-2.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01DTZeS9mmBhL1gvHGBtd5ue",
+   "builder": "GR4-FIX / GR-BUILD builder seats",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T20:23Z",
+   "note": "Claude look, robot played to Done at both sizes; review docs/v2-gallery/reviews/rev-gr4-1.json"
+  },
+  {
+   "lesson": "grammar/g4-16",
+   "commit": "9588f2eee",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/grammar/g4-2.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01DTZeS9mmBhL1gvHGBtd5ue",
+   "builder": "GR4-FIX / GR-BUILD builder seats",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T20:23Z",
+   "note": "Claude look, robot played to Done at both sizes; review docs/v2-gallery/reviews/rev-gr4-1.json"
+  },
+  {
+   "lesson": "grammar/g4-17",
+   "commit": "9588f2eee",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/grammar/g4-2.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01DTZeS9mmBhL1gvHGBtd5ue",
+   "builder": "GR4-FIX / GR-BUILD builder seats",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T20:23Z",
+   "note": "Claude look, robot played to Done at both sizes; review docs/v2-gallery/reviews/rev-gr4-1.json"
+  },
+  {
+   "lesson": "grammar/g4-19",
+   "commit": "9588f2eee",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/grammar/g4-2.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01DTZeS9mmBhL1gvHGBtd5ue",
+   "builder": "GR4-FIX / GR-BUILD builder seats",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T20:23Z",
+   "note": "Claude look, robot played to Done at both sizes; review docs/v2-gallery/reviews/rev-gr4-1.json"
+  },
+  {
+   "lesson": "grammar/g4-21",
+   "commit": "9588f2eee",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/grammar/g4-2.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01DTZeS9mmBhL1gvHGBtd5ue",
+   "builder": "GR4-FIX / GR-BUILD builder seats",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T20:23Z",
+   "note": "Claude look, robot played to Done at both sizes; review docs/v2-gallery/reviews/rev-gr4-1.json"
+  },
+  {
+   "lesson": "grammar/g4-23",
+   "commit": "9588f2eee",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/grammar/g4-2.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01DTZeS9mmBhL1gvHGBtd5ue",
+   "builder": "GR4-FIX / GR-BUILD builder seats",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T20:23Z",
+   "note": "Claude look, robot played to Done at both sizes; review docs/v2-gallery/reviews/rev-gr4-1.json"
+  },
+  {
+   "lesson": "grammar/g4-24",
+   "commit": "9588f2eee",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/grammar/g4-2.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01DTZeS9mmBhL1gvHGBtd5ue",
+   "builder": "GR4-FIX / GR-BUILD builder seats",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T20:23Z",
+   "note": "Claude look, robot played to Done at both sizes; review docs/v2-gallery/reviews/rev-gr4-1.json"
+  },
+  {
+   "lesson": "grammar/g4-25",
+   "commit": "9588f2eee",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/grammar/g4-2.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01DTZeS9mmBhL1gvHGBtd5ue",
+   "builder": "GR4-FIX / GR-BUILD builder seats",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T20:23Z",
+   "note": "Claude look, robot played to Done at both sizes; review docs/v2-gallery/reviews/rev-gr4-1.json"
+  },
+  {
+   "lesson": "grammar/g4-26",
+   "commit": "9588f2eee",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/grammar/g4-2.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01DTZeS9mmBhL1gvHGBtd5ue",
+   "builder": "GR4-FIX / GR-BUILD builder seats",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T20:23Z",
+   "note": "Claude look, robot played to Done at both sizes; review docs/v2-gallery/reviews/rev-gr4-1.json"
+  },
+  {
+   "lesson": "grammar/g4-27",
+   "commit": "9588f2eee",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/grammar/g4-2.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01DTZeS9mmBhL1gvHGBtd5ue",
+   "builder": "GR4-FIX / GR-BUILD builder seats",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T20:23Z",
+   "note": "Claude look, robot played to Done at both sizes; review docs/v2-gallery/reviews/rev-gr4-1.json"
+  },
+  {
+   "lesson": "grammar/g4-29",
+   "commit": "9588f2eee",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/grammar/g4-2.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01DTZeS9mmBhL1gvHGBtd5ue",
+   "builder": "GR4-FIX / GR-BUILD builder seats",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T20:23Z",
+   "note": "Claude look, robot played to Done at both sizes; review docs/v2-gallery/reviews/rev-gr4-1.json"
+  },
+  {
+   "lesson": "grammar/g4-30",
+   "commit": "9588f2eee",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/grammar/g4-2.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01DTZeS9mmBhL1gvHGBtd5ue",
+   "builder": "GR4-FIX / GR-BUILD builder seats",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T20:23Z",
+   "note": "Claude look, robot played to Done at both sizes; review docs/v2-gallery/reviews/rev-gr4-1.json"
+  },
+  {
+   "lesson": "grammar/g4-31",
+   "commit": "9588f2eee",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/grammar/g4-2.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01DTZeS9mmBhL1gvHGBtd5ue",
+   "builder": "GR4-FIX / GR-BUILD builder seats",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T20:23Z",
+   "note": "Claude look, robot played to Done at both sizes; review docs/v2-gallery/reviews/rev-gr4-1.json"
+  },
+  {
+   "lesson": "grammar/g4-33",
+   "commit": "9588f2eee",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/grammar/g4-2.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01DTZeS9mmBhL1gvHGBtd5ue",
+   "builder": "GR4-FIX / GR-BUILD builder seats",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T20:23Z",
+   "note": "Claude look, robot played to Done at both sizes; review docs/v2-gallery/reviews/rev-gr4-1.json"
+  },
+  {
+   "lesson": "grammar/g4-34",
+   "commit": "9588f2eee",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/grammar/g4-2.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01DTZeS9mmBhL1gvHGBtd5ue",
+   "builder": "GR4-FIX / GR-BUILD builder seats",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T20:23Z",
+   "note": "Claude look, robot played to Done at both sizes; review docs/v2-gallery/reviews/rev-gr4-1.json"
+  },
+  {
+   "lesson": "grammar/g4-35",
+   "commit": "9588f2eee",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/grammar/g4-2.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01DTZeS9mmBhL1gvHGBtd5ue",
+   "builder": "GR4-FIX / GR-BUILD builder seats",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T20:23Z",
+   "note": "Claude look, robot played to Done at both sizes; review docs/v2-gallery/reviews/rev-gr4-1.json"
+  },
+  {
+   "lesson": "grammar/g4-40",
+   "commit": "9588f2eee",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/grammar/g4-2.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01DTZeS9mmBhL1gvHGBtd5ue",
+   "builder": "GR4-FIX / GR-BUILD builder seats",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T20:23Z",
+   "note": "Claude look, robot played to Done at both sizes; review docs/v2-gallery/reviews/rev-gr4-1.json"
+  },
+  {
+   "lesson": "reading/t0050",
+   "commit": "23b8d4165",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/reading/t0050.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01BjE2DdCNdE5tUAN1p9Ny6u",
+   "builder": "RD-CORE (rr2stage.js) / WS1-CONNEC",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4,
+    "fit": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T20:31Z",
+   "note": "REV-RDT68: check allusion, speech irony item, tip row fixed; fresh re-check passes the gate (fit 4 after the tip row); robot both sizes Done; looked at 390 and 1366 on local build"
   }
  ]
 }

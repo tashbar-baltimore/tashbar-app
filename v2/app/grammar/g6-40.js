@@ -93,7 +93,7 @@ GRU({
     P('Which one shows many owners?', '', ['the men\'s hats', 'the mens\' hats', 'the mens hats'], 0, 'Men has no s at the end: <b>men\'s</b>.'),
     P(RIGHTW, '', ['“Is it cold?” Dov asked.', '“Is it cold”? Dov asked.', '“Is it cold,” Dov asked?'], 0, 'He asks: the question mark goes inside.'),
     P('What goes in the blank?', S('Bring three things ___ a hat, a scarf, and gloves.'), ['a colon', 'a semicolon', 'nothing'], 0, 'A whole sentence, then a list: a colon.'),
-    P('Which verb fits?', S('Neither Dov nor the boys ___ late.'), ['were', 'was', 'is'], 0, 'The boys is nearer: <b>were</b>.')
+    P('Which verb fits?', S('Neither Dov nor the boys ___ late.'), ['were', 'was', 'is'], 0, 'The boys are nearer: <b>were</b>.')
   ],
   check: [
     P(FIT, S('Everyone sang ___ Eli.'), ['except', 'accept', 'affect'], 0, 'All but Eli: <b>except</b>.'),

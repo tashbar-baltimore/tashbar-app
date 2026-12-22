@@ -35,7 +35,7 @@ heart: [ ['ninety', 'Zeidy is ninety years old.'], ['height', 'Measure his heigh
 sortSay: 'Sort by the number root.', sortHint: 'Tap 🔊. One, many, or a thousand (or a thousandth)?',
 hook: { label: 'Number roots', title: 'One, many, a thousand.', pic: '/pics/ws6-sc-lab.webp', alt: 'The science lab: five jars with blank labels and a blank whiteboard',
  pair: [ { text: 'This bowl holds one <b>kilogram</b> of flour.', pic: '/pics/bowl-of-flour.webp', alt: 'A metal bowl full of flour' },
-         { text: 'The middle shape has six straight sides: a <b>polygon</b>.', pic: '/pics/color-wheel.webp', alt: 'A color wheel: a ring of colors around a six-sided shape' } ] },
+         { text: 'Each cell has six straight sides: a <b>polygon</b>.', pic: '/pics/honey-bees-on-yellow-comb.webp', alt: 'Many honey bees walking on a yellow honeycomb' } ] },
 hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="spsent">The rainbow was ___.</p>', opts: ['multicolored', 'multycolored'], right: 0, n: 'i',
  why: 'multi + colored: multi ends in i. <b>multicolored</b>.', pay: 'multicolored!' },
 teach: [

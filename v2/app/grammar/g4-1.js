@@ -41,7 +41,7 @@ GRU({
     { label: 'strong feeling', title: 'Some sentences show <em>strong feeling</em>.', text: 'What a loud crash that was! Get down low!',
       steps: [['An <b>exclamation</b> shows strong feeling. It ends with an exclamation mark.', [0, 1, 2, 3, 4, 5, 6], 'hB'],
         ['It can start with <b>What</b> or <b>How</b>, like a question. But it does not ask anything!', [0], 'hC'],
-        ['A strong command can end with ! Too. <b>Get down low!</b> is still a command.', [7, 8, 9, 10], 'hA']],
+        ['A strong command can end with <b>!</b> too. <b>Get down low!</b> is still a command.', [7, 8, 9, 10], 'hA']],
       end: 'Four kinds: statement, question, command, exclamation.' }
   ],
   we: [
@@ -79,9 +79,9 @@ GRU({
     lines: ['<b>Tzvi Hirsch\'s notebook:</b>', 'What a night it was? Were we scared. The wind howled all night. I wonder if anyone heard the whistle? Did the ranger come? Stay put and stay together.'],
     steps: [
       GR.find('Tap the 3 sentences with wrong end marks.', ['What a night it was?', 'Were we scared.', 'The wind howled all night.', 'I wonder if anyone heard the whistle?', 'Did the ranger come?', 'Stay put and stay together.'], ['What a night it was?', 'Were we scared.', 'I wonder if anyone heard the whistle?'], 'Wrong marks: <b>What a night it was!</b> <b>Were we scared?</b> <b>I wonder if anyone heard the whistle.</b> The other three are right.', { pay: 'You found all three!' }),
-      B('What a night it was!', 'Fix it. Build it with the right mark.', 'It shows strong feeling. It does not ask: <b>!</b>', ['?'], { from: 'What a night it was?', to: 'What a night it was!' }),
-      B('Were we scared?', 'Fix it. Build it with the right mark.', '<b>Were we ...</b> asks something: <b>?</b>', ['.'], { from: 'Were we scared.', to: 'Were we scared?' }),
-      B('I wonder if anyone heard the whistle.', 'Fix it. Build it with the right mark.', 'It tells what he wonders. It does not ask: a <b>period</b>.', ['?'], { from: 'I wonder if anyone heard the whistle?', to: 'I wonder if anyone heard the whistle.' }),
+      B('What a night it was!', 'Fix it. Build it with the right end mark.', 'It shows strong feeling. It does not ask: <b>!</b>', ['?'], { from: 'What a night it was?', to: 'What a night it was!' }),
+      B('Were we scared?', 'Fix it. Build it with the right end mark.', '<b>Were we ...</b> asks something: <b>?</b>', ['.'], { from: 'Were we scared.', to: 'Were we scared?' }),
+      B('I wonder if anyone heard the whistle.', 'Fix it. Build it with the right end mark.', 'It tells what he wonders. It does not ask: a <b>period</b>.', ['?'], { from: 'I wonder if anyone heard the whistle?', to: 'I wonder if anyone heard the whistle.' }),
       B('Stay where you are.', 'Add a command for a lost hiker.', 'A command tells him what to do. A period or ! Both work.', ['?', '!'], { to: '*', show: '<p class="spsent">Tell a lost hiker what to do.</p>' })
     ] },
   oops: { who: 'Binyamin', say: 'Binyamin wrote this. What went wrong?', wrote: 'Binyamin wrote: <b>How did Scout find them!</b>',
