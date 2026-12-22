@@ -316,6 +316,16 @@
       ['word', 'A van will transport the boxes across the street.', 'Tap the word that tells which way they go.', ['across'], 'Trans means <b>across</b>: carry across.'],
       ['pick', '', 'Does port mean carry in portrait?', ['No. A portrait is a painting.', 'Yes. Every word with port means carry.', 'Yes. You carry a picture.'], 'Carry does not fit: <b>a portrait is a painting</b>.'],
       ['pick', '', 'How do you unlock a new word?', ['Find the part you know, then the rest.', 'Guess from how many letters the word has.', 'Skip it.'], '<b>Find the part you know, then the rest.</b>']
+    ] },
+    { id: 'R7-2', skill: 'RDG.L07.02', lesson: 'reading/r7-2', name: 'How a character changes', items: [
+      ['word', 'Binyamin dragged his feet and sighed. He did not want to help.', 'Tap a clue that he did not want to.', ['dragged', 'sighed'], 'He <b>dragged</b> his feet and <b>sighed</b>.'],
+      ['pick', 'He dropped the box with a thud.', 'What is he like here?', ['careless', 'gentle', 'thoughtful'], 'A box dropped with a thud: <b>careless</b>.'],
+      ['line', 'Then he held his great-zeidy\'s old Chumash. His hands were very still. After that, he set every box down gently.', 'Tap the sentence that shows the change.', 'After that, he set every box down gently.', 'Before: a thud. After: <b>gently</b>.'],
+      ['pick', '', 'What changed Binyamin?', ['his great-zeidy\'s old Chumash', 'the rain that fell on the van', 'a ball game after lunch'], 'He held <b>his great-zeidy\'s old Chumash</b>.'],
+      ['pick', 'Shloimy tapped his foot and looked at the clock again and again.', 'Which word fits him?', ['impatient', 'careful', 'sleepy'], 'Tapping, looking at the clock: <b>impatient</b>.'],
+      ['pick', '', 'Which is a change inside a person?', ['He was rude, then kind.', 'It was day, then it was night.', 'The box was full, then empty.'], 'How he acts changed: <b>rude, then kind</b>.'],
+      ['word', 'At first Gedalya would not share. After his friend fell, he gave him his snack.', 'Tap the word that starts the change.', ['After'], '<b>After</b> his friend fell, he shared.'],
+      ['pick', '', 'To see a change, what do you compare?', ['the start and the end', 'the title and the cover', 'the first and the last word'], 'Compare <b>the start and the end</b>.']
     ] }
   ];
   var BY = {};
