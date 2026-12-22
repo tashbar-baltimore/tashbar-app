@@ -20,26 +20,28 @@ const THREE = GFX.THREE, { clamp, lerp, ease, calm } = GFX;
 const DZ = 2, ROAD = 6.2, SPANS = [-3.7, 0, 3.7];
 
 /* the course: heading h turns by seg.curve per unit; height follows seg.hill; samples every DZ units */
-export function course(segs) {
+export function course(segs, bank = 0) {
   const X = [0], Y = [0], H = [0], T = [segs[0].theme], C = [0], ICE = [0];
   let h = 0, x = 0, y = 0;
   segs.forEach((g) => { for (let s = 0; s < g.len; s += DZ) {
     h = clamp(h + (g.curve || 0) * DZ, -0.55, 0.55); if (!g.curve) h *= 0.985;
     x += Math.sin(h) * DZ; y += (g.hill || 0) * DZ; X.push(x); Y.push(y); H.push(h); T.push(g.theme); C.push(g.curve || 0); ICE.push(g.ice ? Math.sign(g.curve || 1) : 0); } });
-  const n = X.length;
+  const n = X.length, B = new Float32Array(n);   /* bank: the road tilts into a bend (o.bank > 0), smoothed so it eases in and out */
+  if (bank) { for (let i = 0; i < n; i++) { let a = 0, m = 0; for (let k = -12; k <= 12; k++) { const j = i + k; if (j >= 0 && j < n) { a += C[j]; m++; } } B[i] = clamp(-a / m * bank, -0.22, 0.22); } }
   const at = (s) => { const f = clamp(s / DZ, 0, n - 1.001), i = f | 0, k = f - i;
-    return { x: lerp(X[i], X[i + 1], k), y: lerp(Y[i], Y[i + 1], k), z: -s, h: lerp(H[i], H[i + 1], k), curve: C[i], ice: ICE[i], theme: T[i] }; };
-  return { n, len: (n - 1) * DZ, at, X, Y, H, T, ICE };
+    return { x: lerp(X[i], X[i + 1], k), y: lerp(Y[i], Y[i + 1], k), z: -s, h: lerp(H[i], H[i + 1], k), curve: C[i], ice: ICE[i], theme: T[i], bank: lerp(B[i], B[i + 1], k) }; };
+  return { n, len: (n - 1) * DZ, at, X, Y, H, T, ICE, B };
 }
 
 /* a world point from a place along the course and a sideways offset */
-function pt(c, s, off, up = 0) { const a = c.at(s); return new THREE.Vector3(a.x + Math.cos(a.h) * off, a.y + up, -s + Math.sin(a.h) * off); }
+function pt(c, s, off, up = 0) { const a = c.at(s); return new THREE.Vector3(a.x + Math.cos(a.h) * off, a.y + off * a.bank + up, -s + Math.sin(a.h) * off); }
+export { pt, ROAD, SPANS, DZ };
 
 export function race(o) {
-  const box = o.box, canvas = o.canvas, segs = o.segs, C = course(segs);
+  const box = o.box, canvas = o.canvas, segs = o.segs, C = course(segs, o.bank || 0), LOOK = o.look || null;
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
   renderer.outputColorSpace = THREE.SRGBColorSpace;
-  const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(58, 1, 0.1, 900);
+  const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(58, 1, 0.1, LOOK ? 3200 : 900);
   scene.fog = new THREE.Fog(0xdbe9f2, 60, 300); scene.background = new THREE.Color(0x6a9ad8);
   const Q = GFX.quality(renderer, { key: o.key || 'race' }), M = GFX.meter(), F = GFX.fx(scene, camera, Q), L = GFX.labels(camera, box, { minPx: 52 });
   scene.add(new THREE.HemisphereLight(0xeef6ff, 0x8aa0b0, 1.35));
@@ -56,22 +58,22 @@ export function race(o) {
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx); g.computeVertexNormals();
     const m = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ map: tex(url), roughness: 0.95, side: THREE.DoubleSide })); scene.add(m); return m; }
   let i0 = 0;
-  for (let i = 1; i < C.n; i++) if (i === C.n - 1 || C.T[i] !== C.T[i0]) { const t = TH[C.T[i0]], e = Math.min(C.n - 1, i + 1);
+  if (!LOOK) for (let i = 1; i < C.n; i++) if (i === C.n - 1 || C.T[i] !== C.T[i0]) { const t = TH[C.T[i0]], e = Math.min(C.n - 1, i + 1);
     ribbon(i0, e, 90, -0.05, t.ground, 12, 24); ribbon(i0, e, ROAD + 0.6, 0.02, t.road, 4, 5); i0 = i; }
   /* ice strips: the shortcut on the inside of a bend */
   for (let i = 1; i < C.n; i++) if (C.ICE[i] && !C.ICE[i - 1]) { let e = i; while (e < C.n - 1 && C.ICE[e]) e++;
     const side = -C.ICE[i], g = []; for (let k = i; k <= e; k++) g.push(k);
-    const pos = [], uv = [], idx = []; g.forEach((k, r) => { const h = C.H[k]; [side * (ROAD - 2.4), side * (ROAD - 0.2)].forEach((off, j) => { pos.push(C.X[k] + Math.cos(h) * off, C.Y[k] + 0.05, -k * DZ + Math.sin(h) * off); uv.push(j, k * DZ / 6); }); if (r) { const a = (r - 1) * 2; idx.push(a, a + 2, a + 1, a + 2, a + 3, a + 1); } });
+    const pos = [], uv = [], idx = []; g.forEach((k, r) => { const h = C.H[k]; [side * (ROAD - 2.4), side * (ROAD - 0.2)].forEach((off, j) => { pos.push(C.X[k] + Math.cos(h) * off, C.Y[k] + off * C.B[k] + (LOOK ? 0.1 : 0.05), -k * DZ + Math.sin(h) * off); uv.push(j, k * DZ / 6); }); if (r) { const a = (r - 1) * 2; idx.push(a, a + 2, a + 1, a + 2, a + 3, a + 1); } });
     const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); geo.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); geo.setIndex(idx); geo.computeVertexNormals();
     scene.add(new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ map: tex(o.ice || '/pics/game-tex-ice.webp'), roughness: 0.25, metalness: 0.1, side: THREE.DoubleSide }))); i = e; }
   /* the sky picture all round */
   const pano = new THREE.Mesh(new THREE.CylinderGeometry(600, 600, 760, 48, 1, true), new THREE.MeshBasicMaterial({ map: tex(TH[segs[0].theme].pano, [3, 1]), side: THREE.BackSide, fog: false }));
-  pano.position.y = 250; scene.add(pano);
+  pano.position.y = 250; scene.add(pano); if (LOOK) pano.visible = false;
 
   /* the racer and the rivals: painted sprites from art/ (o.racer: back/left/right/air; o.rivals: [{ name, pic, pace }]) */
   const RT = {}; Object.keys(o.racer).forEach((k) => { RT[k] = tex(o.racer[k]); });
-  const me = new THREE.Sprite(new THREE.SpriteMaterial({ map: RT.back })); me.center.set(0.5, 0); me.scale.set(1.75, 2.33, 1); scene.add(me);
-  const rivals = (o.rivals || []).map((r, i) => { const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex(r.pic) })); sp.center.set(0.5, 0); sp.scale.set(1.65, 2.2, 1); scene.add(sp);
+  const me = new THREE.Sprite(new THREE.SpriteMaterial({ map: RT.back })); me.center.set(0.5, 0); me.scale.set(1.75, 2.33, 1); scene.add(me); me.visible = !LOOK;
+  const rivals = (o.rivals || []).map((r, i) => { const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex(r.pic) })); sp.center.set(0.5, 0); sp.scale.set(1.65, 2.2, 1); scene.add(sp); sp.visible = !LOOK;
     const tag = document.createElement('div'); tag.className = 'rl-tag'; tag.textContent = r.name; const pin = L.pin(tag, new THREE.Vector3(), { scale: false });
     return { ...r, sp, pin, s: 10 + i * 6, off: [-3, 3, 0][i % 3], v: 0, want: [-3, 3, 0][i % 3] }; });
 
@@ -80,6 +82,7 @@ export function race(o) {
   const ROCKS = (o.rocks || []).map(([s, off]) => ({ s, off, hit: false }));
   const load = (u) => new Promise((ok) => loader.load(u, (g) => ok(g.scene), undefined, () => ok(null)));
   Promise.all([load(o.tree || '/models/game-pine-snow-2.glb'), load(o.tree2 || '/models/game-pine-2.glb'), load('/models/game-rock-2.glb'), load(o.gateModel || '/models/game-gate.glb')]).then(([t1, t2, rk, gm]) => {
+    if (LOOK) { if (gm) { const b = new THREE.Box3().setFromObject(gm), w = b.max.x - b.min.x || 1; G.model = gm; G.k = 3.1 / w; G.ready = true; G.list.forEach(addArches); } return; }
     const trees = [t1, t2].map((m) => m && GFX.propsFromModel(scene, m, 160, Q)), cnt = [0, 0];
     for (let s = 20; s < C.len; s += 9) { const a = C.at(s), k = a.theme === (o.lowTheme || 'meadow') || a.theme === 'village' ? 1 : 0, tr = trees[k]; if (!tr || cnt[k] >= 160) continue;
       [-1, 1].forEach((side) => { if (cnt[k] >= 160) return; const off = side * (ROAD + 3 + ((s * 7.31) % 1) * 14), p = pt(C, s, off); tr.place(cnt[k]++, p.x, p.y - 0.6, p.z, s, 0.9 + ((s * 3.7) % 1) * 0.8); }); }
@@ -102,11 +105,25 @@ export function race(o) {
 
   /* input: held keys and held touch; steering is continuous */
   const held = { l: 0, r: 0, up: 0, dn: 0 }; let touchU = 0, paused = false;
-  const kd = (e, on) => { const k = e.key; if (/INPUT|TEXTAREA/.test((document.activeElement || {}).tagName || '')) return;
-    if (k === 'ArrowLeft' || k === 'a' || k === 'A') held.l = on; else if (k === 'ArrowRight' || k === 'd' || k === 'D') held.r = on;
-    else if (k === 'ArrowUp' || k === 'w' || k === 'W') held.up = on; else if (k === 'ArrowDown' || k === 's' || k === 'S') held.dn = on;
-    else if (k === ' ' && on) jump(); else return; e.preventDefault(); };
-  addEventListener('keydown', (e) => kd(e, 1)); addEventListener('keyup', (e) => kd(e, 0));
+  /* keys: by the KEY'S PLACE first (e.code: the arrows, the number pad 4/6/8/2 whether Num Lock is on or off, A/D/W/S), then by
+     its name (old browsers: 'Left'), then by its number (keyCode). Meir 2026-12-22: "the right and left on my keypad doesnt do anything". */
+  const BYCODE = { ArrowLeft: 'l', Numpad4: 'l', KeyA: 'l', ArrowRight: 'r', Numpad6: 'r', KeyD: 'r', ArrowUp: 'up', Numpad8: 'up', KeyW: 'up', ArrowDown: 'dn', Numpad2: 'dn', KeyS: 'dn', Space: 'jump', Numpad0: 'jump', Numpad5: 'jump' };
+  const BYKEY = { ArrowLeft: 'l', Left: 'l', a: 'l', A: 'l', ArrowRight: 'r', Right: 'r', d: 'r', D: 'r', ArrowUp: 'up', Up: 'up', w: 'up', W: 'up', ArrowDown: 'dn', Down: 'dn', s: 'dn', S: 'dn', ' ': 'jump', Spacebar: 'jump' };
+  const BYNUM = { 37: 'l', 100: 'l', 65: 'l', 39: 'r', 102: 'r', 68: 'r', 38: 'up', 104: 'up', 87: 'up', 40: 'dn', 98: 'dn', 83: 'dn', 32: 'jump', 96: 'jump', 101: 'jump' };
+  const kd = (e, on) => { if (/INPUT|TEXTAREA|SELECT/.test((document.activeElement || {}).tagName || '') || e.ctrlKey || e.metaKey || e.altKey) return;
+    const act = BYCODE[e.code] || BYKEY[e.key] || BYNUM[e.keyCode]; if (!act) return;
+    if (act === 'jump') { if (on && !e.repeat && !(document.activeElement && document.activeElement.tagName === 'BUTTON')) jump(); }
+    else held[act] = on;
+    if (typeof api !== 'undefined') api.lastKey = { code: e.code, key: e.key, keyCode: e.keyCode, act, on, t: performance.now() };
+    e.preventDefault(); };   /* no page scroll from the arrows or Space */
+  addEventListener('keydown', (e) => kd(e, 1), true); addEventListener('keyup', (e) => kd(e, 0), true);
+  /* a lost window never leaves a key stuck down */
+  const letGo = () => { held.l = held.r = held.up = held.dn = 0; touchU = 0; };
+  addEventListener('blur', letGo); document.addEventListener('visibilitychange', () => { if (document.hidden) letGo(); });
+  /* the game holds the keyboard from the start, and again after any tap on it (in a frame too) */
+  canvas.tabIndex = 0; canvas.style.outline = 'none';
+  const grab = () => { try { window.focus(); canvas.focus({ preventScroll: true }); } catch (e) {} };
+  grab(); setTimeout(grab, 300); box.addEventListener('pointerdown', grab, true);
   const pdown = (e) => { if (e.target !== canvas) return; const r = canvas.getBoundingClientRect(), fx = (e.clientX - r.left) / r.width; touchU = fx < 0.4 ? -1 : fx > 0.6 ? 1 : 0; if (!touchU) jump(); };
   canvas.addEventListener('pointerdown', pdown); addEventListener('pointerup', () => { touchU = 0; }); addEventListener('pointercancel', () => { touchU = 0; }); canvas.style.touchAction = 'none';
   function jump() { if (P.air || P.done) return; P.air = true; P.vy = 8.5; }
@@ -122,7 +139,7 @@ export function race(o) {
   function frame(now) {
     const dt = M.tick(now); Q.tick && Q.tick(dt);
     if (!paused && !P.done) step(dt);
-    draw(dt); L.update(); F.tick(dt); renderer.render(scene, camera); requestAnimationFrame(frame);
+    draw(dt); if (LOOK) LOOK.frame(ctx, dt); L.update(); F.tick(dt); renderer.render(scene, camera); requestAnimationFrame(frame);
   }
   function step(dt) {
     P.t += dt; const u = api.steerU(), a = C.at(P.s);
@@ -149,7 +166,9 @@ export function race(o) {
     rivals.forEach((r) => { const ra = C.at(r.s); r.v += ((o.cruise || 17) * r.pace * (1 + 0.05 * Math.sin(P.t * 0.7 + r.s * 0.01)) - r.v) * ease(1.2, dt);
       const rock = ROCKS.find((x) => x.s > r.s && x.s - r.s < 25 && Math.abs(x.off - r.off) < 1.6); if (rock) r.want = rock.off > 0 ? rock.off - 2.6 : rock.off + 2.6; else if (Math.random() < dt * 0.15) r.want = [-3, 0, 3][(Math.random() * 3) | 0];
       r.off += (r.want - r.off) * ease(1.5, dt) - ra.curve * r.v * r.v * 0.02 * dt; r.s = Math.min(C.len - 1, r.s + r.v * dt); });
-    P.place = 1 + rivals.filter((r) => r.s > P.s).length;
+    const was = P.place; P.place = 1 + rivals.filter((r) => r.s > P.s).length;
+    if (was !== P.place && o.onPlace) { const by = rivals.filter((r) => (r.s > P.s) !== (r._ahead)); o.onPlace(P.place, was, by.map((r) => r.name)); }
+    rivals.forEach((r) => { r._ahead = r.s > P.s; });
     const th = a.theme; if (th !== lastTheme) { lastTheme = th; const t = TH[th]; scene.fog.color.setHex(t.fog || 0xdbe9f2); scene.background.setHex(t.sky || 0x6a9ad8); if (o.onTheme) o.onTheme(th); }
     if (P.s >= C.len - 4) { P.done = true; if (o.onFinish) o.onFinish({ place: P.place, time: P.t, hits: P.hits }); }
     /* the snow (or dust) he throws up when he turns hard or brakes */
@@ -160,7 +179,7 @@ export function race(o) {
     me.material.map = P.air ? (RT.air || RT.back) : P.lean < -0.35 ? (RT.left || RT.back) : P.lean > 0.35 ? (RT.right || RT.back) : RT.back;
     rivals.forEach((r) => { const q = pt(C, r.s, r.off); r.sp.position.copy(q); r.pin.at.copy(q).add(new THREE.Vector3(0, 2.3, 0)); });
     /* the camera: behind him along the course's heading, a little lower and wider when fast, leaning into a turn */
-    const hh = a.h, back = 7.2 - Math.min(1.5, P.boost), up = 3.1, port = camera.aspect < 0.9;
+    const hh = a.h, back = (o.cam && o.cam.back || 7.2) - Math.min(1.5, P.boost), up = (o.cam && o.cam.up || 3.1), port = camera.aspect < 0.9;
     const bk = back + (port ? 2.4 : 0);   /* forward along the course is (sin h, 0, -cos h): the camera sits bk behind that */
     const want = new THREE.Vector3(p.x - Math.sin(hh) * bk, a.y + up + (port ? 1 : 0) + P.y * 0.35, p.z + Math.cos(hh) * bk);
     const ahead = C.at(P.s + 14), aim = new THREE.Vector3(ahead.x + Math.cos(ahead.h) * P.off * 0.6, ahead.y + 1.2, -(P.s + 14) + Math.sin(ahead.h) * P.off * 0.6);
@@ -171,6 +190,8 @@ export function race(o) {
     pano.position.x = camera.position.x; pano.position.z = camera.position.z;
     sun.position.set(p.x + 30, p.y + 50, p.z + 20); sun.target.position.copy(p);
   }
+  const ctx = { scene, camera, renderer, C, P, rivals, ROCKS, G, Q, F, L, M, TH, tex, load, pt: (s, off, up) => pt(C, s, off, up), cam, held, o };
+  api.ctx = ctx; if (LOOK) LOOK.build(ctx);
   requestAnimationFrame(frame);
   window.__race = api;
   return api;

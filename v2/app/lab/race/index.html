@@ -90,7 +90,9 @@ const R = RL.race({ box: $('play'), canvas: $('world'), segs, themes, gates, roc
     $('end').style.display = 'flex'; window.__raceLog = { log, right, firstTry, place: r.place, time: r.time, hits: r.hits, asked }; }
 });
 setInterval(() => { $('place').textContent = ord(R.P.place); }, 250);
-setTimeout(() => { $('help').style.opacity = 0; }, 9000);
+let helpT = performance.now() + 9000;   /* the help stays while the page cannot hear the keys (opened inside a viewer): one tap on the game fixes it */
+setInterval(() => { const deaf = !document.hasFocus(); if (deaf) { $('help').textContent = 'Tap the game once, then steer with the arrows.'; $('help').style.opacity = 1; helpT = performance.now() + 4000; }
+  else if (performance.now() > helpT) $('help').style.opacity = 0; }, 400);
 if (phone) $('help').textContent = 'Hold the left or right side to steer. Tap the middle to jump.';
 $('again').onclick = () => location.reload();   /* a short run: replay is one tap */
 </script>
