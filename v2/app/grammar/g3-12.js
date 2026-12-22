@@ -83,7 +83,7 @@ GRU({
   mixed: [
     T('Abba hurried over and fixed the tent.', ['hurried', 'over', 'and', 'fixed', 'the', 'tent'], 'Tap every word of the whole predicate.', 'What did Abba do? <b>hurried over and fixed the tent</b>.'),
     P('Which is the subject?', sh('Is the tent dry?'), ['dry', 'the tent', 'is the tent'], 1, 'Tell it: The tent is dry. The subject is <b>the tent</b>.'),
-    P('Which end mark fits?', '<p class="spsent">Abba says it softly:<br><b>Zip up the tent</b></p>', ['.', '?', '!'], 0, 'He says it softly. A calm command: a period.')
+    P('Which end mark fits?', '<p class="spsent">Abba says it softly:<br><b>Zip up the tent___</b></p>', ['.', '?', '!'], 0, 'He says it softly. A calm command: a period.')
   ],
   check: [
     P(WK, sh('Shmuli and Eli packed the bags.'), K3, 0, 'One subject part, one predicate part. Simple.'),

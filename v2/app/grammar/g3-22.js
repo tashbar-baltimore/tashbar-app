@@ -85,7 +85,7 @@ GRU({
   mixed: [
     P(PL('goose'), '', ['geese', 'gooses', 'geeses'], 0, 'Goose changes inside: <b>geese</b>.'),
     P('Which group word fits?', sh('A ___ of cows ate grass by the stand.'), ['class', 'herd', 'team'], 1, 'A group of cows is a <b>herd</b>.'),
-    P('Which end mark fits?', '<p class="spsent">Eli asks:<br><b>Who wants a plum</b></p>', ['.', '?', '!'], 1, 'It asks. A question mark.'),
+    P('Which end mark fits?', '<p class="spsent">Eli asks:<br><b>Who wants a plum___</b></p>', ['.', '?', '!'], 1, 'It asks. A question mark.'),
     P('Which noun is abstract?', sh('The boys felt joy at the stand.'), ['joy', 'boys', 'stand'], 0, 'You cannot touch <b>joy</b>. It is a feeling.')
   ],
   check: [

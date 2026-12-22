@@ -86,7 +86,7 @@ GRU({
     P('Which word fits?', sh('My glasses ___ on the shelf.'), ['is', 'are', 'was'], 1, 'Glasses is always plural: <b>are</b>.'),
     P('Which is the plural of knife?', '', ['knifes', 'knives', 'knifs'], 1, 'Knife ends in fe: <b>knives</b>.'),
     P('Which is the plural of sheep?', '', ['sheep', 'sheeps', 'sheepes'], 0, 'Sheep stays the same: <b>sheep</b>.'),
-    P('Which end mark fits?', '<p class="spsent">Shimon shouts:<br><b>A letter came</b></p>', ['.', '?', '!'], 2, 'He shouts. An exclamation mark.')
+    P('Which end mark fits?', '<p class="spsent">Shimon shouts:<br><b>A letter came___</b></p>', ['.', '?', '!'], 2, 'He shouts. An exclamation mark.')
   ],
   check: [
     P(WH, 'Austin Texas', ['Austin, Texas', 'Austin Texas,', ',Austin Texas'], 0, 'Between the city and the state: <b>Austin, Texas</b>.'),

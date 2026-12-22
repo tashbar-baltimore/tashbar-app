@@ -80,7 +80,7 @@ GRU({
     why: 'In the barn tells where. Keep it. Join it: <b>We fed the goats in the barn.</b>', pay: 'Nothing lost!',
     fix: B('We fed the goats in the barn.', JN, 'Join them: <b>We fed the goats in the barn.</b>', ['.'], { show: sh('We fed the goats. In the barn.') }) },
   mixed: [
-    P('Which end mark fits?', '<p class="spsent">Eli yells fast:<br><b>Catch the goat</b></p>', ['.', '?', '!'], 2, 'He yells it fast. A strong command: an exclamation mark.'),
+    P('Which end mark fits?', '<p class="spsent">Eli yells fast:<br><b>Catch the goat___</b></p>', ['.', '?', '!'], 2, 'He yells it fast. A strong command: an exclamation mark.'),
     P('Which is the main word of the subject?', sh('The shiny red wagon rolled.'), ['shiny', 'wagon', 'red'], 1, 'The thing itself is the <b>wagon</b>.'),
     P('Which is the subject?', sh('Is the barn warm?'), ['the barn', 'warm', 'is the barn'], 0, 'Tell it: The barn is warm. The subject is <b>the barn</b>.')
   ],
