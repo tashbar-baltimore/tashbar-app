@@ -1183,40 +1183,38 @@
  },
  "g1-words/ends": {
   "exceptions": [],
-  "fails": [
-   "NEVER BEND review of an earlier lesson: missing (0 questions)",
-   "NEVER BEND independent review, no score below 3: none yet"
-  ],
+  "fails": [],
   "meets": [
    "a hook",
+   "review of an earlier lesson",
    "teach (I do)",
    "together (we do)",
    "practice ladder",
    "check, no hints, new set on a fail",
    "something that grows",
    "pictures only from the art library",
-   "a picture on every screen"
+   "a picture on every screen",
+   "independent review, no score below 3"
   ],
-  "ok": false,
+  "ok": true,
   "src": "fe0078afdc"
  },
  "g1-words/parts": {
   "exceptions": [],
-  "fails": [
-   "NEVER BEND review of an earlier lesson: missing (0 questions)",
-   "NEVER BEND independent review, no score below 3: none yet"
-  ],
+  "fails": [],
   "meets": [
    "a hook",
+   "review of an earlier lesson",
    "teach (I do)",
    "together (we do)",
    "practice ladder",
    "check, no hints, new set on a fail",
    "something that grows",
    "pictures only from the art library",
-   "a picture on every screen"
+   "a picture on every screen",
+   "independent review, no score below 3"
   ],
-  "ok": false,
+  "ok": true,
   "src": "ff40cfcdc2"
  },
  "g1-words/ws1": {
@@ -1248,11 +1246,7 @@
    "teach (I do)",
    "together (we do)",
    "practice ladder",
-   "big hands-on moment",
-   "What went wrong?",
-   "mixed review",
    "check, no hints, new set on a fail",
-   "walk away with",
    "something that grows",
    "pictures only from the art library",
    "a picture on every screen",
@@ -1260,7 +1254,8 @@
    "every choice is right somewhere (MISTAKES 47)",
    "independent review, no score below 3"
   ],
-  "ok": true
+  "ok": true,
+  "src": "ca6c717035"
  },
  "g1-words/ws11": {
   "exceptions": [],
@@ -1311,11 +1306,7 @@
    "teach (I do)",
    "together (we do)",
    "practice ladder",
-   "big hands-on moment",
-   "What went wrong?",
-   "mixed review",
    "check, no hints, new set on a fail",
-   "walk away with",
    "something that grows",
    "pictures only from the art library",
    "a picture on every screen",
@@ -1323,7 +1314,8 @@
    "every choice is right somewhere (MISTAKES 47)",
    "independent review, no score below 3"
   ],
-  "ok": true
+  "ok": true,
+  "src": "74bef8f9c4"
  },
  "g1-words/ws14": {
   "exceptions": [],
@@ -1334,11 +1326,7 @@
    "teach (I do)",
    "together (we do)",
    "practice ladder",
-   "big hands-on moment",
-   "What went wrong?",
-   "mixed review",
    "check, no hints, new set on a fail",
-   "walk away with",
    "something that grows",
    "pictures only from the art library",
    "a picture on every screen",
@@ -1346,7 +1334,8 @@
    "every choice is right somewhere (MISTAKES 47)",
    "independent review, no score below 3"
   ],
-  "ok": true
+  "ok": true,
+  "src": "539b8487dc"
  },
  "g1-words/ws15": {
   "exceptions": [],
@@ -1417,11 +1406,7 @@
    "teach (I do)",
    "together (we do)",
    "practice ladder",
-   "big hands-on moment",
-   "What went wrong?",
-   "mixed review",
    "check, no hints, new set on a fail",
-   "walk away with",
    "something that grows",
    "pictures only from the art library",
    "a picture on every screen",
@@ -1429,7 +1414,8 @@
    "every choice is right somewhere (MISTAKES 47)",
    "independent review, no score below 3"
   ],
-  "ok": true
+  "ok": true,
+  "src": "23848dfe92"
  },
  "g1-words/ws3": {
   "exceptions": [],
@@ -1480,11 +1466,7 @@
    "teach (I do)",
    "together (we do)",
    "practice ladder",
-   "big hands-on moment",
-   "What went wrong?",
-   "mixed review",
    "check, no hints, new set on a fail",
-   "walk away with",
    "something that grows",
    "pictures only from the art library",
    "a picture on every screen",
@@ -1492,7 +1474,8 @@
    "every choice is right somewhere (MISTAKES 47)",
    "independent review, no score below 3"
   ],
-  "ok": true
+  "ok": true,
+  "src": "3644c9be45"
  },
  "g1-words/ws5b": {
   "exceptions": [],
@@ -1503,11 +1486,7 @@
    "teach (I do)",
    "together (we do)",
    "practice ladder",
-   "big hands-on moment",
-   "What went wrong?",
-   "mixed review",
    "check, no hints, new set on a fail",
-   "walk away with",
    "something that grows",
    "pictures only from the art library",
    "a picture on every screen",
@@ -1515,7 +1494,8 @@
    "every choice is right somewhere (MISTAKES 47)",
    "independent review, no score below 3"
   ],
-  "ok": true
+  "ok": true,
+  "src": "35eb0c080e"
  },
  "g1-words/ws6": {
   "exceptions": [],
@@ -1526,11 +1506,7 @@
    "teach (I do)",
    "together (we do)",
    "practice ladder",
-   "big hands-on moment",
-   "What went wrong?",
-   "mixed review",
    "check, no hints, new set on a fail",
-   "walk away with",
    "something that grows",
    "pictures only from the art library",
    "a picture on every screen",
@@ -1538,7 +1514,8 @@
    "every choice is right somewhere (MISTAKES 47)",
    "independent review, no score below 3"
   ],
-  "ok": true
+  "ok": true,
+  "src": "5e84d5c845"
  },
  "g1-words/ws7": {
   "exceptions": [],
@@ -1549,11 +1526,7 @@
    "teach (I do)",
    "together (we do)",
    "practice ladder",
-   "big hands-on moment",
-   "What went wrong?",
-   "mixed review",
    "check, no hints, new set on a fail",
-   "walk away with",
    "something that grows",
    "pictures only from the art library",
    "a picture on every screen",
@@ -1561,7 +1534,8 @@
    "every choice is right somewhere (MISTAKES 47)",
    "independent review, no score below 3"
   ],
-  "ok": true
+  "ok": true,
+  "src": "70e60e7f13"
  },
  "g1-words/ws8": {
   "exceptions": [],
@@ -1572,11 +1546,7 @@
    "teach (I do)",
    "together (we do)",
    "practice ladder",
-   "big hands-on moment",
-   "What went wrong?",
-   "mixed review",
    "check, no hints, new set on a fail",
-   "walk away with",
    "something that grows",
    "pictures only from the art library",
    "a picture on every screen",
@@ -1584,7 +1554,8 @@
    "every choice is right somewhere (MISTAKES 47)",
    "independent review, no score below 3"
   ],
-  "ok": true
+  "ok": true,
+  "src": "b54fdd916e"
  },
  "g1-words/ws8b": {
   "exceptions": [],
@@ -1595,11 +1566,7 @@
    "teach (I do)",
    "together (we do)",
    "practice ladder",
-   "big hands-on moment",
-   "What went wrong?",
-   "mixed review",
    "check, no hints, new set on a fail",
-   "walk away with",
    "something that grows",
    "pictures only from the art library",
    "a picture on every screen",
@@ -1607,7 +1574,8 @@
    "every choice is right somewhere (MISTAKES 47)",
    "independent review, no score below 3"
   ],
-  "ok": true
+  "ok": true,
+  "src": "13f2da930b"
  },
  "g1-words/ws8c": {
   "exceptions": [],
@@ -1618,11 +1586,7 @@
    "teach (I do)",
    "together (we do)",
    "practice ladder",
-   "big hands-on moment",
-   "What went wrong?",
-   "mixed review",
    "check, no hints, new set on a fail",
-   "walk away with",
    "something that grows",
    "pictures only from the art library",
    "a picture on every screen",
@@ -1630,7 +1594,8 @@
    "every choice is right somewhere (MISTAKES 47)",
    "independent review, no score below 3"
   ],
-  "ok": true
+  "ok": true,
+  "src": "49d6742276"
  },
  "g1-words/ws9": {
   "exceptions": [],
@@ -1641,11 +1606,7 @@
    "teach (I do)",
    "together (we do)",
    "practice ladder",
-   "big hands-on moment",
-   "What went wrong?",
-   "mixed review",
    "check, no hints, new set on a fail",
-   "walk away with",
    "something that grows",
    "pictures only from the art library",
    "a picture on every screen",
@@ -1653,7 +1614,8 @@
    "every choice is right somewhere (MISTAKES 47)",
    "independent review, no score below 3"
   ],
-  "ok": true
+  "ok": true,
+  "src": "a90abfe22b"
  },
  "g1-words/ws9b": {
   "exceptions": [],
@@ -1664,11 +1626,7 @@
    "teach (I do)",
    "together (we do)",
    "practice ladder",
-   "big hands-on moment",
-   "What went wrong?",
-   "mixed review",
    "check, no hints, new set on a fail",
-   "walk away with",
    "something that grows",
    "pictures only from the art library",
    "a picture on every screen",
@@ -1676,7 +1634,8 @@
    "every choice is right somewhere (MISTAKES 47)",
    "independent review, no score below 3"
   ],
-  "ok": true
+  "ok": true,
+  "src": "500eb38a3e"
  },
  "g2-words/ws1": {
   "exceptions": [],
@@ -9861,6 +9820,27 @@
   ],
   "ok": true
  },
+ "grammar/g5-19": {
+  "exceptions": [],
+  "fails": [
+   "NEVER BEND independent review, no score below 3: none yet"
+  ],
+  "meets": [
+   "a hook",
+   "review of an earlier lesson",
+   "teach (I do)",
+   "together (we do)",
+   "practice ladder",
+   "check, no hints, new set on a fail",
+   "something that grows",
+   "pictures only from the art library",
+   "a picture on every screen",
+   "no guessing: 3+ choices (rule 12)",
+   "every choice is right somewhere (MISTAKES 47)"
+  ],
+  "ok": false,
+  "src": "35703db3d8"
+ },
  "grammar/g5-2": {
   "exceptions": [],
   "fails": [],
@@ -9883,6 +9863,132 @@
    "independent review, no score below 3"
   ],
   "ok": true
+ },
+ "grammar/g5-20": {
+  "exceptions": [],
+  "fails": [
+   "NEVER BEND independent review, no score below 3: none yet"
+  ],
+  "meets": [
+   "a hook",
+   "review of an earlier lesson",
+   "teach (I do)",
+   "together (we do)",
+   "practice ladder",
+   "check, no hints, new set on a fail",
+   "something that grows",
+   "pictures only from the art library",
+   "a picture on every screen",
+   "no guessing: 3+ choices (rule 12)",
+   "every choice is right somewhere (MISTAKES 47)"
+  ],
+  "ok": false,
+  "src": "f30e9028c5"
+ },
+ "grammar/g5-21": {
+  "exceptions": [],
+  "fails": [
+   "NEVER BEND independent review, no score below 3: none yet"
+  ],
+  "meets": [
+   "a hook",
+   "review of an earlier lesson",
+   "teach (I do)",
+   "together (we do)",
+   "practice ladder",
+   "check, no hints, new set on a fail",
+   "something that grows",
+   "pictures only from the art library",
+   "a picture on every screen",
+   "no guessing: 3+ choices (rule 12)",
+   "every choice is right somewhere (MISTAKES 47)"
+  ],
+  "ok": false,
+  "src": "84efb341da"
+ },
+ "grammar/g5-22": {
+  "exceptions": [],
+  "fails": [
+   "NEVER BEND independent review, no score below 3: none yet"
+  ],
+  "meets": [
+   "a hook",
+   "review of an earlier lesson",
+   "teach (I do)",
+   "together (we do)",
+   "practice ladder",
+   "check, no hints, new set on a fail",
+   "something that grows",
+   "pictures only from the art library",
+   "a picture on every screen",
+   "no guessing: 3+ choices (rule 12)",
+   "every choice is right somewhere (MISTAKES 47)"
+  ],
+  "ok": false,
+  "src": "5d71f377dc"
+ },
+ "grammar/g5-23": {
+  "exceptions": [],
+  "fails": [
+   "NEVER BEND independent review, no score below 3: none yet"
+  ],
+  "meets": [
+   "a hook",
+   "review of an earlier lesson",
+   "teach (I do)",
+   "together (we do)",
+   "practice ladder",
+   "check, no hints, new set on a fail",
+   "something that grows",
+   "pictures only from the art library",
+   "a picture on every screen",
+   "no guessing: 3+ choices (rule 12)",
+   "every choice is right somewhere (MISTAKES 47)"
+  ],
+  "ok": false,
+  "src": "80c91b287c"
+ },
+ "grammar/g5-24": {
+  "exceptions": [],
+  "fails": [
+   "NEVER BEND independent review, no score below 3: none yet"
+  ],
+  "meets": [
+   "a hook",
+   "review of an earlier lesson",
+   "teach (I do)",
+   "together (we do)",
+   "practice ladder",
+   "check, no hints, new set on a fail",
+   "something that grows",
+   "pictures only from the art library",
+   "a picture on every screen",
+   "no guessing: 3+ choices (rule 12)",
+   "every choice is right somewhere (MISTAKES 47)"
+  ],
+  "ok": false,
+  "src": "2d3703d3e7"
+ },
+ "grammar/g5-25": {
+  "exceptions": [],
+  "fails": [
+   "NEVER BEND independent review, no score below 3: none yet"
+  ],
+  "meets": [
+   "a hook",
+   "review of an earlier lesson",
+   "teach (I do)",
+   "together (we do)",
+   "practice ladder",
+   "check, no hints, new set on a fail",
+   "something that grows",
+   "pictures only from the art library",
+   "a picture on every screen",
+   "no guessing: 3+ choices (rule 12)",
+   "every choice is right somewhere (MISTAKES 47)"
+  ],
+  "ok": false,
+  "src": "a11582469a"
  },
  "grammar/g5-29": {
   "exceptions": [],
@@ -10415,6 +10521,111 @@
    "independent review, no score below 3"
   ],
   "ok": true
+ },
+ "grammar/g5-50": {
+  "exceptions": [],
+  "fails": [
+   "NEVER BEND independent review, no score below 3: none yet"
+  ],
+  "meets": [
+   "a hook",
+   "review of an earlier lesson",
+   "teach (I do)",
+   "together (we do)",
+   "practice ladder",
+   "check, no hints, new set on a fail",
+   "something that grows",
+   "pictures only from the art library",
+   "a picture on every screen",
+   "no guessing: 3+ choices (rule 12)",
+   "every choice is right somewhere (MISTAKES 47)"
+  ],
+  "ok": false,
+  "src": "b35f5a2ea8"
+ },
+ "grammar/g5-51": {
+  "exceptions": [],
+  "fails": [
+   "NEVER BEND independent review, no score below 3: none yet"
+  ],
+  "meets": [
+   "a hook",
+   "review of an earlier lesson",
+   "teach (I do)",
+   "together (we do)",
+   "practice ladder",
+   "check, no hints, new set on a fail",
+   "something that grows",
+   "pictures only from the art library",
+   "a picture on every screen",
+   "no guessing: 3+ choices (rule 12)",
+   "every choice is right somewhere (MISTAKES 47)"
+  ],
+  "ok": false,
+  "src": "eef26bd053"
+ },
+ "grammar/g5-52": {
+  "exceptions": [],
+  "fails": [
+   "NEVER BEND independent review, no score below 3: none yet"
+  ],
+  "meets": [
+   "a hook",
+   "review of an earlier lesson",
+   "teach (I do)",
+   "together (we do)",
+   "practice ladder",
+   "check, no hints, new set on a fail",
+   "something that grows",
+   "pictures only from the art library",
+   "a picture on every screen",
+   "no guessing: 3+ choices (rule 12)",
+   "every choice is right somewhere (MISTAKES 47)"
+  ],
+  "ok": false,
+  "src": "2ccda48fbe"
+ },
+ "grammar/g5-53": {
+  "exceptions": [],
+  "fails": [
+   "NEVER BEND independent review, no score below 3: none yet"
+  ],
+  "meets": [
+   "a hook",
+   "review of an earlier lesson",
+   "teach (I do)",
+   "together (we do)",
+   "practice ladder",
+   "check, no hints, new set on a fail",
+   "something that grows",
+   "pictures only from the art library",
+   "a picture on every screen",
+   "no guessing: 3+ choices (rule 12)",
+   "every choice is right somewhere (MISTAKES 47)"
+  ],
+  "ok": false,
+  "src": "9ed4bbd902"
+ },
+ "grammar/g5-54": {
+  "exceptions": [],
+  "fails": [
+   "NEVER BEND independent review, no score below 3: none yet"
+  ],
+  "meets": [
+   "a hook",
+   "review of an earlier lesson",
+   "teach (I do)",
+   "together (we do)",
+   "practice ladder",
+   "check, no hints, new set on a fail",
+   "something that grows",
+   "pictures only from the art library",
+   "a picture on every screen",
+   "no guessing: 3+ choices (rule 12)",
+   "every choice is right somewhere (MISTAKES 47)"
+  ],
+  "ok": false,
+  "src": "37c7d731da"
  },
  "grammar/g5-6": {
   "exceptions": [],
@@ -11436,12 +11647,12 @@
  "k-read/r1": {
   "exceptions": [],
   "fails": [
+   "NEVER BEND review of an earlier lesson: missing (0 questions)",
    "AIM FOR teach (I do): 1 teaching screens (aim 2+)",
    "NEVER BEND independent review, no score below 3: none yet"
   ],
   "meets": [
    "a hook",
-   "review of an earlier lesson",
    "together (we do)",
    "practice ladder",
    "check, no hints, new set on a fail",
@@ -11450,12 +11661,13 @@
    "a picture on every screen"
   ],
   "ok": false,
-  "src": "11783a846e"
+  "src": "13eebafe74"
  },
  "k-read/r10": {
   "exceptions": [],
   "fails": [
    "AIM FOR teach (I do): 1 teaching screens (aim 2+)",
+   "NEVER BEND pictures only from the art library: not in art/: undefined",
    "NEVER BEND independent review, no score below 3: none yet"
   ],
   "meets": [
@@ -11465,7 +11677,6 @@
    "practice ladder",
    "check, no hints, new set on a fail",
    "something that grows",
-   "pictures only from the art library",
    "a picture on every screen"
   ],
   "ok": false,
@@ -11680,177 +11891,6 @@
   "ok": false,
   "src": "55bf28a44f"
  },
- "k-read/r21": {
-  "exceptions": [],
-  "fails": [
-   "AIM FOR teach (I do): 1 teaching screens (aim 2+)",
-   "NEVER BEND independent review, no score below 3: none yet"
-  ],
-  "meets": [
-   "a hook",
-   "review of an earlier lesson",
-   "together (we do)",
-   "practice ladder",
-   "check, no hints, new set on a fail",
-   "something that grows",
-   "pictures only from the art library",
-   "a picture on every screen"
-  ],
-  "ok": false,
-  "src": "f1b0cc9688"
- },
- "k-read/r22": {
-  "exceptions": [],
-  "fails": [
-   "AIM FOR teach (I do): 1 teaching screens (aim 2+)",
-   "NEVER BEND independent review, no score below 3: none yet"
-  ],
-  "meets": [
-   "a hook",
-   "review of an earlier lesson",
-   "together (we do)",
-   "practice ladder",
-   "check, no hints, new set on a fail",
-   "something that grows",
-   "pictures only from the art library",
-   "a picture on every screen"
-  ],
-  "ok": false,
-  "src": "15d8e3ac2d"
- },
- "k-read/r23": {
-  "exceptions": [],
-  "fails": [
-   "AIM FOR teach (I do): 1 teaching screens (aim 2+)",
-   "NEVER BEND independent review, no score below 3: none yet"
-  ],
-  "meets": [
-   "a hook",
-   "review of an earlier lesson",
-   "together (we do)",
-   "practice ladder",
-   "check, no hints, new set on a fail",
-   "something that grows",
-   "pictures only from the art library",
-   "a picture on every screen"
-  ],
-  "ok": false,
-  "src": "c680840d6b"
- },
- "k-read/r24": {
-  "exceptions": [],
-  "fails": [
-   "AIM FOR teach (I do): 1 teaching screens (aim 2+)",
-   "NEVER BEND independent review, no score below 3: none yet"
-  ],
-  "meets": [
-   "a hook",
-   "review of an earlier lesson",
-   "together (we do)",
-   "practice ladder",
-   "check, no hints, new set on a fail",
-   "something that grows",
-   "pictures only from the art library",
-   "a picture on every screen"
-  ],
-  "ok": false,
-  "src": "16655298d9"
- },
- "k-read/r25": {
-  "exceptions": [],
-  "fails": [
-   "AIM FOR teach (I do): 1 teaching screens (aim 2+)",
-   "NEVER BEND independent review, no score below 3: none yet"
-  ],
-  "meets": [
-   "a hook",
-   "review of an earlier lesson",
-   "together (we do)",
-   "practice ladder",
-   "check, no hints, new set on a fail",
-   "something that grows",
-   "pictures only from the art library",
-   "a picture on every screen"
-  ],
-  "ok": false,
-  "src": "657df5d751"
- },
- "k-read/r26": {
-  "exceptions": [],
-  "fails": [
-   "AIM FOR teach (I do): 1 teaching screens (aim 2+)",
-   "NEVER BEND independent review, no score below 3: none yet"
-  ],
-  "meets": [
-   "a hook",
-   "review of an earlier lesson",
-   "together (we do)",
-   "practice ladder",
-   "check, no hints, new set on a fail",
-   "something that grows",
-   "pictures only from the art library",
-   "a picture on every screen"
-  ],
-  "ok": false,
-  "src": "9e264ea705"
- },
- "k-read/r27": {
-  "exceptions": [],
-  "fails": [
-   "AIM FOR teach (I do): 1 teaching screens (aim 2+)",
-   "NEVER BEND independent review, no score below 3: none yet"
-  ],
-  "meets": [
-   "a hook",
-   "review of an earlier lesson",
-   "together (we do)",
-   "practice ladder",
-   "check, no hints, new set on a fail",
-   "something that grows",
-   "pictures only from the art library",
-   "a picture on every screen"
-  ],
-  "ok": false,
-  "src": "f8b7721490"
- },
- "k-read/r28": {
-  "exceptions": [],
-  "fails": [
-   "AIM FOR teach (I do): 1 teaching screens (aim 2+)",
-   "NEVER BEND independent review, no score below 3: none yet"
-  ],
-  "meets": [
-   "a hook",
-   "review of an earlier lesson",
-   "together (we do)",
-   "practice ladder",
-   "check, no hints, new set on a fail",
-   "something that grows",
-   "pictures only from the art library",
-   "a picture on every screen"
-  ],
-  "ok": false,
-  "src": "b3403bdfc9"
- },
- "k-read/r29": {
-  "exceptions": [],
-  "fails": [
-   "AIM FOR teach (I do): 1 teaching screens (aim 2+)",
-   "NEVER BEND independent review, no score below 3: none yet"
-  ],
-  "meets": [
-   "a hook",
-   "review of an earlier lesson",
-   "together (we do)",
-   "practice ladder",
-   "check, no hints, new set on a fail",
-   "something that grows",
-   "pictures only from the art library",
-   "a picture on every screen"
-  ],
-  "ok": false,
-  "src": "d51b7cf056"
- },
  "k-read/r3": {
   "exceptions": [],
   "fails": [
@@ -11870,196 +11910,6 @@
   "ok": false,
   "src": "d221295b90"
  },
- "k-read/r30": {
-  "exceptions": [],
-  "fails": [
-   "AIM FOR teach (I do): 1 teaching screens (aim 2+)",
-   "NEVER BEND independent review, no score below 3: none yet"
-  ],
-  "meets": [
-   "a hook",
-   "review of an earlier lesson",
-   "together (we do)",
-   "practice ladder",
-   "check, no hints, new set on a fail",
-   "something that grows",
-   "pictures only from the art library",
-   "a picture on every screen"
-  ],
-  "ok": false,
-  "src": "274c2394f4"
- },
- "k-read/r31": {
-  "exceptions": [],
-  "fails": [
-   "AIM FOR teach (I do): 1 teaching screens (aim 2+)",
-   "NEVER BEND independent review, no score below 3: none yet"
-  ],
-  "meets": [
-   "a hook",
-   "review of an earlier lesson",
-   "together (we do)",
-   "practice ladder",
-   "check, no hints, new set on a fail",
-   "something that grows",
-   "pictures only from the art library",
-   "a picture on every screen"
-  ],
-  "ok": false,
-  "src": "30262a083b"
- },
- "k-read/r32": {
-  "exceptions": [],
-  "fails": [
-   "AIM FOR teach (I do): 1 teaching screens (aim 2+)",
-   "NEVER BEND independent review, no score below 3: none yet"
-  ],
-  "meets": [
-   "a hook",
-   "review of an earlier lesson",
-   "together (we do)",
-   "practice ladder",
-   "check, no hints, new set on a fail",
-   "something that grows",
-   "pictures only from the art library",
-   "a picture on every screen"
-  ],
-  "ok": false,
-  "src": "e0c6e5af19"
- },
- "k-read/r33": {
-  "exceptions": [],
-  "fails": [
-   "NEVER BEND review of an earlier lesson: missing (0 questions)",
-   "AIM FOR teach (I do): 1 teaching screens (aim 2+)",
-   "NEVER BEND independent review, no score below 3: none yet"
-  ],
-  "meets": [
-   "a hook",
-   "together (we do)",
-   "practice ladder",
-   "check, no hints, new set on a fail",
-   "something that grows",
-   "pictures only from the art library",
-   "a picture on every screen"
-  ],
-  "ok": false,
-  "src": "95e582cbf0"
- },
- "k-read/r34": {
-  "exceptions": [],
-  "fails": [
-   "NEVER BEND review of an earlier lesson: missing (0 questions)",
-   "AIM FOR teach (I do): 1 teaching screens (aim 2+)",
-   "NEVER BEND independent review, no score below 3: none yet"
-  ],
-  "meets": [
-   "a hook",
-   "together (we do)",
-   "practice ladder",
-   "check, no hints, new set on a fail",
-   "something that grows",
-   "pictures only from the art library",
-   "a picture on every screen"
-  ],
-  "ok": false,
-  "src": "4978215d29"
- },
- "k-read/r35": {
-  "exceptions": [],
-  "fails": [
-   "NEVER BEND review of an earlier lesson: missing (0 questions)",
-   "AIM FOR teach (I do): 1 teaching screens (aim 2+)",
-   "NEVER BEND independent review, no score below 3: none yet"
-  ],
-  "meets": [
-   "a hook",
-   "together (we do)",
-   "practice ladder",
-   "check, no hints, new set on a fail",
-   "something that grows",
-   "pictures only from the art library",
-   "a picture on every screen"
-  ],
-  "ok": false,
-  "src": "be840523f7"
- },
- "k-read/r36": {
-  "exceptions": [],
-  "fails": [
-   "AIM FOR teach (I do): 1 teaching screens (aim 2+)",
-   "NEVER BEND independent review, no score below 3: none yet"
-  ],
-  "meets": [
-   "a hook",
-   "review of an earlier lesson",
-   "together (we do)",
-   "practice ladder",
-   "check, no hints, new set on a fail",
-   "something that grows",
-   "pictures only from the art library",
-   "a picture on every screen"
-  ],
-  "ok": false,
-  "src": "53d5f07aa2"
- },
- "k-read/r37": {
-  "exceptions": [],
-  "fails": [
-   "AIM FOR teach (I do): 1 teaching screens (aim 2+)",
-   "NEVER BEND independent review, no score below 3: none yet"
-  ],
-  "meets": [
-   "a hook",
-   "review of an earlier lesson",
-   "together (we do)",
-   "practice ladder",
-   "check, no hints, new set on a fail",
-   "something that grows",
-   "pictures only from the art library",
-   "a picture on every screen"
-  ],
-  "ok": false,
-  "src": "4d5b976c46"
- },
- "k-read/r38": {
-  "exceptions": [],
-  "fails": [
-   "NEVER BEND review of an earlier lesson: missing (0 questions)",
-   "AIM FOR teach (I do): 1 teaching screens (aim 2+)",
-   "NEVER BEND independent review, no score below 3: none yet"
-  ],
-  "meets": [
-   "a hook",
-   "together (we do)",
-   "practice ladder",
-   "check, no hints, new set on a fail",
-   "something that grows",
-   "pictures only from the art library",
-   "a picture on every screen"
-  ],
-  "ok": false,
-  "src": "aadfd4cb9c"
- },
- "k-read/r39": {
-  "exceptions": [],
-  "fails": [
-   "AIM FOR teach (I do): 1 teaching screens (aim 2+)",
-   "NEVER BEND independent review, no score below 3: none yet"
-  ],
-  "meets": [
-   "a hook",
-   "review of an earlier lesson",
-   "together (we do)",
-   "practice ladder",
-   "check, no hints, new set on a fail",
-   "something that grows",
-   "pictures only from the art library",
-   "a picture on every screen"
-  ],
-  "ok": false,
-  "src": "a5c0f91574"
- },
  "k-read/r4": {
   "exceptions": [],
   "fails": [
@@ -12078,139 +11928,6 @@
   ],
   "ok": false,
   "src": "d092a4953b"
- },
- "k-read/r40": {
-  "exceptions": [],
-  "fails": [
-   "AIM FOR teach (I do): 1 teaching screens (aim 2+)",
-   "NEVER BEND independent review, no score below 3: none yet"
-  ],
-  "meets": [
-   "a hook",
-   "review of an earlier lesson",
-   "together (we do)",
-   "practice ladder",
-   "check, no hints, new set on a fail",
-   "something that grows",
-   "pictures only from the art library",
-   "a picture on every screen"
-  ],
-  "ok": false,
-  "src": "d846099e34"
- },
- "k-read/r41": {
-  "exceptions": [],
-  "fails": [
-   "AIM FOR teach (I do): 1 teaching screens (aim 2+)",
-   "NEVER BEND independent review, no score below 3: none yet"
-  ],
-  "meets": [
-   "a hook",
-   "review of an earlier lesson",
-   "together (we do)",
-   "practice ladder",
-   "check, no hints, new set on a fail",
-   "something that grows",
-   "pictures only from the art library",
-   "a picture on every screen"
-  ],
-  "ok": false,
-  "src": "8e7fc20ced"
- },
- "k-read/r42": {
-  "exceptions": [],
-  "fails": [
-   "NEVER BEND review of an earlier lesson: missing (0 questions)",
-   "AIM FOR teach (I do): 1 teaching screens (aim 2+)",
-   "NEVER BEND independent review, no score below 3: none yet"
-  ],
-  "meets": [
-   "a hook",
-   "together (we do)",
-   "practice ladder",
-   "check, no hints, new set on a fail",
-   "something that grows",
-   "pictures only from the art library",
-   "a picture on every screen"
-  ],
-  "ok": false,
-  "src": "d1df90ff4e"
- },
- "k-read/r43": {
-  "exceptions": [],
-  "fails": [
-   "NEVER BEND review of an earlier lesson: missing (0 questions)",
-   "AIM FOR teach (I do): 1 teaching screens (aim 2+)",
-   "NEVER BEND independent review, no score below 3: none yet"
-  ],
-  "meets": [
-   "a hook",
-   "together (we do)",
-   "practice ladder",
-   "check, no hints, new set on a fail",
-   "something that grows",
-   "pictures only from the art library",
-   "a picture on every screen"
-  ],
-  "ok": false,
-  "src": "d00431b8c5"
- },
- "k-read/r44": {
-  "exceptions": [],
-  "fails": [
-   "NEVER BEND review of an earlier lesson: missing (0 questions)",
-   "AIM FOR teach (I do): 1 teaching screens (aim 2+)",
-   "NEVER BEND independent review, no score below 3: none yet"
-  ],
-  "meets": [
-   "a hook",
-   "together (we do)",
-   "practice ladder",
-   "check, no hints, new set on a fail",
-   "something that grows",
-   "pictures only from the art library",
-   "a picture on every screen"
-  ],
-  "ok": false,
-  "src": "3c3047457f"
- },
- "k-read/r45": {
-  "exceptions": [],
-  "fails": [
-   "AIM FOR teach (I do): 1 teaching screens (aim 2+)",
-   "NEVER BEND independent review, no score below 3: none yet"
-  ],
-  "meets": [
-   "a hook",
-   "review of an earlier lesson",
-   "together (we do)",
-   "practice ladder",
-   "check, no hints, new set on a fail",
-   "something that grows",
-   "pictures only from the art library",
-   "a picture on every screen"
-  ],
-  "ok": false,
-  "src": "8d0006e571"
- },
- "k-read/r46": {
-  "exceptions": [],
-  "fails": [
-   "AIM FOR teach (I do): 1 teaching screens (aim 2+)",
-   "NEVER BEND independent review, no score below 3: none yet"
-  ],
-  "meets": [
-   "a hook",
-   "review of an earlier lesson",
-   "together (we do)",
-   "practice ladder",
-   "check, no hints, new set on a fail",
-   "something that grows",
-   "pictures only from the art library",
-   "a picture on every screen"
-  ],
-  "ok": false,
-  "src": "80706f2ce9"
  },
  "k-read/r5": {
   "exceptions": [],
@@ -12540,6 +12257,48 @@
    "every choice is right somewhere (MISTAKES 47)"
   ],
   "ok": false
+ },
+ "reading/r2-3": {
+  "exceptions": [],
+  "fails": [
+   "NEVER BEND independent review, no score below 3: none yet"
+  ],
+  "meets": [
+   "a hook",
+   "review of an earlier lesson",
+   "teach (I do)",
+   "together (we do)",
+   "practice ladder",
+   "check, no hints, new set on a fail",
+   "something that grows",
+   "pictures only from the art library",
+   "a picture on every screen",
+   "no guessing: 3+ choices (rule 12)",
+   "every choice is right somewhere (MISTAKES 47)"
+  ],
+  "ok": false,
+  "src": "8f2a0bd5a3"
+ },
+ "reading/r2-5": {
+  "exceptions": [],
+  "fails": [
+   "NEVER BEND independent review, no score below 3: none yet"
+  ],
+  "meets": [
+   "a hook",
+   "review of an earlier lesson",
+   "teach (I do)",
+   "together (we do)",
+   "practice ladder",
+   "check, no hints, new set on a fail",
+   "something that grows",
+   "pictures only from the art library",
+   "a picture on every screen",
+   "no guessing: 3+ choices (rule 12)",
+   "every choice is right somewhere (MISTAKES 47)"
+  ],
+  "ok": false,
+  "src": "c65cb155c0"
  },
  "reading/r3-1": {
   "exceptions": [],

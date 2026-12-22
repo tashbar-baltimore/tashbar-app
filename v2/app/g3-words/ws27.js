@@ -92,7 +92,7 @@ WSU({
 "bin": "two vowels together",
 "tap": "ea, ai, oa, oo",
 "tapSay": "Tap the words with two vowels together.",
-"blank": "ea|ee|ai|oa|oo",
+"blank": "(?<k>ea|ee|ai|oa|oo)",
 "words": [
 "peanut",
 "seaweed",
