@@ -10,6 +10,12 @@ export const KINGDOM = 'kingdom';   /* its picture: /pics/kk-courtyard.webp */
 export function kriyahStone(base, pics) {
   return {id:KINGDOM, name:'Kriyah Kingdom', url:(base || './') + 'kriyah/?from=v2', pic:(pics || '/pics/') + 'kk-courtyard.webp', save:'kq', kingdom:true};
 }
+/* the K Kriyah units he passed on this computer (each unit's "Show what you know" at 2 stars or more, the same mark the path uses):
+   the kingdom's start card points such a boy to its short checkup, so he never goes back (INTO-2.0 section 4) */
+export async function kkUnits() {
+  try { const {UNITS} = await import('../k-kriyah/units.js'), g = (JSON.parse(localStorage.getItem('tl2:k-kriyah')) || {}).games || {};
+    return UNITS.filter(u => u.games.some(x => x.mastery && g[x.id] && g[x.id].stars >= 2)).map(u => u.n); } catch (e) { return []; }
+}
 /* answer the kingdom in this frame. call(fn, ...args) is the page's server call; token is his sign-in. Returns {stop}. */
 export function kriyahHost(frame, call, token, opts) {
   opts = opts || {}; let gave = false, look = false;
@@ -17,8 +23,8 @@ export function kriyahHost(frame, call, token, opts) {
   const on = async e => {
     const m = e.data || {}; if (e.source !== frame.contentWindow || e.origin !== location.origin || !m.kk) return;
     if (m.kk === 'hello' && !gave) { gave = true;
-      if (!token) { look = true; post({kk:'boy', boy:{id:'look', name:'Reader', grade:'K'}, state:null}); return; }   /* a demo or look page: nobody's record, nothing saved */
-      try { const r = await call('v2kriyahState', token); post({kk:'boy', boy:r.boy, state:r.state || null}); }
+      if (!token) { look = true; post({kk:'boy', boy:{id:'look', name:'Reader', grade:'K', kk:{units:await kkUnits()}}, state:null}); return; }   /* a demo or look page: nobody's record, nothing saved */
+      try { const [r, units] = await Promise.all([call('v2kriyahState', token), kkUnits()]); post({kk:'boy', boy:Object.assign({}, r.boy, {kk:{units}}), state:r.state || null}); }
       catch (err) { gave = false; if (opts.onError) opts.onError(err); } }
     else if (m.kk === 'state') {
       if (look) { post({kk:'saved', seq:m.seq, ok:true}); return; }

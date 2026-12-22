@@ -26,7 +26,7 @@ async function play(o){
   const F = W.front;
   F.insertAdjacentHTML('beforeend', `
     <div class="qtop"><button class="qx" data-q="stop" aria-label="Stop for now (saved)">&#x2715;</button>
-      <div class="qpath" aria-hidden="true">${PHASES.filter(([p])=>Q.steps.some(s=>s.ph===p)).map(([p,t])=>`<i data-ph="${p}" title="${t}"></i>`).join('')}</div>
+      <div class="qpath qdash" aria-hidden="true"><b class="qdroad"></b><b class="qdfill"></b>${PHASES.filter(([p])=>Q.steps.some(s=>s.ph===p)).map(([p,t])=>`<i data-ph="${p}" title="${t}" style="left:${(4+88*Q.steps.findIndex(s=>s.ph===p)/Math.max(1,Q.steps.length)).toFixed(1)}%"></i>`).join('')}<img class="qdgoal" src="/pics/kk-icon-crown.webp" alt=""><span class="qdme"><img src="/pics/kk-yanky-jump.webp" alt=""></span></div>
       <div class="qchest" aria-label="Right the first time"><b>0</b></div></div>
     <div class="qbanner"><small>${esc(land.name)}</small><b>${esc(L.t)}</b></div>
     <div class="qstage" aria-live="polite"></div>
@@ -86,7 +86,7 @@ const ICON = {
     <path d="M22 14v42M50 14v42" stroke="#e8b84a" stroke-width="4"/><rect x="31" y="30" width="10" height="11" rx="2" fill="#ffd34d" stroke="#8a5a10"/></svg>`
 };
 function icons(F){ const x = F.querySelector('.qx'), ch = F.querySelector('.qchest'), hov = e => e.addEventListener('pointerenter', () => snd('hover'));
-  if(x && !x.classList.contains('kkicon')){ x.classList.add('kkicon'); x.innerHTML = ICON.door + '<span class="kkplate">Out</span>'; hov(x); }
+  if(x && !x.classList.contains('kkicon')){ x.classList.add('kkicon'); hov(x); }   // FLOW 12-22: the stop key is the grown-up's one key (bar.js draws it, bottom-left)
   if(ch && !ch.classList.contains('kkicon')){ ch.classList.add('kkicon'); ch.insertAdjacentHTML('afterbegin', ICON.chest); ch.querySelector('b').classList.add('kkplate');
     ch.addEventListener('click', () => { if(!Q) return; snd('tap'); ch.classList.remove('pop'); void ch.offsetWidth; ch.classList.add('pop'); say('Every one you read right the first time goes in your chest!'); }); } }   // CLEAR-4: it looks like a button, so a tap says what it counts
 /* his lights can be tapped (on the first screen and at the end): the guide says what each one is. Lit: yours for good; taught but not
@@ -129,7 +129,7 @@ function stop(){ if(!Q) return; document.body.classList.remove('kkreading'); if(
 
 /* one floating gold button (the one gold thing on the screen) */
 function go(F, label, fn, delay){ const old = F.querySelector('.qgo'); if(old) old.remove();
-  const b = document.createElement('button'); b.className = 'qgo'; b.innerHTML = `<span>${esc(label)}</span>`; F.appendChild(b);
+  const b = document.createElement('button'); b.className = 'qgo' + (/^(Got it|He said|We read|Next)/.test(label) ? ' forad' : ''); b.innerHTML = `<span>${esc(label)}</span>`; F.appendChild(b);   // FLOW 12-22: a grown-up's button (Got it, He said it) sits on the grown-up's strip, right end; the gold spot is the boy's
   setTimeout(() => { lift(F, b); b.classList.add('in'); }, delay||200); Q.W.tap(b, () => { if(b.disabled) return; b.disabled = true; snd('tap'); b.classList.add('gone'); setTimeout(()=>b.remove(), 400); fn(); }); return b; }
 const say = (t, heb) => { if(t && Q) Q.W.G.say(t, heb); };   // heb: the line carries a Hebrew sound, so no machine voice says it (say.js)
 /* on a phone the grown-up's panel can be tall (fix it: the rule and 3 steps): the gold button and the General stand just above it, never on it */
@@ -141,7 +141,8 @@ function setPhase(ph){ if(!Q) return; Q.W.front.querySelectorAll('.qpath i').for
 
 function next(){
   if(Q && Q.lampT) unlamp(Q.W.front);
-  if(!Q) return; const s = Q.steps[Q.k++]; if(Q.W.step) Q.W.step((Q.k-1)/Math.max(1,Q.steps.length-1)); if(!s) return;   // in 3D he walks a step closer to the castle
+  if(!Q) return; { const sc = Q.W.front.querySelector('.kkguide .kkscroll'); if(sc && Q.cheered && sc.textContent.trim()===Q.cheered) sc.classList.add('stale'); Q.cheered = ''; }   // FLOW 12-22: last card's praise never sits over the next card
+  const s = Q.steps[Q.k++]; if(Q.W.step) Q.W.step((Q.k-1)/Math.max(1,Q.steps.length-1)); dash(); if(!s) return;   // in 3D he walks a step closer to the castle
   const F = Q.W.front, stage = F.querySelector('.qstage'), ad = F.querySelector('.qadult'); ad.hidden = true; ad.innerHTML = ''; delete ad.dataset.done;
   stage.querySelectorAll('.qcard:not(.out)').forEach(old => { old.classList.add('out'); setTimeout(()=>old.remove(), 500); });   // every card still showing (a quick tap can leave two)
   setPhase(s.ph); document.body.classList.toggle('kkreading', !/^(stretch|end|breathe)$/.test(s.type));   // CLEAR-3: while he reads, the card is the brightest thing in the room
@@ -211,21 +212,42 @@ function read(s, stage, ad){
   ad.querySelectorAll('[data-a]').forEach(b => Q.W.tap(b, () => { if(ad.dataset.done) return; ad.dataset.done = '1'; const ok = b.dataset.a==='1';
     if(!it.ear) Q.o.clip(rec, ok ? 'RIGHT' : 'WRONG'); const ms = performance.now()-t0, tw = !ok && !it.ear && Q.o.twins ? Q.o.twins(it) : []; if(!it.ear && Q.o.record && !tw.length) Q.o.record(it, ok, ms); const mo = {day:Q.o.day, hint:!!s.again, src:s.ph==='review'?'w':'l', kind:it.kind, answer:it.answer, say:it.say, ask:it.ask, mean:it.mean}; if(it.show && !it.ear && (ok || !tw.length)) C().mark(Q.o.S, it.show, ok, mo); Q.o.save();
     const fk = (s.score ? 'k:' : '') + id, firstTime = !Q.firstTry[fk]; Q.firstTry[fk] = 1;   // the check counts its own first tries
-    Q.slipRun = ok ? 0 : (Q.slipRun||0) + 1; if(!ok && Q.slipRun===2 && !Q.breathed && root.KriahHeart && !it.ear){ Q.breathed = 1; Q.steps.splice(Q.k, 0, {ph:s.ph, type:'breathe'}); }   // HEART: a hard moment: breathe with the lantern (once a lesson), after the fix
+    Q.slipRun = ok ? 0 : (Q.slipRun||0) + 1; Q.streak = ok ? (Q.streak||0) + 1 : 0;   /* GATE 12-22: a real streak (it used to count every first-try right of the lesson) */ if(!ok && Q.slipRun===2 && !Q.breathed && root.KriahHeart && !it.ear){ Q.breathed = 1; Q.steps.splice(Q.k, 0, {ph:s.ph, type:'breathe'}); }   // HEART: a hard moment: breathe with the lantern (once a lesson), after the fix
     if(s.score && firstTime){ Q.total++; if(ok) Q.score++; }
     if(ok){ if(it.mean && !it.ear){ c.insertAdjacentHTML('beforeend', `<p class="qmean">${esc(it.mean)}</p>`); fit(c); }   // now he sees what it means
       if(firstTime){ Q.right++; const ch = Q.W.front.querySelector('.qchest b'); ch.textContent = Q.right; ch.parentNode.classList.remove('pop'); void ch.offsetWidth; ch.parentNode.classList.add('pop'); }
       if(pim && pim.complete && pim.naturalWidth){ pim.className = 'qwpic'; c.insertBefore(pim, c.firstChild); c.classList.add('haspic'); fit(c); snd('word'); say(`${it.mean}!`);
         setTimeout(() => { fly(c, true); snd('coin', Q.right); setTimeout(next, 350); }, 1000); }   // he read it: now he sees what it is
-      else { fly(c, true); snd('coin', Q.right); say(cheer(Q.right, performance.now()-t0)); setTimeout(next, 350); } }   // HOS-1218-12: the next card at once (the coin still flies)
+      else { fly(c, true); snd('coin', Q.right); const ch = cheer(Q.streak, performance.now()-t0, {again:!!s.again, word:!!it.real, twin:!it.ear && !!(Q.o.twins && Q.o.twins(it).length)}); say(ch); Q.cheered = ch; setTimeout(next, 350); } }   // HOS-1218-12: the next card at once (the coin still flies)
     else if(tw.length){ fly(c, false); say('Let\'s look together.');   // which look-alike did he say? (so the gap finder sees a mix-up, not only "not yet")
       ad.innerHTML = `<p class="qwhat">What did he say?</p><div class="qbtns">${tw.map(o=>`<button class="qno" data-tw="${esc(o.code)}">${o.label}</button>`).join('')}<button class="qno" data-tw="">Something else</button></div>`;
       ad.querySelectorAll('[data-tw]').forEach(b => Q.W.tap(b, () => { if(ad.dataset.tw) return; ad.dataset.tw = '1'; Q.o.record(it, false, ms, b.dataset.tw || null); C().mark(Q.o.S, it.show, false, Object.assign({}, mo, {code:b.dataset.tw || null})); Q.o.save(); delete ad.dataset.tw;
         fix(it, stage, ad, () => { if(!s.again){ Q.steps.splice(Math.min(Q.steps.length-1, Q.k+2), 0, Object.assign({}, s, {again:true, score:false})); } next(); }, b.dataset.tw); })); }
     else { fly(c, false); say('Let\'s look together.'); fix(it, stage, ad, () => { if(!s.again){ Q.steps.splice(Math.min(Q.steps.length-1, Q.k+2), 0, Object.assign({}, s, {again:true, score:false})); } next(); }); } }));
 }
-const cheer = (n, ms) => n%10===0 ? `${n} in a row of gold! Amazing!` : ms<2500 ? ['Yes!','Fast and right!','Strong!','Like a prince!','Beautiful!'][n%5] : ['Right!','Good!','You got it!','Yes, keep going!'][n%4];
-function fly(c, ok){ const R = Q.W.R, r = c.getBoundingClientRect(), x = r.left+r.width/2, y = r.top+r.height/2;
+/* GATE 12-22 CHIZUK: praise that names what he just did (a hard one fixed, a look-alike beaten, a whole word, a real streak, a fast one),
+   never the same line twice in a row, never Hebrew (the machine voice never says Hebrew). Every line is on VOICE-LINES.md (cheer-*). */
+const CHEER = {
+  fixed: ['You fixed it!', 'You stuck with it, and you got it!', 'That one was hard. Not anymore!', 'See? You can do hard things!', 'You did not give up!'],
+  twin:  ['The look-alike did not fool you!', 'Sharp eyes!', 'You saw the difference!', 'You knew which one it was!'],
+  word:  ['You read a whole word!', 'A real word. You read it!', 'Word after word. You are a reader!', 'You put it together!'],
+  fast:  ['Yes!', 'Fast and right!', 'Strong!', 'Like a prince!', 'Beautiful!', 'Quick as a royal runner!'],
+  plain: ['Right!', 'Good!', 'You got it!', 'Yes, keep going!', 'Nice reading!', 'That is it!', 'Look at you go!', 'You are getting stronger!'],
+  three: ['Three in a row!', 'Three in a row! Keep it going!'], five: ['Five in a row! You are on a roll!', 'Five in a row! The whole room is watching!'] };
+function cheer(n, ms, x){ x = x || {}; const last = Q && Q.cheered;
+  if(n && n%10===0) return `${n} in a row of gold! Amazing!`;
+  const pool = x.again ? CHEER.fixed : n===5 ? CHEER.five : n===3 ? CHEER.three : x.twin && Math.random() < .6 ? CHEER.twin : x.word && Math.random() < .6 ? CHEER.word : ms < 2500 ? CHEER.fast : CHEER.plain;
+  const ok = pool.filter(l => l !== last); return ok[Math.floor(Math.random() * ok.length)] || pool[0]; }
+/* THE DASH (FLOW 12-22, the Midbar Dash idea inside the lesson): his own Yanky runs along the road at the top toward the crown.
+   Every answer moves him on (never back). A "not yet" puts a rock on the road in front of him; once he reads it right he jumps
+   it, and the rock becomes a gold star that stays on the road: what was hard is now something he did. */
+function dash(ok){ if(!Q) return; const D = Q.W.front.querySelector('.qdash'); if(!D) return; const me = D.querySelector('.qdme');
+  const f = Math.max(Q.dpos||0, Math.min(1, Q.k/Math.max(1, Q.steps.length))); Q.dpos = f; const x = (4 + 88*f).toFixed(1) + '%';
+  me.style.left = x; D.querySelector('.qdfill').style.width = x;
+  if(ok===true){ me.classList.remove('run'); void me.offsetWidth; me.classList.add('run');
+    const r = D.querySelector('.qdrock:not(.won)'); if(r){ me.classList.remove('hop'); void me.offsetWidth; me.classList.add('hop'); r.classList.add('won'); r.innerHTML = '&#9733;'; snd('jewel', 1); } }
+  if(ok===false && !D.querySelector('.qdrock:not(.won)')){ D.insertAdjacentHTML('beforeend', `<b class="qdrock" style="left:${(4 + 88*f + 3.5).toFixed(1)}%"></b>`); me.classList.remove('run'); } }
+function fly(c, ok){ dash(!!ok); const R = Q.W.R, r = c.getBoundingClientRect(), x = r.left+r.width/2, y = r.top+r.height/2;
   if(ok){ R.burst(x, y, 40, ['#ffd34d','#fff6c8','#ffffff'], 320, 1.1); const ch = Q.W.front.querySelector('.qchest').getBoundingClientRect();
     c.style.setProperty('--fx', (ch.left+ch.width/2 - x)+'px'); c.style.setProperty('--fy', (ch.top+ch.height/2 - y)+'px'); c.classList.add('won'); }
   else c.classList.add('slip'); }
@@ -338,7 +360,7 @@ function look(F, ms){ if(!Q || !Q.W.room || !F) return; F.classList.add('roomloo
   F.addEventListener('pointerdown', done, true);   // a tap brings the card back at once (and still does what it taps)
   Q.lookT = setTimeout(done, ms); }
 function stretch(s, stage, ad, F){ const moves = [['Stand up tall like a guard!','kk-yanky-salute'],['Jump 3 times!','kk-yanky-jump'],['Touch your toes, then reach the sky!','kk2-yanky-cheer']], m = moves[Math.floor(Math.random()*moves.length)];   // CLEAR-4: Yanky shows the move (one art style)
-  const sc = card(stage, `<img class="qyanky" alt="" src="${GK().art(m[1])}"><p class="qname">${esc(m[0])}</p>`, 'stretch'); say('Royal stretch! ' + m[0]);   /* the recorded lines str-guard, str-jump, str-toes (VOICE-LINES) */ Q.W.G.pose(3);
+  const sc = card(stage, `<img class="qyanky" alt="" src="${GK().art(m[1])}"><p class="qname">${esc(m[0])}</p>`, 'stretch'); say('Royal stretch! ' + m[0]); ad.innerHTML = '<p class="qwhat">Stretch with him. Tap his card when he is done.</p>'; ad.hidden = false;   /* the recorded lines str-guard, str-jump, str-toes (VOICE-LINES) */ Q.W.G.pose(3);
   let sd = false; const sgo = () => { if(sd || !Q || !sc.isConnected) return; sd = true; Q.W.G.pose(1); next(); }; setTimeout(sgo, 5000); setTimeout(() => { if(!sd && Q && sc.isConnected) look(F, 2500); }, 2400);   /* while he stretches, the card steps aside: the room */ Q.W.tap(sc, sgo); }   // HOS-1218-12: a tap on the card goes on at once   // nothing to tap: the stretch moves on by itself (HOS-1218-6)
 
 /* HEART: the treasure chest: a real word he can read now, a gift (no Right / Not yet) */
@@ -346,7 +368,7 @@ function treasure(w, stage, ad, r){ stage.querySelectorAll('.qcard').forEach(x =
   card(stage, `<p class="qname">A treasure word!</p><div class="qbig ${bigOf(w)}">${heb(w.show)}</div><p class="qmean">${esc(w.mean)}</p>`, 'chest'); snd('jewel', 3); say('A treasure word! You can read it!');
   const R = Q.W.R; R.burst(innerWidth/2, innerHeight*.35, 70, ['#ffd34d','#fff6c8','#ffffff'], 420, 1.4, 80);
   ad.innerHTML = `<p class="qwhat">He reads it to you: <b>${esc(w.say)}</b> (${esc(w.mean)}). It goes into his treasury.</p>`; ad.hidden = false;
-  go(Q.W.front, 'Back to the courtyard', () => { const res = Object.assign({score:Q.score, total:Q.total}, r); const oo = Q.o; Q = null; GK().close(); oo.onDone(res); }, 900); }
+  go(Q.W.front, Q.o.run && Q.o.run(r) ? 'Run to the Garden!' : 'Back to the courtyard', () => { const res = Object.assign({score:Q.score, total:Q.total}, r); const oo = Q.o; Q = null; GK().close(); oo.onDone(res); }, 900); }
 /* HEART: two slips in a row: a calm moment with a breathing lantern; the grown-up gets the words to say (WORLD-PLAN 4.8) */
 function breathe(s, stage, ad){ const B = root.KriahHeart.breathe(Q.o.name);
   card(stage, `<div class="qlantern" aria-hidden="true"><i></i></div><p class="qname">${esc(B.kid)}</p>`, 'breathe'); say(B.guide);
@@ -354,13 +376,14 @@ function breathe(s, stage, ad){ const B = root.KriahHeart.breathe(Q.o.name);
 /* the end: the check decides (80%); a new jewel; the castle opens at the end of a land */
 function end(s, stage, ad){
   const o = Q.o, r = typeof Q.i==='string' && !Q.i.startsWith('rep:') ? {pass:true, next:-1, landDone:false, land:Q.L.land} : C().finish(o.S, Q.i, Q.score, Q.total, o.day, {whisper: !!(Q.L.names && Q.whisper)}); o.save(true); setPhase('end');
+  { Q.k = Q.steps.length; dash(true); const g = Q.W.front.querySelector('.qdgoal'); if(g) setTimeout(() => g.classList.add('got'), 450); }   // THE DASH: he reaches the crown
   const nextL = C().SEQ[r.next];
   Q.W.G.pose(r.pass ? 3 : 4);
   const stars = Q.total ? (Q.score===Q.total ? 3 : Q.score/Q.total>=.8 ? 2 : 1) : 3;
   const jw = root.KriahSystem && !String(Q.i).startsWith('ear:') ? root.KriahSystem.jewelsOn(o.S, o.day).length : 0;
   card(stage, `<div class="qstars">${[0,1,2].map(n=>`<i class="${n<stars?'on':''}" style="--n:${n}">&#9733;</i>`).join('')}</div>
     <p class="qname">${r.pass ? (r.landDone ? esc(r.land.name) + ' is yours!' : 'You have it!') : 'Strong work today!'}</p>
-    <p class="qmean">${Q.total ? `${Q.score} of ${Q.total} on the first try` : ''}</p>
+    <p class="qmean">${Q.total ? `${Q.score} of ${Q.total} on the first try` : ''}</p>${(() => { const n = Q.W.front.querySelectorAll('.qdrock.won').length; return n ? `<p class="qmean qrocks">&#9733; ${n === 1 ? 'You got past a hard one!' : `You got past ${n} hard ones!`}</p>` : ''; })()}
     ${jw ? `<p class="qnext qgot">${jw} new crown ${jw===1?'jewel':'jewels'}!</p>` : ''}
     ${r.pass && nextL ? `<p class="qthen">${o.opens ? 'Now the Garden is open! ' : ''}Next time: <b>${esc(nextL.t)}</b></p>` : !r.pass ? `<p class="qthen">${o.opens ? 'Now the Garden is open! ' : ''}Tomorrow we practice this again, and it will get easy.</p>` : o.opens ? '<p class="qthen">Now the Garden is open!</p>' : ''}`, 'end');   // CLEAR-4: what comes next stands in its own band at the foot of the card
   { const nl = glow(r.pass && r.landDone), ec = [...stage.querySelectorAll('.qcard.end')].pop(); if(nl && ec && (innerWidth < innerHeight || behind(ec))){ ec.classList.add('peek'); Q.W.after(Math.min(6200, 2200 + (nl-1)*(r.pass && r.landDone ? 350 : 900)), () => ec.classList.remove('peek')); }   /* a phone, or a new light behind the card: it steps aside while they light */ if(nl && ec){ const th = ec.querySelector('.qthen'), lt = `<p class="qnext qgot">${r.pass && r.landDone ? 'Every light in your room is on!' : nl===1 ? 'A new light in your room!' : nl+' new lights in your room!'}</p>`; if(th) th.insertAdjacentHTML('beforebegin', lt); else ec.insertAdjacentHTML('beforeend', lt); } }   // THE ROOM: what he made SOLID lights up
@@ -373,7 +396,7 @@ function end(s, stage, ad){
   const chest = HT && !o.ear && r.pass && typeof Q.i==='number' ? HT.pass(o.S, o.day, r.landDone) : null; if(chest) o.save(true);   // HEART: every 5th lesson passed, a treasure chest
   if(Q.W.room) Q.W.after(2600 + 900*Math.min(12, Q.lights.filter(l=>l.on).length), () => { if(Q) lamps(Q.W.front); });   // after the lights flare: tap one to hear it
   if(chest) return go(Q.W.front, 'Open the chest!', () => treasure(chest, stage, ad, r), 900);
-  go(Q.W.front, 'Back to the courtyard', () => { const res = Object.assign({score:Q.score, total:Q.total}, r); const oo = Q.o; if(Q.unseat) Q.unseat(); if(Q.lampT) clearInterval(Q.lampT); Q = null; GK().close(); oo.onDone(res); }, 900);
+  go(Q.W.front, Q.o.run && Q.o.run(r) ? 'Run to the Garden!' : 'Back to the courtyard', () => { const res = Object.assign({score:Q.score, total:Q.total}, r); const oo = Q.o; if(Q.unseat) Q.unseat(); if(Q.lampT) clearInterval(Q.lampT); Q = null; GK().close(); oo.onDone(res); }, 900);
 }
 
 root.KriahQuest = {play, stop:()=>stop()};

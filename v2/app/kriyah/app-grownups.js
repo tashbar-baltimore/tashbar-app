@@ -3,8 +3,7 @@
    esc, save, ...): every app*.js file is a classic script, so their top-level names are one shared scope. index.html loads
    these files before app.js; nothing here runs until app.js has started. */
 "use strict";
-async function boysPage(){ if(Store.mode==='school'){ save(true); return startPage(); }   // in school there is one boy: his own kingdom (2.0 keeps the list of boys)
-  BID = null; K = null; RUN = null;
+async function boysPage(){ BID = null; K = null; RUN = null; if(window.KKGrown) KKGrown.hide();
   const [boys, classes, schools] = await Promise.all([Store.boys(), Store.classes(), Store.schools()]);
   const staff = !boys.length && (classes.length || schools.length) ? 1 : 0;   // a rebbe or principal with no boys: the gold is his class or school (SHIP, 2026-12-17)
   app.innerHTML = `<section class="panel"><h2>${boys.length ? 'Who is reading today?' : staff ? 'Add a boy' : 'Add your son'}</h2>

@@ -324,7 +324,7 @@ units.forEach(({ g, n, U, newRule }) => {
   const seen1 = [], byV = {};
   const PILE = { 'G1U16:ow': 'ow (cow)' };   /* REV5 2026-12-17: cloud and mouse sit in this pile, so it is named by its sound, not its letters (short, to read on a phone gate) */
   let pileId = '';
-  const short = (l) => { const t = String(l).split(/[,:]/)[0].replace(/ first$/, '').trim(); return PILE[pileId + ':' + t] || t; };   /* 'sh, like fish' -> sh; 'blend first: dr, fl' -> blend */
+  const short = (l) => { const t = String(l).split(/[,:]/)[0].replace(/ first$/, '').trim(); return PILE[pileId + ':' + t] || t; };   /* 'sh, like fish' -> sh; 'blend first, like drum' -> blend */
   /* the units in the skill map's order, with her packet units between them: 5, 5b, 6 ... 8, 8b, 8c, 9, 9b ... 16, 16b (1L0's ask; 1G 2026-12-17) */
   /* a Level 1 unit the skill map lists under another level (Unit 16b sits after Level 2, Unit 1) still gets its slope, after the Level 1 units (1G 2026-12-18) */
   const L1N = Object.keys(WSG).sort((a, b) => a - b).reduce((a, g) => a.concat(WSG[g] || []), []).map((r) => /\/g1-words\/ws(\d+[bc]?)\.html$/.exec(r.lesson || '')).filter(Boolean).map((m) => m[1]);
@@ -351,7 +351,7 @@ units.forEach(({ g, n, U, newRule }) => {
     const RULE1 = { 6: 'Two sounds side by side at the start make a blend: f and l in flag.', 7: 'Two letters, one sound: sh in ship, th in thin.',
       8: 'Two letters, one sound: ch in chin. At the end, tch says ch: match.', 9: 'A quiet e at the end makes the a say its name: cape.',
       10: 'A quiet e at the end makes the i say its name: pine.' };   /* in her teach notes' own words (Units 6-10 have no one-line note) */
-    const tapSay = {}; if (U.pat && U.pat.sort && n > 5) U.pat.sort.forEach((p) => { tapSay[short(p[0])] = String(p[0]).replace(/^blend first: (.*)$/, 'Two sounds blend at the start: $1').replace(/^one sound first: (.*)$/, 'Just one sound at the start: $1').replace(/^./, (c) => c.toUpperCase()) + '.'; });   /* Sh, like fish. */
+    const tapSay = {}; if (U.pat && U.pat.sort && n > 5) U.pat.sort.forEach((p) => { tapSay[short(p[0])] = String(p[0]).replace(/^blend first[:,] (?:like )?(.*)$/, 'Two sounds blend at the start, like $1').replace(/^one sound first[:,] (?:like )?(.*)$/, 'Just one sound at the start, like $1').replace(/^./, (c) => c.toUpperCase()) + '.'; });   /* Sh, like fish. */
     rows.push({ id, g: 1, n, ch: CH(n), skill: codeOf(1, nm), lesson: 'g1-words/ws' + nm, name: String(U.skill).replace(/^I can (hear, read and spell|read and spell|spell) /, '').replace(/\.$/, ''),
       rule: note || RULE1[nm] || 'Say each sound. Find the letters for each sound.', ...(Object.keys(tapSay).length ? { tapSay } : {}), sortSay: (U.pat && U.pat.sortSay) || 'Which vowel sound?', example: note || RULE1[nm] || '', items });
   } }

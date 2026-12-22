@@ -14,10 +14,12 @@ git = lambda *a: subprocess.run(['git', '-C', REPO] + list(a), capture_output=Tr
 def path_of(key):   # audit/play key -> lesson path inside v2/app (mk.py drops 'g2-math/' from Grade 2 math keys)
     return key if '/' in key else 'g2-math/' + key
 
+TREE = {}   # the lesson files from git (HEAD), not the disk: a sparse checkout has no v2/app files and would list none (MON-LOOK 12-22)
+for f in git('ls-tree', '-r', '--name-only', 'HEAD', '--', 'v2/app').split('\n'):
+    if f: TREE.setdefault(os.path.dirname(f), []).append(f)
 def own_files(p):
-    d, n = os.path.split(p); full = os.path.join(REPO, 'v2', 'app', d)
-    if not os.path.isdir(full): return []
-    return sorted('v2/app/' + d + '/' + f for f in os.listdir(full) if f.split('.')[0] == n)
+    d, n = os.path.split(p)
+    return sorted(f for f in TREE.get('v2/app/' + d, []) if os.path.basename(f).split('.')[0] == n)
 
 # when did each lesson's current audit result first appear?
 commits = git('log', '--reverse', '--date-order', '--format=%H', '--', AUD).split()   # a re-run that changes any part of the result (its words too) restamps it

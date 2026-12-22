@@ -13,7 +13,7 @@ SENT: {
  nest: 'The ___ is on a stump.', tent: 'We sat in a ___.', belt: 'Abba has a black ___.', jump: 'Hop can ___ up!'
 },
 pat: { test: /^(?:(?:bl|cl|fl|gl|pl|sl|br|cr|dr|fr|gr|pr|tr|sk|sm|sn|sp|st|sw)[aeiou][b-df-hj-np-tv-z]+|[b-df-hj-np-tv-z]+[aeiou](?:st|nt|lt|mp|nd|sk|lk|ft|lp|nk))$/,
- sort: [['blend first: dr, fl', ['drum', 'plum', 'truck', 'clock', 'flag', 'frog']], ['one sound first: d, f', ['cat', 'sun', 'pin', 'bug', 'hat', 'net', 'mop', 'cup', 'box', 'bell', 'fish', 'nut']]],
+ sort: [['blend first, like drum', ['drum', 'plum', 'truck', 'clock', 'flag', 'frog']], ['one sound first, like cat', ['cat', 'sun', 'pin', 'bug', 'hat', 'net', 'mop', 'cup', 'box', 'bell', 'fish', 'nut']]],
  findSay: 'Tap the pictures that start with a blend.', sortSay: 'Sort by the first sounds.',
  near: ['l', 'r', 's', 't', 'n', 'p', 'm', 'w'],
  at: function (u) { return !/[aeiou]/.test(u[0] + u[1]) ? 1 : u.length - 2; },
