@@ -13,7 +13,7 @@ Seats are from STATUS.md (sections F, H). Grammar, Writing, Science, History and
 | Math | K | 23 | 23 | 23 | 23 | 23 | 23 | 23 | L-K1 |
 | Math | 1 | 26 | 26 | 26 | 26 | 26 | 26 | 26 | L-K1 |
 | Math | 2 | 28 | 28 | 28 | 28 | 28 | 28 | 28 | L-23 |
-| Math | 3 | 29 | 29 | 27 | 27 | 28 | 29 | 28 | L-23 |
+| Math | 3 | 29 | 29 | 27 | 27 | 28 | 29 | 29 | L-23 |
 | Math | 4 | 29 | 29 | 26 | 29 | 29 | 29 | 28 | L-45 |
 | Math | 5 | 14 | 14 | 12 | 13 | 14 | 14 | 14 | L-45 |
 | Math | 6 | 17 | 17 | 15 | 17 | 17 | 17 | 17 | L-68 |
@@ -46,7 +46,7 @@ Seats are from STATUS.md (sections F, H). Grammar, Writing, Science, History and
 | Science (Niflaos HaBorei) | 1-8 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | no seat yet |
 | History and geography | 2-8 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | no seat yet |
 | Financial literacy | 6-8 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | no seat yet |
-| **All** | | **781** | **760** | **550** | **601** | **753** | **695** | **668** | |
+| **All** | | **781** | **760** | **550** | **601** | **753** | **695** | **669** | |
 
 ## MONDAY: what is left in every required unit (finish 2026-12-28)
 
@@ -59,7 +59,7 @@ Required: Math, Word Study and Spelling, Grammar, capitals and punctuation, Read
 | Math | K | 23 | 0 | 0 | 0 | 22 | 1 |
 | Math | 1 | 26 | 0 | 0 | 0 | 24 | 2 |
 | Math | 2 | 28 | 0 | 0 | 0 | 0 | 28 |
-| Math | 3 | 29 | 0 | 1 | 1 | 15 | 12 |
+| Math | 3 | 29 | 0 | 1 | 0 | 15 | 13 |
 | Math | 4 | 29 | 0 | 0 | 3 | 26 | 0 |
 | Math | 5 | 14 | 0 | 0 | 1 | 13 | 0 |
 | Math | 6 | 17 | 0 | 0 | 2 | 0 | 15 |
@@ -87,7 +87,7 @@ Required: Math, Word Study and Spelling, Grammar, capitals and punctuation, Read
 | Reading comprehension | 6 | 13 | 0 | 0 | 0 | 13 | 0 |
 | Reading comprehension | 7 | 12 | 0 | 0 | 4 | 8 | 0 |
 | Reading comprehension | 8 | 12 | 0 | 0 | 5 | 7 | 0 |
-| **All required** | | **776** | **19** | **4** | **142** | **391** | **220** |
+| **All required** | | **776** | **19** | **4** | **141** | **391** | **221** |
 
 **Not required for Monday:** Writing 4 (1), Writing 6 (1), Science (Niflaos HaBorei) 1-8 (1), History and geography 2-8 (1), Financial literacy 6-8 (1). Not in the Monday core (the Royal Road order, HoS 2026-12-20 decision 4: math, word study and spelling, grammar, reading comprehension). Listed, never dropped. HOS QUESTION: are Writing, Science, History and Financial literacy out of the Monday core?
 
@@ -101,9 +101,8 @@ Required: Math, Word Study and Spelling, Grammar, capitals and punctuation, Read
 | M1-VERIFY | Math | 1 | VERIFY (look) | 2 | L-K1 session_01XZmJ1f9wT8uuWy1pRr3bZT | L-23 (fresh reviewer agent) | 2026-12-27 | `g1-math/add1` `g1-math/frev` |
 | M2-VERIFY-L23-VER | Math | 2 | VERIFY (look) | 28 | L23-VER (session_015qpxB7YViKddtndJpY8BC1 (taken over 2026-12-22 05:25 UTC from L-23, quiet since 12-21 16:05; L23-G3 keeps the g3 FIX part): M2-VERIFY (all g2-math) and M3-VERIFY g3-math times/div/pat/sq/time3/unit3: rules check and robot play at both sizes on current files, fix what fails; branch claude/vigilant-archimedes-oc2ac1, merged into v2-all; lock claude/claim-m2-verify) | L-45 | 2026-12-27 | `g2-math/add1` `g2-math/add2` `g2-math/add3` `g2-math/add4` `g2-math/data1` `g2-math/frac1` `g2-math/geo1` `g2-math/len1` `g2-math/len2` `g2-math/money1` `g2-math/money2` `g2-math/num1` `g2-math/num2` `g2-math/pv1` `g2-math/pv2` `g2-math/pv3` `g2-math/pv4` `g2-math/sub1` `g2-math/sub2` `g2-math/time1` `g2-math/word1` `g2-math/word2` `g2-math/fact1` `g2-math/fact2` `g2-math/pv3` `g2-math/cap1` `g2-math/times0` `g2-math/share0` |
 | M3-CONNEC-L23-G3 | Math | 3 | CONNECT GAME | 1 | L23-G3 (session_01T5wrcmCmzQTWTknGobFeSf (taken over 2026-12-22 04:45 UTC from L-23, quiet since 12-21 16:05): g3-math FIX (S1 scene on est1 est2 frac3a-e word3 pv10k col3 mul3 rem3 geo3 dec3, per3 review), meas3a game half) | COORD | 2026-12-25 | `g3-math/geo3` |
-| M3-FIX-L23-VER | Math | 3 | FIX | 1 | L23-VER (session_015qpxB7YViKddtndJpY8BC1 (taken over 2026-12-22 05:25 UTC from L-23, quiet since 12-21 16:05; L23-G3 keeps the g3 FIX part): M2-VERIFY (all g2-math) and M3-VERIFY g3-math times/div/pat/sq/time3/unit3: rules check and robot play at both sizes on current files, fix what fails; branch claude/vigilant-archimedes-oc2ac1, merged into v2-all; lock claude/claim-m2-verify) | L-45 | 2026-12-25 | `g3-math/div3` |
 | M3-VERIFY-L23-G3 | Math | 3 | VERIFY (checks) | 15 | L23-G3 (session_01T5wrcmCmzQTWTknGobFeSf (taken over 2026-12-22 04:45 UTC from L-23, quiet since 12-21 16:05): g3-math FIX (S1 scene on est1 est2 frac3a-e word3 pv10k col3 mul3 rem3 geo3 dec3, per3 review), meas3a game half) | COORD | 2026-12-26 | `g3-math/est1` `g3-math/est2` `g3-math/frac3a` `g3-math/frac3b` `g3-math/frac3c` `g3-math/frac3d` `g3-math/frac3e` `g3-math/word3` `g3-math/meas3a` `g3-math/pv10k` `g3-math/col3` `g3-math/mul3` `g3-math/rem3` `g3-math/per3` `g3-math/dec3` |
-| M3-VERIFY-L23-VER | Math | 3 | VERIFY (look) | 12 | L23-VER (session_015qpxB7YViKddtndJpY8BC1 (taken over 2026-12-22 05:25 UTC from L-23, quiet since 12-21 16:05; L23-G3 keeps the g3 FIX part): M2-VERIFY (all g2-math) and M3-VERIFY g3-math times/div/pat/sq/time3/unit3: rules check and robot play at both sizes on current files, fix what fails; branch claude/vigilant-archimedes-oc2ac1, merged into v2-all; lock claude/claim-m2-verify) | L-45 | 2026-12-27 | `g3-math/div1` `g3-math/div2` `g3-math/pat1` `g3-math/times1` `g3-math/times2` `g3-math/times3` `g3-math/times4` `g3-math/times5` `g3-math/sq1` `g3-math/div4` `g3-math/time3` `g3-math/unit3` |
+| M3-VERIFY-L23-VER | Math | 3 | VERIFY (look) | 13 | L23-VER (session_015qpxB7YViKddtndJpY8BC1 (taken over 2026-12-22 05:25 UTC from L-23, quiet since 12-21 16:05; L23-G3 keeps the g3 FIX part): M2-VERIFY (all g2-math) and M3-VERIFY g3-math times/div/pat/sq/time3/unit3: rules check and robot play at both sizes on current files, fix what fails; branch claude/vigilant-archimedes-oc2ac1, merged into v2-all; lock claude/claim-m2-verify) | L-45 | 2026-12-27 | `g3-math/div1` `g3-math/div2` `g3-math/pat1` `g3-math/times1` `g3-math/times2` `g3-math/times3` `g3-math/times4` `g3-math/times5` `g3-math/sq1` `g3-math/div3` `g3-math/div4` `g3-math/time3` `g3-math/unit3` |
 | M4-FIX-G4-FIX | Math | 4 | FIX | 3 | G4-FIX (session_011zsETLPEPqzVHRfAgcdjBz (taken 2026-12-22 04:55 UTC: L-45-PV quiet since 12-21 17:52, two-hour rule): M4-FIX g4-math add5 sub5 mul5b mul5a mul5c div5a div5b shp5 adec5 grid5 and g5-math/div6b; branch claude/hopeful-heisenberg-lwvu4p, merged into v2-all after every step) | COORD | 2026-12-25 | `g5-math/div6b` `g4-math/shp5` `g4-math/adec5` |
 | M4-VERIFY | Math | 4 | VERIFY (checks) | 18 | L-45-PV session_01BjtXCU9FTcXa3q6z37jCsb (coordinates the L-45-* parts already claimed on STATUS F) | L-68 (fresh reviewer agent) | 2026-12-26 | `g4-math/pv5a` `g4-math/pv5b` `g4-math/pv5c` `g4-math/pv5d` `g4-math/fact12` `g4-math/expr5` `g4-math/cmp5` `g4-math/word5` `g4-math/fact5` `g4-math/ang5` `g4-math/efr5` `g4-math/mix5` `g4-math/afr5` `g4-math/dec5` `g4-math/unit5` `g4-math/area5` `g4-math/plot5` `g4-math/neg5` |
 | M4-VERIFY-G4-FIX | Math | 4 | VERIFY (checks) | 8 | G4-FIX (session_011zsETLPEPqzVHRfAgcdjBz (taken 2026-12-22 04:55 UTC: L-45-PV quiet since 12-21 17:52, two-hour rule): M4-FIX g4-math add5 sub5 mul5b mul5a mul5c div5a div5b shp5 adec5 grid5 and g5-math/div6b; branch claude/hopeful-heisenberg-lwvu4p, merged into v2-all after every step) | COORD | 2026-12-26 | `g4-math/add5` `g4-math/sub5` `g4-math/mul5b` `g4-math/mul5a` `g4-math/mul5c` `g4-math/div5a` `g4-math/div5b` `g4-math/grid5` |
@@ -175,11 +174,11 @@ Required: Math, Word Study and Spelling, Grammar, capitals and punctuation, Read
 
 | Next step | Rungs |
 |---|---|
-| a person looks at 1366 and phone size | 534 |
+| a person looks at 1366 and phone size | 535 |
 | fix the rules it fails | 145 |
 | move onto the shared stage (a reading/ page), then the rules check | 52 |
 | write and build the lesson | 21 |
-| fix the play test | 16 |
+| fix the play test | 15 |
 | run the rules check (audit.py) | 13 |
 
 ## Math, Kindergarten
@@ -296,7 +295,7 @@ Required: Math, Word Study and Spelling, Grammar, capitals and punctuation, Read
 | MATH.OPS.L04.09 | Two-step stories | `/g3-math/word3.html` | yes | meets | yes, none below 3 | yes: The Builders’ Yard | yes | yes (robot, 2026-12-22) | **VERIFY (checks)** | rules pass at 851da40f6 is stale (word3.js changed); play at f4d973654 is stale | a person looks at 1366 and phone size | L-23 |
 |  | Area: count the squares | `/g3-math/meas3a.html` | yes | meets | yes, none below 3 | yes: The Sky Bridges AA | yes | yes (robot, 2026-12-22) | **VERIFY (checks)** | rules pass at 851da40f6 is stale (meas3a.html, meas3a.js changed) | a person looks at 1366 and phone size | L-23 |
 | MATH.OPS.L04.11 | Square facts (3 x 3, 4 x 4 ...) | `/g3-math/sq1.html` | yes | meets | yes, none below 3 | yes: The Sky Bridges | yes | yes (robot, 2026-12-22) | **VERIFY (look)** | rules 1d40d7461, play c906cdde2: kept, files unchanged | a person looks at 1366 and phone size | L-23 |
-| MATH.OPS.L04.12 | Divide by 1, 2, 5, 10 with fact families (her Book 7) | `/g3-math/div3.html` | yes | meets | yes, none below 3 | yes: The Sky Bridges | yes | FAILS: no new question at check (390px) | **FIX** | play: no new question at check (390px) | fix the play test | L-23 |
+| MATH.OPS.L04.12 | Divide by 1, 2, 5, 10 with fact families (her Book 7) | `/g3-math/div3.html` | yes | meets | yes, none below 3 | yes: The Sky Bridges | yes | yes (robot, 2026-12-22) | **VERIFY (look)** | rules 1d40d7461, play c906cdde2: kept, files unchanged | a person looks at 1366 and phone size | L-23 |
 | MATH.OPS.L04.13 | Divide by 9 (her Book 7) | `/g3-math/div4.html` | yes | meets | yes, none below 3 | yes: The Sky Bridges | yes | yes (robot, 2026-12-22) | **VERIFY (look)** | rules 1d40d7461, play c906cdde2: kept, files unchanged | a person looks at 1366 and phone size | L-23 |
 | MATH.PV.L04.02 | Place value to 10,000 | `/g3-math/pv10k.html` | yes | meets | yes, none below 3 | yes: The Builders’ Yard | yes | yes (robot, 2026-12-22) | **VERIFY (checks)** | rules pass at 851da40f6 is stale (pv10k.js changed); play at f4d973654 is stale | a person looks at 1366 and phone size | L-23 |
 | MATH.OPS.L04.14 | Add and subtract 3- and 4-digit numbers | `/g3-math/col3.html` | yes | meets | yes, none below 3 | yes: The Builders’ Yard | yes | yes (robot, 2026-12-22) | **VERIFY (checks)** | rules pass at 851da40f6 is stale (col3.js changed); play at 8e6ae98e4 is stale | a person looks at 1366 and phone size | L-23 |

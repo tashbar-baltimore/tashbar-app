@@ -150,19 +150,6 @@
   "due": "2026-12-25"
  },
  {
-  "id": "M3-FIX-L23-VER",
-  "sn": "Math",
-  "g": "3",
-  "m": "FIX",
-  "n": 1,
-  "ids": [
-   "g3-math/div3"
-  ],
-  "owner": "L23-VER",
-  "rev": "L-45",
-  "due": "2026-12-25"
- },
- {
   "id": "M3-VERIFY-L23-G3",
   "sn": "Math",
   "g": "3",
@@ -194,7 +181,7 @@
   "sn": "Math",
   "g": "3",
   "m": "VERIFY (look)",
-  "n": 12,
+  "n": 13,
   "ids": [
    "g3-math/div1",
    "g3-math/div2",
@@ -205,6 +192,7 @@
    "g3-math/times4",
    "g3-math/times5",
    "g3-math/sq1",
+   "g3-math/div3",
    "g3-math/div4",
    "g3-math/time3",
    "g3-math/unit3"
