@@ -537,7 +537,7 @@ export async function createYard(canvas) {
        crane drops its load a little hard and a cloud of dust puffs over the two builders, who wobble and blink (a funny moment with no words,
        for the youngest); a big volley when the gate is raised or a finale is won. Calm: the kit cuts the sparks to a quarter, no wobble. */
     burst(n) { const g = new THREE.Vector3(); gateG.getWorldPosition(g);
-      if (n === 3 || n === 6 || n === 10 || (n > 10 && n % 5 === 0)) FX.fireworks(far(), n >= 10 ? 4 : n >= 6 ? 3 : 2, undefined, 0.3);
+      if (n === 3 || n === 6 || n === 10 || (n > 10 && n % 5 === 0)) { const go = () => FX.fireworks(far(), n >= 10 ? 4 : n >= 6 ? 3 : 2, undefined, 0.3); if (innerWidth < 700) setTimeout(go, 700); else go(); }   /* phone: the camera moves to the next wagon first, so the rings go up where he is looking */
       if (n === 5 || n === 10) setTimeout(() => { const w = workers.position; FX.dust(new THREE.Vector3(w.x, 0.4, w.z + 0.6), 60, 0xe8dcc0); FX.dust(new THREE.Vector3(w.x + 0.6, 1.2, w.z + 0.6), 24, 0xf2ead8); if (!(window.STAGE && window.STAGE.calm && window.STAGE.calm())) poof = 1.6; }, 900); },
     party() { const g = new THREE.Vector3(); gateG.getWorldPosition(g); FX.fireworks(far(), 5, undefined, 0.3); setTimeout(() => FX.fireworks(far(), 4, [0xffffff, 0xffc21a, 0x2f8fff], 0.3), 1200); }, oops() { oops = 1.6; }, talk() { talk = 2.2; }, kick(k) { kick = k || 0.35; },   /* a small camera kick when a stone lands (GREAT-GAMES 5) */
     upgrades(u) { awning.visible = !!u.awning; gearLan = !!u.lanterns; lanterns.forEach(l => l.visible = gearLan || duskK > 0.5); hoistSpeed = u.fast ? 1.6 : 1; capM.color.set(u.gold ? 0xffd66b : 0xffe9a8); },
