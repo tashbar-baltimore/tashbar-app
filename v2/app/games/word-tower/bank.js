@@ -318,6 +318,16 @@
       ['pick', '', 'The events are different. What can still be the same?', ['the lesson', 'the snow', 'the bakery'], 'Different events can teach <b>the same lesson</b>.'],
       ['pick', '', 'How do you compare two stories?', ['Find what is the same, then what is different.', 'Read only the first story.', 'Count the people.'], '<b>Find what is the same, then what is different.</b>']
     ] },
+    { id: 'R5-5', skill: 'RDG.L05.05', lesson: 'reading/r5-5', name: 'Steps and compare', items: [
+      ['word', 'First, bees make wax. Next, they chew it.', 'Tap the order word for step 2.', ['Next'], '<b>Next</b>: step 2.'],
+      ['word', 'Paper wasps build cells too. But they do not make wax.', 'Tap the word that starts a difference.', ['But'], '<b>But</b>: a difference comes next.'],
+      ['line', 'Bees chew the wax soft. Bees make wax. Bees press the wax into cells.', 'Tap the step that comes first.', 'Bees make wax.', 'First: <b>bees make wax</b>. Then they chew it and press it.'],
+      ['pick', 'Bees use wax, but wasps use paper.', 'What is different?', ['what they build with', 'that they build cells', 'the six sides'], 'Wax or paper: <b>what they build with</b>.'],
+      ['line', 'Bees make honey. Both nests have six-sided cells. Wasps chew wood.', 'Tap the sentence that tells what is the same.', 'Both nests have six-sided cells.', '<b>Both</b>: six-sided cells.'],
+      ['pick', '___ bees, wasps make no honey.', 'Which word fits?', ['Unlike', 'Like', 'First'], 'A difference: <b>unlike</b>.'],
+      ['pick', '', 'A text says first, next, then. What does it tell?', ['steps in order', 'what is the same', 'who is right'], 'Order words: <b>steps in order</b>.'],
+      ['pick', '', 'A text says both, but, unlike. What does it tell?', ['same and different', 'steps in order', 'a story problem'], 'Compare words: <b>same and different</b>.']
+    ] },
     { id: 'R6-1', skill: 'RDG.L06.01', lesson: 'reading/r6-1', name: 'Clues to a new word', items: [
       ['word', 'Tzvi Hirsch kneaded the dough. He pressed it and folded it until it was smooth and soft.', 'Kneaded means pressed and folded. Tap a clue word.', ['pressed', 'folded'], 'He <b>pressed</b> and <b>folded</b> it: that is kneading.'],
       ['pick', 'Preheat the oven before you put in the challah.', 'What does preheat mean?', ['to heat it before', 'to heat it again and again', 'to not heat it'], 'Pre means before: <b>heat it before</b>.'],
