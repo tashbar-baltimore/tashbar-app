@@ -63,11 +63,11 @@
   /* THE RIVALS TALK (MONDAY section 2, humor): short, warm, never about his mistakes. When he passes one, that rival says something
      funny about himself; when one passes him, a friendly dare. Never the same line twice in a row. */
   var QUIP = {
-    Max: { passed: ['Hey! Who put a rocket on your kart?', 'I was just checking my mirror!', 'My shoelace! Wait for me!', 'Okay, okay. That was fast.'],
-      pass: ['Beep beep! Coming through!', 'See you at the bottom!'], spin: ['Whoa! I am okay!', 'Round and round I go!'] },
+    Max: { passed: ['Hey! Who put a rocket on your kart?', 'You are so fast!', 'Wait for me!', 'Okay, okay. That was fast.'],
+      pass: ['Beep beep! Coming through!', 'See you at the bottom!'], spin: ['Whoa! I am okay!', 'I spun around! I am okay!'] },
     Eli: { passed: ['I let you pass. To be nice.', 'My kart is still waking up.', 'Hey! That was my lane!', 'Too fast! My hat almost flew off!'],
-      pass: ['Race you to the finish!', 'Zoom! Catch me if you can!'], spin: ['Oops! Round I go!', 'I meant to do that!'] },
-    Sam: { passed: ['I need more cookies in my engine.', 'Wow! You zoomed by me!', 'My kart needs a nap.', 'Hey, wait up!'],
+      pass: ['Race you to the finish!', 'Zoom! Here I go!'], spin: ['Oops! Round I go!', 'I meant to do that!'] },
+    Sam: { passed: ['My kart is too slow today.', 'Wow! You zoomed by me!', 'My kart needs a nap.', 'Hey, wait up!'],
       pass: ['Here I come!', 'Wheee! Downhill!'], spin: ['Dizzy, dizzy! I am fine!', 'That was a twirl!'] } };
   var lastQuip = '';
   function quip(r, kind) {
