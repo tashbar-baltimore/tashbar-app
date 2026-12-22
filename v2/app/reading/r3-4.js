@@ -111,16 +111,16 @@ RDU({
     P('Why can they go back out?', CH[6], ['The rain stops.', 'Abba is done.', 'Hop runs out.'], 0, 'It says: <b>Then the rain stops!</b>')
   ],
   check: [
-    P('Eli is kind. How do you know?', NS.text, ['He gives Dov his hat.', 'He has a nice red hat on his head.', 'He goes home after school.'], 0, 'It says: <b>Eli takes off his red hat and kneels down.</b>'),
+    P('Eli is kind. How do you know?', NS.text, ['He gives Dov his hat.', 'He has a nice red hat on his head.', 'He goes home after school.'], 0, 'It says: <b>Eli takes off his red hat and kneels down.</b>', { also: [5] }),
     P('Eli wants Dov to have the hat. How do you know?', NS.text, ['He says take my hat.', 'He has a hat and a coat.', 'It rains on the school bus.'], 0, 'It says: <b>\u201cTake my hat,\u201d he says.</b>'),
     P('Dov is sad. Why?', NS.text, ['He is cold and wet.', 'He lost his bag at school.', 'Eli is mean to him today.'], 0, 'It says: <b>Dov has no hat, and he is cold and wet.</b>'),
     P('Dov needs a hat. Why do you think so?', NS.text, ['He has no hat, and he is wet.', 'He likes the color red best of all.', 'It is sunny and hot.'], 0, 'It says: <b>Dov has no hat, and he is cold and wet.</b>'),
     P('Dov is upset. What does he do that shows it?', NS.text, ['He folds his arms and looks down.', 'He sings a happy song in the rain.', 'He runs home to Abba.'], 0, 'It says: <b>He folds his arms and looks down.</b>'),
     P('Dov feels better at the end. How do you know?', NS.text, ['He smiles a little.', 'He folds his arms and stamps his feet.', 'It rains hard.'], 0, 'It says: <b>Dov smiles a little.</b>'),
-    P('Eli is not worried about the rain. Why?', NS.text, ['He lives close by.', 'He has a big coat with a hood.', 'The rain stops right away.'], 0, 'It says: <b>\u201cI live close by.\u201d</b>'),
+    P('Eli can give away his hat. Why?', NS.text, ['He lives close by.', 'He has a big coat with a hood.', 'The rain stops right away.'], 0, 'It says: <b>\u201cI live close by.\u201d</b>'),
     P('Eli notices Dov. Find the proof.', NS.text, ['Eli sees him.', 'Eli runs away to the bus.', 'Eli eats his lunch inside.'], 0, 'It says: <b>Eli sees him.</b>'),
-    P('A bad day for no hat. Why?', NS.text, ['It rains hard.', 'It is lunch time at school.', 'It is a sunny Shabbos day.'], 0, 'It says: <b>It rains hard after school.</b>'),
-    P('Eli helps Dov. What does he do?', NS.text, ['He gives Dov his hat.', 'He calls Abba on the phone.', 'He walks away from Dov.'], 0, 'It says: <b>Eli takes off his red hat and kneels down.</b>'),
+    P('Why is it bad to have no hat?', NS.text, ['It rains hard.', 'It is lunch time at school.', 'It is a sunny Shabbos day.'], 0, 'It says: <b>It rains hard after school.</b>'),
+    P('Eli helps Dov. What does he do?', NS.text, ['He gives Dov his hat.', 'He calls Abba on the phone.', 'He walks away from Dov.'], 0, 'It says: <b>Eli takes off his red hat and kneels down.</b>', { also: [5] }),
     P('The sukkah is nice. ' + RS, CH[0], ['It has a red and green chain.', 'It has a blue door and a gold lock.', 'It is very big.'], 0, 'It says: a <b>red and green</b> chain.'),
     P('Hop wants to stay dry. ' + RS, CH[5], ['He sits in a boot by the door.', 'He has soft fur and two long ears.', 'He eats a carrot.'], 0, 'It says: <b>Hop sits in a boot by the door.</b>'),
     P('Abba knows the halacha. ' + RS, CH[4], ['He says we may eat inside in hard rain.', 'He has a big pot of hot soup in his hands.', 'He likes to eat in the house more than in the sukkah.'], 0, 'He says: <b>When it rains this hard, we may eat inside.</b>')
