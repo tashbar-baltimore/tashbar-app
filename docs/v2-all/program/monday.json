@@ -23,7 +23,8 @@
   "WS2": "taken over 2026-12-21 13:55 (STATUS H)",
   "WS3": "session_01MRZDZMAPpXnwDoENcex7qi",
   "WS4": "session_016N866ut7J4quBHRzngUeSC",
-  "WS5": "session_01T5wrcjgr9cy41TZCzVnzJU",
+  "WS5": "session_01T5wrcjgr9cy41TZCzVnzJU (Units 1-14 taken over by S1-FIX 2026-12-22)",
+  "S1-FIX": "session_01BjtXCSm242N5Ftc7dM72: S1 fixes; batch 1 WS5-FIX (g5-words ws1-ws14, art reuse), then math FIX lessons failing only S1",
   "WS6": "session_01T5wrckMiz7NRSEWdjMijBZ",
   "MON-GR": "done 2026-12-22 03:30 (gr-unit.js handed to GR-A)",
   "MON-RD": "session_01BjtXCSiPiWEN8HuEZUV5Aw",
@@ -98,9 +99,16 @@
   "RD-CORE": "RD-FIX",
   "GR-B": "GR-FIX",
   "Z-GRAM-G5": "GR-FIX",
-  "GR-A": "WS4"
+  "GR-A": "WS4",
+  "S1-FIX": "WS6"
  },
  "split": [
+  {
+   "sn": "Word Study and Spelling",
+   "re": "^g5-words/ws([1-9]|1[0-4])$",
+   "seat": "S1-FIX",
+   "why": "MON 2026-12-22: WS5-1 pictures never arrived; S1-FIX reuses library scenes"
+  },
   {
    "sn": "Reading comprehension",
    "re": "^reading/r[78]-[0-9]+$",

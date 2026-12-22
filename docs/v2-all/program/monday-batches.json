@@ -687,7 +687,7 @@
   "due": "2026-12-27"
  },
  {
-  "id": "WS5-FIX",
+  "id": "WS5-FIX-S1-FIX",
   "sn": "Word Study and Spelling",
   "g": "5",
   "m": "FIX",
@@ -708,8 +708,8 @@
    "g5-words/ws13",
    "g5-words/ws14"
   ],
-  "owner": "WS5 session_01T5wrcjgr9cy41TZCzVnzJU",
-  "rev": "WS6 (fresh reviewer agent)",
+  "owner": "S1-FIX",
+  "rev": "WS6",
   "due": "2026-12-25"
  },
  {
