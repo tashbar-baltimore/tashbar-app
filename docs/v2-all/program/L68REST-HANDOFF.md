@@ -43,7 +43,10 @@ kugel pans (bake-kugel-pan) and the flip screens out (5.NF.7 is pictures and sto
 ord6 duplicate line. Robot 0 fails on each changed lesson (mul6 expr6 at 2034ef69a, dfr6 at 2c43f382c).
 1. ord6 feel: WAITING FOR ART, order docs/art-orders/G5-ORD6.md (esrog, lulav, hadassim, aravos cut-outs; NOT YET EMAILED: the next
    session with the ART address emails it). Then each expression is a market bill and the goods come onto the table step by step.
-2. A third fresh review of mul6 and dfr6 (feel). 3. A person look at 1366 and 390 for all 13 (DONE needs it).
+2. Review 3 (l68-rest-g5-3): mul6 feel 3, dfr6 words 1 (3 lines). Fixed at 4311dd8f9 (dfr6 words; mul6 hall in the big moment,
+   sheet-order floor line, Level 3 Who's right? about the 0); robot 0 fails. Board rebuilt (mk.py writes v2/app/program/data.js: run it
+   after audit.py, and again after a merge that takes theirs). Review 4 running (06:49 UTC) -> l68-rest-g5-4.json. Known: mul6 Write key
+   below the fold at 390.
 4. Should-fix: expr6 boxes act 8 taps / "Top:" words; div6a 1-digit quotients, check free retry; mdec6 hook "about" + "Flip" in mixed
    review + L3 2 acts in 6; cgrid6 "next" shows 3 dots, axes no x/y, L3 3 acts in 6; conv6 count sits in Level 1; ord6 long story lines.
 
