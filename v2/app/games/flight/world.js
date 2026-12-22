@@ -83,7 +83,7 @@ export async function createWorld(canvas) {
   for (let k = 0; k <= N; k++) {
     const sx = sprite(String(k), 3, 3, { size: 0.74 }); sx.position.set(gx(k), 2.8, gz(0) + 2.8); posts.add(sx);
     const px = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.12, 1.4, 6), postMat); px.position.set(gx(k), 0.7, gz(0) + 2.6); posts.add(px);
-    if (k) { const sy = sprite(String(k), 3, 3, { size: 0.74 }); sy.position.set(gx(0) - 2.8, 2.8, gz(k)); posts.add(sy);
+    if (k) { const sy = sprite(String(k), 2.3, 2.3, { size: 0.74 }); sy.position.set(gx(0) - 2.8, 2.4, gz(k));   /* REV-G-FLIGHT: on the slant the rows are closer than 3 m on screen; smaller boards keep 8, 9, 10 apart */ posts.add(sy);
       const py = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.12, 1.4, 6), postMat); py.position.set(gx(0) - 2.6, 0.7, gz(k)); posts.add(py); } }
   const acrossSign = sprite('across →', 7.6, 2.4, { bg: '#fff6dc', size: 0.56 }); acrossSign.position.set(gx(N) + 7, 2.2, gz(0) + 1); posts.add(acrossSign);
   /* REV-G-FLIGHT (12-22): on a phone the camera cuts the sign off past 10, so there it sits under the middle of the across numbers */
