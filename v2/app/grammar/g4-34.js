@@ -12,7 +12,8 @@
    Every build of two names or two actions has the swapped order in alt (MISTAKES 65); no decoy tile is a joining word.
    Builds on: Level 4, Lesson 33: prepositions.
    Engine: gr-unit.js. Story: Book B1, The Missing Esrog (Nosson's clue list). */
-var B = GR.build, P = GR.pick, W = GR.who;
+var B = GR.build, P = GR.pick, W = GR.who, So = GR.sort;
+var JW = 'Put in the right join.';
 var BJ = 'Which joins them best?';
 var SH = 'What do the two share?';
 var SO = ['the same doer', 'the same action', 'two different ideas'];
@@ -61,7 +62,11 @@ GRU({
     P(BJ, '<b>The rebbe looked. The esrog was gone.</b>', ['The rebbe looked but, the esrog was gone.', 'The rebbe looked the esrog was gone.', 'The rebbe looked, but the esrog was gone.'], 2, 'A comma, then but: <b>The rebbe looked, but the esrog was gone.</b>'),
     P(BJ, '<b>Avrumi drew the esrog. Avrumi showed the rebbe.</b>', ['Avrumi drew the esrog and showed the rebbe.', 'Avrumi drew the esrog, showed the rebbe Avrumi.', 'Avrumi drew and the esrog showed the rebbe.'], 0, 'Say Avrumi once: <b>Avrumi drew the esrog and showed the rebbe.</b>'),
     P(BJ, '<b>Nosson wrote the list. Tzvi wrote the list.</b>', ['Nosson wrote and Tzvi the list.', 'Nosson and Tzvi wrote the list.', 'Nosson, Tzvi wrote, the list.'], 1, 'Same action: <b>Nosson and Tzvi wrote the list.</b>'),
-    P(BJ, '<b>It was windy. We stayed in the sukkah.</b>', ['It was windy, but we stayed in the sukkah.', 'It was windy but, we stayed in the sukkah.', 'It was windy we stayed in the sukkah.'], 0, 'A comma, then but: <b>It was windy, but we stayed in the sukkah.</b>')
+    P(BJ, '<b>It was windy. We stayed in the sukkah.</b>', ['It was windy, but we stayed in the sukkah.', 'It was windy but, we stayed in the sukkah.', 'It was windy we stayed in the sukkah.'], 0, 'A comma, then but: <b>It was windy, but we stayed in the sukkah.</b>'),
+    P(JW, '<b>Avrumi read the clue ___ smiled.</b>', ['and', ', Avrumi', 'Avrumi'], 0, 'Same doer: say Avrumi once. <b>Avrumi read the clue and smiled.</b>', { hint: 'Who did both things? Say his name once.' }),
+    P(JW, '<b>Yehuda ___ Nosson looked upstairs.</b>', ['and', ',', 'but'], 0, 'Same action, two doers: <b>Yehuda and Nosson looked upstairs.</b>', { hint: 'Both of them looked. Join the two doers.' }),
+    P(JW, '<b>The rebbe looked ___ the esrog was gone.</b>', [', but', 'but', 'but,'], 0, 'Two whole ideas: a comma, then <b>but</b>. <b>The rebbe looked, but the esrog was gone.</b>', { hint: 'Two whole ideas need a comma before the joining word.' }),
+    P(JW, '<b>The door was open ___ nobody was home.</b>', ['but,', ', but', ','], 1, 'Two whole ideas: a comma, then <b>but</b>. A comma alone is not enough.', { hint: 'Where does the comma go: before or after the joining word?' })
   ],
   L2: [
     P(SH, '<b>Dovid looked. Dovid found it.</b>', SO, 0, 'Dovid did both: <b>the same doer</b>.'),
@@ -69,7 +74,10 @@ GRU({
     P(SH, '<b>The bell rang. The esrog was gone.</b>', SO, 2, 'Not the same doer, not the same action: <b>two different ideas</b>.'),
     P(SH, '<b>Avrumi drew. Avrumi wrote.</b>', SO, 0, 'Avrumi did both: <b>the same doer</b>.'),
     P(SH, '<b>Binyamin waited. Tzvi waited.</b>', SO, 1, 'Both waited: <b>the same action</b>.'),
-    P(SH, '<b>Nosson knocked. The rebbe opened the door.</b>', SO, 2, 'Not the same doer, not the same action: <b>two different ideas</b>.')
+    P(SH, '<b>Nosson knocked. The rebbe opened the door.</b>', SO, 2, 'Not the same doer, not the same action: <b>two different ideas</b>.'),
+    So('Sort: what do the two share?', SO, [['Dovid looked. Dovid found it.', 0], ['Yehuda ran. Nosson ran.', 1], ['The bell rang. The esrog was gone.', 2]], 'Dovid did both: <b>the same doer</b>. Both ran: <b>the same action</b>. The bell and the esrog: <b>two different ideas</b>.', { hint: 'Same name twice? Same action word twice? Or neither?' }),
+    So('Sort: what do the two share?', SO, [['Binyamin waited. Tzvi waited.', 1], ['Avrumi drew. Avrumi wrote.', 0], ['The wind blew. The boys ate.', 2]], 'Both waited: <b>the same action</b>. Avrumi did both: <b>the same doer</b>. The wind and the boys: <b>two different ideas</b>.', { hint: 'Same name twice? Same action word twice? Or neither?' }),
+    So('Sort: what do the two share?', SO, [['Nosson knocked. The rebbe opened the door.', 2], ['Yehuda sat. Binyamin sat.', 1], ['Nosson swept. Nosson mopped.', 0]], 'Different doers, different actions: <b>two different ideas</b>. Both sat: <b>the same action</b>. Nosson did both: <b>the same doer</b>.', { hint: 'Same name twice? Same action word twice? Or neither?' })
   ],
   L3: [
     B('Dovid ran and hid.', JB, 'Say Dovid once: <b>Dovid ran and hid.</b>', ['hides'], { show: S('Dovid ran. Dovid hid.'), alt: ['Dovid hid and ran.'] }),

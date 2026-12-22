@@ -11,6 +11,7 @@
    Engine: gr-unit.js. Story: Book B2, Lost on Ridge Trail (Avrumi writes to thank Ranger Morales and Scout). */
 var T = GR.tap, B = GR.build, P = GR.pick, W = GR.who;
 var WR = 'Which one is right?';
+var PM = 'Put in the right mark.';
 var BL = 'Build it. Watch the capitals and the comma.';
 var S = function (t) { return '<p class="spsent">' + t + '</p>'; };
 GRU({
@@ -53,7 +54,11 @@ GRU({
     P(WR, '', ['Dear reb Akiva,', 'Dear Reb Akiva,', 'Dear Reb Akiva.'], 1, 'Every word of the greeting, then a comma: <b>Dear Reb Akiva,</b>'),
     P(WR, '', ['Your Camper,', 'your camper,', 'Your camper,'], 2, 'Only the first word: <b>Your camper,</b>'),
     P(WR, '', ['Love Always,', 'Love always,', 'love always,'], 1, 'Only the first word: <b>Love always,</b>'),
-    P(WR, '', ['Thank You Again,', 'Thank you again,', 'thank you again,'], 1, 'Only the first word: <b>Thank you again,</b>')
+    P(WR, '', ['Thank You Again,', 'Thank you again,', 'thank you again,'], 1, 'Only the first word: <b>Thank you again,</b>'),
+    T('dear ranger morales', ['dear', 'ranger', 'morales'], 'Tap the words that need a capital.', 'Every word of the greeting gets a capital: <b>Dear Ranger Morales,</b>', { mark: 'find', hint: 'In a greeting, every word starts with a capital.' }),
+    T('Your Thankful Camper,', ['Thankful', 'Camper'], 'Tap the 2 words that should start small.', 'A closing has a capital on its first word only: <b>Your thankful camper,</b>', { mark: 'fix', hint: 'A closing: only the first word gets a capital.' }),
+    P(PM, '<b>Dear Zeidy___</b>', [',', '.', '!'], 0, 'A greeting ends with a comma: <b>Dear Zeidy,</b>', { hint: 'How does a greeting end?' }),
+    P(PM, '<b>Your grandson___</b>', ['.', ',', '!'], 1, 'A closing ends with a comma: <b>Your grandson,</b>', { hint: 'How does a closing end?' })
   ],
   L2: [
     P(WR, '', ['June 5, 2026', 'June, 5 2026', 'June 5 2026,'], 0, '<b>June 5, 2026</b>: the comma before the year.'),
@@ -61,7 +66,11 @@ GRU({
     P('Where does the comma go?', '<b>March 3 2026</b>', ['after March', 'after 3', 'after 2026'], 1, 'Before the year: <b>March 3, 2026</b>'),
     P(WR, '', ['May 20 2026', 'May, 20, 2026', 'May 20, 2026'], 2, '<b>May 20, 2026</b>'),
     P('Where does the comma go?', '<b>Your friend Avrumi</b>', ['after Your', 'after friend', 'after Avrumi'], 1, 'The closing ends with a comma: <b>Your friend,</b> then his name.'),
-    P(WR, '', ['April 7, 2026', 'april 7, 2026', 'April, 7 2026'], 0, '<b>April 7, 2026</b>')
+    P(WR, '', ['April 7, 2026', 'april 7, 2026', 'April, 7 2026'], 0, '<b>April 7, 2026</b>'),
+    P(PM, '<b>March 3___ 2026</b>', [',', '.', ':'], 0, 'A comma goes between the day and the year: <b>March 3, 2026</b>', { hint: 'What goes between the day and the year?' }),
+    B('October 12, 2026', 'Build the date.', 'The month with a capital, the day, a comma, the year.', ['.'], { show: S('october 12 2026') }),
+    B('June 5, 2026', 'Build the date.', 'The month with a capital, the day, a comma, the year.', ['.'], { show: S('june 5 2026') }),
+    P(PM, '<b>July 9___ 2026</b>', [':', ',', '.'], 1, 'A comma goes between the day and the year: <b>July 9, 2026</b>', { hint: 'What goes between the day and the year?' })
   ],
   L3: [
     B('Dear Zeidy,', BL, 'A capital on each word, then a comma.', ['.'], { show: S('dear zeidy') }),
@@ -101,7 +110,8 @@ GRU({
     B('August 2, 2026', 'Build the date.', 'The month, the day, a comma, the year.', ['.'], { show: S('august 2 2026') }),
     P(WR, '', ['Thank You,', 'thank you,', 'Thank you,'], 2, 'Only the first word: <b>Thank you,</b>'),
     P('Where does he sign his name?', '', ['next to the greeting', 'under the closing', 'above the date'], 1, 'He signs <b>under the closing</b>.'),
-    P(WR, '', ['Dear Ranger Morales,', 'Dear ranger Morales,', 'Dear Ranger Morales'], 0, '<b>Dear Ranger Morales,</b>')
+    P(WR, '', ['Dear Ranger Morales,', 'Dear ranger Morales,', 'Dear Ranger Morales'], 0, '<b>Dear Ranger Morales,</b>'),
+    T('With Many Thanks,', ['Many', 'Thanks'], 'Tap the 2 words that should start small.', 'Only the first word of a closing: <b>With many thanks,</b>', { mark: 'fix' })
   ],
   done: { say: 'I can write a letter!', pic: '/pics/core-c45-b2-ch6-wide.webp', alt: 'The white stone arrow on the bare slab, the orange poncho on the big rock',
     made: 'Avrumi\'s thank-you letter', home: 'Write a short thank-you letter to someone at home.' }
