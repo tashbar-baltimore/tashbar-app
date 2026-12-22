@@ -190,30 +190,18 @@
   "due": "2026-12-27"
  },
  {
-  "id": "M4-FIX-G4-FIX",
-  "sn": "Math",
-  "g": "4",
-  "m": "FIX",
-  "n": 3,
-  "ids": [
-   "g5-math/div6b",
-   "g4-math/shp5",
-   "g4-math/adec5"
-  ],
-  "owner": "G4-FIX",
-  "rev": "COORD",
-  "due": "2026-12-25"
- },
- {
   "id": "M4-VERIFY-G4-FIX",
   "sn": "Math",
   "g": "4",
   "m": "VERIFY (checks)",
-  "n": 3,
+  "n": 6,
   "ids": [
    "g4-math/mul5a",
    "g4-math/mul5c",
-   "g4-math/div5b"
+   "g4-math/div5b",
+   "g5-math/div6b",
+   "g4-math/shp5",
+   "g4-math/adec5"
   ],
   "owner": "G4-FIX",
   "rev": "COORD",
@@ -267,17 +255,17 @@
   "due": "2026-12-27"
  },
  {
-  "id": "M5-FIX-G4-FIX",
+  "id": "M5-VERIFY-G4-FIX",
   "sn": "Math",
   "g": "5",
-  "m": "FIX",
+  "m": "VERIFY (checks)",
   "n": 1,
   "ids": [
    "g5-math/div6b"
   ],
   "owner": "G4-FIX",
   "rev": "COORD",
-  "due": "2026-12-25"
+  "due": "2026-12-26"
  },
  {
   "id": "M5-VERIFY-L68-REST",
@@ -1284,8 +1272,9 @@
   "sn": "Reading comprehension",
   "g": "2",
   "m": "VERIFY (checks)",
-  "n": 6,
+  "n": 7,
   "ids": [
+   "reading/r2-5",
    "reading/t0001",
    "reading/t0009",
    "reading/t0016",
@@ -1302,12 +1291,11 @@
   "sn": "Reading comprehension",
   "g": "2",
   "m": "VERIFY (look)",
-  "n": 5,
+  "n": 4,
   "ids": [
    "reading/r2-2",
    "reading/r2-3",
    "reading/t0044",
-   "reading/r2-5",
    "reading/t0044"
   ],
   "owner": "WS1-CONNEC",
