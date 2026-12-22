@@ -42,7 +42,7 @@ GRU({
       end: 'In, on, under, behind, near.' },
     { label: 'when', title: 'Some tell <em>when</em>.', text: 'We ate corn before the party.',
       steps: [['<b>Before</b> tells when.', [3], 'hD'], ['<b>The party</b> comes after it.', [4, 5], 'hB']],
-      end: 'Before, after, during: when.' }
+      end: 'Before, after, during: when. With a fork tells how.' }
   ],
   we: [
     T('The goat lay in the hay.', ['in'], TP, 'In links the goat to the hay: <b>in</b>.', { hint: 'Find the word before the hay.' }),

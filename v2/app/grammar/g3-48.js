@@ -26,7 +26,7 @@ GRU({
   photos: [['/pics/g2-turtle-c1p2.webp', 'A boy in red rain boots lands in a big puddle with a splash'], ['/pics/g2-turtle-c2p3.webp', 'A boy holds out a piece of apple. A little turtle takes a bite'], ['/pics/g2-turtle-c3p1.webp', 'A boy holds his head beside an empty tub of pebbles and water']],
   hook: { label: 'Pickle the Turtle', title: 'First or last? It <em>matters</em>.',
     pic: '/pics/g2-turtle-cover.webp', alt: 'After rain, two boys in boots crouch by a puddle where a small green turtle peeks out',
-    pair: [{ text: 'Eli jumped when the rain stopped.' }, { text: 'When the rain stopped<b>,</b> Eli jumped.' }], point: 'The leaning part comes first in 2. A comma comes after it.',
+    pair: [{ text: 'Eli jumped when the rain stopped.' }, { text: 'When the rain stopped<b>,</b> Eli jumped.' }], point: 'The second one starts with the leaning part. A comma comes after it.',
     lines: ['<b>Eli jumps in a big puddle.</b>', 'Something wiggles in the water!', 'Today: commas in complex sentences.'] },
   hookb: P(RW, '', ['When the rain stopped, Eli jumped.', 'When the rain stopped Eli jumped.', 'When, the rain stopped Eli jumped.'], 0, 'The leaning part is first, so a comma: <b>When the rain stopped,</b>', { pay: 'A comma!' }),
   warm: [
@@ -86,7 +86,7 @@ GRU({
       B('When the door opened, Pickle swam away.', FIRST, 'The when part first, then a comma.', [], { from: 'Pickle swam away when the door opened.', to: 'When the door opened, Pickle swam away.' }),
       T('If the boys visit the pond Pickle may say hello.', ['pond'], AFTER, '<b>If the boys visit the pond,</b> Pickle may say hello.')
     ] },
-  oops: { who: 'Shmuli', say: 'Shmuli wrote this. What went wrong?', wrote: 'Shmuli wrote <b>When Hop peeked in Pickle hid.</b>',
+  oops: { who: 'Shmuli', say: 'Shmuli wrote this. What went wrong?', wrote: '<b>When Hop peeked in Pickle hid.</b>',
     opts: ['The when part is first, so a comma goes after in.', 'Hop needs no capital.', 'A comma goes after when.'], right: 0,
     why: 'Leaning part first: <b>When Hop peeked in, Pickle hid.</b>', pay: 'A comma!',
     fix: B('When Hop peeked in, Pickle hid.', FIRST, 'The when part first, then a comma.', [], { show: S('When Hop peeked in Pickle hid.') }) },
