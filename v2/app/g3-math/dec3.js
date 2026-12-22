@@ -75,7 +75,7 @@
   var S = [], box = { stars: 1 };
   S.push({ id: 'hook', sec: 'warm', label: 'The canteen board', run: function (sc) {
     PV.show(sc, STAGE.say('The canteen board is <em>empty</em>!') + '<div class="scene"><img src="' + PIC.scene + '" alt="' + PIC.alt + '"><div class="side">' +
-      '<p>The prices must go up.</p><p>Prices use a point: $3.50.</p><p>What does the point mean?</p></div></div>');
+      '<p>Write the prices on the board.</p><p>Prices use a point: $3.50.</p><p>What does the point mean?</p></div></div>');
     PV.next('Let\'s see');
   } });
   S.push({ id: 'hookb', sec: 'warm', label: 'The canteen board', run: function (sc) {
