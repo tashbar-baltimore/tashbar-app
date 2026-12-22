@@ -81,8 +81,9 @@
       { head: '<div class="guide"><img src="' + PIC.scene + '" alt="Zeidy cuts honey cake" style="border-radius:12px;width:96px;height:64px;object-fit:cover"><p style="margin:0">Five tables want honey cake. Cut fair, then serve.</p></div>' });
   } });
   S.push({ id: 'big2', sec: 'build', label: 'Serve the cakes', run: function (sc) {
-    var it = I.name(); it.say = 'What is left on Zeidy\'s plate?'; it.pay = 'Right: ' + it.n + '!';
-    PV.ask(sc, it, 'learn', function () { PV.log.product.push({ who: 'Zeidy\'s plate', slip: it.n }); PV.go(); });
+    /* review fix (l23g3-s1-fresh): first count the parts of Zeidy's cake, then name the shaded part left on his plate */
+    var it = I.name(); it.say = 'Zeidy\'s cake. How many equal parts in all?'; it.then.say = 'The shaded part is left on Zeidy\'s plate. What fraction is it?'; it.then.pay = 'Right: ' + it.then.n + '!';
+    PV.ask(sc, it, 'learn', function () { PV.log.product.push({ who: 'Zeidy\'s plate', slip: it.then.n }); PV.go(); });
   } });
   S.push({ id: 'oops', sec: 'build', label: 'What went wrong?', run: function (sc) {
     PV.ask(sc, { kind: 'pick', say: 'Dovid says this is 1/3. What went wrong?', show: '<div class="guide" style="justify-content:center"><img src="' + PIC.dovid + '" alt="Dovid" style="width:84px;height:84px;border-radius:50%;object-fit:cover"></div>' + strip([2, 1, 1], 1),
