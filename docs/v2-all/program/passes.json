@@ -13482,11 +13482,9 @@
 "stale": []
 },
 "rules": {
-"at": "38b33e489",
+"at": "d6a360e43",
 "ok": true,
-"stale": [
-"v2/app/reading/t0006.js"
-]
+"stale": []
 }
 },
 "reading/t0007": {
@@ -13712,11 +13710,9 @@
 "stale": []
 },
 "rules": {
-"at": "c4c10913d",
+"at": "d6a360e43",
 "ok": true,
-"stale": [
-"v2/app/reading/t0018.js"
-]
+"stale": []
 }
 },
 "reading/t0019": {
