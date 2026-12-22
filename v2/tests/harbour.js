@@ -30,6 +30,9 @@ module.exports = async function (browser) {
   B.levels.forEach(l => { for (let i = 0; i < 120; i++) { const it = B.item(l.id, i), c = C.make(it.k, { pct: !!(it.g && it.g.pct), slip: it.slip }); if (!c) continue; cn++;
     if (c.buoys.filter(b => b.ok).length !== 1 || new Set(c.buoys.map(b => b.t)).size !== 3) cbad.push(l.id + '#' + i + ' not one true buoy of 3 different');
     c.buoys.forEach(b => { if (b.ok !== (val(b.t) === it.k)) cbad.push(l.id + '#' + i + ' buoy ' + b.t + ' for ' + it.ans + ' marked ' + b.ok); }); } });
+  { const pos = [0, 0, 0]; let m = 0; for (let i = 0; i < 6000; i++) { const ch = C.make([810, 520, 90, 2600, 340, 75][i % 6], {}); if (ch) { m++; pos[ch.buoys.findIndex(b => b.ok)]++; } }
+    const sh = pos.map(x => x / m); if (sh.some(x => x < 0.29 || x > 0.38)) out.fails.push('Harbour channel: the true buoy is Left/Middle/Right ' + sh.map(x => Math.round(100 * x) + '%').join('/') + '; always one side must not beat chance');
+    else out.oks.push('Harbour channel: the true buoy is Left/Middle/Right ' + sh.map(x => Math.round(100 * x) + '%').join('/') + ' (no side habit beats chance)'); }
   if (cbad.length || cn < 500) out.fails.push('Harbour channel: ' + cn + ' channels; ' + cbad.slice(0, 5).join('; ')); else out.oks.push('Harbour channel: ' + cn + ' channels, one true buoy each, every look-alike a different number');
   /* the map */
   const ids = new Set(B.levels.map(l => l.id)), mbad = []; let rows = 0;

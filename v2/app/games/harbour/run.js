@@ -90,7 +90,7 @@ export async function run(host, ch, o) {
   const bend = (s) => -A1 * F1 * F1 * Math.sin(s * F1 + P1) - A2 * F2 * F2 * Math.sin(s * F2 + P2);
   const drift = (s) => 1.7 * Math.sin(s * 0.045 + P2 * 2) * (0.6 + 0.2 * (o.pressure || 0));   /* the cross-current */
   /* the water, the walls and the land: ribbons along the line, rebuilt for each stretch */
-  w.meshes.forEach((m) => { scene.remove(m); m.geometry.dispose(); }); w.meshes = [];
+  w.meshes.forEach((m) => { scene.remove(m); m.geometry.dispose(); m.material.dispose(); }); w.meshes = [];
   function ribbon(a, b, y0, y1, map, rx, rz, tint) {
     const pos = [], uv = [], idx = [], N = Math.ceil((L + 120) / 3);
     for (let i = 0; i <= N; i++) { const s = -30 + i * 3, c = cx(s); pos.push(c + a, y0, -s, c + b, y1, -s); uv.push(0, s / rz, rx, s / rz); }
@@ -126,12 +126,13 @@ export async function run(host, ch, o) {
   d.insertBefore(w.canvas, d.firstChild); host.appendChild(d);
   const tEl = d.querySelector('#rtime'), why = d.querySelector('.hb-run-why');
   /* input: keys held, pointer held on a side or on a button */
-  const held = { L: 0, R: 0, U: 0, D: 0 }, KEYS = { ArrowLeft: 'L', a: 'L', A: 'L', ArrowRight: 'R', d: 'R', D: 'R', ArrowUp: 'U', w: 'U', W: 'U', ArrowDown: 'D', s: 'D', S: 'D' };
+  let side = 0; const held = { L: 0, R: 0, U: 0, D: 0 }, KEYS = { ArrowLeft: 'L', a: 'L', A: 'L', ArrowRight: 'R', d: 'R', D: 'R', ArrowUp: 'U', w: 'U', W: 'U', ArrowDown: 'D', s: 'D', S: 'D' };
   const kd = (e) => { const k = KEYS[e.key]; if (k) { held[k] = 1; e.preventDefault(); } }, ku = (e) => { const k = KEYS[e.key]; if (k) { held[k] = 0; e.preventDefault(); } };
-  document.addEventListener('keydown', kd); document.addEventListener('keyup', ku);
+  const blur = () => { held.L = held.R = held.U = held.D = 0; side = 0; };   /* a lost keyup (he switched windows) never leaves the boat steering */
+  document.addEventListener('keydown', kd); document.addEventListener('keyup', ku); window.addEventListener('blur', blur); document.addEventListener('visibilitychange', blur);
   d.querySelectorAll('.hb-run-b').forEach((b) => { const k = b.dataset.k; b.onpointerdown = (e) => { e.preventDefault(); e.stopPropagation(); held[k] = 1; try { b.setPointerCapture(e.pointerId); } catch (x) {} };
     b.onpointerup = b.onpointercancel = b.onlostpointercapture = () => { held[k] = 0; }; });
-  let side = 0; w.canvas.onpointerdown = (e) => { const rc = w.canvas.getBoundingClientRect(), f = (e.clientX - rc.left) / rc.width; side = f < 0.4 ? -1 : f > 0.6 ? 1 : 0; try { w.canvas.setPointerCapture(e.pointerId); } catch (x) {} };
+  w.canvas.onpointerdown = (e) => { const rc = w.canvas.getBoundingClientRect(), f = (e.clientX - rc.left) / rc.width; side = f < 0.4 ? -1 : f > 0.6 ? 1 : 0; try { w.canvas.setPointerCapture(e.pointerId); } catch (x) {} };
   w.canvas.onpointermove = (e) => { if (!side) return; const rc = w.canvas.getBoundingClientRect(), f = (e.clientX - rc.left) / rc.width; side = f < 0.5 ? -1 : 1; };
   w.canvas.onpointerup = w.canvas.onpointercancel = () => { side = 0; };
   /* the boat's state */
@@ -186,7 +187,7 @@ export async function run(host, ch, o) {
       requestAnimationFrame(frame);
     }
     function finish(gone) {
-      if (done) return; done = true; document.removeEventListener('keydown', kd); document.removeEventListener('keyup', ku); window.removeEventListener('resize', resize);
+      if (done) return; done = true; document.removeEventListener('keydown', kd); document.removeEventListener('keyup', ku); window.removeEventListener('resize', resize); window.removeEventListener('blur', blur); document.removeEventListener('visibilitychange', blur);
       const out = Object.assign({ time: +st.t.toFixed(1), hits: st.hits, shortcut: st.cutSaid, beat: !!(o.best && st.t < o.best) }, result);
       if (gone) { resolve(out); return; }
       setTimeout(() => { d.remove(); if (o.onDone) o.onDone(out); resolve(out); }, 450);
