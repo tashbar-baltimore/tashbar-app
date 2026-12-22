@@ -382,7 +382,7 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "db009043a",
+   "commit": "8c5cddf41",
    "date": "2026-12-22"
   },
   "g1-math/cback": {
@@ -3697,17 +3697,14 @@
    "date": "2026-12-22"
   },
   "g1-math/addt": {
-   "both": false,
+   "both": true,
    "sizes": [
     "1366",
     "390"
    ],
-   "fails": [
-    "instruction sentences over 8 words: Tap the 8 to put them with the 40 | Tap the 30 to put them with the 25 | Tap the 2 to put them with the 70",
-    "instruction sentences over 8 words: Tap the 8 to put them with the 40 | Tap the 30 to put them with the 25 | Tap the 4 to put them with the 30"
-   ],
-   "nfails": 2,
-   "commit": "ad2b452b8",
+   "fails": [],
+   "nfails": 0,
+   "commit": "8c5cddf41",
    "date": "2026-12-22"
   },
   "g1-words/ws9": {
@@ -5049,7 +5046,7 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "036cd70e7",
+   "commit": "8c5cddf41",
    "date": "2026-12-22"
   },
   "g8-math/pyth9": {
@@ -5390,7 +5387,7 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "db009043a",
+   "commit": "8c5cddf41",
    "date": "2026-12-22"
   },
   "g1-words/ws2": {
