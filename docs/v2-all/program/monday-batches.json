@@ -1,23 +1,10 @@
 [
  {
-  "id": "MK-FIX",
-  "sn": "Math",
-  "g": "K",
-  "m": "FIX",
-  "n": 1,
-  "ids": [
-   "g0-math/kreview"
-  ],
-  "owner": "L-K1 session_01XZmJ1f9wT8uuWy1pRr3bZT",
-  "rev": "L-23 (fresh reviewer agent)",
-  "due": "2026-12-25"
- },
- {
   "id": "MK-VERIFY",
   "sn": "Math",
   "g": "K",
   "m": "VERIFY (look)",
-  "n": 20,
+  "n": 21,
   "ids": [
    "g0-math/look5",
    "g0-math/count10",
@@ -27,6 +14,7 @@
    "g0-math/more10",
    "g0-math/parts5",
    "g0-math/sort",
+   "g0-math/kreview",
    "g0-math/teen",
    "g0-math/next",
    "g0-math/more",
@@ -756,16 +744,15 @@
   "id": "GR3-VERIFY-GR3-FIX",
   "sn": "Grammar, capitals and punctuation",
   "g": "3",
-  "m": "VERIFY (checks)",
-  "n": 3,
+  "m": "VERIFY (look)",
+  "n": 2,
   "ids": [
    "grammar/g3-7",
-   "grammar/g3-10",
    "grammar/g3-12"
   ],
   "owner": "GR3-FIX",
   "rev": "GR6-FIX",
-  "due": "2026-12-26"
+  "due": "2026-12-27"
  },
  {
   "id": "GR4-VERIFY-GR4-FIX",
@@ -837,48 +824,18 @@
   "id": "GR5-VERIFY-G5-TAIL",
   "sn": "Grammar, capitals and punctuation",
   "g": "5",
-  "m": "VERIFY (look)",
-  "n": 35,
+  "m": "VERIFY (checks)",
+  "n": 5,
   "ids": [
-   "grammar/g5-19",
-   "grammar/g5-20",
-   "grammar/g5-21",
-   "grammar/g5-22",
    "grammar/g5-23",
-   "grammar/g5-24",
-   "grammar/g5-25",
-   "grammar/g5-26",
-   "grammar/g5-27",
-   "grammar/g5-28",
    "grammar/g5-29",
-   "grammar/g5-30",
-   "grammar/g5-31",
    "grammar/g5-32",
-   "grammar/g5-33",
-   "grammar/g5-34",
-   "grammar/g5-50",
-   "grammar/g5-51",
-   "grammar/g5-52",
-   "grammar/g5-53",
    "grammar/g5-54",
-   "grammar/g5-55",
-   "grammar/g5-56",
-   "grammar/g5-57",
-   "grammar/g5-58",
-   "grammar/g5-59",
-   "grammar/g5-60",
-   "grammar/g5-61",
-   "grammar/g5-62",
-   "grammar/g5-63",
-   "grammar/g5-64",
-   "grammar/g5-65",
-   "grammar/g5-66",
-   "grammar/g5-67",
-   "grammar/g5-68"
+   "grammar/g5-58"
   ],
   "owner": "G5-TAIL",
   "rev": "COORD",
-  "due": "2026-12-27"
+  "due": "2026-12-26"
  },
  {
   "id": "GR6-VERIFY",
@@ -1118,14 +1075,9 @@
   "sn": "Reading comprehension",
   "g": "5",
   "m": "VERIFY (look)",
-  "n": 13,
+  "n": 8,
   "ids": [
    "reading/r5-2",
-   "reading/r5-3",
-   "reading/r5-4",
-   "reading/r5-5",
-   "reading/r5-6",
-   "reading/r5-7",
    "reading/t0004",
    "reading/t0012",
    "reading/t0019",
@@ -1155,24 +1107,6 @@
   ],
   "owner": "WS1-CONNEC",
   "rev": "WS4",
-  "due": "2026-12-27"
- },
- {
-  "id": "RD6-VERIFY-RD-CORE",
-  "sn": "Reading comprehension",
-  "g": "6",
-  "m": "VERIFY (look)",
-  "n": 6,
-  "ids": [
-   "reading/r6-1",
-   "reading/r6-2",
-   "reading/r6-3",
-   "reading/r6-4",
-   "reading/r6-5",
-   "reading/r6-6"
-  ],
-  "owner": "RD-CORE",
-  "rev": "RD-FIX",
   "due": "2026-12-27"
  },
  {
