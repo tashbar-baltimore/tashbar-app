@@ -202,7 +202,12 @@ Other screen tests: `ls kriah-site/tests/play-*.js`. Pictures for your own look:
 - Checks: tests/play-run.js (new); play-path, play-doors, check-voice, check-onedoor pass. play-firstminute (Kometz) and play-start (lesson 1
   title) fail on the base too (lesson 1 is now "Meet Alef and Beis"): owner CURRICULUM/CLEAR-3.
 - Already wrong before, not touched: lesson 1's check shows ק; Catch's "not כ"; the NEXT TIME plate shows ג ד (next lesson). FOR CHECK.
-- Next: merge this branch into claude/kriyah-system (pre-live rebuilds), then the HoS plays it; not published, no recording faked.
+- FOR GATE (SHIP played claude/bold-cray-izautz 0d46ec21 as boy + grown-up, 1366 + 390): its bottom-left key and grown-up line are
+  clear and in one place, but the key's word changes per screen; the "dash" is a progress road only (no move he makes); lesson end ->
+  Garden still 2 taps and 7-8.5 s of walks; door 3.7-4.0 s (unchanged); the strip covers the art's bottom on every screen.
+  Two builds of one job now: GATE picks (or combines: its grown-up line + this branch's corner, Run and play-run.js) before either
+  goes into claude/kriyah-system. SHIP does not merge until GATE answers on LANES.
+- Next: GATE's choice, then merge into claude/kriyah-system (pre-live rebuilds), then the HoS plays it; not published, no recording faked.
 
 ### LINE-EDIT, LISTENER (session_011PPoh4ju3Q, 12-18 from 06:23 UTC)
 - LINE-EDIT done 06:31: every English line in public/*.js, index.html and VOICE-LINES read as the weakest reader and a parent who never taught (extract: one regex over `>text<` and quoted strings). Fixed (round 1): Meet card's grown-up line still said "tapping a light each time" (now: then tap "He said it 3 times"); "gap" jargon; checkup slip line; 4 report signs as "If he ...". Spoken lines: plain, unchanged (out for recording); suggestion only: les-check "Show me you have it!" -> "Show me you know it!" if re-recorded. Not mine: library.js meanings (HEBREW-PROOF/MORE-READING). Next: none; REVIEW.
