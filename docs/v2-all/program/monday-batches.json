@@ -125,10 +125,10 @@
   "due": "2026-12-27"
  },
  {
-  "id": "M3-CONNEC-L23-G3",
+  "id": "M3-FIX-L23-G3",
   "sn": "Math",
   "g": "3",
-  "m": "CONNECT GAME",
+  "m": "FIX",
   "n": 1,
   "ids": [
    "g3-math/geo3"
@@ -141,29 +141,17 @@
   "id": "M3-VERIFY-L23-G3",
   "sn": "Math",
   "g": "3",
-  "m": "VERIFY (checks)",
-  "n": 6,
+  "m": "VERIFY (look)",
+  "n": 15,
   "ids": [
+   "g3-math/est1",
    "g3-math/est2",
    "g3-math/frac3a",
    "g3-math/frac3b",
    "g3-math/frac3c",
-   "g3-math/frac3e",
-   "g3-math/word3"
-  ],
-  "owner": "L23-G3",
-  "rev": "COORD",
-  "due": "2026-12-26"
- },
- {
-  "id": "M3-VERIFY-L23-G3",
-  "sn": "Math",
-  "g": "3",
-  "m": "VERIFY (look)",
-  "n": 9,
-  "ids": [
-   "g3-math/est1",
    "g3-math/frac3d",
+   "g3-math/frac3e",
+   "g3-math/word3",
    "g3-math/meas3a",
    "g3-math/pv10k",
    "g3-math/col3",
@@ -206,9 +194,8 @@
   "sn": "Math",
   "g": "4",
   "m": "VERIFY (checks)",
-  "n": 6,
+  "n": 5,
   "ids": [
-   "g4-math/mul5a",
    "g4-math/mul5c",
    "g4-math/div5b",
    "g5-math/div6b",
@@ -254,11 +241,12 @@
   "sn": "Math",
   "g": "4",
   "m": "VERIFY (look)",
-  "n": 5,
+  "n": 6,
   "ids": [
    "g4-math/add5",
    "g4-math/sub5",
    "g4-math/mul5b",
+   "g4-math/mul5a",
    "g4-math/div5a",
    "g4-math/grid5"
   ],
@@ -460,64 +448,38 @@
   "due": "2026-12-27"
  },
  {
-  "id": "WSK-FIX-WSK1-VERIFY",
+  "id": "WSK-VERIFY-WSK-GAME",
   "sn": "Word Study and Spelling",
   "g": "K",
-  "m": "FIX",
-  "n": 2,
-  "ids": [
-   "k-read/r1",
-   "k-read/r10"
-  ],
-  "owner": "WSK1-VERIFY",
-  "rev": "WS4",
-  "due": "2026-12-25"
- },
- {
-  "id": "WSK-FIX-WSK-GAME",
-  "sn": "Word Study and Spelling",
-  "g": "K",
-  "m": "FIX",
-  "n": 26,
+  "m": "VERIFY (checks)",
+  "n": 13,
   "ids": [
    "k-read/r21",
-   "k-read/r22",
-   "k-read/r23",
-   "k-read/r24",
-   "k-read/r25",
    "k-read/r26",
    "k-read/r27",
    "k-read/r28",
-   "k-read/r29",
    "k-read/r30",
    "k-read/r31",
    "k-read/r32",
-   "k-read/r33",
-   "k-read/r34",
-   "k-read/r35",
-   "k-read/r36",
    "k-read/r37",
    "k-read/r38",
    "k-read/r39",
-   "k-read/r40",
-   "k-read/r41",
    "k-read/r42",
    "k-read/r43",
-   "k-read/r44",
-   "k-read/r45",
-   "k-read/r46"
+   "k-read/r45"
   ],
   "owner": "WSK-GAME",
   "rev": "WS4",
-  "due": "2026-12-25"
+  "due": "2026-12-26"
  },
  {
   "id": "WSK-VERIFY-WSK1-VERIFY",
   "sn": "Word Study and Spelling",
   "g": "K",
   "m": "VERIFY (look)",
-  "n": 18,
+  "n": 20,
   "ids": [
+   "k-read/r1",
    "k-read/r2",
    "k-read/r3",
    "k-read/r4",
@@ -526,6 +488,7 @@
    "k-read/r7",
    "k-read/r8",
    "k-read/r9",
+   "k-read/r10",
    "k-read/r11",
    "k-read/r12",
    "k-read/r13",
@@ -538,6 +501,31 @@
    "k-read/r20"
   ],
   "owner": "WSK1-VERIFY",
+  "rev": "WS4",
+  "due": "2026-12-27"
+ },
+ {
+  "id": "WSK-VERIFY-WSK-GAME",
+  "sn": "Word Study and Spelling",
+  "g": "K",
+  "m": "VERIFY (look)",
+  "n": 13,
+  "ids": [
+   "k-read/r22",
+   "k-read/r23",
+   "k-read/r24",
+   "k-read/r25",
+   "k-read/r29",
+   "k-read/r33",
+   "k-read/r34",
+   "k-read/r35",
+   "k-read/r36",
+   "k-read/r40",
+   "k-read/r41",
+   "k-read/r44",
+   "k-read/r46"
+  ],
+  "owner": "WSK-GAME",
   "rev": "WS4",
   "due": "2026-12-27"
  },
@@ -803,20 +791,6 @@
   "due": "2026-12-27"
  },
  {
-  "id": "WS7-VERIFY-WS78-REV",
-  "sn": "Word Study and Spelling",
-  "g": "7",
-  "m": "VERIFY (checks)",
-  "n": 2,
-  "ids": [
-   "g7-words/ws10",
-   "g7-words/ws14"
-  ],
-  "owner": "WS78-REV",
-  "rev": "COORD",
-  "due": "2026-12-26"
- },
- {
   "id": "WS7-VERIFY-WS1-CONNEC",
   "sn": "Word Study and Spelling",
   "g": "7",
@@ -842,11 +816,13 @@
   "sn": "Word Study and Spelling",
   "g": "7",
   "m": "VERIFY (look)",
-  "n": 3,
+  "n": 5,
   "ids": [
+   "g7-words/ws10",
    "g7-words/ws11",
    "g7-words/ws12",
-   "g7-words/ws13"
+   "g7-words/ws13",
+   "g7-words/ws14"
   ],
   "owner": "WS78-REV",
   "rev": "COORD",
@@ -856,32 +832,20 @@
   "id": "WS8-VERIFY-WS78-REV",
   "sn": "Word Study and Spelling",
   "g": "8",
-  "m": "VERIFY (checks)",
-  "n": 6,
-  "ids": [
-   "g8-words/ws2",
-   "g8-words/ws3",
-   "g8-words/ws6",
-   "g8-words/ws8",
-   "g8-words/ws9",
-   "g8-words/ws11"
-  ],
-  "owner": "WS78-REV",
-  "rev": "COORD",
-  "due": "2026-12-26"
- },
- {
-  "id": "WS8-VERIFY-WS78-REV",
-  "sn": "Word Study and Spelling",
-  "g": "8",
   "m": "VERIFY (look)",
-  "n": 6,
+  "n": 12,
   "ids": [
    "g8-words/ws1",
+   "g8-words/ws2",
+   "g8-words/ws3",
    "g8-words/ws4",
    "g8-words/ws5",
+   "g8-words/ws6",
    "g8-words/ws7",
+   "g8-words/ws8",
+   "g8-words/ws9",
    "g8-words/ws10",
+   "g8-words/ws11",
    "g8-words/ws12"
   ],
   "owner": "WS78-REV",
@@ -1548,20 +1512,6 @@
   "due": "2026-12-26"
  },
  {
-  "id": "RD7-VERIFY-RD78-FIX",
-  "sn": "Reading comprehension",
-  "g": "7",
-  "m": "VERIFY (checks)",
-  "n": 2,
-  "ids": [
-   "reading/r7-2",
-   "reading/r7-3"
-  ],
-  "owner": "RD78-FIX",
-  "rev": "COORD",
-  "due": "2026-12-26"
- },
- {
   "id": "RD7-VERIFY-WS1-CONNEC",
   "sn": "Reading comprehension",
   "g": "7",
@@ -1574,6 +1524,20 @@
   ],
   "owner": "WS1-CONNEC",
   "rev": "WS4",
+  "due": "2026-12-27"
+ },
+ {
+  "id": "RD7-VERIFY-RD78-FIX",
+  "sn": "Reading comprehension",
+  "g": "7",
+  "m": "VERIFY (look)",
+  "n": 2,
+  "ids": [
+   "reading/r7-2",
+   "reading/r7-3"
+  ],
+  "owner": "RD78-FIX",
+  "rev": "COORD",
   "due": "2026-12-27"
  },
  {
@@ -1608,19 +1572,6 @@
   "due": "2026-12-26"
  },
  {
-  "id": "RD8-VERIFY-RD78-FIX",
-  "sn": "Reading comprehension",
-  "g": "8",
-  "m": "VERIFY (checks)",
-  "n": 1,
-  "ids": [
-   "reading/r8-1"
-  ],
-  "owner": "RD78-FIX",
-  "rev": "COORD",
-  "due": "2026-12-26"
- },
- {
   "id": "RD8-VERIFY-WS1-CONNEC",
   "sn": "Reading comprehension",
   "g": "8",
@@ -1633,6 +1584,19 @@
   ],
   "owner": "WS1-CONNEC",
   "rev": "WS4",
+  "due": "2026-12-27"
+ },
+ {
+  "id": "RD8-VERIFY-RD78-FIX",
+  "sn": "Reading comprehension",
+  "g": "8",
+  "m": "VERIFY (look)",
+  "n": 1,
+  "ids": [
+   "reading/r8-1"
+  ],
+  "owner": "RD78-FIX",
+  "rev": "COORD",
   "due": "2026-12-27"
  },
  {
