@@ -583,7 +583,7 @@
     if (typeof it.keepDraw === 'function') setTimeout(it.keepDraw, 0);   /* a lesson's own picture stays in the scene during a question (L-23: the plates on the tray in What went wrong) */
     if (it.keepScene) setTimeout(function () { if ($('#pvspots')) PV.scenePieces(it.keepScene, { n: it.keepScene.a + (it.keepScene.op === '+' ? it.keepScene.b : 0), gone: {}, tap: '' }); }, 0);   /* it.keepScene: a follow-up question keeps the pieces he just put in the scene (num1: odd or even?) */
     if (it.sceneGrid) setTimeout(function () { if ($('#pvspots')) $('#pvspots').innerHTML = PV.sceneGrid(it.sceneGrid); }, 0);
-    var bbox = it.box || (PV.L && PV.L.board); if (bbox && PV.BOARDSEL[it.kind]) setTimeout(function () { PV.toBoard(bbox, [].concat(PV.BOARDSEL[it.kind])); }, 0);   /* PV.run({ board: box }) puts every such model of the lesson on the board */   /* fraction models on a board in the scene (L23-G3 2026-12-22, check S1) */
+    var bbox = it.box || (PV.L && PV.L.board); if (bbox && PV.BOARDSEL[it.kind] && !it.bare) setTimeout(function () { PV.toBoard(bbox, [].concat(PV.BOARDSEL[it.kind])); }, 0);   /* PV.run({ board: box }) puts every such model of the lesson on the board */   /* fraction models on a board in the scene (L23-G3 2026-12-22, check S1) */
     if (it.sceneHtml) setTimeout(function () { if ($('#pvspots')) $('#pvspots').innerHTML = typeof it.sceneHtml === 'function' ? it.sceneHtml() : it.sceneHtml; }, 0);   /* it.sceneHtml (seat L-68, int7a): a lesson's own model drawn on the scene for any kind of question */   /* it.sceneGrid (seat M2, quad7): the grid and its dots drawn on the scene for any kind of question */
     var nh = PV.nextHint; PV.nextHint = null;   /* a Together screen can set PV.nextHint = [text, behindButton] before it asks */
     if (nh && !it.hint) { it.hint = nh[0]; it.hintBtn = nh[1]; }
@@ -814,12 +814,16 @@
     if (it.kind === 'deal') {   /* share equally: tap a plate to deal it the next one from the pile; fair when every plate has the same */
       var pile = it.n, pl = []; for (var q = 0; q < it.k; q++) pl.push(0);
       var tkimg = it.pic ? ' style="background:url(' + it.pic + ') center/90% no-repeat #fff8e6;border:2px solid #e3cf9e"' : '';
-      PV.show(sc, head + STAGE.say(it.say) + '<div class="pile" id="pile"></div><div class="plates" id="pls"></div><div class="runline" id="rl">' + (quiet ? '' : 'Tap a plate to give it one.') + '</div>' +
+      PV.show(sc, head + STAGE.say(it.say) + '<div class="pile" id="pile"></div><div class="plates" id="pls"></div><div class="runline" id="rl">' + (quiet ? '' : it.rounds ? 'Tap the pile: each plate gets one.' : 'Tap a plate to give it one.') + '</div>' +
         '<div style="text-align:right"><button class="trade" id="dlk" style="font-size:22px;padding:12px 26px">Check</button></div>');
       var tk = function (m) { var h = ''; for (var i = 0; i < m; i++) h += '<span class="tk"' + tkimg + '></span>'; return h; };
       var drawD = function () { $('#pile').innerHTML = pile ? tk(pile) : '<span class="pempty">All dealt!</span>';
         $('#pls').innerHTML = pl.map(function (v, i) { return '<button class="plate" data-pl="' + i + '"><span class="pname">' + (it.who ? it.who[i] : 'Plate ' + (i + 1)) + '</span><span class="pin">' + tk(v) + '</span><b>' + v + '</b></button>'; }).join('');
         $$('[data-pl]').forEach(function (b) { b.onclick = function () { if (!pile) { PV.info('The pile is empty.'); return; } pile--; pl[+b.dataset.pl]++; STAGE.tone([[480 + pl[+b.dataset.pl] * 40, .03, .05, 'sine']]); drawD(); }; }); };
+      /* it.rounds (L23-G3 rem3, fresh review 2: one tap a cookie was a tapping game): a tap on the pile deals one round, one to every plate; he decides when the pile is too small for a round */
+      if (it.rounds) { var pe = document.getElementById('pile'); pe.style.cursor = 'pointer'; pe.setAttribute('role', 'button');
+        pe.onclick = function () { if (pile < it.k) { PV.info(pile ? 'Not enough for every plate.' : 'The pile is empty.'); return; }
+          pile -= it.k; for (var q0 = 0; q0 < it.k; q0++) pl[q0]++; STAGE.tone([[520 + pl[0] * 30, .05, .08, 'triangle']]); drawD(); }; }
       $('#dlk').onclick = function () { if (pile && !(it.rem && pile < it.k)) { PV.info(it.rem ? 'Keep dealing while every plate can get one.' : 'Deal them all out first.'); return; } var fair = pl.every(function (v) { return v === pl[0]; });
         finish(fair && pl[0] === it.ans, pl.slice(), $('#dlk'), it.why); };
       drawD(); return;
@@ -1402,6 +1406,26 @@
       };
       drawB(); return;
     }
+    /* PV.workOn(it, sel) (G4-FIX 2026-12-22, check S1): it.on = [x0, y0, x1, y1] in % of the scene picture (the order sheet, the packing
+       list): the written work (sel: the long division, the two rows, the answer line) moves onto that place in the picture, shrunk to fit;
+       the keypad and the step line stay in the task card. Under 700 px the work stays in the card (too small to read on a phone). */
+    /* Never too small to read (fresh review 2026-12-22): the work keeps a size of at least PV.ON_MIN px per digit. When it would shrink below
+       that, its place grows around its middle (up to the whole picture); when even the whole picture is too small, that item's work stays in
+       the task card for the rest of the item (it._offScene). A ResizeObserver refits it as rows are added (the total of the two rows). */
+    PV.ON_MIN = 20;
+    PV.workOn = function (it, sel) { var host = $('#pvspots'), el = $('#w ' + sel); if (!it.on || it._offScene || !host || !el || window.innerWidth < 700) return;
+      var b = it.on, home = el.parentNode, next = el.nextSibling;
+      host.innerHTML = '<div class="pv-onwork" style="left:' + b[0] + '%;top:' + b[1] + '%;width:' + (b[2] - b[0]) + '%;height:' + (b[3] - b[1]) + '%"><div class="pv-onin"></div></div>';
+      var box = $('#pvspots .pv-onwork'), inn = $('#pvspots .pv-onin'); inn.appendChild(el); if ($('#pvsc')) $('#pvsc').classList.add('asking');
+      var fs = parseFloat(getComputedStyle(el).fontSize) || 30, minK = Math.min(1, PV.ON_MIN / fs);
+      var fit = function () { if (!box.isConnected) return; var W = host.clientWidth, H = host.clientHeight, w = inn.offsetWidth + 6, h = inn.offsetHeight + 6, bw = W * (b[2] - b[0]) / 100, bh = H * (b[3] - b[1]) / 100,
+          k = Math.min(1, bw / w, bh / h);
+        if (k < minK) { var nw = Math.max(bw, w * minK), nh = Math.max(bh, h * minK);
+          if (nw > W || nh > H) { it._offScene = true; if (ro) ro.disconnect(); home.insertBefore(el, next && next.parentNode === home ? next : null); host.innerHTML = ''; if ($('#pvsc')) $('#pvsc').classList.remove('asking'); return; }
+          var cx = W * (b[0] + b[2]) / 200, cy = H * (b[1] + b[3]) / 200, l = Math.min(Math.max(0, cx - nw / 2), W - nw), t = Math.min(Math.max(0, cy - nh / 2), H - nh);
+          box.style.left = l + 'px'; box.style.top = t + 'px'; box.style.width = nw + 'px'; box.style.height = nh + 'px'; k = Math.min(1, nw / w, nh / h); }
+        inn.style.transform = 'translate(-50%, -50%) scale(' + k.toFixed(3) + ')'; };
+      var ro = window.ResizeObserver ? new ResizeObserver(fit) : null; if (ro) ro.observe(inn); fit(); };
     if (it.kind === 'mcol') {   /* MULTIPLY IN COLUMNS (Grade 4): it.a (2-4 digits) × it.b (1 digit). From the ones: he types the column's total, the digit times b plus what was
          carried (7 × 6 = 42: writes 2, carries 4); the last column writes its whole total. it._steps = the totals, for the test and the why. */
       var mD = String(it.a).split('').map(Number), mL = mD.length, mc = 0, mw = [], mcar = [], mk = mL - 1, mbuf = '', mbad = false;
@@ -1416,6 +1440,7 @@
         var last = mk === 0, cur = mk >= 0 ? mD[mk] + ' × ' + it.b + (mc ? ' + ' + mc + ' carried' : '') + ' = <b class="tot">' + (mbuf || '?') + '</b>' : '';
         $('#w').innerHTML = '<div style="text-align:center"><div class="mcol">' + cells(car, 'mcar') + cells(top, '') + '<div class="mrow mx"><span>×</span>' + bot.map(function (x, k) { return '<span class="' + (mk >= 0 && k - 1 === mk ? 'cur' : '') + '">' + (x == null ? '' : x) + '</span>'; }).join('') + '</div>' + cells(ans, 'mans') + '</div></div>' + (mk < 0 ? '' :
           '<div class="arun">' + cur + '</div><div class="keys">' + [1, 2, 3, 4, 5, 6, 7, 8, 9, 0].map(function (n) { return '<button data-k="' + n + '">' + n + '</button>'; }).join('') + '<button data-k="del" aria-label="erase">⌫</button><button class="ck" data-k="ck">' + (last ? 'Check' : 'Write') + '</button></div>');
+        PV.workOn(it, '.mcol');   /* it.on: the columns on the order slip in the picture (G4-FIX 2026-12-22) */
         $$('#w [data-k]').forEach(function (bt) { bt.onclick = function () { var kk = bt.dataset.k;
           if (kk === 'del') { mbuf = mbuf.slice(0, -1); drawM(); return; }
           if (kk !== 'ck') { if (mbuf.length < 3) mbuf = (mbuf === '0' ? '' : mbuf) + kk; drawM(); return; }
@@ -1586,8 +1611,14 @@
         /* ON THE SCENE (G4-FIX 2026-12-22, check S1): it.on = [x0, y0, x1, y1] in % of the scene picture (the account sheet, the fund board):
            the columns are written there, in the story's own book; the keypad stays beside it. Same steps, same checks. On a phone (under 700 px)
            the sheet in the picture is too small to read, so the columns stay in the task card. */
-        if (it.on && $('#pvspots') && window.innerWidth >= 700) { var bx = it.on;   /* a phone keeps the columns in the task card, big enough to read */ $('#pvspots').innerHTML = '<div class="pv-oncol" style="left:' + bx[0] + '%;top:' + bx[1] + '%;width:' + (bx[2] - bx[0]) + '%;height:' + (bx[3] - bx[1]) + '%">' + h + '</div></div>';
-          if ($('#pvsc')) $('#pvsc').classList.add('asking'); h = '<div class="colwrap"><div class="colgrid" style="display:none">'; }
+        if (it.on && !it._offScene && $('#pvspots') && window.innerWidth >= 700) { var bx = it._onBox || it.on;   /* a phone keeps the columns in the task card, big enough to read */ $('#pvspots').innerHTML = '<div class="pv-oncol" style="left:' + bx[0] + '%;top:' + bx[1] + '%;width:' + (bx[2] - bx[0]) + '%;height:' + (bx[3] - bx[1]) + '%">' + h + '</div></div>';
+          if ($('#pvsc')) $('#pvsc').classList.add('asking'); h = '<div class="colwrap"><div class="colgrid" style="display:none">';
+          /* never too small to read (fresh review 2026-12-22): under PV.ON_MIN px the place grows around its middle; past the whole picture, the columns stay in the card */
+          var cg = $('#pvspots .pv-oncol .colgrid'), cfs = cg ? parseFloat(getComputedStyle(cg).fontSize) : 99;
+          if (!it._onBox && cfs < (PV.ON_MIN || 16)) { var f = (PV.ON_MIN || 16) / cfs, ww = (bx[2] - bx[0]) * f, hh = (bx[3] - bx[1]) * f;
+            if (ww > 100 || hh > 100) { it._offScene = true; $('#pvspots').innerHTML = ''; if ($('#pvsc')) $('#pvsc').classList.remove('asking'); }
+            else { var cx = (bx[0] + bx[2]) / 2, cy = (bx[1] + bx[3]) / 2, x0 = Math.min(Math.max(0, cx - ww / 2), 100 - ww), y0 = Math.min(Math.max(0, cy - hh / 2), 100 - hh); it._onBox = [x0, y0, x0 + ww, y0 + hh]; }
+            drawC(); return; } }
         h += '</div><div class="colside">' + (c >= 0 ? '<div class="colnow">' + cname(c) + '</div>' + (add ? '' : '<button class="trade" data-ctr="1">Trade 1 from the left</button>') : '') +
           '<div class="keys">' + [1, 2, 3, 4, 5, 6, 7, 8, 9, 0].map(function (n) { return '<button data-k="' + n + '">' + n + '</button>'; }).join('') + '<button data-k="del" aria-label="erase">⌫</button><button class="ck" data-k="ck">Write</button></div></div></div>';
         $('#w').innerHTML = h;
@@ -1613,7 +1644,7 @@
           else ans[c] = v;
           STAGE.tone([[560 + 40 * (L - c), .05, .08, 'sine']]);
           c--;
-          if (c < 0) { var got = +(String(ans.extra || '') + ans.join('')); if (dp) got = got / Math.pow(10, dp); drawC(); finish(!bad && Math.abs(got - it.n) < 1e-9, got, b, it.why || ('The answer is <b>' + PV.fmt(it.n) + '</b>.')); return; }
+          if (c < 0) { var got = +(String(ans.extra || '') + ans.join('')); if (dp) got = got / Math.pow(10, dp); if (!add) for (var lz = 0; lz < L - 1 - dp && ans[lz] === 0; lz++) ans[lz] = '';   /* no leading 0 in the answer (05,493 is 5,493) */ drawC(); finish(!bad && Math.abs(got - it.n) < 1e-9, got, b, it.why || ('The answer is <b>' + PV.fmt(it.n) + '</b>.')); return; }
           drawC(); }; });
       };
       drawC(); return;

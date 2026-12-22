@@ -7211,7 +7211,9 @@
  },
  "grammar/g3-14": {
   "exceptions": [],
-  "fails": [],
+  "fails": [
+   "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/fix4-b-3g.json: lowest score 2"
+  ],
   "meets": [
    "a hook",
    "review of an earlier lesson",
@@ -7223,11 +7225,10 @@
    "pictures only from the art library",
    "a picture on every screen",
    "no guessing: 3+ choices (rule 12)",
-   "every choice is right somewhere (MISTAKES 47)",
-   "independent review, no score below 3"
+   "every choice is right somewhere (MISTAKES 47)"
   ],
-  "ok": true,
-  "src": "59902cb4d5"
+  "ok": false,
+  "src": "87e0d6941c"
  },
  "grammar/g3-15": {
   "exceptions": [],
@@ -7331,9 +7332,7 @@
  },
  "grammar/g3-2": {
   "exceptions": [],
-  "fails": [
-   "AIM FOR every choice is right somewhere (MISTAKES 47): \"Which end mark does it need?\": \",\" offered 5 times, never right"
-  ],
+  "fails": [],
   "meets": [
    "a hook",
    "review of an earlier lesson",
@@ -7345,10 +7344,11 @@
    "pictures only from the art library",
    "a picture on every screen",
    "no guessing: 3+ choices (rule 12)",
+   "every choice is right somewhere (MISTAKES 47)",
    "independent review, no score below 3"
   ],
-  "ok": false,
-  "src": "0240d32efc"
+  "ok": true,
+  "src": "f8c56bf032"
  },
  "grammar/g3-20": {
   "exceptions": [],
@@ -7552,9 +7552,7 @@
  },
  "grammar/g3-3": {
   "exceptions": [],
-  "fails": [
-   "AIM FOR every choice is right somewhere (MISTAKES 47): \"Which end mark does it need?\": \",\" offered 5 times, never right"
-  ],
+  "fails": [],
   "meets": [
    "a hook",
    "review of an earlier lesson",
@@ -7566,10 +7564,11 @@
    "pictures only from the art library",
    "a picture on every screen",
    "no guessing: 3+ choices (rule 12)",
+   "every choice is right somewhere (MISTAKES 47)",
    "independent review, no score below 3"
   ],
-  "ok": false,
-  "src": "0b42196cf8"
+  "ok": true,
+  "src": "70104607a3"
  },
  "grammar/g3-30": {
   "exceptions": [],
@@ -8154,9 +8153,7 @@
  },
  "grammar/g3-57": {
   "exceptions": [],
-  "fails": [
-   "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/grammar-g3-q-rev5.json: lowest score 2"
-  ],
+  "fails": [],
   "meets": [
    "a hook",
    "review of an earlier lesson",
@@ -8168,16 +8165,15 @@
    "pictures only from the art library",
    "a picture on every screen",
    "no guessing: 3+ choices (rule 12)",
-   "every choice is right somewhere (MISTAKES 47)"
+   "every choice is right somewhere (MISTAKES 47)",
+   "independent review, no score below 3"
   ],
-  "ok": false,
+  "ok": true,
   "src": "da9cfaef3c"
  },
  "grammar/g3-58": {
   "exceptions": [],
-  "fails": [
-   "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/grammar-g3-q-rev5.json: lowest score 2"
-  ],
+  "fails": [],
   "meets": [
    "a hook",
    "review of an earlier lesson",
@@ -8189,15 +8185,16 @@
    "pictures only from the art library",
    "a picture on every screen",
    "no guessing: 3+ choices (rule 12)",
-   "every choice is right somewhere (MISTAKES 47)"
+   "every choice is right somewhere (MISTAKES 47)",
+   "independent review, no score below 3"
   ],
-  "ok": false,
+  "ok": true,
   "src": "6d99c38a2f"
  },
  "grammar/g3-59": {
   "exceptions": [],
   "fails": [
-   "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/grammar-g3-q-rev5.json: lowest score 2"
+   "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/grammar-g3-q-fix2-rev3.json: lowest score 1"
   ],
   "meets": [
    "a hook",
@@ -8213,7 +8210,7 @@
    "every choice is right somewhere (MISTAKES 47)"
   ],
   "ok": false,
-  "src": "106fc5fe13"
+  "src": "3f62c37bf3"
  },
  "grammar/g3-6": {
   "exceptions": [],
@@ -8238,9 +8235,7 @@
  },
  "grammar/g3-60": {
   "exceptions": [],
-  "fails": [
-   "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/grammar-g3-q-rev5.json: lowest score 2"
-  ],
+  "fails": [],
   "meets": [
    "a hook",
    "review of an earlier lesson",
@@ -8252,9 +8247,10 @@
    "pictures only from the art library",
    "a picture on every screen",
    "no guessing: 3+ choices (rule 12)",
-   "every choice is right somewhere (MISTAKES 47)"
+   "every choice is right somewhere (MISTAKES 47)",
+   "independent review, no score below 3"
   ],
-  "ok": false,
+  "ok": true,
   "src": "b73e65792c"
  },
  "grammar/g3-61": {
