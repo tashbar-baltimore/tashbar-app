@@ -5,5 +5,6 @@
 - Status: building (step 5 of INTO-2.0 §8). Looked at 2026-12-22 at 1366 and 390: castle, My Path, the Kriyah Kingdom stone, the kingdom's own gate inside the frame, "← My Path"; 0 page errors.
 - Shared core it uses: its own engine (the kingdom's stage, quest.js); moving lessons onto `v2/app/stage/` is INTO-2.0 step 6, one land at a time.
 - Its own pull request to main: not yet (needs the 2.0 rules on LESSON-STAGE.md section 0 first: the money jar; a fresh review).
-- Next: the money jar from the server (HOS QUESTION 3); K Kriyah stars carried into placement; the stone replaces K Kriyah's stones in one step only after an approver's yes.
+- Done 12-22: his K Kriyah units (each unit check at 2+ stars, this computer) go to the kingdom; its start card points him to the checkup (never sent back). Copy refreshed from kriyah-system 164f213 (skill map for the grown-up).
+- Next: the money jar from the server (HOS QUESTION 3); the stone replaces K Kriyah's stones in one step only after an approver's yes.
 - Open questions: INTO-2.0 §6 HOS QUESTIONS 1-4 (who listens at school; one home + school record; money for a lesson card; Mommy/Bubby pictures).
