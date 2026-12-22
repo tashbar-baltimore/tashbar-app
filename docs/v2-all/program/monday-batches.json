@@ -321,14 +321,26 @@
   "sn": "Math",
   "g": "6",
   "m": "FIX",
-  "n": 2,
+  "n": 1,
   "ids": [
-   "g6-math/dec7",
    "g6-math/gcf7"
   ],
   "owner": "M678-S1",
   "rev": "COORD",
   "due": "2026-12-25"
+ },
+ {
+  "id": "M6-VERIFY-M678-S1",
+  "sn": "Math",
+  "g": "6",
+  "m": "VERIFY (checks)",
+  "n": 1,
+  "ids": [
+   "g6-math/dec7"
+  ],
+  "owner": "M678-S1",
+  "rev": "COORD",
+  "due": "2026-12-26"
  },
  {
   "id": "M6-VERIFY-L68-REST",
