@@ -7,7 +7,8 @@
    grade order, because a unit's check opens when he starts the next Social Studies unit. Each skill list follows the Explorer Trail order,
    so the pre-check opens on the first lesson of the unit.
    Every question is new (not one he answered in the lesson), has 3 choices and a "how" line. Grades 5-8 also review 2 skills of the
-   grade before. The Holocaust lessons (SS.JHIST.L08.04, SS.JHIST.L09.01) are held (TL_SS_HOLD), so they are in no unit and no question.
+   grade before. The Holocaust lessons (SS.JHIST.L08.04, SS.JHIST.L09.01) are in no unit and no question here. (SS.JHIST.L08.04 went live
+   in quiet mode, issue #469, and stays out of the unit checks and pre-checks: no Holocaust question in a boss level; SS.JHIST.L09.01 went live the same day, quiet and solemn, and stays out too.)
    Cast: Grades 4-5 the Glen Avenue Crew (C45-map.md section 5) with Mr. Halpern; Grades 6-8 The Beacon newsroom (W48-map.md section 7).
    No money anywhere. No double slash in this file. */
 (function () {
@@ -85,7 +86,7 @@
   /* ===== Grade 6 · Unit S.U08 "Ancient Empires and Eretz Yisroel" (SS.*.L07) ===== */
   var MAP6 = { id: 'S.PROJ6.SS1', title: 'The Map of the Four Kingdoms', grade: 6, kind: 'information',
     prompt: 'Make a map for The Beacon! Draw the lands around the Mediterranean Sea. Put Eretz Yisroel in the middle, with the Jordan River, the Kinneret and the Dead Sea. Mark the Nile and Mitzrayim, Bavel between its two rivers, Persia, Greece and Rome. Draw an arrow for each kingdom that ruled Eretz Yisroel, in order. Then write the article that goes with your map.',
-    strategy: { name: 'Place, Power, Proof', steps: [['P', 'Place: where is it on the map?'], ['P', 'Power: who ruled, and what happened to the Jews?'], ['P', 'Proof: a fact or date that shows it']] },
+    strategy: { name: 'Place, Power, Proof', steps: [['P', 'Place: where is it on the map?'], ['P', 'Power: who ruled, and what happened to the Jews?'], ['P', 'Proof: a fact from the book that shows it']] },
     plan: [ { k: 'land', label: 'Place · Eretz Yisroel and its waters', hint: 'Eretz Yisroel sits where…' },
             { k: 'nile', label: 'Place · Mitzrayim and the Nile', hint: 'The Nile flows north…' },
             { k: 'bavel', label: 'Power · Bavel and Persia', hint: 'Nevuchadnetzar destroyed…' },
@@ -100,7 +101,7 @@
       { t: 'I named the kingdoms.', any: ['persia', 'greece'] },
       { t: 'Every sentence starts with a capital and ends with . ! or ?', caps: true },
       { t: 'I drew and labeled my map, with an arrow for each kingdom.', self: true },
-      { t: 'I read it out loud and checked every date.', self: true } ],
+      { t: 'I read it out loud and checked every fact.', self: true } ],
     rubric: ['My map places the lands and waters correctly', 'The four kingdoms are in the right order', 'I told how the Jews and the Torah lived on', 'Clear sentences, capitals and end marks'],
     pics: ['🗺️', '🏜️', '🕎', '🧱'] };
   U.add({ id: 'S.U08', title: 'Ancient Empires and Eretz Yisroel', c: 'SS', grade: 6,

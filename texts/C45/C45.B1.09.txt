@@ -6,7 +6,7 @@ book: The Missing Esrog
 chapter: 9
 topic: The Missing Esrog
 source: original
-pic: core-c45-b1-cover.webp
+pic: core-c45-b1-ch9b.webp
 ---
 All morning, the class could think of nothing but the surprise.
 

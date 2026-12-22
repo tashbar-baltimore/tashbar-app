@@ -1,0 +1,24 @@
+id: F.G2.10.1
+title: A Page for the Class Book
+grade: 2
+kind: chapter
+book: Shmuli's Story
+chapter: 1
+topic: Shmuli in Grade 2
+source: original
+pic: g2-story-cover.webp
+---
+[pic: g2-story-c1p1.webp]
+It was almost the end of Grade 2. Rabbi Gold had one last job for the class. "We will make a class book," he said.
+===
+[pic: g2-story-c1p2.webp]
+"Each of you will write a page. Write about the best thing from this year." The boys got busy. Pencils were scratching everywhere.
+===
+[pic: g2-story-c1p3.webp]
+Shmuli looked at his page. It was empty. There were too many best things! He could not pick just one.
+===
+[pic: g2-story-c1p4.webp]
+He wrote one line. Then he erased it. He wrote another line. He erased that too. The page was getting wrinkly.
+--- words
+erased: rubbed out pencil marks
+wrinkly: full of little folds and bumps

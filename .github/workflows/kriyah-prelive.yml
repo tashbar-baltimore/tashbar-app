@@ -1,0 +1,137 @@
+name: kriyah-prelive
+# KRIYAH KINGDOM PRE-LIVE LINK (HoS 2026-12-17: "create this thing live because we have to really play this ... a pre-live link").
+# Every 30 minutes, if branch claude/kriyah-system changed, build kriah-site/public from it exactly as the kriyah workflow
+# builds the live site, and put it on ONE fixed preview channel ("prelive") of the Kriyah Kingdom site.
+# The live site https://kriyah-kingdom.web.app is never changed by this.
+# Sign-in and saving can be tried for real there (HoS 2026-12-17, tonight's goal 5: "ready for testing and onboarding"):
+# the pre-live copy saves to its OWN test database "kriyah-test" (made here like "kriyah", with the branch's own
+# firestore.rules), never to "kriyah", so testing never touches the real boys' records. It records no voice (no bucket).
+# Accounts made there are ordinary sign-ins of the school's Firebase project; their boys live only in "kriyah-test".
+# If the test database or its rules cannot be put in, the copy still goes up, saving on each device only.
+on:
+  schedule: [{ cron: '22,52 * * * *' }]
+  workflow_dispatch: {}
+concurrency: { group: kriyah-prelive, cancel-in-progress: false }
+permissions:
+  contents: read
+  id-token: write
+env:
+  PROJECT: tashbar-learning-live
+  SITE: kriyah-kingdom
+  TESTDB: kriyah-test
+  LOCATION: us-east4
+  BRANCH: claude/kriyah-system
+  WIF_PROVIDER: projects/594290752127/locations/global/workloadIdentityPools/github/providers/tashbar-app
+  DEPLOY_SA: github-deploy@tashbar-learning-live.iam.gserviceaccount.com
+jobs:
+  prelive:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 1 }
+      - name: Has the branch changed since the last pre-live copy?
+        id: sha
+        run: echo "sha=$(git ls-remote origin "refs/heads/$BRANCH" | cut -f1)" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache/restore@v4
+        id: done
+        with: { path: .prelive-done, key: 'kriyah-prelive-${{ steps.sha.outputs.sha }}', lookup-only: true }
+      - name: Decide
+        id: go
+        run: |
+          if [ -z '${{ steps.sha.outputs.sha }}' ]; then echo "::warning::Branch $BRANCH not found."; echo "run=no" >> "$GITHUB_OUTPUT"
+          elif [ '${{ steps.done.outputs.cache-hit }}' = true ] && [ '${{ github.event_name }}' = schedule ]; then
+            echo "The pre-live link already shows ${{ steps.sha.outputs.sha }}."; echo "run=no" >> "$GITHUB_OUTPUT"
+          else echo "run=yes" >> "$GITHUB_OUTPUT"; fi
+      - uses: actions/checkout@v4
+        if: steps.go.outputs.run == 'yes'
+        with: { ref: '${{ steps.sha.outputs.sha }}', path: kk, fetch-depth: 1 }
+      - uses: actions/setup-node@v4
+        if: steps.go.outputs.run == 'yes'
+        with: { node-version: 22 }
+      - name: Sign in to Google (keyless, short-lived)
+        if: steps.go.outputs.run == 'yes'
+        id: auth
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ env.WIF_PROVIDER }}
+          service_account: ${{ env.DEPLOY_SA }}
+          token_format: access_token
+          access_token_lifetime: 1800s
+      - uses: google-github-actions/setup-gcloud@v2
+        if: steps.go.outputs.run == 'yes'
+      - name: Build the site from the branch (pictures and sounds from the shared art library)
+        if: steps.go.outputs.run == 'yes'
+        run: |
+          cd kk && node kriah-site/tools/site-art.js
+          printf '/* Pre-live copy: saves on this device only. */\nwindow.KRIAH_FIREBASE = null;\n' > kriah-site/public/config.js
+
+      # The test database: made once, its privacy rules from the branch being tested. Never the live "kriyah" database.
+      - name: Make the test database "kriyah-test" and put in the branch's privacy rules
+        if: steps.go.outputs.run == 'yes'
+        id: testdb
+        continue-on-error: true
+        run: |
+          [ "$TESTDB" != kriyah ] || { echo "Refusing: the pre-live copy never uses the live database."; exit 1; }
+          if gcloud firestore databases describe --database="$TESTDB" --project="$PROJECT" >/dev/null 2>&1; then echo "The $TESTDB database is already there."
+          else gcloud firestore databases create --database="$TESTDB" --location="$LOCATION" --type=firestore-native --project="$PROJECT" --quiet && echo "Made the $TESTDB database."; fi
+          cd kk/kriah-site
+          printf '{"firestore":[{"database":"%s","rules":"firestore.rules","indexes":"firestore.indexes.json"}]}' "$TESTDB" > firebase.prelive.json
+          npx -y firebase-tools@13 deploy --config firebase.prelive.json --only firestore --project "$PROJECT" --non-interactive
+          rm -f firebase.prelive.json
+      - name: Point the pre-live copy at the test database (the web app "Kriyah Kingdom" the kriyah workflow made)
+        if: steps.go.outputs.run == 'yes' && steps.testdb.outcome == 'success'
+        id: cfg
+        continue-on-error: true
+        env: { TOKEN: '${{ steps.auth.outputs.access_token }}' }
+        run: |
+          api="https://firebase.googleapis.com/v1beta1/projects/$PROJECT/webApps"; h=(-H "Authorization: Bearer $TOKEN" -H "x-goog-user-project: $PROJECT")
+          id=$(curl -s "${h[@]}" "$api?pageSize=100" | python3 -c "import json,sys; print(next((a['appId'] for a in json.load(sys.stdin).get('apps',[]) if a.get('displayName')=='Kriyah Kingdom'),''))")
+          [ -n "$id" ] || { echo "::warning::No web app 'Kriyah Kingdom' yet (the kriyah workflow makes it). The pre-live copy saves on each device only."; exit 1; }
+          curl -s "${h[@]}" "$api/$id/config" > "$RUNNER_TEMP/webcfg.json"
+          python3 - "$TESTDB" "$RUNNER_TEMP/webcfg.json" <<'PY'
+          import json, sys
+          db, f = sys.argv[1:3]
+          assert db != 'kriyah', 'the pre-live copy never uses the live database'
+          c = json.load(open(f))
+          keep = {k: c[k] for k in ('apiKey', 'appId', 'projectId', 'messagingSenderId') if k in c}
+          keep.update({'authDomain': c.get('authDomain') or c['projectId'] + '.firebaseapp.com', 'database': db})
+          assert keep.get('apiKey') and keep.get('appId'), 'web app settings are missing'
+          open('kk/kriah-site/public/config.js', 'w').write('/* Pre-live copy: its OWN test database "' + db + '" (never the live one); no recordings. Not secret. */\n'
+                                                          'window.KRIAH_FIREBASE = ' + json.dumps(keep) + ';\n')
+          print('Pre-live config.js: database', db)
+          PY
+      - name: Put it on the pre-live link (the live site is not changed)
+        if: steps.go.outputs.run == 'yes'
+        env: { TOKEN: '${{ steps.auth.outputs.access_token }}' }
+        run: |
+          umask 077; printf '%s' "$TOKEN" > "$RUNNER_TEMP/fbtok"
+          PUBLISH_DIR=kk/kriah-site/public V2_LINK_FILE="$RUNNER_TEMP/link" python3 .github/scripts/publish-v2.py "$PROJECT" "$SITE" "$RUNNER_TEMP/fbtok" prelive "Kriyah Kingdom pre-live (${{ steps.sha.outputs.sha }})"
+          rm -f "$RUNNER_TEMP/fbtok"
+          echo "KRIYAH PRE-LIVE LINK: $(cat "$RUNNER_TEMP/link")" | tee -a "$GITHUB_STEP_SUMMARY"
+          if [ '${{ steps.cfg.outcome }}' = success ]; then echo "Saves to the test database $TESTDB (sign in to try accounts; the real boys are never touched)." | tee -a "$GITHUB_STEP_SUMMARY"
+          else echo "Saves on each device only (the test database was not ready; see the warnings)." | tee -a "$GITHUB_STEP_SUMMARY"; fi
+          mkdir -p .prelive-done
+      - name: Allow the pre-live address to sign in
+        if: steps.go.outputs.run == 'yes' && steps.cfg.outcome == 'success'
+        continue-on-error: true
+        env: { TOKEN: '${{ steps.auth.outputs.access_token }}' }
+        run: |
+          dom=$(sed -E 's#^https?://##; s#/.*$##' "$RUNNER_TEMP/link")
+          [ -n "$dom" ] || { echo "::warning::No pre-live address to allow."; exit 1; }
+          api="https://identitytoolkit.googleapis.com/admin/v2/projects/$PROJECT/config"; h=(-H "Authorization: Bearer $TOKEN" -H "x-goog-user-project: $PROJECT")
+          c=$(curl -s -o "$RUNNER_TEMP/auth.json" -w '%{http_code}' "${h[@]}" "$api")
+          [ "$c" = 200 ] || { echo "::warning::Could not read the sign-in settings ($c)."; exit 1; }
+          body=$(python3 - "$dom" "$RUNNER_TEMP/auth.json" <<'PY'
+          import json, sys
+          dom, f = sys.argv[1:3]; doms = json.load(open(f)).get('authorizedDomains', [])
+          print('' if dom in doms else json.dumps({'authorizedDomains': doms + [dom]}))
+          PY
+          )
+          if [ -z "$body" ]; then echo "$dom may already sign in."; exit 0; fi
+          c=$(curl -s -o "$RUNNER_TEMP/r.json" -w '%{http_code}' -X PATCH "${h[@]}" -H 'Content-Type: application/json' -d "$body" "$api?updateMask=authorizedDomains")
+          [ "$c" = 200 ] && echo "$dom may sign in now." || { echo "::warning::Could not allow $dom to sign in ($c)."; head -c 400 "$RUNNER_TEMP/r.json"; exit 1; }
+      - uses: actions/cache/save@v4
+        if: steps.go.outputs.run == 'yes' && steps.done.outputs.cache-hit != 'true'
+        with: { path: .prelive-done, key: 'kriyah-prelive-${{ steps.sha.outputs.sha }}' }

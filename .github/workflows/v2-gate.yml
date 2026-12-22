@@ -1,9 +1,13 @@
 name: v2-gate
-# THE 2.0 RULE (HoS 2026-11-22): nothing goes into Tashbar Learning 2.0 until a person working on 2.0 says yes. Everyone works through
-# the HoS's GitHub, so the yes is a comment that person's Claude posts on the pull request:   APPROVED FOR 2.0 — <name>
-# Anyone the HoS sends the 2.0 instructions to may approve (HoS: "anyone who I send things to can do whatever they need to do. Don't make
-# restrictions."). The yes must come AFTER the pull request's newest commit (it counts only for the version that person looked at). This workflow always runs from main, so a pull request
-# cannot change how it decides. For a pull request that changes v2/:
+# THE 2.0 RULE (HoS 2026-11-22): nothing goes into Tashbar Learning 2.0 until someone says yes. Everyone works through
+# the HoS's GitHub, so the yes is a comment posted on the pull request. Two kinds of yes count:
+#   RULES KEPT FOR 2.0 — <what>    (HoS 2026-12-20: "rules kept counts as a yes is what we need to do from now on"): the builder posts it
+#        only when the piece keeps every 2.0 rule: every check in docs/LESSON-STAGE.md section 0 passes, the fresh review on record has
+#        no score below 3 and no wrong answer, and the builder looked at it as a boy at 1366 and phone size. The test kit (all of
+#        v2/tests, including the rule checks) must pass as well; this workflow checks that.
+#   APPROVED FOR 2.0 — <name>      an approver (Mrs. Khaver, Esti, Rabbi Khaver) looked at the newest look link and said yes.
+# A yes must come AFTER the pull request's newest commit (it counts only for that version). This workflow always runs from main, so a pull
+# request cannot change how it decides. For a pull request that changes v2/:
 #   - it must change ONLY v2/ and the shared art library art/ (HoS 2026-11-24: art is shared; 1.0 code and 2.0 changes are never mixed);
 #   - its tests must have passed on its newest commit;
 #   - no yes yet -> put it on a private look link (publish-v2 preview) and wait;
@@ -23,7 +27,7 @@ jobs:
   gate:
     if: >-
       github.event_name == 'workflow_dispatch' ||
-      (github.event.issue.pull_request && contains(github.event.comment.body, 'APPROVED FOR 2.0'))
+      (github.event.issue.pull_request && (contains(github.event.comment.body, 'APPROVED FOR 2.0') || contains(github.event.comment.body, 'RULES KEPT FOR 2.0')))
     runs-on: ubuntu-24.04
     env: { GH_TOKEN: '${{ github.token }}', REPO: '${{ github.repository }}' }
     steps:
@@ -45,13 +49,17 @@ jobs:
           [ "$concl" = success ] || { echo "PR #$n: tests on $sha are '$concl'; waiting for them to pass."; exit 0; }
           # the newest commit's time: a yes must come after it
           since=$(gh api "repos/$REPO/commits/$sha" --jq '.commit.committer.date')
-          yes=$(gh api --paginate "repos/$REPO/issues/$n/comments" --jq ".[] | select(.created_at > \"$since\") | select(.user.type != \"Bot\") | .body" \
-                | grep -ioP '^\s*APPROVED FOR 2\.0\s*(?:-|–|—|:)\s*\K[^\r\n]+' | sed 's/[[:space:].!]*$//' | grep -m1 . || true)
+          after=$(gh api --paginate "repos/$REPO/issues/$n/comments" --jq ".[] | select(.created_at > \"$since\") | select(.user.type != \"Bot\") | .body")
+          yes=$(grep -ioP '^\s*APPROVED FOR 2\.0\s*(?:-|–|—|:)\s*\K[^\r\n]+' <<<"$after" | sed 's/[[:space:].!]*$//' | grep -m1 . || true)
+          [ -z "$yes" ] || yes="approved by $yes"
           if [ -z "$yes" ]; then
-            echo "PR #$n: no approver has said yes after its newest commit ($sha, $since). Making a look link."
+            kept=$(grep -ioP '^\s*RULES KEPT FOR 2\.0\s*(?:-|–|—|:)\s*\K[^\r\n]+' <<<"$after" | sed 's/[[:space:].!]*$//' | grep -m1 . || true)
+            [ -z "$kept" ] || yes="rules kept: $kept"; fi
+          if [ -z "$yes" ]; then
+            echo "PR #$n: no yes (rules kept, or an approver) after its newest commit ($sha, $since). Making a look link."
             gh api -X POST "repos/$REPO/actions/workflows/publish-v2.yml/dispatches" -f ref=main -f 'inputs[what]=preview' -f "inputs[pr]=$n"
             exit 0; fi
-          echo "PR #$n: approved by $yes for $sha. Letting it into 2.0."
-          gh api -X PUT "repos/$REPO/pulls/$n/merge" -f merge_method=squash -f sha="$sha" -f commit_title="$(jq -r .title <<<"$pr") (#$n, approved by $yes)" --jq .message
+          echo "PR #$n: $yes, for $sha. Letting it into 2.0."
+          gh api -X PUT "repos/$REPO/pulls/$n/merge" -f merge_method=squash -f sha="$sha" -f commit_title="$(jq -r .title <<<"$pr") (#$n, $yes)" --jq .message
           gh api -X POST "repos/$REPO/actions/workflows/publish-v2.yml/dispatches" -f ref=main -f 'inputs[what]=live'
-          gh pr comment "$n" --repo "$REPO" --body "Approved by $yes. It is going into 2.0 now: https://tashbar-learning-v2.web.app (live in about 5 minutes)."
+          gh pr comment "$n" --repo "$REPO" --body "Yes ($yes). It is going into 2.0 now: https://tashbar-learning-v2.web.app (live in about 5 minutes)."

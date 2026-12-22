@@ -13,14 +13,24 @@
 (function(){
  var Q=[], shown={}, busy=false, cur=null;
  function tok(){ try{ return (typeof SRV!=='undefined'&&SRV.token&&typeof A!=='undefined'&&A.st&&A.view!=='signin')?SRV.token:null; }catch(e){ return null; } }
- function show(){ if(cur||!Q.length) return; cur=Q.shift(); document.getElementById('kprf').textContent='A note from '+(cur.from||'home'); document.getElementById('kprt').textContent=cur.text; document.getElementById('kpr').style.display='flex';
-  try{ if(typeof SND!=='undefined'&&SND.win) SND.win(); }catch(e){} try{ document.getElementById('kprb').focus(); }catch(e){} }
- document.getElementById('kprb').onclick=function(){ var t=tok(), n=cur; cur=null; document.getElementById('kpr').style.display='none';
-  if(t&&n) try{ google.script.run.withFailureHandler(function(){}).kpAck(t,n.id); }catch(e){} setTimeout(show,400); };
+ /* NEW LOOK (2026-12-02, HoS: no old boxes): the note opens as the new shell's pop-up, never in the middle of a lesson; the old box stays
+    only for a page without the new shell (K-1 game path, staff preview). "Got it" (or the x) tells the server it was read (kpAck). */
+ function E(x){ return String(x==null?'':x).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+ function ack(n){ var t=tok(); if(t&&n) try{ google.script.run.withFailureHandler(function(){}).kpAck(t,n.id); }catch(e){} }
+ function next(){ cur=null; setTimeout(show,400); }
+ function show(){ if(cur||!Q.length) return; try{ if(typeof A!=='undefined'&&(A.view==='play'||A.view==='result')) return; }catch(e){}
+  cur=Q.shift(); try{ if(window.TLK&&TLK.sfx&&TLK.sfx('pop')) {} else if(typeof SND!=='undefined'&&SND.win) SND.win(); }catch(e){}
+  if(window.SHK&&SHK.on&&SHK.on()&&window.TLK){ var n=cur;
+   SHK.pop({id:'kpr',world:'k',title:'A note from '+(n.from||'home'),icon:'💌',body:'<p style="font-size:24px;font-weight:800;line-height:1.35;margin:4px 0 16px">'+E(n.text)+'</p><div style="text-align:center">'+TLK.main('Got it! 👍','data-kpr="ok"')+'</div>',
+    onClose:function(how){ if(how==='all'){ Q.unshift(n); cur=null; return; } ack(n); next(); }}); return; }   /* closed by the app (he opened a place): it comes back, unread */
+  document.getElementById('kprf').textContent='A note from '+(cur.from||'home'); document.getElementById('kprt').textContent=cur.text; document.getElementById('kpr').style.display='flex';
+  try{ document.getElementById('kprb').focus(); }catch(e){} }
+ document.addEventListener('click',function(e){ var b=e.target&&e.target.closest&&e.target.closest('[data-kpr="ok"]'); if(!b) return; e.preventDefault(); try{ if(window.TLK&&TLK.sfx) TLK.sfx('close'); }catch(x){} SHK.close('kpr','x'); });
+ document.getElementById('kprb').onclick=function(){ try{ if(window.TLK&&TLK.sfx) TLK.sfx('close'); }catch(e){} var n=cur; document.getElementById('kpr').style.display='none'; ack(n); next(); };
  function poll(){ var t=tok(); if(!t||busy) return; busy=true;
   try{ google.script.run.withSuccessHandler(function(r){ busy=false; ((r&&r.due)||[]).forEach(function(n){ if(!shown[n.id]){ shown[n.id]=1; Q.push(n); } }); show(); })
    .withFailureHandler(function(){ busy=false; }).kpMine(t); }catch(e){ busy=false; } }
- setTimeout(poll,6000); setInterval(poll,60000);
+ setTimeout(poll,6000); setInterval(function(){ poll(); show(); },60000);
  window.TL_KP={poll:poll};
 })();
 </script>

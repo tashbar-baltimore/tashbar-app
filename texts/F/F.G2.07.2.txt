@@ -1,0 +1,23 @@
+id: F.G2.07.2
+title: Inside the Tent
+grade: 2
+kind: chapter
+book: The Backyard Campout
+chapter: 2
+topic: Shmuli in Grade 2
+source: original
+pic: g2-camp-cover.webp
+---
+[pic: g2-camp-c2p1.webp]
+The boys set up the tent. Up it went. Then flop! Down it came. Eli was stuck inside. "Help!" he called.
+===
+[pic: g2-camp-c2p2.webp]
+They set it up again. Flop! Down it came again. This time Hop was stuck inside. Dov's Abba came out to help.
+===
+[pic: g2-camp-c2p3.webp]
+At last the tent stood up. The boys went inside. They ate cupcakes inside the tent. Hop ate the bits that fell.
+===
+[pic: g2-camp-c2p4.webp]
+"At sunrise, we get up," said Dov. "No matter what!" "No matter what!" said Shmuli. Eli was fast asleep.
+--- words
+sunrise: the time in the morning when the sun comes up

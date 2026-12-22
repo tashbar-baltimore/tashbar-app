@@ -32,11 +32,10 @@ try{ if(!document.getElementById('kl-css')){ const s=document.createElement('sty
 .klov .klbar{display:flex;justify-content:flex-end;padding:6px 10px;background:#FFF6D8}
 .klov .klx{border:0;border-radius:14px;padding:10px 18px;font:inherit;font-weight:900;font-size:18px;background:#1F2A44;color:#fff;cursor:pointer;min-height:48px}
 .klov iframe{flex:1;width:100%;border:0;background:#E8F6FF}`; document.head.appendChild(s); } }catch(e){}
-const _find=window.tlFindLevelCard;
-window.tlFindLevelCard=function(st){ let h=''; try{ h=_find?_find(st):''; }catch(e){}
+(window.TL_SUBJECT||Object)(function(st){ let h='';
   try{ me(); if(st&&A.view==='hub'&&on(st)){ const d=doneMap(st), n=Object.keys(d).length;
     h+='<section class="klcard" data-klcard="1"><span class="ki" aria-hidden="true">🍎</span><span class="kt"><b>Kindergarten Math</b><small>17 lessons that talk to you: count, add, shapes and more.'+(n?' You finished '+n+' of 17.':'')+'</small></span><button type="button" data-kl="open">Play</button></section>'; } }catch(e){}
-  return h; };
+  return h; });
 function open(id){ close(true); const st=A&&A.st; const ov=document.createElement('div'); ov.className='klov'; ov.id='klov';
   ov.innerHTML='<div class="klbar"><button class="klx" type="button" data-kl="close" aria-label="Close Kindergarten Math">✕ Done</button></div><iframe title="Kindergarten Math" sandbox="allow-scripts" allow="autoplay"></iframe>';
   document.body.appendChild(ov);

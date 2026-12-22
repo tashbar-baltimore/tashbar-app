@@ -185,7 +185,6 @@ Sent to the Quest page by msQuestTools() (Photos.gs), own eval. Anyone may edit:
 #cn-shop .cw-ls button{display:flex;align-items:center;gap:10px;text-align:left;border:3px solid #E2E8F0;background:#fff;border-radius:18px;padding:10px 14px;font-family:inherit;cursor:pointer;min-height:60px;box-shadow:0 5px 0 #E2E8F0}
 #cn-shop .cw-ls button .i{font-size:26px}#cn-shop .cw-ls button b{flex:1;font-size:17px;font-weight:900;color:#1E293B}#cn-shop .cw-ls button small{font-weight:900;font-size:13px;border-radius:999px;padding:3px 10px;background:#DCFCE7;color:#166534}
 #cn-shop .cw-ls button.next{border-color:#F97316;box-shadow:0 5px 0 #FDBA74}#cn-shop .cw-ls button.next small{background:#F97316;color:#fff}#cn-shop .cw-ls button.done{background:#F0FDF4}
-body.cn-open #tlmenu{display:none!important}
 @media (max-width:760px){#cn-shop .cw-doors{gap:6px;margin:4px 0 10px}#cn-shop .cw-door{min-height:78px;padding:8px 2px;border-radius:16px;gap:0}#cn-shop .cw-door .i{font-size:30px}#cn-shop .cw-door small{display:none}#cn-shop .cw-door b{font-size:13px;line-height:1.15}#cn-shop .cw3d .wal .words{display:none}}
 @media (max-width:560px){#cn-shop.cw3d .bx{padding:10px 10px 0}#cn-shop .cw-sign{padding:6px 12px;gap:8px}#cn-shop .cw-sign h2{font-size:20px}#cn-shop.cw3d .wal .words{display:none}#cn-shop.cw3d .wal{padding:8px 14px;margin-bottom:8px}#cn-shop.cw3d .wal .am{font-size:34px}#cn-shop.cw3d .wal .lb{font-size:13px}#cn-shop .cw-si{font-size:28px}#cn-shop .cw-home{font-size:16px;padding:0 10px}#cn-shop .cw-panel{padding:12px 10px 0;border-radius:20px}#cn-shop .cw-ways{grid-template-columns:1fr}#cn-shop .grid{padding:12px 8px 20px}}
 
@@ -194,7 +193,6 @@ body.cn-open #tlmenu{display:none!important}
 .tlq .bill{background:#BBF7D0;color:#14532D;border-radius:8px;padding:8px 12px;font-size:20px;box-shadow:inset 0 -3px 0 #0002}
 .tlq .split{display:flex;gap:3px}.tlq .split i{font-style:normal;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:12px;background:#E5E7EB;color:#94A3B8;border:2px dashed #CBD5E1}
 .tlq .split i.on{background:radial-gradient(circle at 35% 35%,#FEF9C3,#EAB308);color:#3F2D00;border:2px solid #A16207}
-.cn-open #tlcash{display:none!important}
 .tlq .qs{font-weight:800;font-size:15px;margin-top:4px}
 .tlq p{margin:6px 0 0;font-weight:700;font-size:15px}.tlq.mini{padding:6px 12px;margin:0 0 10px}.tlq.mini p{display:none}.tlq.mini .h{font-size:16px}.tlq.mini .row{margin:4px 0 0}.tlq.mini .split i{width:34px;height:34px;font-size:10px}`;
   document.head.appendChild(ocss);
@@ -232,7 +230,7 @@ body.cn-open #tlmenu{display:none!important}
   function trayLines(){ return (O.menu||[]).filter(m=>O.tray[m.id]>0).map(m=>({m,q:O.tray[m.id]})); }
   function trayCents(){ return trayLines().reduce((s,l)=>s+cents(l.m.price)*l.q,0); }
   function oLoad(){ const t=tok(); if(!t) return; call('cnOrderMenu',t).then(r=>{ O.menu=r.menu; O.cash=r.cash; O.pf=r.pf==null?1:r.pf; O.story=r.story||[]; O.order=(r.open||[])[0]||null; O.recent=r.recent||[]; noteStatus(); oDraw(); }).catch(e=>{ O.err=(e&&e.message)||'Could not load the menu.'; oDraw(); }); }
-  function noteStatus(){ const o=O.order, s=o?(o.seen?'seen':o.status):null; if(s&&s!==O.lastStatus&&O.lastStatus){ try{ SND.right(3); }catch(e){} } if(!o&&O.lastStatus){ const r=O.recent[0]; if(r&&r.status==='picked') O.err='😋 The canteen gave you your food. Enjoy! Say a bracha!'; else if(r&&r.status==='cancelled') O.err='↩️ The canteen could not make it. All your money is back.'; O.step='shop'; O.last=null; } O.lastStatus=s; }
+  function noteStatus(){ const o=O.order, s=o?(o.seen?'seen':o.status):null; if(s&&s!==O.lastStatus&&O.lastStatus){ try{ if(!(window.TLK&&TLK.sfx&&TLK.sfx('star'))) SND.right(3); }catch(e){} } if(!o&&O.lastStatus){ const r=O.recent[0]; if(r&&r.status==='picked') O.err='😋 The canteen gave you your food. Enjoy! Say a bracha!'; else if(r&&r.status==='cancelled') O.err='↩️ The canteen could not make it. All your money is back.'; O.step='shop'; O.last=null; } O.lastStatus=s; }
   function oOpen(){ O.cls=inClass(); O.open=true; O.panel='buy'; O.walked=false; document.body.classList.add('cn-open'); O.err=''; O.tray={}; O.cid=null; O.step='shop'; O.tip=Math.floor(Math.random()*TIPS.length); oDraw(); clearInterval(O.poll); if(O.cls) return; oLoad(); K.at=0; fetchInfo(); O.poll=setInterval(()=>{ if(O.open) oLoad(); },15000); }
   function oClose(){ O.open=false; document.body.classList.remove('cn-open'); clearInterval(O.poll); try{ speechSynthesis.cancel(); }catch(e){} const d=document.getElementById('cn-shop'); if(d) d.remove(); K.at=0; try{ if(A.view==='hub') render(); }catch(e){} }
   function wallet(){ const c=cents(O.cash);
@@ -335,17 +333,17 @@ body.cn-open #tlmenu{display:none!important}
     say(t); }
   document.addEventListener('click',e=>{ const b=e.target.closest('[data-cno]'); if(!b) return; const a=b.dataset.cno;
     if(a==='open') return oOpen(); if(a==='close') return oClose(); if(a==='say') return sayNow();
-    if(a==='door'){ O.panel=b.dataset.p; O.err=''; try{ SND.tap(); }catch(x){} if(O.panel!=='buy'&&!O.menu) oLoad(); oDraw(); const bx=document.querySelector('#cn-shop .bx'), p=document.querySelector('#cn-shop .cw-doors'); if(bx&&p) bx.scrollTop=Math.max(0,p.offsetTop-8); return; }
+    if(a==='door'){ O.panel=b.dataset.p; O.err=''; try{ if(!(window.TLK&&TLK.sfx&&TLK.sfx('enter'))) SND.tap(); }catch(x){} if(O.panel!=='buy'&&!O.menu) oLoad(); oDraw(); const bx=document.querySelector('#cn-shop .bx'), p=document.querySelector('#cn-shop .cw-doors'); if(bx&&p) bx.scrollTop=Math.max(0,p.offsetTop-8); return; }
     if(a==='tostore'){ oClose(); return; }   /* the Store opens from the same tap (data-st="open" data-t="canteen", StoreKid.html) */
     if(a==='lesson'){ const id=b.dataset.id, c=b.dataset.c; oClose(); try{ if(typeof startMission==='function') startMission(c,id,'skill'); }catch(x){ console.error('Canteen lesson',x); } return; }
     if(a==='add'||a==='sub'){ const m=(O.menu||[]).find(x=>x.id===b.dataset.id); if(!m) return;
-      if(a==='add'){ if(m.out) return; if(cents(m.price)>cents(O.cash)-trayCents()){ O.err='🔒 '+m.name+' costs '+amt(cents(m.price))+'. You need '+amt(cents(m.price)-(cents(O.cash)-trayCents()))+' more.'; try{ SND.tap(); }catch(x){} return oDraw(); } }
-      let q=(O.tray[m.id]||0)+(a==='add'?1:-1); q=Math.max(0,Math.min(10,q)); if(m.left!=null) q=Math.min(q,m.left); const up=q>(O.tray[m.id]||0); O.tray[m.id]=q; O.cid=null; O.err=''; try{ SND.tap(); }catch(x){} if(up&&a==='add') cwFly(b); return oDraw(); }
+      if(a==='add'){ if(m.out) return; if(cents(m.price)>cents(O.cash)-trayCents()){ O.err='🔒 '+m.name+' costs '+amt(cents(m.price))+'. You need '+amt(cents(m.price)-(cents(O.cash)-trayCents()))+' more.'; try{ if(!(window.TLK&&TLK.sfx&&TLK.sfx('locked'))) SND.tap(); }catch(x){} return oDraw(); } }
+      let q=(O.tray[m.id]||0)+(a==='add'?1:-1); q=Math.max(0,Math.min(10,q)); if(m.left!=null) q=Math.min(q,m.left); const up=q>(O.tray[m.id]||0); O.tray[m.id]=q; O.cid=null; O.err=''; try{ if(!(window.TLK&&TLK.sfx&&TLK.sfx(up?'place':'pick'))) SND.tap(); }catch(x){} if(up&&a==='add') cwFly(b); return oDraw(); }
     if(a==='check'){ O.step='check'; O.err=''; return oDraw(); } if(a==='back'){ O.step='shop'; return oDraw(); }
     if(a==='buy'){ if(O.busy) return; O.busy=true; O.cid=O.cid||(Date.now().toString(36)+Math.random().toString(36).slice(2,8)); const before=O.cash; oDraw();
       return call('cnOrderPlace',tok(),trayLines().map(l=>({id:l.m.id,qty:l.q})),O.cid).then(r=>{ O.busy=false;
         if(!r.ok&&r.short){ O.err=`Not enough money: this costs ${money(r.total)} and you have ${money(r.cash)}.`; O.cash=r.cash; O.step='shop'; return oDraw(); }
-        O.last={before:r.before!=null?r.before:before,total:r.order.est,after:r.cash}; O.cash=r.cash; O.order=r.order; O.tray={}; O.err=''; O.step='paid'; noteStatus(); try{ SND.right(5); }catch(x){} oDraw(); setTimeout(oLoad,800); }).catch(err=>{ O.busy=false; O.err=(err&&err.message)||'Could not buy. Try again.'; oDraw(); }); }
+        O.last={before:r.before!=null?r.before:before,total:r.order.est,after:r.cash}; O.cash=r.cash; O.order=r.order; O.tray={}; O.err=''; O.step='paid'; noteStatus(); try{ if(!(window.TLK&&TLK.sfx&&TLK.sfx('coin'))) SND.right(5); }catch(x){} oDraw(); setTimeout(oLoad,800); }).catch(err=>{ O.busy=false; O.err=(err&&err.message)||'Could not buy. Try again.'; oDraw(); }); }
     if(a==='cancel'&&O.order){ if(O.busy) return; O.busy=true; O.lastStatus=null; return call('cnOrderCancel',tok(),O.order.id).then(r=>{ O.busy=false; O.order=null; O.last=null; O.step='shop'; O.err=''; if(r&&r.back) O.err='↩️ Cancelled. '+money(r.back)+' is back in your canteen money.'; oLoad(); }).catch(err=>{ O.busy=false; O.err=(err&&err.message)||'Could not cancel.'; oLoad(); }); }
   });
   window.cnOrderButton=function(i){ if(!i||i.cash==null||inClass()) return '';

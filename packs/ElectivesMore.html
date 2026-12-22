@@ -10,7 +10,7 @@ Two parts per skill (same shapes as ScienceMore + the Writing re-teach shape):
             re = Re-teach 1 a new way, Re-teach 2 a simpler step, Re-teach 3 the skill underneath (named, with its level).
   L['ID'] = the textbook lesson page shown BEFORE the items: opener, Big Question, story, guess, Words to Know (flip cards),
             Did You Know, virtual lab, quick check, Niflaos HaBorei box.
-No QuestPage edits: adds ELEC to CURR/WORLD/WCOL/WG, puts a "Journey Into the Atom" panel on the home screen (through tlFindLevelCard,
+No QuestPage edits: adds ELEC to CURR/WORLD/WCOL/WG, puts a "Journey Into the Atom" panel on the home screen (through TL_SUBJECT,
 the same hook ScienceMore uses) and plays items with the page's own startMission('ELEC', id). Own click attribute data-elec, own overlay #elec-ov.
 Read-aloud: the speaker reads q only, so every q says its choices aloud. Content rules: no images of women or girls, boys' names, kosher,
 no magic, no dating or ages of anything, no weapon detail. Every Torah source is marked STAFF VERIFY in the proof doc. ===== */
@@ -94,7 +94,7 @@ practice:[
  {t:'order',q:'Put the X-ray visit in order, from first to last: the doctor wants to check a bone, the X-ray helper steps behind the wall, the machine takes the picture, the doctor reads the picture.',pic:'🏥',tiles:['🦴 The doctor wants to check a bone','🧱 The X-ray helper steps behind the wall','🩻 The machine takes the picture','👨‍⚕️ The doctor reads the picture'],h:'First the reason for the X-ray. Then the helper gets safe. Then the picture. Last, the doctor reads it.'},
  {q:'Dovid’s little brother asks: “Will one X-ray at the dentist hurt me?” What is true? It is a very small amount and it helps the dentist. Or it burns like fire?',pic:'🦷',o:['it is a very small amount and it helps the dentist','it burns like fire'],h:'One dental X-ray is a very small amount, less than flying in an airplane for a few hours. You do not even feel it.'}],
 check:[
- {t:'order',q:'Put the X-ray visit in order, from first to last: a boy hurts his arm, the X-ray helper steps behind the wall, the machine takes the picture, the doctor reads the picture.',pic:'🏥',tiles:['🤕 A boy hurts his arm','🧱 The X-ray helper steps behind the wall','🩻 The machine takes the picture','👨‍⚕️ The doctor reads the picture'],h:'Start with why he needs an X-ray. The helper gets safe before the picture is taken.'},
+ {t:'order',q:'Put the X-ray visit in order, from first to last: the machine takes the picture, a boy hurts his arm, the doctor reads the picture, the X-ray helper steps behind the wall.',pic:'🏥',tiles:['🤕 A boy hurts his arm','🧱 The X-ray helper steps behind the wall','🩻 The machine takes the picture','👨‍⚕️ The doctor reads the picture'],h:'Start with why he needs an X-ray. The helper gets safe before the picture is taken.'},
  {q:'On an X-ray picture, which parts look white? The hard bones, or the soft skin?',pic:'🩻',o:['the hard bones','the soft skin'],h:'Hard things stop X-rays, so they show up white.'},
  {q:'Which keeps the X-ray helper safe? Standing behind a thick wall, or standing right next to the machine?',pic:'🧱',o:['standing behind a thick wall','standing right next to the machine'],h:'Distance and a thick shield stop X-rays.'}],
 re:[
@@ -156,7 +156,7 @@ practice:[
  {q:'Before Shabbos, Abba turns on the hot plate, and it gets warm. What changes into heat? Electricity, or water?',pic:'♨️',o:['electricity','water'],h:'The hot plate is plugged into the wall. What comes from the wall?'}],
 check:[
  {t:'order',q:'Put the energy story in order: the sun shines, the sunlight reaches the sidewalk, the sidewalk gets warm.',pic:'☀️',tiles:['☀️ The sun shines','🌤️ The sunlight reaches the sidewalk','🔥 The sidewalk gets warm'],h:'Start at the sun. End with the warm sidewalk.'},
- {q:'A doorbell changes electricity into what? Sound, or snow?',pic:'🔔',o:['sound','snow'],h:'Press a doorbell. What do you hear?'},
+ {q:'A doorbell changes electricity mostly into what? Sound, light, or heat?',pic:'🔔',o:["sound","light","heat"],h:'Press a doorbell. What do you hear?'},
  {q:'When energy is used, which is true? It changes into another form, or it is gone forever?',pic:'🔄',o:['it changes into another form','it is gone forever'],h:'Remember the flashlight: stored energy became electricity, then light. It changed form.'}],
 re:[
  {how:'A new way: think of pouring water from one cup into another cup. The water moves to the new cup; it is not gone. Energy is like that: it moves from one form into the next.',q:'You pour water from one cup into another cup. Is the water gone? No, or yes?',pic:'🥛',o:['no','yes']},
@@ -185,7 +185,7 @@ practice:[
  {q:'How does electricity travel from the power plant to your house? Through wires, or by truck?',pic:'🔌',o:['through wires','by truck'],h:'Look up at the tall poles along the street.'},
  {q:'Shmuel visits a farm with tall wind turbines. The blades are spinning. What is happening inside each one? A generator is making electricity, or the turbine is cooling the air?',pic:'🌬️',o:['a generator is making electricity','the turbine is cooling the air'],h:'The wind spins the blades. What do spinning blades turn?'}],
 check:[
- {t:'order',q:'Put the power plant in order: heat boils water, steam spins the turbine, the turbine turns the generator, electricity goes out through the wires.',pic:'🏭',tiles:['🔥 Heat boils water','♨️ Steam spins the turbine','⚙️ The turbine turns the generator','⚡ Electricity goes out through the wires'],h:'Heat first, then steam, then the turbine, then the generator.'},
+ {t:'order',q:'Put the power plant in order: the turbine turns the generator, heat boils water, electricity goes out through the wires, steam spins the turbine.',pic:'🏭',tiles:['🔥 Heat boils water','♨️ Steam spins the turbine','⚙️ The turbine turns the generator','⚡ Electricity goes out through the wires'],h:'Heat first, then steam, then the turbine, then the generator.'},
  {q:'What is inside a generator? A magnet and a coil of wire, or a battery and a light bulb?',pic:'🧲',o:['a magnet and a coil of wire','a battery and a light bulb'],h:'A generator makes electricity by spinning something near wire.'},
  {q:'What does the steam do in a power plant? It spins the turbine, or it cools the houses?',pic:'♨️',o:['it spins the turbine','it cools the houses'],h:'The steam rushes out with force. What big wheel does it push?'}],
 re:[
@@ -276,7 +276,7 @@ practice:[
  {q:'One thousand is bigger than one hundred. Is one million bigger than one thousand? Yes, or no?',pic:'🔢',o:['yes','no'],h:'A million is a thousand thousands. Atoms are counted in millions and more!'},
  {q:'Yitzchak says, “My desk is solid, so its atoms must be packed full with no space.” What is true? Its atoms are mostly empty space, or they are packed full?',pic:'🪑',o:['its atoms are mostly empty space','they are packed full'],h:'Every atom is a tiny center with electrons far around it. That is true even in a hard desk.'}],
 check:[
- {t:'order',q:'Put these in order from biggest to smallest: a shul, a grain of sand, a nucleus.',pic:'🏛️',tiles:['🏛️ a shul','🟤 a grain of sand','🟠 a nucleus'],h:'The shul is huge, a grain of sand is small, and a nucleus is far tinier still.'},
+ {t:'order',q:'Put these in order from biggest to smallest: a nucleus, a shul, an atom, a grain of sand.',pic:'🏛️',tiles:["🏛️ a shul","🟤 a grain of sand","⚛️ an atom","🟠 a nucleus"],h:'The shul is huge, a grain of sand is small, an atom is far tinier, and its nucleus tinier still.'},
  {q:'Is an atom mostly empty space, or mostly solid?',pic:'⚛️',o:['mostly empty space','mostly solid'],h:'Tiny center, electrons far away, almost nothing in between.'},
  {q:'If an atom were the size of a large shul, the nucleus would be like what? A grain of sand, or a big table?',pic:'🟤',o:['a grain of sand','a big table'],h:'The nucleus is a tiny speck compared with the whole atom.'}],
 re:[
@@ -460,7 +460,7 @@ practice:[
 check:[
  {q:'An atom with 88 protons gives off an alpha. How many protons does it have now?',t:'num',a:86,pic:'➖',h:'Alpha takes away 2 protons.'},
  {q:'An atom with 6 protons gives off a beta. How many protons does it have now?',t:'num',a:7,pic:'➕',h:'Beta turns a neutron into a proton: add 1.'},
- {t:'order',q:'Put the three kinds of radiation in Greek letter order: alpha, beta, gamma.',pic:'☢️',tiles:['α alpha','β beta','γ gamma'],h:'Alpha is the first Greek letter, beta the second, gamma the third.'}],
+ {t:'order',q:'Put the three kinds of radiation in Greek letter order: gamma, alpha, beta.',pic:'☢️',tiles:['α alpha','β beta','γ gamma'],h:'Alpha is the first Greek letter, beta the second, gamma the third.'}],
 re:[
  {how:'A new way: give each one a nickname. Alpha is the heavy ball (2 protons, 2 neutrons). Beta is the fast electron. Gamma is the flash of light.',q:'Which one is the flash of light? Gamma, or alpha?',pic:'💡',o:['gamma','alpha']},
  {how:'A simpler step: only remember what happens to the protons. Alpha: take away 2. Beta: add 1. Gamma: no change.',q:'In beta decay, what happens to the number of protons? It goes up by 1, or down by 2?',pic:'➕',o:['it goes up by 1','it goes down by 2']},
@@ -489,7 +489,7 @@ practice:[
  {q:'A hospital room holds a strong gamma machine. What are its walls made of? Very thick concrete, or thin paper?',pic:'🏥',o:['very thick concrete','thin paper'],h:'Gamma needs thick, heavy shields to make it weak.'}],
 check:[
  {t:'order',q:'Put the shields in order from thinnest to thickest: paper, thin aluminum, thick lead.',pic:'🛡️',tiles:['📄 paper','🥫 thin aluminum','🧱 thick lead'],h:'Paper is thinnest. Thick lead is thickest.'},
- {q:'What stops beta radiation? Thin aluminum, or a sheet of paper?',pic:'🔵',o:['thin aluminum','a sheet of paper'],h:'Beta passes through paper, but thin metal stops it.'},
+ {q:'What is the thinnest shield that stops beta radiation? A sheet of paper, thin aluminum, or a thick wall of lead?',pic:'🔵',o:["thin aluminum","a sheet of paper","a thick wall of lead"],h:'Beta passes through paper, but thin metal stops it.'},
  {q:'Which ray needs thick lead or concrete to make it weaker? Gamma, beta, or alpha?',pic:'✴️',o:['gamma','beta','alpha'],h:'The most powerful one: high-energy light.'}],
 re:[
  {how:'A new way: think of three balls thrown at a fence. A beach ball (alpha) bounces off a thin net. A tennis ball (beta) gets through the net but not a wooden board. A super-fast tiny pellet (gamma) needs a thick wall.',q:'Which one needs the thickest wall? The tiny fast pellet, or the beach ball?',pic:'🎾',o:['the tiny fast pellet','the beach ball']},
@@ -550,7 +550,7 @@ practice:[
 check:[
  {q:'A counter gives 8, 10 and 9 clicks. What is the average?',t:'num',a:9,pic:'➗',h:'Add them, then divide by 3: 27 ÷ 3.'},
  {q:'A sample averages 11 clicks. The background averages 3. How many clicks come from the sample itself?',t:'num',a:8,pic:'➖',h:'Subtract the background.'},
- {t:'order',q:'Put the steps for finding an average in order: write down each count, add the counts together, divide by how many counts there are.',pic:'➗',tiles:['📝 write down each count','➕ add the counts together','➗ divide by how many counts'],h:'You need all the counts first. Then add. Then divide.'}],
+ {t:'order',q:'Put the steps for finding an average in order: divide by how many counts there are, write down each count, add the counts together.',pic:'➗',tiles:['📝 write down each count','➕ add the counts together','➗ divide by how many counts'],h:'You need all the counts first. Then add. Then divide.'}],
 re:[
  {how:'A new way: imagine counting raindrops on a window during a drizzle that is always there. If you then spray water on the window, you subtract the drizzle to know how much came from your spray.',q:'To know how much came from your spray, what do you subtract? The drizzle, or the spray?',pic:'🌧️',o:['the drizzle','the spray']},
  {how:'A simpler step: just practice subtracting.',q:'What is 9 − 2?',t:'num',a:7,pic:'➖',h:'Count back 2 from 9.'},
@@ -580,7 +580,7 @@ practice:[
  {q:'Aryeh says, “Any radiation dose at all is deadly.” Is he right? No, it depends on how big the dose is. Or yes?',pic:'🤔',o:['no, it depends on how big the dose is','yes'],h:'Everyone gets about 620 millirem a year from natural and medical sources. What matters is how much.'}],
 check:[
  {q:'A dose is 500 millirem. How many millisieverts is that?',t:'num',a:5,pic:'➗',h:'Divide millirem by 100: 500 ÷ 100.'},
- {q:'About how much of the average American dose is natural? About half, or none of it?',pic:'🌍',o:['about half','none of it'],h:'About half comes from nature, mostly radon. Most of the rest is from medical scans.'},
+ {q:'About how much of the average American dose is natural? About half, almost all, or less than a tenth?',pic:'🌍',o:["about half","almost all","less than a tenth"],h:'About half comes from nature, mostly radon. Most of the rest is from medical scans.'},
  {t:'order',q:'Put these doses in order from smallest to biggest: one chest X-ray, one flight across America, a whole year for an average American.',pic:'📊',tiles:['✈️ One flight across America','🩻 One chest X-ray','🇺🇸 A whole year for an average American'],h:'3.5 is smallest, then 10, then 620.'}],
 re:[
  {how:'A new way: think of rain filling a cup. A few drops are a tiny amount. A whole bucket is a big amount. A dose is like the amount of water in the cup: what matters is how much.',q:'A few drops of rain, or a whole bucket: which is a bigger amount?',pic:'🪣',o:['a whole bucket','a few drops'],h:'A bucket holds much more than a few drops.'},
@@ -679,7 +679,7 @@ practice:[
  {q:'Inside a smoke detector, what does the tiny radioactive speck help it sense? Smoke, or the time of day?',pic:'🔔',o:['smoke','the time of day'],h:'Smoke changes how the radiation moves through the air in the detector, and the alarm sounds.'}],
 check:[
  {q:'A hospital has 40 units of a tracer with a half-life of 6 hours. How many units are left after 12 hours?',t:'num',a:10,pic:'⏳',h:'12 hours is two half-lives: 40 → 20 → 10.'},
- {q:'Which use of radiation keeps food safe from germs? Food irradiation, or a smoke detector?',pic:'🍓',o:['food irradiation','a smoke detector'],h:'Food irradiation kills germs in food, and the food does not become radioactive.'},
+ {q:'Which use of radiation kills germs? Food irradiation, a smoke detector, or an X-ray picture?',pic:'🍓',o:["food irradiation","a smoke detector","an X-ray picture"],h:'Food irradiation kills germs in food, and the food does not become radioactive.'},
  {t:'order',q:'Put these steps of the insect plan in order: release the insects in the fields, raise many male insects, make them unable to have young with radiation.',pic:'🪰',tiles:['🪰 Raise many male insects','☢️ Make them unable to have young with radiation','🌾 Release the insects in the fields'],h:'First raise them, then use radiation, then release them.'}],
 re:[
  {how:'A new way: think of a sharp knife. In a careless hand it can hurt. In a careful cook’s hand it makes a wonderful meal. Radiation is a tool like that: used carefully, it helps.',q:'Is a tool like radiation helpful when used carefully? Yes, or never?',pic:'🔪',o:['yes','never'],h:'Careful use is the key, like a sharp knife in a cook’s hand.'},
@@ -713,7 +713,7 @@ practice:[
  {q:'Yaakov says, “When the pieces weigh less after, the missing mass just disappears.” Is he right? No, it became energy. Or yes?',pic:'🤔',o:['no, it became energy','yes'],h:'Mass is never just lost. The missing bit turns into energy.'}],
 check:[
  {q:'Light travels about 3 × 10⁸ meters every second. To find c², you multiply 3 × 3 and add the powers of ten: 8 + 8. What is the power of ten in c²?',t:'num',a:16,pic:'🔢',h:'Add the two powers: 8 + 8.'},
- {q:'Where does the energy come from when a nucleus splits? From a tiny bit of mass that turns into energy, or from electricity put into it?',pic:'⚛️',o:['from a tiny bit of mass that turns into energy','from electricity put into it'],h:'Nobody plugs it in. The pieces weigh a little less, and that mass became the energy.'},
+ {q:'Where does the energy come from when a nucleus splits? From a tiny bit of mass that turns into energy, from the fuel burning like coal, or from electricity put into it?',pic:'⚛️',o:["from a tiny bit of mass that turns into energy","from the fuel burning like coal","from electricity put into it"],h:'Nobody plugs it in. The pieces weigh a little less, and that mass became the energy.'},
  {t:'order',q:'Put these in order, from the smallest amount of energy to the biggest: burning one lump of coal, splitting one fuel pellet, burning one match.',pic:'📊',tiles:['🔥 Burning one match','⚫ Burning one lump of coal','⚛️ Splitting one fuel pellet'],h:'A match is tiny, a lump of coal is more, and one pellet matches a whole ton of coal.'}],
 re:[
  {how:'A new way: think of a stretched rubber band. You cannot see the energy inside it, but let it go and it flies across the room! Mass is like that: a hidden store of energy that Hashem packed inside every atom.',q:'Where is the hidden energy in a stretched rubber band? Stored inside it, or nowhere?',pic:'🪢',o:['stored inside it','nowhere'],h:'Let go and it flies! The energy was stored inside.'},
@@ -886,7 +886,7 @@ practice:[
  {q:'Yehuda says, “Iron is at the top of the hill, so splitting iron or joining iron would release lots of energy.” Is he right? No, iron is already at the top, so neither one releases energy. Or yes?',pic:'🤔',o:['no, iron is already at the top, so neither one releases energy','yes'],h:'Energy comes out only when the pieces move UP the hill. From the top, there is nowhere higher to go.'}],
 check:[
  {q:'Iron-56 has about 9 MeV of binding energy for each of its 56 pieces. What is the total in MeV?',t:'num',a:504,pic:'✖️',h:'Multiply: 9 × 56.'},
- {q:'Why do splitting heavy nuclei and joining light nuclei both release energy? Both move the pieces up toward iron, where they are held more tightly. Or both make new mass?',pic:'⛰️',o:['both move the pieces up toward iron, where they are held more tightly','both make new mass'],h:'Look at the hill: from either side, moving toward iron is moving up.'},
+ {q:'Why do splitting heavy nuclei and joining light nuclei both release energy? Both move the pieces up toward iron, where they are held more tightly. Both turn neutrons into protons. Or both make new mass?',pic:'⛰️',o:["both move the pieces up toward iron, where they are held more tightly","both turn neutrons into protons","both make new mass"],h:'Look at the hill: from either side, moving toward iron is moving up.'},
  {t:'order',q:'Put the steps for finding total binding energy in order: multiply, count the pieces, read the energy for each piece from the graph.',pic:'📋',tiles:['📈 Read the energy for each piece from the graph','🔢 Count the pieces','✖️ Multiply'],h:'First the graph, then the count, then multiply.'}],
 re:[
  {how:'A new way: think of two chavrusas holding hands tightly. To pull them apart, you must put in effort, which is energy. When loose pieces come together into a nucleus, that same energy comes OUT. The tighter they hold, the more energy came out.',q:'When loose pieces join into a nucleus, energy comes out, or energy goes in?',pic:'🤝',o:['energy comes out','energy goes in'],h:'Joining tightly gives energy off.'},
@@ -906,7 +906,7 @@ practice:[
  {q:'A fuel assembly is a square with 17 rows of 17 spots. How many spots is that?',t:'num',a:289,pic:'🔲',h:'Multiply: 17 × 17.'},
  {q:'Menachem says, “The tall cooling tower is the reactor.” Is he right? No, the reactor is inside the containment, and the tower only cools water. Or yes?',pic:'🤔',o:['no, the reactor is inside the containment, and the tower only cools water','yes'],h:'The reactor sits inside the containment building. The cloud from a cooling tower is only water vapor.'}],
 check:[
- {q:'Control rods are made with boron or cadmium. Why? Those materials soak up neutrons, or those materials make heat?',pic:'🎚️',o:['those materials soak up neutrons','those materials make heat'],h:'Boron and cadmium are neutron sponges.'},
+ {q:'Control rods are made with boron or cadmium. Why? Those materials soak up neutrons, slow neutrons down, or make heat?',pic:'🎚️',o:["those materials soak up neutrons","those materials slow neutrons down","those materials make heat"],h:'Boron and cadmium are neutron sponges.'},
  {t:'order',q:'Put the path of the heat in a pressurized water reactor in order: steam spins the turbine, the fuel heats the reactor water, the hot reactor water boils a second loop of water into steam.',pic:'📋',tiles:['🔥 The fuel heats the reactor water','♨️ The hot reactor water boils a second loop of water into steam','🌀 Steam spins the turbine'],h:'The fuel comes first, and the turbine comes last.'},
  {q:'Out of 30 reactors, 1 out of every 3 is a boiling water reactor. How many is that?',t:'num',a:10,pic:'🔢',h:'Divide: 30 ÷ 3.'}],
 re:[
@@ -949,7 +949,7 @@ practice:[
  {q:'Gavriel says, “Scientists have finished deciding where all used fuel will stay forever.” Is he right? No, the best long-term plan is still being debated. Or yes?',pic:'🤔',o:['no, the best long-term plan is still being debated','yes'],h:'Today the fuel waits safely in pools and casks, while people still debate the best long-term home.'}],
 check:[
  {t:'order',q:'Put used fuel’s journey in order: it is sealed in a dry cask, it makes power in the reactor, it cools in a deep pool.',pic:'📋',tiles:['⚛️ It makes power in the reactor','🌊 It cools in a deep pool','🛢️ It is sealed in a dry cask'],h:'The reactor first, then the pool, then the cask.'},
- {q:'What is decay heat? Heat from the leftover pieces as they decay, or heat from sunlight on the cask?',pic:'🌡️',o:['heat from the leftover pieces as they decay','heat from sunlight on the cask'],h:'It comes from inside the fuel, from radioactive decay.'},
+ {q:'What is decay heat? Heat from the leftover pieces as they decay, heat from a slow chain reaction still going, or heat from sunlight on the cask?',pic:'🌡️',o:["heat from the leftover pieces as they decay","heat from a slow chain reaction still going","heat from sunlight on the cask"],h:'It comes from inside the fuel, from radioactive decay.'},
  {q:'The United States makes about 2000 metric tons of used fuel each year. How many tons is that in 3 years?',t:'num',a:6000,pic:'✖️',h:'Multiply: 2000 × 3.'}],
 re:[
  {how:'A new way: think of a big pot taken off the fire before Shabbos. Even with the fire off, the pot stays hot for a long time and cools slowly. Used fuel is like that: the splitting has stopped, but it stays hot and must keep cooling.',q:'After the fire is off, does the pot cool slowly, or turn cold at once?',pic:'🍲',o:['cool slowly','turn cold at once'],h:'A big pot keeps its heat for a long time.'},
@@ -1036,8 +1036,8 @@ practice:[
  {q:'Two counts of the same source for the same time give 98 and 104. Is the detector broken? No, decay is random, so counts vary a little. Or yes?',pic:'🎲',o:['no','yes'],h:'Random decay makes counts vary by about the square root of the count, here about 10.'}],
 check:[
  {q:'A sample gives 600 counts in 2 minutes. The background is 40 counts per minute. What is the net count rate, in counts per minute?',t:'num',a:260,pic:'📟',h:'600 ÷ 2 = 300 counts per minute. Then subtract the background: 300 − 40.'},
- {q:'You must find out WHICH isotope spilled. Which detector do you use? A scintillator, or a dosimeter badge?',pic:'🔎',o:['a scintillator','a dosimeter badge'],h:'Only a detector that measures energy can name the isotope.'},
- {t:'order',q:'Put the steps for a good measurement in order: subtract the background, count the background with the sample taken away, count the sample.',pic:'📋',tiles:['📟 Count the background with the sample taken away','☢️ Count the sample','➖ Subtract the background'],h:'Measure the background first, then the sample, and subtract last.'}],
+ {q:'You must find out WHICH isotope spilled. Which detector do you use? A scintillator, a Geiger counter, or a dosimeter badge?',pic:'🔎',o:["a scintillator","a Geiger counter","a dosimeter badge"],h:'Only a detector that measures energy can name the isotope.'},
+ {t:'order',q:'Put the steps for a good measurement in order: subtract the background, count the background with no sample near, count the sample.',pic:'📋',tiles:["📟 Count the background with no sample near","☢️ Count the sample","➖ Subtract the background"],h:'Measure the background first, then the sample, and subtract last.'}],
 re:[
  {how:'A new way: think of raindrops on a tin roof. In one minute you might hear 50 drops, the next minute 56, then 47. Rain is random, but its average stays steady. Clicks from a source behave the same way.',q:'Raindrops counted in three minutes are 50, 56 and 47. Is the rain random but steady on average, or it has stopped?',pic:'🌧️',o:['random but steady on average','it has stopped'],h:'The numbers change a little but stay close together.'},
  {how:'A simpler step: count rate = counts ÷ time. For example, 60 counts in 2 minutes is 30 counts per minute.',q:'80 counts in 2 minutes is how many counts per minute? 40, or 160?',pic:'➗',o:['40','160'],h:'Divide, do not multiply: 80 ÷ 2.'},
@@ -1106,7 +1106,7 @@ practice:[
  {q:'The NRC yearly public dose limit from a licensed operation is 0.1 rem. One rem is 1000 millirem. How many millirem is the limit?',t:'num',a:100,pic:'🔁',h:'Multiply: 0.1 × 1000.'}],
 check:[
  {q:'A job will take 2 hours where the dose rate is 45 millirem per hour. What is the total dose, in millirem?',t:'num',a:90,pic:'✖️',h:'Dose rate × time: 45 × 2.'},
- {q:'Which plan follows ALARA best? Practice on a model, use a shield and work quickly, or work slowly with no shield because the dose is under the limit?',pic:'📉',o:['practice on a model, use a shield and work quickly','work slowly with no shield because the dose is under the limit'],h:'ALARA means lowering the dose whenever it is reasonable, even under the limit.'},
+ {q:'Which plan follows ALARA best? Practice on a model, use a shield and work quickly; work fast with bare hands right next to the source; or work slowly with no shield because the dose is under the limit?',pic:'📉',o:["practice on a model, use a shield and work quickly","work fast with bare hands right next to the source","work slowly with no shield because the dose is under the limit"],h:'ALARA means lowering the dose whenever it is reasonable, even under the limit.'},
  {t:'order',q:'Put these amounts of dose in order from the biggest to the smallest: 1 millirem, 1 rem, 1 sievert.',pic:'📊',tiles:['🔵 1 sievert','🟢 1 rem','⚪ 1 millirem'],h:'1 sievert = 100 rem, and 1 rem = 1000 millirem.'}],
 re:[
  {how:'A new way: think of sunlight. The gray is like how much sunlight lands on your skin. The sievert is like how much sunburn it causes, which depends on the kind of light. Energy absorbed first, then its effect.',q:'Is the sievert more like the sunburn it causes, or the sunlight landing?',pic:'☀️',o:['the sunburn it causes','the sunlight landing'],h:'Sievert = the effect on the body.'},
@@ -1140,7 +1140,7 @@ practice:[
  {q:'Why does the technician write every reading on the map, not just the highest one? So workers can plan where to stand, or to make the map look full?',pic:'🗺️',o:['so workers can plan where to stand','to make the map look full'],h:'A full map lets workers pick the low spots and stay away from the hot spot.'},
  {q:'A spot reads 80 millirem per hour at 1 meter from a small source. What will it read at 2 meters?',t:'num',a:20,pic:'↔️',h:'Twice the distance gives one quarter: 80 ÷ 4.'}],
 check:[
- {q:'The highest reading is 60 millirem per hour at 30 centimeters. Which sign goes on the door? Caution, Radiation Area, or Caution, High Radiation Area?',pic:'🪧',o:['Caution, Radiation Area','Caution, High Radiation Area'],h:'60 is more than 5, but not more than 100.'},
+ {q:'The highest reading is 120 millirem per hour at 30 centimeters. Which sign goes on the door? No sign, Caution, Radiation Area, or Caution, High Radiation Area?',pic:'🪧',o:["Caution, High Radiation Area","Caution, Radiation Area","No sign"],h:'Compare 120 with 5 and with 100.'},
  {q:'Readings on a map are 1, 4, 110 and 7 millirem per hour. What is the highest reading?',t:'num',a:110,pic:'🔎',h:'Find the biggest number on the map.'},
  {t:'order',q:'Put the survey steps in order: post the right sign, measure the dose rate at each spot, write every reading on the map, find the highest reading.',pic:'📋',tiles:['📟 Measure the dose rate at each spot','🗺️ Write every reading on the map','🔎 Find the highest reading','🪧 Post the right sign'],h:'Measure, write, find the highest, then post.'}],
 re:[
@@ -1174,7 +1174,7 @@ practice:[
  {q:'After a technetium-99m scan, the patient is told to drink extra water. Why? It helps the leftover tracer leave the body sooner, or it makes the picture brighter?',pic:'💧',o:['it helps the leftover tracer leave the body sooner','it makes the picture brighter'],h:'Some tracer leaves the body in urine, so drinking water lowers the dose.'}],
 check:[
  {q:'A technetium-99m dose measures 1600 units at 7 in the morning. How many units are left at 7 in the evening, 12 hours later?',t:'num',a:400,pic:'🕖',h:'12 hours is 2 half-lives: 1600, then 800, then 400.'},
- {q:'A PET scan uses fluorine-18. About how long is its half-life? About 110 minutes, or about 110 days?',pic:'🖥️',o:['about 110 minutes','about 110 days'],h:'Fluorine-18 fades in hours, so it must be made close to the hospital.'},
+ {q:'A PET scan uses fluorine-18. About how long is its half-life? About 110 seconds, about 110 minutes, or about 110 days?',pic:'🖥️',o:["about 110 minutes","about 110 seconds","about 110 days"],h:'Fluorine-18 fades in hours, so it must be made close to the hospital.'},
  {t:'order',q:'Put the isotopes in order from the shortest half-life to the longest: iodine-131, technetium-99m, fluorine-18.',pic:'📊',tiles:['⚡ Fluorine-18','🩺 Technetium-99m','🦋 Iodine-131'],h:'About 110 minutes, then about 6 hours, then about 8 days.'}],
 re:[
  {how:'A new way: think of a flashlight battery for a short walk. You want enough light to get there, but you would not carry a heavy battery that lasts a whole month. A tracer’s half-life is picked the same way: just long enough for the job.',q:'For a short walk, should the battery last just long enough, or a whole month?',pic:'🔦',o:['just long enough','a whole month'],h:'Just long enough for the job, and no more.'},
@@ -1210,7 +1210,7 @@ practice:[
  {q:'Power has reached the target. What does the operator do with the rods now? Moves them to the position that holds power steady, or keeps pulling them out?',pic:'⚖️',o:['moves them to the position that holds power steady','keeps pulling them out'],h:'At the target, the goal is steady, not higher.'}],
 check:[
  {q:'Power is 1 unit and doubles every minute. How many units will there be after 5 minutes?',t:'num',a:32,pic:'📈',h:'Double five times: 1, 2, 4, 8, 16, 32.'},
- {q:'Power is rising faster than the procedure allows. What is the right action? Push the rods back in, or wait and see?',pic:'🚦',o:['push the rods back in','wait and see'],h:'Too fast means act now: rods in.'},
+ {q:'Power is rising faster than the procedure allows. What is the right action? Push the rods back in, keep pulling rods at the same pace, or wait and see?',pic:'🚦',o:["push the rods back in","keep pulling rods at the same pace","wait and see"],h:'Too fast means act now: rods in.'},
  {t:'order',q:'Put the startup in order: hold power steady at the target, check every safety system, pull rods out slowly while watching the power.',pic:'📋',tiles:['✅ Check every safety system','🎚️ Pull rods out slowly while watching the power','⚖️ Hold power steady at the target'],h:'Check first, then raise slowly, then hold.'}],
 re:[
  {how:'A new way: think of filling a tall glass from a pitcher. You pour slowly as it gets close to the top, then stop exactly at the line. A startup is the same: gentle, watchful, and then stop at the target.',q:'Near the top of the glass, do you pour slowly, or faster?',pic:'🥛',o:['slowly','faster'],h:'Slow near the top, so it does not spill over.'},
@@ -1242,7 +1242,7 @@ practice:[
  {q:'After a scram, should the crew turn off all cooling to save energy? No, decay heat must still be removed. Or yes?',pic:'💧',o:['no','yes'],h:'Decay heat keeps coming for a long time, so cooling stays on.'}],
 check:[
  {q:'A plant at 40% must reach 75%, in steps of 5%. How many steps is that?',t:'num',a:7,pic:'🪜',h:'75 − 40 = 35, then 35 ÷ 5.'},
- {q:'A reading passes its safety limit. What happens automatically? The reactor scrams, or nothing until someone notices?',pic:'🎯',o:['the reactor scrams','nothing until someone notices'],h:'Safety systems act by themselves at their limits.'},
+ {q:'A reading passes its safety limit. What happens automatically? The reactor scrams, an alarm sounds and waits for the operator, or the pumps stop?',pic:'🎯',o:["the reactor scrams","an alarm sounds and waits for the operator","the pumps stop"],h:'Safety systems act by themselves at their limits.'},
  {t:'order',q:'Put the scram in order: keep cooling running to remove decay heat, an alarm shows a serious problem, every control rod drops in.',pic:'📋',tiles:['🚨 An alarm shows a serious problem','⬇️ Every control rod drops in','💧 Keep cooling running to remove decay heat'],h:'Alarm, then rods in, then keep cooling.'}],
 re:[
  {how:'A new way: think of a car. To change speed you press the pedal gently. In an emergency you press the brake hard. Power changes are the gentle pedal, and a scram is the emergency brake. Even after the car stops, its engine stays hot for a while.',q:'Is a scram more like the emergency brake, or the gentle pedal?',pic:'🚗',o:['the emergency brake','the gentle pedal'],h:'A scram stops the reaction fast, like an emergency brake.'},
@@ -1343,8 +1343,8 @@ practice:[
  {q:'Fluorine-18, used in PET scans, has 9 protons and gives off a positron, a beta-plus particle. What does it become? Oxygen-18, with 8 protons, or neon-18, with 10 protons?',pic:'🏥',o:['oxygen-18, with 8 protons','neon-18, with 10 protons'],h:'Beta-plus: a proton turns into a neutron, so the proton number goes down by 1. 9 − 1 = 8.'}],
 check:[
  {q:'The missing mass in a decay is 0.0050 u. What is the Q-value in MeV? Multiply by 931.5 and round to the nearest whole number.',t:'num',a:5,pic:'⚡',h:'0.0050 × 931.5 is about 4.66. Rounded, that is 5.'},
- {q:'Which two things must balance in every nuclear equation? The mass numbers and the proton numbers, or the temperatures and the speeds?',pic:'🟰',o:['the mass numbers and the proton numbers','the temperatures and the speeds'],h:'Count the nucleons and the charges. Both must match on each side.'},
- {t:'order',q:'Put the steps for finding a Q-value in order: multiply the missing mass by 931.5, add up the mass after, add up the mass before, subtract to find the missing mass.',pic:'📋',tiles:['➕ Add up the mass before','➕ Add up the mass after','➖ Subtract to find the missing mass','✖️ Multiply the missing mass by 931.5'],h:'Before, then after, then subtract, then multiply by 931.5.'}],
+ {q:'Which two things must balance in every nuclear equation? The mass numbers and the proton numbers, the exact masses and the proton numbers, or the neutron numbers and the electron numbers?',pic:'🟰',o:["the mass numbers and the proton numbers","the exact masses and the proton numbers","the neutron numbers and the electron numbers"],h:'Count the nucleons and the charges. Both must match on each side.'},
+ {t:'order',q:'Put the steps for finding a Q-value in order: multiply the missing mass by 931.5, subtract to find the missing mass, add up the masses before and after.',pic:'📋',tiles:["➕ Add up the masses before and after","➖ Subtract to find the missing mass","✖️ Multiply the missing mass by 931.5"],h:'Add up both sides, then subtract, then multiply by 931.5.'}],
 re:[
  {how:'A new way: think of a ledger with two columns. Write the mass before in one column and the mass after in the other. The difference is what was spent. A nuclear change spends mass to buy energy, at 931.5 MeV for every u.',q:'If the mass after is smaller than the mass before, is energy given off, or taken in?',pic:'📒',o:['given off','taken in'],h:'Mass was spent, so energy came out.'},
  {how:'A simpler step: in alpha decay, take 4 from the mass number and 2 from the proton number. For example, mass number 210 becomes 206, and 84 protons become 82.',q:'A nucleus with mass number 222 gives off an alpha particle. What is the new mass number? 218, or 220?',pic:'➖',o:['218','220'],h:'Take away 4: 222 − 4 = 218.'},
@@ -1385,7 +1385,7 @@ practice:[
  {q:'A material has μ = 0.0693 per cm. How many centimeters thick is one half-value layer?',t:'num',a:10,pic:'📏',h:'Half-value layer = 0.693 ÷ 0.0693 = 10.'}],
 check:[
  {q:'A beam of 960 counts per second passes through 5 half-value layers. How many counts per second are left?',t:'num',a:30,pic:'🧱',h:'Halve five times: 960, 480, 240, 120, 60, 30.'},
- {q:'A 50 keV X-ray hits a sheet of lead. Which interaction is most likely? The photoelectric effect, or pair production?',pic:'🩻',o:['the photoelectric effect','pair production'],h:'50 keV is far below the 1022 keV that pair production needs, and lead is heavy, so the photoelectric effect wins.'},
+ {q:'A 50 keV X-ray hits a sheet of lead. Which interaction is most likely? The photoelectric effect, Compton scattering, or pair production?',pic:'🩻',o:["the photoelectric effect","Compton scattering","pair production"],h:'50 keV is far below the 1022 keV that pair production needs, and lead is heavy, so the photoelectric effect wins.'},
  {t:'order',q:'Put the photon interactions in order, from the one that wins at the lowest photon energy to the one that wins at the highest: pair production, the photoelectric effect, Compton scattering.',pic:'📊',tiles:['🔦 The photoelectric effect','🎱 Compton scattering','⚛️ Pair production'],h:'Low energy: photoelectric. Middle: Compton. Highest, above 1.022 MeV: pair production.'}],
 re:[
  {how:'A new way: think of a crowded hallway. A bowling ball (an alpha particle) crashes into everyone and stops fast. A ping-pong ball (a beta particle) gets bumped along and goes farther. A photon is different: it may slip through without touching anyone, or be stopped in one hit.',q:'In the hallway picture, which one stops fastest? The bowling ball, or the ping-pong ball?',pic:'🎳',o:['the bowling ball','the ping-pong ball'],h:'Heavy and strongly charged means it loses energy fastest.'},
@@ -1453,7 +1453,7 @@ practice:[
  {q:'The resonance escape probability p is the share of neutrons that are not caught while they slow down. If p goes down, what happens to k? It goes down, or it goes up?',pic:'🔽',o:['it goes down','it goes up'],h:'k is all six factors multiplied together. A smaller factor makes a smaller k.'}],
 check:[
  {q:'A generation of 800 neutrons has k equal to 1.05. How many neutrons are in the next generation?',t:'num',a:840,pic:'📈',h:'Multiply: 1.05 × 800.'},
- {q:'Why does a water-cooled power reactor need a moderator? To slow the neutrons so the fuel catches them, or to make the neutrons faster?',pic:'🌊',o:['to slow the neutrons so the fuel catches them','to make the neutrons faster'],h:'Uranium-235 catches slow neutrons far more easily than fast ones.'},
+ {q:'Why does a water-cooled power reactor need a moderator? To slow the neutrons so the fuel catches them, to soak up extra neutrons and stop the chain, or to make the neutrons faster?',pic:'🌊',o:["to slow the neutrons so the fuel catches them","to soak up extra neutrons and stop the chain","to make the neutrons faster"],h:'Uranium-235 catches slow neutrons far more easily than fast ones.'},
  {t:'order',q:'Put the neutron life cycle in order: absorbed in the fuel, born fast in fission, slowed down by the moderator, new fast neutrons made.',pic:'🔄',tiles:['⚡ Born fast in fission','🔵 Slowed down by the moderator','🎯 Absorbed in the fuel','✨ New fast neutrons made'],h:'A neutron is born fast, then slowed down, then absorbed in the fuel, which makes new fast neutrons.'}],
 re:[
  {how:'A new way: think of news passing through a yeshiva. Each boy tells the news to k other boys. If each one tells exactly 1 boy, the news moves along steadily. If fewer than 1 on average, it dies out. If more than 1, it spreads faster and faster. Neutrons in a reactor pass the chain along the same way.',q:'Each generation passes the chain to exactly 1 new neutron on average. Is the chain steady, or dying out?',pic:'🗣️',o:['steady','dying out'],h:'Exactly 1 for 1 means the same number every generation: steady.'},
@@ -1545,7 +1545,7 @@ practice:[
  {q:'Operators add reactivity slowly and keep it far below β, the delayed share. Why? So the delayed neutrons keep the power change slow, or so the power jumps up at once?',pic:'🐢',o:['so the delayed neutrons keep the power change slow','so the power jumps up at once'],h:'While the reactivity stays far below β, the chain must wait for the delayed neutrons, so the change stays slow and steerable.'}],
 check:[
  {q:'Use the period rule τ = (β − ρ) ÷ (λ × ρ), with β = 0.0065, λ = 0.1 per second, and ρ = 0.001. What is the period, in seconds?',t:'num',a:55,pic:'🧮',h:'Top: 0.0065 − 0.001 = 0.0055. Bottom: 0.1 × 0.001 = 0.0001. Divide: 0.0055 ÷ 0.0001 = 55.'},
- {q:'Point kinetics treats the whole core as one point and follows two things over time. Which two? The power and the precursors that make delayed neutrons, or the color and the weight of the fuel?',pic:'📍',o:['the power and the precursors that make delayed neutrons','the color and the weight of the fuel'],h:'Point kinetics tracks the power (the neutrons) and the fission products waiting to give off delayed neutrons.'},
+ {q:'Point kinetics treats the whole core as one point and follows two things over time. Which two? The power and the precursors that make delayed neutrons, the temperature at every spot in the core, or how many control rods there are?',pic:'📍',o:["the power and the precursors that make delayed neutrons","the temperature at every spot in the core","how many control rods there are"],h:'Point kinetics tracks the power (the neutrons) and the fission products waiting to give off delayed neutrons.'},
  {t:'order',q:'Put the power rise in order, from first to last: power reaches double, rods pulled a little to add reactivity, power starts rising on a steady period, rods put back to hold power steady.',pic:'📋',tiles:['🎚️ Rods pulled a little to add reactivity','📈 Power starts rising on a steady period','⏫ Power reaches double','🛑 Rods put back to hold power steady'],h:'First add reactivity, then the power rises, then it reaches double, then rods go back to hold it.'}],
 re:[
  {how:'A new way: picture boys passing buckets down a line. Most pass right away, but a few wait a moment before passing. The whole line can move only as fast as the waiting boys allow. Delayed neutrons are the waiting boys: they set the pace of the chain.',q:'If the few slow passers left the line, would the buckets move faster, or slower?',pic:'🪣',o:['faster','slower'],h:'Without the waiting boys, nothing holds the line back, so it moves much faster. That is why the delayed neutrons matter.'},
@@ -1613,7 +1613,7 @@ practice:[
  {q:'Which plan follows ALARA? Practice the job on a model outside first so the real job is shorter, or work slowly near the source to be extra careful?',pic:'🧰',o:['practice the job on a model outside first so the real job is shorter','work slowly near the source to be extra careful'],h:'Less time near the source means less dose. Practicing outside makes the real job faster.'}],
 check:[
  {q:'A source reads 800 mrem per hour at 1 meter. A job takes 30 minutes at 2 meters. What dose does the worker receive, in mrem?',t:'num',a:100,pic:'🧮',h:'At 2 meters: 800 ÷ 4 = 200 mrem per hour. For 0.5 hours: 200 × 0.5 = 100.'},
- {q:'What is the NRC’s yearly dose limit for a member of the public from a licensed plant? 0.1 rem (100 mrem), or 5 rem?',pic:'🏘️',o:['0.1 rem (100 mrem)','5 rem'],h:'5 rem is the worker limit. The public limit is fifty times lower: 0.1 rem.'},
+ {q:'What is the NRC’s yearly dose limit for a member of the public from a licensed plant? 0.1 rem (100 mrem), 0.5 rem (500 mrem), or 5 rem?',pic:'🏘️',o:["0.1 rem (100 mrem)","0.5 rem (500 mrem)","5 rem"],h:'5 rem is the worker limit. The public limit is fifty times lower: 0.1 rem.'},
  {t:'order',q:'Put the steps for planning a job in order: multiply the dose rate by the time, find the dose rate at the work spot, compare the dose with the limit and lower it, measure the dose rate at a known distance.',pic:'📋',tiles:['📏 Measure the dose rate at a known distance','📐 Find the dose rate at the work spot','⏱️ Multiply the dose rate by the time','✅ Compare the dose with the limit and lower it'],h:'Measure first, then use distance to find the rate at the work spot, then multiply by time, then compare and lower.'}],
 re:[
  {how:'A new way: picture a paint sprayer. At twice the distance, the same paint spreads over four times the area, so each spot gets one quarter as much. Radiation from a small source spreads out the same way.',q:'You step to three times the distance from a small source. The dose rate becomes what share? One ninth, or one third?',pic:'🎨',o:['one ninth','one third'],h:'Three times the distance spreads it over 3 × 3 = 9 times the area.'},
@@ -2811,8 +2811,7 @@ function elecPanel(st){
  const nodes=show.map(id=>{ const s=done(st,id)?'done':id===next?'now':'locked'; return `<button class="elnode ${s}" type="button" ${s==='locked'?'disabled':`data-elec="open" data-id="${id}"`} aria-label="${E(BANK_ALL[id].name)}${s==='done'?', mastered':s==='now'?', play now':', locked'}">${s==='done'?'✓':s==='now'?'▶':'🔒'} ${E(BANK_ALL[id].name)}</button>`; }).join('');
  return `<section class="elpanel">${head}<div class="sb"><p class="land">${land[3]} Land: ${E(land[2])}</p><div class="snodes">${nodes}</div><p class="elmuted">${next?`Next: <b>${E(BANK_ALL[next].name)}</b>. Each lesson starts with a picture page and a lab.`:'<b>You finished every lesson ready so far!</b> The next land opens soon.'}</p></div></section>`;
 }
-const _find=window.tlFindLevelCard;
-window.tlFindLevelCard=function(st){ let h=''; try{ h=_find?_find(st):''; }catch(e){} try{ h+=elecPanel(st); }catch(e){ console.error('ElectivesMore panel',e); } return h; };
+(window.TL_SUBJECT||Object)(function(st){ let h=''; try{ h+=elecPanel(st); }catch(e){ console.error('ElectivesMore panel',e); } return h; });
 
 /* ---------- 7. The textbook lesson page ---------- */
 let OPEN=null, LAB=null;
@@ -6010,10 +6009,7 @@ const EL6={
    },
    {
     "q": "Which saying helps you remember the treble-clef lines?",
-    "o": [
-     "Every Good Boy Does Fine",
-     "All Cows Eat Grass"
-    ],
+    "o":["Every Good Boy Does Fine","Good Boys Do Fine Always","All Cows Eat Grass"],
     "h": "It starts with E."
    }
   ],
@@ -6179,12 +6175,8 @@ const EL7={
    },
    {
     "q": "How can you fix a too-few-cases argument?",
-    "o": [
-     "check many more examples",
-     "say it louder",
-     "use one example twice"
-    ],
-    "h": "The problem is not enough examples."
+    "o":["check many more examples","find one more example that agrees","ask a friend if he agrees"],
+    "h": "One more example is still too few. Check many."
    }
   ],
   "re": [
@@ -43487,8 +43479,7 @@ function panel(st){
  const left=ROWS.some(r=>mine(st,r[3]).some(id=>!done(st,id)));
  return `<section class="elpanel arpanel"><div class="sh"><span class="si" aria-hidden="true">🎨</span><div><b>Thinking &amp; Arts</b><small>Electives: Logic, Speaking, Art, Music, Photography, Piano, Sewing, Fix-It, Knots and Music Maker</small></div></div><div class="sb">${ROWS.map(r=>row(st,r)).join('')}<p class="elmuted">${left?'Pick any row. Each row opens its next lesson when you finish the one before.':'<b>You finished every Thinking &amp; Arts lesson ready so far!</b>'}</p></div></section>`;
 }
-const _find=window.tlFindLevelCard;
-window.tlFindLevelCard=function(st){ let h=''; try{ h=_find?_find(st):''; }catch(e){} try{ h+=panel(st); }catch(e){ console.error('Thinking and Arts panel',e); } return h; };
+(window.TL_SUBJECT||Object)(function(st){ let h=''; try{ h+=panel(st); }catch(e){ console.error('Thinking and Arts panel',e); } return h; });
 document.addEventListener('click',function(e){
  const b=e.target.closest&&e.target.closest('[data-arts]'); if(!b) return;
  e.preventDefault(); e.stopPropagation();

@@ -1,0 +1,52 @@
+<script>
+/* U_G3_READ_FLU.html: Grade 3 fluency, READ.FLU.L04 (Round 2). Built by claude.ai/code/session_01A6aeygPTNpQrK6yuXgGQtc
+   ONE FILE PER UNIT (src/Units.js, HoS 2026-11-29): everything this unit adds lives here, and only this unit's builder edits it.
+   Plan: docs/lesson-redesign/plans/G3-READ.FLU.md. The check questions have fixed text, so their "How to do it" steps are keyed by it;
+   packs (HowToDo) load after this file and assign whole TL_DO entries, so each entry here is a property whose setter keeps these steps.
+   No double slash in this file. */
+window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
+(function (B, D) {
+  function L(id, f) { var b = B[id] = B[id] || {}; delete b.do; delete b.your; delete b.ready; for (var k in f) b[k] = f[k]; }
+  /* KEEP: this unit's steps win; a later pack entry for the same lesson only adds steps for questions this file does not name */
+  function KEEP(id, how) { var add = function (v) { if (!v || typeof v !== 'object') return; if (v.q) for (var k in v.q) if (!(k in how.q) && !(String(k).split(' || ')[0] in how.q)) how.q[k] = v.q[k]; if (!how.f && typeof v.f === 'function') how.f = v.f; };
+    add(D[id]); try { Object.defineProperty(D, id, { get: function () { return how; }, set: add, enumerable: true, configurable: true }); } catch (e) { D[id] = how; } }
+
+  L('READ.FLU.L04.01', {
+    style: 'levels',
+    today: 'Read a page smoothly, in scoops',
+    band: 'B23',
+    pic: '🌱',
+    hook: { kind: 'notice', pic: '📖', m: { type: 'scene', e: '📖', t: 'Way A: “Ari / dug a / hole in / the dirt.”   ·   Way B: “Ari dug a hole / in the dirt.”' }, t: 'Saba wrote the same line two ways. The slashes show the breaks.', q: 'Which way sounds like talking?', pay: 'Way B sounds like talking! Words that go together make a *scoop*.' },
+    learn: [
+      { t: 'A long word? Find the *base word*, then the ending.', act: { type: 'parts', parts: ['soft', 'est'], extra: ['ly', 'er'], mean: 'the most soft', roles: ['part', 'part'], say: 'Build softest from its parts.', how: ['Find the word you know: soft.', 'Then add the ending that means the most.'] } },
+      { t: 'Read in *scoops*: words that go together.', m: { type: 'move', t: '“Ari carried / the watering can / to the garden.” Read it. Slide your hand under each scoop. Lift it at the slash.' } }],
+    play: [
+      { type: 'evidence', q: 'What reason did Saba give for watering slowly?', p: ['Ari filled the watering can.', 'He walked carefully down the row.', 'Saba said, “Water them slowly.”', '“Fast water washes the dirt away.”', 'Ari poured a little at a time.'], a: 3, look: 'the reason Saba gave', say: 'Read the page in scoops. Tap the reason.', how: ['Read it once in scoops.', 'Find what Saba said, and why.'] },
+      { type: 'dictation', q: 'Saba reads his next line in scoops.', hear: 'Saba tied the tall plants to thin sticks.', w: ['Saba tied', 'the tall plants', 'to thin sticks.'], extra: ['tied the', 'plants to'], say: 'Listen to Saba’s line. Build it, one scoop per tile.', how: ['Listen for the little pauses.', 'Who did it? That is one scoop.', 'What did he tie? To what?'] },
+      { type: 'voice', q: 'A new page: the garden after a week.', text: 'After one week, / the tomato plants / grew taller. / Ari counted / the first green tomatoes. / There were five!', focus: 'scoops', say: 'Listen to the reader. Then read it in scoops.', how: ['Read each scoop together.', 'Pause a little between scoops.'] },
+      { type: 'write', q: 'Ari asks: why do we read in scoops?', start: 'We read in scoops because', keys: [{ w: ['sounds like talking', 'like talking', 'talk', 'talking', 'talks', 'sound', 'sounds', 'smooth', 'smoothly', 'flow', 'flows', 'natural', 'robot', 'choppy', 'word by word', 'stop', 'faster', 'fast', 'slow', 'pause', 'groups', 'together', 'spoon'], neg: false, tip: 'How do scoops make your reading sound?' }, { w: ['sense', 'understand', 'meaning', 'means', 'mean', 'remember', 'easier', 'easy', 'clear', 'better', 'help', 'helps', 'listen'], tip: 'What do scoops help you do?' }], need: 1, traps: [{ w: ['sounds choppy', 'sound choppy', 'is choppy', 'sounds like a robot', 'sound like a robot'], soft: true, tip: 'Choppy was Way A. How does Way B sound?' }], min: 2, max: 16, caps: true, sentence: false, model: 'We read in scoops because it sounds like talking and makes sense.', say: 'Finish the line for Ari.', how: ['Think of Way A and Way B.', 'Which one sounded like talking?'] }],
+    done: 'Long word? Base word, then ending. Then read in *scoops*.' });
+  L('READ.FLU.L04.02', {
+    style: 'build',
+    today: 'Keep track of a chapter book',
+    band: 'B23',
+    pic: '🪁',
+    hook: { kind: 'predict', pic: '🪁', m: { type: 'scene', e: '🪁📕', t: 'Yaakov’s Kite.   Chapter 1: The New Kite   ·   Chapter 2: Up in the Tree   ·   Chapter 3: A Friend Helps' }, t: 'A new book with three chapters.', q: 'What could happen in Chapter 2?', pay: 'Chapter *titles* are signs. They tell what each part is about.' },
+    learn: [
+      { t: 'Each chapter has a *big thing*. Build the book map.', act: { type: 'organizer', shape: 'mountain', story: 'Chapter 1: The New Kite. Chapter 2: Up in the Tree. Chapter 3: A Friend Helps.', slots: ['Chapter 1', 'Chapter 2', 'Chapter 3'], cards: ['Yaakov gets a new red kite.', 'The kite gets stuck in a tall tree.', 'Nissim helps him get it down.'], extra: ['Yaakov eats lunch.'], say: 'Put the big thing of each chapter in its box.', how: ['Read the chapter titles first.', 'Which big thing fits each title?'] } },
+      { t: 'Find where the problem gets *fixed*.', act: { type: 'evidence', q: 'Yaakov’s Kite, Chapter 3.', p: ['Yaakov looked up at the tree.', 'Nissim came with a long broom.', 'Nissim poked and poked at the branch.', 'At last the kite floated down to Yaakov.', 'Yaakov thanked Nissim with a big smile.'], a: 3, look: 'the moment the kite comes back', say: 'Tap the sentence where the problem ends.', how: ['What was the problem?', 'Find the moment it is over.'] } }],
+    play: [
+      { type: 'timeline', story: 'The Pesach Broom. Chapter 1: A Job for Moshe. Chapter 2: Snap! Chapter 3: Refael’s Tape.', start: 'The book begins', end: 'The book ends', cards: ['Chapter 1', 'Chapter 2', 'Chapter 3'], open: 3, events: [['Ima gives Moshe a broom to sweep for Pesach.', 0, 'Which title is about a job?'], ['The broom breaks in half.', 1, 'Which title is a sound something makes?'], ['Big brother Refael fixes it with tape.', 2, 'Which title names what fixes it?'], ['With the taped broom, Moshe sweeps the kitchen.', 2, 'The tape comes in which chapter?']], say: 'Put each event on its chapter, using the titles.', how: ['Read the three titles first.', 'One chapter has two events.'] },
+      { type: 'write', q: 'The book has one more chapter.', story: 'Chapter 4: Pesach Night. The house is clean. At the Seder, Moshe asks the Four Questions. Everyone smiles at him.', start: 'In Chapter 4,', keys: [{ w: ['Moshe', 'he'], tip: 'Who is the chapter about?' }, { w: ['asks', 'asked', 'ask', 'asking', 'questions', 'question', 'mah', 'nishtana', 'says', 'said', 'sings', 'sang'], tip: 'What does he do at the Seder?' }], min: 3, max: 14, caps: true, model: 'In Chapter 4, Moshe asks the Four Questions at the Seder.', say: 'Write the big thing of Chapter 4.', how: ['One big thing only.', 'What happens that matters most?'] },
+      { type: 'cloze', story: 'Chapter 3: Refael taped the broom. Then Moshe swept the whole kitchen. Ima said, “Thank you, Refael, for helping. And thank you, Moshe, for working so hard.”', t: 'Ima thanked Moshe for ___.', o: ['working so hard', 'helping with the tape', 'buying the broom'], a: 'working so hard', say: 'Fill in what Ima thanked Moshe for.', how: ['Ima thanks two people.', 'Find what she says to Moshe.'] }],
+    done: 'Read the titles first. One *big thing* for each chapter.' });
+  KEEP('READ.FLU.L04.01', { unit: 'U_G3_READ_FLU', s: 'Read the page in scoops, words that go together.\nA long word? Find the base word, then the ending.\nThen find the part of the page that answers.', q: {
+    'Read the page by yourself. What must the roof be made of?': 'Read the page once, in scoops.\nFind the sentences about the roof.\nWhich choice do those sentences name?',
+    'Which parts make up this word?': 'Look for a word you know inside it.\nWhat is left over is the ending.\nWhich choice splits it that way?',
+    'Read the page. Why should the roof not be too thick?': 'Find what Abba says about the roof.\nRead the sentence right after it.\nThat sentence tells why.' } });
+  KEEP('READ.FLU.L04.02', { unit: 'U_G3_READ_FLU', s: 'Read the chapter titles first: they are signs.\nSay one big thing for each chapter.\nFind the chapter where the problem ends.', q: {
+    'Put the whole book in order.': 'Read the chapter titles first.\nFind the big thing of Chapter 1, then 2, then 3.\nPut them in that order.',
+    'Which chapter tells how the problem was solved?': 'First name the problem.\nThen find the chapter where it is fixed.\nThe title can help.',
+    'Why did Abba thank Shmuel?': 'Find the part where Abba says thank you.\nRead what Shmuel did just before.\nWhich choice matches?' } });
+})(window.ONE_BITE, window.TL_DO);
+</script>

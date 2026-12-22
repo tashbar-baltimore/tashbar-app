@@ -1,0 +1,34 @@
+<!-- PortalMe.html (ONE DOOR, HoS approval 2026-12-01, docs/ONE-DOOR.md): My profile for a staff member, in the staff portal, reached from the
+     "My profile" button in the top bar (and nowhere else). The classic screen's My profile (#1033; docs/one-door/STAFF-FEATURES.md row 234):
+     who I am, my classes with their times and boys, what is assigned to them this week, and the classes running right now.
+     Every class's boys open their pages. Server call (existing, src/ClassesBucket.js): ycMine(token). Read only. -->
+<style>
+#tp .me2-card{border:1px solid var(--line);border-radius:14px;background:#fff;padding:14px 16px;margin:0 0 14px}
+#tp .me2-card h3{font-size:17px;font-weight:800;margin:0 0 4px}#tp .me2-card .m{color:var(--mut);font-size:14px;margin:0 0 8px}
+#tp .me2-boys{display:flex;flex-wrap:wrap;gap:6px 12px;margin:0 0 8px}
+#tp .me2-asg{font-size:14px;color:var(--ink);margin:2px 0}
+</style>
+<script>
+(function wait(){
+ if(!window.TL_PORTAL||!TL_PORTAL.add) return setTimeout(wait,60);
+ var K=TL_PORTAL.kit, P=K.P, esc=K.esc, call=K.call, tok=K.tok, me=K.me;
+ var M=P.ME2={d:null,err:''};
+ function load(){ M.d=null; M.err=''; K.render(); call('ycMine',tok()).then(function(d){ M.d=d||{classes:[]}; if(P.view==='me') K.render(); }).catch(function(e){ M.err=String(e&&e.message||e); if(P.view==='me') K.render(); }); }
+ function boyName(id){ var b=(me().boys||[]).filter(function(x){ return x.id===id; })[0]; return b?b.name:id; }
+ function day(d){ var p=String(d||'').split('-'); var x=new Date(+p[0],(+p[1]||1)-1,+p[2]||1); return isNaN(x)?d:x.toLocaleDateString([], {weekday:'short',month:'short',day:'numeric'}); }
+ function html(){ var d=me(), h=K.head('My profile',d.staffName||'Me',d.head?'Head of School: you see every boy and every class.':'You see the boys in your classes.');
+  h+='<div class="p-w p-band">';
+  if(M.err) return h+'<div class="p-note">Could not load: '+esc(M.err)+'</div></div>'+K.foot();
+  if(!M.d) return h+'<p class="p-lead">Loading…</p></div>'+K.foot();
+  var L=M.d.classes||[];
+  h+='<h2>My classes</h2>'+(L.length?L.map(function(c){ var when=[c.period?'Period '+c.period:'',c.from&&c.to?c.from+'–'+c.to:''].filter(Boolean).join(' · ');
+   return '<div class="me2-card"><h3>'+esc(c.name)+'</h3><p class="m">'+esc([c.subject,when].filter(Boolean).join(' · '))+' · '+c.sids.length+' boy'+(c.sids.length===1?'':'s')+'</p>'
+    +'<div class="me2-boys">'+c.sids.map(function(s){ return '<button type="button" class="p-nm" data-boy="'+esc(s)+'">'+esc(boyName(s))+'</button>'; }).join('')+'</div>'
+    +((c.assigned||[]).length?c.assigned.map(function(a){ return '<p class="me2-asg">📌 '+esc(day(a.date))+(a.period?' · '+esc(a.period):'')+': '+esc((a.skills||[]).map(function(id){ return (a.names&&a.names[id])||id; }).join(', '))+'</p>'; }).join(''):'<p class="p-small2">Nothing assigned this week.</p>')+'</div>'; }).join('')
+   :'<p class="p-lead">You have no classes yet. Make one in Teachers › Class now.</p>');
+  var O=M.d.overrides||[]; if(O.length) h+='<h2>Running right now</h2>'+O.map(function(o){ return '<div class="me2-card"><b>'+esc(o.cls||'A class')+'</b><p class="m">'+esc(o.mode==='free'?'Free Play':o.mode==='is'?'Independent work':o.mode)+' · until '+esc(new Date(o.until).toLocaleTimeString([], {hour:'numeric',minute:'2-digit'}))+' · by '+esc(o.by)+'</p></div>'; }).join('');
+  return h+'</div>'+K.foot(); }
+ TL_PORTAL.add('me',{ load:load, html:html });
+ document.addEventListener('click',function(e){ var b=e.target.closest&&e.target.closest('#tp [data-pme]'); if(!b) return; e.preventDefault(); K.go('me'); load(); });
+})();
+</script>

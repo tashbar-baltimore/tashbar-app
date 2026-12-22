@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tashbar Library</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Books, stories, lessons, plans, pictures and sounds made for Tashbar Learning, each one ready to open and use on its own.">
+<style>
+:root{--ink:#14213d;--mut:#55607a;--line:#e3e7ef;--bg:#f7f8fb;--card:#fff;--gold:#f2b84b;--gold2:#d99a1e;--green:#178a5e;--blue:#2f5bd3;--rose:#c8402f;--plum:#7b3fd1;--on:#14213d;--onink:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ink:#eef1f7;--mut:#a9b2c6;--line:#2a3247;--bg:#0f1422;--card:#171e30;--blue:#8fb0ff;--on:#eef1f7;--onink:#14213d}}
+:root[data-theme="dark"]{--ink:#eef1f7;--mut:#a9b2c6;--line:#2a3247;--bg:#0f1422;--card:#171e30;--blue:#8fb0ff;--on:#eef1f7;--onink:#14213d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,"Segoe UI",Roboto,Arial,sans-serif}
+a{color:inherit}
+.w{max-width:1120px;margin:0 auto;padding:0 20px}
+header.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header.top .w{display:flex;align-items:center;gap:14px;height:64px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;text-decoration:none;white-space:nowrap}
+.logo i{display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:#14213d;color:var(--gold);font-style:normal;font-weight:900}
+header.top .back{margin-left:auto;text-decoration:none;font-weight:600;font-size:15px;color:var(--mut);white-space:nowrap}
+.intro{padding:40px 0 10px}
+h1{font-size:clamp(32px,4.4vw,48px);line-height:1.05;margin:0 0 10px;letter-spacing:-.02em}
+.lead{font-size:19px;color:var(--mut);margin:0 0 22px;max-width:58ch}
+.kinds{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.kinds button,.pill{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:9px 15px;font:700 15px system-ui,sans-serif;cursor:pointer}
+.kinds button.on,.pill.on{background:var(--on);color:var(--onink);border-color:var(--on)}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 8px}
+.bar input,.bar select{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:10px 12px;font:16px system-ui,sans-serif}
+.bar input{flex:1 1 280px;min-width:0}
+.bar select{flex:0 1 auto}
+.count{font-size:14px;color:var(--mut);margin:6px 0 18px}
+section.k{padding:6px 0 26px}
+section.k h2{font-size:24px;margin:0 0 4px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+section.k h2 small{font-size:15px;color:var(--mut);font-weight:600}
+section.k .sub{color:var(--mut);margin:0 0 14px;font-size:15.5px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:6px;overflow:hidden}
+.card.pic{padding-top:0}
+.card.pic img{display:block;width:calc(100% + 32px);margin:0 -16px 8px;aspect-ratio:16/9;object-fit:cover;background:var(--line);border:0}
+.card h3{margin:0;font-size:18px;line-height:1.25}
+.card p{margin:0;color:var(--mut);font-size:15px}
+.tag{font-size:12px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--green)}
+.acts{display:flex;flex-wrap:wrap;gap:14px;margin-top:auto;padding-top:8px}
+.go{font-weight:800;text-decoration:none;color:var(--blue);font-size:15px}
+.go::after{content:" →"}
+.list{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:2px 16px}
+.row{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.row:first-child{border-top:0}
+.row b{font-size:15.5px;font-weight:700}
+.row .o{color:var(--mut);font-size:14.5px;flex:1 1 260px}
+.row .go{font-size:14px;white-space:nowrap}
+.row audio{height:34px;max-width:100%;flex:0 1 300px}
+.chip{font-size:12px;font-weight:800;border-radius:999px;padding:2px 9px;white-space:nowrap;background:var(--line);color:var(--mut)}
+.c-taught,.c-live{background:color-mix(in srgb,var(--green) 16%,transparent);color:var(--green)}
+.c-guided{background:color-mix(in srgb,var(--gold2) 18%,transparent);color:var(--gold2)}
+.c-quiz{background:color-mix(in srgb,var(--rose) 14%,transparent);color:var(--rose)}
+.gal{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}
+.gal button{all:unset;cursor:pointer;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.gal button:focus-visible{outline:3px solid var(--blue)}
+.gal img{overflow:hidden;color:transparent}
+.gal img,.gal .none{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;background:var(--line)}
+.gal .none{display:grid;place-items:center;color:var(--mut);font-size:13px;text-align:center;padding:10px}
+.gal span{margin:7px 10px 9px;font-size:13.5px;line-height:1.35;max-height:2.7em;color:var(--mut);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.more{display:block;margin:14px auto 0;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:10px 20px;font:700 15px system-ui,sans-serif;cursor:pointer}
+.see{border:0;background:none;color:var(--blue);font:800 15px system-ui,sans-serif;cursor:pointer;padding:0}
+.see::after{content:" →"}
+.empty{padding:22px;text-align:center;color:var(--mut)}
+.note{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--gold);border-radius:14px;padding:12px 16px;margin:0 0 14px;font-size:15.5px}
+.note p{margin:0;color:var(--mut)}
+dialog{border:0;border-radius:18px;padding:0;max-width:min(860px,94vw);width:100%;background:var(--card);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(10,15,30,.6)}
+dialog img{display:block;width:100%;max-height:62vh;object-fit:contain;background:var(--bg)}
+dialog .in{padding:14px 18px 18px}
+dialog h3{margin:0 0 6px;font-size:19px}
+dialog p{margin:0 0 6px;color:var(--mut);font-size:15px}
+dialog .x{position:absolute;top:10px;right:10px;border:0;border-radius:999px;width:38px;height:38px;font:800 20px system-ui;background:var(--card);color:var(--ink);cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+footer{padding:30px 0 50px;color:var(--mut);font-size:14px;border-top:1px solid var(--line);margin-top:20px}
+@media (max-width:760px){body{font-size:16px}.intro{padding:24px 0 6px}.lead{font-size:17px}.bar select{flex:1 1 40%}.gal{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}.row .o{flex-basis:100%}}
+</style>
+</head>
+<body>
+<header class="top"><div class="w">
+ <a class="logo" href="../"><i>T</i>Tashbar Learning</a>
+ <a class="back" href="../">Explorer</a>
+</div></header>
+<main class="w">
+ <div class="intro">
+  <h1>Library</h1>
+  <p class="lead">Books, stories, lessons, plans, pictures and sounds made for Tashbar Learning. Each one can be opened and used on its own.</p>
+  <div class="kinds" id="kinds" role="tablist" aria-label="Kind"></div>
+  <div class="bar">
+   <input id="q" type="search" placeholder="Find a title, a topic or a word…" aria-label="Find">
+   <select id="subj" aria-label="Subject"><option value="">Every subject</option></select>
+   <select id="grade" aria-label="Grade"><option value="">Every grade</option></select>
+   <button type="button" class="pill" id="keser" hidden aria-pressed="false">Keser Girls</button>
+  </div>
+  <div class="count" id="count" aria-live="polite"></div>
+ </div>
+ <div id="out"><div class="empty">Loading…</div></div>
+</main>
+<dialog id="dlg"><button type="button" class="x" aria-label="Close" id="dlgX">×</button><div id="dlgB"></div></dialog>
+<footer><div class="w">Tashbar Learning · Tashbar of Baltimore</div></footer>
+<script>
+(function(){
+ var $=function(id){ return document.getElementById(id); };
+ function esc(t){ return String(t==null?'':t).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+ var KINDS=[['all','Everything'],['books','Books and stories'],['lessons','Lessons'],['plans','Lesson plans'],['pics','Pictures'],['sounds','Sounds'],['guides','Teacher guides'],['games','Games']];
+ var ABOUT={books:'Chapter books, stories, articles, poems and plays. Read any of them here.',lessons:'Every built lesson, by skill. Preview opens the real lesson (staff sign-in).',plans:'How each unit is planned and taught.',pics:'Every picture in the shared art library. Tap one to see where it is from.',sounds:'Sound effects, music and voices.',guides:'Guides, tests and printables for teachers.',games:'The games where skills are practiced.'};
+ var SUBJ={MATH:'Math',READ:'Reading',WRIT:'Writing',LANG:'Language',SCI:'Science',SS:'Social Studies',LK:'Kodesh',HEB:'Hebrew',ELEC:'Electives',COMP:'Computing',LIFE:'Life skills',PLAN:'Planning'};
+ var DEP={taught:['Full lesson','c-taught'],guided:['Short lesson','c-guided'],quiz:['Quiz only','c-quiz']};
+ var GR=['K','1','2','3','4','5','6','7','8'];
+ var u=new URLSearchParams(location.search), S={k:u.get('kind')||'all',q:u.get('q')||'',s:u.get('subject')||'',g:u.get('grade')||'',ks:false,n:{}};
+ if(!KINDS.some(function(x){ return x[0]===S.k; })) S.k='all';
+ var L=null, P=null, X=null, lessons=null, games=null;
+ function cap(t){ t=String(t||''); t=t.length>160?t.slice(0,159).replace(/\s+\S*$/,'').replace(/[\s.,;:(]+$/,'')+'…':t; return t.charAt(0).toUpperCase()+t.slice(1); }
+ function gname(g){ return !g?'':g==='K'?'Kindergarten':'Grade '+g; }
+ function has(v,x){ return Array.isArray(v)?v.indexOf(x)>=0:v===x; }
+ function match(it){ if(S.s&&!has(it.s,S.s)) return false; if(S.g&&!(has(it.g,S.g)||has(it.gs||[],S.g))) return false;
+  if(S.q){ var q=S.q.toLowerCase(), t=[it.t,it.p,it.topic,it.kind,it.w,it.a,it.who,it.id,it.o,it.from].join(' ').toLowerCase(); if(t.indexOf(q)<0) return false; } return true; }
+ function items(k){ if(k==='books') return L?L.books:null; if(k==='plans') return L?L.plans:null; if(k==='guides') return L?L.guides:null; if(k==='sounds') return L?L.sounds:null;
+  if(k==='pics') return P?P.filter(function(p){ return S.ks?p.ks:!p.ks; }).map(function(p){ p.k='pics'; p.t=p.w; return p; }):null;
+  if(k==='lessons') return lessons; if(k==='games') return games; return null; }
+ function fromX(){ if(!X) return; lessons=[]; X.skills.forEach(function(F){ F.nodes.forEach(function(n){ if(!DEP[n.d]) return; var pre=n.id.split('.')[0];
+    lessons.push({k:'lessons',t:n.name||n.id,id:n.id,o:n.obj,g:n.g||'',s:SUBJ[pre]||F.title,d:n.d}); }); });
+  games=(X.games||[]).filter(function(g){ return /^G-(CORE|E\d+W?|K\d)$/.test(g.row||''); }).map(function(g){ return {k:'games',t:g.row==='G-E1W'&&/^Word game/.test(g.name)?'The Word Tower':g.name,p:cap(g.what),o:g.skills,live:/LIVE/i.test(g.status),s:/MATH/.test(g.skills)?'Math':''}; }).sort(function(a,b){ return b.live-a.live; }); }
+ /* one item */
+ function book(b){ var img=b.pic?(/^(\.\.|https?:|\/)/.test(b.pic)?b.pic:'/pics/'+b.pic):'';
+  return '<div class="card'+(img?' pic':'')+'">'+(img?'<img src="'+esc(img)+'" alt="" loading="lazy" onerror="this.remove()">':'')+'<span class="tag">'+esc([gname(b.g),b.n?b.n+' chapters':b.kind].filter(Boolean).join(' · '))+'</span><h3 dir="auto">'+esc(b.t)+'</h3><p dir="auto">'+esc(b.p)+'</p>'
+   +'<div class="acts"><a class="go" href="'+esc(b.u2||b.u)+'">Read</a>'+(b.u2?'<a class="go" href="'+esc(b.u)+'">All chapters</a>':'')+'</div></div>'; }
+ function lesson(n){ var d=DEP[n.d]; return '<div class="row"><b>'+esc(n.t)+'</b><span class="chip '+d[1]+'">'+d[0]+'</span><span class="o">'+esc([n.s,gname(n.g)].filter(Boolean).join(' · '))+(n.o?' · '+esc(n.o):'')+'</span><a class="go" href="/pages/cp/?skill='+encodeURIComponent(n.id)+'" target="_blank" rel="noopener">Preview</a></div>'; }
+ function plan(p){ return '<div class="row"><b>'+esc(p.t)+'</b><span class="chip">'+esc(p.kind)+'</span><span class="o">'+esc([p.s,gname(p.g)].filter(Boolean).join(' · '))+'</span><a class="go" href="'+esc(p.u)+'" target="_blank" rel="noopener">Read it</a></div>'; }
+ function guide(p){ return '<div class="row"><b dir="auto">'+esc(p.t)+'</b><span class="chip">'+esc(p.kind)+'</span><span class="o">'+esc([p.from,gname(p.g)].filter(Boolean).join(' · '))+'</span><a class="go" href="'+esc(p.u)+'">Open</a></div>'; }
+ function sound(p){ return '<div class="row"><b>'+esc(p.t)+'</b><span class="o">'+esc(p.lic)+'</span><audio controls preload="none" src="'+esc(p.u)+'"></audio></div>'; }
+ function game(g){ return '<div class="row"><b>'+esc(g.t)+'</b><span class="chip'+(g.live?' c-live':'')+'">'+(g.live?'Live':'Being built')+'</span><span class="o">'+esc(g.p)+'</span><a class="go" href="../?tab=games#explore">More</a></div>'; }
+ function tile(p,i){ return '<button type="button" data-pic="'+esc(p.id)+'">'+(p.u?'<img src="'+esc(p.u)+'" alt="'+esc(p.a||p.w)+'" loading="lazy" width="340" height="255" onerror="this.outerHTML=\'<div class=none>Could not load</div>\'">':'<div class="none">Not on a site yet</div>')+'<span>'+esc(p.w)+'</span></button>'; }
+ var DRAW={books:function(L){ return '<div class="grid">'+L.map(book).join('')+'</div>'; },pics:function(L){ return '<div class="gal">'+L.map(tile).join('')+'</div>'; }};
+ ['lessons','plans','guides','sounds','games'].forEach(function(k){ var f={lessons:lesson,plans:plan,guides:guide,sounds:sound,games:game}[k]; DRAW[k]=function(L){ return '<div class="list">'+L.map(f).join('')+'</div>'; }; });
+ function head(k){ return k==='plans'?'<div class="note"><p><b>Each lesson\'s own plan</b> (Teacher Time, every question with its answer, and ways to re-teach) is in the staff portal: Curriculum, tap a skill, then Lesson plan. <a class="go" href="/staff/">Staff sign-in</a></p></div>'
+  :k==='pics'&&S.ks?'<div class="note"><p>Pictures made for Keser Girls. They are used only in Keser Girls and shown here from its own site.</p></div>':''; }
+ function kindName(k){ return KINDS.filter(function(x){ return x[0]===k; })[0][1]; }
+ function need(k){ if(k==='pics'||k==='all') loadP(); if(k==='lessons'||k==='games'||k==='all') loadX(); }
+ function draw(){
+  $('kinds').innerHTML=KINDS.map(function(x){ return '<button type="button" role="tab" aria-selected="'+(S.k===x[0])+'" class="'+(S.k===x[0]?'on':'')+'" data-k="'+x[0]+'">'+x[1]+'</button>'; }).join('');
+  $('keser').hidden=S.k!=='pics'; $('keser').className='pill'+(S.ks?' on':''); $('keser').setAttribute('aria-pressed',String(S.ks));
+  need(S.k); var o=$('out'), h='', total=0;
+  if(S.k==='all'){ var any=false;
+   KINDS.slice(1).forEach(function(x){ var k=x[0], I=items(k); if(I===null){ h+='<section class="k"><h2>'+x[1]+'</h2><div class="empty">Loading…</div></section>'; return; }
+    var M=I.filter(match); if(!M.length) return; any=true; total+=M.length; var few=k==='pics'?12:k==='books'?6:5;
+    h+='<section class="k"><h2>'+x[1]+' <small>'+M.length+'</small></h2><p class="sub">'+ABOUT[k]+'</p>'+DRAW[k](M.slice(0,few))+(M.length>few?'<p style="margin:12px 0 0"><button type="button" class="see" data-k="'+k+'">See all '+M.length+'</button></p>':'')+'</section>'; });
+   if(!any&&h.indexOf('Loading')<0) h='<div class="empty">Nothing matches. Try fewer words or another grade.</div>';
+  } else { var I=items(S.k); if(I===null) h='<div class="empty">Loading…</div>'; else { var M=I.filter(match), n=S.n[S.k]||(S.k==='pics'?48:60); total=M.length;
+    h='<section class="k"><p class="sub">'+ABOUT[S.k]+'</p>'+head(S.k)+(M.length?DRAW[S.k](M.slice(0,n))+(M.length>n?'<button type="button" class="more" data-more="'+S.k+'">Show more</button>':''):'<div class="empty">Nothing matches. Try fewer words or another grade.</div>')+'</section>'; } }
+  o.innerHTML=h; $('count').textContent=total?total+' found'+(S.k==='all'?'':' in '+kindName(S.k).toLowerCase()):'';
+  var p=new URLSearchParams(); if(S.k!=='all') p.set('kind',S.k); if(S.q) p.set('q',S.q); if(S.s) p.set('subject',S.s); if(S.g) p.set('grade',S.g);
+  try{ history.replaceState(null,'',location.pathname+(p.toString()?'?'+p:'')); }catch(e){} }
+ function subjects(){ var s={}; ['books','plans','guides','sounds','lessons','games'].forEach(function(k){ (items(k)||[]).forEach(function(i){ [].concat(i.s||[]).forEach(function(x){ if(x) s[x]=1; }); }); });
+  (P||[]).forEach(function(p){ (p.s||[]).forEach(function(x){ s[x]=1; }); });
+  var cur=S.s; $('subj').innerHTML='<option value="">Every subject</option>'+Object.keys(s).sort().map(function(x){ return '<option'+(x===cur?' selected':'')+'>'+esc(x)+'</option>'; }).join(''); }
+ $('grade').innerHTML='<option value="">Every grade</option>'+GR.map(function(g){ return '<option value="'+g+'"'+(g===S.g?' selected':'')+'>'+gname(g)+'</option>'; }).join('');
+ $('q').value=S.q;
+ function got(){ subjects(); draw(); }
+ var askP=false, askX=false;
+ function loadP(){ if(askP) return; askP=true; fetch('pics.json').then(function(r){ return r.json(); }).then(function(d){ P=d; got(); }).catch(function(){ P=[]; got(); }); }
+ function loadX(){ if(askX) return; askX=true; fetch('../data.json').then(function(r){ return r.json(); }).then(function(d){ X=d; fromX(); got(); }).catch(function(){ lessons=[]; games=[]; got(); }); }
+ fetch('library.json').then(function(r){ return r.json(); }).then(function(d){ L=d; got(); }).catch(function(){ $('out').innerHTML='<div class="empty">The library could not load right now.</div>'; });
+ document.addEventListener('click',function(e){ var k=e.target.closest('[data-k]'); if(k){ S.k=k.getAttribute('data-k'); if(S.k!=='pics') S.ks=false; draw(); if(k.classList.contains('see')) window.scrollTo(0,0); return; }
+  var m=e.target.closest('[data-more]'); if(m){ var kk=m.getAttribute('data-more'); S.n[kk]=(S.n[kk]||(kk==='pics'?48:60))*2; draw(); return; }
+  if(e.target.id==='keser'){ S.ks=!S.ks; draw(); return; }
+  var t=e.target.closest('[data-pic]'); if(t&&P){ var id=t.getAttribute('data-pic'), p=P.filter(function(x){ return x.id===id; })[0]; if(!p) return;
+   $('dlgB').innerHTML=(p.u?'<img src="'+esc(p.u)+'" alt="'+esc(p.a||p.w)+'">':'')+'<div class="in"><h3>'+esc(p.w)+'</h3>'+(p.who?'<p>Characters: '+esc(p.who)+'</p>':'')+(p.g&&p.g.length?'<p>Grades: '+esc(p.g.join(', '))+'</p>':'')+(p.s&&p.s.length?'<p>Used in: '+esc(p.s.join(', '))+'</p>':'')
+    +'<p>'+esc([p.lic,p.by].filter(Boolean).join(' · '))+'</p><p>Name in the library: '+esc(p.id)+'</p><div class="acts">'+(p.u?'<a class="go" href="'+esc(p.u)+'" target="_blank" rel="noopener">Open the file</a>':'')+(p.src?'<a class="go" href="'+esc(p.src)+'" target="_blank" rel="noopener">Where it is from</a>':'')+'</div></div>';
+   var d=$('dlg'); if(d.showModal) d.showModal(); else d.setAttribute('open',''); } });
+ $('dlgX').onclick=function(){ $('dlg').close(); };
+ $('dlg').addEventListener('click',function(e){ if(e.target===this) this.close(); });
+ $('q').addEventListener('input',function(){ S.q=this.value.trim(); S.n={}; draw(); });
+ $('subj').addEventListener('change',function(){ S.s=this.value; S.n={}; draw(); });
+ $('grade').addEventListener('change',function(){ S.g=this.value; S.n={}; draw(); });
+ draw();
+})();
+</script>
+</body>
+</html>

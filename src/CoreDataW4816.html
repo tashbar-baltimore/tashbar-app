@@ -27,7 +27,7 @@
     {t:'sort', q:'Sort each plan: ready to write, or not ready?', bins:[{id:'G',label:'✅ Ready to write'},{id:'M',label:'❌ Not ready'}],
       items:[{label:'Topic sentence, three important ideas, details, ending',bin:'G'},{label:'T, I, D, E: every part has a note',bin:'G'},{label:'A topic sentence and one detail',bin:'M'},{label:'Three important ideas, but no details',bin:'M'},{label:'I think challah is the best bread, with three reasons',bin:'M'}],
       h:'Check for all four TIDE parts. An opinion with reasons is a TREE plan, not TIDE.'},
-    {t:'write', q:'Your turn to plan. Pick something you can teach: how your family gets ready for Shabbos, or how your shul gets ready for Yom Tov. Write POW at the top. Then make a TIDE: a topic sentence, three important ideas, two details for each, and an ending.', min:0, checks:['📰 My Topic sentence tells what I will teach.','💡 I have three Important ideas: the main parts.','🔍 Each idea has Details, and I have an Ending.'], h:'Pick a topic you know well. Ask: What are the main parts? For each part, ask: What facts can I teach?'}
+    {t:'write', q:'Your turn to plan. Pick something you can teach: how your family gets ready for Shabbos, or how your shul gets ready for Yom Tov. Write POW at the top. Then make a TIDE: a topic sentence, three important ideas, two details for each, and an ending.', min:20, checks:['📰 My Topic sentence tells what I will teach.','💡 I have three Important ideas: the main parts.','🔍 Each idea has Details, and I have an Ending.'], h:'Pick a topic you know well. Ask: What are the main parts? For each part, ask: What facts can I teach?'}
   ],
   check:[
     {q:'Binyamin plans a Gazette piece: how his family makes plov for Shabbos. His first note says: “My family makes plov for Shabbos in three steps.” Which TIDE part is it?', o:['Topic sentence','Detail','Ending'], h:'Does the note tell what the whole piece teaches, give one fact, or wrap it up?'},
@@ -61,7 +61,7 @@
       h:'What happens first in the bakery? Dough first, then the braid, then the oven.'},
     {t:'pairs', q:'Match each mistake to its fix.', pairs:[['It mixes two groups.','Split it into two paragraphs.'],['A group has no name.','Ask what its facts are all about.'],['The name is “Challah.”','Pick a name for just one part.']],
       h:'What is wrong? Find the fix for that problem.'},
-    {t:'write', q:'Your turn to write. Take your TIDE plan. List at least six facts. Sort them into groups, one group for each important idea. Give each group a name. Then write one paragraph for each group.', min:0, checks:['🗂️ Every fact is in a group with facts like it.','🏷️ Each group has a name that fits every fact in it.','📄 Each group became its own paragraph.'], h:'For each fact, ask: Which part is it about? Put it in that group. Then ask: What are these facts all about? That is the name.'}
+    {t:'write', q:'Your turn to write. Take your TIDE plan. List at least six facts. Sort them into groups, one group for each important idea. Give each group a name. Then write one paragraph for each group.', min:25, checks:['🗂️ Every fact is in a group with facts like it.','🏷️ Each group has a name that fits every fact in it.','📄 Each group became its own paragraph.'], h:'For each fact, ask: Which part is it about? Put it in that group. Then ask: What are these facts all about? That is the name.'}
   ],
   check:[
     {q:'Binyamin writes how his family makes plov for Shabbos. His groups are The Rice, The Meat and Cooking. He names one more group “Plov.” What is wrong with that name?', o:['Too big: it names the whole piece','Good name','Tells nothing'], h:'Is plov one part of the piece, or the whole topic?'},
@@ -95,7 +95,7 @@
       h:'Does the caption tell the reader what he is looking at? Wow, Here is a picture, and so cool tell him nothing.'},
     {t:'pairs', q:'Match each mistake to its fix.', pairs:[['The heading does not match.','Read the paragraph and rename it.'],['The heading is a long sentence.','Cut it to three words or fewer.'],['The caption says “Wow!”','Tell what the picture shows.']],
       h:'What is wrong? Find the fix for that problem.'},
-    {t:'write', q:'Your turn to write. Take your groups from last time. Write a short heading over each paragraph. Then draw one picture for one part, and write a caption under it that tells what it shows.', min:0, checks:['🏷️ Each paragraph has a short heading that matches it.','🖼️ I drew a picture for one part.','📝 My caption tells what the picture shows.'], h:'Use your group names as headings. For the caption, say: “This picture shows …” Then write what comes after those words.'}
+    {t:'write', q:'Your turn to write. Take your groups from last time. Write a short heading over each paragraph. Then draw one picture for one part, and write a caption under it that tells what it shows.', min:8, checks:['🏷️ Each paragraph has a short heading that matches it.','🖼️ I drew a picture for one part.','📝 My caption tells what the picture shows.'], h:'Use your group names as headings. For the caption, say: “This picture shows …” Then write what comes after those words.'}
   ],
   check:[
     {q:'Dovid writes about the class weather station. His paragraph tells how the rain gauge fills up and how to read the inches. He gives it the heading “The Wind Vane.” What is wrong with the heading?', o:['Does not match','Too long','Good heading'], h:'Read the paragraph. Is it about the wind vane?'},
@@ -128,7 +128,7 @@
       h:'An expert knows the topic from his work or his learning.'},
     {t:'pairs', q:'Match each quote to the expert who said it.', pairs:[['“You cannot rush good dough.”','Mr. Gold, the baker'],['“Taking challah is a mitzvah.”','Rabbi Feldman'],['“Yeast makes tiny bubbles of gas, so the dough rises.”','Mr. Halpern, the science teacher']],
       h:'Who knows about baking? Who knows about the mitzvah? Who knows about science?'},
-    {t:'write', q:'Your turn to write. Take one paragraph from your piece. Add one fact with a number, a date or a name. Then ask an expert one question: your Abba, your rebbe or a teacher. Add a short quote with his exact words, and say who said it.', min:0, checks:['🔢 I added a fact with a number, a date or a name.','💬 I put the expert’s exact words inside quotation marks.','🧑‍🏫 I said who said it, and his job.'], h:'Ask someone who knows your topic one question. Write his exact words. Then add says, his name, and his job.'}
+    {t:'write', q:'Your turn to write. Take one paragraph from your piece. Add one fact with a number, a date or a name. Then ask an expert one question: your Abba, your rebbe or a teacher. Add a short quote with his exact words, and say who said it.', min:12, checks:['🔢 I added a fact with a number, a date or a name.','💬 I put the expert’s exact words inside quotation marks.','🧑‍🏫 I said who said it, and his job.'], h:'Ask someone who knows your topic one question. Write his exact words. Then add says, his name, and his job.'}
   ],
   check:[
     {q:'Dovid writes about the class weather station: “It rained 2 inches last Tuesday.” What kind of sentence is it?', o:['A fact','A feeling','A quote with who said it'], h:'Does it have a number you can check, an expert’s words, or what someone likes?'},
@@ -162,7 +162,7 @@
       h:'Exact and right names exactly what he means. A real bakery word for something else is the wrong word.'},
     {t:'pairs', q:'Match each fuzzy sentence to its exact fix.', pairs:[['Put the stuff in the big machine.','Put the flour in the mixer.'],['The thing makes it rise.','The yeast makes the dough rise.'],['Take them out of the hot thing.','Take the challos out of the oven.']],
       h:'Find the fix about the same step, with every thing word swapped.'},
-    {t:'write', q:'Your turn to write. Read one paragraph of your piece. Find every thing, stuff or unclear it. Swap each one for the exact topic word. Ask an expert if you need the word.', min:0, checks:['🔎 I found every thing, stuff and unclear it.','🎯 I swapped each one for the exact topic word.','✅ Each word names exactly what I mean.'], h:'Read slowly. Each time you see thing or stuff, ask: what thing? Write the real name.'}
+    {t:'write', q:'Your turn to write. Read one paragraph of your piece. Find every thing, stuff or unclear it. Swap each one for the exact topic word. Ask an expert if you need the word.', min:15, checks:['🔎 I found every thing, stuff and unclear it.','🎯 I swapped each one for the exact topic word.','✅ Each word names exactly what I mean.'], h:'Read slowly. Each time you see thing or stuff, ask: what thing? Write the real name.'}
   ],
   check:[
     {q:'Dovid writes about the weather station: “The thing on the roof shows where the wind blows.” What kind of word is “the thing”?', o:['Thing word','Exact word','Wrong word'], h:'Does it name exactly what Dovid means?'},
@@ -389,5 +389,30 @@
         why:{q:'How do you know “the klaf” is an exact word?', o:['It is the real name of what a sofer writes on','It is a thing word','It is a feeling','It is a quote'], a:'It is the real name of what a sofer writes on'}}] },
   };
   if (window.TLCORE) TLCORE.add('W48', LESSONS, { teach: TEACH, howto: HOWTO, bite: BITE });
+  /* Unit 4 "Explain It" (W48.U44) ends in a real piece for the teacher (gap A3b): a POW + TIDE information piece with headings and a quote. */
+  var PIECE = { id: 'W48.G4.P4', title: 'How It Works', grade: 4, kind: 'information',
+    prompt: 'The Crew is building a How It Works corner for the class museum. Write an information piece that teaches how something is done. Pick one you know well: how your family gets ready for Pesach, how a sukkah goes up, how your shul gets ready for Shabbos, or a job you do at home. Plan with POW and TIDE. Sort your facts into three groups, and give each group a short heading. Add a fact and the exact words of someone who knows, like Abba, Zeidy or your rebbe. Use the exact words for things, not thing or stuff.',
+    strategy: { name: 'POW + TIDE', steps: [['P', 'Pick my idea'], ['O', 'Organize my notes: TIDE'], ['W', 'Write and say more']],
+      more: [['T', 'Topic sentence: what I will teach'], ['I', 'Important ideas: three groups, each with a heading'], ['D', 'Details: facts and a quote'], ['E', 'Ending']] },
+    plan: [ { k: 'topic', label: 'T · Topic sentence: what I will teach', hint: 'Here is how our family builds our sukkah.' },
+            { k: 'p1', label: 'I + D · Part 1: its heading and details', hint: 'The Walls: Abba bolts 4 frames together' },
+            { k: 'p2', label: 'I + D · Part 2: its heading and details', hint: 'The Schach: …' },
+            { k: 'p3', label: 'I + D · Part 3: its heading and details', hint: 'The Decorations: …' },
+            { k: 'quote', label: 'D · A quote from someone who knows', hint: '“…,” says Zeidy, who has built sukkos for 40 years.' },
+            { k: 'end', label: 'E · My ending', hint: 'Now you know how…' } ],
+    starters: ['Here is how', 'First,', 'In fact,', 'says', 'After that,', 'Now you know'],
+    min: 100,
+    checks: [
+      { t: 'I wrote at least 8 sentences.', sentences: 8 },
+      { t: 'My first sentence tells what I will teach.', first: 'topic' },
+      { t: 'I quoted someone who knows, and said who he is.', any: ['says', 'said', 'explains', 'explained', 'tells', 'told', 'according to', 'asks', 'adds', 'reminds', 'teaches'] },
+      { t: 'I used every part of my plan.', plan: true },
+      { t: 'Every sentence starts with a capital and ends with . ! or ?', caps: true },
+      { t: 'Each part has a short heading, and I used exact words, not thing or stuff.', self: true } ],
+    rubric: ['A topic sentence that tells what I will teach', 'Facts in three groups, each with a short heading', 'Details: facts and a quote, with who said it', 'Exact topic words, not thing or stuff', 'An ending, with capitals, end marks and spelling'],
+    pics: ['🏛️', '🔨', '🍞', '🔍'] };
+  if (window.TLCORE && TLCORE.units) TLCORE.units.add({ id: 'W48.U44', pre: 'lessons', title: 'Explain It', c: 'WRIT', grade: 4,
+    skills: ['WRIT.ESSAY.L05.03', 'WRIT.ESSAY.L05.04', 'WRIT.ESSAY.L05.05', 'WRIT.PARA.L05.19', 'WRIT.PARA.L05.20'],
+    review: ['WRIT.ESSAY.L05.02', 'WRIT.PARA.L05.16', 'WRIT.PARA.L05.07'], n: 10, task: PIECE });
 })();
 </script>

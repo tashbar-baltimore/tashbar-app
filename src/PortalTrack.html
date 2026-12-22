@@ -1,0 +1,118 @@
+<!-- PortalTrack.html (ONE DOOR, HoS approval 2026-12-01, docs/ONE-DOOR.md): classic Track and Encourage tools rebuilt in the staff portal.
+     Teachers › Track progress › Forgot a skill (slip): every boy, slipping first (missed in review and not won back), automatic, due today;
+       open a boy for the skills he is slipping on, and his page.
+     Teachers › Track progress › Where boys get stuck (stuck): the questions missed most on the first try in the last 14 days.
+     Teachers › Track progress › Lesson problem reports (probrep): problems boys and staff reported (same question = one line), Fixed /
+       checked; and the questions most boys miss.
+     Teachers › Encourage › Stars and certificates (stars): the school goal this month, most improved, print a certificate for any boy.
+     Administration › Store and canteen › Monthly prizes (prizes, Head of School): award last month's prizes (each pays only once; the
+       server sets every amount).
+     docs/one-door/STAFF-FEATURES.md rows 72, 93-100. Server calls (existing): sgReviewAll, sgBoyReview (StaffReview.js), sgStuckSpots
+     (StuckSpots.js), sgReports, sgReportDone (Reports.js), sgAwardPrizes (StaffGrid.js); the month's counts come from the staff data the
+     portal already has. No double slash in this file. -->
+<style>
+#tp .tr-tab{width:100%;border-collapse:collapse;font-size:14.5px;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+#tp .tr-tab th,#tp .tr-tab td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+#tp .tr-tab th{background:#f4f6fb;font-size:13px;color:var(--mut)}
+#tp .tr-tab td small{display:block;color:var(--mut);font-size:12.5px}
+#tp .tr-bad{color:#b42318;font-weight:800}
+#tp .tr-bar{display:block;width:110px;height:8px;border-radius:99px;background:#eef1f6;margin-bottom:4px;overflow:hidden}
+#tp .tr-bar i{display:block;height:100%;background:linear-gradient(90deg,#f59e0b,#ef4444)}
+#tp .tr-card{border:1px solid var(--line);border-radius:14px;background:#fff;padding:14px 16px;margin:0 0 12px}
+#tp .tr-card h3{font-size:17px;font-weight:800;margin:0 0 6px}
+#tp .tr-q{font-weight:700}
+#tp .tr-m{color:var(--mut);font-size:13.5px;margin:2px 0}
+#tp .tr-chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+#tp .tr-chips span{background:#f4f6fb;border-radius:999px;padding:3px 10px;font-size:13px}
+#tp .tr-goal{border-radius:14px;background:#fff7e3;border:1px solid #f1dfae;padding:14px 16px;margin:0 0 12px}
+#tp .tr-goal b{font-size:17px}
+#tp .tr-gbar{height:12px;border-radius:99px;background:#fff;border:1px solid #f1dfae;margin:8px 0;overflow:hidden}
+#tp .tr-gbar i{display:block;height:100%;background:#f2b84b}
+#tp .tr-top{margin:0;padding:0 0 0 22px}
+#tp .tr-top li{padding:6px 0}
+#tp .tr-wrap{overflow-x:auto}
+</style>
+<script>
+(function wait(){
+ if(!window.TL_PORTAL||!TL_PORTAL.add||!TL_PORTAL.kit) return setTimeout(wait,60);
+ var K=TL_PORTAL.kit, P=K.P, esc=K.esc, call=K.call, tok=K.tok, toast=K.toast, me=K.me;
+ var T=P.TR={slip:null,open:'',boy:{},stuck:null,rep:null,prize:null,busy:false,err:''};
+ function msg(e){ return String(e&&e.message||e).replace(/^Error:\s*/,''); }
+ function nm(id){ var D=me(), n=D.names&&D.names[id]; return n?n[0]:id; }
+ function subjOf(id){ var p=String(id).split('.')[0]; return p==='WRIT'?'LANG':p==='SS'?'SOC':p; }
+ function subjName(k){ if(k==='LK') return 'Limudei Kodesh'; var s=(me().subjects||[]).filter(function(x){ return x[0]===k; })[0]; return s?s[1]:k; }
+ function lvOf(id){ var m=/\.L(\d\d)\./.exec(String(id)); return m?+m[1]:0; }
+ function grade(lv){ return lv<=1?'Kindergarten':'Grade '+(lv-1); }
+ function where(sk,ph){ return esc(subjName(subjOf(sk)))+' · '+esc(nm(sk))+(lvOf(sk)?' · '+grade(lvOf(sk)):'')+(ph?' · '+esc(ph):''); }
+ function boyB(id,n){ return '<button type="button" class="p-nm" data-boy="'+esc(id)+'">'+esc(n||id)+'</button>'; }
+ function wrap(path,title,lead,body){ return K.head(path,title,lead)+'<div class="p-w p-band">'+(T.err?'<div class="p-note">'+esc(T.err)+'</div>':'')+body+'</div>'+K.foot(); }
+ function draw(v){ if(P.view===v) K.render(); }
+ function MONTH(){ return new Date().toLocaleDateString([],{month:'long',year:'numeric'}); }
+
+ /* ---------- Forgot a skill ---------- */
+ function loadSlip(){ T.slip=null; T.err=''; K.render(); call('sgReviewAll',tok()).then(function(r){ T.slip=r||[]; draw('slip'); }).catch(function(e){ T.slip=[]; T.err=msg(e); draw('slip'); }); }
+ function slipHTML(){ var path='Teachers › Track progress', title='Forgot a skill', lead='Slipping: he mastered it, then missed it in review and has not won it back yet. A short reteach helps. Automatic: right on the first try, no hints, not rushed, in 3 spaced reviews on later days.';
+  if(!T.slip) return wrap(path,title,lead,'<div class="p-empty">Loading…</div>');
+  if(!T.slip.length) return wrap(path,title,lead,'<div class="p-empty">No boys to show yet. Skills join review the day after he masters them.</div>');
+  var h='<div class="tr-wrap"><table class="tr-tab"><thead><tr><th>Boy</th><th>Slipping</th><th>Automatic</th><th>Due today</th><th>In review</th><th></th></tr></thead><tbody>'
+   +T.slip.map(function(r){ var o=T.open===r.id, B=T.boy[r.id];
+    var det=o?'<tr><td colspan="6">'+(!B?'Loading…':B.err?esc(B.err):(B.slip&&B.slip.length?'<b>Slipping:</b><div class="tr-chips">'+B.slip.map(function(s){ return '<span>⚠️ '+esc(s[1])+'</span>'; }).join('')+'</div>':'Nothing is slipping. 👍')+(B.auto&&B.auto.length?'<div class="tr-m">Automatic: '+esc(B.auto.map(function(s){ return s[1]; }).join(', '))+'</div>':''))+'</td></tr>':'';
+    return '<tr><td>'+boyB(r.id,r.name)+'</td><td class="'+(r.slip?'tr-bad':'')+'">'+r.slip+'</td><td>'+r.auto+'</td><td>'+r.due+'</td><td>'+r.tracked+'</td><td>'+(r.tracked?'<button type="button" class="p-btn p-light" data-pp="slipopen" data-id="'+esc(r.id)+'">'+(o?'Close':'Which skills')+'</button>':'')+'</td></tr>'+det; }).join('')+'</tbody></table></div>';
+  return wrap(path,title,lead,h); }
+
+ /* ---------- Where boys get stuck ---------- */
+ function loadStuck(){ T.stuck=null; T.err=''; K.render(); call('sgStuckSpots',tok()).then(function(d){ T.stuck=(d&&d.rows)||[]; draw('stuck'); }).catch(function(e){ T.stuck=[]; T.err=msg(e); draw('stuck'); }); }
+ function stuckHTML(){ var path='Teachers › Track progress', title='Where boys get stuck', lead='The questions missed most on the first try in the last 14 days (only boys you can see). A short reteach of the top few helps the most.';
+  if(!T.stuck) return wrap(path,title,lead,'<div class="p-empty">Loading…</div>');
+  if(!T.stuck.length) return wrap(path,title,lead,'<div class="p-empty">Not enough answers yet in the last 14 days. This list fills up as the boys learn.</div>');
+  return wrap(path,title,lead,'<div class="tr-wrap"><table class="tr-tab"><thead><tr><th>Lesson</th><th>Question</th><th>Missed first try</th><th>Boys</th><th>Asked for help</th></tr></thead><tbody>'
+   +T.stuck.map(function(r){ return '<tr><td><b>'+esc(r.name)+'</b><small>'+esc(r.phase)+'</small></td><td>'+esc(r.item)+'</td><td><span class="tr-bar"><i style="width:'+Math.min(100,r.missPct)+'%"></i></span><b class="'+(r.missPct>=50?'tr-bad':'')+'">'+r.missPct+'%</b><small>of '+r.tries+'</small></td><td>'+r.boys+'</td><td>'+r.help+'</td></tr>'; }).join('')+'</tbody></table></div>'); }
+
+ /* ---------- Lesson problem reports ---------- */
+ function loadRep(){ T.rep=null; T.err=''; K.render(); call('sgReports',tok()).then(function(r){ T.rep=r||{reports:[],hard:[],reasons:{}}; draw('probrep'); }).catch(function(e){ T.rep={reports:[],hard:[],reasons:{}}; T.err=msg(e); draw('probrep'); }); }
+ function repHTML(){ var path='Teachers › Track progress', title='Lesson problem reports', lead='Problems the boys and staff reported in lessons. The same question is one line. Tap Fixed after the question is fixed or checked.';
+  var R=T.rep; if(!R) return wrap(path,title,lead,'<div class="p-empty">Loading…</div>');
+  var h='<div class="tr-card"><h3>🚩 Reported ('+R.reports.length+')</h3>'+(R.reports.length?R.reports.map(function(g){ return '<div class="tr-card" style="margin:8px 0 0"><div class="tr-q">'+esc(g.item||'(no question text)')+'</div><div class="tr-m">'+where(g.skill,g.phase)+'</div><div class="tr-chips">'+Object.keys(g.reasons||{}).map(function(k){ return '<span>'+esc((R.reasons&&R.reasons[k])||k)+' × '+g.reasons[k]+'</span>'; }).join('')+'</div>'
+    +((g.notes||[]).length?'<div class="tr-m">'+g.notes.map(esc).join('<br>')+'</div>':'')+'<div class="tr-m">From: '+esc((g.who||[]).join(', '))+(g.n>(g.who||[]).length?' and others':'')+' · '+esc(new Date(g.last).toLocaleDateString())+'</div>'
+    +'<div class="p-acts"><button type="button" class="p-btn p-light" data-pp="repdone" data-s="'+esc(g.skill)+'" data-i="'+esc(g.item)+'"'+(T.busy?' disabled':'')+'>✓ Fixed / checked</button><a class="p-link" href="/?cp=1&amp;skill='+encodeURIComponent(g.skill)+'" target="_blank" rel="noopener">See the lesson</a></div></div>'; }).join(''):'<p class="p-small2">No open reports. 🎉</p>')+'</div>';
+  h+='<div class="tr-card"><h3>🧩 Questions most boys miss</h3><p class="tr-m">Missed 35% of the time or more, by at least 3 boys (8+ answers). A question most boys miss is often a confusing question, not a hard skill.</p>'
+   +((R.hard||[]).length?'<div class="tr-wrap"><table class="tr-tab"><thead><tr><th>Missed</th><th>Question</th></tr></thead><tbody>'+R.hard.map(function(x){ return '<tr><td><b>'+Math.round(x.rate*100)+'%</b><small>'+x.miss+' of '+x.n+'<br>'+x.boys+' boys</small></td><td>'+esc(x.item||'(no text)')+'<small>'+where(x.skill,'')+'</small></td></tr>'; }).join('')+'</tbody></table></div>':'<p class="p-small2">Not enough answers yet.</p>')+'</div>';
+  return wrap(path,title,lead,h); }
+
+ /* ---------- Stars and certificates; Monthly prizes ---------- */
+ function realBoys(){ return (me().boys||[]).filter(function(b){ return !b.test; }); }
+ function goal(){ var B=realBoys(), tot=B.reduce(function(a,b){ return a+(b.mm||0); },0), g=Math.max(50,Math.ceil(B.length*8/10)*10); return {tot:tot,goal:g,pct:Math.min(100,Math.round(tot/g*100))}; }
+ function goalHTML(){ var G=goal(); return '<div class="tr-goal"><b>🏫 School goal for '+esc(MONTH())+': '+G.goal+' skills mastered</b><div class="tr-gbar"><i style="width:'+G.pct+'%"></i></div><span>'+G.tot+' of '+G.goal+' so far'+(G.pct>=100?' 🎉 Goal reached!':'')+'</span></div>'; }
+ function starsHTML(){ var path='Teachers › Encourage', title='Stars and certificates', lead='Most improved counts skills mastered since the 1st: every boy can win it, because it counts growth, not how far ahead he is.';
+  var B=realBoys(); if(!me().boys) return wrap(path,title,lead,'<div class="p-empty">Loading…</div>');
+  var top=B.slice().sort(function(a,b){ return (b.mm||0)-(a.mm||0); }).filter(function(b){ return b.mm>0; }).slice(0,10);
+  var h=goalHTML()+'<div class="tr-card"><h3>🌟 Most improved this month</h3>'+(top.length?'<ol class="tr-top">'+top.map(function(b){ return '<li>'+boyB(b.id,b.name)+' · '+b.mm+' skill'+(b.mm===1?'':'s')+' this month <button type="button" class="p-btn p-light" data-pp="cert" data-id="'+esc(b.id)+'">🏅 Print certificate</button></li>'; }).join('')+'</ol>':'<p class="p-small2">No skills mastered yet this month.</p>')+'</div>'
+   +'<div class="tr-card"><h3>🏅 A certificate for any boy</h3><p class="tr-m">It lists his skills mastered this month.</p><div class="p-pills">'+B.map(function(b){ return '<button type="button" class="p-pill" data-pp="cert" data-id="'+esc(b.id)+'">'+esc(b.name)+' <small>'+(b.mm||0)+'</small></button>'; }).join('')+'</div></div>';
+  return wrap(path,title,lead,h); }
+ function prizesHTML(){ var path='Administration › Store and canteen', title='Monthly prizes', lead='The month’s most improved boys, and every boy who mastered a skill when the school goal is reached. The server sets the prizes; each pays only once. Award a month after it ends (for example, on the 1st).';
+  if(!me().head) return wrap(path,title,lead,'<div class="p-note">Only the Head of School can award the prizes.</div>');
+  var now=new Date(), ym=function(d){ return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2); }, prev=ym(new Date(now.getFullYear(),now.getMonth()-1,1)), R=T.prize;
+  var h=goalHTML()+'<div class="tr-card"><h3>💰 Award the prizes for '+esc(prev)+'</h3>'
+   +(T.sure?'<p class="tr-m">Award the prizes for '+esc(prev)+'? Each prize pays only once.</p><div class="p-acts"><button type="button" class="p-btn" data-pp="prizego" data-ym="'+esc(prev)+'"'+(T.busy?' disabled':'')+'>Yes, award them</button><button type="button" class="p-btn p-light" data-pp="prizex">Not now</button></div>'
+    :'<div class="p-acts"><button type="button" class="p-btn" data-pp="prize">🏆 Award prizes for '+esc(prev)+'</button></div>')
+   +(R?'<p style="margin:10px 0 0">'+esc(R.ym)+': '+R.total+' of '+R.goal+' skills'+(R.reached?' (goal reached)':'')+'. '+((R.paid||[]).length?'Paid: '+esc(R.paid.join('; ')):'Nothing new to pay.')+'</p>':'')+'</div>';
+  return wrap(path,title,lead,h); }
+ function printCert(id){ var b=realBoys().filter(function(x){ return x.id===id; })[0]; if(!b) return; var w=window.open('','_blank'); if(!w){ toast('Allow pop-ups to print.'); return; }
+  var subs=(me().subjects||[]).filter(function(s){ return b.cells&&b.cells[s[0]]&&b.cells[s[0]].level; }).map(function(s){ return esc(s[1])+': '+grade(b.cells[s[0]].level); }).join(' · ');
+  w.document.write('<!doctype html><meta charset="utf-8"><title>Certificate</title><style>body{font-family:Georgia,serif;margin:0;display:grid;place-items:center;min-height:100vh;background:#fff}.c{width:900px;max-width:94vw;border:14px double #b8860b;padding:50px;text-align:center}h1{font-size:46px;margin:0;color:#14284b}h2{font-size:38px;margin:24px 0 8px}p{font-size:20px;color:#333}.s{margin-top:40px;display:flex;justify-content:space-around;font-size:16px}.s div{border-top:1px solid #333;padding-top:6px;width:240px}@media print{button{display:none}}</style><div class="c"><div style="font-size:60px">🏅</div><h1>Certificate of Achievement</h1><p>Tashbar of Baltimore proudly presents this to</p><h2>'+esc(b.name)+'</h2><p>for mastering <b>'+(b.mm||0)+' new skill'+(b.mm===1?'':'s')+'</b> in '+esc(MONTH())+'.</p><p style="font-size:16px">'+subs+'</p><div class="s"><div>Rebbe</div><div>Head of School</div></div><button onclick="print()" style="margin-top:30px;font-size:18px;padding:10px 20px">Print</button></div>');
+  w.document.close(); }
+
+ function click(d){
+  if(d.pp==='slipopen'){ if(T.open===d.id){ T.open=''; K.render(); return; } T.open=d.id; K.render(); if(!T.boy[d.id]) call('sgBoyReview',tok(),d.id).then(function(r){ T.boy[d.id]=r||{}; draw('slip'); }).catch(function(e){ T.boy[d.id]={err:msg(e)}; draw('slip'); }); return; }
+  if(d.pp==='repdone'){ T.busy=true; K.render(); call('sgReportDone',tok(),d.s,d.i).then(function(r){ T.busy=false; T.rep=r||T.rep; toast('Marked as fixed.'); K.render(); }).catch(function(e){ T.busy=false; toast(msg(e)); K.render(); }); return; }
+  if(d.pp==='cert'){ printCert(d.id); return; }
+  if(d.pp==='prize'){ T.sure=1; K.render(); return; }
+  if(d.pp==='prizex'){ T.sure=0; K.render(); return; }
+  if(d.pp==='prizego'){ T.busy=true; K.render(); call('sgAwardPrizes',tok(),d.ym).then(function(r){ T.busy=false; T.sure=0; T.prize=r; toast((r.paid||[]).length?'Paid '+r.paid.length+' prize'+(r.paid.length===1?'':'s')+'.':'Nothing new to pay.'); K.render(); }).catch(function(e){ T.busy=false; T.sure=0; toast(msg(e)); K.render(); }); return; } }
+ TL_PORTAL.add('slip',{ load:function(){ T.open=''; loadSlip(); }, html:slipHTML, click:click });
+ TL_PORTAL.add('stuck',{ load:loadStuck, html:stuckHTML, click:click });
+ TL_PORTAL.add('probrep',{ load:loadRep, html:repHTML, click:click });
+ TL_PORTAL.add('stars',{ load:function(){ T.err=''; K.render(); }, html:starsHTML, click:click });
+ TL_PORTAL.add('prizes',{ load:function(){ T.err=''; T.sure=0; K.render(); }, html:prizesHTML, click:click });
+})();
+</script>

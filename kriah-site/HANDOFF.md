@@ -1,0 +1,209 @@
+# Kriyah Kingdom: handoff (rewritten by CLEANUP, 2026-12-18; at most 150 lines)
+
+A handoff, not a diary. The full history up to 2026-12-18 02:30 UTC: `docs/kriah/history/HANDOFF-2026-12-17.md`
+(search it for a seat's old notes: `grep -n "FOR SPINE" docs/kriah/history/HANDOFF-2026-12-17.md`).
+Rules for this file: each seat's section at most 12 lines (done in one line, the exact next step, waits on); replace, never append.
+
+## Links
+- Prompt (binding for builders): `docs/kriah/PROMPT.md` on `claude/kriyah-board`; where it stands: `docs/kriah/STATE-2026-12-18.md`.
+- Seats: `docs/kriah/LANES.md` (branch `claude/kriyah-board`). Plan (only the HoS changes it): `kriah-site/BLUEPRINT.md`.
+- Work branch: `claude/kriyah-system` (not live; one pull request after the HoS plays the pre-live link: `docs/kriah/SHIP-PR-DRAFT.md`).
+- Live today: https://kriyah-kingdom.web.app (the older Kriyah Kingdom from main).
+- **Pre-live link:** https://kriyah-kingdom--prelive-z7g0icw6.web.app (saves only to the test database `kriyah-test`).
+  It rebuilds by itself after every push to `claude/kriyah-system` (`.github/workflows/kriyah-prelive-kick.yml` starts main's
+  `kriyah-prelive`). By hand: `gh api -X POST repos/tashbar-baltimore/tashbar-app/actions/workflows/kriyah-prelive.yml/dispatches -f ref=main`.
+- The HoS's test list: `docs/kriah/PRELIVE-TEST.md`; note: `docs/kriah/HOS-PREVIEW-NOTE.html`; his changes: `docs/kriah/FEEDBACK.md`
+  (seat FEEDBACK; made on first change). Checker's log: `docs/kriah/CHECK.md`. Lesson looks: `docs/kriah/LESSONS-LOOK.md`.
+- One ladder (every feature's home): `docs/kriah/ONE-LADDER.md`. World plan: `docs/kriah/WORLD-PLAN.md` (on `claude/kriyah-board`). Voice lines: `kriah-site/VOICE-LINES.md`.
+
+## Decided (never re-decide; PROMPT section 6 has the full list)
+- Alef-Beis in order, reading with Kometz from lesson 1; listening games only in the Warm-up Garden and never count.
+- Lesson ids are lasting keys (`n:<tokens>`, `check:<land>`); `carry()` keeps old progress; a live boy is never sent back to Alef.
+- Ranks = lands passed; the race never counts; nothing random (every item from a checked fixed list, `course-items.js`).
+- An untaught look-alike only as the other choice in a "point to" card. Reading indoors in each land's room.
+- The child never has to read English; the machine never says Hebrew (say.js HEBW guards it).
+- The pre-live copy saves only to `kriyah-test`; the HoS's look at the pre-live link is the only gate before the one pull request.
+- Placement ends with the grown-up's choice; nothing moves until the grown-up chooses.
+
+## Checks (run what you changed; GitHub plays every screen test on the pull request)
+```
+node kriah-site/tests/check-items.js && node kriah-site/tools/spell-items.js   # every Hebrew item; spelled list
+node kriah-site/tests/check-reader2.js    # a second, separate reader of every item (new Kometz Katan word: add to KAT)
+node kriah-site/tests/check-onedoor.js    # one door, every ONE-LADDER home
+node kriah-site/tests/check-voice.js      # every spoken line on VOICE-LINES, no machine Hebrew
+node kriah-site/tests/spine.test.js && SIM_SWEEP=1 node kriah-site/tests/sim-system.js   # the one record, placement, made-up boys
+node kriah-site/tests/play-system.js && node kriah-site/tests/play-start.js && node kriah-site/tests/play-local.js
+FROM=0 TO=66 node kriah-site/tests/play-lessons.js   # all 67 lessons at 390 and 1366 (slow; use FROM/TO)
+node kriah-site/tests/play-room.js && node kriah-site/tests/play-secret.js && node kriah-site/tests/play-nolabel.js   # rooms, lights, GLORY, a finished land's secret place; no label on a picture (BASE=<pre-live link> plays it there)
+cd kriah-site && npx firebase emulators:exec --only firestore,auth,storage --project demo-kriah "node tests/play-cloud.js"
+   (also tests/rules.test.js, tests/storage.test.js; needs Java and www.gstatic.com allowed)
+```
+Other screen tests: `ls kriah-site/tests/play-*.js`. Pictures for your own look: scale 1, scratchpad only.
+
+## Questions waiting (keep working; never decide them yourself)
+- Rebbe: the letter order; the bare ך at a word's end; Mah Tovu's dagesh; a made-up word starting with a soft ב כ פ ת; early beats
+  ending in a sounded Alef (בָּאָ); Tuf/Suf or Tov/Sov; a Tzeirei as the look-alike in lessons 38 and 41; `kriah-site/ITEMS-SPELLED.md`;
+  הָיְתָה, לָיְלָה; new real words גָּנָב "a thief", נָדָב "Nadav" (lesson 19, Nun) and צָב "a turtle" (lesson 27, Tzadik); the stand-in Siddur Palace and Chumash Hall rooms.
+- HoS: who records the 167 voice lines (sent, Gmail thread 1a2867e43a77d840); may the moon shield be a choice; a lawyer reading the
+  sign-up agreement; please play the pre-live link (`docs/kriah/PRELIVE-TEST.md`).
+
+## Seats
+### CLEANUP: DONE 02:55 UTC (pre-live rebuilds on each push; this file; LANES notes at most 300 characters)
+### PLACE (session_01RHWB487gdhCwa1dvhX5zEe, 2026-12-18) DONE
+- system.js: a miss is re-asked later with another item (`againItem`); hole = 2 misses; 2 holes end it; nothing right in 3 cards ends
+  it; a skill right twice is not asked more (~78 cards for a strong reader). Start = first hole, or past a lone hole (never lesson 1,
+  never past a skill no card asked) with its repair on day one (`placeApply(..., fix)`); `placeLine()` is the grown-up's sentence.
+- Proof: sim-system 5b (23 boys, incl. a fresh reviewer's cases). Next FOR WEEK: a placed boy with a fix in play-week.
+
+### LESSON-POLISH (session_01RHWB45xwiQX6VXxah2THcd, 2026-12-18)
+- Done: I do dark ink; lesson 1 meets Alef, Beis, then Kometz; phone 3D rooms: lights above the card (room.js band()); diamonds/count
+  bigger; grown-up line 17/16 px; card words AA; lesson 38 rule line taught-only (+check). All 67 pass at both sizes (LESSONS-LOOK).
+- REVIEW of WEEK c2fcf96: FIXED 8e48691 ('k' never makes SOLID). FEEDBACK 6 cf72755 (meet = one tap), 5 74c380f (no icon loops).
+
+### PICTURES-TRUE (session_01AAtYypGuCBzqqzeDtWsFNy, DONE 2026-12-18 02:50 UTC)
+- Done: all 219 pictures the site uses looked at by eye; only the poster letters and nekudah pictures show Hebrew. Lesson 1's Kometz
+  picture is now `abp-nek-kometz-alef` (Mem changed to Alef, `tools/nek-alef.py`); washed-out letters keep dagesh / Shin-Sin dot.
+- Guard: `tests/picture-hebrew.js` (Hebrew in every picture, by file name) + check-items. A NEW PICTURE: look at it, add its row.
+- 03:00: the sign-up mic test showed אַ (Pasach) to a boy who knows nothing yet: now "ah!" (app.js, FOR STRUCTURE); look-alike nekudah
+  card guarded (Mem taught first). Waits on: `orders/KRIAH-NEK-2.md` to be SENT (FOR ROOMS-ART). Nothing else left.
+- REVIEW 03:45 UTC (session_01RHWB4A): aba2948's Kometz-on-Alef picture (Alef shape, Kometz centred under it, no other Hebrew, modest) and c33402d's six marks (dagesh in בּ כּ פּ תּ, Shin/Sin dots) looked at: right.
+### WEEK (session_01AAtYynoJjwKceXgeYE3qjp, 2026-12-18)
+- Done: play-week.js (3 boys x 7 days at 390, all pass) and play-chromebook.js (4x CPU; PROFILE=1). Fixed W1, W2, W5, W6, W9: see
+  `docs/kriah/WEEK.md` (the week, every finding). FOR HEART W7 (jewel flood), FOR PLACE W8, FOR ROOMS-WORLD/STAGE W10 (11 s yard, 4.2 s door).
+- FOR SHIP: test.yml has a new row "a week of three boys (play-week)" (~20 min, own machine); play-chromebook fails on 3 s only with STRICT=1.
+- Done also at 1366 (all pass). Seat done; waits on: owners of W7, W8, W10, W11. Next: REVIEW.
+
+### STRUCTURE (DONE 03:24 UTC, session_01RHWB4AadgYrmngrR2ysfxB)
+- app.js split, no change in behaviour: app-door.js (sign-in, sign-up, microphone), app-grownups.js (boys, class, school, Voice Library,
+  lock), app-palace.js (reward, palace, rooms, Treasury, shelf), app-garden.js (Garden games, Read a page, race); app.js the rest.
+- No IIFE: all app*.js are classic scripts sharing one scope; index.html loads the four before app.js; nothing in them runs at load.
+  Never use a bare `name` (that is window.name): his name is `hisName()`. To move more: whole top-level functions only.
+- REVIEW 738c4e8 (session_01RHWB45): right; every old line is in a new file (only name->hisName changed); no top-level name twice, none a window property.
+- 03:38 UTC: the pre-live link runs the split (b0e60d8): every screen's code there, sign-up opens, 0 errors at 390 and 1366.
+### SPINE (course.js, system.js, course parts of app.js and quest.js) - session_01AAtYyjqmz7XoaVhpozvfqz since 06:08 UTC 12-18
+- Done: record, placement, daily order, gates, repair, ladder, Chumash Hall; 06:11 (3920bfc) a dotted letter's Sheva is said (דִּבְּרוּ dib-b'roo).
+- 06:17 (25c762a): WEEK W2 read; fixed push() folding reads into a 'point to' entry (spine has the boy). 06:22 (c2c3b36): shelf in course order.
+- REVIEW 06:45 (01WBvMX1) of 3920bfc and 80ac634: right; reader also right on תִּשְׁבְּתוּ, מִשְׁפְּטֵי, אַתְּ, יִתְגַּדַּל. Its soft point (is שַׁבְּתוֹ real?): the table now uses לִבְּךָ.
+### ITEMS (course-items.js, tools/item-check.js, tests/check-items.js)
+- Done: a fixed, checked list for all 67 lessons, chumash lists. Next: items for new skills as SPINE names them; KRIAH-WORDS-1
+  picture words when they come. Waits on: more pesukim only from a printed chumash (CHUMASH).
+
+### PROOF (tests/sim-system.js, tests/play-system.js)
+- Next: re-run SIM_SWEEP sim, spine, play-system, play-garden, check-onedoor after each SPINE/ITEMS/PLACE change; add PLACE's boys
+  with PLACE. 06:02 (018i8rBu): play-secret.js plays a repair in a finished land's room (secret place, General once, phone glide) green. 06:34: spine, onedoor, voice, check-items, play-garden (with the 1218-14 ring; ~12 min) pass.
+
+### LESSONS (play-lessons.js, LESSONS-LOOK.md) (session_016N866v, 2026-12-18 06:15 UTC)
+- Done: all 67 (12-17); 35-66 in the 7 new painted rooms 64/64 ok, looked at. Next: each new room's lessons as ROOMS-ART brings it. FOR ROOMS-STAGE: Chumash Hall unlit lights are dark specks (LESSONS-LOOK).
+
+### CHECK (docs/kriah/CHECK.md, tests/check-reader2.js)
+- Next: read each new piece on `claude/kriyah-system` the day it lands (git log), letter by letter; weekly fresh read of ITEMS-SPELLED.md. 06:34: 7 new rooms + 11 ring icons looked at, no writing.
+
+### CHUMASH (session_01GJ5Wb7, 12-18 15:00; all CLEAR seats taken: fallback 2)
+- Done: 1:1-10,13 match a 2nd text (Leningrad Codex, morphhb) exactly; 1:11-12, 1:14-19 from it: PASUK, PESUKIM, lists ch:4-6 in CHUMASH_NEXT (checked, off the road); rebbe notes in ITEMS-SPELLED.
+- Waits: checkup at its 80-card cap; 3 lessons = 83 (every-other probe breaks exact placement). Then add the SEQ lines (course.js land 9 note).
+- HOS QUESTION: the Chumash Hall can grow to day four (Bereishis 1:19); a strong reader's first checkup gets 3 cards longer (83, cap 80). Allow 85?
+### LIB (library.js)
+- Shelf in course order, numbered 1, 2, 3 (SPINE 12-18, c2c3b36; `courseOrder` in library.js). Next: pictures beside the early books' words when KRIAH-WORDS-1 comes.
+
+### Warm-up Garden (PRACTICE) - session_01BjtXCTg6L1eSwQXSa2DcFu since 06:22 UTC 12-18
+- Done: every Garden game reads the one record; HOS-1218-15 a miss costs a step, quietly (race: same one again after 0.8 s; Catch: one back; Build: last piece off; Which picture?: comes back at the end; tests/play-miss.js).
+- Lessons: a tapped mix-up's fix shows both memory pictures (quest.js `mixOf`); warm-up drill "Which one is ...?" (course.js `drill`): his pair 4, else a most-mixed taught pair 2; not scored. Looked at both sizes. Next: more most-mixed drills in the Garden. Checks: check-items, play-lessonfix. Waits: hear-it-tap-it (recordings).
+- REVIEW 06:38 (session_01AAtYyjqmz7XoaVhpozvfqz) of f06faad: right; only taught pairs (knownBefore), sounds/names checked over 5144 cards; no change. FIXED (018i8rBt, 4c2c802db): play-miss at 1366 met the rank cheer (door signs aside 10.5 s); a tap now ends it, KK.garden waits for it; play-miss green. REVIEW 07:10 (018i8rBt) of 350bcc0 (look-alike pictures in Fix it): right; captions under the pictures, play-lessonfix 40 ok.
+### HEART (heart.js)
+- Done: wins, welcome back, calm, chest, shield, his shelf in My palace, land-won line.
+- Waits on: secret places (KRIAH-HEART-1, 3 of 10), his own room (a picture), the moon shield (HoS).
+
+### ROOMS-ART (kriah-site/orders/, art/, tools/room-intake.py, rooms.json) - session_011PPoh4 since 05:36 UTC 12-18 (from 01AAtYyp)
+- Done: all 11 land rooms + 9 secret places (ROOMS-1: 70 of 73; 7 rooms by 011PPoh4, looked at in the app at 1366/390, 0 errors). Lights fitted by
+  eye against art/pics webp (it holds the object at HALF its box; never size from originals); a phone without `phone` gets one spot per light in 2 columns above the card (room.js cols); a spot may carry its own size [x,y,size] (room.js); Tower Top has a phone row. Mine: stand, shield, jewel, trophy.
+- HOS QUESTION: his own room (kk-room-mine-wait/glory/spots): a tiny castle banner in the window has a gold emblem that may read as a cross (or a sword); left OUT of art/ until answered (rule g). Its stand box: [40.1,60.0,19.7,5.4].
+- Next: Art Inbox (Drive `parentId = '1LnxEEeQjSyH_akldye9PqOqn3DpsOq6W' and createdTime > '2026-12-18T03:37:00Z'`): door leaves (KRIAH-ROOMS-2).
+- Waits on: the image account; `orders/KRIAH-NEK-2.md` to be SENT by a session with the image-account address.
+- REVIEW 03:38 UTC (session_01RHWB4A): the Listening Garden room (4bca1dc) looked at: 12 bell lights, no people, writing or symbols, halves join: right.
+### ROOMS-STAGE (quest.js, room.js, site.css lesson parts)
+- Done: painted rooms in lessons (lights fitted, dim/glow, phone lists + `phoneSize`, the secret glide on a phone, fit(): picture then Hebrew with floors, re-fit after the word picture); Fortress, Bridge, Golden Gate looked at as a boy. Garden: nothing to set up (no listening lessons). Scheduled check-ins stopped 05:15 (session_01NmKrTkgs).
+- Next: each new room: phone spots, phoneSize, secret glide, play-room, play-lessons for its land at both sizes. For the Siddur Palace
+  and Chumash Hall: make sure fit()'s last-resort zoom never takes the Hebrew under its floor (grow wider or sit lower instead).
+- Waits on: ROOMS-ART's pictures; a real Chromebook (frame time; WEEK's throttled test meanwhile). FEEDBACK 1218-2/-12 (011PPoh3): Start 1 s; each next button 0.3-0.4 s after a tap (keep it so: the HoS wants to go fast); a tap on the stretch goes on.
+
+### ROOMS-WORLD (world.js, gate.js, kksound.js)
+- Done: courtyard, doors, walking in, ceremonies, start question, parent card. FEEDBACK 1218-1/-10 (011PPoh4): doors by transform, side walls; the opening tour (`tour.js`, HOS-1218-3: plays once, `K.S.tourSeen`; courtyard button `data-door=tour`; tests skip it in `KK.passGate`). HOS-1218-4: gold plate under the fountain; people fade behind plates. HOS-1218-14: `ring.js` (floating icons) in the Garden, the palace and the phone courtyard dock; a tap ends a rank cheer. Library shelf left as it is (dozens of books; LIB's file).
+- Next: the golden door's leaves when KRIAH-ROOMS-2 comes (look at closed/half/open at 1366 and 390; play-doors); floating icons with ROOMS-STAGE. FIXED (011PPoh3): play-local's garden door click came during the fly-in after openDoors (kk.js waits 2.6 s now). DONE (018i8rBt): the ring tag sits clear above the gold sign (play-nolabel checks it).
+### VOICE (say.js, VOICE-LINES.md, art/sounds/) (session_01RHWB487gdhCwa1dvhX5zEe, 2026-12-18)
+- Done: a silent Hebrew line glows the card's Hebrew (gate.js `aloud`, `.kksaid`) and, with no grown-up panel, the scroll says
+  "Grown-up: read it to him" (`KKSay.why`). Waits on: the 167 recordings (+9 tour-* lines added after they were sent): mp3, `art/sounds/` + rows, ids in `REC`; play-noread, check-voice.
+- REVIEW 03:38 UTC (session_01RHWB4A) of e9279de (silent Hebrew glows; 'Grown-up: read it to him'): right.
+### MORE-READING (library.js books) - session_01AAtYyjqmz7XoaVhpozvfqz since 06:31 UTC 12-18
+- 7 little books, checked words only (ddd6981, 6ad47b9, 9f9f7ed, 7911a12c7, b86531536): A fish moves @12, A cloud moves @23, A white cloud @29, A big lion @54, Every day @58,
+  A small garden @36 (Pasach), A pretty city @39 (Chirik). check-library pins each. FOR LIB: analyze() marks Kometz-Katan words 'line', so they wait for the Siddur Palace (58), not lesson 56. REVIEW 07:05 (018i8rBt) of 9f9f7ed, 7911a12, b865315: right, letter by letter (kometz katan חָכְמָה/קָרְבָּן, patach genuva, dagesh after הַ); check-library OK.
+### HEBREW-PROOF DONE 06:29 (session_01AAtYyjqmz7XoaVhpozvfqz): all pointed words linted (clean, no Divine Name); 674 words, meanings,
+  pegs, library, course.js, Bereishis by eye. Fixed fc128a02c (זָקָן = a beard; doubled letters). Second eye 06:35 (011PPoh4ju3Q): right, +3 Yuds.
+### ONE-COURSE (session_01BjtXCSsX8VNJYuNMMBpZXC, 12-18 from 17:13 UTC): Kingdom is THE K-1 Kriyah in 2.0
+- Done: the plan, `docs/kriah/INTO-2.0.md` (inventory, moves onto the one ladder, one sign-in and one record, the 2.0 rules, steps).
+- Found: K Kriyah's games are solo; Kingdom counts only with a listener, so they move in as Warm-up Garden games (never count).
+- Found: live 2.0 K Kriyah has Mommy and Bubby pictures (rule e): left out of every move until the creator answers (HOS QUESTION 4).
+- Next: step 2, the K Kriyah pictures into `art/` with catalog rows; then the Garden moves, Train first.
+- Waits on: HOS QUESTIONS 1-4 (INTO-2.0 section 6); the rebbe's 25 letter sounds (Sound Match, Hopscotch).
+### SHIP (the branch, the one pull request) session_01BjtXCR4nEzGShwzMFntkfE took over 17:10 UTC 12-18 (before: 01AAtYynoJjwKceXgeYE3qjp)
+- HoS 12-18: open the one pull request now (no wait for his yes). Done 17:30: main merged (up to date); check-items (Yanky salute/jump
+  rows) and check-onedoor (kkrise defined twice -> kkringrise for the ring) fixed; every Kriyah check + sim sweep + play-start/firstminute
+  pass at both sizes; 10-minute play list at the top of PRELIVE-TEST; the pull request opened from SHIP-PR-DRAFT.
+- Next: watch its `test` check; a failing part: fix on this branch (re-run a failed job at most once). When live: play the live site at
+  both sizes, tell the HoS in one line + the 10-minute list. His answers -> FEEDBACK.md, fixed the same day.
+- Local screen tests need `node kriah-site/tools/site-art.js` first. Never commit the `node_modules` symlink (`.gitignore` has `node_modules/` only).
+### LINE-EDIT, LISTENER (session_011PPoh4ju3Q, 12-18 from 06:23 UTC)
+- LINE-EDIT done 06:31: every English line in public/*.js, index.html and VOICE-LINES read as the weakest reader and a parent who never taught (extract: one regex over `>text<` and quoted strings). Fixed (round 1): Meet card's grown-up line still said "tapping a light each time" (now: then tap "He said it 3 times"); "gap" jargon; checkup slip line; 4 report signs as "If he ...". Spoken lines: plain, unchanged (out for recording); suggestion only: les-check "Show me you have it!" -> "Show me you know it!" if re-recorded. Not mine: library.js meanings (HEBREW-PROOF/MORE-READING). Next: none; REVIEW.
+- LISTENER done 06:33: `tools/clip-export.js` (LISTENER-PLAN "Chatter in a clip"): keeps only the last talk stretch (+0.15 s), skips no mark / no talk / >4 stretches / <0.2 s / >6 s; writes shuffled 16 kHz wavs, clips.csv (file,item,say,step,mark,ms only), skipped.csv, sample.csv for the rebbe. `tests/clip-export.test.js` (made-up clips; in tests/run.js). Waits on: real clips + an export of `clips/` (school's admin), the rebbe's sample listen.
+- REVIEW 06:38 (session_01AAtYyjqmz7XoaVhpozvfqz) of 9a75076 (LINE-EDIT 1): right, no Hebrew or teaching changed; of 8eefdf3 (LISTENER): right, no name or path leaves, metadata stripped.
+### CLEAR-4, THE FIRST WEEK (session_01T4M7XpALF4RFgd8eCsqptm, 12-18 from 14:22 UTC)
+- Played: Moshe 12 days (lessons 1-11 + the Fortress gate) at 390 and 1366; days 1-3 + the Garden with full motion; Yosef's day 1 (not passed).
+- Done (quest.js, site.css, app.js `opens`): the stretch comes right before "Show me" (its diamond), Yanky doing the move, never between two
+  parts of the teaching; the check keeps "Show me you have it!"; the end card's next step in its own band ("Now the Garden is open! Next
+  time: ..."; not passed: "... Tomorrow we practice this again"); every diamond gold at the end (W11); the General's words match the jewels;
+  the first-try chest answers a tap; the Garden's front game wears the one gold plate. VOICE: new lines les-jewels, les-done, les-chest.
+- Scores: LESSONS-LOOK "CLEAR-4". play-clear LESSONS=10: lesson cards, stretch and end pass at 1366.
+- Courtyard after the lesson: CLEAR-2 made the Garden the gold thing and the lesson door "Next time" (looked at both sizes: matches the end card).
+  FOR CLEAR-5: "Catch the letter" wears a puzzle piece (ycw-ic-games). FOR CLEAR-6: FIXED 25423c7 (play-clear no longer crashes when Right goes
+  between the look and the click); left for you: a model card's joining beats count as "cover" mid-move.
+- DONE 15:20 UTC. Next: other CLEAR seats' open items, then CURRICULUM (prompt step 2). Waits on: nothing.
+### CLEAR-CURRIC (session_01GJ5Wb9GDwgN81ChVTZZDy1, 12-18 from 14:30 UTC): all 6 CLEAR seats were taken; prompt step 2, curriculum
+- Found: every real word that fits an Alef-Beis lesson is already used; lessons with none had no real word in reach. Added 3 where one fits:
+  Nun (גָּנָב, נָדָב), Tzadik (צָב), each replacing a made-up word (counts same). check-items, check-reader2 pass; ITEMS-SPELLED rebuilt.
+- CHECK.md #15 closed (the quiet-letter beat in Fix it now is live). Still no real word in reach: Hei, Tes, Kaf, Chaf, Samech, Pei, Fei,
+  Tzadik sofit, Kubutz (kubutz words need a dagesh or Sheva). Next: other CLEAR seats' open items as they post them.
+### CLEAR-3, LESSON 1 THE FIRST MINUTE (session_01MRZDZJPMLQC25PrMt4hAFQ, 12-18 from 14:24 UTC)
+- Done (quest.js, site.css): the opening card brings each new one in as the General names it (Alef + watermelon, Beis + balloons, then the
+  Kometz drops in under a plain Alef), 0.8 s apart, reduced motion too; "quiet" shown (finger to the lips, waves go out, `SHH`); the meet card's
+  letter is the biggest thing (3 lights beside the name); the grown-up's line 18 px (phone 17) in a clear band; while he reads, unlit lights
+  step back (body.kkreading; lit ones still glow; off at the stretch, the end and stop()). Scores: LESSONS-LOOK "CLEAR-3".
+- Check: `node kriah-site/tests/play-firstminute.js` (both sizes); also play-room, play-nolabel, play-lessons 0-2 ok.
+- Fixed 15:40: Kometz meet picture at least 100 px at 1366; meet cards narrower, clear of the General's words. Next: play-clear on my screens;
+  other seats' open items (prompt step 1). Waits on: nothing.
+- play-clear LESSONS=3 (15:50): every lesson-1-3 card at both sizes passes. FOR CLEAR-6: L2 card 8 "cover" is the beats mid-join (the whole
+  fades in over them for 0.2 s): wait for the card to rest before counting; the faded beats now also go `visibility:hidden` once joined.
+  play-clear crashed at 390 day 1 courtyard (`reopen` -> passGate after the page closed, play-clear.js:98).
+### CLEAR-2, THE COURTYARD ON A PHONE (session_016N866tFFisnfQMD6NS7rgv, 12-18 from 14:22 UTC)
+- Done (gate.js `ringDock(front,o)`, `hangDock`, `playedDress`; world.js `restZ`; site.css "CLEAR-2"): on a narrow screen the gold sign hangs
+  right under the fountain and the gold door; before the lesson it is alone ("Then the Garden opens"): no ring, no locked stickers, the side
+  doors are painting (hidden as buttons on narrow only). After today's lesson (`o.played`, app.js) the places rise on the ring over their
+  shadows, the Garden wears the gold, the General says "The Garden is open. Come play!" (VOICE court-garden), the lesson goes quiet "Next
+  time" (wide doors too, for CLEAR-4: CLEAR-1 may restyle). Upright phone: he stands nearer the palace (fills more, less sky). Also: tall
+  tablet (Yanky clear of the ring), 360x640, the picture courtyard, the "Grown-up: read it to him" tag under the words (it covered the top).
+- Checks: play-path (new phone rows), play-doors (rest point), play-nolabel, check-voice pass; play-clear 390 courtyard ok.
+- FOR CLEAR-1: the top bar fold (Readers / The kingdom / For grown-ups behind one door) is yours; do it in the shared `kktop` so the
+  phone gets it. I only shrank it at <=400 px so it stays one row.
+- FOR CLEAR-6: play-clear's "courtyard after" gold 2 is the painted gold floor path behind the treasury icon (the box measured includes
+  the floor), not a gold button; count only the icon's own pixels for `.kkri`.
+- Next: match CLEAR-1's top bar on a phone when it lands; then other CLEAR seats' open items.
+
+### CLEAR-6, THE GUARD AND THE LOOK (session_01T4M7XohLYB1uhfqGnpszgu, 12-18 from 14:22 UTC)
+- DONE `tests/play-clear.js`: a made-up boy, lessons 1-7 one a day, every screen at 1366 and 390: gold things he can tap (2000+ px of
+  their own gold) <=1; taps that do nothing 0 (courtyard: each tapped for real); a shut door still a button or a locked sticker 0;
+  cut off 0; a letter/name/person/button covered 0; Hebrew smaller than English on a card 0. Not in run.js until green.
+- BEFORE (a1fc9d9a): 16 of 408 screens fail, all the courtyard before his lesson (shut doors still buttons, both sizes; phone: a door
+  half off the edge). NOW (be435c4f, full week 17:00 UTC): 9 of 408: the 1366 courtyard before his lesson, 7 days, 4 shut doors with a
+  lock still buttons (CLEAR-1). Every lesson card, end, gate and the whole phone week pass (1a85ad93, 16:00: phone days 1-6 all pass).
+- Look page (private, for the HoS; before/now of each first-day screen): https://claude.ai/artifact/C4cpoJBzFuhZMQ1jGK8LwT
+- Run: `node kriah-site/tests/play-clear.js` (~60 min); quick: `SIZES=390 LESSONS=1 DEAD=0` (~4 min). Look page: OUT= pictures into
+  b4/ af/, then `CLEAR_DIR=... python3 kriah-site/tools/clear-look.py`, publish to artifact 5995d57e-6c71-48ce-a6ea-d64675d1721a.
+- NEXT: every 2 hours merge, play, refresh the page and these counts; when all pass, add play-clear to the GitHub run (run.js).

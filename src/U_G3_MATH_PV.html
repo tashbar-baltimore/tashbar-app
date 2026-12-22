@@ -1,0 +1,34 @@
+<script>
+/* U_G3_MATH_PV.html: Grade 3 rounding, MATH.PV.L04 (Round 2). Built by https://claude.ai/code/session_01L63diatMaJeesyk41oo2L2. Plan: docs/lesson-redesign/plans/G3-MATH.PV.md
+   ONE FILE PER UNIT (src/Units.js, HoS 2026-11-29): everything this unit adds lives here, and only this unit's builder edits it.
+   - L(id, lesson): this unit's new-shape lesson. It replaces any older version of the same id (this file loads after every other
+     lesson file and after Core Growth), so never edit OneBiteDataMath.html or another shared data file for a Round 2 lesson.
+   - HOW(id, {'exact check question text': 'steps'}): "How to do it" boxes for this unit's check questions. Use this instead of
+     editing packs/HowToDo.html (then no TL_PACKS sha256 line changes either).
+   Rules for the lesson itself: docs/lesson-redesign/DESIGN.md (Round 2 and 6b Screen layout). No double slash in this file. */
+window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
+(function (B, D) {
+  function L(id, f) { var b = B[id] = B[id] || {}; delete b.do; delete b.your; delete b.ready; for (var k in f) b[k] = f[k]; }
+  function HOW(id, q) { var d = D[id] = D[id] || {}; d.q = d.q || {}; for (var k in q) d.q[k] = q[k]; }
+
+  L('MATH.PV.L04.01', { style:'story', today:'Round to the nearest 10 or 100',
+  hook:{ kind:'notice', pic:'🥫', t:'Rabbi Toledano\'s class collects cans of food for Shabbos. They have 47.',
+    m:{type:'tiles', w:['40','41','42','43','44','45','46','47','48','49','50'], hi:[7]},
+    q:'Is 47 nearer to 40 or to 50?',
+    pay:'*50*! 47 is 3 from 50 and 7 from 40. About 50 cans.' },
+  learn:[
+    { t:'*Rounding* finds the nearer ten. Monday they have 72 cans.', m:{type:'tiles', w:['70','71','72','73','74','75','76','77','78','79','80'], hi:[2]},
+      act:{type:'cloze', t:'72 is nearer to ___.', o:['70','80'], a:'70', say:'Tap the nearer ten.', how:['Count from 72 back to 70.','Count from 72 up to 80.','Which is fewer steps?']} },
+    { t:'A 5 in the ones is *halfway*. 35 is 5 from 30 and 40.', m:{type:'tiles', w:['30','31','32','33','34','35','36','37','38','39','40'], hi:[5]} },
+    { t:'Ones digit 0 to 4? Round *down*. 5 to 9? Round up!', m:{type:'move', t:'Round down? Thumbs down. Round up? Thumbs up! Try 43, 48, 41, 46, 45.'} },
+    { who:{ q:'Round 25 to the nearest ten.', o:[['Gavriel','30'],['Meir','20']], a:0, why:'25 is right at *halfway*. Halfway rounds up: 30.' } },
+    { t:'For hundreds, look at the *tens* digit.',
+      act:{type:'sort', bins:['Rounds to 200','Rounds to 300'], cards:[['238',0],['262',1],['250',1],['211',0]], say:'Sort each number to its nearer hundred.', how:['Look at the tens digit.','Tens 0 to 4: round down to 200.','Tens 5 to 9: round up to 300.']} } ],
+  play:[
+    {type:'blocks', n:70, story:'Tuesday the class has 67 cans.', find:'About how many is that, to the nearest ten?', say:'Build 67 rounded to the nearest ten.', how:['Find the two tens around 67.','Which ten is nearer? Build that many tens.']},
+    {type:'findall', story:'Each class counts its cans.', grid:['347','352','345','356','341','354'], find:['347','352','345','354'], findSay:'number that rounds to 350', say:'Tap every number that rounds to 350.', how:['Find the two tens around each number.','Look at the ones digit: 5 or more rounds up.']},
+    {type:'write', q:'Round 396 to the nearest ten.', story:'The whole school has 396 cans.', keys:[{w:['400'], tip:'What does 396 round to? Count up from 390.'},{w:['6','six','more than 4','bigger','up','5 or more'], tip:'Tell why: look at the ones digit.'}], traps:[{w:['rounds to 390','round to 390','is 390'], tip:'6 in the ones rounds up, not down.'}], min:4, max:16, model:'396 rounds to 400 because 6 rounds up.', say:'Write the rounded number and why.', how:['Find the two tens around 396.','Look at the ones digit.','Write: 396 rounds to ... because ...']} ],
+  done:'You round to the nearest *ten* and *hundred*.' });
+
+})(window.ONE_BITE, window.TL_DO);
+</script>

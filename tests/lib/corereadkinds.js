@@ -38,7 +38,7 @@ module.exports = async function (pg) {
       Q('#crd [data-crd=exit]').click(); await until(() => !Q('#crd') && Q('#app [data-obk=open]:not([disabled])'));
       out.seen.early = (Q('#app .ob-soft') || {}).textContent || ''; out.seen.earlyOver = p.ob.kit.s.over;
       Q('#app [data-obk=open]').click(); await until(() => Q('#crd .crd-cover')); Q('#crd [data-crd=start]').click(); await sleep(60);
-      for (let i = 0; i < 6 && Q('#crd [data-crd=next]'); i++) { Q('#crd [data-crd=next]').click(); await sleep(60); }
+      for (let i = 0; i < 40 && Q('#crd [data-crd=next]'); i++) { Q('#crd [data-crd=next]').click(); await sleep(60); }
       if (!Q('#crd [data-crd=finish]')) throw new Error('read: no chapter-done screen');
       Q('#crd [data-crd=finish]').click(); await until(() => p.ob.kit.s.over);
       out.seen.readRes = Object.assign({}, p.results[p.ob.krec.length - 1] || {}); out.seen.readOk = p.ob.kit.s.ok;

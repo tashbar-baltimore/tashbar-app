@@ -1,0 +1,23 @@
+id: F.G2.10.3
+title: The Best Page
+grade: 2
+kind: chapter
+book: Shmuli's Story
+chapter: 3
+topic: Shmuli in Grade 2
+source: original
+pic: g2-story-cover.webp
+---
+[pic: g2-story-c3p1.webp]
+Shmuli wrote and wrote. He wrote until his pencil was a stub. Shaul helped him draw the pictures.
+===
+[pic: g2-story-c3p2.webp]
+On the last day, Rabbi Gold read the class book out loud. When he got to Shmuli's page, the boys began clapping and cheering.
+===
+[pic: g2-story-c3p3.webp]
+"What a wonderful year," said Rabbi Gold. "You wrote a whole book on one page!" Shmuli smiled a big, happy smile.
+===
+[pic: g2-story-c3p4.webp]
+That night, Eli asked, "Will I have a year like that?" Shmuli hugged him. "Even better," he said. "Next year, you are in Grade 2!"
+--- words
+stub: the short end that is left

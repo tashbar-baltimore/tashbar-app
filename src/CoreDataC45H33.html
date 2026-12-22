@@ -379,22 +379,27 @@
       ready:[{q:'A secondhand account comes from...', o:['someone who heard about it','someone who was there','a map'], a:'someone who heard about it'},
              {q:'In Chapter 9, what did the newspaper say the boys did?', o:['Wandered for miles','Stayed put','Swam home'], a:'Wandered for miles'}],
       bridge:'READ.LIT.L05.38', bridgeName:'Ridge Trail 9: Meanwhile, at Camp',
-      watch:{ q:'Two Tellings of the Deer', m:{type:'scene', e:'🦌', t:'Avrumi: "A deer came into the hollow. She was more scared than we were." Tzvi Hirsch: "A deer came crashing in. I was pretty scared."'}, steps:[
-        {t:'Both accounts agree on: a deer came into the hollow.'},
-        {t:'Only Avrumi tells that the deer was more scared.'},
-        {t:'Only Tzvi Hirsch tells that it came crashing in.'},
+      watch:{ q:'Two Tellings of the Deer', m:{type:'organizer', shape:'compare', title:'Chapter 4: the deer in the hollow', cols:['Only Avrumi','Both agree','Only Tzvi Hirsch'], rows:[''], cards:['"She was more scared than we were."','There was a deer.','"I don\'t know about that. I was pretty scared."']}, steps:[
+        {t:'Tzvi Hirsch says, "It was a deer." Avrumi calls her "she." Both tell of the deer, so it goes in the middle box: Both agree.'},
+        {t:'Only Avrumi says: "She was more scared than we were."'},
+        {t:'Only Tzvi Hirsch answers: "I don\'t know about that. I was pretty scared."'},
+        {t:'The book also says the deer ran off. That is the book talking, not a boy, so it stays out.'},
         {t:'Why they differ: each tells what he noticed and felt.'},
-        {t:'Also ask: who is each one writing to, and why?'}],
+        {t:'Also ask: who is each one telling, and why? That changes what he tells.'}],
         a:'Agree, then differ, then why.' },
       oops:{ q:'The two tellings differ. Does that mean one boy is lying?', wrong:'Yes, if they differ, one must be lying.', right:'No. Each tells what he noticed. Both can be true.', why:'Accounts often differ because each teller sees and feels different things.' },
       ways:['real book (the Reader)','compare two accounts','worked example','Mistake Detective','tap the reason','evidence in the text'],
       done:'You finished the whole book, and you can compare accounts! Tell your chavrusa: what would you have done on the mountain?',
-      board:{ one:'To compare two accounts: find what both agree on, find what only one tells, then ask why they differ.', activity:'Two-column chart: the class lists what the newspaper and Tzvi Hirsch agree on, and what only one tells, then circles the line that was wrong and why.', mistakes:['Thinking different accounts mean someone is lying','Believing the more exciting account','Comparing only what is the same and missing what differs'] },
+      board:{ one:'To compare two accounts: find what both agree on, find what only one tells, then ask why they differ.', activity:'Three-column chart: the class lists what only the newspaper tells, what both agree on, and what only Tzvi Hirsch tells, then circles the line that was wrong and why.', mistakes:['Thinking different accounts mean someone is lying','Believing the more exciting account','Comparing only what is the same and missing what differs'] },
       do:[
         {type:'read', text:'C45.B2.10', say:'Open the book. Read the last chapter.', how:TELL},
-        {type:'storymap', slots:['Both accounts agree','Only the newspaper says','Only Tzvi Hirsch says'], cards:['Two boys were lost and found','They wandered for miles','He ran after his cap without thinking'],
-          say:'Put each line in its box.', how:'Is it in both accounts, or in only one?',
-          why:{q:'Why does only Tzvi Hirsch know about the cap?', o:['He was there and did it himself','The newspaper hid it','It is not true'], a:'He was there and did it himself'}}],
+        {type:'organizer', shape:'compare', title:'Lost on the Ridge Trail: two accounts', cols:['Only the newspaper','Both agree','Only Tzvi Hirsch'], rows:[''],
+          cards:['They wandered for miles, looking for camp','They were out all night','They stayed in one spot'], extra:['Scout found the cap on a thornbush','Avrumi felt less scared'],
+          tell:{'Scout found the cap on a thornbush':'the ranger told that, not the newspaper or Tzvi Hirsch.', 'Avrumi felt less scared':'Avrumi told that, not the newspaper or Tzvi Hirsch.',
+            'They were out all night':'the newspaper says "all night". Tzvi Hirsch says "the whole night".', 'They wandered for miles, looking for camp':'Tzvi Hirsch says, "We didn\'t wander at all."',
+            'They stayed in one spot':'who said, "We stayed in one spot"? Does the newspaper say that?'},
+          say:'Fill in the chart. Who tells each card?', how:'Compare the newspaper with Tzvi Hirsch. Two cards were told only by someone else: leave them.',
+          why:{q:'Why did Tzvi Hirsch stand up and tell it again?', o:['He wanted to tell it right','He wanted a prize','He lost the newspaper'], a:'He wanted to tell it right'}}],
       your:[
         {type:'sort', mis:true, bins:['Fair way to compare','Mistake in comparing'], cards:[['Find what both accounts say',0],['Ask who was there',0],['They differ, so one must be lying',1],['The exciting one must be true',1]],
           say:'Mistake Detective: fair compare, or a mistake?', how:'Different does not mean lying. Ask who was there.',
@@ -588,6 +593,121 @@
           say:'Challenge! Why every account on the wall?', how:'Think of what Tzvi Hirsch wrote on his page.',
           why:{q:'What does that teach a reader?', o:['Listen to many accounts before deciding','Trust the longest account','Trust the newest account'], a:'Listen to many accounts before deciding'}}] }
   };
+
+  /* NEW LESSONS (HoS 2026-11-27, docs/lesson-redesign/DESIGN.md): THINK, LEARN, TRY IT, SHOW ME, DONE. Words in *stars* are key words.
+     Board row R4, batch 2. Each lesson reads its chapter in the Reader (a learn card), then builds the skill. Show me stays on its cold passage. */
+  function NL(id, f) { var b = BITE[id]; if (!b || !b.do || !b.your) return; f(b, b.do, b.your); delete b.do; delete b.your; delete b.ready; }
+
+  NL('READ.LIT.L06.37', function (b, D, Y) {
+    b.hook = { kind: 'secret', pic: '⚓', t: 'A pencil note in an old log: "S.G. 1971. This light saved my life."',
+      q: 'Who is S.G.?', o: ['A sailor', 'A fisherman', 'A cook'],
+      pay: 'A sailor: *Shimon Gold*! Now he tells his own story, with *I* and *my*.' };
+    var M = D[1]; delete M.why; M.say = 'What could he know down in the *engine room*?'; M.how = 'He was *below deck*. What could he see and hear there?';
+    b.learn = [
+      { t: 'Read Chapter 8. Who is *telling* the story now?', act: { type: 'read', text: 'C45.B5.08',
+        say: 'Open the book. Read Chapter 8.', how: 'Read every page. Listen for *I* and *my*.' } },
+      { t: '*I* and *my*: a *first-person narrator*.', act: { type: 'sort', bins: ['First person (I, my)', 'Third person (he, his)'],
+        cards: [['"I loved the engines."', 0], ['"My hands were shaking."', 0], ['Reb Shimon took off his glasses.', 1], ['He closed his sefer.', 1]],
+        say: 'Who is talking? Sort each line.', how: 'Look for *I* and *my*. Then the teller is in the story.' } },
+      { t: 'A narrator knows only what he *saw* or *heard*.', act: M },
+      { who: { q: '"My hands were *shaking*." What does that show?', o: [['Eli', 'The engine shook the room.'], ['Moshe', 'He was afraid.']], a: 1,
+        why: 'He never says *afraid*. His *hands* show it.' } }];
+    b.play = [Y[0], Y[1], Y[3], Y[4],
+      { type: 'evidence', q: 'New text! Which lines show he was nervous?', p: ['The test was on Tuesday morning.', 'I checked my answers five times.', 'Then I chewed my pencil until it broke.', 'Rebbe smiled and handed back the papers.'], a: [1, 2],
+        look: 'a feeling he never says', say: 'Tap the lines that show a *feeling* he never says.', how: 'He never says "nervous." What do his *actions* show?',
+        why: { q: 'Can he tell us why Rebbe smiled?', o: ['No, he can only tell what he saw', 'Yes, he knows everything', 'Yes, Rebbe told him'], a: 'No, he can only tell what he saw' } }];
+    b.done = '*S.G.* was Shimon Gold! He told it with *I*: his *feelings*, and only what he knew.'; });
+
+  NL('READ.LIT.L06.38', function (b, D, Y) {
+    b.hook = { kind: 'wouldyou', pic: '🎣', t: 'Same storm, two seats: the lighthouse window, or the drifting boat.',
+      q: 'Which seat would you pick to see the engine die?', o: ['The lighthouse window', 'The drifting boat'],
+      pay: 'The *boat*! Another *narrator* adds what only *he* could know.' };
+    var E = Y[0]; delete E.why; E.say = 'Tap the sentence only the *captain* could tell.'; E.how = 'Which one needs you to be *on the boat*?';
+    b.learn = [
+      { t: 'Read Chapter 9. The same night, from the *boat*.', act: { type: 'read', text: 'C45.B5.09',
+        say: 'Open the book. Read Chapter 9.', how: 'Read every page. Who tells it *this* time?' } },
+      { t: 'Each *narrator* tells what *he* was there to see.', act: E },
+      { t: 'The *events* stay the same. The *feelings* change.', act: { type: 'sort', bins: ['Same in both tellings', 'Only the captain tells it'],
+        cards: [['The green light went out.', 0], ['The anchor held.', 0], ['Cody cut his hand on the rail.', 1], ['He hid that he was scared.', 1]],
+        say: 'Same in both tellings, or only the captain?', how: 'Did the boys *see* it too? Then it is the *same event*.' } },
+      { who: { q: 'The boys never said the *engine* coughed. Was their telling wrong?', o: [['Avi', 'Yes, they left it out'], ['Dovi', 'No, they could not see it']], a: 1,
+        why: 'They were in the *lighthouse*. Only the captain was *there*.' } }];
+    b.play = [Y[1], Y[4],
+      { type: 'sort', mis: true, q: 'Read. SHMULI: "I heard a splash. Blue paint covered the hall floor." THE PAINTER: "The ladder wobbled, and the can tipped. My heart pounded."',
+        bins: ['Both tell it', 'Mistake: only the painter knew it'], cards: [['Paint spilled on the floor.', 0], ['There was a splash.', 0], ['The ladder wobbled.', 1], ['His heart pounded.', 1]],
+        say: 'Mistake Detective: a boy says both tell all of it.', how: 'The *events* are the same. Who was *there* to know the rest?',
+        why: { q: 'Why can\'t Shmuli tell about the painter\'s heart?', o: ['He could not see or feel it', 'He was not listening', 'Painters never get scared'], a: 'He could not see or feel it' } },
+      Y[3]];
+    b.done = 'Same night, new *narrator*: the captain adds what only *he* knew and *felt*.'; });
+
+  NL('READ.LIT.L06.39', function (b, D, Y) {
+    b.hook = { kind: 'puzzle', pic: '📰', t: 'The log says the lamp came on at 9:15. The captain says 9:30.',
+      q: 'Can they both be right?', o: ['No, one is lying', 'Yes, somehow', 'Only the log counts'],
+      pay: 'Yes! *Each one tells what he saw*, from where he was. Compare the *accounts*.' };
+    var M = D[1]; delete M.why; M.say = 'Was the writer *there*? Sort each account.'; M.how = 'Was he *there* that night? Then it is *firsthand*.';
+    var A = Y[0]; delete A.mis; delete A.why; A.bins = ['All four agree', 'They differ']; A.say = 'Check each *fact* in all four accounts.'; A.how = 'Find the fact in *every* account, not just one.';
+    b.learn = [
+      { t: 'Read Chapter 10. Watch the boys *compare* four accounts.', act: { type: 'read', text: 'C45.B5.10',
+        say: 'Open the book. Read Chapter 10.', how: 'Read every page. Watch Avrumi\'s *chart* grow.' } },
+      { t: '*Firsthand*: he was there. *Secondhand*: he heard later.', act: M },
+      { t: 'Put accounts *side by side*. Check each *fact*.', act: A },
+      { who: { q: 'The newspaper never mentions the boys. Is it *wrong*?', o: [['Shloimy', 'Yes, it is wrong'], ['Ari', 'Not wrong, it leaves things out']], a: 1,
+        why: 'Leaving out is not *wrong*. It is *not the whole story*.' } }];
+    b.play = [
+      { type: 'sort', mis: true, bins: ['Labeled right', 'Mistake'], cards: [['Captain\'s story: firsthand', 0], ['Coast Guard spokesman\'s words, retold in the paper: secondhand', 0], ['Captain\'s story: secondhand', 1], ['Reporter\'s article: firsthand', 1]],
+        say: 'Mistake Detective: is each account labeled right?', how: 'Was the writer *there*? Firsthand. Heard it later? *Secondhand*.',
+        why: { q: 'Why is the captain\'s story firsthand?', o: ['He was on the boat that night', 'He told it out loud', 'He is a captain'], a: 'He was on the boat that night' } },
+      Y[2], Y[1], Y[3],
+      { type: 'listen', q: 'New accounts! Where do they differ?', hear: 'Account A: The bus came at 8:05. It was the yellow bus, and it was raining. Account B: The yellow bus came at 8:20, in the rain. Where do they differ?',
+        o: ['the clock time', 'the color of the bus', 'the weather'], a: 'the clock time',
+        say: 'New accounts! Where do they *differ*?', how: 'Check each *fact* in both accounts.',
+        why: { q: 'How did you find it?', o: ['I checked each fact in both', 'I picked the first fact', 'I guessed'], a: 'I checked each fact in both' } }];
+    b.done = '*9:15* and *9:30* can both be true. Compare: *agree*, *differ*, and who was *there*.'; });
+
+  NL('READ.LIT.L06.40', function (b, D, Y) {
+    b.hook = { kind: 'fact', pic: '🔥', t: 'The Great Fire burned over fifteen hundred buildings. The keeper wrote twelve words.',
+      q: 'Why did he write so few words?', o: ['He was lazy', 'He could see only a glow', 'He did not care'],
+      pay: 'He was *five miles away*! *Where he stood* shaped his whole account.' };
+    var M = D[1]; delete M.why; delete M.mis; M.bins = ['Could see it', 'Could not see it']; M.say = 'Could the keeper see it from the *lighthouse*?'; M.how = 'He was *five miles* out in the water.';
+    Y[4].o = ['They were not there; they wrote what people told them', 'They wanted to hurt the city', 'They saw every street']; Y[4].a = Y[4].o[0];
+    Y[4].why = { q: 'Which of the four questions does this answer?', o: ['Where he stood', 'Why he wrote it', 'Who wrote it'], a: 'Where he stood' };
+    Y[2].why.o = Y[2].why.o.map(function (x) { return x === 'It is about 1933' ? 'He wrote it the next week' : x; });
+    var Q = Y[0]; Q.say = 'Match each *question* to its example.'; Q.how = 'Which *question* does each example answer?';
+    b.learn = [
+      { t: 'Read Chapter 11. An old log meets the *Great Fire*.', act: { type: 'read', text: 'C45.B5.11',
+        say: 'Open the book. Read Chapter 11.', how: 'Read every page. Ask: where did each writer *stand*?' } },
+      { t: '*Where he stood* decides what he could *see*.', act: M },
+      { t: 'Four questions: *who*, *where*, *what he saw*, *why*.', act: Q },
+      { who: { q: 'Why do the 1904 log and the newspapers *differ*?', o: [['Yitzy', 'One of them was lying.'], ['Gedalia', 'They saw and heard different things.']], a: 1,
+        why: '*Different* is not *lying*. Ask what each could *see*.' } }];
+    b.play = [
+      { type: 'sort', mis: true, bins: ['Labeled right', 'Mistake'],
+        cards: [['"Only a red glow": what he could see', 0], ['"Five miles out in the bay": where he stood', 0], ['"Five miles out in the bay": who wrote it', 1], ['"A keeper, not a reporter": why he wrote it', 1]],
+        say: 'Mistake Detective: is each clue labeled right?', how: 'Ask the four questions. Which one does the clue *answer*?',
+        why: { q: 'Why is "five miles out: who wrote it" a mistake?', o: ['It tells where he stood', 'It is too long', 'It tells what he could see'], a: 'It tells where he stood' } },
+      Y[2], Y[1], Y[3], Y[4]];
+    b.done = 'Twelve words, from *five miles away*. Ask: *who*, *where*, *what he saw*, *why*.'; });
+
+  NL('READ.LIT.L06.41', function (b, D, Y) {
+    b.hook = { kind: 'oddone', pic: '🔔', t: 'Three are big lessons. One just happened in the story.',
+      q: 'Which is the odd one out?', o: ['Thank people who help you', 'Listen to every side', 'The anchor held', 'Nobody sees everything'],
+      pay: 'The *anchor* is an *event*. The other three are *lessons*: themes!' };
+    var M = D[1]; delete M.why; M.say = 'Put each museum card under its *frame*.'; M.how = 'Each card tells *who* wrote it and *how*.';
+    b.learn = [
+      { t: 'Read Chapter 12, the last one. Find the *big lesson*.', act: { type: 'read', text: 'C45.B5.12',
+        say: 'Open the book. Read Chapter 12.', how: 'Read every page. What does the *wall* teach?' } },
+      { t: 'Each *account* shows only part of the night.', act: M },
+      { t: 'A *theme* is a lesson. An *event* just happened.', act: { type: 'sort', q: 'Read: "Zeidy fixed my bike on Sunday. He used a red wrench. A good friend helps without being asked."',
+        bins: ['A big lesson', 'An event', 'A key detail'], cards: [['A good friend helps without being asked.', 0], ['Zeidy fixed my bike on Sunday.', 1], ['He used a red wrench.', 2]],
+        say: 'A big lesson, an event, or a key detail?', how: 'A *lesson* is for life. An *event* happened. A *detail* is a small fact.' } },
+      { who: { q: 'What is the *theme* of the book?', o: [['Pinny', 'The bell rang again'], ['Shimmy', 'Thank those who help you']], a: 1,
+        why: 'The bell is an *event*. A *theme* is a *lesson*.' } }];
+    Y[0].cards = Y[0].cards.map(function (c) { return c[0] === 'Thank people who help you' ? ['Small helpers can save big ships', 0] : c; });
+    b.play = [Y[0], Y[1],
+      { type: 'sort', bins: ['Firsthand', 'Secondhand'], cards: [['Tzvi Hirsch\'s page', 0], ['Captain\'s story', 0], ['Bay Courier article', 1]],
+        say: 'Was the writer *there*? Sort each account.', how: 'Was he *there* that night? Then it is *firsthand*.' },
+      Y[2], Y[4]];
+    b.done = 'The anchor held: an *event*. The *theme*: say *thank you*, and hear *every account*.'; });
 
   if (window.TLCORE) TLCORE.add('C45', LESSONS, { teach: TEACH, howto: HOWTO, bite: BITE });
 })();

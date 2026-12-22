@@ -1,0 +1,130 @@
+<!-- PortalWalk.html (ONE DOOR, HoS approval 2026-12-01, docs/ONE-DOOR.md): two classic Teach tools rebuilt in the staff portal.
+     Teachers › Teach › Walk-around (walk): for a rebbe walking the room, at phone size too: who needs him now (stuck, failed the check
+       again, guessing), who is working (newest first, answers and how many right) and who has not started today. Each boy: his name opens
+       his page, a Torah moment (his Olam Haba cloud bursts with the rebbe's name) and a shout-out. For the boys shown: a Good Shabbos
+       message to all, and the class Olam Haba sky for the projector (full screen; effort only, no scores). A class or group picks who is shown.
+     Teachers › Teach › Same-step groups (groups): boys working on the same step right now, stuck boys first, to teach together; a class or
+       group picks who is counted; every name opens his page.
+     docs/one-door/STAFF-FEATURES.md rows 3, 38, 88, 92, 184, 185, 186. Server calls (existing): sgNow (Reports.js), sgToday (StaffViews.js),
+     sgNoteMany, sgClassSky (StaffNotes.js), libRoster (Library.js); the steps come from the staff data the portal already has.
+     Nothing here pays money. No double slash in this file. -->
+<style>
+#tp .wk-sec{border:1px solid var(--line);border-radius:16px;background:#fff;padding:14px 16px;margin:0 0 12px}
+#tp .wk-sec.hot{border-color:#f0b4ad;background:#fff6f5}
+#tp .wk-sec h3{font-size:17px;font-weight:800;margin:0 0 8px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#tp .wk-sec h3 small{color:var(--mut);font-weight:600;font-size:13.5px}
+#tp .wk-b{display:flex;gap:8px;align-items:center;padding:8px 10px;border-radius:12px;background:#f4f6fb;margin:0 0 6px}
+#tp .wk-b .wk-nm{flex:1 1 auto;min-width:0}
+#tp .wk-b .wk-nm small{display:block;color:var(--mut);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#tp .wk-q{flex:none;border:1px solid var(--line);border-radius:12px;min-width:44px;height:44px;font-size:20px;background:#fff}
+#tp .wk-q.tor{background:#fde68a;border-color:#eab308}
+#tp .wk-pop{border:2px solid var(--navy);border-radius:16px;background:#fff;padding:16px;margin:0 0 14px;display:flex;flex-direction:column;gap:10px}
+#tp .wk-pop h3{margin:0;font-size:18px;font-weight:800}
+#tp .gr-card{border:1px solid var(--line);border-radius:14px;background:#fff;padding:12px 14px;margin:0 0 10px}
+#tp .gr-card h3{font-size:16.5px;font-weight:800;margin:0 0 2px}
+#tp .gr-card .m{color:var(--mut);font-size:13.5px;margin:0 0 8px}
+#tp .gr-boys{display:flex;flex-wrap:wrap;gap:6px 10px}
+#tp .gr-red{color:#b42318;font-weight:800}
+#pwsky{position:fixed;inset:0;z-index:2147483100;overflow:hidden;background:radial-gradient(ellipse at 50% 0%,#fff8dc 0%,#ffe7a3 18%,#8ec5ff 45%,#3b5bdb 80%,#1e2a78 100%);font-family:'Barlow',system-ui,sans-serif}
+#pwsky .cl{position:absolute;left:50%;top:5%;width:min(46vw,560px);transform:translateX(-50%);filter:drop-shadow(0 0 calc(30px + 60px*var(--g,.3)) rgba(255,214,90,.95))}
+#pwsky .cap{position:absolute;left:0;right:0;top:calc(5% + min(31vw,380px));text-align:center;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.35)}
+#pwsky .cap .he{font:700 clamp(30px,4vw,54px) 'Frank Ruhl Libre','David',serif}
+#pwsky .cap b{display:block;font:800 clamp(18px,2.2vw,30px) 'Barlow',sans-serif}
+#pwsky .cap small{display:block;font:700 clamp(14px,1.4vw,20px) 'Barlow',sans-serif;opacity:.9;margin-top:6px}
+#pwsky .sp{position:absolute;left:0;top:0;pointer-events:none;font:800 clamp(16px,1.6vw,24px) 'Barlow',sans-serif;color:#fff;text-shadow:0 0 12px #ffd447,0 0 4px #fff;white-space:nowrap}
+#pwsky .sp.k{color:#fff3c4;font-family:'Frank Ruhl Libre','David',serif;font-size:clamp(26px,2.6vw,40px)}
+#pwsky .slx{position:absolute;right:16px;top:16px;border:0;border-radius:12px;padding:10px 14px;background:rgba(255,255,255,.88);color:#1e2a78;font-weight:800;font-size:15px;cursor:pointer}
+#pwsky .slx2{right:118px}
+</style>
+<script>
+(function wait(){
+ if(!window.TL_PORTAL||!TL_PORTAL.add||!TL_PORTAL.kit) return setTimeout(wait,60);
+ var K=TL_PORTAL.kit, P=K.P, esc=K.esc, call=K.call, tok=K.tok, toast=K.toast, me=K.me;
+ var W=P.WK={boys:null,groups:[],grp:'',now:null,today:null,at:0,pop:null,err:''};
+ function msg(e){ return String(e&&e.message||e).replace(/^Error:\s*/,''); }
+ function ago(t){ if(!t) return ''; var m=Math.round((Date.now()-t)/60000); if(m<1) return 'just now'; if(m<60) return m+' min ago'; var h=Math.round(m/60); return h<24?h+' h ago':Math.round(h/24)+' d ago'; }
+ function nameOf(id){ var b=(W.boys||[]).filter(function(x){ return x.id===id; })[0]; return b?b.name:id; }
+ function first(id){ return String(nameOf(id)).split(' ')[0]; }
+ function inGrp(id){ if(!W.grp) return true; var g=W.groups.filter(function(x){ return x.id===W.grp; })[0]; return !g||g.sids.indexOf(id)>=0; }
+ function grpName(){ var g=W.groups.filter(function(x){ return x.id===W.grp; })[0]; return g?g.name:''; }
+ function shown(){ return (W.boys||[]).filter(function(b){ return inGrp(b.id); }); }
+ function stepName(id){ var D=me(), n=D.names&&D.names[id]; return n?n[0]:id; }
+ function boyB(id){ return '<button type="button" class="p-nm" data-boy="'+esc(id)+'">'+esc(nameOf(id))+'</button>'; }
+ function grpPills(){ return W.groups.length?'<div class="p-pills" style="margin:0 0 14px"><button type="button" class="p-pill'+(!W.grp?' p-sel':'')+'" data-pp="wgrp" data-v="">All my boys</button>'+W.groups.map(function(g){ return '<button type="button" class="p-pill'+(W.grp===g.id?' p-sel':'')+'" data-pp="wgrp" data-v="'+esc(g.id)+'">'+esc(g.name)+' <small>'+g.sids.length+'</small></button>'; }).join('')+'</div>':''; }
+ function roster(){ if(W.boys) return Promise.resolve(); return call('libRoster',tok()).then(function(r){ W.boys=((r&&r.boys)||[]).filter(function(b){ return !b.test; }).sort(function(a,b){ return a.name.localeCompare(b.name); }); W.groups=(r&&r.groups)||[]; }).catch(function(e){ W.boys=[]; W.err=msg(e); }); }
+ function draw(){ if(P.view==='walk'||P.view==='groups') K.render(); }
+ function loadWalk(force){ W.err=''; if(!force&&W.at&&Date.now()-W.at<20000){ K.render(); return; } K.render(); var t=tok();
+  roster().then(function(){ return Promise.all([call('sgNow',t).catch(function(){ return null; }),call('sgToday',t).catch(function(){ return null; })]); })
+   .then(function(r){ W.now=r[0]||{list:[]}; W.today=r[1]||{boys:[]}; W.at=Date.now(); draw(); }); }
+ /* every 30 seconds while the page is open, like the classic walk-around */
+ setInterval(function(){ if(P.view==='walk'&&!document.hidden&&!W.pop&&P.shown!==false) loadWalk(true); },30000);
+
+ /* ---------- Walk-around ---------- */
+ var WHY={stuck:'🆘 stuck',checkin:'🧱 failed the check again',guess:'⚡ guessing'};
+ function row(id,sub){ return '<div class="wk-b"><span class="wk-nm">'+boyB(id)+(sub?'<small>'+sub+'</small>':'')+'</span><button type="button" class="wk-q tor" data-pp="torah" data-id="'+esc(id)+'" aria-label="Torah moment for '+esc(nameOf(id))+'" title="Torah moment">📜</button><button type="button" class="wk-q" data-pp="shout" data-id="'+esc(id)+'" aria-label="Shout-out for '+esc(nameOf(id))+'" title="Shout-out">🎉</button></div>'; }
+ function popHTML(){ var Q=W.pop; if(!Q) return ''; var shab=Q.kind==='shabbos', n=Q.sids.length;
+  return '<div class="wk-pop"><h3>'+(shab?'🕯️ Good Shabbos message':Q.kind==='praise'?'🎉 Shout-out':'📜 Torah moment')+' '+(n===1?'for '+esc(first(Q.sids[0])):'for '+n+' boys')+'</h3>'
+   +'<p class="p-small2" style="margin:0">'+(shab?'Every boy sees it on his Erev Shabbos screen, next to his week of Torah learning.':Q.kind==='praise'?'It shows big on his screen. It is saved in his notes.':'His Olam Haba cloud bursts with a golden surge and your name. It is saved in his notes.')+'</p>'
+   +'<textarea class="p-in" id="wkT" rows="3" maxlength="600">'+esc(Q.text)+'</textarea>'
+   +'<div class="p-acts"><button type="button" class="p-btn" data-pp="tmgo">'+(shab?'Send to all '+n:'Send')+'</button><button type="button" class="p-btn p-light" data-pp="tmx">Cancel</button></div></div>'; }
+ function walkHTML(){ var h=K.head('Teachers › Teach','Walk-around'+(grpName()?' · '+grpName():''),'Tap a name for his page. 📜 Torah moment: his Olam Haba cloud bursts with your name. 🎉 Shout-out.')+'<div class="p-w p-band">';
+  if(W.err) h+='<div class="p-note">'+esc(W.err)+'</div>';
+  if(!W.boys||!W.now) return h+'<div class="p-empty">Loading who is working…</div></div>'+K.foot();
+  h+=grpPills()+popHTML();
+  var B=shown(), N=(W.now.list||[]).filter(function(x){ return x.kind!=='idle'&&WHY[x.kind]&&inGrp(x.sid); });
+  h+='<div class="wk-sec'+(N.length?' hot':'')+'"><h3>🔔 Needs you now <small>'+(N.length?N.length+(N.length===1?' boy':' boys'):'nobody right now ✅')+'</small></h3>'+N.map(function(x){ return row(x.sid,esc(WHY[x.kind])+(x.skill?' · '+esc(x.skillName||stepName(x.skill)):'')); }).join('')+'</div>';
+  var by={}; (W.today.boys||[]).forEach(function(b){ by[b.id]=b; });
+  var act=function(id){ var t=by[id]; return t?(t.answers||0)+(t.kAnswers||0):0; };
+  var work=B.filter(function(b){ return act(b.id)>0; }).sort(function(a,b){ return (by[b.id].last||0)-(by[a.id].last||0); }), idle=B.filter(function(b){ return !act(b.id); });
+  h+='<div class="wk-sec"><h3>✏️ Working <small>'+work.length+' · newest first</small></h3>'+(work.map(function(b){ var t=by[b.id], a=act(b.id), r=(t.right||0)+(t.kRight||0); return row(b.id,esc(ago(t.last))+' · '+a+' answers · '+(a?Math.round(100*r/a):0)+'% right'+(t.kAnswers?' · 📜 '+t.kAnswers+' Torah':'')); }).join('')||'<p class="p-small2">Nobody yet today.</p>')+'</div>';
+  h+='<div class="wk-sec"><h3>💤 Not started today <small>'+idle.length+'</small></h3>'+(idle.map(function(b){ return row(b.id,''); }).join('')||'<p class="p-small2">Everyone started. 🙌</p>')+'</div>';
+  h+='<div class="p-acts"><button type="button" class="p-btn" data-pp="sky">☁️ Class Olam Haba sky</button><button type="button" class="p-btn p-light" data-pp="shab">🕯️ Good Shabbos message to all</button></div>';
+  return h+'</div>'+K.foot(); }
+
+ /* ---------- the class Olam Haba sky (projector) ---------- */
+ var HEB='אבגדהוזחטיכלמנסעפצקרשת', SKY=null;
+ var CLOUD='<svg viewBox="0 0 120 80" aria-hidden="true"><defs><radialGradient id="pwg" cx="50%" cy="58%" r="60%"><stop offset="0" stop-color="#fff8d6"/><stop offset=".55" stop-color="#ffe08a"/><stop offset="1" stop-color="#f6c343" stop-opacity="0"/></radialGradient></defs><path d="M28 66h66a20 20 0 0 0 1-40 26 26 0 0 0-49-6 18 18 0 0 0-26 14 16 16 0 0 0 8 32z" fill="#fff" stroke="#eab308" stroke-width="2.5"/><ellipse cx="60" cy="46" rx="40" ry="22" fill="url(#pwg)"/></svg>';
+ function openSky(){ if(document.getElementById('pwsky')) return; var d=document.createElement('div'); d.id='pwsky'; d.setAttribute('role','dialog'); d.setAttribute('aria-label','Class Olam Haba sky');
+  d.innerHTML='<div class="cl">'+CLOUD+'</div><div class="cap"><div class="he">עוֹלָם הַבָּא</div><b>'+esc(grpName()||'Our class')+' · Olam Haba</b><small>Every try rises into our sky ✨ Torah learning shines brightest</small></div><button type="button" class="slx" data-pwsky="x">✕ Close</button><button type="button" class="slx slx2" data-pwsky="fs">⛶ Full screen</button>';
+  document.body.appendChild(d); SKY={since:Date.now()-60000,g:.3}; skyPoll(); SKY.timer=setInterval(skyPoll,5000); SKY.amb=setInterval(function(){ spark(null,Math.random()<.4); },700); }
+ function closeSky(){ var d=document.getElementById('pwsky'); if(d) d.remove(); if(SKY){ clearInterval(SKY.timer); clearInterval(SKY.amb); } SKY=null; try{ if(document.fullscreenElement) document.exitFullscreen(); }catch(e){} }
+ function skyPoll(){ var S2=SKY; if(!S2) return; call('sgClassSky',tok(),W.grp?shown().map(function(b){ return b.id; }):[],S2.since).then(function(r){ if(SKY!==S2) return; S2.since=r.now;
+  (r.ev||[]).slice(-30).forEach(function(e,i){ setTimeout(function(){ spark(e.first,e.k); },i*160); });
+  S2.g=Math.min(1,.25+Math.sqrt(((r.today&&r.today.n)||0)+((r.today&&r.today.k)||0)*4)/40); var d=document.getElementById('pwsky'); if(d) d.style.setProperty('--g',S2.g.toFixed(2)); }).catch(function(){}); }
+ function spark(name,k){ var d=document.getElementById('pwsky'); if(!d) return; var cl=d.querySelector('.cl').getBoundingClientRect(), Wd=innerWidth, H=innerHeight;
+  var p=document.createElement('i'); p.className='sp'+(k?' k':''); p.textContent=name?(k?'📜 ':'✨ ')+name:(k?HEB[Math.floor(Math.random()*HEB.length)]:'✦'); d.appendChild(p);
+  var x0=Wd*(.05+Math.random()*.9), y0=H+20, x1=cl.left+cl.width*(.3+Math.random()*.4), y1=cl.top+cl.height*.55, dur=(k?3200:4600)+Math.random()*1200;
+  if(!p.animate){ setTimeout(function(){ p.remove(); },dur); return; }
+  p.animate([{transform:'translate('+x0+'px,'+y0+'px) scale(.8)',opacity:0},{transform:'translate('+(x0+(Math.random()-.5)*80)+'px,'+(y0-(y0-y1)*.35)+'px) scale(1)',opacity:1,offset:.2},{transform:'translate('+x1+'px,'+y1+'px) scale(.5)',opacity:0}],{duration:dur,easing:'ease-in-out',fill:'both'}).onfinish=function(){ p.remove(); }; }
+ document.addEventListener('click',function(e){ var b=e.target.closest&&e.target.closest('[data-pwsky]'); if(!b) return; if(b.dataset.pwsky==='x') closeSky(); else { try{ document.getElementById('pwsky').requestFullscreen(); }catch(x){} } });
+ document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&document.getElementById('pwsky')) closeSky(); });
+
+ /* ---------- Same-step groups ---------- */
+ function nm(id){ var D=me(), n=D.names&&D.names[id]; return n?n[0]:id; }
+ function subjName(k){ var s=(me().subjects||[]).filter(function(x){ return x[0]===k; })[0]; return s?s[1]:k; }
+ function lvOf(id){ var m=/\.L(\d\d)\./.exec(String(id)); return m?+m[1]:0; }
+ function groupsHTML(){ var h=K.head('Teachers › Teach','Same-step groups','Boys working on the same step right now. Teach them together for 10 minutes. Stuck boys first.')+'<div class="p-w p-band">';
+  var D=me(); if(!W.boys||!D.boys) return h+'<div class="p-empty">Loading…</div></div>'+K.foot();
+  h+=grpPills(); var G={};
+  D.boys.filter(function(b){ return !b.test&&inGrp(b.id); }).forEach(function(b){ (D.subjects||[]).forEach(function(s){ var c=b.cells&&b.cells[s[0]]; if(!c||!c.now) return; var k=s[0]+'|'+c.now; (G[k]=G[k]||{k:s[0],id:c.now,boys:[]}).boys.push({b:b,st:c.status}); }); });
+  var reds=function(g){ return g.boys.filter(function(x){ return x.st==='red'; }).length; };
+  var L=Object.keys(G).map(function(k){ return G[k]; }).filter(function(g){ return g.boys.length>=2; }).sort(function(a,b){ return reds(b)-reds(a)||b.boys.length-a.boys.length; });
+  h+=L.length?L.map(function(g){ var lv=lvOf(g.id); return '<div class="gr-card"><h3>'+esc(nm(g.id))+'</h3><p class="m">'+esc(subjName(g.k))+(lv?' · '+(lv<=1?'Kindergarten':'Grade '+(lv-1)):'')+' · '+g.boys.length+' boys'+(reds(g)?' · <span class="gr-red">'+reds(g)+' stuck</span>':'')+'</p><div class="gr-boys">'+g.boys.map(function(x){ return (x.st==='red'?'<span class="gr-red" aria-label="stuck">🆘</span>':'')+'<button type="button" class="p-nm" data-boy="'+esc(x.b.id)+'">'+esc(x.b.name)+'</button>'; }).join('')+'</div></div>'; }).join('')
+   :'<div class="p-empty">No two boys are on the same step right now.</div>';
+  return h+'</div>'+K.foot(); }
+
+ /* ---------- clicks ---------- */
+ function click(d){
+  if(d.pp==='wgrp'){ W.grp=d.v||''; K.render(); return; }
+  if(d.pp==='torah'){ W.pop={kind:'torah',sids:[d.id],text:'I saw you learning Torah so beautifully, '+first(d.id)+'! A real Torah moment. ✨'}; K.render(); focusT(); return; }
+  if(d.pp==='shout'){ W.pop={kind:'praise',sids:[d.id],text:'Way to go, '+first(d.id)+'! 🌟'}; K.render(); focusT(); return; }
+  if(d.pp==='shab'){ var s=shown().map(function(b){ return b.id; }); if(!s.length){ toast('No boys to send to.'); return; } W.pop={kind:'shabbos',sids:s,text:'Good Shabbos! Share one thing you learned this week at your Shabbos table. 🕯️'}; K.render(); focusT(); return; }
+  if(d.pp==='tmx'){ W.pop=null; K.render(); return; }
+  if(d.pp==='tmgo'&&W.pop){ var Q=W.pop, t=(document.getElementById('wkT')||{}).value||Q.text; if(!String(t).trim()) return;
+   call('sgNoteMany',tok(),Q.sids,Q.kind,t,true,null).then(function(){ W.pop=null; toast(Q.kind==='shabbos'?'🕯️ Sent to '+Q.sids.length+' boys.':Q.kind==='torah'?'📜 Torah moment sent!':'🎉 Sent!'); K.render(); }).catch(function(e){ toast(msg(e)); }); return; }
+  if(d.pp==='sky'){ openSky(); return; } }
+ function focusT(){ setTimeout(function(){ var t=document.getElementById('wkT'); if(t){ t.focus(); t.scrollIntoView({block:'center'}); } },60); }
+ TL_PORTAL.add('walk',{ load:function(){ W.pop=null; loadWalk(false); }, html:walkHTML, click:click });
+ TL_PORTAL.add('groups',{ load:function(){ roster().then(draw); }, html:groupsHTML, click:click });
+})();
+</script>

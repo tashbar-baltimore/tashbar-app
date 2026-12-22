@@ -1,0 +1,52 @@
+<script>
+/* U_G3_READ_COMP.html: Grade 3 Five Questions, READ.COMP.L04.01 (Round 2). Built by claude.ai/code/session_01884AzDCJ5B9GPii6xxVoSR
+   ONE FILE PER UNIT (src/Units.js, HoS 2026-11-29): everything this unit adds lives here, and only this unit's builder edits it.
+   L(id, lesson) replaces the older version in src/OneBiteDataRead2.html (this file loads after it). Plan: docs/lesson-redesign/plans/G3-READ.COMP.md.
+   No double slash in this file. */
+window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
+(function (B, D) {
+  function L(id, f) { var b = B[id] = B[id] || {}; delete b.do; delete b.your; delete b.ready; for (var k in f) b[k] = f[k]; }
+  function HOW(id, q) { var d = D[id] = D[id] || {}; d.q = d.q || {}; for (var k in q) d.q[k] = q[k]; }
+
+  L('READ.COMP.L04.01', { style: 'build', band: 'B23', pic: '🏷️', today: 'Answer who, what, where and when with the exact words',
+    why: 'The answer is in the words. Find the exact words and you are right.',
+    hook: { kind: 'whatswrong', pic: '🏷️', t: 'Mr. Dahan runs the lost-and-found. Someone filled in this tag.',
+      m: { type: 'scene', e: '🏷️', t: 'Who: Monday. What: the library. Where: a scarf.' },
+      q: 'What is wrong with this tag?', pay: 'Each question wants its own kind: a *person*, a *thing*, a *place*, a *time*.' },
+    learn: [
+      { t: 'On Friday, Moshe Leib baked challah in Bubby\'s kitchen. Each *question word* wants one kind.', m: { type: 'organizer', shape: 'compare', cols: ['It wants', 'In the story'], rows: ['Who baked?', 'What?', 'Where?', 'When?'],
+          cards: ['a person', 'Moshe Leib', 'a thing', 'challah', 'a place', 'in Bubby\'s kitchen', 'a time', 'on Friday'] } },
+      { t: 'Find the action in the question. Point to the *exact words*.', act: { type: 'evidence', q: 'Who kicked the ball over the fence?',
+          p: ['At lunch, Dovid and Eli played ball.', 'Dovid kicked it hard to Eli.', 'Eli kicked it over the fence.', 'Dovid climbed up and got it back.'], a: 2, look: 'who kicked it',
+          say: 'Tap the sentence that tells who kicked it.', how: ['The action is kicked over the fence. Find those words.', 'Both boys kicked. Only one kicked it over the fence.'] } },
+      { t: 'Where it *was*, not where he looked.', act: { type: 'cloze', story: 'Ezra searched the garden and the porch for his cat. Ima spotted it under the car.',
+          t: 'The cat was ___.', o: ['under the car', 'in the garden', 'on the porch'], a: 'under the car',
+          say: 'Pick where the cat really was.', how: ['Spotted means found. What place comes right after it?', 'Searching a place is not finding it there.'] } },
+      { t: 'Play call and answer with each *question word*.', m: { type: 'move', t: 'Someone calls out an answer. You shout its question! Under the car? Where! On Friday? When! Abba? Who!' } }],
+    play: [
+      { type: 'organizer', shape: 'compare', cols: ['Note 1', 'Note 2'], rows: ['What was lost?', 'Where was it found?', 'Who found it?'],
+        m: [{ type: 'scene', e: '📝', t: 'Note 1: On Wednesday, Reuven lost his gloves. He searched the bus. Mr. Dahan found them in the gym.' },
+          { type: 'scene', e: '📝', t: 'Note 2: Ari lost his house key at recess. Tzvi helped him look in the yard. Rabbi Gold found it by the door.' }],
+        cards: ['his gloves', 'his house key', 'in the gym', 'by the door', 'Mr. Dahan', 'Rabbi Gold'],
+        extra: ['at recess', 'Tzvi'],
+        tell: { 'at recess': 'At recess is a time. Where wants a place.', 'Tzvi': 'Tzvi only helped look. He did not find it.' },
+        say: 'Fill in Mr. Dahan\'s chart with the notes\' exact words.', how: ['Read the row\'s question. Find its action word.', 'Take the exact words from that note.'] },
+      { type: 'findall', story: 'Hide-and-seek! Shlomo could not find Moishe. He looked in the hall, under the bench and by the window. At last, he found Moishe behind the door.',
+        grid: ['in the hall', 'behind the door', 'under the bench', 'at last', 'by the window'], find: ['in the hall', 'under the bench', 'by the window'], findSay: 'place he only looked',
+        say: 'Tap every place Shlomo only looked.', how: ['Could not find means he did not see him yet. Read what comes after looked.', 'The place with found is where Moishe was. At last is a time.'] },
+      { type: 'write', q: 'Who planted the tree, and where?', what: 'answer',
+        p: ['On Tu B\'Shvat, Rabbi Levy\'s class went out to plant trees.', 'Yitzy dug the hole.', 'Avrumi planted the tree next to the fence.'],
+        keys: [{ w: ['Avrumi'], tip: 'Find the word planted. Who did it?' }, { w: ['fence'], tip: 'Where did he plant it?' }],
+        traps: [{ w: ['Yitzy'], tip: 'Yitzy dug the hole. Who planted the tree?' }],
+        min: 4, max: 14, model: 'Avrumi planted the tree next to the fence.',
+        say: 'Write who planted the tree, and where.', how: ['Which sentence has planted in it? Read that one.', 'Use the person and the place from that sentence.'] }],
+    done: 'Who, what, where, when: find the *exact words*.' });
+
+  var H1 = 'Find the words could not find. What could he not find?', H2 = 'Find the word found. Who did the finding?', H3 = 'Skip the places he only looked. Where was it found?';
+  var MINE = { 'Siddur story, on your own. What did Moshe lose?': H1, 'What did Moshe lose?': H1,
+    'Siddur story, on your own. Who found it?': H2, 'Who found it?': H2, 'Siddur story, on your own. Where was it?': H3, 'Where was it?': H3 };
+  HOW('READ.COMP.L04.01', MINE);
+  /* Known: packs/HowToDo3.html (TL_DEEP_READ4B) rewrites the long-form keys each time the questions are built, so its boxes still win there (reported in the pull request). */
+
+})(window.ONE_BITE, window.TL_DO);
+</script>

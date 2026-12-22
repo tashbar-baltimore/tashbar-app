@@ -58,5 +58,35 @@ B['WRIT.ESSAY.L07.02']={ band:'M68', pic:'⚖️', today:'Quote evidence, then e
   oops:{ q:'Dropping a quote with no explanation', wrong:'The quote speaks for itself', right:'Lead-in, quote, then explain', why:'Evidence alone does not prove your point. Tell the reader HOW it proves it.' },
   ways:['worked example','teach it back','Mistake Detective'], done:'You can quote evidence correctly and explain how it supports a claim.',
   board:{ one:'Lead-in, Quote, Explain (L-Q-E).', activity:'Chavrusa pairs: one finds the quote, the other writes the explain line.', mistakes:['No quotation marks or changed words','Quote with no explanation','Explanation that repeats the quote'] } };
+
+/* Round 2 (HoS 2026-11-29), plan docs/lesson-redesign/plans/G2-WRIT.SENT.md */
+(function(b){ delete b.do; delete b.your; delete b.ready;
+  b.style='build'; b.today='Spice up a sentence with adjectives and adverbs'; b.bridge='WRIT.SENT.L02.01'; b.bridgeName='Tell What Happened';
+  b.hook={ kind:'wouldyou', pic:'📸', t:'Two lines for Ezra\'s *sukkah* picture:',
+    m:{type:'tiles', w:['The sukkah has lights.','The cozy sukkah has tiny golden lights.']},
+    q:'Which one helps you see it?',
+    pay:'The cozy sukkah with tiny golden lights! *Adjectives* paint the picture.' };
+  b.learn=[
+    { t:'An *adjective* tells what kind: a fluffy cat.',
+      m:{type:'table', head:['','Plain','With an adjective'], rows:[['🐈','a cat','a fluffy cat'],['💡','lights','golden lights'],['🎩','a hat','a tall hat']], hi:[[0,2],[1,2],[2,2]]} },
+    { t:'An *adverb* tells how something is done.',
+      act:{type:'sort', bins:['🎨 Adjective: what kind','💨 Adverb: how it is done'], cards:[['bright',0],['neatly',1],['round',0],['carefully',1],['friendly',0],['loudly',1]],
+        say:'Sort each word into its jar.', how:['Try it in: It is ___. If it fits, it is an adjective.','Try it in: he sang ___. If it fits, it is an adverb.','Careful: not every -ly word is an adverb.']} },
+    { t:'*Tall* and *tiny* are adjectives. *Slowly* is an adverb.', m:{type:'move', t:'Be a tall tree! Now be a tiny mouse! Walk slowly, then quickly.'} },
+    { who:{ q:'The rain fell on the sukkah. Which is right?', o:[['Yitzy','The rain fell heavy.'],['Dani','The rain fell heavily.']], a:1, why:'*Heavily* is the adverb: it tells how the rain fell.' } } ];
+  b.play=[
+    {type:'write', q:'The cat sat.', story:'Spice up the line under Ezra\'s cat picture.', m:{type:'emoji', e:'🐈', n:1}, what:'caption', sentence:true,
+      bank:['fluffy','gray','sleepy','tiny','calmly','softly','happily','The','cat','sat'],
+      keys:[{w:['cat'], tip:'Keep the cat in it.'},{w:['sat'], tip:'Keep what the cat did: sat.'},{w:['fluffy','gray','sleepy','tiny','orange','big','little','soft','white','black','brown','cute','old','lazy','happy','furry','fat','small','sweet','warm','fuzzy','striped','hungry','pretty','cozy','golden','spotted','young','calm','quiet','tired','bright','round','friendly','tall','nice','good','beautiful','cuddly','playful','silly','sad','red','skinny','grumpy'], tip:'Add an adjective: what kind of cat?'},{w:['quietly','softly','happily','calmly','sleepily','slowly','peacefully','patiently','gently','lazily','nicely','sweetly','silently','comfortably','still','quickly','proudly','carefully','loudly','neatly','sadly','gracefully','politely'], tip:'Add an adverb: how did the cat sit?'}],
+      traps:[{w:['calmly cat','softly cat','happily cat','quietly cat','sleepily cat','slowly cat','gently cat','lazily cat','sweetly cat','peacefully cat','proudly cat'], tip:'The adverb goes after sat, not before cat.'},{w:['sat fluffy','sat gray','sat sleepy','sat tiny'], tip:'The adjective goes right before cat.'}],
+      caps:true, min:4, max:10, model:'The fluffy cat sat calmly.',
+      say:'Write the cat sentence with an adjective and an adverb.', how:['Put an adjective right before cat.','Put an adverb after sat.','Tap the words, or type them.']},
+    {type:'edit', story:'Ezra\'s friend Nachum wrote a note. Two words are wrong.', t:'The baby cried soft in the sukkah. Saba smiled happy at him.',
+      fix:[{at:'soft', to:'softly', o:['softest'], why:'Softly tells how the baby cried.'},{at:'happy', to:'happily', o:['happiest'], why:'Happily tells how Saba smiled.'}],
+      say:'Fix each word that should be an adverb.', how:['Find a word right after a doing word.','It should tell how. Pick the adverb.']},
+    {type:'dictation', hear:'My big brother read clearly.', w:['My','big','brother','read','clearly.'], extra:['clear.','biggest'],
+      say:'Put together the sentence you hear.', how:['Which word is the adjective?','Which word is the adverb?','Hear it again if you need to.']} ];
+  b.done='You spice up sentences with *adjectives* and *adverbs*.';
+})(B['WRIT.SENT.L03.01']);
 })(window.ONE_BITE);
 </script>

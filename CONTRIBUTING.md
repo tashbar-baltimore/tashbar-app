@@ -18,12 +18,14 @@
 - Kodesh content is reviewed by a rebbe after it is live. Say so in the pull request.
 - Every question needs a kid-friendly "How to do it" box.
 - Art (HoS 2026-11-24): every picture, sound and model lives once in the shared library `art/`. Search `art/CATALOG.md` first, add what you make in the same pull request. Rule: CLAUDE.md, "Shared art library".
+- Visual support (HoS 2026-11-27): a question that needs a picture the text only describes (a map, a sequence, a comparison) needs a visual the boy builds as he reads. Every unit gets a Visual Support Plan. Rules: `docs/VISUAL-SUPPORT.md`.
+- One door (HoS approval 2026-12-01): one home and one door for every place and tool, nothing opens an old screen, no feature lost on delete. Rules: `docs/ONE-DOOR.md`; the counts in `tests/onedoor-baseline.json` may only go down.
 - Quality guardrails (HoS 2026-11-22): the tests run a quality gate on every lesson and a K–1 games-only check; new lessons must pass every rule, and the to-fix list may only shrink. Look at what a boy sees (pictures in the PR) and get an independent review before you call anything done. Details: CLAUDE.md, "Quality guardrails".
 
 ## Step by step
 1. Pick an issue from the Work Queue and say you are taking it.
 2. Make a branch: `yourname/short-topic`.
-3. Make the change. Run `node tests/run.js`. To play your own lessons to the end, add `PLAY=LK.CHU.L03` (an id or the start of an id).
+3. Make the change. GitHub's `test` check runs the whole test kit on every pull request and is the gate (Esti 2026-11-29); a full local `node tests/run.js` first is not needed. To play your own lessons to the end locally, run `PLAY=LK.CHU.L03 node tests/run.js` (an id or the start of an id).
 4. Take a phone-size screenshot (390 px wide) of anything students see.
 5. Open a pull request with the template filled in. Link the issue.
 6. A lead approves and merges. You never publish.

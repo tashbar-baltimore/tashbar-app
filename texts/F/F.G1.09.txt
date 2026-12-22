@@ -1,0 +1,31 @@
+id: F.G1.09
+title: The Party in the Barn
+grade: 1
+kind: story
+topic: Read with Shmuli
+source: original
+pic: g1-barn-cover.webp
+---
+[pic: g1-barn-p1.webp]
+Zeidy had a party at the farm.
+===
+[pic: g1-barn-p2.webp]
+Shmuli, Eli and Abba ran to the farm.
+===
+[pic: g1-barn-p3.webp]
+Zeidy had corn and jam for all.
+===
+[pic: g1-barn-p4.webp]
+"Go in the barn," said Zeidy with a wink.
+===
+[pic: g1-barn-p5.webp]
+The barn was dark. Eli held Shmuli.
+===
+[pic: g1-barn-p6.webp]
+Then, in the corner, a goat had a baby!
+===
+[pic: g1-barn-p7.webp]
+Shmuli can pet the baby. It is so soft!
+===
+[pic: g1-barn-p8.webp]
+"This is the best party!" said Shmuli.

@@ -12,7 +12,7 @@ var SGD = {
   PICK: 'SG_Picks', PICK_H: ['at', 'student_id', 'lesson_id', 'lesson_name', 'by_id', 'by_name', 'note', 'undo'],
   NOTE: 'SG_Notes', NOTE_H: ['at', 'note_id', 'student_id', 'by_id', 'by_name', 'kind', 'text', 'to_boy', 'undo', 'target'],
   SEEN: 'SG_Seen', SEEN_H: ['at', 'student_id', 'note_id', 'thanks'],
-  KINDS: { note: '📝 Note', praise: '🌟 Praise', concern: '⚠️ Concern', parent: '📞 Parent contact', goal: '🎯 Goal', star: '⭐ Star of the week', torah: '📜 Torah moment', shabbos: '🕯️ Shabbos message' },
+  KINDS: { note: '📝 Note', praise: '🌟 Praise', concern: '⚠️ Concern', parent: '📞 Parent contact', goal: '🎯 Goal', star: '⭐ Star of the week', torah: '📜 Torah moment', shabbos: '🕯️ Shabbos message', reply: '💬 Reply to his note' },
   SHOUT_DAYS: 14
 };
 function sgdTab_(name, head) { var ss = msBook_(), sh = ss.getSheetByName(name); if (!sh) { sh = ss.insertSheet(name); sh.getRange(1, 1, 1, head.length).setValues([head]); sh.setFrozenRows(1); } return sh; }
@@ -26,11 +26,27 @@ function sgdStates_(only) { var o = {}; msRows_('state').forEach(function (r) { 
 function sgdCatalog_() {
   var out = [], seen = {};
   try { tmCatalog_().forEach(function (x) { if (seen[x.id]) return; seen[x.id] = 1; out.push([x.id, x.name, x.subj, x.level]); }); } catch (e) {}
+  /* HoS 2026-12-01 ("do whatever you think"): Social Studies and Computing are on every boy's standard Independent Study list
+     (ClassesBucket.js YC.AUTO), so a teacher can find and give them too: every BUILT lesson of the two, Kindergarten to Grade 8 (Levels 1-9), in teaching order (plList_, plBuilt_) */
+  try { var bu = {}; plBuilt_().forEach(function (id) { bu[id] = 1; });
+    [['SOC', 'SS'], ['COMP', 'COMP']].forEach(function (k) { (plList_(k[0]) || []).forEach(function (y) { var id = String(y[0] || ''); var lv = plMathLevel_(id); if (!bu[id] || seen[id] || !(lv >= 1 && lv <= 9)) return; seen[id] = 1; out.push([id, String(y[1] || id), k[1], lv]); }); }); } catch (e) {}
   try { var L = sgpKodeshLessons_(); Object.keys(L.order).forEach(function (k) { L.order[k].forEach(function (id) { if (seen[id]) return; seen[id] = 1; out.push([id, L.names[id] || id, 'LK:' + k, plMathLevel_(id)]); }); }); } catch (e) {}
   return out;
 }
-function sgPickCatalog(token) { sgStaff_(token); return { lessons: sgdCatalog_(), tracks: SGP_TRACK_NAMES }; }
-function sgdLessonName_(id) { var hit = sgdCatalog_().filter(function (x) { return x[0] === id; })[0]; return hit ? hit[1] : ''; }
+function sgPickCatalog(token) { sgStaff_(token); return { lessons: sgdCatalog_().map(function (x) { return [x[0], plLessonLabel_(x[0], x[1]), x[2], x[3]]; }), tracks: SGP_TRACK_NAMES }; }   /* D7 item 2: the name, then the skill in plain words */
+/* HoS 2026-12-18 ("you can open any pull request you want"; 2.0 Give Work): an approved 2.0 lesson is given as V2.<its id on v2/app/lessons/LESSONS.json>.
+   Its title comes from 2.0's list (hint); the 2.0 player opens only ids on that list, and 1.0 screens leave V2 picks out (ShWork.html). */
+var SGD_V2_ID = /^V2\.[a-z0-9][a-z0-9-]{0,59}$/;
+function sgdV2Name_(id, hint) { if (!SGD_V2_ID.test(String(id || ''))) return '';
+  var t = String(hint == null ? '' : hint).replace(/<[^>]*>/g, ' ').replace(/[\u0000-\u001F<>]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 90);
+  return t || String(id).slice(3).replace(/-/g, ' '); }
+function sgdLessonName_(id, hint) { if (/^V2\./.test(String(id || ''))) return sgdV2Name_(id, hint);
+  var hit = sgdCatalog_().filter(function (x) { return x[0] === id; })[0]; if (hit) return hit[1];
+  /* HoS 2026-12-14 (2.0 Give Work): a teacher gives his own lessons (TCH.*) and worksheets (SHEET.*) the same way as the school's lessons */
+  id = String(id || '');
+  if (/^TCH\./.test(id) && typeof crLessonBody_ === 'function') { var l = crLessonBody_(id); return l ? l.title : ''; }
+  if (/^SHEET\./.test(id) && typeof ycSheetRow_ === 'function') { var r = ycSheetRow_(id.slice(6)); return r && r.j && r.j.ready ? r.j.title : ''; }
+  return ''; }
 
 /* ---------- 1. picks ---------- */
 function sgdPicks_() {
@@ -88,6 +104,7 @@ function sgNoteDelete(token, noteId) {
   var s = sgStaff_(token), who = sgWho_(s); noteId = String(noteId || '');
   var n = sgdNotes_().filter(function (x) { return x.id === noteId; })[0]; if (!n) throw new Error('That note is already gone.');
   if (n.byId && n.byId !== who.id && !sgIsHead_(s)) throw new Error('Only the person who wrote it (or the Head of School) can delete it.');
+  if (n.kind === 'reply') throw new Error('A reply to a boy is kept for good, so it cannot be deleted.');
   sgLock_(function () { sgdTab_(SGD.NOTE, SGD.NOTE_H).appendRow([new Date(), noteId, n.sid, who.id || '', who.name || 'Staff', n.kind, '', false, true]); });
   return sgNotes(token, n.sid);
 }

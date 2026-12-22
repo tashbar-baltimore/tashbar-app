@@ -32,11 +32,10 @@ try{ if(!document.getElementById('kkr-css')){ const s=document.createElement('st
 .kkov2 .kkbar{display:flex;justify-content:flex-end;padding:6px 10px;background:#FFF6D8}
 .kkov2 .kkx{border:0;border-radius:14px;padding:10px 18px;font:inherit;font-weight:900;font-size:18px;background:#1F2A44;color:#fff;cursor:pointer;min-height:48px}
 .kkov2 iframe{flex:1;width:100%;border:0;background:#E8F6FF}`; document.head.appendChild(s); } }catch(e){}
-const _find=window.tlFindLevelCard;
-window.tlFindLevelCard=function(st){ let h=''; try{ h=_find?_find(st):''; }catch(e){}
+(window.TL_SUBJECT||Object)(function(st){ let h='';
   try{ me(); if(st&&A.view==='hub'&&on(st)){ const d=doneMap(st), n=Object.keys(d).length;
     h+='<section class="kricard" data-kricard="1"><span class="ki" aria-hidden="true">🔤</span><span class="kt"><b>Kriyah</b><small>47 lessons: the Aleph-Beis, the nekudos, blending, Kriyah 3 and Kriyah 4.'+(n?' You finished '+n+' of 47.':'')+'</small></span><button type="button" data-kk2="open">Play</button></section>'; } }catch(e){}
-  return h; };
+  return h; });
 function open(id){ close(true); const st=A&&A.st; const ov=document.createElement('div'); ov.className='kkov2'; ov.id='kkov2';
   ov.innerHTML='<div class="kkbar"><button class="kkx" type="button" data-kk2="close" aria-label="Close Kriyah">✕ Done</button></div><iframe title="Kriyah" sandbox="allow-scripts" allow="autoplay"></iframe>';
   document.body.appendChild(ov);

@@ -11,6 +11,7 @@
    tenframe  {type:'tenframe', n:7, start:0}                  tap (or drag the dot) to fill the frame until it shows n
              {type:'tenframe', n:4, start:9}                  take away: start > n, he taps dots OFF until n are left (n can be 0)
    hop       {type:'hop', start:3, add:4, unit:1, from, to}   hop the frog on a number line; lands on start + add
+             {type:'hop', ..., land:true}                     he taps the number where the frog will land; the hops then draw (one thinking tap, Gr 2+)
    count     {type:'count', n:6, pic:'🍎', o:['5','6','7']}   tap each picture to count, then pick the number
    blocks    {type:'blocks', n:14}                            build n with tens and ones
    tiles     {type:'tiles', w:['c','a','t'], extra:['b'], he:false, hear:'cat'}   put tiles in order
@@ -18,6 +19,7 @@
    match     {type:'match', pairs:[['🍎','a'],['🐝','b']]}    pair each left with its right
    sort      {type:'sort', bins:['Circle','Not a circle'], cards:[['⚪',0],['🔺',1]]}   cards into 2-3 bins
    trace     {type:'trace', glyph:'b', he:false}              finger-trace the dotted letter; passes at about 80% covered
+             {type:'trace', glyph:'dog', lines:true}          the same on three writing lines (top, dashed middle, the line), so tall, small and tail letters show
    listen    {type:'listen', hear:'buh', clip:'letter-sound:b', o:['b','d','p'], a:'b', he:false}   hear it, tap the match
    pic:'art:apple' uses the K-1 games' drawn pictures (KMG.ART). Hebrew (he:true) is never spoken by a computer voice; use clip.
    No double slash in this file (HtmlService rule). */
@@ -29,6 +31,8 @@ function shuf(a){ a=a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor
 function shufNot(a){ if(a.length<2) return a.slice(); let b, t=0; do{ b=shuf(a); t++; }while(t<10&&b.every((x,i)=>x===a[i])); return b; }
 function idx(n){ return Array.from({length:n},(_,i)=>i); }
 function pic(x){ x=x==null||x===''?'⭐':S(x);
+  /* clock:7:45 = a still clock showing that time (the clock kind's face, src/CoreKitActs.html) */
+  let ck=/^clock:(\d{1,2}):(\d{2})$/.exec(x); if(ck&&window.TLCORE&&TLCORE.clockModel){ const svg=TLCORE.clockModel({h:+ck[1],m:+ck[2],sm:true}); if(svg) return svg; }
   /* bar:3,3 = one whole bar cut into parts of those sizes (always the same width, so it is the same whole); bar:1,1,1,1*1 colors the first part.
      pie:4 = one pizza cut into 4 equal slices; pie:4*1 colors 1 slice. Drawn like the Watch Me fraction bars. */
   let m=/^bar:(\d+(?:,\d+){0,11})(?:\*(\d+))?$/.exec(x);
@@ -41,8 +45,45 @@ function pic(x){ x=x==null||x===''?'⭐':S(x);
     if(d>1) for(let t=0;t<d;t++) g+='<line x1="0" y1="0" x2="'+pt(t).split(' ')[0]+'" y2="'+pt(t).split(' ')[1]+'" stroke="#1F2A44" stroke-width="5" stroke-linecap="round"/>';
     g+='<circle r="'+R+'" fill="none" stroke="#1F2A44" stroke-width="6"/>';
     return '<svg class="obk-pie" viewBox="-50 -50 100 100" role="img" aria-label="a pizza cut into '+d+' equal slices'+(a?', '+a+' colored':'')+'">'+g+'</svg>'; }
+  m=/^shape:([A-Za-z]+)([#!]?)$/.exec(x);
+  if(m&&SHAPES[m[1]]) return shapeSvg(m[1],m[2]);
+  if(x==='draw:trike') return TRIKE;
+  m=/^grid:([1-6])x([1-6])$/.exec(x);
+  if(m) return gridSvg(+m[1],+m[2]);
   if(/^art:/.test(x)&&window.KMG&&KMG.ART){ const f=KMG.ART[x.slice(4)]; if(typeof f==='function') try{ return '<span class="obk-art">'+f()+'</span>'; }catch(e){} return '⭐'; }
   return E(x); }
+/* shape:NAME = a big drawn shape with a dot on every corner (so a boy can count sides and corners); shape:NAME# numbers the sides;
+   shape:NAME! adds the math marks: a little box on each square corner and tick marks on equal sides. The spoken label is only "a shape".
+   grid:RxC = a rectangle cut into R rows and C columns of equal squares, one color per row (R and C 1 to 6). HoS 2026-11-29 Round 2: drawn, not emoji. */
+const SHAPES={
+  tri:[[0,-40],[44,36],[-44,36]], sq:[[-36,-36],[36,-36],[36,36],[-36,36]], sqs:[[-26,-20],[26,-20],[26,32],[-26,32]], sqr:[[-19.13,-41.01],[41.01,-19.13],[19.13,41.01],[-41.01,19.13]], rectn:[[-38,-30],[38,-30],[38,30],[-38,30]], sqt:[[0,-46],[46,0],[0,46],[-46,0]],
+  rect:[[-48,-22],[48,-22],[48,22],[-48,22]], rhomb:[[-19.25,-30],[46.75,-30],[19.25,30],[-46.75,30]], trap:[[-24,-28],[24,-28],[46,28],[-46,28]],
+  kite:[[0,-46],[30,-14],[0,46],[-30,-14]], quad:[[-40,-30],[30,-42],[44,34],[-30,24]],
+  pent:[0,1,2,3,4].map(k=>{ const a=(-90+72*k)*Math.PI/180; return [+(46*Math.cos(a)).toFixed(2),+(46*Math.sin(a)).toFixed(2)]; }),
+  house:[[0,-44],[40,-8],[40,40],[-40,40],[-40,-8]],
+  hex:[0,1,2,3,4,5].map(k=>{ const a=(-90+60*k)*Math.PI/180; return [+(46*Math.cos(a)).toFixed(2),+(46*Math.sin(a)).toFixed(2)]; }),
+  hexL:[[-40,-44],[-6,-44],[-6,10],[40,10],[40,44],[-40,44]] };
+const SHAPE_FILL={ tri:'#FF8A3D', sq:'#3B8FE8', sqs:'#FF8A3D', sqr:'#FFC940', rectn:'#14A3A3', sqt:'#3B8FE8', rect:'#4CB944', rhomb:'#9B5DE5', trap:'#FFC940', kite:'#E8433A', quad:'#14A3A3', pent:'#FFC940', house:'#E8433A', hex:'#9B5DE5', hexL:'#14A3A3' };
+function shapeSvg(name,mark){ const P=SHAPES[name], n=P.length, f=v=>(+v).toFixed(1); let g='<polygon points="'+P.map(p=>f(p[0])+','+f(p[1])).join(' ')+'" fill="'+SHAPE_FILL[name]+'" stroke="#1F2A44" stroke-width="5" stroke-linejoin="round"/>';
+  const side=i=>{ const a=P[i], b=P[(i+1)%n], dx=b[0]-a[0], dy=b[1]-a[1], L=Math.hypot(dx,dy); return {a:a,b:b,mx:(a[0]+b[0])/2,my:(a[1]+b[1])/2,ux:dx/L,uy:dy/L,L:L}; };
+  if(mark==='!'){ const lens=[]; for(let i=0;i<n;i++){ const L=Math.round(side(i).L); if(lens.indexOf(L)<0) lens.push(L); }
+    for(let i=0;i<n;i++){ const s=side(i), same=P.filter((_,j)=>Math.round(side(j).L)===Math.round(s.L)).length; if(same<2) continue; const k=lens.indexOf(Math.round(s.L))+1;
+      for(let t=0;t<k;t++){ const o=(t-(k-1)/2)*8, cx=s.mx+s.ux*o, cy=s.my+s.uy*o; g+='<line x1="'+f(cx-s.uy*9)+'" y1="'+f(cy+s.ux*9)+'" x2="'+f(cx+s.uy*9)+'" y2="'+f(cy-s.ux*9)+'" stroke="#1F2A44" stroke-width="4.5" stroke-linecap="round"/>'; } }
+    for(let i=0;i<n;i++){ const v=P[i], s1=side(i), s0=side((i+n-1)%n), ax=s1.ux, ay=s1.uy, bx=-s0.ux, by=-s0.uy; if(Math.abs(ax*bx+ay*by)>0.02) continue; const q=14;
+      g+='<path d="M'+f(v[0])+' '+f(v[1])+' L'+f(v[0]+ax*q)+' '+f(v[1]+ay*q)+' L'+f(v[0]+ax*q+bx*q)+' '+f(v[1]+ay*q+by*q)+' L'+f(v[0]+bx*q)+' '+f(v[1]+by*q)+' Z" fill="#fff" fill-opacity=".85" stroke="#1F2A44" stroke-width="4"/>'; } }
+  if(mark==='#') for(let i=0;i<n;i++){ const s=side(i), cx=s.mx*1.32, cy=s.my*1.32; g+='<circle cx="'+f(cx)+'" cy="'+f(cy)+'" r="8.5" fill="#fff" stroke="#1F2A44" stroke-width="2"/><text x="'+f(cx)+'" y="'+f(cy+4.5)+'" font-size="13" font-weight="800" text-anchor="middle" fill="#1F2A44">'+(i+1)+'</text>'; }
+  P.forEach(p=>{ g+='<circle cx="'+f(p[0])+'" cy="'+f(p[1])+'" r="4.5" fill="#1F2A44"/>'; });
+  return '<svg class="obk-shape" width="1.7em" height="1.7em" viewBox="-62 -62 124 124" role="img" aria-label="a shape">'+g+'</svg>'; }
+/* draw:trike = a tricycle with its 3 wheels plain to count (a THINK picture for the "tri" code). */
+const TRIKE='<svg class="obk-shape" width="1.7em" height="1.7em" viewBox="0 0 120 100" role="img" aria-label="a tricycle">'+
+  '<path d="M21 79 L50 79 M36 79 L60 46 L84 40 M92 72 L80 24 M71 22 L89 22" fill="none" stroke="#E8433A" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>'+
+  '<rect x="50" y="40" width="20" height="7" rx="3" fill="#1F2A44"/>'+
+  [[92,72,20],[21,79,12],[50,79,12]].map(w=>'<circle cx="'+w[0]+'" cy="'+w[1]+'" r="'+w[2]+'" fill="#fff" stroke="#1F2A44" stroke-width="5"/><circle cx="'+w[0]+'" cy="'+w[1]+'" r="3" fill="#1F2A44"/>').join('')+'</svg>';
+function gridSvg(r,c){ const s=20, cols=['#FF8A3D','#3B8FE8','#4CB944','#9B5DE5','#FFC940','#E8433A']; let g='';
+  for(let i=0;i<r;i++) for(let j=0;j<c;j++) g+='<rect x="'+(2+j*s)+'" y="'+(2+i*s)+'" width="'+s+'" height="'+s+'" fill="'+cols[i]+'" stroke="#1F2A44" stroke-width="1.5"/>';
+  g+='<rect x="2" y="2" width="'+(c*s)+'" height="'+(r*s)+'" fill="none" stroke="#1F2A44" stroke-width="3.5"/>';
+  return '<svg class="obk-grid" viewBox="0 0 '+(c*s+4)+' '+(r*s+4)+'" width="'+(c*0.62).toFixed(2)+'em" height="'+(r*0.62).toFixed(2)+'em" role="img" aria-label="a rectangle with '+r+' rows and '+c+' columns of squares">'+g+'</svg>'; }
+const alt=x=>/^(shape|grid|bar|pie|art):/.test(S(x))?'a picture':S(x);   /* spoken name of a card: never the picture code */
 const tp=x=>/^(bar|pie):/.test(S(x))?pic(x):E(x);   /* tiles: text, or a bar/pie picture */
 function numChoices(n){ const set=[n]; [n+1,n-1,n+2,n-2].forEach(v=>{ if(set.length<3&&v>=0&&set.indexOf(v)<0) set.push(v); }); return shuf(set).map(String); }
 function heCls(d){ return d.he?' obk-he':''; }
@@ -84,23 +125,30 @@ T.hop={ check:true,
     const r=T.hop.rng(d), b=d.start+d.add; if(d.start<r[0]||d.start>r[1]||b<r[0]||b>r[1]) return 'start and the landing number must be on the line (from..to)';
     if((r[1]-r[0])/u>20) return 'the line is too long: at most 20 hops from one end to the other'; return ''; },
   init(d){ return {pos:d.start, path:[d.start]}; },
-  say(d){ const n=Math.abs(d.add)/T.hop.u(d), u=T.hop.u(d); return 'Start at '+d.start+'. Hop '+(d.add>0?'':'back ')+n+' '+(u>1?(n===1?'jump':'jumps')+' of '+u:(n===1?'time':'times'))+'. Where do you land?'; },
-  how(d){ return 'Put the frog on '+d.start+'. Tap Hop and count each hop out loud: 1, 2, 3. Stop when you have done them all.'; },
+  say(d){ const n=Math.abs(d.add)/T.hop.u(d), u=T.hop.u(d); return 'Start at '+d.start+'. Hop '+(d.add>0?'':'back ')+n+' '+(u>1?(n===1?'jump':'jumps')+' of '+u:(n===1?'time':'times'))+'. Where do you land?'+(d.land?' Tap it.':''); },
+  how(d){ return d.land?'Count the hops in your head from '+d.start+'. Tap the number where the frog lands.':'Put the frog on '+d.start+'. Tap Hop and count each hop out loud: 1, 2, 3. Stop when you have done them all.'; },
   label(d){ return 'Number line: '+d.start+(d.add>0?' + ':' - ')+Math.abs(d.add); },
   view(d,s,c){ const r=T.hop.rng(d), u=T.hop.u(d), W=340, pad=18, n=(r[1]-r[0])/u, sx=v=>pad+(v-r[0])*(W-2*pad)/Math.max(1,r[1]-r[0]);
-    const fs=n<=10?13:n<=15?11:9.5; let g='<svg class="obk-nl" viewBox="0 0 '+W+' 112" role="img" aria-label="number line from '+r[0]+' to '+r[1]+', the frog is on '+s.pos+'">';
+    const fs=n<=10||(d.land&&n<=12)?13:n<=15?11:9.5; let g='<svg class="obk-nl" viewBox="0 0 '+W+' 112" role="img" aria-label="number line from '+r[0]+' to '+r[1]+', the frog is on '+s.pos+'">';
     g+='<line x1="'+pad+'" y1="86" x2="'+(W-pad)+'" y2="86" stroke="#1F2A44" stroke-width="3"/>';
-    for(let v=r[0];v<=r[1]+1e-9;v+=u){ const x=sx(v); g+='<line x1="'+x+'" y1="79" x2="'+x+'" y2="93" stroke="#1F2A44" stroke-width="2"/><text x="'+x+'" y="109" font-size="'+fs+'" text-anchor="middle" fill="#1F2A44" font-weight="'+(v===d.start?'900':'600')+'">'+v+'</text>'; }
+    const t0=d.land?d.start-Math.floor((d.start-r[0])/u+1e-9)*u:r[0];   /* tap-to-land: the marks run from the start number, so every landing spot has a mark */
+    for(let v=t0;v<=r[1]+1e-9;v+=u){ const x=sx(v); g+='<line x1="'+x+'" y1="79" x2="'+x+'" y2="93" stroke="#1F2A44" stroke-width="2"/><text x="'+x+'" y="109" font-size="'+fs+'" text-anchor="middle" fill="#1F2A44" font-weight="'+(v===d.start?'900':'600')+'">'+v+'</text>'; }
     g+='<circle cx="'+sx(d.start)+'" cy="86" r="5" fill="#3B6FD8"/>';
     for(let k=0;k+1<s.path.length;k++){ const x1=sx(s.path[k]), x2=sx(s.path[k+1]), mx=(x1+x2)/2; g+='<path d="M'+x1+' 80 Q'+mx+' 46 '+x2+' 80" fill="none" stroke="#FF7A3D" stroke-width="3" stroke-dasharray="5 4"/>'; }
-    g+='<text x="'+sx(s.pos)+'" y="74" font-size="30" text-anchor="middle">🐸</text></svg>';
+    g+='<text x="'+sx(s.pos)+'" y="74" font-size="30" text-anchor="middle">🐸</text>';
+    g+='</svg>';
     const hops=Math.round(Math.abs(s.pos-d.start)/u);
+    if(d.land){ let bt=''; for(let v=t0;v<=r[1]+1e-9;v+=u) if(v!==d.start) bt+='<button class="obk-btn'+(v===s.pos?' obk-pri':'')+'" data-obk="land" data-k="'+v+'" aria-label="the frog lands on '+v+'">'+v+'</button>';   /* big number buttons: every target 44 px or more */
+      return g+'<p class="obk-count sm" aria-live="polite">'+(s.pos===d.start?'Tap the number where the frog lands.':'Hops: '+hops)+'</p><div class="obk-row obk-land">'+bt+'</div>'; }
     return g+'<p class="obk-count sm" aria-live="polite">Hops: '+hops+(c.guided?' of '+Math.round(Math.abs(d.add)/u):'')+'</p>'+
       '<div class="obk-row"><button class="obk-btn" data-obk="back" aria-label="Hop back"'+(s.pos-u<r[0]-1e-9?' disabled':'')+'>◀ Hop</button><button class="obk-btn obk-pri'+(c.guided&&hops<Math.abs(d.add)/u&&d.add>0?' obk-pulse':'')+'" data-obk="fwd" aria-label="Hop forward"'+(s.pos+u>r[1]+1e-9?' disabled':'')+'>Hop ▶</button></div>'; },
-  tap(d,s,a){ const r=T.hop.rng(d), u=T.hop.u(d); let np=s.pos; if(a==='fwd') np=s.pos+u; else if(a==='back') np=s.pos-u; else return;
+  tap(d,s,a,k){ const r=T.hop.rng(d), u=T.hop.u(d); let np=s.pos;
+    if(a==='land'){ const v=+k; if(!num(v)||v<r[0]-1e-9||v>r[1]+1e-9||v===d.start) return; const st=v>d.start?u:-u; s.path=[d.start]; for(let w=d.start;Math.abs(v-w)>=u-1e-9;){ w+=st; s.path.push(w); } s.pos=v; return; }
+    if(a==='fwd') np=s.pos+u; else if(a==='back') np=s.pos-u; else return;
     if(np<r[0]-1e-9||np>r[1]+1e-9) return; if(s.path.length>1&&s.path[s.path.length-2]===np) s.path.pop(); else s.path.push(np); s.pos=np; },
   ready(d,s){ return s.pos!==d.start; },
   judge(d,s){ const b=d.start+d.add; if(s.pos===b) return {ok:true}; const past=d.add>0?s.pos>b:s.pos<b;
+    if(d.land) return {ok:false,msg:'Count the orange hops. Are there '+Math.abs(d.add)/T.hop.u(d)+'? Tap again.'};
     return {ok:false,msg:past?'Too far! Hop back and count the hops again.':'Keep hopping. Count every hop.'}; },
   solve(d,s){ const u=T.hop.u(d), st=d.add>0?u:-u; s.path=[d.start]; for(let v=d.start;v!==d.start+d.add;){ v+=st; s.path.push(v); } s.pos=d.start+d.add; } };
 
@@ -171,7 +219,7 @@ T.findall={
   label(d){ return 'Find every '+T.findall.tg(d)[0]; },
   view(d,s,c){ const t=T.findall.tg(d), tot=d.grid.filter(x=>t.indexOf(S(x))>=0).length, got=Object.keys(s.found).length;
     const firstLeft=d.grid.findIndex((x,i)=>t.indexOf(S(x))>=0&&!s.found[i]);
-    let h='<div class="obk-find'+heCls(d)+(d.grid.length>12?' many':'')+'">'; d.grid.forEach((x,i)=>{ h+='<button class="obk-fc'+(s.found[i]?' on':'')+(s.bad===i?' obk-shake':'')+((c.guided&&!got||c.hint)&&i===firstLeft?' obk-pulse':'')+'" data-obk="cell" data-k="'+i+'"'+(s.found[i]?' disabled':'')+'>'+pic(x)+(s.found[i]?'<b>✓</b>':'')+'</button>'; });
+    let h='<div class="obk-find'+heCls(d)+(d.grid.length>12?' many':'')+(d.grid.some(x=>S(x).length>5)?' long':'')+(d.grid.some(x=>S(x).length>18)?' longtext':'')+'">'; d.grid.forEach((x,i)=>{ h+='<button class="obk-fc'+(s.found[i]?' on':'')+(s.bad===i?' obk-shake':'')+((c.guided&&!got||c.hint)&&i===firstLeft?' obk-pulse':'')+'" data-obk="cell" data-k="'+i+'"'+(s.found[i]?' disabled':'')+'>'+pic(x)+(s.found[i]?'<b>✓</b>':'')+'</button>'; });
     return h+'</div><p class="obk-count sm" aria-live="polite">Found '+got+(c.guided?' of '+tot:'')+'</p>'; },
   tap(d,s,a,k){ if(a!=='cell') return; const i=+k, t=T.findall.tg(d); if(s.found[i]) return; s.bad=-1;
     if(t.indexOf(S(d.grid[i]))>=0){ s.found[i]=1; const tot=d.grid.filter(x=>t.indexOf(S(x))>=0).length; return Object.keys(s.found).length>=tot?'ok':undefined; }
@@ -204,7 +252,7 @@ T.sort={
   say(){ return 'Where does it go? Tap the right box.'; },
   how(){ return 'Look at the card. Which box is it like? Tap that box, or drag the card into it.'; },
   label(d){ return 'Sort into '+d.bins.join(' / '); },
-  view(d,s,c){ const cur=T.sort.cur(s); let h='<div class="obk-card-wrap">'+(cur==null?'<span class="obk-note">All sorted!</span>':'<button class="obk-card'+(s.bad?' obk-shake':'')+'" data-obk="card" data-k="'+cur+'" data-obk-drag="card" aria-label="card: '+E(d.cards[cur][0])+'">'+pic(d.cards[cur][0])+'</button>')+'</div>';
+  view(d,s,c){ const cur=T.sort.cur(s); let h='<div class="obk-card-wrap">'+(cur==null?'<span class="obk-note">All sorted!</span>':'<button class="obk-card'+(s.bad?' obk-shake':'')+'" data-obk="card" data-k="'+cur+'" data-obk-drag="card" aria-label="card: '+E(alt(d.cards[cur][0]))+'">'+pic(d.cards[cur][0])+'</button>')+'</div>';
     h+='<div class="obk-bins n'+d.bins.length+'">'+d.bins.map((b,j)=>'<button class="obk-bin'+(c.hint&&cur!=null&&d.cards[cur][1]===j?' obk-pulse':'')+'" data-obk="bin" data-k="'+j+'" data-obk-drop="bin"><span class="obk-bin-t">'+E(b)+'</span><span class="obk-bin-in">'+
       Object.keys(s.place).filter(i=>s.place[i]===j).map(i=>'<i>'+pic(d.cards[i][0])+'</i>').join('')+'</span></button>').join('')+'</div>';
     return h; },
@@ -222,7 +270,7 @@ T.trace={ check:true, needsMount:true,
   say(d){ return 'Trace the '+(d.name||S(d.glyph))+' with your finger. Stay on the dots.'; },
   how(){ return 'Start at the top. Keep your finger on the dots and go slowly. Cover all the dots.'; },
   label(d){ return 'Trace '+S(d.glyph); },
-  font(d){ const n=S(d.glyph).length, px=n===1?230:n===2?150:105; return d.he?'bold '+px+'px "Frank Ruhl Libre","Noto Serif Hebrew",serif':'bold '+px+'px "Nunito","Arial Rounded MT Bold",Arial,sans-serif'; },
+  font(d){ const n=S(d.glyph).length, px=n===1?230:n===2?150:d.lines?122:105; return d.he?'bold '+px+'px "Frank Ruhl Libre","Noto Serif Hebrew",serif':'bold '+px+'px "Nunito","Arial Rounded MT Bold",Arial,sans-serif'; },
   targets(d){ try{ const cv=document.createElement('canvas'); cv.width=TR.W; cv.height=TR.W; const x=cv.getContext('2d'); x.font=T.trace.font(d); x.textAlign='center'; x.textBaseline='middle'; x.fillStyle='#000'; x.fillText(S(d.glyph),TR.W/2,TR.W/2+8);
       const px=x.getImageData(0,0,TR.W,TR.W).data, n=TR.W/TR.G, out=[];
       for(let cy=0;cy<n;cy++) for(let cx=0;cx<n;cx++){ let ink=0; [[.5,.5],[.25,.25],[.75,.25],[.25,.75],[.75,.75]].forEach(o=>{ const X=Math.floor((cx+o[0])*TR.G), Y=Math.floor((cy+o[1])*TR.G); if(px[(Y*TR.W+X)*4+3]>110) ink++; }); if(ink>=2) out.push(cy*n+cx); }
@@ -232,10 +280,17 @@ T.trace={ check:true, needsMount:true,
     for(let cy=Math.max(0,Math.floor((y-r)/TR.G));cy<=Math.min(n-1,Math.floor((y+r)/TR.G));cy++) for(let cx=Math.max(0,Math.floor((x-r)/TR.G));cx<=Math.min(n-1,Math.floor((x+r)/TR.G));cx++){
       const mx=(cx+.5)*TR.G, my=(cy+.5)*TR.G; if((mx-x)*(mx-x)+(my-y)*(my-y)<=r*r){ const i=cy*n+cx; if(set[i]) s.hit[i]=1; else s.stray[i]=1; } } },
   draw(cv,d,s){ const x=cv.getContext('2d'); if(!x) return; x.clearRect(0,0,TR.W,TR.W); x.font=T.trace.font(d); x.textAlign='center'; x.textBaseline='middle';
+    if(d.lines&&!d.he) T.trace.lines(x);
     x.fillStyle='#EFE9DD'; x.fillText(S(d.glyph),TR.W/2,TR.W/2+8); x.save(); x.setLineDash([2,11]); x.lineCap='round'; x.lineWidth=6; x.strokeStyle='#8E97AA'; x.strokeText(S(d.glyph),TR.W/2,TR.W/2+8); x.restore();
     if(s.solved){ x.fillStyle='rgba(30,158,98,.85)'; x.fillText(S(d.glyph),TR.W/2,TR.W/2+8); return; }
     x.strokeStyle='rgba(30,158,98,.78)'; x.fillStyle='rgba(30,158,98,.78)'; x.lineCap='round'; x.lineJoin='round'; x.lineWidth=TR.R*1.4;
     s.strokes.forEach(st=>{ if(st.length===1){ x.beginPath(); x.arc(st[0][0],st[0][1],TR.R*.7,0,7); x.fill(); return; } x.beginPath(); x.moveTo(st[0][0],st[0][1]); st.slice(1).forEach(p=>x.lineTo(p[0],p[1])); x.stroke(); }); },
+  /* lines:true (handwriting, HoS Round 2): the three writing lines behind the letters, measured from the font: top line (tall letters reach it),
+     dashed middle line (small letters stop there), the line every letter sits on (red), and a light line where tails end. Not part of the dots. */
+  lines(x){ const y0=TR.W/2+8, m=c=>x.measureText(c), top=y0-m('h').actualBoundingBoxAscent, mid=y0-m('x').actualBoundingBoxAscent, base=y0+m('x').actualBoundingBoxDescent, tail=y0+m('g').actualBoundingBoxDescent;
+    if(!(top<mid&&mid<base&&base<tail)) return;
+    const ln=(y,c,w,dash)=>{ x.save(); x.beginPath(); x.setLineDash(dash||[]); x.lineWidth=w; x.strokeStyle=c; x.moveTo(8,y); x.lineTo(TR.W-8,y); x.stroke(); x.restore(); };
+    ln(top,'#7FA7E8',3); ln(mid,'#9DB7E8',3,[10,9]); ln(base,'#D9534F',4); ln(tail,'#C9D3E0',2); },
   mount(root,d,s){ const cv=root.querySelector('canvas[data-obk-trace]'); if(!cv) return; if(!s.tgt) s.tgt=T.trace.targets(d); T.trace.draw(cv,d,s);
     let down=false; const pt=e=>{ const r=cv.getBoundingClientRect(); return [ (e.clientX-r.left)*TR.W/Math.max(1,r.width), (e.clientY-r.top)*TR.W/Math.max(1,r.height) ]; };
     const add=(e,start)=>{ if(s.over||s.solved) return; const p=pt(e); if(start) s.strokes.push([p]); else { const st=s.strokes[s.strokes.length-1]; if(st) st.push(p); }
@@ -272,7 +327,8 @@ function txtRects(el){ const out=[], w=document.createTreeWalker(el,NodeFilter.S
   return out; }
 function fitBad(el,want){ const R=txtRects(el); if(!R.length) return false; const b=el.getBoundingClientRect(), cs=getComputedStyle(el), lo=b.left+parseFloat(cs.borderLeftWidth||0)+1, hi=b.right-parseFloat(cs.borderRightWidth||0)-1, tops=[];
   for(let i=0;i<R.length;i++){ const q=R[i]; if(q.left<lo-1||q.right>hi+1) return true; if(!tops.some(t=>Math.abs(t-q.top)<4)) tops.push(q.top); } return tops.length>want; }
-function fitOne(el){ if(!el.textContent.trim()) return; el.style.fontSize=''; el.style.overflowWrap=''; const want=Math.max(2,(el.textContent.match(/\n/g)||[]).length+1);
+function fitOne(el){ if(!el.textContent.trim()||el.classList.contains('ob-story')) return;   /* the problem in the reading panel wraps at its reading size, never shrinks (issue #1015: on a phone it printed at 10 px) */
+  el.style.fontSize=''; el.style.overflowWrap=''; const want=Math.max(2,(el.textContent.match(/\n/g)||[]).length+1);
   if(!fitBad(el,want)) return; const f0=parseFloat(getComputedStyle(el).fontSize)||20; let f=f0;
   for(let k=0;k<10&&f>f0*0.45&&fitBad(el,want);k++){ f=Math.max(f0*0.45,f*0.88); el.style.fontSize=f.toFixed(1)+'px'; }
   if(fitBad(el,want)) el.style.overflowWrap='anywhere'; }   /* still too long at the smallest size: break the word rather than stick out */
@@ -287,8 +343,8 @@ const OBK=window.OBK={
     if(d.why&&(!d.why.q||!isArr(d.why.o)||d.why.o.map(S).indexOf(S(d.why.a))<0)) return d.type+': why needs q, o and a (a is one of o)';
     return ''; },
   init(d,c){ const s=ty(d).init(d,c||{}); return Object.assign(s,{misses:0,msg:'',over:false,ok:false,solved:false}); },
-  isCheck(d){ return !!ty(d).check; },
-  say(d){ return d.say||ty(d).say(d); },
+  isCheck(d){ const c=ty(d).check; return !!(typeof c==='function'?c(d):c); },   /* a kind may have Check for some of its tasks only (scene3d) */
+  say(d,s){ const t=ty(d); return (s&&t.sayNow&&t.sayNow(d,s))||d.say||t.say(d); },   /* a kind with steps (voice) may say what to do on each step */
   how(d){ return d.how||ty(d).how(d); },
   label(d){ return d.label||ty(d).label(d); },
   view(d,s,c){ return ty(d).view(d,s,c||{}); },
@@ -317,7 +373,7 @@ function zoneAt(x,y){ const t=document.elementFromPoint(x,y); return t&&t.closes
 document.addEventListener('pointerdown',e=>{ const el=e.target&&e.target.closest?e.target.closest('[data-obk-drag]'):null; if(!el||el.disabled) return; drag={el,x:e.clientX,y:e.clientY,g:null,hot:null}; },true);
 document.addEventListener('pointermove',e=>{ if(!drag) return; const dx=e.clientX-drag.x, dy=e.clientY-drag.y;
   if(!drag.g){ if(dx*dx+dy*dy<144) return; const r=drag.el.getBoundingClientRect(), g=drag.el.cloneNode(true); g.removeAttribute('data-obk'); g.removeAttribute('data-obk-drag');
-    g.classList.add('obk-ghost'); g.style.width=r.width+'px'; g.style.height=r.height+'px'; document.body.appendChild(g); drag.g=g; drag.el.classList.add('obk-lift'); }
+    g.classList.add('obk-ghost'); g.style.width=r.width+'px'; g.style.height=r.height+'px'; document.body.appendChild(g); drag.g=g; drag.el.classList.add('obk-lift'); try{ if(window.TLK&&TLK.sfx) TLK.sfx('pick'); }catch(x){} }
   drag.g.style.left=(e.clientX-drag.g.offsetWidth/2)+'px'; drag.g.style.top=(e.clientY-drag.g.offsetHeight/2)+'px';
   const z=zoneAt(e.clientX,e.clientY); if(drag.hot&&drag.hot!==z) drag.hot.classList.remove('obk-hot'); if(z) z.classList.add('obk-hot'); drag.hot=z; },true);
 function endDrag(e,cancel){ if(!drag) return; const d=drag; drag=null; if(!d.g) return; d.g.remove(); d.el.classList.remove('obk-lift'); if(d.hot) d.hot.classList.remove('obk-hot');
@@ -335,6 +391,7 @@ OBK.css=function(){ if(document.getElementById('obk-css')) return; const s=docum
 .obk-count{ font-size:calc(var(--fs) * 1.6); font-weight:900; color:#3B6FD8; margin:0; min-width:56px; text-align:center; } .obk-count.sm{ font-size:var(--fs); }
 .obk-btn{ min-height:var(--tap); min-width:var(--tap); padding:8px 20px; border-radius:20px; border:3px solid #E4DED2; background:#fff; font-size:var(--fs); font-weight:900; display:inline-flex; align-items:center; gap:8px; justify-content:center; box-shadow:0 4px 0 #E4DED2; }
 .obk-btn:active{ transform:translateY(3px); box-shadow:0 1px 0 #E4DED2; } .obk-btn:disabled{ opacity:.4; }
+.obk-land{ gap:8px; } .obk-land .obk-btn{ padding:6px 10px; min-width:52px; }
 .obk-btn.obk-pri{ border-color:#3B6FD8; color:#2A55B0; box-shadow:0 4px 0 #C9D7F5; }
 .obk-hear.big{ font-size:44px; width:96px; height:96px; border-radius:50%; padding:0; }
 .obk-opts{ display:flex; gap:12px; justify-content:center; flex-wrap:wrap; width:100%; }
@@ -345,6 +402,8 @@ OBK.css=function(){ if(document.getElementById('obk-css')) return; const s=docum
 .obk-bar{ display:flex; width:3.6em; max-width:100%; height:.9em; border:3px solid #1F2A44; border-radius:6px; overflow:hidden; background:#fff; margin:auto; box-sizing:border-box; }
 .obk-bar .p{ display:block; min-width:0; border-right:3px solid #1F2A44; background:#fff; } .obk-bar .p:last-child{ border-right:0; } .obk-bar .p.a{ background:#FFB347; }
 .obk-pie{ display:block; width:1.5em; height:1.5em; margin:auto; }
+.obk-shape{ display:block; width:1.7em; height:1.7em; margin:auto; } .obk-grid{ display:block; max-width:100%; margin:auto; }
+.ob-kpic .obk-shape{ width:2.8em; height:2.8em; } .obk-card .obk-shape{ width:2.8em; height:2.8em; } .obk-opt .obk-shape{ width:3.2em; height:3.2em; max-width:100%; } .obk-fc .obk-shape{ width:2.6em; height:2.6em; max-width:100%; max-height:100%; }
 .obk-tf{ display:flex; flex-direction:column; gap:10px; align-items:center; }
 .obk-tf-f{ display:grid; grid-template-columns:repeat(5,minmax(0,var(--cell))); gap:5px; padding:6px; background:#fff; border:3px solid #1F2A44; border-radius:10px; --cell:min(64px,calc((100vw - 84px) / 5)); }
 .obk-cell{ width:var(--cell); height:var(--cell); border:2px solid #D8D1C2; border-radius:8px; background:#FBF9F4; position:relative; padding:0; }
@@ -367,7 +426,11 @@ OBK.css=function(){ if(document.getElementById('obk-css')) return; const s=docum
 .obk-slot.full{ border-style:solid; border-color:#3B6FD8; background:#EEF3FD; } .obk-slot .ghost{ opacity:.25; }
 .obk-tile{ min-width:var(--tap); height:var(--tap); padding:0 10px; border-radius:14px; border:3px solid #E4DED2; background:#fff; font-size:calc(var(--fs) * 1.4); font-weight:900; box-shadow:0 4px 0 #E4DED2; }
 .obk-tile.gone{ display:inline-block; visibility:hidden; }
-.obk-find{ display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; width:100%; max-width:420px; } .obk-find.many{ grid-template-columns:repeat(5,minmax(0,1fr)); gap:8px; }
+.obk-find{ display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; width:100%; max-width:420px; }
+.obk-find.long{ grid-template-columns:repeat(3,minmax(0,1fr)); max-width:520px; }   /* long words (6+ letters) never break mid-word: three to a row */
+.obk-find.long .obk-fc{ word-break:keep-all; overflow-wrap:normal; hyphens:none; }
+.obk-find.longtext{ grid-template-columns:repeat(2,minmax(0,1fr)); max-width:640px; } .obk-find.longtext .obk-fc{ font-size:calc(var(--fs) * 1.05); line-height:1.3; padding:10px 12px; text-align:start; }   /* a sentence (19+ letters) per card: two to a row */
+@media (max-width:480px){ .obk-find.longtext{ grid-template-columns:1fr; } } .obk-find.many{ grid-template-columns:repeat(5,minmax(0,1fr)); gap:8px; }
 .obk-fc{ position:relative; min-height:var(--tap); border-radius:16px; border:3px solid #E4DED2; background:#fff; font-size:calc(var(--fs) * 1.5); font-weight:900; padding:4px; }
 .obk-find.many .obk-fc{ min-height:60px; font-size:calc(var(--fs) * 1.2); }
 .obk-fc.on{ border-color:#1E9E62; background:#E6F6EE; } .obk-fc b{ position:absolute; top:-8px; right:-6px; width:24px; height:24px; border-radius:50%; background:#1E9E62; color:#fff; font-size:14px; display:grid; place-items:center; }
@@ -395,5 +458,8 @@ OBK.css=function(){ if(document.getElementById('obk-css')) return; const s=docum
 .obk-m,.obk-opt,.obk-bin-t,.obk-card,.obk-fc{ line-height:1.15; text-wrap:balance; }
 .ob-M68 .obk-obj,.ob-M68 .obk-card{ font-size:calc(var(--tap) * .5); }
 `; document.head.appendChild(s); };
+/* Gap A6: the new kinds from CoreKitActs.html join the moment the kit exists. Their own retry timer is held by the parts loader until
+   every piece has run, and a tap replayed at the end used to start a lesson without them (the player then dropped those activities). */
+try{ if(window.TLCORE&&typeof window.TLCORE.joinActs==='function') window.TLCORE.joinActs(); }catch(e){ console.warn('OneBiteKit: joinActs',e); }
 })();
 </script>

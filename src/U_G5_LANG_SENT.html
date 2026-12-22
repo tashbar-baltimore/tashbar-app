@@ -1,0 +1,138 @@
+<script>
+/* U_G5_LANG_SENT.html: Grade 5 sentences, LANG.SENT.L06 (Round 2): combine two sentences into one; appositives; cut it down (tight writing).
+   Built by claude.ai/code/session_0131oV4SPjr9emHwp9PWakdY. Plan: docs/lesson-redesign/plans/G5-LANG.SENT.md.
+   ONE FILE PER UNIT (src/Units.js, HoS 2026-11-29): everything this unit adds lives here, and only this unit's builder edits it.
+   Check-question steps are keyed by their fixed text; packs (HowToDo) load after this file, so KEEP makes each entry a property whose
+   setter keeps these steps (as in U_G3_READ_FLU.html). No double slash in this file. */
+window.ONE_BITE = window.ONE_BITE || {}; window.TL_DO = window.TL_DO || {};
+(function (B, D) {
+  function L(id, f) { var b = B[id] = B[id] || {}; delete b.do; delete b.your; delete b.ready; for (var k in f) b[k] = f[k]; }
+  function KEEP(id, how) { var add = function (v) { if (!v || typeof v !== 'object') return; if (v.q) for (var k in v.q) if (!(k in how.q)) how.q[k] = v.q[k]; if (!how.f && typeof v.f === 'function') how.f = v.f; };
+    add(D[id]); try { Object.defineProperty(D, id, { get: function () { return how; }, set: add, enumerable: true, configurable: true }); } catch (e) { D[id] = how; } }
+
+  L('LANG.SENT.L06.01', {
+    style: 'build',
+    band: 'E45',
+    pic: '🔧',
+    today: 'Combine two short sentences into one',
+    why: 'Short, choppy sentences sound like a robot. Combined ones flow.',
+    hook: { kind: 'compare', pic: '🔧', m: { type: 'photo', id: 'core-f-cast-b23', file: 'core-f-cast-b23.webp', w: 1100, h: 618, alt: 'Four boys in a garage clubhouse with a map and jars of gears, their grandfather in the doorway', cap: 'The Shabbos Street Club' },
+      t: 'The club log says: The wagon was old. The wagon was red.',
+      q: 'Which sounds smoother: two short lines, or one?',
+      pay: 'The old wagon was red. We *combine* short sentences.' },
+    learn: [
+      { t: 'Three ways to *combine* two sentences.',
+        m: { type: 'organizer', shape: 'web', center: 'Ways to combine', cards: ['a joining word: and (more), but (a surprise), so (what happens next)', 'a starting part: When the bell rang, ...', 'tuck it in: The tall tree ...'] },
+        act: { type: 'sort', bins: ['A joining word', 'A starting part', 'Tuck it in'],
+          cards: [['Chaim sanded the wheels, and Avi painted them.', 0], ['The wagon was slow, but it was strong.', 0], ['When the paint dried, we tested it.', 1], ['Because it was late, Saba went home.', 1], ['The squeaky wheel finally turned.', 2], ['The shiny wagon rolled.', 2]],
+          say: 'Sort each sentence by the way it was combined.', how: ['A joining word sits in the middle.', 'A starting part comes first, then a comma.', 'Tuck it in: a describing word moved in.'] } },
+      { t: 'A comma alone cannot *join* two sentences.',
+        act: { type: 'edit', t: 'The wagon rolled, Avi cheered.', fix: [{ at: 'rolled,', to: 'rolled, and', o: ['rolled'], why: 'A comma alone cannot join two sentences. Add and.' }],
+          say: 'Fix the comma that tries to join two sentences.', how: ['Two whole sentences are here.', 'A comma needs a joining word with it.'] } }],
+    play: [
+      { type: 'combine', q: 'The club log, Sunday. The wagon was finally ready. Then it rained! Join the two sentences.', a: 'The wagon was ready.', b: 'It started to rain.', o: ['but', 'so', 'or'], j: 'but',
+        say: 'Join the two sentences with the best word.',
+        how: ['But shows a surprise.', 'So shows what happens next.', 'Ready, then rain: which is it?'],
+        why: { q: 'Why is but the best word?', o: ['The rain is a surprise after getting ready', 'The rain made the wagon ready', 'Ready is the reason for rain'], a: 'The rain is a surprise after getting ready' } },
+      { type: 'write', q: 'Tuck it in. Write these as one sentence: The ramp was steep. The ramp scared Chaim.',
+        keys: [{ w: ['steep'], tip: 'Keep steep.' }, { w: ['ramp'], tip: 'Keep the ramp.' }, { w: ['scared', 'feared', 'scary', 'afraid', 'frightened'], tip: 'Keep what the ramp did.' }],
+        traps: [{ w: ['was steep'], soft: true, tip: 'Tuck steep in front of ramp.' }, { w: ['scared steep'], tip: 'Steep tells about the ramp. Put it right before ramp.' }],
+        min: 4, max: 10, caps: true, model: 'The steep ramp scared Chaim.',
+        say: 'Write one sentence that tells both things.',
+        how: ['Both sentences are about the ramp.', 'Tuck the describing word in front of ramp.'] },
+      { type: 'evidence', q: 'Avi’s page of the club log. One line has a comma that cannot join.', p: ['When Saba came in, we showed him the wagon.', 'He smiled, and he tried the brakes.', 'The brakes held, Saba laughed.', 'Then we all went inside for lunch.'], a: 2,
+        look: 'two sentences joined by a comma alone',
+        say: 'Tap the line that needs a joining word.',
+        how: ['Find each comma.', 'Is there a joining word after it?', 'Or a starting part before it?'],
+        why: { q: 'How could you fix that line?', o: ['Add and after the comma', 'Take out every word', 'Add a question mark'], a: 'Add and after the comma' } }],
+    done: 'Combine with a *joining word*, a starting part, or tuck it in.' });
+
+  L('LANG.SENT.L06.02', {
+    style: 'mission',
+    band: 'E45',
+    pic: '📷',
+    today: 'Rename a noun with an appositive',
+    why: 'An appositive tells who someone is, without a new sentence.',
+    hook: { kind: 'story', pic: '📷', m: { type: 'photo', id: 'core-c45-b4-ch1-photo', file: 'core-c45-b4-ch1-photo.webp', w: 1100, h: 825, alt: 'Zeidy holds an old photograph on Chanukah night while his grandson looks', cap: 'Zeidy’s old photo' },
+      t: 'Gavriel writes: Zeidy, a boy then, smiles in the photo.',
+      q: 'What do the words between the commas tell you?',
+      pay: 'Who Zeidy was! That part is an *appositive*.' },
+    learn: [
+      { t: 'An *appositive* renames. A *prepositional phrase* tells when or where.',
+        m: { type: 'photo', id: 'core-c45-b4-ch1-photo', file: 'core-c45-b4-ch1-photo.webp', w: 1100, h: 825, alt: 'Zeidy holds an old photograph', cap: 'Zeidy, Abba’s father, holds the photo after supper. (Abba’s father renames Zeidy. After supper tells when.)' } },
+      { t: 'Commas go on *both* sides of the appositive.',
+        act: { type: 'edit', t: 'Uncle Nissim our visitor from Paris came too.', fix: [{ at: 'Nissim', to: 'Nissim,', o: ['Nissim.'], why: 'The appositive starts: a comma before it.' }, { at: 'Paris', to: 'Paris,', o: ['Paris.'], why: 'The appositive ends: a comma after it.' }],
+          say: 'Add the two commas around the appositive.', how: ['Find the words that rename Uncle Nissim.', 'Put a comma before and after them.'] } }],
+    play: [
+      { type: 'dictation', q: 'Gavriel reads his next line aloud. It names a man next to Zeidy in the photo.', hear: 'Reb Shalom, the town baker, stood next to Zeidy.', w: ['Reb Shalom,', 'the town baker,', 'stood', 'next', 'to', 'Zeidy.'], extra: ['Reb Shalom', 'the town baker'],
+        say: 'Listen. Build the sentence with commas around the appositive.',
+        how: ['Who is Reb Shalom?', 'Commas go on both sides of who he is.'],
+        why: { q: 'Why can the town baker be lifted out?', o: ['It only renames Reb Shalom', 'It is the main action', 'It tells where he stood'], a: 'It only renames Reb Shalom' } },
+      { type: 'sort', q: 'Gavriel’s notes about the photo. Some comma parts rename a noun. Some only tell when or where.', bins: ['Has an appositive', 'No appositive'],
+        cards: [['Reb Eli, the shamash, swept up.', 0], ['Mr. Katz, our neighbor, fixed the fence.', 0], ['Zeidy, a boy then, stood still.', 0], ['After lunch, we looked at photos.', 1], ['In the photo, Zeidy is small.', 1], ['Zeidy smiled at the camera.', 1]],
+        say: 'Sort each note by whether it has an appositive.',
+        how: ['Find the part between commas.', 'Does it rename a noun next to it?', 'After lunch and in the photo tell when and where. Those are prepositional phrases.'],
+        why: { q: 'Why is After lunch not an appositive?', o: ['It tells when, not who', 'It has no comma', 'It renames lunch'], a: 'It tells when, not who' } },
+      { type: 'write', q: 'Now Rabbi Elbaz. Combine with an appositive: Rabbi Elbaz was the town Rav. He held a sefer.',
+        keys: [{ w: ['Elbaz'], tip: 'Start with Rabbi Elbaz.' }, { w: ['Rav'], tip: 'Rename him: the town Rav.' }, { w: ['sefer'], tip: 'Tell what he held.' }],
+        traps: [{ w: ['was the town', 'was the rav'], soft: true, tip: 'Tuck who he was right after his name, between commas.' }, { w: ['sefer the town', 'elbaz a sefer', 'held the town'], tip: 'The appositive must rename Rabbi Elbaz. Put it right after his name.' }],
+        min: 7, max: 14, caps: true, model: 'Rabbi Elbaz, the town Rav, held a sefer.',
+        say: 'Write one sentence with an appositive.',
+        how: ['Start with Rabbi Elbaz.', 'Put who he was right after his name, with a comma before and after.', 'Then tell what he held.'] },
+      { type: 'evidence', q: 'The photo was a gift from Bubby. Gavriel tried his last line three times. Which try has the commas right?', p: ['The photo, a gift from Bubby, hangs in the hall.', 'The photo a gift from Bubby, hangs in the hall.', 'The photo, a gift from Bubby hangs in the hall.'], a: 0,
+        look: 'the try with the commas right',
+        say: 'Tap the try with commas on both sides of the appositive.',
+        how: ['Find the appositive: a gift from Bubby.', 'Is there a comma before it and after it?'] }],
+    done: 'An *appositive* renames a noun. Commas on both sides.' });
+
+  L('LANG.SENT.L06.03', {
+    style: 'case',
+    band: 'E45',
+    pic: '🚪',
+    today: 'Cut a sentence down, keep the meaning',
+    why: 'Tight sentences are easy to read. Extra words get in the way.',
+    hook: { kind: 'mystery', pic: '🚪', m: { type: 'photo', id: 'blue-front-door-yellow-house', file: 'blue-front-door-yellow-house.webp', w: 1100, h: 733, alt: 'A plain blue front door in a yellow house wall', cap: 'Shaul’s front door' },
+      t: 'Shaul’s sign: Found today, a bike that is a bike.',
+      q: 'Why is this sign hard to read?',
+      pay: 'Let us study the sign and fix it. Keep the *meaning*.' },
+    learn: [
+      { t: 'Cut words that *repeat* or say nothing.',
+        m: { type: 'organizer', shape: 'web', center: 'Cut it down', cards: ['cut repeats: a hat that is a hat', 'cut empty words: really very', 'keep what matters: who, what, when'] },
+        act: { type: 'tiles', q: 'Cut it down: The hat was a hat that was red.', w: ['The', 'hat', 'was', 'red.'], extra: ['that', 'a', 'hat'],
+          say: 'Build the tight sentence.', how: ['What does the sentence tell about the hat?', 'Leave out the words that repeat.'] } },
+      { t: 'Do not cut the *meaning*.',
+        act: { type: 'sort', bins: ['Too wordy', 'Already tight'],
+          cards: [['The bike is a bike that is blue.', 0], ['In my opinion I think it is new.', 0], ['It was found at this point in time.', 0], ['The bike has orange wheels.', 1], ['It was found by the door.', 1], ['Shimon came to shul late.', 1]],
+          say: 'Sort each sentence by whether it is too wordy.', how: ['Does every word tell something new?', 'Repeats and empty words make it wordy.'] } }],
+    play: [
+      { type: 'evidence', q: 'Four boys cut down this line. Bubby baked a cake, a honey cake, for Yom Tov.', p: ['Akiva: Bubby baked.', 'Nachman: Bubby baked a cake.', 'Yisrael: Bubby baked a honey cake for Yom Tov.', 'Dov: For Yom Tov, Bubby baked.'], a: 2,
+        look: 'the version that keeps all the meaning',
+        say: 'Tap the version that kept the meaning.',
+        how: ['What does the first sentence tell?', 'Which version still tells all of it?'],
+        why: { q: 'What is missing from Akiva’s version?', o: ['What Bubby baked, and for when', 'Nothing at all', 'Some extra words'], a: 'What Bubby baked, and for when' } },
+      { type: 'organizer', shape: 'compare', q: 'Shaul also writes his class trip note. Rabbi Gold wants it tight. Which version is the tight one?', cols: ['Shaul’s first note', 'The tight note'], rows: ['Trip note'],
+        cards: ['The class trip is on the day that is Tuesday.', 'The class trip is Tuesday.'], extra: ['The trip.', 'The trip is Tuesday, the day of the trip.'],
+        say: 'Put the first note and the tight note in their boxes.', how: ['Find the note with repeats first.', 'The tight note keeps every fact.', 'Two cards do not fit: one cut too much, one still repeats.'],
+        why: { q: 'Why is The trip. not a good tight note?', o: ['It cut the meaning: the day is gone', 'It has extra words', 'It repeats a word'], a: 'It cut the meaning: the day is gone' } },
+      { type: 'write', q: 'Now fix Shaul’s whole sign. Found today, a bike that is a bike. The owner, who owns it, can call Shaul.',
+        keys: [{ w: ['found'], tip: 'Keep that a bike was found.' }, { w: ['owner', 'bike', 'your'], neg: false, tip: 'Keep who should call: the owner.' }, { w: ['call'], tip: 'Keep what to do: call.' }, { w: ['Shaul'], tip: 'Keep who to call: Shaul.' }],
+        traps: [{ w: ['that is a bike', 'who owns', 'call the owner', 'call the bike owner'], soft: true, tip: 'Cut what repeats, and keep who calls whom.' }],
+        min: 4, max: 10, caps: true, sentence: false, model: 'Bike found today. The owner can call Shaul.',
+        say: 'Write the sign in 10 words or fewer.',
+        how: ['Find the words that repeat.', 'Keep what was found, who calls, and whom.'] }],
+    done: 'The sign repeated itself. Cut repeats and empty words. Keep the *meaning*.' });
+
+  KEEP('LANG.SENT.L06.01', { unit: 'U_G5_LANG_SENT', s: 'Three ways to combine: a joining word, a starting part, tuck it in.\nA comma alone cannot join two sentences.', q: {
+    '"Avrumi drew the map, and Dovid built the model." Which way was used?': 'Find the word after the comma.\nIs it a joining word like and?',
+    '"The heavy door creaked open." Which way was used?': 'Picture two short sentences: The door was heavy. It creaked.\nWhere did heavy go?',
+    'What is wrong with "The kettle whistled, Bubby poured the tea"?': 'Count the whole sentences.\nWhat joins them?\nIs a comma alone enough?' } });
+  KEEP('LANG.SENT.L06.02', { unit: 'U_G5_LANG_SENT', s: 'An appositive renames the noun next to it.\nCommas go on both sides of it.', q: {
+    'In "Shabbos at the lighthouse, a stormy night, was one he would never forget," what is "a stormy night"?': 'The noun is a few words: Shabbos at the lighthouse.\nDo the words between the commas rename it?\nA prepositional phrase only tells when or where.',
+    'What does an appositive do?': 'Think of Zeidy, Abba’s father.\nWhat do the words Abba’s father tell about Zeidy?',
+    'Which has the commas right?': 'Find the words that rename Mr. Katz.\nWhich one has a comma before and after them?' } });
+  KEEP('LANG.SENT.L06.03', { unit: 'U_G5_LANG_SENT', s: 'Cut words that repeat or say nothing.\nKeep who, what, when, and where.', q: {
+    '"Shimon came to shul at a late hour." Which tight version keeps the meaning?': 'Which words say late the long way?\nWhich version still says where and when?',
+    'What should you cut to make writing tight?': 'Think of Shaul’s sign.\nWhat did you cut from it?',
+    '"Bubby baked a honey cake." A boy cuts it to "Bubby baked." What went wrong?': 'What did the first sentence tell?\nWhat is missing now?' } });
+})(window.ONE_BITE, window.TL_DO);
+</script>

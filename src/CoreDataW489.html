@@ -27,7 +27,7 @@
       h:'Start with the first cause. Each next sentence is caused by the one before it.'},
     {t:'spotall', q:'Benny’s piece is about a long, dry summer. Tap every effect that comes straight from the dry weather.', cells:[{label:'The reservoir dropped.',ok:true},{label:'Lawns turned brown.',ok:true},{label:'Crops grew smaller.',ok:true},{label:'School started in September.',ok:false},{label:'The Beacon got a new editor.',ok:false}],
       h:'Ask: would this happen without the dry weather?'},
-    {t:'write', q:'Your turn to write. Topic: why a snow day happens, or why bread rises. Write three sentences in a chain, with a signal word at each link.', min:0, checks:['⛓️ Each effect causes the next one.','🔗 I used a signal word at each link.','➡️ The cause comes before the effect.'], h:'Try: "First … This led to … As a result, …". Then ask: did each step really cause the next?'}
+    {t:'write', q:'Your turn to write. Topic: why a snow day happens, or why bread rises. Write three sentences in a chain, with a signal word at each link.', min:18, checks:['⛓️ Each effect causes the next one.','🔗 I used a signal word at each link.','➡️ The cause comes before the effect.'], h:'Try: "First … This led to … As a result, …". Then ask: did each step really cause the next?'}
   ],
   check:[
     {q:'Eli’s report: “The new library opened near the yeshiva. Because of this, boys can borrow books after Maariv, the chess club has a room, and the Beacon staff has a quiet room to write.” Which is it: one cause, many effects; a chain; or flipped?', o:['one cause, many effects','a chain','flipped'], h:'Does every effect come straight from the one cause, or does each effect cause the next?'},
@@ -61,7 +61,7 @@
       h:'Topic word first. Then what it means, between commas. Then the rest.'},
     {t:'spotall', q:'Tap every PRECISE TOPIC WORD for a piece on snowstorms.', cells:[{label:'blizzard',ok:true},{label:'snowplow',ok:true},{label:'black ice',ok:true},{label:'white stuff',ok:false},{label:'cold thing',ok:false}],
       h:'Which words would a weather reporter use?'},
-    {t:'write', q:'Your turn to write. Pick a topic: Baltimore’s water, why bread rises, or how a sefer is bound. Write two sentences. Use one precise topic word, and explain it the first time.', min:0, checks:['🎯 I used the exact topic word.','💬 I explained it the first time: a comma, "called", or "which is".','🔁 The second time, I used the same word without explaining it again.'], h:'Try: "___, a ___ that ___, ___." Then use the word again plainly.'}
+    {t:'write', q:'Your turn to write. Pick a topic: Baltimore’s water, why bread rises, or how a sefer is bound. Write two sentences. Use one precise topic word, and explain it the first time.', min:12, checks:['🎯 I used the exact topic word.','💬 I explained it the first time: a comma, "called", or "which is".','🔁 The second time, I used the same word without explaining it again.'], h:'Try: "___, a ___ that ___, ___." Then use the word again plainly.'}
   ],
   check:[
     {q:'Eli’s piece on winter weather: “Sleet, which is rain that freezes into tiny ice balls as it falls, made the steps slippery.” Is it precise and explained, not explained, or vague?', o:['precise and explained','not explained','vague'], h:'Is there a topic word? Does the sentence tell the reader what it means?'},
@@ -95,7 +95,7 @@
       h:'Who does it, what they do, and which comes first. No feelings.'},
     {t:'spotall', q:'Akiva’s piece on Baltimore’s water. Tap every sentence that is OBJECTIVE.', cells:[{label:'Rain and streams fill the reservoirs.',ok:true},{label:'Pipes carry the water to the city.',ok:true},{label:'The city’s engineer said the water is “safe to drink.”',ok:true},{label:'Our water is the best in America.',ok:false},{label:'I find water pipes boring.',ok:false},{label:'Everyone says our water is the safest anywhere.',ok:false}],
       h:'Could the reader check it? A view with a name on it is a fact about what he said.'},
-    {t:'write', q:'Your turn to write. Topic: how a snowstorm closes school, or why bread rises. Write three objective sentences. Then read them again and cut any opinion clue.', min:0, checks:['📏 Every sentence is a fact a reader could check.','✂️ No "I think", no "the best", no loaded words like "finally" or "only".','🗣️ If I gave someone’s view, I named who said it.'], h:'Ask about each sentence: could the reader check it? If it tells what YOU feel, cut it or swap in a fact.'}
+    {t:'write', q:'Your turn to write. Topic: how a snowstorm closes school, or why bread rises. Write three objective sentences. Then read them again and cut any opinion clue.', min:18, checks:['📏 Every sentence is a fact a reader could check.','✂️ No "I think", no "the best", no loaded words like "finally" or "only".','🗣️ If I gave someone’s view, I named who said it.'], h:'Ask about each sentence: could the reader check it? If it tells what YOU feel, cut it or swap in a fact.'}
   ],
   check:[
     {q:'Benny’s report on the snowstorm: “The city’s plows barely touched our street.” Is it objective, an opinion, or a named view?', o:['opinion','objective','a named view'], h:'Could the reader check every word, or does one word judge quietly?'},
@@ -129,7 +129,7 @@
       h:'The takeaway first. Then "Knowing this," and how it helps. Leave out anything new.'},
     {t:'spotall', q:'Tap every sentence that says WHY IT MATTERS and stays objective.', cells:[{label:'Knowing this, drivers can watch for black ice.',ok:true},{label:'Knowing this, a baker can fix flat dough.',ok:true},{label:'Snow days are the greatest.',ok:false},{label:'Also, hail can be as big as a golf ball.',ok:false}],
       h:'Does it show how the facts help the reader? Or is it a feeling, or a new fact?'},
-    {t:'write', q:'Your turn to write. Write a two-sentence conclusion for a piece on how a snowstorm closes school. Join the key points into one takeaway, then say why it matters.', min:0, checks:['📦 I joined the key points into one takeaway, not a list.','💡 I said why it matters to the reader.','🚫 No new fact, no opinion rant, no copied opening.'], h:'Start the takeaway with "In short,". Start the second sentence with "Knowing this,".'}
+    {t:'write', q:'Your turn to write. Write a two-sentence conclusion for a piece on how a snowstorm closes school. Join the key points into one takeaway, then say why it matters.', min:14, checks:['📦 I joined the key points into one takeaway, not a list.','💡 I said why it matters to the reader.','🚫 No new fact, no opinion rant, no copied opening.'], h:'Start the takeaway with "In short,". Start the second sentence with "Knowing this,".'}
   ],
   check:[
     {q:'Eli’s piece on how a heat wave dries out a garden opened: “A heat wave can dry out a garden in many ways.” His ending: “In conclusion, a heat wave can dry out a garden in many ways.” Which is it: brings it home, copies the opening, or adds a new fact?', o:['copies the opening','brings it home','adds a new fact'], h:'Read the opening and the ending side by side. What did the ending add?'},
@@ -201,7 +201,7 @@
     your:[
       {type:'match', pairs:[['the cause','what makes it happen'],['the effect','what happens because of it'],['a chain','each effect causes the next']],
         say:'Match each word to what it means.', how:'Did it make something happen, or did it happen?'},
-      {type:'sort', bins:['One cause, many effects','A chain'], cards:[['Drought: low lake, brown lawns, small crops.',0],['Yeast made gas, which made bubbles, which raised dough.',1],['Heat wave: dry garden, warm rooms, full pool.',0],['Snow led to ice, which led to cancelled buses.',1]],
+      {type:'sort', bins:['One cause, many effects','A chain'], cards:[['Drought: low lake, brown lawns, small crops.',0],['Yeast made gas, which made bubbles, which raised dough.',1],['Heat wave: dry garden, warm rooms, crowded pool.',0],['Snow led to ice, which led to cancelled buses.',1]],
         say:'Which plan is each one? Sort it.', how:'Straight from one cause, or each causing the next?'},
       {type:'evidence', q:'Benny’s explainer on why bread rises. Tap the flipped link.', p:['Here is how yeast makes bread rise.','Yeast eats the sugar in the dough.','This makes a gas called carbon dioxide.','The dough rose, which led to the gas forming bubbles.','As a result, the baked loaf is light and soft.'], a:3, look:'an effect written as if it were the cause', mis:true,
         say:'Tap the link that is written backwards.', how:'Ask of each link: which really made the other happen?'},
@@ -303,6 +303,102 @@
       {type:'sort', q:'Akiva’s water ending.', bins:['Brings it home','Mistake'], cards:[['In short, our tap water is rain that was stored and cleaned.',0],['Also, some reservoirs have fish.',1],['Water is the most amazing thing!',1],['Knowing this, save water in dry years.',0]],
         say:'Test each line of Akiva’s ending.', how:'A new fact or a feeling? Then it is a mistake.'}] }
   };
+  /* NEW LESSONS (HoS 2026-11-27, docs/lesson-redesign/DESIGN.md): these lessons play THINK, LEARN, TRY IT, SHOW ME, DONE.
+     The good old activities are kept and sharpened; words in *stars* are key words; the check questions are unchanged. */
+  var TEACHBACK = function (t, s) { return { t: t, m: { type: 'scene', e: '🗣️', t: s } }; };
+  (function (b) { if (!b || !b.do || !b.your) return; var D = b.do, Y = b.your;
+    b.hook = { kind: 'puzzle', pic: '⛓️', t: '"School closed, which led to snow." Something here is backwards.',
+      q: 'What is backwards?', o: ['The cause and the effect', 'The spelling', 'Nothing at all'],
+      pay: '*Flipped*! Snow *caused* the closing. The *cause* goes first.' };
+    Y[0].say = 'Match each word to what it means: *cause*, *effect*, *chain*.';
+    Y[1].say = 'Which *plan* is each one? Sort it.';
+    b.learn = [
+      { t: 'The *cause* makes it happen. The *effect* follows.', act: Y[0] },
+      { t: 'Two plans: *one cause, many effects*, or a *chain*.', act: Y[1] },
+      { who: { q: '"The lights went out, which led to the storm."', o: [['Ari', 'Fine: it is a chain'], ['Yossi', 'Flipped: the storm came first']], a: 1,
+        why: 'The *storm* caused the dark. The *cause* goes first.' } },
+      TEACHBACK('*Teach it back*: tell your chavrusa the two plans.', 'One cause, many effects: each effect comes straight from it. A chain: each effect causes the next. Never flip them.')];
+    b.play = [D[0], Y[2], D[1], Y[3]];
+    b.done = 'You explain *why things happen*: cause first, then each *effect*.';
+    delete b.do; delete b.your; delete b.ready; })(BITE['WRIT.ESSAY.L08.04']);
+
+  (function (b) { if (!b || !b.do || !b.your) return; var D = b.do, Y = b.your;
+    b.hook = { kind: 'fact', pic: '🔬', t: 'Did you know? Bakers call the stretchy part of dough *gluten*.',
+      q: 'How should a writer use a word like that?', o: ['Explain it the first time', 'Never use it', 'Say "the stretchy stuff"'],
+      pay: '*Explain it* the first time. Then keep the *same word*.' };
+    D[0].say = 'Match each *vague* phrase to its topic word.';
+    Y[0].say = 'Build a sentence that *explains* a flurry.';
+    b.learn = [
+      { t: 'Swap *vague* phrases for the exact *topic word*.', act: D[0] },
+      { t: 'Explain a new word with a *comma* or *which is*.', act: Y[0] },
+      { who: { q: 'Benny already explained *reservoir*. Now it comes again.', o: [['Shimon', '"The reservoir feeds the pipes."'], ['Levi', '"The big water lake feeds the pipes."']], a: 0,
+        why: 'Keep the *same word*. Explain it only *once*.' } },
+      TEACHBACK('*Teach it back*: tell your chavrusa how to *explain* words.', 'Use the exact topic word. The first time, explain it with a comma, "called", or "which is". After that, keep the same word.')];
+    b.play = [D[1], Y[1], Y[2], Y[3],
+      { type: 'cloze', t: 'Benny explained "gluten" already. Later: The ___ traps the gas.', o: ['gluten', 'stretchy stuff', 'dough part'], a: 'gluten',
+        say: 'Second time: which words fit?', how: 'Explain it *once*. Then keep the *same word*.' }];
+    b.done = 'You use the *exact* word, *explain* it once, and *keep* it.';
+    delete b.do; delete b.your; delete b.ready; })(BITE['WRIT.PARA.L08.05']);
+
+  (function (b) { if (!b || !b.do || !b.your) return; var D = b.do, Y = b.your;
+    b.hook = { kind: 'secret', pic: '🕵️', t: '"The plows finally crawled in." One word hides an opinion.',
+      q: 'Can you crack it?', o: ['"finally"', '"plows"', '"in"'],
+      pay: '*Finally* judges quietly, and so does *crawled*. Those are *loaded words*.' };
+    Y[2].say = '*Fact* or feeling? Sort each sentence.';
+    D[0].say = 'Cut the *loaded words*. Build the fact.';
+    b.learn = [
+      { t: '*Objective* means facts the reader can *check*.', act: Y[2] },
+      { t: 'Cut *loaded words*. Keep the *fact*.', act: D[0] },
+      { who: { q: '"Everyone agrees the drill went well." Is it *objective*?', o: [['Moshe', 'Yes: everyone agrees'], ['Eli', 'No: whose view is it?']], a: 1,
+        why: 'An *unnamed view* hides who said it. *Name* the person.' } },
+      TEACHBACK('*Teach it back*: tell your chavrusa three opinion clues.', 'Feeling words like "I think". Loaded words that judge quietly, like "finally" or "only". Views with no name, like "everyone agrees".')];
+    b.play = [D[1], Y[4], Y[1], Y[0]];
+    b.done = 'Your report is *objective*: facts, and views with a *name*.';
+    delete b.do; delete b.your; delete b.ready; })(BITE['WRIT.PARA.L08.06']);
+
+  (function (b) { if (!b || !b.do || !b.your) return; var D = b.do, Y = b.your;
+    b.hook = { kind: 'wouldyou', pic: '🏠', t: 'Two endings for a piece on black ice.',
+      q: 'Which would you want to read last?', o: ['"In short, black ice hides, so drive slowly."', '"Also, hail can be as big as golf balls."'],
+      pay: 'The *first*! One *takeaway*, then *why it matters*.' };
+    Y[2].say = 'Match each *move* to its job.';
+    Y[1].say = '*One takeaway*, or just a list? Sort each.';
+    b.learn = [
+      { t: 'An ending makes *two moves*.', act: Y[2] },
+      { t: 'Move 1: join the points into *one takeaway*.', act: Y[1] },
+      { who: { q: 'A piece opens: "Heat can dry a garden." Which ending?', o: [['Dovid', '"In conclusion, heat can dry a garden."'], ['Avi', '"In short, heat steals water, so water at dawn."']], a: 1,
+        why: 'Dovid just *copies* the opening. Avi *brings it home*.' } },
+      TEACHBACK('*Teach it back*: tell your chavrusa the two moves.', 'Move 1: "In short," and one takeaway that joins the points. Move 2: "Knowing this," and why it matters. No new fact, no copy, no rant.')];
+    b.play = [D[0], Y[3], Y[0], D[1], Y[4]];
+    b.done = 'You *bring it home*: one *takeaway*, then *why it matters*.';
+    delete b.do; delete b.your; delete b.ready; })(BITE['WRIT.PARA.L08.07']);
   if (window.TLCORE) TLCORE.add('W48', LESSONS, { teach: TEACH, howto: HOWTO, bite: BITE });
+  /* Units: W48.U72 = Grade 7, Unit 2 (docs/core-growth/HOW-TO-ADD-A-UNIT.md). */
+  /* The unit's real task (map: Gr 7 piece 3): a cause-and-effect explainer for The Beacon. It opens from "Unit cleared!"; his teacher
+     scores it in the writing inbox (docs/core-growth/HOW-TO-ADD-A-WRITING-TASK.md). */
+  var PIECE = { id: 'W48.G7.P2', title: 'The Beacon Explains Why', grade: 7, kind: 'information',
+    prompt: 'Write an explainer of four paragraphs for The Beacon about why something happens. Start with your topic sentence. Choose your topic: how a snowstorm can close the whole yeshiva, why challah dough rises, what happens in a house when the power goes out on Erev Shabbos, or another cause and effect your teacher agrees to. Plan it as a chain or as one cause with many effects, and mark each link with a signal word. Use the exact topic word and explain it the first time. Keep it objective: facts the reader can check, no “I think”. End with one takeaway and why it matters.',
+    strategy: { name: 'TIDE: Cause and Effect',
+      steps: [['T', 'Topic: what happens, and its cause'], ['I', 'Important links, each with a signal word'], ['D', 'Define the topic word'], ['E', 'End: one takeaway, why it matters']] },
+    plan: [ { k: 'topic', label: 'T · My topic sentence', hint: 'One night of heavy snow can close the whole yeshiva.' },
+            { k: 'cause', label: 'I · The cause', hint: 'Eight inches of snow fell overnight.' },
+            { k: 'e1', label: 'I · Link or effect 1', hint: 'This led to icy roads.' },
+            { k: 'e2', label: 'I · Link or effect 2', hint: 'As a result, the buses could not run.' },
+            { k: 'e3', label: 'I · Link or effect 3' },
+            { k: 'word', label: 'D · My topic word and what it means', hint: 'black ice, a thin clear layer of ice' },
+            { k: 'end', label: 'E · Takeaway and why it matters', hint: 'In short, … Knowing this, …' } ],
+    starters: ['Because of this,', 'This led to', 'As a result,', 'which is', 'In short,', 'Knowing this,'],
+    min: 160,
+    checks: [
+      { t: 'I wrote at least 9 sentences.', sentences: 9 },
+      { t: 'My topic sentence comes first.', first: 'topic' },
+      { t: 'I marked the links with signal words.', any: ['because', 'as a result', 'led to', 'leads to', 'so ', 'therefore', 'caused', 'causes', 'this means'] },
+      { t: 'I used every part of my plan.', plan: true },
+      { t: 'Every sentence starts with a capital and ends with . ! or ?', caps: true },
+      { t: 'It is objective: no "I think", no "amazing", only facts a reader could check.', self: true } ],
+    rubric: ['A clear cause-and-effect plan: a chain, or one cause with many effects', 'Signal words that mark each link, cause first', 'Precise topic words, explained the first time', 'An objective tone and an ending that brings it home', 'Capitals, end marks and spelling'],
+    pics: ['❄️', '🍞', '💡', '⛓️'] };
+  if (window.TLCORE && TLCORE.units) TLCORE.units.add({ id: 'W48.U72', pre: 'lessons', title: 'Explain It Clearly', c: 'WRIT', grade: 7,
+    skills: ['WRIT.ESSAY.L08.04', 'WRIT.PARA.L08.05', 'WRIT.PARA.L08.06', 'WRIT.PARA.L08.07'],
+    review: ['WRIT.PARA.L08.02', 'WRIT.PARA.L08.04', 'WRIT.ESSAY.L07.07'], n: 10, task: PIECE });
 })();
 </script>

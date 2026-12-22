@@ -1,0 +1,24 @@
+id: F.G2.05.1
+title: No Pets in Class
+grade: 2
+kind: chapter
+book: The Robot Rabbit
+chapter: 1
+topic: Shmuli in Grade 2
+source: original
+pic: g2-robot-cover.webp
+---
+[pic: g2-robot-c1p1.webp]
+At school, Rabbi Gold had big news. "Bring something fun for show and tell!" Shmuli had just the thing to bring. Hop!
+===
+[pic: g2-robot-c1p2.webp]
+"Oh, no," said Abba. "No pets in class. Hop has to stay home." Shmuli's smile went away. Hop looked sad too.
+===
+[pic: g2-robot-c1p3.webp]
+Shmuli went to see Dov. Dov was making a rocket from a box. "I can't bring Hop," said Shmuli. "What can I do?"
+===
+[pic: g2-robot-c1p4.webp]
+Dov looked at his rocket. Then he looked at Shmuli. "Let's make a robot," he said. "A robot rabbit!"
+--- words
+robot: a machine that can move by itself
+rocket: a ship that shoots up into space

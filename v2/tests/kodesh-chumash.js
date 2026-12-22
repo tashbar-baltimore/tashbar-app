@@ -1,6 +1,6 @@
 /* 2.0 · Kodesh · Chumash (v2/app/kodesh/): the Chumash & Timeline Lab as six separate daily items, starting at grade 2.
    Builds 2.0, serves it like the real site, and at Chromebook (1366x768) and phone (390) size checks:
-   - the 2.0 front page has the Kodesh door; the Kodesh page shows the 6 items, "0 of 6 done today", each one a link to its own page;
+   - the Royal Road front page: its Kodesh and Chumash Lab rooms open the Kodesh page and the six items; the Kodesh page shows the 6 items, "0 of 6 done today", each one a link to its own page;
    - each item page opens only that item (no six-lab menu), starts with "Today's lesson", has the big K-3 Home button, and its house goes to /kodesh/;
    - grade 2 start: Milim and Shorashim come 5 to a group;
    - Today's lesson on Milim plays the Meet step by taps, and then the Kodesh page shows "Done today" for Milim (1 of 6);
@@ -26,8 +26,9 @@ module.exports = async (browser) => {
       const wide = async where => { const wd = await pg.evaluate(() => document.documentElement.scrollWidth > innerWidth + 2 || [...document.querySelectorAll('.clab-body')].some(b => b.scrollWidth > b.clientWidth + 2)); if (wd) F('wider than the screen on ' + where); };
 
       /* the front page and the Kodesh page */
-      await pg.goto(url); await pg.waitForTimeout(200);
-      if (!(await pg.$('a.door[href="/kodesh/"]'))) F('the 2.0 front page has no Kodesh door');
+      { const front = fs.readFileSync(path.join(out, 'index.html'), 'utf8');   /* the Royal Road: the Kodesh and Chumash Lab rooms open the six items */
+        if (!/\['Kodesh','[^']+',KODESH_ROOMS\]/.test(front) || !/\['Chumash Lab','[^']+',KODESH_ROOMS\]/.test(front)) F('the Royal Road Kodesh and Chumash Lab rooms must open the six items');
+        ['/kodesh/', ...ITEMS.map(([d]) => '/kodesh/' + d + '/')].forEach(u => { if (front.indexOf("'mlesson','Tap to open','" + u + "'") < 0) F('the Royal Road has no room for ' + u); }); }
       await pg.goto(url + 'kodesh/'); await pg.waitForTimeout(300);
       const kd = await pg.evaluate(() => ({ urls: [...document.querySelectorAll('.kd-item[data-url]')].map(b => b.dataset.url), txt: document.body.innerText, home: !!document.querySelector('.kd-top .tlk-home.tlk-home-k3') }));
       if (kd.urls.length !== 6) F('the Kodesh page must show 6 items (got ' + kd.urls.length + ')');
@@ -98,6 +99,6 @@ module.exports = async (browser) => {
       await ctx.close();
     }
   } finally { srv.close(); fs.rmSync(out, { recursive: true, force: true }); }
-  if (!fails.length) oks.push('2.0 Kodesh · Chumash: front-page door; Kodesh page with 6 items and today\'s count; each item on its own page with Today\'s lesson and the big Home; grade 2 groups of 5; Milim Meet counts for today; spelling, building, break-up and Timeline (English and Hebrew) work by taps; pictures from art/; How to do it; no money; fits Chromebook and phone');
+  if (!fails.length) oks.push('2.0 Kodesh · Chumash: Royal Road Kodesh and Chumash Lab rooms; Kodesh page with 6 items and today\'s count; each item on its own page with Today\'s lesson and the big Home; grade 2 groups of 5; Milim Meet counts for today; spelling, building, break-up and Timeline (English and Hebrew) work by taps; pictures from art/; How to do it; no money; fits Chromebook and phone');
   return { fails, oks };
 };
