@@ -52,6 +52,9 @@
   1 + misses x3 + days away (1 day +1, 3 days +3, 14 days +6; never stamped counts as 3 days). An old skill comes back inside a fast run, not as a lesson screen.
 - `case.js` checks the stamp and the weights (6/3/1/0 for 20/4/1/0 days away).
 
+## c5 witness (17:00 UTC)
+- `WITNESS.c5` = `game-e5-workers` (Builders' Yard stone workers, unnamed, shared library), line "We saw a man with a big key!" (matches the c5 clue: someone has a key). Looked at 1366 and 390.
+
 ## Exact next step
 1. A fresh review (not this session) of the chase, fronts and fireworks at 1366 and 390 (REV4 in the old card); then fix what it sends back.
 2. Done after the G-CASE reviews (case-gcase-rev1/rev2: no MUST, 0 wrong): the strip no longer reads "Clues 0 of 7" through his first street ("<place> · first clue here"). Then: a c5 witness (needs a cut-out order); the shared stage's confetti over the words at 390 on the catch (stage owner).
