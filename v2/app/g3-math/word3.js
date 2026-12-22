@@ -16,7 +16,7 @@
     cookies: function () { var a = R(2, 5), b = R(5, 9), c = R(2, 6); return { a: a, op1: '×', b: b, r1: a * b, op2: '−', c: c, n: a * b - c, say: 'How many cookies are left?',
       story: 'The stand has ' + a + ' trays of ' + b + ' cookies. The boys eat ' + c + '.', why: a + ' × ' + b + ' = ' + a * b + '. ' + a * b + ' − ' + c + ' = <b>' + (a * b - c) + '</b>.' }; },
     shelves: function (k, q, b) { k = k || R(3, 5); q = q || R(4, 8); b = b || R(2, 6); var a = k * q - b; return { a: a, op1: '+', b: b, r1: k * q, op2: '÷', c: k, n: q, say: 'How many go on each shelf?',
-      story: 'Hillel has ' + a + ' juice packs. He gets ' + b + ' more. He puts the same number of packs on each of ' + k + ' shelves.', why: a + ' + ' + b + ' = ' + k * q + '. ' + k * q + ' ÷ ' + k + ' = <b>' + q + '</b>.' }; },
+      story: 'Hillel has ' + a + ' juice packs. He gets ' + b + ' more. He puts them on ' + k + ' shelves. Each shelf gets the same number of packs.', why: a + ' + ' + b + ' = ' + k * q + '. ' + k * q + ' ÷ ' + k + ' = <b>' + q + '</b>.' }; },
     stickers: function (k, q, b) { k = k || 4; q = q || R(5, 9); b = b || R(3, 9); var a = k * q - b; return { a: a, op1: '+', b: b, r1: k * q, op2: '÷', c: k, n: q, say: 'How many does each boy get?',
       story: 'Yaakov has ' + a + ' apples. Zevi gives him ' + b + ' more. ' + k + ' boys share them equally.', why: a + ' + ' + b + ' = ' + k * q + '. ' + k * q + ' ÷ ' + k + ' = <b>' + q + '</b>.' }; },
     pages: function (p, d, w) { d = d || R(3, 6); w = w || R(4, 8); p = p || d * w + R(2, 5) * 5; return { a: w, op1: '×', b: d, r1: w * d, op2: '−', c: p, rev: true, n: p - w * d, say: 'How many bottles are left?',
@@ -97,9 +97,9 @@
       { line: '20 ÷ 4 = <b>5</b> on each shelf.', sel: ['[data-k="5"]'], mark: '[data-k="ck"]', wait: 1800 }]);
   } });
   S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['Add first. Then share.', true];
-    PV.ask(sc, { kind: 'who', say: 'How many on each shelf? Who\'s right?', show: '<div id="w3st"><div class="tstory">Hillel has 15 juice packs. He gets 3 more. He puts the same number of packs on each of 3 shelves.</div><div class="tpic">' + grp(15, 'juice', '', 0, true) + grp(3, 'juice', 'new') + '<span class="shelf"></span><span class="shelf"></span><span class="shelf"></span></div></div>',
-      opts: [{ name: 'Avi', say: '15 ÷ 3 = 5', pic: PIC.avi }, { name: 'Naftali', say: '15 + 3 = 18. 18 ÷ 3 = 6', pic: PIC.naftali }, { name: 'Eli', say: '15 + 3 = 18', pic: PIC.eli }], right: 1,
-      why: 'Add first: 18. Then 18 ÷ 3 shelves = <b>6</b>. Avi skipped the 3 more. Eli stopped before sharing.', pay: 'Naftali did both steps!' }, 'learn', PV.go);
+    PV.ask(sc, { kind: 'who', say: 'How many on each shelf? Who\'s right?', show: '<div id="w3st"><div class="tstory">Hillel has 15 juice packs. He gets 3 more. He puts them on 3 shelves. Each shelf gets the same number of packs.</div><div class="tpic">' + grp(15, 'juice', '', 0, true) + grp(3, 'juice', 'new') + '<span class="shelf"></span><span class="shelf"></span><span class="shelf"></span></div></div>',
+      opts: [{ name: 'Avi', say: '15 ÷ 3 = 5. 5 + 3 = 8', pic: PIC.avi }, { name: 'Naftali', say: '15 + 3 = 18. 18 ÷ 3 = 6', pic: PIC.naftali }, { name: 'Eli', say: '15 + 3 = 18. 18 × 3 = 54', pic: PIC.eli }], right: 1,
+      why: 'Add first: 18. Then 18 ÷ 3 shelves = <b>6</b>. Avi shared before the 3 more came. Eli used × instead of sharing.', pay: 'Naftali did both steps!' }, 'learn', PV.go);
     PV.toBoard([16, 50, 88, 99], ['#w3st']);   /* review 8: the story and its packs on the board in the scene; the cards stay in view at 768 */
   } });
   S.push({ id: 'teach3', sec: 'learn', label: 'Watch me: gives away', run: function (sc) {
