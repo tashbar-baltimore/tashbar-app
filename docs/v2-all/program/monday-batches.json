@@ -1153,39 +1153,6 @@
   "due": "2026-12-27"
  },
  {
-  "id": "RD3-VERIFY-WS1-CONNEC",
-  "sn": "Reading comprehension",
-  "g": "3",
-  "m": "VERIFY (checks)",
-  "n": 7,
-  "ids": [
-   "reading/t0003",
-   "reading/t0010",
-   "reading/t0017",
-   "reading/t0024",
-   "reading/t0031",
-   "reading/t0038",
-   "reading/t0045"
-  ],
-  "owner": "WS1-CONNEC",
-  "rev": "WS4",
-  "due": "2026-12-26"
- },
- {
-  "id": "RD3-VERIFY-RD-CORE",
-  "sn": "Reading comprehension",
-  "g": "3",
-  "m": "VERIFY (checks)",
-  "n": 2,
-  "ids": [
-   "reading/r3-3",
-   "reading/r3-4"
-  ],
-  "owner": "RD-CORE",
-  "rev": "RD-FIX",
-  "due": "2026-12-26"
- },
- {
   "id": "RD4-VERIFY-WS1-CONNEC",
   "sn": "Reading comprehension",
   "g": "4",
