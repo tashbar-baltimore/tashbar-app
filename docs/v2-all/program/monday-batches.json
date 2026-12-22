@@ -1389,12 +1389,23 @@
   "sn": "Reading comprehension",
   "g": "5",
   "m": "BUILD",
-  "n": 4,
+  "n": 2,
   "ids": [
-   "RDG.L05.04",
-   "RDG.L05.05",
    "RDG.L05.06",
    "RDG.L05.07"
+  ],
+  "owner": "WS1-CONNEC",
+  "rev": "WS4",
+  "due": "2026-12-25"
+ },
+ {
+  "id": "RD5-FIX-WS1-CONNEC",
+  "sn": "Reading comprehension",
+  "g": "5",
+  "m": "FIX",
+  "n": 1,
+  "ids": [
+   "reading/r5-4"
   ],
   "owner": "WS1-CONNEC",
   "rev": "WS4",
@@ -1414,6 +1425,19 @@
   "owner": "RD-BUILD-5A",
   "rev": "Z-READ",
   "due": "2026-12-25"
+ },
+ {
+  "id": "RD5-VERIFY-WS1-CONNEC",
+  "sn": "Reading comprehension",
+  "g": "5",
+  "m": "VERIFY (checks)",
+  "n": 1,
+  "ids": [
+   "reading/r5-5"
+  ],
+  "owner": "WS1-CONNEC",
+  "rev": "WS4",
+  "due": "2026-12-26"
  },
  {
   "id": "RD5-VERIFY-RD-CORE",
