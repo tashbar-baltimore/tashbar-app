@@ -31,3 +31,6 @@ node docs/v2-all/program/rd-read.js reading/r1-3 reading/r1-4 reading/t0002
 node docs/v2-all/program/choices.js -v | grep -A3 'r1-\|t0002'
 G2ONLY=reading/r1-3,reading/r1-4,reading/t0002 STDAUDIT=/tmp/aud.json node docs/v2-all/program/run-test.js $PWD/v2/tests/g2-math-pv.js
 ```
+
+## Overlap with RD12-FIX (2026-12-22)
+RD12-FIX (session_01CJTs1fjDA4DPEqJgaU7aDy) edited r1-3 and r1-4 on v2-all at 13:58 (5dbfb0548), while this seat had them claimed. The merge keeps this seat's versions: they answer every review (rd16, rd1-fix-fresh, rd1-fix-fresh2 review 3 ships), and r1-4 keeps its taps (4 cards) where 5dbfb0548 made them plain choices. Everything else from v2-all is kept. After the merge: mistakes 0, choices 0, robot Done 1366 + 390 on all three.
