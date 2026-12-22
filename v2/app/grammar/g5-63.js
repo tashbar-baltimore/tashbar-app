@@ -19,16 +19,16 @@ GRU({
   builds: 'g5-62: no-words and their short forms',
   game: { game: 'switch-yard', skill: 'GRAM.L05.51' },
   alt: {
+    'Avrumi didn\'t hear anything.': ['Avrumi heard nothing.', 'Avrumi didn\'t hear.'],
     'We didn\'t see anything.': ['We saw nothing.'],
     'We saw nothing.': ['We didn\'t see anything.'],
     'I didn\'t see anybody.': ['I saw nobody.'],
     'We couldn\'t go anywhere.': ['We could go nowhere.'],
     'Tzvi Hirsch didn\'t eat anything.': ['Tzvi Hirsch ate nothing.'],
     'Scout didn\'t find anybody.': ['Scout found nobody.'],
-    'We didn\'t have any food.': ['We had no food.'],
-    'Avrumi didn\'t hear anything.': ['Avrumi heard nothing.'],
+    'We didn\'t have any food.': ['We had no food.', 'We didn\'t have food.'],
     'We didn\'t ever give up.': ['We never gave up.'],
-    'I don\'t have any water.': ['I have no water.']
+    'I don\'t have any water.': ['I have no water.', 'I don\'t have water.']
   },
   photos: [['/pics/core-c45-b2-ch8.webp', 'Scout the search dog licks Tzvi Hirsch; Ranger Morales arrives'], ['/pics/core-c45-b2-ch5.webp', 'Night under the ledge, the Big Dipper, a far light']],
   hook: { label: 'Two no-words', title: 'Which one is right?',

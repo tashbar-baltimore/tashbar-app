@@ -19,16 +19,16 @@ GRU({
   builds: 'g5-35: subject and object pronouns',
   game: { game: 'switch-yard', skill: 'GRAM.L05.55' },
   notRight: {
-    'Rabbi Feldman smiled at me and Dovid.': 'put the other person first: Dovid and me',
+    'Rabbi Feldman waved to me and Dovid.': 'put the other person first: Dovid and me',
     'The secret stays between me and Avrumi.': 'put the other person first: Avrumi and me',
     'Abba made a sukkah lamp for me and him.': 'put the other person first: him and me',
     'Rabbi Feldman gave the box to me and Dovid.': 'put the other person first: Dovid and me',
     'Rabbi Feldman read the note with me and Yehuda.': 'put the other person first: Yehuda and me',
     'Rabbi Feldman sent a letter to me and Binyamin.': 'put the other person first: Binyamin and me',
-    'You smiled at him.': 'the ask is to fix the note: both boys stay',
+    'You waved to him.': 'the ask is to fix the note: both boys stay',
     'Rabbi Feldman read the note with Yehuda.': 'the ask is to fix the line: both boys stay',
     'The letter came to Binyamin.': 'the ask is to fix the line: both boys stay',
-    'Rabbi Feldman smiled at Dovid.': 'the ask is to fix the line: both boys stay',
+    'Rabbi Feldman waved to Dovid.': 'the ask is to fix the line: both boys stay',
     'Rabbi Feldman gave the box to Dovid.': 'the ask is to fix the line: both boys stay'
   },
   photos: [['/pics/core-c45-b1-ch5.webp', 'Rabbi Feldman stands by his desk beside the silver box'], ['/pics/core-c45-b1-ch9b.webp', 'Rabbi Feldman and the six boys lean in, delighted']],
@@ -59,7 +59,7 @@ GRU({
     P(FIT, S('Yehuda walked home with ___.'), ['him', 'he', 'his'], 0, 'After <b>with</b>: <b>him</b>.', { hint: 'What comes after with?' }),
     T('Rabbi Feldman gave the box to them.', ['them'], TP, 'After <b>to</b>: <b>them</b>.', { hint: 'Find the word to.' }),
     W('Who is right?', S('The prize is for Dovid and ___.'), ['Yehuda', 'me<br>Take Dovid out: for me.'], ['Binyamin', 'I<br>I sounds more polite.'], 0, 'Take Dovid out: for <b>me</b>.', { c: ['Tzvi Hirsch', 'we<br>We is for two boys.'], hint: 'Take Dovid out. What sounds right?', pay: 'Yehuda got it!' }),
-    B('Rabbi Feldman smiled at Dovid and me.', 'Fix it. Build it.', 'Take Dovid out: at <b>me</b>.', ['I'], { show: S('Rabbi Feldman smiled at Dovid and I.') })
+    B('Rabbi Feldman waved to Dovid and me.', 'Fix it. Build it.', 'Take Dovid out: to <b>me</b>.', ['I'], { show: S('Rabbi Feldman waved to Dovid and I.') })
   ],
   levels: ['Level 1: which word fits?', 'Level 2: two people', 'Level 3: build it'],
   L1: [
@@ -78,13 +78,13 @@ GRU({
     B('Rabbi Feldman gave the box to Dovid and me.', 'Fix it. Build it.', 'Take Dovid out: to <b>me</b>.', ['I'], { show: S('Rabbi Feldman gave the box to Dovid and I.') }),
     P('Which one is right?', '', ['Abba made a lamp for him and me.', 'Abba made a lamp for he and I.', 'Abba made a lamp for him and I.'], 0, 'After for: <b>him</b> and <b>me</b>.'),
     B('The secret stays between Avrumi and me.', 'Fix it. Build it.', 'After between: <b>me</b>.', ['I'], { show: S('The secret stays between Avrumi and I.') }),
-    P(FIT, S('Mrs. Gold baked a cake for ___.'), ['us', 'we', 'ours'], 0, 'After <b>for</b>: <b>us</b>.')
+    P(FIT, S('Zeidy baked a cake for ___.'), ['us', 'we', 'ours'], 0, 'After <b>for</b>: <b>us</b>.')
   ],
   big: { label: 'Fix Dovid\'s thank-you note', pic: '/pics/core-c45-b1-ch5.webp', alt: 'Rabbi Feldman stands by his desk beside the silver box',
-    lines: ['<b>Dovid\'s note, first try:</b>', 'Thank you for the prize for Yehuda and I. You smiled at he and I. The trip with you and we was fun.'],
+    lines: ['<b>Dovid\'s note, first try:</b>', 'Thank you for the prize for Yehuda and I. You waved to he and I. The trip with you and we was fun.'],
     steps: [
       B('Thank you for the prize for Yehuda and me.', 'Fix it. Build it.', 'Take Yehuda out: for <b>me</b>.', ['I'], { from: 'Thank you for the prize for Yehuda and I.', to: '*', pay: 'Fixed!' }),
-      B('You smiled at him and me.', 'Fix it. Build it.', 'After at: <b>him</b> and <b>me</b>.', ['he', 'I'], { from: 'You smiled at he and I.', to: '*' }),
+      B('You waved to him and me.', 'Fix it. Build it.', 'After to: <b>him</b> and <b>me</b>.', ['he', 'I'], { from: 'You waved to he and I.', to: '*' }),
       B('The trip with you and us was fun.', 'Fix it. Build it.', 'Take you out: with <b>us</b>.', ['we'], { from: 'The trip with you and we was fun.', to: '*' }),
       W('Who is right?', S('Rabbi Feldman said thank you to Dovid and ___.'), ['Binyamin', 'me<br>Take Dovid out: to me.'], ['Tzvi Hirsch', 'I<br>I comes after and.'], 0, 'Take Dovid out: to <b>me</b>.', { c: ['Avrumi', 'myself<br>It is about me.'] })
     ] },
@@ -100,14 +100,14 @@ GRU({
   ],
   check: [
     P(FIT, S('Rabbi Feldman walked with ___.'), ['them', 'they', 'their'], 0, 'After <b>with</b>: <b>them</b>.'),
-    T('Mrs. Gold baked a cake for us.', ['us'], TP, 'After <b>for</b>: <b>us</b>.'),
+    T('Zeidy baked a cake for us.', ['us'], TP, 'After <b>for</b>: <b>us</b>.'),
     W('Who is right?', S('The prize went to Avrumi and ___.'), ['Tzvi Hirsch', 'me<br>Take Avrumi out: to me.'], ['Yehuda', 'I<br>I is more polite.'], 0, 'Take Avrumi out: to <b>me</b>.', { c: ['Binyamin', 'mine<br>The prize is mine.'] }),
     B('Rabbi Feldman read the note with Yehuda and me.', 'Fix it. Build it.', 'Take Yehuda out: with <b>me</b>.', ['I'], { show: S('Rabbi Feldman read the note with Yehuda and I.') }),
     P(FIT, S('The secret stays between Dovid and ___.'), ['me', 'I', 'my'], 0, 'After <b>between</b>: <b>me</b>.'),
     So('Which word can come after with?', ['after with', 'not after with'], [['them', 0], ['us', 0], ['him', 0], ['they', 1], ['we', 1], ['he', 1]], 'After with: <b>them, us, him</b>.'),
     P(FIT, S('Abba made a sukkah lamp for Binyamin and ___.'), ['me', 'I', 'my'], 0, 'Take Binyamin out: for <b>me</b>.'),
     T('The boys gave the esrog to him.', ['him'], TP, 'After <b>to</b>: <b>him</b>.'),
-    P('Which one is right?', '', ['Rabbi Feldman smiled at Dovid and me.', 'Rabbi Feldman smiled at Dovid and I.', 'Rabbi Feldman smiled at I and Dovid.'], 0, 'Take Dovid out: at <b>me</b>.'),
+    P('Which one is right?', '', ['Rabbi Feldman waved to Dovid and me.', 'Rabbi Feldman waved to Dovid and I.', 'Rabbi Feldman waved to I and Dovid.'], 0, 'Take Dovid out: to <b>me</b>.'),
     B('The letter came to Binyamin and him.', 'Fix it. Build it.', 'After to: <b>him</b>.', ['he'], { show: S('The letter came to Binyamin and he.') }),
     P(FIT, S('Rabbi Feldman sat with Avrumi and ___.'), ['us', 'we', 'our'], 0, 'Take Avrumi out: with <b>us</b>.'),
     P(FIT, S('Yehuda read the note to ___.'), ['them', 'they', 'theirs'], 0, 'After <b>to</b>: <b>them</b>.')

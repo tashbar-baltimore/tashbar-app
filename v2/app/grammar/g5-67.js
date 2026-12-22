@@ -15,10 +15,12 @@ var TP = 'Tap the phrase that tells about the verb.', WH = 'Where, when or how?'
 var S = function (t) { return '<p class="spsent">' + t + '</p>'; };
 GRU({
   id: 'gr-g5-67', code: 'GRAM.L05.54', shufPicks: true,
-  skill: 'I can tell where, when or how with a phrase.',
+  skill: 'I can add where, when or how.',
   builds: 'g5-66: a phrase that tells which one',
   game: { game: 'switch-yard', skill: 'GRAM.L05.54' },
   alt: {
+    'We waved from the ridge.': ['From the ridge we waved.'],
+    'The cap rolled into the creek.': ['Into the creek the cap rolled.'],
     'We slept under the ledge.': ['Under the ledge we slept.'],
     'At dawn we built the arrow.': ['We built the arrow at dawn.'],
     'Tzvi Hirsch slid down the slope.': ['Down the slope Tzvi Hirsch slid.'],
@@ -106,6 +108,6 @@ GRU({
     P('Which words tell about the verb?', S('The boys hiked in the rain.'), ['in the rain', 'the boys', 'hiked in'], 0, '<b>in the rain</b> tells about hiked.'),
     P(WK, S('Tzvi Hirsch slid down the slope.'), ['where', 'when', 'how'], 0, '<b>down the slope</b> tells where.')
   ],
-  done: { say: 'I can tell where, when or how with a phrase!', pic: '/pics/core-c45-b2-ch10.webp', alt: 'Tzvi Hirsch tells the story at the campfire; the ranger holds up the red cap',
+  done: { say: 'I can add where, when or how!', pic: '/pics/core-c45-b2-ch10.webp', alt: 'Tzvi Hirsch tells the story at the campfire; the ranger holds up the red cap',
     made: 'Tzvi Hirsch\'s story', home: 'Say where you sleep. Use a phrase: in my room.' }
 });

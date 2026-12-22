@@ -64,7 +64,7 @@ GRU({
   L3: [
     P(WF, S('Of the two boys, Yehuda sang ___. (well)'), ['better', 'best', 'more well'], 0, 'well changes. Two boys: <b>better</b>.'),
     B('Of all the boys, Dovid drew the best.', BC, 'well changes. All: <b>best</b>.', ['better', 'well'], { show: S('Of all the boys, Dovid drew the ___. (well)') }),
-    So('better or best?', ['better', 'best'], [['Avrumi reads ___ than Nosson.', 0], ['Of all the boys, Yehuda reads the ___.', 1], ['Of the three boys, Dovid sings the ___.', 1], ['Dovid draws ___ than me.', 0]], 'Two: better. Three or more: best.'),
+    So('better or best?', ['better', 'best'], [['Avrumi reads ___ than Nosson.', 0], ['Of all the boys, Yehuda reads the ___.', 1], ['Of the three boys, Dovid sings the ___.', 1], ['Dovid draws ___ than Nosson.', 0]], 'Two: better. Three or more: best.'),
     W('Who is right?', S('Of the three boys, Nosson spoke the ___. (clearly)'), ['Binyamin', '<b>most clearly</b>.<br>Three boys. -ly: most.'], ['Tzvi Hirsch', '<b>clearliest</b>.<br>Three boys, so -est.'], 0, 'Three boys. -ly: <b>most clearly</b>.', { c: ['Avrumi', '<b>more clearly</b>.<br>He spoke very clearly.'] })
   ],
   big: { label: 'Write who did best', pic: '/pics/core-c45-b4-ch3-microfilm.webp', alt: 'Reading a 1904 newspaper on microfilm',
@@ -75,10 +75,10 @@ GRU({
       P(WF, S('Of all of us, Dovid found the date the ___. (fast)'), ['fastest', 'faster', 'most fast'], 0, 'All of us. fast: <b>fastest</b>. It was right.'),
       W('Who is right?', S('Abba read ___ than the boys. (quietly)'), ['Tzvi Hirsch', '<b>more quietly</b>.<br>quietly ends in -ly.'], ['Avrumi', '<b>quietlier</b>.<br>Two, so -er.'], 0, '-ly: <b>more quietly</b>.', { c: ['Binyamin', '<b>most quietly</b>.<br>He was very quiet.'] })
     ] },
-  oops: { who: 'Yehuda', say: 'Yehuda wrote this. What went wrong?', wrote: 'Yehuda wrote: <b>Dovid ran more faster than me.</b>',
+  oops: { who: 'Yehuda', say: 'Yehuda wrote this. What went wrong?', wrote: 'Yehuda wrote: <b>Dovid ran more faster than Nosson.</b>',
     opts: ['fast is short: faster. No more.', 'It needs most faster.', 'Nothing is wrong with this sentence.'], right: 0,
-    why: 'Never both: <b>Dovid ran faster than me.</b>', pay: 'Sharp!',
-    fix: B('Dovid ran faster than me.', BC, 'fast is short: <b>faster</b>.', ['more', 'fastest'], { show: S('Dovid ran ___ than me. (fast)') }) },
+    why: 'Never both: <b>Dovid ran faster than Nosson.</b>', pay: 'Sharp!',
+    fix: B('Dovid ran faster than Nosson.', BC, 'fast is short: <b>faster</b>.', ['more', 'fastest'], { show: S('Dovid ran ___ than Nosson. (fast)') }) },
   mixed: [
     P('Which word tells how much?', S('Zeidy was so happy.'), ['so', 'happy', 'Zeidy'], 0, '<b>so</b> tells how happy.'),
     P('Which word fits?', S('Of the three boxes, this one is the ___. (old)'), ['oldest', 'older', 'most old'], 0, 'Three boxes: <b>oldest</b>.'),

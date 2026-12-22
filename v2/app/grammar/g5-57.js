@@ -92,7 +92,7 @@ GRU({
     T('Of all the days, Friday was the best.', ['best'], TC, 'All the days: <b>best</b>.'),
     B('The fog was worse than the rain.', BC, 'Two: <b>worse</b>.', ['worst', 'more'], { show: S('The fog was ___ than the rain. (bad)') }),
     W('Who is right?', S('Of all the maps, this one is the ___. (bad)'), ['Avrumi', '<b>worst</b>.<br>All the maps: worst.'], ['Binyamin', '<b>worse</b>.<br>It is bad, so worse.'], 0, 'All the maps: <b>worst</b>.', { c: ['Tzvi Hirsch', '<b>baddest</b>.<br>All the maps, so -est.'] }),
-    So('better or best?', ['better', 'best'], [['This box is ___ than that one.', 0], ['Of the three boxes, this is the ___.', 1], ['Of all the boys, he reads the ___.', 1], ['My map is ___ than his.', 0]], 'Two: better. Three or more: best.'),
+    So('better or best?', ['better', 'best'], [['This box is ___ than that one.', 0], ['Of the three boxes, this is the ___.', 1], ['Of all the maps, mine is the ___.', 1], ['My map is ___ than his.', 0]], 'Two: better. Three or more: best.'),
     P(WF, S('Of the three pages, this one is the ___. (bad)'), ['worst', 'worse', 'most bad'], 0, 'Three pages: <b>worst</b>.'),
     B('Of all the stories, this one is the best.', BC, 'All: <b>best</b>.', ['better', 'most'], { show: S('Of all the stories, this one is the ___. (good)') }),
     T('The wet map was worse than the dry map.', ['worse'], TC, 'Two maps: <b>worse</b>.'),

@@ -69,10 +69,10 @@ GRU({
     P(WF, S('Of the two notes, mine was ___. (short)'), ['shorter', 'more shorter', 'most short'], 0, 'short is short: <b>shorter</b>. Never both.')
   ],
   big: { label: 'Write the note to the Rav', pic: '/pics/core-c45-b1-ch8.webp', alt: 'The boys crowd the doorway of the Rav\'s office holding a notebook, a drawing and a tiny bag',
-    lines: ['<b>The note to the Rav, first try:</b>', 'The dot was the importantest clue. Dovid was carefuller than us. The bag was most surprising than the leaf.'],
+    lines: ['<b>The note to the Rav, first try:</b>', 'The dot was the importantest clue. Dovid was carefuller than Nosson. The bag was most surprising than the leaf.'],
     steps: [
       B('The dot was the most important clue.', 'Fix the words. Build it.', 'Long word, of all the clues: <b>most important</b>.', ['more', 'importantest'], { from: 'The dot was the importantest clue.', to: '*', pay: 'In the note!' }),
-      B('Dovid was more careful than us.', 'Fix the words. Build it.', 'Long word, two: <b>more careful</b>.', ['most', 'carefuller'], { from: 'Dovid was carefuller than us.', to: '*' }),
+      B('Dovid was more careful than Nosson.', 'Fix the words. Build it.', 'Long word, two: <b>more careful</b>.', ['most', 'carefuller'], { from: 'Dovid was carefuller than Nosson.', to: '*' }),
       B('The bag was more surprising than the leaf.', 'Fix the words. Build it.', 'Two clues: <b>more</b>, not most.', ['most', 'surprisinger'], { from: 'The bag was most surprising than the leaf.', to: '*' }),
       W('Who is right?', S('Of all the rebbeim, Rabbi Feldman is the ___. (patient)'), ['Binyamin', '<b>most patient</b>.<br>All the rebbeim. A long word takes most.'], ['Tzvi Hirsch', '<b>patientest</b>.<br>Just add -est.'], 0, 'All: <b>most patient</b>.', { c: ['Yehuda', '<b>more patient</b>.<br>He is very patient.'] })
     ] },
