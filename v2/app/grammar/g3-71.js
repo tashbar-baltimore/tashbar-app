@@ -68,7 +68,7 @@ GRU({
     P('Which phrase tells where?', S('Pickle swam in the pond after lunch.'), ['in the pond', 'after lunch', 'Pickle swam'], 0, 'Where: <b>in the pond</b>. After lunch tells when.'),
     W(RT, S('Abba sat on the big rock.'), ['Chaim', 'On the big rock. It ends at the noun.'], ['Naftali', 'On the. On starts it.'], 0, 'It ends at the noun: <b>on the big rock</b>.', { c: ['Dovid', 'The big rock. It is a thing.'], pay: 'Chaim got it!' }),
     P('Which phrase tells when?', S('Eli fed Pickle in the kitchen before bed.'), ['in the kitchen', 'before bed', 'Eli fed Pickle'], 1, 'When: <b>before bed</b>. In the kitchen tells where.'),
-    P(WHOLE, '', ['Eli sat beside the quickly.', 'Eli sat beside the tank.', 'Eli sat the tank beside.'], 1, 'Beside to tank: <b>beside the tank</b>.'),
+    P(WHOLE, '', ['Eli sat beside the.', 'Eli sat beside the tank.', 'Eli sat down beside.'], 1, 'Beside starts it, tank ends it: <b>beside the tank</b>.'),
     P(WT, S('Pickle ate in the tub.'), TELL, 0, 'In the tub tells <b>where</b>.')
   ],
   L3: [
@@ -107,7 +107,7 @@ GRU({
     T('Eli held Pickle with both hands.', ['with', 'both', 'hands'], TPP, 'With starts it, hands ends it: <b>with both hands</b>.'),
     B('Abba carried Pickle to the pond.', AW, 'Where: <b>to the pond</b>.', ['from'], { show: S('Abba carried Pickle. Where? To the pond.') }),
     P(WT, S('Eli fed Pickle with a spoon.'), TELL, 2, 'With a spoon tells <b>how</b>.'),
-    P(WHOLE, '', ['Pickle sat on the gladly.', 'Pickle sat on the rock.', 'Pickle sat the on rock.'], 1, 'On to rock: <b>on the rock</b>.'),
+    P(WHOLE, '', ['Pickle sat on the.', 'Pickle sat on the rock.', 'Pickle sat down on the.'], 1, 'On starts it, rock ends it: <b>on the rock</b>.'),
     P(WT, S('Pickle slept during the rain.'), TELL, 1, 'During the rain tells <b>when</b>.')
   ],
   done: { say: 'I can find prepositional phrases!', pic: '/pics/g2-turtle-c3p4.webp', alt: 'Abba, Shmuli and Eli watch from a rock as Pickle swims happily in a pond, with Hop beside them',
