@@ -15164,11 +15164,9 @@
 "stale": []
 },
 "rules": {
-"at": "1f2f95e9f",
+"at": "ca8a75e87",
 "ok": true,
-"stale": [
-"v2/app/g2-math/share0.js"
-]
+"stale": []
 }
 },
 "sub1": {
@@ -15258,11 +15256,9 @@
 "stale": []
 },
 "rules": {
-"at": "1f2f95e9f",
+"at": "ca8a75e87",
 "ok": true,
-"stale": [
-"v2/app/g2-math/times0.js"
-]
+"stale": []
 }
 },
 "word1": {

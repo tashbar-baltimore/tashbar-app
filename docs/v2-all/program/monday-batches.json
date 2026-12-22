@@ -50,11 +50,9 @@
   "sn": "Math",
   "g": "2",
   "m": "VERIFY (checks)",
-  "n": 3,
+  "n": 1,
   "ids": [
-   "g2-math/add2",
-   "g2-math/times0",
-   "g2-math/share0"
+   "g2-math/add2"
   ],
   "owner": "L23-VER",
   "rev": "L-45",
