@@ -39,14 +39,14 @@ Seats are from STATUS.md (sections F, H). Grammar, Writing, Science, History and
 | Reading comprehension | 4 | 17 | 17 | 0 | 8 | 8 | 8 | 8 | A8/J3 (Review Rooms) |
 | Reading comprehension | 5 | 14 | 7 | 0 | 0 | 0 | 0 | 0 | A8/J3 (Review Rooms) |
 | Reading comprehension | 6 | 13 | 13 | 0 | 5 | 6 | 6 | 6 | A8/J3 (Review Rooms) |
-| Reading comprehension | 7 | 12 | 7 | 0 | 0 | 0 | 0 | 0 | A8/J3 (Review Rooms) |
+| Reading comprehension | 7 | 12 | 8 | 0 | 0 | 1 | 1 | 1 | A8/J3 (Review Rooms) |
 | Reading comprehension | 8 | 12 | 7 | 0 | 0 | 0 | 0 | 0 | A8/J3 (Review Rooms) |
 | Writing | 4 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | no seat yet |
 | Writing | 6 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | no seat yet |
 | Science (Niflaos HaBorei) | 1-8 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | no seat yet |
 | History and geography | 2-8 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | no seat yet |
 | Financial literacy | 6-8 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | no seat yet |
-| **All** | | **781** | **712** | **257** | **536** | **626** | **562** | **597** | |
+| **All** | | **781** | **713** | **257** | **536** | **627** | **563** | **598** | |
 
 ## MONDAY: what is left in every required unit (finish 2026-12-28)
 
@@ -85,9 +85,9 @@ Required: Math, Word Study and Spelling, Grammar, capitals and punctuation, Read
 | Reading comprehension | 4 | 17 | 9 | 0 | 8 | 0 | 0 |
 | Reading comprehension | 5 | 14 | 14 | 0 | 0 | 0 | 0 |
 | Reading comprehension | 6 | 13 | 7 | 0 | 6 | 0 | 0 |
-| Reading comprehension | 7 | 12 | 12 | 0 | 0 | 0 | 0 |
+| Reading comprehension | 7 | 12 | 11 | 0 | 1 | 0 | 0 |
 | Reading comprehension | 8 | 12 | 12 | 0 | 0 | 0 | 0 |
-| **All required** | | **776** | **118** | **29** | **302** | **326** | **1** |
+| **All required** | | **776** | **117** | **29** | **303** | **326** | **1** |
 
 **Not required for Monday:** Writing 4 (1), Writing 6 (1), Science (Niflaos HaBorei) 1-8 (1), History and geography 2-8 (1), Financial literacy 6-8 (1). Not in the Monday core (the Royal Road order, HoS 2026-12-20 decision 4: math, word study and spelling, grammar, reading comprehension). Listed, never dropped. HOS QUESTION: are Writing, Science, History and Financial literacy out of the Monday core?
 
@@ -145,19 +145,20 @@ Required: Math, Word Study and Spelling, Grammar, capitals and punctuation, Read
 | RD5-BUILD-RD-BUILD | Reading comprehension | 5 | BUILD | 7 | RD-BUILD (session_019CjfB7TnqrweK5ngBHPyJm) | RD-FIX | 2026-12-25 | `RDG.L05.01` `RDG.L05.02` `RDG.L05.03` `RDG.L05.04` `RDG.L05.05` `RDG.L05.06` `RDG.L05.07` |
 | RD6-BUILD-RD-FIX | Reading comprehension | 6 | BUILD | 7 | RD-FIX (session_019CjfB43Q4WgRzbr44nvxFv) | RD-BUILD | 2026-12-25 | `T-0007` `T-0013` `T-0020` `T-0027` `T-0034` `T-0041` `T-0048` |
 | RD6-FIX-RD-FIX | Reading comprehension | 6 | FIX | 6 | RD-FIX (session_019CjfB43Q4WgRzbr44nvxFv) | RD-BUILD | 2026-12-25 | `reading/r6-1` `reading/r6-2` `reading/r6-3` `reading/r6-4` `reading/r6-5` `reading/r6-6` |
+| RD7-BUILD-RD-BUILD-78 | Reading comprehension | 7 | BUILD | 4 | RD-BUILD-78 (session_018i8rBwhE34cMn3CJDcfZoX (split from RD-BUILD 2026-12-22 03:20 UTC: RDG.L07.01-05, RDG.L08.01-05; RD-BUILD keeps Grades 1, 2, 3, 5)) | RD-FIX | 2026-12-25 | `RDG.L07.02` `RDG.L07.03` `RDG.L07.04` `RDG.L07.05` |
 | RD7-BUILD-RD-FIX | Reading comprehension | 7 | BUILD | 7 | RD-FIX (session_019CjfB43Q4WgRzbr44nvxFv) | RD-BUILD | 2026-12-25 | `T-0005` `T-0014` `T-0021` `T-0028` `T-0035` `T-0042` `T-0049` |
-| RD7-BUILD-RD-BUILD-78 | Reading comprehension | 7 | BUILD | 5 | RD-BUILD-78 (session_018i8rBwhE34cMn3CJDcfZoX (split from RD-BUILD 2026-12-22 03:20 UTC: RDG.L07.01-05, RDG.L08.01-05; RD-BUILD keeps Grades 1, 2, 3, 5)) | RD-FIX | 2026-12-25 | `RDG.L07.01` `RDG.L07.02` `RDG.L07.03` `RDG.L07.04` `RDG.L07.05` |
-| RD8-BUILD-RD-FIX | Reading comprehension | 8 | BUILD | 7 | RD-FIX (session_019CjfB43Q4WgRzbr44nvxFv) | RD-BUILD | 2026-12-25 | `T-0008` `T-0015` `T-0022` `T-0029` `T-0036` `T-0043` `T-0050` |
+| RD7-FIX-RD-BUILD-78 | Reading comprehension | 7 | FIX | 1 | RD-BUILD-78 (session_018i8rBwhE34cMn3CJDcfZoX (split from RD-BUILD 2026-12-22 03:20 UTC: RDG.L07.01-05, RDG.L08.01-05; RD-BUILD keeps Grades 1, 2, 3, 5)) | RD-FIX | 2026-12-25 | `reading/r7-1` |
 | RD8-BUILD-RD-BUILD-78 | Reading comprehension | 8 | BUILD | 5 | RD-BUILD-78 (session_018i8rBwhE34cMn3CJDcfZoX (split from RD-BUILD 2026-12-22 03:20 UTC: RDG.L07.01-05, RDG.L08.01-05; RD-BUILD keeps Grades 1, 2, 3, 5)) | RD-FIX | 2026-12-25 | `RDG.L08.01` `RDG.L08.02` `RDG.L08.03` `RDG.L08.04` `RDG.L08.05` |
+| RD8-BUILD-RD-FIX | Reading comprehension | 8 | BUILD | 7 | RD-FIX (session_019CjfB43Q4WgRzbr44nvxFv) | RD-BUILD | 2026-12-25 | `T-0008` `T-0015` `T-0022` `T-0029` `T-0036` `T-0043` `T-0050` |
 
 ## The gaps, by next step
 
 | Next step | Rungs |
 |---|---|
-| fix the rules it fails | 305 |
+| fix the rules it fails | 306 |
 | a person looks at 1366 and phone size | 256 |
 | run the rules check (audit.py) | 98 |
-| write and build the lesson | 69 |
+| write and build the lesson | 68 |
 | move onto the shared stage (a reading/ page), then the rules check | 52 |
 | wire its game half (half.js) | 1 |
 
@@ -1062,7 +1063,7 @@ Required: Math, Word Study and Spelling, Grammar, capitals and punctuation, Read
 
 | Code | Skill | Lesson | Built | Rules | Review | Game half | Pictures | Played | MONDAY | Why | Next step | Seat |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| RDG.L07.01 | A word part that unlocks new words |  | no | — | — | named, not wired: The Word Tower (key words) | — | — | **BUILD** | not written | write and build the lesson | A8/J3 (Review Rooms) |
+| RDG.L07.01 | A word part that unlocks new words | `/reading/r7-1.html` | yes | FAILS 1: NEVER BEND independent review, no score below 3: none yet | missing or below 3 | yes: The Word Tower | yes | yes (robot, 2026-12-22) | **FIX** | FAILS 1: NEVER BEND independent review, no score below 3: none yet | fix the rules it fails | A8/J3 (Review Rooms) |
 | RDG.L07.02 | How a character changes |  | no | — | — | named, not wired: The Word Tower (key words) | — | — | **BUILD** | not written | write and build the lesson | A8/J3 (Review Rooms) |
 | RDG.L07.03 | Read a play: who speaks and what it shows |  | no | — | — | named, not wired: The Word Tower (key words) | — | — | **BUILD** | not written | write and build the lesson | A8/J3 (Review Rooms) |
 | RDG.L07.04 | Summarize a chapter: the main points in order |  | no | — | — | named, not wired: The Word Tower (key words) | — | — | **BUILD** | not written | write and build the lesson | A8/J3 (Review Rooms) |

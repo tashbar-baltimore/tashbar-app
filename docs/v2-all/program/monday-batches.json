@@ -1352,6 +1352,22 @@
   "due": "2026-12-25"
  },
  {
+  "id": "RD7-BUILD-RD-BUILD-78",
+  "sn": "Reading comprehension",
+  "g": "7",
+  "m": "BUILD",
+  "n": 4,
+  "ids": [
+   "RDG.L07.02",
+   "RDG.L07.03",
+   "RDG.L07.04",
+   "RDG.L07.05"
+  ],
+  "owner": "RD-BUILD-78",
+  "rev": "RD-FIX",
+  "due": "2026-12-25"
+ },
+ {
   "id": "RD7-BUILD-RD-FIX",
   "sn": "Reading comprehension",
   "g": "7",
@@ -1371,17 +1387,30 @@
   "due": "2026-12-25"
  },
  {
-  "id": "RD7-BUILD-RD-BUILD-78",
+  "id": "RD7-FIX-RD-BUILD-78",
   "sn": "Reading comprehension",
   "g": "7",
+  "m": "FIX",
+  "n": 1,
+  "ids": [
+   "reading/r7-1"
+  ],
+  "owner": "RD-BUILD-78",
+  "rev": "RD-FIX",
+  "due": "2026-12-25"
+ },
+ {
+  "id": "RD8-BUILD-RD-BUILD-78",
+  "sn": "Reading comprehension",
+  "g": "8",
   "m": "BUILD",
   "n": 5,
   "ids": [
-   "RDG.L07.01",
-   "RDG.L07.02",
-   "RDG.L07.03",
-   "RDG.L07.04",
-   "RDG.L07.05"
+   "RDG.L08.01",
+   "RDG.L08.02",
+   "RDG.L08.03",
+   "RDG.L08.04",
+   "RDG.L08.05"
   ],
   "owner": "RD-BUILD-78",
   "rev": "RD-FIX",
@@ -1404,23 +1433,6 @@
   ],
   "owner": "RD-FIX",
   "rev": "RD-BUILD",
-  "due": "2026-12-25"
- },
- {
-  "id": "RD8-BUILD-RD-BUILD-78",
-  "sn": "Reading comprehension",
-  "g": "8",
-  "m": "BUILD",
-  "n": 5,
-  "ids": [
-   "RDG.L08.01",
-   "RDG.L08.02",
-   "RDG.L08.03",
-   "RDG.L08.04",
-   "RDG.L08.05"
-  ],
-  "owner": "RD-BUILD-78",
-  "rev": "RD-FIX",
   "due": "2026-12-25"
  }
 ]
