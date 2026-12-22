@@ -12,6 +12,7 @@
    /models/game-boat-2.glb */
 import * as THREE from '../../lib/three.module.min.js';
 import { GLTFLoader } from '../../lib/GLTFLoader.js';
+import { fx as gfxFx } from '../../stage/gfx-kit.js';   /* G-CASE: the shared pooled sparks and fireworks (one draw call, Calm cuts them) */
 
 function rnd(seed) { let t = seed >>> 0; return function () { t += 0x6D2B79F5; let r = Math.imul(t ^ (t >>> 15), 1 | t); r ^= r + Math.imul(r ^ (r >>> 7), 61 | r); return ((r ^ (r >>> 14)) >>> 0) / 4294967296; }; }
 
@@ -110,7 +111,14 @@ export async function createTown(canvas) {
   /* ---------- the chapter's place at the end of the street ---------- */
   const endZ = -N * STEP - 10, placeG = new THREE.Group(); placeG.position.set(0, 0, endZ); scene.add(placeG);
   const sandM = mat('sandstone', 3, 2), slateM = roofs[1], tileM = roofs[0], plasterM = walls[0], brickM = walls[1], plankM = mat('planks', 2, 1);
-  function hall(w, h, d, wm, rm) { const g = new THREE.Group(); const b = box(w, h, d, wm); b.position.y = h / 2; g.add(b); const r = roof(w, d, rm); r.rotation.y = Math.PI / 2; r.position.y = h; r.scale.set(d / w, 1, w / d); g.add(r);
+  /* GAME-E4-4 (G-CASE 2026-12-22): each hall wears its painted front (3:2), so the box is as tall as the painting is (h = w / 1.5) and the
+     code door and windows are not drawn (RULES 17). /pics/game-e4-front-post.webp /pics/game-e4-front-herald.webp
+     /pics/game-e4-front-townhall.webp /pics/game-e4-front-print.webp (named in full for the build) */
+  function hall(w, h, d, wm, rm, front) { if (front) h = w / 1.5;
+    const g = new THREE.Group(); const b = box(w, h, d, wm); b.position.y = h / 2; g.add(b); const r = roof(w, d, rm); r.rotation.y = Math.PI / 2; r.position.y = h; r.scale.set(d / w, 1, w / d); g.add(r);
+    if (front) { const t = TL.load('/pics/game-e4-front-' + front + '.webp'); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = maxA;
+      const f = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshStandardMaterial({ map: t, emissiveMap: t, emissive: 0xffffff, emissiveIntensity: 0.32, roughness: 0.9 }));
+      f.position.set(0, h / 2, d / 2 + 0.07); f.receiveShadow = true; g.add(f); return g; }
     const dr = box(1.6, 2.6, 0.15, doorM); dr.position.set(0, 1.3, d / 2 + 0.06); g.add(dr);
     for (let k = -1; k <= 1; k += 2) for (let f = 0; f < 2; f++) { const wn = box(1, 1.3, 0.1, winOn, false); wn.position.set(k * w * 0.3, 2 + f * 2.6, d / 2 + 0.06); if (wn.position.y < h - 0.8) g.add(wn); } return g; }
   function stall(x, z, col) { const g = new THREE.Group(); g.position.set(x, 0, z); const top = box(2.4, 0.12, 1.2, plankM); top.position.y = 1; g.add(top);
@@ -136,21 +144,21 @@ export async function createTown(canvas) {
   /* the post office and the newspaper office wear their painted shop signs (GAME-E4-3, J5's last unused pictures); these halls face
      the boy at the street's end, so the sign hangs flat on the front above the door (a sign out from the wall would be edge-on)
      /pics/game-e4-sign-post.webp /pics/game-e4-sign-herald.webp (named in full for the build) */
-  function frontSign(name, d, z0) { const t = TL.load('/pics/game-e4-sign-' + name + '.webp'); t.colorSpace = THREE.SRGBColorSpace;
+  function frontSign(name, d, z0, y) { const t = TL.load('/pics/game-e4-sign-' + name + '.webp'); t.colorSpace = THREE.SRGBColorSpace;
     const sg = new THREE.Mesh(new THREE.PlaneGeometry(2.2, 2.2), new THREE.MeshStandardMaterial({ map: t, emissiveMap: t, emissive: 0xffffff, emissiveIntensity: 0.3, transparent: true, alphaTest: 0.05 }));
-    sg.position.set(0, 3.75, z0 + d / 2 + 0.14); placeG.add(sg); }
+    sg.position.set(0, y || 3.75, z0 + d / 2 + 0.14); placeG.add(sg); }
   const PLACES = {
     c1: () => { [[-3.6, 0], [0, -1.6], [3.6, 0]].forEach(s => cut('stall', 2.4, 1100 / 733, s[0], 0, s[1], placeG));   /* the painted market stall /pics/game-e4-stall.webp (GAME-E4-3; REV2 graphics), not code stripes */ cut('baker', 2.0, 733 / 1100, -4.6, 0, 0.2, placeG); },
-    c2: () => { const h = hall(9, 5.5, 6, brickM, slateM); h.position.z = -4; placeG.add(h); frontSign('post', 6, -4); cut('/pics/kabc-pic-mailbox.webp', 1.5, 1, 3.2, 0, -0.4, placeG);   /* the post box: the library's painted mailbox, not a red box (RULES 17) */  cut('clerk', 2.0, 733 / 1100, -3.6, 0, 0.8, placeG); },
-    c3: () => { const h = hall(10, 7.5, 7, plasterM, tileM); h.position.z = -4; placeG.add(h); frontSign('herald', 7, -4); cut('press', 2.0, 1, -3.4, 0, 0, placeG);   /* the painted press /pics/game-e4-press.webp (GAME-E4-3), not a brass box */ },
-    c4: () => { const h = hall(14, 7, 8, sandM, slateM); h.position.z = -6; placeG.add(h); const tw = box(3, 17, 3, sandM); tw.position.set(0, 8.5, -6);   /* tall enough that the clock clears the hall's roof */ placeG.add(tw);
+    c2: () => { const h = hall(9, 5.5, 6, brickM, slateM, 'post'); h.position.z = -4; placeG.add(h); frontSign('post', 6, -4, 7.0);   /* the painted front has its own door and windows, so the sign rides on the roof's edge */ cut('/pics/kabc-pic-mailbox.webp', 1.5, 1, 3.2, 0, -0.4, placeG);   /* the post box: the library's painted mailbox, not a red box (RULES 17) */  cut('clerk', 2.0, 733 / 1100, -3.6, 0, 0.8, placeG); },
+    c3: () => { const h = hall(10, 7.5, 7, plasterM, tileM, 'herald'); h.position.z = -4; placeG.add(h); frontSign('herald', 7, -4, 7.7); cut('press', 2.0, 1, -3.4, 0, 0, placeG);   /* the painted press /pics/game-e4-press.webp (GAME-E4-3), not a brass box */ },
+    c4: () => { const h = hall(12, 7, 8, sandM, slateM, 'townhall'); h.position.z = -6; placeG.add(h); const tw = box(3, 17, 3, sandM); tw.position.set(0, 8.5, -6);   /* tall enough that the clock clears the hall's roof */ placeG.add(tw);
       /* the clock face: the library's painted clock (kabc-pic-clock-nohands, RULES 17); code turns its two hands */
       const ct = TL.load('/pics/kabc-pic-clock-nohands.webp'); ct.colorSpace = THREE.SRGBColorSpace;
       const face = new THREE.Mesh(new THREE.PlaneGeometry(2.6, 2.6), new THREE.MeshStandardMaterial({ map: ct, transparent: true, alphaTest: 0.1, emissive: 0xffd88a, emissiveMap: ct, emissiveIntensity: 0.45 })); face.position.set(0, 14.6, -4.47); placeG.add(face);
       const handM = new THREE.MeshBasicMaterial({ color: 0x2a1a0a });
       [[0.07, 0.62], [0.05, 0.9]].forEach((d, k) => { const hg = new THREE.Group(), hm = new THREE.Mesh(new THREE.PlaneGeometry(d[0], d[1]), handM); hm.position.y = d[1] / 2 - 0.06; hg.add(hm); hg.position.set(0, 14.6, -4.44); hg.userData.clockHand = k ? 12 : 1; placeG.add(hg); });
       const cap = new THREE.Mesh(new THREE.ConeGeometry(2.3, 2.6, 4), slateM); cap.rotation.y = Math.PI / 4; cap.position.set(0, 18.3, -6); placeG.add(cap); },
-    c5: () => { const h = hall(11, 6, 7, brickM, tileM); h.position.z = -4; placeG.add(h); for (let i = 0; i < 4; i++) { const st = box(0.9, 0.18 * (i + 1), 0.7, new THREE.MeshStandardMaterial({ color: 0xf3ead6 })); st.position.set(-3 + i * 1.1, 0.09 * (i + 1), 0.2); placeG.add(st); } },
+    c5: () => { const h = hall(11, 6, 7, brickM, tileM, 'print'); h.position.z = -4; placeG.add(h); },   /* the paper stacks (plain code boxes) are gone: the painted shop window shows the press and the posters */
     c6: () => { if (shulS) place(shulS, 0, 0, -13, 2.2, 0, placeG); else { const h = hall(12, 6, 8, sandM, slateM); h.position.z = -13; placeG.add(h); } cut('reb-ephraim', 2.05, 733 / 1100, 2.6, 0, -2, placeG); },
     c7: () => {}
   };
@@ -223,6 +231,31 @@ export async function createTown(canvas) {
   /* a miss: the false note is torn from the boy's hand and blows away up the street, tumbling (RULES 15: the mistake is seen in the town) */
   const falseM = new THREE.MeshStandardMaterial({ map: noteT, color: 0xffc4b4, emissive: 0x7a2a1a, emissiveIntensity: 0.2, side: THREE.DoubleSide, transparent: true, alphaTest: 0.05 });
   /* it starts big, in front of the walkers (between them and the camera), so the eye catches it, then blows away past them (CASE-GDIR-1 review) */
+  /* G-CASE (MONDAY 2026-12-22, suspense and movement): THE RUNAWAY NOTE. In the big clue a gust snatches the case note out of
+     Reb Tzvi's hand and it tumbles down the street, just out of reach. Each right answer brings the walkers a dash closer; a miss is a
+     funny gust that lifts it higher and further (nothing he has is lost); the last right answer catches it: it swoops up to his view,
+     spins and bursts in sparks and fireworks. Never a timer: the note only moves when he answers. */
+  const chaseM = noteM.clone(); const ch$ = { m: null, gap: 0, tgap: 0, gust: 0, catch: -1, steps: 0, caught: 0, gusts: 0 };
+  function chase(on, force) { if (!on && !force && ch$.catch >= 0) return;   /* a run that ends lets the catch finish (it is the win) */
+    if (ch$.m) { scene.remove(ch$.m); ch$.m = null; } ch$.catch = -1; if (!on) return;
+    ch$.m = new THREE.Mesh(new THREE.PlaneGeometry(1.7, 1.7), chaseM); ch$.m.renderOrder = 4; scene.add(ch$.m); ch$.gap = ch$.tgap = 7; ch$.gust = 1.2; ch$.steps = 0; }
+  function chaseTo(left) { if (!ch$.m || ch$.catch >= 0) return; ch$.steps++;
+    if (left <= 0) { ch$.catch = 0; return; } ch$.tgap = Math.max(1.2, Math.min(ch$.tgap, 1.2 + left * 1.9)); }
+  function gust() { if (!ch$.m || ch$.catch >= 0) return; ch$.tgap = Math.min(10, ch$.tgap + 2.6); ch$.gust = 1.6; ch$.gusts++; }
+  function chaseTick(raw) { const m = ch$.m; if (!m) return;
+    ch$.gap += (ch$.tgap - ch$.gap) * Math.min(1, raw * 2.4); ch$.gust = Math.max(0, ch$.gust - raw * 0.9);
+    const tall = camera.aspect < 0.8, baseZ = walk.z + (tall ? -2.5 : -4.5), wob = calmNow() ? 0.3 : 1;
+    if (ch$.catch >= 0) { ch$.catch += raw; const k = Math.min(1, ch$.catch / 0.9), e = 1 - Math.pow(1 - k, 3);   /* the catch: it swoops to his view and spins */
+      m.position.set((1 - e) * m.position.x, (tall ? 3.6 : 2.85) + Math.sin(k * Math.PI) * 0.6, (baseZ - ch$.gap) * (1 - e) + (cam.pos.z - 8) * e);   /* caught a little way in front of him, never in his face */
+      m.rotation.set(0, k * Math.PI * 4, (1 - e) * 0.4); m.scale.setScalar(1 + e * 0.15);
+      if (k >= 1) { const at = m.position.clone(); at.z -= 2; FX.sparks(at, 18, 0xffe9a8); FX.fireworks(new THREE.Vector3(0, 3, walk.z - 22), 4); ch$.caught++; chase(false, true); }
+      return; }
+    const g = ch$.gust;
+    m.position.set(0.4 + Math.sin(t * 1.3) * 1.4 * wob + Math.sin(t * 7) * g * 0.6, (tall ? 3.3 : 3.35) + Math.sin(t * 2.4) * 0.3 * wob + g * 1.4, baseZ - ch$.gap - g * 0.8);
+    m.rotation.set(Math.sin(t * 3.1) * 0.6 * wob + g * t * 3, Math.sin(t * 1.7) * 0.8, Math.sin(t * 4.3) * 0.45 * wob + g * 2);
+    if (g > 0.6 && Math.random() < 0.3) FX.dust(m.position, 2, 0xfff1c8); }
+  function calmNow() { return document.documentElement.classList.contains('gk-still') || !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches); }
+  const FX = gfxFx(scene, camera, null); FX.night = true;
   function blow() { if (!boy) return; const m = new THREE.Mesh(new THREE.PlaneGeometry(1.4, 1.4), falseM.clone()); m.position.set(boy.position.x + 0.8, 2.2, boy.position.z + 5); scene.add(m); flying.push({ m, a: 0, blow: true, z0: m.position.z }); }
   function loop(now) {
     requestAnimationFrame(loop);
@@ -274,6 +307,7 @@ export async function createTown(canvas) {
         [T.who === 'guide' ? null : boy, T.who === 'boy' ? null : guide].forEach(g => { if (!g) return; const f = g.userData.fig;
           if (T.spin) f.rotation.y += k * Math.PI * 2 * T.spin; if (T.hop) g.position.y += arc * T.hop; if (T.wig) f.rotation.z = Math.sin(k * Math.PI * 6) * 0.22 * arc; if (T.bow) f.rotation.x = -arc * 0.45; }); } }
     sky.position.copy(camera.position); moon.position.set(camera.position.x - 20, 26, camera.position.z - 40); moon.target.position.set(camera.position.x, 0, camera.position.z - 10);
+    chaseTick(raw); FX.viewHeight(canvas.clientHeight || innerHeight); FX.tick(dt);
     renderer.render(scene, camera);
     if (dt > 1 / 22) slowT += dt; else slowT = Math.max(0, slowT - dt * 0.5);
     if (slowT > 2.5 && pr > 0.6) { pr = Math.max(0.6, pr - 0.3); renderer.setPixelRatio(pr); if (pr <= 0.9) renderer.shadowMap.enabled = false; resize(); slowT = 0; }
@@ -294,6 +328,9 @@ export async function createTown(canvas) {
     miss() { let L = null; if (guide) lanterns.forEach((q, k) => { if (k >= lit && (!L || Math.abs(q.z - guide.position.z) < Math.abs(L.z - guide.position.z))) L = q; }); L = L || lanterns[Math.min(N - 1, lit)]; const P = lanterns[Math.max(0, lit - 1)]; if (L) { puff(L.x, 3.2, L.z); if (L.want === 0) L.on = 0.9; L.flick = 0.8; }   /* it flares, sputters and goes out */ if (P && lit) P.flick = 1.4;
       blow(); shake = 1.3; slump = 0.9; sway = 0.5; },
     crew(v) { if (guide) guide.visible = v; if (boy) boy.visible = v; },   /* REV3: on a wide screen the cast stands big beside the desk, so the small pair in the street hides */
+    chase, chaseTo, gust, chasing() { return !!ch$.m && ch$.catch < 0 ? +ch$.tgap.toFixed(2) : ch$.catch >= 0 ? 'catch' : 0; },
+    /* a milestone (a streak name, a case note, the case closed): fireworks over the street ahead (the GFX kit's pooled shells) */
+    fireworks(n) { FX.fireworks(new THREE.Vector3(0, 3.5, walk.z - 24), n || 3); }, fxLive() { return FX.live; }, chaseLog() { return { caught: ch$.caught, gusts: ch$.gusts, steps: ch$.steps }; },
     cheer() { cheer = 1.4; }, talk() { talk = 2.2; }, note, visit, visitors: () => visitors.length, dark(k) { darkT = k || 0; }, pace(streak) { walk.pace = Math.min(2.2, 1 + (streak || 0) * 0.15); },
     zoom(on) { walk.zoom = on ? 1.8 : 1; if (!on) combo = 0; }, zooming() { return walk.zoom > 1; },
     trick() { combo++; tr.big = combo >= 4 && combo % 4 === 0; let k = 0; if (!tr.big) { do { k = Math.floor(Math.random() * TRICKS.length); } while (k === lastTrick); lastTrick = k; }
