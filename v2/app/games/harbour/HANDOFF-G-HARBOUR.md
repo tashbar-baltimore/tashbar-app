@@ -60,3 +60,11 @@ Should-fix taken: **the look-alike to skip** (FOCUS-TRAINING) is now the channel
 
 ## Playable link
 https://tashbar-learning-v2--board-att1d7su.web.app/games/harbour/index.html?lv=T2 (the review board, rebuilt from `claude/v2-all` every 30 minutes; other levels: `?lv=Q1`, `C2`, `M1`, `P1`, `N1`; from a lesson: `?skill=MATH.FRAC.L06.02&from=lesson`)
+
+## Review 2 (docs/v2-gallery/reviews/harbour-g-rev2.json): 0 wrong of 3000; all six must-fixes done
+1. Run order: no card twice in a run; the least-used kind of question first, then easy (locks 1-4), middle, hard inside that kind (game.js next()).
+2. Channel: one slip is now written the same way as the true buoy (81/100 beside 81/1000 or 18/100, 60% beside 6%, 0.810 beside 0.0810); no channel after a pick or a whole-number answer.
+3. N2 is "Ends or repeats": pick "Does 17/30 end or repeat?" (two big buttons, keys 1/2), "5 ÷ 12 repeats. Which digit repeats?", and fraction to an ending decimal; every why line is the long division's remainder.
+4. Money and meter plurals fixed. 5. Calm clears snow and rain at once. 6. C2 never whole ÷ whole.
+Also: figures stand on the ground on the opening and end screens (GKIT ground).
+Checks: node v2/tests/harbour.js (5 ok). Next: fresh review 3 (pairs dec8, adec5, mdec6, dec7, fdp7 at 3); why line still names the final number on the first miss (consider showing the step only).

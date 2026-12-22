@@ -40,3 +40,6 @@
 
 ## Open / waiting
 - Waits on: a fresh review (another seat) and a person look at both sizes. Not DONE until then.
+
+## Fresh review rev1 (REV-G-BAKE, 2026-12-22)
+`docs/v2-gallery/reviews/bakery-gbake-rev1.json`: 0 wrong, ships. Must-fix: (1) Ticket Rush: .bk-rmodel.bk-in uses the -50% bk-up keyframes, so each new cake shows half a screen left (over Tzvi) for 0.35 s, then snaps; give it its own translateY keyframes. (2) The box miss line 'That is not what the order says.' should name what he boxed and what was wanted.

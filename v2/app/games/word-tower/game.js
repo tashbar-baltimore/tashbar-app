@@ -84,7 +84,8 @@
     pick: ['Read the message again, slowly.', 'Find the words that answer the question.', 'Tap the lantern that says the same.'],
     fill: ['Read the sentence.', 'Try each bank word in the blank.', 'Tap the word that makes it true.'],
     word: ['Read the question: what must you find?', 'Read the message word by word.', 'Tap the word that answers it.'],
-    line: ['Read the question first.', 'Read each sentence of the message.', 'Tap the sentence that answers it.'] };
+    line: ['Read the question first.', 'Read each sentence of the message.', 'Tap the sentence that answers it.'],
+    clue: ['Read the question first.', 'Read each sentence. Ask: does this one help answer it?', 'The clue is the sentence that shows the answer. Tap it.', 'Then light the lantern that says the same.'] };
   function start(lv) {
     var l = B.by[lv]; if (!l) return map();
     S.mount({ grower: { label: 'trip home', slots: RUN }, key: 'word-tower' });
@@ -205,6 +206,7 @@
       (clue ? '<p class="wt-hint">Tap the clue.</p><div class="wt-lanterns" id="lns"></div>' : kind === 'pick' ? '<div class="wt-lanterns">' + (cur.opts = shuf(d[3])).map(function (o, j) { return '<button class="wt-lantern c' + j + '" data-v="' + esc(o) + '"><span>' + esc(o) + '</span></button>'; }).join('') + '</div>'
         : '<p class="wt-hint">' + (kind === 'word' ? 'Tap the word to aim the light.' : 'Tap the sentence to aim the light.') + '</p>');
     var gl0 = $('#gull'); if (gl0) gl0.classList.remove('shoo', 'flap', 'loop'); R.zoomed = false; place();
+    tight();
     $('#tag').textContent = R.final ? 'By the rocks: ' + (RUN - R.done) + ' to go' : 'Message ' + (R.done + 1) + ' of ' + RUN;
     cur.say = (d[1] ? spoken(d[1]) + ' ' : '') + d[2] + (clue ? ' Tap the clue.' : '');
     card.querySelector('.wt-say').onclick = function () { S.speak(cur.say); };   /* also on clue messages (review MUST 3) */
@@ -262,16 +264,19 @@
       if (R.misses < 2) { boy('Not that part. Read it again. Tap the part that shows it.', 'sad'); S.speak('Not that part. Read it again.'); busy = false; return; }
       [].forEach.call(card.querySelectorAll('.wt-s'), function (b) { b.disabled = true; });
       boy('This part shows it.', 'sad'); if (right) { right.classList.add('wt-ok'); aim(right, true); }
-      if (K) K.sound('game-sfx-soft-miss', 0.4); setTimeout(function () { lanterns(); why(null, true); }, 2000); return; }
+      if (K) K.sound('game-sfx-soft-miss', 0.4); setTimeout(function () { lanterns(); cur.clueHelp = true; why(null, true); cur.clueHelp = false; }, 2000); return; }
     setTimeout(function () { lanterns(); busy = false; }, 900);
   }
+  /* the last lantern stays on screen: when the card would run past the bottom, it goes compact (review 2) */
+  function tight() { var c = $('#card'); if (!c) return; c.classList.remove('wt-tight'); var l = c.querySelectorAll('.wt-lantern, .wt-hint'), z = l[l.length - 1];
+    if (z && z.getBoundingClientRect().bottom > innerHeight - 6) { c.classList.add('wt-tight'); place(); } }
   function lanterns() {
     var card = $('#card'), h = card.querySelector('.wt-hint'); if (h) h.remove(); cur.clue = false;
     $('#lns').innerHTML = cur.opts.map(function (o, j) { return '<button class="wt-lantern c' + j + '" data-v="' + esc(o) + '"><span>' + esc(o) + '</span></button>'; }).join('');
     var gal = $('#gal'); gal.innerHTML = cur.opts.map(function (o, j) { return '<button class="wt-orb c' + j + '" data-v="' + esc(o) + '" style="--j:' + j + '" aria-label="Light the lantern: ' + esc(o) + '"><span>' + esc(o) + '</span></button>'; }).join('');
     [].forEach.call(document.querySelectorAll('#lns [data-v], #gal [data-v]'), function (b) { b.onclick = function () { choose(b); }; });
     var ln = $('#lns'); if (ln && ln.scrollIntoView) setTimeout(function () { ln.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }, 60);   /* review 2: on a phone the lanterns come into view */
-    place();   /* the card grew: the sea and the boat fit again (review MUST 1) */
+    tight(); place();   /* the card grew: the sea and the boat fit again (review MUST 1) */
     S.speak(cur.d[2] + ' Light the lantern.');
   }
   function choose(el) {
@@ -327,7 +332,7 @@
     else why(null);
   }
   function why(h, again) {
-    var st = (cur.d[0] === 'pick' && /___/.test(cur.d[1]) ? HOW.fill : HOW[cur.d[0]]) || HOW.pick, d = document.createElement('div'); d.className = 'wt-why';
+    var st = (cur.clueHelp ? HOW.clue : cur.d[0] === 'pick' && /___/.test(cur.d[1]) ? HOW.fill : HOW[cur.d[0]]) || HOW.pick, d = document.createElement('div'); d.className = 'wt-why';
     d.innerHTML = '<div><img class="wt-whyimg" src="' + PIC.shimon + '" alt="Reb Shimon holds up his lantern"><h3>How to do it</h3><ol>' + st.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ol><p class="wt-q">' + esc(cur.d[2]) + '</p>' + (again && FROM ? '<button class="wt-plain" id="wt-back">Back to the lesson</button>' : '') + '<button class="wt-gold">Got it</button></div>';
     document.body.appendChild(d); S.speak(st.join(' '));
     var bk = d.querySelector('#wt-back'); if (bk) bk.onclick = function () { d.remove(); backToLesson(); };

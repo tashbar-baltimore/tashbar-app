@@ -21,3 +21,7 @@
 
 ## Playable link
 https://tashbar-learning-v2--board-att1d7su.web.app/k-abc/play.html?u=5&g=b-hunt (other halves: the `page` of each `k-read/rN` line in `v2/app/games/half.js`)
+
+## Review 1 (docs/v2-gallery/reviews/kabc-chizuk-rev1.json): chizuk 4, never blocks 4, K clarity 3, celebration 4, nothing broke 5
+Fixed: the streak resets on any miss (G.wrong sets A.run = 0); plain K lines ("Three right! Super!", "Three in a row! Yes!", "You did it! Great work!", "All done! You worked so hard!", "You did it! You kept going!"); streak bursts out at the sides and finale bursts above the star row. Bursts stay small (K clarity 10: a small burst, never a storm; only at 3 and 5 in a row and at the end).
+Open: a real-speed listen with real speech; a fresh look at the other 42 halves.

@@ -106,7 +106,7 @@ const STORYALT = { c1: 'The baker points down the misty street where a cart take
   c3: 'Two townsmen tell Reb Tzvi what they saw', c4: 'A councilman raises a calm hand at Town Hall', c5: 'Townsmen look relieved by the notice board',
   c6: 'The Rav hands Reb Tzvi an old iron key', c7: 'Reb Ephraim holds up the tzedakah box, full; everyone cheers' };
 /* the dusk street already shows Reb Tzvi and the square shows all three, so only the people NOT painted in walk in (never one person twice) */
-const PAY = { c1: ['market', 'baker', 'boys'], c2: ['street', 'clerk', 'boys'], c3: ['street', null, 'boys'], c4: ['square', null, null], c5: ['street', null, 'boys'], c6: ['shul', 'ephraim', 'boys'], c7: ['bridge', null, 'boys'] };   /* c7: the painted Lantern Bridge, Reb Ephraim already on it (GAME-E4-4) */
+const PAY = { c1: ['street', 'baker', 'boys'], c2: ['street', 'clerk', 'boys'], c3: ['street', null, 'boys'], c4: ['square', null, null], c5: ['street', null, 'boys'], c6: ['shul', 'ephraim', 'boys'], c7: ['bridge', null, 'boys'] };   /* c7: the painted Lantern Bridge, Reb Ephraim already on it (GAME-E4-4) */
 function payoff(ch, line, stars, closed, then, clue) {
   if (!window.GKIT) return then();
   /* a clue found (or the case closed) shows that chapter's story painting: the people are in it, so no cut-outs walk in */
@@ -167,7 +167,11 @@ function start(id, boss) {
 /* the case stays on screen while he reads: the clues pinned so far, the place, and now and then a word from Reb Tzvi (CASE-1 review) */
 /* every 4 first-try right documents he finds a note for the case (5 in a run): the case grows on screen, not once a chapter (CASE-1-FIX) */
 /* a witness per place who has a picture; Town Hall, the Herald and the Print Shop get theirs when GAME-E4-3 brings the townsmen */
-const WITNESS = { c1: ['baker', 'The baker', 'I saw something at dawn. Keep reading!'], c2: ['clerk', 'The clerk', 'A letter came this morning. Keep reading!'] };
+/* G-CASE: chapters 3 and 4 get witnesses too, from library cut-outs of unnamed townsmen (no cast character from another game):
+   /pics/game-harbour-men-group.webp (the men by the Herald) /pics/game-harbour-docker.webp (a porter at Town Hall). Each line only teases its chapter's clue. */
+const WITNESS = { c1: ['baker', 'The baker', 'I saw something at dawn. Keep reading!'], c2: ['clerk', 'The clerk', 'A letter came this morning. Keep reading!'],
+  c3: ['/pics/game-harbour-men-group.webp', 'The men by the Herald', 'We saw someone near that cart! Keep reading!', 1100 / 803, 1.9],
+  c4: ['/pics/game-harbour-docker.webp', 'The porter', 'Something went in the back door! Keep reading!', 510 / 984, 2.1] };
 const NOTE = 4, TZVI = ['A note for the case! Five notes finish this street.', 'Two notes. Someone moved that box.', 'Three notes. The clue is close.', 'Four notes! One more case note finishes the street.'];
 /* G-CASE humor (MONDAY 2026-12-22): Reb Tzvi chases his runaway note with the boys; warm and a little silly, never about a wrong answer */
 const CHASE = { start: ['Whoosh! The wind took my note! After it!', 'My note is flying away! Read fast and run!', 'Oh no, my note! Quick, boys, after it!'],
@@ -184,7 +188,7 @@ function caseStrip(line, fresh, who) { const c = $('#case'); if (!c || !R) retur
       Array.from({ length: BOSS_PASS }, (_, k) => '<i class="' + (k < R.right ? 'on' : '') + (fresh && k === R.right - 1 ? ' new' : '') + '"></i>').join('') + ' · <b class="cf-slips' + (slips <= 0 ? ' last' : '') + '">' + (slips > 0 ? 'One slip left' : 'No slips left!') + '</b></span>' +
       (line ? '<span class="cf-tzvi"><b>' + esc(who || 'Reb Tzvi') + ':</b> ' + esc(line) + '</span>' : ''); return; }
   const notes = R.boss ? '' : ' · <b>Case notes ' + got + ' of ' + RUN / NOTE + '</b> ' + Array.from({ length: RUN / NOTE }, (_, k) => '<i class="' + (k < got ? 'on' : '') + (fresh && k === got - 1 ? ' new' : '') + '"></i>').join('');
-  c.innerHTML = '<span class="cf-pins cf-notes" aria-label="' + got + ' of ' + RUN / NOTE + ' case notes; ' + n + ' of ' + B.chapters.length + ' clues on the board">Clues ' + n + ' of ' + B.chapters.length + '<em class="cf-place-n"> · ' + esc(H.STORY[R.ch][0]) + '</em>' + notes + '</span>' +
+  c.innerHTML = '<span class="cf-pins cf-notes" aria-label="' + got + ' of ' + RUN / NOTE + ' case notes; ' + n + ' of ' + B.chapters.length + ' clues on the board">' + (n ? 'Clues ' + n + ' of ' + B.chapters.length + '<em class="cf-place-n"> · ' + esc(H.STORY[R.ch][0]) + '</em>' : esc(H.STORY[R.ch][0]) + '<em class="cf-place-n"> · first clue here</em>') + notes + '</span>' +
     (line ? '<span class="cf-tzvi"><b>' + esc(who || 'Reb Tzvi') + ':</b> ' + esc(line) + '</span>' : ''); }
 function hud() { const h = $('#hud'); if (h) { h.innerHTML = S.hud(); S.wire(); } }
 
@@ -289,7 +293,7 @@ function right(it, el) {
   react('yes');
   if (!it.again) R.right++;
   if (!it.again && !R.boss && R.right % NOTE === 0) { const wit = R.right === 2 * NOTE && WITNESS[R.ch];   /* the second note brings the place's witness into the street (GDIR change 7, New) */
-    caseStrip(wit ? wit[2] : TZVI[R.right / NOTE - 1] || '', true, wit && wit[1]); if (wit) W.visit(wit[0]); W.note(); SND.play('game-sfx-page', 0.6); }
+    caseStrip(wit ? wit[2] : TZVI[R.right / NOTE - 1] || '', true, wit && wit[1]); if (wit) W.visit(wit[0], wit[3], wit[4]); W.note(); SND.play('game-sfx-page', 0.6); }
   else if (!it.again && R.boss) caseStrip(R.right >= BOSS_PASS ? 'Cracked! Finish the last notes.' : BOSS_PASS - R.right + ' more to crack the clue.', true);
   R.streak++; R.best = Math.max(R.best, R.streak); P.docs++; W.pace(R.streak);   /* the walkers speed up with his streak; 5 in a row and they jog */
   const fast = !it.again && !it.how && !!it.t0 && performance.now() - it.t0 < fastMs(it);   /* he knew it: zoom and a trick (no money for speed: the server pays only for right) */
@@ -474,7 +478,7 @@ function finish() {
     if (pass && P.miss[r.lv]) P.miss[r.lv] = Math.max(0, P.miss[r.lv] - 2);
     win = pass; const opens = pass && chReady(r.ch) && !chDone(r.ch);
     html = '<h2>' + (pass ? 'Notes read!' : 'Good work!') + '</h2>' + S.finish(stars) + '<p class="cf-res">' + ok + ' of ' + RUN + ' right the first time' + (r.best >= 5 ? ' · best: ' + r.best + ' in a row' : '') + '.</p>' +
-      '<p class="cf-res2">' + (pass ? esc(B.level(r.lv).name) + ': done.' + (opens ? ' The clue at ' + esc(chName(r.ch)) + ' is ready to crack!' : '') : 'Get ' + PASS + ' of ' + RUN + ' to pass. Try again!') + '</p>';
+      '<p class="cf-res2">' + (pass ? 'Level passed: ' + esc(B.level(r.lv).name).replace(/[?:.!]+$/, '') + '.' + (opens ? ' The clue at ' + esc(chName(r.ch)) + ' is ready to crack!' : '') : 'Get ' + PASS + ' of ' + RUN + ' to pass. Try again!') + '</p>';
     say = pass ? 'Notes read!' + (opens ? ' Now crack the clue!' : '') : 'Good work! Get ' + PASS + ' right to pass. Try again!';
   }
   save(); W.dark(0); W.chase(false); W.light(r.boss ? (win ? 20 : W.lit()) : W.lit()); W.shot('end'); if (win) setTimeout(() => W.fireworks(6), 700);
