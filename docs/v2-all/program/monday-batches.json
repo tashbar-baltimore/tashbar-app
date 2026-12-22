@@ -301,38 +301,6 @@
   "due": "2026-12-27"
  },
  {
-  "id": "WSK-VERIFY-WSK1-VERIFY",
-  "sn": "Word Study and Spelling",
-  "g": "K",
-  "m": "VERIFY (look)",
-  "n": 20,
-  "ids": [
-   "k-read/r1",
-   "k-read/r2",
-   "k-read/r3",
-   "k-read/r4",
-   "k-read/r5",
-   "k-read/r6",
-   "k-read/r7",
-   "k-read/r8",
-   "k-read/r9",
-   "k-read/r10",
-   "k-read/r11",
-   "k-read/r12",
-   "k-read/r13",
-   "k-read/r14",
-   "k-read/r15",
-   "k-read/r16",
-   "k-read/r17",
-   "k-read/r18",
-   "k-read/r19",
-   "k-read/r20"
-  ],
-  "owner": "WSK1-VERIFY",
-  "rev": "WS4",
-  "due": "2026-12-27"
- },
- {
   "id": "WSK-VERIFY-WSK-GAME",
   "sn": "Word Study and Spelling",
   "g": "K",
@@ -960,15 +928,30 @@
   "sn": "Reading comprehension",
   "g": "4",
   "m": "FIX",
-  "n": 3,
+  "n": 1,
   "ids": [
-   "reading/r4-2",
-   "reading/r4-3",
-   "reading/r4-8"
+   "reading/r4-3"
   ],
   "owner": "RD-CORE",
   "rev": "RD-FIX",
   "due": "2026-12-25"
+ },
+ {
+  "id": "RD4-VERIFY-RD-CORE",
+  "sn": "Reading comprehension",
+  "g": "4",
+  "m": "VERIFY (checks)",
+  "n": 5,
+  "ids": [
+   "reading/r4-1",
+   "reading/r4-2",
+   "reading/r4-4",
+   "reading/r4-5",
+   "reading/r4-8"
+  ],
+  "owner": "RD-CORE",
+  "rev": "RD-FIX",
+  "due": "2026-12-26"
  },
  {
   "id": "RD5-FIX-WS1-CONNEC",
@@ -1014,6 +997,19 @@
   "owner": "WS1-CONNEC",
   "rev": "WS4",
   "due": "2026-12-27"
+ },
+ {
+  "id": "RD6-VERIFY-RD-CORE",
+  "sn": "Reading comprehension",
+  "g": "6",
+  "m": "VERIFY (checks)",
+  "n": 1,
+  "ids": [
+   "reading/r6-2"
+  ],
+  "owner": "RD-CORE",
+  "rev": "RD-FIX",
+  "due": "2026-12-26"
  },
  {
   "id": "RD6-VERIFY-WS1-CONNEC",
