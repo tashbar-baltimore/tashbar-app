@@ -17,7 +17,7 @@ for(const vp of [{width:1366,height:768},{width:390,height:844}]){const W=vp.wid
  await KK.adult(p);
  ok(/this month/.test(await p.textContent('.gamebar')) && !/in a row/.test(await p.textContent('#app')), W+': the grown-up sees days this month, never days in a row');
  ok(!!await p.$('[data-go=calm]'), W+': "Slow and big" is one tap on the grown-up page');
- await p.click('[data-go=court]'); await p.waitForSelector('.kkdoor',{timeout:20000}); await p.waitForTimeout(2600);
+ await p.click('[data-go=court]'); await KK.toCourt(p, 20000); await p.waitForTimeout(2600);
  const g=await p.textContent('.kkguide'); ok(/Welcome back, Moshe! Your lights stayed on\./.test(g), W+': after missed days the guide welcomes him back ('+g.trim()+')');
  await p.screenshot({path:out+'/heart-welcome-'+W+'.png'});
  await door(p,'read'); await p.waitForSelector('.qgo.in',{timeout:20000}); await p.click('.qgo',{force:true}); await p.waitForTimeout(900);
@@ -68,7 +68,7 @@ for(const vp of [{width:1366,height:768},{width:390,height:844}]){const W=vp.wid
  ok(await p.evaluate(()=>document.querySelectorAll('.myshelf .shelfw').length===0 && !(window.__kriah.K.S.heart.shelf||[]).length), W+': a tap on the shelf takes it down');
  await p.click(`.tile[data-shelf="${cw.w}"]`); await p.waitForTimeout(200);
  ok(await p.evaluate(w=>{ try{ return Object.values(JSON.parse(localStorage.getItem('kriahsite:db')).states).some(s=>((s.heart||{}).shelf||[]).includes(w)); }catch(e){ return false; } }, cw.w), W+': a word put on his shelf is saved at once');
- await p.click('.roomcard [data-go=court]');   /* from a courtyard door, back to the courtyard */ await p.waitForSelector('.kkdoor',{timeout:15000}); await p.waitForTimeout(1500);
+ await p.click('.roomcard [data-go=court]');   /* from a courtyard door, back to the courtyard */ await KK.toCourt(p, 15000); await p.waitForTimeout(1500);
  // his shelf hangs in My palace as his banner; a tap on it opens the Treasury (one door)
  await KK.openDoors(p); await p.click(W>1000?'.kkdoor[data-door=map]':'.kkdock [data-door=map]',{force:true}); await p.waitForSelector('.palace',{timeout:15000});
  const ps=await p.evaluate(()=>{ const s=document.querySelector('.palshelf'), r=s&&s.getBoundingClientRect(); return s?{w:(s.querySelector('b')||{}).textContent, n:s.querySelectorAll('.shelfw').length, fits:r.left>=0&&r.right<=innerWidth+1}:null; });
@@ -76,13 +76,13 @@ for(const vp of [{width:1366,height:768},{width:390,height:844}]){const W=vp.wid
  if(W<1000) await p.screenshot({path:out+'/heart-palace-'+W+'.png'});
  ok(!await p.$('.palace .room.locked[data-room=library]') && !await p.$('.palace .room.locked[data-room=treasury]'), W+': My palace never shows the Library or the Treasury locked (each has its own courtyard door)');
  await p.click('.palshelf'); ok(await p.waitForSelector('.roomcard .myshelf',{timeout:8000}).then(()=>true,()=>false), W+': a tap on the banner opens the Treasury');
- await p.click('.roomcard [data-go=palace]'); await p.waitForSelector('.palace',{timeout:8000}); await p.click('.palace [data-go=court]'); await p.waitForSelector('.kkdoor',{timeout:15000}); await p.waitForTimeout(1500);
+ await p.click('.roomcard [data-go=palace]'); await p.waitForSelector('.palace',{timeout:8000}); await p.click('.palace [data-go=court]'); await KK.toCourt(p, 15000); await p.waitForTimeout(1500);
  // the grown-up turns on "Slow and big": the next lesson's letters are bigger
  const size=async()=>p.evaluate(()=>{ const q=document.querySelector('.qcard.in:not(.out) .qbig'); return q?parseFloat(getComputedStyle(q).fontSize):0; });
  await p.evaluate(()=>{ window.__kriah.K.S.withToday={day:Math.floor(Date.now()/864e5), who:'Abba'}; });
  await p.click('.kktop [data-door=grownups]',{force:true}); await p.waitForSelector('[data-go=calm]',{timeout:15000}); await p.click('[data-go=calm]');
  ok(/on/.test(await p.textContent('[data-go=calm]')) && await p.evaluate(()=>document.body.classList.contains('kkcalm')), W+': one tap turns on Slow and big');
- await p.click('[data-go=court]'); await p.waitForSelector('.kkdoor',{timeout:20000}); await p.waitForTimeout(2500);
+ await p.click('[data-go=court]'); await KK.toCourt(p, 20000); await p.waitForTimeout(2500);
  await door(p,'read'); await p.waitForSelector('.qgo.in',{timeout:20000}); await p.click('.qgo',{force:true}); await p.waitForTimeout(1200);
  const big=await size(); const fits=await p.evaluate(()=>{ const q=document.querySelector('.qcard.in:not(.out)'), r=q&&q.getBoundingClientRect(); return !r||(r.left>=0&&r.right<=innerWidth+1&&r.bottom<=innerHeight); });
  ok(big>=(W>1000?150:110) && fits, W+': in Slow and big the letters are bigger ('+big+'px) and the card still fits');

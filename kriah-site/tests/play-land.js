@@ -20,7 +20,7 @@ async function playLesson(p, tag){ let reads=0, moves=0, idle=0;
     if(st.end && /courtyard|Run to the Garden/i.test(st.go)){ const said=(await p.textContent('.kkguide').catch(()=>''))||''; const run=/Garden/.test(st.go); await p.click('.qgo',{force:true});
       if(run){ await p.waitForSelector('.kkrun',{timeout:15000}); await p.evaluate(()=>window.KriahDash.skip()); await p.waitForSelector('.kkgames',{timeout:20000}); await p.waitForTimeout(2500);   /* SHIP 12-22: a lesson day ends with the Royal Run to the Garden (play-run.js plays it); then back to the courtyard */
         const r=await p.$eval('.kkringback',b=>{ const q=b.getBoundingClientRect(); return [q.left+q.width/2,q.top+q.height/2]; }); await p.mouse.click(r[0],r[1]); await p.waitForSelector('.kkgames',{state:'detached',timeout:20000}); }
-      await p.waitForSelector('.kkdoor',{timeout:20000}); return {ended:true, reads, said}; }
+      await KK.toCourt(p, 20000); return {ended:true, reads, said}; }
     if(await p.$('[data-tw]')){ await p.click('[data-tw=""]',{force:true}); await p.waitForTimeout(600); idle=0; continue; }
     if(st.ok){ reads++; await p.click(reads===5?'.qno':'.qok',{force:true}); await p.waitForTimeout(650); idle=0; continue; }
     if(st.go){ await p.click('.qgo',{force:true}); await p.waitForTimeout(400); idle=0; continue; }
@@ -33,7 +33,7 @@ for(const vp of [{width:1366,height:768},{width:390,height:844}]){const W=vp.wid
  await p.goto('http://localhost:'+srv.address().port+'/');await KK.start(p,'parent');await KK.named(p,'Moshe');await KK.passGate(p);
  const from = W>1000 ? (process.env.FULL ? 0 : GATE-4) : GATE-1;   // FULL=1: the whole land from lesson 1 (about 9 minutes; GitHub plays the short way)
  if(from) await p.evaluate(f=>{ const S=window.__kriah.K.S; S.checkupDone=true; KriahSystem.placeApply(S,f,Math.floor(Date.now()/864e5)); }, from);
- if(from){ await p.click('.kktop [data-door=grownups]',{force:true}); await p.waitForSelector('[data-go=court]',{timeout:15000}); await p.click('[data-go=court]'); await p.waitForSelector('.kkdoor',{timeout:20000}); }
+ if(from){ await p.click('.kktop [data-door=grownups]',{force:true}); await p.waitForSelector('[data-go=court]',{timeout:15000}); await p.click('[data-go=court]'); await KK.toCourt(p, 20000); }
  await p.waitForTimeout(1500);
  let inOrder=true, allEnd=true, n=0, at=from, again=0, gateSaid='';
  for(let guard=0; guard<30 && at<=GATE; guard++){

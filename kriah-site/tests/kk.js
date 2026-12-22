@@ -1,7 +1,10 @@
 // Shared test steps for the front door (public/gate.js) and sign-up (app.js, SIGN-IN-PLAN.md).
 // The tests run Chromium with a fake microphone (--use-fake-device-for-media-stream), so his "voice" passes the microphone check. The gate opens when he taps his name (HoS 2026-12-16).
+// GATE 12-22 (journey.js): reaching a new land, its gate comes first: the grown-up taps Right and he goes through
+async function openGate(p){ if(!(await p.$('.kkgw [data-a="1"]'))) return false; await p.click('.kkgw [data-a="1"]', {force:true}); await p.click('[data-kgw=go]', {force:true}); return true; }
+async function toCourt(p, ms){ await p.waitForSelector('.kkdoor, .kkgw', {timeout:ms||20000}); if(await openGate(p)) await p.waitForSelector('.kkdoor', {timeout:ms||20000}); }   // the courtyard (through a new land's gate first)
 async function passGate(p, shot){
-  await p.waitForSelector('.kkname, .kkdoor', {timeout:20000});
+  await p.waitForSelector('.kkname, .kkdoor, .kkgw', {timeout:20000}); await openGate(p); await p.waitForSelector('.kkname, .kkdoor', {timeout:20000});
   if (await p.$('.kkname:not(.away)')) { if (shot) { await p.waitForTimeout(2600); await shot('gate-name'); } await p.click('.kkname', {force:true}); }
   await p.waitForSelector('.kkdoor', {timeout:25000}); await p.waitForTimeout(300);
   await skipTour(p, shot);
@@ -55,10 +58,10 @@ async function garden(p, g){
 async function endLesson(p){ const t=(await p.textContent('.qgo').catch(()=>''))||''; await p.click('.qgo', {force:true});
   if(/Garden/.test(t)){ await p.waitForSelector('.kkrun', {timeout:15000}); await p.evaluate(()=>window.KriahDash.skip()); await p.waitForSelector('.kkgames', {timeout:20000}); await p.waitForTimeout(2500);
     const r=await p.$eval('.kkringback', b=>{ const q=b.getBoundingClientRect(); return [q.left+q.width/2, q.top+q.height/2]; }); await p.mouse.click(r[0], r[1]); await p.waitForSelector('.kkgames', {state:'detached', timeout:20000}); }
-  await p.waitForSelector('.kkdoor', {timeout:20000}); }
+  await toCourt(p); }
 // GATE 12-22: a Garden game's end: Back goes to the Garden ring (he picks the next game); the ring's own Back goes to the courtyard
 async function rewardToCourt(p){ await p.click('.reward [data-go=garden]', {force:true}); await p.waitForSelector('.kkring [data-g]', {timeout:20000}); await p.waitForTimeout(2500);
   const r=await p.$eval('.kkringback', b=>{ const q=b.getBoundingClientRect(); return [q.left+q.width/2, q.top+q.height/2]; }); await p.mouse.click(r[0], r[1]);
-  await p.waitForSelector('.kkgames', {state:'detached', timeout:20000}); await p.waitForSelector('.kkdoor', {timeout:20000}); }
+  await p.waitForSelector('.kkgames', {state:'detached', timeout:20000}); await toCourt(p); }
 const END = /courtyard|Run to the Garden/i;
-module.exports = {rewardToCourt, endLesson, END, ringTo, passGate, skipTour, adult, start, mic, named, place, garden, openDoors};
+module.exports = {toCourt, openGate, rewardToCourt, endLesson, END, ringTo, passGate, skipTour, adult, start, mic, named, place, garden, openDoors};

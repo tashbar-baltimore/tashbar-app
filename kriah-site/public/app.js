@@ -458,7 +458,7 @@ function placeEnd(P){ const Y=window.KriahSystem, C=window.KriahCourse, r=Y.plac
     <p class="placeline">${esc(r.line).replace(esc(L.t), '<b>'+esc(L.t)+'</b>')}</p>
     <p class="muted">${esc(land.name)}, lesson ${r.start+1} of ${C.SEQ.length}. Everything before it comes back in his warm-ups until it is solid.</p>
     <div class="row"><button class="gold" id="placego">Start him at ${esc(L.t)}</button>${earlier>0?`<button id="placeearly">Start earlier: ${esc(C.SEQ[earlier].t)}</button>`:''}${r.start?`<button id="place0">Start at the first lesson</button>`:''}</div></section>`;
-  const done=(i)=>{ if(i) Y.placeApply(K.S, i, today(), i===r.start ? r.fix : null); delete K.S.fromOld; save(true); front(); };   // front: a new boy still walks through his gate first; on a day he already did, the courtyard
+  const done=(i)=>{ if(i) Y.placeApply(K.S, i, today(), i===r.start ? r.fix : null); K.S.journey = Object.assign(K.S.journey||{}, {from: C.SEQ[i||0].u});   /* journey.js: his road starts in the land the checkup placed him in (no gate behind him is asked) */ delete K.S.fromOld; save(true); front(); };   // front: a new boy still walks through his gate first; on a day he already did, the courtyard
   document.getElementById('placego').onclick=()=>done(r.start); const z=document.getElementById('place0'); if(z) z.onclick=()=>done(0);
   const e=document.getElementById('placeearly'); if(e) e.onclick=()=>done(earlier); }
 /* the gap map names the course lesson that teaches what the gap is about (grown-ups only) */
