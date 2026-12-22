@@ -114,9 +114,16 @@
 
   /* ---------- layout ---------- */
   var L = {};
+  /* speed on a slow Chromebook: the browser's own drawing is most of each frame, so when frames run slow (over 30 ms on average
+     during a race) the world canvas draws at a lower resolution: the screen's sharpness, then 1, then 0.75. Kept for the next race. */
+  var QS = [2, 1, 0.75], q = 0; try { q = Math.min(2, +localStorage.getItem('focus-cart-q') || 0); } catch (e) {}
+  function sharp() { var dpr = Math.min(QS[q], window.devicePixelRatio || 1); cv.width = Math.round(innerWidth * dpr); cv.height = Math.round(innerHeight * dpr); cx.setTransform(dpr, 0, 0, dpr, 0, 0); pat = null; }
+  var slow = { ema: 16, n: 0 };
+  function watchSpeed(ms) { if (G.mode !== 'play') return; slow.ema = slow.ema * 0.95 + Math.min(ms, 120) * 0.05; slow.n++;
+    if (slow.n > 150 && slow.ema > 30 && q < 2) { var was = Math.min(QS[q], window.devicePixelRatio || 1); q++; slow.n = 0; slow.ema = 20; try { localStorage.setItem('focus-cart-q', q); } catch (e) {}
+      if (Math.min(QS[q], window.devicePixelRatio || 1) !== was) sharp(); } }
   function layout() {
-    var dpr = Math.min(2, window.devicePixelRatio || 1), W = innerWidth, Hh = innerHeight;
-    cv.width = W * dpr; cv.height = Hh * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    var W = innerWidth, Hh = innerHeight; sharp();
     var top = Hh * (W < 700 ? 0.5 : 0.56), bot = Hh * 0.97, lh = (bot - top) / 3;
     L = { W: W, H: Hh, top: top, bot: bot, lh: lh, phone: W < 700 };
     L.lane = function (i) { return top + (i + 0.5) * lh; };
@@ -670,7 +677,7 @@
     var t = G.tilt + (want - G.tilt) * Math.min(1, dt * 3);
     if (Math.abs(t - G.tilt) < 0.005 && G.tiltSet) return; G.tilt = t; G.tiltSet = true;
     var o = origin(), tf = Math.abs(t) < 0.01 ? '' : 'rotate(' + t.toFixed(2) + 'deg) scale(' + TZ + ')', or = o.x.toFixed(0) + 'px ' + o.y.toFixed(0) + 'px';
-    road.style.transformOrigin = or; road.style.transform = tf;
+    road.style.transformOrigin = or; road.style.transform = tf; road.style.transition = tf ? 'none' : '';   /* the tilt is set every frame: a CSS transition on it would restart each frame (slow on a Chromebook) */
   }
 
   /* ---------- the world, every frame ---------- */
@@ -755,7 +762,7 @@
   }
   var last = performance.now();
   function tick(now) {
-    var dt = Math.max(0, Math.min(0.05, (now - last) / 1000)); last = now;
+    watchSpeed(now - last); var dt = Math.max(0, Math.min(0.05, (now - last) / 1000)); last = now;
     if (G.mode === 'play' || G.mode === 'start' || G.mode === 'count') {
       var kn = P ? P.knobs() : STEPS[0], sp = (L.W - L.catchX) / (BASE_T / (prefs.speed ? kn.speed : 0.85));
       G.stall = Math.min(1, G.stall + dt / 1.2);
