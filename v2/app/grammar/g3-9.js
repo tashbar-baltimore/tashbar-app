@@ -48,7 +48,9 @@ GRU({
     P(WF, sh('The two little goats slept. Their mother sat by them.'), ['The two little goats slept.', 'Their mother sat by them.', 'Both are whole.'], 2, 'Each part tells who and what happened. Both are whole sentences.'),
     P('What is it?', sh('With jam on top.'), SF2, 1, 'Who? What happened? It does not say. A fragment.'),
     P('What is it?', sh('Did the lantern swing?'), SF2, 2, 'It asks something. It ends with a question mark: a question.'),
-    So('Sort them.', SF, [['Under the table.', 1], ['Hop hid.', 0], ['The lights blinked.', 0], ['By the old gate.', 1]], 'Fragments do not tell who and what happened: <b>Under the table. By the old gate.</b>')
+    So('Sort them.', SF, [['Under the table.', 1], ['Hop hid.', 0], ['The lights blinked.', 0], ['By the old gate.', 1]], 'Fragments do not tell who and what happened: <b>Under the table. By the old gate.</b>'),
+    So('Sort them.', SF, [['After lunch.', 1], ['The rooster crowed.', 0], ['Ran to the barn.', 1], ['Zeidy fed the hens.', 0]], 'Fragments miss who or what happened: <b>After lunch. Ran to the barn.</b>', { hint: 'Does it say who? Does it say what happened?' }),
+    So('Sort them.', SF2, [['Can we pet the goat?', 2], ['In the tall grass.', 1], ['The calf mooed.', 0], ['Where is Hop?', 2], ['Over the fence.', 1]], 'Questions end with ?: <b>Can we pet the goat? Where is Hop?</b> Fragments: <b>In the tall grass. Over the fence.</b>', { hint: 'Does it ask? Does it say who and what happened?' })
   ],
   L2: [
     B('The donkey stood by the gate.', JN, 'Join them: <b>The donkey stood by the gate.</b>', ['.'], { show: sh('The donkey stood. By the gate.') }),
@@ -64,7 +66,9 @@ GRU({
     P('Which part is a fragment?', sh('Abba sat down at the table. Ate two ears of corn. Then he smiled.'), ['Then he smiled.', 'Ate two ears of corn.', 'Abba sat down at the table.'], 1, 'Ate two ears of corn. Who ate? It does not say.'),
     P('Which fixes it?', sh('Abba sat down. Ate two ears of corn.'), ['Abba sat down and. Ate two ears of corn.', 'Abba sat down and ate two ears of corn.', 'Abba sat. Down ate two ears of corn.'], 1, 'Join them with and: <b>Abba sat down and ate two ears of corn.</b>'),
     B('The moon came up over the barn.', JN, 'Join them: <b>The moon came up over the barn.</b>', ['.'], { show: sh('The moon came up. Over the barn.') }),
-    P('Which part is a fragment?', sh('The lights were on. All night long. We had fun.'), ['All night long.', 'The lights were on.', 'We had fun.'], 0, 'All night long. Who? What happened? It does not say.')
+    P('Which part is a fragment?', sh('The lights were on. All night long. We had fun.'), ['All night long.', 'The lights were on.', 'We had fun.'], 0, 'All night long. Who? What happened? It does not say.'),
+    T('The hens woke up. At dawn. Zeidy fed them.', ['At', 'dawn'], 'Tap the words of the fragment.', '<b>At dawn.</b> Who? What happened? It does not say.', { hint: 'Find the part with no who and no what happened.' }),
+    T('We picked apples. Filled two baskets. Abba was proud.', ['Filled', 'two', 'baskets'], 'Tap the words of the fragment.', '<b>Filled two baskets.</b> Who filled them? It does not say.', { hint: 'Find the part with no who.' })
   ],
   big: { label: 'Fix Eli\'s note', pic: '/pics/g1-barn-p4.webp', alt: 'Zeidy winks and points into the open barn while Shmuli and Eli look nervous',
     lines: ['<b>Eli\'s note</b> has pieces that broke off.', 'Join each piece to its sentence.'],
