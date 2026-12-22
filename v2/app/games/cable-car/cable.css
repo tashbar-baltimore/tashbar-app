@@ -294,3 +294,5 @@ body.st{background:#1d2a3d;overflow:hidden}
 .cc-title .cc-bag{justify-content:center}
 .cc-maproot .cc-map{top:156px!important}
 @media (max-width:700px){.cc-maproot .cc-map{top:190px!important}.cc-title .cc-bag{gap:6px}.cc-bag b{font-size:15px}}
+/* rev5: on a phone Rebbe's bubble never sits on the job; it shows only on the ride, before the job card */
+@media (max-width:700px){.cc-root:not(.cc-rideroot) .cc-bubble{display:none}}

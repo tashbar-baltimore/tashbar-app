@@ -187,8 +187,8 @@
     if (surprise) { var sh = (cur.h + 5) % 12 + 1; cur = { kind: 'set', h: cur.h, m: cur.m, sh: sh, sm: cur.m === 35 ? 20 : 35, surprise: true, ask: 'Set the watch to ' + cur.ans + '.',
       say: 'Oh no! The watch stopped. The station clock says ' + cur.ans + '. Set the watch.', ans: cur.ans }; }
     /* rev3 7: on units stops the surprise is a visitor who needs help with the same job */
-    var visitor = !R.ride && !l.boss && !surprise && R.pi % 2 === 1 && R.done === 2 && /^(down|up|two)$/.test(cur.kind);
-    if (visitor) { cur.visitor = true; cur.say = 'A man at the stand needs help. ' + cur.say; }
+    var visitor = !R.ride && !l.boss && !surprise && !R.visited && R.pi % 2 === 1 && R.done === 2 && /^(down|up|two)$/.test(cur.kind);
+    if (visitor) { R.visited = true; cur.visitor = true; cur.say = (VISIT[l.place] || 'A man on the trail needs help.') + ' ' + cur.say; }   /* rev5: once a stop, a line for its place */
     if (cur.kind === 'cmp') { cur.step = 1; cur.conv = B.conv(cur); cur.conv.say = cur.say.replace(/ Tap <, = or >\.$/, '') + ' ' + cur.conv.say; }   /* G-CABLE: change to the small unit first */
     var m = $('.cc-main'); m.innerHTML = cur.step === 1 ? cmp1Html(cur) : jobHtml(cur); S.wire(); pose(/^(set|later|read|long)$/.test(cur.kind) ? 'watch' : 'think');
     if (l.boss && !R.ride) { var dk = R.done / l.jobs; $('.cc-light').style.opacity = String(0.55 + dk * 0.4); }
@@ -245,7 +245,7 @@
       var shown = proof(cur);
       setTimeout(next, shown ? 2000 : first && quick ? 1300 : 900);   /* G-CABLE: quicker on to the next job */
     } else {
-      S.wrong(el); R.misses++; showRight(j); pose('think');
+      S.wrong(el); R.misses++; R.stopMiss = (R.stopMiss || 0) + 1; showRight(j); pose('think');
       if (R.done > 0 && !R.ride && !cur.cost) { cur.cost = 1; R.done--; setTimeout(redrawTrail, 350); }   /* the cost: the marker goes back one flag */
       var twice = (R.slips[j.slip] = (R.slips[j.slip] || 0) + 1) >= 2 && j.slip !== 'other';   /* rev2: every repeat of a mistake goes back to the teaching */
       var go = $('#cc-go'); if (go) go.style.visibility = 'hidden';
@@ -270,8 +270,9 @@
     if (e.kind === 'long') { var up = 60 - e.sm, cross = e.sm + e.n >= 60;
       return '<div class="cc-hops">' + (cross ? '<span>' + B.T(e.sh, e.sm) + '</span><i>+' + up + '</i><span>' + B.T(e.h, 0) + '</span><i>+' + e.m + '</i><span>' + B.T(e.h, e.m) + '</span><b>= ' + e.n + ' minutes</b>' :
         '<span>' + B.T(e.sh, e.sm) + '</span><i>+' + e.n + '</i><span>' + B.T(e.h, e.m) + '</span><b>= ' + e.n + ' minutes</b>') + '</div>'; }
-    if (e.kind === 'cmp' || e.kind === 'down' || e.kind === 'up' || e.kind === 'two') { var x = B.U[e.u], n = Math.min(e.k || 3, 4), td = '';
-      for (var i = 1; i <= n; i++) td += '<td>' + i + '</td>'; var tb = ''; for (i = 1; i <= n; i++) tb += '<td>' + B.fmt(i * x[4]) + '</td>';
+    if (e.kind === 'cmp' || e.kind === 'down' || e.kind === 'up' || e.kind === 'two') { var x = B.U[e.u], k = e.kind === 'cmp' ? Math.max(1, Math.floor(e.a / x[4])) : e.k || 3, cols = k <= 4 ? [] : [1, 2, 0, k], td = '', tb = '';   /* rev5: the table ends at the real amount */
+      if (!cols.length) for (var i = 1; i <= k; i++) cols.push(i);
+      cols.forEach(function (c) { td += '<td>' + (c || '\u2026') + '</td>'; tb += '<td>' + (c ? B.fmt(c * x[4]) : '\u2026') + '</td>'; });
       return '<div class="cc-table"><table><tr><th>' + x[6] + '</th>' + td + '</tr><tr><th>' + x[7] + '</th>' + tb + '</tr></table><b>' + esc(B.steps(e).slice(-1)[0]) + '</b></div>'; }
     return '';
   }
@@ -364,7 +365,7 @@
       var n = rd.to, d = document.createElement('div'); d.className = 'cc-move';
       d.innerHTML = '<img src="' + P[n.place][0] + '" alt="' + esc(P[n.place][1]) + '" style="object-position:' + P[n.place][2] + '"><div class="cc-mwalk"><img src="' + WALK + '" alt="The bunk walks out of the car at the next stop"></div><div class="cc-mbox"><p>' + esc(rd.from.name) + ': done!</p><h2>Next: ' + esc(n.name) + '</h2><button type="button" class="st-go">Go on</button></div>';
       document.body.appendChild(d); K.sound('game-sfx-step', 0.5);
-      d.querySelector('.st-go').onclick = function () { d.remove(); R.ride = null; R.pi++; R.lv = n; R.done = 0; R.slips = {}; R.rush = false; screen(); K.music.play(n.boss ? 'game-music-boss' : 'game-music-play'); next(); };
+      d.querySelector('.st-go').onclick = function () { d.remove(); R.ride = null; R.pi++; R.lv = n; R.done = 0; R.slips = {}; R.rush = false; R.stopMiss = 0; R.visited = false; screen(); K.music.play(n.boss ? 'game-music-boss' : 'game-music-play'); next(); };
     }, K.still() ? 300 : 2000);
   }
   /* G-CABLE (rev4 item 8, progress he keeps): every stop he finishes sends a postcard of its own place (the stop's painting). The end card
@@ -378,7 +379,8 @@
   function bagHtml() { var got = B.levels.filter(function (l) { return STARS[l.id]; }).length;
     return '<div class="cc-bag"><b>Postcards: ' + got + ' of ' + B.levels.length + '</b><span>' + B.levels.map(function (l) { return STARS[l.id] ? card(l, 'mini') : '<figure class="cc-pc mini none" aria-label="Not yet"><i></i></figure>'; }).join('') + '</span></div>'; }
   /* ---------- the end of a stop, of a run ---------- */
-  function stars() { return R.misses === 0 ? 3 : R.misses <= 2 ? 2 : 1; }
+  function stars(trip) { var m = trip ? R.misses : (R.stopMiss || 0); return m === 0 ? 3 : m <= 2 ? 2 : 1; }   /* rev5: a stop's stars count its own misses; the end card the trip's */
+  var VISIT = { farm: 'A farmer at the stand needs help.', fair: 'A man at the booth needs help.', beach: 'A man on the beach needs help.', light: 'The lighthouse keeper needs help.', dock: 'A man on the dock needs help.' };
   function stopDone() {
     var l = R.lv, s = stars(); if (!STARS[l.id]) (R.cards = R.cards || []).push(l.id);   /* G-CABLE: a new postcard from this stop */
     STARS[l.id] = Math.max(STARS[l.id] || 0, s); try { localStorage.setItem('cc-stars', JSON.stringify(STARS)); } catch (e) {}
@@ -394,7 +396,7 @@
       who: [{ pic: CHEER, alt: 'Yossi, Shloimy and Baruch jump and cheer', side: 'left' }, { pic: REBBE.cheer[0], alt: REBBE.cheer[1], side: 'right' }] });
   }
   function endCard() {
-    var s = stars(), l = R.lv, nxt = B.levels[l.n + 1];
+    var s = stars(true), l = R.lv, nxt = B.levels[l.n + 1];
     ui().innerHTML = '<div class="cc-root">' + bgHtml(l) + '<main class="cc-end st-card"><h1>' + esc(R.path.length > 1 ? 'The trip is on time!' : l.name + ': done!') + '</h1>' + S.finish(s) + cardsHtml(R.path, R.cards || []) +
       '<p class="cc-endgo">' + (FROM ? '<button type="button" class="st-go" id="go">Back to the lesson</button>' : '<button type="button" class="st-go" id="go">' + (nxt && open(nxt) ? 'Next stop: ' + esc(nxt.name) : 'The map') + '</button>') +
       '<button type="button" class="cc-again" id="again">Play again</button></p></main></div>';
