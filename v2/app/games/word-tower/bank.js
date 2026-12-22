@@ -337,6 +337,16 @@
       ['pick', '', 'Which is a change inside a person?', ['He was rude, then kind.', 'It was day, then it was night.', 'The box was full, then empty.'], 'How he acts changed: <b>rude, then kind</b>.'],
       ['word', 'At first Gedalya would not share. After his friend fell, he gave him his snack.', 'Tap the word that starts the change.', ['After'], '<b>After</b> his friend fell, he shared.'],
       ['pick', '', 'To see a change, what do you compare?', ['the start and the end', 'the title and the cover', 'the first and the last word'], 'Compare <b>the start and the end</b>.']
+    ] },
+    { id: 'R7-3', skill: 'RDG.L07.03', lesson: 'reading/r7-3', name: 'Read a play', items: [
+      ['pick', 'BINYAMIN: (holding the Chumash close) I will be careful.', 'Who speaks?', ['Binyamin', 'Reb Shimon', 'Avi'], 'The name before the words: <b>BINYAMIN</b>.'],
+      ['pick', 'AVI: (tugging at his sleeve) Can I help too?', 'What does Avi say aloud?', ['Can I help too?', 'tugging at his sleeve', 'AVI'], 'Only the words <b>after the brackets</b> are said.'],
+      ['pick', '', 'What do words in brackets tell you?', ['what he does', 'what he says aloud', 'who wrote it'], 'Brackets tell <b>what he does</b>.'],
+      ['word', 'Binyamin kneels down and puts his hand under Avi\'s hand.', 'Tap what Binyamin does first.', ['kneels'], 'He <b>kneels</b> down to Avi.'],
+      ['pick', 'BINYAMIN: (kneeling down) We will carry it together.', 'What does it show about him?', ['he is kind and patient', 'he is in a big hurry', 'he wants it all alone'], 'He kneels and says together: <b>kind and patient</b>.'],
+      ['line', 'Reb Shimon points at the shelf. He asks who will carry the Chumash.', 'Tap the sentence that tells what he does.', 'Reb Shimon points at the shelf.', 'Pointing is <b>what he does</b>. Asking is what he says.'],
+      ['pick', 'TZVI HIRSCH: (grinning) Binyamin, of course.', 'How does Tzvi Hirsch feel?', ['happy for his friend', 'angry at his friend', 'sleepy and bored'], '<b>Grinning</b>: he is happy for his friend.'],
+      ['pick', '', 'How do you know who speaks in a play?', ['the name before the words', 'the words in the brackets', 'the very last line'], 'The <b>name before the words</b>.']
     ] }
   ];
   var BY = {};

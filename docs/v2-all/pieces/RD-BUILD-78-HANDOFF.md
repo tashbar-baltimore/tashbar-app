@@ -33,5 +33,8 @@ RDG.L07.01-05 and RDG.L08.01-05. Reviewer: RD-FIX (a fresh reviewer agent that d
 - Pictures: the scene is the library's "world badge" sefer, not the story. Order R78-1 (the shul move, Binyamin and the old Chumash)
   is the next art step (docs/art-orders/QUEUE.md).
 
+- 2026-12-22: picture order R78-1 SENT (thread 1a29baf679f5a04a, docs/art-orders/RD-BUILD-78.md, 2 story scenes, cast cards attached).
+- 2026-12-22: r7-3 built (a play, The New Shelf): mistakes 0, robot 0 fails at 1366 and 390, game floor R7-3 clean. Lesson: the tap kind drops NAME: and (brackets), so taps show the play head with `show`; teach cards need `marks: true` to keep the brackets.
+
 ## Next step
-- Picture order R78-1; then r7-3 (RDG.L07.03, read a play: who speaks and what it shows), the same boys.
+- r7-4 (RDG.L07.04, summarize a chapter: the 5 steps in canva.md section 4), the same boys; then r7-5, r8-1..r8-5. Fresh review of r7-1..r7-3 by RD-FIX still asked.
