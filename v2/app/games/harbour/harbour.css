@@ -45,6 +45,7 @@ body{margin:0;background:#2a2318;font-family:"Andika","Trebuchet MS",system-ui,s
 .hb-gate.l{left:15%}.hb-gate.r{right:15%}.hb-gate.r.open{transform:translateY(-105%);opacity:.0}
 .hb-gauge{position:absolute;right:19%;top:8%;height:85%;width:auto;aspect-ratio:300/1000;pointer-events:none;filter:drop-shadow(0 3px 4px rgba(0,0,0,.45))}
 .hb-play:not(.hb-ongauge) .hb-gauge,.hb-play:not(.hb-ongauge) .hb-lens{display:none}
+.hb-play.hb-padg .hb-gauge{display:block}
 .hb-lens{position:absolute;left:0;top:-6%;width:14%;min-width:104px;background:rgba(255,253,246,.96);border-radius:12px;padding:4px;box-shadow:0 4px 12px rgba(0,0,0,.3);text-align:center}
 .hb-lens svg{width:100%;height:auto}.hb-lens small{font-size:12px;color:#7a6a50;font-weight:700}
 .hb-glow{animation:hb-glow 1s ease-in-out infinite alternate}@keyframes hb-glow{to{opacity:.45}}
