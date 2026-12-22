@@ -79,7 +79,7 @@ GRU({
   L2: [
     T(CH[5], ['porters'], EV, '<b>porters</b>: people who carry. A portion is a part, so its port is just letters.'),
     P('Why does the word porters fit the boys?', CH[1], ['They carried the seforim for him.', 'They read the seforim to him.', 'They built the new shelves for him.'], 0, 'Port means carry: the boys came to <b>carry the seforim</b>.'),
-    P('The Sifrei Torah were not transported in the van. How did they move?', CH[3], ['The men carried them in their arms.', 'A boy put them in a big box.', 'They stayed in the old shul.'], 0, 'Not in the van: <b>the men carried them in their arms</b>, with singing.'),
+    P('How did the Sifrei Torah move?', CH[3], ['The men carried them in their arms.', 'A boy put them in a big box.', 'They stayed in the old shul.'], 0, 'Not in the van: <b>the men carried them in their arms</b>, with singing.'),
     P('What did Reb Shimon mean by kavod?', CH[5], ['They showed respect for the Torah.', 'They carried more boxes than the men.', 'They ate all the cake.'], 0, 'Kavod is respect: <b>they showed respect for the Torah</b>.')
   ],
   L3: [
