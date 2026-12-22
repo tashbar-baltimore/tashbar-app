@@ -82,3 +82,21 @@ No wrong answer and no wrong pile in any unit. Every `blank` matches every word 
 1. `ws9.js`: n't pile `blank: 'n’t$'` (9.1) and a plain `sortSay` (9.2).
 2. `ws14.js`: al/el pile `blank: '[^aeiou](?:al|el)$'` (14.1).
 Should fix (score 3): 4.1 `at` off the boy; 6.1, 9.3, 12.1, 13.1 places and spelling spots; 11.1 bin words.
+
+## Re-score (2026-12-22, after commit 600ff4aa4 and the ws4 fix)
+Checked the configs again (sort cards printed from each new `blank`) and the new 1366 screens (`shots5/` ws4, `shots4/` ws6, ws9, ws11, ws14): Watch me and the first sort.
+
+| Unit | Correct | Feel | Scene | Words | Pictures | Result |
+|---|---|---|---|---|---|---|
+| 4 ar, air, or | 5 | 4 | 4 | 4 | 4 | PASS |
+| 6 aw, oi, ou | 5 | 4 | 3 | 4 | 4 | PASS |
+| 9 Contractions | 5 | 3 | 4 | 4 | 4 | PASS |
+| 11 Open syllables | 5 | 4 | 4 | 4 | 4 | PASS |
+| 14 le, al, el | 5 | 4 | 4 | 3 | 4 | PASS |
+
+- 4: The word is spelled on the upper right sign, and the third pile sits on the lower right sign. Nothing covers a boy now.
+- 6: The piles sit on the three gauges. The word still sits high on the left (window and boiler top), not on a blank thing, so Scene stays 3. It covers no one.
+- 9: The n't cards now read "does?", "should?", "is?". No single letter gives the pile away. He could still guess the n't pile because those words start with a verb (does, should) while the other piles start with "we", "you" or "that", so Feel is 3. The new line is plain. The word sits on the table edge just above the baskets.
+- 11: The new line matches the pile names. The pile names are still long on the phone (optional).
+- 14: The al/el cards now read "vo?", "le?", "la?", like the le cards. One card is still a small tell: "jour?" ends in a consonant. The pile names are still long (14.2, optional).
+All 14 units are now at the bar: no score is below 3 and every answer is right.
