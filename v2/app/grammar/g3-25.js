@@ -8,7 +8,7 @@
    build says "Keep the order." The comma before "and" in a list is kept and also accepted without (alt). No "Eli wore a hat, and Eli
    wore a scarf." decoy is called wrong (it is a correct compound sentence): the oops turns on words in the wrong place.
    Builds on: Level 3, Lesson 24 (commas) and Lesson 13 (compound sentences). Engine: gr-unit.js. Story: the snowman (g1-snow pages). Seat 3L2. */
-var T = GR.tap, B = GR.build, P = GR.pick, W = GR.who;
+var So = GR.sort, T = GR.tap, B = GR.build, P = GR.pick, W = GR.who;
 var sh = function (s) { return '<p class="spsent"><b>' + s + '</b></p>'; }, fixit = function (s) { return '<p class="spsent">Fix it: <b>' + s + '</b></p>'; };
 var DIF = 'What is different?', DO3 = ['the doer', 'the thing', 'everything'], JN = 'Which one sentence says both?', JB = 'Join them. Build one sentence.';
 GRU({
@@ -61,27 +61,25 @@ GRU({
   ],
   levels: ['Level 1: what is different?', 'Level 2: pick the one sentence', 'Level 3: join them'],
   L1: [
-    P(DIF, sh('Abba shoveled snow. Zeidy shoveled snow.'), DO3, 0, 'The doers are different: <b>Abba and Zeidy</b> shoveled snow.'),
-    P(DIF, sh('Eli found a stick. Eli found a stone.'), DO3, 1, 'The things are different: Eli found <b>a stick and a stone</b>.'),
-    P(DIF, sh('Shmuli threw snow. Eli ate a plum.'), DO3, 2, 'Everything is different. Join with a comma and and: <b>Shmuli threw snow, and Eli ate a plum.</b>'),
+    So(DIF + ' Sort each one.', DO3, [['Abba shoveled snow. Zeidy shoveled snow.', 0], ['Eli found a stick. Eli found a stone.', 1], ['Shmuli threw snow. Eli ate a plum.', 2]], 'The doers are different: <b>Abba and Zeidy</b> shoveled snow.' + ' ' + 'The things are different: Eli found <b>a stick and a stone</b>.' + ' ' + 'Everything is different. Join with a comma and and: <b>Shmuli threw snow, and Eli ate a plum.</b>'),
     T('Eli wanted a carrot. Eli wanted a plum.', ['carrot', 'plum'], 'Tap the two things.', 'The things: <b>carrot</b> and <b>plum</b>. Eli wanted a carrot and a plum.'),
-    P(DIF, sh('Hop ate the plum. Hop ate the carrot.'), DO3, 1, 'The things are different: Hop ate <b>the plum and the carrot</b>.'),
-    P(DIF, sh('Shmuli wore mittens. Abba wore mittens.'), DO3, 0, 'The doers are different: <b>Shmuli and Abba</b> wore mittens.')
+    T('Avi built a fort. Chaim built a fort.', ['Avi', 'Chaim'], 'Tap the two doers.', 'The doers: <b>Avi</b> and <b>Chaim</b>. Avi and Chaim built a fort.'),
+    So(DIF + ' Sort each one.', DO3, [['Hop ate the plum. Hop ate the carrot.', 1], ['Shmuli wore mittens. Abba wore mittens.', 0]], 'The things are different: Hop ate <b>the plum and the carrot</b>.' + ' ' + 'The doers are different: <b>Shmuli and Abba</b> wore mittens.')
   ],
   L2: [
-    P(JN, sh('Shmuli slid. Eli slid.'), ['Shmuli and Eli slid.', 'Shmuli slid and slid.', 'Shmuli slid Eli.'], 0, 'Same action, two doers: <b>Shmuli and Eli slid.</b>'),
-    P(JN, sh('Eli made a ball. Eli made a hill.'), ['Eli made a ball and Eli.', 'Eli made a ball and a hill.', 'Eli and a hill made a ball.'], 1, 'Same doer, two things: <b>Eli made a ball and a hill.</b>'),
-    P(JN, sh('Eli found sticks. Eli found stones. Eli found a plum.'), ['Eli found sticks stones and a plum.', 'Eli found sticks, stones, and, a plum.', 'Eli found sticks, stones, and a plum.'], 2, 'Three things: <b>sticks, stones, and a plum</b>.'),
+    B('Shmuli and Eli slid.', JB, 'Same action, two doers: <b>Shmuli and Eli slid.</b>', [], { show: sh('Shmuli slid. Eli slid.'), alt: ['Eli and Shmuli slid.'] }),
+    B('Eli made a ball and a hill.', JB, 'Same doer, two things: <b>Eli made a ball and a hill.</b>', [], { show: sh('Eli made a ball. Eli made a hill.'), alt: ['Eli made a hill and a ball.'] }),
+    B('Eli found sticks, stones, and a plum.', JB, 'Three things: <b>sticks, stones, and a plum</b>.', [], { show: sh('Eli found sticks. Eli found stones. Eli found a plum.'), alt: ['Eli found sticks, a plum, and stones.', 'Eli found stones, sticks, and a plum.', 'Eli found stones, a plum, and sticks.', 'Eli found a plum, sticks, and stones.', 'Eli found a plum, stones, and sticks.'] }),
     W('How do you join them? Who\'s right?', sh('Abba smiled. Zeidy smiled.'), ['Naftali', 'Abba smiled and Zeidy.'], ['Chaim', 'Abba and Zeidy smiled.'], 1, 'Join the doers: <b>Abba and Zeidy smiled.</b>', { c: ['Avi', 'Abba smiled Zeidy smiled.'] }),
     P(DIF, sh('Eli lost a mitten. Eli lost a hat.'), DO3, 1, 'The things are different: Eli lost <b>a mitten and a hat</b>.'),
-    P(JN, sh('Abba brought coats. Abba brought hats.'), ['Abba brought coats and hats.', 'Abba and coats brought hats.', 'Abba brought coats and Abba.'], 0, 'Same doer, two things: <b>Abba brought coats and hats.</b>')
+    B('Abba brought coats and hats.', JB, 'Same doer, two things: <b>Abba brought coats and hats.</b>', [], { show: sh('Abba brought coats. Abba brought hats.'), alt: ['Abba brought hats and coats.'] })
   ],
   L3: [
     B('Abba and Zeidy carried coats.', JB, 'Same action: <b>Abba and Zeidy carried coats.</b>', ['carried'], { show: sh('Abba carried coats. Zeidy carried coats.') }),
     B('Eli found a stick and a stone.', JB, 'Same doer: <b>Eli found a stick and a stone.</b>', ['found'], { show: sh('Eli found a stick. Eli found a stone.') }),
     B('Shmuli and Eli laughed.', JB, 'Same action: <b>Shmuli and Eli laughed.</b>', ['laughed'], { show: sh('Shmuli laughed. Eli laughed.') }),
     B('Hop ate a plum and a carrot.', JB, 'Same doer: <b>Hop ate a plum and a carrot.</b>', ['ate'], { show: sh('Hop ate a plum. Hop ate a carrot.') }),
-    B('Eli wore a hat, a scarf, and mittens.', 'Join them. Keep the order.', 'Three things: <b>a hat, a scarf, and mittens</b>.', [','], { show: sh('Eli wore a hat. Eli wore a scarf. Eli wore mittens.') }),
+    B('Eli wore a hat, a scarf, and mittens.', 'Join them. Keep the order.', 'Three things: <b>a hat, a scarf, and mittens</b>.', [','], { show: sh('Eli wore a hat. Eli wore a scarf. Eli wore mittens.'), alt: ['Eli wore a hat, mittens, and a scarf.', 'Eli wore a scarf, a hat, and mittens.', 'Eli wore a scarf, mittens, and a hat.', 'Eli wore mittens, a hat, and a scarf.', 'Eli wore mittens, a scarf, and a hat.'] }),
     B('Chaim and Avi threw snow.', JB, 'Same action: <b>Chaim and Avi threw snow.</b>', ['threw'], { show: sh('Chaim threw snow. Avi threw snow.') })
   ],
   big: { label: 'The snow day note', pic: '/pics/g1-snow-p8.webp', alt: 'Hop the bunny perches on the snowman\'s face like a nose while Shmuli and Eli laugh and point',
@@ -104,18 +102,16 @@ GRU({
     P('Which part of the letter is it?', sh('Your friend,'), ['the greeting', 'the date', 'the closing'], 2, 'It says goodbye: <b>the closing</b>.')
   ],
   check: [
-    P(DIF, sh('Avi built a fort. Chaim built a fort.'), DO3, 0, 'The doers are different: <b>Avi and Chaim</b> built a fort.'),
-    P(JN, sh('Eli drank cocoa. Eli drank tea.'), ['Eli and tea drank cocoa.', 'Eli drank cocoa and Eli.', 'Eli drank cocoa and tea.'], 2, 'Same doer, two things: <b>Eli drank cocoa and tea.</b>'),
+    So(DIF + ' Sort each one.', DO3, [['Avi built a fort. Chaim built a fort.', 0], ['Shmuli found a mitten. Shmuli found a hat.', 1]], 'The doers are different: <b>Avi and Chaim</b> built a fort.' + ' ' + 'The things are different: Shmuli found <b>a mitten and a hat</b>.'),
+    B('Eli drank cocoa and tea.', JB, 'Same doer, two things: <b>Eli drank cocoa and tea.</b>', [], { show: sh('Eli drank cocoa. Eli drank tea.'), alt: ['Eli drank tea and cocoa.'] }),
     B('Dovid and Naftali sang.', JB, 'Same action: <b>Dovid and Naftali sang.</b>', ['sang'], { show: sh('Dovid sang. Naftali sang.') }),
-    P(DIF, sh('Shmuli found a mitten. Shmuli found a hat.'), DO3, 1, 'The things are different: Shmuli found <b>a mitten and a hat</b>.'),
     W('How do you join them? Who\'s right?', sh('Abba sang. Zeidy sang.'), ['Dovid', 'Abba and Zeidy sang.'], ['Avi', 'Abba sang and Zeidy.'], 0, 'Join the doers: <b>Abba and Zeidy sang.</b>', { c: ['Chaim', 'Abba sang Zeidy sang.'] }),
     T('Eli wanted cocoa. Eli wanted a cookie.', ['cocoa', 'cookie'], 'Tap the two things.', 'The things: <b>cocoa</b> and <b>cookie</b>. Eli wanted cocoa and a cookie.'),
-    P(DIF, sh('Abba read a book. Eli built a fort.'), DO3, 2, 'Everything is different. Join with a comma and and: <b>Abba read a book, and Eli built a fort.</b>'),
+    So(DIF + ' Sort each one.', DO3, [['Abba read a book. Eli built a fort.', 2], ['Chaim threw snow. Avi threw snow.', 0]], 'Everything is different. Join with a comma and and: <b>Abba read a book, and Eli built a fort.</b>' + ' ' + 'The doers are different: <b>Chaim and Avi</b> threw snow.'),
     B('Shmuli ate soup and bread.', JB, 'Same doer: <b>Shmuli ate soup and bread.</b>', ['ate'], { show: sh('Shmuli ate soup. Shmuli ate bread.') }),
-    P(JN, sh('Eli saw a bird. Eli saw a squirrel. Eli saw a cat.'), ['Eli saw a bird a squirrel and a cat.', 'Eli saw a bird, a squirrel, and a cat.', 'Eli saw, a bird, a squirrel, and a cat.'], 1, 'Three things: <b>a bird, a squirrel, and a cat</b>.'),
-    P(DIF, sh('Chaim threw snow. Avi threw snow.'), DO3, 0, 'The doers are different: <b>Chaim and Avi</b> threw snow.'),
-    B('Eli wore a coat, a hat, and boots.', 'Join them. Keep the order.', 'Three things: <b>a coat, a hat, and boots</b>.', [','], { show: sh('Eli wore a coat. Eli wore a hat. Eli wore boots.') }),
-    P(JN, sh('Zeidy smiled. Abba smiled.'), ['Zeidy smiled and Abba.', 'Zeidy and Abba smiled.', 'Zeidy smiled Abba smiled.'], 1, 'Join the doers: <b>Zeidy and Abba smiled.</b>')
+    B('Eli saw a bird, a squirrel, and a cat.', JB, 'Three things: <b>a bird, a squirrel, and a cat</b>.', [], { show: sh('Eli saw a bird. Eli saw a squirrel. Eli saw a cat.'), alt: ['Eli saw a bird, a cat, and a squirrel.', 'Eli saw a squirrel, a bird, and a cat.', 'Eli saw a squirrel, a cat, and a bird.', 'Eli saw a cat, a bird, and a squirrel.', 'Eli saw a cat, a squirrel, and a bird.'] }),
+    B('Eli wore a coat, a hat, and boots.', 'Join them. Keep the order.', 'Three things: <b>a coat, a hat, and boots</b>.', [','], { show: sh('Eli wore a coat. Eli wore a hat. Eli wore boots.'), alt: ['Eli wore a coat, boots, and a hat.', 'Eli wore a hat, a coat, and boots.', 'Eli wore a hat, boots, and a coat.', 'Eli wore boots, a coat, and a hat.', 'Eli wore boots, a hat, and a coat.'] }),
+    B('Zeidy and Abba smiled.', JB, 'Join the doers: <b>Zeidy and Abba smiled.</b>', [], { show: sh('Zeidy smiled. Abba smiled.'), alt: ['Abba and Zeidy smiled.'] })
   ],
   done: { say: 'I can join sentences!', pic: '/pics/g1-snow-p5.webp', alt: 'Shmuli on tiptoe presses a round purple plum onto the snowman\'s face as a nose while Eli laughs',
     made: 'The snow day note', home: 'Say two short sentences about your day. Then join them into one.' }

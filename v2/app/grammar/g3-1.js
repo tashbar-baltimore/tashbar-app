@@ -5,7 +5,7 @@
    Length is not the test: "Hop hid." is a sentence; "The big bowl of sweet batter." is a fragment.
    Builds on: Level 2, Lesson 1 (sentences and fragments) and Lessons 4-5 (subjects, predicates). Engine: gr-unit.js. Story: Shmuli's cake for Zeidy (g1-cake pages).
    Seat 3L2 (Level 3). */
-var T = GR.tap, B = GR.build, So = GR.sort, P = GR.pick, W = GR.who;
+var T = GR.tap, B = GR.build, So = GR.sort, P = GR.pick, W = GR.who, F = GR.find;
 var SF = ['Sentence', 'Fragment'], MS = ['Who or what (the subject)', 'What happened (predicate)'], MS3 = ['Who or what (the subject)', 'What happened (predicate)', 'Nothing: it is whole'];
 var fr = function (f, q) { return '<p class="spsent">Fragment: <b>' + f + '</b><br>' + q + '</p>'; };
 GRU({
@@ -50,12 +50,11 @@ GRU({
     W('Is it a sentence? Who\'s right?', '<p class="spsent"><b>Abba washed the bowls.</b></p>', ['Naftali', 'It is a sentence. It has who and what happened.'], ['Chaim', 'It is a fragment. It has no subject, so it is not whole.'], 0, 'Who? <b>Abba</b>. What did he do? <b>washed the bowls</b>. A whole sentence.', { c: ['Avi', 'It is a fragment. It has no predicate.'] })
   ],
   L2: [
-    P('What is missing?', '<p class="spsent"><b>Cracked three eggs.</b></p>', MS3, 0, 'Who cracked them? It does not say. Add a subject.'),
-    P('What is missing?', '<p class="spsent"><b>The sticky wooden spoon.</b></p>', MS3, 1, 'What about the spoon? It does not say. Add a predicate.'),
-    P('What is missing?', '<p class="spsent"><b>Shmuli and Zeidy.</b></p>', MS3, 1, 'It names two people. What did they do? It does not say. Add a predicate.'),
-    P('What is missing?', '<p class="spsent"><b>Hopped onto the table.</b></p>', MS3, 0, 'Who hopped? It does not say. Add a subject: <b>Hop</b>.'),
-    P('What is missing?', '<p class="spsent"><b>Then the cake slid off the plate.</b></p>', MS3, 2, 'Who or what? <b>The cake</b>. What happened? <b>Slid off the plate</b>. Nothing is missing: it is whole.'),
-    P('What is missing?', '<p class="spsent"><b>The pan in the hot oven.</b></p>', MS3, 1, 'What about the pan? It does not say. Add a predicate.')
+    So('What is missing? Sort each one.', MS3, [['Cracked three eggs.', 0], ['The sticky wooden spoon.', 1], ['Shmuli and Zeidy.', 1]], 'Who cracked them? It does not say. Add a subject.' + ' ' + 'What about the spoon? It does not say. Add a predicate.' + ' ' + 'It names two people. What did they do? It does not say. Add a predicate.'),
+    So('What is missing? Sort each one.', MS3, [['Hopped onto the table.', 0], ['Then the cake slid off the plate.', 2], ['The pan in the hot oven.', 1]], 'Who hopped? It does not say. Add a subject: <b>Hop</b>.' + ' ' + 'Who or what? <b>The cake</b>. What happened? <b>Slid off the plate</b>. Nothing is missing: it is whole.' + ' ' + 'What about the pan? It does not say. Add a predicate.'),
+    F('Tap every one that needs a subject (who).', ['Cracked three eggs.', 'The sticky wooden spoon.', 'Hopped onto the table.', 'The pan in the hot oven.'], ['Cracked three eggs.', 'Hopped onto the table.'], 'No who: <b>Cracked three eggs</b> and <b>Hopped onto the table</b>. Add a subject.'),
+    F('Tap every one that needs a predicate (what happened).', ['Shmuli and Zeidy.', 'Licked the bowl.', 'A big pile of flour.', 'Zeidy smiled.'], ['Shmuli and Zeidy.', 'A big pile of flour.'], 'They name who or what, but not what happened. Add a predicate.'),
+    T('The sticky wooden spoon fell down.', ['fell', 'down'], 'Tap every word of the predicate.', 'What happened? <b>fell down</b>.')
   ],
   L3: [
     B('Hop sniffed the batter.', 'Add who. Build the sentence.', 'Add the subject: <b>Hop</b> sniffed the batter.', ['sniffing'], { show: fr('Sniffed the batter.', 'Who? Hop.') }),
@@ -85,15 +84,13 @@ GRU({
   ],
   check: [
     So('Sort: sentence or fragment?', SF, [['The oven beeped.', 0], ['A cup of sugar.', 1], ['Hop ran away.', 0], ['Fell off the stool.', 1]], 'Sentences: <b>The oven beeped. Hop ran away.</b>'),
-    P('What is missing?', '<p class="spsent"><b>Washed the big bowl.</b></p>', MS3, 0, 'Who washed it? Add a subject.'),
-    P('What is missing?', '<p class="spsent"><b>Eli and his cousin.</b></p>', MS3, 1, 'What did they do? Add a predicate.'),
+    So('What is missing? Sort each one.', MS3, [['Washed the big bowl.', 0], ['Eli and his cousin.', 1]], 'Who washed it? Add a subject.' + ' ' + 'What did they do? Add a predicate.'),
     B('Shmuli tasted the frosting.', 'Add who. Build the sentence.', 'Add the subject: <b>Shmuli</b> tasted the frosting.', ['tasting'], { show: fr('Tasted the frosting.', 'Who? Shmuli.') }),
     B('The cookies smelled sweet.', 'Add what happened. Build the sentence.', 'Add the predicate: The cookies <b>smelled sweet</b>.', ['smelling'], { show: fr('The cookies.', 'What about them? They smelled sweet.') }),
     W('Is it a sentence? Who\'s right?', '<p class="spsent"><b>Zeidy sat down.</b></p>', ['Avi', 'It is a fragment. It is much too short to be a sentence.'], ['Dovid', 'It is a sentence. It has who and what happened.'], 1, 'Who? <b>Zeidy</b>. What did he do? <b>sat down</b>. Short, but whole.', { c: ['Chaim', 'It is a fragment. It does not say where he sat.'] }),
     P('Which one is a sentence?', '', ['After the big mess.', 'Abba cleaned up.', 'Cleaned up the mess.'], 1, 'Who? <b>Abba</b>. What did he do? <b>cleaned up</b>.'),
     P('Which one is a fragment?', '', ['Hop sat in the big flour sack.', 'The bunny in the flour sack.', 'Hop sneezed.'], 1, 'It names <b>the bunny</b> but says nothing about him.'),
-    P('What is missing?', '<p class="spsent"><b>Then wiped his glasses.</b></p>', MS3, 0, 'Who wiped them? Add a subject.'),
-    P('What is missing?', '<p class="spsent"><b>Zeidy ate the last piece of cake.</b></p>', MS3, 2, 'Who? <b>Zeidy</b>. What happened? <b>Ate the last piece</b>. It is whole.'),
+    So('What is missing? Sort each one.', MS3, [['Then wiped his glasses.', 0], ['Zeidy ate the last piece of cake.', 2]], 'Who wiped them? Add a subject.' + ' ' + 'Who? <b>Zeidy</b>. What happened? <b>Ate the last piece</b>. It is whole.'),
     B('Abba opened the window.', 'Add who. Build the sentence.', 'Add the subject: <b>Abba</b> opened the window.', ['opening'], { show: fr('Opened the window.', 'Who? Abba.') }),
     So('Sort: sentence or fragment?', SF, [['Eli clapped.', 0], ['Ran to the door.', 1], ['The plate was empty.', 0], ['A bowl of jam.', 1]], 'Sentences: <b>Eli clapped. The plate was empty.</b>')
   ],

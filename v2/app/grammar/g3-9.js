@@ -46,8 +46,7 @@ GRU({
     P(WF, sh('We ate sweet yellow corn. At the table.'), ['We ate sweet yellow corn.', 'At the table.', 'Both are whole.'], 1, 'At the table. Who? What happened? It does not say.'),
     P(WF, sh('Up the path. We ran as fast as we could.'), ['Up the path.', 'We ran as fast as we could.', 'Both are whole.'], 0, 'Up the path. Who? What happened? It does not say.'),
     P(WF, sh('The two little goats slept. Their mother sat by them.'), ['The two little goats slept.', 'Their mother sat by them.', 'Both are whole.'], 2, 'Each part tells who and what happened. Both are whole sentences.'),
-    P('What is it?', sh('With jam on top.'), SF2, 1, 'Who? What happened? It does not say. A fragment.'),
-    P('What is it?', sh('Did the lantern swing?'), SF2, 2, 'It asks something. It ends with a question mark: a question.'),
+    So('What is it? Sort each one.', SF2, [['With jam on top.', 1], ['Did the lantern swing?', 2]], 'Who? What happened? It does not say. A fragment.' + ' ' + 'It asks something. It ends with a question mark: a question.'),
     So('Sort them.', SF, [['Under the table.', 1], ['Hop hid.', 0], ['The lights blinked.', 0], ['By the old gate.', 1]], 'Fragments do not tell who and what happened: <b>Under the table. By the old gate.</b>')
   ],
   L2: [
@@ -86,8 +85,7 @@ GRU({
   ],
   check: [
     P(WF, sh('Little Hop ran off fast. Into the corn.'), ['Little Hop ran off fast.', 'Into the corn.', 'Both are whole.'], 1, 'Into the corn. Who? What happened? It does not say.'),
-    P('What is it?', sh('Is the big tree near the barn?'), SF2, 2, 'It asks something. It ends with a question mark: a question.'),
-    P('What is it?', sh('The hens clucked.'), SF2, 0, 'Who? The hens. What happened? Clucked. A whole sentence.'),
+    So('What is it? Sort each one.', SF2, [['Is the big tree near the barn?', 2], ['The hens clucked.', 0]], 'It asks something. It ends with a question mark: a question.' + ' ' + 'Who? The hens. What happened? Clucked. A whole sentence.'),
     B('Eli sat on the fence.', JN, 'Join them: <b>Eli sat on the fence.</b>', ['.'], { show: sh('Eli sat. On the fence.') }),
     So('Sort them.', SF, [['The goat yawned.', 0], ['In the warm hay.', 1], ['Before dinner.', 1], ['Zeidy sang.', 0]], 'Fragments do not tell who and what happened: <b>In the warm hay. Before dinner.</b>'),
     P('Which fixes it?', sh('We drank cider. With Zeidy.'), ['We drank cider. With, Zeidy.', 'We drank. Cider with Zeidy.', 'We drank cider with Zeidy.'], 2, 'Join them: <b>We drank cider with Zeidy.</b>'),
