@@ -53,7 +53,7 @@ async function world() {
   }
   const boat = new THREE.Group(), hull = fit(boatS, 3.6); hull.rotation.y = Math.PI; boat.add(hull); scene.add(boat);
   { const bb = new THREE.Box3().setFromObject(hull), pt = TL.load('/pics/game-harbour-pilot-back.webp'); pt.colorSpace = THREE.SRGBColorSpace;   /* Yossi the pilot at the stern, the same boy as in the locks */
-    const pilot = new THREE.Sprite(new THREE.SpriteMaterial({ map: pt, transparent: true })); pilot.center.set(0.5, 0); pilot.scale.set(0.75, 1.5, 1); pilot.position.set(0, bb.max.y * 0.55, bb.max.z - 0.5); boat.add(pilot); }
+    const pilot = new THREE.Sprite(new THREE.SpriteMaterial({ map: pt, transparent: true })); pilot.center.set(0.5, 0); pilot.scale.set(0.55, 1.1, 1); pilot.position.set(0, bb.max.y * 0.28, bb.max.z - 0.35); boat.add(pilot); }
   const ghost = fit(boatS, 3.6); ghost.rotation.y = Math.PI; const ghostG = new THREE.Group(); ghostG.add(ghost); scene.add(ghostG);
   ghost.traverse((o) => { if (o.isMesh) { o.material = o.material.clone(); o.material.transparent = true; o.material.opacity = 0.35; o.material.depthWrite = false; } });
   const rocks = inst(rockS, 40, 2.2), pines = inst(pineS, 90, 7), lanterns = inst(lanS, 10, 2.2);
@@ -112,7 +112,7 @@ export async function run(host, ch, o) {
   /* the buoy gate: three spans; a lantern between them; a board over each span */
   w.spans.forEach((m) => { scene.remove(m); m.material.map.dispose(); m.material.dispose(); }); w.spans = [];
   if (ch) { [-1.5, -0.5, 0.5, 1.5].forEach((k) => place(w.lanterns, li++, GATE, k * SPAN, 1.2));
-    ch.buoys.forEach((b, i) => { const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: board(b.t), fog: false })); sp.scale.set(3.9, 1.95, 1); sp.position.set(cx(GATE) + (i - 1) * SPAN, 2.9, -GATE); scene.add(sp); w.spans.push(sp); }); }
+    ch.buoys.forEach((b, i) => { const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: board(b.t), fog: false })); sp.scale.set(4.5, 2.25, 1); sp.position.set(cx(GATE) + (i - 1) * SPAN, 3.2, -GATE); scene.add(sp); w.spans.push(sp); }); }
   for (; li < 10; li++) w.lanterns.hide(li); w.lanterns.done();
   w.lockgate.position.set(cx(L), 0, -L); w.lockgate.rotation.y = 0;
   /* the screen: the canvas, the card with the buoys, the arrows */
@@ -175,6 +175,7 @@ export async function run(host, ch, o) {
       camera.position.set(cx(st.s - 9) + st.x * 0.75 + sh, 4.2, -st.s + 9.5); camera.lookAt(cx(st.s + 14) + st.x * 0.6, 1.2, -st.s - 14);
       if (Math.abs(camera.fov - ((d.clientWidth < 600 ? 72 : 60) + fovPush)) > 0.3) { camera.fov += (((d.clientWidth < 600 ? 72 : 60) + fovPush) - camera.fov) * 0.1; camera.updateProjectionMatrix(); }
       w.sky.position.set(camera.position.x, 40, camera.position.z);
+      if (w.spans.length) { const op = clamp((GATE - (st.s - 9.5)) / 8, 0, 1); w.spans.forEach((sp) => { sp.material.opacity = op; sp.material.transparent = op < 1; sp.visible = op > 0.02; }); }   /* the boards fade before the camera reaches them */
       w.T.water.offset.y = -st.t * 0.12; w.T.water.offset.x = Math.sin(st.t * 0.4) * 0.03;
       if (st.v > 6 && Math.random() < dt * 14) splash(st.x + (Math.random() - 0.5) * 1.2, st.s - 1.6, 2, 0xffffff, 2);   /* the wake */
       for (let k = 0; k < 120; k++) { if (w.pl[k] <= 0) { w.pp[k * 3 + 1] = -50; continue; } w.pl[k] -= dt; w.pv[k * 3 + 1] -= 14 * dt; w.pp[k * 3] += w.pv[k * 3] * dt; w.pp[k * 3 + 1] += w.pv[k * 3 + 1] * dt; w.pp[k * 3 + 2] += w.pv[k * 3 + 2] * dt; }
