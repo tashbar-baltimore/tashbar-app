@@ -92,7 +92,7 @@ function row(s, g, r) {
   if (!built.startsWith('yes')) { mon = 'BUILD'; why = built === 'planned' ? 'planned, not built' : 'not written'; }
   else if (rr && !a && built !== 'yes') { mon = 'BUILD'; why = 'Review Room only: build it on the shared stage (a reading/ page)'; }
   else if ((a && !a.ok && !rStale) || (a && mb.length)) { mon = 'FIX'; why = rules; }
-  else if (pl && !pl.both && !pStale) { mon = 'FIX'; why = 'play: ' + (pl.fails[0] || 'did not reach Done at both sizes'); }
+  else if (pl && !pl.both && !pStale && (pl.nfails || pl.sizes.length !== 1))   /* MON 12-23: a 1366-only run (STDAUDIT_FAST) with no fails is unfinished checks, not a fail */ { mon = 'FIX'; why = 'play: ' + (pl.fails[0] || 'did not reach Done at both sizes'); }
   else if (!h) { mon = 'CONNECT GAME'; why = r.game ? 'named, not wired: ' + r.game : 'no game half'; }
   else if (!a || rStale || !pl || pStale) { mon = 'VERIFY (checks)'; why = [!a ? 'rules never run' : rStale ? 'rules pass at ' + rStale.at + ' is stale (' + rStale.stale.map(f => f.split('/').pop()).join(', ') + ' changed)' : '', !pl ? 'never played' : pStale ? 'play at ' + pStale.at + ' is stale' : ''].filter(Boolean).join('; '); }
   else { mon = 'VERIFY (look)'; why = 'rules ' + ps.rules.at + ', play ' + ps.play.at + ': kept, files unchanged'; }

@@ -96,7 +96,7 @@ GRU({
     ] },
   oops: { who: 'Yehuda', say: 'Yehuda wrote this. What went wrong?', wrote: 'Yehuda wrote: <b>The herd were by the lake.</b>',
     opts: ['A herd is one group: was.', 'Herd should be herds.', 'Nothing. It is right.'], right: 0,
-    why: 'A <b>herd</b> is one group, so it takes <b>was</b>.', pay: 'Sharp!',
+    why: 'A <b>herd</b> is one group, so it takes <b>was</b>.', pay: 'You got it!',
     fix: B('The herd was by the lake.', 'Fix it. Build it.', 'One group: <b>was</b>.', ['were']) },
   mixed: [
     P('Which plural fits?', 'We cut the bread with two ___.', ['knifes', 'knives', 'knivs'], 1, 'Knife changes f to v: <b>knives</b>.'),

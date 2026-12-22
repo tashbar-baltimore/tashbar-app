@@ -59,7 +59,7 @@ GRU({
     P(RIGHTW, '', ['Avrumi said, “The rain stopped.”', 'Avrumi said, “the rain stopped.”', 'Avrumi said “The rain stopped.”'], 0, 'A comma after said, a capital first.'),
     P(WRONG, '', ['Dovid said, “Look up”.', 'Dovid said, “Look up.”', '“Look up,” Dovid said.'], 0, 'The period goes inside: <b>“Look up.”</b>'),
     T('Tzvi Hirsch said, I lost my red cap.', ['I', 'lost', 'my', 'red', 'cap'], 'Tap the words Tzvi Hirsch said.', 'His exact words: <b>“I lost my red cap.”</b>'),
-    P(PM, S('Yehuda said___ “Wait for me.”'), [',', ';', '.'], 0, 'A comma after said: <b>Yehuda said, “Wait for me.”</b>'),
+    P(PM, S('Yehuda said___ “Wait for me.”'), [',', ';', '?'], 0, 'A comma after said: <b>Yehuda said, “Wait for me.”</b>'),
     P(NEEDQ, '', ['Avrumi said, I am hungry.', 'Avrumi said that he was hungry.', 'Avrumi was hungry.'], 0, 'His exact words: <b>Avrumi said, “I am hungry.”</b>'),
     T('Binyamin said, The dog found us.', ['The', 'dog', 'found', 'us'], 'Tap the words Binyamin said.', 'His exact words: <b>“The dog found us.”</b> Said is not his word.', { mark: 'find', hint: 'Which words came out of his mouth?' })
   ],
@@ -81,7 +81,7 @@ GRU({
     B('The ranger asked if they were hurt.', NOQ, 'Not his exact words: no marks.', [], { show: S('“Are you hurt?” asked the ranger.') }),
     P(RIGHTW, '', ['“Is it far?” asked Dovid.', '“Is it far,” asked Dovid.', '“Is it far”? asked Dovid.'], 0, 'A question keeps its ? inside.'),
     P(PM, S('“Are you hurt___” asked the ranger.'), [',', '?', '.'], 1, 'He asks: the <b>?</b> goes inside the marks.', { hint: 'Is he telling or asking?' }),
-    P(PM, S('Tzvi Hirsch said___ “I can walk.”'), ['.', ';', ','], 2, 'A comma after said: <b>Tzvi Hirsch said, “I can walk.”</b>', { hint: 'What comes right after said?' })
+    P(PM, S('Tzvi Hirsch said___ “I can walk.”'), ['?', ';', ','], 2, 'A comma after said: <b>Tzvi Hirsch said, “I can walk.”</b>', { hint: 'What comes right after said?' })
   ],
   big: { label: 'Set out the campfire talk', pic: '/pics/core-c45-b2-ch10.webp', alt: 'Tzvi Hirsch tells the story at the campfire while the ranger holds up the red cap',
     lines: ['<b>Tzvi Hirsch\'s campfire talk for the newsletter, first try:</b>', 'The ranger said we found you Avrumi said thank you Tzvi Hirsch asked can I have my cap'],

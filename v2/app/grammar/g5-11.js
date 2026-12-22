@@ -38,7 +38,7 @@ GRU({
     pic: '/pics/core-c45-b5-ch1.webp', alt: 'The workboat Shoshana and the lighthouse on iron legs',
     pair: [{ text: 'Tied the boat to the iron legs.' }, { text: 'The boat rocked the waves were high.' }], point: 'One is missing a part. One has too much.',
     lines: ['Tied the boat to the iron legs.', 'The boat rocked the waves were high.'] },
-  hookb: P(WK, '<b>Tied the boat to the iron legs.</b>', WKO, 1, 'Who tied it? No subject: a <b>fragment</b>.', { pay: 'Sharp eyes!' }),
+  hookb: P(WK, '<b>Tied the boat to the iron legs.</b>', WKO, 1, 'Who tied it? No subject: a <b>fragment</b>.', { pay: 'You got it!' }),
   warm: [
     P(WK, '<b>The fog rolled in we could not see.</b>', WKO, 0, 'Two whole sentences and no stop: a <b>run-on</b>.'),
     P('Which word fits the meaning?', '<b>We stayed inside ___ the storm was strong.</b> (the reason)', ['because', 'before', 'if'], 0, 'The reason: <b>because</b>.')
@@ -97,7 +97,7 @@ GRU({
   L3: [
     B('Reb Shimon climbed the iron stairs.', 'Add a subject. Build it.', 'Who climbed? <b>Reb Shimon</b>.', ['and'], { show: sp('Climbed the iron stairs.') }),
     B('The lamp glowed. Cody cheered.', 'Fix it with a period.', 'End the first sentence: <b>glowed. Cody</b>.', [','], { show: sp('The lamp glowed Cody cheered.') }),
-    B('The wind was cold, but the boys stayed on deck.', 'Fix it with a comma and but.', 'Cold, and still they stayed: <b>, but</b>.', ['and'], { show: sp('The wind was cold the boys stayed on deck.') }),
+    B('The wind was cold, but the boys stayed on deck.', 'Fix it with a comma and but.', 'The wind was cold, but they stayed. Use a comma and <b>but</b>.', ['and'], { show: sp('The wind was cold the boys stayed on deck.') }),
     B('We stayed in because the fog came.', 'Join the because part to the sentence.', '<b>We stayed in because the fog came.</b>', ['and'], { show: sp('We stayed in. Because the fog came.') })
   ],
   big: { label: 'Fix the keeper\'s log', pic: '/pics/core-c45-b5-ch11.webp', alt: 'Two boys read the old 1904 logbook',
@@ -116,7 +116,7 @@ GRU({
   mixed: [
     P('Which one says it all, with no repeats?', '<b>Nosson saw a light. The light was green.</b>', ['Nosson saw a green light.', 'Nosson saw a light.', 'Nosson saw a light, the light was green.'], 0, '<b>Nosson saw a green light.</b>'),
     P('Does it need a comma?', '<b>When the boat came we waved.</b>', ['Yes: the joining part comes first.', 'No: the joining part comes last.', 'No: there is no joining part.'], 0, 'The when part comes first: <b>When the boat came, we waved.</b>'),
-    P('Which joining word fits the meaning?', '<b>The sea was rough, ___ the boat stayed safe.</b> (the other way)', ['and', 'but', 'or'], 1, 'Rough, and still safe: <b>but</b>.'),
+    P('Which joining word fits the meaning?', '<b>The sea was rough, ___ the boat stayed safe.</b> (the boat stayed safe anyway)', ['and', 'but', 'or'], 1, 'Rough, and still safe: <b>but</b>.'),
     P('What is compound here?', '<b>Reb Shimon lit the lamp and climbed down.</b>', ['the subject', 'the predicate', 'nothing'], 1, 'One subject, two verbs: a compound <b>predicate</b>.')
   ],
   check: [

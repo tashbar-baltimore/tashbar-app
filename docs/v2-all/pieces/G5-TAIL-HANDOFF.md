@@ -4,6 +4,10 @@ Seat G5-TAIL, session_018i8rBwim55m2qdX1ffV1cc. Works straight on `claude/v2-all
 
 **Took GR-B over 2026-12-22 05:16 UTC** (2-hour rule: no GR-B commit since 03:1x, no open pull request; written in `program/monday.json`, GR-B split rules now point to G5-TAIL). Brought core-gr-b's finished g5-19..23 and g5-50..54 into v2-all (files + their game levels OW5, OM5, PP5, SB5, JW5, AJ5, AO5, Case Files G523, G551, G554, wired again with `pieces/GR-B-wire.py`); robot replay on v2-all: all ten FAILS 0 (Done at 1366 3 stars, 390 with misses 2 stars). core-gr-b's g5-16..18 copies were NOT brought (v2-all has GR-A's), and gr-unit.js stays GR-A's.
 
+## GR5-FIX2 taken over (2026-12-22 08:40 UTC; quiet since 06:00)
+Its finished work on `claude/elegant-planck-mg8py6` merged into v2-all (scene rule on 13 lessons, game halves OG5, IP5, AP5 for g5-16..18, review fixes on 46, 48). Fresh reads: `gr5fix2-second-read.json` (8 Fix first: more right orders, g5-45 key, g5-46 builds with two right sentences, plain lines), fixed; `gr5fix2-third-read.json` (7 Ready, g5-1 one more), fixed; `gr5fix2-g5-1-fourth-read.json` Ready. Robot on the 23 rows FAILS 0. Grade 5 grammar lessons taken off the MISTAKES baseline (0 found on all).
+Audit: all 68 Grade 5 grammar lessons meet every rule. Ledger: 68 built, 58 VERIFY (look); 10 (6, 10, 13, 35, 37, 38, 41-44) stale only because GR-A's maker change touched their .html at 05:14: robot replay running (rob.out ALLDONE10), then audit + ledger.
+
 ## Rows 55-68 (taken over 2026-12-22 05:35 UTC: GR-BUILD and Z-GRAM-G5 quiet since 02:48; split rule in `program/monday.json`)
 | Row | Code | Skill | Book | Game level | product | gr-check | tworight | mistakes |
 |---|---|---|---|---|---|---|---|---|

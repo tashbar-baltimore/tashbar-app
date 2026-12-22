@@ -22,7 +22,7 @@ GRU({
   skill: 'I can find and fix a fragment.',
   builds: 'Level 4: the four kinds of sentences',
   game: { game: 'switch-yard', skill: 'GRAM.L05.01' },
-  alt: { 'Our boat rocked all night.': ['All night our boat rocked.'], 'We rocked in the big waves.': ['In the big waves we rocked.'], 'We ate supper in the lighthouse.': ['In the lighthouse we ate supper.', 'We ate supper.', 'We ate in the lighthouse.', 'In the lighthouse we ate.'] },
+  alt: { 'Our boat rocked all night.': ['All night our boat rocked.'], 'We rocked in the big waves.': ['In the big waves we rocked.'], 'We ate supper in the lighthouse.': ['In the lighthouse we ate supper.', 'We ate supper.', 'We ate in the lighthouse.', 'In the lighthouse we ate.', 'We ate.'] },
   photos: [['/pics/core-c45-b5-ch1.webp', 'The workboat and the lighthouse on iron legs'], ['/pics/core-c45-b5-ch11.webp', 'Two boys read the old logbook'], ['/pics/core-c45-b5-ch12.webp', 'A boy rings the fog bell at sunset']],
   hook: { label: 'The lighthouse log', title: 'Whole or only a piece?',
     pic: '/pics/core-c45-b5-ch11.webp', alt: 'Two boys read the old logbook at the lighthouse table',

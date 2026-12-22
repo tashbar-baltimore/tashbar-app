@@ -98,6 +98,10 @@
        short: false (or lean: false) keeps the long shape. */
     if (C.short === undefined) C.short = (function () { if (C.lean === false || !window.HALF || !HALF.map) return false;
       var m = location.pathname.match(/([a-z0-9-]+\/[a-z0-9-]+)(?:\.html)?\/?$/), h = m && HALF.map[m[1]]; return !!(h && HALF.games && HALF.games[h.game] && HALF.games[h.game].back !== false); })();
+    /* MON 2026-12-23: a lesson whose game half is only in half.js (all of Grade 2) also names it here, so the stage knows a game follows
+       (PV.L.game; the rules check read these 33 as "no game, mixed review missing"); the Done hand-off itself already came from half.js */
+    if (!C.game && window.HALF && HALF.map) (function () { var m = location.pathname.match(/([a-z0-9-]+\/[a-z0-9-]+)(?:\.html)?\/?$/), h = m && HALF.map[m[1]];
+      if (h && HALF.games && HALF.games[h.game]) C.game = { game: h.game, skill: h.skill }; })();
     GAP = C.gap !== false && C.scene !== false;   /* GR-FIX 2026-12-22: on in every lesson now that every lesson has its scene; gap: false keeps the picks */
     /* C.alt = { 'Eli and Shmuli sold plums.': ['Shmuli and Eli sold plums.'] }: other right orders for a built sentence */
     (function walk(o) { if (!o || typeof o !== 'object') return; if (o.kind === 'wbuild' && C.alt && C.alt[o.n]) o.alt = (o.alt || []).concat(C.alt[o.n]); if (o.kind === 'wbuild' && C.alt2 && C.alt2[o.n]) o.alt = (o.alt || []).concat(C.alt2[o.n]);   /* alt2: other right orders found by CHECK2 (docs/v2-all/program/tworight.js) */ for (var k in o) if (k !== 'alt') walk(o[k]); })(C);

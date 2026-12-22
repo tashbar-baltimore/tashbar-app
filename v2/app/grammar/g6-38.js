@@ -74,7 +74,7 @@ GRU({
     P(HOW, S('a song title'), MK, 0, 'A song is short: quotation marks.'),
     P(RIGHTW, '', ['We read the chapter “The First Snow.”', 'We read the chapter The First Snow.', 'We read the chapter “The First Snow”.'], 0, 'A chapter: quotation marks, the period inside.'),
     So('Marks or italics?', ['quotation marks', 'italics'], [['a song', 0], ['a chapter', 0], ['a short story', 0], ['a book', 1], ['a newspaper', 1], ['a magazine', 1]], 'Short works: <b>marks</b>. Long works: <b>italics</b>.'),
-    F(FR, ['Dov reads <i>The Glen Avenue News</i>.', 'Dov reads “The Glen Avenue News”.', 'We sang “Shabbos Is Near.”', 'We sang <i>Shabbos Is Near</i>.'], ['Dov reads <i>The Glen Avenue News</i>.', 'We sang “Shabbos Is Near.”'], 'A newspaper is long: <i>italics</i>. A song is short: quotation marks.'),
+    F(FR, ['Dov reads <i>The Winter News</i>.', 'Dov reads “The Winter News”.', 'We sang “Shabbos Is Near.”', 'We sang <i>Shabbos Is Near</i>.'], ['Dov reads <i>The Winter News</i>.', 'We sang “Shabbos Is Near.”'], 'A newspaper is long: <i>italics</i>. A song is short: quotation marks.'),
     So('Marks or italics?', MI, [['a chapter', 0], ['a magazine', 1], ['a song', 0], ['a book', 1]], 'Short works: <b>quotation marks</b>. Long works: <i>italics</i>.'),
     P(WRONG, '', ['We read the book “Sled Day.”', 'We read the book <i>Sled Day</i>.', 'We sang “Shabbos Is Near.”'], 0, 'A book is long: <i>italics</i>, not marks.')
   ],

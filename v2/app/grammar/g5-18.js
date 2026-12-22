@@ -90,7 +90,7 @@ GRU({
     ] },
   oops: { who: 'Tzvi Hirsch', say: 'Tzvi Hirsch wrote this. What went wrong?', wrote: 'Tzvi Hirsch wrote: <b>Rabbi Klein, the principal found us.</b>',
     opts: ['A comma is missing after principal.', 'There should be no commas.', 'Nothing. It is right.'], right: 0,
-    why: 'In the middle, an appositive needs a comma on <b>each</b> side.', pay: 'Sharp!',
+    why: 'In the middle, an appositive needs a comma on <b>each</b> side.', pay: 'You got it!',
     fix: B('Rabbi Klein, the principal, found us.', 'Fix it. Build it.', 'A comma on each side of <b>the principal</b>.', []) },
   mixed: [
     P('Which plural fits?', 'Two ___ came to the office.', ['mans', 'men', 'mens'], 1, 'Man changes inside: <b>men</b>.'),
