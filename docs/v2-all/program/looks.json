@@ -4280,6 +4280,266 @@
    "teaching": "pass",
    "date": "2026-12-22T19:17Z",
    "note": "Claude look, robot played to Done at both sizes; review docs/v2-gallery/reviews/rev-gr5b-1.json"
+  },
+  {
+   "lesson": "reading/r3-3",
+   "commit": "ce15a55c9",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/reading/r3-3.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01Cri5bRk48qe7xYukUP71Dd",
+   "builder": "RD-CORE session_01XZmJ1bhUQE5MBBdj2xMxA1",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T19:21Z",
+   "note": "Claude look (REV-RD3, rev-rd3-1.json): robot both sizes FAILS 0; wording fixes by this seat noted in the review"
+  },
+  {
+   "lesson": "reading/r3-5",
+   "commit": "ce15a55c9",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/reading/r3-5.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01Cri5bRk48qe7xYukUP71Dd",
+   "builder": "RD-CORE session_01XZmJ1bhUQE5MBBdj2xMxA1",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T19:21Z",
+   "note": "Claude look (REV-RD3, rev-rd3-1.json): robot both sizes FAILS 0; wording fixes by this seat noted in the review"
+  },
+  {
+   "lesson": "reading/r3-6",
+   "commit": "ce15a55c9",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/reading/r3-6.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01Cri5bRk48qe7xYukUP71Dd",
+   "builder": "RD-CORE session_01XZmJ1bhUQE5MBBdj2xMxA1",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T19:21Z",
+   "note": "Claude look (REV-RD3, rev-rd3-1.json): robot both sizes FAILS 0; wording fixes by this seat noted in the review"
+  },
+  {
+   "lesson": "reading/r3-7",
+   "commit": "ce15a55c9",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/reading/r3-7.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01Cri5bRk48qe7xYukUP71Dd",
+   "builder": "RD-CORE session_01XZmJ1bhUQE5MBBdj2xMxA1",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T19:21Z",
+   "note": "Claude look (REV-RD3, rev-rd3-1.json): robot both sizes FAILS 0; wording fixes by this seat noted in the review"
+  },
+  {
+   "lesson": "reading/r3-8",
+   "commit": "ce15a55c9",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/reading/r3-8.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01Cri5bRk48qe7xYukUP71Dd",
+   "builder": "RD-CORE session_01XZmJ1bhUQE5MBBdj2xMxA1",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T19:21Z",
+   "note": "Claude look (REV-RD3, rev-rd3-1.json): robot both sizes FAILS 0; wording fixes by this seat noted in the review"
+  },
+  {
+   "lesson": "reading/r3-9",
+   "commit": "ce15a55c9",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/reading/r3-9.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01Cri5bRk48qe7xYukUP71Dd",
+   "builder": "RD-CORE session_01XZmJ1bhUQE5MBBdj2xMxA1",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T19:21Z",
+   "note": "Claude look (REV-RD3, rev-rd3-1.json): robot both sizes FAILS 0; wording fixes by this seat noted in the review"
+  },
+  {
+   "lesson": "reading/t0003",
+   "commit": "ce15a55c9",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/reading/t0003.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01Cri5bRk48qe7xYukUP71Dd",
+   "builder": "WS1-CONNEC session_01CJTs1fjDA4DPEqJgaU7aDy",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T19:21Z",
+   "note": "Claude look (REV-RD3, rev-rd3-1.json): robot both sizes FAILS 0; wording fixes by this seat noted in the review"
+  },
+  {
+   "lesson": "reading/t0010",
+   "commit": "ce15a55c9",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/reading/t0010.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01Cri5bRk48qe7xYukUP71Dd",
+   "builder": "WS1-CONNEC session_01CJTs1fjDA4DPEqJgaU7aDy",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T19:21Z",
+   "note": "Claude look (REV-RD3, rev-rd3-1.json): robot both sizes FAILS 0; wording fixes by this seat noted in the review"
+  },
+  {
+   "lesson": "reading/t0017",
+   "commit": "ce15a55c9",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/reading/t0017.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01Cri5bRk48qe7xYukUP71Dd",
+   "builder": "WS1-CONNEC session_01CJTs1fjDA4DPEqJgaU7aDy",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T19:21Z",
+   "note": "Claude look (REV-RD3, rev-rd3-1.json): robot both sizes FAILS 0; wording fixes by this seat noted in the review"
+  },
+  {
+   "lesson": "reading/t0024",
+   "commit": "ce15a55c9",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/reading/t0024.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01Cri5bRk48qe7xYukUP71Dd",
+   "builder": "WS1-CONNEC session_01CJTs1fjDA4DPEqJgaU7aDy",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T19:21Z",
+   "note": "Claude look (REV-RD3, rev-rd3-1.json): robot both sizes FAILS 0; wording fixes by this seat noted in the review"
+  },
+  {
+   "lesson": "reading/t0031",
+   "commit": "ce15a55c9",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/reading/t0031.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01Cri5bRk48qe7xYukUP71Dd",
+   "builder": "WS1-CONNEC session_01CJTs1fjDA4DPEqJgaU7aDy",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T19:21Z",
+   "note": "Claude look (REV-RD3, rev-rd3-1.json): robot both sizes FAILS 0; wording fixes by this seat noted in the review"
+  },
+  {
+   "lesson": "reading/t0038",
+   "commit": "ce15a55c9",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/reading/t0038.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01Cri5bRk48qe7xYukUP71Dd",
+   "builder": "WS1-CONNEC session_01CJTs1fjDA4DPEqJgaU7aDy",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T19:21Z",
+   "note": "Claude look (REV-RD3, rev-rd3-1.json): robot both sizes FAILS 0; wording fixes by this seat noted in the review"
+  },
+  {
+   "lesson": "reading/t0045",
+   "commit": "ce15a55c9",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/reading/t0045.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01Cri5bRk48qe7xYukUP71Dd",
+   "builder": "WS1-CONNEC session_01CJTs1fjDA4DPEqJgaU7aDy",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T19:21Z",
+   "note": "Claude look (REV-RD3, rev-rd3-1.json): robot both sizes FAILS 0; wording fixes by this seat noted in the review"
   }
  ]
 }

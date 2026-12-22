@@ -92,7 +92,7 @@ RDR(Object.assign({ code: 'RDG.RR0010.L03', game: { game: 'word-tower', skill: '
    ],
    "fill": {
     "slot": "demo",
-    "with": "Be kind when a friend errs"
+    "with": "Be kind when a friend makes a mistake"
    }
   },
   {

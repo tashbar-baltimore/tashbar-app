@@ -21,7 +21,7 @@ var CH = [
   'Now the cake is tall, with sweet white cream on top. Shmuli smiles. It is a gift for Zeidy!',
   'Hop smells the cake. He wants a taste. Hop jumps up, high in the air!',
   'Hop lands on the cake. The stand tips over. Now the cake is flat as a plate!',
-  'Shmuli throws up his hands. Oh no! The gift is a mess. But Abba just laughs.',
+  'Shmuli holds his head. Oh no! The gift is a mess. But Abba just laughs.',
   'Then the door opens. It is Zeidy! He sees the flat cake.',
   'Zeidy takes a big bite. “It is the best cake. You made it for me!”'
 ];
@@ -69,7 +69,7 @@ RDU({
   ],
   L2: [
     P('Why does Hop jump up?', CH[3], ['He wants a taste.', 'He is afraid of the oven.', 'Abba calls him.'], 0, 'It says: <b>He wants a taste.</b>'),
-    P('Why does Shmuli throw up his hands?', CH[5], ['The gift is a mess.', 'He wants a hug.', 'He sees Zeidy.'], 0, 'It says: <b>The gift is a mess.</b>'),
+    P('Why does Shmuli hold his head?', CH[5], ['The gift is a mess.', 'He wants a hug.', 'He sees Zeidy.'], 0, 'It says: <b>The gift is a mess.</b>'),
     P('Why will Zeidy be glad?', CH[2], ['The cake is a gift for him.', 'He likes to bake cakes at home.', 'Hop is his pet.'], 0, 'It says: <b>It is a gift for Zeidy!</b>'),
     W(RT, 'Shmuli stirs and stirs. Abba puts the pan in the hot oven. The cake must bake a long time. Why does the pan go in the oven?', ['Dovid', 'So the cake can bake. It must bake a long time.'], ['Chaim', 'So the cake gets flat. Hop likes it flat.'], 0, 'It says: <b>The cake must bake</b> a long time.', { c: ['Yehuda', 'So Hop can not reach it. Hop jumps high.'], pay: 'Dovid got it!' }),
     P('Why is it the best cake for Zeidy?', CH[7], ['Shmuli made it for him.', 'It is so tall.', 'Hop gave it to him.'], 0, 'Zeidy says: <b>You made it for me!</b>'),
@@ -77,7 +77,7 @@ RDU({
   ],
   L3: [
     P(WS + ' Hop jumps?', '', ['He wants a taste.', 'Hop jumps up, high in the air!', 'Shmuli smiles.'], 0, '<b>He wants a taste.</b> That is the reason.'),
-    P(WS + ' the cake is flat?', '', ['Hop lands on the cake.', 'Now the cake is flat as a plate!', 'Shmuli throws up his hands.'], 0, '<b>Hop lands on the cake.</b> That made it flat.'),
+    P(WS + ' the cake is flat?', '', ['Hop lands on the cake.', 'Now the cake is flat as a plate!', 'Shmuli holds his head.'], 0, '<b>Hop lands on the cake.</b> That made it flat.'),
     P(WS + ' Shmuli bakes it?', '', ['It is a gift for Zeidy!', 'Shmuli stirs and stirs.', 'Hop sits in a sack of flour.'], 0, '<b>It is a gift for Zeidy!</b>'),
     P(WS + ' they use the oven?', '', ['The cake must bake a long time.', 'Shmuli smiles.', 'Then the door opens.'], 0, '<b>The cake must bake a long time.</b>'),
     P(WS + ' Zeidy loves it?', '', ['You made it for me!', 'Then the door opens.', 'Zeidy takes a big bite.'], 0, 'Zeidy says: <b>You made it for me!</b>'),
