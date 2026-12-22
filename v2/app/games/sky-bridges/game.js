@@ -396,7 +396,7 @@ function right(it) {
 }
 /* the trick's name pops up over him (ZOOM AND TRICKS) */
 function trickPop(name) { const d = document.createElement('div'), sp = W.screenOf('boy'); d.className = 'sk-trick'; d.textContent = name;
-  d.style.left = Math.max(70, Math.min(innerWidth - 70, sp.x)) + 'px'; d.style.top = Math.max(60, sp.y - 40) + 'px'; document.body.appendChild(d); setTimeout(() => d.remove(), 1100); }
+  d.style.left = Math.max(70, Math.min(innerWidth - 70, sp.x)) + 'px'; d.style.top = Math.max(60, sp.y - 40) + 'px'; document.body.appendChild(d); setTimeout(() => d.remove(), innerWidth < 600 ? 750 : 1100); }
 function afterLand() {
   const run = R, kind = W.gap() && W.gap().kind;
   setTimeout(() => { if (R !== run) return; SFX.step(); if (W.zooming()) SFX.whoosh && SFX.whoosh(); W.cross(() => { if (R !== run) return;
@@ -526,10 +526,11 @@ function dashEvent(ev) {
 }
 const NOJUMP = 'button, a, input, select, textarea, .sk-card, #panel, .sk-end, .sk-title, .sk-map, .gk-payoff';
 let holdT = 0;
-addEventListener('pointerdown', e => { if (!W || !W.crossing() || (e.target.closest && e.target.closest(NOJUMP))) return; W.jump(); clearTimeout(holdT); holdT = setTimeout(() => W.sprint(1), 220); });
+addEventListener('pointerdown', e => { if (!W || !W.crossing() || (e.target.closest && e.target.closest(NOJUMP))) return; W.jump(); clearTimeout(holdT); holdT = setTimeout(() => W.sprint(1), 400); });   /* review sky-dash-rev1: a slow tap is a jump, only a real hold sprints */
 addEventListener('pointerup', () => { clearTimeout(holdT); if (W) W.sprint(0); });
 addEventListener('pointercancel', () => { clearTimeout(holdT); if (W) W.sprint(0); });
 addEventListener('keydown', e => { if (!W || !W.crossing()) return;
+  if (e.key === ' ' && document.activeElement && document.activeElement.closest && document.activeElement.closest('button')) return;   /* review sky-dash-rev1: Space on a focused button presses it */
   if (e.key === ' ' || e.key === 'ArrowUp' || e.key === 'w' || e.key === 'W') { if (!e.repeat) W.jump(); e.preventDefault(); }
   else if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') { W.sprint(1); e.preventDefault(); }
   else if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') { W.sprint(-1); e.preventDefault(); } });

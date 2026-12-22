@@ -237,6 +237,7 @@ export async function createSky(canvas) {
     const a = it.a, b = it.b, op = it.op, r = Math.random;
     const w = (kind === 'spire' ? 4.2 + r() * 1.6 : 5.2 + r() * 2.6) * (camera.aspect < 0.8 ? 0.72 : 1);   /* a phone gets shorter gaps, so the builder and his beam fill the screen (review 2) */
     const whole = op === '+?' ? b : op === '-' ? a : op === '÷' ? a : null, stub = op === '+?' ? a : op === '-' ? b : 0;
+    dash.plan = null;   /* review sky-dash-rev1: a plan never carries to a crossing it was not made for */
     gap = { w, it, whole, stub, u: whole ? w / whole : 0, x0: edge, kind, beam: null, stubG: null };
     if (far) road.remove(far);
     far = kind === 'spire' ? spire(Math.floor(r() * 1e6)) : island(kind === 'market' ? 13 : 8 + r() * 3, 4.4, Math.floor(r() * 1e6));
@@ -528,8 +529,8 @@ export async function createSky(canvas) {
   function dashLay(x0, x1) {   /* lay the plan out along his path: everything sits in the first 55% of the walk, so it is done before the next fact comes */
     dash.items.forEach(o => { o.g.visible = false; }); dash.items = []; const P = dash.plan; dash.plan = null; if (!P) return;
     const L = x1 - x0; if (L < 5) return; dash.runs++;
-    const n = Math.min(3, P.crystals || 0), at = n === 3 ? [0.24, 0.33, 0.42] : n === 2 ? [0.26, 0.42] : n === 1 ? [0.34] : [];
-    at.forEach((f, i) => { const g = dashCry[i], x = x0 + L * f, h = n === 3 && i === 1 ? 2.4 : 2.0; g.position.set(x, deckY(x) + h, 0.25); g.visible = true; g.scale.setScalar(1); dash.items.push({ kind: 'cry', g, x, h, k: 0 }); dash.offered++; });
+    const n = Math.min(3, P.crystals || 0), mid = x0 + L * 0.33, sp = 1.3;   /* review sky-dash-rev1: a fixed 1.3 m apart, so short bridges still make a real arc */
+    Array.from({ length: n }, (_, i) => mid + (i - (n - 1) / 2) * sp).forEach((x, i) => { const g = dashCry[i], h = n === 3 && i === 1 ? 2.4 : 2.0; g.position.set(x, deckY(x) + h, 0.25); g.visible = true; g.scale.setScalar(1); dash.items.push({ kind: 'cry', g, x, h, k: 0 }); dash.offered++; });
     if (P.rock) { const x = x0 + L * (n ? 0.62 : 0.45); dashRock.position.set(x, deckY(x) + 0.33, 0.3); dashRock.rotation.z = 0; dashRock.visible = true; dash.items.push({ kind: 'rock', g: dashRock, x, vx: 0, vy: 0, k: 0, go: false }); }
   }
   function dashJump() { if (!walk || drop) return false; if (dash.jy > 0.05) return false; dash.jv = calm() ? 5.4 : 6.4; dash.jumps++; SND.step();

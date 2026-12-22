@@ -278,4 +278,5 @@ MONDAY "GAME LOOP FIRST" (Meir 11:58 ET: "a real normal racing game, not a quiz 
 - First crossing with crystals: one line tells him how (touch: "Tap the sky"; keyboard: "Press Space"); first stone the same.
 - Code: world.js `dash`, `dashLay`, `dashJump`, `stepDash`; API `dashNext`, `jump`, `sprint`, `onDash`, `crossing`, `dashStats`. game.js: the plan in `right()`, `dashEvent`, pointer and key input, `P.lv[id].crys`.
 - Test: a boy who jumps plays a whole A2 road: 18 crossings run, 38 of 45 crystals caught, 4 stones jumped, 3 bumps; every other play is a boy who never jumps (still reaches every fact). sky-bridges.js 0 fails; game-mistakes clean. Looked at 1366 and 390 (SwiftShader, simulated, not a Chromebook).
-- **Next:** fresh review of the dash (another seat); a person plays it with real keys and a finger; Chromebook FPS. Ideas after: a shortcut route (a higher island path) a zoom run opens.
+- Fresh review `docs/v2-gallery/reviews/sky-dash-rev1.json`: none below 3 (suspense 3, feel 3), no must-fix; its nice-to-haves fixed.
+- **Next:** raise suspense and feel to 4 (a shortcut a zoom run opens); a person plays it with real keys and a finger; Chromebook FPS. Ideas after: a shortcut route (a higher island path) a zoom run opens.
