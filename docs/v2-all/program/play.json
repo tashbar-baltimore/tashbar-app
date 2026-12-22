@@ -602,7 +602,7 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "fe978a87b",
+   "commit": "000389c02",
    "date": "2026-12-22"
   },
   "g4-math/mul5b": {
@@ -1581,7 +1581,7 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "fe978a87b",
+   "commit": "000389c02",
    "date": "2026-12-22"
   },
   "g4-math/neg5": {
@@ -3847,7 +3847,7 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "fe978a87b",
+   "commit": "000389c02",
    "date": "2026-12-22"
   },
   "g5-math/cgrid6": {
@@ -3902,7 +3902,7 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "fe978a87b",
+   "commit": "000389c02",
    "date": "2026-12-22"
   },
   "g4-math/expr5": {
@@ -6509,7 +6509,7 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "fe978a87b",
+   "commit": "000389c02",
    "date": "2026-12-22"
   },
   "g4-math/dec5": {
