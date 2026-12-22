@@ -49,3 +49,5 @@
 - MUST 2: the box miss now names what he did and what was wanted (`boxMiss(k)` in game.js): "That is 2 pieces. One quarter is 1 piece." / "That is 1 piece. 3 fourths are 3 pieces." / "That is 1 piece. The whole pie is 3 pieces." Printed for all 13 box orders.
 - Checks: `BK_LV=B1,B2,RUSH node v2/tests/bakery.js` FAILS 0.
 - Still waits on: a person look, Chromebook FPS.
+- Nice-to-haves from REV-G-BAKE rev1, also done: (a) a stake he sees coming: the shul's mark on the roll tower ("The shul: 3 of 8", `goal()` from `shelf()`, counts orders out = R.done), "One more order..." from Abba at 7, gold flag + burst + "The shul has its Shabbos rolls! Yasher koach!" at 8 (Abba lines only at 760 px and up; the tower is hidden on phones); (b) the waiting customers on a miss stand by the door (bk-wait at left 66-70%), never on Tzvi's apron. Checks: `BK_LV=B1,B3D` FAILS 0, looked at 1366 miss and order 7.
+- Not done from the nice-to-haves: hold the next question a beat after "right" (the waits are 1150/900/2100 ms already), 390 Ticket Rush rail spacing (one ticket at a time at the start).

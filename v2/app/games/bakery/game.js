@@ -126,7 +126,13 @@
   function hud() { var h = $('#hud'); if (h) { h.innerHTML = S.hud(); S.wire(); } if (K) K.music.level(S.streak); }
   function say(line, mood) { var b = $('#bub'), f = $('#tz'); if (!b) return; b.textContent = line; b.classList.remove('on'); void b.offsetWidth; b.classList.add('on');
     if (f) { f.className = 'bk-tz ' + (mood || ''); void f.offsetWidth; f.classList.add('go'); } }
-  function shelf() { var s = $('#shelf'); if (s) s.innerHTML = '<span>Sent</span>' + Array.apply(null, Array(R.done)).map(function (x, i) { return '<i class="bk-sent' + (R.gold.indexOf(i) >= 0 ? ' gold' : '') + '" style="background-image:url(' + (i % 2 ? PIC.bun : PIC.cake) + ')"></i>'; }).join('') +
+  /* the shul's mark (REV-G-BAKE rev1: something at stake he sees coming): a flag on the roll tower, RUN orders out = the shul's Shabbos rolls */
+  function goal() { var t = $('#tower'); if (!t || !R) return; var g = t.querySelector('.bk-tgoal'), n = Math.min(R.done, RUN);
+    if (!g) { g = document.createElement('b'); g.className = 'bk-tgoal'; t.appendChild(g); }
+    g.textContent = n >= RUN ? 'The shul: done!' : 'The shul: ' + n + ' of ' + RUN; g.classList.toggle('got', n >= RUN);
+    if (n === RUN - 1 && !R.goal1) { R.goal1 = 1; setTimeout(function () { if (R && innerWidth >= 760) abba(1, 'One more order and the shul has its Shabbos rolls!', 2200); }, 900); }
+    if (n >= RUN && !R.goal2) { R.goal2 = 1; snd('game-sfx-sparkle', 0.6); burst(g, 40, true); if (innerWidth >= 760) abba(4, 'The shul has its Shabbos rolls! Yasher koach!', 2400); } }
+  function shelf() { goal(); var s = $('#shelf'); if (s) s.innerHTML = '<span>Sent</span>' + Array.apply(null, Array(R.done)).map(function (x, i) { return '<i class="bk-sent' + (R.gold.indexOf(i) >= 0 ? ' gold' : '') + '" style="background-image:url(' + (i % 2 ? PIC.bun : PIC.cake) + ')"></i>'; }).join('') +
     (R.crumbs ? '<span class="bk-cr">Crumbs: ' + R.crumbs + '</span>' : ''); }
 
   function next(again) {
@@ -167,12 +173,14 @@
     a.classList.remove('on'); void a.offsetWidth; a.classList.add('on'); clearTimeout(abbaT); abbaT = setTimeout(function () { a.classList.remove('on'); }, ms || 2300); }
   /* the Shabbos roll tower: every order out adds a roll; the taller it gets, the more it sways. A miss makes it wobble, never fall. */
   function tower(add, gold) { var t = $('#tower'); if (!t) return;
-    if (add) { var i = t.children.length, row = 0, k = i; while (k >= 4 - row && row < 3) { k -= 4 - row; row++; }
+    var rolls = t.querySelectorAll('.bk-troll').length;
+    if (add) { var i = rolls, row = 0, k = i; while (k >= 4 - row && row < 3) { k -= 4 - row; row++; }
       var r = document.createElement('i'); r.className = 'bk-troll' + (gold ? ' gold' : ''); r.style.backgroundImage = 'url(' + PIC.roll + ')';
       if (row > 2) { k = 0; row = 3 + (i - 9); }   /* past 9: one more roll on top each time (the tower gets tall and sways) */
-      r.style.left = (row > 2 ? 37.5 : k * 25 + row * 12.5) + '%'; r.style.bottom = (row * 21) + '%'; t.appendChild(r); }
-    t.style.setProperty('--sway', Math.min(6, t.children.length * 0.6) + 'deg'); }
-  function wobble() { var t = $('#tower'); if (!t || !t.children.length) return; t.classList.remove('bk-wob'); void t.offsetWidth; t.classList.add('bk-wob'); }
+      r.style.left = (row > 2 ? 37.5 : k * 25 + row * 12.5) + '%'; r.style.bottom = (row * 21) + '%'; t.appendChild(r); rolls++; }
+    t.style.setProperty('--sway', Math.min(6, rolls * 0.6) + 'deg');
+  }
+  function wobble() { var t = $('#tower'); if (!t || !t.querySelector('.bk-troll')) return; t.classList.remove('bk-wob'); void t.offsetWidth; t.classList.add('bk-wob'); }
   /* sprinkles: one pooled, capped layer of small coloured sparks (at most 48 at a time; 10 in Calm) */
   var FX = { pool: null };
   function burst(el, n, big) { var f = $('#fx'); if (!f) return; n = Math.min(n, calm() ? 10 : 48);
