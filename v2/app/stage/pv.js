@@ -362,6 +362,30 @@
       if (d) el.style.marginLeft = (d * 2) + 'px'; };   /* translate(-50%) halves a margin-left shift, so move by 2d */
     fit(); if (window.ResizeObserver) { var ro = new ResizeObserver(fit); [].forEach.call(el.querySelectorAll('.spbox'), function (b) { ro.observe(b); }); }
   };
+  /* "Watch me" with the lesson's own model, on the scene (L23-G3 2026-12-22, TEACH-PRACTICE-DEEPEN 1b; review l23g3-s1-fresh3: the teach
+     screens were word lists beside a still drawing). It draws the item as a question would (its board on the picture), then plays
+     `moves` by itself, one short line each: { line, sel (a button of the model to press), times (press it n times), mark (a button to
+     light up, never pressed: the answer he will tap), wait (ms) }. Nothing he taps counts and nothing is paid; it never presses a button
+     that checks. It ends 'Your turn! I will help' (or it.end) and goes to done (default PV.go). */
+  PV.playDemo = function (sc, title, it, moves, done) {
+    var d = {}; for (var k0 in it) d[k0] = it[k0]; d.say = title; d.hint = null; d.pay = ''; d.onRight = null; PV.nextHint = null;
+    PV.ask(sc, d, 'learn', function () {});
+    document.body.classList.add('pv-demoing');
+    var cmd = document.querySelector('.st-cmd');
+    if (cmd) { cmd.insertAdjacentHTML('beforebegin', '<p class="demo-mine">My turn. Just watch.</p>'); cmd.insertAdjacentHTML('afterend', '<ol class="demo" id="dmo"></ol>'); }
+    var nav = $('#nav'); if (nav) nav.innerHTML = '';
+    var k = 0, press = function (sel) { var el = sel && document.querySelector(sel); if (el) el.click(); };
+    var step = function () {
+      if (k >= moves.length) { var rl0 = $('#rl'); if (rl0) rl0.innerHTML = ''; document.body.classList.remove('pv-demoing'); [].forEach.call(document.querySelectorAll('.pv-task button,#pvspots button'), function (b) { if (!b.closest('#nav')) b.disabled = true; });
+        PV.next(it.end || 'Your turn! I will help', function () { document.body.classList.remove('pv-demoing'); (done || PV.go)(); }); return; }
+      var m = moves[k++], n = m.times || (m.sel ? 1 : 0), dmo = $('#dmo');
+      if (dmo && m.line) { dmo.insertAdjacentHTML('beforeend', '<li>' + m.line + '</li>'); STAGE.speak(m.line.replace(/<[^>]+>/g, '')); }
+      if (m.mark) { var mk = document.querySelector(m.mark); if (mk) mk.classList.add('demo-mark'); }
+      var one = function () { if (n-- > 0) { press(m.sel); setTimeout(one, 450); } else setTimeout(step, m.wait || 1400); };
+      setTimeout(one, 500);
+    };
+    setTimeout(step, 700);
+  };
   PV.sceneDemo = function (sc, title, it, steps, done) {
     PV.show(sc, '<p class="demo-mine">My turn. Just watch.</p>' + STAGE.say(title) + '<ol class="demo" id="dmo"></ol>');
     var st = { n: it.a, gone: {}, tap: '' }, k = 0; PV.scenePieces(it, st);

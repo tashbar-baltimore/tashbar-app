@@ -653,3 +653,10 @@ button.pv-cpc:hover,button.pv-cpc:focus{background:rgba(255,231,168,.35)}
 .hsq button{font-family:inherit;padding:0;margin:0;cursor:pointer}.hsc{width:26px;height:26px;border:1px solid #3a2510;background:#fffdf5}.hsc.on{background:#f2a33a}
 .hsr{width:26px;height:24px;margin:1px 4px 1px 0!important;border:2px solid #2c6aad;border-radius:6px;background:#e8f0fa;color:#2c6aad;font-size:13px;font-weight:900;line-height:1}.hsr.on{background:#2c6aad;color:#fff}
 @media (max-width:400px){.hsq{grid-template-columns:28px repeat(10,23px)}.hsc{width:23px;height:23px}.hsr{height:21px;width:24px}}
+
+/* PV.playDemo (L23-G3): Watch me plays the model by itself; his taps do nothing until 'Your turn' */
+.pv-demoing .pv-task button:not(#nav button),.pv-demoing #pvspots button{pointer-events:none}
+.pv-demoing #dlk,.pv-demoing #trk,.pv-demoing #hsk,.pv-demoing #fak,.pv-demoing #shk,.pv-demoing #mkc,.pv-demoing #dck,.pv-demoing #actok{visibility:hidden}
+.demo-mark b,.demo-mark.facard,button.demo-mark{box-shadow:0 0 0 5px #2c6aad,0 0 0 11px #cfe0f6!important;border-radius:12px;animation:demoPulse 1s ease-in-out infinite alternate}
+@keyframes demoPulse{from{transform:scale(1)}to{transform:scale(1.06)}}
+.pv-demoing #rl,.pv-demoing .runline{visibility:hidden}
