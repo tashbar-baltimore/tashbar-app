@@ -54,7 +54,7 @@
   BOX.cart = BOX.walk[0]; BOX.cheer = BOX.walk[0]; BOX.oops = BOX.walk[0];
   /* THE OTHER RACERS: three karts race him down the mountain. Their speed follows how he races (a little faster after he wins,
      a little slower after he comes last), so every race is close; only right answers make his kart fast. */
-  var RIVALS = [{ name: 'Max', pic: 'game-race-kart-green', sz: KS.green, pace: 0.92, lane: 0, ph: 0, grid: 0.55 }, { name: 'Eli', pic: 'game-race-kart-yellow', sz: KS.yellow, pace: 1.0, lane: 2, ph: 2, grid: -0.5 },
+  var RIVALS = [{ name: 'Max', pic: 'game-race-kart-green', sz: KS.green, pace: 0.92, lane: 0, ph: 0, grid: 0.55 }, { name: 'Eli', pic: 'game-race-kart-yellow', sz: KS.yellow, pace: 1.0, lane: 2, ph: 2, grid: 0.75 },
     { name: 'Sam', pic: 'game-race-kart-blue', sz: KS.blue, pace: 1.1, lane: 1, ph: 4, grid: 0.95 }];
   var PLACE = ['', '1st', '2nd', '3rd', '4th'];
   /* THE RIVALS TALK (MONDAY section 2, humor): short, warm, never about his mistakes. When he passes one, that rival says something
@@ -169,7 +169,7 @@
     var pl = 1 + RIVALS.filter(function (r) { return r.pos > me; }).length;
     if (G.mode === 'play' && pl !== G.place && G.clock > 1.5) {
       var who = null; RIVALS.forEach(function (r) { var was = r.was == null ? r.pos > me : r.was; if (was !== (r.pos > me)) who = r; });
-      if (who && performance.now() - G.placeT > 1300 && performance.now() - (G.missT || 0) > 2300) { G.placeT = performance.now();
+      if (who && performance.now() - G.placeT > (who === G.lastWho ? 5000 : 1300) && performance.now() - (G.missT || 0) > 2300) { G.placeT = performance.now(); G.lastWho = who;   /* the same rival does not call out back and forth (review 1) */
         if (pl < G.place) { banner('<b>You passed ' + who.name + '!</b>'); K.sound('sfx-whoosh-2', 0.4); quip(who, 'passed'); }
         else { banner(who.name + ' passed you!'); quip(who, 'pass'); } }
       G.place = pl; var pe = ui.querySelector('.fc-place'); if (pe) { pe.textContent = PLACE[pl]; pe.className = 'fc-place p' + pl; void pe.offsetWidth; pe.classList.add('pop'); }
