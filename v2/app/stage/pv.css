@@ -620,3 +620,12 @@ button.pv-cpc:hover,button.pv-cpc:focus{background:rgba(255,231,168,.35)}
 .pv-len rect{fill:#fff;stroke:#5a3a1a;stroke-width:4}.pv-len text{fill:#2a1a08}.pv-len.on rect{fill:#ffe08a;stroke:#e0452b;stroke-width:6}
 .pv-turn{animation:pvturn 1.2s ease both}@keyframes pvturn{from{opacity:0}to{opacity:1}}
 .pv-col{position:absolute;background:transparent;border:3px dashed transparent;border-radius:12px;cursor:pointer;pointer-events:auto;padding:0}.pv-col:hover{border-color:#e0a54b}.pv-col.on{border-color:#e0452b;background:rgba(255,224,138,.45)}.pv-col.dim{cursor:default}
+/* A NOTE ON THE SCENE (GR-FIX 2026-12-22, grammar): a pinned paper (art/pics/case-note-paper.webp) in the story picture; every sentence he gets right is written on it, the newest last */
+.pv-note{position:absolute;right:2%;bottom:2%;width:33%;aspect-ratio:512/640;container-type:inline-size;filter:drop-shadow(0 4px 6px rgba(0,0,0,.3))}
+.pv-note>img{position:absolute;inset:0;width:100%;height:100%}
+.pv-note ol{position:absolute;left:11%;right:9%;top:14%;bottom:6%;margin:0;padding:0;list-style:none;display:flex;flex-direction:column;justify-content:flex-start;gap:3cqw;overflow:hidden}
+.pv-note li{font:700 7.4cqw/1.22 'Andika','Comic Sans MS',system-ui,sans-serif;color:#3b2a14;border-bottom:.5cqw dashed rgba(90,60,20,.25);padding-bottom:1.5cqw}
+.pv-note li b{color:#1d5fa8}.pv-note li s{color:#b23a2a}
+.pv-note li.new{animation:pvnote .8s ease-out}
+@keyframes pvnote{from{background:#ffe27a;transform:scale(1.08)}to{background:transparent;transform:none}}
+@media (max-width:999px),(orientation:portrait){.pv-note{width:40%}.pv-note li{font-size:8.2cqw}}

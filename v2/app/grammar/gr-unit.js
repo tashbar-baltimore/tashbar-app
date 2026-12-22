@@ -59,12 +59,14 @@
       '.gslot.in{border-bottom:4px solid #2e8b57;color:#1f6f43;transform:scale(1.08)}.gslot.out{border-bottom-color:#c0392b;color:#c0392b}.grgt{justify-content:center;margin-top:14px}.grgt .wbt{font-size:26px;padding:12px 22px}' +
       '@media (max-width:600px){.spsent.grgap{font-size:24px}.grgt .wbt{font-size:22px;padding:10px 16px}}';
     (document.head || document.documentElement).appendChild(css); }
-  var copy = function (it) { var o = JSON.parse(JSON.stringify(it)); delete o.tiles; delete o.want; return gapify(o); };
+  var copy = function (it) { var o = JSON.parse(JSON.stringify(it)); delete o.tiles; delete o.want;
+    if (o.kind === 'pick' && !o.keep && Array.isArray(o.opts) && o.opts.length >= 3 && typeof o.right === 'number') { var r = o.opts[o.right], sh = PV.shuf(o.opts.slice()); o.right = sh.indexOf(r); o.opts = sh; o._sh = true; }   /* MISTAKES 3c: a 3-choice pick never keeps its right answer in one place */
+    return gapify(o); };
   /* draw from a pool without repeats until it runs out */
   var bag = function (pool) { var left = []; return function () { if (!left.length) left = PV.shuf(pool.map(function (_, i) { return i; })); return copy(pool[left.pop()]); }; };
 
   window.GRU = function (C) {
-    GAP = !!(C.gap || C.scene);
+    GAP = C.gap !== false && C.scene !== false;   /* GR-FIX 2026-12-22: on in every lesson now that every lesson has its scene; gap: false keeps the picks */
     /* C.alt = { 'Eli and Shmuli sold plums.': ['Shmuli and Eli sold plums.'] }: other right orders for a built sentence */
     (function walk(o) { if (!o || typeof o !== 'object') return; if (o.kind === 'wbuild' && C.alt && C.alt[o.n]) o.alt = (o.alt || []).concat(C.alt[o.n]); if (o.kind === 'wbuild' && C.alt2 && C.alt2[o.n]) o.alt = (o.alt || []).concat(C.alt2[o.n]);   /* alt2: other right orders found by CHECK2 (docs/v2-all/program/tworight.js) */ for (var k in o) if (k !== 'alt') walk(o[k]); })(C);
     var S = [], H = function (t) { return '<p style="margin:0 0 4px;font-weight:800;color:' + (t[1] || '#2c6aad') + '">' + t[0] + '</p>'; };
@@ -120,17 +122,33 @@
       PV.next('Start', function () { PV.check(sc, checkSet, function (st) { stars = st; PV.go(); }); });
     } });
     S.push({ id: 'done', sec: 'done', label: 'Done', run: function (sc) {
-      PV.show(sc, STAGE.say(C.done.say) + '<div class="donepic"><img src="' + C.done.pic + '" alt="' + C.done.alt + '"><div>' + STAGE.finish(stars) + '</div></div>' +
+      PV.show(sc, STAGE.say(C.done.say) + '<div class="donepic">' + (SC && SC.draw && NOTE.length ? '<div class="pv-scene solo donesc"><img class="pv-scene-bg" src="' + SC.pic + '" alt="' + SC.alt + '"><div class="pv-grow">' + SC.draw(false) + '</div></div>' : '<img src="' + C.done.pic + '" alt="' + C.done.alt + '">') + '<div>' + STAGE.finish(stars) + '</div></div>' +
         (PV.log.product.length ? '<p style="font-size:20px;text-align:center;margin:0 0 8px"><b>' + C.done.made + '</b></p><div class="product">' +
         PV.log.product.map(function (o) { return '<div class="slip">' + (o.from ? '<s>' + o.from + '</s>' : '') + '<b>' + o.to + '</b></div>'; }).join('') + '</div>' : '') +
         '<div class="home">🏠 <b>At home:</b> ' + C.done.home + '</div>');
       window.__pv.done = true;
     } });
+    /* THE SCENE (GR-FIX 2026-12-22, check S1, LESSON-STAGE.md section 0), in every lesson: the lesson's story picture stays on every screen, and in it
+       the note he is writing (a pinned paper, art/pics/case-note-paper.webp). Every sentence he builds, fixes, fills or picks right is written on
+       the note, the newest last: the note filling up with his sentences is what grows (scene.work). A unit's own C.scene = { pic, alt } picks
+       another picture; with C.scene.grows its pieces grow instead (GR-BUILD's notes along the top); C.scene = false turns the scene off. */
+    var NOTE = [], esc = function (t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;'); };
+    var lineOf = function (it) { if (!it) return '';
+      if (it.kind === 'wbuild') return esc(it.n);
+      if (it.kind === 'spell' && it.sent) return esc(it.sent).replace('___', '<b>' + esc(it.n) + '</b>');
+      if (it.kind === 'findall' && it.inline && it.cards) { var cap = /capital/i.test(it.say);   /* "Tap the words that need a capital": the note gets them with their capitals */
+        return it.cards.map(function (w, i) { var on = it.find.indexOf(w) >= 0, t = esc(on && cap ? w.charAt(0).toUpperCase() + w.slice(1) : w); return (on ? (it.mark === 'fix' && !cap ? '<s>' + t + '</s>' : '<b>' + t + '</b>') : t) + esc(it.tail[i] || ' '); }).join('').trim(); }
+      if (it.gap && it.show) { var gs = strip(it.show.split('___').join('\u0001')).trim(); if (gs.split(/\s+/).length >= 3) return esc(gs).replace('\u0001', '<b>' + esc(strip(it.opts[it.right])) + '</b>'); }   /* the word he put in the gap */
+      if (it.kind === 'pick' && it.opts) { var r = strip(it.opts[it.right] || '').trim(); if (/[.?!]["\u201d]?$/.test(r) && r.split(/\s+/).length >= 3) return esc(r); }   /* he picked the right sentence: it goes on the note */
+      return ''; };
+    var own = C.scene && typeof C.scene === 'object' ? C.scene : {};
+    var sp = C.big || C.hook, SC = C.scene === false ? null : { pic: own.pic || sp.pic, alt: own.pic ? (own.alt || '') : (sp.alt || ''),   /* a short lesson (C.short) may have no big moment: the hook's picture (GR-BUILD) */
+      off: own.off || /^(hook|done)$/ };
+    if (SC && own.grows) SC.grows = own.grows;
+    else if (SC) { SC.work = true; SC.draw = function (grew) { var l = grew ? lineOf(window.__ai) : ''; if (l && NOTE[NOTE.length - 1] !== l) NOTE.push(l);
+        return '<div class="pv-note"><img src="/pics/case-note-paper.webp" alt=""><ol>' + NOTE.slice(-4).map(function (t, i, a) { return '<li' + (grew && l && i === a.length - 1 ? ' class="new"' : '') + '>' + t + '</li>'; }).join('') + '</ol></div>'; }; }
     window.addEventListener('DOMContentLoaded', function () { PV.run({ id: C.id, shufPicks: C.shufPicks !== false, /* MONDAY 2026-12-22: every grammar lesson shuffles its choices (MISTAKES 3c in 40 lessons); a unit sets shufPicks: false to keep an order */ skill: C.skill, builds: C.builds, game: C.game, grower: C.grower || { label: 'Sentence wall', slots: 40 }, photos: C.photos || [], guide: C.guide, screens: S,
-      /* THE SCENE (GR-BUILD 2026-12-22, LESSON-STAGE.md section 0, check S1), opt-in: C.scene = { pic, alt, grows } or true (the story picture of the
-         big moment, and a pinned note for each first-try right answer along its top: the notes he has fixed). C.look = { why } where a scene does not fit. */
-      scene: C.scene || undefined, look: C.look }); });
-    if (C.scene) { var s0 = C.scene === true ? (C.scene = {}) : C.scene; if (!s0.pic) { var sp = C.big || C.hook; s0.pic = sp.pic; s0.alt = sp.alt; }
-      if (!s0.grows) s0.grows = { pieces: ['/pics/game-e4-note.webp'], size: 8, n: 10, path: [[6, 9], [94, 9], 2] }; if (!s0.off) s0.off = /^done$/; }
+      /* the scene (above: every lesson, GR-FIX; GR-BUILD made it first, opt-in, on g5-15); C.look = { why } where a scene does not fit */
+      scene: SC || undefined, look: C.look }); });
   };
 })();
