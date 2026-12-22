@@ -841,10 +841,10 @@
   "due": "2026-12-25"
  },
  {
-  "id": "GR2-FIX-GR2-FIX",
+  "id": "GR2-VERIFY-GR2-FIX",
   "sn": "Grammar, capitals and punctuation",
   "g": "2",
-  "m": "FIX",
+  "m": "VERIFY (look)",
   "n": 33,
   "ids": [
    "grammar/g2-1",
@@ -883,13 +883,13 @@
   ],
   "owner": "GR2-FIX",
   "rev": "GR-BUILD",
-  "due": "2026-12-25"
+  "due": "2026-12-27"
  },
  {
-  "id": "GR3-FIX-GR3-FIX",
+  "id": "GR3-VERIFY-GR3-FIX",
   "sn": "Grammar, capitals and punctuation",
   "g": "3",
-  "m": "FIX",
+  "m": "VERIFY (checks)",
   "n": 10,
   "ids": [
    "grammar/g3-5",
@@ -905,7 +905,7 @@
   ],
   "owner": "GR3-FIX",
   "rev": "GR6-FIX",
-  "due": "2026-12-25"
+  "due": "2026-12-26"
  },
  {
   "id": "GR3-VERIFY-GR3-FIX",
@@ -1138,17 +1138,17 @@
   "due": "2026-12-27"
  },
  {
-  "id": "GR6-FIX",
+  "id": "GR6-VERIFY",
   "sn": "Grammar, capitals and punctuation",
   "g": "6",
-  "m": "FIX",
+  "m": "VERIFY (checks)",
   "n": 1,
   "ids": [
    "grammar/g6-38"
   ],
   "owner": "GR-FIX session_019CjfB6LkQVzEZfxBe8PKG8",
   "rev": "GR-BUILD (fresh reviewer agent)",
-  "due": "2026-12-25"
+  "due": "2026-12-26"
  },
  {
   "id": "GR6-VERIFY",
