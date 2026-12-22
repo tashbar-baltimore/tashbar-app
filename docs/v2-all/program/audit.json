@@ -4681,7 +4681,9 @@
  },
  "g5-math/mul6": {
   "exceptions": [],
-  "fails": [],
+  "fails": [
+   "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/l68-rest-g5-4.json: lowest score 1"
+  ],
   "meets": [
    "a hook",
    "review of an earlier lesson",
@@ -4695,11 +4697,10 @@
    "walk away with",
    "something that grows",
    "pictures only from the art library",
-   "a picture on every screen",
-   "independent review, no score below 3"
+   "a picture on every screen"
   ],
-  "ok": true,
-  "src": "0cfccb2d81"
+  "ok": false,
+  "src": "1660d27f6c"
  },
  "g5-math/ord6": {
   "exceptions": [],
