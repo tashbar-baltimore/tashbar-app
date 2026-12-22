@@ -80,7 +80,7 @@ GRU({
       T('We went into a cold room. The archivist took out a wet old book. We looked at every page. Yehuda thought about the star.', ['went', 'took', 'looked', 'thought'], 'Tap the 4 action verbs.', 'Actions: <b>went, took, looked, thought</b>. <b>Thought</b> happens inside.', { pay: 'All four!' }),
       B('We hurried into a cold room.', 'Make it stronger. Change went.', '<b>Hurried</b> shows how they went.', ['went', 'slept'], { from: 'We went into a cold room.', to: 'We hurried into a cold room.' }),
       B('The archivist lifted out a wet old book.', 'Make it stronger. Change took.', '<b>Lifted</b> shows he took it with care.', ['took', 'kicked'], { from: 'The archivist took out a wet old book.', to: 'The archivist lifted out a wet old book.' }),
-      B('We studied every page.', 'Make it stronger. Change looked at.', '<b>Studied</b> shows they looked with care.', ['looked', 'at'], { from: 'We looked at every page.', to: 'We studied every page.' }),
+      B('We studied every page.', 'Make it stronger. Use one word for looked at.', '<b>Studied</b> shows they looked with care.', ['looked', 'at'], { from: 'We looked at every page.', to: 'We studied every page.' }),
       B('Yehuda wondered about the star.', 'Add a line with an inside action.', 'An inside action: <b>wondered</b> or <b>thought</b>.', ['thought', 'jumped'], { to: '*', show: S('(An inside action) Yehuda ___ about the star.') })
     ] },
   oops: { who: 'Dovid', say: 'Dovid wrote this. What went wrong?', wrote: 'Dovid wrote: <b>In "Yehuda held the photo," the verb is photo.</b>',
