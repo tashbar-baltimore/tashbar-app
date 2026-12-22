@@ -278,6 +278,16 @@
       ['pick', 'The note was tied with a ___ of string.', 'Which word fits?', ['knot', 'not', 'note'], 'A tie in a string: <b>knot</b>.'],
       ['pick', '', 'How do you solve a halacha mystery?', ['List clues, find the halacha, rule out.', 'Pick whoever came last.', 'Ask who owns the room.'], '<b>List the clues, find the halacha, rule out.</b>']
     ] },
+    { id: 'R5-3', skill: 'RDG.L05.03', lesson: 'reading/r5-3', name: 'Cause and effect', items: [
+      ['word', 'Because his steps were buried, Reb Mendel could not get out.', 'Tap the clue word.', ['Because'], '<b>Because</b> links the cause to the effect.'],
+      ['line', 'A big snow fell. Reb Mendel could not get out. His steps were buried.', 'Why could he not get out? Tap the cause.', 'His steps were buried.', 'The cause: <b>his steps were buried</b>.'],
+      ['pick', 'The steps were clear, so Reb Mendel walked to shul.', 'What is the effect?', ['He walked to shul.', 'The steps were clear.', 'It snowed all night.'], 'What happened: <b>he walked to shul</b>.'],
+      ['pick', 'Reb Mendel came, so there were ten men, so Yossi said Kaddish.', 'What caused the minyan?', ['Reb Mendel came.', 'Yossi said Kaddish.', 'The sun went down.'], 'Follow it back: <b>Reb Mendel came</b>.'],
+      ['word', 'The milk was left out, so it went sour.', 'Tap the word that tells the effect.', ['sour'], 'The effect: it went <b>sour</b>.'],
+      ['line', 'Dovi studied each night. He knew every answer. He smiled at the test.', 'Tap the cause of knowing every answer.', 'Dovi studied each night.', 'The cause: <b>he studied each night</b>.'],
+      ['pick', '', 'Which is a clue word for a cause?', ['since', 'never', 'under'], '<b>Since</b> tells a cause, like because.'],
+      ['pick', '', 'How do you answer why, across a story?', ['Follow the chain of causes back.', 'Read only the title.', 'Count the people.'], '<b>Follow the chain of causes back.</b>']
+    ] },
     { id: 'R6-1', skill: 'RDG.L06.01', lesson: 'reading/r6-1', name: 'Clues to a new word', items: [
       ['word', 'Tzvi Hirsch kneaded the dough. He pressed it and folded it until it was smooth and soft.', 'Kneaded means pressed and folded. Tap a clue word.', ['pressed', 'folded'], 'He <b>pressed</b> and <b>folded</b> it: that is kneading.'],
       ['pick', 'Preheat the oven before you put in the challah.', 'What does preheat mean?', ['to heat it before', 'to heat it again and again', 'to not heat it'], 'Pre means before: <b>heat it before</b>.'],
