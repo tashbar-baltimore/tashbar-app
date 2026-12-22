@@ -176,7 +176,8 @@ function start(id, boss) {
    /pics/game-harbour-men-group.webp (the men by the Herald) /pics/game-harbour-docker.webp (a porter at Town Hall). Each line only teases its chapter's clue. */
 const WITNESS = { c1: ['baker', 'The baker', 'I saw something at dawn. Keep reading!'], c2: ['clerk', 'The clerk', 'A letter came this morning. Keep reading!'],
   c3: ['/pics/game-harbour-men-group.webp', 'The men by the Herald', 'We saw someone near that cart! Keep reading!', 1100 / 803, 1.9],
-  c4: ['/pics/game-harbour-docker.webp', 'The porter', 'Something went in the back door! Keep reading!', 510 / 984, 2.1] };
+  c4: ['/pics/game-harbour-docker.webp', 'The porter', 'Something went in the back door! Keep reading!', 510 / 984, 2.1],
+  c5: ['/pics/game-e5-workers.webp', 'The workers', 'We saw a man with a big key! Keep reading!', 1100 / 1194, 2.1] };
 const NOTE = 4, TZVI = ['A note for the case! Five notes finish this street.', 'Two notes. Someone moved that box.', 'Three notes. The clue is close.', 'Four notes! One more case note finishes the street.'];
 /* G-CASE humor (MONDAY 2026-12-22): Reb Tzvi chases his runaway note with the boys; warm and a little silly, never about a wrong answer */
 const CHASE = { start: ['Whoosh! The wind took my note! After it!', 'My note is flying away! Read fast and run!', 'Oh no, my note! Quick, boys, after it!'],
