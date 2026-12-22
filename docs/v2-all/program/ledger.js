@@ -69,11 +69,18 @@ function deps(L) {
   for (const m of html.matchAll(/(?:src|href)="([^"#?:]+\.(?:js|css))"/g)) out.push(path.posix.normalize(m[1].startsWith('/') ? 'v2/app' + m[1] : dir + '/' + m[1]));
   return out;
 }
+const halfCache = {};
+function halfAt(c) {
+  if (!(c in halfCache)) { try { const w = {}; new Function('window', 'location', 'document', execSync('git show ' + c + ':v2/app/games/half.js', { cwd: R, maxBuffer: 1 << 26 }).toString())(w, {}, {}); halfCache[c] = w.HALF.map; } catch (e) { halfCache[c] = {}; } }
+  return halfCache[c];
+}
 function passState(L, pl) {
   if (!pl || !pl.both) return null;
   const ch = changed(pl.commit);
   if (!ch) return { ok: false, why: 'pass commit ' + pl.commit + ' not found' };
-  const hit = deps(L).filter(d => ch.has(d));
+  const key = L.replace(/^\//, '').replace(/\.html$/, '');
+  /* half.js is the one shared lesson -> game list that every seat edits: it changes this lesson only if this lesson's own line changed */
+  const hit = deps(L).filter(d => ch.has(d) && !(d === 'v2/app/games/half.js' && JSON.stringify(halfAt(pl.commit)[key] || null) === JSON.stringify(HALF[key] || null)));
   return hit.length ? { ok: false, why: hit.slice(0, 2).join(', ') + (hit.length > 2 ? ' +' + (hit.length - 2) : '') + ' changed since ' + pl.commit } : { ok: true };
 }
 const CORE = ['Math', 'Word Study and Spelling', 'Grammar, capitals and punctuation', 'Reading comprehension'];
