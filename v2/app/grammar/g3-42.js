@@ -80,7 +80,7 @@ GRU({
       P(USE, S('The note says: <b>The net does not leak.</b>'), ['The net doesn\'t leak.', 'The net don\'t leak.', 'The net does\'nt leak.'], 0, 'One net, does not: <b>doesn\'t</b>.', { to: '4. The net doesn\'t leak.' }),
       T('Shmuli didn\'t lose his badge!', ['didn\'t'], TC, '<b>Didn\'t</b> is did and not.')
     ] },
-  oops: { who: 'Eli', say: 'Eli wrote about Dov. What went wrong?', wrote: 'Eli wrote <b>Dov doesnt give up.</b>',
+  oops: { who: 'Eli', say: 'Eli wrote about Dov. What went wrong?', wrote: '<b>Dov doesnt give up.</b>',
     opts: ['It needs an apostrophe: doesn\'t.', 'It needs don\'t.', 'Give needs an s.'], right: 0,
     why: 'The apostrophe goes where the o was: <b>Dov doesn\'t give up.</b>', pay: 'Doesn\'t!',
     fix: P('Fix it. Which one is right?', S('Dov doesnt give up.'), ['Dov doesn\'t give up.', 'Dov does\'nt give up.', 'Dov don\'t give up.'], 0, 'One boy, does not: <b>Dov doesn\'t give up.</b>') },

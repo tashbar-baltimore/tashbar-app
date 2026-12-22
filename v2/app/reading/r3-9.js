@@ -104,12 +104,10 @@ RDU({
   check: [
     P('What is the mystery?', CH[2], ['Where is Hop?', 'Who ate the rolls?', 'Where is the hat?'], 0, 'Shmuli asks: <b>Where is Hop?</b>'),
     P('Who looks in the box of rolls?', CH[4], ['Dov', 'Abba', 'Shmuli'], 0, 'It says: <b>Dov</b> looks in a box of rolls.'),
-    P(WF, '<b>Please ___ your name.</b>', ['write', 'right', 'wrote'], 0, 'With a pen: <b>write</b>.'),
     W(RT, 'The cookie jar is empty. Dov has crumbs on his shirt. Who ate the cookies?', ['Dovid', 'Dov. The crumbs are a clue.'], ['Binyamin', 'The cat. Cats like cookies.'], 0, 'Crumbs on his shirt: <b>Dov</b>.', { c: ['Chaim', 'Abba. He is big.'] }),
     P('What is a big clue?', '', ['a strange thing, like a hat that jumps', 'a long name', 'a red pen'], 0, 'A strange thing is a big clue: <b>a hat that jumps</b>.'),
     T('Hop hops off, to the bench.', ['bench'], 'Tap the clue: where does Hop go?', 'He goes to the <b>bench</b>, where the hat is.'),
     P('Why does Hop go in the hat?', CH[0], ['He likes warm, dark spots.', 'He wants a warm roll to eat.', 'He is wet.'], 0, 'It says: Hop likes to nap in <b>warm, dark spots</b>.'),
-    P(WF, '<b>Turn ___ at the shop.</b>', ['right', 'write', 'bright'], 0, 'Not left: <b>right</b>.'),
     P('Where was Dov?', 'Dov has sand in his shoes and a pail.', ['at the beach', 'in shul', 'in bed with a cold'], 0, 'Sand and a pail: <b>at the beach</b>.'),
     T('I right a list.', ['right'], 'Tap the wrong word.', 'With a pen: it should be <b>write</b>. I write a list.'),
     P('What does Abba say to Shmuli?', CH[7], ['You are right!', 'Go to bed.', 'Eat a roll with jam.'], 0, 'Abba says: <b>You are right!</b>'),

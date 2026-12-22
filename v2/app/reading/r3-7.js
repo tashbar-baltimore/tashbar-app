@@ -104,14 +104,12 @@ RDU({
     T('Then three boys run by with a ball.', ['Then'], 'Tap the order word.', '<b>Then</b> tells when.'),
     P('What happens after Abba and Zeidy come?', CH[4] + ' ' + CH[5], ['The three boys turn back.', 'The boys carry the stand.', 'Hop rides in a box.'], 0, 'They <b>hear Zeidy and turn back</b>.'),
     W(RT, 'They eat the plums. They pick the plums. They wash the plums. What comes first?', ['Avi', 'They pick them. You must get them first.'], ['Chaim', 'They eat them. That is the best part.'], 0, 'Pick, then wash, then eat: <b>they pick them</b> first.', { c: ['Tzvi Hirsch', 'They wash them. Wash before you eat.'] }),
-    P(SP, '', ['plums', 'plumz', 'plumms'], 0, '<b>plums</b>: an s at the end.'),
     P('Which word tells the last thing?', '', ['finally', 'next', 'then'], 0, '<b>Finally</b> means last.'),
     P('What do they put in the stand?', CH[1], ['plums and rolls', 'cake and milk', 'toys and balls'], 0, 'It says: <b>plums and rolls</b>.'),
     B('They carry the stand.', FS, '<b>Carry</b>: c, a, r, r, y.', ['kary'], { show: fixit('They kary the stand.') }),
     P('What comes last?', 'First, Chaim opens the door. Next, he goes out. Finally, he shuts it.', ['He shuts it.', 'He opens the door.', 'He goes out.'], 0, 'It says <b>Finally</b>: he shuts it.'),
     P('What happens in the middle of the story?', '', ['Boys run by, and Shmuli and Eli are sad.', 'They carry the stand out.', 'They all eat a plum.'], 0, 'In the middle: <b>no one buys, and they are sad</b>.'),
-    P('What must come first?', 'They read the book. They open the book.', ['They open the book.', 'They read the book.', 'They lose the book.'], 0, 'You open it before you read it: <b>They open the book.</b>'),
-    P(SP, '', ['next', 'nekst', 'nexd'], 0, '<b>next</b>: n, e, x, t.')
+    P('What must come first?', 'They read the book. They open the book.', ['They open the book.', 'They read the book.', 'They lose the book.'], 0, 'You open it before you read it: <b>They open the book.</b>')
   ],
   done: { say: 'I can tell the order of a story!', pic: '/pics/g1-snack-p8.webp', alt: 'Shmuli, Eli and the boys eat plums and rolls by the stand with Abba and Zeidy',
     made: 'The order card', home: 'Tell your family 3 things you did today: first, next, finally.' }

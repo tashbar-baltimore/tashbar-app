@@ -112,7 +112,6 @@ RDU({
     P('Shmuli is happy at the end. ' + RF, '', ['He sees a rainbow.', 'He is wet from the rain.', 'He has a stool.'], 0, '<b>He sees a rainbow.</b> That makes him happy.'),
     T('Eli folds his arms. He wants the sukkah.', ['folds', 'arms'], 'Why do you think Eli is upset? Tap 2 words.', 'He <b>folds</b> his <b>arms</b>.'),
     P('Is the rain a problem at lunch? ' + BA, '', ['Yes. They can not eat in the sukkah.', 'Yes. The soup is too hot to eat.', 'No. It is sunny.'], 0, 'Yes: <b>they can not eat in the sukkah</b> then.'),
-    P(WF, 'I ___ a coat in the rain.', ['wear', 'where', 'were'], 0, 'You put on a coat: <b>wear</b>.'),
     P('Does Zeidy like the sukkah? ' + BA, '', ['Yes. He eats soup there and laughs.', 'Yes. He is old and has a long white beard.', 'No. It rains on him.'], 0, 'Yes: <b>he eats soup there and laughs</b>.'),
     P('Shmuli works hard. ' + RF, '', ['He hangs the chain from a stool.', 'He has new glasses on his nose today.', 'He likes to play in the rain.'], 0, '<b>He hangs the chain from a stool.</b>'),
     P('Where does Hop sit?', CH[5], ['in a boot', 'in the sukkah', 'on the stool'], 0, 'It says: <b>in a boot</b> by the door.')

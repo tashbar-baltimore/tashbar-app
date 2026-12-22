@@ -112,7 +112,7 @@ RDU({
     P('How does Shmuli feel with the goat?', CH[5], ['glad', 'afraid', 'cross'], 0, 'He pets it, and Eli claps: <b>glad</b>.'),
     P(WC + ' Eli likes the goat?', '', ['Eli claps his hands.', 'Eli grabs Shmuli\'s arm.', 'They run down the path.'], 0, '<b>Eli claps his hands.</b>'),
     P('Where are they at the start?', 'They run down the dirt path. Hens peck. A big red barn is near.', ['on a farm', 'in a city', 'at the shul'], 0, 'A dirt path, hens, a barn: <b>a farm</b>.'),
-    P('How does Hop feel?', 'Hop hides in a basket. He shakes his ears.', ['afraid', 'glad', 'hungry'], 0, 'He hides and shakes: <b>afraid</b>.')
+    P('How does Hop feel?', 'Hop hides in a basket. He shakes and shakes.', ['afraid', 'glad', 'hungry'], 0, 'He hides and shakes: <b>afraid</b>.')
   ],
   done: { say: 'I can use clues to infer!', pic: '/pics/g1-barn-p8.webp', alt: 'Shmuli, Eli and Zeidy laugh together in the barn beside the mother goat and her little ones',
     made: 'The clue card', home: 'At home, find a clue. Tell what it shows.' }
