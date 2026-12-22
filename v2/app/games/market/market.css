@@ -339,3 +339,34 @@ button.mk-tk { cursor: pointer; border-radius: 6px; } button.mk-tk:hover { backg
 .mk-gcell.mk-glow { box-shadow: 0 0 10px 3px rgba(255,213,74,.9); }
 .mk-col.set .mk-marks { outline: 3px solid rgba(255,201,60,.6); border-radius: 6px; }
 .mk-bstack { height: 198px; } @media (max-width: 760px) { .mk-bstack { height: 158.4px; } }
+/* G-MKT STREET LIFE (street.js): the goat, the kitten, the ducks, the wobbling pile, the tumble and the sparks. All in the road strip
+   at the top, never over the question card; Calm turns the motion off. */
+.mk-critter { position: absolute; bottom: 8px; width: 58px; height: 58px; object-fit: contain; pointer-events: none; z-index: 1; filter: drop-shadow(0 3px 2px rgba(0,0,0,.4)); }   /* under the question card (z 2): the question always wins */
+.mk-goat { width: 66px; height: 66px; transform: scaleX(-1); }
+.mk-goat.in { animation: mk-goatin .6s ease-out, mk-chew 1.4s ease-in-out .6s infinite; }
+.mk-goat.butt { animation: mk-butt .45s ease; }
+.mk-goat.off { animation: mk-goatoff .8s ease-in forwards; }
+@keyframes mk-goatin { from { transform: scaleX(-1) translateX(-70px); opacity: 0; } to { transform: scaleX(-1); opacity: 1; } }
+@keyframes mk-chew { 0%, 100% { transform: scaleX(-1) rotate(0); } 50% { transform: scaleX(-1) rotate(-4deg) translateY(-2px); } }
+@keyframes mk-butt { 0%, 100% { transform: scaleX(-1); } 40% { transform: scaleX(-1) translateX(16px) rotate(8deg); } }
+@keyframes mk-goatoff { to { transform: scaleX(1) translate(90px, -6px); opacity: 0; } }
+.mk-wagon.mk-leap { animation: mk-leap .75s cubic-bezier(.3,.7,.4,1); }
+@keyframes mk-leap { 0% { transform: none; } 45% { transform: translate(40px, -28px) rotate(-10deg); } 80% { transform: translate(60px, 0) scaleY(.88); } 100% { transform: none; } }
+.mk-wagon.mk-brake { animation: mk-brake .8s ease; }
+@keyframes mk-brake { 0%, 100% { transform: none; } 25%, 60% { transform: rotate(-14deg) translateX(-6px); transform-origin: 20% 100%; } }
+.mk-wagon.mk-wobbly .mk-load { animation: mk-wob 1.1s ease-in-out infinite; transform-origin: 40% 100%; }
+@keyframes mk-wob { 0%, 100% { transform: rotate(calc(var(--wob, 2deg) * -1)); } 50% { transform: rotate(var(--wob, 2deg)); } }
+.mk-stow { position: absolute; left: 6px; bottom: 34px; width: 34px; height: 34px; z-index: 3; }
+.mk-stow.in { animation: mk-stowin .7s cubic-bezier(.3,.7,.4,1); }
+@keyframes mk-stowin { from { transform: translate(70px, -40px) rotate(20deg); opacity: 0; } 60% { transform: translate(0, -14px); opacity: 1; } to { transform: none; } }
+.mk-duck { width: 40px; height: 40px; }
+.mk-duck.small { width: 28px; height: 28px; }
+.mk-duck.cross { animation: mk-duck 1.4s linear forwards; }
+@keyframes mk-duck { 0% { transform: translateY(0); opacity: 0; } 15% { opacity: 1; } 30%, 50% { transform: translateY(-8px) rotate(-6deg); } 40%, 60% { transform: translateY(-14px) rotate(6deg); } 100% { transform: translateY(-40px) scale(.8); opacity: 0; } }   /* they cross away up the road, never down onto the card */
+.mk-pk.mk-tumble { animation: mk-tumble .95s cubic-bezier(.3,.1,.7,1) forwards; }
+@keyframes mk-tumble { 0% { transform: none; } 35% { transform: translate(-26px, -26px) rotate(-160deg); } 70% { transform: translate(-46px, 30px) rotate(-300deg); } 85% { transform: translate(-52px, 18px) rotate(-330deg); } 100% { transform: translate(-58px, 34px) rotate(-360deg); opacity: 0; } }
+.mk-spark { position: fixed; width: 7px; height: 7px; margin: -3px 0 0 -3px; border-radius: 50%; background: #ffe27a; box-shadow: 0 0 8px 2px rgba(255,200,60,.9); pointer-events: none; z-index: 45; animation: mk-spark .8s ease-out forwards; }
+@keyframes mk-spark { from { transform: none; opacity: 1; } to { transform: translate(var(--dx), var(--dy)) scale(.3); opacity: 0; } }
+@media (max-width: 760px) { .mk-critter { width: 42px; height: 42px; } .mk-goat { width: 48px; height: 48px; } .mk-duck { width: 30px; height: 30px; } .mk-duck.small { width: 22px; height: 22px; } .mk-stow { width: 26px; height: 26px; bottom: 26px; } }
+.gk-still .mk-critter, .gk-still .mk-wagon.mk-leap, .gk-still .mk-wagon.mk-brake, .gk-still .mk-load, .gk-still .mk-spark, .gk-still .mk-tumble { animation: none !important; }
+@media (prefers-reduced-motion: reduce) { .mk-critter, .mk-wagon.mk-leap, .mk-wagon.mk-brake, .mk-wagon.mk-wobbly .mk-load { animation: none !important; } }
