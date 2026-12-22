@@ -108,11 +108,11 @@ RDR(Object.assign({ code: 'RDG.RR0042.L07', game: { game: 'word-tower', skill: '
    "ask": {
     "q": "How does this author want you to see the blue crab?",
     "choices": [
-     "As a wonder hiding in plain sight",
+     "As an amazing animal most people do not really know",
      "As a famous mascot that makes Maryland proud",
      "As a food found on menus all over Maryland"
     ],
-    "answer": "As a wonder hiding in plain sight",
+    "answer": "As an amazing animal most people do not really know",
     "proof": [
      "Yet many people who see its picture every day know very little about the real animal and its remarkable life.",
      "The blue crab is a true swimmer."
@@ -248,11 +248,11 @@ RDR(Object.assign({ code: 'RDG.RR0042.L07', game: { game: 'word-tower', skill: '
    "ask": {
     "q": "Both tell about limits on the catch. How does each author shape that fact?",
     "choices": [
-     "One explains why they exist; one just lists them.",
-     "Both explain that limits keep enough females to lay eggs.",
-     "Both list the limits and give no reason."
+     "The article tells why there are limits. The waterman only lists them.",
+     "The waterman tells why there are limits. The article only lists them.",
+     "Neither one tells why there are limits."
     ],
-    "answer": "One explains why they exist; one just lists them.",
+    "answer": "The article tells why there are limits. The waterman only lists them.",
     "proof": [
      [
       "The count helps Maryland and Virginia decide how many crabs watermen may take, especially how many females, so enough remain to lay eggs."
@@ -622,6 +622,55 @@ RDR(Object.assign({ code: 'RDG.RR0042.L07', game: { game: 'word-tower', skill: '
    "alt": "A boy finishes a short speech to his class, one hand open, while classmates listen."
   }
  ],
+ "next": [
+  {
+   "text": "A history book: In September 1814, British ships fired on Fort McHenry for about twenty-five hours. The fort did not fall. The next morning, a huge flag, thirty by forty-two feet, flew over its walls.\n\nA soldier's letter (made up for this lesson): All night the shells screamed over our heads. We could do nothing but wait in the rain. When dawn came and our flag was still up, the men cheered until their voices gave out.",
+   "pic": "/pics/fort-mchenry-flag.webp",
+   "alt": "The American flag flies over the brick walls of Fort McHenry in Baltimore.",
+   "asks": [
+    {
+     "q": "What does each author follow?",
+     "choices": [
+      "The facts of the attack; one soldier's night",
+      "The size of the flag; the rain that night",
+      "The British ships' guns; the men's lost voices"
+     ],
+     "answer": "The facts of the attack; one soldier's night",
+     "proof": [
+      [
+       "In September 1814, British ships fired on Fort McHenry for about twenty-five hours.",
+       "The fort did not fall.",
+       "The next morning, a huge flag, thirty by forty-two feet, flew over its walls."
+      ],
+      [
+       "All night the shells screamed over our heads.",
+       "We could do nothing but wait in the rain.",
+       "When dawn came and our flag was still up, the men cheered until their voices gave out."
+      ]
+     ],
+     "proofAll": true,
+     "slot": "focus",
+     "label": "Focus:",
+     "icon": "what"
+    },
+    {
+     "q": "Which words show the second writer's feeling?",
+     "choices": [
+      "Joy so big it wore out their throats",
+      "Ships fired for about twenty-five hours",
+      "The flag was thirty by forty-two feet"
+     ],
+     "answer": "Joy so big it wore out their throats",
+     "proof": [
+      "When dawn came and our flag was still up, the men cheered until their voices gave out."
+     ],
+     "slot": "words",
+     "label": "Feeling:",
+     "icon": "who"
+    }
+   ]
+  }
+ ],
  "mix": [
   {
    "from": "T-0035",
@@ -673,14 +722,16 @@ RDR(Object.assign({ code: 'RDG.RR0042.L07', game: { game: 'word-tower', skill: '
     "choices": [
      "As wasted time that will make them miss things.",
      "As a chance to learn some Gemara, the same as Pinchas.",
-     "As a punishment, because the buses are always late on purpose"
+     "As a fun break, the same as Pinchas"
     ],
     "answer": "As wasted time that will make them miss things.",
     "proof": [
-     "They would miss the opening."
+     "They would miss the opening.",
+     "They would miss the breakfast.",
+     "Yehuda sat on the curb and checked his watch every thirty seconds."
     ],
     "hint": "We are with Yehuda first. What does he keep thinking about?",
-    "pickHint": "He checks his watch every thirty seconds. Happy or upset?",
+    "pickHint": "How often does he look at the time? Happy or upset?",
     "slot": "v1",
     "twin": {
      "text": "The rain started just as the boys reached the park. Shimon stamped his foot. \"Now the whole game is ruined!\" His brother Akiva pulled on his boots and ran for the biggest puddle.",

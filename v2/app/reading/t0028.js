@@ -105,7 +105,9 @@ RDR(Object.assign({ code: 'RDG.RR0028.L07', game: { game: 'word-tower', skill: '
     ],
     "answer": "As good news, because Zeidy will live close by.",
     "proof": [
-     "That meant Zeidy for Shabbos lunch every week,"
+     "That meant Zeidy for Shabbos lunch every week,",
+     "Zeidy was moving to an apartment two blocks from them.",
+     "Two blocks!"
     ],
     "hint": "Find what Shuey thinks the move will mean for him, week after week.",
     "pickHint": "Shuey runs up the steps two at a time. Is he sad?",
@@ -175,7 +177,8 @@ RDR(Object.assign({ code: 'RDG.RR0028.L07', game: { game: 'word-tower', skill: '
     ],
     "answer": "He was trying to help, and Nachum snapped at him.",
     "proof": [
-     "Helping was the whole point."
+     "Helping was the whole point.",
+     "He had wanted to help."
     ],
     "hint": "We are inside Shuey's head now. What did Shuey want to do in the attic?",
     "pickHint": "The same moment, seen by Shuey. What did he want?",
@@ -211,7 +214,9 @@ RDR(Object.assign({ code: 'RDG.RR0028.L07', game: { game: 'word-tower', skill: '
     "answer": "Zeidy is quietly helping a poor young couple buy a home.",
     "proof": [
      "Zeidy had set the price low enough that they could afford it.",
-     "He had not told the boys why he was really selling."
+     "He had not told the boys why he was really selling.",
+     "A young couple from shul, with a baby and very little money, needed a house near the shul.",
+     "He had not told anyone."
     ],
     "hint": "This part is inside Zeidy's head. Find the second reason he has told no one.",
     "pickHint": "Zeidy keeps a secret. Is it about the lamp, or about who will live in the house?",
@@ -324,14 +329,16 @@ RDR(Object.assign({ code: 'RDG.RR0028.L07', game: { game: 'word-tower', skill: '
      "choices": [
       "As wasted time that will make them miss things.",
       "As a chance to learn some Gemara, the same as Pinchas.",
-      "As a punishment, because the buses are always late on purpose"
+      "As a fun break, the same as Pinchas"
      ],
      "answer": "As wasted time that will make them miss things.",
      "proof": [
-      "They would miss the opening."
+      "They would miss the opening.",
+      "They would miss the breakfast.",
+      "Yehuda sat on the curb and checked his watch every thirty seconds."
      ],
      "hint": "We are with Yehuda first. What does he keep thinking about?",
-     "pickHint": "He checks his watch every thirty seconds. Happy or upset?",
+     "pickHint": "How often does he look at the time? Happy or upset?",
      "slot": "v1",
      "twin": {
       "text": "The rain started just as the boys reached the park. Shimon stamped his foot. \"Now the whole game is ruined!\" His brother Akiva pulled on his boots and ran for the biggest puddle.",
@@ -444,6 +451,57 @@ RDR(Object.assign({ code: 'RDG.RR0028.L07', game: { game: 'word-tower', skill: '
    "alt": "On a park bench, a grandfather with a white beard and kippah hands cold drinks to three boys after a ball game."
   }
  ],
+ "next": [
+  {
+   "text": "When the snow started on Thursday night, Ari pressed his nose to the window and davened for a snow day. His older brother Meir, at the kitchen table, groaned. Meir's bechina on Bava Metzia was set for Friday, and he had studied for two weeks. If yeshiva closed, the bechina would move to after Pesach. He would have to keep all of it in his head for another month. In the morning the phone rang. Ari cheered. Meir put his head down on his notebook. In the hall, their father hung up the phone and smiled. He had a plan for both boys: Meir would study until noon, and then they would all go sledding.",
+   "pic": "/pics/core-c45-p-snow.webp",
+   "alt": "A quiet snowy street of rowhouses; a father shovels.",
+   "asks": [
+    {
+     "q": "How does Ari see the snow?",
+     "choices": [
+      "As a hoped-for day off.",
+      "As a problem for his bechina.",
+      "As a long wait until Pesach."
+     ],
+     "answer": "As a hoped-for day off.",
+     "proof": [
+      "davened for a snow day."
+     ],
+     "slot": "v1",
+     "label": "Ari sees?"
+    },
+    {
+     "q": "Why does Meir see the same snow differently?",
+     "choices": [
+      "A snow day would delay his bechina.",
+      "He wants school to stay open so Ari cannot rest.",
+      "He is cross that Ari davened for snow."
+     ],
+     "answer": "A snow day would delay his bechina.",
+     "proof": [
+      "If yeshiva closed, the bechina would move to after Pesach."
+     ],
+     "slot": "v2",
+     "label": "Meir sees?"
+    },
+    {
+     "q": "What does the reader know that neither brother knows yet?",
+     "choices": [
+      "Their father is about to give each son a good day.",
+      "Their father is as upset about the snow as Meir is.",
+      "Their father thinks Ari should go to yeshiva anyway."
+     ],
+     "answer": "Their father is about to give each son a good day.",
+     "proof": [
+      "He had a plan for both boys: Meir would study until noon, and then they would all go sledding."
+     ],
+     "slot": "gap",
+     "label": "We know?"
+    }
+   ]
+  }
+ ],
  "mix": [
   {
    "from": "T-0021",
@@ -488,7 +546,7 @@ RDR(Object.assign({ code: 'RDG.RR0028.L07', game: { game: 'word-tower', skill: '
    "pic": "/pics/read-comp-saba-aron-kodesh.webp",
    "alt": "An old man carves leaves into a wooden aron kodesh door while a boy watches.",
    "ask": {
-    "q": "What is Snapshot 2, the test?",
+    "q": "What is the test?",
     "choices": [
      "He hurries his first letter and ruins the board",
      "Saba hands him a practice board instead of the sign he wanted",
@@ -504,7 +562,7 @@ RDR(Object.assign({ code: 'RDG.RR0028.L07', game: { game: 'word-tower', skill: '
     "slot": "what",
     "twin": {
      "text": "Yitzy wanted to bake challah alone for the first time. He did not wait for the dough to rise. The challah came out flat and hard as a brick. The next week he waited the whole hour.",
-     "q": "What is Snapshot 2, the test?",
+     "q": "What is the test?",
      "choices": [
       "He skips a step, and the bread fails",
       "He bakes challah alone for the first time",

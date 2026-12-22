@@ -75,7 +75,7 @@
    "type": "hook",
    "pic": "g2-robot-cover",
    "alt": "In a bright classroom Shmuli holds a basket with a homemade tin-can robot rabbit. The real rabbit Hop peeks out beside it. Dov and the class grin.",
-   "title": "Same thing, different eyes",
+   "title": "Same thing, two ways to see it",
    "say": "Shmuli wants to bring Hop to show and tell. Four people see it four ways. How does each see it?",
    "button": "Open the book"
   },
@@ -388,7 +388,7 @@
    "alt": "In class Shmuli proudly holds up the basket with Robo-Hop. Dov and the boys watch. Rabbi Gold looks on.",
    "text": "Shmuli held up the basket. “This is Robo-Hop,” he said. “He is a robot rabbit.” No one made a sound.",
    "ask": {
-    "q": "How does the class take Robo-Hop at first?",
+    "q": "What does the class do when they see Robo-Hop?",
     "choices": [
      "They are very quiet.",
      "They are scared of the robot.",
@@ -403,7 +403,7 @@
     "showWhy": "No one made a sound. They did not laugh or clap yet.",
     "twin": {
      "text": "Rebbe held up a big shell. “This is from the sea,” he said. The boys did not make a sound.",
-     "q": "How do the boys take the shell at first?",
+     "q": "What do the boys do when they see the shell?",
      "choices": [
       "They are very quiet.",
       "They are scared of the shell.",
@@ -799,9 +799,9 @@
   "g10_interesting": 4,
   "g11_connection": 4,
   "g12_independentProof": 4,
-  "scoredBy": "fresh reviewer (did not write it)",
+  "scoredBy": "fresh reviewer RR-G23 re-review (did not write it); proof check of the changed questions",
   "scoredVersion": 5,
-  "date": "2026-12-15",
+  "date": "2026-12-22",
   "notes": "Clear, kind lesson: each character's words and actions show his view. Practice, case and last story all prove it from the page.",
   "wrongAnswers": [],
   "proofCheck": [
@@ -854,14 +854,6 @@
     "ok": "yes"
    },
    {
-    "q": "How does the class take Robo-Hop at first?",
-    "ok": "yes"
-   },
-   {
-    "q": "How do the boys take the shell at first?",
-    "ok": "yes"
-   },
-   {
     "q": "The basket shakes. How do Dov and Rabbi Gold see it?",
     "ok": "yes"
    },
@@ -883,10 +875,6 @@
    },
    {
     "q": "How does Rebbe see it at the end?",
-    "ok": "yes"
-   },
-   {
-    "q": "How does Dov see Shmuli's trouble? Say it with proof.",
     "ok": "yes"
    },
    {
@@ -923,6 +911,18 @@
    },
    {
     "q": "How does Zaidy see the dark?",
+    "ok": "yes"
+   },
+   {
+    "q": "What does the class do when they see Robo-Hop?",
+    "ok": "yes"
+   },
+   {
+    "q": "What do the boys do when they see the shell?",
+    "ok": "yes"
+   },
+   {
+    "q": "How does Dov see Shmuli's trouble? Say it with proof.",
     "ok": "yes"
    }
   ],

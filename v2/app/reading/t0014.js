@@ -5,7 +5,7 @@ RDR(Object.assign({ code: 'RDG.RR0014.L07', game: { game: 'word-tower', skill: '
  "id": "rd-t0014",
  "rr": "T-0014",
  "version": 7,
- "skill": "I can track how a theme grows through a whole story, from its first seed, through its test, to its end, and prove each step.",
+ "skill": "I can track how a theme grows through a whole story, from the start, through the test, to the end, and prove each step.",
  "builds": [
   "Strand 2 'The lesson of the story', Grade 6: T-0013 READ.LIT.L07.01 Plot and Theme"
  ],
@@ -17,7 +17,7 @@ RDR(Object.assign({ code: 'RDG.RR0014.L07', game: { game: 'word-tower', skill: '
    "pic": "/pics/t2c-street-clock-on-bracket.webp",
    "alt": "A round clock on an iron arm hangs from an old building.",
    "title": "The Clock That Stopped at 4:17",
-   "say": "For eleven years the clock over Zeidy's shop has said 4:17. On April 1 a crew will take it down. A theme starts as a seed, gets tested, then grows. Track it through the story.",
+   "say": "For eleven years the clock over Zeidy's shop has said 4:17. On April 1 it comes down. A story's lesson shows a little at the start, gets tested, then is clear at the end. Follow it.",
    "button": "Open the story"
   },
   {
@@ -26,15 +26,15 @@ RDR(Object.assign({ code: 'RDG.RR0014.L07', game: { game: 'word-tower', skill: '
    "rows": [
     {
      "slot": "when",
-     "say": "Snapshot 1, the start: what does the main character, or the person teaching him, care about?"
+     "say": "The start: what does the main character, or the person teaching him, care about?"
     },
     {
      "slot": "what",
-     "say": "Snapshot 2, the test: what tempts him to give that up? What happens when he slips?"
+     "say": "The test: what tempts him to give that up? What happens when he slips?"
     },
     {
      "slot": "glass",
-     "say": "Snapshot 3, the end: how has he changed? The change points to the theme, a full sentence about life."
+     "say": "The end: how has he changed? The change points to the theme, a full sentence about life."
     }
    ],
    "button": "Let's read",
@@ -70,7 +70,7 @@ RDR(Object.assign({ code: 'RDG.RR0014.L07', game: { game: 'word-tower', skill: '
    "pic": "/pics/t2c-wall-of-round-clocks.webp",
    "alt": "A wall covered with many round clocks.",
    "text": "Yehoshua Adler, whom everyone called Shuey, came to the shop every afternoon after yeshiva. He was thirteen, and he liked the shop better than anywhere except the beis medrash. It ticked. Fifty clocks on the walls, all ticking a little differently, like a room full of people learning out loud.\n\nThat Monday a boy of about six came in with his father, holding out a stopped plastic watch with a cartoon on it.\n\nZeidy bent over it with his loupe in his eye. He worked on that watch for forty minutes. He cleaned it, oiled it, and fixed a tiny bent pin. Then he charged two dollars.\n\n\"Zeidy, that watch costs eight dollars new,\" Shuey said after they left.\n\n\"To you it costs eight dollars,\" Zeidy said. \"To him it is his watch.\"",
-   "say": "Watch me take Snapshot 1. I look for what Zeidy does, not just what he says.",
+   "say": "Watch me look at the start. I look for what Zeidy does, not just what he says.",
    "demo": [
     {
      "say": "Zeidy spends forty minutes on a child's plastic watch.",
@@ -81,7 +81,7 @@ RDR(Object.assign({ code: 'RDG.RR0014.L07', game: { game: 'word-tower', skill: '
      "mark": "Then he charged two dollars."
     },
     {
-     "say": "His reason: the watch matters to the boy. Snapshot 1: Zeidy does a job right and with care, not fast and not for the money. That is the seed of the theme.",
+     "say": "His reason: the watch matters to the boy. At the start, Zeidy does a job right and with care, not fast and not for the money. That is where the lesson starts.",
      "mark": "To him it is his watch."
     }
    ],
@@ -96,7 +96,7 @@ RDR(Object.assign({ code: 'RDG.RR0014.L07', game: { game: 'word-tower', skill: '
    "alt": "A round clock with a white face and black hands.",
    "text": "Then Zeidy handed him an envelope. It was from Raymond Tavares, the man who had bought the building. The lease would end on March 31. On the morning of April 1, a crew would come to take down the old clock.\n\nShuey looked up through the window at the frozen hands. \"Zeidy, why did the big clock stop?\"\n\nZeidy took the loupe out of his eye. \"It did not stop by itself,\" he said. \"I stopped it.\"\n\nThat was all he would say. When Shuey asked again, Zeidy said, \"Not yet,\" and his voice made it clear that the conversation was finished.\n\nBut Shuey noticed something he had never noticed before. Every time the clock came up, Zeidy's eyes went to the bottom drawer of his workbench. It was the only drawer in the shop that had a lock.",
    "ask": {
-    "q": "What question does the writer plant here to keep you reading?",
+    "q": "What does the writer leave you wondering about?",
     "choices": [
      "Why Zeidy stopped the clock, and what he keeps hidden",
      "Who bought the building and sent Zeidy the envelope",
@@ -104,13 +104,17 @@ RDR(Object.assign({ code: 'RDG.RR0014.L07', game: { game: 'word-tower', skill: '
     ],
     "answer": "Why Zeidy stopped the clock, and what he keeps hidden",
     "proof": [
-     "It was the only drawer in the shop that had a lock."
+     "It was the only drawer in the shop that had a lock.",
+     "\"I stopped it.\"",
+     "That was all he would say.",
+     "When Shuey asked again, Zeidy said, \"Not yet,\" and his voice made it clear that the conversation was finished.",
+     "Every time the clock came up, Zeidy's eyes went to the bottom drawer of his workbench."
     ],
     "hint": "Which question does the page leave open on purpose?",
     "pickHint": "Which choice is still a mystery at the end of this page?",
     "twin": {
      "text": "Mendy's uncle kept a small wooden box on the top shelf of the shed. Every year he took down the sukkah boards and the lights, but never the box. When Mendy reached for it, his uncle said, \"Not that one. Not yet.\"",
-     "q": "What question does the writer plant here to keep you reading?",
+     "q": "What does the writer leave you wondering about?",
      "choices": [
       "What is in the box, and why it must wait",
       "Where the sukkah boards and lights are kept",
@@ -118,7 +122,8 @@ RDR(Object.assign({ code: 'RDG.RR0014.L07', game: { game: 'word-tower', skill: '
      ],
      "answer": "What is in the box, and why it must wait",
      "proof": [
-      "Every year he took down the sukkah boards and the lights, but never the box."
+      "Every year he took down the sukkah boards and the lights, but never the box.",
+      "When Mendy reached for it, his uncle said, \"Not that one. Not yet.\""
      ],
      "hint": "Which question does this page leave open on purpose?"
     }
@@ -130,7 +135,7 @@ RDR(Object.assign({ code: 'RDG.RR0014.L07', game: { game: 'word-tower', skill: '
    "alt": "Brass wheels and rods inside an old clock.",
    "text": "Mr. Tavares came to the shop with a worker from his crew, Kenny. While Mr. Tavares and Zeidy talked, Kenny wandered over to Shuey and looked up at the clock through the window. \"You know what I'd do?\" he said quietly. He reached into his truck by the curb and came back with a small cardboard box. Inside was a black plastic motor, the kind that runs on a battery. \"Pull out the old guts, stick this behind the face, and those hands will move in ten minutes. Keeps perfect time. If the clock works, maybe the boss lets it stay up as decoration.\" He winked. \"The old man never has to know.\"\n\nShuey stared at the box. Eleven years of stopped hands, fixed in ten minutes. Zeidy could keep his clock. Maybe Mr. Tavares would even feel generous about the shop.\n\n\"Keep it,\" Kenny said. \"No charge.\"\n\nWhen Shuey walked home that evening, the box was in his backpack.",
    "ask": {
-    "q": "Here comes Snapshot 2, the test. What tempts Shuey?",
+    "q": "Now comes the test. What tempts Shuey?",
     "choices": [
      "A fast fix, done behind Zeidy's back",
      "Leaving the clock stopped so Zeidy never has to know",
@@ -138,7 +143,10 @@ RDR(Object.assign({ code: 'RDG.RR0014.L07', game: { game: 'word-tower', skill: '
     ],
     "answer": "A fast fix, done behind Zeidy's back",
     "proof": [
-     "fixed in ten minutes.",
+     [
+      "fixed in ten minutes.",
+      "\"Pull out the old guts, stick this behind the face, and those hands will move in ten minutes."
+     ],
      "The old man never has to know."
     ],
     "hint": "What does Kenny offer, how long would it take, and who would not find out?",
@@ -178,7 +186,10 @@ RDR(Object.assign({ code: 'RDG.RR0014.L07', game: { game: 'word-tower', skill: '
     "answer": "He has worked on the real part, slowly, for years",
     "proof": [
      "The dates went back years.",
-     "You cannot rush brass."
+     [
+      "You cannot rush brass.",
+      "One tooth a week."
+     ]
     ],
     "hint": "Look at the dates in the notebook, and at Zeidy's rule. How long has he worked, and how fast?",
     "pickHint": "Count how often Zeidy cuts a tooth.",
@@ -250,8 +261,15 @@ RDR(Object.assign({ code: 'RDG.RR0014.L07', game: { game: 'word-tower', skill: '
     ],
     "answer": "Hurrying costs him the work he did",
     "proof": [
-     "He had ruined the wheel.",
-     "He checked the gauge less."
+     [
+      "He had ruined the wheel.",
+      "The tooth was too short."
+     ],
+     [
+      "He checked the gauge less.",
+      "So he hurried.",
+      "He filed faster."
+     ]
     ],
     "hint": "Compare how he worked before with how he works now. Then see what happens to the tooth.",
     "pickHint": "Look at the end of the page. Did hurrying help?",
@@ -347,7 +365,7 @@ RDR(Object.assign({ code: 'RDG.RR0014.L07', game: { game: 'word-tower', skill: '
    "alt": "A small brass clock-winding key.",
    "text": "Mr. Tavares was quiet for a long time. \"My grandfather used to set his watch by this clock,\" he said finally. \"I forgot that.\" He turned to Zeidy. \"Mr. Adler, I can't keep your shop. But a clock like this needs someone to wind it every week. If someone will do that, it stays.\"\n\nZeidy did not answer. He looked at Shuey.\n\n\"Someone will,\" said Shuey.\n\nThe shop closed on March 31, and Zeidy moved his bench into the basement at home. There, little Chaya Leah brings him broken watches from all her friends. But every Friday afternoon, before Shabbos, Shuey climbs the ladder on Lombard Street with a brass key in his pocket. He winds the clock slowly, exactly forty turns. He never hurries.",
    "ask": {
-    "q": "Snapshot 3. Which theme fits the whole story? Then tap the best proof of it on this page.",
+    "q": "The end. Which theme fits the whole story? Then tap the best proof of it on this page.",
     "choices": [
      "Doing it right takes patience, not shortcuts.",
      "Old clocks are better than new ones.",
@@ -422,7 +440,7 @@ RDR(Object.assign({ code: 'RDG.RR0014.L07', game: { game: 'word-tower', skill: '
   },
   {
    "type": "solved",
-   "say": "Theme tracked from seed to fruit!",
+   "say": "You followed the lesson from the start to the end!",
    "stamp": "Tracked!",
    "pic": "/pics/t2c-pocket-watch-movement.webp",
    "alt": "The open works of an old pocket watch on a leather pouch."
@@ -435,7 +453,7 @@ RDR(Object.assign({ code: 'RDG.RR0014.L07', game: { game: 'word-tower', skill: '
    "text": "Akiva wanted to carve his name into a wooden sign for his room, and he wanted it done by supper. Saba handed him a practice board instead. \"First the letters, then the sign,\" he said. Akiva rolled his eyes and carved the alef in three hard strokes. The wood split down the middle. He threw the knife onto the bench. Saba picked up the two pieces, fitted them together, and said nothing. The next day Akiva came back and asked for another board. He carved one letter all afternoon, shaving thin curls of wood, checking the line, then shaving again. It took him two weeks to finish the sign. It still hangs over his bed, and he says the alef is the best letter on it.",
    "asks": [
     {
-     "q": "What is Snapshot 2, the test?",
+     "q": "What is the test?",
      "choices": [
       "He hurries his first letter and ruins the board",
       "Saba hands him a practice board instead of the sign he wanted",
@@ -451,7 +469,7 @@ RDR(Object.assign({ code: 'RDG.RR0014.L07', game: { game: 'word-tower', skill: '
      "slot": "what",
      "twin": {
       "text": "Yitzy wanted to bake challah alone for the first time. He did not wait for the dough to rise. The challah came out flat and hard as a brick. The next week he waited the whole hour.",
-      "q": "What is Snapshot 2, the test?",
+      "q": "What is the test?",
       "choices": [
        "He skips a step, and the bread fails",
        "He bakes challah alone for the first time",
@@ -476,7 +494,9 @@ RDR(Object.assign({ code: 'RDG.RR0014.L07', game: { game: 'word-tower', skill: '
      ],
      "answer": "Careful work, step by step, is worth the wait.",
      "proof": [
-      "It took him two weeks to finish the sign."
+      "It took him two weeks to finish the sign.",
+      "He carved one letter all afternoon, shaving thin curls of wood, checking the line, then shaving again.",
+      "It still hangs over his bed, and he says the alef is the best letter on it."
      ],
      "hint": "Compare Akiva on the first day and at the end.",
      "pickHint": "A theme is a full sentence that fits the start, the test and the end.",
@@ -521,7 +541,8 @@ RDR(Object.assign({ code: 'RDG.RR0014.L07', game: { game: 'word-tower', skill: '
      ],
      "answer": "He now visits the attic gladly and helps his brother",
      "proof": [
-      "After that, Yehuda went up to the attic every week."
+      "After that, Yehuda went up to the attic every week.",
+      "He told his little brother the stairs only creaked to say hello."
      ],
      "slot": "what",
      "label": "Change?"
@@ -536,7 +557,8 @@ RDR(Object.assign({ code: 'RDG.RR0014.L07', game: { game: 'word-tower', skill: '
      ],
      "answer": "Facing a fear slowly can turn it into something good.",
      "proof": [
-      "climbed one step at a time."
+      "climbed one step at a time.",
+      "After that, Yehuda went up to the attic every week."
      ],
      "slot": "glass",
      "label": "Theme?"
@@ -548,6 +570,77 @@ RDR(Object.assign({ code: 'RDG.RR0014.L07', game: { game: 'word-tower', skill: '
    "say": "You can track a theme from the first page to the last!",
    "pic": "/pics/core-w13-g3u4-opener.webp",
    "alt": "Boys watch an old watchmaker open a clock full of brass gears in his workshop."
+  }
+ ],
+ "next": [
+  {
+   "text": "Every morning Ari passed Mr. Feld at the corner, waiting with his guide dog for the light. Ari always said good morning, quickly, and kept walking. One rainy day the walk signal broke, and its beeping went silent. Mr. Feld stood at the curb, listening, while cars splashed past. Ari stopped. He did not grab his arm. He asked, \"Would you like to cross together?\" Mr. Feld smiled and took his elbow. Halfway across, he said, \"You are the boy who always says good morning. I wondered what your voice looked like.\" Now Ari leaves for school five minutes early. He says the best part of his morning is the walk to the corner.",
+   "pic": "/pics/writ-essay-guide-dog.webp",
+   "alt": "On a quiet sidewalk, a man in dark glasses waits at the curb with his guide dog while a boy watches.",
+   "asks": [
+    {
+     "q": "How does Ari treat Mr. Feld at the start?",
+     "choices": [
+      "He walks with him every morning",
+      "He says a quick hello and hurries on",
+      "He never says anything to him"
+     ],
+     "answer": "He says a quick hello and hurries on",
+     "proof": [
+      "Ari always said good morning, quickly, and kept walking."
+     ],
+     "slot": "when",
+     "label": "Start?"
+    },
+    {
+     "q": "Which detail shows that Ari has changed?",
+     "choices": [
+      "He always says good morning to Mr. Feld and keeps on walking",
+      "He now plans his morning around walking with Mr. Feld",
+      "The walk signal breaks on a rainy day"
+     ],
+     "answer": "He now plans his morning around walking with Mr. Feld",
+     "proof": [
+      "Now Ari leaves for school five minutes early.",
+      "He says the best part of his morning is the walk to the corner."
+     ],
+     "slot": "what",
+     "label": "Change?"
+    },
+    {
+     "q": "The test. What tests Ari on the rainy day?",
+     "choices": [
+      "Cars splash past, so Ari wants to hurry on",
+      "The signal goes silent, and Mr. Feld cannot tell when to cross",
+      "Ari has to decide whether to grab Mr. Feld's arm"
+     ],
+     "answer": "The signal goes silent, and Mr. Feld cannot tell when to cross",
+     "proof": [
+      "its beeping went silent",
+      "Mr. Feld stood at the curb, listening"
+     ],
+     "slot": "what",
+     "label": "Test?"
+    },
+    {
+     "q": "What theme does the story develop?",
+     "choices": [
+      "Saying good morning quickly is enough to be a good neighbor.",
+      "A guide dog and a signal are what help a blind man cross.",
+      "Stopping to really notice someone can turn a habit into a friendship.",
+      "Ari helps Mr. Feld cross the street on a rainy day when the signal breaks."
+     ],
+     "answer": "Stopping to really notice someone can turn a habit into a friendship.",
+     "proof": [
+      "Ari always said good morning, quickly, and kept walking.",
+      "the best part of his morning is the walk to the corner."
+     ],
+     "slot": "glass",
+     "label": "Theme?",
+     "proofAll": true,
+     "partNote": "That shows how he started. Now find how things ended."
+    }
+   ]
   }
  ],
  "mix": [

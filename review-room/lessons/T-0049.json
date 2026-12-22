@@ -20,9 +20,9 @@
    "sourceVersion": "tashbar-app local checkout @ b9251ae, 2026-12-14",
    "seenHow": "source only; no live playthrough"
   },
-  "playedVersion": 6,
-  "playedBy": "session play robot (build-kit/play-record.js): laptop 1366x768 and phone 390x844, 2+ misses on purpose",
-  "playedDate": "2026-12-18"
+  "playedVersion": 7,
+  "playedBy": "robot v2/tests/g2-math-pv.js on the 2.0 page reading/t0049: laptop 1366x768 and phone 390, all right and with misses, reached Done (commit 659476a89, RR-PLAYER session)",
+  "playedDate": "2026-12-22"
  },
  "skill": {
   "iCan": "I can show how a writer's word choices and repeated sounds shape the meaning and tone of an article or a poem, with proof.",
@@ -337,7 +337,11 @@
     ],
     "answer": "Like a thief, the river stole what they loved.",
     "proof": [
-     "It took the photographs, the chairs,\nthe seforim on the shelf."
+     "It took the photographs, the chairs,\nthe seforim on the shelf.",
+     "The river took the bridge at night,",
+     "the bakery, the school,",
+     "the bench where Zeidy sat each day",
+     "beside the shady pool."
     ],
     "pickHint": "Who takes things? Read what else the river took. Were they things people loved?",
     "hint": "Tap the line that tells what else the river took.",
@@ -380,7 +384,10 @@
       "We sorted what was found."
      ],
      [
-      "A boy I'd never spoken to"
+      "A boy I'd never spoken to",
+      "At dawn the neighbors came with brooms,",
+      "with buckets, bread and tea.",
+      "began to work with me."
      ]
     ],
     "pickHint": "Tap one line that starts with We. Then tap who joined the poet.",
@@ -701,7 +708,8 @@
     ],
     "answer": "It was very slow.",
     "proof": [
-     "forty boys waited, and waited, and waited."
+     "forty boys waited, and waited, and waited.",
+     "“We’ll get there next year,” Shmuel sighed."
     ],
     "slot": "crawl",
     "icon": "what",
@@ -762,9 +770,9 @@
   "g10_interesting": 4,
   "g11_connection": 4,
   "g12_independentProof": 4,
-  "scoredBy": "fresh reviewer, delta review of changedQs (did not write it)",
-  "scoredVersion": 6,
-  "date": "2026-12-18",
+  "scoredBy": "fresh reviewer agent for session_016N866w1UakZ7PjeXrUbgpR, re-review rr-g68-fresh2.json (did not write or fix it)",
+  "scoredVersion": 7,
+  "date": "2026-12-22",
   "notes": "A real article and poem, with word choice, hyperbole and sound each taught and proved. Last case covers hyperbole, metaphor, repetition and tone.",
   "wrongAnswers": [],
   "proofCheck": [
@@ -889,6 +897,26 @@
     "q": "Why does the writer say a white wall, and not a lot of snow?",
     "ok": "yes",
     "note": "Proof sentence alone shows the snow was too thick to see through; wrong choices not supported."
+   },
+   {
+    "q": "How does the writer want you to see the club’s repairs to the dam? Say it with proof.",
+    "ok": "yes"
+   },
+   {
+    "q": "A sea of smiles. What does that picture show?",
+    "ok": "yes"
+   },
+   {
+    "q": "Word by word by word. Why repeat the word?",
+    "ok": "yes"
+   },
+   {
+    "q": "Until the windows shook. What does the writer want you to feel?",
+    "ok": "yes"
+   },
+   {
+    "q": "Slowly, then a burst of song. How does the mood change?",
+    "ok": "yes"
    }
   ],
   "mustFix": [],

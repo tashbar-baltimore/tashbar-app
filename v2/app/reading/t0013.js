@@ -37,7 +37,9 @@ RDR(Object.assign({ code: 'RDG.RR0013.L06', game: { game: 'word-tower', skill: '
     ],
     "answer": "Avi's volcano kept failing until a friend found the problem, and Avi thanked him.",
     "proof": [
-     "His friend Gershon noticed that the baking soda was very old."
+     "His friend Gershon noticed that the baking soda was very old.",
+     "Every time he tried, it only fizzed a little.",
+     "With a fresh box, the volcano bubbled over, and Avi thanked Gershon in his speech."
     ],
     "pickHint": "A summary tells the big events in order, with no opinions. Which one has the problem, the fix and the end?",
     "hint": "Find who solved the problem, and how.",
@@ -179,7 +181,9 @@ RDR(Object.assign({ code: 'RDG.RR0013.L06', game: { game: 'word-tower', skill: '
     ],
     "answer": "That Mr. Weiss leaves so he can be home before night falls.",
     "proof": [
-     "By the end of Shalosh Seudos, it's night."
+     "By the end of Shalosh Seudos, it's night.",
+     "Then he walked home, very slowly, close to the houses, while the sky turned from blue to gray to black.",
+     "He was thinking about the big letters in the siddur, and the page number Mr. Weiss had asked for twice, and the long look down the dark steps."
     ],
     "hint": "Look at how Mr. Weiss walks home and what the sky is doing. Why would the time it gets dark matter?",
     "pickHint": "Natan is putting clues together about Mr. Weiss, not about himself.",
@@ -289,7 +293,8 @@ RDR(Object.assign({ code: 'RDG.RR0013.L06', game: { game: 'word-tower', skill: '
     ],
     "answer": "He offers his company and never hints at the real reason.",
     "proof": [
-     "He had not said one word about eyes, or the dark, or steps."
+     "He had not said one word about eyes, or the dark, or steps.",
+     "I would like the company."
     ],
     "hint": "Read what Natan said to Mr. Weiss, and what he did NOT say.",
     "pickHint": "Think of Natan's problem: help without shaming. Which choice does that?",
@@ -318,11 +323,11 @@ RDR(Object.assign({ code: 'RDG.RR0013.L06', game: { game: 'word-tower', skill: '
    "ask": {
     "q": "How does Mr. Weiss's answer show the plan worked?",
     "choices": [
-     "He makes it a fair trade, so he can accept help with dignity.",
+     "He makes it a fair trade, so he can take help without feeling ashamed.",
      "He tells Natan politely that he does not need anyone's help at all.",
      "He takes the cake to show he can carry it himself."
     ],
-    "answer": "He makes it a fair trade, so he can accept help with dignity.",
+    "answer": "He makes it a fair trade, so he can take help without feeling ashamed.",
     "proof": [
      "You will hold the cake, and I will hold your arm."
     ],
@@ -352,20 +357,24 @@ RDR(Object.assign({ code: 'RDG.RR0013.L06', game: { game: 'word-tower', skill: '
    "ask": {
     "q": "Which sentence is the theme: what the whole story teaches about life?",
     "choices": [
-     "Real kindness helps a person and protects his dignity.",
+     "Real kindness helps a person without making him feel ashamed.",
      "Old men should not walk home in the dark.",
      "Natan walks Mr. Weiss home every week.",
      "Helping works best when you tell a person plainly what is wrong with him."
     ],
-    "answer": "Real kindness helps a person and protects his dignity.",
+    "answer": "Real kindness helps a person without making him feel ashamed.",
     "proof": [
-     "Even the herring would taste better.",
+     [
+      "Even the herring would taste better.",
+      "I think I will stay for Shalosh Seudos",
+      "If someone could walk me home after, I would sing better."
+     ],
      "every week, all winter long."
     ],
     "hint": "A theme is a full sentence about life, not what happened and not one word. Which choice fits the problem AND the ending?",
     "pickHint": "One choice is only what happened. One is only a topic. Which one is a lesson for anyone?",
     "slot": "glass",
-    "fill": "kindness that protects dignity",
+    "fill": "kindness that does not shame",
     "proofAll": true,
     "partNote": "That shows Mr. Weiss is happy again. Now find how long Natan kept it up.",
     "twin": {
@@ -476,7 +485,8 @@ RDR(Object.assign({ code: 'RDG.RR0013.L06', game: { game: 'word-tower', skill: '
      ],
      "answer": "Making room for someone new can matter more than our own comfort.",
      "proof": [
-      "He waited at the door for Dovi."
+      "He waited at the door for Dovi.",
+      "By the end of the week, Shimmy did not race up the stairs anymore."
      ],
      "hint": "Compare Shimmy at the start and at the end. What changed in him?",
      "pickHint": "A theme is a full sentence that fits the whole story.",
@@ -537,7 +547,10 @@ RDR(Object.assign({ code: 'RDG.RR0013.L06', game: { game: 'word-tower', skill: '
      ],
      "answer": "Elchonon skips a ball game to teach his neighbor to ride a bike, and Yossi learns to ride alone.",
      "proof": [
-      "Yossi rode all the way to the corner by himself"
+      "Yossi rode all the way to the corner by himself",
+      "He put his glove on the steps and held the back of the seat.",
+      "For an hour he ran beside the bike, up and down the block, until his legs ached.",
+      "Elchonon never made it to the game."
      ],
      "slot": "what",
      "label": "Summary?"
@@ -549,6 +562,71 @@ RDR(Object.assign({ code: 'RDG.RR0013.L06', game: { game: 'word-tower', skill: '
    "say": "You can find how a story's details teach its lesson!",
    "pic": "/pics/read-comp-lost-siddur.webp",
    "alt": "In a shul lobby, an older man with a white beard smiles at a boy."
+  }
+ ],
+ "next": [
+  {
+   "text": "Moshe was alone in the kitchen when he knocked Bubby's blue dish off the counter. It broke into three pieces. Nobody had seen. He could sweep it up, hide the pieces in the trash, and nobody would ever know. Instead he wrote a note, in his neatest handwriting, and set it on the table beside the pieces. It said what happened, and that he would pay for a new one from his own savings. When Tatty came home, he read the note twice. Then he did something Moshe did not expect. He handed him the car keys to hold, the way he only did with the big boys, and said, \"Come. We are going to buy Bubby a dish.\"",
+   "pic": "/pics/g7-lit-kitchen-note.webp",
+   "alt": "In a warm kitchen at night, a father and his son look at a folded note on the table.",
+   "asks": [
+    {
+     "q": "What does this story teach?",
+     "choices": [
+      "Owning up to a mistake earns people's trust.",
+      "Dishes break easily.",
+      "Only the big boys get to hold the keys.",
+      "Hiding a mistake is the safest way to keep people happy."
+     ],
+     "answer": "Owning up to a mistake earns people's trust.",
+     "proof": [
+      [
+       "Instead he wrote a note, in his neatest handwriting,",
+       "It said what happened, and that he would pay for a new one from his own savings."
+      ],
+      "He handed him the car keys to hold, the way he only did with the big boys"
+     ],
+     "slot": "glass",
+     "label": "Lesson?",
+     "proofAll": true,
+     "partNote": "That shows what Moshe chose. Now find how Tatty answered."
+    },
+    {
+     "q": "What was Moshe's choice?",
+     "choices": [
+      "To tell the truth when he could have hidden it.",
+      "To buy Bubby a new dish before anyone found out.",
+      "To sweep up the pieces and say nothing."
+     ],
+     "answer": "To tell the truth when he could have hidden it.",
+     "proof": [
+      "Instead he wrote a note,",
+      "It said what happened, and that he would pay for a new one from his own savings."
+     ],
+     "slot": "what",
+     "label": "Choice?"
+    },
+    {
+     "q": "Pick the fair summary, with no opinions in it.",
+     "choices": [
+      "Moshe breaks Bubby's dish, writes a note owning up, and Tatty takes him to buy a new one.",
+      "Moshe is the most honest boy ever, and every boy should write a note like his.",
+      "Moshe is alone in the kitchen, and a blue dish breaks into three pieces."
+     ],
+     "answer": "Moshe breaks Bubby's dish, writes a note owning up, and Tatty takes him to buy a new one.",
+     "proof": [
+      [
+       "It broke into three pieces.",
+       "Moshe was alone in the kitchen when he knocked Bubby's blue dish off the counter."
+      ],
+      "Instead he wrote a note",
+      "We are going to buy Bubby a dish."
+     ],
+     "proofAll": true,
+     "slot": "what",
+     "label": "Summary?"
+    }
+   ]
   }
  ],
  "mix": [

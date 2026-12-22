@@ -158,7 +158,11 @@ RDR(Object.assign({ code: 'RDG.RR0032.L04', game: { game: 'word-tower', skill: '
     "answer": "Problem and solution: a danger, and how to avoid it",
     "proof": [
      "There are smart rules for staying safe.",
-     "Even water that looks shallow can knock a grown man off his feet or carry a car away."
+     "Even water that looks shallow can knock a grown man off his feet or carry a car away.",
+     "Before a desert trip, always check the weather report.",
+     "Never camp or rest in a dry riverbed, even if it looks calm.",
+     "If the water starts to rise, climb to high ground right away.",
+     "Never walk or drive into moving water."
     ],
     "pickHint": "What could go wrong near water? What does this part give for it?",
     "hint": "Every line after the first gives a rule. What are all the rules for?",
@@ -174,7 +178,9 @@ RDR(Object.assign({ code: 'RDG.RR0032.L04', game: { game: 'word-tower', skill: '
      "answer": "Problem and solution: a danger, and what to do about it",
      "proof": [
       "A bee may sting when it is scared.",
-      "If a bee lands on you, stay still."
+      "If a bee lands on you, stay still.",
+      "Never swat at it.",
+      "Walk away slowly once it flies off."
      ],
      "hint": "Find the danger first. What does the rest of the part tell you to do?"
     }
@@ -194,7 +200,10 @@ RDR(Object.assign({ code: 'RDG.RR0032.L04', game: { game: 'word-tower', skill: '
     ],
     "answer": "Problem and solution: a dry land that now has farms",
     "proof": [
-     "Long ago, many people thought almost nothing could grow there.",
+     [
+      "The Negev gets very little rain, and its summers are long and hot.",
+      "Long ago, many people thought almost nothing could grow there."
+     ],
      "thanks to clever ideas that help farmers use every drop of water."
     ],
     "proofAll": true,
@@ -315,8 +324,15 @@ RDR(Object.assign({ code: 'RDG.RR0032.L04', game: { game: 'word-tower', skill: '
     ],
     "answer": "Compare: two kinds of night skies",
     "proof": [
-     "Think about a cloudy night at home in Baltimore.",
-     "Over the desert, the sky is usually clear, with no clouds at all."
+     [
+      "Think about a cloudy night at home in Baltimore.",
+      "The clouds hang over the city like a cozy quilt.",
+      "much of it is held in under the clouds"
+     ],
+     [
+      "Over the desert, the sky is usually clear, with no clouds at all.",
+      "The heat escapes up through the clear sky and out into space."
+     ]
     ],
     "pickHint": "First a night in Baltimore, then a night somewhere else. Where?",
     "hint": "First comes a night at home. Find where the other night is, and how it is different.",
@@ -359,7 +375,9 @@ RDR(Object.assign({ code: 'RDG.RR0032.L04', game: { game: 'word-tower', skill: '
     ],
     "answer": "Cause and effect: one change in the body leads to the next",
     "proof": [
-     "As the fat gets used up, the hump grows smaller."
+     "As the fat gets used up, the hump grows smaller.",
+     "When food is hard to find, the camel's body uses the fat for energy.",
+     "When the camel eats well again, the hump fills back up."
     ],
     "pickHint": "But is only in one sentence. What do most of the sentences tell about?",
     "hint": "Skip the but sentence. What do the other sentences tell about the hump?",
@@ -444,8 +462,15 @@ RDR(Object.assign({ code: 'RDG.RR0032.L04', game: { game: 'word-tower', skill: '
      ],
      "answer": "Problem and solution: soft sand, and the camel's foot",
      "proof": [
-      "your feet sink with every step.",
-      "A camel can walk on sand all day and hardly sink at all."
+      [
+       "your feet sink with every step.",
+       "Each step takes extra work."
+      ],
+      [
+       "A camel's foot has two toes and a wide, thick pad underneath.",
+       "the pad spreads out flat, like a snowshoe.",
+       "A camel can walk on sand all day and hardly sink at all."
+      ]
      ],
      "pickHint": "Something is hard here. What is it, and what helps?",
      "hint": "First find what is hard about sand. Then find what the camel has for it.",
@@ -464,7 +489,10 @@ RDR(Object.assign({ code: 'RDG.RR0032.L04', game: { game: 'word-tower', skill: '
       "answer": "Problem and solution: slippery ice, and what fixes it",
       "proof": [
        "Ice on the sidewalk makes people slip and fall.",
-       "The salt melts the ice."
+       [
+        "The salt melts the ice.",
+        "So in winter, Reb Zalman spreads salt on the path to his store."
+       ]
       ],
       "hint": "First find what is hard. Then find what helps.",
       "proofAll": true,
@@ -482,7 +510,8 @@ RDR(Object.assign({ code: 'RDG.RR0032.L04', game: { game: 'word-tower', skill: '
      ],
      "answer": "A broad, thick pad under each foot",
      "proof": [
-      "When the camel steps down, the pad spreads out flat, like a snowshoe."
+      "When the camel steps down, the pad spreads out flat, like a snowshoe.",
+      "A camel's foot has two toes and a wide, thick pad underneath."
      ],
      "pickHint": "Which part of the foot does the work?",
      "hint": "Which part of the foot changes shape as the camel walks?",
@@ -520,7 +549,7 @@ RDR(Object.assign({ code: 'RDG.RR0032.L04', game: { game: 'word-tower', skill: '
    "text": "A cactus has spines instead of leaves. Big, flat leaves lose a lot of water into the air. Thin, sharp spines lose very little. The spines also keep hungry and thirsty animals from biting into the juicy stem. When many spines grow close together, they even make a bit of shade for the cactus. Since the cactus has no regular leaves, its green stem does the job of making food from sunlight.",
    "asks": [
     {
-     "q": "How is this paragraph built?",
+     "q": "How are the first three sentences built?",
      "choices": [
       "Cause and effect: the cactus has no leaves, so its stem makes food",
       "Compare: spines and leaves",
@@ -529,7 +558,8 @@ RDR(Object.assign({ code: 'RDG.RR0032.L04', game: { game: 'word-tower', skill: '
      "answer": "Compare: spines and leaves",
      "proof": [
       "Big, flat leaves lose a lot of water into the air.",
-      "Thin, sharp spines lose very little."
+      "Thin, sharp spines lose very little.",
+      "A cactus has spines instead of leaves."
      ],
      "slot": "plan",
      "label": "Plan:",
@@ -569,6 +599,48 @@ RDR(Object.assign({ code: 'RDG.RR0032.L04', game: { game: 'word-tower', skill: '
    "alt": "The boys of the crew work like detectives in a classroom office: one reads with a magnifying glass, one writes, one pins a map to the wall."
   }
  ],
+ "next": [
+  {
+   "text": "Matzah for Pesach must be made fast. First, the baker pours cold water into the flour. Next, he mixes it into a stiff dough and rolls it flat. Then he pokes rows of little holes in it, so it will not puff up. Finally, it goes into a very hot oven. From the first drop of water until the oven, the whole job must take less than eighteen minutes.",
+   "pic": "/pics/bowl-of-flour.webp",
+   "alt": "A metal bowl full of flour.",
+   "asks": [
+    {
+     "q": "How is this article built?",
+     "choices": [
+      "Time order: the steps from flour to oven",
+      "Cause and effect: why the dough must be made so fast",
+      "Problem and solution: dough that puffs up, and holes that stop it"
+     ],
+     "answer": "Time order: the steps from flour to oven",
+     "proof": [
+      "First,",
+      "Next,",
+      "Finally,",
+      "Then he pokes"
+     ],
+     "slot": "plan",
+     "label": "Plan:",
+     "icon": "when"
+    },
+    {
+     "q": "One sentence says why the baker pokes holes. What plan is that sentence built on?",
+     "choices": [
+      "Cause and effect: the baker does this to stop something",
+      "Time order: the steps from flour to oven",
+      "Compare: dough with holes and dough without"
+     ],
+     "answer": "Cause and effect: the baker does this to stop something",
+     "proof": [
+      "Then he pokes rows of little holes in it, so it will not puff up."
+     ],
+     "slot": "why",
+     "label": "Why:",
+     "icon": "what"
+    }
+   ]
+  }
+ ],
  "mix": [
   {
    "from": "T-0025",
@@ -585,7 +657,13 @@ RDR(Object.assign({ code: 'RDG.RR0032.L04', game: { game: 'word-tower', skill: '
     "answer": "Dovid: first person",
     "proof": [
      "I had not slept all night",
-     "those were my friends"
+     "those were my friends",
+     "The ranger let me stand behind her",
+     "I saw it",
+     "I wondered if they were cold.",
+     "I wondered if they were scared.",
+     "I could not tell from up there.",
+     "But I knew one thing for sure"
     ],
     "pickHint": "Who stands behind the ranger? Who says I?",
     "hint": "Find a line where the teller says I or my.",

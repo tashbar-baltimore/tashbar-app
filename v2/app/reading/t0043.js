@@ -5,7 +5,7 @@ RDR(Object.assign({ code: 'RDG.RR0043.L08', game: { game: 'word-tower', skill: '
  "id": "rd-t0043",
  "rr": "T-0043",
  "version": 3,
- "skill": "I can judge an argument: is the reasoning sound, is the evidence real and enough, what is only a guess, and what verdict is fair.",
+ "skill": "I can judge an argument: does the reasoning work, is the evidence real and enough, what is only a guess, and what verdict is fair.",
  "builds": [
   "G7 T-0042 Side by Side (how two authors shape one topic)",
   "G6 T-0041 Claim Spotter (claim, reasons, evidence, backed or not)",
@@ -157,20 +157,20 @@ RDR(Object.assign({ code: 'RDG.RR0043.L08', game: { game: 'word-tower', skill: '
    "ask": {
     "q": "What kind of support is his first reason, and does it hold?",
     "choices": [
-     "Sound math, but not a real case yet",
+     "Math that works, but not a real event yet",
      "A real event where many children were hurt",
      "A weak guess with no numbers behind it"
     ],
-    "answer": "Sound math, but not a real case yet",
+    "answer": "Math that works, but not a real event yet",
     "proof": [
      "A mistake that harms one child in ten thousand would harm hundreds of children across the country.",
      "But when you give a shot to a healthy child, even a tiny risk is multiplied by millions."
     ],
     "pickHint": "Does he tell about something that happened, or work it out step by step? Do the steps follow?",
     "hint": "Find the sentence that works out a number.",
-    "showWhy": "The math holds: one in ten thousand, times millions of children, is hundreds. That is sound reasoning. But it is not yet a real event. His next reason gives one.",
+    "showWhy": "One in ten thousand, times millions of children, is hundreds. The math works. But it is not yet a real event. His next reason gives one.",
     "slot": "reason",
-    "fill": "sound: risk times millions",
+    "fill": "works: risk times millions",
     "kind": "reasoning vs. evidence; is it sound",
     "twin": {
      "text": "If one egg in a hundred has a blood spot, a bakery that uses ten thousand eggs a week will find about a hundred. So every egg must be checked.",
@@ -206,7 +206,9 @@ RDR(Object.assign({ code: 'RDG.RR0043.L08', game: { game: 'word-tower', skill: '
      [
       "Even after the biggest test in history, a mistake in one factory hurt hundreds of children.",
       "About two hundred people were left with some paralysis, and ten died.",
-      "In April 1955, just days after the vaccine was approved, a problem was found at one of the companies making it."
+      "In April 1955, just days after the vaccine was approved, a problem was found at one of the companies making it.",
+      "Some of its batches had not been treated properly, and the virus in them had not been fully killed.",
+      "Thousands of children who received those batches became sick, and the virus spread to some of their families."
      ],
      [
       "Now imagine how much worse it might have been if the vaccine had been rushed out in 1953, before anyone knew how to make it safely in huge amounts."
@@ -407,7 +409,7 @@ RDR(Object.assign({ code: 'RDG.RR0043.L08', game: { game: 'word-tower', skill: '
    "title": "New case: Check three claims",
    "pic": "/pics/core-c45-b4-ch3-microfilm.webp",
    "alt": "Boys of the crew crowd around an old microfilm reader in a library while a father points at the screen.",
-   "text": "From “The Summer Fear: What Polio Did,” an article.\n\nPolio is caused by a tiny germ, a virus, that spreads from person to person. Most people who caught it never knew they had it. Some felt sick for a few days, with a fever and an upset stomach, and then got better. But in a small number of cases, the virus attacked the nerves in the spine that tell the muscles to move.\n\nDoctors could not predict who would be hurt. Two brothers could catch the virus in the same week. One might have a mild fever, while the other might never walk again.\n\nIn 1916, a terrible epidemic struck the northeastern United States. New York City was hit the hardest. About 27,000 people became sick, and about 6,000 died. Most of them were young children. Families who could afford it fled the city.",
+   "text": "From “The Summer Fear: What Polio Did,” an article.\n\nPolio is caused by a tiny germ, a virus, that spreads from person to person. Most people who caught it never knew they had it. Some felt sick for a few days, with a fever and an upset stomach, and then got better. But in a small number of cases, the virus attacked the nerves in the spine that tell the muscles to move.\n\nDoctors could not predict who would be hurt. Two brothers could catch the virus in the same week. One might have a mild fever, while the other might never walk again.\n\nIn 1916, a terrible epidemic struck the northeastern United States. New York City was hit the hardest. Across the whole country, about 27,000 people became sick, and about 6,000 died. Most of them were young children. Families who could afford it fled the city.",
    "asks": [
     {
      "q": "Claim to check: “Polio always crippled the people who caught it.” What does the article show?",
@@ -580,6 +582,45 @@ RDR(Object.assign({ code: 'RDG.RR0043.L08', game: { game: 'word-tower', skill: '
    "alt": "A boy links paper notes on a corkboard with red string while a friend points to one link."
   }
  ],
+ "next": [
+  {
+   "text": "A poster: “Drinking ZoomUp makes you run faster.”\n\nA small study: Twelve runners drank ZoomUp and ran a mile. The next week, they drank water and ran again. Their times were almost the same.\n\nAn ad: Star runner Avi Klein drinks ZoomUp every day, and he won the city race.",
+   "pic": "/pics/runner-on-track.webp",
+   "alt": "A man running fast in his lane on a red running track, with empty stands behind him.",
+   "asks": [
+    {
+     "q": "Is the champion's habit good proof?",
+     "choices": [
+      "No: one winner does not show the drink helped.",
+      "Yes: he won, so it works.",
+      "No: the ad does not say how fast he ran."
+     ],
+     "answer": "No: one winner does not show the drink helped.",
+     "proof": [
+      "Star runner Avi Klein drinks ZoomUp every day, and he won the city race."
+     ],
+     "slot": "fan",
+     "label": "The champion:",
+     "icon": "who"
+    },
+    {
+     "q": "What did the trial find?",
+     "choices": [
+      "No real gain over plain water",
+      "A big jump in speed for every runner",
+      "That water slows you down"
+     ],
+     "answer": "No real gain over plain water",
+     "proof": [
+      "Their times were almost the same."
+     ],
+     "slot": "study",
+     "label": "The study:",
+     "icon": "glass"
+    }
+   ]
+  }
+ ],
  "mix": [
   {
    "from": "T-0036",
@@ -589,7 +630,7 @@ RDR(Object.assign({ code: 'RDG.RR0043.L08', game: { game: 'word-tower', skill: '
    "ask": {
     "q": "How does From Barter to Coins begin?",
     "choices": [
-     "It asks a question and corrects a common idea.",
+     "It gives the date the first coins were made.",
      "It puts you inside a problem from the past.",
      "It gives the long history of banks and loans."
     ],

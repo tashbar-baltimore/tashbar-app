@@ -94,7 +94,7 @@ RDR(Object.assign({ code: 'RDG.RR0009.L02', game: { game: 'word-tower', skill: '
      "mark": "He watered it every day.|It grew big!"
     },
     {
-     "say": "The lesson: take care of what you are given, every day. Now it is your turn, with a whole book!",
+     "say": "The lesson: take care of your things every day. Now you try!",
      "mark": "He watered it every day."
     }
    ],
@@ -159,7 +159,7 @@ RDR(Object.assign({ code: 'RDG.RR0009.L02', game: { game: 'word-tower', skill: '
    "alt": "The two boys stand by the tall brick wall. Shmuli thinks. Dov yawns.",
    "text": "The boys stood by the wall. It was too tall to get over.",
    "ask": {
-    "q": "Can Shmuli and Dov fetch the ball themselves?",
+    "q": "Can the boys get the ball back by themselves?",
     "choices": [
      "No. The wall is too high.",
      "No. The wall is too far away.",
@@ -655,6 +655,66 @@ RDR(Object.assign({ code: 'RDG.RR0009.L02', game: { game: 'word-tower', skill: '
    "alt": "Shmuli, Dov and Shaul, with backpacks, walk together over an old stone bridge, smiling."
   }
  ],
+ "next": [
+  {
+   "text": "Chaim looked up a bird. He looked in three books. Nothing! He looked in one more. There it was!",
+   "pic": "/pics/core-w13-findit-today.webp",
+   "alt": "Two boys find a picture of a red bird in a library book.",
+   "asks": [
+    {
+     "q": "What goes wrong in the middle?",
+     "choices": [
+      "He can't find the bird's name.",
+      "He finds it in the first book.",
+      "He stops after three books."
+     ],
+     "answer": "He can't find the bird's name.",
+     "proof": [
+      "He looked in three books.",
+      "Nothing!"
+     ],
+     "proofAll": true,
+     "slot": "then",
+     "icon": "what",
+     "label": "Then:"
+    },
+    {
+     "q": "How does the story end?",
+     "choices": [
+      "He finds the bird in the last book.",
+      "He finds nothing and stops looking.",
+      "He finds the bird in the first book."
+     ],
+     "answer": "He finds the bird in the last book.",
+     "proof": [
+      "He looked in one more.",
+      "There it was!"
+     ],
+     "proofAll": true,
+     "slot": "end",
+     "icon": "when",
+     "label": "End:"
+    },
+    {
+     "q": "What is the lesson?",
+     "choices": [
+      "Don't give up. Try one more time.",
+      "Stop when you can't find it.",
+      "Only look in one book."
+     ],
+     "answer": "Don't give up. Try one more time.",
+     "proof": [
+      "He looked in three books.",
+      "He looked in one more."
+     ],
+     "proofAll": true,
+     "slot": "lesson",
+     "icon": "who",
+     "label": "Lesson:"
+    }
+   ]
+  }
+ ],
  "mix": [
   {
    "from": "T-0001",
@@ -671,7 +731,7 @@ RDR(Object.assign({ code: 'RDG.RR0009.L02', game: { game: 'word-tower', skill: '
     "label": "Who?",
     "kind": "who + he",
     "twin": {
-     "text": "Mendel and Levi had a pet frog. Mendel ran to the pond with it.",
+     "text": "Mendel had a pet frog. He ran to the pond with it.",
      "q": "Who ran to the pond?",
      "answer": "Mendel",
      "hint": "He points back to a name. Read back to find it."

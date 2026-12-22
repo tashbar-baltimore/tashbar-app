@@ -17,7 +17,7 @@ RDR(Object.assign({ code: 'RDG.RR0023.L02', game: { game: 'word-tower', skill: '
    "type": "hook",
    "pic": "/pics/g2-robot-cover.webp",
    "alt": "In a bright classroom Shmuli holds a basket with a homemade tin-can robot rabbit. The real rabbit Hop peeks out beside it. Dov and the class grin.",
-   "title": "Same thing, different eyes",
+   "title": "Same thing, two ways to see it",
    "say": "Shmuli wants to bring Hop to show and tell. Four people see it four ways. How does each see it?",
    "button": "Open the book"
   },
@@ -330,7 +330,7 @@ RDR(Object.assign({ code: 'RDG.RR0023.L02', game: { game: 'word-tower', skill: '
    "alt": "In class Shmuli proudly holds up the basket with Robo-Hop. Dov and the boys watch. Rabbi Gold looks on.",
    "text": "Shmuli held up the basket. “This is Robo-Hop,” he said. “He is a robot rabbit.” No one made a sound.",
    "ask": {
-    "q": "How does the class take Robo-Hop at first?",
+    "q": "What does the class do when they see Robo-Hop?",
     "choices": [
      "They are very quiet.",
      "They are scared of the robot.",
@@ -345,7 +345,7 @@ RDR(Object.assign({ code: 'RDG.RR0023.L02', game: { game: 'word-tower', skill: '
     "showWhy": "No one made a sound. They did not laugh or clap yet.",
     "twin": {
      "text": "Rebbe held up a big shell. “This is from the sea,” he said. The boys did not make a sound.",
-     "q": "How do the boys take the shell at first?",
+     "q": "What do the boys do when they see the shell?",
      "choices": [
       "They are very quiet.",
       "They are scared of the shell.",
@@ -674,6 +674,45 @@ RDR(Object.assign({ code: 'RDG.RR0023.L02', game: { game: 'word-tower', skill: '
    "alt": "Shmuli, Eli and Dov lie in a glowing tent with cupcakes. Hop the rabbit sits at the door."
   }
  ],
+ "next": [
+  {
+   "text": "The lights went out. “I can't see a thing!” cried Dovid. Zaidy smiled. “Now we can see the stars.”",
+   "pic": "/pics/crescent-moon-twilight-trees.webp",
+   "alt": "The moon and a few stars in the evening sky above dark trees.",
+   "asks": [
+    {
+     "q": "How does Dovid see the dark?",
+     "choices": [
+      "As scary and bad.",
+      "As a fun surprise.",
+      "As a time to sleep."
+     ],
+     "answer": "As scary and bad.",
+     "proof": [
+      "“I can't see a thing!” cried Dovid."
+     ],
+     "slot": "dovid",
+     "icon": "who",
+     "label": "Dovid:"
+    },
+    {
+     "q": "How does Zaidy see the dark?",
+     "choices": [
+      "As a good time to see stars.",
+      "As scary and a bad thing.",
+      "As a reason to fix the lights."
+     ],
+     "answer": "As a good time to see stars.",
+     "proof": [
+      "Now we can see the stars."
+     ],
+     "slot": "zaidy",
+     "icon": "who",
+     "label": "Zaidy:"
+    }
+   ]
+  }
+ ],
  "mix": [
   {
    "from": "T-0016",
@@ -774,7 +813,7 @@ RDR(Object.assign({ code: 'RDG.RR0023.L02', game: { game: 'word-tower', skill: '
     "label": "Who?",
     "kind": "who + he",
     "twin": {
-     "text": "Mendel and Levi had a pet frog. Mendel ran to the pond with it.",
+     "text": "Mendel had a pet frog. He ran to the pond with it.",
      "q": "Who ran to the pond?",
      "answer": "Mendel",
      "hint": "He points back to a name. Read back to find it."

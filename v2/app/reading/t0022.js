@@ -27,7 +27,7 @@ RDR(Object.assign({ code: 'RDG.RR0022.L08', game: { game: 'word-tower', skill: '
    "rows": [
     {
      "slot": "what",
-     "say": "Propel the action: the line brings a new fact or problem, so the story has to move."
+     "say": "Move the story forward: the line brings a new fact or problem, so the story has to move."
     },
     {
      "slot": "who",
@@ -35,7 +35,7 @@ RDR(Object.assign({ code: 'RDG.RR0022.L08', game: { game: 'word-tower', skill: '
     },
     {
      "slot": "glass",
-     "say": "Provoke a decision: the line makes someone stop and choose what to do. The words in brackets, like (sharply), are clues to how a line is said."
+     "say": "Lead to a decision: the line makes someone stop and choose what to do. The words in brackets, like (sharply), are clues to how a line is said."
     }
    ],
    "button": "Let's read",
@@ -85,7 +85,7 @@ RDR(Object.assign({ code: 'RDG.RR0022.L08', game: { game: 'word-tower', skill: '
      "mark": "I left them right here on the long table, in the blue folder."
     },
     {
-     "say": "Then Yoni's line: the table is empty. Now there is a problem, and the play has to move. That line propels the action.",
+     "say": "Then Yoni's line: the table is empty. Now there is a problem, and the play has to move. That line moves the story forward.",
      "mark": "The table is empty."
     }
    ],
@@ -108,7 +108,10 @@ RDR(Object.assign({ code: 'RDG.RR0022.L08', game: { game: 'word-tower', skill: '
     ],
     "answer": "He jumps to blame a person before he has any facts.",
     "proof": [
-     "And I can think of one person who was in this room alone this afternoon.",
+     [
+      "And I can think of one person who was in this room alone this afternoon.",
+      "(suspicious) Then someone took it."
+     ],
      "Two minutes is enough to pick up a folder."
     ],
     "proofAll": true,
@@ -212,21 +215,24 @@ RDR(Object.assign({ code: 'RDG.RR0022.L08', game: { game: 'word-tower', skill: '
    "ask": {
     "q": "How does Yoni's short answer change the direction of the scene?",
     "choices": [
-     "It gives Benny an alibi, so the blame has to move elsewhere.",
+     "It shows Benny was gone before the folder went missing.",
      "It proves that Eli took the folder when the others went to Minchah.",
      "It ends the search for good."
     ],
-    "answer": "It gives Benny an alibi, so the blame has to move elsewhere.",
+    "answer": "It shows Benny was gone before the folder went missing.",
     "proof": [
      "And Benny left at four.",
-     "We said Minchah together at four fifteen."
+     [
+      "We said Minchah together at four fifteen.",
+      "(nodding) I walked out with him."
+     ]
     ],
     "proofAll": true,
     "partNote": "That is when Benny left. Now find how Yoni can be sure.",
     "hint": "Gavriel says the folder was there at four thirty. Find when Benny left, and how Yoni knows.",
     "pickHint": "If Benny was gone before four thirty, could he have taken it?",
     "slot": "glass",
-    "fill": "propels the action",
+    "fill": "moves the story forward",
     "twin": {
      "text": "AHARON: (sure) It was Gedalya who left the gate open. The goats got out at noon.\n\nBERL: (shaking his head) Gedalya was with me at the dentist from eleven to one.",
      "q": "How does Berl's answer change the direction of the scene?",
@@ -344,7 +350,7 @@ RDR(Object.assign({ code: 'RDG.RR0022.L08', game: { game: 'word-tower', skill: '
    ],
    "proofs": [
     {
-     "t": "Benny left at four, and the folder was still on the table at four thirty.",
+     "t": "And Benny left at four.",
      "ok": true,
      "why": "Benny was gone by four, and the folder was there at four thirty. So Benny could not have taken it."
     },
@@ -435,7 +441,7 @@ RDR(Object.assign({ code: 'RDG.RR0022.L08', game: { game: 'word-tower', skill: '
      }
     },
     {
-     "q": "What decision does Avrohom's line provoke?",
+     "q": "What decision does Avrohom's line lead to?",
      "choices": [
       "Shloime asks the driver to wait.",
       "Motty runs inside.",
@@ -451,7 +457,7 @@ RDR(Object.assign({ code: 'RDG.RR0022.L08', game: { game: 'word-tower', skill: '
      "label": "Decision?",
      "twin": {
       "text": "SIMCHA: (worried) Zeidy's lights are still off, and it's getting cold.\n\nABBA: (grabbing his coat) Then we go over now and check the boiler.",
-      "q": "What decision does Simcha's line provoke?",
+      "q": "What decision does Simcha's line lead to?",
       "choices": [
        "Abba heads out to check on Zeidy's house",
        "Simcha turns on Zeidy's lights himself",
@@ -529,6 +535,58 @@ RDR(Object.assign({ code: 'RDG.RR0022.L08', game: { game: 'word-tower', skill: '
    "alt": "Five older boys stand together in their school newsroom with a clipboard, a camera and notebooks."
   }
  ],
+ "next": [
+  {
+   "text": "ZEV: (excited) Tatty, I finished the whole masechta!\n\nTATTY: (quietly) I know. I heard you learning every night at eleven, when you thought we were asleep.\n\nZEV: (embarrassed) You heard me?\n\nTATTY: (smiling) Every night. Tomorrow, we make you a siyum.",
+   "pic": "/pics/read-lit-c68-stakeout-gemaras.webp",
+   "alt": "Boys learn Gemara at two tables in a small library.",
+   "asks": [
+    {
+     "q": "Which line moves the action forward after Zev's news?",
+     "choices": [
+      "Tatty tells Zev that he knew all along.",
+      "Zev asks, \"You heard me?\"",
+      "Zev says he finished the whole masechta."
+     ],
+     "answer": "Tatty tells Zev that he knew all along.",
+     "proof": [
+      "(quietly) I know.",
+      "I heard you learning every night at eleven, when you thought we were asleep."
+     ],
+     "slot": "what",
+     "label": "Line?"
+    },
+    {
+     "q": "What does Tatty's first line reveal about him?",
+     "choices": [
+      "He noticed Zev's quiet effort.",
+      "He is surprised that Zev finished the masechta.",
+      "He was angry that Zev stayed up."
+     ],
+     "answer": "He noticed Zev's quiet effort.",
+     "proof": [
+      "I heard you learning every night at eleven,"
+     ],
+     "slot": "who",
+     "label": "Reveals?"
+    },
+    {
+     "q": "What decision does the talk lead to?",
+     "choices": [
+      "To celebrate Zev's learning.",
+      "To make Zev go to sleep earlier.",
+      "To start a new masechta tonight."
+     ],
+     "answer": "To celebrate Zev's learning.",
+     "proof": [
+      "Tomorrow, we make you a siyum."
+     ],
+     "slot": "glass",
+     "label": "Decision?"
+    }
+   ]
+  }
+ ],
  "mix": [
   {
    "from": "T-0015",
@@ -544,7 +602,8 @@ RDR(Object.assign({ code: 'RDG.RR0022.L08', game: { game: 'word-tower', skill: '
     ],
     "answer": "He rushed the list, and he changes how he does it.",
     "proof": [
-     "He checked off names fast, laughing with his friends,"
+     "He checked off names fast, laughing with his friends,",
+     "On the way home, Moshe counted every boy twice before he let the vans move, even when his friends groaned."
     ],
     "hint": "Find how Moshe did the job the first time.",
     "pickHint": "Was it luck, or something Moshe did?",
@@ -579,7 +638,8 @@ RDR(Object.assign({ code: 'RDG.RR0022.L08', game: { game: 'word-tower', skill: '
     ],
     "answer": "How many people carry a card",
     "proof": [
-     "Millions of people carry one in their wallets."
+     "Millions of people carry one in their wallets.",
+     "Cards are very popular."
     ],
     "hint": "Take each fact away, one at a time. Which one can go without making Eli's claim weaker?",
     "pickHint": "All three are true. Which one does not help a young man decide about a card today?",

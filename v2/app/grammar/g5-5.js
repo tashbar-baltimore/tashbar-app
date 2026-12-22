@@ -14,6 +14,8 @@
    Builds on: Level 5, Lesson 4: compound subjects and predicates (and Level 4, Lesson 36: commas).
    Engine: gr-unit.js. Story: Book B5, the lighthouse (Reb Shimon). */
 var T = GR.tap, B = GR.build, So = GR.sort, P = GR.pick, W = GR.who, F = GR.find;
+var CA = 'Tap the 2 words a comma goes after.';
+var SAYS = function (t) { return '<p>' + t + '</p>'; };
 var CR = 'Which one has the commas right?';
 GRU({
   id: 'gr-g5-5', code: 'MECH.L05.01',
@@ -64,7 +66,9 @@ GRU({
     P(CR, '', ['Wow the waves, are high.', 'Wow, the waves are high.', 'Wow the, waves are high.'], 1, '<b>Wow</b> at the start: a comma after it.'),
     F('Tap every sentence with its commas right.', ['Oh, the fog is back.', 'You saw it, didn\'t you?', 'Oh the fog, is back.', 'Thank you, Captain, for the ride.', 'You saw it didn\'t, you?'], ['Oh, the fog is back.', 'You saw it, didn\'t you?', 'Thank you, Captain, for the ride.'], 'Right: <b>Oh, the fog ...</b>, <b>... it, didn\'t you?</b>, <b>Thank you, Captain, for ...</b>'),
     P('Which word needs a comma after it?', '<b>Oh I left my hat on the boat.</b>', ['Oh', 'hat', 'left'], 0, '<b>Oh</b> at the start: <b>Oh, I left ...</b>'),
-    P(CR, 'Reb Shimon talks to Binyamin.', ['Please Binyamin, pass the salt.', 'Please, Binyamin pass the salt.', 'Please, Binyamin, pass the salt.'], 2, 'The name is in the middle: a comma on each side.')
+    P(CR, 'Reb Shimon talks to Binyamin.', ['Please Binyamin, pass the salt.', 'Please, Binyamin pass the salt.', 'Please, Binyamin, pass the salt.'], 2, 'The name is in the middle: a comma on each side.'),
+    T('Oh the fog is thick isn\'t it?', ['Oh', 'thick'], CA, '<b>Oh,</b> at the start, and a comma before the tag: <b>thick, isn\'t it?</b>', { mark: 'find', hint: 'A word like oh at the start? A tag at the end?' }),
+    T('Thank you Captain for the ride.', ['you', 'Captain'], CA, 'Avrumi talks to the captain, and the name is in the middle: <b>Thank you, Captain, for the ride.</b>', { mark: 'find', show: SAYS('Avrumi talks to the captain.'), hint: 'The name he talks to is in the middle. A comma on each side.' })
   ],
   L2: [
     P('Who is he talking to?', '<b>Thank you, Yehuda, for the tea Dovid made.</b>', ['Yehuda', 'Dovid', 'the tea'], 0, 'The name between the commas is the one he talks to: <b>Yehuda</b>. Dovid made the tea.'),
@@ -72,7 +76,10 @@ GRU({
     P('Does Dovid need commas?', 'Avrumi talks to Dovid. <b>Ring the bell Dovid at sunset.</b>', ['Yes, after Dovid.', 'Yes, on each side.', 'No. Dovid is the doer.'], 1, 'Avrumi talks to Dovid, and the name is in the middle: <b>Ring the bell, Dovid, at sunset.</b>', { keep: true }),
     P('Which tag ends it right?', '<b>You lit the lamp ___</b>', [', didn\'t you?', ' didn\'t you?', ', didn\'t you.'], 0, 'A comma before the tag, and a question mark after it: <b>, didn\'t you?</b>'),
     P('Which tag ends it right?', '<b>We will sail home soon ___</b>', [' won\'t we?', ', won\'t we.', ', won\'t we?'], 2, 'A comma before the tag, and a question mark: <b>, won\'t we?</b>'),
-    P('Does Dovid need commas?', 'Yehuda talks to Dovid. <b>Dovid hold the rail.</b>', ['Yes, after Dovid.', 'Yes, on each side.', 'No. Dovid is the doer.'], 0, 'The name is at the start, so one comma after it: <b>Dovid, hold the rail.</b>', { keep: true })
+    P('Does Dovid need commas?', 'Yehuda talks to Dovid. <b>Dovid hold the rail.</b>', ['Yes, after Dovid.', 'Yes, on each side.', 'No. Dovid is the doer.'], 0, 'The name is at the start, so one comma after it: <b>Dovid, hold the rail.</b>', { keep: true }),
+    T('Ring the bell Dovid at sunset.', ['bell', 'Dovid'], CA, 'Avrumi talks to Dovid, in the middle: <b>Ring the bell, Dovid, at sunset.</b>', { mark: 'find', show: SAYS('Avrumi talks to Dovid.'), hint: 'The name he talks to is in the middle. A comma on each side.' }),
+    T('Yes I lit the lamp didn\'t I?', ['Yes', 'lamp'], CA, '<b>Yes,</b> at the start, and a comma before the tag: <b>lamp, didn\'t I?</b>', { mark: 'find', hint: 'A word like yes at the start? A tag at the end?' }),
+    T('Well Yehuda the soup is ready.', ['Well', 'Yehuda'], CA, 'Tzvi Hirsch talks to Yehuda: <b>Well, Yehuda, the soup is ready.</b>', { mark: 'find', show: SAYS('Tzvi Hirsch talks to Yehuda.'), hint: 'A word like well at the start, then the name he talks to.' })
   ],
   L3: [
     B('Thank you, Captain Turner, for the ride.', 'Avrumi talks to the captain. Put in the commas.', 'The name is in the middle: a comma on each side.', [], { show: '<p class="spsent">Thank you Captain Turner for the ride.</p>' }),
@@ -112,7 +119,8 @@ GRU({
     B('Thank you, Captain Turner, for the ride.', 'Yehuda talks to the captain. Put in the commas.', 'The name is in the middle: a comma on each side.', [], { show: '<p class="spsent">Thank you Captain Turner for the ride.</p>' }),
     B('The bay is calm, isn\'t it?', 'Put in the comma.', 'A comma goes before the tag.', [], { show: '<p class="spsent">The bay is calm isn\'t it?</p>' }),
     B('Oh, I see the light.', 'Put in the comma.', '<b>Oh</b> at the start: a comma after it.', [], { show: '<p class="spsent">Oh I see the light.</p>' }),
-    W('Who is right?', 'Is a comma needed? <b>Binyamin rang the bell.</b>', ['Yehuda', 'No comma<br>Binyamin is the one who rang.'], ['Tzvi Hirsch', 'Binyamin, rang the bell.<br>A name gets a comma.'], 0, 'Binyamin is the doer. Nobody is talking to him. <b>No comma.</b>', { c: ['Avrumi', 'Binyamin, rang the bell,<br>A name gets two commas.'] })
+    W('Who is right?', 'Is a comma needed? <b>Binyamin rang the bell.</b>', ['Yehuda', 'No comma<br>Binyamin is the one who rang.'], ['Tzvi Hirsch', 'Binyamin, rang the bell.<br>A name gets a comma.'], 0, 'Binyamin is the doer. Nobody is talking to him. <b>No comma.</b>', { c: ['Avrumi', 'Binyamin, rang the bell,<br>A name gets two commas.'] }),
+    T('No Binyamin the boat is not here yet.', ['No', 'Binyamin'], CA, 'Dovid talks to Binyamin: <b>No, Binyamin, the boat is not here yet.</b>', { mark: 'find', show: SAYS('Dovid talks to Binyamin.') })
   ],
   done: { say: 'I can use commas with names and tags!', pic: '/pics/core-c45-b5-ch12.webp', alt: 'A boy rings the fog bell at sunset',
     made: 'Avrumi\'s letter, fixed', home: 'Say a sentence to someone at home with his name in the middle.' }

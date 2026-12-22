@@ -18,6 +18,7 @@
    Builds on: Level 5, Lesson 6: compound sentences. Engine: gr-unit.js.
    Story: Book B4, The Map in Zeidy's Attic (the photo, the map, the newspaper; the Crew writes it up for the shul newsletter). */
 var T = GR.tap, B = GR.build, So = GR.sort, P = GR.pick, W = GR.who, F = GR.find;
+var HB = ['Join the subjects', 'Join the verbs', 'Move the word in'];
 var HW = 'How do you combine them?', HWO = ['Join the subjects with and.', 'Join the verbs with and.', 'Move the describing word in.'];
 var SA = 'Which one says it all, with no repeats?', CB = 'Combine them. Say it all once.';
 var CQ = 'Does it need a comma?', CQO = ['Yes: two whole sentences.', 'No: one subject, two verbs.', 'No: two subjects, one verb.'];
@@ -79,7 +80,10 @@ GRU({
     P(HW, '<b>Zeidy held a photo. The photo was faded.</b>', HWO, 2, 'The second one adds one word: <b>Zeidy held a faded photo.</b>'),
     P(HW, '<b>Tzvi Hirsch found a coin. The coin was shiny.</b>', HWO, 2, 'Move shiny in: <b>Tzvi Hirsch found a shiny coin.</b>'),
     P(HW, '<b>The map tore. The photo tore.</b>', HWO, 0, 'The same predicate, tore: <b>The map and the photo tore.</b>'),
-    P(HW, '<b>Nosson climbed the ladder. Nosson opened the hatch.</b>', HWO, 1, 'The same subject: <b>Nosson climbed the ladder and opened the hatch.</b>')
+    P(HW, '<b>Nosson climbed the ladder. Nosson opened the hatch.</b>', HWO, 1, 'The same subject: <b>Nosson climbed the ladder and opened the hatch.</b>'),
+    So('Sort: how do you combine them?', HB, [['Dovid smiled. Nosson smiled.', 0], ['Avrumi swept the floor. Avrumi dusted the shelf.', 1], ['We saw a ship. The ship was old.', 2]], 'Same verb: <b>Dovid and Nosson smiled.</b> Same subject: <b>Avrumi swept the floor and dusted the shelf.</b> One more word: <b>We saw an old ship.</b>', { hint: 'What is the same in both? The doer, the action, or one new word?' }),
+    So('Sort: how do you combine them?', HB, [['Zeidy found a box. The box was small.', 2], ['The lamp fell. The chair fell.', 0], ['Yehuda read the note. Yehuda laughed.', 1]], 'One more word: <b>Zeidy found a small box.</b> Same verb: <b>The lamp and the chair fell.</b> Same subject: <b>Yehuda read the note and laughed.</b>', { hint: 'What is the same in both? The doer, the action, or one new word?' }),
+    So('Sort: how do you combine them?', HB, [['Binyamin climbed down. Binyamin waved.', 1], ['Tzvi held a rope. The rope was long.', 2], ['The boys waited. Zeidy waited.', 0]], 'Same subject: <b>Binyamin climbed down and waved.</b> One more word: <b>Tzvi held a long rope.</b> Same verb: <b>The boys and Zeidy waited.</b>', { hint: 'What is the same in both? The doer, the action, or one new word?' })
   ],
   L2: [
     P(SA, '<b>Zeidy found a key. The key was tiny.</b>', ['Zeidy found a key.', 'Zeidy found a tiny key.', 'Zeidy found a key, and the key was tiny.'], 1, '<b>Zeidy found a tiny key.</b> Every fact, said once.'),
@@ -87,7 +91,10 @@ GRU({
     P(SA, '<b>Yehuda wiped the box. Yehuda opened it.</b>', ['Yehuda wiped the box, Yehuda opened it.', 'Yehuda opened the box.', 'Yehuda wiped the box and opened it.'], 2, 'Join the verbs: <b>Yehuda wiped the box and opened it.</b>'),
     P(SA, '<b>The box had a lock. The lock was rusty.</b>', ['The box had a lock.', 'The box had a rusty lock.', 'The box had a lock, and the lock was rusty.'], 1, '<b>The box had a rusty lock.</b> Every fact, said once.'),
     P(SA, '<b>The boys climbed the stairs. The stairs were narrow.</b>', ['The boys climbed the narrow stairs.', 'The boys climbed, the stairs were narrow.', 'The boys climbed the stairs.'], 0, '<b>The boys climbed the narrow stairs.</b> Every fact, said once.'),
-    P(SA, '<b>Nosson held the lamp. Tzvi Hirsch held the lamp.</b>', ['Nosson held the lamp, Tzvi Hirsch held it.', 'Nosson and Tzvi Hirsch held the lamp.', 'Tzvi Hirsch held the lamp.'], 1, 'Join the subjects: <b>Nosson and Tzvi Hirsch held the lamp.</b>')
+    P(SA, '<b>Nosson held the lamp. Tzvi Hirsch held the lamp.</b>', ['Nosson held the lamp, Tzvi Hirsch held it.', 'Nosson and Tzvi Hirsch held the lamp.', 'Tzvi Hirsch held the lamp.'], 1, 'Join the subjects: <b>Nosson and Tzvi Hirsch held the lamp.</b>'),
+    B('Zeidy found a tiny key.', CB, 'Move tiny in: <b>Zeidy found a tiny key.</b> Every fact, said once.', ['was'], { show: sp('Zeidy found a key. The key was tiny.') }),
+    B('Avrumi and Binyamin read the newspaper.', CB, 'Join the subjects: <b>Avrumi and Binyamin read the newspaper.</b>', ['reads'], { show: sp('Avrumi read the newspaper. Binyamin read the newspaper.'), alt: ['Binyamin and Avrumi read the newspaper.'] }),
+    B('Yehuda wiped the box and opened it.', CB, 'Join the verbs: <b>Yehuda wiped the box and opened it.</b>', [','], { show: sp('Yehuda wiped the box. Yehuda opened it.') })
   ],
   L3: [
     B('Zeidy found an old photo.', CB, 'Old starts with a vowel sound: <b>an old photo</b>.', ['a'], { show: sp('Zeidy found a photo. The photo was old.') }),
@@ -126,7 +133,9 @@ GRU({
     P('Which one is right?', '', ['Nosson held an old lamp.', 'Nosson held a old lamp.', 'Nosson held an lamp old.'], 0, 'Old starts with a vowel sound: <b>an old lamp</b>.'),
     B('Yehuda opened a heavy trunk.', CB, 'Heavy does not start with a vowel sound: <b>a heavy trunk</b>.', ['an'], { show: sp('Yehuda opened a trunk. The trunk was heavy.') }),
     B('Tzvi Hirsch and Avrumi read the clue.', CB, 'Join the subjects.', ['reads'], { show: sp('Tzvi Hirsch read the clue. Avrumi read the clue.') }),
-    W('Who is right?', 'Combine: <b>The key was tiny. The key opened the trunk.</b>', ['Tzvi Hirsch', 'The key was tiny, the key opened the trunk.<br>A comma joins them.'], ['Binyamin', 'The tiny key opened the trunk.<br>Move tiny in. Say key once.'], 1, 'Every fact, said once: <b>The tiny key opened the trunk.</b>', { c: ['Avrumi', 'The key opened the trunk.<br>Shorter is better.'] })
+    W('Who is right?', 'Combine: <b>The key was tiny. The key opened the trunk.</b>', ['Tzvi Hirsch', 'The key was tiny, the key opened the trunk.<br>A comma joins them.'], ['Binyamin', 'The tiny key opened the trunk.<br>Move tiny in. Say key once.'], 1, 'Every fact, said once: <b>The tiny key opened the trunk.</b>', { c: ['Avrumi', 'The key opened the trunk.<br>Shorter is better.'] }),
+    So('Sort: how do you combine them?', HB, [['Yehuda found a coin. The coin was gold.', 2], ['Abba sang. Zeidy sang.', 0], ['Nosson sat down. Nosson read.', 1]], 'One more word: <b>Yehuda found a gold coin.</b> Same verb: <b>Abba and Zeidy sang.</b> Same subject: <b>Nosson sat down and read.</b>'),
+    B('The boys climbed the narrow stairs.', CB, 'Move narrow in: <b>The boys climbed the narrow stairs.</b>', ['were'], { show: sp('The boys climbed the stairs. The stairs were narrow.') })
   ],
   done: { say: 'I can combine short sentences!', pic: '/pics/core-c45-b4-cover.webp', alt: 'The Map in Zeidy\'s Attic',
     made: 'The Crew\'s newsletter story', home: 'Say two short sentences about your room. Make them one.' }

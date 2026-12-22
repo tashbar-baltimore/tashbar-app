@@ -143,7 +143,8 @@ RDR(Object.assign({ code: 'RDG.RR0046.L04', game: { game: 'word-tower', skill: '
     ],
     "answer": "It shines strongly and is hot, like a flame.",
     "proof": [
-     "It lights the sky and burns so bright,"
+     "It lights the sky and burns so bright,",
+     "and warms my face with golden light."
     ],
     "pickHint": "A torch gives light. Read the next line to see what the sun does.",
     "hint": "Tap the line that tells what the sun does in the sky.",
@@ -546,6 +547,61 @@ RDR(Object.assign({ code: 'RDG.RR0046.L04', game: { game: 'word-tower', skill: '
    "alt": "Boys sit around a campfire at night by a cabin, listening and smiling."
   }
  ],
+ "next": [
+  {
+   "text": "Tzvi’s new bike was a rocket. It shot past the fence and the trees. He zoomed down the hill, as fast as a race car. At the bottom, he braked and laughed.",
+   "pic": "/pics/bicycle-at-rack.webp",
+   "alt": "A bicycle with orange wheels parked at a metal bike rack.",
+   "asks": [
+    {
+     "q": "Which kind is his bike was a rocket?",
+     "choices": [
+      "a metaphor",
+      "a simile",
+      "plain words"
+     ],
+     "answer": "a metaphor",
+     "proof": [
+      "bike was a rocket."
+     ],
+     "slot": "rocket",
+     "icon": "what",
+     "label": "a rocket:"
+    },
+    {
+     "q": "Tzvi’s bike was a rocket. What does that tell you?",
+     "choices": [
+      "The bike went very fast.",
+      "The bike was loud and shook a lot.",
+      "The bike was brand new."
+     ],
+     "answer": "The bike went very fast.",
+     "proof": [
+      "It shot past the fence and the trees.",
+      "He zoomed down the hill"
+     ],
+     "slot": "rocketmean",
+     "icon": "glass",
+     "label": "rocket means:"
+    },
+    {
+     "q": "As fast as a race car. What does it tell you?",
+     "choices": [
+      "He rode very fast.",
+      "He raced a car down the hill.",
+      "He braked all the way down."
+     ],
+     "answer": "He rode very fast.",
+     "proof": [
+      "He zoomed down the hill,"
+     ],
+     "slot": "car",
+     "icon": "who",
+     "label": "race car:"
+    }
+   ]
+  }
+ ],
  "mix": [
   {
    "from": "T-0039",
@@ -598,8 +654,15 @@ RDR(Object.assign({ code: 'RDG.RR0046.L04', game: { game: 'word-tower', skill: '
     ],
     "answer": "Problem and solution: soft sand, and the camel's foot",
     "proof": [
-     "your feet sink with every step.",
-     "A camel can walk on sand all day and hardly sink at all."
+     [
+      "your feet sink with every step.",
+      "Each step takes extra work."
+     ],
+     [
+      "A camel's foot has two toes and a wide, thick pad underneath.",
+      "the pad spreads out flat, like a snowshoe.",
+      "A camel can walk on sand all day and hardly sink at all."
+     ]
     ],
     "pickHint": "Something is hard here. What is it, and what helps?",
     "hint": "First find what is hard about sand. Then find what the camel has for it.",
@@ -618,7 +681,10 @@ RDR(Object.assign({ code: 'RDG.RR0046.L04', game: { game: 'word-tower', skill: '
      "answer": "Problem and solution: slippery ice, and what fixes it",
      "proof": [
       "Ice on the sidewalk makes people slip and fall.",
-      "The salt melts the ice."
+      [
+       "The salt melts the ice.",
+       "So in winter, Reb Zalman spreads salt on the path to his store."
+      ]
      ],
      "hint": "First find what is hard. Then find what helps.",
      "proofAll": true,
@@ -643,7 +709,13 @@ RDR(Object.assign({ code: 'RDG.RR0046.L04', game: { game: 'word-tower', skill: '
     "answer": "Dovid: first person",
     "proof": [
      "I had not slept all night",
-     "those were my friends"
+     "those were my friends",
+     "The ranger let me stand behind her",
+     "I saw it",
+     "I wondered if they were cold.",
+     "I wondered if they were scared.",
+     "I could not tell from up there.",
+     "But I knew one thing for sure"
     ],
     "pickHint": "Who stands behind the ranger? Who says I?",
     "hint": "Find a line where the teller says I or my.",

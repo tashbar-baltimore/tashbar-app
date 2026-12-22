@@ -248,8 +248,9 @@ module.exports = async function (browser) {
       if (r.errs.length) bad(`page errors (${tag}): ` + r.errs.join(' | '));
       if (!r.end.done) { bad(`did not reach Done (${tag})`); continue; }
       out.oks.push(`G2 ${L.page} reaches Done (${tag}), ${r.end.stars} stars`);
+      /* game: a lesson the maker runs lean (C.short: half.js maps a game that hands back) has its game too, even with no game: line of its own (G5-TAIL 2026-12-22: Level 2 grammar read as no game) */
       if (process.env.STDAUDIT && !miss) { const f = process.env.STDAUDIT, all = fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')) : {};
-        all[L.page] = Object.assign({ stars: r.end.stars, product: r.end.log.product.length, grower: r.end.grower, home: r.end.home, paid: r.end.s.firstTry, game: r.end.game }, r.end.aud); fs.writeFileSync(f, JSON.stringify(all)); }
+        all[L.page] = Object.assign({ stars: r.end.stars, product: r.end.log.product.length, grower: r.end.grower, home: r.end.home, paid: r.end.s.firstTry, game: r.end.game || r.end.lean }, r.end.aud); fs.writeFileSync(f, JSON.stringify(all)); }
       if (r.long.size) bad('instruction sentences over 8 words: ' + [...r.long].slice(0, 3).join(' | '));
       if (r.wide) bad(`wider than the screen at ${r.wide} (${tag})`);
       /* a word unit whose game follows only teaches and checks (TEACH-PRACTICE-DEEPEN 1b): no note to fix, about 10 paid answers */

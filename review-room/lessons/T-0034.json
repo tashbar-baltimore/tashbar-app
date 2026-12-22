@@ -76,7 +76,7 @@
    "type": "hook",
    "pic": "w48-beacon-cast",
    "alt": "Five older boys stand together in their school newsroom with a clipboard, a camera and notebooks.",
-   "title": "The Author's Blueprint",
+   "title": "How the Article Is Built",
    "say": "Yoni wrote an article for The Beacon about earthquakes. Every sentence and paragraph in it was put there for a reason. Find the job of each part, and how it fits the whole article.",
    "button": "Open the article"
   },
@@ -152,7 +152,7 @@
    "say": "Watch me find the job of the opening of this article.",
    "demo": [
     {
-     "say": "An article about earthquakes starts with a photo from Yoni's uncle. A real story pulls you in. That is the front door.",
+     "say": "An article about earthquakes starts with a photo from Yoni's uncle. It starts with a real story, so you want to read on.",
      "mark": "Yoni Kaplan's uncle in Yerushalayim sent him a strange photo: a crack running across an old stone wall."
     },
     {
@@ -262,7 +262,10 @@
     ],
     "answer": "To tie the example back to the man who started the story",
     "proof": [
-     "Eretz Yisroel has one too.",
+     [
+      "Eretz Yisroel has one too.",
+      "The long valley of the Yarden and the Dead Sea lies along a boundary where two plates are slowly sliding past each other."
+     ],
      "Yoni's uncle, who sent the photo, lives in Yerushalayim, not far from it."
     ],
     "pickHint": "One example is enough to explain an idea. So why a second one? Think about whose photo started the article.",
@@ -425,7 +428,7 @@
     ],
     "pickHint": "Careful: the safety rules come just before it. Whose name was in the first paragraph of the article? Who comes back now?",
     "hint": "Find who is back at the end, and what his last line says about the ground today.",
-    "showWhy": "The article opened with Yoni's question and ends with Yoni's own last line: the ground has moved and is moving still. The ending closes the circle.",
+    "showWhy": "The article opened with Yoni's question and ends with Yoni's own last line: the ground has moved and is moving still. The ending goes back to the start.",
     "slot": "end",
     "fill": "back to Yoni",
     "kind": "job of the ending: closes the circle (trap: the paragraph before)",
@@ -509,7 +512,10 @@
      "answer": "They surprise you, then the paragraph explains.",
      "proof": [
       "Earthquakes do not kill people.",
-      "Buildings do."
+      "Buildings do.",
+      "That saying, common among engineers, sounds harsh, but it points to an important truth.",
+      "When the ground shakes, a person standing in an open field may fall down, but he is rarely badly hurt.",
+      "The danger comes when walls crack, floors fall and roofs come down."
      ],
      "pickHint": "Do these short sentences sound strange at first? Does the author admit that, and then explain?",
      "hint": "Find the two shortest sentences. Then find where the author says they sound harsh.",
@@ -673,7 +679,10 @@
     ],
     "answer": "It lays out the replies to the first line.",
     "proof": [
-     "Ask a baker, and he will give you a few answers."
+     "Ask a baker, and he will give you a few answers.",
+     "A ring bakes evenly, because the heat reaches the middle from both sides.",
+     "Long ago, bakers carried their bagels on long sticks to sell them in the street.",
+     "And a ring cooks faster in the pot of boiling water."
     ],
     "slot": "mid",
     "label": "Middle:",
@@ -724,9 +733,9 @@
   "g10_interesting": 4,
   "g11_connection": 5,
   "g12_independentProof": 4,
-  "scoredBy": "fresh reviewer, delta review of changedQs (did not write it)",
+  "scoredBy": "fresh reviewer agent for session_016N866w1UakZ7PjeXrUbgpR, re-review rr-g68-fresh2.json (did not write or fix it)",
   "scoredVersion": 3,
-  "date": "2026-12-18",
+  "date": "2026-12-22",
   "fixedAfterScoring": [
    "1. Because 'why' no longer cites Japan: California and Eretz Yisroel are two examples of one kind of edge.",
    "2. Right choices reworded as conclusions: last-sentence ask ('It takes you back to the start of the article.') and the because tile ('It opens by asking, and every part after that explains').",
@@ -844,6 +853,10 @@
    },
    {
     "q": "What job does the first sentence do?",
+    "ok": "yes"
+   },
+   {
+    "q": "How is the whole article built? Say it with proof.",
     "ok": "yes"
    }
   ],

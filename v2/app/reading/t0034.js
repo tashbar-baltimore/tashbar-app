@@ -17,7 +17,7 @@ RDR(Object.assign({ code: 'RDG.RR0034.L06', game: { game: 'word-tower', skill: '
    "type": "hook",
    "pic": "/pics/w48-beacon-cast.webp",
    "alt": "Five older boys stand together in their school newsroom with a clipboard, a camera and notebooks.",
-   "title": "The Author's Blueprint",
+   "title": "How the Article Is Built",
    "say": "Yoni wrote an article for The Beacon about earthquakes. Every sentence and paragraph in it was put there for a reason. Find the job of each part, and how it fits the whole article.",
    "button": "Open the article"
   },
@@ -93,7 +93,7 @@ RDR(Object.assign({ code: 'RDG.RR0034.L06', game: { game: 'word-tower', skill: '
    "say": "Watch me find the job of the opening of this article.",
    "demo": [
     {
-     "say": "An article about earthquakes starts with a photo from Yoni's uncle. A real story pulls you in. That is the front door.",
+     "say": "An article about earthquakes starts with a photo from Yoni's uncle. It starts with a real story, so you want to read on.",
      "mark": "Yoni Kaplan's uncle in Yerushalayim sent him a strange photo: a crack running across an old stone wall."
     },
     {
@@ -203,7 +203,10 @@ RDR(Object.assign({ code: 'RDG.RR0034.L06', game: { game: 'word-tower', skill: '
     ],
     "answer": "To tie the example back to the man who started the story",
     "proof": [
-     "Eretz Yisroel has one too.",
+     [
+      "Eretz Yisroel has one too.",
+      "The long valley of the Yarden and the Dead Sea lies along a boundary where two plates are slowly sliding past each other."
+     ],
      "Yoni's uncle, who sent the photo, lives in Yerushalayim, not far from it."
     ],
     "pickHint": "One example is enough to explain an idea. So why a second one? Think about whose photo started the article.",
@@ -366,7 +369,7 @@ RDR(Object.assign({ code: 'RDG.RR0034.L06', game: { game: 'word-tower', skill: '
     ],
     "pickHint": "Careful: the safety rules come just before it. Whose name was in the first paragraph of the article? Who comes back now?",
     "hint": "Find who is back at the end, and what his last line says about the ground today.",
-    "showWhy": "The article opened with Yoni's question and ends with Yoni's own last line: the ground has moved and is moving still. The ending closes the circle.",
+    "showWhy": "The article opened with Yoni's question and ends with Yoni's own last line: the ground has moved and is moving still. The ending goes back to the start.",
     "slot": "end",
     "fill": "back to Yoni",
     "kind": "job of the ending: closes the circle (trap: the paragraph before)",
@@ -450,7 +453,10 @@ RDR(Object.assign({ code: 'RDG.RR0034.L06', game: { game: 'word-tower', skill: '
      "answer": "They surprise you, then the paragraph explains.",
      "proof": [
       "Earthquakes do not kill people.",
-      "Buildings do."
+      "Buildings do.",
+      "That saying, common among engineers, sounds harsh, but it points to an important truth.",
+      "When the ground shakes, a person standing in an open field may fall down, but he is rarely badly hurt.",
+      "The danger comes when walls crack, floors fall and roofs come down."
      ],
      "pickHint": "Do these short sentences sound strange at first? Does the author admit that, and then explain?",
      "hint": "Find the two shortest sentences. Then find where the author says they sound harsh.",
@@ -582,6 +588,64 @@ RDR(Object.assign({ code: 'RDG.RR0034.L06', game: { game: 'word-tower', skill: '
    "alt": "At a newsroom desk under a lamp, a boy with glasses marks a printed page with a red pen."
   }
  ],
+ "next": [
+  {
+   "text": "Why do bagels have holes?\n\nAsk a baker, and he will give you a few answers. A ring bakes evenly, because the heat reaches the middle from both sides. Long ago, bakers carried their bagels on long sticks to sell them in the street. And a ring cooks faster in the pot of boiling water.\n\nSo the next time you bite into a bagel, look at the hole. It is there for a reason.",
+   "pic": "/pics/plain-bagel.webp",
+   "alt": "A plain golden-brown bagel.",
+   "asks": [
+    {
+     "q": "What job does the first line do?",
+     "choices": [
+      "It gives the first answer.",
+      "It asks what the article answers.",
+      "It tells how bakers carried bagels."
+     ],
+     "answer": "It asks what the article answers.",
+     "proof": [
+      "Why do bagels have holes?"
+     ],
+     "slot": "open",
+     "label": "First line:",
+     "icon": "where"
+    },
+    {
+     "q": "What job does the second paragraph do?",
+     "choices": [
+      "It lays out the replies to the first line.",
+      "It tells the history of bakers and their sticks.",
+      "It sends the reader back to the first line."
+     ],
+     "answer": "It lays out the replies to the first line.",
+     "proof": [
+      "Ask a baker, and he will give you a few answers.",
+      "A ring bakes evenly, because the heat reaches the middle from both sides.",
+      "Long ago, bakers carried their bagels on long sticks to sell them in the street.",
+      "And a ring cooks faster in the pot of boiling water."
+     ],
+     "slot": "mid",
+     "label": "Middle:",
+     "icon": "what"
+    },
+    {
+     "q": "What job does the last paragraph do?",
+     "choices": [
+      "It sends you back to the start.",
+      "It adds a fourth answer.",
+      "It says a ring cooks faster."
+     ],
+     "answer": "It sends you back to the start.",
+     "proof": [
+      "So the next time you bite into a bagel, look at the hole.",
+      "It is there for a reason."
+     ],
+     "slot": "end",
+     "label": "Ending:",
+     "icon": "when"
+    }
+   ]
+  }
+ ],
  "mix": [
   {
    "from": "T-0027",
@@ -633,7 +697,8 @@ RDR(Object.assign({ code: 'RDG.RR0034.L06', game: { game: 'word-tower', skill: '
     ],
     "answer": "Ari comes home with a notebook full of interviews.",
     "proof": [
-     "He had interviewed the mailman, the snowplow driver"
+     "He had interviewed the mailman, the snowplow driver",
+     "On Wednesday his little brother Ari came in with red cheeks and a wet notebook."
     ],
     "hint": "Find the day something new arrives that Shmuel did not expect.",
     "pickHint": "Which event comes after 'ruined' and changes what happens next?",

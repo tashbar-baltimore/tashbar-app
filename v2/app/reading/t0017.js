@@ -19,7 +19,7 @@ RDR(Object.assign({ code: 'RDG.RR0017.L03', game: { game: 'word-tower', skill: '
    "pic": "/pics/g3-clock-c4.webp",
    "alt": "Five boys on a park bench under a bare oak across from the shul clock tower. A big yellow moving truck pulls up, and Avi jumps up on the bench.",
    "title": "Why did he do that?",
-   "say": "The shul clock keeps stopping. Why? Read chapters 4 to 6, and fill a character file for the boys.",
+   "say": "The shul clock keeps stopping. Why? Read chapters 4 to 6. Why does each boy do what he does?",
    "button": "Open chapter 4"
   },
   {
@@ -130,7 +130,8 @@ RDR(Object.assign({ code: 'RDG.RR0017.L03', game: { game: 'word-tower', skill: '
      ],
      "answer": "Someone blocks his view of the Torah",
      "proof": [
-      "A tall man stood right in front of him."
+      "A tall man stood right in front of him.",
+      "“I can’t see the Torah!” Eli said."
      ],
      "hint": "Find what Eli wants to see. Then find what is in his way."
     }
@@ -387,7 +388,7 @@ RDR(Object.assign({ code: 'RDG.RR0017.L03', game: { game: 'word-tower', skill: '
     "choices": [
      "He feels bad about the fight.",
      "He is still angry at Avi.",
-     "He keeps wondering what a crow would want."
+     "He is too hungry to sleep."
     ],
     "answer": "He feels bad about the fight.",
     "proof": [
@@ -444,11 +445,11 @@ RDR(Object.assign({ code: 'RDG.RR0017.L03', game: { game: 'word-tower', skill: '
      "text": "Yossi had said the new boy could not play. The next day, he walked over to him at recess. “I was wrong,” Yossi said. “Come play with us.”",
      "q": "How has Yossi changed?",
      "choices": [
-      "He owns his mistake and lets the new boy in.",
+      "He says he was wrong and lets the new boy play.",
       "He still won’t let the new boy play.",
       "He wants the new boy to leave recess."
      ],
-     "answer": "He owns his mistake and lets the new boy in.",
+     "answer": "He says he was wrong and lets the new boy play.",
      "proof": [
       "“I was wrong,” Yossi said.",
       "“Come play with us.”"
@@ -642,6 +643,63 @@ RDR(Object.assign({ code: 'RDG.RR0017.L03', game: { game: 'word-tower', skill: '
    "alt": "Five boys of the Shabbos Street Club look up at a red-brick clock tower against a golden winter sky."
   }
  ],
+ "next": [
+  {
+   "text": "Gavriel was in charge of the hot-water urn for the Sunday siyum breakfast. He filled it, but he was busy talking and forgot to plug it in. After davening, the water was cold. Gavriel’s ears went red. “It’s my fault,” he said. He ran to boil water in pots, and the breakfast was only a little late.",
+   "pic": "/pics/core-math-meas0405-today.webp",
+   "alt": "In a shul kitchen on a weekday morning, a boy fills a hot-water urn while another weighs a bag of pretzels.",
+   "asks": [
+    {
+     "q": "How does Gavriel feel when the water is cold?",
+     "choices": [
+      "Embarrassed",
+      "Proud",
+      "Happy to be talking"
+     ],
+     "answer": "Embarrassed",
+     "proof": [
+      "Gavriel’s ears went red."
+     ],
+     "slot": "feel",
+     "icon": "who",
+     "label": "Feels:"
+    },
+    {
+     "q": "What is Gavriel like?",
+     "choices": [
+      "He says it is his fault and fixes it",
+      "He blames others",
+      "He lets the breakfast be very late"
+     ],
+     "answer": "He says it is his fault and fixes it",
+     "proof": [
+      "It’s my fault,",
+      "He ran to boil water in pots"
+     ],
+     "proofAll": true,
+     "partNote": "Yes! Now find the other part.",
+     "slot": "trait",
+     "icon": "what",
+     "label": "He is:"
+    },
+    {
+     "q": "What happens because Gavriel owns up and acts fast?",
+     "choices": [
+      "The breakfast is cancelled",
+      "The boys still get their breakfast soon",
+      "Nobody finds out about the urn"
+     ],
+     "answer": "The boys still get their breakfast soon",
+     "proof": [
+      "the breakfast was only a little late"
+     ],
+     "slot": "then",
+     "icon": "when",
+     "label": "So then:"
+    }
+   ]
+  }
+ ],
  "mix": [
   {
    "from": "T-0010",
@@ -742,10 +800,10 @@ RDR(Object.assign({ code: 'RDG.RR0017.L03', game: { game: 'word-tower', skill: '
      ]
     ],
     "proofAll": true,
-    "partNote": "Good. Now find the word that flips it.",
-    "pickHint": "Find the word but. It flips to the opposite. What is the opposite of noisy?",
-    "hint": "Find the word that flips it. Then find what it flips.",
-    "showWhy": "The market was noisy. But flips it. So the shul was the opposite: very quiet.",
+    "partNote": "Good. Now find the word that says opposite.",
+    "pickHint": "Find the word but. The next part is the opposite. What is the opposite of noisy?",
+    "hint": "Find the word that says opposite. Then find the opposite part.",
+    "showWhy": "The market was noisy. But says opposite. So the shul was the opposite: very quiet.",
     "slot": "silent",
     "icon": "what",
     "label": "silent:",
@@ -767,8 +825,8 @@ RDR(Object.assign({ code: 'RDG.RR0017.L03', game: { game: 'word-tower', skill: '
       ]
      ],
      "proofAll": true,
-     "partNote": "Good. Now find the word that flips it.",
-     "hint": "Find the word that flips it. Then find what it flips."
+     "partNote": "Good. Now find the word that says opposite.",
+     "hint": "Find the word that says opposite. Then find the opposite part."
     }
    }
   }

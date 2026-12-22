@@ -78,7 +78,7 @@ RDR(Object.assign({ code: 'RDG.RR0027.L06', game: { game: 'word-tower', skill: '
      "mark": "I want to say up front that I am a fair person."
     },
     {
-     "say": "Now split the page. These are judging words, Chaim's opinion of Reuven, not facts.",
+     "say": "Now look at these words. These are judging words, Chaim's opinion of Reuven, not facts.",
      "mark": "the most stuck-up boy ever"
     },
     {
@@ -105,7 +105,8 @@ RDR(Object.assign({ code: 'RDG.RR0027.L06', game: { game: 'word-tower', skill: '
     ],
     "answer": "He decides Reuven is a favorite who gets away with things.",
     "proof": [
-     "Some boys get special treatment."
+     "Some boys get special treatment.",
+     "To me that proved it."
     ],
     "hint": "Find the end of the page, where Chaim says what the late notes 'proved' to him.",
     "pickHint": "Chaim does not ask anyone. He decides. What does he decide?",
@@ -178,7 +179,9 @@ RDR(Object.assign({ code: 'RDG.RR0027.L06', game: { game: 'word-tower', skill: '
     ],
     "answer": "The bag Reuven held so tight.",
     "proof": [
-     "He was keeping it flat for his father."
+     "He was keeping it flat for his father.",
+     "I was thinking about the bag he always held so tight, and how I had decided he was guarding it from us.",
+     "It was the newspaper."
     ],
     "hint": "Go back to the first page in your mind. What did Reuven hold against his chest? Now find what it really was.",
     "pickHint": "Think back to the first page. What did Chaim think Reuven was guarding?",
@@ -212,7 +215,10 @@ RDR(Object.assign({ code: 'RDG.RR0027.L06', game: { game: 'word-tower', skill: '
     ],
     "answer": "Chaim goes to Reuven's row and greets him first.",
     "proof": [
-     "I sat down next to Reuven.",
+     [
+      "I sat down next to Reuven.",
+      "The next morning I got on the bus and walked to the last row."
+     ],
      "\"Good morning,\" I said."
     ],
     "proofAll": true,
@@ -407,7 +413,10 @@ RDR(Object.assign({ code: 'RDG.RR0027.L06', game: { game: 'word-tower', skill: '
      ],
      "answer": "One of the boys, in first person",
      "proof": [
-      "My friends and I play ball"
+      "My friends and I play ball",
+      "Mr. Klein shouts at us every afternoon.",
+      "We named him the Siren.",
+      "We play on the sidewalk now, and we wave when we pass his porch."
      ],
      "slot": "teller",
      "label": "Who tells it?"
@@ -452,7 +461,8 @@ RDR(Object.assign({ code: 'RDG.RR0027.L06', game: { game: 'word-tower', skill: '
      ],
      "answer": "He now sees Mr. Klein as someone looking out for them.",
      "proof": [
-      "We play on the sidewalk now, and we wave when we pass his porch."
+      "We play on the sidewalk now, and we wave when we pass his porch.",
+      "Since Tuesday, nobody calls him the Siren."
      ],
      "slot": "change",
      "label": "View now?"
@@ -464,6 +474,59 @@ RDR(Object.assign({ code: 'RDG.RR0027.L06', game: { game: 'word-tower', skill: '
    "say": "You can tell how an author builds a narrator's point of view, and see past it!",
    "pic": "/pics/g7-lit-new-boy-seat.webp",
    "alt": "In a classroom, a boy keeps his hand on the empty chair beside him and smiles at a shy new boy."
+  }
+ ],
+ "next": [
+  {
+   "text": "My new chavrusa, Eliezer, yawns all through first seder. Huge yawns, with his whole face. I was sure he thought the Gemara was boring, and to be honest, it made me feel boring too. Then on Friday I went to Gold's Bakery at six in the morning for my mother's challah order. Eliezer was behind the counter in a white apron, flour up to his elbows, sliding trays out of the oven. \"My uncle's helper is sick,\" he said. \"I've been here since four.\" On Sunday I brought him a coffee before seder. He drank it in three gulps and asked me the hardest question I had heard all week.",
+   "pic": "/pics/w48-bakery-friday.webp",
+   "alt": "Friday morning in a kosher bakery: a boy braids challah while friends watch.",
+   "asks": [
+    {
+     "q": "What did the narrator first decide about Eliezer?",
+     "choices": [
+      "That Eliezer found their learning boring.",
+      "That Eliezer was sick.",
+      "That Eliezer did not like the narrator."
+     ],
+     "answer": "That Eliezer found their learning boring.",
+     "proof": [
+      "I was sure he thought the Gemara was boring,"
+     ],
+     "slot": "teller",
+     "label": "First view?"
+    },
+    {
+     "q": "What did the narrator miss?",
+     "choices": [
+      "Eliezer was tired from working at the bakery before dawn.",
+      "Eliezer did not need the coffee.",
+      "Eliezer was a baker's son."
+     ],
+     "answer": "Eliezer was tired from working at the bakery before dawn.",
+     "proof": [
+      "\"I've been here since four.\""
+     ],
+     "slot": "miss",
+     "label": "Missed?"
+    },
+    {
+     "q": "How does the narrator's view of Eliezer change?",
+     "choices": [
+      "He now respects Eliezer and wants to be kind to him.",
+      "He still thinks Eliezer finds their learning boring.",
+      "He is angry that Eliezer yawned all through seder."
+     ],
+     "answer": "He now respects Eliezer and wants to be kind to him.",
+     "proof": [
+      "Eliezer was behind the counter in a white apron, flour up to his elbows, sliding trays out of the oven.",
+      "On Sunday I brought him a coffee before seder."
+     ],
+     "proofAll": true,
+     "slot": "change",
+     "label": "View now?"
+    }
+   ]
   }
  ],
  "mix": [
@@ -481,7 +544,8 @@ RDR(Object.assign({ code: 'RDG.RR0027.L06', game: { game: 'word-tower', skill: '
     ],
     "answer": "Ari comes home with a notebook full of interviews.",
     "proof": [
-     "He had interviewed the mailman, the snowplow driver"
+     "He had interviewed the mailman, the snowplow driver",
+     "On Wednesday his little brother Ari came in with red cheeks and a wet notebook."
     ],
     "hint": "Find the day something new arrives that Shmuel did not expect.",
     "pickHint": "Which event comes after 'ruined' and changes what happens next?",

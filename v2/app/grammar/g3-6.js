@@ -13,7 +13,7 @@ var WM = 'Which end mark fits?', CQ = 'What is it?';
 GRU({
   id: 'gr-g3-6', code: 'MECH.L03.02', game: { game: 'case', skill: 'MECH.L03.02' },
   alt: { 'Pet the baby goat!': ['Feed the baby goat!', 'Hug the baby goat!'] },
-  skill: 'I can end a command or an exclamation with the right mark.',
+  skill: 'I can end commands and exclamations right.',
   builds: 'Level 3, Lesson 5: exclamations',
   photos: [['/pics/g1-barn-p3.webp', 'Shmuli, Eli and Abba laugh and eat at a long table with jam jars and challah'], ['/pics/g1-barn-p6.webp', 'Shmuli and Eli kneel in the hay as Zeidy holds up a lantern by a mother goat and her baby'], ['/pics/g1-barn-p7.webp', 'Shmuli gently pets a soft baby goat while Eli claps']],
   hook: { label: 'The barn party', title: 'Calm or <em>strong</em>?',
@@ -81,7 +81,7 @@ GRU({
     why: 'Abba shouted it fast. A strong command ends with an exclamation mark: <b>Grab the rope!</b>', pay: 'Sharp ears!',
     fix: B('Grab the rope!', 'Fix it. Build it.', 'A strong command: <b>Grab the rope!</b>', ['.']) },
   mixed: [
-    P('What is it?', sh('Fed the goats.'), ['a command (do it now)', 'a fragment (no who)', 'a question (it asks)'], 1, 'It already happened, and it does not say who. A fragment.'),
+    P('What is it?', sh('Fed the goats.'), ['a command (do it now)', 'not whole (no who)', 'a question (it asks)'], 1, 'It does not say who fed the goats. It is not whole.'),
     P('Which line is written right?', '', ['Can Eli pet the goat?', 'can Eli pet the goat?', 'Can eli pet the goat?'], 0, 'Capital start, capital name, question mark: <b>Can Eli pet the goat?</b>'),
     P('Which question matches?', sh('The barn is warm.'), ['The barn is warm?', 'Is the barn warm?', 'Warm is the barn?'], 1, 'Move <b>is</b> to the front: <b>Is the barn warm?</b>')
   ],

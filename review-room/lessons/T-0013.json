@@ -86,7 +86,9 @@
     ],
     "answer": "Avi's volcano kept failing until a friend found the problem, and Avi thanked him.",
     "proof": [
-     "His friend Gershon noticed that the baking soda was very old."
+     "His friend Gershon noticed that the baking soda was very old.",
+     "Every time he tried, it only fizzed a little.",
+     "With a fresh box, the volcano bubbled over, and Avi thanked Gershon in his speech."
     ],
     "pickHint": "A summary tells the big events in order, with no opinions. Which one has the problem, the fix and the end?",
     "hint": "Find who solved the problem, and how.",
@@ -228,7 +230,9 @@
     ],
     "answer": "That Mr. Weiss leaves so he can be home before night falls.",
     "proof": [
-     "By the end of Shalosh Seudos, it's night."
+     "By the end of Shalosh Seudos, it's night.",
+     "Then he walked home, very slowly, close to the houses, while the sky turned from blue to gray to black.",
+     "He was thinking about the big letters in the siddur, and the page number Mr. Weiss had asked for twice, and the long look down the dark steps."
     ],
     "hint": "Look at how Mr. Weiss walks home and what the sky is doing. Why would the time it gets dark matter?",
     "pickHint": "Natan is putting clues together about Mr. Weiss, not about himself.",
@@ -338,7 +342,8 @@
     ],
     "answer": "He offers his company and never hints at the real reason.",
     "proof": [
-     "He had not said one word about eyes, or the dark, or steps."
+     "He had not said one word about eyes, or the dark, or steps.",
+     "I would like the company."
     ],
     "hint": "Read what Natan said to Mr. Weiss, and what he did NOT say.",
     "pickHint": "Think of Natan's problem: help without shaming. Which choice does that?",
@@ -367,11 +372,11 @@
    "ask": {
     "q": "How does Mr. Weiss's answer show the plan worked?",
     "choices": [
-     "He makes it a fair trade, so he can accept help with dignity.",
+     "He makes it a fair trade, so he can take help without feeling ashamed.",
      "He tells Natan politely that he does not need anyone's help at all.",
      "He takes the cake to show he can carry it himself."
     ],
-    "answer": "He makes it a fair trade, so he can accept help with dignity.",
+    "answer": "He makes it a fair trade, so he can take help without feeling ashamed.",
     "proof": [
      "You will hold the cake, and I will hold your arm."
     ],
@@ -401,20 +406,24 @@
    "ask": {
     "q": "Which sentence is the theme: what the whole story teaches about life?",
     "choices": [
-     "Real kindness helps a person and protects his dignity.",
+     "Real kindness helps a person without making him feel ashamed.",
      "Old men should not walk home in the dark.",
      "Natan walks Mr. Weiss home every week.",
      "Helping works best when you tell a person plainly what is wrong with him."
     ],
-    "answer": "Real kindness helps a person and protects his dignity.",
+    "answer": "Real kindness helps a person without making him feel ashamed.",
     "proof": [
-     "Even the herring would taste better.",
+     [
+      "Even the herring would taste better.",
+      "I think I will stay for Shalosh Seudos",
+      "If someone could walk me home after, I would sing better."
+     ],
      "every week, all winter long."
     ],
     "hint": "A theme is a full sentence about life, not what happened and not one word. Which choice fits the problem AND the ending?",
     "pickHint": "One choice is only what happened. One is only a topic. Which one is a lesson for anyone?",
     "slot": "glass",
-    "fill": "kindness that protects dignity",
+    "fill": "kindness that does not shame",
     "proofAll": true,
     "partNote": "That shows Mr. Weiss is happy again. Now find how long Natan kept it up.",
     "twin": {
@@ -525,7 +534,8 @@
      ],
      "answer": "Making room for someone new can matter more than our own comfort.",
      "proof": [
-      "He waited at the door for Dovi."
+      "He waited at the door for Dovi.",
+      "By the end of the week, Shimmy did not race up the stairs anymore."
      ],
      "hint": "Compare Shimmy at the start and at the end. What changed in him?",
      "pickHint": "A theme is a full sentence that fits the whole story.",
@@ -586,7 +596,10 @@
      ],
      "answer": "Elchonon skips a ball game to teach his neighbor to ride a bike, and Yossi learns to ride alone.",
      "proof": [
-      "Yossi rode all the way to the corner by himself"
+      "Yossi rode all the way to the corner by himself",
+      "He put his glove on the steps and held the back of the seat.",
+      "For an hour he ran beside the bike, up and down the block, until his legs ached.",
+      "Elchonon never made it to the game."
      ],
      "slot": "what",
      "label": "Summary?"
@@ -618,7 +631,10 @@
     ],
     "answer": "Owning up to a mistake earns people's trust.",
     "proof": [
-     "Instead he wrote a note, in his neatest handwriting,",
+     [
+      "Instead he wrote a note, in his neatest handwriting,",
+      "It said what happened, and that he would pay for a new one from his own savings."
+     ],
      "He handed him the car keys to hold, the way he only did with the big boys"
     ],
     "slot": "glass",
@@ -635,7 +651,8 @@
     ],
     "answer": "To tell the truth when he could have hidden it.",
     "proof": [
-     "Instead he wrote a note,"
+     "Instead he wrote a note,",
+     "It said what happened, and that he would pay for a new one from his own savings."
     ],
     "slot": "what",
     "label": "Choice?"
@@ -649,7 +666,10 @@
     ],
     "answer": "Moshe breaks Bubby's dish, writes a note owning up, and Tatty takes him to buy a new one.",
     "proof": [
-     "It broke into three pieces.",
+     [
+      "It broke into three pieces.",
+      "Moshe was alone in the kitchen when he knocked Bubby's blue dish off the counter."
+     ],
      "Instead he wrote a note",
      "We are going to buy Bubby a dish."
     ],
@@ -700,9 +720,9 @@
   "g10_interesting": 4,
   "g11_connection": 5,
   "g12_independentProof": 4,
-  "scoredBy": "fresh reviewer (did not write it)",
+  "scoredBy": "fresh reviewer agent for session_016N866w1UakZ7PjeXrUbgpR, re-review rr-g68-fresh2.json (did not write or fix it)",
   "scoredVersion": 8,
-  "date": "2026-12-15",
+  "date": "2026-12-22",
   "fixedAfterScoring": [
    "14 Dec 2026: audit upgrade: review page from Grade 5, 10 twins with two twins scenes, a build-the-because scene, hook line cut to 40 words, balanced answer lengths.",
    "14 Dec 2026 upgrade review: every must-fix and should-fix applied.",
@@ -814,6 +834,10 @@
    },
    {
     "q": "Pick the fair summary, with no opinions in it.",
+    "ok": "yes"
+   },
+   {
+    "q": "Why did Natan's plan work? Say it with proof.",
     "ok": "yes"
    }
   ],

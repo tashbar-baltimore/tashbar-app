@@ -172,10 +172,13 @@
     "answer": "Tzvi Hirsch, inside the story: first person",
     "proof": [
      "She knocked me right over",
-     "I was laughing and crying at the same time"
+     "I was laughing and crying at the same time",
+     "The first thing I remember is the dog.",
+     "I was lying flat on my back on the rock",
+     "ran straight across our stone arrow"
     ],
     "pickHint": "Who is the dog licking? Who says \"me\"?",
-    "hint": "Tap two places where the teller says I or me about himself.",
+    "hint": "Tap a place where the teller says I or me.",
     "kind": "first person: clue words",
     "twin": {
      "text": "The bus stopped short, and my lunch bag flew off the seat. I grabbed for it and missed. Eli laughed so hard he fell into the aisle. I laughed too, even with my sandwich on the floor.",
@@ -360,7 +363,11 @@
     "answer": "A teller outside the story: third person",
     "proof": [
      "He counted",
-     "Reb Akiva felt as if the ground had dropped out from under him"
+     "Reb Akiva felt as if the ground had dropped out from under him",
+     "Reb Akiva did what he always did.",
+     "He had left camp with ten boys.",
+     "Then he did what counselors are trained to do.",
+     "He made himself breathe slowly."
     ],
     "pickHint": "Does the teller say \"I counted\" or \"he counted\"?",
     "hint": "Find words that talk ABOUT Reb Akiva from outside: he, or his name.",
@@ -437,7 +444,10 @@
     ],
     "answer": "Tell what happened in two places at the same time",
     "proof": [
-     "Back at camp, nobody felt like eating supper.",
+     [
+      "Back at camp, nobody felt like eating supper.",
+      "Rabbi Weiss gathered the whole camp in the dining room"
+     ],
      "Up on the mountain, the searchers spread out across the west slope."
     ],
     "proofAll": true,
@@ -527,7 +537,13 @@
      "answer": "Dovid: first person",
      "proof": [
       "I had not slept all night",
-      "those were my friends"
+      "those were my friends",
+      "The ranger let me stand behind her",
+      "I saw it",
+      "I wondered if they were cold.",
+      "I wondered if they were scared.",
+      "I could not tell from up there.",
+      "But I knew one thing for sure"
      ],
      "pickHint": "Who stands behind the ranger? Who says I?",
      "hint": "Find a line where the teller says I or my.",
@@ -562,7 +578,8 @@
      "answer": "How the two boys on the rock feel",
      "proof": [
       "I could not tell from up there",
-      "I wondered if they were scared"
+      "I wondered if they were scared",
+      "I wondered if they were cold."
      ],
      "pickHint": "He can see the screen. Can he see inside the boys?",
      "hint": "Find where he says he could not tell.",
@@ -610,7 +627,9 @@
      "answer": "The one Avrumi wrote",
      "proof": [
       "My arms ached",
-      "I set the last stone"
+      "I set the last stone",
+      "I looked at Tzvi Hirsch and hoped he would not run off again.",
+      "I could not know what he was thinking."
      ],
      "slot": "first",
      "label": "First person?",
@@ -677,7 +696,11 @@
     "answer": "Outside teller: third person",
     "proof": [
      "Shmuly Rosen chewed his pencil",
-     "He had slept through the whole night"
+     "He had slept through the whole night",
+     "He wished he had been awake for it.",
+     "Nosson sat quietly with his cereal.",
+     "Nobody had asked him anything yet",
+     "He knew what he had seen."
     ],
     "slot": "teller",
     "label": "Teller?",
@@ -742,9 +765,9 @@
   "g10_interesting": 4,
   "g11_connection": 4,
   "g12_independentProof": 4,
-  "scoredBy": "fresh reviewer, delta review of changedQs (did not write it)",
+  "scoredBy": "fresh reviewer RR-G45 re-review (did not write it); every answer worked from its text; proof check of the changed questions",
   "scoredVersion": 6,
-  "date": "2026-12-18",
+  "date": "2026-12-22",
   "wrongAnswers": [],
   "proofCheck": [
    {

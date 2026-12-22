@@ -20,8 +20,8 @@ RDR(Object.assign({ code: 'RDG.RR0007.L06', game: { game: 'word-tower', skill: '
    "pic": "/pics/read-lit-c68-key-red-string.webp",
    "alt": "An old rabbi lays a brass key on a faded red string on a table as five boys lean in to look.",
    "title": "The Locked Archive",
-   "say": "A room locked for over fifty years. A key on a red string. A drawer that should be full. You are on the school newspaper team. Every claim in the case file needs proof from the text.",
-   "button": "Open the case file"
+   "say": "A room locked for over fifty years. A key on a red string. A drawer that should be full. You are on the school newspaper team. Every answer needs proof from the story.",
+   "button": "Start reading"
   },
   {
    "type": "tip",
@@ -82,7 +82,7 @@ RDR(Object.assign({ code: 'RDG.RR0007.L06', game: { game: 'word-tower', skill: '
      "mark": "was really a supply closet with a window."
     },
     {
-     "say": "Claim 2: the boys were caught off guard by the menahel's visit. The text never says so. What shows it?",
+     "say": "Claim 2: the boys did not expect the menahel's visit. The text never says so. What shows it?",
      "mark": "He had never come to the closet before."
     },
     {
@@ -90,7 +90,7 @@ RDR(Object.assign({ code: 'RDG.RR0007.L06', game: { game: 'word-tower', skill: '
      "mark": "The five boys stood up so fast that Eli Mizrahi's chair fell over."
     },
     {
-     "say": "And the key goes in my case file. It is the first clue of the case.",
+     "say": "I will remember the key. It is the first clue of the case.",
      "mark": "brass key tied to a faded red string."
     }
    ],
@@ -114,7 +114,8 @@ RDR(Object.assign({ code: 'RDG.RR0007.L06', game: { game: 'word-tower', skill: '
     ],
     "answer": "Tell how the yeshiva got started, for a special issue",
     "proof": [
-     "I want the whole story of how this yeshiva began."
+     "I want the whole story of how this yeshiva began.",
+     "At the Melava Malka in six weeks, I want every family to take home a special issue of The Beacon."
     ],
     "pickHint": "This one is said outright. Read what Rabbi Rosen says he wants.",
     "hint": "Find the sentence where he says \"I want.\" That is your proof.",
@@ -364,7 +365,8 @@ RDR(Object.assign({ code: 'RDG.RR0007.L06', game: { game: 'word-tower', skill: '
     "answer": "It matches the candy Reb Feivel gave him",
     "proof": [
      [
-      "a smell he knew from twenty minutes before"
+      "a smell he knew from twenty minutes before",
+      "He put his hand in his pocket and felt the peppermint Reb Feivel had given him."
      ],
      [
       "It was the same kind"
@@ -549,7 +551,8 @@ RDR(Object.assign({ code: 'RDG.RR0007.L06', game: { game: 'word-tower', skill: '
       ],
       "answer": "Go away for Shabbos",
       "proof": [
-       "A paper with a hotel address was tucked in the pocket."
+       "A paper with a hotel address was tucked in the pocket.",
+       "On top lay his Shabbos suit and his tallis bag."
       ],
       "hint": "Look at what is packed, and at the paper in the pocket. Where is he going?"
      }
@@ -632,6 +635,86 @@ RDR(Object.assign({ code: 'RDG.RR0007.L06', game: { game: 'word-tower', skill: '
    "say": "Every claim, proved from the text. Good reporting!",
    "pic": "/pics/read-lit-c68-boiler-room-tea.webp",
    "alt": "In a boiler room, a boy hands a cup of tea to the laughing custodian, who holds up a ring of keys."
+  }
+ ],
+ "next": [
+  {
+   "text": "Reb Shimon the sofer let Dovi watch him work after school. Before he wrote a single letter, he washed his hands with care. He held his quill up to the light, frowned, and cut its tip again with a tiny knife. When Dovi's sleeve brushed the parchment, Reb Shimon gently moved his arm away without a word. By six o'clock he had written only four lines.\n\n\"Four lines?\" said Dovi.\n\n\"That's all?\"\n\nReb Shimon blew on the wet ink.\n\n\"Four lines with no mistakes,\" he said.\n\n\"That is a good day.\"",
+   "pic": "/pics/read-comp-sofer-quill.webp",
+   "alt": "A sofer holds a quill over blank ruled parchment while a boy points.",
+   "asks": [
+    {
+     "q": "What does Reb Shimon care about most in his work?",
+     "choices": [
+      "Finishing as fast as he can",
+      "Getting every letter exactly right",
+      "Teaching Dovi to write"
+     ],
+     "answer": "Getting every letter exactly right",
+     "proof": [
+      "Four lines with no mistakes",
+      "cut its tip again with a tiny knife"
+     ],
+     "slot": "care",
+     "label": "What he cares about",
+     "icon": "what",
+     "kind": "inferred"
+    },
+    {
+     "q": "How does Dovi feel about the four lines?",
+     "choices": [
+      "Surprised there are so few",
+      "Worried he ruined the parchment",
+      "Bored and ready to leave"
+     ],
+     "answer": "Surprised there are so few",
+     "proof": [
+      [
+       "\"Four lines?\" said Dovi."
+      ],
+      [
+       "\"That's all?\""
+      ]
+     ],
+     "slot": "feel",
+     "label": "How Dovi feels",
+     "icon": "who",
+     "kind": "inferred: feeling",
+     "proofAll": true,
+     "partNote": "Good. Now find the other thing Dovi says."
+    },
+    {
+     "q": "What does the story say outright about Reb Shimon's day?",
+     "choices": [
+      "Only a few lines were done by evening.",
+      "He is the most careful sofer in town.",
+      "He never makes a single mistake."
+     ],
+     "answer": "Only a few lines were done by evening.",
+     "proof": [
+      "By six o'clock he had written only four lines."
+     ],
+     "slot": "out",
+     "label": "Said outright",
+     "icon": "glass"
+    },
+    {
+     "q": "\"Reb Shimon cares more about being right than being fast.\" Is that said outright or figured out?",
+     "choices": [
+      "Figured out, from how few lines he wrote with no mistakes",
+      "Said outright, when he says it is a good day",
+      "Said outright, when he cuts the quill again"
+     ],
+     "answer": "Figured out, from how few lines he wrote with no mistakes",
+     "proof": [
+      "By six o'clock he had written only four lines.",
+      "Four lines with no mistakes"
+     ],
+     "slot": "apart",
+     "label": "Outright or figured?",
+     "icon": "what"
+    }
+   ]
   }
  ],
  "mix": [

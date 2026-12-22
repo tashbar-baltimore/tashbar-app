@@ -20,9 +20,9 @@
    "sourceVersion": "tashbar-app main @ fe0ac77, 2026-12-14",
    "seenHow": "source only; no live playthrough"
   },
-  "playedVersion": 6,
-  "playedBy": "session play robot (build-kit/play-record.js): laptop 1366x768 and phone 390x844, 2+ misses on purpose",
-  "playedDate": "2026-12-18"
+  "playedVersion": 7,
+  "playedBy": "robot v2/tests/g2-math-pv.js on the 2.0 page reading/t0028: laptop 1366x768 and phone 390, all right and with misses, reached Done (commit 659476a89, RR-PLAYER session)",
+  "playedDate": "2026-12-22"
  },
  "skill": {
   "iCan": "I can tell how an author builds and contrasts the points of view of different characters, prove each view with their words, thoughts and actions, and tell what the reader knows that a character does not.",
@@ -156,7 +156,9 @@
     ],
     "answer": "As good news, because Zeidy will live close by.",
     "proof": [
-     "That meant Zeidy for Shabbos lunch every week,"
+     "That meant Zeidy for Shabbos lunch every week,",
+     "Zeidy was moving to an apartment two blocks from them.",
+     "Two blocks!"
     ],
     "hint": "Find what Shuey thinks the move will mean for him, week after week.",
     "pickHint": "Shuey runs up the steps two at a time. Is he sad?",
@@ -226,7 +228,8 @@
     ],
     "answer": "He was trying to help, and Nachum snapped at him.",
     "proof": [
-     "Helping was the whole point."
+     "Helping was the whole point.",
+     "He had wanted to help."
     ],
     "hint": "We are inside Shuey's head now. What did Shuey want to do in the attic?",
     "pickHint": "The same moment, seen by Shuey. What did he want?",
@@ -262,7 +265,9 @@
     "answer": "Zeidy is quietly helping a poor young couple buy a home.",
     "proof": [
      "Zeidy had set the price low enough that they could afford it.",
-     "He had not told the boys why he was really selling."
+     "He had not told the boys why he was really selling.",
+     "A young couple from shul, with a baby and very little money, needed a house near the shul.",
+     "He had not told anyone."
     ],
     "hint": "This part is inside Zeidy's head. Find the second reason he has told no one.",
     "pickHint": "Zeidy keeps a secret. Is it about the lamp, or about who will live in the house?",
@@ -375,14 +380,16 @@
      "choices": [
       "As wasted time that will make them miss things.",
       "As a chance to learn some Gemara, the same as Pinchas.",
-      "As a punishment, because the buses are always late on purpose"
+      "As a fun break, the same as Pinchas"
      ],
      "answer": "As wasted time that will make them miss things.",
      "proof": [
-      "They would miss the opening."
+      "They would miss the opening.",
+      "They would miss the breakfast.",
+      "Yehuda sat on the curb and checked his watch every thirty seconds."
      ],
      "hint": "We are with Yehuda first. What does he keep thinking about?",
-     "pickHint": "He checks his watch every thirty seconds. Happy or upset?",
+     "pickHint": "How often does he look at the time? Happy or upset?",
      "slot": "v1",
      "twin": {
       "text": "The rain started just as the boys reached the park. Shimon stamped his foot. \"Now the whole game is ruined!\" His brother Akiva pulled on his boots and ran for the biggest puddle.",
@@ -589,9 +596,9 @@
   "g10_interesting": 4,
   "g11_connection": 4,
   "g12_independentProof": 4,
-  "scoredBy": "fresh reviewer, delta review of changedQs (did not write it)",
-  "scoredVersion": 6,
-  "date": "2026-12-18",
+  "scoredBy": "fresh reviewer agent for session_016N866w1UakZ7PjeXrUbgpR, re-review rr-g68-fresh2.json (did not write or fix it)",
+  "scoredVersion": 7,
+  "date": "2026-12-22",
   "wrongAnswers": [],
   "proofCheck": [
    {
@@ -678,6 +685,10 @@
     "q": "How does Mendy feel about the cholent?",
     "ok": "yes",
     "note": "All three same shape; Worried is the father's feeling, Annoyed from 'up before dawn'; proof alone shows he loves the smell."
+   },
+   {
+    "q": "How does Nachum see Zeidy's sale? Say it with proof.",
+    "ok": "yes"
    }
   ],
   "mustFix": [],

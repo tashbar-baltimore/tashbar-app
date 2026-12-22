@@ -74,6 +74,10 @@ RDR(Object.assign({ code: 'RDG.RR0024.L03', game: { game: 'word-tower', skill: '
    "say": "Watch me. Shimmy has a view. Do the clues agree with him?",
    "demo": [
     {
+     "say": "The narrator is the one who tells the story.",
+     "mark": ""
+    },
+    {
      "say": "Shimmy's view: somebody did it on purpose. That is what HE thinks.",
      "mark": "“Somebody popped it on purpose!”"
     },
@@ -271,7 +275,7 @@ RDR(Object.assign({ code: 'RDG.RR0024.L03', game: { game: 'word-tower', skill: '
    "alt": "Two small blue eggs in a bird's nest.",
    "text": "“I am sorry I am late,” Chaim said. “On the way here, I saw this nest on the sidewalk. The wind blew it out of the tree. There are two eggs inside.”\n\nThe boys looked. Two tiny blue eggs sat in the nest.",
    "ask": {
-    "q": "What does Chaim say kept him?",
+    "q": "What does Chaim say made him late?",
     "choices": [
      "He found a fallen nest with eggs in it.",
      "The wind blew him off his path to the club.",
@@ -285,7 +289,7 @@ RDR(Object.assign({ code: 'RDG.RR0024.L03', game: { game: 'word-tower', skill: '
     "hint": "Find what Chaim saw on the sidewalk.",
     "twin": {
      "text": "“Sorry I'm late,” said Leibel. “A little kitten was stuck under a car. I stayed until it came out.”",
-     "q": "What does Leibel say kept him?",
+     "q": "What does Leibel say made him late?",
      "choices": [
       "He waited to help an animal",
       "He was playing with the kitten",
@@ -542,13 +546,13 @@ RDR(Object.assign({ code: 'RDG.RR0024.L03', game: { game: 'word-tower', skill: '
      "label": "Clues say:"
     },
     {
-     "q": "Now YOU: was Yossi's day really ruined? Say your view from the clues.",
+     "q": "Now YOU: was it the worst day ever for everyone? Use the clues.",
      "choices": [
-      "It was not ruined. Ari found a fun game.",
-      "It was ruined. They could not play outside.",
-      "It was not ruined. The rain stopped soon."
+      "No. Ari found a fun game.",
+      "Yes. Nobody had any fun at all.",
+      "No. The rain stopped soon."
      ],
-     "answer": "It was not ruined. Ari found a fun game.",
+     "answer": "No. Ari found a fun game.",
      "proof": [
       "Ari had a new game.",
       "He cheered for the fast one."
@@ -564,6 +568,75 @@ RDR(Object.assign({ code: 'RDG.RR0024.L03', game: { game: 'word-tower', skill: '
    "say": "You can tell your own view from a character's, and prove it!",
    "pic": "/pics/core-f-cast-b23.webp",
    "alt": "Four boys in a garage clubhouse with a map and jars of gears. Their grandfather stands in the doorway."
+  }
+ ],
+ "next": [
+  {
+   "text": "A dove sat on her nest in the bush by the door. “Shoo!” said Mendy. “That bird is in the way.” Zeidy held his arm. “Walk around her,” he said softly. “She is keeping her eggs warm.”",
+   "pic": "/pics/dove-sitting-on-its-nest.webp",
+   "alt": "A dove sitting on its nest in a green bush.",
+   "asks": [
+    {
+     "q": "How does Mendy see the dove?",
+     "choices": [
+      "As a bother.",
+      "As a mother keeping eggs safe.",
+      "As a bird that is afraid of him."
+     ],
+     "answer": "As a bother.",
+     "proof": [
+      "That bird is in the way."
+     ],
+     "slot": "mendy",
+     "icon": "who",
+     "label": "Mendy thinks:"
+    },
+    {
+     "q": "How does Zeidy see her?",
+     "choices": [
+      "As a mother bird with an important job.",
+      "As a bird that is in the way of the door.",
+      "As a bird that should fly off."
+     ],
+     "answer": "As a mother bird with an important job.",
+     "proof": [
+      "She is keeping her eggs warm."
+     ],
+     "slot": "zaidy",
+     "icon": "who",
+     "label": "Zeidy thinks:"
+    },
+    {
+     "q": "What does the narrator tell us for sure?",
+     "choices": [
+      "A bird had made her home near the entrance.",
+      "Mendy was scared of the bird.",
+      "The dove was in the way of the door."
+     ],
+     "answer": "A bird had made her home near the entrance.",
+     "proof": [
+      "A dove sat on her nest in the bush by the door."
+     ],
+     "slot": "sure",
+     "icon": "what",
+     "label": "for sure:"
+    },
+    {
+     "q": "Now YOU: was Mendy right about the dove? Say your view from the clues.",
+     "choices": [
+      "He was wrong. She was caring for her eggs.",
+      "He was right. She sat in the way by the door.",
+      "He was wrong. Her nest was far from the door."
+     ],
+     "answer": "He was wrong. She was caring for her eggs.",
+     "proof": [
+      "She is keeping her eggs warm."
+     ],
+     "slot": "mine",
+     "icon": "glass",
+     "label": "my view:"
+    }
+   ]
   }
  ],
  "mix": [

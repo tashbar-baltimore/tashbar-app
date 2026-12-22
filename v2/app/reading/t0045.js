@@ -569,6 +569,61 @@ RDR(Object.assign({ code: 'RDG.RR0045.L03', game: { game: 'word-tower', skill: '
    "alt": "The four boys of the club work at a table in the workshop while Zeidy watches and smiles."
   }
  ],
+ "next": [
+  {
+   "text": "Dovid was all ears when Rabbi Feld told a story in class. He did not miss one word. Shimon said, “That story was over my head. I did not get it.”",
+   "pic": "/pics/empty-classroom-desks.webp",
+   "alt": "An empty classroom with rows of desks and chairs facing the board.",
+   "asks": [
+    {
+     "q": "Dovid was all ears. What does that mean?",
+     "choices": [
+      "He listened closely.",
+      "He heard every noise in the room.",
+      "He stopped listening to Rabbi Feld."
+     ],
+     "answer": "He listened closely.",
+     "proof": [
+      "He did not miss one word."
+     ],
+     "slot": "ears",
+     "icon": "what",
+     "label": "all ears:"
+    },
+    {
+     "q": "The story was over his head. What does that mean?",
+     "choices": [
+      "It was too hard to understand.",
+      "It was so long that he got bored.",
+      "Shimon did not want to listen."
+     ],
+     "answer": "It was too hard to understand.",
+     "proof": [
+      "I did not get it."
+     ],
+     "slot": "head",
+     "icon": "glass",
+     "label": "over my head:"
+    },
+    {
+     "q": "Rabbi Feld told a story in class. What do those words tell you?",
+     "choices": [
+      "He really told a story out loud.",
+      "Shimon told the story to the class.",
+      "The story went over the boys’ heads."
+     ],
+     "answer": "He really told a story out loud.",
+     "proof": [
+      "He did not miss one word.",
+      "Dovid was all ears when Rabbi Feld told a story in class."
+     ],
+     "slot": "told",
+     "icon": "who",
+     "label": "told a story:"
+    }
+   ]
+  }
+ ],
  "mix": [
   {
    "from": "T-0038",

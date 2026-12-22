@@ -42,6 +42,17 @@ python3 docs/v2-all/program/passes.py && python3 docs/v2-all/program/mk.py && no
 > - Measure: his answer pace against paper, idle gaps, replays, clarity, accuracy. Target 45+ FPS, never under a steady 30, on the weakest real test Chromebook.
 > - Test right and wrong, keyboard and touch, muted and Calm, both sizes. Write simulated results apart from Chromebook results.
 > - Medals in the downhill race never stand in for getting the math right.
+> - **HUMOR, DANGER, SUSPENSE (Meir 2026-12-22 07:11 ET; COORD posted 10:05 UTC).** For the games already being upgraded; no new seats, nothing waits for a new plan. The world itself is funny and exciting:
+>   - **G-SKI Cedar Peak** (session_015qUdtnG4eSiSG8t8VjUMvu): a hat that blows off and runs away, a comic rival.
+>   - **G-WATER River** (session_015qUdtjtnuV3Y8i7Fu6H4qE): sudden rapids, a creaking bridge with a safe way out.
+>   - **G-MOTO Trail** (session_013qbMrgsQxV7v9WjPFqTwpi): wobbly cargo, a last-minute crossing to make the delivery.
+>   - **GFX-KIT** (session_01A6aeydztWpWNa5jWaPmiTk): the shared pieces for all three: near misses, surprise moments, harmless tumbles in a snow spray, big wins with fireworks.
+>   - Warm humor from the characters, and never laughing at a wrong answer. Older boys get clever humor and more real decisions; younger boys get clear action they can see.
+>   - No injury or gore. No time pressure while he is thinking. No long animation he must sit through. Mastery stays real.
+>   - Existing GFX kit and library art only. First a 2-3 minute playable proof, then expand.
+>   - Keep checking answer pace and replays, and the real Chromebook rate: 30+ FPS, aim for 45+. Calm mode turns the drama down.
+>   - Build it alongside the remaining core fixes (River's How to do it fix in the G-WATER row comes first).
+>   - Record the proof's commit and a preview link in the seat's row. A seat quiet 2 hours may be taken over (CLAUDE.md).
 >
 > **3. QA FIXES, EXACT (owner, next step)**
 > - **reading/r7-2 "The Last Box" (RDG.L07.02, blob ed92ae20) FAILED Meir's review**: 3 thin, disconnected teaching pieces against 40+ questions; low-value taps ("no sefer", "set every one"); the same story again in the final check; "Zalmy" unclear who "he" is; it asks who shelved the Chumash, but the story only says he *wanted* to.
@@ -58,6 +69,13 @@ python3 docs/v2-all/program/passes.py && python3 docs/v2-all/program/mk.py && no
 > - **River → G-WATER:**
 >   - the voice says 7/12 as a date: a fraction formatter for lesson, game, help and miss lines (real dates stay dates);
 >   - plus the bridge items in section 2.
+> - **10:10 UTC, gr-unit note → GR-A-TAKE (session_016N866w1UakZ7PjeXrUbgpR) with Z-READ:** in reading, the pinned note carries old answers onto new screens (r7-3, r8-1 reproduced); the fix and recheck are in the GR-A-TAKE row.
+> - **10:10 UTC, the person look → MON (session_01BjtXCTGC9X5MQHTddqi2g6) with LEDGER:** 630 VERIFY (look), 0 DONE.
+>   - Split it by the existing LEDGER MONDAY batches across distinct reviewers: never the batch's builder, one claim per batch in its row, no duplicate claims.
+>   - Start now on complete packs that the gr-unit fix does not touch: Math 174, Word Study 180.
+>   - Grammar 242 and reading on gr-unit wait for the note fix, or their look goes stale.
+>   - Each look records the commit, the look link, both sizes, the reviewer's session and its scores. A look with no evidence is not a pass.
+>   - Builders keep finishing BUILD 5 and CONNECT 1.
 >
 > **4. OPEN SEATS FOR MEIR'S 15-20 WORKERS (each one owner; claim by writing your session in the row)**
 >
@@ -135,6 +153,32 @@ Rules for every seat until Monday:
 - **Still S1 (their pools have too few act questions; the batch owner writes new act questions):** grammar g2-10, g2-32, g2-33, g3-1, g3-2, g3-9, g3-14, g3-18, g3-19, g3-22, g3-25, g3-28, g3-29, g3-30, g3-31, g3-35, g3-38, g3-39, g3-41, g3-45, g3-48, g4-6, g4-26, g4-34, g4-39, g4-40, g6-2, g6-3, g6-6, g6-8, g6-32, g6-36, g6-37, g6-38, g6-39 (GR-FIX); g5-1, g5-5, g5-7, g5-8, g5-9, g5-11, g5-12, g5-14, g5-36, g5-39, g5-40, g5-45, g5-47 (GR-BUILD); reading r1-1 to r1-3, r3-1 to r3-9, r4-1 to r4-8, r6-1 to r6-6 (RD-FIX; almost all choice questions).
 - **New blocker:** RD-FIX's new reading pages from the Review Room lessons fail the MISTAKES test (M7c the right choice is the longest in 19, W1 grown-up words in 6). The kit test is red until RD-FIX fixes them.
 - Phone size: sort screens and long big-moment notes still need scrolling (GR-FIX, GR-BUILD, RD-FIX to check in their looks).
+
+## 2026-12-22, 09:50 UTC (seat MON, session_01BjtXCTGC9X5MQHTddqi2g6)
+
+**Board now (776 required rungs):** BUILD 5, CONNECT GAME 1, FIX 120, VERIFY (checks) 20, VERIFY (look) 630. **Verified DONE: 0** (no person look on record yet). 630 rungs pass the rules check and robot play at 1366 and 390 on their current files and wait only for the look.
+
+| Subject | Rungs | BUILD | CONNECT | FIX | checks | look |
+|---|---|---|---|---|---|---|
+| Math | 196 | 0 | 1 | 12 | 9 | 174 |
+| Word Study and Spelling | 225 | 0 | 0 | 45 | 0 | 180 |
+| Grammar | 253 | 0 | 0 | 0 | 11 | 242 |
+| Reading | 102 | 5 | 0 | 63 | 0 | 34 |
+
+**Done since 07:50:**
+- The 414 overnight checks finished (413 lessons, run on db009043a): 409 reach Done at both sizes. 30 lessons whose own files changed after db009043a were left out (their owners re-run them). Rules results for 382 folded in.
+- **Shared fix, grammar maker:** all 33 Grade 2 grammar lessons hand off to The Switch Yard from half.js, but the maker did not tell the stage a game follows, so the rules check asked them for a mixed review (wrong under TEACH-PRACTICE-DEEPEN 1b). Fixed once in `gr-unit.js` (a3f64daa6); all 33 re-run at both sizes: 33 of 33 reach Done, 0 MISTAKES findings, all meet the rules. A parallel replay on the old maker had overwritten them at 09:20; the new results are back on top.
+- **Tracker fix:** 14 Grade 5 Word Study lessons showed FIX only because they had been played at 1366 alone. Played at both sizes now: 14 of 14 reach Done. A 1366-only run now counts as unfinished checks, not a fail.
+
+**FIX left, by cause (120):**
+- **Reading, the engine port of the Review Room lessons (49: `reading/t00NN`, owner RD-CORE):** 1 teaching screen (aim 2+), a 2-3 question try in 1 level (aim 5+), a 4-question check, and no fresh review on record. Biggest risk to 12-25. Also r1-3, r1-4, r2-2, r2-3, r2-5, r5-1..3, r7-2, r7-3, r8-1 (fresh review below 3 or missing).
+- **Word Study K (28: k-read r1, r10, r21-r46, WSK-GAME and WSK1-VERIFY):** 1 teaching screen and no fresh review.
+- **Word Study 7 and 8 (17: g7-words ws10-14, g8-words ws1-12, WS1-CONNEC):** no fresh review on record yet.
+- **Math (12):** g0-math/say10 (review score 1); MISTAKES S1 in g4-math/shp5, adec5, g5-math/div6b, g6-math/dec7, gcf7, g7-math/dec8, circ8, geo8, g8-math/root9, real9.
+
+**VERIFY (checks), 20:** Math 3 (est2, frac3b-e, word3, mul3, rem3, dec3), Math K 2, grammar g3-5, 6, 14, 59, 66, 67, 69-72 (changed today by G5-TAIL) and g6-38. **BUILD 5:** T-0002 (Reading 1), RDG.L05.04-07 (RD-BUILD-78). **CONNECT GAME 1:** g3-math/geo3.
+
+**Threats to Monday:** (1) the reading port: 49 lessons need a second teaching screen, a longer try and a 5-question check before 12-25; (2) the person look on 630 rungs (HOS QUESTION open: sample per batch); (3) the Chromebook test still has no person and time.
 
 ## 2026-12-22, 07:50 UTC (morning check-in, seat MON)
 

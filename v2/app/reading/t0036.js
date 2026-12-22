@@ -130,7 +130,9 @@ RDR(Object.assign({ code: 'RDG.RR0036.L08', game: { game: 'word-tower', skill: '
     "answer": "To give the evidence behind the cause the summary named",
     "proof": [
      "To save money, its designer chose a deck that was very narrow and very shallow, with solid steel girders along its sides only eight feet deep.",
-     "Most long suspension bridges of that time had much deeper, open frameworks of steel, called trusses, under the road."
+     "Most long suspension bridges of that time had much deeper, open frameworks of steel, called trusses, under the road.",
+     "The thin deck looked graceful, and it cost far less to build.",
+     "Some engineers questioned the design before it was built, but their concerns were set aside."
     ],
     "pickHint": "The summary said the deck was too thin. Does this section back that up, or praise it? Compare it with other bridges.",
     "hint": "Find what the designer chose, and how most other big bridges were built back then.",
@@ -170,7 +172,8 @@ RDR(Object.assign({ code: 'RDG.RR0036.L08', game: { game: 'word-tower', skill: '
     "proof": [
      "Even while the bridge was being built, workers noticed that its deck rose and fell in waves when the wind blew, even in a gentle breeze.",
      "The engineers tried several fixes, including extra cables to hold the deck down, but the motion continued.",
-     "Drivers said that cars ahead of them disappeared and reappeared as the road rippled."
+     "Drivers said that cars ahead of them disappeared and reappeared as the road rippled.",
+     "Galloping Gertie"
     ],
     "pickHint": "You already know how it ends. Look at when this section starts: before or after the bridge opened?",
     "hint": "Find what workers noticed while it was being built, and whether the fixes worked.",
@@ -249,7 +252,11 @@ RDR(Object.assign({ code: 'RDG.RR0036.L08', game: { game: 'word-tower', skill: '
      "Share every failure openly, so that others can learn from it.",
      "Because its collapse was filmed and studied, and because engineers shared what they learned, the bridges built after it were safer.",
      "A failure that is hidden teaches no one.",
-     "A failure that is studied can protect the next generation."
+     "A failure that is studied can protect the next generation.",
+     "Test every new design of an unusual shape in a wind tunnel before it is built.",
+     "Take early warning signs seriously.",
+     "Strange motion is a message, not a joke.",
+     "Never let saving money outweigh safety in a part of a structure that people depend on."
     ],
     "pickHint": "The report never tries to surprise you. So what does it want you to walk away with?",
     "hint": "Ask what a reader, or a builder, is meant to do with what he learned here.",
@@ -334,7 +341,10 @@ RDR(Object.assign({ code: 'RDG.RR0036.L08', game: { game: 'word-tower', skill: '
       "City leaders went ahead."
      ],
      [
-      "Within three days, every hospital bed in the city was full."
+      "Within three days, every hospital bed in the city was full.",
+      "Within a week, thousands of people were sick.",
+      "The city closed its schools, houses of worship, theaters and other gathering places on October 3, but by then the flu was everywhere.",
+      "In the worst week of October, more than 4,500 people in Philadelphia died."
      ]
     ],
     "pickHint": "Look at what came first: a warning. Then what did leaders do, and what came within days?",
@@ -669,7 +679,9 @@ RDR(Object.assign({ code: 'RDG.RR0036.L08', game: { game: 'word-tower', skill: '
      "answer": "In labeled chunks, each telling a family what to do",
      "proof": [
       "PART 1: THE WATER IS THE GREATEST DANGER.",
-      "PART 2: MAKE A KIT."
+      "PART 2: MAKE A KIT.",
+      "PART 1",
+      "PART 2"
      ],
      "slot": "g1",
      "label": "Its build:",
@@ -717,6 +729,48 @@ RDR(Object.assign({ code: 'RDG.RR0036.L08', game: { game: 'word-tower', skill: '
    "say": "You can compare how texts are built, and how each build shapes its meaning!",
    "pic": "/pics/w48-g6u1-opener.webp",
    "alt": "Five boys talk around a round table covered with papers and photos."
+  }
+ ],
+ "next": [
+  {
+   "text": "News report: A boy who was lost on Ridge Mountain was found safe on Sunday. He had been missing for two days. Rescuers found him by following the sound of his whistle.\n\nStory: The sun was going down, and Avi's water was gone. He had walked in circles for two days. Then, far below, he heard voices. He grabbed his whistle and blew with all his might.",
+   "pic": "/pics/autumn-forest-path-red-leaves.webp",
+   "alt": "A path through a forest of trees with red and orange leaves.",
+   "asks": [
+    {
+     "q": "Which text tells you the ending in its first sentence?",
+     "choices": [
+      "The news report",
+      "The story",
+      "Neither one gives the ending first"
+     ],
+     "answer": "The news report",
+     "proof": [
+      "A boy who was lost on Ridge Mountain was found safe on Sunday."
+     ],
+     "slot": "n1",
+     "label": "Ending first:",
+     "icon": "where"
+    },
+    {
+     "q": "What does the story give you that the news report does not?",
+     "choices": [
+      "The day he was found",
+      "How it felt to be lost, moment by moment",
+      "Who found him in the woods, and how they did it"
+     ],
+     "answer": "How it felt to be lost, moment by moment",
+     "proof": [
+      "The sun was going down, and Avi's water was gone.",
+      "He had walked in circles for two days.",
+      "Then, far below, he heard voices.",
+      "He grabbed his whistle and blew with all his might."
+     ],
+     "slot": "n2",
+     "label": "Story adds:",
+     "icon": "when"
+    }
+   ]
   }
  ],
  "mix": [
@@ -805,7 +859,8 @@ RDR(Object.assign({ code: 'RDG.RR0036.L08', game: { game: 'word-tower', skill: '
     ],
     "answer": "He rushed the list, and he changes how he does it.",
     "proof": [
-     "He checked off names fast, laughing with his friends,"
+     "He checked off names fast, laughing with his friends,",
+     "On the way home, Moshe counted every boy twice before he let the vans move, even when his friends groaned."
     ],
     "hint": "Find how Moshe did the job the first time.",
     "pickHint": "Was it luck, or something Moshe did?",

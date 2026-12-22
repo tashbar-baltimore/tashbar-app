@@ -17,6 +17,7 @@
    Story: Book B5, the lighthouse on iron legs (the workboat Shoshana, Reb Shimon, Captain Turner, Cody, Chesapeake
    Bay); weekday chapters only. */
 var T = GR.tap, B = GR.build, So = GR.sort, P = GR.pick, W = GR.who, F = GR.find;
+var TCN = 'Tap the 2 common nouns.';
 var CP = 'What is the bold word?', CPO = ['a common noun', 'a proper noun', 'not a noun'];
 var WP = 'Which noun is proper?';
 var NM = 'Use the name. Build it.';
@@ -72,7 +73,9 @@ GRU({
     P(CP, 'The boys <b>sailed</b> home.', CPO, 2, '<b>Sailed</b> is what they did: a verb, <b>not a noun</b>.'),
     P(CP, 'We came back on <b>Thursday</b>.', CPO, 1, 'The name of one day: <b>proper</b>.'),
     P(CP, 'The <b>keeper</b> wrote in the log.', CPO, 0, 'Any keeper: <b>common</b>.'),
-    So('Sort the nouns.', ['Common', 'Proper'], [['captain', 0], ['Chesapeake Bay', 1], ['logbook', 0], ['June', 1], ['gull', 0], ['Reb Shimon', 1]], 'Common: <b>captain, logbook, gull</b>. Proper: <b>Chesapeake Bay, June, Reb Shimon</b>.')
+    So('Sort the nouns.', ['Common', 'Proper'], [['captain', 0], ['Chesapeake Bay', 1], ['logbook', 0], ['June', 1], ['gull', 0], ['Reb Shimon', 1]], 'Common: <b>captain, logbook, gull</b>. Proper: <b>Chesapeake Bay, June, Reb Shimon</b>.'),
+    T('Reb Shimon took the boys to the lighthouse.', ['boys', 'lighthouse'], TCN, 'Any boys, any lighthouse: <b>boys</b> and <b>lighthouse</b> are common. <b>Reb Shimon</b> is a name: proper.', { mark: 'find', hint: 'A common noun is any one of a kind. Names are proper.' }),
+    T('Cody fixed the radio and the lamp on the Shoshana.', ['radio', 'lamp'], TCN, 'Any radio, any lamp: common. <b>Cody</b> and <b>Shoshana</b> are names: proper.', { mark: 'find', hint: 'A common noun is any one of a kind. Names are proper.' })
   ],
   L2: [
     P(WP, '<b>Cody carried the rope to the deck.</b>', ['Cody', 'rope', 'deck'], 0, '<b>Cody</b> is a name.'),
@@ -80,7 +83,8 @@ GRU({
     P(WP, '<b>The boys met Captain Turner at the dock.</b>', ['boys', 'dock', 'Captain Turner'], 2, '<b>Captain Turner</b>: a title with a name.'),
     P(WP, '<b>In March, the ice melted on the bay.</b>', ['ice', 'March', 'bay'], 1, '<b>March</b> is the name of one month.'),
     T('On Monday, Cody sailed to Baltimore.', ['Monday', 'Cody', 'Baltimore'], 'Tap every proper noun.', 'Proper: <b>Monday</b>, <b>Cody</b>, <b>Baltimore</b>.'),
-    T('Nosson saw a gull near the Shoshana.', ['Nosson', 'Shoshana'], 'Tap every proper noun.', 'Proper: <b>Nosson</b> and <b>Shoshana</b>. A gull can be any gull.')
+    T('Nosson saw a gull near the Shoshana.', ['Nosson', 'Shoshana'], 'Tap every proper noun.', 'Proper: <b>Nosson</b> and <b>Shoshana</b>. A gull can be any gull.'),
+    T('On Friday the crew cleaned the deck near Thomas Point.', ['crew', 'deck'], TCN, 'Any crew, any deck: common. <b>Friday</b> and <b>Thomas Point</b> are names: proper.', { mark: 'find', hint: 'A common noun is any one of a kind. Names are proper.' })
   ],
   L3: [
     B('We sailed on the Shoshana.', NM, 'The boat\'s name: <b>the Shoshana</b>.', ['boat'], { show: sp('We sailed on the boat. (Its name is the Shoshana.)') }),
