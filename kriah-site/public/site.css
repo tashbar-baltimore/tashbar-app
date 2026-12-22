@@ -1101,9 +1101,9 @@ body.inrun #app{padding-bottom:76px}   /* the last row can scroll clear of the e
 /* THE GROWN-UP'S ONE PLACE (FLOW 12-22, bar.js): one key, bottom-left, the same size and look on every screen; one dark strip along the bottom edge */
 #kkbar{position:fixed;left:0;right:0;bottom:0;height:56px;z-index:65;display:flex;align-items:center;padding:0 16px 0 196px;background:linear-gradient(#1a0f06e6,#0e0804f7);border-top:2px solid #ffe08a55;pointer-events:none}
 #kkbar[hidden]{display:none}.kkbarline{margin:0;color:#ffe9b0;font:600 17px/1.25 system-ui,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.kkbk,.kktop .kkbk,.qtop .qx.kkbk,.kktour .kkt-skip.kkbk,#app .row>button.kkbk{position:fixed!important;left:10px!important;right:auto!important;top:auto!important;bottom:8px!important;width:150px!important;height:40px!important;min-height:0!important;margin:0!important;opacity:0!important;pointer-events:none!important;animation:none!important}
+.kkbk,.kktop .kkbk,.qtop .qx.kkbk,.kktour .kkt-skip.kkbk,#app .row>button.kkbk{position:fixed!important;left:10px!important;right:auto!important;top:auto!important;bottom:8px!important;width:var(--kkbw,160px)!important;height:40px!important;min-height:0!important;margin:0!important;padding:0!important;opacity:0!important;z-index:71!important;animation:none!important;transform:none!important;translate:none!important}   /* the screen's own button, invisible, takes the tap right under the key (the key is its face) */
 #kkbar.under{display:none}
-.kkbarkey{position:fixed;left:10px;bottom:8px;z-index:70;height:40px;min-height:0;margin:0;display:inline-flex;align-items:center;gap:7px;padding:0 14px 0 8px;border-radius:999px;background:#2b1a0c;color:#ffe9b0;border:1.5px solid #ffe08a99;font:700 15px/1 system-ui,sans-serif;white-space:nowrap;box-shadow:0 2px 8px #0006;cursor:pointer;pointer-events:auto}
+.kkbarkey{position:fixed;left:10px;bottom:8px;z-index:70;min-width:var(--kkbw,160px);justify-content:flex-start;height:40px;min-height:0;margin:0;display:inline-flex;align-items:center;gap:7px;padding:0 14px 0 8px;border-radius:999px;background:#2b1a0c;color:#ffe9b0;border:1.5px solid #ffe08a99;font:700 15px/1 system-ui,sans-serif;white-space:nowrap;box-shadow:0 2px 8px #0006;cursor:pointer;pointer-events:none}
 .kkbarkey[hidden]{display:none}
 .kkbarkey svg{width:24px;height:24px;flex:none;padding:3px;border-radius:50%;background:#ffe08a33}
 .kkbarkey:hover,.kkbarkey:focus-visible{background:#4a2d12}
@@ -1113,10 +1113,10 @@ body.inrun #app{padding-bottom:76px}   /* the last row can scroll clear of the e
 @media (min-aspect-ratio:8/5) and (min-width:900px){.kkbarred .kkring{bottom:156px}}
 .kkbarred .kkdock:not(.kknear){bottom:calc(2.4vh + 56px)}
 .kkbarred #app{padding-bottom:64px}
-@media (max-width:760px){#kkbar{padding-left:62px;height:52px}.kkbarline{font-size:14px;white-space:normal;line-height:1.2}
- .kkbk,.kktop .kkbk,.qtop .qx.kkbk,.kktour .kkt-skip.kkbk,#app .row>button.kkbk{width:44px!important;left:8px!important;bottom:6px!important}
- .kkbarkey{width:44px;padding:0;justify-content:center;left:8px;bottom:6px}.kkbarkey span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
- .kkfront.inroom .qadult{padding-left:60px!important}}
+@media (max-width:760px){#kkbar{padding-left:122px;height:52px}.kkbarline{font-size:14px;white-space:normal;line-height:1.2}
+ .kkbk,.kktop .kkbk,.qtop .qx.kkbk,.kktour .kkt-skip.kkbk,#app .row>button.kkbk{--kkbw:104px;left:8px!important;bottom:6px!important}
+ .kkbarkey{--kkbw:104px;left:8px;bottom:6px;padding:0 10px 0 6px;font-size:14px;gap:5px}.kkbarkey .l{display:none}.kkbarkey svg{width:22px;height:22px}
+ .kkfront.inroom .qadult{padding-left:118px!important}}
 /* THE DASH (FLOW 12-22, quest.js dash()): the lesson's road at the top; his Yanky runs to the crown, rocks he gets past turn to stars */
 .qpath.qdash{position:relative;display:block;flex:0 1 620px;height:50px;margin:0 auto;gap:0}
 .qdash .qdroad,.qdash .qdfill{position:absolute;left:2%;right:4%;top:31px;height:8px;border-radius:8px;background:#0007;box-shadow:inset 0 1px 3px #000a,0 1px 0 #fff3}
@@ -1133,11 +1133,11 @@ body.inrun #app{padding-bottom:76px}   /* the last row can scroll clear of the e
 @keyframes qdrun{30%{transform:translateY(-5px) rotate(8deg)}100%{transform:none}}
 .qdash .qdme.hop img{animation:qdhop .7s cubic-bezier(.3,1.4,.5,1)}
 @keyframes qdhop{40%{transform:translateY(-20px) rotate(-10deg) scale(1.15)}100%{transform:none}}
-.qdash .qdrock{position:absolute;top:22px;width:22px;height:16px;margin-left:-11px;z-index:2;border-radius:55% 45% 40% 50%/70% 65% 35% 30%;background:radial-gradient(circle at 35% 30%,#b9a68f,#7a6650 60%,#4d3d2c);box-shadow:0 2px 3px #000a;animation:qdrockin .4s cubic-bezier(.3,1.6,.5,1)}
+.qdash .qdrock{position:absolute;top:18px;width:26px;height:20px;margin-left:-13px;border:1.5px solid #3a2d20;z-index:2;border-radius:55% 45% 40% 50%/70% 65% 35% 30%;background:radial-gradient(circle at 35% 30%,#b9a68f,#7a6650 60%,#4d3d2c);box-shadow:0 2px 3px #000a;animation:qdrockin .4s cubic-bezier(.3,1.6,.5,1)}
 @keyframes qdrockin{from{transform:translateY(-14px) scale(.4);opacity:0}}
-.qdash .qdrock.won{background:none;box-shadow:none;border-radius:0;color:#ffd34d;font:900 22px/16px system-ui;text-align:center;text-shadow:0 0 8px #ffd34d,0 1px 2px #000;animation:qdstar .7s cubic-bezier(.3,1.6,.5,1)}
+.qdash .qdrock.won{background:none;box-shadow:none;border:0;border-radius:0;color:#ffd34d;font:900 22px/16px system-ui;text-align:center;text-shadow:0 0 8px #ffd34d,0 1px 2px #000;animation:qdstar .7s cubic-bezier(.3,1.6,.5,1)}
 @keyframes qdstar{from{transform:scale(2.2) rotate(-90deg);opacity:0}}
-@media (max-width:760px){.qpath.qdash{flex:1 1 auto;height:46px}.qdash .qdgoal{width:36px;height:36px;top:8px}.qdash .qdme{width:30px;height:38px;margin-left:-15px}.qdash i{width:15px!important;height:15px!important;margin:-7px 0 0 -7px}}
+@media (max-width:760px){.qpath.qdash{flex:1 1 auto;height:62px;margin-top:-6px}.qdash .qdroad,.qdash .qdfill{top:46px;height:9px}.qdash .qdgoal{width:40px;height:40px;top:20px}.qdash .qdme{width:44px;height:58px;margin-left:-22px;top:-6px}.qdash i{display:none}.qdash .qdrock{top:34px;width:24px;height:18px}.qdash .qdrock.won{font-size:24px}}   /* a phone: his Yanky big, the road alone (the diamonds crowded it) */
 @media (prefers-reduced-motion:reduce){.qdash .qdme,.qdash .qdfill{transition:none}.qdash .qdme img,.qdash .qdme.run::before,.qdash .qdrock,.qdash .qdgoal.got{animation:none}}
 /* FLOW 12-22: the grown-up's own buttons (Got it, He said it ...) sit at the right end of the grown-up's strip; the gold spot is the boy's */
 .kkfront .qgo.forad,.kkfront .qgo.forad.in{position:absolute;left:auto!important;right:14px!important;top:auto!important;bottom:8px!important;transform:none!important;z-index:8;padding:0 18px;height:40px;min-height:0;font:800 16px/1 system-ui,sans-serif;color:#fff;background:#2f9e5b;border:2px solid #bff0cf;box-shadow:0 3px 0 #1d6b3b;animation:none;border-radius:999px}
@@ -1152,3 +1152,4 @@ body.inrun #app{padding-bottom:76px}   /* the last row can scroll clear of the e
 .kkplayed .kkdock .kkplaque.main.quiet{display:none}   /* FLOW 12-22 (SHIP: two targets after the lesson): the Garden is the one next place; next time's lesson waits on its door */
 .qrocks{color:#b8860b;font-weight:800}
 .kkfront.inroom .qadult[hidden]{display:flex!important}.kkfront.inroom .qadult[hidden]>*{display:none}   /* FLOW 12-22: the grown-up strip never blinks away between cards */
+.kkbarkey .s{display:none}@media (max-width:760px){.kkbarkey .s{display:inline}}

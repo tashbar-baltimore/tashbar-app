@@ -111,7 +111,7 @@ function startStep(){ const b = JOIN.boys[0], one = esc(b.name);
 function micStep(){ const cloud = Store.mode==='cloud', one = JOIN.boys.length===1 ? esc(JOIN.boys[0].name) : 'him';
   joinCard(`<h2>Turn on the microphone</h2><p>Kriyah Kingdom listens while ${one} reads. The microphone must be on.</p>
     <button class="gold" id="micon">Turn on the microphone</button>
-    <div id="mict" hidden><p>Now have ${one} say this, nice and loud:</p><p class="big" dir="ltr">"ah!"</p><p class="muted">Say it first; he says it after you.</p>
+    <div id="mict" hidden><p>Now have ${one} say this, nice and loud:</p><p class="big" dir="ltr" style="direction:ltr">"ah!"</p><p class="muted">Say it first; he says it after you.</p>
       <div class="meter" aria-hidden="true"><b></b></div><p class="heard" id="mics" aria-live="polite">Listening...</p></div>
     <div id="micx" hidden><p class="err">The microphone is blocked.</p><ul class="help">
       <li><b>Chromebook or computer:</b> tap the small sign at the left of the web address, and set Microphone to Allow.</li>

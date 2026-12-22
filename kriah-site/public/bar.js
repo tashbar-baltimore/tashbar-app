@@ -11,10 +11,11 @@
   // the grown-up keys the screens draw (first visible one wins: there is only ever one)
   const KEYS = ['.kktour .kkt-skip:not([hidden])', '.qtop .qx', '.kktop [data-door=grownups]', '.kktop [data-kk=grownups]', '[data-kkbar]', '#app .row > button[data-go=home].kkstop'];
   const WORD = el => el.matches('.kkt-skip') ? 'Skip the tour' : el.matches('.qx') ? 'Stop (saved)' : el.matches('[data-go=home]') ? 'Stop' : 'For grown-ups';
+  const SHORT = {'Skip the tour':'Skip', 'Stop (saved)':'Stop', 'For grown-ups':'Grown-ups', 'Stop':'Stop'};   // a phone: the same key, a shorter word
   const bar = doc.createElement('div'); bar.id = 'kkbar'; bar.hidden = true; bar.innerHTML = '<p class="kkbarline"></p>';
   const KEY = doc.createElement('button'); KEY.className = 'kkbarkey'; KEY.type = 'button'; KEY.hidden = true;   // the one key: on the page itself (never inside a moving scene, above every layer), it presses the screen's own button
   const pk = () => KEY; let cur = null;
-  KEY.addEventListener('click', e => { if(!cur || !cur.isConnected) return; e.preventDefault(); e.stopPropagation(); cur.click(); });
+  KEY.addEventListener('click', e => { if(!cur || !cur.isConnected) return; e.preventDefault(); e.stopPropagation(); cur.click(); });   // (keyboard: the key itself is focusable; a pointer goes to the screen's own button right under it)
   const vis = e => { if(!e || !e.isConnected) return false; if(e.classList.contains('kkbk')) return getComputedStyle(e).display !== 'none'; const r = e.getBoundingClientRect(), cs = getComputedStyle(e); return r.width > 0 && cs.display !== 'none' && cs.visibility !== 'hidden'; };
   const txt = e => e ? (e.getAttribute('aria-label') || e.textContent || '').replace(/[\u0590-\u05FF]+/g, ' ').replace(/\s+/g, ' ').trim() : '';   // English only: the Hebrew is his, on the door
   function lineFor(){   // one short line for the grown-up: what happens now (never anything the child must read)
@@ -34,7 +35,7 @@
     const keys = KEYS.map(s => [...doc.querySelectorAll(s)]).flat().filter(vis), key = keys[0];
     keys.forEach(k => k.classList.add('kkbk'));   // the screen's own button steps back (still there, under the key)
     cur = key || null; const b = pk(), w = key ? WORD(key) : '';
-    if(b.dataset.w !== w){ b.dataset.w = w; b.innerHTML = w ? ICON + '<span>' + w + '</span>' : ''; b.setAttribute('aria-label', key && key.matches('.qx') ? 'Stop for now (saved)' : w); }
+    if(b.dataset.w !== w){ b.dataset.w = w; b.innerHTML = w ? ICON + '<span class="l">' + w + '</span><span class="s">' + (SHORT[w] || w) + '</span>' : ''; b.setAttribute('aria-label', key && key.matches('.qx') ? 'Stop for now (saved)' : w); }
     b.hidden = !key;
     const lesson = doc.querySelector('.qadult:not([hidden])');
     const on = !!key || !!doc.querySelector('.kkdoor, .kkring.kkgames');
