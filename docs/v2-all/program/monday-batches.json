@@ -141,29 +141,17 @@
   "id": "M3-VERIFY-L23-G3",
   "sn": "Math",
   "g": "3",
-  "m": "VERIFY (checks)",
-  "n": 3,
-  "ids": [
-   "g3-math/est2",
-   "g3-math/frac3e",
-   "g3-math/word3"
-  ],
-  "owner": "L23-G3",
-  "rev": "COORD",
-  "due": "2026-12-26"
- },
- {
-  "id": "M3-VERIFY-L23-G3",
-  "sn": "Math",
-  "g": "3",
   "m": "VERIFY (look)",
-  "n": 12,
+  "n": 15,
   "ids": [
    "g3-math/est1",
+   "g3-math/est2",
    "g3-math/frac3a",
    "g3-math/frac3b",
    "g3-math/frac3c",
    "g3-math/frac3d",
+   "g3-math/frac3e",
+   "g3-math/word3",
    "g3-math/meas3a",
    "g3-math/pv10k",
    "g3-math/col3",
@@ -1243,10 +1231,9 @@
   "sn": "Reading comprehension",
   "g": "1",
   "m": "FIX",
-  "n": 2,
+  "n": 1,
   "ids": [
-   "reading/r1-3",
-   "reading/r1-4"
+   "reading/r1-3"
   ],
   "owner": "RD-CORE",
   "rev": "RD-FIX",
@@ -1257,10 +1244,11 @@
   "sn": "Reading comprehension",
   "g": "1",
   "m": "VERIFY (look)",
-  "n": 3,
+  "n": 4,
   "ids": [
    "reading/r1-1",
    "reading/r1-2",
+   "reading/r1-4",
    "reading/r1-5"
   ],
   "owner": "RD-CORE",

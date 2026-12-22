@@ -52,14 +52,14 @@ GRU({
       end: 'First, next, last. Tell it like that.' }
   ],
   we: [
-    F('Tap the part that is first.', ['Nachum has a box of rings.', 'Men take the rings.', 'The dust helps the king win.'], ['Nachum has a box of rings.'], 'It starts: <b>Nachum has a box of rings.</b>', { hint: 'Which one starts the story?' }),
+    F('Tap the part that is first.', ['Nachum has a box of rings.', 'Men take the rings.', 'The king looks in the box.', 'The dust helps the king win.'], ['Nachum has a box of rings.'], 'It starts: <b>Nachum has a box of rings.</b>', { hint: 'Which one starts the story?' }),
     ord3(['Nachum has rings.', 'Men take the rings.', 'The dust helps the king.'], null),
     W(RT, 'What comes last?', ['Shimon', 'The dust helps the king win.'], ['Yehuda', 'Nachum has a box of rings.'], 0, 'The end: <b>the dust helps the king win</b>.', { c: ['Dovid', 'Men take the rings.'], hint: 'Last is the end.', pay: 'Shimon got it!' })
   ],
   levels: ['Level 1: first or last?', 'Level 2: sort it', 'Level 3: and then?'],
   L1: [
-    F('Tap the part that is last.', ['Men fill the box with dust.', 'The dust helps the king win.', 'Nachum has rings.'], ['The dust helps the king win.'], 'The end: <b>the dust helps the king win</b>.'),
-    F('Tap the part that is first.', ['The king looks in the box.', 'Nachum has rings for the king.', 'Men take the rings.'], ['Nachum has rings for the king.'], 'It starts: <b>Nachum has rings for the king.</b>'),
+    F('Tap the part that is last.', ['Men fill the box with dust.', 'The dust helps the king win.', 'Nachum says, Gam zu l’tovah.', 'Nachum has rings.'], ['The dust helps the king win.'], 'The end: <b>the dust helps the king win</b>.'),
+    F('Tap the part that is first.', ['The king looks in the box.', 'Nachum has rings for the king.', 'Nachum says, Gam zu l’tovah.', 'Men take the rings.'], ['Nachum has rings for the king.'], 'It starts: <b>Nachum has rings for the king.</b>'),
     tapIn('First, Nachum has the rings. Tap Nachum.', 0, 'This is <b>Nachum</b>. First, he has the rings.'),
     tapIn('Next, men fill it with dust. What do they fill? Tap it.', 1, 'They fill <b>the box</b> with dust.'),
     W(RT, 'What comes first?', ['Yehuda', 'Men take the rings.'], ['Moshe', 'Nachum has rings.'], 1, 'It starts: <b>Nachum has rings</b>. The men come next.', { c: ['Dovid', 'The king looks in the box.'], pay: 'Moshe got it!' })
@@ -80,8 +80,8 @@ GRU({
     ord3(['Nachum has rings.', 'Men take the rings.', 'The dust helps the king.']),
     ord3(['Zaidy plants a tree.', 'The tree gets big.', 'We sit in its shade.']),
     ord3(['Avi gets a pail.', 'He fills it.', 'He drags it home.']),
-    F('Tap the part that is first.', ['The king looks in the box.', 'Men fill the box with dust.', 'Nachum has rings.'], ['Nachum has rings.'], 'It starts: <b>Nachum has rings.</b>'),
-    F('Tap the part that is last.', ['Nachum has rings.', 'The dust helps the king win.', 'The king looks in the box.'], ['The dust helps the king win.'], 'The end: <b>the dust helps the king win</b>.'),
+    F('Tap the part that is first.', ['The king looks in the box.', 'Men fill the box with dust.', 'Men take the rings.', 'Nachum has rings.'], ['Nachum has rings.'], 'It starts: <b>Nachum has rings.</b>'),
+    F('Tap the part that is last.', ['Nachum has rings.', 'Men fill the box with dust.', 'The dust helps the king win.', 'The king looks in the box.'], ['The dust helps the king win.'], 'The end: <b>the dust helps the king win</b>.'),
     tapIn('Who says, Gam zu l’tovah? Tap him.', 0, '<b>Nachum</b> says it. This is for the good too.'),
     tapIn('Who looks in the box and sees dust? Tap him.', 2, '<b>The king</b> looks in the box.'),
     T(CH[4], ['dust'], 'The king looks in the box. Then what does he see? Tap it.', 'It is just <b>dust</b>!'),
