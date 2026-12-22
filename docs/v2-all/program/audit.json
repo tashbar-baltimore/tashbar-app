@@ -5172,7 +5172,8 @@
    "a picture on every screen",
    "independent review, no score below 3"
   ],
-  "ok": true
+  "ok": true,
+  "src": "ebaa12ca48"
  },
  "g6-math/eq7": {
   "exceptions": [],
