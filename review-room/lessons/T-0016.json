@@ -953,6 +953,14 @@
    {
     "q": "What does Shaul do when the badge is lost? Say it with proof.",
     "ok": "yes"
+   },
+   {
+    "q": "What does Dov do when the tower fell?",
+    "ok": "yes"
+   },
+   {
+    "q": "What does Gavi do?",
+    "ok": "yes"
    }
   ],
   "mustFix": [],

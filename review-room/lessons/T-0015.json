@@ -863,6 +863,10 @@
    {
     "q": "What does Benny's trip mean? Say it with the best proof.",
     "ok": "yes"
+   },
+   {
+    "q": "A reader says, 'Ezra just had bad luck.' What does the story show?",
+    "ok": "yes"
    }
   ],
   "mustFix": [],

@@ -858,6 +858,14 @@
    {
     "q": "Zeidy starts with winding a clock. What does he say it is like, in the end?",
     "ok": "yes"
+   },
+   {
+    "q": "A real Shimshon. What does that tell you?",
+    "ok": "yes"
+   },
+   {
+    "q": "Why is the cookie joke a pun?",
+    "ok": "yes"
    }
   ],
   "mustFix": [],

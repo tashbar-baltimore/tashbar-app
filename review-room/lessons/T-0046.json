@@ -845,6 +845,14 @@
    {
     "q": "As fast as a race car. What does it tell you?",
     "ok": "yes"
+   },
+   {
+    "q": "The classroom was an oven. What does that mean?",
+    "ok": "yes"
+   },
+   {
+    "q": "Which kind of picture words is as cold as snow?",
+    "ok": "yes"
    }
   ],
   "mustFix": [],

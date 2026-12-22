@@ -786,6 +786,10 @@
     "q": "When was this jar last used?",
     "ok": "yes",
     "note": "proofAll with both groups: dust plus web together show a long time. Wrong choices are plain contrasts."
+   },
+   {
+    "q": "Why does Menachem take so long to pick?",
+    "ok": "yes"
    }
   ],
   "mustFix": [],

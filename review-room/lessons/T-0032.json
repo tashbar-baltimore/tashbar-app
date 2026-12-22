@@ -891,6 +891,10 @@
    {
     "q": "One sentence says why the baker pokes holes. What plan is that sentence built on?",
     "ok": "yes"
+   },
+   {
+    "q": "What is the solution, in the hare's body?",
+    "ok": "yes"
    }
   ],
   "mustFix": [],

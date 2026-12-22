@@ -894,6 +894,14 @@
    {
     "q": "What does enormous mean?",
     "ok": "yes"
+   },
+   {
+    "q": "What does dim mean?",
+    "ok": "yes"
+   },
+   {
+    "q": "What does tiny mean?",
+    "ok": "yes"
    }
   ],
   "mustFix": [],

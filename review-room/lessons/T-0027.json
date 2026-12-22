@@ -762,6 +762,10 @@
    {
     "q": "How does the narrator's view of Eliezer change?",
     "ok": "yes"
+   },
+   {
+    "q": "What is the narrator's view of Yossi?",
+    "ok": "yes"
    }
   ],
   "mustFix": [],

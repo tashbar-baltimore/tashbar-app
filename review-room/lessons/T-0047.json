@@ -801,6 +801,14 @@
    {
     "q": "The old bleachers groaned under their feet. Which kind of picture words is that?",
     "ok": "yes"
+   },
+   {
+    "q": "Moshe got cold feet. What does that mean?",
+    "ok": "yes"
+   },
+   {
+    "q": "Which kind of picture words is cold feet?",
+    "ok": "yes"
    }
   ],
   "mustFix": [],

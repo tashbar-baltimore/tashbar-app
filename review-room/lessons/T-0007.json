@@ -614,8 +614,8 @@
    "more": [
     {
      "text": "After Maariv, Shimon found a small blue sefer left on the windowsill of the shul. Its cover was faded, and the spine was held together with old tape. Many pages had notes in tiny pencil writing along the edges. A folded paper marked the chapter on how to build a sukkah. On the paper, someone had drawn a frame of boards and written how long each side was.",
-     "pic": "core-math-meas0501-today",
-     "alt": "Boys and a father measure a long wooden board in a lumber store; the father holds a drawing of a sukkah.",
+     "pic": "t2c-worn-old-book",
+     "alt": "A small, very old, worn book.",
      "asks": [
       {
        "q": "What does the sefer show about its owner?",
@@ -960,6 +960,10 @@
    },
    {
     "q": "\"Reb Shimon cares more about being right than being fast.\" Is that said outright or figured out?",
+    "ok": "yes"
+   },
+   {
+    "q": "What does the sefer show about its owner?",
     "ok": "yes"
    }
   ],

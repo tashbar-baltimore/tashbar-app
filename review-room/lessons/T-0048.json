@@ -571,7 +571,8 @@
        ],
        "answer": "It was wild and scary, and Pinchas was afraid.",
        "proof": [
-        "Pinchas pulled his blanket up to his chin."
+        "Pinchas pulled his blanket up to his chin.",
+        "I want this storm to be over,"
        ],
        "pickHint": "What howls? Something wild. Read what Pinchas did next.",
        "hint": "Tap what Pinchas did when the wind howled.",
@@ -892,6 +893,14 @@
    },
    {
     "q": "How does the tone of the volcano article change? Say it with proof.",
+    "ok": "yes"
+   },
+   {
+    "q": "Why does the writer say the wind howled, not blew?",
+    "ok": "yes"
+   },
+   {
+    "q": "What tone do howled, crashed and rattled set?",
     "ok": "yes"
    }
   ],

@@ -881,6 +881,14 @@
    {
     "q": "Why does the clock stop? Say it with proof.",
     "ok": "yes"
+   },
+   {
+    "q": "Is Dovi's idea proved?",
+    "ok": "yes"
+   },
+   {
+    "q": "What does Yossi know about when the tire went flat?",
+    "ok": "yes"
    }
   ],
   "mustFix": [],

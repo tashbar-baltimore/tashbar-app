@@ -864,6 +864,14 @@
     "q": "It broke into three pieces. What do those words really mean?",
     "ok": "yes",
     "note": ""
+   },
+   {
+    "q": "Ari was all ears. What does that mean?",
+    "ok": "yes"
+   },
+   {
+    "q": "What does hit the hay mean?",
+    "ok": "yes"
    }
   ],
   "mustFix": [],

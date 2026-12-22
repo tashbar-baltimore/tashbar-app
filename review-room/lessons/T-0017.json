@@ -961,6 +961,14 @@
    {
     "q": "What is Gavriel like?",
     "ok": "yes"
+   },
+   {
+    "q": "What is Yisroel like?",
+    "ok": "yes"
+   },
+   {
+    "q": "What happens because Yisroel counts?",
+    "ok": "yes"
    }
   ],
   "mustFix": [],

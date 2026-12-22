@@ -971,6 +971,14 @@
     "q": "What does this show again about Yehuda?",
     "ok": "yes",
     "note": ""
+   },
+   {
+    "q": "How did Yitzy feel about the work outside?",
+    "ok": "yes"
+   },
+   {
+    "q": "What made Yitzy carry his rake to the neighbor's house?",
+    "ok": "yes"
    }
   ],
   "mustFix": [],

@@ -803,6 +803,14 @@
    {
     "q": "Does Mr. Abergel's trust pay off? Say it with the strongest proof.",
     "ok": "yes"
+   },
+   {
+    "q": "Avi's claim: every boy should learn to swim before he turns ten. Which of his facts is true but proves nothing about that?",
+    "ok": "yes"
+   },
+   {
+    "q": "His cousin learned at seven. What does that story really show?",
+    "ok": "yes"
    }
   ],
   "mustFix": [],

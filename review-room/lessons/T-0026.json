@@ -532,7 +532,8 @@
        "proof": [
         "My legs were shaking so much that the leaves rattled.",
         "I made myself hold on with both hands.",
-        "I thought, one step at a time, about how I had climbed up."
+        "I thought, one step at a time, about how I had climbed up.",
+        "Which branch had I stepped on last?"
        ],
        "pickHint": "What is his body doing? What does he make himself do?",
        "hint": "Find what his legs were doing.",
@@ -793,6 +794,10 @@
     "q": "How does the captain make the light coming back sound?",
     "ok": "yes",
     "note": "All three start 'Like a', same shape; wrong ones come from 'small' and the white flash; proof shows the comparison."
+   },
+   {
+    "q": "\"I could see only leaves and the roof of our house.\" What makes him tell it this way?",
+    "ok": "yes"
    }
   ],
   "mustFix": [],

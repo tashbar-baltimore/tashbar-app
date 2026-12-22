@@ -474,7 +474,7 @@
    "picAfter": true,
    "more": [
     {
-     "text": "Gad had a red kite. He ran up the hill with it. It got stuck in a tree!",
+     "text": "Gad had a new kite. He ran up the hill with it. It got stuck in a tree!",
      "pic": "striped-kite-with-tail",
      "alt": "A striped kite with a long tail flying in the sky.",
      "asks": [
@@ -645,6 +645,14 @@
   "proofCheck": [
    {
     "q": "Who took the pink cupcake? Say it with proof.",
+    "ok": "yes"
+   },
+   {
+    "q": "Who ran up the hill?",
+    "ok": "yes"
+   },
+   {
+    "q": "Where was the kite?",
     "ok": "yes"
    }
   ],

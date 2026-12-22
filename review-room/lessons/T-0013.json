@@ -879,6 +879,10 @@
    {
     "q": "Why did Natan's plan work? Say it with proof.",
     "ok": "yes"
+   },
+   {
+    "q": "What is Baruch's turning point?",
+    "ok": "yes"
    }
   ],
   "mustFix": [],

@@ -930,6 +930,10 @@
     "q": "Why does the teller only say the man \"probably\" ran from the parking lot?",
     "ok": "yes",
     "note": "proofAll: what he could see plus the 'probably' line together show the teller is guessing."
+   },
+   {
+    "q": "What can't the teller know from where he is?",
+    "ok": "yes"
    }
   ],
   "mustFix": [],

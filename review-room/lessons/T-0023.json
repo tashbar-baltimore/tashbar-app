@@ -970,6 +970,14 @@
    {
     "q": "How does Dov see Shmuli's trouble? Say it with proof.",
     "ok": "yes"
+   },
+   {
+    "q": "How does Moshe see the wind?",
+    "ok": "yes"
+   },
+   {
+    "q": "How does Zeidy see the same wind?",
+    "ok": "yes"
    }
   ],
   "mustFix": [],

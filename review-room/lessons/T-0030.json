@@ -514,11 +514,11 @@
       {
        "q": "Webbed is a bold word. What does webbed mean?",
        "choices": [
-        "joined together, with no gaps",
+        "toes joined by skin",
         "the pond where ducks swim",
         "a kind of duck that swims"
        ],
-       "answer": "joined together, with no gaps",
+       "answer": "toes joined by skin",
        "proof": [
         "with skin between the toes"
        ],
@@ -729,6 +729,14 @@
    },
    {
     "q": "What does the caption tell you that the other lines do not?",
+    "ok": "yes"
+   },
+   {
+    "q": "Webbed is a bold word. What does webbed mean?",
+    "ok": "yes"
+   },
+   {
+    "q": "Which line tells what the duck in the picture is doing? Tap it.",
     "ok": "yes"
    }
   ],
