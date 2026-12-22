@@ -391,6 +391,7 @@
     'grammar/g3-12': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L03.10', does: 'simple, two joined, or a fragment' },
     'grammar/g3-25': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L03.19', does: 'two short sentences: join the doers, the things, or two ideas' },
     'grammar/g5-15': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L05.12', does: 'how each noun spells more than one: -s, -es, -ies or -ves' },
+    'grammar/g5-16': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L05.13', does: "tomatoes or radios; the crew is, the team runs" },
     'grammar/g2-26': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L02.25', does: 'describing words: what kind' },
     /* Level 4 grammar (seat 3L3) -> The Switch Yard's Night Express (seat 3G, 2026-12-16); g4-8 -> PL4 Spell the Plural */
     'grammar/g4-1': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L04.01', does: 'the four kinds of sentences' },
