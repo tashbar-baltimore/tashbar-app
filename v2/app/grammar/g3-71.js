@@ -20,7 +20,7 @@ var TPP = 'Tap the prepositional phrase.', WP = 'Which is the prepositional phra
 var BINS = ['Where', 'When', 'How'], TELL = ['where', 'when', 'how'];
 GRU({
   id: 'gr-g3-71', code: 'GRAM.L03.56', shufPicks: true, game: { game: 'switch-yard', skill: 'GRAM.L03.56' },
-  alt: { "Shmuli looked under the table.": ["Under the table Shmuli looked."], "Dov looked in the wooden box.": ["In the wooden box Dov looked."], "Now Pickle swims in the pond.": ["Pickle swims in the pond now."],   /* a phrase can open the sentence too (MISTAKES 65) */
+  alt: { "Shmuli looked under the table.": ["Under the table Shmuli looked."], "Dov looked in the wooden box.": ["In the wooden box Dov looked."], "Now Pickle swims in the pond.": ["Pickle now swims in the pond.", "Pickle swims now in the pond.", "Pickle swims in the pond now."],   /* a phrase can open the sentence too (MISTAKES 65) */
     'Pickle hid under the rock.': ['Under the rock Pickle hid.'], 'Pickle swam in the pond.': ['In the pond Pickle swam.'],
     'Eli fed Pickle after lunch.': ['After lunch Eli fed Pickle.'], 'Shmuli caught Pickle with a net.': ['With a net Shmuli caught Pickle.'],
     'Pickle sat on the flat rock.': ['On the flat rock Pickle sat.'], 'Abba carried Pickle to the pond.': ['To the pond Abba carried Pickle.'],
