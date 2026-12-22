@@ -144,19 +144,135 @@
   }
   function upTo(p) { var s = [], x = p; if (x % 5) { x = Math.ceil(x / 5) * 5; s.push(x); } if (x % 10) { x += 5; s.push(x); } while (x < 100) { x += 10; s.push(x); } return s.join(', '); }
 
+  /* ---------- CHAPTER 2, THE HIGH TRAIL (G-MOTO upgrade, MONDAY section 2: "for older boys, ratio / rate / percent or distance / speed
+     choices that are real math"). The same move: three ramps, the board he rides is his answer, and each wrong board is the mistake
+     the lesson meets head-on (ratio7: he added; prop8: $4.20 for 6, so $8.20 for 10; pct7: 25% off $60 is $35; pct8: he divided by
+     the new price). Numbers are kept whole or to cents; every right answer is exact. ---------- */
+  function $c(c) { return '$' + (c / 100).toFixed(2); }   /* cents to $x.xx */
+  function $d(d) { return '$' + d; }
+  function ratioItems() {   /* H1 (g6-math/ratio7): the ratio table, the price of 1, the map scale */
+    var out = [], k, a, m, kk, b, n, u, p, c, sc;
+    for (k = 0; out.length < 14 && k < 3000; k++) {   /* the table: a crates hold b boxes; how many boxes in n crates */
+      a = R(2, 5); m = R(2, 5); b = a * m; kk = R(2, 6); n = a * kk;
+      var add = b + (n - a);
+      keep(out, item('table', 1, a + ' crates hold ' + b + ' boxes. How many boxes in ' + n + ' crates?', a + ' crates hold ' + b + ' boxes. How many boxes fit in ' + n + ' crates?',
+        { table: { rows: [['crates', a, n], ['boxes', b, '?']] } }, (b * kk) + ' boxes', b * kk,
+        [W(add + ' boxes', add, 'radd', 'You added. In a ratio table, multiply both rows.'), W(kk + ' boxes', kk, 'rtimes', kk + ' is how many times. Multiply the boxes too.')],
+        a + ' crates × ' + kk + ' = ' + n + ' crates. So ' + b + ' boxes × ' + kk + ' = ' + (b * kk) + ' boxes.', { good: b + ' × ' + kk, bad: b + ' + ' + (n - a) }));
+    }
+    for (k = 0; out.length < 28 && k < 3000; k++) {   /* the price of 1 */
+      n = R(3, 8); u = R(2, 9); p = n * u; if (p - n === u || p - n <= 0) continue;
+      keep(out, item('unit', 2, n + ' tire patches cost $' + p + '. What does 1 cost?', n + ' tire patches cost ' + p + ' dollars. What does one patch cost?',
+        { table: { rows: [['patches', n, 1], ['dollars', p, '?']] } }, $d(u), u,
+        [W($d(p * n), p * n, 'utimes', 'Share the price by how many. Do not multiply.'), W($d(p - n), p - n, 'uminus', 'Share it: divide the price, do not take away.')],
+        '$' + p + ' ÷ ' + n + ' = $' + u + ' for 1.', { good: p + ' ÷ ' + n, bad: p + ' − ' + n }));
+    }
+    for (k = 0; out.length < 42 && k < 3000; k++) {   /* the map scale */
+      sc = R(2, 9); c = R(3, 12); if (sc + c === sc * c) continue;
+      keep(out, item('scale', 3, 'On the trail map, 1 cm is ' + sc + ' km. The trail is ' + c + ' cm. How long is it?', 'On the trail map, one centimeter stands for ' + sc + ' kilometers. The trail is ' + c + ' centimeters on the map. How long is it really?',
+        { scale: { cm: c, km: sc } }, (sc * c) + ' km', sc * c,
+        [W((sc + c) + ' km', sc + c, 'sadd', 'Each cm is ' + sc + ' km. Multiply, do not add.'), W(c + ' km', c, 'sone', c + ' is the map. Each cm stands for ' + sc + ' km.')],
+        c + ' cm × ' + sc + ' km = ' + (sc * c) + ' km.', { good: c + ' × ' + sc, bad: c + ' + ' + sc }));
+    }
+    return out;
+  }
+  function rateItems() {   /* H2 (g7-math/prop8): the unit rate (miles in 1 hour, also from half an hour), a proportion with cents */
+    var out = [], k, h, v, d, u, n1, n2, t1, h2;
+    for (k = 0; out.length < 12 && k < 3000; k++) {   /* miles in 1 hour */
+      h = R(2, 5); v = R(4, 15); d = h * v; if (d - h === v || d * h === v) continue;
+      keep(out, item('speed', 1, 'The bike rides ' + d + ' miles in ' + h + ' hours. How many miles in 1 hour?', 'The bike rides ' + d + ' miles in ' + h + ' hours. How many miles does it go in one hour?',
+        { table: { rows: [['hours', h, 1], ['miles', d, '?']] } }, v + ' miles', v,
+        [W((d * h) + ' miles', d * h, 'utimes', 'For 1 hour, divide by the hours. Do not multiply.'), W((d - h) + ' miles', d - h, 'uminus', 'Divide the miles by the hours, do not take away.')],
+        d + ' miles ÷ ' + h + ' hours = ' + v + ' miles in 1 hour.', { good: d + ' ÷ ' + h, bad: d + ' − ' + h }));
+    }
+    for (k = 0; out.length < 20 && k < 3000; k++) {   /* from half an hour */
+      d = R(3, 12);
+      keep(out, item('half', 2, 'The bike rides ' + d + ' miles in 0.5 hour. How many miles in 1 hour?', 'The bike rides ' + d + ' miles in half an hour, zero point five hours. How many miles in one hour?',
+        { table: { rows: [['hours', '0.5', 1], ['miles', d, '?']] } }, (2 * d) + ' miles', 2 * d,
+        [W((d / 2) + ' miles', d / 2, 'half', 'Divide by 0.5. That doubles it.'), W((d + 0.5) + ' miles', d + 0.5, 'padd', 'Divide the miles by 0.5. Do not add.')],
+        d + ' ÷ 0.5 = ' + (2 * d) + '. Half an hour twice is 1 hour.', { good: d + ' × 2', bad: d + ' + 0.5' }));
+    }
+    for (k = 0; out.length < 34 && k < 3000; k++) {   /* a proportion with cents: the mistake met head-on */
+      u = R(3, 9) * 10 + pick([0, 5]); n1 = R(3, 8); n2 = R(n1 + 2, n1 + 6); t1 = n1 * u;
+      var addc = t1 + (n2 - n1) * 100;
+      if (addc === n2 * u) continue;
+      keep(out, item('prop', 2, n1 + ' water bottles cost ' + $c(t1) + '. How much do ' + n2 + ' cost?', n1 + ' water bottles cost ' + $c(t1) + '. How much do ' + n2 + ' bottles cost?',
+        { table: { rows: [['bottles', n1, 1, n2], ['price', $c(t1), $c(u), '?']] } }, $c(n2 * u), n2 * u / 100,
+        [W($c(addc), addc / 100, 'padd', 'You added. Find the price of 1, then multiply.'), W($c(u), u / 100, 'punit', 'That is the price of 1. Now times ' + n2 + '.')],
+        $c(t1) + ' ÷ ' + n1 + ' = ' + $c(u) + ' for 1. ' + $c(u) + ' × ' + n2 + ' = ' + $c(n2 * u) + '.', { good: $c(u) + ' × ' + n2, bad: $c(t1) + ' + $' + (n2 - n1) }));
+    }
+    for (k = 0; out.length < 46 && k < 3000; k++) {   /* how far at that speed */
+      h = R(2, 4); v = R(5, 15); h2 = R(h + 1, h + 4); d = h * v; if (d + (h2 - h) === v * h2) continue;
+      keep(out, item('far', 3, 'The bike rides ' + d + ' miles in ' + h + ' hours. At that speed, how far in ' + h2 + ' hours?', 'The bike rides ' + d + ' miles in ' + h + ' hours. At the same speed, how far does it go in ' + h2 + ' hours?',
+        { table: { rows: [['hours', h, 1, h2], ['miles', d, '', '?']] } }, (v * h2) + ' miles', v * h2,
+        [W((d + h2 - h) + ' miles', d + h2 - h, 'padd', 'More hours: multiply by the speed. Do not add.'), W(v + ' miles', v, 'punit', 'That is 1 hour. Now times ' + h2 + ' hours.')],
+        d + ' ÷ ' + h + ' = ' + v + ' miles an hour. ' + v + ' × ' + h2 + ' = ' + (v * h2) + ' miles.', { good: v + ' × ' + h2, bad: d + ' + ' + (h2 - h) }));
+    }
+    return out;
+  }
+  var PCT = [[10, 10], [20, 5], [25, 4], [50, 2], [75, 4], [30, 10], [40, 5], [60, 5]];   /* percent, the parts of the bar */
+  function pctItems() {   /* H3 (g6-math/pct7): a percent of a number, a sale price, a total with tax */
+    var out = [], k, pc, w, part, t, x;
+    for (k = 0; out.length < 14 && k < 3000; k++) {   /* percent of */
+      pc = pick(PCT); w = R(2, 12) * (pc[1] === 10 ? 10 : 20); part = w * pc[0] / 100; if (part % 1 || w - pc[0] <= 0 || w - pc[0] === part || w - part === part) continue;
+      keep(out, item('pof', 1, pc[0] + '% of the ' + w + ' boxes go up the hill. How many boxes is that?', pc[0] + ' percent of the ' + w + ' boxes go up the hill. How many boxes is that?',
+        { bar: { parts: pc[1], whole: w + ' boxes', pc: pc[0] } }, part + ' boxes', part,
+        [W((w - pc[0]) + ' boxes', w - pc[0], 'pdollar', pc[0] + '% is not ' + pc[0] + '. It is ' + pc[0] + ' of each 100.'), W((w - part) + ' boxes', w - part, 'pleft', 'That is the rest. Find the ' + pc[0] + '% part.')],
+        pc[0] + '% = ' + (pc[0] / 100) + '. ' + (pc[0] / 100) + ' × ' + w + ' = ' + part + ' boxes.', { good: (pc[0] / 100) + ' × ' + w, bad: w + ' − ' + pc[0] }));
+    }
+    for (k = 0; out.length < 30 && k < 3000; k++) {   /* a sale */
+      pc = pick(PCT.slice(0, 5)); w = R(2, 12) * (pc[1] === 10 ? 10 : 20); part = w * pc[0] / 100; if (part % 1 || w - pc[0] <= 0 || w - pc[0] === w - part || part === w - part) continue;
+      keep(out, item('off', 2, 'A helmet costs $' + w + '. It is ' + pc[0] + '% off. What is the sale price?', 'A helmet costs ' + w + ' dollars. It is ' + pc[0] + ' percent off. What is the sale price?',
+        { bar: { parts: pc[1], whole: '$' + w, pc: pc[0], off: 1 } }, $d(w - part), w - part,
+        [W($d(w - pc[0]), w - pc[0], 'pdollar', pc[0] + '% off is not $' + pc[0] + ' off. Find ' + pc[0] + '% first.'), W($d(part), part, 'ppart', 'That is the part taken off. Take it away.')],
+        pc[0] + '% of $' + w + ' = $' + part + '. $' + w + ' − $' + part + ' = $' + (w - part) + '.', { good: w + ' − ' + part, bad: w + ' − ' + pc[0] }));
+    }
+    for (k = 0; out.length < 44 && k < 3000; k++) {   /* a total with 6% tax (Maryland, as in the lesson) */
+      w = R(2, 15) * 5; t = w * 6; x = w * 100 + t;
+      keep(out, item('tax', 3, 'Gloves cost $' + w + '. The tax is 6%. What is the total?', 'Gloves cost ' + w + ' dollars. The tax is 6 percent. What do you pay in all?',
+        { bar: { parts: 10, whole: '$' + w, pc: 6, tax: 1 } }, $c(x), x / 100,
+        [W($c(w * 100 + 600), w + 6, 'tdollar', '6% is not $6. Find 6% of the price.'), W($c(t), t / 100, 'tpart', 'That is only the tax. Add it on.')],
+        '6% = 0.06. 0.06 × $' + w + ' = ' + $c(t) + '. $' + w + ' + ' + $c(t) + ' = ' + $c(x) + '.', { good: w + ' + ' + (t / 100).toFixed(2), bad: w + ' + 6' }));
+    }
+    return out;
+  }
+  function sgn(n) { return (n > 0 ? '+' : n < 0 ? '−' : '') + Math.abs(n) + '%'; }
+  function changeItems2() {   /* H4 (g7-math/pct8): the percent of change, cut on the START number */
+    var out = [], k, a, b, up, d, pc, pn;
+    var PC = [10, 20, 25, 40, 50, 75, 30, 60];
+    for (k = 0; out.length < 40 && k < 6000; k++) {
+      up = out.length < 16 ? true : out.length < 28 ? rnd() < 0.5 : false;
+      var p0 = pick(PC); a = R(2, 20) * 5; d = (up ? 1 : -1) * a * p0 / 100; b = a + d; if (d % 1 || b <= 0) continue;
+      pc = up ? p0 : -p0; pn = Math.round(d * 100 / b);   /* the mistake's answer, to the nearest whole percent */
+      if ( Math.abs(pn) === Math.abs(pc) || Math.abs(d) === Math.abs(pc) || Math.abs(d) === Math.abs(pn)) continue;
+      var tier = up && out.length < 16 ? 1 : up ? 2 : 3, wr = [W(sgn(pn), pn, 'cnew', 'Divide the change by the START, not the new.')];
+      wr.push(tier === 3 && rnd() < 0.5 ? W(sgn(-pc), -pc, 'csign', 'It went down, so the change is minus.') : W(sgn(d), d, 'cdiff', Math.abs(d) + ' is the change. Divide it by the start.'));
+      var what = rnd() < 0.5 ? ['The ride took ' + a + ' minutes. Now it takes ' + b + '.', 'minutes'] : ['A trail pass cost $' + a + '. Now it costs $' + b + '.', 'dollars'];
+      keep(out, item('chg', tier, what[0] + ' What is the percent of change?', what[0] + ' What is the percent of change? Up is plus, down is minus.',
+        { cbar: { a: a, b: b } }, sgn(pc), pc, wr,
+        (d < 0 ? 'Down ' : 'Up ') + Math.abs(d) + ' from ' + a + '. ' + Math.abs(d) + ' ÷ ' + a + ' = ' + (Math.abs(pc) / 100) + ' = ' + Math.abs(pc) + '%. So ' + sgn(pc) + '.', { good: Math.abs(d) + ' ÷ ' + a, bad: Math.abs(d) + ' ÷ ' + b }));
+    }
+    return out;
+  }
+
   var LV = [
     { id: 'R1', name: 'Ribbon Ridge', short: 'inches', lesson: 'g2-math/len1', skill: 'MKT.LEN.L03', items: lenItems('in', 12) },
     { id: 'R2', name: 'Pine Hollow', short: 'centimeters', lesson: 'g2-math/len2', skill: 'MKT.CM.L03', items: lenItems('cm', 22).filter(function (x, i) { return i % 4 !== 3; }).concat(unitItems()) },
     { id: 'R3', name: 'Clock Tower Hill', short: 'time to 5 minutes', lesson: 'g2-math/time1', skill: 'MKT.TIME.L03', items: timeItems() },
     { id: 'R4', name: 'Coin Creek', short: 'count coins', lesson: 'g2-math/money1', skill: 'MKT.MONEY.L03', items: coinItems() },
-    { id: 'R5', name: 'Red Canyon', short: 'change from $1', lesson: 'g2-math/money2', skill: 'MKT.CHANGE.L03', items: changeItems() }
+    { id: 'R5', name: 'Red Canyon', short: 'change from $1', lesson: 'g2-math/money2', skill: 'MKT.CHANGE.L03', items: changeItems() },
+    /* chapter 2, The High Trail (Grades 6-7): these lessons send their game half to The Sky Bridges (half.js); here they are the replay */
+    { id: 'H1', name: 'Ratio Ridge', short: 'ratio tables, price of 1, map scale', lesson: 'g6-math/ratio7', skill: 'MATH.ALG.L07.02', items: ratioItems() },
+    { id: 'H2', name: 'Speed Switchbacks', short: 'unit rates and proportions', lesson: 'g7-math/prop8', skill: 'MATH.ALG.L08.01', items: rateItems() },
+    { id: 'H3', name: 'Percent Pass', short: 'percent of, sales and tax', lesson: 'g6-math/pct7', skill: 'MATH.ALG.L07.03', items: pctItems() },
+    { id: 'H4', name: 'The Summit', short: 'percent of change', lesson: 'g7-math/pct8', skill: 'MATH.ALG.L08.02', items: changeItems2() }
   ];
   LV.forEach(function (l, i) { l.n = i; l.items.forEach(function (it) { if (it.kind === 'unit') it.h = 2; }); });
 
   function level(id) { for (var i = 0; i < LV.length; i++) if (LV[i].id === id) return LV[i]; return null; }
   function shuffle(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
   var B = window.TRAILBANK = {
-    chapters: [{ id: 'c1', name: 'The Lower Trail', levels: ['R1', 'R2', 'R3', 'R4', 'R5'] }],
+    chapters: [{ id: 'c1', name: 'The Lower Trail', who: 'Grade 2', levels: ['R1', 'R2', 'R3', 'R4', 'R5'] }, { id: 'c2', name: 'The High Trail', who: 'Grades 6 and 7', levels: ['H1', 'H2', 'H3', 'H4'] }],
     levels: LV, level: level,
     item: function (lv, i) { var L = level(lv); if (!L || !L.items[i]) return null; var x = L.items[i];
       var boards = shuffle([x.right].concat(x.wrong).map(function (b) { return { key: b.key }; }));
