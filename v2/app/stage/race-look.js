@@ -12,7 +12,7 @@ import GFX from './gfx-kit.js';
 const THREE = GFX.THREE, { clamp, calm } = GFX;
 
 export function look(o = {}) {
-  const L = { ownRacers: !!o.craft, ownSky: !!o.skies, stats: {} };
+  const L = { ownRacers: !!o.craft, someRacers: !!(o.craft && o.craft.only), ownSky: !!o.skies, stats: {} };
   let crafts = null;
   /* A HOVER CRAFT (until Dot's pictures, order RACE-ART-2): a rounded hull, a low windshield, two glowing lift pads, small fins
      (shapes and paint only), driven by the library 3D boy (game-boy.glb), seated, hands forward. No wheels, no weapons. */
@@ -96,7 +96,13 @@ export function look(o = {}) {
       const lv = Q && Q.q >= 0 ? Q.q : 2, k3 = [0.34, 0.67, 1][lv] || 1;
       place(pineS, tS, n(160 * k3)); place(pine, tG, n(130 * k3)); place(rock, rk, n(60 * k3));
       /* rocks on the track: the ones race-loop plays (ctx.ROCKS) */
-      place(rock, ctx.ROCKS.map((r) => { const a = C.at(r.s); return [a.x + Math.cos(a.h) * r.off, a.y + r.off * a.bank, -r.s + Math.sin(a.h) * r.off, r.s, 1.5]; }), 80);
+      if (o.pylons) { const n = ctx.ROCKS.length, post = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.32, 0.42, 2.4, 10).translate(0, 1.2, 0), new THREE.MeshStandardMaterial({ color: 0x2b3140, roughness: 0.5, metalness: 0.4 }), n);
+        const band = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.36, 0.36, 0.34, 10), new THREE.MeshBasicMaterial({ color: 0xff6a1f }), n * 2);
+        const top = new THREE.InstancedMesh(new THREE.SphereGeometry(0.3, 12, 8), new THREE.MeshBasicMaterial({ color: 0xffd23f }), n), m4 = new THREE.Matrix4();
+        ctx.ROCKS.forEach((r, i) => { const q = ctx.pt(r.s, r.off, 0); m4.makeTranslation(q.x, q.y, q.z); post.setMatrixAt(i, m4); m4.makeTranslation(q.x, q.y + 0.75, q.z); band.setMatrixAt(i * 2, m4);
+          m4.makeTranslation(q.x, q.y + 1.7, q.z); band.setMatrixAt(i * 2 + 1, m4); m4.makeTranslation(q.x, q.y + 2.55, q.z); top.setMatrixAt(i, m4); });
+        [post, band, top].forEach((m) => { m.instanceMatrix.needsUpdate = true; scene.add(m); }); L.pylonTop = top; }
+      else place(rock, ctx.ROCKS.map((r) => { const a = C.at(r.s); return [a.x + Math.cos(a.h) * r.off, a.y + r.off * a.bank, -r.s + Math.sin(a.h) * r.off, r.s, 1.5]; }), 80);
       /* far mountains, both sides, a little nearer in the high stretches */
       const mS = [], mG = []; for (let s = -200, k = 0; s < C.len + 600; s += 110, k++) [-1, 1].forEach((sd) => { const off = sd * (420 + rnd(k * 2 + (sd > 0)) * 300), a = C.at(clamp(s, 0, C.len - 1));
         const p = [a.x + Math.cos(a.h) * off, a.y - 30 - rnd(k) * 15, -s + Math.sin(a.h) * off, rnd(k + 1) * 6, 22 + rnd(k + 2) * 30]; (s < C.len * 0.55 ? mS : mG).push(p); });
@@ -117,7 +123,8 @@ export function look(o = {}) {
     });
     /* the crafts: his, then one per rival */
     if (o.craft) load('/models/game-boy.glb').then((boy) => { const cols = o.craft.cols || [0xd8342c, 0x2f9e44, 0xf2b705, 0x2f6fde];
-      crafts = [craft(boy, cols[0])].concat(ctx.rivals.map((r, i) => craft(boy, cols[1 + i] || 0x888888))); crafts.forEach((c) => scene.add(c)); });
+      const want = (k) => !o.craft.only || o.craft.only.indexOf(k) >= 0;
+      crafts = [want('me') ? craft(boy, cols[0]) : null].concat(ctx.rivals.map((r, i) => want(i) ? craft(boy, cols[1 + i] || 0x888888) : null)); crafts.forEach((c) => c && scene.add(c)); });
     /* 4. the sky: Dot's panorama for each stretch (o.skies: theme -> url) */
     if (o.skies) { skies = {}; const geo = new THREE.CylinderGeometry(600, 600, SKY_H, 48, 1, true);
       Object.keys(o.skies).forEach((th, i) => { const t = tex(o.skies[th]); t.wrapS = THREE.MirroredRepeatWrapping; t.wrapT = THREE.ClampToEdgeWrapping; t.repeat.set(4, 1);
@@ -138,7 +145,7 @@ export function look(o = {}) {
     const { P, C, F, renderer, camera } = ctx; if (!trail) return;
     if (crafts) { const H = o.craft.hover || 0.55, put = (c, s, off, y, lean, ph) => { const a = C.at(s), q = ctx.pt(s, off, y); c.position.copy(q); c.position.y += H + (calm() ? 0 : Math.sin(P.t * 3 + ph) * 0.07);
         c.rotation.set(0, -a.h, 0); c.rotateZ(-(lean * 0.3 + a.bank * 0.8)); c.rotateX(P.air && ph === 0 ? -0.12 : 0); c.userData.glow.position.y = -(H + y) + 0.05 - (c.position.y - q.y - H - y); };
-      put(crafts[0], P.s, P.off, P.y, calm() ? 0 : P.lean, 0); ctx.rivals.forEach((r, i) => { if (crafts[i + 1]) put(crafts[i + 1], r.s, r.off, 0, 0, i * 1.9 + 1); }); }
+      if (crafts[0]) put(crafts[0], P.s, P.off, P.y, calm() ? 0 : P.lean, 0); ctx.rivals.forEach((r, i) => { if (crafts[i + 1]) put(crafts[i + 1], r.s, r.off, 0, 0, i * 1.9 + 1); }); }
     if (skies) { const th = C.at(P.s).theme, want = skies[th] ? th : Object.keys(skies)[0]; skyNow = want;
       Object.keys(skies).forEach((k) => { const m = skies[k], to = k === want ? 1 : 0; m.material.opacity += (to - m.material.opacity) * Math.min(1, dt * 1.2);
         if (k === want && m.material.opacity > 0.97) m.material.opacity = 1; m.visible = m.material.opacity > 0.01;

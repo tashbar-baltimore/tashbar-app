@@ -3,7 +3,8 @@
 <title>The Hover Run, 3D race proof 4 (hover craft and portals)</title>
 <link rel="stylesheet" href="../../stage/stage.css"><link rel="stylesheet" href="../../stage/game-kit.css"><link rel="stylesheet" href="../../stage/gfx-kit.css">
 <!-- PROOF 4 (2026-12-22, Meir's playtest 14:36 ET): proof 3 as a HOVER race with clear CHECKPOINTS. Same loop, steering, route, scenery and math.
-     - hover craft float above the road (no wheels), their shadows on the road; shaped in code with the library 3D boy until Dot's pictures (RACE-ART-2)
+     - hover craft float above the road (no wheels), their shadows on the road: all of Dot's RACE-ART-2 pictures (his craft level, banking left and right, boosting after a right answer; Max, Eli, Sam)
+     - Dot's portal ring (#8) at each answer; obstacles are tall glowing pylons (the same places and hit rule as the rocks)
      - three portals per gate at the true gate places, one fixed colour per lane, a big answer panel above each ring (never on a racer), a lit path into each
      - the question and the three answers, in the same lane colours, stay still in the HUD: left, middle, right
      - no name tags (passing shows a message)
@@ -40,7 +41,7 @@
   @media (max-width: 600px) { #lanes { bottom: 118px; gap: 8px; } #lanes span { min-width: 76px; margin: 0; font-size: 32px; padding: 2px 8px; } }
   #card b { white-space: nowrap; }
   #help { bottom: auto; top: 186px; }   /* proof 4: the bottom holds the answers */
-  @media (max-width: 600px) { #help { top: 160px; } }
+  @media (max-width: 600px) { #help { top: 196px; } }
   #toast { position: fixed; left: 50%; top: 46%; transform: translateX(-50%); font-size: 30px; font-weight: 700; color: #fff; text-shadow: 0 2px 6px rgba(0,0,0,.55); opacity: 0; transition: opacity .3s; z-index: 6; pointer-events: none; }
   #card { background: rgba(255,253,246,.94); }
   #end { position: fixed; inset: 0; display: none; align-items: center; justify-content: center; background: rgba(15,25,45,.45); z-index: 9; }
@@ -89,9 +90,9 @@ const themes = {
   meadow: { ground: '/pics/game-tex-meadow.webp', road: '/pics/game-tex-trail.webp', pano: '/pics/snow-pano-day.webp', fog: 0xd6e8d0, sky: 0x6fa3e0 } };
 let cur = {};
 const toast = (t) => { const el = $('toast'); el.textContent = t; el.style.opacity = 1; clearTimeout(toast.t); toast.t = setTimeout(() => { el.style.opacity = 0; }, 1400); };
-const R = RL.race({ look: look({ craft: { hover: 0.55 }, track: '/pics/game-race-tex-track.webp', kerb: '/pics/game-race-tex-kerb.webp', finishPic: '/pics/game-race-finish-arch.webp', skies: { peak: '/pics/game-race-pano-peak.webp', forest: '/pics/game-race-pano-forest.webp', canyon: '/pics/game-race-pano-canyon.webp', meadow: '/pics/game-race-pano-meadow.webp' } }), portals: {}, noTags: true, ahead: 190, bank: 45, gateModel: '/models/game-gate-2.glb', onPlace: (now, was, who) => { if (now < was && who.length) toast('You passed ' + who.join(' and ') + '!'); }, box: $('play'), canvas: $('world'), segs, themes, gates, rocks, key: 'race-proof', lowTheme: 'meadow',
-  racer: { back: '/pics/game-race-kart-red-back.webp', left: '/pics/game-race-kart-red-left.webp', right: '/pics/game-race-kart-red-right.webp', air: '/pics/game-race-kart-red-air.webp', w: 1.9, h: 2.53, shadow: 2.3 }, cam: { back: 6.6, up: 2.8 },
-  rivals: [{ name: 'Max', pic: '/pics/game-race-kart-green-back.webp', pace: 0.95 }, { name: 'Eli', pic: '/pics/game-race-kart-yellow-back.webp', pace: 1.0 }, { name: 'Sam', pic: '/pics/game-race-kart-blue-back.webp', pace: 1.04 }],
+const R = RL.race({ look: look({ pylons: true, track: '/pics/game-race-tex-track.webp', kerb: '/pics/game-race-tex-kerb.webp', finishPic: '/pics/game-race-finish-arch.webp', skies: { peak: '/pics/game-race-pano-peak.webp', forest: '/pics/game-race-pano-forest.webp', canyon: '/pics/game-race-pano-canyon.webp', meadow: '/pics/game-race-pano-meadow.webp' } }), portals: { pic: '/pics/game-race-portal.webp' }, noTags: true, ahead: 190, bank: 45, gateModel: '/models/game-gate-2.glb', onPlace: (now, was, who) => { if (now < was && who.length) toast('You passed ' + who.join(' and ') + '!'); }, box: $('play'), canvas: $('world'), segs, themes, gates, rocks, key: 'race-proof', lowTheme: 'meadow',
+  racer: { back: '/pics/game-hover-red-back.webp', left: '/pics/game-hover-red-left.webp', right: '/pics/game-hover-red-right.webp', boost: '/pics/game-hover-red-boost.webp', w: 1.9, h: 2.53, shadow: 2.1 }, hover: 0.45, cam: { back: 6.6, up: 2.8 },
+  rivals: [{ name: 'Max', pic: '/pics/game-hover-green-back.webp', pace: 0.95 }, { name: 'Eli', pic: '/pics/game-hover-yellow-back.webp', pace: 1.0 }, { name: 'Sam', pic: '/pics/game-hover-blue-back.webp', pace: 1.04 }],
   /* after two misses close together the course cruises slower: more time to think, never a rush */
   cruiseNow: () => (misses >= 2 && performance.now() - lastMiss < 25000 ? 12 : 17),
   ask(i) { const due = back.findIndex((b) => b.at <= i); let fi, re = false; if (due >= 0) { fi = back.splice(due, 1)[0].fi; re = true; } else fi = queue.shift(); if (fi == null) fi = order[(i * 5) % order.length];

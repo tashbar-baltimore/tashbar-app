@@ -77,8 +77,8 @@ export function race(o) {
     r.addColorStop(0, 'rgba(0,0,0,0.55)'); r.addColorStop(0.6, 'rgba(0,0,0,0.25)'); r.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = r; g.fillRect(0, 0, 64, 64); return new THREE.CanvasTexture(c); })();
   const SHW = o.racer.shadow || 0, HOV = o.hover || 0;   /* HOV: how high a hover craft floats */   /* width of the shadow (0: none, the first proof) */
   const shadow = () => { const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1.3).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ map: shTex, transparent: true, depthWrite: false })); m.scale.setScalar(SHW); m.visible = !!SHW; scene.add(m); return m; };
-  const me = new THREE.Sprite(new THREE.SpriteMaterial({ map: RT.back })); me.center.set(0.5, 0); me.scale.set(o.racer.w || 1.75, o.racer.h || 2.33, 1); scene.add(me); me.visible = !(LOOK && LOOK.ownRacers); const meSh = shadow();
-  const rivals = (o.rivals || []).map((r, i) => { const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex(r.pic), color: r.tint || 0xffffff })); sp.center.set(0.5, 0); sp.scale.set(o.racer.w ? o.racer.w * 0.95 : 1.65, o.racer.h ? o.racer.h * 0.95 : 2.2, 1); scene.add(sp); sp.visible = !(LOOK && LOOK.ownRacers); sp.userData.sh = shadow();
+  const me = new THREE.Sprite(new THREE.SpriteMaterial({ map: RT.back })); me.center.set(0.5, 0); me.scale.set(o.racer.w || 1.75, o.racer.h || 2.33, 1); scene.add(me); me.visible = o.racer.craft ? false : !(LOOK && LOOK.ownRacers && !LOOK.someRacers); const meSh = shadow();
+  const rivals = (o.rivals || []).map((r, i) => { const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex(r.pic), color: r.tint || 0xffffff })); sp.center.set(0.5, 0); sp.scale.set(o.racer.w ? o.racer.w * 0.95 : 1.65, o.racer.h ? o.racer.h * 0.95 : 2.2, 1); scene.add(sp); sp.visible = r.craft ? false : !(LOOK && LOOK.ownRacers && !LOOK.someRacers); sp.userData.sh = shadow();
     const tag = document.createElement('div'); tag.className = 'rl-tag'; tag.textContent = r.name; const pin = L.pin(tag, new THREE.Vector3(), { scale: false }); if (o.noTags) tag.style.display = 'none';
     return { ...r, sp, pin, s: 10 + i * 6, off: [-3, 3, 0][i % 3], v: 0, want: [-3, 3, 0][i % 3] }; });
 
@@ -101,6 +101,8 @@ export function race(o) {
   const GP = o.gatePic ? { tex: tex(o.gatePic.url), w: o.gatePic.w || 3.5, h: o.gatePic.h || 2.62 } : null;
   if (GP) { GP.tex.wrapS = GP.tex.wrapT = THREE.ClampToEdgeWrapping; GP.geo = new THREE.PlaneGeometry(GP.w, GP.h).translate(0, GP.h / 2, 0); GP.mat = new THREE.MeshBasicMaterial({ map: GP.tex, transparent: true, alphaTest: 0.4, side: THREE.DoubleSide }); }
   const PO = o.portals ? { cols: o.portals.cols || [0x2fd3ff, 0xff4fd8, 0xffb21f], r: 1.5, y: 1.9, ly: 4.35, lw: 3.3, lh: 1.75 } : null;
+  if (PO && o.portals.pic) { const t = tex(o.portals.pic); t.wrapS = t.wrapT = THREE.ClampToEdgeWrapping; const D = 2 * PO.r * 1.16;
+    PO.pic = { geo: new THREE.PlaneGeometry(D, D), mat: new THREE.MeshBasicMaterial({ map: t, transparent: true, alphaTest: 0.05, depthWrite: false, side: THREE.DoubleSide, fog: false }) }; }
   if (PO) { PO.ring = new THREE.TorusGeometry(PO.r, 0.13, 10, 40); PO.disc = new THREE.CircleGeometry(PO.r - 0.08, 32); PO.panel = new THREE.PlaneGeometry(PO.lw, PO.lh);
     PO.post = new THREE.CylinderGeometry(0.07, 0.07, PO.ly - PO.lh / 2 - PO.y - PO.r + 0.05, 6); }
   function paintLabel(cv, v, col, state) { const g = cv.getContext('2d'), W = cv.width, H = cv.height, c = '#' + col.toString(16).padStart(6, '0');
@@ -109,7 +111,7 @@ export function race(o) {
     g.fillStyle = state ? '#ffffff' : '#1d2433'; g.font = '800 ' + Math.round(H * 0.66) + 'px system-ui, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(String(v), W / 2, H / 2 + H * 0.04); }
   function addPortals(g) { if (!g.q || g.arches.length) return; const a = C.at(g.s); g.wl = [];
     g.q.items.forEach((it, k) => { const col = PO.cols[k], grp = new THREE.Group(), base = pt(C, g.s, SPANS[k]); grp.position.copy(base); grp.rotation.y = -a.h;
-      const ring = new THREE.Mesh(PO.ring, new THREE.MeshBasicMaterial({ color: col, fog: false })); ring.position.y = PO.y; grp.add(ring);
+      const ring = PO.pic ? new THREE.Mesh(PO.pic.geo, PO.pic.mat.clone()) : new THREE.Mesh(PO.ring, new THREE.MeshBasicMaterial({ color: col, fog: false })); ring.position.y = PO.y; grp.add(ring);
       const glow = new THREE.Mesh(PO.disc, new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: 0.16, depthWrite: false, side: THREE.DoubleSide, fog: false })); glow.position.y = PO.y; grp.add(glow);
       const post = new THREE.Mesh(PO.post, new THREE.MeshBasicMaterial({ color: 0x3a4250 })); post.position.y = PO.y + PO.r + PO.post.parameters.height / 2 - 0.03; grp.add(post);
       const cv = document.createElement('canvas'); cv.width = 384; cv.height = 204; paintLabel(cv, it.v, col); const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4;
@@ -208,7 +210,7 @@ export function race(o) {
     if (PO) G.list.forEach((g) => { if (!g.wl || g.done) return; const near = clamp((g.s - P.s - 14) / 14, 0, 1);   /* the panel fades in the last metres (the HUD has the answers), so it never sweeps over the HUD */
       g.wl.forEach((w, j) => { w.lab.material.opacity = near; w.lab.visible = near > 0.02; if (!calm()) w.glow.material.opacity = 0.12 + 0.08 * (0.5 + 0.5 * Math.sin(P.t * 4 + j)); }); });
     const a = C.at(P.s), p = pt(C, P.s, P.off, P.y); me.position.copy(p);
-    me.material.map = P.air ? (RT.air || RT.back) : P.lean < -0.35 ? (RT.left || RT.back) : P.lean > 0.35 ? (RT.right || RT.back) : RT.back;
+    me.material.map = P.air ? (RT.air || RT.back) : P.lean < -0.35 ? (RT.left || RT.back) : P.lean > 0.35 ? (RT.right || RT.back) : (P.boost > 0.3 && RT.boost) ? RT.boost : RT.back;   /* boost: after a right answer */
     if (SHW) { /* a kart: it tilts into the turn, bounces a little with speed, and its shadow stays on the ground (smaller in a jump) */
       me.material.rotation = calm() ? 0 : -P.lean * 0.13 - a.bank * 0.5;
       if (HOV) me.position.y += HOV + (calm() ? 0 : Math.sin(P.t * 3.1) * 0.07); else if (!P.air && !calm()) me.position.y += Math.abs(Math.sin(P.t * 17)) * 0.025 * Math.min(1, P.v / 18);
