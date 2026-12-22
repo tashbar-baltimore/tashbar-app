@@ -47,7 +47,7 @@
       if (mode === 'chg') { Nw = W * (100 + p) / 100; if (Nw % 1 || W < 4 || W > 60) continue; ans = p; break; }
       var part = W * p / 100; if (part % 1 || W < 8 || W > 120) continue; ans = mode === 'of' ? part : W - part; break; }
     var it = { kind: 'bar', act: true, drawn: 1, mode: mode, p: p, W: W, Nw: Nw, ans: ans, n: mode === 'chg' ? sg(p) + '%' : '$' + N(ans), pay: (mode === 'chg' ? (p > 0 ? 'Up ' : 'Down ') + Math.abs(p) + '%' : '$' + N(ans)) + '!',
-      say: mode === 'of' ? p + '% of $' + W + '. How much is it?' : mode === 'sale' ? g + ' costs $' + W + '. It is ' + p + '% off. What does it cost now?' : g + ' went from $' + W + ' to $' + Nw + '. What is the percent of change?',
+      say: mode === 'of' ? p + '% of $' + W + '. How much is it?' : mode === 'sale' ? g + ' costs $' + W + '. It is ' + p + '% off. What does it cost now?' : g + ': $' + W + ' to $' + Nw + '. What is the percent of change?',
       show: tell(mode === 'chg' ? 'Cut the start bar into equal parts. Down is −.' : mode === 'sale' ? 'Cut the bar. Mark the parts that come off.' : 'Cut the bar. Shade ' + p + '%.'),
       short: mode === 'chg' ? '$' + W + ' to $' + Nw : p + '% ' + (mode === 'sale' ? 'off $' : 'of $') + W,
       why: mode === 'chg' ? 'The change is $' + Math.abs(Nw - W) + '. ÷ the start, $' + W + ': ' + Math.abs(Nw - W) + ' ÷ ' + W + ' = ' + N(Math.abs(Nw - W) / W) + '. ' + (p > 0 ? 'Up' : 'Down') + ': <b>' + sg(p) + '%</b>.'
