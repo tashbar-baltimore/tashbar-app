@@ -50,4 +50,5 @@
 - Checks: `BK_LV=B1,B2,RUSH node v2/tests/bakery.js` FAILS 0.
 - Still waits on: a person look, Chromebook FPS.
 - Nice-to-haves from REV-G-BAKE rev1, also done: (a) a stake he sees coming: the shul's mark on the roll tower ("The shul: 3 of 8", `goal()` from `shelf()`, counts orders out = R.done), "One more order..." from Abba at 7, gold flag + burst + "The shul has its Shabbos rolls! Yasher koach!" at 8 (Abba lines only at 760 px and up; the tower is hidden on phones); (b) the waiting customers on a miss stand by the door (bk-wait at left 66-70%), never on Tzvi's apron. Checks: `BK_LV=B1,B3D` FAILS 0, looked at 1366 miss and order 7.
-- Not done from the nice-to-haves: hold the next question a beat after "right" (the waits are 1150/900/2100 ms already), 390 Ticket Rush rail spacing (one ticket at a time at the start).
+- (c) Ticket Rush on a phone: gap and speed scale to the rail (`rsc`, `rgap`: 2-3 tickets in view, never overlapping, about the same seconds per ticket as a Chromebook); with the rail stopped the 4 tickets sit in two rows of two (`.bk-rail.two`), and starting it again lays out a fresh line (`rfill`). Checked at 390 (B1 words, B3E numbers) and 1366.
+- Not done from the nice-to-haves: hold the next question a beat after "right" (the waits are 1150/900/2100 ms already).

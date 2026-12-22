@@ -254,3 +254,6 @@ button{font-family:inherit}
 .bk-tgoal.got{background:#ffd75e;border-style:solid;border-color:#c98a00;animation:bk-goal .6s ease-out}
 @keyframes bk-goal{0%{transform:translateX(-50%) scale(.6)}70%{transform:translateX(-50%) scale(1.18)}100%{transform:translateX(-50%) scale(1)}}
 @media (prefers-reduced-motion:reduce){.bk-tgoal.got{animation:none}}
+
+/* G-BAKE step 3: Ticket Rush with the rail stopped on a phone: two rows of two still tickets */
+@media (max-width:760px){.bk-rail.two{height:184px}.bk-rail.two .bk-tkt.low{top:104px}.bk-rail.two~.bk-rwork{top:284px}}

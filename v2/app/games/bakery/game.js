@@ -511,7 +511,7 @@
     var t0 = 0; (function loop(now) { if (!Rq || !$('#rail')) return; var dt = t0 ? Math.min(0.05, (now - t0) / 1000) : 0; t0 = now; rtick(dt); Rq.raf = requestAnimationFrame(loop); })(0);
   }
   function rstop(on) { Rq.stop = on; var b = $('#rstop'); if (b) { b.textContent = on ? 'Start the rail' : 'Stop the rail'; b.setAttribute('aria-pressed', on ? 'true' : 'false'); }
-    if (on) rlay(); }
+    if (on) rlay(); else { $('#rail').classList.remove('two'); rfill(); } }
   function rround() {
     var r = Rq.r = B.rush(Rq.lv), m = $('#rmodel'); Rq.miss = 0; Rq.since = 0; S.item();
     if (r.model === 'pie') { var st = Math.floor(Math.random() * r.d); m.innerHTML = pieSvg('rpie', r.d);
@@ -520,18 +520,24 @@
     m.classList.remove('bk-in'); void m.offsetWidth; m.classList.add('bk-in'); pose(1);
     $('#rhint').textContent = 'Tap the ticket for the dark part. Let the others go by.';
     Rq.tickets.forEach(function (t) { t.el.remove(); }); Rq.tickets = [];
-    if (Rq.stop) rlay(); else { var w = $('#rail').clientWidth; for (var x = w * 0.3; x < w; x += Rq.gap) rspawn(x); }
+    if (Rq.stop) rlay(); else rfill();
   }
+  function rfill() { Rq.tickets.forEach(function (t) { t.el.remove(); }); Rq.tickets = []; var w = $('#rail').clientWidth, o = null; for (var x = w * (w < 600 ? 0.12 : 0.3); x < w; x += rgap(o)) o = rspawn(x); }
+  /* G-BAKE step 3 (REV-G-BAKE nice-to-have): on a phone the rail is narrow, so the gap and the speed scale to it (2 tickets in view, about as many seconds to read each
+     as on a Chromebook) and a ticket never overlaps the one before it */
+  function rsc() { var w = $('#rail').clientWidth; return w < 600 ? Math.max(0.5, w / 700) : 1; }
+  function rgap(o) { return Math.max(Rq.gap * rsc(), (o ? o.el.offsetWidth : 0) + 18); }
   function rlabel() { var r = Rq.r; Rq.since++; if (Rq.since >= 4 || Math.random() < 0.3) { Rq.since = 0; return r.right; } return r.looks[Math.floor(Math.random() * r.looks.length)].t; }
   function rspawn(x, t) { var rail = $('#rail'), b = document.createElement('button'); b.className = 'bk-tkt'; t = t || rlabel(); b.textContent = t; b.setAttribute('aria-label', 'Ticket: ' + t);
     rail.appendChild(b); var o = { el: b, x: x, t: t }; b.style.transform = 'translateX(' + x + 'px)'; Rq.tickets.push(o); b.onclick = function () { rtap(o); }; return o; }
   function rlay() { Rq.tickets.forEach(function (t) { t.el.remove(); }); Rq.tickets = []; var r = Rq.r, w = $('#rail').clientWidth,
-      four = shuf([r.right].concat(shuf(r.looks).slice(0, 3).map(function (x) { return x.t; }))), sp = w / four.length;
-    four.forEach(function (t, i) { rspawn(i * sp + sp * 0.1, t); }); }
+      four = shuf([r.right].concat(shuf(r.looks).slice(0, 3).map(function (x) { return x.t; }))), two = w < 600, sp = w / (two ? 2 : four.length);
+    $('#rail').classList.toggle('two', two);   /* a phone: two rows of two, so the four still tickets never overlap */
+    four.forEach(function (t, i) { var o = rspawn((two ? i % 2 : i) * sp + sp * 0.06, t); if (two && i > 1) o.el.classList.add('low'); }); }
   function rtick(dt) { if (!Rq || Rq.stop || Rq.busy) return; var w = $('#rail').clientWidth, mx = -1e9;
-    Rq.tickets = Rq.tickets.filter(function (o) { o.x -= Rq.speed * dt; o.el.style.transform = 'translateX(' + o.x + 'px)'; if (o.x > mx) mx = o.x;
+    var sp = Rq.speed * rsc(), last = null; Rq.tickets = Rq.tickets.filter(function (o) { o.x -= sp * dt; o.el.style.transform = 'translateX(' + o.x + 'px)'; if (o.x > mx) { mx = o.x; last = o; }
       if (o.x < -o.el.offsetWidth - 10) { if (o.t === Rq.r.right) { Rq.away++; Rq.since = 3; } o.el.remove(); return false; } return true; });
-    if (mx < w - Rq.gap) rspawn(Math.max(w, mx + Rq.gap)); }
+    if (mx < w - rgap(last)) rspawn(Math.max(w, mx + rgap(last))); }
   function rtap(o) { if (!Rq || Rq.busy || o.done) return; var v = B.judgeRush(Rq.r, o.t); Rq.taps.push(v.ok ? 1 : 0);
     if (v.ok) { o.done = true; Rq.busy = true; Rq.got++; if (!Rq.miss) Rq.firsts++; o.el.classList.add('hit');
       S.right(o.el, { what: 'the right ticket' }); snd('game-sfx-crystal', 0.5); burst(o.el, 16, false); pose(2); react('bk-thop');
