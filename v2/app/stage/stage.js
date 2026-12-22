@@ -86,7 +86,42 @@
       if (S.mute || !window.speechSynthesis || !t) return;
       try { speechSynthesis.cancel(); var u = new SpeechSynthesisUtterance(t); u.rate = 0.92;
         var vs = speechSynthesis.getVoices(), v = vs.find(function (v) { return /en-US/.test(v.lang) && /Google|Natural|Male/.test(v.name); }) || vs.find(function (v) { return /^en/.test(v.lang); });
-        if (v) u.voice = v; speechSynthesis.speak(u); } catch (e) {}
+        if (v) u.voice = v; speechSynthesis.speak(u); return u; } catch (e) {}
+    },
+    /* NARRATION THAT FINISHES (COORD proof 2026-12-22; Meir: the first long instructions are cut off mid-sentence). speakThen says a line and
+       calls done ONCE when it has been said: the line's end or error; muted or no voice, a reading time by its length (0.9 s + 0.38 s a word);
+       never before o.min ms, never after o.max ms (14 s), so a lost end event never hangs; nothing if the screen changed (no double advance).
+       whenQuiet waits for the line already playing (a screen's title) before the first step. Both return a stop function. */
+    /* SKIP A WATCH ME (seat NARRATION, MONDAY START HERE: "add a Skip"): every Watch me (a screen with ol.demo) gets one small Skip, not gold
+       (the gold one stays Next). A tap stops the voice and runs the remaining steps at once, silently, to the end of the demo; then the Skip goes.
+       The lines stay on screen to read, and a tap on a line still says it again. */
+    skipOn: function () { return !!S._skip && S._skip === window.__pv; },
+    skipWatch: function () { S._skip = window.__pv; try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch (e) {} var b = document.querySelector('.st-skip'); if (b) b.remove(); },
+    skipButton: function () {
+      var ol = document.querySelector('ol.demo'); if (!ol || document.querySelector('.st-skip') || S.skipOn()) return;
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'st-skip'; b.textContent = 'Skip'; b.setAttribute('aria-label', 'Skip the demo');
+      b.onclick = function () { S.skipWatch(); }; ol.parentNode.insertBefore(b, ol);
+      var nav = document.getElementById('nav'); if (nav && window.MutationObserver) { var mo = new MutationObserver(function () { if (nav.querySelector('button')) { mo.disconnect(); if (b.parentNode) b.remove(); } }); mo.observe(nav, { childList: true, subtree: true }); }
+    },
+    speakThen: function (t, done, o) {
+      if (S.skipOn()) { var sc0 = window.__pv; setTimeout(function () { if (window.__pv === sc0 && done) done(); }, 40); return function () {}; }
+      S.skipButton();
+      o = o || {}; var scr = window.__pv, plain = String(t || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim(), n = plain ? plain.split(' ').length : 0;
+      var min = o.min != null ? o.min : 600, max = o.max || 14000, read = Math.max(min, 900 + n * 380), t0 = Date.now(), fired = false, ended = false;
+      var u = this.speak(t), iv = setInterval(function () {
+        var dt = Date.now() - t0; if (fired) return clearInterval(iv);
+        if (u && !ended && dt > 900 && !speechSynthesis.speaking) ended = true;   /* some voices never send end */
+        if (dt >= max || (ended && dt >= (S.mute ? read : min)) || (!u && dt >= read)) { fired = true; clearInterval(iv); if (window.__pv === scr && done) done(); }
+      }, 120);
+      if (u) u.onend = u.onerror = function () { ended = true; };
+      return function () { fired = true; clearInterval(iv); };
+    },
+    whenQuiet: function (fn, min, max) {
+      if (S.skipOn()) { var sc0 = window.__pv; setTimeout(function () { if (window.__pv === sc0) fn(); }, 40); return function () {}; }
+      S.skipButton();
+      var scr = window.__pv, t0 = Date.now(), iv = setInterval(function () { var dt = Date.now() - t0, talk = !S.mute && window.speechSynthesis && speechSynthesis.speaking;
+        if ((dt >= (min || 0) && !talk) || dt >= (max || 14000)) { clearInterval(iv); if (window.__pv === scr) fn(); } }, 120);
+      return function () { clearInterval(iv); };
     },
     tray: function () {
       var h = ''; for (var i = 0; i < S.slots; i++) h += '<i class="' + (i < S.filled ? 'in' : '') + (S.fresh && i === S.filled - 1 ? ' new' : '') + '"></i>';
@@ -112,6 +147,7 @@
     },
     redraw: function () { var h = document.querySelector('.st-hud'); if (h) { h.outerHTML = S.hud(); S.wire(); } },
     wire: function () {
+      if (!window.__stReplay) { window.__stReplay = 1; document.addEventListener('click', function (e) { var li = e.target.closest && e.target.closest('ol.demo li'); if (li) STAGE.speak(li.textContent); }); }   /* tap a Watch me line: hear it again */
       var m = document.getElementById('st-mute'); if (m) m.onclick = function () { S.mute = !S.mute; if (S.mute && window.speechSynthesis) speechSynthesis.cancel(); S.redraw(); };
       var b = document.querySelector('.st-say'); if (b) b.onclick = function () { S.speak(b.dataset.say || ''); };
     },
