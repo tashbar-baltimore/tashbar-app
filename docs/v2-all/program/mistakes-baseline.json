@@ -84,12 +84,4 @@
 "g8-math/root9":{"S1":1},
 "g8-math/slope9":{"S1":1},
 "g8-math/solve9":{"M3d":2,"M7c":1,"S1":1},
-"g8-math/sys9":{"M3d":2,"S1":1},
-"grammar/g2-9":{"M7c":1},
-"grammar/g3-44":{"M7c":1},
-"grammar/g4-30":{"M7c":1},
-"grammar/g5-12":{"M7c":1},
-"grammar/g6-5":{"M7c":1},
-"reading/r3-1":{"M7c":1},
-"reading/r3-7":{"M7c":1},
-"reading/r3-8":{"M7c":1}}
+"g8-math/sys9":{"M3d":2,"S1":1}}

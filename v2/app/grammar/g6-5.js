@@ -77,11 +77,11 @@ GRU({
   L2: [
     T('Akiva, our photographer, took pictures.', ['our', 'photographer'], APP, '<b>Our photographer</b> tells who Akiva is.'),
     T('We thanked Rabbi Rosen, our principal.', ['our', 'principal'], APP, '<b>Our principal</b> tells who Rabbi Rosen is.'),
-    P(WR, '', ['Ezra our editor, wrote the report.', 'Ezra, our editor, wrote the report.', 'Ezra, our editor wrote the report.'], 1, 'Commas on both sides of <b>our editor</b>.'),
+    P(WR, '', ['Ezra our editor, wrote the report.', 'Ezra, our editor, wrote the report.', 'Ezra, our editor wrote, the report.'], 1, 'Commas on both sides of <b>our editor</b>.'),
     P(WR, '', ['We thanked Rabbi Rosen, our principal.', 'We thanked Rabbi Rosen our principal.', 'We thanked, Rabbi Rosen our principal.'], 0, 'At the end, one comma sets it off: <b>Rabbi Rosen, our principal.</b>'),
     P('Which words are the appositive?', '<b>Yisroel, the youngest singer, took notes.</b>', ['Yisroel', 'the youngest singer', 'took notes'], 1, '<b>The youngest singer</b> tells who Yisroel is.'),
     T('Menachem, our youngest helper, held up a scarf.', ['our', 'youngest', 'helper'], APP, '<b>Our youngest helper</b> tells who Menachem is.'),
-    P(WR, '', ['Menachem, our singer bowed.', 'Menachem our singer, bowed.', 'Menachem, our singer, bowed.'], 2, 'Commas on both sides of <b>our singer</b>.')
+    P(WR, '', ['Menachem, our singer bowed.', 'Menachem, our, singer bowed.', 'Menachem, our singer, bowed.'], 2, 'Commas on both sides of <b>our singer</b>.')
   ],
   L3: [
     B('The boys\' coats hung on the rack.', 'Build it. The coats belong to the boys.', 'Many owners ending in s: <b>boys\'</b>.', ['boy\'s'], { show: S('Many boys own the coats.') }),

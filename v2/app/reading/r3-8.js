@@ -55,19 +55,19 @@ GRU({
   levels: ['Level 1: little mashals', 'Level 2: the fox and the fish', 'Level 3: see, sea, here, hear'],
   L1: [
     P('What is the boy like?', 'A seed needs water and sun to grow. A boy needs Torah and good friends to grow.', ['the seed', 'the sun', 'the water'], 0, 'Both need things to grow: the boy is like <b>the seed</b>.'),
-    P('Who is the rebbe like?', 'A ship needs a captain to get home. We need our rebbe to show us the way.', ['the captain', 'the ship', 'home'], 0, 'Both show the way: <b>the captain</b>.'),
-    P('What is the kind word like?', 'A candle lights a dark room. A kind word lights a sad heart.', ['the candle', 'the room', 'the heart'], 0, 'Both light things up: <b>the candle</b>.'),
-    P('Who are the sticks like?', 'One stick can snap. Ten sticks in a bunch can not snap. So it is with friends who stick together.', ['friends', 'a fire', 'trees'], 0, 'Together they are strong: <b>friends</b>.'),
+    P('Who is the rebbe like?', 'A ship needs a captain to get home. We need our rebbe to show us the way.', ['the captain', 'the ship', 'the way home'], 0, 'Both show the way: <b>the captain</b>.'),
+    P('What is the kind word like?', 'A candle lights a dark room. A kind word lights a sad heart.', ['the candle', 'the dark room', 'the heart'], 0, 'Both light things up: <b>the candle</b>.'),
+    P('Who are the sticks like?', 'One stick can snap. Ten sticks in a bunch can not snap. So it is with friends who stick together.', ['friends', 'a big fire', 'trees'], 0, 'Together they are strong: <b>friends</b>.'),
     P('Who is the boy like?', 'Ants work all summer, so they have food in winter. A boy who learns now will know a lot later.', ['the ants', 'the winter', 'the food'], 0, 'Both work now for later: <b>the ants</b>.'),
-    P('What is a mashal?', '', ['a little story with a big idea', 'a list of words', 'a song about fish'], 0, 'A mashal is <b>a little story with a big idea</b>.')
+    P('What is a mashal?', '', ['a little story with a big idea', 'a long list of words in a book', 'a song about fish'], 0, 'A mashal is <b>a little story with a big idea</b>.')
   ],
   L2: [
-    P('What does the fox say to the fish?', CH[5], ['Come up here on the land.', 'Swim far away from me.', 'Let us go to sleep.'], 0, 'It says: <b>Come up here on the land.</b>'),
-    P('Why do the fish say no?', CH[6], ['In the water they can live.', 'The fox is too big.', 'The land is too hot.'], 0, 'They say: <b>In the water we can live.</b>'),
+    P('What does the fox say to the fish?', CH[5], ['Come up here on the land.', 'Swim far away from me, little fish.', 'Let us go to sleep.'], 0, 'It says: <b>Come up here on the land.</b>'),
+    P('Why do the fish say no?', CH[6], ['In the water they can live.', 'The fox is too big and too fast.', 'The land is too hot.'], 0, 'They say: <b>In the water we can live.</b>'),
     W(RT, 'Abba says, We are like the fish. The Torah is like the water. What is the water like?', ['Chaim', 'The Torah. We need it to live.'], ['Yehuda', 'A bath. It is a hot day.'], 0, 'Abba says: <b>The Torah is like the water.</b>', { c: ['Naftali', 'The fox. He is by the water.'], pay: 'Chaim got it!' }),
     P('Whose mashal is it?', CH[4], ['Rabbi Akiva\'s', 'Hop\'s', 'Eli\'s'], 0, 'Abba says: a mashal from <b>Rabbi Akiva</b>.'),
     P('How is Hop like the fox?', CH[2], ['He calls the fish to come out of the water.', 'He has a long tail.', 'He is a big animal.'], 0, 'He calls: <b>Come up here, little fish!</b> Just like the fox.'),
-    P('What should we do when it is hard?', CH[7], ['Stay in the Torah.', 'Go up on the land.', 'Jump in a tub.'], 0, 'Abba says: <b>We stay in the Torah, even when it is hard.</b>')
+    P('What should we do when it is hard?', CH[7], ['Stay in the Torah.', 'Go up on the land to live.', 'Jump in a tub.'], 0, 'Abba says: <b>We stay in the Torah, even when it is hard.</b>')
   ],
   L3: [
     So('Sort them.', ['see: with your eyes', 'sea: lots of water', 'hear: with your ears'], [['I ___ with my eyes.', 0], ['Fish swim in the ___.', 1], ['I ___ with my ears.', 2], ['Look! I ___ a ship.', 0], ['The ___ is deep.', 1], ['Shh! Do you ___ that sound?', 2]], 'Eyes: <b>see</b>. Lots of water: <b>sea</b>. Ears: <b>hear</b>.'),

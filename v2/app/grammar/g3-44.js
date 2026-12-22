@@ -51,7 +51,7 @@ GRU({
     T('Pita has eaten the card.', ['has'], TH, '<b>Has</b> helps the main verb, eaten.'),
     T('Zeidy will open the barn.', ['will'], TH, '<b>Will</b> helps the main verb, open.'),
     T('Eli was running.', ['running'], TM, '<b>Running</b> shows the action.'),
-    P(MAIN, S('Shmuli is pulling the rope.'), ['pulling', 'is', 'rope'], 0, '<b>Pulling</b> shows the action. Is helps it.'),
+    P(MAIN, S('The brothers are pulling the rope.'), ['pulling', 'are', 'brothers'], 0, '<b>Pulling</b> shows the action. Are helps it.'),
     T('Hop is hiding in the hay.', ['is', 'hiding'], TB, '<b>Is</b> helps. <b>Hiding</b> is the main verb.'),
     T('The boys have found a clue.', ['found'], TM, '<b>Found</b> shows the action. Have helps it.')
   ],
@@ -67,7 +67,7 @@ GRU({
     So(HL, BINS, [['Hop is sleeping.', 0], ['The barn is red.', 1], ['Zeidy is smiling.', 0], ['The rope is long.', 1], ['Shmuli is pulling.', 0], ['Pita is gray.', 1]], 'Is helps: sleeping, smiling, pulling. Is links: red, long, gray.'),
     P(FM, S('<b>Eli is ___ the gate.</b>'), ['closing', 'closed', 'closes'], 0, 'After is: <b>closing</b>.'),
     P(FM, S('<b>Pita has ___ the card.</b>'), ['chewed', 'chewing', 'chews'], 0, 'After has: <b>chewed</b>.'),
-    P(HELPS, '', ['Eli is climbing.', 'Eli is tall.', 'Eli is happy.'], 0, 'Climbing is an action: <b>Eli is climbing.</b>'),
+    P(HELPS, '', ['Eli is climbing.', 'Eli is very tall.', 'Eli is so happy today.'], 0, 'Climbing is an action: <b>Eli is climbing.</b>'),
     P(FM, S('<b>Shmuli will ___ the rope.</b>'), ['pull', 'pulled', 'pulling'], 0, 'After will: <b>pull</b>.'),
     T('The wagon was full. The boys were pulling it.', ['were', 'pulling'], TB, '<b>Were</b> helps <b>pulling</b>. In the wagon was full, was links.')
   ],

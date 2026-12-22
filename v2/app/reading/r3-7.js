@@ -62,8 +62,8 @@ GRU({
     P('What comes next?', 'Chaim digs a hole. Next, he puts in a seed.', ['He puts in a seed.', 'He digs a hole.', 'He picks the fruit.'], 0, 'It says <b>Next</b>: he puts in a seed.')
   ],
   L2: [
-    P('What do the boys do first?', CH[0], ['carry a stand to the street', 'sit on the step', 'eat a plum'], 0, 'It says <b>First</b>: they carry a stand.'),
-    P('What happens after the boys run by?', CH[2] + ' ' + CH[3], ['Shmuli and Eli sit, sad.', 'They fill the stand.', 'They carry the stand.'], 0, 'Next in the story: <b>they sit on the step, sad</b>.'),
+    P('What do the boys do first?', CH[0], ['carry a stand to the street', 'sit on the step and eat a plum', 'eat a plum'], 0, 'It says <b>First</b>: they carry a stand.'),
+    P('What happens after the boys run by?', CH[2] + ' ' + CH[3], ['Shmuli and Eli sit, sad.', 'They fill the stand with plums.', 'They carry the stand.'], 0, 'Next in the story: <b>they sit on the step, sad</b>.'),
     W(RT, CH[4] + ' ' + CH[5] + ' What comes right after Zeidy calls out?', ['Naftali', 'The three boys turn back.'], ['Avi', 'The boys run by with a ball.'], 0, 'They <b>hear Zeidy</b> and turn back.', { c: ['Binyamin', 'Shmuli and Eli fill the stand.'], pay: 'Naftali got it!' }),
     P('Which order word starts the last part?', CH[7], ['Finally', 'Soon', 'First'], 0, '<b>Finally</b> tells the last thing.'),
     P('Why do the three boys turn back?', CH[5], ['They hear Zeidy.', 'They want their ball.', 'It is late.'], 0, 'It says: <b>The three boys hear Zeidy.</b>'),

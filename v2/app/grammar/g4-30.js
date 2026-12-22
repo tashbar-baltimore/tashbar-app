@@ -58,11 +58,11 @@ GRU({
     T('Nosson smiled kindly and waved happily.', ['kindly', 'happily'], 'Tap the 2 words that tell how.', '<b>Kindly</b>: how he smiled. <b>Happily</b>: how he waved.')
   ],
   L2: [
-    P('Which word tells when?', '<b>Abba will call us later.</b>', ['call', 'later', 'us'], 1, '<b>Later</b> tells when he will call.'),
-    P('Which word tells where?', '<b>The boys played outside.</b>', ['boys', 'played', 'outside'], 2, '<b>Outside</b> tells where they played.'),
+    P('Which word tells when?', '<b>Abba will telephone us later.</b>', ['telephone', 'later', 'us'], 1, '<b>Later</b> tells when he will call.'),
+    P('Which word tells where?', '<b>The children played outside.</b>', ['children', 'played', 'outside'], 2, '<b>Outside</b> tells where they played.'),
     T('Yesterday we searched upstairs.', ['Yesterday', 'upstairs'], 'Tap the 2 adverbs.', '<b>Yesterday</b>: when. <b>Upstairs</b>: where.'),
     P('Which word tells when?', '<b>Today the archive opens.</b>', ['archive', 'opens', 'Today'], 2, '<b>Today</b> tells when it opens.'),
-    P('Which word tells where?', '<b>Please put the box here.</b>', ['here', 'put', 'box'], 0, '<b>Here</b> tells where to put it.'),
+    P('Which word tells where?', '<b>Please put the box here.</b>', ['here', 'put', 'Please'], 0, '<b>Here</b> tells where to put it.'),
     So('How, when or where?', ['How', 'When', 'Where'], [['gently', 0], ['soon', 1], ['inside', 2], ['yesterday', 1], ['neatly', 0], ['there', 2]], 'How: <b>gently, neatly</b>. When: <b>soon, yesterday</b>. Where: <b>inside, there</b>.')
   ],
   L3: [

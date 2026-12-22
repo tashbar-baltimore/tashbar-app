@@ -67,10 +67,10 @@ GRU({
   ],
   L2: [
     P('Where does the snow fall?', CH[0], ['on the yard', 'on the shed', 'on the shul'], 0, 'It says: snow falls <b>on the yard</b>.'),
-    P('Where do the boys jump?', CH[1], ['in the deep snow', 'in the hay', 'on the bed'], 0, 'It says: they jump <b>in the deep snow</b>.'),
-    P('Where does Eli run?', CH[3], ['into the house', 'to the shop', 'up the hill'], 0, 'It says: Eli runs <b>into the house</b>.'),
+    P('Where do the boys jump?', CH[1], ['in the deep snow', 'in the hay', 'on the bed in the house'], 0, 'It says: they jump <b>in the deep snow</b>.'),
+    P('Where does Eli run?', CH[3], ['into the house', 'to the shop', 'up the big hill'], 0, 'It says: Eli runs <b>into the house</b>.'),
     W(RT, 'It is the first snow of the winter. Shmuli and Eli look out the window. When is it?', ['Chaim', 'The first snow of the winter. It says so.'], ['Dovid', 'In the summer. The boys are at home.'], 0, 'It says: it is <b>the first snow of the winter</b>.', { c: ['Yehuda', 'At night. They look out the window.'], pay: 'Chaim got it!' }),
-    P('Where are the paw prints?', CH[5], ['by the snowman', 'on the door', 'in the house'], 0, 'It says: paw prints <b>by the snowman</b>.'),
+    P('Where are the paw prints?', CH[5], ['by the snowman', 'on the door', 'in the big house'], 0, 'It says: paw prints <b>by the snowman</b>.'),
     P('When is the nose gone?', CH[5], ['when the boys come back out', 'before they make the snowman', 'when the snow falls'], 0, 'They <b>come back out</b>. The nose is gone!')
   ],
   L3: [

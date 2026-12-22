@@ -76,7 +76,7 @@ GRU({
   ],
   L2: [
     P(WP, '<b>Cody carried the rope to the deck.</b>', ['Cody', 'rope', 'deck'], 0, '<b>Cody</b> is a name.'),
-    P(WP, '<b>The boat left Baltimore at dawn.</b>', ['boat', 'Baltimore', 'dawn'], 1, '<b>Baltimore</b> is the name of one city.'),
+    P(WP, '<b>The neighbors left Baltimore at dawn.</b>', ['neighbors', 'Baltimore', 'dawn'], 1, '<b>Baltimore</b> is the name of one city.'),
     P(WP, '<b>The boys met Captain Turner at the dock.</b>', ['boys', 'dock', 'Captain Turner'], 2, '<b>Captain Turner</b>: a title with a name.'),
     P(WP, '<b>In March, the ice melted on the bay.</b>', ['ice', 'March', 'bay'], 1, '<b>March</b> is the name of one month.'),
     T('On Monday, Cody sailed to Baltimore.', ['Monday', 'Cody', 'Baltimore'], 'Tap every proper noun.', 'Proper: <b>Monday</b>, <b>Cody</b>, <b>Baltimore</b>.'),
