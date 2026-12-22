@@ -15,7 +15,10 @@
    are not that match; every sort card is said once in the nimshal; one/won blanks are pinned by their sentence.
    Tap rule: a tap word is once in its paragraph; story paragraphs he taps have no quote marks.
    Who's right?: Avrumi (we), Yehuda (L3), Tzvi Hirsch (check); wrong: Binyamin, Chaim, Naftali. Builds on: Level 3, Lesson 8. */
-var T = GR.tap, So = GR.sort, P = GR.pick, W = GR.who;
+var T = GR.tap, P = GR.pick, W = GR.who;
+/* sort cards never come in story or bin order (RD-BUILD's r1-4 rule): 3 cards last, first, next; 4 and 6 cards mixed */
+var MIX = function (c) { return c.length === 3 ? [c[2], c[0], c[1]] : c.length === 4 ? [c[2], c[0], c[3], c[1]] : c.length === 6 ? [c[2], c[0], c[4], c[1], c[5], c[3]] : c; };
+var So = function (say, bins, cards, why, o) { return GR.sort(say, bins, MIX(cards), why, o); };
 var RT = 'Who\'s right?', LIKE = 'Who is it like?';
 var PIC = '/pics/core-c45-b1-ch5.webp', ALT = 'Rabbi Feldman stands by his desk, a hand on his chin, as the boys of the Glen Avenue Crew listen and take notes';
 var CH = [
