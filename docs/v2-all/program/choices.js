@@ -24,7 +24,7 @@ for (const f of files) {
   ctx.GRU = ctx.WSU = ctx.L1U = c => { C = c; }; ctx.window.GRU = ctx.GRU; ctx.window.WSU = ctx.WSU; ctx.window.L1U = ctx.L1U;
   try { vm.createContext(ctx);
     const mk = path.join(path.dirname(f), '..', 'grammar', 'gr-unit.js');   /* grammar data uses the maker's helpers (GR.*) */
-    if (/\/(grammar|reading)\//.test(f)) { vm.runInContext(fs.readFileSync(mk, 'utf8').replace(/window\./g, 'this.'), ctx); ctx.window.PV = ctx.PV; ctx.GRU = c => { C = c; }; }
+    if (/\/(grammar|reading)\//.test(f)) { vm.runInContext(fs.readFileSync(mk, 'utf8').replace(/window\./g, 'this.'), ctx); ctx.window.PV = ctx.PV; ctx.GRU = ctx.RDU = c => { C = c; }; }
     vm.runInContext(src, ctx, { filename: f }); } catch (e) { out.push(`- **${path.relative(ROOT, f)}**: could not read (${String(e).slice(0, 80)})`); continue; }
   if (!C) continue;
   const rel = path.relative(ROOT, f), bad = [], seen = new Set();
