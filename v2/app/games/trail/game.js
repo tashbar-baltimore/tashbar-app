@@ -30,9 +30,11 @@ const GEAR = [   /* earned by passing a level; each one changes the ride */
 ];
 const has = (g) => { const x = GEAR.find(x => x.id === g); return !!(x && P.lv[x.lv] && P.lv[x.lv].pass); };
 const passed = (id) => !!(P.lv[id] && P.lv[id].pass);
-const nextLevel = () => B.levels.find(l => !passed(l.id)) || B.levels[B.levels.length - 1];
-const open = (l) => l.n === 0 || passed(B.levels[l.n - 1].id) || passed(l.id);
 const chOf = (id) => B.chapters.find(c => c.levels.indexOf(id) >= 0) || B.chapters[0];
+/* two chapters: The Lower Trail (Grade 2) and The High Trail (Grades 6-7); each opens at its own first level */
+const curCh = () => B.chapters.find(c => c.id === P.ch) || B.chapters[0];
+const nextLevel = (ch) => { const c = ch || curCh(); return c.levels.map(id => B.level(id)).find(l => !passed(l.id)) || B.level(c.levels[c.levels.length - 1]); };
+const open = (l) => { const c = chOf(l.id), k = c.levels.indexOf(l.id); return k <= 0 || passed(c.levels[k - 1]) || passed(l.id); };
 const isBoss = (id) => { const c = chOf(id); return c.levels[c.levels.length - 1] === id; };
 
 /* ---------- the people and places (all from art/, PICTURES ONLY; stand-ins until order MOTO1 arrives) ---------- */
@@ -45,21 +47,33 @@ const LINE = {   /* Zaidy at the start of each level: what this stretch of trail
   R2: 'Pine Hollow! Now measure in centimeters.',
   R3: 'Clock Tower Hill! Read each clock to 5 minutes.',
   R4: 'Coin Creek! Count the coins in each box.',
-  R5: 'Red Canyon! Make change from one dollar.'
+  R5: 'Red Canyon! Make change from one dollar.',
+  H1: 'Ratio Ridge! Multiply both rows the same way.',
+  H2: 'Speed Switchbacks! Find the rate for one first.',
+  H3: 'Percent Pass! Change the percent to a decimal.',
+  H4: 'The Summit! Divide the change by the start.'
 };
 const STORY = {   /* the payoff line when he passes a level (12 words at most) */
   R1: 'Over Ribbon Ridge! The first boxes are on their way.',
   R2: 'Through Pine Hollow! Three families have their boxes.',
   R3: 'Up Clock Tower Hill, right on time!',
   R4: 'Across Coin Creek! You counted every coin right.',
-  R5: 'Every box is home before Shabbos! The whole town thanks you.'
+  R5: 'Every box is home before Shabbos! The whole town thanks you.',
+  H1: 'Over Ratio Ridge! The high farms have their boxes.',
+  H2: 'Up the switchbacks at a steady speed!',
+  H3: 'Through Percent Pass! Every price worked out right.',
+  H4: 'On the summit! The mountain town has its Shabbos boxes.'
 };
 const PAY = {
   R1: { bg: PIC.valley, focus: { x: 30, y: 70, zoom: 1.6 }, alt: 'The green valley below the ridge' },
   R2: { bg: PIC.valley, focus: { x: 60, y: 55, zoom: 1.5 }, alt: 'The fields and pines of the hollow' },
   R3: { bg: PIC.valley, focus: { x: 75, y: 35, zoom: 1.6 }, alt: 'The far hill with the town on top' },
   R4: { bg: PIC.valley, focus: { x: 45, y: 45, zoom: 1.3 }, alt: 'The whole valley in the sun' },
-  R5: { bg: PIC.boxes, focus: null, alt: 'Zaidy and the boys with the Shabbos boxes' }
+  R5: { bg: PIC.boxes, focus: null, alt: 'Zaidy and the boys with the Shabbos boxes' },
+  H1: { bg: PIC.valley, focus: { x: 70, y: 30, zoom: 1.7 }, alt: 'The high fields under the peaks' },
+  H2: { bg: PIC.valley, focus: { x: 20, y: 40, zoom: 1.5 }, alt: 'The road winding up the hill' },
+  H3: { bg: PIC.valley, focus: { x: 55, y: 30, zoom: 1.4 }, alt: 'The pass between the hills' },
+  H4: { bg: PIC.boxes, focus: null, alt: 'Zaidy and the boys with the Shabbos boxes' }
 };
 
 /* ---------- screens ---------- */
@@ -82,13 +96,15 @@ function map() {
   W.clear(); boards(null); K.music.play('game-music-play');
   const nx = nextLevel(), ch = chOf(nx.id);
   const rest = !FROM && P.day && P.day.d === new Date().toDateString() && P.day.runs >= DAY_RUNS;
+  const chs = '<div class="tr-chap" role="group" aria-label="Which trail">' + B.chapters.map(c => '<button class="' + (c === ch ? 'on' : '') + '" data-ch="' + c.id + '" aria-pressed="' + (c === ch) + '">' + esc(c.name) + ' · ' + esc(c.who) + '</button>').join('') + '</div>';
   const path = '<div class="tr-path" aria-label="Your way along the trail">' + ch.levels.map(id => B.level(id)).map(l => '<span class="tr-stop' + (passed(l.id) ? ' done' : '') + (l === nx ? ' here' : '') + '"><i></i><small>' + esc(l.name) + '</small></span>').join('') + '</div>';
-  ui.innerHTML = '<img class="tr-mapbg" src="' + PIC.valley + '" alt="The map of the hills"><div class="tr-map"><div class="tr-mapcard"><h2>' + esc(ch.name) + '</h2>' + path +
+  ui.innerHTML = '<img class="tr-mapbg" src="' + PIC.valley + '" alt="The map of the hills"><div class="tr-map"><div class="tr-mapcard">' + chs + '<h2>' + esc(ch.name) + '</h2>' + path +
     (P.flags ? '<p class="tr-kept">Flags you grabbed: <b>' + P.flags + '</b></p>' : '') +
     '<ol class="tr-levels">' + ch.levels.map(id => B.level(id)).map(l => '<li class="' + (passed(l.id) ? 'done' : open(l) ? 'open' : 'shut') + (l.id === nx.id ? ' here' : '') + '"><button class="tr-lv" data-lv="' + l.id + '"' + (open(l) ? '' : ' disabled') + '>' +
       '<b>' + esc(l.name) + '</b><span>' + esc(l.short) + '</span>' + stars((P.lv[l.id] || {}).stars || 0) + '</button></li>').join('') + '</ol>' +
     '<div class="tr-mapgo">' + (rest ? '<p class="tr-rest">That is ' + DAY_RUNS + ' rides today. The trail opens again tomorrow.</p>' : go('Ride: ' + nx.name)) + '<label class="tr-calm"><input type="checkbox" id="calm"' + (P.calm ? ' checked' : '') + '> Calm ride</label></div>' +
     '<ul class="tr-gear">' + GEAR.map(g => '<li class="' + (has(g.id) ? 'on' : '') + '"><b>' + esc(g.name) + '</b><span>' + esc(has(g.id) ? g.what : 'Pass ' + B.level(g.lv).name + ' to earn it.') + '</span></li>').join('') + '</ul></div></div>';
+  ui.querySelectorAll('.tr-chap button').forEach(b => { b.onclick = () => { P.ch = b.dataset.ch; save(); map(); }; });
   if (rest) { ui.querySelectorAll('.tr-lv').forEach(b => { b.disabled = true; }); return; }
   $('#go').onclick = () => start(nx.id);
   ui.querySelectorAll('.tr-lv').forEach(b => { b.onclick = () => start(b.dataset.lv); });
@@ -98,7 +114,7 @@ function map() {
 /* ---------- the run ---------- */
 function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
 function pickRun(id) {
-  const L = B.level(id), prev = B.levels.slice(0, L.n), nRev = prev.length ? REVIEW : 0, q = [];
+  const L = B.level(id), c = chOf(id), prev = c.levels.slice(0, c.levels.indexOf(id)).map(x => B.level(x)), nRev = prev.length ? REVIEW : 0, q = [];
   /* every run climbs: plain first, the hardest last (a third of each); inside a step the kinds take turns */
   const tier = [1, 2, 3].map(h => shuffle(L.items.map((_, i) => i).filter(i => (L.items[i].h || 1) === h))), pick = [];
   for (let k = 0; pick.length < RUN - nRev && k < 300; k++) { const t = tier[Math.min(2, Math.floor(k * 3 / (RUN - nRev)))]; if (t.length) pick.push(t.shift()); else { const o = tier.find(x => x.length); if (!o) break; pick.push(o.shift()); } }
@@ -111,8 +127,8 @@ function pickRun(id) {
   return q.slice(0, RUN);
 }
 function start(id) {
-  const L = B.level(id); K.hush(); K.mistakes.reset();
-  R = { lv: id, q: pickRun(id), k: 0, right: 0, asked: 0, again: [], streak: 0, best: 0, answers: [], pressure: 0, flags: 0, skips: 0 };
+  const L = B.level(id); K.hush(); K.mistakes.reset(); P.ch = chOf(id).id;
+  R = { lv: id, q: pickRun(id), k: 0, right: 0, asked: 0, again: [], streak: 0, best: 0, answers: [], pressure: 0, flags: 0, skips: 0, boxes: 0 };
   S.mount({ grower: { label: 'Trail', slots: RUN }, key: 'trail' });
   W.setMood(id); W.begin(); W.speed(speedNow()); K.music.play('game-music-play'); K.music.level(0);
   ui.innerHTML = '<div class="tr-run"><div id="hud"></div><div class="tr-card" id="card"></div><div class="tr-why" id="why" hidden></div><div class="tr-hint" id="hint" hidden></div></div>';
@@ -124,7 +140,7 @@ function start(id) {
 function speedNow() { return (P.calm ? 6 : 7 + (R ? R.pressure : 0) * 1.3) + (has('tires') ? 1.2 : 0); }
 function creepNow() { return P.calm || !R ? 0 : [0, 0.45, 0.8, 1.2][R.pressure] || 0; }
 function hud() { const h = $('#hud'); if (!h) return; h.innerHTML = S.hud() + '<div class="tr-tag" id="tag"></div>'; S.wire(); tag(); }
-function tag() { const t = $('#tag'); if (t && R) t.textContent = 'Jump ' + Math.min(RUN, R.asked + 1) + ' of ' + RUN + (R.flags ? ' · flags: ' + R.flags : '');   /* the streak is the stage's own (one count on the screen) */ }
+function tag() { const t = $('#tag'); if (t && R) t.textContent = 'Jump ' + Math.min(RUN, R.asked + 1) + ' of ' + RUN + (R.boxes ? ' · boxes home: ' + R.boxes : '') + (R.flags ? ' · flags: ' + R.flags : '');   /* the streak is the stage's own (one count on the screen) */ }
 function card(html) { const c = $('#card'); if (c) { c.innerHTML = html; c.style.visibility = ''; } }
 
 /* the three ramp boards, hung on the gate over the trail (on a narrow screen, in a row under the card) */
@@ -168,9 +184,10 @@ function next() {
 /* the canyon: the last jumps of the chapter's last level, in fast water's place: the walls close in, the music rises */
 /* review 1 (ingredient 2): every level ends on a rising stretch, the big jumps; the chapter's last level is the canyon */
 function bossStart() { const c = isBoss(R.lv); R.boss = { got: 0, miss: 0 }; W.canyon(true); W.speed(speedNow() + 1.5); K.music.play('game-music-boss');
-  S.banner(c ? '<b>The canyon jumps!</b> ' + BOSS_N + ' big jumps to the town' : '<b>The big jumps!</b> ' + BOSS_N + ' jumps to the next hill'); SP(c ? 'The canyon jumps! Three big jumps to the town.' : 'The big jumps! Three jumps to the next hill.'); }
+  const top = chOf(R.lv).id === 'c2', nm = top ? 'The summit jumps!' : 'The canyon jumps!';
+  S.banner(c ? '<b>' + nm + '</b> ' + BOSS_N + ' big jumps to the town' : '<b>The big jumps!</b> ' + BOSS_N + ' jumps to the next hill'); SP(c ? nm + ' Three big jumps to the town.' : 'The big jumps! Three jumps to the next hill.'); }
 function bossStep(ok) { const r = R && R.boss; if (!r || r.done) return; if (ok) r.got++; else r.miss++;
-  if (r.got + r.miss >= BOSS_N) { r.done = true; r.won = r.miss === 0; K.music.play('game-music-play'); if (r.won) { K.sound(SOUND.horn, 0.6); S.banner('<b>You made all the big jumps!</b>'); } } }
+  if (r.got + r.miss >= BOSS_N) { r.done = true; r.won = r.miss === 0; K.music.play('game-music-play'); if (r.won) { K.sound(SOUND.horn, 0.6); W.burst(60); S.banner('<b>You made all the big jumps!</b>'); } } }
 const TRICKS = ['Big air!', 'Clean landing!', 'Smooth!', 'Right on!', 'Nice jump!', 'Perfect ramp!'];
 let lastTrick = -1;
 function trick() { if (!R) return; let k; do { k = Math.floor(Math.random() * TRICKS.length); } while (k === lastTrick); lastTrick = k;
@@ -210,12 +227,14 @@ function landed(ok, land) {
   const it = cur; if (!it || !R) return;
   const counts = !it.again && !it.more;
   if (counts) { R.asked++; R.answers.push(ok ? 1 : 0); }
+  W.progress(R.asked / RUN);   /* the town on the hilltop comes nearer with every jump */
   reveal(it.v);
   if (ok) {
     if (counts) R.right++;
     R.streak++; R.best = Math.max(R.best, R.streak); P.jumps = (P.jumps || 0) + 1;
     S.right(spot()); K.sound(SOUND.right, 0.6); K.music.level(R.streak); setTimeout(hud, 460);
     if (it.fast) trick();
+    if (R.streak === 3 || R.streak === 6 || R.streak === 10) W.burst(R.streak * 6);   /* a bigger burst at the milestones */
     if (R.streak === 5 && has('horn')) { K.sound(SOUND.horn, 0.5); S.banner('<b>Honk!</b> 5 in a row', true); }
     if (counts) { pressure(); bossStep(true); }
     setTimeout(() => boards(null), 700);
@@ -273,6 +292,7 @@ function finish() {
   const L = B.level(r.lv), gear = GEAR.find(g => g.lv === r.lv && pass && !old.pass);
   const html = '<h2>' + (pass ? 'You passed!' : 'Good ride!') + '</h2>' + S.finish(st) +
     '<p class="tr-res">' + ok + ' of ' + n + ' jumps right on the first try' + (r.best >= 4 ? ' · best: ' + Math.min(r.best, n) + ' in a row' : '') + '.</p>' +
+    (r.boxes ? '<p class="tr-res2">Shabbos boxes you brought home: <b>' + r.boxes + '</b></p>' : '') +
     '<p class="tr-res2">' + (pass ? 'You passed ' + esc(L.name) + '. The boxes go on!' : 'Get ' + need + ' of ' + n + ' right to pass. Ride it again!') + '</p>' +
     (r.boss ? '<p class="tr-chal' + (r.boss.won ? ' done' : '') + '">' + (r.boss.won ? '✓ You made all the big jumps.' : 'The big jumps were hard this time. Try again next ride!') + '</p>' : '') +
     (r.flags ? '<p class="tr-chal done">Flags you grabbed: ' + r.flags + (r.skips ? ' · look-alikes you let go by: ' + r.skips : '') + '</p>' : '') +
@@ -288,7 +308,7 @@ function endCard(r, html, pass, dayDone) {
   const btns = FROM ? go('Back to the lesson') + '<button class="tr-plain" id="again">' + (pass ? 'Ride on' : 'Ride it again') + '</button>'
     : go(pass ? 'Next' : 'Ride it again') + '<button class="tr-plain" id="tomap">The trail</button>';
   ui.innerHTML = '<div class="tr-end"><div class="tr-endcard">' + html + '<div class="tr-endbtns">' + btns + '</div></div></div>';
-  if (FROM) { $('#go').onclick = backToLesson; $('#again').onclick = () => start(pass ? nextLevel().id : r.lv); return; }
+  if (FROM) { $('#go').onclick = backToLesson; $('#again').onclick = () => start(pass ? nextLevel(chOf(r.lv)).id : r.lv); return; }
   $('#go').onclick = () => pass ? map() : start(r.lv);
   $('#tomap').onclick = map;
 }
@@ -305,6 +325,7 @@ $('#world').addEventListener('pointerdown', () => { if (R && W && W.flagScreen()
 (async function () {
   W = await createWorld($('#world'));
   W.onLanded(landed); W.onFlag(passFlag);
+  W.onDelivered(() => { if (!R) return; R.boxes++; tag(); });
   W.onNear(() => { if (!cur || cur.ok != null || !R) return; armed = true; cur.t0 = performance.now(); boards(cur); W.creep(creepNow());
     if (!P.taught) hint('Tap the ramp with the right answer. The bike rides it.');
     const it = cur, nudge = () => { if (cur !== it || it.ok != null || !R) return; if (!W.isPaused()) { SP(it.say); hint('Tap the ramp with the right answer.'); } setTimeout(nudge, 14000); };
