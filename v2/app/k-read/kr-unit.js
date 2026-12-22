@@ -429,7 +429,7 @@
         setTimeout(function () { STAGE.speak(C.kind === 'claps' ? w + '. Clap it slowly.' : C.kind === 'letter' && HOLD[L] ? w + '. ' + HOLD[L] + '... ' + w + '.' : w + '. Say it slowly. ' + w + '.'); }, 300);
         PV.next('Next', one); };
       PV.show(sc, STAGE.say('Let\'s <em>look at it again</em>.')); PV.next('Show me', one); };
-    window.__KR = { rhymeSort: rhymeSort, hearSort: hearSort, letterSort: letterSort, three: three, start: start, two: two, letter: letter, rhyme: rhyme, claps: claps, order: order, build: build, gen: gen, checkSet: checkSet, FIRST: FIRST, PIC: PIC, RIME: RIME, CLAP: CLAP, cfg: C };
+    window.__KR = { rhymeSort: rhymeSort, hearSort: hearSort, letterSort: letterSort, three: three, start: start, two: two, letter: letter, rhyme: rhyme, claps: claps, joinW: joinW, order: order, build: build, gen: gen, checkSet: checkSet, FIRST: FIRST, PIC: PIC, RIME: RIME, CLAP: CLAP, cfg: C };
     window.addEventListener('DOMContentLoaded', function () { PV.run({ id: C.id, skill: C.skill, builds: C.builds, game: C.game, hear: true, grower: { label: 'Stars', slots: 24 }, screens: S, scene: SCN || undefined, reteach: reteach, photos: W ? [[W.pic, W.alt]] : [] }); });
   };
 })();

@@ -1,7 +1,8 @@
 /* v2/app/g3-math/col3.js: Grade 3 Math, add and subtract 3- and 4-digit numbers in columns (MATH.OPS.L04.14; Harcourt Grade 3 order, sources/math-workbooks.md).
    I can add and subtract big numbers in columns. Builds on g2-math add4 and sub2 (trading on the mat within 1,000) and g3-math pv10k (thousands).
    Story: Friday in the kosher bakery. The written column way (kind `col`): start at the ones, carry or trade, one place at a time; check a take-away by adding.
-   Big moment: total three Friday orders on the order board; a wrong column shows what he got. Template: docs/v2-g2-math/LESSON-TEMPLATE.md. */
+   Big moment: total three Friday orders on the order board; a wrong column shows what he got. Template: docs/v2-g2-math/LESSON-TEMPLATE.md.
+   Scene (S1, seat L23-G3 2026-12-22): the bakery; the order he works in columns is pinned on the wall in the picture; fresh rolls fill the wall shelf. */
 (function () {
   var R = PV.rnd, F = PV.fmt;
   var PIC = { scene: '/pics/core-c45-p-bakery.webp', alt: 'Friday morning in a kosher bakery', chaim: '/pics/core-f-cast-chaim.webp', dovid: '/pics/core-f-cast-dovid.webp', eli: '/pics/core-f-cast-eli.webp' };
@@ -11,9 +12,12 @@
   var trades = function (a, b) { var c = 0; while (b) { if (a % 10 < b % 10) c++; a = Math.floor(a / 10); b = Math.floor(b / 10); } return c; };
   var addPair = function () { for (;;) { var a = R(1000, 6999), b = R(R(0, 1) ? 100 : 1000, 2999); if (a + b < 10000 && carries(a, b) >= 1 && carries(a, b) <= 2) return [a, b]; } };
   var subPair = function () { for (;;) { var a = R(0, 2) ? nz(4) : R(1, 9) * 1000 + R(1, 9) * 10 + R(1, 9), b = R(R(0, 1) ? 120 : 1000, a - 100); if (trades(a, b) >= 1 && trades(a, b) <= 2) return [a, b]; } };
+  /* the order slip pinned on the bakery wall in the scene: the order he is working in columns (S1, L23-G3 2026-12-22) */
+  var slip = function (a, op, b) { return '<div class="pv-rboard" style="left:33%;top:1%;width:19%;min-height:0;padding:3px 8px;align-items:flex-end;white-space:nowrap;font:900 clamp(11px,1.6vw,21px)/1.12 system-ui,sans-serif;color:#3a2400;transform:rotate(-2deg)">' +
+    '<span style="align-self:center;font-size:.62em;color:#7a5a2a">Friday order</span><span>' + F(a) + '</span><span style="border-bottom:3px solid #3a2400;padding-left:.4em">' + op + ' ' + F(b) + '</span><span style="color:#e0452b">?</span></div>'; };
   var I = {
-    add: function (p) { p = p || addPair(); return { kind: 'col', op: '+', a: p[0], b: p[1], n: p[0] + p[1], say: 'Add in columns.', short: F(p[0]) + ' + ' + F(p[1]), why: F(p[0]) + ' + ' + F(p[1]) + ' = <b>' + F(p[0] + p[1]) + '</b>.' }; },
-    sub: function (p) { p = p || subPair(); return { kind: 'col', op: '-', a: p[0], b: p[1], n: p[0] - p[1], say: 'Subtract in columns.', short: F(p[0]) + ' − ' + F(p[1]), why: F(p[0]) + ' − ' + F(p[1]) + ' = <b>' + F(p[0] - p[1]) + '</b>.' }; },
+    add: function (p) { p = p || addPair(); return { kind: 'col', act: true, sceneHtml: slip(p[0], '+', p[1]), op: '+', a: p[0], b: p[1], n: p[0] + p[1], say: 'Add in columns.', short: F(p[0]) + ' + ' + F(p[1]), why: F(p[0]) + ' + ' + F(p[1]) + ' = <b>' + F(p[0] + p[1]) + '</b>.' }; },
+    sub: function (p) { p = p || subPair(); return { kind: 'col', act: true, sceneHtml: slip(p[0], '−', p[1]), op: '-', a: p[0], b: p[1], n: p[0] - p[1], say: 'Subtract in columns.', short: F(p[0]) + ' − ' + F(p[1]), why: F(p[0]) + ' − ' + F(p[1]) + ' = <b>' + F(p[0] - p[1]) + '</b>.' }; },
     est: function () { var p = addPair(), r = function (x) { return Math.round(x / 100) * 100; }, e = r(p[0]) + r(p[1]), dd = PV.pick(e > 2000 ? [[1000, -1000], [1000, 2000], [-1000, -2000]] : [[1000, -1000], [1000, 2000]]), o = [e, e + dd[0], e + dd[1]].map(F), sh = [0, 1, 2].sort(function () { return Math.random() - .5; });
       return { kind: 'pick', say: 'About how much? Round to hundreds.', show: big(F(p[0]) + ' + ' + F(p[1])), opts: sh.map(function (i) { return o[i]; }), right: sh.indexOf(0), n: F(e), short: 'about ' + F(p[0]) + ' + ' + F(p[1]),
         why: F(p[0]) + ' is about ' + F(r(p[0])) + '. ' + F(p[1]) + ' is about ' + F(r(p[1])) + '. About <b>' + F(e) + '</b>.' }; },
@@ -126,5 +130,9 @@
       '<div class="home"><b>At home:</b> add two prices from a receipt, in columns.</div>');
     window.__pv.done = true;
   } });
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [['/pics/bakery-bread-shelves.webp', 'Bakery shelves full of fresh loaves'], ['/pics/core-c45-p-bakery.webp', 'Friday morning in a kosher bakery']], id: 'g3-col3', skill: 'I can add and subtract big numbers in columns.', builds: 'Adding and taking away to 1,000, and numbers to 10,000', grower: { label: 'Trays baked', slots: 40 }, screens: S }); });
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, scene: { pic: PIC.scene, alt: PIC.alt, grows: { drawn: true },   /* every first-try right answer puts a fresh roll on the wall shelf (drawn below) */
+      draw: function (grew) { var k = Math.min(16, STAGE.state ? STAGE.state().filled : 0), h = '';
+        for (var i = 0; i < k; i++) { var row = Math.floor(i / 8), x = 57.5 + (i % 8) * 1.8 + row * .9, y = 20 - row * 2.8;
+          h += '<span class="' + (grew && i === k - 1 ? 'pv-piece new' : 'pv-piece') + '" style="left:' + x + '%;top:' + y + '%;width:1.7%;height:2.8%;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle at 40% 35%,#f6d08b,#c07a2a);border:1px solid #7a4a12"></span>'; }
+        return h; } }, photos: [['/pics/bakery-bread-shelves.webp', 'Bakery shelves full of fresh loaves'], ['/pics/core-c45-p-bakery.webp', 'Friday morning in a kosher bakery']], id: 'g3-col3', skill: 'I can add and subtract big numbers in columns.', builds: 'Adding and taking away to 1,000, and numbers to 10,000', grower: { label: 'Trays baked', slots: 40 }, screens: S }); });
 })();

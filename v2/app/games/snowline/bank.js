@@ -99,7 +99,7 @@ function gates(d) { var k = AT[d[0]]; if (k == null) return []; if (FIXED[d[0]])
    by mk-ws.js), on slopes 1-8; 1.0's Grade 3 sound rungs (G3, slopes 9-12) wait, unplayed, until her Grade 3 Word Study units are mapped. 1.0's Grade 2 rung levels
    (slopes 1-8 of RAW) are replaced by the Word Study units, which teach the same sounds in Mrs. Khaver's order. */
 /* THE MOUNTAIN: one per level of the Word Study books (Level 2, Level 4). A lesson's handoff names it (?skill=WS.G4.U03); ?m=4 also; else the last one he skied. */
-var MT = 2; try { var qs = new URLSearchParams(location.search), sk = /^WS\.G(\d)\./.exec(qs.get('skill') || ''), lvq = /^G(\d)U\d+[BC]?$/.exec(qs.get('lv') || '');   /* G1U16B too (1G 2026-12-18) */
+var MT = 2; try { var qs = new URLSearchParams(location.search), sk = /^WS\.G(\d)\./.exec(qs.get('skill') || ''), lvq = /^G(\d)[UR]\d+[BC]?$/.exec(qs.get('lv') || '');   /* G1U16B too (1G 2026-12-18) */
   MT = +(sk && sk[1]) || +(lvq && lvq[1]) || +qs.get('m') || (/^WS\d+$/.test(qs.get('lv') || '') ? 2 : +localStorage.getItem('snowline-mtn')) || 2; } catch (e) { MT = 2; }
 if (!(window.SNOW_WS || []).some(function (w) { return (w.g || 2) === MT; })) MT = 2;
 try { localStorage.setItem('snowline-mtn', String(MT)); } catch (e) {}

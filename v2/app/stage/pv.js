@@ -563,7 +563,7 @@
   /* PV.toBoard(box, sels): move parts of a task onto a board drawn in the scene picture (L23-G3 2026-12-22, check S1: the model he works
      on is in the story's place). box = [x0, y0, x1, y1] in % of the scene; a board low in the picture grows upward, so its min-height
      never runs off the bottom. No scene panel on this screen: nothing moves. */
-  PV.BOARDSEL = { fline: '#fl', fbar: '.fbars', trays: '#trs', fcmp: '#fcb', fcut: '.fbars' };   /* the model of each kind that goes onto the board */
+  PV.BOARDSEL = { fline: '#fl', fbar: '.fbars', trays: '#trs', fcmp: '#fcb', fcut: '.fbars', deal: ['#pile', '#pls'] };   /* the model of each kind that goes onto the board */
   PV.toBoard = function (box, sels) { var host = $('#pvspots'); if (!host) return false;
     host.innerHTML = '<div class="pv-rboard" style="left:' + box[0] + '%;' + (box[3] > 60 ? 'bottom:' + (100 - box[3]) : 'top:' + box[1]) + '%;width:' + (box[2] - box[0]) + '%;min-height:max(var(--rbmin,128px),' + (box[3] - box[1]) + '%);max-height:100%"></div>';   /* grows with what is on it (three trays), never past the picture */
     var bd = $('#pvspots .pv-rboard'); sels.forEach(function (q) { var el = $(q); if (el) bd.appendChild(el); }); if ($('#pvsc')) $('#pvsc').classList.add('asking'); return true; };
@@ -573,7 +573,7 @@
     if (typeof it.keepDraw === 'function') setTimeout(it.keepDraw, 0);   /* a lesson's own picture stays in the scene during a question (L-23: the plates on the tray in What went wrong) */
     if (it.keepScene) setTimeout(function () { if ($('#pvspots')) PV.scenePieces(it.keepScene, { n: it.keepScene.a + (it.keepScene.op === '+' ? it.keepScene.b : 0), gone: {}, tap: '' }); }, 0);   /* it.keepScene: a follow-up question keeps the pieces he just put in the scene (num1: odd or even?) */
     if (it.sceneGrid) setTimeout(function () { if ($('#pvspots')) $('#pvspots').innerHTML = PV.sceneGrid(it.sceneGrid); }, 0);
-    var bbox = it.box || (PV.L && PV.L.board); if (bbox && PV.BOARDSEL[it.kind]) setTimeout(function () { PV.toBoard(bbox, [PV.BOARDSEL[it.kind]]); }, 0);   /* PV.run({ board: box }) puts every such model of the lesson on the board */   /* fraction models on a board in the scene (L23-G3 2026-12-22, check S1) */
+    var bbox = it.box || (PV.L && PV.L.board); if (bbox && PV.BOARDSEL[it.kind]) setTimeout(function () { PV.toBoard(bbox, [].concat(PV.BOARDSEL[it.kind])); }, 0);   /* PV.run({ board: box }) puts every such model of the lesson on the board */   /* fraction models on a board in the scene (L23-G3 2026-12-22, check S1) */
     if (it.sceneHtml) setTimeout(function () { if ($('#pvspots')) $('#pvspots').innerHTML = typeof it.sceneHtml === 'function' ? it.sceneHtml() : it.sceneHtml; }, 0);   /* it.sceneHtml (seat L-68, int7a): a lesson's own model drawn on the scene for any kind of question */   /* it.sceneGrid (seat M2, quad7): the grid and its dots drawn on the scene for any kind of question */
     var nh = PV.nextHint; PV.nextHint = null;   /* a Together screen can set PV.nextHint = [text, behindButton] before it asks */
     if (nh && !it.hint) { it.hint = nh[0]; it.hintBtn = nh[1]; }
