@@ -32,6 +32,7 @@
  },
  "reviewer": { "L-K1": "L-23", "L-23": "L-45", "L-45": "L-68", "L-68": "L-K1", "WS1": "WS4", "WS2": "WS5", "WS3": "WS4", "WS4": "WS2", "WS5": "WS6", "WS6": "WS5", "MON-GR": "WS4", "GR-BUILD": "GR-FIX", "GR-FIX": "GR-BUILD", "MON-RD": "WS5", "RD-FIX": "RD-BUILD", "RD-BUILD": "RD-FIX", "RD-BUILD-78": "RD-FIX" },
  "split": [
+  { "sn": "Reading comprehension", "re": "^reading/r[78]-", "seat": "RD-BUILD-78", "why": "Grades 7-8 pages built by RD-BUILD-78 stay with it until their fresh review passes" },
   { "sn": "Reading comprehension", "re": "^(T-|reading/)", "seat": "RD-FIX", "why": "CORE-28: existing reading/ pages to fix and Review Room lessons to move onto the stage" },
   { "sn": "Reading comprehension", "re": "^RDG\\.L0[78]\\.", "seat": "RD-BUILD-78", "why": "split from RD-BUILD 2026-12-22: Grades 7-8 rungs to build" },
   { "sn": "Reading comprehension", "re": "^RDG\\.", "seat": "RD-BUILD", "why": "CORE-28: missing rungs to build" }

@@ -646,6 +646,7 @@
     'reading/r1-2': { game: 'word-tower', name: 'The Word Tower', skill: 'RDG.L01.02', does: 'guide the boat: the spot and the time' },
     'reading/r1-3': { game: 'word-tower', name: 'The Word Tower', skill: 'RDG.L01.03', does: 'guide the boat: the bank words' },
     'reading/r1-4': { game: 'word-tower', name: 'The Word Tower', skill: 'RDG.L01.04', does: 'guide the boat: first, next, last' },
+    'reading/r1-5': { game: 'word-tower', name: 'The Word Tower', skill: 'RDG.L01.05', does: 'guide the boat: the mitzvah they do' },
     'reading/r3-1': { game: 'word-tower', name: 'The Word Tower', skill: 'RDG.L03.01', does: 'guide the boat: who, what, where and when' },
     'reading/r3-2': { game: 'word-tower', name: 'The Word Tower', skill: 'RDG.L03.02', does: 'guide the boat: why it happened' },
     'reading/r3-3': { game: 'word-tower', name: 'The Word Tower', skill: 'RDG.L03.03', does: 'guide the boat: read the clues' },
@@ -664,7 +665,8 @@
     'reading/r6-3': { game: 'word-tower', name: 'The Word Tower', skill: 'RDG.L06.03', does: 'guide the boat: ways to begin' },
     'reading/r6-4': { game: 'word-tower', name: 'The Word Tower', skill: 'RDG.L06.04', does: 'guide the boat: show, don\'t tell' },
     'reading/r6-5': { game: 'word-tower', name: 'The Word Tower', skill: 'RDG.L06.05', does: 'guide the boat: the facts behind the story' },
-    'reading/r6-6': { game: 'word-tower', name: 'The Word Tower', skill: 'RDG.L06.06', does: 'guide the boat: the clue words around a hard word' }
+    'reading/r6-6': { game: 'word-tower', name: 'The Word Tower', skill: 'RDG.L06.06', does: 'guide the boat: the clue words around a hard word' },
+    'reading/r7-1': { game: 'word-tower', name: 'The Word Tower', skill: 'RDG.L07.01', does: 'guide the boat: port means carry' }
   };
   /* THE GAME HALF (seat BLEND, PROMPT-V4 section 4): every core game, its picture (from art/) and whether it can open from a lesson.
      A level is ready only when MAP above names it (v2/tests/half.js checks it is in the game's bank). Everything else shows "Coming soon". */

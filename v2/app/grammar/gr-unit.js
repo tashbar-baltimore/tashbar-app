@@ -54,7 +54,7 @@
     };
     o.auto = function (wrong) { var i = o.right; if (wrong) i = (o.right + 1) % o.opts.length; var b = document.querySelector('[data-gp="' + i + '"]'); if (b) b.click(); };
     return o; };
-  if (!document.getElementById('grgapcss')) { var css = document.createElement('style'); css.id = 'grgapcss';
+  if (typeof document !== 'undefined' && document.getElementById && !document.getElementById('grgapcss')) { var css = document.createElement('style'); css.id = 'grgapcss';
     css.textContent = '.spsent.grgap{font-size:30px;line-height:1.6}.gslot{display:inline-block;min-width:110px;border-bottom:4px dashed #b5651d;margin:0 6px;padding:0 6px;text-align:center;color:#2c6aad;font-weight:800;transition:transform .25s}' +
       '.gslot.in{border-bottom:4px solid #2e8b57;color:#1f6f43;transform:scale(1.08)}.gslot.out{border-bottom-color:#c0392b;color:#c0392b}.grgt{justify-content:center;margin-top:14px}.grgt .wbt{font-size:26px;padding:12px 22px}' +
       '@media (max-width:600px){.spsent.grgap{font-size:24px}.grgt .wbt{font-size:22px;padding:10px 16px}}';
@@ -142,7 +142,8 @@
       if (it.kind === 'pick' && it.opts) { var r = strip(it.opts[it.right] || '').trim(); if (/[.?!]["\u201d]?$/.test(r) && r.split(/\s+/).length >= 3) return esc(r); }   /* he picked the right sentence: it goes on the note */
       return ''; };
     var own = C.scene && typeof C.scene === 'object' ? C.scene : {};
-    var SC = C.scene === false ? null : { pic: own.pic || C.big.pic || C.hook.pic, alt: own.pic ? (own.alt || '') : (C.big.alt || C.hook.alt || ''), off: own.off || /^(hook|done)$/ };
+    var sp = C.big || C.hook, SC = C.scene === false ? null : { pic: own.pic || sp.pic, alt: own.pic ? (own.alt || '') : (sp.alt || ''),   /* a short lesson (C.short) may have no big moment: the hook's picture (GR-BUILD) */
+      off: own.off || /^(hook|done)$/ };
     if (SC && own.grows) SC.grows = own.grows;
     else if (SC) { SC.work = true; SC.draw = function (grew) { var l = grew ? lineOf(window.__ai) : ''; if (l && NOTE[NOTE.length - 1] !== l) NOTE.push(l);
         return '<div class="pv-note"><img src="/pics/case-note-paper.webp" alt=""><ol>' + NOTE.slice(-4).map(function (t, i, a) { return '<li' + (grew && l && i === a.length - 1 ? ' class="new"' : '') + '>' + t + '</li>'; }).join('') + '</ol></div>'; }; }

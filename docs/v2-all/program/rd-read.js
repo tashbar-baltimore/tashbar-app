@@ -22,9 +22,9 @@ const NAMES = new Set('hop shmuli eli naftali avi dovid chaim zaidy zeidy abba i
 const SPOKEN = /^(say|hint|pay|why)$/;
 for (const page of process.argv.slice(2)) {
   const fp = path.join(ROOT, 'v2/app', page + '.js'), src = fs.readFileSync(fp, 'utf8');
-  const extra = new Set(((src.match(/RD-READ-OK:([^*\n]*)/) || [])[1] || '').split(',').map(x => x.trim().toLowerCase()).filter(Boolean));
+  const extra = new Set(((src.match(/RD-READ-OK:([^*\n]*)/) || [])[1] || '').split(',').map(x => x.trim().split(/\s+/)[0].toLowerCase()).filter(Boolean));
   let C = null; const win = { addEventListener() {} }; win.window = win;
-  const ctx = { window: win, document: {}, console, PV: {}, STAGE: {} }; vm.createContext(ctx);
+  const del = { appendChild() {}, style: {} }, ctx = { window: win, document: { getElementById: () => null, createElement: () => del, head: del, body: del, addEventListener() {} }, console, PV: {}, STAGE: {} }; vm.createContext(ctx);
   vm.runInContext(fs.readFileSync(path.join(ROOT, 'v2/app/grammar/gr-unit.js'), 'utf8'), ctx);
   ctx.GR = win.GR; ctx.GRU = c => { C = c; }; vm.runInContext(src, ctx);
   const flags = new Map();
