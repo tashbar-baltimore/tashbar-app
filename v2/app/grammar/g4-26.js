@@ -27,7 +27,7 @@ GRU({
     lines: ['Yehuda found <b>a big old map</b>.', 'Not an old big map.', 'Today: the order of adjectives.'] },
   hookb: P(RO, '', ['a red big box', 'a big red box', 'a red small box'], 1, 'Size, then color: <b>a big red box</b>.', { pay: 'Big red box!' }),
   warm: [
-    T('Zeidy has a warm, kind smile.', ['warm', 'kind'], 'Tap every word that tells about a noun.', '<b>Warm</b> and <b>kind</b> tell about the smile.'),
+    T('Zeidy has a warm, kind smile.', ['warm', 'kind'], 'Tap the 2 adjectives. They tell what kind of smile.', '<b>Warm</b> and <b>kind</b> tell about the smile.'),
     P('Which word is the adjective?', '<b>The attic was dusty.</b>', ['attic', 'was', 'dusty'], 2, '<b>Dusty</b> tells about the attic.')
   ],
   teach: [

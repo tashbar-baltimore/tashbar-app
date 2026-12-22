@@ -1,4 +1,4 @@
-# WSK-GAME handoff (seat WSK-GAME, session_01BjtXCR1YH1d1PoWju9GkT2)
+# WSK-GAME handoff (seat WSK-GAME, session_01BjtXCR1YH1d1PoWju9GkT2; taken over 2026-12-22 06:45 UTC by session_01A6aeygSZto6YdcXGwuEEKf, two-hour rule)
 
 Batch WSK-CONNEC: k-read/r21..r46 (26 Kindergarten reading rungs) get a game half in K ABC. Taken over from WS1 (quiet since 2026-12-21 05:06) on 2026-12-22.
 Branch: claude/v2-all only (merge, never force). Nothing goes live from this seat.
@@ -20,9 +20,13 @@ Branch: claude/v2-all only (merge, never force). Nothing goes live from this sea
 - [x] mistakes k-read: 46 lessons, 0 found. half.js: my lines pass; 1 FAIL not mine (switch-yard P2 / grammar g5-17, grammar seats)
 - [x] looked at every game at 1366x768 and 390x844 (scratchpad shots); fixed: kite letter size, word-card layouts (kites two rows, long arm grid on phone),
       choice rows clipped at the bottom, train track under the cars, Big and Small houses bigger on phone, capital font redrawn when Andika loads
-- [ ] robot G2ONLY=k-read/r21..r46 at both sizes (running)
-- [ ] fresh reviewer (subagent) scores each game 1-5 (correct, words, feel, pair); fix < 4; review file docs/v2-all/reviews/wsk-game-rev1.json
-- [ ] record rungs in MONDAY.md / LEDGER (passes.py, mk.py, ledger.js)
+- [x] warm-ups for r33 r34 r35 r38 r42 r43 r44 (WSK1-VERIFY finding: no warm-up, minPaid 9 failed at 8): mk.js WARM readcvc / names / caps / count4 / sent / nameact / digraph, each reviewing the lesson before; kr-unit.js exposes readPic count nameHear capSort sentOrder nameAct digSort on __KR, count(sm, ws) takes an earlier lesson's words (5ee424ba2, session_01A6aeygSZto6YdcXGwuEEKf)
+- [x] robot G2ONLY=k-read/r21..r46 at both sizes on 5ee424ba2: 52 of 52 Done, 0 fails; recorded in play.json (ledger.js --play); mistakes k-read 46 lessons 0 found
+- [x] fresh review 1 (docs/v2-all/reviews/wsk-game-rev1.json) and the builder's fixes
+- [x] fresh review 2 (docs/v2-all/reviews/wsk-game-rev2.json): wrong answers in r23 r24 r26 r29 r31 (only the first right card counted) and BAN pictures in the r33 warm-up: all 3 must_fix fixed (builder_fixes there); k-abc-unit5/6/7 0 fails, r33 Done at both sizes
+- [ ] should_fix list in rev2 (none below 3); a review 3 of r23 r24 r26 r29 r31 r33 on the fixed code
+- [x] passes.py, mk.py, ledger.js regenerated after the robot (12-22)
+- [ ] a person looks at 1366 and phone size (VERIFY look)
 
 ## Game map (lesson -> game)
 r21 u5 u-hunt kites (letter tiles) · r22 r-hunt dig · r23 h-hunt long arm · r24 b-hunt peek · r25 f-hunt eggs · r26 u6 l-hunt kites (words) · r27 j-hunt dig (words) ·
@@ -31,7 +35,7 @@ r37 boxes (4 boxes) · r38 heart (peek, asked word) · r39 heart2 (kites, asked 
 r43 sh (houses) · r44 story (train, story grows) · r45 story2 (read, tap picture, story grows) · r46 story3 (fix Eli's sentence)
 
 ## Next step
-Wait for the robot; then the fresh review; then the ledger. After that: WS1-CONNEC (g1-words/parts, ends need Snowline levels READ.PHON.L02.03/04).
+A fresh review 3 of r23 r24 r26 r29 r31 (correct) and the r33 warm-up on the fixed code; then the should_fix items; then a person look at 1366 and phone size. After that: WS1-CONNEC (g1-words/parts, ends need Snowline levels READ.PHON.L02.03/04).
 
 ## How to run the checks
 - games: `node -e "require('./v2/tests/k-abc-unit7.js')(null).then(r=>console.log(r))"` (also unit5, unit6)

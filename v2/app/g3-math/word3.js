@@ -31,9 +31,9 @@
     return { kind: 'pick', say: 'What is step 1?', show: '<div class="tstory">' + t.story + '</div>', opts: o, right: o.indexOf(s1), n: s1, short: 'step1 ' + t.story,
       why: 'Step 1 finds the hidden number: <b>' + s1 + ' = ' + t.r1 + '</b>.' }; };
   var LEVELS = [
-    { name: 'Level 1: times, then one more step', n: 4, gen: function (k) { return [function () { return two(T.chairs); }, function () { return two(T.juice); }, function () { return two(T.cookies); }, function () { return two(T.chairs); }][k](); } },
-    { name: 'Level 2: add, then share', n: 4, gen: function (k) { return [function () { return two(T.shelves); }, function () { return two(T.stickers); }, stepq, function () { return two(T.shelves); }][k](); } },
-    { name: 'Level 3: any two steps', n: 4, gen: function (k) { return [function () { return two(T.pages); }, function () { return two(T.cups); }, function () { return two(T.juice); }, function () { return two(T.stickers); }][k](); } }
+    { name: 'Level 1: times, then one more step', n: 2, gen: function (k) { return [function () { return two(T.chairs); }, function () { return two(T.juice); }, function () { return two(T.cookies); }, function () { return two(T.chairs); }][k](); } },
+    { name: 'Level 2: add, then share', n: 2, gen: function (k) { return [function () { return two(T.shelves); }, function () { return two(T.stickers); }, stepq, function () { return two(T.shelves); }][k](); } },
+    { name: 'Level 3: any two steps', n: 2, gen: function (k) { return [function () { return two(T.pages); }, function () { return two(T.cups); }, function () { return two(T.juice); }, function () { return two(T.stickers); }][k](); } }
   ];
   var checkSet = function () { return [two(T.chairs), two(T.shelves), stepq(), two(T.cups), two(T.pages), two(T.stickers)]; };
 
@@ -61,57 +61,37 @@
       if (k < notes.length - 1) PV.next('Show me', function () { k++; mark(); }); else { var ul = PV.$$('.steps')[0]; if (ul) ul.insertAdjacentHTML('afterend', '<div class="hpoint">' + end + '</div>'); else PV.fb('ok', end, false); PV.next(); var nb = document.getElementById('next'); if (nb && nb.scrollIntoView) nb.scrollIntoView({ block: 'nearest' }); } };   /* rule 14: the end of the worked example in its own box (no label: it is often the answer); Next scrolls into view when the screen is tall (FIX3-C review) */
     mark();
   };
-  S.push({ id: 'teach1', sec: 'learn', label: 'Learn: step 1', run: function (sc) {
-    worked(sc, '<em>Step 1</em>: find the hidden number.', '<div class="tstory">Shlomo sets 3 rows of 4 chairs. Then he adds 5 more.</div>',
-      ['The story never says how many chairs.', 'That is the hidden number.', 'Rows of the same size: times.', '3 × 4 = 12 chairs.'], 'Step 1: 12 chairs.');
+  /* TEACH (1b, review l23g3-s1-fresh3): Watch me plays the way on the picture (PV.playDemo), then Together right after */
+  S.push({ id: 'teach1', sec: 'learn', label: 'Watch me: two steps', run: function (sc) {
+    PV.playDemo(sc, 'How many chairs in all?', two(function () { return T.chairs(3, 4, 5); }), [
+      { line: '3 rows of 4: rows the same size. Times.', sel: '[data-op="×"]' },
+      { line: '3 × 4 = 12 chairs.', sel: ['[data-k="1"]', '[data-k="2"]', '[data-k="ck"]'] },
+      { line: 'He adds 5 more: plus.', sel: '[data-op="+"]' },
+      { line: '12 + 5 = <b>17</b> chairs.', sel: ['[data-k="1"]', '[data-k="7"]'], mark: '[data-k="ck"]', wait: 1800 }]);
   } });
-  S.push({ id: 'teach2', sec: 'learn', label: 'Learn: step 2', run: function (sc) {
-    worked(sc, '<em>Step 2</em>: use it to answer.', '<div class="tstory">Shlomo sets 3 rows of 4 chairs. Then he adds 5 more.</div>',
-      ['Start with step 1: 12 chairs.', '"Adds 5 more" means plus.', '12 + 5 = 17.', '17 chairs in all.'], '12 + 5 = 17 chairs.');
+  S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Rows: times. Adds more: plus.', false]; var it = two(function () { return T.chairs(5, 4, 3); }); it.pay = '23 chairs!'; PV.ask(sc, it, 'learn', PV.go); } });
+  S.push({ id: 'teach2', sec: 'learn', label: 'Watch me: add, then share', run: function (sc) {
+    PV.playDemo(sc, 'How many go on each shelf?', two(function () { return T.shelves(4, 5, 2); }), [
+      { line: '18 seforim and 2 more: plus.', sel: '[data-op="+"]' },
+      { line: '18 + 2 = 20.', sel: ['[data-k="2"]', '[data-k="0"]', '[data-k="ck"]'] },
+      { line: 'The same on 4 shelves: share.', sel: '[data-op="÷"]' },
+      { line: '20 ÷ 4 = <b>5</b> on each shelf.', sel: ['[data-k="5"]'], mark: '[data-k="ck"]', wait: 1800 }]);
   } });
-  S.push({ id: 'teach3', sec: 'learn', label: 'Learn: which sign?', run: function (sc) {
-    worked(sc, 'The story tells you the <em>sign</em>.', '<div class="num" style="text-align:center">+ &nbsp; − &nbsp; × &nbsp; ÷</div>',
-      ['Same-size groups or rows: ×', 'More, in all: +', 'Gives away, left: −', 'Share the same, each: ÷'], 'Read the story. Pick the sign.');
-  } });
-  S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Rows: times. Adds more: plus.', false]; var it = two(function () { return T.chairs(3, 4, 5); }); it.pay = '17 chairs!'; PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['Add first. Then share.', true];
     PV.ask(sc, { kind: 'who', say: 'How many on each shelf? Who\'s right?', show: '<div class="tstory">Hillel has 15 seforim. He gets 3 more. He puts the same on 3 shelves.</div>',
       opts: [{ name: 'Avi', say: '5: 15 ÷ 3', pic: PIC.avi }, { name: 'Naftali', say: '6: 15 + 3 = 18, 18 ÷ 3', pic: PIC.naftali }, { name: 'Eli', say: '18: 15 + 3', pic: PIC.eli }], right: 1,
       why: 'Add first: 18. Then 18 ÷ 3 shelves = <b>6</b>. Avi skipped the 3 more. Eli stopped before sharing.', pay: 'Naftali did both steps!' }, 'learn', PV.go);
   } });
-  S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['What do you need first?', true]; PV.ask(sc, stepq(), 'learn', PV.go); } });
+  S.push({ id: 'teach3', sec: 'learn', label: 'Watch me: gives away', run: function (sc) {
+    PV.playDemo(sc, 'How many are left?', two(function () { return T.juice(3, 4, 2); }), [
+      { line: '3 packs of 4: times.', sel: '[data-op="×"]' },
+      { line: '3 × 4 = 12 juice boxes.', sel: ['[data-k="1"]', '[data-k="2"]', '[data-k="ck"]'] },
+      { line: 'He gives 2 away: take away.', sel: '[data-op="−"]' },
+      { line: '12 − 2 = <b>10</b> left.', sel: ['[data-k="1"]', '[data-k="0"]'], mark: '[data-k="ck"]', wait: 1800 }]);
+  } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Gives away: take away.', true]; PV.ask(sc, two(T.juice), 'learn', PV.go); } });
+  S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['What do you need first?', true]; PV.ask(sc, stepq(), 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
-  /* the big moment: three siyum jobs, planned step by step */
-  var JOBS = [function () { return T.chairs(4, 6, 3); }, function () { return T.juice(5, 4, 6); }, function () { return T.stickers(4, 7, 5); }, function () { return T.shelves(4, 6, 5); }], ji = 0, JN = ['Chairs', 'Juice', 'Stickers', 'Seforim'];
-  S.push({ id: 'big', sec: 'build', label: 'Plan the siyum', run: function bigRun(sc) {
-    window.__big = { ask: true }; STAGE.item();
-    var it = two(JOBS[ji]); it.say = 'Job ' + (ji + 1) + '. ' + it.say; it.pay = 'Job ' + (ji + 1) + ' done: ' + it.n + '!';
-    PV.ask(sc, it, 'learn', function (ok) { if (!ok) { bigRun(sc); return; } PV.log.product.push({ who: JN[ji], slip: it.r1 + ' → ' + it.n }); ji++; if (ji < JOBS.length) bigRun(sc); else PV.go(); },
-      { head: '<div class="guide"><img src="' + PIC.scene + '" alt="Friends share juice boxes on a bench" style="border-radius:12px;width:96px;height:64px;object-fit:cover"><p style="margin:0">Four jobs for the siyum. Plan each one.</p></div>' });
-  } });
-  S.push({ id: 'big2', sec: 'build', label: 'Plan the siyum', run: function (sc) {
-    var it = two(function () { return T.pages(40, 5, 6); }); it.say = 'The masechta. ' + it.say; it.pay = '10 pages left before the siyum!';
-    PV.ask(sc, it, 'learn', function () { PV.log.product.push({ who: 'Masechta', slip: it.n + ' pages left' }); PV.go(); });
-  } });
-  S.push({ id: 'oops', sec: 'build', label: 'What went wrong?', run: function (sc) {
-    PV.ask(sc, { kind: 'pick', say: 'Naftali says 34 pages are left. What went wrong?', show: '<div class="guide" style="justify-content:center"><img src="' + PIC.naftali + '" alt="Naftali" style="width:84px;height:84px;border-radius:50%;object-fit:cover"><div class="tstory" style="margin:0">40 pages. 6 a day for 5 days. He wrote 40 − 6 = 34.</div></div>',
-      opts: ['He skipped step 1: 6 × 5 = 30.', 'He should add 40 + 6.', '40 − 6 is 36.'], right: 0, n: 'step 1',
-      why: 'Step 1: 6 × 5 = 30 pages learned. Then 40 − 30 = 10.', pay: 'Step 1 first!' }, 'learn', function () {
-      var it = two(function () { return T.pages(40, 5, 6); }); it.say = 'Fix it. Plan both steps.'; PV.ask(sc, it, 'learn', PV.go);
-    });
-  } });
-  S.push({ id: 'mixed', sec: 'mixed', label: 'Mixed review', run: function (sc) {
-    var items = [
-      { kind: 'round', v: 46, lo: 40, st: 1, n: 50, nop: true, say: 'Round 46 to the nearest ten.', why: '46 is 4 from 50: <b>50</b>.' },
-      { kind: 'pad', n: 280, say: 'What is 7 × 40?', show: '<div class="num" style="text-align:center">7 × 40 = <span style="color:#e0452b">?</span></div>', why: '7 × 4 = 28. 28 tens = <b>280</b>.' },
-      { kind: 'pad', n: 9, say: 'What is 45 ÷ 5?', show: '<div class="num" style="text-align:center">45 ÷ 5 = <span style="color:#e0452b">?</span></div>', why: '5 × 9 = 45: <b>9</b>.' },
-      { kind: 'pad', n: 72, say: 'What is 9 × 8?', show: '<div class="num" style="text-align:center">9 × 8 = <span style="color:#e0452b">?</span></div>', why: '80 − 8 = <b>72</b>.' },
-      two(T.chairs)   /* today's skill in the mixed review (MISTAKES 7) */
-    ];
-    var i = 0, one = function () { if (i >= items.length) { PV.go(); return; } PV.ask(sc, items[i], 'learn', function () { i++; one(); }, { head: '<p style="margin:0 0 4px;font-weight:800;color:#2e7a3c">Mixed review<span class="lvl">' + (i + 1) + ' of ' + items.length + '</span></p>' }); };
-    one();
-  } });
   var stars = 1;
   S.push({ id: 'check', sec: 'check', label: 'On your own', run: function (sc) {
     PV.show(sc, STAGE.say('Now <em>on your own</em>. 6 questions. No hints.') + '<p style="font-size:22px">Get 5 right to pass. Take your time.</p>');
@@ -125,7 +105,7 @@
       '<div class="home"><b>At home:</b> make up a two-step story for your family.</div>');
     window.__pv.done = true;
   } });
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, scene: { pic: PIC.scene, alt: 'A boy buys packs of juice boxes, and then the friends share them on a bench',
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ lean: true, game: { game: 'yard', skill: 'MATH.OPS.L04.09' }, shufPicks: true, scene: { pic: PIC.scene, alt: 'A boy buys packs of juice boxes, and then the friends share them on a bench',
     grows: { drawn: true },   /* every first-try right answer stacks a juice box on the counter (drawn below) */
     draw: function (grew) { var k = Math.min(18, STAGE.state ? STAGE.state().filled : 0), h = '';
       for (var i = 0; i < k; i++) { var row = Math.floor(i / 6), x = 2.5 + (i % 6) * 2.6, y = 60 - row * 6.5;

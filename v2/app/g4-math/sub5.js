@@ -67,7 +67,7 @@
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Find the first digit that is not 0.', true]; PV.ask(sc, I.nines(), 'learn', PV.go); } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Answer + the number taken away.', true]; PV.ask(sc, I.back(), 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
-  var WK = [[100000, 63482, 'Week 1'], [100000, 78095, 'Week 2'], [100000, 90407, 'Week 3'], [100000, 99052, 'Week 4'], [100000, 30006, 'Week 5']], wi = 0;
+  var WK = [[100000, 63482, 'Week 1'], [100000, 78095, 'Week 2'], [100000, 90407, 'Week 3'], [100000, 99052, 'Week 4'], [100000, 99996, 'Week 5']], wi = 0;
   S.push({ id: 'big', sec: 'build', label: 'The fund board', run: function bigRun(sc) {
     var o = WK[wi]; window.__big = { ask: true }; STAGE.item();
     var it = I.sub([o[0], o[1]]); it.say = o[2] + ': raised $' + F(o[1]) + '. How much more?'; it.pay = '$' + F(o[0] - o[1]) + ' to go!';

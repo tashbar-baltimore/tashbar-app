@@ -1,0 +1,35 @@
+{
+ "batch": "M5-FIX L68-REST (re-review 5 after fresh review 4 fixes): mul6",
+ "reviewer": "fresh reviewer (not the builder)",
+ "date": "2026-12-22",
+ "kind": "fresh_review",
+ "commit": "3a944b549 (HEAD)",
+ "how": "Read l68-rest-g5-4.json and mul6.js in full, plus the boy-facing lines it draws from pv.js (mul2 kind: step lines, miss lines, Write/Check) and g4.js (tens3, mixed, checkScreen, done, bigHead, oopsShow). Checked the I.zero maker by hand: a = R(1002, 4999), b = two() (ones digit 2-9, tens 10-90); Chaim says row 2 = a x tens digit and total r1 + a x tens digit, Dovid says row 2 = a x tens and total r1 + r2; t >= 10 so Chaim's row 2 and total are always smaller, never equal; right: 1 = Dovid (only 2 choices, so shufPicks leaves the order). Built 2.0 (V2_OUT=scratchpad/rev9/dist). Playwright at 1366x768 and 390x844: played the practice ladder from item 1 to the Level 3 Who's right? (text of every item logged, picture of the Who's right? before and after), then typed every row of all 5 big-moment halls and logged the stadium's block labels after each row (full-page pictures). No page errors at either size.",
+ "lessons": {
+  "g5-math/mul6": {
+   "scores": {
+    "right_answers": 5,
+    "teaches": 4,
+    "scene_acts": 3,
+    "feel": 4,
+    "words": 1,
+    "phone": 4
+   },
+   "overall": 1,
+   "verdict": "Fail (words only; the three fixes from review 4 are in, but the same level-name fault is in two more items, and one why line misleads)",
+   "wrong_answers": [],
+   "must_fix": [
+    "Words 1 (CLAUDE.md 'Plain words': every word means just what it says; review 4 failed the 2-digit Who's right? in 'Level 3: 4 digits by 2 digits' for exactly this): (a) 'Level 1: 2 digits by 2 digits' item 2 is I.row2, which uses a 3-digit number (a = R(102, 999)); seen on screen: 'Row 2 of 356 × 33. It is 356 × 30. What does it make?' under 'Level 1: 2 digits by 2 digits'. Give row2 a 2-digit number in Level 1 (e.g. a parameter: I.row2(13, 98)).",
+    "(b) 'Level 3: 4 digits by 2 digits' item 4 is I.est, which uses a 3-digit number (a = R(110, 980)); e.g. 'About how much is 769 × 54?' in Level 3. Give est a 4-digit number in Level 3 (round to the thousands), or put est back in Level 2 and use a 4-digit item there.",
+    "(c) The I.row2 why line reads '356 × 3 = 1,068. Times 3 tens: a 0 holds the ones. 10,680.' After 356 × 3 = 1,068, 'Times 3 tens' reads as 1,068 times 3 tens, which is not what is meant. Say it straight: '356 × 3 = 1,068. 356 × 30 is 10 times as much: write a 0 in the ones place. 10,680.'"
+   ],
+   "notes": "All three review-4 must-fixes verified on screen at both sizes: (1) the Level 3 Who's right? now asks '2,634 × 25. Whose row 2 is right?' with 'Chaim says: Row 2: 5,268. Total 18,438.' and 'Dovid says: Row 2: 52,680. Total 65,850.' (390x844: '4,200 × 64 ... Row 2: 25,200. Total 42,000.' / 'Row 2: 252,000. Total 268,800.'); Dovid right, Chaim wrong, sums correct, pay 'Dovid kept the 0!'. (2) That item uses a 4-digit number (R(1002, 4999)). (3) The stadium's blocks read '6 sections: 7,500', '20 sections: 25,000', '26 sections in all', matching 'The stadium: 26 sections of 1,250.'; practice Level 2 and 3 say 'sections of the big hall' / 'sections of the stadium' and their blocks say 'sections'. All keys right. Every other line read as the weakest Grade 5 reader is plain and says what to do (hook, warm-ups, the three worked examples, we1-we4, Level names, block labels, halls, oops, mixed review, check, Done 'Two rows, then add!', at home 'A box holds 144 seforim. How many in 25 boxes?'). Other scores kept from review 4 (no change seen). Should fix: we4 hint 'Round to the first place.' is vague ('Round 346 to the hundreds.' style, with the item's own number); 'The stadium: 26 sections of 1,250.' leaves out the thing counted ('of 1,250 seats', and likewise 'rows of 36 chairs'); carried from review 4: the floor line still reads '7,500 + 25,000 = ?' after he checks the total; the bottom label of the small hall is cut off at 1366x768; all 5 halls (the stadium too) use the same simcha-hall photo; the Check/Write key sits low at 1366x768; in the 2-choice Who's right? Dovid (right) is always the second card."
+  }
+ },
+ "supersedes": [
+  "l68-rest-g5-4.json",
+  "l68-rest-g5-3.json",
+  "l68-rest-g5-2.json",
+  "l68-rest-g5.json"
+ ]
+}

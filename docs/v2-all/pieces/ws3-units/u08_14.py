@@ -229,13 +229,13 @@ U[13] = dict(
  warm=[['couch', 'Sit on the couch.'], ['boil', 'Boil the water.']],
  review=[['walk', 'We walk to shul.'], ['straw', 'Drink with a straw.']],
  heart=[['bought', 'Abba bought bread.'], ['caught', 'I caught the ball.'], ['talk', 'We talk at lunch.']],
- sortSay="Tap 🔊 to hear it. aw, au or al?", sortHint="At the end: aw. Before n, k, l: aw.",
+ sortSay="Tap 🔊 to hear it. aw, au or al?", sortHint="Like lawn, hawk, crawl: aw. Like tall, salt: a.",
  hook={'label': 'Garden', 'title': 'The garden markers are wrong!', 'pic': P + 'ws3-u13-garden.webp', 'alt': 'A garden with blank plant markers',
   'pair': [{'text': 'Mow the <b>lawn</b>.'}, {'text': 'A <b>tall</b> tree.'}], 'point': '<b>aw</b>, <b>au</b> and <b>al</b> can say the same sound.'},
  hookb={'kind': 'pick', 'say': 'Which one is spelled right?', 'show': '<p class="spsent">Abba cut the ___.</p>', 'opts': ['laun', 'lawn'], 'right': 1, 'n': 'lawn',
   'why': 'Lawn has <b>aw</b>, like dawn and yawn.', 'pay': 'Lawn has aw!'},
  teach=[
-  {'label': 'aw', 'title': '<em>hawk</em>.', 'parts': ['h', 'aw', 'k'], 'notes': ['h.', 'aw.', 'k.'], 'end': 'aw before k, n, l: hawk, lawn, crawl.'},
+  {'label': 'aw', 'title': '<em>hawk</em>.', 'parts': ['h', 'aw', 'k'], 'notes': ['h.', 'aw.', 'k.'], 'end': 'aw: hawk, lawn, crawl. a: tall, salt.'},
   {'label': 'au', 'title': 'Now <em>launch</em>.', 'parts': ['l', 'au', 'nch'], 'notes': ['l.', 'au in the middle.', 'n, ch.'], 'end': 'au in the middle: author, fault.'},
   {'label': 'al', 'title': 'Now <em>salt</em>.', 'parts': ['s', 'al', 't'], 'notes': ['s.', 'al sounds like aw.', 't.'], 'end': 'a before l: tall, salt, bald.'}],
  who={'kind': 'who', 'say': 'How do you spell "author"? Who\'s right?', 'show': '<p class="spsent">The ___ wrote this book.</p>',
@@ -255,7 +255,7 @@ U[13] = dict(
 
 U[14] = dict(
  skill="I can add -s or -es to make more than one.",
- builds="Level 3, Unit 1: short vowels with blends",
+ builds="Level 1, Lesson R23: words that end in s, ing and ed",
  scene=S(14, 'grocery', ['ws-w-box', 'ws-w-milk', 'ws-w-bag', 'ws-w-jam', 'ws-w-tuna', 'ws-w-pickle', 'ws-w-box', 'ws-w-jam']),
  act="One item is on the shelf; he puts -s or -es on its price tag and a second one appears beside it.",
  groups=[

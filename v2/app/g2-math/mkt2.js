@@ -58,9 +58,11 @@
     var n = Math.max(L.length, T.length, 4), u = Math.max(28, Math.min(H * .28, W * .5 / Math.min(n, 4) / 1.06, 72)), top = H * .34;
     var xl = W * .05, wl = W * .5, xt = W * .58, wt = W * .37;
     var out = '<div class="m2-back"></div><div class="m2-till" style="left:' + xt + 'px;width:' + wt + 'px"></div>' +
-      '<span class="m2-lb" style="left:' + (xl + wl / 2) + 'px;top:' + (H * .27) + 'px">' + (o.label || 'the counter') + '</span><span class="m2-lb" style="left:' + (xt + wt / 2) + 'px;top:' + (H * .27) + 'px">' + (o.tillLabel || 'the money box') + '</span>';
-    out += lay(L, xl, wl, top, H, u, o.tapLeft ? function (i) { return 'data-m2l="' + i + '"'; } : null);
-    out += lay(T, xt, wt, top, H, u * .9, o.tapTill ? function (i) { return 'data-m2t="' + i + '"'; } : null, o.fresh);
+      (o.label === '' ? '' : '<span class="m2-lb" style="left:' + (xl + wl / 2) + 'px;top:' + (H * .27) + 'px">' + (o.label || 'the counter') + '</span>') + '<span class="m2-lb" style="left:' + (xt + wt / 2) + 'px;top:' + (H * .27) + 'px">' + (o.tillLabel || 'the money box') + '</span>';
+    /* coins never run under the count-up line (L23-VER 2026-12-22: 7 change coins in money2 hid the last 25c behind it) */
+    var fit = function (cs, w, uu) { var room = (o.run ? H * .76 : H * .92) - top; while (uu > 22 && Math.ceil(cs.length / Math.max(1, Math.floor(w / (uu * 1.12)))) * uu * 1.3 > room) uu *= .92; return uu; };
+    out += lay(L, xl, wl, top, H, fit(L, wl, u), o.tapLeft ? function (i) { return 'data-m2l="' + i + '"'; } : null);
+    out += lay(T, xt, wt, top, H, fit(T, wt, u * .9), o.tapTill ? function (i) { return 'data-m2t="' + i + '"'; } : null, o.fresh);
     if (o.run) out += String(o.run).length > 14 ? '<span class="m2-run" style="left:4%;right:4%;transform:none;white-space:normal;text-align:center;top:' + (H * .8) + 'px">' + o.run + '</span>'
       : '<span class="m2-run" style="left:' + (xt + wt / 2) + 'px;top:' + (H * .84) + 'px">' + o.run + '</span>';
     h.innerHTML = out; };

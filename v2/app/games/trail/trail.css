@@ -109,3 +109,25 @@ body.st,body{background:#d8e8f2}
 .tr-stop{width:auto;flex:1}
 @media (max-width:700px){.tr-q{flex-direction:column;align-items:stretch}.tr-qbtns{flex-direction:row;justify-content:flex-end}.tr-qline{font-size:21px}.tr-clock{width:112px;height:112px}.tr-board{font-size:24px;min-width:0;min-height:56px}.tr-tag{font-size:26px}.tr-pay{font-size:18px}
   .tr-coin.c-q{width:52px;height:52px}.tr-coin.c-d{width:38px;height:38px}.tr-coin.c-n{width:44px;height:44px}.tr-coin.c-p{width:40px;height:40px}}
+/* chapter 2 pictures (The High Trail): the ratio table, the map scale, the percent bar, the start and new bars */
+.tr-rt{border-collapse:collapse;margin:4px auto;font-size:24px;font-weight:800;color:#1b2b4b}
+.tr-rt th{background:#e9dfc8;padding:6px 12px;text-align:left;font-size:20px;border:2px solid #b89a62}
+.tr-rt td{background:#fffaf0;padding:6px 16px;min-width:52px;text-align:center;border:2px solid #b89a62}
+.tr-rt td.q{color:#e0452b;background:#fff1e6}
+.tr-scale{width:100%;max-width:560px;display:block;margin:0 auto}
+.tr-key{text-align:center;font-weight:900;font-size:22px;color:#1b2b4b;background:#fff1c9;border-radius:10px;padding:2px 12px;width:max-content;margin:2px auto 0}
+.tr-pbar{max-width:620px;margin:2px auto}
+.tr-pwhole{text-align:center;font-weight:900;font-size:22px;color:#1b2b4b;margin-bottom:4px}
+.tr-pcells{display:grid;border:3px solid #a67400;border-radius:10px;overflow:hidden;background:#f6d27a}
+.tr-pcells span{text-align:center;font-weight:800;font-size:17px;padding:10px 0;border-left:2px solid #a67400;color:#3a2400}
+.tr-pcells span:first-child{border-left:0}
+.tr-cbar{width:min(560px,100%);margin:2px auto;display:grid;gap:6px}
+.tr-cbar div{display:flex;align-items:center;gap:8px;width:100%}
+.tr-cbar b{flex:1;display:block}
+.tr-cbar small{width:46px;font-weight:800;color:#55617a;font-size:16px}
+.tr-cbar i{display:block;font-style:normal;background:#2c6aad;color:#fff;font-weight:900;font-size:20px;border-radius:8px;padding:6px 10px;text-align:right}
+.tr-cbar i.n{background:#c0392b}
+.tr-chap{display:flex;gap:8px;justify-content:center;margin:2px 0 8px;flex-wrap:wrap}
+.tr-chap button{font:inherit;font-weight:800;font-size:16px;border:2px solid #b89a62;background:#fffaf0;color:#1b2b4b;border-radius:999px;padding:6px 14px;cursor:pointer;min-height:44px}
+.tr-chap button.on{background:#1b2b4b;color:#fff;border-color:#1b2b4b}
+@media (max-width:700px){.tr-rt{font-size:19px}.tr-rt th{font-size:15px;padding:4px 6px}.tr-rt td{padding:4px 8px;min-width:36px}.tr-pcells span{font-size:13px;padding:8px 0}.tr-key,.tr-pwhole{font-size:18px}}

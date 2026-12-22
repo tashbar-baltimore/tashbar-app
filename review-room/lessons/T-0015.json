@@ -4,7 +4,7 @@
  "NOTE": "2.0 lesson format v4 (Story Case), Grade 8, strand 2 'The lesson of the story', RL.8.2. He reads a whole library short story, follows how setting and plot push the character, finds the turning point, tests readings against the text (supported or not), writes nothing but picks a fair summary, and proves the theme. A new story with help, then a last story alone.",
  "meta": {
   "jobId": "T-0015",
-  "version": 8,
+  "version": 9,
   "status": "PREVIEW READY",
   "subject": "READ",
   "grade": "8",
@@ -12,7 +12,7 @@
   "pathPosition": "Grade 8 reading; 1.0 READ.LIT.L09.13 What It Means to Me (unit 8.8)",
   "builder": "Claude Code session (Dec 13)",
   "reviewer": "",
-  "lastChanged": "2026-12-14",
+  "lastChanged": "2026-12-22 Z-READ: s8: decoy 1 now leaves out the main events; twin says \"brings\" like the text",
   "from1": {
    "lessonId": "READ.LIT.L09.13",
    "title": "What It Means to Me",
@@ -292,7 +292,7 @@
    "ask": {
     "q": "Pick the fair, objective summary of this page.",
     "choices": [
-     "Benny davens Minchah between two cars, rides the slow train, meets his father, puts on a suit, and sees his brother grin.",
+     "Benny davens Minchah between two cars, and his hair is still damp from the rain.",
      "Benny is amazing, and the train company should be proud of him.",
      "Benny's father is upset that Benny arrives so late.",
      "Benny's train reaches Cleveland, he changes in a car, and he stands at the chuppah just in time."
@@ -310,7 +310,7 @@
      "q": "Pick the fair, objective summary.",
      "choices": [
       "Ari's rebbe is upset that Ari forgot his lunch.",
-      "Ari forgets lunch, tells his rebbe, his rebbe calls, his father drives, and Ari eats by the seals.",
+      "Ari forgets lunch, tells his rebbe, his rebbe calls, his father brings it, and Ari eats by the seals.",
       "Ari leaves his food at home, and his dad brings it to the trip.",
       "Ari is careless, and his father is very kind."
      ],

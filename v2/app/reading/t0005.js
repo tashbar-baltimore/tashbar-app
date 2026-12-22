@@ -1,10 +1,10 @@
-/* v2/app/reading/t0005.js: Reading Grade 7, Review Room T-0005 (version 7) on the shared stage.
+/* v2/app/reading/t0005.js: Reading Grade 7, Review Room T-0005 (version 8) on the shared stage.
    MADE BY docs/v2-all/program/rr2stage.js from review-room/lessons/T-0005.json: do not edit here; change the Review Room file and run it again.
    Player: rd-room.js (seat RD-CORE). */
 RDR(Object.assign({ code: 'RDG.RR0005.L07', game: { game: 'word-tower', skill: 'RDG.RR0005.L07' } }, {
  "id": "rd-t0005",
  "rr": "T-0005",
- "version": 7,
+ "version": 8,
  "skill": "I can prove what a story says outright and what I infer from it, and I can tell when one quote is not enough and find a second.",
  "builds": [
   "READ.COMP.L07.01 Show Me the Proof (Grade 6)",
@@ -249,7 +249,7 @@ RDR(Object.assign({ code: 'RDG.RR0005.L07', game: { game: 'word-tower', skill: '
     "q": "What can you infer about why Mama signs?",
     "choices": [
      "It is worth the risk, for everyone's sake",
-     "Tatty's argument finally won her over",
+     "Tatty told her she had to sign",
      "She has stopped worrying now that doctors will watch"
     ],
     "answer": "It is worth the risk, for everyone's sake",
@@ -633,11 +633,11 @@ RDR(Object.assign({ code: 'RDG.RR0005.L07', game: { game: 'word-tower', skill: '
     {
      "q": "Claim: Yaakov planned ahead to welcome the newcomer. Which evidence is enough?",
      "choices": [
-      "Once new, he kept a seat free for weeks",
+      "He kept a seat free for weeks, since he was once new",
       "He smiled at the new boy from his seat",
       "He sits in the third row with a clear view"
      ],
-     "answer": "Once new, he kept a seat free for weeks",
+     "answer": "He kept a seat free for weeks, since he was once new",
      "proof": [
       "the one he had kept free since Rosh Chodesh",
       "he had been the new boy"

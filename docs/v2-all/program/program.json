@@ -1196,7 +1196,7 @@
       "source": "Our own Level 3 list (HoS 2026-12-20: \"create it yourself based on what she sent till now\"), between her Grade 2 and Grade 4 books; her Grade 3 book replaces it if it comes",
       "code": "WS.G3.U25",
       "builds_on": "WS.G2.U26",
-      "ican": "I can split rabbit into rab and bit.",
+      "ican": "I can split a word between two consonants: rab · bit.",
       "words": "rabbit napkin picnic tennis muffin insect kitten basket problem sudden",
       "ladder": "READ.PHON.L03.05",
       "game": "Snowline"
@@ -1222,7 +1222,7 @@
       "source": "Our own Level 3 list (HoS 2026-12-20: \"create it yourself based on what she sent till now\"), between her Grade 2 and Grade 4 books; her Grade 3 book replaces it if it comes",
       "code": "WS.G3.U27",
       "builds_on": "WS.G3.U26",
-      "ican": "I can split peanut into pea and nut.",
+      "ican": "I can split a word and keep the vowel team: pea · nut.",
       "words": "peanut seaweed sailboat raincoat mushroom corner perfect teapot farmer harbor",
       "ladder": "READ.PHON.L03.01",
       "game": "Snowline"
@@ -1235,7 +1235,7 @@
       "source": "Our own Level 3 list (HoS 2026-12-20: \"create it yourself based on what she sent till now\"), between her Grade 2 and Grade 4 books; her Grade 3 book replaces it if it comes",
       "code": "WS.G3.U28",
       "builds_on": "WS.G3.U27",
-      "ican": "I can split candle into can and dle.",
+      "ican": "I can split a word that ends in le: can · dle.",
       "words": "apple candle puzzle simple title bugle maple cable needle giggle",
       "ladder": "READ.PHON.L03.07",
       "game": "Snowline"
@@ -3746,11 +3746,11 @@
      },
      {
       "skill": "Retell a Chazal story in order (Choni, Gam Zu)",
-      "lesson": "",
+      "lesson": "/reading/r2-3.html",
       "source": "her Stories for You and Me (Canva DAFT2GK5UCI) and her 32 decodable readers (DAGMNx3oCL0), canva.md section 4",
       "code": "RDG.L02.03",
       "game": "The Word Tower (key words)",
-      "status": "planned: RD (her reading ladder)",
+      "status": "built: RD-BUILD-2A 2026-12-22 (draft, review asked)",
       "family": "her reading ladder"
      },
      {
@@ -3764,11 +3764,11 @@
      },
      {
       "skill": "The lesson of a middos story (lashon hara, shiluach haken)",
-      "lesson": "",
+      "lesson": "/reading/r2-5.html",
       "source": "her Stories for You and Me (Canva DAFT2GK5UCI) and her 32 decodable readers (DAGMNx3oCL0), canva.md section 4",
       "code": "RDG.L02.05",
       "game": "The Word Tower (key words)",
-      "status": "planned: RD (her reading ladder)",
+      "status": "built: RD-BUILD-2A 2026-12-22 (draft, review asked)",
       "family": "her reading ladder"
      }
     ],

@@ -1,0 +1,347 @@
+{
+ "reviewer": "fresh reviewer (did not write these lessons)",
+ "date": "2026-12-22",
+ "build": "dbc8624aa",
+ "method": "Read each lesson file and the pv.js kinds it uses (round, two, fline, fbar, trays, fcmp, fcut, deal, col, mcol, discs, hsq); worked every generator over its random range by hand; counted words in boy-facing lines; checked each mustFix from l23g3-s1-fresh.json; looked at 3-5 current robot screenshots per lesson at 1366 (scratchpad runs made after the last edit of each file, so no re-run); pair from v2/app/games/half.js (games not played). Scores 1-5; words = plain-words rule (one line a weak reader cannot act on = 1).",
+ "lessons": {
+  "g3-math/est1": {
+   "scores": {
+    "skill stated": 5,
+    "builds on": 4,
+    "proven order": 3,
+    "every tap thinks": 3,
+    "words a weak reader gets": 4,
+    "How to do it": 4,
+    "right answers": 5,
+    "pictures": 3,
+    "frum/warm/kosher": 5,
+    "feel": 3,
+    "pair": 4,
+    "words": 4
+   },
+   "lowest score": 3,
+   "wrongAnswers": 0,
+   "why": "Old mustFixes done: halfway line now says 'Halfway rounds up. Tap where it rounds.'; check never draws a whole ten; Level 2 mixes in dot placing and the findall. Every answer is right over the ranges. But the whole check is two-end taps: all 6 check items have nop:true (dot already placed), so a guess passes 5 of 6 about 11% of the time, and Level 3 is 3 of 4 two-end taps. The cans growing in the box are drawn in code and are not the numbers he rounds (decoration that grows). 1b shape (F6, a game follows): the lesson still has a 12-item ladder (dec3: 18), a big moment, a 'What went wrong?' screen and a mixed review, and its teach screens are text bullets, not a Watch-me demo on the picture; CLAUDE.md says a short try of about 6 and no big moment or mixed review when a game follows.",
+   "mustFix": [
+    "v2/app/g3-math/est1.js line 30 checkSet: make at least 3 of 6 items need more than an end tap: use I.ten(v) without nop (he places the dot) and add a pad item 'Round 342 to the nearest hundred.' with n = the rounded number, so the check cannot be passed by guessing.",
+    "v2/app/g3-math/est1.js LEVELS Level 3: replace one I.hund() with I.rounds(PV.pick([300,500,700])) on hundreds (cards T-50..T+49) or a placed-dot hundred item, so it is not 3 of 4 two-end taps.",
+    "v2/app/g3-math/est1.js scene.draw: tie the cans to the rounding (e.g. the big moment's rounded counts fill the box in tens) or say in look.why why a growing can count is used; now it grows on its own.",
+    "v2/app/g3-math/est1.js (F6): cut practice to a short try of about 6 and drop big/big2/oops/mixed, since The Builders' Yard follows (CLAUDE.md, TEACH-PRACTICE-DEEPEN 1b)."
+   ]
+  },
+  "g3-math/est2": {
+   "scores": {
+    "skill stated": 5,
+    "builds on": 5,
+    "proven order": 3,
+    "every tap thinks": 3,
+    "words a weak reader gets": 1,
+    "How to do it": 4,
+    "right answers": 3,
+    "pictures": 3,
+    "frum/warm/kosher": 5,
+    "feel": 3,
+    "pair": 4,
+    "words": 1
+   },
+   "lowest score": 1,
+   "wrongAnswers": 0,
+   "why": "Practice build/pad items now say the place ('Round to the nearest hundred. Estimate 558 + 316. Build it.'): fixed. Scene changed to the tzedakah box: fixed. But the big moment and the oops fix overwrite it.say and drop the place again: 'Slip 1: 296 + 412. Build the estimate.' and 'Fix it. Build the estimate.' (seen in est2-1366-051-big), so a boy who rounds to tens (300 + 410 = 710) is marked wrong; the screen also loses the scene entirely and shows mat labels 'box 100 / tray 10' that have nothing to do with tzedakah. 'Slip: 441 + 247. Round 441 first.' does not say to what. The round line sits on top of the tzedakah box itself. Answers are otherwise right (reas: exact is always within 98 of the estimate; far is 310-490 off). 1b shape (F6, a game follows): the lesson still has a 12-item ladder (dec3: 18), a big moment, a 'What went wrong?' screen and a mixed review, and its teach screens are text bullets, not a Watch-me demo on the picture; CLAUDE.md says a short try of about 6 and no big moment or mixed review when a game follows.",
+   "mustFix": [
+    "v2/app/g3-math/est2.js line 99 (big): it.say = 'Slip ' + (ci+1) + ': ' + txt(s) + '. Round to hundreds. Build it.'",
+    "v2/app/g3-math/est2.js line 111 (oops fix): it.say = 'Fix it. Round to hundreds. Build it.'",
+    "v2/app/g3-math/est2.js line 31 (I.one): say: 'Slip: ' + txt(s) + '. Round ' + v + ' to the nearest ' + s.unit + '.'",
+    "v2/app/g3-math/est2.js I.one box [19,72,77,99]: move the line off the tzedakah box (e.g. top band) so the picture's subject is not covered.",
+    "v2/app/g3-math/est2.js (F6): short try of about 6, drop big/big2/oops/mixed (The Builders' Yard R3/R4 follows)."
+   ]
+  },
+  "g3-math/word3": {
+   "scores": {
+    "skill stated": 5,
+    "builds on": 4,
+    "proven order": 3,
+    "every tap thinks": 4,
+    "words a weak reader gets": 4,
+    "How to do it": 4,
+    "right answers": 5,
+    "pictures": 3,
+    "frum/warm/kosher": 5,
+    "feel": 3,
+    "pair": 4,
+    "words": 4
+   },
+   "lowest score": 3,
+   "wrongAnswers": 0,
+   "why": "Two-step plan on a board in the scene works: he picks each sign and solves each step; all seven story makers give whole, positive answers (shelves/stickers built as k*q - b; pages and cups use rev). stepq's wrong choices are never also right. Problems: the four sign buttons on the board are cut off at the bottom of the picture at 1366 (word3-1366-041: + - x / clipped by the frame); the juice-stand picture and the juice boxes that grow match only the juice stories, not chairs, seforim, stickers, pages or cups (old note, still open). 1b shape (F6, a game follows): the lesson still has a 12-item ladder (dec3: 18), a big moment, a 'What went wrong?' screen and a mixed review, and its teach screens are text bullets, not a Watch-me demo on the picture; CLAUDE.md says a short try of about 6 and no big moment or mixed review when a game follows.",
+   "mustFix": [
+    "v2/app/g3-math/word3.js two(): it.box = [16, 64, 88, 99] puts the sign buttons below the frame; raise the board (e.g. [10, 48, 90, 97]) or let pv.js toBoard keep #tops inside the picture, and re-look at 1366 and 390.",
+    "v2/app/g3-math/word3.js: either make the stories siyum-stand stories (juice, cups, cookies at the stand) or grow the thing each story is about; now seforim and chairs grow juice boxes.",
+    "v2/app/g3-math/word3.js (F6): short try of about 6, drop big/big2/oops/mixed (The Builders' Yard follows)."
+   ]
+  },
+  "g3-math/frac3e": {
+   "scores": {
+    "skill stated": 5,
+    "builds on": 4,
+    "proven order": 3,
+    "every tap thinks": 3,
+    "words a weak reader gets": 2,
+    "How to do it": 4,
+    "right answers": 5,
+    "pictures": 3,
+    "frum/warm/kosher": 5,
+    "feel": 3,
+    "pair": 4,
+    "words": 2
+   },
+   "lowest score": 2,
+   "wrongAnswers": 0,
+   "why": "Old mustFix done: big2 now asks 'How many equal parts in all?' first and the plate line is on the then-pick. All answers right (fair: an unfair strip always has a bigger piece; name's three options never coincide). But cutting is only tapping 'More' until the count shows d (the parts are always equal by themselves, so 'cut it fair' is not thought about), the board covers Zeidy's honey cake (the thing being cut) and the plain bar is not a cake; the cake slices that grow are brown squares drawn in code. Done line 'Equal parts on the bottom. Ours on top!' is not plain ('Ours' means nothing to a weak reader). 1b shape (F6, a game follows): the lesson still has a 12-item ladder (dec3: 18), a big moment, a 'What went wrong?' screen and a mixed review, and its teach screens are text bullets, not a Watch-me demo on the picture; CLAUDE.md says a short try of about 6 and no big moment or mixed review when a game follows.",
+   "mustFix": [
+    "v2/app/g3-math/frac3e.js line 111: 'The bottom counts all the parts. The top counts the parts we mean.'",
+    "v2/app/g3-math/frac3e.js I.cut: let him make the cut matter, e.g. show a wrong cut (unequal) beside and ask him to fix, or have him tap the cut marks on the strip so equal spacing is his choice; now More x (d-1) taps is busy work.",
+    "v2/app/g3-math/frac3e.js scene board: move the fraction board off the cake in core-math-frac0402-today.webp (or shade slices of the drawn cake) so the picture is the math.",
+    "v2/app/g3-math/frac3e.js (F6): short try of about 6, drop big/big2/oops/mixed (The Bakery follows)."
+   ]
+  },
+  "g3-math/frac3a": {
+   "scores": {
+    "skill stated": 5,
+    "builds on": 5,
+    "proven order": 3,
+    "every tap thinks": 4,
+    "words a weak reader gets": 3,
+    "How to do it": 4,
+    "right answers": 5,
+    "pictures": 4,
+    "frum/warm/kosher": 5,
+    "feel": 4,
+    "pair": 4,
+    "words": 3
+   },
+   "lowest score": 3,
+   "wrongAnswers": 0,
+   "why": "Builds-on now names frac3e: fixed. Home/Yeshiva labels: in the check screen the line sits cleanly on the board: fixed. The bus road with stops at equal spaces matches the number line well; place and shade both need counting jumps; all answers right (marks 1..d-1 only, jumps' choices distinct). The shade line still asks two things: 'What fraction is the dot? Shade every jump from 0 to it.' He never answers the first question; it should only say what to do. The board hides the two boys at the stop. 1b shape (F6, a game follows): the lesson still has a 12-item ladder (dec3: 18), a big moment, a 'What went wrong?' screen and a mixed review, and its teach screens are text bullets, not a Watch-me demo on the picture; CLAUDE.md says a short try of about 6 and no big moment or mixed review when a game follows.",
+   "mustFix": [
+    "v2/app/g3-math/frac3a.js line 17 (I.shade): say: 'Shade every jump from 0 to the dot.'; and in big (line 80) for shade: st[0] + ' gets off at the dot. Shade the jumps to it.'",
+    "v2/app/g3-math/frac3a.js (F6): short try of about 6, drop big/big2/oops/mixed (The Bakery follows)."
+   ]
+  },
+  "g3-math/frac3b": {
+   "scores": {
+    "skill stated": 5,
+    "builds on": 4,
+    "proven order": 3,
+    "every tap thinks": 3,
+    "words a weak reader gets": 4,
+    "How to do it": 4,
+    "right answers": 5,
+    "pictures": 3,
+    "frum/warm/kosher": 5,
+    "feel": 3,
+    "pair": 4,
+    "words": 4
+   },
+   "lowest score": 3,
+   "wrongAnswers": 0,
+   "why": "Level 1 is now 'one piece': fixed. Practice now mixes cover (7), name pad (3) and same (2): better than 10 of 12 shade screens, but still mostly the same shade-the-tray screen and no 'fix a wrong share' or 'which tray is cut wrong' twist. All answers right (same: n stays 1..d, more/less computed by cross-multiplying). Hook is a words-only pair with a small picture; the pizza slices that grow are drawn in code. 1b shape (F6, a game follows): the lesson still has a 12-item ladder (dec3: 18), a big moment, a 'What went wrong?' screen and a mixed review, and its teach screens are text bullets, not a Watch-me demo on the picture; CLAUDE.md says a short try of about 6 and no big moment or mixed review when a game follows.",
+   "mustFix": [
+    "v2/app/g3-math/frac3b.js LEVELS: replace one cover in Level 2 and one in Level 3 with a fix-it item (his tray comes pre-shaded wrong by one piece, 'Make it the same as 2/3', he un-shades/shades) so the practice changes as it goes.",
+    "v2/app/g3-math/frac3b.js (F6): short try of about 6, drop big/oops/mixed (The Bakery follows)."
+   ]
+  },
+  "g3-math/frac3c": {
+   "scores": {
+    "skill stated": 5,
+    "builds on": 4,
+    "proven order": 3,
+    "every tap thinks": 4,
+    "words a weak reader gets": 3,
+    "How to do it": 4,
+    "right answers": 4,
+    "pictures": 3,
+    "frum/warm/kosher": 5,
+    "feel": 3,
+    "pair": 4,
+    "words": 3
+   },
+   "lowest score": 3,
+   "wrongAnswers": 0,
+   "why": "Old mustFix done: I.line() now lands off a whole about 1 in 3 auto draws (5/3, 7/4), so he must count jumps. No wrong answers, but two visible bugs in the big moment: Order 4 is tray(8, 1) and NM has no 8, so its why reads '8 undefined fill 1 tray', and its pay reads '8/8 = 1 challahs!'. Big says 'Order 1: 8/4 challah.' with no ask. The fraction board covers the challah the boy is uncovering. 1b shape (F6, a game follows): the lesson still has a 12-item ladder (dec3: 18), a big moment, a 'What went wrong?' screen and a mixed review, and its teach screens are text bullets, not a Watch-me demo on the picture; CLAUDE.md says a short try of about 6 and no big moment or mixed review when a game follows.",
+   "mustFix": [
+    "v2/app/g3-math/frac3c.js line 9: NM = { 2: 'halves', 3: 'thirds', 4: 'fourths', 6: 'sixths', 8: 'eighths' } (and use NM[b] || 'pieces' in tray why).",
+    "v2/app/g3-math/frac3c.js line 83: it.say = o[0] + ': ' + it.n + '/' + o[1] + ' challah. Shade it.'; it.pay = it.n + '/' + o[1] + ' = ' + o[2] + (o[2] === 1 ? ' challah!' : ' challahs!')",
+    "v2/app/g3-math/frac3c.js (F6): short try of about 6, drop big/big2/oops/mixed (The Bakery follows)."
+   ]
+  },
+  "g3-math/frac3d": {
+   "scores": {
+    "skill stated": 5,
+    "builds on": 4,
+    "proven order": 3,
+    "every tap thinks": 3,
+    "words a weak reader gets": 1,
+    "How to do it": 4,
+    "right answers": 5,
+    "pictures": 2,
+    "frum/warm/kosher": 5,
+    "feel": 3,
+    "pair": 4,
+    "words": 1
+   },
+   "lowest score": 1,
+   "wrongAnswers": 0,
+   "why": "Old mustFixes done: why is capitalised ('Thirds are bigger'), big says 'Who has more? Tap the sign.'. Every sign is right (cross-multiplied). But Level 3 'no pans' and the bare check items (I.top({bare:true}) x2 in the check) show an empty board laid over the kugel pans in the picture with the line 'Which pan has more kugel?' and no pans (frac3d-1366-045): a weak reader does not know what to tap. Level 1 is named 'same size pieces' but serves 1/3 vs 1/6 (same top). 1b shape (F6, a game follows): the lesson still has a 12-item ladder (dec3: 18), a big moment, a 'What went wrong?' screen and a mixed review, and its teach screens are text bullets, not a Watch-me demo on the picture; CLAUDE.md says a short try of about 6 and no big moment or mixed review when a game follows.",
+   "mustFix": [
+    "v2/app/g3-math/frac3d.js mk(): when o.bare, set it.say = a1/b1 + ' or ' + a2/b2 + '? Tap <, = or >.' and do not put an empty board on the scene (skip the board / act for bare items in pv.js fcmp or give bare items no box).",
+    "v2/app/g3-math/frac3d.js Level 1 name: 'Level 1: same size pieces' -> move mk(1,3,1,6) to Level 2 or rename the level 'Level 1: pieces and parts'.",
+    "v2/app/g3-math/frac3d.js (F6): short try of about 6, drop big/big2/oops/mixed (The Bakery follows)."
+   ]
+  },
+  "g3-math/rem3": {
+   "scores": {
+    "skill stated": 5,
+    "builds on": 3,
+    "proven order": 3,
+    "every tap thinks": 2,
+    "words a weak reader gets": 4,
+    "How to do it": 4,
+    "right answers": 5,
+    "pictures": 3,
+    "frum/warm/kosher": 5,
+    "feel": 3,
+    "pair": 4,
+    "words": 4
+   },
+   "lowest score": 2,
+   "wrongAnswers": 0,
+   "why": "Old mustFixes done: 8 names (no 'undefined'), every kiddush order has a remainder (26/4, 19/3, 31/5, 40/6, 29/6). All answers right (which: q-1 R r+k is the 'left over too big' trap, correctly wrong). But dealing is one tap per cookie: up to 41 taps an item, 145 taps in the big moment alone (40 cookies on 6 plates in rem3-1366-069), with the scene gone on those screens. After the first round this is a tapping game, not thinking. Builds-on 'Dividing with a times fact' names no lesson. 1b shape (F6, a game follows): the lesson still has a 12-item ladder (dec3: 18), a big moment, a 'What went wrong?' screen and a mixed review, and its teach screens are text bullets, not a Watch-me demo on the picture; CLAUDE.md says a short try of about 6 and no big moment or mixed review when a game follows.",
+   "mustFix": [
+    "v2/app/stage/pv.js deal kind (or rem3.js with a flag): one tap on the pile deals one to every plate (a round), so he decides 'can every plate get one more?' each tap; Check when fewer than k are left.",
+    "v2/app/g3-math/rem3.js builds: name the lesson, e.g. 'div2: divide with a times fact'.",
+    "v2/app/g3-math/rem3.js (F6): short try of about 6, drop big/oops/mixed (The Builders' Yard follows)."
+   ]
+  },
+  "g3-math/col3": {
+   "scores": {
+    "skill stated": 5,
+    "builds on": 5,
+    "proven order": 3,
+    "every tap thinks": 4,
+    "words a weak reader gets": 3,
+    "How to do it": 4,
+    "right answers": 5,
+    "pictures": 2,
+    "frum/warm/kosher": 5,
+    "feel": 3,
+    "pair": 4,
+    "words": 3
+   },
+   "lowest score": 2,
+   "wrongAnswers": 0,
+   "why": "First review of this lesson. All generators right (subPair never goes negative even when a is 10xx; est choices e, e+-1000/2000 stay positive; the four story kinds give the right sign). Column work is real thinking. But it is a worksheet with a picture beside it: the 'Friday order' slip on the wall just repeats the numbers and the rolls on the shelf grow on their own; the ironclad rule says this does not meet the bar. Oops line 'Dovid wrote 3,425 - 1,262 = 2,243.' asks nothing. 'Check it by adding.' puts a 4-digit sum in his head with a small grey line (col3-1366-040). 1b shape (F6, a game follows): the lesson still has a 12-item ladder (dec3: 18), a big moment, a 'What went wrong?' screen and a mixed review, and its teach screens are text bullets, not a Watch-me demo on the picture; CLAUDE.md says a short try of about 6 and no big moment or mixed review when a game follows.",
+   "mustFix": [
+    "v2/app/g3-math/col3.js line 103: say: 'Dovid got 2,243. What did he do wrong?'",
+    "v2/app/g3-math/col3.js I.back: make it a kind 'col' addition (op '+', a: d, b: p[1]) so he checks in columns, not in his head.",
+    "v2/app/g3-math/col3.js scene: make the bakery act the math (e.g. trays of 1,000 / 100 / 10 rolls he packs as he carries), or write look.why saying why the column sheet beside the picture teaches better.",
+    "v2/app/g3-math/col3.js (F6): short try of about 6, drop big/oops/mixed (The Builders' Yard follows)."
+   ]
+  },
+  "g3-math/mul3": {
+   "scores": {
+    "skill stated": 5,
+    "builds on": 5,
+    "proven order": 3,
+    "every tap thinks": 4,
+    "words a weak reader gets": 4,
+    "How to do it": 4,
+    "right answers": 5,
+    "pictures": 2,
+    "frum/warm/kosher": 5,
+    "feel": 3,
+    "pair": 4,
+    "words": 4
+   },
+   "lowest score": 2,
+   "wrongAnswers": 0,
+   "why": "First review. Column multiplication and the carry pick are right for every draw (colC really carries twice; carry skips t<10 and look-alike digits). Same worksheet-beside-a-picture issue as col3: the card on the library carpet repeats the numbers, chumashim stack on their own. Practice items are not marked act. 1b shape (F6, a game follows): the lesson still has a 12-item ladder (dec3: 18), a big moment, a 'What went wrong?' screen and a mixed review, and its teach screens are text bullets, not a Watch-me demo on the picture; CLAUDE.md says a short try of about 6 and no big moment or mixed review when a game follows.",
+   "mustFix": [
+    "v2/app/g3-math/mul3.js scene: let the chumashim be the math (shelves x chumashim per shelf, he fills shelves by tens and ones as he carries), or add look.why explaining why the column sheet beside the picture is the better teacher here.",
+    "v2/app/g3-math/mul3.js (F6): short try of about 6, drop big/oops/mixed (The Builders' Yard follows)."
+   ]
+  },
+  "g3-math/pv10k": {
+   "scores": {
+    "skill stated": 5,
+    "builds on": 5,
+    "proven order": 3,
+    "every tap thinks": 3,
+    "words a weak reader gets": 3,
+    "How to do it": 4,
+    "right answers": 5,
+    "pictures": 3,
+    "frum/warm/kosher": 5,
+    "feel": 3,
+    "pair": 4,
+    "words": 3
+   },
+   "lowest score": 3,
+   "wrongAnswers": 0,
+   "why": "First review. All answers right (worth/value never land on a 0 digit; value's wrong places are distinct). Discs are real work, but the trade item is told the move ('Trade 10 hundreds for 1 thousand.') and has a button that does it, so he taps two buttons; the slip reads '15 hundreds, 1 tens' when t = 1 (pv10k-1366-043); 'What is the 4 worth?' shows 7748 without the comma the rest of the lesson uses; value is plain multiple choice in practice. 1b shape (F6, a game follows): the lesson still has a 12-item ladder (dec3: 18), a big moment, a 'What went wrong?' screen and a mixed review, and its teach screens are text bullets, not a Watch-me demo on the picture; CLAUDE.md says a short try of about 6 and no big moment or mixed review when a game follows.",
+   "mustFix": [
+    "v2/app/g3-math/pv10k.js line 27 tradeD: tslip(h + ' hundreds, ' + t + (t === 1 ? ' ten' : ' tens')); say: 'Make this number with discs.' (let him find that 10 hundreds must trade).",
+    "v2/app/g3-math/pv10k.js I.value show: use F(n) digits with the comma (split F(n), color the digit at its place).",
+    "v2/app/g3-math/pv10k.js (F6): short try of about 6, drop big/oops/mixed (The Builders' Yard follows)."
+   ]
+  },
+  "g3-math/geo3": {
+   "scores": {
+    "skill stated": 5,
+    "builds on": 5,
+    "proven order": 4,
+    "every tap thinks": 3,
+    "words a weak reader gets": 2,
+    "How to do it": 4,
+    "right answers": 5,
+    "pictures": 3,
+    "frum/warm/kosher": 5,
+    "feel": 3,
+    "pair": "n/a",
+    "words": 2
+   },
+   "lowest score": 2,
+   "wrongAnswers": 0,
+   "why": "First review. No game follows (not in half.js), so the full shape is right here. Shapes are correct (checked every right angle in SH: rtrap 0 and 3, house 2 and 3, otri obtuse, rhombus sides equal). But tapRA and tapEq always show the same four shapes (square, 4x2 rectangle, rhombus, trapezoid) in Level 2, Level 3 and the check, so the answer is the same two cards every time and can be found by looks. 'Is it a square corner? Compare.' (lines 59, 120) asks yes/no but the choices are three angle names, and there is no square to compare with. The sukkah scene sits beside the work; the paper chain grows on its own.",
+   "mustFix": [
+    "v2/app/g3-math/geo3.js lines 59 and 120: say: 'Which kind of angle is it?'",
+    "v2/app/g3-math/geo3.js lines 66-67 tapRA/tapEq: draw from a bigger set each time (turned square, 5x2 and 3x1 rectangles, two rhombi, a kite, a trapezoid, a right trapezoid) so the right cards change.",
+    "v2/app/g3-math/geo3.js scene: put the shape on the sukkah wall board (like est1's line) so he checks corners on the sukkah with the carpenter square, or write look.why."
+   ]
+  },
+  "g3-math/dec3": {
+   "scores": {
+    "skill stated": 5,
+    "builds on": 5,
+    "proven order": 3,
+    "every tap thinks": 4,
+    "words a weak reader gets": 2,
+    "How to do it": 4,
+    "right answers": 5,
+    "pictures": 3,
+    "frum/warm/kosher": 5,
+    "feel": 4,
+    "pair": 4,
+    "words": 2
+   },
+   "lowest score": 2,
+   "wrongAnswers": 0,
+   "why": "First review. Strong model: he shades hundredths on the square (row tab = a tenth), shades tenth trays and pays with coins; read's wrong choices (4.7, 0.74) are both really wrong; every answer is right. But 'Write it as a decimal.' (lines 38, 41) uses 'decimal', a word the teach screens never teach (they say 'point'), and 'Write it with a dollar point.' (line 48) invents a name. The board prices are a fixed list, not the prices he writes. Practice is 18 items though The Harbour Pilot follows. 1b shape (F6, a game follows): the lesson still has a 12-item ladder (dec3: 18), a big moment, a 'What went wrong?' screen and a mixed review, and its teach screens are text bullets, not a Watch-me demo on the picture; CLAUDE.md says a short try of about 6 and no big moment or mixed review when a game follows.",
+   "mustFix": [
+    "v2/app/g3-math/dec3.js lines 38 and 41: say: 'Write it with a point.'",
+    "v2/app/g3-math/dec3.js line 48: say: 'Write the price with a point.'",
+    "v2/app/g3-math/dec3.js scene.draw: write on the board the prices he actually wrote (from PV.log.product / the answered items), not the fixed list.",
+    "v2/app/g3-math/dec3.js (F6): short try of about 6 (now 18), drop big/oops/mixed (The Harbour Pilot follows)."
+   ]
+  }
+ }
+}

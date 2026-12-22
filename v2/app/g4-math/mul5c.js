@@ -81,7 +81,7 @@
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Row 1: 48 × 1. Row 2: 48 × 30.', true]; PV.ask(sc, m2(48, 31), 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
   /* five rows of the orchard: [row, trees in a row, apples on a tree] */
-  var ORD = [['Row A', 23, 14], ['Row B', 32, 15], ['Row C', 18, 26], ['Row D', 45, 22], ['Row E', 37, 41]], oi = 0;
+  var ORD = [['Row A', 24, 13], ['Row B', 32, 15], ['Row C', 18, 26], ['Row D', 45, 22], ['Row E', 37, 41]], oi = 0;
   S.push({ id: 'big', sec: 'build', label: 'The orchard', run: function bigRun(sc) {
     var o = ORD[oi]; window.__big = { ask: true }; STAGE.item();
     var it = m2(o[1], o[2]); it.say = o[0] + ' has ' + o[1] + ' trees. Each tree has ' + o[2] + ' apples.'; it.pay = F(o[1] * o[2]) + ' apples!';

@@ -1,5 +1,6 @@
 # Prompt for every builder working on 2.0 (paste it whole)
 
+- **FIRST (Meir, 2026-12-22): read the "⭐ START HERE: MEIR'S DIRECTIVE, DEC 28 CORE SPRINT" block at the top of `docs/v2-all/STATUS.md`.** Core by Monday Dec 28 is math, word study and spelling, grammar, reading and an app that is easy to use. Its open seats (CHIZUK, GFX-KIT, Z-READ, PAD-KEYS, NARRATION, the game upgrades) are the first jobs to claim. Keep building, and never clear unfinished work.
 - **THE ONE BOARD: `docs/v2-all/STATUS.md` on `claude/v2-all`.** Claim, check in and hand off there (its top block: the fields every line needs, the two-hour rule, the POOL in section P). Do not claim in `program/LANES.md`.
 
 - **Teach, practice, deepen (HoS 2026-12-20):** the lesson teaches and checks (the game opens only when he passes), the game practices and climbs, the skill comes back at 2 and 4 weeks; a short try of about 6 replaces the 18-question practice when a game level follows. Plan and fix list: `docs/TEACH-PRACTICE-DEEPEN.md`.
