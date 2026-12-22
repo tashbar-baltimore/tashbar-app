@@ -19,9 +19,9 @@ var CH = [
   'Dov comes in. He has a big bag.',
   'Dov has no pals in this class. He is sad.',
   'Avi sees him. Avi puts his hand on the seat next to him.',
-  'Sit with me, Dov! says Avi.',
-  'Why did you save that seat? asks Moshe.',
-  'Dov has no pals in this class, says Avi. I want him to be glad.',
+  '“Sit with me, Dov!” says Avi.',
+  '“Why did you save that seat?” asks Moshe.',
+  '“Dov has no pals in this class,” says Avi. “I want him to be glad.”',
   'Dov sits. He smiles. Now he has a pal.'
 ];
 var PIC = '/pics/read-lit-new-boy-seat.webp', ALT = 'A classroom: Avi saves the empty seat beside him for Dov, who stands in the doorway with a backpack';
@@ -45,7 +45,7 @@ GRU({
     { label: 'the reason', title: 'Why? Find the reason.', text: 'Dov is sad, so Avi helps him.',
       steps: [['What does Avi do? <b>Avi helps him</b>.', [5, 6, 7], 'hB'], ['Why? <b>Dov is sad</b>. That is the reason.', [0, 1, 2], 'hA'], ['The reason ends at <b>so</b>.', [4], 'hD']],
       end: 'Why? Find the reason. It is in the words.' },
-    { label: 'what he says', title: 'Why? He tells us.', text: 'I want him to be glad, says Avi.',
+    { label: 'what he says', title: 'Why? He tells us.', text: '“I want him to be glad,” says Avi.',
       steps: [['Avi tells us why.', [7, 8], 'hB'], ['<b>I want him to be glad</b>. That is the reason.', [0, 1, 2, 3, 4, 5], 'hA']],
       end: 'What a man says can tell why he did it.' }
   ],
@@ -70,9 +70,9 @@ GRU({
   ],
   L3: [
     T(CH[5], ['I', 'want', 'him', 'to', 'be', 'glad'], 'Why does Avi save the seat? Tap what he wants.', 'Avi says: <b>I want him to be glad</b>.'),
-    T('I can not lift the box, says Zaidy. So Dov helps.', ['I', 'can', 'not', 'lift', 'the', 'box'], 'Why does Dov help? Tap what Zaidy says.', 'Zaidy says: <b>I can not lift the box</b>.'),
-    T('Shmuli gets a plate. I am glad to help, he says.', ['I', 'am', 'glad', 'to', 'help'], 'Why does Shmuli get a plate? Tap what he says.', 'He says: <b>I am glad to help</b>.'),
-    T('Eli gets a hat for Dov. You are wet, he says.', ['You', 'are', 'wet'], 'Why does Eli get a hat? Tap what he says.', 'Eli says: <b>you are wet</b>.')
+    T('“I can not lift the box,” says Zaidy. So Dov helps.', ['I', 'can', 'not', 'lift', 'the', 'box'], 'Why does Dov help? Tap what Zaidy says.', 'Zaidy says: <b>I can not lift the box</b>.'),
+    T('Shmuli gets a plate. “I am glad to help,” he says.', ['I', 'am', 'glad', 'to', 'help'], 'Why does Shmuli get a plate? Tap what he says.', 'He says: <b>I am glad to help</b>.'),
+    T('Eli gets a hat for Dov. “You are wet,” he says.', ['You', 'are', 'wet'], 'Why does Eli get a hat? Tap what he says.', 'Eli says: <b>you are wet</b>.')
   ],
   check: [
     tapIn('Who saves a seat? Tap him.', 1, '<b>Avi</b> saves the seat.'),
@@ -81,7 +81,7 @@ GRU({
     T('The cat is wet, so Avi gets a rag.', ['The', 'cat', 'is', 'wet'], WHY, 'Why a rag? <b>The cat is wet</b>.'),
     T('It is hot, so Dov sits in the shade.', ['It', 'is', 'hot'], WHY, 'Why the shade? <b>It is hot</b>.'),
     T(CH[5], ['I', 'want', 'him', 'to', 'be', 'glad'], 'Why does Avi save the seat? Tap what he wants.', '<b>I want him to be glad.</b>'),
-    T('Abba has a big pot. I can not lift it, he says.', ['I', 'can', 'not', 'lift', 'it'], 'Why does Abba need help? Tap what he says.', 'Abba says: <b>I can not lift it</b>.'),
+    T('Abba has a big pot. “I can not lift it,” he says.', ['I', 'can', 'not', 'lift', 'it'], 'Why does Abba need help? Tap what he says.', 'Abba says: <b>I can not lift it</b>.'),
     T(CH[1], ['He', 'is', 'sad'], 'How is Dov at the start? Tap it.', '<b>He is sad.</b>'),
     P('Why is Dov sad?', CH[1], ['He has no pals in this class.', 'He has a big bag on his back.', 'It is late.'], 0, 'It says: Dov <b>has no pals in this class</b>.'),
     P('How is Dov at the end?', CH[6], ['He has a pal.', 'He is sad and wet.', 'He runs to shul.'], 0, 'It says: <b>now he has a pal</b>.'),

@@ -13099,13 +13099,11 @@
    "a picture on every screen"
   ],
   "ok": false,
-  "src": "fa37d55a4a"
+  "src": "d2757fc339"
  },
  "reading/r1-4": {
   "exceptions": [],
-  "fails": [
-   "NEVER BEND no guessing: 3+ choices (rule 12): 5 with 2 choices: C.we[0]: tap every from 3 cards with 1 right: \"Tap the part that is first.\""
-  ],
+  "fails": [],
   "meets": [
    "a hook",
    "review of an earlier lesson",
@@ -13116,11 +13114,12 @@
    "something that grows",
    "pictures only from the art library",
    "a picture on every screen",
+   "no guessing: 3+ choices (rule 12)",
    "every choice is right somewhere (MISTAKES 47)",
    "independent review, no score below 3"
   ],
-  "ok": false,
-  "src": "440bce05d6"
+  "ok": true,
+  "src": "9a40780419"
  },
  "reading/r1-5": {
   "exceptions": [],
@@ -13181,7 +13180,7 @@
    "every choice is right somewhere (MISTAKES 47)"
   ],
   "ok": false,
-  "src": "24bae5554e"
+  "src": "1e95f765c6"
  },
  "reading/r2-3": {
   "exceptions": [],
@@ -13202,7 +13201,7 @@
    "every choice is right somewhere (MISTAKES 47)"
   ],
   "ok": false,
-  "src": "759bb1466a"
+  "src": "56f8b79878"
  },
  "reading/r2-5": {
   "exceptions": [],
@@ -13223,7 +13222,7 @@
    "every choice is right somewhere (MISTAKES 47)"
   ],
   "ok": false,
-  "src": "c65cb155c0"
+  "src": "3a33ad79fb"
  },
  "reading/r3-1": {
   "exceptions": [],
