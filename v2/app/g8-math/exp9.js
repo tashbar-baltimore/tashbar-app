@@ -59,7 +59,7 @@
         why: 'The point moved ' + Math.abs(it.k) + ' places ' + (it.k > 0 ? 'left' : 'right') + ': <b>' + sg(it.k) + '</b>.' }; return it; },   /* REV-M8: he writes the power himself; the point alone is not the answer */
     pointSci0: function (small) { var dg = DG(), k = small ? -R(2, 5) : R(3, 8), d = dg.split(''), D, p0, at;
       if (k > 0) { D = d.concat(zeros(k + 1 - d.length)); p0 = D.length; at = 1; } else { D = zeros(-k).concat(d); p0 = 1; at = -k + 1; }
-      return pointAct({ dg: D, p0: p0, at: at, say: 'Make a number from 1 up to 10.', show: Bs(OUT(dg, k) + ' = ' + C(dg) + ' × 10' + SQ), short: 'point sci ' + OUT(dg, k), n: C(dg) + ' × 10' + SUP(k), k: k, out: OUT(dg, k), c: C(dg), pay: '× 10' + SUP(k) + '!',
+      return pointAct({ dg: D, p0: p0, at: at, say: 'Make a number from 1 up to 10.', show: Bs(OUT(dg, k) + ' = ' + C(dg) + ' × 10' + SQ), short: 'point sci ' + OUT(dg, k), n: C(dg) + ' × 10' + SUP(k), k: k, out: OUT(dg, k), c: C(dg), pay: 'The point is in place!',
         why: 'The point goes after the first digit: ' + C(dg) + '. It moved ' + Math.abs(k) + ' places ' + (k > 0 ? 'left' : 'right') + ', so the power is <b>' + sg(k) + '</b>: ' + C(dg) + ' × 10' + SUP(k) + '.' }); },
     /* written out by moving the point (c: 1 for 10 below zero) */
     pointStd: function (c0, k0) { var c = c0 || R(2, 9), k = k0 || PV.pick([2, 3, 4, -1, -2]), D, p0, at, out = OUT(String(c), k).replace(/,/g, '');
@@ -109,9 +109,9 @@
         why: a + ' ÷ ' + b + ' = ' + q + '. ' + P(10, p) + ' ÷ ' + P(10, s) + ' = ' + P(10, p - s) + '. ' + q + ' × ' + Math.pow(10, p - s) + ' = <b>' + q * Math.pow(10, p - s) + '</b>.' }; }
   };
   var LEVELS = [   /* 12 of 18 move the point in the sky (S1) */
-    { name: 'Level 1: the power rules', n: 6, gen: function (k) { return [I.val, function () { return I.rule(0); }, I.pointLow, function () { return I.rule(1); }, I.same, I.pointLow][k](); } },
-    { name: 'Level 2: scientific notation', n: 6, gen: function (k) { return [I.pointSci, I.pointStd, function () { return I.pointSci(1); }, I.pointStd, I.pointLow, I.pointSci][k](); } },
-    { name: 'Level 3: work with big and small', n: 6, gen: function (k) { return [I.mul, function () { return I.pointSci(1); }, I.times, I.pointStd, function () { return I.rule(2); }, I.pointSci][k](); } }
+    { name: 'Level 1: the power rules', n: 2, gen: function (k) { return [I.val, function () { return I.rule(0); }, I.pointLow, function () { return I.rule(1); }, I.same, I.pointLow][k](); } },
+    { name: 'Level 2: scientific notation', n: 2, gen: function (k) { return [I.pointSci, I.pointStd, function () { return I.pointSci(1); }, I.pointStd, I.pointLow, I.pointSci][k](); } },
+    { name: 'Level 3: work with big and small', n: 2, gen: function (k) { return [I.mul, function () { return I.pointSci(1); }, I.times, I.pointStd, function () { return I.rule(2); }, I.pointSci][k](); } }
   ];
   var checkSet = function () { return [I.rule(0), I.pointSci(), I.pointStd(), function () { return I.pointSci(1); }(), I.pointLow(), I.pointStd()]; };   /* 5 of 6 in the sky; mul and times stay in Level 3 */
   var S = [], box = { stars: 1 };
@@ -159,42 +159,10 @@
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Count the places the point moves.', true]; PV.ask(sc, I.sci(), 'learn', PV.go); } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Times the first parts. Add the powers.', true]; PV.ask(sc, I.mul(), 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
-  /* five numbers from the sky: [name, story, right way, two slips, answer] */
-  var BIG = [
-    ['The stars', '10⁴ × 10³ = 10ⁿ. n?', '4 + 3', ['4 × 3', '4 − 3'], 7],
-    ['The galaxy', '(10²)⁴ = 10ⁿ. n?', '2 × 4', ['2 + 4', '4 − 2'], 8],
-    ['The moon', 'The moon is 3.84 × 10⁵ km away. How many thousand km is that?', '3.84 × 100', ['3.84 × 1000', '3.84 × 10'], 384],
-    ['The sun', 'The sun is 1.5 × 10⁸ km away. The moon is about 4 × 10⁵ km. How many times as far?', '1.5 ÷ 4 × 1000', ['4 ÷ 1.5 × 1000', '1.5 ÷ 4 × 100'], 375],
-    ['A grain of sand', 'A grain is 2 × 10⁻³ m wide. How many in a row make 1 m?', '1 ÷ 0.002', ['1 ÷ 0.02', '2 × 1000 ÷ 10'], 500]
-  ], bi = 0, bst = 0;
-  S.push({ id: 'big', sec: 'build', label: 'Numbers from the sky', run: function bigRun(sc) {
-    var o = BIG[bi], hd = G4.bigHead(PIC.scene, PIC.alt, 'Five numbers from the sky.'); window.__big = { ask: true }; STAGE.item();
-    var story = tell(o[0] + ': ' + o[1]);
-    if (!bst) { PV.ask(sc, G4.shuf({ kind: 'pick', say: 'Step ' + (bi + 1) + ': which one finds it?', show: story, opts: [o[2]].concat(o[3]), right: 0, n: o[2], short: 'sky ' + (bi + 1),
-      why: 'The right way: <b>' + o[2] + '</b>.' }),
-      'learn', function (ok) { if (ok) bst = 1; bigRun(sc); }, hd); return; }
-    PV.ask(sc, { kind: 'pad', n: o[4], max: 3, say: 'Step ' + (bi + 1) + ': work it out.', show: story + Bl(o[2] + ' = ' + Q), short: o[2], pay: o[4] + '!', why: o[2] + ' = <b>' + o[4] + '</b>.' },
-      'learn', function (ok) { if (!ok) { bigRun(sc); return; } PV.log.product.push({ who: o[0], slip: o[2] + ' = ' + o[4] }); bi++; bst = 0; if (bi < BIG.length) bigRun(sc); else PV.go(); }, hd);
-  } });
-  S.push({ id: 'oops', sec: 'build', label: 'What went wrong?', run: function (sc) {
-    PV.ask(sc, G4.shuf({ kind: 'pick', say: 'What went wrong here?', show: G4.oopsShow(PIC.tzvi, 'Tzvi', '2³ × 2⁴ = 2¹² ?'),
-      opts: ['He multiplied the powers. Times adds them: 2⁷.', 'He should multiply the 2s too: 4¹².', 'It is right: 3 × 4 = 12.'], right: 0, n: 'multiplied the powers',
-      why: 'Three 2s and four 2s are seven 2s: 2⁷.', pay: 'Add the powers!' }), 'learn', function () {
-      PV.ask(sc, { kind: 'pad', n: 128, max: 3, say: 'Fix it. What is it?', show: Bs('2³ × 2⁴ = 2⁷ = ' + Q), short: 'fix', why: '8 × 16 = <b>128</b>.' }, 'learn', PV.go);
-    });
-  } });
-  S.push({ id: 'mixed', sec: 'mixed', label: 'Mixed review', run: function (sc) {
-    G4.mixed(sc, [
-      { kind: 'pad', n: 7, max: 2, neg: true, say: 'Solve. What is x?', show: Bs('5x − 4 = 2x + 17'), short: '5x − 4 = 2x + 17', why: '3x − 4 = 17. 3x = 21. x = <b>7</b>.' },
-      { kind: 'pad', n: -2, max: 2, neg: true, say: 'What is the slope?', show: Bs('(1, 8) and (4, 2)'), short: 'slope (1,8)(4,2)', why: '(2 − 8) ÷ (4 − 1) = −6 ÷ 3 = <b>−2</b>.' },
-      { kind: 'pad', n: 4, max: 2, neg: true, say: 'Set them equal. What is x?', show: Bs('y = 3x − 2') + Bs('y = x + 6'), short: 'set 3x − 2, x + 6', why: '3x − 2 = x + 6. 2x = 8. x = <b>4</b>.' },
-      { kind: 'pad', n: 75, max: 2, say: 'What percent is it?', show: Bs('18 out of 24'), short: '18 of 24', why: '18 ÷ 24 = 0.75 = <b>75</b>%.' },
-      I.mul()   /* today's skill in the mixed review (MISTAKES 7) */
-    ]);
-  } });
+  /* REV-M8 round 2 (TEACH-PRACTICE-DEEPEN 1b): the Sky Bridges follows, so no big moment, What went wrong or mixed review: the short try, then the check */
   G4.checkScreen(S, checkSet, box);
   G4.done(S, { say: 'Times <em>adds</em> powers. ÷ <em>takes away</em>.', pic: PIC.scene, alt: PIC.alt, title: 'Your numbers from the sky', home: 'Find a big number. Write it with a power of 10.' }, box);
   window.addEventListener('DOMContentLoaded', function () { PV.run({ scene: { pic: PIC.scene, alt: PIC.alt,
     /* every first-try right answer adds a planet in the black sky, under the number */
-    grows: { pieces: ['/pics/ws-w-planet.webp'], size: 4, n: 12, path: [[5, 88], [52, 88], -8] } }, shufPicks: true, id: 'g8-exp9', skill: 'I can use the power rules, and write big and small numbers with powers of 10.', builds: 'Level 6: powers in the right order', grower: { label: 'Stars', slots: 40 }, screens: S }); });
+    grows: { pieces: ['/pics/ws-w-planet.webp'], size: 4, n: 12, path: [[5, 88], [52, 88], -8] } }, game: { game: 'sky-bridges', skill: 'MATH.ALG.L09.02' }, shufPicks: true, id: 'g8-exp9', skill: 'I can use the power rules, and write big and small numbers with powers of 10.', builds: 'Level 6: powers in the right order', grower: { label: 'Stars', slots: 40 }, screens: S }); });
 })();
