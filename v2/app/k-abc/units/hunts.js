@@ -21,6 +21,8 @@ export const toks = w => w.match(/ck|qu|sh|ch|th|./g);
 export const say = w => (WORDS[w] ? WORDS[w].say : w);
 export const snd = ch => echo(() => audio.letter(ch));
 const cap = w => w[0].toUpperCase() + w.slice(1);
+/* the sign: the letter for the sound, beside the key picture, so he sees which letter he is finding (pictures and words only) */
+const sign = (sp, parent, x, y, z, k) => { if (sp.mode === 'let' || sp.target) return; const t = letterTile(sp.ch); t.scale.setScalar(k); t.position.set(x, y, z); parent.add(t); };
 const tapHit = (obj, r = 0.9) => { const h = new THREE.Mesh(new THREE.SphereGeometry(r, 10, 8), new THREE.MeshBasicMaterial({ visible: false })); obj.add(h); return h; };
 export function wordTiles(w, k = 0.44) { const g = new THREE.Group(), T = toks(w); let x = 0; const ws = T.map(c => (c.length > 1 ? 1.58 : 1.0) * k * 1.3), tot = ws.reduce((a, b) => a + b, 0);
   T.forEach((c, i) => { const t = letterTile(c); t.scale.setScalar(k); t.position.set(x + ws[i] / 2 - tot / 2, 0, 0); x += ws[i]; g.add(t); }); return g; }
@@ -28,8 +30,8 @@ export function wordTiles(w, k = 0.44) { const g = new THREE.Group(), T = toks(w
 /* one card on the scene: a picture, a word card or a letter tile */
 export function card(G, mode, name, at, opts = {}) {
   if (mode === 'pic') return G.item(name, at, opts);
-  if (mode === 'word') { const it = G.item('card', at, Object.assign({ hover: 0.04 }, opts)), L = toks(name).length, t = wordTiles(name, L <= 3 ? 0.44 : L === 4 ? 0.36 : 0.3); t.position.set(0, 0, 0.12); it.obj.add(t);
-    it.say = () => audio.say(name); it.onTap = () => { it.say(); it.poke(); }; return it; }
+  if (mode === 'word') { const it = G.item('card', at, Object.assign({ hover: 0.04 }, opts)), quiet = opts.quiet, L = toks(name).length, t = wordTiles(name, L <= 3 ? 0.44 : L === 4 ? 0.36 : 0.3); t.position.set(0, 0, 0.12); it.obj.add(t);
+    it.say = () => audio.say(name); it.onTap = () => { if (!quiet) it.say(); it.poke(); }; return it; }   /* quiet: a heart word he must read is not read out when tapped */
   const it = G.item('blank', at, opts), t = letterTile(name); t.scale.setScalar(0.9); it.obj.add(t); it.say = () => Promise.resolve(); it.onTap = () => it.poke(); return it;
 }
 /* what the voice says about a card: a picture or word by its name, a letter tile only as "that letter" (never its name) */
@@ -48,7 +50,7 @@ function dig(sp) { return {
   async play(G) {
     const S = G.S, n = () => G.narrow(), { y, no } = pickSet(sp, 3, 3), set = shuffle([...y.map(w => [w, true]), ...no.map(w => [w, false])]);
     const bk = basket(S, 0xD8A060, 0.85), bAt = () => n() ? V(1.4, 0, 2.6) : V(4.0, 0, 1.3); bk.position.copy(bAt());
-    const kp = prop(sp.key); kp.scale.setScalar(0.55); bk.add(kp); kp.position.set(0, 1.25, 0.6);   /* the basket shows the key picture: things that start like it go here */
+    const kp = prop(sp.key); kp.scale.setScalar(0.55); bk.add(kp); kp.position.set(0, 1.25, 0.6); sign(sp, bk, -0.95, 1.25, 0.6, 0.55);   /* the basket shows the key picture: things that start like it go here */
     const holeAt = i => n() ? V(-1.2 + (i % 3) * 1.2, 0, 0.4 + Math.floor(i / 3) * 1.4) : V(-2.9 + i * 1.15, 0, 0.6);
     const earth = toon(0x8A5A34, { rough: .95 }), dark = toon(0x4A2E1A, { rough: 1 });
     const mounds = set.map((s2, i) => { const g = new THREE.Group(), m = new THREE.Mesh(new THREE.SphereGeometry(0.48, 20, 12, 0, Math.PI * 2, 0, Math.PI / 2), earth); m.scale.set(1, 0.55, 0.8); m.castShadow = m.receiveShadow = true; g.add(m);
@@ -86,12 +88,12 @@ function arm(sp) { return {
     G.view({ wide: [0, 2.2, 11.4, 6.0, 0.2], narrow: [0, 2.4, 5.4, 8.4, 0.24] }); G.mendyAt = { wide: [-5.0, 0.5, 0.85], narrow: [-1.55, 4.6, 0.4] }; return W; },
   async play(G) {
     const S = G.S, n = () => G.narrow(), N = sp.target ? (sp.n || sp.yes.length) : Math.min(3, sp.yes.length), { y, no } = sp.target ? { y: sp.yes, no: shuffle(sp.no).slice(0, Math.max(0, 6 - sp.yes.length)) } : pickSet(sp, N, 3), set = shuffle([...y.map(w => [w, true]), ...no.map(w => [w, false])]);
-    const hub = prop(sp.key); S.scene.add(hub); const hAt = () => n() ? V(0, 0.9, 1.9) : V(0, 0.9, 0.6); hub.position.copy(hAt()); hub.scale.setScalar(n() ? 1.1 : 1.35);
+    const hub = prop(sp.key); S.scene.add(hub); const hAt = () => n() ? V(0, 0.9, 1.9) : V(0, 0.9, 0.6); hub.position.copy(hAt()); hub.scale.setScalar(n() ? 1.1 : 1.35); sign(sp, hub, 0.95, 0.2, 0.2, 0.45);
     S.tick(t => { hub.userData.inner.rotation.z = Math.sin(t * 1.4) * 0.06; hub.userData.inner.position.y = Math.sin(t * 2) * 0.06; });
     const wd = sp.mode === 'word', ring = (i, m) => { const a = Math.PI * (0.12 + 0.76 * i / (m - 1));
       if (wd) return n() ? V(-0.95 + (i % 2) * 1.9, 2.55 + Math.floor(i / 2) * 1.15, 0.2) : V(Math.cos(a) * -4.6, 1.1 + Math.sin(a) * 2.8, -0.4);   /* word cards are wide: a grid on a phone */
       return n() ? V(Math.cos(a) * -1.65, 2.5 + Math.sin(a) * 2.4, 0.2) : V(Math.cos(a) * -4.0, 1.1 + Math.sin(a) * 2.6, -0.4); };
-    const its = set.map(([w, yes], i) => card(G, sp.mode, w, () => ring(i, set.length), { size: n() ? (wd ? 0.82 : 0.78) : (wd ? 0.8 : 1.0), data: { yes, w } }));
+    const its = set.map(([w, yes], i) => card(G, sp.mode, w, () => ring(i, set.length), { quiet: !!sp.target, size: n() ? (wd ? 0.82 : 0.78) : (wd ? 0.8 : 1.0), data: { yes, w } }));
     G.W.layout = () => { hub.position.copy(hAt()); hub.scale.setScalar(n() ? 1.1 : 1.35); };
     const hubItem = { obj: hub, screen: () => S.toScreen(hub.position.clone().add(V(0, 0.2, 0))) };
     const lineM = new THREE.LineBasicMaterial({ color: 0xFF8A65 }), line = new THREE.Line(new THREE.BufferGeometry().setFromPoints([V(0, 0, 0), V(0, 0, 0)]), lineM); line.visible = false; S.scene.add(line);
@@ -131,7 +133,7 @@ function peek(sp) { return {
     const S = G.S, n = () => G.narrow(), bAt = i => n() ? V(-1.3 + i * 1.3, 0, 0.9 + (i % 2) * 0.6) : V(-3.0 + i * 3.0, 0, 0.4);
     const bm = toon(0x3DAE4A, { rough: .6, sheen: .5 }), bushes = [0, 1, 2].map(i => { const g = new THREE.Group(); [[0, 0.5, 0, 0.62], [-0.5, 0.4, 0.1, 0.45], [0.5, 0.4, 0.1, 0.45], [0, 0.85, 0.05, 0.42]].forEach(([x, y, z, r]) => { const b = new THREE.Mesh(new THREE.SphereGeometry(r, 18, 12), bm); b.position.set(x, y, z); b.castShadow = true; g.add(b); });
       [[-0.3, 0.7], [0.35, 0.55], [0.05, 1.05]].forEach(([x, y]) => { const f = new THREE.Mesh(new THREE.SphereGeometry(0.07, 10, 8), toon(0xFFF0F6)); f.position.set(x, y, 0.5); g.add(f); }); g.position.copy(bAt(i)); g.scale.setScalar(n() ? 0.62 : 1); S.scene.add(g); return g; });
-    const catcher = prop(sp.key); S.scene.add(catcher); const cAt = () => n() ? V(1.45, 0.6, 2.6) : V(3.9, 0.6, 1.6); catcher.position.copy(cAt()); catcher.scale.setScalar(0.9);
+    const catcher = prop(sp.key); S.scene.add(catcher); const cAt = () => n() ? V(1.4, 2.7, 0.4) : V(3.9, 0.6, 1.6); catcher.position.copy(cAt()); catcher.scale.setScalar(0.9); sign(sp, catcher, 0.95, 0.3, 0, 0.5);   /* on a phone it waits above the bushes, never over a card */
     G.W.layout = () => { bushes.forEach((b, i) => { b.position.copy(bAt(i)); b.scale.setScalar(n() ? 0.62 : 1); }); catcher.position.copy(cAt()); };
     const N = sp.target ? (sp.n || sp.yes.length) : Math.min(3, sp.yes.length), yes = shuffle(sp.yes).slice(0, N), no = shuffle(sp.no);
     G.rounds(N); await G.say('Cards are playing peek-a-boo!', 'Three peek out at once.');
@@ -142,7 +144,7 @@ function peek(sp) { return {
       G.hint(async () => { await G.say(...cueLine(sp)); });
       while (!done) {
         const ws = shuffle([good, ...bads]), its = ws.map((w, i) => card(G, sp.mode, w, () => bushes[i].position.clone().add(V(0, n() ? 1.0 : 1.4, n() ? 0.1 : 0.2)), { size: n() ? (sp.mode === 'word' ? 0.72 : 0.62) : 0.9, data: { yes: w === good, w } }));
-        if (sp.mode !== 'let') for (const it of its) { await G.wait(FAST ? 0 : 150); await it.say(); }
+        if (sp.mode !== 'let' && !sp.target) for (const it of its) {   /* a word asked for is never read out first: he reads it */ await G.wait(FAST ? 0 : 150); await it.say(); }
         if (sp.target || sp.mode === 'let') await G.say(...cueLine(sp));
         const g = its.find(i => i.data.yes); G.expect({ kind: 'tap', at: g }); G.A.wrongMove = { kind: 'tap', at: its.find(i => !i.data.yes) };
         let busy = false; const T0 = S.t, stay = FAST ? 6 : 10;
@@ -165,9 +167,11 @@ function kite(sp) { return {
     const S = G.S, n = () => G.narrow(), N = sp.target ? (sp.n || sp.yes.length) : Math.min(3, sp.yes.length), { y, no } = sp.target ? { y: sp.yes, no: shuffle(sp.no).slice(0, Math.max(0, 6 - sp.yes.length)) } : pickSet(sp, N, 6 - N), set = shuffle([...y.map(w => [w, true]), ...no.map(w => [w, false])]), cols = [0xFF5A6E, 0xFFB020, 0x4DDB6A, 0x4DB2FF, 0xB46BFF, 0xFF7AC8];
     const wd = sp.mode === 'word', at = i => () => wd ? (n() ? V(-0.9 + (i % 2) * 1.8, 0.8 + Math.floor(i / 2) * 1.25, 1.2 - Math.floor(i / 2) * 0.6) : V(-2.7 + (i % 3) * 2.7, 0.85 + Math.floor(i / 3) * 1.6, 0.6 - Math.floor(i / 3) * 0.9))
       : n() ? V(-1.2 + (i % 3) * 1.2, 0.8 + Math.floor(i / 3) * 1.3, 1.2 - Math.floor(i / 3) * 0.8) : V(-3.4 + i * 1.36, 0.85, 0.6);   /* word cards are wide: two rows */
-    const its = set.map(([w, yes], i) => { const it = card(G, sp.mode, w, at(i), { size: n() ? (wd ? 0.85 : 0.62) : (wd ? 0.75 : 0.8), drag: true, data: { yes, w } }), sh = new THREE.Shape(); sh.moveTo(0, 0.95); sh.lineTo(0.75, 0.1); sh.lineTo(0, -0.85); sh.lineTo(-0.75, 0.1); sh.closePath();
+    const its = set.map(([w, yes], i) => { const it = card(G, sp.mode, w, at(i), { quiet: !!sp.target, size: n() ? (wd ? 0.85 : 0.62) : (wd ? 0.75 : 0.8), drag: true, data: { yes, w } }), sh = new THREE.Shape(); sh.moveTo(0, 0.95); sh.lineTo(0.75, 0.1); sh.lineTo(0, -0.85); sh.lineTo(-0.75, 0.1); sh.closePath();
       const kt = new THREE.Mesh(new THREE.ExtrudeGeometry(sh, { depth: 0.05, bevelEnabled: false }), toon(cols[i], { clear: 1, rough: .3 })); kt.position.z = -0.35; if (sp.mode === 'word') kt.scale.set(1.35, 1, 1); it.obj.add(kt);
       const tail = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([V(0, -0.85, -0.3), V(0.2, -1.1, -0.3), V(-0.1, -1.35, -0.3)]), 12, 0.025, 6), toon(0xFFFFFF)); it.obj.add(tail); return it; });
+    if (!sp.target) { /* the key picture and its letter wait in the sky: the kites fly up to them */ const top = new THREE.Group(), kp = prop(sp.key); kp.scale.setScalar(0.8); kp.position.x = -0.6; top.add(kp); sign(sp, top, 0.6, 0, 0, 0.6); S.scene.add(top);
+      const tAt = () => n() ? V(0, 4.6, -1.2) : V(0, 3.9, -1.5); top.position.copy(tAt()); const lay0 = G.W.layout; G.W.layout = () => { lay0 && lay0(); top.position.copy(tAt()); }; }
     G.rounds(N); await G.say('Windy day! These kites want to fly.', sp.target ? 'Swipe up the one I ask for.' : 'Swipe up ' + startWord(sp) + '.', ...(sp.target ? [] : [snd(sp.ch), 'Like ' + say(sp.key) + '.']));
     { const g = its.find(i => i.data.yes); await G.say('Watch me.'); await G.trail(g.obj.position, g.obj.position.clone().add(V(0, 2.4, 0))); await G.say('Swish! Up it goes. Now you!'); }
     const order = sp.target ? shuffle(sp.yes).slice(0, N) : null; let got = 0;
@@ -191,7 +195,7 @@ function eggs(sp) { return {
   async play(G) {
     const S = G.S, n = () => G.narrow(), N = Math.min(3, sp.yes.length), { y, no } = pickSet(sp, N, 3), set = shuffle([...y.map(w => [w, true]), ...no.map(w => [w, false])]);
     const nest = new THREE.Group(), straw = toon(0xC8924A, { rough: .9 }); const t1 = new THREE.Mesh(new THREE.TorusGeometry(0.85, 0.3, 12, 36), straw); t1.rotation.x = Math.PI / 2; nest.add(t1); const bot = new THREE.Mesh(new THREE.CircleGeometry(0.85, 30), toon(0x9C6A3E, { rough: 1 })); bot.rotation.x = -Math.PI / 2; bot.position.y = -0.1; nest.add(bot);
-    const glowR = new THREE.Mesh(new THREE.TorusGeometry(1.2, 0.05, 8, 48), glow(0xFFE14D, 1.4)); glowR.rotation.x = Math.PI / 2; nest.add(glowR); S.scene.add(nest);
+    const glowR = new THREE.Mesh(new THREE.TorusGeometry(1.2, 0.05, 8, 48), glow(0xFFE14D, 1.4)); glowR.rotation.x = Math.PI / 2; nest.add(glowR); S.scene.add(nest); { const kp = prop(sp.key); kp.scale.setScalar(0.5); kp.position.set(-0.55, 1.1, -0.4); nest.add(kp); sign(sp, nest, 0.45, 1.1, -0.4, 0.5); }
     const nAt = () => n() ? V(0, 0.35, 2.4) : V(3.6, 0.35, 1.0); nest.position.copy(nAt()); S.tick(t => glowR.scale.setScalar(1 + Math.sin(t * 3) * 0.04));
     const at = i => () => n() ? V(-1.2 + (i % 3) * 1.2, 2.6 + Math.floor(i / 3) * 1.25, 0) : V(-3.6 + (i % 3) * 1.5, 0.75 + Math.floor(i / 3) * 1.4, 0.2 - Math.floor(i / 3) * 0.9);
     const its = set.map(([w, yes], i) => { const it = G.item('egg', at(i), { size: n() ? 0.72 : 0.85, drag: true, data: { yes, w } }); it.say = () => audio.say(say(w)); it.onTap = () => { it.say(); it.poke(); }; return it; });
@@ -209,11 +213,11 @@ function eggs(sp) { return {
         const w = it.data.w; it.placed = true; await it.moveTo(nTo(), 250);
         /* it hatches: the picture (or the word, written) comes out */
         audio.pop(); G.P.burst(it.obj.position, 0.4); it.obj.visible = false; const pic = card(G, sp.mode === 'let' ? 'word' : sp.mode, w, () => nTo().add(V(0, 0.7, 0)), { size: n() ? 0.8 : 1.0 }); await pic.say();
-        if (it.data.yes) { got++; it.live = false; S.scene.remove(it.obj); G.items = G.items.filter(x => x !== it); await G.right(pic.obj.position, cap(say(w)) + '! It hatched!'); pic.placed = true; await pic.moveTo(nest.position.clone().add(V(-0.9 + got * 0.45, 1.2, -0.6)), 300); pic.size *= 0.5; res(); return true; }
+        if (it.data.yes) { got++; it.live = false; S.scene.remove(it.obj); G.items = G.items.filter(x => x !== it); await G.right(pic.obj.position, cap(say(w)) + '! Out it comes!'); pic.placed = true; await pic.moveTo(nest.position.clone().add(V(-0.9 + got * 0.45, 1.2, -0.6)), 300); pic.size *= 0.5; res(); return true; }
         await G.wrong([cap(say(w)) + '. Listen to the start.', snd(sp.ch)]); await pic.remove(); it.obj.visible = true; it.placed = false; return false; }); });
       G.onDrop(null);
     }
-    await G.done('New friends hatched!');
+    await G.done('Look at the nest!');
   } }; }
 
 const KINDS = { dig, arm, peek, kite, eggs };
