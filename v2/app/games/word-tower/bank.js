@@ -308,6 +308,26 @@
       ['pick', '', 'Which is a clue word for a cause?', ['since', 'never', 'under'], '<b>Since</b> tells a cause, like because.'],
       ['pick', '', 'How do you answer why, across a story?', ['Follow the chain of causes back.', 'Read only the title.', 'Count the people.'], '<b>Follow the chain of causes back.</b>']
     ] },
+    { id: 'R5-4', skill: 'RDG.L05.04', lesson: 'reading/r5-4', name: 'Compare two stories', items: [
+      ['word', 'In both stories, a boy helps an old man.', 'Tap the word that tells what is the same.', ['both'], '<b>Both</b> tells what is the same.'],
+      ['word', 'Reb Mendel needed a path, but Reb Zalman needed bread.', 'Tap the clue word for a difference.', ['but'], '<b>But</b>: a difference comes next.'],
+      ['pick', 'Tenth Man: Tzvi Hirsch clears the snow. Last Challah: Tzvi Hirsch gives a challah.', 'What is the same?', ['the boy who helps', 'what he gives', 'the place'], 'In both: <b>the boy who helps</b>.'],
+      ['pick', 'Tenth Man: Tzvi Hirsch clears the snow. Last Challah: Tzvi Hirsch gives a challah.', 'What is different?', ['what he gives', 'the boy who helps', 'that he helps'], 'Work in one, bread in the other: <b>what he gives</b>.'],
+      ['line', 'Story 1 happens in the snow. Story 2 happens in a bakery. In both, a man is alone.', 'Tap the sentence that tells what is the same.', 'In both, a man is alone.', 'The same: <b>in both, a man is alone</b>.'],
+      ['pick', 'Both Reb Mendel ___ Reb Zalman are old.', 'Which word fits?', ['and', 'but', 'or'], 'Both ... <b>and</b>: the same for two people.'],
+      ['pick', '', 'The events are different. What can still be the same?', ['the lesson', 'the snow', 'the bakery'], 'Different events can teach <b>the same lesson</b>.'],
+      ['pick', '', 'How do you compare two stories?', ['Find what is the same, then what is different.', 'Read only the first story.', 'Count the people.'], '<b>Find what is the same, then what is different.</b>']
+    ] },
+    { id: 'R5-5', skill: 'RDG.L05.05', lesson: 'reading/r5-5', name: 'Steps and compare', items: [
+      ['word', 'First, bees make wax. Next, they chew it.', 'Tap the order word for step 2.', ['Next'], '<b>Next</b>: step 2.'],
+      ['word', 'Paper wasps build cells too. But they do not make wax.', 'Tap the word that starts a difference.', ['But'], '<b>But</b>: a difference comes next.'],
+      ['line', 'Bees chew the wax soft. Bees make wax. Bees press the wax into cells.', 'Tap the step that comes first.', 'Bees make wax.', 'First: <b>bees make wax</b>. Then they chew it and press it.'],
+      ['pick', 'Bees use wax, but wasps use paper.', 'What is different?', ['what they build with', 'that they build cells', 'the six sides'], 'Wax or paper: <b>what they build with</b>.'],
+      ['line', 'Bees make honey. Both nests have six-sided cells. Wasps chew wood.', 'Tap the sentence that tells what is the same.', 'Both nests have six-sided cells.', '<b>Both</b>: six-sided cells.'],
+      ['pick', '___ bees, wasps make no honey.', 'Which word fits?', ['Unlike', 'Like', 'First'], 'A difference: <b>unlike</b>.'],
+      ['pick', '', 'A text says first, next, then. What does it tell?', ['steps in order', 'what is the same', 'who is right'], 'Order words: <b>steps in order</b>.'],
+      ['pick', '', 'A text says both, but, unlike. What does it tell?', ['same and different', 'steps in order', 'a story problem'], 'Compare words: <b>same and different</b>.']
+    ] },
     { id: 'R6-1', skill: 'RDG.L06.01', lesson: 'reading/r6-1', name: 'Clues to a new word', items: [
       ['word', 'Tzvi Hirsch kneaded the dough. He pressed it and folded it until it was smooth and soft.', 'Kneaded means pressed and folded. Tap a clue word.', ['pressed', 'folded'], 'He <b>pressed</b> and <b>folded</b> it: that is kneading.'],
       ['pick', 'Preheat the oven before you put in the challah.', 'What does preheat mean?', ['to heat it before', 'to heat it again and again', 'to not heat it'], 'Pre means before: <b>heat it before</b>.'],
