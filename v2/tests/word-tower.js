@@ -43,21 +43,21 @@ module.exports = async function (browser) {
   catch (e) { out.fails.push('Word Tower: build failed: ' + String(e.stderr || e).slice(0, 200)); return out; }
   const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.webp': 'image/webp', '.mp3': 'audio/mpeg', '.woff2': 'font/woff2' };
   const SHOTS = process.env.WT_SHOTS; if (SHOTS) fs.mkdirSync(SHOTS, { recursive: true });
-  async function play(w, h, all, misses, lv) {
+  async function play(w, h, all, misses, lv, flat) {
     const ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 1 }), pg = await ctx.newPage(), errs = [], tag = w + 'x' + h + '-' + lv.id;
     pg.on('pageerror', e => errs.push(String(e).slice(0, 160)));
-    await pg.addInitScript(() => { window.GKIT_SPEED = 8; if (window.speechSynthesis) window.speechSynthesis.speak = () => {}; window.__posted = []; const p = window.parent; window.parent.postMessage = function (m) { window.__posted.push(m); }; });
+    await pg.addInitScript(() => { window.GKIT_SPEED = 8; window.__wtRobot = true; window.WTSAIL_SPEED = 3; if (window.speechSynthesis) window.speechSynthesis.speak = () => {}; window.__posted = []; const p = window.parent; window.parent.postMessage = function (m) { window.__posted.push(m); }; });
     await pg.route('**/*', r => { const u = new URL(r.request().url());
       if (u.host === 'v2.test') { const f = path.join(dist, decodeURIComponent(u.pathname.slice(1))); if (f.startsWith(dist) && fs.existsSync(f)) return r.fulfill({ body: fs.readFileSync(f), contentType: TYPES[path.extname(f)] || 'application/octet-stream' }); return r.fulfill({ status: 404, body: 'no' }); }
       return r.abort(); });
     let k = 0, tshot = 0; const shot = async n => { if (SHOTS) await pg.screenshot({ path: path.join(SHOTS, tag + '-' + String(k++).padStart(2, '0') + '-' + n + '.png') }); };
     try {
-      await pg.goto('http://v2.test/games/word-tower/index.html?skill=' + lv.skill + '&from=lesson'); await pg.waitForSelector('#go', { timeout: 20000 }); await shot('title');
+      await pg.goto('http://v2.test/games/word-tower/index.html?skill=' + lv.skill + '&from=lesson' + (flat ? '&flat=1' : '')); await pg.waitForSelector('#go', { timeout: 20000 }); await shot('title');
       await pg.click('#go');
       await pg.waitForSelector('.gk-open', { timeout: 8000 }).catch(() => {}); await pg.waitForTimeout(500); await shot('opening');
       const skip = await pg.$('.gk-skip'); if (skip) await skip.click();
       await pg.waitForSelector('.wt-card .wt-ask', { timeout: 15000 });
-      let missed = 0, seen = 0, wide = 0;
+      let missed = 0, seen = 0, wide = 0, steered = 0, sea = 0;
       for (let step = 0; step < 30; step++) {
         await pg.waitForFunction(() => document.querySelector('.wt-card .wt-ask') && !document.querySelector('.gk-miss') || document.querySelector('.gk-pay') || document.querySelector('.wt-end'), null, { timeout: 15000 });
         if (await pg.$('.gk-pay, .wt-end')) break;
@@ -71,13 +71,27 @@ module.exports = async function (browser) {
         const miss = missed < misses && no.length && seen % 3 === 1;
         const v = miss ? no[0] : keys[0];
         const sel = '.wt-card [data-v="' + v.replace(/"/g, '\\"') + '"]';
-        await pg.click(sel);
-        /* the beam swings from the lamp onto what he tapped (GAME6-1 review) */
+        /* THE SAIL HOME (sail.js): on a 3D night, one pick is answered the boat's way: he steers into the gap of his lantern and sails through */
+        const st3 = st.sail; if (st3) sea++;
+        if (st3 && !miss && !steered && st.cur.kind === 'pick' && st3.labels) {
+          const j = st3.labels.indexOf(v); await pg.evaluate(j => window.__tower.sail().drive({ lane: j, go: true }), j);
+          await pg.waitForFunction(q => { const t = window.__tower.state(); return (t.cur || {}).seq !== q || (t.sail && t.sail.gstate !== 'open') || document.querySelector('.gk-pay, .wt-end'); }, st.cur.seq, { timeout: 20000 })
+            .then(() => { steered = 1; }).catch(() => out.fails.push('Word Tower ' + tag + ': steering into the gap of the right lantern did not answer'));
+          await pg.evaluate(() => window.__tower.sail() && window.__tower.sail().drive({})); await shot('steered');
+        } else await pg.click(sel);
         await pg.waitForTimeout(500); if (seen === 0) await shot('aim');
+        if (st3) {   /* 3D: a right answer lights the safe gap (or she is already through it); a wrong pick puts its lantern out */
+          const t = await pg.evaluate(() => window.__tower.state());
+          if (t.cur && t.cur.seq === st.cur.seq && t.sail) { const ok = ['clear', 'passed', 'none', 'home'].indexOf(t.sail.gstate) >= 0;
+            if (!miss && !ok) out.fails.push('Word Tower ' + tag + ': a right answer did not light the gap (' + t.sail.gstate + ')');
+            if (miss && ok) out.fails.push('Word Tower ' + tag + ': a miss lit the gap');
+            if (miss && st.cur.kind === 'pick' && st3.labels && !t.sail.out.some(Boolean)) out.fails.push('Word Tower ' + tag + ': a wrong pick did not put its lantern out'); }
+        } else {
+        /* the beam swings from the lamp onto what he tapped (GAME6-1 review) */
         const bm = await pg.evaluate(s => { const t = window.__tower.state(), el = document.querySelector(s), orb = [].filter.call(document.querySelectorAll('#gal [data-v]'), x => x.dataset.v === el.dataset.v)[0], b = (orb || el).getBoundingClientRect(), a = document.querySelector('#aim').getBoundingClientRect();
           const tx = b.left + b.width / 2, ty = b.top + b.height / 2, ex = t.lamp.x + Math.cos(t.aim.ang * Math.PI / 180) * t.aim.len, ey = t.lamp.y + Math.sin(t.aim.ang * Math.PI / 180) * t.aim.len;
           return { off: Math.hypot(ex - tx, ey - ty), on: document.querySelector('#aim').classList.contains('on'), box: a.width > 20 }; }, sel);
-        if (!bm.on || !bm.box || bm.off > 25) out.fails.push('Word Tower ' + tag + ': the beam did not land on his pick (' + JSON.stringify(bm) + ')');
+        if (!bm.on || !bm.box || bm.off > 25) out.fails.push('Word Tower ' + tag + ': the beam did not land on his pick (' + JSON.stringify(bm) + ')'); }
         if (miss) {
           missed++;
           if (missed >= 2) {   /* review GAME6-ART-2: the second miss on a floor opens How to do it by itself (from a lesson, with "Back to the lesson") */
@@ -102,11 +116,14 @@ module.exports = async function (browser) {
           const same = await pg.evaluate(() => window.__tower.state().cur);
           if (same.i !== st.cur.i || same.seq !== st.cur.seq) out.fails.push('Word Tower ' + tag + ': after a miss the same message did not stay');
         } else { await pg.waitForTimeout(300); if (seen === 2) await shot('right'); if (!tshot && (await pg.evaluate(() => window.__tower.state().pops))) { tshot = 1; await shot('trick'); }
-          await pg.waitForFunction(q => (window.__tower.state().cur || {}).seq !== q || document.querySelector('.gk-pay, .wt-end'), st.cur.seq, { timeout: 15000 }); }
+          await pg.waitForFunction(q => (window.__tower.state().cur || {}).seq !== q || document.querySelector('.gk-pay, .wt-end'), st.cur.seq, { timeout: 20000 }); }
         seen++;
       }
+      if (!flat && !sea) out.fails.push('Word Tower ' + tag + ': no 3D sea (he never steered)');
+      if (flat && sea) out.fails.push('Word Tower ' + tag + ': ?flat=1 still opened the 3D sea');
+      if (all && !flat && !steered) out.fails.push('Word Tower ' + tag + ': no pick was answered by steering');
       if (all) {
-        await pg.waitForSelector('.gk-pay', { timeout: 15000 }); await pg.waitForTimeout(600); await shot('payoff'); await pg.click('.gk-payok');
+        await pg.waitForSelector('.gk-pay', { timeout: 20000 }); await pg.waitForTimeout(600); await shot('payoff'); await pg.click('.gk-payok');
         await pg.waitForSelector('.wt-end #back', { timeout: 8000 }); await shot('end');
         const s = await pg.evaluate(() => window.__tower.state());
         if (s.stage.firstTry !== s.firsts) out.fails.push('Word Tower ' + tag + ': paid ' + s.stage.firstTry + ' times for ' + s.firsts + ' first-try right answers');
@@ -116,7 +133,7 @@ module.exports = async function (browser) {
         for (let k = 1; k < tr.length; k++) if (tr[k] === tr[k - 1]) out.fails.push('Word Tower ' + tag + ': the same trick twice in a row (' + tr[k] + ')');
         await pg.click('#back'); const posted = await pg.evaluate(() => window.__posted);
         if (posted.indexOf('half-done') < 0) out.fails.push('Word Tower ' + tag + ': Back to the lesson did not post half-done');
-        else out.oks.push('Word Tower ' + tag + ': opened at ' + lv.id + ' from the lesson, played the night with ' + missed + ' misses, tricks ' + (s.tricks || []).join(' ') + ', (he found each one himself, the answer never shown), the beam on every pick, payoff and end card, ' + s.firsts + ' paid, Back to the lesson posts half-done');
+        else out.oks.push('Word Tower ' + tag + ': opened at ' + lv.id + ' from the lesson, played the night with ' + missed + ' misses, ' + (steered ? 'a pick steered through its gap, ' : '') + (s.secs ? 'home in ' + s.secs + ' s, ' : '') + ' tricks ' + (s.tricks || []).join(' ') + ', (he found each one himself, the answer never shown), the beam on every pick, payoff and end card, ' + s.firsts + ' paid, Back to the lesson posts half-done');
       } else out.oks.push('Word Tower ' + tag + ': first ' + seen + ' messages played');
       if (wide) out.fails.push('Word Tower ' + tag + ': wider than the screen on ' + wide + ' messages');
       if (errs.length) out.fails.push('Word Tower ' + tag + ': page errors: ' + errs.slice(0, 3).join(' | '));
@@ -126,7 +143,7 @@ module.exports = async function (browser) {
   }
   await play(1366, 768, true, 2, B.levels[8]);   /* R6-3: a two-boat night (floors take turns: storm, fog, two boats) */
   await play(390, 844, false, 1, B.levels[1]);   /* R3-2: a fog night */
-  await play(1366, 768, false, 1, B.levels[0]);   /* R3-1: a storm night */
+  await play(1366, 768, false, 1, B.levels[0], true);   /* R3-1: a storm night on the painting (?flat=1: a screen without 3D) */
   return out;
 };
 if (require.main === module) {
