@@ -4967,17 +4967,14 @@
    "teach (I do)",
    "together (we do)",
    "practice ladder",
-   "big hands-on moment",
-   "What went wrong?",
-   "mixed review",
    "check, no hints, new set on a fail",
-   "walk away with",
    "something that grows",
    "pictures only from the art library",
    "a picture on every screen",
    "independent review, no score below 3"
   ],
-  "ok": true
+  "ok": true,
+  "src": "f5ec529892"
  },
  "g6-math/dec7": {
   "exceptions": [],
@@ -5009,17 +5006,14 @@
    "teach (I do)",
    "together (we do)",
    "practice ladder",
-   "big hands-on moment",
-   "What went wrong?",
-   "mixed review",
    "check, no hints, new set on a fail",
-   "walk away with",
    "something that grows",
    "pictures only from the art library",
    "a picture on every screen",
    "independent review, no score below 3"
   ],
-  "ok": true
+  "ok": true,
+  "src": "1cb3e77fe6"
  },
  "g6-math/exp7": {
   "exceptions": [],
@@ -5048,17 +5042,14 @@
    "teach (I do)",
    "together (we do)",
    "practice ladder",
-   "big hands-on moment",
-   "What went wrong?",
-   "mixed review",
    "check, no hints, new set on a fail",
-   "walk away with",
    "something that grows",
    "pictures only from the art library",
    "a picture on every screen",
    "independent review, no score below 3"
   ],
-  "ok": true
+  "ok": true,
+  "src": "307ea85a5c"
  },
  "g6-math/fdp7": {
   "exceptions": [],
@@ -5091,17 +5082,14 @@
    "teach (I do)",
    "together (we do)",
    "practice ladder",
-   "big hands-on moment",
-   "What went wrong?",
-   "mixed review",
    "check, no hints, new set on a fail",
-   "walk away with",
    "something that grows",
    "pictures only from the art library",
    "a picture on every screen",
    "independent review, no score below 3"
   ],
-  "ok": true
+  "ok": true,
+  "src": "e892876cce"
  },
  "g6-math/gcf7": {
   "exceptions": [],
@@ -5133,17 +5121,14 @@
    "teach (I do)",
    "together (we do)",
    "practice ladder",
-   "big hands-on moment",
-   "What went wrong?",
-   "mixed review",
    "check, no hints, new set on a fail",
-   "walk away with",
    "something that grows",
    "pictures only from the art library",
    "a picture on every screen",
    "independent review, no score below 3"
   ],
-  "ok": true
+  "ok": true,
+  "src": "cf59a1b304"
  },
  "g6-math/int7b": {
   "exceptions": [],
@@ -5154,17 +5139,14 @@
    "teach (I do)",
    "together (we do)",
    "practice ladder",
-   "big hands-on moment",
-   "What went wrong?",
-   "mixed review",
    "check, no hints, new set on a fail",
-   "walk away with",
    "something that grows",
    "pictures only from the art library",
    "a picture on every screen",
    "independent review, no score below 3"
   ],
-  "ok": true
+  "ok": true,
+  "src": "466a752615"
  },
  "g6-math/pct7": {
   "exceptions": [],
@@ -5175,38 +5157,33 @@
    "teach (I do)",
    "together (we do)",
    "practice ladder",
-   "big hands-on moment",
-   "What went wrong?",
-   "mixed review",
    "check, no hints, new set on a fail",
-   "walk away with",
    "something that grows",
    "pictures only from the art library",
    "a picture on every screen",
    "independent review, no score below 3"
   ],
-  "ok": true
+  "ok": true,
+  "src": "edb7f686d0"
  },
  "g6-math/prob7": {
   "exceptions": [],
-  "fails": [],
+  "fails": [
+   "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/m2-scene-rev7.json: lowest score 1"
+  ],
   "meets": [
    "a hook",
    "review of an earlier lesson",
    "teach (I do)",
    "together (we do)",
    "practice ladder",
-   "big hands-on moment",
-   "What went wrong?",
-   "mixed review",
    "check, no hints, new set on a fail",
-   "walk away with",
    "something that grows",
    "pictures only from the art library",
-   "a picture on every screen",
-   "independent review, no score below 3"
+   "a picture on every screen"
   ],
-  "ok": true
+  "ok": false,
+  "src": "fc0bf706c4"
  },
  "g6-math/prop7": {
   "exceptions": [],
@@ -5217,17 +5194,14 @@
    "teach (I do)",
    "together (we do)",
    "practice ladder",
-   "big hands-on moment",
-   "What went wrong?",
-   "mixed review",
    "check, no hints, new set on a fail",
-   "walk away with",
    "something that grows",
    "pictures only from the art library",
    "a picture on every screen",
    "independent review, no score below 3"
   ],
-  "ok": true
+  "ok": true,
+  "src": "48c7de62e1"
  },
  "g6-math/quad7": {
   "exceptions": [],
@@ -5256,17 +5230,14 @@
    "teach (I do)",
    "together (we do)",
    "practice ladder",
-   "big hands-on moment",
-   "What went wrong?",
-   "mixed review",
    "check, no hints, new set on a fail",
-   "walk away with",
    "something that grows",
    "pictures only from the art library",
    "a picture on every screen",
    "independent review, no score below 3"
   ],
-  "ok": true
+  "ok": true,
+  "src": "a02cd50edb"
  },
  "g6-math/stat7": {
   "exceptions": [],
@@ -5277,17 +5248,14 @@
    "teach (I do)",
    "together (we do)",
    "practice ladder",
-   "big hands-on moment",
-   "What went wrong?",
-   "mixed review",
    "check, no hints, new set on a fail",
-   "walk away with",
    "something that grows",
    "pictures only from the art library",
    "a picture on every screen",
    "independent review, no score below 3"
   ],
-  "ok": true
+  "ok": true,
+  "src": "cd176a3315"
  },
  "g6-math/vol7": {
   "exceptions": [],
@@ -5298,17 +5266,14 @@
    "teach (I do)",
    "together (we do)",
    "practice ladder",
-   "big hands-on moment",
-   "What went wrong?",
-   "mixed review",
    "check, no hints, new set on a fail",
-   "walk away with",
    "something that grows",
    "pictures only from the art library",
    "a picture on every screen",
    "independent review, no score below 3"
   ],
-  "ok": true
+  "ok": true,
+  "src": "1a21b3700b"
  },
  "g6-words/ws1": {
   "exceptions": [],
@@ -5729,17 +5694,14 @@
    "teach (I do)",
    "together (we do)",
    "practice ladder",
-   "big hands-on moment",
-   "What went wrong?",
-   "mixed review",
    "check, no hints, new set on a fail",
-   "walk away with",
    "something that grows",
    "pictures only from the art library",
    "a picture on every screen",
    "independent review, no score below 3"
   ],
-  "ok": true
+  "ok": true,
+  "src": "2deb6a4b8c"
  },
  "g7-math/geo8": {
   "exceptions": [],
@@ -5771,38 +5733,33 @@
    "teach (I do)",
    "together (we do)",
    "practice ladder",
-   "big hands-on moment",
-   "What went wrong?",
-   "mixed review",
    "check, no hints, new set on a fail",
-   "walk away with",
    "something that grows",
    "pictures only from the art library",
    "a picture on every screen",
    "independent review, no score below 3"
   ],
-  "ok": true
+  "ok": true,
+  "src": "8545b9fdb7"
  },
  "g7-math/int8": {
   "exceptions": [],
-  "fails": [],
+  "fails": [
+   "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/m2-scene-rev7.json: lowest score 1"
+  ],
   "meets": [
    "a hook",
    "review of an earlier lesson",
    "teach (I do)",
    "together (we do)",
    "practice ladder",
-   "big hands-on moment",
-   "What went wrong?",
-   "mixed review",
    "check, no hints, new set on a fail",
-   "walk away with",
    "something that grows",
    "pictures only from the art library",
-   "a picture on every screen",
-   "independent review, no score below 3"
+   "a picture on every screen"
   ],
-  "ok": true
+  "ok": false,
+  "src": "afd9ccad52"
  },
  "g7-math/pct8": {
   "exceptions": [],
@@ -5813,17 +5770,14 @@
    "teach (I do)",
    "together (we do)",
    "practice ladder",
-   "big hands-on moment",
-   "What went wrong?",
-   "mixed review",
    "check, no hints, new set on a fail",
-   "walk away with",
    "something that grows",
    "pictures only from the art library",
    "a picture on every screen",
    "independent review, no score below 3"
   ],
-  "ok": true
+  "ok": true,
+  "src": "7c710efd85"
  },
  "g7-math/prop8": {
   "exceptions": [],
@@ -5834,17 +5788,14 @@
    "teach (I do)",
    "together (we do)",
    "practice ladder",
-   "big hands-on moment",
-   "What went wrong?",
-   "mixed review",
    "check, no hints, new set on a fail",
-   "walk away with",
    "something that grows",
    "pictures only from the art library",
    "a picture on every screen",
    "independent review, no score below 3"
   ],
-  "ok": true
+  "ok": true,
+  "src": "2c2f8f8cd9"
  },
  "g7-math/rat8a": {
   "exceptions": [],
@@ -5855,17 +5806,14 @@
    "teach (I do)",
    "together (we do)",
    "practice ladder",
-   "big hands-on moment",
-   "What went wrong?",
-   "mixed review",
    "check, no hints, new set on a fail",
-   "walk away with",
    "something that grows",
    "pictures only from the art library",
    "a picture on every screen",
    "independent review, no score below 3"
   ],
-  "ok": true
+  "ok": true,
+  "src": "736a58b679"
  },
  "g7-math/rat8b": {
   "exceptions": [],
@@ -5876,17 +5824,14 @@
    "teach (I do)",
    "together (we do)",
    "practice ladder",
-   "big hands-on moment",
-   "What went wrong?",
-   "mixed review",
    "check, no hints, new set on a fail",
-   "walk away with",
    "something that grows",
    "pictures only from the art library",
    "a picture on every screen",
    "independent review, no score below 3"
   ],
-  "ok": true
+  "ok": true,
+  "src": "1c002e1b36"
  },
  "g7-math/scale8": {
   "exceptions": [],
@@ -5897,17 +5842,14 @@
    "teach (I do)",
    "together (we do)",
    "practice ladder",
-   "big hands-on moment",
-   "What went wrong?",
-   "mixed review",
    "check, no hints, new set on a fail",
-   "walk away with",
    "something that grows",
    "pictures only from the art library",
    "a picture on every screen",
    "independent review, no score below 3"
   ],
-  "ok": true
+  "ok": true,
+  "src": "d7d033422e"
  },
  "g7-math/simp8": {
   "exceptions": [],
@@ -5918,17 +5860,14 @@
    "teach (I do)",
    "together (we do)",
    "practice ladder",
-   "big hands-on moment",
-   "What went wrong?",
-   "mixed review",
    "check, no hints, new set on a fail",
-   "walk away with",
    "something that grows",
    "pictures only from the art library",
    "a picture on every screen",
    "independent review, no score below 3"
   ],
-  "ok": true
+  "ok": true,
+  "src": "5fee5ed84c"
  },
  "g7-math/story8": {
   "exceptions": [],
@@ -5939,17 +5878,14 @@
    "teach (I do)",
    "together (we do)",
    "practice ladder",
-   "big hands-on moment",
-   "What went wrong?",
-   "mixed review",
    "check, no hints, new set on a fail",
-   "walk away with",
    "something that grows",
    "pictures only from the art library",
    "a picture on every screen",
    "independent review, no score below 3"
   ],
-  "ok": true
+  "ok": true,
+  "src": "b0a531883b"
  },
  "g7-words/ws1": {
   "exceptions": [],
@@ -6167,17 +6103,14 @@
    "teach (I do)",
    "together (we do)",
    "practice ladder",
-   "big hands-on moment",
-   "What went wrong?",
-   "mixed review",
    "check, no hints, new set on a fail",
-   "walk away with",
    "something that grows",
    "pictures only from the art library",
    "a picture on every screen",
    "independent review, no score below 3"
   ],
-  "ok": true
+  "ok": true,
+  "src": "e2d7a5af3d"
  },
  "g8-math/data9": {
   "exceptions": [],
@@ -6188,17 +6121,14 @@
    "teach (I do)",
    "together (we do)",
    "practice ladder",
-   "big hands-on moment",
-   "What went wrong?",
-   "mixed review",
    "check, no hints, new set on a fail",
-   "walk away with",
    "something that grows",
    "pictures only from the art library",
    "a picture on every screen",
    "independent review, no score below 3"
   ],
-  "ok": true
+  "ok": true,
+  "src": "052eae2289"
  },
  "g8-math/est9": {
   "exceptions": [],
@@ -6209,17 +6139,14 @@
    "teach (I do)",
    "together (we do)",
    "practice ladder",
-   "big hands-on moment",
-   "What went wrong?",
-   "mixed review",
    "check, no hints, new set on a fail",
-   "walk away with",
    "something that grows",
    "pictures only from the art library",
    "a picture on every screen",
    "independent review, no score below 3"
   ],
-  "ok": true
+  "ok": true,
+  "src": "c601361079"
  },
  "g8-math/exp9": {
   "exceptions": [],
@@ -6317,17 +6244,14 @@
    "teach (I do)",
    "together (we do)",
    "practice ladder",
-   "big hands-on moment",
-   "What went wrong?",
-   "mixed review",
    "check, no hints, new set on a fail",
-   "walk away with",
    "something that grows",
    "pictures only from the art library",
    "a picture on every screen",
    "independent review, no score below 3"
   ],
-  "ok": true
+  "ok": true,
+  "src": "a604b1e9f6"
  },
  "g8-math/real9": {
   "exceptions": [],
@@ -6359,17 +6283,14 @@
    "teach (I do)",
    "together (we do)",
    "practice ladder",
-   "big hands-on moment",
-   "What went wrong?",
-   "mixed review",
    "check, no hints, new set on a fail",
-   "walk away with",
    "something that grows",
    "pictures only from the art library",
    "a picture on every screen",
    "independent review, no score below 3"
   ],
-  "ok": true
+  "ok": true,
+  "src": "0859b50838"
  },
  "g8-math/root9": {
   "exceptions": [],
@@ -6467,17 +6388,14 @@
    "teach (I do)",
    "together (we do)",
    "practice ladder",
-   "big hands-on moment",
-   "What went wrong?",
-   "mixed review",
    "check, no hints, new set on a fail",
-   "walk away with",
    "something that grows",
    "pictures only from the art library",
    "a picture on every screen",
    "independent review, no score below 3"
   ],
-  "ok": true
+  "ok": true,
+  "src": "1b6a13f5c3"
  },
  "g8-math/tran9": {
   "exceptions": [],
@@ -6506,17 +6424,14 @@
    "teach (I do)",
    "together (we do)",
    "practice ladder",
-   "big hands-on moment",
-   "What went wrong?",
-   "mixed review",
    "check, no hints, new set on a fail",
-   "walk away with",
    "something that grows",
    "pictures only from the art library",
    "a picture on every screen",
    "independent review, no score below 3"
   ],
-  "ok": true
+  "ok": true,
+  "src": "2ff9da0ba6"
  },
  "geo1": {
   "exceptions": [],

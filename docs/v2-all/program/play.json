@@ -129,8 +129,8 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "dca802540",
-   "date": "2026-12-21"
+   "commit": "1fe66b5f3",
+   "date": "2026-12-22"
   },
   "g7-math/prop8": {
    "both": true,
@@ -140,8 +140,8 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "dca802540",
-   "date": "2026-12-21"
+   "commit": "1fe66b5f3",
+   "date": "2026-12-22"
   },
   "g7-math/rat8b": {
    "both": true,
@@ -151,8 +151,8 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "dca802540",
-   "date": "2026-12-21"
+   "commit": "1fe66b5f3",
+   "date": "2026-12-22"
   },
   "grammar/g4-31": {
    "both": true,
@@ -503,8 +503,8 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "dca802540",
-   "date": "2026-12-21"
+   "commit": "1fe66b5f3",
+   "date": "2026-12-22"
   },
   "g6-math/dec7": {
    "both": true,
@@ -525,8 +525,8 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "dca802540",
-   "date": "2026-12-21"
+   "commit": "1fe66b5f3",
+   "date": "2026-12-22"
   },
   "g6-math/pct7": {
    "both": true,
@@ -536,8 +536,8 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "dca802540",
-   "date": "2026-12-21"
+   "commit": "1fe66b5f3",
+   "date": "2026-12-22"
   },
   "g6-math/prob7": {
    "both": true,
@@ -547,8 +547,8 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "dca802540",
-   "date": "2026-12-21"
+   "commit": "1fe66b5f3",
+   "date": "2026-12-22"
   },
   "g5-math/mul6": {
    "both": true,
@@ -1765,8 +1765,8 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "dca802540",
-   "date": "2026-12-21"
+   "commit": "1fe66b5f3",
+   "date": "2026-12-22"
   },
   "g8-math/est9": {
    "both": true,
@@ -1776,8 +1776,8 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "dca802540",
-   "date": "2026-12-21"
+   "commit": "1fe66b5f3",
+   "date": "2026-12-22"
   },
   "g7-math/ineq8": {
    "both": true,
@@ -1787,8 +1787,8 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "dca802540",
-   "date": "2026-12-21"
+   "commit": "1fe66b5f3",
+   "date": "2026-12-22"
   },
   "g7-math/rat8a": {
    "both": true,
@@ -1798,8 +1798,8 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "dca802540",
-   "date": "2026-12-21"
+   "commit": "1fe66b5f3",
+   "date": "2026-12-22"
   },
   "grammar/g4-32": {
    "both": true,
@@ -2172,8 +2172,8 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "dca802540",
-   "date": "2026-12-21"
+   "commit": "1fe66b5f3",
+   "date": "2026-12-22"
   },
   "g6-math/stat7": {
    "both": true,
@@ -2183,8 +2183,8 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "dca802540",
-   "date": "2026-12-21"
+   "commit": "1fe66b5f3",
+   "date": "2026-12-22"
   },
   "g6-math/quad7": {
    "both": true,
@@ -3366,8 +3366,8 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "dca802540",
-   "date": "2026-12-21"
+   "commit": "5e3268dae",
+   "date": "2026-12-22"
   },
   "g8-math/fn9": {
    "both": true,
@@ -3410,8 +3410,8 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "dca802540",
-   "date": "2026-12-21"
+   "commit": "1fe66b5f3",
+   "date": "2026-12-22"
   },
   "g8-math/rep9": {
    "both": true,
@@ -3421,8 +3421,8 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "dca802540",
-   "date": "2026-12-21"
+   "commit": "1fe66b5f3",
+   "date": "2026-12-22"
   },
   "g7-math/story8": {
    "both": true,
@@ -3432,8 +3432,8 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "dca802540",
-   "date": "2026-12-21"
+   "commit": "1fe66b5f3",
+   "date": "2026-12-22"
   },
   "g7-math/simp8": {
    "both": true,
@@ -3443,8 +3443,8 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "dca802540",
-   "date": "2026-12-21"
+   "commit": "1fe66b5f3",
+   "date": "2026-12-22"
   },
   "grammar/g4-33": {
    "both": true,
@@ -3795,8 +3795,8 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "dca802540",
-   "date": "2026-12-21"
+   "commit": "1fe66b5f3",
+   "date": "2026-12-22"
   },
   "g3-math/per3": {
    "both": true,
@@ -3817,8 +3817,8 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "dca802540",
-   "date": "2026-12-21"
+   "commit": "1fe66b5f3",
+   "date": "2026-12-22"
   },
   "g6-math/area7": {
    "both": true,
@@ -3828,8 +3828,8 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "dca802540",
-   "date": "2026-12-21"
+   "commit": "1fe66b5f3",
+   "date": "2026-12-22"
   },
   "g5-math/div6b": {
    "both": true,
@@ -5011,8 +5011,8 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "dca802540",
-   "date": "2026-12-21"
+   "commit": "1fe66b5f3",
+   "date": "2026-12-22"
   },
   "g8-math/slope9": {
    "both": true,
@@ -5044,8 +5044,8 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "dca802540",
-   "date": "2026-12-21"
+   "commit": "1fe66b5f3",
+   "date": "2026-12-22"
   },
   "g8-math/data9": {
    "both": true,
@@ -5055,8 +5055,8 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "22e3687a3",
-   "date": "2026-12-21"
+   "commit": "1fe66b5f3",
+   "date": "2026-12-22"
   },
   "g7-math/scale8": {
    "both": true,
@@ -5066,8 +5066,8 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "dca802540",
-   "date": "2026-12-21"
+   "commit": "408554ee0",
+   "date": "2026-12-22"
   },
   "g7-math/dec8": {
    "both": true,
@@ -5088,8 +5088,8 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "dca802540",
-   "date": "2026-12-21"
+   "commit": "1fe66b5f3",
+   "date": "2026-12-22"
   },
   "grammar/g4-34": {
    "both": true,
@@ -5440,8 +5440,8 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "dca802540",
-   "date": "2026-12-21"
+   "commit": "1fe66b5f3",
+   "date": "2026-12-22"
   },
   "g6-math/frac7": {
    "both": true,
@@ -5451,8 +5451,8 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "dca802540",
-   "date": "2026-12-21"
+   "commit": "1fe66b5f3",
+   "date": "2026-12-22"
   },
   "g6-math/fdp7": {
    "both": true,
@@ -5473,8 +5473,8 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "dca802540",
-   "date": "2026-12-21"
+   "commit": "1fe66b5f3",
+   "date": "2026-12-22"
   },
   "g5-math/div6a": {
    "both": true,
