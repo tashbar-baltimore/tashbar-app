@@ -719,7 +719,7 @@
     'reading/r1-3': { game: 'word-tower', name: 'The Word Tower', skill: 'RDG.L01.03', does: 'guide the boat: the bank words' },
     'reading/r1-4': { game: 'word-tower', name: 'The Word Tower', skill: 'RDG.L01.04', does: 'guide the boat: first, next, last' },
     'reading/r1-5': { game: 'word-tower', name: 'The Word Tower', skill: 'RDG.L01.05', does: 'guide the boat: the mitzvah they do' },
-    'reading/t0002': { game: 'snowline', name: 'Snowline', skill: 'WS.G1.U11', does: 'ski the gates for words with a quiet e' },   /* RD1-FIX 2026-12-22: T-0002 is a quiet e lesson; The Word Tower skips it (rr2tower.js) */
+    'reading/t0002': { game: 'snowline', name: 'Snowline', skill: 'WS.G1.U09', does: 'ski the gates for words with a quiet e' },   /* RD1-FIX 2026-12-22: T-0002 is a quiet e lesson; The Word Tower skips it (rr2tower.js) */
     'reading/r2-1': { game: 'word-tower', name: 'The Word Tower', skill: 'RDG.L02.01', does: 'guide the boat: who, what, where, when' },
     'reading/r2-2': { game: 'word-tower', name: 'The Word Tower', skill: 'RDG.L02.02', does: 'guide the boat: why he did it' },
     'reading/r2-3': { game: 'word-tower', name: 'The Word Tower', skill: 'RDG.L02.03', does: 'guide the boat: first, next, last' },

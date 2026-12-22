@@ -5,7 +5,7 @@
    trap "not every word gets a quiet e" (hop, hope), and the library book The Cake Mistake (art g1-cake-cover, g1-cake-p1..p8; the
    Review Room read only its first 3 pages: here he reads the whole book, our own words for each picture).
    SKILL: read words with a quiet e in a story, and know them from the short word without it (no e: the vowel is short).
-   SHAPE (TEACH-PRACTICE-DEEPEN 1b, a game follows: Snowline, Level 1 Unit 11, magic e): Today, 2 warm-ups, Watch me then Together
+   SHAPE (TEACH-PRACTICE-DEEPEN 1b, a game follows: Snowline, Level 1 Unit 9, a with a quiet e: the book's words are mostly a_e): Today, 2 warm-ups, Watch me then Together
    for each of 3 teach cards, a Try of 6 done on the story, the check of 6 (a second set on a fail), Done.
    Rule 11 (Level 1): every word on screen is taught by the end of Word Study Level 1 (node docs/v2-all/program/rd-read.js reading/t0002).
    RD-READ-OK: zeidy, quiet, mistake
@@ -16,6 +16,8 @@
    Who's right?: Avi (we), Moshe (L3), Shimon (check). Builds on: Word Study Level 1, Units 9-11 (a_e, i_e, o_e, u_e). */
 var T = GR.tap, P = GR.pick, W = GR.who;
 var RT = 'Who\'s right?', FIT = 'Which word fits?', TAP1 = 'Tap the word with a quiet e.', TAP2 = 'Tap the 2 words with a quiet e.';
+/* Together: cap + e (card 1), Who's right? (card 2), then a fill-in and a tap (card 3). Fresh review 2 (rd1-fix-fresh2.json):
+   the taps count only words that end in a quiet e (no dives, smiles, rides), Hop's check names the cake. */
 var bl = function (s) { return '<b>' + s + '</b>'; };
 var plus = function (w) { return '<b>' + w + '</b> + e = ?'; };
 /* The Cake Mistake: one page per library picture, 3 short sentences each (6 words or fewer) */
@@ -32,7 +34,7 @@ var BOOK = [
 var PG = BOOK.map(function (b) { return b[0]; });
 RDU({
   story: BOOK.map(function (b) { return { text: b[0], pic: '/pics/' + b[1] + '.webp', alt: b[2] }; }),
-  id: 'rd-t0002', code: 'RDG.RR0002.L01', game: { game: 'snowline', skill: 'WS.G1.U11' }, shufPicks: true,
+  id: 'rd-t0002', code: 'RDG.RR0002.L01', game: { game: 'snowline', skill: 'WS.G1.U09' }, shufPicks: true,
   grower: { label: 'Cake book', slots: 40 },
   skill: 'I can read words with a quiet e in a story.',
   builds: 'Word Study Level 1, Units 9 to 11: words with a quiet e',
@@ -57,17 +59,17 @@ RDU({
       end: 'Read the e word. Then read the whole line.' }
   ],
   we: [
-    T('Abba can bake. Hop can sniff!', ['bake'], TAP1, 'b, a, k, e: <b>bake</b>. The e is quiet.', { hint: 'Find the word that ends in e.' }),
+    P('Add a quiet e to cap. What is the new word?', plus('cap'), ['cape', 'cap', 'cups'], 0, 'cap + e = <b>cape</b>. The a says its name.', { hint: 'The a says its name now.' }),
     W(RT, 'Which word has a quiet e?', ['Avi', 'wide'], ['Moshe', 'mix'], 0, '<b>wide</b> ends in a quiet e. Mix has no e.', { c: ['Dovid', 'his'], hint: 'Look at the end of each word.', pay: 'Avi got it!' }),
-    P(FIT, bl('Zeidy takes a ___. Yum!'), ['bite', 'pins', 'kits'], 0, 'Zeidy takes a <b>bite</b>. Yum!', { hint: 'Put each word in. Read the line.' }),
-    P('Add a quiet e to cap. What is the new word?', plus('cap'), ['cape', 'cap', 'cups'], 0, 'cap + e = <b>cape</b>. The a says its name.', { hint: 'The a says its name now.' })
+    P(FIT, bl('Hop takes a ___. Yum!'), ['bite', 'pins', 'kits'], 0, 'Hop takes a <b>bite</b>. Yum!', { hint: 'Put each word in. Read the line.' }),
+    T('Abba can bake. Hop can sniff!', ['bake'], TAP1, 'b, a, k, e: <b>bake</b>. The e is quiet.', { hint: 'Find the word that ends in e.' })
   ],
   levels: ['Try it'],
   /* find the quiet e words in the book */
   L1: [
     T('Shmuli and Abba bake a cake.', ['bake', 'cake'], TAP2, 'The quiet e: <b>bake</b>, <b>cake</b>.'),
-    T('He dives at the cake!', ['dives', 'cake'], TAP2, 'The quiet e: <b>dives</b>, <b>cake</b>.'),
-    T('But Abba smiles.', ['smiles'], TAP1, 'The quiet e: <b>smiles</b>.'),
+    T('Hop ate the cake!', ['ate', 'cake'], TAP2, 'The quiet e: <b>ate</b>, <b>cake</b>.'),
+    T('Abba has a smile.', ['smile'], TAP1, 'The quiet e: <b>smile</b>.'),
     T('He has a wide smile.', ['wide', 'smile'], TAP2, 'The quiet e: <b>wide</b>, <b>smile</b>.'),
     T('It is a fine cake!', ['fine', 'cake'], TAP2, 'The quiet e: <b>fine</b>, <b>cake</b>.'),
     T('Zeidy will like it.', ['like'], TAP1, 'The quiet e: <b>like</b>.')
@@ -92,14 +94,14 @@ RDU({
   ],
   /* the check: new words and new lines he has not met, and the book */
   check: [
-    T('Dov rides his bike home.', ['rides', 'bike', 'home'], 'Tap the 3 words with a quiet e.', 'The quiet e: <b>rides</b>, <b>bike</b>, <b>home</b>.'),
+    T('Dov rode his bike home.', ['rode', 'bike', 'home'], 'Tap the 3 words with a quiet e.', 'The quiet e: <b>rode</b>, <b>bike</b>, <b>home</b>.'),
     T('Eli has a cute cat.', ['cute'], TAP1, 'The quiet e: <b>cute</b>.'),
     P('Add a quiet e to pin. What is the new word?', plus('pin'), ['pine', 'pin', 'pins'], 0, 'pin + e = <b>pine</b>. The i says its name.'),
     P('Add a quiet e to hop. What is the new word?', plus('hop'), ['hope', 'hop', 'hops'], 0, 'hop + e = <b>hope</b>. The o says its name.'),
     P(FIT, bl('Dov can ___ a kite.'), ['make', 'mix', 'mops'], 0, 'Dov can <b>make</b> a kite.'),
     P(FIT, bl('Eli rode on a ___ in the sky.'), ['plane', 'plan', 'plans'], 0, 'A <b>plane</b> is in the sky.'),
     P('What is flat?', PG[4], ['the cake', 'the sack', 'Hop'], 0, 'It says: <b>the cake is flat</b>.'),
-    P('What does Hop do?', PG[3], ['He dives at the cake.', 'He bakes a big cake.', 'He takes a big bite.'], 0, 'It says: <b>he dives at the cake!</b>'),
+    P('What does Hop do to the cake?', PG[3], ['He dives at the cake.', 'He bakes a big cake.', 'He takes a big bite.'], 0, 'It says: <b>he dives at the cake!</b>'),
     W(RT, 'Which word has a quiet e?', ['Shimon', 'rope'], ['Naftali', 'rip'], 0, '<b>rope</b> ends in a quiet e. Rip has none.', { c: ['Yehuda', 'rot'] })
   ],
   done: { say: 'I can read words with a quiet e!', pic: '/pics/g1-cake-p8.webp', alt: 'Zeidy holds a piece of the flat cake while everyone laughs',

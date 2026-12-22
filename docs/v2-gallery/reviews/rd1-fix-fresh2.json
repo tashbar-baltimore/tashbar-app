@@ -1,0 +1,51 @@
+{"reviewer":"fresh agent (RD1-FIX review 2, not the builder)","date":"2026-12-22","lessons":{
+"reading/r1-3":{
+"verdict":"Fix first",
+"files_at":"532762a",
+"scores":{"skill":3,"hook":4,"review":3,"teach":3,"together":4,"practice":3,"big":3,"mistakes":3,"mixed":3,"check":3,"walkaway":3,"pictures":3,"words":4},
+"wrong_answers":[
+"Two right answers (check, FIT 3): 'The eggs are in the ___.' choices nest / send / hand. 'The eggs are in the hand' makes sense, and the same check has 'Chaim has an egg in his hand.' A boy who picks hand is marked wrong. Use choices nest / send / mitzvah (not tree: eggs in the tree also fits).",
+"All other items re-solved (hook, 2 warm, 4 Together, 6 L1, 6 L2, 6 L3, 8 check): one right answer each, keys right. Teach highlights land right: card 1 [1]=eggs [5]=nest; card 2 [8]=tree [5-8]=nest in a tree; card 3 [2-5]=send the mom off."
+],
+"must":[
+"Fix the check item 'The eggs are in the ___.' so hand is not a choice (see wrong_answers)."
+],
+"should":[
+"Earlier musts, checked: (1) Together now follows its Watch me (bank -> tap the 2 bank words; fit it -> FIT eggs; mitzvah -> Who's right send the mom off): FIXED. The last card also takes 'FIT ... nest in a ___' (tree), which is card 2's content and is teach 2's own text word for word; replace it with a new line or move it. (2) Bank items in every check draw: FIXED (traced mkSets: set 1 always has all 3 'Tap the bank word' items plus up to 2 FIT; set 2 falls back to check[4] and check[5], the hand and mitzvah taps, plus the 2 FIT/choice items left). But set 2 repeats those two taps from set 1; add 2 more bank items so the retake is fresh. (3) 'Tap the 2 bank words.' no longer names them and shows the bank strip: FIXED. (4) Halacha: teach 3 and L2 say send the mom off is the mitzvah, then we may take: FIXED.",
+"Teach 3 step 2 ('Then we may take an egg.') lights token 0 ('We'), which has nothing to do with the line; give it [] .",
+"'Tap the bank word' items with 'egg' in the line (hand item, mitzvah item): bank says 'eggs'; a boy who taps 'egg' is marked wrong. Fair as a look-alike only if a Watch me line says 'egg is not eggs'; otherwise drop 'egg' from those lines.",
+"Check 'What does the mom do?' (CH[5]): 'She sits on the eggs' is true in the story (page 2). Ask 'What does the mom do when Chaim waves?'",
+"L1 'Which bank word is in it?' is still letter matching (the word is printed above the choices). It is only drawn as the 1-in-3 choice, but cut it to 2 or replace with FIT items.",
+"Hook and pages use a dove 'in a green bush' while the story and hookb say tree; pick a tree nest picture or say bush.",
+"rd-read flags 'story' (grower 'Story shelf'), 'level', 'lesson', 'reading' on screen; rename the grower (e.g. 'Nest')."
+],
+"notes":[
+"Engine-wide, not this file: on check screens the '10 in a row! +$1.00' toast covers the bank strip and the question (1366 check 3); at 390 check 3 the picture panel is empty; a 2-sentence page splits 'he says.' into its own tap chip.",
+"Kodesh: a rebbe looks after it is live, as the file says."
+]},
+"reading/t0002":{
+"verdict":"Fix first",
+"files_at":"532762a",
+"scores":{"skill":4,"hook":4,"review":4,"teach":3,"together":3,"practice":4,"big":3,"mistakes":4,"mixed":3,"check":3,"walkaway":3,"pictures":4,"words":4},
+"wrong_answers":[
+"Two right answers (check, story proof): 'What does Hop do?' on page 4 becomes 'Tap the sentence that tells you' with 'Then Hop jumps up.' / 'He dives at the cake!' / 'No, Hop, no!'. 'Then Hop jumps up.' also tells what Hop does, and is marked wrong. Ask 'What does Hop do to the cake?' or add also: [0].",
+"All other items re-solved (hook, 2 warm, 4 Together, 6 L1, 6 L2, 6 L3, 9 check): one right answer each, keys right (each tap list has exactly the quiet e words; hop/hope/hip and back/bags fit-ins have one answer). Teach highlights land right: card 1 [1]=cap [5]=e [8]=cape; card 2 [2]=mix [7]=wide [8]=smile; card 3 [3]=bite [8]=fine [5-9]=It is a fine cake."
+],
+"must":[
+"Fix 'What does Hop do?' (see wrong_answers).",
+"Teach the quiet e before an ending: the lesson says 'A quiet e at the end', the hint says 'Find the word that ends in e', Who's right says 'Look at the end of each word', but L1 counts dives and smiles ('But Abba smiles.' has NO word that ends in e) and the check counts rides. Add one Watch me line (e.g. card 2: 'smiles: smile + s. The e is still quiet.') and a Together item with an -s word, or swap those items for words that end in e."
+],
+"should":[
+"Together order: card 1 (cap, cape: add an e) is followed by 'tap the word with a quiet e', and its own item ('Add a quiet e to cap') comes after card 3. Move 'cap + e' to follow card 1 and the bake tap after card 3, or write a new add-e item (cap is the exact Watch me example).",
+"Together after card 3 ('Zeidy takes a ___. Yum!') is teach 3's own sentence; use a new line.",
+"Game half: Snowline WS.G1.U11 is 'long o and long u words with magic e', but this lesson's words are almost all a_e and i_e (cake, bake, wide, smile, fine, like, bite). The game does not practise exactly this lesson's skill (GAME-HALVES rule). Point it at a mixed G1 U9-U11 magic-e set, or say why U11.",
+"Hook says 'Read a book' but he never reads the 8 pages through; pages appear only one at a time inside proof questions. Add a read-the-book step (one tap per page) or soften the hook.",
+"Warm-ups say 'long a' / 'long i' while the lesson says 'says its name'; say both once ('long a: the a says its name').",
+"L1 tap screens keep the last page picture, so 'It is a fine cake!' shows the flat-cake page (390 Try 1). Set each tap's picture to its own page."
+],
+"notes":[
+"Hop/hope trap and the hop + e item are good mistake work; the check mixes new words (rides, bike, home, cute, pine, rope) with book proofs, a real transfer check.",
+"Engine-wide, not this file: '10 in a row' toast over the check question (1366 check 1); Who's right said words are faint grey after the answer (390 we2).",
+"rd-read: 'study', 'level', 'units' on screen from the builds line (engine-wide)."
+]}
+}}

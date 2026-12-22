@@ -55,7 +55,7 @@ RDU({
       steps: [['A nest in a <b>hand</b>? No. It does not fit.', [], 'hB'], ['A nest is in a <b>tree</b>.', [8], 'hA'], ['Read it with the word. Does it fit? Yes.', [5, 6, 7, 8], 'hD']],
       end: 'Put the word in. Read it. Does it fit?' },
     { label: 'mitzvah', title: 'A big one: mitzvah', text: 'We must send the mom off.',
-      steps: [['<b>Send the mom off</b>. That is the <b>mitzvah</b>.', [2, 3, 4, 5], 'hA'], ['Then we may take an egg.', [0], 'hB']],
+      steps: [['<b>Send the mom off</b>. That is the <b>mitzvah</b>.', [2, 3, 4, 5], 'hA'], ['Then we may take an egg.', [], 'hB']],
       end: 'Send the mom off: that is the mitzvah. Then we may take an egg.' }
   ],
   we: [
@@ -92,12 +92,12 @@ RDU({
   check: [
     PB(FIT, bl('Chaim and Abba see a ___ in a tree.'), ['nest', 'hand', 'mitzvah'], 0, 'They see a <b>nest</b> in a tree.'),
     PB(FIT, 'The mom flaps off. ' + bl('Chaim waves his ___.'), ['hand', 'nest', 'send'], 0, 'Chaim waves his <b>hand</b>.'),
-    PB(FIT, bl('The eggs are in the ___.'), ['nest', 'send', 'hand'], 0, 'The eggs are in the <b>nest</b>.'),
+    PB(FIT, bl('The eggs are in the ___.'), ['nest', 'send', 'mitzvah'], 0, 'The eggs are in the <b>nest</b>.'),
     T('Abba and Chaim sit by a tree.', ['tree'], 'Tap the bank word.', 'The bank word: <b>tree</b>.', { show: BANKH }),
-    T('Chaim has an egg in his hand.', ['hand'], 'Tap the bank word.', 'The bank word: <b>hand</b>.', { show: BANKH }),
+    T('Chaim waves his hand at Abba.', ['hand'], 'Tap the bank word.', 'The bank word: <b>hand</b>.', { show: BANKH }),
     T(CH[4], ['mitzvah'], 'Tap the bank word.', 'The bank word: <b>mitzvah</b>.', { show: BANKH }),
     P('How many eggs does Chaim take?', CH[6], ['one', 'three', 'six'], 0, 'It says: Chaim takes <b>one</b> egg.'),
-    P('What does the mom do?', CH[5], ['She flaps off.', 'She sits on the eggs.', 'She naps.'], 0, 'It says: the mom <b>flaps off</b>.')
+    P('Chaim waves. What does the mom do?', CH[5], ['She flaps off.', 'She sits on the eggs.', 'She naps.'], 0, 'It says: the mom <b>flaps off</b>.')
   ],
   done: { say: 'I can use bank words!', pic: '/pics/dove-sitting-on-its-nest.webp', alt: 'A dove sitting on its nest in a green bush',
     made: 'The nest card', home: 'Tell it at home. Say the bank words.' }
