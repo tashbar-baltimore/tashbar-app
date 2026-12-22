@@ -126,7 +126,7 @@
   I.roll = function () { return roll(2 * R(2, 9), R(1, 2)); };
   var LEVELS = [
     { name: 'Level 1: the way around', n: 6, gen: function (k) { return [I.roll, I.measC, I.aroundR, I.whichC, I.measC, I.roll][k](); } },
-    { name: 'Level 2: the area', n: 6, gen: function (k) { return [I.measA, I.areaD, I.measA, I.whichA, I.measC, I.measA][k](); } },
+    { name: 'Level 2: the area', n: 6, gen: function (k) { return [I.measA, I.areaD, I.roll, I.whichA, I.measA, I.roll][k](); } },
     { name: 'Level 3: all of it', n: 6, gen: function (k) { return [I.back, I.measA, I.roll, I.word, I.measA, I.measC][k](); } }
   ];
   var checkSet = function () { return [I.measA(), I.whichC(), I.roll(), I.measC(), I.back(), I.measA()]; };

@@ -122,7 +122,7 @@ var GC_GAMES = typeof GC_GAMES === 'object' && GC_GAMES ? GC_GAMES : {};
   var m1 = at('M1');
   L.splice(m1, 0,
     { id: 'R1', ch: 'c3', op: '×', kind: 'rows', skill: 'MATH.OPS.L03.04', name: 'Rows of chairs', items: function () { var o = []; range(2, 5).forEach(function (a) { range(2, 6).forEach(function (b) { o.push([a, b]); }); }); return o; } },
-    { id: 'E1', ch: 'c3', op: '×', kind: 'groups', skill: 'MATH.OPS.L03.12', name: 'Equal groups of 2, 5, 10', items: function () { var o = []; [2, 5, 10].forEach(function (b) { range(1, 6).forEach(function (a) { o.push([a, b]); }); }); return o; } },
+    { id: 'E1', ch: 'c3', op: '×', kind: 'groups', skill: 'MATH.OPS.L03.12', name: 'Equal groups of 2, 5, 10', items: function () { var o = []; [2, 5, 10].forEach(function (b) { range(2, 5).forEach(function (a) { o.push([a, b]); }); }); return o; } },   /* G-SKY 2026-12-22: 2-5 groups, as g2-math/times0 teaches (L-23 HOS QUESTION) */
     { id: 'H1', ch: 'c3', op: '÷', kind: 'share', skill: 'MATH.OPS.L03.13', name: 'Fair shares', items: function () { var o = []; range(2, 5).forEach(function (b) { range(1, 5).forEach(function (q) { if (b * q <= 20) o.push([b * q, b]); }); }); return o; } });
   L.splice(at('D1'), 0, { id: 'D0', ch: 'c6', op: '÷', kind: 'share', skill: 'MATH.OPS.L04.07', name: 'Share or make groups', items: function () { var o = []; range(2, 6).forEach(function (b) { range(2, 8).forEach(function (q) { o.push([b * q, b]); }); }); return o; } });
   L.push({ id: 'TA', ch: 'c7', op: '×', kind: 'many', skill: 'MATH.OPS.L05.04', name: 'Times as many', items: function () { var o = []; range(2, 6).forEach(function (a) { range(3, 12).forEach(function (b) { o.push([a, b]); }); }); return o; } },
@@ -476,12 +476,15 @@ var GC_GAMES = typeof GC_GAMES === 'object' && GC_GAMES ? GC_GAMES : {};
   EX7.PL = function () { var o = [];
     [[1, 5, 6, 9, 9], [3, 3, 6, 8, 11], [4, 7, 8, 10, 10], [12, 12, 14, 15, 18], [2, 4, 6, 8, 8], [5, 5, 8, 10, 13]].forEach(function (h, k) {
       var cnt = {}; h.forEach(function (v) { cnt[v] = (cnt[v] || 0) + 1; });
-      var mode = +Object.keys(cnt).sort(function (a, b) { return cnt[b] - cnt[a]; })[0], med = h[(h.length - 1) / 2], lo = h[0], hi = h[h.length - 1], L = h.join(', ');
+      /* G-SKY 2026-12-22 (L-45-DNA pair 3): the heights come as they were measured, not in order: he puts them in order (the plot), then
+         crosses off from both ends, as plot5 teaches. The likely slip is the middle of the list as given. */
+      var PERM = [[3, 0, 4, 1, 2], [2, 4, 1, 0, 3], [1, 3, 0, 4, 2], [4, 2, 3, 0, 1]][k % 4], raw = PERM.map(function (i) { return h[i]; });
+      var mode = +Object.keys(cnt).sort(function (a, b) { return cnt[b] - cnt[a]; })[0], med = h[(h.length - 1) / 2], lo = h[0], hi = h[h.length - 1], L = raw.join(', '), SO = h.join(', ');
       var v = h[1 + k % 2], taller = h.filter(function (x) { return x > v; }).length, atLeast = h.filter(function (x) { return x >= v; }).length;
       o.push([mode, 0, 'Heights: ' + L + ' cm. Mode = {in} cm', 'The seedlings are ' + L + ' centimeters. What is the mode?', 'The mode is the height with the most: ' + cnt[mode] + ' seedlings are ' + mode + ' cm.', cnt[mode]]);
-      o.push([med, 0, 'Heights: ' + L + ' cm. Median = {in} cm', 'The seedlings are ' + L + ' centimeters. What is the median?', h.length + ' seedlings. The middle one is number ' + (h.length + 1) / 2 + ': ' + med + ' cm.', (lo + hi) / 2]);
+      o.push([med, 0, 'Heights: ' + L + ' cm. Median = {in} cm', 'The seedlings are ' + L + ' centimeters. What is the median?', 'In order: ' + SO + '. Cross off one from each end, twice: the middle is ' + med + ' cm.', raw[2] !== med ? raw[2] : (lo + hi) / 2]);
       o.push([hi - lo, 0, 'Heights: ' + L + ' cm. Range = {in} cm', 'The seedlings are ' + L + ' centimeters. What is the range?', 'Tallest ' + hi + ', shortest ' + lo + ': ' + hi + ' \u2212 ' + lo + ' = ' + (hi - lo) + ' cm.', hi]);
-      o.push([taller, 0, 'Heights: ' + L + ' cm. Taller than ' + v + ' = {in}', 'The seedlings are ' + L + ' centimeters. How many are taller than ' + v + '?', 'Only the ones after ' + v + ': ' + taller + '. ' + v + ' cm itself is not taller.', atLeast]); });
+      o.push([taller, 0, 'Heights: ' + L + ' cm. Taller than ' + v + ' = {in}', 'The seedlings are ' + L + ' centimeters. How many are taller than ' + v + '?', 'In order: ' + SO + '. Only the ones after ' + v + ': ' + taller + '. ' + v + ' cm itself is not taller.', atLeast]); });
     return o; };
   EX7.NG = function () { var o = [];
     [[4, 9], [6, 3], [2, 8], [5, 5], [7, 12], [3, 10]].forEach(function (x) { var a = x[0], b = x[1], n = a + b;
@@ -494,9 +497,11 @@ var GC_GAMES = typeof GC_GAMES === 'object' && GC_GAMES ? GC_GAMES : {};
       o.push([c, 0, 'Colder of \u2212' + a + '\u00b0 and \u2212' + b + '\u00b0 = \u2212{in}\u00b0', 'Which is colder, minus ' + a + ' degrees or minus ' + b + ' degrees?', '\u2212' + c + '\u00b0 is ' + c + ' below 0, further down. Lower is colder.', Math.min(a, b)]); });
     return o; };
   EX7.AN = function () { var o = [];
-    [[40, 'inside'], [30, 'outside'], [60, 'inside'], [120, 'outside'], [150, 'inside'], [20, 'outside']].forEach(function (x) { var d = x[0], ins = x[1] === 'inside', other = 180 - d;
-      o.push([d, 0, 'From the ' + x[1] + ' 0: ' + (ins ? d + ' inside, ' + other + ' outside' : other + ' inside, ' + d + ' outside') + '. Angle = {in}\u00b0',
-        'One ray sits on the 0 of the ' + x[1] + ' row. The other ray points at ' + (ins ? d + ' inside and ' + other + ' outside' : other + ' inside and ' + d + ' outside') + '. How many degrees?',
+    [[40, 'inside'], [30, 'outside'], [60, 'inside'], [120, 'outside'], [150, 'inside'], [20, 'outside']].forEach(function (x, k) { var d = x[0], ins = x[1] === 'inside', other = 180 - d;
+      /* G-SKY 2026-12-22 (L-45-DNA pair 3): the two numbers come in either order, so he must find the row of his 0, never the first number */
+      var inN = ins ? d : other, outN = ins ? other : d, two = Math.floor(k / 2) % 2 ? outN + ' outside, ' + inN + ' inside' : inN + ' inside, ' + outN + ' outside';
+      o.push([d, 0, 'From the ' + x[1] + ' 0: ' + two + '. Angle = {in}\u00b0',
+        'One ray sits on the 0 of the ' + x[1] + ' row. The other ray points at ' + two.replace(', ', ' and ') + '. How many degrees?',
         'On the ' + x[1] + ' 0: read the ' + x[1] + ' row. ' + d + '\u00b0, ' + (d < 90 ? 'less than 90.' : 'more than 90.'), other]); });
     [[30, 40], [45, 25], [60, 50], [35, 55], [80, 20], [70, 45]].forEach(function (x) { var a = x[0], b = x[1];
       o.push([a + b, 0, a + '\u00b0 + ' + b + '\u00b0 side by side = {in}\u00b0', 'An angle of ' + a + ' degrees and one of ' + b + ' degrees sit side by side. How many degrees in all?', 'Add the parts: ' + a + ' + ' + b + ' = ' + (a + b) + '\u00b0.', Math.abs(a - b)]); });
@@ -527,8 +532,31 @@ var GC_GAMES = typeof GC_GAMES === 'object' && GC_GAMES ? GC_GAMES : {};
     [2, 4, 6, 8, 10, 12].forEach(function (h) { var V = Math.round(78.5 * h);
       o.push([h, 0, 'Cylinder: r = 5, V = ' + V + '. h = {in}', 'A cylinder has radius 5 and volume ' + V + '. How high is it?', 'Base: 3.14 \u00d7 5 \u00d7 5 = 78.5. ' + V + ' \u00f7 78.5 = ' + h + '.', 5 * h]); });
     return o; };
+  /* G-SKY (2026-12-22): the game half of g4-math/fact5 and cmp5 practises what those lessons teach (L-45 pair 3, "FP only drills the
+     missing factor; TA only times as many"). F5: rolls in equal rows (left over), how many factor pairs, which is prime, multiples.
+     T5: Tzvi's and Abba's kugel pans: times as many OR more than (he must read which), share back, how many times. Whole numbers. */
+  EX7.F5 = function () { var o = [];
+    [[25, 4], [29, 3], [34, 5], [38, 6], [44, 7], [27, 5], [31, 4], [46, 8]].forEach(function (x) { var n = x[0], r = x[1], l = n % r;
+      o.push([l, 0, n + ' rolls in ' + r + ' equal rows. Left over = {in}', n + ' rolls go in ' + r + ' equal rows. How many are left over?', r + ' \u00d7 ' + Math.floor(n / r) + ' = ' + (n - l) + '. ' + n + ' \u2212 ' + (n - l) + ' = ' + l + ' left over, so ' + r + ' is not a factor of ' + n + '.', l + 1]); });
+    [[12, 3], [16, 3], [18, 3], [20, 3], [24, 4], [30, 4], [36, 5], [40, 4], [28, 3], [32, 3]].forEach(function (x) { var n = x[0], k = x[1], ps = [];
+      for (var a = 1; a * a <= n; a++) if (n % a === 0) ps.push(a + ' \u00d7 ' + n / a);
+      o.push([k, 0, 'Factor pairs of ' + n + ': how many? {in}', 'How many factor pairs does ' + n + ' have?', 'Start at 1 and go up: ' + ps.join(', ') + '. That is ' + k + ' pairs.', k - 1]); });
+    [[21, 23, 25], [27, 29, 33], [15, 17, 21], [35, 37, 39], [49, 51, 53], [9, 11, 15], [39, 41, 45], [55, 57, 59]].forEach(function (x) {
+      var p = x.filter(function (n) { for (var d = 2; d * d <= n; d++) if (n % d === 0) return false; return true; })[0], c = x.filter(function (n) { return n !== p; })[0], f = 2; while (c % f) f++;
+      o.push([p, 0, 'Which is prime? ' + x.join(', ') + '. Prime = {in}', 'Which number is prime: ' + x.join(', ') + '?', p + ' makes only 1 row (1 \u00d7 ' + p + '): prime. ' + c + ' = ' + f + ' \u00d7 ' + c / f + ': composite.', c]); });
+    [[6, 4], [7, 6], [8, 5], [9, 7], [4, 9], [12, 3], [11, 5], [5, 8]].forEach(function (x) { var k = x[0], r = x[1], m = k * r;
+      o.push([m, 0, 'Rows of ' + k + '. Row ' + r + ' ends at {in}', 'Rows of ' + k + '. What total is at the end of row ' + r + '?', 'Count by ' + k + 's, ' + r + ' times: ' + r + ' \u00d7 ' + k + ' = ' + m + '. ' + m + ' is a multiple of ' + k + '.', m + k]); });
+    return o; };
+  EX7.T5 = function () { var o = [];
+    [[4, 3], [6, 2], [5, 4], [7, 3], [3, 5], [8, 4], [9, 2], [6, 5]].forEach(function (x) { var t = x[0], k = x[1];
+      o.push([t * k, 0, 'Tzvi: ' + t + ' pans. Abba: ' + k + ' times as many. Abba = {in}', 'Tzvi has ' + t + ' pans. Abba has ' + k + ' times as many. How many pans does Abba have?', 'Times as many: ' + k + ' boxes of ' + t + '. ' + k + ' \u00d7 ' + t + ' = ' + t * k + '.', t + k]);
+      o.push([t + k, 0, 'Tzvi: ' + t + ' pans. Abba: ' + k + ' more. Abba = {in}', 'Tzvi has ' + t + ' pans. Abba has ' + k + ' more. How many pans does Abba have?', 'More than: ' + k + ' single pans, not boxes. ' + t + ' + ' + k + ' = ' + (t + k) + '.', t * k]); });
+    [[24, 3], [20, 4], [18, 2], [35, 5], [42, 6], [32, 4]].forEach(function (x) { var a = x[0], k = x[1], t = a / k;
+      o.push([t, 0, 'Abba: ' + a + ' pans, ' + k + ' times as many as Tzvi. Tzvi = {in}', 'Abba has ' + a + ' pans. That is ' + k + ' times as many as Tzvi. How many does Tzvi have?', 'Share ' + a + ' into ' + k + ' same boxes: ' + a + ' \u00f7 ' + k + ' = ' + t + '.', a * k]);
+      o.push([k, 0, 'Abba: ' + a + '. Tzvi: ' + t + '. How many times as many? {in}', 'Abba has ' + a + ' pans and Tzvi has ' + t + '. Abba has how many times as many?', 'How many boxes of ' + t + ' make ' + a + '? ' + a + ' \u00f7 ' + t + ' = ' + k + '.', a - t]); });
+    return o; };
   (function () { var at = function (id) { for (var i = 0; i < L.length; i++) if (L[i].id === id) return i + 1; throw new Error('Sky: no level ' + id); };
-    L.splice(at('FP'), 0, { id: 'AA', ch: 'c7', op: 'ex', skill: 'MATH.MEAS.L05.02', name: 'Area: rows times a row', items: EX7.AA }, { id: 'AR', ch: 'c7', op: 'ex', skill: 'MATH.MEAS.L05.02', name: 'Area and perimeter', items: EX7.AR },
+    L.splice(at('FP'), 0, { id: 'T5', ch: 'c7', op: 'ex', skill: 'g4-math/cmp5', name: 'Times as many or more', items: EX7.T5 }, { id: 'F5', ch: 'c7', op: 'ex', skill: 'g4-math/fact5', name: 'Rows, pairs and primes', items: EX7.F5 }, { id: 'AA', ch: 'c7', op: 'ex', skill: 'MATH.MEAS.L05.02', name: 'Area: rows times a row', items: EX7.AA }, { id: 'AR', ch: 'c7', op: 'ex', skill: 'MATH.MEAS.L05.02', name: 'Area and perimeter', items: EX7.AR },
       { id: 'UN', ch: 'c7', op: 'ex', skill: 'MATH.MEAS.L05.01', name: 'Change units', items: EX7.UN },
       { id: 'PL', ch: 'c7', op: 'ex', skill: 'MATH.STAT.L05.01', name: 'Mode and median', items: EX7.PL },
       { id: 'NG', ch: 'c7', op: 'ex', skill: 'g4-math/neg5', name: 'Below zero', items: EX7.NG },

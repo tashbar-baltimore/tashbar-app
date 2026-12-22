@@ -25,8 +25,11 @@ name I first used (`tree` in gcf7, `steps` in dec8): mine are `ftree` and `dstep
 ## Review 1 done
 `m678-s1-fresh.json`: no wrong answers; 5 Fix first, all must-fixes fixed (see the commit 'fresh review fixes').
 
+## Review 2 done
+`m678-s1-fresh2.json`: no wrong answers; circ8 and geo8 must-fixes fixed (commit 978831bdb). Should-fix left: dec7 'Mark it on the board' 9 of 24; dec8 phone working lines about 10 px; root9 number-line taps about 20 px on a phone; gcf7 tree text small on a phone.
+
 ## Next step
-Re-review `m678-s1-fresh2.json` (supersedes); then a person look. Earlier plan: fresh review (a reviewer that did not build them): `docs/v2-gallery/reviews/m678-s1-fresh.json`. Fix its MUSTs and any
+A person looks at both sizes. Earlier plan: fresh review (a reviewer that did not build them): `docs/v2-gallery/reviews/m678-s1-fresh.json`. Fix its MUSTs and any
 wrong answer, re-run mistakes.js and the robot on what changes, `ledger.js --play`, then a person looks at both sizes.
 
 ## How to run the checks

@@ -584,7 +584,8 @@ RDR(Object.assign({ code: 'RDG.RR0049.L07', game: { game: 'word-tower', skill: '
        ],
        "answer": "You hear how slow and tiring the work was.",
        "proof": [
-        "He yawned and rubbed his eyes."
+        "He yawned and rubbed his eyes.",
+        "At bedtime, he finally closed his notebook on the last page."
        ],
        "pickHint": "Say it aloud: scratch, scratch, scratch. Does it end soon? Read how he felt.",
        "hint": "Tap what Yosef did with his eyes.",
