@@ -7257,6 +7257,314 @@
    "nfails": 0,
    "commit": "35ffb50bd",
    "date": "2026-12-22"
+  },
+  "g3-words/ws1": {
+   "both": true,
+   "sizes": [
+    "1366",
+    "390"
+   ],
+   "fails": [],
+   "nfails": 0,
+   "commit": "c293d2add",
+   "date": "2026-12-22"
+  },
+  "g3-words/ws2": {
+   "both": true,
+   "sizes": [
+    "1366",
+    "390"
+   ],
+   "fails": [],
+   "nfails": 0,
+   "commit": "c293d2add",
+   "date": "2026-12-22"
+  },
+  "g3-words/ws3": {
+   "both": true,
+   "sizes": [
+    "1366",
+    "390"
+   ],
+   "fails": [],
+   "nfails": 0,
+   "commit": "c293d2add",
+   "date": "2026-12-22"
+  },
+  "g3-words/ws4": {
+   "both": true,
+   "sizes": [
+    "1366",
+    "390"
+   ],
+   "fails": [],
+   "nfails": 0,
+   "commit": "c293d2add",
+   "date": "2026-12-22"
+  },
+  "g3-words/ws5": {
+   "both": true,
+   "sizes": [
+    "1366",
+    "390"
+   ],
+   "fails": [],
+   "nfails": 0,
+   "commit": "c293d2add",
+   "date": "2026-12-22"
+  },
+  "g3-words/ws6": {
+   "both": true,
+   "sizes": [
+    "1366",
+    "390"
+   ],
+   "fails": [],
+   "nfails": 0,
+   "commit": "c293d2add",
+   "date": "2026-12-22"
+  },
+  "g3-words/ws7": {
+   "both": true,
+   "sizes": [
+    "1366",
+    "390"
+   ],
+   "fails": [],
+   "nfails": 0,
+   "commit": "c293d2add",
+   "date": "2026-12-22"
+  },
+  "g3-words/ws8": {
+   "both": true,
+   "sizes": [
+    "1366",
+    "390"
+   ],
+   "fails": [],
+   "nfails": 0,
+   "commit": "c293d2add",
+   "date": "2026-12-22"
+  },
+  "g3-words/ws9": {
+   "both": true,
+   "sizes": [
+    "1366",
+    "390"
+   ],
+   "fails": [],
+   "nfails": 0,
+   "commit": "c293d2add",
+   "date": "2026-12-22"
+  },
+  "g3-words/ws10": {
+   "both": true,
+   "sizes": [
+    "1366",
+    "390"
+   ],
+   "fails": [],
+   "nfails": 0,
+   "commit": "c293d2add",
+   "date": "2026-12-22"
+  },
+  "g3-words/ws11": {
+   "both": true,
+   "sizes": [
+    "1366",
+    "390"
+   ],
+   "fails": [],
+   "nfails": 0,
+   "commit": "c293d2add",
+   "date": "2026-12-22"
+  },
+  "g3-words/ws12": {
+   "both": true,
+   "sizes": [
+    "1366",
+    "390"
+   ],
+   "fails": [],
+   "nfails": 0,
+   "commit": "c293d2add",
+   "date": "2026-12-22"
+  },
+  "g3-words/ws15": {
+   "both": true,
+   "sizes": [
+    "1366",
+    "390"
+   ],
+   "fails": [],
+   "nfails": 0,
+   "commit": "c293d2add",
+   "date": "2026-12-22"
+  },
+  "g3-words/ws17": {
+   "both": true,
+   "sizes": [
+    "1366",
+    "390"
+   ],
+   "fails": [],
+   "nfails": 0,
+   "commit": "c293d2add",
+   "date": "2026-12-22"
+  },
+  "g3-words/ws18": {
+   "both": true,
+   "sizes": [
+    "1366",
+    "390"
+   ],
+   "fails": [],
+   "nfails": 0,
+   "commit": "c293d2add",
+   "date": "2026-12-22"
+  },
+  "g3-words/ws19": {
+   "both": true,
+   "sizes": [
+    "1366",
+    "390"
+   ],
+   "fails": [],
+   "nfails": 0,
+   "commit": "c293d2add",
+   "date": "2026-12-22"
+  },
+  "g3-words/ws21": {
+   "both": true,
+   "sizes": [
+    "1366",
+    "390"
+   ],
+   "fails": [],
+   "nfails": 0,
+   "commit": "c293d2add",
+   "date": "2026-12-22"
+  },
+  "g3-words/ws23": {
+   "both": true,
+   "sizes": [
+    "1366",
+    "390"
+   ],
+   "fails": [],
+   "nfails": 0,
+   "commit": "c293d2add",
+   "date": "2026-12-22"
+  },
+  "g3-words/ws24": {
+   "both": true,
+   "sizes": [
+    "1366",
+    "390"
+   ],
+   "fails": [],
+   "nfails": 0,
+   "commit": "c293d2add",
+   "date": "2026-12-22"
+  },
+  "g3-words/ws13": {
+   "both": true,
+   "sizes": [
+    "1366",
+    "390"
+   ],
+   "fails": [],
+   "nfails": 0,
+   "commit": "f889d5d8f",
+   "date": "2026-12-22"
+  },
+  "g3-words/ws14": {
+   "both": true,
+   "sizes": [
+    "1366",
+    "390"
+   ],
+   "fails": [],
+   "nfails": 0,
+   "commit": "f889d5d8f",
+   "date": "2026-12-22"
+  },
+  "g3-words/ws16": {
+   "both": true,
+   "sizes": [
+    "1366",
+    "390"
+   ],
+   "fails": [],
+   "nfails": 0,
+   "commit": "f889d5d8f",
+   "date": "2026-12-22"
+  },
+  "g3-words/ws22": {
+   "both": true,
+   "sizes": [
+    "1366",
+    "390"
+   ],
+   "fails": [],
+   "nfails": 0,
+   "commit": "f889d5d8f",
+   "date": "2026-12-22"
+  },
+  "g3-words/ws25": {
+   "both": true,
+   "sizes": [
+    "1366",
+    "390"
+   ],
+   "fails": [],
+   "nfails": 0,
+   "commit": "f889d5d8f",
+   "date": "2026-12-22"
+  },
+  "g3-words/ws26": {
+   "both": true,
+   "sizes": [
+    "1366",
+    "390"
+   ],
+   "fails": [],
+   "nfails": 0,
+   "commit": "f889d5d8f",
+   "date": "2026-12-22"
+  },
+  "g3-words/ws27": {
+   "both": true,
+   "sizes": [
+    "1366",
+    "390"
+   ],
+   "fails": [],
+   "nfails": 0,
+   "commit": "f889d5d8f",
+   "date": "2026-12-22"
+  },
+  "g3-words/ws28": {
+   "both": true,
+   "sizes": [
+    "1366",
+    "390"
+   ],
+   "fails": [],
+   "nfails": 0,
+   "commit": "f889d5d8f",
+   "date": "2026-12-22"
+  },
+  "g3-words/ws20": {
+   "both": true,
+   "sizes": [
+    "1366",
+    "390"
+   ],
+   "fails": [],
+   "nfails": 0,
+   "commit": "99de9d275",
+   "date": "2026-12-22"
   }
  },
  "note": "Robot play (v2/tests/g2-math-pv.js): 1366x768 all right, 390x844 with misses. A robot play is not a person looking."

@@ -15,14 +15,14 @@ Seats are from STATUS.md (sections F, H). Grammar, Writing, Science, History and
 | Math | 2 | 28 | 28 | 28 | 28 | 28 | 28 | 28 | L-23 |
 | Math | 3 | 29 | 29 | 28 | 28 | 28 | 29 | 29 | L-23 |
 | Math | 4 | 29 | 29 | 26 | 29 | 29 | 29 | 28 | L-45 |
-| Math | 5 | 14 | 14 | 3 | 14 | 14 | 14 | 13 | L-45 |
+| Math | 5 | 14 | 14 | 13 | 14 | 14 | 14 | 13 | L-45 |
 | Math | 6 | 17 | 17 | 15 | 17 | 17 | 17 | 17 | L-68 |
 | Math | 7 | 13 | 13 | 10 | 13 | 13 | 13 | 13 | L-68 |
 | Math | 8 | 17 | 17 | 15 | 17 | 17 | 17 | 17 | L-68 |
 | Word Study and Spelling | K | 46 | 46 | 0 | 0 | 46 | 46 | 39 | WS1 |
 | Word Study and Spelling | 1 | 23 | 23 | 21 | 23 | 23 | 23 | 23 | WS1 |
 | Word Study and Spelling | 2 | 30 | 30 | 30 | 30 | 30 | 30 | 30 | WS2 |
-| Word Study and Spelling | 3 | 28 | 28 | 0 | 0 | 28 | 0 | 0 | WS3 |
+| Word Study and Spelling | 3 | 28 | 28 | 0 | 0 | 28 | 0 | 28 | WS3 |
 | Word Study and Spelling | 4 | 28 | 28 | 28 | 28 | 28 | 28 | 28 | WS4 |
 | Word Study and Spelling | 5 | 28 | 28 | 28 | 28 | 28 | 28 | 14 | WS5 |
 | Word Study and Spelling | 6 | 16 | 16 | 16 | 16 | 16 | 16 | 16 | WS6 |
@@ -46,7 +46,7 @@ Seats are from STATUS.md (sections F, H). Grammar, Writing, Science, History and
 | Science (Niflaos HaBorei) | 1-8 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | no seat yet |
 | History and geography | 2-8 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | no seat yet |
 | Financial literacy | 6-8 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | no seat yet |
-| **All** | | **781** | **760** | **496** | **553** | **753** | **650** | **639** | |
+| **All** | | **781** | **760** | **506** | **553** | **753** | **650** | **667** | |
 
 ## MONDAY: what is left in every required unit (finish 2026-12-28)
 
@@ -61,7 +61,7 @@ Required: Math, Word Study and Spelling, Grammar, capitals and punctuation, Read
 | Math | 2 | 28 | 0 | 0 | 0 | 0 | 28 |
 | Math | 3 | 29 | 0 | 1 | 1 | 14 | 13 |
 | Math | 4 | 29 | 0 | 0 | 3 | 23 | 3 |
-| Math | 5 | 14 | 0 | 0 | 11 | 3 | 0 |
+| Math | 5 | 14 | 0 | 0 | 2 | 3 | 9 |
 | Math | 6 | 17 | 0 | 0 | 2 | 0 | 15 |
 | Math | 7 | 13 | 0 | 0 | 3 | 0 | 10 |
 | Math | 8 | 17 | 0 | 0 | 2 | 1 | 14 |
@@ -87,7 +87,7 @@ Required: Math, Word Study and Spelling, Grammar, capitals and punctuation, Read
 | Reading comprehension | 6 | 13 | 0 | 0 | 0 | 13 | 0 |
 | Reading comprehension | 7 | 12 | 0 | 0 | 4 | 8 | 0 |
 | Reading comprehension | 8 | 12 | 0 | 0 | 5 | 7 | 0 |
-| **All required** | | **776** | **19** | **4** | **157** | **248** | **348** |
+| **All required** | | **776** | **19** | **4** | **148** | **248** | **357** |
 
 **Not required for Monday:** Writing 4 (1), Writing 6 (1), Science (Niflaos HaBorei) 1-8 (1), History and geography 2-8 (1), Financial literacy 6-8 (1). Not in the Monday core (the Royal Road order, HoS 2026-12-20 decision 4: math, word study and spelling, grammar, reading comprehension). Listed, never dropped. HOS QUESTION: are Writing, Science, History and Financial literacy out of the Monday core?
 
@@ -107,9 +107,10 @@ Required: Math, Word Study and Spelling, Grammar, capitals and punctuation, Read
 | M4-VERIFY | Math | 4 | VERIFY (checks) | 15 | L-45-PV session_01BjtXCU9FTcXa3q6z37jCsb (coordinates the L-45-* parts already claimed on STATUS F) | L-68 (fresh reviewer agent) | 2026-12-26 | `g4-math/pv5a` `g4-math/pv5b` `g4-math/pv5c` `g4-math/pv5d` `g4-math/expr5` `g4-math/word5` `g4-math/ang5` `g4-math/efr5` `g4-math/mix5` `g4-math/afr5` `g4-math/dec5` `g4-math/unit5` `g4-math/area5` `g4-math/plot5` `g4-math/neg5` |
 | M4-VERIFY-G4-FIX | Math | 4 | VERIFY (checks) | 8 | G4-FIX (session_011zsETLPEPqzVHRfAgcdjBz (taken 2026-12-22 04:55 UTC: L-45-PV quiet since 12-21 17:52, two-hour rule): M4-FIX g4-math add5 sub5 mul5b mul5a mul5c div5a div5b shp5 adec5 grid5 and g5-math/div6b; branch claude/hopeful-heisenberg-lwvu4p, merged into v2-all after every step) | COORD | 2026-12-26 | `g4-math/add5` `g4-math/sub5` `g4-math/mul5b` `g4-math/mul5a` `g4-math/mul5c` `g4-math/div5a` `g4-math/div5b` `g4-math/grid5` |
 | M4-VERIFY | Math | 4 | VERIFY (look) | 3 | L-45-PV session_01BjtXCU9FTcXa3q6z37jCsb (coordinates the L-45-* parts already claimed on STATUS F) | L-68 (fresh reviewer agent) | 2026-12-27 | `g4-math/fact12` `g4-math/cmp5` `g4-math/fact5` |
-| M5-FIX-L68-REST | Math | 5 | FIX | 10 | L68-REST (session_01MRZDZMb6rhpdKjXMsqWthH (new seat 2026-12-22 04:50 UTC; L-68 quiet since 12-21 15:37, two-hour rule): M6-FIX exp7 fdp7 quad7 and M8-FIX fn9 solve9 sys9 tran9 (not the S1-only ones S1-FIX took); branch claude/compassionate-cannon-x23m69, merged into v2-all; 2026-12-22 06:40 UTC also takes L-68's VERIFY batches M6-VERIFY, M7-VERIFY, M8-VERIFY (28 lessons: rules check and robot play on current files, fix what fails); 2026-12-22 05:20 UTC also takes L-45-G5MULDIV's M5-FIX (g5 pv6a mul6 div6a ord6 expr6 eq6 mdec6 vol6 cgrid6 conv6) and M5-VERIFY (ufr6 mfr6 dfr6): quiet since 12-21 17:34) | L-45-MEAS | 2026-12-25 | `g5-math/pv6a` `g5-math/mul6` `g5-math/div6a` `g5-math/ord6` `g5-math/expr6` `g5-math/eq6` `g5-math/mdec6` `g5-math/vol6` `g5-math/cgrid6` `g5-math/conv6` |
+| M5-FIX-L68-REST | Math | 5 | FIX | 1 | L68-REST (session_01MRZDZMb6rhpdKjXMsqWthH (new seat 2026-12-22 04:50 UTC; L-68 quiet since 12-21 15:37, two-hour rule): M6-FIX exp7 fdp7 quad7 and M8-FIX fn9 solve9 sys9 tran9 (not the S1-only ones S1-FIX took); branch claude/compassionate-cannon-x23m69, merged into v2-all; 2026-12-22 06:40 UTC also takes L-68's VERIFY batches M6-VERIFY, M7-VERIFY, M8-VERIFY (28 lessons: rules check and robot play on current files, fix what fails); 2026-12-22 05:20 UTC also takes L-45-G5MULDIV's M5-FIX (g5 pv6a mul6 div6a ord6 expr6 eq6 mdec6 vol6 cgrid6 conv6) and M5-VERIFY (ufr6 mfr6 dfr6): quiet since 12-21 17:34) | L-45-MEAS | 2026-12-25 | `g5-math/cgrid6` |
 | M5-FIX-G4-FIX | Math | 5 | FIX | 1 | G4-FIX (session_011zsETLPEPqzVHRfAgcdjBz (taken 2026-12-22 04:55 UTC: L-45-PV quiet since 12-21 17:52, two-hour rule): M4-FIX g4-math add5 sub5 mul5b mul5a mul5c div5a div5b shp5 adec5 grid5 and g5-math/div6b; branch claude/hopeful-heisenberg-lwvu4p, merged into v2-all after every step) | COORD | 2026-12-25 | `g5-math/div6b` |
 | M5-VERIFY-L68-REST | Math | 5 | VERIFY (checks) | 3 | L68-REST (session_01MRZDZMb6rhpdKjXMsqWthH (new seat 2026-12-22 04:50 UTC; L-68 quiet since 12-21 15:37, two-hour rule): M6-FIX exp7 fdp7 quad7 and M8-FIX fn9 solve9 sys9 tran9 (not the S1-only ones S1-FIX took); branch claude/compassionate-cannon-x23m69, merged into v2-all; 2026-12-22 06:40 UTC also takes L-68's VERIFY batches M6-VERIFY, M7-VERIFY, M8-VERIFY (28 lessons: rules check and robot play on current files, fix what fails); 2026-12-22 05:20 UTC also takes L-45-G5MULDIV's M5-FIX (g5 pv6a mul6 div6a ord6 expr6 eq6 mdec6 vol6 cgrid6 conv6) and M5-VERIFY (ufr6 mfr6 dfr6): quiet since 12-21 17:34) | L-45-MEAS | 2026-12-26 | `g5-math/ufr6` `g5-math/mfr6` `g5-math/dfr6` |
+| M5-VERIFY-L68-REST | Math | 5 | VERIFY (look) | 9 | L68-REST (session_01MRZDZMb6rhpdKjXMsqWthH (new seat 2026-12-22 04:50 UTC; L-68 quiet since 12-21 15:37, two-hour rule): M6-FIX exp7 fdp7 quad7 and M8-FIX fn9 solve9 sys9 tran9 (not the S1-only ones S1-FIX took); branch claude/compassionate-cannon-x23m69, merged into v2-all; 2026-12-22 06:40 UTC also takes L-68's VERIFY batches M6-VERIFY, M7-VERIFY, M8-VERIFY (28 lessons: rules check and robot play on current files, fix what fails); 2026-12-22 05:20 UTC also takes L-45-G5MULDIV's M5-FIX (g5 pv6a mul6 div6a ord6 expr6 eq6 mdec6 vol6 cgrid6 conv6) and M5-VERIFY (ufr6 mfr6 dfr6): quiet since 12-21 17:34) | L-45-MEAS | 2026-12-27 | `g5-math/pv6a` `g5-math/mul6` `g5-math/div6a` `g5-math/ord6` `g5-math/expr6` `g5-math/eq6` `g5-math/mdec6` `g5-math/vol6` `g5-math/conv6` |
 | M6-FIX-S1-FIX | Math | 6 | FIX | 2 | S1-FIX (session_01BjtXCSm242N5Ftc7dM72 (new seat by MON 2026-12-22 03:42; taken 04:10; WS5-FIX g5-words ws1-ws14 with library scenes instead of waiting on order WS5-1; then math S1-only FIX batches of quiet seats, two-hour rule)) | WS6 | 2026-12-25 | `g6-math/dec7` `g6-math/gcf7` |
 | M6-VERIFY-L68-REST | Math | 6 | VERIFY (look) | 15 | L68-REST (session_01MRZDZMb6rhpdKjXMsqWthH (new seat 2026-12-22 04:50 UTC; L-68 quiet since 12-21 15:37, two-hour rule): M6-FIX exp7 fdp7 quad7 and M8-FIX fn9 solve9 sys9 tran9 (not the S1-only ones S1-FIX took); branch claude/compassionate-cannon-x23m69, merged into v2-all; 2026-12-22 06:40 UTC also takes L-68's VERIFY batches M6-VERIFY, M7-VERIFY, M8-VERIFY (28 lessons: rules check and robot play on current files, fix what fails); 2026-12-22 05:20 UTC also takes L-45-G5MULDIV's M5-FIX (g5 pv6a mul6 div6a ord6 expr6 eq6 mdec6 vol6 cgrid6 conv6) and M5-VERIFY (ufr6 mfr6 dfr6): quiet since 12-21 17:34) | L-45-MEAS | 2026-12-27 | `g6-math/exp7` `g6-math/prop7` `g6-math/fdp7` `g6-math/frac7` `g6-math/int7a` `g6-math/int7b` `g6-math/expr7` `g6-math/eq7` `g6-math/ratio7` `g6-math/pct7` `g6-math/stat7` `g6-math/area7` `g6-math/vol7` `g6-math/prob7` `g6-math/quad7` |
 | M7-FIX-S1-FIX | Math | 7 | FIX | 3 | S1-FIX (session_01BjtXCSm242N5Ftc7dM72 (new seat by MON 2026-12-22 03:42; taken 04:10; WS5-FIX g5-words ws1-ws14 with library scenes instead of waiting on order WS5-1; then math S1-only FIX batches of quiet seats, two-hour rule)) | WS6 | 2026-12-25 | `g7-math/dec8` `g7-math/circ8` `g7-math/geo8` |
@@ -153,8 +154,8 @@ Required: Math, Word Study and Spelling, Grammar, capitals and punctuation, Read
 | GR6-VERIFY | Grammar, capitals and punctuation | 6 | VERIFY (look) | 23 | GR-FIX session_019CjfB6LkQVzEZfxBe8PKG8 | GR-BUILD (fresh reviewer agent) | 2026-12-27 | `grammar/g6-1` `grammar/g6-7` `grammar/g6-11` `grammar/g6-12` `grammar/g6-14` `grammar/g6-15` `grammar/g6-16` `grammar/g6-17` `grammar/g6-18` `grammar/g6-19` `grammar/g6-21` `grammar/g6-22` `grammar/g6-23` `grammar/g6-25` `grammar/g6-26` `grammar/g6-27` `grammar/g6-28` `grammar/g6-29` `grammar/g6-30` `grammar/g6-31` `grammar/g6-33` `grammar/g6-34` `grammar/g6-35` |
 | RD1-BUILD-RD-CORE | Reading comprehension | 1 | BUILD | 1 | RD-CORE (session_01XZmJ1bhUQE5MBBdj2xMxA1 (branch claude/core-rd, merged into v2-all 81d040bb3): the 51 Review Room pages reading/t00NN and the r1-r6 pages (rd-unit.js)) | RD-FIX | 2026-12-25 | `T-0002` |
 | RD1-VERIFY-RD-CORE | Reading comprehension | 1 | VERIFY (checks) | 5 | RD-CORE (session_01XZmJ1bhUQE5MBBdj2xMxA1 (branch claude/core-rd, merged into v2-all 81d040bb3): the 51 Review Room pages reading/t00NN and the r1-r6 pages (rd-unit.js)) | RD-FIX | 2026-12-26 | `reading/r1-1` `reading/r1-2` `reading/r1-3` `reading/r1-4` `reading/r1-5` |
-| RD2-FIX-RD-BUILD | Reading comprehension | 2 | FIX | 2 | RD-BUILD (session_011zsETHq1c8ruE8eJ72u3hB (RD-BUILD-2A; took over RD-BUILD session_019CjfB7TnqrweK5ngBHPyJm, quiet since 02:53, at 06:10 UTC 2026-12-22): RDG.L02.03, RDG.L02.05) | RD-FIX | 2026-12-25 | `reading/r2-3` `reading/r2-5` |
-| RD2-VERIFY-RD-BUILD | Reading comprehension | 2 | VERIFY (checks) | 2 | RD-BUILD (session_011zsETHq1c8ruE8eJ72u3hB (RD-BUILD-2A; took over RD-BUILD session_019CjfB7TnqrweK5ngBHPyJm, quiet since 02:53, at 06:10 UTC 2026-12-22): RDG.L02.03, RDG.L02.05) | RD-FIX | 2026-12-26 | `reading/r2-1` `reading/r2-2` |
+| RD2-FIX-RD-BUILD | Reading comprehension | 2 | FIX | 2 | RD-BUILD (session_011zsETHq1c8ruE8eJ72u3hB (RD-BUILD-2A; took over RD-BUILD session_019CjfB7TnqrweK5ngBHPyJm, quiet since 02:53, at 05:28 UTC 2026-12-22): RDG.L02.03, RDG.L02.05) | RD-FIX | 2026-12-25 | `reading/r2-3` `reading/r2-5` |
+| RD2-VERIFY-RD-BUILD | Reading comprehension | 2 | VERIFY (checks) | 2 | RD-BUILD (session_011zsETHq1c8ruE8eJ72u3hB (RD-BUILD-2A; took over RD-BUILD session_019CjfB7TnqrweK5ngBHPyJm, quiet since 02:53, at 05:28 UTC 2026-12-22): RDG.L02.03, RDG.L02.05) | RD-FIX | 2026-12-26 | `reading/r2-1` `reading/r2-2` |
 | RD2-VERIFY-RD-CORE | Reading comprehension | 2 | VERIFY (checks) | 8 | RD-CORE (session_01XZmJ1bhUQE5MBBdj2xMxA1 (branch claude/core-rd, merged into v2-all 81d040bb3): the 51 Review Room pages reading/t00NN and the r1-r6 pages (rd-unit.js)) | RD-FIX | 2026-12-26 | `reading/t0044` `reading/t0001` `reading/t0009` `reading/t0016` `reading/t0023` `reading/t0030` `reading/t0037` `reading/t0044` |
 | RD3-VERIFY-RD-CORE | Reading comprehension | 3 | VERIFY (checks) | 16 | RD-CORE (session_01XZmJ1bhUQE5MBBdj2xMxA1 (branch claude/core-rd, merged into v2-all 81d040bb3): the 51 Review Room pages reading/t00NN and the r1-r6 pages (rd-unit.js)) | RD-FIX | 2026-12-26 | `reading/r3-1` `reading/r3-2` `reading/r3-3` `reading/r3-4` `reading/r3-5` `reading/r3-6` `reading/r3-7` `reading/r3-8` `reading/r3-9` `reading/t0003` `reading/t0010` `reading/t0017` `reading/t0024` `reading/t0031` `reading/t0038` `reading/t0045` |
 | RD4-VERIFY-RD-CORE | Reading comprehension | 4 | VERIFY (checks) | 17 | RD-CORE (session_01XZmJ1bhUQE5MBBdj2xMxA1 (branch claude/core-rd, merged into v2-all 81d040bb3): the 51 Review Room pages reading/t00NN and the r1-r6 pages (rd-unit.js)) | RD-FIX | 2026-12-26 | `reading/r4-1` `reading/r4-2` `reading/r4-3` `reading/r4-4` `reading/r4-5` `reading/r4-6` `reading/r4-7` `reading/r4-8` `reading/t0006` `reading/t0011` `reading/t0018` `reading/t0025` `reading/t0032` `reading/t0039` `reading/t0046` `reading/t0051` `reading/t0052` |
@@ -173,12 +174,12 @@ Required: Math, Word Study and Spelling, Grammar, capitals and punctuation, Read
 
 | Next step | Rungs |
 |---|---|
-| a person looks at 1366 and phone size | 480 |
-| fix the rules it fails | 154 |
+| a person looks at 1366 and phone size | 489 |
+| fix the rules it fails | 144 |
 | run the rules check (audit.py) | 58 |
 | move onto the shared stage (a reading/ page), then the rules check | 52 |
 | write and build the lesson | 21 |
-| fix the play test | 15 |
+| fix the play test | 16 |
 | wire its game half (half.js) | 1 |
 
 ## Math, Kindergarten
@@ -345,20 +346,20 @@ Required: Math, Word Study and Spelling, Grammar, capitals and punctuation, Read
 
 | Code | Skill | Lesson | Built | Rules | Review | Game half | Pictures | Played | MONDAY | Why | Next step | Seat |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| MATH.PV.L06.01 | Place value to billions; powers of ten | `/g5-math/pv6a.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Builders’ Yard | yes | yes (robot, 2026-12-21) | **FIX** | FAILS MISTAKES S1 (mistakes-baseline.json) | fix the rules it fails | L-45 |
-| MATH.OPS.L06.01 | Multiply multi-digit numbers | `/g5-math/mul6.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Builders’ Yard | yes | yes (robot, 2026-12-21) | **FIX** | FAILS MISTAKES S1 (mistakes-baseline.json) | fix the rules it fails | L-45 |
-| MATH.OPS.L06.06 | Divide by tens; estimate each quotient digit | `/g5-math/div6a.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Builders’ Yard | yes | yes (robot, 2026-12-21) | **FIX** | FAILS MISTAKES S1 (mistakes-baseline.json) | fix the rules it fails | L-45 |
+| MATH.PV.L06.01 | Place value to billions; powers of ten | `/g5-math/pv6a.html` | yes | meets | yes, none below 3 | yes: The Builders’ Yard | yes | yes (robot, 2026-12-21) | **VERIFY (look)** | rules ac894ff36, play dca802540: kept, files unchanged | a person looks at 1366 and phone size | L-45 |
+| MATH.OPS.L06.01 | Multiply multi-digit numbers | `/g5-math/mul6.html` | yes | meets | yes, none below 3 | yes: The Builders’ Yard | yes | yes (robot, 2026-12-21) | **VERIFY (look)** | rules ac894ff36, play dca802540: kept, files unchanged | a person looks at 1366 and phone size | L-45 |
+| MATH.OPS.L06.06 | Divide by tens; estimate each quotient digit | `/g5-math/div6a.html` | yes | meets | yes, none below 3 | yes: The Builders’ Yard | yes | yes (robot, 2026-12-21) | **VERIFY (look)** | rules ac894ff36, play dca802540: kept, files unchanged | a person looks at 1366 and phone size | L-45 |
 | MATH.OPS.L06.02 | Long division by 2 digits | `/g5-math/div6b.html` | yes | FAILS MISTAKES S1, M7c (mistakes-baseline.json) | yes, none below 3 | yes: The Builders’ Yard | yes | yes (robot, 2026-12-21) | **FIX** | FAILS MISTAKES S1, M7c (mistakes-baseline.json) | fix the rules it fails | L-45 |
-| MATH.OPS.L06.05 | Order of operations | `/g5-math/ord6.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Builders’ Yard | yes | yes (robot, 2026-12-21) | **FIX** | FAILS MISTAKES S1 (mistakes-baseline.json) | fix the rules it fails | L-45 |
-| MATH.OPS.L06.07 | Write and read expressions | `/g5-math/expr6.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Builders’ Yard | yes | yes (robot, 2026-12-21) | **FIX** | FAILS MISTAKES S1 (mistakes-baseline.json) | fix the rules it fails | L-45 |
-| MATH.OPS.L06.08 | Letters for unknowns (bar model to equation) | `/g5-math/eq6.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Builders’ Yard | yes | yes (robot, 2026-12-21) | **FIX** | FAILS MISTAKES S1 (mistakes-baseline.json) | fix the rules it fails | L-45 |
+| MATH.OPS.L06.05 | Order of operations | `/g5-math/ord6.html` | yes | meets | yes, none below 3 | yes: The Builders’ Yard | yes | yes (robot, 2026-12-21) | **VERIFY (look)** | rules ac894ff36, play dca802540: kept, files unchanged | a person looks at 1366 and phone size | L-45 |
+| MATH.OPS.L06.07 | Write and read expressions | `/g5-math/expr6.html` | yes | meets | yes, none below 3 | yes: The Builders’ Yard | yes | yes (robot, 2026-12-21) | **VERIFY (look)** | rules ac894ff36, play dca802540: kept, files unchanged | a person looks at 1366 and phone size | L-45 |
+| MATH.OPS.L06.08 | Letters for unknowns (bar model to equation) | `/g5-math/eq6.html` | yes | meets | yes, none below 3 | yes: The Builders’ Yard | yes | yes (robot, 2026-12-21) | **VERIFY (look)** | rules ac894ff36, play dca802540: kept, files unchanged | a person looks at 1366 and phone size | L-45 |
 | MATH.FRAC.L06.01 | Add and subtract unlike fractions | `/g5-math/ufr6.html` | yes | meets | yes, none below 3 | yes: The River Run W5 | yes | yes (robot, 2026-12-21) | **VERIFY (checks)** | rules pass at 4b54edef6 is stale (ufr6.js changed); play at dca802540 is stale | a person looks at 1366 and phone size | L-45 |
 | MATH.FRAC.L06.02 | Multiply fractions | `/g5-math/mfr6.html` | yes | meets | yes, none below 3 | yes: The River Run W6 | yes | yes (robot, 2026-12-21) | **VERIFY (checks)** | rules pass at 4b54edef6 is stale (mfr6.js changed); play at dca802540 is stale | a person looks at 1366 and phone size | L-45 |
 | MATH.FRAC.L06.03 | Divide a fraction by a whole number and a whole by a fraction | `/g5-math/dfr6.html` | yes | meets | yes, none below 3 | yes: The River Run W7 | yes | yes (robot, 2026-12-21) | **VERIFY (checks)** | rules pass at 4b54edef6 is stale (dfr6.js changed); play at dca802540 is stale | a person looks at 1366 and phone size | L-45 |
-| MATH.FRAC.L06.04 | Decimals: multiply and divide | `/g5-math/mdec6.html` | yes | FAILS MISTAKES S1, M3e (mistakes-baseline.json) | yes, none below 3 | yes: The Harbour Pilot C1,C2 | yes | yes (robot, 2026-12-21) | **FIX** | FAILS MISTAKES S1, M3e (mistakes-baseline.json) | fix the rules it fails | L-45 |
-| MATH.MEAS.L06.01 | Volume of prisms | `/g5-math/vol6.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Builders’ Yard | yes | yes (robot, 2026-12-21) | **FIX** | FAILS MISTAKES S1 (mistakes-baseline.json) | fix the rules it fails | L-45 |
-| MATH.GEO.L06.01 | Patterns from rules on the coordinate grid | `/g5-math/cgrid6.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Builders’ Yard | yes | FAILS: did not reach Done at one size | **FIX** | FAILS MISTAKES S1 (mistakes-baseline.json) | fix the rules it fails | L-45 |
-| MATH.MEAS.L06.02 | Convert units; line plots with fractions | `/g5-math/conv6.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Builders’ Yard U3,U4 | yes | yes (robot, 2026-12-21) | **FIX** | FAILS MISTAKES S1 (mistakes-baseline.json) | fix the rules it fails | L-45 |
+| MATH.FRAC.L06.04 | Decimals: multiply and divide | `/g5-math/mdec6.html` | yes | meets | yes, none below 3 | yes: The Harbour Pilot C1,C2 | yes | yes (robot, 2026-12-21) | **VERIFY (look)** | rules ac894ff36, play dca802540: kept, files unchanged | a person looks at 1366 and phone size | L-45 |
+| MATH.MEAS.L06.01 | Volume of prisms | `/g5-math/vol6.html` | yes | meets | yes, none below 3 | yes: The Builders’ Yard | yes | yes (robot, 2026-12-21) | **VERIFY (look)** | rules ac894ff36, play dca802540: kept, files unchanged | a person looks at 1366 and phone size | L-45 |
+| MATH.GEO.L06.01 | Patterns from rules on the coordinate grid | `/g5-math/cgrid6.html` | yes | meets | yes, none below 3 | yes: The Builders’ Yard | yes | FAILS: did not reach Done at one size | **FIX** | play: did not reach Done at both sizes | fix the play test | L-45 |
+| MATH.MEAS.L06.02 | Convert units; line plots with fractions | `/g5-math/conv6.html` | yes | meets | yes, none below 3 | yes: The Builders’ Yard U3,U4 | yes | yes (robot, 2026-12-21) | **VERIFY (look)** | rules ac894ff36, play dca802540: kept, files unchanged | a person looks at 1366 and phone size | L-45 |
 
 ## Math, Grade 6
 
@@ -540,34 +541,34 @@ Required: Math, Word Study and Spelling, Grammar, capitals and punctuation, Read
 
 | Code | Skill | Lesson | Built | Rules | Review | Game half | Pictures | Played | MONDAY | Why | Next step | Seat |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| WS.G3.U01 | Short vowels in words with blends | `/g3-words/ws1.html` | yes | — | — | yes: Snowline | — | — | **VERIFY (checks)** | rules never run; never played | run the rules check (audit.py) | WS3 |
-| WS.G3.U02 | Long a: a_e, ai, ay | `/g3-words/ws2.html` | yes | — | — | yes: Snowline | — | — | **VERIFY (checks)** | rules never run; never played | run the rules check (audit.py) | WS3 |
-| WS.G3.U03 | Long e: ee, ea, y, ey | `/g3-words/ws3.html` | yes | — | — | yes: Snowline | — | — | **VERIFY (checks)** | rules never run; never played | run the rules check (audit.py) | WS3 |
-| WS.G3.U04 | Long i: i_e, igh, y, ie | `/g3-words/ws4.html` | yes | — | — | yes: Snowline | — | — | **VERIFY (checks)** | rules never run; never played | run the rules check (audit.py) | WS3 |
-| WS.G3.U05 | Long o: o_e, oa, ow, oe | `/g3-words/ws5.html` | yes | — | — | yes: Snowline | — | — | **VERIFY (checks)** | rules never run; never played | run the rules check (audit.py) | WS3 |
-| WS.G3.U06 | The oo in moon: u_e, ew, ue, oo | `/g3-words/ws6.html` | yes | — | — | yes: Snowline | — | — | **VERIFY (checks)** | rules never run; never played | run the rules check (audit.py) | WS3 |
-| WS.G3.U07 | Soft c and g; tch and dge | `/g3-words/ws7.html` | yes | — | — | yes: Snowline | — | — | **VERIFY (checks)** | rules never run; never played | run the rules check (audit.py) | WS3 |
-| WS.G3.U08 | Three-letter blends: shr, thr, scr, spl, squ, str | `/g3-words/ws8.html` | yes | — | — | yes: Snowline | — | — | **VERIFY (checks)** | rules never run; never played | run the rules check (audit.py) | WS3 |
-| WS.G3.U09 | Silent letters: kn, wr, gn, mb | `/g3-words/ws9.html` | yes | — | — | yes: Snowline | — | — | **VERIFY (checks)** | rules never run; never played | run the rules check (audit.py) | WS3 |
-| WS.G3.U10 | r-controlled ar, or, ore | `/g3-words/ws10.html` | yes | — | — | yes: Snowline | — | — | **VERIFY (checks)** | rules never run; never played | run the rules check (audit.py) | WS3 |
-| WS.G3.U11 | r-controlled er, ir, ur | `/g3-words/ws11.html` | yes | — | — | yes: Snowline | — | — | **VERIFY (checks)** | rules never run; never played | run the rules check (audit.py) | WS3 |
-| WS.G3.U12 | ou, ow, oi, oy | `/g3-words/ws12.html` | yes | — | — | yes: Snowline | — | — | **VERIFY (checks)** | rules never run; never played | run the rules check (audit.py) | WS3 |
-| WS.G3.U13 | aw, au, al | `/g3-words/ws13.html` | yes | — | — | yes: Snowline | — | — | **VERIFY (checks)** | rules never run; never played | run the rules check (audit.py) | WS3 |
-| WS.G3.U14 | Plurals: -s and -es | `/g3-words/ws14.html` | yes | — | — | yes: Snowline | — | — | **VERIFY (checks)** | rules never run; never played | run the rules check (audit.py) | WS3 |
-| WS.G3.U15 | Plurals: y to ies, or just s | `/g3-words/ws15.html` | yes | — | — | yes: Snowline | — | — | **VERIFY (checks)** | rules never run; never played | run the rules check (audit.py) | WS3 |
-| WS.G3.U16 | Endings -ed and -ing (no change) | `/g3-words/ws16.html` | yes | — | — | yes: Snowline | — | — | **VERIFY (checks)** | rules never run; never played | run the rules check (audit.py) | WS3 |
-| WS.G3.U17 | Double the last letter: -ing, -ed | `/g3-words/ws17.html` | yes | — | — | yes: Snowline | — | — | **VERIFY (checks)** | rules never run; never played | run the rules check (audit.py) | WS3 |
-| WS.G3.U18 | Drop the e: -ing, -ed | `/g3-words/ws18.html` | yes | — | — | yes: Snowline | — | — | **VERIFY (checks)** | rules never run; never played | run the rules check (audit.py) | WS3 |
-| WS.G3.U19 | y to i before -ed, -es, -er, -est | `/g3-words/ws19.html` | yes | — | — | yes: Snowline | — | — | **VERIFY (checks)** | rules never run; never played | run the rules check (audit.py) | WS3 |
-| WS.G3.U20 | Compound words | `/g3-words/ws20.html` | yes | — | — | yes: Snowline | — | — | **VERIFY (checks)** | rules never run; never played | run the rules check (audit.py) | WS3 |
-| WS.G3.U21 | Contractions | `/g3-words/ws21.html` | yes | — | — | yes: Snowline | — | — | **VERIFY (checks)** | rules never run; never played | run the rules check (audit.py) | WS3 |
-| WS.G3.U22 | Prefixes un-, re-, pre-, dis- | `/g3-words/ws22.html` | yes | — | — | yes: Snowline | — | — | **VERIFY (checks)** | rules never run; never played | run the rules check (audit.py) | WS3 |
-| WS.G3.U23 | Suffixes -ful, -less, -ly | `/g3-words/ws23.html` | yes | — | — | yes: Snowline | — | — | **VERIFY (checks)** | rules never run; never played | run the rules check (audit.py) | WS3 |
-| WS.G3.U24 | Homophones | `/g3-words/ws24.html` | yes | — | — | yes: Snowline | — | — | **VERIFY (checks)** | rules never run; never played | run the rules check (audit.py) | WS3 |
-| WS.G3.U25 | Closed syllables: split between two consonants | `/g3-words/ws25.html` | yes | — | — | yes: Snowline | — | — | **VERIFY (checks)** | rules never run; never played | run the rules check (audit.py) | WS3 |
-| WS.G3.U26 | Open syllables: a long vowel at the end of the first part | `/g3-words/ws26.html` | yes | — | — | yes: Snowline | — | — | **VERIFY (checks)** | rules never run; never played | run the rules check (audit.py) | WS3 |
-| WS.G3.U27 | Vowel team and r-controlled syllables | `/g3-words/ws27.html` | yes | — | — | yes: Snowline | — | — | **VERIFY (checks)** | rules never run; never played | run the rules check (audit.py) | WS3 |
-| WS.G3.U28 | Consonant + le syllables | `/g3-words/ws28.html` | yes | — | — | yes: Snowline | — | — | **VERIFY (checks)** | rules never run; never played | run the rules check (audit.py) | WS3 |
+| WS.G3.U01 | Short vowels in words with blends | `/g3-words/ws1.html` | yes | — | — | yes: Snowline | — | yes (robot, 2026-12-22) | **VERIFY (checks)** | rules never run | run the rules check (audit.py) | WS3 |
+| WS.G3.U02 | Long a: a_e, ai, ay | `/g3-words/ws2.html` | yes | — | — | yes: Snowline | — | yes (robot, 2026-12-22) | **VERIFY (checks)** | rules never run | run the rules check (audit.py) | WS3 |
+| WS.G3.U03 | Long e: ee, ea, y, ey | `/g3-words/ws3.html` | yes | — | — | yes: Snowline | — | yes (robot, 2026-12-22) | **VERIFY (checks)** | rules never run | run the rules check (audit.py) | WS3 |
+| WS.G3.U04 | Long i: i_e, igh, y, ie | `/g3-words/ws4.html` | yes | — | — | yes: Snowline | — | yes (robot, 2026-12-22) | **VERIFY (checks)** | rules never run | run the rules check (audit.py) | WS3 |
+| WS.G3.U05 | Long o: o_e, oa, ow, oe | `/g3-words/ws5.html` | yes | — | — | yes: Snowline | — | yes (robot, 2026-12-22) | **VERIFY (checks)** | rules never run | run the rules check (audit.py) | WS3 |
+| WS.G3.U06 | The oo in moon: u_e, ew, ue, oo | `/g3-words/ws6.html` | yes | — | — | yes: Snowline | — | yes (robot, 2026-12-22) | **VERIFY (checks)** | rules never run | run the rules check (audit.py) | WS3 |
+| WS.G3.U07 | Soft c and g; tch and dge | `/g3-words/ws7.html` | yes | — | — | yes: Snowline | — | yes (robot, 2026-12-22) | **VERIFY (checks)** | rules never run | run the rules check (audit.py) | WS3 |
+| WS.G3.U08 | Three-letter blends: shr, thr, scr, spl, squ, str | `/g3-words/ws8.html` | yes | — | — | yes: Snowline | — | yes (robot, 2026-12-22) | **VERIFY (checks)** | rules never run | run the rules check (audit.py) | WS3 |
+| WS.G3.U09 | Silent letters: kn, wr, gn, mb | `/g3-words/ws9.html` | yes | — | — | yes: Snowline | — | yes (robot, 2026-12-22) | **VERIFY (checks)** | rules never run | run the rules check (audit.py) | WS3 |
+| WS.G3.U10 | r-controlled ar, or, ore | `/g3-words/ws10.html` | yes | — | — | yes: Snowline | — | yes (robot, 2026-12-22) | **VERIFY (checks)** | rules never run | run the rules check (audit.py) | WS3 |
+| WS.G3.U11 | r-controlled er, ir, ur | `/g3-words/ws11.html` | yes | — | — | yes: Snowline | — | yes (robot, 2026-12-22) | **VERIFY (checks)** | rules never run | run the rules check (audit.py) | WS3 |
+| WS.G3.U12 | ou, ow, oi, oy | `/g3-words/ws12.html` | yes | — | — | yes: Snowline | — | yes (robot, 2026-12-22) | **VERIFY (checks)** | rules never run | run the rules check (audit.py) | WS3 |
+| WS.G3.U13 | aw, au, al | `/g3-words/ws13.html` | yes | — | — | yes: Snowline | — | yes (robot, 2026-12-22) | **VERIFY (checks)** | rules never run | run the rules check (audit.py) | WS3 |
+| WS.G3.U14 | Plurals: -s and -es | `/g3-words/ws14.html` | yes | — | — | yes: Snowline | — | yes (robot, 2026-12-22) | **VERIFY (checks)** | rules never run | run the rules check (audit.py) | WS3 |
+| WS.G3.U15 | Plurals: y to ies, or just s | `/g3-words/ws15.html` | yes | — | — | yes: Snowline | — | yes (robot, 2026-12-22) | **VERIFY (checks)** | rules never run | run the rules check (audit.py) | WS3 |
+| WS.G3.U16 | Endings -ed and -ing (no change) | `/g3-words/ws16.html` | yes | — | — | yes: Snowline | — | yes (robot, 2026-12-22) | **VERIFY (checks)** | rules never run | run the rules check (audit.py) | WS3 |
+| WS.G3.U17 | Double the last letter: -ing, -ed | `/g3-words/ws17.html` | yes | — | — | yes: Snowline | — | yes (robot, 2026-12-22) | **VERIFY (checks)** | rules never run | run the rules check (audit.py) | WS3 |
+| WS.G3.U18 | Drop the e: -ing, -ed | `/g3-words/ws18.html` | yes | — | — | yes: Snowline | — | yes (robot, 2026-12-22) | **VERIFY (checks)** | rules never run | run the rules check (audit.py) | WS3 |
+| WS.G3.U19 | y to i before -ed, -es, -er, -est | `/g3-words/ws19.html` | yes | — | — | yes: Snowline | — | yes (robot, 2026-12-22) | **VERIFY (checks)** | rules never run | run the rules check (audit.py) | WS3 |
+| WS.G3.U20 | Compound words | `/g3-words/ws20.html` | yes | — | — | yes: Snowline | — | yes (robot, 2026-12-22) | **VERIFY (checks)** | rules never run | run the rules check (audit.py) | WS3 |
+| WS.G3.U21 | Contractions | `/g3-words/ws21.html` | yes | — | — | yes: Snowline | — | yes (robot, 2026-12-22) | **VERIFY (checks)** | rules never run | run the rules check (audit.py) | WS3 |
+| WS.G3.U22 | Prefixes un-, re-, pre-, dis- | `/g3-words/ws22.html` | yes | — | — | yes: Snowline | — | yes (robot, 2026-12-22) | **VERIFY (checks)** | rules never run | run the rules check (audit.py) | WS3 |
+| WS.G3.U23 | Suffixes -ful, -less, -ly | `/g3-words/ws23.html` | yes | — | — | yes: Snowline | — | yes (robot, 2026-12-22) | **VERIFY (checks)** | rules never run | run the rules check (audit.py) | WS3 |
+| WS.G3.U24 | Homophones | `/g3-words/ws24.html` | yes | — | — | yes: Snowline | — | yes (robot, 2026-12-22) | **VERIFY (checks)** | rules never run | run the rules check (audit.py) | WS3 |
+| WS.G3.U25 | Closed syllables: split between two consonants | `/g3-words/ws25.html` | yes | — | — | yes: Snowline | — | yes (robot, 2026-12-22) | **VERIFY (checks)** | rules never run | run the rules check (audit.py) | WS3 |
+| WS.G3.U26 | Open syllables: a long vowel at the end of the first part | `/g3-words/ws26.html` | yes | — | — | yes: Snowline | — | yes (robot, 2026-12-22) | **VERIFY (checks)** | rules never run | run the rules check (audit.py) | WS3 |
+| WS.G3.U27 | Vowel team and r-controlled syllables | `/g3-words/ws27.html` | yes | — | — | yes: Snowline | — | yes (robot, 2026-12-22) | **VERIFY (checks)** | rules never run | run the rules check (audit.py) | WS3 |
+| WS.G3.U28 | Consonant + le syllables | `/g3-words/ws28.html` | yes | — | — | yes: Snowline | — | yes (robot, 2026-12-22) | **VERIFY (checks)** | rules never run | run the rules check (audit.py) | WS3 |
 
 ## Word Study and Spelling, Grade 4
 
