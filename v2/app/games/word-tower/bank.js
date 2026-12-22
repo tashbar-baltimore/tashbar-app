@@ -347,6 +347,16 @@
       ['line', 'Reb Shimon points at the shelf. He asks who will carry the Chumash.', 'Tap the sentence that tells what he does.', 'Reb Shimon points at the shelf.', 'Pointing is <b>what he does</b>. Asking is what he says.'],
       ['pick', 'TZVI HIRSCH: (grinning) Binyamin, of course.', 'How does Tzvi Hirsch feel?', ['happy for his friend', 'angry at his friend', 'sleepy and bored'], '<b>Grinning</b>: he is happy for his friend.'],
       ['pick', '', 'How do you know who speaks in a play?', ['the name before the words', 'the words in the brackets', 'the very last line'], 'The <b>name before the words</b>.']
+    ] },
+    { id: 'R7-4', skill: 'RDG.L07.04', lesson: 'reading/r7-4', name: 'Summarize a chapter', items: [
+      ['word', 'In the morning, dark clouds rolled in. By ten, rain poured down on the tent.', 'Tap the word for the big problem.', ['rain'], 'The big point: <b>rain</b> poured down.'],
+      ['pick', 'The tent began to sag. Some chairs had blue cushions.', 'Which is a small detail?', ['the blue cushions', 'the tent sagging', 'the rain coming'], '<b>Blue cushions</b> do not change the story.'],
+      ['pick', '', 'What is a summary?', ['the big points in a few words', 'every detail in the story', 'a brand new ending'], 'A summary: <b>the big points in a few words</b>.'],
+      ['line', 'Avrumi had an idea. The boys moved every chair into the hall. They went one row at a time.', 'Tap the sentence with the big point.', 'The boys moved every chair into the hall.', 'What they did: <b>moved the chairs in</b>. One row at a time is a detail.'],
+      ['pick', 'Summary: Rain came. The shul opened inside.', 'Which big point is missing?', ['the boys moved the chairs in', 'the cushions were blue', 'it was ten o\'clock'], 'It skips <b>what the boys did</b>.'],
+      ['pick', '', 'What does a summary leave out?', ['small details', 'what went wrong', 'how it ended'], 'Leave out <b>small details</b>.'],
+      ['word', 'Moshe missed the yellow bus. His Abba drove him to school.', 'Tap the small detail word.', ['yellow'], 'The colour does not matter: <b>yellow</b>.'],
+      ['pick', '', 'What is the last step of a summary?', ['check every big point is in', 'add more colours and times', 'change how it ends'], 'Last, <b>check</b> every big point is in.']
     ] }
   ];
   var BY = {};
