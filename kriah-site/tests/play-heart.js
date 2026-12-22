@@ -80,7 +80,7 @@ for(const vp of [{width:1366,height:768},{width:390,height:844}]){const W=vp.wid
  // the grown-up turns on "Slow and big": the next lesson's letters are bigger
  const size=async()=>p.evaluate(()=>{ const q=document.querySelector('.qcard.in:not(.out) .qbig'); return q?parseFloat(getComputedStyle(q).fontSize):0; });
  await p.evaluate(()=>{ window.__kriah.K.S.withToday={day:Math.floor(Date.now()/864e5), who:'Abba'}; });
- await p.click('.kktop [data-door=grownups]',{force:true}); await p.waitForSelector('[data-go=calm]',{timeout:15000}); await p.click('[data-go=calm]');
+ await p.click('#kkgrown',{force:true}); await p.waitForSelector('[data-go=calm]',{timeout:15000}); await p.click('[data-go=calm]');
  ok(/on/.test(await p.textContent('[data-go=calm]')) && await p.evaluate(()=>document.body.classList.contains('kkcalm')), W+': one tap turns on Slow and big');
  await p.click('[data-go=court]'); await p.waitForSelector('.kkdoor',{timeout:20000}); await p.waitForTimeout(2500);
  await door(p,'read'); await p.waitForSelector('.qgo.in',{timeout:20000}); await p.click('.qgo',{force:true}); await p.waitForTimeout(1200);

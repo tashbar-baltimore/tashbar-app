@@ -25,7 +25,7 @@ async function play(o){
   Q = {o, L, W, i, steps: plan(L), k: 0, right: 0, score: 0, total: 0, firstTry: {}, lights};
   const F = W.front;
   F.insertAdjacentHTML('beforeend', `
-    <div class="qtop"><button class="qx" data-q="stop" aria-label="Stop for now (saved)">&#x2715;</button>
+    <div class="qtop"><span class="qx" aria-hidden="true"></span>
       <div class="qpath" aria-hidden="true">${PHASES.filter(([p])=>Q.steps.some(s=>s.ph===p)).map(([p,t])=>`<i data-ph="${p}" title="${t}"></i>`).join('')}</div>
       <div class="qchest" aria-label="Right the first time"><b>0</b></div></div>
     <div class="qbanner"><small>${esc(land.name)}</small><b>${esc(L.t)}</b></div>
@@ -49,7 +49,7 @@ async function play(o){
   document.body.classList.toggle('kkreading', !!W.room);
   if(W.room) lamps(F);   // before he starts: he can tap any light and hear what it is
   if(W.room && W.room.secret && HT && HT.secret){ const sc = HT.secret(o.S, L.u); if(sc && sc.line) W.after(2700, () => { say(sc.line); if(W.room.look && W.room.look(4500)){ F.classList.add('secretpeek'); W.after(4500, () => F.classList.remove('secretpeek')); } }); }   /* a phone: the room glides to the secret place while the guide points to it */   // HEART's secret place: shown, the first time the guide points to it
-  W.tap(F.querySelector('[data-q="stop"]'), () => { snd('tap'); stop(); });
+  /* SHIP 12-22: no Out door for him; the grown-ups' corner (grown.js, bottom right) leaves a lesson, after one check */
   W.after(2600, () => { const b = F.querySelector('.qbanner'); if(b) b.classList.add('gone'); });
   // one gold "Start" (also the gesture the microphone wants)
   go(F, 'Start', () => { const b = F.querySelector('.qbanner'); if(b){ b.style.transition = 'opacity .3s'; b.classList.add('gone'); } next(); }, 1000);   // a quick Start: the room's name leaves at once, never over the first card   // HOS-1218-2: ready as soon as the room is open, no dead wait
@@ -85,7 +85,7 @@ const ICON = {
     <path d="M6 26a30 14 0 0 1 60 0v6H6z" fill="url(#kic1)" stroke="#e8b84a" stroke-width="2.5"/><rect x="6" y="30" width="60" height="26" rx="3" fill="url(#kic1)" stroke="#e8b84a" stroke-width="2.5"/>
     <path d="M22 14v42M50 14v42" stroke="#e8b84a" stroke-width="4"/><rect x="31" y="30" width="10" height="11" rx="2" fill="#ffd34d" stroke="#8a5a10"/></svg>`
 };
-function icons(F){ const x = F.querySelector('.qx'), ch = F.querySelector('.qchest'), hov = e => e.addEventListener('pointerenter', () => snd('hover'));
+function icons(F){ const x = null, ch = F.querySelector('.qchest'), hov = e => e.addEventListener('pointerenter', () => snd('hover'));
   if(x && !x.classList.contains('kkicon')){ x.classList.add('kkicon'); x.innerHTML = ICON.door + '<span class="kkplate">Out</span>'; hov(x); }
   if(ch && !ch.classList.contains('kkicon')){ ch.classList.add('kkicon'); ch.insertAdjacentHTML('afterbegin', ICON.chest); ch.querySelector('b').classList.add('kkplate');
     ch.addEventListener('click', () => { if(!Q) return; snd('tap'); ch.classList.remove('pop'); void ch.offsetWidth; ch.classList.add('pop'); say('Every one you read right the first time goes in your chest!'); }); } }   // CLEAR-4: it looks like a button, so a tap says what it counts
@@ -346,7 +346,7 @@ function treasure(w, stage, ad, r){ stage.querySelectorAll('.qcard').forEach(x =
   card(stage, `<p class="qname">A treasure word!</p><div class="qbig ${bigOf(w)}">${heb(w.show)}</div><p class="qmean">${esc(w.mean)}</p>`, 'chest'); snd('jewel', 3); say('A treasure word! You can read it!');
   const R = Q.W.R; R.burst(innerWidth/2, innerHeight*.35, 70, ['#ffd34d','#fff6c8','#ffffff'], 420, 1.4, 80);
   ad.innerHTML = `<p class="qwhat">He reads it to you: <b>${esc(w.say)}</b> (${esc(w.mean)}). It goes into his treasury.</p>`; ad.hidden = false;
-  go(Q.W.front, 'Back to the courtyard', () => { const res = Object.assign({score:Q.score, total:Q.total}, r); const oo = Q.o; Q = null; GK().close(); oo.onDone(res); }, 900); }
+  go(Q.W.front, Q.o.run && Q.o.run() ? 'Run to the Garden!' : 'Back to the courtyard', () => { const res = Object.assign({score:Q.score, total:Q.total}, r); const oo = Q.o; Q = null; GK().close(); oo.onDone(res); }, 900); }
 /* HEART: two slips in a row: a calm moment with a breathing lantern; the grown-up gets the words to say (WORLD-PLAN 4.8) */
 function breathe(s, stage, ad){ const B = root.KriahHeart.breathe(Q.o.name);
   card(stage, `<div class="qlantern" aria-hidden="true"><i></i></div><p class="qname">${esc(B.kid)}</p>`, 'breathe'); say(B.guide);
@@ -373,7 +373,7 @@ function end(s, stage, ad){
   const chest = HT && !o.ear && r.pass && typeof Q.i==='number' ? HT.pass(o.S, o.day, r.landDone) : null; if(chest) o.save(true);   // HEART: every 5th lesson passed, a treasure chest
   if(Q.W.room) Q.W.after(2600 + 900*Math.min(12, Q.lights.filter(l=>l.on).length), () => { if(Q) lamps(Q.W.front); });   // after the lights flare: tap one to hear it
   if(chest) return go(Q.W.front, 'Open the chest!', () => treasure(chest, stage, ad, r), 900);
-  go(Q.W.front, 'Back to the courtyard', () => { const res = Object.assign({score:Q.score, total:Q.total}, r); const oo = Q.o; if(Q.unseat) Q.unseat(); if(Q.lampT) clearInterval(Q.lampT); Q = null; GK().close(); oo.onDone(res); }, 900);
+  go(Q.W.front, Q.o.run && Q.o.run() ? 'Run to the Garden!' : 'Back to the courtyard', () => { const res = Object.assign({score:Q.score, total:Q.total}, r); const oo = Q.o; if(Q.unseat) Q.unseat(); if(Q.lampT) clearInterval(Q.lampT); Q = null; GK().close(); oo.onDone(res); }, 900);
 }
 
 root.KriahQuest = {play, stop:()=>stop()};

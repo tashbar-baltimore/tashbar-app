@@ -25,7 +25,7 @@ const play = async (p, vp, LI, want, mix) => {   // mix: the grown-up taps the l
     if(st.go){ if(/courtyard/i.test(st.go)) break; await p.click('.qgo',{force:true}); await p.waitForTimeout(450); continue; }
     await p.waitForTimeout(250); }
   return got; };
-const leave = async p => { await p.click('.qx',{force:true}).catch(()=>{}); await p.waitForSelector('.kkdoor',{timeout:15000}); };
+const leave = async p => { await p.click('#kkgrown',{force:true}).then(()=>p.click('.kkgsheet [data-gk="1"]',{force:true})).catch(()=>{}); await p.waitForSelector('.kkdoor',{timeout:15000}); };
 (async()=>{await new Promise(r=>srv.listen(0,r));const b=await chromium.launch({args:['--use-fake-device-for-media-stream','--use-fake-ui-for-media-stream']}),errs=[];
 for(const vp of [{width:1366,height:768},{width:390,height:844}]){const p=await b.newPage({viewport:vp, reducedMotion:'reduce'});p.on('pageerror',e=>errs.push(e.message));
  await p.addInitScript(()=>sessionStorage.setItem('kk:arrived','1'));

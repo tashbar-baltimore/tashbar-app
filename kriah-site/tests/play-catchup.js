@@ -18,7 +18,7 @@ for(const vp of [{width:1366,height:768},{width:390,height:844}]){const W=vp.wid
  await p.goto(url); await p.waitForSelector('[data-boy], .kkname, .kkdoor',{timeout:20000}); if(await p.$('[data-boy]')) await p.click('[data-boy]',{force:true}); await KK.passGate(p); await p.waitForTimeout(2000);
  const before=await p.evaluate(()=>({at:KriahCourse.at(window.__kriah.K.S), cu:KriahCourse.catchUp(window.__kriah.K.S)}));
  ok(before.at>=90 && before.cu.length>0 && before.cu.every(i=>i<before.at), W+': his place is lesson '+(before.at+1)+'; '+before.cu.length+' catch-up lessons, all before it');
- await p.click('.kktop [data-door=grownups]',{force:true}); await p.waitForSelector('#app .panel h2',{timeout:15000});
+ await p.click('#kkgrown',{force:true}); await p.waitForSelector('#app .panel h2',{timeout:15000});
  const gold=await p.$$eval('#app .gold',xs=>xs.map(x=>x.textContent.trim())), cb=await p.$('[data-go=catchup]');
  ok(gold.length===1 && gold[0]==="Today's lesson" && cb && /A catch-up lesson \(\d+ left\)/.test(await cb.textContent()), W+': one gold "Today\'s lesson"; a plain catch-up button beside it');
  await p.screenshot({path:out+'/catchup-adult-'+W+'.png'});

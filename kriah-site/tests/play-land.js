@@ -30,7 +30,7 @@ for(const vp of [{width:1366,height:768},{width:390,height:844}]){const W=vp.wid
  await p.goto('http://localhost:'+srv.address().port+'/');await KK.start(p,'parent');await KK.named(p,'Moshe');await KK.passGate(p);
  const from = W>1000 ? (process.env.FULL ? 0 : GATE-4) : GATE-1;   // FULL=1: the whole land from lesson 1 (about 9 minutes; GitHub plays the short way)
  if(from) await p.evaluate(f=>{ const S=window.__kriah.K.S; S.checkupDone=true; KriahSystem.placeApply(S,f,Math.floor(Date.now()/864e5)); }, from);
- if(from){ await p.click('.kktop [data-door=grownups]',{force:true}); await p.waitForSelector('[data-go=court]',{timeout:15000}); await p.click('[data-go=court]'); await p.waitForSelector('.kkdoor',{timeout:20000}); }
+ if(from){ await p.click('#kkgrown',{force:true}); await p.waitForSelector('[data-go=court]',{timeout:15000}); await p.click('[data-go=court]'); await p.waitForSelector('.kkdoor',{timeout:20000}); }
  await p.waitForTimeout(1500);
  let inOrder=true, allEnd=true, n=0, at=from, again=0, gateSaid='';
  for(let guard=0; guard<30 && at<=GATE; guard++){

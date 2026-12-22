@@ -51,7 +51,7 @@ for(const W of SIZES){ const vp=W>1000?{width:1366,height:768}:{width:390,height
   const stars=(await p.$$('.qstars i.on')).length, endTxt=done?await p.textContent('.qcard.end'):'';
   ok(done && /You have it|is yours/.test(endTxt), tag+': he passes ('+endTxt.replace(/\s+/g,' ').trim()+')');
   if(done){ await p.click('.qgo',{force:true}); await p.waitForSelector('.kkdoor',{timeout:15000}); }
-  else { await p.click('.qx',{force:true}).catch(()=>{}); await p.waitForSelector('.kkdoor',{timeout:15000}).catch(()=>{}); }
+  else { await p.click('#kkgrown',{force:true}).then(()=>p.click('.kkgsheet [data-gk="1"]',{force:true})).catch(()=>{}); await p.waitForSelector('.kkdoor',{timeout:15000}).catch(()=>{}); }
   ok(await p.evaluate(()=>window.__kriah.K.S.course.at)===i+1 || i===N-1, tag+': the course moves on to the next lesson');
   console.log(`${done&&!probs.size?'ok   ':'LOOK '}${tag}: ${Object.keys(seen).join(' ')}, ${stars} stars`);
  }

@@ -22,7 +22,7 @@ for(const vp of [{width:1366,height:768},{width:390,height:844}]){const W=vp.wid
  const g=(await p.textContent('.kkguide')||'').trim(); ok(/Show what you can read/.test(g), W+': the guide asks him to show what he reads ('+g+')');
  await door(p,'read'); ok(await p.waitForSelector('.place .answers',{timeout:15000}).then(()=>true,()=>false), W+': his golden door opens placement, not lesson 1');
  await p.screenshot({path:out+'/fromold-place-'+W+'.png'});
- await p.click('[data-go=home]'); await p.waitForSelector('.kkdoor',{timeout:20000}); await p.waitForTimeout(800); await p.click('.kktop [data-door=grownups]',{force:true}); await p.waitForSelector('#app .panel h2',{timeout:15000});
+ await p.click('[data-go=home]'); await p.waitForSelector('.kkdoor',{timeout:20000}); await p.waitForTimeout(800); await p.click('#kkgrown',{force:true}); await p.waitForSelector('#app .panel h2',{timeout:15000});
  const h=await p.textContent('#app .panel h2'), gold=await p.$$eval('#app .gold',xs=>xs.map(x=>x.textContent.trim()));
  ok(/find his place/i.test(h) && gold.length===1 && gold[0]==='Find his place', W+': the grown-up page: one gold button, "Find his place" ('+h+')');
  await p.screenshot({path:out+'/fromold-adult-'+W+'.png'});

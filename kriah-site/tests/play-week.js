@@ -80,7 +80,7 @@ for(const B of BOYS){ const ctx=await b.newContext({viewport:VP, reducedMotion:'
    await p.click('.qgo',{force:true}); await p.waitForSelector('.kkdoor',{timeout:15000}); }
   // the grown-up's card: the map's "In the course" card, as the parent reads it at the end of the day
   await p.waitForTimeout(600); D.after=await p.evaluate(()=>{ const S=window.__kriah.K.S; return {at:KriahCourse.at(S), next:KriahCourse.next(S), jewels:(S.sys.jewels||[]).map(j=>j.id+'@'+j.day), solid:Object.keys(S.sys.r).filter(id=>KriahSystem.state(S,id)==='solid'), rB:JSON.stringify(S.sys.r['L:בּ'])}; });
-  await p.click('.kktop [data-door=grownups]',{force:true}).catch(()=>{}); await p.waitForTimeout(800);
+  await p.click('#kkgrown',{force:true}).catch(()=>{}); await p.waitForTimeout(800);
   await p.evaluate(()=>{ const b=[...document.querySelectorAll('[data-go=map]')].find(x=>x.offsetParent); if(b) b.click(); }); await p.waitForTimeout(600);
   D.btns=await p.evaluate(()=>[...document.querySelectorAll('#app button')].filter(x=>x.offsetParent).map(x=>x.textContent.trim().slice(0,30)+'['+(x.dataset.go||x.id||'')+']').join(' | '));
   D.card=await p.evaluate(()=>{ const c=document.querySelector('.panel.course'); if(c) c.scrollIntoView(); return c?c.innerText.replace(/\n+/g,' | ').replace(/\s+/g,' ').trim():''; }); await shot('card');

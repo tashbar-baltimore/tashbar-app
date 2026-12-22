@@ -28,7 +28,7 @@ const ok = (c,m) => { if(!c){ console.log('FAIL', m); process.exitCode = 1; } el
     ok(/Alef, Beis/.test(await p.textContent('.kkdoor[data-door=read]')), "the golden door names today's lesson: Meet Alef, Beis and Kometz");
     ok((await p.$$('.kkdoor')).length===5 && (await p.$$('.kkdock .first')).length===1, 'one golden door and four side doors, each with its plaque'); await p.waitForTimeout(500); await snap('1c-courtyard');
     await KK.openDoors(p); { const gd = vp.width>1000 ? '.kkdoor[data-door=garden]' : '.kkdock [data-door=garden]'; await p.waitForFunction(s=>{ const r=document.querySelector(s)?.getBoundingClientRect(); return r && r.width>0 && r.left>=0 && r.top>=0 && r.right<=innerWidth && r.bottom<=innerHeight; }, gd, {timeout:8000}); /* the camera flies in first */ await p.click(gd, {force:true}); } await p.waitForSelector('.kkstage [data-g=catch]'); await p.waitForTimeout(500); await snap('1d-garden'); ok(/Catch/.test(await p.textContent('.kkring')), 'the Warm-up Garden has the games he plays alone'); await p.click('[data-g=court]', {force:true}); await p.waitForSelector('.kkdoor[data-door=read]'); await p.waitForTimeout(300);
-    await p.click('.kktop [data-door=grownups]', {force:true}); await p.waitForSelector('#app .panel'); await p.waitForSelector('[data-go=check]');
+    await p.click('#kkgrown', {force:true}); await p.waitForSelector('#app .panel'); await p.waitForSelector('[data-go=check]');
     await p.click('[data-go=check]'); await p.click('#fgo');
     // THE ONE SYSTEM placement: he reads down the course; the twin boy reads Alef, Beis and Kometz (בָּ, אָ), reads Veis as Chaf, and nothing after it
     await p.waitForSelector('.place .big'); await snap('2-place');
@@ -152,7 +152,7 @@ const ok = (c,m) => { if(!c){ console.log('FAIL', m); process.exitCode = 1; } el
       if(await p.$('[data-g=pegs].kklocked')){ await p.click('[data-g=court]',{force:true}); await p.waitForTimeout(1500); await KK.adult(p); } }
     await p.click('[data-go=lesson]'); await p.waitForSelector('.qgo.in', {timeout:20000}); await snap('5-today');
     const w = await p.evaluate(()=>document.documentElement.scrollWidth); ok(w <= vp.width, 'no sideways scroll at '+vp.width);
-    await p.click('.qx', {force:true}); await p.waitForSelector('.kkdoor', {timeout:15000});
+    await p.click('#kkgrown',{force:true}).then(()=>p.click('.kkgsheet [data-gk="1"]',{force:true})); await p.waitForSelector('.kkdoor', {timeout:15000});
     // (fix it now, and the missed one coming back, are checked in the lesson: play-course.js, play-lessonfix.js)
     // a strong reader: all right in the checkup still starts at Alef; he rises once he has read each step in practice
     await p.click('[data-go=home], [data-go=court]').catch(()=>{}); await KK.adult(p); await p.click('[data-go=boys]'); await p.waitForSelector('#bn');
@@ -164,8 +164,8 @@ const ok = (c,m) => { if(!c){ console.log('FAIL', m); process.exitCode = 1; } el
     await p.click('#place0'); await p.waitForSelector('.kkdoor', {timeout:20000}); ok(await p.evaluate(()=>((__kriah.K.S.course||{}).at||0)===0), 'the grown-up may start him at the first lesson instead');
     // THE ONE SYSTEM, one ladder: a rank is lands of the course passed. Placed past the Bridge of Beats, his next practice shows the new-rank crown
     await p.evaluate(()=>{ const C=KriahCourse; KriahSystem.placeApply(__kriah.K.S, C.SEQ.findIndex(s=>s.u===7), Math.floor(Date.now()/864e5)-1); });
-    await KK.adult(p); await p.click('[data-go=lesson]'); await p.waitForSelector('.qx', {timeout:20000}); await p.waitForTimeout(800);
-    await p.click('.qx', {force:true}); await p.waitForSelector('.kkdoor', {timeout:15000}); await p.waitForTimeout(2500);
+    await KK.adult(p); await p.click('[data-go=lesson]'); await p.waitForSelector('.qtop', {timeout:20000}); await p.waitForTimeout(800);
+    await p.click('#kkgrown',{force:true}).then(()=>p.click('.kkgsheet [data-gk="1"]',{force:true})); await p.waitForSelector('.kkdoor', {timeout:15000}); await p.waitForTimeout(2500);
     const rose = await p.$('.kkguide'); ok(rose && /now a/.test(await rose.textContent()), 'a strong reader placed past the Bridge of Beats: the courtyard says his new rank');
     if (rose) console.log('     ', (await rose.textContent()).replace(/\s+/g,' ').trim());
     await snap('6-rank'); await KK.adult(p);

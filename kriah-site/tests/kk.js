@@ -10,7 +10,7 @@ async function passGate(p, shot){
 async function skipTour(p, shot){ try{ await p.waitForSelector('.kktour', {timeout:1500}); }catch(e){ return; }
   if (shot) { await p.waitForTimeout(6000); await shot('tour'); }
   if (await p.$('.kktour [data-t=skip]:not([hidden])')) await p.click('.kktour [data-t=skip]', {force:true}); else await p.keyboard.press('Escape');   /* reduced motion: the tour is over at once and Skip is gone; Escape is its skip key */ await p.waitForSelector('.kktour', {state:'detached', timeout:5000}); }
-async function adult(p){ await passGate(p); await p.click('.kktop [data-door=grownups]', {force:true}); await p.waitForSelector('#app .panel'); }
+async function adult(p){ await passGate(p); await p.click('#kkgrown', {force:true}); await p.waitForSelector('#app .panel'); }
 // sign-up: from the welcome gate (signed out) or straight from "Who is bringing him?" (signed in)
 async function start(p, role, shot){
   await p.waitForSelector('[data-role], .kkdock [data-kk=join]');
@@ -38,7 +38,7 @@ async function place(p){
 // HOS-1218-7: until today's lesson is done only the gold door opens; a grown-up opens the rest for today (For grown-ups)
 async function openDoors(p){
   await p.waitForSelector('.kkdoor', {timeout:25000}); if(!await p.$('.kkshut')) return;
-  await p.click('.kktop [data-door=grownups]', {force:true}); await p.click('[data-go=opendoors]');
+  await p.click('#kkgrown', {force:true}); await p.click('[data-go=opendoors]');
   await p.waitForSelector('.kkdoor', {timeout:25000}); await p.waitForTimeout(2600);   // the courtyard opens again and the camera flies in (a side door is off the screen until it lands)
 }
 // HOS-1218-14: a choice on a ring of floating icons is brought to the front first (as a boy turns it), then tapped

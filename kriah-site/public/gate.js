@@ -189,7 +189,10 @@ const tap = (el, fn) => { el.onpointerdown = e => { if(e.button>0) return; e.pre
    says its name and makes it glow; the same place tapped again goes there (WORLD-PLAN 8.2: a boy who cannot read hears where he is going
    before he is in; before, the same touch also walked, and the walk's line cut the name off). Keyboard and grown-ups' buttons: one tap. */
 let armed = '';
-const go = (b, key, fn) => tap(b, e => { if(e && e.pointerType==='touch' && armed!==key){ armed = key;
+/* SHIP 12-22: his ONE way today (the gold door before his lesson, the Garden after it) goes on the first touch: the General already
+   said where it leads, and the gold is unmistakable. Every other place keeps "first tap says its name". */
+const goldWay = b => { const d = b.dataset && b.dataset.door; if(!d) return false; return b.closest('.kkplayed') ? d==='garden' : d==='read'; };
+const go = (b, key, fn) => tap(b, e => { if(e && e.pointerType==='touch' && armed!==key && !goldWay(b)){ armed = key;
     host.querySelectorAll('.kkarm').forEach(x => x.classList.remove('kkarm')); host.querySelectorAll(`[data-door="${key}"],[data-g="${key}"]`).forEach(x => x.classList.add('kkarm'));
     snd('hover'); hoverSay(b); return; }
   armed = ''; fn(e); });
@@ -308,7 +311,7 @@ async function court3(o, K){
     if(!dockRO){ dockRO = new ResizeObserver(() => { dockH = d.offsetHeight; dockY = -1; }); dockRO.observe(d); dockH = d.offsetHeight; d.style.top = '0px'; d.style.bottom = 'auto'; }
     const y = Math.round(Math.max(60, Math.min(fr.bottom + 4, innerHeight - dockH - 34))); if(Math.abs(y-dockY) < 1) return; dockY = y; d.style.transform = `translate3d(-50%,${y}px,0)`; };
   place();
-  front.insertAdjacentHTML('beforeend', `<div class="kktop">${o.rank}<span class="grow"></span><button class="kkglass" data-door="grownups">For grown-ups</button></div>
+  front.insertAdjacentHTML('beforeend', `<div class="kktop">${o.rank}<span class="grow"></span></div>
     <nav class="kkdock" aria-label="Doors">${['read','garden','library','treasury','map'].map((k,i)=>`<button class="kkplaque ${k==='read'?'first main':''}" style="--i:${i}" data-door="${k}">${k==='read'&&o.heb?`<bdi class="kkheb" dir="rtl">${esc(o.heb)}</bdi>`:''}<span>${esc(NAME[k])}</span></button>`).join('')}</nav>`);
   doorDress(host, o); playedDress(host, o); ringDock(front, o);   // HOS-1218-14: the places float on a ring (the ROOMS-STAGE icon plates, iconDock, are folded into it)
   if(o.land && K.Rm && K.Rm.prewarm) after(2500, () => { if(W3===W) K.Rm.prewarm(o.land, 'art/'); });   // today's room is ready before he taps the gold door (WEEK, the Chromebook test)
@@ -345,7 +348,7 @@ async function courtyard(o){
   sc.insertAdjacentHTML('beforeend', `<i class="kkdoorlight" aria-hidden="true"></i>` + Object.entries(DOORS).map(([k,[l,t,w,h]],i)=>
     `<button class="kkdoor ${k==='read'?'kkgold':''}" data-door="${k}" style="left:${l}%;top:${t}%;width:${w}%;height:${h}%;--i:${i}" aria-label="${esc(NAME[k][0])}">
       <span class="kkhang">${k==='read'&&o.heb?`<bdi class="kkheb" dir="rtl">${esc(o.heb)}</bdi>`:''}<b>${esc(NAME[k][0])}</b>${NAME[k][1]?`<small>${esc(NAME[k][1])}</small>`:''}</span></button>`).join(''));
-  front.insertAdjacentHTML('beforeend', `<div class="kktop">${o.rank}<span class="grow"></span><button class="kkglass" data-door="grownups">For grown-ups</button></div>
+  front.insertAdjacentHTML('beforeend', `<div class="kktop">${o.rank}<span class="grow"></span></div>
     <nav class="kkdock" aria-label="Doors">${['read','garden','library','treasury','map'].map((k,i)=>`<button class="kkplaque ${k==='read'?'first main':''}" style="--i:${i}" data-door="${k}">${k==='read'&&o.heb?`<bdi class="kkheb" dir="rtl">${esc(o.heb)}</bdi>`:''}<span>${esc(NAME[k][0])}</span></button>`).join('')}</nav>`);
   doorDress(host, o); playedDress(host, o); ringDock(front, o);   // HOS-1218-14: the places float on a ring (the ROOMS-STAGE icon plates, iconDock, are folded into it)
   const G = guide(front, o.rose ? 3 : 1, o.line, 'court');
@@ -414,12 +417,13 @@ async function readers(o){
   R.cam.z=1.18; R.cam.y=5; R.fly({z:1,y:0}, 3000, ease.out);
   guide(front, 4, 'Who is reading today?');
   buddy(front, 'proud');
-  front.insertAdjacentHTML('beforeend', `<div class="kktop"><span class="grow"></span><button class="kkglass" data-kk="grownups">For grown-ups</button></div>
+  front.insertAdjacentHTML('beforeend', `<div class="kktop"><span class="grow"></span></div>
     <nav class="kkdock always kkfirst" aria-label="Readers">${o.boys.map((b,i)=>`<button class="kkplaque ${i?'':'first main'}" style="--i:${i}" data-boy="${esc(b.id)}">${shieldOf(b.shield)}<span>${esc(b.name)}</span>${b.rank||b.land?`<small>${esc([b.rank, b.land].filter(Boolean).join(' · '))}</small>`:''}</button>`).join('')}
     <button class="kkplaque quiet small" style="--i:${o.boys.length}" data-kk="add"><span>Add a reader</span></button></nav>`);
   host.querySelectorAll('[data-boy],[data-kk="add"],[data-kk="grownups"]').forEach(b => { b.onpointerenter = () => { snd('hover'); hoverSay(b); }; tap(b, () => { if(host.dataset.going) return;
     if(!b.dataset.boy){ snd('tap'); close(); return (b.dataset.kk==='add'?o.add:o.grownups)(); }
     host.dataset.going='1'; snd('choose'); const [x,y]=center(b); R.burst(x,y,30,['#ffd34d','#fff'],260,.9); b.classList.add('chosen'); o.pick(b.dataset.boy); }); });
+  if(root.KKGrown) KKGrown.show(() => { close(); o.grownups(); });   // SHIP 12-22: the grown-ups' corner, the same place as on every later screen
 }
 
 /* a land of the course (quest.js): the castle of this unit is the room, the camera drifts in slowly, the General stands beside him.

@@ -26,7 +26,7 @@ for(const vp of [{width:1366,height:768},{width:390,height:844}]){const p=await 
  ok((await p.$$('.kkdock .kkplaque.kkshut')).length===4 && !(await p.$('.kkdock .first.kkshut')), W+': before his lesson the 4 side doors are shut, the gold door is not');
  ok(await p.$$eval('.kkdoors3 .kkdoor.kkshut', xs=>xs.length===4 && xs.every(x=>getComputedStyle(x).pointerEvents==='none'&&getComputedStyle(x).visibility==='hidden')) && !!(await p.$('.kkdoors3 .kkgold:not(.kkshut)')), W+': the 4 shut side doors are painting, not buttons (no locked stickers); the gold door is his one way (CLEAR, as on a phone)');
  ok(await p.$eval('.kkdoor.kkgold', b=>{ const d=b.getBoundingClientRect(), h=b.querySelector('.kkhang').getBoundingClientRect(), cx=h.left+h.width/2; return cx>d.left && cx<d.right && h.top>d.top && h.bottom<d.bottom+4; }), W+': the gold plate hangs on the gold door itself (CLEAR-1: "Tap the gold door")');
- ok(!(await p.$('.kktop [data-door=tour], .kktop [data-door=boys]')) && !!(await p.$('.kktop [data-door=grownups]')), W+': the top bar keeps his rank, sound and one grown-up door');
+ ok(!(await p.$('.kktop [data-door=tour], .kktop [data-door=boys]')) && !!(await p.$('#kkgrown')), W+': the top bar keeps his rank, sound and one grown-up door');
  await p.screenshot({path:out+'/path-shut-'+W+'.png'});
  }
  await KK.openDoors(p); await p.waitForTimeout(2600);

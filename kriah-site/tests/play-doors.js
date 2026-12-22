@@ -27,9 +27,9 @@ const srv=http.createServer((q,r)=>{ const u=q.url.split('?')[0];
     ok(openAt!==null && veilAt!==null && openAt<=veilAt, W+': the golden door swings wide open before he goes through ('+openAt+' ms), then warm light ('+veilAt+' ms)');
     await p.waitForSelector('.qtop',{timeout:20000}); ok(true, W+': the lesson opens behind the door');
     await p.waitForTimeout(1500);
-    ok(await p.evaluate(()=>{ const b=document.querySelector('[data-q=stop]'), r=b.getBoundingClientRect(), e=document.elementFromPoint(r.left+r.width/2, r.top+r.height/2); return !!e && b.contains(e); }), W+': his way out of the room is a button he can really tap (nothing lies over it)');
+    ok(await p.evaluate(()=>{ const b=document.querySelector('#kkgrown'), r=b.getBoundingClientRect(), e=document.elementFromPoint(r.left+r.width/2, r.top+r.height/2); return !!e && b.contains(e) && r.right>innerWidth-80 && r.bottom>innerHeight-80; }), W+': the way out of the room is the grown-ups\' corner, bottom right, and nothing lies over it (SHIP 12-22)');
     // back out: he starts in the open doorway, the door shuts behind him, he ends facing the palace in the middle of the courtyard
-    await p.click('[data-q=stop]',{force:true});
+    await p.click('#kkgrown',{force:true}); await p.click('.kkgsheet [data-gk="1"]',{force:true});
     await p.waitForFunction(()=>window.__kkw&&__kkw.doors&&document.querySelector('.kkdoor'),null,{timeout:25000});
     const first=await p.evaluate(()=>__kkw.doors.read.a);
     ok(first>.5, W+': back in the courtyard he comes out of the golden door, open behind him');
@@ -39,7 +39,7 @@ const srv=http.createServer((q,r)=>{ const u=q.url.split('?')[0];
     const c=await p.evaluate(()=>{ const q=__kkw.cam.position; return [q.x,q.z]; });
     ok(Math.abs(c[0])<.6 && Math.abs(c[1]-(W<vp.height?-4.5:-1.5))<.8, W+': he ends where the doors are his buttons (nearer the palace on an upright phone, CLEAR-2) ('+c.map(n=>n.toFixed(1))+')');
     // the grown-ups door still works after the walk out
-    await p.click('.kktop [data-door=grownups]',{force:true}); await p.waitForSelector('#app .panel'); ok(true, W+': the grown-ups door works');
+    await p.click('#kkgrown',{force:true}); await p.waitForSelector('#app .panel'); ok(true, W+': the grown-ups door works');
     await p.close(); }
   // a new rank: people come and stand round him facing him
   { const p=await b.newPage({viewport:{width:1366,height:768}}); p.on('pageerror',e=>errs.push('rank: '+e.message)); await p.route(/fonts\.(googleapis|gstatic)/, r=>r.abort());
