@@ -136,6 +136,32 @@ Rules for every seat until Monday:
 - **New blocker:** RD-FIX's new reading pages from the Review Room lessons fail the MISTAKES test (M7c the right choice is the longest in 19, W1 grown-up words in 6). The kit test is red until RD-FIX fixes them.
 - Phone size: sort screens and long big-moment notes still need scrolling (GR-FIX, GR-BUILD, RD-FIX to check in their looks).
 
+## 2026-12-22, 09:50 UTC (seat MON, session_01BjtXCTGC9X5MQHTddqi2g6)
+
+**Board now (776 required rungs):** BUILD 5, CONNECT GAME 1, FIX 120, VERIFY (checks) 20, VERIFY (look) 630. **Verified DONE: 0** (no person look on record yet). 630 rungs pass the rules check and robot play at 1366 and 390 on their current files and wait only for the look.
+
+| Subject | Rungs | BUILD | CONNECT | FIX | checks | look |
+|---|---|---|---|---|---|---|
+| Math | 196 | 0 | 1 | 12 | 9 | 174 |
+| Word Study and Spelling | 225 | 0 | 0 | 45 | 0 | 180 |
+| Grammar | 253 | 0 | 0 | 0 | 11 | 242 |
+| Reading | 102 | 5 | 0 | 63 | 0 | 34 |
+
+**Done since 07:50:**
+- The 414 overnight checks finished (413 lessons, run on db009043a): 409 reach Done at both sizes. 30 lessons whose own files changed after db009043a were left out (their owners re-run them). Rules results for 382 folded in.
+- **Shared fix, grammar maker:** all 33 Grade 2 grammar lessons hand off to The Switch Yard from half.js, but the maker did not tell the stage a game follows, so the rules check asked them for a mixed review (wrong under TEACH-PRACTICE-DEEPEN 1b). Fixed once in `gr-unit.js` (a3f64daa6); all 33 re-run at both sizes: 33 of 33 reach Done, 0 MISTAKES findings, all meet the rules. A parallel replay on the old maker had overwritten them at 09:20; the new results are back on top.
+- **Tracker fix:** 14 Grade 5 Word Study lessons showed FIX only because they had been played at 1366 alone. Played at both sizes now: 14 of 14 reach Done. A 1366-only run now counts as unfinished checks, not a fail.
+
+**FIX left, by cause (120):**
+- **Reading, the engine port of the Review Room lessons (49: `reading/t00NN`, owner RD-CORE):** 1 teaching screen (aim 2+), a 2-3 question try in 1 level (aim 5+), a 4-question check, and no fresh review on record. Biggest risk to 12-25. Also r1-3, r1-4, r2-2, r2-3, r2-5, r5-1..3, r7-2, r7-3, r8-1 (fresh review below 3 or missing).
+- **Word Study K (28: k-read r1, r10, r21-r46, WSK-GAME and WSK1-VERIFY):** 1 teaching screen and no fresh review.
+- **Word Study 7 and 8 (17: g7-words ws10-14, g8-words ws1-12, WS1-CONNEC):** no fresh review on record yet.
+- **Math (12):** g0-math/say10 (review score 1); MISTAKES S1 in g4-math/shp5, adec5, g5-math/div6b, g6-math/dec7, gcf7, g7-math/dec8, circ8, geo8, g8-math/root9, real9.
+
+**VERIFY (checks), 20:** Math 3 (est2, frac3b-e, word3, mul3, rem3, dec3), Math K 2, grammar g3-5, 6, 14, 59, 66, 67, 69-72 (changed today by G5-TAIL) and g6-38. **BUILD 5:** T-0002 (Reading 1), RDG.L05.04-07 (RD-BUILD-78). **CONNECT GAME 1:** g3-math/geo3.
+
+**Threats to Monday:** (1) the reading port: 49 lessons need a second teaching screen, a longer try and a 5-question check before 12-25; (2) the person look on 630 rungs (HOS QUESTION open: sample per batch); (3) the Chromebook test still has no person and time.
+
 ## 2026-12-22, 07:50 UTC (morning check-in, seat MON)
 
 **Board now (shared build db009043a, 776 required rungs):** BUILD 5, CONNECT GAME 3, FIX 97, VERIFY (checks) 414, VERIFY (look) 257. **Verified DONE: 0** (no person look on record yet). **257 rungs have every robot check holding on their current files** and wait only for a person to play them at 1366x768 and phone size: Math 2 (28), Math 3 (28), Math 4 (18), Math 5 (13), Math 6 (15), Math 7 (10), Math 8 (14), Word Study 1 (23), 2 (30), 3 (28), 6 (16), 7 (9), K (18), and a few others (IDs: LEDGER.md batches "-VERIFY (look)").

@@ -3865,8 +3865,8 @@
 "v2/app/g5-words/ws1.js"
 ],
 "play": {
-"at": "c8dbda240",
-"both": false,
+"at": "a3f64daa6",
+"both": true,
 "stale": []
 },
 "rules": {
@@ -3881,8 +3881,8 @@
 "v2/app/g5-words/ws10.js"
 ],
 "play": {
-"at": "c8dbda240",
-"both": false,
+"at": "a3f64daa6",
+"both": true,
 "stale": []
 },
 "rules": {
@@ -3897,8 +3897,8 @@
 "v2/app/g5-words/ws11.js"
 ],
 "play": {
-"at": "c8dbda240",
-"both": false,
+"at": "a3f64daa6",
+"both": true,
 "stale": []
 },
 "rules": {
@@ -3913,8 +3913,8 @@
 "v2/app/g5-words/ws12.js"
 ],
 "play": {
-"at": "c8dbda240",
-"both": false,
+"at": "a3f64daa6",
+"both": true,
 "stale": []
 },
 "rules": {
@@ -3929,8 +3929,8 @@
 "v2/app/g5-words/ws13.js"
 ],
 "play": {
-"at": "c8dbda240",
-"both": false,
+"at": "a3f64daa6",
+"both": true,
 "stale": []
 },
 "rules": {
@@ -3945,8 +3945,8 @@
 "v2/app/g5-words/ws14.js"
 ],
 "play": {
-"at": "c8dbda240",
-"both": false,
+"at": "a3f64daa6",
+"both": true,
 "stale": []
 },
 "rules": {
@@ -4041,8 +4041,8 @@
 "v2/app/g5-words/ws2.js"
 ],
 "play": {
-"at": "c8dbda240",
-"both": false,
+"at": "a3f64daa6",
+"both": true,
 "stale": []
 },
 "rules": {
@@ -4201,8 +4201,8 @@
 "v2/app/g5-words/ws3.js"
 ],
 "play": {
-"at": "c8dbda240",
-"both": false,
+"at": "a3f64daa6",
+"both": true,
 "stale": []
 },
 "rules": {
@@ -4217,8 +4217,8 @@
 "v2/app/g5-words/ws4.js"
 ],
 "play": {
-"at": "c8dbda240",
-"both": false,
+"at": "a3f64daa6",
+"both": true,
 "stale": []
 },
 "rules": {
@@ -4233,8 +4233,8 @@
 "v2/app/g5-words/ws5.js"
 ],
 "play": {
-"at": "c8dbda240",
-"both": false,
+"at": "a3f64daa6",
+"both": true,
 "stale": []
 },
 "rules": {
@@ -4249,8 +4249,8 @@
 "v2/app/g5-words/ws6.js"
 ],
 "play": {
-"at": "c8dbda240",
-"both": false,
+"at": "a3f64daa6",
+"both": true,
 "stale": []
 },
 "rules": {
@@ -4265,8 +4265,8 @@
 "v2/app/g5-words/ws7.js"
 ],
 "play": {
-"at": "c8dbda240",
-"both": false,
+"at": "a3f64daa6",
+"both": true,
 "stale": []
 },
 "rules": {
@@ -4281,8 +4281,8 @@
 "v2/app/g5-words/ws8.js"
 ],
 "play": {
-"at": "c8dbda240",
-"both": false,
+"at": "a3f64daa6",
+"both": true,
 "stale": []
 },
 "rules": {
@@ -4297,8 +4297,8 @@
 "v2/app/g5-words/ws9.js"
 ],
 "play": {
-"at": "c8dbda240",
-"both": false,
+"at": "a3f64daa6",
+"both": true,
 "stale": []
 },
 "rules": {
@@ -5764,7 +5764,7 @@
 "stale": []
 },
 "rules": {
-"at": "53e330332",
+"at": "083030d2f",
 "ok": true,
 "stale": []
 }
@@ -5780,7 +5780,7 @@
 "stale": []
 },
 "rules": {
-"at": "53e330332",
+"at": "083030d2f",
 "ok": true,
 "stale": []
 }
@@ -5796,7 +5796,7 @@
 "stale": []
 },
 "rules": {
-"at": "53e330332",
+"at": "083030d2f",
 "ok": true,
 "stale": []
 }
@@ -5812,7 +5812,7 @@
 "stale": []
 },
 "rules": {
-"at": "53e330332",
+"at": "083030d2f",
 "ok": true,
 "stale": []
 }
@@ -5828,7 +5828,7 @@
 "stale": []
 },
 "rules": {
-"at": "53e330332",
+"at": "083030d2f",
 "ok": true,
 "stale": []
 }
@@ -5844,7 +5844,7 @@
 "stale": []
 },
 "rules": {
-"at": "53e330332",
+"at": "083030d2f",
 "ok": true,
 "stale": []
 }
@@ -5860,7 +5860,7 @@
 "stale": []
 },
 "rules": {
-"at": "53e330332",
+"at": "083030d2f",
 "ok": true,
 "stale": []
 }
@@ -5876,7 +5876,7 @@
 "stale": []
 },
 "rules": {
-"at": "53e330332",
+"at": "083030d2f",
 "ok": true,
 "stale": []
 }
@@ -5892,7 +5892,7 @@
 "stale": []
 },
 "rules": {
-"at": "53e330332",
+"at": "083030d2f",
 "ok": true,
 "stale": []
 }
@@ -5908,7 +5908,7 @@
 "stale": []
 },
 "rules": {
-"at": "53e330332",
+"at": "083030d2f",
 "ok": true,
 "stale": []
 }
@@ -5924,7 +5924,7 @@
 "stale": []
 },
 "rules": {
-"at": "53e330332",
+"at": "083030d2f",
 "ok": true,
 "stale": []
 }
@@ -5940,7 +5940,7 @@
 "stale": []
 },
 "rules": {
-"at": "53e330332",
+"at": "083030d2f",
 "ok": true,
 "stale": []
 }
@@ -5956,7 +5956,7 @@
 "stale": []
 },
 "rules": {
-"at": "53e330332",
+"at": "083030d2f",
 "ok": true,
 "stale": []
 }
@@ -5972,7 +5972,7 @@
 "stale": []
 },
 "rules": {
-"at": "53e330332",
+"at": "083030d2f",
 "ok": true,
 "stale": []
 }
@@ -5988,7 +5988,7 @@
 "stale": []
 },
 "rules": {
-"at": "53e330332",
+"at": "083030d2f",
 "ok": true,
 "stale": []
 }
@@ -6004,7 +6004,7 @@
 "stale": []
 },
 "rules": {
-"at": "53e330332",
+"at": "083030d2f",
 "ok": true,
 "stale": []
 }
@@ -6020,7 +6020,7 @@
 "stale": []
 },
 "rules": {
-"at": "53e330332",
+"at": "083030d2f",
 "ok": true,
 "stale": []
 }
@@ -6036,7 +6036,7 @@
 "stale": []
 },
 "rules": {
-"at": "53e330332",
+"at": "083030d2f",
 "ok": true,
 "stale": []
 }
@@ -6052,7 +6052,7 @@
 "stale": []
 },
 "rules": {
-"at": "53e330332",
+"at": "083030d2f",
 "ok": true,
 "stale": []
 }
@@ -6068,7 +6068,7 @@
 "stale": []
 },
 "rules": {
-"at": "53e330332",
+"at": "083030d2f",
 "ok": true,
 "stale": []
 }
@@ -6084,7 +6084,7 @@
 "stale": []
 },
 "rules": {
-"at": "53e330332",
+"at": "083030d2f",
 "ok": true,
 "stale": []
 }
@@ -6100,7 +6100,7 @@
 "stale": []
 },
 "rules": {
-"at": "53e330332",
+"at": "083030d2f",
 "ok": true,
 "stale": []
 }
@@ -6116,7 +6116,7 @@
 "stale": []
 },
 "rules": {
-"at": "53e330332",
+"at": "083030d2f",
 "ok": true,
 "stale": []
 }
@@ -6132,7 +6132,7 @@
 "stale": []
 },
 "rules": {
-"at": "53e330332",
+"at": "083030d2f",
 "ok": true,
 "stale": []
 }
@@ -6148,7 +6148,7 @@
 "stale": []
 },
 "rules": {
-"at": "53e330332",
+"at": "083030d2f",
 "ok": true,
 "stale": []
 }
@@ -6164,7 +6164,7 @@
 "stale": []
 },
 "rules": {
-"at": "53e330332",
+"at": "083030d2f",
 "ok": true,
 "stale": []
 }
@@ -6180,7 +6180,7 @@
 "stale": []
 },
 "rules": {
-"at": "53e330332",
+"at": "083030d2f",
 "ok": true,
 "stale": []
 }
@@ -6196,7 +6196,7 @@
 "stale": []
 },
 "rules": {
-"at": "53e330332",
+"at": "083030d2f",
 "ok": true,
 "stale": []
 }
@@ -6212,7 +6212,7 @@
 "stale": []
 },
 "rules": {
-"at": "53e330332",
+"at": "083030d2f",
 "ok": true,
 "stale": []
 }
@@ -6228,7 +6228,7 @@
 "stale": []
 },
 "rules": {
-"at": "53e330332",
+"at": "083030d2f",
 "ok": true,
 "stale": []
 }
@@ -6244,7 +6244,7 @@
 "stale": []
 },
 "rules": {
-"at": "53e330332",
+"at": "083030d2f",
 "ok": true,
 "stale": []
 }
@@ -6260,7 +6260,7 @@
 "stale": []
 },
 "rules": {
-"at": "53e330332",
+"at": "083030d2f",
 "ok": true,
 "stale": []
 }
@@ -6276,7 +6276,7 @@
 "stale": []
 },
 "rules": {
-"at": "53e330332",
+"at": "083030d2f",
 "ok": true,
 "stale": []
 }
