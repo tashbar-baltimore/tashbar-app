@@ -14,7 +14,10 @@
    'who could' card is pinned by its day; not/knot/note blanks are each right once and pinned by their sentence.
    Tap rule: a tap word is once in its paragraph; story paragraphs he taps have no quote marks.
    Who's right?: Binyamin (we), Naftali (L3), Chaim (check); wrong: Eli, Shmuli, Dovid. Builds on: Level 5, Lesson 1. */
-var T = GR.tap, So = GR.sort, P = GR.pick, W = GR.who;
+var T = GR.tap, P = GR.pick, W = GR.who;
+/* sort cards never come in story or bin order (RD-BUILD's r1-4 rule): 3 cards last, first, next; 4 and 6 cards mixed */
+var MIX = function (c) { return c.length === 3 ? [c[2], c[0], c[1]] : c.length === 4 ? [c[2], c[0], c[3], c[1]] : c.length === 6 ? [c[2], c[0], c[4], c[1], c[5], c[3]] : c; };
+var So = function (say, bins, cards, why, o) { return GR.sort(say, bins, MIX(cards), why, o); };
 var RT = 'Who\'s right?', HL = 'Which halacha solves it?', WF = 'Which word fits?';
 var PIC = '/pics/core-c45-u41-opener.webp', ALT = 'The Glen Avenue Crew as detectives: one boy reads with a magnifying glass, one takes notes, one pins a map to a board';
 var CH = [
