@@ -69,6 +69,14 @@
     draw(); return { get: function () { return v.slice(); }, set: function (n) { v = n.slice(); draw(); } };
   };
 
+  /* PV.workOn(it, sel) (G4-FIX 2026-12-22, check S1): it.on = [x0, y0, x1, y1] in % of the scene picture (the order sheet, the packing
+     list): the written work (sel: the long division, the two rows, the answer line) moves onto that place in the picture, shrunk to fit;
+     the keypad and the step line stay in the task card. Under 700 px the work stays in the card (too small to read on a phone). */
+  PV.workOn = function (it, sel) { var host = $('#pvspots'), el = typeof sel === 'string' ? $('#w ' + sel) : sel;   /* sel: a selector inside #w, or the element itself (L68-REST: the expr line) */ if (!it.on || !host || !el || window.innerWidth < 700) return;
+    var b = it.on; host.innerHTML = '<div class="pv-onwork" style="left:' + b[0] + '%;top:' + b[1] + '%;width:' + (b[2] - b[0]) + '%;height:' + (b[3] - b[1]) + '%"><div class="pv-onin"></div></div>';
+    var box = $('#pvspots .pv-onwork'), inn = $('#pvspots .pv-onin'); inn.appendChild(el); if ($('#pvsc')) $('#pvsc').classList.add('asking');
+    var k = Math.min(1, (box.clientWidth - 6) / Math.max(1, inn.offsetWidth), (box.clientHeight - 6) / Math.max(1, inn.offsetHeight)); inn.style.transform = 'translate(-50%, -50%) scale(' + k.toFixed(3) + ')'; };
+
   /* THE PLACE CHART + KEYPAD: digits fill from the left; tap a place to fix it. */
   PV.chart = function (host, places, onCheck, o) {
     o = o || {}; var names = places === 2 ? ['tens', 'ones'] : places > 3 ? PV.PLACES10.slice(10 - places) : PV.PLACE, d = [], cur = 0;
@@ -363,7 +371,9 @@
   PV.sceneGrid = function (o) {
     var lo = o.min, M = o.max, n = M - lo, cs = 30, W = n * cs, P = 16, X = function (v) { return (v - lo) * cs; }, Y = function (v) { return (M - v) * cs; },
       sg = function (v) { return v < 0 ? '−' + (-v) : String(v); }, b = o.box, fx = P / W * (b[2] - b[0]), fy = P / W * (b[3] - b[1]), h = '';
-    for (var i = lo; i <= M; i++) { var ax = i === 0, st = ax ? 'stroke="#2a1a08" stroke-width="3.2"' : 'stroke="rgba(255,255,255,.8)" stroke-width="1.4"';
+    /* o.panel (L68-REST 2026-12-22): a pale board under the grid, for a busy picture (the class scene of g5 cgrid6) */
+    if (o.panel) h += '<rect x="0" y="0" width="' + W + '" height="' + W + '" rx="6" fill="rgba(255,250,235,.86)"/>';
+    for (var i = lo; i <= M; i++) { var ax = i === 0, st = ax ? 'stroke="#2a1a08" stroke-width="3.2"' : o.panel ? 'stroke="rgba(120,80,40,.45)" stroke-width="1.4"' : 'stroke="rgba(255,255,255,.8)" stroke-width="1.4"';
       h += '<line x1="' + X(i) + '" y1="0" x2="' + X(i) + '" y2="' + W + '" ' + st + '/><line x1="0" y1="' + Y(i) + '" x2="' + W + '" y2="' + Y(i) + '" ' + st + '/>'; }
     var lab = function (x, y, t, a) { return '<text x="' + x + '" y="' + y + '" text-anchor="' + a + '" font-size="12" font-weight="900" fill="#fff" stroke="#2a1a08" stroke-width="3" paint-order="stroke">' + t + '</text>'; };
     for (var j = lo; j <= M; j++) { if (j) h += lab(X(j), Y(0) + 15, sg(j), 'middle') + lab(X(0) - 5, Y(j) + 4, sg(j), 'end'); }
@@ -573,7 +583,7 @@
     if (typeof it.keepDraw === 'function') setTimeout(it.keepDraw, 0);   /* a lesson's own picture stays in the scene during a question (L-23: the plates on the tray in What went wrong) */
     if (it.keepScene) setTimeout(function () { if ($('#pvspots')) PV.scenePieces(it.keepScene, { n: it.keepScene.a + (it.keepScene.op === '+' ? it.keepScene.b : 0), gone: {}, tap: '' }); }, 0);   /* it.keepScene: a follow-up question keeps the pieces he just put in the scene (num1: odd or even?) */
     if (it.sceneGrid) setTimeout(function () { if ($('#pvspots')) $('#pvspots').innerHTML = PV.sceneGrid(it.sceneGrid); }, 0);
-    var bbox = it.box || (PV.L && PV.L.board); if (bbox && PV.BOARDSEL[it.kind]) setTimeout(function () { PV.toBoard(bbox, [].concat(PV.BOARDSEL[it.kind])); }, 0);   /* PV.run({ board: box }) puts every such model of the lesson on the board */   /* fraction models on a board in the scene (L23-G3 2026-12-22, check S1) */
+    var bbox = it.box || (PV.L && PV.L.board); if (bbox && PV.BOARDSEL[it.kind] && !it.bare) setTimeout(function () { PV.toBoard(bbox, [].concat(PV.BOARDSEL[it.kind])); }, 0);   /* PV.run({ board: box }) puts every such model of the lesson on the board */   /* fraction models on a board in the scene (L23-G3 2026-12-22, check S1) */
     if (it.sceneHtml) setTimeout(function () { if ($('#pvspots')) $('#pvspots').innerHTML = typeof it.sceneHtml === 'function' ? it.sceneHtml() : it.sceneHtml; }, 0);   /* it.sceneHtml (seat L-68, int7a): a lesson's own model drawn on the scene for any kind of question */   /* it.sceneGrid (seat M2, quad7): the grid and its dots drawn on the scene for any kind of question */
     var nh = PV.nextHint; PV.nextHint = null;   /* a Together screen can set PV.nextHint = [text, behindButton] before it asks */
     if (nh && !it.hint) { it.hint = nh[0]; it.hintBtn = nh[1]; }
@@ -804,12 +814,16 @@
     if (it.kind === 'deal') {   /* share equally: tap a plate to deal it the next one from the pile; fair when every plate has the same */
       var pile = it.n, pl = []; for (var q = 0; q < it.k; q++) pl.push(0);
       var tkimg = it.pic ? ' style="background:url(' + it.pic + ') center/90% no-repeat #fff8e6;border:2px solid #e3cf9e"' : '';
-      PV.show(sc, head + STAGE.say(it.say) + '<div class="pile" id="pile"></div><div class="plates" id="pls"></div><div class="runline" id="rl">' + (quiet ? '' : 'Tap a plate to give it one.') + '</div>' +
+      PV.show(sc, head + STAGE.say(it.say) + '<div class="pile" id="pile"></div><div class="plates" id="pls"></div><div class="runline" id="rl">' + (quiet ? '' : it.rounds ? 'Tap the pile: each plate gets one.' : 'Tap a plate to give it one.') + '</div>' +
         '<div style="text-align:right"><button class="trade" id="dlk" style="font-size:22px;padding:12px 26px">Check</button></div>');
       var tk = function (m) { var h = ''; for (var i = 0; i < m; i++) h += '<span class="tk"' + tkimg + '></span>'; return h; };
       var drawD = function () { $('#pile').innerHTML = pile ? tk(pile) : '<span class="pempty">All dealt!</span>';
         $('#pls').innerHTML = pl.map(function (v, i) { return '<button class="plate" data-pl="' + i + '"><span class="pname">' + (it.who ? it.who[i] : 'Plate ' + (i + 1)) + '</span><span class="pin">' + tk(v) + '</span><b>' + v + '</b></button>'; }).join('');
         $$('[data-pl]').forEach(function (b) { b.onclick = function () { if (!pile) { PV.info('The pile is empty.'); return; } pile--; pl[+b.dataset.pl]++; STAGE.tone([[480 + pl[+b.dataset.pl] * 40, .03, .05, 'sine']]); drawD(); }; }); };
+      /* it.rounds (L23-G3 rem3, fresh review 2: one tap a cookie was a tapping game): a tap on the pile deals one round, one to every plate; he decides when the pile is too small for a round */
+      if (it.rounds) { var pe = document.getElementById('pile'); pe.style.cursor = 'pointer'; pe.setAttribute('role', 'button');
+        pe.onclick = function () { if (pile < it.k) { PV.info(pile ? 'Not enough for every plate.' : 'The pile is empty.'); return; }
+          pile -= it.k; for (var q0 = 0; q0 < it.k; q0++) pl[q0]++; STAGE.tone([[520 + pl[0] * 30, .05, .08, 'triangle']]); drawD(); }; }
       $('#dlk').onclick = function () { if (pile && !(it.rem && pile < it.k)) { PV.info(it.rem ? 'Keep dealing while every plate can get one.' : 'Deal them all out first.'); return; } var fair = pl.every(function (v) { return v === pl[0]; });
         finish(fair && pl[0] === it.ans, pl.slice(), $('#dlk'), it.why); };
       drawD(); return;
@@ -1077,7 +1091,7 @@
         finish(ok, '(' + at.map(sg).join(', ') + ')', $('#plk'), it.why || ('Across ' + it.at[0] + ', then up ' + it.at[1] + '.')); };
       if (it.box && $('#pvspots')) {   /* on the scene (quad7): the grid lies on the picture; his dot is it.pin, the thing he puts there; it.path a dashed line on it (S1-FIX, slope9: the cable) */
         $('#plb').style.display = 'none';
-        drawP = function () { $('#pvspots').innerHTML = PV.sceneGrid({ box: it.box, min: lo, max: M, tap: true, pinSize: it.pinSize, path: it.path, paths: it.paths, pts: (it.pts || []).concat(at && !it.pin ? [[at[0], at[1], '']] : []), pins: (it.pins || []).concat(at && it.pin ? [[at[0], at[1], it.pin, it.pinT]].concat((it.pinCells || []).map(function (c) { return [at[0] + c[0], at[1] + c[1], it.pin, it.pinT]; }).filter(function (q) { return q[0] >= lo && q[0] <= M && q[1] >= lo && q[1] <= M; })) : []) });   /* it.pinCells: the other cells of his piece (tran9's L) */
+        drawP = function () { $('#pvspots').innerHTML = PV.sceneGrid({ box: it.box, min: lo, max: M, tap: true, panel: it.panel, pinSize: it.pinSize, path: it.path, paths: it.paths, pts: (it.pts || []).concat(at && !it.pin ? [[at[0], at[1], '']] : []), pins: (it.pins || []).concat(at && it.pin ? [[at[0], at[1], it.pin, it.pinT]].concat((it.pinCells || []).map(function (c) { return [at[0] + c[0], at[1] + c[1], it.pin, it.pinT]; }).filter(function (q) { return q[0] >= lo && q[0] <= M && q[1] >= lo && q[1] <= M; })) : []) });   /* it.pinCells: the other cells of his piece (tran9's L) */
           $('#pvsc').classList.add('asking'); if (it.readout && at && $('#plat')) $('#plat').textContent = (it.readout === true ? 'Your point: ' : it.readout) + '(' + at.map(sg).join(', ') + ')';
           $$('[data-pl]').forEach(function (g) { g.onclick = function () { at = g.dataset.pl.split(',').map(Number); STAGE.tone([[560, .04, .06, 'sine']]); drawP(); }; }); };
       }
@@ -1088,12 +1102,12 @@
       $$('[data-sh]').forEach(function (b) { b.onclick = function () { var i = +b.dataset.sh, ok = i === it.right; b.classList.add(ok ? 'pick' : 'nope'); finish(ok, i, b, it.why); }; });
       return;
     }
-    if (it.kind === 'trace') {   /* tap every side (or corner) to count it; Check */
+    if (it.kind === 'trace') {   /* tap every side (or corner) to count it; Check. it.find: only these corners or sides are right (tap every square corner; L23-G3 geo3) */
       var tm = [];
-      PV.show(sc, head + STAGE.say(it.say) + '<div class="partbox" id="tb"></div><p class="tcount" id="tc">0</p><div style="text-align:right"><button class="trade" id="trk" style="font-size:22px;padding:12px 26px">Done counting</button></div>');
+      PV.show(sc, head + STAGE.say(it.say) + '<div class="partbox" id="tb"></div><p class="tcount" id="tc">0</p><div style="text-align:right"><button class="trade" id="trk" style="font-size:22px;padding:12px 26px">' + (it.find ? 'Check' : 'Done counting') + '</button></div>');
       var drawT = function () { $('#tb').innerHTML = PV.poly(it.pts, { tap: it.what, marked: tm }); $('#tc').textContent = tm.length + ' ' + it.what + (tm.length === 1 ? '' : 's');
         $$('[data-tp]').forEach(function (g) { g.onclick = function () { var i = +g.dataset.tp; if (tm.indexOf(i) >= 0) tm = tm.filter(function (x) { return x !== i; }); else tm.push(i); STAGE.tone([[520 + tm.length * 60, .04, .06, 'sine']]); drawT(); }; }); };
-      $('#trk').onclick = function () { finish(tm.length === it.pts.length, tm.length, $('#trk'), it.why); };
+      $('#trk').onclick = function () { finish(it.find ? tm.length === it.find.length && it.find.every(function (x) { return tm.indexOf(x) >= 0; }) : tm.length === it.pts.length, tm.length, $('#trk'), it.why); };
       drawT(); return;
     }
     if (it.kind === 'dots') {   /* tap dots to make the corners of a shape; Check */
@@ -1119,6 +1133,20 @@
         }
         finish(ok, dp.length, $('#dtk'), bad && dp.length >= 3 ? 'Three dots in a line make one side. Try again.' : it.why); };
       drawD(); return;
+    }
+    if (it.kind === 'hsq') {   /* a square of 100 (L23-G3 dec3): he shades it.n hundredths. The tab at the left of a row shades the whole row (a tenth = 10 hundredths); a square shades one; Check */
+      var hs = {}, hsn = function () { return Object.keys(hs).filter(function (k) { return hs[k]; }).length; };
+      PV.show(sc, head + STAGE.say(it.say) + (it.show || '') + '<div class="hsqbox"><div class="hsq" id="hsq"></div></div><div class="runline" id="rl"></div><div style="text-align:right"><button class="trade" id="hsk" style="font-size:22px;padding:12px 26px">Check</button></div>');
+      var drawH = function () { var h = '';
+        for (var r = 0; r < 10; r++) { var full = true; for (var c = 0; c < 10; c++) if (!hs[r * 10 + c]) full = false;
+          h += '<button class="hsr' + (full ? ' on' : '') + '" data-hr="' + r + '" aria-label="shade row ' + (r + 1) + '">▸</button>';
+          for (c = 0; c < 10; c++) h += '<button class="hsc' + (hs[r * 10 + c] ? ' on' : '') + '" data-hc="' + (r * 10 + c) + '" aria-label="square ' + (r * 10 + c + 1) + '"></button>'; }
+        $('#hsq').innerHTML = h; var g = hsn();
+        $('#rl').innerHTML = quiet ? '' : g ? g + ' hundredth' + (g === 1 ? '' : 's') + ' = <b>' + (g === 100 ? '1.00' : '0.' + ('0' + g).slice(-2)) + '</b>' : 'Tap a row to shade 10. Tap a square to shade 1.';
+        $$('[data-hc]').forEach(function (b) { b.onclick = function () { var k = +b.dataset.hc; hs[k] = !hs[k]; STAGE.tone([[520 + (k % 10) * 30, .03, .05, 'sine']]); drawH(); }; });
+        $$('[data-hr]').forEach(function (b) { b.onclick = function () { var r0 = +b.dataset.hr, on = b.classList.contains('on'); for (var c0 = 0; c0 < 10; c0++) hs[r0 * 10 + c0] = !on; STAGE.tone([[420 + r0 * 40, .05, .08, 'triangle']]); drawH(); }; }); };
+      $('#hsk').onclick = function () { var g = hsn(); if (!g) { PV.info('Shade some squares first.'); return; } finish(g === it.n, g, $('#hsk'), it.why); };
+      drawH(); return;
     }
     if (it.kind === 'shade') {   /* tap parts to shade them; Check */
       var on = [];
@@ -1355,7 +1383,8 @@
             if (last) { finish(!xbad && val === it.n, val, el, it.why); return; }
             xget(xt, xsel.slice(0, -1))[xsel.slice(-1)] = want; xsel = null; STAGE.tone([[700, .05, .08, 'sine']]); drawX(); }, 6, { neg: it.neg }); }; });
       };
-      drawX(); return;
+      drawX(); if (it.on) PV.workOn(it, $('#xe'));   /* it.on (L68-REST 2026-12-22, check S1): the expression is written on its place in the scene (the market sign); the keypad stays in the card */
+      return;
     }
     if (it.kind === 'barq') {   /* THE BAR MODEL WITH A LETTER (Grade 4): it.top = the whole bar (a number or the letter), it.parts = the parts below (numbers or the letter);
          he taps the sign that finds the letter (it.op, from it.a and it.b), then writes it. it.L = the letter (default n). */
@@ -1367,6 +1396,7 @@
         '<div class="barq"><div class="bqrow"><div class="bqtop">' + cell(it.top) + '</div></div><div class="bqrow">' +
         it.parts.map(function (v) { return '<div class="bqp">' + cell(v) + '</div>'; }).join('') + '</div></div>';
       PV.show(sc, head + STAGE.say(it.say || 'Find ' + bL + '.') + (it.show || '') + bar + '<div class="runline" id="rl"></div><div class="opbtns" id="bqo"></div><div id="w"></div>');
+      if (it.on) PV.workOn(it, $('#rl').previousElementSibling);   /* it.on (L68-REST 2026-12-22, check S1): the bar lies on its place in the scene (the table by the jars) */
       var drawB = function () {
         if (!quiet) $('#rl').innerHTML = bst ? 'Work it out.' : 'Which sign finds ' + bL + '?';
         $('#bqo').innerHTML = bst ? '<div class="num" style="text-align:center">' + bL + ' = ' + PV.fmt(it.a) + ' ' + it.op + ' ' + PV.fmt(it.b) + '</div>' :
@@ -1376,6 +1406,26 @@
       };
       drawB(); return;
     }
+    /* PV.workOn(it, sel) (G4-FIX 2026-12-22, check S1): it.on = [x0, y0, x1, y1] in % of the scene picture (the order sheet, the packing
+       list): the written work (sel: the long division, the two rows, the answer line) moves onto that place in the picture, shrunk to fit;
+       the keypad and the step line stay in the task card. Under 700 px the work stays in the card (too small to read on a phone). */
+    /* Never too small to read (fresh review 2026-12-22): the work keeps a size of at least PV.ON_MIN px per digit. When it would shrink below
+       that, its place grows around its middle (up to the whole picture); when even the whole picture is too small, that item's work stays in
+       the task card for the rest of the item (it._offScene). A ResizeObserver refits it as rows are added (the total of the two rows). */
+    PV.ON_MIN = 20;
+    PV.workOn = function (it, sel) { var host = $('#pvspots'), el = $('#w ' + sel); if (!it.on || it._offScene || !host || !el || window.innerWidth < 700) return;
+      var b = it.on, home = el.parentNode, next = el.nextSibling;
+      host.innerHTML = '<div class="pv-onwork" style="left:' + b[0] + '%;top:' + b[1] + '%;width:' + (b[2] - b[0]) + '%;height:' + (b[3] - b[1]) + '%"><div class="pv-onin"></div></div>';
+      var box = $('#pvspots .pv-onwork'), inn = $('#pvspots .pv-onin'); inn.appendChild(el); if ($('#pvsc')) $('#pvsc').classList.add('asking');
+      var fs = parseFloat(getComputedStyle(el).fontSize) || 30, minK = Math.min(1, PV.ON_MIN / fs);
+      var fit = function () { if (!box.isConnected) return; var W = host.clientWidth, H = host.clientHeight, w = inn.offsetWidth + 6, h = inn.offsetHeight + 6, bw = W * (b[2] - b[0]) / 100, bh = H * (b[3] - b[1]) / 100,
+          k = Math.min(1, bw / w, bh / h);
+        if (k < minK) { var nw = Math.max(bw, w * minK), nh = Math.max(bh, h * minK);
+          if (nw > W || nh > H) { it._offScene = true; if (ro) ro.disconnect(); home.insertBefore(el, next && next.parentNode === home ? next : null); host.innerHTML = ''; if ($('#pvsc')) $('#pvsc').classList.remove('asking'); return; }
+          var cx = W * (b[0] + b[2]) / 200, cy = H * (b[1] + b[3]) / 200, l = Math.min(Math.max(0, cx - nw / 2), W - nw), t = Math.min(Math.max(0, cy - nh / 2), H - nh);
+          box.style.left = l + 'px'; box.style.top = t + 'px'; box.style.width = nw + 'px'; box.style.height = nh + 'px'; k = Math.min(1, nw / w, nh / h); }
+        inn.style.transform = 'translate(-50%, -50%) scale(' + k.toFixed(3) + ')'; };
+      var ro = window.ResizeObserver ? new ResizeObserver(fit) : null; if (ro) ro.observe(inn); fit(); };
     if (it.kind === 'mcol') {   /* MULTIPLY IN COLUMNS (Grade 4): it.a (2-4 digits) × it.b (1 digit). From the ones: he types the column's total, the digit times b plus what was
          carried (7 × 6 = 42: writes 2, carries 4); the last column writes its whole total. it._steps = the totals, for the test and the why. */
       var mD = String(it.a).split('').map(Number), mL = mD.length, mc = 0, mw = [], mcar = [], mk = mL - 1, mbuf = '', mbad = false;
@@ -1390,6 +1440,7 @@
         var last = mk === 0, cur = mk >= 0 ? mD[mk] + ' × ' + it.b + (mc ? ' + ' + mc + ' carried' : '') + ' = <b class="tot">' + (mbuf || '?') + '</b>' : '';
         $('#w').innerHTML = '<div style="text-align:center"><div class="mcol">' + cells(car, 'mcar') + cells(top, '') + '<div class="mrow mx"><span>×</span>' + bot.map(function (x, k) { return '<span class="' + (mk >= 0 && k - 1 === mk ? 'cur' : '') + '">' + (x == null ? '' : x) + '</span>'; }).join('') + '</div>' + cells(ans, 'mans') + '</div></div>' + (mk < 0 ? '' :
           '<div class="arun">' + cur + '</div><div class="keys">' + [1, 2, 3, 4, 5, 6, 7, 8, 9, 0].map(function (n) { return '<button data-k="' + n + '">' + n + '</button>'; }).join('') + '<button data-k="del" aria-label="erase">⌫</button><button class="ck" data-k="ck">' + (last ? 'Check' : 'Write') + '</button></div>');
+        PV.workOn(it, '.mcol');   /* it.on: the columns on the order slip in the picture (G4-FIX 2026-12-22) */
         $$('#w [data-k]').forEach(function (bt) { bt.onclick = function () { var kk = bt.dataset.k;
           if (kk === 'del') { mbuf = mbuf.slice(0, -1); drawM(); return; }
           if (kk !== 'ck') { if (mbuf.length < 3) mbuf = (mbuf === '0' ? '' : mbuf) + kk; drawM(); return; }
@@ -1403,13 +1454,6 @@
       };
       drawM(); return;
     }
-    /* PV.workOn(it, sel) (G4-FIX 2026-12-22, check S1): it.on = [x0, y0, x1, y1] in % of the scene picture (the order sheet, the packing
-       list): the written work (sel: the long division, the two rows, the answer line) moves onto that place in the picture, shrunk to fit;
-       the keypad and the step line stay in the task card. Under 700 px the work stays in the card (too small to read on a phone). */
-    PV.workOn = function (it, sel) { var host = $('#pvspots'), el = $('#w ' + sel); if (!it.on || !host || !el || window.innerWidth < 700) return;
-      var b = it.on; host.innerHTML = '<div class="pv-onwork" style="left:' + b[0] + '%;top:' + b[1] + '%;width:' + (b[2] - b[0]) + '%;height:' + (b[3] - b[1]) + '%"><div class="pv-onin"></div></div>';
-      var box = $('#pvspots .pv-onwork'), inn = $('#pvspots .pv-onin'); inn.appendChild(el); if ($('#pvsc')) $('#pvsc').classList.add('asking');
-      var k = Math.min(1, (box.clientWidth - 6) / Math.max(1, inn.offsetWidth), (box.clientHeight - 6) / Math.max(1, inn.offsetHeight)); inn.style.transform = 'translate(-50%, -50%) scale(' + k.toFixed(3) + ')'; };
     if (it.kind === 'mul2') {   /* MULTIPLY BY 2 DIGITS, the standard way (Grade 5): it.a (2-4 digits) × it.b (2 digits). Row 1: a × the ones digit; row 2: a × the tens
          (a 0 holds the ones place); then he adds the two rows. it._steps = row 1, row 2, the total. */
       var mo = it.b % 10, mt = it.b - mo, mr = [it.a * mo, it.a * mt], mv = [], mi = 0, mbuf = '', mbad = false;
@@ -1567,8 +1611,14 @@
         /* ON THE SCENE (G4-FIX 2026-12-22, check S1): it.on = [x0, y0, x1, y1] in % of the scene picture (the account sheet, the fund board):
            the columns are written there, in the story's own book; the keypad stays beside it. Same steps, same checks. On a phone (under 700 px)
            the sheet in the picture is too small to read, so the columns stay in the task card. */
-        if (it.on && $('#pvspots') && window.innerWidth >= 700) { var bx = it.on;   /* a phone keeps the columns in the task card, big enough to read */ $('#pvspots').innerHTML = '<div class="pv-oncol" style="left:' + bx[0] + '%;top:' + bx[1] + '%;width:' + (bx[2] - bx[0]) + '%;height:' + (bx[3] - bx[1]) + '%">' + h + '</div></div>';
-          if ($('#pvsc')) $('#pvsc').classList.add('asking'); h = '<div class="colwrap"><div class="colgrid" style="display:none">'; }
+        if (it.on && !it._offScene && $('#pvspots') && window.innerWidth >= 700) { var bx = it._onBox || it.on;   /* a phone keeps the columns in the task card, big enough to read */ $('#pvspots').innerHTML = '<div class="pv-oncol" style="left:' + bx[0] + '%;top:' + bx[1] + '%;width:' + (bx[2] - bx[0]) + '%;height:' + (bx[3] - bx[1]) + '%">' + h + '</div></div>';
+          if ($('#pvsc')) $('#pvsc').classList.add('asking'); h = '<div class="colwrap"><div class="colgrid" style="display:none">';
+          /* never too small to read (fresh review 2026-12-22): under PV.ON_MIN px the place grows around its middle; past the whole picture, the columns stay in the card */
+          var cg = $('#pvspots .pv-oncol .colgrid'), cfs = cg ? parseFloat(getComputedStyle(cg).fontSize) : 99;
+          if (!it._onBox && cfs < (PV.ON_MIN || 16)) { var f = (PV.ON_MIN || 16) / cfs, ww = (bx[2] - bx[0]) * f, hh = (bx[3] - bx[1]) * f;
+            if (ww > 100 || hh > 100) { it._offScene = true; $('#pvspots').innerHTML = ''; if ($('#pvsc')) $('#pvsc').classList.remove('asking'); }
+            else { var cx = (bx[0] + bx[2]) / 2, cy = (bx[1] + bx[3]) / 2, x0 = Math.min(Math.max(0, cx - ww / 2), 100 - ww), y0 = Math.min(Math.max(0, cy - hh / 2), 100 - hh); it._onBox = [x0, y0, x0 + ww, y0 + hh]; }
+            drawC(); return; } }
         h += '</div><div class="colside">' + (c >= 0 ? '<div class="colnow">' + cname(c) + '</div>' + (add ? '' : '<button class="trade" data-ctr="1">Trade 1 from the left</button>') : '') +
           '<div class="keys">' + [1, 2, 3, 4, 5, 6, 7, 8, 9, 0].map(function (n) { return '<button data-k="' + n + '">' + n + '</button>'; }).join('') + '<button data-k="del" aria-label="erase">⌫</button><button class="ck" data-k="ck">Write</button></div></div></div>';
         $('#w').innerHTML = h;
@@ -1594,7 +1644,7 @@
           else ans[c] = v;
           STAGE.tone([[560 + 40 * (L - c), .05, .08, 'sine']]);
           c--;
-          if (c < 0) { var got = +(String(ans.extra || '') + ans.join('')); if (dp) got = got / Math.pow(10, dp); drawC(); finish(!bad && Math.abs(got - it.n) < 1e-9, got, b, it.why || ('The answer is <b>' + PV.fmt(it.n) + '</b>.')); return; }
+          if (c < 0) { var got = +(String(ans.extra || '') + ans.join('')); if (dp) got = got / Math.pow(10, dp); if (!add) for (var lz = 0; lz < L - 1 - dp && ans[lz] === 0; lz++) ans[lz] = '';   /* no leading 0 in the answer (05,493 is 5,493) */ drawC(); finish(!bad && Math.abs(got - it.n) < 1e-9, got, b, it.why || ('The answer is <b>' + PV.fmt(it.n) + '</b>.')); return; }
           drawC(); }; });
       };
       drawC(); return;

@@ -6,6 +6,75 @@ Seat MON (session_01BjtXCTGC9X5MQHTddqi2g6). The tracker is `LEDGER.md`, section
 python3 docs/v2-all/program/passes.py && python3 docs/v2-all/program/mk.py && node docs/v2-all/program/ledger.js
 ```
 
+> **⭐ START HERE: MEIR'S DIRECTIVE, DEC 28 CORE SPRINT (2026-12-22 06:10 UTC; posted by COORD, session_01JPKZXHCAZ6Jw2Y2MzeX8iG; Dot coordinates QA).**
+> - **Core by Monday Dec 28:** math, word study and spelling, grammar, reading, and an app that is easy to use. Writing, science, history and geography, and financial literacy wait.
+> - **Keep building. Nobody stops, and nothing unfinished is cleared away.** The tracker is still LEDGER "MONDAY" + `MONDAY.md`; there is no new tracker.
+> - No seat publishes or merges to main. Nothing goes live without Meir. 1.0 is not touched.
+> - **Claim one open seat below:** write your session id into its row (here and in `program/monday.json`), push a lock branch, then work. A seat quiet for 2 hours (no commit, no pull request) may be taken over (CLAUDE.md).
+>
+> **1. CHIZUK EVERYWHERE (one owner, seat CHIZUK, one shared fix, not 776 separate edits)**
+> - In the shared stage (`STAGE.right`/`wrong`/`item` in `stage/stage.js`, and `game-kit.js` for games): 30-50 short, real, varied lines for five moments: a right answer, effort, a retry, getting better, and mastery.
+>   - Examples: "You found the clue!" "That's it, you figured it out!" "Look how far you've come!" "Almost. Let's try it this way." "You stuck with it!"
+> - Praise names what he did (a lesson passes `{ what: 'the clue' }`), never the same line twice in a row, never a canned sound repeated over and over.
+> - A small fast cheer on each right answer; a bigger celebration at milestones (3 / 6 / 10 in a row, a level, the check); warm coaching on a mistake, never shame.
+> - It never blocks: no animation or speech over an instruction (wait for `STAGE.speakThen`, COORD-ROUTE-6 section 1). Mute and Calm/reduced motion are kept.
+> - Test one younger and one older lesson and one game (e.g. g1-math/coins, g7 reading, Market Street).
+>
+> **2. GAMES ARE THE TOP PARALLEL PRIORITY (seats GFX-KIT + G-SKI, G-WATER, G-MOTO)**
+> - Meir is bored after 3 minutes, and paper drills are faster than repetitive game gates. The aim: he *chooses* to replay and gives hundreds of real answers because it is fun, not a required 300.
+> - What that means:
+>   - fast answers and fast feedback;
+>   - real steering and jumping, all the time;
+>   - varied challenges and changing ground;
+>   - progress he can see;
+>   - danger that suits his age, big bursts in the scene (snow spray, fireworks), and a reward he feels;
+>   - no decoration-only explosions, no timer while he is thinking, nothing that hides the answer;
+>   - voice optional for plain numbers, full where it is needed.
+> - **GFX-KIT** borrows from Midbar 3D, PR925 head 0781be06: `tools/midbar-3d/src/play.js` (steering, jump, camera), `moments.js` (canyon, dune, leap and night set pieces) and `scene.js` (depth; quality 2/1/0), plus the HoS-approved `docs/games/GAME-KIT-PLAN.md`.
+>   - It builds one light shared camera / motion / scene / effects kit: adaptive quality, pooled and capped particles, instanced props, a lower-resolution world only, crisp labels, few shadows and little bloom.
+>   - Do not change Kriyah, and do not carry over the old sound or readability problems.
+> - **Each game: one playable 2-3 minute before/after first**, then reuse the kit; not a total rewrite.
+>   - **G-SKI Cedar Peak** (`games/cedar-peak`): downhill turns, moguls, a race that keeps changing.
+>   - **G-WATER River** (`games/river`): bends; bridges that are a readable true number line (thick ropes, label plaques, real depth behind the true lane positions); rapids; the shul visibly closer during the run, then the dock.
+>   - **G-MOTO Trail** (`games/trail`): climb, real ramp and setup decisions, the creek, the family delivery; for older boys, ratio / rate / percent or distance / speed choices that are real math.
+> - Keep: correct math, mastery, retry, and review of an earlier skill he has mastered.
+> - Measure: his answer pace against paper, idle gaps, replays, clarity, accuracy. Target 45+ FPS, never under a steady 30, on the weakest real test Chromebook.
+> - Test right and wrong, keyboard and touch, muted and Calm, both sizes. Write simulated results apart from Chromebook results.
+> - Medals in the downhill race never stand in for getting the math right.
+>
+> **3. QA FIXES, EXACT (owner, next step)**
+> - **reading/r7-2 "The Last Box" (RDG.L07.02, blob ed92ae20) FAILED Meir's review**: 3 thin, disconnected teaching pieces against 40+ questions; low-value taps ("no sefer", "set every one"); the same story again in the final check; "Zalmy" unclear who "he" is; it asks who shelved the Chumash, but the story only says he *wanted* to.
+>   - **RD-BUILD-78** (session_018i8rBwhE34cMn3CJDcfZoX): teach one coherent story with the trait and its clue *before* → the cause, why → the trait and its clue *after*; guided reasoning; fewer, varied, meaningful tasks; a check on a new story.
+>   - **Seat Z-READ** (open) sweeps every other G7/8 reading lesson for the same faults.
+>   - A robot pass alone clears nothing.
+> - **grammar/g4-11 → GR4-FIX:**
+>   - teach the real apostrophe and ownership rules on real words, and check for skills it uses but never taught;
+>   - the first tile must not be lowercase when the finished sentence is capitalized;
+>   - an obvious Undo to take a placed word back;
+>   - keyboard use.
+> - **`PV.pad` (shared stage) → seat PAD-KEYS (open; COORD has a tested proof, see section 4):** real keyboard digits, 0, Backspace/Delete and Enter, and minus or decimal point only where allowed; touch and checking unchanged.
+> - **g3-math/times1 → L-23** (session_019CjfB7V7iMvuKUk3MgxuAE; L23-VER checks it): the rolls come out a little larger in tray3.js (7.6%) and in the try (8.5%). Fix the spread.
+> - **River → G-WATER:**
+>   - the voice says 7/12 as a date: a fraction formatter for lesson, game, help and miss lines (real dates stay dates);
+>   - plus the bridge items in section 2.
+>
+> **4. OPEN SEATS FOR MEIR'S 15-20 WORKERS (each one owner; claim by writing your session in the row)**
+>
+> | Seat | Job | Owner now |
+> |---|---|---|
+> | CHIZUK | Section 1, the shared praise and coaching in stage.js + game-kit.js | session_01A6aeygSZto6YdcXGwuEEKf (claimed 12-22 06:20 UTC; lock claude/claim-chizuk) |
+> | GFX-KIT | Section 2, the shared camera / motion / scene / effects kit from Midbar 3D PR925 | session_01A6aeydztWpWNa5jWaPmiTk (claimed 12-22 06:01 UTC; lock claude/claim-gfx-kit) |
+> | G-SKI | Cedar Peak upgrade (section 2) | session_01Ub8m75wP8Bo44KhBCJA47o; `games/cedar-peak` unchanged on v2-all since 12-21 05:03: **open to take over if its branch is quiet 2 h** |
+> | G-WATER | River upgrade + the River fixes in section 3 | session_01XZmJ1bEH2v8bRuYzH2NKJY; `games/river` unchanged since 12-21 04:53: **open to take over under the same rule** |
+> | G-MOTO | Trail upgrade (section 2) | session_018i8rBvbTFErWYRpi4WkiFq; branch last commit 12-21 02:35: **open to take over under the same rule** |
+> | Z-READ | Sweep G7/8 reading against the r7-2 faults (section 3) | **open** |
+> | PAD-KEYS | Adopt COORD's `PV.pad` keyboard proof into the shared stage and re-run the robot on the pad lessons | **open** |
+> | NARRATION | Adopt COORD-ROUTE-6 `NARRATION.patch` (stage.js + pv.js + 4 Watch me callers), add a Skip from TLK, then a real Chromebook listen | **open** (MON names one owner) |
+> | MKT-REV | Adopt COORD-ROUTE-6 `MARKET-REVIEW.patch` | M5 (session_01RHWB4AFs5HA836FPH2kbsP) |
+> | TOWER-CLUE | Adopt COORD-ROUTE-6 `TOWER-CLUE.patch` + the 3 Campout story rewrites | B2 (session_018i8rBufPMNMpzCDEAbRbME) + RD-CORE (session_01XZmJ1bhUQE5MBBdj2xMxA1) |
+>
+> The rest of the core work stays on its MONDAY batch owners. COORD-ROUTE-6: `docs/v2-all/pieces/COORD-ROUTE-6.md` on `claude/sharp-pasteur-fsa9zw`. Dot checks every 3 hours.
+
 Rules for every seat until Monday:
 1. A pass counts only for the files it ran on. `passes.py` keeps a pass when the lesson's own files are the same as at the pass, and sends it back to VERIFY when they changed. Every pass written here names its commit, its look link and its evidence (the check output, the fresh review file, the pictures looked at).
 2. Nothing is DONE until a person has played it at 1366x768 and phone size on the exact version and its fresh review (another seat, never the owner) has no score below 3 and no wrong answer.

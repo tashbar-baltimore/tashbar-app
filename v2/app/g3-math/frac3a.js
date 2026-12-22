@@ -14,16 +14,16 @@
   var I = {
     place: function (d, a) { d = d || PV.pick([3, 4, 6, 8]); a = a || R(1, d - 1); return { kind: 'fline', mode: 'place', d: d, a: a, home: HOME, say: 'Tap the mark for ' + a + '/' + d + '.', short: 'place ' + a + '/' + d,
       why: d + ' equal jumps to 1. Count ' + a + ' jumps from 0: <b>' + a + '/' + d + '</b>.' }; },
-    shade: function (d, a) { d = d || PV.pick([3, 4, 6, 8]); a = a || R(1, d - 1); return { kind: 'fline', mode: 'shade', d: d, a: a, say: 'What fraction is the dot? Shade every jump from 0 to it.', short: 'shade ' + a + '/' + d,
+    shade: function (d, a) { d = d || PV.pick([3, 4, 6, 8]); a = a || R(1, d - 1); return { kind: 'fline', mode: 'shade', d: d, a: a, say: 'Shade every jump from 0 to the dot.', short: 'shade ' + a + '/' + d,
       why: d + ' jumps make 1. The dot is ' + a + ' jumps from 0: <b>' + a + '/' + d + '</b>.' }; },
     jumps: function () { var d = PV.pick([3, 4, 5, 6, 8]), opts = [String(d), String(d + 1), String(PV.pick([d - 1, d + 2]))].sort(function () { return Math.random() - .5; });
       return { kind: 'pick', say: 'This line has ' + (d + 1) + ' marks. How many jumps?', show: mini(d, 0), opts: opts, right: opts.indexOf(String(d)), n: String(d), short: 'jumps ' + d,
         why: (d + 1) + ' marks make <b>' + d + ' jumps</b>. Count the spaces.' }; }
   };
   var LEVELS = [
-    { name: 'Level 1: halves and fourths', n: 4, gen: function (k) { return [function () { return I.place(4, 1 + (turn++ % 3)); }, function () { return I.shade(4); }, function () { return I.place(4); }, function () { return I.shade(PV.pick([2, 4])); }][k](); } },
-    { name: 'Level 2: count the jumps', n: 4, gen: function (k) { return [function () { return I.shade(3); }, I.jumps, function () { return I.place(6); }, function () { return I.shade(6); }][k](); } },
-    { name: 'Level 3: eighths and more', n: 4, gen: function (k) { return [function () { return I.place(8); }, function () { return I.shade(8); }, I.jumps, function () { return I.place(PV.pick([3, 6])); }][k](); } }
+    { name: 'Level 1: halves and fourths', n: 2, gen: function (k) { return [function () { return I.place(4, 1 + (turn++ % 3)); }, function () { return I.shade(4); }, function () { return I.place(4); }, function () { return I.shade(PV.pick([2, 4])); }][k](); } },
+    { name: 'Level 2: count the jumps', n: 2, gen: function (k) { return [function () { return I.shade(3); }, I.jumps, function () { return I.place(6); }, function () { return I.shade(6); }][k](); } },
+    { name: 'Level 3: eighths and more', n: 2, gen: function (k) { return [function () { return I.place(8); }, function () { return I.shade(8); }, I.jumps, function () { return I.place(PV.pick([3, 6])); }][k](); } }
   ];
   var checkSet = function () { return [I.place(4), I.shade(6), I.jumps(), I.place(8), I.shade(3), I.place(6)]; };
 
@@ -72,36 +72,6 @@
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Marks are one more than jumps.', true]; PV.ask(sc, I.jumps(), 'learn', PV.go); } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Count jumps from 0.', true]; PV.ask(sc, I.place(6), 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
-  /* the big moment: three boys' bus stops on the route */
-  var STOPS = [['Dovi', 6, 2, 'place'], ['Eli', 6, 5, 'place'], ['Ari', 8, 5, 'shade'], ['Shmuel', 4, 3, 'shade']], si = 0;
-  S.push({ id: 'big', sec: 'build', label: 'The bus stops', run: function bigRun(sc) {
-    var st = STOPS[si]; window.__big = { ask: true }; STAGE.item();
-    var it = st[3] === 'place' ? I.place(st[1], st[2]) : I.shade(st[1], st[2]);
-    it.say = st[3] === 'place' ? st[0] + ' gets off at ' + st[2] + '/' + st[1] + '. Tap it.' : st[0] + ' gets off at the dot. What fraction?'; it.pay = st[0] + ': ' + st[2] + '/' + st[1] + ' of the way!';
-    PV.ask(sc, it, 'learn', function (ok) { if (!ok) { bigRun(sc); return; } PV.log.product.push({ who: st[0], slip: st[2] + '/' + st[1] + ' of the way' }); si++; if (si < STOPS.length) bigRun(sc); else PV.go(); },
-      { head: '<div class="guide"><img src="' + PIC.scene + '" alt="A road with evenly spaced bus stops" style="border-radius:12px;width:96px;height:64px;object-fit:cover"><p style="margin:0">Four boys ride the bus. Find each stop.</p></div>' });
-  } });
-  S.push({ id: 'big2', sec: 'build', label: 'The bus stops', run: function (sc) {
-    var it = I.place(3, 2); it.say = 'Tzvi gets off at 2/3. Tap it.'; it.pay = 'Tzvi: 2/3 of the way!';
-    PV.ask(sc, it, 'learn', function () { PV.log.product.push({ who: 'Tzvi', slip: '2/3 of the way' }); PV.go(); });
-  } });
-  S.push({ id: 'oops', sec: 'build', label: 'What went wrong?', run: function (sc) {
-    PV.ask(sc, { kind: 'pick', say: 'Dovid wrote 4/7 for this dot. What went wrong?', show: '<div class="guide" style="justify-content:center"><img src="' + PIC.dovid + '" alt="Dovid" style="width:84px;height:84px;border-radius:50%;object-fit:cover"></div>' + mini(6, 4),
-      opts: ['He counted 7 marks. There are 6 jumps.', 'The dot is at 7/4.', 'He should count from 1.'], right: 0, n: '6 jumps',
-      why: 'Count the 6 jumps, not the 7 marks: 4/6.', pay: 'Jumps, not marks!' }, 'learn', function () {
-      var it = I.shade(6, 4); it.say = 'Fix it. Shade the jumps to the dot.'; PV.ask(sc, it, 'learn', PV.go);
-    });
-  } });
-  S.push({ id: 'mixed', sec: 'mixed', label: 'Mixed review', run: function (sc) {
-    var items = [
-      { kind: 'pad', n: 320, say: 'What is 8 × 40?', show: '<div class="num" style="text-align:center">8 × 40 = <span style="color:#e0452b">?</span></div>', why: '8 × 4 = 32. 32 tens = <b>320</b>.' },
-      { kind: 'pad', n: 8, say: 'What is 48 ÷ 6?', show: '<div class="num" style="text-align:center">48 ÷ 6 = <span style="color:#e0452b">?</span></div>', why: '6 × 8 = 48: <b>8</b>.' },
-      I.place(8, 5),
-      { kind: 'pad', n: 27, say: 'What number is missing?', show: '<div class="num" style="text-align:center">12, 17, 22, <span style="color:#e0452b">?</span>, 32</div>', why: 'The rule is +5: <b>27</b>.' }
-    ];
-    var i = 0, one = function () { if (i >= items.length) { PV.go(); return; } PV.ask(sc, items[i], 'learn', function () { i++; one(); }, { head: '<p style="margin:0 0 4px;font-weight:800;color:#2e7a3c">Mixed review<span class="lvl">' + (i + 1) + ' of ' + items.length + '</span></p>' }); };
-    one();
-  } });
   var stars = 1;
   S.push({ id: 'check', sec: 'check', label: 'On your own', run: function (sc) {
     PV.show(sc, STAGE.say('Now <em>on your own</em>. 6 questions. No hints.') + '<p style="font-size:22px">Get 5 right to pass. Take your time.</p>');
@@ -115,7 +85,7 @@
       '<div class="home"><b>At home:</b> walk across a room in 4 equal steps. Say each fourth.</div>');
     window.__pv.done = true;
   } });
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, board: [4, 70, 96, 99],   /* every fraction model of the lesson sits on a board in the scene (S1) */
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ lean: true, game: { game: 'bakery', skill: 'MATH.FRAC.L04.01' }, shufPicks: true, board: [4, 70, 96, 99],   /* every fraction model of the lesson sits on a board in the scene (S1) */
     scene: { pic: PIC.scene, alt: 'A long road with bus stops in a row, and two boys at a bus stop',
     /* every first-try right answer adds a yellow stop sign on the road (drawn below) */
     grows: { drawn: true },

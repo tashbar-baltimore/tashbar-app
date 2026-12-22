@@ -7,7 +7,7 @@
    Builds on: Level 3, Lesson 13: compound sentences. Engine: gr-unit.js. Story: the backyard campout (g2-camp pages). Seat 3L2. */
 var T = GR.tap, B = GR.build, So = GR.sort, P = GR.pick, W = GR.who;
 var sh = function (s) { return '<p class="spsent"><b>' + s + '</b></p>'; };
-var NC = ['yes, before the joining word', 'it has the comma already', 'no comma']   /* each is right somewhere (MISTAKES 47; FIX4 for 3L2) */, NQ = 'Does it need a comma?', CB = ['Needs a comma', 'No comma'];
+var NC = ['add a comma before the joining word', 'keep the comma it has', 'no comma: leave it']   /* each is right somewhere (MISTAKES 47; FIX4 for 3L2) */, NQ = 'What should you do?', CB = ['Needs a comma', 'No comma'];
 GRU({
   id: 'gr-g3-14', code: 'MECH.L03.03', game: { game: 'case', skill: 'MECH.L03.03' },
   alt: {},
@@ -38,7 +38,7 @@ GRU({
     P(NQ, sh('Dov laughed and Shmuli laughed too.'), NC, 0, 'Dov laughed. Shmuli laughed too. Two whole sentences: <b>Dov laughed, and Shmuli laughed too.</b>', { hint: 'Cover and. Is each side a whole sentence?' }),
     W('Does it need a comma? Who\'s right?', sh('Eli sat up and rubbed his eyes.'), ['Dovid', 'Yes. Every and needs a comma before it.'], ['Avi', 'No. Rubbed his eyes has no who.'], 1, 'Rubbed his eyes is not a whole sentence. One subject part: no comma.', { hint: 'Cover and. Test the right side.', pay: 'Avi is right!' }),
     B('The tent flopped, but nobody was hurt.', 'Build it. Put the comma in.', 'Two whole sentences, so a comma before but.', [], { show: sh('The tent flopped but nobody was hurt.'), hint: 'The comma goes before the joining word.' }),
-    B('Dov and Shmuli held the poles.', 'Build it. Does it need a comma?', 'Dov and Shmuli is one subject part. No comma.', [','], { show: sh('Dov and Shmuli held the poles.'), hint: 'Cover and. Is each side a whole sentence?' })
+    B('Dov and Shmuli held the poles.', 'Build it. Does it need a comma?', 'Dov and Shmuli is one subject part. No comma.', [','], { show: sh('Dov and Shmuli held the poles.'), hint: 'Cover and. Is each side a whole sentence?', alt: ['Shmuli and Dov held the poles.'] })
   ],
   levels: ['Level 1: comma or no comma?', 'Level 2: where does it go?', 'Level 3: build it right'],
   L1: [
@@ -64,11 +64,11 @@ GRU({
   ],
   L3: [
     B('Shmuli yawned, and Dov laughed.', 'Build it. Put the comma in.', 'Two whole sentences: a comma before and.', [], { show: sh('Shmuli yawned and Dov laughed.') }),
-    B('Eli hugged Hop and fell asleep.', 'Build it. Does it need a comma?', 'Fell asleep has no who. No comma.', [','], { show: sh('Eli hugged Hop and fell asleep.') }),
+    B('Eli hugged Hop and fell asleep.', 'Build it. Does it need a comma?', 'Fell asleep has no who. No comma.', [','], { show: sh('Eli hugged Hop and fell asleep.'), one: 'time order' }),
     B('We can eat inside, or we can eat outside.', 'Build it. Put the comma in.', 'Two whole sentences: a comma before or.', [], { show: sh('We can eat inside or we can eat outside.') }),
-    B('Abba and Dov fixed the tent.', 'Build it. Does it need a comma?', 'Abba and Dov is one subject part. No comma.', [','], { show: sh('Abba and Dov fixed the tent.') }),
+    B('Abba and Dov fixed the tent.', 'Build it. Does it need a comma?', 'Abba and Dov is one subject part. No comma.', [','], { show: sh('Abba and Dov fixed the tent.'), alt: ['Dov and Abba fixed the tent.'] }),
     B('The tent fell, but we laughed.', 'Build it. Put the comma in.', 'Two whole sentences: a comma before but.', [], { show: sh('The tent fell but we laughed.') }),
-    B('Hop climbed up and sat down.', 'Build it. Does it need a comma?', 'Sat down has no who. No comma.', [','], { show: sh('Hop climbed up and sat down.') })
+    B('Hop climbed up and sat down.', 'Build it. Does it need a comma?', 'Sat down has no who. No comma.', [','], { show: sh('Hop climbed up and sat down.'), one: 'time order' })
   ],
   big: { label: 'Dov\'s campout plan', pic: '/pics/g2-camp-c1p2.webp', alt: 'In a green backyard at sunset, Dov points happily toward the sun while Shmuli, amazed, asks about a real campout',
     lines: ['<b>Dov\'s plan</b> has no commas at all!', 'Put a comma only where it belongs.'],
@@ -93,14 +93,14 @@ GRU({
     P(NQ, sh('Eli read and drew.'), NC, 2, 'Drew has no who. No comma.'),
     P('Where does the comma go?', sh('The night was cold but the tent was warm.'), ['after but', 'after cold', 'after tent'], 1, 'Before the joining word: <b>The night was cold, but the tent was warm.</b>'),
     B('Abba called, and we ran inside.', 'Build it. Put the comma in.', 'Two whole sentences: a comma before and.', [], { show: sh('Abba called and we ran inside.') }),
-    B('Dov and Eli shook hands.', 'Build it. Does it need a comma?', 'One subject part: no comma.', [','], { show: sh('Dov and Eli shook hands.') }),
+    B('Dov and Eli shook hands.', 'Build it. Does it need a comma?', 'One subject part: no comma.', [','], { show: sh('Dov and Eli shook hands.'), alt: ['Eli and Dov shook hands.'] }),
     W('Does it need a comma? Who\'s right?', sh('We can sing or we can read.'), ['Dovid', 'Yes. Each side is a whole sentence.'], ['Avi', 'No. Or never takes a comma before it.'], 0, 'We can sing. We can read. A comma before or.', { c: ['Chaim', 'No. It is one short sentence.'] }),
     P('Which one is written right?', '', ['Hop ate a crumb and, slept.', 'Hop ate a crumb, and slept.', 'Hop ate a crumb and slept.'], 2, 'One subject part: no comma. <b>Hop ate a crumb and slept.</b>'),
     P(NQ, sh('The sun came up, and the birds sang.'), NC, 1, 'Two whole sentences, and the comma is there before and.'),
     B('I was cold, but Eli was warm.', 'Build it. Put the comma in.', 'Two whole sentences: a comma before but.', [], { show: sh('I was cold but Eli was warm.') }),
     P(NQ, sh('Shmuli and Dov tiptoed out.'), NC, 2, 'One subject part: no comma.'),
     P('Which one is written right?', '', ['We packed, and Abba drove.', 'We packed and, Abba drove.', 'We, packed and Abba drove.'], 0, 'Two whole sentences: a comma before and. <b>We packed, and Abba drove.</b>'),
-    B('Eli woke up and smiled.', 'Build it. Does it need a comma?', 'Smiled has no who. No comma.', [','], { show: sh('Eli woke up and smiled.') }),
+    B('Eli woke up and smiled.', 'Build it. Does it need a comma?', 'Smiled has no who. No comma.', [','], { show: sh('Eli woke up and smiled.'), one: 'time order' }),
     T('The wind blew but the tent stayed up.', ['blew', 'but'], 'Tap the 2 words the comma goes between.', 'Before the joining word: <b>The wind blew, but the tent stayed up.</b>')
   ],
   done: { say: 'I can put commas in the right place!', pic: '/pics/g2-camp-c2p2.webp', alt: 'The tent has flopped again as Dov\'s Abba hurries over smiling to help, while the boys watch',

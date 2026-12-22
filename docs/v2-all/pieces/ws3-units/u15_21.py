@@ -48,7 +48,7 @@ U[15] = dict(
 
 U[16] = dict(
  skill="I can add -ed and -ing.",
- builds="Level 3, Unit 1: short vowels with blends",
+ builds="Level 3, Unit 14: adding an ending (-s, -es)",
  scene=S(16, 'ballfield', ['ws-w-medal', 'ws-w-cap', 'ws-w-medal', 'ws-w-cap', 'ws-w-medal', 'ws-w-cap', 'ws-w-medal', 'ws-w-cap']),
  act="He adds the ending to the word on the scoreboard, then sorts -ed words by what -ed says (t, d, or a new beat).",
  groups=[
@@ -97,8 +97,8 @@ U[20] = dict(
  scene=S(20, 'crane', ['ws-w-wood', 'ws-w-ladder', 'ws-w-nail', 'ws-w-hay', 'ws-w-wood', 'ws-w-ladder', 'ws-w-wood', 'ws-w-hay']),
  act="The crane holds two word blocks; he joins them into one word that names the picture; a board goes up on the sukkah.",
  groups=[
-  {'bin': 'first word has a short vowel', 'tap': 'short', 'tapSay': 'Tap: the first word is short.', 'words': ['cupcake', 'backpack', 'bedtime', 'sunlight']},
-  {'bin': 'first word has a long vowel or r', 'tap': 'long or r', 'tapSay': 'Tap: first word long or with r.', 'words': ['snowman', 'homework', 'airplane', 'goldfish', 'birthday', 'doorbell']}],
+  {'bin': 'first word: short', 'tap': 'short', 'tapSay': 'Tap: the first word is short.', 'words': ['cupcake', 'backpack', 'bedtime', 'sunlight']},
+  {'bin': 'first word: long or\u00a0r', 'tap': 'long or r', 'tapSay': 'Tap: first word long or with r.', 'words': ['snowman', 'homework', 'airplane', 'goldfish', 'birthday', 'doorbell']}],
  SENT={'sunlight': 'The ___ is warm.', 'cupcake': 'I ate a ___.', 'backpack': 'Zip your ___.', 'snowman': 'We rolled snow and made a ___.',
   'homework': 'Do your ___.', 'airplane': 'The ___ took off.', 'bedtime': 'It is ___.', 'goldfish': 'The ___ swims.',
   'birthday': 'Today is my ___.', 'doorbell': 'Ring the ___.'},

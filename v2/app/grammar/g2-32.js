@@ -63,7 +63,7 @@ GRU({
   L2: [
     P(NM, '', ['Abba said that the oven was hot.', 'Abba said, The oven is hot.', 'The oven was very hot.'], 1, 'His own words: <b>Abba said, “The oven is hot.”</b>'),
     W('Who\'s right?', 'Which one is right?', ['Naftali', 'Zeidy said, “what a cake!” No capital.'], ['Dovid', 'Zeidy said, “What a cake!” A capital, and ! inside.'], 1, 'A capital, and the ! inside: <b>Zeidy said, “What a cake!”</b>', { c: ['Chaim', 'Zeidy said, “What a cake”! The ! goes last.'] }),
-    P('Which words tell who is talking?', S('Shmuli said, Hop jumped on the cake.'), ['Shmuli said', 'Hop jumped on the cake.', 'said, Hop'], 0, 'These words stay outside: <b>Shmuli said, “Hop jumped on the cake.”</b>'),
+    T('Shmuli said, Hop jumped on the cake.', ['Shmuli', 'said'], 'Tap the words that tell who is talking.', 'These words stay outside the marks: <b>Shmuli said, “Hop jumped on the cake.”</b>'),
     P(WR, '', ['Zeidy said that “he liked it.”', 'Zeidy said that he liked it.', '“Zeidy said that he liked it.”'], 1, 'Not his own words: <b>no marks</b>.'),
     T('Abba said, We will bake it again.', ['We', 'will', 'bake', 'it', 'again'], 'Tap the words Abba said.', 'His words: <b>Abba said, “We will bake it again.”</b>'),
     P(WR, '', ['Eli asked, “Can I have some”?', 'Eli asked, “can I have some?”', 'Eli asked, “Can I have some?”'], 2, 'A capital, and the ? inside: <b>Eli asked, “Can I have some?”</b>')
@@ -98,7 +98,7 @@ GRU({
   ],
   check: [
     T('Shmuli said, The oven is hot.', ['The', 'oven', 'is', 'hot'], 'Tap the words Shmuli said.', 'His words: <b>Shmuli said, “The oven is hot.”</b>'),
-    P('Which words tell who is talking?', S('Zeidy asked, Can I have a piece?'), ['Zeidy asked', 'asked, Can I', 'Can I have a piece?'], 0, 'These words stay outside: <b>Zeidy asked, “Can I have a piece?”</b>'),
+    T('Zeidy asked, Can I have a piece?', ['Zeidy', 'asked'], 'Tap the words that tell who is talking.', 'These words stay outside the marks: <b>Zeidy asked, “Can I have a piece?”</b>'),
     So('Sort. Does it need marks?', ['needs marks', 'no marks'], [['Eli said, I see Hop.', 0], ['Eli said that he saw Hop.', 1], ['Abba said, It is good.', 0]], 'His own words get marks. <b>Said that</b>: no marks.'),
     P(WR, '', ['Abba said, “the cake is soft.”', 'Abba said, “The cake is soft.”', 'Abba said, The cake is “soft.”'], 1, '<b>Abba said, “The cake is soft.”</b>'),
     P(FX, S('Eli asked, “Is it good”?'), ['Eli asked, “Is it good?”', 'Eli asked, “is it good?”', 'Eli asked, Is it “good?”'], 0, 'The ? goes inside: <b>Eli asked, “Is it good?”</b>'),

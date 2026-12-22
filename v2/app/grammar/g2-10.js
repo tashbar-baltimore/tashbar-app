@@ -47,10 +47,10 @@ GRU({
     P('How does it make a plural?', '<b>tooth</b>', IR, 1, 'One tooth, two <b>teeth</b>. It changes, no -s.')
   ],
   L2: [
-    P('One mouse, two ___.', '', ['mouses', 'mice', 'mices'], 1, '<b>Mouse</b> changes: <b>mice</b>.'),
-    P('One child, two ___.', '', ['childs', 'childrens', 'children'], 2, '<b>child</b> + ren: <b>children</b>.'),
-    P('One fish, two ___.', '', ['fish', 'fishs', 'fishies'], 0, '<b>Fish</b> stays the same: two <b>fish</b>.'),
-    P('One goose, two ___.', '', ['gooses', 'geese', 'geeses'], 1, '<b>Goose</b> changes: <b>geese</b>.'),
+    P('One mouse. Which word means more than one?', 'Two ___ ran past the cheese.', ['mouses', 'mice', 'mices'], 1, '<b>Mouse</b> changes: <b>mice</b>.'),
+    P('One child. Which word means more than one?', 'All the ___ came to shul.', ['childs', 'childrens', 'children'], 2, '<b>child</b> + ren: <b>children</b>.'),
+    P('One fish. Which word means more than one?', 'Abba bought two ___ for Shabbos.', ['fish', 'fishs', 'fishies'], 0, '<b>Fish</b> stays the same: two <b>fish</b>.'),
+    P('One goose. Which word means more than one?', 'Five ___ swam in the pond.', ['gooses', 'geese', 'geeses'], 1, '<b>Goose</b> changes: <b>geese</b>.'),
     W('One deer, two ___. Who\'s right?', '', ['Chaim', 'deer'], ['Naftali', 'deers'], 0, '<b>Deer</b> stays the same: two <b>deer</b>.', { c: ['Avi', 'deeres'] }),
     T('Three mice ran past my feet.', ['mice', 'feet'], 'Tap the two plural nouns.', 'More than one: <b>mice, feet</b>.')
   ],
@@ -83,8 +83,8 @@ GRU({
   ],
   check: [
     So('Sort: how does it make a plural?', IR, [['hat', 0], ['man', 1], ['deer', 2], ['foot', 1]], 'Hats (adds -s). Men, feet (change). Deer (stays).'),
-    P('One tooth, two ___.', '', ['tooths', 'teeth', 'teeths'], 1, '<b>Tooth</b> changes: <b>teeth</b>.'),
-    P('One sheep, two ___.', '', ['sheeps', 'sheep', 'sheepes'], 1, '<b>Sheep</b> stays the same.'),
+    P('One tooth. Which word means more than one?', 'Shmuli has two loose ___.', ['tooths', 'teeth', 'teeths'], 1, '<b>Tooth</b> changes: <b>teeth</b>.'),
+    P('One sheep. Which word means more than one?', 'Zeidy saw three ___ on the hill.', ['sheeps', 'sheep', 'sheepes'], 1, '<b>Sheep</b> stays the same.'),
     Sp('feet', 'Spell the word for more than one.', 'My ___ are cold.', '<b>Foot</b> changes: <b>feet</b>.'),
     Sp('children', 'Spell the word for more than one.', 'The ___ played outside.', '<b>child</b> + ren: <b>children</b>.'),
     T('The men saw two geese.', ['men', 'geese'], 'Tap the two plural nouns.', 'More than one: <b>men, geese</b>.'),
