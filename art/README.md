@@ -9,7 +9,7 @@ Pictures, photos, illustrations, scenes, characters, icons, backgrounds, diagram
 | Folder | What goes in | Limits |
 |---|---|---|
 | `art/pics/` | the app-ready picture | WebP (older pictures may be JPEG), at most 1,100 px wide, at most 200 KB (aim for 150 KB) |
-| `art/originals/` | not kept any more (HoS 2026-12-18: "keep this whole program as light as possible"): the full-size original stays in the Art Inbox (Drive) or the email it came in; the old ones are in the project's history (main a53025a3f) | | |
+| `art/originals/` | not kept any more (HoS 2026-12-18: "keep this whole program as light as possible"): the full-size original stays in the Art Inbox (Drive) or the email it came in; the old ones are in the project's history (claude/v2-all a3a76dacf) | | |
 | `art/sounds/` | sounds and recorded clips | MP3, OGG, WAV or M4A, at most 2 MB |
 | `art/models/` | 3D models | GLB, glTF, OBJ or USDZ, at most 10 MB |
 | `art/CATALOG.md` | one row per item | made by `node tools/art-catalog.js` |

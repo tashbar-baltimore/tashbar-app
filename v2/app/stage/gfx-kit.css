@@ -1,0 +1,7 @@
+/* v2/app/stage/gfx-kit.css: the look of the 3D kit's crisp labels (gfx-kit.js labels()). The answers are text, not pictures of text:
+   sharp at every world resolution, in the stage font, dark on a light plaque, big enough to read at a glance. */
+.gfx-label { z-index: 3; transform-origin: 50% 50%; }
+.gfx-plaque { font-family: Andika, system-ui, sans-serif; font-weight: 700; font-size: 34px; line-height: 1; color: #1f2a44; background: #fffdf6;
+  border: 3px solid #6b4a2b; border-radius: 12px; padding: 8px 16px; min-width: 1.6em; text-align: center; box-shadow: 0 3px 8px rgba(0,0,0,.25); white-space: nowrap; }
+.gfx-plaque.gfx-right { background: #fff3c4; border-color: #b8860b; }
+@media (max-width: 600px) { .gfx-plaque { font-size: 28px; padding: 6px 12px; } }

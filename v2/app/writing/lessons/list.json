@@ -1,0 +1,18 @@
+[
+ {
+  "job": "W-0001",
+  "grade": "4",
+  "title": "Friday at the Bakery",
+  "skill": "Writing · Umbrella sentence",
+  "pic": "w48-bakery-friday",
+  "ok": true
+ },
+ {
+  "job": "W-0002",
+  "grade": "6",
+  "title": "Ask the Rebbe",
+  "skill": "Writing · RACE answer",
+  "pic": "g7-lit-new-boy-seat",
+  "ok": true
+ }
+]

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Midbar Dash</title>
+<link rel="stylesheet" href="/lib/fonts/andika.css">
+<!-- MIDBAR DASH in 2.0 (source and notes: v2/games-src/midbar-dash/). This page is the game's host: it opens play.html in a sealed frame
+     (scripts only) and answers it as 1.0's door did. For now a made-up preview boy: every level open, nothing saved, no money.
+     Hebrew sounds are only the rebbe's recordings (/sounds/md-*.mp3 when they are in the library); no computer voice ever says them. -->
+<style>
+html,body{margin:0;height:100%;background:#1b1440;overflow:hidden}
+iframe{position:fixed;inset:0;width:100%;height:100%;border:0}
+.demo{position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:2;background:rgba(27,20,64,.85);color:#fff;font:600 13px Andika,system-ui,sans-serif;padding:6px 14px;border-radius:99px;pointer-events:none;transition:opacity .8s}
+.demo.gone{opacity:0}
+</style>
+</head>
+<body>
+<iframe id="g" src="play.html" sandbox="allow-scripts" allow="autoplay" title="Midbar Dash"></iframe>
+<div class="demo">Preview: a made-up boy. Nothing is saved.</div>
+<script src="pics.js"></script>
+<script src="data.js"></script>
+<script>
+(function () {
+  setTimeout(function () { document.querySelector('.demo').classList.add('gone'); }, 5000);   /* it covers the game's top bar on a phone */
+  var f = document.getElementById('g'), boy = { v: 1, pl: 1, rn: 'ari', r0: 'ari', lv: {} };
+  function send(m, tr) { m.dash = 1; f.contentWindow.postMessage(m, '*', tr || []); }
+  function say(m) {
+    var done = function () { send({ t: 'spoke', id: m.id }); };
+    try { var u = new SpeechSynthesisUtterance(String(m.text || '')); u.lang = 'en-US'; u.rate = 0.95; u.onend = done; u.onerror = done; speechSynthesis.cancel(); speechSynthesis.speak(u); }
+    catch (e) { setTimeout(done, 600); }
+  }
+  var SOUNDS = {"game-music-city": "/sounds/game-music-city.mp3", "mus-rock-board": "/sounds/mus-rock-board.mp3", "game-music-play": "/sounds/game-music-play.mp3", "mus-gameshow-board": "/sounds/mus-gameshow-board.mp3", "game-music-kingdom": "/sounds/game-music-kingdom.mp3", "game-music-boss": "/sounds/game-music-boss.mp3", "sfx-whoosh-2": "/sounds/sfx-whoosh-2.mp3", "sfx-thunk": "/sounds/sfx-thunk.mp3", "game-jingle-start": "/sounds/game-jingle-start.mp3", "game-jingle-chapter": "/sounds/game-jingle-chapter.mp3", "game-sfx-sparkle": "/sounds/game-sfx-sparkle.mp3"};   /* the 2.0 build copies each named file from art/sounds */
+  window.addEventListener('message', function (e) {
+    if (e.source !== f.contentWindow) return; var m = e.data; if (!m || m.dash !== 1) return;
+    if (m.t === 'hello') { (window.MD_DATA ? window.MD_DATA.worlds : []).forEach(function (w) { w.levels.forEach(function (l) { boy.lv[l.id] = 4; }); }); send({ t: 'init', p: boy, test: true, sound: true, reduce: matchMedia('(prefers-reduced-motion: reduce)').matches, focus: false, grade: '3', mastered: [] }); }
+    else if (m.t === 'pics') (m.names || []).forEach(function (n) {
+      var u = window.MD_PICS[n]; if (!u) return send({ t: 'pic', name: n, buf: null });
+      fetch(u).then(function (r) { return r.ok ? r.arrayBuffer() : null; }).then(function (b) { send({ t: 'pic', name: n, buf: b }, b ? [b] : []); }, function () { send({ t: 'pic', name: n, buf: null }); });
+    });
+    else if (m.t === 'clips') (m.names || []).forEach(function (n) {   /* music and sounds from the shared library; the rebbe's Hebrew recordings are not in yet */
+      var u = SOUNDS[n]; if (!u) return send({ t: 'clip', name: n, buf: null });
+      fetch(u).then(function (r) { return r.ok ? r.arrayBuffer() : null; }).then(function (b) { send({ t: 'clip', name: n, buf: b }, b ? [b] : []); }, function () { send({ t: 'clip', name: n, buf: null }); });
+    });
+    else if (m.t === 'say') say(m);
+    else if (m.t === 'save') boy = m.p;   /* kept only while this page is open */
+    else if (m.t === 'close') { if (history.length > 1) history.back(); else location.href = '/'; }
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,298 @@
+/* v2/app/games/cable-car/cable.css: THE LAST CABLE CAR. Code draws only light, sparks, the watch's numbers and the green answer hands (RULES 17);
+   the cast, the cable car, the watch and its hands are the GAME-MEAS-1 paintings. */
+body.st{background:#1d2a3d;overflow:hidden}
+.cc-loading{position:fixed;inset:0;display:grid;place-items:center;color:#fff;font:800 32px Andika,system-ui,sans-serif}
+.cc-root{position:fixed;inset:0;overflow:hidden;font-family:"Andika","Trebuchet MS",system-ui,sans-serif}
+.cc-place{position:absolute;inset:0;overflow:hidden}
+.cc-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform-origin:60% 45%;animation:cc-pan 28s ease-in-out infinite alternate;transition:transform .5s cubic-bezier(.2,.9,.3,1)}
+@keyframes cc-pan{from{transform:scale(1.06) translate(1.5%,0)}to{transform:scale(1.12) translate(-1.5%,-1%)}}
+.cc-place.zoom .cc-bg{animation:cc-zoom 1.3s cubic-bezier(.2,.9,.3,1)}
+@keyframes cc-zoom{0%{transform:scale(1.08)}35%{transform:scale(1.22) translate(-2%,-1%)}100%{transform:scale(1.08)}}
+/* the time of day: light only */
+.cc-light{position:absolute;inset:0;pointer-events:none;transition:opacity 1s}
+.l-morning{background:linear-gradient(rgba(170,205,255,.22),rgba(255,255,255,0) 60%)}
+.l-late,.l-noon{background:linear-gradient(rgba(255,250,220,.12),rgba(255,255,255,0))}
+.l-after{background:linear-gradient(rgba(255,205,130,.18),rgba(255,180,90,.08))}
+.l-after2{background:linear-gradient(rgba(255,190,110,.24),rgba(255,160,70,.12))}
+.l-golden{background:linear-gradient(rgba(255,165,70,.3),rgba(255,120,40,.12))}
+.l-golden2{background:linear-gradient(rgba(255,140,60,.36),rgba(200,90,60,.18))}
+.l-evening{background:linear-gradient(rgba(255,110,60,.42),rgba(90,40,100,.34))}
+.l-dusk{background:linear-gradient(rgba(30,25,90,.62),rgba(255,100,60,.38));opacity:.55}
+.cc-root.rush .cc-light{animation:cc-rush 1.6s ease-in-out infinite}
+@keyframes cc-rush{50%{filter:brightness(.8)}}
+.cc-left{display:inline-block;margin:0 8px;padding:2px 10px;border-radius:12px;background:#c8442f;color:#fff;font-style:normal;font-weight:800;animation:cc-rush 1.6s ease-in-out infinite}
+/* the weather (light only): snow, water glints, drifting seeds; two layers at two speeds */
+.cc-amb{position:absolute;inset:-20% 0 0 0;pointer-events:none}
+.a-snow{background-image:radial-gradient(circle,rgba(255,255,255,.95) 0 2.5px,transparent 3.5px),radial-gradient(circle,rgba(255,255,255,.8) 0 1.8px,transparent 2.8px);background-size:90px 110px,140px 130px;animation:cc-snow 14s linear infinite}
+.cc-amb.b.a-snow{background-size:160px 150px,210px 190px;animation-duration:22s;opacity:.7}
+@keyframes cc-snow{from{background-position:0 0,40px 30px}to{background-position:60px 440px,-30px 520px}}
+.a-glint{inset:52% 0 0 0;background-image:radial-gradient(ellipse 14px 3px,rgba(255,255,255,.9) 0 60%,transparent),radial-gradient(ellipse 9px 2px,rgba(255,255,230,.8) 0 60%,transparent);background-size:170px 60px,230px 80px;animation:cc-glint 3.2s ease-in-out infinite alternate}
+.cc-amb.b.a-glint{background-size:130px 70px,190px 50px;animation-duration:2.3s;animation-delay:-1s}
+@keyframes cc-glint{from{opacity:.15;background-position:0 0,50px 20px}to{opacity:.85;background-position:24px 4px,30px 26px}}
+.a-seeds{background-image:radial-gradient(circle,rgba(255,250,215,.9) 0 2.5px,transparent 3.5px),radial-gradient(circle,rgba(255,236,170,.75) 0 2px,transparent 3px);background-size:210px 170px,260px 230px;animation:cc-seeds 26s linear infinite}
+.cc-amb.b.a-seeds{background-size:300px 260px,170px 210px;animation-duration:38s;opacity:.7}
+@keyframes cc-seeds{from{background-position:0 0,80px 40px}to{background-position:520px -160px,380px -260px}}
+/* zoom tricks: light and sparks */
+.cc-fx{position:absolute;inset:0;pointer-events:none;opacity:0}
+.cc-fx.go{animation:cc-fx 1.3s ease-out}
+@keyframes cc-fx{0%{opacity:0}20%{opacity:1}100%{opacity:0}}
+.cc-fx.t-rays{background:repeating-conic-gradient(from 0deg at 50% 15%,rgba(255,240,170,.38) 0 6deg,rgba(255,240,170,0) 6deg 18deg)}
+.cc-fx.t-ring{background:radial-gradient(circle at 50% 50%,rgba(255,230,120,0) 30%,rgba(255,230,120,.7) 33%,rgba(255,230,120,0) 37%)}
+.cc-fx.t-ring.go{animation:cc-ring 1.2s ease-out}
+@keyframes cc-ring{0%{opacity:1;transform:scale(.3)}100%{opacity:0;transform:scale(1.6)}}
+.cc-fx.t-leaves,.cc-fx.t-sparks{background-image:radial-gradient(circle,#ffd34d 0 4px,transparent 5px),radial-gradient(circle,#ff9a3d 0 3px,transparent 4px),radial-gradient(circle,#fff 0 3px,transparent 4px);background-size:120px 140px,170px 110px,90px 160px}
+.cc-fx.t-leaves{background-image:radial-gradient(ellipse 7px 4px,#e0782a 0 100%,transparent),radial-gradient(ellipse 6px 3px,#c9a227 0 100%,transparent),radial-gradient(ellipse 5px 3px,#8fb33a 0 100%,transparent)}
+.cc-fx.t-leaves.go,.cc-fx.t-sparks.go{animation:cc-fall 1.3s ease-out}
+@keyframes cc-fall{0%{opacity:1;background-position:0 -80px,30px -60px,60px -120px}100%{opacity:0;background-position:40px 160px,-20px 140px,90px 120px}}
+/* the top: the stage's HUD and the trail */
+.cc-top{position:absolute;left:0;right:0;top:0;z-index:5;background:linear-gradient(rgba(10,20,40,.6),rgba(10,20,40,0));padding-bottom:12px}
+.cc-trail{display:flex;align-items:center;gap:12px;max-width:1180px;margin:6px auto 0;padding:6px 16px;color:#fff}
+.cc-trail b{font-size:22px;text-shadow:0 2px 4px rgba(0,0,0,.6)}
+.cc-trail small{font-size:16px;opacity:.9;margin-left:auto}
+.cc-dots{position:relative;display:flex;gap:10px;align-items:center;background:rgba(0,0,0,.3);border-radius:999px;padding:7px 12px}
+.cc-dots i{width:22px;height:22px;border-radius:50%;background:rgba(255,255,255,.3);border:2px solid rgba(255,255,255,.7);transition:background .3s,transform .3s}
+.cc-dots i.on{background:#f7c948;border-color:#fff3c0;transform:scale(1.08)}
+.cc-dots i.here{box-shadow:0 0 0 4px rgba(247,201,72,.55);animation:cc-here 1.2s ease-in-out infinite}
+@keyframes cc-here{50%{box-shadow:0 0 0 8px rgba(247,201,72,.15)}}
+.cc-flag{display:none}
+/* the job card */
+.cc-main{position:absolute;z-index:4;right:3vw;top:122px;bottom:3vh;width:min(640px,52vw);display:flex;align-items:center}
+.cc-card{width:100%;background:rgba(255,251,240,.95);border-radius:24px;box-shadow:0 12px 40px rgba(0,0,0,.45);padding:14px 20px 18px;animation:cc-in .35s cubic-bezier(.2,.9,.3,1.1);transition:box-shadow .3s}
+@keyframes cc-in{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:none}}
+.cc-card .st-cmd h1{font-size:28px}
+.cc-card.ok{box-shadow:0 0 0 6px #2e9e4f,0 12px 40px rgba(0,0,0,.45)}
+.cc-card.miss{box-shadow:0 0 0 6px #c8442f,0 12px 40px rgba(0,0,0,.45)}
+.cc-work{display:flex;gap:18px;align-items:center;justify-content:center;flex-wrap:wrap}
+.cc-tool{display:flex;flex-direction:column;align-items:center;gap:8px}
+.cc-twotool{flex-direction:row;gap:14px}
+.cc-wfig{margin:0;text-align:center}
+.cc-wfig figcaption{font-size:22px;font-weight:800;color:#3a2510}
+.cc-watch{width:300px;height:300px;display:block;touch-action:none;cursor:grab;filter:drop-shadow(0 6px 10px rgba(0,0,0,.3))}
+.cc-watch.small{width:190px;height:190px;cursor:default}
+.cc-watch.ok{filter:drop-shadow(0 0 14px #2e9e4f)}
+.cc-watch.show .cc-ghost{animation:cc-glow 1s ease-in-out infinite}
+@keyframes cc-glow{50%{opacity:.45}}
+.cc-watch .mh,.cc-watch .hh,.cc-watch .gm,.cc-watch .gh{transition:transform .08s linear}
+.cc-watch.show .gm,.cc-watch.show .gh{transition:transform .6s cubic-bezier(.2,.9,.3,1.1)}
+.cc-nudge{display:flex;align-items:center;gap:10px;font-size:18px;color:#5a3b1c}
+.cc-n{font:800 22px Andika,system-ui,sans-serif;border:2px solid #c9b48e;background:#fff;color:#3a2510;border-radius:14px;width:58px;height:46px;cursor:pointer}
+.cc-act{display:flex;flex-direction:column;align-items:center;gap:12px}
+.cc-amt{display:flex;flex-direction:column;align-items:center;gap:6px}
+.cc-amt img{width:150px;height:110px;object-fit:contain;border-radius:14px;filter:drop-shadow(0 4px 6px rgba(0,0,0,.25))}
+.cc-amt b{font-size:30px;color:#3a2510;text-align:center}
+.cc-cmp{display:flex;align-items:center;gap:14px;font-size:30px;font-weight:800;color:#3a2510;flex-wrap:wrap;justify-content:center}
+.cc-cmp span{background:#fff;border:3px solid #c9b48e;border-radius:16px;padding:8px 14px}
+.cc-cmp .cc-q{border:0;background:none;color:#e0452b;font-size:44px;padding:0}
+.cc-signs{display:flex;gap:14px}
+.cc-sign{font:800 46px Andika,system-ui,sans-serif;width:92px;height:84px;border-radius:20px;border:3px solid #3550a0;background:#fff;color:#3550a0;cursor:pointer;box-shadow:0 4px 0 #3550a0}
+.cc-sign:active{transform:translateY(3px);box-shadow:0 1px 0 #3550a0}
+.cc-pad{display:flex;flex-direction:column;align-items:center;gap:8px}
+.cc-out{min-width:170px;min-height:58px;display:flex;align-items:baseline;justify-content:center;gap:8px;background:#fff;border:3px solid #3550a0;border-radius:16px;padding:4px 14px;position:relative}
+.cc-out.empty{border-style:dashed}
+.cc-typed{font-size:40px;font-weight:800;color:#3550a0;min-width:1ch}
+.cc-out small{font-size:18px;color:#5a3b1c}
+.cc-was{position:absolute;left:100%;margin-left:12px;top:8px;font-style:normal;font-size:30px;font-weight:800;color:#2e9e4f;white-space:nowrap}
+.cc-keys{display:grid;grid-template-columns:repeat(3,62px);gap:8px}
+.cc-key{font:800 26px Andika,system-ui,sans-serif;height:52px;border-radius:14px;border:2px solid #c9b48e;background:#fff;color:#3a2510;cursor:pointer;box-shadow:0 3px 0 #c9b48e}
+.cc-key:active{transform:translateY(2px);box-shadow:0 1px 0 #c9b48e}
+.cc-key.del{grid-column:1}.cc-key[data-k="0"]{grid-column:2}
+.cc-go{min-width:150px}
+/* the units table he fills */
+.cc-fill{text-align:center}
+.cc-fill table{border-collapse:collapse;margin:0 auto;font-size:24px;font-weight:800;color:#3a2510;background:#fffdf5}
+.cc-fill td,.cc-fill th{border:2px solid #c9b48e;padding:4px 10px;min-width:2.2em}
+.cc-fill th{font-size:17px}
+.cc-fill td.me{background:#fde7b0}.cc-fill td.gap{border:0;background:none;color:#8a6a40}
+.cc-cell{color:#e0452b}.cc-cell.ok{color:#2e9e4f}.cc-step{display:block;margin-top:6px;font-size:22px;color:#2e9e4f}.cc-cell.in{color:#3550a0}
+.cc-plus{margin:6px 0 0;font-size:20px;font-weight:800;color:#3550a0}
+/* the picture of the math after a miss */
+.cc-hops{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:center;font-size:22px;font-weight:800;color:#3a2510;background:#eef7ee;border-radius:14px;padding:8px 12px;animation:cc-in .4s}
+.cc-hops span{background:#fff;border:2px solid #2e9e4f;border-radius:10px;padding:2px 8px}
+.cc-hops i{font-style:normal;color:#2e9e4f}
+.cc-hops b{width:100%;text-align:center;color:#2e9e4f}
+.cc-table{text-align:center;animation:cc-in .4s}
+.cc-table table{border-collapse:collapse;margin:0 auto;font-size:22px;font-weight:800;color:#3a2510;background:#fffdf5}
+.cc-table td,.cc-table th{border:2px solid #c9b48e;padding:4px 10px;min-width:2.2em}
+.cc-table b{display:block;margin-top:6px;font-size:22px;color:#2e9e4f}
+/* the teaching */
+.cc-teach,.cc-move{position:fixed;inset:0;z-index:950;display:grid;place-items:center;background:rgba(15,20,35,.72);font-family:Andika,system-ui,sans-serif}
+.cc-tbox{background:#fffaf0;border-radius:24px;max-width:560px;width:calc(100% - 24px);padding:18px 22px;box-shadow:0 12px 40px rgba(0,0,0,.5);animation:cc-in .35s}
+.cc-tbox h2{margin:0 0 8px;font-size:28px;color:#3550a0}
+.cc-tpic{display:flex;justify-content:center}.cc-tpic .cc-watch{width:220px;height:220px;cursor:default}
+.cc-tbox ol{font-size:24px;line-height:1.4;padding-left:28px;margin:10px 0}
+.cc-tbox li{opacity:.18;transition:opacity .4s}.cc-tbox li.on{opacity:1}
+.cc-tgo{display:flex;gap:14px;justify-content:center;align-items:center;flex-wrap:wrap}
+.cc-back,.cc-again{font:700 20px Andika,system-ui,sans-serif;border:2px solid #fff;background:rgba(255,255,255,.92);color:#3550a0;border-radius:999px;padding:10px 18px;cursor:pointer}
+.cc-move img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:cc-pan 12s ease-out both}
+.cc-mbox{position:relative;background:rgba(255,250,240,.95);border-radius:24px;padding:18px 30px;text-align:center;box-shadow:0 12px 40px rgba(0,0,0,.5);animation:cc-in .5s}
+.cc-mbox p{margin:0;font-size:22px;color:#2e9e4f;font-weight:800}.cc-mbox h2{margin:4px 0 14px;font-size:32px;color:#3a2510}
+/* start, end and the map */
+.cc-start,.cc-end{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(560px,calc(100% - 24px));min-height:0!important;margin:0!important;text-align:center;z-index:4}
+.cc-start h1,.cc-end h1{margin:4px 0 8px;font-size:34px;color:#3a2510}.cc-start p{font-size:22px;margin:0 0 16px}
+.cc-endgo{display:flex;gap:12px;justify-content:center;align-items:center;flex-wrap:wrap}
+.cc-end .cc-again{border-color:#3550a0}
+.cc-title{text-align:center;color:#fff;padding:12px 10px 20px}.cc-title h1{margin:0;font-size:40px;text-shadow:0 3px 8px rgba(0,0,0,.6)}.cc-title p{margin:4px 0 0;font-size:20px;text-shadow:0 2px 4px rgba(0,0,0,.6)}
+.cc-map{position:absolute;z-index:4;left:0;right:0;top:110px;bottom:84px;overflow:auto;display:grid;grid-template-columns:repeat(3,minmax(0,300px));justify-content:center;gap:12px;padding:8px 14px}
+.cc-stop{display:grid;grid-template-columns:76px 1fr;grid-template-rows:auto auto auto;column-gap:10px;text-align:left;align-items:center;font-family:inherit;background:rgba(255,251,240,.94);border:3px solid transparent;border-radius:18px;padding:8px;cursor:pointer;box-shadow:0 6px 16px rgba(0,0,0,.3)}
+.cc-stop i{grid-row:1/4;width:76px;height:76px;border-radius:14px;background-size:440% auto}
+.cc-stop b{font-size:20px;color:#3a2510}.cc-stop small{font-size:15px;color:#5a3b1c}
+.cc-stop.next{border-color:#f7c948}.cc-stop.locked{opacity:.55;cursor:default;filter:grayscale(.6)}
+.cc-st em{font-style:normal;color:#d6cbb5;font-size:18px}.cc-st em.on{color:#f0a800}
+.cc-mapgo{position:absolute;z-index:5;left:0;right:0;bottom:12px;display:flex;justify-content:center;gap:14px;align-items:center}
+
+/* the cast (GAME-MEAS-1). Rebbe Adler stands beside the card; his pose says what is happening (the watch, thumbs up, thinking, cheering) */
+.cc-rebbe{position:absolute;z-index:2;bottom:0;right:calc(3vw + min(640px,52vw) - 2vw);height:min(56vh,440px);max-width:34vw;object-fit:contain;object-position:right bottom;filter:drop-shadow(0 10px 14px rgba(0,0,0,.4));pointer-events:none}
+.cc-rebbe.pop{animation:cc-pop .45s cubic-bezier(.2,.9,.3,1.3)}
+@keyframes cc-pop{0%{transform:translateY(10px) scale(.96)}100%{transform:none}}
+/* the bunk on the trail: one step a job along the bottom (--cc-p, 0 to 1); a miss walks them back one step */
+.cc-walk{position:absolute;z-index:3;left:2vw;right:calc(3vw + min(640px,52vw) + 1vw);bottom:1vh;height:14vh;pointer-events:none}
+.cc-walk img{position:absolute;bottom:0;height:100%;left:calc((100% - 37vh) * var(--cc-p,0));filter:drop-shadow(0 6px 8px rgba(0,0,0,.4));transition:left .9s cubic-bezier(.3,.8,.3,1);animation:cc-step .5s ease-in-out infinite alternate}
+@keyframes cc-step{to{transform:translateY(-4px)}}
+/* rev2 6-7: the boys jump on a right answer; the Rebbe breathes while he waits */
+.cc-walk.hop img{animation:cc-hop .6s cubic-bezier(.3,.9,.4,1.2)}
+@keyframes cc-hop{40%{transform:translateY(-5vh)}100%{transform:none}}
+.cc-rebbe{transform-origin:50% 100%;animation:cc-breathe 3.6s ease-in-out infinite}
+@keyframes cc-breathe{50%{transform:scale(1.012) rotate(-.6deg)}}
+/* the cable car: it glides on the peak; at dusk it comes in from the right, job by job */
+.cc-car{position:absolute;z-index:1;top:16vh;height:22vh;pointer-events:none;filter:drop-shadow(0 8px 10px rgba(0,0,0,.35))}
+.cc-car.glide{left:-12vw;animation:cc-glide 26s linear infinite}
+@keyframes cc-glide{from{transform:translate(0,9vh)}to{transform:translate(70vw,-6vh)}}
+.cc-car.come{left:calc(100vw - 3vw - min(640px,52vw) - 22vh);transform:translate(calc((1 - var(--cc-q,0)) * 60vw),calc((1 - var(--cc-q,0)) * -6vh));transition:transform 1.2s cubic-bezier(.3,.8,.3,1)}
+/* the teaching: Rebbe thinks it through with him */
+.cc-tbox{position:relative}
+.cc-trebbe{float:right;height:150px;margin:-6px -6px 0 8px;object-fit:contain}
+/* between stops the bunk walks on */
+.cc-mwalk{position:absolute;left:0;right:0;bottom:4vh;height:18vh;pointer-events:none}
+.cc-mwalk img{position:absolute;bottom:0;height:100%;width:auto;inset:auto;object-fit:contain;animation:cc-walkon 3.5s ease-out both}
+@keyframes cc-walkon{from{left:-40vh}to{left:calc(50% - 24vh)}}
+.l-none{display:none}
+/* phone */
+@media (max-width:700px){
+  .cc-left{font-size:12px;white-space:nowrap;margin:0 4px;padding:1px 6px}
+  .cc-trail{padding:4px 8px;gap:8px}.cc-trail b{font-size:17px}.cc-trail small{display:none}
+  .cc-trail{flex-wrap:wrap;row-gap:2px}.cc-trail b{white-space:nowrap}.cc-left{order:3}
+  .cc-dots{gap:6px;padding:5px 8px}.cc-dots i{width:15px;height:15px}
+  .cc-main{left:6px;right:6px;width:auto;top:102px;bottom:6px;align-items:flex-end}
+  .cc-card{padding:10px 10px 12px;border-radius:18px}
+  .cc-card .st-cmd h1{font-size:20px}.cc-card .st-cmd{margin-bottom:6px}
+  .cc-work{gap:8px}
+  .cc-watch{width:210px;height:210px}.cc-watch.small{width:146px;height:146px}
+  .cc-wfig figcaption{font-size:18px}
+  .cc-amt img{width:90px;height:60px}.cc-fill table{font-size:19px}.cc-fill td,.cc-fill th{padding:3px 6px}.cc-amt b,.cc-cmp{font-size:24px}
+  .cc-keys{grid-template-columns:repeat(3,56px);gap:6px}.cc-key{height:44px;font-size:22px}
+  .cc-typed{font-size:32px}.cc-out{min-height:48px;min-width:140px}
+  .cc-sign{width:78px;height:70px;font-size:40px}
+  .cc-work:has(.cc-pad){flex-wrap:nowrap}
+  .k-read .cc-watch,.k-long .cc-watch.small{width:164px;height:164px}
+  .k-read .cc-work,.k-down .cc-work,.k-up .cc-work,.k-two .cc-work,.k-long .cc-work{flex-direction:column}
+  .cc-was{position:static;margin:0}
+  .cc-card.miss .cc-keys,.cc-card.miss .cc-amt img,.cc-card.miss .cc-nudge,.cc-card.miss .cc-signs{display:none}
+  .cc-card{max-height:calc(100vh - 110px);overflow:auto}
+  .cc-map{grid-template-columns:minmax(0,1fr);top:96px}.cc-title h1{font-size:30px}.cc-title p{font-size:16px}
+  .cc-start h1,.cc-end h1{font-size:28px}
+  .cc-main{bottom:6px}
+  .cc-rebbe{display:none}
+  .cc-walk{display:none}   /* rev2: on a phone they floated in the sky; the stop's dots show the progress */
+  .cc-car{top:150px;height:96px}
+  .cc-car.come{left:calc(100vw - 110px)}
+  .cc-trebbe{height:96px}
+}
+.gk-still .cc-bg,.gk-still .cc-move img,.gk-still .cc-amb,.gk-still .cc-walk img,.gk-still .cc-car,.gk-still .cc-rebbe{animation:none}
+
+/* rev2 5: the right units answer acts on the picture */
+.cc-proof{flex-basis:100%;display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:8px}
+.cc-proof span{display:flex;flex-direction:column;align-items:center;opacity:0;animation:cc-pin .35s cubic-bezier(.2,.9,.3,1.3) forwards}
+.cc-proof i{display:block;font-style:normal;font-weight:800;font-size:16px;padding:6px 10px;border-radius:10px;background:#f3d27a;border:2px solid #c9a14a;color:#4a3410}
+.cc-proof b{font-size:17px;color:#2e7d32}.cc-proof .plus b{font-size:20px;padding-top:14px}
+@keyframes cc-pin{from{opacity:0;transform:translateY(12px) scale(.7)}to{opacity:1;transform:none}}
+.cc-cmp span{transition:transform .5s cubic-bezier(.2,.9,.3,1.3),color .3s}
+.cc-cmp.big-l span:first-child,.cc-cmp.big-r span:last-child{transform:scale(1.2);color:#2e7d32}
+.cc-cmp.same span:first-child,.cc-cmp.same span:last-child{color:#2e7d32}
+@media (max-width:700px){.cc-proof i{font-size:13px;padding:4px 6px}.cc-proof b{font-size:13px}}
+
+/* rev3 5: a small push-in of the whole scene on a right answer; a bigger jump on 3 in a row */
+.cc-root.kick{animation:cc-kick .38s cubic-bezier(.2,.9,.3,1)}
+@keyframes cc-kick{30%{transform:scale(1.012) translateY(-3px)}100%{transform:none}}
+.cc-walk.cheer img{animation:cc-hop2 .8s cubic-bezier(.3,.9,.4,1.2)}
+@keyframes cc-hop2{25%{transform:translateY(-8vh)}50%{transform:none}75%{transform:translateY(-4vh)}100%{transform:none}}
+.gk-still .cc-root.kick,.gk-still .cc-walk.cheer img{animation:none}
+@media (prefers-reduced-motion:reduce){.cc-root.kick,.cc-walk.cheer img{animation:none}}
+/* ---------- G-CABLE (MONDAY section 2, 2026-12-22): the ride between stops, the compare strip, Rebbe's bubble ---------- */
+.cc-rideroot{background:#8fb6d8}
+.cc-pan{position:absolute;inset:0;width:200%;display:flex;transform:translateX(0);will-change:transform}
+.cc-pan img{width:50%;height:100%;object-fit:cover;flex:none}
+.cc-rideroot.go1 .cc-pan{transform:translateX(-24%);transition:transform 2.3s cubic-bezier(.35,.1,.3,1)}
+.cc-rideroot.go2 .cc-pan{transform:translateX(-50%);transition:transform 2s cubic-bezier(.5,0,.3,1)}
+.cc-hang{position:absolute;z-index:1;top:9vh;left:6vw;height:min(52vh,420px);pointer-events:none;filter:drop-shadow(0 14px 16px rgba(0,0,0,.35))}
+.cc-rcar{height:100%;width:auto;transform-origin:50% 17%;animation:cc-sway 2.6s ease-in-out infinite}
+.cc-rideroot.go2 .cc-hang{transition:transform 2s ease-in;transform:translateX(8vw)}
+.ev-gust .cc-rcar{animation:cc-gust .9s ease-in-out 3,cc-sway 2.6s ease-in-out 2.7s infinite}
+.ev-bump .cc-rcar{animation:cc-bump .5s cubic-bezier(.2,.9,.3,1.4) 1,cc-sway 3.4s ease-in-out .5s infinite}
+.ev-slow .cc-rcar{animation:cc-sway 4.2s ease-in-out infinite}
+.ev-gust .cc-pan img{filter:saturate(.8) brightness(.92)}
+@keyframes cc-sway{0%,100%{transform:rotate(-2.5deg)}50%{transform:rotate(2.5deg)}}
+@keyframes cc-gust{0%,100%{transform:rotate(-3deg)}35%{transform:rotate(11deg)}70%{transform:rotate(-8deg)}}
+@keyframes cc-bump{0%{transform:translateY(0) rotate(0)}30%{transform:translateY(-14px) rotate(-5deg)}65%{transform:translateY(5px) rotate(3deg)}100%{transform:translateY(0) rotate(0)}}
+.cc-rideroot .cc-trail b{white-space:nowrap}
+/* a compare: both amounts at the top while he changes the first; then one strip in the same small unit */
+.cc-cmptop{font-size:24px;margin:2px 0 6px}.cc-cmptop span{padding:4px 12px}
+.cc-strip{display:grid;gap:8px;margin:4px 0 10px;width:100%}
+.cc-bar{display:grid;grid-template-columns:minmax(90px,auto) 1fr;align-items:center;gap:10px;font-weight:800;color:#3a2510;font-size:19px}
+.cc-bar i{display:block;height:38px;width:var(--w);border-radius:10px;position:relative;animation:cc-grow .9s cubic-bezier(.2,.9,.3,1) both;
+  background:repeating-linear-gradient(90deg,rgba(255,255,255,.35) 0 2px,transparent 2px 22px),linear-gradient(#5aa9e6,#2f7fc1);box-shadow:inset 0 -4px 0 rgba(0,0,0,.15)}
+.cc-bar.r i{background:repeating-linear-gradient(90deg,rgba(255,255,255,.35) 0 2px,transparent 2px 22px),linear-gradient(#f2a65a,#d9772b);animation-delay:.25s}
+.cc-bar b{position:absolute;right:8px;top:50%;transform:translateY(-50%);color:#fff;font-size:19px;white-space:nowrap;text-shadow:0 1px 2px rgba(0,0,0,.5)}
+@keyframes cc-grow{from{width:0}}
+/* Rebbe's bubble: by him at 1366, under the bar on a phone; never over the job card */
+.cc-bubble{position:absolute;z-index:6;bottom:min(52vh,410px);right:calc(3vw + min(640px,52vw) + 4vw);max-width:min(300px,26vw);background:#fffdf6;color:#3a2510;font:800 19px/1.3 Andika,system-ui,sans-serif;
+  padding:12px 16px;border-radius:18px;box-shadow:0 8px 22px rgba(0,0,0,.3);animation:cc-pop .4s cubic-bezier(.2,.9,.3,1.3);transition:opacity .4s}
+.cc-bubble::after{content:'';position:absolute;bottom:-12px;right:40px;border:12px solid transparent;border-top-color:#fffdf6;border-bottom:0}
+.cc-bubble.out{opacity:0}
+.cc-rideroot .cc-bubble{right:auto;left:calc(6vw + min(52vh,420px) * .8);bottom:auto;top:12vh}
+.cc-rideroot .cc-bubble::after{display:none}
+@media (max-width:700px){
+  .cc-hang{top:118px;left:50%;height:150px;transform:translateX(-50%)}
+  .cc-rideroot.go2 .cc-hang{transform:translateX(-10%)}
+  .cc-bubble,.cc-rideroot .cc-bubble{left:12px;right:12px;top:104px;bottom:auto;max-width:none;font-size:16px;padding:8px 12px}
+  .cc-bubble::after{display:none}
+  .cc-rideroot .cc-bubble{top:276px}
+  .cc-bar{grid-template-columns:minmax(70px,auto) 1fr;font-size:15px}.cc-bar i{height:30px}.cc-bar b{font-size:15px}
+  .cc-cmptop{font-size:19px}
+}
+.gk-still .cc-rcar,.gk-still .cc-bar i{animation:none}.gk-still .cc-pan{transition:none!important}
+@media (prefers-reduced-motion:reduce){.cc-rcar,.cc-bar i{animation:none}.cc-pan{transition:none!important}}
+.cc-rideroot .cc-trail.alert b{background:#e8622e;color:#fff;padding:4px 14px;border-radius:999px;animation:cc-pop .4s cubic-bezier(.2,.9,.3,1.3)}
+.cc-rlabel{position:absolute;z-index:5;top:calc(9vh + min(52vh,420px) + 6px);left:5vw;max-width:min(360px,30vw);background:#e8622e;color:#fff;font:800 20px/1.3 Andika,system-ui,sans-serif;
+  padding:10px 16px;border-radius:16px;box-shadow:0 8px 20px rgba(0,0,0,.3);animation:cc-pop .4s cubic-bezier(.2,.9,.3,1.3)}
+@media (max-width:700px){
+  .cc-hang{top:88px;left:auto;right:10px;height:96px;transform:none}
+  .cc-rideroot.go2 .cc-hang{transform:translateX(-40vw)}
+  .cc-rlabel,.cc-rideroot .cc-bubble{display:none}
+}
+.cc-pan img+img{margin-left:-8%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 16%);mask-image:linear-gradient(90deg,transparent,#000 16%)}
+.cc-pan img:first-child{width:54%}
+@media (max-width:700px){
+  .cc-rideroot:not(.carded) .cc-rlabel{display:block;left:16px;right:16px;top:330px;max-width:none;font-size:18px;text-align:center}
+  .cc-rideroot.go1:not(.carded) .cc-hang{top:130px;right:auto;left:50%;height:190px;transform:translateX(-50%)}
+}
+/* postcards (G-CABLE): the end card's trip postcards, the map's collection */
+.cc-pcs{display:flex;justify-content:center;gap:12px;margin:2px 0 6px;flex-wrap:wrap}
+.cc-pc{margin:0;width:120px;background:#fff;padding:6px 6px 4px;border-radius:6px;box-shadow:0 6px 14px rgba(0,0,0,.25);transform:rotate(calc((var(--i,0) - 1) * 4deg));position:relative}
+.cc-pc i{display:block;height:74px;background-size:cover;border-radius:3px}
+.cc-pc figcaption{font:800 14px/1.2 Andika,system-ui,sans-serif;color:#3a2510;text-align:center;margin-top:4px}
+.cc-pc em{position:absolute;top:-10px;right:-10px;background:#e8622e;color:#fff;font:800 13px Andika,system-ui,sans-serif;font-style:normal;padding:3px 8px;border-radius:999px}
+.cc-pc.new{animation:cc-flip .8s cubic-bezier(.2,.9,.3,1.2) calc(.6s + var(--i,0) * .25s) both}
+@keyframes cc-flip{from{transform:rotateY(90deg) scale(.6);opacity:0}}
+.cc-pcline{margin:0 0 10px;text-align:center;font-weight:800;color:#2e7d32;font-size:20px}
+.cc-bag{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:6px}
+.cc-bag b{color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.6);font-size:17px}
+.cc-bag span{display:flex;gap:5px}
+.cc-pc.mini{width:40px;padding:3px;transform:none}.cc-pc.mini i{height:26px}.cc-pc.mini figcaption{display:none}
+.cc-pc.mini.none{background:rgba(255,255,255,.35);box-shadow:none}.cc-pc.mini.none i{background:rgba(255,255,255,.25)}
+@media (max-width:700px){.cc-pc{width:92px}.cc-pc i{height:56px}.cc-pc.mini{width:30px}.cc-pc.mini i{height:20px}.cc-pcline{font-size:17px}}
+.gk-still .cc-pc.new{animation:none}
+.cc-title .cc-bag{justify-content:center}
+.cc-maproot .cc-map{top:156px!important}
+@media (max-width:700px){.cc-maproot .cc-map{top:190px!important}.cc-title .cc-bag{gap:6px}.cc-bag b{font-size:15px}}
+/* rev5: on a phone Rebbe's bubble never sits on the job; it shows only on the ride, before the job card */
+@media (max-width:700px){.cc-root:not(.cc-rideroot) .cc-bubble{display:none}}

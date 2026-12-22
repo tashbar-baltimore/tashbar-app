@@ -1,0 +1,177 @@
+/* 2.0 TEST: Market Street (v2/app/games/market/), the game for time, money, measurement, geometry and data, played as a made-up boy.
+   1. The bank: one level per lesson, in skill order, each with its lesson page and skill code; 400 errands made per level: every pick
+      shows 3 different choices and the judge says yes to exactly one; every clock errand is right only at its own hands; every pay is
+      right for the fewest coins and wrong for one cent more or less.
+   2. The page: builds v2/, opens a shop the way a lesson does (?skill=...&from=lesson), plays the opening and the whole run at 1366x768
+      with 2 misses on purpose, and the first 3 errands at 390x844. Checks: no page errors; a miss rolls the wagon back one shop and shows
+      the bar; a new errand comes; the run ends on the payoff and the end card; "Back to the lesson" posts half-done; one pay (preview) per
+      first-try right; nothing wider than the screen. MK_SHOTS=<dir> saves pictures.
+   Run alone: node v2/tests/market.js. Returns { fails, oks }. */
+const path = require('path'), fs = require('fs'), os = require('os'), cp = require('child_process');
+const R = path.join(__dirname, '..', '..');
+module.exports = async function (browser) {
+  const out = { fails: [], oks: [] }, D = path.join(R, 'v2', 'app', 'games', 'market');
+  /* ---------- 1. the bank ---------- */
+  const win = {}; new Function('window', fs.readFileSync(path.join(D, 'bank.js'), 'utf8'))(win); const B = win.MARKETBANK, bad = [];
+  const T = B.T;
+  B.levels.forEach((l, n) => {
+    if (l.n !== n) bad.push(l.id + ' out of order');
+    if (!fs.existsSync(path.join(R, 'v2', 'app', l.lesson + '.html'))) bad.push(l.id + ': no lesson page ' + l.lesson);
+    else if (l.skill.indexOf('MKT.') !== 0 && fs.readFileSync(path.join(R, 'v2', 'app', l.lesson + '.js'), 'utf8').indexOf(l.skill) < 0) bad.push(l.id + ': ' + l.lesson + ' is not ' + l.skill);
+    for (let r = 0; r < 50; r++) for (let k = 0; k < 8; k++) { const e = l.make(k), t = l.id + '#' + k + ' ' + JSON.stringify(e);
+      if (!e.ask || e.ask.split(/\s+/).length > 8) bad.push(t + ': no ask, or more than 8 words');
+      if ((e.kind === 'pay' && !e.change) || e.kind === 'count') {   /* MKT-DIME: How to do it is this errand's own, and true */
+        const st = e.kind === 'pay' ? B.paySteps(e.n, !!e.coinset) : B.countSteps(e.coins), tx = st.join(' '), tot = e.kind === 'pay' ? e.n : B.sum(e.coins);
+        const nums = (tx.match(/(?:Dimes|Quarters|Nickels|Pennies|A dime|A quarter|A nickel|A penny): [\d, ]+/g) || []).map(g => g.replace(/^[^:]+: /, '').split(', ').map(Number));
+        const flat = [].concat(...nums); if (flat[flat.length - 1] !== tot || flat.some((x, i) => i && x <= flat[i - 1])) bad.push(t + ': How to do it does not count up to ' + tot + ': ' + tx);
+        if (e.kind === 'pay' && e.n < 10 && /Dimes:|A dime:/.test(tx)) bad.push(t + ': a dime for a price under 10¢: ' + tx);
+        if (/10, 20, 30/.test(tx) && tot < 30) bad.push(t + ': the old made-up 10, 20, 30: ' + tx); }
+      if (e.kind === 'len') { if (new Set(e.lens).size !== 3) bad.push(t + ': two ribbons the same length');
+        const yes = [0, 1, 2].filter(i => B.judge(e, i).ok); if (yes.length !== 1) bad.push(t + ': ' + yes.length + ' ribbons judged right'); }
+      else if (e.kind === 'tread' || e.kind === 'count') { if (new Set(e.opts.map(String)).size !== 3) bad.push(t + ': not 3 different choices');
+        const yes = e.opts.filter(o => B.judge(e, String(o)).ok); if (yes.length !== 1) bad.push(t + ': ' + yes.length + ' choices judged right');
+        if (e.kind === 'count' && e.opts.some(o => o <= 0)) bad.push(t + ': a choice of 0 or less'); }
+      else if (e.kind === 'tset') { let n = 0; for (let h = 1; h <= 12; h++) for (let m = 1; m <= 12; m++) if (B.judge(e, { hour: h, min: m }).ok) n++;
+        if (n !== 1) bad.push(t + ': ' + n + ' clock settings judged right');
+        if (!B.judge(e, { hour: e.h, min: B.MP(e.m) }).ok) bad.push(t + ': the right hands are judged wrong'); }
+      else if (e.kind === 'put') { const yes = e.slots.filter(c => B.judge(e, c).ok); if (!yes.length || yes.length > 2 || (yes.length === 2 && e.w !== 'beside')) bad.push(t + ': ' + yes.length + ' spots judged right');
+        if (e.apples.some(c => B.judge(e, c).ok)) bad.push(t + ': an apple spot judged right'); if (e.slots.length < 3) bad.push(t + ': fewer than 3 open spots'); }
+      else if (e.kind === 'units') { for (let c = 1; c <= 12; c++) if (B.judge(e, c).ok !== (c === e.n)) bad.push(t + ': ' + c + ' cubes judged wrongly'); }
+      else if (e.kind === 'diff') { if (new Set(e.opts).size !== 3 || e.opts.some(o => o <= 0)) bad.push(t + ': not 3 different choices above 0');
+        const yes = e.opts.filter(o => B.judge(e, String(o)).ok); if (yes.length !== 1) bad.push(t + ': ' + yes.length + ' choices judged right'); }
+      else if (e.kind === 'sides') { if (new Set(e.shapes.map(x => x.n)).size !== 3) bad.push(t + ': two signs with the same number of sides');
+        const yes = [0, 1, 2].filter(i => B.judge(e, i).ok); if (yes.length !== 1) bad.push(t + ': ' + yes.length + ' signs judged right'); }
+      else if (e.kind === 'graph' && e.q === 'set') { for (let y = 1; y <= 9; y++) if (B.judge(e, y).ok !== (y === e.n)) bad.push(t + ': the picture ' + y + ' judged wrongly'); }
+      else if (e.kind === 'sname' || e.kind === 'graph') { if (new Set(e.opts.map(String)).size !== 3) bad.push(t + ': not 3 different choices');
+        const yes = e.opts.filter(o => B.judge(e, String(o)).ok); if (yes.length !== 1) bad.push(t + ': ' + yes.length + ' choices judged right');
+        if (e.kind === 'sname' && e.shape.name === 'square' && e.opts.indexOf('rectangle') >= 0) bad.push(t + ': a square with rectangle offered');
+        if (e.kind === 'graph' && (new Set(e.v).size !== e.v.length || e.opts.some(o => typeof o === 'number' && o <= 0))) bad.push(t + ': graph columns not all different, or a choice of 0'); }
+      else if (e.kind === 'pay') { const f = B.fewest(e.n); if (!B.judge(e, f).ok) bad.push(t + ': the fewest coins judged wrong');
+        if (B.judge(e, f.concat('p')).ok || B.judge(e, f.slice(1)).ok) bad.push(t + ': a wrong amount judged right'); }
+      else if (e.kind === 'rread' || e.kind === 'rdiff' || e.kind === 'bar') { if (new Set(e.opts.map(String)).size !== 3 || e.opts.some(o => o <= 0)) bad.push(t + ': not 3 different choices above 0');
+        const yes = e.opts.filter(o => B.judge(e, String(o)).ok); if (yes.length !== 1) bad.push(t + ': ' + yes.length + ' choices judged right');
+        if (e.kind === 'rread' && e.s + e.n > e.max) bad.push(t + ': the ribbon runs off the ruler'); }
+      else if (e.kind === 'smake') { for (let c = 3; c <= 8; c++) if (B.judge(e, c).ok !== (c === e.n)) bad.push(t + ': ' + c + ' corners judged wrongly'); if (!e.name) bad.push(t + ': no shape name'); }
+      else if (e.kind === 'rcut') { for (let c = 0; c <= e.max; c++) if (B.judge(e, c).ok !== (c === e.n)) bad.push(t + ': the mark ' + c + ' judged wrongly'); }
+      else if (e.kind === 'barset') { if (e.v.length !== 4 || Math.max(...e.v) > 9) bad.push(t + ': not 4 bars of 1 to 9'); for (let y = 1; y <= 9; y++) if (B.judge(e, y).ok !== (y === e.n)) bad.push(t + ': the square ' + y + ' judged wrongly'); }
+      else if (e.kind === 'jug') { if (new Set(e.opts.map(String)).size !== 3) bad.push(t + ': not 3 different choices'); if (e.n !== e.k * B.JV[e.from] / B.JV[e.to]) bad.push(t + ': wrong number of ' + e.to + 's');
+        if (!B.judge(e, String(e.n)).ok || B.judge(e, String(e.k)).ok) bad.push(t + ': judged wrongly'); }
+      else if (e.kind === 'jugfill') { for (let c = 1; c <= 8; c++) if (B.judge(e, c).ok !== (c * B.JV[e.w] === e.cups)) bad.push(t + ': ' + c + ' poured judged wrongly'); }
+      else if (e.kind === 'jugmore') { const tt = e.o.map(x => x.k * B.JV[x.u]), want = tt[0] === tt[1] ? 'same' : tt[0] > tt[1] ? '0' : '1';
+        if (['0', '1', 'same'].filter(i => B.judge(e, i).ok).join() !== want) bad.push(t + ': not exactly the right one of the three judged right'); if (Math.max(...e.o.filter(x => x.u === 'cup').map(x => x.k)) > 5) bad.push(t + ': more than 5 cups'); }
+      else if (e.kind === 'heavy') { if ([0, 1, 2].filter(i => B.judge(e, i).ok).length !== 1) bad.push(t + ': not exactly one thing right'); if ((/pound|kilogram/.test(e.unit) ? 1 : 0) !== e.h || e.items[e.right].h !== e.h || e.items.filter(x => x.h === e.h).length !== 1) bad.push(t + ': the things do not fit the unit'); }
+      else bad.push(t + ': unknown kind'); } });
+  /* every built lesson the plan gives Market Street has its shop */
+  const pw = {}; new Function('window', fs.readFileSync(path.join(R, 'v2', 'app', 'stage', 'plan.js'), 'utf8'))(pw);
+  Object.keys(pw.HALF_PLAN || {}).filter(k => pw.HALF_PLAN[k].game === 'market' && fs.existsSync(path.join(R, 'v2', 'app', k + '.html')))
+    .forEach(k => { if (!B.levels.some(l => l.lesson === k)) bad.push(k + ' is built but has no shop'); });
+  if (bad.length) out.fails.push('Market Street bank: ' + [...new Set(bad)].slice(0, 8).join('; ')); else out.oks.push('Market Street bank: ' + B.levels.length + ' shops, 400 errands made in each; every choice on the screen judged, exactly one right');
+  if (!browser) return out;
+  /* ---------- 2. the page ---------- */
+  const dist = fs.mkdtempSync(path.join(os.tmpdir(), 'v2market-'));
+  try { cp.execFileSync(process.execPath, [path.join(R, 'v2', 'build.js')], { env: Object.assign({}, process.env, { V2_OUT: dist }), stdio: 'pipe' }); }
+  catch (e) { out.fails.push('Market Street: build failed: ' + String(e.stderr || e).slice(0, 200)); return out; }
+  const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.webp': 'image/webp', '.mp3': 'audio/mpeg', '.woff2': 'font/woff2' };
+  const SHOTS = process.env.MK_SHOTS; if (SHOTS) fs.mkdirSync(SHOTS, { recursive: true });
+  /* what a boy who knows the answer does, for each kind; wrong = a wrong one on purpose */
+  async function act(pg, e, wrong) {
+    /* the keypad (M5-REV1): he types the number, or the time as digits */
+    const pad = e.kind === 'count' || e.kind === 'diff' || e.kind === 'rread' || e.kind === 'rdiff' || e.kind === 'tread' || e.kind === 'jug' || ((e.kind === 'graph' || e.kind === 'bar') && e.q !== 'most' && e.q !== 'fewest' && e.q !== 'set');
+    if (pad) { const v = e.kind === 'tread' ? T(wrong ? e.h % 12 + 1 : e.h, e.m).replace(':', '') : String(wrong ? e.n + 1 : e.n);
+      for (const d of v) await pg.click('.mk-key[data-k="' + d + '"]'); return pg.click('#padok'); }
+    if (e.kind === 'smake') { const n = wrong ? (e.n < 8 ? e.n + 1 : e.n - 1) : e.n; for (let i = 3; i < n; i++) await pg.click('#cmore'); return pg.click('#mkok'); }
+    if (e.kind === 'jugfill') { const n = wrong ? e.n + 1 : e.n; for (let i = 0; i < n; i++) await pg.click('#jmore'); return pg.click('#jok'); }
+    if (e.kind === 'jugmore') { const o = ['0', '1', 'same'].find(i => B.judge(e, i).ok === !wrong); return pg.click('.mk-pick[data-v="' + o + '"]'); }
+    if (e.kind === 'heavy') { return pg.click('.mk-pick[data-v="' + (wrong ? (e.right + 1) % 3 : e.right) + '"]'); }
+    if (e.kind === 'len') { const t = e.most ? Math.max(...e.lens) : Math.min(...e.lens), ri = e.lens.indexOf(t); await pg.click('.mk-rib[data-v="' + (wrong ? (ri + 1) % 3 : ri) + '"]'); }
+    else if (e.kind === 'put') { const ok = e.slots.filter(c => B.judge(e, c).ok), no = e.slots.filter(c => !B.judge(e, c).ok); await pg.click('.mk-cell[data-v="' + (wrong ? no[0] : ok[0]) + '"]'); }
+    else if (e.kind === 'units') { const n = wrong ? e.n - 1 : e.n; for (let i = 0; i < n; i++) await pg.click('#more'); await pg.click('#done'); }
+    else if (e.kind === 'sides') { const ri = e.shapes.findIndex(x => x.n === e.n); await pg.click('.mk-sign[data-v="' + (wrong ? (ri + 1) % 3 : ri) + '"]'); }
+    else if (e.kind === 'sname') { const o = e.opts.find(x => wrong ? x !== e.shape.name : x === e.shape.name); await pg.click('.mk-pick[data-v="' + o + '"]'); }
+    else if (e.kind === 'graph' && e.q === 'set') { const v = wrong ? (e.n > 1 ? e.n - 1 : e.n + 1) : e.n; await pg.click('.mk-gcell[data-v="' + v + '"]'); }
+    else if (e.kind === 'rcut' || e.kind === 'barset') { const v = wrong ? (e.n > 1 ? e.n - 1 : e.n + 1) : e.n; await pg.click((e.kind === 'rcut' ? '.mk-tk' : '.mk-bcell') + '[data-v="' + v + '"]'); }
+    else if (e.kind === 'tread' || e.kind === 'count' || e.kind === 'diff' || e.kind === 'graph' || e.kind === 'rread' || e.kind === 'rdiff' || e.kind === 'bar') { const right = e.kind === 'tread' ? T(e.h, e.m) : String(e.n); const o = e.opts.map(String).find(x => wrong ? x !== right : x === right); await pg.click('.mk-pick[data-v="' + o + '"]'); }
+    else if (e.kind === 'tset') { await pg.click('.mk-hand[data-h="min"]'); await pg.click('.mk-num[data-n="' + B.MP(e.m) + '"]');
+      await pg.click('.mk-hand[data-h="hour"]'); await pg.click('.mk-num[data-n="' + (wrong ? e.h % 12 + 1 : e.h) + '"]'); await pg.click('#ring'); }
+    else if (e.kind === 'pay') { const cs = B.fewest(e.n, (e.coinset || []).indexOf('q') >= 0); if (wrong) cs.push('p'); for (const c of cs) await pg.click('.mk-coin[data-c="' + c + '"]'); await pg.click('#paybtn'); }
+  }
+  async function play(w, h, all, misses, lv) {
+    const ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 1 }), pg = await ctx.newPage(), errs = [], tag = w + 'x' + h + '-' + lv.id;
+    pg.on('pageerror', e => errs.push(String(e).slice(0, 160)));
+    await pg.addInitScript(() => { window.GKIT_SPEED = 8; if (window.speechSynthesis) window.speechSynthesis.speak = () => {}; window.__posted = []; window.parent.postMessage = function (m) { window.__posted.push(m); }; });
+    await pg.route('**/*', r => { const u = new URL(r.request().url());
+      if (u.host === 'v2.test') { const f = path.join(dist, decodeURIComponent(u.pathname.slice(1))); if (f.startsWith(dist) && fs.existsSync(f)) return r.fulfill({ body: fs.readFileSync(f), contentType: TYPES[path.extname(f)] || 'application/octet-stream' }); }
+      return r.abort(); });
+    let k = 0; const shot = async n => { if (SHOTS) await pg.screenshot({ path: path.join(SHOTS, tag + '-' + String(k++).padStart(2, '0') + '-' + n + '.png') }); };
+    try {
+      await pg.goto('http://v2.test/games/market/index.html?skill=' + lv.skill + '&from=lesson'); await pg.waitForSelector('#go', { timeout: 20000 }); await shot('title');
+      await pg.click('#go');
+      await pg.waitForSelector('.gk-open', { timeout: 8000 }).catch(() => {}); await pg.waitForTimeout(500); await shot('opening');
+      const skip = await pg.$('.gk-skip'); if (skip) await skip.click();
+      let missed = 0, seen = 0, wide = 0, cover = 0; const mk = {};
+      for (let step = 0; step < 30; step++) {
+        await pg.waitForFunction(() => document.querySelector('.mk-card .mk-ask') && !document.querySelector('.gk-miss') || document.querySelector('.gk-pay') || document.querySelector('.mk-end'), null, { timeout: 15000 });
+        if (await pg.$('.gk-pay, .mk-end')) break;
+        if (!all && seen >= 3) break;
+        const st = await pg.evaluate(() => window.__market.state());
+        if (await pg.evaluate(() => document.documentElement.scrollWidth > innerWidth + 2)) wide++;
+        /* G-MKT street life: an animal on the road never covers the question card */
+        if (await pg.evaluate(() => { const c = document.querySelector('.mk-card'); if (!c) return false; const r = c.getBoundingClientRect();
+          return [].some.call(document.querySelectorAll('.mk-critter'), x => { const q = x.getBoundingClientRect(); if (!(q.width && q.right > r.left && q.left < r.right && q.bottom > r.top && q.top < r.bottom)) return false;
+            const px = (Math.max(q.left, r.left) + Math.min(q.right, r.right)) / 2, py = (Math.max(q.top, r.top) + Math.min(q.bottom, r.bottom)) / 2;
+            const old = x.style.pointerEvents; x.style.pointerEvents = 'auto'; const top = document.elementFromPoint(px, py); x.style.pointerEvents = old; return top === x; }); })) cover++;   /* drawn over the card, not just touching it */
+        if (seen < 2) { await pg.waitForTimeout(600); await shot('errand-' + st.cur.e.kind); }
+        if (st.cur.rush && !st.cur.missed && SHOTS) { await pg.waitForTimeout(600); await shot('rush'); }
+        const miss = missed < misses && seen % 3 === 1;
+        await act(pg, st.cur.e, miss);
+        if (miss) {
+          missed++; await pg.waitForSelector('.gk-miss', { timeout: 5000 }); await pg.waitForTimeout(500); await shot('miss');
+          const after = await pg.evaluate(() => window.__market.state());
+          if (after.done !== Math.max(0, st.done - (lv.boss ? 2 : 1))) out.fails.push('Market Street ' + tag + ': a miss did not roll the wagon back one shop (' + st.done + ' -> ' + after.done + ')');
+          const how = await pg.$('.gk-miss .gk-how'); if (how && missed === 1) { await how.click(); await pg.waitForSelector('.mk-why'); await shot('how'); await pg.click('.mk-why button'); }
+          else await pg.click('.gk-miss .gk-gotit');
+          await pg.waitForFunction(q => (window.__market.state().cur || {}).seq !== q || document.querySelector('.mk-again'), st.cur.seq, { timeout: 8000 });
+          const hk = st.cur.key || st.cur.e.kind; mk[hk] = (mk[hk] || 0) + 1; const wantTeach = mk[hk] >= 2; if (wantTeach) mk[hk] = 0;
+          if (!wantTeach && await pg.$('.mk-again')) out.fails.push('Market Street ' + tag + ': the teaching came back after one miss');
+          if (await pg.$('.mk-again')) { await pg.waitForTimeout(300); await shot('teach-again'); await pg.click('.mk-again button');   /* the same mistake twice: back to the teaching */
+            await pg.waitForFunction(q => (window.__market.state().cur || {}).seq !== q, st.cur.seq, { timeout: 8000 }); }
+        } else { await pg.waitForTimeout(400); if (seen === 1) await shot('right');
+          await pg.waitForFunction(q => (window.__market.state().cur || {}).seq !== q || document.querySelector('.gk-pay, .mk-end'), st.cur.seq, { timeout: 15000 }); }
+        seen++;
+      }
+      if (all) {
+        await pg.waitForSelector('.gk-pay', { timeout: 15000 }); await pg.waitForTimeout(600); await shot('payoff'); await pg.click('.gk-payok');
+        await pg.waitForSelector('.mk-end #back', { timeout: 8000 }); await pg.waitForTimeout(1300); await shot('end');
+        const s = await pg.evaluate(() => window.__market.state());
+        if (!s.rushed) out.fails.push('Market Street ' + tag + ': no rush errand in the run (GREAT-GAMES 7)');
+        if (!s.tricks) out.fails.push('Market Street ' + tag + ': quick right answers played no trick (ZOOM-AND-TRICKS)');
+        const sl = await pg.evaluate(() => (window.MKSTREET || {}).log || []);   /* G-MKT: the goat, the kitten, the ducks, a tumble, the lamps */
+        const want = ['goat', 'kitten', 'ducks', 'tumble', 'finale'].filter(x => sl.indexOf(x) < 0); if (sl.indexOf('leap') < 0 && sl.indexOf('butt') < 0) want.push('leap or butt');
+        if (want.length) out.fails.push('Market Street ' + tag + ': street life missing ' + want.join(', ') + ' (log: ' + sl.join(' ') + ')');
+        if (s.stage.firstTry !== s.firsts) out.fails.push('Market Street ' + tag + ': paid ' + s.stage.firstTry + ' times for ' + s.firsts + ' first-try right answers');
+        await pg.click('#back'); const posted = await pg.evaluate(() => window.__posted);
+        if (posted.indexOf('half-done') < 0) out.fails.push('Market Street ' + tag + ': Back to the lesson did not post half-done');
+        else out.oks.push('Market Street ' + tag + ': opened at ' + lv.id + ' from the lesson, played the run with ' + missed + ' misses (the wagon rolled back each time), payoff and end card, ' + s.firsts + ' paid, Back to the lesson');
+      } else out.oks.push('Market Street ' + tag + ': first ' + seen + ' errands played');
+      if (cover) out.fails.push('Market Street ' + tag + ': an animal on the road covered the question card on ' + cover + ' errands');
+      if (wide) out.fails.push('Market Street ' + tag + ': wider than the screen on ' + wide + ' errands');
+      if (errs.length) out.fails.push('Market Street ' + tag + ': page errors: ' + errs.slice(0, 3).join(' | '));
+      if (lv.n === 0) {   /* the street map: the shops on the Royal Road ring (RULES 19), or the plain row where there is no 3D */
+        await pg.goto('http://v2.test/games/market/index.html'); await pg.waitForSelector('#go'); await pg.evaluate(() => window.__market.map()); await pg.waitForTimeout(1500); await shot('map');
+        const m = await pg.evaluate(() => ({ ring: !document.querySelector('.mk-map.noring'), name: (document.querySelector('#rn') || {}).textContent, n: document.querySelectorAll('.mk-shop').length }));
+        if (!m.name || m.n !== B.levels.length) out.fails.push('Market Street ' + tag + ': the street map does not name the front shop or lacks a shop');
+        else out.oks.push('Market Street ' + tag + ': street map ' + (m.ring ? 'on the ring' : 'as the plain row (no 3D here)') + ', front shop ' + m.name);
+        if (m.ring) { await pg.mouse.click(w / 2, h / 2); await pg.waitForTimeout(600); }
+      }
+    } catch (e) { out.fails.push('Market Street ' + tag + ': ' + String(e).slice(0, 220)); }
+    await ctx.close();
+  }
+  for (const l of B.levels) await play(1366, 768, true, 2, l);
+  for (const l of B.levels) await play(390, 844, false, 1, l);
+  return out;
+};
+if (require.main === module) {
+  (async () => { let browser = null; try { browser = await require('playwright').chromium.launch(); } catch (e) {}
+    const r = await module.exports(browser); if (browser) await browser.close();
+    r.oks.forEach(x => console.log(' ok ' + x)); r.fails.forEach(x => console.log(' FAIL ' + x)); console.log('FAILS ' + r.fails.length); process.exit(r.fails.length ? 1 : 0); })();
+}
