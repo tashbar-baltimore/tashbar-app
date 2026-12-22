@@ -129,6 +129,12 @@
  },
  "split": [
   {
+   "sn": "Grammar, capitals and punctuation",
+   "re": "^grammar/g5-1[678]$",
+   "seat": "L23-G3",
+   "why": "2026-12-22 05:50 UTC: GR-BUILD quiet since 02:48 (two-hour rule); L23-G3 takes GR5-CONNEC: Switch Yard levels for g5-16, g5-17, g5-18 (and their checks)"
+  },
+  {
    "sn": "Word Study and Spelling",
    "re": "^g[678]-words/ws[0-9]+$",
    "seat": "WS1-CONNEC",
