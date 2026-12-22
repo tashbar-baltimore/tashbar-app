@@ -52,8 +52,8 @@ GRU({
   L2: [
     So('What is missing? Sort each one.', MS3, [['Cracked three eggs.', 0], ['The sticky wooden spoon.', 1], ['Shmuli and Zeidy.', 1]], 'Who cracked them? It does not say. Add a subject.' + ' ' + 'What about the spoon? It does not say. Add a predicate.' + ' ' + 'It names two people. What did they do? It does not say. Add a predicate.'),
     So('What is missing? Sort each one.', MS3, [['Hopped onto the table.', 0], ['Then the cake slid off the plate.', 2], ['The pan in the hot oven.', 1]], 'Who hopped? It does not say. Add a subject: <b>Hop</b>.' + ' ' + 'Who or what? <b>The cake</b>. What happened? <b>Slid off the plate</b>. Nothing is missing: it is whole.' + ' ' + 'What about the pan? It does not say. Add a predicate.'),
-    F('Tap every one that needs a subject (who).', ['Cracked three eggs.', 'The sticky wooden spoon.', 'Hopped onto the table.', 'The pan in the hot oven.'], ['Cracked three eggs.', 'Hopped onto the table.'], 'No who: <b>Cracked three eggs</b> and <b>Hopped onto the table</b>. Add a subject.'),
-    F('Tap every one that needs a predicate (what happened).', ['Shmuli and Zeidy.', 'Licked the bowl.', 'A big pile of flour.', 'Zeidy smiled.'], ['Shmuli and Zeidy.', 'A big pile of flour.'], 'They name who or what, but not what happened. Add a predicate.'),
+    F('Tap every one with no subject.', ['Cracked three eggs.', 'The sticky wooden spoon.', 'Hopped onto the table.', 'The pan in the hot oven.'], ['Cracked three eggs.', 'Hopped onto the table.'], 'No who: <b>Cracked three eggs</b> and <b>Hopped onto the table</b>. Add a subject.'),
+    F('Tap every one with no predicate.', ['Shmuli and Zeidy.', 'Licked the bowl.', 'A big pile of flour.', 'Zeidy smiled.'], ['Shmuli and Zeidy.', 'A big pile of flour.'], 'They name who or what, but not what happened. Add a predicate.'),
     T('The sticky wooden spoon fell down.', ['fell', 'down'], 'Tap every word of the predicate.', 'What happened? <b>fell down</b>.')
   ],
   L3: [

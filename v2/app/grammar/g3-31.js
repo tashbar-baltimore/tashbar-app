@@ -11,7 +11,7 @@
    place of the mark or the colon decides; every time pick names the time in words in the ask or the line; the sort shows every card
    with no marks, and each card needs exactly one thing (marks, a colon, or nothing).
    Builds on: Level 2, Lesson 32 (marks around his own words). Engine: gr-unit.js. Story: The Bell (g1-ding pages). Seat 3L2. */
-var T = GR.tap, So = GR.sort, P = GR.pick, W = GR.who;
+var T = GR.tap, So = GR.sort, P = GR.pick, W = GR.who, F = GR.find;
 var sh = function (s) { return '<p class="spsent"><b>' + s + '</b></p>'; }, fixit = function (s) { return '<p class="spsent">Fix it: <b>' + s + '</b></p>'; };
 var IN = 'Which words go inside the marks?', WR = 'Which one is written right?', TM = 'Which time is written right?';
 var BINS = ['Needs quotation marks', 'Needs a colon', 'Needs nothing'];
@@ -57,20 +57,16 @@ GRU({
     P('Where does the colon go?', '<p class="spsent">It is <b>twelve forty-five</b>.</p>', ['1:245', '12:45', '124:5'], 1, 'Twelve is the hour, then the colon: <b>12:45</b>.')
   ],
   L2: [
-    P(WR, '', ['Abba said “It is time to eat.”', 'Abba said, “It is time to eat.”', 'Abba said, “It is time to eat”.'], 1, 'A comma after said, and the period inside: <b>Abba said, “It is time to eat.”</b>'),
-    P(WR, '', ['Eli asked, “Where is Pita?”', 'Eli asked, “where is Pita?”', 'Eli asked, “Where is Pita”?'], 0, 'A capital first, and the ? inside: <b>Eli asked, “Where is Pita?”</b>'),
+    F('Tap every one that is written right.', ['Abba said “It is time to eat.”', 'Abba said, “It is time to eat.”', 'Abba said, “It is time to eat”.', 'Eli asked, “Where is Pita?”', 'Eli asked, “where is Pita?”', 'Eli asked, “Where is Pita”?'], ['Abba said, “It is time to eat.”', 'Eli asked, “Where is Pita?”'], 'A comma after said, and the period inside: <b>Abba said, “It is time to eat.”</b>' + ' ' + 'A capital first, and the ? inside: <b>Eli asked, “Where is Pita?”</b>'),
     W('Is it written right? Who\'s right?', sh('The bell rings at 5:15.'), ['Chaim', 'Right. The hour, a colon, the minutes.'], ['Avi', 'Wrong. It should say 15:5.'], 0, 'The hour comes first: <b>5:15</b>.', { c: ['Naftali', 'Wrong. A time needs a comma: 5,15.'] }),
-    P(WR, '', ['Shmuli said, “I hear it!”', 'Shmuli said, “I hear it”!', 'Shmuli said “I hear it!”'], 0, 'A comma, and the ! inside: <b>Shmuli said, “I hear it!”</b>'),
-    So('What does it need?', BINS, [['Pita came at 6 15.', 1], ['Zeidy said, Pita rang it.', 0], ['Pita is a donkey.', 2], ['Zeidy said that Pita rang it.', 2]], 'Marks: his own words. A colon: the time 6:15. Nothing: not his own words, or no one talks.'),
-    P(WR, '', ['We eat at 7;15.', 'We eat at 715.', 'We eat at 7:15.'], 2, 'The hour, a colon, the minutes: <b>7:15</b>.')
+    F('Tap every one that is written right.', ['Shmuli said, “I hear it!”', 'Shmuli said, “I hear it”!', 'Shmuli said “I hear it!”', 'We eat at 7;15.', 'We eat at 715.', 'We eat at 7:15.'], ['Shmuli said, “I hear it!”', 'We eat at 7:15.'], 'A comma, and the ! inside: <b>Shmuli said, “I hear it!”</b>' + ' ' + 'The hour, a colon, the minutes: <b>7:15</b>.'),
+    So('What does it need?', BINS, [['Pita came at 6 15.', 1], ['Zeidy said, Pita rang it.', 0], ['Pita is a donkey.', 2], ['Zeidy said that Pita rang it.', 2]], 'Marks: his own words. A colon: the time 6:15. Nothing: not his own words, or no one talks.')
   ],
   L3: [
-    P('Fix it. Which one is right?', fixit('Zeidy said “Supper is at 6:00.”'), ['Zeidy said, “Supper is at 6:00.”', 'Zeidy said, “Supper is at 600.”', 'Zeidy said, Supper is at “6:00.”'], 0, 'Add the comma after said: <b>Zeidy said, “Supper is at 6:00.”</b>'),
-    P('Fix it. Which one is right?', fixit('Eli asked, “is it 5:30?”'), ['Eli asked, “Is it 5;30?”', 'Eli asked, “Is it 5:30?”', 'Eli asked “Is it 5:30?”'], 1, 'His first word gets a capital: <b>Eli asked, “Is it 5:30?”</b>'),
+    F('Tap every one written right.', ['Zeidy said, “Supper is at 6:00.”', 'Zeidy said, “Supper is at 600.”', 'Zeidy said, Supper is at “6:00.”', 'Eli asked, “Is it 5;30?”', 'Eli asked, “Is it 5:30?”', 'Eli asked “Is it 5:30?”'], ['Zeidy said, “Supper is at 6:00.”', 'Eli asked, “Is it 5:30?”'], 'Add the comma after said: <b>Zeidy said, “Supper is at 6:00.”</b>' + ' ' + 'His first word gets a capital: <b>Eli asked, “Is it 5:30?”</b>'),
     T('Abba said, The bell rang at noon.', ['The', 'bell', 'rang', 'at', 'noon'], 'Tap the words Abba said.', 'His words: <b>Abba said, “The bell rang at noon.”</b>'),
-    P('Fix it. Which one is right?', fixit('Shmuli said, “We came at 430.”'), ['Shmuli said, “We came at 43:0.”', 'Shmuli said “We came at 4:30.”', 'Shmuli said, “We came at 4:30.”'], 2, 'The colon goes after the hour: <b>4:30</b>.'),
-    W('Which one is right? Who\'s right?', '', ['Dovid', 'Zeidy said, “Pita is smart!” Comma, capital, ! inside.'], ['Naftali', 'Zeidy said, “pita is smart!” His words start small.'], 0, 'A comma after said, a capital, and the ! inside: <b>Zeidy said, “Pita is smart!”</b>', { c: ['Chaim', 'Zeidy said, Pita is “smart!” Marks go on the last word.'] }),
-    P('Fix it. Which one is right?', fixit('Abba asked, “Who rang the bell”?'), ['Abba asked, “who rang the bell?”', 'Abba asked, “Who rang the bell?”', 'Abba asked “Who rang the bell?”'], 1, 'The ? goes inside the marks: <b>Abba asked, “Who rang the bell?”</b>')
+    F('Tap every one written right.', ['Shmuli said, “We came at 43:0.”', 'Shmuli said “We came at 4:30.”', 'Shmuli said, “We came at 4:30.”', 'Abba asked, “who rang the bell?”', 'Abba asked, “Who rang the bell?”', 'Abba asked “Who rang the bell?”'], ['Shmuli said, “We came at 4:30.”', 'Abba asked, “Who rang the bell?”'], 'The colon goes after the hour: <b>4:30</b>.' + ' ' + 'The ? goes inside the marks: <b>Abba asked, “Who rang the bell?”</b>'),
+    W('Which one is right? Who\'s right?', '', ['Dovid', 'Zeidy said, “Pita is smart!” Comma, capital, ! inside.'], ['Naftali', 'Zeidy said, “pita is smart!” His words start small.'], 0, 'A comma after said, a capital, and the ! inside: <b>Zeidy said, “Pita is smart!”</b>', { c: ['Chaim', 'Zeidy said, Pita is “smart!” Marks go on the last word.'] })
   ],
   big: { label: 'Fix Eli\'s bell story', pic: '/pics/g1-ding-p7.webp', alt: 'Eli points and laughs as Pita pulls the bell rope with his teeth, making the bell ring',
     lines: ['<b>Eli wrote the bell story.</b>', 'He left out marks. Fix each line.'],
@@ -94,16 +90,14 @@ GRU({
   check: [
     P(IN, sh('Eli said, The bell is shiny.'), ['Eli said, The bell is shiny.', 'The bell is shiny.', 'is shiny.'], 1, 'His words: <b>Eli said, “The bell is shiny.”</b>'),
     P(TM, '<p class="spsent">It is <b>eight thirty</b>.</p>', ['830', '8;30', '8:30'], 2, 'The hour, a colon, the minutes: <b>8:30</b>.'),
-    P(WR, '', ['Zeidy asked “Is Pita in the barn?”', 'Zeidy asked, “Is Pita in the barn?”', 'Zeidy asked, “is Pita in the barn?”'], 1, 'A comma after asked, and a capital: <b>Zeidy asked, “Is Pita in the barn?”</b>'),
+    F('Tap every one that is written right.', ['Zeidy asked “Is Pita in the barn?”', 'Zeidy asked, “Is Pita in the barn?”', 'Zeidy asked, “is Pita in the barn?”', 'Eli said, “Pita rang it”!', 'Eli said, “Pita rang it!”', 'Eli said, “pita rang it!”'], ['Zeidy asked, “Is Pita in the barn?”', 'Eli said, “Pita rang it!”'], 'A comma after asked, and a capital: <b>Zeidy asked, “Is Pita in the barn?”</b>' + ' ' + 'The ! goes inside the marks: <b>Eli said, “Pita rang it!”</b>'),
     T('Abba said, Pita is a good donkey.', ['Pita', 'is', 'a', 'good', 'donkey'], 'Tap the words Abba said.', 'His words: <b>Abba said, “Pita is a good donkey.”</b>'),
     So('What does it need?', BINS, [['Eli said, I like the bell.', 0], ['Come at 2 45.', 1], ['The bell is on a post.', 2]], 'Marks: his own words. A colon: the time 2:45. Nothing: no one talks.'),
     W('Which one is right? Who\'s right?', '', ['Avi', 'Shmuli said, “I can ring it”. The period goes last.'], ['Dovid', 'Shmuli said “I can ring it.” No comma is needed.'], 2, 'A comma after said, and the period inside: <b>Shmuli said, “I can ring it.”</b>', { c: ['Chaim', 'Shmuli said, “I can ring it.” Comma, then marks.'] }),
     P('Which one says ten fifteen?', '', ['10:15', '1:015', '15:10'], 0, 'Ten is the hour. Fifteen is the minutes: <b>10:15</b>.'),
-    P(WR, '', ['Eli said, “Pita rang it”!', 'Eli said, “Pita rang it!”', 'Eli said, “pita rang it!”'], 1, 'The ! goes inside the marks: <b>Eli said, “Pita rang it!”</b>'),
     P('Fix it. Which one is right?', fixit('We eat at 1230.'), ['We eat at 12:30.', 'We eat at 1:230.', 'We eat at 12;30.'], 0, 'The hour is twelve: <b>12:30</b>.'),
     P(IN, sh('Shmuli asked, Can Pita stay?'), ['Pita stay?', 'Can Pita stay?', 'Shmuli asked, Can Pita stay?'], 1, 'His words: <b>Shmuli asked, “Can Pita stay?”</b>'),
-    P(WR, '', ['Abba said, “Supper is at 6:00.”', 'Abba said, “Supper is at 600.”', 'Abba said “Supper is at 6:00.”'], 0, 'Comma, marks and colon: <b>Abba said, “Supper is at 6:00.”</b>'),
-    P(WR, '', ['Zeidy said, “The bell is old”.', 'Zeidy said, The bell “is old.”', 'Zeidy said, “The bell is old.”'], 2, 'Marks around all his words, the period inside: <b>Zeidy said, “The bell is old.”</b>')
+    F('Tap every one that is written right.', ['Abba said, “Supper is at 6:00.”', 'Abba said, “Supper is at 600.”', 'Abba said “Supper is at 6:00.”', 'Zeidy said, “The bell is old”.', 'Zeidy said, The bell “is old.”', 'Zeidy said, “The bell is old.”'], ['Abba said, “Supper is at 6:00.”', 'Zeidy said, “The bell is old.”'], 'Comma, marks and colon: <b>Abba said, “Supper is at 6:00.”</b>' + ' ' + 'Marks around all his words, the period inside: <b>Zeidy said, “The bell is old.”</b>')
   ],
   done: { say: 'I can use quotation marks and colons!', pic: '/pics/g1-ding-p8.webp', alt: 'Abba, Zeidy, Shmuli and Eli laugh at the table with challah, apples and carrots while Pita tugs the bell rope',
     made: 'The bell story', home: 'Write the time your family eats supper. Use a colon.' }

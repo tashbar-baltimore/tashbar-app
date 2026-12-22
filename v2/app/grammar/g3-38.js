@@ -12,7 +12,7 @@
    capital, an important word left small, a small last word left small); no tap text has its target word twice.
    Who's right?: Avi (we), Naftali (L2), Dovid (check).
    Builds on: Level 2, Lesson 33 (titles of books). Engine: gr-unit.js. Story: Our Class Book (g2-story pages). Seat 3L2. */
-var T = GR.tap, So = GR.sort, P = GR.pick, W = GR.who;
+var T = GR.tap, So = GR.sort, P = GR.pick, W = GR.who, F = GR.find;
 var S = function (t) { return '<p class="spsent">' + t + '</p>'; }, fixit = function (s) { return '<p class="spsent">Fix it: <b>' + s + '</b></p>'; };
 var SM = S('Small words: a, an, the, and, but, or, of, in, on, at, to, for');
 var WR = 'Which title is written right?', TC = 'Tap the words that need a capital.', TT = 'Tap the title words that need a capital.', TS = function (t) { return { show: S('The title: <b>' + t + '</b>') }; }, FX = 'Fix it. Which one is right?';
@@ -57,21 +57,18 @@ GRU({
     T('a turtle on the rock', ['a', 'turtle', 'rock'], TC, '<b>A Turtle on the Rock</b>: on and the stay small.'),
     So('Capital, or small in the middle?', BINS, [['it', 0], ['are', 0], ['robot', 0], ['in', 1], ['to', 1], ['for', 1]], 'Capital: it, are, robot. Small: in, to, for.'),
     T('lemonade for a hot day', ['lemonade', 'hot', 'day'], TC, '<b>Lemonade for a Hot Day</b>: for and a stay small.'),
-    P(WR, '', ['Eli and the Frog', 'Eli And The Frog', 'Eli and the frog'], 0, 'And, the stay small: <b>Eli and the Frog</b>.'),
-    T('a rock to sit on', ['a', 'rock', 'sit', 'on'], TC, '<b>A Rock to Sit On</b>: on is last, so it gets a capital.'),
-    P(WR, '', ['What the Bell Is For', 'What the Bell Is for', 'What The Bell Is For'], 0, 'For is last: <b>What the Bell Is For</b>.')
+    F('Tap every title written right.', ['Eli and the Frog', 'Eli And The Frog', 'Eli and the frog', 'What the Bell Is For', 'What the Bell Is for', 'What The Bell Is For'], ['Eli and the Frog', 'What the Bell Is For'], 'And, the stay small: <b>Eli and the Frog</b>.' + ' ' + 'For is last: <b>What the Bell Is For</b>.'),
+    T('a rock to sit on', ['a', 'rock', 'sit', 'on'], TC, '<b>A Rock to Sit On</b>: on is last, so it gets a capital.')
   ],
   L2: [
-    P(WR, SM, ['The Crab on the Boat', 'The Crab On The Boat', 'The crab on the boat'], 0, 'On and the stay small: <b>The Crab on the Boat</b>.'),
-    P('Which word stays small?', S('a gift for zeidy'), ['for', 'a', 'gift'], 0, '<b>For</b> is on the list, in the middle. A is first: A Gift for Zeidy.'),
+    F('Tap every title written right.', ['The Crab on the Boat', 'The Crab On The Boat', 'The crab on the boat', 'A Place to Hide In', 'A Place to Hide in', 'A Place To Hide In'], ['The Crab on the Boat', 'A Place to Hide In'], 'On and the stay small: <b>The Crab on the Boat</b>.' + ' ' + 'To stays small. In is last: <b>A Place to Hide In</b>.'),
+    T('a gift for zeidy', ['for'], 'Tap the word that stays small.', '<b>For</b> is on the list, in the middle. A is first: A Gift for Zeidy.'),
     W('How is it written? Who\'s right?', S('a cup of lemonade'), ['Naftali', 'A Cup of Lemonade. Of stays small.'], ['Shmuli', 'A Cup Of Lemonade. Every word.'], 0, 'Of is on the list: <b>A Cup of Lemonade</b>.', { c: ['Avi', 'a Cup of Lemonade. A is small.'], pay: 'Naftali is right!' }),
-    P(WR, '', ['A Place to Hide In', 'A Place to Hide in', 'A Place To Hide In'], 0, 'To stays small. In is last: <b>A Place to Hide In</b>.'),
-    P('Which short word gets a capital?', S('a robot is in the box'), ['is', 'in', 'the'], 0, 'Is is not on the list: <b>A Robot Is in the Box</b>.'),
+    T('a robot is in the box', ['is'], 'Tap the short word in the middle that gets a capital.', 'Is is not on the list: <b>A Robot Is in the Box</b>.'),
     P(WR, '', ['Shmuli Reads to Hop', 'Shmuli Reads To Hop', 'Shmuli reads to Hop'], 0, 'To stays small: <b>Shmuli Reads to Hop</b>.')
   ],
   L3: [
-    P(FX, fixit('Eli read the little red ship.'), ['Eli read The Little Red Ship.', 'Eli read the Little Red Ship.', 'Eli Read The Little Red Ship.'], 0, 'The title keeps its capitals: <b>Eli read The Little Red Ship.</b>'),
-    P(FX, fixit('We like a hawk in the sky.'), ['We like A Hawk in the Sky.', 'We like a Hawk in the Sky.', 'We like A Hawk In The Sky.'], 0, 'The title: <b>A Hawk in the Sky</b>.'),
+    F('Tap every one written right.', ['Eli read The Little Red Ship.', 'Eli read the Little Red Ship.', 'Eli Read The Little Red Ship.', 'We like A Hawk in the Sky.', 'We like a Hawk in the Sky.', 'We like A Hawk In The Sky.'], ['Eli read The Little Red Ship.', 'We like A Hawk in the Sky.'], 'The title keeps its capitals: <b>Eli read The Little Red Ship.</b>' + ' ' + 'The title: <b>A Hawk in the Sky</b>.'),
     T('Dov wrote a tent in the yard.', ['a', 'tent', 'yard'], TT, 'The title: <b>A Tent in the Yard</b>.', TS('a tent in the yard')),
     P(FX, fixit('Shaul made the boy and the frog.'), ['Shaul made The Boy and the Frog.', 'Shaul made The Boy And The Frog.', 'Shaul made the Boy and the Frog.'], 0, 'The title: <b>The Boy and the Frog</b>.'),
     P('Which one is written right?', '', ['Rabbi Gold read Lemonade for All.', 'Rabbi Gold read lemonade for all.', 'Rabbi Gold read Lemonade For All.'], 0, 'The title: <b>Lemonade for All</b>.'),
@@ -97,18 +94,15 @@ GRU({
     P('Which one is written right?', '', ['Dov said, “I like it!”', 'Dov said “I like it!”', 'Dov said, “i like it!”'], 0, 'A comma, the marks, a capital: <b>Dov said, “I like it!”</b>')
   ],
   check: [
-    P(WR, '', ['A Frog on My Head', 'A Frog On My Head', 'A frog on my head'], 0, 'On stays small: <b>A Frog on My Head</b>.'),
+    F('Tap every title written right.', ['A Frog on My Head', 'A Frog On My Head', 'A frog on my head', 'What the Box Is For', 'What The Box Is For', 'What the Box is For'], ['A Frog on My Head', 'What the Box Is For'], 'On stays small: <b>A Frog on My Head</b>.' + ' ' + 'The stays small, is gets one: <b>What the Box Is For</b>.'),
     T('the crab in my boat', ['the', 'crab', 'my', 'boat'], TC, '<b>The Crab in My Boat</b>: in stays small.'),
     So('Capital, or small in the middle?', BINS, [['was', 0], ['bunny', 0], ['at', 1]], 'Capital: was, bunny. Small: at.'),
-    P('Which word stays small?', S('hop and the hawk'), ['the', 'hop', 'hawk'], 0, '<b>The</b> is on the list, in the middle: Hop and the Hawk.'),
+    T('hop and the hawk', ['and', 'the'], 'Tap the words that stay small.', '<b>And</b> and <b>the</b> are on the list, in the middle: Hop and the Hawk.'),
     W('How is it written? Who\'s right?', S('a hill to sit on'), ['Dovid', 'A Hill to Sit On. The last word gets one.'], ['Chaim', 'A Hill to Sit on. On is small.'], 0, 'On is last: <b>A Hill to Sit On</b>.', { c: ['Avi', 'A Hill To Sit On. Every word.'] }),
-    P(FX, fixit('Eli read the bell mystery.'), ['Eli read The Bell Mystery.', 'Eli read the Bell Mystery.', 'Eli read The bell mystery.'], 0, 'The title keeps its capitals: <b>The Bell Mystery</b>.'),
-    P(WR, '', ['What the Box Is For', 'What The Box Is For', 'What the Box is For'], 0, 'The stays small, is gets one: <b>What the Box Is For</b>.'),
-    P('Which short word gets a capital?', S('a bunny that sat on the rug'), ['that', 'on', 'the'], 0, 'That is not on the list: <b>A Bunny That Sat on the Rug</b>.'),
+    F('Tap every one written right.', ['Eli read The Bell Mystery.', 'Eli read the Bell Mystery.', 'Eli read The bell mystery.', 'We read A Rock to Sit On.', 'We read A Rock To Sit On.', 'We read a Rock to Sit On.'], ['Eli read The Bell Mystery.', 'We read A Rock to Sit On.'], 'The title keeps its capitals: <b>The Bell Mystery</b>.' + ' ' + 'The title: <b>A Rock to Sit On</b>.'),
+    T('a bunny that sat on the rug', ['that'], 'Tap the short word in the middle that gets a capital.', 'That is not on the list: <b>A Bunny That Sat on the Rug</b>.'),
     T('Dov wrote a gift for abba.', ['a', 'gift', 'abba'], TT, 'The title: <b>A Gift for Abba</b>.', TS('a gift for abba')),
-    P(WR, '', ['Pita and the Fig Tree', 'Pita And The Fig Tree', 'Pita and the fig tree'], 0, 'And, the stay small: <b>Pita and the Fig Tree</b>.'),
-    P(FX, fixit('We read a rock to sit on.'), ['We read A Rock to Sit On.', 'We read A Rock To Sit On.', 'We read a Rock to Sit On.'], 0, 'The title: <b>A Rock to Sit On</b>.'),
-    P(WR, '', ['The Hawk Flew to Us', 'The Hawk Flew To Us', 'The Hawk flew to Us'], 0, 'To stays small: <b>The Hawk Flew to Us</b>.')
+    F('Tap every title written right.', ['Pita and the Fig Tree', 'Pita And The Fig Tree', 'Pita and the fig tree', 'The Hawk Flew to Us', 'The Hawk Flew To Us', 'The Hawk flew to Us'], ['Pita and the Fig Tree', 'The Hawk Flew to Us'], 'And, the stay small: <b>Pita and the Fig Tree</b>.' + ' ' + 'To stays small: <b>The Hawk Flew to Us</b>.')
   ],
   done: { say: 'I can write book titles!', pic: '/pics/g2-story-c1p1.webp', alt: 'Rabbi Gold, smiling, holds up a big blank book to his class of boys, with Hop on a shelf behind him',
     made: 'The class book page', home: 'Write the title of a book you like.' }

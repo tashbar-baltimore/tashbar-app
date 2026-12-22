@@ -12,7 +12,7 @@
    only (the capital, the period, or the letters); sort cards carry their name or street (Mr. Katz, Elm St.), so each has one bin.
    Teach lines (split by the stage, MISTAKES 74) hold only long words; the short form is in `vs`. No word-tile builds: the stage splits the period off a short form, and a lone period tile could close the sentence early.
    Builds on: Level 3, Lesson 17 (proper nouns with capitals). Engine: gr-unit.js. Story: The Snack Stand (g1-snack pages). Seat 3L2. */
-var T = GR.tap, So = GR.sort, P = GR.pick, W = GR.who;
+var T = GR.tap, So = GR.sort, P = GR.pick, W = GR.who, F = GR.find;
 var sh = function (s) { return '<p class="spsent"><b>' + s + '</b></p>'; }, fixit = function (s) { return '<p class="spsent">Fix it: <b>' + s + '</b></p>'; };
 var WR = 'Which one is written right?', SF = 'What is the short form?', TS = 'Tap the 2 short forms.';
 var BINS = ['A title before a name', 'A street', 'A day or a month'];
@@ -50,28 +50,22 @@ GRU({
   ],
   levels: ['Level 1: what does it stand for?', 'Level 2: write it right', 'Level 3: fix the sign'],
   L1: [
-    P('What does Dr. stand for?', '<p class="spsent"><b>Dr. Fine</b> buys a bun.</p>', ['Drive', 'Doctor', 'Dear'], 1, 'Before a name, <b>Dr.</b> is Doctor.'),
-    P('What does Rd. stand for?', '<p class="spsent">We live on <b>Mill Rd.</b> in Baltimore.</p>', ['Red', 'Road', 'Ride'], 1, '<b>Rd.</b> is short for Road.'),
+    So('What does each short form stand for? Sort them.', ['Doctor', 'Road', 'Street'], [['Dr. Fine', 0], ['Mill Rd.', 1], ['Elm St.', 2], ['Dr. Gold', 0], ['Oak Rd.', 1]], 'Before a name, <b>Dr.</b> is Doctor. <b>Rd.</b> is Road. <b>St.</b> is Street.'),
     T('Dr. Fine came on Mon. for a plum.', ['Dr', 'Mon'], TS, '<b>Dr.</b> is Doctor. <b>Mon.</b> is Monday.'),
     P('What does Oct. stand for?', '<p class="spsent">The stand opens <b>Oct.</b> 3.</p>', ['October', 'Octopus', 'Out'], 0, '<b>Oct.</b> is short for October.'),
-    P(SF, '<p class="spsent">a <b>Friday</b> sale</p>', ['Fri.', 'Fi.', 'fri.'], 0, 'A capital and a period: <b>Fri.</b>'),
-    P('What does St. stand for?', '<p class="spsent">Come to <b>Elm St.</b> at noon.</p>', ['Stop', 'Street', 'Stand'], 1, 'After a street name, <b>St.</b> is Street.')
+    P(SF, '<p class="spsent">a <b>Friday</b> sale</p>', ['Fri.', 'Fi.', 'fri.'], 0, 'A capital and a period: <b>Fri.</b>')
   ],
   L2: [
-    P(WR, '', ['Dr Fine', 'dr. Fine', 'Dr. Fine'], 2, 'A capital and a period: <b>Dr. Fine</b>.'),
-    P(SF, '<p class="spsent">Park <b>Avenue</b></p>', ['Ave.', 'ave.', 'ave'], 0, 'A capital and a period: <b>Ave.</b>'),
+    F('Tap every one that is written right.', ['Dr Fine', 'dr. Fine', 'Dr. Fine', 'Mr. Katz paid on Sun. for plums.', 'Mr. Katz paid on sun. for plums.', 'mr. Katz paid on Sun. for plums.'], ['Dr. Fine', 'Mr. Katz paid on Sun. for plums.'], 'A capital and a period: <b>Dr. Fine</b>.' + ' ' + 'Capitals and periods: <b>Mr. Katz</b> and <b>Sun.</b>'),
+    F('Tap every short form written right.', ['Ave.', 'ave.', 'ave', 'jan.', 'Jan.', 'Ja.'], ['Ave.', 'Jan.'], 'A capital and a period: <b>Ave.</b>' + ' ' + 'A capital and a period: <b>Jan.</b>'),
     W('Which one is right? Who\'s right?', '', ['Dovid', 'We go to Mill Rd. on Wed. at noon. Two periods.'], ['Avi', 'We go to Mill Rd. on wed. at noon. A day is small.'], 0, 'Each short form has a capital and a period: <b>Mill Rd.</b> and <b>Wed.</b>', { c: ['Naftali', 'We go to Mill Rd on Wed at noon. No periods inside.'] }),
-    P(WR, '', ['Mr. Katz paid on Sun. for plums.', 'Mr. Katz paid on sun. for plums.', 'mr. Katz paid on Sun. for plums.'], 0, 'Capitals and periods: <b>Mr. Katz</b> and <b>Sun.</b>'),
-    So('What kind of short form is it?', BINS, [['Mill Rd.', 1], ['Fri.', 2], ['Mr. Gold', 0], ['Dec.', 2]], 'Title: Mr. Gold. Street: Mill Rd. Days and months: Fri., Dec.'),
-    P(SF, '<p class="spsent">the month of <b>January</b></p>', ['jan.', 'Jan.', 'Ja.'], 1, 'A capital and a period: <b>Jan.</b>')
+    So('What kind of short form is it?', BINS, [['Mill Rd.', 1], ['Fri.', 2], ['Mr. Gold', 0], ['Dec.', 2]], 'Title: Mr. Gold. Street: Mill Rd. Days and months: Fri., Dec.')
   ],
   L3: [
-    P('Fix it. Which one is right?', fixit('Ask mr Katz for a plum.'), ['Ask Mr. Katz for a plum.', 'Ask Mr Katz for a plum.', 'Ask mr. Katz for a plum.'], 0, 'A capital and a period: <b>Mr. Katz</b>.'),
-    P('Fix it. Which one is right?', fixit('We are on Elm st today.'), ['We are on Elm St today.', 'We are on Elm st. today.', 'We are on Elm St. today.'], 2, 'A capital and a period: <b>Elm St.</b>'),
+    F('Tap every one written right.', ['Ask Mr. Katz for a plum.', 'Ask Mr Katz for a plum.', 'Ask mr. Katz for a plum.', 'We are on Elm St today.', 'We are on Elm st. today.', 'We are on Elm St. today.'], ['Ask Mr. Katz for a plum.', 'We are on Elm St. today.'], 'A capital and a period: <b>Mr. Katz</b>.' + ' ' + 'A capital and a period: <b>Elm St.</b>'),
     T('Mr. Katz and Dr. Fine came on Fri. to the stand.', ['Mr', 'Dr', 'Fri'], 'Tap the 3 short forms.', '<b>Mr.</b>, <b>Dr.</b> and <b>Fri.</b>'),
-    P('Fix it. Which one is right?', fixit('Open mon to fri at noon.'), ['Open Mon. to Fri. at noon.', 'Open Mon to Fri at noon.', 'Open mon. to fri. at noon.'], 0, 'Capitals and periods: <b>Mon.</b> and <b>Fri.</b>'),
-    W('Which one is right? Who\'s right?', '', ['Naftali', 'Dr. Fine lives on Park Ave. now. Each has a period.'], ['Chaim', 'Dr Fine lives on Park Ave. now. Only one period.'], 0, 'Each short form gets its own period: <b>Dr. Fine</b>, <b>Park Ave.</b>', { c: ['Dovid', 'dr. Fine lives on Park Ave. now. Dr. is small.'] }),
-    P('Fix it. Which one is right?', fixit('Come on Dec 5 at noon.'), ['Come on dec. 5 at noon.', 'Come on Dec. 5 at noon.', 'Come on De. 5 at noon.'], 1, 'A capital and a period: <b>Dec.</b>')
+    F('Tap every one written right.', ['Open Mon. to Fri. at noon.', 'Open Mon to Fri at noon.', 'Open mon. to fri. at noon.', 'Come on dec. 5 at noon.', 'Come on Dec. 5 at noon.', 'Come on De. 5 at noon.'], ['Open Mon. to Fri. at noon.', 'Come on Dec. 5 at noon.'], 'Capitals and periods: <b>Mon.</b> and <b>Fri.</b>' + ' ' + 'A capital and a period: <b>Dec.</b>'),
+    W('Which one is right? Who\'s right?', '', ['Naftali', 'Dr. Fine lives on Park Ave. now. Each has a period.'], ['Chaim', 'Dr Fine lives on Park Ave. now. Only one period.'], 0, 'Each short form gets its own period: <b>Dr. Fine</b>, <b>Park Ave.</b>', { c: ['Dovid', 'dr. Fine lives on Park Ave. now. Dr. is small.'] })
   ],
   big: { label: 'Fix the snack stand sign', pic: '/pics/g1-snack-p8.webp', alt: 'A crowd of happy boys eat plums and buns at the snack stand while Abba, Zeidy and Pita laugh',
     lines: ['<b>Eli made a sign for the stand.</b>', 'The short forms are wrong. Fix each line.'],
@@ -93,18 +87,13 @@ GRU({
     P('Which one is written right?', '', ['Zeidy said, “What a stand!”', 'Zeidy said “What a stand!”', 'Zeidy said, “what a stand!”'], 0, 'A comma, a capital, the ! inside: <b>Zeidy said, “What a stand!”</b>')
   ],
   check: [
-    P('What does Rd. stand for?', '<p class="spsent">The shul is on <b>Oak Rd.</b> in Baltimore.</p>', ['Road', 'Rod', 'Red'], 0, '<b>Rd.</b> is short for Road.'),
-    P(SF, '<p class="spsent">see you <b>Monday</b></p>', ['Mnd.', 'mon.', 'Mon.'], 2, 'A capital and a period: <b>Mon.</b>'),
-    P(WR, '', ['mr. Gold', 'Mr. Gold', 'Mr Gold'], 1, 'A capital and a period: <b>Mr. Gold</b>.'),
+    So('What does each short form stand for? Sort them.', ['Road', 'December', 'Wednesday'], [['Oak Rd.', 0], ['Dec. 20', 1], ['Wed. at noon', 2], ['Mill Rd.', 0]], '<b>Rd.</b> is Road. <b>Dec.</b> is December. <b>Wed.</b> is Wednesday.'),
+    F('Tap every short form written right.', ['Mnd.', 'mon.', 'Mon.', 'Stt.', 'st.', 'St.'], ['Mon.', 'St.'], 'A capital and a period: <b>Mon.</b>' + ' ' + 'A capital and a period: <b>St.</b>'),
+    F('Tap every one that is written right.', ['mr. Gold', 'Mr. Gold', 'Mr Gold', 'Ask Dr. Katz on Wed. at noon.', 'Ask Dr Katz on Wed. at noon.', 'Ask dr. Katz on wed. at noon.'], ['Mr. Gold', 'Ask Dr. Katz on Wed. at noon.'], 'A capital and a period: <b>Mr. Gold</b>.' + ' ' + 'Capitals and periods: <b>Dr. Katz</b> and <b>Wed.</b>'),
     T('Dr. Fine paid on Sun. for two buns.', ['Dr', 'Sun'], TS, '<b>Dr.</b> is Doctor. <b>Sun.</b> is Sunday.'),
     So('What kind of short form is it?', BINS, [['Oak Rd.', 1], ['Mr. Fine', 0], ['Oct.', 2]], 'Title: Mr. Fine. Street: Oak Rd. Month: Oct.'),
     W('What does Dr. stand for? Who\'s right?', sh('Dr. Katz has a sore arm.'), ['Avi', 'Drive. Dr. is a street word.'], ['Naftali', 'Dear. Dr. starts a letter.'], 2, 'Before a name, <b>Dr.</b> is Doctor.', { c: ['Dovid', 'Doctor. It comes before his name.'] }),
-    P('What does Dec. stand for?', '<p class="spsent">The stand closes <b>Dec.</b> 20.</p>', ['December', 'Deck', 'Decide'], 0, '<b>Dec.</b> is short for December.'),
-    P('Fix it. Which one is right?', fixit('Come to Oak rd on Fri. at noon.'), ['Come to Oak Rd on Fri. at noon.', 'Come to Oak Rd. on Fri. at noon.', 'Come to oak Rd. on Fri. at noon.'], 1, 'A capital and a period: <b>Oak Rd.</b>'),
-    P(SF, '<p class="spsent">Elm <b>Street</b></p>', ['Stt.', 'st.', 'St.'], 2, 'A capital and a period: <b>St.</b>'),
-    P('What does Wed. stand for?', '<p class="spsent">Come on <b>Wed.</b> at noon.</p>', ['Wedding', 'Wednesday', 'Weed'], 1, '<b>Wed.</b> is short for Wednesday.'),
-    P(WR, '', ['Ask Dr. Katz on Wed. at noon.', 'Ask Dr Katz on Wed. at noon.', 'Ask dr. Katz on wed. at noon.'], 0, 'Capitals and periods: <b>Dr. Katz</b> and <b>Wed.</b>'),
-    P('Fix it. Which one is right?', fixit('mr Fine sells buns.'), ['Mr Fine sells buns.', 'Mr. Fine sells buns.', 'mr. Fine sells buns.'], 1, 'A capital and a period: <b>Mr. Fine</b>.')
+    F('Tap every one written right.', ['Come to Oak Rd on Fri. at noon.', 'Come to Oak Rd. on Fri. at noon.', 'Come to oak Rd. on Fri. at noon.', 'Mr Fine sells buns.', 'Mr. Fine sells buns.', 'mr. Fine sells buns.'], ['Come to Oak Rd. on Fri. at noon.', 'Mr. Fine sells buns.'], 'A capital and a period: <b>Oak Rd.</b>' + ' ' + 'A capital and a period: <b>Mr. Fine</b>.')
   ],
   done: { say: 'I can write short forms of words!', pic: '/pics/g1-snack-p8.webp', alt: 'A crowd of happy boys eat plums and buns at the snack stand while Abba, Zeidy and Pita laugh',
     made: 'The snack stand sign', home: 'Find a short form on a sign or a letter at home.' }
