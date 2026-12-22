@@ -824,7 +824,7 @@
           h += '<button class="rt' + (end ? ' rend' + (placed ? ' tapme' : '') : '') + '" style="left:' + rpos(v) + '%" data-rt="' + v + '"' + (end ? ' data-re="' + v + '"' : '') + ' aria-label="' + v + '"><i></i>' + (end ? '<b>' + PV.big(v) + '</b>' : '') + '</button>'; }
         if (placed) h += '<div class="rdot" style="left:' + rpos(it.v) + '%"><span>' + PV.big(it.v) + '</span></div>';
         $('#rln').innerHTML = h;
-        if (!quiet) $('#rl').innerHTML = placed ? 'Which end is nearer? Tap it.' : 'Find ' + it.v + ' on the line. Tap it.';
+        if (!quiet) $('#rl').innerHTML = placed ? (it.v - rlo === 5 * rs ? 'Halfway rounds up. Tap where it rounds.' : 'Which end is nearer? Tap it.') : 'Find ' + it.v + ' on the line. Tap it.';   /* halfway: neither end is nearer (fresh review l23g3) */
         $$('#rln [data-rt]').forEach(function (b) { b.onclick = function () { var v = +b.dataset.rt;
           if (!placed) { if (v === it.v) { placed = true; STAGE.tone([[660, .05, .08, 'sine']]); drawR(); } else if (!quiet) PV.info('That is ' + v + '. Find ' + it.v + '.'); else { placed = true; drawR(); } return; }
           if (b.dataset.re === undefined) return;

@@ -3746,11 +3746,11 @@
      },
      {
       "skill": "Retell a Chazal story in order (Choni, Gam Zu)",
-      "lesson": "",
+      "lesson": "/reading/r2-3.html",
       "source": "her Stories for You and Me (Canva DAFT2GK5UCI) and her 32 decodable readers (DAGMNx3oCL0), canva.md section 4",
       "code": "RDG.L02.03",
       "game": "The Word Tower (key words)",
-      "status": "planned: RD (her reading ladder)",
+      "status": "built: RD-BUILD-2A 2026-12-22 (draft, review asked)",
       "family": "her reading ladder"
      },
      {
@@ -5321,73 +5321,73 @@
      },
      {
       "skill": "Possessive nouns",
-      "lesson": "",
+      "lesson": "/grammar/g5-19.html",
       "source": "her Grade 5 grammar book, lesson 23",
       "code": "GRAM.L05.16",
-      "game": "The Switch Yard (level to come)"
+      "game": "The Switch Yard, line OW5 Zeidy's Map"
      },
      {
       "skill": "Plural possessive nouns",
-      "lesson": "",
+      "lesson": "/grammar/g5-20.html",
       "source": "her Grade 5 grammar book, lesson 24",
       "code": "GRAM.L05.17",
-      "game": "The Switch Yard (level to come)"
+      "game": "The Switch Yard, line OM5 The Boys' Boat"
      },
      {
       "skill": "Prepositional phrases",
-      "lesson": "",
+      "lesson": "/grammar/g5-21.html",
       "source": "her Grade 5 grammar book, lesson 25",
       "code": "GRAM.L05.18",
-      "game": "The Switch Yard (level to come)"
+      "game": "The Switch Yard, line PP5 Over the Ridge"
      },
      {
       "skill": "Nouns in prepositional phrases",
-      "lesson": "",
+      "lesson": "/grammar/g5-22.html",
       "source": "her Grade 5 grammar book, lesson 26",
       "code": "GRAM.L05.19",
-      "game": "The Switch Yard (level to come)"
+      "game": "The Switch Yard, line SB5 Cover the Phrase"
      },
      {
       "skill": "Punctuating titles and letters",
-      "lesson": "",
+      "lesson": "/grammar/g5-23.html",
       "source": "her Grade 5 grammar book, lesson 27",
       "code": "MECH.L05.04",
-      "game": "The Case Files (level to come)"
+      "game": "The Case Files, level G523 Titles and letters"
      },
      {
       "skill": "Action verbs",
-      "lesson": "",
+      "lesson": "/grammar/g5-24.html",
       "source": "her Grade 5 grammar book, lesson 28",
       "code": "GRAM.L05.20",
-      "game": "The Switch Yard (level to come)"
+      "game": "The Switch Yard, line SV5 Pounded, Whispered, Raced"
      },
      {
       "skill": "Subject-verb agreement",
-      "lesson": "",
+      "lesson": "/grammar/g5-25.html",
       "source": "her Grade 5 grammar book, lesson 29",
       "code": "GRAM.L05.21",
-      "game": "The Switch Yard (level to come)"
+      "game": "The Switch Yard, line AG5 The Box of Maps Is"
      },
      {
       "skill": "Verb tenses",
-      "lesson": "",
+      "lesson": "/grammar/g5-26.html",
       "source": "her Grade 5 grammar book, lesson 30-31 (book lessons joined: the review lesson goes to the game)",
       "code": "GRAM.L05.22",
-      "game": "The Switch Yard, line T3 Walked, Walk, Will Walk (from 1.0)"
+      "game": "The Switch Yard, line TN5 Yesterday, Every Day, Tomorrow"
      },
      {
       "skill": "Avoid shifting tenses",
-      "lesson": "",
+      "lesson": "/grammar/g5-27.html",
       "source": "her Grade 5 grammar book, lesson 32",
       "code": "GRAM.L05.23",
-      "game": "The Switch Yard (level to come)"
+      "game": "The Switch Yard, line KT5 Stay in the Past"
      },
      {
       "skill": "Main and helping verbs",
-      "lesson": "",
+      "lesson": "/grammar/g5-28.html",
       "source": "her Grade 5 grammar book, lesson 33",
       "code": "GRAM.L05.24",
-      "game": "The Switch Yard (level to come)"
+      "game": "The Switch Yard, line MH5 Will Ring, Has Not Seen"
      },
      {
       "skill": "Participles and perfect tenses",
@@ -5538,38 +5538,38 @@
      },
      {
       "skill": "More about complex sentences",
-      "lesson": "",
+      "lesson": "/grammar/g5-50.html",
       "source": "her Grade 5 grammar book, lesson 61",
       "code": "GRAM.L05.41",
-      "game": "The Switch Yard (level to come)"
+      "game": "The Switch Yard, line JW5 Because, Although, If"
      },
      {
       "skill": "Commas with clauses",
-      "lesson": "",
+      "lesson": "/grammar/g5-51.html",
       "source": "her Grade 5 grammar book, lesson 62",
       "code": "MECH.L05.10",
-      "game": "The Case Files (level to come)"
+      "game": "The Case Files, level G551 Commas after a clause"
      },
      {
       "skill": "Adjectives",
-      "lesson": "",
+      "lesson": "/grammar/g5-52.html",
       "source": "her Grade 5 grammar book, lesson 63",
       "code": "GRAM.L05.42",
-      "game": "The Switch Yard, line D2 Describing Words 2 (from 1.0)"
+      "game": "The Switch Yard, line AJ5 The Old Keeper"
      },
      {
       "skill": "Order of adjectives",
-      "lesson": "",
+      "lesson": "/grammar/g5-53.html",
       "source": "her Grade 5 grammar book, lesson 64",
       "code": "GRAM.L05.43",
-      "game": "The Switch Yard (level to come)"
+      "game": "The Switch Yard, line AO5 Two Big Old Boats"
      },
      {
       "skill": "Capitalization and punctuation",
-      "lesson": "",
+      "lesson": "/grammar/g5-54.html",
       "source": "her Grade 5 grammar book, lesson 65",
       "code": "MECH.L05.11",
-      "game": "The Case Files (level to come)"
+      "game": "The Case Files, level G554 Capitals and end marks"
      },
      {
       "skill": "Adjectives that compare",

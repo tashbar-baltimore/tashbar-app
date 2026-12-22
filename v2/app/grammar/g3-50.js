@@ -56,8 +56,8 @@ GRU({
     P(FIT, S('<b>Hop ___ a sack to sit on.</b>'), ['has', 'have', 'does'], 0, 'One bunny: <b>has</b>.')
   ],
   L2: [
-    P(FIT, S('<b>Zeidy ___ the farm work.</b>'), ['does', 'do', 'dos'], 0, 'One person: <b>does</b>.'),
-    P(FIT, S('<b>The boys ___ a search.</b>'), ['does', 'do', 'to do'], 1, 'More than one boy: <b>do</b>.'),
+    P(FIT, S('<b>Zeidy ___ the farm work.</b>'), ['does', 'do', 'doing'], 0, 'One person: <b>does</b>.'),
+    P(FIT, S('<b>The boys ___ a search.</b>'), ['does', 'do', 'doing'], 1, 'More than one boy: <b>do</b>.'),
     W('Which verb fits? Who\'s right?', S('<b>___ Pita like figs?</b>'), ['Shmuli', 'Does. Pita is one.'], ['Chaim', 'Do. It is a question.'], 0, 'One donkey: <b>Does</b> Pita like figs?', { c: ['Avi', 'Doing. It asks.'], pay: 'Shmuli is right!' }),
     T('Eli does a little dance.', ['does'], TV, '<b>Does</b>: one boy.'),
     P(FIT, S('<b>___ the boys see Pita?</b>'), ['Do', 'Does', 'Doing'], 0, 'More than one boy: <b>Do</b> the boys see Pita?'),

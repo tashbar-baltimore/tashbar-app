@@ -37,3 +37,9 @@ Due: builds 2026-12-25, checks 2026-12-26.
 ## How to check
 `node docs/v2-all/program/mistakes.js -v reading/r5-1`; `G2ONLY=reading/r5-1 STDAUDIT=a.json node docs/v2-all/program/run-test.js $PWD/v2/tests/g2-math-pv.js`;
 `python3 docs/v2-all/program/audit.py a.json`; `node v2/tests/game-mistakes.js`; `node v2/tests/word-tower.js`.
+
+## Same session, later pieces (2026-12-22)
+- **REV-GR3 (done 05:15 UTC):** fresh review of 12 grammar lessons, `docs/v2-gallery/reviews/revgr3-fresh.json` (written by a helper that built none of them; its g6-40 wrong answer checked by hand).
+- **RR-FLOORS (done 05:30 UTC):** Word Tower floors RR-0001 and RR-0012. `rr2tower.js` has a fallback pass that runs only when a floor is short of 8 (4 choices are trimmed to 3; a short phrase answer becomes a tap on its key words), so the 49 floors already made are unchanged. Added the half.js lines, reran `rr2stage.js T-0001 T-0012`; robot Done on both, mistakes 0.
+- **REV-GR3-FIX (05:35 UTC):** fixed the review's item MUSTs in g3-46, g3-50, g3-66, g3-70, g3-71, g3-72, g5-37 and g6-40: g6-40's 2 wrong answers ('First' removed); junk third choices replaced with taught words that are right elsewhere; no giveaway period or capital; no made-up or non-English choices; comma taps no longer always the first word; plain lines ('Change <b>no boy</b> to one pronoun.'). I did NOT fix the 'big moment' MUSTs in g3-66..72: GR-A-TAKE's short shape removes the big moment from every grammar lesson with a game. If that ruling changes, those MUSTs come back.
+- Next: a re-review of these 8 by a seat that did not fix them (any REV seat). Use the file `revgr3-fresh.json`.

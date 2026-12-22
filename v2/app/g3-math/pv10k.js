@@ -1,7 +1,8 @@
 /* v2/app/g3-math/pv10k.js: Grade 3 Math, place value to 10,000 (MATH.PV.L04.02; Harcourt Grade 3 order, sources/math-workbooks.md).
    I can read and write numbers to 10,000. Builds on g2-math pv1 (hundreds, tens and ones) and pv2 (expanded form).
    Story: the seforim warehouse. Place-value discs (Singapore) replace the Grade 2 boxes: 10 hundreds trade for 1 thousand.
-   Big moment: stock three shelves from the truck's slips, trading 10 hundreds for a thousand. Template: docs/v2-g2-math/LESSON-TEMPLATE.md. */
+   Big moment: stock three shelves from the truck's slips, trading 10 hundreds for a thousand. Template: docs/v2-g2-math/LESSON-TEMPLATE.md.
+   Scene (S1, seat L23-G3 2026-12-22): the seforim library; the truck's slip leans on the table in the picture and he builds it with discs (words, parts, or 1X hundreds to trade); new seforim stack beside the stool. */
 (function () {
   var R = PV.rnd, F = PV.fmt;
   var PIC = { scene: '/pics/core-math-pv0401-today.webp', alt: 'A boy on a step stool looks along a very long shelf of seforim', chaim: '/pics/core-f-cast-chaim.webp', dovid: '/pics/core-f-cast-dovid.webp', eli: '/pics/core-f-cast-eli.webp' };
@@ -9,6 +10,9 @@
   var parts = function (n) { var a = String(n).split('').map(Number), v = [1000, 100, 10, 1]; return a.map(function (d, i) { return d * v[i]; }).filter(function (x) { return x; }); };
   var PL = ['thousands', 'hundreds', 'tens', 'ones'];
   var big = function (t) { return '<div class="num" style="text-align:center">' + t + '</div>'; };
+  /* the truck's slip, leaning on the table in the scene: the number he builds (S1, L23-G3 2026-12-22) */
+  var tslip = function (html) { return '<div class="pv-rboard" style="left:1%;top:50%;width:19%;min-height:0;padding:3px 6px;white-space:normal;text-align:center;font:900 clamp(10px,1.35vw,18px)/1.15 system-ui,sans-serif;color:#3a2400;transform:rotate(-3deg)">' +
+    '<span style="font-size:.7em;color:#7a5a2a">Truck slip</span><span>' + html + '</span></div>'; };
   var I = {
     discs: function (n) { n = n || num(R(0, 1)); return { kind: 'discs', n: n, places: 4, say: 'Make ' + F(n) + ' with discs.', short: 'make ' + F(n), why: F(n) + ' is <b>' + String(n).split('').map(function (d, i) { return d + ' ' + PL[i]; }).join(', ') + '</b>.' }; },
     words: function (n) { n = n || num(1); return { kind: 'chart', n: n, places: 4, say: 'Write the number.', show: '<div class="order" style="font-size:24px">' + PV.wordsL(n) + '</div>', short: PV.wordsL(n), why: PV.wordsL(n) + ' = <b>' + F(n) + '</b>. A 0 holds an empty place.' }; },
@@ -17,16 +21,20 @@
       return { kind: 'digits', num: n, right: k, n: w, say: 'Tap the digit worth ' + F(w) + '.', short: 'worth ' + F(w) + ' in ' + F(n), why: 'In ' + F(n) + ', the ' + s[k] + ' is in the ' + PL[k] + ': <b>' + F(w) + '</b>.' }; },
     value: function () { var n = num(), s = String(n), k = R(0, 2); while (s[k] === '0') k = (k + 1) % 3; var d = s[k], w = +d * [1000, 100, 10][k], pl = [1, 10, 100, 1000, 10000].filter(function (v) { return v !== [1000, 100, 10][k]; }).sort(function () { return Math.random() - .5; }), o = [w, +d * pl[0], +d * pl[1]].map(F);   /* two wrong places, from either side */
       return { kind: 'pick', say: 'What is the ' + d + ' worth?', show: big(s.split('').map(function (c, i) { return i === k ? '<span style="color:#e0452b">' + c + '</span>' : c; }).join('')), opts: o, right: 0, n: F(w), short: 'the ' + d + ' in ' + F(n), why: 'The ' + d + ' is in the ' + PL[k] + ' place: <b>' + F(w) + '</b>.' }; },
+    /* acts with the discs (S1): read the words or the parts, or the truck's count, and build it */
+    wordsD: function (n) { n = n || num(1); return { kind: 'discs', n: n, places: 4, sceneHtml: tslip(PV.wordsL(n)), say: 'Read the slip. Make the number with discs.', show: '<div class="order" style="font-size:22px">' + PV.wordsL(n) + '</div>', short: 'discs ' + PV.wordsL(n), why: PV.wordsL(n) + ' = <b>' + F(n) + '</b>.' }; },
+    stretchD: function () { var n = num(R(0, 1)), p = parts(n); return { kind: 'discs', n: n, places: 4, sceneHtml: tslip(p.map(F).join(' + ')), say: 'Build this number with discs.', show: big(p.map(F).join(' + ')), short: 'discs ' + p.join(' + '), why: p.join(' + ') + ' = <b>' + F(n) + '</b>.' }; },
+    tradeD: function () { var h = R(11, 19), t = R(1, 9), n = h * 100 + t * 10; return { kind: 'discs', n: n, places: 4, start: [0, h, t, 0], sceneHtml: tslip(h + ' hundreds, ' + t + ' tens'), say: h + ' hundreds is too many. Trade 10 hundreds for 1 thousand.', short: 'trade ' + h + ' hundreds', why: '10 hundreds = 1 thousand. ' + h + ' hundreds and ' + t + ' tens = <b>' + F(n) + '</b>.' }; },
     trade: function () { var h = R(11, 19), t = R(0, 9), n = h * 100 + t * 10; return { kind: 'pad', n: n, say: 'Trade, then write the number.', show: '<div class="order" style="font-size:24px">' + h + ' hundreds and ' + t + ' tens</div>', short: h + ' hundreds ' + t + ' tens', why: '10 hundreds = 1 thousand. ' + h + ' hundreds = 1 thousand ' + (h - 10) + ' hundreds: <b>' + F(n) + '</b>.' }; }
   };
   var shuf = function (it) { var o = it.opts.map(function (x, i) { return [x, i]; }).sort(function () { return Math.random() - .5; }); it.right = o.map(function (x) { return x[1]; }).indexOf(it.right); it.opts = o.map(function (x) { return x[0]; }); return it; };
   var val = function () { return shuf(I.value()); };
   var LEVELS = [
-    { name: 'Level 1: build it', n: 4, gen: function (k) { return [function () { return I.discs(); }, I.worth, function () { return I.discs(num(1)); }, I.stretch][k](); } },
-    { name: 'Level 2: write it', n: 4, gen: function (k) { return [function () { return I.words(); }, I.stretch, val, function () { return I.words(); }][k](); } },
-    { name: 'Level 3: trade and read', n: 4, gen: function (k) { return [I.trade, val, function () { return I.words(); }, I.trade][k](); } }
+    { name: 'Level 1: build it', n: 4, gen: function (k) { return [function () { return I.discs(); }, I.worth, function () { return I.discs(num(1)); }, I.stretchD][k](); } },
+    { name: 'Level 2: write it', n: 4, gen: function (k) { return [function () { return I.wordsD(); }, I.stretchD, val, function () { return I.words(); }][k](); } },
+    { name: 'Level 3: trade and read', n: 4, gen: function (k) { return [I.tradeD, val, function () { return I.wordsD(); }, I.tradeD][k](); } }
   ];
-  var checkSet = function () { return [I.words(), I.worth(), I.stretch(), val(), I.trade(), I.words(num(1))]; };
+  var checkSet = function () { return [I.words(), I.discs(num(1)), I.stretchD(), val(), I.tradeD(), I.wordsD()]; };
 
   var S = [];
   S.push({ id: 'hook', sec: 'warm', label: 'The seforim warehouse', run: function (sc) {
@@ -113,5 +121,9 @@
       '<div class="home"><b>At home:</b> find a number over 1,000 on a box or a page. Read it aloud.</div>');
     window.__pv.done = true;
   } });
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [['/pics/core-math-pv0401-today.webp', 'A very long shelf of seforim'], ['/pics/core-gm-world-gemara.webp', 'A tall stack of seforim']], id: 'g3-pv10k', skill: 'I can read and write numbers to 10,000.', builds: 'Hundreds, tens and ones, and stretching a number', grower: { label: 'Seforim shelved', slots: 40 }, screens: S }); });
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, scene: { pic: '/pics/core-math-pv0401-today.webp', alt: 'A boy on a step stool looks up at a very long shelf of seforim', grows: { drawn: true },   /* every first-try right answer adds a sefer to the stacks beside the stool (drawn below) */
+      draw: function (grew) { var k = Math.min(20, STAGE.state ? STAGE.state().filled : 0), h = '', C = ['#8e2f2f', '#2f4f8e', '#2f6b45', '#7a5a2a'];
+        for (var i = 0; i < k; i++) { var col = Math.floor(i / 10), x = 47 + col * 7, y = 97 - (i % 10) * 2.6;
+          h += '<span class="' + (grew && i === k - 1 ? 'pv-piece new' : 'pv-piece') + '" style="left:' + x + '%;top:' + y + '%;width:5.6%;height:2.4%;transform:translate(-50%,-50%);border-radius:2px;background:' + C[i % 4] + ';border:1px solid #2a1a0a;box-shadow:inset 0 -2px 0 #e6c56a"></span>'; }
+        return h; } }, photos: [['/pics/core-math-pv0401-today.webp', 'A very long shelf of seforim'], ['/pics/core-gm-world-gemara.webp', 'A tall stack of seforim']], id: 'g3-pv10k', skill: 'I can read and write numbers to 10,000.', builds: 'Hundreds, tens and ones, and stretching a number', grower: { label: 'Seforim shelved', slots: 40 }, screens: S }); });
 })();
