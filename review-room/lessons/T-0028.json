@@ -4,7 +4,7 @@
  "NOTE": "2.0 lesson format v4 (Story Case), Grade 7, strand 4 'Point of view and the author', RL.7.6. Rebuilt from 1.0 READ.LIT.L08.02 Whose View? He reads a whole story told in turns by two brothers (and once by their Zeidy) and sees how the author builds and contrasts their points of view on the same event, and what the reader knows that neither boy does. Then a new story with help, and a last story alone.",
  "meta": {
   "jobId": "T-0028",
-  "version": 6,
+  "version": 7,
   "status": "PREVIEW READY",
   "subject": "READ",
   "grade": "7",
@@ -12,7 +12,7 @@
   "pathPosition": "Grade 7 reading; 1.0 READ.LIT.L08.02 Whose View? (unit C68.U75)",
   "builder": "Claude Code session (Dec 14)",
   "reviewer": "",
-  "lastChanged": "2026-12-15",
+  "lastChanged": "2026-12-22 Z-READ: s7 Shuey put the lamp down; s6 speaker named, he/him pinned; check decoy no longer absurd",
   "from1": {
    "lessonId": "READ.LIT.L08.02",
    "title": "Whose View? (Contrast how two characters see the same thing)",
@@ -216,7 +216,7 @@
    "type": "page",
    "pic": "brown-cardboard-box",
    "alt": "A stack of cardboard boxes with lids.",
-   "text": "SHUEY\n\nShuey did not understand his brother. It was a broken lamp. It didn't even have a plug. He went down the attic stairs and sat on the bottom step with his chin on his knees. He had wanted to help. Helping was the whole point.\n\nZeidy found him there. He sat down beside him, slowly, because of his knee. \"Your brother is not angry at you,\" he said.\n\n\"He's angry at something.\"\n\n\"Yes,\" said Zeidy. \"At the calendar. Nobody can win against the calendar. Not even a professional.\"",
+   "text": "SHUEY\n\nShuey did not understand his brother. It was a broken lamp. It didn't even have a plug. He went down the attic stairs and sat on the bottom step with his chin on his knees. He had wanted to help. Helping was the whole point.\n\nZeidy found Shuey there. Zeidy sat down beside him, slowly, because of his knee. \"Your brother is not angry at you,\" he said.\n\n\"He's angry at something,\" Shuey said.\n\n\"Yes,\" said Zeidy. \"At the calendar. Nobody can win against the calendar. Not even a professional.\"",
    "ask": {
     "q": "In this part, why is Shuey hurt?",
     "choices": [
@@ -251,7 +251,7 @@
    "pic": "g7-lit-attic-stairs",
    "alt": "A dark attic with old trunks and books, lit by a flashlight.",
    "order": "g7-zeidy-attic-bench",
-   "text": "ZEIDY\n\nThat night, after the boys went home, Zeidy climbed back up to the attic alone. He found the lamp where Nachum had put it down, very carefully, on top of the Pesach bench. He sat on the bench for a long time.\n\nHe had not told the boys why he was really selling. The stairs had become hard for him, yes. But there was a second reason. A young couple from shul, with a baby and very little money, needed a house near the shul. Zeidy had set the price low enough that they could afford it. He had not told anyone. A chesed that is announced, he believed, is already half spent.",
+   "text": "ZEIDY\n\nThat night, after the boys went home, Zeidy climbed back up to the attic alone. He found the lamp where Shuey had put it down, very carefully, on top of the Pesach bench. He sat on the bench for a long time.\n\nHe had not told the boys why he was really selling. The stairs had become hard for him, yes. But there was a second reason. A young couple from shul, with a baby and very little money, needed a house near the shul. Zeidy had set the price low enough that they could afford it. He had not told anyone. A chesed that is announced, he believed, is already half spent.",
    "ask": {
     "q": "What does the reader learn here that neither brother knows?",
     "choices": [
@@ -475,7 +475,7 @@
      "q": "What does the reader know that the father does not?",
      "choices": [
       "The pot is fine, so his hurry is for nothing.",
-      "Mendy knows the flame is too high.",
+      "The father knows Mendy took a spoonful.",
       "The pot is burning on the bottom."
      ],
      "answer": "The pot is fine, so his hurry is for nothing.",
