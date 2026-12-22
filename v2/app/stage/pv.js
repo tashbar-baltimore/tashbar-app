@@ -1061,9 +1061,9 @@
         $$('[data-pl]').forEach(function (g) { g.onclick = function () { at = g.dataset.pl.split(',').map(Number); STAGE.tone([[560, .04, .06, 'sine']]); drawP(); }; }); };
       $('#plk').onclick = function () { if (!at) { PV.info('Tap a crossing on the grid first.'); return; } var ok = at[0] === it.at[0] && at[1] === it.at[1];
         finish(ok, '(' + at.map(sg).join(', ') + ')', $('#plk'), it.why || ('Across ' + it.at[0] + ', then up ' + it.at[1] + '.')); };
-      if (it.box && $('#pvspots')) {   /* on the scene (quad7): the grid lies on the picture; his dot is it.pin, the thing he puts there */
+      if (it.box && $('#pvspots')) {   /* on the scene (quad7): the grid lies on the picture; his dot is it.pin, the thing he puts there; it.path a dashed line on it (S1-FIX, slope9: the cable) */
         $('#plb').style.display = 'none';
-        drawP = function () { $('#pvspots').innerHTML = PV.sceneGrid({ box: it.box, min: lo, max: M, tap: true, pinSize: it.pinSize, pts: (it.pts || []).concat(at && !it.pin ? [[at[0], at[1], '']] : []), pins: (it.pins || []).concat(at && it.pin ? [[at[0], at[1], it.pin, it.pinT]].concat((it.pinCells || []).map(function (c) { return [at[0] + c[0], at[1] + c[1], it.pin, it.pinT]; }).filter(function (q) { return q[0] >= lo && q[0] <= M && q[1] >= lo && q[1] <= M; })) : []) });   /* it.pinCells: the other cells of his piece (tran9's L) */
+        drawP = function () { $('#pvspots').innerHTML = PV.sceneGrid({ box: it.box, min: lo, max: M, tap: true, pinSize: it.pinSize, path: it.path, pts: (it.pts || []).concat(at && !it.pin ? [[at[0], at[1], '']] : []), pins: (it.pins || []).concat(at && it.pin ? [[at[0], at[1], it.pin, it.pinT]].concat((it.pinCells || []).map(function (c) { return [at[0] + c[0], at[1] + c[1], it.pin, it.pinT]; }).filter(function (q) { return q[0] >= lo && q[0] <= M && q[1] >= lo && q[1] <= M; })) : []) });   /* it.pinCells: the other cells of his piece (tran9's L) */
           $('#pvsc').classList.add('asking');
           $$('[data-pl]').forEach(function (g) { g.onclick = function () { at = g.dataset.pl.split(',').map(Number); STAGE.tone([[560, .04, .06, 'sine']]); drawP(); }; }); };
       }

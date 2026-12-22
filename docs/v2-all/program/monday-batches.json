@@ -297,16 +297,28 @@
   "sn": "Math",
   "g": "6",
   "m": "FIX",
-  "n": 5,
+  "n": 3,
   "ids": [
    "g6-math/exp7",
-   "g6-math/dec7",
-   "g6-math/gcf7",
    "g6-math/fdp7",
    "g6-math/quad7"
   ],
   "owner": "L-68 session_01Ub8m78pXi2xXNNvttUtgyX",
   "rev": "L-45-MEAS session_01XZmJ1c9Lu186qS5528SDZd (fresh reviewer agent)",
+  "due": "2026-12-25"
+ },
+ {
+  "id": "M6-FIX-S1-FIX",
+  "sn": "Math",
+  "g": "6",
+  "m": "FIX",
+  "n": 2,
+  "ids": [
+   "g6-math/dec7",
+   "g6-math/gcf7"
+  ],
+  "owner": "S1-FIX",
+  "rev": "WS6",
   "due": "2026-12-25"
  },
  {
@@ -334,7 +346,7 @@
   "due": "2026-12-26"
  },
  {
-  "id": "M7-FIX",
+  "id": "M7-FIX-S1-FIX",
   "sn": "Math",
   "g": "7",
   "m": "FIX",
@@ -344,8 +356,8 @@
    "g7-math/circ8",
    "g7-math/geo8"
   ],
-  "owner": "L-68 session_01Ub8m78pXi2xXNNvttUtgyX",
-  "rev": "L-45-MEAS session_01XZmJ1c9Lu186qS5528SDZd (fresh reviewer agent)",
+  "owner": "S1-FIX",
+  "rev": "WS6",
   "due": "2026-12-25"
  },
  {
@@ -375,21 +387,33 @@
   "sn": "Math",
   "g": "8",
   "m": "FIX",
-  "n": 10,
+  "n": 4,
   "ids": [
    "g8-math/fn9",
-   "g8-math/slope9",
    "g8-math/solve9",
-   "g8-math/line9",
    "g8-math/sys9",
-   "g8-math/exp9",
-   "g8-math/nonlin9",
-   "g8-math/root9",
-   "g8-math/real9",
    "g8-math/tran9"
   ],
   "owner": "L-68 session_01Ub8m78pXi2xXNNvttUtgyX",
   "rev": "L-45-MEAS session_01XZmJ1c9Lu186qS5528SDZd (fresh reviewer agent)",
+  "due": "2026-12-25"
+ },
+ {
+  "id": "M8-FIX-S1-FIX",
+  "sn": "Math",
+  "g": "8",
+  "m": "FIX",
+  "n": 6,
+  "ids": [
+   "g8-math/slope9",
+   "g8-math/line9",
+   "g8-math/exp9",
+   "g8-math/nonlin9",
+   "g8-math/root9",
+   "g8-math/real9"
+  ],
+  "owner": "S1-FIX",
+  "rev": "WS6",
   "due": "2026-12-25"
  },
  {
@@ -687,32 +711,6 @@
   "due": "2026-12-27"
  },
  {
-  "id": "WS5-FIX-S1-FIX",
-  "sn": "Word Study and Spelling",
-  "g": "5",
-  "m": "FIX",
-  "n": 14,
-  "ids": [
-   "g5-words/ws1",
-   "g5-words/ws2",
-   "g5-words/ws3",
-   "g5-words/ws4",
-   "g5-words/ws5",
-   "g5-words/ws6",
-   "g5-words/ws7",
-   "g5-words/ws8",
-   "g5-words/ws9",
-   "g5-words/ws10",
-   "g5-words/ws11",
-   "g5-words/ws12",
-   "g5-words/ws13",
-   "g5-words/ws14"
-  ],
-  "owner": "S1-FIX",
-  "rev": "WS6",
-  "due": "2026-12-25"
- },
- {
   "id": "WS5-VERIFY",
   "sn": "Word Study and Spelling",
   "g": "5",
@@ -736,6 +734,32 @@
   ],
   "owner": "WS5 session_01T5wrcjgr9cy41TZCzVnzJU",
   "rev": "WS6 (fresh reviewer agent)",
+  "due": "2026-12-26"
+ },
+ {
+  "id": "WS5-VERIFY-S1-FIX",
+  "sn": "Word Study and Spelling",
+  "g": "5",
+  "m": "VERIFY (checks)",
+  "n": 14,
+  "ids": [
+   "g5-words/ws1",
+   "g5-words/ws2",
+   "g5-words/ws3",
+   "g5-words/ws4",
+   "g5-words/ws5",
+   "g5-words/ws6",
+   "g5-words/ws7",
+   "g5-words/ws8",
+   "g5-words/ws9",
+   "g5-words/ws10",
+   "g5-words/ws11",
+   "g5-words/ws12",
+   "g5-words/ws13",
+   "g5-words/ws14"
+  ],
+  "owner": "S1-FIX",
+  "rev": "WS6",
   "due": "2026-12-26"
  },
  {

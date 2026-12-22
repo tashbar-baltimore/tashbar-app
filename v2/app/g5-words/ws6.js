@@ -6,8 +6,8 @@ WSU({
 id: 'g5-ws6', skill: 'I can spell aw, oi and ou sounds.', builds: 'Level 4 Units 19-20: oi, ou, aw sounds', teams: 'ough|oi|oy|ou|aw|au|th|nt|st|qu|ui|ion',
 scene: { pic: '/pics/ws6-sc-boiler.webp', alt: 'The boiler room: four blank gauges, a red valve and the custodian',
  /* S1-FIX 2026-12-22: library scene (art rule a) while order WS5-1 never came: each pile goes on its own pipe gauge (aw, oi, ou); he spells each word on the big boiler tank; a piece is added with each first-try right answer */
- places: [{ x: 52, y: 5, w: 14, h: 12, top: true }, { x: 69, y: 5, w: 14, h: 12, top: true }, { x: 90, y: 5, w: 14, h: 12, top: true }],
- at: { x: 26, y: 16, w: 40 },
+ places: [{ x: 52, y: 5, w: 11, h: 12, top: true }, { x: 63, y: 5, w: 11, h: 12, top: true }, { x: 74, y: 5, w: 11, h: 12, top: true }],
+ at: { x: 22, y: 24, w: 30 },
  grows: { pieces: ['/pics/ws-w-coil.webp', '/pics/ws-w-fountain.webp'], size: 7, n: 8, path: [[4,96],[60,96],0] } },
 say: { because: 'be · c · au · s · e (au says /aw/, s says /z/)', enough: 'e · n · ough (ough says /uf/)', laughter: 'l · augh · t · er (augh says /af/)', source: 's · our · c · e (our says /or/)', work: 'w · or · k (or says /er/ after w)', thirst: 'th · ir · s · t', squirm: 'squ · ir · m', renown: 're · n · ow · n', dawdle: 'daw · dle', mouthful: 'mouth + ful', counter: 'coun · ter', fountain: 'foun · tain', cautious: 'cau · tious (tious says /shus/)', turmoil: 'tur · moil', scrawny: 'scraw · ny', foundation: 'foun · da · tion', turquoise: 'tur · quoise (qu says /kw/, oi says /oi/, s says /z/)',
  brought: 'b · r · ough · t (ough says /aw/)', clause: 'c · l · au · s · e (s says /z/)', douse: 'd · ou · s · e', sprawls: 's · p · r · aw · l · s', sprouts: 's · p · r · ou · t · s' },

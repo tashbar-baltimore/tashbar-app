@@ -16,7 +16,7 @@ say: { stable: 'sta · ble (open: long a)', table: 'ta · ble (open: long a)', n
 groups: [
  { blank: '[^aeiou]le$', bin: 'long vowel + one consonant + le', tap: 'a long vowel before le', tapSay: 'Tap words with a long vowel before le.', words: ['stable', 'table', 'noble', 'beetle', 'eagle'] },
  { blank: '[^aeiou]{2}le$', bin: 'short vowel + two consonants + le', tap: 'two consonants before le', tapSay: 'Tap words with two consonants before le.', words: ['saddle', 'cattle', 'stumble', 'kettle', 'ripple', 'sample'] },
- { blank: 'al$|el$', bin: 'al or el', tap: 'al or el at the end', tapSay: 'Tap words that end in al or el.', words: ['royal', 'hospital', 'legal', 'label', 'vocal', 'journal', 'medal', 'several'] }
+ { blank: '[^aeiou](?:al|el)$', bin: 'al or el', tap: 'al or el at the end', tapSay: 'Tap words that end in al or el.', words: ['royal', 'hospital', 'legal', 'label', 'vocal', 'journal', 'medal', 'several'] }
 ],
 SENT: {
  stable: 'The horse sleeps in the ___.', table: 'Set the ___ for Shabbos.', noble: 'Saving the kitten was a ___ deed.', beetle: 'A shiny black ___ crawled by.', eagle: 'The ___ built a nest high up.',
