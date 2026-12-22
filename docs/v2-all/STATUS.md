@@ -111,7 +111,7 @@
 >      Fix it until it teaches. It is not ten literal passes and not paperwork. Models, now to now:
 >      - **g3 times1** (L23-G3; was L-23): "0 × 9. 0 rows of 9." → "0 × 9 means 0 rows of 9. There are no rows, so there is nothing. 0 × 9 = 0." Before 6 × 10, teach "2 rows of 5 rolls. Count: 5, 10. 5 + 5 = 10. 2 rows of 5 is 2 × 5 = 10."
 >      - **g4-11** (GR4-11-QA): "Zeidy owns the photo, so it gets a mark." → "The photo belongs to Zeidy. We write Zeidy's photo. This small sign ' is an apostrophe. It shows the photo belongs to him."
->      - **g4 ws6** (WS4, session_016N866ut7J4quBHRzngUeSC): "A part at the front." / "un + lock: undo the lock." → "Some words have a small part at the front. un means not. un + lock = unlock. To unlock means to open something that was locked."
+>      - **g4 ws6** (WS4, session_016N866ut7J4quBHRzngUeSC): "A part at the front." / "un + lock: undo the lock." → "Some words have a small part at the front. un can mean not (unkind: not kind), or it can mean undo (unlock: undo the lock, so it opens)." un + lock = unlock: the lock is undone.
 >      - **r7-1** (Z-READ): "Step 3: check that carry fits" → "Step 3: port means carry. Put carry in the sentence. Does it make sense?" Also "Unlock a new word" → "Find the meaning of a new word."
 >      - **Reviewers:** every current look pack and REV-* seat scores the gate and the line edit; a line that does not teach goes back to its owner's FIX row.
 >   - **Sunday Dec 27, status review for Meir:** playable proof (board link at a logged commit) for each core subject and game, the novice path of each model lesson, and the blockers left. MON prepares it.
@@ -133,6 +133,34 @@
 >         - Word Tower (B2): a painted picture beside a reading card.
 >         - River, Valley Flight and Snowline: real 3D scenes, but you tap a gate and the game does the steering.
 >       - Next for each game owner: he steers or moves himself, the scenery changes as he goes, and the math or reading choice is the move.
+>   - **11:23 ET kickoff (Meir; COORD 17:10 UTC):**
+>     - **Ledger c5a7a4bc:** 776/776 built and connected; FIX 3 (g3 time3, unit3; reading r5-1); VERIFY checks 19; VERIFY look 754; signed DONE 0.
+>       - FIX owners: time3 and unit3 → L23-G3; r5-1 → RD-BUILD-5A / REV-RD5A.
+>       - MON gives the unclaimed look packs to the REV-* seats already working; no new queue. Builders keep going.
+>     - **Fast preview → MON** (board/ledger owner; the board tooling was last changed by M2 on 12-20; any active seat may take it over, 2-hour rule).
+>       - Measured, run 51105049519 at b2cd7f6, 47 min in all:
+>         - mathtour 26.5 min (375 math screenshots), the biggest step;
+>         - rrtour 2.6 min;
+>         - tour + tourlist 0.8 min;
+>         - mkreview 1.5 min;
+>         - upload 14 min (3007 board pictures plus 5331 site files);
+>         - the 2.0 build itself 1 s.
+>       - Also, the every-30-minutes schedule has not fired since 11:20.
+>       - Propose and test a fast refresh from the exact shared commit:
+>         - build the 2.0 app and upload only the files that changed;
+>         - reuse a cached screenshot only when that page's source, art and dependencies are unchanged, and stamp each gallery shot with its commit;
+>         - otherwise shoot only the changed pages;
+>         - the full board sweep runs on its own, separately.
+>       - Verify before any deploy: board channel only, never main or production, never two publishes at once. Record the timing and the links here.
+>     - **Playable now (b2cd7f6):** River https://tashbar-learning-v2--board-att1d7su.web.app/games/river/index.html · Snowline https://tashbar-learning-v2--board-att1d7su.web.app/games/snowline/index.html · Valley Flight https://tashbar-learning-v2--board-att1d7su.web.app/games/flight/index.html · Downhill https://tashbar-learning-v2--board-att1d7su.web.app/games/focus-cart/index.html
+>     - **Games stay the top priority: direct upgrades, not another rules layer.** Each game owner shows on the board:
+>       - terrain that changes as he goes;
+>       - steering he does himself;
+>       - choices with consequences he sees;
+>       - fast replay;
+>       - varied questions;
+>       - real chizuk;
+>       - never a static quiz with effects.
 >   - **Art delivered 10:36 ET, retrieve from the original threads, no reorder:**
 >     - `rd5-mashal-guards.webp` and `rd5-mashal-king.webp` (640x400, RD5) → WS1-CONNEC, session_01CJTs1fjDA4DPEqJgaU7aDy;
 >     - `game-race-finish-2.webp` (1100x550, FOCUS-CART-2) → G-CART, session_01MRZDZHk8im3V1Ht77Q2AZP.
