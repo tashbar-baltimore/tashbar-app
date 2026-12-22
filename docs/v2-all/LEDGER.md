@@ -13,8 +13,8 @@ Seats are from STATUS.md (sections F, H). Grammar, Writing, Science, History and
 | Math | K | 23 | 23 | 21 | 23 | 21 | 23 | 23 | L-K1 |
 | Math | 1 | 26 | 26 | 26 | 26 | 26 | 26 | 26 | L-K1 |
 | Math | 2 | 28 | 28 | 28 | 28 | 28 | 28 | 28 | L-23 |
-| Math | 3 | 29 | 29 | 14 | 28 | 27 | 29 | 29 | L-23 |
-| Math | 4 | 29 | 29 | 18 | 29 | 29 | 29 | 28 | L-45 |
+| Math | 3 | 29 | 29 | 17 | 28 | 28 | 29 | 29 | L-23 |
+| Math | 4 | 29 | 29 | 20 | 29 | 29 | 29 | 28 | L-45 |
 | Math | 5 | 14 | 14 | 3 | 14 | 14 | 14 | 13 | L-45 |
 | Math | 6 | 17 | 17 | 15 | 17 | 17 | 17 | 17 | L-68 |
 | Math | 7 | 13 | 13 | 10 | 13 | 13 | 13 | 13 | L-68 |
@@ -46,7 +46,7 @@ Seats are from STATUS.md (sections F, H). Grammar, Writing, Science, History and
 | Science (Niflaos HaBorei) | 1-8 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | no seat yet |
 | History and geography | 2-8 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | no seat yet |
 | Financial literacy | 6-8 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | no seat yet |
-| **All** | | **781** | **734** | **417** | **541** | **720** | **579** | **595** | |
+| **All** | | **781** | **734** | **422** | **541** | **721** | **579** | **595** | |
 
 ## MONDAY: what is left in every required unit (finish 2026-12-28)
 
@@ -59,8 +59,8 @@ Required: Math, Word Study and Spelling, Grammar, capitals and punctuation, Read
 | Math | K | 23 | 0 | 0 | 2 | 0 | 21 |
 | Math | 1 | 26 | 0 | 0 | 0 | 0 | 26 |
 | Math | 2 | 28 | 0 | 0 | 0 | 28 | 0 |
-| Math | 3 | 29 | 0 | 1 | 15 | 13 | 0 |
-| Math | 4 | 29 | 0 | 0 | 11 | 15 | 3 |
+| Math | 3 | 29 | 0 | 0 | 12 | 14 | 3 |
+| Math | 4 | 29 | 0 | 0 | 10 | 16 | 3 |
 | Math | 5 | 14 | 0 | 0 | 11 | 3 | 0 |
 | Math | 6 | 17 | 0 | 0 | 2 | 13 | 2 |
 | Math | 7 | 13 | 0 | 0 | 3 | 10 | 0 |
@@ -87,7 +87,7 @@ Required: Math, Word Study and Spelling, Grammar, capitals and punctuation, Read
 | Reading comprehension | 6 | 13 | 0 | 0 | 0 | 13 | 0 |
 | Reading comprehension | 7 | 12 | 0 | 0 | 4 | 8 | 0 |
 | Reading comprehension | 8 | 12 | 0 | 0 | 5 | 7 | 0 |
-| **All required** | | **776** | **45** | **8** | **167** | **375** | **181** |
+| **All required** | | **776** | **45** | **7** | **163** | **377** | **184** |
 
 **Not required for Monday:** Writing 4 (1), Writing 6 (1), Science (Niflaos HaBorei) 1-8 (1), History and geography 2-8 (1), Financial literacy 6-8 (1). Not in the Monday core (the Royal Road order, HoS 2026-12-20 decision 4: math, word study and spelling, grammar, reading comprehension). Listed, never dropped. HOS QUESTION: are Writing, Science, History and Financial literacy out of the Monday core?
 
@@ -99,11 +99,13 @@ Required: Math, Word Study and Spelling, Grammar, capitals and punctuation, Read
 | MK-VERIFY | Math | K | VERIFY (look) | 21 | L-K1 session_01XZmJ1f9wT8uuWy1pRr3bZT | L-23 (fresh reviewer agent) | 2026-12-27 | `g0-math/look5` `g0-math/say10` `g0-math/count10` `g0-math/num05` `g0-math/num610` `g0-math/order10` `g0-math/more10` `g0-math/parts5` `g0-math/sort` `g0-math/kreview` `g0-math/teen` `g0-math/next` `g0-math/join` `g0-math/take` `g0-math/parts` `g0-math/ten` `g0-math/tens` `g0-math/which` `g0-math/long` `g0-math/where` `g0-math/count` |
 | M1-VERIFY | Math | 1 | VERIFY (look) | 26 | L-K1 session_01XZmJ1f9wT8uuWy1pRr3bZT | L-23 (fresh reviewer agent) | 2026-12-27 | `g1-math/add1` `g1-math/addsub` `g1-math/count20` `g1-math/tens1` `g1-math/tens2` `g1-math/tens3` `g1-math/tens4` `g1-math/addt` `g1-math/dbl` `g1-math/pv1` `g1-math/cback` `g1-math/clock` `g1-math/ten` `g1-math/miss` `g1-math/add3n` `g1-math/cmp` `g1-math/tenml` `g1-math/takt` `g1-math/eqs` `g1-math/story` `g1-math/coins` `g1-math/meas` `g1-math/shp` `g1-math/half` `g1-math/graph` `g1-math/frev` |
 | M2-VERIFY | Math | 2 | VERIFY (checks) | 28 | L-23 session_019CjfB7V7iMvuKUk3MgxuAE | L-K1 (fresh reviewer agent) | 2026-12-26 | `g2-math/add1` `g2-math/add2` `g2-math/add3` `g2-math/add4` `g2-math/data1` `g2-math/frac1` `g2-math/geo1` `g2-math/len1` `g2-math/len2` `g2-math/money1` `g2-math/money2` `g2-math/num1` `g2-math/num2` `g2-math/pv1` `g2-math/pv2` `g2-math/pv3` `g2-math/pv4` `g2-math/sub1` `g2-math/sub2` `g2-math/time1` `g2-math/word1` `g2-math/word2` `g2-math/fact1` `g2-math/fact2` `g2-math/pv3` `g2-math/cap1` `g2-math/times0` `g2-math/share0` |
-| M3-CONNEC-L23-G3 | Math | 3 | CONNECT GAME | 1 | L23-G3 (session_01T5wrcmCmzQTWTknGobFeSf (taken over 2026-12-22 04:45 UTC from L-23, quiet since 12-21 16:05): g3-math FIX (S1 scene on est1 est2 frac3a-e word3 pv10k col3 mul3 rem3 geo3 dec3, per3 review), meas3a game half) | COORD | 2026-12-25 | `g3-math/meas3a` |
-| M3-FIX-L23-G3 | Math | 3 | FIX | 15 | L23-G3 (session_01T5wrcmCmzQTWTknGobFeSf (taken over 2026-12-22 04:45 UTC from L-23, quiet since 12-21 16:05): g3-math FIX (S1 scene on est1 est2 frac3a-e word3 pv10k col3 mul3 rem3 geo3 dec3, per3 review), meas3a game half) | COORD | 2026-12-25 | `g3-math/est1` `g3-math/est2` `g3-math/frac3a` `g3-math/frac3b` `g3-math/frac3c` `g3-math/frac3d` `g3-math/frac3e` `g3-math/word3` `g3-math/pv10k` `g3-math/col3` `g3-math/mul3` `g3-math/rem3` `g3-math/geo3` `g3-math/per3` `g3-math/dec3` |
+| M3-FIX-L23-G3 | Math | 3 | FIX | 12 | L23-G3 (session_01T5wrcmCmzQTWTknGobFeSf (taken over 2026-12-22 04:45 UTC from L-23, quiet since 12-21 16:05): g3-math FIX (S1 scene on est1 est2 frac3a-e word3 pv10k col3 mul3 rem3 geo3 dec3, per3 review), meas3a game half) | COORD | 2026-12-25 | `g3-math/frac3a` `g3-math/frac3b` `g3-math/frac3c` `g3-math/frac3d` `g3-math/frac3e` `g3-math/pv10k` `g3-math/col3` `g3-math/mul3` `g3-math/rem3` `g3-math/geo3` `g3-math/per3` `g3-math/dec3` |
 | M3-VERIFY | Math | 3 | VERIFY (checks) | 13 | L-23 session_019CjfB7V7iMvuKUk3MgxuAE | L-K1 (fresh reviewer agent) | 2026-12-26 | `g3-math/div1` `g3-math/div2` `g3-math/pat1` `g3-math/times1` `g3-math/times2` `g3-math/times3` `g3-math/times4` `g3-math/times5` `g3-math/sq1` `g3-math/div3` `g3-math/div4` `g3-math/time3` `g3-math/unit3` |
-| M4-FIX-G4-FIX | Math | 4 | FIX | 11 | G4-FIX (session_011zsETLPEPqzVHRfAgcdjBz (taken 2026-12-22 04:55 UTC: L-45-PV quiet since 12-21 17:52, two-hour rule): M4-FIX g4-math add5 sub5 mul5b mul5a mul5c div5a div5b shp5 adec5 grid5 and g5-math/div6b; branch claude/hopeful-heisenberg-lwvu4p, merged into v2-all after every step) | COORD | 2026-12-25 | `g4-math/add5` `g4-math/sub5` `g4-math/mul5b` `g4-math/mul5a` `g4-math/mul5c` `g4-math/div5a` `g4-math/div5b` `g5-math/div6b` `g4-math/shp5` `g4-math/adec5` `g4-math/grid5` |
+| M3-VERIFY-L23-G3 | Math | 3 | VERIFY (checks) | 1 | L23-G3 (session_01T5wrcmCmzQTWTknGobFeSf (taken over 2026-12-22 04:45 UTC from L-23, quiet since 12-21 16:05): g3-math FIX (S1 scene on est1 est2 frac3a-e word3 pv10k col3 mul3 rem3 geo3 dec3, per3 review), meas3a game half) | COORD | 2026-12-26 | `g3-math/meas3a` |
+| M3-VERIFY-L23-G3 | Math | 3 | VERIFY (look) | 3 | L23-G3 (session_01T5wrcmCmzQTWTknGobFeSf (taken over 2026-12-22 04:45 UTC from L-23, quiet since 12-21 16:05): g3-math FIX (S1 scene on est1 est2 frac3a-e word3 pv10k col3 mul3 rem3 geo3 dec3, per3 review), meas3a game half) | COORD | 2026-12-27 | `g3-math/est1` `g3-math/est2` `g3-math/word3` |
+| M4-FIX-G4-FIX | Math | 4 | FIX | 10 | G4-FIX (session_011zsETLPEPqzVHRfAgcdjBz (taken 2026-12-22 04:55 UTC: L-45-PV quiet since 12-21 17:52, two-hour rule): M4-FIX g4-math add5 sub5 mul5b mul5a mul5c div5a div5b shp5 adec5 grid5 and g5-math/div6b; branch claude/hopeful-heisenberg-lwvu4p, merged into v2-all after every step) | COORD | 2026-12-25 | `g4-math/add5` `g4-math/sub5` `g4-math/mul5a` `g4-math/mul5c` `g4-math/div5a` `g4-math/div5b` `g5-math/div6b` `g4-math/shp5` `g4-math/adec5` `g4-math/grid5` |
 | M4-VERIFY | Math | 4 | VERIFY (checks) | 15 | L-45-PV session_01BjtXCU9FTcXa3q6z37jCsb (coordinates the L-45-* parts already claimed on STATUS F) | L-68 (fresh reviewer agent) | 2026-12-26 | `g4-math/pv5a` `g4-math/pv5b` `g4-math/pv5c` `g4-math/pv5d` `g4-math/expr5` `g4-math/word5` `g4-math/ang5` `g4-math/efr5` `g4-math/mix5` `g4-math/afr5` `g4-math/dec5` `g4-math/unit5` `g4-math/area5` `g4-math/plot5` `g4-math/neg5` |
+| M4-VERIFY-G4-FIX | Math | 4 | VERIFY (checks) | 1 | G4-FIX (session_011zsETLPEPqzVHRfAgcdjBz (taken 2026-12-22 04:55 UTC: L-45-PV quiet since 12-21 17:52, two-hour rule): M4-FIX g4-math add5 sub5 mul5b mul5a mul5c div5a div5b shp5 adec5 grid5 and g5-math/div6b; branch claude/hopeful-heisenberg-lwvu4p, merged into v2-all after every step) | COORD | 2026-12-26 | `g4-math/mul5b` |
 | M4-VERIFY | Math | 4 | VERIFY (look) | 3 | L-45-PV session_01BjtXCU9FTcXa3q6z37jCsb (coordinates the L-45-* parts already claimed on STATUS F) | L-68 (fresh reviewer agent) | 2026-12-27 | `g4-math/fact12` `g4-math/cmp5` `g4-math/fact5` |
 | M5-FIX | Math | 5 | FIX | 10 | L-45-G5MULDIV session_01JPKZXDSYPw7HZBdZUg2t7c (also takes the unclaimed pv6a, ord6, expr6, eq6, vol6, cgrid6, conv6) | L-68 (fresh reviewer agent) | 2026-12-25 | `g5-math/pv6a` `g5-math/mul6` `g5-math/div6a` `g5-math/ord6` `g5-math/expr6` `g5-math/eq6` `g5-math/mdec6` `g5-math/vol6` `g5-math/cgrid6` `g5-math/conv6` |
 | M5-FIX-G4-FIX | Math | 5 | FIX | 1 | G4-FIX (session_011zsETLPEPqzVHRfAgcdjBz (taken 2026-12-22 04:55 UTC: L-45-PV quiet since 12-21 17:52, two-hour rule): M4-FIX g4-math add5 sub5 mul5b mul5a mul5c div5a div5b shp5 adec5 grid5 and g5-math/div6b; branch claude/hopeful-heisenberg-lwvu4p, merged into v2-all after every step) | COORD | 2026-12-25 | `g5-math/div6b` |
@@ -161,28 +163,27 @@ Required: Math, Word Study and Spelling, Grammar, capitals and punctuation, Read
 | RD2-VERIFY-RD-CORE | Reading comprehension | 2 | VERIFY (checks) | 9 | RD-CORE (session_01XZmJ1bhUQE5MBBdj2xMxA1 (branch claude/core-rd, merged into v2-all 81d040bb3): the 51 Review Room pages reading/t00NN and the r1-r6 pages (rd-unit.js)) | RD-FIX | 2026-12-26 | `reading/r2-1` `reading/r2-2` `reading/t0044` `reading/t0009` `reading/t0016` `reading/t0023` `reading/t0030` `reading/t0037` `reading/t0044` |
 | RD3-VERIFY-RD-CORE | Reading comprehension | 3 | VERIFY (checks) | 16 | RD-CORE (session_01XZmJ1bhUQE5MBBdj2xMxA1 (branch claude/core-rd, merged into v2-all 81d040bb3): the 51 Review Room pages reading/t00NN and the r1-r6 pages (rd-unit.js)) | RD-FIX | 2026-12-26 | `reading/r3-1` `reading/r3-2` `reading/r3-3` `reading/r3-4` `reading/r3-5` `reading/r3-6` `reading/r3-7` `reading/r3-8` `reading/r3-9` `reading/t0003` `reading/t0010` `reading/t0017` `reading/t0024` `reading/t0031` `reading/t0038` `reading/t0045` |
 | RD4-VERIFY-RD-CORE | Reading comprehension | 4 | VERIFY (checks) | 17 | RD-CORE (session_01XZmJ1bhUQE5MBBdj2xMxA1 (branch claude/core-rd, merged into v2-all 81d040bb3): the 51 Review Room pages reading/t00NN and the r1-r6 pages (rd-unit.js)) | RD-FIX | 2026-12-26 | `reading/r4-1` `reading/r4-2` `reading/r4-3` `reading/r4-4` `reading/r4-5` `reading/r4-6` `reading/r4-7` `reading/r4-8` `reading/t0006` `reading/t0011` `reading/t0018` `reading/t0025` `reading/t0032` `reading/t0039` `reading/t0046` `reading/t0051` `reading/t0052` |
-| RD5-BUILD-RD-BUILD-78 | Reading comprehension | 5 | BUILD | 4 | RD-BUILD-78 (session_018i8rBwhE34cMn3CJDcfZoX: Grades 7-8 all 10 built 03:32; next RDG.L05.04-07) | Z-READ | 2026-12-25 | `RDG.L05.04` `RDG.L05.05` `RDG.L05.06` `RDG.L05.07` |
+| RD5-BUILD-RD-BUILD-78 | Reading comprehension | 5 | BUILD | 4 | RD-BUILD-78 (session_018i8rBwhE34cMn3CJDcfZoX: Grades 7-8 all 10 built 03:32; next RDG.L05.04-07) | REV-RD78 (session_016N866w1UakZ7PjeXrUbgpR, took the Z-READ review 2026-12-22 05:15 UTC; Z-READ quiet since 02:50) | 2026-12-25 | `RDG.L05.04` `RDG.L05.05` `RDG.L05.06` `RDG.L05.07` |
 | RD5-BUILD-RD-BUILD-5A | Reading comprehension | 5 | BUILD | 3 | RD-BUILD-5A (session_011zsETHq1c8ruE8eJ72u3hB (new seat 2026-12-22 05:10 UTC: RDG.L05.01-03 split from RD-BUILD, which had 5 rungs queued and had not started Level 5; branch claude/blissful-bohr-aeegtm, merged into claude/v2-all after each step)) | Z-READ | 2026-12-25 | `RDG.L05.01` `RDG.L05.02` `RDG.L05.03` |
 | RD5-CONNEC-RD-CORE | Reading comprehension | 5 | CONNECT GAME | 1 | RD-CORE (session_01XZmJ1bhUQE5MBBdj2xMxA1 (branch claude/core-rd, merged into v2-all 81d040bb3): the 51 Review Room pages reading/t00NN and the r1-r6 pages (rd-unit.js)) | RD-FIX | 2026-12-25 | `reading/t0012` |
 | RD5-VERIFY-RD-CORE | Reading comprehension | 5 | VERIFY (checks) | 6 | RD-CORE (session_01XZmJ1bhUQE5MBBdj2xMxA1 (branch claude/core-rd, merged into v2-all 81d040bb3): the 51 Review Room pages reading/t00NN and the r1-r6 pages (rd-unit.js)) | RD-FIX | 2026-12-26 | `reading/t0004` `reading/t0019` `reading/t0026` `reading/t0033` `reading/t0040` `reading/t0047` |
 | RD6-VERIFY-RD-CORE | Reading comprehension | 6 | VERIFY (checks) | 13 | RD-CORE (session_01XZmJ1bhUQE5MBBdj2xMxA1 (branch claude/core-rd, merged into v2-all 81d040bb3): the 51 Review Room pages reading/t00NN and the r1-r6 pages (rd-unit.js)) | RD-FIX | 2026-12-26 | `reading/r6-1` `reading/r6-2` `reading/r6-3` `reading/r6-4` `reading/r6-5` `reading/r6-6` `reading/t0007` `reading/t0013` `reading/t0020` `reading/t0027` `reading/t0034` `reading/t0041` `reading/t0048` |
-| RD7-FIX-RD-BUILD-78 | Reading comprehension | 7 | FIX | 4 | RD-BUILD-78 (session_018i8rBwhE34cMn3CJDcfZoX: Grades 7-8 all 10 built 03:32; next RDG.L05.04-07) | Z-READ | 2026-12-25 | `reading/r7-1` `reading/r7-2` `reading/r7-3` `reading/r7-5` |
-| RD7-VERIFY-RD-BUILD-78 | Reading comprehension | 7 | VERIFY (checks) | 1 | RD-BUILD-78 (session_018i8rBwhE34cMn3CJDcfZoX: Grades 7-8 all 10 built 03:32; next RDG.L05.04-07) | Z-READ | 2026-12-26 | `reading/r7-4` |
+| RD7-FIX-RD-BUILD-78 | Reading comprehension | 7 | FIX | 4 | RD-BUILD-78 (session_018i8rBwhE34cMn3CJDcfZoX: Grades 7-8 all 10 built 03:32; next RDG.L05.04-07) | REV-RD78 (session_016N866w1UakZ7PjeXrUbgpR, took the Z-READ review 2026-12-22 05:15 UTC; Z-READ quiet since 02:50) | 2026-12-25 | `reading/r7-1` `reading/r7-2` `reading/r7-3` `reading/r7-5` |
+| RD7-VERIFY-RD-BUILD-78 | Reading comprehension | 7 | VERIFY (checks) | 1 | RD-BUILD-78 (session_018i8rBwhE34cMn3CJDcfZoX: Grades 7-8 all 10 built 03:32; next RDG.L05.04-07) | REV-RD78 (session_016N866w1UakZ7PjeXrUbgpR, took the Z-READ review 2026-12-22 05:15 UTC; Z-READ quiet since 02:50) | 2026-12-26 | `reading/r7-4` |
 | RD7-VERIFY-RD-CORE | Reading comprehension | 7 | VERIFY (checks) | 7 | RD-CORE (session_01XZmJ1bhUQE5MBBdj2xMxA1 (branch claude/core-rd, merged into v2-all 81d040bb3): the 51 Review Room pages reading/t00NN and the r1-r6 pages (rd-unit.js)) | RD-FIX | 2026-12-26 | `reading/t0005` `reading/t0014` `reading/t0021` `reading/t0028` `reading/t0035` `reading/t0042` `reading/t0049` |
-| RD8-FIX-RD-BUILD-78 | Reading comprehension | 8 | FIX | 5 | RD-BUILD-78 (session_018i8rBwhE34cMn3CJDcfZoX: Grades 7-8 all 10 built 03:32; next RDG.L05.04-07) | Z-READ | 2026-12-25 | `reading/r8-1` `reading/r8-2` `reading/r8-3` `reading/r8-4` `reading/r8-5` |
+| RD8-FIX-RD-BUILD-78 | Reading comprehension | 8 | FIX | 5 | RD-BUILD-78 (session_018i8rBwhE34cMn3CJDcfZoX: Grades 7-8 all 10 built 03:32; next RDG.L05.04-07) | REV-RD78 (session_016N866w1UakZ7PjeXrUbgpR, took the Z-READ review 2026-12-22 05:15 UTC; Z-READ quiet since 02:50) | 2026-12-25 | `reading/r8-1` `reading/r8-2` `reading/r8-3` `reading/r8-4` `reading/r8-5` |
 | RD8-VERIFY-RD-CORE | Reading comprehension | 8 | VERIFY (checks) | 7 | RD-CORE (session_01XZmJ1bhUQE5MBBdj2xMxA1 (branch claude/core-rd, merged into v2-all 81d040bb3): the 51 Review Room pages reading/t00NN and the r1-r6 pages (rd-unit.js)) | RD-FIX | 2026-12-26 | `reading/t0008` `reading/t0015` `reading/t0022` `reading/t0029` `reading/t0036` `reading/t0043` `reading/t0050` |
 
 ## The gaps, by next step
 
 | Next step | Rungs |
 |---|---|
-| a person looks at 1366 and phone size | 402 |
-| fix the rules it fails | 162 |
+| a person looks at 1366 and phone size | 407 |
+| fix the rules it fails | 157 |
 | run the rules check (audit.py) | 103 |
 | move onto the shared stage (a reading/ page), then the rules check | 52 |
 | write and build the lesson | 47 |
-| fix the play test | 14 |
-| wire its game half (half.js) | 1 |
+| fix the play test | 15 |
 
 ## Math, Kindergarten
 
@@ -282,8 +283,8 @@ Required: Math, Word Study and Spelling, Grammar, capitals and punctuation, Read
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | MATH.OPS.L04.07 | Divide: share or make groups | `/g3-math/div1.html` | yes | meets | yes, none below 3 | yes: The Sky Bridges | yes | yes (robot, 2026-12-21) | **VERIFY (checks)** | play at dca802540 is stale | a person looks at 1366 and phone size | L-23 |
 | MATH.OPS.L04.02 | Divide: times backwards | `/g3-math/div2.html` | yes | meets | yes, none below 3 | yes: The Sky Bridges | yes | yes (robot, 2026-12-21) | **VERIFY (checks)** | play at dca802540 is stale | a person looks at 1366 and phone size | L-23 |
-| MATH.PV.L04.01 | Round to the nearest 10 or 100 | `/g3-math/est1.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Builders’ Yard | yes | yes (robot, 2026-12-21) | **FIX** | FAILS MISTAKES S1 (mistakes-baseline.json) | fix the rules it fails | L-23 |
-| MATH.OPS.L04.03 | Estimate first | `/g3-math/est2.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Builders’ Yard R3,R4 | yes | yes (robot, 2026-12-21) | **FIX** | FAILS MISTAKES S1 (mistakes-baseline.json) | fix the rules it fails | L-23 |
+| MATH.PV.L04.01 | Round to the nearest 10 or 100 | `/g3-math/est1.html` | yes | meets | yes, none below 3 | yes: The Builders’ Yard | yes | yes (robot, 2026-12-21) | **VERIFY (look)** | rules af457adc3, play dca802540: kept, files unchanged | a person looks at 1366 and phone size | L-23 |
+| MATH.OPS.L04.03 | Estimate first | `/g3-math/est2.html` | yes | meets | yes, none below 3 | yes: The Builders’ Yard R3,R4 | yes | yes (robot, 2026-12-21) | **VERIFY (look)** | rules af457adc3, play dca802540: kept, files unchanged | a person looks at 1366 and phone size | L-23 |
 |  | Fractions on a number line | `/g3-math/frac3a.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Bakery | yes | yes (robot, 2026-12-21) | **FIX** | FAILS MISTAKES S1 (mistakes-baseline.json) | fix the rules it fails | L-23 |
 |  | Equal fractions | `/g3-math/frac3b.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Bakery | yes | yes (robot, 2026-12-21) | **FIX** | FAILS MISTAKES S1 (mistakes-baseline.json) | fix the rules it fails | L-23 |
 |  | Whole numbers as fractions | `/g3-math/frac3c.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Bakery | yes | yes (robot, 2026-12-21) | **FIX** | FAILS MISTAKES S1 (mistakes-baseline.json) | fix the rules it fails | L-23 |
@@ -295,8 +296,8 @@ Required: Math, Word Study and Spelling, Grammar, capitals and punctuation, Read
 | MATH.OPS.L04.06 | Times 7, 8 and 9 | `/g3-math/times3.html` | yes | meets | yes, none below 3 | yes: The Downhill Run | yes | yes (robot, 2026-12-21) | **VERIFY (checks)** | play at dca802540 is stale | a person looks at 1366 and phone size | L-23 |
 | MATH.OPS.L04.01 | Every fact to 10 × 10 | `/g3-math/times4.html` | yes | meets | yes, none below 3 | yes: The Downhill Run | yes | yes (robot, 2026-12-21) | **VERIFY (checks)** | play at dca802540 is stale | a person looks at 1366 and phone size | L-23 |
 | MATH.OPS.L04.08 | Times tens: small fact, then the tens | `/g3-math/times5.html` | yes | meets | yes, none below 3 | yes: The Sky Bridges | yes | yes (robot, 2026-12-21) | **VERIFY (checks)** | play at dca802540 is stale | a person looks at 1366 and phone size | L-23 |
-| MATH.OPS.L04.09 | Two-step stories | `/g3-math/word3.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Builders’ Yard | yes | yes (robot, 2026-12-21) | **FIX** | FAILS MISTAKES S1 (mistakes-baseline.json) | fix the rules it fails | L-23 |
-|  | Area: count the squares | `/g3-math/meas3a.html` | yes | meets | yes, none below 3 | named, not wired: The Sky Bridges, level AR | yes | yes (robot, 2026-12-21) | **CONNECT GAME** | named, not wired: The Sky Bridges, level AR | wire its game half (half.js) | L-23 |
+| MATH.OPS.L04.09 | Two-step stories | `/g3-math/word3.html` | yes | meets | yes, none below 3 | yes: The Builders’ Yard | yes | yes (robot, 2026-12-21) | **VERIFY (look)** | rules af457adc3, play dca802540: kept, files unchanged | a person looks at 1366 and phone size | L-23 |
+|  | Area: count the squares | `/g3-math/meas3a.html` | yes | meets | yes, none below 3 | yes: The Sky Bridges AA | yes | yes (robot, 2026-12-21) | **VERIFY (checks)** | play at dca802540 is stale | a person looks at 1366 and phone size | L-23 |
 | MATH.OPS.L04.11 | Square facts (3 x 3, 4 x 4 ...) | `/g3-math/sq1.html` | yes | meets | yes, none below 3 | yes: The Sky Bridges | yes | yes (robot, 2026-12-21) | **VERIFY (checks)** | play at dca802540 is stale | a person looks at 1366 and phone size | L-23 |
 | MATH.OPS.L04.12 | Divide by 1, 2, 5, 10 with fact families (her Book 7) | `/g3-math/div3.html` | yes | meets | yes, none below 3 | yes: The Sky Bridges | yes | yes (robot, 2026-12-21) | **VERIFY (checks)** | play at dca802540 is stale | a person looks at 1366 and phone size | L-23 |
 | MATH.OPS.L04.13 | Divide by 9 (her Book 7) | `/g3-math/div4.html` | yes | meets | yes, none below 3 | yes: The Sky Bridges | yes | yes (robot, 2026-12-21) | **VERIFY (checks)** | play at dca802540 is stale | a person looks at 1366 and phone size | L-23 |
@@ -323,7 +324,7 @@ Required: Math, Word Study and Spelling, Grammar, capitals and punctuation, Read
 | MATH.OPS.L05.12 | Times and division facts through 12 (x11 from her Book 7) | `/g4-math/fact12.html` | yes | meets | yes, none below 3 | yes: The Sky Bridges | yes | yes (robot, 2026-12-21) | **VERIFY (look)** | rules af457adc3, play dca802540: kept, files unchanged | a person looks at 1366 and phone size | L-45 |
 | MATH.OPS.L05.13 | Expressions, parentheses and letters (bar model with ?) | `/g4-math/expr5.html` | yes | meets | yes, none below 3 | yes: The Builders’ Yard | yes | yes (robot, 2026-12-21) | **VERIFY (checks)** | rules pass at af457adc3 is stale (expr5.js changed); play at dca802540 is stale | a person looks at 1366 and phone size | L-45 |
 | MATH.OPS.L05.04 | Times as many: compare with the bar model | `/g4-math/cmp5.html` | yes | meets | yes, none below 3 | yes: The Sky Bridges | yes | yes (robot, 2026-12-21) | **VERIFY (look)** | rules af457adc3, play dca802540: kept, files unchanged | a person looks at 1366 and phone size | L-45 |
-| MATH.OPS.L05.01 | Multiply 2-, 3- and 4-digit numbers by 1 digit | `/g4-math/mul5b.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Builders’ Yard | yes | yes (robot, 2026-12-21) | **FIX** | FAILS MISTAKES S1 (mistakes-baseline.json) | fix the rules it fails | L-45 |
+| MATH.OPS.L05.01 | Multiply 2-, 3- and 4-digit numbers by 1 digit | `/g4-math/mul5b.html` | yes | meets | yes, none below 3 | yes: The Builders’ Yard | yes | yes (robot, 2026-12-21) | **VERIFY (checks)** | play at dca802540 is stale | a person looks at 1366 and phone size | L-45 |
 | MATH.OPS.L05.08 | Multiply by multiples of 10 | `/g4-math/mul5a.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Builders’ Yard | yes | yes (robot, 2026-12-21) | **FIX** | FAILS MISTAKES S1 (mistakes-baseline.json) | fix the rules it fails | L-45 |
 | MATH.OPS.L05.09 | Multiply 2 digits by 2 digits | `/g4-math/mul5c.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Builders’ Yard | yes | yes (robot, 2026-12-21) | **FIX** | FAILS MISTAKES S1 (mistakes-baseline.json) | fix the rules it fails | L-45 |
 | MATH.OPS.L05.10 | Divide with a remainder; zeros in the quotient | `/g4-math/div5a.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Builders’ Yard | yes | yes (robot, 2026-12-21) | **FIX** | FAILS MISTAKES S1 (mistakes-baseline.json) | fix the rules it fails | L-45 |
@@ -342,7 +343,7 @@ Required: Math, Word Study and Spelling, Grammar, capitals and punctuation, Read
 | MATH.MEAS.L05.02 | Area and perimeter | `/g4-math/area5.html` | yes | meets | yes, none below 3 | yes: The Sky Bridges AR | yes | yes (robot, 2026-12-21) | **VERIFY (checks)** | rules pass at af457adc3 is stale (area5.html, area5.js changed); play at dca802540 is stale | a person looks at 1366 and phone size | L-45 |
 | MATH.STAT.L05.01 | Median, mode, line plots and graphs | `/g4-math/plot5.html` | yes | meets | yes, none below 3 | yes: The Sky Bridges | yes | yes (robot, 2026-12-21) | **VERIFY (checks)** | play at dca802540 is stale | a person looks at 1366 and phone size | L-45 |
 |  | Negative numbers on a thermometer | `/g4-math/neg5.html` | yes | meets | yes, none below 3 | yes: The Sky Bridges NG | yes | yes (robot, 2026-12-21) | **VERIFY (checks)** | play at dca802540 is stale | a person looks at 1366 and phone size | L-45 |
-| MATH.GEO.L05.03 | The coordinate grid | `/g4-math/grid5.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Valley Flight G1,G2,G3 | yes | FAILS: did not reach Done at one size | **FIX** | FAILS MISTAKES S1 (mistakes-baseline.json) | fix the rules it fails | L-45 |
+| MATH.GEO.L05.03 | The coordinate grid | `/g4-math/grid5.html` | yes | meets | yes, none below 3 | yes: The Valley Flight G1,G2,G3 | yes | FAILS: did not reach Done at one size | **FIX** | play: did not reach Done at both sizes | fix the play test | L-45 |
 
 ## Math, Grade 5
 
