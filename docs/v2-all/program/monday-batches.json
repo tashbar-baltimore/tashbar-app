@@ -954,22 +954,6 @@
   "due": "2026-12-27"
  },
  {
-  "id": "RD6-VERIFY-WS1-CONNEC",
-  "sn": "Reading comprehension",
-  "g": "6",
-  "m": "VERIFY (checks)",
-  "n": 4,
-  "ids": [
-   "reading/t0013",
-   "reading/t0034",
-   "reading/t0041",
-   "reading/t0048"
-  ],
-  "owner": "WS1-CONNEC",
-  "rev": "WS4",
-  "due": "2026-12-26"
- },
- {
   "id": "RD6-VERIFY-RD-CORE",
   "sn": "Reading comprehension",
   "g": "6",
@@ -1009,23 +993,6 @@
   "due": "2026-12-27"
  },
  {
-  "id": "RD8-VERIFY-WS1-CONNEC",
-  "sn": "Reading comprehension",
-  "g": "8",
-  "m": "VERIFY (checks)",
-  "n": 5,
-  "ids": [
-   "reading/t0015",
-   "reading/t0022",
-   "reading/t0029",
-   "reading/t0036",
-   "reading/t0050"
-  ],
-  "owner": "WS1-CONNEC",
-  "rev": "WS4",
-  "due": "2026-12-26"
- },
- {
   "id": "RD8-VERIFY-RD-BUILD-78",
   "sn": "Reading comprehension",
   "g": "8",
@@ -1037,6 +1004,19 @@
   "owner": "RD-BUILD-78",
   "rev": "REV-RD78 (session_016N866w1UakZ7PjeXrUbgpR, took the Z-READ review 2026-12-22 05:15 UTC; Z-READ quiet since 02:50)",
   "due": "2026-12-26"
+ },
+ {
+  "id": "RD8-VERIFY-WS1-CONNEC",
+  "sn": "Reading comprehension",
+  "g": "8",
+  "m": "VERIFY (look)",
+  "n": 1,
+  "ids": [
+   "reading/t0050"
+  ],
+  "owner": "WS1-CONNEC",
+  "rev": "WS4",
+  "due": "2026-12-27"
  },
  {
   "id": "RD8-VERIFY-RD78-FIX",
