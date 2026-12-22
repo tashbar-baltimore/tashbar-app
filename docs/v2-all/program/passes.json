@@ -10992,6 +10992,22 @@
 "stale": []
 },
 "rules": {
+"at": "d2cd844ae",
+"ok": false,
+"stale": []
+}
+},
+"reading/r8-2": {
+"files": [
+"v2/app/reading/r8-2.html",
+"v2/app/reading/r8-2.js"
+],
+"play": {
+"at": "773c15db3f1f31b78ae9474414c7d9c560ea63b8",
+"both": true,
+"stale": []
+},
+"rules": {
 "at": "",
 "ok": false,
 "stale": []
