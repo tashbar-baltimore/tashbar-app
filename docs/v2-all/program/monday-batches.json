@@ -966,9 +966,8 @@
   "sn": "Grammar, capitals and punctuation",
   "g": "5",
   "m": "BUILD",
-  "n": 38,
+  "n": 37,
   "ids": [
-   "GRAM.L05.13",
    "GRAM.L05.14",
    "GRAM.L05.15",
    "GRAM.L05.16",
@@ -1006,6 +1005,19 @@
    "GRAM.L05.53",
    "GRAM.L05.54",
    "GRAM.L05.55"
+  ],
+  "owner": "GR-BUILD session_019CjfB3zsWm4uSjFBSCM6Mq (build GRAM.L05.13-55, then fix g5-1..30)",
+  "rev": "GR-FIX (fresh reviewer agent)",
+  "due": "2026-12-25"
+ },
+ {
+  "id": "GR5-CONNEC",
+  "sn": "Grammar, capitals and punctuation",
+  "g": "5",
+  "m": "CONNECT GAME",
+  "n": 1,
+  "ids": [
+   "grammar/g5-16"
   ],
   "owner": "GR-BUILD session_019CjfB3zsWm4uSjFBSCM6Mq (build GRAM.L05.13-55, then fix g5-1..30)",
   "rev": "GR-FIX (fresh reviewer agent)",
@@ -1119,29 +1131,17 @@
   "due": "2026-12-25"
  },
  {
-  "id": "RD1-BUILD-RD-BUILD",
-  "sn": "Reading comprehension",
-  "g": "1",
-  "m": "BUILD",
-  "n": 2,
-  "ids": [
-   "RDG.L01.04",
-   "RDG.L01.05"
-  ],
-  "owner": "RD-BUILD",
-  "rev": "RD-FIX",
-  "due": "2026-12-25"
- },
- {
   "id": "RD1-VERIFY-RD-FIX",
   "sn": "Reading comprehension",
   "g": "1",
   "m": "VERIFY (checks)",
-  "n": 3,
+  "n": 5,
   "ids": [
    "reading/r1-1",
    "reading/r1-2",
-   "reading/r1-3"
+   "reading/r1-3",
+   "reading/r1-4",
+   "reading/r1-5"
   ],
   "owner": "RD-FIX",
   "rev": "RD-BUILD",
@@ -1203,33 +1203,21 @@
   "due": "2026-12-25"
  },
  {
-  "id": "RD3-BUILD-RD-BUILD",
-  "sn": "Reading comprehension",
-  "g": "3",
-  "m": "BUILD",
-  "n": 4,
-  "ids": [
-   "RDG.L03.06",
-   "RDG.L03.07",
-   "RDG.L03.08",
-   "RDG.L03.09"
-  ],
-  "owner": "RD-BUILD",
-  "rev": "RD-FIX",
-  "due": "2026-12-25"
- },
- {
   "id": "RD3-FIX-RD-FIX",
   "sn": "Reading comprehension",
   "g": "3",
   "m": "FIX",
-  "n": 5,
+  "n": 9,
   "ids": [
    "reading/r3-1",
    "reading/r3-2",
    "reading/r3-3",
    "reading/r3-4",
-   "reading/r3-5"
+   "reading/r3-5",
+   "reading/r3-6",
+   "reading/r3-7",
+   "reading/r3-8",
+   "reading/r3-9"
   ],
   "owner": "RD-FIX",
   "rev": "RD-BUILD",

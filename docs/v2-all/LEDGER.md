@@ -31,11 +31,11 @@ Seats are from STATUS.md (sections F, H). Grammar, Writing, Science, History and
 | Grammar, capitals and punctuation | 2 | 33 | 33 | 0 | 33 | 33 | 33 | 33 | no seat yet |
 | Grammar, capitals and punctuation | 3 | 72 | 72 | 0 | 59 | 72 | 72 | 72 | no seat yet |
 | Grammar, capitals and punctuation | 4 | 40 | 40 | 0 | 40 | 40 | 40 | 40 | no seat yet |
-| Grammar, capitals and punctuation | 5 | 68 | 30 | 0 | 26 | 30 | 30 | 30 | no seat yet |
+| Grammar, capitals and punctuation | 5 | 68 | 31 | 0 | 26 | 30 | 30 | 30 | no seat yet |
 | Grammar, capitals and punctuation | 6 | 40 | 40 | 0 | 35 | 40 | 40 | 40 | no seat yet |
-| Reading comprehension | 1 | 6 | 4 | 0 | 0 | 3 | 0 | 3 | A8/J3 (Review Rooms) |
+| Reading comprehension | 1 | 6 | 6 | 0 | 0 | 5 | 0 | 3 | A8/J3 (Review Rooms) |
 | Reading comprehension | 2 | 12 | 7 | 0 | 0 | 0 | 0 | 0 | A8/J3 (Review Rooms) |
-| Reading comprehension | 3 | 16 | 12 | 0 | 5 | 5 | 5 | 5 | A8/J3 (Review Rooms) |
+| Reading comprehension | 3 | 16 | 16 | 0 | 9 | 5 | 9 | 9 | A8/J3 (Review Rooms) |
 | Reading comprehension | 4 | 17 | 17 | 0 | 8 | 8 | 8 | 8 | A8/J3 (Review Rooms) |
 | Reading comprehension | 5 | 14 | 7 | 0 | 0 | 0 | 0 | 0 | A8/J3 (Review Rooms) |
 | Reading comprehension | 6 | 13 | 13 | 0 | 5 | 6 | 6 | 6 | A8/J3 (Review Rooms) |
@@ -46,7 +46,7 @@ Seats are from STATUS.md (sections F, H). Grammar, Writing, Science, History and
 | Science (Niflaos HaBorei) | 1-8 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | no seat yet |
 | History and geography | 2-8 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | no seat yet |
 | Financial literacy | 6-8 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | no seat yet |
-| **All** | | **781** | **713** | **257** | **536** | **627** | **563** | **598** | |
+| **All** | | **781** | **720** | **257** | **540** | **629** | **567** | **602** | |
 
 ## MONDAY: what is left in every required unit (finish 2026-12-28)
 
@@ -77,17 +77,17 @@ Required: Math, Word Study and Spelling, Grammar, capitals and punctuation, Read
 | Grammar, capitals and punctuation | 2 | 33 | 0 | 0 | 33 | 0 | 0 |
 | Grammar, capitals and punctuation | 3 | 72 | 0 | 0 | 72 | 0 | 0 |
 | Grammar, capitals and punctuation | 4 | 40 | 0 | 0 | 40 | 0 | 0 |
-| Grammar, capitals and punctuation | 5 | 68 | 38 | 0 | 30 | 0 | 0 |
+| Grammar, capitals and punctuation | 5 | 68 | 37 | 1 | 30 | 0 | 0 |
 | Grammar, capitals and punctuation | 6 | 40 | 0 | 0 | 40 | 0 | 0 |
-| Reading comprehension | 1 | 6 | 3 | 0 | 0 | 3 | 0 |
+| Reading comprehension | 1 | 6 | 1 | 0 | 0 | 5 | 0 |
 | Reading comprehension | 2 | 12 | 12 | 0 | 0 | 0 | 0 |
-| Reading comprehension | 3 | 16 | 11 | 0 | 5 | 0 | 0 |
+| Reading comprehension | 3 | 16 | 7 | 0 | 9 | 0 | 0 |
 | Reading comprehension | 4 | 17 | 9 | 0 | 8 | 0 | 0 |
 | Reading comprehension | 5 | 14 | 14 | 0 | 0 | 0 | 0 |
 | Reading comprehension | 6 | 13 | 7 | 0 | 6 | 0 | 0 |
 | Reading comprehension | 7 | 12 | 11 | 0 | 1 | 0 | 0 |
 | Reading comprehension | 8 | 12 | 12 | 0 | 0 | 0 | 0 |
-| **All required** | | **776** | **117** | **29** | **303** | **326** | **1** |
+| **All required** | | **776** | **110** | **30** | **307** | **328** | **1** |
 
 **Not required for Monday:** Writing 4 (1), Writing 6 (1), Science (Niflaos HaBorei) 1-8 (1), History and geography 2-8 (1), Financial literacy 6-8 (1). Not in the Monday core (the Royal Road order, HoS 2026-12-20 decision 4: math, word study and spelling, grammar, reading comprehension). Listed, never dropped. HOS QUESTION: are Writing, Science, History and Financial literacy out of the Monday core?
 
@@ -128,17 +128,16 @@ Required: Math, Word Study and Spelling, Grammar, capitals and punctuation, Read
 | GR2-FIX | Grammar, capitals and punctuation | 2 | FIX | 33 | GR-FIX session_019CjfB6LkQVzEZfxBe8PKG8 | GR-BUILD (fresh reviewer agent) | 2026-12-25 | `grammar/g2-1` `grammar/g2-2` `grammar/g2-3` `grammar/g2-4` `grammar/g2-5` `grammar/g2-6` `grammar/g2-7` `grammar/g2-8` `grammar/g2-9` `grammar/g2-10` `grammar/g2-11` `grammar/g2-12` `grammar/g2-13` `grammar/g2-14` `grammar/g2-15` `grammar/g2-16` `grammar/g2-17` `grammar/g2-18` `grammar/g2-19` `grammar/g2-20` `grammar/g2-21` `grammar/g2-22` `grammar/g2-23` `grammar/g2-24` `grammar/g2-25` `grammar/g2-26` `grammar/g2-27` `grammar/g2-28` `grammar/g2-29` `grammar/g2-30` `grammar/g2-31` `grammar/g2-32` `grammar/g2-33` |
 | GR3-FIX | Grammar, capitals and punctuation | 3 | FIX | 72 | GR-FIX session_019CjfB6LkQVzEZfxBe8PKG8 | GR-BUILD (fresh reviewer agent) | 2026-12-25 | `grammar/g3-1` `grammar/g3-2` `grammar/g3-3` `grammar/g3-4` `grammar/g3-5` `grammar/g3-6` `grammar/g3-7` `grammar/g3-8` `grammar/g3-9` `grammar/g3-10` `grammar/g3-11` `grammar/g3-12` `grammar/g3-13` `grammar/g3-14` `grammar/g3-15` `grammar/g3-16` `grammar/g3-17` `grammar/g3-18` `grammar/g3-19` `grammar/g3-20` `grammar/g3-21` `grammar/g3-22` `grammar/g3-23` `grammar/g3-24` `grammar/g3-25` `grammar/g3-26` `grammar/g3-27` `grammar/g3-28` `grammar/g3-29` `grammar/g3-30` `grammar/g3-31` `grammar/g3-32` `grammar/g3-33` `grammar/g3-34` `grammar/g3-35` `grammar/g3-36` `grammar/g3-37` `grammar/g3-38` `grammar/g3-39` `grammar/g3-40` `grammar/g3-41` `grammar/g3-42` `grammar/g3-43` `grammar/g3-44` `grammar/g3-45` `grammar/g3-46` `grammar/g3-47` `grammar/g3-48` `grammar/g3-49` `grammar/g3-50` `grammar/g3-51` `grammar/g3-52` `grammar/g3-53` `grammar/g3-54` `grammar/g3-55` `grammar/g3-56` `grammar/g3-57` `grammar/g3-58` `grammar/g3-59` `grammar/g3-60` `grammar/g3-61` `grammar/g3-62` `grammar/g3-63` `grammar/g3-64` `grammar/g3-65` `grammar/g3-66` `grammar/g3-67` `grammar/g3-68` `grammar/g3-69` `grammar/g3-70` `grammar/g3-71` `grammar/g3-72` |
 | GR4-FIX | Grammar, capitals and punctuation | 4 | FIX | 40 | GR-FIX session_019CjfB6LkQVzEZfxBe8PKG8 | GR-BUILD (fresh reviewer agent) | 2026-12-25 | `grammar/g4-1` `grammar/g4-2` `grammar/g4-3` `grammar/g4-4` `grammar/g4-5` `grammar/g4-6` `grammar/g4-7` `grammar/g4-8` `grammar/g4-9` `grammar/g4-10` `grammar/g4-11` `grammar/g4-12` `grammar/g4-13` `grammar/g4-14` `grammar/g4-15` `grammar/g4-16` `grammar/g4-17` `grammar/g4-18` `grammar/g4-19` `grammar/g4-20` `grammar/g4-21` `grammar/g4-22` `grammar/g4-23` `grammar/g4-24` `grammar/g4-25` `grammar/g4-26` `grammar/g4-27` `grammar/g4-28` `grammar/g4-29` `grammar/g4-30` `grammar/g4-31` `grammar/g4-32` `grammar/g4-33` `grammar/g4-34` `grammar/g4-36` `grammar/g4-37` `grammar/g4-38` `grammar/g4-39` `grammar/g4-40` `grammar/g4-35` |
-| GR5-BUILD | Grammar, capitals and punctuation | 5 | BUILD | 38 | GR-BUILD session_019CjfB3zsWm4uSjFBSCM6Mq (build GRAM.L05.13-55, then fix g5-1..30) | GR-FIX (fresh reviewer agent) | 2026-12-25 | `GRAM.L05.13` `GRAM.L05.14` `GRAM.L05.15` `GRAM.L05.16` `GRAM.L05.17` `GRAM.L05.18` `GRAM.L05.19` `MECH.L05.04` `GRAM.L05.20` `GRAM.L05.21` `GRAM.L05.22` `GRAM.L05.23` `GRAM.L05.24` `GRAM.L05.25` `GRAM.L05.26` `MECH.L05.05` `GRAM.L05.27` `GRAM.L05.28` `GRAM.L05.29` `GRAM.L05.41` `MECH.L05.10` `GRAM.L05.42` `GRAM.L05.43` `MECH.L05.11` `GRAM.L05.44` `GRAM.L05.45` `GRAM.L05.46` `GRAM.L05.47` `GRAM.L05.48` `MECH.L05.12` `GRAM.L05.49` `GRAM.L05.50` `GRAM.L05.51` `GRAM.L05.52` `MECH.L05.13` `GRAM.L05.53` `GRAM.L05.54` `GRAM.L05.55` |
+| GR5-BUILD | Grammar, capitals and punctuation | 5 | BUILD | 37 | GR-BUILD session_019CjfB3zsWm4uSjFBSCM6Mq (build GRAM.L05.13-55, then fix g5-1..30) | GR-FIX (fresh reviewer agent) | 2026-12-25 | `GRAM.L05.14` `GRAM.L05.15` `GRAM.L05.16` `GRAM.L05.17` `GRAM.L05.18` `GRAM.L05.19` `MECH.L05.04` `GRAM.L05.20` `GRAM.L05.21` `GRAM.L05.22` `GRAM.L05.23` `GRAM.L05.24` `GRAM.L05.25` `GRAM.L05.26` `MECH.L05.05` `GRAM.L05.27` `GRAM.L05.28` `GRAM.L05.29` `GRAM.L05.41` `MECH.L05.10` `GRAM.L05.42` `GRAM.L05.43` `MECH.L05.11` `GRAM.L05.44` `GRAM.L05.45` `GRAM.L05.46` `GRAM.L05.47` `GRAM.L05.48` `MECH.L05.12` `GRAM.L05.49` `GRAM.L05.50` `GRAM.L05.51` `GRAM.L05.52` `MECH.L05.13` `GRAM.L05.53` `GRAM.L05.54` `GRAM.L05.55` |
+| GR5-CONNEC | Grammar, capitals and punctuation | 5 | CONNECT GAME | 1 | GR-BUILD session_019CjfB3zsWm4uSjFBSCM6Mq (build GRAM.L05.13-55, then fix g5-1..30) | GR-FIX (fresh reviewer agent) | 2026-12-25 | `grammar/g5-16` |
 | GR5-FIX | Grammar, capitals and punctuation | 5 | FIX | 30 | GR-BUILD session_019CjfB3zsWm4uSjFBSCM6Mq (build GRAM.L05.13-55, then fix g5-1..30) | GR-FIX (fresh reviewer agent) | 2026-12-25 | `grammar/g5-1` `grammar/g5-2` `grammar/g5-3` `grammar/g5-4` `grammar/g5-5` `grammar/g5-6` `grammar/g5-7` `grammar/g5-8` `grammar/g5-9` `grammar/g5-10` `grammar/g5-11` `grammar/g5-12` `grammar/g5-13` `grammar/g5-14` `grammar/g5-15` `grammar/g5-35` `grammar/g5-36` `grammar/g5-37` `grammar/g5-38` `grammar/g5-39` `grammar/g5-40` `grammar/g5-41` `grammar/g5-42` `grammar/g5-43` `grammar/g5-44` `grammar/g5-45` `grammar/g5-46` `grammar/g5-47` `grammar/g5-48` `grammar/g5-49` |
 | GR6-FIX | Grammar, capitals and punctuation | 6 | FIX | 40 | GR-FIX session_019CjfB6LkQVzEZfxBe8PKG8 | GR-BUILD (fresh reviewer agent) | 2026-12-25 | `grammar/g6-1` `grammar/g6-2` `grammar/g6-3` `grammar/g6-4` `grammar/g6-5` `grammar/g6-6` `grammar/g6-7` `grammar/g6-8` `grammar/g6-9` `grammar/g6-10` `grammar/g6-11` `grammar/g6-12` `grammar/g6-13` `grammar/g6-14` `grammar/g6-15` `grammar/g6-16` `grammar/g6-17` `grammar/g6-18` `grammar/g6-19` `grammar/g6-20` `grammar/g6-21` `grammar/g6-22` `grammar/g6-23` `grammar/g6-24` `grammar/g6-25` `grammar/g6-26` `grammar/g6-27` `grammar/g6-28` `grammar/g6-29` `grammar/g6-30` `grammar/g6-31` `grammar/g6-32` `grammar/g6-33` `grammar/g6-34` `grammar/g6-35` `grammar/g6-36` `grammar/g6-37` `grammar/g6-38` `grammar/g6-39` `grammar/g6-40` |
 | RD1-BUILD-RD-FIX | Reading comprehension | 1 | BUILD | 1 | RD-FIX (session_019CjfB43Q4WgRzbr44nvxFv) | RD-BUILD | 2026-12-25 | `T-0002` |
-| RD1-BUILD-RD-BUILD | Reading comprehension | 1 | BUILD | 2 | RD-BUILD (session_019CjfB7TnqrweK5ngBHPyJm) | RD-FIX | 2026-12-25 | `RDG.L01.04` `RDG.L01.05` |
-| RD1-VERIFY-RD-FIX | Reading comprehension | 1 | VERIFY (checks) | 3 | RD-FIX (session_019CjfB43Q4WgRzbr44nvxFv) | RD-BUILD | 2026-12-26 | `reading/r1-1` `reading/r1-2` `reading/r1-3` |
+| RD1-VERIFY-RD-FIX | Reading comprehension | 1 | VERIFY (checks) | 5 | RD-FIX (session_019CjfB43Q4WgRzbr44nvxFv) | RD-BUILD | 2026-12-26 | `reading/r1-1` `reading/r1-2` `reading/r1-3` `reading/r1-4` `reading/r1-5` |
 | RD2-BUILD-RD-FIX | Reading comprehension | 2 | BUILD | 7 | RD-FIX (session_019CjfB43Q4WgRzbr44nvxFv) | RD-BUILD | 2026-12-25 | `T-0001` `T-0009` `T-0016` `T-0023` `T-0030` `T-0037` `T-0044` |
 | RD2-BUILD-RD-BUILD | Reading comprehension | 2 | BUILD | 5 | RD-BUILD (session_019CjfB7TnqrweK5ngBHPyJm) | RD-FIX | 2026-12-25 | `RDG.L02.01` `RDG.L02.02` `RDG.L02.03` `RDG.L02.04` `RDG.L02.05` |
 | RD3-BUILD-RD-FIX | Reading comprehension | 3 | BUILD | 7 | RD-FIX (session_019CjfB43Q4WgRzbr44nvxFv) | RD-BUILD | 2026-12-25 | `T-0003` `T-0010` `T-0017` `T-0024` `T-0031` `T-0038` `T-0045` |
-| RD3-BUILD-RD-BUILD | Reading comprehension | 3 | BUILD | 4 | RD-BUILD (session_019CjfB7TnqrweK5ngBHPyJm) | RD-FIX | 2026-12-25 | `RDG.L03.06` `RDG.L03.07` `RDG.L03.08` `RDG.L03.09` |
-| RD3-FIX-RD-FIX | Reading comprehension | 3 | FIX | 5 | RD-FIX (session_019CjfB43Q4WgRzbr44nvxFv) | RD-BUILD | 2026-12-25 | `reading/r3-1` `reading/r3-2` `reading/r3-3` `reading/r3-4` `reading/r3-5` |
+| RD3-FIX-RD-FIX | Reading comprehension | 3 | FIX | 9 | RD-FIX (session_019CjfB43Q4WgRzbr44nvxFv) | RD-BUILD | 2026-12-25 | `reading/r3-1` `reading/r3-2` `reading/r3-3` `reading/r3-4` `reading/r3-5` `reading/r3-6` `reading/r3-7` `reading/r3-8` `reading/r3-9` |
 | RD4-BUILD-RD-FIX | Reading comprehension | 4 | BUILD | 9 | RD-FIX (session_019CjfB43Q4WgRzbr44nvxFv) | RD-BUILD | 2026-12-25 | `T-0006` `T-0011` `T-0018` `T-0025` `T-0032` `T-0039` `T-0046` `T-0051` `T-0052` |
 | RD4-FIX-RD-FIX | Reading comprehension | 4 | FIX | 8 | RD-FIX (session_019CjfB43Q4WgRzbr44nvxFv) | RD-BUILD | 2026-12-25 | `reading/r4-1` `reading/r4-2` `reading/r4-3` `reading/r4-4` `reading/r4-5` `reading/r4-6` `reading/r4-7` `reading/r4-8` |
 | RD5-BUILD-RD-FIX | Reading comprehension | 5 | BUILD | 7 | RD-FIX (session_019CjfB43Q4WgRzbr44nvxFv) | RD-BUILD | 2026-12-25 | `T-0004` `T-0012` `T-0019` `T-0026` `T-0033` `T-0040` `T-0047` |
@@ -155,10 +154,10 @@ Required: Math, Word Study and Spelling, Grammar, capitals and punctuation, Read
 
 | Next step | Rungs |
 |---|---|
-| fix the rules it fails | 306 |
+| fix the rules it fails | 310 |
 | a person looks at 1366 and phone size | 256 |
-| run the rules check (audit.py) | 98 |
-| write and build the lesson | 68 |
+| run the rules check (audit.py) | 101 |
+| write and build the lesson | 61 |
 | move onto the shared stage (a reading/ page), then the rules check | 52 |
 | wire its game half (half.js) | 1 |
 
@@ -852,7 +851,7 @@ Required: Math, Word Study and Spelling, Grammar, capitals and punctuation, Read
 | GRAM.L05.11 | Concrete and abstract nouns | `/grammar/g5-13.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | **FIX** | FAILS MISTAKES S1 (mistakes-baseline.json) | fix the rules it fails | no seat yet |
 | MECH.L05.03 | Capitalizing proper nouns | `/grammar/g5-14.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Case Files | yes | yes (robot, 2026-12-21) | **FIX** | FAILS MISTAKES S1 (mistakes-baseline.json) | fix the rules it fails | no seat yet |
 | GRAM.L05.12 | Singular and plural nouns | `/grammar/g5-15.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | **FIX** | FAILS MISTAKES S1 (mistakes-baseline.json) | fix the rules it fails | no seat yet |
-| GRAM.L05.13 | More plurals and collective nouns |  | no | — | — | named, not wired: The Switch Yard (level to come) | — | — | **BUILD** | not written | write and build the lesson | no seat yet |
+| GRAM.L05.13 | More plurals and collective nouns | `/grammar/g5-16.html` | yes | — | — | named, not wired: The Switch Yard (level to come) | — | — | **CONNECT GAME** | named, not wired: The Switch Yard (level to come) | run the rules check (audit.py) | no seat yet |
 | GRAM.L05.14 | Irregular plural nouns |  | no | — | — | named, not wired: The Switch Yard, line P2 Irregular Plurals (from 1.0) | — | — | **BUILD** | not written | write and build the lesson | no seat yet |
 | GRAM.L05.15 | Appositives |  | no | — | — | named, not wired: The Switch Yard (level to come) | — | — | **BUILD** | not written | write and build the lesson | no seat yet |
 | GRAM.L05.16 | Possessive nouns |  | no | — | — | named, not wired: The Switch Yard (level to come) | — | — | **BUILD** | not written | write and build the lesson | no seat yet |
@@ -958,8 +957,8 @@ Required: Math, Word Study and Spelling, Grammar, capitals and punctuation, Read
 | RDG.L01.01 | Read a short decodable story: who and what | `/reading/r1-1.html` | yes | — | — | yes: The Word Tower | — | yes (robot, 2026-12-21) | **VERIFY (checks)** | rules never run | run the rules check (audit.py) | A8/J3 (Review Rooms) |
 | RDG.L01.02 | Where and when: find it in the story | `/reading/r1-2.html` | yes | — | — | yes: The Word Tower | — | yes (robot, 2026-12-21) | **VERIFY (checks)** | rules never run | run the rules check (audit.py) | A8/J3 (Review Rooms) |
 | RDG.L01.03 | Words from the word bank in a story | `/reading/r1-3.html` | yes | — | — | yes: The Word Tower | — | yes (robot, 2026-12-21) | **VERIFY (checks)** | rules never run | run the rules check (audit.py) | A8/J3 (Review Rooms) |
-| RDG.L01.04 | Retell: first, next, last |  | no | — | — | named, not wired: The Word Tower (key words) | — | — | **BUILD** | not written | write and build the lesson | A8/J3 (Review Rooms) |
-| RDG.L01.05 | The middah in the story (chesed, bikur cholim) |  | no | — | — | named, not wired: The Word Tower (key words) | — | — | **BUILD** | not written | write and build the lesson | A8/J3 (Review Rooms) |
+| RDG.L01.04 | Retell: first, next, last | `/reading/r1-4.html` | yes | — | — | yes: The Word Tower | — | — | **VERIFY (checks)** | rules never run; never played | run the rules check (audit.py) | A8/J3 (Review Rooms) |
+| RDG.L01.05 | The middah in the story (chesed, bikur cholim) | `/reading/r1-5.html` | yes | — | — | yes: The Word Tower | — | — | **VERIFY (checks)** | rules never run; never played | run the rules check (audit.py) | A8/J3 (Review Rooms) |
 |  | Add the E: make words with the quiet e | `T-0002` | yes (Review Room T-0002) | — | — | none | — | — | **BUILD** | Review Room only: build it on the shared stage (a reading/ page) | move onto the shared stage (a reading/ page), then the rules check | A8/J3 (Review Rooms) |
 
 ## Reading comprehension, Grade 2
@@ -988,10 +987,10 @@ Required: Math, Word Study and Spelling, Grammar, capitals and punctuation, Read
 | RDG.L03.03 | Infer: what the clues tell you | `/reading/r3-3.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Word Tower | yes | yes (robot, 2026-12-21) | **FIX** | FAILS MISTAKES S1 (mistakes-baseline.json) | fix the rules it fails | A8/J3 (Review Rooms) |
 | RDG.L03.04 | What do you think, and why? A reason from the story | `/reading/r3-4.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Word Tower | yes | yes (robot, 2026-12-21) | **FIX** | FAILS MISTAKES S1 (mistakes-baseline.json) | fix the rules it fails | A8/J3 (Review Rooms) |
 | RDG.L03.05 | The message of the story | `/reading/r3-5.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Word Tower | yes | yes (robot, 2026-12-21) | **FIX** | FAILS MISTAKES S1 (mistakes-baseline.json) | fix the rules it fails | A8/J3 (Review Rooms) |
-| RDG.L03.06 | A word's meaning from the words around it |  | no | — | — | named, not wired: The Word Tower (key words) | — | — | **BUILD** | not written | write and build the lesson | A8/J3 (Review Rooms) |
-| RDG.L03.07 | First, next, finally: the order of events |  | no | — | — | named, not wired: The Word Tower (key words) | — | — | **BUILD** | not written | write and build the lesson | A8/J3 (Review Rooms) |
-| RDG.L03.08 | A mashal: who is the lion like? (mashal and nimshal) |  | no | — | — | named, not wired: The Word Tower (key words) | — | — | **BUILD** | not written | write and build the lesson | A8/J3 (Review Rooms) |
-| RDG.L03.09 | Find the clue: a frum mystery |  | no | — | — | named, not wired: The Word Tower (key words) | — | — | **BUILD** | not written | write and build the lesson | A8/J3 (Review Rooms) |
+| RDG.L03.06 | A word's meaning from the words around it | `/reading/r3-6.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | named, not wired: The Word Tower (key words) | yes | yes (robot, 2026-12-21) | **FIX** | FAILS MISTAKES S1 (mistakes-baseline.json) | fix the rules it fails | A8/J3 (Review Rooms) |
+| RDG.L03.07 | First, next, finally: the order of events | `/reading/r3-7.html` | yes | FAILS MISTAKES M7c, S1 (mistakes-baseline.json) | yes, none below 3 | named, not wired: The Word Tower (key words) | yes | yes (robot, 2026-12-21) | **FIX** | FAILS MISTAKES M7c, S1 (mistakes-baseline.json) | fix the rules it fails | A8/J3 (Review Rooms) |
+| RDG.L03.08 | A mashal: who is the lion like? (mashal and nimshal) | `/reading/r3-8.html` | yes | FAILS MISTAKES M7c, S1 (mistakes-baseline.json) | yes, none below 3 | named, not wired: The Word Tower (key words) | yes | yes (robot, 2026-12-21) | **FIX** | FAILS MISTAKES M7c, S1 (mistakes-baseline.json) | fix the rules it fails | A8/J3 (Review Rooms) |
+| RDG.L03.09 | Find the clue: a frum mystery | `/reading/r3-9.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | named, not wired: The Word Tower (key words) | yes | yes (robot, 2026-12-21) | **FIX** | FAILS MISTAKES S1 (mistakes-baseline.json) | fix the rules it fails | A8/J3 (Review Rooms) |
 |  | The Case of the Tower Clock: prove it from the book | `T-0003` | yes (Review Room T-0003) | — | — | none | — | — | **BUILD** | Review Room only: build it on the shared stage (a reading/ page) | move onto the shared stage (a reading/ page), then the rules check | A8/J3 (Review Rooms) |
 |  | Moral of the Story: the hard choice and what it teaches | `T-0010` | yes (Review Room T-0010) | — | — | none | — | — | **BUILD** | Review Room only: build it on the shared stage (a reading/ page) | move onto the shared stage (a reading/ page), then the rules check | A8/J3 (Review Rooms) |
 |  | Why They Act: traits, reasons and what happens next | `T-0017` | yes (Review Room T-0017) | — | — | none | — | — | **BUILD** | Review Room only: build it on the shared stage (a reading/ page) | move onto the shared stage (a reading/ page), then the rules check | A8/J3 (Review Rooms) |
