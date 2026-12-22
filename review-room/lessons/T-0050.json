@@ -189,35 +189,37 @@
    "type": "page",
    "pic": "w48-g8u1-opener",
    "alt": "Two boys check a page proof with red pens beside stacks of a finished school newspaper.",
-   "text": "We learned that a story is not true because it is exciting. It is true because you checked it. We learned that a quote belongs to the person who said it, not to the reporter who wishes he had said it. We learned to listen to the other side, even when the other side was Eli, at a very late hour, arguing about a comma.",
+   "text": "We learned that a story is not true because it is exciting. It is true because you checked it. We learned that a quote belongs to the person who said it, not to the reporter who wishes he had said it. We learned to listen to the other side, even when the other side was Eli, at a very late hour, arguing about a comma. We called those our short meetings.",
    "ask": {
-    "q": "They listened to the other side, even when it was Eli at a late hour, arguing about a comma. Why add that?",
+    "q": "Akiva calls those late nights about one comma “our short meetings.” What does he really mean?",
     "choices": [
-     "To tease Eli kindly, since they heard out the smallest point.",
-     "To get Eli in trouble at graduation, in front of all of the parents.",
-     "To show the paper cared most about commas and spelling."
+     "They were long. He says the opposite, with a smile.",
+     "They were short, so the boys got home early.",
+     "He wants shorter meetings for next year’s editors."
     ],
-    "answer": "To tease Eli kindly, since they heard out the smallest point.",
+    "answer": "They were long. He says the opposite, with a smile.",
     "proof": [
-     "even when the other side was Eli, at a very late hour, arguing about a comma."
+     "even when the other side was Eli, at a very late hour, arguing about a comma.",
+     "We called those our short meetings."
     ],
-    "pickHint": "Is a comma a big thing? Is he cross, or smiling? Read what they learned to do.",
-    "hint": "Tap the part that names the person and the silly thing he argued about.",
+    "pickHint": "Is a meeting that runs to a very late hour short? Read when it happened, then what they called it.",
+    "hint": "Tap when those nights happened. Then tap what Akiva called them.",
     "twin": {
-     "text": "At the siyum, Rabbi Weiss thanked every boy. “And thank you, Chaim,” he said, “for asking the same question forty times. We all learned it better because of you.” Chaim laughed louder than anyone.",
-     "q": "Why does Rabbi Weiss mention the same question forty times?",
+     "text": "Mendel's alarm rang at five. He had slept three hours, and a huge pile of homework sat on his desk. “Wonderful,” he groaned. “My favorite way to start the day.”",
+     "q": "Mendel says this is his favorite way to start the day. What does he really mean?",
      "choices": [
-      "To tease Chaim warmly, since his questions helped them all.",
-      "To shame Chaim in front of the whole class for asking so much.",
-      "To show that Chaim never learned the answer, even after forty tries."
+      "He hates it. He says the opposite of what he feels.",
+      "He loves waking at five to do homework.",
+      "He wants to start every day this way."
      ],
-     "answer": "To tease Chaim warmly, since his questions helped them all.",
+     "answer": "He hates it. He says the opposite of what he feels.",
      "proof": [
-      "We all learned it better because of you.",
-      "Chaim laughed louder than anyone."
+      "He had slept three hours, and a huge pile of homework sat on his desk."
      ],
-     "hint": "Is he angry, or smiling? Read what he says next, and how Chaim takes it."
-    }
+     "hint": "Read how long he slept and what waits on his desk. Would anyone love that?"
+    },
+    "proofAll": true,
+    "partNote": "Good. Now find what they called those nights."
    }
   },
   {
@@ -263,7 +265,7 @@
    "alt": "Five younger boys around a kitchen table make a club newsletter with paper and pencils.",
    "text": "To them I want to say one thing. A newspaper is a promise. It is a promise to the reader that you looked carefully, that you were fair, and that you told the truth, even when the truth was not exciting.\n\nThat promise is not only for newspapers. It is a good promise for a whole life.",
    "ask": {
-    "q": "Akiva starts with a newspaper's promise. What does he say the promise is for, in the end?",
+    "q": "Akiva starts with a newspaper's promise. Where does he take that idea in the end?",
     "choices": [
      "From newspapers to a whole way of living.",
      "From being fair to being exciting, like a good story.",
@@ -278,7 +280,7 @@
     "hint": "Tap the line that takes the promise further.",
     "twin": {
      "text": "Zeidy fixed old clocks. He would say, “A clock must be wound every day, or it stops.” Then he winked. “Same with a good habit.”",
-     "q": "Zeidy starts with winding a clock. What does he say it is like, in the end?",
+     "q": "Zeidy starts with winding a clock. Where does he take that idea in the end?",
      "choices": [
       "From clocks to the habits people keep.",
       "From one clock to a whole shop of clocks.",
