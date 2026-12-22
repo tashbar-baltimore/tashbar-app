@@ -7391,7 +7391,7 @@
 },
 "rules": {
 "at": "3a6b966aa",
-"ok": false,
+"ok": true,
 "stale": [
 "v2/app/grammar/g3-46.js"
 ]
@@ -7487,7 +7487,7 @@
 },
 "rules": {
 "at": "3a6b966aa",
-"ok": false,
+"ok": true,
 "stale": [
 "v2/app/grammar/g3-50.js"
 ]
@@ -9081,7 +9081,7 @@
 },
 "rules": {
 "at": "a65255b11",
-"ok": false,
+"ok": true,
 "stale": [
 "v2/app/grammar/g5-37.js"
 ]
@@ -10069,7 +10069,7 @@
 },
 "rules": {
 "at": "b22c1bcc4",
-"ok": false,
+"ok": true,
 "stale": [
 "v2/app/grammar/g6-40.js"
 ]

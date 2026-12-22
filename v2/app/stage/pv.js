@@ -1088,12 +1088,12 @@
       $$('[data-sh]').forEach(function (b) { b.onclick = function () { var i = +b.dataset.sh, ok = i === it.right; b.classList.add(ok ? 'pick' : 'nope'); finish(ok, i, b, it.why); }; });
       return;
     }
-    if (it.kind === 'trace') {   /* tap every side (or corner) to count it; Check */
+    if (it.kind === 'trace') {   /* tap every side (or corner) to count it; Check. it.find: only these corners or sides are right (tap every square corner; L23-G3 geo3) */
       var tm = [];
-      PV.show(sc, head + STAGE.say(it.say) + '<div class="partbox" id="tb"></div><p class="tcount" id="tc">0</p><div style="text-align:right"><button class="trade" id="trk" style="font-size:22px;padding:12px 26px">Done counting</button></div>');
+      PV.show(sc, head + STAGE.say(it.say) + '<div class="partbox" id="tb"></div><p class="tcount" id="tc">0</p><div style="text-align:right"><button class="trade" id="trk" style="font-size:22px;padding:12px 26px">' + (it.find ? 'Check' : 'Done counting') + '</button></div>');
       var drawT = function () { $('#tb').innerHTML = PV.poly(it.pts, { tap: it.what, marked: tm }); $('#tc').textContent = tm.length + ' ' + it.what + (tm.length === 1 ? '' : 's');
         $$('[data-tp]').forEach(function (g) { g.onclick = function () { var i = +g.dataset.tp; if (tm.indexOf(i) >= 0) tm = tm.filter(function (x) { return x !== i; }); else tm.push(i); STAGE.tone([[520 + tm.length * 60, .04, .06, 'sine']]); drawT(); }; }); };
-      $('#trk').onclick = function () { finish(tm.length === it.pts.length, tm.length, $('#trk'), it.why); };
+      $('#trk').onclick = function () { finish(it.find ? tm.length === it.find.length && it.find.every(function (x) { return tm.indexOf(x) >= 0; }) : tm.length === it.pts.length, tm.length, $('#trk'), it.why); };
       drawT(); return;
     }
     if (it.kind === 'dots') {   /* tap dots to make the corners of a shape; Check */
@@ -1119,6 +1119,20 @@
         }
         finish(ok, dp.length, $('#dtk'), bad && dp.length >= 3 ? 'Three dots in a line make one side. Try again.' : it.why); };
       drawD(); return;
+    }
+    if (it.kind === 'hsq') {   /* a square of 100 (L23-G3 dec3): he shades it.n hundredths. The tab at the left of a row shades the whole row (a tenth = 10 hundredths); a square shades one; Check */
+      var hs = {}, hsn = function () { return Object.keys(hs).filter(function (k) { return hs[k]; }).length; };
+      PV.show(sc, head + STAGE.say(it.say) + (it.show || '') + '<div class="hsqbox"><div class="hsq" id="hsq"></div></div><div class="runline" id="rl"></div><div style="text-align:right"><button class="trade" id="hsk" style="font-size:22px;padding:12px 26px">Check</button></div>');
+      var drawH = function () { var h = '';
+        for (var r = 0; r < 10; r++) { var full = true; for (var c = 0; c < 10; c++) if (!hs[r * 10 + c]) full = false;
+          h += '<button class="hsr' + (full ? ' on' : '') + '" data-hr="' + r + '" aria-label="shade row ' + (r + 1) + '">▸</button>';
+          for (c = 0; c < 10; c++) h += '<button class="hsc' + (hs[r * 10 + c] ? ' on' : '') + '" data-hc="' + (r * 10 + c) + '" aria-label="square ' + (r * 10 + c + 1) + '"></button>'; }
+        $('#hsq').innerHTML = h; var g = hsn();
+        $('#rl').innerHTML = quiet ? '' : g ? g + ' hundredth' + (g === 1 ? '' : 's') + ' = <b>' + (g === 100 ? '1.00' : '0.' + ('0' + g).slice(-2)) + '</b>' : 'Tap a row to shade 10. Tap a square to shade 1.';
+        $$('[data-hc]').forEach(function (b) { b.onclick = function () { var k = +b.dataset.hc; hs[k] = !hs[k]; STAGE.tone([[520 + (k % 10) * 30, .03, .05, 'sine']]); drawH(); }; });
+        $$('[data-hr]').forEach(function (b) { b.onclick = function () { var r0 = +b.dataset.hr, on = b.classList.contains('on'); for (var c0 = 0; c0 < 10; c0++) hs[r0 * 10 + c0] = !on; STAGE.tone([[420 + r0 * 40, .05, .08, 'triangle']]); drawH(); }; }); };
+      $('#hsk').onclick = function () { var g = hsn(); if (!g) { PV.info('Shade some squares first.'); return; } finish(g === it.n, g, $('#hsk'), it.why); };
+      drawH(); return;
     }
     if (it.kind === 'shade') {   /* tap parts to shade them; Check */
       var on = [];
