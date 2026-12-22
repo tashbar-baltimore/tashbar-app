@@ -30,7 +30,7 @@ U[22] = dict(
   'why': '<b>re</b> means again: refill = fill again.', 'pay': 'Re means again!'},
  teach=[
   {'label': 'un', 'title': '<em>un</em> + pack.', 'parts': ['un', 'pack'], 'notes': ['un means not, or the other way.', 'pack.'], 'end': 'unpack: take things out.'},
-  {'label': 're', 'title': 'Now <em>re</em> + read.', 'parts': ['re', 'read'], 'notes': ['re means again.', 'read.'], 'end': 'reread: read again. Two e\'s meet: keep both.'},
+  {'label': 're', 'title': 'Now <em>re</em> + read.', 'parts': ['re', 'read'], 'notes': ['re means again.', 'read.'], 'end': 'reread: read again. Keep every letter of read.'},
   {'label': 'pre', 'title': 'Now <em>pre</em> + heat.', 'parts': ['pre', 'heat'], 'notes': ['pre means before.', 'heat.'], 'end': 'preheat: heat before.'}],
  who={'kind': 'who', 'say': 'How do you spell "dislike"? Who\'s right?', 'show': '<p class="spsent">I ___ cold soup.</p>',
   'opts': [dict(pose('chaim', 'think'), say='dislike'), dict(pose('avi', 'think'), say='dislik')], 'c': 'dislicke', 'right': 0,
@@ -178,7 +178,7 @@ U[27] = dict(
  scene=S(27, 'seashore', ['ws-w-surf', 'ws-w-dock', 'ws-w-surf', 'ws-w-dock', 'ws-w-surf', 'ws-w-dock', 'ws-w-surf', 'ws-w-dock']),
  act="He cuts each word into its two parts on the sand, keeping the team together (pea|nut, cor|ner); a wave brings in a shell or a boat with each right word.",
  groups=[
-  {'bin': 'two vowels together', 'tap': 'ea, ai, oa, oo', 'tapSay': 'Tap the words with two vowels together.', 'blank': 'ea|ee|ai|oa|oo', 'words': ['peanut', 'seaweed', 'sailboat', 'raincoat', 'mushroom', 'teapot']},
+  {'bin': 'two vowels together', 'tap': 'ea, ai, oa, oo', 'tapSay': 'Tap the words with two vowels together.', 'blank': '(?<k>ea|ee|ai|oa|oo)', 'words': ['peanut', 'seaweed', 'sailboat', 'raincoat', 'mushroom', 'teapot']},
   {'bin': 'a vowel and r', 'tap': 'ar, or, er', 'tapSay': 'Tap the words with ar, or, er.', 'blank': '[aeiou]r', 'words': ['corner', 'perfect', 'farmer', 'harbor']}],
  SENT={'peanut': 'He cracked the shell of a ___.', 'seaweed': 'The ___ is green.', 'sailboat': 'The ___ is fast.', 'raincoat': 'Wear a ___ in the rain.',
   'mushroom': 'A ___ grew under the tree.', 'corner': 'Wait at the ___ of the street.', 'perfect': 'Your page is ___.', 'teapot': 'Pour from the ___.',
