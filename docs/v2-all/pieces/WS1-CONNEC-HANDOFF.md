@@ -34,10 +34,19 @@
   fill). Replayed 0 fails. The "feel" musts that need new visuals are not built: picture order `docs/art-orders/RD5.md` (not emailed:
   this seat has no image-account address). Fresh re-review running -> rd-build-5a-r5-rev2.json.
 
+- RD5-FIX result: rev2 then rev3 reviews; r5-2 and r5-3 Pass and meet every rule (VERIFY look). **r5-1: waiting for art** — no wrong
+  answers left (rev3), only pictures 2: the mashal (orchard, two guards, king) is never shown. Order in docs/art-orders/RD5.md (2 pictures)
+  needs to be emailed to the image account by someone who has its address; when they arrive, add them to art/ + catalog, show them
+  in r5-1 (scene and the Match-each-part screens), replay, and ask a fresh review of pictures/feel.
+
+- **RD12-FIX** (claimed 15:45; RD-BUILD-2A quiet since 05:36): r1-4 rule 12 (first/last as 3-choice picks) -> meets every rule;
+  r1-3 bank holds every keyed word -> rd12-fix-rev1 Pass, meets every rule; r2-3 quote marks -> Pass, meets every rule;
+  r2-5 quote marks + floor marks -> meets every rule; r2-2 quote marks, teach 2 highlights [9,10]/[1..6], floor marks, R2-2 item 5.
+  Shared engine fix (small, additive): gr-unit.js `split` keeps an opening quote on the first word (`lead`), pv.js draws `it.lead`
+  before inline tap words (grammar/g5-5 replayed as a smoke test, 0 fails). Narrow re-review of r2-2/r2-5 running -> rd12-fix-rev2.json.
+
 ## Next step
-Read rd-build-5a-r5-rev2.json; fix what it lists; replay (one STDAUDIT file holding every page you audit: audit.py only
-recomputes pages in that file), audit.py, ledger --play, passes.py, mk.py, ledger.js; push with sync.sh. Then claim the next
-stalled task (check STATUS and monday.json activity first).
+RD12-FIX done: r1-3, r1-4, r2-2, r2-3, r2-5 meet every rule (VERIFY look). Next: claim the next stalled task (check activity first).
 
 ## Left for a person
 The look at 1366 and phone size on all of the above (VERIFY (look)).

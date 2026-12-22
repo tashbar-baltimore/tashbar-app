@@ -56,7 +56,7 @@
         why: 'Base: ' + b + ' × ' + t + ' ÷ 2 = ' + b * t / 2 + '. × ' + L + ' = <b>' + v + '</b> cubic cm.' }; },
     /* back: h from the volume and r */
     back: function () { var r = R(2, 5), h = R(2, 10);
-      return { kind: 'pad', n: h, max: 2, say: 'How tall is it? What is h?', show: CYL('r = ' + r, 'h = ?') + tell('r = ' + r + ' cm. Volume = ' + N(V(r, h)) + ' cubic cm.'), short: 'back r ' + r,
+      return { kind: 'pad', n: h, max: 2, say: 'How tall is it?', show: CYL('r = ' + r, 'h = ?') + tell('r = ' + r + ' cm. Volume = ' + N(V(r, h)) + ' cubic cm.'), short: 'back r ' + r,
         why: 'Base: 3.14 × ' + r + ' × ' + r + ' = ' + N(3.14 * r * r) + '. ' + N(V(r, h)) + ' ÷ ' + N(3.14 * r * r) + ' = <b>' + h + '</b> cm.' }; },
     /* which number is the cylinder's volume? */
     whichV: function () { var r = R(3, 6), h = R(2, 9), t = R(0, 2), right = 3.14 * r * r * h,
@@ -99,7 +99,7 @@
     var cyl = shape !== 't', item = cyl ? I.cylFor(d[0], d[1], shape === 'cd') : I.triFor(d[0], d[1], d[2]);
     var it = { kind: 'base', act: true, drawn: 1, n: (cyl ? 'the circle, r ' + d[0] : 'the triangle, ' + d[0] + ' by ' + d[1]), say: 'Tap the base. It is the same all the way through.', short: 'base ' + item.short,
       why: cyl ? 'Slice the cylinder anywhere: every slice is the same <b>circle</b>. The circle is the base.' : 'Slice the prism anywhere along its length: every slice is the same <b>triangle</b>. It lies on a rectangle, but the triangle is the base.' };
-    it.then = { kind: 'pad', n: item.n, max: item.max, dec: item.dec, say: 'Now the volume: the base × the length.'.replace('the length', cyl ? 'h' : 'L'), show: item.tellOnly, short: item.short, why: item.why };
+    it.then = { kind: 'pad', n: item.n, max: item.max, dec: item.dec, say: 'Now find the volume.', show: item.tellOnly, short: item.short, why: item.why };
     var draw = function (on) { return '<svg viewBox="0 0 360 300" style="width:100%;height:100%" role="img" aria-label="' + (cyl ? 'a cylinder' : 'a triangle prism lying on its side') + '">' + (cyl ? cylFaces(on, shape === 'cd' ? 'd = ' + 2 * d[0] : 'r = ' + d[0], 'h = ' + d[1], shape === 'cd') : triFaces(on, d[0], d[1], d[2])) + '</svg>'; };
     it.then.sceneHtml = function () { boxes(); return frame(draw(0)); };
     it.draw = function (sc, head, finish) { var on = -1; boxes();
@@ -121,10 +121,10 @@
         for (var i = 0; i < k; i++) hh += '<rect x="92" y="' + (258 - (i + 1) * lh) + '" width="176" height="' + (lh - 2) + '" fill="' + (i % 2 ? '#5aa0d8' : '#7cb7e4') + '"/>';
         for (i = 0; i <= top; i++) hh += '<line x1="272" y1="' + (260 - i * lh) + '" x2="' + (i % 5 ? 282 : 290) + '" y2="' + (260 - i * lh) + '" stroke="#3a2a1a" stroke-width="2"/>' + (i % 2 ? '' : '<text x="300" y="' + (265 - i * lh) + '" font-size="13" font-weight="800" fill="#3a2a1a">' + i + '</text>');
         onPic(hh + '<text x="180" y="290" font-size="15" font-weight="800" text-anchor="middle" fill="#3a2a1a">1 layer = ' + A + ' cubic cm</text></svg>');
-        $1('#rl').innerHTML = k ? k + (k === 1 ? ' layer' : ' layers') + ': <b>' + N(A * k) + '</b> cubic cm' : 'Need ' + N(vol) + ' cubic cm.'; };
+        $1('#rl').innerHTML = k ? '<b>' + k + '</b>' + (k === 1 ? ' layer' : ' layers') : 'How many layers make ' + N(vol) + '?'; };   /* no running total: he works out how many layers (fresh review) */
       $1('#hadd').onclick = function () { if (k >= top) { PV.info('The tank is full.'); return; } k++; STAGE.tone([[420 + k * 40, .05, .1, 'sine']]); shw(); };
       $1('#hun').onclick = function () { if (k) k--; shw(); };
-      $1('#hck').onclick = function () { if (!k) { PV.info('Add a layer first.'); return; } finish(k === h, k + ' layers', $1('#hck'), it.why); };
+      $1('#hck').onclick = function () { if (!k) { PV.info('Add a layer first.'); return; } finish(k === h, k + ' layers', $1('#hck'), (k !== h ? k + ' layers hold ' + N(A * k) + '. ' : '') + it.why); };
       shw(); };
     it.auto = function (wrong) { for (var i = 0; i < (wrong ? h - 1 : h); i++) tap('#hadd'); $1('#hck').click(); };
     return it; };
@@ -132,16 +132,42 @@
     x.why = (dia ? 'r = ' + 2 * r + ' ÷ 2 = ' + r + '. ' : '') + 'Base: 3.14 × ' + r + ' × ' + r + ' = ' + N(3.14 * r * r) + '. × ' + h + ' = <b>' + N(V(r, h)) + '</b> cubic cm.'; return x; };
   I.triFor = function (b, t, L) { var v = b * t / 2 * L; return { n: v, max: 4, short: 'prism ' + [b, t, L].join(','), tellOnly: tell('The triangle: b = ' + b + ' cm, height = ' + t + ' cm. L = ' + L + ' cm.'),
     why: 'Base: ' + b + ' × ' + t + ' ÷ 2 = ' + b * t / 2 + '. × ' + L + ' = <b>' + v + '</b> cubic cm.' }; };
+  /* WHICH HOLDS MORE (fresh review: the base tap alone is a look-and-tap): two tanks on the board; he works out both volumes and taps
+     the one that holds more. Half the time the taller one holds less (r counts twice). */
+  var more = function (prism) {
+    var A, Bv, a, b; for (;;) { if (prism) { a = triDims(); b = triDims(); A = a[0] * a[1] / 2 * a[2]; Bv = b[0] * b[1] / 2 * b[2]; }
+      else { a = [R(2, 6), R(2, 10)]; b = [R(2, 6), R(2, 10)]; A = V(a[0], a[1]); Bv = V(b[0], b[1]); }
+      if (Math.abs(A - Bv) / Math.max(A, Bv) < 0.12) continue; var tallA = prism ? a[2] > b[2] : a[1] > b[1]; if ((A > Bv) === tallA && R(0, 2)) continue; break; }
+    var big = A > Bv ? 0 : 1, nm = ['the left one', 'the right one'];
+    var lab = function (x) { return prism ? 'b ' + x[0] + ', height ' + x[1] + ', L ' + x[2] : 'r ' + x[0] + ', h ' + x[1]; };
+    var it = { kind: 'more', act: true, drawn: 1, n: nm[big] + ' (' + N(Math.max(A, Bv)) + ')', say: 'Which tank holds more? Tap it.', short: 'more ' + lab(a) + ' / ' + lab(b),
+      show: tell('Left: ' + (prism ? 'triangle b = ' + a[0] + ', height = ' + a[1] + ', L = ' + a[2] : 'r = ' + a[0] + ', h = ' + a[1]) + ' cm.<br>Right: ' + (prism ? 'triangle b = ' + b[0] + ', height = ' + b[1] + ', L = ' + b[2] : 'r = ' + b[0] + ', h = ' + b[1]) + ' cm.'),
+      why: 'Left: ' + (prism ? a[0] + ' × ' + a[1] + ' ÷ 2 × ' + a[2] : '3.14 × ' + a[0] + ' × ' + a[0] + ' × ' + a[1]) + ' = ' + N(A) + '. Right: ' + (prism ? b[0] + ' × ' + b[1] + ' ÷ 2 × ' + b[2] : '3.14 × ' + b[0] + ' × ' + b[0] + ' × ' + b[1]) + ' = ' + N(Bv) + '. <b>' + nm[big].charAt(0).toUpperCase() + nm[big].slice(1) + '</b> holds more.', pay: 'It holds ' + N(Math.max(A, Bv)) + '!' };
+    var tank = function (x, cx, on, k) { var g = '<g data-mo="' + k + '" style="cursor:pointer">';
+      if (prism) { var w = x[0] * 9, ht = x[1] * 9, dx = x[2] * 5, dy = x[2] * 3, y = 250; g += '<polygon points="' + (cx - w / 2 + dx) + ',' + (y - dy) + ' ' + (cx + w / 2 + dx) + ',' + (y - dy) + ' ' + (cx + dx) + ',' + (y - ht - dy) + ' ' + cx + ',' + (y - ht) + ' ' + (cx - w / 2) + ',' + y + '" fill="' + (on ? '#f2c14e' : '#ecd29a') + '" stroke="#3a2a1a" stroke-width="2.5"/><polygon points="' + (cx - w / 2) + ',' + y + ' ' + (cx + w / 2) + ',' + y + ' ' + cx + ',' + (y - ht) + '" fill="' + (on ? '#f7d77a' : '#fde9b8') + '" stroke="#3a2a1a" stroke-width="2.5"/>'; }
+      else { var rw = x[0] * 13, hh = x[1] * 18, yb = 250, ry = rw * 0.25; g += '<path d="M' + (cx - rw) + ' ' + (yb - hh) + ' L' + (cx - rw) + ' ' + yb + ' A' + rw + ' ' + ry + ' 0 0 0 ' + (cx + rw) + ' ' + yb + ' L' + (cx + rw) + ' ' + (yb - hh) + ' Z" fill="' + (on ? '#f2c14e' : '#cfe3f3') + '" stroke="#3a2a1a" stroke-width="2.5"/><ellipse cx="' + cx + '" cy="' + (yb - hh) + '" rx="' + rw + '" ry="' + ry + '" fill="' + (on ? '#f7d77a' : '#e6f1fa') + '" stroke="#3a2a1a" stroke-width="2.5"/>'; }
+      return g + '<rect x="' + (cx - 85) + '" y="20" width="170" height="270" fill="rgba(0,0,0,0)"/></g>'; };
+    it.draw = function (sc, head, finish) { var on = -1; boxes();
+      PV.show(sc, head + STAGE.say(it.say) + it.show + '<div class="runline" id="rl"></div><div class="hopbtns"><button class="trade" id="hck">Check</button></div>');
+      var shw = function () { onPic('<svg viewBox="0 0 360 300" style="width:100%;height:100%" role="img" aria-label="two tanks">' + tank(a, 90, on === 0, 0) + tank(b, 270, on === 1, 1) + '<text x="90" y="290" font-size="17" font-weight="800" text-anchor="middle" fill="#3a2a1a">Left</text><text x="270" y="290" font-size="17" font-weight="800" text-anchor="middle" fill="#3a2a1a">Right</text></svg>');
+        $1('#rl').innerHTML = on < 0 ? 'Work out both. Then tap one.' : 'You picked ' + nm[on] + '.';
+        $$1('[data-mo]').forEach(function (q) { q.onclick = function () { on = +q.dataset.mo; STAGE.tone([[520 + on * 80, .05, .08, 'triangle']]); shw(); }; }); };
+      $1('#hck').onclick = function () { if (on < 0) { PV.info('Tap a tank first.'); return; } finish(on === big, nm[on], $1('#hck'), it.why); };
+      shw(); };
+    it.auto = function (wrong) { tap('[data-mo="' + (wrong ? 1 - big : big) + '"]'); $1('#hck').click(); };
+    return it; };
+  I.more = function () { return more(false); };
+  I.moreT = function () { return more(true); };
   I.bc = function () { return base('c', [R(2, 6), R(2, 10)]); };
   I.bcD = function () { return base('cd', [R(2, 6), R(2, 10)]); };
   I.bt = function () { return base('t', triDims()); };
   I.lay = function () { return layers(R(2, 5), R(2, 9)); };
   var LEVELS = [
-    { name: 'Level 1: cylinders', n: 6, gen: function (k) { return [I.bc, I.bc, I.bcD, I.whichV, I.lay, I.bcD][k](); } },
-    { name: 'Level 2: triangle prisms', n: 6, gen: function (k) { return [I.bt, I.bt, I.whichT, I.bcD, I.bt, I.whichV][k](); } },
-    { name: 'Level 3: all of it', n: 6, gen: function (k) { return [I.lay, I.whichT, I.bc, I.lay, I.bt, I.word][k](); } }
+    { name: 'Level 1: cylinders', n: 6, gen: function (k) { return [I.more, I.cyl, I.lay, I.more, I.whichV, I.lay][k](); } },
+    { name: 'Level 2: triangle prisms', n: 6, gen: function (k) { return [I.bt, I.tri, I.moreT, I.lay, I.tri, I.moreT][k](); } },
+    { name: 'Level 3: all of it', n: 6, gen: function (k) { return [I.lay, I.more, I.back, I.moreT, I.more, I.lay][k](); } }
   ];
-  var checkSet = function () { return [I.bt(), I.whichV(), I.bcD(), I.lay(), I.whichT(), I.bc()]; };
+  var checkSet = function () { return [I.more(), I.whichV(), I.lay(), I.tri(), I.moreT(), I.cylD()]; };
   var S = [], box = { stars: 1 };
   S.push({ id: 'hook', sec: 'warm', label: 'The water tower', run: function (sc) {
     PV.show(sc, STAGE.say('How much <em>water</em> fits?') + '<div class="scene"><img src="' + PIC.scene + '" alt="' + PIC.alt + '"><div class="side">' +
@@ -217,7 +243,7 @@
       { kind: 'pad', n: 30, max: 2, say: 'A $20 book now costs $26. Up by what percent?', show: Bs('$20 → $26'), short: '20 to 26', why: 'Up $6. 6 ÷ 20 = 0.3 = <b>30</b>%.' },
       { kind: 'pad', n: 4, max: 2, say: 'Solve. What is n?', show: Bs('5n − 6 = 14'), short: '5n − 6 = 14', why: 'Add 6: 5n = 20. Divide by 5: n = <b>4</b>.' },
       { kind: 'pad', n: 240, max: 3, say: 'How far is it really?', show: tell('On the map, 1 cm is 40 km. Two towns are 6 cm apart.'), short: '6 cm at 40', why: '6 × 40 = <b>240</b> km.' },
-      I.word()   /* today's skill in the mixed review (MISTAKES 7) */
+      I.cyl()   /* today's skill in the mixed review (MISTAKES 7) */
     ]);
   } });
   G4.checkScreen(S, checkSet, box);

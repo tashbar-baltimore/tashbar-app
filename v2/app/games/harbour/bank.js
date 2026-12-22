@@ -42,8 +42,8 @@
   lv({ id: 'T2', ch: 'c1', skill: SK1, name: 'Hundredths', items: function () {
     var k = hund(), f = pick([0, 1, 2, 3, 4]), t = Math.floor(k / 10), o = k % 10, sw = '0.' + o + t;
     if (f === 0) return ['fill', 'Fill the lock to 0.' + k + '. {in}', 'Fill the lock to zero point ' + t + ' ' + o + '.', k * 10, '0.' + k + ' is ' + t + ' tenths and ' + o + ' hundredths.', sw, G2];
-    if (f === 1) return ['fill', 'Fill the lock to ' + k + ' hundredths. {in}', 'Fill the lock to ' + k + ' hundredths.', k * 10, k + ' hundredths is 0.' + k + ': ' + t + ' big marks and ' + o + ' small ones.', sw, G2];
-    if (f === 2) return ['read', 'What does the gauge read? {in}', 'What does the gauge read?', k * 10, t + ' big marks and ' + o + ' small marks: 0.' + k + '.', sw, G2];
+    if (f === 1) return ['fill', 'Fill the lock to ' + k + ' hundredths. {in}', 'Fill the lock to ' + k + ' hundredths.', k * 10, k + ' hundredths is 0.' + k + ': ' + t + ' big mark' + (t === 1 ? '' : 's') + ' and ' + o + ' small one' + (o === 1 ? '' : 's') + '.', sw, G2];
+    if (f === 2) return ['read', 'What does the gauge read? {in}', 'What does the gauge read?', k * 10, t + ' big mark' + (t === 1 ? '' : 's') + ' and ' + o + ' small mark' + (o === 1 ? '' : 's') + ': 0.' + k + '.', sw, G2];
     if (f === 3) { var j = R(1, 9); return ['pad', '0.' + j + ' = {in} hundredths', 'Zero point ' + j + ' is how many hundredths?', j * 10000, 'Each tenth is 10 hundredths. ' + j + ' tenths = ' + j * 10 + ' hundredths.', String(j)]; }
     var z = R(1, 9); return ['fill', 'Fill the lock to 0.0' + z + '. {in}', 'Fill the lock to zero point zero ' + z + '.', z * 10, '0.0' + z + ' is 0 tenths and ' + z + ' hundredths: ' + z + ' small marks.', '0.' + z, G2]; } });
   lv({ id: 'T3', ch: 'c1', skill: SK1, name: 'Pay with a point', items: function () {
@@ -156,8 +156,11 @@
   /* ---------- the bank's surface (the game asks only these) ---------- */
   var BY = {}; L.forEach(function (l) { BY[l.id] = l; });
   var CH = { c1: 'The Low Locks', c2: 'The Scale House', c3: 'The Cargo Quay', c4: 'The Crane Docks', c5: 'The Market Quay', c6: 'The Snow Locks', c7: 'The Storm Channel' };
+  /* plain English for one: "1 tenth", "1 small mark" (never "1 tenths"); a 1 after a point or a digit is left alone */
+  function one(t) { return t == null ? t : String(t).replace(/(^|[^\d.\/])1 (tenth|hundredth|thousandth|big mark|small mark|mark|small one|one)s\b/g, '$11 $2'); }
   function item(id, i) {
     var l = BY[id], d = l.items(), g = d[6] || null;
+    d[1] = one(d[1]); d[2] = one(d[2]); d[4] = one(d[4]);
     return { lv: id, i: i, kind: d[0], t: d[1], say: d[2], k: d[3], ans: fmt(d[3]), w: d[4], slip: d[5] == null ? null : String(d[5]), g: g, ch: l.ch,
       level: d[7] != null ? d[7] : d[0] === 'pad' ? null : d[3], from: d[8] || 0 };   /* level: where the water stands (fill: where it must stand) */
   }

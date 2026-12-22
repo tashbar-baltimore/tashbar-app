@@ -1,3 +1,35 @@
+# HANDOFF: The Downhill Run, seat G-CART (session_01MRZDZHk8im3V1Ht77Q2AZP), 2026-12-22
+
+HoS ask (MONDAY section 2, his words): "exciting, immersive, and replayable. Fast movement, academic decisions, humor, suspense,
+age-appropriate danger. Satisfying victories." Lock `claude/claim-g-cart`; work branch `claude/jolly-mendel-kbidor`, merged into v2-all.
+
+## Done (G-CART pass 1: humor, danger, suspense on the existing race; the math and the money untouched)
+- **The hill:** the road and everything on it slopes down the mountain (3.5 deg, 6.5 on the "Steep drop!" stretches, half on a phone);
+  the sky and far hills stay level, roadside pines stand upright on the sloped edge. Taps are mapped back through the tilt (`local`).
+- **Danger between the facts:** after gates 3, 6 and 9, rocks (library `game-sky-rocks`) drop onto two lanes with a dust puff and roll
+  at him; one lane is always open. No fact is on the screen then, and the race clock and the rivals wait (everyone is on the same rocks),
+  so nothing runs while he thinks. A hit is a harmless tumble in a dust cloud (+0.6 s on his clock, never money, never a wrong answer);
+  a clean pass is "Close one!" and a boost. Then the road kicks over a crest and the kart takes off (air, landing thump and dust).
+- **Humor:** the three rivals talk in speech bubbles (QUIP in game.js): a funny line about himself when the boy passes him, a friendly
+  dare when he passes the boy, a "Whoa! I am okay!" when a rival spins out on the rocks. Never a word about the boy's mistakes.
+- **Suspense:** rivals out of view show as tags at the road's edge ("Sam > 2 gates ahead", "< Max"); a photo finish (white flash, "Photo
+  finish! So close!") when a rival is within 0.7 s at the line; a win gets fireworks (sparks in the sky) and a fanfare before the payoff.
+- **Light only, pooled:** one particle pool (at most 140): wheel dust (more on a boost), rock and landing puffs, fireworks.
+- **Calm (reduced motion), steering off or speed off:** no rocks, no tilt, no fireworks, no flash; `?rocks=0` turns rocks off for a test.
+- Checks: `node v2/tests/focus-cart.js` 7 ok (1366, 390, calm way); played whole races as a boy at 1366x768 and 390x844 (right, wrong,
+  rocks dodged and hit), Calm, no page errors. Simulated frame rate (headless Chromium, NOT a Chromebook): 56 fps average, 95th
+  percentile frame 33 ms.
+
+## Next step (exact)
+1. A fresh review by another seat (GREAT-GAMES ingredients + MONDAY section 2 humor/danger/suspense; check no line mocks a miss).
+2. A real Chromebook FPS read (Dot): target 45+, never a steady 30.
+3. A person look at 1366 and phone on the board link: https://tashbar-learning-v2--board-att1d7su.web.app/games/focus-cart/index.html
+
+## Waiting on
+- Fresh review (another seat); Chromebook FPS (Dot); the person look.
+
+---
+
 # HANDOFF: The Fruit Cart (row C-FOCUS), session_01RHWB46e2iEGSeWXz5Xef8t
 
 Claim: lock branch `claude/claim-game-C-FOCUS`. Work lands on `claude/v2-all` (and `claude/jolly-ride-gd29hw`).
