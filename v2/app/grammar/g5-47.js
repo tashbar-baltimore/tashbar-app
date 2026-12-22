@@ -68,7 +68,8 @@ GRU({
     T('If the key fits, we can open it.', ['If'], TW, '<b>If</b> starts it: if the key fits.'),
     P(ALONE, '', ['Zeidy laughed.', 'When Zeidy laughed.', 'After Zeidy laughed.'], 0, 'No joining word: <b>Zeidy laughed.</b>'),
     So('Can it stand alone?', BINS, [['after we ate', 1], ['We ate.', 0], ['before it got dark', 1], ['It got dark.', 0]], 'After and before make it dependent.'),
-    P(DEP, '', ['after Zeidy came home', 'Zeidy came home', 'Zeidy and the boys came home late'], 0, 'It starts with after: <b>after Zeidy came home</b>.')
+    P(DEP, '', ['after Zeidy came home', 'Zeidy came home', 'Zeidy and the boys came home late'], 0, 'It starts with after: <b>after Zeidy came home</b>.'),
+    So('Can it stand alone?', BINS, [['the ship came in', 0], ['when the ship came in', 1], ['because the map was old', 1], ['the map was old', 0]], 'Independent: <b>the ship came in</b>, <b>the map was old</b>. Dependent: they start with <b>when</b> and <b>because</b>, so they cannot stand alone.', { hint: 'Look at the first word. When, because, if, after, before?' })
   ],
   L2: [
     P(DPART, S('We hid the key because it was safe there.'), ['because it was safe there', 'We hid the key', 'We hid the key because it'], 0, 'It starts with because: <b>because it was safe there</b>.'),
@@ -76,7 +77,8 @@ GRU({
     T('Zeidy told a story after we lit the candles.', ['after'], TW, '<b>after</b> starts it: after we lit the candles.'),
     P('Which word starts the dependent clause?', S('Before we left, Zeidy hid the map.'), ['Before', 'Zeidy', 'hid'], 0, '<b>Before</b> starts it.'),
     B('When we found the key, Zeidy smiled.', 'Join them. Start with When. Build it.', 'When part first, then a comma.', [], { show: S('We found the key. Zeidy smiled.') }),
-    P(WHOLE, '', ['Because it rained, we stayed in.', 'Because it rained.', 'Because it rained hard all day and all night.'], 0, 'The dependent clause joins an independent one: <b>we stayed in</b>.')
+    P(WHOLE, '', ['Because it rained, we stayed in.', 'Because it rained.', 'Because it rained hard all day and all night.'], 0, 'The dependent clause joins an independent one: <b>we stayed in</b>.'),
+    So('Which part is it?', BINS, [['if the key fits', 1], ['we can open the box', 0], ['before Zeidy came up', 1], ['the boys waited', 0]], 'Dependent: <b>if the key fits</b>, <b>before Zeidy came up</b>. Independent: <b>we can open the box</b>, <b>the boys waited</b>.', { hint: 'Can it stand alone as a sentence?' })
   ],
   L3: [
     B('Because the attic was cold, we wore coats.', JOIN, 'Join the dependent clause to a sentence.', [], { show: fixit('Because the attic was cold. We wore coats.') }),
@@ -113,7 +115,8 @@ GRU({
     B('After we ate, Zeidy told a story.', 'Join them. Start with After. Build it.', 'After part first, then a comma.', [], { show: S('We ate. Zeidy told a story.') }),
     P('Which word starts the dependent clause?', S('We stayed inside because it was cold.'), ['because', 'stayed', 'inside'], 0, '<b>because</b> starts it.'),
     P('Fix it. Which one is right?', fixit('When the ship came in.'), ['When the ship came in, we cheered.', 'When the ship came in.', 'When the ship came in to the harbor at dawn.'], 0, 'Join it to an independent clause: <b>we cheered</b>.'),
-    P(WHOLE, '', ['If the map is right, the ship is near.', 'If the map is right.', 'If the map is right about the ship and the harbor.'], 0, 'The if part joins an independent clause.')
+    P(WHOLE, '', ['If the map is right, the ship is near.', 'If the map is right.', 'If the map is right about the ship and the harbor.'], 0, 'The if part joins an independent clause.'),
+    So('Can it stand alone?', BINS, [['after the snow stopped', 1], ['the snow stopped', 0], ['we went sledding', 0], ['if it gets cold', 1]], 'Dependent: <b>after the snow stopped</b>, <b>if it gets cold</b>. Independent: <b>the snow stopped</b>, <b>we went sledding</b>.')
   ],
   done: { say: 'I can tell a clause that stands alone!', pic: '/pics/core-c45-b4-ch3-microfilm.webp', alt: 'Reading a 1904 newspaper on microfilm',
     made: 'Zeidy\'s story, written down', home: 'Tell Abba one sentence that starts with when.' }

@@ -15,6 +15,7 @@
    Who's right?: Yehuda right in Together, Tzvi Hirsch in the big step, Avrumi in the check (plan in grammar-3L4-G5A-PLAN.md).
    Builds on: Level 5, Lesson 35: subject and object pronouns. Engine: gr-unit.js. */
 var T = GR.tap, B = GR.build, P = GR.pick, W = GR.who;
+var PM = 'Put in the right mark.';
 var RIGHTW = 'Which one is written right?', WRONG = 'Which one is written wrong?', IN = 'Which words go inside the marks?',
   SETOUT = 'Where does the new line start?', NOQ = 'Say it with no marks. Build it.', NEEDQ = 'Which one needs quotation marks?';
 var S = function (t) { return '<p class="spsent">' + t + '</p>'; };
@@ -58,8 +59,9 @@ GRU({
     P(RIGHTW, '', ['Avrumi said, “The rain stopped.”', 'Avrumi said, “the rain stopped.”', 'Avrumi said “The rain stopped.”'], 0, 'A comma after said, a capital first.'),
     P(WRONG, '', ['Dovid said, “Look up”.', 'Dovid said, “Look up.”', '“Look up,” Dovid said.'], 0, 'The period goes inside: <b>“Look up.”</b>'),
     T('Tzvi Hirsch said, I lost my red cap.', ['I', 'lost', 'my', 'red', 'cap'], 'Tap the words Tzvi Hirsch said.', 'His exact words: <b>“I lost my red cap.”</b>'),
-    P('What goes after said?', S('Yehuda said ___ “Wait for me.”'), ['a comma', 'a period', 'nothing'], 0, 'A comma after said: <b>Yehuda said, “Wait for me.”</b>'),
-    P(NEEDQ, '', ['Avrumi said, I am hungry.', 'Avrumi said that he was hungry.', 'Avrumi was hungry.'], 0, 'His exact words: <b>Avrumi said, “I am hungry.”</b>')
+    P(PM, S('Yehuda said___ “Wait for me.”'), [',', '.', ':'], 0, 'A comma after said: <b>Yehuda said, “Wait for me.”</b>'),
+    P(NEEDQ, '', ['Avrumi said, I am hungry.', 'Avrumi said that he was hungry.', 'Avrumi was hungry.'], 0, 'His exact words: <b>Avrumi said, “I am hungry.”</b>'),
+    T('Binyamin said, The dog found us.', ['The', 'dog', 'found', 'us'], 'Tap the words Binyamin said.', 'His exact words: <b>“The dog found us.”</b> Said is not his word.', { mark: 'find', hint: 'Which words came out of his mouth?' })
   ],
   L2: [
     P(RIGHTW, '', ['“We are lost,” said Avrumi.', '“We are lost.” said Avrumi.', '“We are lost”, said Avrumi.'], 0, 'His words first: a comma inside the marks.'),
@@ -67,14 +69,19 @@ GRU({
     P(WRONG, '', ['“Stay here.” said the ranger.', '“Stay here,” said the ranger.', 'The ranger said, “Stay here.”'], 0, 'His words first: a comma, not a period.'),
     B('Avrumi said that they were lost.', NOQ, 'Not his exact words: no marks.', [], { show: S('Avrumi said, “We are lost.”') }),
     P(RIGHTW, '', ['“Where is my cap?” asked Tzvi Hirsch.', '“Where is my cap,” asked Tzvi Hirsch.', '“Where is my cap”? asked Tzvi Hirsch.'], 0, 'A question keeps its ? inside.'),
-    P(NEEDQ, '', ['Dovid said, Good dog!', 'Dovid patted the good dog.', 'Dovid said that Scout was good.'], 0, 'His exact words: <b>Dovid said, “Good dog!”</b>')
+    P(NEEDQ, '', ['Dovid said, Good dog!', 'Dovid patted the good dog.', 'Dovid said that Scout was good.'], 0, 'His exact words: <b>Dovid said, “Good dog!”</b>'),
+    P(PM, S('“We are lost___” said Avrumi.'), [',', '.', '!'], 0, 'His words first, then said: a comma inside the marks. <b>“We are lost,” said Avrumi.</b>', { hint: 'His words come first. Is it the end of the sentence?' }),
+    P(PM, S('“Is that a drone___” asked Dovid.'), ['.', '?', ','], 1, 'He asks: the <b>?</b> goes inside the marks.', { hint: 'Is he telling or asking?' }),
+    T('“Stay on this trail,” said the ranger.', ['Stay', 'on', 'this', 'trail'], 'Tap the words the ranger said.', 'His exact words: <b>“Stay on this trail.”</b> <b>Said the ranger</b> is outside the marks.', { mark: 'find', hint: 'Only the words inside the marks.' })
   ],
   L3: [
     P(SETOUT, S('Dovid said, “Look!” Yehuda asked, “What is it?”'), ['before Yehuda', 'before Look', 'before What'], 0, 'A new speaker: a new line.'),
     P('Who says the second line?', S('“Are you hurt?” asked the ranger.<br>“No, just wet,” said Tzvi Hirsch.'), ['Tzvi Hirsch', 'the ranger', 'Avrumi'], 0, 'A new line, a new speaker: <b>Tzvi Hirsch</b>.'),
     P(SETOUT, S('Yehuda said, “I am cold.” Binyamin said, “Take my coat.”'), ['before Binyamin', 'before cold', 'before Take'], 0, 'Two speakers: two lines.'),
     B('The ranger asked if they were hurt.', NOQ, 'Not his exact words: no marks.', [], { show: S('“Are you hurt?” asked the ranger.') }),
-    P(RIGHTW, '', ['“Is it far?” asked Dovid.', '“Is it far,” asked Dovid.', '“Is it far”? asked Dovid.'], 0, 'A question keeps its ? inside.')
+    P(RIGHTW, '', ['“Is it far?” asked Dovid.', '“Is it far,” asked Dovid.', '“Is it far”? asked Dovid.'], 0, 'A question keeps its ? inside.'),
+    P(PM, S('“Are you hurt___” asked the ranger.'), [',', '?', '.'], 1, 'He asks: the <b>?</b> goes inside the marks.', { hint: 'Is he telling or asking?' }),
+    P(PM, S('Tzvi Hirsch said___ “I can walk.”'), [':', '.', ','], 2, 'A comma after said: <b>Tzvi Hirsch said, “I can walk.”</b>', { hint: 'What comes right after said?' })
   ],
   big: { label: 'Set out the campfire talk', pic: '/pics/core-c45-b2-ch10.webp', alt: 'Tzvi Hirsch tells the story at the campfire while the ranger holds up the red cap',
     lines: ['<b>Tzvi Hirsch\'s campfire talk for the newsletter, first try:</b>', 'The ranger said we found you Avrumi said thank you Tzvi Hirsch asked can I have my cap'],
@@ -105,7 +112,9 @@ GRU({
     W('Who is right?', '<b>Dovid said, “come with me.”</b> What is wrong?', ['Tzvi Hirsch', 'The period goes outside.'], ['Avrumi', 'Come needs a capital: it starts his words.'], 1, 'His first word gets a capital: <b>Dovid said, “Come with me.”</b>', { c: ['Binyamin', 'The comma goes after the marks.'] }),
     B('Avrumi said that he was cold.', NOQ, 'Not his exact words: no marks.', [], { show: S('Avrumi said, “I am cold.”') }),
     P(WRONG, '', ['“Hurry up” said Yehuda.', '“Hurry up,” said Yehuda.', 'Yehuda said, “Hurry up.”'], 0, 'His words first: a comma inside.'),
-    P('What is missing?', S('The ranger said “Stay close.”'), ['a comma after said', 'a period after said', 'a capital on close'], 0, 'A comma after said: <b>The ranger said, “Stay close.”</b>')
+    P('What is missing?', S('The ranger said “Stay close.”'), ['a comma after said', 'a period after said', 'a capital on close'], 0, 'A comma after said: <b>The ranger said, “Stay close.”</b>'),
+    P(PM, S('“My feet are wet___” said Yehuda.'), ['.', ',', '?'], 1, 'His words first, then said: a comma inside the marks.'),
+    T('Dovid said, We found the cap.', ['We', 'found', 'the', 'cap'], 'Tap the words Dovid said.', 'His exact words: <b>“We found the cap.”</b>', { mark: 'find' })
   ],
   done: { say: 'I can write talk with quotation marks!', pic: '/pics/core-c45-b2-ch5.webp', alt: 'Night under the ledge: the Big Dipper and a far light',
     made: 'The campfire talk', home: 'Write two lines a friend and you said today.' }
