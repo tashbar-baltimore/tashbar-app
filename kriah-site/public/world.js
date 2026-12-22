@@ -345,7 +345,7 @@ export function createWorld(THREE, canvas, opts){
     // he walks up to a door
     // he walks up to a door; it swings open as he comes; he glides through it into the warm light (one move). onIn() when he is through
     toDoor(k, done){ const d=doorW[k], D=doors[k]; if(!d||!D) return done&&done(); for(const o in doors) if(o!==k && doors[o].to) swing(o, false); const side=k==='read'?(Math.random()<.5?-1:1):d.x<0?-1:1, yIn=D.yB+EYE;
-      glide([[side*4.2, EYE, CZ/2-1], [d.x*.9, EYE, CZ+6.5], [d.x, yIn, CZ+1.1], [d.x, yIn, CZ-2.6]], [d.x, yIn+.3, CZ-9], 1700, null, [[.2, () => swing(k, true)], [.78, () => done && done()]]); },   // FLOW 12-22: a quick dash to the door, not a stroll (about 1.3 s to the room's light)   // under 2 s from his tap to the room (FEEDBACK HOS-1218-1: never a wait)
+      glide([[side*4.2, EYE, CZ/2-1], [d.x*.9, EYE, CZ+6.5], [d.x, yIn, CZ+1.1], [d.x, yIn, CZ-2.6]], [d.x, yIn+.3, CZ-9], 1700, null, [[.8, () => done && done()]]); swing(k, true); },   // FLOW 12-22: a quick dash to the door, not a stroll (about 1.3 s to the room's light)   // under 2 s from his tap to the room (FEEDBACK HOS-1218-1: never a wait)
     // back out of a door into the courtyard: he starts in the open doorway, walks out into the light and turns to the palace; the door closes behind him
     fromDoor(k, done){ const D=doors[k]; if(!D) return this.court();
       mode='court'; gateTo=1; gateK=1; const x=(D.x0+D.x1)/2, yIn=D.yB+EYE; D.a=.999; D.to=1;

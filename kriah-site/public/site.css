@@ -1153,3 +1153,4 @@ body.inrun #app{padding-bottom:76px}   /* the last row can scroll clear of the e
 .qrocks{color:#b8860b;font-weight:800}
 .kkfront.inroom .qadult[hidden]{display:flex!important}.kkfront.inroom .qadult[hidden]>*{display:none}   /* FLOW 12-22: the grown-up strip never blinks away between cards */
 .kkbarkey .s{display:none}@media (max-width:760px){.kkbarkey .s{display:inline}}
+.qtop:has(.kkbk){z-index:9}   /* FLOW 12-22: the stop button (under the grown-up key) is above the grown-up strip, so a tap reaches it */

@@ -294,3 +294,14 @@ Other screen tests: `ls kriah-site/tests/play-*.js`. Pictures for your own look:
 - Next: Art Inbox (Drive parentId '1LnxEEeQjSyH_akldye9PqOqn3DpsOq6W', createdTime > '2026-12-18T14:40:00Z') for those 9 names; check each against the order and rules; art/pics webp + catalog row; then quest.js stretch() moves (toes, reach, March back) and gate.js GAMES icons; look at both sizes; issue #1489 comment.
 - Recheck A4: is the Garden's centre a locked "Which picture? Not yet" on day 1? (gate.js `firstOpen` says no; my look may have caught it mid-move.)
 - Waits on: the image account's pictures.
+### GATE FLOW PASS (session_01Ranvkozo5naihC2x6W8TNL, 12-22; branch claude/bold-cray-izautz on claude/kriyah-system; SHIP played before and after)
+- Done: bar.js = the grown-up's ONE place: one key bottom-left on a dark strip on every screen (For grown-ups / Skip the tour / Stop (saved) /
+  a game's Stop; phone: short word), plus one line for the grown-up. The screen's own button stays, invisible, right under the key (tests click it).
+  Grown-up go-buttons (Got it, He said it...) are green on the strip's right end (.qgo.forad); gold is only the boy's (Start, Back).
+- The dash (quest.js dash()): Yanky runs a road at the top to the crown; Not yet drops a rock, his next right answer jumps it and it stays a star;
+  the end card counts the hard ones he got past. Door glide 2.4 -> 1.7 s, gate walk 4.8 -> 3.2 s, doors open 1 s sooner; amber veil, no cream flash.
+- After the lesson the Garden is the one next place (phone: Next-time plaque hidden). Old praise fades before the next card; stretch has a strip line.
+- Pre-existing fails (same on b6ae36a): play-firstminute "Kometz landed" (lesson 1 is Alef+Beis now); play-local "Meet Alef, Beis and Kometz",
+  Veis placement x2, map card, Build locked (timeout). Owners: CURRICULUM/SPINE.
+- NEXT: the Catch end page (plain navy, no key) into the world; the gate's name screen gets the key; the boy's own taps in the lesson
+  (he taps the card to "send" his read?) only with the HoS; stretch stays 5 s (HoS 12-20).

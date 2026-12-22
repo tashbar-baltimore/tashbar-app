@@ -28,11 +28,11 @@ const srv=http.createServer((q,r)=>{const u=q.url.split('?')[0];const f=u.starts
   // many times today is not SOLID until another day: this checks the room, not the system)
   await p.evaluate(()=>{ const S=window.__kriah.K.S, ids=[...new Set(KriahSystem.landSkills(0))], id=ids.filter((x,n)=>n%3===2).pop();   /* the land's last such skill: not read in this lesson */ S.sys.r[id]=[[1,1,0,'l'],[2,1,0,'l'],[3,1,0,'l']]; });
   const room=await p.evaluate(()=>({inroom:!!document.querySelector('.kkfront.inroom'), r:window.__kkr?{key:window.__kkr.key, n:window.__kkr.L.length, lit:window.__kkr.L.filter(l=>l.on).length}:null,
-   door:!!document.querySelector('.qx.kkicon .kkplate'), chest:!!document.querySelector('.qchest.kkicon svg')}));
+   door:!!document.querySelector('.qx.kkbk') && /Stop/.test((document.querySelector('.kkbarkey:not([hidden])')||{}).textContent||''),   /* FLOW 12-22: the way out is the grown-up's one key (bar.js), bottom-left */ chest:!!document.querySelector('.qchest.kkicon svg')}));
   const gl=await p.evaluate(()=>{ const c=document.createElement('canvas'); return !!(c.getContext('webgl2')||c.getContext('webgl')); });
   ok(room.inroom && room.r && room.r.key==='fortress', W+': the lesson opens indoors, in the Letter Fortress room'+(gl?'':' (this test browser has no WebGL: the site rightly falls back to the 2D scene; run it where WebGL works)'));
   ok(room.r && room.r.n===want.of && room.r.lit===want.lit, `${W}: one light per skill of the land (${room.r&&room.r.n} of ${want.of}), lit for the ever-SOLID ones (${room.r&&room.r.lit} of ${want.lit})`);
-  ok(room.door && room.chest, W+': the way out and the chest are floating icons with plates');
+  ok(room.door && room.chest, W+': the way out is the grown-up key (Stop), the chest a floating icon');
   { const k=await p.evaluate(()=>[...document.querySelectorAll('.qlamp')].findIndex(b=>!b.hidden));   // he taps a light: the guide says what it is
     if(k>=0){ await p.click(`.qlamp >> nth=${k}`,{force:true}); await p.waitForTimeout(500); }
     const t=k<0?'':await p.evaluate(()=>(document.querySelector('.kkguide .kkscroll p')||{}).textContent||''), lit=k<0?null:await p.evaluate(k=>window.__kkr.L[k].on,k);
