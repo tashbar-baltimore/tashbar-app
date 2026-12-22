@@ -1101,7 +1101,7 @@
   "due": "2026-12-25"
  },
  {
-  "id": "GR5-BUILD-GR-B",
+  "id": "GR5-BUILD-G5-TAIL",
   "sn": "Grammar, capitals and punctuation",
   "g": "5",
   "m": "BUILD",
@@ -1123,8 +1123,8 @@
    "GRAM.L05.43",
    "MECH.L05.11"
   ],
-  "owner": "GR-B",
-  "rev": "GR-FIX",
+  "owner": "G5-TAIL",
+  "rev": "COORD",
   "due": "2026-12-25"
  },
  {
@@ -1207,24 +1207,6 @@
   "due": "2026-12-26"
  },
  {
-  "id": "GR5-VERIFY-G5-TAIL",
-  "sn": "Grammar, capitals and punctuation",
-  "g": "5",
-  "m": "VERIFY (checks)",
-  "n": 6,
-  "ids": [
-   "grammar/g5-29",
-   "grammar/g5-30",
-   "grammar/g5-31",
-   "grammar/g5-32",
-   "grammar/g5-33",
-   "grammar/g5-34"
-  ],
-  "owner": "G5-TAIL",
-  "rev": "COORD",
-  "due": "2026-12-26"
- },
- {
   "id": "GR5-VERIFY",
   "sn": "Grammar, capitals and punctuation",
   "g": "5",
@@ -1243,6 +1225,24 @@
   ],
   "owner": "GR-BUILD session_019CjfB3zsWm4uSjFBSCM6Mq (build GRAM.L05.13-55, then fix g5-1..30)",
   "rev": "GR-FIX (fresh reviewer agent)",
+  "due": "2026-12-27"
+ },
+ {
+  "id": "GR5-VERIFY-G5-TAIL",
+  "sn": "Grammar, capitals and punctuation",
+  "g": "5",
+  "m": "VERIFY (look)",
+  "n": 6,
+  "ids": [
+   "grammar/g5-29",
+   "grammar/g5-30",
+   "grammar/g5-31",
+   "grammar/g5-32",
+   "grammar/g5-33",
+   "grammar/g5-34"
+  ],
+  "owner": "G5-TAIL",
+  "rev": "COORD",
   "due": "2026-12-27"
  },
  {
