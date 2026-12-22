@@ -167,7 +167,9 @@ module.exports = async function (browser) {
         const i = wrong ? tl.findIndex(t => t !== right) : tl.indexOf(right); await pg.click(`[data-st="${i}"]`);
         await pg.click('#spk'); await pg.waitForTimeout(60); continue; }
       if (ai.kind === 'spell') { const tl = await pg.evaluate(() => window.__ai.tiles), used = []; const want = [];   /* tiles may hold a letter team (sh, tch): take the longest tile that fits */
-        for (let q = 0, u0 = []; q < ai.n.length;) { let b = -1; tl.forEach((t, j) => { if (!u0.includes(j) && ai.n.startsWith(t, q) && (b < 0 || t.length > tl[b].length)) b = j; }); if (b < 0) { want.push(ai.n[q]); q++; continue; } u0.push(b); want.push(tl[b]); q += tl[b].length; }
+        const fit = (q, u0) => { if (q >= ai.n.length) return []; const js = tl.map((t, j) => j).filter(j => !u0.includes(j) && ai.n.startsWith(tl[j], q)).sort((a, b) => tl[b].length - tl[a].length);   /* longest tile first, but back up when it strands the rest (chron + i + cle, not ic) */
+          for (const j of js) { const r = fit(q + tl[j].length, u0.concat(j)); if (r) return [tl[j]].concat(r); } return null; };
+        want.push(...(fit(0, []) || ai.n.split('')));
         if (wrong) { const d = tl.findIndex(t => !ai.n.includes(t)); want[Math.min(1, want.length - 1)] = tl[d]; }
         for (const c of want) { const i = tl.findIndex((t, j) => t === c && !used.includes(j)); used.push(i); await pg.click(`[data-st="${i}"]`); }
         await pg.click('#spk'); await pg.waitForTimeout(60); continue; }

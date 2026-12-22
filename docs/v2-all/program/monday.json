@@ -68,6 +68,8 @@
   "REV-WS4": "session_01DTZeS9JBFNr38SzyewA2MM (claimed 2026-12-22 15:25 UTC): fresh review + look of batch WS4-VERIFY (g4-words ws15-22, ws25, ws27); lock claude/claim-rev-ws4",
   "REV-WS4B": "session_01DTZeS9JBFNr38SzyewA2MM (claimed 2026-12-22 15:37 UTC): fresh review + look of batch WS4-VERIFY-WS1-CONNEC (18 g4-words); lock claude/claim-rev-ws4b",
   "REV-WS5": "session_01DTZeS9JBFNr38SzyewA2MM (claimed 2026-12-22 15:45 UTC): fresh review + look of batch WS5-VERIFY-WS1-CONNEC (14 g5-words); lock claude/claim-rev-ws5",
+  "REV-WS6": "session_01DTZeS9JBFNr38SzyewA2MM (claimed 2026-12-22 15:50 UTC): fresh review + look of batch WS6-VERIFY-WS1-CONNEC (16 g6-words); lock claude/claim-rev-ws6",
+  "REV-WS7": "session_01DTZeS9JBFNr38SzyewA2MM (claimed 2026-12-22 15:55 UTC): fresh review + look of batch WS7-VERIFY-WS1-CONNEC (9 g7-words ws1-9)",
   "PAD-KEYS": "session_01A6aeydztWpWNa5jWaPmiTk (claimed 2026-12-22 06:22 UTC): adopt COORD-ROUTE-6 PAD-KEYS.patch into PV.pad, re-run the robot on the pad lessons; lock claude/claim-pad-keys",
   "M4-VER": "session_01A6aeydztWpWNa5jWaPmiTk (taken over 2026-12-22 06:30 UTC from L-45-PV session_01BjtXCU9FTcXa3q6z37jCsb, no commit since 12-21 17:52, two-hour rule): M4-VERIFY (checks) g4-math pv5a pv5b pv5c pv5d fact12 expr5 cmp5 word5 fact5 ang5 efr5 mix5 afr5 dec5 unit5 area5 plot5 neg5: rules check and robot play at 1366 and 390 on current files, fix what fails; lock claude/claim-m4-verify",
   "GR2-FIX": "G5-TAIL session_018i8rBwim55m2qdX1ffV1cc took the VERIFY (checks) replays over 2026-12-22 09:00 UTC (quiet since 06:23, nothing unmerged); was: session_01AAtYykvnPrEcxqcoYczSUf (taken over 2026-12-22 05:25 UTC from GR-FIX, no grammar commit since 02:53): grammar g2 FIX (done: M7c g2-9; S1 g2-10, g2-32, g2-33; g2-2 scene back) and GR2 VERIFY (checks); lock claude/claim-gr2-fix; handoff pieces/GR2-FIX-HANDOFF.md",
@@ -78,7 +80,8 @@
   "G-MARKET": "session_01GJ5WbA9FXJW8r1h6nzc8Bk: MKT-REV (MARKET-REVIEW.patch) then the Market Street upgrade; took over from M5 (quiet since 12-20) 2026-12-22 14:30 UTC",
   "G-SNOW": "session_01GJ5WbA9FXJW8r1h6nzc8Bk: Snowline upgrade (bends, moguls, sections, GFX kit, humor/suspense), claimed 2026-12-22 14:00 UTC, branch claude/admiring-lamport-s63kus",
   "MK-WORDS": "session_0185JPkzCFZBgsyJp5EzAx6Q: REV-MK words must-fixes in g0-math which + kreview; DONE 15:18 UTC, robot play FAILS 0; needs a words re-read by another seat",
-  "REV-M2": "session_0185JPkzCFZBgsyJp5EzAx6Q: fresh review + look (1366 and 390) of M2-VERIFY-L23-VER, 27 g2-math lessons; look reviewer L-45 quiet since 12-21 17:52; claimed 2026-12-22 15:25 UTC; lock claude/claim-rev-m2",
+  "REV-M3G": "session_0185JPkzCFZBgsyJp5EzAx6Q: fresh review + look (1366 and 390) of M3-VERIFY-L23-G3, 16 g3-math lessons built by L23-G3; claimed 2026-12-22 15:56 UTC; lock claude/claim-rev-m3g",
+  "REV-M2": "session_0185JPkzCFZBgsyJp5EzAx6Q: fresh review + look (1366 and 390) of M2-VERIFY-L23-VER, 27 g2-math lessons; look reviewer L-45 quiet since 12-21 17:52; claimed 2026-12-22 15:25 UTC; lock claude/claim-rev-m2; DONE 15:50 UTC rev-m2-1.json 27/27 pass, add2 hint fixed",
   "REV-M1": "session_0185JPkzCFZBgsyJp5EzAx6Q: fresh review + look (1366 and 390) of M1-VERIFY, 26 g1-math lessons, on current files; taken from reviewer seat L-23 (quiet since 12-21 16:05); claimed 2026-12-22 14:58 UTC; lock claude/claim-rev-m1; DONE 15:12 UTC rev-m1-1.json 26/26 pass, 0 wrong",
   "REV-MK": "session_0185JPkzCFZBgsyJp5EzAx6Q: fresh review + look (1366 and 390) of MK-VERIFY, 22 g0-math lessons, on current files; taken from reviewer seat L-23 (quiet since 12-21 16:05); claimed 2026-12-22 15:00 UTC; lock claude/claim-rev-mk",
   "G-MKT": "handed to G-MARKET / MKT-REV (session_01GJ5WbA9FXJW8r1h6nzc8Bk claimed first): session_0185JPkzCFZBgsyJp5EzAx6Q built the street-life proof (dafca0b5f, market.js FAILS 0) and left the seat",
@@ -108,7 +111,7 @@
   "REV-G-YARD": "session_01MRZDZHk8im3V1Ht77Q2AZP (the G-CART seat, not the Yard builder): fresh review of the G-YARD upgrade 8eac4d116; lock claude/claim-rev-g-yard; file docs/v2-gallery/reviews/yard-gyard-rev1.json; DONE 12-22: 0 wrong, ships, 2 must-fix (firework size/height, stacked texts)",
   "REV-G-BAKE": "session_01MRZDZHk8im3V1Ht77Q2AZP (the G-CART seat, not the Bakery builder): fresh review of the G-BAKE upgrade (step 1 + Ticket Rush); lock claude/claim-rev-g-bake; file docs/v2-gallery/reviews/bakery-gbake-rev1.json; DONE 12-22: 0 wrong, ships, 2 must-fix (rush cake slide-in, box miss line)",
   "GR4-11-QA": "session_01T4M7XnxwNNWQ3U8iGRXqJ7 (claimed 2026-12-22 14:49 UTC; GR4-FIX quiet since 06:00): grammar/g4-11 QA fix (MONDAY section 3); lock claude/claim-g4-11-qa",
-  "REV-M3": "session_01T5wrcmCmzQTWTknGobFeSf (seat L23-G3; claimed 2026-12-22 16:10 UTC; its look reviewer L-45 quiet since 12-21 17:52): fresh review + look as a boy at 1366 and 390 of batch M3-VERIFY-L23-VER (13 g3-math lessons div1-4, pat1, times1-5, sq1, time3, unit3; I built none of them); lock claude/claim-rev-m3"
+  "REV-M3": "session_01T5wrcmCmzQTWTknGobFeSf (seat L23-G3; claimed 2026-12-22 15:55 UTC; its look reviewer L-45 quiet since 12-21 17:52): fresh review + look as a boy at 1366 and 390 of batch M3-VERIFY-L23-VER (13 g3-math lessons div1-4, pat1, times1-5, sq1, time3, unit3; I built none of them); lock claude/claim-rev-m3"
  },
  "owner": {
   "Math": {
