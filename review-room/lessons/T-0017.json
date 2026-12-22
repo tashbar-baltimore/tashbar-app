@@ -792,9 +792,9 @@
   "g10_interesting": 4,
   "g11_connection": 5,
   "g12_independentProof": 4,
-  "scoredBy": "fresh reviewer (did not write it)",
+  "scoredBy": "fresh reviewer RR-G23 re-review (did not write it); proof check of the changed questions",
   "scoredVersion": 6,
-  "date": "2026-12-15",
+  "date": "2026-12-22",
   "fixedAfterScoring": [
    "14 Dec 2026: audit upgrade: review page from Grade 2, 12 twins with two twins scenes, a build-the-because scene, hook cut to 20 words, balanced answer lengths, wrong choices about things on the page; pictures that show the answer or the next page shown after he answers.",
    "15 Dec 2026 upgrade review: every must-fix and most should-fixes applied.",
@@ -809,10 +809,6 @@
    },
    {
     "q": "Why does Avi jump up on the bench?",
-    "ok": "yes"
-   },
-   {
-    "q": "Why does Eli stand on his chair?",
     "ok": "yes"
    },
    {
@@ -864,19 +860,11 @@
     "ok": "yes"
    },
    {
-    "q": "Why can't Naftali sleep?",
-    "ok": "yes"
-   },
-   {
     "q": "Why can’t Dov sleep?",
     "ok": "yes"
    },
    {
     "q": "How has Naftali changed?",
-    "ok": "yes"
-   },
-   {
-    "q": "How has Yossi changed?",
     "ok": "yes"
    },
    {
@@ -912,11 +900,23 @@
     "ok": "yes"
    },
    {
-    "q": "What is Gavriel like?",
+    "q": "What happens because Gavriel owns up and acts fast?",
     "ok": "yes"
    },
    {
-    "q": "What happens because Gavriel owns up and acts fast?",
+    "q": "Why can't Naftali sleep?",
+    "ok": "yes"
+   },
+   {
+    "q": "Why does Eli stand on his chair?",
+    "ok": "yes"
+   },
+   {
+    "q": "How has Yossi changed?",
+    "ok": "yes"
+   },
+   {
+    "q": "What is Gavriel like?",
     "ok": "yes"
    }
   ],

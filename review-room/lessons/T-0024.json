@@ -726,9 +726,9 @@
   "g10_interesting": 4,
   "g11_connection": 4,
   "g12_independentProof": 4,
-  "scoredBy": "fresh reviewer, delta review of changedQs (did not write it)",
+  "scoredBy": "fresh reviewer RR-G23 re-review (did not write it); proof check of the changed questions",
   "scoredVersion": 5,
-  "date": "2026-12-18",
+  "date": "2026-12-22",
   "wrongAnswers": [],
   "proofCheck": [
    {
@@ -764,14 +764,6 @@
     "ok": "yes"
    },
    {
-    "q": "What does Chaim say kept him?",
-    "ok": "yes"
-   },
-   {
-    "q": "What does Leibel say kept him?",
-    "ok": "yes"
-   },
-   {
     "q": "Was Dovid's first idea right?",
     "ok": "yes"
    },
@@ -781,10 +773,6 @@
    },
    {
     "q": "What does Gavriel think about missing the start?",
-    "ok": "yes"
-   },
-   {
-    "q": "Did Chaim forget the club? Say it with proof.",
     "ok": "yes"
    },
    {
@@ -812,11 +800,6 @@
     "ok": "yes"
    },
    {
-    "q": "Now YOU: was Yossi's day really ruined? Say your view from the clues.",
-    "ok": "yes",
-    "note": "'He cheered for the fast one.' is a weaker proof alone but still shows Ari having fun."
-   },
-   {
     "q": "How does Mendy see the dove?",
     "ok": "yes"
    },
@@ -842,6 +825,22 @@
     "q": "What really happened to the bell?",
     "ok": "yes",
     "note": ""
+   },
+   {
+    "q": "What does Chaim say made him late?",
+    "ok": "yes"
+   },
+   {
+    "q": "What does Leibel say made him late?",
+    "ok": "yes"
+   },
+   {
+    "q": "Now YOU: was it the worst day ever for everyone? Use the clues.",
+    "ok": "yes"
+   },
+   {
+    "q": "Did Chaim forget the club? Say it with proof.",
+    "ok": "yes"
    },
    {
     "q": "Now YOU: why do you think Chaim is late? Take a guess. There are no clues yet.",

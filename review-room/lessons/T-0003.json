@@ -734,9 +734,9 @@
   "g10_interesting": 4,
   "g11_connection": 4,
   "g12_independentProof": 4,
-  "scoredBy": "fresh reviewer, delta review of changedQs (did not write it)",
+  "scoredBy": "fresh reviewer RR-G23 re-review (did not write it); proof check of the changed questions",
   "scoredVersion": 6,
-  "date": "2026-12-18",
+  "date": "2026-12-22",
   "wrongAnswers": [],
   "proofCheck": [
    {
@@ -788,10 +788,6 @@
     "ok": "yes"
    },
    {
-    "q": "Chaim crosses out Avi's idea. What is his proof?",
-    "ok": "yes"
-   },
-   {
     "q": "Shmuli crosses out Dovi's idea. What is his proof?",
     "ok": "yes"
    },
@@ -804,10 +800,6 @@
     "ok": "yes"
    },
    {
-    "q": "Why does the clock stop? Say it with proof.",
-    "ok": "yes"
-   },
-   {
     "q": "Is Naftali's idea proved?",
     "ok": "yes",
     "note": "Both the scene 15 and nextDay versions checked; 'Yes. A cold wind blew' is a fair trap (true fact, wrong reason)."
@@ -816,10 +808,6 @@
     "q": "Is Gavriel's idea proved?",
     "ok": "yes",
     "note": ""
-   },
-   {
-    "q": "What does Chaim know about the kite?",
-    "ok": "yes"
    },
    {
     "q": "What does Abba know about the milk?",
@@ -835,6 +823,18 @@
    },
    {
     "q": "What else could explain the flat dough?",
+    "ok": "yes"
+   },
+   {
+    "q": "What does Chaim know about when the kite got stuck?",
+    "ok": "yes"
+   },
+   {
+    "q": "Chaim crosses out Avi's idea. What is his proof?",
+    "ok": "yes"
+   },
+   {
+    "q": "Why does the clock stop? Say it with proof.",
     "ok": "yes"
    }
   ],

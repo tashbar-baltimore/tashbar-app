@@ -25,7 +25,8 @@
       tk.forEach(function (t, i) { cur.push(t); (t.match(/["\u201c\u201d]/g) || []).forEach(function (c) { inQ = c === '\u201c' ? true : c === '\u201d' ? false : !inQ; });
         var tail = false; if (inQ) for (var k = i + 1; k <= i + 2 && k < tk.length; k++) if (/["\u201d]/.test(tk[k])) { tail = true; break; }
         if (!tail && /[.!?;:]["\u201d\u2019'*)]*$/.test(t) && !/^["\u201c\u2018']*(Mr|Mrs|Ms|Dr|St)\.$/i.test(t)) { out.push({ t: cur.join(' '), br: false }); cur = []; } });
-      if (cur.length) out.push({ t: cur.join(' '), br: false }); if (out.length && li < String(text).split('\n').length - 1) out[out.length - 1].br = true; });
+      if (cur.length) out.push({ t: cur.join(' '), br: false }); else if (out.length && !tk.length) out[out.length - 1].gap = true;   /* a blank line: a gap, so stanzas and paragraphs show (RR-G45) */
+      if (out.length && li < String(text).split('\n').length - 1) out[out.length - 1].br = true; });
     return out; };
   /* RR-PLAYER 2026-12-22 (fresh review RR-G23): the Review Room marks are drawn, never shown raw: a line "# Food for Birds" is a heading,
      "^ A cardinal in snow." a caption under the picture, *feeder* a bold word (t0030 teaches headings, bold words and captions) */
@@ -33,7 +34,7 @@
   var lineKind = function (t) { return /^#\s/.test(t) ? 'rdh' : /^\^\s/.test(t) ? 'rdcap' : ''; };
   var strip = function (t) { return String(t).replace(/^[#^]\s+/, ''); };
   var groups = function (a) { return a.proofAll ? [].concat(a.proof).map(function (p) { return [].concat(p); }) : [[].concat(a.proof).reduce(function (x, y) { return x.concat(y); }, [])]; };
-  var proves = function (s, list) { return list.some(function (p) { return has(s, p) || ((norm(s).split(' ').length >= 3 || /[.!?]["\u201d\u2019']*$/.test(s)) && has(p, s));   /* a card inside a proof counts when it is a real part of a sentence (3+ words, or it ends one: "West." in t0025); a heading like 'Beavers' is not proof (t0038) */ }); };
+  var proves = function (s, list) { return list.some(function (p) { return has(s, p) || ((norm(s).split(' ').length >= 3 || /\.["\u201d\u2019']*$/.test(s)) && has(p, s));   /* RR-G45: a short call or question ('Elchanan!', 'Test?') is not proof; a short sentence inside the proof is ('That way. West.') */   /* a card inside a proof counts when it is a real part of a sentence (3+ words, or it ends one: "West." in t0025); a heading like 'Beavers' is not proof (t0038) */ }); };
 
   var short8 = function (t) { return String(t).replace(/<[^>]+>/g, '').split(/[.!?]/).every(function (x) { return x.trim().split(/\s+/).filter(Boolean).length <= 8; }); };
   var big = function (t, fall) { return short8(t) ? STAGE.say(esc(t)) : STAGE.say(fall) + '<div class="rdq">' + esc(t) + '</div>'; };
@@ -52,7 +53,7 @@
             var b = bold || /^[^\w*]*\*/.test(w); bold = b && !/\*[^\w*]*$/.test(w); return '<button class="rdw' + (b ? ' rdb' : '') + '" data-rw="' + i + '">' + esc(w.replace(/\*/g, '')) + '</button>'; }).join(' ').trim()
           : mk(esc(strip(s.t)));
         var el = (tap === 's' ? '<button class="rds' + on + (lk ? ' ' + lk : '') + '" data-rs="' + k + '">' + inner + '</button>' : '<span class="rds' + on + (lk ? ' ' + lk : '') + '">' + inner + '</span>');
-        return lk ? '<span class="rdline ' + lk + '">' + el + '</span>' : el + (s.br ? '<br>' : ' '); }).join('') + '</div>'; };
+        return lk ? '<span class="rdline ' + lk + '">' + el + '</span>' : el + (s.br ? '<br>' + (s.gap ? '<span class="rdgap"></span>' : '') : ' '); }).join('') + '</div>'; };
     /* a word tap is right only inside the answer's own words in the story (RR-G23: "Shmuli" anywhere counted for "Shmuli read ten books") */
     var spanOf = function (words, ans) { var W = words.map(function (w) { return norm(w); }), ok = {}, any = false;
       ans.forEach(function (x) { var A = norm(x).split(' ').filter(Boolean); if (!A.length) return;
@@ -71,7 +72,7 @@
           var miss = false, stage = choices ? 0 : 1, got = {}, gHit = {}, nextT = null;
           it._toProof = function () { if (stage === 0 && nextT) { clearTimeout(nextT); nextT = null; stage = 1; paint(); } };
           var paint = function () {
-            var ask = stage === 0 ? 'Read it. Tap the answer.' : G ? (a.proofAll ? 'Now tap the 2 sentences that show it.' : 'Now show me where it says so.') : 'Tap the answer in the story.';
+            var ask = stage === 0 ? 'Read it. Tap the answer.' : G ? (a.proofAll ? 'Now tap the ' + G.length + ' sentences that show it.' : 'Now show me where it says so.') : 'Tap the answer in the story.';
             PV.show(sc, head + STAGE.say(ask) + '<div class="rdq">' + esc(a.q) + (stage === 1 && choices ? '<span class="rdans">' + esc(a.answer) + ' ✔</span>' : '') + '</div>' +
               pageHtml(text, leaf, stage === 1 ? (G ? 's' : 'w') : '') + (stage === 0 ? '<div class="picks">' + choices.map(function (c, i) { return '<button class="pk" data-c="' + i + '">' + esc(c) + '</button>'; }).join('') + '</div>' : ''));
             PV.$$('[data-rs]').forEach(function (b) { if (got[b.dataset.rs]) b.classList.add('pick'); });
@@ -126,7 +127,7 @@
     var prove = function (sc, t) {
       var ss = sents(t.text), G = t.choices ? groups(t) : null, on = ss.map(function (x) { return G ? G.some(function (g) { return proves(x.t, g); }) : has(x.t, t.answer); });
       var line = '', paint = function (st) { PV.show(sc, STAGE.say('My turn. Watch me prove it.') + '<div class="rdq">' + esc(t.q) + (st >= 2 ? '<span class="rdans">' + esc(t.answer) + ' ✔</span>' : '') + '</div>' +
-        '<div class="rdpage">' + ss.map(function (x, k) { var lk = lineKind(x.t), el = '<span class="rds' + (st >= 3 && on[k] ? ' show' : '') + (lk ? ' ' + lk : '') + '">' + mk(esc(strip(x.t))) + '</span>'; return lk ? '<span class="rdline ' + lk + '">' + el + '</span>' : el + (x.br ? '<br>' : ' '); }).join('') + '</div>' +
+        '<div class="rdpage">' + ss.map(function (x, k) { var lk = lineKind(x.t), el = '<span class="rds' + (st >= 3 && on[k] ? ' show' : '') + (lk ? ' ' + lk : '') + '">' + mk(esc(strip(x.t))) + '</span>'; return lk ? '<span class="rdline ' + lk + '">' + el + '</span>' : el + (x.br ? '<br>' + (x.gap ? '<span class="rdgap"></span>' : '') : ' '); }).join('') + '</div>' +
         (t.choices && st < 3 ? '<div class="picks">' + t.choices.map(function (c) { return '<span class="pk' + (st >= 2 && c === t.answer ? ' pick' : '') + '">' + esc(c) + '</span>'; }).join('') + '</div>' : '') + '<ol class="demo rdone" id="dmo">' + (line ? '<li>' + esc(line) + '</li>' : '') + '</ol>'); };
       var lines = [[1, 'First I read the question.'], [2, t.choices ? 'I tap the answer.' : 'I find the answer.'], [3, G ? 'Now I tap where it says so.' : 'It is right here in the story.'], [3, 'The story shows it. That is my proof.']], k = 0;
       var step = function () { if (k >= lines.length) { PV.next('Your turn! I will help', PV.go); return; } var l = lines[k++]; line = l[1]; paint(l[0]); STAGE.tone([[560 + k * 40, .05, .08, 'triangle']]); STAGE.speakThen(l[1], step, { min: 1400 }); };
@@ -164,13 +165,13 @@
       else if (s.type === 'twins') S.push({ id: id('twin'), sec: 'together', label: 'One more like it', run: function (sc) {
         var list = missed.splice(0); if (!list.length) { PV.go(); return; } var i = 0, one = function () { if (i >= list.length) { PV.go(); return; } var it = twinItem(list[i][0], null, list[i][1]); PV.nextHint = it.hint ? [esc(it.hint), true] : null; PV.ask(sc, it, 'learn', function () { i++; one(); }, { head: H('One more like it · ' + (i + 1) + ' of ' + list.length) }); }; one(); } });
       else if (s.type === 'because') S.push({ id: 'we-proof', sec: 'together', label: 'Say it with proof', run: function (sc) { PV.ask(sc, because(s), 'learn', PV.go); } });
-      else if (s.type === 'case') { caseAsks = s.asks.map(function (a) { return { text: s.text, P: P, a: a }; });
-        S.push({ id: 'practice', sec: 'practice', label: 'Try it', run: function (sc) {   /* RR-PLAYER: a try of about 6 (TEACH-PRACTICE-DEEPEN 1b): the case, then a new short story for each of its questions */
+      else if (s.type === 'case') { var first = !caseAsks.length; caseAsks = caseAsks.concat(s.asks.map(function (a) { return { text: s.text, P: P, a: a }; }));   /* RR-G45: a lesson with two Try it stories plays both */
+        if (first) S.push({ id: 'practice', sec: 'practice', label: 'Try it', run: function (sc) {   /* RR-PLAYER: a try of about 6 (TEACH-PRACTICE-DEEPEN 1b): the case, then a new short story for each of its questions */
           var q = caseAsks.map(function (c) { return function () { return askItem(c.text, c.P, c.a, {}); }; })
             .concat(caseAsks.filter(function (c) { return c.a.twin; }).map(function (c) { return function () { return twinItem(c.a.twin, null, c.a.kind); }; }))
             .concat(tryMore().map(function (m) { return function () { return askItem(m.s.text, { src: pic(m.s.pic), alt: m.s.alt }, m.a, {}); }; }));
           var i = 0;   /* each call is the next question: a miss shows why, then a new one (no question twice in a row) */
-          PV.ladder(sc, [{ name: 'Try it: ' + (s.title || '').replace(/^New [a-z]+: /i, ''), n: Math.min(6, q.length), gen: function () { return q[i++ % q.length](); } }], PV.go); } }); }
+          PV.ladder(sc, [{ name: sc0.filter(function (x) { return x.type === 'case'; }).length > 1 ? 'Try it' : 'Try it: ' + (s.title || '').replace(/^New [a-z]+: /i, ''), n: Math.min(6, q.length), gen: function () { return q[i++ % q.length](); } }], PV.go); } }); }
       else if (s.type === 'check') checkS = s;
     });
     /* MIXED REVIEW (no game level follows yet): today's skill twice (the case's twin stories), earlier lessons of his grade three times (L.mix, made by rr2stage.js) */
@@ -221,6 +222,6 @@
     '.rdtap{font-size:20px;font-weight:700;color:#2c6aad;margin:2px 0 0}.rdans{font-size:21px;font-weight:800;color:#2e7d32;margin:4px 0 0}.rdhook p,.rdhook{font-size:22px;margin:6px 0}' +
     '.rdone{list-style:none;padding:0;font-size:22px;font-weight:700;color:#2c6aad;min-height:3em}mark.rdhl{background:#ffe08a;border-radius:6px;padding:0 3px}.rdbec{font-size:21px;margin:8px 0;line-height:1.6}.rdbec span{display:inline-block;min-width:80px;border-bottom:3px solid #e6b400;font-weight:700}' +
     '.rdbook{display:grid;gap:10px;margin:6px 0 10px}.rdleaf{display:grid;grid-template-columns:120px 1fr;gap:10px;align-items:center}.rdleaf img{width:120px;border-radius:10px}.rdleaf .rdpage{font-size:17px;margin:0}' +
-    '.rdline{display:block;margin:2px 0}.rdline.rdh{font-size:1.12em;font-weight:900;color:#1f4f86}.rdline.rdcap{font-size:.85em;font-style:italic;color:#5b5b5b}b.rdb,.rdw.rdb{font-weight:900}' +
+    '.rdgap{display:block;height:.6em}.rdline{display:block;margin:2px 0}.rdline.rdh{font-size:1.12em;font-weight:900;color:#1f4f86}.rdline.rdcap{font-size:.85em;font-style:italic;color:#5b5b5b}b.rdb,.rdw.rdb{font-weight:900}' +
     '@media (max-width:700px){.rdpage{font-size:19px;padding:10px 12px;line-height:1.6}.rdleaf{grid-template-columns:80px 1fr}.rdleaf img{width:80px}}';
 })();
