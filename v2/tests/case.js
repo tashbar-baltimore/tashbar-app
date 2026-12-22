@@ -98,7 +98,7 @@ module.exports = async function (browser) {
     const tag = w + 'x' + h + ' ' + lv;
     try {
       await pg.goto('http://v2.test/games/case/index.html?lv=' + lv); await pg.waitForFunction(() => window.__case, null, { timeout: 60000 });
-      let witness = false, pace = 0, big = 0, missed = 0, sent = 0, sawWhy = false, keyOnPage = false, small = ''; const seen = {}; let twice = false, teach = '';
+      let chasePts = [], cheers = new Set(), witness = false, pace = 0, big = 0, missed = 0, sent = 0, sawWhy = false, keyOnPage = false, small = ''; const seen = {}; let twice = false, teach = '';
       for (let k = 0; k < docs; k++) {
         await pg.waitForFunction(() => { const s = window.__case.state(); return !s.R || s.armed; }, null, { timeout: 90000 });
         const s = await pg.evaluate(() => { const s = window.__case.state(); return { R: !!s.R, cur: s.cur, again: /Again/.test((document.querySelector('.cf-dochead small') || {}).textContent || ''), seq: s.seq }; });
@@ -107,6 +107,7 @@ module.exports = async function (browser) {
         pace = Math.max(pace, await pg.evaluate(() => window.__case.W.paceNow()));
         if (await pg.evaluate(lv => window.__case.W.visitors() > 0 && (lv === 'S1' ? /The clerk/ : /The baker/).test((document.querySelector('#case') || {}).textContent || ''), lv)) witness = true;
         if (await pg.evaluate(() => /big clue/.test((document.querySelector('.cf-dochead small') || {}).textContent || ''))) { await pg.waitForTimeout(1500); big = Math.max(big, await pg.evaluate(() => window.__case.W.darkness())); }
+        { const c = await pg.evaluate(() => window.__case.W.chasing()); if (typeof c === 'number' && c > 0) chasePts.push(c); }
         const id = s.cur.lv + ':' + s.cur.i; if (!s.again && seen[id]) twice = true; seen[id] = 1;
         small = small || await pg.evaluate(() => { const b = [...document.querySelectorAll('.cf-doc button:not(:disabled), .cf-hear, .cf-how')].find(b => b.getBoundingClientRect().height < 63.5); return b ? b.className + ' ' + Math.round(b.getBoundingClientRect().height) + 'px' : ''; });
         const m = (!s.again && miss.indexOf(k) >= 0) || (missAgain && s.again && missed === 1); if (m) missed++; sent++;
@@ -142,6 +143,13 @@ module.exports = async function (browser) {
         if (up) out.oks.push('Case ' + tag + ': the bell climbs with each lantern (' + rt.slice(0, 4).join(', ') + ')'); else out.fails.push('Case ' + tag + ': the bell does not climb lantern by lantern (' + rt.slice(0, 6).join(', ') + ')'); }
       if (docs >= 30 && !(pace > 1.5)) out.fails.push('Case ' + tag + ': the walkers never speed up with his streak (pace ' + pace + ')'); else if (docs >= 30) out.oks.push('Case ' + tag + ': the walkers speed up with his streak (pace up to ' + pace.toFixed(2) + ')');
       if (docs >= 30) { if (big < 0.5) out.fails.push('Case ' + tag + ': the last 3 notes are not the big clue (darkness ' + big.toFixed(2) + ')'); else out.oks.push('Case ' + tag + ': the last 3 notes are the big clue (the street darkens to ' + big.toFixed(2) + ')'); }
+      /* G-CASE (MONDAY 2026-12-22): the big clue is a chase: the wind takes the note, each right answer closes the gap, the last one catches it */
+      if (docs >= 30) { await pg.waitForTimeout(1200); const cl = await pg.evaluate(() => window.__case.W.chaseLog()), closes = chasePts.length >= 2 && chasePts[chasePts.length - 1] < chasePts[0];
+        if (cl.caught >= 1 && closes) out.oks.push('Case ' + tag + ': the runaway note: the gap closes (' + chasePts.map(x => x.toFixed(1)).join(' > ') + ') and the last right answer catches it');
+        else out.fails.push('Case ' + tag + ': the runaway note chase did not close and catch (' + JSON.stringify(cl) + ' ' + chasePts.join(',') + ')'); }
+      /* CHIZUK: the shared praise names what he found (the mistake, a clean note, the missing mark ...) */
+      if (docs >= 30) { (await pg.evaluate(() => (window.STAGE && STAGE.cheerLog) || [])).forEach(l => cheers.add(l)); const named = [...cheers].filter(l => /mistake|clean note|mark|word|spelling|order|every one/i.test(l));
+        if (named.length) out.oks.push('Case ' + tag + ': praise names what he found ("' + named[0] + '")'); else out.fails.push('Case ' + tag + ': praise never names what he found (' + [...cheers].slice(0, 4).join(' / ') + ')'); }
       if (docs >= 30) {
         await pg.waitForSelector('.gk-payok, .cf-endcard', { timeout: 60000 }).catch(() => {});
         if (20 - missed >= 16) {   /* GSHARED: a passed run shows the payoff first: the place, its people cheering, the stars, one line */

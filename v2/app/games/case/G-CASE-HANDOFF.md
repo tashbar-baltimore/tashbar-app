@@ -1,0 +1,32 @@
+# G-CASE: The Case Files upgrade (MONDAY section 2) — HANDOFF
+
+| Field | Value |
+|---|---|
+| Seat / session | G-CASE / session_01BjE2Dd2td9DSo8foH29uof (claimed 2026-12-22 13:58 UTC) |
+| Lock branch | `claude/claim-g-case` |
+| Work branch | `claude/epic-knuth-vdui4r` (based on `claude/v2-all` 31cbe02a1) |
+| HoS ask, his words | "Upgrade ALL games to be genuinely exciting, immersive and replayable: fast movement, academic decisions, humor, suspense, age-appropriate danger, satisfying victories and authentic varied chizuk." |
+| Files I own | `v2/app/games/case/` (game.js, world.js, case.css), `v2/tests/case.js` |
+| Not mine | `stage/stage.js` (CHIZUK), `stage/gfx-kit.js` (GFX-KIT), `stage/game-kit.js` |
+
+## Done (2026-12-22)
+1. **Graphics (REV3 scored 2: the 8 GAME-E4-4 pictures were in `art/` but unused).** Now used:
+   - Post Office, Herald, Town Hall, Print Shop wear their painted fronts (`world.js` `hall(..., front)`; the hall is as tall as the 3:2 painting; the code door/windows and the plain paper-stack boxes are gone). The post and Herald signs ride on the roof edge.
+   - Opening scenes 2 and 3 are the dusk street and square (`game-e4-story-street/-square`; Reb Tzvi and the boys are painted in, so no cut-outs on top). Payoffs on those backdrops add only people who are NOT painted in (never one person twice).
+   - Chapter 7 payoff: the painted Lantern Bridge (`game-e4-bridge`, Reb Ephraim on it) + the boys.
+   - The case board is the painted cork board (`game-e4-caseboard`, `case.css .cf-board`).
+2. **Suspense + movement: THE RUNAWAY NOTE.** In the big clue (last 3 notes) the wind snatches Reb Tzvi's note; it tumbles down the street ahead. Each right answer closes the gap; a miss is a funny gust (it lifts higher and further; nothing lost); the last right answer catches it: it swoops in front of him, spins, sparks and fireworks. No timer: it moves only when he answers. Calm: smaller wobble, the kit cuts particles. (`world.js` `chase/chaseTo/gust/chaseTick`; `game.js` next/right/miss.)
+3. **Humor:** Reb Tzvi's chase lines rotate (start / gust / closer / caught), warm, never about a wrong answer (`CHASE` in game.js). Not in chapter tests (their strip shows the pins).
+4. **Victories:** GFX-kit fireworks (shared pooled particles, `gfx-kit.js fx`) at every streak name (3, 5, 8, 12, 16 in a row), at each case note, at the catch, and on a won run.
+5. **Chizuk:** `STAGE.right(el, { what })` names what he found: the mistake / a clean note / the missing mark / the right word / the right spelling / the right order / every one.
+6. **Test** `v2/tests/case.js`: the M1 and S1 full runs now also check the chase closes and catches, and that praise names what he found.
+
+## Checks
+- 2026-12-22 ~15:45 UTC: `node v2/tests/case.js` 28 ok, 0 FAIL (new: chase 7.0 > 5.0 > 3.1 then caught, at 1366 M1 and 390 S1; praise named "You found a clean note!"). Bug the new check caught and fixed: a zoomed last answer ended the run before the 0.9 s catch finished.
+- `node v2/tests/case.js` (about 8 minutes: full runs at 1366 and 390).
+- Look: `V2_OUT=<dir> node v2/build.js`, serve `<dir>`, open `/games/case/index.html?lv=M1`; answer 17 to reach the big clue.
+- Simulated only (headless SwiftShader); **no real Chromebook FPS yet** (Dot).
+
+## Exact next step
+1. A fresh review (not this session) of the chase, fronts and fireworks at 1366 and 390 (REV4 in the old card); then fix what it sends back.
+2. Then: the miss in the street could make a townsman read the wrong note and walk the wrong way (comic, older boys); a witness at c3-c5 needs cut-outs (none in art/).
