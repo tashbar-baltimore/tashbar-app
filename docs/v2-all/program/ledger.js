@@ -90,7 +90,7 @@ function row(s, g, r) {
   const req = MON.required.indexOf(s.name) >= 0;
   let mon, why = '';
   if (!built.startsWith('yes')) { mon = 'BUILD'; why = built === 'planned' ? 'planned, not built' : 'not written'; }
-  else if (rr && !a) { mon = 'BUILD'; why = 'Review Room only: build it on the shared stage (a reading/ page)'; }
+  else if (rr && !a && built !== 'yes') { mon = 'BUILD'; why = 'Review Room only: build it on the shared stage (a reading/ page)'; }
   else if ((a && !a.ok && !rStale) || (a && mb.length)) { mon = 'FIX'; why = rules; }
   else if (pl && !pl.both && !pStale) { mon = 'FIX'; why = 'play: ' + (pl.fails[0] || 'did not reach Done at both sizes'); }
   else if (!h) { mon = 'CONNECT GAME'; why = r.game ? 'named, not wired: ' + r.game : 'no game half'; }

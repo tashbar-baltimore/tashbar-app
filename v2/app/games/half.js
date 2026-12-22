@@ -680,7 +680,6 @@
     'reading/r8-1': { game: 'word-tower', name: 'The Word Tower', skill: 'RDG.L08.01', does: 'guide the boat: theme across a long story' },
     'reading/r8-2': { game: 'word-tower', name: 'The Word Tower', skill: 'RDG.L08.02', does: 'guide the boat: explain a quote' },
     'reading/r8-3': { game: 'word-tower', name: 'The Word Tower', skill: 'RDG.L08.03', does: 'guide the boat: history through a novel' },
-<<<<<<< HEAD
     'reading/t0009': { game: 'word-tower', name: 'The Word Tower', skill: 'RDG.RR0009.L02', does: 'guide the boat: retell it' },
     'reading/t0016': { game: 'word-tower', name: 'The Word Tower', skill: 'RDG.RR0016.L02', does: 'guide the boat: when trouble comes' },
     'reading/t0023': { game: 'word-tower', name: 'The Word Tower', skill: 'RDG.RR0023.L02', does: 'guide the boat: how they see it' },
@@ -730,10 +729,8 @@
     'reading/t0036': { game: 'word-tower', name: 'The Word Tower', skill: 'RDG.RR0036.L08', does: 'guide the boat: long book builder' },
     'reading/t0043': { game: 'word-tower', name: 'The Word Tower', skill: 'RDG.RR0043.L08', does: 'guide the boat: check a claim' },
     'reading/t0050': { game: 'word-tower', name: 'The Word Tower', skill: 'RDG.RR0050.L08', does: 'guide the boat: irony, word play and allusion' },
-=======
     'reading/r8-4': { game: 'word-tower', name: 'The Word Tower', skill: 'RDG.L08.04', does: 'guide the boat: nonfiction and story side by side' },
     'reading/r8-5': { game: 'word-tower', name: 'The Word Tower', skill: 'RDG.L08.05', does: 'guide the boat: read, read again, cross out, choose' }
->>>>>>> origin/claude/v2-all
   };
   /* THE GAME HALF (seat BLEND, PROMPT-V4 section 4): every core game, its picture (from art/) and whether it can open from a lesson.
      A level is ready only when MAP above names it (v2/tests/half.js checks it is in the game's bank). Everything else shows "Coming soon". */

@@ -1,8 +1,19 @@
 {
  "note": "MONDAY board (2026-12-22, finish the 2.0 core by Mon 2026-12-28). One owner seat, one independent reviewer seat and one due date per unfinished batch. A seat is a job, not a chat: when the session in a seat changes, the new session writes its id here and in STATUS.md and resumes the batch rows in LEDGER.md, never the old chat. Edit this file, then run node docs/v2-all/program/ledger.js.",
- "required": ["Math", "Word Study and Spelling", "Grammar, capitals and punctuation", "Reading comprehension"],
+ "required": [
+  "Math",
+  "Word Study and Spelling",
+  "Grammar, capitals and punctuation",
+  "Reading comprehension"
+ ],
  "not_required_note": "Not in the Monday core (the Royal Road order, HoS 2026-12-20 decision 4: math, word study and spelling, grammar, reading comprehension). Listed, never dropped. HOS QUESTION: are Writing, Science, History and Financial literacy out of the Monday core?",
- "due": { "BUILD": "2026-12-25", "CONNECT GAME": "2026-12-25", "FIX": "2026-12-25", "VERIFY": "2026-12-26", "LOOK": "2026-12-27" },
+ "due": {
+  "BUILD": "2026-12-25",
+  "CONNECT GAME": "2026-12-25",
+  "FIX": "2026-12-25",
+  "VERIFY": "2026-12-26",
+  "LOOK": "2026-12-27"
+ },
  "seats": {
   "L-K1": "session_01XZmJ1f9wT8uuWy1pRr3bZT",
   "L-23": "session_019CjfB7V7iMvuKUk3MgxuAE",
@@ -14,27 +25,123 @@
   "WS4": "session_016N866ut7J4quBHRzngUeSC",
   "WS5": "session_01T5wrcjgr9cy41TZCzVnzJU",
   "WS6": "session_01T5wrckMiz7NRSEWdjMijBZ",
-  "MON-GR": "session_01BjtXCTGC9X5MQHTddqi2g6",
-  "MON-RD": "session_01BjtXCTGC9X5MQHTddqi2g6",
-  "GR-BUILD": "session_019CjfB3zsWm4uSjFBSCM6Mq (CORE-28 seat: grammar 5 BUILD + FIX)",
+  "MON-GR": "done 2026-12-22 03:30 (gr-unit.js handed to GR-A)",
+  "MON-RD": "session_01BjtXCSiPiWEN8HuEZUV5Aw",
+  "GR-BUILD": "session_019CjfB3zsWm4uSjFBSCM6Mq: Grammar 5 g5-16..18 (the v2-all versions are the kept ones), builds g5-55..61 (GRAM.L05.44-49, MECH.L05.12), then GR5-FIX",
   "GR-FIX": "session_019CjfB6LkQVzEZfxBe8PKG8 (CORE-28 seat: grammar 2, 3, 4, 6 FIX; CORE-28 board batches.json)",
   "A8/J3": "session_01WBvMWymsziSWuQW6gMYBVh (quiet since 2026-12-18; two-hour rule applies)",
-  "RD-FIX": "session_019CjfB43Q4WgRzbr44nvxFv",
-  "RD-BUILD": "session_019CjfB7TnqrweK5ngBHPyJm",
-  "RD-BUILD-78": "session_018i8rBwhE34cMn3CJDcfZoX (split from RD-BUILD 2026-12-22 03:20 UTC: RDG.L07.01-05, RDG.L08.01-05; RD-BUILD keeps Grades 1, 2, 3, 5)",
-  "COORD": "coordinator seat (STATUS I)"
+  "RD-FIX": "session_019CjfB43Q4WgRzbr44nvxFv: its rr-stage port was retired 2026-12-22 03:40 (RD-CORE's port kept: 0 MISTAKES, Word Tower on 49); now the fresh reviewer of reading t pages and RD-BUILD pages",
+  "RD-BUILD": "session_019CjfB7TnqrweK5ngBHPyJm: RDG.L02.03, RDG.L02.05, RDG.L05.01-03",
+  "RD-BUILD-78": "session_018i8rBwhE34cMn3CJDcfZoX: Grades 7-8 all 10 built 03:32; next RDG.L05.04-07",
+  "COORD": "coordinator seat (STATUS I)",
+  "MON": "session_01BjtXCSiPiWEN8HuEZUV5Aw (coordinator; took over MON/MON-RD from session_01BjtXCTGC9X5MQHTddqi2g6 at 2026-12-22 03:40 UTC)",
+  "RD-CORE": "session_01XZmJ1bhUQE5MBBdj2xMxA1 (branch claude/core-rd, merged into v2-all 81d040bb3): the 51 Review Room pages reading/t00NN and the r1-r6 pages (rd-unit.js)",
+  "Z-READ": "branch claude/z-read-ladder: STOP building (its r2-1, r2-2 duplicate RD-BUILD's on v2-all); fresh reviewer of reading r7-*, r8-*",
+  "GR-A": "branch claude/core-gr-a: the ONE owner of v2/app/grammar/gr-unit.js from 2026-12-22 03:40; lands TEACH-PRACTICE-DEEPEN 1b on the v2-all maker",
+  "GR-B": "branch claude/core-gr-b: Grammar 5 g5-19..34 (keeps its 19-23, builds 24-34) and g5-50..54",
+  "Z-GRAM-G5": "branch claude/z-gram-g5-build: its g5-16 is a duplicate (v2-all's kept); builds g5-62..68",
+  "Z-GRAM-S1": "branch claude/z-gram-s1-scene: STOP editing gr-unit.js (GR-A owns it); hand GR-A the choice-on-a-sentence piece; then fresh reviewer of Grammar 5"
  },
  "owner": {
-  "Math": { "K": "L-K1", "1": "L-K1", "2": "L-23", "3": "L-23", "4": "L-45", "5": "L-45", "6": "L-68", "7": "L-68", "8": "L-68" },
-  "Word Study and Spelling": { "K": "WS1", "1": "WS1", "2": "WS2", "3": "WS3", "4": "WS4", "5": "WS5", "6": "WS6", "7": "WS6", "8": "WS6" },
-  "Grammar, capitals and punctuation": { "5": "GR-BUILD", "*": "MON-GR" },
-  "Reading comprehension": { "1": "RD-BUILD", "2": "RD-BUILD", "3": "RD-BUILD", "5": "RD-BUILD", "*": "MON-RD" }
+  "Math": {
+   "K": "L-K1",
+   "1": "L-K1",
+   "2": "L-23",
+   "3": "L-23",
+   "4": "L-45",
+   "5": "L-45",
+   "6": "L-68",
+   "7": "L-68",
+   "8": "L-68"
+  },
+  "Word Study and Spelling": {
+   "K": "WS1",
+   "1": "WS1",
+   "2": "WS2",
+   "3": "WS3",
+   "4": "WS4",
+   "5": "WS5",
+   "6": "WS6",
+   "7": "WS6",
+   "8": "WS6"
+  },
+  "Grammar, capitals and punctuation": {
+   "5": "GR-BUILD",
+   "*": "MON-GR"
+  },
+  "Reading comprehension": {
+   "1": "RD-BUILD",
+   "2": "RD-BUILD",
+   "3": "RD-BUILD",
+   "5": "RD-BUILD",
+   "*": "MON-RD"
+  }
  },
- "reviewer": { "L-K1": "L-23", "L-23": "L-45", "L-45": "L-68", "L-68": "L-K1", "WS1": "WS4", "WS2": "WS5", "WS3": "WS4", "WS4": "WS2", "WS5": "WS6", "WS6": "WS5", "MON-GR": "WS4", "GR-BUILD": "GR-FIX", "GR-FIX": "GR-BUILD", "MON-RD": "WS5", "RD-FIX": "RD-BUILD", "RD-BUILD": "RD-FIX", "RD-BUILD-78": "RD-FIX" },
+ "reviewer": {
+  "L-K1": "L-23",
+  "L-23": "L-45",
+  "L-45": "L-68",
+  "L-68": "L-K1",
+  "WS1": "WS4",
+  "WS2": "WS5",
+  "WS3": "WS4",
+  "WS4": "WS2",
+  "WS5": "WS6",
+  "WS6": "WS5",
+  "MON-GR": "WS4",
+  "GR-BUILD": "Z-GRAM-S1",
+  "GR-FIX": "GR-BUILD",
+  "MON-RD": "WS5",
+  "RD-FIX": "RD-BUILD",
+  "RD-BUILD": "RD-FIX",
+  "RD-BUILD-78": "Z-READ",
+  "RD-CORE": "RD-FIX",
+  "GR-B": "GR-FIX",
+  "Z-GRAM-G5": "GR-FIX",
+  "GR-A": "WS4"
+ },
  "split": [
-  { "sn": "Reading comprehension", "re": "^reading/r[78]-[0-9]+$", "seat": "RD-BUILD-78", "why": "Grades 7-8 pages built by RD-BUILD-78 stay with it until their fresh review passes" },
-  { "sn": "Reading comprehension", "re": "^(T-|reading/)", "seat": "RD-FIX", "why": "CORE-28: existing reading/ pages to fix and Review Room lessons to move onto the stage" },
-  { "sn": "Reading comprehension", "re": "^RDG\\.L0[78]\\.", "seat": "RD-BUILD-78", "why": "split from RD-BUILD 2026-12-22: Grades 7-8 rungs to build" },
-  { "sn": "Reading comprehension", "re": "^RDG\\.", "seat": "RD-BUILD", "why": "CORE-28: missing rungs to build" }
+  {
+   "sn": "Reading comprehension",
+   "re": "^reading/r[78]-[0-9]+$",
+   "seat": "RD-BUILD-78",
+   "why": "Grades 7-8 pages built by RD-BUILD-78"
+  },
+  {
+   "sn": "Reading comprehension",
+   "re": "^(T-|reading/t|reading/r[1-6]-)",
+   "seat": "RD-CORE",
+   "why": "MON 2026-12-22: RD-CORE's Review Room player and rd-unit.js are the ones kept"
+  },
+  {
+   "sn": "Reading comprehension",
+   "re": "^RDG\\.L0[78]\\.",
+   "seat": "RD-BUILD-78",
+   "why": "Grades 7-8 rungs"
+  },
+  {
+   "sn": "Reading comprehension",
+   "re": "^RDG\\.L05\\.0[4-7]$",
+   "seat": "RD-BUILD-78",
+   "why": "MON 2026-12-22: RD-BUILD-78 finished 7-8, takes Grade 5 half"
+  },
+  {
+   "sn": "Reading comprehension",
+   "re": "^(RDG\\.|reading/r2-)",
+   "seat": "RD-BUILD",
+   "why": "missing rungs, Grades 1-3 and 5 (first half)"
+  },
+  {
+   "sn": "Grammar, capitals and punctuation",
+   "re": "^(grammar/g5-(19|2[0-9]|3[0-4]|5[0-4])|GRAM\\.L05\\.(1[6-9]|2[0-9]|4[1-3])|MECH\\.L05\\.(04|05|10|11))$",
+   "seat": "GR-B",
+   "why": "MON 2026-12-22: GR-B built 19-23, 50-54; builds 24-34"
+  },
+  {
+   "sn": "Grammar, capitals and punctuation",
+   "re": "^(grammar/g5-(6[2-8])|GRAM\\.L05\\.5[0-5]|MECH\\.L05\\.13)$",
+   "seat": "Z-GRAM-G5",
+   "why": "MON 2026-12-22: rows 62-68 (GRAM.L05.50-55, MECH.L05.13)"
+  }
  ]
 }
