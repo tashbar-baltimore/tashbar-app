@@ -67,7 +67,7 @@ const themes = {
   meadow: { ground: '/pics/game-tex-meadow.webp', road: '/pics/game-tex-trail.webp', pano: '/pics/snow-pano-day.webp', fog: 0xd6e8d0, sky: 0x6fa3e0 } };
 let cur = {};
 const R = RL.race({ box: $('play'), canvas: $('world'), segs, themes, gates, rocks, key: 'race-proof', lowTheme: 'meadow',
-  racer: { back: '/pics/game-race-kart-red-back.webp', w: 1.9, h: 2.53, shadow: 2.3 }, cam: { back: 6.6, up: 2.8 },
+  racer: { back: '/pics/game-race-kart-red-back.webp', left: '/pics/game-race-kart-red-left.webp', right: '/pics/game-race-kart-red-right.webp', air: '/pics/game-race-kart-red-air.webp', w: 1.9, h: 2.53, shadow: 2.3 }, cam: { back: 6.6, up: 2.8 },
   rivals: [{ name: 'Max', pic: '/pics/game-race-kart-red-back.webp', pace: 0.95 }, { name: 'Eli', pic: '/pics/game-race-kart-red-back.webp', pace: 1.0 }, { name: 'Sam', pic: '/pics/game-race-kart-red-back.webp', pace: 1.04 }],
   /* after two misses close together the course cruises slower: more time to think, never a rush */
   cruiseNow: () => (misses >= 2 && performance.now() - lastMiss < 25000 ? 12 : 17),
