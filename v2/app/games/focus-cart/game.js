@@ -54,7 +54,7 @@
   BOX.cart = BOX.walk[0]; BOX.cheer = BOX.walk[0]; BOX.oops = BOX.walk[0];
   /* THE OTHER RACERS: three karts race him down the mountain. Their speed follows how he races (a little faster after he wins,
      a little slower after he comes last), so every race is close; only right answers make his kart fast. */
-  var RIVALS = [{ name: 'Max', pic: 'game-race-kart-green', sz: KS.green, pace: 0.92, lane: 0, ph: 0, grid: 0.55 }, { name: 'Eli', pic: 'game-race-kart-yellow', sz: KS.yellow, pace: 1.0, lane: 2, ph: 2, grid: -0.5 },
+  var RIVALS = [{ name: 'Max', pic: 'game-race-kart-green', sz: KS.green, pace: 0.92, lane: 0, ph: 0, grid: 0.55 }, { name: 'Eli', pic: 'game-race-kart-yellow', sz: KS.yellow, pace: 1.0, lane: 2, ph: 2, grid: 0.75 },
     { name: 'Sam', pic: 'game-race-kart-blue', sz: KS.blue, pace: 1.1, lane: 1, ph: 4, grid: 0.95 }];
   var PLACE = ['', '1st', '2nd', '3rd', '4th'];
   /* THE RIVALS TALK (MONDAY section 2, humor): short, warm, never about his mistakes. When he passes one, that rival says something
@@ -62,9 +62,9 @@
   var QUIP = {
     Max: { passed: ['Hey! Who put a rocket on your kart?', 'I was just checking my mirror!', 'My shoelace! Wait for me!', 'Okay, okay. That was fast.'],
       pass: ['Beep beep! Coming through!', 'See you at the bottom!'], spin: ['Whoa! I am okay!', 'Round and round I go!'] },
-    Eli: { passed: ['I let you pass. To be nice.', 'My kart is still waking up.', 'Did you see that? Me neither!', 'Too fast! My hat almost flew off!'],
+    Eli: { passed: ['I let you pass. To be nice.', 'My kart is still waking up.', 'Hey! That was my lane!', 'Too fast! My hat almost flew off!'],
       pass: ['Race you to the finish!', 'Zoom! Catch me if you can!'], spin: ['Oops! Round I go!', 'I meant to do that!'] },
-    Sam: { passed: ['I need more cookies in my engine.', 'Wow! You zoomed by me!', 'Next time I am packing a sail.', 'Hey, wait up!'],
+    Sam: { passed: ['I need more cookies in my engine.', 'Wow! You zoomed by me!', 'My kart needs a nap.', 'Hey, wait up!'],
       pass: ['Here I come!', 'Wheee! Downhill!'], spin: ['Dizzy, dizzy! I am fine!', 'That was a twirl!'] } };
   var lastQuip = '';
   function quip(r, kind) {
@@ -140,7 +140,7 @@
     var pose = G.pose || BOX.walk[Math.abs(Math.floor(G.scroll / 50)) % 2];
     sprite(cart.boy, pose, w);
     var bob = G.mode === 'play' && !G.air ? Math.sin(G.clock * 14) * 1.5 : 0, lean = G.air > 0 ? -7 : G.boost > 0 ? -4 * G.boost : 0;
-    cart.boy.style.transform = 'translate(' + x + 'px,' + (y + bob - G.air) + 'px)' + (G.skid > 0 ? ' rotate(' + (360 * (1 - G.skid / 1.2)) + 'deg)' : lean ? ' rotate(' + lean + 'deg)' : '');
+    cart.boy.style.transform = 'translate(' + x + 'px,' + (y + bob - G.air) + 'px)' + (G.skid > 0 && !K.still() ? ' rotate(' + (15 * Math.sin((1.2 - G.skid) * 18) * (G.skid / 1.2)) + 'deg)' : lean ? ' rotate(' + lean + 'deg)' : '');
     cart.boy.style.zIndex = 16 + Math.round(G.laneY * 10);
     placeRivals();
   }
@@ -150,6 +150,14 @@
     RIVALS.forEach(function (r) { if (r.el) return; r.el = document.createElement('div'); r.el.className = 'fc-spr fc-rival'; r.el.innerHTML = '<b>' + r.name + '</b>'; road.appendChild(r.el); });
   }
   function resetRivals() { var k = rivalK(); RIVALS.forEach(function (r) { r.pos = 0; r.fin = null; r.sec = PAR * r.pace * k; }); G.place = 4; G.placeT = 0; }
+  /* banners come one at a time: a short line, then the next; old ones are dropped */
+  var BQ = [], bqT = 0;
+  function banner(t) { BQ.push({ t: t, at: performance.now() }); if (BQ.length > 2) BQ.splice(0, BQ.length - 2); bannerNext(); }
+  function bannerNext() {
+    var now = performance.now(); if (now < bqT) { setTimeout(bannerNext, bqT - now + 10); return; }
+    while (BQ.length && now - BQ[0].at > 2600) BQ.shift();
+    var b = BQ.shift(); if (!b) return; S.banner(b.t); bqT = now + 1650;
+  }
   function moveRivals(dt) {
     var me = myPos();
     RIVALS.forEach(function (r) {
@@ -161,15 +169,15 @@
     var pl = 1 + RIVALS.filter(function (r) { return r.pos > me; }).length;
     if (G.mode === 'play' && pl !== G.place && G.clock > 1.5) {
       var who = null; RIVALS.forEach(function (r) { var was = r.was == null ? r.pos > me : r.was; if (was !== (r.pos > me)) who = r; });
-      if (who && performance.now() - G.placeT > 1300) { G.placeT = performance.now();
-        if (pl < G.place) { S.banner('<b>You passed ' + who.name + '!</b>'); K.sound('sfx-whoosh-2', 0.4); quip(who, 'passed'); }
-        else { S.banner(who.name + ' passed you!'); quip(who, 'pass'); } }
+      if (who && performance.now() - G.placeT > (who === G.lastWho ? 5000 : 1300) && performance.now() - (G.missT || 0) > 2300) { G.placeT = performance.now(); G.lastWho = who;   /* the same rival does not call out back and forth (review 1) */
+        if (pl < G.place) { banner('<b>You passed ' + who.name + '!</b>'); K.sound('sfx-whoosh-2', 0.4); quip(who, 'passed'); }
+        else { banner(who.name + ' passed you!'); quip(who, 'pass'); } }
       G.place = pl; var pe = ui.querySelector('.fc-place'); if (pe) { pe.textContent = PLACE[pl]; pe.className = 'fc-place p' + pl; void pe.offsetWidth; pe.classList.add('pop'); }
     } else if (G.clock <= 1.5) G.place = pl;
     RIVALS.forEach(function (r) { r.was = r.pos > me; });
   }
   function placeRivals() {
-    var me = myPos(), on = G.mode === 'play' || G.mode === 'count';
+    var me = myPos(), on = G.mode === 'play' || G.mode === 'count' || !!G.finShow;
     RIVALS.forEach(function (r) {
       if (!r.el) return;
       var k = L.k(r.lane) * 0.86, w = L.cw * k * 1.5, h = w * r.sz[1] / r.sz[0], x = L.cartX + (r.pos - me + r.grid * Math.max(0, 1 - G.clock / 4)) * L.W * 0.3;   /* the starting grid: spread out, then racing */
@@ -179,7 +187,7 @@
       r.el.style.display = show ? '' : 'none'; if (!show) return;
       if (r.w !== w) { r.w = w; sprite(r.el, [r.pic, 0, 0].concat(r.sz), w); }
       var y = L.top + r.lane * L.lh + L.lh * 0.15 - h + Math.sin(G.clock * 9 + r.ph) * 1.5;
-      r.el.style.transform = 'translate(' + x + 'px,' + y + 'px)' + (r.spin > 0 ? ' rotate(' + Math.round(360 * (1 - r.spin / 1.1)) + 'deg)' : ''); r.el.style.zIndex = 11 + r.lane * 10;
+      r.el.style.transform = 'translate(' + x + 'px,' + y + 'px)' + (r.spin > 0 ? ' rotate(' + Math.round(360 * (1 - r.spin / 1.1)) + 'deg)' : ''); r.el.style.zIndex = 11 + r.lane * 10; r.el.style.opacity = G.beat ? '0.45' : '';
     });
   }
   /* a rival out of view still shows: a small tag at the edge of the road, with how far ahead or behind he is (suspense: he sees the race) */
@@ -294,7 +302,7 @@
     K.sound('sfx-whoosh-2', 0.35); setTimeout(function () { pop.remove(); el.classList.remove(t[0]); }, 1000);
     G.zoom = 1;
   }
-  var STREAK = ['3 in a row!', 'On fire!', 'Turbo!', 'Unstoppable!'];
+  var STREAK = ['3 in a row!', 'Hot streak!', 'Turbo!', 'Unstoppable!'];
   function shake(cls) { if (K.still()) return; document.body.classList.remove(cls); void document.body.offsetWidth; document.body.classList.add(cls); setTimeout(function () { document.body.classList.remove(cls); }, 600); }
   /* ahead of or behind his best run at this gate */
   function gap() {}
@@ -311,23 +319,23 @@
     var nn = ui.querySelector('.fc-n'); if (nn) nn.textContent = G.gates;
     if (ok) {
       G.gateRight++; G.inRoadRight = G.gateRight; G.caught++; G.skipped += r.items.length - 1; G.kinds.push('ok'); if (G.kinds.length > 5) G.kinds.shift();
-      if (G.gates === RACE - 3) setTimeout(function () { S.banner('<b>3 gates to the finish!</b>'); K.music.level(10); }, 350);
+      if (G.gates === RACE - 3) setTimeout(function () { banner('<b>3 gates to the finish!</b>'); K.music.level(10); }, 350);
       G.nitro = Math.min(3, (G.nitro || 0) + 1);
-      if (G.nitro >= 3) { G.nitro = 0; G.nitroOn = 2; setTimeout(function () { S.banner('<b>NITRO!</b>'); K.sound('game-sfx-crystal', 0.5); }, 150); }
+      if (G.nitro >= 3) { G.nitro = 0; G.nitroOn = 2; setTimeout(function () { banner('<b>NITRO!</b>'); K.sound('game-sfx-crystal', 0.5); }, 150); }
       nitro();
       var el = o.el; S.right(el); S.filled = Math.min(RACE, G.gateRight); S.redraw(); K.sound('game-sfx-sparkle', 0.5); K.music.level(S.streak);
       /* the boost: a short freeze, the road kicks, the kart shoots ahead, the gate flies past */
       G.freeze = 0.1; G.boost = 1; road.classList.remove('fc-kick'); void road.offsetWidth; road.classList.add('fc-kick'); shake('fc-push');
       el.classList.add('hit'); el.style.transform = 'translate(' + (-L.W * 0.3) + 'px,' + parseFloat(el.dataset.y || 0) + 'px) scale(1.15)'; el.style.opacity = 0;
-      if (o.gold) { G.gold++; S.banner('<b>Gold gate!</b>'); K.sound('game-sfx-crystal', 0.6); }
+      if (o.gold) { G.gold++; banner('<b>Gold gate!</b>'); K.sound('game-sfx-crystal', 0.6); }
       if (quick) trick(S.streak > 0 && S.streak % 4 === 0); else { G.pose = BOX.cheer; setTimeout(function () { G.pose = null; }, 500); }
-      if (S.streak >= 3 && S.streak % 3 === 0) setTimeout(function () { S.banner('<b>' + STREAK[(S.streak / 3 - 1) % STREAK.length] + '</b>'); }, 300);
+      if (S.streak >= 3 && S.streak % 3 === 0) setTimeout(function () { banner('<b>' + STREAK[(S.streak / 3 - 1) % STREAK.length] + '</b>'); }, 300);
       r.items.forEach(function (x) { if (x !== o) { x.el.style.opacity = 0.35; } });
       next(quick ? 380 : 600, res);
     } else {
       /* a miss costs: the kart skids and slows, the time runs on, the streak ends */
       G.nitro = 0; G.nitroOn = 0; nitro();
-      S.wrong(o ? o.el : f); K.sound('game-sfx-stone-2', 0.5); G.stall = 0.05; G.skid = 1.2; G.boost = 0; G.pose = BOX.oops; setTimeout(function () { G.pose = null; }, 1000); shake('fc-hit');
+      S.wrong(o ? o.el : f); K.sound('game-sfx-stone-2', 0.5); G.stall = 0.05; G.skid = 1.2; G.missT = performance.now(); G.boost = 0; G.pose = BOX.oops; setTimeout(function () { G.pose = null; }, 1000); shake('fc-hit');
       if (o) o.el.classList.add('bump');
       if (right) right.el.classList.add('fc-right');
       why(r.it, o ? o.why : 'You missed ' + right.v + '.', o && o.k != null ? o.k : null);
@@ -368,13 +376,16 @@
     var open = Math.floor(Math.random() * 3), lanes = [0, 1, 2].filter(function (l) { return l !== open; }), first = !G.rockSeen;
     G.rockSeen = true;
     var bird = course().twist === 'eagle' || (G.race >= 2 && Math.random() < 0.3), f = $('.fc-fact');
+    /* ROLLER (G-CART review 1, vary the rock moment): from the 2nd race (and the last rock beat of the 1st), a rock next to the gap rolls into it, so he steers twice */
+    var shift = !bird && !K.still() && (G.race >= 1 ? Math.random() < 0.45 : G.gates === BEATS[2]);
     if (f) { f.className = 'fc-fact haz'; f.innerHTML = (bird ? 'Eagle! Low!' : 'Rocks ahead!') + '<small>Steer to the open lane.</small>'; }
     if (first || bird && !G.birdSeen) S.speak((bird ? 'The eagle is flying low!' : 'Rocks!') + ' Steer to the open lane.');
     if (bird) { G.birdSeen = true; K.sound('game-sfx-wind', 0.5); } else { K.sound('game-sfx-stone-3', 0.45); shake('fc-hit'); }
     var sp = L.W - L.catchX;
     G.haz = lanes.map(function (l, j) { var big = j === 0;
       if (bird && j === 0) return { lane: l, x: L.W + 120, drop: 0, kind: 'eagle', r: 0, hit: false, past: false, landed: true };
-      return { lane: l, x: L.W + 60 + j * sp * 0.18, drop: 1, kind: big ? 0 : 1 + (l % 2), r: 0, hit: false, past: false }; });
+      return { lane: l, lf: l, x: L.W + 60 + j * sp * 0.18, drop: 1, kind: big ? 0 : 1 + (l % 2), r: 0, hit: false, past: false }; });
+    if (shift) { var ro = G.haz.filter(function (h) { return Math.abs(h.lane - open) === 1; }); ro = ro[Math.floor(Math.random() * ro.length)]; if (ro) { ro.to = open; ro.kind = 1 + (ro.lane % 2); } }
     G.beat = { open: open, hits: 0, done: done, t: 0 };
     rivalSpin();
   }
@@ -384,6 +395,9 @@
     G.haz.forEach(function (h) {
       h.x -= L.W / (h.kind === 'eagle' ? 1.15 : 1.4) * dt * (0.4 + 0.6 * G.stall); h.r += v * dt / 60; h.drop = Math.max(0, h.drop - dt * 2.2);
       var size = L.lh * (h.kind === 'eagle' ? 0.9 : h.kind ? 0.8 : 1.05);
+      if (h.to != null && h.x < cart.x + L.W * 0.7) {   /* the roller starts across: its old lane is the way through now */
+        if (!h.rolling) { h.rolling = true; banner('<b>It\'s rolling!</b>'); K.sound('game-sfx-stone-2', 0.45); var fe = $('.fc-fact'); if (fe) fe.innerHTML = 'It\'s rolling!<small>Steer again!</small>'; }
+        h.lf += (h.to - h.lf) * Math.min(1, dt * 4.5); if (Math.abs(h.to - h.lf) < 0.5) h.lane = h.to; if (Math.abs(h.to - h.lf) < 0.02) { h.lf = h.to; h.to = null; } }
       if (!h.landed && h.drop <= 0) { h.landed = true; puff(h.x + size * 0.6, L.lane(h.lane) + L.lh * 0.3, 10, 'dust', 1.4); }
       if (!h.past && !h.hit && h.x < cart.x + cart.w * 0.85 && h.x + size * 1.2 > cart.x + cart.w * 0.15 && Math.round(G.laneY) === h.lane && G.air < 20) {
         h.hit = true; b.hits++; tumble(h.kind === 'eagle'); }
@@ -391,23 +405,23 @@
     });
     if (G.haz.length && G.haz.every(function (h) { return h.past || h.hit; })) {
       var clean = !b.hits, wasBird = G.haz.some(function (h) { return h.kind === 'eagle'; }); G.haz = []; G.beat = null;
-      if (clean) { S.banner('<b>' + pick(wasBird ? ['Ducked it!', 'The eagle missed you!', 'Nice steering!'] : ['Close one!', 'Nice steering!', 'Missed them all!', 'Smooth driving!']) + '</b>'); K.sound('sfx-whoosh-2', 0.45); G.boost = 1; }
+      if (clean) { banner('<b>' + pick(wasBird ? ['Ducked it!', 'The eagle missed you!', 'Nice steering!'] : ['Close one!', 'Nice steering!', 'Missed them all!', 'Smooth driving!']) + '</b>'); K.sound('sfx-whoosh-2', 0.45); G.boost = 1; }
       crest(function () { b.done(); });
     }
   }
   function tumble(bird) {
     if (bird) { K.sound('sfx-boing-2', 0.5); G.stall = 0.5; G.clock += 0.4; moveRivals(0.4); G.skid = 1.2; G.boost = 0; puff(cart.x + cart.w * 0.5, cart.y + cart.h * 0.3, 14, 'dust', 1);
-      S.banner(pick(['Whoosh! The eagle just wanted to say hi.', 'Ha! The eagle flew right over you!'])); return; }
+      banner(pick(['Whoosh! The eagle just wanted to say hi.', 'Ha! The eagle flew right over you!'])); return; }
     K.sound('sfx-bump-1', 0.6); G.stall = 0.35; G.clock += 0.6; moveRivals(0.6); G.skid = 1.2; G.boost = 0; shake('fc-hit');
     puff(cart.x + cart.w * 0.5, cart.y + cart.h * 0.8, 26, 'dust', 1.6);
-    S.banner(pick(['Bump! You are okay.', 'Oof! Shake it off!', 'Bumpy! Keep going!']));
+    banner(pick(['Bump! You are okay.', 'Oof! Still rolling!', 'Bumpy! Keep going!']));
   }
   /* the crest: the road drops away and the kart flies for a moment; dust when it lands */
   function crest(then) {
     G.tiltKick = 1; G.airV = K.still() ? 0 : 520; G.air = 1; G.landed = then;
     if (!G.airV) { G.air = 0; G.landed = null; return then(); }
     K.sound('game-sfx-carve', 0.4);
-    if (G.gates === BEATS[0] && G.race === 0) setTimeout(function () { S.banner('<b>Big air!</b>'); }, 200);
+    if (G.gates === BEATS[0] && G.race === 0) setTimeout(function () { banner('<b>Up and over!</b>'); }, 200);
   }
   function airTick(dt) {
     if (!G.air) return;
@@ -489,14 +503,14 @@
     var T0 = G.clock, close = RIVALS.some(function (r) { return r.fin != null ? T0 - r.fin < 0.7 : r.pos > RACE - 0.35; });
     var won = !RIVALS.some(function (r) { return r.fin != null && r.fin < T0; });
     if (!G.finWait && !K.still() && (close || won)) {   /* PHOTO FINISH / the win: a short moment at the line, then the payoff */
-      G.finWait = true; G.mode = 'finish'; session.pause(); clearRow();
-      var f = $('.fc-fact'); if (f) { f.className = 'fc-fact haz'; f.innerHTML = (close ? 'Photo finish!' : 'You won!') + '<small>' + (close ? 'So close!' : 'First to the bottom!') + '</small>'; }
+      G.finWait = true; G.finShow = true; G.mode = 'finish'; session.pause(); clearRow();
+      var f = $('.fc-fact'); if (f) { f.className = 'fc-fact haz'; f.innerHTML = (close ? 'Photo finish!' : 'You won!') + '<small>' + (close ? (won ? 'You won!' : 'So close!') : 'First to the bottom!') + '</small>'; }
       if (close) { document.body.classList.add('fc-flash'); setTimeout(function () { document.body.classList.remove('fc-flash'); }, 450); }
       if (won) { fireworks(6); K.sound('sfx-fanfare-1', 0.5); }
       setTimeout(function () { finish(); }, won ? 2100 : 1300); return;
     }
     G.finWait = false;
-    G.mode = 'finish'; session.pause(); clearRow(); K.music.play('game-music-play'); K.sound('game-jingle-summit', 0.6);
+    G.finShow = false; G.mode = 'finish'; session.pause(); clearRow(); K.music.play('game-music-play'); K.sound('game-jingle-summit', 0.6);
     var T = G.clock, b = best(), isBest = !b || T < b.time, par = RACE * PAR;
     if (isBest) saveBest({ time: T, splits: G.splits.slice(), day: new Date().toDateString() });
     var place = 1 + RIVALS.filter(function (r) { return r.fin != null && r.fin < T; }).length, medal = place === 1 ? 3 : place === 2 ? 2 : 1; G.medals.push(medal);
@@ -596,7 +610,7 @@
     var c = course(), say = { plain: '', eagle: 'Eagle Ridge! Watch the sky.', gold: 'Gold gates! Take one only if it is right.', fade: 'Sunset! Keep the fact in your head.', night: 'The night run! Last race.' }[c.twist];
     if (G.race === 0) say = prefs.steer && prefs.speed ? 'Tap a lane to steer. Pass them all!' : 'Tap the right gate.';
     if (c.twist === 'night' || session.left() < 160000) K.music.play('game-music-boss');
-    if (say) setTimeout(function () { S.banner('<b>' + say + '</b>'); S.speak(say); }, 300);
+    if (say) setTimeout(function () { banner('<b>' + say + '</b>'); S.speak(say); }, 300);
   }
   function play() {
     P = F.pressure({ steps: STEPS, every: 4, warm: { first: 10, need: 8 } });
@@ -625,7 +639,7 @@
   function tiltTick(dt) {
     var steep = G.mode === 'play' && (G.gates === 4 || G.gates === 5 || G.gates === 10), want = K.still() ? 0 : G.mode === 'play' || G.mode === 'count' ? (steep ? 6.5 : 3.5) * (L.phone ? 0.55 : 1) : 0;
     if (G.tiltKick) { G.tiltKick = Math.max(0, G.tiltKick - dt * 1.4); want -= 6 * Math.sin(G.tiltKick * Math.PI); }
-    if (steep && !G.saidSteep && G.mode === 'play') { G.saidSteep = G.race + 1; S.banner('<b>Steep drop!</b>'); }
+    if (steep && !G.saidSteep && G.mode === 'play') { G.saidSteep = G.race + 1; banner('<b>Steep drop!</b>'); }
     if (!steep && G.saidSteep && G.gates > 5 && G.gates < 10) G.saidSteep = 0;
     var t = G.tilt + (want - G.tilt) * Math.min(1, dt * 3);
     if (Math.abs(t - G.tilt) < 0.005 && G.tiltSet) return; G.tilt = t; G.tiltSet = true;
@@ -684,8 +698,8 @@
     G.haz.forEach(function (h) {   /* the rocks: the library's boulders, rolling down onto the road (code adds only the roll) */
       if (h.kind === 'eagle') { var eh = L.lh * 0.9; drawBox(BOX.eagle[Math.floor(G.clock * 8 + h.x / 40) % 2], h.x, L.lane(h.lane) - eh * 0.75 + Math.sin(h.x / 50) * 6, eh); return; }
       var size = L.lh * (h.kind ? 0.8 : 1.05), bx = ROCKS[h.kind], im = img(bx[0]); if (!im.naturalWidth) return;
-      var w = size * (bx[3] - bx[1]) / (bx[4] - bx[2]), y = L.lane(h.lane) + L.lh * 0.36 - size - h.drop * L.lh * 1.4;
-      cx.fillStyle = 'rgba(40,25,10,.25)'; cx.beginPath(); cx.ellipse(h.x + w / 2, L.lane(h.lane) + L.lh * 0.36, w * 0.45, 7, 0, 0, 6.283); cx.fill();
+      var hl = h.lf != null ? h.lf : h.lane, w = size * (bx[3] - bx[1]) / (bx[4] - bx[2]), y = L.lane(hl) + L.lh * 0.36 - size - h.drop * L.lh * 1.4;
+      cx.fillStyle = 'rgba(40,25,10,.25)'; cx.beginPath(); cx.ellipse(h.x + w / 2, L.lane(hl) + L.lh * 0.36, w * 0.45, 7, 0, 0, 6.283); cx.fill();
       if (h.hit) cx.globalAlpha = 0.5;
       cx.save(); cx.translate(h.x + w / 2, y + size / 2); cx.rotate(h.kind === 0 ? 0 : -h.r); cx.drawImage(im, bx[1], bx[2], bx[3] - bx[1], bx[4] - bx[2], -w / 2, -size / 2, w, size); cx.restore(); cx.globalAlpha = 1;
     });

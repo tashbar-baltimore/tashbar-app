@@ -15,6 +15,14 @@
 3. **R7-3#5, R8-1#3, R8-5#4** (already red in `word-tower.js`): each message got a third sentence so "tap the sentence" is a real choice.
 4. **The Run**: the Shoshana really sails the painting's sea from far out to Reb Shimon on his dock. Each message puts rocks on her way; a right answer lights the gap and she surges through it (spray off the rocks: a near miss); a miss: a harmless wave shoves her back (bump, bow spray; never laughing). The last 3 messages are the rocks: three rocks, bigger, a small shake. A gull rides along (two-frame flap); it gets splashed at the rocks, never him. Crew jokes only after a right answer. Two-boat night: the Shoshana waits at the dock, Captain Turner's boat sails in. Tricks now move the boat (wave leap) and the gull (loop). Spyglass and chart retired (the third lantern no longer hides behind the chart, COORD-ROUTE-6 note). Library art only: rock, gull, plank, workboat, Reb Shimon; code draws light and spray.
 
+5. **Phone fit**: on a phone the painting slides up (at most 14%) so at least 92 px of sea stays free above the message card; a plank dock under Reb Shimon.
+6. **Fresh review 1** (`docs/v2-gallery/reviews/word-tower-run-rev1.json`, a reviewer that did not write it): every MUST fixed (e750de7a9):
+   phone clue floors re-fit the sea; a wrong clue greys that sentence and he reads again (second miss on the floor shows the clue and opens How to do it);
+   the speaker works on clue messages; the rocks banner clears before the message is read and the fast clock starts; fact-page marks render
+   (heading, bold, caption under a library picture: bullfrog, mallard, penguin) and are never spoken; "Mr." stays in its sentence; R8-4 #4-6 show
+   both texts; T-0030 twins fit the pictures (seal page is now a penguin page); T-0044 lantern twin has no one-sentence clue step.
+   SHOULDs done: rocks stay off Reb Shimon and the dock; "Tap it. Tap the sentence." gone; no double period before "It says"; the last answer says they are home.
+
 ## Checks (local, a quick signal; GitHub's run and a person look are the gate)
 - `node v2/tests/word-tower.js`: 0 fails (was 1).
 - `node v2/tests/game-mistakes.js`: 1 fail, **not from this seat**: G7c R5-7 (the right choice is the only longest in 4 of 6), the floor RD5-BUILD added at 13:32 (session_01CJTs1fjDA4DPEqJgaU7aDy).
@@ -22,10 +30,20 @@
 - Frame rate, **simulated only** (headless SwiftShader, not a Chromebook): 34 fps, 95th-percentile frame 33 ms; the version before: 33 fps, 50 ms. A real Chromebook reading is still owed.
 - Calm: `gk-still` stops the bob, shake, tricks and gull animation (checked); reduced motion too (CSS).
 
+7. **Fresh review 2** (`docs/v2-gallery/reviews/word-tower-run-rev2.json`): feel 4, ingredients 4 (graphics 3), answers 2 (R2-3 "70"). All 5 MUSTs fixed at c34c93276:
+   digits count; the rocks banner comes before the message (card and lanterns cleared); a cut story page keeps the person the question names;
+   phone lanterns scroll into view after the clue step; whys have no ^ and never end on a comma. SHOULDs done: rocks in the water either side of
+   her way; R8-2 #1 and R5-7 #6 wording.
+
 ## Next (exact)
-1. Fresh review (another seat or a fresh reviewer agent) of the Run at both sizes, GREAT-GAMES ingredients; fix every MUST.
-2. Phone: when the message card is tall (pick with 3 lanterns and a 3-line message), the sea left above the card is small and the boat sails up by the lanterns. Idea: on phones, when less than 80 px of sea is free, slide the whole painting up behind the HUD while the card is open.
+1. Review-2 SHOULDs left: keep the third lantern above the fold (Grade 5-8 phone picks; R8-4 at 1366); after a clue miss, How to do it explains finding the clue;
+   RR-0027 #7 and RR-0015 #6 name people the message does not show; check R6-6 #3 and R2-3 #7 for a second right answer. Then a short re-review of the 5 MUSTs.
+2. Review-1 SHOULDs done at a084247a4: the 66 bare quiz items each got a message in the floor's story (the skill applied to it; written by a helper, read by G-TOWER);
+   RR-0028 #7 cut to the paragraph with the proof (rr2tower: story pages over 70 words); "Find the clue." only with a clue step; R7-3 #5 "with his hands";
+   phone boat bigger, rocks smaller. Left: the end card's "6 on the trip home" (the stage's fixed phrase "N on the <label>"); the payoff painting shows
+   a different boat (needs art); more of the 1366 screen for the Run. Review 2 done (item 7).
 3. A real Chromebook FPS reading (Dot).
+4. T-0030 lesson (RD-CORE's player rd-room.js): its twin stories that name "the picture" show the page's picture (a bird feeder), not the frog/duck/penguin. The game shows the right library picture (rr2tower CAPPIC); the lesson could take `twin.pic` the same way.
 
 ## Waiting on
 - Person look at both sizes on the look link (MONDAY rule 2).

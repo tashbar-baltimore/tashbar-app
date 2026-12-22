@@ -550,7 +550,8 @@ function right(it, el) {
   const fill = it.lv === 'U1' ? W.crateFill(Number(it.right) * (it.d[0] === 2 ? it.d[1] * it.d[2] : 1), 300) : 0;   /* the crate fills, layer by layer, before the crane takes the load */
   const fast = !it.again && !it.helped && it.t0 && performance.now() - it.t0 < FAST_MS && !R.race;   /* ZOOM (HoS 2026-12-18): he knew it, the crane flies; no money for speed (the server pays only for right) */
   W.zoom(!!fast); if (fast) setTimeout(() => { if (R === run) W.trick(); }, 300);
-  const nm = STREAK[R.streak]; if (nm) setTimeout(() => trickPop(nm, true), 700);
+  const boom = R.streak === 3 || R.streak === 6 || R.streak === 10 || (R.streak > 10 && R.streak % 5 === 0); quietPop = boom;   /* REV-G-YARD: a milestone is the fireworks plus one line (the praise); no streak name, no trick name on top */
+  const nm = STREAK[R.streak]; if (nm && !boom) setTimeout(() => trickPop(nm, true), 700);
   /* GREAT-GAMES 5 (GDIR): an ordinary stone does not stop him: the crane takes the load and the next wagon rolls in while it swings; the camera goes to the gate only for the big stones (gold, a new house, halfway, the Gate Raising) */
   const gold = it.rush && performance.now() - it.t0 < RUSH_MS, nS = W.stones() + 1, big = R.race || gold || nS % 4 === 0 || nS === 10;
   const lay = () => { W.lay(gold, R.race === 'c1' && R.right >= RACE_PASS); SFX.stone(big); if (R.race === 'c1') W.dusk(0.35 + 0.65 * Math.min(1, R.right / RACE_PASS)); W.kick(big ? 0.45 : 0.25); };
@@ -563,6 +564,7 @@ function right(it, el) {
 /* ZOOM AND TRICKS (HoS 2026-12-18): a right first try within FAST_MS of the order coming up (and without How to do it) zooms the crane and earns a trick;
    its name pops by him; a streak name at 3, 6, 10 and 15 in a row (words rotate, never "Grade"); the foreman waves at a big trick */
 const FAST_MS = 6000, STREAK = { 3: '3 in a row!', 6: 'On fire!', 10: 'Unstoppable!', 15: 'Master builder!' };
+let quietPop = false;
 function trickPop(name, streak) { const d = document.createElement('div'); d.className = 'yd-trick' + (streak ? ' yd-streakpop' : ''); d.textContent = name; document.body.appendChild(d); if (!streak) SFX.chisel(); setTimeout(() => d.remove(), 1100); }
 function miss(it, el) {
   W.zoom(false);
@@ -726,7 +728,7 @@ addEventListener('keydown', e => {
 
 (async function () {
   ONLY = await launchRungs();
-  W = await createYard($('#world')); W.onFall(() => SFX.fall()); W.onTrick((n, big) => { trickPop(n); if (big) W.talk(); });
+  W = await createYard($('#world')); W.onFall(() => SFX.fall()); W.onTrick((n, big) => { if (!quietPop) trickPop(n); if (big) W.talk(); });
   window.__yard = { W, B, state: () => ({ seq, R, cur: cur && { lv: cur.lv, i: cur.i, op: cur.op, d: cur.d }, armed, P, stage: S.state() }), send, start, plan, title, sendNow, key, orderTap, cmpTap, inp: () => inp };
   const q = new URLSearchParams(location.search), rung = B.levels.filter(l => l.skill === q.get('skill'));   /* the handoff from a 2.0 lesson (games/half.js) */
   FROM = q.get('from') === 'lesson' && window.parent !== window;

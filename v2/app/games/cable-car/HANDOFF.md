@@ -121,3 +121,16 @@ immersive and replayable: fast movement, academic decisions, humor, suspense, ag
   until the first miss), the 56-minute jobs (lesson max 55). Then a person look at 1366 and phone, and a real Chromebook frame rate.
 - Playable (board, rebuilt from claude/v2-all every half hour): https://tashbar-learning-v2--board-att1d7su.web.app/games/cable-car/index.html?skill=MATH.MEAS.L04.07&lv=T1,T2,T3&from=lesson
   (units: `?skill=MATH.MEAS.L05.01&lv=U1,U2&from=lesson`, two-part: `?skill=MATH.MEAS.L05.02&lv=U3,U4,U5&from=lesson`).
+- **12-22 later: rev4 item 8 (progress he keeps) in part:** every stop he finishes sends a postcard of its own place (its painting, no new
+  art). The end card shows the trip's postcards (new ones flip in with "New!", "2 new postcards for your trip!"); the map keeps them all
+  ("Postcards: 2 of 9", the missing ones blank). Looked at 1366 and 390 (end card, map). Still open for 8: a trip clock toward 6:45.
+- **12-22 later: more rev4 notes done:** no "minutes later"/"how long" job over 55 minutes (0 in 180,000); The Farm's six jobs now have a
+  compare (big to small first) in the middle; "then add N" on two-part jobs shows only after a miss. Tests 5 ok; game-mistakes clean.
+- **Fresh review 5** (`docs/v2-all/reviews/cable-car-rev5.json`, commit ace627704): 1-11 = 4 4 4 4 4 4 4 4 3 4 4; words 3; feel 4; pairs
+  4/4/4; **0 wrong answers in 168,000 jobs** (+27,000 compare first steps); 8 of the rev4 notes fixed. FIXED after it: a stop's stars count
+  only its own misses (the end card the trip's); a compare's miss table ends at the real amount (gal 1 2 … 5 / qt 4 8 … 20 over "20 < 21");
+  on a phone Rebbe's bubble no longer sits on the job (phone: the ride's event label only); the visitor comes once a stop with a line for
+  its place ("The lighthouse keeper needs help."); "The canoe ride starts at … It ends at …".
+- **Still open (next, in order):** 9 sound (Rebbe's recorded voice; waits on the voices); finale times in order toward 6:45 with a small trip
+  watch (decide: a second clock may confuse boys learning to read the watch); the phone miss bar covers the stop name row; The Farm still
+  mostly big-to-small (that is the stop's skill). Then a person look at 1366 + phone and a Chromebook frame rate.

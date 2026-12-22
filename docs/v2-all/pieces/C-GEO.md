@@ -6,6 +6,7 @@
 - **Code:** `v2/app/games/flight/` (bank.js, help.js, world.js, game.js, flight.css, index.html); the plane model in `tools/game-art/models.js` (`game-plane-2`).
 - **Open it:** `/all/` → The Valley Flight · `/games/flight/index.html`
 - **Status:** building: chapters 1 and 2 playable (8 levels); review rev1 done and its fixes in; NOT done: graphics 2 and story 3 wait on art order GAME-FLIGHT-1 (stand-ins today).
+- **2026-12-22, seat G-FLIGHT (session_0185JPkz1NDK6c12fpbT68Hm):** GAME-FLIGHT-1 art placed (title, opening, cut-outs, storm/night boss cards, payoffs); storm boss with rain, lightning and a storm meter; Zeidy's radio humor; a gust; fireworks; chizuk names what he did. **Chapter 3 built: the game half of g3-math/geo3** (E1 Count the sides, E2 Square corners, E3 mixed). Test `v2/tests/flight.js`. Handoff: `v2/app/games/flight/HANDOFF.md`.
 - **Shared core:** `v2/app/stage/stage.js` + `game-kit.js` (opening, miss bar, music, payoff); three.js from `v2/app/lib` like The River Run.
 - **Own pull request to main:** none yet.
 - **Open questions:** C-GEO line in `docs/v2-all/STATUS.md` section F (who takes geo3, per3, area5, cgrid6, quad7: C-GEO or G-MOTO / M5).

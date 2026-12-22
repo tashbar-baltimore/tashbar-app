@@ -65,12 +65,12 @@
   /* TEACH (1b, review l23g3-s1-fresh3): Watch me plays the way on the picture (PV.playDemo), then Together right after */
   S.push({ id: 'teach1', sec: 'learn', label: 'Watch me: two steps', run: function (sc) {
     PV.playDemo(sc, 'How many boys in all?', two(function () { return T.chairs(3, 4, 5); }), [
-      { line: '4 boys on each of 3 benches. The same on each: times.', sel: '[data-op="×"]' },
+      { line: '3 benches. 4 boys on each one. That is 3 × 4.', sel: '[data-op="×"]' },
       { line: '3 × 4 = 12 boys.', sel: ['[data-k="1"]', '[data-k="2"]', '[data-k="ck"]'] },
       { line: '5 more come: plus.', sel: '[data-op="+"]' },
       { line: '12 + 5 = <b>17</b> boys.', sel: ['[data-k="1"]', '[data-k="7"]'], mark: '[data-k="ck"]', wait: 1800 }]);
   } });
-  S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['The same on each bench: times. More come: plus.', false]; var it = two(function () { return T.chairs(5, 4, 3); }); it.pay = '23 boys!'; PV.ask(sc, it, 'learn', PV.go); } });
+  S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Same number on each bench: use ×. More come: use +.', false]; var it = two(function () { return T.chairs(5, 4, 3); }); it.pay = '23 boys!'; PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'teach2', sec: 'learn', label: 'Watch me: add, then share', run: function (sc) {
     PV.playDemo(sc, 'How many go on each shelf?', two(function () { return T.shelves(4, 5, 2); }), [
       { line: '18 juice packs and 2 more: plus.', sel: '[data-op="+"]' },
@@ -109,8 +109,8 @@
   window.addEventListener('DOMContentLoaded', function () { PV.run({ lean: true, game: { game: 'yard', skill: 'MATH.OPS.L04.09' }, shufPicks: true, scene: { pic: PIC.scene, alt: 'A boy buys packs of juice boxes, and then the friends share them on a bench',
     grows: { drawn: true },   /* every first-try right answer stacks a juice box on the counter (drawn below) */
     draw: function (grew) { var P = KEPT.slice(-18), k = P.length, h = '';
-      for (var i = 0; i < k; i++) { var row = Math.floor(i / 6), x = 2.5 + (i % 6) * 2.6, y = 60 - row * 6.5;
-        h += '<span class="' + (grew && i === k - 1 ? 'pv-piece new' : 'pv-piece') + '" style="' + PV.keepTag + 'left:' + x + '%;top:' + y + '%;width:2.3%;height:6%;transform:translate(-50%,-50%);border-radius:2px;' +
+      for (var i = 0; i < k; i++) { var row = Math.floor(i / 6), x = 2.5 + (i % 6) * 3.9, y = 60 - row * 7.5;
+        h += '<span class="' + (grew && i === k - 1 ? 'pv-piece new' : 'pv-piece') + '" style="' + PV.keepTag + 'left:' + x + '%;top:' + y + '%;width:3.6%;height:7%;transform:translate(-50%,-50%);border-radius:2px;' +
           'background:linear-gradient(#f39c12 0 30%,#fff 30% 42%,#f39c12 42%);border:1px solid #a85d00">' + P[i] + '</span>'; }
       return h; } }, photos: [['/pics/core-math-ops0409-today.webp', 'Friends share juice boxes on a bench']], id: 'g3-word3', skill: 'I can solve a two-step story: find the number the story does not tell, then use it.', builds: 'Dividing, and checking if an answer makes sense', grower: { label: 'Juice stand jobs', slots: 40 }, screens: S }); });
 })();
