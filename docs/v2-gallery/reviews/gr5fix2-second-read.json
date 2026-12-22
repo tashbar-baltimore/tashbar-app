@@ -1,0 +1,429 @@
+{
+ "batch": "gr5fix2 second read: grammar g5-1, g5-7, g5-11, g5-36, g5-45, g5-47, g5-46, g5-48 (re-read) and g5-16, g5-17, g5-18 (first read)",
+ "reviewer": "independent fresh reviewer agent (built none of these)",
+ "date": "2026-12-22",
+ "kind": "lesson review",
+ "how": "Read every item of each lesson file and gr-unit.js (gap act, sort lowercasing, build check in stage/pv.js: exact match to n or alt, tiles may be left unused). Worked every pick/tap/sort/find/who key; tried every build for other right orders (fronted place/time phrases, swapped appositives), shorter right sentences and extra-tile sentences; checked teach-card highlight indices with the /[A-Za-z0-9'’]+|[.?!,;:“”]/g tokens; skill/done lines (8 words max); pictures exist in art/pics (all found); ran tworight.js -w -v and mistakes.js on each (0 fails, 0 mistakes; tworight warnings checked by hand). Games: quick read of switch-yard FR5, RO5, RF5, TP5, IC5, AP5, OG5, IP5 and case G536, G545.",
+ "earlier_findings": [
+  {
+   "lesson": "grammar/g5-1",
+   "finding": "warm[0] 'Hold the rail tight ___' gap act drops 'a command' into the sentence",
+   "fixed": true,
+   "now": "show 'Hold the rail tight.' with noGap: true"
+  },
+  {
+   "lesson": "grammar/g5-7",
+   "finding": "L2[9] gap used off-skill ', so'",
+   "fixed": true,
+   "now": "'The film was dark ___ we could still read it.' with but, / , but / but; key ', but'"
+  },
+  {
+   "lesson": "grammar/g5-7",
+   "finding": "L1 sort card 'The lamp was dim, so we read slowly.' (off-skill so)",
+   "fixed": true,
+   "now": "'The lamp was dim, but we read on.'"
+  },
+  {
+   "lesson": "grammar/g5-7",
+   "finding": "L2 tap ask 'Tap where each new sentence starts.' made The+we+a right but marked wrong",
+   "fixed": true,
+   "now": "ask 'Tap where sentences 2 and 3 start.', find we, a"
+  },
+  {
+   "lesson": "grammar/g5-11",
+   "finding": "L2 build 'Reb Shimon climbed the iron stairs.' twin of L3[0]",
+   "fixed": true,
+   "now": "L2 is 'Captain Turner tied the rope.' from 'Tied the rope.' BUT the old should (gulls) got worse: L2 build and L3[1] are now the very same item 'The gulls cried. Our boat turned.' (same show) - see g5-11 fixes"
+  },
+  {
+   "lesson": "grammar/g5-36",
+   "finding": "L2[6] '“We are lost___” said Avrumi.' took ! as well as ,",
+   "fixed": true,
+   "now": "'“The trail is wet___” said Avrumi.' with , . ? (no !)"
+  },
+  {
+   "lesson": "grammar/g5-36",
+   "finding": "L2[8] tap lost its opening quotation mark",
+   "fixed": true,
+   "now": "tap text has no marks ('The ranger said, Stay on this trail.'); only the hint still says 'Only the words inside the marks.' (should)"
+  },
+  {
+   "lesson": "grammar/g5-45",
+   "finding": "check[10] key ',' was a comma splice",
+   "fixed": true,
+   "now": "'We lit the candle, small and bright___ / And read the map by its light.' key ',' is right. BUT the same comma-splice error is in we[1] (see g5-45)"
+  },
+  {
+   "lesson": "grammar/g5-47",
+   "finding": "sort cards sortable by capital and end mark",
+   "fixed": true,
+   "now": "every sort card lowercase with no mark (only the names Zeidy keep a capital)"
+  },
+  {
+   "lesson": "grammar/g5-47",
+   "finding": "sort ask 'Can it stand alone?' did not fit bins Independent/Dependent",
+   "fixed": true,
+   "now": "'Which kind is it?' / 'Which part is it?'"
+  },
+  {
+   "lesson": "grammar/g5-46",
+   "finding": "L3 'There is their ship on the map.' marked wrong",
+   "fixed": true,
+   "now": "decoy is they're, so no their tile. BUT with no show line 'There is a map on the ship.' is still right and marked wrong (see g5-46)"
+  },
+  {
+   "lesson": "grammar/g5-46",
+   "finding": "oops fix 'The boys and their Zeidy went up there.' marked wrong",
+   "fixed": true,
+   "now": "decoy is they're; no there tile"
+  },
+  {
+   "lesson": "grammar/g5-48",
+   "finding": "L3 'We met a kind man, Reb Shimon.', check 'We met a tall man, Reb Shimon.', big 'The key opened an old chest, the box.' marked wrong",
+   "fixed": true,
+   "now": "all three in C.alt"
+  }
+ ],
+ "lessons": {
+  "grammar/g5-1": {
+   "scores": {
+    "skill": 3,
+    "hook": 4,
+    "review": 4,
+    "teach": 5,
+    "together": 4,
+    "practice": 4,
+    "big": 1,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 3,
+   "verdict": "Fix first",
+   "ready": "Fix first",
+   "wrong_answers": [
+    "big[4] 'Add one whole sentence about Friday night.' (n 'We ate supper in the lighthouse.', tiles we ate supper in the lighthouse . because when, to:'*' = his own line): 'We ate supper.', 'We ate in the lighthouse.' and 'In the lighthouse we ate.' are whole sentences about Friday night and are marked wrong."
+   ],
+   "fixes": [
+    "MUST: add to C.alt: 'We ate supper in the lighthouse.': ['In the lighthouse we ate supper.', 'We ate supper.', 'We ate in the lighthouse.', 'In the lighthouse we ate.'] (keep the existing first alt).",
+    "skill is 11 words: change to 'I can find and fix a fragment.' (7)."
+   ]
+  },
+  "grammar/g5-7": {
+   "scores": {
+    "skill": 3,
+    "hook": 4,
+    "review": 4,
+    "teach": 5,
+    "together": 4,
+    "practice": 4,
+    "big": 3,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Ready",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "fixes": [
+    "skill is 11 words: change to 'I can find and fix a run-on.' (7).",
+    "big.steps[0] 'Tap the 4 run-ons.': card 'The light was dim. We read slowly.' is not in Yehuda's diary (big.lines) and is not a run-on, while the why says 'Only We found the newspaper. is one whole sentence.' Remove that card (or add the line to big.lines and change the why to 'We found the newspaper. and The light was dim. We read slowly. are written right.')."
+   ]
+  },
+  "grammar/g5-11": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 5,
+    "together": 4,
+    "practice": 2,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 3,
+   "verdict": "Fix first",
+   "ready": "Fix first",
+   "wrong_answers": [],
+   "fixes": [
+    "MUST: L2 build B('The gulls cried. Our boat turned.', 'Fix it with a period.', ...) and L3[1] are the same item (same sentence, same show 'The gulls cried our boat turned.'), and L2 pick 'The gulls cried the boat turned.' is a third copy: a boy can meet it twice in one ladder. Replace L3[1] with B('The lamp glowed. Cody cheered.', 'Fix it with a period.', 'End the first sentence: <b>glowed. Cody</b>.', [','], { show: sp('The lamp glowed Cody cheered.') }).",
+    "should: L2 HF pick show 'The gulls cried the boat turned.' -> 'The rain stopped the sun came out.'"
+   ]
+  },
+  "grammar/g5-36": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 5,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Ready",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "fixes": [
+    "should: L2[8] tap hint 'Only the words inside the marks.' -> 'Which words came out of his mouth?' (the tap text shows no marks).",
+    "should: ':' after said is accepted by some style books; in L1[4] [',', ';', ':'] and L3[6] [':', ';', ','] swap ':' for '.'.",
+    "should (earlier, still open): L3 gap '“Are you hurt___” asked the ranger.' repeats L3[1] where '“Are you hurt?”' is shown; use '“Is the dog yours___” asked the ranger.'"
+   ]
+  },
+  "grammar/g5-45": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 5,
+    "together": 1,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 3,
+   "verdict": "Fix first",
+   "ready": "Fix first",
+   "wrong_answers": [
+    "we[1] 'Which lines are written right?' key 'Down came the snow, soft and white,<br>It covered the roof all night.': two whole sentences joined by only a comma (a run-on, which the header and g5-7 call never right), and choice 3 'Down came the snow. Soft and white,<br>It covered the roof all night.' is actually written right."
+   ],
+   "fixes": [
+    "MUST: we[1] -> P(WRL, '', ['Down came the snow, soft and white,<br>And covered the roof all night.', 'Down came the snow, soft and white,<br>and covered the roof all night.', 'Down came the snow. Soft and white,<br>And covered the roof all night.'], 0, 'One sentence: a capital on each line, a comma where it goes on, a period at the end.', { hint: 'Look at the start of each line.' }).",
+    "should (earlier, still open): 5 of the 7 title taps are 'a ___ in/by/of/on the ___' (L1 a lamp in the window, a map in the attic; L3 a key by the door; check a ship on the sea, a map of the bay); change two, e.g. check 'up the hill and home' (up, hill, home) and L3 'the boys and the sea' (the, boys, sea)."
+   ]
+  },
+  "grammar/g5-47": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 5,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Ready",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "fixes": [
+    "should: sort cards 'Zeidy smiled' (we[0]) and 'Zeidy laughed' (check[3]) are the only capital cards and are always Independent: use 'the boys smiled' / 'the boys laughed'."
+   ]
+  },
+  "grammar/g5-46": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 5,
+    "together": 4,
+    "practice": 1,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 3,
+   "verdict": "Fix first",
+   "ready": "Fix first",
+   "wrong_answers": [
+    "L3[1] B('There is a ship on the map.', 'There is tells what is. Build it.', no show): 'There is a map on the ship.' (same tiles) is right and marked wrong.",
+    "L3[2] B('Their key is up there.', 'The key is owned by them. Build it.', no show): 'Their key is there.' and 'There is their key.' (leave out up) are right and marked wrong."
+   ],
+   "fixes": [
+    "MUST: L3[1] add { show: S('A ship is on the map.') } and ask 'Start with There is. Build it.'.",
+    "MUST: L3[2] add { show: S('The key they own is up there.') } and ask 'Use their. Build it.' (keep alt 'Up there is their key.')."
+   ]
+  },
+  "grammar/g5-48": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 5,
+    "together": 4,
+    "practice": 1,
+    "big": 3,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 3,
+   "verdict": "Fix first",
+   "ready": "Fix first",
+   "wrong_answers": [
+    "L3[0] B('The ship, a fishing boat, sailed at dawn.'): 'At dawn the ship, a fishing boat, sailed.' (same tiles) is right and marked wrong.",
+    "PUT/JOINA builds leave the place of the appositive open: 'A sailor long ago, Zeidy drew the map.' (big[0]), 'A young boy, Zeidy lived by the sea.' (L2), 'A good reader, Dovid read the note.' (L3[2]) and 'The map was old, a gift from Zeidy.' (we[2]) are right English and marked wrong; only a hint says where."
+   ],
+   "fixes": [
+    "MUST: add to C.alt 'The ship, a fishing boat, sailed at dawn.': ['At dawn the ship, a fishing boat, sailed.'].",
+    "MUST: PUT = 'Put it right after the noun. Build it.' and JOINA = 'Join them. Put it right after the noun. Build it.' (the lesson teaches 'It comes right after the noun it renames').",
+    "should: builds line -> 'Level 5, Lesson 18: appositives' (g5-18 taught appositives first).",
+    "should (earlier, still open): decoys not in the sentence ('opened the old book', 'read the old letter', 'the old map', 'was very cold') can be ruled out by looks; take them from the sentence."
+   ]
+  },
+  "grammar/g5-16": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 5,
+    "together": 4,
+    "practice": 1,
+    "big": 1,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 1,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 3
+   },
+   "overall": 3,
+   "verdict": "Fix first",
+   "ready": "Fix first",
+   "wrong_answers": [
+    "L3[3] B('The flock has a nest by the lake.'): 'By the lake the flock has a nest.' marked wrong (L3[0] and L3[1] list the same kind of order in alt).",
+    "big.steps[2] B('The crew is ready at six.'): 'At six the crew is ready.' marked wrong.",
+    "check B('We ate four tomatoes at the camp.'): 'At the camp we ate four tomatoes.' marked wrong."
+   ],
+   "fixes": [
+    "MUST: add to C.alt: 'The flock has a nest by the lake.': ['By the lake the flock has a nest.'], 'The crew is ready at six.': ['At six the crew is ready.'], 'We ate four tomatoes at the camp.': ['At the camp we ate four tomatoes.'].",
+    "MUST (plain words): teach[0] step 3 'Learn these by heart: tomatoes, potatoes, heroes, echoes.' ('by heart' is a figure of speech) -> 'These four add -es: tomatoes, potatoes, heroes, echoes.'"
+   ]
+  },
+  "grammar/g5-17": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 5,
+    "together": 4,
+    "practice": 4,
+    "big": 1,
+    "mistakes": 1,
+    "mixed": 4,
+    "check": 1,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 3,
+   "verdict": "Fix first",
+   "ready": "Fix first",
+   "wrong_answers": [
+    "big.steps[1] B('They pulled six children from the boat.'): 'From the boat they pulled six children.' marked wrong (L3 lists this kind of order in alt).",
+    "oops.fix B('We saw five deer on the hill.'): 'On the hill we saw five deer.' marked wrong.",
+    "check B('We saw two deer in the fog.'): 'In the fog we saw two deer.' marked wrong.",
+    "check B('My feet got wet on the rocks.'): 'On the rocks my feet got wet.' marked wrong."
+   ],
+   "fixes": [
+    "MUST: add to C.alt: 'They pulled six children from the boat.': ['From the boat they pulled six children.'], 'We saw five deer on the hill.': ['On the hill we saw five deer.'], 'We saw two deer in the fog.': ['In the fog we saw two deer.'], 'My feet got wet on the rocks.': ['On the rocks my feet got wet.'], and also 'Six geese swam by the boat.': ['By the boat six geese swam.'].",
+    "should: teach[1] step 3 'Never childs. Never persons.' -> 'Never childs. We say people, not persons.' (persons is a real word; the header keeps it out)."
+   ]
+  },
+  "grammar/g5-18": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 5,
+    "together": 4,
+    "practice": 1,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 3,
+   "verdict": "Fix first",
+   "ready": "Fix first",
+   "wrong_answers": [
+    "L3[3] B('Dovid, our leader, ran to the Rav.', 'Build it. Put in the commas.', no show): 'Dovid ran to the Rav, our leader.' (one comma tile left over) is a right sentence with an appositive and is marked wrong; nothing on screen says who the leader is."
+   ],
+   "fixes": [
+    "MUST: L3[3] add { show: '<p class=\"spsent\">Dovid our leader ran to the Rav.</p>' } (or change it to B('Dovid, our leader, made a plan.', ...)). Better still give every no-show BC build (we[3], L3, check) its line without commas as show, as the big steps do, so he puts commas into a sentence he can read.",
+    "should: L1[0] 'Binyamin, the best reader' (Tap 2 words: best, reader) leaves the out, but check[2] 'Rabbi Klein, the principal' counts the; say 'Tap 2 words after the.' in L1[0], L1[2], L2[4], or pick appositives of exactly 2 words."
+   ]
+  }
+ },
+ "games": {
+  "switch-yard FR5 (g5-1)": {
+   "verdict": "Ready",
+   "notes": "20 cars, one bin each; commands whole, past-verb no-subject pieces; all keys right."
+  },
+  "switch-yard RO5 (g5-7)": {
+   "verdict": "Ready",
+   "notes": "Each run-on has one right fix; the other lever keeps the run-on or puts the comma after the joining word. Keys right."
+  },
+  "switch-yard RF5 (g5-11)": {
+   "verdict": "Ready",
+   "notes": "Keys right; commands and one-subject-two-verbs whole."
+  },
+  "case G536 (g5-36)": {
+   "verdict": "Ready",
+   "notes": "spot/fix/pick rows right; no ! where a comma could go."
+  },
+  "case G545 (g5-45)": {
+   "verdict": "Ready",
+   "notes": "Line capitals, end marks and title capitals right; 'We found a little door, / It opened with a key.' correctly fixed to a period."
+  },
+  "switch-yard IC5 (g5-47)": {
+   "verdict": "Ready",
+   "notes": "Paired rows; every marked part keyed right."
+  },
+  "switch-yard TP5 (g5-46)": {
+   "verdict": "Ready",
+   "notes": "Each blank has one form that passes its test; the other lever fails it."
+  },
+  "switch-yard AP5 (g5-48, also g5-18)": {
+   "verdict": "Ready",
+   "notes": "Each right line has both commas (middle) or one (end); the other lever drops or moves one comma. Keys right."
+  },
+  "switch-yard OG5 (g5-16)": {
+   "verdict": "Ready",
+   "notes": "-o plurals and group-noun verbs keyed right; adds runs/flies/waits/eats beyond the lesson's is/was/has (a fair deepen step)."
+  },
+  "switch-yard IP5 (g5-17)": {
+   "verdict": "Ready",
+   "notes": "Each row one right plural; other lever is the -s form or the one form. Keys right."
+  }
+ }
+}

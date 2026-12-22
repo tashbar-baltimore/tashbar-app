@@ -56,7 +56,7 @@ GRU({
       end: 'A dependent clause starts with when, because, after, before or if.' }
   ],
   we: [
-    So('Which kind is it?', BINS, [['we found a map', 0], ['Zeidy smiled', 0], ['the box was old', 0], ['because it was old', 1], ['when we found it', 1], ['if the key fits', 1]], 'Independent: it stands alone. Dependent: it starts with <b>because, when, if</b>.', { hint: 'Look at the first word.' }),
+    So('Which kind is it?', BINS, [['we found a map', 0], ['the boys smiled', 0], ['the box was old', 0], ['because it was old', 1], ['when we found it', 1], ['if the key fits', 1]], 'Independent: it stands alone. Dependent: it starts with <b>because, when, if</b>.', { hint: 'Look at the first word.' }),
     T('After we climbed the stairs, we saw the box.', ['After'], TW, '<b>After</b> starts it: after we climbed the stairs.', { hint: 'Look for when, because, after, before or if.' }),
     P(IND, S('Because the attic was dark, Dovid got a flashlight.'), ['Dovid got a flashlight', 'Because the attic was dark', 'Because the attic was dark, Dovid'], 0, 'It stands alone: <b>Dovid got a flashlight</b>.', { hint: 'Which part makes sense alone?' }),
     W('Who is right?', '<b>When the key turned.</b> Is it a sentence?', ['Avrumi', 'No.<br>When makes it a dependent clause.'], ['Yehuda', 'Yes.<br>It has a subject and a verb.'], 0, 'A subject and a verb, but <b>When</b> makes it dependent.', { c: ['Binyamin', 'Yes.<br>It ends with a period.'], pay: 'Avrumi got it!' })
@@ -109,7 +109,7 @@ GRU({
     P(ALONE, '', ['The key was rusty.', 'When the key was rusty.', 'If the key was rusty.'], 0, 'No joining word: <b>The key was rusty.</b>'),
     P(DEP, '', ['before the boys came', 'the boys came', 'the boys came up the attic stairs'], 0, 'It starts with before: <b>before the boys came</b>.'),
     T('When the clock struck nine, we went to bed.', ['When'], TW, '<b>When</b> starts it: when the clock struck nine.'),
-    So('Which kind is it?', BINS, [['the map is old', 0], ['because it rained', 1], ['Zeidy laughed', 0], ['if we hurry', 1]], 'Independent: it stands alone. Dependent: <b>because</b>, <b>if</b>.'),
+    So('Which kind is it?', BINS, [['the map is old', 0], ['because it rained', 1], ['the boys laughed', 0], ['if we hurry', 1]], 'Independent: it stands alone. Dependent: <b>because</b>, <b>if</b>.'),
     P(IND, S('If it snows, we will stay home.'), ['we will stay home', 'If it snows', 'If it snows on the hill tonight'], 0, 'It stands alone: <b>we will stay home</b>.'),
     W('Who is right?', '<b>Because the box was heavy.</b> Is it a sentence?', ['Binyamin', 'Yes.<br>It has a subject and a verb.'], ['Tzvi Hirsch', 'No.<br>Because makes it dependent.'], 1, '<b>Because</b> makes it a dependent clause.', { c: ['Yehuda', 'Yes.<br>It starts with a capital.'] }),
     B('After we ate, Zeidy told a story.', 'Join them. Start with After. Build it.', 'After part first, then a comma.', [], { show: S('We ate. Zeidy told a story.') }),
