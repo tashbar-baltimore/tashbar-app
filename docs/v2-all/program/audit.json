@@ -4681,7 +4681,7 @@
  "g5-math/mul6": {
   "exceptions": [],
   "fails": [
-   "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/l68-rest-g5-4.json: lowest score 1"
+   "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/l68-rest-g5-5.json: lowest score 1"
   ],
   "meets": [
    "a hook",
@@ -4699,7 +4699,7 @@
    "a picture on every screen"
   ],
   "ok": false,
-  "src": "1660d27f6c"
+  "src": "6dbb702561"
  },
  "g5-math/ord6": {
   "exceptions": [],
