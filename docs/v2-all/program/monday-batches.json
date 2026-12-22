@@ -1389,8 +1389,11 @@
   "sn": "Reading comprehension",
   "g": "5",
   "m": "FIX",
-  "n": 4,
+  "n": 7,
   "ids": [
+   "reading/r5-1",
+   "reading/r5-2",
+   "reading/r5-3",
    "reading/r5-4",
    "reading/r5-5",
    "reading/r5-6",
@@ -1398,21 +1401,6 @@
   ],
   "owner": "WS1-CONNEC",
   "rev": "WS4",
-  "due": "2026-12-25"
- },
- {
-  "id": "RD5-FIX-RD-BUILD-5A",
-  "sn": "Reading comprehension",
-  "g": "5",
-  "m": "FIX",
-  "n": 3,
-  "ids": [
-   "reading/r5-1",
-   "reading/r5-2",
-   "reading/r5-3"
-  ],
-  "owner": "RD-BUILD-5A",
-  "rev": "Z-READ",
   "due": "2026-12-25"
  },
  {
