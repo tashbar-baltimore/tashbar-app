@@ -11008,6 +11008,22 @@
 "stale": []
 },
 "rules": {
+"at": "5c0c6295b",
+"ok": false,
+"stale": []
+}
+},
+"reading/r8-3": {
+"files": [
+"v2/app/reading/r8-3.html",
+"v2/app/reading/r8-3.js"
+],
+"play": {
+"at": "88ec20058f093a1f4e291bbe7703cbfef24db4f0",
+"both": true,
+"stale": []
+},
+"rules": {
 "at": "",
 "ok": false,
 "stale": []

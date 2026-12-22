@@ -1536,9 +1536,8 @@
   "sn": "Reading comprehension",
   "g": "8",
   "m": "BUILD",
-  "n": 3,
+  "n": 2,
   "ids": [
-   "RDG.L08.03",
    "RDG.L08.04",
    "RDG.L08.05"
   ],
@@ -1570,10 +1569,11 @@
   "sn": "Reading comprehension",
   "g": "8",
   "m": "FIX",
-  "n": 2,
+  "n": 3,
   "ids": [
    "reading/r8-1",
-   "reading/r8-2"
+   "reading/r8-2",
+   "reading/r8-3"
   ],
   "owner": "RD-BUILD-78",
   "rev": "RD-FIX",
