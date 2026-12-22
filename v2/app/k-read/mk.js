@@ -52,7 +52,7 @@ const R = [
 ];
 const WARM = { hear: '__KR.hearPic()', order: '__KR.order()', rhyme: '__KR.rhymeSort()', claps: '__KR.claps()', build: '__KR.build()',
   /* WSK-GAME 2026-12-22 (WSK1-VERIFY finding): r33-r44 had no warm-up; each now reviews the lesson before */
-  readcvc: "__KR.readPic(['cat', 'sun', 'pin', 'pot', 'hen', 'bug', 'map', 'van'])", names: '__KR.nameHear()', caps: '__KR.capSort()',
+  readcvc: "__KR.readPic(['cat', 'sun', 'pot', 'map', 'van', 'hat', 'net'])", names: '__KR.nameHear()', caps: '__KR.capSort()',
   count4: "__KR.count(['cat', 'sun', 'pin', 'hot', 'bed'], ['nest', 'tent', 'milk', 'jump', 'sand', 'flag', 'frog', 'stop', 'hand', 'pond'])",
   sent: '__KR.sentOrder()', nameact: '__KR.nameAct()', digraph: '__KR.digSort()' };
 const warmOf = w => !w ? '' : WARM[w] ? WARM[w] : w.startsWith('lsort:') ? `__KR.letterSort('${w.slice(6)}')` : w.startsWith('start:') ? `__KR.two('${w.slice(6)}')` : `__KR.hearSort('${w.slice(7)}')`;

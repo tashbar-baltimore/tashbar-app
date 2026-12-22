@@ -243,7 +243,7 @@
       return on({ kind: 'sort', say: 'Listen to the middle sound. Put each one there.', bins: vs.map(lab), cards: cs.map(function (q) { return [card(q[0]), q[1]]; }),
         why: vs.map(function (v, j) { return '<b>' + cs.filter(function (q) { return q[1] === j; }).map(function (q) { return q[0]; }).join(', ') + '</b>: the middle sound of ' + KEY[v]; }).join('. ') + '.', short: 'Middle sound', ansText: vs.join('/') }); };
     /* read a word, put its picture on it (any words that have pictures) */
-    var readPic = function (ws0) { var ws = shuffle((ws0 || C.words).filter(function (w) { return PIC[w]; })).slice(0, 3);
+    var readPic = function (ws0) { var ws = shuffle((ws0 || C.words).filter(function (w) { return PIC[w] && BAN.indexOf(w) < 0; })).slice(0, 3);   /* never a BAN picture (review 2: the r33 warm-up showed the safety pin) */
       return on({ kind: 'sort', say: 'Read each word. Put its picture on it.', bins: ws.map(wd), cards: shuffle(ws.map(function (w, i) { return [card(w), i]; })),
         why: ws.map(function (w) { return '<b>' + w + '</b>'; }).join(', ') + '.', short: 'Read ' + ws.join(', '), ansText: ws.join(', ') }); };
     /* sentences: word cards go on places 1, 2, 3, 4 (left to right) */
