@@ -5,6 +5,8 @@
    Big moment: build the estimate for three slips; a wrong build shows what he built. Template: docs/v2-g2-math/LESSON-TEMPLATE.md. */
 (function () {
   var R = PV.rnd;
+  /* review 4: the mat's flats stacked past 768 px at 1366; smaller pieces on this page only, so Watch me and Your turn stay in sight */
+  document.head.insertAdjacentHTML('beforeend', '<style>.col .grp{--u:5px}</style>');
   var PIC = { scene: '/pics/math-ops-class-pushka.webp', avi: '/pics/core-f-cast-avi.webp', naftali: '/pics/core-f-cast-naftali.webp', chaim: '/pics/core-f-cast-chaim.webp', dovid: '/pics/core-f-cast-dovid.webp', eli: '/pics/core-f-cast-eli.webp' };
   var r10 = function (v) { return Math.floor(v / 10) * 10 + (v % 10 >= 5 ? 10 : 0); }, r100 = function (v) { return Math.floor(v / 100) * 100 + (v % 100 >= 50 ? 100 : 0); };
   var big = function (v) { return v >= 1000 ? Math.floor(v / 1000) + ',' + String(v % 1000).padStart(3, '0') : String(v); };

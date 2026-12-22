@@ -1,0 +1,17 @@
+# RD78-FIX handoff (seat RD78-FIX, session_011zsETLPEPqzVHRfAgcdjBz)
+
+Taken 2026-12-22 13:55 UTC: RD-BUILD-78 quiet since 03:32 and Z-READ since 06:59 (two-hour rule). Scope: reading r7-2, r7-3, r8-1 (the three Grade 7-8 reading lessons still failing review). Branch claude/hopeful-heisenberg-lwvu4p, merged into v2-all after every step.
+
+## Done
+- **r7-2 "How a character changes"**: teaching rebuilt per the HoS review (STATUS F). One walk through The Last Box: Step 1 before (clue "dropped ... with a thud", trait careless), Step 2 the cause and why (his great-zeidy's Chumash: the seforim are his family's), Step 3 after (signal "After that", clue "gently", trait careful, compare). Each Watch me is followed by its Together (tap the clue, pick the cause, Who's right compare). Short try (L1 clue and trait in the story; L2 what changed him in new short stories with every "he" named, plus a Who's right on the why and a start/cause/end sort; L3 a change in him or around him, the boxes-got-lighter mistake, compare). The check is a new story (Ari's Bike), every check item shows the part of the story it asks about. Gone: copy taps ("no sefer", "set every one"), "who shelved the Chumash", the old big moment, mixed review, oops (the short shape). hookb wording fixed.
+- **r7-3**: the Together sort no longer lets every "what he does" card start with -ing; L1/check choices all written the same way (no lowercase "no one", no bare capital names); "Tzvi Hirsch says he. Who is he?" / "Moshe says you. Who is that?"; the absurd check decoy replaced.
+- **r8-1**: the check no longer repeats an L1 question word for word (new "Which is said as a theme?"); a topic is "what it is about, in a few words" (the cards are longer than two words); "Shloimy's story" for the untitled check story; the absurd hook decoy replaced; the teach step 2 third line has no highlight.
+- Checks: `node docs/v2-all/program/mistakes.js -v reading/r7-2 reading/r7-3 reading/r8-1` 0 found; robot (v2/tests/g2-math-pv.js, G2ONLY=...) Done at 1366 (3 stars) and 390 with misses (2 stars), 0 fails; screens looked at.
+
+## Next
+1. Fresh review running: `docs/v2-gallery/reviews/rd78-fix.json` (reviewer did not write these). Fix its musts; then the ledger.
+2. Open, not this seat's: picture order R78-2 (the Mediterranean map for r8-1) is still open.
+
+## How to check
+- `node docs/v2-all/program/mistakes.js -v reading/r7-2`
+- Robot: a runner that launches chromium and calls `require('v2/tests/g2-math-pv.js')(browser)`, env `G2ONLY=reading/r7-2 G2SHOTS=<dir>`.

@@ -51,7 +51,7 @@ GRU({
   photos: [[MAP, MAPALT], ['/pics/brown-cardboard-box.webp', 'A stack of boxes with lids']],
   hook: { label: 'The Four Captives', title: 'Theme across a long story', pic: MAP, alt: MAPALT,
     lines: ['<b>The Four Captives</b>', 'Four rabbanim are caught at sea.', 'Today: the lesson a whole story teaches.'] },
-  hookb: P('Is being caught at sea good or bad?', CH[1], ['bad, it looks like the end', 'good, it is a fun trip on a boat', 'it does not matter'], 0, 'It looks very bad. <b>Read on to see what Hashem made of it.</b>', { pay: 'Now read on!' }),
+  hookb: P('Is being caught at sea good or bad?', CH[1], ['bad, it looks like the end', 'good, they wanted to go to sea', 'it does not matter'], 0, 'It looks very bad. <b>Read on to see what Hashem made of it.</b>', { pay: 'Now read on!' }),
   warm: [
     P('Which question word fits?', 'Answer: <b>in Cordoba</b>', ['Where', 'Who', 'When'], 0, 'A place: <b>Where</b>.'),
     P('Is this answer right there? Why did they sail?', CH[0], ['yes, in one line', 'no, I must think', 'no answer at all'], 0, 'One line says it: <b>to collect money for poor brides</b>.')
@@ -62,10 +62,10 @@ GRU({
       steps: [['Part 2: the rabbanim are <b>chained</b> and <b>sold as slaves</b>.', [3, 9, 10, 11], 'hB'], ['It looks like the end. Ask: what will come of it?', [], 'hB']],
       end: 'Step 1: notice the bad thing. Then read on.' },
     { label: 'again and again', title: 'Step 2: find it again and again', text: 'Soon he was the leader of Torah in all of Egypt.',
-      steps: [['Part 3: Rabbi Shemaryahu is freed. He becomes <b>the leader of Torah</b> in Egypt.', [4, 5, 6], 'hA'], ['Part 4: Rabbi Chushiel opens a yeshiva. Part 7: Torah grows in Spain.', [], 'hA'], ['Bad, then good, three times. That is the theme showing.', [10], 'hD']],
+      steps: [['Part 3: Rabbi Shemaryahu is freed. He becomes <b>the leader of Torah</b> in Egypt.', [4, 5, 6], 'hA'], ['Part 4: Rabbi Chushiel opens a yeshiva. Part 7: Torah grows in Spain.', [], 'hA'], ['Bad, then good, three times. That is the theme showing.', [], 'hD']],
       end: 'Step 2: a theme shows up again and again. Check it in more than one part.' },
     { label: 'a lesson for life', title: 'Step 3: say it as a lesson', text: 'Hashem can turn a bad thing into good.',
-      steps: [['The topic is a word or two: <b>captives</b>.', [], 'hB'], ['The theme is a lesson, in a sentence, for anyone.', [0, 1, 2, 3, 4, 5, 6, 7], 'hA']],
+      steps: [['The topic is what it is about, in a few words: <b>captives</b>.', [], 'hB'], ['The theme is a lesson, in a sentence, for anyone.', [0, 1, 2, 3, 4, 5, 6, 7], 'hA']],
       end: 'Step 3: a topic is a word. A theme is a lesson for life.' }
   ],
   we: [
@@ -97,14 +97,14 @@ GRU({
     So(BG, BG2, [['Shloimy broke his arm.', 0], ['He learned to play chess.', 1], ['He could not swim.', 0], ['The new boy found a friend.', 1]], 'Bad: <b>the arm, no swimming</b>. Good from it: <b>chess, a friend</b>.', { show: '<p class="spsent">' + CK[0] + ' ' + CK[3] + '</p>' }),
     F('Tap each good thing from the hard time.', ['Reb Leib taught him chess.', 'He could not play ball.', 'He was the best chess player in his bunk.', 'He broke his arm in the first week.'], ['Reb Leib taught him chess.', 'He was the best chess player in his bunk.'], 'Good that came from the broken arm: <b>chess, and the best in his bunk</b>.', { show: '<p class="spsent">' + CK[1] + ' ' + CK[3] + '</p>' }),
     F('Tap every theme.', ['A lake', 'Good can come from a hard time', 'Shloimy sat by the lake every day', 'A kind word can make a friend'], ['Good can come from a hard time', 'A kind word can make a friend'], 'Lessons for anyone: <b>good from a hard time, a kind word</b>. Sitting by the lake is a thing that happens.'),
-    W(RT, CK[4] + ' What is the theme of The Broken Arm?', ['Tzvi Hirsch', 'A hard time can bring something good.'], ['Avrumi', 'Shloimy went to camp in the summer.'], 0, 'Tzvi Hirsch gives a lesson that fits <b>every part</b>.', { c: ['Naftali', 'Chess is the best game.'] }),
+    W(RT, CK[4] + ' What is the theme of Shloimy\'s story?', ['Tzvi Hirsch', 'A hard time can bring something good.'], ['Avrumi', 'Shloimy went to camp in the summer.'], 0, 'Tzvi Hirsch gives a lesson that fits <b>every part</b>.', { c: ['Naftali', 'Chess is the best game.'] }),
     P('Which is the topic?', '', ['A broken arm at camp', 'A hard time can bring good', 'Be kind to a new boy'], 0, 'A few words, not a lesson: <b>a broken arm at camp</b>.'),
     P('What second theme does part 3 teach?', CK[2], ['Be a friend to someone who is alone.', 'Chess is a hard game to learn well.', 'New boys should learn English first.'], 0, 'Nobody played with him, and Shloimy did: <b>be a friend to someone alone</b>.'),
     P('Why did Shloimy learn chess?', CK[0] + ' ' + CK[1], ['His arm kept him out of sports.', 'His Abba sent him a chess set in the mail.', 'He wanted to beat the new boy at it.'], 0, 'He could not swim or play ball (part 1), so he sat with Reb Leib: <b>his arm kept him out</b>.'),
     P('Why does Shloimy call it his best summer?', CK[4], ['Good came from his broken arm.', 'He swam more than anyone else at camp.', 'His arm did not hurt him at all.'], 0, 'Chess and a new friend: <b>good came from his broken arm</b>.'),
     P('How do you check a theme?', '', ['See that it fits more than one part.', 'Read only the very last line of the story.', 'Count how many names are in it.'], 0, 'A theme <b>fits more than one part</b>.'),
-    P('How do you say a theme?', '', ['as a lesson for anyone', 'as one word', 'as the place where it happens'], 0, 'Say it <b>as a lesson for anyone</b>.'),
-    P('What is a topic?', '', ['what a story is about, in a word or two', 'the lesson it teaches', 'the last line'], 0, 'A topic: <b>what it is about</b>, in a word or two.')
+    P('Which is said as a theme?', '', ['A friend can help you through a hard time', 'Shloimy at camp', 'A broken arm'], 0, 'A theme is a lesson for anyone: <b>a friend can help you through a hard time</b>.'),
+    P('What is a topic?', '', ['what a story is about, in a few words', 'the lesson it teaches', 'the last line'], 0, 'A topic: <b>what it is about</b>, in a few words.')
   ],
   done: { say: 'I can find the theme!', pic: MAP, alt: MAPALT,
     made: 'My theme map', home: 'Tell someone the story of the four captives. What lesson does it teach?' }

@@ -43,7 +43,7 @@ python3 docs/v2-all/program/passes.py && python3 docs/v2-all/program/mk.py && no
 > - Test right and wrong, keyboard and touch, muted and Calm, both sizes. Write simulated results apart from Chromebook results.
 > - Medals in the downhill race never stand in for getting the math right.
 > - **HUMOR, DANGER, SUSPENSE (Meir 2026-12-22 07:11 ET; COORD posted 10:05 UTC).** For the games already being upgraded; no new seats, nothing waits for a new plan. The world itself is funny and exciting:
->   - **G-SKI Cedar Peak** (session_015qUdtnG4eSiSG8t8VjUMvu): a hat that blows off and runs away, a comic rival.
+>   - **G-SKI Cedar Peak** (session_011zsETJhg7b3MzrikJCvpFY, taken over 13:50 UTC, two-hour rule; was session_015qUdtnG4eSiSG8t8VjUMvu): a hat that blows off and runs away, a comic rival.
 >   - **G-WATER River** (session_015qUdtjtnuV3Y8i7Fu6H4qE): sudden rapids, a creaking bridge with a safe way out.
 >   - **G-MOTO Trail** (session_013qbMrgsQxV7v9WjPFqTwpi): wobbly cargo, a last-minute crossing to make the delivery.
 >   - **GFX-KIT** (session_01A6aeydztWpWNa5jWaPmiTk): the shared pieces for all three: near misses, surprise moments, harmless tumbles in a snow spray, big wins with fireworks.
