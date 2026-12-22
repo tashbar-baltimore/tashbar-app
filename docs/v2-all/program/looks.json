@@ -5240,6 +5240,314 @@
    "teaching": "pass",
    "date": "2026-12-22T20:40Z",
    "note": "Claude look, robot played to Done at both sizes; review docs/v2-gallery/reviews/rev-gr5t-1.json"
+  },
+  {
+   "lesson": "reading/r3-1",
+   "commit": "86e3eea48",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/reading/r3-1.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01RanvkpnEoptNnp6r3MFxkw",
+   "builder": "session_01XZmJ1bhUQE5MBBdj2xMxA1",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "check": 4,
+    "pictures": 4,
+    "answers": 5
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T19:29Z",
+   "note": "REV-RD34 (rev-rd34-1.json): every answer worked from its page; robot play at 86e3eea48 1366 all right + 390 with misses, FAILS 0; Claude look, not a person look; link builds an older commit until the board refreshes"
+  },
+  {
+   "lesson": "reading/r3-2",
+   "commit": "86e3eea48",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/reading/r3-2.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01RanvkpnEoptNnp6r3MFxkw",
+   "builder": "session_01XZmJ1bhUQE5MBBdj2xMxA1",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "check": 4,
+    "pictures": 4,
+    "answers": 5
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T19:29Z",
+   "note": "REV-RD34 (rev-rd34-1.json): every answer worked from its page; robot play at 86e3eea48 1366 all right + 390 with misses, FAILS 0; Claude look, not a person look; link builds an older commit until the board refreshes"
+  },
+  {
+   "lesson": "reading/r3-3",
+   "commit": "86e3eea48",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/reading/r3-3.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01RanvkpnEoptNnp6r3MFxkw",
+   "builder": "session_01XZmJ1bhUQE5MBBdj2xMxA1",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "check": 4,
+    "pictures": 4,
+    "answers": 5
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T19:29Z",
+   "note": "REV-RD34 (rev-rd34-1.json): every answer worked from its page; robot play at 86e3eea48 1366 all right + 390 with misses, FAILS 0; Claude look, not a person look; link builds an older commit until the board refreshes"
+  },
+  {
+   "lesson": "reading/r3-4",
+   "commit": "86e3eea48",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/reading/r3-4.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01RanvkpnEoptNnp6r3MFxkw",
+   "builder": "session_01XZmJ1bhUQE5MBBdj2xMxA1",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "check": 4,
+    "pictures": 4,
+    "answers": 5
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T19:29Z",
+   "note": "REV-RD34 (rev-rd34-1.json): every answer worked from its page; robot play at 86e3eea48 1366 all right + 390 with misses, FAILS 0; Claude look, not a person look; link builds an older commit until the board refreshes"
+  },
+  {
+   "lesson": "reading/r3-5",
+   "commit": "86e3eea48",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/reading/r3-5.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01RanvkpnEoptNnp6r3MFxkw",
+   "builder": "session_01XZmJ1bhUQE5MBBdj2xMxA1",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "check": 4,
+    "pictures": 4,
+    "answers": 5
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T19:29Z",
+   "note": "REV-RD34 (rev-rd34-1.json): every answer worked from its page; robot play at 86e3eea48 1366 all right + 390 with misses, FAILS 0; Claude look, not a person look; link builds an older commit until the board refreshes"
+  },
+  {
+   "lesson": "reading/r3-6",
+   "commit": "86e3eea48",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/reading/r3-6.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01RanvkpnEoptNnp6r3MFxkw",
+   "builder": "session_01XZmJ1bhUQE5MBBdj2xMxA1",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "check": 4,
+    "pictures": 4,
+    "answers": 5
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T19:29Z",
+   "note": "REV-RD34 (rev-rd34-1.json): every answer worked from its page; robot play at 86e3eea48 1366 all right + 390 with misses, FAILS 0; Claude look, not a person look; link builds an older commit until the board refreshes"
+  },
+  {
+   "lesson": "reading/r3-7",
+   "commit": "86e3eea48",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/reading/r3-7.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01RanvkpnEoptNnp6r3MFxkw",
+   "builder": "session_01XZmJ1bhUQE5MBBdj2xMxA1",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "check": 4,
+    "pictures": 4,
+    "answers": 5
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T19:29Z",
+   "note": "REV-RD34 (rev-rd34-1.json): every answer worked from its page; robot play at 86e3eea48 1366 all right + 390 with misses, FAILS 0; Claude look, not a person look; link builds an older commit until the board refreshes"
+  },
+  {
+   "lesson": "reading/r3-9",
+   "commit": "86e3eea48",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/reading/r3-9.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01RanvkpnEoptNnp6r3MFxkw",
+   "builder": "session_01XZmJ1bhUQE5MBBdj2xMxA1",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "check": 4,
+    "pictures": 4,
+    "answers": 5
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T19:29Z",
+   "note": "REV-RD34 (rev-rd34-1.json): every answer worked from its page; robot play at 86e3eea48 1366 all right + 390 with misses, FAILS 0; Claude look, not a person look; link builds an older commit until the board refreshes"
+  },
+  {
+   "lesson": "reading/r4-6",
+   "commit": "86e3eea48",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/reading/r4-6.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01RanvkpnEoptNnp6r3MFxkw",
+   "builder": "session_01XZmJ1bhUQE5MBBdj2xMxA1",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "check": 4,
+    "pictures": 4,
+    "answers": 5
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T19:29Z",
+   "note": "REV-RD34 (rev-rd34-1.json): every answer worked from its page; robot play at 86e3eea48 1366 all right + 390 with misses, FAILS 0; Claude look, not a person look; link builds an older commit until the board refreshes"
+  },
+  {
+   "lesson": "reading/r4-7",
+   "commit": "86e3eea48",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/reading/r4-7.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01RanvkpnEoptNnp6r3MFxkw",
+   "builder": "session_01XZmJ1bhUQE5MBBdj2xMxA1",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "check": 4,
+    "pictures": 4,
+    "answers": 5
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T19:29Z",
+   "note": "REV-RD34 (rev-rd34-1.json): every answer worked from its page; robot play at 86e3eea48 1366 all right + 390 with misses, FAILS 0; Claude look, not a person look; link builds an older commit until the board refreshes"
+  },
+  {
+   "lesson": "reading/r3-8",
+   "commit": "86e3eea48",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/reading/r3-8.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01RanvkpnEoptNnp6r3MFxkw",
+   "builder": "session_01XZmJ1bhUQE5MBBdj2xMxA1",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "check": 4,
+    "pictures": 3,
+    "answers": 5
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T19:29Z",
+   "note": "REV-RD34 (rev-rd34-1.json): every answer worked from its page; robot play at 86e3eea48 1366 all right + 390 with misses, FAILS 0; Claude look, not a person look; link builds an older commit until the board refreshes; pictures 3 until order RD34 is placed"
+  },
+  {
+   "lesson": "reading/r4-1",
+   "commit": "86e3eea48",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/reading/r4-1.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01RanvkpnEoptNnp6r3MFxkw",
+   "builder": "session_01XZmJ1bhUQE5MBBdj2xMxA1",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "check": 4,
+    "pictures": 3,
+    "answers": 5
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T19:29Z",
+   "note": "REV-RD34 (rev-rd34-1.json): every answer worked from its page; robot play at 86e3eea48 1366 all right + 390 with misses, FAILS 0; Claude look, not a person look; link builds an older commit until the board refreshes; pictures 3 until order RD34 is placed"
+  },
+  {
+   "lesson": "reading/r4-4",
+   "commit": "86e3eea48",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/reading/r4-4.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01RanvkpnEoptNnp6r3MFxkw",
+   "builder": "session_01XZmJ1bhUQE5MBBdj2xMxA1",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "check": 4,
+    "pictures": 3,
+    "answers": 5
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T19:29Z",
+   "note": "REV-RD34 (rev-rd34-1.json): every answer worked from its page; robot play at 86e3eea48 1366 all right + 390 with misses, FAILS 0; Claude look, not a person look; link builds an older commit until the board refreshes; pictures 3 until order RD34 is placed"
+  },
+  {
+   "lesson": "reading/r4-5",
+   "commit": "86e3eea48",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/reading/r4-5.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01RanvkpnEoptNnp6r3MFxkw",
+   "builder": "session_01XZmJ1bhUQE5MBBdj2xMxA1",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "check": 4,
+    "pictures": 3,
+    "answers": 5
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T19:29Z",
+   "note": "REV-RD34 (rev-rd34-1.json): every answer worked from its page; robot play at 86e3eea48 1366 all right + 390 with misses, FAILS 0; Claude look, not a person look; link builds an older commit until the board refreshes; pictures 3 until order RD34 is placed"
   }
  ]
 }
