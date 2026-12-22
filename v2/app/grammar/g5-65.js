@@ -19,6 +19,9 @@ GRU({
   skill: 'I can use commas and colons.',
   builds: 'Level 5, Lesson 5: commas in a list',
   game: { game: 'case', skill: 'MECH.L05.13' },
+  alt: {
+    'We need three things: a pen, a pad, and the map.': ['We need three things: a pen, the map, and a pad.', 'We need three things: a pad, a pen, and the map.', 'We need three things: a pad, the map, and a pen.', 'We need three things: the map, a pen, and a pad.', 'We need three things: the map, a pad, and a pen.']
+  },
   photos: [['/pics/core-c45-b4-ch2-map.webp', 'Six boys and Zeidy study the old harbor map'], ['/pics/core-c45-b4-ch4-archive.webp', 'The archivist opens a water-stained minute book']],
   hook: { label: 'The colon', title: 'Which one is right?',
     pic: '/pics/core-c45-b4-ch2-map.webp', alt: 'Six boys and Zeidy study the old harbor map',
@@ -71,9 +74,9 @@ GRU({
   big: { label: 'Plan the trip', pic: '/pics/core-c45-b4-ch4-archive.webp', alt: 'The archivist opens a water-stained minute book',
     lines: ['<b>Yehuda\'s plan, first try:</b>', 'Yes we can go. We leave at 9,30. We need: a pen, a pad, and the map.'],
     steps: [
-      P(WR, '', ['Yes, we can go.', 'Yes we can go.', 'Yes: we can go.'], 0, '<b>Yes</b> opens it: a comma after.', { pay: 'In the plan!' }),
+      B('Yes, we can go.', 'Fix the marks. Build it.', '<b>Yes</b> opens it: a comma after.', ['No'], { from: 'Yes we can go.', to: '*', pay: 'In the plan!' }),
       P(WR, '', ['We leave at 9:30.', 'We leave at 9,30.', 'We leave at 9 30.'], 0, 'A time: <b>9:30</b>.'),
-      P(WR, '', ['We need three things: a pen, a pad, and the map.', 'We need: a pen, a pad, and the map.', 'We need three things, a pen, a pad: and the map.'], 0, 'A whole sentence first, then the colon.'),
+      B('We need three things: a pen, a pad, and the map.', 'Fix the marks. Build it.', 'A whole sentence first, then the colon.', ['four'], { from: 'We need: a pen, a pad, and the map.', to: '*' }),
       W('Who is right?', '', ['Tzvi Hirsch', '<b>Well, the archive is open.</b><br>Well opens it, so a comma.'], ['Avrumi', '<b>Well the archive, is open.</b><br>The comma goes before is.'], 0, '<b>Well</b> opens it: a comma after.', { c: ['Binyamin', '<b>Well: the archive is open.</b><br>Well gets a colon.'] })
     ] },
   oops: { who: 'Dovid', say: 'Dovid wrote this. What went wrong?', wrote: 'Dovid wrote: <b>Bring: a lamp, a rope, and a box.</b>',
