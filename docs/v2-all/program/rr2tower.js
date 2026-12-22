@@ -30,7 +30,12 @@ for (const x of idx) {
       const pf = [].concat(d.proof || []).flat(), one = !d.proofAll && pf.length ? ls.filter(s => pf.some(p => inS(s, p) || inS(p, s))) : [];
       if ((k++ % 3 === 2) && one.length === 1 && ls.length >= 3 && ls.filter(s => s === one[0]).length === 1)
         return ['line', text, q + ' Tap the sentence that shows it.', one[0], 'It says: <b>' + one[0] + '</b>'];
-      return ['pick', text, q, [d.answer].concat(d.choices.filter(c => c !== d.answer)), 'Yes: <b>' + d.answer + '</b>' + (pf.length && typeof pf[0] === 'string' ? '. It says: ' + pf[0] : '')];
+      const it = ['pick', text, q, [d.answer].concat(d.choices.filter(c => c !== d.answer)), 'Yes: <b>' + d.answer + '</b>' + (pf.length && typeof pf[0] === 'string' ? '. It says: ' + pf[0] : '')];
+      /* FIND THE CLUE FIRST (COORD proof 2026-12-22, Meir on Campout -> Word Tower: "disconnected, noise and a moving light"): when the lesson's
+         proof is one whole sentence of a message of 3 or more sentences, he aims the beam at it first (d[6]), then lights the lantern. Not for quoted speech (the
+         sentence buttons would split inside the quotes). */
+      if (one.length === 1 && ls.length >= 3 && !/[“”"]/.test(text)) it.push('', one[0]);
+      return it;
     }
     if (fromPage) return null;
     const ans = [d.answer].concat(d.also || []), toks = text.split(/\s+/).map(w => w.replace(/^[“"']+|[.,!?;:”"']+$/g, '')).filter(Boolean);
