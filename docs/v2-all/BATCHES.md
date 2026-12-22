@@ -1,17 +1,17 @@
 # The Monday core: batches (2.0, due 2026-12-28)
 
-Written by `node docs/v2-all/program/ledger.js` at e67c3a7d9 from the code, `program/batches.json` (owners, reviewers, due dates) and `program/play.json` (robot passes). **Do not edit by hand.** A seat change is made in batches.json; the next builder resumes the batch row on STATUS.md section Z, not an old chat.
+Written by `node docs/v2-all/program/ledger.js` at cb0102ac8 from the code, `program/batches.json` (owners, reviewers, due dates) and `program/play.json` (robot passes). **Do not edit by hand.** A seat change is made in batches.json; the next builder resumes the batch row on STATUS.md section Z, not an old chat.
 
 **Actions:** BUILD = no 2.0 page yet (or still a Review Room file) · FIX = fails a rule (audit or a MISTAKES finding) or fails the robot play · CONNECT GAME = no game half in half.js · VERIFY = meets the rules, needs a robot play on this build (none yet, or the page or a file it loads changed since its pass) · PASS (robot) = every column holds on an unchanged build. **PASS (robot) is not done:** each still needs the fresh review on the version a student sees and the person look on the Chromebooks (2026-12-27/28).
 
 | Batch | What | Owner | Independent reviewer | Due | Rungs | BUILD | FIX | CONNECT GAME | VERIFY | PASS (robot) |
 |---|---|---|---|---|---|---|---|---|---|---|
 | Z-ADD20 | Add to 20 -> Sky Bridges hand-off (g2-math fact1, fact2) | Z-CORE session_01Ngf5sZsrrsVkQYshee8drd | M4 (Sky Bridges seat, done) session_01Ub8m74rdbD4AdrvAk2kRrp | 2026-12-23 | 2 | 0 | 0 | 0 | 2 | 0 |
-| Z-GRAM-S1 | Grammar and reading maker (grammar/gr-unit.js): one big scene that grows, and acts on it, for every grammar and reading lesson (S1, fix once, retest all 241) | Z-GRAM-S1 (new seat, started 2026-12-22) | WS4 (Word Study Level 4, done) session_016N866ut7J4quBHRzngUeSC | 2026-12-25 | 0 | 0 | 0 | 0 | 0 | 0 |
-| Z-GRAM-G5 | Grammar Level 5: build the 38 missing lessons (plans: pieces/grammar-3L3-G5B/C/D-PLAN.md, grammar-3L4-G5A-D-PLAN.md), each with its Switch Yard / Case Files level | Z-GRAM-G5 (new seat, started 2026-12-22) | WS7 (Snowline, done) session_01BjtXCRejRF6GSzUycpfPpn | 2026-12-26 | 38 | 38 | 0 | 0 | 0 | 0 |
-| Z-GRAM-23 | Grammar Levels 2-3: S1 retest after Z-GRAM-S1, fix what is left, reviews below 3 | Z-GRAM-S1 (after the maker fix) | WS4 session_016N866ut7J4quBHRzngUeSC | 2026-12-26 | 105 | 0 | 105 | 0 | 0 | 0 |
-| Z-GRAM-46 | Grammar Levels 4 and 6: S1 retest after Z-GRAM-S1, fix what is left, reviews below 3 | Z-GRAM-S1 (after the maker fix) | WS7 session_01BjtXCRejRF6GSzUycpfPpn | 2026-12-26 | 80 | 0 | 80 | 0 | 0 | 0 |
-| Z-READ-NEW | Reading: build the 24 missing ladder lessons (RDG L1.04-05, L2.01-05, L5.01-07, L7.01-05, L8.01-05) on the shared stage, each opening its Word Tower floor | Z-READ (new seat, started 2026-12-22) | J3 / A8 reading reviewer, else WS6 session_01T5wrckMiz7NRSEWdjMijBZ | 2026-12-26 | 24 | 24 | 0 | 0 | 0 | 0 |
+| Z-GRAM-S1 | Grammar and reading maker (grammar/gr-unit.js): one big scene that grows, and acts on it, for every grammar and reading lesson (S1, fix once, retest all 241) | Z-GRAM-S1 session_01Ngf5sZ1i7EPG3LkyboDv6S | WS4 (Word Study Level 4, done) session_016N866ut7J4quBHRzngUeSC | 2026-12-25 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Z-GRAM-G5 | Grammar Level 5: build the 38 missing lessons (plans: pieces/grammar-3L3-G5B/C/D-PLAN.md, grammar-3L4-G5A-D-PLAN.md), each with its Switch Yard / Case Files level | Z-GRAM-G5 session_01Ngf5sXbPLvrqdhsdfrHHdL | WS7 (Snowline, done) session_01BjtXCRejRF6GSzUycpfPpn | 2026-12-26 | 38 | 38 | 0 | 0 | 0 | 0 |
+| Z-GRAM-23 | Grammar Levels 2-3: S1 retest after Z-GRAM-S1, fix what is left, reviews below 3 | Z-GRAM-S1 session_01Ngf5sZ1i7EPG3LkyboDv6S (after the maker fix) | WS4 session_016N866ut7J4quBHRzngUeSC | 2026-12-26 | 105 | 0 | 105 | 0 | 0 | 0 |
+| Z-GRAM-46 | Grammar Levels 4 and 6: S1 retest after Z-GRAM-S1, fix what is left, reviews below 3 | Z-GRAM-S1 session_01Ngf5sZ1i7EPG3LkyboDv6S (after the maker fix) | WS7 session_01BjtXCRejRF6GSzUycpfPpn | 2026-12-26 | 80 | 0 | 80 | 0 | 0 | 0 |
+| Z-READ-NEW | Reading: build the 24 missing ladder lessons (RDG L1.04-05, L2.01-05, L5.01-07, L7.01-05, L8.01-05) on the shared stage, each opening its Word Tower floor | Z-READ session_01Ngf5sXStciXEuoSfVMqNMP | J3 / A8 reading reviewer, else WS6 session_01T5wrckMiz7NRSEWdjMijBZ | 2026-12-26 | 24 | 24 | 0 | 0 | 0 | 0 |
 | Z-READ-RR | Reading: the 52 Review Room lessons (T-0001..T-0052) onto the shared stage (reading/ pages). HOS QUESTION Z-Q2: all 52 by Monday, or after? | A8/J3 session_01WBvMWymsziSWuQW6gMYBVh | WS6 session_01T5wrckMiz7NRSEWdjMijBZ | 2026-12-26 | 52 | 52 | 0 | 0 | 0 | 0 |
 | Z-READ-WT | Word Tower floors for reading r3-6..r3-9 and every new reading lesson | B2 / GAME6 session_018i8rBufPMNMpzCDEAbRbME | WS7 session_01BjtXCRejRF6GSzUycpfPpn | 2026-12-25 | 4 | 0 | 4 | 0 | 0 | 0 |
 | Z-M-K1 | Math K-1 | L-K1 session_01XZmJ1f9wT8uuWy1pRr3bZT | M1 session_01WBvMWzA3VnZy6ERdhw9c1x | 2026-12-25 | 49 | 0 | 2 | 0 | 47 | 0 |
@@ -23,8 +23,8 @@ Written by `node docs/v2-all/program/ledger.js` at e67c3a7d9 from the code, `pro
 | Z-WS-3 | Word Study Level 3 (built, no review or rules count yet) | WS3 session_018i8rBvbTFErWYRpi4WkiFq | WS4 session_016N866ut7J4quBHRzngUeSC | 2026-12-25 | 28 | 0 | 0 | 0 | 28 | 0 |
 | Z-WS-45 | Word Study Levels 4-5 (Level 5 units 1-14 wait on WS5-1 pictures) | WS5 session_01BjtXCRejRF6GSzUycpfPpn | WS6 session_01T5wrckMiz7NRSEWdjMijBZ | 2026-12-26 | 56 | 0 | 14 | 0 | 42 | 0 |
 | Z-WS-68 | Word Study Levels 6-8 | WS6 session_01T5wrckMiz7NRSEWdjMijBZ | WS4 session_016N866ut7J4quBHRzngUeSC | 2026-12-25 | 42 | 0 | 9 | 0 | 33 | 0 |
-| Z-GRAM-5 | Grammar Level 5, the 30 built: S1 retest after Z-GRAM-S1, reviews below 3 | Z-GRAM-G5 (new seat) | WS7 session_01BjtXCRejRF6GSzUycpfPpn | 2026-12-26 | 30 | 0 | 30 | 0 | 0 | 0 |
-| Z-READ-OLD | Reading, the 26 built ladder lessons: S1 retest after Z-GRAM-S1, M7c | Z-READ (new seat) | WS6 session_01T5wrckMiz7NRSEWdjMijBZ | 2026-12-26 | 22 | 0 | 19 | 0 | 3 | 0 |
+| Z-GRAM-5 | Grammar Level 5, the 30 built: S1 retest after Z-GRAM-S1, reviews below 3 | Z-GRAM-G5 session_01Ngf5sXbPLvrqdhsdfrHHdL | WS7 session_01BjtXCRejRF6GSzUycpfPpn | 2026-12-26 | 30 | 0 | 30 | 0 | 0 | 0 |
+| Z-READ-OLD | Reading, the 26 built ladder lessons: S1 retest after Z-GRAM-S1, M7c | Z-READ session_01Ngf5sXStciXEuoSfVMqNMP | WS6 session_01T5wrckMiz7NRSEWdjMijBZ | 2026-12-26 | 22 | 0 | 19 | 0 | 3 | 0 |
 | **All required** | | | | | **776** | **114** | **324** | **29** | **309** | **0** |
 
 ## Remaining lesson IDs, by batch and action
@@ -33,19 +33,19 @@ Written by `node docs/v2-all/program/ledger.js` at e67c3a7d9 from the code, `pro
 
 - **VERIFY** (2): g2-math/fact1, g2-math/fact2
 
-### Z-GRAM-G5 (owner Z-GRAM-G5 (new seat, started 2026-12-22); due 2026-12-26)
+### Z-GRAM-G5 (owner Z-GRAM-G5 session_01Ngf5sXbPLvrqdhsdfrHHdL; due 2026-12-26)
 
 - **BUILD** (38): GRAM.L05.13, GRAM.L05.14, GRAM.L05.15, GRAM.L05.16, GRAM.L05.17, GRAM.L05.18, GRAM.L05.19, MECH.L05.04, GRAM.L05.20, GRAM.L05.21, GRAM.L05.22, GRAM.L05.23, GRAM.L05.24, GRAM.L05.25, GRAM.L05.26, MECH.L05.05, GRAM.L05.27, GRAM.L05.28, GRAM.L05.29, GRAM.L05.41, MECH.L05.10, GRAM.L05.42, GRAM.L05.43, MECH.L05.11, GRAM.L05.44, GRAM.L05.45, GRAM.L05.46, GRAM.L05.47, GRAM.L05.48, MECH.L05.12, GRAM.L05.49, GRAM.L05.50, GRAM.L05.51, GRAM.L05.52, MECH.L05.13, GRAM.L05.53, GRAM.L05.54, GRAM.L05.55
 
-### Z-GRAM-23 (owner Z-GRAM-S1 (after the maker fix); due 2026-12-26)
+### Z-GRAM-23 (owner Z-GRAM-S1 session_01Ngf5sZ1i7EPG3LkyboDv6S (after the maker fix); due 2026-12-26)
 
 - **FIX** (105): grammar/g2-1, grammar/g2-2, grammar/g2-3, grammar/g2-4, grammar/g2-5, grammar/g2-6, grammar/g2-7, grammar/g2-8, grammar/g2-9, grammar/g2-10, grammar/g2-11, grammar/g2-12, grammar/g2-13, grammar/g2-14, grammar/g2-15, grammar/g2-16, grammar/g2-17, grammar/g2-18, grammar/g2-19, grammar/g2-20, grammar/g2-21, grammar/g2-22, grammar/g2-23, grammar/g2-24, grammar/g2-25, grammar/g2-26, grammar/g2-27, grammar/g2-28, grammar/g2-29, grammar/g2-30, grammar/g2-31, grammar/g2-32, grammar/g2-33, grammar/g3-1, grammar/g3-2, grammar/g3-3, grammar/g3-4, grammar/g3-5, grammar/g3-6, grammar/g3-7, grammar/g3-8, grammar/g3-9, grammar/g3-10, grammar/g3-11, grammar/g3-12, grammar/g3-13, grammar/g3-14, grammar/g3-15, grammar/g3-16, grammar/g3-17, grammar/g3-18, grammar/g3-19, grammar/g3-20, grammar/g3-21, grammar/g3-22, grammar/g3-23, grammar/g3-24, grammar/g3-25, grammar/g3-26, grammar/g3-27, grammar/g3-28, grammar/g3-29, grammar/g3-30, grammar/g3-31, grammar/g3-32, grammar/g3-33, grammar/g3-34, grammar/g3-35, grammar/g3-36, grammar/g3-37, grammar/g3-38, grammar/g3-39, grammar/g3-40, grammar/g3-41, grammar/g3-42, grammar/g3-43, grammar/g3-44, grammar/g3-45, grammar/g3-46, grammar/g3-47, grammar/g3-48, grammar/g3-49, grammar/g3-50, grammar/g3-51, grammar/g3-52, grammar/g3-53, grammar/g3-54, grammar/g3-55, grammar/g3-56, grammar/g3-57, grammar/g3-58, grammar/g3-59, grammar/g3-60, grammar/g3-61, grammar/g3-62, grammar/g3-63, grammar/g3-64, grammar/g3-65, grammar/g3-66, grammar/g3-67, grammar/g3-68, grammar/g3-69, grammar/g3-70, grammar/g3-71, grammar/g3-72
 
-### Z-GRAM-46 (owner Z-GRAM-S1 (after the maker fix); due 2026-12-26)
+### Z-GRAM-46 (owner Z-GRAM-S1 session_01Ngf5sZ1i7EPG3LkyboDv6S (after the maker fix); due 2026-12-26)
 
 - **FIX** (80): grammar/g4-1, grammar/g4-2, grammar/g4-3, grammar/g4-4, grammar/g4-5, grammar/g4-6, grammar/g4-7, grammar/g4-8, grammar/g4-9, grammar/g4-10, grammar/g4-11, grammar/g4-12, grammar/g4-13, grammar/g4-14, grammar/g4-15, grammar/g4-16, grammar/g4-17, grammar/g4-18, grammar/g4-19, grammar/g4-20, grammar/g4-21, grammar/g4-22, grammar/g4-23, grammar/g4-24, grammar/g4-25, grammar/g4-26, grammar/g4-27, grammar/g4-28, grammar/g4-29, grammar/g4-30, grammar/g4-31, grammar/g4-32, grammar/g4-33, grammar/g4-34, grammar/g4-36, grammar/g4-37, grammar/g4-38, grammar/g4-39, grammar/g4-40, grammar/g4-35, grammar/g6-1, grammar/g6-2, grammar/g6-3, grammar/g6-4, grammar/g6-5, grammar/g6-6, grammar/g6-7, grammar/g6-8, grammar/g6-9, grammar/g6-10, grammar/g6-11, grammar/g6-12, grammar/g6-13, grammar/g6-14, grammar/g6-15, grammar/g6-16, grammar/g6-17, grammar/g6-18, grammar/g6-19, grammar/g6-20, grammar/g6-21, grammar/g6-22, grammar/g6-23, grammar/g6-24, grammar/g6-25, grammar/g6-26, grammar/g6-27, grammar/g6-28, grammar/g6-29, grammar/g6-30, grammar/g6-31, grammar/g6-32, grammar/g6-33, grammar/g6-34, grammar/g6-35, grammar/g6-36, grammar/g6-37, grammar/g6-38, grammar/g6-39, grammar/g6-40
 
-### Z-READ-NEW (owner Z-READ (new seat, started 2026-12-22); due 2026-12-26)
+### Z-READ-NEW (owner Z-READ session_01Ngf5sXStciXEuoSfVMqNMP; due 2026-12-26)
 
 - **BUILD** (24): RDG.L01.04, RDG.L01.05, RDG.L02.01, RDG.L02.02, RDG.L02.03, RDG.L02.04, RDG.L02.05, RDG.L05.01, RDG.L05.02, RDG.L05.03, RDG.L05.04, RDG.L05.05, RDG.L05.06, RDG.L05.07, RDG.L07.01, RDG.L07.02, RDG.L07.03, RDG.L07.04, RDG.L07.05, RDG.L08.01, RDG.L08.02, RDG.L08.03, RDG.L08.04, RDG.L08.05
 
@@ -101,11 +101,11 @@ Written by `node docs/v2-all/program/ledger.js` at e67c3a7d9 from the code, `pro
 - **FIX** (9): g7-words/ws1, g7-words/ws2, g7-words/ws3, g7-words/ws4, g7-words/ws5, g7-words/ws6, g7-words/ws7, g7-words/ws8, g7-words/ws9
 - **VERIFY** (33): g6-words/ws1, g6-words/ws2, g6-words/ws3, g6-words/ws4, g6-words/ws5, g6-words/ws6, g6-words/ws7, g6-words/ws8, g6-words/ws9, g6-words/ws10, g6-words/ws11, g6-words/ws12, g6-words/ws13, g6-words/ws14, g6-words/ws15, g6-words/ws16, g7-words/ws10, g7-words/ws11, g7-words/ws12, g7-words/ws13, g7-words/ws14, g8-words/ws1, g8-words/ws2, g8-words/ws3, g8-words/ws4, g8-words/ws5, g8-words/ws6, g8-words/ws7, g8-words/ws8, g8-words/ws9, g8-words/ws10, g8-words/ws11, g8-words/ws12
 
-### Z-GRAM-5 (owner Z-GRAM-G5 (new seat); due 2026-12-26)
+### Z-GRAM-5 (owner Z-GRAM-G5 session_01Ngf5sXbPLvrqdhsdfrHHdL; due 2026-12-26)
 
 - **FIX** (30): grammar/g5-1, grammar/g5-2, grammar/g5-3, grammar/g5-4, grammar/g5-5, grammar/g5-6, grammar/g5-7, grammar/g5-8, grammar/g5-9, grammar/g5-10, grammar/g5-11, grammar/g5-12, grammar/g5-13, grammar/g5-14, grammar/g5-15, grammar/g5-35, grammar/g5-36, grammar/g5-37, grammar/g5-38, grammar/g5-39, grammar/g5-40, grammar/g5-41, grammar/g5-42, grammar/g5-43, grammar/g5-44, grammar/g5-45, grammar/g5-46, grammar/g5-47, grammar/g5-48, grammar/g5-49
 
-### Z-READ-OLD (owner Z-READ (new seat); due 2026-12-26)
+### Z-READ-OLD (owner Z-READ session_01Ngf5sXStciXEuoSfVMqNMP; due 2026-12-26)
 
 - **FIX** (19): reading/r3-1, reading/r3-2, reading/r3-3, reading/r3-4, reading/r3-5, reading/r4-1, reading/r4-2, reading/r4-3, reading/r4-4, reading/r4-5, reading/r4-6, reading/r4-7, reading/r4-8, reading/r6-1, reading/r6-2, reading/r6-3, reading/r6-4, reading/r6-5, reading/r6-6
 - **VERIFY** (3): reading/r1-1, reading/r1-2, reading/r1-3

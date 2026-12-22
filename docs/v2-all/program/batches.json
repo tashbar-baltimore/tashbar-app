@@ -28,7 +28,7 @@
    "id": "Z-GRAM-S1",
    "what": "Grammar and reading maker (grammar/gr-unit.js): one big scene that grows, and acts on it, for every grammar and reading lesson (S1, fix once, retest all 241)",
    "pages": [],
-   "owner": "Z-GRAM-S1 (new seat, started 2026-12-22)",
+   "owner": "Z-GRAM-S1 session_01Ngf5sZ1i7EPG3LkyboDv6S",
    "reviewer": "WS4 (Word Study Level 4, done) session_016N866ut7J4quBHRzngUeSC",
    "due": "2026-12-25"
   },
@@ -39,7 +39,7 @@
     "GRAM.L05.",
     "MECH.L05."
    ],
-   "owner": "Z-GRAM-G5 (new seat, started 2026-12-22)",
+   "owner": "Z-GRAM-G5 session_01Ngf5sXbPLvrqdhsdfrHHdL",
    "reviewer": "WS7 (Snowline, done) session_01BjtXCRejRF6GSzUycpfPpn",
    "due": "2026-12-26",
    "only": "BUILD"
@@ -51,7 +51,7 @@
     "grammar/g2-",
     "grammar/g3-"
    ],
-   "owner": "Z-GRAM-S1 (after the maker fix)",
+   "owner": "Z-GRAM-S1 session_01Ngf5sZ1i7EPG3LkyboDv6S (after the maker fix)",
    "reviewer": "WS4 session_016N866ut7J4quBHRzngUeSC",
    "due": "2026-12-26"
   },
@@ -62,7 +62,7 @@
     "grammar/g4-",
     "grammar/g6-"
    ],
-   "owner": "Z-GRAM-S1 (after the maker fix)",
+   "owner": "Z-GRAM-S1 session_01Ngf5sZ1i7EPG3LkyboDv6S (after the maker fix)",
    "reviewer": "WS7 session_01BjtXCRejRF6GSzUycpfPpn",
    "due": "2026-12-26"
   },
@@ -72,7 +72,7 @@
    "codes": [
     "RDG."
    ],
-   "owner": "Z-READ (new seat, started 2026-12-22)",
+   "owner": "Z-READ session_01Ngf5sXStciXEuoSfVMqNMP",
    "reviewer": "J3 / A8 reading reviewer, else WS6 session_01T5wrckMiz7NRSEWdjMijBZ",
    "due": "2026-12-26",
    "only": "BUILD"
@@ -215,7 +215,7 @@
     "5"
    ],
    "what": "Grammar Level 5, the 30 built: S1 retest after Z-GRAM-S1, reviews below 3",
-   "owner": "Z-GRAM-G5 (new seat)",
+   "owner": "Z-GRAM-G5 session_01Ngf5sXbPLvrqdhsdfrHHdL",
    "reviewer": "WS7 session_01BjtXCRejRF6GSzUycpfPpn",
    "due": "2026-12-26"
   },
@@ -233,7 +233,7 @@
     "8"
    ],
    "what": "Reading, the 26 built ladder lessons: S1 retest after Z-GRAM-S1, M7c",
-   "owner": "Z-READ (new seat)",
+   "owner": "Z-READ session_01Ngf5sXStciXEuoSfVMqNMP",
    "reviewer": "WS6 session_01T5wrckMiz7NRSEWdjMijBZ",
    "due": "2026-12-26"
   }
