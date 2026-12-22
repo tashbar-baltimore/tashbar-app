@@ -307,13 +307,12 @@ Other screen tests: `ls kriah-site/tests/play-*.js`. Pictures for your own look:
 - Recheck A4: is the Garden's centre a locked "Which picture? Not yet" on day 1? (gate.js `firstOpen` says no; my look may have caught it mid-move.)
 - Waits on: the image account's pictures.
 ### GATE (session_01Ranvkon9pZMKxo32rLBRAC, took over 12-22 14:00 UTC; work branch claude/adoring-thompson-5i5md1)
-- DONE 14:50: the two FLOW builds combined (16ca0573): GATE's one grown-up key + strip (bottom-left, bar.js) and its in-lesson
-  road (quest.js dash()); SHIP's Royal Run (dash.js: picture -> letter gates, quiet miss, never counts), one-touch gold way,
-  play-run.js; the faster walks. SHIP's corner (grown.js) is NOT taken (two grown-up places otherwise).
-- Right / Not yet: user rule 12-22 "keep the adult's Right/Not Yet controls in exactly the same place": measured against b6ae36a
-  with the 3D rooms, both FLOW builds moved them (GATE +71 px / phone 45 px up; SHIP -48 px). Now the lesson strip keeps its own
-  layout (within 2 px of b6ae36a, 4 cards, 1366 + 390); on a phone the key and Got it sit just above the strip (82 px).
-- The Run gets the key too ("Skip the run", data-kkbar=skiprun); bar.js line for the Run.
-- Checks: play-run 27 ok, play-doors 26, play-path 17, play-room 24 (all 0 fail). Wider set: see LANES.
-- NEXT: fast-forward claude/kriyah-system to this (pre-live rebuilds), play the pre-live link; then the upgrade queue
-  (the Catch end page into the world, the name screen's key, Run variety, varied chizuk, a land-gate surprise).
+- DONE: the two FLOW builds combined (16ca0573): GATE's one grown-up key + strip and in-lesson road; SHIP's Royal Run, one-touch
+  gold way, play-run.js; faster walks. SHIP's corner (grown.js) not taken. Right / Not yet: user rule 12-22 "exactly the same
+  place": within 2 px of b6ae36a on 4 cards at 1366 + 390 (both FLOW builds had moved them); phone key just above the strip.
+- DONE: varied chizuk naming what he did + a real streak (cedfe51b); the Run: Royal Gate, the General's joke at 3 gold,
+  "A perfect run!" / "Your best run yet!" (6d37095f); Garden endings in the Garden, Back -> Garden ring, key on them (0cda9c47).
+- Checks: play-run 29, doors 26, path 17, room 24, garden 142, catchup 10, check-voice/onedoor/items/spine: 0 fail.
+  Failing the SAME on GATE's own build (not this work): play-system 9, play-start 2, play-heart 3, gardentrace 5 ("no lesson
+  for placed at Kaf/Sin"), play-local 4 (lesson 1 title, Veis placement, map) -> course after the reorder (CURRICULUM/SPINE).
+- NEXT: kriyah-system fast-forward (pre-live rebuilds), play the pre-live link (host needs allowing); then fix the stale tests above.
