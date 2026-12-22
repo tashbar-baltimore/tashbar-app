@@ -103,13 +103,10 @@ RDU({
   check: [
     P(MEAN('dash'), CH[4], ['run fast', 'sit down', 'go to sleep'], 0, 'They dash back, then puff and pant: <b>run fast</b>.'),
     P(MEAN('timid'), 'The new boy is timid. He hides behind Abba.', ['shy', 'loud', 'tall'], 0, 'He hides: <b>shy</b>.'),
-    P(WF, '<b>They go ___ lunch.</b>', ['to', 'too', 'two'], 0, 'To a place: go <b>to</b> lunch.'),
     W(RT, 'Clang, clang! The bell rings again. What is clang?', ['Dovid', 'A sound. The bell rings.'], ['Avi', 'A food. They want lunch.'], 0, 'The bell rings: <b>clang</b> is its sound.', { c: ['Chaim', 'A game. They run.'] }),
     T('The pup is soggy. It drips on the rug.', ['drips'], 'Tap the clue for soggy.', 'It <b>drips</b>: soggy means very wet.'),
     P('Pita gives the rope a tug. What is a tug?', CH[6], ['a pull', 'a push', 'a nap'], 0, 'The rope is in his teeth, and the bell rings: <b>a pull</b>.'),
     P(MEAN('slurps'), 'Avi slurps his soup. It makes a loud sound.', ['drinks with a noise', 'cooks it', 'spills it'], 0, 'A loud sound: <b>drinks with a noise</b>.'),
-    P(WF, '<b>I have ___ hands.</b>', ['two', 'to', 'too'], 0, 'The number: <b>two</b> hands.'),
-    P(WF, '<b>Eli is hungry ___.</b>', ['too', 'two', 'to'], 0, 'Also: <b>too</b>.'),
     P(MEAN('lugs'), 'Abba lugs a big box. It is so heavy!', ['carries', 'drops', 'opens'], 0, 'A heavy box: <b>carries</b>.'),
     B('Eli runs to the garden.', 'Fix it. Build it.', 'To a place: runs <b>to</b> the garden.', ['two'], { show: fixit('Eli runs too the garden.') }),
     P('How do you learn a new word?', '', ['Read the words around it.', 'Skip it.', 'Say it fast.'], 0, '<b>Read the words around it.</b>')

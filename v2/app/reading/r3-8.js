@@ -102,12 +102,10 @@ RDU({
   check: [
     P('Where do the fish live?', CH[5], ['in a river', 'on the land', 'in a tub'], 0, 'It says: fish <b>in a river</b>.'),
     P('Who are we like in the mashal?', '', ['the fish', 'the fox', 'the nets'], 0, 'Abba says: <b>We are like the fish.</b>'),
-    P(WF, '<b>I ___ a loud sound.</b>', ['hear', 'here', 'hair'], 0, 'With your ears: <b>hear</b>.'),
     W(RT, 'A candle lights a dark room. A kind word lights a sad heart. What is the candle like?', ['Yehuda', 'A kind word. Both make things bright.'], ['Avrumi', 'A room. It is dark.'], 0, 'Both light things up: <b>a kind word</b>.', { c: ['Tzvi Hirsch', 'A heart. It is sad.'] }),
     P('What is a mashal?', '', ['a little story with a big idea', 'a kind of fish', 'a long word'], 0, '<b>A little story with a big idea.</b>'),
     P('Why do the fish stay in the water?', CH[6], ['They can live there.', 'The fox is in the water.', 'It is a hot day.'], 0, 'They say: <b>In the water we can live.</b>'),
     P('What is the nimshal?', '', ['what the mashal means', 'the name of the fox', 'a kind of ship'], 0, 'The nimshal tells <b>what the mashal means</b>.'),
-    P(WF, '<b>The ship sails on the ___.</b>', ['sea', 'see', 'she'], 0, 'Lots of water: the <b>sea</b>.'),
     P('What is the nest like?', 'A bird flies back to its nest at night. A boy comes back to shul each day.', ['shul', 'the bird', 'the night'], 0, 'Both are a place to come back to: <b>shul</b>.'),
     B('Come here and see.', 'Fix it. Build it.', 'A place: <b>here</b>.', ['sea'], { show: fixit('Come hear and see.') }),
     P('What does the fox want?', CH[5], ['the fish to come up on land', 'to swim with the fish', 'to go to sleep'], 0, 'He says: <b>Come up here on the land.</b>'),
