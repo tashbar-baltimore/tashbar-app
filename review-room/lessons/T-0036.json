@@ -20,9 +20,9 @@
    "sourceVersion": "tashbar-app local checkout, 2026-12-14",
    "seenHow": "source only; no live playthrough"
   },
-  "playedVersion": 2,
-  "playedBy": "session play robot (build-kit/play-record.js): laptop 1366x768 and phone 390x844, 2+ misses on purpose",
-  "playedDate": "2026-12-15"
+  "playedVersion": 3,
+  "playedBy": "robot v2/tests/g2-math-pv.js on the 2.0 page reading/t0036: laptop 1366x768 and phone 390, all right and with misses, reached Done (commit 659476a89, RR-PLAYER session)",
+  "playedDate": "2026-12-22"
  },
  "skill": {
   "iCan": "I can compare how two texts are built, and explain how each build shapes what the text means, and prove it with the text.",

@@ -14176,971 +14176,954 @@
  "reading/t0001": {
   "exceptions": [],
   "fails": [
-   "AIM FOR teach (I do): 1 teaching screens (aim 2+)",
-   "AIM FOR practice ladder: 2 questions in 1 levels (aim 5+ in 1, a game follows)",
-   "NEVER BEND check, no hints, new set on a fail: 4 questions",
-   "NEVER BEND independent review, no score below 3: none yet"
+   "AIM FOR practice ladder: 4 questions in 1 levels (aim 5+ in 1, a game follows)"
   ],
   "meets": [
    "a hook",
    "review of an earlier lesson",
+   "teach (I do)",
    "together (we do)",
+   "check, no hints, new set on a fail",
    "something that grows",
    "pictures only from the art library",
-   "a picture on every screen"
+   "a picture on every screen",
+   "independent review, no score below 3"
   ],
   "ok": false,
-  "src": "185986f514"
+  "src": "1d17f3a830"
  },
  "reading/t0003": {
   "exceptions": [],
   "fails": [
-   "AIM FOR teach (I do): 1 teaching screens (aim 2+)",
-   "AIM FOR practice ladder: 2 questions in 1 levels (aim 5+ in 1, a game follows)",
-   "NEVER BEND check, no hints, new set on a fail: 4 questions",
-   "NEVER BEND independent review, no score below 3: none yet"
+   "AIM FOR practice ladder: 4 questions in 1 levels (aim 5+ in 1, a game follows)"
   ],
   "meets": [
    "a hook",
    "review of an earlier lesson",
+   "teach (I do)",
    "together (we do)",
+   "check, no hints, new set on a fail",
    "something that grows",
    "pictures only from the art library",
-   "a picture on every screen"
+   "a picture on every screen",
+   "independent review, no score below 3"
   ],
   "ok": false,
-  "src": "88d0c1c17d"
+  "src": "ca1a83ae9c"
  },
  "reading/t0004": {
   "exceptions": [],
   "fails": [
-   "AIM FOR teach (I do): 1 teaching screens (aim 2+)",
-   "AIM FOR practice ladder: 2 questions in 1 levels (aim 5+ in 1, a game follows)",
-   "NEVER BEND check, no hints, new set on a fail: 4 questions",
-   "NEVER BEND independent review, no score below 3: none yet"
+   "AIM FOR practice ladder: 4 questions in 1 levels (aim 5+ in 1, a game follows)"
   ],
   "meets": [
    "a hook",
    "review of an earlier lesson",
+   "teach (I do)",
    "together (we do)",
+   "check, no hints, new set on a fail",
    "something that grows",
    "pictures only from the art library",
-   "a picture on every screen"
+   "a picture on every screen",
+   "independent review, no score below 3"
   ],
   "ok": false,
-  "src": "33d2ae2489"
+  "src": "de90404d8f"
  },
  "reading/t0005": {
   "exceptions": [],
-  "fails": [
-   "AIM FOR teach (I do): 1 teaching screens (aim 2+)",
-   "AIM FOR practice ladder: 3 questions in 1 levels (aim 5+ in 1, a game follows)",
-   "NEVER BEND check, no hints, new set on a fail: 4 questions",
-   "NEVER BEND independent review, no score below 3: none yet"
-  ],
+  "fails": [],
   "meets": [
    "a hook",
    "review of an earlier lesson",
+   "teach (I do)",
    "together (we do)",
+   "practice ladder",
+   "check, no hints, new set on a fail",
    "something that grows",
    "pictures only from the art library",
-   "a picture on every screen"
+   "a picture on every screen",
+   "independent review, no score below 3"
   ],
-  "ok": false,
-  "src": "e37e167434"
+  "ok": true,
+  "src": "3f57990ca6"
  },
  "reading/t0006": {
   "exceptions": [],
   "fails": [
-   "AIM FOR teach (I do): 1 teaching screens (aim 2+)",
-   "AIM FOR practice ladder: 2 questions in 1 levels (aim 5+ in 1, a game follows)",
-   "NEVER BEND check, no hints, new set on a fail: 4 questions",
-   "NEVER BEND independent review, no score below 3: none yet"
+   "AIM FOR practice ladder: 4 questions in 1 levels (aim 5+ in 1, a game follows)"
   ],
   "meets": [
    "a hook",
    "review of an earlier lesson",
+   "teach (I do)",
    "together (we do)",
+   "check, no hints, new set on a fail",
    "something that grows",
    "pictures only from the art library",
-   "a picture on every screen"
+   "a picture on every screen",
+   "independent review, no score below 3"
   ],
   "ok": false,
-  "src": "8f19bb74fc"
+  "src": "5ebba4c883"
  },
  "reading/t0007": {
   "exceptions": [],
   "fails": [
-   "AIM FOR teach (I do): 1 teaching screens (aim 2+)",
-   "AIM FOR practice ladder: 2 questions in 1 levels (aim 5+ in 1, a game follows)",
-   "NEVER BEND check, no hints, new set on a fail: 4 questions",
-   "NEVER BEND independent review, no score below 3: none yet"
+   "AIM FOR practice ladder: 4 questions in 1 levels (aim 5+ in 1, a game follows)"
   ],
   "meets": [
    "a hook",
    "review of an earlier lesson",
+   "teach (I do)",
    "together (we do)",
+   "check, no hints, new set on a fail",
    "something that grows",
    "pictures only from the art library",
-   "a picture on every screen"
+   "a picture on every screen",
+   "independent review, no score below 3"
   ],
   "ok": false,
-  "src": "68540b8452"
+  "src": "64555a05b8"
  },
  "reading/t0008": {
   "exceptions": [],
   "fails": [
-   "AIM FOR teach (I do): 1 teaching screens (aim 2+)",
-   "AIM FOR practice ladder: 2 questions in 1 levels (aim 5+ in 1, a game follows)",
-   "NEVER BEND check, no hints, new set on a fail: 4 questions",
-   "NEVER BEND independent review, no score below 3: none yet"
+   "AIM FOR practice ladder: 4 questions in 1 levels (aim 5+ in 1, a game follows)"
   ],
   "meets": [
    "a hook",
    "review of an earlier lesson",
+   "teach (I do)",
    "together (we do)",
+   "check, no hints, new set on a fail",
    "something that grows",
    "pictures only from the art library",
-   "a picture on every screen"
+   "a picture on every screen",
+   "independent review, no score below 3"
   ],
   "ok": false,
-  "src": "cd17b4c458"
+  "src": "a5d797dd26"
  },
  "reading/t0009": {
   "exceptions": [],
   "fails": [
-   "AIM FOR teach (I do): 1 teaching screens (aim 2+)",
-   "AIM FOR practice ladder: 2 questions in 1 levels (aim 5+ in 1, a game follows)",
-   "NEVER BEND check, no hints, new set on a fail: 4 questions",
-   "NEVER BEND independent review, no score below 3: none yet"
+   "AIM FOR practice ladder: 4 questions in 1 levels (aim 5+ in 1, a game follows)"
   ],
   "meets": [
    "a hook",
    "review of an earlier lesson",
+   "teach (I do)",
    "together (we do)",
+   "check, no hints, new set on a fail",
    "something that grows",
    "pictures only from the art library",
-   "a picture on every screen"
+   "a picture on every screen",
+   "independent review, no score below 3"
   ],
   "ok": false,
-  "src": "e892861455"
+  "src": "b3f5cdb0c1"
  },
  "reading/t0010": {
   "exceptions": [],
   "fails": [
-   "AIM FOR teach (I do): 1 teaching screens (aim 2+)",
-   "AIM FOR practice ladder: 2 questions in 1 levels (aim 5+ in 1, a game follows)",
-   "NEVER BEND check, no hints, new set on a fail: 4 questions",
-   "NEVER BEND independent review, no score below 3: none yet"
+   "AIM FOR practice ladder: 4 questions in 1 levels (aim 5+ in 1, a game follows)"
   ],
   "meets": [
    "a hook",
    "review of an earlier lesson",
+   "teach (I do)",
    "together (we do)",
+   "check, no hints, new set on a fail",
    "something that grows",
    "pictures only from the art library",
-   "a picture on every screen"
+   "a picture on every screen",
+   "independent review, no score below 3"
   ],
   "ok": false,
-  "src": "739423f334"
+  "src": "ac070c1be0"
  },
  "reading/t0011": {
   "exceptions": [],
-  "fails": [
-   "AIM FOR teach (I do): 1 teaching screens (aim 2+)",
-   "AIM FOR practice ladder: 3 questions in 1 levels (aim 5+ in 1, a game follows)",
-   "NEVER BEND check, no hints, new set on a fail: 4 questions",
-   "NEVER BEND independent review, no score below 3: none yet"
-  ],
+  "fails": [],
   "meets": [
    "a hook",
    "review of an earlier lesson",
+   "teach (I do)",
    "together (we do)",
+   "practice ladder",
+   "check, no hints, new set on a fail",
    "something that grows",
    "pictures only from the art library",
-   "a picture on every screen"
+   "a picture on every screen",
+   "independent review, no score below 3"
   ],
-  "ok": false,
-  "src": "e0943d9b61"
+  "ok": true,
+  "src": "41a01302dc"
  },
  "reading/t0012": {
   "exceptions": [],
-  "fails": [
-   "AIM FOR teach (I do): 1 teaching screens (aim 2+)",
-   "AIM FOR practice ladder: 2 questions in 1 levels (aim 5+ in 1, a game follows)",
-   "NEVER BEND check, no hints, new set on a fail: 4 questions",
-   "NEVER BEND independent review, no score below 3: none yet"
-  ],
+  "fails": [],
   "meets": [
    "a hook",
    "review of an earlier lesson",
+   "teach (I do)",
    "together (we do)",
+   "practice ladder",
+   "check, no hints, new set on a fail",
    "something that grows",
    "pictures only from the art library",
-   "a picture on every screen"
+   "a picture on every screen",
+   "independent review, no score below 3"
   ],
-  "ok": false,
-  "src": "af410e7785"
+  "ok": true,
+  "src": "91808a6557"
  },
  "reading/t0013": {
   "exceptions": [],
   "fails": [
-   "AIM FOR teach (I do): 1 teaching screens (aim 2+)",
-   "AIM FOR practice ladder: 2 questions in 1 levels (aim 5+ in 1, a game follows)",
-   "NEVER BEND check, no hints, new set on a fail: 4 questions",
-   "NEVER BEND independent review, no score below 3: none yet"
+   "AIM FOR practice ladder: 4 questions in 1 levels (aim 5+ in 1, a game follows)"
   ],
   "meets": [
    "a hook",
    "review of an earlier lesson",
+   "teach (I do)",
    "together (we do)",
+   "check, no hints, new set on a fail",
    "something that grows",
    "pictures only from the art library",
-   "a picture on every screen"
+   "a picture on every screen",
+   "independent review, no score below 3"
   ],
   "ok": false,
-  "src": "01dbe4611f"
+  "src": "c92c3e7133"
  },
  "reading/t0014": {
   "exceptions": [],
   "fails": [
-   "AIM FOR teach (I do): 1 teaching screens (aim 2+)",
-   "AIM FOR practice ladder: 2 questions in 1 levels (aim 5+ in 1, a game follows)",
-   "NEVER BEND check, no hints, new set on a fail: 4 questions",
-   "NEVER BEND independent review, no score below 3: none yet"
+   "AIM FOR practice ladder: 4 questions in 1 levels (aim 5+ in 1, a game follows)"
   ],
   "meets": [
    "a hook",
    "review of an earlier lesson",
+   "teach (I do)",
    "together (we do)",
+   "check, no hints, new set on a fail",
    "something that grows",
    "pictures only from the art library",
-   "a picture on every screen"
+   "a picture on every screen",
+   "independent review, no score below 3"
   ],
   "ok": false,
-  "src": "a31be962ac"
+  "src": "c7bba4ffd0"
  },
  "reading/t0015": {
   "exceptions": [],
   "fails": [
-   "AIM FOR teach (I do): 1 teaching screens (aim 2+)",
-   "AIM FOR practice ladder: 2 questions in 1 levels (aim 5+ in 1, a game follows)",
-   "NEVER BEND check, no hints, new set on a fail: 4 questions",
-   "NEVER BEND independent review, no score below 3: none yet"
+   "AIM FOR practice ladder: 4 questions in 1 levels (aim 5+ in 1, a game follows)"
   ],
   "meets": [
    "a hook",
    "review of an earlier lesson",
+   "teach (I do)",
    "together (we do)",
+   "check, no hints, new set on a fail",
    "something that grows",
    "pictures only from the art library",
-   "a picture on every screen"
+   "a picture on every screen",
+   "independent review, no score below 3"
   ],
   "ok": false,
-  "src": "6797bd1001"
+  "src": "727b23f701"
  },
  "reading/t0016": {
   "exceptions": [],
   "fails": [
-   "AIM FOR teach (I do): 1 teaching screens (aim 2+)",
-   "AIM FOR practice ladder: 2 questions in 1 levels (aim 5+ in 1, a game follows)",
-   "NEVER BEND check, no hints, new set on a fail: 4 questions",
-   "NEVER BEND independent review, no score below 3: none yet"
+   "AIM FOR practice ladder: 4 questions in 1 levels (aim 5+ in 1, a game follows)"
   ],
   "meets": [
    "a hook",
    "review of an earlier lesson",
+   "teach (I do)",
    "together (we do)",
+   "check, no hints, new set on a fail",
    "something that grows",
    "pictures only from the art library",
-   "a picture on every screen"
+   "a picture on every screen",
+   "independent review, no score below 3"
   ],
   "ok": false,
-  "src": "a030680ea9"
+  "src": "bf0c5b2712"
  },
  "reading/t0017": {
   "exceptions": [],
   "fails": [
-   "AIM FOR teach (I do): 1 teaching screens (aim 2+)",
-   "AIM FOR practice ladder: 2 questions in 1 levels (aim 5+ in 1, a game follows)",
-   "NEVER BEND check, no hints, new set on a fail: 4 questions",
-   "NEVER BEND independent review, no score below 3: none yet"
+   "AIM FOR practice ladder: 4 questions in 1 levels (aim 5+ in 1, a game follows)"
   ],
   "meets": [
    "a hook",
    "review of an earlier lesson",
+   "teach (I do)",
    "together (we do)",
+   "check, no hints, new set on a fail",
    "something that grows",
    "pictures only from the art library",
-   "a picture on every screen"
+   "a picture on every screen",
+   "independent review, no score below 3"
   ],
   "ok": false,
-  "src": "73bf67c646"
+  "src": "7c6d0c715c"
  },
  "reading/t0018": {
   "exceptions": [],
-  "fails": [
-   "AIM FOR teach (I do): 1 teaching screens (aim 2+)",
-   "AIM FOR practice ladder: 3 questions in 1 levels (aim 5+ in 1, a game follows)",
-   "NEVER BEND check, no hints, new set on a fail: 4 questions",
-   "NEVER BEND independent review, no score below 3: none yet"
-  ],
+  "fails": [],
   "meets": [
    "a hook",
    "review of an earlier lesson",
+   "teach (I do)",
    "together (we do)",
+   "practice ladder",
+   "check, no hints, new set on a fail",
    "something that grows",
    "pictures only from the art library",
-   "a picture on every screen"
+   "a picture on every screen",
+   "independent review, no score below 3"
   ],
-  "ok": false,
-  "src": "349772ac59"
+  "ok": true,
+  "src": "a25afa7d76"
  },
  "reading/t0019": {
   "exceptions": [],
-  "fails": [
-   "AIM FOR teach (I do): 1 teaching screens (aim 2+)",
-   "AIM FOR practice ladder: 3 questions in 1 levels (aim 5+ in 1, a game follows)",
-   "NEVER BEND check, no hints, new set on a fail: 4 questions",
-   "NEVER BEND independent review, no score below 3: none yet"
-  ],
+  "fails": [],
   "meets": [
    "a hook",
    "review of an earlier lesson",
+   "teach (I do)",
    "together (we do)",
+   "practice ladder",
+   "check, no hints, new set on a fail",
    "something that grows",
    "pictures only from the art library",
-   "a picture on every screen"
+   "a picture on every screen",
+   "independent review, no score below 3"
   ],
-  "ok": false,
-  "src": "05df21df4d"
+  "ok": true,
+  "src": "dea34166b5"
  },
  "reading/t0020": {
   "exceptions": [],
-  "fails": [
-   "AIM FOR teach (I do): 1 teaching screens (aim 2+)",
-   "AIM FOR practice ladder: 3 questions in 1 levels (aim 5+ in 1, a game follows)",
-   "NEVER BEND check, no hints, new set on a fail: 4 questions",
-   "NEVER BEND independent review, no score below 3: none yet"
-  ],
+  "fails": [],
   "meets": [
    "a hook",
    "review of an earlier lesson",
+   "teach (I do)",
    "together (we do)",
+   "practice ladder",
+   "check, no hints, new set on a fail",
    "something that grows",
    "pictures only from the art library",
-   "a picture on every screen"
+   "a picture on every screen",
+   "independent review, no score below 3"
   ],
-  "ok": false,
-  "src": "a14c412e3c"
+  "ok": true,
+  "src": "ebbc4f12cd"
  },
  "reading/t0021": {
   "exceptions": [],
-  "fails": [
-   "AIM FOR teach (I do): 1 teaching screens (aim 2+)",
-   "AIM FOR practice ladder: 3 questions in 1 levels (aim 5+ in 1, a game follows)",
-   "NEVER BEND check, no hints, new set on a fail: 4 questions",
-   "NEVER BEND independent review, no score below 3: none yet"
-  ],
+  "fails": [],
   "meets": [
    "a hook",
    "review of an earlier lesson",
+   "teach (I do)",
    "together (we do)",
+   "practice ladder",
+   "check, no hints, new set on a fail",
    "something that grows",
    "pictures only from the art library",
-   "a picture on every screen"
+   "a picture on every screen",
+   "independent review, no score below 3"
   ],
-  "ok": false,
-  "src": "5676d9ebe4"
+  "ok": true,
+  "src": "5fe9e5c618"
  },
  "reading/t0022": {
   "exceptions": [],
-  "fails": [
-   "AIM FOR teach (I do): 1 teaching screens (aim 2+)",
-   "AIM FOR practice ladder: 3 questions in 1 levels (aim 5+ in 1, a game follows)",
-   "NEVER BEND check, no hints, new set on a fail: 4 questions",
-   "NEVER BEND independent review, no score below 3: none yet"
-  ],
+  "fails": [],
   "meets": [
    "a hook",
    "review of an earlier lesson",
+   "teach (I do)",
    "together (we do)",
+   "practice ladder",
+   "check, no hints, new set on a fail",
    "something that grows",
    "pictures only from the art library",
-   "a picture on every screen"
+   "a picture on every screen",
+   "independent review, no score below 3"
   ],
-  "ok": false,
-  "src": "669db7bcbb"
+  "ok": true,
+  "src": "a944f3bef2"
  },
  "reading/t0023": {
   "exceptions": [],
   "fails": [
-   "AIM FOR teach (I do): 1 teaching screens (aim 2+)",
-   "AIM FOR practice ladder: 2 questions in 1 levels (aim 5+ in 1, a game follows)",
-   "NEVER BEND check, no hints, new set on a fail: 4 questions",
-   "NEVER BEND independent review, no score below 3: none yet"
+   "AIM FOR practice ladder: 4 questions in 1 levels (aim 5+ in 1, a game follows)"
   ],
   "meets": [
    "a hook",
    "review of an earlier lesson",
+   "teach (I do)",
    "together (we do)",
+   "check, no hints, new set on a fail",
    "something that grows",
    "pictures only from the art library",
-   "a picture on every screen"
+   "a picture on every screen",
+   "independent review, no score below 3"
   ],
   "ok": false,
-  "src": "afec97d815"
+  "src": "f00e4e8a16"
  },
  "reading/t0024": {
   "exceptions": [],
   "fails": [
-   "AIM FOR teach (I do): 1 teaching screens (aim 2+)",
-   "AIM FOR practice ladder: 2 questions in 1 levels (aim 5+ in 1, a game follows)",
-   "NEVER BEND check, no hints, new set on a fail: 4 questions",
-   "NEVER BEND independent review, no score below 3: none yet"
+   "AIM FOR practice ladder: 4 questions in 1 levels (aim 5+ in 1, a game follows)"
   ],
   "meets": [
    "a hook",
    "review of an earlier lesson",
+   "teach (I do)",
    "together (we do)",
+   "check, no hints, new set on a fail",
    "something that grows",
    "pictures only from the art library",
-   "a picture on every screen"
+   "a picture on every screen",
+   "independent review, no score below 3"
   ],
   "ok": false,
-  "src": "aac6c83f0e"
+  "src": "5600d3f6dd"
  },
  "reading/t0025": {
   "exceptions": [],
   "fails": [
-   "AIM FOR teach (I do): 1 teaching screens (aim 2+)",
-   "AIM FOR practice ladder: 2 questions in 1 levels (aim 5+ in 1, a game follows)",
-   "NEVER BEND check, no hints, new set on a fail: 4 questions",
-   "NEVER BEND independent review, no score below 3: none yet"
+   "AIM FOR practice ladder: 4 questions in 1 levels (aim 5+ in 1, a game follows)"
   ],
   "meets": [
    "a hook",
    "review of an earlier lesson",
+   "teach (I do)",
    "together (we do)",
+   "check, no hints, new set on a fail",
    "something that grows",
    "pictures only from the art library",
-   "a picture on every screen"
+   "a picture on every screen",
+   "independent review, no score below 3"
   ],
   "ok": false,
-  "src": "04cf5f307a"
+  "src": "d029bbf89d"
  },
  "reading/t0026": {
   "exceptions": [],
   "fails": [
-   "AIM FOR teach (I do): 1 teaching screens (aim 2+)",
-   "AIM FOR practice ladder: 2 questions in 1 levels (aim 5+ in 1, a game follows)",
-   "NEVER BEND check, no hints, new set on a fail: 4 questions",
-   "NEVER BEND independent review, no score below 3: none yet"
+   "AIM FOR practice ladder: 4 questions in 1 levels (aim 5+ in 1, a game follows)"
   ],
   "meets": [
    "a hook",
    "review of an earlier lesson",
+   "teach (I do)",
    "together (we do)",
+   "check, no hints, new set on a fail",
    "something that grows",
    "pictures only from the art library",
-   "a picture on every screen"
+   "a picture on every screen",
+   "independent review, no score below 3"
   ],
   "ok": false,
-  "src": "1d8ec8bad1"
+  "src": "fa5838b2bb"
  },
  "reading/t0027": {
   "exceptions": [],
   "fails": [
-   "AIM FOR teach (I do): 1 teaching screens (aim 2+)",
-   "AIM FOR practice ladder: 2 questions in 1 levels (aim 5+ in 1, a game follows)",
-   "NEVER BEND check, no hints, new set on a fail: 4 questions",
-   "NEVER BEND independent review, no score below 3: none yet"
+   "AIM FOR practice ladder: 4 questions in 1 levels (aim 5+ in 1, a game follows)"
   ],
   "meets": [
    "a hook",
    "review of an earlier lesson",
+   "teach (I do)",
    "together (we do)",
+   "check, no hints, new set on a fail",
    "something that grows",
    "pictures only from the art library",
-   "a picture on every screen"
+   "a picture on every screen",
+   "independent review, no score below 3"
   ],
   "ok": false,
-  "src": "96a0144362"
+  "src": "23bfd46f01"
  },
  "reading/t0028": {
   "exceptions": [],
   "fails": [
-   "AIM FOR teach (I do): 1 teaching screens (aim 2+)",
-   "AIM FOR practice ladder: 2 questions in 1 levels (aim 5+ in 1, a game follows)",
-   "NEVER BEND check, no hints, new set on a fail: 4 questions",
-   "NEVER BEND independent review, no score below 3: none yet"
+   "AIM FOR practice ladder: 4 questions in 1 levels (aim 5+ in 1, a game follows)"
   ],
   "meets": [
    "a hook",
    "review of an earlier lesson",
+   "teach (I do)",
    "together (we do)",
+   "check, no hints, new set on a fail",
    "something that grows",
    "pictures only from the art library",
-   "a picture on every screen"
+   "a picture on every screen",
+   "independent review, no score below 3"
   ],
   "ok": false,
-  "src": "075a885e30"
+  "src": "178508e4c8"
  },
  "reading/t0029": {
   "exceptions": [],
   "fails": [
-   "AIM FOR teach (I do): 1 teaching screens (aim 2+)",
-   "AIM FOR practice ladder: 2 questions in 1 levels (aim 5+ in 1, a game follows)",
-   "NEVER BEND check, no hints, new set on a fail: 4 questions",
-   "NEVER BEND independent review, no score below 3: none yet"
+   "AIM FOR practice ladder: 4 questions in 1 levels (aim 5+ in 1, a game follows)"
   ],
   "meets": [
    "a hook",
    "review of an earlier lesson",
+   "teach (I do)",
    "together (we do)",
+   "check, no hints, new set on a fail",
    "something that grows",
    "pictures only from the art library",
-   "a picture on every screen"
+   "a picture on every screen",
+   "independent review, no score below 3"
   ],
   "ok": false,
-  "src": "b5a6b4d1f8"
+  "src": "caaf9821ea"
  },
  "reading/t0030": {
   "exceptions": [],
   "fails": [
-   "AIM FOR teach (I do): 1 teaching screens (aim 2+)",
-   "AIM FOR practice ladder: 2 questions in 1 levels (aim 5+ in 1, a game follows)",
-   "NEVER BEND check, no hints, new set on a fail: 4 questions",
-   "NEVER BEND independent review, no score below 3: none yet"
+   "AIM FOR practice ladder: 4 questions in 1 levels (aim 5+ in 1, a game follows)"
   ],
   "meets": [
    "a hook",
    "review of an earlier lesson",
+   "teach (I do)",
    "together (we do)",
+   "check, no hints, new set on a fail",
    "something that grows",
    "pictures only from the art library",
-   "a picture on every screen"
+   "a picture on every screen",
+   "independent review, no score below 3"
   ],
   "ok": false,
-  "src": "3fac25f576"
+  "src": "cee0199479"
  },
  "reading/t0031": {
   "exceptions": [],
-  "fails": [
-   "AIM FOR teach (I do): 1 teaching screens (aim 2+)",
-   "AIM FOR practice ladder: 3 questions in 1 levels (aim 5+ in 1, a game follows)",
-   "NEVER BEND check, no hints, new set on a fail: 4 questions",
-   "NEVER BEND independent review, no score below 3: none yet"
-  ],
+  "fails": [],
   "meets": [
    "a hook",
    "review of an earlier lesson",
+   "teach (I do)",
    "together (we do)",
+   "practice ladder",
+   "check, no hints, new set on a fail",
    "something that grows",
    "pictures only from the art library",
-   "a picture on every screen"
+   "a picture on every screen",
+   "independent review, no score below 3"
   ],
-  "ok": false,
-  "src": "642123c7dd"
+  "ok": true,
+  "src": "df97ec5c58"
  },
  "reading/t0032": {
   "exceptions": [],
   "fails": [
-   "AIM FOR teach (I do): 1 teaching screens (aim 2+)",
-   "AIM FOR practice ladder: 2 questions in 1 levels (aim 5+ in 1, a game follows)",
-   "NEVER BEND check, no hints, new set on a fail: 4 questions",
-   "NEVER BEND independent review, no score below 3: none yet"
+   "AIM FOR practice ladder: 4 questions in 1 levels (aim 5+ in 1, a game follows)"
   ],
   "meets": [
    "a hook",
    "review of an earlier lesson",
+   "teach (I do)",
    "together (we do)",
+   "check, no hints, new set on a fail",
    "something that grows",
    "pictures only from the art library",
-   "a picture on every screen"
+   "a picture on every screen",
+   "independent review, no score below 3"
   ],
   "ok": false,
-  "src": "528f7bab61"
+  "src": "98a961b3f8"
  },
  "reading/t0033": {
   "exceptions": [],
   "fails": [
-   "AIM FOR teach (I do): 1 teaching screens (aim 2+)",
-   "AIM FOR practice ladder: 2 questions in 1 levels (aim 5+ in 1, a game follows)",
-   "NEVER BEND check, no hints, new set on a fail: 4 questions",
-   "NEVER BEND independent review, no score below 3: none yet"
+   "AIM FOR practice ladder: 4 questions in 1 levels (aim 5+ in 1, a game follows)"
   ],
   "meets": [
    "a hook",
    "review of an earlier lesson",
+   "teach (I do)",
    "together (we do)",
+   "check, no hints, new set on a fail",
    "something that grows",
    "pictures only from the art library",
-   "a picture on every screen"
+   "a picture on every screen",
+   "independent review, no score below 3"
   ],
   "ok": false,
-  "src": "69fb283e27"
+  "src": "de62de1490"
  },
  "reading/t0034": {
   "exceptions": [],
   "fails": [
-   "AIM FOR teach (I do): 1 teaching screens (aim 2+)",
-   "AIM FOR practice ladder: 2 questions in 1 levels (aim 5+ in 1, a game follows)",
-   "NEVER BEND check, no hints, new set on a fail: 4 questions",
-   "NEVER BEND independent review, no score below 3: none yet"
+   "AIM FOR practice ladder: 4 questions in 1 levels (aim 5+ in 1, a game follows)"
   ],
   "meets": [
    "a hook",
    "review of an earlier lesson",
+   "teach (I do)",
    "together (we do)",
+   "check, no hints, new set on a fail",
    "something that grows",
    "pictures only from the art library",
-   "a picture on every screen"
+   "a picture on every screen",
+   "independent review, no score below 3"
   ],
   "ok": false,
-  "src": "a45960ae65"
+  "src": "63335b2c80"
  },
  "reading/t0035": {
   "exceptions": [],
   "fails": [
-   "AIM FOR teach (I do): 1 teaching screens (aim 2+)",
-   "AIM FOR practice ladder: 2 questions in 1 levels (aim 5+ in 1, a game follows)",
-   "NEVER BEND check, no hints, new set on a fail: 4 questions",
-   "NEVER BEND independent review, no score below 3: none yet"
+   "AIM FOR practice ladder: 4 questions in 1 levels (aim 5+ in 1, a game follows)"
   ],
   "meets": [
    "a hook",
    "review of an earlier lesson",
+   "teach (I do)",
    "together (we do)",
+   "check, no hints, new set on a fail",
    "something that grows",
    "pictures only from the art library",
-   "a picture on every screen"
+   "a picture on every screen",
+   "independent review, no score below 3"
   ],
   "ok": false,
-  "src": "adaeac8e05"
+  "src": "94c9839009"
  },
  "reading/t0036": {
   "exceptions": [],
-  "fails": [
-   "AIM FOR teach (I do): 1 teaching screens (aim 2+)",
-   "AIM FOR practice ladder: 3 questions in 1 levels (aim 5+ in 1, a game follows)",
-   "NEVER BEND check, no hints, new set on a fail: 4 questions",
-   "NEVER BEND independent review, no score below 3: none yet"
-  ],
+  "fails": [],
   "meets": [
    "a hook",
    "review of an earlier lesson",
+   "teach (I do)",
    "together (we do)",
+   "practice ladder",
+   "check, no hints, new set on a fail",
    "something that grows",
    "pictures only from the art library",
-   "a picture on every screen"
+   "a picture on every screen",
+   "independent review, no score below 3"
   ],
-  "ok": false,
-  "src": "9bbf0d7503"
+  "ok": true,
+  "src": "f041c4ab35"
  },
  "reading/t0037": {
   "exceptions": [],
   "fails": [
-   "AIM FOR teach (I do): 1 teaching screens (aim 2+)",
-   "AIM FOR practice ladder: 2 questions in 1 levels (aim 5+ in 1, a game follows)",
-   "NEVER BEND check, no hints, new set on a fail: 4 questions",
-   "NEVER BEND independent review, no score below 3: none yet"
+   "AIM FOR practice ladder: 4 questions in 1 levels (aim 5+ in 1, a game follows)"
   ],
   "meets": [
    "a hook",
    "review of an earlier lesson",
+   "teach (I do)",
    "together (we do)",
+   "check, no hints, new set on a fail",
    "something that grows",
    "pictures only from the art library",
-   "a picture on every screen"
+   "a picture on every screen",
+   "independent review, no score below 3"
   ],
   "ok": false,
-  "src": "769ad65fa6"
+  "src": "a6038c9a2d"
  },
  "reading/t0038": {
   "exceptions": [],
-  "fails": [
-   "AIM FOR teach (I do): 1 teaching screens (aim 2+)",
-   "AIM FOR practice ladder: 3 questions in 1 levels (aim 5+ in 1, a game follows)",
-   "NEVER BEND check, no hints, new set on a fail: 4 questions",
-   "NEVER BEND independent review, no score below 3: none yet"
-  ],
+  "fails": [],
   "meets": [
    "a hook",
    "review of an earlier lesson",
+   "teach (I do)",
    "together (we do)",
+   "practice ladder",
+   "check, no hints, new set on a fail",
    "something that grows",
    "pictures only from the art library",
-   "a picture on every screen"
+   "a picture on every screen",
+   "independent review, no score below 3"
   ],
-  "ok": false,
-  "src": "58536aeab6"
+  "ok": true,
+  "src": "1b4f9fdff5"
  },
  "reading/t0039": {
   "exceptions": [],
-  "fails": [
-   "AIM FOR teach (I do): 1 teaching screens (aim 2+)",
-   "AIM FOR practice ladder: 4 questions in 1 levels (aim 5+ in 1, a game follows)",
-   "NEVER BEND check, no hints, new set on a fail: 5 questions",
-   "NEVER BEND independent review, no score below 3: none yet"
-  ],
+  "fails": [],
   "meets": [
    "a hook",
    "review of an earlier lesson",
+   "teach (I do)",
    "together (we do)",
+   "practice ladder",
+   "check, no hints, new set on a fail",
    "something that grows",
    "pictures only from the art library",
-   "a picture on every screen"
+   "a picture on every screen",
+   "independent review, no score below 3"
   ],
-  "ok": false,
-  "src": "db3fe79ea4"
+  "ok": true,
+  "src": "5a96274641"
  },
  "reading/t0040": {
   "exceptions": [],
-  "fails": [
-   "AIM FOR teach (I do): 1 teaching screens (aim 2+)",
-   "AIM FOR practice ladder: 3 questions in 1 levels (aim 5+ in 1, a game follows)",
-   "NEVER BEND check, no hints, new set on a fail: 4 questions",
-   "NEVER BEND independent review, no score below 3: none yet"
-  ],
+  "fails": [],
   "meets": [
    "a hook",
    "review of an earlier lesson",
+   "teach (I do)",
    "together (we do)",
+   "practice ladder",
+   "check, no hints, new set on a fail",
    "something that grows",
    "pictures only from the art library",
-   "a picture on every screen"
+   "a picture on every screen",
+   "independent review, no score below 3"
   ],
-  "ok": false,
-  "src": "03410b65cf"
+  "ok": true,
+  "src": "31690ae694"
  },
  "reading/t0041": {
   "exceptions": [],
-  "fails": [
-   "AIM FOR teach (I do): 1 teaching screens (aim 2+)",
-   "AIM FOR practice ladder: 3 questions in 1 levels (aim 5+ in 1, a game follows)",
-   "NEVER BEND check, no hints, new set on a fail: 4 questions",
-   "NEVER BEND independent review, no score below 3: none yet"
-  ],
+  "fails": [],
   "meets": [
    "a hook",
    "review of an earlier lesson",
+   "teach (I do)",
    "together (we do)",
+   "practice ladder",
+   "check, no hints, new set on a fail",
    "something that grows",
    "pictures only from the art library",
-   "a picture on every screen"
+   "a picture on every screen",
+   "independent review, no score below 3"
   ],
-  "ok": false,
-  "src": "b8d9b6ab4c"
+  "ok": true,
+  "src": "4f681e8fd1"
  },
  "reading/t0042": {
   "exceptions": [],
-  "fails": [
-   "AIM FOR teach (I do): 1 teaching screens (aim 2+)",
-   "AIM FOR practice ladder: 3 questions in 1 levels (aim 5+ in 1, a game follows)",
-   "NEVER BEND check, no hints, new set on a fail: 4 questions",
-   "NEVER BEND independent review, no score below 3: none yet"
-  ],
+  "fails": [],
   "meets": [
    "a hook",
    "review of an earlier lesson",
+   "teach (I do)",
    "together (we do)",
+   "practice ladder",
+   "check, no hints, new set on a fail",
    "something that grows",
    "pictures only from the art library",
-   "a picture on every screen"
+   "a picture on every screen",
+   "independent review, no score below 3"
   ],
-  "ok": false,
-  "src": "5857603ba5"
+  "ok": true,
+  "src": "f2f2a45c88"
  },
  "reading/t0043": {
   "exceptions": [],
-  "fails": [
-   "AIM FOR teach (I do): 1 teaching screens (aim 2+)",
-   "AIM FOR practice ladder: 3 questions in 1 levels (aim 5+ in 1, a game follows)",
-   "NEVER BEND check, no hints, new set on a fail: 4 questions",
-   "NEVER BEND independent review, no score below 3: none yet"
-  ],
+  "fails": [],
   "meets": [
    "a hook",
    "review of an earlier lesson",
+   "teach (I do)",
    "together (we do)",
+   "practice ladder",
+   "check, no hints, new set on a fail",
    "something that grows",
    "pictures only from the art library",
-   "a picture on every screen"
+   "a picture on every screen",
+   "independent review, no score below 3"
   ],
-  "ok": false,
-  "src": "340c6de5ce"
+  "ok": true,
+  "src": "e3daffd4f8"
  },
  "reading/t0044": {
   "exceptions": [],
   "fails": [
-   "AIM FOR teach (I do): 1 teaching screens (aim 2+)",
-   "AIM FOR practice ladder: 2 questions in 1 levels (aim 5+ in 1, a game follows)",
-   "NEVER BEND check, no hints, new set on a fail: 4 questions",
-   "NEVER BEND independent review, no score below 3: none yet"
+   "AIM FOR practice ladder: 4 questions in 1 levels (aim 5+ in 1, a game follows)"
   ],
   "meets": [
    "a hook",
    "review of an earlier lesson",
+   "teach (I do)",
    "together (we do)",
+   "check, no hints, new set on a fail",
    "something that grows",
    "pictures only from the art library",
-   "a picture on every screen"
+   "a picture on every screen",
+   "independent review, no score below 3"
   ],
   "ok": false,
-  "src": "f66a991c51"
+  "src": "f5a8a14deb"
  },
  "reading/t0045": {
   "exceptions": [],
   "fails": [
-   "AIM FOR teach (I do): 1 teaching screens (aim 2+)",
-   "AIM FOR practice ladder: 2 questions in 1 levels (aim 5+ in 1, a game follows)",
-   "NEVER BEND check, no hints, new set on a fail: 4 questions",
-   "NEVER BEND independent review, no score below 3: none yet"
+   "AIM FOR practice ladder: 4 questions in 1 levels (aim 5+ in 1, a game follows)"
   ],
   "meets": [
    "a hook",
    "review of an earlier lesson",
+   "teach (I do)",
    "together (we do)",
+   "check, no hints, new set on a fail",
    "something that grows",
    "pictures only from the art library",
-   "a picture on every screen"
+   "a picture on every screen",
+   "independent review, no score below 3"
   ],
   "ok": false,
-  "src": "d04be49135"
+  "src": "f7064d3c04"
  },
  "reading/t0046": {
   "exceptions": [],
   "fails": [
-   "AIM FOR teach (I do): 1 teaching screens (aim 2+)",
-   "AIM FOR practice ladder: 2 questions in 1 levels (aim 5+ in 1, a game follows)",
-   "NEVER BEND check, no hints, new set on a fail: 4 questions",
-   "NEVER BEND independent review, no score below 3: none yet"
+   "AIM FOR practice ladder: 4 questions in 1 levels (aim 5+ in 1, a game follows)"
   ],
   "meets": [
    "a hook",
    "review of an earlier lesson",
+   "teach (I do)",
    "together (we do)",
+   "check, no hints, new set on a fail",
    "something that grows",
    "pictures only from the art library",
-   "a picture on every screen"
+   "a picture on every screen",
+   "independent review, no score below 3"
   ],
   "ok": false,
-  "src": "bef47d1ee1"
+  "src": "a56f7cce27"
  },
  "reading/t0047": {
   "exceptions": [],
   "fails": [
-   "AIM FOR teach (I do): 1 teaching screens (aim 2+)",
-   "AIM FOR practice ladder: 2 questions in 1 levels (aim 5+ in 1, a game follows)",
-   "NEVER BEND check, no hints, new set on a fail: 4 questions",
-   "NEVER BEND independent review, no score below 3: none yet"
+   "AIM FOR practice ladder: 4 questions in 1 levels (aim 5+ in 1, a game follows)"
   ],
   "meets": [
    "a hook",
    "review of an earlier lesson",
+   "teach (I do)",
    "together (we do)",
+   "check, no hints, new set on a fail",
    "something that grows",
    "pictures only from the art library",
-   "a picture on every screen"
+   "a picture on every screen",
+   "independent review, no score below 3"
   ],
   "ok": false,
-  "src": "103f9509d4"
+  "src": "73e83ef96d"
  },
  "reading/t0048": {
   "exceptions": [],
   "fails": [
-   "AIM FOR teach (I do): 1 teaching screens (aim 2+)",
-   "AIM FOR practice ladder: 2 questions in 1 levels (aim 5+ in 1, a game follows)",
-   "NEVER BEND check, no hints, new set on a fail: 4 questions",
-   "NEVER BEND independent review, no score below 3: none yet"
+   "AIM FOR practice ladder: 4 questions in 1 levels (aim 5+ in 1, a game follows)"
   ],
   "meets": [
    "a hook",
    "review of an earlier lesson",
+   "teach (I do)",
    "together (we do)",
+   "check, no hints, new set on a fail",
    "something that grows",
    "pictures only from the art library",
-   "a picture on every screen"
+   "a picture on every screen",
+   "independent review, no score below 3"
   ],
   "ok": false,
-  "src": "28c5f01046"
+  "src": "1771b89a8f"
  },
  "reading/t0049": {
   "exceptions": [],
   "fails": [
-   "AIM FOR teach (I do): 1 teaching screens (aim 2+)",
-   "AIM FOR practice ladder: 2 questions in 1 levels (aim 5+ in 1, a game follows)",
-   "NEVER BEND check, no hints, new set on a fail: 4 questions",
-   "NEVER BEND independent review, no score below 3: none yet"
+   "AIM FOR practice ladder: 4 questions in 1 levels (aim 5+ in 1, a game follows)"
   ],
   "meets": [
    "a hook",
    "review of an earlier lesson",
+   "teach (I do)",
    "together (we do)",
+   "check, no hints, new set on a fail",
    "something that grows",
    "pictures only from the art library",
-   "a picture on every screen"
+   "a picture on every screen",
+   "independent review, no score below 3"
   ],
   "ok": false,
-  "src": "8e06dd1ead"
+  "src": "ee0118366e"
  },
  "reading/t0050": {
   "exceptions": [],
   "fails": [
-   "AIM FOR teach (I do): 1 teaching screens (aim 2+)",
-   "AIM FOR practice ladder: 2 questions in 1 levels (aim 5+ in 1, a game follows)",
-   "NEVER BEND check, no hints, new set on a fail: 4 questions",
-   "NEVER BEND independent review, no score below 3: none yet"
+   "AIM FOR practice ladder: 4 questions in 1 levels (aim 5+ in 1, a game follows)"
   ],
   "meets": [
    "a hook",
    "review of an earlier lesson",
+   "teach (I do)",
    "together (we do)",
+   "check, no hints, new set on a fail",
    "something that grows",
    "pictures only from the art library",
-   "a picture on every screen"
+   "a picture on every screen",
+   "independent review, no score below 3"
   ],
   "ok": false,
-  "src": "233980d779"
+  "src": "f13b9c7c75"
  },
  "reading/t0051": {
   "exceptions": [],
-  "fails": [
-   "AIM FOR teach (I do): 1 teaching screens (aim 2+)",
-   "AIM FOR practice ladder: 3 questions in 1 levels (aim 5+ in 1, a game follows)",
-   "NEVER BEND check, no hints, new set on a fail: 4 questions",
-   "NEVER BEND independent review, no score below 3: none yet"
-  ],
+  "fails": [],
   "meets": [
    "a hook",
    "review of an earlier lesson",
+   "teach (I do)",
    "together (we do)",
+   "practice ladder",
+   "check, no hints, new set on a fail",
    "something that grows",
    "pictures only from the art library",
-   "a picture on every screen"
+   "a picture on every screen",
+   "independent review, no score below 3"
   ],
-  "ok": false,
-  "src": "da289517a1"
+  "ok": true,
+  "src": "d1bb926eb7"
  },
  "reading/t0052": {
   "exceptions": [],
   "fails": [
-   "AIM FOR teach (I do): 1 teaching screens (aim 2+)",
-   "AIM FOR practice ladder: 2 questions in 1 levels (aim 5+ in 1, a game follows)",
-   "NEVER BEND check, no hints, new set on a fail: 4 questions",
-   "NEVER BEND independent review, no score below 3: none yet"
+   "AIM FOR practice ladder: 4 questions in 1 levels (aim 5+ in 1, a game follows)"
   ],
   "meets": [
    "a hook",
    "review of an earlier lesson",
+   "teach (I do)",
    "together (we do)",
+   "check, no hints, new set on a fail",
    "something that grows",
    "pictures only from the art library",
-   "a picture on every screen"
+   "a picture on every screen",
+   "independent review, no score below 3"
   ],
   "ok": false,
-  "src": "26367263a5"
+  "src": "2eee81c2ff"
  },
  "share0": {
   "exceptions": [],

@@ -20,9 +20,9 @@
   "builder": "Claude Code session (Dec 13)",
   "reviewer": "",
   "lastChanged": "2026-12-22 Z-READ: s2: wrong choice no longer gives itself away with \"always\"",
-  "playedVersion": 5,
-  "playedBy": "session play robot (build-kit/play-record.js): laptop 1366x768 and phone 390x844, 2+ misses on purpose",
-  "playedDate": "2026-12-18"
+  "playedVersion": 6,
+  "playedBy": "robot v2/tests/g2-math-pv.js on the 2.0 page reading/t0008: laptop 1366x768 and phone 390, all right and with misses, reached Done (commit 659476a89, RR-PLAYER session)",
+  "playedDate": "2026-12-22"
  },
  "skill": {
   "iCan": "I can pick the evidence that proves a point best, and leave out facts that are true but prove nothing.",
