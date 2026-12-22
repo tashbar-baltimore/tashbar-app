@@ -33,6 +33,7 @@
   /* the tower's blank clock face in g1-clock-tower-town-bg (1100x550): centre and radius as parts of the picture */
   var FACE = { x: 0.6425, y: 0.2556, r: 0.043, w: 1100, h: 550 };
   var RUN = 8, FINAL = 3, RUSH = 3;
+  var WHAT = { len: 'the right ribbon', tset: 'the time', tread: 'the time', pay: 'the right coins', count: 'how much', diff: 'the difference', rread: 'the length', rdiff: 'the difference', rcut: 'the mark', bar: 'it on the graph', graph: 'it on the graph', barset: 'the bar', jug: 'how many cups', jugfill: 'how many cups', jugmore: 'which holds more', heavy: 'the right unit', put: 'the right spot', units: 'the length', sides: 'the sides', sname: 'the shape', smake: 'the shape' };
   var Q = new URLSearchParams(location.search), FROM = Q.get('from') === 'lesson';
   var esc = function (t) { return String(t == null ? '' : t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
   var STARS = {}; try { STARS = JSON.parse(localStorage.getItem('mk-stars') || '{}'); } catch (e) {}
@@ -205,6 +206,13 @@
   function say(line, mood) { var b = $('#bub'), f = $('#shmuli'); if (!b) return; b.textContent = line; b.classList.remove('on'); if (line) { void b.offsetWidth; b.classList.add('on'); }
     if (f) { f.className = 'mk-shmuli ' + (mood || ''); var src = PIC.pose[mood] || PIC.pose.think; if (f.getAttribute('src') !== src) f.setAttribute('src', src); } }
 
+  /* REVIEW ONLY WHAT HE LEARNED (Meir 2026-12-22: clock questions after Coins are fine as review, so say so, and only when he has had it):
+     the earlier shop comes back when its lesson's check was passed on this device (tl2-day 'learn', written by the lesson stage) or he has
+     stars from that shop; its card says which lesson it is from. */
+  var FROM = { long: 'long and short', clock: 'clock', coins: 'coins', where: 'where is it', meas: 'measuring', shp: 'shapes', graph: 'graph',
+    time1: 'clock', money1: 'coins', money2: 'change', cap1: 'cups and pints', len1: 'inches', len2: 'centimeters', geo1: 'shapes', data1: 'graph' };
+  function learned(l) { var d = {}; try { d = JSON.parse(localStorage.getItem('tl2-day') || '{}') || {}; } catch (x) {}
+    return !!((d[l.lesson] || {}).learn || STARS[l.id]); }
   function next() {
     hush(); busy = false; var pl = $('#play'); if (pl) pl.classList.remove('mk-missing');
     if (R.done >= RUN) return end();
@@ -213,16 +221,17 @@
     var e = B.make(R.lv, R.done), rv = null;
     /* F1 (UPGRADE 2026-12-20, earlier skills come back): errands 3 and 7 come from the shop before this one (the final streets already mix them all) */
     if (!R.l.boss && (R.done === 2 || R.done === 6)) { var ls = B.levels.filter(function (x) { return !x.boss; }), at = ls.indexOf(R.l);
-      if (at > 0) { rv = ls[at - 1]; e = rv.make(3 + Math.floor(Math.random() * 5)); } }
+      if (at > 0 && learned(ls[at - 1])) { rv = ls[at - 1]; e = rv.make(3 + Math.floor(Math.random() * 5)); } }   /* only a skill he has learned (else today's skill again) */
     /* SOMETHING NEW (GREAT-GAMES 7): errand 4 is a Rush errand: Eli points, the card goes gold; right the first time, a golden parcel */
     var rush = R.done === RUSH && !R.rushed;
     cur = { e: e, missed: false, seq: ++R.k, a: null, t0: Date.now(), how: false, rush: rush, rev: rv ? rv.id : null, key: howKey(e) };
     S.item();
     var card = $('#card');
-    card.innerHTML = '<div class="mk-ask"><h2>' + esc(e.ask) + '</h2><button class="mk-say" aria-label="Hear it again">🔊</button></div>' + body(e);
+    var remind = rv ? 'Remember the ' + (FROM[String(rv.lesson).split('/')[1]] || 'last') + ' lesson?' : '';
+    card.innerHTML = (remind ? '<p class="mk-from">' + remind + '</p>' : '') + '<div class="mk-ask"><h2>' + esc(e.ask) + '</h2><button class="mk-say" aria-label="Hear it again">🔊</button></div>' + body(e);
     wire(e, card);
     card.classList.toggle('mk-rushcard', rush);
-    S.speak(e.ask); say(rush ? 'A rush errand! Get it right for a golden parcel!' : rv ? 'Zeidy needs one from ' + rv.name.replace(/^The /, 'the ').replace(/:.*$/, '') + ' too.' : e.change ? 'Eli needs his change.' : e.kind === 'pay' ? 'Zeidy wants ' + e.what + '.' : R.done ? 'Next errand!' : 'Zeidy\'s first errand!');
+    S.speak((remind ? remind + ' ' : '') + e.ask); say(rush ? 'A rush errand! Get it right for a golden parcel!' : rv ? 'Zeidy needs one from ' + rv.name.replace(/^The /, 'the ').replace(/:.*$/, '') + ' too.' : e.change ? 'Eli needs his change.' : e.kind === 'pay' ? 'Zeidy wants ' + e.what + '.' : R.done ? 'Next errand!' : 'Zeidy\'s first errand!');
     if (rush) { R.rushed = true; if (K) K.sound('sfx-bell-1', 0.5); }   /* no banner: it covered the question (M5-REV1); Shmuli says it and the card goes gold */
     card.querySelector('.mk-say').onclick = function () { S.speak(e.ask); };
     card.classList.remove('mk-in'); void card.offsetWidth; card.classList.add('mk-in');
@@ -374,7 +383,7 @@
     if (busy) return; busy = true;
     var v = B.judge(cur.e, a);   /* THE JUDGE decides, never the screen */
     if (v.ok) {
-      el && el.classList && el.classList.add('mk-ok'); S.right(el); if (!cur.missed) R.firsts++;
+      el && el.classList && el.classList.add('mk-ok'); S.right(el, { what: WHAT[cur.e.kind] });   /* CHIZUK: the praise names what he did */ if (!cur.missed) R.firsts++;
       if (K) { K.sound(R.l.shop === 'clock' ? 'sfx-bell-2' : R.l.shop === 'stall' ? 'sfx-coin-3' : 'game-sfx-crystal', 0.6); setTimeout(function () { K.sound('game-sfx-step', 0.4); }, 300); }
       if (cur.rush && !cur.missed) { R.gold.push(R.done); S.banner('<b>Golden parcel!</b>'); if (K) K.sound('game-sfx-crystal', 0.7); }
       R.done++; road(); hud();
@@ -386,6 +395,7 @@
       say(cur.missed ? AGAIN : RIGHT[R.done % RIGHT.length], 'happy');
       var zoom = !cur.missed && !cur.how && Date.now() - cur.t0 < QUICK;
       if (zoom) { R.quick++; trick(R.quick % 4 === 0); } else R.quick = 0;
+      if (!cur.missed && !R.l.boss && !R.bump && R.done === 4 && !zoom) { R.bump = 1; bump(); }   /* G-MARKET: once a run, halfway, a comic bump on the wagon */
       if (!cur.missed && STREAK[S.streak]) { S.banner('<b>' + STREAK[S.streak] + '</b>'); if (K) K.sound('sfx-streak-3', 0.5); }
       var p = $('#play'); p.classList.remove('mk-roll'); void p.offsetWidth; p.classList.add('mk-roll');
       setTimeout(next, cur.missed ? 1400 : zoom ? 600 : 1100);
@@ -408,6 +418,15 @@
     var wk = $('#walker'); if (wk) { wk.classList.remove('hop'); void wk.offsetWidth; wk.classList.add('go', 'hop'); }   /* REV2: the trick is on the big Shmuli-and-wagon in the street too */
     if (big) { var p = $('#play'); p.classList.remove('mk-swoop'); void p.offsetWidth; p.classList.add('mk-swoop'); }
   }
+  /* G-MARKET (MONDAY 2026-12-22, humor): halfway down the street the wagon hits a bump; a fruit hops out and Eli catches it. Never on a miss,
+     never on the last street, never over the errand card; it does not wait (the next errand comes on time); Calm keeps only the words */
+  var BUMPS = [['apple', 'Whoops! Eli caught the apple!'], ['pear', 'Bump! The pear tried to run away!'], ['banana', 'Boing! A flying banana! Got it!'], ['grape', 'Bump! Eli saved the grapes!']];
+  function bump() { var w = $('#wagon'); if (!w) return; var n = (+(localStorage.getItem('mk-bumps') || 0)) || 0; try { localStorage.setItem('mk-bumps', String(n + 1)); } catch (x) {}
+    var b = BUMPS[n % BUMPS.length], r = w.getBoundingClientRect(), calm = document.body.classList.contains('gk-still') || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+    if (!calm) { var f = document.createElement('img'); f.className = 'mk-bumpfruit'; f.src = PIC[b[0]]; f.alt = ''; f.style.left = (r.left + r.width * 0.45) + 'px'; f.style.top = (r.top - 4) + 'px'; document.body.appendChild(f); setTimeout(function () { f.remove(); }, 1300);
+      w.classList.remove('tk-hop'); void w.offsetWidth; w.classList.add('tk-hop'); }
+    var t = document.createElement('span'); t.className = 'mk-trick mk-bumpline'; t.textContent = b[1]; if (innerWidth < 600) { t.style.left = '50%'; t.style.top = Math.round(innerHeight * 0.36) + 'px'; t.style.marginLeft = '-150px'; t.style.width = '300px'; t.style.textAlign = 'center'; t.style.whiteSpace = 'normal'; } else { t.style.left = Math.max(8, Math.min(innerWidth - 330, r.left)) + 'px'; t.style.top = (r.bottom + 6) + 'px'; }   /* a phone: in the open sky, never on Shmuli's bubble */ document.body.appendChild(t); setTimeout(function () { t.remove(); }, 1700);
+    if (K) K.sound('sfx-bump-1', 0.45); }
   /* RULES 15: the world shows what was wrong, then one short line; Got it brings a new errand of the same kind */
   function show(v, a) {
     var e = cur.e, line = 'That is not it. Look again.';
@@ -480,7 +499,7 @@
   function backToLesson() { hush(); window.parent.postMessage('half-done', location.origin); }
 
   window.addEventListener('resize', place);
-  window.__market = { B: B, state: function () { return { lv: R && R.lv, taught: R && R.taught || 0, done: R && R.done, firsts: R && R.firsts, cur: cur && { e: cur.e, missed: cur.missed, seq: cur.seq, a: cur.a, tray: cur.tray, rush: cur.rush }, gold: R && R.gold.length, rushed: R && R.rushed, quick: R && R.quick, tricks: R && R.tricks, stage: { firstTry: S.firstTry, cents: S.cents } }; }, map: function () { map(); } };
+  window.__market = { B: B, bump: function () { bump(); }, state: function () { return { lv: R && R.lv, taught: R && R.taught || 0, done: R && R.done, firsts: R && R.firsts, cur: cur && { e: cur.e, rev: cur.rev, missed: cur.missed, seq: cur.seq, a: cur.a, tray: cur.tray, rush: cur.rush }, gold: R && R.gold.length, rushed: R && R.rushed, quick: R && R.quick, tricks: R && R.tricks, stage: { firstTry: S.firstTry, cents: S.cents } }; }, map: function () { map(); } };
   /* the handoff: a 2.0 lesson opens its shop by itself (?lv=<id> or ?skill=<code>) */
   var want = Q.get('lv') || '', sk = Q.get('skill') || '';
   var lv = B.by[want] ? want : (B.levels.filter(function (l) { return l.skill === sk; })[0] || {}).id;

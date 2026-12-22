@@ -80,6 +80,7 @@ body { font-family: 'Andika', system-ui, sans-serif; background: #2b2118; color:
 .mk-missing .mk-card { bottom: 104px; max-height: calc(100% - 214px); transition: bottom .25s ease; }
 .mk-card.mk-in { animation: mk-in .35s ease; }
 @keyframes mk-in { from { opacity: 0; transform: translate(-50%, 14px); } }
+.mk-from { margin: 0 0 4px; font-size: 18px; font-weight: 700; color: #7a4a10; text-align: center; }   /* review errand: which lesson it is from */
 .mk-ask { display: flex; align-items: center; justify-content: center; gap: 8px; }
 .mk-ask h2 { margin: 0 0 8px; font-size: 28px; color: #3a2410; }
 .mk-say { background: none; border: 0; font-size: 22px; cursor: pointer; }
@@ -339,3 +340,9 @@ button.mk-tk { cursor: pointer; border-radius: 6px; } button.mk-tk:hover { backg
 .mk-gcell.mk-glow { box-shadow: 0 0 10px 3px rgba(255,213,74,.9); }
 .mk-col.set .mk-marks { outline: 3px solid rgba(255,201,60,.6); border-radius: 6px; }
 .mk-bstack { height: 198px; } @media (max-width: 760px) { .mk-bstack { height: 158.4px; } }
+/* G-MARKET: the comic bump (a fruit hops out of the wagon and drops back into Eli's hands) */
+.mk-bumpfruit { position: fixed; z-index: 60; width: 40px; height: 40px; object-fit: contain; pointer-events: none; animation: mk-bumpf 1.2s cubic-bezier(.3,.7,.5,1) forwards; }
+@keyframes mk-bumpf { 0% { transform: translate(0,0) rotate(0); } 35% { transform: translate(14px,-70px) rotate(220deg); } 70% { transform: translate(6px,-8px) rotate(400deg); } 82% { transform: translate(4px,-20px) rotate(430deg); } 100% { transform: translate(2px,0) rotate(460deg); opacity: 0; } }
+.mk-bumpline { font-size: 20px; animation-duration: 1.7s; }
+@media (max-width: 600px) { .mk-bumpline { font-size: 16px; } }
+@media (prefers-reduced-motion: reduce) { .mk-bumpfruit { display: none; } }

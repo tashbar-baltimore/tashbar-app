@@ -33,6 +33,7 @@ const SECTIONS = [
   { id: 'icicle', name: 'Icicle Run', say: 'Icicle Run! Fast and bumpy.', tip: 'Fast! Steer the turn and jump the bumps.', speed: EASY ? 1.05 : 1.12, seg: k => ({ len: 44, B: (k % 2 ? -10 : 10) * BK, moguls: 2 }) }
 ];
 const SEC_GATES = 4;
+const WHAT = { read: 'the word', sort: 'the sound', find: 'the one that does not belong', spell: 'the spelling', fit: 'the word that fits', rhyme: 'the rhyme' };
 /* the funny moments (never on a miss, never over the gates, never in Calm): a gust drops snow on his hat, Reb Nosson laughs with him */
 const PLOP = ['Plop! The wind blew snow on your hat.', 'Brr! Snow down your collar. Keep going!', 'Ha! You look like a snowman. A fast one!', 'A snow shower, just for you!'];
 const CALMQ = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
@@ -398,7 +399,7 @@ function passed(ok) {
     if (!it.again) { R.streak++; R.best = Math.max(R.best, R.streak); } P.poles++;
     if (R.stretch && !R.stretch.done) { const st = R.stretch; st.cs.push(st.tg); st.faced++; st.tg = 0; }   /* a gate skied: a step for the sled too; his clean time sets its creep */
     if (R.stretch && !R.stretch.done && ++R.stretch.got >= STRETCH) stretchEnd(R.stretch.faced <= STRETCH + 1 + R.stretch.spare);   /* review 7: at most one miss wins; with two the sled is first, however fast his last gate */   /* J4 review 2: every right gate is a step; a miss costs time, not the race */   /* a gate that comes back is not counted in a row (the chip does not count it either: review 2) */
-    SFX.pole(); S.right(spot()); setTimeout(hud, 460); SFX.level(R.streak);
+    SFX.pole(); S.right(spot(), { what: WHAT[it.kind] });   /* CHIZUK: the praise names what he did (never the answer itself) */ setTimeout(hud, 460); SFX.level(R.streak);
     if (!it.again && (R.streak === 3 || R.streak === 6 || (R.streak >= 10 && R.streak % 5 === 0))) W.cheer(R.streak >= 6);   /* G-SNOW: fireworks for a run of clean gates, bigger from 6 */
     const need = has('wax') ? 4 : 5;
     if (R.streak === need) { W.tuck(true); SFX.wind(true, 0.09); S.banner('<b>Tuck!</b> ' + need + ' clean in a row', true); if (has('lanterns')) SFX.bells(); }
