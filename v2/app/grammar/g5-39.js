@@ -53,7 +53,9 @@ GRU({
     P(MEAN, S('We\'ll find the way.'), ['We will find the way.', 'We were finding the way.', 'We are the way.'], 0, '<b>We\'ll</b> = we will.'),
     T('I think you\'re right.', ['you\'re'], TAPC, '<b>you\'re</b> = you are.'),
     P(MEAN, S('They\'ve seen the drone.'), ['They have seen the drone.', 'They are the drone.', 'They will see the drone.'], 0, '<b>They\'ve</b> = they have.'),
-    P(MEAN, S('It\'s getting dark.'), ['It is getting dark.', 'It was getting dark.', 'It will get dark.'], 0, '<b>It\'s</b> = it is.')
+    P(MEAN, S('It\'s getting dark.'), ['It is getting dark.', 'It was getting dark.', 'It will get dark.'], 0, '<b>It\'s</b> = it is.'),
+    So('What is the missing word?', ['am', 'is', 'will'], [['I\'m', 0], ['he\'s', 1], ['it\'s', 1], ['we\'ll', 2], ['you\'ll', 2], ['I\'ll', 2]], 'Am: <b>I\'m</b>. Is: <b>he\'s, it\'s</b>. Will: <b>we\'ll, you\'ll, I\'ll</b>.', { hint: 'Say it the long way. Which word came back?' }),
+    T('We\'re sure they\'ve found the cap.', ['We\'re', 'they\'ve'], 'Tap the 2 short forms.', '<b>We\'re</b> = we are. <b>They\'ve</b> = they have.', { mark: 'find', hint: 'A short form has an apostrophe.' })
   ],
   L2: [
     P(SPELL, '', ['they\'ll', 'theyll', 'the\'yll'], 0, 'They will: the \' takes the place of wi.'),
@@ -61,7 +63,8 @@ GRU({
     P(SPELL, '', ['we\'ve', 'wev\'e', 'weve'], 0, 'We have: the \' takes the place of ha.'),
     P(SPELL, '', ['he\'ll', 'hel\'l', 'h\'ell'], 0, 'He will: the \' takes the place of wi.'),
     So('What is the missing word?', ['am', 'have', 'will'], [['I\'m', 0], ['I\'ve', 1], ['they\'ve', 1], ['I\'ll', 2], ['he\'ll', 2], ['you\'ll', 2]], 'Am: <b>I\'m</b>. Have: <b>I\'ve, they\'ve</b>. Will: <b>I\'ll, he\'ll, you\'ll</b>.'),
-    T('Avrumi says we\'ve walked ten miles.', ['we\'ve'], TAPC, '<b>we\'ve</b> = we have.')
+    T('Avrumi says we\'ve walked ten miles.', ['we\'ve'], TAPC, '<b>we\'ve</b> = we have.'),
+    T('Avrumi says hes sure well find it.', ['hes', 'well'], 'Tap the 2 short forms missing the apostrophe.', '<b>he\'s</b> = he is. <b>we\'ll</b> = we will.', { mark: 'fix', hint: 'Say each word the long way. Does it make sense?' })
   ],
   L3: [
     B('I\'m ready for bed.', 'I am: use a short form. Build it.', '<b>I\'m</b> = I am.', ['im'], { show: S('I am ready for bed.') }),

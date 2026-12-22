@@ -13,6 +13,8 @@
    only the tiles of one sentence (no second order: no build starts with The when the comes again; one describing word).
    Builds on: Level 4, Lesson 1: the four kinds of sentences. Engine: gr-unit.js. Story: Book B5, the lighthouse (Reb Shimon). */
 var T = GR.tap, B = GR.build, So = GR.sort, P = GR.pick, W = GR.who, F = GR.find;
+var MB = ['No subject', 'No predicate', 'Both, not whole'];
+var SF = ['A sentence', 'A fragment'];
 var WR = 'What is wrong with it?';
 var KM = ['It has no subject: who?', 'It has no predicate.', 'It has both. Not whole.'];
 GRU({
@@ -28,7 +30,7 @@ GRU({
     lines: ['<b>The fog came in at night.</b>', '<b>The fog at night.</b>', 'One is whole. One is a piece.'] },
   hookb: P('Which one is a whole sentence?', '', ['The thick fog out on the bay.', 'The fog came in at night.', 'Came in at night from the bay.'], 1, '<b>The fog came in at night.</b> It says what (the fog) and what it did (came in).', { pay: 'It is whole!' }),
   warm: [
-    P('What kind of sentence is it?', '<b>Hold the rail tight ___</b>', ['a question', 'a command', 'a statement'], 1, 'It tells someone to do something. It is a <b>command</b>.'),
+    P('What kind of sentence is it?', '<b>Hold the rail tight.</b>', ['a question', 'a command', 'a statement'], 1, 'It tells someone to do something. It is a <b>command</b>.', { noGap: true }),
     P('Dovid shouts it. Which end mark?', '<b>Watch out for the rocks ___</b>', ['.', '?', '!'], 2, 'A shouted command shows strong feeling. It ends with <b>!</b>')
   ],
   teach: [
@@ -66,7 +68,8 @@ GRU({
     P('Which one is a fragment?', '', ['Cody waved from the dock.', 'Waved from the dock.', 'We waved back.'], 1, 'Who waved? <b>Waved from the dock</b> has no subject.'),
     P('Which one is a whole sentence?', '', ['Close the heavy door.', 'The heavy door by the stairs.', 'When the heavy door shut.'], 0, '<b>Close the heavy door.</b> is a command. Its subject, you, is not said. It is whole.'),
     F('Tap every fragment.', ['After the storm', 'The storm ended', 'Look at the sky', 'The bright red sky', 'We ate supper'], ['After the storm', 'The bright red sky'], 'Pieces: <b>After the storm</b>, <b>The bright red sky</b>. <b>Look at the sky</b> is a command. It is whole.'),
-    P('Which one is a whole sentence?', '', ['Because Yehuda was tired.', 'Yehuda was tired.', 'Tired after the long trip.'], 1, '<b>Yehuda was tired.</b> It has who and what, and it is whole.')
+    P('Which one is a whole sentence?', '', ['Because Yehuda was tired.', 'Yehuda was tired.', 'Tired after the long trip.'], 1, '<b>Yehuda was tired.</b> It has who and what, and it is whole.'),
+    So('Sort: sentence or fragment?', SF, [['The lamp went out.', 0], ['Up the long stairs.', 1], ['Ring the bell.', 0], ['Because the fog came.', 1]], 'Sentences: <b>The lamp went out. Ring the bell.</b> (a command; you is the subject). Fragments: <b>Up the long stairs. Because the fog came.</b>', { hint: 'Who or what? What did it do? Is the thought whole?' })
   ],
   L2: [
     P(WR, '<b>Rocked all night in the storm.</b>', KM, 0, 'What rocked? It has <b>no subject</b>.'),
@@ -74,7 +77,10 @@ GRU({
     P(WR, '<b>When the bell rang.</b>', KM, 2, 'It has a subject (bell) and a verb (rang). But what happened? It is <b>not whole</b>.'),
     P(WR, '<b>The keeper of the lighthouse.</b>', KM, 1, 'What did the keeper do? It has <b>no predicate</b>.'),
     P(WR, '<b>Because the radio was broken.</b>', KM, 2, 'It has a subject and a verb, but it starts with because. What happened? It is <b>not whole</b>.'),
-    P(WR, '<b>Carried the bags up the stairs.</b>', KM, 0, 'Who carried them? It has <b>no subject</b>.')
+    P(WR, '<b>Carried the bags up the stairs.</b>', KM, 0, 'Who carried them? It has <b>no subject</b>.'),
+    So('Sort: what is each one missing?', MB, [['Climbed up to the lamp.', 0], ['The heavy iron door.', 1], ['When the wind stopped.', 2]], 'No subject: <b>Climbed up to the lamp</b> (who?). No predicate: <b>The heavy iron door</b> (did what?). Not whole: <b>When the wind stopped</b> (then what?).', { hint: 'Ask: who? Did what? Then what happened?' }),
+    So('Sort: what is each one missing?', MB, [['Because the boat was late.', 2], ['Looked out at the bay.', 0], ['A cold cup of tea.', 1]], 'Not whole: <b>Because the boat was late</b>. No subject: <b>Looked out at the bay</b>. No predicate: <b>A cold cup of tea</b>.', { hint: 'Ask: who? Did what? Then what happened?' }),
+    So('Sort: what is each one missing?', MB, [['The keeper with the gray beard.', 1], ['If the storm comes back.', 2], ['Wrote in the logbook.', 0]], 'No predicate: <b>The keeper with the gray beard</b>. Not whole: <b>If the storm comes back</b>. No subject: <b>Wrote in the logbook</b>.', { hint: 'Ask: who? Did what? Then what happened?' })
   ],
   L3: [
     B('Our boat rocked all night.', 'Fix it. Add what: Our boat.', 'Now it says what rocked: <b>Our boat rocked all night.</b>', ['because'], { show: '<p class="spsent">Rocked all night.</p>' }),
@@ -114,7 +120,8 @@ GRU({
     B('The old lamp glowed.', 'Fix it. Add what it did: glowed.', 'Now it says what the lamp did: <b>The old lamp glowed.</b>', ['because'], { show: '<p class="spsent">The old lamp.</p>' }),
     B('We cheered when the boat came.', 'Join the two. Make one sentence.', 'Join the piece to the sentence: <b>We cheered when the boat came.</b>', ['coming'], { show: '<p class="spsent">We cheered. When the boat came.</p>' }),
     W('Who is right? <b>Look out at the bay.</b>', '', ['Avrumi', 'A fragment<br>It has no subject.'], ['Dovid', 'A sentence<br>It is a command. You is the subject.'], 1, 'It tells someone to do something. Its subject, you, is not said. It is a whole <b>sentence</b>.', { c: ['Tzvi Hirsch', 'A fragment<br>It is not whole.'] }),
-    P('Which fix makes a whole sentence?', '<b>Because the fog was thick.</b>', ['Because the fog over the bay was thick.', 'We waited because the fog was thick.', 'Because the thick gray fog on the bay.'], 1, 'Now it says what happened: <b>we waited</b>.')
+    P('Which fix makes a whole sentence?', '<b>Because the fog was thick.</b>', ['Because the fog over the bay was thick.', 'We waited because the fog was thick.', 'Because the thick gray fog on the bay.'], 1, 'Now it says what happened: <b>we waited</b>.'),
+    So('Sort: what is each one missing?', MB, [['Swept the floor.', 0], ['The bright green light.', 1], ['When the tide came in.', 2]], 'No subject: <b>Swept the floor</b>. No predicate: <b>The bright green light</b>. Not whole: <b>When the tide came in</b>.')
   ],
   done: { say: 'I can tell a sentence from a fragment!', pic: '/pics/core-c45-b5-ch12.webp', alt: 'A boy rings the fog bell at sunset',
     made: 'Yehuda\'s log, fixed', home: 'At supper, say a fragment. Ask who can fix it.' }

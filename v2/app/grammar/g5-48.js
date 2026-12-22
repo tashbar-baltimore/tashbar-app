@@ -17,6 +17,7 @@ var APP = 'Which words are the appositive?', CR = 'Which one has the commas righ
 var S = function (t) { return '<p class="spsent">' + t + '</p>'; };
 GRU({
   id: 'gr-g5-48', code: 'GRAM.L05.39', shufPicks: true,
+  alt: { 'We met Reb Shimon, a kind man.': ['We met a kind man, Reb Shimon.'], 'We met Reb Shimon, a tall man.': ['We met a tall man, Reb Shimon.'], 'The key opened the box, an old chest.': ['The key opened an old chest, the box.'] },   /* review rev3: the same tiles make a second right appositive */
   skill: 'I can use an appositive.',
   builds: 'Level 5, Lesson 8: the comma in a compound sentence',
   game: { game: 'switch-yard', skill: 'GRAM.L05.39' },
