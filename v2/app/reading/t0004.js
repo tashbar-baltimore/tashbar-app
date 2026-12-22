@@ -435,6 +435,53 @@ RDR(Object.assign({ code: 'RDG.RR0004.L05', game: { game: 'word-tower', skill: '
       "hint": "What rule does Yaakov know about the tickets? Find it."
      }
     }
+   ],
+   "more": [
+    {
+     "text": "Zeidy told Menachem he could keep one thing from the old bookcase. Only one. So Menachem took his time and looked at every shelf. Behind a row of sefarim, he found a small wooden box. Dust lay thick on its lid. The metal latch on the front was brown with rust.",
+     "pic": "/pics/old-closed-wooden-box-hasp.webp",
+     "alt": "An old wooden box with its lid shut and a metal latch on the front.",
+     "asks": [
+      {
+       "q": "When was this box last opened?",
+       "choices": [
+        "Many years ago",
+        "A few days ago",
+        "Earlier this morning"
+       ],
+       "answer": "Many years ago",
+       "proof": [
+        "Dust lay thick on its lid.",
+        "The metal latch on the front was brown with rust."
+       ],
+       "pickHint": "Look at the lid and the latch. What happens to them over a long time?",
+       "hint": "Find the dust on the lid, or the color of the latch.",
+       "slot": "old",
+       "icon": "when",
+       "label": "Last opened?",
+       "kind": "inference from two clues"
+      },
+      {
+       "q": "Why does Menachem take so long to pick?",
+       "choices": [
+        "He wants to choose well, since he gets one thing",
+        "He is slow because the shelves are dark and dusty",
+        "He is waiting for Zeidy to tell him what to take"
+       ],
+       "answer": "He wants to choose well, since he gets one thing",
+       "proof": [
+        "Zeidy told Menachem he could keep one thing from the old bookcase.",
+        "Only one."
+       ],
+       "pickHint": "What rule did Zeidy give him?",
+       "hint": "Find how many things he may keep.",
+       "slot": "why",
+       "icon": "who",
+       "label": "Why so slow?",
+       "kind": "said outright"
+      }
+     ]
+    }
    ]
   },
   {

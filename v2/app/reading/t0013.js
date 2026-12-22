@@ -508,6 +508,46 @@ RDR(Object.assign({ code: 'RDG.RR0013.L06', game: { game: 'word-tower', skill: '
       "hint": "Compare the start and the end. Who sits where, and what changed?"
      }
     }
+   ],
+   "more": [
+    {
+     "text": "Every Shabbos, Baruch sat in the corner seat next to Abba in shul, and he never let his brothers have it. One week, Zeidy came to visit and walked in slowly with his cane. Every seat near the front was taken except Baruch's. Baruch looked at his seat. Then he looked at Zeidy's hand, shaking on the cane. He stood up and moved to the back bench. \"Zeidy, sit here,\" he said. \"You can see the Aron Kodesh best.\" After that week, Baruch let his little brothers take turns in the corner seat.",
+     "pic": "/pics/kkriyah-shul.webp",
+     "alt": "An empty shul with the aron kodesh, arched windows, shelves of seforim and benches.",
+     "asks": [
+      {
+       "q": "What is Baruch's turning point?",
+       "choices": [
+        "He gives up the seat he always kept for himself.",
+        "He sits next to Abba every Shabbos.",
+        "He tells Zeidy he can see the Aron Kodesh best."
+       ],
+       "answer": "He gives up the seat he always kept for himself.",
+       "proof": [
+        "He stood up and moved to the back bench."
+       ],
+       "pickHint": "Which choice is a decision, not just something that happens every week?",
+       "hint": "Find the moment Baruch decides what to do with his seat.",
+       "slot": "what"
+      },
+      {
+       "q": "Which is the theme of this story?",
+       "choices": [
+        "Giving our place to someone who needs it can matter more than our own comfort.",
+        "The corner seat is the best seat in shul.",
+        "Baruch sits next to Abba.",
+        "Keeping a good seat is worth doing every single week."
+       ],
+       "answer": "Giving our place to someone who needs it can matter more than our own comfort.",
+       "proof": [
+        "After that week, Baruch let his little brothers take turns in the corner seat."
+       ],
+       "pickHint": "A theme is a full sentence that fits the whole story.",
+       "hint": "Compare Baruch at the start and at the end. What changed in him?",
+       "slot": "glass"
+      }
+     ]
+    }
    ]
   },
   {

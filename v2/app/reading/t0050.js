@@ -471,7 +471,57 @@ RDR(Object.assign({ code: 'RDG.RR0050.L08', game: { game: 'word-tower', skill: '
      }
     }
    ],
-   "picAfter": true
+   "picAfter": true,
+   "more": [
+    {
+     "text": "The class page said: “After the siyum, Pinny carried the heavy shul bench to the back by himself. Four boys together had not even been able to lift one end. He is a real Shimshon.” Under it, Dovi added a joke: “Why did the cookie go to the doctor? It was feeling crummy.”",
+     "pic": "/pics/old-shul-interior-wooden-benches.webp",
+     "alt": "Inside an old shul: rows of wooden benches and white pillars.",
+     "asks": [
+      {
+       "q": "A real Shimshon. What does that tell you?",
+       "choices": [
+        "Pinny is very strong.",
+        "Pinny's real name is Shimshon.",
+        "Pinny is too weak to lift a bench."
+       ],
+       "answer": "Pinny is very strong.",
+       "proof": [
+        [
+         "After the siyum, Pinny carried the heavy shul bench to the back by himself."
+        ],
+        [
+         "Four boys together had not even been able to lift one end."
+        ]
+       ],
+       "pickHint": "What is Shimshon known for? Read what Pinny did, and what four boys could not do.",
+       "hint": "Tap what Pinny did. Then tap what the four boys could not do.",
+       "partNote": "Good. Now find what the four boys could not do.",
+       "slot": "allusion",
+       "icon": "what",
+       "label": "Dovid and Golyas:",
+       "proofAll": true
+      },
+      {
+       "q": "Why is the cookie joke a pun?",
+       "choices": [
+        "Crummy means full of crumbs, and also feeling sick.",
+        "Crummy only means full of crumbs, so it is no pun.",
+        "Crummy means the cookie was baked too long."
+       ],
+       "answer": "Crummy means full of crumbs, and also feeling sick.",
+       "proof": [
+        "It was feeling crummy."
+       ],
+       "pickHint": "What falls off a cookie? How does a sick person feel? One word does both.",
+       "hint": "Tap the line with the answer to the joke.",
+       "slot": "pun",
+       "icon": "glass",
+       "label": "pun:"
+      }
+     ]
+    }
+   ]
   },
   {
    "type": "twins"

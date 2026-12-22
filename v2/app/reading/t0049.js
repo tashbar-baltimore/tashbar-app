@@ -551,6 +551,49 @@ RDR(Object.assign({ code: 'RDG.RR0049.L07', game: { game: 'word-tower', skill: '
       "hint": "Say it aloud: tick, tock. Is time fast or slow? Read what Nachum kept doing."
      }
     }
+   ],
+   "more": [
+    {
+     "text": "Yosef's homework list was a mile long. His pencil went scratch, scratch, scratch. Scratch, scratch, scratch. He yawned and rubbed his eyes. At bedtime, he finally closed his notebook on the last page.",
+     "pic": "/pics/core-t-cover-m68.webp",
+     "alt": "A study desk with an open book, a notebook and pen, a lamp and a stack of books.",
+     "asks": [
+      {
+       "q": "His list was a mile long. What does that stretch tell you?",
+       "choices": [
+        "It felt very, very long to him.",
+        "He wrote it on a mile of paper.",
+        "He had almost no homework that night."
+       ],
+       "answer": "It felt very, very long to him.",
+       "proof": [
+        "At bedtime, he finally closed his notebook on the last page."
+       ],
+       "pickHint": "Could a list really be a mile long? Read when he finished.",
+       "hint": "Tap when Yosef finished.",
+       "slot": "ton",
+       "icon": "what",
+       "label": "weighed a ton:"
+      },
+      {
+       "q": "Scratch, scratch, scratch. Why say those sounds again?",
+       "choices": [
+        "You hear how slow and tiring the work was.",
+        "It shows he finished his work fast and easily.",
+        "It is the sound of the door opening."
+       ],
+       "answer": "You hear how slow and tiring the work was.",
+       "proof": [
+        "He yawned and rubbed his eyes."
+       ],
+       "pickHint": "Say it aloud: scratch, scratch, scratch. Does it end soon? Read how he felt.",
+       "hint": "Tap what Yosef did with his eyes.",
+       "slot": "sound",
+       "icon": "glass",
+       "label": "step, step, stop:"
+      }
+     ]
+    }
    ]
   },
   {

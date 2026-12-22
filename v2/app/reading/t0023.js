@@ -606,7 +606,53 @@ RDR(Object.assign({ code: 'RDG.RR0023.L02', game: { game: 'word-tower', skill: '
      "partNote": "Good. Now find what Abba says he must do."
     }
    ],
-   "picAfter": true
+   "picAfter": true,
+   "more": [
+    {
+     "text": "It was windy. “I can fly my kite!” said Moshe. Zeidy shook his head. “I must pick up the sticks.”",
+     "pic": "/pics/diamond-kite-in-sky.webp",
+     "alt": "A striped kite with a long tail high in the sky.",
+     "asks": [
+      {
+       "q": "How does Moshe see the wind?",
+       "choices": [
+        "As a fun day to play.",
+        "As a job for Zeidy to do.",
+        "As a time to pick up sticks."
+       ],
+       "answer": "As a fun day to play.",
+       "proof": [
+        "“I can fly my kite!” said Moshe."
+       ],
+       "pickHint": "What does Moshe want to do in the wind?",
+       "hint": "Find Moshe's words.",
+       "slot": "yanky",
+       "icon": "who",
+       "label": "Yanky:"
+      },
+      {
+       "q": "How does Zeidy see the same wind?",
+       "choices": [
+        "As hard work to do.",
+        "As a fun day to play.",
+        "As a time to fly a kite."
+       ],
+       "answer": "As hard work to do.",
+       "proof": [
+        "Zeidy shook his head.",
+        "I must pick up the sticks."
+       ],
+       "pickHint": "What does Zeidy do with his head? What does he say he must do?",
+       "hint": "Find Zeidy's words after Moshe talks.",
+       "partNote": "Good. Now find what Zeidy says he must do.",
+       "slot": "abba2",
+       "icon": "who",
+       "label": "Abba:",
+       "proofAll": true
+      }
+     ]
+    }
+   ]
   },
   {
    "type": "twins"

@@ -531,6 +531,51 @@
       "hint": "One cousin is one story. Does one person show what most boys will do?"
      }
     }
+   ],
+   "more": [
+    {
+     "text": "Swimming has been part of the Olympic Games since the first modern Games in 1896. Every boy should learn to swim before he turns ten. A boy who can swim is safer near any lake, pool or beach. Lessons at the community pool cost little and take only a few weeks. My cousin learned at seven, and he has never been afraid of the water since. A skill that keeps a boy safe for life is worth a few weeks.",
+     "pic": "outdoor-swimming-pool",
+     "alt": "An empty outdoor swimming pool with clear blue water.",
+     "asks": [
+      {
+       "q": "Avi's claim: every boy should learn to swim before he turns ten. Which of his facts is true but proves nothing about that?",
+       "choices": [
+        "How long swimming has been in the Olympics",
+        "A boy who swims is safer near water",
+        "His cousin is not afraid of the water"
+       ],
+       "answer": "How long swimming has been in the Olympics",
+       "proof": [
+        "Swimming has been part of the Olympic Games since the first modern Games in 1896."
+       ],
+       "pickHint": "All three are true. Which one does not help a boy decide about learning to swim?",
+       "hint": "Take each fact away, one at a time. Which one can go without making Avi's claim weaker?",
+       "slot": "hist",
+       "icon": "what",
+       "label": "Does not belong",
+       "kind": "off topic"
+      },
+      {
+       "q": "His cousin learned at seven. What does that story really show?",
+       "choices": [
+        "It worked for one boy",
+        "Every boy who learns young loses his fear",
+        "No boy can learn after age ten"
+       ],
+       "answer": "It worked for one boy",
+       "proof": [
+        "My cousin learned at seven, and he has never been afraid of the water since."
+       ],
+       "pickHint": "Is it about one boy, or about most boys?",
+       "hint": "One cousin is one story. Does one boy show what most boys will do?",
+       "slot": "one",
+       "icon": "who",
+       "label": "What it shows",
+       "kind": "one story"
+      }
+     ]
+    }
    ]
   },
   {
@@ -757,6 +802,14 @@
    },
    {
     "q": "Does Mr. Abergel's trust pay off? Say it with the strongest proof.",
+    "ok": "yes"
+   },
+   {
+    "q": "Avi's claim: every boy should learn to swim before he turns ten. Which of his facts is true but proves nothing about that?",
+    "ok": "yes"
+   },
+   {
+    "q": "His cousin learned at seven. What does that story really show?",
     "ok": "yes"
    }
   ],

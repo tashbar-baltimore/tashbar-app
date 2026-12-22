@@ -496,6 +496,52 @@
       "hint": "Break the long word into parts: un, break, able."
      }
     }
+   ],
+   "more": [
+    {
+     "text": "Uncle Ezra keeps cows on his farm. He fed the calf from a pail, a bucket with a handle. Dovi helped all morning in his new boots. The boots were uncomfortable. He limped back to the house and pulled them off. \"Can I wear my old sneakers?\" he asked. Uncle Ezra laughed and found them by the door.",
+     "pic": "cow-with-calf",
+     "alt": "A brown cow standing with a black calf in a field.",
+     "asks": [
+      {
+       "q": "What is a pail?",
+       "choices": [
+        "Something you carry milk or water in.",
+        "A small calf on the farm.",
+        "A pair of new boots."
+       ],
+       "answer": "Something you carry milk or water in.",
+       "proof": [
+        "He fed the calf from a pail, a bucket with a handle."
+       ],
+       "pickHint": "A new word? Read on. Look at the words right after it.",
+       "hint": "Read on. Tap the sentence where a clue follows the new word.",
+       "slot": "veil",
+       "icon": "what",
+       "label": "veil:",
+       "kind": "fix-up: read on (new word)"
+      },
+      {
+       "q": "How did the new boots feel?",
+       "choices": [
+        "Not comfortable at all.",
+        "Soft and comfy all day.",
+        "Not true: the boots felt fine."
+       ],
+       "answer": "Not comfortable at all.",
+       "proof": [
+        "The boots were uncomfortable.",
+        "He limped back to the house and pulled them off."
+       ],
+       "pickHint": "Break the long word: un + comfort + able. Not able to give comfort!",
+       "hint": "Tap the sentence with the long word you broke apart.",
+       "slot": "parts",
+       "icon": "glass",
+       "label": "Word parts:",
+       "kind": "fix-up: word parts"
+      }
+     ]
+    }
    ]
   },
   {
@@ -743,6 +789,14 @@
    },
    {
     "q": "What does unbuckle mean?",
+    "ok": "yes"
+   },
+   {
+    "q": "What is a pail?",
+    "ok": "yes"
+   },
+   {
+    "q": "How did the new boots feel?",
     "ok": "yes"
    }
   ],

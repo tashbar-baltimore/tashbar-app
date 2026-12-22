@@ -541,6 +541,57 @@ RDR(Object.assign({ code: 'RDG.RR0025.L04', game: { game: 'word-tower', skill: '
       "hint": "He can see the swing from his seat. Find the line where he says what he cannot tell."
      }
     }
+   ],
+   "more": [
+    {
+     "text": "I stood on the porch and watched the camp bus pull away. My brother Shua sat by the back window. It was his first summer at camp. He pressed his hand on the glass. Was he excited? Was he scared? I could not tell from the porch. But I knew one thing for sure: I would miss him all summer.",
+     "pic": "/pics/m2-cut-trip-bus.webp",
+     "alt": "A yellow school bus with boys boarding and sitting by the windows.",
+     "asks": [
+      {
+       "q": "Who is telling this?",
+       "choices": [
+        "Shua's brother on the porch: first person",
+        "An outside teller: third person",
+        "Shua on the bus: first person"
+       ],
+       "answer": "Shua's brother on the porch: first person",
+       "proof": [
+        "I stood on the porch and watched the camp bus pull away.",
+        "My brother Shua sat by the back window.",
+        "I could not tell from the porch.",
+        "But I knew one thing for sure",
+        "I would miss him all summer."
+       ],
+       "pickHint": "Who stands on the porch? Who says I?",
+       "hint": "Find a line where the teller says I or my.",
+       "slot": "teller",
+       "icon": "who",
+       "label": "Teller?",
+       "kind": "first person"
+      },
+      {
+       "q": "What can't the teller know from where he is?",
+       "choices": [
+        "How Shua feels inside",
+        "That the bus pulls away",
+        "Where Shua sits on the bus"
+       ],
+       "answer": "How Shua feels inside",
+       "proof": [
+        "I could not tell from the porch.",
+        "Was he excited?",
+        "Was he scared?"
+       ],
+       "pickHint": "He can see the bus. Can he see inside Shua?",
+       "hint": "Find where he says he could not tell.",
+       "slot": "cant",
+       "icon": "what",
+       "label": "Can't know",
+       "kind": "first person: the limit"
+      }
+     ]
+    }
    ]
   },
   {

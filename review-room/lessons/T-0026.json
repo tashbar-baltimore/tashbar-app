@@ -496,6 +496,54 @@
       "hint": "What is his body doing? Then, what does he make himself do?"
      }
     }
+   ],
+   "more": [
+    {
+     "text": "From the high branch of the oak tree, I could see only leaves and the roof of our house. Then the branch under me began to creak. My legs were shaking so much that the leaves rattled. I made myself hold on with both hands. I thought, one step at a time, about how I had climbed up. Which branch had I stepped on last?",
+     "pic": "ws-w-oak",
+     "alt": "An oak tree.",
+     "asks": [
+      {
+       "q": "\"I could see only leaves and the roof of our house.\" What makes him tell it this way?",
+       "choices": [
+        "Where he is",
+        "What he knows",
+        "How he feels"
+       ],
+       "answer": "Where he is",
+       "proof": [
+        "From the high branch of the oak tree"
+       ],
+       "pickHint": "Is it about where he is, what he was told, or how he feels?",
+       "hint": "Find where the teller is.",
+       "slot": "spot",
+       "icon": "where",
+       "label": "Where he is",
+       "kind": "spot"
+      },
+      {
+       "q": "How does the teller feel?",
+       "choices": [
+        "Scared, but making himself think",
+        "Calm, because he is sure the branch is strong",
+        "Only surprised that the branch made a sound"
+       ],
+       "answer": "Scared, but making himself think",
+       "proof": [
+        "My legs were shaking so much that the leaves rattled.",
+        "I made myself hold on with both hands.",
+        "I thought, one step at a time, about how I had climbed up.",
+        "Which branch had I stepped on last?"
+       ],
+       "pickHint": "What is his body doing? What does he make himself do?",
+       "hint": "Find what his legs were doing.",
+       "slot": "heart",
+       "icon": "who",
+       "label": "How he feels",
+       "kind": "heart"
+      }
+     ]
+    }
    ]
   },
   {
@@ -746,6 +794,10 @@
     "q": "How does the captain make the light coming back sound?",
     "ok": "yes",
     "note": "All three start 'Like a', same shape; wrong ones come from 'small' and the white flash; proof shows the comparison."
+   },
+   {
+    "q": "\"I could see only leaves and the roof of our house.\" What makes him tell it this way?",
+    "ok": "yes"
    }
   ],
   "mustFix": [],

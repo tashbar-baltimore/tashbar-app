@@ -573,6 +573,56 @@
       "hint": "Does the text answer the question yet?"
      }
     }
+   ],
+   "more": [
+    {
+     "text": "Most of a tree does not come from the soil. It comes from the air. That idea sounds impossible, but scientists have tested it many times. A leaf takes in a gas from the air called carbon dioxide. With the help of sunlight, the tree turns that gas into the wood of its trunk and branches. Only a small part of its weight comes from the soil. So how can a leaf turn a gas we cannot even see into solid wood?",
+     "pic": "green-leaf-light-shining-through",
+     "alt": "A green leaf up close, with light shining through it.",
+     "asks": [
+      {
+       "q": "What job do the first two sentences do?",
+       "choices": [
+        "They surprise you, then the paragraph explains.",
+        "They show that trees do not need soil at all.",
+        "They tell how a leaf turns air into wood."
+       ],
+       "answer": "They surprise you, then the paragraph explains.",
+       "proof": [
+        "Most of a tree does not come from the soil.",
+        "It comes from the air.",
+        "That idea sounds impossible, but scientists have tested it many times.",
+        "A leaf takes in a gas from the air called carbon dioxide.",
+        "With the help of sunlight, the tree turns that gas into the wood of its trunk and branches.",
+        "Only a small part of its weight comes from the soil."
+       ],
+       "pickHint": "Do these short sentences sound strange at first? Does the author admit that, and then explain?",
+       "hint": "Find the first two sentences. Then find where the author says the idea sounds impossible.",
+       "slot": "open",
+       "icon": "where",
+       "label": "Opening:",
+       "kind": "job of a sentence: hook"
+      },
+      {
+       "q": "What job does the last sentence do for the whole article?",
+       "choices": [
+        "It sets up what the article will explain.",
+        "It answers how a leaf makes wood.",
+        "It shows why the soil matters to a tree."
+       ],
+       "answer": "It sets up what the article will explain.",
+       "proof": [
+        "So how can a leaf turn a gas we cannot even see into solid wood?"
+       ],
+       "pickHint": "Does the paragraph fully answer how a leaf makes wood? Or only ask it?",
+       "hint": "Find the sentence that ends with a question mark. Is the answer here, or still to come?",
+       "slot": "plan",
+       "icon": "glass",
+       "label": "Last sentence:",
+       "kind": "job of a sentence: sets up the article (G6: one wrong choice is real but weaker)"
+      }
+     ]
+    }
    ]
   },
   {
