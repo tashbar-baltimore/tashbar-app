@@ -33,7 +33,12 @@
   /* words that keep their capital anywhere in a sentence: a small first-word tile (or card) must not give the answer away (review 1) */
   var NAMES = /^(?!Is$)(I|Abba|Zeidy|Gavriel|Ephraim|Menashe|Eli|Shmuli|Dovid|Dov|Shaul|Moshe|Yossi|Avi|Chaim|Naftali|Hop|Pita|Kiddush|Sunday|Monday|Tuesday|Wednesday|Thursday|Friday|Shabbos|Sukkos|Chanukah|Purim|Pesach|Shavuos|Baltimore|Avrumi|Tzvi|Yehuda|Binyamin|Nosson|Akiva|Reb|Rabbi|Ranger|Scout|Morales|Captain|Cody|Shimon|Feldman|Gomez|Glen|Mr|Ezra|Yisroel|Menachem|Rosen|Yosef|Yaakov|Pharaoh|Bubby|Dr|July|August)('s|s|'m|'ve|'ll)?$/;   /* 's or s: a name written without its mark (Elis hat) in a 'needs a mark?' item keeps its capital */
   var lowFirst = function (c) { var w = String(c).split(' ')[0]; return NAMES.test(w) ? c : c.charAt(0).toLowerCase() + c.slice(1); };
-  var copy = function (it) { var o = JSON.parse(JSON.stringify(it)); delete o.tiles; delete o.want; return o; };
+  /* every copy of a pick comes with its choices in a new order, so the right one never sits in the same place (MISTAKES 3c; 2026-12-22:
+     40 grammar lessons had it always 2nd or 3rd). it.keep keeps the order (Yes / No). Who's right? shuffles itself (GR.who). */
+  var copy = function (it) { var o = JSON.parse(JSON.stringify(it)); delete o.tiles; delete o.want;
+    if (o.kind === 'pick' && !o.keep && Array.isArray(o.opts) && o.opts.length >= 2 && typeof o.right === 'number') {
+      var r = o.opts[o.right], sh = PV.shuf(o.opts.slice()); o.right = sh.indexOf(r); o.opts = sh; }
+    return o; };
   /* draw from a pool without repeats until it runs out */
   var bag = function (pool) { var left = []; return function () { if (!left.length) left = PV.shuf(pool.map(function (_, i) { return i; })); return copy(pool[left.pop()]); }; };
 

@@ -9,7 +9,7 @@
    Plain words (HoS 2026-12-20): he is never asked to name a method; he does it with the planks.
    The mistake taught head-on: in 8 + 5 the 2 that fill the top bridge come out of the 5 (10 + 3, not 10 + 5).
    Teach it again another way (L.reteach): hops on the number line, to 10 and then the rest.
-   Game half: The Sky Bridges C1, A2, A4, A3, A1, A5, A6 (games/half.js). */
+   Game half: The Sky Bridges A2, A4, A3, A1, A5, A6 (games/half.js; C1 'Count on and back' dropped 2026-12-22: half of it is take-away, not taught here, fresh review l23-g2-facts-fresh 'pair'). */
 (function () {
   var R = PV.rnd, BG = G1M.big;
   /* two bridges, top and bottom, 10 places each, across the gap in the scene (stand-in scene until order L23-FACTS arrives) */
