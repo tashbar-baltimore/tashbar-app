@@ -285,7 +285,7 @@
   "m": "FIX",
   "n": 1,
   "ids": [
-   "g5-math/eq6"
+   "g5-math/dfr6"
   ],
   "owner": "L68-REST",
   "rev": "L-45-MEAS",
@@ -316,9 +316,9 @@
    "g5-math/div6a",
    "g5-math/ord6",
    "g5-math/expr6",
+   "g5-math/eq6",
    "g5-math/ufr6",
    "g5-math/mfr6",
-   "g5-math/dfr6",
    "g5-math/mdec6",
    "g5-math/vol6",
    "g5-math/cgrid6",
