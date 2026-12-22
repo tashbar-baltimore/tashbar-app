@@ -23,7 +23,7 @@
 var So = GR.sort, P = GR.pick, W = GR.who, F = GR.find;
 var RT = 'Who\'s right?', RM = 'Real history, or made up?';
 var BINS = ['real history', 'made up'];
-var RO = ['no, the author made it up', 'yes, the history book says so', 'the history book does not say'];
+var RO = ['no, it is about a made-up person', 'yes, the history book says so', 'real people, but the book does not say it'];
 /* the novel page he is taught on, and its history box */
 var CH = [
   'Toledo, Spain, in the summer of 1492. Yosef was twelve. The king and queen had ordered every Jew to leave Spain.',
@@ -55,7 +55,7 @@ GRU({
   photos: [[PIC, ALT], ['/pics/core-gm-world-chumash.webp', 'A closed sefer with a blue velvet cover and gold edges']],
   hook: { label: 'The Road From Toledo', title: 'History through a novel', pic: PIC, alt: ALT,
     lines: ['<b>The Road From Toledo</b>', 'Yosef must leave Spain in 1492.', 'Today: what is real, and what is made up.'] },
-  hookb: P('Do you know this year from Don Yitzchak?', CH[0], ['yes, 1492, when Jews left Spain', 'no, it is a new year', 'it is the year Yosef was born in Toledo'], 0, 'The same year: <b>1492</b>. Now a novel tells it.', { pay: 'You remembered!' }),
+  hookb: P('What happened to Spain\'s Jews in 1492?', CH[0], ['They had to leave Spain.', 'They built a new shul.', 'They all moved to Toledo.'], 0, 'They had to leave Spain in <b>1492</b>. Now a novel tells it.', { pay: 'You remembered!' }),
   warm: [
     P('What do quote marks show?', '', ['a person\u2019s exact words', 'the name of the book', 'where a chapter ends in a book'], 0, 'Quote marks hold <b>exact words</b>.'),
     P('Which can never be taken?', '', ['the tzedakah he gave', 'his gold', 'his big houses and his fields'], 0, 'Tzedakah given is <b>truly his</b>.')
@@ -88,11 +88,11 @@ GRU({
     So(RM, BINS, [['The Sultan welcomed Jews.', 0], ['Yosef looked back at Spain.', 1], ['Jews could not take silver.', 0], ['Yosef hid the Gemara under the bread.', 1]], 'Real: <b>the Sultan, no silver</b>. Made up: <b>Yosef</b>.', { show: N(CH[5]) + HB }),
     P('Why did Yosef hide the Gemara?', CH[1] + ' ' + CH[2], ['To keep it safe on the road.', 'To sell it when they got to Turkey.', 'He did not want to read it.'], 0, 'They could take almost nothing. He hid it <b>to keep it safe</b>.'),
     P('Why did Abba choose the ship to Turkey?', CH[4], ['The Sultan there welcomed Jews.', 'It was the biggest ship in the port.', 'Yosef had family in Turkey.'], 0, 'Abba heard <b>the Sultan welcomed Jews</b>. The history book says so too.'),
-    IS('Some Jews sang on the road.', N(CH[3]) + HB, 2, 'The novel says it, but the history book does not: <b>the history book does not say</b>.')
+    IS('Some Jews sang on the road.', N(CH[3]) + HB, 2, 'Jews are real, but the history book does not say they sang: <b>real people, but the book does not say it</b>.')
   ],
   L3: [
     W(RT, 'How do you know Jews could not take gold?', ['Avrumi', 'The history book says so too.'], ['Dovid', 'Yosef said it.'], 0, 'Avrumi checks <b>the history book</b>.', { c: ['Naftali', 'The donkey was small.'], show: HB }),
-    IS('Yosef wrapped the Gemara in a cloth.', N(CH[2]) + HB, 0, 'Yosef is made up: <b>the author made it up</b>.'),
+    IS('Yosef wrapped the Gemara in a cloth.', N(CH[2]) + HB, 0, 'Yosef is a made-up person: <b>made up</b>.'),
     F('Tap every real history part.', ['Yosef was twelve.', 'Jews had to leave Spain in 1492.', 'Yosef climbed aboard.', 'Many Jews sailed to Turkey.'], ['Jews had to leave Spain in 1492.', 'Many Jews sailed to Turkey.'], 'Real: <b>in the history book</b>. Yosef is made up.', { show: N(CH[0]) + HB }),
     P('Why read a historical novel?', '', ['to feel what it was like', 'to skip all of the history', 'because it is always short'], 0, 'To <b>feel what it was like</b>, and learn the history.')
   ],
@@ -102,8 +102,8 @@ GRU({
     F('Tap every made-up part.', ['Avraham carried his sister.', 'The governor was Peter Stuyvesant.', 'Her shoes were lost at sea.', 'The Jews came from Recife.'], ['Avraham carried his sister.', 'Her shoes were lost at sea.'], 'Made up: <b>Avraham and his sister</b>.', { show: N(CK[2]) + HB2 }),
     F('Tap every real history part.', ['Avraham was ten.', 'Jews came to New Amsterdam in 1654.', 'Avraham ran home.', 'The company let them stay.'], ['Jews came to New Amsterdam in 1654.', 'The company let them stay.'], 'Real: <b>in the history box</b>.', { show: N(CK[0]) + HB2 }),
     P('When and where does it happen?', CK[0], ['New Amsterdam, 1654', 'Recife, in our time', 'Spain, 1492'], 0, 'The first sentence: <b>New Amsterdam, 1654</b>.'),
-    IS('Avraham\u2019s sister lost her shoes at sea.', N(CK[2]) + HB2, 0, 'Avraham and his sister are made up: <b>the author made it up</b>.'),
-    IS('The ship from Recife was small.', N(CK[1]) + HB2, 2, 'The novel says it; the box does not: <b>the history book does not say</b>.'),
+    IS('Avraham\u2019s sister lost her shoes at sea.', N(CK[2]) + HB2, 0, 'Avraham and his sister are made-up people: <b>made up</b>.'),
+    IS('The ship from Recife was small.', N(CK[1]) + HB2, 2, 'The ship was real, but the box does not say it was small: <b>real, but the book does not say it</b>.'),
     IS('The governor did not want the Jews to stay.', HB2, 1, 'The box says it: <b>real history</b>.'),
     W(RT, 'Was Avraham a real boy?', ['Tzvi Hirsch', 'No. He is not in the history book.'], ['Avrumi', 'Yes. He is in the novel.'], 0, 'Tzvi Hirsch checks the box: Avraham is not there. <b>He is made up.</b>', { c: ['Naftali', 'Yes. He came in 1654.'], show: HB2 }),
     P('Who is real?', '', ['Peter Stuyvesant', 'Avraham', 'Avraham\u2019s little sister'], 0, '<b>Peter Stuyvesant</b> is in the history book.', { show: HB2 }),
