@@ -591,7 +591,7 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "c442a78c5",
+   "commit": "c906cdde2",
    "date": "2026-12-22"
   },
   "g4-math/div5b": {
@@ -657,7 +657,7 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "c442a78c5",
+   "commit": "c906cdde2",
    "date": "2026-12-22"
   },
   "g3-math/times5": {
@@ -668,7 +668,7 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "c442a78c5",
+   "commit": "c906cdde2",
    "date": "2026-12-22"
   },
   "g3-math/pat1": {
@@ -679,7 +679,7 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "c442a78c5",
+   "commit": "c906cdde2",
    "date": "2026-12-22"
   },
   "g3-math/frac3d": {
@@ -745,7 +745,7 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "c442a78c5",
+   "commit": "c906cdde2",
    "date": "2026-12-22"
   },
   "add1": {
@@ -756,7 +756,7 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "c442a78c5",
+   "commit": "c906cdde2",
    "date": "2026-12-22"
   },
   "add2": {
@@ -767,7 +767,7 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "c442a78c5",
+   "commit": "c906cdde2",
    "date": "2026-12-22"
   },
   "sub2": {
@@ -778,7 +778,7 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "c442a78c5",
+   "commit": "c906cdde2",
    "date": "2026-12-22"
   },
   "time1": {
@@ -789,7 +789,7 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "c442a78c5",
+   "commit": "c906cdde2",
    "date": "2026-12-22"
   },
   "data1": {
@@ -800,7 +800,7 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "c442a78c5",
+   "commit": "c906cdde2",
    "date": "2026-12-22"
   },
   "cap1": {
@@ -811,7 +811,7 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "c442a78c5",
+   "commit": "c906cdde2",
    "date": "2026-12-22"
   },
   "g4-words/ws4": {
@@ -1226,8 +1226,8 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "dca802540",
-   "date": "2026-12-21"
+   "commit": "c906cdde2",
+   "date": "2026-12-22"
   },
   "grammar/g3-26": {
    "both": true,
@@ -2095,8 +2095,8 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "dca802540",
-   "date": "2026-12-21"
+   "commit": "c906cdde2",
+   "date": "2026-12-22"
   },
   "g1-words/ws4": {
    "both": true,
@@ -2161,7 +2161,7 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "c442a78c5",
+   "commit": "c906cdde2",
    "date": "2026-12-22"
   },
   "g6-math/eq7": {
@@ -2172,7 +2172,7 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "1fe66b5f3",
+   "commit": "c906cdde2",
    "date": "2026-12-22"
   },
   "g6-math/stat7": {
@@ -2227,7 +2227,7 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "c442a78c5",
+   "commit": "c906cdde2",
    "date": "2026-12-22"
   },
   "times0": {
@@ -2238,7 +2238,7 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "c442a78c5",
+   "commit": "c906cdde2",
    "date": "2026-12-22"
   },
   "g4-math/div5a": {
@@ -2304,7 +2304,7 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "c442a78c5",
+   "commit": "c906cdde2",
    "date": "2026-12-22"
   },
   "g3-math/est1": {
@@ -2392,7 +2392,7 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "c442a78c5",
+   "commit": "c906cdde2",
    "date": "2026-12-22"
   },
   "sub1": {
@@ -2403,7 +2403,7 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "c442a78c5",
+   "commit": "c906cdde2",
    "date": "2026-12-22"
   },
   "word1": {
@@ -2414,7 +2414,7 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "c442a78c5",
+   "commit": "c906cdde2",
    "date": "2026-12-22"
   },
   "word2": {
@@ -2425,7 +2425,7 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "c442a78c5",
+   "commit": "c906cdde2",
    "date": "2026-12-22"
   },
   "len1": {
@@ -2436,7 +2436,7 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "c442a78c5",
+   "commit": "c906cdde2",
    "date": "2026-12-22"
   },
   "num1": {
@@ -2447,7 +2447,7 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "c442a78c5",
+   "commit": "c906cdde2",
    "date": "2026-12-22"
   },
   "g4-words/ws1": {
@@ -3597,7 +3597,7 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "35ffb50bd",
+   "commit": "c906cdde2",
    "date": "2026-12-22"
   },
   "k-read/r9": {
@@ -3864,14 +3864,16 @@
    "date": "2026-12-21"
   },
   "g3-math/div3": {
-   "both": true,
+   "both": false,
    "sizes": [
-    "1366",
-    "390"
+    "1366"
    ],
-   "fails": [],
-   "nfails": 0,
-   "commit": "c442a78c5",
+   "fails": [
+    "no new question at check (390px)",
+    "did not reach Done (390px with misses)"
+   ],
+   "nfails": 2,
+   "commit": "c906cdde2",
    "date": "2026-12-22"
   },
   "g4-math/fact5": {
@@ -3937,7 +3939,7 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "c442a78c5",
+   "commit": "c906cdde2",
    "date": "2026-12-22"
   },
   "g3-math/div1": {
@@ -3948,7 +3950,7 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "c442a78c5",
+   "commit": "c906cdde2",
    "date": "2026-12-22"
   },
   "g3-math/est2": {
@@ -4036,7 +4038,7 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "c442a78c5",
+   "commit": "c906cdde2",
    "date": "2026-12-22"
   },
   "fact1": {
@@ -4047,7 +4049,7 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "c442a78c5",
+   "commit": "c906cdde2",
    "date": "2026-12-22"
   },
   "add3": {
@@ -4058,7 +4060,7 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "c442a78c5",
+   "commit": "c906cdde2",
    "date": "2026-12-22"
   },
   "money1": {
@@ -4069,7 +4071,7 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "c442a78c5",
+   "commit": "c906cdde2",
    "date": "2026-12-22"
   },
   "frac1": {
@@ -4080,7 +4082,7 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "c442a78c5",
+   "commit": "c906cdde2",
    "date": "2026-12-22"
   },
   "num2": {
@@ -4091,7 +4093,7 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "c442a78c5",
+   "commit": "c906cdde2",
    "date": "2026-12-22"
   },
   "g4-words/ws2": {
@@ -4945,8 +4947,8 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "dca802540",
-   "date": "2026-12-21"
+   "commit": "c906cdde2",
+   "date": "2026-12-22"
   },
   "reading/r3-5": {
    "both": true,
@@ -5209,8 +5211,8 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "dca802540",
-   "date": "2026-12-21"
+   "commit": "c906cdde2",
+   "date": "2026-12-22"
   },
   "g0-math/where": {
    "both": true,
@@ -5517,7 +5519,7 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "c442a78c5",
+   "commit": "c906cdde2",
    "date": "2026-12-22"
   },
   "g4-math/word5": {
@@ -5583,7 +5585,7 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "c442a78c5",
+   "commit": "c906cdde2",
    "date": "2026-12-22"
   },
   "g3-math/div2": {
@@ -5594,7 +5596,7 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "c442a78c5",
+   "commit": "c906cdde2",
    "date": "2026-12-22"
   },
   "g3-math/word3": {
@@ -5627,7 +5629,7 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "13b4884ca",
+   "commit": "c906cdde2",
    "date": "2026-12-22"
   },
   "g2-words/ws5": {
@@ -5682,7 +5684,7 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "c442a78c5",
+   "commit": "c906cdde2",
    "date": "2026-12-22"
   },
   "fact2": {
@@ -5693,7 +5695,7 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "c442a78c5",
+   "commit": "c906cdde2",
    "date": "2026-12-22"
   },
   "add4": {
@@ -5704,7 +5706,7 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "c442a78c5",
+   "commit": "c906cdde2",
    "date": "2026-12-22"
   },
   "money2": {
@@ -5715,7 +5717,7 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "c442a78c5",
+   "commit": "c906cdde2",
    "date": "2026-12-22"
   },
   "geo1": {
@@ -5726,7 +5728,7 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "c442a78c5",
+   "commit": "c906cdde2",
    "date": "2026-12-22"
   },
   "len2": {
@@ -5737,7 +5739,7 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "c442a78c5",
+   "commit": "c906cdde2",
    "date": "2026-12-22"
   },
   "g4-words/ws3": {
@@ -6482,7 +6484,7 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "c442a78c5",
+   "commit": "c906cdde2",
    "date": "2026-12-22"
   },
   "g4-math/shp5": {
@@ -7256,6 +7258,17 @@
    "fails": [],
    "nfails": 0,
    "commit": "35ffb50bd",
+   "date": "2026-12-22"
+  },
+  "reading/t0009": {
+   "both": true,
+   "sizes": [
+    "1366",
+    "390"
+   ],
+   "fails": [],
+   "nfails": 0,
+   "commit": "c906cdde2",
    "date": "2026-12-22"
   }
  },

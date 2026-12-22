@@ -13,7 +13,7 @@ Seats are from STATUS.md (sections F, H). Grammar, Writing, Science, History and
 | Math | K | 23 | 23 | 23 | 23 | 23 | 23 | 23 | L-K1 |
 | Math | 1 | 26 | 26 | 26 | 26 | 26 | 26 | 26 | L-K1 |
 | Math | 2 | 28 | 28 | 28 | 28 | 28 | 28 | 28 | L-23 |
-| Math | 3 | 29 | 29 | 27 | 28 | 28 | 29 | 29 | L-23 |
+| Math | 3 | 29 | 29 | 27 | 28 | 28 | 29 | 28 | L-23 |
 | Math | 4 | 29 | 29 | 26 | 29 | 29 | 29 | 28 | L-45 |
 | Math | 5 | 14 | 14 | 3 | 14 | 14 | 14 | 13 | L-45 |
 | Math | 6 | 17 | 17 | 15 | 17 | 17 | 17 | 17 | L-68 |
@@ -34,7 +34,7 @@ Seats are from STATUS.md (sections F, H). Grammar, Writing, Science, History and
 | Grammar, capitals and punctuation | 5 | 68 | 54 | 19 | 33 | 51 | 48 | 48 | no seat yet |
 | Grammar, capitals and punctuation | 6 | 40 | 40 | 30 | 36 | 40 | 40 | 40 | no seat yet |
 | Reading comprehension | 1 | 6 | 6 | 0 | 0 | 5 | 3 | 3 | A8/J3 (Review Rooms) |
-| Reading comprehension | 2 | 12 | 12 | 0 | 0 | 12 | 2 | 0 | A8/J3 (Review Rooms) |
+| Reading comprehension | 2 | 12 | 12 | 0 | 0 | 12 | 2 | 1 | A8/J3 (Review Rooms) |
 | Reading comprehension | 3 | 16 | 16 | 9 | 9 | 16 | 9 | 9 | A8/J3 (Review Rooms) |
 | Reading comprehension | 4 | 17 | 17 | 8 | 8 | 17 | 8 | 8 | A8/J3 (Review Rooms) |
 | Reading comprehension | 5 | 14 | 10 | 0 | 0 | 10 | 3 | 0 | A8/J3 (Review Rooms) |
@@ -59,7 +59,7 @@ Required: Math, Word Study and Spelling, Grammar, capitals and punctuation, Read
 | Math | K | 23 | 0 | 0 | 0 | 23 | 0 |
 | Math | 1 | 26 | 0 | 0 | 0 | 25 | 1 |
 | Math | 2 | 28 | 0 | 0 | 0 | 0 | 28 |
-| Math | 3 | 29 | 0 | 1 | 1 | 14 | 13 |
+| Math | 3 | 29 | 0 | 1 | 2 | 14 | 12 |
 | Math | 4 | 29 | 0 | 0 | 3 | 26 | 0 |
 | Math | 5 | 14 | 0 | 0 | 11 | 3 | 0 |
 | Math | 6 | 17 | 0 | 0 | 2 | 0 | 15 |
@@ -87,7 +87,7 @@ Required: Math, Word Study and Spelling, Grammar, capitals and punctuation, Read
 | Reading comprehension | 6 | 13 | 0 | 0 | 0 | 13 | 0 |
 | Reading comprehension | 7 | 12 | 0 | 0 | 4 | 8 | 0 |
 | Reading comprehension | 8 | 12 | 0 | 0 | 5 | 7 | 0 |
-| **All required** | | **776** | **19** | **4** | **149** | **416** | **188** |
+| **All required** | | **776** | **19** | **4** | **150** | **416** | **187** |
 
 **Not required for Monday:** Writing 4 (1), Writing 6 (1), Science (Niflaos HaBorei) 1-8 (1), History and geography 2-8 (1), Financial literacy 6-8 (1). Not in the Monday core (the Royal Road order, HoS 2026-12-20 decision 4: math, word study and spelling, grammar, reading comprehension). Listed, never dropped. HOS QUESTION: are Writing, Science, History and Financial literacy out of the Monday core?
 
@@ -101,8 +101,9 @@ Required: Math, Word Study and Spelling, Grammar, capitals and punctuation, Read
 | M2-VERIFY-L23-VER | Math | 2 | VERIFY (look) | 28 | L23-VER (session_015qpxB7YViKddtndJpY8BC1 (taken over 2026-12-22 05:25 UTC from L-23, quiet since 12-21 16:05; L23-G3 keeps the g3 FIX part): M2-VERIFY (all g2-math) and M3-VERIFY g3-math times/div/pat/sq/time3/unit3: rules check and robot play at both sizes on current files, fix what fails; branch claude/vigilant-archimedes-oc2ac1, merged into v2-all; lock claude/claim-m2-verify) | L-45 | 2026-12-27 | `g2-math/add1` `g2-math/add2` `g2-math/add3` `g2-math/add4` `g2-math/data1` `g2-math/frac1` `g2-math/geo1` `g2-math/len1` `g2-math/len2` `g2-math/money1` `g2-math/money2` `g2-math/num1` `g2-math/num2` `g2-math/pv1` `g2-math/pv2` `g2-math/pv3` `g2-math/pv4` `g2-math/sub1` `g2-math/sub2` `g2-math/time1` `g2-math/word1` `g2-math/word2` `g2-math/fact1` `g2-math/fact2` `g2-math/pv3` `g2-math/cap1` `g2-math/times0` `g2-math/share0` |
 | M3-CONNEC-L23-G3 | Math | 3 | CONNECT GAME | 1 | L23-G3 (session_01T5wrcmCmzQTWTknGobFeSf (taken over 2026-12-22 04:45 UTC from L-23, quiet since 12-21 16:05): g3-math FIX (S1 scene on est1 est2 frac3a-e word3 pv10k col3 mul3 rem3 geo3 dec3, per3 review), meas3a game half) | COORD | 2026-12-25 | `g3-math/geo3` |
 | M3-FIX-L23-G3 | Math | 3 | FIX | 1 | L23-G3 (session_01T5wrcmCmzQTWTknGobFeSf (taken over 2026-12-22 04:45 UTC from L-23, quiet since 12-21 16:05): g3-math FIX (S1 scene on est1 est2 frac3a-e word3 pv10k col3 mul3 rem3 geo3 dec3, per3 review), meas3a game half) | COORD | 2026-12-25 | `g3-math/col3` |
+| M3-FIX-L23-VER | Math | 3 | FIX | 1 | L23-VER (session_015qpxB7YViKddtndJpY8BC1 (taken over 2026-12-22 05:25 UTC from L-23, quiet since 12-21 16:05; L23-G3 keeps the g3 FIX part): M2-VERIFY (all g2-math) and M3-VERIFY g3-math times/div/pat/sq/time3/unit3: rules check and robot play at both sizes on current files, fix what fails; branch claude/vigilant-archimedes-oc2ac1, merged into v2-all; lock claude/claim-m2-verify) | L-45 | 2026-12-25 | `g3-math/div3` |
 | M3-VERIFY-L23-G3 | Math | 3 | VERIFY (checks) | 14 | L23-G3 (session_01T5wrcmCmzQTWTknGobFeSf (taken over 2026-12-22 04:45 UTC from L-23, quiet since 12-21 16:05): g3-math FIX (S1 scene on est1 est2 frac3a-e word3 pv10k col3 mul3 rem3 geo3 dec3, per3 review), meas3a game half) | COORD | 2026-12-26 | `g3-math/est1` `g3-math/est2` `g3-math/frac3a` `g3-math/frac3b` `g3-math/frac3c` `g3-math/frac3d` `g3-math/frac3e` `g3-math/word3` `g3-math/meas3a` `g3-math/pv10k` `g3-math/mul3` `g3-math/rem3` `g3-math/per3` `g3-math/dec3` |
-| M3-VERIFY-L23-VER | Math | 3 | VERIFY (look) | 13 | L23-VER (session_015qpxB7YViKddtndJpY8BC1 (taken over 2026-12-22 05:25 UTC from L-23, quiet since 12-21 16:05; L23-G3 keeps the g3 FIX part): M2-VERIFY (all g2-math) and M3-VERIFY g3-math times/div/pat/sq/time3/unit3: rules check and robot play at both sizes on current files, fix what fails; branch claude/vigilant-archimedes-oc2ac1, merged into v2-all; lock claude/claim-m2-verify) | L-45 | 2026-12-27 | `g3-math/div1` `g3-math/div2` `g3-math/pat1` `g3-math/times1` `g3-math/times2` `g3-math/times3` `g3-math/times4` `g3-math/times5` `g3-math/sq1` `g3-math/div3` `g3-math/div4` `g3-math/time3` `g3-math/unit3` |
+| M3-VERIFY-L23-VER | Math | 3 | VERIFY (look) | 12 | L23-VER (session_015qpxB7YViKddtndJpY8BC1 (taken over 2026-12-22 05:25 UTC from L-23, quiet since 12-21 16:05; L23-G3 keeps the g3 FIX part): M2-VERIFY (all g2-math) and M3-VERIFY g3-math times/div/pat/sq/time3/unit3: rules check and robot play at both sizes on current files, fix what fails; branch claude/vigilant-archimedes-oc2ac1, merged into v2-all; lock claude/claim-m2-verify) | L-45 | 2026-12-27 | `g3-math/div1` `g3-math/div2` `g3-math/pat1` `g3-math/times1` `g3-math/times2` `g3-math/times3` `g3-math/times4` `g3-math/times5` `g3-math/sq1` `g3-math/div4` `g3-math/time3` `g3-math/unit3` |
 | M4-FIX-G4-FIX | Math | 4 | FIX | 3 | G4-FIX (session_011zsETLPEPqzVHRfAgcdjBz (taken 2026-12-22 04:55 UTC: L-45-PV quiet since 12-21 17:52, two-hour rule): M4-FIX g4-math add5 sub5 mul5b mul5a mul5c div5a div5b shp5 adec5 grid5 and g5-math/div6b; branch claude/hopeful-heisenberg-lwvu4p, merged into v2-all after every step) | COORD | 2026-12-25 | `g5-math/div6b` `g4-math/shp5` `g4-math/adec5` |
 | M4-VERIFY | Math | 4 | VERIFY (checks) | 18 | L-45-PV session_01BjtXCU9FTcXa3q6z37jCsb (coordinates the L-45-* parts already claimed on STATUS F) | L-68 (fresh reviewer agent) | 2026-12-26 | `g4-math/pv5a` `g4-math/pv5b` `g4-math/pv5c` `g4-math/pv5d` `g4-math/fact12` `g4-math/expr5` `g4-math/cmp5` `g4-math/word5` `g4-math/fact5` `g4-math/ang5` `g4-math/efr5` `g4-math/mix5` `g4-math/afr5` `g4-math/dec5` `g4-math/unit5` `g4-math/area5` `g4-math/plot5` `g4-math/neg5` |
 | M4-VERIFY-G4-FIX | Math | 4 | VERIFY (checks) | 8 | G4-FIX (session_011zsETLPEPqzVHRfAgcdjBz (taken 2026-12-22 04:55 UTC: L-45-PV quiet since 12-21 17:52, two-hour rule): M4-FIX g4-math add5 sub5 mul5b mul5a mul5c div5a div5b shp5 adec5 grid5 and g5-math/div6b; branch claude/hopeful-heisenberg-lwvu4p, merged into v2-all after every step) | COORD | 2026-12-26 | `g4-math/add5` `g4-math/sub5` `g4-math/mul5b` `g4-math/mul5a` `g4-math/mul5c` `g4-math/div5a` `g4-math/div5b` `g4-math/grid5` |
@@ -171,12 +172,12 @@ Required: Math, Word Study and Spelling, Grammar, capitals and punctuation, Read
 
 | Next step | Rungs |
 |---|---|
-| a person looks at 1366 and phone size | 482 |
+| a person looks at 1366 and phone size | 481 |
 | fix the rules it fails | 152 |
 | run the rules check (audit.py) | 58 |
 | move onto the shared stage (a reading/ page), then the rules check | 52 |
 | write and build the lesson | 21 |
-| fix the play test | 15 |
+| fix the play test | 16 |
 | wire its game half (half.js) | 1 |
 
 ## Math, Kindergarten
@@ -200,7 +201,7 @@ Required: Math, Word Study and Spelling, Grammar, capitals and punctuation, Read
 | MATH.OPS.L01.02 | The same, one more, put together | `/g0-math/join.html` | yes | meets | yes, none below 3 | yes: The Builders’ Yard K6 | yes | yes (robot, 2026-12-21) | **VERIFY (checks)** | rules pass at 16250b59f is stale (join.html, join.js changed) | a person looks at 1366 and phone size | L-K1 |
 | MATH.OPS.L01.02 | Take away within 10 | `/g0-math/take.html` | yes | meets | yes, none below 3 | yes: The Builders’ Yard K7 | yes | yes (robot, 2026-12-21) | **VERIFY (checks)** | rules pass at 10a8c811c is stale (take.html, take.js changed) | a person looks at 1366 and phone size | L-K1 |
 | MATH.OPS.L01.03 | Two parts make the whole (break apart within 10) | `/g0-math/parts.html` | yes | meets | yes, none below 3 | yes: K Numbers: Shake and Spill to Ten | yes | yes (robot, 2026-12-21) | **VERIFY (checks)** | rules pass at 10a8c811c is stale (parts.html, parts.js changed) | a person looks at 1366 and phone size | L-K1 |
-| MATH.OPS.L01.04 | Ten friends: what makes 10 | `/g0-math/ten.html` | yes | meets | yes, none below 3 | yes: The Builders’ Yard | yes | yes (robot, 2026-12-21) | **VERIFY (checks)** | rules pass at 10a8c811c is stale (ten.html, ten.js changed) | a person looks at 1366 and phone size | L-K1 |
+| MATH.OPS.L01.04 | Ten friends: what makes 10 | `/g0-math/ten.html` | yes | meets | yes, none below 3 | yes: The Builders’ Yard | yes | yes (robot, 2026-12-22) | **VERIFY (checks)** | rules pass at 10a8c811c is stale (ten.html, ten.js changed) | a person looks at 1366 and phone size | L-K1 |
 | MATH.NUM.L01.05 | Count to 100 by tens | `/g0-math/tens.html` | yes | meets | yes, none below 3 | yes: The Builders’ Yard | yes | yes (robot, 2026-12-21) | **VERIFY (checks)** | rules pass at 06454b51e is stale (tens.html, tens.js changed) | a person looks at 1366 and phone size | L-K1 |
 | MATH.OPS.L01.01 | Add or take away? Stories within 10 | `/g0-math/which.html` | yes | meets | yes, none below 3 | yes: K Numbers: Story builder | yes | yes (robot, 2026-12-21) | **VERIFY (checks)** | rules pass at 10a8c811c is stale (which.html, which.js changed) | a person looks at 1366 and phone size | L-K1 |
 | MATH.MEAS.L01.01 | Longer and shorter: line up the ends, count cubes | `/g0-math/long.html` | yes | meets | yes, none below 3 | yes: Market Street | yes | yes (robot, 2026-12-21) | **VERIFY (checks)** | rules pass at 10a8c811c is stale (long.html, long.js changed) | a person looks at 1366 and phone size | L-K1 |
@@ -211,7 +212,7 @@ Required: Math, Word Study and Spelling, Grammar, capitals and punctuation, Read
 
 | Code | Skill | Lesson | Built | Rules | Review | Game half | Pictures | Played | MONDAY | Why | Next step | Seat |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| MATH.OPS.L02.01 | Add one-digit numbers with counters | `/g1-math/add1.html` | yes | meets | yes, none below 3 | yes: The Sky Bridges A6,A5 | yes | yes (robot, 2026-12-21) | **VERIFY (checks)** | rules pass at 851da40f6 is stale (add1.html, add1.js changed) | a person looks at 1366 and phone size | L-K1 |
+| MATH.OPS.L02.01 | Add one-digit numbers with counters | `/g1-math/add1.html` | yes | meets | yes, none below 3 | yes: The Sky Bridges A6,A5 | yes | yes (robot, 2026-12-22) | **VERIFY (checks)** | rules pass at 851da40f6 is stale (add1.html, add1.js changed) | a person looks at 1366 and phone size | L-K1 |
 | MATH.OPS.L02.02 | Add and take away within 10, mixed | `/g1-math/addsub.html` | yes | meets | yes, none below 3 | yes: The Sky Bridges | yes | yes (robot, 2026-12-21) | **VERIFY (checks)** | rules pass at 851da40f6 is stale (addsub.html, addsub.js changed) | a person looks at 1366 and phone size | L-K1 |
 | MATH.NUM.L02.01 | Count and color to 20 | `/g1-math/count20.html` | yes | meets | yes, none below 3 | yes: The Builders’ Yard K2 | yes | yes (robot, 2026-12-21) | **VERIFY (checks)** | rules pass at 851da40f6 is stale (count20.html, count20.js changed) | a person looks at 1366 and phone size | L-K1 |
 | MATH.NUM.L02.01 | Count by tens to 100 | `/g1-math/tens1.html` | yes | meets | yes, none below 3 | yes: The Builders’ Yard K5 | yes | yes (robot, 2026-12-21) | **VERIFY (checks)** | rules pass at 851da40f6 is stale (tens1.html, tens1.js changed) | a person looks at 1366 and phone size | L-K1 |
@@ -293,7 +294,7 @@ Required: Math, Word Study and Spelling, Grammar, capitals and punctuation, Read
 | MATH.OPS.L04.09 | Two-step stories | `/g3-math/word3.html` | yes | meets | yes, none below 3 | yes: The Builders’ Yard | yes | yes (robot, 2026-12-21) | **VERIFY (checks)** | rules pass at 851da40f6 is stale (word3.js changed); play at dca802540 is stale | a person looks at 1366 and phone size | L-23 |
 |  | Area: count the squares | `/g3-math/meas3a.html` | yes | meets | yes, none below 3 | yes: The Sky Bridges AA | yes | yes (robot, 2026-12-21) | **VERIFY (checks)** | rules pass at 851da40f6 is stale (meas3a.html, meas3a.js changed); play at dca802540 is stale | a person looks at 1366 and phone size | L-23 |
 | MATH.OPS.L04.11 | Square facts (3 x 3, 4 x 4 ...) | `/g3-math/sq1.html` | yes | meets | yes, none below 3 | yes: The Sky Bridges | yes | yes (robot, 2026-12-22) | **VERIFY (look)** | rules 1d40d7461, play c442a78c5: kept, files unchanged | a person looks at 1366 and phone size | L-23 |
-| MATH.OPS.L04.12 | Divide by 1, 2, 5, 10 with fact families (her Book 7) | `/g3-math/div3.html` | yes | meets | yes, none below 3 | yes: The Sky Bridges | yes | yes (robot, 2026-12-22) | **VERIFY (look)** | rules 1d40d7461, play c442a78c5: kept, files unchanged | a person looks at 1366 and phone size | L-23 |
+| MATH.OPS.L04.12 | Divide by 1, 2, 5, 10 with fact families (her Book 7) | `/g3-math/div3.html` | yes | meets | yes, none below 3 | yes: The Sky Bridges | yes | FAILS: no new question at check (390px) | **FIX** | play: no new question at check (390px) | fix the play test | L-23 |
 | MATH.OPS.L04.13 | Divide by 9 (her Book 7) | `/g3-math/div4.html` | yes | meets | yes, none below 3 | yes: The Sky Bridges | yes | yes (robot, 2026-12-22) | **VERIFY (look)** | rules 1d40d7461, play c442a78c5: kept, files unchanged | a person looks at 1366 and phone size | L-23 |
 | MATH.PV.L04.02 | Place value to 10,000 | `/g3-math/pv10k.html` | yes | meets | yes, none below 3 | yes: The Builders’ Yard | yes | yes (robot, 2026-12-21) | **VERIFY (checks)** | rules pass at 851da40f6 is stale (pv10k.js changed); play at dca802540 is stale | a person looks at 1366 and phone size | L-23 |
 | MATH.OPS.L04.14 | Add and subtract 3- and 4-digit numbers | `/g3-math/col3.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Builders’ Yard | yes | yes (robot, 2026-12-21) | **FIX** | FAILS MISTAKES S1 (mistakes-baseline.json) | fix the rules it fails | L-23 |
@@ -753,7 +754,7 @@ Required: Math, Word Study and Spelling, Grammar, capitals and punctuation, Read
 | GRAM.L03.15 | Plurals: y to -ies | `/grammar/g3-19.html` | yes | meets | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | **VERIFY (checks)** | rules pass at f5bb0d1cf is stale (g3-19.js changed); play at dca802540 is stale | a person looks at 1366 and phone size | no seat yet |
 | MECH.L03.05 | Punctuating the four kinds of sentences | `/grammar/g3-20.html` | yes | meets | yes, none below 3 | yes: The Case Files | yes | yes (robot, 2026-12-21) | **VERIFY (checks)** | rules pass at f5bb0d1cf is stale (g3-20.js changed); play at dca802540 is stale | a person looks at 1366 and phone size | no seat yet |
 | GRAM.L03.16 | Irregular plurals and collective nouns | `/grammar/g3-21.html` | yes | meets | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | **VERIFY (checks)** | rules pass at 06cea12bd is stale (g3-21.js changed); play at dca802540 is stale | a person looks at 1366 and phone size | no seat yet |
-| GRAM.L03.17 | Spelling plural nouns | `/grammar/g3-22.html` | yes | meets | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | **VERIFY (checks)** | rules pass at 723c7cac7 is stale (g3-22.js changed); play at dca802540 is stale | a person looks at 1366 and phone size | no seat yet |
+| GRAM.L03.17 | Spelling plural nouns | `/grammar/g3-22.html` | yes | meets | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-22) | **VERIFY (checks)** | rules pass at 723c7cac7 is stale (g3-22.js changed); play at dca802540 is stale | a person looks at 1366 and phone size | no seat yet |
 | GRAM.L03.18 | Special nouns | `/grammar/g3-23.html` | yes | meets | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | **VERIFY (checks)** | rules pass at 06cea12bd is stale (g3-23.js changed); play at dca802540 is stale | a person looks at 1366 and phone size | no seat yet |
 | MECH.L03.06 | Commas | `/grammar/g3-24.html` | yes | meets | yes, none below 3 | yes: The Case Files | yes | yes (robot, 2026-12-21) | **VERIFY (checks)** | rules pass at 723c7cac7 is stale (g3-24.js changed); play at dca802540 is stale | a person looks at 1366 and phone size | no seat yet |
 | GRAM.L03.19 | Combining sentences | `/grammar/g3-25.html` | yes | meets | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | **VERIFY (checks)** | rules pass at 723c7cac7 is stale (g3-25.js changed); play at dca802540 is stale | a person looks at 1366 and phone size | no seat yet |
@@ -989,7 +990,7 @@ Required: Math, Word Study and Spelling, Grammar, capitals and punctuation, Read
 | RDG.L02.04 | A new word from the words around it | `/reading/t0044.html` | yes | — | — | yes: The Word Tower | — | — | **VERIFY (checks)** | rules never run; never played | run the rules check (audit.py) | A8/J3 (Review Rooms) |
 | RDG.L02.05 | The lesson of a middos story (lashon hara, shiluach haken) | `/reading/r2-5.html` | yes | FAILS 1: NEVER BEND independent review, no score below 3: none yet | missing or below 3 | yes: The Word Tower | yes | — | **FIX** | FAILS 1: NEVER BEND independent review, no score below 3: none yet | fix the rules it fails | A8/J3 (Review Rooms) |
 |  | Who took the pink cupcake? Who, what, where, when | `/reading/t0001.html` | yes | — | — | yes: The Word Tower | — | — | **VERIFY (checks)** | rules never run; never played | move onto the shared stage (a reading/ page), then the rules check | A8/J3 (Review Rooms) |
-|  | Retell It: the whole story and its lesson | `/reading/t0009.html` | yes | — | — | yes: The Word Tower | — | — | **VERIFY (checks)** | rules never run; never played | move onto the shared stage (a reading/ page), then the rules check | A8/J3 (Review Rooms) |
+|  | Retell It: the whole story and its lesson | `/reading/t0009.html` | yes | — | — | yes: The Word Tower | — | yes (robot, 2026-12-22) | **VERIFY (checks)** | rules never run | move onto the shared stage (a reading/ page), then the rules check | A8/J3 (Review Rooms) |
 |  | When Trouble Comes: how each boy responds | `/reading/t0016.html` | yes | — | — | yes: The Word Tower | — | — | **VERIFY (checks)** | rules never run; never played | move onto the shared stage (a reading/ page), then the rules check | A8/J3 (Review Rooms) |
 |  | How They See It: one event, different eyes | `/reading/t0023.html` | yes | — | — | yes: The Word Tower | — | — | **VERIFY (checks)** | rules never run; never played | move onto the shared stage (a reading/ page), then the rules check | A8/J3 (Review Rooms) |
 |  | Text tools: Birds at the Feeder | `/reading/t0030.html` | yes | — | — | yes: The Word Tower | — | — | **VERIFY (checks)** | rules never run; never played | move onto the shared stage (a reading/ page), then the rules check | A8/J3 (Review Rooms) |
@@ -1000,7 +1001,7 @@ Required: Math, Word Study and Spelling, Grammar, capitals and punctuation, Read
 
 | Code | Skill | Lesson | Built | Rules | Review | Game half | Pictures | Played | MONDAY | Why | Next step | Seat |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| RDG.L03.01 | Find the detail: who, what, where, when, and show where it says so | `/reading/r3-1.html` | yes | meets | yes, none below 3 | yes: The Word Tower | yes | yes (robot, 2026-12-21) | **VERIFY (checks)** | rules pass at fe85c3c41 is stale (r3-1.html, r3-1.js changed); play at dca802540 is stale | a person looks at 1366 and phone size | A8/J3 (Review Rooms) |
+| RDG.L03.01 | Find the detail: who, what, where, when, and show where it says so | `/reading/r3-1.html` | yes | meets | yes, none below 3 | yes: The Word Tower | yes | yes (robot, 2026-12-22) | **VERIFY (checks)** | rules pass at fe85c3c41 is stale (r3-1.html, r3-1.js changed); play at dca802540 is stale | a person looks at 1366 and phone size | A8/J3 (Review Rooms) |
 | RDG.L03.02 | Think about it: why did it happen? | `/reading/r3-2.html` | yes | meets | yes, none below 3 | yes: The Word Tower | yes | yes (robot, 2026-12-21) | **VERIFY (checks)** | rules pass at fe85c3c41 is stale (r3-2.html, r3-2.js changed); play at dca802540 is stale | a person looks at 1366 and phone size | A8/J3 (Review Rooms) |
 | RDG.L03.03 | Infer: what the clues tell you | `/reading/r3-3.html` | yes | meets | yes, none below 3 | yes: The Word Tower | yes | yes (robot, 2026-12-21) | **VERIFY (checks)** | rules pass at fe85c3c41 is stale (r3-3.html, r3-3.js changed); play at dca802540 is stale | a person looks at 1366 and phone size | A8/J3 (Review Rooms) |
 | RDG.L03.04 | What do you think, and why? A reason from the story | `/reading/r3-4.html` | yes | meets | yes, none below 3 | yes: The Word Tower | yes | yes (robot, 2026-12-21) | **VERIFY (checks)** | rules pass at fe85c3c41 is stale (r3-4.html, r3-4.js changed); play at dca802540 is stale | a person looks at 1366 and phone size | A8/J3 (Review Rooms) |
