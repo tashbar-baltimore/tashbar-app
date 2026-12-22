@@ -52,3 +52,11 @@
 - Nice-to-haves from REV-G-BAKE rev1, also done: (a) a stake he sees coming: the shul's mark on the roll tower ("The shul: 3 of 8", `goal()` from `shelf()`, counts orders out = R.done), "One more order..." from Abba at 7, gold flag + burst + "The shul has its Shabbos rolls! Yasher koach!" at 8 (Abba lines only at 760 px and up; the tower is hidden on phones); (b) the waiting customers on a miss stand by the door (bk-wait at left 66-70%), never on Tzvi's apron. Checks: `BK_LV=B1,B3D` FAILS 0, looked at 1366 miss and order 7.
 - (c) Ticket Rush on a phone: gap and speed scale to the rail (`rsc`, `rgap`: 2-3 tickets in view, never overlapping, about the same seconds per ticket as a Chromebook); with the rail stopped the 4 tickets sit in two rows of two (`.bk-rail.two`), and starting it again lays out a fresh line (`rfill`). Checked at 390 (B1 words, B3E numbers) and 1366.
 - Not done from the nice-to-haves: hold the next question a beat after "right" (the waits are 1150/900/2100 ms already).
+
+## Step 4 (2026-12-22, ~17:00 UTC): the challah in the oven (REV-G-BAKE rev1: danger 3, "not much at stake")
+- With the last Shabbos orders (and from the first order in B4, the Erev Shabbos rush) a challah goes in the oven: a ring fills by the counter (42 s; 95 s in B4). At 3/4 it glows hot, "Smells done!", a bell. If the orders are not out yet, Abba slides it out "Just in time! Golden challah!" It never burns: suspense, never a loss. The end card adds "The challah came out golden, right on time!" or "Abba pulled the challah out just in time!".
+- Phones: the ring would cover the gold button, so it is hidden there (like the roll tower) and Tzvi Hirsch's bubble says it ("The challah is in the oven!", "The challah smells done! Quick!", "Abba got the challah out just in time!").
+- Each oven's timers check that it is still the same morning (leaving and starting another never fires an old oven).
+- Checks: `BK_LV=B1,B4 node docs/v2-all/program/run-test.js $PWD/v2/tests/bakery.js` FAILS 0 (6 OKS); looked at 1366 (B1 order 16, B4 order 17 and end card) and 390.
+- The rev1 nice-to-have "hold the next question a beat" is covered by the shared kit (the praise note lasts 1 s and leaves when words appear under it).
+- Waits on: a fresh rev2 (another seat), a person look, Chromebook FPS.

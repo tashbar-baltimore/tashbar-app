@@ -257,3 +257,18 @@ button{font-family:inherit}
 
 /* G-BAKE step 3: Ticket Rush with the rail stopped on a phone: two rows of two still tickets */
 @media (max-width:760px){.bk-rail.two{height:184px}.bk-rail.two .bk-tkt.low{top:104px}.bk-rail.two~.bk-rwork{top:284px}}
+/* the Shabbos challah in the oven (G-BAKE step 4): a ring fills during the last orders; hot at 3/4; out golden. Never burns. */
+.bk-oven{position:absolute;right:calc(3% + 214px);bottom:84px;width:104px;height:104px;z-index:2;pointer-events:none;opacity:0;transform:scale(.6);transition:opacity .35s,transform .35s}
+.bk-oven.on{opacity:1;transform:none}
+.bk-oven .r{position:absolute;inset:0;border-radius:50%;background:conic-gradient(#e8892b var(--p,0turn),rgba(60,30,10,.55) 0);animation:bk-oven linear forwards;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+@property --p{syntax:'<angle>';inherits:false;initial-value:0turn}
+@keyframes bk-oven{to{--p:1turn}}
+.bk-oven img{position:absolute;inset:9px;width:calc(100% - 18px);height:calc(100% - 18px);border-radius:50%;object-fit:cover;border:3px solid #fff4dc;filter:saturate(.75) brightness(.92);transition:filter .6s}
+.bk-oven b{position:absolute;left:50%;bottom:100%;transform:translateX(-50%);margin-bottom:5px;white-space:nowrap;font:800 13px/1.2 inherit;color:#fff;background:rgba(60,30,10,.82);padding:3px 9px;border-radius:10px}
+.bk-oven.hot .r{box-shadow:0 0 0 4px rgba(255,140,40,.55),0 0 24px 8px rgba(255,120,30,.55)}
+.bk-oven.hot{animation:bk-hot .7s ease-in-out infinite alternate}
+@keyframes bk-hot{from{filter:brightness(1)}to{filter:brightness(1.25)}}
+.bk-oven.out .r{animation:none;--p:1turn;background:#f4c542;box-shadow:0 0 22px 6px rgba(244,197,66,.7)}
+.bk-oven.out img{filter:saturate(1.2) brightness(1.08)}
+@media (max-width:760px){.bk-oven{display:none}}   /* phones: told in Tzvi Hirsch's bubble (the ring would cover the gold button) */
+@media (prefers-reduced-motion:reduce){.bk-oven.hot{animation:none}}

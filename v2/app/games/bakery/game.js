@@ -95,12 +95,12 @@
     $('#ui').innerHTML = '<div class="bk-play' + (away ? ' bk-away bk-away-' + lv : '') + '" id="play"><div class="bk-bg" style="background-image:url(' + (away ? away.bg : PIC.counter) + ')"></div>' +
       '<div class="bk-clock" id="clock" aria-hidden="true"><b class="f"></b><i class="h"></i><i class="m"></i></div><div class="bk-steam"><i></i><i></i><i></i></div>' +
       '<img class="bk-tzv" id="tzv" src="' + PIC.tzp[0] + '" alt="Tzvi Hirsch at the counter"><div class="bk-abba" id="abba" aria-hidden="true"><img alt="" src="' + PIC.abba[1] + '"><span class="bk-abub"></span></div>' +
-      '<div class="bk-tower" id="tower" aria-label="The Shabbos roll tower"></div><div class="bk-fx" id="fx" aria-hidden="true"></div>' +
+      '<div class="bk-tower" id="tower" aria-label="The Shabbos roll tower"></div><div class="bk-oven" id="oven" aria-hidden="true"><i class="r"></i><img alt="" src="/pics/braided-challah-sesame.webp"><b></b></div><div class="bk-fx" id="fx" aria-hidden="true"></div>' +
       '<div class="bk-top"><div id="hud"></div><div class="bk-tag" id="tag"></div></div>' +
       '<i class="bk-walk" id="walk" style="background-image:url(' + PIC.family + ')"></i><div class="bk-trick" id="trick"></div>' +
       '<div class="bk-counter" id="counter"></div>' +
       '<div class="bk-shelf" id="shelf" aria-label="Orders sent"></div></div>';
-    if (l.boss) { R.final = true; R.news = 'The shul\'s list! Every kind of order, before Shabbos!'; }   /* REV3: the Erev Shabbos rush is a rush from the first order */
+    if (l.boss) { R.final = true; R.news = 'The shul\'s list! Every kind of order, before Shabbos!'; oven(); }   /* REV3: the Erev Shabbos rush is a rush from the first order */
     hud(); place(); clock(); if (K) K.music.play(l.boss ? 'game-music-boss' : 'game-music-city'); if (l.boss) $('#play').classList.add('bk-rush');
     S.banner('<b>' + esc(l.name) + '.</b> ' + (l.boss ? 'The clock is late. Every order before Shabbos!' : away ? away.line : innerWidth < 600 ? '' : 'Make every order fair.'));
     setTimeout(next, 900);
@@ -126,6 +126,16 @@
   function hud() { var h = $('#hud'); if (h) { h.innerHTML = S.hud(); S.wire(); } if (K) K.music.level(S.streak); }
   function say(line, mood) { var b = $('#bub'), f = $('#tz'); if (!b) return; b.textContent = line; b.classList.remove('on'); void b.offsetWidth; b.classList.add('on');
     if (f) { f.className = 'bk-tz ' + (mood || ''); void f.offsetWidth; f.classList.add('go'); } }
+  /* the Shabbos challah in the oven (REV-G-BAKE rev1: danger 3, "not much at stake"): with the last orders the challah goes in; the ring
+     fills, at 3/4 it glows hot and smells done, and if the orders are not out yet Abba slides it out just in time. It never burns:
+     suspense, never a loss. Orders out first: the end card says it came out golden, right on time. */
+  function oven() { var o = $('#oven'); if (!o || R.ov) return; var ms = R.l.boss ? 95000 : 42000; var me = R.ov = { t: [] };
+    o.querySelector('.r').style.animationDuration = ms + 'ms'; o.querySelector('b').textContent = 'Challah in the oven'; o.classList.add('on'); if (innerWidth < 760) setTimeout(function () { if (R && R.ov === me) say('The challah is in the oven!', 'happy'); }, 1600);
+    R.ov.t.push(setTimeout(function () { if (!R || R.ov !== me) return; o.classList.add('hot'); o.querySelector('b').textContent = 'Smells done!'; snd('sfx-bell-1', 0.4); if (innerWidth < 760) say('The challah smells done! Quick!', 'happy'); }, ms * 0.75));
+    R.ov.t.push(setTimeout(function () { if (!R || R.ov !== me) return; me.saved = true; o.classList.remove('hot'); o.classList.add('out'); o.querySelector('b').textContent = 'Out, golden!';
+      snd('game-sfx-sparkle', 0.5); burst(o, 24, true); if (innerWidth >= 760) abba(1, 'Just in time! Golden challah!', 2200); else say('Abba got the challah out just in time!', 'happy'); }, ms)); }
+  function ovenDone() { if (!R || !R.ov) return ''; R.ov.t.forEach(clearTimeout); var o = $('#oven'); if (o && !R.ov.saved) { o.classList.remove('hot'); o.classList.add('out'); o.querySelector('b').textContent = 'Out, golden!'; }
+    return R.ov.saved ? 'Abba pulled the challah out just in time!' : 'The challah came out golden, right on time!'; }
   /* the shul's mark (REV-G-BAKE rev1: something at stake he sees coming): a flag on the roll tower, RUN orders out = the shul's Shabbos rolls */
   function goal() { var t = $('#tower'); if (!t || !R) return; var g = t.querySelector('.bk-tgoal'), n = Math.min(R.done, RUN);
     if (!g) { g = document.createElement('b'); g.className = 'bk-tgoal'; t.appendChild(g); }
@@ -140,7 +150,7 @@
     if (!again) {
       if (!R.queue.length) return end();
       if (!R.final && R.done >= RUN - FINAL) { R.final = true; $('#play').classList.add('bk-rush'); if (K) K.music.play('game-music-boss'); snd('sfx-bell-1', 0.6);
-        R.news = 'Shabbos orders! 3 to go!'; }   /* said by Tzvi Hirsch in his bubble: a banner here would cover the new order */
+        R.news = 'Shabbos orders! 3 to go!'; oven(); }   /* said by Tzvi Hirsch in his bubble: a banner here would cover the new order */
       var o = R.queue.shift(); cur = { lv: o.lv, i: o.i, d: B.by[o.lv].items[o.i], rev: !!o.rev, kid: R.done === RUN - 1 ? (R.queue.length ? 1 : 2) : 0, missed: false, seq: ++R.k }; S.item();
       if (cur.kid === 1) { R.news = 'The shul\'s kiddush! Two parts, both right!'; snd('sfx-bell-1', 0.7); }
       else if (cur.kid === 2) R.news = 'Part 2 of the kiddush!';
@@ -463,6 +473,7 @@
 
   /* ---------- the end: Shabbos comes in, stars, back to the lesson ---------- */
   function end() {
+    var ovl = ovenDone();
     var stars = R.firsts >= RUN + 1 ? 3 : R.firsts >= RUN - 1 ? 2 : 1;   /* 9 orders: the kiddush has 2 parts */
     if ((STARS[R.lv] || 0) < stars) { STARS[R.lv] = stars; try { localStorage.setItem('bk-stars', JSON.stringify(STARS)); } catch (e) {} }
     if (K) K.music.play(null);
@@ -473,7 +484,7 @@
       snd('game-jingle-summit', 0.6);
       var l = R.l, nx = B.levels[l.n + 1];
       $('#ui').innerHTML = '<div class="bk-end" style="background-image:url(' + PIC.street + ')"><div class="bk-end-in"><h1>' + (stars === 3 ? 'Every order was fair!' : 'All the orders went out!') + '</h1>' + S.finish(stars) +
-        '<p class="bk-sub">' + R.firsts + ' of ' + (RUN + 1) + ' orders right the first time.</p>' +
+        '<p class="bk-sub">' + R.firsts + ' of ' + (RUN + 1) + ' orders right the first time.' + (ovl ? ' ' + ovl : '') + '</p>' +
         '<p class="bk-sub bk-rec">' + (R.newBest ? '<b>New record!</b> ' : '') + 'Your best: ' + (BEST[R.lv] || 0) + ' right in a row.' + (!R.newBest && R.best0 ? ' Can you beat it?' : '') + '</p>' +
         (stars >= 2 ? '<p class="bk-sub">Ticket Rush is open for this morning!</p>' : '') +
         (FROM ? '<button class="bk-gold" id="back">Back to the lesson</button>' + (stars >= 2 ? '<button class="bk-plain" id="rushgo">Ticket Rush</button>' : '') :
