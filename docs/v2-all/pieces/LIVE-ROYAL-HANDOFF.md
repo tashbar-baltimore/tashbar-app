@@ -6,6 +6,11 @@
 
 ## HANDOFF (newest first)
 
+### 2026-12-22 01:30 UTC: DONE, seat released
+- Played #1533's look link (https://tashbar-learning-v2--pr-1533-fns8nxa1.web.app) as staff, parent and a new test boy at 1366x768 and 390x844: no page errors. Posted RULES KEPT on 47f41603d; v2-gate merged it at 01:20 UTC; publish-v2 succeeded; https://tashbar-learning-v2.web.app shows the Royal Road gate (both sizes, no errors, server answers).
+- This session's network now uses the personal environment `tashbar-app` (allows the 2.0 site, #1533's look link, the school server).
+- Left for others: the launch1 lesson set (`docs/v2-all/LAUNCH.md`; Yard S0.3), the 2.0 boy in Give Work / Today / Check Work (sent to LIVE-STAFF), the signed-in live run with test codes (LIVE-STAFF). #1524 and #1526 can be closed: their commits are on main.
+
 ### 2026-12-21 15:20 UTC
 - Fresh review (sonnet helper, did not build it): staff 4, parent 3, words 4, looks 4, behaviour 4, house rules 3; 0 wrong. Its false line ("His Morning Door shows his own work") fixed; "Open Boys' Levels"; a parent is told his teacher adds the class. Settled re-shots of the parent path and the new boy at both sizes: done (a tap skips the parent's walk).
 - Pull request https://github.com/tashbar-baltimore/tashbar-app/pull/1533 (only v2/ and art/); #1524 and #1526 told. Next: when its `test` check passes on the newest commit, post `RULES KEPT FOR 2.0 — ...` on #1533; after v2-gate puts it live, sign in on https://tashbar-learning-v2.web.app with a test staff code and tell LIVE-STAFF.
