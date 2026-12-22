@@ -42,4 +42,10 @@ Rules for every seat until Monday:
 
 **Owners tonight:** every required batch has an owner seat with a session and a reviewer seat (LEDGER.md, MONDAY, Batches). A second coordinator wrote the same owners in `program/batches.json` (CORE-28); the ledger now reads it, so there is one board.
 
+**Update 2026-12-22, about 03:30 UTC (MON-GR done; `gr-unit.js` is free again)**
+- The scene rule in the shared grammar maker: **grammar S1 went from 215 of 215 lessons to 48 of 218** (checked again by MON on the shared build). Kept GR-FIX's scene (the story picture with a note that fills with his right sentences) and GR-BUILD's gap act; MON-GR added acts first in practice and the first check set (at least 2 of every 3 where the pool allows), never the same question again after a miss, a wider task column at 1366, and longer wrong choices where the right one was the longest (g2-19, g2-23, g3-46, g3-68, g4-17, g5-49, g6-24, r1-5, r4-4). The baseline lost 167 S1 lines and gained none. The robot reached Done at both sizes on g2-1, g3-22, g3-30, g5-1, g6-7 and r3-1. Last commit bd32d958c.
+- **Still S1 (their pools have too few act questions; the batch owner writes new act questions):** grammar g2-10, g2-32, g2-33, g3-1, g3-2, g3-9, g3-14, g3-18, g3-19, g3-22, g3-25, g3-28, g3-29, g3-30, g3-31, g3-35, g3-38, g3-39, g3-41, g3-45, g3-48, g4-6, g4-26, g4-34, g4-39, g4-40, g6-2, g6-3, g6-6, g6-8, g6-32, g6-36, g6-37, g6-38, g6-39 (GR-FIX); g5-1, g5-5, g5-7, g5-8, g5-9, g5-11, g5-12, g5-14, g5-36, g5-39, g5-40, g5-45, g5-47 (GR-BUILD); reading r1-1 to r1-3, r3-1 to r3-9, r4-1 to r4-8, r6-1 to r6-6 (RD-FIX; almost all choice questions).
+- **New blocker:** RD-FIX's new reading pages from the Review Room lessons fail the MISTAKES test (M7c the right choice is the longest in 19, W1 grown-up words in 6). The kit test is red until RD-FIX fixes them.
+- Phone size: sort screens and long big-moment notes still need scrolling (GR-FIX, GR-BUILD, RD-FIX to check in their looks).
+
 **Remaining lesson IDs:** every unfinished ID is in LEDGER.md, section MONDAY, "Batches" (one row per batch, IDs in the last column).
