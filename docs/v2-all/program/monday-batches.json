@@ -46,22 +46,6 @@
   "due": "2026-12-27"
  },
  {
-  "id": "M1-VERIFY",
-  "sn": "Math",
-  "g": "1",
-  "m": "VERIFY (checks)",
-  "n": 4,
-  "ids": [
-   "g1-math/tens3",
-   "g1-math/tens4",
-   "g1-math/pv1",
-   "g1-math/add3n"
-  ],
-  "owner": "L-K1 session_01XZmJ1f9wT8uuWy1pRr3bZT",
-  "rev": "L-23 (fresh reviewer agent)",
-  "due": "2026-12-26"
- },
- {
   "id": "M2-VERIFY-L23-VER",
   "sn": "Math",
   "g": "2",

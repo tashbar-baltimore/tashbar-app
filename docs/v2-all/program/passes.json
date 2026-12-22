@@ -584,11 +584,9 @@
 "stale": []
 },
 "rules": {
-"at": "bc446a4c4",
+"at": "b86ebd89c",
 "ok": true,
-"stale": [
-"v2/app/g1-math/add3n.js"
-]
+"stale": []
 }
 },
 "g1-math/addsub": {
@@ -816,7 +814,7 @@
 "stale": []
 },
 "rules": {
-"at": "1d67361a8",
+"at": "b86ebd89c",
 "ok": true,
 "stale": []
 }
@@ -931,11 +929,9 @@
 "stale": []
 },
 "rules": {
-"at": "bc446a4c4",
+"at": "b86ebd89c",
 "ok": true,
-"stale": [
-"v2/app/g1-math/pv1.js"
-]
+"stale": []
 }
 },
 "g1-math/shp": {
@@ -1117,11 +1113,9 @@
 "stale": []
 },
 "rules": {
-"at": "bc446a4c4",
+"at": "b86ebd89c",
 "ok": true,
-"stale": [
-"v2/app/g1-math/tens3.js"
-]
+"stale": []
 }
 },
 "g1-math/tens4": {
@@ -1142,11 +1136,9 @@
 "stale": []
 },
 "rules": {
-"at": "bc446a4c4",
+"at": "b86ebd89c",
 "ok": true,
-"stale": [
-"v2/app/g1-math/tens4.js"
-]
+"stale": []
 }
 },
 "g1-words/ends": {
