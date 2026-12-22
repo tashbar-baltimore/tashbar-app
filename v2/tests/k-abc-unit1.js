@@ -107,7 +107,7 @@ function unitTest(UNIT, GAMES, o = {}) { const NOWRONG = o.noWrong || [], NAME =
     await ctx.close();
   }
   /* the menu: Unit 1 has a picture button for every game, in order */
-  { const { ctx, pg, errs } = await open(browser, dist, 1366, 768, '/k-abc/');
+  if (!o.noMenu) { const { ctx, pg, errs } = await open(browser, dist, 1366, 768, '/k-abc/');   /* Units 5-7 are played from their lessons (games/half.js), not the menu */
     try { await pg.waitForSelector('a.game', { timeout: 20000 });
       const tiles = await pg.evaluate(u => [...document.querySelectorAll('[data-unit="' + u + '"] a.game')].map(a => ({ href: a.getAttribute('href'), img: a.querySelector('img') && a.querySelector('img').getAttribute('src') })), String(UNIT));
       const ids = tiles.map(t => (t.href.match(/[?&]g=([a-z0-9-]+)/) || [])[1]);

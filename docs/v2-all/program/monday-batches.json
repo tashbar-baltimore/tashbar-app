@@ -458,7 +458,7 @@
    "k-read/r46"
   ],
   "owner": "WSK-GAME",
-  "rev": "WS2",
+  "rev": "WS4",
   "due": "2026-12-25"
  },
  {
@@ -1089,11 +1089,29 @@
   "due": "2026-12-25"
  },
  {
+  "id": "GR5-BUILD-G5-TAIL",
+  "sn": "Grammar, capitals and punctuation",
+  "g": "5",
+  "m": "BUILD",
+  "n": 6,
+  "ids": [
+   "GRAM.L05.25",
+   "GRAM.L05.26",
+   "MECH.L05.05",
+   "GRAM.L05.27",
+   "GRAM.L05.28",
+   "GRAM.L05.29"
+  ],
+  "owner": "G5-TAIL",
+  "rev": "COORD",
+  "due": "2026-12-25"
+ },
+ {
   "id": "GR5-BUILD-GR-B",
   "sn": "Grammar, capitals and punctuation",
   "g": "5",
   "m": "BUILD",
-  "n": 21,
+  "n": 15,
   "ids": [
    "GRAM.L05.16",
    "GRAM.L05.17",
@@ -1105,12 +1123,6 @@
    "GRAM.L05.22",
    "GRAM.L05.23",
    "GRAM.L05.24",
-   "GRAM.L05.25",
-   "GRAM.L05.26",
-   "MECH.L05.05",
-   "GRAM.L05.27",
-   "GRAM.L05.28",
-   "GRAM.L05.29",
    "GRAM.L05.41",
    "MECH.L05.10",
    "GRAM.L05.42",
