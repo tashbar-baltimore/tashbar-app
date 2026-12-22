@@ -84,6 +84,7 @@
       var why = src.why || ('It says: <b>' + strip(src.opts[src.right]) + '</b>');
       return { kind: 'proof', act: true, drawn: 1, say: src.say, n: strip(src.opts[src.right]), ansText: strip(src.opts[src.right]), why: why, short: strip(src.say) + ' / tap', pay: src.pay,
         draw: function (sc, head, finish, quiet) {
+          if (freshQ(src)) setPic(C.checkStory.pic, C.checkStory.alt);   /* RD3-FIX: a word tap on the new story shows its picture too */
           PV.show(sc, head + STAGE.say(src.say) + '<p class="rdtap">👆 Tap the answer in the story.</p><div class="rdpage">' + W.toks.map(function (t, i) { return '<button class="rds rdw" data-rw="' + i + '">' + t + '</button>'; }).join(' ') + '</div>');
           PV.$$('[data-rw]').forEach(function (b) { b.onclick = function () { var pg = b.closest('.rdpage'); if (pg.classList.contains('done')) return; pg.classList.add('done');
             var ok = W.key.indexOf(norm(W.toks[+b.dataset.rw])) >= 0; b.classList.add('pick');
@@ -131,8 +132,8 @@
     var CA = C.check.filter(isAct), CR = C.check.filter(function (x) { return !isAct(x); }), set = 0, sets = null;
     /* the check's taps: its own, then the lesson's story questions he did not meet in his Try (fresh to him, no hints) */
     /* RD3-FIX 2026-12-22 (teaching gate, Meir's r7-2 review: "a check on a new story"): a page may give C.checkStory = { title, text, pic, alt }.
-       Then each check set of 6 is 5 questions on that new story (C.check items whose show is its text) and 1 review question on the
-       lesson's own story (the other C.check items), and the Try's leftover questions are not used. Pages without it are unchanged. */
+       Then each check set of 6 is mostly questions on that new story (C.check items whose show is its text), 1 review question on the
+       lesson's own story (the other C.check items) at place 4, and any non-tap check items at places 2 and 5, and the Try's leftover questions are not used. Pages without it are unchanged. */
     var freshQ = function (x) { return !!C.checkStory && norm(x.show) === norm(C.checkStory.text); };
     if (C.checkStory) var mkSets = function () { var fr = shuf(CA.filter(freshQ)), od = shuf(CA.filter(function (x) { return !freshQ(x); })), r = shuf(CR), out = [[], []];
       [0, 1].forEach(function (s) { for (var q = 0; q < 6; q++) { var useR = (q === 2 || q === 5) && r.length; out[s].push(useR ? r.pop() : (q === 4 && od.length) ? od.pop() : (fr.pop() || od.pop() || r.pop() || C.check[q])); } out[s] = shuf(out[s]); }); return out; };

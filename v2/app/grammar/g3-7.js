@@ -12,7 +12,7 @@ var sh = function (s) { return '<p class="spsent"><b>' + s + '</b></p>'; };
 var WS = 'Which is the subject?', TS = 'Tap every word of the subject.';
 GRU({
   id: 'gr-g3-7', code: 'GRAM.L03.05', game: { game: 'switch-yard', skill: 'GRAM.L03.05' },
-  alt: { 'The baby goat drank warm milk.': ['The little goat drank warm milk.'], 'The baby goat was asleep.': ['The donkey was asleep.', 'The goat was asleep.', 'The mother goat was asleep.', 'The baby donkey was asleep.', 'The mother donkey was asleep.', 'The mother was asleep.'] },
+  alt: { 'The donkey brayed loudly.': ['Loudly the donkey brayed.'], 'The baby goat drank warm milk.': ['The little goat drank warm milk.'], 'The baby goat was asleep.': ['The donkey was asleep.', 'The goat was asleep.', 'The mother goat was asleep.', 'The baby donkey was asleep.', 'The mother donkey was asleep.', 'The mother was asleep.'] },
   skill: 'I can find the subject of a sentence.',
   builds: 'Level 3, Lesson 1: sentences and fragments',
   photos: [['/pics/g1-barn-p1.webp', 'Zeidy ties a string of lights to a tree while a donkey in a party hat looks on'], ['/pics/g1-barn-p5.webp', 'Eli holds on to Shmuli in the dark barn as Zeidy lifts a lantern'], ['/pics/g1-barn-p2.webp', 'Abba, Shmuli and Eli run happily down a dirt path toward the farm']],

@@ -12,7 +12,8 @@ var SB = ['Simple sentence', 'Two joined', 'Fragment'], MS = ['Subject part', 'P
 var WK = 'What is it?', TS = 'Tap every word of the subject part.';
 GRU({
   id: 'gr-g3-12', code: 'GRAM.L03.10', game: { game: 'switch-yard', skill: 'GRAM.L03.10' },
-  alt: { 'Dov and Shmuli watched the sun.': ['Shmuli and Dov watched the sun.'], 'Eli and Hop slept.': ['Eli and Abba slept.', 'Eli and Dov slept.', 'Hop and Eli slept.', 'Hop and Abba slept.', 'Hop and Dov slept.', 'Abba and Eli slept.', 'Abba and Hop slept.', 'Abba and Dov slept.', 'Dov and Eli slept.', 'Dov and Hop slept.', 'Dov and Abba slept.'] },
+  alt: { 'Dov and Eli ate cupcakes.': ['Eli and Dov ate cupcakes.'], 'Dov and Shmuli watched the sun.': ['Shmuli and Dov watched the sun.'], 'Eli and Hop slept.': ['Eli and Abba slept.', 'Eli and Dov slept.', 'Hop and Eli slept.', 'Hop and Abba slept.', 'Hop and Dov slept.', 'Abba and Eli slept.', 'Abba and Hop slept.', 'Abba and Dov slept.', 'Dov and Eli slept.', 'Dov and Hop slept.', 'Dov and Abba slept.'] },
+  notRight: { 'Eli smiled and woke up.': 'he woke up first, then he smiled', 'The boys went home and packed up.': 'they packed up first, then went home', 'We sat down and climbed the hill.': 'we climbed first, then sat down', 'Shmuli looked out and sat up.': 'he sat up first, then looked out' },   /* GR23-REPLAY 2026-12-22: two-right check */
   skill: 'I can tell a simple sentence.',
   builds: 'Level 3, Lesson 11: compound predicates',
   photos: [['/pics/g2-camp-c3p3.webp', 'Shmuli and Dov sit on a hill and watch the sun rise over red-roofed houses'], ['/pics/g2-camp-c1p1.webp', 'Dov with a backpack tells Shmuli about his campout plan at the front door'], ['/pics/g2-camp-c3p2.webp', 'Dov and Shmuli tiptoe out of the tent at sunrise toward a hillside village']],

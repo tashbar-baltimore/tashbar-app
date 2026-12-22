@@ -1,0 +1,24 @@
+{
+  "batch": "RD3-FIX",
+  "lessons": ["reading/r3-1", "reading/r3-2", "reading/r3-4"],
+  "builder": "session_01Cri5bRk48qe7xYukUP71Dd (RD3-FIX: new-story checks + opt-in checkStory in rd-unit.js)",
+  "reviewer": "fresh helper of session_01Cri5bRk48qe7xYukUP71Dd that did not write the change (code read + pictures; no play)",
+  "reviewed_commit": "93d29070f",
+  "wrong_answers": 0,
+  "scores": {
+    "reading/r3-1": { "feel": 5, "words": 5, "teach": 4, "thinks": 4, "verdict": "Pass" },
+    "reading/r3-2": { "feel": 4, "words": 5, "teach": 3, "thinks": 4, "verdict": "Fix first -> fixed" },
+    "reading/r3-4": { "feel": 4, "words": 4, "teach": 3, "thinks": 4, "verdict": "Fix first -> fixed" }
+  },
+  "fixed_after_review": [
+    "r3-4: 'Eli is kind' and 'Eli helps Dov' also accept the sentence 'Take my hat, he says.' (also: [5])",
+    "r3-4: 'A bad day for no hat. Why?' -> 'Why is it bad to have no hat?'; 'Eli is not worried about the rain. Why?' -> 'Eli can give away his hat. Why?'",
+    "r3-2: 'Why is there flour on the floor?' also accepts 'The bag is old, so it tears.'",
+    "r3-2: 'Why does Yanky run? to get the broom' (restated the action) -> 'There is a mess. What does Yanky do?'",
+    "r3-2: 'The bag is old. What happens because of that?' (gave its sentence away) -> 'What makes Moshe upset?'",
+    "r3-1: two decoys lengthened so the right choice is not the longest",
+    "rd-unit.js: a word-tap item on the new story now shows the new story's picture too; comment corrected"
+  ],
+  "checks_after_fix": "mistakes.js 0 found; robot g2-math-pv r3-1/r3-2/r3-4 at 1366 and 390: FAILS 0, OKS 6; every new-story item is a tap-the-sentence item (10 per lesson)",
+  "look": "Claude look at 390 and 1366 check screens by the builder seat; not a person look and not a fresh look record"
+}
