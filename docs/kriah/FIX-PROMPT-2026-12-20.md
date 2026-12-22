@@ -64,37 +64,35 @@ FEEDBACK.md rows (GATE adds them in his words with its next kriyah-system merge)
 - HOS-1222-5 "Who is reading today? shows the same name many times (bro, bro, bro)." | big
 - HOS-1222-6 "I don't know what happens next; levels feel random; I can't measure the goals or progress." | big
 - HOS-1222-7 "Movement is choppy." | big
-- HOS-1222-8 "Step 4 of 4 will not let a new teacher in without the microphone and recording consent." | big, RELEASE BLOCKER
+- HOS-1222-8 "Step 4 bundles the microphone with one consent to record and use the reading for other children." | big (microphone stays required; the consent is split, Meir 1:59 PM)
 
-## RELEASE BLOCKER, QA 2026-12-22 2 PM ET (Dot, on pre-live 84947e2, a made-up test teacher, no child data). Seats: GATE fixes, ONE-COURSE keeps the cloud record, SHIP reviews. No new seat. Do not publish.
+## STEP 4, MEIR 2026-12-22 1:59 PM ET (newest; replaces the 2 PM "RELEASE BLOCKER" note of c4ca5c927). Seats: GATE fixes, ONE-COURSE keeps the cloud record, SHIP reviews. No new seat. Do not publish.
 
-**What happens:**
-1. New here → Rebbe or teacher → make an account → add a made-up reader.
-2. Step 4 of 4 blocks the way in: "The microphone must be on", together with one consent that the reading may be recorded and used for other children.
-3. There is no skip. (Dot stopped there: no microphone, no recording, no consent given.)
+Meir: "I want microphone enabled as mandatory. We need the recordings for the plan."
 
-**Where in the code:** `app-door.js` blob 061c1656 lines 124-153:
-- the cloud path has no skip;
-- `micgo` requires `heard`;
-- `consent.saves = cloud`;
-- `micNeeded` gates the lessons again.
+**The microphone stays REQUIRED on the scored reading path. Do NOT remove the mic gate or make it optional there.** Keep the recording ability and the long-term plan for a Kriyah listening model. (The earlier HOLD was only about recording Hebrew lesson narration before the screens settle; it never meant dropping the microphone.)
 
-This breaks two things in force now: recordings are on HOLD, and a grown-up scores the boy's reading.
+**What Dot found** (pre-live 84947e2, a made-up test teacher, no child data; `app-door.js` blob 061c1656 lines 124-153). It is still a fix, but of the consent, not the microphone:
+- Step 4 bundles the microphone with one consent that the reading may be recorded *and used for other children*.
+- A teacher's click stands in for a parent's permission.
 
 **Fix (GATE):**
-1. A clear "Continue with a grown-up, no microphone" on Step 4. That path asks for no microphone, records nothing, and collects nothing; it is not merely a hidden button. Cloud-saved progress still works on it (ONE-COURSE: the one record).
-2. Consent split into separate, optional parts, never tied to getting in:
-   - (a) a parent's or guardian's consent to any future recording;
-   - (b) a separate consent to use recordings for training or research, offered only after proper review.
-   Neither is offered as a condition of access. No real child recordings now.
-3. `micNeeded` never gates a lesson for the grown-up path.
+1. **Microphone required** for the scored reading path, as now. A grown-up still judges if each reading is right until the listening model is proven.
+2. **Simple microphone setup and recovery:** one clear "Turn on the microphone" step; if it is blocked or missing, a plain screen that shows how to allow it and a "Try again" button. Never a dead end with no way forward.
+3. **Permission from the parent or guardian, before any recording, clear and separate:**
+   - (a) that the reading is recorded; what for (the grown-up checks it, the boy's progress); how long it is kept; who can see or share it;
+   - (b) a separate, optional "yes" to use his recordings to train or research the reading model. Never assumed from the microphone permission or from a teacher's click; a "no" to (b) still lets him read and be recorded under (a).
+4. ONE-COURSE: cloud-saved progress works, and the record keeps which consents were given and when.
+
+**Testing: never record a real child.** Use made-up readers and authorized grown-up test voices or synthetic audio only.
 
 **Proof (SHIP, independent review, kept private, evidence only):**
 1. A fresh sign-up with a made-up teacher and reader.
-2. Real scored cards with the grown-up, including one deliberate miss.
-3. Save, close and reopen with no microphone. Progress is there.
-4. The network log shows no getUserMedia, no audio and no upload.
-5. Screens at 1366 and 390.
+2. The consent screens (a) and (b), shown separately, with (b) left at "no".
+3. Microphone setup, then a blocked microphone and its recovery.
+4. Real scored cards with a grown-up judging, including one deliberate miss, using test audio only.
+5. Save, close and reopen; progress is there.
+6. Screens at 1366 and 390.
 
 Write the commit, the pre-live link and the review in the GATE and SHIP rows.
 
