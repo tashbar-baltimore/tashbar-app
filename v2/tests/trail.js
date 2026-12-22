@@ -59,7 +59,7 @@ module.exports = async function (browser) {
       await pg.click('.tr-mapcard #go'); }
       let done = 0, misses = 0, slip = null, taught = false;
       while (done < jumps) {
-        const st = await pg.waitForFunction(() => { const s = window.__trail.state(); return (s.armed && document.querySelector('.tr-board:not(:disabled)')) || document.querySelector('.tr-end, .gk-pay') ? 1 : 0; }, null, { timeout: 60000 });
+        const st = await pg.waitForFunction(() => { if (!window.__trail) return 0; const s = window.__trail.state(); return (s.armed && document.querySelector('.tr-board:not(:disabled)')) || document.querySelector('.tr-end, .gk-pay') ? 1 : 0; }, null, { timeout: 60000 });
         if (await pg.$('.tr-end, .gk-pay')) break;
         const c = await pg.evaluate(() => { const s = window.__trail.state(), B = window.__trail.B, right = B.judge(s.cur.lv, s.cur.i, '').right;
           return { keys: s.cur.keys, right, slips: s.cur.keys.map(k => k === right ? null : B.judge(s.cur.lv, s.cur.i, k).slip), again: false }; });
