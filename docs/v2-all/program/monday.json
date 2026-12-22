@@ -58,6 +58,7 @@
   "GR3-FIX": "session_015qpxB9RjEc4MiHpYMHajvV (taken over 2026-12-22 05:35 UTC from GR-FIX, no grammar commit since 02:53): grammar g3 FIX (18 S1: g3-1 2 9 14 18 19 22 25 28 29 30 31 35 38 39 41 45 48) and GR3 VERIFY (checks); lock claude/claim-gr3-fix",
   "WS3-VER": "session_01AAtYyoqZhSTVbPSg8HsHsb (taken over 2026-12-22 05:55 UTC from WS3, no commit since 01:36, two-hour rule): WS3-VERIFY, all 28 g3-words: rules count, pictures, robot play at 1366 and 390, fix what fails; lock claude/claim-ws3-verify",
   "GR5-FIX2": "session_01CJTs1epcLF4T32djrnbZUq (taken over 2026-12-22 05:45 UTC from GR-BUILD, no commit since 02:48, two-hour rule; G5-TAIL took only its build rows): grammar g5 FIX (g5-1 2 4 5 7 8 9 11 12 14 36 39 40 45 46 47 48), CONNECT GAME (g5-16 17 18), VERIFY checks (g5-3 15 49); not g5-37 (REV-GR3-FIX); lock claude/claim-gr5-fix2",
+  "GFX-KIT": "session_01A6aeydztWpWNa5jWaPmiTk (claimed 2026-12-22 06:01 UTC): section 2 of MONDAY START HERE, the shared camera / motion / scene / effects kit from Midbar 3D PR925; lock claude/claim-gfx-kit",
   "GR2-FIX": "session_01AAtYykvnPrEcxqcoYczSUf (taken over 2026-12-22 05:25 UTC from GR-FIX, no grammar commit since 02:53): grammar g2 FIX (done: M7c g2-9; S1 g2-10, g2-32, g2-33; g2-2 scene back) and GR2 VERIFY (checks); lock claude/claim-gr2-fix; handoff pieces/GR2-FIX-HANDOFF.md"
  },
  "owner": {
