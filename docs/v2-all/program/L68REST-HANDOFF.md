@@ -29,11 +29,21 @@ line plot. Engine (pv.js): PV.workOn at module level and takes an element; expr 
 M5-VERIFY ufr6 mfr6 dfr6: MISTAKES 0 found.
 
 ## Next step
-Done 12-22 06:05 UTC: robot on all 13 Grade 5 lessons (10 FIX + ufr6 mfr6 dfr6) at 1366 all right and 390 with misses: 0 fails;
-merged; all 13 at VERIFY (look). ufr6 fix: the robot's wrong path asked for 25 parts on the 6/8 pair (cap 24) -> stops one short.
-1. A fresh review of the 10 Grade 5 FIX lessons is running (writes docs/v2-gallery/reviews/l68-rest-g5.json): fix its must-fixes and
-   any wrong answer, re-run mistakes.js + robot on changed files, merge.
-2. A person look at 1366 and 390 (DONE needs it). Should-fix: in big moments the keypad falls below 768 px (he scrolls).
+Done 12-22 06:05 UTC: robot on all 13 Grade 5 lessons, 0 fails; all 13 at VERIFY (look). ufr6: the robot's wrong path asked for 25 parts
+(cap 24) -> stops one short.
+Fresh review 1 (docs/v2-gallery/reviews/l68-rest-g5.json): pv6a div6a vol6 pass; 7 failed. Fixed 12-22 (commits after 06:20 UTC):
+- pv.js had TWO PV.workOn (a merge put a copy inside PV.ask; after any pad question every element call threw): one copy now, at module
+  level, selector or element, with the 20 px rule (this hit ord6, eq6 blocker, expr6; any lesson calling workOn with an element).
+- expr6 slip: canon() compares expression trees (+, × may swap); unbalanced brackets fail. Was accepting wrong orders.
+- Phone: mdec6 tag fills the lower picture (gaps 24x50); conv6 slip fills the picture (X 34x23); cgrid6 grid in the card under 700 px.
+- conv6 count: tap the screws of one length, then write how many eighths long end to end. mul6: practice as hall story jobs.
+1. Robot on all 13 at 6abc8c0b3 (scratch playA/playB) -> merge audit + play.
+2. Fresh review 2 of the 7 (writes docs/v2-gallery/reviews/l68-rest-g5-2.json) -> fix must-fixes, commit both review files.
+3. Open should-fix: expr6 boxes act up to 8 taps / 6 buttons; div6a 1-digit quotients only, check gives a free retry; mdec6 L3 2 acts
+   in 6; vol6/mdec6 mixed review "Flip, then multiply."; ord6 story lines 9-12 words; big-moment keypad below 768 px.
+
+## GR6-M3C (grammar g6-4 5 9 10 13 20, claimed 06:15 UTC)
+mistakes.js 0 found on all 6 on current files (fixed by a shared change elsewhere); their baseline lines removed. Next: robot on the 6.
 
 ## Open (should-fix from the review, not blocking)
 fn9: dots already on the chart let him continue a row without the rule (A.table, A.term). solve9: rolls one tap at a time; panels
