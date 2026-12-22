@@ -107,7 +107,7 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "af00fcd2a",
+   "commit": "036cd70e7",
    "date": "2026-12-22"
   },
   "g8-math/tran9": {
@@ -5046,7 +5046,7 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "af00fcd2a",
+   "commit": "036cd70e7",
    "date": "2026-12-22"
   },
   "g8-math/pyth9": {

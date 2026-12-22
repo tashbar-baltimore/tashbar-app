@@ -18,7 +18,7 @@ Seats are from STATUS.md (sections F, H). Grammar, Writing, Science, History and
 | Math | 5 | 14 | 14 | 14 | 14 | 14 | 14 | 14 | L-45 |
 | Math | 6 | 17 | 17 | 17 | 17 | 17 | 17 | 17 | L-68 |
 | Math | 7 | 13 | 13 | 13 | 13 | 13 | 13 | 13 | L-68 |
-| Math | 8 | 17 | 17 | 15 | 15 | 17 | 17 | 17 | L-68 |
+| Math | 8 | 17 | 17 | 17 | 17 | 17 | 17 | 17 | L-68 |
 | Word Study and Spelling | K | 46 | 46 | 46 | 46 | 46 | 46 | 46 | WS1 |
 | Word Study and Spelling | 1 | 23 | 23 | 23 | 23 | 23 | 23 | 23 | WS1 |
 | Word Study and Spelling | 2 | 30 | 30 | 30 | 30 | 30 | 30 | 30 | WS2 |
@@ -46,7 +46,7 @@ Seats are from STATUS.md (sections F, H). Grammar, Writing, Science, History and
 | Science (Niflaos HaBorei) | 1-8 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | no seat yet |
 | History and geography | 2-8 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | no seat yet |
 | Financial literacy | 6-8 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | no seat yet |
-| **All** | | **781** | **778** | **773** | **773** | **776** | **776** | **776** | |
+| **All** | | **781** | **778** | **775** | **775** | **776** | **776** | **776** | |
 
 ## MONDAY: what is left in every required unit (finish 2026-12-28)
 
@@ -64,7 +64,7 @@ Required: Math, Word Study and Spelling, Grammar, capitals and punctuation, Read
 | Math | 5 | 14 | 0 | 0 | 0 | 0 | 1 | 13 |
 | Math | 6 | 17 | 0 | 0 | 0 | 1 | 16 | 0 |
 | Math | 7 | 13 | 0 | 0 | 0 | 0 | 3 | 10 |
-| Math | 8 | 17 | 0 | 0 | 2 | 0 | 15 | 0 |
+| Math | 8 | 17 | 0 | 0 | 0 | 2 | 15 | 0 |
 | Word Study and Spelling | K | 46 | 0 | 0 | 0 | 0 | 46 | 0 |
 | Word Study and Spelling | 1 | 23 | 0 | 0 | 0 | 1 | 22 | 0 |
 | Word Study and Spelling | 2 | 30 | 0 | 0 | 0 | 0 | 30 | 0 |
@@ -87,7 +87,7 @@ Required: Math, Word Study and Spelling, Grammar, capitals and punctuation, Read
 | Reading comprehension | 6 | 13 | 0 | 0 | 0 | 0 | 13 | 0 |
 | Reading comprehension | 7 | 12 | 0 | 0 | 0 | 0 | 12 | 0 |
 | Reading comprehension | 8 | 12 | 0 | 0 | 0 | 0 | 12 | 0 |
-| **All required** | | **776** | **0** | **0** | **3** | **40** | **684** | **49** |
+| **All required** | | **776** | **0** | **0** | **1** | **42** | **684** | **49** |
 
 **Not required for Monday:** Writing 4 (1), Writing 6 (1), Science (Niflaos HaBorei) 1-8 (1), History and geography 2-8 (1), Financial literacy 6-8 (1). Not in the Monday core (the Royal Road order, HoS 2026-12-20 decision 4: math, word study and spelling, grammar, reading comprehension). Listed, never dropped. HOS QUESTION: are Writing, Science, History and Financial literacy out of the Monday core?
 
@@ -115,7 +115,7 @@ Required: Math, Word Study and Spelling, Grammar, capitals and punctuation, Read
 | M6-VERIFY-M678-S1 | Math | 6 | VERIFY (look) | 2 | M678-S1 (session_01CJTs1epcLF4T32djrnbZUq (2026-12-22 13:40 UTC; S1-FIX session_01BjtXCSm242N5Ftc7dM72 quiet since about 05:00, two-hour rule): math S1-only FIX g6-math dec7 gcf7, g7-math dec8 circ8 geo8, g8-math root9 real9 (scene that grows and acts on it); lock claude/claim-m678-s1) | COORD | 2026-12-27 | `g6-math/dec7` `g6-math/gcf7` |
 | M7-VERIFY-L68-REST | Math | 7 | VERIFY (look) | 1 | L68-REST (session_01MRZDZMb6rhpdKjXMsqWthH (new seat 2026-12-22 04:50 UTC; L-68 quiet since 12-21 15:37, two-hour rule): M6-FIX exp7 fdp7 quad7 and M8-FIX fn9 solve9 sys9 tran9 (not the S1-only ones S1-FIX took); branch claude/compassionate-cannon-x23m69, merged into v2-all; 2026-12-22 04:56 UTC also takes L-68's VERIFY batches M6-VERIFY, M7-VERIFY, M8-VERIFY (28 lessons: rules check and robot play on current files, fix what fails); 2026-12-22 05:20 UTC also takes L-45-G5MULDIV's M5-FIX (g5 pv6a mul6 div6a ord6 expr6 eq6 mdec6 vol6 cgrid6 conv6) and M5-VERIFY (ufr6 mfr6 dfr6): quiet since 12-21 17:34) | L-45-MEAS | 2026-12-27 | `g7-math/scale8` |
 | M7-VERIFY-M678-S1 | Math | 7 | VERIFY (look) | 2 | M678-S1 (session_01CJTs1epcLF4T32djrnbZUq (2026-12-22 13:40 UTC; S1-FIX session_01BjtXCSm242N5Ftc7dM72 quiet since about 05:00, two-hour rule): math S1-only FIX g6-math dec7 gcf7, g7-math dec8 circ8 geo8, g8-math root9 real9 (scene that grows and acts on it); lock claude/claim-m678-s1) | COORD | 2026-12-27 | `g7-math/circ8` `g7-math/geo8` |
-| M8-FIX-S1-FIX | Math | 8 | FIX | 2 | S1-FIX (session_01BjtXCSm242N5Ftc7dM72 (new seat by MON 2026-12-22 03:42; taken 04:10; WS5-FIX g5-words ws1-ws14 with library scenes instead of waiting on order WS5-1; then math S1-only FIX batches of quiet seats, two-hour rule)) | WS6 | 2026-12-25 | `g8-math/exp9` `g8-math/nonlin9` |
+| M8-VERIFY-S1-FIX | Math | 8 | VERIFY (checks) | 2 | S1-FIX (session_01BjtXCSm242N5Ftc7dM72 (new seat by MON 2026-12-22 03:42; taken 04:10; WS5-FIX g5-words ws1-ws14 with library scenes instead of waiting on order WS5-1; then math S1-only FIX batches of quiet seats, two-hour rule)) | WS6 | 2026-12-26 | `g8-math/exp9` `g8-math/nonlin9` |
 | M8-VERIFY-L68-REST | Math | 8 | VERIFY (look) | 11 | L68-REST (session_01MRZDZMb6rhpdKjXMsqWthH (new seat 2026-12-22 04:50 UTC; L-68 quiet since 12-21 15:37, two-hour rule): M6-FIX exp7 fdp7 quad7 and M8-FIX fn9 solve9 sys9 tran9 (not the S1-only ones S1-FIX took); branch claude/compassionate-cannon-x23m69, merged into v2-all; 2026-12-22 04:56 UTC also takes L-68's VERIFY batches M6-VERIFY, M7-VERIFY, M8-VERIFY (28 lessons: rules check and robot play on current files, fix what fails); 2026-12-22 05:20 UTC also takes L-45-G5MULDIV's M5-FIX (g5 pv6a mul6 div6a ord6 expr6 eq6 mdec6 vol6 cgrid6 conv6) and M5-VERIFY (ufr6 mfr6 dfr6): quiet since 12-21 17:34) | L-45-MEAS | 2026-12-27 | `g8-math/fn9` `g8-math/solve9` `g8-math/sys9` `g8-math/est9` `g8-math/rep9` `g8-math/pyth9` `g8-math/tran9` `g8-math/ang9` `g8-math/vol9` `g8-math/data9` `g8-math/table9` |
 | M8-VERIFY-M678-S1 | Math | 8 | VERIFY (look) | 2 | M678-S1 (session_01CJTs1epcLF4T32djrnbZUq (2026-12-22 13:40 UTC; S1-FIX session_01BjtXCSm242N5Ftc7dM72 quiet since about 05:00, two-hour rule): math S1-only FIX g6-math dec7 gcf7, g7-math dec8 circ8 geo8, g8-math root9 real9 (scene that grows and acts on it); lock claude/claim-m678-s1) | COORD | 2026-12-27 | `g8-math/root9` `g8-math/real9` |
 | M8-VERIFY-S1-FIX | Math | 8 | VERIFY (look) | 2 | S1-FIX (session_01BjtXCSm242N5Ftc7dM72 (new seat by MON 2026-12-22 03:42; taken 04:10; WS5-FIX g5-words ws1-ws14 with library scenes instead of waiting on order WS5-1; then math S1-only FIX batches of quiet seats, two-hour rule)) | WS6 | 2026-12-27 | `g8-math/slope9` `g8-math/line9` |
@@ -172,10 +172,10 @@ Required: Math, Word Study and Spelling, Grammar, capitals and punctuation, Read
 
 | Next step | Rungs |
 |---|---|
-| a person looks at 1366 and phone size | 773 |
-| fix the rules it fails | 3 |
+| a person looks at 1366 and phone size | 775 |
 | write and build the lesson | 3 |
 | run the rules check (audit.py) | 2 |
+| fix the rules it fails | 1 |
 
 ## Math, Kindergarten
 
@@ -405,8 +405,8 @@ Required: Math, Word Study and Spelling, Grammar, capitals and punctuation, Read
 | MATH.ALG.L09.03 | Solve multi-step linear equations | `/g8-math/solve9.html` | yes | meets | yes, none below 3 | yes: The Sky Bridges | yes | yes (robot, 2026-12-22) | **VERIFY (look)** | rules 6ced548bd, play aead7d703: kept, files unchanged | a person looks at 1366 and phone size | L-68 |
 | MATH.FUNC.L09.02 | Slope-intercept form; write linear equations | `/g8-math/line9.html` | yes | meets | yes, none below 3 | yes: The Sky Bridges | yes | yes (robot, 2026-12-22) | **VERIFY (look)** | rules 6ced548bd, play aead7d703: kept, files unchanged | a person looks at 1366 and phone size | L-68 |
 | MATH.ALG.L09.04 | Systems of equations | `/g8-math/sys9.html` | yes | meets | yes, none below 3 | yes: The Sky Bridges | yes | yes (robot, 2026-12-22) | **VERIFY (look)** | rules 6ced548bd, play aead7d703: kept, files unchanged | a person looks at 1366 and phone size | L-68 |
-| MATH.ALG.L09.02 | Exponents, negative exponents, scientific notation | `/g8-math/exp9.html` | yes | FAILS 1: NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/rev-m8-3.json: lowest score 2 | missing or below 3 | yes: The Sky Bridges | yes | yes (robot, 2026-12-22) | **FIX** | FAILS 1: NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/rev-m8-3.json: lowest score 2 | fix the rules it fails | L-68 |
-|  | Linear and nonlinear functions | `/g8-math/nonlin9.html` | yes | FAILS 1: NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/rev-m8-3.json: lowest score 2 | missing or below 3 | yes: The Sky Bridges NL | yes | yes (robot, 2026-12-22) | **FIX** | FAILS 1: NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/rev-m8-3.json: lowest score 2 | fix the rules it fails | L-68 |
+| MATH.ALG.L09.02 | Exponents, negative exponents, scientific notation | `/g8-math/exp9.html` | yes | meets | yes, none below 3 | yes: The Sky Bridges | yes | yes (robot, 2026-12-22) | **VERIFY (checks)** | rules pass at d8ec580d9 is stale (exp9.js changed) | a person looks at 1366 and phone size | L-68 |
+|  | Linear and nonlinear functions | `/g8-math/nonlin9.html` | yes | meets | yes, none below 3 | yes: The Sky Bridges NL | yes | yes (robot, 2026-12-22) | **VERIFY (checks)** | rules pass at d8ec580d9 is stale (nonlin9.js changed) | a person looks at 1366 and phone size | L-68 |
 | MATH.NUM.L09.02 | Square roots and the real numbers | `/g8-math/root9.html` | yes | meets | yes, none below 3 | yes: The Sky Bridges | yes | yes (robot, 2026-12-22) | **VERIFY (look)** | rules 76260746a, play aead7d703: kept, files unchanged | a person looks at 1366 and phone size | L-68 |
 | MATH.NUM.L09.01 | Rational or irrational: real or not? | `/g8-math/real9.html` | yes | meets | yes, none below 3 | yes: The Sky Bridges | yes | yes (robot, 2026-12-22) | **VERIFY (look)** | rules 506ad6308, play aead7d703: kept, files unchanged | a person looks at 1366 and phone size | L-68 |
 | MATH.NUM.L09.03 | Estimate a square root between two whole numbers | `/g8-math/est9.html` | yes | meets | yes, none below 3 | yes: The Sky Bridges ES | yes | yes (robot, 2026-12-22) | **VERIFY (look)** | rules 9d4334daf, play 1ec89ad83: kept, files unchanged | a person looks at 1366 and phone size | L-68 |

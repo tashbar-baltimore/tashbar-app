@@ -6356,9 +6356,7 @@
  },
  "g8-math/exp9": {
   "exceptions": [],
-  "fails": [
-   "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/rev-m8-3.json: lowest score 2"
-  ],
+  "fails": [],
   "meets": [
    "a hook",
    "review of an earlier lesson",
@@ -6368,10 +6366,11 @@
    "check, no hints, new set on a fail",
    "something that grows",
    "pictures only from the art library",
-   "a picture on every screen"
+   "a picture on every screen",
+   "independent review, no score below 3"
   ],
-  "ok": false,
-  "src": "d9f4a8b8c9"
+  "ok": true,
+  "src": "da122daac7"
  },
  "g8-math/fn9": {
   "exceptions": [],
@@ -6419,9 +6418,7 @@
  },
  "g8-math/nonlin9": {
   "exceptions": [],
-  "fails": [
-   "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/rev-m8-3.json: lowest score 2"
-  ],
+  "fails": [],
   "meets": [
    "a hook",
    "review of an earlier lesson",
@@ -6431,10 +6428,11 @@
    "check, no hints, new set on a fail",
    "something that grows",
    "pictures only from the art library",
-   "a picture on every screen"
+   "a picture on every screen",
+   "independent review, no score below 3"
   ],
-  "ok": false,
-  "src": "6726e23774"
+  "ok": true,
+  "src": "0ac0425526"
  },
  "g8-math/pyth9": {
   "exceptions": [],
