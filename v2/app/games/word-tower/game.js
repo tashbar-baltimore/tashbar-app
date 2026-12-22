@@ -12,6 +12,11 @@
    How to do it. Code draws only light, rain and spray.
    SOUND: /sounds/game-music-play.mp3, /sounds/game-music-boss.mp3, /sounds/sfx-rain.mp3, /sounds/sfx-thunder-1.mp3,
    /sounds/game-sfx-crystal.mp3, /sounds/sfx-splash-1.mp3, /sounds/sfx-splash-2.mp3, /sounds/sfx-bell-2.mp3, /sounds/sfx-bell-3.mp3, /sounds/sfx-streak-4.mp3, /sounds/sfx-whoosh-2.mp3, /sounds/game-sfx-horn.mp3, /sounds/game-jingle-summit.mp3, /sounds/sfx-streak-3.mp3, /sounds/game-sfx-fog.mp3.
+   THE RUN (G-TOWER, MONDAY section 2, 2026-12-22): the boat really sails in the painting's sea, from far out to Reb Shimon at the dock.
+   Each message puts rocks on her way; his right answer lights the gap and she surges through it (spray on the rocks as she passes); a
+   miss: a harmless wave shoves her back. The last 3 are the rocks: bigger, closer, a near miss each time. A gull rides along for a laugh
+   (it gets splashed, never him). Cut-outs from art/: /pics/game-rock-2-flat.webp, /pics/game-harbour-gull-up.webp,
+   /pics/game-harbour-gull-down.webp, /pics/game-plank-2-flat.webp (the dock), the workboat and Reb Shimon above; sound /sounds/sfx-bump-1.mp3. Code draws only light and spray.
    SOMETHING NEW (GREAT-GAMES 7): the floors take turns: a storm night, a fog night (each right answer cuts the fog), a two-boat night
    (Captain Turner's boat comes in on the second half, and his messages come with his picture).
    Money: the stage shows the server's rates as PREVIEW only. Right or wrong: only TOWERBANK.judge says.
@@ -20,6 +25,7 @@
   var B = window.TOWERBANK, S = window.STAGE, K = window.GKIT, $ = function (q) { return document.querySelector(q); };
   var PIC = { cover: '/pics/core-c45-b5-cover.webp', waves: '/pics/core-c45-b5-ch2.webp', climb: '/pics/core-c45-b5-ch5.webp', watch: '/pics/core-c45-b5-ch6.webp', dock: '/pics/core-c45-b5-ch12.webp', capt: '/pics/core-c45-b5-ch9.webp',
     boat: '/pics/game-wt-workboat-1.webp', docked: '/pics/game-wt-workboat-2.webp', shimon: '/pics/game-wt-reb-shimon-1.webp', shimonYes: '/pics/game-wt-reb-shimon-2.webp',
+    rock: '/pics/game-rock-2-flat.webp', plank: '/pics/game-plank-2-flat.webp', gullUp: '/pics/game-harbour-gull-up.webp', gullDown: '/pics/game-harbour-gull-down.webp',
     crew: { wait: '/pics/game-wt-crew-1.webp', happy: '/pics/game-wt-crew-2.webp', sad: '/pics/game-wt-crew-3.webp' } };
   var ALT = { wait: 'Tzvi Hirsch and Moishy point out to sea', happy: 'Tzvi Hirsch and Moishy cheer', sad: 'Tzvi Hirsch and Moishy duck from a wave' };
   var TWIST = { storm: 'Guide the boat home.', fog: 'Fog on the bay! Cut through it.', two: 'Two boats are out tonight!' };
@@ -70,6 +76,9 @@
      GAME6-1 review (REV4): the painting fills the screen (mirrored, so its painted beam points at the messages), the message card sits
      over the sea, the beam swings onto what he taps, the workboat (in the spyglass, painted: ch2) comes closer with each right answer,
      and a boy of the crew (ch6) at the lamp reacts. A miss never shows the answer: the wave hits, his choice goes dim, and he finds it. */
+  /* warm humor from the crew (MONDAY, Meir 2026-12-22: "funny and exciting ... never laughing at a wrong answer"): only after a right answer */
+  var JOKE = { calm: ['The gull is racing us!', 'The gull wants to read too!', 'Hold on to your hat, Moishy!', 'Reb Shimon is smiling. I can tell!', 'Even the gull is cheering!', 'Splash! Our hats are soaked. We are fine!'],
+    rocks: ['That rock was close! We made it.', 'The gull got wet. We stayed dry!', 'Right between the rocks!', 'Phew! Past the rocks!'] };
   var BOY = { right: ['Right!', 'Closer!', 'The boat is closer!', 'I see the boat!', 'Keep reading!'], wrong: ['Read it again!', 'Look again!', 'Hold on!'], again: 'There it is!' };
   var HOW = {
     pick: ['Read the message again, slowly.', 'Find the words that answer the question.', 'Tap the lantern that says the same.'],
@@ -82,13 +91,17 @@
     R = { mode: ['storm', 'fog', 'two'][l.n % 3], lv: lv, l: l, queue: shuf(l.items.map(function (d, i) { return i; })).slice(0, RUN), done: 0, firsts: 0, boat: 0, final: false, k: 0, ang: 25 };
     $('#ui').innerHTML = '<div class="wt-play wt-m-' + R.mode + '" id="play"><div class="wt-blur" style="background-image:url(' + PIC.cover + ')"></div>' +
       '<div class="wt-scene" id="scene"><div class="wt-paint" id="paint" style="background-image:url(' + PIC.cover + ')" role="img" aria-label="The lighthouse in the storm"><i class="wt-swell"></i><i class="wt-swell b"></i></div>' +
+      '<div class="wt-sea" id="sea"><i class="wt-gap" id="gap"></i>' + [0, 1, 2].map(function (j) { return '<img class="wt-rock" id="rock' + j + '" src="' + PIC.rock + '" alt="">'; }).join('') +
+      '<img class="wt-docked" id="docked" src="' + PIC.docked + '" alt="The Shoshana tied up at the dock">' +
+      '<img class="wt-dock" id="dock" src="' + PIC.plank + '" alt="">' +
+      '<img class="wt-shimon" id="shimon" src="' + PIC.shimon + '" alt="Reb Shimon waits at the dock with his lantern">' +
+      '<div class="wt-ship" id="ship" role="img" aria-label="The Shoshana in the waves"><div class="wt-hull"><i class="wt-wake"></i><img id="shipimg" src="' + PIC.boat + '" alt=""><span class="wt-shipname" id="shipname"></span></div></div>' +
+      '<div class="wt-gull" id="gull"><img src="' + PIC.gullUp + '" alt=""><img src="' + PIC.gullDown + '" alt=""></div>' +
+      [0, 1, 2, 3, 4, 5].map(function () { return '<i class="wt-splash"></i>'; }).join('') + '</div>' +
       '<div class="wt-rain"></div><div class="wt-fog"><i></i><i></i></div><div class="wt-beam" id="beam"></div><div class="wt-lamp" id="lamp"></div><div class="wt-flash" id="flash"></div></div>' +
-      '<div class="wt-glass" id="glass" role="img" aria-label="The boat in the spyglass"><div class="wt-gl-pic" id="glpic" style="background-image:url(' + PIC.waves + ')"></div><i class="wt-spray"></i><span id="glname">The Shoshana</span></div>' +
-      '<div class="wt-gallery" id="gal"></div>' +
+            '<div class="wt-gallery" id="gal"></div>' +
       '<div class="wt-top"><div id="hud"></div><div class="wt-tag" id="tag"></div></div>' +
-      '<div class="wt-right"><div class="wt-card" id="card"></div>' +
-      '<div class="wt-chart" aria-label="Where the boat is"><b>Far out</b><span class="wt-track"><em>the rocks</em><i class="wt-mark cut" id="mark" style="background-image:url(' + PIC.boat + ')"></i></span><b>The dock</b>' +
-      '<img class="wt-shimon" id="shimon" src="' + PIC.shimon + '" alt="Reb Shimon waits at the dock with his lantern"></div></div>' +
+      '<div class="wt-right"><div class="wt-card" id="card"></div></div>' +
       '<div class="wt-aim" id="aim"></div><div class="wt-spot" id="spot"></div></div>';
     place(); hud(); if (K) K.music.play('game-music-play'); ambience(true);
     S.banner('<b>' + esc(l.name) + '.</b> ' + (innerWidth < 600 ? '' : TWIST[R.mode]));
@@ -96,20 +109,78 @@
     setTimeout(next, 1700);   /* the first message comes when the banner has gone, so nothing covers it */
   }
   /* the lamp: where it is in the painting (the painting is mirrored: x 0.483 of its width, y 0.157 of its height), wherever it is cropped */
+  /* the phone: a tall message card leaves little sea; slide the painting up (at most 14% of it, the lamp may go under the HUD) so the boat keeps room */
+  function fitPhone() {
+    var p = $('#paint'), c = $('#card'); if (!p || !c) return; p.style.top = ''; if (!phone()) return;
+    var r = p.getBoundingClientRect(), cr = c.getBoundingClientRect(); if (!cr.height) return;
+    var need = r.top + r.height * 0.63 + 92 - (cr.top - 4), up = Math.max(0, Math.min(r.height * 0.14, need));
+    if (up > 0) p.style.top = (-up) + 'px';
+  }
   function place() {
-    var p = $('#paint'); if (!p || !R) return; var r = p.getBoundingClientRect(), k = Math.max(r.width / 825, r.height / 1100), ox = (r.width - 825 * k) / 2;
+    fitPhone(); var p = $('#paint'); if (!p || !R) return; var r = p.getBoundingClientRect(), k = Math.max(r.width / 825, r.height / 1100), ox = (r.width - 825 * k) / 2;
     R.lx = r.left + ox + 0.483 * 825 * k; R.ly = r.top + 0.157 * 1100 * k;
     var sc = $('#play'); sc.style.setProperty('--lx', R.lx + 'px'); sc.style.setProperty('--ly', R.ly + 'px');
     /* the gallery of the house (y 0.59 of the painting), between x 0.24 and 0.76: where the three lanterns hang */
-    sc.style.setProperty('--gx', (r.left + ox + 0.24 * 825 * k) + 'px'); sc.style.setProperty('--gw', (0.52 * 825 * k) + 'px'); sc.style.setProperty('--gy', (r.top + 0.59 * 1100 * k) + 'px'); boat();
+    sc.style.setProperty('--gx', (r.left + ox + 0.24 * 825 * k) + 'px'); sc.style.setProperty('--gw', (0.52 * 825 * k) + 'px'); sc.style.setProperty('--gy', (r.top + 0.59 * 1100 * k) + 'px'); seaBox(); boat(); if (cur) rocks();
   }
   /* the workboat in the spyglass comes closer (bigger, nearer the tower) with each right answer; on a two-boat night Captain Turner's boat
      comes in on the second half; in fog, each right answer cuts some of the fog away */
   function boat() { var sc = $('#play'); if (!sc || !R) return; var h = RUN / 2, two = R.mode === 'two' && R.done >= h;
-    var bp = R.mode === 'two' ? (two ? (R.boat - h) / h : R.boat / h) : R.boat / RUN; sc.style.setProperty('--bp', Math.max(0, Math.min(1, bp)));
-    var g = $('#glpic'), n = $('#glname'); if (g && two !== !!R.two) { R.two = two; g.style.backgroundImage = 'url(' + (two ? PIC.capt : PIC.waves) + ')'; g.classList.toggle('capt', two); n.textContent = two ? 'Captain Turner' : 'The Shoshana'; }
-    sc.style.setProperty('--night', Math.min(1, R.done / RUN)); var mk = $('#mark'); if (mk) { var home = R.done >= RUN; mk.style.backgroundImage = 'url(' + (two && !home ? PIC.capt : home ? PIC.docked : PIC.boat) + ')'; mk.classList.toggle('cut', !two || home); }
+    var bp = R.mode === 'two' ? (two ? (R.boat - h) / h : R.boat / h) : R.boat / RUN; bp = Math.max(0, Math.min(1, bp)); sc.style.setProperty('--bp', bp);
+    var home = R.done >= RUN, im = $('#shipimg'), nm = $('#shipname'), sh = $('#ship');
+    if (sh && two !== !!R.two) { R.two = two; sh.classList.toggle('capt', two); if (nm) nm.textContent = two ? 'Captain Turner' : '';
+      var dk = $('#docked'); if (dk) dk.classList.toggle('on', two);   /* the Shoshana waits at the dock; Captain Turner's boat starts far out */
+      if (two) { sh.style.transition = 'none'; ship(0); void sh.offsetWidth; sh.style.transition = ''; } }
+    if (im) im.src = home && !two ? PIC.docked : PIC.boat;
+    ship(bp, R.zoomed);
+    sc.style.setProperty('--night', Math.min(1, R.done / RUN));
     sc.style.setProperty('--fog', R.mode === 'fog' ? Math.max(0.1, 0.85 - R.boat / RUN * 0.75) : 0); }
+  function step() { return R.mode === 'two' ? 2 / RUN : 1 / RUN; }
+  function bpNow() { return parseFloat(($('#play') || document.body).style.getPropertyValue('--bp')) || 0; }
+  /* THE RUN: the sea of the painting (below the lanterns), the boat's way from far out to the dock, the rocks of each message */
+  function seaBox() {
+    var sea = $('#sea'), p = $('#paint'); if (!sea || !p || !R) return null;
+    var r = p.getBoundingClientRect(), phone = innerWidth <= 760, top = r.top + r.height * (phone ? 0.63 : 0.70), bot = r.top + r.height * 0.975;
+    if (phone) { var c = $('#card'), cr = c && c.getBoundingClientRect(); if (cr && cr.height) bot = Math.min(bot, cr.top - 4); }
+    var h = Math.max(70, bot - top); top = bot - h;
+    sea.style.left = r.left + 'px'; sea.style.top = top + 'px'; sea.style.width = r.width + 'px'; sea.style.height = h + 'px';
+    R.sea = { w: r.width, h: h, bw: Math.min(phone ? 120 : 230, r.width * (phone ? 0.3 : 0.36), h * (phone ? 1.05 : 1.25)) }; return R.sea;
+  }
+  function path(p) { p = Math.max(0, Math.min(1, p)); var s = R.sea; return { x: s.w * (0.84 - 0.6 * p), y: s.h * (0.34 + 0.38 * p), k: 0.58 + 0.42 * p }; }
+  function ship(p, quick) {
+    var el = $('#ship'); if (!el || !R || !R.sea) return; var q = path(p), bw = R.sea.bw;
+    el.style.width = bw + 'px'; el.style.transitionDuration = quick ? '.45s' : '';
+    el.style.transform = 'translate(' + (q.x - bw / 2) + 'px,' + (q.y - bw * 0.6) + 'px) scale(' + q.k + ')'; R.shipAt = q;
+    var g = $('#gull'); if (g) { g.style.width = bw * 0.6 + 'px'; g.style.transform = 'translate(' + (q.x + bw * 0.05 * q.k) + 'px,' + (q.y - bw * 0.95 * q.k - 6) + 'px) scale(' + q.k + ')'; }
+    var s = $('#shimon'), d = $('#docked'), z = Math.min(R.sea.h * 1.05, phone() ? 84 : 170);
+    var dw = z * 1.25, dkp = $('#dock'); if (dkp) { dkp.style.width = dw + 'px'; dkp.style.left = (-z * 0.12) + 'px'; dkp.style.top = (R.sea.h - dw * 0.33) + 'px'; }
+    if (s) { s.style.height = z + 'px'; s.style.left = (R.sea.w * 0.01) + 'px'; s.style.top = (R.sea.h - dw * 0.3 - z * 0.93) + 'px'; }
+    if (d) { d.style.width = bw * 0.8 + 'px'; d.style.left = (R.sea.w * 0.01 + z * 0.35) + 'px'; d.style.top = (R.sea.h - bw * 0.7) + 'px'; }
+  }
+  function phone() { return innerWidth <= 760; }
+  /* each message puts rocks on her way; the gap between them is where a right answer sends her (the last 3: three rocks, bigger, closer) */
+  function rocks() {
+    if (!R.sea) return; var q = path(bpNow() + step() * 0.55), bw = R.sea.bw * q.k, n = R.final ? 3 : 2, gap = $('#gap');
+    var spots = [[-0.05, -0.55], [0.12, 0.5], [-0.62, 0.62]]; R.rockAt = [];
+    for (var j = 0; j < 3; j++) { var r = $('#rock' + j); if (!r) continue; var sz = bw * (R.final ? 0.72 : 0.56) * (j === 2 ? 0.85 : 1), x = q.x + spots[j][0] * bw, y = Math.max(R.sea.h * 0.16, Math.min(R.sea.h * 0.97, q.y + spots[j][1] * bw * (R.final ? 0.82 : 1)));
+      r.style.width = sz + 'px'; r.style.transform = 'translate(' + (x - sz / 2) + 'px,' + (y - sz * 0.6) + 'px)'; r.classList.remove('pass', 'on'); void r.offsetWidth;
+      if (j < n) { r.classList.add('on'); R.rockAt.push({ x: x, y: y }); } }
+    if (gap) { gap.style.width = bw * 1.1 + 'px'; gap.style.height = bw * 0.5 + 'px'; gap.style.transform = 'translate(' + (q.x - bw * 0.55) + 'px,' + (q.y - bw * 0.3) + 'px)'; gap.classList.remove('lit', 'half'); }
+  }
+  function splash(x, y, big) { var s = document.querySelectorAll('#sea .wt-splash'); if (!s.length || !R.sea) return; R.sp = ((R.sp || 0) + 1) % s.length; var o = s[R.sp], z = R.sea.bw * (big ? 0.7 : 0.5) * (R.shipAt ? R.shipAt.k : 1);
+    o.style.width = o.style.height = z + 'px'; o.style.left = (x - z / 2) + 'px'; o.style.top = (y - z * 0.95) + 'px'; o.classList.remove('go'); void o.offsetWidth; o.classList.add('go'); }
+  function restart(el, c) { if (!el) return; el.classList.remove(c); void el.offsetWidth; el.classList.add(c); }
+  /* a right answer: the beam lights the gap and she surges through it; spray flies off the rocks as she passes (a near miss by the rocks) */
+  function sail(fast) {
+    var g = $('#gap'); if (g) g.classList.add('lit'); restart($('#ship .wt-hull'), fast ? 'surge2' : 'surge');
+    var at = (R.rockAt || []).slice(), fin = R.final;
+    setTimeout(function () { at.forEach(function (a, j) { setTimeout(function () { splash(a.x, a.y, fin); }, j * 110); });
+      [0, 1, 2].forEach(function (j) { var r = $('#rock' + j); if (r && r.classList.contains('on')) r.classList.add('pass'); });
+      if (fin) { restart($('#play'), 'wt-shake'); var gl = $('#gull'); if (gl) restart(gl, 'shoo'); if (K) K.sound('sfx-splash-1', 0.5); } }, fast ? 200 : 380);
+  }
+  /* a miss: a harmless wave shoves her back from the rocks; the gull flaps; nobody laughs at him */
+  function bonk() { restart($('#ship .wt-hull'), 'bonk'); var a = R.shipAt; if (a && R.sea) splash(a.x - R.sea.bw * a.k * 0.38, a.y + R.sea.bw * a.k * 0.05, true); var gl = $('#gull'); if (gl) restart(gl, 'flap');
+    if (K) setTimeout(function () { K.sound('sfx-bump-1', 0.4); }, 120); }
   function hud() { var h = $('#hud'); if (h) { h.innerHTML = S.hud(); S.wire(); } var l = $('#lamp'); if (l) l.style.setProperty('--glow', Math.min(1, 0.35 + S.streak * 0.13)); if (K) K.music.level(S.streak); }
   function boy(line, mood) { var b = $('#bub'), f = $('#boy'); if (!b) return; b.textContent = line; b.classList.remove('on'); void b.offsetWidth; b.classList.add('on');
     if (f) { var m = PIC.crew[mood] ? mood : 'wait'; f.src = PIC.crew[m]; f.alt = ALT[m]; f.className = 'wt-boy ' + mood; void f.offsetWidth; f.classList.add('go'); } }
@@ -125,14 +196,17 @@
     cur = { i: i, d: d, missed: false, seq: ++R.k, t0: Date.now() };
     S.item();
     var card = $('#card'), kind = d[0], capt = R.mode === 'two' && R.done >= RUN / 2;
-    var msg = d[1] ? (kind === 'word' ? words(d[1]) : kind === 'line' ? sentences(d[1]) : '<p>' + esc(d[1]) + '</p>') : '';
+    var clue = kind === 'pick' && d[6]; cur.clue = !!clue;   /* find the clue first, then the lantern */
+    var msg = d[1] ? (kind === 'word' ? words(d[1]) : kind === 'line' || clue ? sentences(d[1]) : '<p>' + esc(d[1]) + '</p>') : '';
     card.innerHTML = '<div class="wt-lamprow"><img class="wt-boy" id="boy" src="' + PIC.crew.wait + '" alt="' + ALT.wait + '"><span class="wt-bub" id="bub">' + esc(crew(capt)) + '</span></div>' +
-      (msg ? '<div class="wt-msg' + (kind !== 'pick' ? ' aim' : '') + '"><span class="wt-from">' + (capt ? '<i class="wt-capt" style="background-image:url(' + PIC.capt + ')"></i>Captain Turner to the tower' : 'Shoshana to the tower') + '</span>' + msg + (R.l.bank ? '<div class="wt-bank"><b>Word bank:</b> ' + R.l.bank.map(function (w) { return '<span>' + esc(w) + '</span>'; }).join(' ') + '</div>' : '') + '</div>' : '') +
+      (msg ? '<div class="wt-msg' + (kind !== 'pick' || clue ? ' aim' : '') + '"><span class="wt-from">' + (capt ? '<i class="wt-capt" style="background-image:url(' + PIC.capt + ')"></i>Captain Turner to the tower' : 'Shoshana to the tower') + '</span>' + msg + (R.l.bank ? '<div class="wt-bank"><b>Word bank:</b> ' + R.l.bank.map(function (w) { return '<span>' + esc(w) + '</span>'; }).join(' ') + '</div>' : '') + '</div>' : '') +
       '<div class="wt-ask"><h2>' + esc(d[2]) + '</h2><button class="wt-say" aria-label="Hear it again">🔊</button></div>' +
-      (kind === 'pick' ? '<div class="wt-lanterns">' + (cur.opts = shuf(d[3])).map(function (o, j) { return '<button class="wt-lantern c' + j + '" data-v="' + esc(o) + '"><span>' + esc(o) + '</span></button>'; }).join('') + '</div>'
+      (clue ? '<p class="wt-hint">Tap the clue.</p><div class="wt-lanterns" id="lns"></div>' : kind === 'pick' ? '<div class="wt-lanterns">' + (cur.opts = shuf(d[3])).map(function (o, j) { return '<button class="wt-lantern c' + j + '" data-v="' + esc(o) + '"><span>' + esc(o) + '</span></button>'; }).join('') + '</div>'
         : '<p class="wt-hint">' + (kind === 'word' ? 'Tap the word to aim the light.' : 'Tap the sentence to aim the light.') + '</p>');
+    var gl0 = $('#gull'); if (gl0) gl0.classList.remove('shoo', 'flap', 'loop'); R.zoomed = false; place();
     $('#tag').textContent = R.final ? 'By the rocks: ' + (RUN - R.done) + ' to go' : 'Message ' + (R.done + 1) + ' of ' + RUN;
-    cur.say = (d[1] ? d[1] + ' ' : '') + d[2]; S.speak(cur.say);
+    cur.say = (d[1] ? d[1] + ' ' : '') + d[2] + (clue ? ' Tap the clue.' : ''); S.speak(cur.say);
+    if (clue) { cur.opts = shuf(d[3]); $('#gal').innerHTML = ''; [].forEach.call(card.querySelectorAll('.wt-s'), function (b) { b.onclick = function () { clueTap(b); }; }); card.classList.remove('wt-in'); void card.offsetWidth; card.classList.add('wt-in'); return; }
     card.querySelector('.wt-say').onclick = function () { S.speak(cur.say); };
     /* pick messages: three lanterns hang on the tower's gallery; he lights one (the lantern or its words) and the beam lands on it */
     var gal = $('#gal'); gal.innerHTML = kind === 'pick' ? cur.opts.map(function (o, j) { return '<button class="wt-orb c' + j + '" data-v="' + esc(o) + '" style="--j:' + j + '" aria-label="Light the lantern: ' + esc(o) + '"><span>' + esc(o) + '</span></button>'; }).join('') : '';
@@ -166,10 +240,27 @@
   function pop(name, big) { var o = document.createElement('div'); o.className = 'wt-trick' + (big ? ' big' : ''); o.textContent = name; $('#play').appendChild(o); setTimeout(function () { o.remove(); }, 1100); }
   function unpop() { clearTimeout(R.popT); clearTimeout(R.trickT); [].forEach.call(document.querySelectorAll('.wt-trick'), function (o) { o.remove(); });
     var p = $('#play'); if (p) p.classList.remove('wt-t-sweep', 'wt-t-flare', 'wt-t-jump', 'wt-t-spin', 'wt-t-bell', 'wt-t-big', 'wt-zoom'); }
+  /* the clue step: the beam on the sentence that shows it; a miss shows the clue and why, then he still lights the lantern himself */
+  function clueTap(el) {
+    if (busy || el.disabled || !cur.clue) return; busy = true;
+    var v = B.clue(R.lv, cur.i, el.dataset.v), card = $('#card'), right = [].filter.call(card.querySelectorAll('.wt-s'), function (b) { return b.dataset.v === v.right; })[0];
+    [].forEach.call(card.querySelectorAll('.wt-s'), function (b) { b.disabled = true; });
+    if (v.ok) { el.classList.add('wt-ok'); if (K) K.sound('sfx-bell-2', 0.5); boy('That is the clue!', 'happy'); aim(el, true); var gp = $('#gap'); if (gp) gp.classList.add('half'); }
+    else { cur.missed = true; el.classList.add('wt-no'); S.wrong(el); hud(); boy('Not that part. This part shows it.', 'sad'); if (K) K.sound('sfx-splash-2', 0.5);
+      R.boat = Math.max(0, R.done - 0.5); boat(); bonk(); if (right) { right.classList.add('wt-ok'); aim(right, true); } }
+    setTimeout(function () { lanterns(); busy = false; }, v.ok ? 900 : 2200);
+  }
+  function lanterns() {
+    var card = $('#card'), h = card.querySelector('.wt-hint'); if (h) h.remove(); cur.clue = false;
+    $('#lns').innerHTML = cur.opts.map(function (o, j) { return '<button class="wt-lantern c' + j + '" data-v="' + esc(o) + '"><span>' + esc(o) + '</span></button>'; }).join('');
+    var gal = $('#gal'); gal.innerHTML = cur.opts.map(function (o, j) { return '<button class="wt-orb c' + j + '" data-v="' + esc(o) + '" style="--j:' + j + '" aria-label="Light the lantern: ' + esc(o) + '"><span>' + esc(o) + '</span></button>'; }).join('');
+    [].forEach.call(document.querySelectorAll('#lns [data-v], #gal [data-v]'), function (b) { b.onclick = function () { choose(b); }; });
+    S.speak(cur.d[2] + ' Light the lantern.');
+  }
   function choose(el) {
     if (busy || el.disabled) return; busy = true;
     var v = B.judge(R.lv, cur.i, el.dataset.v);   /* THE JUDGE decides, never the screen */
-    var pair = [].filter.call(document.querySelectorAll('#card [data-v], #gal [data-v]'), function (b) { return b.dataset.v === el.dataset.v; });
+    var pair = [].filter.call(document.querySelectorAll(cur.d[0] === 'pick' ? '#card .wt-lantern, #gal [data-v]' : '#card [data-v], #gal [data-v]'), function (b) { return b.dataset.v === el.dataset.v; });
     var orb = pair.filter(function (b) { return b.classList.contains('wt-orb'); })[0];
     var fast = v.ok && !cur.missed && Date.now() - cur.t0 < FAST_MS;
     $('#play').classList.toggle('wt-zoom', fast); R.quick = fast ? (R.quick || 0) + 1 : 0;
@@ -177,8 +268,8 @@
     if (v.ok) {
       pair.forEach(function (b) { b.classList.add('wt-ok'); }); S.right(el); if (K) { K.sound('sfx-bell-2', 0.6); K.sound('game-sfx-crystal', 0.3); }
       if (!cur.missed) R.firsts++;
-      R.done++; R.boat = R.done; boat(); hud(); shimon(R.done >= RUN || (S.streak && S.streak % 3 === 0));
-      boy(cur.missed ? BOY.again : R.done >= RUN - 1 ? 'Almost at the dock!' : BOY.right[R.done % BOY.right.length], 'happy');
+      R.done++; R.boat = R.done; R.zoomed = fast; boat(); sail(fast); hud(); shimon(R.done >= RUN || (S.streak && S.streak % 3 === 0));
+      boy(cur.missed ? BOY.again : R.done >= RUN - 1 ? 'Almost at the dock!' : R.final ? JOKE.rocks[R.done % JOKE.rocks.length] : R.done % 3 === 2 ? JOKE.calm[(R.jk = ((R.jk || 0) + 1)) % JOKE.calm.length] : BOY.right[R.done % BOY.right.length], 'happy');
       var wait = fast ? 750 : 1100; if (fast) trick();
       if (cur.missed) { if (innerWidth < 600) { S.banner('<b>Yes!</b>'); setTimeout(function () { boy(String(v.why).replace(/<[^>]+>/g, ''), 'happy'); }, 0); } else S.banner('<b>Yes!</b> ' + v.why); wait = 2300; }   /* the why, once he has found it himself (on a phone in the crew boy's bubble, so it is never cut off) */   /* the why, once he has found it himself */
       else if (R.mode === 'two' && R.done === RUN / 2) { S.banner(innerWidth < 600 ? '<b>Boat one is in!</b>' : '<b>Boat one is in!</b> Now Captain Turner\'s boat.'); if (K) K.sound('game-sfx-horn', 0.45); }
@@ -190,7 +281,7 @@
       boy(BOY.wrong[R.k % BOY.wrong.length], 'sad');
       var f = $('#flash'); f.classList.remove('on'); void f.offsetWidth; f.classList.add('on');
       if (K) { K.sound('sfx-thunder-1', 0.45); setTimeout(function () { K.sound('sfx-splash-2', 0.6); K.sound('sfx-splash-1', 0.45); }, 250); }
-      R.boat = Math.max(0, R.done - 0.5); boat();   /* the wave shoves the boat back a little */
+      R.boat = Math.max(0, R.done - 0.5); boat(); bonk();   /* the wave shoves the boat back a little */
       var p = $('#play'); p.classList.remove('wt-push'); void p.offsetWidth; p.classList.add('wt-push');
       doAim(); setTimeout(function () { show(v); }, 650);
     }

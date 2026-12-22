@@ -27,11 +27,11 @@ var CH = [
   'Avrumi came on Friday at four, before Shabbos began. Yehuda came on Shabbos afternoon to learn quietly.',
   'Then Yehuda remembered a halacha. On Shabbos, a person may not write, even a short note.',
   'So the note was written on Friday, before sunset. Only Avrumi was in the room then.',
-  'Avrumi smiled and nodded. He had wanted to learn over Shabbos. The Gemara was safe on his table at home.'
+  'Avrumi smiled. Tzvi Hirsch\'s brother had said he could borrow it. He wanted to learn over Shabbos. The Gemara was safe on his table at home.'
 ];
 GRU({
   id: 'rd-r5-2', code: 'RDG.L05.02', game: { game: 'word-tower', skill: 'RDG.L05.02' }, shufPicks: true, short: true,
-  grower: { label: 'Case notes', slots: 24 },
+  grower: { label: 'Case notes', slots: 18 },
   scene: { pic: PIC, alt: ALT },
   skill: 'I can find the halacha that solves the mystery.',
   builds: 'Reading Level 5, Lesson 1: a mashal and its nimshal',
@@ -64,12 +64,12 @@ GRU({
     T(CH[0], ['gone'], 'What happened to the Gemara? Tap it.', 'His Gemara was <b>gone</b>.'),
     T(CH[1], ['blue', 'ink'], 'How was the note written? Tap 2.', 'It was written in <b>blue ink</b>.'),
     T(CH[2], ['noon'], 'When did he last see it? Tap the time.', 'He last saw it on Friday at <b>noon</b>.'),
-    T(CH[3], ['afternoon'], 'When did Yehuda come? Tap it.', 'Yehuda came on Shabbos <b>afternoon</b>.'),
+    T(CH[3], ['afternoon'], 'What time of day did Yehuda come? Tap it.', 'Yehuda came on Shabbos <b>afternoon</b>.'),
     So('Sort the clues.', ['Avrumi', 'Yehuda'], [['came on Friday at four', 0], ['came before Shabbos began', 0], ['came on Shabbos', 1], ['came to learn quietly', 1]], 'Avrumi: <b>Friday at four, before Shabbos</b>. Yehuda: <b>on Shabbos, to learn quietly</b>.'),
     P('Which is a clue in the mystery?', '', ['The note was written in ink.', 'The desk was made of wood.', 'Tzvi Hirsch likes to learn.'], 0, 'Ink matters, because writing is a clue: <b>the note was written in ink</b>.')
   ],
   L2: [
-    T(CH[4], ['not', 'write'], 'The halacha: tap 2 words.', 'On Shabbos a person may <b>not write</b>.'),
+    T(CH[4], ['write'], 'What may a person not do on Shabbos? Tap it.', 'On Shabbos a person may not <b>write</b>.'),
     P(WF, 'On Shabbos, a person may ___ write.', ['not', 'knot', 'note'], 0, 'No: <b>not</b>. A knot is a tie in a string.'),
     P(HL, 'Who ate the ice cream? Chaim ate chicken ten minutes ago. Dov ate a bagel.', ['After meat, a person waits before milk.', 'A person may not write on Shabbos.', 'A person says a bracha before he eats.'], 0, 'The clues are meat and milk: <b>wait after meat before milk</b>. So Dov ate it.'),
     P(HL, 'A chalk picture is on the sidewalk. Dovi came Shabbos morning. Eli came on Sunday.', ['A person may not draw on Shabbos.', 'After meat, a person waits before milk.', 'A person washes his hands before bread.'], 0, 'The clues are a drawing and Shabbos: <b>no drawing on Shabbos</b>. So Eli drew it.'),
@@ -77,21 +77,21 @@ GRU({
     P('Why does the ink matter?', '', ['Ink shows the note was written, and writing is not allowed on Shabbos.', 'Blue ink is easy to see on white paper.', 'Ink tells us how old the boy is.'], 0, 'The halacha is about writing, so <b>the ink</b> is the clue.')
   ],
   L3: [
-    T(CH[5], ['before', 'sunset'], 'When was the note written? Tap 2.', 'It was written on Friday, <b>before sunset</b>.'),
-    T(CH[5], ['Only', 'Avrumi'], 'Who was there then? Tap 2.', '<b>Only Avrumi</b> was in the room then.'),
-    So('Could he have written it?', ['could write it', 'could not write it'], [['Avrumi on Friday at four', 0], ['a boy on Friday morning', 0], ['Yehuda on Shabbos afternoon', 1], ['a boy on Shabbos morning', 1]], 'Friday: <b>he could write</b>. Shabbos: <b>he could not write</b>.'),
+    T(CH[5], ['Friday'], 'What day was the note written? Tap it.', 'It was written on <b>Friday</b>, before sunset.'),
+    T(CH[5], ['Avrumi'], 'Who was there then? Tap the name.', 'Only <b>Avrumi</b> was in the room then.'),
+    So('Could he have written it?', ['could write it', 'could not write it'], [['Avrumi on Friday at four', 0], ['a boy on Friday at three', 0], ['Yehuda on Shabbos afternoon', 1], ['a boy on Shabbos morning', 1]], 'Friday: <b>he could write</b>. Shabbos: <b>he could not write</b>.'),
     W(RT, 'Why could Yehuda not have written the note?', ['Naftali', 'He came on Shabbos, and no one writes on Shabbos.'], ['Dovid', 'He had no blue pen with him.'], 0, 'Naftali used the halacha: Yehuda came <b>on Shabbos</b>.', { c: ['Eli', 'He is a friend of Tzvi Hirsch.'], pay: 'Naftali used the halacha!' }),
-    T(CH[6], ['learn', 'over'], 'Why did Avrumi take it? Tap 2.', 'He wanted to <b>learn over</b> Shabbos.'),
+    T(CH[6], ['learn'], 'He wanted to ___ over Shabbos. Tap it.', 'He wanted to <b>learn</b> over Shabbos.'),
     P('Who ate the ice cream?', 'Chaim ate chicken ten minutes ago. Dov ate a bagel. After meat, a person waits before milk.', ['Dov', 'Chaim', 'no one'], 0, 'Chaim must wait after meat. So <b>Dov</b> ate the ice cream.')
   ],
   check: [
     T(CH[0], ['folded', 'note'], 'What was in its place? Tap 2.', 'A <b>folded note</b> lay in its place.'),
     T(CH[2], ['Avrumi', 'Yehuda'], 'Who came in after noon? Tap 2.', 'Only <b>Avrumi</b> and <b>Yehuda</b> came in.'),
     So('Sort the clues.', ['Avrumi', 'Yehuda'], [['came on Friday', 0], ['came at four', 0], ['came on Shabbos', 1], ['remembered a halacha', 1]], 'Avrumi: <b>Friday, at four</b>. Yehuda: <b>Shabbos, remembered a halacha</b>.'),
-    T(CH[4], ['not', 'write'], 'Tap the halacha: 2 words.', 'A person may <b>not write</b> on Shabbos.'),
+    T(CH[4], ['write'], 'On Shabbos, what may he not do? Tap it.', 'A person may not <b>write</b> on Shabbos.'),
     P(WF, 'Eli tied a ___ in his shoelace.', ['knot', 'not', 'note'], 0, 'A tie: <b>knot</b>.'),
     So('Could he have written it?', ['could write it', 'could not write it'], [['a boy on Sunday', 0], ['Avrumi on Friday', 0], ['Yehuda on Shabbos', 1], ['a boy on Shabbos', 1]], 'Not Shabbos: <b>he could write</b>. Shabbos: <b>he could not write</b>.'),
-    T(CH[6], ['table'], 'Where was the Gemara? Tap it.', 'It was safe on his <b>table</b> at home.'),
+    T(CH[6], ['table'], 'What was the Gemara on? Tap it.', 'It was safe on his <b>table</b> at home.'),
     P(HL, 'Who wrote the note on the door? Moshe came on Friday. Shaul came on Shabbos.', ['A person may not write on Shabbos.', 'After meat, a person waits before milk.', 'A person says a bracha before he eats.'], 0, 'A note and Shabbos: <b>no writing on Shabbos</b>. So Moshe wrote it on Friday.'),
     W(RT, 'Who wrote the note in the desk?', ['Chaim', 'Avrumi, before Shabbos.'], ['Dovid', 'Yehuda, on Shabbos.'], 0, 'Chaim used the halacha: no writing on Shabbos, so <b>Avrumi</b> wrote it on Friday.', { c: ['Shmuli', 'No one wrote it.'] }),
     P('Why did Avrumi take the Gemara?', CH[6], ['He wanted to learn over Shabbos.', 'He wanted to hide it from Tzvi Hirsch.', 'He wanted to see if anyone would notice.'], 0, 'It says: he wanted <b>to learn over Shabbos</b>.'),

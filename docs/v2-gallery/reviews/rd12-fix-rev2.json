@@ -1,0 +1,63 @@
+{
+ "batch": "reading r2-2, r2-5 re-review",
+ "reviewer": "fresh reviewer agent (built none of the lessons)",
+ "date": "2026-12-22",
+ "supersedes": [
+  "rd12-fix-rev1.json (r2-2, r2-5)"
+ ],
+ "how": "Read r2-2.js, r2-5.js, gr-unit.js split/GR.tap, pv.js lead use, and the R2-2/R2-5 floors in word-tower/bank.js and game.js words(). Ran a node script that builds every item with the real GR.tap and prints cards, lead, tail and key counts: every tap key word occurs exactly once (case-sensitive) in every tap of both lessons (warm, we, L2, L3, check); pick/who/sort/scene items read by hand, index 0 right in data, one natural answer. Recomputed teach tokens (marks are tokens): r2-2 teach 2 [9,10] and [1..6], teach 1 [5,6,7] [0,1,2] [4]; r2-5 teach 1 [0-3] [9-12], teach 2 [3,4,5] [6-9]: all land on the words named. Ran TOWERBANK.lines on every floor 'line' item: the keyed answer is exactly one of lines(text) (once) in R2-2 items 2,4,7 and R2-5 items 1,4,7; every 'word' key occurs once after the game's quote stripping. Looked at r2-2 teach2, we2, practice L2, and r2-5 L2 sort (2 shots), L2 tap, L3 tap at 1366 (leading-quote taps draw the opening mark).",
+ "lessons": {
+  "reading/r2-2": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "verdict": "Pass",
+   "wrong_answers": [],
+   "must": [],
+   "should": [
+    "Check item 7 ('How is Dov at the start?', key 'He is sad') and r2-5 L2/check 'What does he not do?' (key 'does not tell anyone') are phrase-length keys a boy may tap shorter (sad / tell anyone); fine as the ask is 'tap it' but consider the Hint saying 'tap the whole part'.",
+    "The two 'Tap what he wants' taps show both the reason and the wish in one text; fine because the ask says 'what he wants'."
+   ]
+  },
+  "reading/r2-5": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 3,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 2
+   },
+   "verdict": "Fail",
+   "wrong_answers": [
+    "Word Tower floor R2-5 item 3 (bank.js ['word','“Stop,” says Dov. “That is lashon hara.”','What does Dov say? Tap the word.',['Stop']]): Dov says both lines, so 'Stop', 'lashon' and 'hara' are each a natural answer (two-right). Not wrong-keyed, but the ask is ambiguous."
+   ],
+   "must": [
+    "Sort card 'Gavi says: “Did you hear?”' (r2-5 L2 item 3) shows as 'gavi says: “Did you hear?”' (screenshot r2-5-1366-022 and 021). Cause: GR.sort lowercases any card that does not end in . ? !, and this one ends in ” and 'Gavi' is not in NAMES in gr-unit.js. Not 'marked' as the builder says. Fix: add Gavi (and Yossi) to NAMES in gr-unit.js, or change the sort test to /[.?!][”\"]?$/ so a card ending in a closing quote is kept as written. A lowercase name is a words defect, hence words 2.",
+    "Floor R2-5 item 3: change the ask to 'What does Dov say first? Tap the word.' (as the lesson's own tap does) so only 'Stop' is right."
+   ],
+   "should": [
+    "Floor item 7 asks 'Which words are lashon hara? Tap them.' but only one sentence is tapped; say 'Which one is lashon hara? Tap it.'"
+   ]
+  }
+ }
+}

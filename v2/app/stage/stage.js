@@ -226,12 +226,12 @@
        voice and the sounds; Calm (a device that asks for less motion, ?calm=1, or GKIT.still) stops the sparks and the movement.
        STAGE.praise(moment, ctx) -> a line · STAGE.cheer(moment, ctx) shows it · STAGE.cheerLine / cheerKind: the last one. */
     LINES: {
-      right: ['Yes!', "That's it!", 'You got it!', 'Nice work!', 'Exactly right!', 'Sharp thinking!', 'You nailed it!', 'Spot on!', 'Good eye!', 'Way to go!', 'Smart move!'],
-      rightWhat: ['You found {what}!', 'Yes, {what}!', 'You got {what}!', 'Good eye for {what}!', 'You worked out {what}!', '{What}. Exactly!'],
-      effort: ['You stuck with it!', 'You kept thinking. It worked!', 'You took your time and got it.', 'A hard one, and you did it!', 'That took real thinking!', "You didn't give up!", 'Careful work pays off.'],
+      right: ['Yes!', "That's it!", 'You got it!', 'Nice work!', 'Exactly right!', 'Good thinking!', 'You did it right!', 'Correct!', 'You looked carefully!', 'Way to go!', 'That was smart!'],
+      rightWhat: ['You found {what}!', 'Yes, {what}!', 'You got {what}!', 'You saw {what}!', 'You worked out {what}!', '{What}. Exactly!'],
+      effort: ['You stuck with it!', 'You kept thinking. It worked!', 'You took your time and got it.', 'A hard one, and you did it!', 'That took real thinking!', "You didn't give up!", 'Your careful work got it right.'],
       retry: ["Let's try it this way.", 'Not yet. Here is the way.', "Let's look at it this way.", 'Good try. Here is how.', "Let's look at it together.", "Not quite. Here's the idea.", "That's okay. Let's see why.", 'Mistakes help us learn. Look here.'],
       better: ['You fixed it!', "That's it, you figured it out!", "Now you've got it!"],   /* the same question, right after a miss */
-      back: ["Look how far you've come!", "You're getting stronger!", 'Better and better!', 'You learned from that one!', "You're getting the hang of it!"],   /* the next question right after a miss */
+      back: ["Look how far you've come!", "You're getting stronger!", 'Better and better!', 'You learned from that one!', "You're learning this!"],   /* the next question right after a miss */
       mastery: ['{n} in a row!', '{n} in a row. Wow!', 'You really know this now!', "Look at that streak!", "You're a pro at this!", "That's real skill!"],
       masteryEnd: ['You mastered it!', 'Wonderful work today!', "You've got this skill now!", 'Be proud of that work!']
     },

@@ -28,7 +28,7 @@ var CH = [
 ];
 GRU({
   id: 'rd-r5-5', code: 'RDG.L05.05', game: { game: 'word-tower', skill: 'RDG.L05.05' }, shufPicks: true, short: true,
-  grower: { label: 'Comb cells', slots: 24 },
+  grower: { label: 'Comb cells', slots: 18 },
   scene: { pic: PIC, alt: ALT },
   skill: 'I can read a fact text that tells steps or compares.',
   builds: 'Reading Level 5, Lesson 4: compare two stories',

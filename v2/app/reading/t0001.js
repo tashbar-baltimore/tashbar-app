@@ -430,7 +430,7 @@ RDR(Object.assign({ code: 'RDG.RR0001.L02', game: { game: 'word-tower', skill: '
    "picAfter": true,
    "more": [
     {
-     "text": "Gad had a red kite. He ran up the hill with it. It got stuck in a tree!",
+     "text": "Gad had a new kite. He ran up the hill with it. It got stuck in a tree!",
      "pic": "/pics/striped-kite-with-tail.webp",
      "alt": "A striped kite with a long tail flying in the sky.",
      "asks": [
