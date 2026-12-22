@@ -23,17 +23,6 @@ teach3 through the check, whose story is a different one.
 3. `v2/app/stage/pv.css`, `@keyframes pvnote`: no scale on the newest line; the note clips its overflow, so the scaled
    line lost its first letter ("\A small boy ..."). The yellow flash stays.
 
-## Checks run (on this branch)
-
-- Robot (`v2/tests/g2-math-pv.js`, G2FAILB, 1366 all right and 390 with misses) on reading r7-3, r8-1 and grammar g3-5,
-  g5-38: 0 fails, 8 plays. **Full run (after every change below) on all 49 reading pages on the maker + grammar g2-6,
-  g4-11, g5-15, g6-38, both sizes: 105 of 106 plays to Done, 0 page errors.** The one miss (r1-1 at 390 with misses, "no new
-  question at check") came with 4 runs in parallel; r1-1 replayed alone: 0 fails at both sizes.
-- `node docs/v2-all/program/mistakes.js -v reading/r7-3 reading/r8-1 grammar/g3-5 grammar/g5-38`: 0 found.
-- Looked at the robot's screens (1366): r7-3 warm-up note shows its own answer on the warm-up only; Watch me Step 1 has
-  no note; the check ("Before Shabbos") has no note. r8-1: the theme line is on the note during Together (same story),
-  none on the check (Shloimy's story). g3-5 practice: the note still fills with his sentences.
-
 4. `NAMES` (the GR-A-TAKE note from RD-BUILD-5A/2A): Hashem, Ima, Zaidy, Gavi, Choni keep their capital on a sort card or
    first build tile (a card read 'hashem ...'). No grammar lesson builds or sorts a sentence starting with one of them; the
    reading pages that do (r1-4, r1-5, r2-1, r2-2, r2-3, r2-5, r4-1, r4-6, r5-1, r7-2) are in the full run above.
@@ -44,6 +33,17 @@ teach3 through the check, whose story is a different one.
    the "before" steps included; it is the story's turning point, as ordered.
    - Not placeable from this session: `rd7-shul-moves.webp` and `rd8-four-captives-map.webp` (Dot's delivery messages are
      not in this session's mailbox); they stay with RD-BUILD-78 / Z-READ as the order row says.
+
+## Checks run (on this branch)
+
+- Robot (`v2/tests/g2-math-pv.js`, G2FAILB, 1366 all right and 390 with misses) on reading r7-3, r8-1 and grammar g3-5,
+  g5-38: 0 fails, 8 plays. **Full run (after every change below) on all 49 reading pages on the maker + grammar g2-6,
+  g4-11, g5-15, g6-38, both sizes: 105 of 106 plays to Done, 0 page errors.** The one miss (r1-1 at 390 with misses, "no new
+  question at check") came with 4 runs in parallel; r1-1 replayed alone: 0 fails at both sizes.
+- `node docs/v2-all/program/mistakes.js -v reading/r7-3 reading/r8-1 grammar/g3-5 grammar/g5-38`: 0 found.
+- Looked at the robot's screens (1366): r7-3 warm-up note shows its own answer on the warm-up only; Watch me Step 1 has
+  no note; the check ("Before Shabbos") has no note. r8-1: the theme line is on the note during Together (same story),
+  none on the check (Shloimy's story). g3-5 practice: the note still fills with his sentences.
 
 ## Left (not done here)
 
