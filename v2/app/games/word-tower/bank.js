@@ -402,7 +402,7 @@
       ['word', 'Still, the siddur had vanished. It was gone, and no one knew where.', 'Tap the clue word for vanished.', ['gone'], 'It was <b>gone</b>: vanished means gone.'],
       ['pick', 'The box was crammed with hats and gloves. Not one more thing could fit.', 'What does crammed mean?', ['packed very full', 'empty', 'very old'], 'Not one more thing could fit: <b>packed very full</b>.'],
       ['pick', 'This siddur was pristine, not torn or worn at all.', 'What does pristine mean?', ['like new', 'torn', 'blue'], 'Not torn or worn: <b>like new</b>.'],
-      ['line', 'Eli felt dejected. He sat on the bench with his head down. He did not say a word.', 'Dejected means sad. Tap the clue sentence that shows it best.', 'He sat on the bench with his head down.', 'His head was down: <b>sad</b>.'],
+      ['line', 'Eli felt dejected. He sat on the bench with his head down. Then the bus came.', 'Dejected means sad. Tap the clue sentence that shows it best.', 'He sat on the bench with his head down.', 'His head was down: <b>sad</b>.'],
       ['word', 'The bench was sturdy. Ten boys sat on it, and it did not even creak.', 'Sturdy means strong. Tap the number that is a clue.', ['Ten'], '<b>Ten</b> boys, and no creak: strong.'],
       ['pick', 'Reb Hillel was weary. He yawned and rubbed his eyes.', 'What does weary mean?', ['tired', 'angry', 'hungry'], 'He yawned: <b>tired</b>.'],
       ['line', 'Moshe was famished. He ate three sandwiches and a bowl of soup. Then he smiled.', 'Famished means very hungry. Tap the clue sentence.', 'He ate three sandwiches and a bowl of soup.', 'He ate a lot: <b>very hungry</b>.'],
