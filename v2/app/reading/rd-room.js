@@ -21,9 +21,10 @@
   /* sentences (and clauses ending in ; or :, and lines), as the Review Room player counts them */
   var sents = function (text) { var out = [];
     String(text).split('\n').forEach(function (ln, li) { var cur = [];
-      var inQ = false;   /* RD-VERIFY 2026-12-22: a quote is one card ("Sidewalk! Sidewalk!" was cut in two, so t0027's proof could not be tapped) */
-      ln.split(/\s+/).filter(Boolean).forEach(function (t) { cur.push(t); (t.match(/["\u201c\u201d]/g) || []).forEach(function (c) { inQ = c === '\u201c' ? true : c === '\u201d' ? false : !inQ; });
-        if (!inQ && /[.!?;:]["\u201d\u2019'*)]*$/.test(t) && !/^["\u201c\u2018']*(Mr|Mrs|Ms|Dr|St)\.$/.test(t)) { out.push({ t: cur.join(' '), br: false }); cur = []; } });
+      var inQ = false, tk = ln.split(/\s+/).filter(Boolean);   /* RD-VERIFY 2026-12-22: a quote's last word or two stay with it ("Sidewalk! Sidewalk!" was cut in two, so t0027's proof could not be tapped); longer quotes still split by sentence */
+      tk.forEach(function (t, i) { cur.push(t); (t.match(/["\u201c\u201d]/g) || []).forEach(function (c) { inQ = c === '\u201c' ? true : c === '\u201d' ? false : !inQ; });
+        var tail = false; if (inQ) for (var k = i + 1; k <= i + 2 && k < tk.length; k++) if (/["\u201d]/.test(tk[k])) { tail = true; break; }
+        if (!tail && /[.!?;:]["\u201d\u2019'*)]*$/.test(t) && !/^["\u201c\u2018']*(Mr|Mrs|Ms|Dr|St)\.$/i.test(t)) { out.push({ t: cur.join(' '), br: false }); cur = []; } });
       if (cur.length) out.push({ t: cur.join(' '), br: false }); if (out.length && li < String(text).split('\n').length - 1) out[out.length - 1].br = true; });
     return out; };
   var groups = function (a) { return a.proofAll ? [].concat(a.proof).map(function (p) { return [].concat(p); }) : [[].concat(a.proof).reduce(function (x, y) { return x.concat(y); }, [])]; };
