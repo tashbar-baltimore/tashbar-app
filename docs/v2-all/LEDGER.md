@@ -33,7 +33,7 @@ Seats are from STATUS.md (sections F, H). Grammar, Writing, Science, History and
 | Grammar, capitals and punctuation | 4 | 40 | 40 | 40 | 40 | 40 | 40 | 40 | no seat yet |
 | Grammar, capitals and punctuation | 5 | 68 | 68 | 68 | 68 | 68 | 68 | 68 | no seat yet |
 | Grammar, capitals and punctuation | 6 | 40 | 40 | 40 | 40 | 40 | 40 | 40 | no seat yet |
-| Reading comprehension | 1 | 6 | 6 | 5 | 5 | 5 | 5 | 5 | A8/J3 (Review Rooms) |
+| Reading comprehension | 1 | 6 | 6 | 6 | 6 | 6 | 6 | 6 | A8/J3 (Review Rooms) |
 | Reading comprehension | 2 | 12 | 12 | 6 | 12 | 12 | 12 | 12 | A8/J3 (Review Rooms) |
 | Reading comprehension | 3 | 16 | 16 | 11 | 16 | 16 | 16 | 16 | A8/J3 (Review Rooms) |
 | Reading comprehension | 4 | 17 | 17 | 12 | 17 | 17 | 17 | 17 | A8/J3 (Review Rooms) |
@@ -46,7 +46,7 @@ Seats are from STATUS.md (sections F, H). Grammar, Writing, Science, History and
 | Science (Niflaos HaBorei) | 1-8 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | no seat yet |
 | History and geography | 2-8 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | no seat yet |
 | Financial literacy | 6-8 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | no seat yet |
-| **All** | | **781** | **778** | **696** | **731** | **774** | **775** | **775** | |
+| **All** | | **781** | **778** | **697** | **732** | **775** | **776** | **776** | |
 
 ## MONDAY: what is left in every required unit (finish 2026-12-28)
 
@@ -79,7 +79,7 @@ Required: Math, Word Study and Spelling, Grammar, capitals and punctuation, Read
 | Grammar, capitals and punctuation | 4 | 40 | 0 | 0 | 0 | 0 | 40 |
 | Grammar, capitals and punctuation | 5 | 68 | 0 | 0 | 0 | 0 | 68 |
 | Grammar, capitals and punctuation | 6 | 40 | 0 | 0 | 0 | 0 | 40 |
-| Reading comprehension | 1 | 6 | 1 | 0 | 0 | 0 | 5 |
+| Reading comprehension | 1 | 6 | 0 | 0 | 0 | 0 | 6 |
 | Reading comprehension | 2 | 12 | 0 | 0 | 0 | 7 | 5 |
 | Reading comprehension | 3 | 16 | 0 | 0 | 0 | 5 | 11 |
 | Reading comprehension | 4 | 17 | 0 | 0 | 0 | 5 | 12 |
@@ -87,7 +87,7 @@ Required: Math, Word Study and Spelling, Grammar, capitals and punctuation, Read
 | Reading comprehension | 6 | 13 | 0 | 0 | 0 | 5 | 8 |
 | Reading comprehension | 7 | 12 | 0 | 0 | 0 | 6 | 6 |
 | Reading comprehension | 8 | 12 | 0 | 0 | 0 | 5 | 7 |
-| **All required** | | **776** | **1** | **1** | **41** | **54** | **679** |
+| **All required** | | **776** | **0** | **1** | **41** | **54** | **680** |
 
 **Not required for Monday:** Writing 4 (1), Writing 6 (1), Science (Niflaos HaBorei) 1-8 (1), History and geography 2-8 (1), Financial literacy 6-8 (1). Not in the Monday core (the Royal Road order, HoS 2026-12-20 decision 4: math, word study and spelling, grammar, reading comprehension). Listed, never dropped. HOS QUESTION: are Writing, Science, History and Financial literacy out of the Monday core?
 
@@ -141,7 +141,7 @@ Required: Math, Word Study and Spelling, Grammar, capitals and punctuation, Read
 | GR5-VERIFY-G5-TAIL | Grammar, capitals and punctuation | 5 | VERIFY (look) | 35 | G5-TAIL (also from 2026-12-22 09:35 UTC: the second reads of g3-5 6 14 59 66 67 69 70 71 72 and g6-38 (REV-GR3-FIX, GR3-FIX, GR6-FIX quiet since 05:38-05:59; fixed after a low review, never read again); session_018i8rBwim55m2qdX1ffV1cc (new seat 2026-12-22 03:55 UTC, split from GR-B's 24-34 to balance Grade 5: built g5-29..34; took GR-B over 05:16 (19-28, 50-54) and rows 55-68 at 05:35 (GR-BUILD and Z-GRAM-G5 quiet); pushes to claude/v2-all)) | COORD | 2026-12-27 | `grammar/g5-19` `grammar/g5-20` `grammar/g5-21` `grammar/g5-22` `grammar/g5-23` `grammar/g5-24` `grammar/g5-25` `grammar/g5-26` `grammar/g5-27` `grammar/g5-28` `grammar/g5-29` `grammar/g5-30` `grammar/g5-31` `grammar/g5-32` `grammar/g5-33` `grammar/g5-34` `grammar/g5-50` `grammar/g5-51` `grammar/g5-52` `grammar/g5-53` `grammar/g5-54` `grammar/g5-55` `grammar/g5-56` `grammar/g5-57` `grammar/g5-58` `grammar/g5-59` `grammar/g5-60` `grammar/g5-61` `grammar/g5-62` `grammar/g5-63` `grammar/g5-64` `grammar/g5-65` `grammar/g5-66` `grammar/g5-67` `grammar/g5-68` |
 | GR6-VERIFY | Grammar, capitals and punctuation | 6 | VERIFY (look) | 24 | GR-FIX session_019CjfB6LkQVzEZfxBe8PKG8 | GR-BUILD (fresh reviewer agent) | 2026-12-27 | `grammar/g6-2` `grammar/g6-3` `grammar/g6-6` `grammar/g6-8` `grammar/g6-16` `grammar/g6-17` `grammar/g6-18` `grammar/g6-19` `grammar/g6-21` `grammar/g6-22` `grammar/g6-23` `grammar/g6-25` `grammar/g6-26` `grammar/g6-27` `grammar/g6-28` `grammar/g6-29` `grammar/g6-30` `grammar/g6-32` `grammar/g6-33` `grammar/g6-34` `grammar/g6-36` `grammar/g6-37` `grammar/g6-38` `grammar/g6-39` |
 | GR6-VERIFY-GR6-M3C | Grammar, capitals and punctuation | 6 | VERIFY (look) | 16 | GR6-M3C (session_01MRZDZMb6rhpdKjXMsqWthH (new seat 2026-12-22 06:04 UTC; GR-FIX quiet since 02:53, two-hour rule): grammar g6 FIX M3c/M7c g6-4 g6-5 g6-9 g6-10 g6-13 g6-20 (GR6-FIX keeps its 9 S1 lessons); branch claude/compassionate-cannon-x23m69, merged into v2-all) | COORD | 2026-12-27 | `grammar/g6-1` `grammar/g6-4` `grammar/g6-5` `grammar/g6-7` `grammar/g6-9` `grammar/g6-10` `grammar/g6-11` `grammar/g6-12` `grammar/g6-13` `grammar/g6-14` `grammar/g6-15` `grammar/g6-20` `grammar/g6-24` `grammar/g6-31` `grammar/g6-35` `grammar/g6-40` |
-| RD1-BUILD-RD-CORE | Reading comprehension | 1 | BUILD | 1 | RD-CORE (session_01XZmJ1bhUQE5MBBdj2xMxA1 (branch claude/core-rd, merged into v2-all 81d040bb3): the 51 Review Room pages reading/t00NN and the r1-r6 pages (rd-unit.js)) | RD-FIX | 2026-12-25 | `T-0002` |
+| RD1-VERIFY | Reading comprehension | 1 | VERIFY (look) | 1 | RD-BUILD session_019CjfB7TnqrweK5ngBHPyJm | RD-FIX (fresh reviewer agent) | 2026-12-27 | `g1-words/ws9` |
 | RD1-VERIFY-WS1-CONNEC | Reading comprehension | 1 | VERIFY (look) | 2 | WS1-CONNEC (session_01CJTs1fjDA4DPEqJgaU7aDy (branch claude/charming-meitner-a2anzp): parts/ends game halves DONE; WS1-VERIFY DONE; WS678 checks DONE (review handed to WS78-REV); WS45 checks found done; RD5-BUILD r5-4..r5-7 BUILT 14:00 (fresh review running); now MK-FIX g0-math/say10 re-review (claimed 14:15 UTC; L-K1 quiet since 12-20 23:55, MK-FIX seat since 05:13; both must-fixes of l-k1-kcount-rev1 already in the code); RD5-FIX r5-1..r5-3 must-fixes of rd-build-5a-r5.json (claimed 14:35 UTC; RD-BUILD-5A quiet since 04:59, review 06:23 not acted on); RD12-FIX reading r1-3 r1-4 r2-2 r2-3 r2-5 (claimed 15:45 UTC; RD-BUILD/RD-BUILD-2A quiet since 05:36, reviews rd16-fresh, rdb-fresh, rd-build-2a-r2 not acted on); RD-VERIFY t-pages: VERIFY (checks) replay + rules check of the Review Room pages in RD2-RD8-VERIFY-RD-CORE (claimed 16:45 UTC; RD-CORE quiet since 03:16, RR-TRY6 since 13:19)) | WS4 | 2026-12-27 | `reading/r1-3` `reading/r1-4` |
 | RD1-VERIFY-RD-CORE | Reading comprehension | 1 | VERIFY (look) | 3 | RD-CORE (session_01XZmJ1bhUQE5MBBdj2xMxA1 (branch claude/core-rd, merged into v2-all 81d040bb3): the 51 Review Room pages reading/t00NN and the r1-r6 pages (rd-unit.js)) | RD-FIX | 2026-12-27 | `reading/r1-1` `reading/r1-2` `reading/r1-5` |
 | RD2-VERIFY-WS1-CONNEC | Reading comprehension | 2 | VERIFY (checks) | 7 | WS1-CONNEC (session_01CJTs1fjDA4DPEqJgaU7aDy (branch claude/charming-meitner-a2anzp): parts/ends game halves DONE; WS1-VERIFY DONE; WS678 checks DONE (review handed to WS78-REV); WS45 checks found done; RD5-BUILD r5-4..r5-7 BUILT 14:00 (fresh review running); now MK-FIX g0-math/say10 re-review (claimed 14:15 UTC; L-K1 quiet since 12-20 23:55, MK-FIX seat since 05:13; both must-fixes of l-k1-kcount-rev1 already in the code); RD5-FIX r5-1..r5-3 must-fixes of rd-build-5a-r5.json (claimed 14:35 UTC; RD-BUILD-5A quiet since 04:59, review 06:23 not acted on); RD12-FIX reading r1-3 r1-4 r2-2 r2-3 r2-5 (claimed 15:45 UTC; RD-BUILD/RD-BUILD-2A quiet since 05:36, reviews rd16-fresh, rdb-fresh, rd-build-2a-r2 not acted on); RD-VERIFY t-pages: VERIFY (checks) replay + rules check of the Review Room pages in RD2-RD8-VERIFY-RD-CORE (claimed 16:45 UTC; RD-CORE quiet since 03:16, RR-TRY6 since 13:19)) | WS4 | 2026-12-26 | `reading/r2-5` `reading/t0001` `reading/t0009` `reading/t0016` `reading/t0023` `reading/t0030` `reading/t0037` |
@@ -172,12 +172,11 @@ Required: Math, Word Study and Spelling, Grammar, capitals and punctuation, Read
 
 | Next step | Rungs |
 |---|---|
-| a person looks at 1366 and phone size | 695 |
+| a person looks at 1366 and phone size | 696 |
 | fix the rules it fails | 79 |
 | write and build the lesson | 3 |
 | run the rules check (audit.py) | 2 |
 | wire its game half (half.js) | 1 |
-| move onto the shared stage (a reading/ page), then the rules check | 1 |
 
 ## Math, Kindergarten
 
@@ -977,7 +976,7 @@ Required: Math, Word Study and Spelling, Grammar, capitals and punctuation, Read
 | RDG.L01.03 | Words from the word bank in a story | `/reading/r1-3.html` | yes | meets | yes, none below 3 | yes: The Word Tower | yes | yes (robot, 2026-12-22) | **VERIFY (look)** | rules 152c4a73a, play fd941377a: kept, files unchanged | a person looks at 1366 and phone size | A8/J3 (Review Rooms) |
 | RDG.L01.04 | Retell: first, next, last | `/reading/r1-4.html` | yes | meets | yes, none below 3 | yes: The Word Tower | yes | yes (robot, 2026-12-22) | **VERIFY (look)** | rules e18aa6cd6, play 5dbfb0548: kept, files unchanged | a person looks at 1366 and phone size | A8/J3 (Review Rooms) |
 | RDG.L01.05 | The middah in the story (chesed, bikur cholim) | `/reading/r1-5.html` | yes | meets | yes, none below 3 | yes: The Word Tower | yes | yes (robot, 2026-12-22) | **VERIFY (look)** | rules e0ccbf0b1, play db009043a: kept, files unchanged | a person looks at 1366 and phone size | A8/J3 (Review Rooms) |
-|  | Add the E: make words with the quiet e | `T-0002` | yes (Review Room T-0002) | — | — | none | — | — | **BUILD** | Review Room only: build it on the shared stage (a reading/ page) | move onto the shared stage (a reading/ page), then the rules check | A8/J3 (Review Rooms) |
+|  | Add the E: make words with the quiet e | `/g1-words/ws9.html` | yes | meets | yes, none below 3 | yes: Snowline | yes | yes (robot, 2026-12-22) | **VERIFY (look)** | rules f26fcb754, play 9d99b60ea: kept, files unchanged | a person looks at 1366 and phone size | A8/J3 (Review Rooms) |
 
 ## Reading comprehension, Grade 2
 

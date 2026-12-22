@@ -1226,17 +1226,17 @@
   "due": "2026-12-27"
  },
  {
-  "id": "RD1-BUILD-RD-CORE",
+  "id": "RD1-VERIFY",
   "sn": "Reading comprehension",
   "g": "1",
-  "m": "BUILD",
+  "m": "VERIFY (look)",
   "n": 1,
   "ids": [
-   "T-0002"
+   "g1-words/ws9"
   ],
-  "owner": "RD-CORE",
-  "rev": "RD-FIX",
-  "due": "2026-12-25"
+  "owner": "RD-BUILD session_019CjfB7TnqrweK5ngBHPyJm",
+  "rev": "RD-FIX (fresh reviewer agent)",
+  "due": "2026-12-27"
  },
  {
   "id": "RD1-VERIFY-WS1-CONNEC",
