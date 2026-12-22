@@ -733,9 +733,9 @@
   "g10_interesting": 4,
   "g11_connection": 5,
   "g12_independentProof": 4,
-  "scoredBy": "fresh reviewer, delta review of changedQs (did not write it)",
+  "scoredBy": "fresh reviewer agent for session_016N866w1UakZ7PjeXrUbgpR, re-review rr-g68-fresh2.json (did not write or fix it)",
   "scoredVersion": 3,
-  "date": "2026-12-18",
+  "date": "2026-12-22",
   "fixedAfterScoring": [
    "1. Because 'why' no longer cites Japan: California and Eretz Yisroel are two examples of one kind of edge.",
    "2. Right choices reworded as conclusions: last-sentence ask ('It takes you back to the start of the article.') and the because tile ('It opens by asking, and every part after that explains').",
@@ -853,6 +853,10 @@
    },
    {
     "q": "What job does the first sentence do?",
+    "ok": "yes"
+   },
+   {
+    "q": "How is the whole article built? Say it with proof.",
     "ok": "yes"
    }
   ],

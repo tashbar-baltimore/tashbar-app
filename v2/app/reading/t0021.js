@@ -284,7 +284,7 @@ RDR(Object.assign({ code: 'RDG.RR0021.L07', game: { game: 'word-tower', skill: '
    "type": "page",
    "pic": "/pics/round-wall-clock-white.webp",
    "alt": "A round clock with a white face and black hands.",
-   "text": "Elchonon glanced at the round clock on the wall. It said 4:00. Candle lighting was in twenty-two minutes.\n\nHe thought about the long walk home. It was eight blocks in the drifts. The plow track on the avenue was already filling with new snow. It had taken him fifty minutes to get here. Through the window, the sky was turning gray, and every minute the gray got darker.\n\n\"I have to go,\" he said. But he did not move.",
+   "text": "Elchonon glanced at the round clock on the wall. It said 4:00. Candle lighting was in twenty-eight minutes.\n\nHe thought about the long walk home. It was eight blocks in the drifts. The plow track on the avenue was already filling with new snow. It had taken him fifty minutes to get here. Through the window, the sky was turning gray, and every minute the gray got darker.\n\n\"I have to go,\" he said. But he did not move.",
    "ask": {
     "q": "Why can't Elchonon simply walk home now?",
     "choices": [
@@ -294,7 +294,7 @@ RDR(Object.assign({ code: 'RDG.RR0021.L07', game: { game: 'word-tower', skill: '
     ],
     "answer": "The deep snow and the early sunset leave too little time.",
     "proof": [
-     "Candle lighting was in twenty-two minutes.",
+     "Candle lighting was in twenty-eight minutes.",
      "It had taken him fifty minutes to get here."
     ],
     "proofAll": true,

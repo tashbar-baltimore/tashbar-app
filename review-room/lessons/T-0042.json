@@ -324,11 +324,11 @@
    "ask": {
     "q": "Both tell about limits on the catch. How does each author shape that fact?",
     "choices": [
-     "One explains why they exist; one just lists them.",
-     "Both explain that limits keep enough females to lay eggs.",
-     "Both list the limits and give no reason."
+     "The article tells why there are limits. The waterman only lists them.",
+     "The waterman tells why there are limits. The article only lists them.",
+     "Neither one tells why there are limits."
     ],
-    "answer": "One explains why they exist; one just lists them.",
+    "answer": "The article tells why there are limits. The waterman only lists them.",
     "proof": [
      [
       "The count helps Maryland and Virginia decide how many crabs watermen may take, especially how many females, so enough remain to lay eggs."
@@ -774,9 +774,9 @@
   "g10_interesting": 4,
   "g11_connection": 5,
   "g12_independentProof": 4,
-  "scoredBy": "fresh reviewer, delta review of changedQs (did not write it)",
-  "scoredVersion": 5,
-  "date": "2026-12-18",
+  "scoredBy": "fresh reviewer agent for session_016N866w1UakZ7PjeXrUbgpR, re-review rr-g68-fresh2.json (did not write or fix it)",
+  "scoredVersion": 6,
+  "date": "2026-12-22",
   "wrongAnswers": [],
   "proofCheck": [
    {
@@ -861,6 +861,10 @@
     "q": "What does each author follow?",
     "ok": "yes",
     "note": "Each proof group together shows facts vs one soldier's night; wrong choices are too narrow details."
+   },
+   {
+    "q": "Dovid says: “Both texts are about crabs, so they say the same thing.” Is he right? Pick your answer. Then pick the line that proves it.",
+    "ok": "yes"
    }
   ],
   "mustFix": [],

@@ -208,7 +208,7 @@ RDR(Object.assign({ code: 'RDG.RR0050.L08', game: { game: 'word-tower', skill: '
    "alt": "Five younger boys around a kitchen table make a club newsletter with paper and pencils.",
    "text": "To them I want to say one thing. A newspaper is a promise. It is a promise to the reader that you looked carefully, that you were fair, and that you told the truth, even when the truth was not exciting.\n\nThat promise is not only for newspapers. It is a good promise for a whole life.",
    "ask": {
-    "q": "Akiva starts with a newspaper's promise. Where does he take that word?",
+    "q": "Akiva starts with a newspaper's promise. What does he say the promise is for, in the end?",
     "choices": [
      "From newspapers to a whole way of living.",
      "From being fair to being exciting, like a good story.",
@@ -216,13 +216,14 @@ RDR(Object.assign({ code: 'RDG.RR0050.L08', game: { game: 'word-tower', skill: '
     ],
     "answer": "From newspapers to a whole way of living.",
     "proof": [
-     "It is a good promise for a whole life."
+     "It is a good promise for a whole life.",
+     "That promise is not only for newspapers."
     ],
     "pickHint": "Read the last two lines. Is the promise only for reporters?",
     "hint": "Tap the line that takes the promise further.",
     "twin": {
      "text": "Zeidy fixed old clocks. He would say, “A clock must be wound every day, or it stops.” Then he winked. “Same with a good habit.”",
-     "q": "Zeidy starts with winding a clock. Where does he take that idea?",
+     "q": "Zeidy starts with winding a clock. What does he say it is like, in the end?",
      "choices": [
       "From clocks to the habits people keep.",
       "From one clock to a whole shop of clocks.",

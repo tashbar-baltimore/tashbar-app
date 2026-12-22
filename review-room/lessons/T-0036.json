@@ -861,9 +861,9 @@
   "g10_interesting": 4,
   "g11_connection": 5,
   "g12_independentProof": 4,
-  "scoredBy": "fresh reviewer (did not write it)",
-  "scoredVersion": 2,
-  "date": "2026-12-15",
+  "scoredBy": "fresh reviewer agent for session_016N866w1UakZ7PjeXrUbgpR, re-review rr-g68-fresh2.json (did not write or fix it)",
+  "scoredVersion": 3,
+  "date": "2026-12-22",
   "fixedAfterScoring": [
    "Sections 6/7: 'Share every failure openly...' and 'A failure that is hidden teaches no one.' now count as proof.",
    "Sections 6/7: absurd wrong choices replaced (one true but weaker: the collapse was filmed; one a misreading of rule 3).",
@@ -994,6 +994,14 @@
    },
    {
     "q": "What does the story give you that the news report does not?",
+    "ok": "yes"
+   },
+   {
+    "q": "How is the report built, and why? Say it with proof.",
+    "ok": "yes"
+   },
+   {
+    "q": "How is Two Cities built, and why? Say it with proof.",
     "ok": "yes"
    }
   ],

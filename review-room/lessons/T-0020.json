@@ -750,9 +750,9 @@
   "g10_interesting": 4,
   "g11_connection": 5,
   "g12_independentProof": 4,
-  "scoredBy": "fresh reviewer, delta review of changedQs (did not write it)",
+  "scoredBy": "fresh reviewer agent for session_016N866w1UakZ7PjeXrUbgpR, re-review rr-g68-fresh2.json (did not write or fix it)",
   "scoredVersion": 7,
-  "date": "2026-12-18",
+  "date": "2026-12-22",
   "fixedAfterScoring": [
    "15 Dec 2026: audit upgrade: review page from Grade 5, 11 twins with two twins scenes, a build-the-because scene, hook cut to 40 words, balanced answer lengths.",
    "15 Dec 2026 upgrade review: every must-fix and the should-fixes applied.",
@@ -876,6 +876,14 @@
    },
    {
     "q": "Once the message is decoded, what does it do to the plot?",
+    "ok": "yes"
+   },
+   {
+    "q": "What do the boys find on the program that tells them where to look next?",
+    "ok": "yes"
+   },
+   {
+    "q": "Why did the shamash hide his key behind a code? Say it with proof.",
     "ok": "yes"
    }
   ],

@@ -792,9 +792,9 @@
   "g10_interesting": 4,
   "g11_connection": 5,
   "g12_independentProof": 4,
-  "scoredBy": "fresh reviewer, delta review of changedQs (did not write it)",
-  "scoredVersion": 4,
-  "date": "2026-12-18",
+  "scoredBy": "fresh reviewer agent for session_016N866w1UakZ7PjeXrUbgpR, re-review rr-g68-fresh2.json (did not write or fix it)",
+  "scoredVersion": 5,
+  "date": "2026-12-22",
   "fixedAfterScoring": [
    "Section 3 start: right choice now says the groups lived side by side (the text says 'in many areas', not every town).",
    "Section 3 next paragraph and the ending: absurd wrong choices replaced; one is now true but weaker (the name of the test; how young the Pioneers were).",
@@ -919,6 +919,10 @@
    },
    {
     "q": "How does the start of section 3 answer section 2?",
+    "ok": "yes"
+   },
+   {
+    "q": "How is the whole article built? Say it with proof.",
     "ok": "yes"
    }
   ],

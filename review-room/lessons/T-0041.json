@@ -723,9 +723,9 @@
   "g10_interesting": 4,
   "g11_connection": 5,
   "g12_independentProof": 4,
-  "scoredBy": "fresh reviewer, delta review of changedQs (did not write it)",
+  "scoredBy": "fresh reviewer agent for session_016N866w1UakZ7PjeXrUbgpR, re-review rr-g68-fresh2.json (did not write or fix it)",
   "scoredVersion": 5,
-  "date": "2026-12-18",
+  "date": "2026-12-22",
   "wrongAnswers": [],
   "proofCheck": [
    {
@@ -828,6 +828,10 @@
     "q": "Why does Eli say scores can go online fast?",
     "ok": "yes",
     "note": "Proof is now only the sentence that shows the reason; choices same shape and length."
+   },
+   {
+    "q": "Is Akiva's answer about money backed? Say it with his exact words.",
+    "ok": "yes"
    }
   ],
   "mustFix": [],

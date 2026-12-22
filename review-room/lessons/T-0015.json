@@ -696,9 +696,9 @@
   "g10_interesting": 4,
   "g11_connection": 5,
   "g12_independentProof": 4,
-  "scoredBy": "fresh reviewer, delta review of changedQs (did not write it)",
-  "scoredVersion": 8,
-  "date": "2026-12-18",
+  "scoredBy": "fresh reviewer agent for session_016N866w1UakZ7PjeXrUbgpR, re-review rr-g68-fresh2.json (did not write or fix it)",
+  "scoredVersion": 9,
+  "date": "2026-12-22",
   "fixedAfterScoring": [
    "14 Dec 2026: audit upgrade: review page from Grade 7, 9 twins with two twins scenes, a build-the-because scene, hook cut to 40 words, balanced answer lengths, wrong choices about things on the page; suitcase and apple pictures shown after he answers.",
    "15 Dec 2026 upgrade review: both must-fixes and most should-fixes applied.",
@@ -813,6 +813,14 @@
     "q": "A reader says, 'Yitzy was unlucky to miss his van.' What does the story show?",
     "ok": "yes",
     "note": "Both proof sentences together show he chose to stay and was glad; wrong choices ruled out."
+   },
+   {
+    "q": "Pick the fair summary of this page, with no opinions.",
+    "ok": "yes"
+   },
+   {
+    "q": "What does Benny's trip mean? Say it with the best proof.",
+    "ok": "yes"
    }
   ],
   "mustFix": [],

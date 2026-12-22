@@ -677,9 +677,9 @@
   "g10_interesting": 4,
   "g11_connection": 5,
   "g12_independentProof": 4,
-  "scoredBy": "fresh reviewer (did not write it)",
-  "scoredVersion": 4,
-  "date": "2026-12-15",
+  "scoredBy": "fresh reviewer agent for session_016N866w1UakZ7PjeXrUbgpR, re-review rr-g68-fresh2.json (did not write or fix it)",
+  "scoredVersion": 5,
+  "date": "2026-12-22",
   "fixedAfterScoring": [
    "15 Dec 2026: audit upgrade: review page from Grade 7, 9 twins with two twins scenes, a build-the-because scene, hook cut to 40 words, a hint that no longer quotes the proof, balanced answer lengths.",
    "15 Dec 2026 upgrade review: every must-fix and the should-fixes applied.",
@@ -785,6 +785,10 @@
    },
    {
     "q": "What decision does the talk lead to?",
+    "ok": "yes"
+   },
+   {
+    "q": "Why was Eli wrong to blame Benny? Say it with proof.",
     "ok": "yes"
    }
   ],

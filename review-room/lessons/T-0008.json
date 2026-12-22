@@ -652,9 +652,9 @@
   "g10_interesting": 4,
   "g11_connection": 4,
   "g12_independentProof": 4,
-  "scoredBy": "fresh reviewer, delta review of changedQs (did not write it)",
-  "scoredVersion": 5,
-  "date": "2026-12-18",
+  "scoredBy": "fresh reviewer agent for session_016N866w1UakZ7PjeXrUbgpR, re-review rr-g68-fresh2.json (did not write or fix it)",
+  "scoredVersion": 6,
+  "date": "2026-12-22",
   "wrongAnswers": [],
   "proofCheck": [
    {
@@ -749,6 +749,14 @@
    },
    {
     "q": "Which detail is true but says nothing about saving money?",
+    "ok": "yes"
+   },
+   {
+    "q": "Yoni's point: a loan helps a person earn his own living again. Which detail proves it best?",
+    "ok": "yes"
+   },
+   {
+    "q": "Does Mr. Abergel's trust pay off? Say it with the strongest proof.",
     "ok": "yes"
    }
   ],

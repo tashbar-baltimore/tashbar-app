@@ -197,7 +197,10 @@
     var tryMore = function () { var n = Math.min(tryNeed(), Math.max(0, bank.length - 12 + (checkS ? checkS.asks.length : 0))); return n ? bank.splice(bank.length - n, n) : []; };
     var bk = 0, fromBank = function (n) { var out = []; while (out.length < n && bk < bank.length) { var m = bank[bk++]; var it = askItem(m.s.text, { src: pic(m.s.pic), alt: m.s.alt }, m.a, { hint: false }); delete it.hint; out.push(it); } return out; };
     var used = {}, fresh = function (n) { var out = []; twPool().forEach(function (t) { if (out.length < n && !used[t[0].text]) { used[t[0].text] = 1; out.push(t); } }); if (out.length < n) { used = {}; } return out.map(function (t) { var it = twinItem(t[0], null, t[1]); delete it.hint; return it; }); };
-    var checkSet = function () { var w = set++;
+    var pend = null, checkSet = function () {   /* RR-PLAYER: PV.check asks again when a question has the same words as the one before (a new story, same question): give the same set in a new order, never use up new stories on a retry (t0012 had a check of 3) */
+      if (pend && !pend.used) return shuf(pend.items);
+      var out = checkSet0(); pend = { items: out, used: false }; out.forEach(function (it) { var d = it.draw; it.draw = function () { pend.used = true; return d.apply(this, arguments); }; }); return out; };
+    var checkSet0 = function () { var w = set++;
       if (w === 0) { var a = shuf(checkS.asks).map(function (a) { var it = askItem(checkS.text, { src: pic(checkS.pic), alt: checkS.alt }, a, { hint: false }); delete it.hint; return it; }); a = a.concat(fromBank(6 - a.length)); return a.concat(fresh(Math.max(0, 6 - a.length))); }
       if (bk >= bank.length && bank.length >= 6) bk = 0;   /* set C, after he learns it again: the bank from the top (set A's new stories, not set B's) */
       var b = fromBank(6); return b.concat(fresh(6 - b.length)); };

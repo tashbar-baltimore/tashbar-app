@@ -596,9 +596,9 @@
   "g10_interesting": 4,
   "g11_connection": 4,
   "g12_independentProof": 4,
-  "scoredBy": "fresh reviewer, delta review of changedQs (did not write it)",
-  "scoredVersion": 6,
-  "date": "2026-12-18",
+  "scoredBy": "fresh reviewer agent for session_016N866w1UakZ7PjeXrUbgpR, re-review rr-g68-fresh2.json (did not write or fix it)",
+  "scoredVersion": 7,
+  "date": "2026-12-22",
   "wrongAnswers": [],
   "proofCheck": [
    {
@@ -685,6 +685,10 @@
     "q": "How does Mendy feel about the cholent?",
     "ok": "yes",
     "note": "All three same shape; Worried is the father's feeling, Annoyed from 'up before dawn'; proof alone shows he loves the smell."
+   },
+   {
+    "q": "How does Nachum see Zeidy's sale? Say it with proof.",
+    "ok": "yes"
    }
   ],
   "mustFix": [],

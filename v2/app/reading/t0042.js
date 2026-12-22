@@ -248,11 +248,11 @@ RDR(Object.assign({ code: 'RDG.RR0042.L07', game: { game: 'word-tower', skill: '
    "ask": {
     "q": "Both tell about limits on the catch. How does each author shape that fact?",
     "choices": [
-     "One explains why they exist; one just lists them.",
-     "Both explain that limits keep enough females to lay eggs.",
-     "Both list the limits and give no reason."
+     "The article tells why there are limits. The waterman only lists them.",
+     "The waterman tells why there are limits. The article only lists them.",
+     "Neither one tells why there are limits."
     ],
-    "answer": "One explains why they exist; one just lists them.",
+    "answer": "The article tells why there are limits. The waterman only lists them.",
     "proof": [
      [
       "The count helps Maryland and Virginia decide how many crabs watermen may take, especially how many females, so enough remain to lay eggs."
