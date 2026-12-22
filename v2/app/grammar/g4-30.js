@@ -26,7 +26,7 @@ GRU({
     pic: '/pics/core-c45-b4-ch4-archive.webp', alt: 'The boys search the shelves of the city archive',
     pair: [{ text: 'They searched.' }, { text: 'They searched <b>carefully</b>.' }], point: '<b>Carefully</b> tells how they searched.',
     lines: ['They searched.', 'They searched <b>carefully</b>.', 'Today: words that tell how, when or where.'] },
-  hookb: P(HOW, '<b>The boys searched carefully.</b>', ['boys', 'searched', 'carefully'], 2, '<b>Carefully</b> tells how they searched.', { pay: 'Carefully!' }),
+  hookb: P(HOW, '<b>The neighbors searched carefully.</b>', ['neighbors', 'searched', 'carefully'], 2, '<b>Carefully</b> tells how they searched.', { pay: 'Carefully!' }),
   warm: [
     P('Which word is a verb?', '<b>Dovid opened the box.</b>', ['Dovid', 'opened', 'box'], 1, '<b>Opened</b> is what he did.'),
     P('Which word fits?', '<b>This clue is ___ than that one.</b>', ['best', 'gooder', 'better'], 2, 'Two clues: <b>better</b>.')
@@ -53,13 +53,13 @@ GRU({
     P(HOW, '<b>Zeidy turned the page gently.</b>', ['gently', 'page', 'turned'], 0, '<b>Gently</b> tells how he turned it.'),
     T('Yehuda wrote neatly and spoke softly.', ['neatly', 'softly'], 'Tap the 2 words that tell how.', '<b>Neatly</b>: how he wrote. <b>Softly</b>: how he spoke.'),
     P(FIT, '<b>The old map tore, so Dovid held it ___.</b>', ['carefully', 'careful', 'care'], 0, 'How he held it: <b>carefully</b>.'),
-    P(HOW, '<b>The boys walked quickly to the shul.</b>', ['walked', 'quickly', 'shul'], 1, '<b>Quickly</b> tells how they walked.'),
+    P(HOW, '<b>The students walked quickly to the shul.</b>', ['students', 'quickly', 'walked'], 1, '<b>Quickly</b> tells how they walked.'),
     P(FIT, '<b>Shh! Please read ___.</b>', ['quiet', 'quietly', 'quietness'], 1, 'How to read: <b>quietly</b>.'),
     T('Nosson smiled kindly and waved happily.', ['kindly', 'happily'], 'Tap the 2 words that tell how.', '<b>Kindly</b>: how he smiled. <b>Happily</b>: how he waved.')
   ],
   L2: [
     P('Which word tells when?', '<b>Abba will call us later.</b>', ['call', 'later', 'us'], 1, '<b>Later</b> tells when he will call.'),
-    P('Which word tells where?', '<b>The boys played outside.</b>', ['boys', 'played', 'outside'], 2, '<b>Outside</b> tells where they played.'),
+    P('Which word tells where?', '<b>The brothers played outside.</b>', ['brothers', 'played', 'outside'], 2, '<b>Outside</b> tells where they played.'),
     T('Yesterday we searched upstairs.', ['Yesterday', 'upstairs'], 'Tap the 2 adverbs.', '<b>Yesterday</b>: when. <b>Upstairs</b>: where.'),
     P('Which word tells when?', '<b>Today the archive opens.</b>', ['archive', 'opens', 'Today'], 2, '<b>Today</b> tells when it opens.'),
     P('Which word tells where?', '<b>Please put the box here.</b>', ['here', 'put', 'box'], 0, '<b>Here</b> tells where to put it.'),
@@ -92,9 +92,9 @@ GRU({
     P('Which one is in the right order?', '', ['a small old box', 'an old small box', 'a small box old'], 0, 'Size before age: <b>a small old box</b>.')
   ],
   check: [
-    P(HOW, '<b>Tzvi packed the box carefully.</b>', ['packed', 'carefully', 'box'], 1, '<b>Carefully</b> tells how he packed.'),
+    P(HOW, '<b>Tzvi wrapped the notebooks carefully.</b>', ['wrapped', 'carefully', 'notebooks'], 1, '<b>Carefully</b> tells how he wrapped them.'),
     P('Which word tells when?', '<b>We will eat soon.</b>', ['eat', 'will', 'soon'], 2, '<b>Soon</b> tells when we will eat.'),
-    P('Which word tells where?', '<b>The coats are upstairs.</b>', ['upstairs', 'coats', 'are'], 0, '<b>Upstairs</b> tells where they are.'),
+    P('Which word tells where?', '<b>The raincoats are upstairs.</b>', ['upstairs', 'raincoats', 'are'], 0, '<b>Upstairs</b> tells where they are.'),
     T('Avrumi ran outside and shouted loudly.', ['outside', 'loudly'], 'Tap the 2 adverbs.', '<b>Outside</b>: where. <b>Loudly</b>: how.'),
     B('Zeidy spoke softly.', AB, 'How he spoke: <b>softly</b>.', ['soft'], { show: S('Zeidy spoke ___. (soft + -ly)') }),
     P(FIT, '<b>The baby is sleeping. Walk ___.</b>', ['quiet', 'quietly', 'quietness'], 1, 'How to walk: <b>quietly</b>.'),
