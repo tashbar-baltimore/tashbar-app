@@ -194,10 +194,9 @@
   "sn": "Math",
   "g": "4",
   "m": "FIX",
-  "n": 2,
+  "n": 1,
   "ids": [
-   "g5-math/div6b",
-   "g4-math/adec5"
+   "g5-math/div6b"
   ],
   "owner": "G4-FIX",
   "rev": "COORD",
@@ -238,7 +237,7 @@
   "sn": "Math",
   "g": "4",
   "m": "VERIFY (checks)",
-  "n": 9,
+  "n": 10,
   "ids": [
    "g4-math/add5",
    "g4-math/sub5",
@@ -248,6 +247,7 @@
    "g4-math/div5a",
    "g4-math/div5b",
    "g4-math/shp5",
+   "g4-math/adec5",
    "g4-math/grid5"
   ],
   "owner": "G4-FIX",
@@ -480,10 +480,10 @@
   "due": "2026-12-25"
  },
  {
-  "id": "WSK-VERIFY-WSK-GAME",
+  "id": "WSK-FIX-WSK-GAME",
   "sn": "Word Study and Spelling",
   "g": "K",
-  "m": "VERIFY (checks)",
+  "m": "FIX",
   "n": 26,
   "ids": [
    "k-read/r21",
@@ -515,7 +515,7 @@
   ],
   "owner": "WSK-GAME",
   "rev": "WS4",
-  "due": "2026-12-26"
+  "due": "2026-12-25"
  },
  {
   "id": "WS1-FIX-WS1-CONNEC",
@@ -1006,62 +1006,46 @@
   "due": "2026-12-27"
  },
  {
-  "id": "GR4-FIX-GR4-FIX",
-  "sn": "Grammar, capitals and punctuation",
-  "g": "4",
-  "m": "FIX",
-  "n": 14,
-  "ids": [
-   "grammar/g4-2",
-   "grammar/g4-4",
-   "grammar/g4-6",
-   "grammar/g4-13",
-   "grammar/g4-20",
-   "grammar/g4-21",
-   "grammar/g4-22",
-   "grammar/g4-26",
-   "grammar/g4-30",
-   "grammar/g4-32",
-   "grammar/g4-34",
-   "grammar/g4-37",
-   "grammar/g4-39",
-   "grammar/g4-40"
-  ],
-  "owner": "GR4-FIX",
-  "rev": "GR-BUILD",
-  "due": "2026-12-25"
- },
- {
   "id": "GR4-VERIFY-GR4-FIX",
   "sn": "Grammar, capitals and punctuation",
   "g": "4",
   "m": "VERIFY (checks)",
-  "n": 24,
+  "n": 34,
   "ids": [
    "grammar/g4-1",
    "grammar/g4-3",
    "grammar/g4-5",
+   "grammar/g4-6",
    "grammar/g4-7",
    "grammar/g4-9",
    "grammar/g4-10",
    "grammar/g4-11",
    "grammar/g4-12",
+   "grammar/g4-13",
    "grammar/g4-14",
    "grammar/g4-15",
    "grammar/g4-16",
    "grammar/g4-17",
    "grammar/g4-18",
    "grammar/g4-19",
+   "grammar/g4-20",
+   "grammar/g4-21",
+   "grammar/g4-22",
    "grammar/g4-23",
    "grammar/g4-24",
    "grammar/g4-25",
+   "grammar/g4-26",
    "grammar/g4-27",
    "grammar/g4-28",
    "grammar/g4-29",
+   "grammar/g4-30",
    "grammar/g4-31",
    "grammar/g4-33",
+   "grammar/g4-34",
    "grammar/g4-36",
-   "grammar/g4-38"
+   "grammar/g4-38",
+   "grammar/g4-39",
+   "grammar/g4-40"
   ],
   "owner": "GR4-FIX",
   "rev": "GR-BUILD",
@@ -1072,9 +1056,13 @@
   "sn": "Grammar, capitals and punctuation",
   "g": "4",
   "m": "VERIFY (look)",
-  "n": 2,
+  "n": 6,
   "ids": [
+   "grammar/g4-2",
+   "grammar/g4-4",
    "grammar/g4-8",
+   "grammar/g4-32",
+   "grammar/g4-37",
    "grammar/g4-35"
   ],
   "owner": "GR4-FIX",
