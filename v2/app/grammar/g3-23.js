@@ -84,7 +84,7 @@ GRU({
   mixed: [
     P(PL('half'), '', ['halves', 'halfs', 'halfes'], 0, 'Half ends in f: <b>halves</b>.'),
     P(PL('child'), '', ['childs', 'children', 'childrens'], 1, 'Child changes: <b>children</b>.'),
-    P('Which end mark fits?', '<p class="spsent">Eli asks:<br><b>Can you read to me</b></p>', ['.', '?', '!'], 1, 'It asks. A question mark.'),
+    P('Which end mark fits?', '<p class="spsent">Eli asks:<br><b>Can you read to me___</b></p>', ['.', '?', '!'], 1, 'It asks. A question mark.'),
     P('Which noun is abstract?', sh('The boys had fun in bed.'), ['boys', 'bed', 'fun'], 2, 'You cannot touch <b>fun</b>. It is a feeling.')
   ],
   check: [
