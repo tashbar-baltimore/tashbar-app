@@ -109,8 +109,15 @@
     setTimeout(next, 1700);   /* the first message comes when the banner has gone, so nothing covers it */
   }
   /* the lamp: where it is in the painting (the painting is mirrored: x 0.483 of its width, y 0.157 of its height), wherever it is cropped */
+  /* the phone: a tall message card leaves little sea; slide the painting up (at most 14% of it, the lamp may go under the HUD) so the boat keeps room */
+  function fitPhone() {
+    var p = $('#paint'), c = $('#card'); if (!p || !c) return; p.style.top = ''; if (!phone()) return;
+    var r = p.getBoundingClientRect(), cr = c.getBoundingClientRect(); if (!cr.height) return;
+    var need = r.top + r.height * 0.63 + 92 - (cr.top - 4), up = Math.max(0, Math.min(r.height * 0.14, need));
+    if (up > 0) p.style.top = (-up) + 'px';
+  }
   function place() {
-    var p = $('#paint'); if (!p || !R) return; var r = p.getBoundingClientRect(), k = Math.max(r.width / 825, r.height / 1100), ox = (r.width - 825 * k) / 2;
+    fitPhone(); var p = $('#paint'); if (!p || !R) return; var r = p.getBoundingClientRect(), k = Math.max(r.width / 825, r.height / 1100), ox = (r.width - 825 * k) / 2;
     R.lx = r.left + ox + 0.483 * 825 * k; R.ly = r.top + 0.157 * 1100 * k;
     var sc = $('#play'); sc.style.setProperty('--lx', R.lx + 'px'); sc.style.setProperty('--ly', R.ly + 'px');
     /* the gallery of the house (y 0.59 of the painting), between x 0.24 and 0.76: where the three lanterns hang */
@@ -196,7 +203,7 @@
       '<div class="wt-ask"><h2>' + esc(d[2]) + '</h2><button class="wt-say" aria-label="Hear it again">🔊</button></div>' +
       (clue ? '<p class="wt-hint">Tap the clue.</p><div class="wt-lanterns" id="lns"></div>' : kind === 'pick' ? '<div class="wt-lanterns">' + (cur.opts = shuf(d[3])).map(function (o, j) { return '<button class="wt-lantern c' + j + '" data-v="' + esc(o) + '"><span>' + esc(o) + '</span></button>'; }).join('') + '</div>'
         : '<p class="wt-hint">' + (kind === 'word' ? 'Tap the word to aim the light.' : 'Tap the sentence to aim the light.') + '</p>');
-    var gl0 = $('#gull'); if (gl0) gl0.classList.remove('shoo', 'flap', 'loop'); R.zoomed = false; seaBox(); boat(); rocks();
+    var gl0 = $('#gull'); if (gl0) gl0.classList.remove('shoo', 'flap', 'loop'); R.zoomed = false; place();
     $('#tag').textContent = R.final ? 'By the rocks: ' + (RUN - R.done) + ' to go' : 'Message ' + (R.done + 1) + ' of ' + RUN;
     cur.say = (d[1] ? d[1] + ' ' : '') + d[2] + (clue ? ' Tap the clue.' : ''); S.speak(cur.say);
     if (clue) { cur.opts = shuf(d[3]); $('#gal').innerHTML = ''; [].forEach.call(card.querySelectorAll('.wt-s'), function (b) { b.onclick = function () { clueTap(b); }; }); card.classList.remove('wt-in'); void card.offsetWidth; card.classList.add('wt-in'); return; }
