@@ -92,9 +92,9 @@ GRU({
     P(SA, '<b>The box had a lock. The lock was rusty.</b>', ['The box had a lock.', 'The box had a rusty lock.', 'The box had a lock, and the lock was rusty.'], 1, '<b>The box had a rusty lock.</b> Every fact, said once.'),
     P(SA, '<b>The boys climbed the stairs. The stairs were narrow.</b>', ['The boys climbed the narrow stairs.', 'The boys climbed, the stairs were narrow.', 'The boys climbed the stairs.'], 0, '<b>The boys climbed the narrow stairs.</b> Every fact, said once.'),
     P(SA, '<b>Nosson held the lamp. Tzvi Hirsch held the lamp.</b>', ['Nosson held the lamp, Tzvi Hirsch held it.', 'Nosson and Tzvi Hirsch held the lamp.', 'Tzvi Hirsch held the lamp.'], 1, 'Join the subjects: <b>Nosson and Tzvi Hirsch held the lamp.</b>'),
-    B('Zeidy found a tiny key.', CB, 'Move tiny in: <b>Zeidy found a tiny key.</b> Every fact, said once.', ['key'], { show: sp('Zeidy found a key. The key was tiny.') }),
+    B('Zeidy found a tiny key.', CB, 'Move tiny in: <b>Zeidy found a tiny key.</b> Every fact, said once.', ['was'], { show: sp('Zeidy found a key. The key was tiny.') }),
     B('Avrumi and Binyamin read the newspaper.', CB, 'Join the subjects: <b>Avrumi and Binyamin read the newspaper.</b>', ['reads'], { show: sp('Avrumi read the newspaper. Binyamin read the newspaper.'), alt: ['Binyamin and Avrumi read the newspaper.'] }),
-    B('Yehuda wiped the box and opened it.', CB, 'Join the verbs: <b>Yehuda wiped the box and opened it.</b>', ['Yehuda'], { show: sp('Yehuda wiped the box. Yehuda opened it.') })
+    B('Yehuda wiped the box and opened it.', CB, 'Join the verbs: <b>Yehuda wiped the box and opened it.</b>', [','], { show: sp('Yehuda wiped the box. Yehuda opened it.') })
   ],
   L3: [
     B('Zeidy found an old photo.', CB, 'Old starts with a vowel sound: <b>an old photo</b>.', ['a'], { show: sp('Zeidy found a photo. The photo was old.') }),
@@ -135,7 +135,7 @@ GRU({
     B('Tzvi Hirsch and Avrumi read the clue.', CB, 'Join the subjects.', ['reads'], { show: sp('Tzvi Hirsch read the clue. Avrumi read the clue.') }),
     W('Who is right?', 'Combine: <b>The key was tiny. The key opened the trunk.</b>', ['Tzvi Hirsch', 'The key was tiny, the key opened the trunk.<br>A comma joins them.'], ['Binyamin', 'The tiny key opened the trunk.<br>Move tiny in. Say key once.'], 1, 'Every fact, said once: <b>The tiny key opened the trunk.</b>', { c: ['Avrumi', 'The key opened the trunk.<br>Shorter is better.'] }),
     So('Sort: how do you combine them?', HB, [['Yehuda found a coin. The coin was gold.', 2], ['Abba sang. Zeidy sang.', 0], ['Nosson sat down. Nosson read.', 1]], 'One more word: <b>Yehuda found a gold coin.</b> Same verb: <b>Abba and Zeidy sang.</b> Same subject: <b>Nosson sat down and read.</b>'),
-    B('The boys climbed the narrow stairs.', CB, 'Move narrow in: <b>The boys climbed the narrow stairs.</b>', ['stairs'], { show: sp('The boys climbed the stairs. The stairs were narrow.') })
+    B('The boys climbed the narrow stairs.', CB, 'Move narrow in: <b>The boys climbed the narrow stairs.</b>', ['were'], { show: sp('The boys climbed the stairs. The stairs were narrow.') })
   ],
   done: { say: 'I can combine short sentences!', pic: '/pics/core-c45-b4-cover.webp', alt: 'The Map in Zeidy\'s Attic',
     made: 'The Crew\'s newsletter story', home: 'Say two short sentences about your room. Make them one.' }
