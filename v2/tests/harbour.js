@@ -89,6 +89,7 @@ module.exports = async function (browser) {
           const wrong = s.slip != null ? s.slip : fmt(s.k + (s.step || 10)); await pg.evaluate(v => window.__harbour.answer(v), String(wrong)); await pg.waitForTimeout(800);
           why = await pg.evaluate(() => (document.querySelector('.hb-why') || {}).textContent || '');
           continue; }
+        if (opt.clean) await pg.evaluate(() => { window.__harbour.state().R.chan.on = true; });   /* steady from lock 1: up to 5 buoy gates, so both a true and a wrong crossing always come */
         await pg.evaluate(v => window.__harbour.answer(v), String(s.ans)); await pg.waitForTimeout(1900);
       }
       if (errs.length) out.fails.push('Harbour ' + tag + ': page errors: ' + errs[0]);
