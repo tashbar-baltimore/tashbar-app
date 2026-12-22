@@ -14,12 +14,12 @@
     Avrumi: '/pics/core-c45-cast-avrumi.webp', 'Tzvi Hirsch': '/pics/core-c45-cast-tzvi.webp', Yehuda: '/pics/core-c45-cast-yehuda.webp', Binyamin: '/pics/core-c45-cast-binyamin.webp' };
   var strip = function (h) { return String(h).replace(/<[^>]+>/g, ''); };
   /* split a text into tappable words, keeping the marks after each word (as the Word Study proofread note does) */
-  var split = function (text) { var cards = [], tail = [];
+  var split = function (text) { var cards = [], tail = [], lead = '';   /* lead: an opening quote on the first word (WS1-CONNEC 2026-12-22, it was dropped) */
     text.split(/\s+/).forEach(function (t) { var m = t.match(/^(["“]?)([A-Za-z0-9'’]+)([.,!?"”]*)$/); if (!m) { if (tail.length) tail[tail.length - 1] += t + ' '; return; }
-      if (m[1] && tail.length) tail[tail.length - 1] += m[1]; cards.push(m[2]); tail.push((m[3] || '') + ' '); });
-    return { cards: cards, tail: tail }; };
+      if (m[1]) { if (tail.length) tail[tail.length - 1] += m[1]; else lead = m[1]; } cards.push(m[2]); tail.push((m[3] || '') + ' '); });
+    return { cards: cards, tail: tail, lead: lead }; };
   window.GR = {
-    tap: function (text, find, say, why, o) { var s = split(text); return Object.assign({ kind: 'findall', inline: true, mark: /wrong|mistake/i.test(say) ? 'fix' : 'find', cards: s.cards, tail: s.tail, find: find.slice(), say: say, why: why, short: strip(text), ansText: find.join(', ') }, o || {}); },
+    tap: function (text, find, say, why, o) { var s = split(text); return Object.assign({ kind: 'findall', inline: true, lead: s.lead, mark: /wrong|mistake/i.test(say) ? 'fix' : 'find', cards: s.cards, tail: s.tail, find: find.slice(), say: say, why: why, short: strip(text), ansText: find.join(', ') }, o || {}); },
     build: function (n, say, why, extra, o) { return Object.assign({ kind: 'wbuild', n: n, extra: extra || [], low: !NAMES.test(String(n).split(' ')[0]), say: say || 'Build the sentence.', why: why || ('The sentence: <b>' + n + '</b>'), short: 'Build: ' + n, ansText: n }, o || {}); },
     find: function (say, cards, find, why, o) { return Object.assign({ kind: 'findall', say: say, cards: cards, find: find, why: why, short: cards.join(' / '), ansText: find.join(' ') }, o || {}); },
     spell: function (w, say, sent, why, o) { return Object.assign({ kind: 'spell', n: w, say: say || 'Listen. Spell the word.', sent: sent, hear: w + '. ' + (sent ? sent.replace('___', w) + ' ' + w + '.' : ''), why: why, short: 'Spell "' + w + '"', ansText: w }, o || {}); },

@@ -39,10 +39,14 @@
   needs to be emailed to the image account by someone who has its address; when they arrive, add them to art/ + catalog, show them
   in r5-1 (scene and the Match-each-part screens), replay, and ask a fresh review of pictures/feel.
 
+- **RD12-FIX** (claimed 15:45; RD-BUILD-2A quiet since 05:36): r1-4 rule 12 (first/last as 3-choice picks) -> meets every rule;
+  r1-3 bank holds every keyed word -> rd12-fix-rev1 Pass, meets every rule; r2-3 quote marks -> Pass, meets every rule;
+  r2-5 quote marks + floor marks -> meets every rule; r2-2 quote marks, teach 2 highlights [9,10]/[1..6], floor marks, R2-2 item 5.
+  Shared engine fix (small, additive): gr-unit.js `split` keeps an opening quote on the first word (`lead`), pv.js draws `it.lead`
+  before inline tap words (grammar/g5-5 replayed as a smoke test, 0 fails). Narrow re-review of r2-2/r2-5 running -> rd12-fix-rev2.json.
+
 ## Next step
-Grade 5 reading r5-1..r5-7 is done except r5-1's art. Claim the next stalled task (check STATUS and monday.json activity first).
-Shoulds not done (shared maker, gr-unit.js scene note cut off and showing warm-up lines; K-3 cast names in Grade 5 Who's right?):
-for the gr-unit.js owner (GR-A seat).
+Read rd12-fix-rev2.json; fix; replay; audit (one STDAUDIT file with every page audited); record; push. Then the next stalled task.
 
 ## Left for a person
 The look at 1366 and phone size on all of the above (VERIFY (look)).

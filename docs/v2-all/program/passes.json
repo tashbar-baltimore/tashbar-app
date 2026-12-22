@@ -4299,9 +4299,11 @@
 "v2/app/g6-math/dec7.js"
 ],
 "play": {
-"at": "7eb4f1d1c",
+"at": "4cb080fe1",
 "both": true,
-"stale": []
+"stale": [
+"v2/app/g6-math/dec7.js"
+]
 },
 "rules": {
 "at": "e3cb19b9d",
@@ -4811,9 +4813,11 @@
 "v2/app/g7-math/circ8.js"
 ],
 "play": {
-"at": "b5606abd5",
+"at": "4cb080fe1",
 "both": true,
-"stale": []
+"stale": [
+"v2/app/g7-math/circ8.js"
+]
 },
 "rules": {
 "at": "fa9e787d5",
@@ -4827,9 +4831,11 @@
 "v2/app/g7-math/dec8.js"
 ],
 "play": {
-"at": "7d192aed0",
+"at": "4cb080fe1",
 "both": true,
-"stale": []
+"stale": [
+"v2/app/g7-math/dec8.js"
+]
 },
 "rules": {
 "at": "fa9e787d5",
@@ -4859,9 +4865,11 @@
 "v2/app/g7-math/geo8.js"
 ],
 "play": {
-"at": "c99115746",
+"at": "4cb080fe1",
 "both": true,
-"stale": []
+"stale": [
+"v2/app/g7-math/geo8.js"
+]
 },
 "rules": {
 "at": "fa9e787d5",
@@ -5407,9 +5415,11 @@
 "v2/app/g8-math/root9.js"
 ],
 "play": {
-"at": "e2e87fc48",
+"at": "4cb080fe1",
 "both": true,
-"stale": []
+"stale": [
+"v2/app/g8-math/root9.js"
+]
 },
 "rules": {
 "at": "fa9e787d5",
@@ -8767,7 +8777,7 @@
 "v2/app/grammar/g5-5.js"
 ],
 "play": {
-"at": "cd27f85a9",
+"at": "fd941377a",
 "both": true,
 "stale": []
 },
@@ -10721,13 +10731,13 @@
 "v2/app/reading/r1-3.js"
 ],
 "play": {
-"at": "5dbfb0548",
+"at": "fd941377a",
 "both": true,
 "stale": []
 },
 "rules": {
-"at": "e18aa6cd6",
-"ok": false,
+"at": "152c4a73a",
+"ok": true,
 "stale": []
 }
 },
@@ -10785,12 +10795,12 @@
 "v2/app/reading/r2-2.js"
 ],
 "play": {
-"at": "5dbfb0548",
+"at": "fd941377a",
 "both": true,
 "stale": []
 },
 "rules": {
-"at": "e18aa6cd6",
+"at": "152c4a73a",
 "ok": false,
 "stale": []
 }
@@ -10801,13 +10811,13 @@
 "v2/app/reading/r2-3.js"
 ],
 "play": {
-"at": "5dbfb0548",
+"at": "fd941377a",
 "both": true,
 "stale": []
 },
 "rules": {
-"at": "e18aa6cd6",
-"ok": false,
+"at": "152c4a73a",
+"ok": true,
 "stale": []
 }
 },
@@ -10817,13 +10827,13 @@
 "v2/app/reading/r2-5.js"
 ],
 "play": {
-"at": "5dbfb0548",
+"at": "fd941377a",
 "both": true,
 "stale": []
 },
 "rules": {
-"at": "e18aa6cd6",
-"ok": false,
+"at": "152c4a73a",
+"ok": true,
 "stale": []
 }
 },
