@@ -112,7 +112,7 @@ export async function run(host, ch, o) {
   /* the buoy gate: three spans; a lantern between them; a board over each span */
   w.spans.forEach((m) => { scene.remove(m); m.material.map.dispose(); m.material.dispose(); }); w.spans = [];
   if (ch) { [-1.5, -0.5, 0.5, 1.5].forEach((k) => place(w.lanterns, li++, GATE, k * SPAN, 1.2));
-    ch.buoys.forEach((b, i) => { const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: board(b.t), fog: false })); sp.scale.set(4.5, 2.25, 1); sp.position.set(cx(GATE) + (i - 1) * SPAN, 3.2, -GATE); scene.add(sp); w.spans.push(sp); }); }
+    ch.buoys.forEach((b, i) => { const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: board(b.t), fog: false })); sp.scale.set(4.5, 2.25, 1); sp.position.set(cx(GATE) + (i - 1) * SPAN, 4.3, -GATE); scene.add(sp); w.spans.push(sp); }); }
   for (; li < 10; li++) w.lanterns.hide(li); w.lanterns.done();
   w.lockgate.position.set(cx(L), 0, -L); w.lockgate.rotation.y = 0;
   /* the screen: the canvas, the card with the buoys, the arrows */
@@ -146,7 +146,7 @@ export async function run(host, ch, o) {
     let result = { caught: null, buoy: null };
     function frame(now) {
       if (done) return; if (!d.isConnected) return finish(true);
-      const dt = Math.min(0.05, (now - last) / 1000) * (run.timeScale || 1); last = now; fpsT += dt; fpsN++;
+      const ts = +run.timeScale, dt = Math.min(0.05, Math.max(0, (now - last) / 1000)) * (ts > 0 && ts < 10 ? ts : 1); last = now; fpsT += dt; fpsN++;
       if (fpsT > 2) { if (fpsN / fpsT < 28 && renderer.getPixelRatio() > 0.7) { renderer.setPixelRatio(renderer.getPixelRatio() * 0.8); resize(); } fpsT = 0; fpsN = 0; }
       /* input to steering: a robot (tests) steers like a boy, toward its target */
       let steer = held.R - held.L || side, thr = held.U - held.D;
@@ -175,7 +175,7 @@ export async function run(host, ch, o) {
       camera.position.set(cx(st.s - 9) + st.x * 0.75 + sh, 4.2, -st.s + 9.5); camera.lookAt(cx(st.s + 14) + st.x * 0.6, 1.2, -st.s - 14);
       if (Math.abs(camera.fov - ((d.clientWidth < 600 ? 72 : 60) + fovPush)) > 0.3) { camera.fov += (((d.clientWidth < 600 ? 72 : 60) + fovPush) - camera.fov) * 0.1; camera.updateProjectionMatrix(); }
       w.sky.position.set(camera.position.x, 40, camera.position.z);
-      if (w.spans.length) { const op = clamp((GATE - (st.s - 9.5)) / 8, 0, 1); w.spans.forEach((sp) => { sp.material.opacity = op; sp.material.transparent = op < 1; sp.visible = op > 0.02; }); }   /* the boards fade before the camera reaches them */
+      if (w.spans.length) { const op = clamp((GATE - (st.s - 9.5) - 6) / 9, 0, 1); w.spans.forEach((sp) => { sp.material.opacity = op; sp.material.transparent = op < 1; sp.visible = op > 0.02; }); }   /* the boards fade before the camera reaches them */
       w.T.water.offset.y = -st.t * 0.12; w.T.water.offset.x = Math.sin(st.t * 0.4) * 0.03;
       if (st.v > 6 && Math.random() < dt * 14) splash(st.x + (Math.random() - 0.5) * 1.2, st.s - 1.6, 2, 0xffffff, 2);   /* the wake */
       for (let k = 0; k < 120; k++) { if (w.pl[k] <= 0) { w.pp[k * 3 + 1] = -50; continue; } w.pl[k] -= dt; w.pv[k * 3 + 1] -= 14 * dt; w.pp[k * 3] += w.pv[k * 3] * dt; w.pp[k * 3 + 1] += w.pv[k * 3 + 1] * dt; w.pp[k * 3 + 2] += w.pv[k * 3 + 2] * dt; }
@@ -191,7 +191,7 @@ export async function run(host, ch, o) {
       if (gone) { resolve(out); return; }
       setTimeout(() => { d.remove(); if (o.onDone) o.onDone(out); resolve(out); }, 450);
     }
-    api.drive = (t) => { robot = t; }; api.state = () => ({ s: st.s, x: st.x, v: st.v, L, gate: GATE, hits: st.hits, cut: st.cut, t: st.t, base, rocks: rk.map((k) => ({ s: k.s, x: k.x, wall: !!k.wall })), sg, S1, S2, right: ch ? ch.buoys.findIndex((b) => b.ok) : -1, gated: st.gate });
+    api.drive = (t) => { robot = t; }; api.state = () => ({ s: st.s, x: st.x, v: st.v, L, gate: GATE, hits: st.hits, cut: st.cut, t: st.t, base, rocks: rk.map((k) => ({ s: k.s, x: k.x, wall: !!k.wall })), sg, S1, S2, right: ch ? ch.buoys.findIndex((b) => b.ok) : -1, gated: st.gate, cam: camera.position.toArray().map((v) => +v.toFixed(1)), spans: w.spans.map((sp) => [sp.visible, +sp.material.opacity.toFixed(2)].concat(sp.position.toArray().map((v) => +v.toFixed(1)))) });
     api.finish = () => finish(false); api.el = d;
     requestAnimationFrame((t) => { last = t; frame(t); });
   });
