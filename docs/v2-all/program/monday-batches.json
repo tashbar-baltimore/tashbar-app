@@ -374,15 +374,27 @@
   "sn": "Math",
   "g": "7",
   "m": "FIX",
-  "n": 3,
+  "n": 2,
   "ids": [
-   "g7-math/dec8",
    "g7-math/circ8",
    "g7-math/geo8"
   ],
   "owner": "M678-S1",
   "rev": "COORD",
   "due": "2026-12-25"
+ },
+ {
+  "id": "M7-VERIFY-M678-S1",
+  "sn": "Math",
+  "g": "7",
+  "m": "VERIFY (checks)",
+  "n": 1,
+  "ids": [
+   "g7-math/dec8"
+  ],
+  "owner": "M678-S1",
+  "rev": "COORD",
+  "due": "2026-12-26"
  },
  {
   "id": "M7-VERIFY-L68-REST",
