@@ -13,7 +13,7 @@
   var trio = function () { var a = R(1, 9), c = R(1, 9), v = [a, 10 - a, c]; for (var i = 2; i > 0; i--) { var j = R(0, i), x = v[i]; v[i] = v[j]; v[j] = x; } return v; };
   var find = function () { return B.three(trio()); };
   var rest = function () { var r = R(2, 9); return B.fill(['10 + ' + r + ' = ', 10 + r], { load: [1, r], say: 'The beam is 10. How many in all?', why: '10 and ' + r + ' more: <b>' + (10 + r) + '</b>.' }); };
-  var oops = function () { var a = R(2, 4), c = R(3, 6), v = [c, a, 10 - a]; return B.three(v, { say: v.join(' + ') + '. Eli starts with ' + v[0] + ' + ' + v[1] + '. Find the 10.',
+  var oops = function () { var a = R(2, 4), c = R(3, 5), v = [c, a, 10 - a]; /* c + a stays under 10, so Eli's first pair is never a 10 */ return B.three(v, { say: v.join(' + ') + '. Eli starts with ' + v[0] + ' + ' + v[1] + '. Find the 10.',
     why: v[0] + ' + ' + v[1] + ' is not 10. ' + v[1] + ' + ' + v[2] + ' = 10. Then 10 + ' + v[0] + ' = <b>' + (10 + v[0]) + '</b>.' }); };
   var LEVELS = [
     { name: 'Find the 10', n: 2, gen: find },

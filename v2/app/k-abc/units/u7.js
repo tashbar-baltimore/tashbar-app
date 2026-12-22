@@ -246,18 +246,18 @@ const sh = {
   } };
 
 /* =========================================================== K-R45 the story path: read it, tap its picture =========================================================== */
-const STORY2 = [['Eli can dig.', 'digging'], ['The bug is on a web.', 'web'], ['Eli gets a jar.', 'jar'], ['The hen has eggs.', 'eggs']];   /* the bug picture (a ladybug) is a two-name picture: never an answer or a choice */
+const STORY2 = [['Eli can dig.', 'digging'], ['The ant is on a web.', 'web'], ['Eli gets a jar.', 'jar'], ['The duck has eggs.', 'eggs']];   /* REV-WSK2: the same story as the lesson K-R45 (ant, duck); the bug picture (a ladybug) is a two-name picture: never an answer or a choice */
 function sentenceRow(G, text, at, k) { const S = G.S, g = new THREE.Group(), ws = text.replace(/\.$/, '').split(' '); let x = 0; const parts = [];
   ws.forEach((w, i) => { const t = wordTiles(w + (i === ws.length - 1 ? '' : ''), 0.42), wd = toks(w).length * 0.42 * 1.3; t.position.x = x + wd / 2; x += wd + 0.42; g.add(t); parts.push({ w, t, wd }); });
   const tot = x - 0.42; g.children.forEach(c => c.position.x -= tot / 2); const dot = new THREE.Mesh(new THREE.SphereGeometry(0.07, 12, 8), toon(0x2E6BE6)); dot.position.set(tot / 2 + 0.12, -0.24, 0); g.add(dot);
-  const lay = () => { g.position.copy(at()); g.scale.setScalar(k()); }; lay(); S.scene.add(g); return { g, parts, lay, width: tot }; }
+  const lay = () => { g.position.copy(at()); g.scale.setScalar(k(tot)); }; lay(); S.scene.add(g); return { g, parts, lay, width: tot }; }
 const story2 = {
   world(G) { const W = scenery(G, 'garden'); G.view(VIEW); G.mendyAt = { wide: [-5.2, 0.4, 0.8], narrow: [-1.6, 5.1, 0.38] }; return W; },
   async play(G) {
     const S = G.S, n = () => G.narrow(); G.rounds(STORY2.length); await G.say('A story about Eli.', 'Read each sentence. Tap its picture.');
     const strip = [], pool = STORY2.map(s => s[1]);
     for (const [ri, [text, p]] of STORY2.entries()) {
-      G.newRound(); const row = sentenceRow(G, text, () => n() ? V(0, 3.0, -0.4) : V(0, 3.0, -0.6), () => n() ? Math.min(0.8, 3.9 / 6) : 1.0); G.W.layout = row.lay;
+      G.newRound(); const row = sentenceRow(G, text, () => n() ? V(0, 3.0, -0.4) : V(0, 3.0, -0.6), w => n() ? Math.min(0.65, 5.0 / w) : 1.0); G.W.layout = row.lay;   /* REV-WSK2: a long sentence fits the phone (was cut off at 390) */
       const ps = shuffle([p, ...shuffle(pool.filter(x => x !== p)).slice(0, 2)]), its = ps.map((w, i) => G.item(w, below(G, i, 3), { size: n() ? 0.85 : 1.0 }));
       const good = its[ps.indexOf(p)];
       if (ri === 0) await G.say('Read it with your finger, from left to right.');
@@ -281,7 +281,7 @@ const story3 = {
     await G.say('Right? Tap Eli for a high five.', 'Wrong? Tap the wrong word.');
     for (const [ri, F] of FIX.entries()) {
       G.newRound(); const pic = G.item(F.pic, () => n() ? V(0, 3.8, -1.0) : V(0, 3.5, -1.2), { size: n() ? 0.8 : 1.0 });
-      const row = sentenceRow(G, F.s, () => n() ? V(0, 2.4, -0.4) : V(0, 2.1, -0.6), () => n() ? 0.62 : 0.95); G.W.layout = row.lay;
+      const row = sentenceRow(G, F.s, () => n() ? V(0, 2.4, -0.4) : V(0, 2.1, -0.6), w => n() ? Math.min(0.62, 5.0 / w) : 0.95); G.W.layout = row.lay;
       const hits = row.parts.map(pt => { const h = new THREE.Mesh(new THREE.BoxGeometry(pt.wd + 0.2, 0.8, 0.3), new THREE.MeshBasicMaterial({ visible: false })); pt.t.add(h); return h; });
       eli.set('think', 30); await G.say(ri === 0 ? 'Look at the picture. Read the sentence.' : 'Read it.');
       const ok = F.bad === undefined, eliAt = () => eli.top().add(V(0, -1.0, 0));

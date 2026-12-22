@@ -236,7 +236,7 @@ WSU({
 ]
 ],
 "sortSay": "Tap 🔊 to hear it. ou, ow, oi or oy?",
-"sortHint": "At the end: ow, oy. Before a vowel too.",
+"sortHint": "At the end, or before a vowel: ow, oy.",
 "hook": {
 "label": "Toys",
 "title": "The toys fell off the shelves!",

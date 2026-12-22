@@ -41,7 +41,7 @@ hook: { label: 'Test directions', title: 'Read it. Do it.', pic: '/pics/ws6-sc-h
 hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="spsent">To ___ is to find and name it.</p>', opts: ['identafy', 'identify'], right: 1, n: 'ify',
  why: 'It ends in ify. <b>identify</b>.', pay: 'identify!' },
 teach: [
- { label: 'ize', title: 'Watch me spell <em>summarize</em>.', parts: ['sum', 'mar', 'ize'], notes: ['Sum means the whole.', 'Then <b>mar</b>.', 'The ending is <b>ize</b>.'], end: 'sum + mar + ize: summarize.', we: { w: 'organize', hint: 'or + gan + ize.' } },
+ { label: 'ize', title: 'Watch me spell <em>summarize</em>.', parts: ['sum', 'mar', 'ize'], notes: ['Inside is <b>summary</b>: two m’s.', 'Drop the y. Add <b>ize</b>.'], end: 'sum + mar + ize: summarize.', we: { w: 'organize', hint: 'or + gan + ize.' } },
  { label: 'ate', title: 'Now <em>evaluate</em>.', parts: ['e', 'val', 'u', 'ate'], notes: ['Inside is <b>value</b>: how good it is.', 'The ending is <b>ate</b>.'], end: 'e + val + u + ate: evaluate.', we: { w: 'indicate', hint: 'in + di + cate.' } },
  { label: 'ify', title: 'Now <em>clarify</em>.', parts: ['clar', 'i', 'fy'], notes: ['Inside is <b>clear</b>.', 'The ending is <b>ify</b>: make it clear.'], end: 'clar + i + fy: clarify.', we: { w: 'justify', hint: 'jus + ti + fy. An i comes before fy.' } }
 ],

@@ -32,7 +32,7 @@ RHY: [ ['tone', ['monotone', 'phone'], ['town', 'monogram']], ['lie', ['multiply
 warm: [ ['attach', 'Please attach the picture to the letter.'], ['applause', 'The crowd gave loud applause.'] ],
 review: [ ['vision', 'Glasses help his vision.'], ['technician', 'A lab technician tests the samples.'] ],
 heart: [ ['ninety', 'Zeidy is ninety years old.'], ['height', 'Measure his height.'] ],
-sortSay: 'Sort by the number root.', sortHint: 'Tap 🔊. One, many, or a thousand and a thousandth?',
+sortSay: 'Sort by the number root.', sortHint: 'Tap 🔊. One, many, or a thousand (or a thousandth)?',
 hook: { label: 'Number roots', title: 'One, many, a thousand.', pic: '/pics/ws6-sc-lab.webp', alt: 'The science lab: five jars with blank labels and a blank whiteboard',
  pair: [ { text: 'This bowl holds one <b>kilogram</b> of flour.', pic: '/pics/bowl-of-flour.webp', alt: 'A metal bowl full of flour' },
          { text: 'The middle shape has six straight sides: a <b>polygon</b>.', pic: '/pics/color-wheel.webp', alt: 'A color wheel: a ring of colors around a six-sided shape' } ] },
