@@ -125,10 +125,10 @@
   "due": "2026-12-27"
  },
  {
-  "id": "M3-FIX-L23-G3",
+  "id": "M3-CONNEC-L23-G3",
   "sn": "Math",
   "g": "3",
-  "m": "FIX",
+  "m": "CONNECT GAME",
   "n": 1,
   "ids": [
    "g3-math/geo3"
@@ -141,8 +141,8 @@
   "id": "M3-VERIFY-L23-G3",
   "sn": "Math",
   "g": "3",
-  "m": "VERIFY (checks)",
-  "n": 13,
+  "m": "VERIFY (look)",
+  "n": 15,
   "ids": [
    "g3-math/est1",
    "g3-math/est2",
@@ -152,25 +152,13 @@
    "g3-math/frac3d",
    "g3-math/frac3e",
    "g3-math/word3",
+   "g3-math/meas3a",
    "g3-math/pv10k",
    "g3-math/col3",
    "g3-math/mul3",
    "g3-math/rem3",
+   "g3-math/per3",
    "g3-math/dec3"
-  ],
-  "owner": "L23-G3",
-  "rev": "COORD",
-  "due": "2026-12-26"
- },
- {
-  "id": "M3-VERIFY-L23-G3",
-  "sn": "Math",
-  "g": "3",
-  "m": "VERIFY (look)",
-  "n": 2,
-  "ids": [
-   "g3-math/meas3a",
-   "g3-math/per3"
   ],
   "owner": "L23-G3",
   "rev": "COORD",
@@ -387,9 +375,10 @@
   "sn": "Math",
   "g": "7",
   "m": "VERIFY (checks)",
-  "n": 1,
+  "n": 2,
   "ids": [
-   "g7-math/dec8"
+   "g7-math/dec8",
+   "g7-math/circ8"
   ],
   "owner": "M678-S1",
   "rev": "COORD",
@@ -415,19 +404,6 @@
   ],
   "owner": "L68-REST",
   "rev": "L-45-MEAS",
-  "due": "2026-12-27"
- },
- {
-  "id": "M7-VERIFY-M678-S1",
-  "sn": "Math",
-  "g": "7",
-  "m": "VERIFY (look)",
-  "n": 1,
-  "ids": [
-   "g7-math/circ8"
-  ],
-  "owner": "M678-S1",
-  "rev": "COORD",
   "due": "2026-12-27"
  },
  {
@@ -1409,27 +1385,16 @@
   "due": "2026-12-27"
  },
  {
-  "id": "RD5-BUILD-WS1-CONNEC",
-  "sn": "Reading comprehension",
-  "g": "5",
-  "m": "BUILD",
-  "n": 2,
-  "ids": [
-   "RDG.L05.06",
-   "RDG.L05.07"
-  ],
-  "owner": "WS1-CONNEC",
-  "rev": "WS4",
-  "due": "2026-12-25"
- },
- {
   "id": "RD5-FIX-WS1-CONNEC",
   "sn": "Reading comprehension",
   "g": "5",
   "m": "FIX",
-  "n": 1,
+  "n": 4,
   "ids": [
-   "reading/r5-4"
+   "reading/r5-4",
+   "reading/r5-5",
+   "reading/r5-6",
+   "reading/r5-7"
   ],
   "owner": "WS1-CONNEC",
   "rev": "WS4",
@@ -1449,19 +1414,6 @@
   "owner": "RD-BUILD-5A",
   "rev": "Z-READ",
   "due": "2026-12-25"
- },
- {
-  "id": "RD5-VERIFY-WS1-CONNEC",
-  "sn": "Reading comprehension",
-  "g": "5",
-  "m": "VERIFY (checks)",
-  "n": 1,
-  "ids": [
-   "reading/r5-5"
-  ],
-  "owner": "WS1-CONNEC",
-  "rev": "WS4",
-  "due": "2026-12-26"
  },
  {
   "id": "RD5-VERIFY-RD-CORE",
