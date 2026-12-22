@@ -10,7 +10,7 @@ const dots = s => !s ? '<span class="muted">not started</span>' :
   `<span class="dots" title="right and quick / right, slow / not right yet">${'<i style="background:var(--ok)"></i>'.repeat(Math.min(s.g,12))}${'<i style="background:var(--yel)"></i>'.repeat(Math.min(s.y,8))}${'<i style="background:var(--no)"></i>'.repeat(Math.min(s.r,8))}</span>`;
 
 function drawAcct(){ const u = Store.user();
-  $acct.innerHTML = Store.mode==='local' ? '<span>Saved on this device only</span>'
+  $acct.innerHTML = Store.mode==='school' ? (u ? '<button data-go="signout">Back to my path</button>' : '') : Store.mode==='local' ? '<span>Saved on this device only</span>'
     : u ? `<span>${esc(u.name)}</span><button data-go="signout">Sign out</button>` : ''; }
 
 function signIn(){ BID = null; K = null;
@@ -38,6 +38,7 @@ function welcome(){ BID = null; K = null; RUN = null;
 /* signed in: his shield on the gate. No boys yet: sign-up starts at "Who is bringing him?" */
 async function startPage(){ BID = null; K = null; RUN = null;
   const boys = await Store.boys();
+  if(Store.mode==='school') return schoolStart(boys[0]);
   if(!boys.length){ const [cs, ss] = await Promise.all([Store.classes(), Store.schools()]); if(cs.length || ss.length) return boysPage();
     JOIN = newJoin(); return joinStep(); }
   if(!Gate) return boysPage();
@@ -47,6 +48,14 @@ async function startPage(){ BID = null; K = null; RUN = null;
     add: () => { JOIN = newJoin(true); joinStep(); },
     grownups: () => boysPage().catch(fail)}); }
 
+/* school mode (inside Tashbar Learning 2.0, INTO-2.0 section 4): his 2.0 sign-in says who he is, so no sign-in, no readers' gate and no shield
+   to pick. A boy new to the kingdom gets the one sign-up question that is his own, "Where does he start?"; then his daily gate as always. */
+async function schoolStart(b){
+  if(!b) return schoolLost();
+  const S = await Store.getState(b.id).catch(() => null), been = S && Object.keys(S).some(k => k !== 'grade');   // anything saved: he has been here (a new boy's record holds only his grade from 2.0)
+  if(been) return openBoy(b);
+  JOIN = {flow:['start'], i:0, boys:[b]}; return startStep(); }
+function schoolLost(){ app.innerHTML = `<section class="panel"><h2>Open Kriyah from your path</h2><p>Go back to Tashbar Learning 2.0 and tap the Kriyah stone on your path.</p></section>`; }
 /* sign-up: who is bringing him, an account (only if he has none), his first name and grade, the microphone and the agreement. Then the gate. */
 let JOIN = null;
 const ROLES = [['parent','Parent'],['rebbe','Rebbe or teacher'],['tutor','Tutor'],['family','Someone in the family'],['other','Someone else']];
@@ -57,7 +66,7 @@ function newJoin(adding){ const signedIn = Store.mode==='local' || !!Store.user(
 function joinCard(body){ if(Gate) Gate.close(); if(window.KKGrown) KKGrown.hide();   /* sign-up: every screen is the grown-up's */
   const n = JOIN.flow.length, dots = Array.from({length:n}, (_,k)=>`<i class="${k<=JOIN.i?'on':''}"></i>`).join('');
   app.innerHTML = `<section class="joinpage"><div class="joincard" role="form"><div class="dots" aria-label="Step ${JOIN.i+1} of ${n}">${dots}</div>${body}
-    ${JOIN.i===0 && JOIN.flow[0]==='who' && Store.user() ? '' : '<p><button class="plain" id="jback">Back</button></p>'}</div></section>`; scrollTo(0,0);
+    ${(JOIN.i===0 && JOIN.flow[0]==='who' && Store.user()) || Store.mode==='school' ? '' : '<p><button class="plain" id="jback">Back</button></p>'}</div></section>`; scrollTo(0,0);
   const jb0 = document.getElementById('jback'); if(jb0) jb0.onclick = () => { if(JOIN.i>0 && JOIN.flow[JOIN.i-1]!=='account'){ JOIN.i--; joinStep(); } else { JOIN = null; Store.user() ? startPage().catch(fail) : welcome(); } }; }
 const joinNext = () => { JOIN.i++; joinStep(); };
 function joinStep(){ if(!JOIN) return; const step = JOIN.flow[JOIN.i]; Voice.cancel();
