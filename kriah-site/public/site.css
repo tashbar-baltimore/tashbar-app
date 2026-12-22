@@ -1149,7 +1149,7 @@ body.inrun #app{padding-bottom:76px}   /* the last row can scroll clear of the e
 .kkveil.white{background:radial-gradient(circle at 50% 45%,#d9f0c0 0,#7fae5a 55%,#2f4d22 100%)}
 /* FLOW 12-22: after his lesson the Garden is the one next place; the lesson door's "Next time" plate steps far back */
 .kkplayed .kkdoors3 .kkgold .kkhang{opacity:.55;transform:scale(.7);transform-origin:50% 0}
-.kkplayed .kkdock .kkplaque.main.quiet{display:none}   /* FLOW 12-22 (SHIP: two targets after the lesson): the Garden is the one next place; next time's lesson waits on its door */
+.kkplayed .kkdock .kkplaque.main.quiet{order:9;transform:scale(.82);opacity:.62;filter:saturate(.4)}   /* GATE 12-22: steps far back (as the door does at 1366), never gone: the Garden is the gold next place, the next lesson stays reachable */   /* FLOW 12-22 (SHIP: two targets after the lesson): the Garden is the one next place; next time's lesson waits on its door */
 .qrocks{color:#b8860b;font-weight:800}
 .kkfront.inroom .qadult[hidden]{display:flex!important}.kkfront.inroom .qadult[hidden]>*{display:none}   /* FLOW 12-22: the grown-up strip never blinks away between cards */
 .kkbarkey .s{display:none}@media (max-width:760px){.kkbarkey .s{display:inline}}
