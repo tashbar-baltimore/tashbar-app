@@ -98,7 +98,8 @@
   "REV-G-SKY": "session_01MRZDZHk8im3V1Ht77Q2AZP (the G-CART seat, not the Sky Bridges builder): fresh review of the G-SKY upgrade (fd2eae290); lock claude/claim-rev-g-sky; file docs/v2-gallery/reviews/sky-gsky-rev1.json",
   "G-CABLE": "session_01DTZeS8dgEMZRkCwh8X49HY (claimed 2026-12-22 14:00 UTC): The Last Cable Car upgrade, built and fresh-reviewed (rev4, 0 wrong, none below 3); lock claude/claim-g-cable, work branch claude/intelligent-bardeen-ixry0j",
   "REV-G-YARD": "session_01MRZDZHk8im3V1Ht77Q2AZP (the G-CART seat, not the Yard builder): fresh review of the G-YARD upgrade 8eac4d116; lock claude/claim-rev-g-yard; file docs/v2-gallery/reviews/yard-gyard-rev1.json; DONE 12-22: 0 wrong, ships, 2 must-fix (firework size/height, stacked texts)",
-  "REV-G-BAKE": "session_01MRZDZHk8im3V1Ht77Q2AZP (the G-CART seat, not the Bakery builder): fresh review of the G-BAKE upgrade (step 1 + Ticket Rush); lock claude/claim-rev-g-bake; file docs/v2-gallery/reviews/bakery-gbake-rev1.json"
+  "REV-G-BAKE": "session_01MRZDZHk8im3V1Ht77Q2AZP (the G-CART seat, not the Bakery builder): fresh review of the G-BAKE upgrade (step 1 + Ticket Rush); lock claude/claim-rev-g-bake; file docs/v2-gallery/reviews/bakery-gbake-rev1.json; DONE 12-22: 0 wrong, ships, 2 must-fix (rush cake slide-in, box miss line)",
+  "GR4-11-QA": "session_01T4M7XnxwNNWQ3U8iGRXqJ7 (claimed 2026-12-22 14:49 UTC; GR4-FIX quiet since 06:00): grammar/g4-11 QA fix (MONDAY section 3); lock claude/claim-g4-11-qa"
  },
  "owner": {
   "Math": {

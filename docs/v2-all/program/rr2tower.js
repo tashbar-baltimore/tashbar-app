@@ -30,11 +30,14 @@ for (const x of idx) {
     /* G-TOWER review 2026-12-22: a message with a caption (^) needs its picture: one from the library (CAPPIC), or the message is left out */
     const cap = (String(text).match(/(^|\n)\s*\^\s*(.*)/) || [])[2], cp = cap && Object.keys(CAPPIC).filter(k => new RegExp('\\b' + k + '\\b', 'i').test(cap))[0];
     if (cap && !cp) return null;
+    if (fromPage) text = String(text).split(/\n\s*\n/).filter(p => !/^[A-Z][A-Z' ]+$/.test(p.trim())).join('\n\n');   /* a run-in name heading (SHUEY) is not part of the message */
     if (fromPage && String(text).split(/\s+/).length > 70) {   /* a whole story page is too long for one game message on a phone (review: RR-0028 #7): keep the paragraph that holds the proof */
       const pf0 = [].concat(d.proof || []).flat().filter(x => typeof x === 'string'), para = String(text).split(/\n\s*\n/).filter(p => pf0.some(x => inS(p, x)));
       if (para.length !== 1 || para[0].split(/\s+/).length > 70 || lines(para[0]).length < 2) return null;
       const names = (String(q).match(/(?!^)\b[A-Z][a-z]+/g) || []).filter(n => !/^(What|Which|Who|Why|How|When|Where|Tap|Does|Is|Find|The|A|In)$/.test(n));
-      let keep = para[0].trim();   /* the question names someone the cut message no longer shows (review 2: Nachum): add the shortest paragraph that names him */
+      const all0 = String(text).split(/\n\s*\n/).map(p => p.trim()), k0 = all0.indexOf(para[0].trim());
+      let keep = para[0].trim();   /* the paragraphs just before the proof come along while it stays short (review 2: RR-0015 #6 lost what "walk it" meant) */
+      for (let j = k0 - 1; j >= 0 && (all0[j] + ' ' + keep).split(/\s+/).length <= 70; j--) keep = all0[j] + '\n\n' + keep;   /* the question names someone the cut message no longer shows (review 2: Nachum): add the shortest paragraph that names him */
       const all = String(text).split(/\n\s*\n/).map(p => p.trim());
       for (const n of names.filter(n => keep.indexOf(n) < 0)) {
         const add = all.filter(p => p.indexOf(n) >= 0 && lines(p).length).sort((x, y) => x.length - y.length)[0];
