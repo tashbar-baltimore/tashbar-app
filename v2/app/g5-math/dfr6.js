@@ -1,12 +1,13 @@
 /* v2/app/g5-math/dfr6.js: Level 5 Math, divide with unit fractions (program.json Level 5 "Divide a fraction by a whole number and a whole by a fraction"; 5.NF.B.7).
-   I can divide a fraction by a whole number, and a whole number by a fraction. Builds on g5-math/mfr6 (multiply fractions).
-   RULES 18: the standard method: flip the number you divide by, then multiply (1/2 ÷ 3 = 1/2 × 1/3; 4 ÷ 1/3 = 4 × 3). Unit fractions only (the Level 5 standard).
+   I can divide with 1/2, 1/3, 1/4 and so on. Builds on g5-math/mfr6 (multiply fractions).
+   5.NF.B.7: unit fractions, with a picture and a story. No flip rule (that is Grade 6; fresh review l68-rest-g5-2 said the flip was only words, so the
+   flip screens were taken out 2026-12-22 by L68-REST). Pans are the library picture bake-kugel-pan.
    UNIT WORLD (seat L-45-G5FRAC, 2026-12-21): the shul kitchen before the kiddush (g3-kiddush-kitchen-wide); ufr6 grape juice in jugs,
    mfr6 kugel pans and cups, dfr6 sharing the kugel. Lesson shape TEACH-PRACTICE-DEEPEN 1b (a game follows: The River Run W7).
    THE ACTS. share (1/b ÷ w): 1/b of a pan is left and w boys share it. He cuts the piece across until each plate gets one part (w parts;
      the cuts run across the whole pan), then says what part of the WHOLE pan each boy gets: 1/(b × w).
    pieces (w ÷ 1/b): w pans; each boy gets 1/b of a pan. He sets how many pieces each pan is cut into (b), then counts the pieces: w × b.
-   Mistake met head-on: 4 ÷ 1/3 = 4/3 (multiplying by the fraction instead of flipping it), in the check's "Who's right?". */
+   Mistake met head-on: 4 ÷ 1/3 = 4/3 (multiplying by the fraction instead of counting the pieces), in the check's "Who's right?". */
 (function () {
   var R = PV.rnd, B = G4.big;
   var PIC = { scene: '/pics/g3-kiddush-kitchen-wide.webp', alt: 'A shul kitchen with a big empty wooden counter in front: a man fills an urn, and two boys bring a water pitcher and a bag of pretzels',
@@ -19,14 +20,15 @@
   var tell = function (t) { return '<div class="tstory">' + t + '</div>'; };
   var BACK = '<div style="position:absolute;left:3%;top:14%;width:94%;height:84%;border-radius:18px;background:rgba(255,250,240,.6);pointer-events:none"></div>';
   var note = function (t) { return t ? '<div class="pv-vlab big" style="left:50%;top:9%">' + t + '</div>' : ''; };
+  var PANPIC = '/pics/bake-kugel-pan.webp';   /* the real pan (fresh review 2: no pans drawn in code); the code adds only the cuts, the empty part and the plate colours */
   var KUGEL = '#e0a83a', PLATE = ['#3f7fd0', '#2a9d4a', '#c0392b', '#8e44ad', '#d35400', '#16a085'];
   /* ---- one pan, b columns, only the first column has kugel; cut across in w rows (the cuts run across the whole pan); each row of
      the kugel column goes to its plate (colored) when given; w plates under the pan ---- */
   var sharePan = function (b, w, rows, given, msg) { var el = $('#pvspots'); if (!el) return;
-    var X = 22, Y = 18, W = 56, H = 52, h = BACK + '<div style="position:absolute;left:' + (X - 1.2) + '%;top:' + (Y - 2) + '%;width:' + (W + 2.4) + '%;height:' + (H + 4) + '%;border-radius:14px;background:#8a8f99;box-shadow:0 6px 0 #5b606a;pointer-events:none"></div>', i, j;
+    var X = 22, Y = 18, W = 56, H = 52, h = BACK + '<div style="position:absolute;left:' + (X - 1.2) + '%;top:' + (Y - 2) + '%;width:' + (W + 2.4) + '%;height:' + (H + 4) + '%;border-radius:14px;background:url(' + PANPIC + ') center/100% 100%;box-shadow:0 6px 10px rgba(0,0,0,.35);pointer-events:none"></div>', i, j;
     for (i = 0; i < b; i++) for (j = 0; j < rows; j++)
       h += '<div style="position:absolute;left:' + (X + W * i / b) + '%;top:' + (Y + H * j / rows) + '%;width:' + W / b + '%;height:' + H / rows + '%;box-sizing:border-box;pointer-events:none;border-left:' + (i ? '4px solid #4a3a20' : 'none') +
-        ';border-top:' + (j ? '3px dashed #6b4a1a' : 'none') + ';background:' + (i ? '#d9dce2' : given && rows === w ? PLATE[j % 6] : KUGEL) + '"></div>';
+        ';border-top:' + (j ? '3px dashed #6b4a1a' : 'none') + ';background:' + (i ? 'rgba(217,220,226,.93)' : given && rows === w ? PLATE[j % 6] + 'a0' : 'transparent') + '"></div>';
     for (j = 0; j < w; j++) { var px = 50 + (j - (w - 1) / 2) * Math.min(13, 80 / w);
       h += '<div style="position:absolute;left:' + (px - 5) + '%;top:79%;width:10%;height:11%;border-radius:50%;background:' + (given && rows === w ? 'radial-gradient(circle,' + PLATE[j % 6] + ' 0 38%,#fff 40%)' : '#fff') + ';border:4px solid ' + PLATE[j % 6] + ';pointer-events:none"></div>'; }
     el.innerHTML = h + note(msg); };
@@ -34,8 +36,8 @@
   var pans = function (w, per, msg) { var el = $('#pvspots'); if (!el) return;
     var gap = 2, pw = Math.min(20, (84 - gap * (w - 1)) / w), x0 = 50 - (pw * w + gap * (w - 1)) / 2, Y = 24, H = 52, h = BACK, i, j;
     for (i = 0; i < w; i++) { var x = x0 + i * (pw + gap);
-      h += '<div style="position:absolute;left:' + (x - .6) + '%;top:' + (Y - 2) + '%;width:' + (pw + 1.2) + '%;height:' + (H + 4) + '%;border-radius:10px;background:#8a8f99;box-shadow:0 5px 0 #5b606a;pointer-events:none"></div>';
-      for (j = 0; j < per; j++) h += '<div style="position:absolute;left:' + x + '%;top:' + (Y + H * j / per) + '%;width:' + pw + '%;height:' + H / per + '%;box-sizing:border-box;border-top:' + (j ? '3px dashed #6b4a1a' : 'none') + ';background:' + KUGEL + ';pointer-events:none"></div>'; }
+      h += '<div style="position:absolute;left:' + (x - .6) + '%;top:' + (Y - 2) + '%;width:' + (pw + 1.2) + '%;height:' + (H + 4) + '%;border-radius:10px;background:url(' + PANPIC + ') center/100% 100%;box-shadow:0 5px 10px rgba(0,0,0,.35);pointer-events:none"></div>';
+      for (j = 0; j < per; j++) h += '<div style="position:absolute;left:' + x + '%;top:' + (Y + H * j / per) + '%;width:' + pw + '%;height:' + H / per + '%;box-sizing:border-box;border-top:' + (j ? '3px dashed #6b4a1a' : 'none') + ';pointer-events:none"></div>'; }
     el.innerHTML = h + note(msg); };
   var keys = function () { var s = ''; for (var k = 1; k <= 10; k++) s += '<button class="trade pv-key" data-fk="' + (k % 10) + '">' + (k % 10) + '</button>';
     return s + '<button class="trade pv-key" id="fkb">⌫</button><button class="trade" id="fkk">Check</button>'; };
@@ -85,25 +87,17 @@
       String(n).split('').forEach(function (x) { $('[data-fk="' + x + '"]').click(); }); $('#fkk').click(); };
     return it; };
   share = nodup(share); pieces = nodup(pieces);
-  /* flip, then multiply: the times question that is the same */
-  var flip = function () { var b = R(2, 6), w = R(2, 5); if (w === b) w = b + 1; var k = R(0, 1);
-    return k ? { kind: 'pad', n: w, max: 1, say: 'Flip the ' + w + '. What number is missing?', show: B(F(1, b) + ' ÷ ' + w + ' = ' + F(1, b) + ' × 1/' + Q), short: F(1, b) + ' ÷ ' + w + ' flip',
-        sceneHtml: function () { sharePan(b, w, w, true, F(1, b) + ' shared by ' + w + ': 1/' + w + ' of it each'); return $('#pvspots').innerHTML; },
-        why: w + ' is ' + w + '/1. Flip it: 1/' + w + '. So ' + F(1, b) + ' × <b>1/' + w + '</b>.' }
-      : { kind: 'pad', n: b, max: 1, say: 'Flip the ' + F(1, b) + '. What number is missing?', show: B(w + ' ÷ ' + F(1, b) + ' = ' + w + ' × ' + Q), short: w + ' ÷ ' + F(1, b) + ' flip',
-        sceneHtml: function () { pans(w, b, w + ' pans, ' + b + ' pieces in each'); return $('#pvspots').innerHTML; },
-        why: 'Flip ' + F(1, b) + ': ' + b + '/1 = ' + b + '. So ' + w + ' × <b>' + b + '</b>.' }; };
-  /* the check finds the usual mistake: times the fraction instead of flipping it */
+  /* the check finds the usual mistake: times the fraction instead of counting the pieces */
   var who = function () { var b = R(2, 5), w = R(2, 5); if (w === b) w = b + 1;
     return { kind: 'who', say: w + ' ÷ ' + F(1, b) + ' = ? Who\'s right?', show: B(w + ' ÷ ' + F(1, b)), sceneHtml: function () { pans(w, 1, w + ' pans'); return $('#pvspots').innerHTML; },
       opts: [{ name: 'Avi', say: F(w, b) + ': ' + w + ' × ' + F(1, b) + '.', pic: PIC.avi }, { name: 'Naftali', say: (w * b) + ': ' + w + ' pans, ' + b + ' pieces in each.', pic: PIC.naftali }, { name: 'Eli', say: F(1, w * b) + ': 1 over ' + w + ' × ' + b + '.', pic: PIC.eli }], right: 1, n: 'Naftali',
-      short: w + ' ÷ ' + F(1, b) + ' who', why: 'How many ' + F(1, b) + ' pieces in ' + w + ' pans? ' + b + ' in each pan: ' + w + ' × ' + b + ' = <b>' + (w * b) + '</b>. Avi did not flip. Eli gave the size of one piece of ' + w + ' pans.', pay: 'Naftali is right!' }; };
+      short: w + ' ÷ ' + F(1, b) + ' who', why: 'How many ' + F(1, b) + ' pieces in ' + w + ' pans? ' + b + ' in each pan: ' + w + ' × ' + b + ' = <b>' + (w * b) + '</b>. Avi multiplied by 1/' + b + ' instead of counting pieces. Eli gave the size of one piece of ' + w + ' pans.', pay: 'Naftali is right!' }; };
   var LEVELS = [
     { name: 'Share and cut', n: 2, gen: function (k) { return [function () { return share(false); }, function () { return pieces(false); }][k](); } },
     { name: 'Stories', n: 2, gen: function (k) { return [function () { return pieces(true); }, function () { return share(true); }][k](); } },
-    { name: 'Flip it', n: 2, gen: function (k) { return [flip, function () { return pieces(false); }][k](); } }
+    { name: 'Bigger pans', n: 2, gen: function (k) { return [function () { return share(true); }, function () { return pieces(false); }][k](); } }
   ];
-  var checkSet = function () { return [share(false), pieces(false), who(), share(true), pieces(true), flip()]; };
+  var checkSet = function () { return [share(false), pieces(false), who(), share(true), pieces(true), pieces(false)]; };
   var S = [], bx = { stars: 1 };
   var demo = function (sc, title, steps) {
     PV.show(sc, STAGE.say(title) + '<ol class="demo" id="dmo"></ol>'); var k = 0; steps[0].draw();
@@ -148,19 +142,11 @@
       { draw: function () { pans(3, 1, '3 pans'); }, line: '3 pans. Each boy gets 1/4 of a pan.' },
       { draw: function () { pans(3, 4, 'Each pan in 4 pieces'); }, line: '1/4 of a pan: I cut each pan in 4.' },
       { draw: function () { pans(3, 4, '3 × 4 = 12 pieces'); }, line: '3 pans × 4 pieces = 12 pieces.' },
-      { draw: function () { pans(3, 4, '3 ÷ 1/4 = 3 × 4 = 12'); }, line: 'Flip the 1/4: 3 × 4 = 12.' }]);
+      { draw: function () { pans(3, 4, '3 ÷ 1/4 = 12'); }, line: '3 ÷ 1/4 = 12. 12 boys get a piece.' }]);
   } });
   S.push({ id: 'we2', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Bottom: pieces in each pan. Count them all.', false]; PV.ask(sc, pieces(false), 'learn', PV.go); } });
-  S.push({ id: 'teach3', sec: 'learn', label: 'Watch me flip', run: function (sc) {
-    demo(sc, 'Watch me <em>flip</em>, then multiply.', [
-      { draw: function () { sharePan(2, 3, 3, true, '1/2 ÷ 3'); }, line: '1/2 ÷ 3. The 3 is 3/1.' },
-      { draw: function () { sharePan(2, 3, 3, true, '1/2 × 1/3 = 1/6'); }, line: 'Flip 3/1 to 1/3. Multiply: 1/2 × 1/3 = 1/6.' },
-      { draw: function () { pans(3, 4, '3 ÷ 1/4'); }, line: '3 ÷ 1/4. Flip 1/4 to 4/1, which is 4.' },
-      { draw: function () { pans(3, 4, '3 × 4 = 12'); }, line: 'Multiply: 3 × 4 = 12. The same as the pieces.' }]);
-  } });
-  S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Flip it: 3 becomes 1/3. 1/4 becomes 4.', true]; PV.ask(sc, flip(), 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Your turn', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
   G4.checkScreen(S, checkSet, bx);
-  G4.done(S, { say: 'Flip the number you divide by. <em>Then multiply.</em>', pic: PIC.scene, alt: PIC.alt, title: 'Kugel for everyone', home: 'Cut a slice of bread in half. Share one half with 2 people. What part of the slice does each get?' }, bx);
+  G4.done(S, { say: 'Cut the pans. <em>Count the pieces.</em>', pic: PIC.scene, alt: PIC.alt, title: 'Kugel for everyone', home: 'Cut a slice of bread in half. Share one half with 2 people. What part of the slice does each get?' }, bx);
   window.addEventListener('DOMContentLoaded', function () { PV.run({ scene: { pic: PIC.scene, alt: PIC.alt, work: true }, game: { game: 'river', skill: 'MATH.FRAC.L06.03', lv: 'W7' }, shufPicks: true, id: 'g5-dfr6', skill: 'I can do 1/2 ÷ 3 and 3 ÷ 1/2.', builds: 'Multiplying fractions (Level 5)', grower: { label: 'Plates served', slots: 24 }, reteach: reteach, screens: S }); });
 })();
