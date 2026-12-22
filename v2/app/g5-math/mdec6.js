@@ -115,8 +115,8 @@
     PV.next('Let\'s see');
   } });
   S.push({ id: 'hookb', sec: 'warm', label: 'The chesed sale', run: function (sc) {
-    PV.ask(sc, { kind: 'pick', say: 'A hat costs $2.50. About how much are 3 hats?', show: big('$2.50 × 3'), opts: ['About $7.50', 'About $75', 'About $0.75'], right: 0, n: 'about $7.50',
-      why: '$2.50 is a bit more than $2, and 3 × $2 = $6. So <b>about $7.50</b>. $75 is far too much!', pay: '$7.50!' }, 'learn', PV.go);
+    PV.ask(sc, { kind: 'pick', say: 'A hat costs $2.50. How much are 3 hats?', show: big('$2.50 × 3'), opts: ['$7.50', '$75', '$0.75'], right: 0, n: '$7.50',
+      why: '3 × $2 = $6, and 3 × 50¢ = $1.50. $6 + $1.50 = <b>$7.50</b>. $75 is far too much!', pay: '$7.50!' }, 'learn', PV.go);
   } });
   S.push({ id: 'review1', sec: 'warm', label: 'Warm-up', run: function (sc) {
     PV.ask(sc, { kind: 'pad', n: 5.75, max: 4, dec: true, say: 'Warm-up! Line up the points. Add.', show: big('3.25 + 2.5 = ?'), short: '3.25 + 2.5', why: '3.25 + 2.50 = <b>5.75</b>.' }, 'learn', PV.go);
@@ -168,7 +168,7 @@
   } });
   S.push({ id: 'mixed', sec: 'mixed', label: 'Mixed review', run: function (sc) {
     G4.mixed(sc, [
-      { kind: 'pad', n: 10, max: 2, say: 'Divide. Flip, then multiply.', show: G4.big('5 ÷ 1/2 = ?'), short: '5 ÷ 1/2', why: '5 × 2 = <b>10</b>.' },
+      { kind: 'pad', n: 10, max: 2, say: 'How many halves are in 5?', show: G4.big('5 ÷ 1/2 = ?'), short: '5 ÷ 1/2', why: 'Each whole has 2 halves. 5 × 2 = <b>10</b> halves.' },
       { kind: 'pad', n: 6, max: 2, say: 'Multiply. Tops times tops.', show: G4.big('2/3 × 3/5 = ?/15'), short: '2/3 × 3/5', why: '2 × 3 = <b>6</b>. 6/15.' },
       I.mulw(),   /* today's skill in the mixed review (MISTAKES 7) */
       { kind: 'pad', n: 4.6, max: 3, dec: true, say: 'Line up the points. Take away.', show: G4.big('7.1 − 2.5 = ?'), short: '7.1 − 2.5', why: '7.1 − 2.5 = <b>4.6</b>.' },

@@ -216,6 +216,12 @@
   },
   {
    "sn": "Math",
+   "re": "^g4-math/(pv5a|pv5b|pv5c|pv5d|fact12|expr5|cmp5|word5|fact5|ang5|efr5|mix5|afr5|dec5|unit5|area5|plot5|neg5)$",
+   "seat": "M4-VER",
+   "why": "M4-VER 2026-12-22 06:30: L-45-PV quiet since 2026-12-21 17:52 (two-hour rule); M4-VERIFY"
+  },
+  {
+   "sn": "Math",
    "re": "^(g4-math/(add5|sub5|mul5a|mul5b|mul5c|div5a|div5b|shp5|adec5|grid5)|g5-math/div6b)$",
    "seat": "G4-FIX",
    "why": "G4-FIX 2026-12-22 04:55: L-45-PV quiet since 2026-12-21 17:52 (two-hour rule); M4-FIX"

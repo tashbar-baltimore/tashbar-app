@@ -189,7 +189,7 @@
   S.push({ id: 'mixed', sec: 'mixed', label: 'Mixed review', run: function (sc) {
     G4.mixed(sc, [
       { kind: 'pad', n: 7.2, max: 3, dec: true, say: 'Multiply. Then count the digits after the point.', show: G4.big('2.4 × 3 = ?'), short: '2.4 × 3', why: '24 × 3 = 72. One digit after the point: <b>7.2</b>.' },
-      { kind: 'pad', n: 12, max: 2, say: 'Divide. Flip, then multiply.', show: G4.big('3 ÷ 1/4 = ?'), short: '3 ÷ 1/4', why: '3 × 4 = <b>12</b>.' },
+      { kind: 'pad', n: 12, max: 2, say: 'How many fourths are in 3?', show: G4.big('3 ÷ 1/4 = ?'), short: '3 ÷ 1/4', why: 'Each whole has 4 fourths. 3 × 4 = <b>12</b> fourths.' },
       I.vol(),   /* today's skill in the mixed review (MISTAKES 7) */
       { kind: 'pad', n: 54, max: 2, say: 'What is the area?', show: G4.big('9 ft by 6 ft'), short: '9 × 6', why: '9 × 6 = <b>54</b> square feet.' },
       { kind: 'pad', n: 5, max: 2, say: 'Add. Make the bottoms the same.', show: G4.big('1/3 + 1/2 = ?/6'), short: '1/3 + 1/2', why: '2/6 + 3/6 = <b>5</b>/6.' }

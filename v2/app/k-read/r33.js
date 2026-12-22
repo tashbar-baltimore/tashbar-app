@@ -5,5 +5,6 @@ id: 'k-r33', rung: 'K-R33', kind: 'names', scene: 'snow', skill: "I can name the
 game: { game: 'k-abc', skill: 'WS.GK.R33' },
 known: [],
 today: "Today: letter <em>names</em>.", todayPic: ["a b c",null],
+warm: function () { return __KR.readPic(['cat', 'sun', 'pin', 'pot', 'hen', 'bug', 'map', 'van']); },
 done: { say: "I know the letter names!", home: "Sing the ABC song with Abba." }
 });

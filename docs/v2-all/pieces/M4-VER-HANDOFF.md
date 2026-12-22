@@ -7,11 +7,12 @@ g4-math pv5a pv5b pv5c pv5d fact12 expr5 cmp5 word5 fact5 ang5 efr5 mix5 afr5 de
 
 ## Done
 - `node docs/v2-all/program/mistakes.js g4-math`: 28 lessons, 0 found (2026-12-22 06:32, at 040f9f585).
-- Robot play + rules count at 1366 and 390: running (next commit has the result).
+- Robot play (`v2/tests/g2-math-pv.js`) at 1366 (all right) and 390 (with misses), with the rules count, at 040f9f585: **36 ok, 0 fail**; all 18 reach Done at both sizes and **meet every rule** in audit.json (independent review on record, no score below 3). Nothing needed fixing.
+- play.json and audit.json written; ledger regenerated: all 18 are now **VERIFY (look)**, batch M4-VERIFY-M4-VER (monday.json assigns them to M4-VER).
 
 ## Next step
-1. Read the robot result; fix what fails; `python3 docs/v2-all/program/audit.py <aud.json>` for the rules count.
-2. Regenerate the ledger (`python3 docs/v2-all/program/passes.py && python3 docs/v2-all/program/mk.py && node docs/v2-all/program/ledger.js`) so the rows move to VERIFY (look).
+- The person look at 1366 and phone size on the exact version (Nothing is DONE without it, MONDAY rule 2). Not something this seat can do.
+- If a lesson's own files change before that look, run the robot and rules count again (commands below).
 
 ## How to run the checks
 - `G2ONLY=g4-math/pv5a,... STDAUDIT=/tmp/aud4.json node runj.js $PWD/v2/tests/g2-math-pv.js` (runj.js: launch chromium, call the module, print `{fails, oks}`), then `python3 docs/v2-all/program/audit.py /tmp/aud4.json`.

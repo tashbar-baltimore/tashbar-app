@@ -55,7 +55,7 @@ Shared pattern: some wrong choices are absurd or use absolutes (always, never, r
 | t0028 | FIXED 12-22 (v7) (was MINOR) | F5 s7 "where Nachum had put it down" should be Shuey; F4 s6 untagged "He's angry at something." and three he/him; check: Q1 = Q2, copy-the-sentence |
 | t0029 | MINOR (near clean) | check Q1 and Q2 the same question; absurd decoys |
 | t0035 | FIXED 12-22 (v5) (was MINOR) | s5 option 3 also partly in section 2; check Q1 option 2 is literally in paragraph 1 |
-| t0036 | MINOR (near clean) | case Q1/Q2 eliminate each other (each one's decoys are the other's key) |
+| t0036 | FIXED 12-22 (v+1) (was MINOR) | case Q1/Q2 eliminate each other (each one's decoys are the other's key) |
 | t0042 | FIXED 12-22 (s7; s5 proof lines left) (was MINOR) | s7 decoy 3 is a true description of both texts; s5 accepts 6 proof lines |
 | t0043 | MINOR | case Q1 and check solvable by "all/every/always" alone; check Q2, Q3 trivial |
 | t0049 | FIXED 12-22 (v7: new check passage, case decoys) (was **MAJOR (check and case only)**) | check is 3 sentences, 4 elimination questions (Q3 = Q4); case the same: replace with a real passage whose questions need a quote |

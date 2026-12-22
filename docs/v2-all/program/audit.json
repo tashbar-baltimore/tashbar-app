@@ -3376,7 +3376,8 @@
    "a picture on every screen",
    "independent review, no score below 3"
   ],
-  "ok": true
+  "ok": true,
+  "src": "6b548e0b18"
  },
  "g4-math/ang5": {
   "exceptions": [],
@@ -3393,7 +3394,8 @@
    "a picture on every screen",
    "independent review, no score below 3"
   ],
-  "ok": true
+  "ok": true,
+  "src": "c5b6c2bcad"
  },
  "g4-math/area5": {
   "exceptions": [],
@@ -3404,17 +3406,14 @@
    "teach (I do)",
    "together (we do)",
    "practice ladder",
-   "big hands-on moment",
-   "What went wrong?",
-   "mixed review",
    "check, no hints, new set on a fail",
-   "walk away with",
    "something that grows",
    "pictures only from the art library",
    "a picture on every screen",
    "independent review, no score below 3"
   ],
-  "ok": true
+  "ok": true,
+  "src": "ad8315a493"
  },
  "g4-math/cmp5": {
   "exceptions": [],
@@ -3431,7 +3430,8 @@
    "a picture on every screen",
    "independent review, no score below 3"
   ],
-  "ok": true
+  "ok": true,
+  "src": "cc35f40b8a"
  },
  "g4-math/dec5": {
   "exceptions": [],
@@ -3442,17 +3442,14 @@
    "teach (I do)",
    "together (we do)",
    "practice ladder",
-   "big hands-on moment",
-   "What went wrong?",
-   "mixed review",
    "check, no hints, new set on a fail",
-   "walk away with",
    "something that grows",
    "pictures only from the art library",
    "a picture on every screen",
    "independent review, no score below 3"
   ],
-  "ok": true
+  "ok": true,
+  "src": "6b1b3eea14"
  },
  "g4-math/div5a": {
   "exceptions": [],
@@ -3511,7 +3508,8 @@
    "a picture on every screen",
    "independent review, no score below 3"
   ],
-  "ok": true
+  "ok": true,
+  "src": "643649a29e"
  },
  "g4-math/expr5": {
   "exceptions": [],
@@ -3522,17 +3520,14 @@
    "teach (I do)",
    "together (we do)",
    "practice ladder",
-   "big hands-on moment",
-   "What went wrong?",
-   "mixed review",
    "check, no hints, new set on a fail",
-   "walk away with",
    "something that grows",
    "pictures only from the art library",
    "a picture on every screen",
    "independent review, no score below 3"
   ],
-  "ok": true
+  "ok": true,
+  "src": "ac4f4bc24f"
  },
  "g4-math/fact12": {
   "exceptions": [],
@@ -3549,7 +3544,8 @@
    "a picture on every screen",
    "independent review, no score below 3"
   ],
-  "ok": true
+  "ok": true,
+  "src": "47dc05b128"
  },
  "g4-math/fact5": {
   "exceptions": [],
@@ -3566,7 +3562,8 @@
    "a picture on every screen",
    "independent review, no score below 3"
   ],
-  "ok": true
+  "ok": true,
+  "src": "fbdbd45bb6"
  },
  "g4-math/grid5": {
   "exceptions": [],
@@ -3604,7 +3601,8 @@
    "a picture on every screen",
    "independent review, no score below 3"
   ],
-  "ok": true
+  "ok": true,
+  "src": "defb250a7c"
  },
  "g4-math/mul5a": {
   "exceptions": [],
@@ -3684,7 +3682,8 @@
    "a picture on every screen",
    "independent review, no score below 3"
   ],
-  "ok": true
+  "ok": true,
+  "src": "ea0f6cef6f"
  },
  "g4-math/plot5": {
   "exceptions": [],
@@ -3701,7 +3700,8 @@
    "a picture on every screen",
    "independent review, no score below 3"
   ],
-  "ok": true
+  "ok": true,
+  "src": "b13b4dc7dd"
  },
  "g4-math/pv5a": {
   "exceptions": [],
@@ -3718,7 +3718,8 @@
    "a picture on every screen",
    "independent review, no score below 3"
   ],
-  "ok": true
+  "ok": true,
+  "src": "2393343870"
  },
  "g4-math/pv5b": {
   "exceptions": [],
@@ -3735,7 +3736,8 @@
    "a picture on every screen",
    "independent review, no score below 3"
   ],
-  "ok": true
+  "ok": true,
+  "src": "b26b2bbea7"
  },
  "g4-math/pv5c": {
   "exceptions": [],
@@ -3752,7 +3754,8 @@
    "a picture on every screen",
    "independent review, no score below 3"
   ],
-  "ok": true
+  "ok": true,
+  "src": "0b78172bdb"
  },
  "g4-math/pv5d": {
   "exceptions": [],
@@ -3769,7 +3772,8 @@
    "a picture on every screen",
    "independent review, no score below 3"
   ],
-  "ok": true
+  "ok": true,
+  "src": "5df3a78976"
  },
  "g4-math/shp5": {
   "exceptions": [],
@@ -3822,17 +3826,14 @@
    "teach (I do)",
    "together (we do)",
    "practice ladder",
-   "big hands-on moment",
-   "What went wrong?",
-   "mixed review",
    "check, no hints, new set on a fail",
-   "walk away with",
    "something that grows",
    "pictures only from the art library",
    "a picture on every screen",
    "independent review, no score below 3"
   ],
-  "ok": true
+  "ok": true,
+  "src": "f017046a8f"
  },
  "g4-math/word5": {
   "exceptions": [],
@@ -3843,17 +3844,14 @@
    "teach (I do)",
    "together (we do)",
    "practice ladder",
-   "big hands-on moment",
-   "What went wrong?",
-   "mixed review",
    "check, no hints, new set on a fail",
-   "walk away with",
    "something that grows",
    "pictures only from the art library",
    "a picture on every screen",
    "independent review, no score below 3"
   ],
-  "ok": true
+  "ok": true,
+  "src": "d992f13d9c"
  },
  "g4-words/ws1": {
   "exceptions": [],
@@ -4661,7 +4659,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "fb371c1462"
+  "src": "41f100c215"
  },
  "g5-math/mfr6": {
   "exceptions": [],
@@ -4723,7 +4721,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "5c37796c22"
+  "src": "ae8f100b66"
  },
  "g5-math/pv6a": {
   "exceptions": [],
@@ -4785,7 +4783,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "62c43759bf"
+  "src": "eb0143eb85"
  },
  "g5-words/ws1": {
   "exceptions": [],
