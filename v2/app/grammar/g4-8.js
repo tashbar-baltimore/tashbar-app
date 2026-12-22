@@ -64,7 +64,7 @@ GRU({
     P(pl('party'), '', ['partys', 'partyes', 'parties'], 2, 'No vowel before y: <b>parties</b>.'),
     P(pl('day'), '', ['days', 'daies', 'dayes'], 0, 'A vowel (a) before y: just -s. <b>Days</b>.'),
     P(pl('shelf'), '', ['shelves', 'shelfs', 'shelfves'], 0, 'Change f to v, add -es: <b>shelves</b>.'),
-    P(pl('knife'), '', ['knifes', 'knifves', 'knives'], 2, 'Change f to v, then -es: <b>knives</b>.'),
+    P(pl('knife'), '', ['knifes', 'knifves', 'knives'], 2, 'Ends in fe? Change fe to ves: <b>knives</b>.'),
     W('Who is right?', '<b>One leaf, a pile of ___</b>', ['Yehuda', 'leaves'], ['Tzvi Hirsch', 'leafes'], 0, 'Change f to v, add -es: <b>leaves</b>.', { c: ['Avrumi', 'leafs'] })
   ],
   L3: [

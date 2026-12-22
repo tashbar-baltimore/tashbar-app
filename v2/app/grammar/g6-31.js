@@ -16,7 +16,7 @@
 var T = GR.tap, B = GR.build, P = GR.pick, W = GR.who, F = GR.find;
 var FIT = 'Which word fits?', CL = 'What is it?', CLO = ['an independent clause', 'a dependent clause', 'a phrase'];
 var TELLS = 'What does the bold clause tell?', TO = ['when', 'why', 'a condition'];
-var CQ = 'Does it need a comma?', CQO = ['yes: the clause comes first', 'no: the clause comes last', 'no: there is no clause'];
+var CQ = 'Does it need a comma?', CQO = ['yes: the clause comes first', 'no: the clause comes last', 'no: there is no adverb clause'];
 var NK = 'What kind of clause is bold?', NKO = ['a noun clause', 'an adjective clause', 'an adverb clause'];
 var JOB = 'What job does the bold clause do?', JOBO = ['the subject', 'the object', 'after a preposition'];
 var TNC = 'Tap the noun clause.', ONE = 'Make it one sentence. Build it.';
@@ -44,7 +44,7 @@ GRU({
   teach: [
     { label: 'as the subject', title: 'A clause as the <em>subject</em>', text: 'What Yosef said surprised them.',
       steps: [['<b>What Yosef said</b> is a clause.', [0, 1, 2], 'hA'], ['It is the subject of <b>surprised</b>. Swap: It surprised them.', [3], 'hB']],
-      end: 'A noun clause does the job of a noun.' },
+      end: 'A noun clause can be the subject, the object, or after a preposition.' },
     { label: 'as the object', title: 'A clause as the <em>object</em>', text: 'We know that Yaakov blessed them.',
       steps: [['We know what? <b>That Yaakov blessed them</b>.', [2, 3, 4, 5], 'hA'], ['It is the object of <b>know</b>. Swap: We know something.', [1], 'hB']],
       end: 'Swap in it or something. If it works, it is a noun clause.' },

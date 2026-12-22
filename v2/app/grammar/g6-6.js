@@ -27,9 +27,8 @@ GRU({
   builds: 'Level 6, Lesson 1: subjects and predicates',
   game: { game: 'switch-yard', skill: 'GRAM.L06.06' },
   alt: {
-    'Ezra sold Akiva a coat.': ['Akiva sold Ezra a coat.'], 'Yisroel sent Zeidy a letter.': ['Zeidy sent Yisroel a letter.'], 'Yisroel handed Rabbi Rosen the list.': ['Rabbi Rosen handed Yisroel the list.'],
     'Ezra gave Akiva a coat.': ['Ezra gave a coat to Akiva.'],   /* the oops fix: both fixes are right */
-    'Akiva sold Menachem a hat.': ['Akiva sold Menachem a coat.', 'Menachem sold Akiva a hat.', 'Menachem sold Akiva a coat.'] },   /* his own line */
+    'Akiva sold Menachem a hat.': ['Akiva sold Menachem a coat.'] },   /* his own line (REV-GR6A 2026-12-22: the swapped-name orders, Akiva sold Ezra a coat ..., said the opposite of the line he was given and are no longer taken) */
   photos: [['/pics/lang-mech7-coat-rack.webp', 'A boy holds up a warm coat from the rack'], ['/pics/lang-mech7-chesed-sale.webp', 'Boys set out blankets, scarves and rugelach at the chesed sale']],
   hook: { label: 'Objects', title: 'Who got the <em>coat</em>?',
     pic: '/pics/lang-mech7-coat-rack.webp', alt: 'A boy holds up a warm coat from the rack',

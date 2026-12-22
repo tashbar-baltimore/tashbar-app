@@ -25,7 +25,7 @@ GRU({
   photos: [['/pics/core-c45-b1-cover.webp', 'Four boys stare into an empty silver box'], ['/pics/core-c45-b1-ch8.webp', 'The boys crowd the doorway of the Rav\'s office with a notebook and a drawing'], ['/pics/core-c45-b1-ch9b.webp', 'Rabbi Feldman and the six boys lean in, delighted, around his desk']],
   hook: { label: 'Whose is it?', title: 'Who <em>owns</em> it?',
     pic: '/pics/core-c45-b1-cover.webp', alt: 'Four boys stare into an empty silver box',
-    pair: [{ text: 'The <b>rebbe\'s</b> box' }, { text: 'The <b>boys\'</b> notebook' }], point: 'The mark shows who owns it: one rebbe, or all the boys.',
+    pair: [{ text: 'The <b>rebbe\'s</b> box' }, { text: 'The <b>boys\'</b> notebook' }], point: 'The apostrophe shows who owns it: one rebbe, or all the boys.',
     lines: ['The <b>rebbe\'s</b> box: it belongs to the rebbe.', 'The <b>boys\'</b> notebook: it belongs to all the boys.', 'Today: show who <b>owns</b> it.'] },
   hookb: P('Who owns the silver box?', '<b>the rebbe\'s silver box</b>', ['the rebbe', 'the boys', 'the custodian'], 0, 'The <b>\'s</b> on <b>rebbe\'s</b> shows it belongs to the rebbe.', { pay: 'The rebbe\'s box!' }),
   warm: [
@@ -77,14 +77,14 @@ GRU({
   big: { label: 'Label the clues', pic: '/pics/core-c45-b1-ch8.webp', alt: 'The boys crowd the doorway of the Rav\'s office with a notebook and a drawing',
     lines: ['<b>Clues for the Rav:</b>', 'We came to the Ravs office. We have Avrumis drawing. We have the boys notebook. Here is the rebbes esrog box.'],
     steps: [
-      T('We came to the Ravs office. We have Avrumis drawing. We have the boys notebook. Here is the rebbes esrog box.', ['Ravs', 'Avrumis', 'boys', 'rebbes'], 'Tap the 4 owner words missing a mark.', 'Owners: <b>the Rav\'s, Avrumi\'s, the boys\', the rebbe\'s</b>.', { pay: 'You found all four!' }),
+      T('We came to the Ravs office. We have Avrumis drawing. We have the boys notebook. Here is the rebbes esrog box.', ['Ravs', 'Avrumis', 'boys', 'rebbes'], 'Tap the 4 owner words missing an apostrophe.', 'Owners: <b>the Rav\'s, Avrumi\'s, the boys\', the rebbe\'s</b>.', { pay: 'You found all four!' }),
       B('We came to the Rav\'s office.', 'Fix it. One Rav owns it.', 'One owner: <b>Rav\'s</b>.', ['Ravs', 'Ravs\''], { from: 'We came to the Ravs office.', to: 'We came to the Rav\'s office.' }),
       B('We have Avrumi\'s drawing.', 'Fix it. Avrumi owns it.', 'One owner: <b>Avrumi\'s</b>.', ['Avrumis'], { from: 'We have Avrumis drawing.', to: 'We have Avrumi\'s drawing.' }),
       B('We have the boys\' notebook.', 'Fix it. Many boys own it.', 'Many boys, ends in s: <b>boys\'</b>.', ['boy\'s', 'boys'], { from: 'We have the boys notebook.', to: 'We have the boys\' notebook.' }),
       B('Here is the rebbe\'s esrog box.', 'Fix the last line. One rebbe owns it.', 'One owner: <b>rebbe\'s</b>. You may say <b>our</b> rebbe.', ['our', 'rebbes', 'rebbes\''], { from: 'Here is the rebbes esrog box.', to: '*' })
     ] },
   oops: { who: 'Yehuda', say: 'Yehuda wrote this. What went wrong?', wrote: 'Yehuda wrote: <b>The two boy\'s hats were wet.</b>',
-    opts: ['Two boys own them. It should be boys\'.', 'It needs no mark at all: just boys hats.', 'Nothing is wrong with it.'], right: 0,
+    opts: ['Two boys own them. It should be boys\'.', 'It needs no apostrophe at all: just boys hats.', 'Nothing is wrong with it.'], right: 0,
     why: 'Two boys, and boys ends in s: <b>The two boys\' hats were wet.</b>', pay: 'Boys\'!',
     fix: B('The two boys\' hats were wet.', 'Fix it. Build it.', 'Many owners, ends in s: <b>boys\'</b>.', ['boy\'s', 'boys']) },
   mixed: [
