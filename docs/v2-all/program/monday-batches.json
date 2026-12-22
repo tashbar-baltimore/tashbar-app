@@ -279,21 +279,6 @@
   "due": "2026-12-26"
  },
  {
-  "id": "M5-FIX-L68-REST",
-  "sn": "Math",
-  "g": "5",
-  "m": "FIX",
-  "n": 3,
-  "ids": [
-   "g5-math/expr6",
-   "g5-math/eq6",
-   "g5-math/dfr6"
-  ],
-  "owner": "L68-REST",
-  "rev": "L-45-MEAS",
-  "due": "2026-12-25"
- },
- {
   "id": "M5-FIX-G4-FIX",
   "sn": "Math",
   "g": "5",
@@ -311,14 +296,17 @@
   "sn": "Math",
   "g": "5",
   "m": "VERIFY (look)",
-  "n": 10,
+  "n": 13,
   "ids": [
    "g5-math/pv6a",
    "g5-math/mul6",
    "g5-math/div6a",
    "g5-math/ord6",
+   "g5-math/expr6",
+   "g5-math/eq6",
    "g5-math/ufr6",
    "g5-math/mfr6",
+   "g5-math/dfr6",
    "g5-math/mdec6",
    "g5-math/vol6",
    "g5-math/cgrid6",

@@ -4021,12 +4021,12 @@
 "v2/app/g5-math/dfr6.js"
 ],
 "play": {
-"at": "2c43f382c",
+"at": "4311dd8f9",
 "both": true,
 "stale": []
 },
 "rules": {
-"at": "aec8a062e",
+"at": "7b7c45c44",
 "ok": true,
 "stale": []
 }
@@ -4137,12 +4137,12 @@
 "v2/app/g5-math/mul6.js"
 ],
 "play": {
-"at": "2034ef69a",
+"at": "4311dd8f9",
 "both": true,
 "stale": []
 },
 "rules": {
-"at": "2c43f382c",
+"at": "7b7c45c44",
 "ok": true,
 "stale": []
 }
