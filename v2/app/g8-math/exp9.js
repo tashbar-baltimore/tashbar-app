@@ -30,7 +30,41 @@
     if (k >= 0) return dg.slice(0, k + 1) + '.' + dg.slice(k + 1);
     return '0.' + new Array(-k).join('0') + dg; };
   var DG = function () { return PV.pick(['3', '45', '384', '27', '6', '72', '15', '9', '52', '208']); };
+  /* MOVE THE POINT IN THE SKY (S1-FIX 2026-12-22, check S1): the number is written across the black sky of the picture, one digit a
+     box; he moves the point with the arrows, and the line counts the places. Scientific notation: move it until the number is from
+     1 up to 10 (the places are the power). Written out: move it the power's places. o = { dg: digits, p0: start, at: right place,
+     say, show, n, why, done: what the number reads at the end }. Every first-try right answer adds a planet in the sky. */
+  var $ = function (q) { return document.querySelector(q); };
+  var pointAct = function (o) { var L = o.dg.length;
+    var it = { kind: 'point', act: true, drawn: 1, ans: o.at, say: o.say, show: o.show, short: o.short, n: o.n, pay: o.pay, why: o.why };
+    var read = function (p) { var a = o.dg.slice(0, p).join(''), b = o.dg.slice(p).join(''); return b ? a + '.' + b : a; };
+    it.draw = function (sc, head, finish, quiet) { var p = o.p0;
+      PV.show(sc, head + STAGE.say(it.say) + (it.show || '') + '<p class="tf-cue">Move the point.</p><div class="runline" id="ptl"></div><div class="hopbtns"><button class="trade" id="ptL" aria-label="move the point left">◀</button><button class="trade" id="ptR" aria-label="move the point right">▶</button><button class="trade" id="ptk">Check</button></div>');
+      if ($('#pvsc')) $('#pvsc').classList.add('asking');
+      var draw = function () { var h = '<div style="position:absolute;left:3%;right:3%;top:7%;display:flex;justify-content:center;align-items:flex-end;gap:2px">';
+        for (var i = 0; i < L; i++) { h += '<span style="display:inline-block;min-width:1.15em;padding:2px 3px;text-align:center;background:#fff7e0;border-radius:6px;font:900 clamp(16px,3.4vw,34px)/1.2 system-ui;color:#2a1a08">' + o.dg[i] + '</span>';
+          if (i === p - 1 && p < L) h += '<span style="font:900 clamp(22px,4.4vw,44px)/1 system-ui;color:#ffd23f;margin:0 1px">.</span>'; }
+        $('#pvspots').innerHTML = h + '</div>';
+        var d = p - o.p0; $('#ptl').innerHTML = (d ? Math.abs(d) + (Math.abs(d) === 1 ? ' place ' : ' places ') + (d < 0 ? 'left' : 'right') + ': ' : '') + '<b>' + read(p) + '</b>'; };
+      $('#ptL').onclick = function () { if (p > 1) { p--; STAGE.tone([[520, .04, .06, 'triangle']]); draw(); } };
+      $('#ptR').onclick = function () { if (p < L) { p++; STAGE.tone([[620, .04, .06, 'triangle']]); draw(); } };
+      $('#ptk').onclick = function () { if (p === o.p0) { PV.info('Move the point first.'); return; } finish(p === o.at, read(p), $('#ptk'), it.why); };
+      draw(); };
+    it.auto = function (wrong) { var n = Math.abs(o.at - o.p0) - (wrong ? 1 : 0), b = o.at > o.p0 ? '#ptR' : '#ptL'; if (n < 1) { n = 1; b = o.at > o.p0 ? '#ptL' : '#ptR'; } for (var i = 0; i < n; i++) $(b).click(); setTimeout(function () { $('#ptk').click(); }, 30); };
+    return it; };
+  var zeros = function (n) { var a = []; for (var i = 0; i < n; i++) a.push('0'); return a; };
   var I = {
+    /* scientific notation by moving the point (small: below 1) */
+    pointSci: function (small) { var dg = DG(), k = small ? -R(2, 5) : R(3, 8), d = dg.split(''), D, p0, at;
+      if (k > 0) { D = d.concat(zeros(k + 1 - d.length)); p0 = D.length; at = 1; } else { D = zeros(-k).concat(d); p0 = 1; at = -k + 1; }
+      return pointAct({ dg: D, p0: p0, at: at, say: 'Make a number from 1 up to 10.', show: Bs(OUT(dg, k) + ' = ' + C(dg) + ' × 10' + SQ), short: 'point sci ' + OUT(dg, k), n: C(dg) + ' × 10' + SUP(k), pay: '× 10' + SUP(k) + '!',
+        why: 'The point goes after the first digit: ' + C(dg) + '. It moved ' + Math.abs(k) + ' places ' + (k > 0 ? 'left' : 'right') + ', so the power is <b>' + sg(k) + '</b>: ' + C(dg) + ' × 10' + SUP(k) + '.' }); },
+    /* written out by moving the point (c: 1 for 10 below zero) */
+    pointStd: function (c0, k0) { var c = c0 || R(2, 9), k = k0 || PV.pick([2, 3, 4, -1, -2]), D, p0, at, out = OUT(String(c), k).replace(/,/g, '');
+      if (k > 0) { D = [String(c)].concat(zeros(k)); p0 = 1; at = k + 1; } else { D = zeros(-k).concat([String(c)]); p0 = D.length; at = 1; }
+      return pointAct({ dg: D, p0: p0, at: at, say: 'Write it out. Move the point.', show: Bs(c + ' × 10' + SUP(k)), short: 'point ' + c + 'e' + k, n: out, pay: out + '!',
+        why: '× 10' + SUP(k) + ': the point moves ' + Math.abs(k) + ' places ' + (k > 0 ? 'right' : 'left') + ': <b>' + out + '</b>.' }); },
+    pointLow: function () { return I.pointStd(1, -R(1, 3)); },
     /* a power worked out */
     val: function () { var a = PV.pick([2, 3, 5, 10]), n = a === 2 ? R(3, 8) : a === 10 ? R(2, 4) : R(2, 4);
       return { kind: 'pad', n: Math.pow(a, n), max: 5, say: 'What is it?', show: Bs(P(a, n) + ' = ' + Q), short: P(a, n),
@@ -72,12 +106,12 @@
       return { kind: 'pad', n: q * Math.pow(10, p - s), max: 4, say: 'How many times as big?', show: Bs(a + ' × 10' + SUP(p)) + tell('compared with') + Bs(b + ' × 10' + SUP(s)), short: 'times ' + a + 'e' + p + '/' + b + 'e' + s,
         why: a + ' ÷ ' + b + ' = ' + q + '. ' + P(10, p) + ' ÷ ' + P(10, s) + ' = ' + P(10, p - s) + '. ' + q + ' × ' + Math.pow(10, p - s) + ' = <b>' + q * Math.pow(10, p - s) + '</b>.' }; }
   };
-  var LEVELS = [
-    { name: 'Level 1: the power rules', n: 6, gen: function (k) { return [I.val, function () { return I.rule(0); }, I.same, function () { return I.rule(1); }, I.low, function () { return I.rule(2); }][k](); } },
-    { name: 'Level 2: scientific notation', n: 6, gen: function (k) { return [I.sci, I.isSci, I.std, function () { return I.sci(1); }, I.low, I.std][k](); } },
-    { name: 'Level 3: work with big and small', n: 6, gen: function (k) { return [I.mul, I.times, I.rule, function () { return I.sci(1); }, I.mul, I.times][k](); } }
+  var LEVELS = [   /* 12 of 18 move the point in the sky (S1) */
+    { name: 'Level 1: the power rules', n: 6, gen: function (k) { return [I.val, function () { return I.rule(0); }, I.pointLow, function () { return I.rule(1); }, I.same, I.pointLow][k](); } },
+    { name: 'Level 2: scientific notation', n: 6, gen: function (k) { return [I.pointSci, I.pointStd, function () { return I.pointSci(1); }, I.pointStd, I.pointLow, I.pointSci][k](); } },
+    { name: 'Level 3: work with big and small', n: 6, gen: function (k) { return [I.mul, function () { return I.pointSci(1); }, I.times, I.pointStd, function () { return I.rule(2); }, I.pointSci][k](); } }
   ];
-  var checkSet = function () { return [I.rule(0), I.rule(1), I.low(), I.sci(), I.std(), I.mul()]; };
+  var checkSet = function () { return [I.rule(0), I.pointSci(), I.pointStd(), function () { return I.pointSci(1); }(), I.pointLow(), I.pointStd()]; };   /* 5 of 6 in the sky; mul and times stay in Level 3 */
   var S = [], box = { stars: 1 };
   S.push({ id: 'hook', sec: 'warm', label: 'The moon', run: function (sc) {
     PV.show(sc, STAGE.say('Kiddush <em>Levana</em>!') + '<div class="scene"><img src="' + PIC.scene + '" alt="' + PIC.alt + '"><div class="side">' +
@@ -158,5 +192,7 @@
   } });
   G4.checkScreen(S, checkSet, box);
   G4.done(S, { say: 'Times <em>adds</em> powers. ÷ <em>takes away</em>.', pic: PIC.scene, alt: PIC.alt, title: 'Your numbers from the sky', home: 'Find a big number. Write it with a power of 10.' }, box);
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [[PIC.scene, PIC.alt]], id: 'g8-exp9', skill: 'I can use the power rules, and write big and small numbers with powers of 10.', builds: 'Level 6: powers in the right order', grower: { label: 'Stars', slots: 40 }, screens: S }); });
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ scene: { pic: PIC.scene, alt: PIC.alt,
+    /* every first-try right answer adds a planet in the black sky, under the number */
+    grows: { pieces: ['/pics/ws-w-planet.webp'], size: 4, n: 12, path: [[5, 88], [52, 88], -8] } }, shufPicks: true, id: 'g8-exp9', skill: 'I can use the power rules, and write big and small numbers with powers of 10.', builds: 'Level 6: powers in the right order', grower: { label: 'Stars', slots: 40 }, screens: S }); });
 })();

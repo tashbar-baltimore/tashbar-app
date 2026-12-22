@@ -403,12 +403,10 @@
   "sn": "Math",
   "g": "8",
   "m": "FIX",
-  "n": 6,
+  "n": 4,
   "ids": [
    "g8-math/slope9",
-   "g8-math/line9",
    "g8-math/exp9",
-   "g8-math/nonlin9",
    "g8-math/root9",
    "g8-math/real9"
   ],
@@ -435,6 +433,20 @@
   "due": "2026-12-26"
  },
  {
+  "id": "M8-VERIFY-S1-FIX",
+  "sn": "Math",
+  "g": "8",
+  "m": "VERIFY (checks)",
+  "n": 2,
+  "ids": [
+   "g8-math/line9",
+   "g8-math/nonlin9"
+  ],
+  "owner": "S1-FIX",
+  "rev": "WS6",
+  "due": "2026-12-26"
+ },
+ {
   "id": "M8-VERIFY",
   "sn": "Math",
   "g": "8",
@@ -446,44 +458,6 @@
   "owner": "L-68 session_01Ub8m78pXi2xXNNvttUtgyX",
   "rev": "L-45-MEAS session_01XZmJ1c9Lu186qS5528SDZd (fresh reviewer agent)",
   "due": "2026-12-27"
- },
- {
-  "id": "WSK-CONNEC-WSK-GAME",
-  "sn": "Word Study and Spelling",
-  "g": "K",
-  "m": "CONNECT GAME",
-  "n": 26,
-  "ids": [
-   "k-read/r21",
-   "k-read/r22",
-   "k-read/r23",
-   "k-read/r24",
-   "k-read/r25",
-   "k-read/r26",
-   "k-read/r27",
-   "k-read/r28",
-   "k-read/r29",
-   "k-read/r30",
-   "k-read/r31",
-   "k-read/r32",
-   "k-read/r33",
-   "k-read/r34",
-   "k-read/r35",
-   "k-read/r36",
-   "k-read/r37",
-   "k-read/r38",
-   "k-read/r39",
-   "k-read/r40",
-   "k-read/r41",
-   "k-read/r42",
-   "k-read/r43",
-   "k-read/r44",
-   "k-read/r45",
-   "k-read/r46"
-  ],
-  "owner": "WSK-GAME",
-  "rev": "WS4",
-  "due": "2026-12-25"
  },
  {
   "id": "WSK-VERIFY",
@@ -515,6 +489,44 @@
   ],
   "owner": "WS1 session_016N866vVn9ddNo1i3zy2wkE",
   "rev": "WS2 (fresh reviewer agent)",
+  "due": "2026-12-26"
+ },
+ {
+  "id": "WSK-VERIFY-WSK-GAME",
+  "sn": "Word Study and Spelling",
+  "g": "K",
+  "m": "VERIFY (checks)",
+  "n": 26,
+  "ids": [
+   "k-read/r21",
+   "k-read/r22",
+   "k-read/r23",
+   "k-read/r24",
+   "k-read/r25",
+   "k-read/r26",
+   "k-read/r27",
+   "k-read/r28",
+   "k-read/r29",
+   "k-read/r30",
+   "k-read/r31",
+   "k-read/r32",
+   "k-read/r33",
+   "k-read/r34",
+   "k-read/r35",
+   "k-read/r36",
+   "k-read/r37",
+   "k-read/r38",
+   "k-read/r39",
+   "k-read/r40",
+   "k-read/r41",
+   "k-read/r42",
+   "k-read/r43",
+   "k-read/r44",
+   "k-read/r45",
+   "k-read/r46"
+  ],
+  "owner": "WSK-GAME",
+  "rev": "WS4",
   "due": "2026-12-26"
  },
  {
@@ -711,6 +723,32 @@
   "due": "2026-12-27"
  },
  {
+  "id": "WS5-FIX-S1-FIX",
+  "sn": "Word Study and Spelling",
+  "g": "5",
+  "m": "FIX",
+  "n": 14,
+  "ids": [
+   "g5-words/ws1",
+   "g5-words/ws2",
+   "g5-words/ws3",
+   "g5-words/ws4",
+   "g5-words/ws5",
+   "g5-words/ws6",
+   "g5-words/ws7",
+   "g5-words/ws8",
+   "g5-words/ws9",
+   "g5-words/ws10",
+   "g5-words/ws11",
+   "g5-words/ws12",
+   "g5-words/ws13",
+   "g5-words/ws14"
+  ],
+  "owner": "S1-FIX",
+  "rev": "WS6",
+  "due": "2026-12-25"
+ },
+ {
   "id": "WS5-VERIFY",
   "sn": "Word Study and Spelling",
   "g": "5",
@@ -734,32 +772,6 @@
   ],
   "owner": "WS5 session_01T5wrcjgr9cy41TZCzVnzJU",
   "rev": "WS6 (fresh reviewer agent)",
-  "due": "2026-12-26"
- },
- {
-  "id": "WS5-VERIFY-S1-FIX",
-  "sn": "Word Study and Spelling",
-  "g": "5",
-  "m": "VERIFY (checks)",
-  "n": 14,
-  "ids": [
-   "g5-words/ws1",
-   "g5-words/ws2",
-   "g5-words/ws3",
-   "g5-words/ws4",
-   "g5-words/ws5",
-   "g5-words/ws6",
-   "g5-words/ws7",
-   "g5-words/ws8",
-   "g5-words/ws9",
-   "g5-words/ws10",
-   "g5-words/ws11",
-   "g5-words/ws12",
-   "g5-words/ws13",
-   "g5-words/ws14"
-  ],
-  "owner": "S1-FIX",
-  "rev": "WS6",
   "due": "2026-12-26"
  },
  {

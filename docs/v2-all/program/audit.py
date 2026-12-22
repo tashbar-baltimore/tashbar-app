@@ -100,7 +100,7 @@ for page, a in aud.items():
         part('review of an earlier lesson', n(r'review'), 1 if gamed else 2, 'questions'),
         part('teach (I do)', teach, 2 if gamed else 3, 'teaching screens'),
         part('together (we do)', n(r'we\d'), 2 if gamed else 4, 'questions'),
-        (('practice ladder', 'never', False, 'missing') if not lv else ('practice ladder', 'aim', len(lv) >= 3 and sum(lv) >= need_p, f'{sum(lv)} questions in {len(lv)} levels (aim {need_p}+ in 3)')),
+        (('practice ladder', 'never', False, 'missing') if not lv else ('practice ladder', 'aim', (len(lv) >= 3 or gamed) and sum(lv) >= need_p, f'{sum(lv)} questions in {len(lv)} levels (aim {need_p}+ in ' + ('1, a game follows' if gamed else '3') + ')')),
         ('check, no hints, new set on a fail', 'never', (a.get('check') or 0) >= 6, f'{a.get("check")} questions'),
         ('something that grows', 'aim', bool(a.get('grower')), 'the grower on screen'),
     ]
