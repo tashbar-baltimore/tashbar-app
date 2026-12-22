@@ -147,24 +147,24 @@
 >       - Next for each game owner: he steers or moves himself, the scenery changes as he goes, and the math or reading choice is the move.
 >   - **11:23 ET kickoff (Meir; COORD 17:10 UTC):**
 >     - **QA 5 PM ET 2026-12-22 (Dot; LEDGER 3dfb8c4: 454/776 reviews DONE, 242 looks, 78 checks, 2 FIX). Routed by COORD; no new seats.**
-      - **FIX r4-3** (REV-RD34, quiet since about 19:00 UTC, so a quiet takeover is allowed under the 2-hour rule):
-        1. Place RD34-8, 9 and 10 (READY in `docs/art-orders/RD34.md`).
-        2. In L3, show each idiom's short story clue before the sort ("over the moon / a breeze / in a jam"), or put the clue on each card.
-        3. The 12-item check repeats CH[0], CH[7], CH[3] and CH[2]. Trim those repeats and use fresh idioms, each with its clue in the sentence, so he can work it out (no guessing, no memory).
-        4. Keep the story and the worked models.
-      - **FIX r5-1** (RD5-FIX, quiet 8 hours; takeover allowed):
-        1. Place `rd5-mashal-guards` and `rd5-mashal-king` (READY in `docs/art-orders/RD5.md`).
-        2. The check repeats CH[1], CH[3], CH[6] and CH[4] and the same mashal matching. Add one short, new, simple mashal, taught and practised, where he matches each part of the mashal to its meaning and shows the evidence. Then give a new check he does on his own.
-        3. Nothing invented about Hashem or emunah: use a mashal from a known source, or a plain everyday one.
-      - Re-review both at 1366 and 390 (fresh reviewer).
-      - **READY art not yet placed:**
-        - r4-2 and r4-8 (RD34): RD-NEWCHECK changed both about 2 hours ago, so it places them, or a free builder once it has been quiet 2 hours.
-        - r7-2 (`rd7-last-box`, RD-BUILD-78, quiet 8 hours): any free builder.
-        - ord6 (G5-ORD6, L68-REST, quiet 15 hours): any free builder.
-      - **F-LOOP:** `src/V2Loop.js` still 14/28 (blob a0711cab; no commit for 2 days). The proof is due Sunday.
-      - **LIVE-STAFF:** the owner's handoff is in its row (issue #1536). The live run waits on the server pull request (V2Money, V2Give and fix c62bf2d90 from MONEY and LIVE-GIVE) reaching main. Do not act around it.
-      - **Kriyah:** new road 0a75ebc and SHIP proof 13cb0fa noted. Step 4 (microphone required; separate consents; recovery) is still open on the Kriyah board. No child data.
-    - **QA 2 PM ET 2026-12-22 (Dot):** 115 of 776 review rows signed; 628 still wait for a look; 31 checks; 2 fixes. Reviews keep moving with their owners (MON person looks; the fast preview). `src/V2Loop.js` still 14/28 (F-LOOP). Live staff end to end still blocked (LIVE-STAFF). No new seats.
+>      - **FIX r4-3** (REV-RD34, quiet since about 19:00 UTC, so a quiet takeover is allowed under the 2-hour rule):
+>        1. Place RD34-8, 9 and 10 (READY in `docs/art-orders/RD34.md`).
+>        2. In L3, show each idiom's short story clue before the sort ("over the moon / a breeze / in a jam"), or put the clue on each card.
+>        3. The 12-item check repeats CH[0], CH[7], CH[3] and CH[2]. Trim those repeats and use fresh idioms, each with its clue in the sentence, so he can work it out (no guessing, no memory).
+>        4. Keep the story and the worked models.
+>      - **FIX r5-1** (RD5-FIX, quiet 8 hours; takeover allowed):
+>        1. Place `rd5-mashal-guards` and `rd5-mashal-king` (READY in `docs/art-orders/RD5.md`).
+>        2. The check repeats CH[1], CH[3], CH[6] and CH[4] and the same mashal matching. Add one short, new, simple mashal, taught and practised, where he matches each part of the mashal to its meaning and shows the evidence. Then give a new check he does on his own.
+>        3. Nothing invented about Hashem or emunah: use a mashal from a known source, or a plain everyday one.
+>      - Re-review both at 1366 and 390 (fresh reviewer).
+>      - **READY art not yet placed:**
+>        - r4-2 and r4-8 (RD34): RD-NEWCHECK changed both about 2 hours ago, so it places them, or a free builder once it has been quiet 2 hours.
+>        - r7-2 (`rd7-last-box`, RD-BUILD-78, quiet 8 hours): any free builder.
+>        - ord6 (G5-ORD6, L68-REST, quiet 15 hours): any free builder.
+>      - **F-LOOP:** `src/V2Loop.js` still 14/28 (blob a0711cab; no commit for 2 days). The proof is due Sunday.
+>      - **LIVE-STAFF:** the owner's handoff is in its row (issue #1536). The live run waits on the server pull request (V2Money, V2Give and fix c62bf2d90 from MONEY and LIVE-GIVE) reaching main. Do not act around it.
+>      - **Kriyah:** new road 0a75ebc and SHIP proof 13cb0fa noted. Step 4 (microphone required; separate consents; recovery) is still open on the Kriyah board. No child data.
+>    - **QA 2 PM ET 2026-12-22 (Dot):** 115 of 776 review rows signed; 628 still wait for a look; 31 checks; 2 fixes. Reviews keep moving with their owners (MON person looks; the fast preview). `src/V2Loop.js` still 14/28 (F-LOOP). Live staff end to end still blocked (LIVE-STAFF). No new seats.
     - **Ledger c5a7a4bc:** 776/776 built and connected; FIX 3 (g3 time3, unit3; reading r5-1); VERIFY checks 19; VERIFY look 754; signed DONE 0.
 >       - FIX owners: time3 and unit3 → L23-G3; r5-1 → RD-BUILD-5A / REV-RD5A.
 >       - MON gives the unclaimed look packs to the REV-* seats already working; no new queue. Builders keep going.
