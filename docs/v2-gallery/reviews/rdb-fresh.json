@@ -1,0 +1,290 @@
+{
+ "batch": "RD-B fresh review (Reading r1-4, r1-5, r2-1, r2-2, r4-1..r4-5)",
+ "reviewer": "REV-RD-B, session_016N866w1UakZ7PjeXrUbgpR (built none of reading)",
+ "date": "2026-12-22",
+ "kind": "fresh independent review, 13 points of STANDARD.md, every answer worked from the text on screen, two-right test on every item",
+ "how": "Read every line and item of each lesson at the commit in files_at (v2/app/reading/*.js on grammar/gr-unit.js), worked each key from its text, and checked teach highlights against gr-unit's tokenizer (punctuation is a token) or the file's ix(). HoS words rule applied.",
+ "summary": {
+  "pass": [
+   "reading/r1-4",
+   "reading/r1-5",
+   "reading/r2-1",
+   "reading/r4-1",
+   "reading/r4-2",
+   "reading/r4-3",
+   "reading/r4-4",
+   "reading/r4-5"
+  ],
+  "fix_first": [
+   "reading/r2-2"
+  ],
+  "owner": "RD-BUILD (r1-4, r1-5, r2-1, r2-2: session_019CjfB7TnqrweK5ngBHPyJm), RD-CORE (r4-*)",
+  "re_review": "after the MUSTs: a narrow re-review of the changed lines by a seat that did not make them"
+ },
+ "lessons": {
+  "reading/r1-4": {
+   "verdict": "Pass, with MUSTs",
+   "files_at": "d44896258",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 3
+   },
+   "wrong_answers": [],
+   "must": [
+    "Spoken lines have no quotation marks; a weak reader cannot see where the talk starts and ends. Add “ ” (they are tokens in gr-unit's split, so move any teach highlight after them). Line: 'Nachum says, Gam zu l’tovah. This is for the good too.'"
+   ],
+   "should": [
+    "L1 scene item 'Next, men fill it with dust. What do they fill? Tap it.': 'it' comes before the thing; say 'Next, men fill a thing with dust. Tap it.' or 'What do the men fill with dust? Tap it.'",
+    "'Zaidy' here, 'Zeidy' in r1-2 and r1-3: one spelling across reading."
+   ],
+   "notes": [
+    "Teach highlights land right ([0], [2..7]; [0], [2..5], [7], [9,10,11]). Every order and tap key checked against the story; Gam Zu as in Taanis 21a. Scene picture made for this story; rings grow on it."
+   ]
+  },
+  "reading/r1-5": {
+   "verdict": "Pass, with MUSTs",
+   "files_at": "803693e57",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 3,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 3
+   },
+   "wrong_answers": [],
+   "must": [
+    "Spoken lines have no quotation marks; a weak reader cannot see where the talk starts and ends. Add “ ” (they are tokens in gr-unit's split, so move any teach highlight after them). Line: 'This is bikur cholim, said Eli. We come to see a sick pal.'"
+   ],
+   "should": [
+    "The sorts use a 'tzedakah' bin, but no teach card teaches tzedakah (only bikur cholim). Add one Watch-me step: 'A coin in the pushka: tzedakah.'",
+    "'Dov brings soup to Zaidy in bed.' never says Zaidy is sick; say 'to Zaidy, who is sick'.",
+    "'Dov gets a coin for the box.': say 'for the pushka'.",
+    "Check 'What game do they bring? Tap it.': say 'Tap the game they bring.'"
+   ],
+   "notes": [
+    "Teach highlights land right ([1], [3,6]; [2,3], [6..11]). Every sort answer is the only one that fits its bin."
+   ]
+  },
+  "reading/r2-1": {
+   "verdict": "Pass",
+   "files_at": "14c21d164",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "must": [],
+   "should": [
+    "Skill repeats r1-1 (who, what) and r1-2 (where, when) with 'show where it says so' added; fine as Level 2 review, but the Level 3 tap items are what is new, so lead the practice with them."
+   ],
+   "notes": [
+    "Teach highlights land right ([1,3], [6,7,8]; [0,1], [9,10]). All keys checked; the scene picture (Erev Shabbos lamp timer) shows the story."
+   ]
+  },
+  "reading/r2-2": {
+   "verdict": "Fix first",
+   "files_at": "a4ebf5d08",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 3,
+    "together": 4,
+    "practice": 3,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 2
+   },
+   "wrong_answers": [],
+   "must": [
+    "Every spoken line has no quotation marks ('Sit with me, Dov! says Avi.', 'Why did you save that seat? asks Moshe.', 'Dov has no pals in this class, says Avi. I want him to be glad.', teach 2 and all Level 3 items). The Level 3 skill is 'tap what he says', and without “ ” a Grade 2 reader cannot see where the talk is. Add the marks and move the teach-2 highlights ([7,8] and [0..5] shift by one)."
+   ],
+   "should": [
+    "L2 'Zaidy has a cast, so Chaim lifts his bag.': whose bag? Say 'Zaidy's bag'."
+   ],
+   "notes": [
+    "Teach 1 highlights land right ([5,6,7], [0,1,2], [4]). Every reason key is the only part before 'so' or the only spoken reason."
+   ]
+  },
+  "reading/r4-1": {
+   "verdict": "Pass",
+   "files_at": "611d31dea",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "must": [],
+   "should": [
+    "Pictures are stock (a field, a sack, a mice drawing, a pit); none shows Reuven, Shimon or Rabbi Pinchas. Order one story picture.",
+    "A game (word-tower) follows, yet the lesson keeps the full ladder (L1-L3), the big card, the oops and mixed review; TEACH-PRACTICE-DEEPEN 1b asks for a short try of about 6 and no busy screens when a game follows (maker-wide, RD seat)."
+   ],
+   "notes": [
+    "Every 'Which sentence proves' item has one sentence that shows it; week/weak blanks each pinned. Story as in Yerushalmi Dmai 1. Highlights via ix() land on the named phrases."
+   ]
+  },
+  "reading/r4-2": {
+   "verdict": "Pass",
+   "files_at": "611d31dea",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "must": [],
+   "should": [
+    "'benefactor' is in an L2 answer choice before L3 teaches it; move the L3 word items ahead or say 'the kind man who helped him'.",
+    "Pictures: a diamond and coin jars, no people of the story.",
+    "A game (word-tower) follows, yet the lesson keeps the full ladder (L1-L3), the big card, the oops and mixed review; TEACH-PRACTICE-DEEPEN 1b asks for a short try of about 6 and no busy screens when a game follows (maker-wide, RD seat)."
+   ],
+   "notes": [
+    "Every reason key worked from its chunk (CH[0]..CH[8]); the diamond-sale reason 'looked real, only one dinar' matches the text."
+   ]
+  },
+  "reading/r4-3": {
+   "verdict": "Pass",
+   "files_at": "611d31dea",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "must": [],
+   "should": [
+    "Check 'The spelling test was a breeze for Eli.' has no clue around the phrase; add one ('He was done fast.').",
+    "L3 opens with a sort of 'over the moon', 'a breeze', 'in a jam' before any item gives their clues; put the sort last in L3.",
+    "Pictures: the Yehuda cast card only; no siyum scene.",
+    "A game (word-tower) follows, yet the lesson keeps the full ladder (L1-L3), the big card, the oops and mixed review; TEACH-PRACTICE-DEEPEN 1b asks for a short try of about 6 and no busy screens when a game follows (maker-wide, RD seat)."
+   ],
+   "notes": [
+    "Phrases are the lesson, so the figures of speech are taught, not a words fault. Every phrase key has its clue in the text."
+   ]
+  },
+  "reading/r4-4": {
+   "verdict": "Pass",
+   "files_at": "2fb5a0f02",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "must": [],
+   "should": [
+    "The for/four/fur bin says 'for: to give to', but 'wait for the bus' and 'We waited for an hour' do not fit that rule; name the bin 'for: the small word (for you, wait for)'.",
+    "Pictures: a snowy street and the Binyamin cast card; no bus stop or Shaya.",
+    "A game (word-tower) follows, yet the lesson keeps the full ladder (L1-L3), the big card, the oops and mixed review; TEACH-PRACTICE-DEEPEN 1b asks for a short try of about 6 and no busy screens when a game follows (maker-wide, RD seat)."
+   ],
+   "notes": [
+    "Every inference has clues that fit only one choice; the check of the guess (face lights up, sits with him) is sound."
+   ]
+  },
+  "reading/r4-5": {
+   "verdict": "Pass",
+   "files_at": "611d31dea",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 3
+   },
+   "wrong_answers": [],
+   "must": [],
+   "should": [
+    "'Back it up' / 'backed it up' is a figure of speech used on 6 screens; say 'Give a reason from the story.' and 'Binyamin gave a reason!'",
+    "We-step hint 'Look right after each “ ”.': say 'Look after each thing someone says.'",
+    "Pictures: a wallet stock photo and the Avrumi cast card.",
+    "A game (word-tower) follows, yet the lesson keeps the full ladder (L1-L3), the big card, the oops and mixed review; TEACH-PRACTICE-DEEPEN 1b asks for a short try of about 6 and no busy screens when a game follows (maker-wide, RD seat)."
+   ],
+   "notes": [
+    "Every message key is the lesson the story shows; reasons are quoted from CH[4], CH[5]. Hashiv aveidah with a siman (the card) as told."
+   ]
+  }
+ }
+}

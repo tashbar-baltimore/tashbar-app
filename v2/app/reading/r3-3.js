@@ -21,7 +21,8 @@ var CH = [
   'Shmuli pets the little goat. Its fur is so soft. Eli claps his hands.',
   'Now Shmuli and Eli are not afraid at all. They laugh with Zeidy. “Can we give it a name?” asks Eli.'
 ];
-GRU({
+RDU({
+  pages: CH, pics: ['/pics/g1-barn-p4.webp','/pics/g1-barn-p4.webp','/pics/g1-barn-p2.webp','/pics/g1-barn-p2.webp','/pics/g1-barn-p5.webp','/pics/g1-barn-p5.webp','/pics/g1-barn-p7.webp'],
   id: 'rd-r3-3', code: 'RDG.L03.03', game: { game: 'word-tower', skill: 'RDG.L03.03' }, shufPicks: true,
   grower: { label: 'Story shelf', slots: 40 },
   alt: { 'Eli is afraid at the barn door.': ['At the barn door Eli is afraid.'] },

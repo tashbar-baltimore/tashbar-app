@@ -1,11 +1,14 @@
-/* 2.0 TEST: money from the school server (v2/app/stage/server.js; HoS 2026-12-18 first launch set). A pretend server answers the calls.
+/* 2.0 TEST: money from the school server (v2/app/stage/server.js, src/V2Money.js; HoS 2026-12-18 first launch set, 2026-12-20 money is central:
+   lessons pay most, games a little). A pretend server answers the calls.
    1. A lesson (g2-math/pv1) with a boy signed in (the Royal Road's hello): it opens a sitting, reports each first-try right answer and each
       first miss (never the check), the jar loses the "preview" label, and when the server pays less than the stage showed (an item paid
       before) the jar shows what the server paid.
    2. No sign-in: nothing is sent and the jar stays a preview.
-   3. The Builders' Yard (B1) with a boy signed in: the run is a server round (gcStart, then gcSave with every answer: level, item, what he
-      sent), and the end card's amount is what the server paid.
+   1b. Passing the check: the jar adds the pass (and the no-miss extra on set A) and the server is told { set, right, of } once.
+   3. The Builders' Yard (B1) with a boy signed in: the run is a 2.0 server round (v2GameStart, then v2GameSave with the level, the score and
+      every answer as { n, ok, ms }), and the end card's amount is what the server paid.
    4. The launch list (lessons/LESSONS.json): the Yard's Gate Raising and plan offer only the launch rungs.
+   5. Every lesson and game page talks to the server: a lesson that does not load server.js, and a game on the shared stage (a 2.0 round).
    Returns { fails, oks }. */
 const path = require('path'), fs = require('fs'), os = require('os'), cp = require('child_process');
 const R = path.join(__dirname, '..', '..');
@@ -31,9 +34,9 @@ module.exports = async function (browser) {
   /* 1 + 2: the lesson */
   for (const signed of [true, false]) {
     const calls = [], tag = signed ? 'signed in' : 'no sign-in';
-    let seenOk = 0;   /* the pretend server: the first 3 right answers were "paid before", the rest pay 10 cents */
+    let seenOk = 0;   /* the pretend server: the first 3 right answers were "paid before", the rest pay 50 cents; a pass pays $15 */
     const { ctx, pg, errs } = await page(1366, 768, calls, (fn, a) => fn === 'v2LessonStart' ? { ok: true, id: 'lmadeup0001' }
-      : fn === 'v2LessonSave' ? { ok: true, cents: a[3].answers.filter(x => x.ok).reduce(t => (++seenOk > 3 ? t + 10 : t), 0), paid: [] } : { ok: false }, signed ? BOY : null);
+      : fn === 'v2LessonSave' ? { ok: true, cents: a[3].answers.filter(x => x.ok).reduce(t => (++seenOk > 3 ? t + 50 : t), 0) + (a[3].check ? 1500 : 0), paid: [] } : { ok: false }, signed ? BOY : null);
     try {
       await pg.goto('http://v2.test/g2-math/pv1.html'); await pg.waitForFunction(() => window.STAGE && document.querySelector('.st-hud'), null, { timeout: 30000 });
       await pg.waitForTimeout(1200);
@@ -44,24 +47,58 @@ module.exports = async function (browser) {
       await pg.waitForTimeout(1500);
       const st = await pg.evaluate(() => ({ cents: STAGE.state().cents, prev: STAGE.rates.preview, jar: (document.getElementById('st-jar') || {}).textContent || '' }));
       const saves = calls.filter(c => c.fn === 'v2LessonSave'), sent = saves.reduce((a, c) => a.concat(c.args[3].answers), []);
+      await pg.evaluate(() => { STAGE.passed('A', 6, 6); STAGE.passed('A', 6, 6); }); await pg.waitForTimeout(1500);   /* he passed the check (pv.js calls this once; a second call adds nothing) */
+      const st2 = await pg.evaluate(() => STAGE.state().cents), checks = calls.filter(c => c.fn === 'v2LessonSave' && c.args[3].check).map(c => c.args[3].check);
+      if (signed) {
+        if (checks.length !== 1 || JSON.stringify(checks[0]) !== '{"set":"A","right":6,"of":6}') out.fails.push('2.0 server pay (lesson): the pass must be sent once as { set, right, of } (got ' + JSON.stringify(checks) + ')');
+        if (st2 !== st.cents + 1500) out.fails.push('2.0 server pay (lesson): after the pass the jar shows the pass the server paid ($15 more), shows ' + st2);
+      } else if (checks.length || st2 !== st.cents + 1500) out.fails.push('2.0 server pay (lesson, no sign-in): the pass shows in the preview jar ($15 more) and nothing is sent (got ' + JSON.stringify({ st2, checks }) + ')');
       if (signed) {
         const start = calls.find(c => c.fn === 'v2LessonStart');
         if (!start || start.args[0] !== BOY.token || start.args[2] !== 'g2-math/pv1') out.fails.push('2.0 server pay (lesson, ' + tag + '): no sitting opened for g2-math/pv1 (' + JSON.stringify(calls.map(c => c.fn)) + ')');
         if (sent.length !== 7 || sent.filter(x => x.ok && x.first).length !== 6 || sent.some(x => x.phase === 'check')) out.fails.push('2.0 server pay (lesson): want 6 first-try rights and 1 miss sent, the check never (got ' + JSON.stringify(sent).slice(0, 300) + ')');
         if (st.prev || /preview/.test(st.jar)) out.fails.push('2.0 server pay (lesson): with a sitting open the jar must not say preview (' + st.jar + ')');
-        if (st.cents !== 30) out.fails.push('2.0 server pay (lesson): the jar must show what the server paid (30 cents), shows ' + st.cents);
+        if (st.cents !== 150) out.fails.push('2.0 server pay (lesson): the jar must show what the server paid (150 cents), shows ' + st.cents);
       } else {
         if (calls.length) out.fails.push('2.0 server pay (lesson, ' + tag + '): sent ' + calls.map(c => c.fn).join(', ') + ' with no boy signed in');
-        if (!st.prev || st.cents !== 60) out.fails.push('2.0 server pay (lesson, ' + tag + '): the jar stays a preview (60 cents shown), got ' + JSON.stringify(st));
+        if (!st.prev || st.cents !== 300) out.fails.push('2.0 server pay (lesson, ' + tag + '): the jar stays a preview (300 cents shown), got ' + JSON.stringify(st));
       }
       if (errs.length) out.fails.push('2.0 server pay (lesson, ' + tag + '): page errors ' + errs.join(' | '));
     } catch (e) { out.fails.push('2.0 server pay (lesson, ' + tag + '): ' + String(e).slice(0, 200)); }
     await ctx.close();
   }
 
+  /* 5: every lesson and game page talks to the server (stage.js loads server.js): a lesson that does not load it, and a game on the
+     shared stage (its right and wrong answers make one 2.0 round, game rates, the jar corrected to what the server paid) */
+  { const calls = []; let paid = 0;
+    const { ctx, pg, errs } = await page(1366, 768, calls, (fn, a) => fn === 'v2LessonStart' ? { ok: true, id: 'lmadeup0002' } : fn === 'v2LessonSave' ? { ok: true, cents: 0, paid: [] }
+      : fn === 'v2GameStart' ? { ok: true, id: 'gmadeup0002' } : fn === 'v2GameSave' ? { ok: true, cents: a[3].answers.filter(x => x.ok).length * 2 - (paid++ ? 0 : 2), paid: [] } : { ok: false }, BOY);
+    try {
+      await pg.goto('http://v2.test/g3-math/times1.html'); await pg.waitForFunction(() => window.STAGE && window.TLS, null, { timeout: 30000 });
+      await pg.waitForTimeout(1500);
+      if (!calls.some(c => c.fn === 'v2LessonStart' && c.args[2] === 'g3-math/times1')) out.fails.push('2.0 server pay: a lesson page that does not load server.js itself still opens a sitting (' + JSON.stringify(calls.map(c => c.fn)) + ')');
+      calls.length = 0;
+      await pg.goto('http://v2.test/games/focus-cart/index.html'); await pg.waitForFunction(() => window.STAGE && window.TLS, null, { timeout: 30000 });
+      await pg.waitForTimeout(1500);
+      await pg.evaluate(() => { const b = document.createElement('button'); document.body.appendChild(b);
+        for (let i = 0; i < 4; i++) { STAGE.item(); STAGE.right(b); } STAGE.item(); STAGE.wrong(b); });
+      await pg.waitForTimeout(6000);
+      const st = await pg.evaluate(() => ({ cents: STAGE.state().cents, prev: STAGE.rates.preview, right: STAGE.rates.right }));
+      const sent = calls.filter(c => c.fn === 'v2GameSave').reduce((a, c) => a.concat(c.args[3].answers), []);
+      if (!calls.some(c => c.fn === 'v2GameStart' && c.args[2] === 'focus-cart')) out.fails.push('2.0 server pay (game): a game on the stage opens a 2.0 round (' + JSON.stringify(calls.map(c => c.fn)) + ')');
+      if (sent.length !== 5 || sent.filter(x => x.ok).length !== 4 || sent.some((x, i) => x.n !== i)) out.fails.push('2.0 server pay (game): 4 rights and 1 miss sent as { n, ok, ms } (got ' + JSON.stringify(sent) + ')');
+      if (st.right !== 2 || st.prev || st.cents !== 6) out.fails.push('2.0 server pay (game): game rates (2c), no preview, the jar shows what the server paid (6c): ' + JSON.stringify(st));
+      await pg.evaluate(() => STAGE.finish(3)); await pg.waitForTimeout(1500);   /* the end of a run: his score goes to the server (a new best pays) */
+      const end = calls.filter(c => c.fn === 'v2GameSave' && c.args[3].score != null).map(c => c.args[3]);
+      if (end.length !== 1 || end[0].score !== 4 || end[0].level !== 'focus-cart' || end[0].answers.length) out.fails.push('2.0 server pay (game): the end of a run sends { level, score } once (got ' + JSON.stringify(end) + ')');
+      if (errs.length) out.fails.push('2.0 server pay (pages): page errors ' + errs.join(' | '));
+    } catch (e) { out.fails.push('2.0 server pay (pages): ' + String(e).slice(0, 200)); }
+    await ctx.close();
+  }
+
   /* 3 + 4: the Yard */
   { const calls = [];
-    const { ctx, pg, errs } = await page(1366, 768, calls, (fn, a) => fn === 'gcStart' ? { ok: true, id: 'rmadeup0001' } : fn === 'gcSave' ? { ok: true, cents: 140, paid: [] } : { ok: false }, BOY);
+    const { ctx, pg, errs } = await page(1366, 768, calls, (fn, a) => fn === 'v2GameStart' ? { ok: true, id: 'gmadeup0001' } : fn === 'v2GameSave' ? { ok: true, cents: 140, paid: [] } : { ok: false }, BOY);
     try {
       await pg.goto('http://v2.test/games/yard/index.html?lv=B1'); await pg.waitForFunction(() => window.__yard, null, { timeout: 60000 });
       const lad = await pg.evaluate(() => window.__yard.B.levels.length);
@@ -71,10 +108,11 @@ module.exports = async function (browser) {
         await pg.evaluate(v => window.__yard.send(v), B.judge(c.lv, c.i, '__').right);
       }
       await pg.waitForSelector('.yd-endcard', { timeout: 30000 });
-      const card = await pg.textContent('.yd-endcard'), save = calls.find(c => c.fn === 'gcSave');
-      if (!calls.find(c => c.fn === 'gcStart' && c.args[2] === 'yard')) out.fails.push('2.0 server pay (Yard): the run did not open a server round');
-      if (!save || save.args[3].id !== 'rmadeup0001' || save.args[3].lv !== 'B1' || save.args[3].answers.length < 20 || save.args[3].answers.some(x => x.lv !== 'B1' && !/^[BEJC]\d$/.test(x.lv)) || save.args[3].answers.some(x => !Array.isArray(x.d) || typeof x.g !== 'string'))
-        out.fails.push('2.0 server pay (Yard): gcSave must carry the round, the level and every answer (level, item, what he sent): ' + JSON.stringify(save && save.args[3]).slice(0, 300));
+      const card = await pg.textContent('.yd-endcard'), save = calls.find(c => c.fn === 'v2GameSave');
+      if (!calls.find(c => c.fn === 'v2GameStart' && c.args[2] === 'yard')) out.fails.push('2.0 server pay (Yard): the run did not open a 2.0 server round');
+      const R3 = save && save.args[3];
+      if (!R3 || R3.id !== 'gmadeup0001' || R3.level !== 'B1' || R3.answers.length < 20 || R3.answers.some((x, i) => x.n !== i || typeof x.ok !== 'boolean' || typeof x.ms !== 'number') || !(R3.score > 0) || R3.answers.filter(x => x.ok).length < R3.score)
+        out.fails.push('2.0 server pay (Yard): v2GameSave must carry the round, the level, the score and every answer as { n, ok, ms }: ' + JSON.stringify(R3).slice(0, 300));
       if (!/\$1\.40/.test(card) || /preview/i.test(card)) out.fails.push('2.0 server pay (Yard): the end card must show what the server paid ($1.40, no preview): ' + card.replace(/\s+/g, ' ').slice(0, 200));
       const race = await pg.evaluate(() => { window.__yard.start(null, true); return window.__yard.state().R.q.map(x => x.lv); });
       const off = race.filter(l => !/^(B[1-4]|E[1-3]|C[12]|J[1-4])$/.test(l));

@@ -7,6 +7,10 @@ WSU({
 "id": "g2-ws20",
 "skill": "I can spell the sound in air with are, air, ear and ere.",
 "builds": "Unit 19: eer, ear and ere (deer, near, here)",
+"scene": {"pic": "/pics/ws-u20-chair.webp", "alt": "Zaidy sleeps smiling in an armchair by the fireplace as Naftali shows a picture book", "places": [{"x": 13, "y": 86, "w": 23, "h": 18}, {"x": 38, "y": 86, "w": 23, "h": 18}, {"x": 63, "y": 86, "w": 23, "h": 18}, {"x": 87, "y": 86, "w": 23, "h": 18}], "at": {"x": 20, "y": 22, "w": 32}, "grows": {"pieces": ["/pics/ws-w-peach.webp"], "size": 4, "n": 8, "at": [[40, 14, 0], [45, 14, 0], [50, 14, 0], [55, 14, 0], [60, 14, 0], [65, 14, 0], [70, 14, 0], [75, 14, 0]]}},
+"today": "The sound in air: are, air, ear, ere.",
+"reteach": {"way": "spell it by what it means", "teach": [{"label": "pear", "title": "The fruit: <em>pear</em>.", "parts": ["p", "ear"], "notes": ["p.", "ear."], "end": "The fruit: <b>pear</b>."}, {"label": "pair", "title": "Two socks: a <em>pair</em>.", "parts": ["p", "air"], "notes": ["p.", "air."], "end": "Two of a kind: <b>pair</b>."}]},
+"tryActs": ["sent", "sort", "sent", "clue", "sortBig", "hear"],
 "groups": [
 {
 "bin": "are",
@@ -53,9 +57,9 @@ WSU({
 "fare": "for the bus",
 "bear": "big and brown",
 "there": "not here",
-"where": "what spot?",
+"where": "Where is it?",
 "stare": "look and look",
-"hair": "on top of you"
+"hair": "on your head"
 },
 "SENT": {
 "dare": "Do you ___ to go first?",
@@ -202,7 +206,7 @@ WSU({
 "air"
 ],
 "notes": [
-"/ch/. Write <b>ch</b>.",
+"Write <b>ch</b>.",
 "The sound in air. In chair it is <b>air</b>."
 ],
 "end": "Chair: ch · air."
@@ -216,8 +220,8 @@ WSU({
 "are"
 ],
 "notes": [
-"/s/. Write <b>s</b>.",
-"/t/. Write <b>t</b>.",
+"Write <b>s</b>.",
+"Write <b>t</b>.",
 "The sound in air, at the end. In stare it is <b>are</b>. The e is silent."
 ],
 "end": "Stare ends with are."
@@ -230,10 +234,10 @@ WSU({
 "ear"
 ],
 "notes": [
-"/b/. Write <b>b</b>.",
+"Write <b>b</b>.",
 "The sound in air. In bear it is <b>ear</b>."
 ],
-"end": "Bear has ear, like pear."
+"end": "Bear has ear, like pear. Where and there have ere."
 }
 ],
 "who": {

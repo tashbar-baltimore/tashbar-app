@@ -1,0 +1,108 @@
+{
+  "reviewer": "fresh subagent (review 8)",
+  "date": "2026-12-22",
+  "build": "0604a3796",
+  "method": "Read the four lesson files in full (v2/app/g3-math/est2.js, frac3b.js, frac3c.js, word3.js) and only the pv.js parts needed (the 'two' kind at lines 919-940 to confirm how rev stories place the carried number in step 2, and the reason line at 487). Worked every generator by hand: rounding helpers and the excluded halfway cases, the est2 'far' answers (always 310-490 from the estimate, while an exact answer is always within 98), the findall card count, every frac3b PAIRS entry and the +/-1 'same' twin, frac3c tray/line/wholes/name/one including the off-by-one line points, and every word3 story maker plus the step-1 decoys and the reversed (c - r1) stories; plus every fixed number on the hook, warm-up, Watch me, Who's right and Together screens. Looked at 4-6 robot screenshots per lesson at 1366 px (hook/hookb, Watch me, Together, practice, check, done) and the page heights of every screen. Scored against CLAUDE.md 'Teaching standard' (IRONCLAD Khan Academy level, Plain words), TEACH-PRACTICE-DEEPEN 1b (lean shape: today, warm-up, Watch me then Together per way, a try of about 6, check of 6, the picture is the math) and the STANDARD. Checked that each lesson's game level exists (games/half.js, yard and bakery banks). Shared praise lines and toasts in stage.js were not scored.",
+  "common": [
+    "Many screens are taller than 768 px at 1366, so Next/Check sits below the fold: est2 teach1 (884), practice 034-036 (941-995); frac3b we2 (1036); frac3c hookb (886), we2 (944); word3 every Watch me and practice item (857-949).",
+    "The 50c coin flight lands on top of the Check button and option text (est2-1366-035, frac3b-1366-014, frac3c-1366-010, word3-1366-022).",
+    "The place-value mat names its pieces 'box' (100) and 'tray' (10) (est2-1366-008); for a Grade 3 boy these are the hundreds flat and tens rod and the names do not match the column headings.",
+    "The guide avatar on every lesson is a baker in an apron, also in est2 (tzedakah box, Rabbi Toledano) and word3 (juice stand).",
+    "Grower labels name things the boy is never told about: 'Slips checked' (est2), 'Juice stand jobs' (word3)."
+  ],
+  "lessons": {
+    "g3-math/est2": {
+      "1 skill stated": 5,
+      "2 builds on": 5,
+      "3 proven order": 5,
+      "4 every tap thinks": 4,
+      "5 words a weak reader gets": 4,
+      "6 How to do it": 4,
+      "7 right answers": 5,
+      "8 pictures": 3,
+      "9 frum/warm/kosher": 4,
+      "feel": 3,
+      "pair": 4,
+      "words": 2,
+      "lowest score": 2,
+      "wrongAnswers": 0,
+      "why": "Every answer key is right (rounding never hits a halfway number; a far answer is 310-490 from the estimate, an exact one within 98, so Close/Too big/Too small is never in doubt). The teaching is sound and the build-the-estimate mat is real work (est2-1366-008, -031), but the tzedakah-box picture plays no part in the math: the numbers 296 + 412 and 646 - 188 are not coins or anything in it, and the mat sits beside the picture, not on it (1b 'the picture is the math' fails), so it reads as a worksheet with a photo beside it. The Done line 'Round first. Then you see if it is wrong.' (est2-1366-046) has an 'it' that points at nothing, and 'Slips checked' names slips the boy never met.",
+      "mustFix": [
+        "Make the picture the math: tie the numbers to the tzedakah box (e.g. 'Class A gave 296 coins. Class B gave 412.') and put the place-value mat on a board in the scene (PV.run board) so Watch me and Together play on the picture.",
+        "Rewrite the Done line, e.g. 'Round first. Then you can tell if an answer is too big or too small.'",
+        "Rename the grower 'Slips checked' to something the boy sees and knows, e.g. 'Answers checked'.",
+        "Keep the build screens inside 768 px at 1366 (teach1 884, practice 941-995) so Check is in view."
+      ],
+      "pass": false
+    },
+    "g3-math/frac3b": {
+      "1 skill stated": 5,
+      "2 builds on": 5,
+      "3 proven order": 5,
+      "4 every tap thinks": 4,
+      "5 words a weak reader gets": 4,
+      "6 How to do it": 4,
+      "7 right answers": 5,
+      "8 pictures": 4,
+      "9 frum/warm/kosher": 5,
+      "feel": 4,
+      "pair": 5,
+      "words": 3,
+      "lowest score": 3,
+      "wrongAnswers": 0,
+      "why": "All PAIRS give whole-number equivalents and the +/-1 twin in 'same' is judged more/less correctly; Who's right (3/6 'times 3' vs 4/5 'add 3') is right. The bars sit on a board inside the pizza picture and shading until the trays line up is the thinking itself (frac3b-1366-012, -025); Watch me then Together is clean and the try is 6. Small word issues: the empty bar is labelled '0/8' while he is asked to shade (frac3b-1366-025, -014), and the Level 3 name 'cut every piece' does not tell him what those items ask; the 'name' pad items (frac3b-1366-037) drop the model entirely.",
+      "mustFix": [
+        "(small) Do not show '0/8' as the label of the empty bar before he shades; show '?/8'.",
+        "(small) Rename 'Level 3: cut every piece' to what he does, e.g. 'Level 3: find the new name'.",
+        "(small) Keep the Who's right screen (we2, 1036 px) inside 768 px at 1366."
+      ],
+      "pass": true
+    },
+    "g3-math/frac3c": {
+      "1 skill stated": 5,
+      "2 builds on": 5,
+      "3 proven order": 5,
+      "4 every tap thinks": 4,
+      "5 words a weak reader gets": 3,
+      "6 How to do it": 4,
+      "7 right answers": 5,
+      "8 pictures": 4,
+      "9 frum/warm/kosher": 5,
+      "feel": 4,
+      "pair": 5,
+      "words": 3,
+      "lowest score": 3,
+      "wrongAnswers": 0,
+      "why": "Every tray, line, wholes, name and one-whole item is right, including the off-by-one line points ('just past 1' / 'just before k'). Filling trays and counting jumps on a line past 1 is real work on a board in the challah scene (frac3c-1366-010, -018), with three Watch me / Together pairs and a good Who's right (Naftali: 'a fraction is less than 1'). The board covers the challah and the second boy while he works (frac3c-1366-010), and the hook line 'An order says: 8/4 challah.' is odd for a weak reader; the we4 hint 'Top and bottom the same?' is shorthand.",
+      "mustFix": [
+        "(small) Rewrite the hook line 'An order says: 8/4 challah.' plainly, e.g. 'Each challah has 4 pieces. Shmuel wants 8 pieces. That is 8/4.'",
+        "(small) Rewrite the we4 hint as 'Is the top number the same as the bottom number?'.",
+        "(small) Move the board so the challah in the picture stays in sight."
+      ],
+      "pass": true
+    },
+    "g3-math/word3": {
+      "1 skill stated": 5,
+      "2 builds on": 4,
+      "3 proven order": 5,
+      "4 every tap thinks": 4,
+      "5 words a weak reader gets": 3,
+      "6 How to do it": 4,
+      "7 right answers": 5,
+      "8 pictures": 3,
+      "9 frum/warm/kosher": 5,
+      "feel": 3,
+      "pair": 4,
+      "words": 1,
+      "lowest score": 1,
+      "wrongAnswers": 0,
+      "why": "All seven story makers give whole, positive answers and the reversed stories (cups, pages) put the carried number second in step 2 as the engine expects; step-1 decoys never duplicate the right option. Picking the sign then working each step is real thinking, but the picture is a decoration: the stories (3 benches of 4 boys, 24 juice packs on 5 shelves) are never shown as groups in it, and the work is an equation plan on a board plus a number pad, the same shape for all six tries (word3-1366-008, -022), so it reads as a worksheet beside a picture. 'He puts the same on 5 shelves.' (word3-1366-020, also teach2 and we2) does not say the same what; a weak reader cannot tell he must share the packs equally.",
+      "mustFix": [
+        "Rewrite the shelves story: 'He puts the same number of packs on each of the 5 shelves.' (T.shelves, teach2 line 'The same on 4 shelves: share.', and we2).",
+        "Make the picture the math: show the story's groups in the scene as he works (benches filling with boys, packs going onto shelves, juice boxes given away) instead of only the equation board, so step 1 is seen before it is written.",
+        "Keep every two-step screen inside 768 px at 1366 (857-949 now) so Check is in view."
+      ],
+      "pass": false
+    }
+  }
+}

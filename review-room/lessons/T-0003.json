@@ -114,7 +114,7 @@
    "pic": "g3-clock-c1",
    "alt": "An older man holding a stack of books stands by a library window. Five boys look out at the tower clock.",
    "text": "Shimon pointed up at the tower. “The clock says a quarter past four.” The boys played ball for ten minutes. Then Shimon looked up again. The clock still said a quarter past four.",
-   "say": "Watch me prove something. Avi says: the clock has stopped.",
+   "say": "Watch me prove something. Dovid says: the clock has stopped.",
    "demo": [
     {
      "say": "First I find what the clock says.",
@@ -407,7 +407,7 @@
     "choices": [
      "It stops when lots of people are watching.",
      "It stops in the morning, when nobody is out.",
-     "Reb Shloime locks the tower door every night."
+     "The clock is too high for anyone to climb."
     ],
     "answer": "It stops when lots of people are watching.",
     "proof": [
@@ -474,7 +474,7 @@
      "q": "When does the dog bark?",
      "choices": [
       "When the mailman comes",
-      "On Mondays",
+      "Every day, even when no mail comes",
       "All day long"
      ],
      "answer": "When the mailman comes",
@@ -580,7 +580,7 @@
      }
     },
     {
-     "q": "What does Chaim know about the kite?",
+     "q": "What does Chaim know about when the kite got stuck?",
      "choices": [
       "It got stuck after this morning.",
       "It got stuck in last week's rain.",
@@ -602,7 +602,7 @@
       "q": "What does Abba know about the milk?",
       "choices": [
        "It is new from today.",
-       "It is old.",
+       "It was bought a long time ago.",
        "Eli bought it."
       ],
       "answer": "It is new from today.",
@@ -611,6 +611,51 @@
       ],
       "hint": "A know comes from what someone did or saw. What did Abba do?"
      }
+    }
+   ],
+   "more": [
+    {
+     "text": "After lunch, Yossi went to get his bike from the rack. The front tire was flat. “A nail must have made a hole in it,” said Dovi. Yossi shook his head. “I rode it this morning, and the tire was full.”",
+     "pic": "bicycle-at-rack",
+     "alt": "A bicycle with orange wheels parked at a metal bike rack.",
+     "asks": [
+      {
+       "q": "Is Dovi's idea proved?",
+       "choices": [
+        "No. It is only his guess.",
+        "No. Yossi saw the nail go in.",
+        "Yes. The tire is flat."
+       ],
+       "answer": "No. It is only his guess.",
+       "proof": [
+        "“A nail must have made a hole in it,” said Dovi."
+       ],
+       "pickHint": "Did Dovi see a nail? Look for guess words.",
+       "hint": "Must have is like maybe: a guess. Find his words.",
+       "slot": "think",
+       "icon": "what",
+       "label": "Proved?",
+       "kind": "know or think"
+      },
+      {
+       "q": "What does Yossi know about when the tire went flat?",
+       "choices": [
+        "It went flat after this morning.",
+        "It went flat last week.",
+        "It is the front tire."
+       ],
+       "answer": "It went flat after this morning.",
+       "proof": [
+        "“I rode it this morning, and the tire was full.”"
+       ],
+       "pickHint": "What did Yossi see this morning?",
+       "hint": "A know comes from what someone saw. What did Yossi see?",
+       "slot": "proof",
+       "icon": "glass",
+       "label": "Proof:",
+       "kind": "pick and prove"
+      }
+     ]
     }
    ]
   },
@@ -734,9 +779,9 @@
   "g10_interesting": 4,
   "g11_connection": 4,
   "g12_independentProof": 4,
-  "scoredBy": "fresh reviewer, delta review of changedQs (did not write it)",
+  "scoredBy": "fresh reviewer RR-G23 re-review (did not write it); proof check of the changed questions",
   "scoredVersion": 6,
-  "date": "2026-12-18",
+  "date": "2026-12-22",
   "wrongAnswers": [],
   "proofCheck": [
    {
@@ -788,10 +833,6 @@
     "ok": "yes"
    },
    {
-    "q": "Chaim crosses out Avi's idea. What is his proof?",
-    "ok": "yes"
-   },
-   {
     "q": "Shmuli crosses out Dovi's idea. What is his proof?",
     "ok": "yes"
    },
@@ -804,10 +845,6 @@
     "ok": "yes"
    },
    {
-    "q": "Why does the clock stop? Say it with proof.",
-    "ok": "yes"
-   },
-   {
     "q": "Is Naftali's idea proved?",
     "ok": "yes",
     "note": "Both the scene 15 and nextDay versions checked; 'Yes. A cold wind blew' is a fair trap (true fact, wrong reason)."
@@ -816,10 +853,6 @@
     "q": "Is Gavriel's idea proved?",
     "ok": "yes",
     "note": ""
-   },
-   {
-    "q": "What does Chaim know about the kite?",
-    "ok": "yes"
    },
    {
     "q": "What does Abba know about the milk?",
@@ -835,6 +868,26 @@
    },
    {
     "q": "What else could explain the flat dough?",
+    "ok": "yes"
+   },
+   {
+    "q": "What does Chaim know about when the kite got stuck?",
+    "ok": "yes"
+   },
+   {
+    "q": "Chaim crosses out Avi's idea. What is his proof?",
+    "ok": "yes"
+   },
+   {
+    "q": "Why does the clock stop? Say it with proof.",
+    "ok": "yes"
+   },
+   {
+    "q": "Is Dovi's idea proved?",
+    "ok": "yes"
+   },
+   {
+    "q": "What does Yossi know about when the tire went flat?",
     "ok": "yes"
    }
   ],

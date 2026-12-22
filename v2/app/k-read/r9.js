@@ -5,6 +5,6 @@ id: 'k-r9', rung: 'K-R9', kind: 'blend', scene: 'sukkah', skill: "I can put soun
 game: { game: 'k-abc', skill: 'WS.GK.R09' },
 known: ["s","a","t","p"], words: ["at","sat","pat","tap","sap"],
 today: "Today: put the sounds <em>together</em>.", todayPic: null,
-warm: function () { return __KR.letter('p'); },
+warm: function () { return __KR.hearSort('p'); },
 done: { say: "I can put sounds together!", home: "Say sat slowly, then fast." }
 });

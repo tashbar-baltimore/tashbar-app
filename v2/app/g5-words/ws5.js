@@ -4,6 +4,11 @@
    Builds on: Grade 4 Unit 11. Engine: ../g2-words/ws-unit.js. */
 WSU({
 id: 'g5-ws5', skill: 'I can spell every /er/ spelling.', builds: 'Level 4 Unit 11: er, ir and ur', teams: 'ear|er|ir|ur|or|ve|ch|sh|st|ng|qu',
+scene: { pic: '/pics/ws4-sc-sprinkler.webp', alt: 'A park sprinkler: two boys run through the water past four round splash pads',
+ /* S1-FIX 2026-12-22: library scene (art rule a) while order WS5-1 never came: each /er/ spelling has its own splash pad; he spells each word over the wet ground; a piece is added with each first-try right answer */
+ places: [{ x: 13.5, y: 81, w: 23, h: 26 }, { x: 37.5, y: 81, w: 23, h: 26 }, { x: 61.5, y: 81, w: 23, h: 26 }, { x: 85.5, y: 81, w: 23, h: 26 }],
+ at: { x: 50, y: 64, w: 46 },
+ grows: { pieces: ['/pics/ws-w-shirt.webp', '/pics/ws-w-surf.webp'], size: 7, n: 8, path: [[38,5],[70,5],0] } },
 say: { were: 'w · ere (said /wer/)', heart: 'h · ear · t (ear says /ar/ here)', source: 's · our · ce (our says /or/)', journey: 'jour · ney (our says /er/)', earth: 'ear · th (ear says /er/)', word: 'w · or · d (after w, or says /er/)', work: 'w · or · k (after w, or says /er/)', learning: 'l · ear · n · ing (ear says /er/)', yearns: 'y · ear · n · s (ear says /er/)',
  midterm: 'mid · term', return: 're · turn', nerve: 'n · er · v · e (no word ends in v)', verse: 'v · er · s · e', swerve: 's · w · er · v · e (no word ends in v)',
  aboard: 'a · board (oar says /or/)', barge: 'b · ar · ge (g says /j/)', scarce: 's · c · ar · ce (said /skairs/)' },

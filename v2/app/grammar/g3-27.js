@@ -85,7 +85,7 @@ GRU({
   mixed: [
     P('Which one shows the hat Eli has?', '', ['Elis\' hat', 'Eli\'s hat', 'Elis hat'], 1, 'One owner, Eli: <b>Eli\'s hat</b>.'),
     P('Which is the plural of child?', '', ['childs', 'childrens', 'children'], 2, 'Child changes inside: <b>children</b>.'),
-    P('Which end mark fits?', '<p class="spsent">Shmuli shouts:<br><b>The ball went over the wall</b></p>', ['.', '?', '!'], 2, 'He shouts it with strong feeling: <b>!</b>')
+    P('Which end mark fits?', '<p class="spsent">Shmuli shouts:<br><b>The ball went over the wall___</b></p>', ['.', '?', '!'], 2, 'He shouts it with strong feeling: <b>!</b>')
   ],
   check: [
     P('Two dogs share a bone. Which is right?', '', ['the dog\'s bone', 'the dogs bone', 'the dogs\' bone'], 2, 'Two dogs: <b>the dogs\' bone</b>.'),

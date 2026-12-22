@@ -1,0 +1,166 @@
+{
+ "reviewer": "fresh reviewer 4",
+ "date": "2026-12-21",
+ "looked": "19 lessons at 1366x768 (teach, practice, check; teach2 for most) and 3 at 390x844 (r16, r24, g1-parts)",
+ "scores": {
+  "r16": {
+   "correct": 5,
+   "words": 5,
+   "feel": 3,
+   "pair": 5,
+   "fit": 4,
+   "notes": "goat vs pot; grapes/gate/pear/pumpkin all one name. Pre-'Show me' teach screen starts with pictures faded in. Feel 3: backdrop scene never changes and nothing grows; he sorts 4 cards onto 2 bins; same screen all 18 questions. To reach 4: make bin targets part of the scene story (cards land on the boat/tray/door and the scene fills, e.g. a tray fills with rolls) and add a twist after 6 (3 bins, then a hear-only round)."
+  },
+  "r17": {
+   "correct": 3,
+   "words": 5,
+   "feel": 3,
+   "pair": 5,
+   "fit": 4,
+   "notes": "Safety-pin card has two names (safety/pin); otter/olive fine. Feel 3: backdrop scene never changes and nothing grows; he sorts 4 cards onto 2 bins; same screen all 18 questions. To reach 4: make bin targets part of the scene story (cards land on the boat/tray/door and the scene fills, e.g. a tray fills with rolls) and add a twist after 6 (3 bins, then a hear-only round)."
+  },
+  "r18": {
+   "correct": 4,
+   "words": 5,
+   "feel": 3,
+   "pair": 5,
+   "fit": 4,
+   "notes": "cat vs apple/sun: cake and carrot start with k-sound, taught as c: fine; cake picture could read as 'cupcake' (still c). Feel 3: backdrop scene never changes and nothing grows; he sorts 4 cards onto 2 bins; same screen all 18 questions. To reach 4: make bin targets part of the scene story (cards land on the boat/tray/door and the scene fills, e.g. a tray fills with rolls) and add a twist after 6 (3 bins, then a hear-only round)."
+  },
+  "r19": {
+   "correct": 3,
+   "words": 5,
+   "feel": 3,
+   "pair": 5,
+   "fit": 4,
+   "notes": "Kippah card is also hat/cap (two names, k vs h/c); key/kite fine; glass of milk = 'milk' ok. Feel 3: backdrop scene never changes and nothing grows; he sorts 4 cards onto 2 bins; same screen all 18 questions. To reach 4: make bin targets part of the scene story (cards land on the boat/tray/door and the scene fills, e.g. a tray fills with rolls) and add a twist after 6 (3 bins, then a hear-only round)."
+  },
+  "r20": {
+   "correct": 3,
+   "words": 5,
+   "feel": 3,
+   "pair": 5,
+   "fit": 4,
+   "notes": "Walnut card (w vs n 'nut') two names; net/envelope ok. Bin pictures sit in mirror, unusual but ok. Feel 3: backdrop scene never changes and nothing grows; he sorts 4 cards onto 2 bins; same screen all 18 questions. To reach 4: make bin targets part of the scene story (cards land on the boat/tray/door and the scene fills, e.g. a tray fills with rolls) and add a twist after 6 (3 bins, then a hear-only round)."
+  },
+  "r21": {
+   "correct": 5,
+   "words": 5,
+   "feel": 3,
+   "pair": 4,
+   "fit": 3,
+   "notes": "No game; 12 letter-tile questions, then build-word on barn with tiles u t n o s: a 5-year-old cannot read letters to build a word yet; letters as 4 tiles with duplicates (u,u,k,k) is solvable by matching shapes. Looks-only match; not the skill (hear the sound). Feel 3: letter shapes matched by sight, no sound; fix: speak the picture name on tap and ask for the letter sound."
+  },
+  "r22": {
+   "correct": 4,
+   "words": 5,
+   "feel": 3,
+   "pair": 5,
+   "fit": 4,
+   "notes": "Ring/rock ok; kippah card 'hat/cap' ambiguity only with k. Rabbit bin icon has white box. Feel 3: backdrop scene never changes and nothing grows; he sorts 4 cards onto 2 bins; same screen all 18 questions. To reach 4: make bin targets part of the scene story (cards land on the boat/tray/door and the scene fills, e.g. a tray fills with rolls) and add a twist after 6 (3 bins, then a hear-only round)."
+  },
+  "r23": {
+   "correct": 3,
+   "words": 5,
+   "feel": 3,
+   "pair": 5,
+   "fit": 4,
+   "notes": "Hen bin icon is a chicken/rooster: hen vs chicken two names; hat is a black fedora = 'hat' ok; map/mouse/house ok. Feel 3: backdrop scene never changes and nothing grows; he sorts 4 cards onto 2 bins; same screen all 18 questions. To reach 4: make bin targets part of the scene story (cards land on the boat/tray/door and the scene fills, e.g. a tray fills with rolls) and add a twist after 6 (3 bins, then a hear-only round)."
+  },
+  "r24": {
+   "correct": 3,
+   "words": 5,
+   "feel": 3,
+   "pair": 5,
+   "fit": 4,
+   "notes": "Ladybug card (shown at phone size) is l-or-b: two names vs bee/bug; boat vs sailboat ok. Drop zones overlap the boys on the door scene. Feel 3: backdrop scene never changes and nothing grows; he sorts 4 cards onto 2 bins; same screen all 18 questions. To reach 4: make bin targets part of the scene story (cards land on the boat/tray/door and the scene fills, e.g. a tray fills with rolls) and add a twist after 6 (3 bins, then a hear-only round)."
+  },
+  "r25": {
+   "correct": 2,
+   "words": 5,
+   "feel": 3,
+   "pair": 4,
+   "fit": 3,
+   "notes": "Frying-pan card shown against 'pot' bin: frying pan = f, pan = p, a boy hearing 'frying pan' puts it with fish: ambiguous, wrong-answer risk. Fan/feather/pear ok. Feel 3: backdrop scene never changes and nothing grows; he sorts 4 cards onto 2 bins; same screen all 18 questions. To reach 4: make bin targets part of the scene story (cards land on the boat/tray/door and the scene fills, e.g. a tray fills with rolls) and add a twist after 6 (3 bins, then a hear-only round)."
+  },
+  "r26": {
+   "correct": 5,
+   "words": 5,
+   "feel": 3,
+   "pair": 4,
+   "fit": 3,
+   "notes": "Letter tiles l/o match by shape only, no sound; lock bin icon ok. Fix: say picture name on tap, ask which letter makes the start sound."
+  },
+  "r27": {
+   "correct": 3,
+   "words": 5,
+   "feel": 3,
+   "pair": 5,
+   "fit": 4,
+   "notes": "Orange juice card (o vs j) two names against jar/egg; jeep ok; eggplant ok. Feel 3: backdrop scene never changes and nothing grows; he sorts 4 cards onto 2 bins; same screen all 18 questions. To reach 4: make bin targets part of the scene story (cards land on the boat/tray/door and the scene fills, e.g. a tray fills with rolls) and add a twist after 6 (3 bins, then a hear-only round)."
+  },
+  "r28": {
+   "correct": 2,
+   "words": 5,
+   "feel": 3,
+   "pair": 4,
+   "fit": 3,
+   "notes": "Pan card (frying pan = f), vase-of-flowers (vase v vs flowers f), pinwheel (windmill w): three two-name cards against van/pot. Wrong-answer risk. Feel 3: backdrop scene never changes and nothing grows; he sorts 4 cards onto 2 bins; same screen all 18 questions. To reach 4: make bin targets part of the scene story (cards land on the boat/tray/door and the scene fills, e.g. a tray fills with rolls) and add a twist after 6 (3 bins, then a hear-only round)."
+  },
+  "r29": {
+   "correct": 3,
+   "words": 5,
+   "feel": 3,
+   "pair": 5,
+   "fit": 4,
+   "notes": "Juice card again two names; watch/clock; window ok; jeep ok. Feel 3: backdrop scene never changes and nothing grows; he sorts 4 cards onto 2 bins; same screen all 18 questions. To reach 4: make bin targets part of the scene story (cards land on the boat/tray/door and the scene fills, e.g. a tray fills with rolls) and add a twist after 6 (3 bins, then a hear-only round)."
+  },
+  "r30": {
+   "correct": 4,
+   "words": 5,
+   "feel": 3,
+   "pair": 4,
+   "fit": 3,
+   "notes": "Yarn ball may be 'ball' (b) or 'wool'; letter match by looks only. Fix as r26."
+  },
+  "r31": {
+   "correct": 3,
+   "words": 5,
+   "feel": 3,
+   "pair": 5,
+   "fit": 4,
+   "notes": "Zipper is Y-shaped and looks like the letter y beside the z lesson, confusing; zucchini/zebra fine; juice two names. Feel 3: backdrop scene never changes and nothing grows; he sorts 4 cards onto 2 bins; same screen all 18 questions. To reach 4: make bin targets part of the scene story (cards land on the boat/tray/door and the scene fills, e.g. a tray fills with rolls) and add a twist after 6 (3 bins, then a hear-only round)."
+  },
+  "r32": {
+   "correct": 4,
+   "words": 4,
+   "feel": 3,
+   "pair": 3,
+   "fit": 2,
+   "notes": "x and qu: three identical ear cards, he must tap each to hear and then read wax/six/box/quit, which a non-reader of 5 cannot do; no picture clue; 'Read each word' not literal for K. Fix: show picture cards (box, fox, six fingers, queen is girl: use quilt) to put on the word, hear-first."
+  },
+  "g1-parts": {
+   "correct": 4,
+   "words": 5,
+   "feel": 3,
+   "pair": 4,
+   "fit": 4,
+   "notes": "Egg+shell, button, bathtub parts are good; decoys include non-words (muf, pic, nic): solvable by looks (only real words fit). Three empty slots for a two-part word confuses; slots float over boys' faces. Feel 3: backdrop scene never changes and nothing grows; he sorts 4 cards onto 2 bins; same screen all 18 questions. To reach 4: make bin targets part of the scene story (cards land on the boat/tray/door and the scene fills, e.g. a tray fills with rolls) and add a twist after 6 (3 bins, then a hear-only round). Add: slots 2, decoys that are real words."
+  },
+  "g1-ends": {
+   "correct": 2,
+   "words": 4,
+   "feel": 3,
+   "pair": 4,
+   "fit": 3,
+   "notes": "Kick/lick pictures: one boy kicking/licking with s and ing both offered: 'kicks' and 'kicking' both fit the picture, so a right answer may be marked wrong. Three slots for two parts; s tile appears twice. Feel 3: backdrop scene never changes and nothing grows; he sorts 4 cards onto 2 bins; same screen all 18 questions. To reach 4: make bin targets part of the scene story (cards land on the boat/tray/door and the scene fills, e.g. a tray fills with rolls) and add a twist after 6 (3 bins, then a hear-only round). Add: pictures that show one vs many (cat/cats) and now/was (ed), so only one ending fits."
+  }
+ },
+ "top_fixes": [
+  "Replace two-name picture cards: safety pin, kippah, walnut, orange juice, frying pan, vase of flowers, pinwheel, ladybug, chicken-for-hen, Y-shaped zipper (r17,19,20,23-25,27-29,31).",
+  "G1 ends: use pictures where only one ending fits; show two slots, not three; real-word decoys (g1-ends, g1-parts).",
+  "r32: replace identical ear cards with picture cards; K boy cannot read wax/six/box.",
+  "All feel 3: the scene is wallpaper; make cards land on scene places that fill/grow, and add a harder twist midway; letter-match rungs (r21,r26,r30) need sound, not shape matching.",
+  "No dogs found in r16-r32 pools (BAN list covers it); boys-only verified in scenes."
+ ]
+}

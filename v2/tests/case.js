@@ -50,6 +50,21 @@ module.exports = async function (browser) {
     const used = new Set(); src.replace(/'([a-z0-9-]+)'/g, (m, n) => { if (/^(sfx|mus|game-sfx|game-jingle|game-music)-/.test(n)) used.add(n); });   /* every quoted sound name, a ternary's too (CASE-GDIR-2-FIX note) */
     const miss = [...used].filter(n => !full.has(n) || !fs.existsSync(path.join(R, 'art', 'sounds', n + '.mp3')));
     if (miss.length) out.fails.push('Case sounds: not named in full or not in art/sounds: ' + miss.join(', ')); else out.oks.push('Case sounds: all ' + used.size + ' sounds are named in full and in art/sounds (the build copies them)'); }
+  {   /* MONDAY 12-22 'choices that cannot be gamed': deal real runs (20 random notes, a fresh deal each run) and tap the same habit every time:
+         always first, middle, last or longest tile, or always Clean. None may pass (17 of 20), and the right tile spreads over the three spots. */
+    let rnd = 12345; const rn = () => { rnd = (rnd * 1103515245 + 12345) % 2147483648; return rnd / 2147483648; };
+    const habit = { first: t => t[0], middle: t => t[1], last: t => t[t.length - 1], longest: t => t.slice().sort((x, y) => y.length - x.length)[0], clean: null }, gamed = [], skew = [];
+    B.levels.forEach(l => { const pos = [0, 0, 0]; for (const h in habit) { let pass = 0;
+      for (let r = 0; r < 300; r++) { const deal = Math.floor(rn() * 1e9); let ok = 0;
+        for (let k = 0; k < 20; k++) { const i = Math.floor(rn() * l.count), it = B.item(l.id, i, deal), a = B.judge(l.id, i, '__').right;
+          if (it.tiles) { const p = it.tiles.indexOf(a); if (h === 'first' && p < 3) pos[p]++; if ((habit[h] ? habit[h](it.tiles) : it.tiles[Math.floor(rn() * it.tiles.length)]) === a) ok++; }
+          else if (it.kind === 'spot') { if (h === 'clean' ? a === 'ok' : rn() < 1 / (it.text.split(' ').length + 1)) ok++; } }
+        if (ok >= 17) pass++; }
+      if (pass / 300 > 0.01) gamed.push(l.id + ' always ' + h + ' passes ' + Math.round(pass / 3) + '%'); }
+      const t = pos[0] + pos[1] + pos[2]; if (t > 200 && pos.some(x => x / t < 0.25 || x / t > 0.42)) skew.push(l.id + ' ' + pos.map(x => Math.round(100 * x / t) + '%').join('/')); });
+    if (gamed.length || skew.length) out.fails.push('Case dealing: ' + gamed.concat(skew).slice(0, 6).join('; '));
+    else out.oks.push('Case dealing: ' + B.levels.length + ' levels, 300 dealt runs each: no tap habit passes, the right tile spreads over the three spots');
+  }
   if (bad.length) out.fails.push('Case bank: ' + bad.length + ' problems, e.g. ' + bad.slice(0, 5).join('; ')); else out.oks.push('Case bank: ' + B.levels.length + ' levels in order (21 on the map), all ' + n + ' documents: keys, judge, tiles, blocks, parts and reasons right');
   if (!browser) return out;
   const dist = fs.mkdtempSync(path.join(os.tmpdir(), 'v2case-'));
@@ -58,7 +73,7 @@ module.exports = async function (browser) {
   const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.webp': 'image/webp', '.glb': 'model/gltf-binary' };
   /* his hands: tap what a boy taps for the answer v (or a wrong one) */
   async function act(pg, cur, m) {
-    const it = B.item(cur.lv, cur.i), a = B.judge(cur.lv, cur.i, '__').right;
+    const it = B.item(cur.lv, cur.i, cur.deal), a = B.judge(cur.lv, cur.i, '__').right;
     if (it.kind === 'spot') { const v = m ? (a === 'ok' ? '0' : 'ok') : a; return v === 'ok' ? pg.click('.cf-clean') : pg.click('.cf-w[data-i="' + v + '"]'); }
     if (it.kind === 'pick' || it.kind === 'fix') { const v = m ? it.tiles.find(t => t !== a) : a; return pg.click('.cf-stamp[data-a="' + v.replace(/"/g, '\\"') + '"]'); }
     if (it.kind === 'type') { const used = new Set(); const w = m ? a.split('').reverse().join('') + (a.length < 2 ? 'x' : '') : a;
@@ -98,7 +113,7 @@ module.exports = async function (browser) {
     const tag = w + 'x' + h + ' ' + lv;
     try {
       await pg.goto('http://v2.test/games/case/index.html?lv=' + lv); await pg.waitForFunction(() => window.__case, null, { timeout: 60000 });
-      let witness = false, pace = 0, big = 0, missed = 0, sent = 0, sawWhy = false, keyOnPage = false, small = ''; const seen = {}; let twice = false, teach = '';
+      let chasePts = [], cheers = new Set(), witness = false, pace = 0, big = 0, missed = 0, sent = 0, sawWhy = false, keyOnPage = false, small = ''; const seen = {}; let twice = false, teach = '';
       for (let k = 0; k < docs; k++) {
         await pg.waitForFunction(() => { const s = window.__case.state(); return !s.R || s.armed; }, null, { timeout: 90000 });
         const s = await pg.evaluate(() => { const s = window.__case.state(); return { R: !!s.R, cur: s.cur, again: /Again/.test((document.querySelector('.cf-dochead small') || {}).textContent || ''), seq: s.seq }; });
@@ -107,6 +122,7 @@ module.exports = async function (browser) {
         pace = Math.max(pace, await pg.evaluate(() => window.__case.W.paceNow()));
         if (await pg.evaluate(lv => window.__case.W.visitors() > 0 && (lv === 'S1' ? /The clerk/ : /The baker/).test((document.querySelector('#case') || {}).textContent || ''), lv)) witness = true;
         if (await pg.evaluate(() => /big clue/.test((document.querySelector('.cf-dochead small') || {}).textContent || ''))) { await pg.waitForTimeout(1500); big = Math.max(big, await pg.evaluate(() => window.__case.W.darkness())); }
+        { const c = await pg.evaluate(() => window.__case.W.chasing()); if (typeof c === 'number' && c > 0) chasePts.push(c); }
         const id = s.cur.lv + ':' + s.cur.i; if (!s.again && seen[id]) twice = true; seen[id] = 1;
         small = small || await pg.evaluate(() => { const b = [...document.querySelectorAll('.cf-doc button:not(:disabled), .cf-hear, .cf-how')].find(b => b.getBoundingClientRect().height < 63.5); return b ? b.className + ' ' + Math.round(b.getBoundingClientRect().height) + 'px' : ''; });
         const m = (!s.again && miss.indexOf(k) >= 0) || (missAgain && s.again && missed === 1); if (m) missed++; sent++;
@@ -142,6 +158,22 @@ module.exports = async function (browser) {
         if (up) out.oks.push('Case ' + tag + ': the bell climbs with each lantern (' + rt.slice(0, 4).join(', ') + ')'); else out.fails.push('Case ' + tag + ': the bell does not climb lantern by lantern (' + rt.slice(0, 6).join(', ') + ')'); }
       if (docs >= 30 && !(pace > 1.5)) out.fails.push('Case ' + tag + ': the walkers never speed up with his streak (pace ' + pace + ')'); else if (docs >= 30) out.oks.push('Case ' + tag + ': the walkers speed up with his streak (pace up to ' + pace.toFixed(2) + ')');
       if (docs >= 30) { if (big < 0.5) out.fails.push('Case ' + tag + ': the last 3 notes are not the big clue (darkness ' + big.toFixed(2) + ')'); else out.oks.push('Case ' + tag + ': the last 3 notes are the big clue (the street darkens to ' + big.toFixed(2) + ')'); }
+      /* G-CASE (MONDAY 2026-12-22): the big clue is a chase: the wind takes the note, each right answer closes the gap, the last one catches it */
+      if (docs >= 30) { await pg.waitForTimeout(1200); const cl = await pg.evaluate(() => window.__case.W.chaseLog()), closes = chasePts.length >= 2 && chasePts[chasePts.length - 1] < chasePts[0];
+        if (cl.caught >= 1 && closes) out.oks.push('Case ' + tag + ': the runaway note: the gap closes (' + chasePts.map(x => x.toFixed(1)).join(' > ') + ') and the last right answer catches it');
+        else out.fails.push('Case ' + tag + ': the runaway note chase did not close and catch (' + JSON.stringify(cl) + ' ' + chasePts.join(',') + ')'); }
+      /* MEASURE (MONDAY section 2): each run logs his answer pace, idle gaps, replays and the frame rate on the device */
+      if (docs >= 30) { await pg.waitForFunction(() => window.__case.log().length > 0, null, { timeout: 30000 }).catch(() => {}); const lg = (await pg.evaluate(() => window.__case.log())).pop();
+        if (lg && lg.n >= 20 && lg.paceMed > 0 && lg.fps > 0 && lg.plays >= 1) out.oks.push('Case ' + tag + ': the run is measured (median ' + lg.paceMed + ' s an answer, ' + lg.idle + ' s idle, ' + lg.fps + ' fps simulated)');
+        else out.fails.push('Case ' + tag + ': no pace log for the run (' + JSON.stringify(lg) + ')'); }
+      /* CHAZARA OVER DAYS (MONDAY 8): the finished run stamps today on its levels; a skill not read for 2 weeks weighs most in the review notes */
+      if (docs >= 30) { const cz = await pg.evaluate(() => { const c = window.__case, P = c.state().P, t = c.today(), lv = Object.keys(P.when || {}); const stamped = lv.length > 0 && lv.every(k => P.when[k] === t);
+          const keep = Object.assign({}, P.when); P.when = { M1: t - 20, M2: t - 4, M3: t - 1, S1: t }; const w = ['M1', 'M2', 'M3', 'S1'].map(c.gapW); P.when = keep; return { stamped, lv: lv.length, w }; });
+        if (cz.stamped && cz.w.join() === '6,3,1,0') out.oks.push('Case ' + tag + ': chazara over days: ' + cz.lv + ' levels stamped today; review weight 6/3/1/0 for 20/4/1/0 days away');
+        else out.fails.push('Case ' + tag + ': chazara over days not kept (' + JSON.stringify(cz) + ')'); }
+      /* CHIZUK: the shared praise names what he found (the mistake, a clean note, the missing mark ...) */
+      if (docs >= 30) { (await pg.evaluate(() => (window.STAGE && STAGE.cheerLog) || [])).forEach(l => cheers.add(l)); const named = [...cheers].filter(l => /mistake|clean note|mark|word|spelling|order|every one/i.test(l));
+        if (named.length) out.oks.push('Case ' + tag + ': praise names what he found ("' + named[0] + '")'); else out.fails.push('Case ' + tag + ': praise never names what he found (' + [...cheers].slice(0, 4).join(' / ') + ')'); }
       if (docs >= 30) {
         await pg.waitForSelector('.gk-payok, .cf-endcard', { timeout: 60000 }).catch(() => {});
         if (20 - missed >= 16) {   /* GSHARED: a passed run shows the payoff first: the place, its people cheering, the stars, one line */

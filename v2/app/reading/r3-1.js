@@ -24,7 +24,8 @@ var CH = [
   'Shmuli and Eli come back out. The nose is gone! They see little paw prints by the snowman.',
   'Then Eli spots Hop the bunny. Hop sits on the snowman\'s face. He is the new nose! The plum is in the snow, half gone.'
 ];
-GRU({
+RDU({
+  pages: CH, pics: ['/pics/g1-snow-p4.webp','/pics/g1-snow-p4.webp','/pics/g1-snow-p2.webp','/pics/g1-snow-p2.webp','/pics/g1-snow-p5.webp','/pics/g1-snow-p5.webp','/pics/g1-snow-p7.webp'],
   id: 'rd-r3-1', code: 'RDG.L03.01', game: { game: 'word-tower', skill: 'RDG.L03.01' }, shufPicks: true,
   grower: { label: 'Story shelf', slots: 40 },
   alt: { 'The nose is a plum.': ['A plum is the nose.', 'The plum is a nose.'] },
@@ -36,7 +37,7 @@ GRU({
     lines: ['<b>It snows! The boys make a snowman.</b>', 'But where is its nose?', 'Today: find who, what, where and when.'] },
   hookb: P('Who makes the snowman?', CH[1], ['Shmuli and Eli', 'Abba and Zeidy', 'Hop the bunny'], 0, 'It says: <b>they make a big snowman</b>. They are Shmuli and Eli.', { pay: 'You found it!' }),
   warm: [
-    P('Who has the kite?', 'Dovid has a red kite. He runs up the hill with it.', ['Dovid', 'Abba', 'the hill'], 0, 'It says: <b>Dovid has a red kite</b>.'),
+    P('Who has the kite?', 'Dovid has a red kite. He runs up the hill with it.', ['Dovid', 'Abba and Zeidy', 'the hill'], 0, 'It says: <b>Dovid has a red kite</b>.'),
     P('Where does he run?', 'Dovid has a red kite. He runs up the hill with it.', ['up the hill', 'to the shop', 'into the shed'], 0, 'It says: he runs <b>up the hill</b>.')
   ],
   teach: [
@@ -63,7 +64,7 @@ GRU({
     P('What do the boys make?', CH[1], ['a snowman', 'a snow fort', 'a sled'], 0, 'It says: they make a big <b>snowman</b>.'),
     P('Who gets the plum?', CH[3], ['Eli', 'Shmuli', 'Abba'], 0, 'It says: <b>Eli</b> runs in. He comes back with a plum.'),
     P('Who calls the boys in?', CH[4], ['Abba', 'Zeidy', 'Hop'], 0, 'It says: <b>Abba</b> calls from the door.'),
-    P('Who sits on the snowman\'s face?', CH[6], ['Hop the bunny', 'Eli', 'Abba'], 0, 'It says: <b>Hop</b> sits on the snowman\'s face.')
+    P('Who sits on the snowman\'s face?', CH[6], ['Hop the bunny', 'Eli and Shmuli', 'Abba'], 0, 'It says: <b>Hop</b> sits on the snowman\'s face.')
   ],
   L2: [
     P('Where does the snow fall?', CH[0], ['on the yard', 'on the shed', 'on the shul'], 0, 'It says: snow falls <b>on the yard</b>.'),
@@ -105,13 +106,13 @@ GRU({
     P('Who makes the snowman?', CH[1], ['Shmuli and Eli', 'Abba and Zeidy', 'Hop the bunny'], 0, 'It says: <b>Shmuli and Eli</b> make it.'),
     P('What color is the hat?', CH[1], ['black', 'red', 'purple'], 0, 'It says: a <b>black</b> hat.'),
     T('He comes back with a plum.', ['plum'], 'What does Eli get? Tap the word that shows it.', 'He gets a <b>plum</b>.'),
-    P('Who puts the plum on the face?', CH[3], ['Shmuli', 'Eli', 'Abba'], 0, 'It says: <b>Shmuli</b> puts it on the face.'),
+    P('Who puts the plum on the face?', CH[3], ['Shmuli', 'Eli', 'Eli and Abba'], 0, 'It says: <b>Shmuli</b> puts it on the face.'),
     W(RT, 'After lunch, Abba calls from the door. “Come in and get your coats!” What does Abba tell the boys to get?', ['Naftali', 'Their coats. It says get your coats.'], ['Avi', 'Their hats. It is cold out.'], 0, 'It says: <b>get your coats</b>.', { c: ['Yehuda', 'Their mittens. Snow is cold.'] }),
-    P('When do the boys see the paw prints?', CH[5], ['when they come back out', 'before lunch', 'at bedtime'], 0, 'They <b>come back out</b>. They see paw prints.'),
-    P('What color is the new nose?', CH[3], ['purple', 'black', 'red'], 0, 'It says: a <b>purple</b> nose.'),
+    P('When do the boys see the paw prints?', CH[5], ['when they come back out', 'before they eat lunch', 'when they go to bed at night'], 0, 'They <b>come back out</b>. They see paw prints.'),
+    P('What color is the new nose?', CH[3], ['purple', 'black', 'orange'], 0, 'It says: a <b>purple</b> nose.'),
     T('Then Eli spots Hop the bunny.', ['Hop'], 'Who does Eli see? Tap the word that shows it.', 'He spots <b>Hop</b>.'),
-    P('Where does Hop sit?', CH[6], ['on the snowman\'s face', 'in a box', 'by the door'], 0, 'It says: <b>on the snowman\'s face</b>.'),
-    P('What is in the snow at the end?', CH[6], ['the plum, half gone', 'a black hat', 'a mitten'], 0, 'It says: <b>the plum</b> is in the snow, half gone.'),
+    P('Where does Hop sit?', CH[6], ['on the snowman\'s face', 'in a box by the front door', 'by the door'], 0, 'It says: <b>on the snowman\'s face</b>.'),
+    P('What is in the snow at the end?', CH[6], ['the plum, half gone', 'a black hat and two mittens', 'a mitten'], 0, 'It says: <b>the plum</b> is in the snow, half gone.'),
     T('Snow falls on the yard.', ['yard'], 'Where does the snow fall? Tap the word that shows it.', 'It falls on the <b>yard</b>.'),
     P('What do the boys jump in?', CH[1], ['the deep snow', 'a pile of hay', 'a big puddle'], 0, 'It says: they jump <b>in the deep snow</b>.')
   ],

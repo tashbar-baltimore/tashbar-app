@@ -2,7 +2,7 @@
    One level per lesson it takes over from The Builders' Yard, with that lesson's skill and numbers. Every gate is a real answer: ONE right
    gate and two near-miss gates, each the mistake students really make for that skill (named by a mistake key, so the page can say why
    and send him back to the teaching when the same mistake comes twice).
-   Chapter 1, Lodge Run: the Grade 2 place-value lessons g2-math/pv1-pv4 (MATH.PV.L03.02, .03, .01, .04).
+   Chapter 1, Lodge Run: the Grade 2 place-value lessons g2-math/pv1-pv4 (MATH.PV.L03.02, .03, .01, .04); P3 also asks for the biggest of three.
    Items are made once, from a fixed seed, so item i is always the same item. The page gets an item WITHOUT its key and asks
    PEAKBANK.judge(level, item, the gate he skied): only the judge knows the right gate. */
 (function () {
@@ -16,7 +16,7 @@
   var HARD = { mixed: 1, worth: 1, jumble: 1, stretch: 1 };   /* the harder kinds come later in a run (the climb) */
   function it(k, q, say, a, w, m, x) { x = x || {}; return { k: k, q: q, say: say, a: String(a), w: w.map(String), m: m, x: x, h: HARD[k] || x.hard ? 1 : 0 }; }
   function ok3(o) { return o.a !== o.w[0] && o.a !== o.w[1] && o.w[0] !== o.w[1]; }
-  function fill(n, make) { var o = [], seen = {}, tries = 0; while (o.length < n && tries++ < 5000) { var x = make(o.length); if (!x || !ok3(x) || seen[x.q]) continue; seen[x.q] = 1; o.push(x); } return o; }
+  function fill(n, make) { var o = [], seen = {}, tries = 0; while (o.length < n && tries++ < 5000) { var x = make(o.length); if (!x || !ok3(x) || seen[x.q + '|' + x.a]) continue; seen[x.q + '|' + x.a] = 1; o.push(x); } return o; }
 
   /* P1 (g2-math/pv1): build and read numbers to 999 */
   var P1 = fill(44, function (i) {
@@ -57,7 +57,7 @@
     if (rnd() < 0.5) { var s = a; a = b; b = s; }
     var r = a < b ? '<' : a > b ? '>' : '=', opp = a < b ? '>' : '<';
     var w = r === '=' ? ['<', '>'] : [opp, '='], m = r === '=' ? ['notSame', 'notSame'] : ['flip', 'same'];
-    return it('cmp', a + ' ? ' + b, 'Is ' + a + ' less than, equal to, or greater than ' + b + '?', r, w, m, { n1: a, n2: b, fixed: 1, hard: k === 2 || k === 4 || k === 1 || k === 6 });
+    return it('cmp', a + ' ? ' + b, 'Is ' + a + ' less than, equal to, or more than ' + b + '?', r, w, m, { n1: a, n2: b, fixed: 1, hard: k === 2 || k === 4 || k === 1 || k === 6 });
   });
 
   /* P4 (g2-math/pv4): 10 more, 10 less, 100 more, 100 less, even across a hundred */
@@ -72,6 +72,16 @@
     if (i % 3 === 0) { w[1] = n + (up ? -by : by); m[1] = 'direction'; }
     return it('jump', by + (up ? ' more' : ' less') + ' than ' + n, by + (up ? ' more than ' : ' less than ') + n, r, w, m, { n: n, by: by, up: up, hard: cross });
   });
+
+  /* P3's second kind (ski-g1-rev1: "a 3-way sign pick where = is rarely right"): ski to the BIGGEST of three numbers. The two other gates are
+     the real mistakes: the biggest ones digit with fewer tens ('ones': he looked at the end), and fewer hundreds dressed in 9s ('nines').
+     Made after P4 so P1-P4 stay the same items; woven into P3 as every third item. */
+  var TOP = fill(20, function () {
+    var h = ri(2, 9), t = ri(2, 8), o = ri(0, 6), r = num(h, t, o), d1 = num(h, ri(0, t - 1), ri(o + 1, 9)), d2 = num(h - 1, 9, ri(7, 9));
+    if (dg(d1)[2] <= o) return null;
+    return it('top3', 'Ski to the biggest number.', 'Ski to the biggest number.', r, [d1, d2], ['ones', 'nines'], { ns: [r, d1, d2], h: h, t: t, hard: 1 });
+  });
+  P3 = P3.reduce(function (o, x, i) { o.push(x); if (i % 2 === 1 && TOP.length) o.push(TOP.shift()); return o; }, []);
 
   var CH = [['c1', 'Lodge Run']];
   var LV = [

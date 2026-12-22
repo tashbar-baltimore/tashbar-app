@@ -20,9 +20,18 @@
   function words(t) { return String(t || '').replace(/<[^>]+>/g, ' ').trim().split(/\s+/).filter(Boolean).length; }
   function check(kind, t) { var n = words(t); if (n > LIMIT[kind]) { var w = kind + ' line has ' + n + ' words (at most ' + LIMIT[kind] + '): ' + t; K.warnings.push(w); if (window.console) console.warn('GKIT: ' + w); } }
   function pic(p) { var s = String(p || ''); if (s && s.indexOf('/') < 0) s = '/pics/' + s + (/\.\w+$/.test(s) ? '' : '.webp'); if (s && !/^\/pics\//.test(s)) K.warnings.push('picture not from art/pics: ' + s); return s; }
-  var still = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
-  K.still = function (on) { if (on != null) still = !!on; document.documentElement.classList.toggle('gk-still', still); return still; };
-  K.still();
+  var still = !!((window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) || /[?&]calm=1(&|$)/.test(location.search));   /* REV-G-MARKET 12-22: the same Calm sources as STAGE.calm(); ?calm=1 never reached games that ask only GKIT.still() (market, flight, cable-car, cedar-peak, focus-cart, harbour) */
+  K.still = function (on) {   /* with no argument it only reads: a Calm set by the page (the gk-still class) is never wiped (REV-G-YARD / switch-yard rev2) */
+    var cl = document.documentElement.classList;
+    if (on != null) { still = !!on; cl.toggle('gk-still', still); }
+    else if (cl.contains('gk-still')) still = true;
+    return still; };
+  K.still(still);
+  /* CHIZUK (seat CHIZUK 2026-12-22): STAGE.right / STAGE.wrong already cheer and coach in every game (a small note by his answer, a bigger
+     one at 3 / 6 / 10 in a row). A game names what he did with STAGE.right(el, { what: 'the bridge' }), or cheers a level it finished with
+     GKIT.cheer('mastery', { end: true, big: true, el }). GKIT.miss with no line of its own coaches with a shared warm line. */
+  K.cheer = function (moment, ctx) { return S.cheer ? S.cheer(moment, ctx) : ''; };
+  K.praise = function (moment, ctx) { return S.praise ? S.praise(moment, ctx) : ''; };
 
   /* ---------- sounds and music: recorded files only (GREAT-GAMES 9). Name each file as /sounds/<name>.mp3 in your game's code so
      v2/build.js copies it (pictures the same: /pics/<name>.webp); the kit’s own: /sounds/game-jingle-start.mp3 /sounds/game-jingle-summit.mp3 /sounds/game-sfx-soft-miss.mp3
@@ -107,7 +116,7 @@
      Returns { close }. GKIT.miss.close() closes the open one. */
   var openMiss = null;
   K.miss = function (o) {
-    o = o || {}; check('miss', o.line); if (openMiss) openMiss.close(true);
+    o = o || {}; if (!o.line && S.praise) o.line = S.praise('retry'); check('miss', o.line); if (openMiss) openMiss.close(true);
     var host = o.host || document.body, bar = document.createElement('div'), st = K.state.miss = { line: o.line, open: true, how: false };
     bar.className = 'gk-miss' + (o.at === 'top' ? ' gk-top' : ''); bar.setAttribute('role', 'status');
     bar.innerHTML = '<p class="gk-missline">' + esc(o.line) + '</p><div class="gk-missgo">' + (o.howTo ? '<button class="gk-how" type="button">How to do it</button>' : '') +
@@ -163,13 +172,41 @@
   function keep(o, how) {
     try { var a = JSON.parse(localStorage.getItem(SBKEY) || '[]') || []; a.push({ at: Date.now(), game: (location.pathname.match(/games\/([^/]+)/) || [])[1] || '', skill: o.skill || '', mistake: o.mistake || '', how: how });
       localStorage.setItem(SBKEY, JSON.stringify(a.slice(-200))); } catch (e) {}
+    try { if (window.TLS && window.TLS.note) window.TLS.note('back', { skill: o.skill || '', what: o.mistake || '' }); } catch (e) {}   /* his teacher sees it (src/V2Loop.js, F7) */
+  }
+  /* F-LOOP step 4: a game opened on its own (the Royal Road, "Play again") finds the lesson that teaches this skill (games/half.js, by game and
+     skill), opens its "learn it again" over the game (the lesson page with ?sendback=<mistake>), and comes back when the lesson says
+     {half:'reteach-done'}. No lesson, or no answer in 20 seconds: the game's own steps. "Back to the game" is always there. */
+  function lessonFor(skill, cb) {
+    var game = (location.pathname.match(/games\/([^/]+)/) || [])[1] || '';
+    var find = function () { var M = window.HALF && window.HALF.map, k; if (!M || !skill) return cb(null);
+      for (k in M) if (M[k] && M[k].game === game && M[k].skill === skill && !M[k].page) return cb(k); cb(null); };
+    if (window.HALF) return find();
+    var t = document.createElement('script'); t.src = '/games/half.js'; t.onload = find; t.onerror = function () { cb(null); }; document.head.appendChild(t);
+  }
+  function alone(o, back, local) {
+    lessonFor(o.skill, function (page) {
+      if (!page) return local();
+      hush(); K.music.stop();
+      var d = document.createElement('div'); d.className = 'gk-sendback';
+      d.style.cssText = 'position:fixed;inset:0;z-index:2147483000;background:#0d1a33';
+      d.innerHTML = '<iframe title="Learn it again" style="border:0;width:100%;height:100%;display:block"></iframe><button type="button" style="position:absolute;left:12px;bottom:12px;z-index:2;font:800 18px system-ui,sans-serif;padding:10px 18px;border-radius:999px;border:0;background:rgba(255,255,255,.92);color:#3550a0;cursor:pointer">Back to the game</button>';
+      var f = d.firstChild, x = d.lastChild, done = false, t;
+      var end = function (how) { if (done) return; done = true; clearTimeout(t); window.removeEventListener('message', hear); d.remove(); if (how === 'lesson') back('lesson'); else local(); };
+      var hear = function (e) { if (e.source === f.contentWindow && e.origin === location.origin && e.data && e.data.half === 'reteach-done') end('lesson'); };
+      window.addEventListener('message', hear);
+      x.onclick = function () { end('none'); };   /* he left before the end: not taught; the game's own steps */
+      t = setTimeout(function () { if (!f.contentWindow || !f.contentWindow.PV) end('none'); }, 20000);   /* the lesson did not load */
+      f.src = '/' + page + '.html?sendback=' + encodeURIComponent(o.mistake || '') + '&sbskill=' + encodeURIComponent(o.skill || '') + '&sbline=' + encodeURIComponent(String(o.line || '').slice(0, 120));
+      document.body.appendChild(d);
+    });
   }
   K.sendBack = function (o) {
     o = o || {}; if (o.line) check('miss', o.line);
     var st = K.state.sendBack = { mistake: o.mistake || '', skill: o.skill || '', line: o.line || '', how: null, open: true }, ended = false;
     function back(how) { if (ended) return; ended = true; st.how = how; st.open = false; window.removeEventListener('message', hear); clearTimeout(t); keep(o, how); if (o.onBack) o.onBack(how); }
     function local() { if (typeof o.fallback === 'function') o.fallback(function () { back('game'); }); else back('none'); }
-    if (!K.fromLesson) { local(); return st; }
+    if (!K.fromLesson) { alone(o, back, local); return st; }   /* opened on its own: the lesson's teaching over the game, else his own steps */
     hush(); K.music.stop();
     var acked = false, t = setTimeout(function () { if (!acked) { window.removeEventListener('message', hear); local(); } }, 3000);   /* an older lesson page does not answer: his own steps */
     function hear(e) {

@@ -1,0 +1,20 @@
+{
+ "reviewer": "fresh reviewer 8",
+ "date": "2026-12-21",
+ "looked": "v2/dist k-read r4, r12, r19, r30, r41, r45 practice screen at 1366x768, first item of one run each. Not looked at this round: hook, watch-me (r19 kite and cat), together, check intro, done, phone, the find-every-picture act.",
+ "scores": {
+  "r4": {"correct": 5, "words": 4, "feel": 3, "pair": 4, "fit": 5, "notes": "Fish or moon: map/mop to moon, fork/feather to fish; keys right. 'Put each picture with the same start.' is plain, though 'start' alone is a little loose (say 'first sound'). Plates, apples growing and the kitchen all fit. Still a card-to-plate sort."},
+  "r12": {"correct": 5, "words": 4, "feel": 3, "pair": 4, "fit": 5, "notes": "Now moon or tent (m, t): milk and mailbox to m, turtle and tomato to t; keys right and n no longer appears. Same line and the same card-to-plate act as r4; feel stays 3."},
+  "r19": {"correct": 5, "words": 4, "feel": 3, "pair": 4, "fit": 4, "notes": "Kite or moon: key and kettle with kite (k), mouse and mop with moon. Kite and moon pictures sit on the trays, pitas on the counter. Plain line. Same sort act; c and k same sound is not tested on this screen."},
+  "r30": {"correct": 5, "words": 3, "feel": 3, "pair": 4, "fit": 5, "notes": "Yarn to y, apple to a; two a and two y letter cards, so right. Words 3: 'Put each letter on its picture.' does not say the letter is the first sound; use 'Put each letter on the picture that starts with it.' The tray now shows different pictures, but it is still a drag-and-place with one scene; feel 3."},
+  "r41": {"correct": 5, "words": 4, "feel": 3, "pair": 4, "fit": 5, "notes": "See, ducks, we builds 'We see ducks.' on numbered boards in the sukkah; line plain. The three-duck picture still gives the sentence away, and every item is the same build; feel 3."},
+  "r45": {"correct": 5, "words": 4, "feel": 3, "pair": 3, "fit": 5, "notes": "Put each picture on its sentence: bug, jar, hen on 'He sees a bug. / Eli gets a jar. / We see a hen.' Keys right and the line is one plain step. It is not one story (bug, jar, hen are unconnected; He, Eli and We), so the story claim is not met. Pictures (ladybug, hen) make the match easy once he reads one word."}
+ },
+ "fix": [
+  "r45: make the three sentences one story (e.g. Eli digs. Eli gets a bug. Eli puts it in a jar) so the pictures fit in order.",
+  "r30: change the line to 'Put each letter on the picture that starts with it.'",
+  "r4, r12, r19: say 'first sound' once (watch-me), not only 'same start'; vary the act (some items drag a letter, some tap the odd picture out) so it is not the same card-to-plate sort six times.",
+  "r41: use a picture that does not show the whole sentence (the three ducks).",
+  "Look next round at watch-me r19 (kite and cat), the find-every-picture act, check intro and phone sizes; not checked here."
+ ]
+}

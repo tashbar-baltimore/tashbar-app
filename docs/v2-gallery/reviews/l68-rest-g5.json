@@ -1,0 +1,260 @@
+{
+ "batch": "M5-FIX L68-REST",
+ "reviewer": "fresh reviewer (not the builder)",
+ "date": "2026-12-22",
+ "kind": "fresh_review",
+ "commit": "cf40bf644 (lesson files; engine and site built at 5437f26c8)",
+ "how": "Read all 10 lesson files in full, g4.js, and the pv.js parts they use (PV.ask own-act path, expr, barq, plot with box, PV.workOn, PV.act, pad). Loaded each lesson in a node vm with the real pv.js and g4.js and a stand-in page, exposed I, LEVELS, checkSet, and ran every maker 20,000 times (2,000 rounds of every ladder slot and the check for the generic checks): checked every answer against the numbers on the screen (independent number words, red digit worth, quotients, products, decimals, rules on the grid, volumes, unit changes), one right choice per pick, no float tails, pad answers within max digits, grid points on 0-10. For the two tile acts I enumerated every arrangement of the tiles with the lessons' own tok/val/side and the decoy sign (expr6: 240 random forms; eq6: 1,500 equations, 5 shapes, every decoy). Re-read the new commit cf40bf644 (scene picture brought into the card on big/mixed; muld at least 0.1) and rebuilt the site from HEAD 5437f26c8 (V2_OUT=scratchpad/rev5/dist). With Playwright (fake host to the dist) screenshotted practice and check at 1366x768 and 390x844 for all 10, played an act with real taps on each (sky chart and digit moves, vans, slip, boxes, equation slip, tag move and point, crate, units, line plot, grid), measured on-scene tap targets at 390, looked at the inline scene on the vol6 big moment, and read every line a boy sees for length and plain words. Ran docs/v2-all/program/mistakes.js on the 10 (0 found).",
+ "lessons": {
+  "g5-math/pv6a": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 3,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "feel": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "wrong_answers": [],
+   "must_fix": [],
+   "notes": "All keys right in 20,000 draws of each maker (number words checked against an independent converter; the red digit worth worked from the shown number; every move goal whole and under 10 digits). The sky chart is a real place chart he fills from words, and the move act (every digit moves together, he counts the moves) is the skill itself; played with real taps at 1366 (wrong answer shows 1,000 and why). At 390 the chart cells are about 38 x 42 px, fine. Should fix: worth is still a pick of three numbers (L1, L3 and the check); the big moment is the keypad chart kind \"words\" in the card, not the sky chart; pow shows \"10^4 = 1 x 10^4\", which says nothing new."
+  },
+  "g5-math/mul6": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 3,
+    "big": 3,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 4,
+    "feel": 3
+   },
+   "overall": 3,
+   "verdict": "Fail",
+   "wrong_answers": [],
+   "must_fix": [
+    "Feel 3: the act is a worksheet laid on the picture. At 1366 the two-row multiplication sits on a white paper on the hall floor and he types each row on the keypad; nothing in the hall changes except a chair in the corner, and at 390 the work stays in the card under the photo. 11 of 12 practice items and 5 of 6 check items are the same two-row screen with new numbers (only row2 and est picks break it). Give the scene a part in the work (for example the rows of chairs ARE row 1 and row 2: 24 rows of 36 split into 4 rows and 20 rows that fill in as he writes each partial product) or vary the practice so it is not the same screen again and again."
+   ],
+   "notes": "All keys right in 20,000 draws (n = a x b, row 2 = a x tens, the estimate rounds as the why says; b never ends in 0 or 1). The stadium uses \"26 sections of 1,250\", fine. Words short and plain."
+  },
+  "g5-math/div6a": {
+   "scores": {
+    "skill": 3,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 3,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 3,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "feel": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "wrong_answers": [],
+   "must_fix": [],
+   "notes": "All keys right in 20,000 draws (full vans = floor(a / b), 1 to 9; Chaim's start 1 to 9 and right a third of the time; tens whole; qr2 and long division remainders less than b). The vans act is real: he sets the vans, Check shows b x his guess and too many / too few, one fix; played with real taps at 1366 and 390 (9 vans: \"22 x 9 = 198: more than 109. Too many vans.\"). Should fix: (1) skill 3: every quotient in the lesson is one digit (long, the big moment, fit), so 5.NBT.B.6 with a 2-digit answer (1,428 / 34, which ord6's mixed review already asks) is never practised here; (2) in the check the vans act still gives \"Too many vans. Fix it.\" and a free second try, a hint in a \"no hints\" check that no other kind gets; (3) Level 1 and the check open with the keypad item tens (2,700 / 90), not an act."
+  },
+  "g5-math/ord6": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 3,
+    "big": 3,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 3,
+    "walkaway": 4,
+    "pictures": 2,
+    "words": 3,
+    "feel": 3
+   },
+   "overall": 2,
+   "verdict": "Fail",
+   "wrong_answers": [],
+   "must_fix": [
+    "ENGINE REGRESSION (v2/app/stage/pv.js, came in with the merge 7a18b2407 at HEAD 5437f26c8): PV.workOn is defined twice. Line 75 takes a selector or an element; line 1416 sits inside PV.ask (between barq and mcol) and re-assigns PV.workOn every time a pad, mul2, ldiv, mcol, qr or col question is asked, to a version that only takes a selector and does $('#w ' + sel) before any width check. From then on PV.workOn(it, element) (expr line 1386, barq line 1399) throws \"SyntaxError: '#w [object HTMLDivElement]' is not a valid selector\" at every screen size. In ord6 the warm-up mul2 (review2) triggers it, so every later expr question (Together, all practice, the check, the big moment, the mixed review) throws a page error and the expression stays in the card: the market sign never gets the work, so the scene is a plain photo for the whole lesson (seen at 1366: \"7 + 3 x 5\" in the card, the photo untouched). The question still works. Fix pv.js: one PV.workOn that takes a selector or an element (keep the 20 px rule), defined once outside PV.ask.",
+    "Then re-check feel: even with the sign working, the act is tap a sign, type a number, on a sign in the picture; the market stays still."
+   ],
+   "notes": "All keys right in 20,000 draws: every value a whole number above 0, every why's bold number equals the value, the \"which first\" sign is the one the order rules do first and all three choice signs are in the expression. Words: the big moment shopping lists run 9 to 12 words a sentence (\"2 boys each have $30. Each buys an $8 lulav case and a $4 bag.\"), over the 8-word line; md k=2 always comes out to the small number a."
+  },
+  "g5-math/expr6": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 1,
+    "big": 3,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 1,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "feel": 3
+   },
+   "overall": 1,
+   "verdict": "Fail",
+   "wrong_answers": [
+    "writeAct (the order slip) accepts wrong expressions as right. It checks only \"same numbers and same value\", and the JavaScript eval wraps the tiles in ( ), so: (a) every write item accepts tiles with the brackets the wrong way round, e.g. \"2 ) x ( 11 + 11\" for twice the sum of 11 and 11, and \"6 x 4 ) - ( 2\" (found in 240 of 240 forms tried); (b) about 1 write item in 25 accepts an expression with different signs that happens to give the same value: \"twice the sum of 10 and 5\" accepts (5 - 2) x 10; \"twice the sum of 6 and 6\" accepts (6 - 2) x 6; \"twice the sum of 3 and 4\" accepts 2 + 3 x 4; \"4 times the difference of 8 and 2\" accepts (4 + 8) x 2; \"add 10 and 5, then multiply by 2\" accepts 10 x (5 - 2); \"multiply 8 by 9, then subtract 4\" accepts (8 + 9) x 4; \"6 more than the product of 8 and 3\" accepts (8 - 3) x 6. (Tile permutations enumerated with the lesson's own tok and val, scratch tiles2.js.)"
+   ],
+   "must_fix": [
+    "Order slip check (expr6.js writeAct, ttk): reject unbalanced or wrongly ordered ( ) (count depth, never below 0, 0 at the end, no \"( )\" around a single number), and accept only the same signs as the right expression with the same value (or compare the parsed tree up to swapping the two sides of + and x), so a coincidence like (5 - 2) x 10 for twice the sum of 10 and 5 is wrong.",
+    "ENGINE REGRESSION (v2/app/stage/pv.js, came in with the merge 7a18b2407 at HEAD 5437f26c8): PV.workOn is defined twice. Line 75 takes a selector or an element; line 1416 sits inside PV.ask (between barq and mcol) and re-assigns PV.workOn every time a pad, mul2, ldiv, mcol, qr or col question is asked, to a version that only takes a selector and does $('#w ' + sel) before any width check. From then on PV.workOn(it, element) (expr line 1386, barq line 1399) throws \"SyntaxError: '#w [object HTMLDivElement]' is not a valid selector\" at every screen size. In expr6 it bites after the big moment's order 4 (a pad): order 5 and the mixed review expr stay in the card with a page error.",
+    "Feel 3: the boxes act needs up to 8 taps on \"Add a box\" for 9 times the sum and shows six buttons at once; the slip is good. With the wrong-answer bug the practice and check cannot score above 1."
+   ],
+   "notes": "read, cmp, cmp2 keys right in 20,000 draws (three different word choices; cmp2 Same a third of the time and right otherwise). The boxes act (one box is the sum; k boxes, a box and k rolls, half a box) is a real picture of reading an expression without working it out; played with real taps at 1366 (3 boxes for 9 times: wrong, why shown). Should fix: the right expression has extra ( ) (\"(6 x 4) - 2\"), and the slip then also takes \"(6) x 4 - 2\" and \"( 6 x 4 - 2 )\"."
+  },
+  "g5-math/eq6": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 1,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 1,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 4,
+    "feel": 3
+   },
+   "overall": 1,
+   "verdict": "Fail",
+   "wrong_answers": [],
+   "must_fix": [
+    "ENGINE REGRESSION (v2/app/stage/pv.js, came in with the merge 7a18b2407 at HEAD 5437f26c8): PV.workOn is defined twice. Line 75 takes a selector or an element; line 1416 sits inside PV.ask (between barq and mcol) and re-assigns PV.workOn every time a pad, mul2, ldiv, mcol, qr or col question is asked, to a version that only takes a selector and does $('#w ' + sel) before any width check. From then on PV.workOn(it, element) (expr line 1386, barq line 1399) throws \"SyntaxError: '#w [object HTMLDivElement]' is not a valid selector\" at every screen size. In eq6 it is a blocker: the warm-up pad (review2, 84 / 6) triggers it, and every barq that has it.on (I.solve and I.solveOf: Together 3 and 4, practice Level 1 slots 2 and 4, Level 2 slots 3 and 4, the Level 3 story follow-ups, check items 2 and 5) throws before drawB runs, so the screen shows the bar with NO sign buttons and no keypad, only Hint: the boy is stuck and cannot finish the practice or the check (seen at 1366 and 390 on Together 3, \"Find n in 7 x n = 98\"). Fix pv.js as above, then replay the whole lesson at both sizes."
+   ],
+   "notes": "The equation slip check is sound: every arrangement of the tiles was tried for 1,500 equations of all five shapes with every decoy sign; 23,936 arrangements were accepted and every one is a true equation that pins n (n = 79 - 34, 87 - n = 64, 78 / n = 6 ...); no wrong one was accepted. chk keys right in 20,000 draws (yes a third of the time; too big / too small from the true n). The big moment barq has no it.on, so it works. Played the slip with real taps at 1366 and 390. Should fix: the bar is in the card and only the slip sits on the table; at 390 the slip boxes are small."
+  },
+  "g5-math/mdec6": {
+   "scores": {
+    "skill": 4,
+    "hook": 3,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 3,
+    "big": 3,
+    "mistakes": 4,
+    "mixed": 3,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 3,
+    "feel": 4
+   },
+   "overall": 3,
+   "verdict": "Fail",
+   "wrong_answers": [],
+   "must_fix": [
+    "Phone tap targets: at 390 the gaps where he taps the point on the price tag are 7 x 27 px (tagpoint: mulw, muld, place, divw, in every level and 4 of 6 check items). Make the gaps at least 24 px wide on a phone (a bigger tag, or the tag in the card under 700 px)."
+   ],
+   "notes": "All keys right in 20,000 draws of each maker: products and quotients worked from the shown numbers, no float tails, muld never below 0.1 (the new commit), the tag always has exactly one right gap, story pads fit their max digits. The tag move and the tap-the-point acts are the skill itself; played with real taps at 1366 (point after the 5 in 567: \"5.67 is not it ... 56.7\"). Should fix: Level 3 has only 2 acts in 6 (three keypad money stories and a pick); the hook pick \"A hat costs $2.50. About how much are 3 hats?\" has the exact answer $7.50 as \"about\", and its why says 3 x $2 = $6, so about $7.50; the mixed review line \"Divide. Flip, then multiply.\" names a method this lesson never teaches (plain words)."
+  },
+  "g5-math/vol6": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 3,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 3,
+    "feel": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "wrong_answers": [],
+   "must_fix": [],
+   "notes": "All keys right in 20,000 draws (pick: the product always in, the decoys the sum of the sides and one layer, no duplicates; cmp right for A, B and the same; the six \"same\" pairs check out; missing height and join right). The crate on the yard that fills a layer, then all of it, and the stack-the-layers act for a missing height are the meaning of volume; seen at 1366 and 390, and inline on the big moment at 390 (new commit). Should fix: the empty crate outline is faint; the big moment and story repeat \"How many blocks does he use?\" twice on one screen; the mixed review says \"Divide. Flip, then multiply.\" and \"Make the bottoms the same.\" (method names and slang for denominators, not taught here)."
+  },
+  "g5-math/cgrid6": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 3,
+    "big": 3,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 3,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 4,
+    "feel": 4
+   },
+   "overall": 3,
+   "verdict": "Fail",
+   "wrong_answers": [],
+   "must_fix": [
+    "Phone tap targets (the same finding as the earlier review of fn9): at 390 the chart on the class picture has 121 tap circles 16 px across and 16 px apart, and its numbers are about 11 px tall (measured in the browser); he cannot reliably put (x, y) on it. At 1366 they are 28 px, fine. Under 700 px draw the grid in the card at full width, or make the scene grid bigger."
+   ],
+   "notes": "All keys right in 20,000 draws: every target a whole point on 0-10, never one already shown, and it fits the rule in the question; \"which rule\" always has exactly one rule that fits every shown point. Plotting y from the rule on the rebbe's chart is a real link from rule to graph. Should fix: next shows three dots of the line, so he can continue the row of dots without the rule; Level 3 is 3 acts in 6 (two picks and the parim keypad) and the whole lesson is exactly at the two-in-three line (16 of 24); the chart has no x and y words on its axes."
+  },
+  "g5-math/conv6": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 3,
+    "big": 3,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 3,
+    "feel": 3
+   },
+   "overall": 3,
+   "verdict": "Fail",
+   "wrong_answers": [],
+   "must_fix": [
+    "Phone tap targets: at 390 each X on the line plot is a 24 x 11 px button and the fraction labels are about 8 px (count, diff, more: in every level and the check). Make the plot bigger under 700 px.",
+    "Feel 3: the count act is \"tap every X over 3/8\", then Check: he never says or writes how many, so it is a tapping job, not counting or using the plot (about 1 time in 4 the asked column is empty and the right answer is to tap nothing). Ask for the number after the taps, or drop count for an item that uses the X's (total from the plot, the difference)."
+   ],
+   "notes": "All keys right in 20,000 draws (left-over always 1 to one less than the unit; down, up and half whole and at most 5 digits; the longest and shortest columns always have X's; zman 45-75). The x / / slip on the sukkah table is a fair act for \"more small units or fewer big ones\"; played with real taps (auto) at 1366 and 390. Should fix: count shows the line \"Tap every screw that is 3/8 inch.\" and then \"Tap the screws.\" (says it twice); the grower is hammers while the comment says screws."
+  }
+ }
+}

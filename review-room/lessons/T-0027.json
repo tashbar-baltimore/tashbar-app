@@ -127,7 +127,7 @@
      "mark": "I want to say up front that I am a fair person."
     },
     {
-     "say": "Now split the page. These are judging words, Chaim's opinion of Reuven, not facts.",
+     "say": "Now look at these words. These are judging words, Chaim's opinion of Reuven, not facts.",
      "mark": "the most stuck-up boy ever"
     },
     {
@@ -154,7 +154,8 @@
     ],
     "answer": "He decides Reuven is a favorite who gets away with things.",
     "proof": [
-     "Some boys get special treatment."
+     "Some boys get special treatment.",
+     "To me that proved it."
     ],
     "hint": "Find the end of the page, where Chaim says what the late notes 'proved' to him.",
     "pickHint": "Chaim does not ask anyone. He decides. What does he decide?",
@@ -227,7 +228,9 @@
     ],
     "answer": "The bag Reuven held so tight.",
     "proof": [
-     "He was keeping it flat for his father."
+     "He was keeping it flat for his father.",
+     "I was thinking about the bag he always held so tight, and how I had decided he was guarding it from us.",
+     "It was the newspaper."
     ],
     "hint": "Go back to the first page in your mind. What did Reuven hold against his chest? Now find what it really was.",
     "pickHint": "Think back to the first page. What did Chaim think Reuven was guarding?",
@@ -261,7 +264,10 @@
     ],
     "answer": "Chaim goes to Reuven's row and greets him first.",
     "proof": [
-     "I sat down next to Reuven.",
+     [
+      "I sat down next to Reuven.",
+      "The next morning I got on the bus and walked to the last row."
+     ],
      "\"Good morning,\" I said."
     ],
     "proofAll": true,
@@ -433,6 +439,46 @@
       "hint": "Someone else in the story looks too. What does he notice?"
      }
     }
+   ],
+   "more": [
+    {
+     "text": "Everybody knows Yossi Klein is the worst goalie in the league. On Sunday he let in three goals, and our team lost. I scored our only goal myself, in the first minute. After the game I told the whole team that Yossi should play somewhere else.\n\nMy cousin Aharon was watching from the bleachers. He said Yossi had stopped eleven shots that day.\n\nAharon said, \"Our defense ran up the field and left him alone every time. You did too.\" I did not answer him. I was busy tying my shoe.",
+     "pic": "soccer-ball-on-grass",
+     "alt": "A white soccer ball with colored patterns lying on green grass.",
+     "asks": [
+      {
+       "q": "What is the narrator's view of Yossi?",
+       "choices": [
+        "Yossi is a bad goalie.",
+        "Yossi saved the game for the team.",
+        "Yossi is a good goalie who had one bad day"
+       ],
+       "answer": "Yossi is a bad goalie.",
+       "proof": [
+        "Everybody knows Yossi Klein is the worst goalie in the league.",
+        "After the game I told the whole team that Yossi should play somewhere else."
+       ],
+       "pickHint": "Does the narrator like the way Yossi plays?",
+       "hint": "Read the first sentence. How does the narrator judge Yossi?",
+       "slot": "teller"
+      },
+      {
+       "q": "Which detail makes the reader doubt the narrator?",
+       "choices": [
+        "Someone else says the team left Yossi alone.",
+        "Yossi let in three goals, and the team lost.",
+        "The narrator told the team Yossi should play somewhere else."
+       ],
+       "answer": "Someone else says the team left Yossi alone.",
+       "proof": [
+        "Our defense ran up the field and left him alone every time."
+       ],
+       "pickHint": "Which choice shows Yossi was not the real problem?",
+       "hint": "Someone else in the story watched the game too. What does he say?",
+       "slot": "miss"
+      }
+     ]
+    }
    ]
   },
   {
@@ -456,7 +502,10 @@
      ],
      "answer": "One of the boys, in first person",
      "proof": [
-      "My friends and I play ball"
+      "My friends and I play ball",
+      "Mr. Klein shouts at us every afternoon.",
+      "We named him the Siren.",
+      "We play on the sidewalk now, and we wave when we pass his porch."
      ],
      "slot": "teller",
      "label": "Who tells it?"
@@ -501,7 +550,8 @@
      ],
      "answer": "He now sees Mr. Klein as someone looking out for them.",
      "proof": [
-      "We play on the sidewalk now, and we wave when we pass his porch."
+      "We play on the sidewalk now, and we wave when we pass his porch.",
+      "Since Tuesday, nobody calls him the Siren."
      ],
      "slot": "change",
      "label": "View now?"
@@ -616,9 +666,9 @@
   "g10_interesting": 4,
   "g11_connection": 4,
   "g12_independentProof": 4,
-  "scoredBy": "fresh reviewer (did not write it)",
+  "scoredBy": "fresh reviewer agent for session_016N866w1UakZ7PjeXrUbgpR, re-review rr-g68-fresh2.json (did not write or fix it)",
   "scoredVersion": 4,
-  "date": "2026-12-15",
+  "date": "2026-12-22",
   "wrongAnswers": [],
   "proofCheck": [
    {
@@ -711,6 +761,10 @@
    },
    {
     "q": "How does the narrator's view of Eliezer change?",
+    "ok": "yes"
+   },
+   {
+    "q": "What is the narrator's view of Yossi?",
     "ok": "yes"
    }
   ],

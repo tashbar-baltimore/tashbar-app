@@ -73,7 +73,7 @@
    "pic": "core-w13-findit-today",
    "alt": "Two boys in a library hold up a book with a picture of a red bird.",
    "title": "Birds at the Feeder",
-   "say": "A fact page has tools, like road signs. Use them to find facts about birds in winter, fast!",
+   "say": "A fact page has headings, bold words and captions. They help you find facts fast!",
    "button": "Open the page"
   },
   {
@@ -82,7 +82,7 @@
    "rows": [
     {
      "slot": "where",
-     "say": "A heading is a short name for a part. Read the headings first, like road signs."
+     "say": "A heading is a short name for a part. Read the headings first."
     },
     {
      "slot": "glass",
@@ -161,7 +161,7 @@
    "ask": {
     "q": "You want to know what cardinals eat. Which part should you read? Tap its heading.",
     "answer": "Food for Birds",
-    "hint": "Read the headings like road signs. Which one is about eating?",
+    "hint": "Read the headings. Which one is about eating?",
     "showWhy": "Food is what birds eat. So read the part called Food for Birds.",
     "kind": "use a heading to pick the part",
     "twin": {
@@ -316,9 +316,9 @@
     "fill": "tells about the picture",
     "kind": "caption vs heading",
     "twin": {
-     "text": "# Frogs in Winter\n\nFrogs sleep in the mud. They wake up in spring.\n\n^ A frog naps in the mud.",
+     "text": "# Frogs in Winter\n\nFrogs sleep in the mud. They wake up in spring.\n\n^ A frog sits by the pond.",
      "q": "Which line tells about the one frog in the picture? Tap it.",
-     "answer": "A frog naps in the mud.",
+     "answer": "A frog sits by the pond.",
      "hint": "A heading names a part. A caption tells about a picture. Find the line set apart at the end."
     }
    }
@@ -498,11 +498,47 @@
      "icon": "what",
      "kind": "caption",
      "twin": {
-      "text": "# Seals\n\nSeals swim in cold seas. Fat keeps them warm.\n\n^ A seal naps on the ice.",
-      "q": "Which line tells about the one seal in the picture? Tap it.",
-      "answer": "A seal naps on the ice.",
-      "hint": "The caption tells about a picture. Which line is about the seal you see?"
+      "text": "# Penguins\n\nPenguins swim in cold seas. Fat keeps them warm.\n\n^ A penguin stands on the ice.",
+      "q": "Which line tells about the one penguin in the picture? Tap it.",
+      "answer": "A penguin stands on the ice.",
+      "hint": "The caption tells about a picture. Which line is about the penguin you see?"
      }
+    }
+   ],
+   "more": [
+    {
+     "text": "# Ducks\n\nDucks swim with *webbed* feet.\n\n^ A duck swims on a pond.\n\n*webbed*: with skin between the toes",
+     "pic": "mallard-duck-on-pond",
+     "alt": "A mallard duck with a green head on a pond.",
+     "asks": [
+      {
+       "q": "Webbed is a bold word. What does webbed mean?",
+       "choices": [
+        "toes joined by skin",
+        "the pond where ducks swim",
+        "a kind of duck that swims"
+       ],
+       "answer": "toes joined by skin",
+       "proof": [
+        "with skin between the toes"
+       ],
+       "pickHint": "Find the bold word in the word box. Its meaning is right next to it.",
+       "hint": "Find the line that starts with the bold word. Read what it means.",
+       "slot": "bold",
+       "icon": "glass",
+       "label": "Bold word:",
+       "kind": "bold word + word box"
+      },
+      {
+       "q": "Which line tells what the duck in the picture is doing? Tap it.",
+       "answer": "A duck swims on a pond.",
+       "hint": "The caption tells about the picture. Which line is about the duck you see?",
+       "slot": "cap",
+       "icon": "what",
+       "label": "Caption:",
+       "kind": "caption"
+      }
+     ]
     }
    ]
   },
@@ -693,6 +729,14 @@
    },
    {
     "q": "What does the caption tell you that the other lines do not?",
+    "ok": "yes"
+   },
+   {
+    "q": "Webbed is a bold word. What does webbed mean?",
+    "ok": "yes"
+   },
+   {
+    "q": "Which line tells what the duck in the picture is doing? Tap it.",
     "ok": "yes"
    }
   ],

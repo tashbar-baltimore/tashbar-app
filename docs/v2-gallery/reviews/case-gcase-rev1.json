@@ -1,0 +1,29 @@
+{
+  "game": "The Case Files (games/case)",
+  "chapter": "M1 end marks and S1 whole thought / run-on, the G-CASE upgrade proof",
+  "reviewer": "fresh review seat REV-G-CASE (did not build Case Files)",
+  "date": "2026-12-22",
+  "branch": "claude/v2-all",
+  "commit": "8ed49cfb67beaf3d3a9895cb461f1561d05104b8",
+  "how": "Built v2 from claude/v2-all; played M1 at 1366x768 all 20 items + the 3-note big clue chase (22 notes, one planned miss on note 4, Got it then Keep on), and S1 at 390x844 for 10 notes (one planned miss); looked at 17 pictures (note, right, miss, big clue chase, end, phone). Re-solved every M1 item (40) and S1 item (27) from bank.js by hand. Simulated browser only; no Chromebook frame rate measured.",
+  "ingredients": {
+    "1": {"score": 4, "why": "The tap is the grammar answer: tap the wrong word or stamp Clean, stamp the right end mark, split the run-on. No busywork taps.", "change": ""},
+    "2": {"score": 4, "why": "Pace is quick once going: 2-4 s a note after the first few in the simulated run; the next note comes without a wait.", "change": "First note took 11 s from load (opening); fine, but watch it on a Chromebook."},
+    "3": {"score": 4, "why": "The runaway note chase in the last 3 notes (note flies up the street, 'The big clue: 3 left') gives real suspense with no timer while he reads.", "change": ""},
+    "4": {"score": 3, "why": "Reb Tzvi's lines ('Someone moved that box') and the note blowing away are light humor; little laugh-out-loud.", "change": "One funny townsperson moment per street (a baker reading the note upside down) would lift it."},
+    "5": {"score": 4, "why": "Fireworks + 'Top detective!' at 14 in a row, lantern row lights, case notes boxes fill.", "change": ""},
+    "6": {"score": 4, "why": "Chizuk is varied and names the skill ('Both marks are right. Clean!', 'You caught it! A detective never loses a clue.').", "change": ""},
+    "7": {"score": 4, "why": "Miss shows the right word in pink and one plain line why, then Next; no shaming.", "change": ""},
+    "8": {"score": 4, "why": "Painted street, lamps, market stalls, the boys and Reb Tzvi on screen; the world matches the story.", "change": ""},
+    "9": {"score": 3, "why": "End card is a sunny market painting after a night street; reads as a different place. 'Clues 0 of 7' stays at 0 all street, which can look stuck to a boy until the chapter test.", "change": "Say 'Clue test after 5 notes' beside 'Clues 0 of 7', or hide the clue count until the first test."},
+    "10": {"score": 4, "why": "Replay: streets, a chapter test, case board with 7 places; best-run fireworks.", "change": ""},
+    "11": {"score": 4, "why": "Phone 390: sentence, three stamps and How to do it all fit and are tappable; the 'Hot tip!' banner fades over the street but does not cover the work.", "change": ""}
+  },
+  "pairs": "Lesson half to game half match: M1 practices end marks (. ? !) exactly as taught; S1 practices whole thought / not whole yet / run-on and splitting a run-on. Score 4.",
+  "wrong_answers": "0 wrong of 67 items re-solved (M1 40, S1 27).",
+  "words": "Short, kid-plain lines; 'Tap the word with the mistake. No mistake? Stamp Clean.' is clear.",
+  "must_fix": [],
+  "should_fix": ["Clue count reads 0 of 7 through a whole street: add 'clue test next' or hide it until earned.", "End card painting (sunny market) does not match the night street he just played.", "Measure frame rate on a real Chromebook during the note chase with fireworks."],
+  "not_done": ["Chromebook frame rate", "Chapter clue test (boss) not played", "Type, order and multi-tap kinds beyond S1 not played"],
+  "screens_looked_at": ["1366 M1 note", "1366 M1 right", "1366 M1 miss", "1366 M1 big clue chase x3", "1366 M1 end", "390 S1 note", "390 S1 right", "390 S1 miss", "390 S1 end"]
+}

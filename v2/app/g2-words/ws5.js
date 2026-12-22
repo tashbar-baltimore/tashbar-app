@@ -5,8 +5,13 @@ WSU({
 "id": "g2-ws5",
 "skill": "I can spell short i, and long i with a silent e.",
 "builds": "Unit 4: short a and long a (silent e)",
+"scene": {"pic": "/pics/ws-u05-paint.webp", "alt": "Avi paints a long green line on an easel; paint jars on a table", "places": [{"x": 16, "y": 25, "w": 28, "h": 20}, {"x": 16, "y": 75, "w": 28, "h": 20}], "at": {"x": 86, "y": 30, "w": 22}, "grows": {"pieces": ["/pics/ws2-g-paintjar.webp"], "size": 6, "n": 8, "at": [[58, 92, 0], [64, 95, 0], [70, 92, 0], [76, 95, 0], [82, 92, 0], [88, 95, 0], [94, 92, 0], [97, 96, 0]]}},
+"today": "Short i, or long i with silent e.",
+"reteach": {"way": "count the sounds: the silent e gets no sound", "teach": [{"label": "fin", "title": "Say <em>fin</em>. Three sounds.", "parts": ["f", "i", "n"], "notes": ["f.", "i, like igloo.", "n."], "end": "Three sounds: <b>fin</b>."}, {"label": "line", "title": "Say <em>line</em>. Three sounds, four letters.", "parts": ["l", "i", "n", "e"], "notes": ["l.", "i says its name.", "n.", "e: no sound. It makes i long."], "end": "<b>line</b>."}]},
+"tryActs": ["hear", "clue", "sent", "sort", "hear", "sortBig"],
 "groups": [
 {
+"blank": "i[^aeiou]+$",
 "bin": "short i (as in big)",
 "tap": "short i",
 "words": [
@@ -18,7 +23,8 @@ WSU({
 ]
 },
 {
-"bin": "long i, i_e (as in time)",
+"blank": "i(?<k>[^aeiou]+)e$",
+"bin": "long i + silent e (as in time)",
 "tap": "long i",
 "words": [
 "line",
@@ -43,7 +49,7 @@ WSU({
 },
 "CLUE": {
 "hike": "a long trip up a hill",
-"five": "the sum of four and one",
+"five": "four and one",
 "pipe": "a long tube that runs to a sink",
 "mix": "to stir it up",
 "fin": "part of a fish"
@@ -163,7 +169,7 @@ WSU({
 "hookb": {
 "kind": "pick",
 "say": "Which word says the name of i?",
-"show": "<p class=\"spsent\">i says its name: /ī/ as in <b>time</b></p>",
+"show": "<p class=\"spsent\">i says its name, as in <b>time</b></p>",
 "opts": [
 "fin",
 "five"
@@ -183,9 +189,9 @@ WSU({
 "n"
 ],
 "notes": [
-"/f/. Write <b>f</b>.",
+"Write <b>f</b>.",
 "Short i, like big. Write <b>i</b>.",
-"/n/. Write <b>n</b>."
+"Write <b>n</b>."
 ],
 "end": "Short i: fin."
 },
@@ -199,9 +205,9 @@ WSU({
 "e"
 ],
 "notes": [
-"/l/. Write <b>l</b>.",
-"The i says its name: /ī/. Write <b>i</b>.",
-"/n/. Write <b>n</b>.",
+"Write <b>l</b>.",
+"The i says its name. Write <b>i</b>.",
+"Write <b>n</b>.",
 "Add a silent <b>e</b>. It makes i say its name."
 ],
 "end": "Silent e: i says its name. line."
@@ -215,11 +221,12 @@ WSU({
 "ck"
 ],
 "notes": [
-"/p/. Write <b>p</b>.",
+"Write <b>p</b>.",
 "Short i. Write <b>i</b>.",
-"Short vowel, then /k/ at the end? Write <b>ck</b>."
+"Short a, e, i, o or u, then k at the end? Write <b>ck</b>."
 ],
-"end": "Short vowel, then /k/: ck. pick."
+"end": "Short a, e, i, o or u, then k: ck. pick.",
+"we": {"w": "kick", "hint": "Like pick: ck at the end."}
 }
 ],
 "who": {
@@ -240,9 +247,9 @@ WSU({
 ],
 "c": "pikc",
 "right": 0,
-"why": "Short i, then /k/ at the end: write <b>ck</b>. <b>pick</b>.",
+"why": "Short i, then k at the end: write <b>ck</b>. <b>pick</b>.",
 "pay": "Dovid used the ck rule!",
-"hint": "Short vowel, then /k/ at the end."
+"hint": "Short a, e, i, o or u, then k at the end."
 },
 "we3": {
 "w": "hike",
@@ -292,7 +299,7 @@ WSU({
 ],
 "right": 0,
 "n": "silent e",
-"why": "Five says /ī/. Long i needs a silent e: <b>five</b>.",
+"why": "Five has long i. Long i needs a silent e: <b>five</b>.",
 "pay": "Five has a silent e!",
 "w": "five"
 },

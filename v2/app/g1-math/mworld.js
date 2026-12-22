@@ -106,10 +106,17 @@
       String(wrong ? tot + 1 : tot).split('').forEach(function (c) { $('#mwpad [data-k="' + c + '"]').click(); }); $('#mwpad [data-k="ck"]').click(); };
     return it; };
   var runs = function (v) { var s = 0; return v.map(function (x) { s += x; return s; }); };
+  /* MKT-DIME (2026-12-21): the pay line for THIS price: each coin only while it fits ("Dimes: 10, 20. A nickel would make 25¢. Too much! Pennies: 21, 22, 23."),
+     never "dimes first, then nickels" when no nickel fits, never a dime for a price under 10¢ */
+  var payWhy = function (price, use) { var t = 0, out = [];
+    use.slice().sort(function (a, b) { return b - a; }).forEach(function (v) { var run = []; while (t + v <= price) { t += v; run.push(t); }
+      if (run.length) out.push(run.length === 1 ? 'A ' + M.CNAME[v] + ': ' + run[0] + '.' : { 10: 'Dimes', 5: 'Nickels', 1: 'Pennies' }[v] + ': ' + run.join(', ') + '.');
+      else if (t < price && v > 1) out.push(t ? 'A ' + M.CNAME[v] + ' would make ' + (t + v) + '¢. Too much!' : 'A ' + M.CNAME[v] + ' is ' + v + '¢. Too much!'); });
+    return out.join(' ') + ' <b>' + price + '¢</b>.'; };
   /* PAY: a thing with its price; he taps the coin piles to put coins in the tray (tap a coin in the tray to take it back), then Done */
   M.pay = function (price, thing, o) { o = o || {}; var use = o.use || [10, 5, 1];
     var it = { kind: 'mwpay', q: ++Q, act: true, drawn: 1, n: price, say: o.say || ('The ' + thing[1] + ' costs ' + price + '¢. Pay just that much. Then tap Done.'), short: o.short || 'pay ' + price,
-      why: o.why || ('Dimes first, then nickels, then pennies. Count on until you say ' + price + '. <b>' + price + '¢</b>.') };
+      why: o.why || payWhy(price, use) };
     it.draw = function (sc, head, finish, quiet) { var tray = [];
       PV.show(sc, head + STAGE.say(it.say) + '<div class="runline" id="rl"></div><div class="hopbtns"><button class="trade" id="mwok">Done</button></div>');
       var draw = function () { var sum = tray.reduce(function (a, b) { return a + b; }, 0), h = M.table();
@@ -334,9 +341,8 @@
     var k = 0; $('#nav').innerHTML = ''; var show = function (s) { if (s.o) M.drawRibbons(s.o); if (s.s) M.shelf(s.s[0], s.s[1]); if (s.f) s.f(); };
     if (steps[0]) show(steps[0]);
     var step = function () { if (k >= steps.length) { PV.next('Your turn! I will help', done || function () { PV.go(); }); return; }
-      var s = steps[k++]; show(s); $('#dmo').insertAdjacentHTML('beforeend', '<li>' + s.line + '</li>'); STAGE.speak(s.line);
-      setTimeout(step, s.wait || 1700); };
-    setTimeout(step, 500); };
+      var s = steps[k++]; show(s); $('#dmo').insertAdjacentHTML('beforeend', '<li>' + s.line + '</li>'); STAGE.speakThen(s.line, step, { min: s.wait || 900 }); };
+    STAGE.whenQuiet(step, 500); };
   M.again = function (back) { var keep = window.__pv; window.__pv = { idx: -1, id: 'teach9' };
     return { we: function () { window.__pv = { idx: -1, id: 'we9' }; }, back: function () { window.__pv = keep; back(); } }; };
 })();

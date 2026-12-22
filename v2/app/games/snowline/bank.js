@@ -4,7 +4,7 @@
    The page never decides right or wrong: it sends SNOWBANK.judge(level, item number, the gate he skied) and gets the verdict back.
    Item kinds (the right gate is d[AT[kind]]): read, non, spell, swap, ls, chop, adde, cloze, ed, oo, oc, split (see 1.0's file header). */
 (function () {
-var AT = { oc: 2, read: 1, non: 1, spell: 1, swap: 3, ls: 2, chop: 2, adde: 2, cloze: 2, ed: 2, oo: 2, split: 2, sort: 2, fit: 2, rhyme: 2, find: 2 };   /* sort, fit, rhyme: the Word Study levels (ws-bank.js) */
+var AT = { loud: 2, oc: 2, read: 1, non: 1, spell: 1, swap: 3, ls: 2, chop: 2, adde: 2, cloze: 2, ed: 2, oo: 2, split: 2, sort: 2, fit: 2, rhyme: 2, find: 2 };   /* sort, fit, rhyme: the Word Study levels (ws-bank.js) */
 var FIXED = { ls: ['long', 'short'], ed: ['t', 'd', 'id'], oo: ['moon', 'book'], oc: ['open', 'closed'] };   /* kinds whose gates are always the same words */
 var RAW = [
   /* 1 First Tracks */
@@ -99,7 +99,7 @@ function gates(d) { var k = AT[d[0]]; if (k == null) return []; if (FIXED[d[0]])
    by mk-ws.js), on slopes 1-8; 1.0's Grade 3 sound rungs (G3, slopes 9-12) wait, unplayed, until her Grade 3 Word Study units are mapped. 1.0's Grade 2 rung levels
    (slopes 1-8 of RAW) are replaced by the Word Study units, which teach the same sounds in Mrs. Khaver's order. */
 /* THE MOUNTAIN: one per level of the Word Study books (Level 2, Level 4). A lesson's handoff names it (?skill=WS.G4.U03); ?m=4 also; else the last one he skied. */
-var MT = 2; try { var qs = new URLSearchParams(location.search), sk = /^WS\.G(\d)\./.exec(qs.get('skill') || ''), lvq = /^G(\d)U\d+[BC]?$/.exec(qs.get('lv') || '');   /* G1U16B too (1G 2026-12-18) */
+var MT = 2; try { var qs = new URLSearchParams(location.search), sk = /^WS\.G(\d)\./.exec(qs.get('skill') || ''), lvq = /^G(\d)[UR]\d+[BC]?$/.exec(qs.get('lv') || '');   /* G1U16B too (1G 2026-12-18) */
   MT = +(sk && sk[1]) || +(lvq && lvq[1]) || +qs.get('m') || (/^WS\d+$/.test(qs.get('lv') || '') ? 2 : +localStorage.getItem('snowline-mtn')) || 2; } catch (e) { MT = 2; }
 if (!(window.SNOW_WS || []).some(function (w) { return (w.g || 2) === MT; })) MT = 2;
 try { localStorage.setItem('snowline-mtn', String(MT)); } catch (e) {}

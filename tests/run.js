@@ -324,6 +324,18 @@ async function staffTests(browser) {
   /* 2.0 SIGN-UP (HoS 2026-12-20): one new boy at a time, every field given, codes unique and hashed, a parent's own son only, level changes recorded, his day */
   try { const v = await require('./lib/v2signup.js')(); v.fails.forEach(fail); v.oks.forEach(m => ok('2.0 sign-up: ' + m)); }
   catch (e) { fail('2.0 sign-up test crashed: ' + String(e && e.stack || e).slice(0, 300)); }
+  /* 2.0 GIVE WORK (HoS 2026-12-20 decision 5: "Give Work assigns 2.0 lessons"): src/V2Give.js, made-up staff and students */
+  try { const v = await require('./lib/v2give.js')(); v.fails.forEach(fail); v.oks.forEach(m => ok('2.0 Give Work: ' + m)); }
+  catch (e) { fail('2.0 Give Work test crashed: ' + String(e && e.stack || e).slice(0, 300)); }
+  /* 2.0 MONEY (HoS 2026-12-20: money is central; games pay little, hard work pays most): src/V2Money.js, its own 2.0 ledger */
+  try { const v = require('./lib/v2money.js')(); v.fails.forEach(fail); v.oks.forEach(m => ok('2.0 money: ' + m)); }
+  catch (e) { fail('2.0 money test crashed: ' + String(e && e.stack || e).slice(0, 300)); }
+  /* 2.0 KRIYAH KINGDOM record (docs/kriah/INTO-2.0.md step 5): src/V2Kriyah.js, one record per 2.0 boy, his own only, no money */
+  try { const v = require('./lib/v2kriyah.js')(); v.fails.forEach(fail); v.oks.forEach(m => ok('2.0 Kriyah record: ' + m)); }
+  catch (e) { fail('2.0 Kriyah record test crashed: ' + String(e && e.stack || e).slice(0, 300)); }
+  /* 2.0 LOOP, teacher side (TEACH-PRACTICE-DEEPEN F7): send-backs and stuck checks reach the teacher's "Needs me now"; no money */
+  try { const v = require('./lib/v2loop.js')(); v.fails.forEach(fail); v.oks.forEach(m => ok('2.0 loop: ' + m)); }
+  catch (e) { fail('2.0 loop test crashed: ' + String(e && e.stack || e).slice(0, 300)); }
   try { const c = await require('./lib/canteen.js')(); c.fails.forEach(fail); if (!c.fails.length) ok('canteen on the Firebase engine: sell, same sale charged once, crew cashier, two kiosks at once, last sale, undo'); report.timings.canteenSaleMs = c.ms.sale; }
   catch (e) { fail('canteen test crashed: ' + String(e && e.stack || e).slice(0, 300)); }
   try { const w = await require('./lib/writtenwork.js')(); w.fails.forEach(fail); if (!w.fails.length) ok('written work in the staff portal: a teacher sees what he handed in and approves it; a boy cannot'); }

@@ -1,11 +1,11 @@
 # COORD HANDOFF: one board, independent QA, art-to-lesson handoff
 
-Seat COORD · session_01JPKZXHCAZ6Jw2Y2MzeX8iG · work branch `claude/sharp-pasteur-fsa9zw`.
+Seat COORD · session_01JPKZXHCAZ6Jw2Y2MzeX8iG · shared board `claude/v2-all`.
 No pull request, no merge, nothing live, no production data, no new workers. Dot checks every 3 hours from outside the session and
 posts verified corrections to the owning line in `docs/v2-all/STATUS.md` (or to this seat).
 
 ## Last checkpoint
-- Last inspected `claude/v2-all`: **afb4d5878** (2026-12-21). The QA counts below were run at **edbcc8c8c** (2026-12-21 03:53).
+- Last inspected `claude/v2-all`: **5d624f5c** (2026-12-21 board refresh); art snapshot below is older. The QA counts below were run at **edbcc8c8c** (2026-12-21 03:53).
 - This card, the board block and POOL P1-P7 in STATUS.md, the LANES.md banner, the BUILDER-PROMPT.md pointer and the ledger.js fix
   came in as one board change. LEDGER.md is generated, so it is not hand-edited: P1 re-runs it.
 
@@ -22,12 +22,12 @@ posts verified corrections to the owning line in `docs/v2-all/STATUS.md` (or to 
   POOL pickup, and "a green check is evidence, not clearance".
 - `program/LANES.md` stays for history; new claims go on STATUS.md. Its still-moving seat (GAME6, taken over 04:40) keeps its claim;
   it is already on STATUS.md (section B, B2).
-- J2 and G-WATER lines were out of date and are corrected from their own handoffs (J2's pictures arrived; the River Run has 5 chapters).
+- J2 and G-WATER owner rows are preserved; STATUS notes the newer evidence and their handoffs remain authoritative.
 - Entry pointer for every builder: first bullet of `docs/v2-all/BUILDER-PROMPT.md`.
 
 ## Owner handoffs
 - **P1 (LEDGER):** a direct message to session_01Ub8m75t8ANpLXAFDoYCn24 failed ("not found", 2026-12-21 04:22). Not retried. The
-  POOL line is the handoff; the ledger.js fix is already in this change, so LEDGER only re-runs it.
+  POOL line is the handoff; the ledger.js fix is in this change. The existing LEDGER.md stays a historical snapshot until its owner regenerates it; do not rely on the old totals.
 - P2-P7: written in their POOL lines with owner, test and next action. No messages were sent for them.
 
 ## Independent QA (at edbcc8c8c): Pass / Needs fixes / Can't verify
@@ -50,7 +50,7 @@ Not verified: real Chromebooks, student pilots, voices, any screen not opened.
 ## Art: order → delivered → in the library → placed
 - **J2-PV (g2-math pv1-pv4):** sent 2026-12-20 03:30, arrived 04:00, all 4 in `art/pics/` with catalog rows, **placed nowhere** → P2 (L-23).
 - **Delivered to the Inbox (Dot verified in Sent and the Inbox) but not in `art/` at afb4d5878:** L23-SUKKAH 0 of 3, L23-FACTS -2
-  revision (the wide scene) 0 of 1, L23-UNITS 0 of 6, MOTO1 0 of 11, WS4-1 7 of 14 still missing → P7 with every file name.
+  revision (the wide scene) 0 of 1, L23-UNITS 0 of 6, MOTO1 0 of 11 at that old snapshot. WS4-1 is no longer missing: the current WS4 board row reports all 28 units wired and reviewed. P7 tracks remaining placement checks.
   Stage: delivered, not in the library, not placed. No re-order; Drive sharing untouched.
 
 ## The River prototype is a separate lane
@@ -58,5 +58,7 @@ The plain-shape "steer by strokes" proof (`v2/app/lab/steer/`, measures and scre
 is not part of this board change. POOL P5 points G-WATER to it.
 
 ## Next (exact)
-1. Each Dot check: delta read from afb4d5878 (above), then each P line's test; mark PASS with the commit or leave it open.
+1. Each Dot check: delta read from 5d624f5c (above), then each P line's test; mark PASS with the commit or leave it open.
 2. P1 and P7 are the ready ones: any builder may take P7 intake for a file whose owner has not brought it in within 2 hours.
+
+**F5 follow-up (independent source review):** shared progress schedules the 14/28-day return from lesson pass, not game pass. A wrong return can be closed without reteach/retry. The correction is already with F-LOOP through the coordinator; no duplicate claim.

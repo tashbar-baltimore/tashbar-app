@@ -20,7 +20,8 @@ var CH = [
   'Soon lots of boys come. Shmuli and Eli hand out plums and rolls.',
   'Finally, the stand is empty. They all sit and eat a plum together.'
 ];
-GRU({
+RDU({
+  pages: CH, pics: ['/pics/g1-snack-p1.webp','/pics/g1-snack-p2.webp','/pics/g1-snack-p3.webp','/pics/g1-snack-p4.webp','/pics/g1-snack-p5.webp','/pics/g1-snack-p6.webp','/pics/g1-snack-p7.webp','/pics/g1-snack-p8.webp'],
   id: 'rd-r3-7', code: 'RDG.L03.07', game: { game: 'word-tower', skill: 'RDG.L03.07' }, shufPicks: true, alt: { 'First, they carry the stand out.': ['First, they carry out the stand.'] },
   grower: { label: 'Story shelf', slots: 40 },
   skill: 'I can tell the order of a story: first, next, finally.',

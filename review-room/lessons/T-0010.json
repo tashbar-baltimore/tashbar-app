@@ -415,7 +415,7 @@
     "choices": [
      "Do what is best for someone, even when you want something else.",
      "If you find something wild, you may keep it for good.",
-     "Feeding a pet is the best way to show you love it."
+     "Feeding a pet is the only way to show you love it."
     ],
     "answer": "Do what is best for someone, even when you want something else.",
     "proof": [
@@ -543,7 +543,7 @@
      "q": "What is the moral?",
      "choices": [
       "Tell the truth, even when nobody saw.",
-      "A letter is the best way to say sorry.",
+      "A letter is the only good way to say sorry.",
       "Fix a broken thing before someone finds out."
      ],
      "answer": "Tell the truth, even when nobody saw.",
@@ -585,6 +585,58 @@
      },
      "proofAll": true,
      "partNote": "Good. Now find the other piece."
+    }
+   ],
+   "more": [
+    {
+     "text": "Yaakov's ball hit the flower pot on Mr. Cohen's steps, and it cracked. Nobody saw. He could run home and say nothing. Instead, he knocked on the door. “I cracked your pot, and I will pay for it,” he said. Mr. Cohen shook his hand. “An honest boy is worth more than any pot,” he said.",
+     "pic": "ws3-u09-doors",
+     "alt": "A row of colorful front doors with steps and flower pots.",
+     "asks": [
+      {
+       "q": "What hard choice does Yaakov face?",
+       "choices": [
+        "Run home, or tell Mr. Cohen",
+        "Knock on the door, or ring the bell",
+        "Throw the pieces away, or glue them"
+       ],
+       "answer": "Run home, or tell Mr. Cohen",
+       "proof": [
+        "He could run home and say nothing."
+       ],
+       "pickHint": "Nobody saw. What could Yaakov do?",
+       "hint": "Tap what Yaakov could have done.",
+       "slot": "choice",
+       "icon": "glass",
+       "label": "The choice:"
+      },
+      {
+       "q": "What is the moral?",
+       "choices": [
+        "Tell the truth about what you did, even when nobody saw.",
+        "Never play ball near a neighbor's steps.",
+        "Fix a broken thing before someone finds out."
+       ],
+       "answer": "Tell the truth about what you did, even when nobody saw.",
+       "proof": [
+        [
+         "Nobody saw.",
+         "He could run home and say nothing."
+        ],
+        [
+         "I cracked your pot, and I will pay for it,",
+         "An honest boy is worth more than any pot,"
+        ]
+       ],
+       "pickHint": "What did he choose, and how did Mr. Cohen feel? A moral fits every boy.",
+       "hint": "You need two pieces: why he could have hidden it, and what he did instead.",
+       "partNote": "Good. Now find the other piece.",
+       "slot": "moral",
+       "icon": "who",
+       "label": "Moral:",
+       "proofAll": true
+      }
+     ]
     }
    ]
   },
@@ -806,6 +858,10 @@
    },
    {
     "q": "Which moral fits?",
+    "ok": "yes"
+   },
+   {
+    "q": "What hard choice does Yaakov face?",
     "ok": "yes"
    }
   ],

@@ -3,6 +3,13 @@
 Seat from `docs/v2-all/MATH-FINISH-PROMPT.md` section 3. Lock `claude/claim-math-finish-G-WATER`.
 Session: session_01XZmJ1bEH2v8bRuYzH2NKJY. Working branch `claude/brave-carson-lfxquw`, merged into `claude/v2-all` after each step.
 
+## 2026-12-22 15:20 UTC: river-fun-rev2 SHOULDs (session_011zsETJhg7b3MzrikJCvpFY)
+- Fresh review rev2 (`docs/v2-gallery/reviews/river-fun-rev2.json`): no MUST, 0 wrong of 760 re-solved.
+- SHOULD 1 fixed: on a phone the bank bubble is placed just below the question card (measured), never on it. Looked at 390.
+- SHOULD 3 fixed: one laugh in the sudden rapids, a bank line 2.6 s in ("Splash! Now the keeper is all wet!" and two more; Calm has no surge, so none).
+- SHOULD 2 (Chromebook FPS and pace in the fast water) still waits on a real Chromebook.
+- Checks: river-monkey (MONKEY_MS=40000) 0 fails.
+
 ## Done
 - 2026-12-20: seat claimed (lock branch + STATUS F line).
 - 2026-12-20: **chapter 1 "The Upper River" playable** in `v2/app/games/river/` (bank.js, help.js, world.js, game.js, river.css, index.html):
@@ -87,6 +94,36 @@ Done since: half.js lines g4-math/efr5 mix5 dec5 afr5 -> river W1-W4 (dec5 moved
 Chapter 2 The Middle River BUILT (bank W5 ufr6 61 ropes, W6 mfr6 41, W7 dfr6 37; all answers checked; game-mistakes clean; moods c5-c7;
 cargo: wood for the new aron; How to do it + per-mistake teaching). NOT yet reviewed; no half.js lines for g5 yet.
 
+## 2026-12-22 afternoon: HUMOR, DANGER, SUSPENSE (session_011zsETJhg7b3MzrikJCvpFY, took G-WATER over at 14:15 UTC, quiet since 06:55; branch `claude/relaxed-ride-mrnaxa`, in v2-all; lock `claude/claim-g-water-2`)
+- **Sudden rapids:** once a run, after the 6th rope (before the fast water at the end), the river turns white with no warning ("Sudden rapids! Hold on tight!", a splash): about 5 s of white water between ropes, a crate may come down in it (the same academic catch), then calm ("Whew! Through the rapids!"). Never while a rope waits: the next rope comes only after (whenClear). Calm water: none.
+- **The creaking rope:** at the first rope of the fast water the keeper says "Creak! That old rope groans. The right channel is the safe way." (the rope already sways there).
+- **Warm humor:** the river's people (keeper, men, boy: library pictures) say a funny line after ropes 3 and 8 ("I rowed once. I went in circles!"); never about a miss; a bubble at the edge (`.rv-say`), removed the moment a rope's gates are up; never the same line twice in a row.
+- Checks: `MONKEY_MS=40000 node v2/tests/river-monkey.js` 0 fails both sizes; `game-mistakes.js river` clean; a full W1 run with right answers (scratch look script): surge 1, crates caught in it, creak and bank lines, 0 page errors. Looked at 1366 and 390 (surge with crate, bubbles).
+- Fresh review `docs/v2-gallery/reviews/river-fun-rev1.json`: 3-4, none below 3; its 5 MUST fixed: the creak line is short (10 words or fewer), shows before the rope rises, not in Calm; no second crate on the surge rope; the phone bubble sits at 15% (clear of the hint); plain lines (no idioms); 10 bank lines after ropes 2, 4 and 8. river-monkey 0 fails.
+- NEXT (exact): real Chromebook FPS; a person look; a creak sound when one is in the library (none now).
+
+## MONDAY 2026-12-22 (seat taken over by session_015qUdtjtnuV3Y8i7Fu6H4qE, two-hour rule; work branch claude/youthful-heisenberg-9jiq15, merged into claude/v2-all)
+Done:
+- **The voice read 7/12 as a date.** `STAGE.sayable` (v2/app/stage/stage.js) runs inside `STAGE.speak`, so every lesson, game, help and
+  miss line reads 7/12 as "7 twelfths", 1/4 as "1 fourth", 2 3/4 as "2 and 3 fourths", 4.8 / 4 as "4.8 divided by 4"; real dates
+  (12/21/2026, "Dec 7/12") stay dates. Test: `node v2/tests/sayable.js` (9 lines).
+- **The bridge is a readable true number line** (world.js spawnGate): the rope spans the river (RA 7 -> 8.2), is twice as thick and
+  sits higher; a white stake at every mark (a ruler's ticks; the corks stay); the label plaques are as big as the gap between labelled
+  marks allows (up to 1.4x on a Chromebook, never bigger than before on a phone); every channel has its deep-water lane on the river at
+  its TRUE place, before and behind the rope (a 'pick' lane slides with its channel); after he steers the right lane stays deep and the
+  wrong ones show their sand. The camera moves in at the rope as far as the whole rope still fits (cam.push, 0 on a phone).
+- **The shul comes closer during the run** (W.goal(R.asked / RUN) every rope, not the chapter share), **then the dock**: at the end of
+  the 12 ropes the shul looms, the boat glides in beside a plank dock (library planks and bark), then the payoff (W.arrive / W.dockOff).
+Looked at (swiftshader, about 5 FPS here: NOT a Chromebook number): W4 and W2 at 1366x768 and 390x844, gate, right, miss, reveal.
+- **The river bends**: every lit material bends the far valley sideways (a shared uniform in Material.onBeforeCompile, only in front
+  of the camera, capped at 250 m); the bend swings left and right between ropes and eases to 0 when a rope is within 36 m and at the
+  dock, so the rope, its channels and the tap targets stay true. The rapids (last 4 ropes, the W4 gorge) bend 60% more.
+Checks run (commit df297f946 + this): `node v2/tests/sayable.js` ok; `node docs/v2-all/program/game-mistakes.js river` clean (764);
+`node v2/tests/game-mistakes.js` none new; `MONKEY_MS=60000 node v2/tests/river-monkey.js` ok at 1366 and 390, 0 page errors; a full
+W1 run with every rope right (scratch full.js): 12 ropes -> the dock -> payoff -> end card, 0 page errors.
+Not yet: FPS on the weakest real Chromebook (45+ target), answer pace vs paper,
+a fresh review (another seat) of this version.
+
 ## Next step (exact)
 00. Review 9 (W0 + chapters 2-5, `river-rev9.json`): no wrong number anywhere; ingredients 3,4,4,3,4,4,3,4,4,3,3; pairs W0 3, W5-W8 4,
    W9 3, W10 3, W11 4, W12 3, W13 4, W14 4, W15 3, W16 2. FIXED after it: W16 rat8b's decimal x decimal (-0.5 x (-0.4) = 0.2, the
@@ -98,7 +135,21 @@ cargo: wood for the new aron; How to do it + per-mistake teaching). NOT yet revi
    2026-12-21 later: the rest of rev9's asks done: W0 money swap ($5.02 for $2.05; 45 cents is not $4.50); W10 "That is times." lines and a halves rope (Count the halves in 3: 3 / 0.5 = 6); W12 "0.3 is 3/10." lines, 0.16 for 1/6 is 'stop'; W15
    answers simplified (-2/4 = -1/2); W9 "4.5 has 1 place. You need 2.", "12 is too big. 4.8 / 4 is about 1.", 0.45 x 10 on a 0-5 rope;
    W14 drops "That is -9. 4 drops of 3 is -12." game-mistakes clean (767 items).
-   NEXT: screens (scratch rev12) and a fresh review (rev10) of the levels under 4: W0, W9, W10, W12, W15, W16.
+   Then: rope boards give way where a channel stands after the reveal (the pile-up), W10 picks alternate plus / 3-place slips,
+   cargo pictures smaller. Monkey ok at 1366 and 390, 0 page errors. (A student who taps "Show me how" then "Got it" goes on; the
+   scratch play.js only clicks .gk-gotit once, so its later shots repeat: not a game bug.)
+   Review 10 (`river-rev10.json`): ingredients 3,4,3,2,4,3,3,4,4,3,2; pairs W0 3, W9 1, W10 1, W12 3, W15 4, W16 1 (false place-count
+   lines: '4 has 1 place'). FIXED after it: place-count slips shown with their places (4.0, 0.040) and true lines; a teaching card per
+   slip (W9 tenx/tcount/jump/add, W10 part/end/halves/tcount/count3, W8 count, W11 count); W0 money slips are the lesson's own
+   ($1.03 for $1.30, $4.52 for $4.25, $4.50 for 45 cents), 0.18 for 81 hundredths, 0.03 for 30 hundredths, '1 tenth'; W9 'Too big.
+   Point straight up: 4.8 / 4 = 1.2.'; W10 halves rope asks one thing; W12 'greatest', 'top' slip on the spot ropes; W15 wider rope
+   with the sizes slip (-6.5 for -2.5 + 4); W16 '1 jump', 'minus'; decimals sit on the line (no raised full stop); 'Calm water';
+   chapter 5 job: bring the old Sefer Torah home (W12 no longer says the river is done). Movement: pines sway, the bank group slumps
+   on a miss. Graphics: floating crates are the painted crate cut-out, channel floats wear the painted float texture.
+   Ordered GAME-RIVER-4 (SENT 2026-12-21): painted cut-outs for the boat from behind, 2 pines, rocks, 2 houses (review 10 holds
+   ingredient 4 at 2 while the boat/trees/houses are library models made in code). Monkey ok both sizes, game-mistakes clean (764).
+   NEXT: one new move per chapter (ingredient 7; e.g. chapter 3 a two-rope stretch, chapter 5 a tide that slides the rope's 0), then
+   a fresh review rev11. When GAME-RIVER-3/-4 arrive: bring in, swap, review, then half.js lines and the HoS look link.
 
 0. Review 8 (chapters 2-4, `river-rev8.json`): ingredients 3,4,4,2,4,4,3,4,4,1,3; pairs W5 4, W6 4, W7 4, W8 3, W9 1, W10 1, W11 1, W12 1.
    The 1s came from a real bug: fit() wrote pick-rope boards with 0 places (2.5 showed as 3). FIXED: boards only at 0, middle, end,

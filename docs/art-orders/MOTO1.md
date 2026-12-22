@@ -1,4 +1,4 @@
-# Order MOTO1 (2026-12-21) · status: SENT 2026-12-21 (seat G-MOTO, session_018i8rBvkeQBGb82E91rDnAE)
+# Order MOTO1 (2026-12-21) · status: IN art/ 2026-12-21 (all 10 pictures) (seat G-MOTO, session_018i8rBvkeQBGb82E91rDnAE)
 
 For: **The Trail Riders** (`v2/app/games/trail/`), the math dirt-bike trail (MATH-FINISH-PROMPT, seat G-MOTO). One world kit for the whole
 game. Until these arrive the game plays with stand-ins from art/ (`bake-bike` as the rider, `core-f-cast-zaidy` as Zaidy,

@@ -13,9 +13,9 @@ U[15] = dict(
  groups=[
   {'bin': 'y to ies', 'tap': 'ies', 'tapSay': 'Tap the words where y changed to ies.', 'blank': 'ies$', 'words': ['cities', 'pennies', 'stories', 'ponies', 'puppies', 'berries']},
   {'bin': 'just add s', 'tap': 'ys', 'tapSay': 'Tap the words that kept the y.', 'blank': 'ys$', 'words': ['toys', 'days', 'donkeys', 'trays']}],
- SENT={'cities': 'We saw two big ___.', 'pennies': 'Five ___ make a nickel.', 'stories': 'Zaidy tells good ___.', 'ponies': 'Small horses are called ___.',
+ SENT={'cities': 'New York and Boston are big ___.', 'pennies': 'Five ___ make a nickel.', 'stories': 'Zaidy tells good ___.', 'ponies': 'Small horses are called ___.',
   'puppies': 'The ___ barked.', 'berries': 'We picked ___.', 'toys': 'Put away your ___.', 'days': 'There are seven ___ in a week.',
-  'donkeys': 'The ___ carry bags.', 'trays': 'Stack the ___.'},
+  'donkeys': 'The ___ have long ears.', 'trays': 'We carry food on ___.'},
  CLUE={'pennies': 'more than one cent', 'ponies': 'more than one small horse', 'cities': 'more than one big town', 'donkeys': 'more than one animal with long ears', 'days': 'Sunday, Monday, and the rest'},
  RHY=[['cherries', ['berries', 'ferries'], ['toys', 'days']], ['boys', ['toys', 'joys'], ['cities', 'trays']], ['plays', ['days', 'trays'], ['berries', 'stories']]],
  warm=[['boxes', 'Stack the boxes.'], ['dishes', 'Dry the dishes.']],
@@ -27,7 +27,7 @@ U[15] = dict(
  hookb={'kind': 'pick', 'say': 'Which one is spelled right?', 'show': '<p class="spsent">I have five ___.</p>', 'opts': ['pennys', 'pennies'], 'right': 1, 'n': 'pennies',
   'why': 'n comes before the y. Change y to i, add es: <b>pennies</b>.', 'pay': 'Pennies has ies!'},
  teach=[
-  {'label': 'ies', 'title': 'Watch me: <em>city</em> to <em>cities</em>.', 'parts': ['cit', 'ies'], 'notes': ['city: take off the y. cit.', 't is not a vowel. Put ies.'], 'end': 'Not a vowel before y: ies.'},
+  {'label': 'ies', 'title': '<em>city</em> to <em>cities</em>.', 'parts': ['cit', 'ies'], 'notes': ['city: take off the y. cit.', 't is not a vowel. Put ies.'], 'end': 'Not a vowel before y: ies.'},
   {'label': 's', 'title': 'Now <em>toy</em> to <em>toys</em>.', 'parts': ['toy', 's'], 'notes': ['toy: o is a vowel. Keep the y.', 'Add s.'], 'end': 'A vowel before y: just s.'},
   {'label': 'ies2', 'title': 'Now <em>pony</em> to <em>ponies</em>.', 'parts': ['pon', 'ies'], 'notes': ['pony: take off the y. pon.', 'n is not a vowel. Put ies.'], 'end': 'Ponies.'}],
  who={'kind': 'who', 'say': 'How do you spell "donkeys"? Who\'s right?', 'show': '<p class="spsent">The ___ carry bags.</p>',
@@ -48,7 +48,7 @@ U[15] = dict(
 
 U[16] = dict(
  skill="I can add -ed and -ing.",
- builds="Level 3, Unit 1: short vowels with blends",
+ builds="Level 3, Unit 14: adding an ending (-s, -es)",
  scene=S(16, 'ballfield', ['ws-w-medal', 'ws-w-cap', 'ws-w-medal', 'ws-w-cap', 'ws-w-medal', 'ws-w-cap', 'ws-w-medal', 'ws-w-cap']),
  act="He adds the ending to the word on the scoreboard, then sorts -ed words by what -ed says (t, d, or a new beat).",
  groups=[
@@ -57,7 +57,7 @@ U[16] = dict(
   {'bin': '-ed is a new beat', 'tap': 'ed id', 'tapSay': 'Tap the words where -ed adds a beat.', 'blank': 'ed$', 'words': ['rested', 'melted', 'ended']},
   {'bin': '-ing', 'tap': 'ing', 'tapSay': 'Tap the words with -ing.', 'blank': 'ing$', 'words': ['jumping', 'fishing', 'asking']}],
  SENT={'jumped': 'He ___ over the rope.', 'jumping': 'We are ___ rope.', 'played': 'We ___ ball.', 'helped': 'I ___ Abba.',
-  'fishing': 'Zaidy went ___.', 'rested': 'We ___ on Shabbos.', 'melted': 'The ice ___.', 'pulled': 'He ___ the wagon.',
+  'fishing': 'Zaidy went ___.', 'rested': 'I was tired, so I ___.', 'melted': 'The ice ___.', 'pulled': 'He ___ the wagon.',
   'asking': 'He is ___ a question.', 'ended': 'The game ___.'},
  CLUE={'melted': 'turned from ice to water', 'rested': 'stopped to sit and be still', 'ended': 'came to a stop', 'pulled': 'tugged toward you', 'fishing': 'trying to catch fish'},
  RHY=[['bumped', ['jumped', 'dumped'], ['played', 'ended']], ['tested', ['rested', 'nested'], ['pulled', 'asking']], ['stayed', ['played', 'prayed'], ['melted', 'helped']]],
@@ -70,7 +70,7 @@ U[16] = dict(
  hookb={'kind': 'pick', 'say': 'Which one is spelled right?', 'show': '<p class="spsent">He ___ over the rope.</p>', 'opts': ['jumpt', 'jumped'], 'right': 1, 'n': 'jumped',
   'why': 'It sounds like t, but it is spelled <b>ed</b>: jump + ed.', 'pay': 'Jumped ends with ed!'},
  teach=[
-  {'label': 't', 'title': 'Watch me: <em>help</em> + ed.', 'parts': ['help', 'ed'], 'notes': ['help.', 'Add ed. It sounds like t.'], 'end': 'Sounds like t, spelled ed.'},
+  {'label': 't', 'title': '<em>help</em> + ed.', 'parts': ['help', 'ed'], 'notes': ['help.', 'Add ed. It sounds like t.'], 'end': 'Sounds like t, spelled ed.'},
   {'label': 'd', 'title': 'Now <em>pull</em> + ed.', 'parts': ['pull', 'ed'], 'notes': ['pull.', 'Add ed. It sounds like d.'], 'end': 'Sounds like d, spelled ed.'},
   {'label': 'id', 'title': 'Now <em>rest</em> + ed.', 'parts': ['rest', 'ed'], 'notes': ['rest ends with t.', 'Add ed. It is a new beat: rest-ed.'], 'end': 'After t or d: a new beat.'}],
  who={'kind': 'who', 'say': 'How do you spell "melted"? Who\'s right?', 'show': '<p class="spsent">The ice ___.</p>',
@@ -97,8 +97,8 @@ U[20] = dict(
  scene=S(20, 'crane', ['ws-w-wood', 'ws-w-ladder', 'ws-w-nail', 'ws-w-hay', 'ws-w-wood', 'ws-w-ladder', 'ws-w-wood', 'ws-w-hay']),
  act="The crane holds two word blocks; he joins them into one word that names the picture; a board goes up on the sukkah.",
  groups=[
-  {'bin': 'first word has a short vowel', 'tap': 'cup', 'tapSay': 'Tap: the first word is short.', 'words': ['cupcake', 'backpack', 'bedtime', 'sunlight']},
-  {'bin': 'first word has a long vowel or r', 'tap': 'snow', 'tapSay': 'Tap: the first word is long.', 'words': ['snowman', 'homework', 'airplane', 'goldfish', 'birthday', 'doorbell']}],
+  {'bin': 'first word: short', 'tap': 'short', 'tapSay': 'Tap: the first word is short.', 'words': ['cupcake', 'backpack', 'bedtime', 'sunlight']},
+  {'bin': 'first word: long or\u00a0r', 'tap': 'long or r', 'tapSay': 'Tap: first word long or with r.', 'words': ['snowman', 'homework', 'airplane', 'goldfish', 'birthday', 'doorbell']}],
  SENT={'sunlight': 'The ___ is warm.', 'cupcake': 'I ate a ___.', 'backpack': 'Zip your ___.', 'snowman': 'We rolled snow and made a ___.',
   'homework': 'Do your ___.', 'airplane': 'The ___ took off.', 'bedtime': 'It is ___.', 'goldfish': 'The ___ swims.',
   'birthday': 'Today is my ___.', 'doorbell': 'Ring the ___.'},
@@ -113,9 +113,9 @@ U[20] = dict(
  hookb={'kind': 'pick', 'say': 'Which one is spelled right?', 'show': '<p class="spsent">Ring the ___.</p>', 'opts': ['door bell', 'doorbell'], 'right': 1, 'n': 'doorbell',
   'why': 'door + bell join into one word, no space: <b>doorbell</b>.', 'pay': 'Doorbell is one word!'},
  teach=[
-  {'label': 'join', 'title': 'Watch me: <em>bed</em> + <em>time</em>.', 'parts': ['bed', 'time'], 'notes': ['bed.', 'time.'], 'end': 'bedtime: the time for bed.'},
+  {'label': 'join', 'title': '<em>bed</em> + <em>time</em>.', 'parts': ['bed', 'time'], 'notes': ['bed.', 'time.'], 'end': 'bedtime: the time for bed.'},
   {'label': 'join2', 'title': 'Now <em>gold</em> + <em>fish</em>.', 'parts': ['gold', 'fish'], 'notes': ['gold.', 'fish.'], 'end': 'goldfish: a gold fish.'},
-  {'label': 'join3', 'title': 'Now <em>air</em> + <em>plane</em>.', 'parts': ['air', 'plane'], 'notes': ['air: spell it like the word air.', 'plane: a_e.'], 'end': 'Spell each word the way it is spelled alone.'}],
+  {'label': 'join3', 'title': 'Now <em>air</em> + <em>plane</em>.', 'parts': ['air', 'plane'], 'notes': ['air: spell it like the word air.', 'plane: a_e.'], 'end': 'Spell each word just as it is.'}],
  who={'kind': 'who', 'say': 'How do you spell "homework"? Who\'s right?', 'show': '<p class="spsent">Do your ___.</p>',
   'opts': [dict(pose('dovid', 'think'), say='homwork'), dict(pose('chaim', 'think'), say='homework')], 'c': 'home work', 'right': 1,
   'why': 'home keeps its e: home + work.', 'pay': 'Chaim kept both words whole!', 'hint': 'Spell home, then work.'},

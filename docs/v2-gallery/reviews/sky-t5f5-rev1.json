@@ -1,0 +1,85 @@
+{
+ "game": "sky-bridges",
+ "chapter": "c7 new levels T5 (g4-math/cmp5) and F5 (g4-math/fact5), G-SKY-MATCH commit 55c05dbd4",
+ "reviewer": "fresh (did not build it): REV-SKY-MATCH, session_0185JPkz1NDK6c12fpbT68Hm (the G-FLIGHT seat)",
+ "date": "2026-12-22",
+ "branch": "claude/v2-all",
+ "commit": "55c05dbd4 (played on the shared build at 1cf9928f3)",
+ "how": "Played headless (SwiftShader, NOT a Chromebook): T5 from the lesson link (?lv=T5&from=lesson) at 1366x768, 6 turns with a miss; F5 (?lv=F5&from=lesson) at 390x844, 6 turns with a miss. Every one of the 62 items (T5 28, F5 34) re-solved by an independent script from its spoken words (remainder, factor-pair count, the one prime, row ends, times as many / more / share back / how many times): 0 wrong; every set of three numbers has exactly one prime; no slip equals the answer. Words checked against the lessons: fact5 uses factor pair, prime, composite, multiple, rows, left over; cmp5 uses times as many, more than, boxes, share, how many times. Sound not heard (headless).",
+ "ingredients": {
+  "1": {
+   "score": 4,
+   "why": "The villages and the bridge to the next island are the goal, as in the rest of the game."
+  },
+  "2": {
+   "score": 3,
+   "why": "The storm and the rock-spire road come from the game; nothing new for these levels."
+  },
+  "3": {
+   "score": 4,
+   "why": "The beam grows plank by plank and the builder walks it; a long wrong beam overshoots visibly."
+  },
+  "4": {
+   "score": 4,
+   "why": "Painted islands, Tzvi and Abba with the cart; the pans and rolls themselves are not shown."
+  },
+  "5": {
+   "score": 4,
+   "why": "Keypad and keys answer at once; the check turn (It fits / Fix it) is quick."
+  },
+  "6": {
+   "score": 3,
+   "why": "T5's slips are the lesson's (more read as times as many and back; 35 and 7 → 28). F5's left-over slip is always one more than the answer, not a real mistake.",
+   "change": "F5 left over: make the slip the number in each row (floor(n / rows)), the mistake fact5 names."
+  },
+  "7": {
+   "score": 4,
+   "why": "Four kinds of turn in each level, mixed with type, check and who's-right moves."
+  },
+  "8": {
+   "score": 4,
+   "why": "Bridge count of 20, streak, stars, the money jar (preview)."
+  },
+  "9": {
+   "score": 3,
+   "why": "Not heard (headless); the voice lines read well."
+  },
+  "10": {
+   "score": 3,
+   "why": "The answer is the beam's length, so every answer is built, but the math itself (pans in boxes, rolls in rows) is not in the world: 'Which is prime?' is a typed pick of 3.",
+   "change": "Later: show the rows of rolls (left over at the end of the last row) or the boxes of pans on the card with the stage's own pieces."
+  },
+  "11": {
+   "score": 4,
+   "why": "How to do it has one worked example per kind, matched by the card's words (help.js T5/F5)."
+  }
+ },
+ "pairs": {
+  "cmp5-T5": {
+   "score": 4,
+   "why": "All three things cmp5 teaches: times as many vs more (he must read which), share back, how many times; same-size boxes in the why lines."
+  },
+  "fact5-F5": {
+   "score": 3,
+   "why": "Left over, factor pairs (slip: forgetting 1 × n), the one prime, multiples: what fact5 teaches. The left-over slip is a made-up one-off."
+  }
+ },
+ "wrong_answers": "none (62 of 62 re-solved)",
+ "words": "T5's short card drops the noun on two kinds ('Abba: 18. Tzvi: 9. How many times as many?'): say 'Abba: 18 pans. Tzvi: 9 pans.' The voice line already says pans.",
+ "must_fix": [],
+ "should_fix": [
+  "F5 left over: the slip is the number in each row, not one more.",
+  "T5 and F5 open on any kind, so the first turn can be the hardest (how many times, factor pairs). Start a run with 3-4 turns of the first kind the lesson taught (times as many; left over), then mix.",
+  "T5 card: 'pans' on both numbers."
+ ],
+ "verdict": "Passes the ship rule: 0 wrong answers, no score below 3.",
+ "not_done": "No Chromebook FPS, no person listen, no pace-vs-paper measure; a person still looks at 1366 and phone (rule 2).",
+ "screens_looked_at": [
+  "T5 type turn 1366",
+  "T5 check turn 1366",
+  "T5 wrong beam 1366",
+  "F5 type turns 390 (2)",
+  "F5 check turn 390",
+  "F5 prime turn 390"
+ ]
+}

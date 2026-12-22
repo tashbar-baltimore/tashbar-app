@@ -33,7 +33,7 @@ sortSay: 'Put each word on the board.', sortHint: 'Tap 🔊. Is it aw, augh, oug
 hook: { label: 'The chalkboard', title: 'Four ways to spell /aw/.', pic: '/pics/ws4-sc-classroom-board.webp', alt: 'Rabbi Feldman writes on a big blank chalkboard; the boys at their desks',
  pair: [ { text: 'Dovid <b>caught</b> the ball.', pic: '/pics/baseball-glove-on-grass.webp', alt: 'A baseball glove holding a ball, lying on the grass' },
          { text: 'Abba cut wood with a <b>saw</b>.', pic: '/pics/hand-saw.webp', alt: 'A hand saw with a wooden handle and a long blade with sharp teeth' } ],
- point: 'Caught and saw both say /aw/. It can be spelled augh, aw, or a before l, as in ball.' },
+ point: 'Caught and saw both say /aw/. It can be spelled aw, augh, ough, or a before l, as in ball.' },
 hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="spsent">Drink your juice with a ___.</p>', opts: ['strau', 'straw'], right: 1, n: 'straw',
  why: 'At the end of a word, /aw/ is <b>aw</b>: <b>straw</b>.', pay: 'It is aw at the end!' },
 teach: [

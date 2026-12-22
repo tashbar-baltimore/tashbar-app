@@ -30,10 +30,15 @@ const MOODS = {   /* sky top, horizon, fog, sun colour and strength, hemi light,
   c16: { top: 0x1b2450, hor: 0xff9a6a, fog: 0xd89880, sun: 0xff8848, sunI: 1.5, hemi: 0.8, water: 0x34507a, trees: 0.3, rocks: 0.8 },   /* the last sunset */
   c4: { top: 0x3a4f8f, hor: 0xffc999, fog: 0xe8c9b0, sun: 0xffbf80, sunI: 1.9, hemi: 0.9, water: 0x4a6f8a, trees: 0.7, rocks: 0.6 }
 };
-const RW = 9, RA = 7, WAIT = 12, AGROUND = 7.5;   /* AGROUND: a wrong channel's sand bar stops the boat here, every channel's number in view */   /* WAIT: how far before the rope the boat stops and waits for his choice (close enough to read every mark) */   /* the river's half width; the rope's half length (where 'lo' and 'hi' sit) */
+const RW = 9, RA = 8.2, WAIT = 12, AGROUND = 7.5;   /* AGROUND: a wrong channel's sand bar stops the boat here, every channel's number in view */   /* WAIT: how far before the rope the boat stops and waits for his choice (close enough to read every mark) */   /* the river's half width; the rope's half length (where 'lo' and 'hi' sit) */
 function rnd(seed) { let t = seed >>> 0; return function () { t += 0x6D2B79F5; let r = Math.imul(t ^ (t >>> 15), 1 | t); r ^= r + Math.imul(r ^ (r >>> 7), 61 | r); return ((r ^ (r >>> 14)) >>> 0) / 4294967296; }; }
 
 export async function createWorld(canvas) {
+  /* MONDAY 2026-12-22 (G-WATER): the river BENDS. Every lit material bends the far world sideways (more the farther it is), so the
+     valley curves left and right between ropes; at a rope the bend eases to 0, so the rope and its channels stay true and straight. */
+  const bendU = { value: 0 };
+  THREE.Material.prototype.onBeforeCompile = function (sh) { if (sh.vertexShader.indexOf('#include <project_vertex>') < 0) return; sh.uniforms.uBend = bendU;
+    sh.vertexShader = 'uniform float uBend;\n' + sh.vertexShader.replace('#include <project_vertex>', '#include <project_vertex>\n  float bz = clamp(-mvPosition.z, 0.0, 250.0); mvPosition.x += uBend * bz * bz;\n  gl_Position = projectionMatrix * mvPosition;'); };
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
   renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping;
   const pr = Math.min(window.devicePixelRatio || 1, 1.5); renderer.setPixelRatio(pr);
@@ -116,7 +121,11 @@ export async function createWorld(canvas) {
     houses.done(); locks.done();
     if (eagle) { eagle.visible = mood === 'c3' || mood === 'c4'; const a = st.clock * 0.35; eagle.position.set(Math.sin(a) * 12, 9.5 + Math.sin(a * 2) * 1.2, -34 + Math.cos(a) * 10); eagle.rotation.set(0, -a + Math.PI / 2, Math.sin(a) * 0.3); }
   }
-  const pines = instanced(pineS, NP, 1), rocks = instanced(rockS, NR, 1), peaks = instanced(peakS, 12, 1, m => { m.fog = false; });
+  /* review 10 (ingredient 3): the pines sway in the wind, each one a little out of step */
+  const windU = { value: 0 };
+  const sway = m => { m.onBeforeCompile = sh => { sh.uniforms.uWind = windU; sh.vertexShader = 'uniform float uWind;\n' + sh.vertexShader.replace('#include <begin_vertex>',
+    '#include <begin_vertex>\n#ifdef USE_INSTANCING\n float ph = instanceMatrix[3][0] * 0.13 + instanceMatrix[3][2] * 0.07;\n#else\n float ph = 0.0;\n#endif\n float hy = max(transformed.y, 0.0); transformed.x += sin(uWind * 1.6 + ph) * 0.05 * hy * hy; transformed.z += cos(uWind * 1.1 + ph) * 0.02 * hy * hy;'); }; };
+  const pines = instanced(pineS, NP, 1, sway), rocks = instanced(rockS, NR, 1), peaks = instanced(peakS, 12, 1, m => { m.fog = false; });
   /* review 2 (ingredient 2): the gorge is a real place: tall rock walls close in at both edges of the river while it lasts */
   const NWALL = 56, walls = instanced(rockS && rockS.clone(), NWALL, 1, m => { if (m.color) m.color.multiplyScalar(0.75); }), wall = [], gorge = { on: false, k: 0, kTo: 0 };
   { const r = rnd(97); for (let i = 0; i < NWALL; i++) { const side = i % 2 ? 1 : -1; wall.push({ i, side, x: side * (RW + 1.2 + r() * 2.2), off: Math.floor(i / 2) * 5.2 + r() * 2, w: 3.5 + r() * 2.5, h: 7 + r() * 9, rot: r() * 6.28, s: 0 }); } }
@@ -132,8 +141,16 @@ export async function createWorld(canvas) {
   const goalT = texL.load('/pics/game-harbour-shul-front.webp'); goalT.colorSpace = THREE.SRGBColorSpace;
   const goal = new THREE.Sprite(new THREE.SpriteMaterial({ map: goalT, transparent: true, fog: false })); goal.center.set(0.5, 0.08); scene.add(goal);
   const goalSt = { p: 0, now: 0 };
+  /* the dock at the end of every run (planks and posts from the library textures) */
+  const dock = { g: new THREE.Group(), s: 0, on: false, done: null };
+  { const pm = new THREE.MeshStandardMaterial({ map: T.planks, roughness: 0.9 }), deck = new THREE.Mesh(new THREE.BoxGeometry(5, 0.35, 12), pm); deck.position.set(5.6, 0.55, 0); dock.g.add(deck);
+    const pg = new THREE.CylinderGeometry(0.22, 0.26, 2.4, 8), lm = new THREE.MeshStandardMaterial({ map: T.bark, roughness: 0.9 });
+    for (let k = 0; k < 4; k++) [3.3, 7.9].forEach(x => { const p = new THREE.Mesh(pg, lm); p.position.set(x, 0.3, -5.4 + k * 3.6); dock.g.add(p); });
+    dock.g.visible = false; scene.add(dock.g); }
+  function placeDock() { if (!dock.on) return; const d = dock.s - Tr; dock.g.position.z = -d;
+    if (d < 7 && st.ride) { st.ride = false; st.speed = 0; foam(st.x + 1.5, -1, 30, 2, 1.6); const f = dock.done; dock.done = null; if (f) setTimeout(f, 1100); } }
   function placeGoal() { goalSt.now += (goalSt.p - goalSt.now) * 0.03; const k = goalSt.now, d = 330 - 190 * k, h = 26 + 40 * k;
-    goal.position.set(0, -2, -d); const asp = goalT.image && goalT.image.width ? goalT.image.width / goalT.image.height : 1.2; goal.scale.set(h * asp, h, 1);
+    goal.position.set(bendU.value * Math.min(d * d, 62500), -2, -d); const asp = goalT.image && goalT.image.width ? goalT.image.width / goalT.image.height : 1.2; goal.scale.set(h * asp, h, 1);
     goal.material.opacity = 0.75 + 0.25 * k; }
   const props = [];
   function seedProps() { props.length = 0; const r = rnd(4321 + (M === MOODS.c2 ? 7 : M === MOODS.c3 ? 13 : 0));
@@ -176,8 +193,8 @@ export async function createWorld(canvas) {
   /* ---------- crates: the second job (review 1: it must be academic). A crate floats down between ropes with a number on its board;
      he steers into it only when it equals his last answer, and steers around a look-alike. The game says which is which. ---------- */
   const logMat = new THREE.MeshStandardMaterial({ map: T.bark, roughness: 0.9 });
-  const crateMat = new THREE.MeshStandardMaterial({ map: T.planks, color: 0xe8d2a8, roughness: 0.85 });
-  const logs = []; for (let i = 0; i < 2; i++) { const m = new THREE.Group(), box = new THREE.Mesh(new THREE.BoxGeometry(1.5, 1.1, 1.5), crateMat); box.position.y = 0.25; m.add(box);
+  const crateT = texL.load('/pics/game-river-cargo-books.webp'); crateT.colorSpace = THREE.SRGBColorSpace;   /* review 10: the painted crates of sefarim (GAME-RIVER-2), not a box drawn in code */
+  const logs = []; for (let i = 0; i < 2; i++) { const m = new THREE.Group(), box = new THREE.Sprite(new THREE.SpriteMaterial({ map: crateT, transparent: true })); box.scale.set(1.9, 1.9, 1); box.center.set(0.5, 0.15); box.position.y = 0; m.add(box);
     const bd = new THREE.Mesh(new THREE.PlaneGeometry(1.9, 1.33), new THREE.MeshBasicMaterial({ transparent: true })); bd.position.set(0, 1.75, 0); m.add(bd);
     m.visible = false; scene.add(m); logs.push({ m, bd, s: 0, x: 0, live: false, hit: false }); }
 
@@ -201,8 +218,10 @@ export async function createWorld(canvas) {
   }
   const ropeMat = new THREE.MeshStandardMaterial({ map: T.rope, color: 0xd9b98a, roughness: 0.9, transparent: true });
   const archMat = new THREE.MeshStandardMaterial({ color: 0xffc23a, emissive: 0x6a4200, roughness: 0.4 });
+  const tickGeo = new THREE.CylinderGeometry(0.07, 0.07, 1.0, 6), tickMat = new THREE.MeshStandardMaterial({ color: 0xf6efe0, roughness: 0.7 });
+  const deepMat = new THREE.MeshStandardMaterial({ map: T.water, color: 0x1f4f6a, roughness: 0.3, transparent: true, opacity: 0.55, depthWrite: false });
   const corkMat = new THREE.MeshStandardMaterial({ map: T.buoy, color: 0xffffff, roughness: 0.6, transparent: true });   /* the painted river float (GAME-RIVER-1 item 8) */
-  const floatMat = new THREE.MeshStandardMaterial({ map: T.planks, color: 0xffffff, roughness: 0.8, transparent: true });
+  const floatMat = new THREE.MeshStandardMaterial({ map: T.buoy, color: 0xffffff, roughness: 0.7, transparent: true });   /* the painted river float */
   const lanTpl = lanS ? fit(lanS, 1.9) : null;
   /* the people of the river (painted cut-outs from art/, RULES 17): one stands on the bank at each rope and cheers a right channel */
   const PPL = ['/pics/game-harbour-keeper.webp', '/pics/game-harbour-docker.webp', '/pics/game-harbour-boy-rope.webp', '/pics/game-harbour-men-group.webp'].map(u => { const t = texL.load(u); t.colorSpace = THREE.SRGBColorSpace; return t; });
@@ -214,17 +233,22 @@ export async function createWorld(canvas) {
     if (G) killGate();
     const g = new THREE.Group(), line = it.line, s = Tr + 52;
     /* the rope itself, slack between two posts on the banks */
-    const curve = new THREE.CatmullRomCurve3([new THREE.Vector3(-RW - 2, 1.2, 0), new THREE.Vector3(-RA - 0.6, 0.35, 0), new THREE.Vector3(0, 0.28, 0), new THREE.Vector3(RA + 0.6, 0.35, 0), new THREE.Vector3(RW + 2, 1.2, 0)]);
-    const rope = new THREE.Mesh(new THREE.TubeGeometry(curve, 80, 0.1, 6, false), ropeMat.clone()); g.add(rope);
+    const curve = new THREE.CatmullRomCurve3([new THREE.Vector3(-RW - 2, 1.3, 0), new THREE.Vector3(-RA - 0.6, 0.45, 0), new THREE.Vector3(0, 0.4, 0), new THREE.Vector3(RA + 0.6, 0.45, 0), new THREE.Vector3(RW + 2, 1.3, 0)]);
+    const rope = new THREE.Mesh(new THREE.TubeGeometry(curve, 96, 0.22, 8, false), ropeMat.clone()); g.add(rope);
     if (it.twin) { rope.material.map = null; rope.material.color.setHex(0xffc23a); rope.material.emissive.setHex(0x8a5a00); rope.material.needsUpdate = true; }   /* review 3: the twin rope is gold */
     [-1, 1].forEach(sd => { const post = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.22, 2.6, 8), logMat); post.position.set(sd * (RW + 2), 0.3, 0); g.add(post); });
     /* a cork float at every mark; a plank board with the number at every labelled mark */
     const corks = [], boards = [];
     const n = Math.round((line.hi - line.lo) / line.tick);
+    /* MONDAY 2026-12-22 (G-WATER): the rope reads as a true number line: a thick rope, a stake at every mark (a ruler's ticks), and
+       label plaques as big as the gap between labelled marks allows */
+    const labX = line.marks.map(m => xOf(m.v, line)).sort((a, b) => a - b); let gap = 99; for (let k = 1; k < labX.length; k++) gap = Math.min(gap, labX[k] - labX[k - 1]);
+    const PL = Math.max(0.7, Math.min(BS() > 1.2 ? 1 : 1.4, gap / (1.9 * BS() * 1.5)));
     for (let k = 0; k <= n && n <= 40; k++) { const v = line.lo + k * line.tick, lab = line.marks.find(m => Math.abs(m.v - v) < 1e-9);
-      const ck = new THREE.Mesh(new THREE.CylinderGeometry(lab ? 0.3 : 0.2, lab ? 0.3 : 0.2, lab ? 0.7 : 0.5, 12), corkMat.clone()); ck.rotation.x = Math.PI / 2; ck.position.set(xOf(v, line), 0.3, 0); g.add(ck); corks.push(ck); if (it.twin) { ck.material.color.setHex(0xffd24a); ck.material.map = null; ck.material.needsUpdate = true; }
-      if (lab) { const b = new THREE.Mesh(new THREE.PlaneGeometry(1.9, 1.33), new THREE.MeshBasicMaterial({ map: boardTex(lab.label, 300, 210), transparent: true })); b.scale.setScalar(BS()); const E = RA + 1.6 - 2 * 0.95 * BS() * 1.08 + 0.95 * BS(); b.position.set(Math.max(-E, Math.min(E, xOf(v, line))), 1.2 + 0.7 * BS(), 0.05); g.add(b); boards.push(b);   /* review 6: an end board stays on a phone screen */
-        const stick = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 1.3, 6), logMat); stick.position.set(xOf(v, line), 0.9, 0); g.add(stick); } }
+      const ck = new THREE.Mesh(new THREE.CylinderGeometry(lab ? 0.34 : 0.26, lab ? 0.34 : 0.26, lab ? 0.75 : 0.6, 12), corkMat.clone()); ck.rotation.x = Math.PI / 2; ck.position.set(xOf(v, line), 0.4, 0);
+      if (!lab) { const tk = new THREE.Mesh(tickGeo, tickMat); tk.position.set(xOf(v, line), 0.95, 0.05); g.add(tk); } g.add(ck); corks.push(ck); if (it.twin) { ck.material.color.setHex(0xffd24a); ck.material.map = null; ck.material.needsUpdate = true; }
+      if (lab) { const b = new THREE.Mesh(new THREE.PlaneGeometry(1.9, 1.33), new THREE.MeshBasicMaterial({ map: boardTex(lab.label, 300, 210), transparent: true })); b.scale.setScalar(BS() * PL); const E = RA + 1.6 - 2 * 0.95 * BS() * PL * 1.08 + 0.95 * BS() * PL; b.position.set(Math.max(-E, Math.min(E, xOf(v, line))), 1.35 + 0.7 * BS() * PL, 0.05); g.add(b); boards.push(b);   /* review 6: an end board stays on a phone screen */
+        const stick = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 1.4, 6), logMat); stick.position.set(xOf(v, line), 1.0, 0); g.add(stick); } }
     /* the channels: a lantern float on each side of the channel; 'pick' channels carry a board with the number */
     const lanes = it.gates.map((c, i) => ({ key: c.key, label: c.label, v: c.v, x: it.kind === 'pick' ? [-4.6, 0, 4.6][i] : xOf(c.v, line) }));
     /* review 2: the two lanterns of a channel stay clear of the next channel and of every number board's stick */
@@ -236,6 +260,10 @@ export async function createWorld(canvas) {
       { const rad = (dl + dr) / 2, arch = new THREE.Mesh(new THREE.TorusGeometry(rad, 0.07, 6, 18, Math.PI), archMat); arch.position.set((dr - dl) / 2, 2.05, 0.3); lg.add(arch); }
       [-dl, dr].forEach(dx => { const fl = new THREE.Mesh(new THREE.CylinderGeometry(0.38, 0.46, 0.6, 14), floatMat); fl.position.set(dx, 0.15, 0.3); lg.add(fl);
         if (lanTpl) { const L = lanTpl.clone(); L.position.set(dx, 0.45, 0.3); lg.add(L); } });
+      /* the channel's deep water: a dark lane on the river at the channel's place, before and behind the rope (the lane moves with
+         the channel when a 'pick' channel slides to its true place). All look the same until he steers: then the right one stays deep
+         and the wrong ones show their sand. */
+      { const dm = deepMat.clone(); dm.userData.deep = 1; const dp = new THREE.Mesh(new THREE.PlaneGeometry(Math.max(0.9, dl + dr - 0.2), 30, 1, 1), dm); dp.rotation.x = -Math.PI / 2; dp.position.set((dr - dl) / 2, 0.06, -11); dp.renderOrder = 1; lg.add(dp); l.deep = dp; }
       if (it.kind === 'pick') { const b = new THREE.Mesh(new THREE.PlaneGeometry(2.4, 1.6), new THREE.MeshBasicMaterial({ map: boardTex(l.label, 360, 240, true), transparent: true })); b.scale.setScalar(Math.max(1, BS() * 1.25)); b.position.set(0, 3.2 + 0.8 * (Math.max(1, BS() * 1.25) - 1), 0.5); lg.add(b); l.board = b; }
       g.add(lg); return lg; });
     const side = Math.random() < 0.5 ? -1 : 1, ppl = who == null ? null : person(who, side); if (ppl) g.add(ppl);
@@ -246,7 +274,7 @@ export async function createWorld(canvas) {
     return lanes.length;
   }
   function setMist(k) { if (!G) return; const o = 1 - k * 0.85; G.rope.material.opacity = o; G.corks.forEach(c => { c.material.opacity = o; }); G.boards.forEach(b => { b.material.opacity = o; }); }
-  function killGate() { if (!G) return; scene.remove(G.group); G.group.traverse(o => { if (o.geometry) o.geometry.dispose(); if (o.material && o.material.map && o.material.map.isCanvasTexture) o.material.map.dispose(); }); G = null; }
+  function killGate() { if (!G) return; scene.remove(G.group); G.group.traverse(o => { if (o.geometry && o.geometry !== tickGeo) o.geometry.dispose(); if (o.material && o.material.map && o.material.map.isCanvasTexture) o.material.map.dispose(); if (o.material && o.material.userData.deep) o.material.dispose(); }); G = null; }
   /* after he steers: every channel slides to its true place on the rope and shows its number (the rope teaches) */
   function reveal(rightLane) {
     if (!G) return; const line = G.line;
@@ -259,7 +287,9 @@ export async function createWorld(canvas) {
       t.renderOrder = 5; t.scale.setScalar(BS()); t.position.set(cxOf[i], 2.5 + BS() * (1.4 + rowOf[i] * 1.45), 0.4); G.lanG[i].add(t); G.tags.push(t); if (l.board) l.board.visible = false;
       t.userData.right = i === rightLane; });
     /* review 9 (the pile-up): a rope board a channel now stands on gives way to the channel's own number */
-    G.boards.forEach(b => { if (G.lanes.some(l => Math.abs(l.to - b.position.x) < 1.1 * BS())) b.visible = false; });
+    G.boards.forEach(b => { if (G.lanes.some(l => Math.abs(l.to - b.position.x) < 1.5 * BS())) b.visible = false; });
+    G.lanes.forEach((l, i) => { if (!l.deep) return; const m = l.deep.material;
+      if (i === rightLane) { m.color.setHex(0x0f3a55); m.opacity = 0.75; } else { m.map = T.sand; m.color.setHex(0xe2cc94); m.opacity = 0.55; m.needsUpdate = true; } });
     G.reveal = 0;
   }
 
@@ -272,8 +302,9 @@ export async function createWorld(canvas) {
     camera.fov = w / h < 0.8 ? 70 : 56; camera.updateProjectionMatrix();
     /* the whole rope (both banks' boards) in view when the boat waits at it, also on a narrow phone: pull the camera back */
     const half = Math.tan(camera.fov * Math.PI / 360) * camera.aspect, need = (RA + 1.6) / half;
-    cam.k = Math.max(1, (need - AGROUND) / 9.5); cam.fx = camera.aspect < 0.8 ? 0.15 : 0.7; }
-  const cam = { k: 1, fx: 0.7 };
+    cam.k = Math.max(1, (need - AGROUND) / 9.5); cam.fx = camera.aspect < 0.8 ? 0.15 : 0.7;
+    cam.push = Math.max(0, Math.min(3, AGROUND + 9.5 * cam.k - need * 1.08)); }   /* MONDAY 2026-12-22: at the rope the camera moves in as far as the whole rope still fits */
+  const cam = { k: 1, fx: 0.7, push: 0, f: 0 };
   const BS = () => Math.min(1.7, Math.pow(cam.k, 0.9));   /* boards grow when the camera pulls back (a phone), so the numbers stay readable */
   addEventListener('resize', resize);
   let last = performance.now();
@@ -284,6 +315,7 @@ export async function createWorld(canvas) {
       const wait = st.rapids > 0.5 ? AGROUND + 1 : WAIT;   /* in the rapids the boat never quite stops: it keeps drifting toward the rope until just before it */
       const hold = G && G.stuck && !G.freed ? 0 : G && !G.done && G.chosen < 0 ? Math.max(st.rapids > 0.5 ? 0.04 : 0.08, Math.min(1, (G.s - Tr - wait) / 18)) : 1;   /* he has not steered yet: the boat eases up to the rope and waits */
       st.rapids += (st.rapidsTo - st.rapids) * Math.min(1, dt * 0.8);
+      { const atRope = G && !G.done && G.s - Tr < 36, want = atRope || dock.on ? 0 : Math.sin(Tr * 0.012) * 0.0007 * (1 + st.rapids * 0.6); bendU.value += (want - bendU.value) * Math.min(1, dt * (want === 0 ? 1.6 : 0.5)); }
       const target = st.ride ? st.want * (1 + st.rapids * 0.35) * hold * (st.slow > 0 ? 0.35 : 1) * (st.zoom > 0 ? 1.6 : 1) : 0;
       st.speed += (target - st.speed) * Math.min(1, dt * (st.slow > 0 ? 6 : 1.6));
       st.slow -= dt; st.zoom -= dt;
@@ -297,7 +329,8 @@ export async function createWorld(canvas) {
       if (G && G.stuck && !G.freed) { Tr = G.s - AGROUND; st.speed = 0; }
       if (G && !G.done && G.chosen < 0 && G.s - Tr < (st.rapids > 0.5 ? AGROUND + 1 : WAIT)) { Tr = G.s - (st.rapids > 0.5 ? AGROUND + 1 : WAIT); st.speed = 0; }
       if (G && st.rapids > 0.3) G.group.rotation.z = Math.sin(st.clock * 2.6) * 0.03 * st.rapids;   /* the rope swings in the white water */
-      if (G && G.ppl) { if (G.cheer > 0) { G.cheer -= dt; G.ppl.position.y = G.ppl.userData.y0 + Math.abs(Math.sin(G.cheer * 9)) * 0.45; G.ppl.material.rotation = Math.sin(G.cheer * 12) * 0.08; } else { G.ppl.position.y = G.ppl.userData.y0 + Math.sin(st.clock * 1.5) * 0.03; G.ppl.material.rotation = 0; } }
+      windU.value = st.clock;
+      if (G && G.ppl) { if (G.slump > 0) { G.slump -= dt; G.ppl.position.y = G.ppl.userData.y0 - 0.22 * Math.min(1, G.slump * 2); G.ppl.material.rotation = 0.1 * Math.min(1, G.slump * 2); } else if (G.cheer > 0) { G.cheer -= dt; G.ppl.position.y = G.ppl.userData.y0 + Math.abs(Math.sin(G.cheer * 9)) * 0.45; G.ppl.material.rotation = Math.sin(G.cheer * 12) * 0.08; } else { G.ppl.position.y = G.ppl.userData.y0 + Math.sin(st.clock * 1.5) * 0.03; G.ppl.material.rotation = 0; } }
       if (G) { G.group.position.z = -(G.s - Tr);
         if (G.reveal != null && G.reveal < 1) { G.reveal = Math.min(1, G.reveal + dt * 1.4); setMist((G.mist || 0) * (1 - G.reveal));
           G.lanes.forEach((l, i) => { G.lanG[i].position.x += (l.to - G.lanG[i].position.x) * Math.min(1, dt * 4); G.tags[i].material.opacity = Math.min(1, G.reveal * 1.6); }); }
@@ -307,7 +340,7 @@ export async function createWorld(canvas) {
         if (!L.hit && d < 1.2 && d > -1.2 && Math.abs(L.x - st.x) < 1.9) { L.hit = true; L.m.visible = false; if (!L.good) { st.slow = 0.9; st.bump = 0.5; } foam(L.x, -1, 30, 1.6, 1.6); onBump(true, L.good, L.label); }
         if (!L.hit && d < -1.2 && !L.told) { L.told = true; onBump(false, L.good, L.label); }
         if (d < -12) { L.live = false; L.m.visible = false; } }
-      placeChunks(false); placeProps();
+      placeChunks(false); placeProps(); placeDock();
       /* water flows toward him and swells */
       T.water.offset.y = -Tr / 340 * 30 * 1;
       const wp = water.geometry.attributes.position; for (let i = 0; i < wp.count; i++) { const x = wBase[i * 3], y = wBase[i * 3 + 1]; wp.setZ(i, (Math.sin(x * 0.6 + st.clock * 1.6 + y * 0.2) * 0.07 + Math.sin(y * 0.35 - st.clock * 2.2) * 0.06) * (1 + st.rapids * 3.5)); }
@@ -326,7 +359,9 @@ export async function createWorld(canvas) {
     st.bump = Math.max(0, st.bump - dt);
     boatRoot.position.set(st.x, Math.sin(st.clock * 2.4) * 0.06 + (st.bump > 0 ? Math.sin(st.bump * 40) * 0.08 : 0), 0);
     boatRoot.rotation.set(Math.sin(st.clock * 1.7) * 0.02 + (st.zoom > 0 ? -0.04 : 0), 0, -lean + Math.sin(st.clock * 1.3) * 0.02);
-    st.kick = Math.max(0, (st.kick || 0) - dt); camera.position.set(st.x * cam.fx, 4.4 * cam.k + Math.sin(st.kick * 30) * st.kick * 0.25, 9.5 * cam.k - st.kick * 1.2); camera.lookAt(st.x * cam.fx * 0.7, 1.2, -16);
+    st.kick = Math.max(0, (st.kick || 0) - dt);
+    { const fw = G && !G.done && G.near && st.rapids < 0.5 ? 1 : 0; cam.f += (fw - cam.f) * Math.min(1, dt * 1.5); }
+    camera.position.set(st.x * cam.fx, 4.4 * cam.k - 0.4 * cam.f + Math.sin(st.kick * 30) * st.kick * 0.25, 9.5 * cam.k - cam.push * cam.f - st.kick * 1.2); camera.lookAt(st.x * cam.fx * 0.7, 1.2 - 0.2 * cam.f, -16);
     renderer.render(scene, camera);
     requestAnimationFrame(frame);
   }
@@ -340,7 +375,7 @@ export async function createWorld(canvas) {
     /* he chose a lane: the boat steers there; on a wrong one the water is shallow (a sand bar shows) and the boat scrapes and slows */
     commit(lane, ok, rightLane, fast) { if (!G || G.chosen >= 0) return; G.chosen = lane; G.ok = ok; st.xTo = G.lanes[lane].x * 0.98;
       if (ok && fast) st.zoom = 1.4;
-      if (!ok) { G.sandX = G.lanes[lane].x; sandMat.opacity = 0.75; G.right = rightLane; }
+      if (!ok) { G.sandX = G.lanes[lane].x; sandMat.opacity = 0.75; G.right = rightLane; G.slump = 1.4; }   /* the bank group slumps for a moment */
       else { G.cheer = 2.2; const lx = G.lanes[lane].x; setTimeout(() => { foam(lx - 0.75, -11, 26, 0.5, 3.2); foam(lx + 0.75, -11, 26, 0.5, 3.2); }, 250); setTimeout(() => { foam(st.x, -1, 40, 2.4, 2.2); st.kick = 0.35; }, 600); }
       reveal(rightLane); },
     gateDist: () => (G ? G.s - Tr : null),
@@ -363,7 +398,12 @@ export async function createWorld(canvas) {
     /* review 5: each rope passed in the gorge, its walls close in a little more */
     gorgeStep() { gorge.kTo = Math.min(1, gorge.kTo + 0.2); },
     cargo(k) { if (cargoSt.torah) cargoSt.torah.visible = k === 'torah'; if (cargoSt.wood) cargoSt.wood.visible = k === 'wood'; if (cargoSt.oil) cargoSt.oil.visible = k === 'oil'; if (cargoSt.books) cargoSt.books.visible = k === 'books'; },
-    goal(p) { goalSt.p = Math.max(0, Math.min(1, p)); },
+    dockOff() { dock.on = false; dock.g.visible = false; },
+    goal(p) { goalSt.p = Math.max(0, Math.min(1.1, p)); },
+    /* MONDAY 2026-12-22 (G-WATER): the end of a run: the shul looms close and the boat glides in to the dock, then the payoff */
+    arrive(done) { killGate(); goalSt.p = 1.1; dock.s = Tr + 46; dock.on = true; dock.g.visible = true; st.ride = true; st.want = Math.max(st.want, 9); st.xTo = 1.2;
+      let fired = false; const fin = () => { if (fired) return; fired = true; done && done(); };
+      dock.done = fin; setTimeout(fin, 7000); },
     rapids(on, boss) { st.rapidsTo = on ? 1 : 0;
       const was = gorge.on; gorge.on = !!(on && boss); if (gorge.on && !was) { gorge.k = gorge.kTo = 0; wall.forEach(p => { p.s = Tr + 70 + p.off; }); }
       sun.intensity = M.sunI * (gorge.on ? 0.55 : 1); hemi.intensity = M.hemi * (gorge.on ? 0.7 : 1); const c = new THREE.Color(M.fog); if (on) c.lerp(new THREE.Color(0x8c9aa6), 0.45); scene.fog.color.copy(c); skyU.hor.value.setHex(M.hor); if (on) skyU.hor.value.lerp(new THREE.Color(0x9aa8b4), 0.4); },

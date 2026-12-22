@@ -4,9 +4,10 @@
    un, non, dis = not; re = again; mis = wrongly; under = below; over = too much; sub = under. Builds on: Grade 4 Unit 28. Engine: ../g2-words/ws-unit.js. */
 WSU({
 id: 'g5-ws17', skill: 'I can add a prefix without changing the word.', builds: 'Level 4 Unit 28: prefixes and suffixes', teams: 'un|under|re|dis|non|mis|over|sub',
+today: 'Put a part on the front.',
 scene: { pic: '/pics/ws5-u17-lab.webp', alt: 'Dovid wires a robot made of cans while Yehuda reads the manual; three blank slots hang above the bench',
  /* the piles sit on the blank signs in the picture (one per group); he spells each word on the sign at `at`; a piece is added with each first-try right answer */
- places: [{ x: 39, y: 26, w: 18, h: 18 }, { x: 59, y: 26, w: 18, h: 18 }, { x: 79, y: 26, w: 18, h: 18 }],
+ places: [{ x: 12, y: 30, w: 18, h: 18 }, { x: 50, y: 32, w: 18, h: 18 }, { x: 68, y: 32, w: 18, h: 18 }],
  at: { x: 59, y: 14, w: 58 },
  grows: { pieces: ['/pics/ws5-u17-bolt.webp'], size: 6, n: 8, path: [[44,90], [96,90], 0] } },
 say: { unusual: 'un + usual', underwater: 'under + water', unaware: 'un + aware', unfriendly: 'un + friendly', unfinished: 'un + finished', unimportant: 'un + important',
@@ -14,9 +15,9 @@ say: { unusual: 'un + usual', underwater: 'under + water', unaware: 'un + aware'
  disconnect: 'dis + connect', discourage: 'dis + courage', dishonest: 'dis + honest (silent h)', nonspecific: 'non + specific', misguide: 'mis + guide (silent u)', overwhelm: 'over · whelm (over means too much)', submerge: 'sub + merge',
  listen: 'lis · ten (silent t)', signal: 'sig · nal', fable: 'fa · ble', impatiently: 'im + patient + ly', inaccurate: 'in + accurate', misspell: 'mis + spell (so two s’s)', unnecessary: 'un + necessary (so two n’s)' },
 groups: [
- { bin: 'not, or undo it', tap: 'a prefix that means not or undo', tapSay: 'Tap: the prefix means not, or undo.', words: ['unusual', 'unaware', 'unfriendly', 'unfinished', 'unimportant', 'dishonest', 'nonspecific', 'disconnect', 'discourage'] },
- { bin: 'again', tap: 'a prefix that means again', tapSay: 'Tap words whose prefix means again.', words: ['regain', 'refreeze', 'replenish', 'reunite', 'rediscover', 'rewrap'] },
- { bin: 'under, over or wrong', tap: 'a prefix that means under, over or wrong', tapSay: 'Tap: prefix means under, over or wrong.', words: ['underwater', 'submerge', 'overwhelm', 'misguide'] }
+ { blank: '^(un|dis|non)', bin: 'not, or undo it', tap: 'a prefix that means not or undo', tapSay: 'Tap: the prefix means not, or undo.', words: ['unusual', 'unaware', 'unfriendly', 'unfinished', 'unimportant', 'dishonest', 'nonspecific', 'disconnect', 'discourage'] },
+ { blank: '^re', bin: 'again', tap: 'a prefix that means again', tapSay: 'Tap words whose prefix means again.', words: ['regain', 'refreeze', 'replenish', 'reunite', 'rediscover', 'rewrap'] },
+ { blank: '^(under|over|sub|mis)', bin: 'under, over or wrong', tap: 'a prefix that means under, over or wrong', tapSay: 'Tap: prefix means under, over or wrong.', words: ['underwater', 'submerge', 'overwhelm', 'misguide'] }
 ],
 SENT: {
  unusual: 'Snow in May is ___.', underwater: 'Fish can breathe ___.', unaware: 'He was ___ that we were behind him.', unfriendly: 'The guard dog looked ___.', unfinished: 'He left his homework ___.', unimportant: 'Skip the ___ details.',

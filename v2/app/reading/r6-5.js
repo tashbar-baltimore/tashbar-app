@@ -24,7 +24,8 @@ var NF = [
   'Cities send out salt trucks. Often they pretreat the roads before a storm. They spray salt water, so the snow cannot stick.',
   'Some people spread sand instead. Sand does not melt ice. It gives shoes and tires something rough to grip.'
 ];
-GRU({
+RDU({
+  pages: NF, pics: ['/pics/g7-res-salt-truck.webp','/pics/g7-res-salt-truck.webp','/pics/g7-res-salt-truck.webp','/pics/frozen-outdoor-tap-icicles.webp','/pics/frozen-outdoor-tap-icicles.webp','/pics/frozen-outdoor-tap-icicles.webp'],
   id: 'rd-r6-5', code: 'RDG.L06.05', game: { game: 'word-tower', skill: 'RDG.L06.05' }, shufPicks: true, per: 5,
   grower: { label: 'Story shelf', slots: 40 },
   skill: 'I can use true facts to explain something in a story.',
@@ -103,18 +104,18 @@ GRU({
     P('What does helpless mean?', '<b>helpless</b>', ['without help', 'full of help', 'help again'], 0, 'Less means without: <b>without help</b>.')
   ],
   check: [
-    P('What is nonfiction?', '', ['writing with true facts', 'a made-up story', 'a poem about snow'], 0, 'Nonfiction is <b>true</b>.'),
+    P('What is nonfiction?', '', ['writing with true facts', 'a made-up story about a boy and the snow', 'a poem about snow'], 0, 'Nonfiction is <b>true</b>.'),
     P('When does plain water freeze?', NF[0], ['at 32 degrees', 'at 45 degrees', 'at 100 degrees'], 0, 'Its freezing point: <b>32 degrees</b>.'),
     P('What does salt mix into?', NF[1], ['the thin layer of water on the ice', 'the sand that the trucks spread on the road', 'the cold air'], 0, 'It says: <b>the salt mixes into that water</b>.'),
     W(RT, NF[3] + ' Does salt work fast on a very, very cold day?', ['Chaim', 'No. It says salt works slowly then.'], ['Avi', 'Yes. Salt always works fast.'], 0, 'Chaim points to it: <b>salt works slowly</b>.', { c: ['Dovid', 'No. Salt turns to ice when it is cold.'] }),
-    P(FX, 'Story: Shmuli put salt on the steps, and the ice melted.', ['Salt water freezes at a lower temperature.', 'Sand gives shoes a grip.', 'Shmuli woke up early.'], 0, 'Salt water must get <b>colder</b> to freeze.'),
+    P(FX, 'Story: Shmuli put salt on the steps, and the ice melted.', ['Salt water freezes at a lower temperature.', 'Sand on the steps gives shoes something to grip.', 'Shmuli woke up early.'], 0, 'Salt water must get <b>colder</b> to freeze.'),
     T(NF[5], ['does', 'not', 'melt'], 'Tap the three words: what sand cannot do.', 'Sand <b>does not melt</b> ice.'),
     P('Why spread sand?', NF[5], ['to give shoes and tires a grip', 'to melt all of the ice very, very fast', 'to make salt water'], 0, 'It says: <b>something rough to grip</b>.'),
-    P('What does pretreat mean?', '<b>pretreat</b>', ['treat before', 'treat again', 'not treat'], 0, 'Pre means before: <b>treat before</b>.'),
+    P('What does pretreat mean?', '<b>pretreat</b>', ['treat before', 'treat it again later', 'not treat'], 0, 'Pre means before: <b>treat before</b>.'),
     P('Which line is from the story?', '', ['Shmuli tiptoed away.', 'Salt water freezes at a lower temperature.', 'Sand does not melt ice.'], 0, 'Shmuli is in the story: <b>Shmuli tiptoed away</b>.'),
-    P('What does dissolve mean?', '', ['to mix in until you cannot see it', 'to get hard and cold', 'to turn into sand'], 0, 'It mixes in: <b>dissolve</b>.'),
+    P('What does dissolve mean?', '', ['to mix in until you cannot see it', 'to get hard and cold, like ice in winter', 'to turn into sand'], 0, 'It mixes in: <b>dissolve</b>.'),
     P('How do the facts help the story?', '', ['They explain why the salt worked.', 'They tell us who won the big chess game with Zeidy.', 'They change the ending.'], 0, 'They <b>explain why the salt worked</b>.'),
-    P('Why do trucks spray before a storm?', NF[4], ['so the snow cannot stick', 'to wash the road', 'to cool the road'], 0, 'It says: <b>so the snow cannot stick</b>.')
+    P('Why do trucks spray before a storm?', NF[4], ['so the snow cannot stick', 'to wash the dirt off the road', 'to cool the road'], 0, 'It says: <b>so the snow cannot stick</b>.')
   ],
   done: { say: 'I can connect facts to a story!', pic: '/pics/frozen-outdoor-tap-icicles.webp', alt: 'An outdoor water tap and pipe on a brick wall, covered in ice',
     made: 'My connection chart', home: 'Next time it snows, look for salt or sand. Tell someone what each one does.' }

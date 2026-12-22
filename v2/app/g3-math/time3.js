@@ -34,11 +34,11 @@
       return { kind: 'tset', fine: true, names: ['Long hand', 'Short hand'], h: t[0], m: t[1], n: T(t[0], t[1]), sh: 12, sm: 0, say: say || ('Set the clock to <em>' + T(t[0], t[1]) + '</em>.'), short: 'set ' + T(t[0], t[1]),
         why: T(t[0], t[1]) + ': short hand past the ' + t[0] + '. Long hand ' + t[1] % 5 + (t[1] % 5 === 1 ? ' mark' : ' marks') + ' past ' + Math.floor(t[1] / 5) * 5 + '.' }; },
     /* later: start on the clock, move the long hand forward d minutes (it carries into the next hour) */
-    later: function (s, d, say) { s = s || [R(1, 11), R(2, 10) * 5]; d = d || R(12, 50); if ((s[1] + d) % 60 === 0) d++; var e = add(s[0], s[1], d), cross = s[1] + d >= 60;
-      return { kind: 'tset', fine: true, names: ['Long hand', 'Short hand'], h: e[0], m: e[1], n: T(e[0], e[1]), sh: s[0], sm: s[1], noRing: true, say: say || ('It starts at ' + T(s[0], s[1]) + '. It takes ' + d + ' minutes. Set the end.'), short: T(s[0], s[1]) + ' + ' + d,
+    later: function (s, d, say) { s = s || [R(1, 12), R(1, 58)]; d = d || R(12, 50); if ((s[1] + d) % 60 === 0) d++; var e = add(s[0], s[1], d), cross = s[1] + d >= 60;
+      return { kind: 'tset', fine: true, names: ['Long hand', 'Short hand'], h: e[0], m: e[1], n: T(e[0], e[1]), sh: s[0], sm: s[1], noRing: true, say: say || ('The game starts at ' + T(s[0], s[1]) + '. It lasts ' + d + ' minutes. Set the end time.'), short: T(s[0], s[1]) + ' + ' + d,
         why: cross ? T(s[0], s[1]) + ' to ' + T(nx(s[0]), 0) + ' is ' + (60 - s[1]) + '. ' + (d - 60 + s[1]) + ' more: <b>' + T(e[0], e[1]) + '</b>.' : 'Count on ' + d + ' from ' + T(s[0], s[1]) + ': <b>' + T(e[0], e[1]) + '</b>.' }; },
     /* how long: two clocks */
-    long: function (s, d, say) { s = s || [R(1, 11), R(1, 11) * 5]; d = d || R(12, 55); if ((s[1] + d) % 60 === 0) d++; var e = add(s[0], s[1], d), cross = s[1] + d >= 60;
+    long: function (s, d, say) { s = s || [R(1, 12), R(1, 58)]; d = d || R(12, 55); if ((s[1] + d) % 60 === 0) d++; var e = add(s[0], s[1], d), cross = s[1] + d >= 60;
       return { kind: 'pad', n: d, max: 2, say: say || 'How many minutes from start to end?', show: two(s, e), short: T(s[0], s[1]) + ' to ' + T(e[0], e[1]),
         why: cross ? T(s[0], s[1]) + ' to ' + T(nx(s[0]), 0) + ' is ' + (60 - s[1]) + '. Then ' + e[1] + ' more. ' + (60 - s[1]) + ' + ' + e[1] + ' = <b>' + d + '</b>.' : 'From ' + s[1] + ' to ' + e[1] + ' minutes: <b>' + d + '</b>.' }; }
   };
@@ -49,7 +49,7 @@
       opts: ['He did ' + (nx(h) * 100 + m2) + ' − ' + (h * 100 + m1) + '.', 'He counted from ' + T(h, 0) + '.', 'He counted to ' + T(nx(nx(h)), m2) + '.'], right: 0, n: 'did 100s', short: 'oops ' + T(h, m1),
       why: 'An hour has 60 minutes, not 100. ' + T(h, m1) + ' to ' + T(nx(h), 0) + ' is ' + (60 - m1) + '. ' + (60 - m1) + ' + ' + m2 + ' = <b>' + real + '</b>.' }; };
   var LEVELS = [
-    { name: 'To the minute', n: 2, gen: function () { return I.set(); } },
+    { name: 'To the minute', n: 2, gen: function (k) { return k ? I.read() : I.set(); } },
     { name: 'Minutes later', n: 2, gen: function () { return I.later(); } },
     { name: 'How long?', n: 2, gen: function (k) { return k ? I.later() : I.long(); } }
   ];
@@ -79,13 +79,25 @@
       { h: 4, m: 10, line: '10 more: 4:10.' }, { h: 4, m: 10, line: '10 + 10 = 20 minutes. It ends at <b>4:10</b>.' }]);
   } });
   S.push({ id: 'we2', sec: 'together', label: 'Together', run: function (sc) { var it = IS([2, 40], 35); PV.nextHint = ['20 minutes to 3:00. Then 15 more.', false]; PV.ask(sc, it, 'learn', PV.go); } });
+  S.push({ id: 'teach3', sec: 'learn', label: 'Watch me', run: function (sc) {
+    demo(sc, 'Watch me: <em>12:47 to 1:20</em>. How long?', [{ h: 12, m: 47, line: 'Start at 12:47.' }, { h: 1, m: 0, line: '13 minutes to 1:00.' },
+      { h: 1, m: 20, line: '20 more to 1:20.' }, { h: 1, m: 20, line: '13 + 20 = <b>33</b> minutes.' }]);
+  } });
+  S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { var it = I.long([2, 48], 29); PV.nextHint = ['12 minutes to 3:00. Then 17 more.', false]; PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Your turn', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
   G4.checkScreen(S, checkSet, box);
   G4.done(S, { say: 'You can tell time to the <em>minute</em>!', pic: PIC.end, alt: PIC.ealt, title: 'The tower clock', home: 'Read a clock at home to the minute.' }, box);
   /* TEACH IT AGAIN, ANOTHER WAY (TEACH-PRACTICE-DEEPEN 1, F3): he set the hands; now he counts the minutes on a still clock, 5s then 1s. */
-  var reteach = function (sc, back) {
-    PV.show(sc, STAGE.say('Let\'s do it <em>another way</em>: count!') + '<p class="hline">Count by 5s. Then count the small marks.</p>');
-    PV.next('Show me', function () { var it = I.mins(); PV.nextHint = ['5, 10, 15 ... then 1, 2.', false]; PV.ask(sc, it, 'learn', back); });
+  var reteach = function (sc, back) { var h = R(1, 11), m = R(36, 54), d = 60 - m + R(6, 24), e = add(h, m, d);
+    PV.show(sc, STAGE.say('Let\'s do it <em>another way</em>: count!') + '<p class="hline">Count by 5s. Then the small marks.</p>' + clk(3, 47));
+    PV.next('Show me', function () { var it = I.mins(); PV.nextHint = ['5, 10, 15 ... then 1, 2.', false];
+      PV.ask(sc, it, 'learn', function () {
+        PV.nextHint = ['Count from ' + m + ' up to 60.', false];
+        PV.ask(sc, { kind: 'pad', n: 60 - m, max: 2, say: T(h, m) + ' to ' + T(nx(h), 0) + '. How many minutes?', show: two([h, m], [nx(h), 0]), short: 'hop ' + T(h, m),
+          why: m + ' to 60 is <b>' + (60 - m) + '</b>.' }, 'learn', function () {
+          PV.nextHint = [(60 - m) + ' minutes to ' + T(nx(h), 0) + '. Then ' + e[1] + ' more minutes.', false];
+          PV.ask(sc, I.long([h, m], d), 'learn', back); });
+      }); });
   };
   window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, scene: { pic: PIC.scene, alt: PIC.alt, work: true }, reteach: reteach, grower: { label: 'Clock gears', slots: 20 }, id: 'g3-time3',
     game: { game: 'cable-car', skill: 'MATH.MEAS.L04.07' }, skill: 'I can tell time to the minute and find how long.', builds: 'g2 time1: time to 5 minutes', screens: S }); });

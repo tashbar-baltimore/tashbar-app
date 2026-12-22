@@ -81,7 +81,7 @@ GRU({
     why: 'Who drank? The baby goat. Milk is what the goat drank.', pay: 'Good eyes!',
     fix: T('The baby goat drank milk.', ['The', 'baby', 'goat'], 'Fix it. Tap every word of the subject.', 'Who drank? <b>The baby goat</b>.') },
   mixed: [
-    P('Which end mark fits?', '<p class="spsent">Eli shouts in fear:<br><b>Watch out for the donkey</b></p>', ['.', '?', '!'], 2, 'He shouts in fear. A strong command: an exclamation mark.'),
+    P('Which end mark fits?', '<p class="spsent">Eli shouts in fear:<br><b>Watch out for the donkey___</b></p>', ['.', '?', '!'], 2, 'He shouts in fear. A strong command: an exclamation mark.'),
     P('What is it?', sh('How warm is the hay?'), ['a command', 'an exclamation', 'a question'], 2, 'The word <b>is</b> comes before <b>the hay</b>, and it ends with a question mark: a question.'),
     P('Which question matches?', sh('The goats are hungry.'), ['Are the goats hungry?', 'The goats are hungry?', 'Hungry are the goats?'], 0, 'Move <b>are</b> to the front: <b>Are the goats hungry?</b>')
   ],

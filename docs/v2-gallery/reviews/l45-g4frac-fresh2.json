@@ -1,0 +1,44 @@
+{
+  "reviewer": "fresh (did not write these lessons)",
+  "date": "2026-12-21",
+  "build": "c22462722",
+  "previous": "l45-g4frac-fresh.json",
+  "method": "Re-review of the 6 must-fixes. Read git diff 797eaba34..c22462722 for efr5.js, mix5.js, afr5.js and rope.js; worked the new afr5 I.mix by hand for every kind (cross: d 2-5, w 1, a+b >= d, n < 3d; keep: a > b; borrow: a < b, n >= 2) and the fixed examples (teach3 1 3/4 + 2/4 = 2 1/4; we3 1 2/3 + 2/3 = 2 1/3; teach4 2 1/4 - 3/4 = 1 2/4; we4 2 1/3 - 2/3 = 1 2/3; efr5 reteach 1/2 = 4/8 and 1/2 > 3/8). Ran the robot again (G2FAILB=1, all 6 runs reach Done), measured every 1366 screenshot's height and looked at efr5 we2 at 390, mix5 we1 at 1366 and afr5 teach4 at 1366.",
+  "lessons": {
+    "g4-math/efr5": {
+      "scores": { "1 skill stated": 5, "2 builds on": 5, "3 proven order": 5, "4 every tap thinks": 4, "5 words a weak reader gets": 4, "6 How to do it": 4, "7 right answers": 5, "8 pictures": 4, "9 frum, warm, kosher": 5, "feel": 4, "pair": 4, "words": 4 },
+      "wrongAnswers": 0,
+      "pairWhy": "W1's easiest gates are the lesson's exact move and numbers (rope cut finer, steer to a/b), and now neither side uses ninths. It deepens with the reverse direction, Eli's add-1 boards and 'steer to the biggest' with related bottoms. Still 4, not 5: the lesson compares two with a sign and the game picks the biggest of three.",
+      "notes": "Fixed: 'undefined' is gone ('Now tap the sign.'); the sign row fits at 390 (it wraps, with the right fraction on the next line) and at 1366; the reteach line is now true, and the reteach adds a compare step. No ninths. The pay line now shows the answer, not 'Right!'. Left over: the Eli item still does not show Eli's place."
+    },
+    "g4-math/mix5": {
+      "scores": { "1 skill stated": 5, "2 builds on": 5, "3 proven order": 5, "4 every tap thinks": 4, "5 words a weak reader gets": 4, "6 How to do it": 5, "7 right answers": 5, "8 pictures": 3, "9 frum, warm, kosher": 5, "feel": 4, "pair": 4, "words": 4 },
+      "wrongAnswers": 0,
+      "pairWhy": "Unchanged: W2 uses the same rope (0 to 3), bottoms 2-4 and wholes 1-2, both directions, and Eli's 2 3/4 = 5/4 slip as a look-alike. The game never makes him write the number, so 4.",
+      "notes": "Better: the equation hides when the keypad opens, and 'Tap it on the rope first.' is clearer. Still too tall: after the answer, the Together screens are 852 px tall and the practice screens 818 px at 1366x768 (mix5-1366-006, -010, -012 to -022), so Next is below the fold. The check screens fit. New, small: on a rope past 1 with help on, every other float label is now hidden (1/3, 5/3, 7/3 are missing) even though there are no gold marks. This is because oldLabels is true whenever help is on."
+    },
+    "g4-math/afr5": {
+      "scores": { "1 skill stated": 5, "2 builds on": 5, "3 proven order": 5, "4 every tap thinks": 4, "5 words a weak reader gets": 4, "6 How to do it": 4, "7 right answers": 5, "8 pictures": 4, "9 frum, warm, kosher": 5, "feel": 4, "pair": 4, "words": 4 },
+      "wrongAnswers": 0,
+      "pairWhy": "Now matched. The lesson teaches W4's own kinds: plus past a post (cross), take away keeping the wholes (keep) and take away back past a post (borrow), on the same rope with the same hop-and-tap move. Eli's 3/10 slip is in both. W4 uses bottoms up to 8 on mixed gates where the lesson stops at 5, which is a fair deepen.",
+      "notes": "Fixed: I.mix now has three kinds with d 2-5, through RO.fresh, so the check is fresh. Watch me + Together for each new way; mixed labels via RO.smix. Every answer and why line is right (borrow why: 'Only a parts, so hop back past post w. s0/d - b/d = n/d'). Small risk: RO.fresh does not know the fixed Together examples, so the check's cross item can be the we3 problem (d=3, a=2, b=2: about 1 in 12) and the keep/borrow item can be the we4 problem (about 1 in 12). The whole hop is still drawn part by part, which is now fine because the new teaching hops part by part."
+    }
+  },
+  "previousMustFix": [
+    { "n": 1, "what": "'undefined' above the signs", "status": "fixed" },
+    { "n": 2, "what": "sign row too wide", "status": "fixed (wraps at 390, fits at 1366)" },
+    { "n": 3, "what": "false 'Twice the parts' line", "status": "fixed" },
+    { "n": 4, "what": "afr5 I.mix only 4 problems", "status": "fixed" },
+    { "n": 5, "what": "afr5 pair under 4", "status": "fixed (pair 4)" },
+    { "n": 6, "what": "mix5 keypad screens taller than 768", "status": "partly fixed: 931 -> 852/818 px; Next still below the fold at 1366x768 after he answers" }
+  ],
+  "mustFix": [
+    { "lesson": "g4-math/mix5", "where": "v2/app/g4-math/rope.js:78-79 (pad step) and the help box", "what": "After he answers on a keypad screen, the page is 852 px (Together) or 818 px (practice) tall at 1366x768, so Next is below the fold.", "fix": "Also hide the runline/hint box (PV.nextHint) once the keypad opens, or shrink the pad box (about 70 px tall) and the pad keys. Re-shoot and confirm every mix5 screen is 768 tall." }
+  ],
+  "shouldFix": [
+    { "lesson": "g4-math/mix5, g4-math/afr5", "where": "v2/app/g4-math/rope.js:51 and :70", "what": "Every other float label is hidden whenever help is on and n > 8, even with no gold marks (oldLabels is set from help, not from old).", "fix": "In base(): oldLabels: o.help && !quiet && !!o.old; or test o.old in the label condition." },
+    { "lesson": "g4-math/afr5", "where": "v2/app/g4-math/afr5.js (I.mix RO.fresh)", "what": "The check can repeat the we3 or we4 problem (about 1 in 12 each).", "fix": "Inside the RO.fresh maker, reject [3,1,2,2], [3,2,1,2], [4,1,3,2] and [4,2,1,3]." },
+    { "lesson": "g4-math/efr5", "where": "v2/app/g4-math/efr5.js:28-30", "what": "The Eli item still does not show Eli's wrong place.", "fix": "As before: show Eli's (a+1)/(b+1) as the flag where the rope can show it." },
+    { "lesson": "all three", "where": "v2/app/g4-math/g4.js:153", "what": "The 'At home' box (1b: no take-home slips) is still there, and the done screens are 800-817 px tall.", "fix": "Decide once for all G4 lessons that have a game (shared G4.done)." }
+  ]
+}

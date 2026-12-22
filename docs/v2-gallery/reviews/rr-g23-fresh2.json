@@ -1,0 +1,415 @@
+{
+ "batch": "RR-G23 fresh review (Review Room reading, Grades 2-3, 14 lessons)",
+ "reviewer": "fresh reviewer agent for session_016N866w1UakZ7PjeXrUbgpR (built none of these lessons)",
+ "date": "2026-12-22",
+ "kind": "fresh independent re-review after fixes, every changed answer worked from its text",
+ "supersedes": [
+  "rr-g23-fresh.json"
+ ],
+ "summary": "Re-review of all 14 lessons after commit 6939b5c (player: headings, captions and bold drawn; word taps count only inside the answer; one-word calls not proof) and the lesson fixes. Every MUST and every wrong answer in rr-g23-fresh.json is fixed; each changed answer worked from its text and each changed proof checked alone. Every tap answer and proof in all 14 lessons re-run against the new player functions (sents, proves, spanOf): every proof is found and every tap answer has its span. All 14 now Pass (no score under 3). gates.proofCheck written (changed questions, all yes; stale entries for removed question texts dropped) in T-0003, 0009, 0016, 0017, 0023, 0024, 0031, 0037, 0038; check-lesson.js shows no FAIL for any of the 14. Still open (SHOULD only): t0030 Watch me does not style its heading line, and t0030 was not looked at again after the player fix (the robot was busy); t0001 Try it is 4, not about 6; a two-word piece like 'said Eli.' still counts as proof alone (t0016, t0037); a few hard words (t0003 'inspected', 'a small help'); unrelated Done pictures (t0023, t0010, t0030).",
+ "lessons": {
+  "reading/t0001": {
+   "verdict": "Pass",
+   "files_at": "6939b5c38",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 3,
+    "mistakes": 4,
+    "check": 4,
+    "pictures": 5,
+    "words": 4,
+    "feel": 4
+   },
+   "wrong_answers": [],
+   "must": [],
+   "should": [
+    "Try it is still 4 questions (2 case asks + 2 twins; the bank has only the 2 nextDay asks); one \"check.more\" story would make it about 6.",
+    "scenes[9].ask (who + he) has a where + it twin; keep the same kind.",
+    "Done shows no proof leaves here (every question is a word tap), so the Done page is a picture and a line."
+   ],
+   "notes": [
+    "Fixed since rr-g23-fresh.json: the Zeidy/Dov twin now reads \"Dov sat down. Zeidy came in. He had a mop.\" so \"he\" points to one name (Zeidy), hint fixed; Try it twin is now \"Mendel had a pet frog. He ran to the pond with it.\" (needs the skill); player: a word tap counts only inside the answer's own words, so \"pink\" in \"A pink trail\" no longer counts for \"a dab of pink frosting\"",
+    "Worked again from the text: Zeidy (twin), Mendel (twin); every other key unchanged and right. Word-tap spans checked with the player's spanOf: each answer is found in its story."
+   ]
+  },
+  "reading/t0009": {
+   "verdict": "Pass",
+   "files_at": "6939b5c38",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "mistakes": 4,
+    "check": 4,
+    "pictures": 4,
+    "words": 4,
+    "feel": 4
+   },
+   "wrong_answers": [],
+   "must": [],
+   "should": [
+    "scenes[14].ask key \"They show him how to kick.\" - Dov tells him (\"Look at the ball. Then kick it hard!\"). \"They tell him how to kick.\" says just what the page shows.",
+    "scenes[14].ask.twin \"Then push hard!\" for riding a bike is odd; \"Then push the pedals!\"",
+    "Several Grade 2 choices run past 8 words (e.g. scenes[12].ask \"Shaul keeps the ball, so Shmuli is very sad.\").",
+    "nextDay asks[0] key \"He can't find the bird's name.\" - the text says \"Chaim looked up a bird\" but never says \"name\"; \"He can't find the bird in the books.\" fits the words."
+   ],
+   "notes": [
+    "Fixed since rr-g23-fresh.json: q now \"Can the boys get the ball back by themselves?\" (proof \"It was too tall to get over.\" shows \"No. The wall is too high.\"); Watch me last line now \"The lesson: take care of your things every day. Now you try!\"",
+    "Proof check written for the changed question."
+   ]
+  },
+  "reading/t0016": {
+   "verdict": "Pass",
+   "files_at": "6939b5c38",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "mistakes": 4,
+    "check": 4,
+    "pictures": 4,
+    "words": 4,
+    "feel": 4
+   },
+   "wrong_answers": [],
+   "must": [],
+   "should": [
+    "nextDay still reads a little oddly (\"lined up stumps\"); kept for the stumps picture, it is clear enough now.",
+    "Case scenes[21].asks[0] and check scenes[23].asks[1]: the split piece \"said Eli.\" / \"said Yosef.\" (two words ending in a period) still counts as proof by itself.",
+    "Done say is 13 words for Grade 2."
+   ],
+   "notes": [
+    "Fixed since rr-g23-fresh.json: hook now \"What does each boy do?\" (no file); word-tap answers now \"read ten books\" / \"helped clean the shul\" (tapping the name no longer counts, and the player now counts only words inside the answer); nextDay now \"Dani lined up stumps. They fell over. Dani sat down. “I’m done,” he said. Avrumi put big ones down first.\" with q \"What does Dani do when the stumps fall?\" key \"He quits\" (proof \"I’m done\") and \"What does Avrumi do?\" key \"He thinks of a fix\" (proof \"Avrumi put big ones down first.\") - both worked and right",
+    "Proof check written for the changed nextDay questions."
+   ]
+  },
+  "reading/t0023": {
+   "verdict": "Pass",
+   "files_at": "6939b5c38",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 5,
+    "together": 4,
+    "practice": 4,
+    "mistakes": 4,
+    "check": 4,
+    "pictures": 3,
+    "words": 4,
+    "feel": 4
+   },
+   "wrong_answers": [],
+   "must": [],
+   "should": [
+    "nextDay spells \"Zaidy\"; every other lesson says \"Zeidy\".",
+    "Done picture g2-camp-cover is T-0044's tent picture, not this story.",
+    "\"Only we know\" (scenes[12].ask) is a new idea; one Watch me line would help."
+   ],
+   "notes": [
+    "Fixed since rr-g23-fresh.json: title now \"Same thing, two ways to see it\"; q now \"What does the class do when they see Robo-Hop?\" / \"What do the boys do when they see the shell?\" (proofs \"No one made a sound.\" / \"The boys did not make a sound.\" show \"They are very quiet.\"); player: a one-word call (\"“Hop!”\") is no longer proof, so scenes[15].ask now takes only \"Out of the basket hopped the real Hop!\"",
+    "Proof check written for the changed questions."
+   ]
+  },
+  "reading/t0030": {
+   "verdict": "Pass",
+   "files_at": "6939b5c38",
+   "scores": {
+    "skill": 3,
+    "hook": 4,
+    "review": 4,
+    "teach": 3,
+    "together": 4,
+    "practice": 3,
+    "mistakes": 3,
+    "check": 3,
+    "pictures": 3,
+    "words": 4,
+    "feel": 3
+   },
+   "wrong_answers": [],
+   "must": [],
+   "should": [
+    "Not looked at again (the robot was busy): judged from the player code. Watch me (rd-room.js watch) strips \"# \" but does not style the heading line, so \"First I read the heading: Winter Is Hard.\" points at a plain line; style it like the story pages (rdh).",
+    "The caption is a styled line in the text box, not under the picture; fine, but the skill reads better if it sits under the picture.",
+    "scenes[5].ask key \"one kind of seed\" -> \"big seeds\"; scenes[10].ask \"likes for lunch\" -> \"eats\".",
+    "scenes[8].ask, scenes[12].ask and the because are not about headings, bold words or captions.",
+    "nextDay asks[0] key \"a fluffy top that drifts\" -> use the box words \"a soft top that floats\".",
+    "Done say \"text tools\" and the clubhouse Done picture."
+   ],
+   "notes": [
+    "Fixed since rr-g23-fresh.json: player now draws \"# \" lines as headings (bold, blue, bigger), \"^ \" lines as captions (small, italic) and *word* as bold; no raw marks; heading and caption taps count only inside the answer's own words (spanOf): \"Birds\" in \"Keep Birds Safe\", \"Frogs\" in another heading and \"mud\" in the body line are now wrong, as they should be; hook now \"A fact page has headings, bold words and captions. They help you find facts fast!\"; \"road signs\" removed from the tip and the hint",
+    "All taps worked with the new spanOf: Food for Birds, What Frogs Eat, This bird eats seeds., A frog naps in the mud., An owl spots a mouse., A seal naps on the ice., Keeping Warm. No proof check change needed (no choice question text changed)."
+   ]
+  },
+  "reading/t0037": {
+   "verdict": "Pass",
+   "files_at": "6939b5c38",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "mistakes": 4,
+    "check": 4,
+    "pictures": 4,
+    "words": 4,
+    "feel": 4
+   },
+   "wrong_answers": [],
+   "must": [],
+   "should": [
+    "scenes[5].ask distractor \"Eli does not like the rain.\" is true (its own showWhy says so). A careful boy can call that the problem. Use a distractor that is false, e.g. \"The chain fell down in the rain.\"",
+    "scenes[10]/[11] poem says \"The Club sings once more\" - \"The Club\" is never named in this lesson; say \"The boys sing once more\".",
+    "nextDay asks[0] (\"What is the same?\") proofs are the two DIFFERENT sentences (\"Gavi made a snowman.\" / \"Gavi made a fort.\"); the same thing is \"It snowed!\" in both. Prove it with that.",
+    "scenes[14].ask.twin \"high in the blue\" is a figure of speech; \"high in the sky\".",
+    "Watch me / Done \"side by side\" - say \"compare\" plainly: \"Watch me see what is the same and what is different.\""
+   ],
+   "notes": [
+    "Fixed since rr-g23-fresh.json: warm-up q now \"Why does Shmuli ask where Hop is?\" key \"He can't find Hop.\" (proof \"Hop's mat was empty.\" shows it); \"# The Story\" / \"# The Poem\" now drawn as headings by the player",
+    "Proof check written for the changed question."
+   ]
+  },
+  "reading/t0044": {
+   "verdict": "Pass",
+   "files_at": "6939b5c38",
+   "scores": {
+    "skill": 5,
+    "hook": 4,
+    "review": 4,
+    "teach": 5,
+    "together": 4,
+    "practice": 4,
+    "mistakes": 4,
+    "check": 5,
+    "pictures": 4,
+    "words": 4,
+    "feel": 4
+   },
+   "wrong_answers": [],
+   "must": [],
+   "should": [
+    "scenes[13].ask proof \"At sunrise, we get up,\" said Dov. does not show what \"No matter what\" means; the meaning is not in the text. Either drop this idiom from a context-clue lesson or add a clue sentence (\"Even if it rains, we get up!\").",
+    "scenes[6].ask key \"a small lamp you carry\" - \"carry\" is not in the clue; \"a light you hold\" or keep, it is still the only fit.",
+    "Done say \"...find the clue and figure it out!\" -> \"figure it out\" is an idiom; \"You can find what a word means!\""
+   ],
+   "notes": [
+    "Fixed since rr-g23-fresh.json: title now \"What does the word mean?\", say \"Don't know a word? The words next to it can tell you. Read and find out.\"; \"flips\" gone: \"But tells you: the next part is the opposite.\" in Watch me, tip and hints",
+    "No choice question text changed, so no proof check change."
+   ]
+  },
+  "reading/t0003": {
+   "verdict": "Pass",
+   "files_at": "6939b5c38",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "mistakes": 4,
+    "check": 4,
+    "pictures": 4,
+    "words": 3,
+    "feel": 4
+   },
+   "wrong_answers": [],
+   "must": [],
+   "should": [
+    "scenes[6].ask key \"It runs again after a small help.\" -> not plain English; \"It starts again after a little push.\"",
+    "scenes[7].ask key \"They know. Zeidy inspected the clock and found it fine.\" -> \"inspected\" is hard; \"Zeidy looked at every gear and found nothing wrong.\"",
+    "scenes[12] (because) proof card \"And Shabbos was sunny. And Sunday. And today.\" is one day list; fine, but the q \"Why does the clock stop?\" answer \"The clock stops on sunny days\" is a pattern, not why; say \"When does the clock stop?\""
+   ],
+   "notes": [
+    "Fixed since rr-g23-fresh.json: scenes[10].ask distractor now \"The clock is too high for anyone to climb.\" (false: Reb Shloime climbs up; not Chaim's words) - one right answer; Try it q now \"What does Chaim know about when the kite got stuck?\" key \"It got stuck after this morning.\" (\"It is a red kite.\" no longer answers it; proof \"I walked past here this morning, and the tree was empty.\" shows it); Watch me now \"Dovid says: the clock has stopped.\" (matches the next page)",
+    "Proof check written for the changed questions."
+   ]
+  },
+  "reading/t0010": {
+   "verdict": "Pass",
+   "files_at": "c42c70f0d",
+   "scores": {
+    "skill": 5,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "mistakes": 4,
+    "check": 5,
+    "pictures": 4,
+    "words": 4,
+    "feel": 5
+   },
+   "wrong_answers": [],
+   "must": [],
+   "should": [
+    "scenes[12].ask.twin key \"Someone took his ride.\" -> \"ride\" is slang and \"someone took\" is a guess; \"His bike is gone.\"",
+    "scenes[16].text \"A little head came up. It looked like a wave.\" -> a figure of speech the lesson does not teach; \"A little head came up, as if to say goodbye.\"",
+    "scenes[3].demo[3] \"A broken kite is just a fact. The moral is a lesson for anyone.\" -> the first sentence confuses; drop it.",
+    "nextDay asks[1] key \"Help a friend in need, even when it costs you.\" -> \"costs you\" is a figure; \"even when you want it too\".",
+    "Done picture core-f-cast-k1 (a father giving challah in a bakery) is not this story; use the turtle cover."
+   ],
+   "notes": [
+    "Looked at as a boy (1366): Watch me prove it lights \"Out hopped a tiny brown bird!\"; story pages have warm drawn art that matches (Pickle at the back door pointing at the pond); the check story (peanuts, rainbow) has its own picture; Done shows every proved sentence with a star beside its page picture. Feels like a real book, not a tapping game.",
+    "Every key right: a little turtle, wants a pet but it belongs in the wild, they love having him, his pet is missing, the water he came from, let him go back, the moral; case: hide or tell / tell the truth even when nobody saw; check: wants all the treats for his class / share with someone lonely; nextDay right.",
+    "Unchanged since rr-g23-fresh.json; verdict and scores carried over. The player changes (headings, word spans) do not touch its answers: all taps and proofs re-checked with the new player code."
+   ]
+  },
+  "reading/t0017": {
+   "verdict": "Pass",
+   "files_at": "6939b5c38",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "mistakes": 4,
+    "check": 4,
+    "pictures": 4,
+    "words": 4,
+    "feel": 4
+   },
+   "wrong_answers": [],
+   "must": [],
+   "should": [
+    "Check scenes[22].asks[2]: \"“It looks crooked.”\" also proves Ari checks the work; add it to proof.",
+    "Watch me \"Trait, reason, what happens next.\" -> \"trait\" is not taught.",
+    "scenes[9].ask is a detail tap, not the character skill.",
+    "Done say is 19 words."
+   ],
+   "notes": [
+    "Fixed since rr-g23-fresh.json: scenes[14].ask distractor now \"He is too hungry to sleep.\" (false) - one right answer; scenes[5].ask.twin proof now also \"“I can’t see the Torah!” Eli said.\"; hook now \"Why does each boy do what he does?\" (no file); \"owns his mistake\" / \"owns up\" now \"He says he was wrong and lets the new boy play.\" / \"He says it is his fault and fixes it\" (proofs \"I was wrong\" + \"Come play with us\"; \"It’s my fault\" + \"He ran to boil water\")",
+    "Proof check re-confirmed (yes) for the four questions whose choices or proofs changed."
+   ]
+  },
+  "reading/t0024": {
+   "verdict": "Pass",
+   "files_at": "6939b5c38",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "mistakes": 4,
+    "check": 4,
+    "pictures": 3,
+    "words": 4,
+    "feel": 4
+   },
+   "wrong_answers": [],
+   "must": [],
+   "should": [
+    "Hook and Done use the same picture (core-f-cast-b23, the clubhouse); a picture of Chaim with the nest would fit the story.",
+    "scenes[7] (type \"guess\") is not shown by the player; drop it or make it a \"suspects\" scene if a guess screen is wanted.",
+    "nextDay asks[2] key \"A bird had made her home near the entrance.\" -> \"entrance\" is harder than the text's \"door\"; \"near the door\"."
+   ],
+   "notes": [
+    "Fixed since rr-g23-fresh.json: check q now \"Now YOU: was it the worst day ever for everyone? Use the clues.\" key \"No. Ari found a fun game.\" (proof \"He cheered for the fast one.\" / \"Ari had a new game.\"); other choices \"Yes. Nobody had any fun at all.\" and \"No. The rain stopped soon.\" are false by the text (rain fell all afternoon); Watch me now says \"The narrator is the one who tells the story.\"; \"kept him\" now \"made him late\" in scenes[9].ask and its twin",
+    "Proof check written for the changed questions."
+   ]
+  },
+  "reading/t0031": {
+   "verdict": "Pass",
+   "files_at": "6939b5c38",
+   "scores": {
+    "skill": 4,
+    "hook": 3,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "mistakes": 4,
+    "check": 4,
+    "pictures": 4,
+    "words": 4,
+    "feel": 4
+   },
+   "wrong_answers": [],
+   "must": [],
+   "should": [
+    "scenes[0].say \"This article answers in a chain of links. Find each link!\" -> a figure the boy has not been taught yet; \"This article tells why. Find how each part leads to the next.\"",
+    "\"compare\" as a noun (\"Find the compare\", \"Like is a compare word\") is a grown-up shortcut; \"Find the word like.\"",
+    "Check scenes[16].asks[1] key \"a kitchen shelf stocked with food\" -> \"stocked\" is hard; \"a shelf full of food\"."
+   ],
+   "notes": [
+    "Fixed since rr-g23-fresh.json: warm-up \"# What Turtles Eat\" / \"# Turtles in Winter\" now drawn as headings; check q now \"The author says the bear's fat is like what?\"; case q now \"What does each seed spin like?\" (proofs \"Its fat is like a pantry full of food.\" / \"Each seed spins like a tiny helicopter.\" show the keys)",
+    "Proof check written for the changed questions."
+   ]
+  },
+  "reading/t0038": {
+   "verdict": "Pass",
+   "files_at": "6939b5c38",
+   "scores": {
+    "skill": 5,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "mistakes": 4,
+    "check": 5,
+    "pictures": 4,
+    "words": 4,
+    "feel": 4
+   },
+   "wrong_answers": [],
+   "must": [],
+   "should": [
+    "scenes[4].text \"old barns, church towers and hollow trees\" -> for a frum school, \"old barns, towers and hollow trees\" says the same fact.",
+    "scenes[12].asks[2] (\"What do BOTH texts tell?\") proof is one string found in both texts, so one tap ends it; use proofAll with one sentence from each text, as in scenes[8].ask."
+   ],
+   "notes": [
+    "Fixed since rr-g23-fresh.json: Try it scenes[12].asks[1] proof now has both \"Sunlight bounces off it\" and \"As it goes around the earth, we see more or less of its sunny side.\" - either sentence is accepted",
+    "Proof check re-confirmed (yes) for the changed question."
+   ]
+  },
+  "reading/t0045": {
+   "verdict": "Pass",
+   "files_at": "f196d3b30",
+   "scores": {
+    "skill": 5,
+    "hook": 4,
+    "review": 4,
+    "teach": 5,
+    "together": 4,
+    "practice": 5,
+    "mistakes": 4,
+    "check": 5,
+    "pictures": 4,
+    "words": 4,
+    "feel": 4
+   },
+   "wrong_answers": [],
+   "must": [],
+   "should": [
+    "scenes[0].say \"Read The Missing Map and sort them out.\" -> \"sort them out\" is an idiom and there is no sorting; \"Read The Missing Map. Find which words mean just what they say.\"",
+    "scenes[15].ask key \"He felt a sudden thrill.\" -> \"thrill\" is hard; \"He felt very excited.\"",
+    "scenes[15].ask.twin: the split-off \"he called.\" counts as proof by itself; proof \"My new sefer is here!\" only.",
+    "scenes[13].ask.twin \"Yossi was dying to see the new puppy\" -> a death idiom for a 3rd grader; \"Yossi could not wait to see the new puppy\" is not an idiom, so pick another, e.g. \"Yossi had ants in his pants\"."
+   ],
+   "notes": [
+    "Every key right: the clocks ticked at once, only dust, the map really tore (literal), bookworm, mouth watering, heart jump, lost in thought; case under the weather / lend a hand; check in hot water, top shelf (literal), a breeze; nextDay all ears, over my head, told a story (literal).",
+    "The check mixes literal and nonliteral lines, so it really tests telling them apart; Watch me (a piece of cake) models the test \"does it fit word for word?\".",
+    "Unchanged since rr-g23-fresh.json; verdict and scores carried over; taps and proofs re-checked with the new player code."
+   ]
+  }
+ }
+}

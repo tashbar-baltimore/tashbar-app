@@ -1,6 +1,23 @@
 # Prompt for every builder working on 2.0 (paste it whole)
 
-- **THE ONE BOARD: `docs/v2-all/STATUS.md` on `claude/v2-all`.** Claim, check in and hand off there (its top block: the fields every line needs, the two-hour rule, the POOL in section P). `program/LANES.md` is history.
+**⚡ FAST START, every new builder (Meir 2026-12-22 08:48 ET; COORD measured 13:55 UTC)**
+1. **Read first, nothing else:**
+   - `docs/v2-all/WORKER-START.md` (one page);
+   - the top of `docs/v2-all/MONDAY.md` (MEIR'S DIRECTIVE);
+   - the LEDGER "MONDAY" row and the board row of the one job you claim.
+   - Not the full history, not old thread context, not the long prompts.
+2. **Copy:**
+   ```
+   curl -fsSL https://raw.githubusercontent.com/tashbar-baltimore/tashbar-app/claude/v2-all/docs/v2-all/program/lane-checkout.sh -o /tmp/lane.sh && bash /tmp/lane.sh ~/job
+   ```
+   - Measured: 11.5 s, a 225 MB download (about 490 MB on disk with the art), against 3.5 GB+ of history for a full copy.
+   - **Already have a copy? Reuse it** (the script will not overwrite it). Refresh it with `git fetch --depth 50 origin claude/v2-all && git rebase origin/claude/v2-all` (1.6 s).
+3. **Board work:** read with the GitHub API or line ranges (`gh api repos/tashbar-baltimore/tashbar-app/contents/<file>?ref=claude/v2-all`, `sed -n A,Bp`); push board edits as board-file-only commits.
+4. **Link only the rule and the owner handoff your job needs.** Every standard still applies (CLAUDE.md; WORKER-START section 3). Active claims and existing files stay as they are.
+5. **Make it visible:** write `lane copy at <base commit>` in your first seat-row update.
+
+- **FIRST (Meir, 2026-12-22): read the "⭐ START HERE: MEIR'S DIRECTIVE, DEC 28 CORE SPRINT" block at the top of `docs/v2-all/STATUS.md`.** Core by Monday Dec 28 is math, word study and spelling, grammar, reading and an app that is easy to use. Its open seats (CHIZUK, GFX-KIT, Z-READ, PAD-KEYS, NARRATION, the game upgrades) are the first jobs to claim. Keep building, and never clear unfinished work.
+- **THE ONE BOARD: `docs/v2-all/STATUS.md` on `claude/v2-all`.** Claim, check in and hand off there (its top block: the fields every line needs, the two-hour rule, the POOL in section P). Do not claim in `program/LANES.md`.
 
 - **Teach, practice, deepen (HoS 2026-12-20):** the lesson teaches and checks (the game opens only when he passes), the game practices and climbs, the skill comes back at 2 and 4 weeks; a short try of about 6 replaces the 18-question practice when a game level follows. Plan and fix list: `docs/TEACH-PRACTICE-DEEPEN.md`.
 - **Khan Academy level, meaningful, never boring. IRONCLAD (HoS 2026-12-20: "it's very plain, it's very boring ... a lot of words ... I'm positive this mistake is happening everywhere, and the Claude sessions are taking the easiest way each time, and they're letting the lessons pass with just a little picture here and a little nothing here, I need you to write this in as an ironclad rule" and "I'm not saying that every single lesson has to be like this, but it has to make sense ... in the lesson, but it has to be meaningful. It'll be Khan Academy level, at least. And the repetition, the boringness, but and also the lack of learning. It just becomes a tapping game. But yeah, use judgment.").** Binding on every lesson and game, every subject, every grade. The bar is ironclad; how a lesson meets it is judgment.

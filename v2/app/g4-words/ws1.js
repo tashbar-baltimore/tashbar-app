@@ -6,13 +6,13 @@
 WSU({
 id: 'g4-ws1', skill: 'I can spell short vowels, even tricky ones.', builds: 'Level 2 Units 1-2: short vowels', teams: 'ea|ui',
 groups: [
- { bin: 'short a, e', tap: 'short a or e', words: ['flat', 'cash', 'band', 'shelf', 'left', 'bell', 'wealth'] },
- { bin: 'short i', tap: 'short i', words: ['mill', 'hint', 'grim', 'gym', 'build'] },
- { bin: 'short o, u', tap: 'short o or u', words: ['blot', 'odd', 'dock', 'plot', 'bluff', 'crunch', 'plum', 'sum'] }
+ { blank: 'ea|[ae]', bin: 'short a, e', tap: 'short a or e', words: ['flat', 'cash', 'band', 'shelf', 'left', 'bell', 'wealth', 'bread'] },
+ { blank: 'ui|[iy]', bin: 'short i', tap: 'short i', words: ['mill', 'hint', 'grim', 'gym', 'build'] },
+ { blank: '[ou]', bin: 'short o, u', tap: 'short o or u', words: ['blot', 'odd', 'dock', 'plot', 'bluff', 'crunch', 'plum', 'sum'] }
 ],
 SENT: {
  flat: 'The tire is ___, so we need air.', cash: 'Abba paid in ___ at the store.', band: 'A rubber ___ holds the cards.', shelf: 'Put the sefer back on the ___.',
- left: 'Turn ___ at the shul.', bell: 'The ___ rang for recess.', wealth: 'Torah is worth more than all the ___ in the world.',
+ left: 'Turn ___ at the shul.', bell: 'The ___ rang for recess.', wealth: 'Torah is worth more than all the ___ in the world.', bread: 'Ima baked ___ for Shabbos.',
  mill: 'The old ___ ground the wheat into flour.', hint: 'Give me a ___, not the answer.', grim: 'Our team looked ___ after we lost.',
  gym: 'We play ball in the ___.', build: 'Let’s ___ a sukkah in the yard.',
  blot: 'Ink made a ___ on my page.', odd: 'Seven is an ___ number.', dock: 'The boat is tied to the ___.', plot: 'The ___ of the story was exciting.',
@@ -25,25 +25,24 @@ RHY: [ ['spell', ['bell', 'shell'], ['bill', 'band']], ['hand', ['band', 'sand']
 warm: [ ['spring', 'Flowers grow in the spring.'], ['catch', 'Catch the ball.'] ],
 review: [ ['black', 'The night was black.'], ['stuck', 'The door is stuck.'] ],
 heart: [ ['friend', 'Chaim is my friend.'], ['said', 'Rebbi said to sit.'], ['again', 'Read it again.'] ],
-/* THE SCENE (WS4, 2026-12-20): the shul library in Elul. He shelves each word on the shelf of its vowel sound, and writes each word
-   on the spine of the top book on the table. WAITING FOR ART: ws-bg-library stands in until ws4-sc-shul-library (order WS4-1 #1) arrives;
-   then only pic, alt, places and at change. What grows: the pictures of the words he spelled come into the room. */
-scene: { pic: '/pics/ws-bg-library.webp', alt: 'A quiet shul library: a tall bookcase, a table with a stack of seforim, a sunny window',
- places: [ { x: 17, y: 80, w: 31, h: 22 }, { x: 50, y: 80, w: 31, h: 22 }, { x: 83, y: 80, w: 31, h: 22 } ],
- at: { x: 32, y: 38, w: 58 },
- grows: { pieces: ['/pics/ws-w-shelf.webp', '/pics/ws-w-bell.webp', '/pics/ws-w-mill.webp', '/pics/ws-w-dock.webp', '/pics/ws-w-plum.webp'], size: 9, n: 12, path: [[6, 52], [40, 52], 0] } },
+/* THE SCENE (WS4, order WS4-1 #1, arrived 2026-12-21): the shul library in Elul. He puts each word on the shelf of its vowel sound and writes each word on the cabinet under the shelves. What grows: the pictures of the words come in. */
+scene: { pic: '/pics/ws4-sc-shul-library.webp', alt: 'A shul library: a boy on a step stool looks up at a tall bookcase with three empty shelves',
+ places: [ { x: 52, y: 17, w: 44, h: 15 }, { x: 52, y: 36, w: 44, h: 13 }, { x: 52, y: 55, w: 44, h: 13 } ],
+ at: { x: 52, y: 70, w: 34 },
+ grows: { pieces: ['/pics/ws-w-shelf.webp', '/pics/ws-w-bell.webp', '/pics/ws-w-mill.webp', '/pics/ws-w-dock.webp', '/pics/ws-w-plum.webp'], size: 7, n: 10, path: [[34, 95], [62, 95], 0] } },
+today: 'Hear the short vowel. Spell it.',
 guide: '/pics/core-c45-avrumi-guide.webp',
 sortSay: 'Put each word on its shelf.', sortHint: 'Say the word. Listen to the vowel sound.',
-hook: { label: 'The shul library', title: 'Short i, a new way.', pic: '/pics/ws-bg-library.webp', alt: 'A quiet shul library with a tall bookcase',
+hook: { label: 'The shul library', title: 'Short i, a new way.', pic: '/pics/ws4-sc-shul-library.webp', alt: 'A shul library with a tall bookcase and three empty shelves',
  pair: [ { text: 'We play ball in the <b>gym</b>.' },
          { text: 'Let’s <b>build</b> a sukkah.' } ],
  point: 'Gym and build both say short i, like pin. Short i can be spelled y or ui.' },
 hookb: { kind: 'pick', say: 'Which word has a short i sound?', show: '<p class="spsent">Listen for the i in <b>pin</b>.</p>', opts: ['gym', 'game'], right: 0, n: 'gym',
  why: '<b>Gym</b>: g · y · m. The y says short i, like pin.', pay: 'The letter y can say short i!' },
 teach: [
- { label: 'short a', title: 'Watch me spell <em>flat</em>.', parts: ['f', 'l', 'a', 't'], notes: ['/f/. Write <b>f</b>.', '/l/. Write <b>l</b>.', 'Short a, like apple. Write <b>a</b>.', '/t/. Write <b>t</b>.'], end: 'One vowel with a letter on each side is often short: flat.' },
- { label: 'y = short i', title: 'Now <em>gym</em>.', parts: ['g', 'y', 'm'], notes: ['/j/. Here g says /j/. Write <b>g</b>.', 'Short i. In this word it is spelled <b>y</b>.', '/m/. Write <b>m</b>.'], end: 'The letter y can say short i: gym.' },
- { label: 'ea = short e', title: 'Now <em>wealth</em>.', parts: ['w', 'ea', 'l', 'th'], notes: ['/w/. Write <b>w</b>.', 'Short e. In this word it is spelled <b>ea</b>.', '/l/. Write <b>l</b>.', '/th/. Two letters, one sound. Write <b>th</b>.'], end: 'The team ea can say short e: wealth, like head and bread.' }
+ { label: 'short a', we: { w: 'cash', hint: 'Short a, like flat.' }, title: 'Watch me spell <em>flat</em>.', parts: ['f', 'l', 'a', 't'], notes: ['/f/. Write <b>f</b>.', '/l/. Write <b>l</b>.', 'Short a, like apple. Write <b>a</b>.', '/t/. Write <b>t</b>.'], end: 'One vowel with a letter on each side is often short: flat.' },
+ { label: 'y = short i', we: { w: 'build', hint: 'Short i here is two letters: ui.' }, title: 'Now <em>gym</em>.', parts: ['g', 'y', 'm'], notes: ['/j/. Here g says /j/. Write <b>g</b>.', 'Short i. In this word it is spelled <b>y</b>.', '/m/. Write <b>m</b>.'], end: 'The letter y can say short i: gym.' },
+ { label: 'ea = short e', we: { w: 'bread', hint: 'Short e here is ea, like wealth.' }, title: 'Now <em>wealth</em>.', parts: ['w', 'ea', 'l', 'th'], notes: ['/w/. Write <b>w</b>.', 'Short e. In this word it is spelled <b>ea</b>.', '/l/. Write <b>l</b>.', '/th/. Two letters, one sound. Write <b>th</b>.'], end: 'The team ea can say short e: wealth, like head and bread.' }
 ],
 who: { kind: 'who', say: 'How do you spell "build"? Who’s right?', show: '<p class="spsent">Let’s ___ a sukkah in the yard.</p>',
  opts: [ { name: 'Yehuda', pic: '/pics/core-c45-cast-yehuda.webp', say: 'bild' }, { name: 'Avrumi', pic: '/pics/core-c45-cast-avrumi.webp', say: 'build' } ], right: 1, c: 'biuld',

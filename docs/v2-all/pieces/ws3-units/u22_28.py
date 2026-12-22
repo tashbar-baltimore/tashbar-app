@@ -11,11 +11,11 @@ U[22] = dict(
  scene=S(22, 'kitchen', ['ws-w-kettle', 'ws-w-pot', 'ws-w-tray', 'ws-w-saucer', 'ws-w-pitcher', 'ws-w-kettle', 'ws-w-pot', 'ws-w-tray']),
  act="He snaps the front part onto the word on the kitchen card, and the job on the counter changes (the box opens, the cup fills again); then he spells the new word.",
  groups=[
-  {'bin': 'un- (not)', 'tap': 'un', 'tapSay': 'Tap the words that start with un.', 'blank': '^un', 'words': ['undo', 'unpack', 'unsafe']},
+  {'bin': 'un- (the other way)', 'tap': 'un', 'tapSay': 'Tap the words that start with un.', 'blank': '^un', 'words': ['undo', 'unpack', 'unsafe']},
   {'bin': 're- (again)', 'tap': 're', 'tapSay': 'Tap the words that start with re.', 'blank': '^re', 'words': ['redo', 'reread', 'refill']},
   {'bin': 'pre- (before)', 'tap': 'pre', 'tapSay': 'Tap the words that start with pre.', 'blank': '^pre', 'words': ['preheat', 'pretest']},
   {'bin': 'dis- (not)', 'tap': 'dis', 'tapSay': 'Tap the words that start with dis.', 'blank': '^dis', 'words': ['dislike', 'disagree']}],
- SENT={'undo': '___ the knot.', 'unpack': '___ the bags.', 'unsafe': 'The ice is ___.', 'redo': 'I will ___ my page.',
+ SENT={'undo': 'This knot is tight. Please ___ it.', 'unpack': '___ the bags.', 'unsafe': 'The ice is ___.', 'redo': 'I will ___ my page.',
   'reread': 'Let us ___ the story.', 'refill': '___ my cup, please.', 'preheat': '___ the oven first.', 'pretest': 'We took a ___ first.',
   'dislike': 'I ___ cold soup.', 'disagree': 'We ___ on the game.'},
  CLUE={'unsafe': 'not safe', 'refill': 'fill again', 'preheat': 'heat before', 'disagree': 'not agree', 'reread': 'read again'},
@@ -29,8 +29,8 @@ U[22] = dict(
  hookb={'kind': 'pick', 'say': 'Fill it again. Which word?', 'show': '<p class="spsent">___ my cup, please.</p>', 'opts': ['unfill', 'refill'], 'right': 1, 'n': 'refill',
   'why': '<b>re</b> means again: refill = fill again.', 'pay': 'Re means again!'},
  teach=[
-  {'label': 'un', 'title': 'Watch me: <em>un</em> + pack.', 'parts': ['un', 'pack'], 'notes': ['un means not, or the other way.', 'pack.'], 'end': 'unpack: take things out.'},
-  {'label': 're', 'title': 'Now <em>re</em> + read.', 'parts': ['re', 'read'], 'notes': ['re means again.', 'read.'], 'end': 'reread: read again. Two e\'s meet: keep both.'},
+  {'label': 'un', 'title': '<em>un</em> + pack.', 'parts': ['un', 'pack'], 'notes': ['un means not, or the other way.', 'pack.'], 'end': 'unpack: take things out.'},
+  {'label': 're', 'title': 'Now <em>re</em> + read.', 'parts': ['re', 'read'], 'notes': ['re means again.', 'read.'], 'end': 'reread: read again. Keep every letter of read.'},
   {'label': 'pre', 'title': 'Now <em>pre</em> + heat.', 'parts': ['pre', 'heat'], 'notes': ['pre means before.', 'heat.'], 'end': 'preheat: heat before.'}],
  who={'kind': 'who', 'say': 'How do you spell "dislike"? Who\'s right?', 'show': '<p class="spsent">I ___ cold soup.</p>',
   'opts': [dict(pose('chaim', 'think'), say='dislike'), dict(pose('avi', 'think'), say='dislik')], 'c': 'dislicke', 'right': 0,
@@ -71,7 +71,7 @@ U[23] = dict(
  hookb={'kind': 'pick', 'say': 'Which one is spelled right?', 'show': '<p class="spsent">He is a ___ boy.</p>', 'opts': ['helpfull', 'helpful'], 'right': 1, 'n': 'helpful',
   'why': 'The end part <b>ful</b> has one l.', 'pay': 'Helpful has one l!'},
  teach=[
-  {'label': 'ful', 'title': 'Watch me: thank + <em>ful</em>.', 'parts': ['thank', 'ful'], 'notes': ['thank.', 'ful: one l.'], 'end': 'thankful: full of thanks.'},
+  {'label': 'ful', 'title': 'thank + <em>ful</em>.', 'parts': ['thank', 'ful'], 'notes': ['thank.', 'ful: one l.'], 'end': 'thankful: full of thanks.'},
   {'label': 'less', 'title': 'Now end + <em>less</em>.', 'parts': ['end', 'less'], 'notes': ['end.', 'less: two s\'s.'], 'end': 'endless: without an end.'},
   {'label': 'ly', 'title': 'Now quick + <em>ly</em>.', 'parts': ['quick', 'ly'], 'notes': ['quick.', 'ly.'], 'end': 'quickly: in a quick way.'}],
  who={'kind': 'who', 'say': 'How do you spell "spotless"? Who\'s right?', 'show': '<p class="spsent">The floor is ___.</p>',
@@ -93,18 +93,18 @@ U[23] = dict(
 # unit 24: see u24.py (rewritten 2026-12-20 so the sort is the real choice)
 
 U[25] = dict(
- skill="I can split a word between two consonants.",
+ skill="I can split a word between two consonants: rab · bit.",
  builds="Level 2, Unit 26: closed and open parts",
  scene=S(25, 'picnic', ['ws-w-basket', 'ws-w-napkin', 'ws-w-apple', 'ws-w-pickle', 'ws-w-blanket', 'ws-w-basket', 'ws-w-napkin', 'ws-w-apple']),
  act="He cuts each word between the two middle consonants (rab|bit), then spells each part; a picnic thing comes out of the basket.",
  groups=[
-  {'bin': 'two of the same', 'tap': 'bb', 'tapSay': 'Tap the words with two same letters.', 'blank': '(?<=[aeiou])([^aeiou])\\1', 'words': ['rabbit', 'tennis', 'muffin', 'kitten', 'sudden']},
-  {'bin': 'two different', 'tap': 'pk', 'tapSay': 'Tap the words with two different letters.', 'blank': '(?<=^[^aeiou]*[aeiou])[^aeiou]{2}', 'words': ['napkin', 'picnic', 'insect', 'basket', 'problem']}],
- SENT={'rabbit': 'The ___ hopped away.', 'napkin': 'Wipe your mouth with a ___.', 'picnic': 'We had a ___ in the park.', 'tennis': 'Abba plays ___.',
+  {'bin': 'two of the same', 'tap': 'same', 'tapSay': 'Tap the words with two same letters.', 'blank': '(?<=[aeiou])([^aeiou])\\1', 'words': ['rabbit', 'tennis', 'muffin', 'kitten', 'sudden']},
+  {'bin': 'two different', 'tap': 'different', 'tapSay': 'Tap the words with two different letters.', 'blank': '(?<=^[^aeiou]*[aeiou])[^aeiou]{2}', 'words': ['napkin', 'picnic', 'insect', 'basket', 'problem']}],
+ SENT={'rabbit': 'The ___ hopped away.', 'napkin': 'Wipe your mouth with a ___.', 'picnic': 'We had a ___ lunch in the park.', 'tennis': 'Abba plays ___.',
   'muffin': 'I ate a ___.', 'insect': 'An ___ has six legs.', 'kitten': 'The ___ will grow into a cat.', 'basket': 'Fill the ___.',
   'problem': 'I can solve the ___.', 'sudden': 'There was a ___ noise.'},
  CLUE={'insect': 'a bug with six legs', 'kitten': 'a baby cat', 'sudden': 'fast, with no warning', 'napkin': 'you wipe your mouth with it', 'problem': 'something to solve'},
- RHY=[['bitten', ['kitten', 'mitten'], ['basket', 'insect']], ['habit', ['rabbit'], ['picnic', 'sudden']], ['puffin', ['muffin'], ['napkin', 'tennis']]],
+ RHY=[['bitten', ['kitten', 'mitten'], ['basket', 'insect']], ['habit', ['rabbit'], ['picnic', 'sudden', 'basket']], ['puffin', ['muffin'], ['napkin', 'tennis', 'problem']]],
  warm=[['sale', 'It is on sale.'], ['rode', 'He rode fast.']],
  review=[['magnet', 'A magnet sticks.'], ['pencil', 'Use a pencil.']],
  heart=[['little', 'A little boy.'], ['begin', 'Let us begin.'], ['open', 'Open the door.']],
@@ -114,7 +114,7 @@ U[25] = dict(
  hookb={'kind': 'pick', 'say': 'Where do you cut it?', 'show': '<p class="spsent">basket</p>', 'opts': ['bas | ket', 'ba | sket'], 'right': 0, 'n': 'bas | ket',
   'why': 's and k in the middle: cut between them. bas | ket.', 'pay': 'bas | ket!'},
  teach=[
-  {'label': 'same', 'title': 'Watch me cut <em>kitten</em>.', 'parts': ['kit', 'ten'], 'notes': ['t, t in the middle. Cut between them. kit.', 'ten.'], 'end': 'Each part has a short vowel.'},
+  {'label': 'same', 'title': 'Cut <em>kitten</em>.', 'parts': ['kit', 'ten'], 'notes': ['t, t in the middle. Cut between them. kit.', 'ten.'], 'end': 'Each part has a short vowel.'},
   {'label': 'diff', 'title': 'Now <em>insect</em>.', 'parts': ['in', 'sect'], 'notes': ['n, s in the middle. Cut between. in.', 'sect.'], 'end': 'in | sect.'},
   {'label': 'spell', 'title': 'Now spell <em>muffin</em>.', 'parts': ['muf', 'fin'], 'notes': ['muf: short u, f.', 'fin.'], 'end': 'Spell each part. Two f\'s.'}],
  who={'kind': 'who', 'say': 'How do you spell "tennis"? Who\'s right?', 'show': '<p class="spsent">Abba plays ___.</p>',
@@ -144,7 +144,7 @@ U[26] = dict(
   'pilot': 'The ___ flies the plane.', 'even': '2, 4 and 6 are ___.', 'tulip': 'A red ___ grew.', 'bagel': 'Ima bought a ___.',
   'zebra': 'A ___ has black and white stripes.', 'hero': 'He saved the cat. He is a ___.'},
  CLUE={'pilot': 'the one who flies a plane', 'tulip': 'a flower with a cup shape', 'zebra': 'a striped animal like a horse', 'hero': 'someone brave who helps', 'even': '2, 4, 6, 8'},
- RHY=[['maybe', ['baby'], ['robot', 'tulip']], ['caper', ['paper', 'taper'], ['zebra', 'hero']]],
+ RHY=[['maybe', ['baby'], ['robot', 'tulip', 'pilot']], ['zero', ['hero'], ['tiger', 'paper', 'bagel']]],
  warm=[['rabbit', 'A rabbit hops.'], ['napkin', 'Take a napkin.']],
  review=[['kitten', 'The kitten naps.'], ['basket', 'Fill the basket.']],
  heart=[['animal', 'A zoo animal.'], ['over', 'Jump over it.'], ['music', 'I like music.']],
@@ -154,7 +154,7 @@ U[26] = dict(
  hookb={'kind': 'pick', 'say': 'Where do you cut it?', 'show': '<p class="spsent">robot</p>', 'opts': ['ro | bot', 'rob | ot'], 'right': 0, 'n': 'ro | bot',
   'why': 'ro | bot: the o is at the end of the part, so it says its name.', 'pay': 'ro | bot!'},
  teach=[
-  {'label': 'open', 'title': 'Watch me cut <em>tiger</em>.', 'parts': ['ti', 'ger'], 'notes': ['ti: the i is at the end. It says its name.', 'ger.'], 'end': 'One letter between: try long first.'},
+  {'label': 'open', 'title': 'Cut <em>tiger</em>.', 'parts': ['ti', 'ger'], 'notes': ['ti: the i is at the end. It says its name.', 'ger.'], 'end': 'One letter between: try long first.'},
   {'label': 'vs', 'title': '<em>tiger</em> or <em>kitten</em>?', 'parts': ['ti', 'ger', 'kit', 'ten'], 'notes': ['ti: the i is last. Long i.', 'ger.', 'kit: t closes it. Short i.', 'ten.'], 'end': 'One letter: long. Two letters: short.'},
   {'label': 'spell', 'title': 'Now spell <em>pilot</em>.', 'parts': ['pi', 'lot'], 'notes': ['pi: long i.', 'lot.'], 'end': 'pilot: one l.'}],
  who={'kind': 'who', 'say': 'How do you spell "paper"? Who\'s right?', 'show': '<p class="spsent">Write on the ___.</p>',
@@ -173,18 +173,18 @@ U[26] = dict(
   {'label': 'both2', 'title': 'Now <em>bagel</em>.', 'parts': ['bag', 'el', 'ba', 'gel'], 'notes': ['bag.', 'bag-el? No.', 'ba.', 'ba-gel? Yes.'], 'end': 'ba | gel: long a, one g.'}]})
 
 U[27] = dict(
- skill="I can keep a vowel team or an r team in one part.",
+ skill="I can split a word and keep the vowel team: pea · nut.",
  builds="Level 3, Unit 26: split after a long vowel",
  scene=S(27, 'seashore', ['ws-w-surf', 'ws-w-dock', 'ws-w-surf', 'ws-w-dock', 'ws-w-surf', 'ws-w-dock', 'ws-w-surf', 'ws-w-dock']),
  act="He cuts each word into its two parts on the sand, keeping the team together (pea|nut, cor|ner); a wave brings in a shell or a boat with each right word.",
  groups=[
-  {'bin': 'two vowels together', 'tap': 'ea oa', 'tapSay': 'Tap the words with two vowels together.', 'blank': 'ea|ee|ai|oa|oo', 'words': ['peanut', 'seaweed', 'sailboat', 'raincoat', 'mushroom', 'teapot']},
-  {'bin': 'a vowel and r', 'tap': 'or er', 'tapSay': 'Tap the words with ar, or, er.', 'blank': '[aeiou]r', 'words': ['corner', 'perfect', 'farmer', 'harbor']}],
+  {'bin': 'two vowels together', 'tap': 'ea, ai, oa, oo', 'tapSay': 'Tap the words with two vowels together.', 'blank': '(?<k>ea|ee|ai|oa|oo)', 'words': ['peanut', 'seaweed', 'sailboat', 'raincoat', 'mushroom', 'teapot']},
+  {'bin': 'a vowel and r', 'tap': 'ar, or, er', 'tapSay': 'Tap the words with ar, or, er.', 'blank': '[aeiou]r', 'words': ['corner', 'perfect', 'farmer', 'harbor']}],
  SENT={'peanut': 'He cracked the shell of a ___.', 'seaweed': 'The ___ is green.', 'sailboat': 'The ___ is fast.', 'raincoat': 'Wear a ___ in the rain.',
   'mushroom': 'A ___ grew under the tree.', 'corner': 'Wait at the ___ of the street.', 'perfect': 'Your page is ___.', 'teapot': 'Pour from the ___.',
   'farmer': 'The ___ grows corn.', 'harbor': 'Boats rest in the ___.'},
  CLUE={'seaweed': 'a green plant in the sea', 'harbor': 'safe water where boats stay', 'perfect': 'with no mistakes', 'teapot': 'a pot for hot tea', 'corner': 'where two walls meet'},
- RHY=[['charmer', ['farmer', 'armor'], ['harbor', 'sailboat']], ['arbor', ['harbor', 'barber'], ['peanut', 'teapot']]],
+ RHY=[['coat', ['raincoat', 'sailboat'], ['corner', 'farmer']], ['room', ['mushroom', 'bedroom'], ['peanut', 'teapot']]],
  warm=[['tiger', 'A tiger runs.'], ['paper', 'Get paper.']],
  review=[['rowboat', 'Row the rowboat.'], ['teacher', 'The teacher reads.']],
  heart=[['ocean', 'The ocean is big.'], ['island', 'An island in the sea.'], ['sure', 'I am sure.']],
@@ -194,7 +194,7 @@ U[27] = dict(
  hookb={'kind': 'pick', 'say': 'Where do you cut it?', 'show': '<p class="spsent">seaweed</p>', 'opts': ['sea | weed', 'se | aweed'], 'right': 0, 'n': 'sea | weed',
   'why': 'ea is a team: keep it together. sea | weed.', 'pay': 'sea | weed!'},
  teach=[
-  {'label': 'team', 'title': 'Watch me cut <em>raincoat</em>.', 'parts': ['rain', 'coat'], 'notes': ['rain: ai stays together.', 'coat: oa stays together.'], 'end': 'Both teams stay whole.'},
+  {'label': 'team', 'title': 'Cut <em>raincoat</em>.', 'parts': ['rain', 'coat'], 'notes': ['rain: ai stays together.', 'coat: oa stays together.'], 'end': 'Both teams stay whole.'},
   {'label': 'r', 'title': 'Now <em>harbor</em>.', 'parts': ['har', 'bor'], 'notes': ['har: ar stays together.', 'bor: or stays together.'], 'end': 'har | bor.'},
   {'label': 'spell', 'title': 'Now spell <em>teapot</em>.', 'parts': ['tea', 'pot'], 'notes': ['tea: ea.', 'pot.'], 'end': 'teapot.'}],
  who={'kind': 'who', 'say': 'How do you spell "farmer"? Who\'s right?', 'show': '<p class="spsent">The ___ grows corn.</p>',
@@ -213,7 +213,7 @@ U[27] = dict(
   {'label': 'circle2', 'title': 'Circle the team in <em>corner</em>.', 'parts': ['c', 'or', 'ner'], 'notes': ['c.', 'or: circle it.', 'ner.'], 'end': 'cor | ner.'}]})
 
 U[28] = dict(
- skill="I can split a word before the last consonant and le.",
+ skill="I can split a word that ends in le: can · dle.",
  builds="Level 3, Units 25-26: cutting words into parts",
  scene=S(28, 'candleshop', ['ws-w-candle', 'ws-w-marble', 'ws-w-candle', 'ws-w-bubble', 'ws-w-candle', 'ws-w-marble', 'ws-w-candle', 'ws-w-table']),
  act="He cuts each word before the consonant + le (can|dle, ta|ble) and spells both parts; a candle or toy goes onto the shelf.",
@@ -234,7 +234,7 @@ U[28] = dict(
  hookb={'kind': 'pick', 'say': 'Where do you cut it?', 'show': '<p class="spsent">candle</p>', 'opts': ['can | dle', 'cand | le'], 'right': 0, 'n': 'can | dle',
   'why': 'le takes the letter before it: dle. can | dle.', 'pay': 'can | dle!'},
  teach=[
-  {'label': 'closed', 'title': 'Watch me cut <em>puzzle</em>.', 'parts': ['puz', 'zle'], 'notes': ['zle: le takes the z.', 'puz: short u.'], 'end': 'puz | zle: two z\'s.'},
+  {'label': 'closed', 'title': 'Cut <em>puzzle</em>.', 'parts': ['puz', 'zle'], 'notes': ['zle: le takes the z.', 'puz: short u.'], 'end': 'puz | zle: two z\'s.'},
   {'label': 'open', 'title': 'Now <em>maple</em>.', 'parts': ['ma', 'ple'], 'notes': ['ple: le takes the p.', 'ma: the a says its name.'], 'end': 'ma | ple: one p.'},
   {'label': 'team', 'title': 'Now <em>needle</em>.', 'parts': ['nee', 'dle'], 'notes': ['dle.', 'nee: ee is a team, long e.'], 'end': 'nee | dle.'}],
  who={'kind': 'who', 'say': 'How do you spell "giggle"? Who\'s right?', 'show': '<p class="spsent">The baby will ___.</p>',

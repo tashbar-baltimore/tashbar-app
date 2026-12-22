@@ -32,3 +32,13 @@ Cut-outs: transparent background, the whole figure, nothing cropped.
 
 When the kit arrives: catalog rows (`node tools/art-catalog.js`), then `COACH`, `SKIER`, `CUP` in `game.js` and the `pics` passed to
 `createWorld` (back, left, right, air, sled: `ski-rival-back`, guide: `ski-coach`) take the new files; remove the red tint (`.cp-rival`, `sledTint`).
+
+## SKI1-2 (2026-12-22, seat G-SKI, session_011zsETJhg7b3MzrikJCvpFY) · status: QUEUED for Dot (not sent)
+SKI1 arrived and is placed (catalog rows in; used in `game.js` and `world.js`). One more cut-out for the humor pass (Meir's "the hat blows off" example).
+The racer wears a helmet, so the hat is **Coach Shimon's grey knit hat** (cast line above). Same look and rules as the kit.
+
+| # | File | Size | Used as | Prompt (after the line above) |
+|---|---|---|---|---|
+| 15 | `ski-coach-hat` | 400x400 cut-out, WebP, transparent, at most 60 KB | a gust lifts Coach Shimon's hat at the side of the course; it tumbles down the slope beside the racer for a stretch and lands on a gate pole (between gates only, never while he picks; Calm: no hat) | Coach Shimon's grey knit hat alone, flying and tumbling in the air, seen a little from below, a few flakes of snow around it, no person, no face |
+
+Blocker: the hat gag waits on this file only. Reference: `art/pics/ski-coach.webp`. Owner who places it: seat G-SKI (`v2/app/games/cedar-peak/game.js` FUN block; `world.js` a sprite like `opt.goal`).

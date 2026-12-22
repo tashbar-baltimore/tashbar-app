@@ -21,7 +21,7 @@ GRU({
   photos: [['/pics/g1-hop-p1.webp', 'Shmuli hugs Hop in the bakery'], ['/pics/g1-hop-p4.webp', 'Abba looks in his coat pocket'], ['/pics/g1-hop-p8.webp', 'Abba holds his hat with Hop inside while the boys laugh']],
   hook: { label: 'In the bakery', title: 'I am, or I\'m?',
     pic: '/pics/g1-hop-p1.webp', alt: 'Shmuli sits on a flour sack in the bakery, hugging Hop the bunny and smiling',
-    pair: [{ text: '<b>I am</b> in the bakery.' }, { text: '<b>I\'m</b> in the bakery.' }], point: 'I\'m means I am. The mark takes the place of the a.',
+    pair: [{ text: '<b>I am</b> in the bakery.' }, { text: '<b>I\'m</b> in the bakery.' }], point: 'I\'m means I am. The apostrophe takes the place of the a.',
     lines: ['<b>I am in the bakery.</b>', '<b>I\'m in the bakery.</b>', 'Today: I\'m, he\'s, we\'re.'] },
   hookb: P('Which short word means the same?', S('I am in the bakery.'), ['he\'s', 'I\'m', 'we\'re'], 1, '<b>I\'m</b> is I + am.', { pay: 'I\'m is I am!' }),
   warm: [
@@ -30,27 +30,27 @@ GRU({
   ],
   teach: [
     { label: 'I\'m', title: 'I am: <em>I\'m</em>.', text: 'I\'m in the bakery.',
-      steps: [['Two words, <b>I</b> and <b>am</b>, join into one.', [0], 'hA'], ['The <b>a</b> goes out. The mark goes in: <b>I\'m</b>.', [0], 'hD']],
+      steps: [['Two words, <b>I</b> and <b>am</b>, join into one.', [0], 'hA'], ['The <b>a</b> goes out. The apostrophe goes in: <b>I\'m</b>.', [0], 'hD']],
       end: 'I\'m means I am.' },
     { label: 'he\'s', title: 'He is: <em>he\'s</em>.', text: 'Abba is sad. He\'s looking for his hat.',
-      steps: [['He is: <b>he\'s</b>.', [4], 'hA'], ['The <b>i</b> goes out. The mark goes in.', [4], 'hD']],
+      steps: [['He is: <b>he\'s</b>.', [4], 'hA'], ['The <b>i</b> goes out. The apostrophe goes in.', [4], 'hD']],
       end: 'He\'s means he is.' },
     { label: 'we\'re', title: 'We are: <em>we\'re</em>.', text: 'We\'re in the bakery.',
-      steps: [['We are: <b>we\'re</b>.', [0], 'hA'], ['The <b>a</b> goes out. The mark goes in.', [0], 'hD']],
+      steps: [['We are: <b>we\'re</b>.', [0], 'hA'], ['The <b>a</b> goes out. The apostrophe goes in.', [0], 'hD']],
       end: 'We\'re means we are.' },
     { label: 'we\'re or were', title: '<em>We\'re</em> is not were.', text: 'We\'re happy now. Last night we were sad.',
-      steps: [['<b>We\'re</b> means we are.', [0], 'hA'], ['<b>Were</b> has no mark. It is a word for before.', [7], 'hB']],
-      end: 'No mark? Then it is were, not we\'re.' }
+      steps: [['<b>We\'re</b> means we are.', [0], 'hA'], ['<b>Were</b> has no apostrophe. It is a word for before.', [7], 'hB']],
+      end: 'No apostrophe? Then it is were, not we\'re.' }
   ],
   we: [
-    F('Tap every word that is spelled right.', ['I\'m', 'Im', 'he\'s', 'hes', 'we\'re', 'wer\'e'], ['I\'m', 'he\'s', 'we\'re'], 'The mark goes where the letter went out: <b>I\'m, he\'s, we\'re</b>.', { hint: 'Which letter went out?' }),
+    F('Tap every word that is spelled right.', ['I\'m', 'Im', 'he\'s', 'hes', 'we\'re', 'wer\'e'], ['I\'m', 'he\'s', 'we\'re'], 'The apostrophe goes where the letter went out: <b>I\'m, he\'s, we\'re</b>.', { hint: 'Which letter went out?' }),
     P('Which short word means the same?', S('He is in the bakery.'), ['I\'m', 'he\'s', 'we\'re'], 1, 'He is: <b>he\'s</b>.', { hint: 'Find he in the word.' }),
-    B('We\'re in the bakery.', SHORT, 'We are: <b>we\'re</b>.', ['were'], { show: S('We are in the bakery.'), hint: 'Which one has the mark?' }),
-    W('Who\'s right?', 'Say it short: I am sad.', ['Chaim', 'Im sad.'], ['Avi', 'I\'m sad.'], 1, 'I am: <b>I\'m</b>, with the mark.', { c: ['Dovid', 'I\'am sad.'], hint: 'Which letter goes out?', pay: 'Avi got it!' })
+    B('We\'re in the bakery.', SHORT, 'We are: <b>we\'re</b>.', ['were'], { show: S('We are in the bakery.'), hint: 'Which one has the apostrophe?' }),
+    W('Who\'s right?', 'Say it short: I am sad.', ['Chaim', 'Im sad.'], ['Avi', 'I\'m sad.'], 1, 'I am: <b>I\'m</b>, with the apostrophe.', { c: ['Dovid', 'I\'am sad.'], hint: 'Which letter goes out?', pay: 'Avi got it!' })
   ],
   levels: ['Level 1: which words?', 'Level 2: pick the right one', 'Level 3: build and spell it'],
   L1: [
-    P('Which short word means the same?', S('We are in the bakery.'), ['were', 'we\'re', 'he\'s'], 1, 'We are: <b>we\'re</b>. Were has no mark: it is for before.'),
+    P('Which short word means the same?', S('We are in the bakery.'), ['were', 'we\'re', 'he\'s'], 1, 'We are: <b>we\'re</b>. Were has no apostrophe: it is for before.'),
     F('Tap every word that is spelled right.', ['he\'s', 'he\'is', 'I\'m', 'I\'am', 'we\'re', 'w\'ere'], ['he\'s', 'I\'m', 'we\'re'], 'One letter goes out: <b>he\'s, I\'m, we\'re</b>.'),
     P('Which short word means the same?', S('I am looking for the hat.'), ['he\'s', 'we\'re', 'I\'m'], 2, 'I am: <b>I\'m</b>.'),
     So('We\'re or were? Sort.', WW, [['___ in the bakery now.', 0], ['Yesterday we ___ sad.', 1], ['Now ___ happy!', 0], ['Last night the rolls ___ hot.', 1]], 'Now, we are: <b>we\'re</b>. Before: <b>were</b>.'),
@@ -76,21 +76,21 @@ GRU({
   big: { label: 'Fix Shmuli\'s bakery note', pic: '/pics/g1-hop-p7.webp', alt: 'Shmuli sits sadly on a stool with his chin in his hands while Abba sits beside him and looks up at his hat floating in the air',
     lines: ['<b>Shmuli\'s bakery note:</b>', 'Im Shmuli. Were in the bakery. Abba is sad. Hes looking for his hat. I\'am sad too.'],
     steps: [
-      T('Im Shmuli. Were in the bakery. Abba is sad. Hes looking for his hat. I\'am sad too.', ['Im', 'Were', 'Hes', 'I\'am'], 'Four words are wrong. Tap them.', 'Fix: <b>I\'m, We\'re, He\'s, I\'m</b>. The mark goes where one letter went out.', { pay: 'You found all four!' }),
+      T('Im Shmuli. Were in the bakery. Abba is sad. Hes looking for his hat. I\'am sad too.', ['Im', 'Were', 'Hes', 'I\'am'], 'Four words are wrong. Tap them.', 'Fix: <b>I\'m, We\'re, He\'s, I\'m</b>. The apostrophe goes where one letter went out.', { pay: 'You found all four!' }),
       B('I\'m Shmuli.', 'Fix it. Build it right.', 'I am: <b>I\'m</b>.', ['Im'], { from: 'Im Shmuli.', to: 'I\'m Shmuli.', low: false }),
       B('We\'re in the bakery.', 'Fix it. Build it right.', 'We are: <b>We\'re</b>.', ['were'], { from: 'Were in the bakery.', to: 'We\'re in the bakery.' }),
       B('He\'s looking for his hat.', 'Fix it. Build it right.', 'He is: <b>He\'s</b>.', ['hes'], { from: 'Hes looking for his hat.', to: 'He\'s looking for his hat.' }),
       B('I\'m sad too.', 'Fix it. Build it right.', 'I am: <b>I\'m</b>.', ['I\'am'], { from: 'I\'am sad too.', to: 'I\'m sad too.', low: false })
     ] },
   oops: { who: 'Naftali', say: 'Naftali wrote this. What went wrong?', wrote: 'Naftali wrote: <b>Were in the bakery.</b> (He means we are.)',
-    opts: ['Nothing is wrong.', 'We are needs the mark: we\'re.', 'It needs I am: Im in the bakery.'], right: 1,
+    opts: ['Nothing is wrong.', 'We are needs the apostrophe: we\'re.', 'It needs I am: Im in the bakery.'], right: 1,
     why: 'Were is another word. We are is <b>we\'re</b>.', pay: 'We\'re, right!',
     fix: B('We\'re in the bakery.', 'Fix it. Build it right.', 'We are: <b>We\'re</b>.', ['were']) },
   mixed: [
     P('Which word fits?', S('Abba looks for ___ hat. (It belongs to Abba.)'), ['their', 'his', 'my'], 1, 'One man owns it: <b>his</b>.'),
     P(RIGHT, '', ['Dov and me laugh.', 'Me and Dov laugh.', 'Dov and I laugh.'], 2, 'Take away Dov: <b>I</b> laugh.'),
     P('Which short word means the same?', S('We are happy.'), ['we\'re', 'were', 'I\'m'], 0, 'We are: <b>we\'re</b>.'),
-    F('Tap every word that is spelled right.', ['isn\'t', 'is\'nt', 'can\'t', 'ca\'nt', 'don\'t', 'do\'nt'], ['isn\'t', 'can\'t', 'don\'t'], 'The mark goes where the letters went out.')
+    F('Tap every word that is spelled right.', ['isn\'t', 'is\'nt', 'can\'t', 'ca\'nt', 'don\'t', 'do\'nt'], ['isn\'t', 'can\'t', 'don\'t'], 'The apostrophe goes where the letters went out.')
   ],
   check: [
     P('Which short word means the same?', S('I am in the bakery.'), ['we\'re', 'I\'m', 'he\'s'], 1, 'I am: <b>I\'m</b>.'),

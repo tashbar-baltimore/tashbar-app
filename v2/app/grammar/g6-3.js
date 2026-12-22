@@ -1,4 +1,6 @@
 /* v2/app/grammar/g6-3.js: Grammar Level 6, Lesson 3: Compound subjects, predicates and sentences (GRAM.L06.03). Seat 3L4.
+   GR6-FIX (2026-12-22, S1): 'What does it have?' rows are sorts (three lines into the three kinds); 'Which one is right?' comma rows are
+   builds with a spare comma tile (he decides if it needs one).
    SOURCE: skill and order from her Grade 6 grammar book (Glencoe order). Our own sentences (her rule). Story: The Winter Newsletter
    (the Chanukah concert).
    The rules taught, each checked against words that could break it:
@@ -14,7 +16,8 @@
    sentence, so 'What does it have?' has one answer; every 'Which one is right?' has one comma placement that is right;
    every join build that can be built the other way round has that order in alt (MISTAKES 65).
    Builds on: Level 6, Lesson 2 (fixing run-ons with a comma and and, but, so). Engine: gr-unit.js (C.per 5). */
-var T = GR.tap, B = GR.build, P = GR.pick, W = GR.who, F = GR.find;
+var T = GR.tap, B = GR.build, P = GR.pick, W = GR.who, F = GR.find, So = GR.sort;
+var SORTC = 'Sort each one: what does it have?', CB = ['Compound subject', 'Compound predicate', 'Compound sentence'];
 var HAS = 'What does it have?';
 var C3 = ['a compound subject', 'a compound predicate', 'a compound sentence'];
 var RIGHT = 'Which one is right?';
@@ -40,7 +43,7 @@ GRU({
     'Ezra and Akiva sang the solo.': ['Akiva and Ezra sang the solo.'],
     'The fathers clapped and smiled.': ['The fathers smiled and clapped.'],
     'The lights dimmed, and the menorah glowed.': ['The menorah glowed, and the lights dimmed.'],
-    'The boys bowed, and the fathers cheered.': ['The boys bowed, and the fathers clapped.', 'The fathers cheered, and the boys bowed.', 'The fathers clapped, and the boys bowed.', 'The fathers bowed, and the boys cheered.', 'The fathers bowed, and the boys clapped.', 'The boys cheered, and the fathers bowed.', 'The boys clapped, and the fathers bowed.'],   /* his own line: every compound sentence the tiles can make */
+    'The boys bowed, and the fathers cheered.': ['The boys bowed, and the fathers clapped.', 'The fathers cheered, and the boys bowed.', 'The fathers clapped, and the boys bowed.', 'The fathers bowed, and the boys cheered.', 'The fathers bowed, and the boys clapped.', 'The boys cheered, and the fathers bowed.', 'The boys clapped, and the fathers bowed.', 'The boys cheered, and the fathers clapped.', 'The boys clapped, and the fathers cheered.', 'The fathers cheered, and the boys clapped.', 'The fathers clapped, and the boys cheered.'],   /* his own line: every compound sentence the tiles can make */
     'The boys sang and clapped.': ['The boys clapped and sang.'],
     'Ezra and Menachem folded the programs.': ['Menachem and Ezra folded the programs.'],
     'The menorah glowed, but the hall was dark.': ['The hall was dark, but the menorah glowed.'],
@@ -78,22 +81,21 @@ GRU({
   ],
   levels: ['Level 1: which compound?', 'Level 2: comma or no comma', 'Level 3: join them'],
   L1: [
+    So(SORTC, CB, [['Ezra and Yisroel sang in the choir.', 0], ['The fathers clapped and smiled.', 1], ['The choir sang, and the fathers clapped.', 2]], 'Two subjects: a compound subject. Two predicates: a compound predicate. Two sentences joined: a compound sentence.'),
+    So(SORTC, CB, [['The boys or their fathers will carry the chairs.', 0], ['Yisroel took notes and drew the stage.', 1], ['The song ended, but nobody moved.', 2]], 'Two subjects joined by <b>or</b>. One subject, two predicates. Two sentences joined by a comma and <b>but</b>.'),
+    So(SORTC, CB, [['Akiva and Ezra lit the candles.', 0], ['The fathers stood and sang.', 1], ['The lights went out, so the boys waited.', 2]], 'Two subjects share <b>lit</b>. One subject, two verbs. Two sentences joined by a comma and <b>so</b>.'),
     P(HAS, '<b>Ezra and Yisroel sang in the choir.</b>', C3, 0, 'Two subjects, one predicate: a <b>compound subject</b>.'),
-    P(HAS, '<b>The fathers clapped and smiled.</b>', C3, 1, 'One subject, two predicates: a <b>compound predicate</b>.'),
-    P(HAS, '<b>The choir sang, and the fathers clapped.</b>', C3, 2, 'Two sentences joined: a <b>compound sentence</b>.'),
-    P(HAS, '<b>Yisroel took notes and drew the stage.</b>', C3, 1, 'One subject, two predicates: a <b>compound predicate</b>.'),
-    P(HAS, '<b>The boys or their fathers will carry the chairs.</b>', C3, 0, 'Two subjects joined by <b>or</b>: a <b>compound subject</b>.'),
     P(HAS, '<b>The song ended, but nobody moved.</b>', C3, 2, 'Two sentences joined by a comma and <b>but</b>: a <b>compound sentence</b>.'),
     T('Ezra and Yisroel sang in the front row.', ['Ezra', 'Yisroel'], 'Tap the 2 simple subjects.', 'Who sang? <b>Ezra</b> and <b>Yisroel</b>.')
   ],
   L2: [
-    P(RIGHT, '', ['The boys sang, and swayed.', 'The boys sang and swayed.', 'The boys, sang and swayed.'], 1, 'One subject, two predicates: <b>no comma</b>.'),
+    B('The boys sang and swayed.', 'Build it. Use a comma only if it needs one.', 'One subject, two predicates: <b>no comma</b>.', [','], { show: S('The boys sang. The boys swayed.'), alt: ['The boys swayed and sang.'] }),
     P(RIGHT, '', ['The choir bowed, and the fathers cheered.', 'The choir bowed and, the fathers cheered.', 'The choir, bowed and the fathers cheered.'], 0, 'Two sentences: the comma comes before <b>and</b>.'),
     T('The boys sang and swayed.', ['sang', 'swayed'], V2, 'One subject, two verbs: <b>sang</b> and <b>swayed</b>.'),
     F('Tap every line that needs a comma.', ['The boys sang and the fathers clapped.', 'The boys sang and clapped.', 'It was late but nobody left.', 'Ezra and Akiva sang.'], ['The boys sang and the fathers clapped.', 'It was late but nobody left.'], 'Two sentences need a comma before the joining word. The other two are not two sentences, so they need no comma.'),
     P(HAS, '<b>Akiva set up chairs and handed out programs.</b>', C3, 1, 'One subject, two predicates: a <b>compound predicate</b>.'),
     P(HAS, '<b>The menorah glowed, and the boys sang.</b>', C3, 2, 'Two sentences joined: a <b>compound sentence</b>.'),
-    P(RIGHT, '', ['Ezra, and Akiva sang.', 'Ezra and Akiva sang.', 'Ezra and, Akiva sang.'], 1, 'Two subjects joined by <b>and</b>: no comma.')
+    B('Ezra and Akiva sang.', 'Build it. Use a comma only if it needs one.', 'Two subjects joined by <b>and</b>: no comma.', [','], { show: S('Ezra sang. Akiva sang.'), alt: ['Akiva and Ezra sang.'] })
   ],
   L3: [
     B('Ezra and Akiva set up the chairs.', JS, 'Two subjects share one predicate.', [','], { show: S('Ezra set up the chairs. Akiva set up the chairs.') }),
@@ -123,12 +125,12 @@ GRU({
   ],
   check: [
     P(HAS, '<b>Donuts and latkes sat on the table.</b>', C3, 0, 'Two subjects, one predicate: a <b>compound subject</b>.'),
-    P(HAS, '<b>Rabbi Rosen lit the menorah and smiled.</b>', C3, 1, 'One subject, two predicates: a <b>compound predicate</b>.'),
+    So(SORTC, CB, [['Rabbi Rosen lit the menorah and smiled.', 1], ['Donuts and latkes sat on the table.', 0], ['The lights dimmed, and the boys walked on stage.', 2]], 'One subject, two predicates. Two subjects share one predicate. Two sentences joined by a comma and <b>and</b>.'),
     P(HAS, '<b>The lights dimmed, and the boys walked on stage.</b>', C3, 2, 'Two sentences joined: a <b>compound sentence</b>.'),
     P(HAS, '<b>Ezra or Akiva will hand out the songs.</b>', C3, 0, 'Two subjects joined by <b>or</b>: a <b>compound subject</b>.'),
     T('Yisroel listened and wrote.', ['listened', 'wrote'], V2, 'One subject, two verbs: <b>listened</b> and <b>wrote</b>.'),
     P(RIGHT, '', ['The boys sang, and the fathers clapped.', 'The boys sang and, the fathers clapped.', 'The boys, sang and the fathers clapped.'], 0, 'Two sentences: the comma comes before <b>and</b>.'),
-    P(RIGHT, '', ['The fathers stood, and clapped.', 'The fathers, stood and clapped.', 'The fathers stood and clapped.'], 2, 'One subject, two predicates: <b>no comma</b>.'),
+    B('The fathers smiled and clapped.', 'Build it. Use a comma only if it needs one.', 'One subject, two predicates: <b>no comma</b>.', [','], { show: S('The fathers smiled. The fathers clapped.'), alt: ['The fathers clapped and smiled.'] }),
     B('Ezra and Menachem folded the programs.', JS, 'Two subjects share one predicate.', [','], { show: S('Ezra folded the programs. Menachem folded the programs.') }),
     B('The menorah glowed, but the hall was dark.', JB, 'Two sentences: a comma and <b>but</b>.', [], { show: S('The menorah glowed. The hall was dark.') }),
     W('Who is right?', '<b>Ezra and Akiva sang.</b> What does it have?', ['Avrumi', 'A compound predicate. It has and in it.'], ['Yehuda', 'A compound sentence. Two names are joined.'], 2, 'Two subjects share one verb: a <b>compound subject</b>. One verb, so no compound predicate. No second sentence, so no compound sentence.', { c: ['Binyamin', 'A compound subject. Two boys share sang.'] }),

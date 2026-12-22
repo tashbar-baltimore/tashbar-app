@@ -3,12 +3,17 @@
    Changes from the book: boys' names, Ima and Abba; "pew" is replaced by "mew" (no church words). Builds on: Unit 7: long u with a silent e. Engine: ws-unit.js. Code: WS.G2.U15. */
 WSU({
 "id": "g2-ws15",
-"skill": "I can spell long u with u_e, u, ew and ue.",
+"skill": "I can spell long u with u + silent e, u, ew and ue.",
 "builds": "Unit 7: long u with a silent e (mule)",
+"scene": {"pic": "/pics/ws-u15-canteen.webp", "alt": "Naftali points at a picture menu at the school canteen counter", "places": [{"x": 17, "y": 85, "w": 29, "h": 20}, {"x": 50, "y": 85, "w": 29, "h": 20}, {"x": 83, "y": 85, "w": 29, "h": 20}], "at": {"x": 68, "y": 84, "w": 36}, "grows": {"pieces": ["/pics/ws2-g-juice.webp"], "size": 5, "n": 8, "at": [[48, 60, 0], [55, 60, 0], [62, 60, 0], [69, 60, 0], [76, 60, 0], [83, 60, 0], [90, 60, 0], [97, 60, 0]]}},
+"today": "Long u: cute, music, few, blue.",
+"reteach": {"way": "where the sound is", "teach": [{"label": "cute", "title": "Say <em>cute</em>.", "parts": ["c", "u", "t", "e"], "notes": ["c.", "u says its name.", "t.", "e at the end."], "end": "<b>cute</b>."}, {"label": "few", "title": "Say <em>few</em>. Long u at the end.", "parts": ["f", "ew"], "notes": ["f.", "ew: long u at the end."], "end": "<b>few</b>."}]},
+"tryActs": ["fix:0", "sort", "hear", "sent", "clue", "sortBig"],
 "groups": [
 {
-"bin": "u_e (as in fuse)",
-"tap": "u_e",
+"blank": "u(?<k>[^aeiou])e",
+"bin": "u + silent e (as in fuse)",
+"tap": "u + silent e",
 "words": [
 "cute",
 "cube",
@@ -16,6 +21,7 @@ WSU({
 ]
 },
 {
+"blank": "u",
 "bin": "u (as in music)",
 "tap": "u alone",
 "words": [
@@ -25,6 +31,7 @@ WSU({
 ]
 },
 {
+"blank": "ew|ue",
 "bin": "ew or ue",
 "tap": "ew or ue",
 "words": [
@@ -36,12 +43,12 @@ WSU({
 }
 ],
 "SENT": {
-"music": "What ___ do you like?",
+"music": "We sing songs and play ___.",
 "fuel": "Gas is one kind of ___.",
 "unit": "We did a ___ on time in math.",
 "menu": "Pick a dish from the ___.",
 "few": "I have a ___ dimes.",
-"cute": "The pup is ___.",
+"cute": "The cub is ___.",
 "cube": "An ice ___ is cold.",
 "fumes": "The car makes ___.",
 "mew": "The cat will ___ for milk.",
@@ -173,7 +180,7 @@ WSU({
 },
 "teach": [
 {
-"label": "u_e",
+"label": "u + silent e",
 "title": "Watch me spell <em>cube</em>.",
 "parts": [
 "c",
@@ -182,9 +189,9 @@ WSU({
 "e"
 ],
 "notes": [
-"/k/. Write <b>c</b>.",
+"You hear k. Write <b>c</b>.",
 "Long u. Write <b>u</b>.",
-"/b/. Write <b>b</b>.",
+"Write <b>b</b>.",
 "Add a silent <b>e</b>."
 ],
 "end": "Silent e: cube."
@@ -197,7 +204,7 @@ WSU({
 "ew"
 ],
 "notes": [
-"/f/. Write <b>f</b>.",
+"Write <b>f</b>.",
 "Long u at the end? Often <b>ew</b>. Sometimes <b>ue</b>: cues."
 ],
 "end": "The ew is often at the end: few."
@@ -213,11 +220,11 @@ WSU({
 "c"
 ],
 "notes": [
-"/m/. Write <b>m</b>.",
-"Long u at the end of a part: just <b>u</b>.",
-"/z/. Write <b>s</b>.",
+"Write <b>m</b>.",
+"Long u. Write just <b>u</b>.",
+"You hear z. Write <b>s</b>.",
 "Short i. Write <b>i</b>.",
-"/k/ at the end of a two-part word: often <b>c</b>."
+"You hear k. Write <b>c</b>."
 ],
 "end": "In mu · sic, u alone says long u."
 }
@@ -225,7 +232,7 @@ WSU({
 "who": {
 "kind": "who",
 "say": "How do you spell \"music\"? Who's right?",
-"show": "<p class=\"spsent\">What ___ do you like?</p>",
+"show": "<p class=\"spsent\">We sing songs and play ___.</p>",
 "opts": [
 {
 "name": "Avi",
@@ -240,7 +247,7 @@ WSU({
 ],
 "c": "musik",
 "right": 1,
-"why": "Music is mu · sic. Long u at the end of a part is often just <b>u</b>. <b>music</b>.",
+"why": "In mu · sic, long u is just <b>u</b>. <b>music</b>.",
 "pay": "Chaim wrote u alone!",
 "hint": "Say mu · sic. What is at the end of mu?"
 },
@@ -297,7 +304,7 @@ WSU({
 "w": "fuel"
 },
 "done": {
-"say": "I can spell long u teams!",
+"say": "I can spell long u words!",
 "pic": "/pics/ws-bg-park.webp",
 "alt": "A sunny park bench with balloons",
 "home": "Ask Ima or Abba to quiz you on the 10 words. Spell each one."

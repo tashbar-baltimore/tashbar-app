@@ -15,7 +15,8 @@
    Builds on: Level 3, Lesson 6 (punctuating commands and exclamations). Engine: gr-unit.js. Story: Bear on the Stairs (g2-bear pages). Seat 3L2. */
 var T = GR.tap, B = GR.build, P = GR.pick, W = GR.who;
 var EM3 = ['.', '?', '!'];
-var sh = function (s) { return '<p class="spsent"><b>' + s + '</b></p>'; }, ctx = function (w, s) { return '<p class="spsent">' + w + '<br><b>' + s + '</b></p>'; };
+var sh = function (s) { return '<p class="spsent"><b>' + s + '</b></p>'; }, ctx = function (w, s) { return '<p class="spsent">' + w + '<br><b>' + s + '</b></p>'; },
+  ctxg = function (w, s) { return '<p class="spsent">' + w + '<br><b>' + s + '___</b></p>'; };   /* GR-FIX 2026-12-22: he puts the end mark on the sentence (the gap act, check S1) */
 var WM = 'Which end mark fits?', LW = 'Tap the last word of each sentence.', WE = 'Where does the first sentence end?', KH = 'What kind is it? The end mark is hidden.';
 GRU({
   id: 'gr-g3-20', shufPicks: true, code: 'MECH.L03.05', game: { game: 'case', skill: 'MECH.L03.05' },
@@ -29,7 +30,7 @@ GRU({
     lines: ['Eli asks: <b>Is it a bear?</b>', 'Shmuli shouts: <b>It is a bear!</b>', 'Today: the right end mark for every kind of sentence.'] },
   hookb: P('Why does Eli end with a question mark?', sh('Is it a bear?'), ['He tells Shmuli to hide.', 'He wants to know.', 'He shouts in fear.'], 1, 'Eli asks something. A sentence that asks ends with a question mark.', { pay: 'He asks!' }),
   warm: [
-    P(WM, ctx('Abba shouts fast:', 'Catch the ball'), EM3, 2, 'Abba shouts it fast. A strong command: an exclamation mark.'),
+    P(WM, ctxg('Abba shouts fast:', 'Catch the ball'), EM3, 2, 'Abba shouts it fast. A strong command: an exclamation mark.'),
     P('Which line is written right?', '', ['Shmuli has a pear.', 'shmuli has a pear.', 'Shmuli has a Pear.'], 0, 'A capital at the start and for the name only: <b>Shmuli has a pear.</b>')
   ],
   teach: [
@@ -44,18 +45,18 @@ GRU({
       end: 'Read the whole sentence. Then pick the mark.' }
   ],
   we: [
-    P(WM, ctx('Eli whispers:', 'Is that a bear'), EM3, 1, 'Eli asks something. A question gets a question mark, even in a whisper.', { hint: 'Does it ask?' }),
+    P(WM, ctxg('Eli whispers:', 'Is that a bear'), EM3, 1, 'Eli asks something. A question gets a question mark, even in a whisper.', { hint: 'Does it ask?' }),
     W('Where does the first sentence end? Who\'s right?', sh('the stairs creaked something was coming'), ['Chaim', 'After creaked. That is one whole thought.'], ['Avi', 'After something. That is where it stops.'], 0, '<b>The stairs creaked.</b> is one whole thought. <b>Something was coming.</b> is the next.', { c: ['Dovid', 'After coming. It is all one sentence.'], hint: 'Say it. Where does one thought stop?', pay: 'Chaim is right!' }),
     T('the hall was dark a big shape came up the stairs', ['dark', 'stairs'], LW, 'Two whole thoughts: <b>The hall was dark. A big shape came up the stairs.</b>', { hint: 'Where does the first thought stop?' }),
     B('Is the shape coming up?', 'Eli asks. Build it.', 'It asks: <b>Is the shape coming up?</b>', ['.', '!'], { show: ctx('Eli asks softly:', 'is the shape coming up'), hint: 'Does it ask?' })
   ],
   levels: ['Level 1: which end mark?', 'Level 2: the end and the kind', 'Level 3: build it right'],
   L1: [
-    P(WM, ctx('Shmuli whispers:', 'Who is on the stairs'), EM3, 1, 'It asks who. A question mark, even in a whisper.'),
-    P(WM, ctx('Eli says in fear:', 'Hide behind the chair'), EM3, 2, 'Eli says it in fear. A strong command: an exclamation mark.'),
-    P(WM, ctx('Abba says calmly:', 'It is only a teddy bear'), EM3, 0, 'Abba says it calmly. It tells: a period.'),
-    P(WM, ctx('Eli laughs with joy:', 'What a funny hat Hop has'), EM3, 2, 'Eli laughs with joy. Strong feeling: an exclamation mark.'),
-    P(WM, ctx('Shmuli asks calmly:', 'Can we go back to bed'), EM3, 1, 'It asks. Calm or not, a question gets a question mark.'),
+    P(WM, ctxg('Shmuli whispers:', 'Who is on the stairs'), EM3, 1, 'It asks who. A question mark, even in a whisper.'),
+    P(WM, ctxg('Eli says in fear:', 'Hide behind the chair'), EM3, 2, 'Eli says it in fear. A strong command: an exclamation mark.'),
+    P(WM, ctxg('Abba says calmly:', 'It is only a teddy bear'), EM3, 0, 'Abba says it calmly. It tells: a period.'),
+    P(WM, ctxg('Eli laughs with joy:', 'What a funny hat Hop has'), EM3, 2, 'Eli laughs with joy. Strong feeling: an exclamation mark.'),
+    P(WM, ctxg('Shmuli asks calmly:', 'Can we go back to bed'), EM3, 1, 'It asks. Calm or not, a question gets a question mark.'),
     W('Which end mark? Who\'s right?', ctx('Abba says softly:', 'Go back to bed'), ['Naftali', 'An exclamation mark. Every command gets one.'], ['Chaim', 'A period. Abba says it softly.'], 1, 'Abba says it softly. A calm command ends with a period.', { c: ['Avi', 'A question mark. Abba wants to know.'] })
   ],
   L2: [
@@ -94,9 +95,9 @@ GRU({
     P('What is the subject?', sh('The big brown bear climbed the stairs.'), ['climbed the stairs', 'the big brown bear', 'the stairs'], 1, 'The sentence is about <b>the big brown bear</b>.')
   ],
   check: [
-    P(WM, ctx('Shmuli asks softly:', 'Where is my pear'), EM3, 1, 'It asks where. A question mark.'),
-    P(WM, ctx('Eli says in fear:', 'Close the door'), EM3, 2, 'Said in fear: a strong command, an exclamation mark.'),
-    P(WM, ctx('Abba says calmly:', 'The bear is a gift'), EM3, 0, 'Abba says it calmly. It tells: a period.'),
+    P(WM, ctxg('Shmuli asks softly:', 'Where is my pear'), EM3, 1, 'It asks where. A question mark.'),
+    P(WM, ctxg('Eli says in fear:', 'Close the door'), EM3, 2, 'Said in fear: a strong command, an exclamation mark.'),
+    P(WM, ctxg('Abba says calmly:', 'The bear is a gift'), EM3, 0, 'Abba says it calmly. It tells: a period.'),
     T('Abba laughed Hop sat on the bear', ['laughed', 'bear'], LW, 'Two whole thoughts: <b>Abba laughed. Hop sat on the bear.</b>'),
     P(KH, sh('what a soft bear this is'), ['a question', 'an exclamation', 'a command'], 1, 'It does not ask, and it tells no one to do anything. It shows strong feeling: an exclamation.'),
     B('Are you awake?', 'Eli whispers. Build it.', 'It asks: <b>Are you awake?</b>', ['.', '!'], { show: ctx('Eli whispers:', 'are you awake') }),

@@ -3,8 +3,13 @@ Run: python3 docs/v2-all/pieces/ws3-units/mk.py [emit]"""
 import json, os, sys, glob, re, subprocess
 H = os.path.dirname(os.path.abspath(__file__)); REPO = os.path.abspath(os.path.join(H, '../../../..'))
 U = {}
-for f in sorted(glob.glob(os.path.join(H, 'u*.py'))):
+for f in sorted(glob.glob(os.path.join(H, 'u[0-9]*.py'))):
     g = {}; exec(open(f).read(), g); U.update(g['U'])
+g = {}; exec(open(os.path.join(H, 'retry.py')).read(), g)
+for n, lines in g['RT'].items():
+    assert len(lines) == len(U[n]['groups']), n
+    for gr, t in zip(U[n]['groups'], lines): gr['reTry'] = t
+g = {}; exec(open(os.path.join(H, 'place.py')).read(), g); GROW, WRITE = g['GROW'], g['WRITE']   # where each delivered scene's pieces go
 prog = json.load(open(os.path.join(REPO, 'docs/v2-all/program/program.json')))
 rows = {r['code']: r for r in prog['subjects'][0]['grades']['3']}
 out = {}
@@ -23,8 +28,9 @@ for n, u in sorted(U.items()):
     d = dict(id='g3-ws%d' % n, code=r['code']); d.update(u)
     # every Level 3 scene keeps its middle clear for the tiles (order WS3-1): he writes on the middle, sorts onto the lower band
     G = len(u['groups']); w = 84 / G
-    d['scene'] = dict(u['scene'], at={'x': 50, 'y': 46, 'w': 44}, places=[{'x': round(8 + (i + 0.5) * w, 1), 'y': 64, 'w': round(w - 2, 1), 'h': 30} for i in range(G)])
-    d['scene']['grows'] = dict(u['scene']['grows'], size=9, path=[[6, 12], [94, 12], 0])
+    d['scene'] = dict(u['scene'], at=WRITE.get(n, {'x': 50, 'y': 46, 'w': 44}), places=[{'x': round(8 + (i + 0.5) * w, 1), 'y': 64, 'w': round(w - 2, 1), 'h': 30} for i in range(G)])
+    size, at = GROW[n]
+    d['scene']['grows'] = dict(u['scene']['grows'], size=size, n=len(at), at=at, path=[[6, 12], [94, 12], 0])
     words = [w for g in u['groups'] for w in g['words']]
     assert sorted(words) == sorted(r['words'].split()), (n, words)
     assert u['skill'] == r['ican'], n

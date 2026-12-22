@@ -1,0 +1,26 @@
+{
+  "lesson": "grammar/g4-11 Plurals or possessives (MECH.L04.01)",
+  "reviewer": "fresh reviewer agent",
+  "date": "2026-12-22",
+  "scores": {
+    "answers": { "score": 5, "why": "Every keyed answer checked (taps, picks, sorts incl. sailors' boat and boys' coats, builds, Who's right); all right. Tile indexes on the 4 Watch me cards light the right words." },
+    "teaches_before_asks": { "score": 4, "why": "All three rules (one owner 's, many owners ending in s just ', many owners with no s 's) and 'plural owns nothing' are taught on real words before practice; but in the short order Together 1 (tap owners) follows the Watch me on plurals, and Together 2 (pick photos) follows the Watch me on owners: each Together practises the other card's rule." },
+    "teach_practice_deepen": { "score": 4, "why": "Short shape is right: warm-up, 4 Watch me each with a Together, short try of 6 (2 per level), check of 6 pass at 5; no big moment, What went wrong? or mixed review. Only the Watch me/Together pairing is crossed." },
+    "every_task_thinks": { "score": 3, "why": "Builds, picks, sorts and Who's right need the rule. But every 'Tap every word that needs an apostrophe' answer (we1, L1 x4, check x2) is a capitalised name ending in s (Zeidys, Yehudas, Dovids...): he can tap by looks without asking who owns what." },
+    "plain_words": { "score": 4, "why": "Short, plain lines; hints ask the real question. 'Sort: what does the s word need?' is unclear ('the s word'), and the tap line says 'apostrophe' while the lesson only says 'the mark'." },
+    "qa_note_met": { "score": 3, "why": "Rules taught on real words (boys', men's) and untaught skills removed: met. First tile keeps its capital: met. Undo: present and works. Keys: Backspace and Enter work, BUT after a right answer the key handler stays live: Backspace takes a word off the locked line, re-enables tiles, and Enter re-checks and marks it wrong (streak reset to 0, 'Good try' shown). Focus is also lost after each tile tap (keyboard user must Tab from the top)." },
+    "phone": { "score": 4, "why": "390x844: scene, sentence, tiles, Undo/Check all fit and read clearly; no overflow seen." },
+    "feel": { "score": 4, "why": "Story scene (Zeidy's attic map) with a note card that grows; real decisions on real words; varied kinds. The note card records the tap sentence unfixed ('Zeidys box had two of Yehudas maps.') and keeps the '(one box)' bracket." },
+    "how_to_hints": { "score": 4, "why": "Why lines name the owner and the rule each time ('Men has no s: add 's'); Together hints ask the deciding question ('Does men end in s?'). Good." }
+  },
+  "must": [
+    "pv.js wbuild keys: once an answer is checked (PV.lock), Backspace/Enter must do nothing (remove the keydown listener in finish or check a locked flag). Now Backspace + Enter after a right answer edits the locked line and re-grades it as wrong, resetting the streak."
+  ],
+  "should": [
+    "Swap we1 and we2 so each Together practises the Watch me just before it (plurals card -> pick 'photos'; owner card -> tap owners).",
+    "Tap items: not every answer a capitalised name + s. Add common-noun owners (the dog's bowl, the box's lid) and names that own nothing (Yehuda found keys) so he must ask 'does it own the next word?'.",
+    "Keep keyboard focus after a tile is placed (focus the next tile or the line) so Tab+Enter building is usable.",
+    "Scene note card: show the fixed sentence (Zeidy's, Yehuda's) and drop the '(one box)' brackets, so the card never shows the wrong spelling as his work.",
+    "Say once in Watch me 2 that the mark is called an apostrophe, or say 'the mark' in the tap line; reword 'Sort: what does the s word need?' (e.g. 'Sort: what mark does it need?')."
+  ]
+}

@@ -1,0 +1,302 @@
+{
+ "reviewer": "fresh reviewer, sample 10 (did not write these units)",
+ "date": "2026-12-21",
+ "read": [
+  "v2/app/g6-words/ws4.js",
+  "v2/app/g6-words/ws6.js",
+  "v2/app/g6-words/ws14.js",
+  "v2/app/g7-words/ws1.js",
+  "v2/app/g2-words/ws-unit.js (PARTS, partOK, buildParts, the short shape L, TRY, checkSet)",
+  "v2/app/games/snowline/ws-bank.js rows G6U4, G6U6, G6U14, G7U1",
+  "words of the builds units: g6-words/ws3.js, ws5.js, ws13.js, ws7.js (and ws15.js)",
+  "art/CATALOG.md rows for a building picture and a growing-garden picture",
+  "screens: all 4 units at 1366x768; g6-words/ws6 and g7-words/ws1 at 390x844 (scratchpad rev10); no page errors in any walk"
+ ],
+ "across_all": [
+  "No wrong answer key in the 4 lessons or the 4 game levels: every sort word is in its right pile, every clue names one word, every Watch me word is spelled right.",
+  "G7U1 GAME ROW WITH TWO RIGHT ANSWERS: 'A mirror can _ light.' has the gates reflect, deflect, spirit. A mirror can deflect light too, so a boy who taps deflect is marked wrong for a true sentence.",
+  "Sentences that fit a second unit word: G6U4 disrupt (interrupt fits 'Loud noise will ___ the class'), G6U4 interrupt (disrupt is a game gate on 'Please don't ___ when Abba is talking'), G6U6 object (product and projector fit 'A strange ___ was on the floor'), G6U14 activity (amusement fits 'Our favorite ___ is baseball'). mk-ws dropped G6U14 excitement, friendship and generosity from the game (two words fit), so G6U14 has 15 fit rows, not 18.",
+  "G6U14 BUILD TILES BREAK ITS OWN RULE: Watch me teaches 'agree + ment' and 'leader + ship' (a whole word, then the ending), but say splits most words into syllables (e + quip + ment, own + er + ship, cit + i + zen + ship, a + muse + ment). Seen: Together 1 hands him e, quip, ment; Together 3 hands him own, er, ship. ability, curiosity and generosity fail partOK (no ity part), so they build from letter tiles, though Watch me shows curios + ity.",
+  "G7U1 flexible is taught as flex + ible, but say gives flex + i + ble, so a try or check build of flexible or inflexible hands him i and ble tiles.",
+  "G7U1 warm-up is not the unit it builds on: builds says Level 6 Unit 7 (vert, vers, pend), but the warm-up words manageable and safety are Level 6 Unit 15 words. The other three warm-ups are right (Unit 3 predict/description, Unit 5 audience/evidence, Unit 13 creative/positive).",
+  "Debate scene (G6U6, G6U14): the build boxes at { x: 45, y: 25, w: 34 } cover the faces of the boy with the camera and the boy with the clipboard at 1366 (3 boxes) and at 390 (4 boxes). The duce/ship label at x 60 touches the clipboard boy's head, and the piles grow down over his face. The four blank score cards on the table (y about 80) are free and nobody's face is there.",
+  "Lab scene (G6U4, G7U1): no face covered at 1366 or 390; the build boxes sit on the counter and the pile labels sit in one row over the window and the jars.",
+  "G6U14 game rhyme rows (pay/day, friend/bend) use no unit word, and a third row was dropped: rhyme rows without the skill.",
+  "Hook pairs that do not show the meaning: G6U6 'The conductor leads the train' shows an empty museum engine, with no conductor; G6U4 'We construct the page, one column at a time' shows boys at a layout table, not building. Today titles are riddles or labels, not what he will learn: 'Three Latin roots.', 'Roots that do things.', 'Ment, ity or ship?', 'Breathe, bend, break.'",
+  "Art: same cast in every screen; boys and men only; no text in the pictures seen; kosher, modest. The short shape is kept in all 4 (Today, 2 warm-ups, Watch me then Together for each way, a try of 6, the check, then the game); 'Let's start' is above the fold at 1366x768 and 390x844."
+ ],
+ "units": {
+  "G6U4 (g6-words/ws4)": {
+   "answers": 4,
+   "words": 4,
+   "teach": 5,
+   "feel": 4,
+   "pair": 5,
+   "pass": true,
+   "fixes": [
+    {
+     "file": "v2/app/g6-words/ws4.js",
+     "field": "SENT.disrupt",
+     "old": "'Loud noise will ___ the class.'",
+     "new": "'The big snow will ___ the bus times. All the buses will be late.'",
+     "why": "interrupt also fits the old line."
+    },
+    {
+     "file": "v2/app/g6-words/ws4.js",
+     "field": "SENT.interrupt",
+     "old": "'Please don’t ___ when Abba is talking.'",
+     "new": "'Please don’t ___ Abba when he is talking. Wait until he stops.'",
+     "why": "disrupt is a gate in the game row and 'don't disrupt' also reads right; with Abba as the object only interrupt fits."
+    },
+    {
+     "file": "v2/app/g6-words/ws4.js",
+     "field": "hook.title",
+     "old": "'Three Latin roots.'",
+     "new": "'Rupt means break. Struct means build. Mot means move.'",
+     "why": "The Today line must say what he will learn (plain words)."
+    },
+    {
+     "file": "v2/app/g6-words/ws4.js",
+     "field": "hook.pair[1]",
+     "old": "{ text: 'We <b>construct</b> the page, one column at a time.', pic: '/pics/ws6-sc-layout.webp', alt: 'Boys lay out a big page with four columns' }",
+     "new": "{ text: 'Abba and his son <b>construct</b> a sukkah.', pic: '/pics/core-c45-p-sukkah.webp', alt: 'A father and his son build a sukkah at night' }",
+     "why": "The picture must show building; 'construct the page' is not plain and the layout picture does not show it."
+    },
+    {
+     "file": "v2/app/games/snowline/ws-bank.js",
+     "field": "G6U4 rows",
+     "old": "built from the old SENT",
+     "new": "rebuild (node v2/app/games/snowline/mk-ws.js) and check the disrupt and interrupt rows each have one word that fits",
+     "why": "The game rows come from SENT."
+    }
+   ]
+  },
+  "G6U6 (g6-words/ws6)": {
+   "answers": 4,
+   "words": 4,
+   "teach": 5,
+   "feel": 3,
+   "pair": 5,
+   "pass": false,
+   "fixes": [
+    {
+     "file": "v2/app/g6-words/ws6.js",
+     "field": "SENT.object",
+     "old": "'A strange ___ was on the floor.'",
+     "new": "'A ball is an ___ you can hold in your hand.'",
+     "why": "product and projector also fit the old line; 'an' and the meaning leave only object."
+    },
+    {
+     "file": "v2/app/g6-words/ws6.js",
+     "field": "scene.at",
+     "old": "{ x: 45, y: 25, w: 34 }",
+     "new": "{ x: 50, y: 80, w: 44 }",
+     "why": "On the board the build boxes cover the faces of the camera boy and the clipboard boy at 1366 and 390. At y 80 they sit on the four blank score cards, between the two seated men. Check at 1366 and 390 that no face is covered."
+    },
+    {
+     "file": "v2/app/g6-words/ws6.js",
+     "field": "scene.places",
+     "old": "[ { x: 36, y: 5, w: 12, h: 12, top: true }, { x: 48, y: 5, w: 12, h: 12, top: true }, { x: 60, y: 5, w: 12, h: 12, top: true } ]",
+     "new": "[ { x: 34, y: 5, w: 11, h: 12, top: true }, { x: 45, y: 5, w: 11, h: 12, top: true }, { x: 56, y: 5, w: 11, h: 12, top: true } ]",
+     "why": "The third pile (x 60, to 66) touches the clipboard boy's head and grows down over his face. Keep the one row, all on the board (x 31 to 65)."
+    },
+    {
+     "file": "v2/app/g6-words/ws6.js",
+     "field": "hook.pair[1]",
+     "old": "{ text: 'The <b>conductor</b> leads the train.', pic: '/pics/b-and-o-steam-locomotive.webp', alt: 'An old steam train engine' }",
+     "new": "{ text: 'The garden will <b>produce</b> cucumbers.', pic: '/pics/cucumbers-growing-on-soil.webp', alt: 'Green cucumbers growing on a plant in the garden' }",
+     "why": "The engine picture has no conductor, so it does not show the word. Cucumbers on the plant show produce (duce, bring forward)."
+    },
+    {
+     "file": "v2/app/g6-words/ws6.js",
+     "field": "hook.title",
+     "old": "'Roots that do things.'",
+     "new": "'Ject means throw. Duct and duce mean lead.'",
+     "why": "The Today line must say what he will learn, not a riddle."
+    },
+    {
+     "file": "v2/app/games/snowline/ws-bank.js",
+     "field": "G6U6 rows",
+     "old": "built from the old SENT",
+     "new": "rebuild (node v2/app/games/snowline/mk-ws.js) and check the object row",
+     "why": "The game rows come from SENT."
+    }
+   ]
+  },
+  "G6U14 (g6-words/ws14)": {
+   "answers": 4,
+   "words": 4,
+   "teach": 3,
+   "feel": 3,
+   "pair": 4,
+   "pass": false,
+   "fixes": [
+    {
+     "file": "v2/app/g6-words/ws14.js",
+     "field": "say (ment and ship words)",
+     "old": "equipment: 'e + quip + ment', agreement: 'a + gree + ment', excitement: 'ex + cite + ment', amusement: 'a + muse + ment', leadership: 'lead + er + ship', ownership: 'own + er + ship', membership: 'mem + ber + ship', citizenship: 'cit + i + zen + ship'",
+     "new": "equipment: 'equip + ment', agreement: 'agree + ment', excitement: 'excite + ment', amusement: 'amuse + ment', leadership: 'leader + ship', ownership: 'owner + ship', membership: 'member + ship', citizenship: 'citizen + ship'",
+     "why": "The rule is a whole word, then ment or ship (Watch me: agree + ment, leader + ship). The old splits hand him syllable tiles (e, quip, ment; own, er, ship) that teach the opposite."
+    },
+    {
+     "file": "v2/app/g6-words/ws14.js",
+     "field": "say (ity words)",
+     "old": "ability: 'a + bil + i + ty', activity: 'activ + ity', curiosity: 'cur + i + os + i + ty', generosity: 'gen + er + os + i + ty'",
+     "new": "ability: 'abil + ity (able changes to abil)', activity: 'activ + ity (active drops its e)', curiosity: 'curios + ity (curious drops its u)', generosity: 'generos + ity (generous drops its u)'",
+     "why": "ability, curiosity and generosity have no ity part, so partOK fails and they build from letter tiles; Watch me shows curios + ity. No colon inside the bracket notes."
+    },
+    {
+     "file": "v2/app/g6-words/ws14.js",
+     "field": "SENT.activity",
+     "old": "'Our favorite ___ is baseball.'",
+     "new": "'Chess club is our after-school ___.'",
+     "why": "amusement also fits the old line."
+    },
+    {
+     "file": "v2/app/g6-words/ws14.js",
+     "field": "SENT.excitement",
+     "old": "'The ___ grew as the bus came.'",
+     "new": "'We jumped and cheered. The ___ grew as the bus came.'",
+     "why": "Two words fit, so mk-ws dropped it from the game."
+    },
+    {
+     "file": "v2/app/g6-words/ws14.js",
+     "field": "SENT.friendship",
+     "old": "'Their ___ lasted many years.'",
+     "new": "'Dovi and Ari are best friends. Their ___ lasted many years.'",
+     "why": "membership and agreement also fit; dropped from the game."
+    },
+    {
+     "file": "v2/app/g6-words/ws14.js",
+     "field": "SENT.generosity",
+     "old": "'We thanked Zeidy for his ___.'",
+     "new": "'Zeidy gave every child a gift. We thanked him for his ___.'",
+     "why": "leadership and others also fit; dropped from the game."
+    },
+    {
+     "file": "v2/app/g6-words/ws14.js",
+     "field": "RHY",
+     "old": "[ ['pay', ['day', 'play'], ['payment', 'pie']], ['ship', ['chip', 'trip'], ['shop', 'friendship']], ['friend', ['bend', 'send'], ['fried', 'friendship']] ]",
+     "new": "[ ['simplicity', ['electricity', 'publicity'], ['simple', 'reality']], ['generosity', ['curiosity', 'ferocity'], ['generous', 'ability']], ['captivity', ['activity', 'festivity'], ['active', 'equipment']] ]",
+     "why": "The game rhyme rows had no unit word as the answer. Then rebuild ws-bank (node v2/app/games/snowline/mk-ws.js) and check that G6U14 has 18 fit rows."
+    },
+    {
+     "file": "v2/app/g6-words/ws14.js",
+     "field": "scene.at and scene.places",
+     "old": "at: { x: 45, y: 25, w: 34 }; places x 36 / 48 / 60, w 12",
+     "new": "at: { x: 50, y: 80, w: 44 }; places [ { x: 34, y: 5, w: 11, h: 12, top: true }, { x: 45, y: 5, w: 11, h: 12, top: true }, { x: 56, y: 5, w: 11, h: 12, top: true } ]",
+     "why": "Same debate scene as G6U6: the boxes cover two faces at 1366 and the ship pile grows over the clipboard boy's face. Check at 1366 and 390."
+    },
+    {
+     "file": "v2/app/g6-words/ws14.js",
+     "field": "hook.title",
+     "old": "'Ment, ity or ship?'",
+     "new": "'Add ment, ity or ship to make a thing word.'",
+     "why": "The Today line must say what he will learn, not ask a question."
+    },
+    {
+     "file": "v2/app/g6-words/ws14.js",
+     "field": "hook.pair[0].text and hook.pair[1].text",
+     "old": "'Five boys work as one. That is <b>friendship</b>.' / 'The <b>excitement</b> fills the hall.'",
+     "new": "'Five friends help each other. That is <b>friendship</b>.' / 'The boys are happy and loud. That is <b>excitement</b>.'",
+     "why": "'work as one' and 'fills the hall' are figures of speech (plain words)."
+    }
+   ]
+  },
+  "G7U1 (g7-words/ws1)": {
+   "answers": 3,
+   "words": 4,
+   "teach": 3,
+   "feel": 4,
+   "pair": 5,
+   "pass": false,
+   "fixes": [
+    {
+     "file": "v2/app/g7-words/ws1.js",
+     "field": "SENT.reflect",
+     "old": "'A mirror can ___ light.'",
+     "new": "'Look at the still lake. The trees ___ in the water.'",
+     "why": "deflect also fits (a mirror can deflect light), and deflect is a gate in the game row, so a true answer is marked wrong. Then rebuild ws-bank (node v2/app/games/snowline/mk-ws.js)."
+    },
+    {
+     "file": "v2/app/g7-words/ws1.js",
+     "field": "warm",
+     "old": "[ ['manageable', 'The homework was long but manageable.'], ['safety', 'Wear a helmet for safety.'] ]",
+     "new": "[ ['reverse', 'Abba drove the car in reverse to back out.'], ['depend', 'You can depend on me to help.'] ]",
+     "why": "The warm-up must be the unit it builds on (Level 6 Unit 7: vert, vers, pend); manageable and safety are Level 6 Unit 15 words."
+    },
+    {
+     "file": "v2/app/g7-words/ws1.js",
+     "field": "say.flexible / say.inflexible",
+     "old": "flexible: 'flex + i + ble', inflexible: 'in + flex + i + ble'",
+     "new": "flexible: 'flex + ible', inflexible: 'in + flex + ible'",
+     "why": "Watch me builds flex + ible; a try or check build would hand him i and ble tiles instead."
+    },
+    {
+     "file": "v2/app/g7-words/ws1.js",
+     "field": "hook.title",
+     "old": "'Breathe, bend, break.'",
+     "new": "'Spir means breathe. Flect and flex mean bend. Fract and frag mean break.'",
+     "why": "The Today line must say what he will learn; three bare words do not tell him."
+    }
+   ]
+  }
+ },
+ "rescore": {
+  "date": "2026-12-21",
+  "seen": "replayed all 4 at 1366x768 and g6-words/ws6, g6-words/ws14 at 390x844 (scratchpad rev10b), no page errors; game rows G6U4, G6U6, G6U14, G7U1 rebuilt and read",
+  "notes": [
+   "Every review 10 fix is in, as listed. Every word in the 4 units now passes partOK (checked in node), so no build falls back to letter tiles.",
+   "G6U14: Together hands him pay + ment, abil + ity and member + ship (a whole word, then the ending, as Watch me teaches). The game has 18 fit rows; excitement, generosity, friendship and activity each have one word that fits among their gates. Its 3 rhyme rows all have a unit word as the answer.",
+   "G6U4 disrupt and interrupt rows, G6U6 object row: one word fits among the gates. G7U1 reflect row is now the lake line (reflect, deflect, spirit): only reflect fits; the mirror row is gone. G7U1 warm-up spells reverse (Level 6 Unit 7).",
+   "Debate scene (G6U6, G6U14): the build boxes sit on the blank score cards between the two seated men, with no face covered at 1366 or 390; the three pile labels sit in one row on the board, clear of the clipboard boy at both sizes.",
+   "Today lines now say what each root or ending means; Let's start stays above the fold at 1366 and 390. The G6U4 sukkah and G6U6 cucumbers pictures show construct and produce."
+  ],
+  "units": {
+   "G6U4 (g6-words/ws4)": {
+    "answers": 5,
+    "words": 5,
+    "teach": 5,
+    "feel": 5,
+    "pair": 5,
+    "pass": true,
+    "fixes": []
+   },
+   "G6U6 (g6-words/ws6)": {
+    "answers": 5,
+    "words": 5,
+    "teach": 5,
+    "feel": 4,
+    "pair": 5,
+    "pass": true,
+    "fixes": [
+     {
+      "file": "v2/app/g6-words/ws6.js",
+      "field": "hook.pair[0] (feel 4)",
+      "old": "black-video-projector.webp (a projector alone)",
+      "new": "keep for now; when a picture of a projector shining a picture on a wall is in the library, use it",
+      "why": "The picture shows the machine but not the throwing; no art to order now, and nothing a boy sees is wrong."
+     }
+    ]
+   },
+   "G6U14 (g6-words/ws14)": {
+    "answers": 5,
+    "words": 5,
+    "teach": 5,
+    "feel": 5,
+    "pair": 5,
+    "pass": true,
+    "fixes": []
+   },
+   "G7U1 (g7-words/ws1)": {
+    "answers": 5,
+    "words": 5,
+    "teach": 5,
+    "feel": 5,
+    "pair": 5,
+    "pass": true,
+    "fixes": []
+   }
+  }
+ }
+}

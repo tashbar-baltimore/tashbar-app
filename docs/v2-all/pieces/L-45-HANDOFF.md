@@ -39,3 +39,16 @@ Seat L-45 of `docs/v2-all/MATH-FINISH-PROMPT.md`. Lock `claude/claim-math-finish
 - OPEN (engine): the "10 in a row +$1.00" toast covers the check question (review fix 15) - shared pv.js/stage, not changed here.
 - OPEN (art): rolls and pans are small at 390 until L45-BAKE (review fix 16).
 - Do not post RULES KEPT for these until the re-review has no score under 3 and feel/pair 4+.
+
+## 2026-12-21 14:40 UTC: P3/P4 (Grade 4 part) by session_018i8rBufPMNMpzCDEAbRbME (L-45 quiet since 2026-12-20 18:05)
+- M3e fixed once, in the shared maker helper `G4.near(n, by)` (`v2/app/g4-math/g4.js`): the two wrong numbers sit below, around or above the right one, so the right one is sometimes the smallest, the middle or the largest. Used by add5 `est` (steps of 10,000), mul5a `size` and mul5b estimate (a place too big or small).
+- M7c fixed: div5b (the "ones" decoy and the oops decoy are longer), dec5 (the oops decoy longer; the 150° angle decoys Acute / Straight / Obtuse), pv5b ("1,000 times" and "They are the same" decoys; the oops decoy longer).
+- M7 fixed: pv5a and pv5c mixed reviews each get one fresh question of today's skill (`I.worth()`, `I.sign()`).
+- pv5a we2 ("Who's right?" on 305,060) was wider than a phone (already so before this pass): its long number words get smaller type on that page only. Shared cause for the stage owner: `.card b` in `v2/app/stage/pv.css` is 44px/34px, sized for short answers; a who card with words overflows at 390.
+- Baseline: the M3e/M7c/M7 counts are gone from those 8 lessons; cmp5, fact12, fact5 are off the list (0 found). Every one still has S1 (no scene): that is L-45's unit-by-unit work.
+- Tests: `node docs/v2-all/program/mistakes.js -v g4-math` (no M3e/M7c/M7); `v2/tests/mistakes.js` (the same 2 failures as before this change, both other lanes: grammar/g3-70 M7c, Level 2 words not taught); the G2 player (`v2/tests/g2-math-pv.js` with G2ONLY=the 8 lessons) reaches Done at 1366 and 390 with misses, 0 fails.
+- Still needs: a fresh review of these 8 lessons (answers and words), and their scenes (S1).
+- 15:20: fresh review `docs/v2-gallery/reviews/l45-g4-p3p4-fresh.json` (commit fd85d57af): 0 wrong answers in 400 draws of every changed maker, no must-fix, nothing wider than the screen. Its should-fixes done: dec5 "1 tenth" (not "1 tenths"); div5b's oops decoy is "He should not start in the hundreds." (the old one matched what his answer already did); the right choice is sometimes the longest again in div5b and pv5b (short and long decoys drawn at random), so "never the longest" is not a trick; the G4.near comment says pages shuffle choices. Play test of dec5, div5b, pv5b: Done at 1366 and 390 with misses, 0 fails.
+- Left (old wording, for L-45): div5b "In the hundreds: 9 fits in 4" reads oddly as a wrong choice; pv5c's right choice is never the longest (not changed in this pass).
+
+- **2026-12-22, G-SKY (game seat) took the Sky Bridges pair-3 items here:** times0 → E1 2-5 groups in words; area5 → AA; cmp5 → new T5; fact5 → new F5; plot5 → PL out of order; ang5 → AN either order (55c05dbd4, `v2/app/games/sky-bridges/HANDOFF.md`). Re-score pair 3.

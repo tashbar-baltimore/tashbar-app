@@ -5,7 +5,8 @@
    KODESH: a rebbe looks at it after it is live.
    Engine: gr-unit.js as it is, as in r1-1 and r1-2. Rule 11 (Level 1): every word he reads is taught by the end of Word Study
    Level 1, a heart word, a name or a Hebrew word (mitzvah). "bird", "her" and "word" are kept out by hand (er sound): the bird is
-   "the mom", and the screen says "bank words" (the voice says "word bank").
+   "the mom", and the screen says "bank words" (the voice says "word bank"). The bank (hook, teach 1 end) holds every word a bank
+   question keys: nest, egg, eggs, tree, send, hand, mitzvah (rd16-fresh review).
    Rules taught: a bank word is a word to use; read the line with the word in it; does it fit?
    Break-tested: each fill-in has one word that makes sense ("Three ___ are in it": eggs, not trees or hands); "We must ___ the
    mom off" has no "see" (see off); each "Which bank word is in it?" has one choice in that part.
@@ -23,7 +24,8 @@ var CH = [
   'Chaim takes one egg. “I did a mitzvah!” he said.'
 ];
 var bl = function (s) { return '<b>' + s + '</b>'; };
-GRU({
+RDU({
+  pages: CH, pics: ['/pics/dove-sitting-on-its-nest.webp','/pics/dove-sitting-on-its-nest.webp','/pics/dove-sitting-on-its-nest.webp','/pics/dove-sitting-on-its-nest.webp','/pics/kabc-pic-nest.webp','/pics/kabc-pic-nest.webp','/pics/kabc-pic-nest.webp'],
   id: 'rd-r1-3', code: 'RDG.L01.03', game: { game: 'word-tower', skill: 'RDG.L01.03' }, shufPicks: true,
   grower: { label: 'Story shelf', slots: 40 },
   skill: 'I can use bank words when I read.',
@@ -31,7 +33,7 @@ GRU({
   photos: [['/pics/kabc-pic-nest.webp', 'A twig nest holding three blue eggs']],
   hook: { label: 'The Nest', title: 'Read it. Use the bank.',
     pic: '/pics/dove-sitting-on-its-nest.webp', alt: 'A dove sitting on its nest in a green bush',
-    lines: ['<b>A mom sits on a nest.</b>', 'Can Chaim take an egg?', 'Bank: nest, eggs, send, mitzvah'] },
+    lines: ['<b>A mom sits on a nest.</b>', 'Can Chaim take an egg?', 'Bank: nest, egg, eggs, tree, send, hand, mitzvah'] },
   hookb: P('What is in the tree?', CH[0], ['a nest', 'a cat', 'a kite'], 0, 'It says: a <b>nest</b> in a tree.', { pay: 'You got it!' }),
   warm: [
     P('What spot is Dov in?', 'Dov is in the yard. He has a big net.', ['in the yard', 'in bed', 'in shul'], 0, 'It says: Dov is <b>in the yard</b>.'),
@@ -40,12 +42,12 @@ GRU({
   teach: [
     { label: 'bank', title: 'Use the bank.', text: 'Three eggs are in the nest.',
       steps: [['A bank word: <b>eggs</b>.', [1], 'hA'], ['A bank word: <b>nest</b>.', [5], 'hB']],
-      end: 'The word bank has words to use. Find them as you read.' },
+      end: 'Bank: nest, egg, eggs, tree, send, hand, mitzvah. Find them as you read.' },
     { label: 'fit it', title: 'Which one fits?', text: 'Chaim and Abba see a nest in a tree.',
       steps: [['A nest is in a <b>tree</b>.', [8], 'hA'], ['Read it with the word. Does it fit? Yes.', [5, 6, 7, 8], 'hD']],
       end: 'Put the word in. Read it. Does it make sense?' },
     { label: 'mitzvah', title: 'A big one: mitzvah', text: 'We must send the mom off.',
-      steps: [['<b>Send the mom off</b>.', [2, 3, 4, 5], 'hA'], ['Then he may take an egg. That is the <b>mitzvah</b>.', [2], 'hB']],
+      steps: [['<b>Send the mom off</b>.', [2, 3, 4, 5], 'hA'], ['Then we may take an egg. That is the <b>mitzvah</b>.', [2], 'hB']],
       end: 'Send the mom off. Then take an egg.' }
   ],
   we: [

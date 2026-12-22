@@ -5,15 +5,19 @@
    Engine: ws-unit.js. Code: WS.G2.U24. */
 WSU({
 "id": "g2-ws24",
-"skill": "I can spell /aw/ with aw, au, augh, ough, al and all.",
+"skill": "I can spell the sound in saw.",
 "builds": "Unit 23: the sounds in moon and book",
+"scene": {"pic": "/pics/g2-draw-c2p2.webp", "alt": "A boy kneels on a stone path and draws a big chalk hawk while a white bunny watches", "places": [{"x": 24, "y": 90, "w": 13, "h": 15}, {"x": 38, "y": 90, "w": 13, "h": 15}, {"x": 52, "y": 90, "w": 13, "h": 15}, {"x": 66, "y": 90, "w": 13, "h": 15}, {"x": 80, "y": 90, "w": 13, "h": 15}], "at": {"x": 25, "y": 15, "w": 38}, "grows": {"pieces": ["/pics/ws-w-footprint.webp"], "size": 6, "n": 10, "at": [[29, 46, -20], [34, 38, -20], [39, 46, -20], [44, 38, -20], [49, 46, -20], [54, 38, -20], [93, 66, 10], [96, 74, 10], [62, 82, 0], [68, 78, 0]]}},
+"today": "The sound in saw: aw, au, all, alk.",
+"reteach": {"way": "all and alk keep their a", "teach": [{"label": "ball", "title": "Say <em>ball</em>.", "parts": ["b", "all"], "notes": ["b.", "all."], "end": "<b>ball</b>."}, {"label": "paw", "title": "Say <em>paw</em>. At the end: aw.", "parts": ["p", "aw"], "notes": ["p.", "aw at the end."], "end": "<b>paw</b>."}]},
 "cue": {
 "taught": "Rebbe taught us"
 },
 "say": {
-"sauce": "s · au · c · e (the e makes c say /s/)",
-"pause": "p · au · s · e (the s says /z/, the e is silent)"
+"sauce": "s · au · c · e (the e makes c say s)",
+"pause": "p · au · s · e (the s says z, the e is silent)"
 },
+"tryActs": ["gap:0", "gap:2", "sent", "gap:4", "fix:1", "sort"],
 "groups": [
 {
 "bin": "all",
@@ -64,7 +68,7 @@ WSU({
 ],
 "SENT": {
 "ball": "Kick the ___ to me.",
-"small": "The pup is ___.",
+"small": "The bug is ___.",
 "paw": "The cat licks its ___.",
 "jaw": "The shark has a big ___.",
 "pause": "Take a ___ and then go on.",
@@ -72,14 +76,14 @@ WSU({
 "taught": "Rebbe ___ us a new song.",
 "chalk": "Write on the board with ___.",
 "walk": "We ___ to shul.",
-"sought": "He ___ the lost dog. He did not stop until he found it."
+"sought": "He ___ the lost ball until he found it."
 },
 "CLUE": {
 "pause": "a short stop",
 "jaw": "the part of your face that chews",
 "chalk": "you write on a board with it",
 "small": "not big",
-"paw": "the foot of a cat or dog",
+"paw": "the foot of a cat or a pet",
 "sought": "went to find"
 },
 "RHY": [
@@ -160,8 +164,8 @@ WSU({
 ]
 ],
 "heart": [],
-"sortSay": "Tap 🔊 to hear it. Sort by the /aw/ part.",
-"sortHint": "Think of the word. Which letters make /aw/?",
+"sortSay": "Tap 🔊 to hear it. Put it with its spelling.",
+"sortHint": "Think of the word. Which letters make aw?",
 "hook": {
 "label": "A walk",
 "title": "Walk, paw: one sound.",
@@ -172,15 +176,15 @@ WSU({
 "text": "Take a <b>walk</b>."
 },
 {
-"text": "The pup lifts a <b>paw</b>."
+"text": "The pet lifts a <b>paw</b>."
 }
 ],
-"point": "<b>Walk</b> has al. <b>Paw</b> has aw. Both say /aw/."
+"point": "<b>Walk</b> has al. <b>Paw</b> has aw. Both say aw."
 },
 "hookb": {
 "kind": "pick",
 "say": "Which word has aw?",
-"show": "<p class=\"spsent\">/aw/ with <b>aw</b>, as in saw.</p>",
+"show": "<p class=\"spsent\">aw with <b>aw</b>, as in saw.</p>",
 "opts": [
 "jaw",
 "ball"
@@ -199,10 +203,10 @@ WSU({
 "aw"
 ],
 "notes": [
-"/p/. Write <b>p</b>.",
-"/aw/ at the end. In paw it is <b>aw</b>."
+"Write <b>p</b>.",
+"aw at the end. In paw it is <b>aw</b>."
 ],
-"end": "At the end, /aw/ is often aw: paw."
+"end": "Paw ends with aw."
 },
 {
 "label": "au",
@@ -214,10 +218,10 @@ WSU({
 "e"
 ],
 "notes": [
-"/s/. Write <b>s</b>.",
-"/aw/. In sauce it is <b>au</b>.",
-"/s/ again. This time write <b>c</b>.",
-"Add <b>e</b>. It makes the c say /s/."
+"Write <b>s</b>.",
+"You hear aw. In sauce it is <b>au</b>.",
+"s again. This time write <b>c</b>.",
+"Add <b>e</b>. It makes the c say s."
 ],
 "end": "Sauce: s · au · c · e."
 },
@@ -230,11 +234,24 @@ WSU({
 "t"
 ],
 "notes": [
-"/t/. Write <b>t</b>.",
-"/aw/. In taught it is <b>augh</b>. The g and h are silent.",
-"/t/. Write <b>t</b>."
+"Write <b>t</b>.",
+"You hear aw. In taught it is <b>augh</b>. The g and h are silent.",
+"Write <b>t</b>."
 ],
-"end": "Taught has augh. Sought has ough."
+"end": "Taught has augh."
+},
+{
+"label": "all",
+"title": "Now <em>ball</em>.",
+"parts": [
+"b",
+"all"
+],
+"notes": [
+"Write <b>b</b>.",
+"You hear all. Write <b>all</b>: a, l, l."
+],
+"end": "Ball has all. Chalk has alk."
 }
 ],
 "who": {
@@ -267,7 +284,7 @@ WSU({
 "who": "Shmuli",
 "pic": "/pics/ws-bg-park.webp",
 "alt": "A sunny park with a big tree and a bench",
-"text": "We went for a wawk in the park. I drew on the path with chawk. My pup put his pau on it! We sat on a bench for a pawse. Then we had fish with sawce. At home, my pup ran to fetch his bal.",
+"text": "We went for a wawk in the park. I drew a hawk on the path with chawk. A pet put its pau on it! We sat on a bench for a pawse. Then we had fish with sawce. At home, I threw my bal.",
 "fix": [
 [
 "wawk",

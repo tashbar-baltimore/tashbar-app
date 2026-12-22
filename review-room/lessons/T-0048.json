@@ -340,7 +340,8 @@
     ],
     "answer": "Fast and frightening: a whole town gone in a day.",
     "proof": [
-     "Hot ash and gas raced down its sides and buried the Roman town of Pompeii in a single day."
+     "Hot ash and gas raced down its sides and buried the Roman town of Pompeii in a single day.",
+     "When diggers finally uncovered it, they found streets, bakeries and even loaves of bread burned black, just as they were on the day of the eruption."
     ],
     "pickHint": "Raced is fast. Buried is dark. Read what the diggers found, just as it was that day.",
     "hint": "Tap the line that tells how fast the ash came and what it did to the town.",
@@ -417,7 +418,8 @@
       "A volcano works like a valve, and an eruption lets the pressure out."
      ],
      [
-      "Many lives have been saved by their warnings."
+      "Many lives have been saved by their warnings.",
+      "They measure small earthquakes, gases and even tiny bulges in the ground to warn people before an eruption."
      ]
     ],
     "pickHint": "Breathe fire sounds like a dragon. A valve is a safe part of a machine. Read what a valve does here, and how people stay safe.",
@@ -553,6 +555,50 @@
       "hint": "Add up the feelings of the words. Then read what Moshe says about the day."
      }
     }
+   ],
+   "more": [
+    {
+     "text": "Wind howled around the house. Pinchas pulled his blanket up to his chin. Thunder crashed, and the windows rattled. “I want this storm to be over,” he whispered.",
+     "pic": "lightning",
+     "alt": "Bright lightning bolts flashing from a dark cloud at night.",
+     "asks": [
+      {
+       "q": "Why does the writer say the wind howled, not blew?",
+       "choices": [
+        "It was wild and scary, and Pinchas was afraid.",
+        "It was the loudest sound, louder than the thunder.",
+        "It blew softly, so Pinchas could sleep."
+       ],
+       "answer": "It was wild and scary, and Pinchas was afraid.",
+       "proof": [
+        "Pinchas pulled his blanket up to his chin.",
+        "I want this storm to be over,"
+       ],
+       "pickHint": "What howls? Something wild. Read what Pinchas did next.",
+       "hint": "Tap what Pinchas did when the wind howled.",
+       "slot": "scream",
+       "icon": "what",
+       "label": "screamed:"
+      },
+      {
+       "q": "What tone do howled, crashed and rattled set?",
+       "choices": [
+        "Scary and tense: the storm frightens him.",
+        "Gloomy but peaceful: Pinchas is snug in bed.",
+        "Happy and loud: a party fills the house."
+       ],
+       "answer": "Scary and tense: the storm frightens him.",
+       "proof": [
+        "I want this storm to be over,"
+       ],
+       "pickHint": "Add up the three feelings. Then read what Pinchas says.",
+       "hint": "Tap what Pinchas says.",
+       "slot": "tone",
+       "icon": "glass",
+       "label": "tone:"
+      }
+     ]
+    }
    ]
   },
   {
@@ -591,7 +637,9 @@
      ],
      "answer": "Happy relief: the dry days are over.",
      "proof": [
-      "The plants stood tall again."
+      "The plants stood tall again.",
+      "In the morning, the sun smiled on the wet tomatoes.",
+      "Zeidy came out with his cup of tea and laughed."
      ],
      "slot": "tone",
      "icon": "glass",
@@ -662,7 +710,7 @@
     "label": "crept:"
    },
    {
-    "q": "What tone do asleep and whispered set?",
+    "q": "What tone does the whole story set?",
     "choices": [
      "quiet and creepy: Shimon is not alone",
      "quiet and peaceful: the house is asleep",
@@ -721,9 +769,9 @@
   "g10_interesting": 4,
   "g11_connection": 5,
   "g12_independentProof": 4,
-  "scoredBy": "fresh reviewer, delta review of changedQs (did not write it)",
+  "scoredBy": "fresh reviewer agent for session_016N866w1UakZ7PjeXrUbgpR, re-review rr-g68-fresh2.json (did not write or fix it)",
   "scoredVersion": 8,
-  "date": "2026-12-18",
+  "date": "2026-12-22",
   "wrongAnswers": [],
   "proofCheck": [
    {
@@ -831,7 +879,7 @@
     "ok": "yes"
    },
    {
-    "q": "What tone do asleep and whispered set?",
+    "q": "What tone does the whole story set?",
     "ok": "yes"
    },
    {
@@ -842,6 +890,18 @@
     "q": "The cat crouched. What feeling does crouched give?",
     "ok": "yes",
     "note": "Eyes fixed on the bird alone show a ready hunter; tired/cold choices not supported."
+   },
+   {
+    "q": "How does the tone of the volcano article change? Say it with proof.",
+    "ok": "yes"
+   },
+   {
+    "q": "Why does the writer say the wind howled, not blew?",
+    "ok": "yes"
+   },
+   {
+    "q": "What tone do howled, crashed and rattled set?",
+    "ok": "yes"
    }
   ],
   "mustFix": [],

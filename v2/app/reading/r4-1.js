@@ -30,7 +30,8 @@ var CH = [
   '“The mice say your wheat is not me\'usar,” he said. “You did not take maaser.” The people promised to take maaser. The mice never came back.',
   'In another town, the wells dried up. Rabbi Pinchas asked, “Are you careful with maaser?” They were not. They promised to keep maaser. The wells filled up again.'
 ];
-GRU({
+RDU({
+  pages: CH, pics: ['/pics/golden-barley-field-close.webp','/pics/golden-barley-field-close.webp','/pics/grain-spilling-from-sack.webp','/pics/grain-spilling-from-sack.webp','/pics/px-mice.webp','/pics/px-mice.webp','/pics/deep-empty-pit-looking-down.webp','/pics/deep-empty-pit-looking-down.webp'],
   id: 'rd-r4-1', code: 'RDG.L04.01', game: { game: 'word-tower', skill: 'RDG.L04.01' }, shufPicks: true,
   grower: { label: 'Story shelf', slots: 40 },
   skill: 'I can prove my answer with a sentence from the story.',

@@ -8,6 +8,9 @@ WSU({
 "id": "g2-ws30",
 "skill": "I can spell long words with an r part.",
 "builds": "Unit 29: long words with ai and ay; Units 17-20: er, ir, ur, or, ar",
+"scene": {"pic": "/pics/ws-u30-garden.webp", "alt": "Zaidy points up at the stars from a garden table with a lantern", "places": [{"x": 17, "y": 85, "w": 29, "h": 20}, {"x": 50, "y": 85, "w": 29, "h": 20}, {"x": 83, "y": 85, "w": 29, "h": 20}], "at": {"x": 22, "y": 30, "w": 36}, "grows": {"pieces": ["/pics/ws-cut-star.webp"], "size": 3, "n": 10, "at": [[5, 8, 0], [15, 15, 0], [28, 6, 0], [38, 20, 0], [10, 30, 0], [25, 48, 0], [45, 8, 0], [8, 55, 0], [32, 62, 0], [18, 72, 0]]}},
+"today": "Long words with er, ar and air.",
+"reteach": {"way": "clap the parts; find the r part", "teach": [{"label": "garden", "title": "Clap <em>gar-den</em>.", "parts": ["gar", "den"], "notes": ["gar: ar, as in car.", "den."], "end": "<b>garden</b>."}, {"label": "dinner", "title": "Clap <em>din-ner</em>.", "parts": ["din", "ner"], "notes": ["din.", "ner: er at the end."], "end": "<b>dinner</b>."}]},
 "say": {
 "jumper": "jum · per",
 "higher": "high · er",
@@ -19,11 +22,12 @@ WSU({
 "market": "mar · ket",
 "hairy": "hair · y"
 },
+"tryActs": ["parts", "gap:0", "sort", "sent", "parts", "fix:2"],
 "groups": [
 {
-"bin": "/er/, as in her",
-"tap": "/er/ at the end",
-"tapSay": "Tap the words that end with /er/.",
+"bin": "er, as in her",
+"tap": "the er sound",
+"tapSay": "Tap the words that end with er.",
 "blank": "(er|or)$",
 "words": [
 "jumper",
@@ -34,9 +38,9 @@ WSU({
 ]
 },
 {
-"bin": "/ar/, as in car",
+"bin": "ar, as in car",
 "tap": "ar",
-"tapSay": "Tap the words with /ar/, like car.",
+"tapSay": "Tap the words with ar, like car.",
 "blank": "ar",
 "words": [
 "star",
@@ -46,9 +50,9 @@ WSU({
 ]
 },
 {
-"bin": "/air/, as in pair",
+"bin": "air, as in pair",
 "tap": "air",
-"tapSay": "Tap the words with /air/, like pair.",
+"tapSay": "Tap the words with air, like pair.",
 "blank": "air",
 "words": [
 "hairy",
@@ -58,7 +62,7 @@ WSU({
 }
 ],
 "SENT": {
-"jumper": "Dovid is a good ___.",
+"jumper": "A good ___ can jump very high.",
 "higher": "Jump ___ than me!",
 "star": "I see a bright ___.",
 "starry": "It is a ___ night.",
@@ -67,13 +71,13 @@ WSU({
 "dinner": "We eat ___ at six.",
 "doctor": "The ___ checks my ears.",
 "market": "We get fruit at the ___.",
-"hairy": "The dog is big and ___."
+"hairy": "The bear is big and ___."
 },
 "CLUE": {
 "market": "a place to buy food",
 "doctor": "someone who helps the sick",
 "jumper": "a boy who jumps",
-"starry": "full of stars"
+"starry": "the night sky, with many lights"
 },
 "RHY": [
 [
@@ -148,7 +152,7 @@ WSU({
 ]
 ],
 "sortSay": "Tap 🔊 to hear it. Which r sound?",
-"sortHint": "/er/, /ar/ or /air/?",
+"sortHint": "er, ar or air?",
 "hook": {
 "label": "The garden",
 "title": "Star and garden.",
@@ -167,7 +171,7 @@ WSU({
 "hookb": {
 "kind": "pick",
 "say": "Which word has ar?",
-"show": "<p class=\"spsent\">/ar/, as in car.</p>",
+"show": "<p class=\"spsent\">ar, as in car.</p>",
 "opts": [
 "market",
 "better"
@@ -186,10 +190,10 @@ WSU({
 "den"
 ],
 "notes": [
-"gar. /ar/: write <b>ar</b>.",
-"den. Short e. Write <b>den</b>."
+"gar. ar: write <b>ar</b>.",
+"You hear den. Short e. Write <b>den</b>."
 ],
-"end": "Keep ar in one part: gar · den."
+"end": "Keep ar in one part: gar · den. Hair and chair have air."
 },
 {
 "label": "er",
@@ -199,10 +203,10 @@ WSU({
 "ner"
 ],
 "notes": [
-"din. Short i. The n closes it.",
-"ner. /er/ at the end: <b>er</b>."
+"You hear din. It ends with n. Short i.",
+"You hear ner. Write <b>ner</b>."
 ],
-"end": "/er/ at the end is most often er."
+"end": "The er sound at the end: most often er."
 },
 {
 "label": "or",
@@ -212,8 +216,8 @@ WSU({
 "tor"
 ],
 "notes": [
-"doc. Short o. The c closes it.",
-"tor. Here /er/ is <b>or</b>."
+"You hear doc. It ends with c. Short o.",
+"You hear tor. The er sound here is <b>or</b>."
 ],
 "end": "Doctor ends in or. Learn it."
 }
@@ -293,7 +297,7 @@ WSU({
 "w": "higher"
 },
 "done": {
-"say": "I can spell ar, er and or parts!",
+"say": "I can spell ar, er, or and air!",
 "pic": "/pics/ws-bg-park.webp",
 "alt": "A sunny park bench with balloons",
 "home": "Ask Ima or Abba to quiz you on the 10 words. Spell each one."

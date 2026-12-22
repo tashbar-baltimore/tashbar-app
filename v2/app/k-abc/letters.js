@@ -49,7 +49,22 @@ export function letter3D(ch, col = 0xFF5A8A, k = 1, r = 0.17) {
   return G;
 }
 /* a letter tile: a soft cream tile with a raised letter (for "slide it" and spelling) */
+/* a capital letter (Units 7: big and small letters, I, the first word of a sentence): the same cream tile, the letter printed on it */
+function capTile(ch, col) {
+  const G = new THREE.Group(), sh = new THREE.Shape(), w = 0.62, h = 0.72, r = 0.18;
+  sh.moveTo(-w + r, -h); sh.lineTo(w - r, -h); sh.quadraticCurveTo(w, -h, w, -h + r); sh.lineTo(w, h - r); sh.quadraticCurveTo(w, h, w - r, h); sh.lineTo(-w + r, h); sh.quadraticCurveTo(-w, h, -w, h - r); sh.lineTo(-w, -h + r); sh.quadraticCurveTo(-w, -h, -w + r, -h);
+  const g = new THREE.ExtrudeGeometry(sh, { depth: 0.22, bevelEnabled: true, bevelThickness: 0.06, bevelSize: 0.06, bevelSegments: 3 }); g.translate(0, 0, -0.11);
+  const tile = new THREE.Mesh(g, toon(0xFFFBF0, { rough: .4, clear: .6, emissive: 0x4A4030, ei: 0.5 })); tile.castShadow = true; G.add(tile);
+  const c = document.createElement('canvas'); c.width = 256; c.height = 300; const x = c.getContext('2d');
+  const F = '700 260px Andika, system-ui, sans-serif', draw = () => { x.clearRect(0, 0, 256, 300); x.fillStyle = '#' + new THREE.Color(col).getHexString(); x.textAlign = 'center'; x.textBaseline = 'alphabetic'; x.font = F;
+    x.lineJoin = 'round'; x.lineWidth = 14; x.strokeStyle = x.fillStyle; x.strokeText(ch, 128, 252); x.fillText(ch, 128, 252); };   /* a thick line, like the raised small letters */
+  draw(); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
+  try { document.fonts.load(F).then(() => { draw(); t.needsUpdate = true; }); } catch (e) {}   /* the school font may still be loading: draw again when it is in */
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(1.1, 1.29), new THREE.MeshBasicMaterial({ map: t, transparent: true })); m.position.z = 0.19; G.add(m);
+  G.userData.ch = ch; return G;
+}
 export function letterTile(ch, col = 0x2E6BE6) {
+  if (/^[A-Z]$/.test(ch)) return capTile(ch, col);
   const G = new THREE.Group(), sh = new THREE.Shape(), w = ch.length > 1 ? 0.98 : 0.62, h = 0.72, r = 0.18;
   sh.moveTo(-w + r, -h); sh.lineTo(w - r, -h); sh.quadraticCurveTo(w, -h, w, -h + r); sh.lineTo(w, h - r); sh.quadraticCurveTo(w, h, w - r, h); sh.lineTo(-w + r, h); sh.quadraticCurveTo(-w, h, -w, h - r); sh.lineTo(-w, -h + r); sh.quadraticCurveTo(-w, -h, -w + r, -h);
   const g = new THREE.ExtrudeGeometry(sh, { depth: 0.22, bevelEnabled: true, bevelThickness: 0.06, bevelSize: 0.06, bevelSegments: 3 }); g.translate(0, 0, -0.11);

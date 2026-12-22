@@ -17,6 +17,8 @@
    Builds on: Level 5, Lesson 6: compound sentences. Engine: gr-unit.js.
    Story: Book B4, The Map in Zeidy's Attic (after Havdalah, the box; the key taped under it in the attic). */
 var T = GR.tap, B = GR.build, So = GR.sort, P = GR.pick, W = GR.who, F = GR.find;
+var NC = ['Needs a comma', 'No comma'];
+var TA = 'Tap each word a comma goes after.';
 var CQ = 'Does it need a comma?', CQO = ['Yes: two whole sentences.', 'No: one subject, two verbs.', 'No: two subjects, one verb.'];
 var PR = 'Which one is punctuated right?', WG = 'Where does the comma go?', PUT = 'Build it. Put the comma where it goes.', ONLY = 'Build it. Use a comma only if needed.';
 var RO = 'What is it?', ROO = ['a run-on', 'one whole sentence', 'a fragment'];
@@ -79,7 +81,9 @@ GRU({
     P(CQ, '<b>Avrumi and Binyamin swept the attic.</b>', CQO, 2, 'Two subjects, one verb: <b>no comma</b>.'),
     P(CQ, '<b>The trunk was heavy but the boys lifted it.</b>', CQO, 0, 'Both sides are whole: a comma before <b>but</b>.'),
     P(CQ, '<b>Zeidy read the note and laughed.</b>', CQO, 1, 'One subject, two verbs: <b>no comma</b>.'),
-    T('The wind howled and the windows shook. Nosson held the lamp and Yehuda read the map.', ['howled', 'lamp'], 'Tap each word a comma goes after.', 'Two compound sentences: <b>howled, and</b> and <b>lamp, and</b>.')
+    T('The wind howled and the windows shook. Nosson held the lamp and Yehuda read the map.', ['howled', 'lamp'], 'Tap each word a comma goes after.', 'Two compound sentences: <b>howled, and</b> and <b>lamp, and</b>.'),
+    So('Sort: does it need a comma?', NC, [['The bell rang and the boys ran in.', 0], ['The bell rang and woke Zeidy.', 1], ['Avrumi and Nosson ran in.', 1], ['The lamp was lit but the room was cold.', 0]], 'A comma when both sides are whole: <b>rang, and the boys ran in</b>; <b>lit, but the room was cold</b>. No comma for one subject with two verbs, or two subjects with one verb.', { hint: 'Cover the joining word. Is each side a whole sentence?' }),
+    So('Sort: does it need a comma?', NC, [['Yehuda swept the floor and Tzvi washed the window.', 0], ['Yehuda swept the floor and washed the window.', 1], ['We can stay or we can go home.', 0], ['Zeidy and Abba carried the trunk.', 1]], 'A comma: <b>floor, and Tzvi washed</b>; <b>stay, or we can go</b>. No comma: one subject with two verbs, or two subjects with one verb.', { hint: 'Cover the joining word. Is each side a whole sentence?' })
   ],
   L2: [
     P(PR, '', ['The box was small, but the key was heavy.', 'The box was small but, the key was heavy.', 'The box, was small but the key was heavy.'], 0, 'The comma goes right before <b>but</b>.'),
@@ -87,7 +91,10 @@ GRU({
     P(PR, '', ['We can wait, or we can go up now.', 'We can wait or, we can go up now.', 'We can wait or we, can go up now.'], 0, 'The comma goes right before <b>or</b>.'),
     P(PR, '', ['Avrumi grabbed his coat, and ran out.', 'Avrumi grabbed his coat and ran out.', 'Avrumi, grabbed his coat and ran out.'], 1, 'One subject, two verbs: <b>no comma</b>.'),
     P(WG, '<b>Zeidy found the photo and Yehuda found the map.</b>', ['after photo', 'after Zeidy', 'after and'], 0, 'Right before <b>and</b>: <b>photo, and</b>.'),
-    P(WG, '<b>The ink had faded but the date was clear.</b>', ['after ink', 'after faded', 'after but'], 1, 'Right before <b>but</b>: <b>faded, but</b>.')
+    P(WG, '<b>The ink had faded but the date was clear.</b>', ['after ink', 'after faded', 'after but'], 1, 'Right before <b>but</b>: <b>faded, but</b>.'),
+    T('The map was torn but Zeidy fixed it. Nosson found the key and opened the box. The box was empty and the boys were sad.', ['torn', 'empty'], TA, 'Two compound sentences: <b>torn, but</b> and <b>empty, and</b>. <b>Nosson found the key and opened the box</b> has one subject: no comma.', { mark: 'find', hint: 'A comma only when both sides are whole sentences.' }),
+    T('Avrumi and Binyamin climbed up. The attic was dark and the floor creaked. We could go back or we could look around.', ['dark', 'back'], TA, 'Two compound sentences: <b>dark, and</b> and <b>back, or</b>. <b>Avrumi and Binyamin climbed up</b> has two subjects and one verb: no comma.', { mark: 'find', hint: 'A comma only when both sides are whole sentences.' }),
+    T('Zeidy opened the trunk and smiled. The photo was old but the faces were clear. Yehuda held the lamp and Tzvi read the date.', ['old', 'lamp'], TA, 'Two compound sentences: <b>old, but</b> and <b>lamp, and</b>. <b>Zeidy opened the trunk and smiled</b> has one subject: no comma.', { mark: 'find', hint: 'A comma only when both sides are whole sentences.' })
   ],
   L3: [
     B('The key was gold, and the box was silver.', PUT, 'Both sides are whole: <b>gold, and</b>.', [','], { show: sp('The key was gold and the box was silver.') }),
@@ -128,7 +135,8 @@ GRU({
     T('The light went out and the attic was dark. Avrumi found the switch and the bulb came on.', ['out', 'switch'], 'Tap each word a comma goes after.', 'Two compound sentences: <b>out, and</b> and <b>switch, and</b>.'),
     B('The map was old, but the ink was bright.', PUT, 'Both sides are whole: <b>old, but</b>.', [','], { show: sp('The map was old but the ink was bright.') }),
     B('Binyamin and Yehuda carried the box down.', ONLY, 'Two subjects, one verb: <b>no comma</b>.', [','], { show: sp('Binyamin and Yehuda carried the box down.') }),
-    W('Who is right?', '<b>Zeidy closed the trunk and the boys went home.</b> Does it need a comma?', ['Avrumi', 'Yes, after trunk<br>Both sides are whole sentences.'], ['Binyamin', 'No<br>And never gets a comma.'], 0, 'Cover <b>and</b>: <b>Zeidy closed the trunk</b> and <b>the boys went home</b> are both whole. <b>trunk, and</b>.', { c: ['Tzvi Hirsch', 'Yes, after Zeidy<br>A name needs a comma.'] })
+    W('Who is right?', '<b>Zeidy closed the trunk and the boys went home.</b> Does it need a comma?', ['Avrumi', 'Yes, after trunk<br>Both sides are whole sentences.'], ['Binyamin', 'No<br>And never gets a comma.'], 0, 'Cover <b>and</b>: <b>Zeidy closed the trunk</b> and <b>the boys went home</b> are both whole. <b>trunk, and</b>.', { c: ['Tzvi Hirsch', 'Yes, after Zeidy<br>A name needs a comma.'] }),
+    So('Sort: does it need a comma?', NC, [['The snow stopped and the sun came out.', 0], ['Binyamin and Yehuda built a snowman.', 1], ['Avrumi put on his boots and ran out.', 1], ['It was cold but we stayed outside.', 0]], 'A comma: <b>stopped, and the sun</b>; <b>cold, but we stayed</b>. No comma: two subjects with one verb, or one subject with two verbs.')
   ],
   done: { say: 'I can put the comma in its place!', pic: '/pics/core-c45-b4-ch6-tape.webp', alt: 'Taping the key back under the box in the attic',
     made: 'Zeidy\'s attic note, punctuated', home: 'Say a sentence with two whole parts. Where does the comma go?' }

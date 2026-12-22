@@ -7,7 +7,10 @@
   var PIC = { scene: '/pics/core-math-ops0502-today.webp', alt: 'A grandfather puts rugelach from a tray into small boxes for his grandsons', plate: '/pics/g2m-rugelach-plate.webp', plateAlt: 'A plate of rugelach',
     chaim: '/pics/core-f-cast-chaim.webp', dovid: '/pics/core-f-cast-dovid.webp', eli: '/pics/core-f-cast-eli.webp' };
   var Q = function (t) { return B(t.replace('?', '<span style="color:#e0452b">?</span>')); };
-  var ld = function (a, b, say) { var q = Math.floor(a / b), r = a % b; return { kind: 'ldiv', a: a, b: b, n: q, r: r, say: say || 'Divide ' + F(a) + ' ÷ ' + b + '.', short: F(a) + ' ÷ ' + b,
+  /* ON THE ORDER SHEET (G4-FIX 2026-12-22, check S1): every long division is worked on Zeidy's order sheet on the big table in the scene
+     (PV.workOn, it.on); a first-try right answer adds one more packed box along the front of the table. */
+  var SHEET = [26, 57, 76, 88];
+  var ld = function (a, b, say) { var q = Math.floor(a / b), r = a % b; return { kind: 'ldiv', act: true, on: SHEET, a: a, b: b, n: q, r: r, say: say || 'Divide ' + F(a) + ' ÷ ' + b + '.', short: F(a) + ' ÷ ' + b,
     why: F(a) + ' ÷ ' + b + ' = <b>' + F(q) + (r ? ' R ' + r : '') + '</b>. Check: ' + b + ' × ' + F(q) + (r ? ' + ' + r : '') + ' = ' + F(a) + '.' }; };
   var b2 = function () { for (;;) { var b = R(12, 79); if (b % 10) return b; } };
   var I = {
@@ -107,5 +110,7 @@
   } });
   G4.checkScreen(S, checkSet, box);
   G4.done(S, { say: 'Guess, times, take away, <em>bring down</em>!', pic: PIC.scene, alt: PIC.alt, title: 'Your Purim orders', home: 'A family drives 1,512 miles in 14 days. How far each day, the same each day?' }, box);
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [[PIC.scene, PIC.alt], [PIC.plate, PIC.plateAlt]], id: 'g5-div6b', skill: 'I can do long division by a 2-digit number, one place at a time.', builds: 'Guessing each digit with tens, and long division by 1 digit', grower: { label: 'Boxes packed', slots: 40 }, screens: S }); });
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ scene: { pic: PIC.scene, alt: PIC.alt,
+    grows: { pieces: ['/pics/m2-cut-wrapped-box.webp'], size: 4.5, n: 13, at: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map(function (i) { return [27 + i * 4.1, 94, 0]; }) } },   /* packed boxes along the front of the table */
+    shufPicks: true, photos: [[PIC.scene, PIC.alt], [PIC.plate, PIC.plateAlt]], id: 'g5-div6b', skill: 'I can do long division by a 2-digit number, one place at a time.', builds: 'Guessing each digit with tens, and long division by 1 digit', grower: { label: 'Boxes packed', slots: 40 }, screens: S }); });
 })();

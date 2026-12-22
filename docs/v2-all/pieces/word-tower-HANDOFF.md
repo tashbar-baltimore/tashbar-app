@@ -55,3 +55,33 @@ GAME6-1 is asked (GDIR score and review). While it waits: change 3 (progress: ea
 - 3L4 re-score of FIX2: 3 4 3 3 4 4 4 4 3 4; its 3 changes and 3 notes done at 14:22 UTC (big moving sea chart lower right at 1366, swell in the painting, crew line per message, bell and wave crash).
 - 3G re-score of FIX3: 3 4 4 4 3 4 4 4 4 4, 1 two-right (R4-5). Fixed at 14:35 UTC with zoom and tricks (FAST_MS 9 s, 5 tricks + Lighthouse legend, streak names, all cleared on a miss), the radio-is-broken opening, crew lines naming the danger.
 - Next: re-score (row GAME6-1-FIX4); then floors for r6-6..r6-10 as they are built (word-tower.js fails when a built lesson with game word-tower has no floor).
+
+## 2026-12-21 05:05 UTC, session_018i8rBufPMNMpzCDEAbRbME (took GAME6 over; quiet since 12-18 15:25)
+- **GAME6-1 cut-outs placed** (in art/ since 12-20; HANDOFF change 2, story and movement): the crew boys beside each message
+  (`game-wt-crew-1` pointing, `-2` cheering after a right, `-3` ducking after a miss; replaces the cropped ch6 face), the workboat
+  Shoshana sailing along the sea chart (`game-wt-workboat-1`; `-2` tied at the dock when the night is done; Captain Turner's boat keeps
+  its ch9 crop), Reb Shimon at the dock end of the chart with his lantern (`game-wt-reb-shimon-1`; `-2` cheering on a run of 3 and when the
+  boat is home; 1366 only, the phone has no room) and in How to do it (both sizes). The 2-cell sheets were cut into `-1`/`-2` files (new
+  catalog rows; the sheets stay, Harbour uses the workboat sheet).
+- Not given to the opening or payoff `who`: those paintings (ch5, ch12) already show Reb Shimon and the boys, so cut-outs would double them.
+- Checks: word-tower.js page plays pass at 1366 and 390; art.js 0 fails; looked at 1366 and 390.
+- 05:55 UTC: **floors R1-1, R1-2, R1-3** built for reading/r1-1..r1-3 (who and what; the spot and the time; bank words), 8 messages each,
+  in each lesson's question shapes and cast (Dov, Avi, Eli, Chaim, Zeidy, Ima, Abba). Rule 11 checked with check-read.js's `ok()` at
+  n = 16.5 (0 untaught words; heart words the, they; names), sentences at most 6 words, messages at most 12. half.js names the 3 lessons.
+  Also: R3-5's G7c fixed (the wrong lanterns are as long as the right one); `game-mistakes-baseline.json` word-tower 1 -> 0.
+  Checks: word-tower.js FAILS 0 (22 floors, 176 messages); half.js 0; game-mistakes 17 banks, none new; looked at R1-3 at 1366 and R1-2 at 390.
+- **Next:** a fresh review of the cut-outs and the 3 new floors (GAME6-ART-2), then its notes; floors for new reading lessons as RD builds them.
+
+## 2026-12-21 07:10 UTC: fresh review GAME6-ART-2 (`docs/v2-gallery/reviews/game6-art-2.json`) and its fixes
+- Review: ingredients 1-10 at 4, 11 (teaches) 3, words 1, feel 4; pairs r1-1 3, r1-2 4, r1-3 2. Two must-fixes (R1-3 items 4 and 7 had a second word that fit).
+- FIXED: R1-3 items 4 and 7; the word bank (pond, duck, net, fish) now shows on every R1-3 message card; every line on the words list (streak names, crew lines, boy lines, title, miss line, "What quacks", "Abba runs", R3-5 "Who is a message for?" and its lantern); the grower label is "trip home" (the end card reads "6 on the trip home"; the shared stage's "on the" wording belongs to the stage owner); R1-1 items 3, 5, 7 take their wrong lanterns from the message in the wrong role; the second miss on a floor opens How to do it by itself, and from a lesson it offers "Back to the lesson" (tested in `v2/tests/word-tower.js`).
+- 07:20 FIXED: R1-3 item 8 (the answer "ducks" was not a bank word; now "duck"); crew heads sit inside the card at 1366.
+- Still open (smaller): at 390 the crew is small and Reb Shimon is hidden; the payoff dock boat is white, not the orange workboat (art); the tower map is a plain list with Level 1 floors below the fold at 1366.
+- NEXT: the open list above, then a fresh review GAME6-ART-3.
+
+## 2026-12-21 09:00 UTC: fresh review GAME6-ART-3 (`docs/v2-gallery/reviews/game6-art-3.json`, version 588dca5a3) and its fixes
+- Review: ingredients 4 except 6 mistakes (3) and 11 teaches (3); words 3 (was 1); pairs r1-1 4, r1-2 4, r1-3 3. Two must-fixes.
+- FIXED: R1-3 item 4 ("Avi gets a fish with the ___.": only net fits); R1-1 item 8 asks "What does Avi get?" (a tap on "it" was judged wrong); R1-3 item 8 "Tap the bank word you see."; R1-2 item 7 answers are home / shul / the yard; no "A wave!" / "Whoa" / "Good aim!"; the miss line says what was wrong for each kind (fill-in: "That word does not make sense there"); How to do it says "Tap", and fill-in items get their own steps (read, try each bank word in the blank, tap the one that makes it true); fast-answer names are plain ("Fast and right!", "Quick read!" ...).
+- 09:20 FIXED: each Level 1 message (R1-1..R1-3) has its own miss reason (item [5], e.g. "Who is a person. Tap a name."), never holding the answer (tested).
+- Still open: per-item reasons for R2-R6 floors; the second miss is an offer to go back, not a send-back (same as Cable Car; HoS rule asks a send-back: decide for all games with the games core owner); "6 on the trip home" is the shared stage's end-card wording (stage owner); (09:40 FIXED: the medallion label sits inside the circle; the crew is bigger at 390.) At 390 Reb Shimon stays hidden and the miss banner sits over the top bar (the kit puts it there so the card stays in view); dock paintings show a white boat (art); the tower map is a plain list.
+- Preview page (with Cable Car), version 1b07f502e: https://claude.ai/artifact/SSiCwzzYeTHuVAwm5hemgz

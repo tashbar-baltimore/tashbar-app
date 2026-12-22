@@ -1,0 +1,39 @@
+{
+ "reviewer": "fresh agent (sixth review, Units 18, 22)",
+ "date": "2026-12-21",
+ "read": "v2/app/g5-words/ws18.js, ws22.js; g2-words/ws-unit.js (hearOf, spellHear, twinItem, sortItem, checkSet, Together line 314); snowline help.js loud/fit prompt and why; Snowline G5U18 and G5U22 items through SNOWBANK.item and SNOWHELP.prompt. Screenshots sh14/g5-words: Today, Watch me, Together, every Try and check at 1366; Try and check misses at 390.",
+ "r5_points": [
+  "Fixed: ws22 Together is now three sentence picks of the taught words (stationery, stationary, council against their twin and a misspelling); the old 'a thing or a place' hint is gone.",
+  "Fixed: ws22 spell items in Try and the check show the sentence (spellHear sent), so the meaning decides the spelling.",
+  "Not fixed: ws22 check twin picks (pray/prey/prai, waist/waste/wayst, council/counsel/councel) show NO sentence: checkSet deletes it.show from every 'spell' item, and twinItem is kind 'spell' with its sentence in show. On screen two tiles are right; only the spoken sentence decides.",
+  "Partly: ws18 sorts cut from 9 to 6 of 15 acts (Together 1, Try 3, check 2), with sentence spelling and a clue between; but Try 1 and 2 are the same sort back to back, and Together spells protest and conflict by ear, not the loud part.",
+  "Fixed: ws18 miss line capitalized ('First part loud: minute, combat.'); skill says 'say and spell'.",
+  "Fixed: G5U22 currant/current fits now decoy each other. Fixed: G5U18 reads cut 22 to 5.",
+  "Not done: G5U18 fits are still 20 plain vocabulary gaps (contest/content/insert) that never need the loud part; only 18 of 47 rounds (38%) are loud rounds, and those show the stress in capitals rather than asking him to hear it in a sentence."
+ ],
+ "units": {
+  "ws18": {
+   "answers": 5,
+   "words": 4,
+   "feel": 3,
+   "pair": 3,
+   "pics": 4,
+   "why": "Every stress key right (content happy -> last loud, subject a topic -> first loud, entrance a door -> first loud, refuse say no -> last loud); clue and sentence spellings right. Feel: the loud sort is still the only screen that practises the skill, 6 times, two in a row in Try; Watch me is a small numbered text list beside the picture. Pair: game has 18 loud rounds (good: DES-ert -> a sandy place / to leave), but 20 fits and 5 reads and 4 rhymes do not need the stress; under half the level is the skill."
+  },
+  "ws22": {
+   "answers": 4,
+   "words": 4,
+   "feel": 4,
+   "pair": 4,
+   "pics": 4,
+   "why": "Together, Try picks and sentence spellings now all decide spelling by meaning; keys right. Answers 4: in the check, the twin picks lose their sentence (checkSet deletes show), so pray and prey are both right on screen. Small repeats: Try 1 repeats Together 1 (stationery, same sentence); Try 5 and 6 are both poll. Game G5U22: 20 of 35 rounds are twin fits (all pairs matched); 11 reads by ear and 4 rhymes are off-skill. The blank tags on the seaside picture still hold nothing."
+  }
+ },
+ "fixes": [
+  "ws-unit.js (maker), checkSet + twinItem: keep the sentence on twin picks in the check (put it in it.sent like spellHear, or skip 'delete it.show' when TW[it.n]), so one tile is right on screen.",
+  "ws-unit.js (maker) + ws18.js: replace Try 2 sort (and Together spells of protest/conflict) with a loud pick in a sentence, like hookb ('I will present my project.' -> PRES-ent / pre-SENT); never two sorts in a row.",
+  "mk-ws.js (game) G5U18: turn the 20 fits into loud picks in a sentence (the same homograph in two sentences, which part is loud), so most rounds need the stress.",
+  "ws-unit.js (maker), Try with twins: never repeat the Together word or the same word twice in a row (stationery Together/Try 1; poll Try 5/6)."
+ ],
+ "overall": "Fail: ws18 (feel 3, pair 3). ws22 passes feel and pair, but answers 4 (check twin picks with no sentence) must be fixed first."
+}

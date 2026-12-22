@@ -1,131 +1,83 @@
-/* v2/app/g4-math/efr5.js: Level 4 Math, equivalent fractions by multiplying, and comparing fractions with different bottoms
+/* v2/app/g4-math/efr5.js: Grade 4 Math, equal fractions, and comparing fractions with different bottoms
    (program.json Level 4 "Equivalent fractions; compare and order", MATH.FRAC.L05.01; 4.NF.A.1-2).
-   I can make equal fractions by multiplying the top and the bottom, and compare fractions with different bottoms.
-   Builds on g3-math/frac3b (equal fractions on trays) and frac3d (compare with the same top or bottom).
-   Story: the pizza party; Dovid cuts the pizzas into smaller slices, and the boys check that every share stays fair.
-   Model: fraction bars (`fbar`): the top bar shows the fraction, his bar is cut smaller, he shades the same amount.
-   Kinds: fbar (shade the same), pad (the missing top; the missing bottom), pick (which is NOT equal: two equal ones and the add-1 trap), fcmp bare
-   (different bottoms: one bottom a multiple of the other, or one less and one more than half), findall (tap every fraction equal to ...), who.
-   Two-right test: every 'not equal' decoy is checked by cross-multiplying; every tap card that is wrong is checked the same way; compare items use
-   fcmp's own cross-multiplied sign, and the half items never land on exactly 1/2.
-   Mistake met head-on: adding the same number to the top and the bottom (1/2 = 2/3). Big moment: five pizza orders. */
+   I can find the same fraction with a new name, and compare fractions with different bottoms.
+   Builds on g3-math/frac3b (equal fractions) and frac3d (compare with the same bottom).
+   TEACH, PRACTICE, DEEPEN (seat L-45-G4FRAC, 2026-12-21; docs/TEACH-PRACTICE-DEEPEN.md 1b): the lesson only teaches and checks;
+   The River Run level W1 (steer to equal fractions on the river ropes) does the practice. One model in both: the rope across the river.
+   The unit world (rope.js): the River Run's dock, a rope of floats across the water; posts at 0 and 1, a float at every equal part.
+   Way 1, same place, new name: the rope is cut again into smaller parts (the old cut stays as gold marks); the place does not move,
+   so 2/3 sits on the 4th float of sixths: 2/3 = 4/6 (3 × 2 = 6, so 2 × 2 = 4). He taps the float under the gold mark.
+   Way 2, compare: put the first fraction on the rope of the second one's bottom; then the one farther along is more.
+   The mistake taught head-on (in the check): Eli adds 1 to the top and the bottom (1/2 = 2/3); he finds where 1/2 really is.
+   Teach it again, another way (L.reteach): count the floats: half of 8 floats is 4, so 1/2 = 4/8; then a fresh try.
+   Art: game-river-open-3 (the scene, from the River Run), the River Run cargo cut-outs (the grower on the quay). The rope, the
+   floats and the boat are drawn as clean interface over the water: they are the number line he works on. */
 (function () {
-  var R = PV.rnd;
-  var PIC = { scene: '/pics/core-math-frac0501-today.webp', alt: 'A boy cuts a pizza into smaller slices while his friend watches, next to another pizza already cut into slices',
-    end: '/pics/cheese-pizza-basil.webp', ealt: 'A cheese pizza with basil leaves',
-    chaim: '/pics/core-f-cast-chaim.webp', avi: '/pics/core-f-cast-avi.webp', shmuli: '/pics/core-f-cast-shmuli.webp', dovid: '/pics/core-f-cast-dovid.webp' };
-  var box = function (s) { return '<div style="text-align:center">' + s + '</div>'; };
-  var mix = function (a) { return a.slice().sort(function () { return Math.random() - .5; }); };
-  var eq = function (a, b, c, d) { return a * d === b * c; };
-  var sg = function (it) { it.n = it.a1 * it.b2 > it.a2 * it.b1 ? '>' : it.a1 * it.b2 < it.a2 * it.b1 ? '<' : '='; return it; };   /* the right sign, as fcmp works it out */
-  /* bars: rows of [top, bottom] drawn as fraction bars, all the same length */
-  var bars = function (rows) { return '<div class="fbars">' + rows.map(function (r) { return '<div class="fbrow"><span class="fbl">' + r[0] + '/' + r[1] + '</span><div class="fbar">' + PV.fbarH(r[1], r[0]) + '</div></div>'; }).join('') + '</div>'; };
-  /* [a, b, d]: a/b with d a multiple of b, d at most 12 */
-  var PAIRS = [[1, 2, 6], [1, 2, 8], [1, 2, 10], [1, 2, 12], [1, 3, 6], [2, 3, 6], [1, 3, 9], [2, 3, 9], [2, 3, 12], [1, 4, 8], [3, 4, 8], [3, 4, 12], [1, 4, 12], [2, 5, 10], [3, 5, 10], [4, 5, 10], [1, 6, 12], [5, 6, 12]];
+  var R = PV.rnd, B = RO.big;
+  var Q = function (t) { return B(t.replace('?', '<span style="color:#e0452b">?</span>')); };
+  var END = { pic: '/pics/game-river-timber-yard.webp', alt: 'A timber yard on the river bank among pine hills, with the river boat at its small dock' };
+  /* [a, b, d]: a/b, and d a multiple of b, at most 12 */
+  var PAIRS = [[1, 2, 4], [1, 2, 6], [1, 2, 8], [1, 2, 10], [1, 2, 12], [1, 3, 6], [2, 3, 6], [2, 3, 12], [1, 3, 12], [1, 4, 8], [3, 4, 8], [3, 4, 12], [1, 4, 12], [2, 5, 10], [3, 5, 10], [4, 5, 10], [1, 6, 12], [5, 6, 12]];
+  var why1 = function (a, b, d) { var k = d / b; return b + ' × ' + k + ' = ' + d + ', so ' + a + ' × ' + k + ' = ' + a * k + '. <b>' + a + '/' + b + ' = ' + a * k + '/' + d + '</b>. Same place, new name.'; };
   var I = {
-    cover: function (p) { p = p || PV.pick(PAIRS); var a = p[0], b = p[1], d = p[2], n = a * d / b;
-      return { kind: 'fbar', a: a, b: b, d: d, n: n, say: 'Shade the same as ' + a + '/' + b + '.', short: a + '/' + b + ' = ?/' + d, why: 'Each ' + (b === 2 ? 'half' : 'piece') + ' of ' + b + ' is ' + d / b + ' small pieces. ' + a + ' × ' + d / b + ' = <b>' + n + '/' + d + '</b>.' }; },
-    top: function (p) { p = p || PV.pick(PAIRS); var a = p[0], b = p[1], d = p[2], k = d / b, n = a * k;
-      return { kind: 'pad', n: n, max: 2, say: 'Find the missing top.', show: G4.big(a + '/' + b + ' = ?/' + d), short: a + '/' + b + ' = ?/' + d, why: b + ' × ' + k + ' = ' + d + '. So ' + a + ' × ' + k + ' = <b>' + n + '</b>. ' + a + '/' + b + ' = ' + n + '/' + d + '.' }; },
-    bot: function () { var p = PV.pick(PAIRS), a = p[0], b = p[1], k = p[2] / b, c = a * k, n = b * k;
-      return { kind: 'pad', n: n, max: 2, say: 'Find the missing bottom.', show: G4.big(a + '/' + b + ' = ' + c + '/?'), short: a + '/' + b + ' = ' + c + '/?', why: a + ' × ' + k + ' = ' + c + '. So ' + b + ' × ' + k + ' = <b>' + n + '</b>. ' + a + '/' + b + ' = ' + c + '/' + n + '.' }; },
-    /* which is NOT equal: two real ones (× k, × m) and the add-1 trap */
-    not: function () { var b = PV.pick([2, 3, 4, 5]), a = R(1, b - 1), ks = mix([2, 3, 4]).slice(0, 2), e1 = [a * ks[0], b * ks[0]], e2 = [a * ks[1], b * ks[1]], k = PV.pick([2, 3]),
-        /* the trap changes kind (MISTAKES 3d): add the same to both, multiply only the top, or only the bottom; never equal to a/b */
-        traps = [[[a + 1, b + 1], 'adds 1 to each'], [[a + 2, b + 2], 'adds 2 to each'], [[a * k, b], 'multiplies only the top'], [[a, b * k], 'multiplies only the bottom']].filter(function (t) { return !eq(t[0][0], t[0][1], a, b); }), T = PV.pick(traps), t = T[0];
-      return { kind: 'pick', say: 'Which one is <em>not</em> equal to ' + a + '/' + b + '?', show: G4.big(a + '/' + b), opts: [t.join('/'), e1.join('/'), e2.join('/')], right: 0, n: t.join('/'), short: 'not ' + a + '/' + b,
-        why: e1.join('/') + ' and ' + e2.join('/') + ' multiply the top and the bottom by the same number. <b>' + t.join('/') + '</b> ' + T[1] + ': a new size.' }; },
-    /* compare: b2 a multiple of b1; the sign comes from fcmp (cross-multiplied) */
-    cmp: function () { var b1 = PV.pick([2, 3, 4, 5, 6]), k = R(2, Math.floor(12 / b1)), b2 = b1 * k, a1 = R(1, b1 - 1), a2 = R(1, b2 - 1), s = a1 * k > a2 ? 'more than' : a1 * k < a2 ? 'less than' : 'equal to', sw = R(0, 1);
-      var w = a1 + '/' + b1 + ' = ' + a1 * k + '/' + b2 + '. ' + a1 * k + '/' + b2 + ' is ' + s + ' ' + a2 + '/' + b2 + '.';
-      return sg(sw ? { kind: 'fcmp', bare: true, a1: a2, b1: b2, a2: a1, b2: b1, say: 'Compare. Tap <, = or >.', short: a2 + '/' + b2 + ' ? ' + a1 + '/' + b1, why: w }
-        : { kind: 'fcmp', bare: true, a1: a1, b1: b1, a2: a2, b2: b2, say: 'Compare. Tap <, = or >.', short: a1 + '/' + b1 + ' ? ' + a2 + '/' + b2, why: w }); },
-    /* compare with one half: one fraction less than half, one more, bottoms not multiples of each other */
-    half: function () { var B = mix([5, 6, 8, 10]).slice(0, 2), lo = function (b) { return R(1, Math.ceil(b / 2) - 1); }, hi = function (b) { return R(Math.floor(b / 2) + 1, b - 1); }, a1 = lo(B[0]), a2 = hi(B[1]), sw = R(0, 1);
-      var w = a1 + '/' + B[0] + ' is less than half (half of ' + B[0] + ' is ' + B[0] / 2 + '). ' + a2 + '/' + B[1] + ' is more than half (half of ' + B[1] + ' is ' + B[1] / 2 + ').';
-      return sg(sw ? { kind: 'fcmp', bare: true, a1: a2, b1: B[1], a2: a1, b2: B[0], say: 'Compare with one half. Tap <, = or >.', short: 'half ' + a2 + '/' + B[1], why: w }
-        : { kind: 'fcmp', bare: true, a1: a1, b1: B[0], a2: a2, b2: B[1], say: 'Compare with one half. Tap <, = or >.', short: 'half ' + a1 + '/' + B[0], why: w }); },
-    /* tap every fraction equal to a/b: 3 real ones, 3 traps (add the same, only the bottom grows, top and bottom swapped places) */
-    tap: function () { var p = PV.pick([[1, 2], [2, 3], [1, 3], [3, 4], [1, 4], [2, 5]]), a = p[0], b = p[1], ks = mix([2, 3, 4, 5]).slice(0, 3), right = ks.map(function (k) { return [a * k, b * k]; }),
-        cands = [[a + 1, b + 1], [a + 2, b + 2], [a, b * 2], [a * 2, b * 3], [a * 3, b * 2]].filter(function (f) { return f[0] < f[1] && !eq(f[0], f[1], a, b) && !right.some(function (r) { return r[0] === f[0] && r[1] === f[1]; }); }).filter(function (f, i, A) { return A.findIndex(function (g) { return g[0] === f[0] && g[1] === f[1]; }) === i; }),
-        wrong = mix(cands).slice(0, 3), all = mix(right.concat(wrong)), card = function (f) { return '<span class="num">' + f[0] + '/' + f[1] + '</span>'; };
-      return { kind: 'findall', say: 'Tap every fraction equal to <em>' + a + '/' + b + '</em>.', cards: all.map(card), find: all.filter(function (f) { return eq(f[0], f[1], a, b); }).map(card), n: right.map(function (r) { return r.join('/'); }).join(', '), short: 'tap = ' + a + '/' + b,
-        why: right.map(function (r) { return r.join('/'); }).join(', ') + ': the top and the bottom are both times the same number.' }; }
+    /* tap the float that is the same place as a/b, on a rope cut in d */
+    same: function (p, help) { p = p ? RO.fresh(function () { return p; }) : RO.fresh(function () { return PV.pick(PAIRS); }); var a = p[0], b = p[1], d = p[2];
+      return RO.act({ W: 1, d: d, old: b, help: help, ans: a * d / b, say: a + '/' + b + ' = ?/' + d + '. Tap that float.', show: Q(a + '/' + b + ' = ?/' + d),
+        line: 'The gold marks cut the rope in ' + b + '.', short: a + '/' + b + ' = ?/' + d, pay: 'Same place!', why: why1(a, b, d) }); },
+    /* Eli's slip: he adds 1 to the top and the bottom */
+    eli: function () { var p = PV.pick([[1, 2, 6], [1, 2, 8], [1, 3, 6], [2, 3, 12], [1, 4, 8], [1, 2, 10]]), a = p[0], b = p[1], d = p[2];
+      return RO.act({ W: 1, d: d, old: b, ans: a * d / b, say: 'Eli says ' + a + '/' + b + ' = ' + (a + 1) + '/' + (b + 1) + '. Where is ' + a + '/' + b + ' really?', show: Q(a + '/' + b + ' = ?/' + d),
+        short: 'Eli ' + a + '/' + b, pay: 'Fixed!', why: 'Adding 1 to both moves the place. Multiply both instead. ' + why1(a, b, d) }); },
+    /* compare a1/b1 with a2/d: put a1/b1 on the d rope, then tap the sign */
+    cmp: function (help) { var q = RO.fresh(function () { var b1 = PV.pick([2, 3, 4, 6]), k = b1 === 3 ? PV.pick([2, 4]) : R(2, Math.floor(12 / b1)), a1 = R(1, b1 - 1), a2; do { a2 = R(1, b1 * k - 1); } while (a2 === a1 * k && Math.random() < .7); return [b1, k, a1, a2]; }),
+        b1 = q[0], k = q[1], d = b1 * k, a1 = q[2], a2 = q[3];
+      var m = a1 * k, want = m > a2 ? '>' : m < a2 ? '<' : '=', word = m > a2 ? 'more than' : m < a2 ? 'less than' : 'the same as';
+      return RO.act({ W: 1, d: d, old: b1, help: help, ans: m, flag: { k: a2, text: a2 + '/' + d }, say: 'Which is more, ' + a1 + '/' + b1 + ' or ' + a2 + '/' + d + '?', show: Q(a1 + '/' + b1 + '  ?  ' + a2 + '/' + d),
+        line: 'Put ' + a1 + '/' + b1 + ' on this rope first.', qline: 'Put ' + a1 + '/' + b1 + ' on the rope. Then tap the sign.', short: a1 + '/' + b1 + ' ? ' + a2 + '/' + d, pay: a1 + '/' + b1 + ' ' + want + ' ' + a2 + '/' + d,
+        then: { kind: 'sign', left: a1 + '/' + b1, right: a2 + '/' + d, want: want }, why: a1 + '/' + b1 + ' = ' + m + '/' + d + '. ' + m + '/' + d + ' is ' + word + ' ' + a2 + '/' + d + '. So <b>' + a1 + '/' + b1 + ' ' + want.replace('<', '&lt;').replace('>', '&gt;') + ' ' + a2 + '/' + d + '</b>.' }); }
   };
   var LEVELS = [
-    { name: 'Level 1: shade and find the top', n: 6, gen: function (k) { return [I.cover, I.top, I.cover, I.top, I.not, I.top][k](); } },
-    { name: 'Level 2: missing parts', n: 6, gen: function (k) { return [I.bot, I.top, I.tap, I.not, I.bot, I.cover][k](); } },
-    { name: 'Level 3: compare', n: 6, gen: function (k) { return [I.cmp, I.half, I.cmp, I.tap, I.half, I.cmp][k](); } }
+    { name: 'Same place, new name', n: 2, gen: function (k) { return I.same(PV.pick(PAIRS.filter(function (p) { return p[2] <= 8; })), k === 0); } },
+    { name: 'Smaller parts', n: 2, gen: function () { return I.same(PV.pick(PAIRS.filter(function (p) { return p[2] > 8; }))); } },
+    { name: 'Which is more?', n: 2, gen: function (k) { return I.cmp(k === 0); } }
   ];
-  var checkSet = function () { return [I.cover(), I.top(), I.bot(), I.not(), I.cmp(), I.half()]; };
-  var S = [], bx = { stars: 1 };
-  S.push({ id: 'hook', sec: 'warm', label: 'The pizza party', run: function (sc) {
-    PV.show(sc, STAGE.say('Dovid cuts the pizza into <em>smaller slices</em>.') + '<div class="scene"><img src="' + PIC.scene + '" alt="' + PIC.alt + '"><div class="side">' +
-      '<p>More boys came!</p><p>More slices, same pizza.</p><p>Is every share still fair?</p></div></div>');
-    PV.next('Let\'s see');
+  var checkSet = function () { return [I.same(), I.same(), I.eli(), I.cmp(), I.cmp(), I.same()]; };
+  var S = [], box = { stars: 1 };
+  S.push({ id: 'hook', sec: 'warm', label: 'Today', run: function (sc) {
+    PV.show(sc, STAGE.say('Today: <em>same place, new name</em>.') + '<p class="hline">A rope crosses the river. Each float marks one equal part.</p>');
+    RO.put({ W: 1, d: 4, labels: true, boat: 2, boatText: '2/4' }); PV.next('Let\'s start');
   } });
-  S.push({ id: 'hookb', sec: 'warm', label: 'The pizza party', run: function (sc) {
-    PV.ask(sc, { kind: 'fbar', a: 1, b: 2, d: 4, n: 2, say: 'Half a pizza. Now it is cut in 4. Shade the same.', why: 'Half is <b>2/4</b>: same pizza, more slices.', pay: '2/4!' }, 'learn', PV.go);
+  S.push({ id: 'review1', sec: 'warm', label: 'Warm-up', run: function (sc) { var d = PV.pick([4, 5, 6, 8]), a = R(1, d - 1);
+    PV.ask(sc, RO.act({ W: 1, d: d, ans: a, say: 'Warm-up. Tap ' + a + '/' + d + '.', show: Q(a + '/' + d), line: 'Count the floats from 0.', short: 'tap ' + a + '/' + d, why: 'Count ' + a + ' parts from 0: <b>' + a + '/' + d + '</b>.' }), 'learn', PV.go); } });
+  S.push({ id: 'teach1', sec: 'learn', label: 'Watch me: same place', run: function (sc) {
+    RO.watch(sc, 'Watch me: <em style="white-space:nowrap">2/3 = ?/6</em>.', [
+      { line: 'The rope is cut in 3. The boat is at 2/3.', rope: { W: 1, d: 3, labels: true, boat: 2, boatText: '2/3' } },
+      { line: 'Now cut each part in 2. That makes 6 parts.', rope: { W: 1, d: 6, old: 3, oldLabels: true, labels: true, ghost: 4 } },
+      { line: 'The boat does not move. It is on 4/6.', rope: { W: 1, d: 6, old: 3, oldLabels: true, labels: true, boat: 4, boatText: '4/6' } },
+      { line: '3 × 2 = 6. So 2 × 2 = 4. <b>2/3 = 4/6</b>.', rope: { W: 1, d: 6, old: 3, labels: true, boat: 4, boatText: '2/3 = 4/6' } }]);
   } });
-  S.push({ id: 'review1', sec: 'warm', label: 'Warm-up', run: function (sc) {
-    PV.ask(sc, { kind: 'fcmp', bare: true, a1: 3, b1: 8, a2: 5, b2: 8, n: '<', say: 'Warm-up! Same bottom. Tap <, = or >.', short: '3/8 ? 5/8', why: 'Same size pieces: 3 pieces is less than 5. <b>3/8 &lt; 5/8</b>.' }, 'learn', PV.go);
+  S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Find the gold mark. Tap the float under it.', false]; PV.ask(sc, I.same(PV.pick([[1, 2, 8], [3, 4, 8], [2, 3, 12], [1, 3, 6]]), true), 'learn', PV.go); } });
+  S.push({ id: 'teach2', sec: 'learn', label: 'Watch me: which is more', run: function (sc) {
+    RO.watch(sc, 'Watch me: <em>3/4 or 5/8</em>?', [
+      { line: 'The flag is at 5/8.', rope: { W: 1, d: 8, labels: true, flag: { k: 5, text: '5/8' } } },
+      { line: 'Where is 3/4? Fourths are the gold marks.', rope: { W: 1, d: 8, old: 4, oldLabels: true, labels: true, flag: { k: 5, text: '5/8' } } },
+      { line: '4 × 2 = 8, so 3 × 2 = 6. 3/4 = 6/8.', rope: { W: 1, d: 8, old: 4, labels: true, flag: { k: 5, text: '5/8' }, boat: 6, boatText: '6/8' } },
+      { line: '6/8 is past 5/8. So <b>3/4 &gt; 5/8</b>.', rope: { W: 1, d: 8, labels: true, flag: { k: 5, text: '5/8' }, boat: 6, boatText: '3/4 > 5/8' } }]);
   } });
-  S.push({ id: 'review2', sec: 'warm', label: 'Warm-up', run: function (sc) {
-    PV.ask(sc, { kind: 'fcmp', bare: true, a1: 1, b1: 3, a2: 1, b2: 6, n: '>', say: 'Warm-up! Same top. Tap <, = or >.', short: '1/3 ? 1/6', why: 'Cut in 3, each piece is bigger than cut in 6. <b>1/3 &gt; 1/6</b>.' }, 'learn', PV.go);
-  } });
-  S.push({ id: 'teach1', sec: 'learn', label: 'Learn: same share, new name', run: function (sc) {
-    G4.worked(sc, 'Cut every piece smaller. The <em>share stays the same</em>.', [bars([[1, 2]]), bars([[1, 2], [2, 4]]), bars([[1, 2], [2, 4], [4, 8]])],
-      ['One half.', 'Cut each half in 2: 2/4.', 'Cut each half in 4: 4/8.'], '1/2 = 2/4 = 4/8: <b>same share, new name</b>.');
-  } });
-  S.push({ id: 'teach2', sec: 'learn', label: 'Learn: multiply', run: function (sc) {
-    G4.worked(sc, 'Find the missing top: <em>2/3 = ?/12</em>.', [bars([[2, 3]]), bars([[2, 3]]), bars([[2, 3], [8, 12]])],
-      ['The bottom: 3 × 4 = 12.', 'Each third is cut in 4.', 'The top: 2 × 4 = 8.'], 'Multiply the top and the bottom by the <b>same number</b>.');
-  } });
-  S.push({ id: 'teach3', sec: 'learn', label: 'Learn: compare', run: function (sc) {
-    G4.worked(sc, 'Compare <em>3/4</em> and <em>5/8</em>.', [bars([[3, 4], [5, 8]]), bars([[6, 8], [5, 8]]), bars([[6, 8], [5, 8]])],
-      ['The bottoms differ. Make them the same.', '3/4 = 6/8.', '6/8 is more than 5/8.'], 'Same bottoms first. So <b>3/4 &gt; 5/8</b>.');
-  } });
-  S.push({ id: 'teach4', sec: 'learn', label: 'Learn: compare with half', run: function (sc) {
-    G4.worked(sc, 'Compare <em>3/8</em> and <em>4/6</em>.', [bars([[3, 8], [4, 6]]), bars([[3, 8], [4, 8]]), bars([[3, 6], [4, 6]])],
-      ['Think of one half.', 'Half of 8 is 4. 3/8 is less than half.', 'Half of 6 is 3. 4/6 is more than half.'], 'Less than half &lt; more than half. So <b>3/8 &lt; 4/6</b>.');
-  } });
-  S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Each piece of 3 is cut in 2.', true]; PV.ask(sc, I.cover([2, 3, 6]), 'learn', PV.go); } });
-  S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['What times 3 makes 12?', true];
-    PV.ask(sc, { kind: 'who', say: '2/3 = ?/12. Who\'s right?', show: G4.big('2/3 = ?/12'),
-      opts: [{ name: 'Avi', say: '11', pic: PIC.avi }, { name: 'Shmuli', say: '8', pic: PIC.shmuli }, { name: 'Chaim', say: '2', pic: PIC.chaim }], right: 1,
-      why: '3 × 4 = 12, so 2 × 4 = <b>8</b>. Avi added 9 to each. Chaim did not change the top.', pay: 'Shmuli multiplied both!' }, 'learn', PV.go); } });
-  S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Make the bottoms the same.', true]; PV.ask(sc, I.cmp(), 'learn', PV.go); } });
-  S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Multiply? Or add?', true]; PV.ask(sc, I.not(), 'learn', PV.go); } });
-  S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
-  /* five pizza orders */
-  var ORD = [
-    ['Table 1', function () { var it = I.cover([3, 4, 12]); it.say = 'Table 1 had 3/4 of a pizza. Now it is cut in 12. Shade the same.'; return it; }],
-    ['Table 2', function () { var it = I.top(); it.say = 'Table 2. Find the missing top.'; return it; }],
-    ['Table 3', function () { var it = I.cmp(); while (it.n === '=') it = I.cmp(); it.say = 'Table 3. Which share is bigger? Tap <, = or >.'; return it; }],
-    ['Table 4', function () { var it = I.not(); return it; }],
-    ['Table 5', function () { var it = I.bot(); it.say = 'Table 5. Find the missing bottom.'; return it; }]
-  ], oi = 0;
-  S.push({ id: 'big', sec: 'build', label: 'Pizza orders', run: function bigRun(sc) {
-    var o = ORD[oi], it = o[1](), hd = G4.bigHead(PIC.scene, PIC.alt, 'Five tables. Keep every share fair.'); window.__big = { ask: true }; STAGE.item(); it.pay = o[0] + ': fair!';
-    PV.ask(sc, it, 'learn', function (ok) { if (!ok) { bigRun(sc); return; } PV.log.product.push({ who: o[0], slip: String(it.short) }); oi++; if (oi < ORD.length) bigRun(sc); else PV.go(); }, hd);
-  } });
-  S.push({ id: 'oops', sec: 'build', label: 'What went wrong?', run: function (sc) {
-    PV.ask(sc, { kind: 'pick', say: 'Dovid says 1/2 = 2/3. What went wrong?', show: '<div style="display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap"><img src="' + PIC.dovid + '" alt="Dovid" style="width:84px;height:84px;border-radius:50%;object-fit:cover"><div style="min-width:240px">' + bars([[1, 2], [2, 3]]) + '</div></div>',
-      opts: ['He added 1 to the top and the bottom. Multiply instead.', 'He should add 2, not 1.', 'Thirds are bigger than halves.'], right: 0, n: 'added instead of multiplied',
-      why: 'Look at the bars: 2/3 covers more than 1/2. Adding changes the size. Multiplying keeps it.', pay: 'Multiply both!' }, 'learn', function () {
-      var it = I.top([1, 2, 6]); it.say = 'Fix it. 1/2 = ?/6.'; PV.ask(sc, it, 'learn', PV.go);
-    });
-  } });
-  S.push({ id: 'mixed', sec: 'mixed', label: 'Mixed review', run: function (sc) {
-    G4.mixed(sc, [
-      { kind: 'pick', say: 'An angle is 35°. What kind is it?', opts: ['Acute', 'Right', 'Obtuse'], right: 0, n: 'acute', short: '35°', why: 'Less than 90°: <b>acute</b>.' },
-      { kind: 'pad', n: 2, max: 1, say: 'A parallelogram: how many pairs of parallel sides?', show: G4.big('parallelogram'), short: 'parallelogram pairs', why: 'Top and bottom, left and right: <b>2</b>.' },
-      I.top(),   /* today's skill in the mixed review (MISTAKES 7) */
-      { kind: 'pad', n: 252, max: 3, say: 'Multiply.', show: G4.big('36 × 7 = ?'), short: '36 × 7', why: '30 × 7 = 210. 6 × 7 = 42. In all <b>252</b>.' },
-      I.cmp()
-    ]);
-  } });
-  G4.checkScreen(S, checkSet, bx);
-  G4.done(S, { say: 'Multiply top and bottom by the <em>same number</em>.', pic: PIC.end, alt: PIC.ealt, title: 'Your fair pizza tables', home: 'Cut a sandwich in 2, then in 4. Show someone 1/2 = 2/4.' }, bx);
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [[PIC.scene, PIC.alt]], id: 'g4-efr5', skill: 'I can make equal fractions by multiplying, and compare fractions with different bottoms.', builds: 'Equal fractions and comparing with the same top or bottom (Level 3)', grower: { label: 'Pizza slices', slots: 40 }, screens: S }); });
+  S.push({ id: 'we2', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Put the first one on the rope. Then compare.', false]; PV.ask(sc, I.cmp(true), 'learn', PV.go); } });
+  S.push({ id: 'practice', sec: 'practice', label: 'Your turn', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
+  G4.checkScreen(S, checkSet, box);
+  G4.done(S, { say: 'Same place, <em>new name</em>!', pic: END.pic, alt: END.alt, title: 'The ropes are ready', home: 'Fold a paper in 2, then in 4. Show 1/2 = 2/4.' }, box);
+
+  /* TEACH IT AGAIN, ANOTHER WAY: count the floats. Half of 8 floats is 4, so 1/2 = 4/8. Then a fresh try. */
+  var reteach = function (sc, back) {
+    RO.watch(sc, 'Let\'s see it <em>another way</em>.', [
+      { line: '1/2 is the middle of the rope.', rope: { W: 1, d: 2, labels: true, boat: 1, boatText: '1/2' } },
+      { line: 'Cut the rope in 8. Count to the middle.', rope: { W: 1, d: 8, old: 2, labels: true, ghost: 4 } },
+      { line: '1, 2, 3, 4 floats. <b>1/2 = 4/8</b>.', rope: { W: 1, d: 8, old: 2, labels: true, boat: 4, boatText: '1/2 = 4/8' } },
+      { line: 'Each half is cut in 4. 1 × 4 = 4, 2 × 4 = 8.', rope: { W: 1, d: 8, labels: true, boat: 4, boatText: '4/8' } },
+      { line: 'To compare, put both on one rope. Farther is more.', rope: { W: 1, d: 8, labels: true, flag: { k: 3, text: '3/8' }, boat: 4, boatText: '1/2 > 3/8' } }], 'Try again',
+      function () { PV.ask(sc, I.same(PV.pick([[1, 2, 6], [1, 3, 12], [3, 4, 8]]), true), 'learn', function () { back(); }); }, true);
+  };
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, scene: RO.SCENE, reteach: reteach, id: 'g4-efr5', skill: 'I can find the same fraction with a new name, and compare fractions with different bottoms.', builds: 'Equal fractions and comparing with the same bottom (Grade 3)', game: { game: 'river', skill: 'MATH.FRAC.L05.01', lv: 'W1' }, grower: { label: 'Cargo', slots: 16 }, screens: S }); });
 })();

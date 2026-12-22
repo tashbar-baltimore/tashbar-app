@@ -16,7 +16,7 @@
    Money: the stage shows the server's rates as PREVIEW only. Right or wrong: only MARKETBANK.judge says.
    THE HANDOFF (games/half.js): ?skill=<code>&from=lesson opens that lesson's shop; the end card's gold button is "Back to the lesson". */
 (function () {
-  var B = window.MARKETBANK, S = window.STAGE, K = window.GKIT, $ = function (q) { return document.querySelector(q); };
+  var B = window.MARKETBANK, S = window.STAGE, K = window.GKIT, ST = window.MKSTREET, $ = function (q) { return document.querySelector(q); };
   var JP = { cup: '/pics/kabc-pic-milk.webp', pint: '/pics/px-milk.webp', quart: '/pics/px-pitcher.webp' }, JA = { cup: 'a glass of milk', pint: 'a bottle of milk', quart: 'a pitcher' };   /* the lesson cap1's glass, bottle and pitcher */
   var HP = { pin: '/pics/px-pin.webp', feather: '/pics/soft-white-feather.webp', melon: '/pics/watermelon-cut-open.webp', pumpkin: '/pics/kabc-pic-pumpkin.webp' };
   var PIC = { square: '/pics/g1-market-square-bg.webp', tower: '/pics/g1-clock-tower-town-bg.webp', street: '/pics/g1-shabbos-street-bg.webp',
@@ -77,9 +77,16 @@
     jugmore: ['Count each one in cups.', '1 pint is 2 cups. 1 quart is 4 cups.', 'More cups holds more milk. The same cups: tap The same.'],
     heavy: ['Light things are weighed in ounces or grams.', 'Heavy things are weighed in pounds or kilograms.', 'Look at each thing. Is it light or heavy?']
   };
+  /* CHIZUK: the shared praise names what he did ("You found the right coins!") */
+  var WHAT = { len: 'the right ribbon', tset: 'the time', tread: 'the time', pay: 'the right coins', count: 'how much he has', put: 'the right spot',
+    units: 'how long it is', sides: 'the right sign', sname: 'the shape', smake: 'the shape', graph: 'it on the graph', bar: 'it on the graph',
+    barset: 'the bar', diff: 'how much longer', rdiff: 'how much longer', rread: 'the length', rcut: 'the right mark',
+    jug: 'the cups', jugfill: 'the cups', jugmore: 'which holds more', heavy: 'the right unit' };
   function howKey(e) { return (e.kind === 'tset' || e.kind === 'tread') && e.m % 30 ? e.kind + '5' : e.kind === 'pay' && e.change ? 'change' :
     e.kind === 'pay' && e.coinset && e.coinset.indexOf('q') >= 0 ? 'qpay' : e.kind === 'count' && e.coins.indexOf('q') >= 0 ? 'qcount' :
     e.kind === 'sname' && (e.g2 || e.opts.indexOf('quadrilateral') >= 0) ? 'sname2' : e.kind === 'graph' && e.q === 'all' ? 'graphall' : e.kind === 'graph' && e.q === 'set' ? 'gset' : e.kind === 'bar' && (e.q === 'two' || e.q === 'all') ? 'barall' : e.kind; }
+  /* MKT-DIME: the steps for THIS errand (its price, his coins); the fixed lists stay for every other kind */
+  function howFor(e) { return e && e.kind === 'pay' && !e.change ? B.paySteps(e.n, !!e.coinset) : e && e.kind === 'count' ? B.countSteps(e.coins) : HOW[howKey(e)] || []; }
   function hush() { if (K && K.hush) K.hush(); else S.speak(''); }
 
   /* ---------- the title, the story, the street map ---------- */
@@ -176,6 +183,7 @@
       '<div class="mk-guide"><img class="mk-shmuli" id="shmuli" src="' + PIC.pose.think + '" alt="Shmuli"><span class="mk-bub" id="bub"></span></div>' +
       '<img class="mk-walker" id="walker" src="' + PIC.pull + '" alt="">' +
       '<div class="mk-card" id="card"></div></div>';
+    if (ST) { ST.reset(); ST.pile(0, RUN); }
     place(); road(); hud();
     if (l.boss) { R.final = true; $('#play').classList.add('mk-final', 'mk-boss'); if (K) K.music.play('game-music-boss'); S.banner('<b>Before the clock strikes!</b> Every shop, one last time.'); say('Zeidy is waiting! Every shop once more, before the tower strikes four.', 'think'); }
     else { if (K) K.music.play('game-music-city'); S.banner('<b>' + esc(l.name) + '.</b>'); }
@@ -203,6 +211,13 @@
   function say(line, mood) { var b = $('#bub'), f = $('#shmuli'); if (!b) return; b.textContent = line; b.classList.remove('on'); if (line) { void b.offsetWidth; b.classList.add('on'); }
     if (f) { f.className = 'mk-shmuli ' + (mood || ''); var src = PIC.pose[mood] || PIC.pose.think; if (f.getAttribute('src') !== src) f.setAttribute('src', src); } }
 
+  /* REVIEW ONLY WHAT HE LEARNED (Meir 2026-12-22: clock questions after Coins are fine as review, so say so, and only when he has had it):
+     the earlier shop comes back when its lesson's check was passed on this device (tl2-day 'learn', written by the lesson stage) or he has
+     stars from that shop; its card says which lesson it is from. */
+  var FROM = { long: 'long and short', clock: 'clock', coins: 'coins', where: 'where is it', meas: 'measuring', shp: 'shapes', graph: 'graph',
+    time1: 'clock', money1: 'coins', money2: 'change', cap1: 'cups and pints', len1: 'inches', len2: 'centimeters', geo1: 'shapes', data1: 'graph' };
+  function learned(l) { var d = {}; try { d = JSON.parse(localStorage.getItem('tl2-day') || '{}') || {}; } catch (x) {}
+    return !!((d[l.lesson] || {}).learn || STARS[l.id]); }
   function next() {
     hush(); busy = false; var pl = $('#play'); if (pl) pl.classList.remove('mk-missing');
     if (R.done >= RUN) return end();
@@ -211,16 +226,18 @@
     var e = B.make(R.lv, R.done), rv = null;
     /* F1 (UPGRADE 2026-12-20, earlier skills come back): errands 3 and 7 come from the shop before this one (the final streets already mix them all) */
     if (!R.l.boss && (R.done === 2 || R.done === 6)) { var ls = B.levels.filter(function (x) { return !x.boss; }), at = ls.indexOf(R.l);
-      if (at > 0) { rv = ls[at - 1]; e = rv.make(3 + Math.floor(Math.random() * 5)); } }
+      if (at > 0 && learned(ls[at - 1])) { rv = ls[at - 1]; e = rv.make(3 + Math.floor(Math.random() * 5)); } }   /* only a skill he has learned (else today's skill again) */
     /* SOMETHING NEW (GREAT-GAMES 7): errand 4 is a Rush errand: Eli points, the card goes gold; right the first time, a golden parcel */
     var rush = R.done === RUSH && !R.rushed;
     cur = { e: e, missed: false, seq: ++R.k, a: null, t0: Date.now(), how: false, rush: rush, rev: rv ? rv.id : null, key: howKey(e) };
     S.item();
     var card = $('#card');
-    card.innerHTML = '<div class="mk-ask"><h2>' + esc(e.ask) + '</h2><button class="mk-say" aria-label="Hear it again">🔊</button></div>' + body(e);
+    var remind = rv ? 'Remember the ' + (FROM[String(rv.lesson).split('/')[1]] || 'last') + ' lesson?' : '';
+    card.innerHTML = (remind ? '<p class="mk-from">' + remind + '</p>' : '') + '<div class="mk-ask"><h2>' + esc(e.ask) + '</h2><button class="mk-say" aria-label="Hear it again">🔊</button></div>' + body(e);
     wire(e, card);
     card.classList.toggle('mk-rushcard', rush);
-    S.speak(e.ask); say(rush ? 'A rush errand! Get it right for a golden parcel!' : rv ? 'Zeidy needs one from ' + rv.name.replace(/^The /, 'the ').replace(/:.*$/, '') + ' too.' : e.change ? 'Eli needs his change.' : e.kind === 'pay' ? 'Zeidy wants ' + e.what + '.' : R.done ? 'Next errand!' : 'Zeidy\'s first errand!');
+    S.speak((remind ? remind + ' ' : '') + e.ask); say(rush ? (ST && !(K && K.still && K.still()) ? 'A goat on the road! Get it right to leap over!' : 'A rush errand! Get it right for a golden parcel!') : R.done === RUN - 1 ? 'Last errand! Zeidy is at the door!' : rv ? 'Zeidy needs one from ' + rv.name.replace(/^The /, 'the ').replace(/:.*$/, '') + ' too.' : e.change ? 'Eli needs his change.' : e.kind === 'pay' ? 'Zeidy wants ' + e.what + '.' : R.done ? 'Next errand!' : 'Zeidy\'s first errand!');
+    if (rush && ST) ST.goatIn();
     if (rush) { R.rushed = true; if (K) K.sound('sfx-bell-1', 0.5); }   /* no banner: it covered the question (M5-REV1); Shmuli says it and the card goes gold */
     card.querySelector('.mk-say').onclick = function () { S.speak(e.ask); };
     card.classList.remove('mk-in'); void card.offsetWidth; card.classList.add('mk-in');
@@ -372,10 +389,12 @@
     if (busy) return; busy = true;
     var v = B.judge(cur.e, a);   /* THE JUDGE decides, never the screen */
     if (v.ok) {
-      el && el.classList && el.classList.add('mk-ok'); S.right(el); if (!cur.missed) R.firsts++;
+      el && el.classList && el.classList.add('mk-ok'); S.right(el, { what: WHAT[cur.e.kind] || 'it' }); if (!cur.missed) R.firsts++;
       if (K) { K.sound(R.l.shop === 'clock' ? 'sfx-bell-2' : R.l.shop === 'stall' ? 'sfx-coin-3' : 'game-sfx-crystal', 0.6); setTimeout(function () { K.sound('game-sfx-step', 0.4); }, 300); }
       if (cur.rush && !cur.missed) { R.gold.push(R.done); S.banner('<b>Golden parcel!</b>'); if (K) K.sound('game-sfx-crystal', 0.7); }
+      var leap = cur.rush && !cur.missed && ST && ST.goat;
       R.done++; road(); hud();
+      if (ST) { ST.right({ first: !cur.missed, done: R.done, milestone: !cur.missed && STREAK[S.streak] ? S.streak : 0 }); ST.pile(R.done, RUN); }
       try { localStorage.setItem('mk-parcels', String((+localStorage.getItem('mk-parcels') || 0) + 1)); } catch (x) {}
       if (K && !cur.missed && S.streak > 1) K.sound('sfx-combo-' + Math.min(5, S.streak - 1), 0.4);   /* the streak climbs in sound */
       var lamp = document.querySelector('.mk-lamp[data-i="' + (R.done - 1) + '"]'); if (lamp) { lamp.classList.add('flare'); }
@@ -383,13 +402,14 @@
       var fr = $('#front'); if (fr) { fr.classList.remove('yes'); void fr.offsetWidth; fr.classList.add('yes'); }   /* the shop in the street answers (3G's note for a 5) */
       say(cur.missed ? AGAIN : RIGHT[R.done % RIGHT.length], 'happy');
       var zoom = !cur.missed && !cur.how && Date.now() - cur.t0 < QUICK;
-      if (zoom) { R.quick++; trick(R.quick % 4 === 0); } else R.quick = 0;
+      if (zoom) { R.quick++; if (!leap) trick(R.quick % 4 === 0); } else R.quick = 0;   /* the goat leap is its own trick */
       if (!cur.missed && STREAK[S.streak]) { S.banner('<b>' + STREAK[S.streak] + '</b>'); if (K) K.sound('sfx-streak-3', 0.5); }
       var p = $('#play'); p.classList.remove('mk-roll'); void p.offsetWidth; p.classList.add('mk-roll');
       setTimeout(next, cur.missed ? 1400 : zoom ? 600 : 1100);
     } else {
       cur.missed = true; R.misses++; S.wrong(el); hud();
-      R.done = Math.max(0, R.done - (R.l.boss ? 2 : 1)); road();   /* the wagon jolts back one shop (two on the last street, REV2/REV3: the clock is against him); its lamps go out */
+      if (ST) ST.miss();   /* the top parcel tumbles off; a goat on the road bumps the wagon */
+      R.done = Math.max(0, R.done - (R.l.boss ? 2 : 1)); road(); if (ST) ST.pile(R.done, RUN);   /* the wagon jolts back one shop (two on the last street, REV2/REV3: the clock is against him); its lamps go out */
       var w = $('#play'); w.classList.remove('mk-jolt'); void w.offsetWidth; w.classList.add('mk-jolt');
       say('', 'sad');   /* one line of words on a miss (RULES 15): the bar's */
       setTimeout(function () { show(v, a); }, 250);
@@ -414,7 +434,7 @@
       line = e.trap ? 'Line up the ends first!' : (e.most ? 'That one is not the longest.' : 'That one is not the shortest.'); }
     if (e.kind === 'tset') { var g = $('#ghost'); hands(v.right, ['gh', 'gm']); if (g) g.classList.add('on'); line = 'The hands go where they glow.'; }
     if (e.kind === 'tread') { var t = document.querySelector('.mk-pick[data-v="' + v.right + '"]'); if (t) t.classList.add('mk-glow'); line = 'The long hand tells the minutes. Where is it?'; }
-    if (e.kind === 'pay') { line = e.change ? 'You gave ' + v.have + '¢. Count up from ' + e.price + '¢ to 100¢.' : 'You paid ' + v.have + '¢. The price is ' + e.n + '¢.'; }
+    if (e.kind === 'pay') { line = e.change ? 'You gave ' + v.have + '¢. Count up from ' + e.price + '¢ to 100¢.' : 'You paid ' + v.have + '¢. That is ' + (v.have > e.n ? 'too much' : 'not enough') + ' for ' + e.n + '¢.'; }
     if (e.kind === 'rread' || e.kind === 'rdiff' || e.kind === 'bar') { var rp = document.querySelector('.mk-pick[data-v="' + v.right + '"]'); if (rp) rp.classList.add('mk-glow');
       line = e.kind === 'rread' ? (e.s ? 'It starts at ' + e.s + ', not 0. Count the jumps.' : 'Read the mark at the end.') : e.kind === 'rdiff' ? 'Red is ' + e.a + '. Blue is ' + e.b + '. Take ' + e.b + ' away from ' + e.a + '.' : e.q === 'more' ? 'Count from the top of the short one to the top of the tall one.' : 'Look across from the top of the bar.'; }
     if (e.kind === 'rcut') { var rt = document.querySelector('.mk-tk[data-v="' + v.right + '"]'); if (rt) rt.classList.add('mk-glow'); line = 'Start at 0 and count the jumps.'; }
@@ -436,12 +456,12 @@
     var pl = $('#play'); if (pl && innerWidth >= 760) pl.classList.add('mk-missing');   /* the card lifts above the bar, so he sees what glows */
     /* TEACH, PRACTICE, DEEPEN (HoS 2026-12-20): the same mistake twice in a run sends him back to the teaching for it before the next errand */
     var key = howKey(e); R.mk = R.mk || {}; R.mk[key] = (R.mk[key] || 0) + 1;
-    var go = R.mk[key] >= 2 ? function () { R.mk[key] = 0; teachAgain(key); } : function () { next(); };
+    var go = R.mk[key] >= 2 ? function () { R.mk[key] = 0; teachAgain(key, e); } : function () { next(); };
     if (K) K.miss({ line: line, at: innerWidth < 760 ? 'top' : undefined, howTo: function (h) { why(h); }, onGo: go });
     else go();
   }
-  function teachAgain(key) {
-    var st = HOW[key] || [], d = document.createElement('div'); d.className = 'mk-why mk-again';
+  function teachAgain(key, e) {
+    var st = howFor(e), d = document.createElement('div'); d.className = 'mk-why mk-again';
     d.innerHTML = '<div><h3>Let us learn it again</h3><p class="mk-againline">You missed this kind two times. Here is how.</p><ol>' + st.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ol><button class="mk-gold">Got it</button></div>';
     document.body.appendChild(d); S.speak('Let us learn it again. ' + st.join(' '));
     if (FROM) try { window.parent.postMessage({ type: 'half-teach', game: 'market', skill: R.l.skill, kind: key }, location.origin); } catch (x) {}   /* for the shared send-back (F4): the lesson may reopen its teaching */
@@ -449,7 +469,7 @@
     d.querySelector('button').onclick = function () { d.remove(); hush(); next(); };
   }
   function why(h) {
-    cur.how = true; var st = HOW[howKey(cur.e)] || [], d = document.createElement('div'); d.className = 'mk-why';
+    cur.how = true; var st = howFor(cur.e), d = document.createElement('div'); d.className = 'mk-why';
     d.innerHTML = '<div><h3>How to do it</h3><ol>' + st.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ol><button class="mk-gold">Got it</button></div>';
     document.body.appendChild(d); S.speak(st.join(' '));
     d.querySelector('button').onclick = function () { d.remove(); hush(); if (h) h.close(false); else next(); };
@@ -470,15 +490,19 @@
       if (FROM) $('#back').onclick = backToLesson;
       else { if (nx) $('#nx').onclick = function () { start(nx.id); }; $('#street').onclick = map; $('#redo').onclick = function () { start(R.lv); }; }
     };
+    var fin = function () {
     if (K) K.payoff({ bg: PIC.evening, alt: 'Market Street at sunset, every lamp lit, before Shabbos',
       who: [{ pic: PIC.pull, alt: 'Shmuli pulls the full wagon home', side: 'left', h: 44 }, { pic: PIC.pose.happy, alt: 'Shmuli cheers', side: 'right', h: 50 }],
       line: stars === 3 ? 'Every errand is done. Good Shabbos!' : 'The wagon made it home. Good Shabbos!', stars: stars, go: 'Next', onDone: card });
     else card();
+    };
+    /* G-MKT: every lamp on the street flares with sparks first (about a second; none in Calm) */
+    if (ST && !(K && K.still && K.still())) { ST.finale(); setTimeout(fin, 1100); } else fin();
   }
   function backToLesson() { hush(); window.parent.postMessage('half-done', location.origin); }
 
   window.addEventListener('resize', place);
-  window.__market = { B: B, state: function () { return { lv: R && R.lv, taught: R && R.taught || 0, done: R && R.done, firsts: R && R.firsts, cur: cur && { e: cur.e, missed: cur.missed, seq: cur.seq, a: cur.a, tray: cur.tray, rush: cur.rush }, gold: R && R.gold.length, rushed: R && R.rushed, quick: R && R.quick, tricks: R && R.tricks, stage: { firstTry: S.firstTry, cents: S.cents } }; }, map: function () { map(); } };
+  window.__market = { B: B, state: function () { return { lv: R && R.lv, taught: R && R.taught || 0, done: R && R.done, firsts: R && R.firsts, cur: cur && { e: cur.e, rev: cur.rev, missed: cur.missed, seq: cur.seq, a: cur.a, tray: cur.tray, rush: cur.rush }, gold: R && R.gold.length, rushed: R && R.rushed, quick: R && R.quick, tricks: R && R.tricks, stage: { firstTry: S.firstTry, cents: S.cents } }; }, map: function () { map(); } };
   /* the handoff: a 2.0 lesson opens its shop by itself (?lv=<id> or ?skill=<code>) */
   var want = Q.get('lv') || '', sk = Q.get('skill') || '';
   var lv = B.by[want] ? want : (B.levels.filter(function (l) { return l.skill === sk; })[0] || {}).id;

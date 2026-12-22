@@ -4,6 +4,8 @@
 
 **Status: SENT 2026-12-20 by seat WS3 (session_01MRZDZMAPpXnwDoENcex7qi) to the HoS's image account, subject "Picture order WS3-1: Level 3 Word Study unit scenes (28 pictures)". Waiting for arrival in the Tashbar Art Inbox (issue #1489).**
 
+**ARRIVED 2026-12-21 (Drive art inbox), 12 of 28:** units 1-12 (ws3-u01..u12) are in `art/pics/` (1100x619 webp) with catalog rows; the builder sets each as `scene.pic`. Units 13-28 not arrived yet. **ARRIVED 2026-12-21 15:38-15:48 UTC: units 13-28 and all 8 WS3-2 pieces; checked against each line, brought into `art/pics/` with catalog rows by session_018i8rBvbTFErWYRpi4WkiFq (scenes 1100x619, pieces 800x800 transparent). Orders WS3-1 and WS3-2 complete.**
+
 **What they are for:** 2.0 Word Study Level 3 (`v2/app/g3-words/ws1.js` ... `ws28.js`, plan in `docs/v2-all/pieces/word-study-WS3-HANDOFF.md`). The Level 3 world is Shabbos Street on a Friday: a wind in the night mixed up every sign and label, and the Shabbos Street Club fixes the street before Shabbos. Each unit is one place; the picture shows it "before" (empty bins, dark lamps, missing planks). With each first-try right answer a piece is added (pieces from the library `ws-w-*` where they fit; the few missing ones come in order WS3-2).
 
 **Every picture:** 1600 x 900 WebP or PNG, wide; the same warm watercolor storybook look as the Word Study pictures already made (references attached: `art/pics/ws-u05-paint.webp` for style, `art/pics/core-f-cast-b23.webp` and `art/pics/ws-pose-avi-point.webp` for the cast). Cast (the same in every picture): Avi (curly hair, green kippah), Chaim (tall, glasses, kippah), Dovid (small, maroon kippah, sneakers), Naftali (red hair, freckles, kippah), all with tzitzis. Boys and men only. No words, letters or numbers anywhere: every sign, tag and plaque is blank. Kosher food only. No other religions' symbols, no brands or logos.
@@ -55,3 +57,30 @@
 | WS3-2-6 | `ws3-g-berries.webp` | 15 fruit stand | A small green paper carton full of fresh strawberries and blueberries. |
 | WS3-2-7 | `ws3-g-violin.webp` | 6 music room | A violin with its bow, lying at a slight angle. |
 | WS3-2-8 | `ws3-g-lamp-lit.webp` | 4 street at dusk | The top of an old iron street lamp, glowing warm yellow, with a soft halo of light. |
+
+## Order WS3-3: Level 3 Word Study, growing pieces for 5 scenes (16 pictures)
+
+**ARRIVED 2026-12-21, in art/:** ws3-g-plane, ws3-g-crate, ws3-g-rainbow-jar, ws3-g-baseball, ws3-g-mitt, ws3-g-fishing-rod, ws3-g-jump-rope, ws3-g-swim-ring, ws3-g-kickboard, ws3-g-towel, ws3-g-lunchbox, ws3-g-backpack, ws3-g-sailboat, ws3-g-seaweed, ws3-g-raincoat, ws3-g-teapot (all 800x800, transparent); the builder uses them as growing pieces.
+
+**Why (fresh review `docs/v2-all/reviews/ws3-g3-r1.json`, 2026-12-21):** in units 2, 16, 17, 21 and 27 the scene grows by the same one or two pieces repeated eight times, with no link to the words ("feel" 3). These pieces are the unit's own words or the place's own things, so the place fills with what he spells. **Status: SENT 2026-12-21 by session_018i8rBvbTFErWYRpi4WkiFq, subject "Picture order WS3-3: Level 3 Word Study growing pieces (16 pictures)".**
+
+**Each:** 800 x 800, transparent background, one object filling most of the square, the same warm watercolor storybook look as `ws3-g-paintcan.webp` (attached). No people, no words or letters.
+
+| # | File name (art/pics/) | For | Prompt |
+|---|---|---|---|
+| WS3-3-01 | `ws3-g-plane.webp` | 2 paint shop | A small wooden toy airplane painted sky blue, seen from the side. |
+| WS3-3-02 | `ws3-g-crate.webp` | 2 paint shop | A small wooden crate with three paint brushes and a roller in it. |
+| WS3-3-03 | `ws3-g-rainbow-jar.webp` | 2 paint shop | A row of five small open paint jars in rainbow colors. |
+| WS3-3-04 | `ws3-g-baseball.webp` | 16 ball field | A baseball and a wooden bat lying crossed. |
+| WS3-3-05 | `ws3-g-mitt.webp` | 16 ball field | A brown leather baseball mitt. |
+| WS3-3-06 | `ws3-g-fishing-rod.webp` | 16 ball field | A simple fishing rod with a red and white float. |
+| WS3-3-07 | `ws3-g-jump-rope.webp` | 16 ball field | A jump rope with wooden handles, loosely coiled. |
+| WS3-3-08 | `ws3-g-swim-ring.webp` | 17 pool | A red and white swim ring. |
+| WS3-3-09 | `ws3-g-kickboard.webp` | 17 pool | A blue foam kickboard. |
+| WS3-3-10 | `ws3-g-towel.webp` | 17 pool | A folded striped beach towel. |
+| WS3-3-11 | `ws3-g-lunchbox.webp` | 21 bus | A green metal lunch box with a handle. |
+| WS3-3-12 | `ws3-g-backpack.webp` | 21 bus | A navy school backpack. |
+| WS3-3-13 | `ws3-g-sailboat.webp` | 27 seashore | A small sailboat with a white sail on calm water. |
+| WS3-3-14 | `ws3-g-seaweed.webp` | 27 seashore | A clump of green seaweed on a wet rock. |
+| WS3-3-15 | `ws3-g-raincoat.webp` | 27 seashore | A yellow raincoat on a wooden peg. |
+| WS3-3-16 | `ws3-g-teapot.webp` | 27 seashore | A round blue teapot on a small picnic blanket corner. |

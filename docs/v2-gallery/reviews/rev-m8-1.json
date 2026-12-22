@@ -1,0 +1,428 @@
+{
+ "reviewer": "fresh subagent, seat REV-M8",
+ "date": "2026-12-22",
+ "build": "aead7d703",
+ "batch": "M8-VERIFY-L68-REST, M8-VERIFY-M678-S1, M8-VERIFY-S1-FIX",
+ "method": "Read each of the 17 lesson files in v2/app/g8-math (identical at aead7d703 and HEAD; only pv.js and stage.css differ) and worked every generator and fixed item by hand, including the hook, warm-up, teach, together, ladder, big moment, oops, mixed and check sets; checked each game handoff in v2/app/games/half.js MAP against Sky Bridges bank.js (all 17 exist). Looked at 2-4 robot screenshots per lesson at 1366 and phone-size (390) ones for the plot lessons, and judged against the CLAUDE.md teaching standard (Khan Academy level, plain words), TEACH-PRACTICE-DEEPEN 1b and v2-gallery STANDARD.md. Shared stage pieces were not scored.",
+ "common": [
+  "Praise toasts ('10 in a row! +$1.00', 'That's real skill!', 'You looked carefully!'), coin animation and guide figure: not scored.",
+  "Money jar shows large 'preview' amounts in the robot run: not scored (server sets money).",
+  "Grower bar ('Tiles 8 of 40'): shared, not scored.",
+  "Nine lessons (fn9 solve9 sys9 root9 real9 slope9 line9 exp9 nonlin9) still have the full shape although a game follows: 1b / F6 open; scored '3 proven order' 3.",
+  "Shared big-moment line 'Step N: which one finds it?' is vague; scored words 3 in those nine.",
+  "Plot grids laid over busy photos and small at 390 (fn9, sys9, slope9, line9, nonlin9); slope9, line9, nonlin9 have no readout."
+ ],
+ "lessons": {
+  "g8-math/fn9": {
+   "scores": {
+    "1 skill stated": 5,
+    "2 builds on": 5,
+    "3 proven order": 3,
+    "4 every tap thinks": 4,
+    "5 words a weak reader gets": 3,
+    "6 How to do it": 5,
+    "7 right answers": 5,
+    "8 pictures": 3,
+    "9 frum/warm/kosher": 5,
+    "feel": 4,
+    "pair": 5,
+    "words": 3
+   },
+   "lowest score": 3,
+   "wrongAnswers": 0,
+   "why": "Every key worked by hand (out, table, back, step, term, whichRule, isFn, hook 62, big 62/42/12/36/57, oops 32, mixed) is right. Teaching is clear (fn9-1366-007-teach1) and the practice acts make him find the output (fn9-1366-031-practice). The plot grid sits over the boys' faces and is small at phone size (fn9-390-040), though a readout helps.",
+   "mustFix": [
+    "Full shape (18-item ladder, big moment, oops, mixed review) although a Sky Bridges level follows: breaks TEACH-PRACTICE-DEEPEN 1b (fix-list F6, still open): cut to warm-up, watch me/together, a short try of about 6, the check.",
+    "fn9.js big screen: Big-moment line 'Step N: which one finds it?' is vague for a weak reader: say what it finds (e.g. 'Which one gives the tiles?').",
+    "fn9.js plot items: move the grid box off the faces onto a plain part of the picture, larger at 390."
+   ],
+   "pass": true
+  },
+  "g8-math/solve9": {
+   "scores": {
+    "1 skill stated": 5,
+    "2 builds on": 5,
+    "3 proven order": 3,
+    "4 every tap thinks": 4,
+    "5 words a weak reader gets": 3,
+    "6 How to do it": 5,
+    "7 right answers": 5,
+    "8 pictures": 3,
+    "9 frum/warm/kosher": 5,
+    "feel": 4,
+    "pair": 5,
+    "words": 3
+   },
+   "lowest score": 3,
+   "wrongAnswers": 0,
+   "why": "All keys right (big 3/7/5/4/6, oops 5, mixed). The take-from-both-sides counter act (solve9-1366-030-teach6, 047-practice) is the math itself. The box art barely shows behind the x circles; Level 1 repeats A.like three times.",
+   "mustFix": [
+    "Full shape (18-item ladder, big moment, oops, mixed review) although a Sky Bridges level follows: breaks TEACH-PRACTICE-DEEPEN 1b (fix-list F6, still open): cut to warm-up, watch me/together, a short try of about 6, the check.",
+    "solve9.js big screen: Big-moment line 'Step N: which one finds it?' is vague for a weak reader: say what it finds (e.g. 'Which one gives the tiles?').",
+    "solve9.js LEVELS[0]: vary the three A.like slots; make the box art visible behind the x circles."
+   ],
+   "pass": true
+  },
+  "g8-math/sys9": {
+   "scores": {
+    "1 skill stated": 5,
+    "2 builds on": 5,
+    "3 proven order": 3,
+    "4 every tap thinks": 4,
+    "5 words a weak reader gets": 3,
+    "6 How to do it": 5,
+    "7 right answers": 5,
+    "8 pictures": 3,
+    "9 frum/warm/kosher": 5,
+    "feel": 4,
+    "pair": 5,
+    "words": 3
+   },
+   "lowest score": 3,
+   "wrongAnswers": 0,
+   "why": "All keys right (big 3/10/4/6/3, oops 3, mixed 6/4/25/33). Substitution/elimination are taught before use. The grid is laid over a busy bicycle photo (the code comment says a plain wall) and is tiny at 390 (sys9-390-041), readout present.",
+   "mustFix": [
+    "Full shape (18-item ladder, big moment, oops, mixed review) although a Sky Bridges level follows: breaks TEACH-PRACTICE-DEEPEN 1b (fix-list F6, still open): cut to warm-up, watch me/together, a short try of about 6, the check.",
+    "sys9.js big screen: Big-moment line 'Step N: which one finds it?' is vague for a weak reader: say what it finds (e.g. 'Which one gives the tiles?').",
+    "sys9.js plot box: move it onto a plain area (the comment's 'plain wall' is not true), bigger at 390."
+   ],
+   "pass": true
+  },
+  "g8-math/est9": {
+   "scores": {
+    "1 skill stated": 5,
+    "2 builds on": 5,
+    "3 proven order": 5,
+    "4 every tap thinks": 4,
+    "5 words a weak reader gets": 3,
+    "6 How to do it": 5,
+    "7 right answers": 5,
+    "8 pictures": 4,
+    "9 frum/warm/kosher": 5,
+    "feel": 4,
+    "pair": 5,
+    "words": 3
+   },
+   "lowest score": 3,
+   "wrongAnswers": 0,
+   "why": "Lean shape, keys right (tenth-nearest agrees with square-nearest given the 0.08 exclusion). Floor-tile acts make him build the squares. 'Tap the nearer square' does not show which ring is the bigger square's target (est9-1366-015-we3); the hook has no scene.",
+   "mustFix": [
+    "est9.js nearer-square item: label the two targets (e.g. '81' and '100' on each ring) and say 'Tap the square 95 is closer to.'",
+    "est9.js: remove dead ROOMS variable; give the hook the scene picture."
+   ],
+   "pass": true
+  },
+  "g8-math/rep9": {
+   "scores": {
+    "1 skill stated": 5,
+    "2 builds on": 5,
+    "3 proven order": 5,
+    "4 every tap thinks": 3,
+    "5 words a weak reader gets": 4,
+    "6 How to do it": 5,
+    "7 right answers": 5,
+    "8 pictures": 4,
+    "9 frum/warm/kosher": 5,
+    "feel": 3,
+    "pair": 5,
+    "words": 4
+   },
+   "lowest score": 3,
+   "wrongAnswers": 0,
+   "why": "Keys right (fractions, long division, barAct range, slideAct). But the skill, writing the repeating decimal as a fraction, is barely asked: barAct taps the repeating digits by looks and slideAct only presses x10 until digits line up, never asking the fraction (rep9-1366-008-we1, 019-we3). With a 1-digit repeat, x100 also lines up yet is marked 'Too far'.",
+   "mustFix": [
+    "rep9.js slideAct: after the line-up, ask the fraction (?/9 or ?/99) and the simplest form on a pad.",
+    "rep9.js practice and check: add I.mixed (a digit before the repeat).",
+    "rep9.js slideAct: accept any power that lines up for a 1-digit repeat, or only offer x10 there."
+   ],
+   "pass": false
+  },
+  "g8-math/pyth9": {
+   "scores": {
+    "1 skill stated": 5,
+    "2 builds on": 5,
+    "3 proven order": 5,
+    "4 every tap thinks": 4,
+    "5 words a weak reader gets": 4,
+    "6 How to do it": 5,
+    "7 right answers": 5,
+    "8 pictures": 4,
+    "9 frum/warm/kosher": 5,
+    "feel": 4,
+    "pair": 5,
+    "words": 4
+   },
+   "lowest score": 4,
+   "wrongAnswers": 0,
+   "why": "Keys right. The ladder/tape act is the theorem in his hands; the brick wall in pyth9-1366-021-we3 is jagged. In practice the runline shows a^2+b^2 vs v^2 on every tap so he can keep trying until it matches (quiet in the check).",
+   "mustFix": [
+    "pyth9.js runline in practice: show the sum only after Check, not on every tap.",
+    "pyth9.js: smooth the wall drawing."
+   ],
+   "pass": true
+  },
+  "g8-math/tran9": {
+   "scores": {
+    "1 skill stated": 5,
+    "2 builds on": 5,
+    "3 proven order": 5,
+    "4 every tap thinks": 4,
+    "5 words a weak reader gets": 4,
+    "6 How to do it": 5,
+    "7 right answers": 5,
+    "8 pictures": 4,
+    "9 frum/warm/kosher": 5,
+    "feel": 4,
+    "pair": 5,
+    "words": 4
+   },
+   "lowest score": 4,
+   "wrongAnswers": 0,
+   "why": "Keys right (flip/half/cw cells; which-move uses a scalene triangle). Moving the shape on the floor (tran9-1366-034-practice) is the skill. The 'which move' pick shows a small separate grid beside an empty floor picture (tran9-1366-027-we4).",
+   "mustFix": [
+    "tran9.js which-move pick: draw the two shapes on the floor picture instead of a small side grid."
+   ],
+   "pass": true
+  },
+  "g8-math/ang9": {
+   "scores": {
+    "1 skill stated": 5,
+    "2 builds on": 5,
+    "3 proven order": 5,
+    "4 every tap thinks": 4,
+    "5 words a weak reader gets": 4,
+    "6 How to do it": 5,
+    "7 right answers": 5,
+    "8 pictures": 4,
+    "9 frum/warm/kosher": 5,
+    "feel": 4,
+    "pair": 5,
+    "words": 4
+   },
+   "lowest score": 4,
+   "wrongAnswers": 0,
+   "why": "Geometry checked (sharp places 1,2,5,6; alternate 2&5, 3&4; same-side 2&4, 3&5; we4 place 5). Clear frame on the picture (ang9-1366-013-we1). Good lean lesson.",
+   "mustFix": [
+    "None required; keep."
+   ],
+   "pass": true
+  },
+  "g8-math/vol9": {
+   "scores": {
+    "1 skill stated": 5,
+    "2 builds on": 5,
+    "3 proven order": 5,
+    "4 every tap thinks": 5,
+    "5 words a weak reader gets": 4,
+    "6 How to do it": 5,
+    "7 right answers": 5,
+    "8 pictures": 5,
+    "9 frum/warm/kosher": 5,
+    "feel": 5,
+    "pair": 5,
+    "words": 4
+   },
+   "lowest score": 4,
+   "wrongAnswers": 0,
+   "why": "Keys right (levels, pour c*n/3, balls 4/4/1/1/8, cone r^2h/3, sphere 36/288). Pouring and filling acts make volume visible (vol9-1366-020-we4, 023-practice). Strongest of the batch.",
+   "mustFix": [
+    "None required."
+   ],
+   "pass": true
+  },
+  "g8-math/data9": {
+   "scores": {
+    "1 skill stated": 5,
+    "2 builds on": 5,
+    "3 proven order": 5,
+    "4 every tap thinks": 4,
+    "5 words a weak reader gets": 4,
+    "6 How to do it": 5,
+    "7 right answers": 5,
+    "8 pictures": 4,
+    "9 frum/warm/kosher": 5,
+    "feel": 4,
+    "pair": 5,
+    "words": 4
+   },
+   "lowest score": 4,
+   "wrongAnswers": 0,
+   "why": "Keys right (five-number summary, Q1 4/Q3 10, IQR 4 and 10, we2 IQR 7). Building the box plot (data9-1366-012-we2b) is good; the compare pick (data9-1366-018-we4) is a worksheet beside a decorative photo and can be done by looking at the wider box.",
+   "mustFix": [
+    "data9.js compare pick: ask him to find the IQR of each team (pad) before choosing.",
+    "data9.js header: remove the stale comment about a big moment."
+   ],
+   "pass": true
+  },
+  "g8-math/table9": {
+   "scores": {
+    "1 skill stated": 5,
+    "2 builds on": 5,
+    "3 proven order": 5,
+    "4 every tap thinks": 3,
+    "5 words a weak reader gets": 4,
+    "6 How to do it": 5,
+    "7 right answers": 5,
+    "8 pictures": 4,
+    "9 frum/warm/kosher": 5,
+    "feel": 4,
+    "pair": 5,
+    "words": 4
+   },
+   "lowest score": 3,
+   "wrongAnswers": 0,
+   "why": "Keys right (whole percents; association rules; we2 75%). rowAct works the percent out for him (he picks part and total only); I.rel, where he works the percent, is unused; the check has 2 slip-sorting items (table9-1366-018-we3r).",
+   "mustFix": [
+    "table9.js: use I.rel in practice and the check so he works out the percent; replace one slip-sort in the check."
+   ],
+   "pass": true
+  },
+  "g8-math/root9": {
+   "scores": {
+    "1 skill stated": 5,
+    "2 builds on": 5,
+    "3 proven order": 3,
+    "4 every tap thinks": 4,
+    "5 words a weak reader gets": 3,
+    "6 How to do it": 5,
+    "7 right answers": 5,
+    "8 pictures": 4,
+    "9 frum/warm/kosher": 5,
+    "feel": 4,
+    "pair": 5,
+    "words": 3
+   },
+   "lowest score": 3,
+   "wrongAnswers": 0,
+   "why": "Keys right (big 8/5/12/-9/50, oops 8, mixed 7/4/21/2). Square tiles, cube builder and a number line for both roots make roots concrete. No game key in the file, but the half.js MAP covers it.",
+   "mustFix": [
+    "Full shape (18-item ladder, big moment, oops, mixed review) although a Sky Bridges level follows: breaks TEACH-PRACTICE-DEEPEN 1b (fix-list F6, still open): cut to warm-up, watch me/together, a short try of about 6, the check.",
+    "root9.js big screen: Big-moment line 'Step N: which one finds it?' is vague for a weak reader: say what it finds (e.g. 'Which one gives the tiles?')."
+   ],
+   "pass": true
+  },
+  "g8-math/real9": {
+   "scores": {
+    "1 skill stated": 5,
+    "2 builds on": 5,
+    "3 proven order": 3,
+    "4 every tap thinks": 4,
+    "5 words a weak reader gets": 3,
+    "6 How to do it": 5,
+    "7 right answers": 5,
+    "8 pictures": 4,
+    "9 frum/warm/kosher": 5,
+    "feel": 4,
+    "pair": 5,
+    "words": 3
+   },
+   "lowest score": 3,
+   "wrongAnswers": 0,
+   "why": "Keys right (sorting kinds; negative whole counts as 'Rational, not whole', as teach5 says; fraction table; big 3/5/5/7/10; mixed 6/12/3/15). Clear sorting work.",
+   "mustFix": [
+    "Full shape (18-item ladder, big moment, oops, mixed review) although a Sky Bridges level follows: breaks TEACH-PRACTICE-DEEPEN 1b (fix-list F6, still open): cut to warm-up, watch me/together, a short try of about 6, the check.",
+    "real9.js big screen: Big-moment line 'Step N: which one finds it?' is vague for a weak reader: say what it finds (e.g. 'Which one gives the tiles?')."
+   ],
+   "pass": true
+  },
+  "g8-math/slope9": {
+   "scores": {
+    "1 skill stated": 5,
+    "2 builds on": 5,
+    "3 proven order": 3,
+    "4 every tap thinks": 3,
+    "5 words a weak reader gets": 3,
+    "6 How to do it": 5,
+    "7 right answers": 5,
+    "8 pictures": 3,
+    "9 frum/warm/kosher": 5,
+    "feel": 4,
+    "pair": 5,
+    "words": 3
+   },
+   "lowest score": 3,
+   "wrongAnswers": 0,
+   "why": "Keys right (big 50/-10/0.25/60/300, oops 3, mixed). The plot box clips the x-axis numbers at 1366 (slope9-1366-032) and is tiny over a busy photo at 390 (slope9-390-044), with no readout. In climb the A-to-B line is drawn, so '1 across' can be read off by looks.",
+   "mustFix": [
+    "Full shape (18-item ladder, big moment, oops, mixed review) although a Sky Bridges level follows: breaks TEACH-PRACTICE-DEEPEN 1b (fix-list F6, still open): cut to warm-up, watch me/together, a short try of about 6, the check.",
+    "slope9.js BOX [4,3,51,97]: raise the bottom so the x numbers show; add readout:true in onHill.",
+    "slope9.js I.climb: hide the A-to-B line until after Check."
+   ],
+   "pass": true
+  },
+  "g8-math/line9": {
+   "scores": {
+    "1 skill stated": 5,
+    "2 builds on": 5,
+    "3 proven order": 3,
+    "4 every tap thinks": 4,
+    "5 words a weak reader gets": 3,
+    "6 How to do it": 5,
+    "7 right answers": 5,
+    "8 pictures": 3,
+    "9 frum/warm/kosher": 5,
+    "feel": 4,
+    "pair": 5,
+    "words": 3
+   },
+   "lowest score": 3,
+   "wrongAnswers": 0,
+   "why": "Keys right (big 21/34/5/3/63, oops 34, mixed 2/41/62.8/8). The grid sits over a bus-stop photo whose white dots near y=7 look like plotted points (line9-1366-039); no readout; tiny at 390 (line9-390-044).",
+   "mustFix": [
+    "Full shape (18-item ladder, big moment, oops, mixed review) although a Sky Bridges level follows: breaks TEACH-PRACTICE-DEEPEN 1b (fix-list F6, still open): cut to warm-up, watch me/together, a short try of about 6, the check.",
+    "line9.js plot: move the box off the bus-stop dots, add readout:true, bigger at 390."
+   ],
+   "pass": true
+  },
+  "g8-math/exp9": {
+   "scores": {
+    "1 skill stated": 5,
+    "2 builds on": 5,
+    "3 proven order": 3,
+    "4 every tap thinks": 3,
+    "5 words a weak reader gets": 3,
+    "6 How to do it": 5,
+    "7 right answers": 5,
+    "8 pictures": 4,
+    "9 frum/warm/kosher": 5,
+    "feel": 3,
+    "pair": 5,
+    "words": 3
+   },
+   "lowest score": 3,
+   "wrongAnswers": 0,
+   "why": "Keys right (hook 100,000; review 81, 4500; big 7/8/384/375/500; oops 128; mixed 7/-2/4/75). pointSci (5 in practice, 2 in the check) grades only where the point goes after the first digit; the power, the real answer, is shown but never asked (exp9-1366-043-practice), so it is a tapping task by looks.",
+   "mustFix": [
+    "Full shape (18-item ladder, big moment, oops, mixed review) although a Sky Bridges level follows: breaks TEACH-PRACTICE-DEEPEN 1b (fix-list F6, still open): cut to warm-up, watch me/together, a short try of about 6, the check.",
+    "exp9.js I.pointSci / pointAct: after the point moves, ask the power on a pad (or grade the power), so he writes 7.2 x 10^3 himself."
+   ],
+   "pass": false
+  },
+  "g8-math/nonlin9": {
+   "scores": {
+    "1 skill stated": 5,
+    "2 builds on": 5,
+    "3 proven order": 3,
+    "4 every tap thinks": 4,
+    "5 words a weak reader gets": 3,
+    "6 How to do it": 5,
+    "7 right answers": 2,
+    "8 pictures": 3,
+    "9 frum/warm/kosher": 5,
+    "feel": 4,
+    "pair": 5,
+    "words": 3
+   },
+   "lowest score": 2,
+   "wrongAnswers": 0,
+   "why": "Keys follow their own rules (tables, graphs, rules, step, next, floor, hook 'the fence', reviews 29/3, big 49/28/48/36/32, oops 25, mixed 5/9/3/-2). But nextPt(2) can show 1, 2, 4 and accepts only 8, while 7 (steps 1, 2, 3) is also right; it is in the check every time and three times in Level 3. Laying mats on the sukkah floor grid (nonlin9-1366-032-practice) is real work, but the grid sits over the boys and its x numbers are cut off at the bottom.",
+   "mustFix": [
+    "Full shape (18-item ladder, big moment, oops, mixed review) although a Sky Bridges level follows: breaks TEACH-PRACTICE-DEEPEN 1b (fix-list F6, still open): cut to warm-up, watch me/together, a short try of about 6, the check.",
+    "nonlin9.js line 50 smallYs / nextPt: drop [1,2,4,8] or say the rule in the show ('It doubles each time.' / 'y = x times x'), so only one answer is right.",
+    "nonlin9.js BOX [31,18,76,98]: raise the bottom so the x numbers show; add readout:true.",
+    "nonlin9.js big screen: Big-moment line 'Step N: which one finds it?' is vague for a weak reader: say what it finds (e.g. 'Which one gives the tiles?')."
+   ],
+   "pass": false
+  }
+ }
+}

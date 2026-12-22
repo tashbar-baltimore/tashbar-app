@@ -20,7 +20,8 @@ var CH = [
   'Zeidy comes to shul. Now they have ten!',
   'Then Abba smiles at Avi. “You did a big mitzvah,” he said.'
 ];
-GRU({
+RDU({
+  pages: CH, pics: ['/pics/read-comp-lost-siddur.webp','/pics/read-comp-lost-siddur.webp','/pics/read-comp-lost-siddur.webp','/pics/core-math-ops0406-today.webp','/pics/core-math-ops0406-today.webp','/pics/core-math-ops0406-today.webp'],
   id: 'rd-r1-2', code: 'RDG.L01.02', game: { game: 'word-tower', skill: 'RDG.L01.02' }, shufPicks: true,
   grower: { label: 'Story shelf', slots: 40 },
   skill: 'I can tell the spot and the time.',
@@ -39,7 +40,7 @@ GRU({
       steps: [['Who goes? <b>Abba and Avi</b>.', [0, 1, 2], 'hB'], ['What spot? <b>To shul</b>.', [4, 5], 'hA']],
       end: 'The spot: in shul, at home.' },
     { label: 'when', title: 'When is it?', text: 'The sun is up. It is time for Shacharis.',
-      steps: [['When? <b>The sun is up</b>. It is day.', [0, 1, 2, 3], 'hA'], ['It is <b>time for Shacharis</b>.', [6, 7, 8], 'hB']],
+      steps: [['When? <b>The sun is up</b>. It is day.', [0, 1, 2, 3], 'hA'], ['It is <b>time for Shacharis</b>.', [7, 8, 9], 'hB']],
       end: 'The time: the sun is up, now, then.' },
     { label: 'show it', title: 'Show it in the words.', text: 'Avi runs home fast.',
       steps: [['Where does he run? <b>Home</b>.', [2], 'hA'], ['The words show it: <b>runs home</b>.', [1, 2], 'hD']],

@@ -23,6 +23,7 @@
      more rows, 6 = times 3 then double, 4 = double and double again, 3 = a double and one more group, 5 = half of times 10) */
   function waySlip(k, c) {
     var r = k * c;
+    if (c === 0 && k > 0) return [k, 'Times 0 is always 0.'];   /* 2 × 0 is 0, not 2: name the 0 rule (G-CART review 1) */
     switch (k) {
       case 9: return [10 * c - 10, 'Take away one ' + c + ', not 10.'];
       case 8: return [4 * c + 4, '4 × ' + c + ' is ' + 4 * c + '. Double it.'];

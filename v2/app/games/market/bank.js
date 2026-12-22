@@ -57,6 +57,18 @@
     while (c % 5) { c++; st.push(c); } if (c % 10 && c < 100) { c += 5; st.push(c); }
     while (c < 100 && (100 - c) % 25) { c += 10; st.push(c); } while (c < 100) { c += 25; st.push(c); }
     return 'Count up from ' + pr + '¢: ' + st.join(', ') + '. That is ' + (100 - pr) + '¢.'; }
+  /* MKT-DIME (2026-12-21): How to do it for THIS errand, from its own price or coins, never a made-up "10, 20, 30":
+     dimes only while they fit, then the next coin; a coin that would go past the price is named as too much. */
+  var PL = { p: 'Pennies', n: 'Nickels', d: 'Dimes', q: 'Quarters' };
+  function groups(cs) { var t = 0, out = [], i = 0;
+    while (i < cs.length) { var c = cs[i], run = []; while (i < cs.length && cs[i] === c) { t += CV[c]; run.push(t); i++; }
+      out.push(run.length === 1 ? 'A ' + CN[c] + ': ' + run[0] + '.' : PL[c] + ': ' + run.join(', ') + '.'); }
+    return out; }
+  function paySteps(n, q) { var cs = fewest(n, q), set = q ? ['q', 'd', 'n', 'p'] : ['d', 'n', 'p'], t = 0, out = ['The price is ' + n + '¢. Biggest coins first.'];
+    set.forEach(function (c) { var k = cs.filter(function (x) { return x === c; }); if (k.length) { out = out.concat(groups(k).map(function (g) { return g.replace(/(\d+)/g, function (d) { return String(+d + t); }); })); t += k.length * CV[c]; }
+      else if (t < n && c !== 'p') out.push(t ? 'A ' + CN[c] + ' would make ' + (t + CV[c]) + '¢. Too much!' : 'A ' + CN[c] + ' is ' + CV[c] + '¢. Too much for ' + n + '¢!'); });
+    out.push('Stop at ' + n + '¢.'); return out; }
+  function countSteps(cs) { return ['Biggest first.'].concat(groups(cs.slice().sort(function (a, b) { return CV[b] - CV[a]; })), ['That is ' + sum(cs) + '¢.']); }
   function fewest(n, q) { var cs = []; (q ? ['q', 'd', 'n', 'p'] : ['d', 'n', 'p']).forEach(function (c) { while (n >= CV[c]) { cs.push(c); n -= CV[c]; } }); return cs; }
 
   /* ---------- the fruit shelf (Level K, g0-math/where: above, below, beside, between) ---------- */
@@ -230,7 +242,7 @@
     : 'The long hand is on ' + (m / 5) + ': count by 5s, ' + m + ' minutes. The short hand is past ' + h + '.'; }
 
   window.MARKETBANK = {
-    levels: L, by: BY, reg: reg, JV: JV, JS: JS, T: T, CV: CV, CN: CN, MP: MP, sum: sum, fewest: fewest,
+    levels: L, by: BY, reg: reg, JV: JV, JS: JS, T: T, CV: CV, CN: CN, MP: MP, sum: sum, fewest: fewest, paySteps: paySteps, countSteps: countSteps,
     make: function (lv, k) { var l = BY[lv]; return l ? l.make(k) : null; },
     /* THE JUDGE: the errand as it was made, and what he did:
        len -> the index he tapped; tset -> { hour: number the short hand points at, min: number the long hand points at };

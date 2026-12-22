@@ -6,9 +6,9 @@
    To turn a statement with is, are, was, can or will into a question: move that word to the front and end with a question mark.
    Builds on: Lesson 1 (fixing fragments). Engine: gr-unit.js. Story: Shmuli's cake for Zeidy (g1-cake pages). Seat 3L2 (Level 3). */
 var T = GR.tap, B = GR.build, So = GR.sort, P = GR.pick, W = GR.who;
-var TQ = ['Statement (tells)', 'Question (asks)'], EM = ['.', '?', ','], MS = ['Who or what (the subject)', 'What happened (predicate)'], MS3 = ['Who or what (the subject)', 'What happened (predicate)', 'Nothing: it is whole'];
+var TQ = ['Statement (tells)', 'Question (asks)'], EM = ['.', '?', '!'], MS = ['Who or what (the subject)', 'What happened (predicate)'], MS3 = ['Who or what (the subject)', 'What happened (predicate)', 'Nothing: it is whole'];
 var st = function (s) { return '<p class="spsent">Statement: <b>' + s + '</b></p>'; }, sh = function (s) { return '<p class="spsent"><b>' + s + '</b></p>'; };
-var Q = 'Make it a question. Build it.';
+var Q = 'Make it a question. Build it.', MQ = 'Make it a question. Which word goes first?';
 GRU({
   id: 'gr-g3-2', code: 'GRAM.L03.02', game: { game: 'switch-yard', skill: 'GRAM.L03.02' },
   alt: { 'Will Zeidy like the cake?': ['Does Zeidy like the cake?', 'Did Zeidy like the cake?'] },
@@ -45,9 +45,10 @@ GRU({
   L1: [
     So('Sort: does it tell or ask?', TQ, [['the cake is in the oven', 0], ['is the cake in the oven', 1], ['when will Zeidy come', 1], ['he will come at four', 0]], 'Questions: <b>is the cake in the oven, when will Zeidy come</b>.'),
     So('Sort: does it tell or ask?', TQ, [['can Hop jump', 1], ['the bunny can jump high', 0], ['who spilled the flour', 1], ['my brother knows who spilled it', 0]], '<b>My brother knows who spilled it</b> tells what he knows. It is a statement.'),
-    P('Which end mark does it need?', sh('Why is the cake so flat'), EM, 1, 'It asks why. It needs a question mark.'),
-    P('Which end mark does it need?', sh('Shmuli wonders why the cake fell'), EM, 0, 'It tells what Shmuli wonders. It is a statement. It needs a period.'),
-    P('Which end mark does it need?', sh('Did Abba wash the bowl'), EM, 1, 'It asks about Abba. It needs a question mark.'),
+    P('Which end mark does it need?', 'Eli says calmly: <b>Why is the cake so <span style="white-space:nowrap">flat___</span></b>', EM, 1, 'It asks why. It needs a question mark.'),
+    P('Which end mark does it need?', 'Abba says calmly: <b>Shmuli wonders why the cake <span style="white-space:nowrap">fell___</span></b>', EM, 0, 'It tells what Shmuli wonders. It is a statement. It needs a period.'),
+    P('Which end mark does it need?', 'Eli says calmly: <b>Did Abba wash the <span style="white-space:nowrap">bowl___</span></b>', EM, 1, 'It asks about Abba. It needs a question mark.'),
+    P('Which end mark does it need?', 'Shmuli shouts: <b>Oh no, the cake is <span style="white-space:nowrap">flat___</span></b>', EM, 2, 'Oh no shows a strong feeling, and Shmuli shouts. It needs an exclamation mark.', { hint: 'Does it ask or tell? Is he calm, or does he shout?' }),
     W('Which end mark? Who\'s right?', sh('Eli asked where Hop was'), ['Chaim', 'A question mark. It has the word where.'], ['Naftali', 'A period. It tells what Eli asked.'], 1, 'It tells what Eli did. It is a statement, so it ends with a period.', { c: ['Avi', 'No mark. It is a fragment with no subject.'] })
   ],
   L2: [
@@ -55,8 +56,10 @@ GRU({
     P('Which question matches?', sh('Abba can bake bread.'), ['Abba can bake bread?', 'Bake can Abba bread?', 'Can Abba bake bread?'], 2, 'Move <b>can</b> to the front: <b>Can Abba bake bread?</b>'),
     P('Which question matches?', sh('The cake was too soft.'), ['Was the cake too soft?', 'The cake was too soft?', 'Was too soft the cake?'], 0, 'Move <b>was</b> to the front: <b>Was the cake too soft?</b>'),
     P('Which question matches?', sh('Eli will help Abba.'), ['Help will Eli Abba?', 'Will Eli help Abba?', 'Eli will help Abba?'], 1, 'Move <b>will</b> to the front: <b>Will Eli help Abba?</b>'),
-    P('Which word moves to the front?', sh('The bowls are clean.'), ['The', 'bowls', 'are', 'clean'], 2, 'Move <b>are</b> to the front: <b>Are the bowls clean?</b>'),
-    P('Which word moves to the front?', sh('Shmuli was sad.'), ['Shmuli', 'was', 'sad'], 1, 'Move <b>was</b> to the front: <b>Was Shmuli sad?</b>')
+    P(MQ, 'The bowls are clean.<br><b>___ the bowls clean?</b>', ['Is', 'Are', 'Can'], 1, 'Move <b>are</b> to the front: <b>Are the bowls clean?</b>', { hint: 'Which word in the statement comes before clean?' }),
+    P(MQ, 'Shmuli was sad.<br><b>___ Shmuli sad?</b>', ['Will', 'Is', 'Was'], 2, 'Move <b>was</b> to the front: <b>Was Shmuli sad?</b>', { hint: 'Find the word after Shmuli.' }),
+    P(MQ, 'Zeidy can come today.<br><b>___ Zeidy come today?</b>', ['Can', 'Was', 'Are'], 0, 'Move <b>can</b> to the front: <b>Can Zeidy come today?</b>', { hint: 'Find the word after Zeidy.' }),
+    P(MQ, 'The rolls will be soft.<br><b>___ the rolls be soft?</b>', ['Are', 'Will', 'Can'], 1, 'Move <b>will</b> to the front: <b>Will the rolls be soft?</b>', { hint: 'Find the word after rolls.' })
   ],
   L3: [
     B('Is Hop in the sack?', Q, 'Move <b>is</b> to the front. End with a question mark.', ['.'], { show: st('Hop is in the sack.') }),
@@ -87,8 +90,8 @@ GRU({
   ],
   check: [
     So('Sort: does it tell or ask?', TQ, [['the cake is ready', 0], ['is the cake ready', 1], ['where is the frosting', 1], ['my cousin knows where it is', 0]], '<b>My cousin knows where it is</b> tells. It is a statement.'),
-    P('Which end mark does it need?', sh('How many eggs do we need'), EM, 1, 'It asks how many. It needs a question mark.'),
-    P('Which end mark does it need?', sh('Eli asked how many eggs we need'), EM, 0, 'It tells what Eli asked. It needs a period.'),
+    P('Which end mark does it need?', 'Eli says calmly: <b>How many eggs do we <span style="white-space:nowrap">need___</span></b>', EM, 1, 'It asks how many. It needs a question mark.'),
+    P('Which end mark does it need?', 'Abba says calmly: <b>Eli asked how many eggs we <span style="white-space:nowrap">need___</span></b>', EM, 0, 'It tells what Eli asked. It needs a period.'),
     P('Which question matches?', sh('The bunny is sorry.'), ['The bunny is sorry?', 'Is the bunny sorry?', 'Sorry is the bunny?'], 1, 'Move <b>is</b> to the front: <b>Is the bunny sorry?</b>'),
     B('Can Zeidy taste it?', Q, 'Move <b>can</b> to the front. End with a question mark.', ['.'], { show: st('Zeidy can taste it.') }),
     B('Is the cake flat?', Q, 'Move <b>is</b> to the front. End with a question mark.', ['.'], { show: st('The cake is flat.') }),

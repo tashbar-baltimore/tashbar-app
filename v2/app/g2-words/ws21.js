@@ -5,8 +5,12 @@
    Engine: ws-unit.js. Code: WS.G2.U21. */
 WSU({
 "id": "g2-ws21",
-"skill": "I can spell /ow/ with ou and ow.",
+"skill": "I can spell the sound in cow with ou and ow.",
 "builds": "Level 1: ou, ow, oi and oy (out, cow)",
+"scene": {"pic": "/pics/ws-u21-cloud.webp", "alt": "Dovid in a paper crown laughs on a grassy mound under one big cloud", "places": [{"x": 16, "y": 25, "w": 28, "h": 20}, {"x": 16, "y": 75, "w": 28, "h": 20}], "at": {"x": 22, "y": 55, "w": 34}, "grows": {"pieces": ["/pics/ws-w-cloud.webp"], "size": 10, "n": 8, "at": [[10, 8, 0], [30, 6, 0], [78, 8, 0], [92, 18, 0], [6, 22, 0], [60, 4, 0], [96, 6, 0], [22, 20, 0]]}},
+"today": "Listen for the sound in cow. ou in cloud, ow in clown.",
+"reteach": {"way": "where the sound is", "teach": [{"label": "cloud", "title": "Say <em>cloud</em>. Inside.", "parts": ["c", "l", "ou", "d"], "notes": ["c.", "l.", "ou inside.", "d."], "end": "<b>cloud</b>."}, {"label": "clown", "title": "Say <em>clown</em>. n at the end: ow.", "parts": ["c", "l", "ow", "n"], "notes": ["c.", "l.", "ow, then n at the end.", "n."], "end": "<b>clown</b>."}]},
+"tryActs": ["gap:0", "gap:1", "sort", "sent", "fix:0", "clue"],
 "groups": [
 {
 "bin": "ou",
@@ -35,21 +39,21 @@ WSU({
 ],
 "SENT": {
 "sound": "I like the ___ of rain.",
-"mound": "The dog dug a ___ of dirt.",
+"mound": "The mole dug a ___ of dirt.",
 "cloud": "A dark ___ hid the sun.",
 "shout": "Do not ___ in shul.",
 "pound": "Abba will ___ the nail in.",
 "clown": "On Purim, Eli was a ___ with a red nose.",
 "brown": "The bear is big and ___.",
 "crown": "The king has a gold ___.",
-"howl": "The dog will ___ at night.",
-"growl": "The dog will ___ if you tug its tail."
+"howl": "At night, the wolf will lift its nose and ___.",
+"growl": "Grr! The bear will ___ at the fox."
 },
 "CLUE": {
 "mound": "a heap of dirt",
 "shout": "to yell",
 "pound": "to hit hard",
-"howl": "a long, sad cry of a dog",
+"howl": "a long, sad cry of a wolf",
 "crown": "a gold ring a king wears"
 },
 "RHY": [
@@ -140,7 +144,7 @@ WSU({
 ]
 ],
 "sortSay": "Tap 🔊 to hear it. Is it ou or ow?",
-"sortHint": "Before n or l, it is often ow.",
+"sortHint": "n or l at the end? Often ow.",
 "hook": {
 "label": "A dark cloud",
 "title": "Cloud, clown: one sound.",
@@ -154,12 +158,12 @@ WSU({
 "text": "A <b>clown</b> on Purim."
 }
 ],
-"point": "<b>Cloud</b> has ou. <b>Clown</b> has ow. Both say /ow/."
+"point": "<b>Cloud</b> has ou. <b>Clown</b> has ow. Both say ow."
 },
 "hookb": {
 "kind": "pick",
 "say": "Which word has ow?",
-"show": "<p class=\"spsent\">/ow/ with <b>ow</b>, as in cow.</p>",
+"show": "<p class=\"spsent\">ow with <b>ow</b>, as in cow.</p>",
 "opts": [
 "growl",
 "sound"
@@ -180,12 +184,12 @@ WSU({
 "d"
 ],
 "notes": [
-"/k/. Write <b>c</b>.",
-"/l/. Write <b>l</b>.",
-"/ow/. In cloud it is <b>ou</b>.",
-"/d/. Write <b>d</b>."
+"You hear k. Write <b>c</b>.",
+"Write <b>l</b>.",
+"You hear ow. In cloud it is <b>ou</b>.",
+"Write <b>d</b>."
 ],
-"end": "Before d or t, /ow/ is often ou: cloud."
+"end": "Before d, nd or t, write ou: cloud, sound, shout."
 },
 {
 "label": "ow",
@@ -197,12 +201,12 @@ WSU({
 "n"
 ],
 "notes": [
-"/k/. Write <b>c</b>.",
-"/r/. Write <b>r</b>.",
-"/ow/. In crown it is <b>ow</b>.",
-"/n/. Write <b>n</b>."
+"You hear k. Write <b>c</b>.",
+"Write <b>r</b>.",
+"You hear ow. In crown it is <b>ow</b>.",
+"Write <b>n</b>."
 ],
-"end": "Before n or l, /ow/ is often ow: crown."
+"end": "n or l at the end? Write ow: crown, howl."
 },
 {
 "label": "ou",
@@ -213,11 +217,11 @@ WSU({
 "t"
 ],
 "notes": [
-"/sh/. Write <b>sh</b>.",
-"/ow/. In shout it is <b>ou</b>.",
-"/t/. Write <b>t</b>."
+"Write <b>sh</b>.",
+"You hear ow. In shout it is <b>ou</b>.",
+"Write <b>t</b>."
 ],
-"end": "In shout, ou says /ow/."
+"end": "In shout, ou says ow."
 }
 ],
 "who": {
@@ -238,19 +242,19 @@ WSU({
 ],
 "c": "bron",
 "right": 0,
-"why": "Before n, /ow/ is often <b>ow</b>: br · ow · n.",
+"why": "n at the end? Often <b>ow</b>: br · ow · n.",
 "pay": "Chaim wrote ow!",
 "hint": "It ends with n. Think of crown."
 },
 "we3": {
 "w": "pound",
-"hint": "Before d, it is often ou."
+"hint": "Before d or nd, it is often ou."
 },
 "par": {
 "who": "Chaim",
 "pic": "/pics/ws-bg-park.webp",
 "alt": "A sunny park with a big tree and a bench",
-"text": "We had a fun Purim. I was a cloun with a big red nose. Eli had a gold croun. Then a dark clowd came, and we ran in. We got a scare from a loud sownd. It was the dog! He let out a houl. Abba had to showt, \"Hush!\"",
+"text": "We had a fun Purim. I was a cloun with a big red nose. Eli had a gold croun. Then a dark clowd came, and we ran in. We got a scare from a loud sownd. It was the wind! It let out a houl. Abba had to showt, \"Hush!\"",
 "fix": [
 [
 "cloun",
@@ -282,7 +286,7 @@ WSU({
 "say": "Dovid wrote groul. Why is it wrong?",
 "pic": "/pics/ws-pose-dovid-write.webp",
 "alt": "Dovid",
-"wrote": "The dog will <b>groul</b> if you tug its tail.",
+"wrote": "The bear will <b>groul</b> if you poke it.",
 "opts": [
 "Growl has ow, like owl.",
 "He left out the r.",

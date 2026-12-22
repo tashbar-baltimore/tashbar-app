@@ -54,7 +54,8 @@ GRU({
     P(IN, sh('Zeidy asked, Who is hungry?'), ['is hungry?', 'Who is hungry?', 'Zeidy asked, Who is hungry?'], 1, 'His words: <b>Zeidy asked, “Who is hungry?”</b>'),
     P('Which one says seven thirty?', '', ['3:70', '7:13', '7:30'], 2, 'Seven is the hour. Thirty is the minutes: <b>7:30</b>.'),
     T('Eli asked, Can I ring it?', ['Can', 'I', 'ring', 'it'], 'Tap the words Eli asked.', 'His words: <b>Eli asked, “Can I ring it?”</b>'),
-    P('Where does the colon go?', '<p class="spsent">It is <b>twelve forty-five</b>.</p>', ['1:245', '12:45', '124:5'], 1, 'Twelve is the hour, then the colon: <b>12:45</b>.')
+    P('Where does the colon go?', '<p class="spsent">It is <b>twelve forty-five</b>.</p>', ['1:245', '12:45', '124:5'], 1, 'Twelve is the hour, then the colon: <b>12:45</b>.'),
+    T('Zeidy said, The donkey is hungry.', ['The', 'donkey', 'is', 'hungry'], 'Tap the words Zeidy said.', 'His words: <b>Zeidy said, “The donkey is hungry.”</b>', { hint: 'Start after said. Tap every word he says.' })
   ],
   L2: [
     P(WR, '', ['Abba said “It is time to eat.”', 'Abba said, “It is time to eat.”', 'Abba said, “It is time to eat”.'], 1, 'A comma after said, and the period inside: <b>Abba said, “It is time to eat.”</b>'),
@@ -62,7 +63,10 @@ GRU({
     W('Is it written right? Who\'s right?', sh('The bell rings at 5:15.'), ['Chaim', 'Right. The hour, a colon, the minutes.'], ['Avi', 'Wrong. It should say 15:5.'], 0, 'The hour comes first: <b>5:15</b>.', { c: ['Naftali', 'Wrong. A time needs a comma: 5,15.'] }),
     P(WR, '', ['Shmuli said, “I hear it!”', 'Shmuli said, “I hear it”!', 'Shmuli said “I hear it!”'], 0, 'A comma, and the ! inside: <b>Shmuli said, “I hear it!”</b>'),
     So('What does it need?', BINS, [['Pita came at 6 15.', 1], ['Zeidy said, Pita rang it.', 0], ['Pita is a donkey.', 2], ['Zeidy said that Pita rang it.', 2]], 'Marks: his own words. A colon: the time 6:15. Nothing: not his own words, or no one talks.'),
-    P(WR, '', ['We eat at 7;15.', 'We eat at 715.', 'We eat at 7:15.'], 2, 'The hour, a colon, the minutes: <b>7:15</b>.')
+    P(WR, '', ['We eat at 7;15.', 'We eat at 715.', 'We eat at 7:15.'], 2, 'The hour, a colon, the minutes: <b>7:15</b>.'),
+    P('Put in the right mark.', 'Abba <span style="white-space:nowrap">said___ “It</span> is time to eat.”', [',', '.', '?'], 0, 'A comma comes after said, before his words: <b>Abba said, “It is time to eat.”</b>', { hint: 'What comes after said, before his words?' }),
+    P('Put in the right mark.', 'Seven fifteen is written <span style="white-space:nowrap">7___15</span>', [':', ';', ','], 0, 'The hour, a colon, the minutes: <b>7:15</b>.', { hint: 'Which mark goes between the hour and the minutes?' }),
+    So('What does it need?', BINS, [['Eli said, The bell is loud.', 0], ['We left at 3 45.', 1], ['Eli said that the bell was loud.', 2]], 'Marks: his own words. A colon: the time 3:45. Nothing: not his own words.', { hint: 'Are they his own words? Is there a time?' })
   ],
   L3: [
     P('Fix it. Which one is right?', fixit('Zeidy said “Supper is at 6:00.”'), ['Zeidy said, “Supper is at 6:00.”', 'Zeidy said, “Supper is at 600.”', 'Zeidy said, Supper is at “6:00.”'], 0, 'Add the comma after said: <b>Zeidy said, “Supper is at 6:00.”</b>'),
@@ -70,7 +74,10 @@ GRU({
     T('Abba said, The bell rang at noon.', ['The', 'bell', 'rang', 'at', 'noon'], 'Tap the words Abba said.', 'His words: <b>Abba said, “The bell rang at noon.”</b>'),
     P('Fix it. Which one is right?', fixit('Shmuli said, “We came at 430.”'), ['Shmuli said, “We came at 43:0.”', 'Shmuli said “We came at 4:30.”', 'Shmuli said, “We came at 4:30.”'], 2, 'The colon goes after the hour: <b>4:30</b>.'),
     W('Which one is right? Who\'s right?', '', ['Dovid', 'Zeidy said, “Pita is smart!” Comma, capital, ! inside.'], ['Naftali', 'Zeidy said, “pita is smart!” His words start small.'], 0, 'A comma after said, a capital, and the ! inside: <b>Zeidy said, “Pita is smart!”</b>', { c: ['Chaim', 'Zeidy said, Pita is “smart!” Marks go on the last word.'] }),
-    P('Fix it. Which one is right?', fixit('Abba asked, “Who rang the bell”?'), ['Abba asked, “who rang the bell?”', 'Abba asked, “Who rang the bell?”', 'Abba asked “Who rang the bell?”'], 1, 'The ? goes inside the marks: <b>Abba asked, “Who rang the bell?”</b>')
+    P('Fix it. Which one is right?', fixit('Abba asked, “Who rang the bell”?'), ['Abba asked, “who rang the bell?”', 'Abba asked, “Who rang the bell?”', 'Abba asked “Who rang the bell?”'], 1, 'The ? goes inside the marks: <b>Abba asked, “Who rang the bell?”</b>'),
+    P('Put in the right mark.', 'Eli asked, “Is it time for <span style="white-space:nowrap">supper___”</span>', ['?', '.', ','], 0, 'He asks, so a ? goes inside the marks: <b>Eli asked, “Is it time for supper?”</b>', { hint: 'Does he tell or ask? The mark goes inside.' }),
+    T('Shmuli asked, Can Pita come in?', ['Can', 'Pita', 'come', 'in'], 'Tap the words Shmuli asked.', 'His words: <b>Shmuli asked, “Can Pita come in?”</b>', { hint: 'Start after asked. Tap every word he asks.' }),
+    P('Put in the right mark.', 'Zeidy said, “The bell rings at <span style="white-space:nowrap">4___30.”</span>', [':', ';', ','], 0, 'The hour, a colon, the minutes: <b>4:30</b>.', { hint: 'Which mark goes between the hour and the minutes?' })
   ],
   big: { label: 'Fix Eli\'s bell story', pic: '/pics/g1-ding-p7.webp', alt: 'Eli points and laughs as Pita pulls the bell rope with his teeth, making the bell ring',
     lines: ['<b>Eli wrote the bell story.</b>', 'He left out marks. Fix each line.'],
@@ -103,7 +110,9 @@ GRU({
     P('Fix it. Which one is right?', fixit('We eat at 1230.'), ['We eat at 12:30.', 'We eat at 1:230.', 'We eat at 12;30.'], 0, 'The hour is twelve: <b>12:30</b>.'),
     P(IN, sh('Shmuli asked, Can Pita stay?'), ['Pita stay?', 'Can Pita stay?', 'Shmuli asked, Can Pita stay?'], 1, 'His words: <b>Shmuli asked, “Can Pita stay?”</b>'),
     P(WR, '', ['Abba said, “Supper is at 6:00.”', 'Abba said, “Supper is at 600.”', 'Abba said “Supper is at 6:00.”'], 0, 'Comma, marks and colon: <b>Abba said, “Supper is at 6:00.”</b>'),
-    P(WR, '', ['Zeidy said, “The bell is old”.', 'Zeidy said, The bell “is old.”', 'Zeidy said, “The bell is old.”'], 2, 'Marks around all his words, the period inside: <b>Zeidy said, “The bell is old.”</b>')
+    P(WR, '', ['Zeidy said, “The bell is old”.', 'Zeidy said, The bell “is old.”', 'Zeidy said, “The bell is old.”'], 2, 'Marks around all his words, the period inside: <b>Zeidy said, “The bell is old.”</b>'),
+    P('Put in the right mark.', 'Shmuli <span style="white-space:nowrap">asked___ “Where</span> is Pita?”', [',', '.', '?'], 0, 'A comma comes after asked, before his words: <b>Shmuli asked, “Where is Pita?”</b>', { hint: 'What comes after asked, before his words?' }),
+    T('Eli said, Pita likes the bell.', ['Pita', 'likes', 'the', 'bell'], 'Tap the words Eli said.', 'His words: <b>Eli said, “Pita likes the bell.”</b>')
   ],
   done: { say: 'I can use quotation marks and colons!', pic: '/pics/g1-ding-p8.webp', alt: 'Abba, Zeidy, Shmuli and Eli laugh at the table with challah, apples and carrots while Pita tugs the bell rope',
     made: 'The bell story', home: 'Write the time your family eats supper. Use a colon.' }

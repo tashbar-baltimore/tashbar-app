@@ -1,0 +1,83 @@
+{
+  "reviewer": "fresh (did not write these lessons)",
+  "date": "2026-12-21",
+  "build": "05d9530a8",
+  "method": "Read ufr6.js, mfr6.js, dfr6.js and the River Run levels W5, W6, W7 (bank.js) line by line; worked every item maker by hand over its whole random range (ufr6 pour: 14 bottom pairs, add/take away/story, the A+C>L and A<=C retries, any common multiple accepted, mix with wholes, who; mfr6 serve b 2-5 x d 2-4 up to 20 pieces, cups b 2-4 x k 2-5, whole 2-6 x a/b to 8ths, who; dfr6 share b 2-5 x w 2-4, pieces b 2-6 x w 2-4, flip both forms, who with w not equal b). Ran the robot at 1366x768 (all right) and 390x844 (with misses), and with G2FAILB=1 (reteach path); looked at hook, warm-up, every Watch me, every Together, practice, check, Done at both sizes and one reteach screen of each lesson (about 30 screens in contact sheets). The robot failed once in four runs for ufr6 at 390px with misses ('no new question at practice'); two re-runs of that exact mode and three plain runs passed, so it is an intermittent failure I could not reproduce (not seen in mfr6 or dfr6).",
+  "lessons": {
+    "g5-math/ufr6": {
+      "scores": { "1 skill stated": 5, "2 builds on": 5, "3 proven order": 4, "4 every tap thinks": 3, "5 words a weak reader gets": 4, "6 How to do it": 4, "7 right answers": 5, "8 pictures": 3, "9 frum, warm, kosher": 5, "feel": 3, "pair": 4, "words": 4 },
+      "wrongAnswers": 0,
+      "why": {
+        "3 proven order": "Shape is right (today, one warm-up, watch me + together for add, take away, full jugs, try 6, check). Watch me is a 'Show me' tap then a list of lines, not PV.sceneDemo that plays itself; one warm-up question only.",
+        "4 every tap thinks": "The act is '+ part' until the lines turn green and the line says 'Both jugs line up!': he can pass by tapping up to 14 times (bottoms 3 and 5 need 15 parts) until the screen says yes, never counting by each bottom, which is the skill the lesson states. Any common multiple is accepted, which is fine for the math but means no choice is ever needed. The story pick (Pour together / Pour out) does think. Long runs of + part are the 'click, click, click' the HoS rejected.",
+        "5 words a weak reader gets": "Hint lines 'Tap + part until both jugs turn green. Then pour and count.' (11 words); 'Count the parts that are full / left' is unclear; 'The jug has 3/4 jug of grape juice' is awkward; story lines are 2-3 sentences. Demo line 'Halves and thirds are not the same size. I cannot add them yet.' is fine.",
+        "6 How to do it": "The why line (count by each, find the number in both, rename, add) is correct on every item but is a 40-word block for a weak reader.",
+        "8 pictures": "Jugs are CSS rectangles, not library art or the world kit (the rules say never drawn in code; not labelled 'waiting for art'). 'Add the full jugs' items (Watch me 3, Together 3, mix practice) print '1 full + 3 full = 4 full jugs' but draw no full jugs, only the fraction jugs. At 390px the jug lines are thin but readable.",
+        "feel": "The jug fills and the red/green lines are a real act and the best of the three, but flat colour blocks on the photo, no big moment (fine with a game), and the same pour screen all the way.",
+        "pair": "W5 steers on a rope in the shared bottom (same method, different picture); its pairs stop at bottom 12, the lesson goes to 15 (1/3 + 2/5) and uses 1/9, 1/12. Mixed numbers and the 2/5 mistake are in both. Good match otherwise.",
+        "words": "See 5."
+      },
+      "mustFix": [
+        "Draw the full jugs (or take 'N full' out of the label) on every 'add the full jugs' screen: picture and numbers disagree.",
+        "Replace the CSS jugs with library or world-kit art, or label the lesson 'waiting for art' (CLAUDE.md shared art rule, Khan Academy rule 'never drawn in code').",
+        "Find and fix the intermittent robot failure (ufr6, 390px with misses, G2FAILB=1, 1 run in 4): 'no new question at practice'."
+      ],
+      "shouldFix": [
+        "Make the act need counting: show the multiples of each bottom as he adds parts, or let him jump to a bottom he picks, so green is not found by tapping.",
+        "Keep bottoms to a smallest common bottom of 12 or less so the + part taps stay under about 12, or add a 'by 2s / by 3s' control.",
+        "Shorten the hint to one 8-word line: 'Add parts until both jugs turn green.'",
+        "Rewrite 'The jug has 3/4 jug of grape juice' as 'The jug is 3/4 full of grape juice.'"
+      ]
+    },
+    "g5-math/mfr6": {
+      "scores": { "1 skill stated": 5, "2 builds on": 5, "3 proven order": 4, "4 every tap thinks": 3, "5 words a weak reader gets": 4, "6 How to do it": 4, "7 right answers": 5, "8 pictures": 3, "9 frum, warm, kosher": 5, "feel": 3, "pair": 4, "words": 4 },
+      "wrongAnswers": 0,
+      "why": {
+        "3 proven order": "Three ways (part of a part, part of a number, whole number times a fraction), each with Watch me then Together. Good. Same Show me / list demo as ufr6; the third way has no act (see 4).",
+        "4 every tap thinks": "Serve and cups are real acts (cut into the bottom's rows, tap the top's rows, then count the whole pan and the served pieces: the 'bottom counts the whole pan' mistake is met head-on). Cups can be passed by tapping any n cups, which is fine. The whole-number items ('2 boys each eat 5/8 of a pan', 'Pans and cups' level) are a typed 'tops times the whole number' with a pan that does not change: no act, picture not used.",
+        "5 words a weak reader gets": "'Cut across: the bottom tells how many rows. Tap the rows the top tells.' is hard to parse ('the rows the top tells'); 'Times the top by the whole number. The bottom stays.' uses 'times' as a verb and contradicts the 'bottoms times bottoms' rule just taught; 'A whole number is over 1: 3 = 3/1' is bare. Story 'How much?' lines run 12+ words.",
+        "6 How to do it": "Right and short for serve and cups; the whole-number line says only 'tops 6 x 5 = 30, bottoms 1 x 8 = 8' with nothing drawn.",
+        "8 pictures": "Pan and cup pieces are CSS blocks, not library art. Watch me 3 draws ONE pan 3/4 full under '3/1 x 3/4 = 9/4' and the whole-number items draw one pan under '2 boys, 5/8 each': the numbers (9/4, 10/8 pans) and the picture disagree. The serve pan is clear at 1366 and readable at 390.",
+        "feel": "Serving kugel and filling kiddush cups is a good world; the pieces are flat blocks and the whole-number step is a worksheet line.",
+        "pair": "W6 has fraction x fraction on a rope (bottoms product at most 12; the lesson goes to 20), fraction x whole, and the 'times is bigger' head-on item, all matching. The lesson's pan and cup moves are not on the game's rope. Level 'Pans and cups' contains serve and whole but no cups.",
+        "words": "See 5."
+      },
+      "mustFix": [
+        "Draw w pans (or fill the pans to the answer) for 'whole number times a fraction' (Watch me 3, Together 3, practice, check): picture and 9/4 or 10/8 disagree.",
+        "Replace CSS pans and cups with library or world-kit art, or label 'waiting for art'."
+      ],
+      "shouldFix": [
+        "Give whole x fraction an act (put w pans of a/b side by side and count the pieces) so it is not a rule typed over a still picture.",
+        "Reword the hints: 'Cut into 4 rows. Tap 3 rows.' style, and 'Multiply the top by the whole number.' (match the rule he learned).",
+        "Rename level 'Pans and cups' (no cups in it) or put a cups item in it.",
+        "Avi's wrong answer N x b (16 for 1/2 x 8) is a stand-in for 'times is bigger', not what a boy who believes it would compute; use N x a (8) or N x b only when it is the common slip."
+      ]
+    },
+    "g5-math/dfr6": {
+      "scores": { "1 skill stated": 4, "2 builds on": 5, "3 proven order": 3, "4 every tap thinks": 3, "5 words a weak reader gets": 3, "6 How to do it": 4, "7 right answers": 5, "8 pictures": 3, "9 frum, warm, kosher": 5, "feel": 3, "pair": 4, "words": 2 },
+      "wrongAnswers": 0,
+      "why": {
+        "1 skill stated": "'I can divide a fraction by a whole number, and a whole number by a fraction.' is 16 words and promises all fractions; the lesson only does unit fractions (1/b by w, w by 1/b).",
+        "3 proven order": "Share and pieces each get Watch me then Together. The third way, flipping, has no Watch me: Together 3 jumps straight to 'Flip, then multiply' and level 3 of practice repeats it. One way at a time is broken, and the flip is only said ('Flip the 3', 'Flip the 1/4') after two pictures that never show a flip.",
+        "4 every tap thinks": "Share (cut one part per plate, count every piece) and pieces (cut each pan in b, count all) are real acts with two decisions each. The flip items are a typed single digit from two numbers on the screen: about 1 in 2 by guessing, no picture, nothing to do.",
+        "5 words a weak reader gets": "'Flip' is a grown-up method name never shown with a picture; 'Flip, then multiply. What goes in the box?' (there is no box, the blank is a red ?); 'A whole number is over 1. Flip it: 3 becomes 1/3.'; 'Flip the 3: 1/2 x 1/3 = 1/6' in a Watch me about sharing. Pieces act asks 'How many pieces in all?' after the story asked 'How many boys get kugel?'.",
+        "6 How to do it": "Share and pieces whys are clear and short; the flip why ('4 is 4/1. Flip it: 1/4') is only symbols.",
+        "8 pictures": "Share and pieces pans are clear at both sizes (coloured plates are good). The flip screens show only the plain kitchen photo, no jug, pan or plate: the picture is not the math. Pans and plates are CSS shapes, not library art.",
+        "feel": "Sharing a piece of kugel among plates is the strongest idea of the three lessons; the flip half is a worksheet.",
+        "pair": "W7 matches share (1/b / w on a rope), pieces (w / 1/b) and the 'did not flip' mistake; lesson ranges are bigger (up to 20 and 24 pieces vs the game's 12 and 15). The game is on a rope, the lesson on pans.",
+        "words": "The rules say one line a weak reader cannot act on scores words 1: 'What goes in the box?' (no box) and the undefined 'Flip' on a screen with no picture. Scored 2 (not 1) because the share and pieces lines are plain."
+      },
+      "mustFix": [
+        "Flip items (Together 3, practice level 3, check item 6): either add a Watch me for it that shows the flip on the picture (how many 1/4 in 1 pan, so 4/1) and give the items a picture, or drop 'flip' from the items and keep the share/pieces acts, which already teach and check the skill. Say 'blank' or 'the ?' not 'box'.",
+        "Fix the skill line to what is taught (unit fractions) and shorten it, e.g. 'I can divide with 1/2, 1/3, 1/4 and so on.'",
+        "Replace CSS pans and plates with library or world-kit art, or label 'waiting for art'."
+      ],
+      "shouldFix": [
+        "Share Watch me: 'Flip the 3: 1/2 x 1/3 = 1/6' arrives with no reason; end on 'The cuts make 6 pieces. 1/6.' and teach the flip as a pattern only after pieces.",
+        "Make the pieces act's second question match the story ('How many boys get kugel?' not 'How many pieces in all?').",
+        "Hint lines are two sentences of 12 words: 'Cut 1 part for each plate. Count all the pieces.'"
+      ]
+    }
+  },
+  "note": "All three lessons teach the right math with correct generators (0 wrong answers found over the whole range, no choice that is also right). The strongest parts are the acts (pour into the big jug, cut and serve the pan, cut and share the piece) and the head-on mistakes (adding the bottoms, bottoms counted only in the part left, times always bigger, not flipping). What keeps every score from 5: pictures are drawn in code and three screens disagree with their numbers (full jugs, whole-number pans), the jug pour can be passed by tapping until the screen says green, the dfr6 flip half has no picture and an unexplained word, and several hint lines are over 8 words. Lesson pieces are not on the game's rope, so 'pair' is 4 for each."
+}

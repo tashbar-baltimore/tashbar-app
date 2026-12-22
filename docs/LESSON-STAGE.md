@@ -65,7 +65,7 @@ The lesson takes 15-20 minutes. These steps are not invented here. They come fro
 The ingredients alone still look like a worksheet. Every lesson runs on **one shared stage**, built once and used everywhere, like the button system. Never style a lesson by hand. The stage gives every screen these things:
 - **A big picture or action, few words.** One short line, then something he does: tap, drag or build.
 - **Something that grows.** Each first-try right answer adds to a thing he can see. In Woodshop, a nail goes into Yosef's board. In reading, it could be a story map filling in or a book growing.
-- **Money.** The money jar fills on screen. Every amount is set only by the server (`src/GameCore.js`, Money.js): 10 cents a right answer, $1 per 10 in a row, at most $25 a day.
+- **Money.** The money jar fills on screen. Every amount is set only by the server (`src/V2Money.js`, the 2.0 pay table; plan `docs/v2-all/MONEY.md`). HoS 2026-12-20: games pay a little, hard work pays most. A lesson: 50 cents a first-try right answer, $1 per 10 in a row, $10 for passing the check, $5 more with no miss on the first set. A game: 2 cents a right answer, 20 cents per 10 in a row, 50 cents for a new best, all games together at most $3 a day.
 - **A streak:** "5 in a row", which glows at 3 and up. A miss resets it.
 - **A guide who speaks.** Every screen's lines are read aloud, with a button to hear them again and a sound-off button.
 - **Lively answers.** A right answer sparkles, glows, plays a chime and sends a coin into the jar. A wrong answer shakes and makes a soft low sound, then gives the kind reason.

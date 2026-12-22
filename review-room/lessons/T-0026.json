@@ -25,7 +25,7 @@
   "playedDate": "2026-12-18"
  },
  "skill": {
-  "iCan": "I can explain how where a teller is, what he knows and how he feels color the way he tells what happened, and prove it with his words.",
+  "iCan": "I can explain how where a teller is, what he knows and how he feels change the way he tells what happened, and prove it with his words.",
   "buildsOn": [
    "T-0025 (Grade 4, from READ.LIT.L05.02 Who's Telling?): first and third person, and what each can know",
    "READ.LIT.L06.12 The Narrator's View (1.0): his spot, his news, his heart"
@@ -57,17 +57,17 @@
   "slots": [
    {
     "id": "spot",
-    "label": "His spot",
+    "label": "Where he is",
     "icon": "where"
    },
    {
     "id": "news",
-    "label": "His news",
+    "label": "What he knows",
     "icon": "what"
    },
    {
     "id": "heart",
-    "label": "His heart",
+    "label": "How he feels",
     "icon": "who"
    }
   ]
@@ -79,24 +79,24 @@
    "pic": "core-c45-b5-ch6",
    "alt": "Boys at a lighthouse window in the storm point at a tiny green boat light far out on the dark water.",
    "title": "Shabbos at the Lighthouse: the captain's story",
-   "say": "On that stormy Friday night, the boys saw a tiny green light. Now the boat's captain tells the same night his way. His spot, news and feelings color every word.",
+   "say": "The boys saw a green light that stormy night. Now the captain tells it. Where he was, what he knew and how he felt change how he tells it.",
    "button": "Open the case"
   },
   {
    "type": "tip",
-   "say": "Three things color a teller's story",
+   "say": "Three things change how a teller tells it",
    "rows": [
     {
      "slot": "where",
-     "say": "His spot: where is he? What can he see from there, and what can't he?"
+     "say": "Where he is: what can he see from there, and what can't he?"
     },
     {
      "slot": "what",
-     "say": "His news: what does he know, and what has nobody told him yet?"
+     "say": "What he knows: what has he been told, and what has nobody told him yet?"
     },
     {
      "slot": "who",
-     "say": "His heart: find his feeling words. They color the plain facts."
+     "say": "How he feels: find his feeling words. They change how he tells the plain facts."
     }
    ],
    "button": "Let's read",
@@ -140,7 +140,7 @@
      "mark": "The man in the yellow jacket waited"
     },
     {
-     "say": "But Reb Shimon's spot was the lighthouse. From there the boys saw only one thing.",
+     "say": "But Reb Shimon was in the lighthouse. From there the boys saw only one thing.",
      "mark": "We saw only a green light"
     },
     {
@@ -148,7 +148,7 @@
      "mark": "told it his way"
     },
     {
-     "say": "Spot: out on his boat. News: he did not know the storm would come so soon. Heart: he says my fault, so he blames himself.",
+     "say": "Where he is: out on his boat. What he knows: not that the storm would come so soon. How he feels: he says my fault, so he blames himself.",
      "mark": "We were out late|That's my fault|I did not know the storm would come so soon"
     }
    ]
@@ -207,7 +207,7 @@
      "Then I came up on deck and looked for the light"
     ],
     "pickHint": "Where do you come up on deck? What did he find when he looked?",
-    "hint": "Find the spot he stood on when he searched the night for the flash.",
+    "hint": "Find the place he stood when he searched the night for the flash.",
     "slot": "spot",
     "fill": "On his boat, in the dark",
     "kind": "spot",
@@ -223,7 +223,7 @@
      "proof": [
       "I was up in the bleachers when the scoreboard went blank,"
      ],
-     "hint": "Find the spot he names first."
+     "hint": "Find the place he names first."
     }
    }
   },
@@ -281,7 +281,8 @@
     ],
     "answer": "That nothing could be done until morning",
     "proof": [
-     "I figured the light was out for the night"
+     "I figured the light was out for the night",
+     "I didn't know if anyone could do anything."
     ],
     "pickHint": "From the boat, what did he think would happen to the light?",
     "hint": "Find what he figured about the light.",
@@ -356,7 +357,7 @@
     "proof": [
      "I looked at my watch the second I saw it"
     ],
-    "pickHint": "Think about his spot. Did he watch the lamp being lit, or see it from a mile away?",
+    "pickHint": "Think about where he was. Did he watch the lamp being lit, or see it from a mile away?",
     "hint": "Find when he looked at his watch.",
     "kind": "spot colors a fact (the time)",
     "twin": {
@@ -372,7 +373,7 @@
       "Ari had been inside the gym all afternoon.",
       "He saw the rain when he walked out at 2:20."
      ],
-     "hint": "Think about Ari's spot. Where was he when the rain began?"
+     "hint": "Think about where Ari was when the rain began."
     }
    }
   },
@@ -416,7 +417,7 @@
   },
   {
    "type": "solved",
-   "say": "You read the captain's view: his spot, his news and his heart.",
+   "say": "You read the captain's side: where he was, what he knew and how he felt.",
    "stamp": "Solved!",
    "button": "A new case ▶",
    "pic": "core-c45-b5-ch12",
@@ -430,31 +431,31 @@
    "text": "From the lighthouse window, I could see only rain and black water. Then I saw it: a tiny green dot, far out. Nobody had told us there was a boat out there. My heart was pounding so hard I could hear it. I made myself think, one step at a time, like a chess game. Which way was the green dot moving?",
    "asks": [
     {
-     "q": "\"I could see only rain and black water.\" What colors this line most?",
+     "q": "\"I could see only rain and black water.\" What makes him tell it this way?",
      "choices": [
-      "His spot",
-      "His news",
-      "His heart"
+      "Where he is",
+      "What he knows",
+      "How he feels"
      ],
-     "answer": "His spot",
+     "answer": "Where he is",
      "proof": [
       "From the lighthouse window"
      ],
      "pickHint": "Is it about where he stands, what he was told, or how he feels?",
      "hint": "Find where Binyamin is standing.",
      "slot": "spot",
-     "label": "His spot",
+     "label": "Where he is",
      "icon": "where",
      "kind": "spot",
      "twin": {
       "text": "From the back row of the hall, I could see only the tops of hats. Somewhere up front, the chazzan began to sing. I wished I had come early.",
-      "q": "\"I could see only the tops of hats.\" What colors this line most?",
+      "q": "\"I could see only the tops of hats.\" What makes him tell it this way?",
       "choices": [
-       "His spot",
-       "His news",
-       "His heart"
+       "Where he is",
+       "What he knows",
+       "How he feels"
       ],
-      "answer": "His spot",
+      "answer": "Where he is",
       "proof": [
        "From the back row of the hall"
       ],
@@ -470,12 +471,13 @@
      ],
      "answer": "Scared, but making himself think",
      "proof": [
-      "My heart was pounding so hard I could hear it"
+      "My heart was pounding so hard I could hear it",
+      "I made myself think, one step at a time, like a chess game."
      ],
      "pickHint": "What is his body doing? What does he make himself do?",
      "hint": "Find what his heart was doing.",
      "slot": "heart",
-     "label": "His heart",
+     "label": "How he feels",
      "icon": "who",
      "kind": "heart",
      "twin": {
@@ -493,6 +495,54 @@
       ],
       "hint": "What is his body doing? Then, what does he make himself do?"
      }
+    }
+   ],
+   "more": [
+    {
+     "text": "From the high branch of the oak tree, I could see only leaves and the roof of our house. Then the branch under me began to creak. My legs were shaking so much that the leaves rattled. I made myself hold on with both hands. I thought, one step at a time, about how I had climbed up. Which branch had I stepped on last?",
+     "pic": "ws-w-oak",
+     "alt": "An oak tree.",
+     "asks": [
+      {
+       "q": "\"I could see only leaves and the roof of our house.\" What makes him tell it this way?",
+       "choices": [
+        "Where he is",
+        "What he knows",
+        "How he feels"
+       ],
+       "answer": "Where he is",
+       "proof": [
+        "From the high branch of the oak tree"
+       ],
+       "pickHint": "Is it about where he is, what he was told, or how he feels?",
+       "hint": "Find where the teller is.",
+       "slot": "spot",
+       "icon": "where",
+       "label": "Where he is",
+       "kind": "spot"
+      },
+      {
+       "q": "How does the teller feel?",
+       "choices": [
+        "Scared, but making himself think",
+        "Calm, because he is sure the branch is strong",
+        "Only surprised that the branch made a sound"
+       ],
+       "answer": "Scared, but making himself think",
+       "proof": [
+        "My legs were shaking so much that the leaves rattled.",
+        "I made myself hold on with both hands.",
+        "I thought, one step at a time, about how I had climbed up.",
+        "Which branch had I stepped on last?"
+       ],
+       "pickHint": "What is his body doing? What does he make himself do?",
+       "hint": "Find what his legs were doing.",
+       "slot": "heart",
+       "icon": "who",
+       "label": "How he feels",
+       "kind": "heart"
+      }
+     ]
     }
    ]
   },
@@ -520,7 +570,7 @@
       "From the gallery, far above the bay, I watched the searchlight find the little boat."
      ],
      "slot": "spot",
-     "label": "His spot",
+     "label": "Where he is",
      "icon": "where",
      "kind": "spot"
     },
@@ -536,24 +586,24 @@
       "Nobody knew yet if the men were safe."
      ],
      "slot": "news",
-     "label": "His news",
+     "label": "What he knows",
      "icon": "what",
      "kind": "news"
     },
     {
      "q": "\"I was sure they were gone.\" Why does Dovid tell it this way?",
      "choices": [
-      "His fear colors it",
+      "His fear makes him say it",
       "A plain fact he checked",
       "He saw the men fall in"
      ],
-     "answer": "His fear colors it",
+     "answer": "His fear makes him say it",
      "proof": [
       "I could not breathe",
       "I was sure they were gone"
      ],
      "slot": "heart",
-     "label": "His heart",
+     "label": "How he feels",
      "icon": "who",
      "kind": "heart colors a line"
     }
@@ -561,7 +611,7 @@
   },
   {
    "type": "done",
-   "say": "You can tell how a teller's spot, news and heart color his story!",
+   "say": "You can tell how where a teller is, what he knows and how he feels change his story!",
    "pic": "core-c45-b5-ch10",
    "alt": "The boys of the crew lean over a big chart on a table in a bakery back room."
   }
@@ -586,23 +636,23 @@
      "When he came up, he smiled at me"
     ],
     "slot": "news",
-    "label": "His news",
+    "label": "What he knows",
     "icon": "what"
    },
    {
-    "q": "\"The waves were as big as mountains.\" What is this line?",
+    "q": "\"The waves were as big as mountains.\" Why does Cody say it this way?",
     "choices": [
-     "Colored by his fear",
+     "His fear makes him say it",
      "A plain fact anyone measured",
-     "Colored by what his father told him"
+     "His father told him to say it"
     ],
-    "answer": "Colored by his fear",
+    "answer": "His fear makes him say it",
     "proof": [
      "as big as mountains",
      "I held the rail with both hands"
     ],
     "slot": "heart",
-    "label": "His heart",
+    "label": "How he feels",
     "icon": "who"
    },
    {
@@ -619,7 +669,7 @@
     ],
     "proofAll": true,
     "slot": "spot",
-    "label": "His spot",
+    "label": "Where he is",
     "icon": "where"
    }
   ]
@@ -647,9 +697,9 @@
   "g10_interesting": 4,
   "g11_connection": 4,
   "g12_independentProof": 4,
-  "scoredBy": "fresh reviewer, delta review of changedQs (did not write it)",
+  "scoredBy": "fresh reviewer RR-G45 re-review (did not write it); every answer worked from its text; proof check of the changed questions",
   "scoredVersion": 6,
-  "date": "2026-12-18",
+  "date": "2026-12-22",
   "wrongAnswers": [],
   "proofCheck": [
    {
@@ -701,11 +751,11 @@
     "ok": "yes"
    },
    {
-    "q": "\"I could see only rain and black water.\" What colors this line most?",
+    "q": "\"I could see only rain and black water.\" What makes him tell it this way?",
     "ok": "yes"
    },
    {
-    "q": "\"I could see only the tops of hats.\" What colors this line most?",
+    "q": "\"I could see only the tops of hats.\" What makes him tell it this way?",
     "ok": "yes"
    },
    {
@@ -733,7 +783,7 @@
     "ok": "yes"
    },
    {
-    "q": "\"The waves were as big as mountains.\" What is this line?",
+    "q": "\"The waves were as big as mountains.\" Why does Cody say it this way?",
     "ok": "yes"
    },
    {
@@ -744,6 +794,10 @@
     "q": "How does the captain make the light coming back sound?",
     "ok": "yes",
     "note": "All three start 'Like a', same shape; wrong ones come from 'small' and the white flash; proof shows the comparison."
+   },
+   {
+    "q": "\"I could see only leaves and the roof of our house.\" What makes him tell it this way?",
+    "ok": "yes"
    }
   ],
   "mustFix": [],

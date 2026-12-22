@@ -7,6 +7,10 @@ WSU({
 "id": "g2-ws16",
 "skill": "I can spell words with a silent letter: kn, wr, gn, mb and sc.",
 "builds": "Unit 9: two letters that make one sound (sh, ch, th)",
+"scene": {"pic": "/pics/ws-u16-snack.webp", "alt": "Chaim cuts yellow cheese at a kitchen table while friends and Zaidy watch", "places": [{"x": 10, "y": 87, "w": 19, "h": 17}, {"x": 30, "y": 87, "w": 19, "h": 17}, {"x": 50, "y": 87, "w": 19, "h": 17}, {"x": 70, "y": 87, "w": 19, "h": 17}, {"x": 90, "y": 87, "w": 19, "h": 17}], "at": {"x": 40, "y": 92, "w": 34}, "grows": {"pieces": ["/pics/ws2-g-cracker.webp"], "size": 4, "n": 10, "at": [[66, 70, 0], [72, 74, 0], [78, 70, 0], [84, 74, 0], [90, 70, 0], [69, 78, 0], [75, 78, 0], [81, 78, 0], [87, 78, 0], [63, 74, 0]]}},
+"today": "Some letters are quiet: kn, wr, mb.",
+"reteach": {"way": "cover the quiet letter, then write it", "teach": [{"label": "knife", "title": "Say <em>knife</em>. We do not hear k.", "parts": ["k", "n", "i", "f", "e"], "notes": ["k: quiet. We still write it.", "n.", "i says its name.", "f.", "e."], "end": "<b>knife</b>."}, {"label": "comb", "title": "Say <em>comb</em>. We do not hear b.", "parts": ["c", "o", "m", "b"], "notes": ["c.", "o says its name.", "m.", "b: quiet."], "end": "<b>comb</b>."}]},
+"tryActs": ["sort", "gap:0", "gap:2", "sent", "fix:4", "sortBig"],
 "groups": [
 {
 "bin": "kn",
@@ -144,7 +148,7 @@ WSU({
 "warm": [
 [
 "cute",
-"The pup is cute."
+"The lamb is cute."
 ],
 [
 "few",
@@ -212,12 +216,12 @@ WSU({
 "e"
 ],
 "notes": [
-"/n/. This time it is <b>kn</b>. We do not say the k.",
+"You hear n. This time it is <b>kn</b>. We do not say the k.",
 "Long i. Write <b>i</b>.",
-"/f/. Write <b>f</b>.",
+"Write <b>f</b>.",
 "Add a silent <b>e</b>."
 ],
-"end": "The kn says /n/: knife."
+"end": "The kn says n: knife."
 },
 {
 "label": "mb",
@@ -228,11 +232,11 @@ WSU({
 "mb"
 ],
 "notes": [
-"/k/. Write <b>c</b>.",
+"You hear k. Write <b>c</b>.",
 "Long o. Write <b>o</b>.",
-"/m/ at the end. This time it is <b>mb</b>. We do not say the b."
+"m at the end. This time it is <b>mb</b>. We do not say the b."
 ],
-"end": "The mb at the end says /m/: comb."
+"end": "The mb at the end says m: comb."
 },
 {
 "label": "wr",
@@ -244,12 +248,12 @@ WSU({
 "t"
 ],
 "notes": [
-"/r/. This time it is <b>wr</b>. We do not say the w.",
+"You hear r. This time it is <b>wr</b>. We do not say the w.",
 "Short i. Write <b>i</b>.",
-"/s/. Write <b>s</b>.",
-"/t/. Write <b>t</b>."
+"Write <b>s</b>.",
+"Write <b>t</b>."
 ],
-"end": "The wr says /r/: wrist."
+"end": "The wr says r: wrist. In gnat and sign, gn says n. In scene and scent, sc says s."
 }
 ],
 "who": {

@@ -1,0 +1,42 @@
+{
+  "game": "yard",
+  "reviewer": "fresh (did not build it)",
+  "date": "2026-12-22",
+  "commit": "c7620990b",
+  "how": "Rebuilt v2 (node v2/build.js) and served locally; Playwright chromium (swiftshader, ~6 fps, frame rate not judged). Read git diff b81d925db -- v2/app/games/yard/. Played K1 at 1366x768 to 7 in a row (screens at 3, 5, 6 in a row, 0.5-5 s after the tap); K1 at 390x844 to 3 in a row then one miss; K1 at 1366 with &calm=1 to 7 in a row, polling document.documentElement gk-still before and after each answer; called __yard.W.burst(10) and __yard.W.party() directly to see the 10-in-a-row volley and the finale volley.",
+  "scores": {
+    "1_reward_he_feels": {
+      "score": 4,
+      "why": "At 3 and 6 in a row a ring of coloured shells bursts inside the Stone Gate between its two piers, with the streak chip and the cheer; at 5 a sandy dust puff rises over the two builders and they wobble. The reward sits on the gate he is building, which ties it to the work. Bursts sit low (gate height, not sky) so they read more as confetti than fireworks; at day the first frames are solid colour blobs before they spread."
+    },
+    "2_humor": {
+      "score": 4,
+      "why": "The dust poof and the builders' wobble are warm and wordless, and come only on a right-answer streak (5 and 10), never on a miss. The miss screen stays a plain coach line (1 block too many) with no effect. Small and easy to miss on a fast boy (0.9 s delay, beside the left scaffold)."
+    },
+    "3_nothing_hides_card_wagon_buttons": {
+      "score": 4,
+      "why": "At 1366 the 3/6 bursts stay between the card's bottom (y~155) and the wagons (y~380), clear of the order card, wagon numbers and the tray. On the phone they reach right up to the card's bottom edge without covering text. At 10 in a row and in the finale volley the higher shells go behind the order card and HUD bar (partly showing through the card), so part of the reward is hidden, though the words stay readable."
+    },
+    "4_calm_honoured": {
+      "score": 2,
+      "why": "Broken by a kit interaction. world.js adds gk-still when STAGE.calm() is true (verified: still=true at load with &calm=1), but the yard page also loads stage/game-kit.js, and gfx-kit.js calm() calls window.GKIT.still() with no argument, which runs classList.toggle('gk-still', false) (its own state only follows prefers-reduced-motion) and returns false. Measured: gk-still true after right 1 and 2, false right after the 3-in-a-row fireworks, false at the end of the 7-in-a-row Calm run; the Calm 6-in-a-row screenshot shows a full multi-colour volley. The wobble alone is still cut (it reads STAGE.calm(), which still sees ?calm=1)."
+    },
+    "5_suits_a_5_year_old": {
+      "score": 4,
+      "why": "No words added, bright colours, a funny dust cloud, nothing scary, short (under 2 s). Fine for Kindergarten; the low confetti-like bursts are gentle rather than loud."
+    },
+    "6_no_regressions": {
+      "score": 5,
+      "why": "0 page errors in all runs. Time to the next order stayed ~0.2 s after an ordinary right and ~2.5 s after a crane load (same pattern as before the change); first order ~3.3 s. Effects use the shared pooled kit (one draw call)."
+    }
+  },
+  "must": [
+    "Calm: fireworks and dust play at full strength in Calm after the first effect, because gfx-kit calm() calls GKIT.still() as a getter and that call wipes the gk-still class the yard set. Fix in the yard: when STAGE.calm() is true call window.GKIT && GKIT.still(true) (sets the kit's own state and the class) instead of only classList.add; better, also fix the shared kit so GKIT.still() with no argument does not clear a class someone else set (e.g. read-only when on==null, or seed still from STAGE.calm()). Re-check: gk-still stays true through 10 in a row with &calm=1 and only one thin shell shows."
+  ],
+  "should": [
+    "Aim the 10-in-a-row and finale shells lower (or toward the open sky on the right) so they do not burst behind the order card and HUD bar.",
+    "Consider starting the day shells smaller (s0) so the first frames read as sparks rather than solid paint blobs; check on a real Chromebook at full frame rate first.",
+    "The dust poof is easy to miss beside the left scaffold; a slightly bigger cloud or a little hop of the builders would land the joke better for a 5-year-old."
+  ],
+  "page_errors": []
+}

@@ -31,19 +31,63 @@
       for (var j = 0; j < k; j++) h += '<text x="' + x + '" y="' + (base - 14 - j * 25) + '" text-anchor="middle" font-size="24" font-weight="900" fill="#2e7d3b">X</text>'; });
     h += '<text x="' + (W / 2 + 10) + '" y="208" text-anchor="middle" font-size="13" fill="#5a4630">screw length (inches)</text>';
     return '<div style="text-align:center">' + h + '</svg></div>'; };
+  /* ---- ON THE WORK TABLE (L68-REST 2026-12-22, check S1): a slip lies on the work table of the sukkah scene. Change the units: he taps
+     × or ÷ on the slip (more small units, or fewer big ones), then writes the number. The line plot of the screws lies there too: he taps
+     the screws the question asks for (each X is one screw). A first-try right answer adds a screw to the box on the table. ---- */
+  var $1 = function (q) { return document.querySelector(q); }, $$1 = function (q) { return [].slice.call(document.querySelectorAll(q)); };
+  /* a screen with no scene (the big moment, the mixed review): the act brings the scene picture into the card and draws on it */
+  var inl = function (sc) { if (document.querySelector('#pvspots')) return; var d = document.createElement('div'); d.id = 'pvspots';
+    d.style.cssText = 'position:relative;width:min(100%,440px);aspect-ratio:1100/620;margin:6px auto;border-radius:14px;overflow:hidden;background:url(' + PIC.scene + ') center/cover';
+    var say = document.querySelector('.st-cmd'); if (say && say.parentNode) say.parentNode.insertBefore(d, say.nextSibling); };
+  var slip = function (inner) { var el = $1('#pvspots'); if (!el) return; el.innerHTML = '<div style="position:absolute;' + (el.clientWidth < 500 ? 'left:1%;top:2%;width:98%;height:96%' : 'left:28%;top:49%;width:70%;height:48%') + ';container-type:size;background:rgba(255,252,240,.95);border:2px solid #8a5a2b;border-radius:12px;box-shadow:0 4px 12px rgba(0,0,0,.4);pointer-events:none">' + inner + '</div>'; };
+  /* x: the units; dn: big to small; k: how many (big, or small when !dn); w2: a half (k and a half) */
+  var signAct = function (x, dn, k, half, base) { var r = cm(x[2]), want = dn ? '×' : '÷', n = dn ? k * x[2] + (half ? x[2] / 2 : 0) : k;
+    var it = Object.assign({ kind: 'units', act: true, drawn: 1, n: n }, base);
+    it.draw = function (sc, head, finish) { var top = (dn ? (half ? k + ' 1/2' : k) + ' ' + x[0] : cm(k * x[2]) + ' ' + x[1]) + ' = ' + Q + ' ' + (dn ? x[1] : x[0]);
+      PV.show(sc, head + STAGE.say(it.say) + (it.show || '') + '<p class="runline" id="cvl">Tap × or ÷ on the slip.</p><div id="w"></div>'); if ($1('#pvsc')) $1('#pvsc').classList.add('asking'); inl(sc);
+      var draw = function (chosen) { slip('<div style="position:absolute;left:0;right:0;top:8cqh;text-align:center;font-weight:900;font-size:min(8cqw,22cqh);color:#2a1a08">' + top + '</div>' +
+          '<div style="position:absolute;left:0;right:0;top:36cqh;text-align:center;font-weight:800;font-size:min(5cqw,13cqh);color:#7a4a1c">' + fact(x) + '</div>' +
+          '<div style="position:absolute;left:0;right:0;top:58cqh;display:flex;gap:6cqw;justify-content:center">' + ['×', '÷'].map(function (o) { return '<button data-cv="' + o + '" style="pointer-events:auto;cursor:pointer;min-width:22cqw;height:32cqh;border-radius:2cqw;border:.6cqw solid #8a5a2b;background:' + (chosen === o ? '#ffe08a' : '#fff') + ';font:inherit;font-weight:900;font-size:min(7cqw,20cqh);color:#2a1a08">' + o + ' ' + r + '</button>'; }).join('') + '</div>');
+        $$1('[data-cv]').forEach(function (b) { b.onclick = function () { if (chosen) return;
+          if (b.dataset.cv !== want) { finish(false, b.dataset.cv + ' ' + r, b, (dn ? 'Big to small: more of them. × ' + r + '. ' : 'Small to big: fewer of them. ÷ ' + r + '. ') + it.why); return; }
+          STAGE.tone([[620, .05, .08, 'sine']]); draw(want); $1('#cvl').textContent = dn ? (half ? k + ' × ' + r + ', and half of ' + r + ' more.' : k + ' × ' + r + ' = ?') : cm(k * x[2]) + ' ÷ ' + r + ' = ?';
+          PV.pad($1('#w'), function (val, el) { finish(val === n, val, el, it.why); }, 5); }; }); };
+      draw(''); };
+    it.auto = function (wrong) { if (wrong) { $1('[data-cv="' + (want === '×' ? '÷' : '×') + '"]').click(); return; } $1('[data-cv="' + want + '"]').click(); String(n).split('').forEach(function (d) { $1('#w [data-k="' + d + '"]').click(); }); $1('#w [data-k="ck"]').click(); };
+    return it; };
+  /* the line plot on the table: X's he can tap. pick(i) says which columns are asked for; then (opt) a number to write */
+  var plotSlip = function (d, marked, note) { var h = '', cw = 84 / 6;
+    d.c.forEach(function (k, i) { var x = 8 + cw * (i + .5);
+      h += '<div style="position:absolute;left:' + (x - .4) + 'cqw;top:64cqh;width:.8cqw;height:6cqh;background:#3a2510"></div><div style="position:absolute;left:' + (x - 6) + 'cqw;width:12cqw;top:72cqh;text-align:center;font-weight:900;font-size:min(4.6cqw,11cqh);color:#2a1a08">' + (i + 1) + '/8</div>';
+      for (var j = 0; j < k; j++) h += '<button data-lx="' + i + ',' + j + '" aria-label="screw ' + (i + 1) + '/8" style="position:absolute;left:' + (x - 5) + 'cqw;top:' + (52 - j * 12.5) + 'cqh;width:10cqw;height:12cqh;padding:0;border:none;border-radius:2cqw;background:' + (marked[i + ',' + j] ? '#ffe08a' : 'transparent') + ';font:inherit;font-weight:900;font-size:min(6cqw,12cqh);line-height:1;color:' + (marked[i + ',' + j] ? '#b5541c' : '#2e7d3b') + ';pointer-events:auto;cursor:pointer">X</button>'; });
+    slip('<div style="position:absolute;left:4cqw;right:4cqw;top:64cqh;height:.8cqh;background:#3a2510"></div>' + h + '<div style="position:absolute;left:0;right:0;bottom:2cqh;text-align:center;font-weight:800;font-size:min(3.6cqw,8cqh);color:#5a4630">' + (note || 'screw length (inches)') + '</div>'); };
+  /* tap the X's in the columns cols; then, if ask, write a number */
+  var tapAct = function (d, cols, base, ask, one) {   /* one: a screw from each column is enough (the longest and the shortest) */ var it = Object.assign({ kind: 'lplot', act: true, drawn: 1 }, base), need = 0; cols.forEach(function (i) { need += d.c[i]; });
+    it.draw = function (sc, head, finish) { var mk = {};
+      PV.show(sc, head + STAGE.say(it.say) + (it.show || '') + '<p class="runline" id="cvl">Tap the screws.</p><div id="w"><div class="hopbtns"><button class="trade" id="lpk">Check</button></div></div>'); if ($1('#pvsc')) $1('#pvsc').classList.add('asking'); inl(sc);
+      var draw = function () { plotSlip(d, mk, Object.keys(mk).length ? Object.keys(mk).length + (Object.keys(mk).length === 1 ? ' screw' : ' screws') + ' tapped' : '');
+        $$1('[data-lx]').forEach(function (b) { b.onclick = function () { var q = b.dataset.lx; if (mk[q]) delete mk[q]; else mk[q] = 1; STAGE.tone([[560, .04, .06, 'sine']]); draw(); }; }); };
+      $1('#lpk').onclick = function () { var ks = Object.keys(mk), inC = ks.every(function (q) { return cols.indexOf(+q.split(',')[0]) >= 0; }), ok = inC && (one ? cols.every(function (i) { return ks.some(function (q) { return +q.split(',')[0] === i; }); }) : ks.length === need);
+        if (!ok) { finish(false, ks.length + ' tapped', $1('#lpk'), it.why); return; }
+        if (!ask) { finish(true, need, $1('#lpk'), it.why); return; }
+        STAGE.tone([[700, .05, .08, 'sine']]); $1('#cvl').textContent = ask[0];
+        PV.pad($1('#w'), function (val, el) { finish(val === ask[1], val, el, it.why); }, 3); };
+      draw(); };
+    it.auto = function (wrong) { var cl = 0; cols.forEach(function (i) { for (var j = 0; j < d.c[i]; j++) { if (wrong && !cl++) continue; $1('[data-lx="' + i + ',' + j + '"]').click(); } });
+      if (wrong && need === 0) $1('[data-lx]').click(); $1('#lpk').click();
+      if (!wrong && ask) { String(ask[1]).split('').forEach(function (dg) { $1('#w [data-k="' + dg + '"]').click(); }); $1('#w [data-k="ck"]').click(); } };
+    return it; };
   var I = {
     /* big to small: times */
     down: function (x) { x = x || u(); var k = R(2, 9);
-      return { kind: 'pad', n: k * x[2], max: 4, say: 'Change the units. Fill it in.', show: B(k + ' ' + x[0] + ' = ' + Q + ' ' + x[1]) + '<p style="text-align:center;margin:4px 0 0">' + fact(x) + '</p>', short: k + ' ' + x[0],
-        why: fact(x) + '. ' + k + ' × ' + cm(x[2]) + ' = <b>' + cm(k * x[2]) + '</b> ' + x[1] + '.' }; },
+      return signAct(x, true, k, false, { say: 'Change the units.', short: k + ' ' + x[0], why: fact(x) + '. ' + k + ' × ' + cm(x[2]) + ' = <b>' + cm(k * x[2]) + '</b> ' + x[1] + '.' }); },
     /* small to big: divide */
     up: function (x) { x = x || u(); var k = R(2, 9), n = k * x[2];
-      return { kind: 'pad', n: k, max: 1, say: 'Change the units. Fill it in.', show: B(cm(n) + ' ' + x[1] + ' = ' + Q + ' ' + x[0]) + '<p style="text-align:center;margin:4px 0 0">' + fact(x) + '</p>', short: n + ' ' + x[1],
-        why: fact(x) + '. ' + cm(n) + ' ÷ ' + cm(x[2]) + ' = <b>' + k + '</b> ' + x[0] + '.' }; },
+      return signAct(x, false, k, false, { say: 'Change the units.', short: n + ' ' + x[1], why: fact(x) + '. ' + cm(n) + ' ÷ ' + cm(x[2]) + ' = <b>' + k + '</b> ' + x[0] + '.' }); },
     /* a half: w 1/2 big = ? small */
     half: function () { var x = u({ even: true }), w = R(1, 5), n = w * x[2] + x[2] / 2;
-      return { kind: 'pad', n: n, max: 4, say: 'Change the big unit to the small one.', show: B(w + ' 1/2 ' + x[0] + ' = ' + Q + ' ' + x[1]) + '<p style="text-align:center;margin:4px 0 0">' + fact(x) + '</p>', short: w + ' 1/2 ' + x[0],
-        why: w + ' × ' + cm(x[2]) + ' = ' + cm(w * x[2]) + '. Half of ' + cm(x[2]) + ' is ' + cm(x[2] / 2) + '. Together: <b>' + cm(n) + '</b> ' + x[1] + '.' }; },
+      return signAct(x, true, w, true, { say: 'Change the big unit to the small one.', short: w + ' 1/2 ' + x[0],
+        why: w + ' × ' + cm(x[2]) + ' = ' + cm(w * x[2]) + '. Half of ' + cm(x[2]) + ' is ' + cm(x[2] / 2) + '. Together: <b>' + cm(n) + '</b> ' + x[1] + '.' }); },
     /* what is left over: n small = k big and ? small */
     left: function () { var x = u({ left: true }), k = R(1, 6), s = R(1, x[2] - 1), n = k * x[2] + s;
       return { kind: 'pad', n: s, max: 2, say: 'How many ' + x[1] + ' are left over?', show: B(n + ' ' + x[1] + ' = ' + k + ' ' + x[0] + ' ' + Q + ' ' + x[1]) + '<p style="text-align:center;margin:4px 0 0">' + fact(x) + '</p>', short: n + ' ' + x[1] + ' left',
@@ -54,12 +98,14 @@
         opts: dn ? ['× ' + r, '÷ ' + r, '+ ' + r] : ['÷ ' + r, '× ' + r, '− ' + r], right: 0, n: dn ? 'times' : 'divide', short: (dn ? 'down ' : 'up ') + x[0],
         why: dn ? 'Big to small: more of them. <b>× ' + r + '</b>.' : 'Small to big: fewer of them. <b>÷ ' + r + '</b>.' }; },
     /* line plot: how many X's at a length */
-    count: function (d) { d = d || lp(); var i = R(0, 5);
-      return { kind: 'pad', n: d.c[i], max: 1, say: 'How many screws are ' + (i + 1) + '/8 inch?', show: plot(d), short: 'at ' + (i + 1) + '/8', why: 'Count the X\'s over ' + (i + 1) + '/8: <b>' + d.c[i] + '</b>.' }; },
+    count: function (d) { d = d || lp(); var i; do { i = R(0, 5); } while (!d.c[i] && d.c.some(function (k) { return k; }));
+      var k = d.c[i], e = k * (i + 1);   /* fresh review: tapping alone was not enough; he lays them end to end (Grade 5: work with the data) */
+      return tapAct(d, [i], { n: e, say: 'Tap every screw that is ' + (i + 1) + '/8 inch.', short: 'at ' + (i + 1) + '/8 end to end',
+        why: k + (k === 1 ? ' screw is ' : ' screws are ') + (i + 1) + '/8 inch. ' + k + ' × ' + (i + 1) + ' = <b>' + e + '</b> eighths.' }, ['Lay them end to end. How many eighths long?', e]); },
     /* longest take away shortest */
     diff: function (d) { d = d || lp();
-      return { kind: 'pad', n: d.hi - d.lo, max: 1, say: 'Longest take away shortest. How much?', show: plot(d) + B(Q + '/8 inch'), short: 'diff ' + (d.lo + 1) + '-' + (d.hi + 1),
-        why: 'Longest ' + (d.hi + 1) + '/8. Shortest ' + (d.lo + 1) + '/8. ' + (d.hi + 1) + ' − ' + (d.lo + 1) + ' = <b>' + (d.hi - d.lo) + '/8</b> inch.' }; },
+      return tapAct(d, [d.lo, d.hi], { n: d.hi - d.lo, say: 'Tap the longest and the shortest screws.', short: 'diff ' + (d.lo + 1) + '-' + (d.hi + 1),
+        why: 'Longest ' + (d.hi + 1) + '/8. Shortest ' + (d.lo + 1) + '/8. ' + (d.hi + 1) + ' − ' + (d.lo + 1) + ' = <b>' + (d.hi - d.lo) + '/8</b> inch.' }, ['How much longer? Write the eighths.', d.hi - d.lo], true); },
     /* the total of every X */
     total: function (d) { d = d || lp(); var parts = d.c.map(function (k, i) { return k ? k + ' × ' + (i + 1) : ''; }).filter(Boolean);
       return { kind: 'pad', n: d.tot, max: 2, say: 'Put all the screws end to end. How long?', show: plot(d) + B(Q + '/8 inch'), short: 'total ' + d.c.join(''),
@@ -70,13 +116,13 @@
         short: 'zman ' + h, why: h + ' hours = ' + h + ' × 60 = ' + h * 60 + ' minutes. ' + h * 60 + ' ÷ 12 = <b>' + h * 5 + '</b> minutes.' }; },
     /* how many are longer than 1/2 inch (4/8) */
     more: function () { var d; do { d = lp(); } while (d.c[4] + d.c[5] === 0); var n = d.c[4] + d.c[5];
-      return { kind: 'pad', n: n, max: 2, say: 'How many screws are longer than 4/8 inch?', show: plot(d), short: 'more ' + d.c.join(''),
-        why: 'Longer than 4/8: the X\'s over 5/8 and 6/8. ' + d.c[4] + ' + ' + d.c[5] + ' = <b>' + n + '</b>.' }; }
+      return tapAct(d, [4, 5], { n: n, say: 'Tap every screw longer than 4/8 inch.', short: 'more ' + d.c.join(''),
+        why: 'Longer than 4/8: the X\'s over 5/8 and 6/8. ' + d.c[4] + ' + ' + d.c[5] + ' = <b>' + n + '</b>.' }); }
   };
   var LEVELS = [
     { name: 'Level 1: big and small', n: 6, gen: function (k) { return [I.down, I.op, I.up, I.down, I.count, I.up][k](); } },
-    { name: 'Level 2: halves and leftovers', n: 6, gen: function (k) { return [I.half, I.left, I.op, I.diff, I.half, I.left][k](); } },
-    { name: 'Level 3: the line plot', n: 6, gen: function (k) { return [I.total, I.up, I.diff, I.more, I.zman, I.total][k](); } }
+    { name: 'Level 2: halves and leftovers', n: 6, gen: function (k) { return [I.half, I.left, I.diff, I.half, I.op, I.down][k](); } },
+    { name: 'Level 3: the line plot', n: 6, gen: function (k) { return [I.total, I.up, I.diff, I.more, I.zman, I.count][k](); } }
   ];
   var checkSet = function () { return [I.down(), I.up(), I.half(), I.left(), I.diff(), I.total()]; };
   var S = [], bx = { stars: 1 };
@@ -147,5 +193,7 @@
   } });
   G4.checkScreen(S, checkSet, bx);
   G4.done(S, { say: 'Big to small, <em>times</em>. Small to big, <em>divide</em>.', pic: PIC.end, alt: PIC.ealt, title: 'Your sukkah', home: 'Measure a table in inches. Change it to feet.' }, bx);
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [[PIC.scene, PIC.alt]], id: 'g5-conv6', skill: 'I can change big units to small and small to big, and use fractions on a line plot.', builds: 'Changing big units to small ones, and line plots', grower: { label: 'Boards', slots: 40 }, screens: S }); });
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ scene: { pic: PIC.scene, alt: PIC.alt,
+    grows: { pieces: ['/pics/kabc-pic-hammer-cut.webp'], size: 3.4, n: 8, at: [0, 1, 2, 3, 4, 5, 6, 7].map(function (i) { return [3 + (i % 4) * 4, 93 - Math.floor(i / 4) * 6.5, 0]; }) } },   /* one more hammer laid out by the steps, bottom left */
+    shufPicks: true, photos: [[PIC.scene, PIC.alt]], id: 'g5-conv6', skill: 'I can change big units to small and small to big, and use fractions on a line plot.', builds: 'Changing big units to small ones, and line plots', grower: { label: 'Boards', slots: 40 }, screens: S }); });
 })();

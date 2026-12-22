@@ -27,7 +27,7 @@ const bossOf = race => race === true ? 'c1' : race;   /* start(null, true) is st
 const SITES = { A1: 'the tool shed', A2: 'the mule stable', A3: 'the water trough', A4: 'the yard fence', A5: 'the gatekeeper’s hut', A6: 'the woodshed', A7: 'the scale house', A8: 'the rope store', AW: 'the book shelf', A9: 'the tool rack', B1: 'the first house', B2: 'the second house', B3: 'the third house', B4: 'the fourth house', E1: 'the well', E2: 'the well house roof', E3: 'the bakery oven',
   C1: 'the market hall', C2: 'the market roof', J1: 'the street of houses', J2: 'the scaffold tower', J3: 'the stonecutter’s bench', J4: 'the new Beis Midrash', D1: 'the market stalls', D2: 'the cobbler’s shop', D3: 'the school house', D4: 'the water tower', Q1: 'the quarry face', Q2: 'the stone scales', Q3: 'the quarry ramp',
   /* M3 seat (fresh review yard-m3-all): every level has a site, so every run ends, the plan opens and the opening names it */
-  K8: 'the sand pile', K1: 'the sand box', K2: 'the toy shelf', K3: 'the little cart', K6: 'the swing', K7: 'the bench', K4: 'the bird house', K5: 'the garden steps',
+  K8: 'the sand pile', K9: 'the wagon line', K1: 'the sand box', K2: 'the toy shelf', K3: 'the little cart', K6: 'the swing', K7: 'the bench', K4: 'the bird house', K5: 'the garden steps',
   D5: 'the shul steps', D6: 'the spice shop', D7: 'the fruit stand', W3: 'the mail box', W1: 'the post office', W2: 'the inn', R1: 'the milestone', R2: 'the road sign', R3: 'the toll house', R4: 'the weigh bridge',
   Q4: 'the stone sled', Q5: 'the cutting shed', Q6: 'the quarry office', Q7: 'the big pulley', Q8: 'the rock drill', Q9: 'the stone saw', X1: 'the pay table',
   X2: 'the order board', X3: 'the plan room', V1: 'the sharing tables', V2: 'the crate stacks', V3: 'the lime kiln', V4: 'the wagon line', V5: 'the long shed', V6: 'the great store',
@@ -521,7 +521,7 @@ function send(val, el) {
   const it = cur, v = B.judge(it.lv, it.i, val), op = it.op;
   if (it.lv === 'R4' && v.ok && !it.checked) return checkDov(it, val, el);   /* est2: his estimate is right; now he says if Dov's answer is close to it */
   it.sent = val; it.right = v.right;
-  if (R && R.answers2 !== undefined && R.answers2.length < 40) R.answers2.push({ lv: it.lv, d: it.d, g: String(val), ms: Math.round(performance.now() - (it.t0 || performance.now())), h: it.helped ? 1 : 0 });   /* for the server's re-check */
+  if (R && R.answers2 !== undefined && R.answers2.length < 40) R.answers2.push({ lv: it.lv, d: it.d, g: String(val), ok: !!v.ok && !it.helped && !it.again, ms: Math.round(performance.now() - (it.t0 || performance.now())), h: it.helped ? 1 : 0 });   /* for the server's re-check */
   document.querySelectorAll('#panel button').forEach(b => b.disabled = true);
   if (el && el.classList) el.classList.add(v.ok ? 'ok' : 'no');
   if (v.ok) right(it, el); else miss(it, el);
@@ -533,7 +533,7 @@ function checkDov(it, val, el) { const d = it.d, est = Number(val), close = Math
   S.speak('Your estimate is ' + est + '. Dov says ' + d[3] + '. Is he close?'); armed = true;
   pn.querySelectorAll('.yd-tile').forEach(b => b.onclick = () => { if (!armed) return; const ok = (b.dataset.y === '1') === close; it.checked2 = true;
     if (!ok) it.badCheck = 'Dov says ' + fmt(d[3]) + '. Your estimate is ' + fmt(est) + '. ' + fmt(d[3]) + (close ? ' is close, so he may be right.' : ' is far off, so he is wrong.');
-    if (ok) return send(val, b); armed = false; it.sent = val; it.right = String(est); R.answers2 && R.answers2.length < 40 && R.answers2.push({ lv: it.lv, d: it.d, g: String(val), ms: 0, h: 0 }); b.classList.add('no'); miss(it, b); }); }
+    if (ok) return send(val, b); armed = false; it.sent = val; it.right = String(est); R.answers2 && R.answers2.length < 40 && R.answers2.push({ lv: it.lv, d: it.d, g: String(val), ok: false, ms: 0, h: 0 }); b.classList.add('no'); miss(it, b); }); }
 function proofLane(it) { const op = it.op, d = it.d;
   if (op === 'has') return [d[2], d[3], d[4]].map(String).indexOf(it.right);
   if (op === 'cmp') return d[0] >= d[1] ? 0 : 1;
@@ -545,12 +545,13 @@ function right(it, el) {
   if (R.race && FK[R.race]) W.finaleStep(FK[R.race], R.right / BOSS[R.race].pass);   /* the prize comes closer with each right order (M3 review 4, suspense) */
   R.streak++; R.best = Math.max(R.best, R.streak); P.loads++;
   if (op === 'place' || op === 'join' || op === 'jump') W.setLoad(0, Number(it.right)); if (op === 'part') W.setLoad(0, Number(it.d[0])); if (op === 'jump') W.relabel(0, String(it.right)); if (op === 'big') W.relabel(0, fmt(it.right), true); if (op === 'hop') { W.setLoad(0, Number(it.d[1])); W.relabel(0, String(it.d[1])); tradeSay('That was ' + it.right + '!'); } if (op === 'cmp') tradeSay(it.d[0] + ' ' + it.right + ' ' + it.d[1], H.missSay(it, it.right), true);   /* YARD-3A: the sign of her Lesson 16, after every right tap */   /* the proof: the load of his slip */
-  S.right(spot(proofLane(it))); W.cheer(); if (R.streak > 1) setTimeout(() => SFX.streak(R.streak), 180); MUSIC.level(R.streak);   /* a streak chime that climbs with each one in a row (GREAT-GAMES 5) */ setTimeout(hud, 460);
+  S.right(spot(proofLane(it))); W.cheer(); if (W.burst) W.burst(R.streak); if (R.streak > 1) setTimeout(() => SFX.streak(R.streak), 180); MUSIC.level(R.streak);   /* a streak chime that climbs with each one in a row (GREAT-GAMES 5) */ setTimeout(hud, 460);
   const lane = proofLane(it), run = R; SFX.creak();
   const fill = it.lv === 'U1' ? W.crateFill(Number(it.right) * (it.d[0] === 2 ? it.d[1] * it.d[2] : 1), 300) : 0;   /* the crate fills, layer by layer, before the crane takes the load */
   const fast = !it.again && !it.helped && it.t0 && performance.now() - it.t0 < FAST_MS && !R.race;   /* ZOOM (HoS 2026-12-18): he knew it, the crane flies; no money for speed (the server pays only for right) */
   W.zoom(!!fast); if (fast) setTimeout(() => { if (R === run) W.trick(); }, 300);
-  const nm = STREAK[R.streak]; if (nm) setTimeout(() => trickPop(nm, true), 700);
+  const boom = R.streak === 3 || R.streak === 6 || R.streak === 10 || (R.streak > 10 && R.streak % 5 === 0); quietPop = boom;   /* REV-G-YARD: a milestone is the fireworks plus one line (the praise); no streak name, no trick name on top */
+  const nm = STREAK[R.streak]; if (nm && !boom) setTimeout(() => trickPop(nm, true), 700);
   /* GREAT-GAMES 5 (GDIR): an ordinary stone does not stop him: the crane takes the load and the next wagon rolls in while it swings; the camera goes to the gate only for the big stones (gold, a new house, halfway, the Gate Raising) */
   const gold = it.rush && performance.now() - it.t0 < RUSH_MS, nS = W.stones() + 1, big = R.race || gold || nS % 4 === 0 || nS === 10;
   const lay = () => { W.lay(gold, R.race === 'c1' && R.right >= RACE_PASS); SFX.stone(big); if (R.race === 'c1') W.dusk(0.35 + 0.65 * Math.min(1, R.right / RACE_PASS)); W.kick(big ? 0.45 : 0.25); };
@@ -563,6 +564,7 @@ function right(it, el) {
 /* ZOOM AND TRICKS (HoS 2026-12-18): a right first try within FAST_MS of the order coming up (and without How to do it) zooms the crane and earns a trick;
    its name pops by him; a streak name at 3, 6, 10 and 15 in a row (words rotate, never "Grade"); the foreman waves at a big trick */
 const FAST_MS = 6000, STREAK = { 3: '3 in a row!', 6: 'On fire!', 10: 'Unstoppable!', 15: 'Master builder!' };
+let quietPop = false;
 function trickPop(name, streak) { const d = document.createElement('div'); d.className = 'yd-trick' + (streak ? ' yd-streakpop' : ''); d.textContent = name; document.body.appendChild(d); if (!streak) SFX.chisel(); setTimeout(() => d.remove(), 1100); }
 function miss(it, el) {
   W.zoom(false);
@@ -654,7 +656,7 @@ function finish() {
   const r0 = R; if (r0 && r0.srv && window.TLS && !r0.settled) {   /* the server pays the run; the card shows what it paid */
     r0.settled = true; R = null; cur = null; armed = false;
     let done = false; const go2 = res => { if (done) return; done = true; if (res && typeof res.cents === 'number') { S.cents = res.cents; } else S.rates.preview = true; R = r0; finish(); };
-    TLS.gameSave('yard', r0.srv, { mode: r0.race ? 'boss' : 'play', lv: r0.race ? r0.race : r0.lv, answers: r0.answers2 }).then(go2); setTimeout(() => go2(null), 6000); return;
+    TLS.gameSave('yard', r0.srv, { mode: r0.race ? 'boss' : 'play', lv: r0.race ? r0.race : r0.lv, answers: r0.answers2, score: r0.right }).then(go2); setTimeout(() => go2(null), 6000); return;
   }
   const r = R; R = null; cur = null; armed = false;
   const n = r.race ? BOSS[r.race].n : RUN, ok = r.race ? Math.min(r.right, n) : r.right; let html, say, win;
@@ -685,10 +687,10 @@ function finish() {
   /* the payoff is shown, not told (GDIR): the keystone is in, the camera pulls back, the family walks in through the new gate; then the card */
   if (r.race === 'c1' && win) { let shown = false; const show = () => { if (shown) return; shown = true; endCard(r, html, say, win); };
     ui.innerHTML = '<div class="yd-walk"><button class="yd-plain" id="skip">Skip</button></div>'; $('#skip').onclick = show;
-    W.clearWagons(); W.shot('arch'); W.walkIn(); W.cheer(); S.speak('The keystone is in! Here comes the family.'); setTimeout(show, 6500); return; }
+    W.clearWagons(); W.shot('arch'); W.walkIn(); W.cheer(); if (W.party) W.party(); S.speak('The keystone is in! Here comes the family.'); setTimeout(show, 6500); return; }
   if (r.race && r.race !== 'c1' && win) { let shown = false; const show = () => { if (shown) return; shown = true; endCard(r, html, say, win); };   /* M3 review 3 (story): the payoff happens in the yard before the card */
     ui.innerHTML = '<div class="yd-walk"><button class="yd-plain" id="skip">Skip</button></div>'; $('#skip').onclick = show;
-    W.clearWagons(); W.shot('gate'); W.payoff(FK[r.race]); W.cheer();
+    W.clearWagons(); W.shot('gate'); W.payoff(FK[r.race]); W.cheer(); if (W.party) W.party();
     S.speak(r.race === 'c00' ? 'The little cart is full! Off it goes.' : r.race === 'c0' ? 'The mule is ready! Off to work.' : 'The cornerstone is set!'); setTimeout(show, 5200); return; }
   endCard(r, html, say, win);
 }
@@ -726,7 +728,7 @@ addEventListener('keydown', e => {
 
 (async function () {
   ONLY = await launchRungs();
-  W = await createYard($('#world')); W.onFall(() => SFX.fall()); W.onTrick((n, big) => { trickPop(n); if (big) W.talk(); });
+  W = await createYard($('#world')); W.onFall(() => SFX.fall()); W.onTrick((n, big) => { if (!quietPop) trickPop(n); if (big) W.talk(); });
   window.__yard = { W, B, state: () => ({ seq, R, cur: cur && { lv: cur.lv, i: cur.i, op: cur.op, d: cur.d }, armed, P, stage: S.state() }), send, start, plan, title, sendNow, key, orderTap, cmpTap, inp: () => inp };
   const q = new URLSearchParams(location.search), rung = B.levels.filter(l => l.skill === q.get('skill'));   /* the handoff from a 2.0 lesson (games/half.js) */
   FROM = q.get('from') === 'lesson' && window.parent !== window;

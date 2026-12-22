@@ -13,6 +13,7 @@
 if (document.fonts && document.fonts.load) document.fonts.load('900 40px Andika');   /* rule 13 (FIX2): the words on the boards use Andika, the round a and g; load its bold face before the first board */
 import * as THREE from '../../lib/three.module.min.js';
 import { GLTFLoader } from '../../lib/GLTFLoader.js';
+import * as GFX from '../../stage/gfx-kit.js';   /* MONDAY section 2 (seat G-YARD): the shared kit's pooled fireworks and dust */
 
 function rnd(seed) { let t = seed >>> 0; return function () { t += 0x6D2B79F5; let r = Math.imul(t ^ (t >>> 15), 1 | t); r ^= r + Math.imul(r ^ (r >>> 7), 61 | r); return ((r ^ (r >>> 14)) >>> 0) / 4294967296; }; }
 function dig(n) { n = Number(n) || 0; return [Math.floor(n / 100) % 10, Math.floor(n / 10) % 10, n % 10]; }
@@ -99,6 +100,10 @@ export async function createYard(canvas) {
   const foreman = new THREE.Group();
   foreman.position.set(4.6, 0, -6.5); foreman.add(paint('game-e5-reb-avraham', 2.05, 771 / 1429, true)); scene.add(foreman);   /* Reb Avraham, the master builder (GAME-E5), was a model from boxes */
   const workers = paint('game-e5-workers', 1.95, 1100 / 1194); workers.position.set(-3.6, 0, -7.0); scene.add(workers);
+  if (window.STAGE && window.STAGE.calm && window.STAGE.calm()) { document.documentElement.classList.add('gk-still'); if (window.GKIT && window.GKIT.still) window.GKIT.still(true); }   /* REV G-YARD 1: game-kit.js keeps its own Calm flag; set it too, or its still() clears the class */   /* Calm reaches the kit (fewer sparks, one firework shell) */
+  const FX = GFX.fx(scene, camera, null); let poof = 0;
+  let farN = 0; const farV = new THREE.Vector3();
+  const far = () => { farN++; const gw = new THREE.Vector3(); gateG.getWorldPosition(gw); farV.set(farN % 2 ? 0.45 : -0.45, 0.4, 0.5).unproject(camera).sub(camera.position).normalize().multiplyScalar(camera.position.distanceTo(gw) * 0.8).add(camera.position); farV.y -= 8.5; return farV.clone(); };   /* REV-G-YARD: aim by screen place, far off, so each burst is a small ring of sparkles in the sky beside the gate, under the order card and inside the screen at 1366 and 390 */
   const family = paint('game-e5-family', 1.9, 1036 / 1398); family.position.set(2.6, 0, -11.4); scene.add(family);   /* the family the new quarter is for, waiting beyond the gate */
   const mule = paint('game-e5-mule', 1.55, 997 / 921, true); mule.position.set(-11.5, 0, -1.2); scene.add(mule);
   const parts = o => { const p = {}; if (o) o.traverse(m => { if (m.name) p[m.name] = m; }); return p; };
@@ -408,7 +413,9 @@ export async function createYard(canvas) {
 
   function loop(now) {
     requestAnimationFrame(loop);
-    const raw = Math.min((now - last) / 1000, 0.25), dt = Math.min(raw, 0.05); last = now; t += dt;   /* raw: wagons and camera keep real time on a slow machine */
+    const raw = Math.min((now - last) / 1000, 0.25), dt = Math.min(raw, 0.05); last = now; t += dt;
+    FX.viewHeight(canvas.clientHeight || innerHeight); FX.tick(dt);
+    if (poof > 0) { poof = Math.max(0, poof - dt); workers.rotation.z = Math.sin(t * 16) * 0.1 * poof; }   /* raw: wagons and camera keep real time on a slow machine */
     /* the new quarter's houses rise (or sink at a new run) */
     quarter.forEach(q => { const want = q.on ? 1 : 0; if (Math.abs(q.s - want) > 0.002) { q.s += (want - q.s) * Math.min(1, raw * 1.6); q.g.scale.y = Math.max(0.001, q.s); if (!q.on && q.s < 0.01) q.g.visible = false; } });
     /* M3 review 3 (story): a finale's payoff in the world: the little cart or the mule crosses the yard before the gate; the cornerstone comes down onto the gate's corner */
@@ -525,7 +532,14 @@ export async function createYard(canvas) {
     lay(gold, key) { const i = laid.length; if (i >= slots.length) return; if (slots !== LINTEL && i === slots.length - 1) { if (!key) return; gold = true; }   /* the keystone only on the winning load, always gold */ const m = setStone(i, gold); if (nextBounce && laid.length) { laid[laid.length - 1].b = 1; nextBounce = 0; } const s = slots[i]; sparkle(s.x, s.y + 0.4, -9 + 1); return m; },
     unlay() { const l = laid.pop(); if (!l) return; const m = l.m, y0 = m.position.y, r0 = m.rotation.z, t0 = performance.now();   /* RULES 20: a miss takes his last stone away: it slips off and drops, about half a second, no bounce */
       (function f(t) { const k = Math.min(1, (t - t0) / 450); m.position.y = y0 - 1.6 * k * k; m.rotation.z = r0 + 0.35 * k; if (k < 1) requestAnimationFrame(f); else gateG.remove(m); })(t0); },
-    cheer() { cheer = 1.4; cheerK++; }, oops() { oops = 1.6; }, talk() { talk = 2.2; }, kick(k) { kick = k || 0.35; },   /* a small camera kick when a stone lands (GREAT-GAMES 5) */
+    cheer() { cheer = 1.4; cheerK++; },
+    /* MONDAY section 2 (G-YARD, 2026-12-22): a reward he sees. Fireworks over the gate at 3, 6, 10 in a row (then every 5); at 5 and 10 the
+       crane drops its load a little hard and a cloud of dust puffs over the two builders, who wobble and blink (a funny moment with no words,
+       for the youngest); a big volley when the gate is raised or a finale is won. Calm: the kit cuts the sparks to a quarter, no wobble. */
+    burst(n) { const g = new THREE.Vector3(); gateG.getWorldPosition(g);
+      if (n === 3 || n === 6 || n === 10 || (n > 10 && n % 5 === 0)) { const go = () => FX.fireworks(far(), n >= 10 ? 4 : n >= 6 ? 3 : 2, undefined, 0.3); if (innerWidth < 700) setTimeout(go, 700); else go(); }   /* phone: the camera moves to the next wagon first, so the rings go up where he is looking */
+      if (n === 5 || n === 10) setTimeout(() => { const w = workers.position; FX.dust(new THREE.Vector3(w.x, 0.4, w.z + 0.6), 60, 0xe8dcc0); FX.dust(new THREE.Vector3(w.x + 0.6, 1.2, w.z + 0.6), 24, 0xf2ead8); if (!(window.STAGE && window.STAGE.calm && window.STAGE.calm())) poof = 1.6; }, 900); },
+    party() { const g = new THREE.Vector3(); gateG.getWorldPosition(g); FX.fireworks(far(), 5, undefined, 0.3); setTimeout(() => FX.fireworks(far(), 4, [0xffffff, 0xffc21a, 0x2f8fff], 0.3), 1200); }, oops() { oops = 1.6; }, talk() { talk = 2.2; }, kick(k) { kick = k || 0.35; },   /* a small camera kick when a stone lands (GREAT-GAMES 5) */
     upgrades(u) { awning.visible = !!u.awning; gearLan = !!u.lanterns; lanterns.forEach(l => l.visible = gearLan || duskK > 0.5); hoistSpeed = u.fast ? 1.6 : 1; capM.color.set(u.gold ? 0xffd66b : 0xffe9a8); },
     /* where a wagon is on the screen (taps, sparks, coins) */
     screenOf(i) { const w = wagons[i]; if (!w) return null; w.g.getWorldPosition(proj); proj.y += 1.6; proj.project(camera); const r = canvas.getBoundingClientRect(); return { x: r.left + (proj.x + 1) / 2 * r.width, y: r.top + (1 - proj.y) / 2 * r.height }; },

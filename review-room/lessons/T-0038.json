@@ -467,7 +467,8 @@
      ],
      "answer": "Why the moon shines and seems to change shape",
      "proof": [
-      "Sunlight bounces off it"
+      "Sunlight bounces off it",
+      "As it goes around the earth, we see more or less of its sunny side."
      ],
      "pickHint": "Read the title of Text 2.",
      "hint": "Find where the moon's light comes from.",
@@ -719,9 +720,9 @@
   "g10_interesting": 4,
   "g11_connection": 4,
   "g12_independentProof": 5,
-  "scoredBy": "fresh reviewer (did not write it)",
+  "scoredBy": "fresh reviewer RR-G23 re-review (did not write it); proof check of the changed questions",
   "scoredVersion": 4,
-  "date": "2026-12-15",
+  "date": "2026-12-22",
   "wrongAnswers": [],
   "proofCheck": [
    {
@@ -777,10 +778,6 @@
     "ok": "yes"
    },
    {
-    "q": "What is Text 2 mostly about?",
-    "ok": "yes"
-   },
-   {
     "q": "What is this text mostly about?",
     "ok": "yes"
    },
@@ -797,10 +794,6 @@
     "ok": "yes"
    },
    {
-    "q": "What is Text 2 mostly about?",
-    "ok": "yes"
-   },
-   {
     "q": "What do BOTH texts tell?",
     "ok": "yes"
    },
@@ -813,15 +806,15 @@
     "ok": "yes"
    },
    {
-    "q": "What is Text 2 mostly about?",
-    "ok": "yes"
-   },
-   {
     "q": "What do BOTH texts tell?",
     "ok": "yes"
    },
    {
     "q": "Which detail does only Text 2 give?",
+    "ok": "yes"
+   },
+   {
+    "q": "What is Text 2 mostly about?",
     "ok": "yes"
    }
   ],

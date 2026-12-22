@@ -1,0 +1,119 @@
+{
+ "reviewer": "fresh subagent, seat REV-M3 round 2",
+ "date": "2026-12-22",
+ "build": "b911f1e63",
+ "batch": "M3-VERIFY-L23-VER",
+ "method": "Read div1.js, div4.js and time3.js in full, and the tray (tray3.js T3.act, T3.share, T3.showRows) and pv.js tset parts they use. Worked every generator by hand (kq, notShown, oops plates; qOf, up/down/story/oops for 9s; tm1, read, set, later, long, oops, reteach) and every fixed Watch me, Together and warm-up number; simulated the div1 and div4 check sets (20,000 runs each) for repeated facts. For times2, times3, times5 and pat1 checked only the changed lines (story(n) per level; level names). Compared with round 1 (rev-m3-1.json). Looked at div1-1366-004-teach1, -018-practice, -027-check; div4-1366-009-we2, -025-check; time3-1366-005-we1, -012-teach3, -019-practice, time3-390-005-we1. 'pair' is from the game banks, not played. Shared praise lines, toasts, coin animation and the baker guide were not scored.",
+ "common": [
+  "No wrong answer key found in div1, div4 or time3 over the full generator ranges.",
+  "Rule question still open from round 1 (not scored down): TEACH-PRACTICE-DEEPEN 1b says no 'What went wrong?' screen when a game follows, yet each check has one 'oops' pick (div4, time3, div1, times2, times3, pat1). Decide once for the unit.",
+  "Engine (pv.js tset): at 390 the clock buttons wrap so '+ 5 min', '+ 1 min' and '+ 1 hour' sit alone on their own lines (time3-390-005-we1); at 1366 the tset screen is taller than 768, so the help box sits below the fold (time3-1366-005-we1, 971 px tall).",
+  "Shared tray (tray3.js): in a 'div' practice item without tags the run line says '4 rows.' just above 'How many rows?' (div1-1366-018-practice), so the typed answer is read off; the thinking is in stopping at the total. In the check the line is hidden (div4-1366-025-check), which is right.",
+  "Shared tray: after his first round a tap on a plate deals one to every plate (T3.share), so sharing 15 is two or three taps; fine for speed, light on thinking.",
+  "Shared stage: coin animation over the clock and the buttons (time3-1366-019-practice); praise toasts; baker guide icon on the clock-tower lesson."
+ ],
+ "lessons": {
+  "g3-math/div1": {
+   "scores": {
+    "1 skill stated": 5,
+    "2 builds on": 4,
+    "3 proven order": 5,
+    "4 every tap thinks": 4,
+    "5 words a weak reader gets": 4,
+    "6 How to do it": 4,
+    "7 right answers": 5,
+    "8 pictures": 4,
+    "9 frum/warm/kosher": 5,
+    "feel": 4,
+    "pair": {
+     "score": 4,
+     "why": "Sky Bridges D0 'Share or make groups' (MATH.OPS.L04.07), same range as the lesson; from the bank, not played."
+    },
+    "words": 4
+   },
+   "lowest score": 4,
+   "wrongAnswers": 0,
+   "why": "Keys checked: kq gives k 2-5, q 2-6, k ≠ q, never 12; share answer is n/k, groups answer is the row count; oops plates [q+1, q.., q−1] sum to n and both wrong options are false; Watch me 12 ÷ 3 and 12 ÷ 4, Together 15 ÷ 3 and 20 ÷ 5 are right. Round 1's must-fix is in: the story now says 'Each friend gets the same. How many each?' (div1-1366-027-check). Sharing on plates and rows to a stop on the bakery tray are real division (div1-1366-004-teach1, -018-practice). The story still says friends while the cue says 'Tap a plate', and practice can repeat the Together fact (20 ÷ 5 in div1-1366-018-practice right after we2).",
+   "mustFix": [
+    "v2/app/g3-math/div1.js I.story: tie friends to plates, e.g. '... to 5 friends. One plate for each friend. Each gets the same. How many each?'",
+    "Optional: notShown (line 13) also skip the Together facts 15 ÷ 3 and 20 ÷ 5 in practice."
+   ],
+   "pass": true
+  },
+  "g3-math/div4": {
+   "scores": {
+    "1 skill stated": 5,
+    "2 builds on": 5,
+    "3 proven order": 4,
+    "4 every tap thinks": 4,
+    "5 words a weak reader gets": 4,
+    "6 How to do it": 4,
+    "7 right answers": 5,
+    "8 pictures": 4,
+    "9 frum/warm/kosher": 5,
+    "feel": 4,
+    "pair": {
+     "score": 4,
+     "why": "Sky Bridges D9 'Divide by 9' (MATH.OPS.L04.13); from the bank, not played."
+    },
+    "words": 4
+   },
+   "lowest score": 4,
+   "wrongAnswers": 0,
+   "why": "Keys checked: up q in {2,4,5,6,7,9}, down q in {5,6,7,9} from 10 rows, story q in {4,5,6,7,9}; oops '54 ÷ 9 = 5' is the tens-digit slip and both wrong options can never be true (n − 9 is never q−1; the ones digit 10−q never equals q−1); Watch me 27 ÷ 9 and 72 ÷ 9 (90, 81, 72) and Together 45 ÷ 9 and 63 ÷ 9 are right. Round 1's fixes are in: level 3 is 'Rows of 9', 'Take away 1 row', and the story asks 'How many rows?'. Starting at 90 and taking rows away on the tray is a real way (div4-1366-009-we2, div4-1366-025-check). But the check draws from only six quotients and gives up after 60 tries, so in about 55% of runs (simulated, 20,000 runs) the same fact comes twice in the check of 6.",
+   "mustFix": [
+    "v2/app/g3-math/div4.js checkSet: the check repeats a fact in about half the runs; let the check use 3 and 8 too (qOf only skips them in practice), or let up and down of the same n count as different, so the 60-try loop finds a set.",
+    "Optional: story 'Tzvi Hirsch has 54 rolls. 9 in a row.' -> '9 in each row.' ('in a row' also means 'one after another')."
+   ],
+   "pass": true
+  },
+  "g3-math/time3": {
+   "scores": {
+    "1 skill stated": 5,
+    "2 builds on": 4,
+    "3 proven order": 5,
+    "4 every tap thinks": 4,
+    "5 words a weak reader gets": 4,
+    "6 How to do it": 4,
+    "7 right answers": 5,
+    "8 pictures": 3,
+    "9 frum/warm/kosher": 5,
+    "feel": 4,
+    "pair": {
+     "score": 4,
+     "why": "The Last Cable Car T1-T3 (MATH.MEAS.L04.07): to the minute, minutes later, how long, the lesson's three ways; from the bank, not played."
+    },
+    "words": 4
+   },
+   "lowest score": 3,
+   "wrongAnswers": 0,
+   "why": "Keys checked: tm1 never on a 5; read distractors (off by 5, wrong hour) always differ from the answer; later/long cross at most one hour (s+d ≤ 113) and skip ending on :00; the why lines add up ((60 − s) + e = d); oops 100 + m2 − m1 never equals the true time or the other two options; Watch me 3:47, 3:50 + 20 = 4:10, 12:47 to 1:20 = 33 and Together 7:23, 2:40 + 35 = 3:15, 2:48 to 3:17 = 29 are right; the reteach hint now says 'minutes'. Setting the hands with 5- and 1-minute steps and hopping to the hour is the real skill (time3-1366-005-we1, -012-teach3, -019-practice). The tower-clock picture is still: every clock he works is drawn beside it, with a crow on the picture's hand (round 1 must-fix not done). Level 1's second item is a plain 3-way pick 'What time is it?' in practice.",
+   "mustFix": [
+    "Pictures (carried from round 1): put the clock he sets on the tower clock in the scene, or let the scene track his clock, so the picture is the math (1b).",
+    "v2/app/g3-math/time3.js I.later say: 'It starts at 1:01. It takes 40 minutes.' never says what 'it' is (time3-1366-019-practice); name it, e.g. 'Zeidy starts work at 1:01. He works 40 minutes. Set the clock to when he stops.'",
+    "Optional: LEVELS 'To the minute' k=1 uses I.read, a plain multiple-choice pick in practice (CLAUDE.md: no plain multiple choice in practice); use I.mins or I.set instead."
+   ],
+   "pass": true
+  },
+  "g3-math/times2": {
+   "changeOk": true,
+   "note": "LEVELS: 'Times 4' gives story(4), 'Times 6' gives story(6); I.story(a0) uses a0 with cOf(a) (never the Watch me fact, never a × a), so each level's story matches its name. The check still uses story() at random, which is fine. Line 'Tzvi Hirsch needs 4 rows of 7.' is plain; the tray asks the questions.",
+   "verdict": "pass (changed items)"
+  },
+  "g3-math/times3": {
+   "changeOk": true,
+   "note": "LEVELS: 'Times 8' gives story(8), 'Times 7' gives story(7); I.story(a0) passes it to put with cOf(a). Matches the level names; words plain.",
+   "verdict": "pass (changed items)"
+  },
+  "g3-math/times5": {
+   "changeOk": true,
+   "note": "Level 3 renamed 'Rows of bags'; its items are I.story ('Tzvi Hirsch packs 6 rows of 3 bags.'), so the name says what he does, in words the lesson taught ('Each bag has 10 rolls.').",
+   "verdict": "pass (changed items)"
+  },
+  "g3-math/pat1": {
+   "changeOk": true,
+   "note": "Level 3 renamed 'The rule and the missing day'; it gives I.miss then I.rule, so the name now fits both items. 'Rule' is taught in Watch me ('The rule: 4 more each day.'). The round 1 optional point (I.rule is a 3-way pick in practice) is unchanged.",
+   "verdict": "pass (changed items)"
+  }
+ }
+}

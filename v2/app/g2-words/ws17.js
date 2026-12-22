@@ -5,8 +5,12 @@
    Engine: ws-unit.js. Code: WS.G2.U17. */
 WSU({
 "id": "g2-ws17",
-"skill": "I can spell /er/ with er, ir, ur and or.",
+"skill": "I can spell the sound in her with er, ir, ur and or.",
 "builds": "Level 1: words with ar and or (car, for)",
+"scene": {"pic": "/pics/ws-u17-farm.webp", "alt": "Naftali, muddy and laughing, by a wooden fence with cows behind", "places": [{"x": 13, "y": 86, "w": 23, "h": 18}, {"x": 38, "y": 86, "w": 23, "h": 18}, {"x": 63, "y": 86, "w": 23, "h": 18}, {"x": 87, "y": 86, "w": 23, "h": 18}], "at": {"x": 20, "y": 12, "w": 34}, "grows": {"pieces": ["/pics/ws-w-hay.webp"], "size": 7, "n": 10, "at": [[8, 72, 0], [18, 74, 0], [8, 82, 0], [18, 85, 0], [28, 80, 0], [4, 92, 0], [14, 94, 0], [24, 92, 0], [34, 90, 0], [28, 70, 0]]}},
+"today": "er, ir, ur, or: the sound in her.",
+"reteach": {"way": "word families you know", "teach": [{"label": "herd", "title": "<em>her</em>, then <em>herd</em>.", "parts": ["h", "er", "d"], "notes": ["h.", "er, as in her.", "d."], "end": "<b>herd</b>."}, {"label": "stir", "title": "<em>sir</em>, then <em>stir</em>.", "parts": ["s", "t", "ir"], "notes": ["s.", "t.", "ir, as in sir."], "end": "<b>stir</b>."}]},
+"tryActs": ["sort", "gap:1", "gap:2", "sent", "fix:0", "clue"],
 "groups": [
 {
 "bin": "er",
@@ -52,7 +56,7 @@ WSU({
 "herd": "A ___ of cows ran on the hill.",
 "first": "Dovid was ___ in line.",
 "shirt": "Avi has a clean white ___.",
-"stir": "Abba will ___ the pot of beans.",
+"stir": "Abba will ___ the soup in the pot.",
 "churn": "We ___ the cream till it gets thick.",
 "hurt": "I fell and ___ my leg.",
 "burst": "The bag will ___ if you fill it up.",
@@ -164,7 +168,7 @@ WSU({
 "Today is a fun day."
 ]
 ],
-"sortSay": "Tap 🔊 to hear it. Sort by the /er/ part.",
+"sortSay": "Tap 🔊 to hear it. Sort by the er part.",
 "sortHint": "Think of the word. Is it er, ir, ur or or?",
 "hook": {
 "label": "On the farm",
@@ -179,19 +183,19 @@ WSU({
 "text": "See the <b>herd</b> of cows."
 }
 ],
-"point": "<b>Shirt</b> has ir. <b>Herd</b> has er. Both say /er/."
+"point": "<b>Shirt</b> has ir. <b>Herd</b> has er. Both say er."
 },
 "hookb": {
 "kind": "pick",
 "say": "Which word has ir?",
-"show": "<p class=\"spsent\">/er/ with <b>ir</b>, as in bird.</p>",
+"show": "<p class=\"spsent\">er with <b>ir</b>, as in bird.</p>",
 "opts": [
 "first",
 "hurt"
 ],
 "right": 0,
 "n": "first",
-"why": "f · <b>ir</b> · s · t. The ir says /er/.",
+"why": "f · <b>ir</b> · s · t. The ir says er.",
 "pay": "First has ir!"
 },
 "teach": [
@@ -205,12 +209,12 @@ WSU({
 "t"
 ],
 "notes": [
-"/f/. Write <b>f</b>.",
-"/er/. This time it is <b>ir</b>.",
-"/s/. Write <b>s</b>.",
-"/t/. Write <b>t</b>."
+"Write <b>f</b>.",
+"You hear er. This time it is <b>ir</b>.",
+"Write <b>s</b>.",
+"Write <b>t</b>."
 ],
-"end": "The ir says /er/: first."
+"end": "The ir says er: first."
 },
 {
 "label": "ur",
@@ -221,11 +225,11 @@ WSU({
 "n"
 ],
 "notes": [
-"/ch/. Write <b>ch</b>.",
-"/er/. This time it is <b>ur</b>.",
-"/n/. Write <b>n</b>."
+"Write <b>ch</b>.",
+"You hear er. This time it is <b>ur</b>.",
+"Write <b>n</b>."
 ],
-"end": "The ur says /er/: churn."
+"end": "The ur says er: churn."
 },
 {
 "label": "or after w",
@@ -236,11 +240,11 @@ WSU({
 "k"
 ],
 "notes": [
-"/w/. Write <b>w</b>.",
-"/er/ right after w? It is often <b>or</b>.",
-"/k/. Write <b>k</b>."
+"Write <b>w</b>.",
+"er right after w? It is often <b>or</b>.",
+"Write <b>k</b>."
 ],
-"end": "After w, /er/ is often or: work."
+"end": "After w, er is often or: work."
 }
 ],
 "who": {
@@ -307,7 +311,7 @@ WSU({
 "alt": "Dovid",
 "wrote": "We <b>wurk</b> hard in class.",
 "opts": [
-"After w, /er/ is often or.",
+"After w, er is often or.",
 "He left out the k.",
 "Work needs an e at the end."
 ],

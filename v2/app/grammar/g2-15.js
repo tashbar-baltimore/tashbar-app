@@ -10,7 +10,7 @@ var S = function (t) { return '<p class="spsent">' + t + '</p>'; };
 var SN = ['Verb gets -s', 'No -s'];   /* rule 12: no 2-choice verb picks: he taps every verb that fits (3 of 6) or every doer that fits (3 of 6) */
 GRU({
   id: 'gr-g2-15', code: 'GRAM.L02.14',
-  skill: 'I can make a verb match one or more, now.',
+  skill: 'I can make the verb match: one gets -s, more than one gets no -s.',
   builds: 'Lesson 14: action verbs',
   photos: [['/pics/g1-snow-p3.webp', 'Shmuli and Eli set a black hat on a snowman'], ['/pics/g1-snow-p5.webp', 'Shmuli presses a round purple plum onto the snowman as a nose while Eli laughs'], ['/pics/g1-snow-p8.webp', 'Hop the bunny sits on the snowman\'s face like a nose while Shmuli and Eli laugh']],
   hook: { label: 'Now!', title: 'Verbs for now.',

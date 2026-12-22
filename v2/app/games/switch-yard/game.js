@@ -49,8 +49,21 @@
     var T = St.THREE, scene = St.scene, cam = St.camera, tall = innerWidth / innerHeight < 1;
     var m4 = new T.Matrix4(), q = new T.Quaternion(), e3 = new T.Euler(), v1 = new T.Vector3();
     var SW = new T.Vector3(0, 0, 0.6), IN0 = new T.Vector3(0, 0, 30), WAIT = new T.Vector3(0, 0, 2.2), Z0 = -3.4, STEP = 2.45, SLOTS = 7;
-    var anim = [], steam = [], rain = null, pan = 0, panTo = 0, follow = null, camKick = 0, streakN = 0, talking = 0, hop = 0;
+    var blown = 0, anim = [], steam = [], rain = null, pan = 0, panTo = 0, follow = null, camKick = 0, streakN = 0, talking = 0, hop = 0;
     function tween(dur, fn, then) { anim.push({ t: 0, d: Math.max(0.01, reduce ? Math.min(dur, 0.25) : dur), fn: fn, then: then }); }
+    /* MONDAY section 2 (seat G-SWITCH, 2026-12-22): the yard moves. The shared GFX kit (stage/gfx-kit.js, seat GFX-KIT) gives one pooled
+       spark / dust / firework system and crisp world labels; the game plays the same without it (no WebGL kit, an old browser).
+       Calm (S.calm(): reduced motion, ?calm=1) keeps the camera still and the kit cuts its sparks to a quarter. Nothing here is a timer on him:
+       every move starts from his answer or from the car he is about to read, and the levers wake exactly when they did before. */
+    var FX = null, QL = null, ride = null, baseFov = 46, quipN = 0;
+    function still() { return reduce || (S.calm && S.calm()); }
+    if (still()) { document.documentElement.classList.add('gk-still'); if (window.GKIT && window.GKIT.still) window.GKIT.still(true); }   /* REV G-SWITCH 1: ?calm=1 / the app's Calm reach the kit too (it cuts sparks to a quarter, one firework shell) */
+    import('/stage/gfx-kit.js').then(function (m) { var G = m.default || window.GFX; if (!G) return; FX = G.fx(scene, cam, null); FX.night = !!api._night;
+      QL = G.labels(cam, document.getElementById('stage')); }).catch(function () {});
+    function quip(obj, text, ms) {   /* a short line in the world, over the one who says it (never on the card, never over the levers) */
+      if (!QL || !obj) return; var el = document.createElement('div'); el.className = 'sw-quip'; el.textContent = text;
+      var it = QL.pin(el, obj.getWorldPosition(new T.Vector3()).add(new T.Vector3(0, 2.6, 0)), { scale: false, row: 'q' + quipN });   /* a row of one: the kit keeps it inside the screen (390) */ setTimeout(function () { QL.drop(it); }, ms || 1800); }
+    function pick(a) { quipN++; return a[quipN % a.length]; }
 
     /* the painted gold sky on the kit's dome (1.0: GAME-ART items 21-24) */
     if (St.skyDome) new T.TextureLoader().load('/pics/game-sky-gold-1.webp', function (t) {
@@ -231,7 +244,7 @@
     /* the camera: behind the lever frame, looking down the yard to the station and the city */
     var look = new T.Vector3(), camBase = new T.Vector3();
     function fit() {
-      var a = innerWidth / innerHeight, wide = LINE.length > 2; tall = a < 1; cam.fov = a < 1 ? (wide ? 66 : 62) : 46; cam.aspect = a; cam.updateProjectionMatrix();
+      var a = innerWidth / innerHeight, wide = LINE.length > 2; tall = a < 1; cam.fov = baseFov = a < 1 ? (wide ? 66 : 62) : 46; cam.aspect = a; cam.updateProjectionMatrix();
       if (a < 1) { camBase.set(0, 7.6, wide ? 17 : 15.5); look.set(0, 0.4, -7); } else { camBase.set(0, 6.8, 14.5); look.set(0, 0.8, -9); }
       cam.position.copy(camBase); cam.lookAt(look);
     }
@@ -278,7 +291,7 @@
         if (St.skyDome) St.skyDome.material.color.set('#ffc98a');
       },
       setNight: function (on) {
-        document.body.classList.remove('sw-dusk');
+        document.body.classList.remove('sw-dusk'); api._night = !!on; if (FX) FX.night = !!on;
         if (!api._day) { var lights = []; scene.traverse(function (o) { if (o.isLight) lights.push(o); });
           api._day = { lights: lights.map(function (o) { return [o, o.intensity, o.color.clone()]; }), fog: scene.fog && scene.fog.color.clone(), exp: St.renderer.toneMappingExposure }; }
         var d = api._day;
@@ -295,14 +308,25 @@
       /* a car rolls in to wait before the switch; done() when it stands there (the levers wake then) */
       arrive: function (word, secs, done, gold) {
         var car = makeCar(word, gold), r0 = routeTo(0, -10), uw = uOf(r0, WAIT); cur = { car: car, r0: r0 };
-        placeOn(car, r0, 0); sfx('game-sfx-rails', 0.35); tween(Math.max(0.5, secs), function (t) { placeOn(car, r0, uw * easeOut(t)); }, done);
+        placeOn(car, r0, 0); sfx('game-sfx-rails', 0.35);
+        if (gold && !still()) {   /* suspense, never a timer: a golden car comes in too fast, the brakes scream and hold right at the switch; it stands still before he reads it */
+          var braked = false;
+          tween(Math.max(0.5, secs), function (t) { var u = t < 0.72 ? 0.9 * t / 0.72 : 0.9 + 0.1 * easeOut((t - 0.72) / 0.28); placeOn(car, r0, uw * u);
+            if (t >= 0.72) { if (!braked) { braked = true; S.tone([[1760, .3, .035, 'sawtooth'], [1480, .25, .03, 'sawtooth']]); } if (FX) [-0.6, 0.6].forEach(function (x) { FX.sparks(v1.copy(car.position).add(new T.Vector3(x, 0.25, 0.7)), 2, 0xffa53a); }); } },
+            function () { camKick = Math.max(camKick, 0.22); if (FX) FX.dust(car.position.clone().setY(0.2), 14, 0xc8a070); quip(yona, pick(['Whoa! Good brakes!', 'That one was in a hurry!', 'Golden car! Easy now...']), 3200); if (done) done(); });
+          return; }
+        var hot = streakN >= 5 && !still();   /* a streak: the cars come in hot, sparks off the wheels */
+        tween(Math.max(0.5, secs), function (t) { placeOn(car, r0, uw * easeOut(t)); if (hot && FX && t < 0.8 && Math.random() < 0.5) FX.sparks(v1.copy(car.position).add(new T.Vector3((Math.random() - 0.5) * 1.2, 0.25, 0.8)), 1, 0xffc85a); }, done);
       },
       right: function (k, done) {
         var c = cur; cur = null; if (!c) { if (done) done(); return; } throwSwitch(k);
         var tr = TRAIN[k], slot = tr.slots[Math.min(tr.next, SLOTS - 1)], over = tr.next >= SLOTS; tr.next++;
-        var R = routeTo(k, slot.z + (over ? 1.4 : 0)), u0 = uOf(R, c.car.position);
-        tween(0.85, function (t) { placeOn(c.car, R, u0 + (1 - u0) * easeOut(t)); }, function () {
+        var R = routeTo(k, slot.z + (over ? 1.4 : 0)), u0 = uOf(R, c.car.position), sparked = false;
+        if (!still()) ride = { t: 0, d: tall ? 0.9 : 1.1, car: c.car };   /* the camera rides with the car through the points, then swings back before the next car stops */
+        tween(0.85, function (t) { placeOn(c.car, R, u0 + (1 - u0) * easeOut(t));
+          if (!sparked && c.car.position.z < SW.z + 0.4) { sparked = true; if (FX) FX.sparks(v1.set(c.car.position.x, 0.3, c.car.position.z), 18, 0xffd66a); } }, function () {
           sfx('game-sfx-couple', 0.6);
+          if (FX) { var cp = new T.Vector3(LINE[k], 0.8, slot.z + 1.1); FX.sparks(cp, 10, 0xffe08a); FX.dust(cp.setY(0.3), 8, 0xd9c49a); }
           if (over) { scene.remove(c.car); } else { tr.g.attach(c.car); if (slot.wag) slot.wag.visible = false; slot.deck.visible = slot.band.visible = true; c.car.position.set(0, 0.55, slot.z); c.car.rotation.y = 0; c.car.scale.setScalar(0.92); c.car.userData.holder.visible = false;
             slot.band.material.color.set(COLS[k]); slot.band.material.emissive.set(COLS[k]); slot.band.material.emissiveIntensity = 0.4; }
           for (var i = 0; i < 7; i++) puff(new T.Vector3(LINE[k] + (Math.random() - 0.5) * 1.2, 1.0, slot.z + 1.1), '#ffe2a0', 0.3, 0.5, 1.0);
@@ -319,6 +343,7 @@
           camKick = 0.3; sfx('sfx-bump-1', 0.9); S.tone([[110, .16, .25, 'square'], [70, .2, .2, 'square']]);   /* GDIR change 2: it hits the buffer, tips and spills its load */
           var bp = c.car.position.clone(), sd = LINE[k] >= 0 ? -1 : 1;
           for (var i = 0; i < 10; i++) puff(new T.Vector3(bp.x + (Math.random() - 0.5) * 1.4, 0.5 + Math.random() * 0.6, bp.z - 1.0), '#b07a44', 0.45, 0.9, 0.6);
+          if (FX) { FX.dust(bp.clone().setY(0.3).add(new T.Vector3(0, 0, -1)), 14, 0xb07a44); FX.sparks(bp.clone().setY(0.6).add(new T.Vector3(0, 0, -1.1)), 6, 0xffb347); }
           tween(0.35, function (t) { c.car.rotation.z = sd * 0.55 * easeOut(t); }, function () { setTimeout(function () {
           tween(0.35, function (t) { c.car.rotation.z = sd * 0.55 * (1 - ease(t)); }, function () {
           tween(0.7, function (t) { placeOn(c.car, Rw, 1 - (1 - uw) * easeOut(t)); }, function () {
@@ -334,6 +359,7 @@
       },
       leave: function (done) {
         wave = 4; api.express(); toot(392); setTimeout(function () { toot(494); }, 500);
+        if (FX) { FX.fireworks(new T.Vector3(0, 1, -40), 4); setTimeout(function () { if (FX) FX.fireworks(new T.Vector3(0, 1, -40), 3); }, 1100); }
         setTimeout(function () {
           tween(reduce ? 1.2 : 4.6, function (t) { TRAIN.forEach(function (tr) { tr.g.position.z = -70 * easeIn(t); if (Math.random() < 0.3) puff(tr.stack.getWorldPosition(new T.Vector3()).setY(3.5), '#f4f1ea', 0.8, 2.0, 2.4); }); }, function () { setTimeout(done, reduce ? 0 : 500); });   /* SW-GDIR-1 review change 2: out of sight, then the card */
         }, 700);
@@ -341,15 +367,28 @@
       /* the express (GAME-E3-2: game-e3-engine, a side view) thunders across the far end of the yard, in front of the station:
          when he reaches the express streak, and as the trains pull out at the end of a run */
       express: function () {
-        if (!engImg) return; var e = St.cutout(engImg, 7), w = 7 * engImg.width / engImg.height, x0 = -70, x1 = 70; e.position.set(x0, 0, -43); scene.add(e);
+        if (!engImg) return; var e = St.cutout(engImg, 8.5), w = 8.5 * engImg.width / engImg.height, x0 = -70, x1 = 70; e.position.set(x0, 0, -43); scene.add(e);
+        e.traverse(function (o) { if (o.material) { o.material.fog = false; o.material.needsUpdate = true; } });   /* the express cuts through the morning fog and the night: he always sees his reward go by */
         toot(330); setTimeout(function () { toot(392); }, 400);
+        var gust = false; setTimeout(function () { quip(yona, pick(['Hold on to your hat!', 'That express never stops for tea!', 'Whoosh! Right on time!'])); }, reduce ? 0 : 900);
         tween(reduce ? 0.5 : 4.5, function (t) { e.position.x = x0 + (x1 - x0) * t; e.position.y = Math.abs(Math.sin(t * 90)) * 0.05;
-          if (Math.random() < 0.5) puff(new T.Vector3(e.position.x + w * 0.22, 6.6, -43.3), '#f4f1ea', 1.6, 2.2, 2.6); }, function () { scene.remove(e); });
+          if (Math.random() < 0.5) puff(new T.Vector3(e.position.x + w * 0.22, 6.6, -43.3), '#f4f1ea', 1.6, 2.2, 2.6);
+          if (FX && Math.random() < 0.6) FX.sparks(v1.set(e.position.x - w * 0.3 + Math.random() * w * 0.6, 0.3, -42.6), 2, 0xffc04a);
+          if (!gust && Math.abs(e.position.x) < 14 && !still()) { gust = true; camKick = Math.max(camKick, 0.35); blown = 1.4; } }, function () { scene.remove(e); });
       },
-      streak: function (n) { streakN = n; },
+      streak: function (n) { var up = n > streakN; streakN = n; if (!up) return;
+        if (n === 3 || n === 6 || n === 10 || (n > 10 && n % 5 === 0)) { if (FX) FX.fireworks(new T.Vector3(0, 1, -36), n >= 10 ? 4 : n >= 6 ? 3 : 2); toot(n >= 10 ? 523 : 440); }
+        if ((n === 6 || n === 12) && !still()) setTimeout(function () {   /* the funny moment: a full engine sneezes steam all over the platform */
+          var tr = TRAIN[Math.floor(Math.random() * TRAIN.length)]; if (!tr) return; var at = tr.stack.getWorldPosition(new T.Vector3());
+          for (var i = 0; i < 14; i++) puff(at.clone().add(new T.Vector3((Math.random() - 0.5) * 2, 0.2 + Math.random(), 1 + Math.random() * 2)), '#ffffff', 0.9, 1.2, 0.6);
+          S.tone([[620, .06, .05, 'square'], [300, .18, .06, 'square']]); if (!still()) blown = 1.0; quip(tr.eng, 'Ah... CHOO!', 1300);
+          setTimeout(function () { quip(yona, pick(['Gesundheit, engine!', 'Bless you! Now back to work.', 'Too much steam! You are fast!'])); }, 900); }, 700);
+      },
       signal: function (c) { lampMat.color.set(c); lampMat.emissive.set(c); },
       cheer: function () { hop = 1; },
-      talk: function (secs) { talking = Math.max(talking, secs || 2); }
+      talk: function (secs) { talking = Math.max(talking, secs || 2); },
+      record: function () { if (FX) setTimeout(function () { if (FX) FX.fireworks(new T.Vector3(0, 1, -38), 5, [0xffc21a, 0xffffff, 0x34c759, 0x2f8fff]); }, 2200); },
+      fxOn: function () { return !!FX; }, quips: function () { return document.querySelectorAll('.sw-quip').length; }   /* for the test */
     };
     St.onFrame(function (dt, time) {
       for (var i = anim.length - 1; i >= 0; i--) { var a = anim[i]; a.t += dt; var k = Math.min(1, a.t / a.d); a.fn(k); if (k >= 1) { anim.splice(i, 1); if (a.then) a.then(); } }
@@ -363,10 +402,19 @@
       if (trav) { wave = Math.max(0, wave - dt); trav.position.y = 0.92 + (wave > 0 ? Math.abs(Math.sin(time * 7)) * 0.12 : 0); }
       if (boy) { hop = Math.max(0, hop - dt * 2.5); boy.position.y = Math.sin(hop * Math.PI) * 0.35; }
       if (follow) panTo = follow.position.x * 0.85;
-      if (camKick > 0 || Math.abs(panTo - pan) > 0.001) { camKick = Math.max(0, camKick - dt); pan += (panTo - pan) * Math.min(1, dt * 6);
+      if (!ride && (camKick > 0 || Math.abs(panTo - pan) > 0.001)) { camKick = Math.max(0, camKick - dt); pan += (panTo - pan) * Math.min(1, dt * 6);
         cam.position.set(camBase.x + pan + Math.sin(time * 60) * camKick * 0.12, camBase.y, camBase.z); cam.lookAt(v1.set(look.x + pan, look.y, look.z)); }
       if (rain && rain.visible && !reduce) { var rp = rain.geometry.attributes.position; for (var ri = 0; ri < rp.count; ri += 2) { var ry = rp.getY(ri) - dt * 24; if (ry < 0) ry += 20; rp.setY(ri, ry); rp.setY(ri + 1, ry + 0.7); } rp.needsUpdate = true; }
       lampMat.emissiveIntensity = 0.9 + (Math.sin(time * 2.4) * 0.5 + 0.5) * 0.6;
+      if (FX) { FX.viewHeight(St.canvas.clientHeight || innerHeight); FX.tick(dt); }
+      if (blown > 0) { blown = Math.max(0, blown - dt); var wob = Math.sin(time * 18) * 0.12 * blown; if (yona) yona.rotation.z = wob; if (trav) trav.rotation.z = -wob; }
+      if (ride) { ride.t += dt; var rk = ride.t / ride.d;
+        if (rk >= 1 || still()) { ride = null; cam.fov = baseFov; cam.updateProjectionMatrix(); cam.position.set(camBase.x + pan, camBase.y, camBase.z); cam.lookAt(v1.set(look.x + pan, look.y, look.z)); }
+        else { var wgt = rk < 0.3 ? ease(rk / 0.3) : rk < 0.55 ? 1 : 1 - ease((rk - 0.55) / 0.45), cp = ride.car.getWorldPosition(new T.Vector3());
+          var to = new T.Vector3(cp.x * 0.8, 3.4, cp.z + (tall ? 9.5 : 7.5)), lk2 = new T.Vector3(cp.x, 0.9, cp.z - 5);
+          cam.position.set(camBase.x + pan, camBase.y, camBase.z).lerp(to, wgt * 0.7); cam.lookAt(v1.set(look.x + pan, look.y, look.z).lerp(lk2, wgt * 0.7));
+          cam.fov = baseFov + 5 * wgt; cam.updateProjectionMatrix(); } }
+      if (QL) QL.update();
     });
     setTracks(['#2f6fd0', '#e0662f']);
     St.start();
@@ -787,16 +835,18 @@
   function finish() {
     var r = R; R = null; cur = null; armed = false; $('#levers').innerHTML = '';
     var n = Math.max(1, r.fresh), ok = r.first, frac = ok / n, pass = frac >= PASS, st = ok === n ? 3 : pass ? 2 : 1, l = B.level(r.lv), old = P.lv[r.lv] || {};
-    P.lv[r.lv] = { pass: !!(old.pass || pass), best: Math.max(old.best || 0, ok), stars: Math.max(old.stars || 0, st) }; save();
+    P.lv[r.lv] = { pass: !!(old.pass || pass), best: Math.max(old.best || 0, ok), stars: Math.max(old.stars || 0, st), rec: Math.max(old.rec || 0, r.best) }; save();
+    var rec = r.best >= 5 && r.best > (old.rec || 0) && (old.rec || 0) > 0;   /* replay (MONDAY section 2): his own best run on this line; beating it is a record (it never pays: the money is the server's) */
     $('#card').innerHTML = '<div class="sw-q">' + (pass ? 'All aboard! On\u00a0time.' : 'The trains are loaded.') + '</div>';
     speak(pass ? 'All aboard! The trains leave on time!' : 'The trains are loaded. Try the line again to get more right the first time.');
     var chLs = B.levels.filter(function (o) { return o.ch === l.ch; }), chEnd = pass && chLs[chLs.length - 1].id === r.lv;   /* the chapter's last line: its finale */
     music(false); if (pass) { S.banner(chEnd ? '<b>' + esc(chName(l.ch)) + ': every train is out!</b>' : '<b>All aboard!</b> On time!'); W.signal('#2fbf4f'); W.cheer(); sfx('game-jingle-summit', 0.7); }
     if (chEnd && W.setDusk && l.ch !== 'q4') W.setDusk(true);
+    if (rec && W.record) W.record();
     W.leave(function () {
       $('#card').hidden = true;
       var html = '<h2>' + (pass ? 'On time!' : 'Good work, signalman!') + '</h2>' + S.finish(st).replace(/ · <b>\d+<\/b> on the [^<·]*/, '') +   /* one number on the card: the cars right */
-        '<p class="sw-res">' + ok + ' of ' + n + ' cars right the first time' + (r.best >= 5 ? ' · best: ' + r.best + ' in a row' : '') + (r.golds ? ' · golden cars: ' + r.gold + ' of ' + r.golds : '') + (r.races ? ' · beat the whistle: ' + (r.beat || 0) + ' of ' + r.races : '') + '</p>' +
+        '<p class="sw-res">' + ok + ' of ' + n + ' cars right the first time' + (rec ? ' · <b>new record: ' + r.best + ' in a row!</b>' : r.best >= 5 ? ' · best: ' + r.best + ' in a row' : '') + (!rec && old.rec >= 5 ? ' · your record: ' + old.rec : '') + (r.golds ? ' · golden cars: ' + r.gold + ' of ' + r.golds : '') + (r.races ? ' · beat the whistle: ' + (r.beat || 0) + ' of ' + r.races : '') + '</p>' +
         '<p class="sw-res2">' + (chEnd ? (l.ch === 'q4' ? 'Every family on the Night Express is home!' : 'Every family on ' + esc(chName(l.ch)) + ' will be home before Shabbos!') : pass ? 'The families are on their way home. ' + esc(l.name) + ': done.' : 'Get ' + Math.ceil(PASS * n) + ' of ' + n + ' right the first time to finish the line.') + '</p>';
       var nx = B.rung(l.skill).filter(function (o) { return !passed(o.id); })[0];
       if (FROM) {

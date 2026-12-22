@@ -22,7 +22,8 @@ var CH = [
   'Eli picks up the toast. He looks at it close. There, stuck in the jam, is the tiny tooth!',
   'Shmuli grins and holds up his tooth. “I am glad we did not blame Hop,” he says. “You were right, Eli.”'
 ];
-GRU({
+RDU({
+  pages: CH, pics: ['/pics/g1-tooth-p1.webp','/pics/g1-tooth-p2.webp','/pics/g1-tooth-p3.webp','/pics/g1-tooth-p4.webp','/pics/g1-tooth-p5.webp','/pics/g1-tooth-p6.webp','/pics/g1-tooth-p7.webp','/pics/g1-tooth-p8.webp'],
   id: 'rd-r3-5', code: 'RDG.L03.05', game: { game: 'word-tower', skill: 'RDG.L03.05' }, shufPicks: true,
   grower: { label: 'Story shelf', slots: 40 },
   skill: 'I can tell the message of a story.',

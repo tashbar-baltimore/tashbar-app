@@ -1,0 +1,71 @@
+{
+  "reviewer": "fresh (did not write these lessons; re-review of l45-dna-fresh.json fixes)",
+  "date": "2026-12-21",
+  "build": "e26e5108b",
+  "previous": "l45-dna-fresh.json",
+  "supersedes": ["l45-dna-fresh.json"],
+  "method": "Read the diff cb2f2680d..e26e5108b for plot5.js, neg5.js, ang5.js and the changed code paths in full (plot5 act/auto/I, neg5 act set/colder/naftali, ang5 make/dirOf) plus the Look again builder in v2/app/stage/pv.js (it.ansText / it.n). Worked the new checks by hand: plot5 taller (lo 4, c [1,2,3,1,0,1], v 6: lit {3,5} right, {3,4,5} right (empty column ignored), {3} wrong, {2,3,5} wrong); plot5 median buttons hidden until one X is left (odd sets always reach one); ang5 make from the left 0 at 110: ray 70 right, ray 110 (inside-row slip) judged 70 wrong; neg5 colder loop |a-b|>=3 for both kinds, naftali -6..-12 vs -1..-3 (always 3+ apart); neg5 Look again n = dg(ans) except 'apart'. Ran the robot with G2FAILB=1 at 1366 all right and 390 with misses (FAILS 2 on the first run: plot5 390 stuck on check item 1 'mode', unchanged code; a second plot5-only run gave FAILS 0, so a robot flake), and looked at the 390 check, Look again and reteach screens of all three.",
+  "lessons": {
+    "g4-math/plot5": {
+      "scores": { "1 skill stated": 5, "2 builds on": 4, "3 proven order": 4, "4 every tap thinks": 4, "5 words a weak reader gets": 4, "6 How to do it": 4, "7 right answers": 5, "8 pictures": 4, "9 frum, warm, kosher": 5, "feel": 4, "pair": 3, "words": 4 },
+      "wrongAnswers": 0,
+      "why": {
+        "2 builds on": "Names bar graphs (Level 3); the warm-up (middle of 5 numbers) fits the median.",
+        "3 proven order": "Watch me 2 still teaches mode and range in one demo before he does either.",
+        "4 every tap thinks": "Fixed: median buttons appear only when one X is left, so crossing off is the move; taller is judged by the count with nothing lit at or below the height. Still: the taller caption counts the lit X's for him, and crossing off is not forced to alternate ends (he can cross only from the low end and the glowing 'one left' X is then not the median).",
+        "5 words a weak reader gets": "'mode, median, range' on Today before any meaning; demo lines '7.', '5.' are bare numbers.",
+        "6 How to do it": "Fixed: the make item now shows '4 cm: 1, 5 cm: 2, ...' on Look again instead of 'undefined'. Reteach still always reteaches the median.",
+        "8 pictures": "Board clear at 1366; small at 390 (~6px X's).",
+        "feel": "Real moves on a real plot; five ideas in one lesson is a lot.",
+        "pair": "Sky Bridges PL unchanged: 5 sorted heights as text, no plot, no climb.",
+        "words": "See 5."
+      },
+      "mustFix": [],
+      "shouldFix": [
+        "median: make the crossing alternate (low, then high) or say 'Now the other end' when he crosses the same end twice, so the one left is always the median.",
+        "Dovid check item: his answer (5½) is not among the choices; ask 'Is Dovid right?' or show his claim as a choice.",
+        "Split Watch me 2 into mode, then Together, then range.",
+        "Reteach always reteaches the median even when he missed make/taller/range.",
+        "390px: enlarge the board.",
+        "Robot: plot5 390-with-misses once stuck on check item 1 (mode) with nothing tapped; passed on the re-run. Worth a look if it repeats in CI.",
+        "Game PL: plot-shaped or unsorted lists of 7-11 values and a climb."
+      ]
+    },
+    "g4-math/neg5": {
+      "scores": { "1 skill stated": 5, "2 builds on": 4, "3 proven order": 5, "4 every tap thinks": 5, "5 words a weak reader gets": 5, "6 How to do it": 5, "7 right answers": 5, "8 pictures": 3, "9 frum, warm, kosher": 5, "feel": 4, "pair": 4, "words": 5 },
+      "wrongAnswers": 0,
+      "why": {
+        "2 builds on": "Names number lines (Level 3); warm-up is plain addition of two ups.",
+        "4 every tap thinks": "Fixed: 'Show -N deg' has no live number, so he reads the thermometer. Drop/rise keep the readout, but the arrows move by 1 so the counting past 0 is still his.",
+        "6 How to do it": "Fixed: Look again shows '−6°', '−7°' with the real minus sign (seen at 390).",
+        "8 pictures": "Fixed: colder pairs are always 3+ apart, so the labels no longer overlap. Still: the thermometer is illegible at 390 and 'apart' needs exact taps on 0 and the target.",
+        "feel": "Good scene and moves.",
+        "pair": "NG unchanged: matches the lesson's moves with its numbers, as text only, little climb."
+      },
+      "mustFix": [],
+      "shouldFix": [
+        "apart: accept a tap within 1 degree of 0 / the target, or make them buttons.",
+        "390px: enlarge the thermometer (labels unreadable).",
+        "Reteach always teaches 'colder' even when he missed a drop or 'how far'."
+      ]
+    },
+    "g4-math/ang5": {
+      "scores": { "1 skill stated": 5, "2 builds on": 5, "3 proven order": 5, "4 every tap thinks": 4, "5 words a weak reader gets": 4, "6 How to do it": 5, "7 right answers": 5, "8 pictures": 4, "9 frum, warm, kosher": 5, "feel": 4, "pair": 3, "words": 4 },
+      "wrongAnswers": 0,
+      "why": {
+        "4 every tap thinks": "Fixed: make shows no live degree number (seen at 390: just the arrows), so he must read the right row; the wrong-row slip now lands and is judged wrong (from the left 0, ray at 110 = 70, not 110). Not 5: the protractor is labelled only every 30, so making is partly counting tens between labels.",
+        "5 words a weak reader gets": "'the bottom ray' is used before it is shown which ray that is.",
+        "8 pictures": "Protractor clear at 1366, labelled every 30; small at 390.",
+        "feel": "Measure and make are now both real protractor skills.",
+        "pair": "EX7.AN unchanged: gives both row numbers in words, no protractor, no make."
+      },
+      "mustFix": [],
+      "shouldFix": [
+        "Look again prints the angle answers as '110' with no degree sign; show '110°'.",
+        "Label the protractor every 10 (or every 30 on both rows) at a size readable at 390px.",
+        "Game AN: show a protractor picture or only the ray's position; add a make round.",
+        "Reteach always teaches measure, even when he missed a part/make question."
+      ]
+    }
+  }
+}

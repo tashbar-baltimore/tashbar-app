@@ -1,0 +1,95 @@
+{
+  "reviewer": "fresh reviewer (Claude subagent; did not write pv5a-d, fund5.js or the yard M1-M4 levels)",
+  "date": "2026-12-21",
+  "build": "e3ac8b374",
+  "method": "Read pv5a.js, pv5b.js, pv5c.js, pv5d.js and fund5.js in full; worked every generator, fixed item, demo step, oops item and why line by hand (ranges, zeros, carries past 9 in rounding, 6-place board limits, duplicates, giveaways). Ran v2/tests/g2-math-pv.js for the four lessons twice (all right, and G2FAILB=1 for the reteach path): all 8 runs reach Done (1366 all right: 3 stars; 390 with misses: 2 stars). Looked at scaled contact sheets of hook, Watch me, Together, practice, check, Look again, reteach and Done at 1366x768 and 390x844. Judged the pair against yard/bank.js levels M1-M4 (half.js lv M1..M4).",
+  "lessons": {
+    "g4-math/pv5a": {
+      "scores": { "1 skill stated": 5, "2 builds on": 5, "3 proven order": 5, "4 every tap thinks": 3, "5 words a weak reader gets": 4, "6 How to do it": 5, "7 right answers": 5, "8 pictures": 4, "9 frum, warm, kosher": 5, "feel": 4, "pair": 5, "words": 4 },
+      "wrongAnswers": 0,
+      "why": {
+        "1 skill stated": "I can read and write numbers to a million.",
+        "2 builds on": "Names Numbers to 10,000 (g3 pv10k); warm-up 5,081 is a Grade 3 number with a 0 holding a place.",
+        "3 proven order": "Today, warm-up, Watch me read (352,416) + Together (271,438), Watch me write from words (206,040) + Together (40,006), 6-item try, 6-item check with the zeros-dropped oops, reteach with two group cards (different method), then one try.",
+        "4 every tap thinks": "Laying discs from words is real thinking (which place, empty places), but every disc is its own tap: a 6-digit number like 986,030 is 26 taps, up to 54. With about 6 make items in try + check that is well over 100 taps that no longer teach after the Together. 'Worth' tap item is a giveaway when the chosen digit is 1 (worth 100,000 = the column label 100,000; seen in the run).",
+        "5 words a weak reader gets": "Short lines. Number words are shown without commas ('nine hundred eighty-six thousand thirty') while the Watch me shows the comma after thousand; small but inconsistent.",
+        "6 How to do it": "whyOf names every place and says which places get 0; wrong answers say what he put vs what was needed.",
+        "7 right answers": "All generators checked: num() never starts with 0, max 6 digits; read distractors are distinct and real (groups swapped, one ten thousand off, a misread); oops 'forty thousand, six as 406' string concat is right; SEEN keeps lesson numbers out.",
+        "8 pictures": "Delivered fund-board picture with the disc board drawn on it; clear at 1366. At 390 the board and its column labels are small.",
+        "9 frum, warm, kosher": "New shul's building fund, boys' names, a home task.",
+        "feel": "Real model (place-value discs), one move two ways, the mistake taught head-on; the per-disc tapping is the weak spot.",
+        "pair": "Yard M1 'Big numbers: write it in digits': the words, he writes the digits, a 0 holds a place. Exactly this skill.",
+        "words": "Plain."
+      }
+    },
+    "g4-math/pv5b": {
+      "scores": { "1 skill stated": 5, "2 builds on": 5, "3 proven order": 5, "4 every tap thinks": 3, "5 words a weak reader gets": 3, "6 How to do it": 4, "7 right answers": 5, "8 pictures": 4, "9 frum, warm, kosher": 5, "feel": 4, "pair": 4, "words": 3 },
+      "wrongAnswers": 0,
+      "why": {
+        "1 skill stated": "I can tell how much bigger a digit gets one place left.",
+        "2 builds on": "Numbers to a million (pv5a); warm-up is a pv5a 'worth' item.",
+        "3 proven order": "Watch me 10 x 243 + Together 10 x 352; Watch me 4,500 / 10 + Together 7,300 / 10; try 6; check 6 with oops 10 x 305 = 3,500; reteach is a place chart (different method) then 10 x m.",
+        "4 every tap thinks": "Moving discs: he taps each column and its discs jump one place; the taps are in any order and always succeed, so they show the idea but do not test it. The thinking is the written answer (the 0 in the ones). The 'same digit twice' item is a 3-option pick (10 times / 100 times / the same), close to plain multiple choice, used twice in the check.",
+        "5 words a weak reader gets": "'donor' (every 10-times item) is a hard word for a weak Grade 4 reader; 'Two 8s are lit. The left one is how many times bigger?' is understandable but stiff.",
+        "6 How to do it": "why10/whyD are clear; the oops why says the hundreds get 0 but not that the ones get 0 too.",
+        "7 right answers": "gift() stays under 10,000 so 10x fits the board; d10 inputs always end in 0; same(): only two k digits remain, d[0] never 0, j stays on the board; oops 10 x h0o = h,0o0 right. Demo steps right.",
+        "8 pictures": "Two-row board on the picture works at 1366; at 390 the columns he must tap are small.",
+        "9 frum, warm, kosher": "Classes and a giver for the shul.",
+        "feel": "Strong model of x10 / /10 as a shift; level 2 is named '÷ 10' but its second item is the 'same digit' pick.",
+        "pair": "Yard M2: same digit twice (10/100/1,000 times), 10 times x, what a digit is worth. Matches the main skill; ÷ 10, half the lesson's teaching, is not practised in M2.",
+        "words": "3 because of 'donor'."
+      }
+    },
+    "g4-math/pv5c": {
+      "scores": { "1 skill stated": 5, "2 builds on": 5, "3 proven order": 5, "4 every tap thinks": 4, "5 words a weak reader gets": 4, "6 How to do it": 5, "7 right answers": 5, "8 pictures": 4, "9 frum, warm, kosher": 5, "feel": 4, "pair": 5, "words": 4 },
+      "wrongAnswers": 0,
+      "why": {
+        "1 skill stated": "I can compare and order big numbers.",
+        "2 builds on": "Reading big numbers and 10 times (pv5a, pv5b); warm-up 645 vs 654.",
+        "3 proven order": "Watch me more digits (98,450 vs 102,300) + Together; Watch me same digits (352,418 vs 357,094) + Together; try 6 (compare, order 3, every total more than a goal); check 6 with the 'first digit not first place' oops; reteach lines the numbers up on the right (different method) then a sign item.",
+        "4 every tap thinks": "Tap the place that decides, then the sign: both are thinking. But in the CHECK the board still helps: a wrong column tap is not a miss and shows 'Both have 3 there. Look one place to the right.', and after the right column it says 'The thousands: 2 and 7. Tap the sign.' (fund5.js 150, 152).",
+        "5 words a weak reader gets": "'Which class gave more?' is answered with a sign (< = >), not a class; 'the place that decides' is taught in the demo.",
+        "6 How to do it": "whyCmp names the first different place and both digits.",
+        "7 right answers": "near() always changes one digit after the first, so totals differ and keep 6 digits; len and oops always 5 vs 6 digits; rank has no duplicates; more() always has some but not all above the goal; reteach pads the 5-digit number so it lines up right.",
+        "8 pictures": "Two and three rows of discs fit at 1366; tight at 390 (tap targets are the small column labels).",
+        "9 frum, warm, kosher": "Class totals for the shul fund.",
+        "feel": "Real reasoning, not a tapping game.",
+        "pair": "Yard M3 'Line up four big loads': 5- and 6-digit loads with the lesson's traps. Same skill.",
+        "words": "Plain."
+      }
+    },
+    "g4-math/pv5d": {
+      "scores": { "1 skill stated": 5, "2 builds on": 5, "3 proven order": 5, "4 every tap thinks": 4, "5 words a weak reader gets": 4, "6 How to do it": 5, "7 right answers": 5, "8 pictures": 4, "9 frum, warm, kosher": 5, "feel": 4, "pair": 5, "words": 4 },
+      "wrongAnswers": 0,
+      "why": {
+        "1 skill stated": "I can round big numbers to any place.",
+        "2 builds on": "Rounding to 10 or 100 (g3 est1) and comparing big numbers; warm-up rounds 3,462 on a number line.",
+        "3 proven order": "Watch me 347,812 to the nearest ten thousand + Together 263,450; Watch me a 9 (196,700 -> 200,000) + Together on a number line (49,620); try 6; check 6 with the look-at-the-place-itself oops; reteach by halfway (different method) then a pad item.",
+        "4 every tap thinks": "Put the rounded number with discs (few discs, mostly zeros), tap the nearer end, tap the place you look at, find every total that rounds to a sign number, the 9 case on the keypad: each needs the rule.",
+        "5 words a weak reader gets": "'Tap the place you look at' is a little odd but taught as 'look one place right'.",
+        "6 How to do it": "whyR: the place, the digit one place right, up or stay, zeros after.",
+        "7 right answers": "mk() never gives an already round number or an exact halfway; put() never rounds to 1,000,000; nine() always rounds a 9 up across a place (19,xxx-89,xxx / 190,xxx-890,xxx); which() never hits t +/- 5,000 exactly and its range line is right; oops always has a look digit of 5+; reteach never exactly halfway.",
+        "8 pictures": "Board and number line on the picture; fine at 1366, small at 390.",
+        "9 frum, warm, kosher": "The 'about' sign for the shul fund.",
+        "feel": "Varied, meaningful, Khan level; the halfway reteach is text only (no line drawn).",
+        "pair": "Yard M4 'Round big numbers': nearest thousand, ten thousand or hundred thousand. Same skill.",
+        "words": "Plain."
+      }
+    }
+  },
+  "mustFix": [
+    "pv5c check gives hints (the check must have none): fund5.js line 152, a wrong column tap is not counted and shows 'Both have N there. Look one place to the right.'; line 150 then says 'The <place>: a and b. Tap the sign.' even when quiet. In the check, count a wrong column as the answer (or skip the column step) and keep the line empty.",
+    "pv5a too many taps that do not teach (HoS 'no click, click, click'; 'cut clicks that don't teach'): fund5.js F5.make lines 79-80 lay one disc per tap, so a 6-digit number is up to 54 taps and pv5a has about 6 such items in try + check. After the Together, let him set each column's count in one step (for example tap the column, then a digit 0-9) so the thinking stays and the counting taps go."
+  ],
+  "shouldFix": [
+    "pv5a.js line 29: 'worth' item picks a digit 1 sometimes, so 'Which digit is worth 100,000?' is the column label itself (giveaway, seen in the run). Pick a digit of 2-9.",
+    "pv5b.js lines 25-27 and the hook (47): replace 'donor' with a plain word (e.g. 'a man gives 10 times as much').",
+    "pv5b.js line 41: level 2 is named '÷ 10' but its second item is the 'same digit' pick; rename it or move I.same to its own level. The 'same' item is a 3-option pick used twice in the check; consider making it a tap or keypad answer.",
+    "pv5b: Yard M2 does not practise ÷ 10, half of what pv5b teaches; add ÷ 10 items to M2 (yard/bank.js around line 460) or say in GAME-HALVES that ÷10 stays lesson-only.",
+    "pv5b.js line 34 (oops why): add that the ones get 0 too.",
+    "Look again recap shows unformatted numbers ('58740', '930000'): fund5.js line 121 (move: n: goal) and pv5d.js line 30 (line: n: n) should store F(...) for the recap.",
+    "pv5c: 'Which class gave more?' is answered with a sign; say 'Which is more? Tap the place that decides, then the sign.'",
+    "390 px: the column labels he taps (F5.tap, F5.cmp, F5.move stacks) are very small; give the board more height on phone.",
+    "pv5d reteach (halfway) is text only; a small number line with the halfway mark would make it land for a weak reader."
+  ]
+}

@@ -204,7 +204,7 @@
      "q": "What does Coach Levi care about most?",
      "choices": [
       "How his team played the game",
-      "How full the gym was",
+      "How full the gym was with all the fathers",
       "How sore his voice got"
      ],
      "answer": "How his team played the game",
@@ -233,7 +233,11 @@
     "proof": [
      "More than 1,500 buildings are gone, across about 70 city blocks of downtown.",
      "Firemen came by train from Washington, Philadelphia and New York.",
-     "No deaths from the fire itself have been reported."
+     "No deaths from the fire itself have been reported.",
+     "It burned for about thirty hours.",
+     "was brought under control on Monday",
+     "Dynamite was used to knock down buildings in the fire's path.",
+     "The fire was stopped at the Jones Falls, a river through the city."
     ],
     "pickHint": "Does the report ever say “I” or “we”? Are its numbers about one block or about all of downtown?",
     "hint": "Find a sentence with numbers. Are they about one person, or about everyone?",
@@ -331,7 +335,7 @@
      "q": "Which fact do two of the accounts share?",
      "choices": [
       "Houses lost electricity.",
-      "A tree fell down.",
+      "A tree fell down near the street.",
       "Twelve men came."
      ],
      "answer": "Houses lost electricity.",
@@ -597,7 +601,7 @@
    "pic": "lang-sent-sefer-torah-shul",
    "picAfter": true,
    "alt": "Men and boys dance with a Sefer Torah under a crown in a shul.",
-   "text": "Account 1, Dovid, age 11, in his diary: I held one pole of the chuppah the whole way. My arms ached, but I did not let it dip. When we danced into shul, I cried a little.\n\nAccount 2, the shul newsletter: On Sunday, 300 people walked the Sefer Torah from the Klein home to the shul. The walk took 40 minutes.\n\nAccount 3, Mr. Klein, in a note to his children: Your Zeidy began saving for this Sefer Torah forty years ago. On Sunday his dream walked down our street.",
+   "text": "Account 1, Dovid, age 11, in his diary: I held one pole of the chuppah the whole way. My arms ached, but I did not let it dip. When we danced into shul, I cried a little.\n\nAccount 2, the shul newsletter: On Sunday, 300 people walked the Sefer Torah from the Klein home to the shul. The walk took 40 minutes.\n\nAccount 3, Mr. Klein, in a note to his children: Your Zeidy began saving for this Sefer Torah forty years ago. On Sunday we carried his Sefer Torah down our street.",
    "asks": [
     {
      "q": "What does Account 2 care about most?",
@@ -642,7 +646,7 @@
       "I held one pole of the chuppah the whole way.",
       "When we danced into shul, I cried a little.",
       "On Sunday, 300 people walked the Sefer Torah from the Klein home to the shul.",
-      "On Sunday his dream walked down our street."
+      "On Sunday we carried his Sefer Torah down our street."
      ],
      "slot": "both",
      "label": "Shared:",
@@ -724,9 +728,9 @@
   "g10_interesting": 4,
   "g11_connection": 5,
   "g12_independentProof": 4,
-  "scoredBy": "fresh reviewer, delta review of changedQs (did not write it)",
+  "scoredBy": "fresh reviewer RR-G45 re-review (did not write it); every answer worked from its text; proof check of the changed questions",
   "scoredVersion": 4,
-  "date": "2026-12-18",
+  "date": "2026-12-22",
   "wrongAnswers": [],
   "proofCheck": [
    {

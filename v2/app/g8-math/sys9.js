@@ -13,7 +13,7 @@
 (function () {
   var R = PV.rnd, B = G4.big;
   var PIC = { scene: '/pics/bicycle-at-rack.webp', alt: 'A bicycle with orange wheels parked at a metal bike rack',
-    avrumi: '/pics/core-c45-cast-avrumi.webp', tzvi: '/pics/core-c45-cast-tzvi.webp', yehuda: '/pics/core-c45-cast-yehuda.webp' };
+    bike: '/pics/bake-bike.webp', avrumi: '/pics/core-c45-cast-avrumi.webp', tzvi: '/pics/core-c45-cast-tzvi.webp', yehuda: '/pics/core-c45-cast-yehuda.webp' };
   var Bs = function (t) { return B('<span style="font-size:' + (t.replace(/<[^>]*>/g, '').length > 20 ? '.6' : '.68') + 'em;white-space:nowrap">' + t + '</span>'); };
   var Q = '<span style="color:#e0452b">?</span>';
   var Bl = function (t) { return t.length > 14 ? B('<span style="font-size:.5em;white-space:nowrap">' + t + '</span>') : Bs(t); };
@@ -37,6 +37,34 @@
     return '<svg viewBox="0 0 250 250" style="width:min(300px,74vw);display:block;margin:4px auto" role="img" aria-label="two lines on a grid">' + g + '</svg>'; };
   /* two lines through (x, y): one going up, one going down */
   var pair = function (x, y) { var m1 = PV.pick([1, 2]), m2 = -PV.pick([1, 2, 3]); return [[m1, y - m1 * x], [m2, y - m2 * x]]; };
+  /* ON THE SHOP WALL (L68-REST 2026-12-22, check S1): a 0-10 grid lies on the plain wall on the left of the picture. The answer
+     to a system is a point, so he puts the bike on it: where the drawn lines cross, or the point he works out (set equal, swap
+     in, add the lines). One tap needs x AND y, so stopping at x is never right. Every first-try right answer rolls one more
+     bike along the sidewalk. Lines stay on the 0-10 grid. */
+  var BOX = [3.5, 8, 48.4, 88];   /* the picture is 1100 x 618: 44.9% wide = 80% high, square cells */
+  var seg = function (m, b) { var P = []; [0, 10].forEach(function (x) { var y = m * x + b; if (y >= 0 && y <= 10) P.push([x, y]); });
+    if (m) [0, 10].forEach(function (y) { var x = (y - b) / m; if (x > 0 && x < 10) P.push([x, y]); });
+    P.sort(function (p, q) { return p[0] - q[0]; }); return P.length > 1 ? [P[0], P[P.length - 1]] : []; };
+  var onWall = function (o) { return { kind: 'plot', readout: true, box: BOX, min: 0, max: 10, pin: PIC.bike, pinSize: 2.6, paths: o.paths, at: o.at, say: o.say, show: o.show || '',
+    n: pt(o.at[0], o.at[1]), short: o.short, why: o.why, pay: o.pay || pt(o.at[0], o.at[1]) + '!' }; };
+  var A = {
+    /* the two lines are drawn: put the bike where they cross */
+    cross: function () { var x = R(1, 8), y = R(1, 9); while (y === x) y = R(1, 9); var L = pair(x, y);
+      return onWall({ paths: [seg(L[0][0], L[0][1]), seg(L[1][0], L[1][1])], at: [x, y], say: 'Put the bike where the lines cross.', show: TWO('<span style="color:#1f6fb2">' + EQ(L[0][0], L[0][1]) + '</span>', '<span style="color:#d9473b">' + EQ(L[1][0], L[1][1]) + '</span>'),
+        short: 'wall cross ' + pt(x, y), why: 'Across ' + x + ', up ' + y + '. Check: ' + EQ(L[0][0], L[0][1]) + ' gives ' + y + ', and so does ' + EQ(L[1][0], L[1][1]) + '. <b>' + pt(x, y) + '</b>.' }); },
+    /* no lines drawn: set them equal, find x, then y, and put the bike */
+    setEq: function () { var x = R(1, 6), y = R(1, 10), m1 = PV.pick([2, 3]), m2 = PV.pick([1, -1, -2]), b1 = y - m1 * x, b2 = y - m2 * x, e1 = EQ(m1, b1), e2 = EQ(m2, b2);
+      return onWall({ at: [x, y], say: 'Set them equal. Put the bike on the point.', show: TWO(e1, e2), short: 'wall set ' + e1 + ' ' + e2,
+        why: LIN(m1, b1) + ' = ' + LIN(m2, b2) + '. ' + X(m1 - m2) + ' = ' + sg(b2 - b1) + ', so x = ' + x + '. Then y = ' + y + '. <b>' + pt(x, y) + '</b>.' }); },
+    /* swap y in */
+    swap: function () { var k = R(2, 3), x = R(1, Math.floor(10 / k)), y = k * x, e1 = 'y = ' + k + 'x', e2 = 'x + y = ' + (x + y);
+      return onWall({ at: [x, y], say: 'Swap y in. Put the bike on the point.', show: TWO(e1, e2), short: 'wall swap ' + e1 + ' ' + e2,
+        why: 'x + ' + k + 'x = ' + (x + y) + '. ' + (k + 1) + 'x = ' + (x + y) + ', so x = ' + x + '. y = ' + k + ' × ' + x + ' = ' + y + '. <b>' + pt(x, y) + '</b>.' }); },
+    /* add the lines so y goes */
+    add: function () { var x = R(3, 10), y = R(1, Math.min(9, x - 1)), e1 = 'x + y = ' + (x + y), e2 = 'x − y = ' + (x - y);
+      return onWall({ at: [x, y], say: 'Add the lines. Put the bike on the point.', show: TWO(e1, e2), short: 'wall add ' + e1 + ' ' + e2,
+        why: 'Add: 2x = ' + 2 * x + ', so x = ' + x + '. ' + x + ' + y = ' + (x + y) + ', so y = ' + y + '. <b>' + pt(x, y) + '</b>.' }); }
+  };
   var I = {
     /* read the crossing */
     cross: function () { var x = R(1, 8), y = R(1, 9); while (y === x) y = R(1, 9); var L = pair(x, y);
@@ -79,11 +107,11 @@
   /* kinds from a bag: every three draws hold one, none and every once, in a new order (MISTAKES 3d) */
   var bagK = [], kb = function () { if (!bagK.length) bagK = [0, 1, 2].sort(function () { return Math.random() - .5; }); return bagK.pop(); };
   var LEVELS = [
-    { name: 'Level 1: the point on both', n: 6, gen: function (k) { return [I.cross, I.onBoth, I.cross, I.setEq, I.onBoth, I.setEq][k](); } },
-    { name: 'Level 2: swap in, add the lines', n: 6, gen: function (k) { return [I.swap, I.add, I.setEq, I.story, I.add, I.swap][k](); } },
-    { name: 'Level 3: one, none or every', n: 6, gen: function (k) { return [function () { return I.count(kb()); }, I.story, function () { return I.count(kb()); }, I.add, function () { return I.count(kb()); }, I.cross][k](); } }
+    { name: 'Level 1: the point on both', n: 6, gen: function (k) { return [A.cross, I.onBoth, A.cross, A.setEq, A.cross, I.setEq][k](); } },
+    { name: 'Level 2: swap in, add the lines', n: 6, gen: function (k) { return [A.swap, A.add, A.setEq, I.story, A.add, I.swap][k](); } },
+    { name: 'Level 3: one, none or every', n: 6, gen: function (k) { return [function () { return I.count(kb()); }, A.swap, function () { return I.count(kb()); }, A.add, A.setEq, A.cross][k](); } }
   ];
-  var checkSet = function () { return [I.cross(), I.onBoth(), I.setEq(), I.swap(), I.add(), I.count()]; };
+  var checkSet = function () { return [A.cross(), I.onBoth(), A.setEq(), A.swap(), A.add(), I.count()]; };
   var S = [], box = { stars: 1 };
   S.push({ id: 'hook', sec: 'warm', label: 'The bike shops', run: function (sc) {
     PV.show(sc, STAGE.say('Two <em>bike</em> shops!') + '<div class="scene"><img src="' + PIC.scene + '" alt="' + PIC.alt + '"><div class="side">' +
@@ -164,5 +192,7 @@
   } });
   G4.checkScreen(S, checkSet, box);
   G4.done(S, { say: 'The answer is the point on <em>both</em>.', pic: PIC.scene, alt: PIC.alt, title: 'Your shops and lines', home: 'Find two price plans. When do they cost the same?' }, box);
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [[PIC.scene, PIC.alt]], id: 'g8-sys9', skill: 'I can solve two equations together: the point on both lines.', builds: 'Level 8: y = mx + b lines', grower: { label: 'Bikes', slots: 40 }, screens: S }); });
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ scene: { pic: PIC.scene, alt: PIC.alt,
+    /* every first-try right answer rolls one more bike along the sidewalk, right of the rack */
+    grows: { pieces: [PIC.bike], size: 5, n: 8, path: [[52, 90], [96, 90], 0] } }, shufPicks: true, id: 'g8-sys9', skill: 'I can solve two equations together: the point on both lines.', builds: 'Level 8: y = mx + b lines', grower: { label: 'Bikes', slots: 40 }, screens: S }); });
 })();

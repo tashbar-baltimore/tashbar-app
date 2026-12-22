@@ -1,18 +1,22 @@
 /* v2/app/g8-words/ws10.js: Level 8 Word Study, Unit 10 (families: ant gives ance, ent gives ence, and ancy, ency). Code WS.G8.U10.
    SOURCE: seat WS6 (session_01T5wrckMiz7NRSEWdjMijBZ), the Level 8 skill list (docs/v2-all/pieces/words-678.md); builds on Unit 9
    and Level 6 Unit 12 (ant, ent). The ending sounds the same; the family word tells which: important gives importance (keep the a),
-   confident gives confidence (keep the e), urgent gives urgency. Scene: P5, the debate stage score cards (WS6-2); the scene, its places and the page are in. Engine: ../g2-words/ws-unit.js. */
+   confident gives confidence (keep the e), urgent gives urgency. Scene: P5, the debate stage score cards (WS6-2); the scene, its places and the page are in. Engine: ../g2-words/ws-unit.js.
+   New rule: Ant words give ance: important, importance. Ent words give ence: confident, confidence. Urgent gives urgency. */
 WSU({ perLevel: 5,
 scene: { pic: '/pics/ws6-sc-debate.webp', alt: 'The debate stage: two podiums and four blank score cards',
  places: [ { x: 36, y: 5, w: 12, h: 12, top: true }, { x: 48, y: 5, w: 12, h: 12, top: true }, { x: 60, y: 5, w: 12, h: 12, top: true } ],
  at: { x: 45, y: 25, w: 34 },
  grows: { pieces: ['/pics/ws6-cut-score.webp'], size: 6, n: 12, path: [[22,60],[78,60],0] } },
+build: true,
+shufPicks: true,
 guide: '/pics/guide-m68-gavriel-talk.webp',
 cast: [ { name: 'Eli', pic: '/pics/ws6-cast-eli.webp' } ],
+todayPair: true,
 id: 'g8-ws10', skill: 'I can spell ance and ence words.', builds: 'Unit 9: ary, ery and ory', teams: 'ance|ence|ancy|ency',
-say: { importance: 'im + por + tance: from important', distance: 'dis + tance: from distant', tolerance: 'tol + er + ance: from tolerant', elegance: 'el + e + gance: from elegant', abundance: 'a + bun + dance: from abundant',
- confidence: 'con + fi + dence: from confident', excellence: 'ex + cel + lence: from excellent', patience: 'pa + tience: from patient', absence: 'ab + sence: from absent', silence: 'si + lence: from silent',
- vacancy: 'va + can + cy: from vacant', urgency: 'ur + gen + cy: from urgent', frequency: 'fre + quen + cy: from frequent', emergency: 'e + mer + gen + cy: from emergent',
+say: { importance: 'import + ance: from important', distance: 'dist + ance: from distant', tolerance: 'toler + ance: from tolerant', elegance: 'eleg + ance: from elegant', abundance: 'abund + ance: from abundant',
+ confidence: 'confid + ence: from confident', excellence: 'excell + ence: from excellent', patience: 'pati + ence: from patient', absence: 'abs + ence: from absent', silence: 'sil + ence: from silent',
+ vacancy: 'vac + ancy: from vacant', urgency: 'urg + ency: from urgent', frequency: 'frequ + ency: from frequent', emergency: 'emerg + ency',
  library: 'li + brar + y', bravery: 'brave + ery', muscle: 'mus + cle', symbol: 'sym + bol' },
 groups: [
  { blank: 'ance$', bin: 'ance (from ant)', tap: 'ance', tapSay: 'Tap the words that end in ance.', words: ['importance', 'distance', 'tolerance', 'elegance', 'abundance'] },
@@ -28,17 +32,17 @@ CLUE: { tolerance: 'being able to stand something', abundance: 'a lot, more than
 RHY: [ ['chance', ['dance', 'glance'], ['chase', 'distance']], ['fence', ['sense', 'tense'], ['fans', 'absence']] ],
 warm: [ ['library', 'We borrow books from the library.'], ['bravery', 'He got a medal for his bravery.'] ],
 review: [ ['muscle', 'Lifting boxes makes a muscle strong.'], ['symbol', 'A plus sign is a symbol for add.'] ],
-heart: [ ['independence', 'The country won its independence.'], ['maintenance', 'The boiler needs maintenance every year.'] ],
-sortSay: 'Sort by the ending.', sortHint: 'Tap 🔊. Say the family word: ant or ent?',
-hook: { label: 'ance and ence', title: 'The family word tells.', pic: '/pics/ws6-sc-debate.webp', alt: 'The debate stage: two podiums and four blank score cards',
+heart: [ ['maintenance', 'The boiler needs maintenance every year.'] ],
+sortSay: 'Sort by the ending.', sortHint: 'Tap 🔊. Does it come from an ant or ent word?',
+hook: { label: 'ance and ence', title: 'Look at the word it comes from.', pic: '/pics/ws6-sc-debate.webp', alt: 'The debate stage: two podiums and four blank score cards',
  pair: [ { text: 'Eli is <b>confident</b>. He speaks with <b>confidence</b>.', pic: '/pics/ws6-cast-eli.webp', alt: 'Eli talks with a smile' },
          { text: 'Benny is <b>patient</b>. He waits with <b>patience</b>.', pic: '/pics/ws6-cast-benny.webp', alt: 'Benny waits calmly with his book' } ] },
 hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="spsent">There was total ___ in the library.</p>', opts: ['silance', 'silence'], right: 1, n: 'ence',
  why: 'From silent: ent gives ence. <b>silence</b>.', pay: 'silence!' },
 teach: [
- { label: 'ance', title: 'Watch me spell <em>importance</em>.', parts: ['im', 'por', 'tance'], notes: ['The family word is <b>important</b>.', 'Ant gives <b>ance</b>.'], end: 'important, importance.' },
- { label: 'ence', title: 'Now <em>confidence</em>.', parts: ['con', 'fi', 'dence'], notes: ['The family word is <b>confident</b>.', 'Ent gives <b>ence</b>.'], end: 'confident, confidence.' },
- { label: 'cy', title: 'Now <em>emergency</em>.', parts: ['e', 'mer', 'gen', 'cy'], notes: ['The family word is <b>emergent</b>.', 'Ent gives <b>ency</b>.'], end: 'emergent, emergency.' }
+ { label: 'ance', title: 'Watch me spell <em>importance</em>.', parts: ['import', 'ance'], notes: ['It comes from <b>important</b>.', 'Ant gives <b>ance</b>.'], end: 'important, importance.' },
+ { label: 'ence', title: 'Now <em>confidence</em>.', parts: ['confid', 'ence'], notes: ['It comes from <b>confident</b>.', 'Ent gives <b>ence</b>.'], end: 'confident, confidence.' },
+ { label: 'cy', title: 'Now <em>urgency</em>.', parts: ['urg', 'ency'], notes: ['It comes from <b>urgent</b>.', 'Ent gives <b>ency</b>.'], end: 'urgent, urgency.' }
 ],
 reteach: { way: 'The pair side by side', teach: [
  { title: '<em>distant</em>, <em>distance</em>.', parts: ['dis', 'tance'], notes: ['Distant has a.', 'So distance has a: <b>ance</b>.'], end: 'Keep the a.' },
@@ -51,7 +55,7 @@ par: { who: 'Eli', pic: '/pics/ws6-sc-debate.webp', alt: 'The debate stage: two 
  text: 'Our debate team won the tournament. Benny spoke with confidance. The judges praised his excellance. Eli waited with great patiance for his turn. The importence of facts was clear. Nobody missed a round; there was not one absense. At the end there was a moment of silance, and then the cheering began.',
  fix: [['confidance', 'confidence'], ['excellance', 'excellence'], ['patiance', 'patience'], ['importence', 'importance'], ['absense', 'absence'], ['silance', 'silence']] },
 oops: { say: 'Akiva spelled distance as distence. Why is it wrong?', pic: '/pics/ws6-cast-akiva.webp', alt: 'Akiva',
- wrote: 'We saw the lighthouse in the <b>distence</b>.', opts: ['From distant: ant gives ance.', 'Distance ends in ency.', 'Distance has a double s.'], right: 0, n: 'ance',
+ wrote: 'We saw the lighthouse in the <b>distence</b>.', opts: ['From distant: ant gives ance.', 'From distent: ent gives ence.', 'It ends in ency: distency.'], right: 0, n: 'ance',
  why: 'distant, <b>distance</b>.', pay: 'Keep the a!', w: 'distance' },
 done: { say: 'I can spell ance and ence words!', pic: '/pics/ws6-sc-debate.webp', alt: 'The debate stage: two podiums and four blank score cards', home: 'Say silent, then silence. Spell both.' }
 });

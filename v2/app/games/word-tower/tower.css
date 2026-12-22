@@ -61,7 +61,7 @@ button{font-family:inherit}
   border-radius:50%;border:6px solid #b8862b;box-shadow:0 0 0 3px #4a3410,0 8px 26px rgba(0,0,0,.6),inset 0 0 30px rgba(0,0,0,.6);overflow:hidden;transition:all 1.1s cubic-bezier(.3,1.3,.5,1);animation:wt-bob 2.4s ease-in-out infinite}
 .wt-gl-pic{position:absolute;inset:0;background-size:230% auto;background-position:62% 70%;filter:brightness(.8) saturate(.9)}
 .wt-gl-pic.capt{background-size:620% auto;background-position:64% 17%}
-.wt-glass span{position:absolute;left:0;right:0;bottom:8px;text-align:center;font-size:13px;font-weight:800;color:#fff;text-shadow:0 1px 3px #000}
+.wt-glass span{position:absolute;left:0;right:0;bottom:20%;text-align:center;white-space:nowrap;font-size:11px;font-weight:800;color:#fff;text-shadow:0 1px 3px #000}
 .wt-spray{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 110%,rgba(230,240,255,.95),rgba(230,240,255,0) 60%);opacity:0}
 @keyframes wt-bob{50%{transform:translateY(-6px) rotate(-2deg)}}
 .wt-push .wt-glass{animation:wt-bob 2.4s ease-in-out infinite,wt-shove .7s ease-out}
@@ -82,7 +82,7 @@ button{font-family:inherit}
 @keyframes wt-bolt{0%{opacity:.85}12%{opacity:.1}22%{opacity:.6}100%{opacity:0}}
 /* the boy of the crew at the lamp (ch6), who reacts */
 .wt-lamprow{display:flex;align-items:center;gap:10px;margin:0 0 8px}
-.wt-boy{flex:none;width:58px;height:58px;border-radius:50%;border:3px solid #e2b13c;background-size:1000% auto;background-position:16% 23%;box-shadow:0 3px 10px rgba(0,0,0,.5)}
+.wt-boy{flex:none;width:100px;height:100px;margin:-6px 0 -14px -10px;object-fit:contain;filter:drop-shadow(0 4px 6px rgba(0,0,0,.55))}
 .wt-boy.go.happy{animation:wt-jump .6s ease-out}.wt-boy.go.sad{animation:wt-shake .5s ease-out}
 @keyframes wt-jump{40%{transform:translateY(-12px) scale(1.08)}}
 @keyframes wt-shake{20%{transform:translateX(-6px) rotate(-6deg)}50%{transform:translateX(6px) rotate(5deg)}80%{transform:translateX(-3px)}}
@@ -99,6 +99,7 @@ button{font-family:inherit}
 .wt-msg{background:#fbf3dc;color:#2a1e08;border-radius:14px;padding:12px 16px 14px;box-shadow:0 6px 0 #c9b582,0 10px 24px rgba(0,0,0,.4);position:relative}
 .wt-from{display:block;font-size:14px;font-weight:700;color:#8a6a1c;letter-spacing:.04em;text-transform:uppercase}
 .wt-msg p{margin:6px 0 0;font-size:26px;line-height:1.55}
+.wt-bank{margin-top:8px;font-size:20px}.wt-bank span{display:inline-block;margin:2px 4px;padding:2px 12px;border-radius:10px;background:#fff;border:2px solid #c9b582;font-weight:700}
 .wt-w,.wt-s{font:inherit;color:inherit;background:none;border:0;padding:1px 2px;margin:0;border-radius:6px;cursor:pointer;line-height:inherit}
 .wt-msg.aim .wt-w{border-bottom:2px dotted #c8a64a}
 .wt-msg.aim .wt-s{display:inline;text-align:left;box-shadow:inset 0 -2px 0 rgba(200,166,74,.6)}
@@ -128,7 +129,7 @@ button{font-family:inherit}
   .wt-card{top:auto;bottom:8px;left:8px;right:8px;max-height:58%;padding:10px 12px 12px}
   .wt-glass{width:calc(72px + var(--bp) * 34px);height:calc(72px + var(--bp) * 34px);bottom:auto;top:calc(118px + var(--bp) * 10px);left:6px;border-width:4px}
   .wt-glass span{display:none}
-  .wt-boy{width:44px;height:44px}.wt-bub{font-size:16px;padding:5px 10px}
+  .wt-boy{width:74px;height:74px;margin:-8px 0 -8px -6px}.wt-bub{font-size:16px;padding:5px 10px}
   .wt-msg p{font-size:21px}.wt-ask{margin:10px 0 4px}.wt-ask h2{font-size:20px}.wt-lantern{font-size:18px;padding:9px 12px}
   .wt-title h1,.wt-map h1,.wt-end h1{font-size:32px}
 }
@@ -189,19 +190,19 @@ button{font-family:inherit}
 /* ZOOM AND TRICKS (HoS 2026-12-18): a quick right first try snaps the beam and surges the boat; a trick of the pictures already here,
    never the same twice in a row, its name in big letters over the painting (never over the card); none on a miss */
 .wt-zoom .wt-aim{transition-duration:.18s !important}
-.wt-zoom.wt-hit .wt-glass{animation:wt-bob 2.4s ease-in-out infinite,wt-surge .6s ease-out}
+
 @keyframes wt-surge{40%{transform:translate(-18px,-12px) scale(1.12)}}
 .wt-t-sweep .wt-beam{animation:wt-full .9s ease-in-out}
 @keyframes wt-full{from{transform:rotate(-10deg)}to{transform:rotate(350deg)}}
 .wt-t-flare .wt-lamp,.wt-t-big .wt-lamp{animation:wt-flare2 .9s ease-out}
 @keyframes wt-flare2{35%{transform:scale(2.6);opacity:1;filter:brightness(1.6)}}
-.wt-t-jump .wt-glass{animation:wt-jump2 .9s ease-out}
+.wt-t-jump .wt-hull{animation:wt-jump2 .9s ease-out}
 @keyframes wt-jump2{35%{transform:translateY(-48px) rotate(-12deg)}60%{transform:translateY(-10px) rotate(6deg)}}
-.wt-t-spin .wt-glass{animation:wt-spin2 .9s ease-in-out}
+.wt-t-spin .wt-gull{animation:wt-spin2 .9s ease-in-out}
 @keyframes wt-spin2{to{transform:rotate(360deg)}}
 .wt-t-bell .wt-boy{animation:wt-jump .45s ease-out 2}
 .wt-t-big .wt-paint{animation:wt-swoop 1s ease-in-out}
-.wt-t-big .wt-glass{animation:wt-jump2 .9s ease-out}
+.wt-t-big .wt-hull{animation:wt-jump2 .9s ease-out}
 .wt-t-big .wt-beam{animation:wt-full .9s ease-in-out}
 @keyframes wt-swoop{50%{transform:scaleX(-1) scale(1.06)}}
 .wt-trick{position:absolute;z-index:6;left:calc(3vw + 37.5vh);top:30%;transform:translateX(-50%);pointer-events:none;white-space:nowrap;
@@ -209,4 +210,79 @@ button{font-family:inherit}
 .wt-trick.big{font-size:52px;color:#ffe066}
 @keyframes wt-trickin{0%{opacity:0;transform:translateX(-50%) scale(.5)}20%{opacity:1;transform:translateX(-50%) scale(1.1)}80%{opacity:1;transform:translateX(-50%) scale(1)}100%{opacity:0;transform:translateX(-50%) translateY(-20px)}}
 @media (max-width:760px){.wt-trick{left:50%;top:190px;font-size:30px}.wt-trick.big{font-size:36px}}
-@media (prefers-reduced-motion:reduce){.wt-trick,.wt-t-sweep .wt-beam,.wt-t-flare .wt-lamp,.wt-t-jump .wt-glass,.wt-t-spin .wt-glass,.wt-t-big .wt-paint{animation:none !important}.wt-trick{opacity:1}}
+@media (prefers-reduced-motion:reduce){.wt-trick,.wt-t-sweep .wt-beam,.wt-t-flare .wt-lamp,.wt-t-jump .wt-hull,.wt-t-spin .wt-gull,.wt-t-big .wt-paint{animation:none !important}.wt-trick{opacity:1}}
+
+/* GAME6-1 cut-outs (2026-12-21): the workboat sails on the chart; Reb Shimon waits at the dock end; Reb Shimon in How to do it */
+.wt-mark.cut{border:0;border-radius:0;background-size:contain;background-position:center;background-repeat:no-repeat;box-shadow:none;width:52px;height:52px;margin:-30px 0 0 -26px}
+
+.wt-whyimg{float:right;height:130px;margin:-8px -8px 0 8px}
+@media (max-width:760px){.wt-whyimg{height:96px}}
+@media (min-width:761px){
+  .wt-mark.cut{width:180px;height:134px;margin:-78px 0 0 -90px;left:calc(90px + var(--night,0) * (100% - 180px))}
+  .wt-mark.cut::after{right:140px;top:84px}
+  .wt-chart{padding-right:178px}
+  .wt-shimon{display:block;position:absolute;z-index:1;right:4px;bottom:-6px;height:min(220px,95%);object-fit:contain;filter:drop-shadow(0 6px 10px rgba(0,0,0,.5))}
+  .wt-shimon.go{animation:wt-jump .6s ease-out}
+}
+
+/* THE RUN (G-TOWER 2026-12-22): the boat sails the painting's sea from far out to Reb Shimon at the dock, between the rocks of each message.
+   Only transforms and opacity move (cheap on a Chromebook); code draws only light (the gap) and spray. */
+.wt-sea{position:absolute;z-index:2;pointer-events:none}
+.wt-sea>*{position:absolute;left:0;top:0;will-change:transform}
+.wt-ship{transform-origin:50% 60%;transition:transform 1s cubic-bezier(.3,.7,.3,1);z-index:3}
+.wt-hull{position:relative;animation:wt-bob 2.4s ease-in-out infinite;transform-origin:50% 80%}
+.wt-hull img{display:block;width:100%;filter:drop-shadow(0 6px 8px rgba(0,0,0,.55))}
+.wt-ship.capt img{filter:hue-rotate(185deg) saturate(.8) drop-shadow(0 6px 8px rgba(0,0,0,.55))}
+.wt-shipname{position:absolute;left:50%;top:100%;transform:translateX(-50%);white-space:nowrap;font-size:13px;font-weight:800;color:#fff;text-shadow:0 1px 3px #000}
+.wt-shipname:empty{display:none}
+.wt-wake{position:absolute;left:62%;top:66%;width:70%;height:16%;border-radius:50%;background:radial-gradient(ellipse at 0 50%,rgba(255,255,255,.75),rgba(200,230,255,.25) 55%,transparent 72%);filter:blur(1px);opacity:.75}
+.wt-zoom .wt-wake,.wt-hull.surge2 .wt-wake{width:120%;opacity:1}
+.wt-hull.surge{animation:wt-surgeb .9s ease-out}
+.wt-hull.surge2{animation:wt-surgeb .55s ease-out}
+@keyframes wt-surgeb{30%{transform:rotate(-7deg) translateY(-8%)}70%{transform:rotate(3deg)}}
+.wt-hull.bonk{animation:wt-bonk .75s ease-out}
+@keyframes wt-bonk{15%{transform:translate(-10%,-4%) rotate(-10deg)}35%{transform:translate(8%,2%) rotate(9deg)}55%{transform:rotate(-5deg)}80%{transform:rotate(2deg)}}
+.wt-rock{opacity:0;transition:transform .6s ease-out,opacity .45s;filter:brightness(.55) saturate(.6) drop-shadow(0 4px 6px rgba(0,0,0,.6));z-index:2}
+.wt-rock.on{opacity:1;animation:wt-loom .6s ease-out}
+.wt-rock.pass{opacity:0;transition-delay:.35s}
+@keyframes wt-loom{from{opacity:0;scale:.6}}
+.wt-gap{border-radius:50%;opacity:0;transition:opacity .25s;z-index:1;background:radial-gradient(ellipse,rgba(255,226,140,.85),rgba(255,200,90,.35) 45%,transparent 70%)}
+.wt-gap.half{opacity:.45}.wt-gap.lit{opacity:1}
+.wt-splash{width:60px;height:60px;opacity:0;z-index:4;border-radius:50%;
+  background:radial-gradient(circle at 30% 62%,#fff 0 7%,transparent 8%),radial-gradient(circle at 62% 38%,#eaf6ff 0 6%,transparent 7%),radial-gradient(circle at 48% 78%,#fff 0 9%,transparent 10%),radial-gradient(circle at 18% 34%,#dff 0 5%,transparent 6%),radial-gradient(circle at 82% 66%,#fff 0 6%,transparent 7%),radial-gradient(circle at 40% 22%,#fff 0 4%,transparent 5%),radial-gradient(circle at 72% 18%,#eaf6ff 0 4%,transparent 5%),radial-gradient(circle at 12% 70%,#fff 0 4%,transparent 5%),radial-gradient(ellipse at 50% 70%,rgba(235,248,255,.9),rgba(200,230,255,.45) 40%,transparent 66%)}
+.wt-splash{transform-origin:50% 100%}.wt-splash.go{animation:wt-spl .7s ease-out}
+@keyframes wt-spl{0%{opacity:.95;transform:scale(.4,.2)}45%{opacity:.95;transform:scale(1,1.15)}100%{opacity:0;transform:scale(1.25,.9) translateY(8%)}}
+.wt-gull{transition:transform 1.3s ease-out;z-index:5}
+.wt-gull img{position:absolute;left:0;top:0;width:100%;animation:wt-flapA .5s steps(1) infinite}
+.wt-gull img+img{animation-name:wt-flapB}
+@keyframes wt-flapA{0%{opacity:1}50%{opacity:0}}@keyframes wt-flapB{0%{opacity:0}50%{opacity:1}}
+.wt-gull.shoo{animation:wt-shoo 1.2s ease-in forwards}
+@keyframes wt-shoo{30%{translate:-10px -30px;rotate:-14deg}100%{translate:-140px -170px;rotate:-24deg;opacity:0}}
+.wt-gull.flap{animation:wt-flap2 .7s ease-out}
+@keyframes wt-flap2{30%{translate:6px -26px;rotate:12deg}}
+.wt-t-spin .wt-gull{animation:wt-loop .9s ease-in-out}
+@keyframes wt-loop{0%{translate:0 0;rotate:0deg}50%{translate:0 -50px;rotate:180deg}100%{translate:0 0;rotate:360deg}}
+.wt-t-jump .wt-hull,.wt-t-big .wt-hull{animation:wt-jump3 .8s ease-out}
+@keyframes wt-jump3{35%{transform:translateY(-38%) rotate(-12deg)}65%{transform:translateY(-6%) rotate(5deg)}}
+.wt-shimon{display:block;z-index:3;filter:drop-shadow(0 4px 8px rgba(0,0,0,.6))}
+.wt-shimon.go{animation:wt-jump .5s ease-out 2}
+.wt-docked{opacity:0;z-index:2;transition:opacity .5s}.wt-docked.on{opacity:1}
+.wt-shake{animation:wt-shk .35s linear}
+@keyframes wt-shk{25%{translate:4px 2px}50%{translate:-4px -2px}75%{translate:2px -1px}}
+.wt-chart,.wt-glass{display:none}
+@media (prefers-reduced-motion:reduce){.wt-shake,.wt-hull,.wt-gull,.wt-gull img,.wt-t-jump .wt-hull,.wt-t-spin .wt-gull,.wt-splash.go{animation:none !important}.wt-gull img+img{display:none}.wt-ship,.wt-gull{transition-duration:.2s}}
+.gk-still .wt-shake,.gk-still .wt-hull,.gk-still .wt-gull.shoo,.gk-still .wt-t-jump .wt-hull,.gk-still .wt-t-spin .wt-gull{animation:none !important}
+.gk-still .wt-gull img{animation:none}.gk-still .wt-gull img+img{display:none}
+.wt-dock{z-index:2;filter:brightness(.5) saturate(.8) drop-shadow(0 6px 6px rgba(0,0,0,.6))}
+
+/* a fact page's marks (review 2026-12-22): heading, bold word, a caption under its library picture */
+.wt-msg .wt-hd { display: block; font-size: 1.08em; margin: 0 0 4px; color: #3b2a10; }
+.wt-msg .wt-fig { display: block; margin: 6px 0 0; }
+.wt-msg .wt-figpic { display: block; height: 86px; max-width: 60%; object-fit: cover; border-radius: 8px; border: 3px solid #fff; box-shadow: 0 2px 6px rgba(0,0,0,.25); margin: 0 0 4px; }
+.wt-msg .wt-fig i, .wt-msg .wt-s.wt-cap { font-style: italic; font-size: .92em; }
+@media (max-width: 600px) { .wt-msg .wt-figpic { height: 64px; } }
+/* review 2: a long message would push the last lantern below the fold: the card goes compact */
+.wt-card.wt-tight .wt-msg p{font-size:20px;line-height:1.4}
+.wt-card.wt-tight .wt-lantern{font-size:18px;padding:7px 12px}
+.wt-card.wt-tight .wt-ask{margin:6px 0 2px}.wt-card.wt-tight .wt-ask h2{font-size:19px}
+@media (max-width:600px){.wt-card.wt-tight .wt-msg p{font-size:17px}.wt-card.wt-tight .wt-lantern{font-size:16px;padding:6px 10px}}
