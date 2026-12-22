@@ -18,7 +18,7 @@
   var story = function (add, a, b, t) { t = t || (add ? UP : DOWN)[R(0, 3)]; var n = add ? a + b : a - b;
     return K.give(n, { start: a, max: 10, src: t[0], short: a + (add ? ' + ' : ' − ') + b,
       say: a + ' ' + t[1] + '. ' + t[2](b) + ' Show it. Then tap Done.',
-      why: (add ? 'More come, so put ' + b + '. ' + a + ' + ' + b + ' = ' : 'They go away, so take ' + b + '. ' + a + ' − ' + b + ' = ') + '<b>' + n + '</b>.' }); };
+      why: (add ? 'There are ' + b + ' more, so put ' + b + ' more. ' + a + ' + ' + b + ' = ' : b + ' are gone, so take ' + b + ' away. ' + a + ' − ' + b + ' = ') + '<b>' + n + '</b>.' }); };
   var up = function () { var a = R(2, 6); return story(true, a, R(1, Math.min(4, 10 - a))); };
   var down = function () { var a = R(4, 9); return story(false, a, R(1, Math.min(4, a - 1))); };
   var oops = function () { var a = R(5, 7), b = R(2, 3); var it = story(false, a, b, DOWN[0]);
@@ -46,7 +46,7 @@
   S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['More come. Tap the pile 2 times.', false]; PV.ask(sc, story(true, 3, 2, UP[0]), 'learn', PV.go); } });
   S.push({ id: 'teach2', sec: 'learn', label: 'Watch me: take away', run: function (sc) {
     K.watch(sc, '6 apples. <em>Eli eats 2</em>.', [
-      { o: bl(6, K.APPLE), line: '6 apples on the blanket.' }, { o: bl(6, K.APPLE), line: 'Eli eats them. They are gone. I take them away.' },
+      { o: bl(6, K.APPLE), line: '6 apples on the blanket.' }, { o: bl(6, K.APPLE), line: 'Eli eats 2. They are gone. I take 2 away.' },
       { o: bl(5, K.APPLE), line: 'One.', wait: 900 }, { o: bl(4, K.APPLE), line: 'Two.' },
       { o: bl(4, K.APPLE), line: '6 − 2 = <b>4</b>. When Eli eats, there are fewer.' }]);
   } });
