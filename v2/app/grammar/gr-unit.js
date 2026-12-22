@@ -33,11 +33,38 @@
   /* words that keep their capital anywhere in a sentence: a small first-word tile (or card) must not give the answer away (review 1) */
   var NAMES = /^(?!Is$)(I|Abba|Zeidy|Gavriel|Ephraim|Menashe|Eli|Shmuli|Dovid|Dov|Shaul|Moshe|Yossi|Avi|Chaim|Naftali|Hop|Pita|Kiddush|Sunday|Monday|Tuesday|Wednesday|Thursday|Friday|Shabbos|Sukkos|Chanukah|Purim|Pesach|Shavuos|Baltimore|Avrumi|Tzvi|Yehuda|Binyamin|Nosson|Akiva|Reb|Rabbi|Ranger|Scout|Morales|Captain|Cody|Shimon|Feldman|Gomez|Glen|Mr|Ezra|Yisroel|Menachem|Rosen|Yosef|Yaakov|Pharaoh|Bubby|Dr|July|August)('s|s|'m|'ve|'ll)?$/;   /* 's or s: a name written without its mark (Elis hat) in a 'needs a mark?' item keeps its capital */
   var lowFirst = function (c) { var w = String(c).split(' ')[0]; return NAMES.test(w) ? c : c.charAt(0).toLowerCase() + c.slice(1); };
-  var copy = function (it) { var o = JSON.parse(JSON.stringify(it)); delete o.tiles; delete o.want; return o; };
+  /* THE GAP ACT (GR-BUILD 2026-12-22, MISTAKES S1: "a sentence is built from its words"): a GR.pick whose show has a ___ blank and whose
+     choices are words (1-3 words, no end mark) is played as putting the word into the sentence: the sentence stands big with its gap,
+     the words are tiles under it, the tile he taps flies into the gap (green: it fits; red and struck: it does not, and why). Opt-in per
+     unit (C.gap: true, or C.scene set) so older lessons keep their picks until their seat moves them; an item sets noGap: true to stay a pick. */
+  var GAP = false;
+  var gapOK = function (o) { return GAP && o && o.kind === 'pick' && !o.noGap && /___/.test(o.show || '') && (o.show.match(/___/g) || []).length === 1 && o.opts && o.opts.length >= 2 &&
+    o.opts.every(function (x) { var s = strip(x).trim(); return s && !/<br/i.test(x) && s.split(/\s+/).length <= 3 && !/[.:!?]$/.test(s); }); };
+  var gapify = function (o) { if (!gapOK(o)) return o;
+    o.act = true; o.drawn = 1; o.gap = 1;
+    o.draw = function (sc, head, finish, quiet) {
+      if (PV.L && PV.L.shufPicks && !o.keep && !o._sh && o.opts.length > 2) { var po = PV.shuf(o.opts.map(function (x, j) { return [x, j]; })); o.right = po.map(function (x) { return x[1]; }).indexOf(o.right); o.opts = po.map(function (x) { return x[0]; }); o._sh = true; }
+      var parts = o.show.split('___'), done = false;
+      PV.show(sc, head + STAGE.say(o.say) + parts[0].replace('class="spsent"', 'class="spsent grgap"') + '<span class="gslot" id="gslot" aria-label="the gap"' + (/^[.,?!;:]/.test(parts[1]) ? ' style="margin-right:0"' : '') + '>&#8203;</span>' + parts[1] +
+        '<div class="wbtiles grgt">' + o.opts.map(function (x, i) { return '<button class="wbt" data-gp="' + i + '">' + x + '</button>'; }).join('') + '</div>');
+      PV.$$('[data-gp]').forEach(function (b) { b.onclick = function () { if (done) return; var i = +b.dataset.gp, ok = i === o.right, sl = document.getElementById('gslot');
+        if (sl) { sl.innerHTML = ok ? o.opts[i] : '<s>' + o.opts[i] + '</s>'; sl.className = 'gslot ' + (ok ? 'in' : 'out'); }
+        b.disabled = true; b.classList.add(ok ? 'pick' : 'nope'); STAGE.tone([[ok ? 660 : 220, .05, .1, 'sine']]);
+        if (ok || quiet) done = true; finish(ok, i, b, o.why); }; });
+    };
+    o.auto = function (wrong) { var i = o.right; if (wrong) i = (o.right + 1) % o.opts.length; var b = document.querySelector('[data-gp="' + i + '"]'); if (b) b.click(); };
+    return o; };
+  if (!document.getElementById('grgapcss')) { var css = document.createElement('style'); css.id = 'grgapcss';
+    css.textContent = '.spsent.grgap{font-size:30px;line-height:1.6}.gslot{display:inline-block;min-width:110px;border-bottom:4px dashed #b5651d;margin:0 6px;padding:0 6px;text-align:center;color:#2c6aad;font-weight:800;transition:transform .25s}' +
+      '.gslot.in{border-bottom:4px solid #2e8b57;color:#1f6f43;transform:scale(1.08)}.gslot.out{border-bottom-color:#c0392b;color:#c0392b}.grgt{justify-content:center;margin-top:14px}.grgt .wbt{font-size:26px;padding:12px 22px}' +
+      '@media (max-width:600px){.spsent.grgap{font-size:24px}.grgt .wbt{font-size:22px;padding:10px 16px}}';
+    (document.head || document.documentElement).appendChild(css); }
+  var copy = function (it) { var o = JSON.parse(JSON.stringify(it)); delete o.tiles; delete o.want; return gapify(o); };
   /* draw from a pool without repeats until it runs out */
   var bag = function (pool) { var left = []; return function () { if (!left.length) left = PV.shuf(pool.map(function (_, i) { return i; })); return copy(pool[left.pop()]); }; };
 
   window.GRU = function (C) {
+    GAP = !!(C.gap || C.scene);
     /* C.alt = { 'Eli and Shmuli sold plums.': ['Shmuli and Eli sold plums.'] }: other right orders for a built sentence */
     (function walk(o) { if (!o || typeof o !== 'object') return; if (o.kind === 'wbuild' && C.alt && C.alt[o.n]) o.alt = (o.alt || []).concat(C.alt[o.n]); if (o.kind === 'wbuild' && C.alt2 && C.alt2[o.n]) o.alt = (o.alt || []).concat(C.alt2[o.n]);   /* alt2: other right orders found by CHECK2 (docs/v2-all/program/tworight.js) */ for (var k in o) if (k !== 'alt') walk(o[k]); })(C);
     var S = [], H = function (t) { return '<p style="margin:0 0 4px;font-weight:800;color:' + (t[1] || '#2c6aad') + '">' + t[0] + '</p>'; };
@@ -96,6 +123,11 @@
         '<div class="home">🏠 <b>At home:</b> ' + C.done.home + '</div>');
       window.__pv.done = true;
     } });
-    window.addEventListener('DOMContentLoaded', function () { PV.run({ id: C.id, shufPicks: C.shufPicks !== false, /* MONDAY 2026-12-22: every grammar lesson shuffles its choices (MISTAKES 3c in 40 lessons); a unit sets shufPicks: false to keep an order */ skill: C.skill, builds: C.builds, game: C.game, grower: C.grower || { label: 'Sentence wall', slots: 40 }, photos: C.photos || [], guide: C.guide, screens: S }); });
+    window.addEventListener('DOMContentLoaded', function () { PV.run({ id: C.id, shufPicks: C.shufPicks !== false, /* MONDAY 2026-12-22: every grammar lesson shuffles its choices (MISTAKES 3c in 40 lessons); a unit sets shufPicks: false to keep an order */ skill: C.skill, builds: C.builds, game: C.game, grower: C.grower || { label: 'Sentence wall', slots: 40 }, photos: C.photos || [], guide: C.guide, screens: S,
+      /* THE SCENE (GR-BUILD 2026-12-22, LESSON-STAGE.md section 0, check S1), opt-in: C.scene = { pic, alt, grows } or true (the story picture of the
+         big moment, and a pinned note for each first-try right answer along its top: the notes he has fixed). C.look = { why } where a scene does not fit. */
+      scene: C.scene ? (C.scene === true ? { pic: C.big.pic, alt: C.big.alt } : C.scene) : undefined, look: C.look }); });
+    if (C.scene) { var s0 = C.scene === true ? (C.scene = {}) : C.scene; if (!s0.pic) { s0.pic = C.big.pic; s0.alt = C.big.alt; }
+      if (!s0.grows) s0.grows = { pieces: ['/pics/game-e4-note.webp'], size: 10, n: 9, path: [[8, 12], [92, 12], 3] }; }
   };
 })();
