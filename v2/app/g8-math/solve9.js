@@ -80,7 +80,7 @@
       '<div style="position:absolute;left:52%;top:3%;width:46%;height:80%;border-radius:16px;background:rgba(255,250,235,.96);pointer-events:none"></div><div class="pv-eqs" style="left:50%;top:43%">=</div>';
     var rowsNow = g > 1 && !L.rb2 && !L.lr;   /* rows only make sense once the boxes are on one side and the rolls on the other */
     h += side(2, L.lb, L.lr, g, rowsNow ? 'b' : '') + side(52, L.rb2, L.rr, g, rowsNow ? 'r' : '');
-    if (g > 1) for (var i = 1; i < g; i++) h += '<div style="position:absolute;left:3%;width:94%;top:' + (8 + 70 / g * i) + '%;border-top:3px dashed #b5541c;pointer-events:none"></div>';
+    if (rowsNow) for (var i = 1; i < g; i++) h += '<div style="position:absolute;left:3%;width:94%;top:' + (8 + 70 / g * i) + '%;border-top:3px dashed #b5541c;pointer-events:none"></div>';
     h += '<div class="pv-vlab big" style="left:50%;top:91%">' + note + '</div>';
     var el = $1('#pvspots'); if (el) el.innerHTML = h; };
   var eqTxt = function (L) { return (L.lb ? LIN(L.lb, L.lr) : String(L.lr)) + ' = ' + (L.rb2 ? LIN(L.rb2, L.rr) : String(L.rr)); };
@@ -99,7 +99,7 @@
       $1('#sxm').onclick = function () { if (g < 6) { g++; show(); } };
       $1('#sxf').onclick = function () { if (g > 1) { g--; show(); } };
       $1('#sxk').onclick = function () {
-        if (!alone()) { finish(false, 'not alone', $1('#sxk'), (L.rb2 ? 'Take the boxes on the right away from both sides first. ' : L.lr ? 'Take the rolls on the left away from both sides. ' : 'Make one row for each box. ') + it.why); return; }
+        if (!alone()) { PV.info(L.rb2 ? 'Not yet. There are boxes on the right. Take a box from both.' : L.lr ? 'Not yet. There are rolls on the left. Take a roll from both.' : 'Not yet. Make one row for each box.'); return; }   /* fresh review: an early tap is a nudge, not a wrong answer */
         var keys = ''; for (var d = 1; d <= 10; d++) keys += '<button class="trade pv-key" data-ek="' + (d % 10) + '">' + (d % 10) + '</button>';
         STAGE.speak('Each box is alone. How many is x?');
         $1('#ebt').innerHTML = keys + '<button class="trade pv-key" id="ekb">⌫</button><button class="trade" id="ekk">Check</button>';
@@ -108,8 +108,8 @@
         $1('#ekk').onclick = function () { if (!typed) { PV.info('Count one row. Type x.'); return; } var v = +typed;
           finish(v === o.x, 'x = ' + v, $1('#ekk'), v === o.x ? it.why : v + ' is not it. Count one row. ' + it.why); }; };
       show(); };
-    it.auto = function (wrong) { var i; for (i = 0; i < o.c; i++) $1('#sxb').click(); for (i = 0; i < (wrong ? Math.max(0, o.b - 1) : o.b); i++) $1('#sxr').click();
-      for (i = 1; i < o.a - o.c; i++) $1('#sxm').click(); $1('#sxk').click(); if (wrong && o.b) return;
+    it.auto = function (wrong) { var i; for (i = 0; i < o.c; i++) $1('#sxb').click(); for (i = 0; i < o.b; i++) $1('#sxr').click();
+      for (i = 1; i < o.a - o.c; i++) $1('#sxm').click(); $1('#sxk').click();
       if (wrong) { $1('[data-ek="' + ((o.x + 1) % 10) + '"]').click(); $1('#ekk').click(); return; }
       String(o.x).split('').forEach(function (d) { $1('[data-ek="' + d + '"]').click(); }); $1('#ekk').click(); };
     return it; };
@@ -130,7 +130,7 @@
       return sidesAct({ a: a, b: a * b, c: c, d: d, x: x, say: 'Solve ' + eq + '.', show: tell('Share first: ' + BR(a, b) + ' is ' + a + ' boxes and ' + a * b + ' rolls.'), short: 'counter ' + eq,
         why: 'Share: ' + LIN(a, a * b) + '. Take ' + X(c) + ' from both: ' + LIN(a - c, a * b) + ' = ' + d + '. Take ' + a * b + ': ' + X(a - c) + ' = ' + (d - a * b) + '. x = <b>' + x + '</b>.' }); },
     /* the boxes of challah rolls */
-    story: function () { var m, k, x, e, f; for (;;) { m = R(3, 5); k = R(1, m - 1); x = R(2, 6); e = R(0, 6); f = (m - k) * x + e; if (f <= 24) break; }
+    story: function () { var m, k, x, e, f; for (;;) { m = R(3, 5); k = R(1, m - 1); x = R(2, 6); e = R(1, 6); f = (m - k) * x + e; if (f <= 24) break; }
       return sidesAct({ a: m, b: e, c: k, d: f, x: x, say: 'How many rolls in a box?', show: tell('Shmuli: ' + m + ' boxes and ' + e + ' rolls. Eli: ' + k + (k === 1 ? ' box' : ' boxes') + ' and ' + f + ' rolls. The same in all.'),
         short: 'counter boxes ' + m + ',' + e + ',' + k + ',' + f, why: LIN(m, e) + ' = ' + LIN(k, f) + '. Take ' + X(k) + ' from both, then ' + e + ': ' + X(m - k) + ' = ' + (f - e) + '. x = <b>' + x + '</b>.' }); }
   };
@@ -185,6 +185,19 @@
       why: 'Share: 3x + 6 = 18. Take 6: 3x = 12. Divide by 3: <b>x = 4</b>.', pay: 'Yehuda is right!' }, 'learn', PV.go);
   } });
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Take the smaller x part from both.', true]; PV.ask(sc, I.both(), 'learn', PV.go); } });
+  /* I do on the counter (fresh review L68-REST-S1: the counter was met cold in practice): 3x + 2 = x + 8, one move at a time */
+  S.push({ id: 'teach6', sec: 'learn', label: 'Learn: the counter', run: function (sc) {
+    var st = [[{ lb: 3, lr: 2, rb2: 1, rr: 8 }, 1, '3x + 2 = x + 8', 'A box with x holds x rolls. Both sides hold the same.'],
+      [{ lb: 2, lr: 2, rb2: 0, rr: 8 }, 1, '2x + 2 = 8', 'Take a box from both sides: 2x + 2 = 8.'],
+      [{ lb: 2, lr: 0, rb2: 0, rr: 6 }, 1, '2x = 6', 'Take 2 rolls from both sides: 2x = 6.'],
+      [{ lb: 2, lr: 0, rb2: 0, rr: 6 }, 2, 'In each row: x = 3', 'Make 2 rows, one box in each. One row has 3 rolls: x = 3.']], k = 0;
+    PV.show(sc, STAGE.say('Solve it on the <em>counter</em>.') + '<ol class="demo" id="dmo"></ol>');
+    draw2(st[0][0], st[0][2], 1);
+    var step = function () { if (k >= st.length) { PV.next('Next', function () { PV.go(); }); return; } var o = st[k++]; draw2(o[0], o[2], o[1]);
+      $1('#dmo').insertAdjacentHTML('beforeend', '<li>' + o[3] + '</li>'); STAGE.speak(o[3]); setTimeout(step, 1800); };
+    PV.next('Show me', function () { $1('#nav').innerHTML = ''; step(); });
+  } });
+  S.push({ id: 'we5', sec: 'together', label: 'Together: the counter', run: function (sc) { PV.nextHint = ['Boxes from both first. Then rolls. Then one row for each box.', true]; PV.ask(sc, A.both(), 'learn', PV.go); } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Share. Do the x parts go?', true]; PV.ask(sc, I.count(), 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
   /* five bakery orders: [name, story, right way, two slips, answer] */

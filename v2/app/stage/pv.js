@@ -377,7 +377,8 @@
     (o.pins || []).forEach(function (q) { var cx = X(q[0]), cy = Y(q[1]), t = q[3] ? 'translate(' + cx + ' ' + cy + ') ' + q[3].split(' ').reverse().map(function (w) { return TF[w] || ''; }).join(' ') + ' translate(' + (-cx) + ' ' + (-cy) + ')' : '';
       h += '<image href="' + q[2] + '" x="' + (cx - ps / 2) + '" y="' + (cy - ps / 2) + '" width="' + ps + '" height="' + ps + '"' + (t ? ' transform="' + t + '"' : '') + (q[4] ? ' opacity="' + q[4] + '"' : '') + '/>'; });
     (o.pts || []).forEach(function (q) { h += '<circle cx="' + X(q[0]) + '" cy="' + Y(q[1]) + '" r="7" fill="#d9473b" stroke="#fff" stroke-width="2.5"/>' + (q[2] ? lab(X(q[0]) + 10, Y(q[1]) - 9, q[2], 'start') : ''); });
-    if (o.tap) for (var x = lo; x <= M; x++) for (var y = lo; y <= M; y++) h += '<circle data-pl="' + x + ',' + y + '" cx="' + X(x) + '" cy="' + Y(y) + '" r="13" fill="transparent" style="cursor:pointer"/>';
+    /* each crossing owns the whole cell around it (L68-REST 2026-12-22, fresh review: 14 px circles at 390), so a near tap lands on the nearest crossing */
+    if (o.tap) for (var x = lo; x <= M; x++) for (var y = lo; y <= M; y++) h += '<rect data-pl="' + x + ',' + y + '" x="' + (X(x) - cs / 2) + '" y="' + (Y(y) - cs / 2) + '" width="' + cs + '" height="' + cs + '" fill="transparent" style="cursor:pointer"/>';
     return '<div class="pv-ongrid" style="left:' + (b[0] - fx) + '%;top:' + (b[1] - fy) + '%;width:' + (b[2] - b[0] + 2 * fx) + '%;height:' + (b[3] - b[1] + 2 * fy) + '%"><svg viewBox="' + (-P) + ' ' + (-P) + ' ' + (W + 2 * P) + ' ' + (W + 2 * P) + '" preserveAspectRatio="none" role="img" aria-label="a grid on the picture">' + h + '</svg></div>';
   };
   /* "I do" on a grid in the scene: base = { box, min, max, pinSize }; each step { line, pins, pts, path } shows, one after another */
@@ -1058,7 +1059,7 @@
        he taps one crossing to put his dot there (a new tap moves it), then Check. Right when his dot is at it.at = [x, y]. Nothing else uses this kind. */
       /* it.min (Level 7, seat M2): a negative start (e.g. -6) gives all four quadrants, the axes cross at (0, 0) */
       var M = it.max || 10, lo = it.min || 0, cs = 30, ox = 30, oy = 10, at = null, gx = function (x) { return ox + (x - lo) * cs; }, gy = function (y) { return oy + (M - y) * cs; }, sg = function (v) { return v < 0 ? '−' + (-v) : String(v); };
-      PV.show(sc, head + STAGE.say(it.say) + (it.show || '') + '<div class="partbox" id="plb"></div><div class="hopbtns"><button class="trade" id="plk">Check</button></div>');
+      PV.show(sc, head + STAGE.say(it.say) + (it.show || '') + '<div class="partbox" id="plb"></div>' + (it.readout ? '<p class="runline" id="plat">Tap the grid.</p>' : '') + '<div class="hopbtns"><button class="trade" id="plk">Check</button></div>');   /* it.readout: his point in words (a phone grid is small) */
       var drawP = function () { var h = '<svg viewBox="0 0 ' + (ox + (M - lo) * cs + 16) + ' ' + (oy + (M - lo) * cs + 34) + '" style="width:460px;max-width:90vw;max-height:62vh;height:auto;touch-action:manipulation" role="img" aria-label="a grid">';
         for (var i = lo; i <= M; i++) { h += '<line x1="' + gx(i) + '" y1="' + gy(lo) + '" x2="' + gx(i) + '" y2="' + gy(M) + '" stroke="' + (i ? '#e2d3b6' : '#3a2510') + '" stroke-width="' + (i ? 1.2 : 2.5) + '"/>' +
           '<line x1="' + gx(lo) + '" y1="' + gy(i) + '" x2="' + gx(M) + '" y2="' + gy(i) + '" stroke="' + (i ? '#e2d3b6' : '#3a2510') + '" stroke-width="' + (i ? 1.2 : 2.5) + '"/>' +
@@ -1075,7 +1076,7 @@
       if (it.box && $('#pvspots')) {   /* on the scene (quad7): the grid lies on the picture; his dot is it.pin, the thing he puts there; it.path a dashed line on it (S1-FIX, slope9: the cable) */
         $('#plb').style.display = 'none';
         drawP = function () { $('#pvspots').innerHTML = PV.sceneGrid({ box: it.box, min: lo, max: M, tap: true, pinSize: it.pinSize, path: it.path, paths: it.paths, pts: (it.pts || []).concat(at && !it.pin ? [[at[0], at[1], '']] : []), pins: (it.pins || []).concat(at && it.pin ? [[at[0], at[1], it.pin, it.pinT]].concat((it.pinCells || []).map(function (c) { return [at[0] + c[0], at[1] + c[1], it.pin, it.pinT]; }).filter(function (q) { return q[0] >= lo && q[0] <= M && q[1] >= lo && q[1] <= M; })) : []) });   /* it.pinCells: the other cells of his piece (tran9's L) */
-          $('#pvsc').classList.add('asking');
+          $('#pvsc').classList.add('asking'); if (it.readout && at && $('#plat')) $('#plat').textContent = (it.readout === true ? 'Your point: ' : it.readout) + '(' + at.map(sg).join(', ') + ')';
           $$('[data-pl]').forEach(function (g) { g.onclick = function () { at = g.dataset.pl.split(',').map(Number); STAGE.tone([[560, .04, .06, 'sine']]); drawP(); }; }); };
       }
       drawP(); return;

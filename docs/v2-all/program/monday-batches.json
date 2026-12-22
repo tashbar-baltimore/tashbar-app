@@ -335,10 +335,9 @@
   "sn": "Math",
   "g": "6",
   "m": "VERIFY (checks)",
-  "n": 13,
+  "n": 12,
   "ids": [
    "g6-math/prop7",
-   "g6-math/fdp7",
    "g6-math/frac7",
    "g6-math/int7a",
    "g6-math/int7b",
@@ -360,9 +359,10 @@
   "sn": "Math",
   "g": "6",
   "m": "VERIFY (look)",
-  "n": 2,
+  "n": 3,
   "ids": [
    "g6-math/exp7",
+   "g6-math/fdp7",
    "g6-math/quad7"
   ],
   "owner": "L68-REST",
@@ -411,9 +411,8 @@
   "sn": "Math",
   "g": "8",
   "m": "FIX",
-  "n": 3,
+  "n": 2,
   "ids": [
-   "g8-math/slope9",
    "g8-math/root9",
    "g8-math/real9"
   ],
@@ -426,11 +425,9 @@
   "sn": "Math",
   "g": "8",
   "m": "VERIFY (checks)",
-  "n": 10,
+  "n": 8,
   "ids": [
    "g8-math/fn9",
-   "g8-math/solve9",
-   "g8-math/sys9",
    "g8-math/est9",
    "g8-math/rep9",
    "g8-math/pyth9",
@@ -463,12 +460,27 @@
   "sn": "Math",
   "g": "8",
   "m": "VERIFY (look)",
-  "n": 1,
+  "n": 3,
   "ids": [
+   "g8-math/solve9",
+   "g8-math/sys9",
    "g8-math/tran9"
   ],
   "owner": "L68-REST",
   "rev": "L-45-MEAS",
+  "due": "2026-12-27"
+ },
+ {
+  "id": "M8-VERIFY-S1-FIX",
+  "sn": "Math",
+  "g": "8",
+  "m": "VERIFY (look)",
+  "n": 1,
+  "ids": [
+   "g8-math/slope9"
+  ],
+  "owner": "S1-FIX",
+  "rev": "WS6",
   "due": "2026-12-27"
  },
  {
@@ -1489,10 +1501,8 @@
   "sn": "Reading comprehension",
   "g": "5",
   "m": "BUILD",
-  "n": 3,
+  "n": 1,
   "ids": [
-   "RDG.L05.01",
-   "RDG.L05.02",
    "RDG.L05.03"
   ],
   "owner": "RD-BUILD-5A",
@@ -1507,6 +1517,20 @@
   "n": 1,
   "ids": [
    "reading/t0012"
+  ],
+  "owner": "RD-CORE",
+  "rev": "RD-FIX",
+  "due": "2026-12-25"
+ },
+ {
+  "id": "RD5-FIX-RD-CORE",
+  "sn": "Reading comprehension",
+  "g": "5",
+  "m": "FIX",
+  "n": 2,
+  "ids": [
+   "reading/r5-1",
+   "reading/r5-2"
   ],
   "owner": "RD-CORE",
   "rev": "RD-FIX",

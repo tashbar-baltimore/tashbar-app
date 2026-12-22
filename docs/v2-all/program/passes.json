@@ -4625,7 +4625,7 @@
 "stale": []
 },
 "rules": {
-"at": "87685da10",
+"at": "d1b7726ba",
 "ok": true,
 "stale": []
 }
@@ -4661,11 +4661,9 @@
 "stale": []
 },
 "rules": {
-"at": "ea34750ab",
+"at": "d1b7726ba",
 "ok": true,
-"stale": [
-"v2/app/g6-math/fdp7.js"
-]
+"stale": []
 }
 },
 "g6-math/frac7": {
@@ -5989,11 +5987,9 @@
 "stale": []
 },
 "rules": {
-"at": "bb78ba909",
+"at": "d1b7726ba",
 "ok": true,
-"stale": [
-"v2/app/g8-math/solve9.js"
-]
+"stale": []
 }
 },
 "g8-math/sys9": {
@@ -6007,11 +6003,9 @@
 "stale": []
 },
 "rules": {
-"at": "bb78ba909",
+"at": "d1b7726ba",
 "ok": true,
-"stale": [
-"v2/app/g8-math/sys9.js"
-]
+"stale": []
 }
 },
 "g8-math/table9": {
