@@ -10076,6 +10076,446 @@
    "teaching": "pass",
    "date": "2026-12-22T20:31Z",
    "note": "REV-RDT68: check allusion, speech irony item, tip row fixed; fresh re-check passes the gate (fit 4 after the tip row); robot both sizes Done; looked at 390 and 1366 on local build"
+  },
+  {
+   "lesson": "g0-math/count",
+   "commit": "ce5a34d13",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/g0-math/count.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01DTZeS9YjbnPzwz9SV8J8bM",
+   "builder": "MK-VERIFY builders L-K1, MK-FIX, WS1-CONNEC",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T21:02Z",
+   "note": "Teaches then checks: Watch me, together with a hint, a short try in the picnic/path/market scene that changes with each answer, a 6-item check with Eli's mistake; a teach-again another way on a repeated miss. Claude look at 1366 (all right) and 390 (with misses), robot play to Done, FAILS 0 (rev-mkl-1.json). No problem found."
+  },
+  {
+   "lesson": "g0-math/count10",
+   "commit": "ce5a34d13",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/g0-math/count10.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01DTZeS9YjbnPzwz9SV8J8bM",
+   "builder": "MK-VERIFY builders L-K1, MK-FIX, WS1-CONNEC",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T21:02Z",
+   "note": "Teaches then checks: Watch me, together with a hint, a short try in the picnic/path/market scene that changes with each answer, a 6-item check with Eli's mistake; a teach-again another way on a repeated miss. Claude look at 1366 (all right) and 390 (with misses), robot play to Done, FAILS 0 (rev-mkl-1.json). No problem found."
+  },
+  {
+   "lesson": "g0-math/join",
+   "commit": "ce5a34d13",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/g0-math/join.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01DTZeS9YjbnPzwz9SV8J8bM",
+   "builder": "MK-VERIFY builders L-K1, MK-FIX, WS1-CONNEC",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T21:02Z",
+   "note": "Teaches then checks: Watch me, together with a hint, a short try in the picnic/path/market scene that changes with each answer, a 6-item check with Eli's mistake; a teach-again another way on a repeated miss. Claude look at 1366 (all right) and 390 (with misses), robot play to Done, FAILS 0 (rev-mkl-1.json). No problem found."
+  },
+  {
+   "lesson": "g0-math/kreview",
+   "commit": "ce5a34d13",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/g0-math/kreview.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01DTZeS9YjbnPzwz9SV8J8bM",
+   "builder": "MK-VERIFY builders L-K1, MK-FIX, WS1-CONNEC",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T21:02Z",
+   "note": "Teaches then checks: Watch me, together with a hint, a short try in the picnic/path/market scene that changes with each answer, a 6-item check with Eli's mistake; a teach-again another way on a repeated miss. Claude look at 1366 (all right) and 390 (with misses), robot play to Done, FAILS 0 (rev-mkl-1.json). No problem found."
+  },
+  {
+   "lesson": "g0-math/long",
+   "commit": "ce5a34d13",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/g0-math/long.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01DTZeS9YjbnPzwz9SV8J8bM",
+   "builder": "MK-VERIFY builders L-K1, MK-FIX, WS1-CONNEC",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T21:02Z",
+   "note": "Teaches then checks: Watch me, together with a hint, a short try in the picnic/path/market scene that changes with each answer, a 6-item check with Eli's mistake; a teach-again another way on a repeated miss. Claude look at 1366 (all right) and 390 (with misses), robot play to Done, FAILS 0 (rev-mkl-1.json). No problem found."
+  },
+  {
+   "lesson": "g0-math/look5",
+   "commit": "ce5a34d13",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/g0-math/look5.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01DTZeS9YjbnPzwz9SV8J8bM",
+   "builder": "MK-VERIFY builders L-K1, MK-FIX, WS1-CONNEC",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T21:02Z",
+   "note": "Teaches then checks: Watch me, together with a hint, a short try in the picnic/path/market scene that changes with each answer, a 6-item check with Eli's mistake; a teach-again another way on a repeated miss. Claude look at 1366 (all right) and 390 (with misses), robot play to Done, FAILS 0 (rev-mkl-1.json). No problem found."
+  },
+  {
+   "lesson": "g0-math/more",
+   "commit": "ce5a34d13",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/g0-math/more.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01DTZeS9YjbnPzwz9SV8J8bM",
+   "builder": "MK-VERIFY builders L-K1, MK-FIX, WS1-CONNEC",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T21:02Z",
+   "note": "Teaches then checks: Watch me, together with a hint, a short try in the picnic/path/market scene that changes with each answer, a 6-item check with Eli's mistake; a teach-again another way on a repeated miss. Claude look at 1366 (all right) and 390 (with misses), robot play to Done, FAILS 0 (rev-mkl-1.json). No problem found."
+  },
+  {
+   "lesson": "g0-math/more10",
+   "commit": "ce5a34d13",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/g0-math/more10.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01DTZeS9YjbnPzwz9SV8J8bM",
+   "builder": "MK-VERIFY builders L-K1, MK-FIX, WS1-CONNEC",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T21:02Z",
+   "note": "Teaches then checks: Watch me, together with a hint, a short try in the picnic/path/market scene that changes with each answer, a 6-item check with Eli's mistake; a teach-again another way on a repeated miss. Claude look at 1366 (all right) and 390 (with misses), robot play to Done, FAILS 0 (rev-mkl-1.json). No problem found."
+  },
+  {
+   "lesson": "g0-math/next",
+   "commit": "ce5a34d13",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/g0-math/next.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01DTZeS9YjbnPzwz9SV8J8bM",
+   "builder": "MK-VERIFY builders L-K1, MK-FIX, WS1-CONNEC",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T21:02Z",
+   "note": "Teaches then checks: Watch me, together with a hint, a short try in the picnic/path/market scene that changes with each answer, a 6-item check with Eli's mistake; a teach-again another way on a repeated miss. Claude look at 1366 (all right) and 390 (with misses), robot play to Done, FAILS 0 (rev-mkl-1.json). No problem found."
+  },
+  {
+   "lesson": "g0-math/num05",
+   "commit": "ce5a34d13",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/g0-math/num05.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01DTZeS9YjbnPzwz9SV8J8bM",
+   "builder": "MK-VERIFY builders L-K1, MK-FIX, WS1-CONNEC",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T21:02Z",
+   "note": "Teaches then checks: Watch me, together with a hint, a short try in the picnic/path/market scene that changes with each answer, a 6-item check with Eli's mistake; a teach-again another way on a repeated miss. Claude look at 1366 (all right) and 390 (with misses), robot play to Done, FAILS 0 (rev-mkl-1.json). FIXED here: the why line said 'There are 1.' when there is one pear; now 'There is 1 pear.' (and 'There are 3 pears.')."
+  },
+  {
+   "lesson": "g0-math/num610",
+   "commit": "ce5a34d13",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/g0-math/num610.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01DTZeS9YjbnPzwz9SV8J8bM",
+   "builder": "MK-VERIFY builders L-K1, MK-FIX, WS1-CONNEC",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T21:02Z",
+   "note": "Teaches then checks: Watch me, together with a hint, a short try in the picnic/path/market scene that changes with each answer, a 6-item check with Eli's mistake; a teach-again another way on a repeated miss. Claude look at 1366 (all right) and 390 (with misses), robot play to Done, FAILS 0 (rev-mkl-1.json). No problem found."
+  },
+  {
+   "lesson": "g0-math/order10",
+   "commit": "ce5a34d13",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/g0-math/order10.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01DTZeS9YjbnPzwz9SV8J8bM",
+   "builder": "MK-VERIFY builders L-K1, MK-FIX, WS1-CONNEC",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T21:02Z",
+   "note": "Teaches then checks: Watch me, together with a hint, a short try in the picnic/path/market scene that changes with each answer, a 6-item check with Eli's mistake; a teach-again another way on a repeated miss. Claude look at 1366 (all right) and 390 (with misses), robot play to Done, FAILS 0 (rev-mkl-1.json). No problem found."
+  },
+  {
+   "lesson": "g0-math/parts",
+   "commit": "ce5a34d13",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/g0-math/parts.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01DTZeS9YjbnPzwz9SV8J8bM",
+   "builder": "MK-VERIFY builders L-K1, MK-FIX, WS1-CONNEC",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T21:02Z",
+   "note": "Teaches then checks: Watch me, together with a hint, a short try in the picnic/path/market scene that changes with each answer, a 6-item check with Eli's mistake; a teach-again another way on a repeated miss. Claude look at 1366 (all right) and 390 (with misses), robot play to Done, FAILS 0 (rev-mkl-1.json). No problem found."
+  },
+  {
+   "lesson": "g0-math/parts5",
+   "commit": "ce5a34d13",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/g0-math/parts5.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01DTZeS9YjbnPzwz9SV8J8bM",
+   "builder": "MK-VERIFY builders L-K1, MK-FIX, WS1-CONNEC",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T21:02Z",
+   "note": "Teaches then checks: Watch me, together with a hint, a short try in the picnic/path/market scene that changes with each answer, a 6-item check with Eli's mistake; a teach-again another way on a repeated miss. Claude look at 1366 (all right) and 390 (with misses), robot play to Done, FAILS 0 (rev-mkl-1.json). No problem found."
+  },
+  {
+   "lesson": "g0-math/say10",
+   "commit": "ce5a34d13",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/g0-math/say10.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01DTZeS9YjbnPzwz9SV8J8bM",
+   "builder": "MK-VERIFY builders L-K1, MK-FIX, WS1-CONNEC",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T21:02Z",
+   "note": "Teaches then checks: Watch me, together with a hint, a short try in the picnic/path/market scene that changes with each answer, a 6-item check with Eli's mistake; a teach-again another way on a repeated miss. Claude look at 1366 (all right) and 390 (with misses), robot play to Done, FAILS 0 (rev-mkl-1.json). No problem found."
+  },
+  {
+   "lesson": "g0-math/sort",
+   "commit": "ce5a34d13",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/g0-math/sort.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01DTZeS9YjbnPzwz9SV8J8bM",
+   "builder": "MK-VERIFY builders L-K1, MK-FIX, WS1-CONNEC",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T21:02Z",
+   "note": "Teaches then checks: Watch me, together with a hint, a short try in the picnic/path/market scene that changes with each answer, a 6-item check with Eli's mistake; a teach-again another way on a repeated miss. Claude look at 1366 (all right) and 390 (with misses), robot play to Done, FAILS 0 (rev-mkl-1.json). No problem found."
+  },
+  {
+   "lesson": "g0-math/take",
+   "commit": "ce5a34d13",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/g0-math/take.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01DTZeS9YjbnPzwz9SV8J8bM",
+   "builder": "MK-VERIFY builders L-K1, MK-FIX, WS1-CONNEC",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T21:02Z",
+   "note": "Teaches then checks: Watch me, together with a hint, a short try in the picnic/path/market scene that changes with each answer, a 6-item check with Eli's mistake; a teach-again another way on a repeated miss. Claude look at 1366 (all right) and 390 (with misses), robot play to Done, FAILS 0 (rev-mkl-1.json). FIXED here: the story and sign items could take away 1, giving '1 fly away.', 'Tap 1 to take them' and 'Tap 1 pears'; now at least 2 are taken."
+  },
+  {
+   "lesson": "g0-math/teen",
+   "commit": "ce5a34d13",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/g0-math/teen.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01DTZeS9YjbnPzwz9SV8J8bM",
+   "builder": "MK-VERIFY builders L-K1, MK-FIX, WS1-CONNEC",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T21:02Z",
+   "note": "Teaches then checks: Watch me, together with a hint, a short try in the picnic/path/market scene that changes with each answer, a 6-item check with Eli's mistake; a teach-again another way on a repeated miss. Claude look at 1366 (all right) and 390 (with misses), robot play to Done, FAILS 0 (rev-mkl-1.json). No problem found."
+  },
+  {
+   "lesson": "g0-math/ten",
+   "commit": "ce5a34d13",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/g0-math/ten.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01DTZeS9YjbnPzwz9SV8J8bM",
+   "builder": "MK-VERIFY builders L-K1, MK-FIX, WS1-CONNEC",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T21:02Z",
+   "note": "Teaches then checks: Watch me, together with a hint, a short try in the picnic/path/market scene that changes with each answer, a 6-item check with Eli's mistake; a teach-again another way on a repeated miss. Claude look at 1366 (all right) and 390 (with misses), robot play to Done, FAILS 0 (rev-mkl-1.json). No problem found."
+  },
+  {
+   "lesson": "g0-math/tens",
+   "commit": "ce5a34d13",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/g0-math/tens.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01DTZeS9YjbnPzwz9SV8J8bM",
+   "builder": "MK-VERIFY builders L-K1, MK-FIX, WS1-CONNEC",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T21:02Z",
+   "note": "Teaches then checks: Watch me, together with a hint, a short try in the picnic/path/market scene that changes with each answer, a 6-item check with Eli's mistake; a teach-again another way on a repeated miss. Claude look at 1366 (all right) and 390 (with misses), robot play to Done, FAILS 0 (rev-mkl-1.json). No problem found."
+  },
+  {
+   "lesson": "g0-math/where",
+   "commit": "ce5a34d13",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/g0-math/where.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01DTZeS9YjbnPzwz9SV8J8bM",
+   "builder": "MK-VERIFY builders L-K1, MK-FIX, WS1-CONNEC",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T21:02Z",
+   "note": "Teaches then checks: Watch me, together with a hint, a short try in the picnic/path/market scene that changes with each answer, a 6-item check with Eli's mistake; a teach-again another way on a repeated miss. Claude look at 1366 (all right) and 390 (with misses), robot play to Done, FAILS 0 (rev-mkl-1.json). No problem found."
+  },
+  {
+   "lesson": "g0-math/which",
+   "commit": "ce5a34d13",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/g0-math/which.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01DTZeS9YjbnPzwz9SV8J8bM",
+   "builder": "MK-VERIFY builders L-K1, MK-FIX, WS1-CONNEC",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T21:02Z",
+   "note": "Teaches then checks: Watch me, together with a hint, a short try in the picnic/path/market scene that changes with each answer, a 6-item check with Eli's mistake; a teach-again another way on a repeated miss. Claude look at 1366 (all right) and 390 (with misses), robot play to Done, FAILS 0 (rev-mkl-1.json). No problem found."
   }
  ]
 }

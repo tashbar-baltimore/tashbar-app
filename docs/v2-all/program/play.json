@@ -261,7 +261,7 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "db009043a",
+   "commit": "ce5a34d13",
    "date": "2026-12-22"
   },
   "g0-math/join": {
@@ -272,7 +272,7 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "db009043a",
+   "commit": "ce5a34d13",
    "date": "2026-12-22"
   },
   "g0-math/tens": {
@@ -283,7 +283,7 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "db009043a",
+   "commit": "ce5a34d13",
    "date": "2026-12-22"
   },
   "g0-math/count": {
@@ -294,7 +294,7 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "db009043a",
+   "commit": "ce5a34d13",
    "date": "2026-12-22"
   },
   "k-read/r3": {
@@ -349,7 +349,7 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "db009043a",
+   "commit": "ce5a34d13",
    "date": "2026-12-22"
   },
   "g0-math/sort": {
@@ -360,7 +360,7 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "db009043a",
+   "commit": "ce5a34d13",
    "date": "2026-12-22"
   },
   "g1-math/eqs": {
@@ -1911,7 +1911,7 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "db009043a",
+   "commit": "ce5a34d13",
    "date": "2026-12-22"
   },
   "g0-math/take": {
@@ -1922,7 +1922,7 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "db009043a",
+   "commit": "ce5a34d13",
    "date": "2026-12-22"
   },
   "g0-math/which": {
@@ -1933,7 +1933,7 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "8b6d00ab4",
+   "commit": "ce5a34d13",
    "date": "2026-12-22"
   },
   "g0-math/look5": {
@@ -1944,7 +1944,7 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "db009043a",
+   "commit": "ce5a34d13",
    "date": "2026-12-22"
   },
   "k-read/r4": {
@@ -1988,7 +1988,7 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "a9b675c46",
+   "commit": "ce5a34d13",
    "date": "2026-12-22"
   },
   "g0-math/order10": {
@@ -1999,7 +1999,7 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "db009043a",
+   "commit": "ce5a34d13",
    "date": "2026-12-22"
   },
   "g0-math/kreview": {
@@ -2010,7 +2010,7 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "8b6d00ab4",
+   "commit": "ce5a34d13",
    "date": "2026-12-22"
   },
   "g1-math/takt": {
@@ -3572,7 +3572,7 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "db009043a",
+   "commit": "ce5a34d13",
    "date": "2026-12-22"
   },
   "g0-math/long": {
@@ -3583,7 +3583,7 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "db009043a",
+   "commit": "ce5a34d13",
    "date": "2026-12-22"
   },
   "k-read/r1": {
@@ -3638,7 +3638,7 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "db009043a",
+   "commit": "ce5a34d13",
    "date": "2026-12-22"
   },
   "g0-math/more10": {
@@ -3649,7 +3649,7 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "db009043a",
+   "commit": "ce5a34d13",
    "date": "2026-12-22"
   },
   "g1-math/coins": {
@@ -5211,7 +5211,7 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "db009043a",
+   "commit": "ce5a34d13",
    "date": "2026-12-22"
   },
   "g0-math/ten": {
@@ -5222,7 +5222,7 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "ddcde8431",
+   "commit": "ce5a34d13",
    "date": "2026-12-22"
   },
   "g0-math/where": {
@@ -5233,7 +5233,7 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "db009043a",
+   "commit": "ce5a34d13",
    "date": "2026-12-22"
   },
   "k-read/r2": {
@@ -5288,7 +5288,7 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "db009043a",
+   "commit": "ce5a34d13",
    "date": "2026-12-22"
   },
   "g0-math/parts5": {
@@ -5299,7 +5299,7 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "db009043a",
+   "commit": "ce5a34d13",
    "date": "2026-12-22"
   },
   "g1-math/story": {
