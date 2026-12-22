@@ -7,7 +7,7 @@
    Builds on: Level 3, Lesson 18 (singular and plural nouns). Engine: gr-unit.js. Story: the missing cupcake (g2-cup pages). Seat 3L2. */
 var T = GR.tap, B = GR.build, So = GR.sort, P = GR.pick, W = GR.who, F = GR.find, Sp = GR.spell;
 var sh = function (s) { return '<p class="spsent"><b>' + s + '</b></p>'; }, fixit = function (s) { return '<p class="spsent">Fix it: <b>' + s + '</b></p>'; };
-var YS = ['Change y to i, add es', 'Just add s'], YD = ['Just add s', 'Change y to i, add es', 'Add es'];
+var YS = ['Change y to i, add es', 'Just add s'], YD = ['Keep the y, just add s', 'Change y to i, add es', 'Add es'];
 var BP = 'Build it. Use the plural.', SPL = 'Spell the word for more than one.', TP = 'Tap every plural noun.', FY = 'Tap every word that changes y to i.';
 var PL = function (w) { return 'Which is the plural of ' + w + '?'; }, DO = function (w) { return 'What do you do to make ' + w + ' plural?'; };
 GRU({
