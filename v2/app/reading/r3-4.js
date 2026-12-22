@@ -109,7 +109,7 @@ RDU({
     P('Hop wants to stay dry. ' + RS, CH[5], ['He sits in a boot by the door.', 'He has soft fur and two long ears.', 'He eats a carrot.'], 0, 'It says: <b>Hop sits in a boot by the door.</b>'),
     W(RT, 'Abba says, “When it rains this hard, we may eat inside.” Abba is wise. Who gives a reason from the story?', ['Chaim', 'He knows we may eat inside in hard rain.'], ['Yehuda', 'He has a big pot.'], 0, 'It is in the story: <b>we may eat inside in hard rain</b>.', { c: ['Avi', 'He is the abba.'] }),
     P('Shmuli is happy at the end. ' + RF, '', ['He sees a rainbow.', 'He is wet from the rain.', 'He has a stool.'], 0, '<b>He sees a rainbow.</b> That makes him happy.'),
-    T('Eli folds his arms. He wants the sukkah.', ['folds', 'arms'], 'Why do you think Eli is upset? Tap 2 words.', 'He <b>folds</b> his <b>arms</b>.'),
+    T('Dov stamps his feet. He will not go to bed.', ['stamps', 'feet'], 'Why do you think Dov is upset? Tap 2 words.', 'He <b>stamps</b> his <b>feet</b>. That shows it.'),
     P('Is the rain a problem at lunch? ' + BA, '', ['Yes. They can not eat in the sukkah.', 'Yes. The soup is too hot to eat.', 'No. It is sunny.'], 0, 'Yes: <b>they can not eat in the sukkah</b> then.'),
     P(WF, 'I ___ a coat in the rain.', ['wear', 'where', 'were'], 0, 'You put on a coat: <b>wear</b>.'),
     P('Does Zeidy like the sukkah? ' + BA, '', ['Yes. He eats soup there and laughs.', 'Yes. He is old and has a long white beard.', 'No. It rains on him.'], 0, 'Yes: <b>he eats soup there and laughs</b>.'),

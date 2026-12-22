@@ -282,11 +282,11 @@
    "ask": {
     "q": "Do the boys KNOW the gears are fine, or only THINK so?",
     "choices": [
-     "They know. Zeidy inspected the clock and found it fine.",
+     "They know. Zeidy checked the clock and found it fine.",
      "They only think so. It is only a guess about the gears.",
      "They know. Zeidy oiled two of the gears."
     ],
-    "answer": "They know. Zeidy inspected the clock and found it fine.",
+    "answer": "They know. Zeidy checked the clock and found it fine.",
     "proof": [
      [
       "looking at every gear."
