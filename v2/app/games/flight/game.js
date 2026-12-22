@@ -28,12 +28,26 @@ const GEAR = [   /* earned by finishing a level; each one changes the flight */
 const has = (g) => { const x = GEAR.find(x => x.id === g); return !!(x && passed(x.lv)); };
 function passed(id) { return !!(P.lv[id] && P.lv[id].pass); }
 const nextLevel = () => B.levels.find(l => !passed(l.id)) || B.levels[B.levels.length - 1];
-const open = (l) => l.n === 0 || passed(B.levels[l.n - 1].id) || passed(l.id) || (l.n === 4);   /* chapter 2 opens by itself: shp5 never waits on grid5 */
+const open = (l) => l.n === 0 || passed(B.levels[l.n - 1].id) || passed(l.id) || B.levels[l.n - 1].ch !== l.ch;   /* every chapter opens by itself: shp5 never waits on grid5, geo3 (Grade 3) never waits on either */
 
 /* ---------- pictures (library stand-ins until order GAME-FLIGHT-1 comes: docs/art-orders/QUEUE.md) and sounds ---------- */
-const PIC = { valley: '/pics/emek-haelah-valley-view.webp', farm: '/pics/g1-barn-p1.webp', party: '/pics/g1-barn-cover.webp' };
-const SOUND = { right: 'game-sfx-glide', thud: 'game-sfx-water', miss: 'game-sfx-soft-miss', bell: 'game-sfx-horn' };   /* /sounds/game-sfx-glide.mp3 /sounds/game-sfx-water.mp3 /sounds/game-sfx-horn.mp3 /sounds/game-sfx-soft-miss.mp3 /sounds/game-music-play.mp3 /sounds/game-music-boss.mp3 /sounds/sfx-whoosh-2.mp3 */
-const MOOD = { G1: 'day', G2: 'day', G3: 'gold', G4: 'storm', F1: 'gold', F2: 'gold', F3: 'day', F4: 'night' };
+const PIC = { title: '/pics/game-flight-title.webp', bridge: '/pics/game-flight-bridge.webp', plane: '/pics/game-flight-zeidy-plane.webp', storm: '/pics/game-flight-storm.webp',
+  night: '/pics/game-flight-night.webp', party: '/pics/game-flight-simcha.webp', zeidy: '/pics/game-flight-zeidy-cut.webp', shmuli: '/pics/game-flight-shmuli-cut.webp' };   /* order GAME-FLIGHT-1, placed by G-FLIGHT 12-22 */
+const ZEIDY = { pic: PIC.zeidy, alt: 'Zeidy waving, flying goggles on his hat', side: 'left' }, SHMULI = { pic: PIC.shmuli, alt: 'Shmuli holding a crate, thumbs up', side: 'right' };
+const SOUND = { right: 'game-sfx-glide', thud: 'game-sfx-water', miss: 'game-sfx-soft-miss', bell: 'game-sfx-horn' };   /* /sounds/game-sfx-glide.mp3 /sounds/game-sfx-water.mp3 /sounds/game-sfx-horn.mp3 /sounds/game-sfx-soft-miss.mp3 /sounds/game-sfx-wind.mp3 /sounds/sfx-thunder-1.mp3 /sounds/game-music-play.mp3 /sounds/game-music-boss.mp3 /sounds/sfx-whoosh-2.mp3 */
+const MOOD = { G1: 'day', G2: 'day', G3: 'gold', G4: 'storm', F1: 'gold', F2: 'gold', F3: 'day', F4: 'night', E1: 'day', E2: 'gold', E3: 'gold' };
+const PAY = { E1: [PIC.title, [ZEIDY]], E2: [PIC.plane], E3: [PIC.title, [SHMULI]], G1: [PIC.plane], G2: [PIC.plane], G3: [PIC.title, [ZEIDY]], G4: [PIC.storm, [SHMULI]], F1: [PIC.title, [ZEIDY]], F2: [PIC.plane], F3: [PIC.title, [SHMULI]], F4: [PIC.party] };
+const PAYALT = { [PIC.plane]: 'Zeidy points to the sky beside the small red plane; Shmuli holds a crate', [PIC.title]: 'The valley fields from the sky, the red plane over them',
+  [PIC.storm]: 'Dark storm clouds over the valley; the red plane flies low to the barn', [PIC.party]: 'Zeidy, Shmuli, Eli and the men dance by the barn at the simcha' };
+/* Zeidy on the radio after a right turn (G-FLIGHT 12-22, MONDAY humor): warm, short, never about a miss; the storm and the night have their own */
+const RADIO = {
+  c1: ['The chairs landed! Nobody sits on hay tonight.', 'Bubby’s kugel is safe. Phew!', 'That crate came down softer than a pillow.', 'The cows looked up, then kept chewing.',
+    'Shmuli caught the rope. What a team!', 'Right where I asked. That is flying!', 'Eli says the plane needs a name.', 'The grape juice made it. Not one drop spilled!'],
+  c2: ['Smooth landing! My hat stayed on this time.', 'The cows did not even wake up.', 'Eli clapped. Then he hid behind the wheel.', 'The tables will fit in that field.',
+    'Shmuli says that was the best landing yet.', 'The goats moved over. Very polite goats.', 'My plane likes that field. So do I.'],
+  storm: ['Good! The clouds are over the hill!', 'Keep going! The rain is almost here!', 'That one is in. Hold on tight!', 'The wind is strong. You are stronger!'],
+  night: ['The lanterns brought you in!', 'A quiet landing. The neighbors are sleeping.', 'I can hear the music from the barn!', 'Not even the owl heard that one.']
+};
 const LINE = {   /* Zeidy at the start of each level (said, and shown on the card) */
   G1: 'Find the red flare. Across first, then up.',
   G2: 'Drop each crate on its point.',
@@ -42,7 +56,10 @@ const LINE = {   /* Zeidy at the start of each level (said, and shown on the car
   F1: 'Land on the field I ask for. Read the sides.',
   F2: 'Now look at the corners.',
   F3: 'Fold each field in your mind.',
-  F4: 'It is dark. The lanterns show the fields. Land on each!'
+  F4: 'It is dark. The lanterns show the fields. Land on each!',
+  E1: 'New fields! Count the sides before you land.',
+  E2: 'Check each corner with my carpenter square.',
+  E3: 'Sides and square corners. Show me everything!'
 };
 const STORY = {   /* the payoff line when a level is done (12 words at most) */
   G1: 'Every flare found! The crates are coming.',
@@ -52,21 +69,24 @@ const STORY = {   /* the payoff line when a level is done (12 words at most) */
   F1: 'You landed on every field! Zeidy is proud.',
   F2: 'The tables are set in the right fields.',
   F3: 'Every field is folded and ready.',
-  F4: 'The simcha has begun! Everyone is dancing.'
+  F4: 'The simcha has begun! Everyone is dancing.',
+  E1: 'You counted every side! The new fields are ready.',
+  E2: 'Every square corner found! Zeidy is proud.',
+  E3: 'You know your shapes! Now the big fields.'
 };
 
 /* ---------- screens ---------- */
 function go(label, id) { return '<button class="st-go" id="' + (id || 'go') + '">' + esc(label) + '</button>'; }
 function title() {
   K.music.stop(); W.clear(); W.grid(true); W.setMood('day'); W.frameFor(0.05);
-  ui.innerHTML = '<div class="fl-title"><h1>The Valley Flight</h1><p class="fl-sub">Fly Zeidy’s plane. Drop everything on the right spot.</p>' + go('Start') + '</div>';
+  ui.innerHTML = '<div class="fl-title"><img class="fl-tpic" src="' + PIC.title + '" alt="A wide valley of square fields, two gravel roads and a small red plane above them"><h1>The Valley Flight</h1><p class="fl-sub">Fly Zeidy’s plane. Drop everything on the right spot.</p>' + go('Start') + '</div>';
   $('#go').onclick = () => { if (P.seen) return map(); P.seen = true; save(); story(map); };
 }
 function story(then) {
   K.opening({ title: 'The Valley Flight', music: 'game-music-play', onDone: then, scenes: [
-    { bg: PIC.valley, alt: 'A wide green valley of fields between hills', line: 'The river took the bridge to Zeidy’s farm.', who: [] },
-    { bg: PIC.farm, alt: 'Zeidy ties a string of lights to a tree by a picnic table', line: 'The simcha is tonight. No truck can get in!', who: [] },
-    { bg: PIC.valley, alt: 'The valley fields from the hill', focus: { x: 50, y: 70, zoom: 1.5 }, line: 'Fly Zeidy’s plane. The roads have numbers. Drop it all!', who: [] }
+    { bg: PIC.bridge, alt: 'A flooded river has broken the wooden bridge; a loaded truck waits on the near side', line: 'The river took the bridge to Zeidy’s farm.', who: [] },
+    { bg: PIC.plane, alt: 'Zeidy points to the sky beside his small red plane; Shmuli holds a crate', line: 'The simcha is tonight. No truck can get in!', who: [] },
+    { bg: PIC.title, alt: 'The valley fields and roads from the sky', line: 'Fly Zeidy’s plane. The roads have numbers. Drop it all!', who: [ZEIDY, SHMULI] }
   ] });
 }
 function stars(n) { return '<span class="fl-stars">' + [1, 2, 3].map(i => '<b class="' + (i <= n ? 'on' : '') + '">★</b>').join('') + '</span>'; }
@@ -105,12 +125,13 @@ function start(id) {
   ui.innerHTML = '<div class="fl-run"><div id="hud"></div><div class="fl-card" id="card"></div><div class="fl-drop" id="dropbar" hidden>' + go('Drop', 'dropgo') + '</div><div class="fl-why" id="why" hidden></div><div class="fl-hint" id="hint" hidden></div></div>';
   $('#dropgo').onclick = dropNow;
   hud(); fitCam();
-  card('<div class="fl-intro"><p>' + HP.nums(LINE[id] || '') + '</p></div>');
+  card('<div class="fl-intro' + (L.boss ? ' fl-boss' : '') + '"' + (L.boss ? ' style="background-image:url(' + (MOOD[id] === 'night' ? PIC.night : PIC.storm) + ')"' : '') + '><img src="' + PIC.zeidy + '" alt="Zeidy"><p>' + HP.nums(LINE[id] || '') + '</p></div>');
   SP(LINE[id] || '');
   const run = R; setTimeout(() => { if (R === run) next(); }, 2600);
 }
 function speedNow() { return (P.calm ? 0.8 : 1 + (R ? R.pressure : 0) * 0.25) + (has('engine') ? 0.2 : 0); }
-function hud() { const h = $('#hud'); if (!h) return; h.innerHTML = S.hud() + '<div class="fl-tag" id="tag"></div>'; S.wire(); tag(); }
+function hud() { const h = $('#hud'); if (!h) return; h.innerHTML = S.hud() + '<div class="fl-tag" id="tag"></div>' + (R && B.level(R.lv).boss ? '<div class="fl-storm' + (MOOD[R.lv] === 'night' ? ' dark' : '') + '" id="storm"><span>' + (MOOD[R.lv] === 'night' ? 'The dark' : 'The storm') + '</span><i><b></b></i><span>The farm</span></div>' : ''); S.wire(); tag(); stormBar(); }
+function stormBar() { const b = document.querySelector('#storm b'); if (b && R) b.style.width = Math.round(R.storm * 100) + '%'; }
 function tag() { const t = $('#tag'); if (t && R) t.textContent = (B.level(R.lv).ch === 'c1' ? 'Crate ' : 'Field ') + Math.min(RUN, R.asked + 1) + ' of ' + RUN + (R.streak >= 3 ? ' · ' + R.streak + ' in a row' : ''); }
 function card(html) { const c = $('#card'); if (c) { c.innerHTML = html; c.style.visibility = ''; } fitCam(); }
 /* the camera keeps the whole farm below the card */
@@ -146,7 +167,7 @@ function build(it) {
   else if (it.kind === 'far') { W.flare(d.a, 'red'); W.flare(d.b, 'blue'); W.gates(it.labels); }
   else if (it.kind === 'corner') d.lit.forEach(p => W.lantern(p));
   else if (it.kind === 'walk') W.flare(d.from, 'red');
-  else if (it.kind === 'land') W.fields(d.fields, { shapes: B.shapes, labels: d.labels });
+  else if (it.kind === 'land') W.fields(d.fields, { shapes: B.shapes, labels: d.labels, corners: d.corners });
   else if (it.kind === 'count') { W.fields(d.fields, { shapes: B.shapes, labels: false, corners: d.what === 'pp' }); W.gates(it.labels); }
   else if (it.kind === 'roads') { W.roads(d); W.gates(it.labels); }
 }
@@ -190,7 +211,16 @@ async function choose(key, where) {
   if (fast) trick();
   answered(v.ok);
 }
-const TRICKS = ['Bull’s-eye!', 'Smooth flying!', 'Right on the spot!', 'Sharp eyes!', 'Clean drop!', 'Top pilot!'];
+const TRICKS = ['Fast and right!', 'Quick and right!', 'Right on the point!', 'A clean drop!', 'Fast thinking!', 'Quick work!'];   /* plain words (no figures of speech) */
+const WHAT = { gate: 'the point', what: 'the point', far: 'how far', count: 'the number', roads: 'the roads', drop: 'the point', corner: 'the last corner', walk: 'the point', land: 'the field' };
+let lastRadio = '';
+function radio(line) {   /* Zeidy on the radio: a small note by the corner, no tap, no voice (it never talks over the next question) */
+  const L = R && B.level(R.lv); if (!L) return;
+  const pool = RADIO[MOOD[R.lv] === 'storm' ? 'storm' : MOOD[R.lv] === 'night' ? 'night' : L.ch] || RADIO.c2;
+  if (!line) { do { line = pool[Math.floor(Math.random() * pool.length)]; } while (pool.length > 1 && line === lastRadio); } lastRadio = line;
+  document.querySelectorAll('.fl-radio').forEach(x => x.remove());
+  const d = document.createElement('div'); d.className = 'fl-radio'; d.setAttribute('role', 'status');
+  d.innerHTML = '<img src="' + PIC.zeidy + '" alt=""><p><small>Zeidy on the radio</small>' + esc(line) + '</p>'; document.body.appendChild(d); setTimeout(() => d.remove(), 2000); }
 let lastTrick = -1;
 function trick() { let k; do { k = Math.floor(Math.random() * TRICKS.length); } while (k === lastTrick); lastTrick = k; W.trick(k);
   const p = W.planeScreen(), d = document.createElement('div'); d.className = 'fl-trick'; d.textContent = TRICKS[k];
@@ -211,6 +241,8 @@ function stormStep(ok) {   /* the boss: the storm comes closer with every turn, 
   const L = B.level(R.lv); if (!L.boss) return;
   R.storm = Math.min(1, R.storm + (ok ? 0.05 : 0.14));
   if (MOOD[R.lv] === 'storm') W.setStorm(R.storm);
+  stormBar();
+  if (R.storm >= 0.75 && !R.close) { R.close = true; S.banner('<b>' + (MOOD[R.lv] === 'night' ? 'It is almost dark!' : 'The storm is close!') + '</b> Keep going', true); }
 }
 function answered(ok) {
   const it = cur; if (!it || !R) return;
@@ -219,7 +251,8 @@ function answered(ok) {
   if (ok) {
     if (counts) R.right++;
     R.streak++; R.best = Math.max(R.best, R.streak); P.drops++;
-    S.right(spot()); K.sound(SOUND.right, 0.6); K.music.level(R.streak); setTimeout(hud, 460);
+    S.right(spot(), { what: WHAT[it.kind] }); K.sound(SOUND.right, 0.6); K.music.level(R.streak); setTimeout(hud, 460);
+    if (S.MILES(R.streak)) W.fireworks(R.streak >= 6 ? 5 : 3); else if (counts && Math.random() < 0.5) radio();
     if (R.streak >= 5 && has('lamps')) { W.lamps(true); if (R.streak === 5) { K.sound(SOUND.bell, 0.5); S.banner('<b>Wing lamps on!</b> 5 in a row', true); } }
     if (R.streak % 3 === 0) setTimeout(() => W.trick(R.streak / 3 - 1), 300);
     if (counts) { pressure(); stormStep(true); }
@@ -232,6 +265,7 @@ function answered(ok) {
   R.streak = 0; W.lamps(MOOD[R.lv] === 'night'); S.wrong(spot()); K.music.level(0); setTimeout(hud, 160); K.sound(SOUND.miss, 0.4);
   if (counts) { pressure(); stormStep(false); }
   if (it.path) W.path(it.path);
+  if (it.d && ((it.d.corners === false && /square corner|rectangle|rhombus/.test(it.t)) || it.d.what === 'ra')) W.showCorners();   /* the square corners show after a miss (chapter 3) */
   const slip = it.v.slip || 'other'; R.slips[it.lv + ':' + slip] = (R.slips[it.lv + ':' + slip] || 0) + 1;
   R.sendBack = R.slips[it.lv + ':' + slip] >= 2;   /* the same mistake twice: the teaching for that mistake */
   if (!it.again) {   /* the same turn 2 later, then a new one like it 6 later */
@@ -245,12 +279,21 @@ function answered(ok) {
 }
 /* the second job: now and then birds cross in front of the plane; tap to climb over them */
 async function maybeBirds() {
-  if (P.calm || !R || R.asked < 2 || R.asked >= RUN || Math.random() > 0.3 + R.pressure * 0.1) return;
+  if (P.calm || !R || R.asked < 2 || R.asked >= RUN) return;
+  if (Math.random() > 0.3 + R.pressure * 0.1) { if (R.asked >= 3 && !R.gusted && Math.random() < 0.22) return gust(); return; }
   W.clear(); card('<div class="fl-intro"><p>Birds! Tap to climb.</p></div>'); if (!P.birdsTold) { P.birdsTold = 1; SP('Birds! Tap to climb.'); }
   const p = W.birds(); if (!p) return; R.birds++;
   const hit = await p;
   if (hit) { K.sound(SOUND.miss, 0.3); hint('The birds got in the way. Tap to climb!'); } else { R.dodged++; K.sound('sfx-whoosh-2', 0.3); }
   await new Promise(r => setTimeout(r, 500));
+}
+
+/* a gust of wind between turns (G-FLIGHT 12-22): the plane rocks, Zeidy laughs it off; once a run, never while he is thinking, off in Calm */
+async function gust() {
+  if (!W.gust()) return; R.gusted = true; K.sound('game-sfx-wind', 0.5);
+  card('<div class="fl-intro"><img src="' + PIC.zeidy + '" alt="Zeidy"><p>A gust of wind! Hold on!</p></div>');
+  await new Promise(r => setTimeout(r, 1500)); if (R) radio('Whoa! My hat almost flew to the next farm!');
+  await new Promise(r => setTimeout(r, 400));
 }
 
 function finish() {
@@ -266,7 +309,7 @@ function finish() {
     (r.birds ? '<p class="fl-chal">Birds: you climbed over ' + r.dodged + ' of ' + r.birds + '.</p>' : '') +
     (gear ? '<div class="fl-newgear"><small>You keep</small><b>' + esc(gear.name) + '</b><span>' + esc(gear.what) + '</span></div>' : '');
   const end = () => endCard(r, html, pass);
-  if (pass) { ui.innerHTML = ''; K.payoff({ bg: PIC.party, alt: 'Zeidy, Shmuli, Eli and Abba at the farm, with lights and a long table', who: [], line: STORY[r.lv] || 'Level done!', stars: st, go: 'Next', onDone: end }); }
+  if (pass) { ui.innerHTML = ''; W.fireworks(6); const pp = PAY[r.lv] || [PIC.plane]; K.payoff({ bg: pp[0], alt: PAYALT[pp[0]], who: pp[1] || [], line: STORY[r.lv] || 'Level done!', stars: st, go: 'Next', onDone: end }); }
   else { end(); SP('Good flying! Get ' + need + ' right to finish it. Fly it again!'); }
 }
 function endCard(r, html, pass) {
@@ -294,7 +337,8 @@ $('#world').addEventListener('pointerdown', e => tap(e.clientX, e.clientY));
 /* ---------- start ---------- */
 (async function () {
   W = await createWorld($('#world'));
-  window.__flight = { W, B, state: () => ({ R, cur: cur && { lv: cur.lv, i: cur.i, keys: cur.keys, kind: cur.kind, d: cur.d, ok: cur.ok }, armed, P, stage: S.state() }), choose: (k, w) => choose(k, w), tap, start, map, title };
+  W.onLightning(() => { if (R && !P.calm) setTimeout(() => K.sound('sfx-thunder-1', 0.25), 500); });
+  window.__flight = { W, B, state: () => ({ R, cur: cur && { lv: cur.lv, i: cur.i, keys: cur.keys, kind: cur.kind, d: cur.d, ok: cur.ok }, armed, P, stage: S.state() }), choose: (k, w) => choose(k, w), tap, start, map, title, radio: (l) => radio(l), RADIO };
   document.body.classList.add('fl-ready');
   const q = new URLSearchParams(location.search), list = (q.get('lv') || '').split(',').filter(x => B.level(x)), want = (list.length ? B.level(list.find(x => !passed(x)) || list[0]) : null) || B.levels.find(l => l.skill === q.get('skill'));
   if (want) { P.seen = true; save(); start(want.id); } else title();

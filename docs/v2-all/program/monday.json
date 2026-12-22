@@ -92,7 +92,7 @@
   "G-CART": "session_01MRZDZHk8im3V1Ht77Q2AZP (claimed 2026-12-22 14:40 UTC; C-FOCUS quiet since 12-21 02:06, two-hour rule): The Downhill Run upgrade (MONDAY section 2, humor, danger, suspense; times1-4 game half); lock claude/claim-g-cart; work branch claude/jolly-mendel-kbidor, merged into claude/v2-all",
   "REV-G-SKY": "session_01MRZDZHk8im3V1Ht77Q2AZP (the G-CART seat, not the Sky Bridges builder): fresh review of the G-SKY upgrade (fd2eae290); lock claude/claim-rev-g-sky; file docs/v2-gallery/reviews/sky-gsky-rev1.json",
   "G-CABLE": "session_01DTZeS8dgEMZRkCwh8X49HY (claimed 2026-12-22 14:00 UTC): The Last Cable Car upgrade, built and fresh-reviewed (rev4, 0 wrong, none below 3); lock claude/claim-g-cable, work branch claude/intelligent-bardeen-ixry0j",
-  "REV-G-TOWER": "session_01MRZDZHk8im3V1Ht77Q2AZP (the G-CART seat, not the Word Tower builder): fresh review of the G-TOWER upgrade; lock claude/claim-rev-g-tower; file docs/v2-gallery/reviews/tower-gtower-rev1.json"
+  "REV-G-YARD": "session_01MRZDZHk8im3V1Ht77Q2AZP (the G-CART seat, not the Yard builder): fresh review of the G-YARD upgrade 8eac4d116; lock claude/claim-rev-g-yard; file docs/v2-gallery/reviews/yard-gyard-rev1.json"
  },
  "owner": {
   "Math": {

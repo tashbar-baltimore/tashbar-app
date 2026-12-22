@@ -547,7 +547,7 @@ window.TOWER_RR = [
    [
     "pick",
     "“Come to a cookout!” said Ari. “We will make hot dogs on a grill. We will eat outside.”",
-    "What is a cookout? Find the clue.",
+    "What is a cookout?",
     [
      "a meal made and eaten outdoors",
      "a big grill for making hot dogs",
@@ -3189,14 +3189,14 @@ window.TOWER_RR = [
    ],
    [
     "pick",
-    "My friend Shloimy said maybe Reuven was shy. I said shy people still say good morning. Shloimy said maybe in his old city they didn't. I said Cleveland is not the moon.\n\nThe strange part was where he got off. Our yeshiva is on Park Heights, but Reuven never got off there. He rode three more stops and climbed down at the big gray hospital on the corner. Then, at about ten o'clock, he walked into class with a late note. Every single day. Rabbi Stern never said a word to him about it. To me that proved it. Some boys get special treatment.",
-    "How does Chaim explain why Rabbi Stern lets Reuven come in late?",
+    "I did not answer. My face was hot. I was thinking about the bag he always held so tight, and how I had decided he was guarding it from us. It was the newspaper. He was keeping it flat for his father.",
+    "Which fact from the start of the story does Chaim now read in a new way?",
     [
-     "He decides Reuven is a favorite who gets away with things.",
-     "He thinks Shloimy is right, and Reuven is just shy about being late.",
-     "He thinks Rabbi Stern never notices when Reuven walks in at ten."
+     "The bag Reuven held so tight.",
+     "The way Reuven ran to catch the bus.",
+     "That Reuven read the sports page."
     ],
-    "Yes: <b>He decides Reuven is a favorite who gets away with things.</b> It says: Some boys get special treatment."
+    "Yes: <b>The bag Reuven held so tight.</b> It says: He was keeping it flat for his father."
    ]
   ]
  },
@@ -3867,7 +3867,7 @@ window.TOWER_RR = [
    ],
    [
     "pick",
-    "SHUEY\n\nShuey saw the sign too, and he thought it looked official and important, like something in a newspaper. Zeidy was moving to an apartment two blocks from them. Two blocks! That meant Zeidy for Shabbos lunch every week, Zeidy at every siyum, Zeidy walking him to shul on the dark winter mornings. Shuey ran up the porch steps two at a time.\n\n\"Zeidy, can I help pack? I'm a professional. I packed for camp myself.\"\n\nZeidy laughed. \"A professional. Good. There is an attic full of work for a professional.\"\n\nBehind him, Shuey heard Nachum close the car door very slowly, as if it weighed a ton.",
+    "Shuey saw the sign too, and he thought it looked official and important, like something in a newspaper. Zeidy was moving to an apartment two blocks from them. Two blocks! That meant Zeidy for Shabbos lunch every week, Zeidy at every siyum, Zeidy walking him to shul on the dark winter mornings. Shuey ran up the porch steps two at a time.",
     "How does Shuey see Zeidy's sale, compared with Nachum?",
     [
      "As good news, because Zeidy will live close by.",
@@ -4332,18 +4332,7 @@ window.TOWER_RR = [
    ],
    [
     "pick",
-    "The math exam went well. The first bus left on time. Benny sat by the window with his tefillin bag on his lap, a bag of pretzels and two apples from home, and the index card in his shirt pocket. He watched the city turn into fields, and he felt, for the first time, almost grown up.\n\nThe bus broke down two hours later, on the side of a highway, in the rain.\n\nThe driver walked down the aisle and announced that a new bus would come \"within a few hours.\" People groaned. A woman began to call her office. Benny looked at the index card. His connecting bus would leave without him. He called his mother, and his voice came out smaller than he wanted it to.\n\n\"Stay calm,\" she said. \"Let me see what I can find. Call me back in twenty minutes.\"",
-    "How do the setting and the plot break Benny's plan?",
-    [
-     "A breakdown far from town makes him miss his connection",
-     "He loses the index card with his schedule on it",
-     "The new bus will come within a few hours, so he only has to wait"
-    ],
-    "Yes: <b>A breakdown far from town makes him miss his connection</b>. It says: on the side of a highway, in the rain."
-   ],
-   [
-    "pick",
-    "Across the aisle sat an old man in a gray coat with a small sefer open on his knee. He had been learning quietly the whole ride. He looked up at Benny and smiled.\n\n\"Your first time traveling alone?\" he asked.\n\nBenny nodded.\n\n\"Mine was in 1961,\" the man said. \"A train, not a bus. I was going to my sister's wedding, too. I missed it by a whole day.\" He closed his sefer. \"I am Mr. Ashkenazi. Where are you going?\"\n\nBenny told him. Mr. Ashkenazi took out a little notebook and a pencil, and together they looked at the map on Benny's phone. There was a small town six miles ahead with a train station. A train left from there at four o'clock and reached Cleveland at nine. The chuppah was at nine thirty.\n\n\"Six miles,\" Benny said. \"In the rain.\"\n\n\"You will not walk it,\" said Mr. Ashkenazi. \"You will ask.\"",
+    "\"You will not walk it,\" said Mr. Ashkenazi. \"You will ask.\"",
     "What does Mr. Ashkenazi push Benny to do, instead of sitting still?",
     [
      "Take charge and go get help himself",
@@ -4351,6 +4340,17 @@ window.TOWER_RR = [
      "Look at the map and walk the six miles to the train in the rain"
     ],
     "Yes: <b>Take charge and go get help himself</b>. It says: You will ask."
+   ],
+   [
+    "pick",
+    "Then he saw a woman struggling to lift a heavy suitcase down from the rack while holding a baby. Without thinking, Benny reached up and lifted it down for her. She thanked him. Her husband, who had been on the phone outside in the rain, came back in, saw the suitcase on the floor, and asked who had helped.",
+    "Which event is the turning point of the plot?",
+    [
+     "Benny helps a stranger, and her husband notices.",
+     "Benny wants to sit down and wait for the new bus.",
+     "Benny asks the driver if anyone is going toward the town."
+    ],
+    "Yes: <b>Benny helps a stranger, and her husband notices.</b> It says: Without thinking, Benny reached up and lifted it down for her."
    ]
   ]
  },
@@ -4525,14 +4525,14 @@ window.TOWER_RR = [
    ],
    [
     "pick",
-    "SCENE 2. The hallway, a minute later.\n\nSHIMMY: (stunned) His last day. Thursday.\n\nBENNY: Thirty-one years, and he's leaving. Did you hear his voice? And he isn't even telling us.\n\nSHIMMY: Because he doesn't want a fuss. That's Rabbi Fein all over.\n\nBENNY: (deciding) Then we make a fuss. A real one. A farewell. Speeches, a cake, a card signed by the whole class.\n\n(BENNY tucks a folded banner into a large paper bag.)\n\nSHIMMY: Benny, we have two days. Where do we even get a cake? Who writes the speeches? Who keeps it a secret from Yudi? Yudi can't keep anything secret.\n\nBENNY: Then we don't waste one of them standing in this hallway.",
-    "What do the two boys now believe about their rebbe?",
+    "(At the back of the room, BENNY is on top of the ladder, tying the last corner of a long paper banner. The audience can read it: WE WILL MISS YOU, REBBE. RABBI FEIN cannot; the room is too dark. SHIMMY holds the ladder. Neither boy has heard the door.)",
+    "How does the gap between what we know and what Rabbi Fein knows build suspense here?",
     [
-     "He will be gone after Thursday.",
-     "He is only moving to a new room.",
-     "He wants a big fuss made over his last day."
+     "We fear he will scold boys who are doing a kindness.",
+     "We cannot read the banner in the dark room either.",
+     "We think the boys really are pulling a big prank on him."
     ],
-    "Yes: <b>He will be gone after Thursday.</b> It says: Thirty-one years, and he's leaving."
+    "Yes: <b>We fear he will scold boys who are doing a kindness.</b> It says: The audience can read it: WE WILL MISS YOU, REBBE."
    ]
   ]
  },

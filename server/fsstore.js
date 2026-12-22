@@ -20,12 +20,12 @@ const enc = v => JSON.stringify(v, (k, x) => x, 0);
 const pack = rows => JSON.stringify(rows.map(r => r.map(v => (v instanceof Date ? { $d: v.getTime() } : v))));
 const unpack = s => JSON.parse(s).map(r => r.map(v => (v && typeof v === 'object' && '$d' in v ? new Date(v.$d) : v)));
 const tid = n => encodeURIComponent(n).replace(/\./g, '%2E'), ck = k => crypto.createHash('sha1').update(k).digest('hex');
-const perFor = name => (/Evidence|Money|Ledger|Log|Audit|History|Throttle/i.test(name) ? 400 : 20);
+const perFor = name => (name === 'V2_Kriyah' ? 8 : /Evidence|Money|Ledger|Log|Audit|History|Throttle/i.test(name) ? 400 : 20);   /* V2_Kriyah rows are up to 45,000 characters: 8 a chunk stays far under Firestore's 1 MB */
 /* tab -> key columns (1-based). A row added by someone else meanwhile clashes with this run when it shares a value in any of
    these columns with a row this run writes. Pathfinder tabs: the boy (or his session). TL Money: the boy, AND the pay-once key
    (col 10), because Money.js checks some keys across the whole ledger; the ledger is only ever added to (rows removed only for
    made-up practice boys, which the shift counter catches). */
-const MERGE = { MS_State: [1], MS_Evidence: [2], PF_Sessions: [2], PF_Ksessions: [2], PF_Answers: [3], PF_Results: [3], PF_Queue: [3], PF_Sound: [9], 'TL Money': [3, 10] };
+const MERGE = { MS_State: [1], MS_Evidence: [2], PF_Sessions: [2], PF_Ksessions: [2], PF_Answers: [3], PF_Results: [3], PF_Queue: [3], PF_Sound: [9], 'TL Money': [3, 10], V2_Kriyah: [1] };   /* V2_Kriyah: one Kriyah Kingdom record per 2.0 boy (src/V2Kriyah.js) */
 const blank = r => !r || r.every(x => x === '' || x === undefined || x === null);
 
 class FsServer {
