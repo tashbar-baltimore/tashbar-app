@@ -187,7 +187,7 @@
       var k = L.k(r.lane) * 0.86, w = L.cw * k * 1.5, h = w * r.sz[1] / r.sz[0], x = L.cartX + (r.pos - me + r.grid * Math.max(0, 1 - G.clock / 4)) * L.W * 0.3;   /* the starting grid: spread out, then racing */
       var show = on && x > -w && x < L.W;
       edgeTag(r, on && !show, x > 0, r.pos - me);
-      if (r.say) { var sv = show && performance.now() - r.sayT < 2600; r.say.style.display = sv ? '' : 'none'; if (sv) r.say.style.transform = 'translate(' + Math.max(8, Math.min(L.W - 230, x)) + 'px,' + (L.top + r.lane * L.lh - h * 0.6) + 'px)'; }
+      if (r.say) { var sv = show && performance.now() - r.sayT < 2600; r.say.style.display = sv ? '' : 'none'; if (sv) r.say.style.transform = onScreen(x, L.top + r.lane * L.lh - h * 0.6, 230); }
       r.el.style.display = show ? '' : 'none'; if (!show) return;
       if (r.w !== w) { r.w = w; sprite(r.el, [r.pic, 0, 0].concat(r.sz), w); }
       var y = L.top + r.lane * L.lh + L.lh * 0.15 - h + Math.sin(G.clock * 9 + r.ph) * 1.5;
@@ -203,7 +203,7 @@
     var gates = Math.max(1, Math.round(Math.abs(d))), y = L.top - 34 + r.lane * 30,
       t = ahead ? r.name + ' \u25b6 ' + gates + (gates === 1 ? ' gate' : ' gates') + ' ahead' : '\u25c0 ' + r.name;
     if (r.tagT !== t) { r.tagT = t; r.tag.className = 'fc-edge ' + (ahead ? 'ahead' : 'behind'); r.tag.textContent = t; r.tagW = r.tag.offsetWidth || 150; }
-    var tf = 'translate(' + (ahead ? L.W - 16 - r.tagW : 10) + 'px,' + y + 'px)'; if (r.tagF !== tf) { r.tagF = tf; r.tag.style.transform = tf; }
+    var q = toRoad(ahead ? L.W - 16 - r.tagW : 10, y), tf = 'translate(' + q.x.toFixed(0) + 'px,' + q.y.toFixed(0) + 'px)'; if (r.tagF !== tf) { r.tagF = tf; r.tag.style.transform = tf; }
   }
   /* where he is: gates passed and how far to the next one; where his best run was at the same time on the clock */
   function myPos() { var f = 0; if (G.row && !G.row.done) f = Math.max(0, Math.min(1, 1 - (G.row.x - L.catchX) / (L.W + 30 - L.catchX))); return G.gates + f; }
@@ -397,15 +397,15 @@
     rivalSpin();
   }
   function goatTick(dt) {
-    var g = G.goat; g.x -= L.W / 1.4 * dt * (0.4 + 0.6 * G.stall);
-    if (!g.said && g.x < cart.x + cart.w * 2.4) { g.said = true; K.sound('sfx-animal-goats', 0.5);
+    var g = G.goat; if (g.sc == null) g.sc = G.scroll; g.x -= (G.scroll - g.sc) * 0.85 + L.W * 0.06 * dt; g.sc = G.scroll;   /* walks with the road, a little faster */
+    if (!g.said && g.x < Math.min(cart.x + cart.w * 2.4, L.W * 0.72)) { g.said = true; K.sound('sfx-animal-goats', 0.5);
       if (!g.el) { g.el = document.createElement('div'); g.el.className = 'fc-say fc-goat-say'; road.appendChild(g.el); }
       g.el.textContent = GOATSAY[Math.floor(Math.random() * GOATSAY.length)]; g.el.classList.remove('on'); void g.el.offsetWidth; g.el.classList.add('on'); if (S.sayIdle) S.sayIdle(g.el.textContent);
       setTimeout(function () { var near = RIVALS.filter(function (r) { return r.el && r.el.style.display !== 'none'; }); if (!near.length || G.mode !== 'play') return;
         var rv = near[Math.floor(Math.random() * near.length)], t = GOATQ[Math.floor(Math.random() * GOATQ.length)];
         if (!rv.say) { rv.say = document.createElement('div'); rv.say.className = 'fc-say'; road.appendChild(rv.say); }
         rv.say.textContent = t; rv.say.classList.remove('on'); void rv.say.offsetWidth; rv.say.classList.add('on'); rv.sayT = performance.now(); if (S.sayIdle) S.sayIdle(t); }, 900); }
-    if (g.el) g.el.style.transform = 'translate(' + Math.max(8, Math.min(L.W - 200, g.x)) + 'px,' + (L.top - L.lh * 1.05) + 'px)';
+    if (g.el) g.el.style.transform = onScreen(g.x, L.top - L.lh * 1.05, 200);
     if (g.x < -L.lh * 1.5) { if (g.el) g.el.remove(); G.goat = null; }
   }
   function beatTick(dt, v) {
@@ -657,6 +657,11 @@
   function origin() { return { x: L.cartX + L.cw * 0.6, y: L.lane(1) }; }
   function local(x, y) { var o = origin(), a = -G.tilt * Math.PI / 180, dx = (x - o.x) / TZ, dy = (y - o.y) / TZ;
     return { x: o.x + dx * Math.cos(a) - dy * Math.sin(a), y: o.y + dx * Math.sin(a) + dy * Math.cos(a) }; }
+  /* words on the road (tags, bubbles) are placed where they show on the screen, then turned back into road space,
+     so the road's tilt and zoom never push them off the edge */
+  function toRoad(x, y) { return road.style.transform ? local(x, y) : { x: x, y: y }; }
+  function onScreen(x, y, w) { var p = road.style.transform ? scr(x, y) : { x: x, y: y }, q = toRoad(Math.max(8, Math.min(L.W - w, p.x)), p.y);
+    return 'translate(' + q.x.toFixed(0) + 'px,' + q.y.toFixed(0) + 'px)'; }
   function tiltTick(dt) {
     var steep = G.mode === 'play' && (G.gates === 4 || G.gates === 5 || G.gates === 10), want = K.still() ? 0 : G.mode === 'play' || G.mode === 'count' ? (steep ? 6.5 : 3.5) * (L.phone ? 0.55 : 1) : 0;
     if (G.tiltKick) { G.tiltKick = Math.max(0, G.tiltKick - dt * 1.4); want -= 6 * Math.sin(G.tiltKick * Math.PI); }
