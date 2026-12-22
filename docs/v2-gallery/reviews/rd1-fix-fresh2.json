@@ -1,4 +1,8 @@
 {
+ "supersedes": [
+  "rd1-fix-fresh.json",
+  "rd16-fresh.json"
+ ],
  "reviewer": "fresh agent (RD1-FIX review 2 and 3, not the builder)",
  "date": "2026-12-22",
  "lessons": {

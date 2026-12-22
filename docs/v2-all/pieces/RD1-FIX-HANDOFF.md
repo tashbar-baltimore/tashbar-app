@@ -14,8 +14,11 @@
 - **T-0002 BUILT** as `reading/t0002` on the reading maker (by hand: rr2stage.js has no sound-it-out kind; do not regenerate): The Cake Mistake, all 8 library pages (g1-cake-p1..p8), quiet e teaching (cap/cape; mix/wide; bite/fine), Try on the book, check with new words. Game half: Snowline G1 U11 (The Word Tower skips T-0002 on purpose).
 - Checks at 532762a: `mistakes.js` 0 on r1-3, r1-4, t0002; `rd-read.js` only the builds line words; `choices.js` clean (exit 0; was 1); robot Done at 1366 and 390 on all three.
 
+## Review
+- `reviews/rd1-fix-fresh2.json` (fresh agent, not the builder; supersedes rd1-fix-fresh and rd16-fresh): review 3 at 94b958e: **r1-3 Ships** (lowest 3), **t0002 Ships** (lowest 3), 0 wrong answers, no musts. Audit: r1-3, r1-4, t0002 meet every rule.
+- Open shoulds: r1-3 L1 "Which bank word is in it?" is letter matching; check set 2 repeats two bank taps; dove picture in a bush vs tree; t0002 hook says "read a book" but he reads it in parts; warm-ups say "long a"; tap screens show the last page picture (maker).
+
 ## Next / waiting on
-- Fresh review 3 of r1-3 and first of t0002: `reviews/rd1-fix-fresh2.json` (running). Fix any must, then mark here.
 - MON/LEDGER: merge this branch into claude/v2-all, regenerate the ledger (mk.py maps T-0002 to /reading/t0002.html), run audit on t0002.
 - A person look at 1366 and phone (all three).
 - Not mine, seen: `v2/tests/half.js` fails on g0-math/miss ("On to K Numbers", want Finish): MK-FIX.

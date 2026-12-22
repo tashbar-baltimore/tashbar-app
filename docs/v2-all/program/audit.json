@@ -13084,9 +13084,7 @@
  },
  "reading/r1-3": {
   "exceptions": [],
-  "fails": [
-   "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/rd1-fix-fresh.json: lowest score 2"
-  ],
+  "fails": [],
   "meets": [
    "a hook",
    "review of an earlier lesson",
@@ -13098,10 +13096,11 @@
    "pictures only from the art library",
    "a picture on every screen",
    "no guessing: 3+ choices (rule 12)",
-   "every choice is right somewhere (MISTAKES 47)"
+   "every choice is right somewhere (MISTAKES 47)",
+   "independent review, no score below 3"
   ],
-  "ok": false,
-  "src": "4aa0b7513c"
+  "ok": true,
+  "src": "2993ee8eb2"
  },
  "reading/r1-4": {
   "exceptions": [],
@@ -14000,6 +13999,26 @@
   ],
   "ok": false,
   "src": "1d17f3a830"
+ },
+ "reading/t0002": {
+  "exceptions": [],
+  "fails": [],
+  "meets": [
+   "a hook",
+   "review of an earlier lesson",
+   "teach (I do)",
+   "together (we do)",
+   "practice ladder",
+   "check, no hints, new set on a fail",
+   "something that grows",
+   "pictures only from the art library",
+   "a picture on every screen",
+   "no guessing: 3+ choices (rule 12)",
+   "every choice is right somewhere (MISTAKES 47)",
+   "independent review, no score below 3"
+  ],
+  "ok": true,
+  "src": "afa1b59dcd"
  },
  "reading/t0003": {
   "exceptions": [],
