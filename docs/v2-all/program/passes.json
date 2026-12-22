@@ -6610,18 +6610,14 @@
 "v2/app/grammar/g3-14.js"
 ],
 "play": {
-"at": "021c47381",
+"at": "babb96fa2",
 "both": true,
-"stale": [
-"v2/app/grammar/g3-14.js"
-]
+"stale": []
 },
 "rules": {
-"at": "5437f26c8",
+"at": "b6b9141ed",
 "ok": false,
-"stale": [
-"v2/app/grammar/g3-14.js"
-]
+"stale": []
 }
 },
 "grammar/g3-15": {
@@ -6806,18 +6802,14 @@
 "v2/app/grammar/g3-25.js"
 ],
 "play": {
-"at": "2c62fd620",
+"at": "babb96fa2",
 "both": true,
-"stale": [
-"v2/app/grammar/g3-25.js"
-]
+"stale": []
 },
 "rules": {
-"at": "23374daf2",
+"at": "b6b9141ed",
 "ok": true,
-"stale": [
-"v2/app/grammar/g3-25.js"
-]
+"stale": []
 }
 },
 "grammar/g3-26": {
