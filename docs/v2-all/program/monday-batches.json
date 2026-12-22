@@ -279,19 +279,6 @@
   "due": "2026-12-27"
  },
  {
-  "id": "M5-FIX-L68-REST",
-  "sn": "Math",
-  "g": "5",
-  "m": "FIX",
-  "n": 1,
-  "ids": [
-   "g5-math/cgrid6"
-  ],
-  "owner": "L68-REST",
-  "rev": "L-45-MEAS",
-  "due": "2026-12-25"
- },
- {
   "id": "M5-FIX-G4-FIX",
   "sn": "Math",
   "g": "5",
@@ -309,22 +296,7 @@
   "sn": "Math",
   "g": "5",
   "m": "VERIFY (checks)",
-  "n": 3,
-  "ids": [
-   "g5-math/ufr6",
-   "g5-math/mfr6",
-   "g5-math/dfr6"
-  ],
-  "owner": "L68-REST",
-  "rev": "L-45-MEAS",
-  "due": "2026-12-26"
- },
- {
-  "id": "M5-VERIFY-L68-REST",
-  "sn": "Math",
-  "g": "5",
-  "m": "VERIFY (look)",
-  "n": 9,
+  "n": 13,
   "ids": [
    "g5-math/pv6a",
    "g5-math/mul6",
@@ -332,13 +304,17 @@
    "g5-math/ord6",
    "g5-math/expr6",
    "g5-math/eq6",
+   "g5-math/ufr6",
+   "g5-math/mfr6",
+   "g5-math/dfr6",
    "g5-math/mdec6",
    "g5-math/vol6",
+   "g5-math/cgrid6",
    "g5-math/conv6"
   ],
   "owner": "L68-REST",
   "rev": "L-45-MEAS",
-  "due": "2026-12-27"
+  "due": "2026-12-26"
  },
  {
   "id": "M6-FIX-S1-FIX",
@@ -658,7 +634,7 @@
   "id": "WS3-VERIFY-WS3-VER",
   "sn": "Word Study and Spelling",
   "g": "3",
-  "m": "VERIFY (checks)",
+  "m": "VERIFY (look)",
   "n": 28,
   "ids": [
    "g3-words/ws1",
@@ -692,7 +668,7 @@
   ],
   "owner": "WS3-VER",
   "rev": "WS4",
-  "due": "2026-12-26"
+  "due": "2026-12-27"
  },
  {
   "id": "WS4-VERIFY",
