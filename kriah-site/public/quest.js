@@ -212,20 +212,32 @@ function read(s, stage, ad){
   ad.querySelectorAll('[data-a]').forEach(b => Q.W.tap(b, () => { if(ad.dataset.done) return; ad.dataset.done = '1'; const ok = b.dataset.a==='1';
     if(!it.ear) Q.o.clip(rec, ok ? 'RIGHT' : 'WRONG'); const ms = performance.now()-t0, tw = !ok && !it.ear && Q.o.twins ? Q.o.twins(it) : []; if(!it.ear && Q.o.record && !tw.length) Q.o.record(it, ok, ms); const mo = {day:Q.o.day, hint:!!s.again, src:s.ph==='review'?'w':'l', kind:it.kind, answer:it.answer, say:it.say, ask:it.ask, mean:it.mean}; if(it.show && !it.ear && (ok || !tw.length)) C().mark(Q.o.S, it.show, ok, mo); Q.o.save();
     const fk = (s.score ? 'k:' : '') + id, firstTime = !Q.firstTry[fk]; Q.firstTry[fk] = 1;   // the check counts its own first tries
-    Q.slipRun = ok ? 0 : (Q.slipRun||0) + 1; if(!ok && Q.slipRun===2 && !Q.breathed && root.KriahHeart && !it.ear){ Q.breathed = 1; Q.steps.splice(Q.k, 0, {ph:s.ph, type:'breathe'}); }   // HEART: a hard moment: breathe with the lantern (once a lesson), after the fix
+    Q.slipRun = ok ? 0 : (Q.slipRun||0) + 1; Q.streak = ok ? (Q.streak||0) + 1 : 0;   /* GATE 12-22: a real streak (it used to count every first-try right of the lesson) */ if(!ok && Q.slipRun===2 && !Q.breathed && root.KriahHeart && !it.ear){ Q.breathed = 1; Q.steps.splice(Q.k, 0, {ph:s.ph, type:'breathe'}); }   // HEART: a hard moment: breathe with the lantern (once a lesson), after the fix
     if(s.score && firstTime){ Q.total++; if(ok) Q.score++; }
     if(ok){ if(it.mean && !it.ear){ c.insertAdjacentHTML('beforeend', `<p class="qmean">${esc(it.mean)}</p>`); fit(c); }   // now he sees what it means
       if(firstTime){ Q.right++; const ch = Q.W.front.querySelector('.qchest b'); ch.textContent = Q.right; ch.parentNode.classList.remove('pop'); void ch.offsetWidth; ch.parentNode.classList.add('pop'); }
       if(pim && pim.complete && pim.naturalWidth){ pim.className = 'qwpic'; c.insertBefore(pim, c.firstChild); c.classList.add('haspic'); fit(c); snd('word'); say(`${it.mean}!`);
         setTimeout(() => { fly(c, true); snd('coin', Q.right); setTimeout(next, 350); }, 1000); }   // he read it: now he sees what it is
-      else { fly(c, true); snd('coin', Q.right); const ch = cheer(Q.right, performance.now()-t0); say(ch); Q.cheered = ch; setTimeout(next, 350); } }   // HOS-1218-12: the next card at once (the coin still flies)
+      else { fly(c, true); snd('coin', Q.right); const ch = cheer(Q.streak, performance.now()-t0, {again:!!s.again, word:!!it.real, twin:!it.ear && !!(Q.o.twins && Q.o.twins(it).length)}); say(ch); Q.cheered = ch; setTimeout(next, 350); } }   // HOS-1218-12: the next card at once (the coin still flies)
     else if(tw.length){ fly(c, false); say('Let\'s look together.');   // which look-alike did he say? (so the gap finder sees a mix-up, not only "not yet")
       ad.innerHTML = `<p class="qwhat">What did he say?</p><div class="qbtns">${tw.map(o=>`<button class="qno" data-tw="${esc(o.code)}">${o.label}</button>`).join('')}<button class="qno" data-tw="">Something else</button></div>`;
       ad.querySelectorAll('[data-tw]').forEach(b => Q.W.tap(b, () => { if(ad.dataset.tw) return; ad.dataset.tw = '1'; Q.o.record(it, false, ms, b.dataset.tw || null); C().mark(Q.o.S, it.show, false, Object.assign({}, mo, {code:b.dataset.tw || null})); Q.o.save(); delete ad.dataset.tw;
         fix(it, stage, ad, () => { if(!s.again){ Q.steps.splice(Math.min(Q.steps.length-1, Q.k+2), 0, Object.assign({}, s, {again:true, score:false})); } next(); }, b.dataset.tw); })); }
     else { fly(c, false); say('Let\'s look together.'); fix(it, stage, ad, () => { if(!s.again){ Q.steps.splice(Math.min(Q.steps.length-1, Q.k+2), 0, Object.assign({}, s, {again:true, score:false})); } next(); }); } }));
 }
-const cheer = (n, ms) => n%10===0 ? `${n} in a row of gold! Amazing!` : ms<2500 ? ['Yes!','Fast and right!','Strong!','Like a prince!','Beautiful!'][n%5] : ['Right!','Good!','You got it!','Yes, keep going!'][n%4];
+/* GATE 12-22 CHIZUK: praise that names what he just did (a hard one fixed, a look-alike beaten, a whole word, a real streak, a fast one),
+   never the same line twice in a row, never Hebrew (the machine voice never says Hebrew). Every line is on VOICE-LINES.md (cheer-*). */
+const CHEER = {
+  fixed: ['You fixed it!', 'You stuck with it, and you got it!', 'That one was hard. Not anymore!', 'See? You can do hard things!', 'You did not give up!'],
+  twin:  ['The look-alike did not fool you!', 'Sharp eyes!', 'You saw the difference!', 'You knew which one it was!'],
+  word:  ['You read a whole word!', 'A real word. You read it!', 'Word after word. You are a reader!', 'You put it together!'],
+  fast:  ['Yes!', 'Fast and right!', 'Strong!', 'Like a prince!', 'Beautiful!', 'Quick as a royal runner!'],
+  plain: ['Right!', 'Good!', 'You got it!', 'Yes, keep going!', 'Nice reading!', 'That is it!', 'Look at you go!', 'You are getting stronger!'],
+  three: ['Three in a row!', 'Three in a row! Keep it going!'], five: ['Five in a row! You are on a roll!', 'Five in a row! The whole room is watching!'] };
+function cheer(n, ms, x){ x = x || {}; const last = Q && Q.cheered;
+  if(n && n%10===0) return `${n} in a row of gold! Amazing!`;
+  const pool = x.again ? CHEER.fixed : n===5 ? CHEER.five : n===3 ? CHEER.three : x.twin && Math.random() < .6 ? CHEER.twin : x.word && Math.random() < .6 ? CHEER.word : ms < 2500 ? CHEER.fast : CHEER.plain;
+  const ok = pool.filter(l => l !== last); return ok[Math.floor(Math.random() * ok.length)] || pool[0]; }
 /* THE DASH (FLOW 12-22, the Midbar Dash idea inside the lesson): his own Yanky runs along the road at the top toward the crown.
    Every answer moves him on (never back). A "not yet" puts a rock on the road in front of him; once he reads it right he jumps
    it, and the rock becomes a gold star that stays on the road: what was hard is now something he did. */

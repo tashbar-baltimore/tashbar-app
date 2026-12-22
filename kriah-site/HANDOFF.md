@@ -306,14 +306,14 @@ Other screen tests: `ls kriah-site/tests/play-*.js`. Pictures for your own look:
 - Next: Art Inbox (Drive parentId '1LnxEEeQjSyH_akldye9PqOqn3DpsOq6W', createdTime > '2026-12-18T14:40:00Z') for those 9 names; check each against the order and rules; art/pics webp + catalog row; then quest.js stretch() moves (toes, reach, March back) and gate.js GAMES icons; look at both sizes; issue #1489 comment.
 - Recheck A4: is the Garden's centre a locked "Which picture? Not yet" on day 1? (gate.js `firstOpen` says no; my look may have caught it mid-move.)
 - Waits on: the image account's pictures.
-### GATE FLOW PASS (session_01Ranvkozo5naihC2x6W8TNL, 12-22; branch claude/bold-cray-izautz on claude/kriyah-system; SHIP played before and after)
-- Done: bar.js = the grown-up's ONE place: one key bottom-left on a dark strip on every screen (For grown-ups / Skip the tour / Stop (saved) /
-  a game's Stop; phone: short word), plus one line for the grown-up. The screen's own button stays, invisible, right under the key (tests click it).
-  Grown-up go-buttons (Got it, He said it...) are green on the strip's right end (.qgo.forad); gold is only the boy's (Start, Back).
-- The dash (quest.js dash()): Yanky runs a road at the top to the crown; Not yet drops a rock, his next right answer jumps it and it stays a star;
-  the end card counts the hard ones he got past. Door glide 2.4 -> 1.7 s, gate walk 4.8 -> 3.2 s, doors open 1 s sooner; amber veil, no cream flash.
-- After the lesson the Garden is the one next place (phone: Next-time plaque hidden). Old praise fades before the next card; stretch has a strip line.
-- Pre-existing fails (same on b6ae36a): play-firstminute "Kometz landed" (lesson 1 is Alef+Beis now); play-local "Meet Alef, Beis and Kometz",
-  Veis placement x2, map card, Build locked (timeout). Owners: CURRICULUM/SPINE.
-- NEXT: the Catch end page (plain navy, no key) into the world; the gate's name screen gets the key; the boy's own taps in the lesson
-  (he taps the card to "send" his read?) only with the HoS; stretch stays 5 s (HoS 12-20).
+### GATE (session_01Ranvkon9pZMKxo32rLBRAC, took over 12-22 14:00 UTC; work branch claude/adoring-thompson-5i5md1)
+- DONE 14:50: the two FLOW builds combined (16ca0573): GATE's one grown-up key + strip (bottom-left, bar.js) and its in-lesson
+  road (quest.js dash()); SHIP's Royal Run (dash.js: picture -> letter gates, quiet miss, never counts), one-touch gold way,
+  play-run.js; the faster walks. SHIP's corner (grown.js) is NOT taken (two grown-up places otherwise).
+- Right / Not yet: user rule 12-22 "keep the adult's Right/Not Yet controls in exactly the same place": measured against b6ae36a
+  with the 3D rooms, both FLOW builds moved them (GATE +71 px / phone 45 px up; SHIP -48 px). Now the lesson strip keeps its own
+  layout (within 2 px of b6ae36a, 4 cards, 1366 + 390); on a phone the key and Got it sit just above the strip (82 px).
+- The Run gets the key too ("Skip the run", data-kkbar=skiprun); bar.js line for the Run.
+- Checks: play-run 27 ok, play-doors 26, play-path 17, play-room 24 (all 0 fail). Wider set: see LANES.
+- NEXT: fast-forward claude/kriyah-system to this (pre-live rebuilds), play the pre-live link; then the upgrade queue
+  (the Catch end page into the world, the name screen's key, Run variety, varied chizuk, a land-gate surprise).

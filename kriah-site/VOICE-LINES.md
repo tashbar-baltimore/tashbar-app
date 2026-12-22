@@ -74,7 +74,7 @@ Record the words exactly. A line written with `{...}` is recorded in parts (the 
 | str-march | Royal stretch! March in place, 5 steps! |
 | str-toes | Royal stretch! Touch your toes, then reach the sky! |
 
-### Cheers after a right answer (`quest.js` cheer)
+### Cheers after a right answer (`quest.js` cheer; GATE 12-22: fixed a hard one / beat a look-alike / a whole word / 3 and 5 in a row / fast / plain, never the same twice in a row)
 | id | Words |
 |---|---|
 | cheer-1 | Fast and right! |
@@ -86,6 +86,29 @@ Record the words exactly. A line written with `{...}` is recorded in parts (the 
 | cheer-7 | You got it! |
 | cheer-8 | Yes, keep going! |
 | cheer-gold | {number} in a row of gold! Amazing! (record "in a row of gold! Amazing!"; the numbers 10, 20, 30 ... with the numbers above) |
+| cheer-9 | Yes! |
+| cheer-10 | Quick as a royal runner! |
+| cheer-11 | Nice reading! |
+| cheer-12 | That is it! |
+| cheer-13 | Look at you go! |
+| cheer-14 | You are getting stronger! |
+| cheer-15 | You fixed it! |
+| cheer-16 | You stuck with it, and you got it! |
+| cheer-17 | That one was hard. Not anymore! |
+| cheer-18 | See? You can do hard things! |
+| cheer-19 | You did not give up! |
+| cheer-20 | The look-alike did not fool you! |
+| cheer-21 | Sharp eyes! |
+| cheer-22 | You saw the difference! |
+| cheer-23 | You knew which one it was! |
+| cheer-24 | You read a whole word! |
+| cheer-25 | A real word. You read it! |
+| cheer-26 | Word after word. You are a reader! |
+| cheer-27 | You put it together! |
+| cheer-28 | Three in a row! |
+| cheer-29 | Three in a row! Keep it going! |
+| cheer-30 | Five in a row! You are on a roll! |
+| cheer-31 | Five in a row! The whole room is watching! |
 
 ### Each lesson's opening line (`course.js` SEQ `hook`; the General says it when the lesson opens; "Again today. You can do it!" instead when he repeats a lesson)
 Generated from course.js on 2026-12-17 (67 lessons). **53 of them hold a Hebrew name or word** (column "Hebrew"): the machine voice is silent on those today, so a boy who cannot read hears nothing when those lessons open until they are recorded. They need a reader who says the Hebrew names the Ashkenazi way (Alef, Beis, Kometz ...): the rebbe, or someone he chooses. 
