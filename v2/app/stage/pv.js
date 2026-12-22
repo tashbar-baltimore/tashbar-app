@@ -392,15 +392,15 @@
     var step = function () {
       if (k >= steps.length) { PV.next(it.end || 'Next', done || function () { PV.go(); }); return; }
       var s = steps[k++], add = s.put || 0, take = s.take || 0, t = 0;
-      $('#dmo').insertAdjacentHTML('beforeend', '<li>' + s.line + '</li>'); STAGE.speak(s.line);
+      $('#dmo').insertAdjacentHTML('beforeend', '<li>' + s.line + '</li>'); if (!(STAGE.skipOn && STAGE.skipOn())) STAGE.speak(s.line); var scr = window.__pv;
       var one = function () {
         if (add > 0) { st.n++; st.fresh = st.n - 1; add--; } else if (take > 0) { var live = []; for (var i = 0; i < st.n; i++) if (!st.gone[i]) live.push(i); st.gone[live[live.length - 1]] = 1; take--; }
-        else { setTimeout(step, 900); return; }
+        else { if (window.__pv === scr) STAGE.whenQuiet(step, 900); return; }   /* the next line waits until this one is said (COORD proof) */
         STAGE.tone([[520 + st.n * 25, .05, .08, 'triangle']]); PV.scenePieces(it, st); setTimeout(one, 420); };
       setTimeout(one, 700);
     };
     if (it.tap) PV.next('Show me', function () { $('#nav').innerHTML = ''; step(); });
-    else { $('#nav').innerHTML = ''; setTimeout(step, 600); }
+    else { $('#nav').innerHTML = ''; STAGE.whenQuiet(step, 600); }
   };
   /* a coordinate grid drawn over the scene picture (seat M2, g6-math quad7: the fair yard from above). o = { box: [x0, y0, x1, y1] in % of the
      scene (where the lines from min to max sit), min, max, pts: [[x, y, label]], pins: [[x, y, src]] (pictures standing on points),
@@ -1263,7 +1263,7 @@
           finish(okS, got, e.currentTarget, it.why); };
       };
       onSc = it.at ? $('#pvspots') : null; if (onSc && $('#pvsc')) $('#pvsc').classList.add('asking'); if (onSc && $('#spw')) $('#spw').parentNode.classList.add('pv-sponsc');   /* boxes are on the scene: a smaller clue picture and tiles keep Check on the screen (review 2026-12-20) */   /* after PV.show: the scene of THIS screen */
-      drawSp(); setTimeout(function () { STAGE.speak(hear); }, 450); return;
+      drawSp(); STAGE.whenQuiet(function () { STAGE.speak(hear); }, 450); return;   /* the word comes after the instruction is said (COORD proof) */
     }
     if (it.kind === 'sort') {   /* WORD STUDY: sort word cards into piles. Tap a card, then its pile (tap a card in a pile to take it back); Check when every card is in a pile.
          it.bins = pile names; it.cards = [[word, pile index], ...]. No right or wrong shows until Check. */
