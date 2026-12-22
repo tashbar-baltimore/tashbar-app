@@ -4,12 +4,13 @@
  "supersedes": [
   "kread-r21-46-fresh.json"
  ],
- "looked": "Commit cdaaaca68: the full diff of v2/app/k-read/kr-unit.js and mk.js, traced per lesson (which act each Together, Try it and check screen calls, which pictures survive BAN, what each spoken line says). The 8 newly used library pictures and ship, quilt, painting, drum, ant, gum side by side (/tmp/claude-0/s/052892344217/scratchpad/kr/sheets/pics2.png). No new screenshots (the robot run was not ready): layout and phone scores carry over from the first review where the screen did not change. Checked r1-r20 against every shared change: not made worse (BAN adds only remove boat from CLAP[1]; the WE[i % n] change gives r1 and r10 a different second Together, not a repeat; LPOOL applies only from r21; findWord falls back to hearLetter, not letterSort). Second pass: the uncommitted working-tree diff of kr-unit.js, mk.js and the rebuilt r43.js and r45.js, checked for the 3 must_fix.",
+ "looked": "Commit cdaaaca68: the full diff of v2/app/k-read/kr-unit.js and mk.js, traced per lesson (which act each Together, Try it and check screen calls, which pictures survive BAN, what each spoken line says). The 8 newly used library pictures and ship, quilt, painting, drum, ant, gum side by side (/tmp/claude-0/s/052892344217/scratchpad/kr/sheets/pics2.png). No new screenshots (the robot run was not ready): layout and phone scores carry over from the first review where the screen did not change. Checked r1-r20 against every shared change: not made worse (BAN adds only remove boat from CLAP[1]; the WE[i % n] change gives r1 and r10 a different second Together, not a repeat; LPOOL applies only from r21; findWord falls back to hearLetter, not letterSort). Second pass: the uncommitted working-tree diff of kr-unit.js, mk.js and the rebuilt r43.js and r45.js, checked for the 3 must_fix. Third pass: commit 4da3de8c7 (the second Watch me block in kr-unit.js), its first screen at 1366 and 390 for all 17 lessons (/tmp/claude-0/s/052892344217/scratchpad/rrp/k5/k-read/rNN-*-teach2.png; only the start state was saved, so the step lines were checked from the code). Fourth pass: the uncommitted kr-unit.js diff after the second-Watch-me fixes, traced per lesson, including the r1-r20 lessons the same block now reaches. Fifth pass: kr-unit.js lines 446 and 454 after the r40 and r19 fixes.",
  "common": [
   "FIXED in the working tree after the re-review: 'ship' (a sailboat) is on BAN and out of VOW.i and DIG.sh; one leftover in the digraph reteach list (should_fix r43).",
   "RIME still holds ['boat','goat'], so rhyme/rhymeSort in r2 can still show the sailboat (not new; the voice says 'boat'). For consistency, filter RIME through BAN or keep boat there with a written exception.",
   "Letters with one picture (u, z) and two (j, v, y) still repeat their picture; acceptable until the ordered art arrives.",
-  "Not done, as the coordinator said: small scene places (r25, r43, r46)."
+  "Not done, as the coordinator said: small scene places (r25, r43, r46).",
+  "Second Watch me (4da3de8c7): the letter version (r22-r25, r29) says 'It goes here / there' with no piles on screen, and r41 says 'I put it on the cat' (the task is the picture onto the sentence). The other 11 are right. At 390 the coin and confetti burst from the Together before still sits over the pictures and Show me (stage issue already in the r1-20 review)."
  ],
  "lessons": {
   "k-read/r21": {
@@ -52,7 +53,8 @@
    "should_fix": [
     "rock may be called 'stone'; watch for it."
    ],
-   "verdict": "PASS"
+   "verdict": "PASS",
+   "teach2": "Second Watch me (commit 4da3de8c7): rabbit, ring, umbrella in a row. The pictures are right and clear (ring starts like rabbit; umbrella does not), no BAN picture, no letter name spoken. FIXED (working tree): lines are now '<Yes>. It starts like <key>.' / '<Other>. It does not start like <key>.'; no here/there."
   },
   "k-read/r23": {
    "scores": {
@@ -72,7 +74,8 @@
    "should_fix": [
     "r23's rotation puts two() twice in a row (Try it 3 and 4: P[7] falls back to two() when there are no words, then P[0] is two()). Swap P[7]'s fallback to shapeSort or findStart."
    ],
-   "verdict": "PASS"
+   "verdict": "PASS",
+   "teach2": "Second Watch me (commit 4da3de8c7): horse, hammer, rabbit in a row. The pictures are right and clear (hammer starts like horse; rabbit does not), no BAN picture, no letter name spoken. FIXED (working tree): lines are now '<Yes>. It starts like <key>.' / '<Other>. It does not start like <key>.'; no here/there."
   },
   "k-read/r24": {
    "scores": {
@@ -90,7 +93,8 @@
    ],
    "must_fix": [],
    "should_fix": [],
-   "verdict": "PASS"
+   "verdict": "PASS",
+   "teach2": "Second Watch me (commit 4da3de8c7): bee, bell, horse in a row. The pictures are right and clear (bell starts like bee; horse does not), no BAN picture, no letter name spoken. FIXED (working tree): lines are now '<Yes>. It starts like <key>.' / '<Other>. It does not start like <key>.'; no here/there."
   },
   "k-read/r25": {
    "scores": {
@@ -109,7 +113,8 @@
    "should_fix": [
     "feather still reads as quill; 'reads' world places still small at 390 (not done, as the coordinator said)."
    ],
-   "verdict": "PASS"
+   "verdict": "PASS",
+   "teach2": "Second Watch me (commit 4da3de8c7): fish, fan, bee in a row. The pictures are right and clear (fan starts like fish; bee does not), no BAN picture, no letter name spoken. FIXED (working tree): lines are now '<Yes>. It starts like <key>.' / '<Other>. It does not start like <key>.'; no here/there."
   },
   "k-read/r26": {
    "scores": {
@@ -191,7 +196,8 @@
     "r29's rotation starts with P[7] (no words, falls back to two()) then P[0] two(), so Try it 1 and 2 are both two() (we1 is two() as well). Same fix as r23.",
     "kettle may still sit in a k pile next to w (may be called teapot)."
    ],
-   "verdict": "PASS"
+   "verdict": "PASS",
+   "teach2": "Second Watch me (commit 4da3de8c7): web, window, van in a row. The pictures are right and clear (window starts like web; van does not), no BAN picture, no letter name spoken. FIXED (working tree): lines are now '<Yes>. It starts like <key>.' / '<Other>. It does not start like <key>.'; no here/there."
   },
   "k-read/r30": {
    "scores": {
@@ -274,7 +280,8 @@
    "should_fix": [
     "Two acts only (abcOrder, nameHear)."
    ],
-   "verdict": "PASS"
+   "verdict": "PASS",
+   "teach2": "Second Watch me: d, b, p, then 'I hear the name. B. I find the letter named B. Here it is.' Right (a names lesson, so the name is the lesson) and it is the nameHear task he does next."
   },
   "k-read/r34": {
    "scores": {
@@ -291,7 +298,8 @@
    "should_fix": [
     "capSort is most of the lesson."
    ],
-   "verdict": "PASS"
+   "verdict": "PASS",
+   "teach2": "Second Watch me: T, T t, S s. Right, plain, and it is the capSort task."
   },
   "k-read/r35": {
    "scores": {
@@ -314,7 +322,8 @@
     "gum (a pack of gum) is still hard to name in the u pile.",
     "The i pile has one picture (fish); add the ordered i pictures."
    ],
-   "verdict": "PASS"
+   "verdict": "PASS",
+   "teach2": "Second Watch me: map (middle like the start of apple), fox (middle like the start of octopus). Right pictures, no BAN, no letter names. FIXED: 'It goes on the apple.' / 'It goes on the octopus.'"
   },
   "k-read/r36": {
    "scores": {
@@ -334,7 +343,8 @@
    "should_fix": [
     "Word labels on the plates are small at 1366."
    ],
-   "verdict": "PASS"
+   "verdict": "PASS",
+   "teach2": "Second Watch me now reads 'cat' sound by sound (cat, apple, tent pictures), then 'cat!'. Right; different from r40."
   },
   "k-read/r37": {
    "scores": {
@@ -351,9 +361,11 @@
    ],
    "must_fix": [],
    "should_fix": [
-    "count ear cards still look alike; half the lesson is that one screen."
+    "count ear cards still look alike; half the lesson is that one screen.",
+    "The boxes are still small at both sizes."
    ],
-   "verdict": "PASS"
+   "verdict": "PASS",
+   "teach2": "Second Watch me: 'tent' as four small boxes, each sound said. FIXED: ends 'Tent has four sounds: four boxes.'"
   },
   "k-read/r38": {
    "scores": {
@@ -411,7 +423,8 @@
    "should_fix": [
     "Word labels small at 1366."
    ],
-   "verdict": "PASS"
+   "verdict": "PASS",
+   "teach2": "Second Watch me now reads 'web' (the word list keeps only words whose every letter has a sound line, so fox is out): web, egg, bee pictures, then 'web!' with the web picture. Right; no 'undefined' line; different from r36 (cat)."
   },
   "k-read/r41": {
    "scores": {
@@ -430,7 +443,8 @@
    "should_fix": [
     "Cats still on many screens."
    ],
-   "verdict": "PASS"
+   "verdict": "PASS",
+   "teach2": "Second Watch me: 'The cat sat.' and the cat picture. FIXED: 'It is about a cat. I put the picture of the cat on the sentence.'"
   },
   "k-read/r42": {
    "scores": {
@@ -447,7 +461,8 @@
    ],
    "must_fix": [],
    "should_fix": [],
-   "verdict": "PASS"
+   "verdict": "PASS",
+   "teach2": "Second Watch me: hat ('I can touch it. It is a thing.') and the reading boy ('Read. I can do it.'). Right, plain, and it is the thing-or-action sort."
   },
   "k-read/r43": {
    "scores": {
@@ -467,9 +482,11 @@
    "should_fix": [
     "ch (chair, cheese) and th (thumb) still wait for art; the lesson still recycles about six pictures.",
     "Word labels cut on the mirror places at 1366 (not done).",
-    "The reteach list for digraph (kr-unit.js line 461) still shows ['ship', 'chair', 'thumb']; the voice names it so a boy is not misled, but BAN says never a card: use 'shoe' or 'shell'."
+    "The reteach list for digraph (kr-unit.js line 461) still shows ['ship', 'chair', 'thumb']; the voice names it so a boy is not misled, but BAN says never a card: use 'shoe' or 'shell'.",
+    "The first Watch me still says 'Chair. c and h say ch.' (the voice may spell ch); say 'Chair. c and h make one sound, like the start of chair.'"
    ],
-   "verdict": "PASS"
+   "verdict": "PASS",
+   "teach2": "Second Watch me: shoe 'starts with shh, like shell', cheese 'starts with ch, like chair'. Right pictures, no BAN. FIXED: 'Shoe. It starts like shell.' / 'Cheese. It starts like chair.'"
   },
   "k-read/r44": {
    "scores": {
@@ -486,7 +503,8 @@
    "should_fix": [
     "The six sentences are still not one story; sentence labels small on the sleds."
    ],
-   "verdict": "PASS"
+   "verdict": "PASS",
+   "teach2": "Second Watch me: 'We see ducks.' and the ducks picture, 'This picture shows it.' Right; it is the sentence-to-picture task."
   },
   "k-read/r45": {
    "scores": {
@@ -504,7 +522,8 @@
    ],
    "must_fix": [],
    "should_fix": [],
-   "verdict": "PASS"
+   "verdict": "PASS",
+   "teach2": "Second Watch me: 'Eli gets a jar.' and the jar. Right; no BAN."
   },
   "k-read/r46": {
    "scores": {
@@ -521,7 +540,16 @@
    "should_fix": [
     "4-word 'Make the sentence' still squeezes into small places on the shelf (not done)."
    ],
-   "verdict": "PASS"
+   "verdict": "PASS",
+   "teach2": "Second Watch me: 'He sees a hat.' and the hat. Right."
+  }
+ },
+ "outside_scope": {
+  "k-read/r19": {
+   "must_fix": [],
+   "note": "The block also adds a second Watch me to r6-r8, r11-r14, r16-r18 and r20; I checked their lines from the code and they are right (e.g. r6 'Ant. It starts like apple. / Sun. It does not start like apple.', r14 'Sit has three sounds: three boxes.'). Should-fix: r7 uses teapot (the t picture with 'pot' in it, flagged in the r1-20 review) as its 'starts like tent' picture.",
+   "verdict": "PASS",
+   "fixed": "kr-unit.js line 446: 'other' now also skips same(x, L), so r19 skips c and picks o: 'Octopus. It does not start like kite.' Right. r18 and r20 unchanged (octopus, kite)."
   }
  }
 }
