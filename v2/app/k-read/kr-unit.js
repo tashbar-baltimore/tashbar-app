@@ -374,7 +374,8 @@
       var n = 0; it.cards = it.cards.map(function (c) { var m = /data-krsay="([^"]+)"/.exec(c[0]); if (!m || c[0].indexOf('krau') >= 0) return c; n++; return [ear(m[1]), c[1]]; });
       if (n) it.say = 'No pictures now. Listen. ' + it.say; return it; };
     var checkSet = function () { return [0, 1, 2, 3, 4, 5].map(function (k) { return gen(C.kind === 'letter' || C.kind === 'first' ? (k + 3) % 6 : k); }); };
-    var SHORT = function () { var h = PV.half && PV.half(); return !!(SCN && h && h.ready); };
+    var SHORT = function () { if (!SCN) return false; var nh = window.__noHalf; window.__noHalf = false;   /* WSK1-VERIFY 2026-12-22: decide as a student's page does, so the robot play (which sets __noHalf to stay in the lesson) and the reviews of its screens see the short try a student gets, not the 3 levels */
+      try { var h = PV.half && PV.half(); return !!(h && h.ready); } finally { window.__noHalf = nh; } };
 
     /* "Watch me": steps shown one at a time, each said (no letter alone in a spoken line) */
     var watch = function (sc, title, steps) { var k = 0;
@@ -384,7 +385,7 @@
     var pc = function (w) { return '<img src="' + PIC[w] + '" alt="">'; };
     var TEACH = C.teach || ({
       letter: [{ title: 'Watch me. Meet a new letter.', steps: [{ html: '<b>' + L + '</b>', line: 'This is a new letter.' }, { html: pc(KEY[L]), line: likeLine(L) },
-        { html: pc((FIRST[L] || []).filter(function (w) { return w !== KEY[L]; })[0]), line: (FIRST[L] || ['']).filter(function (w) { return w !== KEY[L]; })[0] + ' starts the same way.' }].concat(L === 'k' && KN.indexOf('c') >= 0 ? [{ html: '<div class="krrow">' + pc('kite') + '<b class="krsent">k</b>' + pc('cat') + '<b class="krsent">c</b></div>', line: 'Kite. Cat. They start with the same sound. Two letters can make it: k and c.' }] : []) }],   /* review 7: k and c sound the same */
+        ].concat((FIRST[L] || []).filter(function (w) { return w !== KEY[L] && PIC[w]; }).slice(0, 1).map(function (w) { return { html: pc(w), line: w + ' starts the same way.' }; })).concat(L === 'k' && KN.indexOf('c') >= 0 ? [{ html: '<div class="krrow">' + pc('kite') + '<b class="krsent">k</b>' + pc('cat') + '<b class="krsent">c</b></div>', line: 'Kite. Cat. They start with the same sound. Two letters can make it: k and c.' }] : []) }],   /* review 7: k and c sound the same */
       first: [{ title: 'Watch me. Listen to the start.', steps: [{ html: pc('sun'), line: 'Sun. sss... un. Sun starts with sss.' }, { html: pc('sock'), line: 'Sock. sss... ock. Sock starts with sss too.' }, { html: pc('moon'), line: 'Moon. mmm... oon. Moon starts with mmm. Not the same!' }] }],
       rhyme: [{ title: 'Watch me. Rhymes end the same.', steps: [{ html: pc('cat'), line: 'Cat.' }, { html: pc('hat'), line: 'Hat. Cat, hat: they end the same. They rhyme!' }, { html: pc('sun'), line: 'Sun. Cat, sun: they do not end the same.' }] }],
       claps: [{ title: 'Watch me. Clap each part.', steps: [{ html: pc('cat'), line: 'Cat. One clap.' }, { html: pc('apple'), line: 'Ap, ple. Two claps.' }, { html: pc('banana'), line: 'Ba, na, na. Three claps.' }] }],
