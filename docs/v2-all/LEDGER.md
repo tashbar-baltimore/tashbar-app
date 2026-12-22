@@ -34,7 +34,7 @@ Seats are from STATUS.md (sections F, H). Grammar, Writing, Science, History and
 | Grammar, capitals and punctuation | 5 | 68 | 54 | 18 | 32 | 51 | 48 | 48 | no seat yet |
 | Grammar, capitals and punctuation | 6 | 40 | 40 | 29 | 35 | 40 | 40 | 40 | no seat yet |
 | Reading comprehension | 1 | 6 | 6 | 0 | 0 | 5 | 3 | 3 | A8/J3 (Review Rooms) |
-| Reading comprehension | 2 | 12 | 10 | 0 | 0 | 10 | 0 | 0 | A8/J3 (Review Rooms) |
+| Reading comprehension | 2 | 12 | 12 | 0 | 0 | 12 | 2 | 0 | A8/J3 (Review Rooms) |
 | Reading comprehension | 3 | 16 | 16 | 9 | 9 | 16 | 9 | 9 | A8/J3 (Review Rooms) |
 | Reading comprehension | 4 | 17 | 17 | 8 | 8 | 17 | 8 | 8 | A8/J3 (Review Rooms) |
 | Reading comprehension | 5 | 14 | 10 | 0 | 0 | 10 | 3 | 0 | A8/J3 (Review Rooms) |
@@ -46,7 +46,7 @@ Seats are from STATUS.md (sections F, H). Grammar, Writing, Science, History and
 | Science (Niflaos HaBorei) | 1-8 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | no seat yet |
 | History and geography | 2-8 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | no seat yet |
 | Financial literacy | 6-8 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | no seat yet |
-| **All** | | **781** | **758** | **494** | **550** | **751** | **621** | **620** | |
+| **All** | | **781** | **760** | **494** | **550** | **753** | **623** | **620** | |
 
 ## MONDAY: what is left in every required unit (finish 2026-12-28)
 
@@ -80,14 +80,14 @@ Required: Math, Word Study and Spelling, Grammar, capitals and punctuation, Read
 | Grammar, capitals and punctuation | 5 | 68 | 14 | 3 | 29 | 7 | 15 |
 | Grammar, capitals and punctuation | 6 | 40 | 0 | 0 | 6 | 19 | 15 |
 | Reading comprehension | 1 | 6 | 1 | 0 | 0 | 5 | 0 |
-| Reading comprehension | 2 | 12 | 2 | 0 | 0 | 10 | 0 |
+| Reading comprehension | 2 | 12 | 0 | 0 | 2 | 10 | 0 |
 | Reading comprehension | 3 | 16 | 0 | 0 | 0 | 16 | 0 |
 | Reading comprehension | 4 | 17 | 0 | 0 | 0 | 17 | 0 |
 | Reading comprehension | 5 | 14 | 4 | 0 | 1 | 9 | 0 |
 | Reading comprehension | 6 | 13 | 0 | 0 | 0 | 13 | 0 |
 | Reading comprehension | 7 | 12 | 0 | 0 | 4 | 8 | 0 |
 | Reading comprehension | 8 | 12 | 0 | 0 | 5 | 7 | 0 |
-| **All required** | | **776** | **21** | **3** | **117** | **486** | **149** |
+| **All required** | | **776** | **19** | **3** | **119** | **486** | **149** |
 
 **Not required for Monday:** Writing 4 (1), Writing 6 (1), Science (Niflaos HaBorei) 1-8 (1), History and geography 2-8 (1), Financial literacy 6-8 (1). Not in the Monday core (the Royal Road order, HoS 2026-12-20 decision 4: math, word study and spelling, grammar, reading comprehension). Listed, never dropped. HOS QUESTION: are Writing, Science, History and Financial literacy out of the Monday core?
 
@@ -149,7 +149,7 @@ Required: Math, Word Study and Spelling, Grammar, capitals and punctuation, Read
 | GR6-VERIFY | Grammar, capitals and punctuation | 6 | VERIFY (look) | 15 | GR-FIX session_019CjfB6LkQVzEZfxBe8PKG8 | GR-BUILD (fresh reviewer agent) | 2026-12-27 | `grammar/g6-16` `grammar/g6-17` `grammar/g6-18` `grammar/g6-19` `grammar/g6-21` `grammar/g6-22` `grammar/g6-23` `grammar/g6-25` `grammar/g6-26` `grammar/g6-27` `grammar/g6-28` `grammar/g6-29` `grammar/g6-30` `grammar/g6-33` `grammar/g6-34` |
 | RD1-BUILD-RD-CORE | Reading comprehension | 1 | BUILD | 1 | RD-CORE (session_01XZmJ1bhUQE5MBBdj2xMxA1 (branch claude/core-rd, merged into v2-all 81d040bb3): the 51 Review Room pages reading/t00NN and the r1-r6 pages (rd-unit.js)) | RD-FIX | 2026-12-25 | `T-0002` |
 | RD1-VERIFY-RD-CORE | Reading comprehension | 1 | VERIFY (checks) | 5 | RD-CORE (session_01XZmJ1bhUQE5MBBdj2xMxA1 (branch claude/core-rd, merged into v2-all 81d040bb3): the 51 Review Room pages reading/t00NN and the r1-r6 pages (rd-unit.js)) | RD-FIX | 2026-12-26 | `reading/r1-1` `reading/r1-2` `reading/r1-3` `reading/r1-4` `reading/r1-5` |
-| RD2-BUILD-RD-BUILD | Reading comprehension | 2 | BUILD | 2 | RD-BUILD (session_011zsETHq1c8ruE8eJ72u3hB (RD-BUILD-2A; took over RD-BUILD session_019CjfB7TnqrweK5ngBHPyJm, quiet since 02:53, at 06:10 UTC 2026-12-22): RDG.L02.03, RDG.L02.05) | RD-FIX | 2026-12-25 | `RDG.L02.03` `RDG.L02.05` |
+| RD2-FIX-RD-CORE | Reading comprehension | 2 | FIX | 2 | RD-CORE (session_01XZmJ1bhUQE5MBBdj2xMxA1 (branch claude/core-rd, merged into v2-all 81d040bb3): the 51 Review Room pages reading/t00NN and the r1-r6 pages (rd-unit.js)) | RD-FIX | 2026-12-25 | `reading/r2-3` `reading/r2-5` |
 | RD2-VERIFY-RD-CORE | Reading comprehension | 2 | VERIFY (checks) | 10 | RD-CORE (session_01XZmJ1bhUQE5MBBdj2xMxA1 (branch claude/core-rd, merged into v2-all 81d040bb3): the 51 Review Room pages reading/t00NN and the r1-r6 pages (rd-unit.js)) | RD-FIX | 2026-12-26 | `reading/r2-1` `reading/r2-2` `reading/t0044` `reading/t0001` `reading/t0009` `reading/t0016` `reading/t0023` `reading/t0030` `reading/t0037` `reading/t0044` |
 | RD3-VERIFY-RD-CORE | Reading comprehension | 3 | VERIFY (checks) | 16 | RD-CORE (session_01XZmJ1bhUQE5MBBdj2xMxA1 (branch claude/core-rd, merged into v2-all 81d040bb3): the 51 Review Room pages reading/t00NN and the r1-r6 pages (rd-unit.js)) | RD-FIX | 2026-12-26 | `reading/r3-1` `reading/r3-2` `reading/r3-3` `reading/r3-4` `reading/r3-5` `reading/r3-6` `reading/r3-7` `reading/r3-8` `reading/r3-9` `reading/t0003` `reading/t0010` `reading/t0017` `reading/t0024` `reading/t0031` `reading/t0038` `reading/t0045` |
 | RD4-VERIFY-RD-CORE | Reading comprehension | 4 | VERIFY (checks) | 17 | RD-CORE (session_01XZmJ1bhUQE5MBBdj2xMxA1 (branch claude/core-rd, merged into v2-all 81d040bb3): the 51 Review Room pages reading/t00NN and the r1-r6 pages (rd-unit.js)) | RD-FIX | 2026-12-26 | `reading/r4-1` `reading/r4-2` `reading/r4-3` `reading/r4-4` `reading/r4-5` `reading/r4-6` `reading/r4-7` `reading/r4-8` `reading/t0006` `reading/t0011` `reading/t0018` `reading/t0025` `reading/t0032` `reading/t0039` `reading/t0046` `reading/t0051` `reading/t0052` |
@@ -168,10 +168,10 @@ Required: Math, Word Study and Spelling, Grammar, capitals and punctuation, Read
 | Next step | Rungs |
 |---|---|
 | a person looks at 1366 and phone size | 479 |
-| fix the rules it fails | 128 |
+| fix the rules it fails | 130 |
 | run the rules check (audit.py) | 84 |
 | move onto the shared stage (a reading/ page), then the rules check | 52 |
-| write and build the lesson | 23 |
+| write and build the lesson | 21 |
 | fix the play test | 15 |
 
 ## Math, Kindergarten
@@ -491,8 +491,8 @@ Required: Math, Word Study and Spelling, Grammar, capitals and punctuation, Read
 | WS.G1.U15 | r-controlled vowels | `/g1-words/ws15.html` | yes | meets | yes, none below 3 | yes: Snowline | yes | yes (robot, 2026-12-22) | **VERIFY (look)** | rules 59bedcfe5, play d1751667e: kept, files unchanged | a person looks at 1366 and phone size | WS1 |
 | WS.G1.U16 | Diphthongs ou, ow, oi, oy | `/g1-words/ws16.html` | yes | meets | yes, none below 3 | yes: Snowline | yes | yes (robot, 2026-12-22) | **VERIFY (look)** | rules 59bedcfe5, play d1751667e: kept, files unchanged | a person looks at 1366 and phone size | WS1 |
 | WS.G1.U16B | oo (moon, book) | `/g1-words/ws16b.html` | yes | meets | yes, none below 3 | yes: Snowline | yes | yes (robot, 2026-12-22) | **VERIFY (look)** | rules 59bedcfe5, play d1751667e: kept, files unchanged | a person looks at 1366 and phone size | WS1 |
-| WS.G1.R22 | two-part words (sunset, napkin) | `/g1-words/parts.html` | yes | meets | yes, none below 3 | yes: Snowline | yes | yes (robot, 2026-12-22) | **VERIFY (look)** | rules 773b71526, play 65ab32c82: kept, files unchanged | a person looks at 1366 and phone size | WS1 |
-| WS.G1.R23 | endings -s, -ing, -ed | `/g1-words/ends.html` | yes | meets | yes, none below 3 | yes: Snowline | yes | yes (robot, 2026-12-22) | **VERIFY (look)** | rules 773b71526, play 65ab32c82: kept, files unchanged | a person looks at 1366 and phone size | WS1 |
+| WS.G1.R22 | two-part words (sunset, napkin) | `/g1-words/parts.html` | yes | meets | yes, none below 3 | yes: Snowline | yes | yes (robot, 2026-12-22) | **VERIFY (look)** | rules 4821f3ca5, play 65ab32c82: kept, files unchanged | a person looks at 1366 and phone size | WS1 |
+| WS.G1.R23 | endings -s, -ing, -ed | `/g1-words/ends.html` | yes | meets | yes, none below 3 | yes: Snowline | yes | yes (robot, 2026-12-22) | **VERIFY (look)** | rules 4821f3ca5, play 65ab32c82: kept, files unchanged | a person looks at 1366 and phone size | WS1 |
 
 ## Word Study and Spelling, Grade 2
 
@@ -980,9 +980,9 @@ Required: Math, Word Study and Spelling, Grammar, capitals and punctuation, Read
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | RDG.L02.01 | Who, what, where, when, and show where it says so | `/reading/r2-1.html` | yes | — | — | yes: The Word Tower | — | — | **VERIFY (checks)** | rules never run; never played | run the rules check (audit.py) | A8/J3 (Review Rooms) |
 | RDG.L02.02 | Why did he do it? The reason in the story | `/reading/r2-2.html` | yes | — | — | yes: The Word Tower | — | — | **VERIFY (checks)** | rules never run; never played | run the rules check (audit.py) | A8/J3 (Review Rooms) |
-| RDG.L02.03 | Retell a Chazal story in order (Choni, Gam Zu) |  | no | — | — | named, not wired: The Word Tower (key words) | — | — | **BUILD** | not written | write and build the lesson | A8/J3 (Review Rooms) |
+| RDG.L02.03 | Retell a Chazal story in order (Choni, Gam Zu) | `/reading/r2-3.html` | yes | FAILS 1: NEVER BEND independent review, no score below 3: none yet | missing or below 3 | yes: The Word Tower | yes | — | **FIX** | FAILS 1: NEVER BEND independent review, no score below 3: none yet | fix the rules it fails | A8/J3 (Review Rooms) |
 | RDG.L02.04 | A new word from the words around it | `/reading/t0044.html` | yes | — | — | yes: The Word Tower | — | — | **VERIFY (checks)** | rules never run; never played | run the rules check (audit.py) | A8/J3 (Review Rooms) |
-| RDG.L02.05 | The lesson of a middos story (lashon hara, shiluach haken) |  | no | — | — | named, not wired: The Word Tower (key words) | — | — | **BUILD** | not written | write and build the lesson | A8/J3 (Review Rooms) |
+| RDG.L02.05 | The lesson of a middos story (lashon hara, shiluach haken) | `/reading/r2-5.html` | yes | FAILS 1: NEVER BEND independent review, no score below 3: none yet | missing or below 3 | yes: The Word Tower | yes | — | **FIX** | FAILS 1: NEVER BEND independent review, no score below 3: none yet | fix the rules it fails | A8/J3 (Review Rooms) |
 |  | Who took the pink cupcake? Who, what, where, when | `/reading/t0001.html` | yes | — | — | yes: The Word Tower | — | — | **VERIFY (checks)** | rules never run; never played | move onto the shared stage (a reading/ page), then the rules check | A8/J3 (Review Rooms) |
 |  | Retell It: the whole story and its lesson | `/reading/t0009.html` | yes | — | — | yes: The Word Tower | — | — | **VERIFY (checks)** | rules never run; never played | move onto the shared stage (a reading/ page), then the rules check | A8/J3 (Review Rooms) |
 |  | When Trouble Comes: how each boy responds | `/reading/t0016.html` | yes | — | — | yes: The Word Tower | — | — | **VERIFY (checks)** | rules never run; never played | move onto the shared stage (a reading/ page), then the rules check | A8/J3 (Review Rooms) |

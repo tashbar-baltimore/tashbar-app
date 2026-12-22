@@ -1328,16 +1328,16 @@
   "due": "2026-12-26"
  },
  {
-  "id": "RD2-BUILD-RD-BUILD",
+  "id": "RD2-FIX-RD-CORE",
   "sn": "Reading comprehension",
   "g": "2",
-  "m": "BUILD",
+  "m": "FIX",
   "n": 2,
   "ids": [
-   "RDG.L02.03",
-   "RDG.L02.05"
+   "reading/r2-3",
+   "reading/r2-5"
   ],
-  "owner": "RD-BUILD",
+  "owner": "RD-CORE",
   "rev": "RD-FIX",
   "due": "2026-12-25"
  },
