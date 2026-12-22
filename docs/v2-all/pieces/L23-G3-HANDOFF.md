@@ -37,7 +37,8 @@ Fixed after review 8 (589fa0ce1, eb39917a2):
 - est2: Done "Round first. Then check if the answer makes sense."; hook "Sam adds the coins. Is 1,008 about right?"; grower "My estimates"; mat shorter, no "box"/"tray" labels; answer cards two a row; Who's right cards small.
 - frac3b: "?/6" on the empty bar, "Level 3: find the same share", small Who's right cards. frac3c: plain hook and hint.
 - Stage (pv.js `PV.lock`): when an item ends, its shut number pad is hidden, so the why line and Next stay in view at 768 (every lesson with a pad). The same after a played Watch me.
-Next, in order:
+Since: recorded all 14 at eb39917a2; review 9 passed word3 (13 of 14 pass); est2 fixed for review 9 (one name, close taught, take-away slips) at 2441f87ae; a played Watch me hides its shut mat buttons. Seat L23-G3 also took REV-M3 (MONDAY row): rev-m3-1 + fixes; round 2 review of est2 + div1, div4, time3 running (files l23g3-s1-fresh10.json, rev-m3-2.json).
+Old list:
 1. Record the full run of the 14 at eb39917a2 (scratchpad aud18/play20, screens rev18) with audit.py and `ledger.js --play eb39917a2`; run a few other seats' pad lessons (g3 div1, times1; g2) once to see the PV.lock change is harmless.
 2. Fresh review 9 on est2 and word3 (new reviewer, screens rev18).
 3. Still open: est2 screens 800-920 px at 1366 (the mat Watch me, we1, teach3); frac3c board covers the challah; frac3e `fair` is a plain pick.
