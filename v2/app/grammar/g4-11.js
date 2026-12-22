@@ -65,7 +65,7 @@ GRU({
   levels: ['Level 1: find whose it is', 'Level 2: pick the right word', 'Level 3: build it right'],
   L1: [
     T('Two lamps lit Zeidys attic and Avrumis map.', ['Zeidys', 'Avrumis'], NEEDT, 'The attic belongs to Zeidy: <b>Zeidy\'s</b>. The map belongs to Avrumi: <b>Avrumi\'s</b>. <b>Lamps</b> is just more than one.'),
-    T('Nossons gloves sat on Dovids desk.', ['Nossons', 'Dovids'], NEEDT, 'The gloves belong to Nosson: <b>Nosson\'s</b>. The desk belongs to Dovid: <b>Dovid\'s</b>.'),
+    T('Nosson filled the babys bottle from two cups.', ['babys'], NEEDT, 'The bottle belongs to the baby: <b>baby\'s</b>. Nothing belongs to <b>Nosson</b> here. <b>Cups</b> is just more than one.'),
     T('The boys found two keys under Zeidys box and Yehudas bag.', ['Zeidys', 'Yehudas'], NEEDT, 'The box belongs to Zeidy: <b>Zeidy\'s</b>. The bag belongs to Yehuda: <b>Yehuda\'s</b>. <b>Boys</b> and <b>keys</b>: just more than one.'),
     T('Avrumi put the mens caps on Zeidys bed.', ['mens', 'Zeidys'], NEEDT, 'The caps belong to the men: <b>men\'s</b> (men has no s). The bed belongs to Zeidy: <b>Zeidy\'s</b>. Nothing belongs to <b>Avrumi</b> or the <b>caps</b> here.'),
     So(SORT, BINS, [['Zeidys box', 0], ['the two boys hats', 1], ['two boxes', 2], ['Yehudas map', 0]], 'Belongs to one: <b>Zeidy\'s, Yehuda\'s</b>. Belongs to many boys: <b>boys\'</b>. Just more than one: <b>boxes</b>.'),
