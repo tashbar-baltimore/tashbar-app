@@ -64,7 +64,7 @@ GRU({
   ],
   levels: ['Level 1: the parts of the mashal', 'Level 2: match each part', 'Level 3: why they are alike'],
   L1: [
-    T(CH[2], ['spotted'], 'What did the lame guard do with his eyes? Tap it.', 'The lame guard <b>spotted</b> the ripe figs.'),
+    T(CH[2], ['spotted'], 'The lame guard ___ the ripe figs. Tap it.', 'The lame guard <b>spotted</b> the ripe figs.'),
     T(CH[2], ['strong'], 'How were the blind guard\'s legs? Tap it.', 'The blind guard had <b>strong</b> legs. He could walk.'),
     T(CH[3], ['shoulders'], 'Where did the lame guard ride? Tap it.', 'He rode on the blind guard\'s <b>shoulders</b>.'),
     T(CH[4], ['came', 'back'], 'What did the king do first? Tap 2 words.', 'The king <b>came back</b>.'),
