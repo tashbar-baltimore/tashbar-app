@@ -39,7 +39,7 @@
   "COORD": "coordinator seat (STATUS I)",
   "MON": "session_01BjtXCSiPiWEN8HuEZUV5Aw (coordinator; took over MON/MON-RD from session_01BjtXCTGC9X5MQHTddqi2g6 at 2026-12-22 03:40 UTC)",
   "RD-CORE": "session_01XZmJ1bhUQE5MBBdj2xMxA1 (branch claude/core-rd, merged into v2-all 81d040bb3): the 51 Review Room pages reading/t00NN and the r1-r6 pages (rd-unit.js)",
-  "Z-READ": "branch claude/z-read-ladder: STOP building (its r2-1, r2-2 duplicate RD-BUILD's on v2-all); fresh reviewer of reading r7-*, r8-*",
+  "Z-READ": "session_013qbMrd6GWMK5zRbBXM4Kb7 (claimed 2026-12-22 06:06 UTC): section 3 of MONDAY START HERE, sweep every G7/8 reading lesson (other than r7-2, RD-BUILD-78's) for the r7-2 faults and fix them; lock claude/claim-z-read",
   "GR-A": "branch claude/core-gr-a: the ONE owner of v2/app/grammar/gr-unit.js from 2026-12-22 03:40; lands TEACH-PRACTICE-DEEPEN 1b on the v2-all maker",
   "GR-B": "taken over 2026-12-22 05:16 UTC by G5-TAIL (session_018i8rBwim55m2qdX1ffV1cc): GR-B quiet since 03:15 (two-hour rule). G5-TAIL brings core-gr-b's built g5-19..23 and g5-50..54 into v2-all (copy and wire, as g5-29..34; its g5-16..18 not merged, v2-all's kept) and builds g5-24..28",
   "Z-GRAM-G5": "branch claude/z-gram-g5-build: its g5-16 is a duplicate (v2-all's kept); rows g5-62..68 taken over 2026-12-22 05:35 UTC by G5-TAIL (last commit 02:48, two-hour rule)",
@@ -62,7 +62,8 @@
   "GFX-KIT": "session_01A6aeydztWpWNa5jWaPmiTk (claimed 2026-12-22 06:01 UTC): section 2 of MONDAY START HERE, the shared camera / motion / scene / effects kit from Midbar 3D PR925; lock claude/claim-gfx-kit",
   "GR2-FIX": "session_01AAtYykvnPrEcxqcoYczSUf (taken over 2026-12-22 05:25 UTC from GR-FIX, no grammar commit since 02:53): grammar g2 FIX (done: M7c g2-9; S1 g2-10, g2-32, g2-33; g2-2 scene back) and GR2 VERIFY (checks); lock claude/claim-gr2-fix; handoff pieces/GR2-FIX-HANDOFF.md",
   "CHIZUK": "session_01A6aeygSZto6YdcXGwuEEKf (claimed 2026-12-22 06:20 UTC): section 1 of MONDAY START HERE, the shared praise and coaching in stage/stage.js + game-kit.js; lock claude/claim-chizuk",
-  "G-SKI": "session_015qUdtnG4eSiSG8t8VjUMvu (taken over 2026-12-22 06:05 UTC from session_01Ub8m75wP8Bo44KhBCJA47o, cedar-peak quiet since 12-21 05:03, two-hour rule): section 2 of MONDAY START HERE, Cedar Peak upgrade (downhill turns, moguls, a changing race); lock claude/claim-g-ski; work branch claude/gracious-bohr-g9gp2n"
+  "G-SKI": "session_015qUdtnG4eSiSG8t8VjUMvu (taken over 2026-12-22 06:05 UTC from session_01Ub8m75wP8Bo44KhBCJA47o, cedar-peak quiet since 12-21 05:03, two-hour rule): section 2 of MONDAY START HERE, Cedar Peak upgrade (downhill turns, moguls, a changing race); lock claude/claim-g-ski; work branch claude/gracious-bohr-g9gp2n",
+  "G-WATER": "session_015qUdtjtnuV3Y8i7Fu6H4qE (taken over 2026-12-22 06:50 UTC from session_01XZmJ1bEH2v8bRuYzH2NKJY, river quiet since 12-21 04:53, two-hour rule): section 2 + 3 of MONDAY START HERE, River upgrade (bends, bridges as a readable true number line, rapids, the shul getting closer, the dock) and the fraction-read fix (7/12 never read as a date); lock claude/claim-g-water; work branch claude/youthful-heisenberg-9jiq15"
  },
  "owner": {
   "Math": {

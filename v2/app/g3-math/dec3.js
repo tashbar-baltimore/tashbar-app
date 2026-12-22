@@ -58,6 +58,14 @@
     pay: function (c) { c = c || R(31, 94);
       return { kind: 'pay', n: c, act: true, say: 'Make <em>' + usd(c) + '</em> with coins.', short: 'make ' + usd(c), why: usd(c) + ' is ' + c + ' cents. Quarters first, then dimes, nickels, pennies.' }; }
   };
+  /* what he wrote or made, kept for the board: money as $d.cc, the rest as a decimal */
+  var WROTE = [], amt = function (it) { var money = /\$|price/.test(it.say || '');
+    if (it.kind === 'pay') return '$' + (it.n / 100).toFixed(2);
+    if (it.kind === 'hsq') return (money ? '$' : '') + (it.n / 100).toFixed(2);
+    if (it.kind === 'trays') return (it.n / 10).toFixed(1);
+    if (it.kind === 'pad' && it.dec) return money ? '$' + it.n.toFixed(2) : String(it.n);
+    return null; };
+  Object.keys(I).forEach(function (key) { var g = I[key]; I[key] = function () { var it = g.apply(null, arguments); if (it && it.kind !== 'pick' && !it.onRight) it.onRight = function () { var a = amt(it); if (a) WROTE.push(a); }; return it; }; });
   var LEVELS = [   /* F6: a short try of 6; The Harbour Pilot does the rest */
     { name: 'Tenths', n: 2, gen: function (k) { return k ? I.hsqT() : I.shade(); } },
     { name: 'Hundredths', n: 2, gen: function (k) { return k ? I.read() : I.hsq(); } },
@@ -115,8 +123,8 @@
   ], bi = 0;
   G4.checkScreen(S, checkSet, box);
   G4.done(S, { say: 'Tenths: 1 place. Hundredths and cents: <em>2 places</em>.', pic: PIC.end, alt: PIC.ealt, title: 'Your canteen board', home: 'Find a price at the store. Read the dollars and the cents.' }, box);
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ lean: true, game: { game: 'harbour', skill: 'MATH.FRAC.L06.02' }, shufPicks: true, scene: { pic: PIC.scene, alt: PIC.alt, tall: true, grows: { drawn: true },   /* every first-try right answer writes one more price in chalk on the canteen board (drawn below) */
-      draw: function (grew) { var k = Math.min(18, STAGE.state ? STAGE.state().filled : 0), h = '', P = ['$0.45', '$1.25', '$0.80', '$2.05', '$0.35', '$1.10', '$0.60', '$3.50', '$0.95', '$1.75', '$0.08', '$2.40', '$0.55', '$1.05', '$0.70', '$4.25', '$0.15', '$1.90'];
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ lean: true, game: { game: 'harbour', skill: 'MATH.FRAC.L06.02' }, shufPicks: true, scene: { pic: PIC.scene, alt: PIC.alt, tall: true, grows: { drawn: true },   /* every right answer writes the amount he made in chalk on the canteen board (drawn below) */
+      draw: function (grew) { var P = WROTE.slice(-18), k = P.length, h = '';   /* the board shows what HE wrote and made right, newest last (fresh review 2) */
         for (var i = 0; i < k; i++) { var x = 54 + (i % 3) * 15.5, y = 8 + Math.floor(i / 3) * 3.9;
           h += '<span class="' + (grew && i === k - 1 ? 'pv-piece new' : 'pv-piece') + '" style="left:' + x + '%;top:' + y + '%;transform:translate(-50%,-50%);color:#f4f1e6;font-weight:800;font-size:clamp(9px,1.25vw,17px);white-space:nowrap;text-shadow:0 0 2px rgba(255,255,255,.35)">' + P[i] + '</span>'; }
         return h; } }, photos: [[PIC.scene, PIC.alt]], id: 'g3-dec3', skill: 'I can read and write tenths and hundredths, and write money with a point.', builds: 'What a fraction means (Level 3), and counting coins', grower: { label: 'Coins', slots: 40 }, screens: S }); });
