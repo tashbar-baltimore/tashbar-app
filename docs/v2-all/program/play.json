@@ -2205,7 +2205,7 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "6abc8c0b3",
+   "commit": "d315d4832",
    "date": "2026-12-22"
   },
   "g5-math/mfr6": {
@@ -5507,7 +5507,7 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "6abc8c0b3",
+   "commit": "d315d4832",
    "date": "2026-12-22"
   },
   "g3-math/sq1": {
