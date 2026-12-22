@@ -6,6 +6,8 @@ Lessons: g4-math add5 sub5 mul5a mul5b mul5c div5a div5b shp5 adec5 grid5, g5-ma
 ## Done
 - **grid5** (coordinate grid): the grid lies on the yeshiva yard from above (`m2-fair-map-top`, reused from g6 quad7); the clue envelope (`kabc-pic-envelope`) is the piece he puts at a crossing. 17 of 24 practice and check questions are acts on the scene (plot on the yard); the I do screens are `PV.gridDemo` on the yard; found clues grow on the grass. mistakes.js 0 (off the baseline). Robot play: Done at 1366 (3 stars) and 390 with misses (2 stars), 0 fails. Looked at: hookb and practice 16 at 1366, big at 390 (grid about 22 px a square on a phone, like quad7).
 
+- **mul5b** (multiply by 1 digit in columns): the supply room picture is now the scene (`scene: { pic, grows }`); every first-try right answer lays a pencil (`ws-cut-pencil`) on the counter, two rows of 12. Its column work (`mcol`) already counted as acts. Shared fix in `stage/pv.css`: in a scene lesson's task column the four sign buttons (`.opbtns`, barq "Which sign finds n?") shrink to fit (they ran off the screen at 1366). mistakes.js 0, off the baseline; robot Done at 1366 and 390, 0 fails; looked at review2 at 1366, practice at 390.
+
 ## Next
 add5, sub5 (Builders' Yard columns), then mul5a-c, div5a-b, div6b, adec5, shp5. Then one fresh review (a reviewer agent that did not write it) of the whole batch, its must-fixes, and the ledger.
 
