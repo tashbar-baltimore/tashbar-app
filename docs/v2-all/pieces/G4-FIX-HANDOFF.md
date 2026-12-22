@@ -16,6 +16,8 @@ Lessons: g4-math add5 sub5 mul5a mul5b mul5c div5a div5b shp5 adec5 grid5, g5-ma
 - **Shared, `stage/pv.js`: `PV.workOn(it, sel)`**, called by the `mul2`, `qr` and `ldiv` kinds: with `it.on = [x0, y0, x1, y1]` the written work (the two rows, the answer line, the long division) moves onto that place in the scene picture, shrunk to fit; keypad and step line stay in the card; under 700 px nothing moves. CSS `.pv-onwork`, `.pv-onin`. Reusable by any seat (g5 mul6, div6a; g3 rem3, mul3).
 - **div5b** (long division by 1 digit): every division is worked on a shipping list on the library shelves (`LIST`), and a first-try right answer brings a crate of seforim (`game-river-cargo-books`) onto the carpet. 12 of 18 acts. mistakes.js 0, off the baseline; robot Done at 1366 and 390, 0 fails; looked at an ldiv screen at 1366 and practice at 390.
 
+- **div6b** (g5, long division by 2 digits): worked on Zeidy's order sheet on the big table in its own picture (`core-math-ops0502-today`, `SHEET`); a first-try right answer adds a packed box (`g4-bake-box-top`) along the table's front. 12 of 18 acts. mistakes.js 0, off the baseline; robot Done at 1366 and 390, 0 fails; looked at a level 3 ldiv at 1366 and level 1 at 390.
+
 ## Next
 add5, sub5 (Builders' Yard columns), then mul5a-c, div5a-b, div6b, adec5, shp5. Then one fresh review (a reviewer agent that did not write it) of the whole batch, its must-fixes, and the ledger.
 
