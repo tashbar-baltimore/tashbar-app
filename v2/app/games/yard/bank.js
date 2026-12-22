@@ -177,11 +177,19 @@ var GC_GAMES = {};
    jumps of 1, 10 and 100, so K3 has the one small rule of its own: the jump from k to 10 is +(10 - k). */
 (function (Y) {
   function range(a, b) { var o = []; for (var i = a; i <= b; i++) o.push(i); return o; }
-  var CNT = 'MATH.NUM.L01.02', TEEN = 'MATH.NUM.L01.03', TEN = 'MATH.OPS.L01.04', JT = 'MATH.OPS.L01.02', TENS = 'MATH.NUM.L01.05';
+  var CNT = 'MATH.NUM.L01.02', MORE = 'MATH.NUM.L01.04', TEEN = 'MATH.NUM.L01.03', TEN = 'MATH.OPS.L01.04', JT = 'MATH.OPS.L01.02', TENS = 'MATH.NUM.L01.05';
   var C00 = [
     { id: 'K1', ch: 'c00', op: 'build', as: 'B1', skill: CNT, name: 'Count the blocks: 1 to 10', items: function () { return range(1, 10).map(function (n) { return [n]; }).concat(range(1, 10).map(function (n) { return [n, 1]; })); } },   /* shown, then spoken only (Listen!), so a run is 20 different orders */
     { id: 'K8', ch: 'c00', op: 'has', as: 'B4', skill: CNT, name: 'Find the wagon with 7', items: function () {   /* M3 review 3 (new, c00): three wagons with no signs; he counts each and taps the one with the number. Close numbers, so he must count */
       var o = []; range(3, 9).forEach(function (n) { var t = [n - 1, n, n + 1 > 9 ? n - 2 : n + 1], u = n > 4 && n < 8 ? [n - 2, n, n + 2] : null;   /* never 10 on a wagon: ten blocks show as a beam marked 10 */ [t, u].forEach(function (s, j) { if (!s) return; var r = (n + j) % 3; s = s.slice(r).concat(s.slice(0, r)); o.push([3, n].concat(s)); }); }); return o; } },
+    /* K9 (seat MK-FIX, 2026-12-22): the game half of g0-math/more (more and less to 20: the biggest and the smallest). Four loads to 20, each with its sign;
+       a teen load is one beam and some blocks, so 12 beats 9 because it has a whole ten (the lesson's mistake taught head-on). He lines them up, smallest first. */
+    { id: 'K9', ch: 'c00', op: 'order', as: 'C2', skill: MORE, name: 'Line up the loads: 1 to 20', items: function () {
+      var o = [], add = function (s) { s = s.filter(function (x, j) { return x >= 1 && x <= 20 && s.indexOf(x) === j; }); if (s.length !== 4) return; s.sort(function (x, y) { return x - y; }); var r = o.length % 4; o.push([s[(r) % 4], s[(r + 2) % 4], s[(r + 3) % 4], s[(r + 1) % 4]]); };
+      range(1, 8).forEach(function (a) { add([a, a + 4, a + 10, a + 12]); });          /* 6 and 16: the same last digit, one has a ten */
+      range(2, 9).forEach(function (a) { add([a, 9, 10 + a - 1, 20 - a]); });         /* 9 against the teens */
+      range(11, 16).forEach(function (a) { add([a, a + 1, a + 3, a - 9]); });          /* close teens, and one small number */
+      return o; } },
     { id: 'K2', ch: 'c00', op: 'build', as: 'B1', skill: TEEN, name: 'Ten and some more: 11 to 20', items: function () { return range(11, 20).map(function (n) { return [n]; }).concat(range(11, 20).map(function (n) { return [n, 1]; })); } },
     { id: 'K3', ch: 'c00', op: 'hop', as: 'K3', skill: TEN, name: 'Make a beam: what makes 10?', items: function () { return range(1, 9).map(function (k) { return [k, 10]; }); } },
     /* TEACH, PRACTICE, DEEPEN (fresh review F2): the put-together lesson (g0 join) and the take-away lesson (g0 take) each get their own level; K4 mixes both after them */
