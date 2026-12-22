@@ -36,6 +36,27 @@ level ends on the big jumps (faster, boss music; the canyon on R5); hit-stop and
 5. When MOTO1 arrives: catalog rows, swap the stand-ins (world.js bike texture, game.js PIC).
 6. Chapter 2: Grades 6-8 ratio, rate, percent, then expressions and equations.
 
+## MONDAY sprint upgrade (session_013qbMrgsQxV7v9WjPFqTwpi, took the seat 2026-12-22 06:10 UTC; lock `claude/claim-g-moto`, work branch `claude/intelligent-ramanujan-lnvfg1`)
+The ask (MONDAY.md START HERE, section 2, G-MOTO): "climb, real ramp and setup decisions, the creek, the family delivery; for older boys, ratio / rate / percent or distance / speed choices that are real math." One playable before/after first, then reuse the GFX-KIT kit when it lands; not a rewrite.
+
+Done (2026-12-22):
+- **Climb:** the whole trail climbs (`world.js` `rise(x)`, CL 0.05; every height rides on it, camera, sky strip and canyon wall follow).
+- **Progress he can see:** a hilltop town (houses and a shul on a green hill) starts at the right edge and comes nearer with every jump (`W.progress(asked / 10)`); it stays visible behind the end card.
+- **The family delivery:** a family's house beside every landing; a right landing throws the Shabbos box from the basket to the door, a small burst, and their windows light up. Counted on the jump tag ("boxes home: 3") and on the end card. Extra practice jumps ("one more like it") deliver nothing, so the count never passes the jumps.
+- **The creek:** Coin Creek (R4) has water in every gap; a short jump splashes into it. **Ribbon Ridge** (R1) has ribbons on its gates.
+- **Bursts that mean something:** sparks over the bike at 3, 6 and 10 in a row and when all the big jumps are made (pooled, 120 at most; none with reduced motion).
+- **Chapter 2, The High Trail (Grades 6 and 7), 172 items:** H1 Ratio Ridge (g6 ratio7: ratio table, price of 1, map scale), H2 Speed Switchbacks (g7 prop8: miles in 1 hour, from 0.5 hour, the bottles proportion, how far at that speed), H3 Percent Pass (g6 pct7: percent of, sale price, 6% tax), H4 The Summit (g7 pct8: percent of change, up and down). Each wrong ramp is the lesson's head-on mistake (added in a ratio table; $1 more per item; 25% off is $25 off; divided by the new number; forgot the sign), with its own teaching. Pictures: ratio table, map scale, the percent bar cut in equal parts showing percents only, start and new bars. Map has a chapter switch; each chapter opens at its own first level; reviews come only from the same chapter. Gear for chapter 2: the headlamp (H2), the summit bell (H4).
+  - Decision: these 4 lessons keep sending their game half to The Sky Bridges (half.js unchanged); the High Trail is their replay ride. **HOS QUESTION:** should g6 ratio7/pct7 and g7 prop8/pct8 send their game half to the High Trail instead of The Sky Bridges?
+- Checked: every chapter 2 answer recomputed from the problem text by a separate script (172 of 172 right, no wrong board equal to the right one); bank check clean (448 items, 9 levels); `game-mistakes.js trail` clean; `v2/tests/trail.js` now also rides 3 jumps of H4 at 390x844.
+- Looked at (test browser, simulated): R4 creek and house at 1366; the town at 1366; the box in flight at 390; H1, H3 at 1366; H4 at 390 (a wrong ramp shows "60 is the change. Divide it by the start."); the chapter map at both sizes; the end card ("Shabbos boxes you brought home").
+- Not measured: frames per second on a real Chromebook (the test browser draws 3D in software). Added cost: 3 landing houses (5 meshes each), the town (about 40 small meshes), one points system.
+
+Next step (exact):
+1. Fresh review of chapter 2 by another seat (rev2 for the whole game), file `docs/v2-gallery/reviews/trail-rev2.json`.
+2. When GFX-KIT lands (`claude/claim-gfx-kit`), move the camera kick, dust and sparks onto its shared camera / effects kit; merge the town into one instanced set.
+3. Ramp setup decisions for chapter 2 (choose the speed from the rate before the jump) once the review agrees the board move reads well for older boys.
+4. A real Chromebook play: FPS, his answer pace against paper, idle gaps.
+
 ## Open problems
 - Graphics are stand-ins (a bicycle cut-out, the Emek photo) until MOTO1: graphics will score under 4 until then.
 - On a phone a long cm ribbon (ruler to about 20) still has small numbers.
