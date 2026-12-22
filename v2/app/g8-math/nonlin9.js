@@ -39,7 +39,31 @@
     if (k === 1) { var top = m * xs[xs.length - 1] + b; return xs.map(function (x) { return top + b - m * x; }); }
     return R(0, 1) ? xs.map(function (x) { return x * x + c; }) : xs.map(function (x) { return s * Math.pow(2, x - 1); }); };
   var kindPick = function (show, k, why) { return G4.shuf({ kind: 'pick', say: 'What kind is it?', show: show, opts: KIND.slice(), right: k, n: KIND[k], short: 'kind ' + k, why: why }); };
+  /* ON THE SUKKAH FLOOR (S1-FIX 2026-12-22, check S1): a 0-10 grid lies on the floor in the picture; he lays a straw mat on a point.
+     Put the next point of a pattern (same step, or steps that grow), keep a line straight, or tap the dot that breaks the line. */
+  var MAT = '/pics/g3-sukkah-mat.webp', BOX = [31, 18, 76, 98];   /* the picture is 1100 x 620: 45% wide = 80% high, square cells */
+  var onFloor = function (o) { return { kind: 'plot', box: BOX, min: 0, max: 10, pin: MAT, pinSize: 1.1, pts: o.pts, at: o.at, say: o.say, show: o.show || '', n: '(' + o.at[0] + ', ' + o.at[1] + ')', short: o.short, why: o.why, pay: o.pay }; };
+  /* k: 0 up, 1 down (straight), 2 bends: y for x = 0..3, all inside 0..10 */
+  var smallYs = function (k) { var m = R(1, 2), b;
+    if (k === 0) { b = R(0, 10 - 3 * m); return [0, 1, 2, 3].map(function (x) { return b + m * x; }); }
+    if (k === 1) { b = R(3 * m, 10); return [0, 1, 2, 3].map(function (x) { return b - m * x; }); }
+    return R(0, 1) ? [0, 1, 4, 9] : [1, 2, 4, 8]; };
   var I = {
+    /* three points are down: lay the mat for x = 3 */
+    nextPt: function (t) { var k = t === undefined ? R(0, 2) : t, y = smallYs(k), st = [y[1] - y[0], y[2] - y[1]];
+      var w = k < 2 ? 'The same step, ' + sg(st[0]) + ', each time: ' + y[2] + (st[0] < 0 ? ' − ' + (-st[0]) : ' + ' + st[0]) + ' = <b>' + y[3] + '</b>. Linear.'
+        : y[0] === 0 ? 'Steps 1, then 3, then 5 (x × x): 4 + 5 = <b>9</b>. Not linear.' : 'It doubles: 4 × 2 = <b>8</b>. Not linear.';
+      return onFloor({ pts: [[0, y[0], ''], [1, y[1], ''], [2, y[2], '']], at: [3, y[3]], say: 'Lay the next mat, at x = 3.', show: TAB([0, 1, 2, 3], [y[0], y[1], y[2], '?']), short: 'next pt ' + y.join(','), why: w, pay: '(3, ' + y[3] + ')!' }); },
+    /* two points of a straight line: lay the third so it stays straight */
+    keepLine: function () { var k = R(0, 1), y = smallYs(k);
+      return onFloor({ pts: [[0, y[0], ''], [1, y[1], '']], at: [3, y[3]], say: 'Keep it straight. Lay the mat at x = 3.', show: tell('A straight line goes the same step each time.'), short: 'keep ' + y.join(','), pay: 'Straight!',
+        why: 'Each step: ' + sg(y[1] - y[0]) + '. Two more steps: ' + y[1] + (y[1] > y[0] ? ' + ' : ' − ') + 2 * Math.abs(y[1] - y[0]) + ' = <b>' + y[3] + '</b>.' }); },
+    /* five dots, one off the straight line: tap it */
+    offLine: function () { var m = PV.pick([-2, -1, 1, 2]), b = m > 0 ? R(0, 10 - 4 * m) : R(-4 * m, 10), j = R(1, 3), d = PV.pick([-2, -1, 1, 2]), P = [0, 1, 2, 3, 4].map(function (x) { return [x, b + m * x, '']; });
+      var yj = P[j][1] + d; if (yj < 0 || yj > 10) { d = -d; yj = P[j][1] + d; } P[j] = [j, yj, ''];
+      var st = P.slice(1).map(function (p, i) { return p[1] - P[i][1]; });
+      return onFloor({ pts: P, at: [j, yj], say: 'One mat breaks the straight line. Tap it.', show: tell('Four mats sit on one straight line.'), short: 'off ' + P.map(function (p) { return p[1]; }).join(','), pay: 'Found it!',
+        why: 'Steps: ' + st.map(sg).join(', ') + '. They should all be ' + sg(m) + '. The mat at x = ' + j + ' is off: it should be at ' + (b + m * j) + ', not <b>' + yj + '</b>.' }); },
     /* a table: what kind? */
     table: function (t) { var k = t === undefined ? R(0, 2) : t, xs = [1, 2, 3, 4], y = ys(k, xs), st = y.slice(1).map(function (v, i) { return v - y[i]; });
       var it = kindPick(TAB(xs, y), k, 'The steps are ' + st.map(sg).join(', ') + ': ' + (k === 2 ? 'they change, so it is <b>not linear</b>.' : 'the same each time, going ' + (k ? 'down' : 'up') + ': <b>linear</b>.'));
@@ -76,12 +100,12 @@
   };
   /* kinds from a bag: every three draws hold each kind once, and the order changes (MISTAKES 3d: no slot always the same answer) */
   var bagK = [], kb = function () { if (!bagK.length) bagK = [0, 1, 2].sort(function () { return Math.random() - .5; }); return bagK.pop(); };
-  var LEVELS = [
-    { name: 'Level 1: the same step?', n: 6, gen: function (k) { return [function () { return I.table(kb()); }, I.step, function () { return I.table(kb()); }, I.floor, function () { return I.table(kb()); }, I.step][k](); } },
-    { name: 'Level 2: graphs and rules', n: 6, gen: function (k) { return [I.graph, I.rule, function () { return I.graph(2); }, I.notRule, I.table, I.graph][k](); } },
-    { name: 'Level 3: what comes next', n: 6, gen: function (k) { return [I.next, I.floor, function () { return I.next(2); }, I.rule, I.table, function () { return I.next(2); }][k](); } }
+  var LEVELS = [   /* 12 of 18 on the sukkah floor (S1): nextPt, keepLine, offLine */
+    { name: 'Level 1: the same step?', n: 6, gen: function (k) { return [function () { return I.table(kb()); }, I.keepLine, I.offLine, function () { return I.table(kb()); }, I.nextPt, I.keepLine][k](); } },
+    { name: 'Level 2: graphs and rules', n: 6, gen: function (k) { return [I.graph, I.offLine, I.keepLine, I.notRule, I.nextPt, I.offLine][k](); } },
+    { name: 'Level 3: what comes next', n: 6, gen: function (k) { return [I.nextPt, I.floor, function () { return I.nextPt(2); }, I.rule, I.keepLine, function () { return I.nextPt(2); }][k](); } }
   ];
-  var checkSet = function () { return [I.table(), I.graph(), I.rule(), I.notRule(), I.step(), I.next()]; };
+  var checkSet = function () { return [I.offLine(), I.graph(), I.nextPt(), I.notRule(), I.keepLine(), I.nextPt(2)]; };   /* 4 of 6 on the floor */
   var S = [], box = { stars: 1 };
   S.push({ id: 'hook', sec: 'warm', label: 'The sukkah floor', run: function (sc) {
     PV.show(sc, STAGE.say('A <em>sukkah</em> floor!') + '<div class="scene"><img src="' + PIC.scene + '" alt="' + PIC.alt + '"><div class="side">' +
@@ -157,10 +181,12 @@
       { kind: 'pad', n: 9, max: 2, neg: true, say: 'What is the missing power?', show: Bs('5⁶ × 5³ = 5<sup style="color:#e0452b">?</sup>'), short: '5⁶ × 5³', why: 'Times: add the powers. 6 + 3 = <b>9</b>.' },
       { kind: 'pad', n: 3, max: 2, neg: true, say: 'Set them equal. What is x?', show: Bs('y = 4x − 1') + Bs('y = x + 8'), short: 'set 4x − 1, x + 8', why: '4x − 1 = x + 8. 3x = 9. x = <b>3</b>.' },
       { kind: 'pad', n: -2, max: 2, neg: true, say: 'What is the slope?', show: Bs('(0, 7) and (3, 1)'), short: 'slope (0,7)(3,1)', why: '(1 − 7) ÷ (3 − 0) = −6 ÷ 3 = <b>−2</b>.' },
-      I.next()   /* today's skill in the mixed review (MISTAKES 7) */
+      I.nextPt()   /* today's skill in the mixed review (MISTAKES 7) */
     ]);
   } });
   G4.checkScreen(S, checkSet, box);
   G4.done(S, { say: 'The same step each time: <em>linear</em>.', pic: PIC.scene, alt: PIC.alt, title: 'Your sukkah patterns', home: 'Find something that doubles. Is it linear?' }, box);
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [[PIC.scene, PIC.alt]], id: 'g8-nonlin9', skill: 'I can tell a linear function from one that is not linear.', builds: 'Level 8: y = mx + b lines', grower: { label: 'Tiles', slots: 40 }, screens: S }); });
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ scene: { pic: PIC.scene, alt: PIC.alt,
+    /* every first-try right answer adds a mat to the pile at the right */
+    grows: { pieces: [MAT], size: 6, n: 12, path: [[79, 70], [97, 70], 0] } }, shufPicks: true, id: 'g8-nonlin9', skill: 'I can tell a linear function from one that is not linear.', builds: 'Level 8: y = mx + b lines', grower: { label: 'Tiles', slots: 40 }, screens: S }); });
 })();
