@@ -386,13 +386,25 @@
   "id": "M8-VERIFY-L68-REST",
   "sn": "Math",
   "g": "8",
+  "m": "VERIFY (checks)",
+  "n": 1,
+  "ids": [
+   "g8-math/est9"
+  ],
+  "owner": "L68-REST",
+  "rev": "L-45-MEAS",
+  "due": "2026-12-26"
+ },
+ {
+  "id": "M8-VERIFY-L68-REST",
+  "sn": "Math",
+  "g": "8",
   "m": "VERIFY (look)",
-  "n": 11,
+  "n": 10,
   "ids": [
    "g8-math/fn9",
    "g8-math/solve9",
    "g8-math/sys9",
-   "g8-math/est9",
    "g8-math/rep9",
    "g8-math/pyth9",
    "g8-math/tran9",
