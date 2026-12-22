@@ -63,7 +63,7 @@ python3 docs/v2-all/program/passes.py && python3 docs/v2-all/program/mk.py && no
 > | Seat | Job | Owner now |
 > |---|---|---|
 > | CHIZUK | Section 1, the shared praise and coaching in stage.js + game-kit.js | session_01A6aeygSZto6YdcXGwuEEKf (claimed 12-22 06:20 UTC; lock claude/claim-chizuk) |
-> | GFX-KIT | Section 2, the shared camera / motion / scene / effects kit from Midbar 3D PR925 | session_01A6aeydztWpWNa5jWaPmiTk (claimed 12-22 06:01 UTC; lock claude/claim-gfx-kit) |
+> | GFX-KIT | Section 2, the shared camera / motion / scene / effects kit from Midbar 3D PR925 | session_01A6aeydztWpWNa5jWaPmiTk (claimed 12-22 06:01 UTC; lock claude/claim-gfx-kit). **Kit built:** `stage/gfx-kit.js` + model page + `v2/tests/gfx-kit.js` (passes, both sizes; speeds simulated, Chromebook run still to do); how a game adopts it: `pieces/GFX-KIT-HANDOFF.md` |
 > | G-SKI | Cedar Peak upgrade (section 2) | session_01Ub8m75wP8Bo44KhBCJA47o; `games/cedar-peak` unchanged on v2-all since 12-21 05:03: **open to take over if its branch is quiet 2 h** |
 > | G-WATER | River upgrade + the River fixes in section 3 | session_01XZmJ1bEH2v8bRuYzH2NKJY; `games/river` unchanged since 12-21 04:53: **open to take over under the same rule** |
 > | G-MOTO | Trail upgrade (section 2) | session_018i8rBvbTFErWYRpi4WkiFq; branch last commit 12-21 02:35: **open to take over under the same rule** |
