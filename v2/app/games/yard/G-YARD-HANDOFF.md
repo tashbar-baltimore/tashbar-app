@@ -24,3 +24,9 @@ Found: the yard is already fast (the next order is ready 0.15-0.6 s after a righ
 - Next: a second read of Calm, the person look at 1366 and 390, Chromebook FPS.
 ## Fresh review rev1 (REV-G-YARD, 2026-12-22)
 `docs/v2-gallery/reviews/yard-gyard-rev1.json`: 0 wrong, ships. Must-fix: (1) the fireworks read as soft blobs in the yard scale (sparks too big, burst too low, behind the order card); make sparks smaller and burst higher; (2) at 6 in a row three texts stack (chizuk line, streak banner, trick name): one at a time.
+
+## REV-G-YARD MUSTs fixed (G-YARD, after rev1)
+- Fireworks: the kit's `fx.fireworks(at, shells, colors, size)` takes an optional size (default 1, so every other game is unchanged); the yard passes 0.3 and aims each burst by screen place (left/right of the gate, under the order card), so he sees small rings of sparkles, not blobs. Looked at K1 1366: a blue and an orange ring beside the gate, clear of the card.
+- One line at a milestone: at 3/6/10/every 5 in a row the streak name and the trick name are not shown; the fireworks and the praise line only (`quietPop` in game.js). Looked at 6 in a row, 1366: one line.
+- Open: at 390 the camera moves down to the next wagon about half a second after a right answer, so the rings are mostly out of view on a phone. Chromebook (1366) is the main size; a person decides if the phone needs more.
+- Checks: K1 1366 7 rights, K1 390, K1&calm=1 1366: 0 page errors.
