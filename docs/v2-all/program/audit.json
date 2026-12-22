@@ -278,17 +278,14 @@
    "teach (I do)",
    "together (we do)",
    "practice ladder",
-   "big hands-on moment",
-   "What went wrong?",
-   "mixed review",
    "check, no hints, new set on a fail",
-   "walk away with",
    "something that grows",
    "pictures only from the art library",
    "a picture on every screen",
    "independent review, no score below 3"
   ],
-  "ok": true
+  "ok": true,
+  "src": "6d7916d610"
  },
  "g0-math/more": {
   "exceptions": [],
@@ -299,17 +296,14 @@
    "teach (I do)",
    "together (we do)",
    "practice ladder",
-   "big hands-on moment",
-   "What went wrong?",
-   "mixed review",
    "check, no hints, new set on a fail",
-   "walk away with",
    "something that grows",
    "pictures only from the art library",
    "a picture on every screen",
    "independent review, no score below 3"
   ],
-  "ok": true
+  "ok": true,
+  "src": "3fedf92acc"
  },
  "g0-math/more10": {
   "exceptions": [],
@@ -3211,7 +3205,8 @@
    "a picture on every screen",
    "independent review, no score below 3"
   ],
-  "ok": true
+  "ok": true,
+  "src": "a13ff3091e"
  },
  "g4-math/adec5": {
   "exceptions": [],
@@ -3343,7 +3338,8 @@
    "a picture on every screen",
    "independent review, no score below 3"
   ],
-  "ok": true
+  "ok": true,
+  "src": "863e494833"
  },
  "g4-math/div5b": {
   "exceptions": [],
@@ -3364,7 +3360,8 @@
    "a picture on every screen",
    "independent review, no score below 3"
   ],
-  "ok": true
+  "ok": true,
+  "src": "25ca35c30d"
  },
  "g4-math/efr5": {
   "exceptions": [],
@@ -3457,7 +3454,8 @@
    "a picture on every screen",
    "independent review, no score below 3"
   ],
-  "ok": true
+  "ok": true,
+  "src": "c88f460dd6"
  },
  "g4-math/mix5": {
   "exceptions": [],
@@ -3496,7 +3494,8 @@
    "a picture on every screen",
    "independent review, no score below 3"
   ],
-  "ok": true
+  "ok": true,
+  "src": "b0640e512d"
  },
  "g4-math/mul5b": {
   "exceptions": [],
@@ -3517,7 +3516,8 @@
    "a picture on every screen",
    "independent review, no score below 3"
   ],
-  "ok": true
+  "ok": true,
+  "src": "952b8f7bd7"
  },
  "g4-math/mul5c": {
   "exceptions": [],
@@ -3538,7 +3538,8 @@
    "a picture on every screen",
    "independent review, no score below 3"
   ],
-  "ok": true
+  "ok": true,
+  "src": "ee9561b220"
  },
  "g4-math/neg5": {
   "exceptions": [],
@@ -3688,7 +3689,8 @@
    "a picture on every screen",
    "independent review, no score below 3"
   ],
-  "ok": true
+  "ok": true,
+  "src": "529f436d12"
  },
  "g4-math/unit5": {
   "exceptions": [],
@@ -4716,11 +4718,7 @@
    "teach (I do)",
    "together (we do)",
    "practice ladder",
-   "big hands-on moment",
-   "What went wrong?",
-   "mixed review",
    "check, no hints, new set on a fail",
-   "walk away with",
    "something that grows",
    "pictures only from the art library",
    "a picture on every screen",
@@ -4728,7 +4726,8 @@
    "every choice is right somewhere (MISTAKES 47)",
    "independent review, no score below 3"
   ],
-  "ok": true
+  "ok": true,
+  "src": "7f63bdfbda"
  },
  "g5-words/ws17": {
   "exceptions": [],
@@ -4739,11 +4738,7 @@
    "teach (I do)",
    "together (we do)",
    "practice ladder",
-   "big hands-on moment",
-   "What went wrong?",
-   "mixed review",
    "check, no hints, new set on a fail",
-   "walk away with",
    "something that grows",
    "pictures only from the art library",
    "a picture on every screen",
@@ -4751,7 +4746,8 @@
    "every choice is right somewhere (MISTAKES 47)",
    "independent review, no score below 3"
   ],
-  "ok": true
+  "ok": true,
+  "src": "60de29ed4c"
  },
  "g5-words/ws18": {
   "exceptions": [],
@@ -4762,11 +4758,7 @@
    "teach (I do)",
    "together (we do)",
    "practice ladder",
-   "big hands-on moment",
-   "What went wrong?",
-   "mixed review",
    "check, no hints, new set on a fail",
-   "walk away with",
    "something that grows",
    "pictures only from the art library",
    "a picture on every screen",
@@ -4774,7 +4766,8 @@
    "every choice is right somewhere (MISTAKES 47)",
    "independent review, no score below 3"
   ],
-  "ok": true
+  "ok": true,
+  "src": "47b88a7579"
  },
  "g5-words/ws19": {
   "exceptions": [],
@@ -4785,11 +4778,7 @@
    "teach (I do)",
    "together (we do)",
    "practice ladder",
-   "big hands-on moment",
-   "What went wrong?",
-   "mixed review",
    "check, no hints, new set on a fail",
-   "walk away with",
    "something that grows",
    "pictures only from the art library",
    "a picture on every screen",
@@ -4797,7 +4786,8 @@
    "every choice is right somewhere (MISTAKES 47)",
    "independent review, no score below 3"
   ],
-  "ok": true
+  "ok": true,
+  "src": "0b5aeb4edd"
  },
  "g5-words/ws2": {
   "exceptions": [],
@@ -4827,11 +4817,7 @@
    "teach (I do)",
    "together (we do)",
    "practice ladder",
-   "big hands-on moment",
-   "What went wrong?",
-   "mixed review",
    "check, no hints, new set on a fail",
-   "walk away with",
    "something that grows",
    "pictures only from the art library",
    "a picture on every screen",
@@ -4839,7 +4825,8 @@
    "every choice is right somewhere (MISTAKES 47)",
    "independent review, no score below 3"
   ],
-  "ok": true
+  "ok": true,
+  "src": "34d76d4e44"
  },
  "g5-words/ws21": {
   "exceptions": [],
@@ -4850,11 +4837,7 @@
    "teach (I do)",
    "together (we do)",
    "practice ladder",
-   "big hands-on moment",
-   "What went wrong?",
-   "mixed review",
    "check, no hints, new set on a fail",
-   "walk away with",
    "something that grows",
    "pictures only from the art library",
    "a picture on every screen",
@@ -4862,7 +4845,8 @@
    "every choice is right somewhere (MISTAKES 47)",
    "independent review, no score below 3"
   ],
-  "ok": true
+  "ok": true,
+  "src": "28911155f7"
  },
  "g5-words/ws22": {
   "exceptions": [],
@@ -4873,11 +4857,7 @@
    "teach (I do)",
    "together (we do)",
    "practice ladder",
-   "big hands-on moment",
-   "What went wrong?",
-   "mixed review",
    "check, no hints, new set on a fail",
-   "walk away with",
    "something that grows",
    "pictures only from the art library",
    "a picture on every screen",
@@ -4885,7 +4865,8 @@
    "every choice is right somewhere (MISTAKES 47)",
    "independent review, no score below 3"
   ],
-  "ok": true
+  "ok": true,
+  "src": "0e37d4feca"
  },
  "g5-words/ws23": {
   "exceptions": [],
@@ -4896,11 +4877,7 @@
    "teach (I do)",
    "together (we do)",
    "practice ladder",
-   "big hands-on moment",
-   "What went wrong?",
-   "mixed review",
    "check, no hints, new set on a fail",
-   "walk away with",
    "something that grows",
    "pictures only from the art library",
    "a picture on every screen",
@@ -4908,7 +4885,8 @@
    "every choice is right somewhere (MISTAKES 47)",
    "independent review, no score below 3"
   ],
-  "ok": true
+  "ok": true,
+  "src": "e26b24e51f"
  },
  "g5-words/ws24": {
   "exceptions": [],
@@ -4919,11 +4897,7 @@
    "teach (I do)",
    "together (we do)",
    "practice ladder",
-   "big hands-on moment",
-   "What went wrong?",
-   "mixed review",
    "check, no hints, new set on a fail",
-   "walk away with",
    "something that grows",
    "pictures only from the art library",
    "a picture on every screen",
@@ -4931,7 +4905,8 @@
    "every choice is right somewhere (MISTAKES 47)",
    "independent review, no score below 3"
   ],
-  "ok": true
+  "ok": true,
+  "src": "6070c4b48a"
  },
  "g5-words/ws25": {
   "exceptions": [],
@@ -4942,11 +4917,7 @@
    "teach (I do)",
    "together (we do)",
    "practice ladder",
-   "big hands-on moment",
-   "What went wrong?",
-   "mixed review",
    "check, no hints, new set on a fail",
-   "walk away with",
    "something that grows",
    "pictures only from the art library",
    "a picture on every screen",
@@ -4954,7 +4925,8 @@
    "every choice is right somewhere (MISTAKES 47)",
    "independent review, no score below 3"
   ],
-  "ok": true
+  "ok": true,
+  "src": "66893dead9"
  },
  "g5-words/ws26": {
   "exceptions": [],
@@ -4965,11 +4937,7 @@
    "teach (I do)",
    "together (we do)",
    "practice ladder",
-   "big hands-on moment",
-   "What went wrong?",
-   "mixed review",
    "check, no hints, new set on a fail",
-   "walk away with",
    "something that grows",
    "pictures only from the art library",
    "a picture on every screen",
@@ -4977,7 +4945,8 @@
    "every choice is right somewhere (MISTAKES 47)",
    "independent review, no score below 3"
   ],
-  "ok": true
+  "ok": true,
+  "src": "165aedee2e"
  },
  "g5-words/ws27": {
   "exceptions": [],
@@ -4988,11 +4957,7 @@
    "teach (I do)",
    "together (we do)",
    "practice ladder",
-   "big hands-on moment",
-   "What went wrong?",
-   "mixed review",
    "check, no hints, new set on a fail",
-   "walk away with",
    "something that grows",
    "pictures only from the art library",
    "a picture on every screen",
@@ -5000,7 +4965,8 @@
    "every choice is right somewhere (MISTAKES 47)",
    "independent review, no score below 3"
   ],
-  "ok": true
+  "ok": true,
+  "src": "354295d1bc"
  },
  "g5-words/ws28": {
   "exceptions": [],
@@ -5011,11 +4977,7 @@
    "teach (I do)",
    "together (we do)",
    "practice ladder",
-   "big hands-on moment",
-   "What went wrong?",
-   "mixed review",
    "check, no hints, new set on a fail",
-   "walk away with",
    "something that grows",
    "pictures only from the art library",
    "a picture on every screen",
@@ -5023,7 +4985,8 @@
    "every choice is right somewhere (MISTAKES 47)",
    "independent review, no score below 3"
   ],
-  "ok": true
+  "ok": true,
+  "src": "b2cf867187"
  },
  "g5-words/ws3": {
   "exceptions": [],
@@ -6395,7 +6358,8 @@
    "a picture on every screen",
    "independent review, no score below 3"
   ],
-  "ok": true
+  "ok": true,
+  "src": "bdf6bea515"
  },
  "g8-math/fn9": {
   "exceptions": [],
@@ -6933,18 +6897,19 @@
  },
  "grammar/g2-1": {
   "exceptions": [],
-  "fails": [],
+  "fails": [
+   "AIM FOR practice ladder: 6 questions in 3 levels (aim 12+ in 3)",
+   "AIM FOR big hands-on moment: 0 steps (aim 5+)",
+   "AIM FOR What went wrong?: an oops screen",
+   "NEVER BEND mixed review: missing (0 questions)",
+   "AIM FOR walk away with: 0 things he made; at-home line: yes"
+  ],
   "meets": [
    "a hook",
    "review of an earlier lesson",
    "teach (I do)",
    "together (we do)",
-   "practice ladder",
-   "big hands-on moment",
-   "What went wrong?",
-   "mixed review",
    "check, no hints, new set on a fail",
-   "walk away with",
    "something that grows",
    "pictures only from the art library",
    "a picture on every screen",
@@ -6952,23 +6917,24 @@
    "every choice is right somewhere (MISTAKES 47)",
    "independent review, no score below 3"
   ],
-  "ok": true,
-  "src": "8431874574"
+  "ok": false,
+  "src": "f095741781"
  },
  "grammar/g2-10": {
   "exceptions": [],
-  "fails": [],
+  "fails": [
+   "AIM FOR practice ladder: 6 questions in 3 levels (aim 12+ in 3)",
+   "AIM FOR big hands-on moment: 0 steps (aim 5+)",
+   "AIM FOR What went wrong?: an oops screen",
+   "NEVER BEND mixed review: missing (0 questions)",
+   "AIM FOR walk away with: 0 things he made; at-home line: yes"
+  ],
   "meets": [
    "a hook",
    "review of an earlier lesson",
    "teach (I do)",
    "together (we do)",
-   "practice ladder",
-   "big hands-on moment",
-   "What went wrong?",
-   "mixed review",
    "check, no hints, new set on a fail",
-   "walk away with",
    "something that grows",
    "pictures only from the art library",
    "a picture on every screen",
@@ -6976,23 +6942,24 @@
    "every choice is right somewhere (MISTAKES 47)",
    "independent review, no score below 3"
   ],
-  "ok": true,
-  "src": "f2f12aa81b"
+  "ok": false,
+  "src": "1fe5e0ccdd"
  },
  "grammar/g2-11": {
   "exceptions": [],
-  "fails": [],
+  "fails": [
+   "AIM FOR practice ladder: 6 questions in 3 levels (aim 12+ in 3)",
+   "AIM FOR big hands-on moment: 0 steps (aim 5+)",
+   "AIM FOR What went wrong?: an oops screen",
+   "NEVER BEND mixed review: missing (0 questions)",
+   "AIM FOR walk away with: 0 things he made; at-home line: yes"
+  ],
   "meets": [
    "a hook",
    "review of an earlier lesson",
    "teach (I do)",
    "together (we do)",
-   "practice ladder",
-   "big hands-on moment",
-   "What went wrong?",
-   "mixed review",
    "check, no hints, new set on a fail",
-   "walk away with",
    "something that grows",
    "pictures only from the art library",
    "a picture on every screen",
@@ -7000,23 +6967,24 @@
    "every choice is right somewhere (MISTAKES 47)",
    "independent review, no score below 3"
   ],
-  "ok": true,
-  "src": "6c5816c32e"
+  "ok": false,
+  "src": "bfcff02bb5"
  },
  "grammar/g2-12": {
   "exceptions": [],
-  "fails": [],
+  "fails": [
+   "AIM FOR practice ladder: 6 questions in 3 levels (aim 12+ in 3)",
+   "AIM FOR big hands-on moment: 0 steps (aim 5+)",
+   "AIM FOR What went wrong?: an oops screen",
+   "NEVER BEND mixed review: missing (0 questions)",
+   "AIM FOR walk away with: 0 things he made; at-home line: yes"
+  ],
   "meets": [
    "a hook",
    "review of an earlier lesson",
    "teach (I do)",
    "together (we do)",
-   "practice ladder",
-   "big hands-on moment",
-   "What went wrong?",
-   "mixed review",
    "check, no hints, new set on a fail",
-   "walk away with",
    "something that grows",
    "pictures only from the art library",
    "a picture on every screen",
@@ -7024,23 +6992,24 @@
    "every choice is right somewhere (MISTAKES 47)",
    "independent review, no score below 3"
   ],
-  "ok": true,
-  "src": "92525204c6"
+  "ok": false,
+  "src": "9fbd390c46"
  },
  "grammar/g2-13": {
   "exceptions": [],
-  "fails": [],
+  "fails": [
+   "AIM FOR practice ladder: 6 questions in 3 levels (aim 12+ in 3)",
+   "AIM FOR big hands-on moment: 0 steps (aim 5+)",
+   "AIM FOR What went wrong?: an oops screen",
+   "NEVER BEND mixed review: missing (0 questions)",
+   "AIM FOR walk away with: 0 things he made; at-home line: yes"
+  ],
   "meets": [
    "a hook",
    "review of an earlier lesson",
    "teach (I do)",
    "together (we do)",
-   "practice ladder",
-   "big hands-on moment",
-   "What went wrong?",
-   "mixed review",
    "check, no hints, new set on a fail",
-   "walk away with",
    "something that grows",
    "pictures only from the art library",
    "a picture on every screen",
@@ -7048,23 +7017,24 @@
    "every choice is right somewhere (MISTAKES 47)",
    "independent review, no score below 3"
   ],
-  "ok": true,
-  "src": "1f2d904e66"
+  "ok": false,
+  "src": "c868b85998"
  },
  "grammar/g2-14": {
   "exceptions": [],
-  "fails": [],
+  "fails": [
+   "AIM FOR practice ladder: 6 questions in 3 levels (aim 12+ in 3)",
+   "AIM FOR big hands-on moment: 0 steps (aim 5+)",
+   "AIM FOR What went wrong?: an oops screen",
+   "NEVER BEND mixed review: missing (0 questions)",
+   "AIM FOR walk away with: 0 things he made; at-home line: yes"
+  ],
   "meets": [
    "a hook",
    "review of an earlier lesson",
    "teach (I do)",
    "together (we do)",
-   "practice ladder",
-   "big hands-on moment",
-   "What went wrong?",
-   "mixed review",
    "check, no hints, new set on a fail",
-   "walk away with",
    "something that grows",
    "pictures only from the art library",
    "a picture on every screen",
@@ -7072,23 +7042,24 @@
    "every choice is right somewhere (MISTAKES 47)",
    "independent review, no score below 3"
   ],
-  "ok": true,
-  "src": "a52e1a09bf"
+  "ok": false,
+  "src": "9c53560814"
  },
  "grammar/g2-15": {
   "exceptions": [],
-  "fails": [],
+  "fails": [
+   "AIM FOR practice ladder: 6 questions in 3 levels (aim 12+ in 3)",
+   "AIM FOR big hands-on moment: 0 steps (aim 5+)",
+   "AIM FOR What went wrong?: an oops screen",
+   "NEVER BEND mixed review: missing (0 questions)",
+   "AIM FOR walk away with: 0 things he made; at-home line: yes"
+  ],
   "meets": [
    "a hook",
    "review of an earlier lesson",
    "teach (I do)",
    "together (we do)",
-   "practice ladder",
-   "big hands-on moment",
-   "What went wrong?",
-   "mixed review",
    "check, no hints, new set on a fail",
-   "walk away with",
    "something that grows",
    "pictures only from the art library",
    "a picture on every screen",
@@ -7096,23 +7067,24 @@
    "every choice is right somewhere (MISTAKES 47)",
    "independent review, no score below 3"
   ],
-  "ok": true,
-  "src": "947d291ca8"
+  "ok": false,
+  "src": "d6de58abb8"
  },
  "grammar/g2-16": {
   "exceptions": [],
-  "fails": [],
+  "fails": [
+   "AIM FOR practice ladder: 6 questions in 3 levels (aim 12+ in 3)",
+   "AIM FOR big hands-on moment: 0 steps (aim 5+)",
+   "AIM FOR What went wrong?: an oops screen",
+   "NEVER BEND mixed review: missing (0 questions)",
+   "AIM FOR walk away with: 0 things he made; at-home line: yes"
+  ],
   "meets": [
    "a hook",
    "review of an earlier lesson",
    "teach (I do)",
    "together (we do)",
-   "practice ladder",
-   "big hands-on moment",
-   "What went wrong?",
-   "mixed review",
    "check, no hints, new set on a fail",
-   "walk away with",
    "something that grows",
    "pictures only from the art library",
    "a picture on every screen",
@@ -7120,23 +7092,24 @@
    "every choice is right somewhere (MISTAKES 47)",
    "independent review, no score below 3"
   ],
-  "ok": true,
-  "src": "7cf183374b"
+  "ok": false,
+  "src": "0660b8ef7d"
  },
  "grammar/g2-17": {
   "exceptions": [],
-  "fails": [],
+  "fails": [
+   "AIM FOR practice ladder: 6 questions in 3 levels (aim 12+ in 3)",
+   "AIM FOR big hands-on moment: 0 steps (aim 5+)",
+   "AIM FOR What went wrong?: an oops screen",
+   "NEVER BEND mixed review: missing (0 questions)",
+   "AIM FOR walk away with: 0 things he made; at-home line: yes"
+  ],
   "meets": [
    "a hook",
    "review of an earlier lesson",
    "teach (I do)",
    "together (we do)",
-   "practice ladder",
-   "big hands-on moment",
-   "What went wrong?",
-   "mixed review",
    "check, no hints, new set on a fail",
-   "walk away with",
    "something that grows",
    "pictures only from the art library",
    "a picture on every screen",
@@ -7144,23 +7117,24 @@
    "every choice is right somewhere (MISTAKES 47)",
    "independent review, no score below 3"
   ],
-  "ok": true,
-  "src": "25c10ecbf3"
+  "ok": false,
+  "src": "aac146ac53"
  },
  "grammar/g2-18": {
   "exceptions": [],
-  "fails": [],
+  "fails": [
+   "AIM FOR practice ladder: 6 questions in 3 levels (aim 12+ in 3)",
+   "AIM FOR big hands-on moment: 0 steps (aim 5+)",
+   "AIM FOR What went wrong?: an oops screen",
+   "NEVER BEND mixed review: missing (0 questions)",
+   "AIM FOR walk away with: 0 things he made; at-home line: yes"
+  ],
   "meets": [
    "a hook",
    "review of an earlier lesson",
    "teach (I do)",
    "together (we do)",
-   "practice ladder",
-   "big hands-on moment",
-   "What went wrong?",
-   "mixed review",
    "check, no hints, new set on a fail",
-   "walk away with",
    "something that grows",
    "pictures only from the art library",
    "a picture on every screen",
@@ -7168,23 +7142,24 @@
    "every choice is right somewhere (MISTAKES 47)",
    "independent review, no score below 3"
   ],
-  "ok": true,
-  "src": "0e10ba60d8"
+  "ok": false,
+  "src": "e13ea15577"
  },
  "grammar/g2-19": {
   "exceptions": [],
-  "fails": [],
+  "fails": [
+   "AIM FOR practice ladder: 6 questions in 3 levels (aim 12+ in 3)",
+   "AIM FOR big hands-on moment: 0 steps (aim 5+)",
+   "AIM FOR What went wrong?: an oops screen",
+   "NEVER BEND mixed review: missing (0 questions)",
+   "AIM FOR walk away with: 0 things he made; at-home line: yes"
+  ],
   "meets": [
    "a hook",
    "review of an earlier lesson",
    "teach (I do)",
    "together (we do)",
-   "practice ladder",
-   "big hands-on moment",
-   "What went wrong?",
-   "mixed review",
    "check, no hints, new set on a fail",
-   "walk away with",
    "something that grows",
    "pictures only from the art library",
    "a picture on every screen",
@@ -7192,23 +7167,24 @@
    "every choice is right somewhere (MISTAKES 47)",
    "independent review, no score below 3"
   ],
-  "ok": true,
-  "src": "6d3cfdd26a"
+  "ok": false,
+  "src": "ebf014081e"
  },
  "grammar/g2-2": {
   "exceptions": [],
-  "fails": [],
+  "fails": [
+   "AIM FOR practice ladder: 6 questions in 3 levels (aim 12+ in 3)",
+   "AIM FOR big hands-on moment: 0 steps (aim 5+)",
+   "AIM FOR What went wrong?: an oops screen",
+   "NEVER BEND mixed review: missing (0 questions)",
+   "AIM FOR walk away with: 0 things he made; at-home line: yes"
+  ],
   "meets": [
    "a hook",
    "review of an earlier lesson",
    "teach (I do)",
    "together (we do)",
-   "practice ladder",
-   "big hands-on moment",
-   "What went wrong?",
-   "mixed review",
    "check, no hints, new set on a fail",
-   "walk away with",
    "something that grows",
    "pictures only from the art library",
    "a picture on every screen",
@@ -7216,23 +7192,24 @@
    "every choice is right somewhere (MISTAKES 47)",
    "independent review, no score below 3"
   ],
-  "ok": true,
-  "src": "05f5c556d2"
+  "ok": false,
+  "src": "6241bbad95"
  },
  "grammar/g2-20": {
   "exceptions": [],
-  "fails": [],
+  "fails": [
+   "AIM FOR practice ladder: 6 questions in 3 levels (aim 12+ in 3)",
+   "AIM FOR big hands-on moment: 0 steps (aim 5+)",
+   "AIM FOR What went wrong?: an oops screen",
+   "NEVER BEND mixed review: missing (0 questions)",
+   "AIM FOR walk away with: 0 things he made; at-home line: yes"
+  ],
   "meets": [
    "a hook",
    "review of an earlier lesson",
    "teach (I do)",
    "together (we do)",
-   "practice ladder",
-   "big hands-on moment",
-   "What went wrong?",
-   "mixed review",
    "check, no hints, new set on a fail",
-   "walk away with",
    "something that grows",
    "pictures only from the art library",
    "a picture on every screen",
@@ -7240,23 +7217,24 @@
    "every choice is right somewhere (MISTAKES 47)",
    "independent review, no score below 3"
   ],
-  "ok": true,
-  "src": "ec0714d739"
+  "ok": false,
+  "src": "adce5370be"
  },
  "grammar/g2-21": {
   "exceptions": [],
-  "fails": [],
+  "fails": [
+   "AIM FOR practice ladder: 6 questions in 3 levels (aim 12+ in 3)",
+   "AIM FOR big hands-on moment: 0 steps (aim 5+)",
+   "AIM FOR What went wrong?: an oops screen",
+   "NEVER BEND mixed review: missing (0 questions)",
+   "AIM FOR walk away with: 0 things he made; at-home line: yes"
+  ],
   "meets": [
    "a hook",
    "review of an earlier lesson",
    "teach (I do)",
    "together (we do)",
-   "practice ladder",
-   "big hands-on moment",
-   "What went wrong?",
-   "mixed review",
    "check, no hints, new set on a fail",
-   "walk away with",
    "something that grows",
    "pictures only from the art library",
    "a picture on every screen",
@@ -7264,23 +7242,24 @@
    "every choice is right somewhere (MISTAKES 47)",
    "independent review, no score below 3"
   ],
-  "ok": true,
-  "src": "e6ccb95d20"
+  "ok": false,
+  "src": "f1fc0ad6e3"
  },
  "grammar/g2-22": {
   "exceptions": [],
-  "fails": [],
+  "fails": [
+   "AIM FOR practice ladder: 6 questions in 3 levels (aim 12+ in 3)",
+   "AIM FOR big hands-on moment: 0 steps (aim 5+)",
+   "AIM FOR What went wrong?: an oops screen",
+   "NEVER BEND mixed review: missing (0 questions)",
+   "AIM FOR walk away with: 0 things he made; at-home line: yes"
+  ],
   "meets": [
    "a hook",
    "review of an earlier lesson",
    "teach (I do)",
    "together (we do)",
-   "practice ladder",
-   "big hands-on moment",
-   "What went wrong?",
-   "mixed review",
    "check, no hints, new set on a fail",
-   "walk away with",
    "something that grows",
    "pictures only from the art library",
    "a picture on every screen",
@@ -7288,23 +7267,24 @@
    "every choice is right somewhere (MISTAKES 47)",
    "independent review, no score below 3"
   ],
-  "ok": true,
-  "src": "849b1d799c"
+  "ok": false,
+  "src": "19a2d84ed7"
  },
  "grammar/g2-23": {
   "exceptions": [],
-  "fails": [],
+  "fails": [
+   "AIM FOR practice ladder: 6 questions in 3 levels (aim 12+ in 3)",
+   "AIM FOR big hands-on moment: 0 steps (aim 5+)",
+   "AIM FOR What went wrong?: an oops screen",
+   "NEVER BEND mixed review: missing (0 questions)",
+   "AIM FOR walk away with: 0 things he made; at-home line: yes"
+  ],
   "meets": [
    "a hook",
    "review of an earlier lesson",
    "teach (I do)",
    "together (we do)",
-   "practice ladder",
-   "big hands-on moment",
-   "What went wrong?",
-   "mixed review",
    "check, no hints, new set on a fail",
-   "walk away with",
    "something that grows",
    "pictures only from the art library",
    "a picture on every screen",
@@ -7312,23 +7292,24 @@
    "every choice is right somewhere (MISTAKES 47)",
    "independent review, no score below 3"
   ],
-  "ok": true,
-  "src": "c5372b548e"
+  "ok": false,
+  "src": "142f3e530d"
  },
  "grammar/g2-24": {
   "exceptions": [],
-  "fails": [],
+  "fails": [
+   "AIM FOR practice ladder: 6 questions in 3 levels (aim 12+ in 3)",
+   "AIM FOR big hands-on moment: 0 steps (aim 5+)",
+   "AIM FOR What went wrong?: an oops screen",
+   "NEVER BEND mixed review: missing (0 questions)",
+   "AIM FOR walk away with: 0 things he made; at-home line: yes"
+  ],
   "meets": [
    "a hook",
    "review of an earlier lesson",
    "teach (I do)",
    "together (we do)",
-   "practice ladder",
-   "big hands-on moment",
-   "What went wrong?",
-   "mixed review",
    "check, no hints, new set on a fail",
-   "walk away with",
    "something that grows",
    "pictures only from the art library",
    "a picture on every screen",
@@ -7336,23 +7317,24 @@
    "every choice is right somewhere (MISTAKES 47)",
    "independent review, no score below 3"
   ],
-  "ok": true,
-  "src": "26185bdf70"
+  "ok": false,
+  "src": "4cf29cdeb1"
  },
  "grammar/g2-25": {
   "exceptions": [],
-  "fails": [],
+  "fails": [
+   "AIM FOR practice ladder: 6 questions in 3 levels (aim 12+ in 3)",
+   "AIM FOR big hands-on moment: 0 steps (aim 5+)",
+   "AIM FOR What went wrong?: an oops screen",
+   "NEVER BEND mixed review: missing (0 questions)",
+   "AIM FOR walk away with: 0 things he made; at-home line: yes"
+  ],
   "meets": [
    "a hook",
    "review of an earlier lesson",
    "teach (I do)",
    "together (we do)",
-   "practice ladder",
-   "big hands-on moment",
-   "What went wrong?",
-   "mixed review",
    "check, no hints, new set on a fail",
-   "walk away with",
    "something that grows",
    "pictures only from the art library",
    "a picture on every screen",
@@ -7360,23 +7342,24 @@
    "every choice is right somewhere (MISTAKES 47)",
    "independent review, no score below 3"
   ],
-  "ok": true,
-  "src": "bb8143b1e2"
+  "ok": false,
+  "src": "b91f4dba9b"
  },
  "grammar/g2-26": {
   "exceptions": [],
-  "fails": [],
+  "fails": [
+   "AIM FOR practice ladder: 6 questions in 3 levels (aim 12+ in 3)",
+   "AIM FOR big hands-on moment: 0 steps (aim 5+)",
+   "AIM FOR What went wrong?: an oops screen",
+   "NEVER BEND mixed review: missing (0 questions)",
+   "AIM FOR walk away with: 0 things he made; at-home line: yes"
+  ],
   "meets": [
    "a hook",
    "review of an earlier lesson",
    "teach (I do)",
    "together (we do)",
-   "practice ladder",
-   "big hands-on moment",
-   "What went wrong?",
-   "mixed review",
    "check, no hints, new set on a fail",
-   "walk away with",
    "something that grows",
    "pictures only from the art library",
    "a picture on every screen",
@@ -7384,23 +7367,24 @@
    "every choice is right somewhere (MISTAKES 47)",
    "independent review, no score below 3"
   ],
-  "ok": true,
-  "src": "81c2698eda"
+  "ok": false,
+  "src": "7dc4633904"
  },
  "grammar/g2-27": {
   "exceptions": [],
-  "fails": [],
+  "fails": [
+   "AIM FOR practice ladder: 6 questions in 3 levels (aim 12+ in 3)",
+   "AIM FOR big hands-on moment: 0 steps (aim 5+)",
+   "AIM FOR What went wrong?: an oops screen",
+   "NEVER BEND mixed review: missing (0 questions)",
+   "AIM FOR walk away with: 0 things he made; at-home line: yes"
+  ],
   "meets": [
    "a hook",
    "review of an earlier lesson",
    "teach (I do)",
    "together (we do)",
-   "practice ladder",
-   "big hands-on moment",
-   "What went wrong?",
-   "mixed review",
    "check, no hints, new set on a fail",
-   "walk away with",
    "something that grows",
    "pictures only from the art library",
    "a picture on every screen",
@@ -7408,23 +7392,24 @@
    "every choice is right somewhere (MISTAKES 47)",
    "independent review, no score below 3"
   ],
-  "ok": true,
-  "src": "fab3d1aabf"
+  "ok": false,
+  "src": "e200619299"
  },
  "grammar/g2-28": {
   "exceptions": [],
-  "fails": [],
+  "fails": [
+   "AIM FOR practice ladder: 6 questions in 3 levels (aim 12+ in 3)",
+   "AIM FOR big hands-on moment: 0 steps (aim 5+)",
+   "AIM FOR What went wrong?: an oops screen",
+   "NEVER BEND mixed review: missing (0 questions)",
+   "AIM FOR walk away with: 0 things he made; at-home line: yes"
+  ],
   "meets": [
    "a hook",
    "review of an earlier lesson",
    "teach (I do)",
    "together (we do)",
-   "practice ladder",
-   "big hands-on moment",
-   "What went wrong?",
-   "mixed review",
    "check, no hints, new set on a fail",
-   "walk away with",
    "something that grows",
    "pictures only from the art library",
    "a picture on every screen",
@@ -7432,23 +7417,24 @@
    "every choice is right somewhere (MISTAKES 47)",
    "independent review, no score below 3"
   ],
-  "ok": true,
-  "src": "33aec0c606"
+  "ok": false,
+  "src": "3dceb7ef0a"
  },
  "grammar/g2-29": {
   "exceptions": [],
-  "fails": [],
+  "fails": [
+   "AIM FOR practice ladder: 6 questions in 3 levels (aim 12+ in 3)",
+   "AIM FOR big hands-on moment: 0 steps (aim 5+)",
+   "AIM FOR What went wrong?: an oops screen",
+   "NEVER BEND mixed review: missing (0 questions)",
+   "AIM FOR walk away with: 0 things he made; at-home line: yes"
+  ],
   "meets": [
    "a hook",
    "review of an earlier lesson",
    "teach (I do)",
    "together (we do)",
-   "practice ladder",
-   "big hands-on moment",
-   "What went wrong?",
-   "mixed review",
    "check, no hints, new set on a fail",
-   "walk away with",
    "something that grows",
    "pictures only from the art library",
    "a picture on every screen",
@@ -7456,23 +7442,24 @@
    "every choice is right somewhere (MISTAKES 47)",
    "independent review, no score below 3"
   ],
-  "ok": true,
-  "src": "f9846ea58a"
+  "ok": false,
+  "src": "c84648e531"
  },
  "grammar/g2-3": {
   "exceptions": [],
-  "fails": [],
+  "fails": [
+   "AIM FOR practice ladder: 6 questions in 3 levels (aim 12+ in 3)",
+   "AIM FOR big hands-on moment: 0 steps (aim 5+)",
+   "AIM FOR What went wrong?: an oops screen",
+   "NEVER BEND mixed review: missing (0 questions)",
+   "AIM FOR walk away with: 0 things he made; at-home line: yes"
+  ],
   "meets": [
    "a hook",
    "review of an earlier lesson",
    "teach (I do)",
    "together (we do)",
-   "practice ladder",
-   "big hands-on moment",
-   "What went wrong?",
-   "mixed review",
    "check, no hints, new set on a fail",
-   "walk away with",
    "something that grows",
    "pictures only from the art library",
    "a picture on every screen",
@@ -7480,23 +7467,24 @@
    "every choice is right somewhere (MISTAKES 47)",
    "independent review, no score below 3"
   ],
-  "ok": true,
-  "src": "a8f45835e6"
+  "ok": false,
+  "src": "edfef9bfa0"
  },
  "grammar/g2-30": {
   "exceptions": [],
-  "fails": [],
+  "fails": [
+   "AIM FOR practice ladder: 6 questions in 3 levels (aim 12+ in 3)",
+   "AIM FOR big hands-on moment: 0 steps (aim 5+)",
+   "AIM FOR What went wrong?: an oops screen",
+   "NEVER BEND mixed review: missing (0 questions)",
+   "AIM FOR walk away with: 0 things he made; at-home line: yes"
+  ],
   "meets": [
    "a hook",
    "review of an earlier lesson",
    "teach (I do)",
    "together (we do)",
-   "practice ladder",
-   "big hands-on moment",
-   "What went wrong?",
-   "mixed review",
    "check, no hints, new set on a fail",
-   "walk away with",
    "something that grows",
    "pictures only from the art library",
    "a picture on every screen",
@@ -7504,23 +7492,24 @@
    "every choice is right somewhere (MISTAKES 47)",
    "independent review, no score below 3"
   ],
-  "ok": true,
-  "src": "fbe7055c38"
+  "ok": false,
+  "src": "73a2212f20"
  },
  "grammar/g2-31": {
   "exceptions": [],
-  "fails": [],
+  "fails": [
+   "AIM FOR practice ladder: 6 questions in 3 levels (aim 12+ in 3)",
+   "AIM FOR big hands-on moment: 0 steps (aim 5+)",
+   "AIM FOR What went wrong?: an oops screen",
+   "NEVER BEND mixed review: missing (0 questions)",
+   "AIM FOR walk away with: 0 things he made; at-home line: yes"
+  ],
   "meets": [
    "a hook",
    "review of an earlier lesson",
    "teach (I do)",
    "together (we do)",
-   "practice ladder",
-   "big hands-on moment",
-   "What went wrong?",
-   "mixed review",
    "check, no hints, new set on a fail",
-   "walk away with",
    "something that grows",
    "pictures only from the art library",
    "a picture on every screen",
@@ -7528,23 +7517,24 @@
    "every choice is right somewhere (MISTAKES 47)",
    "independent review, no score below 3"
   ],
-  "ok": true,
-  "src": "be9d6691cc"
+  "ok": false,
+  "src": "09e250ff22"
  },
  "grammar/g2-32": {
   "exceptions": [],
-  "fails": [],
+  "fails": [
+   "AIM FOR practice ladder: 6 questions in 3 levels (aim 12+ in 3)",
+   "AIM FOR big hands-on moment: 0 steps (aim 5+)",
+   "AIM FOR What went wrong?: an oops screen",
+   "NEVER BEND mixed review: missing (0 questions)",
+   "AIM FOR walk away with: 0 things he made; at-home line: yes"
+  ],
   "meets": [
    "a hook",
    "review of an earlier lesson",
    "teach (I do)",
    "together (we do)",
-   "practice ladder",
-   "big hands-on moment",
-   "What went wrong?",
-   "mixed review",
    "check, no hints, new set on a fail",
-   "walk away with",
    "something that grows",
    "pictures only from the art library",
    "a picture on every screen",
@@ -7552,23 +7542,24 @@
    "every choice is right somewhere (MISTAKES 47)",
    "independent review, no score below 3"
   ],
-  "ok": true,
-  "src": "73cdaa11e6"
+  "ok": false,
+  "src": "95083f4034"
  },
  "grammar/g2-33": {
   "exceptions": [],
-  "fails": [],
+  "fails": [
+   "AIM FOR practice ladder: 6 questions in 3 levels (aim 12+ in 3)",
+   "AIM FOR big hands-on moment: 0 steps (aim 5+)",
+   "AIM FOR What went wrong?: an oops screen",
+   "NEVER BEND mixed review: missing (0 questions)",
+   "AIM FOR walk away with: 0 things he made; at-home line: yes"
+  ],
   "meets": [
    "a hook",
    "review of an earlier lesson",
    "teach (I do)",
    "together (we do)",
-   "practice ladder",
-   "big hands-on moment",
-   "What went wrong?",
-   "mixed review",
    "check, no hints, new set on a fail",
-   "walk away with",
    "something that grows",
    "pictures only from the art library",
    "a picture on every screen",
@@ -7576,23 +7567,24 @@
    "every choice is right somewhere (MISTAKES 47)",
    "independent review, no score below 3"
   ],
-  "ok": true,
-  "src": "968242c159"
+  "ok": false,
+  "src": "48324da818"
  },
  "grammar/g2-4": {
   "exceptions": [],
-  "fails": [],
+  "fails": [
+   "AIM FOR practice ladder: 6 questions in 3 levels (aim 12+ in 3)",
+   "AIM FOR big hands-on moment: 0 steps (aim 5+)",
+   "AIM FOR What went wrong?: an oops screen",
+   "NEVER BEND mixed review: missing (0 questions)",
+   "AIM FOR walk away with: 0 things he made; at-home line: yes"
+  ],
   "meets": [
    "a hook",
    "review of an earlier lesson",
    "teach (I do)",
    "together (we do)",
-   "practice ladder",
-   "big hands-on moment",
-   "What went wrong?",
-   "mixed review",
    "check, no hints, new set on a fail",
-   "walk away with",
    "something that grows",
    "pictures only from the art library",
    "a picture on every screen",
@@ -7600,23 +7592,24 @@
    "every choice is right somewhere (MISTAKES 47)",
    "independent review, no score below 3"
   ],
-  "ok": true,
-  "src": "7214f03e6f"
+  "ok": false,
+  "src": "5177596e45"
  },
  "grammar/g2-5": {
   "exceptions": [],
-  "fails": [],
+  "fails": [
+   "AIM FOR practice ladder: 6 questions in 3 levels (aim 12+ in 3)",
+   "AIM FOR big hands-on moment: 0 steps (aim 5+)",
+   "AIM FOR What went wrong?: an oops screen",
+   "NEVER BEND mixed review: missing (0 questions)",
+   "AIM FOR walk away with: 0 things he made; at-home line: yes"
+  ],
   "meets": [
    "a hook",
    "review of an earlier lesson",
    "teach (I do)",
    "together (we do)",
-   "practice ladder",
-   "big hands-on moment",
-   "What went wrong?",
-   "mixed review",
    "check, no hints, new set on a fail",
-   "walk away with",
    "something that grows",
    "pictures only from the art library",
    "a picture on every screen",
@@ -7624,23 +7617,24 @@
    "every choice is right somewhere (MISTAKES 47)",
    "independent review, no score below 3"
   ],
-  "ok": true,
-  "src": "687ea23f96"
+  "ok": false,
+  "src": "bdf3833868"
  },
  "grammar/g2-6": {
   "exceptions": [],
-  "fails": [],
+  "fails": [
+   "AIM FOR practice ladder: 6 questions in 3 levels (aim 12+ in 3)",
+   "AIM FOR big hands-on moment: 0 steps (aim 5+)",
+   "AIM FOR What went wrong?: an oops screen",
+   "NEVER BEND mixed review: missing (0 questions)",
+   "AIM FOR walk away with: 0 things he made; at-home line: yes"
+  ],
   "meets": [
    "a hook",
    "review of an earlier lesson",
    "teach (I do)",
    "together (we do)",
-   "practice ladder",
-   "big hands-on moment",
-   "What went wrong?",
-   "mixed review",
    "check, no hints, new set on a fail",
-   "walk away with",
    "something that grows",
    "pictures only from the art library",
    "a picture on every screen",
@@ -7648,23 +7642,24 @@
    "every choice is right somewhere (MISTAKES 47)",
    "independent review, no score below 3"
   ],
-  "ok": true,
-  "src": "9287dd7516"
+  "ok": false,
+  "src": "df664a6846"
  },
  "grammar/g2-7": {
   "exceptions": [],
-  "fails": [],
+  "fails": [
+   "AIM FOR practice ladder: 6 questions in 3 levels (aim 12+ in 3)",
+   "AIM FOR big hands-on moment: 0 steps (aim 5+)",
+   "AIM FOR What went wrong?: an oops screen",
+   "NEVER BEND mixed review: missing (0 questions)",
+   "AIM FOR walk away with: 0 things he made; at-home line: yes"
+  ],
   "meets": [
    "a hook",
    "review of an earlier lesson",
    "teach (I do)",
    "together (we do)",
-   "practice ladder",
-   "big hands-on moment",
-   "What went wrong?",
-   "mixed review",
    "check, no hints, new set on a fail",
-   "walk away with",
    "something that grows",
    "pictures only from the art library",
    "a picture on every screen",
@@ -7672,23 +7667,24 @@
    "every choice is right somewhere (MISTAKES 47)",
    "independent review, no score below 3"
   ],
-  "ok": true,
-  "src": "9482889749"
+  "ok": false,
+  "src": "d7d5840a67"
  },
  "grammar/g2-8": {
   "exceptions": [],
-  "fails": [],
+  "fails": [
+   "AIM FOR practice ladder: 6 questions in 3 levels (aim 12+ in 3)",
+   "AIM FOR big hands-on moment: 0 steps (aim 5+)",
+   "AIM FOR What went wrong?: an oops screen",
+   "NEVER BEND mixed review: missing (0 questions)",
+   "AIM FOR walk away with: 0 things he made; at-home line: yes"
+  ],
   "meets": [
    "a hook",
    "review of an earlier lesson",
    "teach (I do)",
    "together (we do)",
-   "practice ladder",
-   "big hands-on moment",
-   "What went wrong?",
-   "mixed review",
    "check, no hints, new set on a fail",
-   "walk away with",
    "something that grows",
    "pictures only from the art library",
    "a picture on every screen",
@@ -7696,23 +7692,24 @@
    "every choice is right somewhere (MISTAKES 47)",
    "independent review, no score below 3"
   ],
-  "ok": true,
-  "src": "08383ffd0c"
+  "ok": false,
+  "src": "170b2bb521"
  },
  "grammar/g2-9": {
   "exceptions": [],
-  "fails": [],
+  "fails": [
+   "AIM FOR practice ladder: 6 questions in 3 levels (aim 12+ in 3)",
+   "AIM FOR big hands-on moment: 0 steps (aim 5+)",
+   "AIM FOR What went wrong?: an oops screen",
+   "NEVER BEND mixed review: missing (0 questions)",
+   "AIM FOR walk away with: 0 things he made; at-home line: yes"
+  ],
   "meets": [
    "a hook",
    "review of an earlier lesson",
    "teach (I do)",
    "together (we do)",
-   "practice ladder",
-   "big hands-on moment",
-   "What went wrong?",
-   "mixed review",
    "check, no hints, new set on a fail",
-   "walk away with",
    "something that grows",
    "pictures only from the art library",
    "a picture on every screen",
@@ -7720,8 +7717,8 @@
    "every choice is right somewhere (MISTAKES 47)",
    "independent review, no score below 3"
   ],
-  "ok": true,
-  "src": "57c2b1b913"
+  "ok": false,
+  "src": "cda0d47661"
  },
  "grammar/g3-1": {
   "exceptions": [],
@@ -7741,7 +7738,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "1a0c7a0eec"
+  "src": "66700459cf"
  },
  "grammar/g3-10": {
   "exceptions": [],
@@ -7761,7 +7758,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "4c0d6322f2"
+  "src": "c1dcddf34b"
  },
  "grammar/g3-11": {
   "exceptions": [],
@@ -7781,7 +7778,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "b79549c06f"
+  "src": "8e463739c8"
  },
  "grammar/g3-12": {
   "exceptions": [],
@@ -7801,7 +7798,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "5aee322619"
+  "src": "a181dbb4d5"
  },
  "grammar/g3-13": {
   "exceptions": [],
@@ -7821,7 +7818,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "41f09a4c97"
+  "src": "7fb6767c1f"
  },
  "grammar/g3-14": {
   "exceptions": [],
@@ -7842,7 +7839,7 @@
    "every choice is right somewhere (MISTAKES 47)"
   ],
   "ok": false,
-  "src": "088776bb90"
+  "src": "5feb4f9dad"
  },
  "grammar/g3-15": {
   "exceptions": [],
@@ -7862,7 +7859,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "09922b8fd4"
+  "src": "33f1761c6e"
  },
  "grammar/g3-16": {
   "exceptions": [],
@@ -7882,7 +7879,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "5632130b71"
+  "src": "74440d05be"
  },
  "grammar/g3-17": {
   "exceptions": [],
@@ -7902,7 +7899,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "bccb787bbe"
+  "src": "cfe2e5d5af"
  },
  "grammar/g3-18": {
   "exceptions": [],
@@ -7922,7 +7919,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "3a26aad5df"
+  "src": "4740272e50"
  },
  "grammar/g3-19": {
   "exceptions": [],
@@ -7942,7 +7939,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "88e01d3f68"
+  "src": "0ab1722eb6"
  },
  "grammar/g3-2": {
   "exceptions": [],
@@ -7962,7 +7959,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "00cb6d6e17"
+  "src": "f62db2fd0f"
  },
  "grammar/g3-20": {
   "exceptions": [],
@@ -7982,7 +7979,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "c6bb198765"
+  "src": "4b29b36fb8"
  },
  "grammar/g3-21": {
   "exceptions": [],
@@ -8002,7 +7999,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "baa12a6aee"
+  "src": "f11f03bc30"
  },
  "grammar/g3-22": {
   "exceptions": [],
@@ -8022,7 +8019,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "2e88ad373d"
+  "src": "428578f890"
  },
  "grammar/g3-23": {
   "exceptions": [],
@@ -8042,7 +8039,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "a32605c71a"
+  "src": "716af1c661"
  },
  "grammar/g3-24": {
   "exceptions": [],
@@ -8062,7 +8059,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "74708d133f"
+  "src": "89cece14df"
  },
  "grammar/g3-25": {
   "exceptions": [],
@@ -8082,7 +8079,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "e2c1087747"
+  "src": "7f1ee9112a"
  },
  "grammar/g3-26": {
   "exceptions": [],
@@ -8102,7 +8099,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "ef883fb3bc"
+  "src": "254237d939"
  },
  "grammar/g3-27": {
   "exceptions": [],
@@ -8122,7 +8119,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "02749a68c0"
+  "src": "af111772c2"
  },
  "grammar/g3-28": {
   "exceptions": [],
@@ -8142,7 +8139,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "72c8213cc3"
+  "src": "fcc7bcab17"
  },
  "grammar/g3-29": {
   "exceptions": [],
@@ -8162,7 +8159,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "b397ff4967"
+  "src": "0c88ee60e5"
  },
  "grammar/g3-3": {
   "exceptions": [],
@@ -8182,7 +8179,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "8470ff2915"
+  "src": "9637aca69e"
  },
  "grammar/g3-30": {
   "exceptions": [],
@@ -8202,7 +8199,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "567e41f778"
+  "src": "6fed1e047c"
  },
  "grammar/g3-31": {
   "exceptions": [],
@@ -8222,7 +8219,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "89f67a02d4"
+  "src": "d27a9374d9"
  },
  "grammar/g3-32": {
   "exceptions": [],
@@ -8242,7 +8239,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "8c89901956"
+  "src": "8d0637559b"
  },
  "grammar/g3-33": {
   "exceptions": [],
@@ -8262,7 +8259,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "d8d975b79e"
+  "src": "9d12a3d4ba"
  },
  "grammar/g3-34": {
   "exceptions": [],
@@ -8282,7 +8279,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "d21ff6261e"
+  "src": "83563114c4"
  },
  "grammar/g3-35": {
   "exceptions": [],
@@ -8302,7 +8299,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "7012feeb6a"
+  "src": "24e7c729d9"
  },
  "grammar/g3-36": {
   "exceptions": [],
@@ -8322,7 +8319,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "c90d69c56d"
+  "src": "b1e7240b76"
  },
  "grammar/g3-37": {
   "exceptions": [],
@@ -8342,7 +8339,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "8f9d30e263"
+  "src": "2c7ccfec51"
  },
  "grammar/g3-38": {
   "exceptions": [],
@@ -8362,7 +8359,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "e45beece95"
+  "src": "61bef97a44"
  },
  "grammar/g3-39": {
   "exceptions": [],
@@ -8382,7 +8379,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "5ac8656987"
+  "src": "15b70bd1f5"
  },
  "grammar/g3-4": {
   "exceptions": [],
@@ -8402,7 +8399,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "9c75b39495"
+  "src": "6ca0c78ef0"
  },
  "grammar/g3-40": {
   "exceptions": [],
@@ -8422,7 +8419,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "74ea52cf3a"
+  "src": "8724062fcf"
  },
  "grammar/g3-41": {
   "exceptions": [],
@@ -8442,7 +8439,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "29fe697f1d"
+  "src": "f7f3c86531"
  },
  "grammar/g3-42": {
   "exceptions": [],
@@ -8462,7 +8459,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "42b1fe4557"
+  "src": "e0695eeb6e"
  },
  "grammar/g3-43": {
   "exceptions": [],
@@ -8482,7 +8479,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "790d647e90"
+  "src": "41827d8483"
  },
  "grammar/g3-44": {
   "exceptions": [],
@@ -8502,7 +8499,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "1e168730ee"
+  "src": "ecb34c359e"
  },
  "grammar/g3-45": {
   "exceptions": [],
@@ -8522,7 +8519,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "7d46b81b79"
+  "src": "588b506fd7"
  },
  "grammar/g3-46": {
   "exceptions": [],
@@ -8542,7 +8539,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "edc9760638"
+  "src": "d32ff69fc0"
  },
  "grammar/g3-47": {
   "exceptions": [],
@@ -8562,7 +8559,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "c65b1ba67e"
+  "src": "0e34bd2e4a"
  },
  "grammar/g3-48": {
   "exceptions": [],
@@ -8582,7 +8579,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "526f636a66"
+  "src": "93eca0f2bb"
  },
  "grammar/g3-49": {
   "exceptions": [],
@@ -8602,7 +8599,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "4f7913209e"
+  "src": "d252838dbb"
  },
  "grammar/g3-5": {
   "exceptions": [],
@@ -8623,7 +8620,7 @@
    "every choice is right somewhere (MISTAKES 47)"
   ],
   "ok": false,
-  "src": "8a43cce27b"
+  "src": "abacdeb1cb"
  },
  "grammar/g3-50": {
   "exceptions": [],
@@ -8643,7 +8640,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "613b3958a9"
+  "src": "6de8e05178"
  },
  "grammar/g3-51": {
   "exceptions": [],
@@ -8663,7 +8660,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "760bedb086"
+  "src": "fb67c2177f"
  },
  "grammar/g3-52": {
   "exceptions": [],
@@ -8683,7 +8680,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "0b0ad5ae3c"
+  "src": "dc43a3feb3"
  },
  "grammar/g3-53": {
   "exceptions": [],
@@ -8703,7 +8700,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "182d1dfb21"
+  "src": "2ff5f88f58"
  },
  "grammar/g3-54": {
   "exceptions": [],
@@ -8723,7 +8720,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "b9ec8bbdaa"
+  "src": "cebd08cf68"
  },
  "grammar/g3-55": {
   "exceptions": [],
@@ -8743,7 +8740,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "bb5b00187c"
+  "src": "11f9d93d0e"
  },
  "grammar/g3-56": {
   "exceptions": [],
@@ -8763,7 +8760,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "95ee727cd0"
+  "src": "16019dbe69"
  },
  "grammar/g3-57": {
   "exceptions": [],
@@ -8783,7 +8780,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "da9cfaef3c"
+  "src": "71910beb15"
  },
  "grammar/g3-58": {
   "exceptions": [],
@@ -8803,7 +8800,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "6d99c38a2f"
+  "src": "fab46ee93f"
  },
  "grammar/g3-59": {
   "exceptions": [],
@@ -8824,7 +8821,7 @@
    "every choice is right somewhere (MISTAKES 47)"
   ],
   "ok": false,
-  "src": "3f62c37bf3"
+  "src": "561158920c"
  },
  "grammar/g3-6": {
   "exceptions": [],
@@ -8845,7 +8842,7 @@
    "every choice is right somewhere (MISTAKES 47)"
   ],
   "ok": false,
-  "src": "9120d379c1"
+  "src": "99a7c131e8"
  },
  "grammar/g3-60": {
   "exceptions": [],
@@ -8865,7 +8862,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "b73e65792c"
+  "src": "ad9b2f342d"
  },
  "grammar/g3-61": {
   "exceptions": [],
@@ -8885,7 +8882,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "514f0a718d"
+  "src": "94bb510bed"
  },
  "grammar/g3-62": {
   "exceptions": [],
@@ -8905,7 +8902,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "4380e47e75"
+  "src": "7a676e634a"
  },
  "grammar/g3-63": {
   "exceptions": [],
@@ -8925,7 +8922,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "443002fe0a"
+  "src": "29d433239a"
  },
  "grammar/g3-64": {
   "exceptions": [],
@@ -8945,7 +8942,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "c82c7d9c96"
+  "src": "6def1b1516"
  },
  "grammar/g3-65": {
   "exceptions": [],
@@ -8965,7 +8962,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "7b1afd21d4"
+  "src": "912b120ac3"
  },
  "grammar/g3-66": {
   "exceptions": [],
@@ -8986,7 +8983,7 @@
    "every choice is right somewhere (MISTAKES 47)"
   ],
   "ok": false,
-  "src": "9d2639caf4"
+  "src": "233a306687"
  },
  "grammar/g3-67": {
   "exceptions": [],
@@ -9007,7 +9004,7 @@
    "every choice is right somewhere (MISTAKES 47)"
   ],
   "ok": false,
-  "src": "2165e1f406"
+  "src": "3420672836"
  },
  "grammar/g3-68": {
   "exceptions": [],
@@ -9027,7 +9024,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "cf6c3e99d4"
+  "src": "3c13449112"
  },
  "grammar/g3-69": {
   "exceptions": [],
@@ -9048,7 +9045,7 @@
    "every choice is right somewhere (MISTAKES 47)"
   ],
   "ok": false,
-  "src": "6d27919b57"
+  "src": "1cb9f70b35"
  },
  "grammar/g3-7": {
   "exceptions": [],
@@ -9068,7 +9065,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "6dc8fb991d"
+  "src": "6324761842"
  },
  "grammar/g3-70": {
   "exceptions": [],
@@ -9089,7 +9086,7 @@
    "every choice is right somewhere (MISTAKES 47)"
   ],
   "ok": false,
-  "src": "f0b7e05b1c"
+  "src": "a42e998f1b"
  },
  "grammar/g3-71": {
   "exceptions": [],
@@ -9110,7 +9107,7 @@
    "every choice is right somewhere (MISTAKES 47)"
   ],
   "ok": false,
-  "src": "08d156925a"
+  "src": "5711042918"
  },
  "grammar/g3-72": {
   "exceptions": [],
@@ -9131,7 +9128,7 @@
    "every choice is right somewhere (MISTAKES 47)"
   ],
   "ok": false,
-  "src": "365fda6b1b"
+  "src": "b01a555e78"
  },
  "grammar/g3-8": {
   "exceptions": [],
@@ -9151,7 +9148,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "73fc74b635"
+  "src": "c4826dc8b7"
  },
  "grammar/g3-9": {
   "exceptions": [],
@@ -9171,7 +9168,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "f47fb4e902"
+  "src": "80dbadc08e"
  },
  "grammar/g4-1": {
   "exceptions": [],
@@ -9191,7 +9188,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "162801e62a"
+  "src": "03de9849fc"
  },
  "grammar/g4-10": {
   "exceptions": [],
@@ -9211,7 +9208,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "32a5b12c5f"
+  "src": "e81af28d56"
  },
  "grammar/g4-11": {
   "exceptions": [],
@@ -9231,7 +9228,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "9695861f8d"
+  "src": "6bf6449e01"
  },
  "grammar/g4-12": {
   "exceptions": [],
@@ -9251,7 +9248,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "60fd309238"
+  "src": "51be665faa"
  },
  "grammar/g4-13": {
   "exceptions": [],
@@ -9271,7 +9268,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "df249e8d5f"
+  "src": "6ac0e0f3b3"
  },
  "grammar/g4-14": {
   "exceptions": [],
@@ -9291,7 +9288,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "2796c51ed0"
+  "src": "d425d240bd"
  },
  "grammar/g4-15": {
   "exceptions": [],
@@ -9311,7 +9308,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "91017e8823"
+  "src": "c159d29482"
  },
  "grammar/g4-16": {
   "exceptions": [],
@@ -9331,7 +9328,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "f27d1b7b73"
+  "src": "f6f0202afa"
  },
  "grammar/g4-17": {
   "exceptions": [],
@@ -9351,7 +9348,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "4272ec2e5d"
+  "src": "eacc4c4847"
  },
  "grammar/g4-18": {
   "exceptions": [],
@@ -9371,7 +9368,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "49f8219640"
+  "src": "e3181fcc9d"
  },
  "grammar/g4-19": {
   "exceptions": [],
@@ -9391,7 +9388,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "44112fff6d"
+  "src": "420ec84714"
  },
  "grammar/g4-2": {
   "exceptions": [],
@@ -9411,7 +9408,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "b7a2468f0d"
+  "src": "0ebf0ff430"
  },
  "grammar/g4-20": {
   "exceptions": [],
@@ -9431,7 +9428,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "51735b37af"
+  "src": "64104d7fd2"
  },
  "grammar/g4-21": {
   "exceptions": [],
@@ -9451,7 +9448,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "8bc0fd633b"
+  "src": "adc8592eb4"
  },
  "grammar/g4-22": {
   "exceptions": [],
@@ -9471,7 +9468,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "b4fb19341a"
+  "src": "4973241f04"
  },
  "grammar/g4-23": {
   "exceptions": [],
@@ -9491,7 +9488,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "f9efc566f8"
+  "src": "b47b157be8"
  },
  "grammar/g4-24": {
   "exceptions": [],
@@ -9511,7 +9508,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "a0ef1ec12a"
+  "src": "17e58d6de0"
  },
  "grammar/g4-25": {
   "exceptions": [],
@@ -9531,7 +9528,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "5566f013bb"
+  "src": "f5cdd0e464"
  },
  "grammar/g4-26": {
   "exceptions": [],
@@ -9551,7 +9548,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "46ffea41e4"
+  "src": "13ae1ad137"
  },
  "grammar/g4-27": {
   "exceptions": [],
@@ -9571,7 +9568,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "7b054530d1"
+  "src": "9b5d09c713"
  },
  "grammar/g4-28": {
   "exceptions": [],
@@ -9591,7 +9588,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "f7ea649e56"
+  "src": "425d802157"
  },
  "grammar/g4-29": {
   "exceptions": [],
@@ -9611,7 +9608,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "eb53b938fb"
+  "src": "fddd496969"
  },
  "grammar/g4-3": {
   "exceptions": [],
@@ -9631,7 +9628,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "ac0c8b04ea"
+  "src": "8597611c9a"
  },
  "grammar/g4-30": {
   "exceptions": [],
@@ -9651,7 +9648,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "d45a14f468"
+  "src": "67479ab383"
  },
  "grammar/g4-31": {
   "exceptions": [],
@@ -9671,7 +9668,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "ef418f5b66"
+  "src": "51230a3a7f"
  },
  "grammar/g4-32": {
   "exceptions": [],
@@ -9691,7 +9688,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "31ae1cc4c4"
+  "src": "37ecd9f3bd"
  },
  "grammar/g4-33": {
   "exceptions": [],
@@ -9711,7 +9708,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "eda222ad74"
+  "src": "a00b0c836f"
  },
  "grammar/g4-34": {
   "exceptions": [],
@@ -9731,7 +9728,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "04a7e8f8ff"
+  "src": "eab3a90cba"
  },
  "grammar/g4-35": {
   "exceptions": [],
@@ -9751,7 +9748,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "c1e344e4ca"
+  "src": "4d99c7de8e"
  },
  "grammar/g4-36": {
   "exceptions": [],
@@ -9771,7 +9768,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "57166026cd"
+  "src": "cbe769afdc"
  },
  "grammar/g4-37": {
   "exceptions": [],
@@ -9791,7 +9788,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "64f5369060"
+  "src": "398a1d31f0"
  },
  "grammar/g4-38": {
   "exceptions": [],
@@ -9811,7 +9808,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "ab53b7c651"
+  "src": "7ddeb6e561"
  },
  "grammar/g4-39": {
   "exceptions": [],
@@ -9831,7 +9828,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "89c39c6b6a"
+  "src": "64b0da6f55"
  },
  "grammar/g4-4": {
   "exceptions": [],
@@ -9851,7 +9848,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "42bcda09a4"
+  "src": "09cb686c61"
  },
  "grammar/g4-40": {
   "exceptions": [],
@@ -9871,7 +9868,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "bf28b84fc2"
+  "src": "702bc17ebc"
  },
  "grammar/g4-5": {
   "exceptions": [],
@@ -9891,7 +9888,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "15eedc377a"
+  "src": "3f2d2bba3d"
  },
  "grammar/g4-6": {
   "exceptions": [],
@@ -9911,7 +9908,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "68494cd4d9"
+  "src": "b4f123c638"
  },
  "grammar/g4-7": {
   "exceptions": [],
@@ -9931,7 +9928,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "2c2fc31bfe"
+  "src": "64fe253859"
  },
  "grammar/g4-8": {
   "exceptions": [],
@@ -9951,7 +9948,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "53011d5ccc"
+  "src": "9453ff2ad0"
  },
  "grammar/g4-9": {
   "exceptions": [],
@@ -9971,7 +9968,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "81ce5d9620"
+  "src": "4ec735775f"
  },
  "grammar/g5-1": {
   "exceptions": [],
@@ -11351,7 +11348,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "e28192f130"
+  "src": "83c25c0800"
  },
  "grammar/g6-10": {
   "exceptions": [],
@@ -11371,7 +11368,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "b495b1a51c"
+  "src": "931bc48905"
  },
  "grammar/g6-11": {
   "exceptions": [],
@@ -11391,7 +11388,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "fe1a6dd22b"
+  "src": "bf4babd3df"
  },
  "grammar/g6-12": {
   "exceptions": [],
@@ -11411,7 +11408,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "f554d7b77e"
+  "src": "46d01b505b"
  },
  "grammar/g6-13": {
   "exceptions": [],
@@ -11431,7 +11428,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "a3a7ac6192"
+  "src": "7e2acd5d3b"
  },
  "grammar/g6-14": {
   "exceptions": [],
@@ -11451,7 +11448,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "88b92c2fda"
+  "src": "f08a9f3406"
  },
  "grammar/g6-15": {
   "exceptions": [],
@@ -11471,7 +11468,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "e66e679b92"
+  "src": "ab8ec0e6fb"
  },
  "grammar/g6-16": {
   "exceptions": [],
@@ -11482,11 +11479,7 @@
    "teach (I do)",
    "together (we do)",
    "practice ladder",
-   "big hands-on moment",
-   "What went wrong?",
-   "mixed review",
    "check, no hints, new set on a fail",
-   "walk away with",
    "something that grows",
    "pictures only from the art library",
    "a picture on every screen",
@@ -11494,7 +11487,8 @@
    "every choice is right somewhere (MISTAKES 47)",
    "independent review, no score below 3"
   ],
-  "ok": true
+  "ok": true,
+  "src": "c0215501c9"
  },
  "grammar/g6-17": {
   "exceptions": [],
@@ -11505,11 +11499,7 @@
    "teach (I do)",
    "together (we do)",
    "practice ladder",
-   "big hands-on moment",
-   "What went wrong?",
-   "mixed review",
    "check, no hints, new set on a fail",
-   "walk away with",
    "something that grows",
    "pictures only from the art library",
    "a picture on every screen",
@@ -11517,7 +11507,8 @@
    "every choice is right somewhere (MISTAKES 47)",
    "independent review, no score below 3"
   ],
-  "ok": true
+  "ok": true,
+  "src": "07bfd97745"
  },
  "grammar/g6-18": {
   "exceptions": [],
@@ -11528,11 +11519,7 @@
    "teach (I do)",
    "together (we do)",
    "practice ladder",
-   "big hands-on moment",
-   "What went wrong?",
-   "mixed review",
    "check, no hints, new set on a fail",
-   "walk away with",
    "something that grows",
    "pictures only from the art library",
    "a picture on every screen",
@@ -11540,7 +11527,8 @@
    "every choice is right somewhere (MISTAKES 47)",
    "independent review, no score below 3"
   ],
-  "ok": true
+  "ok": true,
+  "src": "cddcc8134f"
  },
  "grammar/g6-19": {
   "exceptions": [],
@@ -11551,11 +11539,7 @@
    "teach (I do)",
    "together (we do)",
    "practice ladder",
-   "big hands-on moment",
-   "What went wrong?",
-   "mixed review",
    "check, no hints, new set on a fail",
-   "walk away with",
    "something that grows",
    "pictures only from the art library",
    "a picture on every screen",
@@ -11563,7 +11547,8 @@
    "every choice is right somewhere (MISTAKES 47)",
    "independent review, no score below 3"
   ],
-  "ok": true
+  "ok": true,
+  "src": "44865f72fd"
  },
  "grammar/g6-2": {
   "exceptions": [],
@@ -11574,11 +11559,7 @@
    "teach (I do)",
    "together (we do)",
    "practice ladder",
-   "big hands-on moment",
-   "What went wrong?",
-   "mixed review",
    "check, no hints, new set on a fail",
-   "walk away with",
    "something that grows",
    "pictures only from the art library",
    "a picture on every screen",
@@ -11586,7 +11567,8 @@
    "every choice is right somewhere (MISTAKES 47)",
    "independent review, no score below 3"
   ],
-  "ok": true
+  "ok": true,
+  "src": "77c77db9e5"
  },
  "grammar/g6-20": {
   "exceptions": [],
@@ -11606,7 +11588,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "6b1b6f8927"
+  "src": "490036779a"
  },
  "grammar/g6-21": {
   "exceptions": [],
@@ -11617,11 +11599,7 @@
    "teach (I do)",
    "together (we do)",
    "practice ladder",
-   "big hands-on moment",
-   "What went wrong?",
-   "mixed review",
    "check, no hints, new set on a fail",
-   "walk away with",
    "something that grows",
    "pictures only from the art library",
    "a picture on every screen",
@@ -11629,7 +11607,8 @@
    "every choice is right somewhere (MISTAKES 47)",
    "independent review, no score below 3"
   ],
-  "ok": true
+  "ok": true,
+  "src": "50afda39d1"
  },
  "grammar/g6-22": {
   "exceptions": [],
@@ -11640,11 +11619,7 @@
    "teach (I do)",
    "together (we do)",
    "practice ladder",
-   "big hands-on moment",
-   "What went wrong?",
-   "mixed review",
    "check, no hints, new set on a fail",
-   "walk away with",
    "something that grows",
    "pictures only from the art library",
    "a picture on every screen",
@@ -11652,7 +11627,8 @@
    "every choice is right somewhere (MISTAKES 47)",
    "independent review, no score below 3"
   ],
-  "ok": true
+  "ok": true,
+  "src": "710001ec3b"
  },
  "grammar/g6-23": {
   "exceptions": [],
@@ -11663,11 +11639,7 @@
    "teach (I do)",
    "together (we do)",
    "practice ladder",
-   "big hands-on moment",
-   "What went wrong?",
-   "mixed review",
    "check, no hints, new set on a fail",
-   "walk away with",
    "something that grows",
    "pictures only from the art library",
    "a picture on every screen",
@@ -11675,7 +11647,8 @@
    "every choice is right somewhere (MISTAKES 47)",
    "independent review, no score below 3"
   ],
-  "ok": true
+  "ok": true,
+  "src": "94745c343e"
  },
  "grammar/g6-24": {
   "exceptions": [],
@@ -11695,7 +11668,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "5b294dd6a7"
+  "src": "6f169d41e5"
  },
  "grammar/g6-25": {
   "exceptions": [],
@@ -11706,11 +11679,7 @@
    "teach (I do)",
    "together (we do)",
    "practice ladder",
-   "big hands-on moment",
-   "What went wrong?",
-   "mixed review",
    "check, no hints, new set on a fail",
-   "walk away with",
    "something that grows",
    "pictures only from the art library",
    "a picture on every screen",
@@ -11718,7 +11687,8 @@
    "every choice is right somewhere (MISTAKES 47)",
    "independent review, no score below 3"
   ],
-  "ok": true
+  "ok": true,
+  "src": "9197a4e889"
  },
  "grammar/g6-26": {
   "exceptions": [],
@@ -11729,11 +11699,7 @@
    "teach (I do)",
    "together (we do)",
    "practice ladder",
-   "big hands-on moment",
-   "What went wrong?",
-   "mixed review",
    "check, no hints, new set on a fail",
-   "walk away with",
    "something that grows",
    "pictures only from the art library",
    "a picture on every screen",
@@ -11741,7 +11707,8 @@
    "every choice is right somewhere (MISTAKES 47)",
    "independent review, no score below 3"
   ],
-  "ok": true
+  "ok": true,
+  "src": "18395973a5"
  },
  "grammar/g6-27": {
   "exceptions": [],
@@ -11752,11 +11719,7 @@
    "teach (I do)",
    "together (we do)",
    "practice ladder",
-   "big hands-on moment",
-   "What went wrong?",
-   "mixed review",
    "check, no hints, new set on a fail",
-   "walk away with",
    "something that grows",
    "pictures only from the art library",
    "a picture on every screen",
@@ -11764,7 +11727,8 @@
    "every choice is right somewhere (MISTAKES 47)",
    "independent review, no score below 3"
   ],
-  "ok": true
+  "ok": true,
+  "src": "81a50e4423"
  },
  "grammar/g6-28": {
   "exceptions": [],
@@ -11775,11 +11739,7 @@
    "teach (I do)",
    "together (we do)",
    "practice ladder",
-   "big hands-on moment",
-   "What went wrong?",
-   "mixed review",
    "check, no hints, new set on a fail",
-   "walk away with",
    "something that grows",
    "pictures only from the art library",
    "a picture on every screen",
@@ -11787,7 +11747,8 @@
    "every choice is right somewhere (MISTAKES 47)",
    "independent review, no score below 3"
   ],
-  "ok": true
+  "ok": true,
+  "src": "b4de8284f7"
  },
  "grammar/g6-29": {
   "exceptions": [],
@@ -11798,11 +11759,7 @@
    "teach (I do)",
    "together (we do)",
    "practice ladder",
-   "big hands-on moment",
-   "What went wrong?",
-   "mixed review",
    "check, no hints, new set on a fail",
-   "walk away with",
    "something that grows",
    "pictures only from the art library",
    "a picture on every screen",
@@ -11810,7 +11767,8 @@
    "every choice is right somewhere (MISTAKES 47)",
    "independent review, no score below 3"
   ],
-  "ok": true
+  "ok": true,
+  "src": "341ace8440"
  },
  "grammar/g6-3": {
   "exceptions": [],
@@ -11821,11 +11779,7 @@
    "teach (I do)",
    "together (we do)",
    "practice ladder",
-   "big hands-on moment",
-   "What went wrong?",
-   "mixed review",
    "check, no hints, new set on a fail",
-   "walk away with",
    "something that grows",
    "pictures only from the art library",
    "a picture on every screen",
@@ -11833,7 +11787,8 @@
    "every choice is right somewhere (MISTAKES 47)",
    "independent review, no score below 3"
   ],
-  "ok": true
+  "ok": true,
+  "src": "b1d8aa5e36"
  },
  "grammar/g6-30": {
   "exceptions": [],
@@ -11844,11 +11799,7 @@
    "teach (I do)",
    "together (we do)",
    "practice ladder",
-   "big hands-on moment",
-   "What went wrong?",
-   "mixed review",
    "check, no hints, new set on a fail",
-   "walk away with",
    "something that grows",
    "pictures only from the art library",
    "a picture on every screen",
@@ -11856,7 +11807,8 @@
    "every choice is right somewhere (MISTAKES 47)",
    "independent review, no score below 3"
   ],
-  "ok": true
+  "ok": true,
+  "src": "35783dd68e"
  },
  "grammar/g6-31": {
   "exceptions": [],
@@ -11876,7 +11828,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "a03a88160c"
+  "src": "a4332245e4"
  },
  "grammar/g6-32": {
   "exceptions": [],
@@ -11887,11 +11839,7 @@
    "teach (I do)",
    "together (we do)",
    "practice ladder",
-   "big hands-on moment",
-   "What went wrong?",
-   "mixed review",
    "check, no hints, new set on a fail",
-   "walk away with",
    "something that grows",
    "pictures only from the art library",
    "a picture on every screen",
@@ -11899,7 +11847,8 @@
    "every choice is right somewhere (MISTAKES 47)",
    "independent review, no score below 3"
   ],
-  "ok": true
+  "ok": true,
+  "src": "07e2c19626"
  },
  "grammar/g6-33": {
   "exceptions": [],
@@ -11910,11 +11859,7 @@
    "teach (I do)",
    "together (we do)",
    "practice ladder",
-   "big hands-on moment",
-   "What went wrong?",
-   "mixed review",
    "check, no hints, new set on a fail",
-   "walk away with",
    "something that grows",
    "pictures only from the art library",
    "a picture on every screen",
@@ -11922,7 +11867,8 @@
    "every choice is right somewhere (MISTAKES 47)",
    "independent review, no score below 3"
   ],
-  "ok": true
+  "ok": true,
+  "src": "a3163b407b"
  },
  "grammar/g6-34": {
   "exceptions": [],
@@ -11933,11 +11879,7 @@
    "teach (I do)",
    "together (we do)",
    "practice ladder",
-   "big hands-on moment",
-   "What went wrong?",
-   "mixed review",
    "check, no hints, new set on a fail",
-   "walk away with",
    "something that grows",
    "pictures only from the art library",
    "a picture on every screen",
@@ -11945,7 +11887,8 @@
    "every choice is right somewhere (MISTAKES 47)",
    "independent review, no score below 3"
   ],
-  "ok": true
+  "ok": true,
+  "src": "d09cca73a9"
  },
  "grammar/g6-35": {
   "exceptions": [],
@@ -11965,60 +11908,52 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "d48096afb4"
+  "src": "6bdccc5c21"
  },
  "grammar/g6-36": {
   "exceptions": [],
-  "fails": [
-   "NEVER BEND independent review, no score below 3: none yet"
-  ],
+  "fails": [],
   "meets": [
    "a hook",
    "review of an earlier lesson",
    "teach (I do)",
    "together (we do)",
    "practice ladder",
-   "big hands-on moment",
-   "What went wrong?",
-   "mixed review",
    "check, no hints, new set on a fail",
-   "walk away with",
    "something that grows",
    "pictures only from the art library",
    "a picture on every screen",
    "no guessing: 3+ choices (rule 12)",
-   "every choice is right somewhere (MISTAKES 47)"
+   "every choice is right somewhere (MISTAKES 47)",
+   "independent review, no score below 3"
   ],
-  "ok": false
+  "ok": true,
+  "src": "dae3acd77a"
  },
  "grammar/g6-37": {
   "exceptions": [],
-  "fails": [
-   "NEVER BEND independent review, no score below 3: none yet"
-  ],
+  "fails": [],
   "meets": [
    "a hook",
    "review of an earlier lesson",
    "teach (I do)",
    "together (we do)",
    "practice ladder",
-   "big hands-on moment",
-   "What went wrong?",
-   "mixed review",
    "check, no hints, new set on a fail",
-   "walk away with",
    "something that grows",
    "pictures only from the art library",
    "a picture on every screen",
    "no guessing: 3+ choices (rule 12)",
-   "every choice is right somewhere (MISTAKES 47)"
+   "every choice is right somewhere (MISTAKES 47)",
+   "independent review, no score below 3"
   ],
-  "ok": false
+  "ok": true,
+  "src": "b38eab62e2"
  },
  "grammar/g6-38": {
   "exceptions": [],
   "fails": [
-   "NEVER BEND independent review, no score below 3: none yet"
+   "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/gr6-fix-rev1.json: lowest score 2"
   ],
   "meets": [
    "a hook",
@@ -12026,42 +11961,35 @@
    "teach (I do)",
    "together (we do)",
    "practice ladder",
-   "big hands-on moment",
-   "What went wrong?",
-   "mixed review",
    "check, no hints, new set on a fail",
-   "walk away with",
    "something that grows",
    "pictures only from the art library",
    "a picture on every screen",
    "no guessing: 3+ choices (rule 12)",
    "every choice is right somewhere (MISTAKES 47)"
   ],
-  "ok": false
+  "ok": false,
+  "src": "13f3edc728"
  },
  "grammar/g6-39": {
   "exceptions": [],
-  "fails": [
-   "NEVER BEND independent review, no score below 3: none yet"
-  ],
+  "fails": [],
   "meets": [
    "a hook",
    "review of an earlier lesson",
    "teach (I do)",
    "together (we do)",
    "practice ladder",
-   "big hands-on moment",
-   "What went wrong?",
-   "mixed review",
    "check, no hints, new set on a fail",
-   "walk away with",
    "something that grows",
    "pictures only from the art library",
    "a picture on every screen",
    "no guessing: 3+ choices (rule 12)",
-   "every choice is right somewhere (MISTAKES 47)"
+   "every choice is right somewhere (MISTAKES 47)",
+   "independent review, no score below 3"
   ],
-  "ok": false
+  "ok": true,
+  "src": "9861ec2800"
  },
  "grammar/g6-4": {
   "exceptions": [],
@@ -12081,7 +12009,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "73e30d43fb"
+  "src": "fd15337659"
  },
  "grammar/g6-40": {
   "exceptions": [],
@@ -12101,7 +12029,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "371c916d82"
+  "src": "8839b45253"
  },
  "grammar/g6-5": {
   "exceptions": [],
@@ -12121,7 +12049,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "b4a1de7b46"
+  "src": "a9ec8d4a01"
  },
  "grammar/g6-6": {
   "exceptions": [],
@@ -12132,11 +12060,7 @@
    "teach (I do)",
    "together (we do)",
    "practice ladder",
-   "big hands-on moment",
-   "What went wrong?",
-   "mixed review",
    "check, no hints, new set on a fail",
-   "walk away with",
    "something that grows",
    "pictures only from the art library",
    "a picture on every screen",
@@ -12144,7 +12068,8 @@
    "every choice is right somewhere (MISTAKES 47)",
    "independent review, no score below 3"
   ],
-  "ok": true
+  "ok": true,
+  "src": "668cc68d14"
  },
  "grammar/g6-7": {
   "exceptions": [],
@@ -12164,7 +12089,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "851acd81a6"
+  "src": "270b6ed537"
  },
  "grammar/g6-8": {
   "exceptions": [],
@@ -12175,11 +12100,7 @@
    "teach (I do)",
    "together (we do)",
    "practice ladder",
-   "big hands-on moment",
-   "What went wrong?",
-   "mixed review",
    "check, no hints, new set on a fail",
-   "walk away with",
    "something that grows",
    "pictures only from the art library",
    "a picture on every screen",
@@ -12187,7 +12108,8 @@
    "every choice is right somewhere (MISTAKES 47)",
    "independent review, no score below 3"
   ],
-  "ok": true
+  "ok": true,
+  "src": "5cdb7eb2d6"
  },
  "grammar/g6-9": {
   "exceptions": [],
@@ -12207,7 +12129,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "2a79eb566d"
+  "src": "9030dc176f"
  },
  "k-read/r1": {
   "exceptions": [],
@@ -12718,12 +12640,12 @@
  "k-read/r33": {
   "exceptions": [],
   "fails": [
-   "NEVER BEND review of an earlier lesson: missing (0 questions)",
    "AIM FOR teach (I do): 1 teaching screens (aim 2+)",
    "NEVER BEND independent review, no score below 3: none yet"
   ],
   "meets": [
    "a hook",
+   "review of an earlier lesson",
    "together (we do)",
    "practice ladder",
    "check, no hints, new set on a fail",
@@ -12732,17 +12654,17 @@
    "a picture on every screen"
   ],
   "ok": false,
-  "src": "95e582cbf0"
+  "src": "b502b40ab0"
  },
  "k-read/r34": {
   "exceptions": [],
   "fails": [
-   "NEVER BEND review of an earlier lesson: missing (0 questions)",
    "AIM FOR teach (I do): 1 teaching screens (aim 2+)",
    "NEVER BEND independent review, no score below 3: none yet"
   ],
   "meets": [
    "a hook",
+   "review of an earlier lesson",
    "together (we do)",
    "practice ladder",
    "check, no hints, new set on a fail",
@@ -12751,17 +12673,17 @@
    "a picture on every screen"
   ],
   "ok": false,
-  "src": "4978215d29"
+  "src": "cb5b8e7e31"
  },
  "k-read/r35": {
   "exceptions": [],
   "fails": [
-   "NEVER BEND review of an earlier lesson: missing (0 questions)",
    "AIM FOR teach (I do): 1 teaching screens (aim 2+)",
    "NEVER BEND independent review, no score below 3: none yet"
   ],
   "meets": [
    "a hook",
+   "review of an earlier lesson",
    "together (we do)",
    "practice ladder",
    "check, no hints, new set on a fail",
@@ -12770,7 +12692,7 @@
    "a picture on every screen"
   ],
   "ok": false,
-  "src": "be840523f7"
+  "src": "fb4e2e7954"
  },
  "k-read/r36": {
   "exceptions": [],
@@ -12813,12 +12735,12 @@
  "k-read/r38": {
   "exceptions": [],
   "fails": [
-   "NEVER BEND review of an earlier lesson: missing (0 questions)",
    "AIM FOR teach (I do): 1 teaching screens (aim 2+)",
    "NEVER BEND independent review, no score below 3: none yet"
   ],
   "meets": [
    "a hook",
+   "review of an earlier lesson",
    "together (we do)",
    "practice ladder",
    "check, no hints, new set on a fail",
@@ -12827,7 +12749,7 @@
    "a picture on every screen"
   ],
   "ok": false,
-  "src": "aadfd4cb9c"
+  "src": "6c867f9650"
  },
  "k-read/r39": {
   "exceptions": [],
@@ -12909,12 +12831,12 @@
  "k-read/r42": {
   "exceptions": [],
   "fails": [
-   "NEVER BEND review of an earlier lesson: missing (0 questions)",
    "AIM FOR teach (I do): 1 teaching screens (aim 2+)",
    "NEVER BEND independent review, no score below 3: none yet"
   ],
   "meets": [
    "a hook",
+   "review of an earlier lesson",
    "together (we do)",
    "practice ladder",
    "check, no hints, new set on a fail",
@@ -12923,17 +12845,17 @@
    "a picture on every screen"
   ],
   "ok": false,
-  "src": "d1df90ff4e"
+  "src": "e92c9f356b"
  },
  "k-read/r43": {
   "exceptions": [],
   "fails": [
-   "NEVER BEND review of an earlier lesson: missing (0 questions)",
    "AIM FOR teach (I do): 1 teaching screens (aim 2+)",
    "NEVER BEND independent review, no score below 3: none yet"
   ],
   "meets": [
    "a hook",
+   "review of an earlier lesson",
    "together (we do)",
    "practice ladder",
    "check, no hints, new set on a fail",
@@ -12942,17 +12864,17 @@
    "a picture on every screen"
   ],
   "ok": false,
-  "src": "d00431b8c5"
+  "src": "673c92ddf9"
  },
  "k-read/r44": {
   "exceptions": [],
   "fails": [
-   "NEVER BEND review of an earlier lesson: missing (0 questions)",
    "AIM FOR teach (I do): 1 teaching screens (aim 2+)",
    "NEVER BEND independent review, no score below 3: none yet"
   ],
   "meets": [
    "a hook",
+   "review of an earlier lesson",
    "together (we do)",
    "practice ladder",
    "check, no hints, new set on a fail",
@@ -12961,7 +12883,7 @@
    "a picture on every screen"
   ],
   "ok": false,
-  "src": "3c3047457f"
+  "src": "161df32551"
  },
  "k-read/r45": {
   "exceptions": [],

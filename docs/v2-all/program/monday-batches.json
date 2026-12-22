@@ -683,10 +683,32 @@
   "due": "2026-12-27"
  },
  {
+  "id": "WS4-VERIFY",
+  "sn": "Word Study and Spelling",
+  "g": "4",
+  "m": "VERIFY (look)",
+  "n": 10,
+  "ids": [
+   "g4-words/ws15",
+   "g4-words/ws16",
+   "g4-words/ws17",
+   "g4-words/ws18",
+   "g4-words/ws19",
+   "g4-words/ws20",
+   "g4-words/ws21",
+   "g4-words/ws22",
+   "g4-words/ws25",
+   "g4-words/ws27"
+  ],
+  "owner": "WS4 session_016N866ut7J4quBHRzngUeSC",
+  "rev": "WS3 (fresh reviewer agent)",
+  "due": "2026-12-27"
+ },
+ {
   "id": "WS4-VERIFY-WS1-CONNEC",
   "sn": "Word Study and Spelling",
   "g": "4",
-  "m": "VERIFY (checks)",
+  "m": "VERIFY (look)",
   "n": 18,
   "ids": [
    "g4-words/ws1",
@@ -710,28 +732,6 @@
   ],
   "owner": "WS1-CONNEC",
   "rev": "WS4",
-  "due": "2026-12-26"
- },
- {
-  "id": "WS4-VERIFY",
-  "sn": "Word Study and Spelling",
-  "g": "4",
-  "m": "VERIFY (look)",
-  "n": 10,
-  "ids": [
-   "g4-words/ws15",
-   "g4-words/ws16",
-   "g4-words/ws17",
-   "g4-words/ws18",
-   "g4-words/ws19",
-   "g4-words/ws20",
-   "g4-words/ws21",
-   "g4-words/ws22",
-   "g4-words/ws25",
-   "g4-words/ws27"
-  ],
-  "owner": "WS4 session_016N866ut7J4quBHRzngUeSC",
-  "rev": "WS3 (fresh reviewer agent)",
   "due": "2026-12-27"
  },
  {
@@ -765,9 +765,8 @@
   "sn": "Word Study and Spelling",
   "g": "5",
   "m": "VERIFY (checks)",
-  "n": 14,
+  "n": 13,
   "ids": [
-   "g5-words/ws15",
    "g5-words/ws16",
    "g5-words/ws17",
    "g5-words/ws18",
@@ -785,6 +784,19 @@
   "owner": "WS1-CONNEC",
   "rev": "WS4",
   "due": "2026-12-26"
+ },
+ {
+  "id": "WS5-VERIFY-WS1-CONNEC",
+  "sn": "Word Study and Spelling",
+  "g": "5",
+  "m": "VERIFY (look)",
+  "n": 1,
+  "ids": [
+   "g5-words/ws15"
+  ],
+  "owner": "WS1-CONNEC",
+  "rev": "WS4",
+  "due": "2026-12-27"
  },
  {
   "id": "WS6-VERIFY-WS1-CONNEC",
@@ -1202,7 +1214,20 @@
   "sn": "Grammar, capitals and punctuation",
   "g": "6",
   "m": "VERIFY (checks)",
-  "n": 16,
+  "n": 1,
+  "ids": [
+   "grammar/g6-40"
+  ],
+  "owner": "GR6-M3C",
+  "rev": "COORD",
+  "due": "2026-12-26"
+ },
+ {
+  "id": "GR6-VERIFY-GR6-M3C",
+  "sn": "Grammar, capitals and punctuation",
+  "g": "6",
+  "m": "VERIFY (look)",
+  "n": 15,
   "ids": [
    "grammar/g6-1",
    "grammar/g6-4",
@@ -1218,12 +1243,11 @@
    "grammar/g6-20",
    "grammar/g6-24",
    "grammar/g6-31",
-   "grammar/g6-35",
-   "grammar/g6-40"
+   "grammar/g6-35"
   ],
   "owner": "GR6-M3C",
   "rev": "COORD",
-  "due": "2026-12-26"
+  "due": "2026-12-27"
  },
  {
   "id": "RD1-BUILD-RD-CORE",
