@@ -17,6 +17,7 @@
   "MON-GR": "session_01BjtXCTGC9X5MQHTddqi2g6",
   "MON-RD": "session_01BjtXCTGC9X5MQHTddqi2g6",
   "A8/J3": "session_01WBvMWymsziSWuQW6gMYBVh (quiet since 2026-12-18; two-hour rule applies)",
+  "RD-FIX": "session_019CjfB43Q4WgRzbr44nvxFv",
   "COORD": "coordinator seat (STATUS I)"
  },
  "owner": {
@@ -25,5 +26,9 @@
   "Grammar, capitals and punctuation": { "*": "MON-GR" },
   "Reading comprehension": { "*": "MON-RD" }
  },
- "reviewer": { "L-K1": "L-23", "L-23": "L-45", "L-45": "L-68", "L-68": "L-K1", "WS1": "WS4", "WS2": "WS5", "WS3": "WS4", "WS4": "WS2", "WS5": "WS6", "WS6": "WS5", "MON-GR": "WS4", "MON-RD": "WS5" }
+ "reviewer": { "L-K1": "L-23", "L-23": "L-45", "L-45": "L-68", "L-68": "L-K1", "WS1": "WS4", "WS2": "WS5", "WS3": "WS4", "WS4": "WS2", "WS5": "WS6", "WS6": "WS5", "MON-GR": "WS4", "MON-RD": "WS5", "RD-FIX": "RD-BUILD", "RD-BUILD": "RD-FIX" },
+ "split": [
+  { "sn": "Reading comprehension", "re": "^(T-|reading/)", "seat": "RD-FIX", "why": "CORE-28: existing reading/ pages to fix and Review Room lessons to move onto the stage" },
+  { "sn": "Reading comprehension", "re": "^RDG\\.", "seat": "RD-BUILD", "why": "CORE-28: missing rungs to build" }
+ ]
 }
