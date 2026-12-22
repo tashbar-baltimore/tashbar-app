@@ -1142,7 +1142,7 @@
   "id": "GR5-VERIFY-G5-TAIL",
   "sn": "Grammar, capitals and punctuation",
   "g": "5",
-  "m": "VERIFY (checks)",
+  "m": "VERIFY (look)",
   "n": 35,
   "ids": [
    "grammar/g5-19",
@@ -1183,7 +1183,7 @@
   ],
   "owner": "G5-TAIL",
   "rev": "COORD",
-  "due": "2026-12-26"
+  "due": "2026-12-27"
  },
  {
   "id": "GR6-VERIFY",
