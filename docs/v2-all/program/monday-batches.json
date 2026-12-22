@@ -129,11 +129,10 @@
   "sn": "Math",
   "g": "3",
   "m": "FIX",
-  "n": 5,
+  "n": 4,
   "ids": [
    "g3-math/pv10k",
    "g3-math/col3",
-   "g3-math/mul3",
    "g3-math/geo3",
    "g3-math/dec3"
   ],
@@ -171,7 +170,7 @@
   "sn": "Math",
   "g": "3",
   "m": "VERIFY (checks)",
-  "n": 11,
+  "n": 12,
   "ids": [
    "g3-math/est1",
    "g3-math/est2",
@@ -182,6 +181,7 @@
    "g3-math/frac3e",
    "g3-math/word3",
    "g3-math/meas3a",
+   "g3-math/mul3",
    "g3-math/rem3",
    "g3-math/per3"
   ],
@@ -556,7 +556,7 @@
   "due": "2026-12-25"
  },
  {
-  "id": "WS1-VERIFY",
+  "id": "WS1-VERIFY-WS1-CONNEC",
   "sn": "Word Study and Spelling",
   "g": "1",
   "m": "VERIFY (checks)",
@@ -576,8 +576,8 @@
    "g1-words/ws13",
    "g1-words/ws14"
   ],
-  "owner": "WS1 session_016N866vVn9ddNo1i3zy2wkE",
-  "rev": "WS2 (fresh reviewer agent)",
+  "owner": "WS1-CONNEC",
+  "rev": "WS4",
   "due": "2026-12-26"
  },
  {
@@ -1125,7 +1125,7 @@
   "due": "2026-12-25"
  },
  {
-  "id": "GR5-BUILD-GR-B",
+  "id": "GR5-BUILD-G5-TAIL",
   "sn": "Grammar, capitals and punctuation",
   "g": "5",
   "m": "BUILD",
@@ -1147,8 +1147,8 @@
    "GRAM.L05.43",
    "MECH.L05.11"
   ],
-  "owner": "GR-B",
-  "rev": "GR-FIX",
+  "owner": "G5-TAIL",
+  "rev": "COORD",
   "due": "2026-12-25"
  },
  {

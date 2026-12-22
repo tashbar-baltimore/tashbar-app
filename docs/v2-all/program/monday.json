@@ -40,7 +40,7 @@
   "RD-CORE": "session_01XZmJ1bhUQE5MBBdj2xMxA1 (branch claude/core-rd, merged into v2-all 81d040bb3): the 51 Review Room pages reading/t00NN and the r1-r6 pages (rd-unit.js)",
   "Z-READ": "branch claude/z-read-ladder: STOP building (its r2-1, r2-2 duplicate RD-BUILD's on v2-all); fresh reviewer of reading r7-*, r8-*",
   "GR-A": "branch claude/core-gr-a: the ONE owner of v2/app/grammar/gr-unit.js from 2026-12-22 03:40; lands TEACH-PRACTICE-DEEPEN 1b on the v2-all maker",
-  "GR-B": "branch claude/core-gr-b: Grammar 5 g5-19..34 (keeps its 19-23, builds 24-28; 29-34 went to G5-TAIL) and g5-50..54",
+  "GR-B": "taken over 2026-12-22 05:16 UTC by G5-TAIL (session_018i8rBwim55m2qdX1ffV1cc): GR-B quiet since 03:15 (two-hour rule). G5-TAIL brings core-gr-b's built g5-19..23 and g5-50..54 into v2-all (copy and wire, as g5-29..34; its g5-16..18 not merged, v2-all's kept) and builds g5-24..28",
   "Z-GRAM-G5": "branch claude/z-gram-g5-build: its g5-16 is a duplicate (v2-all's kept); builds g5-62..68",
   "Z-GRAM-S1": "branch claude/z-gram-s1-scene: STOP editing gr-unit.js (GR-A owns it); hand GR-A the choice-on-a-sentence piece; then fresh reviewer of Grammar 5",
   "WSK-GAME": "session_01BjtXCR1YH1d1PoWju9GkT2",
@@ -213,8 +213,8 @@
   {
    "sn": "Grammar, capitals and punctuation",
    "re": "^(grammar/g5-(19|2[0-9]|3[0-4]|5[0-4])|GRAM\\.L05\\.(1[6-9]|2[0-9]|4[1-3])|MECH\\.L05\\.(04|05|10|11))$",
-   "seat": "GR-B",
-   "why": "MON 2026-12-22: GR-B built 19-23, 50-54; builds 24-34"
+   "seat": "G5-TAIL",
+   "why": "MON 2026-12-22: GR-B built 19-23, 50-54; builds 24-34 (G5-TAIL took GR-B over 05:16, two-hour rule)"
   },
   {
    "sn": "Grammar, capitals and punctuation",
