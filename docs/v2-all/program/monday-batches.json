@@ -4,7 +4,7 @@
   "sn": "Math",
   "g": "K",
   "m": "VERIFY (checks)",
-  "n": 23,
+  "n": 22,
   "ids": [
    "g0-math/look5",
    "g0-math/say10",
@@ -23,7 +23,6 @@
    "g0-math/join",
    "g0-math/take",
    "g0-math/parts",
-   "g0-math/ten",
    "g0-math/tens",
    "g0-math/which",
    "g0-math/long",
@@ -35,13 +34,25 @@
   "due": "2026-12-26"
  },
  {
+  "id": "MK-VERIFY",
+  "sn": "Math",
+  "g": "K",
+  "m": "VERIFY (look)",
+  "n": 1,
+  "ids": [
+   "g0-math/ten"
+  ],
+  "owner": "L-K1 session_01XZmJ1f9wT8uuWy1pRr3bZT",
+  "rev": "L-23 (fresh reviewer agent)",
+  "due": "2026-12-27"
+ },
+ {
   "id": "M1-VERIFY",
   "sn": "Math",
   "g": "1",
   "m": "VERIFY (checks)",
-  "n": 25,
+  "n": 24,
   "ids": [
-   "g1-math/add1",
    "g1-math/addsub",
    "g1-math/count20",
    "g1-math/tens1",
@@ -76,8 +87,9 @@
   "sn": "Math",
   "g": "1",
   "m": "VERIFY (look)",
-  "n": 1,
+  "n": 2,
   "ids": [
+   "g1-math/add1",
    "g1-math/frev"
   ],
   "owner": "L-K1 session_01XZmJ1f9wT8uuWy1pRr3bZT",
@@ -944,7 +956,7 @@
   "sn": "Grammar, capitals and punctuation",
   "g": "3",
   "m": "VERIFY (checks)",
-  "n": 47,
+  "n": 46,
   "ids": [
    "grammar/g3-1",
    "grammar/g3-2",
@@ -967,7 +979,6 @@
    "grammar/g3-19",
    "grammar/g3-20",
    "grammar/g3-21",
-   "grammar/g3-22",
    "grammar/g3-23",
    "grammar/g3-24",
    "grammar/g3-25",
@@ -1003,8 +1014,9 @@
   "sn": "Grammar, capitals and punctuation",
   "g": "3",
   "m": "VERIFY (look)",
-  "n": 19,
+  "n": 20,
   "ids": [
+   "grammar/g3-22",
    "grammar/g3-32",
    "grammar/g3-33",
    "grammar/g3-34",
@@ -1416,9 +1428,8 @@
   "sn": "Reading comprehension",
   "g": "3",
   "m": "VERIFY (checks)",
-  "n": 16,
+  "n": 15,
   "ids": [
-   "reading/r3-1",
    "reading/r3-2",
    "reading/r3-3",
    "reading/r3-4",
@@ -1438,6 +1449,19 @@
   "owner": "RD-CORE",
   "rev": "RD-FIX",
   "due": "2026-12-26"
+ },
+ {
+  "id": "RD3-VERIFY-RD-CORE",
+  "sn": "Reading comprehension",
+  "g": "3",
+  "m": "VERIFY (look)",
+  "n": 1,
+  "ids": [
+   "reading/r3-1"
+  ],
+  "owner": "RD-CORE",
+  "rev": "RD-FIX",
+  "due": "2026-12-27"
  },
  {
   "id": "RD4-VERIFY-RD-CORE",
