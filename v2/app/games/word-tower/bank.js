@@ -377,6 +377,16 @@
       ['pick', '', 'Where does a theme show?', ['in many parts of the story', 'only in the title', 'only in the last word'], 'A theme shows <b>in many parts</b>.'],
       ['word', 'Shimmy lost the race. He trained every day. Next year he won.', 'Tap the word that shows the lesson.', ['trained'], 'He <b>trained</b>: keep trying.'],
       ['pick', 'The theme is captives.', 'What is wrong?', ['captives is a topic, not a lesson', 'captives is spelled wrong', 'it needs one more word'], 'A theme is <b>a lesson</b>, not a topic.']
+    ] },
+    { id: 'R8-2', skill: 'RDG.L08.02', lesson: 'reading/r8-2', name: 'Explain a quote', items: [
+      ['pick', '', 'What do quote marks show?', ['a person\u2019s exact words', 'the title of a book', 'the place a chapter ends'], 'Quote marks hold <b>exact words</b>.'],
+      ['pick', 'This is what I gave to tzedakah. Only that is truly mine.', 'What does that point to?', ['what he gave to tzedakah', 'his big house', 'the king\u2019s gold'], '<b>That</b> = what he gave to tzedakah.'],
+      ['pick', '', 'Which can never be taken?', ['tzedakah he gave', 'his gold', 'his fields'], 'Tzedakah given is <b>truly his</b>.'],
+      ['word', 'Don Yitzchak left his houses, his fields and his gold behind. His mitzvos went with him.', 'Tap what went with him.', ['mitzvos'], 'His <b>mitzvos</b> went with him.'],
+      ['line', 'The king grew angry. He saw Don Yitzchak was not hiding anything. He was counting a different kind of riches.', 'Tap why he wrote a small sum.', 'He was counting a different kind of riches.', 'He counted <b>a different kind of riches</b>.'],
+      ['pick', '', 'To explain a quote, what comes first?', ['who said it, and to whom', 'how many words it has', 'which page of the book it is on'], 'First: <b>who said it, and to whom</b>.'],
+      ['pick', 'A job done well is its own prize.', 'What does it mean?', ['doing it well is the reward', 'you get money for jobs', 'jobs are never fun'], 'In plain words: <b>doing it well is the reward</b>.'],
+      ['pick', '', 'Why does his quote matter?', ['it came true in 1492', 'it is very short to say', 'a king said it'], 'It <b>came true</b> when he left Spain.']
     ] }
   ];
   var BY = {};
