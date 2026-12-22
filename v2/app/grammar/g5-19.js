@@ -74,12 +74,12 @@ GRU({
     B('The boss\'s son sat in Zeidy\'s chair.', MARK, 'Two owners, two marks: <b>boss\'s</b>, <b>Zeidy\'s</b>.', ['bosses', 'Zeidys'], { show: S('The bosss son sat in Zeidys chair.') })
   ],
   big: { label: 'Label the map', pic: '/pics/core-c45-b4-ch2-map.webp', alt: 'Six boys and Zeidy study the old harbor map',
-    lines: ['<b>The labels on Zeidy\'s old map, first try:</b>', 'the captains house · the ships dock · Zeidys school · the boss office'],
+    lines: ['<b>The labels on Zeidy\'s old map, first try:</b>', 'This is the captains house. This is the ships dock. This is Zeidys school. This is the boss office.'],
     steps: [
-      B('This is the captain\'s house.', FIX, 'One captain: <b>captain\'s</b>.', ['captains'], { from: 'the captains house', to: 'the captain\'s house', pay: 'Labeled!' }),
-      B('This is the ship\'s dock.', FIX, 'One ship: <b>ship\'s</b>.', ['ships'], { from: 'the ships dock', to: 'the ship\'s dock' }),
-      B('This is Zeidy\'s school.', FIX, 'Zeidy owns it: <b>Zeidy\'s</b>.', ['Zeidys'], { from: 'Zeidys school', to: 'Zeidy\'s school' }),
-      B('This is the boss\'s office.', FIX, 'One boss: <b>boss\'s</b>.', ['bosses'], { from: 'the boss office', to: 'the boss\'s office' }),
+      B('This is the captain\'s house.', FIX, 'One captain: <b>captain\'s</b>.', ['captains'], { from: 'This is the captains house.', to: 'This is the captain\'s house.', pay: 'Labeled!' }),
+      B('This is the ship\'s dock.', FIX, 'One ship: <b>ship\'s</b>.', ['ships'], { from: 'This is the ships dock.', to: 'This is the ship\'s dock.' }),
+      B('This is Zeidy\'s school.', FIX, 'Zeidy owns it: <b>Zeidy\'s</b>.', ['Zeidys'], { from: 'This is Zeidys school.', to: 'This is Zeidy\'s school.' }),
+      B('This is the boss\'s office.', FIX, 'One boss: <b>boss\'s</b>.', ['bosses'], { from: 'This is the boss office.', to: 'This is the boss\'s office.' }),
       W('Who is right?', 'Say it the short way:<br><b>the cap of Avrumi Katz</b>', ['Tzvi Hirsch', 'Avrumi Katz\'s cap<br>One owner: add \'s.'], ['Yehuda', 'Avrumi Katzes cap<br>Add es after z.'], 0, 'One owner: add \'s. <b>Avrumi Katz\'s cap</b>.', { c: ['Binyamin', 'Avrumi Katz cap<br>No mark after a name.'] })
     ] },
   oops: { who: 'Avrumi', say: 'Avrumi wrote this. What went wrong?', wrote: 'Avrumi wrote: <b>We sat in Zeidys attic.</b>',

@@ -449,6 +449,8 @@
     'grammar/g5-47': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L05.38', does: "can the clause stand alone?" },
     'grammar/g5-48': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L05.39', does: "commas around an appositive" },
     'grammar/g5-49': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L05.40', does: "clause or phrase" },
+    'grammar/g5-50': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L05.41', does: "the joining word by what it means: because, when, if, although" },
+    'grammar/g5-20': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L05.17', does: "many owners: the boys' boat, the men's shul" },
     'grammar/g5-19': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L05.16', does: "one owner: Zeidy's map, the boss's desk" },
     'grammar/g5-18': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L05.15', does: "find the words that name the noun again" },
     'grammar/g5-17': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L05.14', does: "geese, people, sheep, deer" },
