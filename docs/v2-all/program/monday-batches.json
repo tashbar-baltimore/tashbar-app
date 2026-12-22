@@ -175,6 +175,19 @@
   "due": "2026-12-25"
  },
  {
+  "id": "M3-VERIFY-L23-G3",
+  "sn": "Math",
+  "g": "3",
+  "m": "VERIFY (checks)",
+  "n": 1,
+  "ids": [
+   "g3-math/dec3"
+  ],
+  "owner": "L23-G3",
+  "rev": "COORD",
+  "due": "2026-12-26"
+ },
+ {
   "id": "M3-VERIFY-L23-VER",
   "sn": "Math",
   "g": "3",
@@ -197,7 +210,7 @@
   "sn": "Math",
   "g": "3",
   "m": "VERIFY (look)",
-  "n": 16,
+  "n": 15,
   "ids": [
    "g3-math/est1",
    "g3-math/est2",
@@ -213,8 +226,7 @@
    "g3-math/mul3",
    "g3-math/rem3",
    "g3-math/geo3",
-   "g3-math/per3",
-   "g3-math/dec3"
+   "g3-math/per3"
   ],
   "owner": "L23-G3",
   "rev": "COORD",
@@ -662,15 +674,27 @@
   "id": "WS4-VERIFY",
   "sn": "Word Study and Spelling",
   "g": "4",
+  "m": "VERIFY (checks)",
+  "n": 1,
+  "ids": [
+   "g4-words/ws20"
+  ],
+  "owner": "WS4 session_016N866ut7J4quBHRzngUeSC",
+  "rev": "WS3 (fresh reviewer agent)",
+  "due": "2026-12-26"
+ },
+ {
+  "id": "WS4-VERIFY",
+  "sn": "Word Study and Spelling",
+  "g": "4",
   "m": "VERIFY (look)",
-  "n": 10,
+  "n": 9,
   "ids": [
    "g4-words/ws15",
    "g4-words/ws16",
    "g4-words/ws17",
    "g4-words/ws18",
    "g4-words/ws19",
-   "g4-words/ws20",
    "g4-words/ws21",
    "g4-words/ws22",
    "g4-words/ws25",
@@ -714,10 +738,22 @@
   "id": "WS5-VERIFY-WS1-CONNEC",
   "sn": "Word Study and Spelling",
   "g": "5",
-  "m": "VERIFY (look)",
-  "n": 14,
+  "m": "VERIFY (checks)",
+  "n": 1,
   "ids": [
-   "g5-words/ws15",
+   "g5-words/ws15"
+  ],
+  "owner": "WS1-CONNEC",
+  "rev": "WS4",
+  "due": "2026-12-26"
+ },
+ {
+  "id": "WS5-VERIFY-WS1-CONNEC",
+  "sn": "Word Study and Spelling",
+  "g": "5",
+  "m": "VERIFY (look)",
+  "n": 13,
+  "ids": [
    "g5-words/ws16",
    "g5-words/ws17",
    "g5-words/ws18",
@@ -794,18 +830,30 @@
   "id": "WS7-VERIFY-WS1-CONNEC",
   "sn": "Word Study and Spelling",
   "g": "7",
-  "m": "VERIFY (look)",
-  "n": 9,
+  "m": "VERIFY (checks)",
+  "n": 2,
   "ids": [
    "g7-words/ws1",
+   "g7-words/ws9"
+  ],
+  "owner": "WS1-CONNEC",
+  "rev": "WS4",
+  "due": "2026-12-26"
+ },
+ {
+  "id": "WS7-VERIFY-WS1-CONNEC",
+  "sn": "Word Study and Spelling",
+  "g": "7",
+  "m": "VERIFY (look)",
+  "n": 7,
+  "ids": [
    "g7-words/ws2",
    "g7-words/ws3",
    "g7-words/ws4",
    "g7-words/ws5",
    "g7-words/ws6",
    "g7-words/ws7",
-   "g7-words/ws8",
-   "g7-words/ws9"
+   "g7-words/ws8"
   ],
   "owner": "WS1-CONNEC",
   "rev": "WS4",
