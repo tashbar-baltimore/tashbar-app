@@ -46,22 +46,6 @@
   "due": "2026-12-27"
  },
  {
-  "id": "M1-VERIFY",
-  "sn": "Math",
-  "g": "1",
-  "m": "VERIFY (checks)",
-  "n": 4,
-  "ids": [
-   "g1-math/tens3",
-   "g1-math/tens4",
-   "g1-math/pv1",
-   "g1-math/add3n"
-  ],
-  "owner": "L-K1 session_01XZmJ1f9wT8uuWy1pRr3bZT",
-  "rev": "L-23 (fresh reviewer agent)",
-  "due": "2026-12-26"
- },
- {
   "id": "M2-VERIFY-L23-VER",
   "sn": "Math",
   "g": "2",
@@ -286,8 +270,21 @@
   "id": "WSK-VERIFY-WSK-GAME",
   "sn": "Word Study and Spelling",
   "g": "K",
+  "m": "VERIFY (checks)",
+  "n": 1,
+  "ids": [
+   "k-read/r35"
+  ],
+  "owner": "WSK-GAME",
+  "rev": "WS4",
+  "due": "2026-12-26"
+ },
+ {
+  "id": "WSK-VERIFY-WSK-GAME",
+  "sn": "Word Study and Spelling",
+  "g": "K",
   "m": "VERIFY (look)",
-  "n": 26,
+  "n": 25,
   "ids": [
    "k-read/r21",
    "k-read/r22",
@@ -303,7 +300,6 @@
    "k-read/r32",
    "k-read/r33",
    "k-read/r34",
-   "k-read/r35",
    "k-read/r36",
    "k-read/r37",
    "k-read/r38",
@@ -379,7 +375,7 @@
   "id": "WS3-VERIFY-WS3-VER",
   "sn": "Word Study and Spelling",
   "g": "3",
-  "m": "VERIFY (checks)",
+  "m": "VERIFY (look)",
   "n": 6,
   "ids": [
    "g3-words/ws8",
@@ -391,7 +387,7 @@
   ],
   "owner": "WS3-VER",
   "rev": "WS4",
-  "due": "2026-12-26"
+  "due": "2026-12-27"
  },
  {
   "id": "WS4-VERIFY",
@@ -936,19 +932,6 @@
   "owner": "WS1-CONNEC",
   "rev": "WS4",
   "due": "2026-12-27"
- },
- {
-  "id": "RD6-VERIFY-RD-CORE",
-  "sn": "Reading comprehension",
-  "g": "6",
-  "m": "VERIFY (checks)",
-  "n": 1,
-  "ids": [
-   "reading/r6-2"
-  ],
-  "owner": "RD-CORE",
-  "rev": "RD-FIX",
-  "due": "2026-12-26"
  },
  {
   "id": "RD6-VERIFY-WS1-CONNEC",
