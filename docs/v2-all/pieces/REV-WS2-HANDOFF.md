@@ -20,4 +20,5 @@
 A pronunciation-dictionary scan of every Word Study unit (hidden part swapped for another pile's spelling gives a real word that sounds the same, no cue): g3-words/ws5 grown ~ groan, g4-words/ws2 weigh ~ way, g4-words/ws9 worn ~ warn, g5-words/ws5 surf ~ serf, g3-words/ws3 beach ~ beech. Fix: a `cue` on that word's card.
 
 ## Next
+- DONE 20:20 UTC: review file `docs/v2-gallery/reviews/rev-ws2-1.json`, 30/30 pass after fixes; replay of the changed units FAILS 0; MISTAKES 0 in g2-words.
 - If anything here is reopened: the SHOULD list in the review file (crammed Watch me end lines in ws3, ws9, ws11, ws14, ws23, ws29; ws23 models "room", a two-way word; ws30 er tap line includes doctor; ws28 "mid" sentence blanks part of "midnight"). Owner WS2-0A.
