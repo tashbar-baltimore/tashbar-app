@@ -28,7 +28,7 @@ var CH = [
   'Binyamin had not won the game. But he had beaten his own fast hand. And he knew that one day soon, he would win a real game against Zeidy.'
 ];
 var NS = { title: 'The Red Cap', pic: '/pics/core-c45-b2-ch2-wide.webp', alt: 'Tzvi Hirsch slides down a steep slope after his red cap while Avrumi stands on the rocky trail above',
-  text: 'Tzvi Hirsch and Avrumi were hiking up a mountain trail. A strong wind blew, and Tzvi Hirsch’s red cap flew off his head. It landed far down the slope, on a bush. Tzvi Hirsch wanted it back. It was a gift from his Zeidy. But the slope was steep, and the rocks were loose. He was afraid he would fall. Avrumi found a long stick and held one end. \u201cHold on to this,\u201d he said. Slowly, Tzvi Hirsch slid down, step by step. At last he grabbed the cap and smiled.' };
+  text: 'Tzvi Hirsch and Avrumi were hiking up a narrow mountain trail when a gust of wind tore Tzvi Hirsch’s red cap off his head. It tumbled down the slope and caught on a bush far below. Tzvi Hirsch had to get it back, because it was the last gift his Zeidy gave him before he moved to Eretz Yisroel. But the slope was steep, and the rocks on it were loose. When he looked down, his knees began to shake. Avrumi called from the trail, \u201cLean back and dig in your heels!\u201d Tzvi Hirsch took a deep breath and slid down, digging in his heels the whole way. At last he grabbed the cap and held it up with a grin.' };
 RDU({
   pages: CH, pics: ['/pics/core-c45-p-chess.webp','/pics/core-c45-p-chess.webp','/pics/core-c45-p-chess.webp','/pics/core-c45-p-chess.webp','/pics/chess-pieces-on-board.webp','/pics/chess-pieces-on-board.webp','/pics/chess-pieces-on-board.webp','/pics/chess-pieces-on-board.webp'],
   id: 'rd-r6-2', code: 'RDG.L06.02', game: { game: 'word-tower', skill: 'RDG.L06.02' }, shufPicks: true, per: 5,
@@ -110,15 +110,15 @@ RDU({
   ],
   checkStory: NS,
   check: [
-    P('What does Tzvi Hirsch want?', NS.text, ['his red cap back', 'to reach the top first', 'to go home'], 0, 'It says: <b>Tzvi Hirsch wanted it back.</b>'),
-    P('Why does the cap matter so much?', NS.text, ['It was a gift from his Zeidy.', 'It was brand new from the store.', 'It kept the rain off.'], 0, 'It says: <b>It was a gift from his Zeidy.</b>'),
-    P('What stands in his way outside him?', NS.text, ['The slope is steep and the rocks are loose.', 'Avrumi will not help.', 'It is getting dark.'], 0, 'It says: <b>But the slope was steep, and the rocks were loose.</b>'),
-    P('What stands in his way inside him?', NS.text, ['He is afraid he will fall.', 'He does not care about it.', 'He is very hungry.'], 0, 'A fear inside him: <b>He was afraid he would fall.</b>'),
-    P('How did the problem start?', NS.text, ['The wind blew his cap off.', 'Avrumi took his cap.', 'He left it at home.'], 0, 'It says: <b>A strong wind blew, and Tzvi Hirsch\u2019s red cap flew off his head.</b>'),
-    P('Who helps him? Find it.', NS.text, ['Avrumi', 'his Zeidy', 'a man on the trail'], 0, 'It says: <b>Avrumi found a long stick and held one end.</b>'),
-    P('How does he get past his fear?', NS.text, ['He goes slowly, step by step.', 'He runs down as fast as he can.', 'He waits for the wind.'], 0, 'It says: <b>Slowly, Tzvi Hirsch slid down, step by step.</b>'),
-    P('Does he get what he wants? Prove it.', NS.text, ['Yes. He grabs the cap.', 'No. The cap blows away.', 'No. He goes home.'], 0, 'It says: <b>At last he grabbed the cap and smiled.</b>'),
-    P('Where did the cap land?', NS.text, ['on a bush down the slope', 'on top of the mountain', 'in a river'], 0, 'It says: <b>It landed far down the slope, on a bush.</b>'),
+    P('What does Tzvi Hirsch want?', NS.text, ['to get his red cap back', 'to reach the top of the trail first', 'to go home'], 0, 'It says: <b>Tzvi Hirsch had to get it back, because it was the last gift his Zeidy gave him before he moved to Eretz Yisroel.</b>'),
+    P('Why does the cap matter so much?', NS.text, ['It was a gift from his Zeidy.', 'It was brand new from the store.', 'It kept the sun off.'], 0, 'It was <b>the last gift his Zeidy gave him</b>.'),
+    P('What stands in his way outside him?', NS.text, ['The slope is steep and loose.', 'Avrumi will not help him at all.', 'It is getting dark.'], 0, 'It says: <b>But the slope was steep, and the rocks on it were loose.</b>'),
+    P('What stands in his way inside him?', NS.text, ['He is afraid he will fall.', 'He does not care about the cap.', 'He is very hungry.'], 0, 'His knees shake: <b>When he looked down, his knees began to shake.</b>'),
+    P('How did the problem start?', NS.text, ['The wind blew his cap off.', 'Avrumi took his cap and ran.', 'He left it at home.'], 0, 'It says: <b>Tzvi Hirsch and Avrumi were hiking up a narrow mountain trail when a gust of wind tore Tzvi Hirsch\u2019s red cap off his head.</b>'),
+    P('Who helps him? Find it.', NS.text, ['Avrumi', 'his Zeidy', 'a man on the trail'], 0, 'It says: <b>Avrumi called from the trail, \u201cLean back and dig in your heels!\u201d</b>'),
+    P('How does he get past his fear?', NS.text, ['He breathes deep and digs in his heels.', 'He runs down as fast as he can.', 'He waits for the wind to stop.'], 0, 'It says: <b>Tzvi Hirsch took a deep breath and slid down, digging in his heels the whole way.</b>', { also: [5] }),
+    P('Does he get what he wants? Prove it.', NS.text, ['Yes. He grabs the cap.', 'No. The cap blows away.', 'No. He goes home without it.'], 0, 'It says: <b>At last he grabbed the cap and held it up with a grin.</b>'),
+    P('Where did the cap land?', NS.text, ['on a bush far below', 'on top of the mountain', 'in a river'], 0, 'It says: <b>It tumbled down the slope and caught on a bush far below.</b>'),
     W(RT, CH[5] + ' Did Binyamin get closer to his goal?', ['Avi', 'Yes. He did not grab once, and he saw a trap.'], ['Dovid', 'No. Zeidy won, so nothing changed.'], 0, 'Avi uses the clues: <b>he did not grab once</b> and <b>saw a trap in time</b>.', { c: ['Shmuli', 'Yes. Binyamin won the game this time.'] }),
     P('What stood in his way from inside him?', CH[1], ['His hand moved faster than his head.', 'Zeidy had played for fifty years.', 'The kitchen was much too loud for them to think.'], 0, 'Zeidy says: <b>Your hand is faster than your head.</b>'),
     P('What drives a story?', '', ['A want, and something in the way.', 'A long list of names, dates and places.', 'The cover of the book.'], 0, 'A character <b>wants</b> something, and something <b>is in his way</b>.'),
