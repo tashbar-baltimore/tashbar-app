@@ -4,6 +4,8 @@ const {chromium} = require('playwright'); const KK = require('./kk.js'); const p
 const root = path.join(__dirname, '..', 'public'), types = {'.html':'text/html','.js':'text/javascript','.css':'text/css'}, pics = path.join(__dirname, '..', '..', 'art', 'pics');
 const srv = http.createServer((q,r)=>{ const u=q.url.split('?')[0]; const f = u.startsWith('/art/') ? path.join(pics, path.basename(u)) : path.join(root, u==='/'?'index.html':u);
   if(!fs.existsSync(f) || (!u.startsWith('/art/') && !f.startsWith(root))){ r.writeHead(404); return r.end(); } r.writeHead(200,{'content-type':u.startsWith('/art/')?'image/webp':types[path.extname(f)]||'text/plain'}); fs.createReadStream(f).pipe(r); });
+// on a signed-in copy (pre-live: the test database kriyah-test only) the sign-up asks for an account: a made-up test email
+const account = async p => { await p.waitForSelector('#su, #bn', {timeout:20000}); if(await p.$('#su')){ await p.fill('#em', 'kk-gate-'+Date.now()+'-'+Math.floor(Math.random()*1e6)+'@example.com'); await p.fill('#pw', 'test-only-'+Date.now()); await p.click('#su'); } };
 const out = []; const row = (...a) => { out.push(a); console.log(a.join(' | ')); };
 (async()=>{ let url = process.argv[2]; if(!url){ await new Promise(r=>srv.listen(0,r)); url='http://localhost:'+srv.address().port+'/'; }
   const b = await chromium.launch({args:['--use-fake-device-for-media-stream','--use-fake-ui-for-media-stream']}), errs=[];
@@ -21,8 +23,8 @@ const out = []; const row = (...a) => { out.push(a); console.log(a.join(' | '));
         await p.waitForTimeout(150); }
       return {scored, first, miss}; };
     // NEW learner
-    await p.goto(url); await p.waitForSelector('[data-role]'); let t0 = T();
-    await KK.start(p, 'parent'); await KK.named(p, 'Ari'); await KK.passGate(p);
+    await p.goto(url); await p.waitForSelector('[data-role], .kkdock [data-kk=join]', {timeout:40000}); let t0 = T();
+    await KK.start(p, 'parent'); await account(p); await KK.named(p, 'Ari'); await KK.passGate(p);
     const tCourt = T(), cCourt = await taps();
     const strip = (await p.textContent('#kkjourney').catch(()=>'')).replace(/\s+/g,' ').trim();
     row(W, 'NEW: sign-up to the courtyard', ((tCourt-t0)/1000).toFixed(1)+' s', cCourt+' taps', 'road: '+strip);
@@ -38,7 +40,7 @@ const out = []; const row = (...a) => { out.push(a); console.log(a.join(' | '));
     // PLACEMENT for a boy who knows his letters only (Right on Letters, Not yet after)
     await ctx.close(); const ctx2 = await b.newContext({viewport:vp}), q = await ctx2.newPage(); q.on('pageerror', e=>errs.push(W+' '+e.message)); await q.route(/fonts\.(googleapis|gstatic)/, r=>r.abort());
     await q.addInitScript(()=>{ addEventListener('click', e=>{ if(e.isTrusted) sessionStorage.setItem('taps', +(sessionStorage.getItem('taps')||0)+1); }, true); });
-    await q.goto(url); await q.waitForSelector('[data-role]'); await KK.start(q, 'parent'); await KK.named(q, 'Dov'); await KK.adult(q);
+    await q.goto(url); await q.waitForSelector('[data-role], .kkdock [data-kk=join]', {timeout:40000}); await KK.start(q, 'parent'); await account(q); await KK.named(q, 'Dov'); await KK.adult(q);
     { const p = q, taps = () => p.evaluate(()=>+(sessionStorage.getItem('taps')||0)); await p.waitForSelector('[data-go=check]'); const t2 = T(), c2 = await taps();
     await p.click('[data-go=check]'); if(await p.$('#fgo')) await p.click('#fgo'); await p.waitForSelector('.place .big');
     let cards = 0; for(; cards < 200 && await p.$('.place .big'); cards++){ const sec = await p.textContent('.place .hud .top'); await p.click(/Letters/.test(sec) ? '.place [data-a="1"]' : '.place .answers [data-a="0"]:not([data-c])'); }

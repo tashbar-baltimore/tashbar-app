@@ -334,5 +334,8 @@ Other screen tests: `ls kriah-site/tests/play-*.js`. Pictures for your own look:
 - PROOF: tests/measure-journey.js [url] (new learner, deliberate miss, reopen, placement; 1366 + 390). Local run 12-22:
   sign-up -> courtyard 8 taps ~13 s; first scored card 8-11 s later; 17 scored cards, 24 taps; reopen 1 tap ~4 s, progress
   kept; letters-only boy: 40 cards, starts at Meet Kometz and Pasach. (Taps are a machine's; a real child is slower.)
-- NEXT: the same on pre-live (host allowed in env "tashbar-app"); HOS-1222-7 choppy movement (Chromebook numbers, SHIP);
+- PRE-LIVE 84947e2 (test database, made-up test accounts), 1366 / 390: sign-up -> courtyard 9 taps, 15.6 / 13.9 s; first scored
+  card 7.8 / 11.3 s later; deliberate miss kept, lesson passes; reopen 1 tap, 5.3 / 5.7 s, progress kept (lesson 2, 1 done);
+  letters-only boy 40 cards -> Meet Kometz and Pasach; no page errors. (Machine taps; the gate scene itself played locally.)
+- NEXT: HOS-1222-7 choppy movement (Chromebook numbers, SHIP);
   sign-up with a name already there should open that boy (now only the picker hides repeats).
