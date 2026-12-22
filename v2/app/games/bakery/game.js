@@ -37,6 +37,8 @@
   var esc = function (t) { return String(t == null ? '' : t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
   var shuf = function (a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; };
   var STARS = {}; try { STARS = JSON.parse(localStorage.getItem('bk-stars') || '{}'); } catch (e) {}
+  /* G-BAKE: his best run of first-try right orders on each morning (a record to beat; never time, never money) */
+  var BEST = {}; try { BEST = JSON.parse(localStorage.getItem('bk-best') || '{}'); } catch (e) {}
   var R = null, cur = null, busy = false, seen = false;
   try { seen = localStorage.getItem('bk-seen') === '1'; } catch (e) {}
   function hush() { if (K && K.hush) K.hush(); else S.speak(''); }
@@ -60,7 +62,8 @@
     hush(); if (K) K.music.play('game-music-city');
     var rows = B.levels.map(function (l) { var st = STARS[l.id] || 0;
       return '<button class="bk-lv' + (st ? ' done' : '') + '" data-lv="' + l.id + '"><span class="bk-lvn">Level ' + (l.n + 1) + '</span><b>' + esc(l.name) + '</b>' +
-        '<span class="bk-st">' + [1, 2, 3].map(function (i) { return '<i class="' + (i <= st ? 'on' : '') + '">★</i>'; }).join('') + '</span></button>'; }).join('');
+        '<span class="bk-st">' + [1, 2, 3].map(function (i) { return '<i class="' + (i <= st ? 'on' : '') + '">★</i>'; }).join('') + '</span>' +
+        (BEST[l.id] ? '<span class="bk-best">Best: ' + BEST[l.id] + ' in a row</span>' : '') + '</button>'; }).join('');
     $('#ui').innerHTML = '<div class="bk-map" style="background-image:url(' + PIC.front + ')"><div class="bk-map-in"><h1>The Bakery</h1><p class="bk-home">' + home() + '</p>' +
       '<p class="bk-sub">Pick a morning at the counter.</p><div class="bk-lvs">' + rows + '</div><button class="bk-plain" id="again">Watch the story</button></div></div>';
     [].forEach.call(document.querySelectorAll('.bk-lv'), function (b) { b.onclick = function () { start(b.dataset.lv); }; });
@@ -83,7 +86,7 @@
   function start(lv) {
     var l = B.by[lv]; if (!l) return map();
     S.mount({ grower: { label: 'Orders', slots: RUN + 1 }, key: 'bakery' }); FX.pool = null;
-    R = { lv: lv, l: l, queue: order(l), done: 0, firsts: 0, crumbs: 0, final: false, k: 0, zoom: 0, last: '', surp: 2 + Math.floor(Math.random() * 3), gold: [] };   /* REV2: one rush order each morning (order 3, 4 or 5): a golden box for a first-try right */
+    R = { lv: lv, l: l, run: 0, best0: BEST[lv] || 0, queue: order(l), done: 0, firsts: 0, crumbs: 0, final: false, k: 0, zoom: 0, last: '', surp: 2 + Math.floor(Math.random() * 3), gold: [] };   /* REV2: one rush order each morning (order 3, 4 or 5): a golden box for a first-try right */
     var away = AWAY[lv];   /* REV2: B3C and B3D play in a second place (out front, the back room) */
     $('#ui').innerHTML = '<div class="bk-play' + (away ? ' bk-away bk-away-' + lv : '') + '" id="play"><div class="bk-bg" style="background-image:url(' + (away ? away.bg : PIC.counter) + ')"></div>' +
       '<div class="bk-clock" id="clock" aria-hidden="true"><b class="f"></b><i class="h"></i><i class="m"></i></div><div class="bk-steam"><i></i><i></i><i></i></div>' +
@@ -384,6 +387,9 @@
     react('bk-thop'); pose(2); burst(el, cur.missed ? 10 : 18, false);   /* M5-REV1: Tzvi Hirsch answers every right order; G-BAKE: he cheers, sprinkles fly */
     tower(true, cur.surp && !cur.missed);
     if (!cur.missed) R.firsts++;
+    R.run = cur.missed ? 0 : R.run + 1;
+    if (R.run > (BEST[R.lv] || 0)) { BEST[R.lv] = R.run; try { localStorage.setItem('bk-best', JSON.stringify(BEST)); } catch (e) {}
+      if (R.best0 >= 2 && !R.newBest) { R.newBest = true; setTimeout(function () { S.banner('<b>New record!</b> ' + R.run + ' in a row'); burst($('#tower') || el, 48, true); snd('game-sfx-sparkle', 0.6); }, 300); } }
     if (cur.surp && !cur.missed) { R.gold.push(R.done); snd('game-sfx-sparkle', 0.6); }
     if (cur.kid !== 1) R.done++; SENT++; try { localStorage.setItem('bk-sent', SENT); } catch (e) {} hud(); shelf(); clock();
     var fast = !cur.missed && Date.now() - cur.t0 < FAST_MS;
@@ -400,7 +406,7 @@
     setTimeout(function () { next(false); }, wait);
   }
   function wrong(el, v, line) {
-    cur.missed = true; R.zoom = 0; $('#play').classList.remove('bk-zoom'); S.wrong(el); hud(); R.crumbs++; shelf();
+    cur.missed = true; R.zoom = 0; R.run = 0; $('#play').classList.remove('bk-zoom'); S.wrong(el); hud(); R.crumbs++; shelf();
     say(TZVI.wrong[R.k % TZVI.wrong.length], 'sad'); react('bk-tsag'); pose(3); wobble(); var wk = $('#walk'); if (wk) { wk.classList.remove('wait', 'go'); void wk.offsetWidth; wk.classList.add('wait'); } snd('game-sfx-soft-miss', 0.5);
     var w = $('#work'); if (w) { w.classList.remove('bk-shake'); void w.offsetWidth; w.classList.add('bk-shake'); }
     setTimeout(function () {
@@ -451,6 +457,7 @@
       var l = R.l, nx = B.levels[l.n + 1];
       $('#ui').innerHTML = '<div class="bk-end" style="background-image:url(' + PIC.street + ')"><div class="bk-end-in"><h1>' + (stars === 3 ? 'Every order was fair!' : 'All the orders went out!') + '</h1>' + S.finish(stars) +
         '<p class="bk-sub">' + R.firsts + ' of ' + (RUN + 1) + ' orders right the first time.</p>' +
+        '<p class="bk-sub bk-rec">' + (R.newBest ? '<b>New record!</b> ' : '') + 'Your best: ' + (BEST[R.lv] || 0) + ' right in a row.' + (!R.newBest && R.best0 ? ' Can you beat it?' : '') + '</p>' +
         (FROM ? '<button class="bk-gold" id="back">Back to the lesson</button>' :
           (nx ? '<button class="bk-gold" id="nx">Next: ' + esc(nx.name) + '</button>' : '') + '<button class="bk-plain" id="street">The bakery</button><button class="bk-plain" id="redo">Play this morning again</button>') + '</div></div>';
       if (FROM) $('#back').onclick = function () { hush(); window.parent.postMessage('half-done', location.origin); };

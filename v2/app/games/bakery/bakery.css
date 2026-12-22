@@ -228,3 +228,6 @@ button{font-family:inherit}
 @media (prefers-reduced-motion:reduce){.bk-tower,.bk-tzv.bk-pop,.bk-troll,.bk-flour{animation:none !important}.bk-abba{transition:none}.bk-bike{display:none}}
 .gk-still .bk-tower,.gk-still .bk-tzv.bk-pop,.gk-still .bk-troll{animation:none !important}.gk-still .bk-bike{display:none}.gk-still .bk-flour{display:none}
 .bk-tz{background-size:240% auto;background-position:46% 8%;background-color:#efe3c8}
+.bk-best{display:block;font-size:14px;font-weight:700;color:#7a4a1c;margin-top:2px}
+.bk-rec{font-weight:700}.bk-rec b{color:#c9302c}
+.bk-away .bk-bg{filter:brightness(.78) saturate(.9)}.bk-away .bk-work{background:rgba(255,246,228,.8);box-shadow:0 8px 22px rgba(40,20,0,.3)}
