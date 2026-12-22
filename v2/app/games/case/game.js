@@ -106,7 +106,7 @@ const STORYALT = { c1: 'The baker points down the misty street where a cart take
   c3: 'Two townsmen tell Reb Tzvi what they saw', c4: 'A councilman raises a calm hand at Town Hall', c5: 'Townsmen look relieved by the notice board',
   c6: 'The Rav hands Reb Tzvi an old iron key', c7: 'Reb Ephraim holds up the tzedakah box, full; everyone cheers' };
 /* the dusk street already shows Reb Tzvi and the square shows all three, so only the people NOT painted in walk in (never one person twice) */
-const PAY = { c1: ['market', 'baker', 'boys'], c2: ['street', 'clerk', 'boys'], c3: ['street', null, 'boys'], c4: ['square', null, null], c5: ['street', null, 'boys'], c6: ['shul', 'ephraim', 'boys'], c7: ['bridge', null, 'boys'] };   /* c7: the painted Lantern Bridge, Reb Ephraim already on it (GAME-E4-4) */
+const PAY = { c1: ['street', 'baker', 'boys'], c2: ['street', 'clerk', 'boys'], c3: ['street', null, 'boys'], c4: ['square', null, null], c5: ['street', null, 'boys'], c6: ['shul', 'ephraim', 'boys'], c7: ['bridge', null, 'boys'] };   /* c7: the painted Lantern Bridge, Reb Ephraim already on it (GAME-E4-4) */
 function payoff(ch, line, stars, closed, then, clue) {
   if (!window.GKIT) return then();
   /* a clue found (or the case closed) shows that chapter's story painting: the people are in it, so no cut-outs walk in */
