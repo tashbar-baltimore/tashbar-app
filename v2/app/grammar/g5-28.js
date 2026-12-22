@@ -16,7 +16,7 @@ var TH = 'Tap the helping verb, then the main verb.', MV = 'Which is the main ve
 var S = function (t) { return '<p class="spsent">' + t + '</p>'; };
 GRU({
   id: 'gr-g5-28', code: 'GRAM.L05.24', shufPicks: true,
-  skill: 'I can find the main verb and the helping verb.',
+  skill: 'I can find the main and helping verbs.',
   builds: 'Level 4, Lesson 15: helping verbs',
   game: { game: 'switch-yard', skill: 'GRAM.L05.24' },
   photos: [['/pics/core-c45-b5-ch5.webp', 'Reb Shimon climbs to the lantern room with a flashlight; the boys watch'], ['/pics/core-c45-b5-ch12.webp', 'A boy rings the fog bell at sunset']],
@@ -101,6 +101,6 @@ GRU({
     T('Reb Shimon can see the boat.', ['can', 'see'], TH, '<b>can</b> helps. <b>see</b> is the main verb.'),
     P(MV, S('The lamp is not working.'), ['working', 'is', 'the lamp'], 0, 'Skip not. The last verb: <b>working</b>.')
   ],
-  done: { say: 'I can find the main verb and the helping verb!', pic: '/pics/core-c45-b5-ch4.webp', alt: 'The Shabbos meal and zemiros in the lighthouse',
+  done: { say: 'I can find the main and helping verbs!', pic: '/pics/core-c45-b5-ch4.webp', alt: 'The Shabbos meal and zemiros in the lighthouse',
     made: 'The keeper\'s log', home: 'Say: I will help at home. Which is the helping verb?' }
 });
