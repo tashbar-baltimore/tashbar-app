@@ -5395,9 +5395,11 @@
 "v2/app/g8-math/real9.js"
 ],
 "play": {
-"at": "dca802540",
+"at": "249766716",
 "both": true,
-"stale": []
+"stale": [
+"v2/app/g8-math/real9.js"
+]
 },
 "rules": {
 "at": "bbdf2d948",
@@ -12261,7 +12263,7 @@
 "v2/app/reading/t0044.js"
 ],
 "play": {
-"at": "659476a89",
+"at": "b23f2aeac",
 "both": true,
 "stale": [
 "v2/app/reading/t0044.js"
@@ -12269,7 +12271,7 @@
 },
 "rules": {
 "at": "c4c10913d",
-"ok": false,
+"ok": true,
 "stale": [
 "v2/app/reading/t0044.js"
 ]

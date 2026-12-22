@@ -5286,7 +5286,8 @@
    "a picture on every screen",
    "independent review, no score below 3"
   ],
-  "ok": true
+  "ok": true,
+  "src": "41ef0b54a1"
  },
  "g6-math/int7a": {
   "exceptions": [],
@@ -5789,7 +5790,8 @@
    "a picture on every screen",
    "independent review, no score below 3"
   ],
-  "ok": true
+  "ok": true,
+  "src": "e36778fad3"
  },
  "g7-math/dec8": {
   "exceptions": [],
@@ -5810,7 +5812,8 @@
    "a picture on every screen",
    "independent review, no score below 3"
   ],
-  "ok": true
+  "ok": true,
+  "src": "4a28a496f1"
  },
  "g7-math/eq8": {
   "exceptions": [],
@@ -5849,7 +5852,8 @@
    "a picture on every screen",
    "independent review, no score below 3"
   ],
-  "ok": true
+  "ok": true,
+  "src": "4b2649a01f"
  },
  "g7-math/ineq8": {
   "exceptions": [],
@@ -6477,7 +6481,8 @@
    "a picture on every screen",
    "independent review, no score below 3"
   ],
-  "ok": true
+  "ok": true,
+  "src": "fd60c5c0b4"
  },
  "g8-math/rep9": {
   "exceptions": [],
@@ -6516,7 +6521,8 @@
    "a picture on every screen",
    "independent review, no score below 3"
   ],
-  "ok": true
+  "ok": true,
+  "src": "9a197ccaf4"
  },
  "g8-math/slope9": {
   "exceptions": [],
@@ -14759,22 +14765,21 @@
  },
  "reading/t0044": {
   "exceptions": [],
-  "fails": [
-   "AIM FOR practice ladder: 4 questions in 1 levels (aim 5+ in 1, a game follows)"
-  ],
+  "fails": [],
   "meets": [
    "a hook",
    "review of an earlier lesson",
    "teach (I do)",
    "together (we do)",
+   "practice ladder",
    "check, no hints, new set on a fail",
    "something that grows",
    "pictures only from the art library",
    "a picture on every screen",
    "independent review, no score below 3"
   ],
-  "ok": false,
-  "src": "f5a8a14deb"
+  "ok": true,
+  "src": "9805c76d39"
  },
  "reading/t0045": {
   "exceptions": [],

@@ -18,7 +18,7 @@ Seats are from STATUS.md (sections F, H). Grammar, Writing, Science, History and
 | Math | 5 | 14 | 14 | 13 | 14 | 14 | 14 | 14 | L-45 |
 | Math | 6 | 17 | 17 | 17 | 17 | 17 | 17 | 17 | L-68 |
 | Math | 7 | 13 | 13 | 13 | 13 | 13 | 13 | 13 | L-68 |
-| Math | 8 | 17 | 17 | 16 | 17 | 17 | 17 | 17 | L-68 |
+| Math | 8 | 17 | 17 | 17 | 17 | 17 | 17 | 17 | L-68 |
 | Word Study and Spelling | K | 46 | 46 | 18 | 20 | 46 | 46 | 46 | WS1 |
 | Word Study and Spelling | 1 | 23 | 23 | 23 | 23 | 23 | 23 | 23 | WS1 |
 | Word Study and Spelling | 2 | 30 | 30 | 30 | 30 | 30 | 30 | 30 | WS2 |
@@ -34,7 +34,7 @@ Seats are from STATUS.md (sections F, H). Grammar, Writing, Science, History and
 | Grammar, capitals and punctuation | 5 | 68 | 68 | 68 | 68 | 68 | 68 | 68 | no seat yet |
 | Grammar, capitals and punctuation | 6 | 40 | 40 | 40 | 40 | 40 | 40 | 40 | no seat yet |
 | Reading comprehension | 1 | 6 | 6 | 3 | 4 | 5 | 5 | 5 | A8/J3 (Review Rooms) |
-| Reading comprehension | 2 | 12 | 12 | 1 | 9 | 12 | 12 | 12 | A8/J3 (Review Rooms) |
+| Reading comprehension | 2 | 12 | 12 | 3 | 9 | 12 | 12 | 12 | A8/J3 (Review Rooms) |
 | Reading comprehension | 3 | 16 | 16 | 11 | 16 | 16 | 16 | 16 | A8/J3 (Review Rooms) |
 | Reading comprehension | 4 | 17 | 17 | 12 | 17 | 17 | 17 | 17 | A8/J3 (Review Rooms) |
 | Reading comprehension | 5 | 14 | 14 | 8 | 12 | 14 | 14 | 14 | A8/J3 (Review Rooms) |
@@ -46,7 +46,7 @@ Seats are from STATUS.md (sections F, H). Grammar, Writing, Science, History and
 | Science (Niflaos HaBorei) | 1-8 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | no seat yet |
 | History and geography | 2-8 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | no seat yet |
 | Financial literacy | 6-8 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | no seat yet |
-| **All** | | **781** | **778** | **683** | **726** | **774** | **775** | **775** | |
+| **All** | | **781** | **778** | **686** | **726** | **774** | **775** | **775** | |
 
 ## MONDAY: what is left in every required unit (finish 2026-12-28)
 
@@ -64,7 +64,7 @@ Required: Math, Word Study and Spelling, Grammar, capitals and punctuation, Read
 | Math | 5 | 14 | 0 | 0 | 1 | 0 | 13 |
 | Math | 6 | 17 | 0 | 0 | 0 | 1 | 16 |
 | Math | 7 | 13 | 0 | 0 | 0 | 3 | 10 |
-| Math | 8 | 17 | 0 | 0 | 1 | 1 | 15 |
+| Math | 8 | 17 | 0 | 0 | 0 | 2 | 15 |
 | Word Study and Spelling | K | 46 | 0 | 0 | 28 | 0 | 18 |
 | Word Study and Spelling | 1 | 23 | 0 | 0 | 0 | 0 | 23 |
 | Word Study and Spelling | 2 | 30 | 0 | 0 | 0 | 0 | 30 |
@@ -87,7 +87,7 @@ Required: Math, Word Study and Spelling, Grammar, capitals and punctuation, Read
 | Reading comprehension | 6 | 13 | 0 | 0 | 0 | 5 | 8 |
 | Reading comprehension | 7 | 12 | 0 | 0 | 0 | 6 | 6 |
 | Reading comprehension | 8 | 12 | 0 | 0 | 0 | 5 | 7 |
-| **All required** | | **776** | **1** | **1** | **57** | **49** | **668** |
+| **All required** | | **776** | **1** | **1** | **56** | **50** | **668** |
 
 **Not required for Monday:** Writing 4 (1), Writing 6 (1), Science (Niflaos HaBorei) 1-8 (1), History and geography 2-8 (1), Financial literacy 6-8 (1). Not in the Monday core (the Royal Road order, HoS 2026-12-20 decision 4: math, word study and spelling, grammar, reading comprehension). Listed, never dropped. HOS QUESTION: are Writing, Science, History and Financial literacy out of the Monday core?
 
@@ -114,8 +114,7 @@ Required: Math, Word Study and Spelling, Grammar, capitals and punctuation, Read
 | M6-VERIFY-M678-S1 | Math | 6 | VERIFY (look) | 1 | M678-S1 (session_01CJTs1epcLF4T32djrnbZUq (2026-12-22 13:40 UTC; S1-FIX session_01BjtXCSm242N5Ftc7dM72 quiet since about 05:00, two-hour rule): math S1-only FIX g6-math dec7 gcf7, g7-math dec8 circ8 geo8, g8-math root9 real9 (scene that grows and acts on it); lock claude/claim-m678-s1) | COORD | 2026-12-27 | `g6-math/dec7` |
 | M7-VERIFY-M678-S1 | Math | 7 | VERIFY (checks) | 3 | M678-S1 (session_01CJTs1epcLF4T32djrnbZUq (2026-12-22 13:40 UTC; S1-FIX session_01BjtXCSm242N5Ftc7dM72 quiet since about 05:00, two-hour rule): math S1-only FIX g6-math dec7 gcf7, g7-math dec8 circ8 geo8, g8-math root9 real9 (scene that grows and acts on it); lock claude/claim-m678-s1) | COORD | 2026-12-26 | `g7-math/dec8` `g7-math/circ8` `g7-math/geo8` |
 | M7-VERIFY-L68-REST | Math | 7 | VERIFY (look) | 10 | L68-REST (session_01MRZDZMb6rhpdKjXMsqWthH (new seat 2026-12-22 04:50 UTC; L-68 quiet since 12-21 15:37, two-hour rule): M6-FIX exp7 fdp7 quad7 and M8-FIX fn9 solve9 sys9 tran9 (not the S1-only ones S1-FIX took); branch claude/compassionate-cannon-x23m69, merged into v2-all; 2026-12-22 04:56 UTC also takes L-68's VERIFY batches M6-VERIFY, M7-VERIFY, M8-VERIFY (28 lessons: rules check and robot play on current files, fix what fails); 2026-12-22 05:20 UTC also takes L-45-G5MULDIV's M5-FIX (g5 pv6a mul6 div6a ord6 expr6 eq6 mdec6 vol6 cgrid6 conv6) and M5-VERIFY (ufr6 mfr6 dfr6): quiet since 12-21 17:34) | L-45-MEAS | 2026-12-27 | `g7-math/rat8a` `g7-math/rat8b` `g7-math/simp8` `g7-math/eq8` `g7-math/story8` `g7-math/ineq8` `g7-math/prop8` `g7-math/scale8` `g7-math/pct8` `g7-math/int8` |
-| M8-FIX-M678-S1 | Math | 8 | FIX | 1 | M678-S1 (session_01CJTs1epcLF4T32djrnbZUq (2026-12-22 13:40 UTC; S1-FIX session_01BjtXCSm242N5Ftc7dM72 quiet since about 05:00, two-hour rule): math S1-only FIX g6-math dec7 gcf7, g7-math dec8 circ8 geo8, g8-math root9 real9 (scene that grows and acts on it); lock claude/claim-m678-s1) | COORD | 2026-12-25 | `g8-math/real9` |
-| M8-VERIFY-M678-S1 | Math | 8 | VERIFY (checks) | 1 | M678-S1 (session_01CJTs1epcLF4T32djrnbZUq (2026-12-22 13:40 UTC; S1-FIX session_01BjtXCSm242N5Ftc7dM72 quiet since about 05:00, two-hour rule): math S1-only FIX g6-math dec7 gcf7, g7-math dec8 circ8 geo8, g8-math root9 real9 (scene that grows and acts on it); lock claude/claim-m678-s1) | COORD | 2026-12-26 | `g8-math/root9` |
+| M8-VERIFY-M678-S1 | Math | 8 | VERIFY (checks) | 2 | M678-S1 (session_01CJTs1epcLF4T32djrnbZUq (2026-12-22 13:40 UTC; S1-FIX session_01BjtXCSm242N5Ftc7dM72 quiet since about 05:00, two-hour rule): math S1-only FIX g6-math dec7 gcf7, g7-math dec8 circ8 geo8, g8-math root9 real9 (scene that grows and acts on it); lock claude/claim-m678-s1) | COORD | 2026-12-26 | `g8-math/root9` `g8-math/real9` |
 | M8-VERIFY-L68-REST | Math | 8 | VERIFY (look) | 11 | L68-REST (session_01MRZDZMb6rhpdKjXMsqWthH (new seat 2026-12-22 04:50 UTC; L-68 quiet since 12-21 15:37, two-hour rule): M6-FIX exp7 fdp7 quad7 and M8-FIX fn9 solve9 sys9 tran9 (not the S1-only ones S1-FIX took); branch claude/compassionate-cannon-x23m69, merged into v2-all; 2026-12-22 04:56 UTC also takes L-68's VERIFY batches M6-VERIFY, M7-VERIFY, M8-VERIFY (28 lessons: rules check and robot play on current files, fix what fails); 2026-12-22 05:20 UTC also takes L-45-G5MULDIV's M5-FIX (g5 pv6a mul6 div6a ord6 expr6 eq6 mdec6 vol6 cgrid6 conv6) and M5-VERIFY (ufr6 mfr6 dfr6): quiet since 12-21 17:34) | L-45-MEAS | 2026-12-27 | `g8-math/fn9` `g8-math/solve9` `g8-math/sys9` `g8-math/est9` `g8-math/rep9` `g8-math/pyth9` `g8-math/tran9` `g8-math/ang9` `g8-math/vol9` `g8-math/data9` `g8-math/table9` |
 | M8-VERIFY-S1-FIX | Math | 8 | VERIFY (look) | 4 | S1-FIX (session_01BjtXCSm242N5Ftc7dM72 (new seat by MON 2026-12-22 03:42; taken 04:10; WS5-FIX g5-words ws1-ws14 with library scenes instead of waiting on order WS5-1; then math S1-only FIX batches of quiet seats, two-hour rule)) | WS6 | 2026-12-27 | `g8-math/slope9` `g8-math/line9` `g8-math/exp9` `g8-math/nonlin9` |
 | WSK-FIX-WSK1-VERIFY | Word Study and Spelling | K | FIX | 2 | WSK1-VERIFY (session_01CJTs1fKDXCa2TRQG34uBsp (2026-12-22 05:10 UTC; WS1 quiet since 12-21 05:16, two-hour rule): VERIFY (checks) of k-read r1-r20 and g1-words ws1 ws3 ws4 ws11 ws12 ws15 ws16 ws16b: rules check and robot play at both sizes, fix what fails) | WS4 | 2026-12-25 | `k-read/r1` `k-read/r10` |
@@ -170,8 +169,8 @@ Required: Math, Word Study and Spelling, Grammar, capitals and punctuation, Read
 
 | Next step | Rungs |
 |---|---|
-| a person looks at 1366 and phone size | 682 |
-| fix the rules it fails | 92 |
+| a person looks at 1366 and phone size | 685 |
+| fix the rules it fails | 89 |
 | write and build the lesson | 3 |
 | run the rules check (audit.py) | 2 |
 | wire its game half (half.js) | 1 |
@@ -408,7 +407,7 @@ Required: Math, Word Study and Spelling, Grammar, capitals and punctuation, Read
 | MATH.ALG.L09.02 | Exponents, negative exponents, scientific notation | `/g8-math/exp9.html` | yes | meets | yes, none below 3 | yes: The Sky Bridges | yes | yes (robot, 2026-12-22) | **VERIFY (look)** | rules bc446a4c4, play db009043a: kept, files unchanged | a person looks at 1366 and phone size | L-68 |
 |  | Linear and nonlinear functions | `/g8-math/nonlin9.html` | yes | meets | yes, none below 3 | yes: The Sky Bridges NL | yes | yes (robot, 2026-12-22) | **VERIFY (look)** | rules 6ced548bd, play fde4596ae: kept, files unchanged | a person looks at 1366 and phone size | L-68 |
 | MATH.NUM.L09.02 | Square roots and the real numbers | `/g8-math/root9.html` | yes | meets | yes, none below 3 | yes: The Sky Bridges | yes | yes (robot, 2026-12-22) | **VERIFY (checks)** | rules pass at bbdf2d948 is stale (root9.js changed) | a person looks at 1366 and phone size | L-68 |
-| MATH.NUM.L09.01 | Rational or irrational: real or not? | `/g8-math/real9.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Sky Bridges | yes | yes (robot, 2026-12-21) | **FIX** | FAILS MISTAKES S1 (mistakes-baseline.json) | fix the rules it fails | L-68 |
+| MATH.NUM.L09.01 | Rational or irrational: real or not? | `/g8-math/real9.html` | yes | meets | yes, none below 3 | yes: The Sky Bridges | yes | yes (robot, 2026-12-22) | **VERIFY (checks)** | play at 249766716 is stale | a person looks at 1366 and phone size | L-68 |
 | MATH.NUM.L09.03 | Estimate a square root between two whole numbers | `/g8-math/est9.html` | yes | meets | yes, none below 3 | yes: The Sky Bridges ES | yes | yes (robot, 2026-12-22) | **VERIFY (look)** | rules 59bedcfe5, play 1fe66b5f3: kept, files unchanged | a person looks at 1366 and phone size | L-68 |
 | MATH.NUM.L09.04 | Repeating decimals to fractions | `/g8-math/rep9.html` | yes | meets | yes, none below 3 | yes: The Sky Bridges | yes | yes (robot, 2026-12-22) | **VERIFY (look)** | rules 59bedcfe5, play 1fe66b5f3: kept, files unchanged | a person looks at 1366 and phone size | L-68 |
 | MATH.GEO.L09.03 | The Pythagorean theorem and the distance formula | `/g8-math/pyth9.html` | yes | meets | yes, none below 3 | yes: The Sky Bridges PY | yes | yes (robot, 2026-12-22) | **VERIFY (look)** | rules 59bedcfe5, play 1fe66b5f3: kept, files unchanged | a person looks at 1366 and phone size | L-68 |
@@ -984,7 +983,7 @@ Required: Math, Word Study and Spelling, Grammar, capitals and punctuation, Read
 | RDG.L02.01 | Who, what, where, when, and show where it says so | `/reading/r2-1.html` | yes | meets | yes, none below 3 | yes: The Word Tower | yes | yes (robot, 2026-12-22) | **VERIFY (look)** | rules e0ccbf0b1, play db009043a: kept, files unchanged | a person looks at 1366 and phone size | A8/J3 (Review Rooms) |
 | RDG.L02.02 | Why did he do it? The reason in the story | `/reading/r2-2.html` | yes | FAILS 1: NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/rdb-fresh.json: lowest score 2 | missing or below 3 | yes: The Word Tower | yes | yes (robot, 2026-12-22) | **FIX** | FAILS 1: NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/rdb-fresh.json: lowest score 2 | fix the rules it fails | A8/J3 (Review Rooms) |
 | RDG.L02.03 | Retell a Chazal story in order (Choni, Gam Zu) | `/reading/r2-3.html` | yes | FAILS 1: NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/rd-build-2a-r2.json: lowest score 2 | missing or below 3 | yes: The Word Tower | yes | yes (robot, 2026-12-22) | **FIX** | FAILS 1: NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/rd-build-2a-r2.json: lowest score 2 | fix the rules it fails | A8/J3 (Review Rooms) |
-| RDG.L02.04 | A new word from the words around it | `/reading/t0044.html` | yes | FAILS 1: AIM FOR practice ladder: 4 questions in 1 levels (aim 5+ in 1, a game follows) | yes, none below 3 | yes: The Word Tower | yes | yes (robot, 2026-12-22) | **VERIFY (checks)** | rules pass at c4c10913d is stale (t0044.js changed); play at 659476a89 is stale | fix the rules it fails | A8/J3 (Review Rooms) |
+| RDG.L02.04 | A new word from the words around it | `/reading/t0044.html` | yes | meets | yes, none below 3 | yes: The Word Tower | yes | yes (robot, 2026-12-22) | **VERIFY (checks)** | rules pass at c4c10913d is stale (t0044.js changed); play at b23f2aeac is stale | a person looks at 1366 and phone size | A8/J3 (Review Rooms) |
 | RDG.L02.05 | The lesson of a middos story (lashon hara, shiluach haken) | `/reading/r2-5.html` | yes | FAILS 1: NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/rd-build-2a-r2.json: lowest score 2 | missing or below 3 | yes: The Word Tower | yes | yes (robot, 2026-12-22) | **FIX** | FAILS 1: NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/rd-build-2a-r2.json: lowest score 2 | fix the rules it fails | A8/J3 (Review Rooms) |
 |  | Who took the pink cupcake? Who, what, where, when | `/reading/t0001.html` | yes | FAILS 1: AIM FOR practice ladder: 4 questions in 1 levels (aim 5+ in 1, a game follows) | yes, none below 3 | yes: The Word Tower | yes | yes (robot, 2026-12-22) | **VERIFY (checks)** | rules pass at c4c10913d is stale (t0001.js changed); play at 659476a89 is stale | fix the rules it fails | A8/J3 (Review Rooms) |
 |  | Retell It: the whole story and its lesson | `/reading/t0009.html` | yes | FAILS 1: AIM FOR practice ladder: 4 questions in 1 levels (aim 5+ in 1, a game follows) | yes, none below 3 | yes: The Word Tower | yes | yes (robot, 2026-12-22) | **VERIFY (checks)** | rules pass at c4c10913d is stale (t0009.js changed); play at 659476a89 is stale | fix the rules it fails | A8/J3 (Review Rooms) |
@@ -992,7 +991,7 @@ Required: Math, Word Study and Spelling, Grammar, capitals and punctuation, Read
 |  | How They See It: one event, different eyes | `/reading/t0023.html` | yes | FAILS 1: AIM FOR practice ladder: 4 questions in 1 levels (aim 5+ in 1, a game follows) | yes, none below 3 | yes: The Word Tower | yes | yes (robot, 2026-12-22) | **VERIFY (checks)** | rules pass at c4c10913d is stale (t0023.js changed); play at 659476a89 is stale | fix the rules it fails | A8/J3 (Review Rooms) |
 |  | Text tools: Birds at the Feeder | `/reading/t0030.html` | yes | FAILS 1: AIM FOR practice ladder: 4 questions in 1 levels (aim 5+ in 1, a game follows) | yes, none below 3 | yes: The Word Tower | yes | yes (robot, 2026-12-22) | **VERIFY (checks)** | rules pass at c4c10913d is stale (t0030.js changed); play at 659476a89 is stale | fix the rules it fails | A8/J3 (Review Rooms) |
 |  | Two Rain Stories: a story and a poem, side by side | `/reading/t0037.html` | yes | FAILS 1: AIM FOR practice ladder: 4 questions in 1 levels (aim 5+ in 1, a game follows) | yes, none below 3 | yes: The Word Tower | yes | yes (robot, 2026-12-22) | **VERIFY (checks)** | rules pass at c4c10913d is stale (t0037.js changed); play at 659476a89 is stale | fix the rules it fails | A8/J3 (Review Rooms) |
-|  | Clue Spotter: find what a word means from the clues around it | `/reading/t0044.html` | yes | FAILS 1: AIM FOR practice ladder: 4 questions in 1 levels (aim 5+ in 1, a game follows) | yes, none below 3 | yes: The Word Tower | yes | yes (robot, 2026-12-22) | **VERIFY (checks)** | rules pass at c4c10913d is stale (t0044.js changed); play at 659476a89 is stale | fix the rules it fails | A8/J3 (Review Rooms) |
+|  | Clue Spotter: find what a word means from the clues around it | `/reading/t0044.html` | yes | meets | yes, none below 3 | yes: The Word Tower | yes | yes (robot, 2026-12-22) | **VERIFY (checks)** | rules pass at c4c10913d is stale (t0044.js changed); play at b23f2aeac is stale | a person looks at 1366 and phone size | A8/J3 (Review Rooms) |
 
 ## Reading comprehension, Grade 3
 

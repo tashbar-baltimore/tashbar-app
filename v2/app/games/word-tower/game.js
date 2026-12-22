@@ -125,14 +125,16 @@
     cur = { i: i, d: d, missed: false, seq: ++R.k, t0: Date.now() };
     S.item();
     var card = $('#card'), kind = d[0], capt = R.mode === 'two' && R.done >= RUN / 2;
-    var msg = d[1] ? (kind === 'word' ? words(d[1]) : kind === 'line' ? sentences(d[1]) : '<p>' + esc(d[1]) + '</p>') : '';
+    var clue = kind === 'pick' && d[6]; cur.clue = !!clue;   /* find the clue first, then the lantern */
+    var msg = d[1] ? (kind === 'word' ? words(d[1]) : kind === 'line' || clue ? sentences(d[1]) : '<p>' + esc(d[1]) + '</p>') : '';
     card.innerHTML = '<div class="wt-lamprow"><img class="wt-boy" id="boy" src="' + PIC.crew.wait + '" alt="' + ALT.wait + '"><span class="wt-bub" id="bub">' + esc(crew(capt)) + '</span></div>' +
-      (msg ? '<div class="wt-msg' + (kind !== 'pick' ? ' aim' : '') + '"><span class="wt-from">' + (capt ? '<i class="wt-capt" style="background-image:url(' + PIC.capt + ')"></i>Captain Turner to the tower' : 'Shoshana to the tower') + '</span>' + msg + (R.l.bank ? '<div class="wt-bank"><b>Word bank:</b> ' + R.l.bank.map(function (w) { return '<span>' + esc(w) + '</span>'; }).join(' ') + '</div>' : '') + '</div>' : '') +
+      (msg ? '<div class="wt-msg' + (kind !== 'pick' || clue ? ' aim' : '') + '"><span class="wt-from">' + (capt ? '<i class="wt-capt" style="background-image:url(' + PIC.capt + ')"></i>Captain Turner to the tower' : 'Shoshana to the tower') + '</span>' + msg + (R.l.bank ? '<div class="wt-bank"><b>Word bank:</b> ' + R.l.bank.map(function (w) { return '<span>' + esc(w) + '</span>'; }).join(' ') + '</div>' : '') + '</div>' : '') +
       '<div class="wt-ask"><h2>' + esc(d[2]) + '</h2><button class="wt-say" aria-label="Hear it again">🔊</button></div>' +
-      (kind === 'pick' ? '<div class="wt-lanterns">' + (cur.opts = shuf(d[3])).map(function (o, j) { return '<button class="wt-lantern c' + j + '" data-v="' + esc(o) + '"><span>' + esc(o) + '</span></button>'; }).join('') + '</div>'
+      (clue ? '<p class="wt-hint">Tap the clue.</p><div class="wt-lanterns" id="lns"></div>' : kind === 'pick' ? '<div class="wt-lanterns">' + (cur.opts = shuf(d[3])).map(function (o, j) { return '<button class="wt-lantern c' + j + '" data-v="' + esc(o) + '"><span>' + esc(o) + '</span></button>'; }).join('') + '</div>'
         : '<p class="wt-hint">' + (kind === 'word' ? 'Tap the word to aim the light.' : 'Tap the sentence to aim the light.') + '</p>');
     $('#tag').textContent = R.final ? 'By the rocks: ' + (RUN - R.done) + ' to go' : 'Message ' + (R.done + 1) + ' of ' + RUN;
-    cur.say = (d[1] ? d[1] + ' ' : '') + d[2]; S.speak(cur.say);
+    cur.say = (d[1] ? d[1] + ' ' : '') + d[2] + (clue ? ' Tap the clue.' : ''); S.speak(cur.say);
+    if (clue) { cur.opts = shuf(d[3]); $('#gal').innerHTML = ''; [].forEach.call(card.querySelectorAll('.wt-s'), function (b) { b.onclick = function () { clueTap(b); }; }); card.classList.remove('wt-in'); void card.offsetWidth; card.classList.add('wt-in'); return; }
     card.querySelector('.wt-say').onclick = function () { S.speak(cur.say); };
     /* pick messages: three lanterns hang on the tower's gallery; he lights one (the lantern or its words) and the beam lands on it */
     var gal = $('#gal'); gal.innerHTML = kind === 'pick' ? cur.opts.map(function (o, j) { return '<button class="wt-orb c' + j + '" data-v="' + esc(o) + '" style="--j:' + j + '" aria-label="Light the lantern: ' + esc(o) + '"><span>' + esc(o) + '</span></button>'; }).join('') : '';
@@ -166,10 +168,27 @@
   function pop(name, big) { var o = document.createElement('div'); o.className = 'wt-trick' + (big ? ' big' : ''); o.textContent = name; $('#play').appendChild(o); setTimeout(function () { o.remove(); }, 1100); }
   function unpop() { clearTimeout(R.popT); clearTimeout(R.trickT); [].forEach.call(document.querySelectorAll('.wt-trick'), function (o) { o.remove(); });
     var p = $('#play'); if (p) p.classList.remove('wt-t-sweep', 'wt-t-flare', 'wt-t-jump', 'wt-t-spin', 'wt-t-bell', 'wt-t-big', 'wt-zoom'); }
+  /* the clue step: the beam on the sentence that shows it; a miss shows the clue and why, then he still lights the lantern himself */
+  function clueTap(el) {
+    if (busy || el.disabled || !cur.clue) return; busy = true;
+    var v = B.clue(R.lv, cur.i, el.dataset.v), card = $('#card'), right = [].filter.call(card.querySelectorAll('.wt-s'), function (b) { return b.dataset.v === v.right; })[0];
+    [].forEach.call(card.querySelectorAll('.wt-s'), function (b) { b.disabled = true; });
+    if (v.ok) { el.classList.add('wt-ok'); if (K) K.sound('sfx-bell-2', 0.5); boy('That is the clue!', 'happy'); aim(el, true); }
+    else { cur.missed = true; el.classList.add('wt-no'); S.wrong(el); hud(); boy('Not that part. This part shows it.', 'sad'); if (K) K.sound('sfx-splash-2', 0.5);
+      R.boat = Math.max(0, R.done - 0.5); boat(); if (right) { right.classList.add('wt-ok'); aim(right, true); } }
+    setTimeout(function () { lanterns(); busy = false; }, v.ok ? 900 : 2200);
+  }
+  function lanterns() {
+    var card = $('#card'), h = card.querySelector('.wt-hint'); if (h) h.remove(); cur.clue = false;
+    $('#lns').innerHTML = cur.opts.map(function (o, j) { return '<button class="wt-lantern c' + j + '" data-v="' + esc(o) + '"><span>' + esc(o) + '</span></button>'; }).join('');
+    var gal = $('#gal'); gal.innerHTML = cur.opts.map(function (o, j) { return '<button class="wt-orb c' + j + '" data-v="' + esc(o) + '" style="--j:' + j + '" aria-label="Light the lantern: ' + esc(o) + '"><span>' + esc(o) + '</span></button>'; }).join('');
+    [].forEach.call(document.querySelectorAll('#lns [data-v], #gal [data-v]'), function (b) { b.onclick = function () { choose(b); }; });
+    S.speak(cur.d[2] + ' Light the lantern.');
+  }
   function choose(el) {
     if (busy || el.disabled) return; busy = true;
     var v = B.judge(R.lv, cur.i, el.dataset.v);   /* THE JUDGE decides, never the screen */
-    var pair = [].filter.call(document.querySelectorAll('#card [data-v], #gal [data-v]'), function (b) { return b.dataset.v === el.dataset.v; });
+    var pair = [].filter.call(document.querySelectorAll(cur.d[0] === 'pick' ? '#card .wt-lantern, #gal [data-v]' : '#card [data-v], #gal [data-v]'), function (b) { return b.dataset.v === el.dataset.v; });
     var orb = pair.filter(function (b) { return b.classList.contains('wt-orb'); })[0];
     var fast = v.ok && !cur.missed && Date.now() - cur.t0 < FAST_MS;
     $('#play').classList.toggle('wt-zoom', fast); R.quick = fast ? (R.quick || 0) + 1 : 0;

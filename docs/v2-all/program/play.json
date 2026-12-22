@@ -3407,8 +3407,8 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "dca802540",
-   "date": "2026-12-21"
+   "commit": "249766716",
+   "date": "2026-12-22"
   },
   "g8-math/vol9": {
    "both": true,
@@ -8357,7 +8357,7 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "659476a89",
+   "commit": "b23f2aeac",
    "date": "2026-12-22"
   },
   "reading/t0045": {
