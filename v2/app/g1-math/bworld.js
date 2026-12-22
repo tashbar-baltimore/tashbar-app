@@ -170,14 +170,14 @@
     return it; };
   /* JOIN: move the second load onto the first (beams with beams, blocks with blocks), then type the total */
   B.join = function (a, b, o) { o = o || {}; var ta = Math.floor(a / 10), ka = a % 10, tb = Math.floor(b / 10), kb = b % 10, n = a + b;
-    var it = { kind: 'bwjoin', q: ++Q, act: true, drawn: 1, n: n, say: o.say || (a + ' + ' + b + '. Move them over. How many?'), short: o.short || 'join ' + a + '+' + b,
+    var it = { kind: 'bwjoin', q: ++Q, act: true, drawn: 1, n: n, say: o.say || (a + ' + ' + b + '. Tap the ' + b + ' to put them with the ' + a + '. How many now?'), short: o.short || 'join ' + a + '+' + b,
       why: o.why || ('Beams with beams: ' + ta + ' + ' + tb + ' = ' + (ta + tb) + ' tens. Blocks with blocks: ' + ka + ' + ' + kb + ' = ' + (ka + kb) + '. <b>' + n + '</b>.') };
     it.draw = function (sc, head, finish, quiet) { var mb = 0, mk = 0;
       PV.show(sc, head + STAGE.say(it.say) + '<div id="bwpad"></div>');
       var draw = function () { B.draw({ board: a + '+' + b, loads: [{ t: ta + mb, k: ka + mk, x: 24, newb: mb, newk: mk }, { t: tb - mb, k: kb - mk, x: 64, tap: true }] });
         $$('[data-bb]').forEach(function (el) { if (el.dataset.bb.charAt(0) === '1') el.onclick = function () { mb++; STAGE.tone([[420, .06, .1, 'triangle']]); draw(); }; });
         $$('[data-bk]').forEach(function (el) { if (el.dataset.bk.charAt(0) === '1') el.onclick = function () { mk++; STAGE.tone([[640, .05, .08, 'triangle']]); draw(); }; }); };
-      draw(); boxes([n], $('#bwpad'), function (g, x, bt) { if ((mb < tb || mk < kb) && !quiet) { PV.info('Move every piece over first.'); return; } finish(g[0] === n, g[0], bt, it.why); }); };
+      draw(); boxes([n], $('#bwpad'), function (g, x, bt) { if ((mb < tb || mk < kb) && !quiet) { PV.info('First tap every piece on the right to move it.'); return; } finish(g[0] === n, g[0], bt, it.why); }); };
     it.auto = function (wrong) { var i; for (i = 0; i < tb; i++) click($('[data-bb^="1,"]')); for (i = 0; i < kb; i++) click($('[data-bk^="1,"]')); typeIn([wrong ? n + 1 : n]); };
     return it; };
   /* THREE piles of blocks: tap the two that make 10 (they become a beam), then type the total */
