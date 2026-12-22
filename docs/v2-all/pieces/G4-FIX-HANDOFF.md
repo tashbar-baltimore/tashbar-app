@@ -11,6 +11,8 @@ Lessons: g4-math add5 sub5 mul5a mul5b mul5c div5a div5b shp5 adec5 grid5, g5-ma
 - **Shared, `stage/pv.js` col kind: `it.on = [x0, y0, x1, y1]`** (% of the scene picture): the column work (carries, the two numbers, the answer) is written ON the scene, on the story's own sheet or board, the keypad beside it; same steps and checks. Under 700 px wide the columns stay in the task card (the sheet in the picture is too small to read on a phone). An item using it is marked `act: true` (he writes in the story's own book). CSS `.pv-oncol` in `pv.css`. **Free for col3, mul3 (Grade 3) and the Grade 5 column lessons to reuse.**
 - **add5** (add big numbers in columns): the bakery back room (`core-c45-b5-ch10`, its own picture) is the scene; every column sum is written on the big blank chart sheet on the table (`SHEET`); a first-try right answer puts a roll on the table. 12 of 18 practice and check questions are acts. mistakes.js 0, off the baseline; robot Done at 1366 and 390, 0 fails; looked at practice at both sizes.
 
+- **sub5** (subtract across zeros): the shul's fund board in its own picture (`core-math-pv0501-today`) is where every subtraction is worked (col it.on `BOARD`), trades and all; a first-try right answer stacks a brick for the shul (`m2-cut-brick`) by the pallet. 12 of 18 acts. mistakes.js 0, off the baseline; robot Done at 1366 and 390, 0 fails; looked at practice at both sizes.
+
 ## Next
 add5, sub5 (Builders' Yard columns), then mul5a-c, div5a-b, div6b, adec5, shp5. Then one fresh review (a reviewer agent that did not write it) of the whole batch, its must-fixes, and the ledger.
 
