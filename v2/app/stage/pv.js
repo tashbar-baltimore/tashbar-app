@@ -1401,6 +1401,13 @@
       };
       drawM(); return;
     }
+    /* PV.workOn(it, sel) (G4-FIX 2026-12-22, check S1): it.on = [x0, y0, x1, y1] in % of the scene picture (the order sheet, the packing
+       list): the written work (sel: the long division, the two rows, the answer line) moves onto that place in the picture, shrunk to fit;
+       the keypad and the step line stay in the task card. Under 700 px the work stays in the card (too small to read on a phone). */
+    PV.workOn = function (it, sel) { var host = $('#pvspots'), el = $('#w ' + sel); if (!it.on || !host || !el || window.innerWidth < 700) return;
+      var b = it.on; host.innerHTML = '<div class="pv-onwork" style="left:' + b[0] + '%;top:' + b[1] + '%;width:' + (b[2] - b[0]) + '%;height:' + (b[3] - b[1]) + '%"><div class="pv-onin"></div></div>';
+      var box = $('#pvspots .pv-onwork'), inn = $('#pvspots .pv-onin'); inn.appendChild(el); if ($('#pvsc')) $('#pvsc').classList.add('asking');
+      var k = Math.min(1, (box.clientWidth - 6) / Math.max(1, inn.offsetWidth), (box.clientHeight - 6) / Math.max(1, inn.offsetHeight)); inn.style.transform = 'scale(' + k.toFixed(3) + ')'; };
     if (it.kind === 'mul2') {   /* MULTIPLY BY 2 DIGITS, the standard way (Grade 5): it.a (2-4 digits) × it.b (2 digits). Row 1: a × the ones digit; row 2: a × the tens
          (a 0 holds the ones place); then he adds the two rows. it._steps = row 1, row 2, the total. */
       var mo = it.b % 10, mt = it.b - mo, mr = [it.a * mo, it.a * mt], mv = [], mi = 0, mbuf = '', mbad = false;
@@ -1413,7 +1420,7 @@
           line(cell(0), 'mp' + (mi === 0 ? ' cur' : '')) + line(cell(1), 'mp' + (mi === 1 ? ' cur' : ''), '+') + line(mi >= 2 ? cell(2) : '', 'mt' + (mi === 2 ? ' cur' : '')) + '</div>';
         h += '<div class="arun">' + (mi === 0 ? PV.fmt(it.a) + ' × ' + mo + ' = ?' : mi === 1 ? PV.fmt(it.a) + ' × ' + mt + ' = ?' : PV.fmt(mv[0]) + ' + ' + PV.fmt(mv[1]) + ' = ?') + '</div>';
         h += '<div class="keys">' + [1, 2, 3, 4, 5, 6, 7, 8, 9, 0].map(function (n) { return '<button data-k="' + n + '">' + n + '</button>'; }).join('') + '<button data-k="del" aria-label="erase">⌫</button><button class="ck" data-k="ck">' + (mi === 2 ? 'Check' : 'Write') + '</button></div></div>';
-        $('#w').innerHTML = h;
+        $('#w').innerHTML = h; PV.workOn(it, '.mul2t');
         $$('[data-k]', $('#w')).forEach(function (bt) { bt.onclick = function () { var kk = bt.dataset.k;
           if (kk === 'del') { mbuf = mbuf.slice(0, -1); drawM(); return; }
           if (kk !== 'ck') { if (mbuf.length < 7) mbuf = (mbuf === '0' ? '' : mbuf) + kk; drawM(); return; }
@@ -1460,7 +1467,7 @@
         var box = function (k) { return '<b class="qrb' + (k === qst ? ' cur' : '') + '">' + (qv[k] != null ? PV.fmt(qv[k]) : k === qst ? (qbuf || '?') : '&nbsp;') + '</b>'; };
         $('#w').innerHTML = '<div class="qrline">' + PV.fmt(it.a) + ' ÷ ' + it.b + ' = ' + box(0) + ' R ' + box(1) + '</div>' +
           (qst > 1 ? '' : '<div class="arun">' + (qst ? 'How many are left over?' : 'How many in each group?') + '</div><div class="keys">' + [1, 2, 3, 4, 5, 6, 7, 8, 9, 0].map(function (n) { return '<button data-k="' + n + '">' + n + '</button>'; }).join('') +
-          '<button data-k="del" aria-label="erase">⌫</button><button class="ck" data-k="ck">' + (qst ? 'Check' : 'Write') + '</button></div>');
+          '<button data-k="del" aria-label="erase">⌫</button><button class="ck" data-k="ck">' + (qst ? 'Check' : 'Write') + '</button></div>'); PV.workOn(it, '.qrline');
         $$('#w [data-k]').forEach(function (bt) { bt.onclick = function () { var kk = bt.dataset.k;
           if (kk === 'del') { qbuf = qbuf.slice(0, -1); drawQ(); return; }
           if (kk !== 'ck') { if (qbuf.length < 5) qbuf = (qbuf === '0' ? '' : qbuf) + kk; drawQ(); return; }
@@ -1495,7 +1502,7 @@
         var x = lsteps[lk], done = lk >= lsteps.length;
         var line = done ? '' : lph === 0 ? 'How many ' + it.b + 's fit in ' + x.cur + '?' : x.cur + ' − ' + x.pr + ' = ?';
         $('#w').innerHTML = h + (done ? '' : '<div class="arun">' + line + '</div><div class="keys">' + [1, 2, 3, 4, 5, 6, 7, 8, 9, 0].map(function (n) { return '<button data-k="' + n + '">' + n + '</button>'; }).join('') +
-          '<button data-k="del" aria-label="erase">⌫</button><button class="ck" data-k="ck">' + (lk === lsteps.length - 1 && lph === 1 ? 'Check' : 'Write') + '</button></div>');
+          '<button data-k="del" aria-label="erase">⌫</button><button class="ck" data-k="ck">' + (lk === lsteps.length - 1 && lph === 1 ? 'Check' : 'Write') + '</button></div>'); PV.workOn(it, '.ldiv');
         $$('#w [data-k]').forEach(function (bt) { bt.onclick = function () { var kk = bt.dataset.k;
           if (kk === 'del') { lbuf = lbuf.slice(0, -1); drawL(); return; }
           if (kk !== 'ck') { if (lbuf.length < 2) lbuf = (lbuf === '0' ? '' : lbuf) + kk; drawL(); return; }
