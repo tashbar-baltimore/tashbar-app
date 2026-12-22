@@ -407,6 +407,7 @@
     var k = 0, press = function (sel) { var el = sel && document.querySelector(sel); if (!el) return; if (el.click) el.click(); else el.dispatchEvent(new MouseEvent('click', { bubbles: true })); };   /* SVG corners have no .click() */
     var step = function () {
       if (k >= moves.length) { var rl0 = $('#rl'); if (rl0) rl0.innerHTML = ''; document.body.classList.remove('pv-demoing'); [].forEach.call(document.querySelectorAll('.pv-task button,#pvspots button'), function (b) { if (!b.closest('#nav')) b.disabled = true; }); ['dlk', 'trk', 'hsk', 'fak', 'shk', 'mkc', 'dck', 'actok', 'flk', 'fck', 'agk', 'hck', 'matck', 'fbk'].forEach(function (id) { var b = document.getElementById(id); if (b) b.style.visibility = 'hidden'; });
+        [].forEach.call(document.querySelectorAll('.pv-task .keys'), function (kp) { kp.style.display = 'none'; });   /* the demo is over: its pad is shut, so it goes; Your turn stays in view, and one gold button */
         PV.next(it.end || 'Your turn! I will help', function () { document.body.classList.remove('pv-demoing'); (done || PV.go)(); }); return; }
       var m = moves[k++], sels = [].concat(m.sel || []), n = m.times || sels.length, q = 0, dmo = $('#dmo');   /* sel: one button (pressed `times` times) or a list pressed in turn */
       if (dmo && m.line) { var lis = dmo.children; for (var o = 0; o < lis.length - 1; o++) lis[o].classList.add('old');   /* two lines at a time: the work stays in sight at 1366 x 768 */
@@ -922,6 +923,7 @@
       var drawT = function () {
         var o1 = tst > 0 ? it.op1 : '?', r1 = tst > 1 ? it.r1 : '?', o2 = tst > 2 ? it.op2 : '?', carry = tst > 1 ? '<b class="carry">' + it.r1 + '</b>' : '<span class="blank">?</span>';
         $('#tplan').innerHTML = row(1, it.a, o1, it.b, r1) + row(2, it.rev ? it.c : carry, o2, it.rev ? carry : it.c, '?');
+        if (typeof it.pic === 'function' && $('#tpic')) $('#tpic').innerHTML = it.pic(tst);   /* the story's own things on the board (L23-G3 review 8, word3): the groups he multiplies, what comes or goes in step 2 */
         $('#tops').innerHTML = tst === 0 || tst === 2 ? ops.map(function (o) { return '<button class="trade topb" data-op="' + o + '">' + o + '</button>'; }).join('') : '';
         $('#w').innerHTML = '';
         if (!quiet) $('#rl').innerHTML = ['Step 1: which sign?', 'Step 1: work it out.', 'Step 2 uses ' + it.r1 + '. Which sign?', 'Step 2: work it out.'][tst];
@@ -931,8 +933,8 @@
           if (tst === 1) { if (val !== it.r1) { finish(false, val, el, it.why); return; } STAGE.tone([[700, .05, .08, 'sine']]); tst = it.signs === false ? 3 : 2; drawT(); return; }
           finish(val === it.n, val, el, it.why); });
       };
-      PV.show(sc, head + STAGE.say(it.say) + '<div class="tstory">' + it.story + '</div><div class="tplan" id="tplan"></div><div class="runline" id="rl"></div><div class="topbs" id="tops"></div><div id="w"></div>');
-      if (it.box && PV.toBoard(it.box, ['#tplan', '#tops'])) $('#pvspots .pv-rboard').classList.add('tboard');   /* the plan on the board in the scene (L23-G3, word3) */
+      PV.show(sc, head + STAGE.say(it.say) + '<div class="tstory">' + it.story + '</div>' + (typeof it.pic === 'function' ? '<div class="tpic" id="tpic"></div>' : '') + '<div class="tplan" id="tplan"></div><div class="runline" id="rl"></div><div class="topbs" id="tops"></div><div id="w"></div>');
+      if (it.box && PV.toBoard(it.box, ['#tpic', '#tplan', '#tops'])) $('#pvspots .pv-rboard').classList.add('tboard');   /* the plan on the board in the scene (L23-G3, word3) */
       drawT(); return;
     }
     if (it.kind === 'hchart') {   /* number chart 1..it.max (10 a row). mode 'color': tap every number in it.find, then Check (the stripes show). mode 'seq': it.shown are lit; tap the next it.need numbers, it.j apart */
@@ -1757,7 +1759,8 @@
       finish(ok, val, el, it.why || PV.whyNum(it.n, val));
     });
   };
-  PV.lock = function () { $$('.pv-spot, #w .dmat button, #w .colwrap button, #spw button, .sortw button, .fainl button, #w button, .cards button, .chart .pl, .digits button, .signs button, .picks button, .hopbtns button').forEach(function (b) { if (b.id !== 'next') { b.disabled = true; b.style.pointerEvents = 'none'; } }); };
+  PV.lock = function () { $$('.pv-spot, #w .dmat button, #w .colwrap button, #spw button, .sortw button, .fainl button, #w button, .cards button, .chart .pl, .digits button, .signs button, .picks button, .hopbtns button').forEach(function (b) { if (b.id !== 'next') { b.disabled = true; b.style.pointerEvents = 'none'; } });
+    [].forEach.call(document.querySelectorAll('.pv-task .keys'), function (kp) { kp.style.display = 'none'; }); };   /* L23-G3 review 8: the item is over, its number pad is shut; it goes so Next and the why stay in view at 768 */
 
   /* PRACTICE LADDER: levels [{name, n, gen()}]; a miss explains, then a fresh item at the same level (at most 2 fresh items a slot) */
   PV.ladder = function (sc, levels, done) {

@@ -75,6 +75,7 @@
     var t = a[Math.floor(Math.random() * a.length)]; if (t === lastQuip && a.length > 1) t = a[(a.indexOf(t) + 1) % a.length]; lastQuip = t;
     if (!r.say) { r.say = document.createElement('div'); r.say.className = 'fc-say'; road.appendChild(r.say); }
     r.say.textContent = t; r.say.classList.remove('on'); void r.say.offsetWidth; r.say.classList.add('on'); r.sayT = performance.now();
+    if (S.sayIdle) S.sayIdle(t);   /* heard too, only when the voice is free (never over a question): a slow reader gets the joke (rev2, sound) */
   }
   function pic(n) { return '/pics/' + n + '.webp'; }
   var IMG = {};
@@ -190,17 +191,19 @@
       r.el.style.display = show ? '' : 'none'; if (!show) return;
       if (r.w !== w) { r.w = w; sprite(r.el, [r.pic, 0, 0].concat(r.sz), w); }
       var y = L.top + r.lane * L.lh + L.lh * 0.15 - h + Math.sin(G.clock * 9 + r.ph) * 1.5;
-      r.el.style.transform = 'translate(' + x + 'px,' + y + 'px)' + (r.spin > 0 ? ' rotate(' + Math.round(360 * (1 - r.spin / 1.1)) + 'deg)' : ''); r.el.style.zIndex = 11 + r.lane * 10; r.el.style.opacity = G.beat ? '0.45' : '';
+      r.lx = x + w * 0.95; r.ly = y + h * 0.62;
+      r.el.style.transform = 'translate(' + x + 'px,' + y + 'px)' + (r.spin > 0 ? ' rotate(' + Math.round(360 * (1 - r.spin / 1.1)) + 'deg)' : ''); r.el.style.zIndex = 11 + r.lane * 10; var op = G.beat ? '0.45' : ''; if (r.op !== op) { r.op = op; r.el.style.opacity = op; }
     });
   }
   /* a rival out of view still shows: a small tag at the edge of the road, with how far ahead or behind he is (suspense: he sees the race) */
   function edgeTag(r, on, ahead, d) {
     if (!r.tag) { r.tag = document.createElement('div'); r.tag.className = 'fc-edge'; road.appendChild(r.tag); }
-    r.tag.style.display = on ? '' : 'none'; if (!on) return;
-    var gates = Math.max(1, Math.round(Math.abs(d))), y = L.top - 34 + r.lane * 30;
-    r.tag.className = 'fc-edge ' + (ahead ? 'ahead' : 'behind');
-    r.tag.textContent = ahead ? r.name + ' \u25b6 ' + gates + (gates === 1 ? ' gate' : ' gates') + ' ahead' : '\u25c0 ' + r.name;
-    r.tag.style.transform = 'translate(' + (ahead ? L.W - 16 - (r.tag.offsetWidth || 150) : 10) + 'px,' + y + 'px)';
+    if (r.tagOn !== on) { r.tagOn = on; r.tag.style.display = on ? '' : 'none'; } if (!on) return;
+    /* written only when it changes, and measured only then: no layout every frame (speed on a Chromebook) */
+    var gates = Math.max(1, Math.round(Math.abs(d))), y = L.top - 34 + r.lane * 30,
+      t = ahead ? r.name + ' \u25b6 ' + gates + (gates === 1 ? ' gate' : ' gates') + ' ahead' : '\u25c0 ' + r.name;
+    if (r.tagT !== t) { r.tagT = t; r.tag.className = 'fc-edge ' + (ahead ? 'ahead' : 'behind'); r.tag.textContent = t; r.tagW = r.tag.offsetWidth || 150; }
+    var tf = 'translate(' + (ahead ? L.W - 16 - r.tagW : 10) + 'px,' + y + 'px)'; if (r.tagF !== tf) { r.tagF = tf; r.tag.style.transform = tf; }
   }
   /* where he is: gates passed and how far to the next one; where his best run was at the same time on the clock */
   function myPos() { var f = 0; if (G.row && !G.row.done) f = Math.max(0, Math.min(1, 1 - (G.row.x - L.catchX) / (L.W + 30 - L.catchX))); return G.gates + f; }
@@ -397,11 +400,11 @@
     var g = G.goat; g.x -= L.W / 1.4 * dt * (0.4 + 0.6 * G.stall);
     if (!g.said && g.x < cart.x + cart.w * 2.4) { g.said = true; K.sound('sfx-animal-goats', 0.5);
       if (!g.el) { g.el = document.createElement('div'); g.el.className = 'fc-say fc-goat-say'; road.appendChild(g.el); }
-      g.el.textContent = GOATSAY[Math.floor(Math.random() * GOATSAY.length)]; g.el.classList.remove('on'); void g.el.offsetWidth; g.el.classList.add('on');
+      g.el.textContent = GOATSAY[Math.floor(Math.random() * GOATSAY.length)]; g.el.classList.remove('on'); void g.el.offsetWidth; g.el.classList.add('on'); if (S.sayIdle) S.sayIdle(g.el.textContent);
       setTimeout(function () { var near = RIVALS.filter(function (r) { return r.el && r.el.style.display !== 'none'; }); if (!near.length || G.mode !== 'play') return;
         var rv = near[Math.floor(Math.random() * near.length)], t = GOATQ[Math.floor(Math.random() * GOATQ.length)];
         if (!rv.say) { rv.say = document.createElement('div'); rv.say.className = 'fc-say'; road.appendChild(rv.say); }
-        rv.say.textContent = t; rv.say.classList.remove('on'); void rv.say.offsetWidth; rv.say.classList.add('on'); rv.sayT = performance.now(); }, 900); }
+        rv.say.textContent = t; rv.say.classList.remove('on'); void rv.say.offsetWidth; rv.say.classList.add('on'); rv.sayT = performance.now(); if (S.sayIdle) S.sayIdle(t); }, 900); }
     if (g.el) g.el.style.transform = 'translate(' + Math.max(8, Math.min(L.W - 200, g.x)) + 'px,' + (L.top - L.lh * 1.05) + 'px)';
     if (g.x < -L.lh * 1.5) { if (g.el) g.el.remove(); G.goat = null; }
   }
@@ -624,8 +627,9 @@
     show();
   }
   function twist() {
-    var c = course(), say = { plain: '', eagle: 'Eagle Ridge! Watch the sky.', gold: 'Gold gates! Take one only if it is right.', fade: 'Sunset! Keep the fact in your head.', night: 'The night run! Last race.' }[c.twist];
+    var c = course(), say = { plain: '', eagle: 'Eagle Ridge! Watch the sky.', gold: 'Gold gates! Take one only if it is right.', fade: 'Sunset! Keep the fact in your head.', night: 'The night run! Your headlight shows the way.' }[c.twist];
     if (G.race === 0) say = prefs.steer && prefs.speed ? 'Tap a lane to steer. Pass them all!' : 'Tap the right gate.';
+    road.classList.toggle('fc-night', c.twist === 'night');   /* the karts dim at night; the gate numbers stay bright */
     if (c.twist === 'night' || session.left() < 160000) K.music.play('game-music-boss');
     if (say) setTimeout(function () { banner('<b>' + say + '</b>'); S.speak(say); }, 300);
   }
@@ -727,7 +731,22 @@
     if (!K.still() && spd > 1.2) { cx.strokeStyle = 'rgba(255,255,255,' + Math.min(0.7, (spd - 1) * 0.35) + ')'; cx.lineWidth = 2;
       for (var s = 0; s < 14; s++) { var sx = (((s * 337 - G.scroll * 2.4) % (W + 200)) + W + 200) % (W + 200) - 100, sy2 = 30 + ((s * 97) % (Hh - 60)), len = 60 + spd * 40;
         cx.beginPath(); cx.moveTo(sx, sy2); cx.lineTo(sx + len, sy2); cx.stroke(); } }
-    if (c.twist === 'night') { cx.fillStyle = 'rgba(12,20,55,.35)'; cx.fillRect(0, 0, W, Hh); }
+    if (c.twist === 'night') { cx.fillStyle = 'rgba(10,16,48,.52)'; cx.fillRect(0, 0, W, Hh); nightLights(W, o); }
+  }
+  /* THE NIGHT RUN (Midbar-style set piece, light only, RULES 17): his headlight lights the road ahead; the rivals' lamps glow */
+  function beam(fx, fy, len, spread, a) {
+    var g = cx.createLinearGradient(fx, 0, fx + len, 0); g.addColorStop(0, 'rgba(255,226,150,' + a + ')'); g.addColorStop(1, 'rgba(255,226,150,0)');
+    cx.fillStyle = g; cx.beginPath(); cx.moveTo(fx, fy - 5); cx.lineTo(fx + len, fy - spread); cx.lineTo(fx + len, fy + spread * 0.75); cx.lineTo(fx, fy + 5); cx.closePath(); cx.fill();
+    var rg = cx.createRadialGradient(fx, fy, 1, fx, fy, 22); rg.addColorStop(0, 'rgba(255,245,210,' + Math.min(1, a * 2.2) + ')'); rg.addColorStop(1, 'rgba(255,230,160,0)'); cx.fillStyle = rg; cx.fillRect(fx - 22, fy - 22, 44, 44);
+  }
+  function nightLights(W, o) {
+    if (cart.x == null || (G.mode !== 'play' && G.mode !== 'count')) return;
+    cx.save(); cx.translate(o.x, o.y); cx.rotate(G.tilt * Math.PI / 180); cx.scale(TZ, TZ); cx.translate(-o.x, -o.y);
+    cx.globalCompositeOperation = 'lighter';
+    var flick = K.still() ? 1 : 0.92 + 0.08 * Math.sin(G.clock * 23);
+    beam(cart.x + cart.w * 0.93, cart.y + cart.h * 0.6, W * 0.62, L.lh * 0.8, 0.4 * flick);
+    RIVALS.forEach(function (r) { if (r.lx != null && r.el && r.el.style.display !== 'none') beam(r.lx, r.ly, W * 0.2, L.lh * 0.35, 0.22); });
+    cx.restore();
   }
   var last = performance.now();
   function tick(now) {
