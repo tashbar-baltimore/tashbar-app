@@ -76,7 +76,10 @@ GRU({
     P(NC, '<b>the</b> fog came in at night.', NCO, 2, 'The first word of a sentence gets a capital: <b>The</b>.'),
     P(NC, 'The boat was called the <b>shoshana</b>.', NCO, 0, 'A boat\'s name gets a capital: <b>Shoshana</b>.'),
     P(NC, 'The <b>captain</b> checked the ropes.', NCO, 1, 'Alone, captain stays small. No capital.'),
-    P(NC, 'We met <b>cody</b> at the dock.', NCO, 0, 'A person\'s name gets a capital: <b>Cody</b>.')
+    P(NC, 'We met <b>cody</b> at the dock.', NCO, 0, 'A person\'s name gets a capital: <b>Cody</b>.'),
+    T('we sailed on the shoshana with cody.', ['we', 'shoshana', 'cody'], TC, '<b>We</b> starts the sentence. <b>Shoshana</b> is a boat\'s name and <b>Cody</b> is a person\'s name.', { mark: 'find', hint: 'The first word, and every name.' }),
+    T('the gulls flew over chesapeake bay in june.', ['the', 'chesapeake', 'bay', 'june'], TC, '<b>The</b> starts the sentence. <b>Chesapeake Bay</b> is the name of a place: both words. <b>June</b> is a month.', { mark: 'find', hint: 'The first word, and every name: a place, a month.' }),
+    T('yehuda and the keeper rang the bell on friday.', ['yehuda', 'friday'], TC, '<b>Yehuda</b> is a name and starts the sentence. <b>Friday</b> is a day. Any keeper stays small.', { mark: 'find', hint: 'Is keeper a name, or any keeper?' })
   ],
   L2: [
     P(WR, '', ['The storm came in march.', 'The Storm came in March.', 'The storm came in March.'], 2, 'A month gets a capital: <b>March</b>. Storm stays small.'),

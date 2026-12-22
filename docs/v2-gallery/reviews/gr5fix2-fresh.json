@@ -1,0 +1,421 @@
+{
+ "batch": "GR5-FIX2 fresh review (grammar g5-1, 5, 7, 8, 9, 11, 12, 14, 36, 39, 40, 45, 47; Switch Yard OG5, IP5, AP5)",
+ "reviewer": "GR5-FIX2 fresh reviewer agent (built none of grammar)",
+ "date": "2026-12-22",
+ "kind": "fresh independent review, 13 points of STANDARD.md, every new item worked from the text on screen, two-right test and looks-alone test on every item; plus the gap-act scan of every pick with a blank",
+ "how": "Read gr-unit.js (helpers, split, gap act, sort lowercasing), pv.js build tiles, then each whole data file and the diff of 37f6e05ce^..HEAD for the new items; ran a script over all 13 files to list every pick the gap act turns into a tile drop; read the headers of g5-16, g5-17, g5-18 and worked OG5, IP5, AP5 row by row. Read-only; nothing edited.",
+ "summary": {
+  "pass": [
+   "grammar/g5-8",
+   "grammar/g5-9",
+   "grammar/g5-14"
+  ],
+  "pass_with_should": [
+   "grammar/g5-5",
+   "grammar/g5-12",
+   "grammar/g5-39",
+   "grammar/g5-40"
+  ],
+  "fix_first": [
+   "grammar/g5-1",
+   "grammar/g5-7",
+   "grammar/g5-11",
+   "grammar/g5-36",
+   "grammar/g5-45",
+   "grammar/g5-47"
+  ],
+  "wrong_answers": "grammar/g5-45 check[10] (comma splice key); Switch Yard IP5 five rows with two right answers",
+  "owner": "GR5-FIX2",
+  "re_review": "narrow re-review of the changed lines after the MUSTs"
+ },
+ "lessons": {
+  "grammar/g5-1": {
+   "verdict": "Fix first (one MUST)",
+   "files_at": "44c30899f",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 3,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "must": [
+    "warm[0] 'What kind of sentence is it?' show 'Hold the rail tight ___' with choices a question / a command / a statement: the gap act is on in every lesson now, so the boy drops 'a command' into 'Hold the rail tight ___' (nonsense) and the end mark is hidden. Fix: write the show as 'Hold the rail tight.' (no blank) and add { noGap: true } (or show the real mark)."
+   ],
+   "should": [
+    "L1 sort 'sentence or fragment?' and the L2/check 'what is each one missing?' sorts: every card ends in a mark and is capitalised, so none can be sorted by looks; good. Only note: sort card 'Ring the bell.' is the one command; fine, taught on the fourth teach screen."
+   ],
+   "notes": "Worked all new items: L1 sort (The lamp went out. / Up the long stairs. / Ring the bell. / Because the fog came.) keys right; L2 three 'missing what' sorts (No subject / No predicate / Both, not whole) every card has exactly one answer; check sort right. Pick 'Which one is a whole sentence?' unchanged. All other keys right."
+  },
+  "grammar/g5-5": {
+   "verdict": "Pass with should",
+   "files_at": "44c30899f",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "must": [],
+   "should": [
+    "L2 tap 'Ring the bell Dovid at sunset.' repeats the exact sentence of the pick two items before it ('Ring the bell Dovid at sunset.' / 'Ring the bell, Dovid, at sunset.'): the pick shows the answer. Use a different sentence in one of them.",
+    "L1 tap 'Thank you Captain for the ride.' repeats a card of the F item above it ('Thank you, Captain, for the ride.'), which shows the right commas first. Change one sentence."
+   ],
+   "notes": "Worked the 5 new taps: 'Oh the fog is thick isn't it?' (Oh, thick), 'Thank you Captain for the ride.' (you, Captain), 'Ring the bell Dovid at sunset.' (bell, Dovid), 'Yes I lit the lamp didn't I?' (Yes, lamp), 'Well Yehuda the soup is ready.' (Well, Yehuda), 'No Binyamin the boat is not here yet.' (No, Binyamin). Each find word appears once, no extra comma place, ask says 2 and the find has 2. Each says who talks to whom. All keys right."
+  },
+  "grammar/g5-7": {
+   "verdict": "Fix first (3 MUSTs)",
+   "files_at": "44c30899f",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 3,
+    "together": 4,
+    "practice": 3,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 3
+   },
+   "wrong_answers": [],
+   "must": [
+    "L2[9] 'Put in the right fix.' show 'The film was dark ___ we turned up the light.' key ', so': 'so' is not taught in this lesson or g5-6 (the header lists so as a kept-out join; the lesson teaches and, but, or). Off-skill. Fix: use 'but' or 'and' (e.g. 'The film was dark ___ we could still read it.' with ', but' / ',' / 'but,'), or drop the item.",
+    "L1 sort 1 card 'The lamp was dim, so we read slowly.' sorted as 'one whole sentence': same off-skill 'so' join. Fix: 'The lamp was dim, but we read on.'",
+    "L2 tap 'The trunk was heavy we pushed it a hinge creaked.' ask 'Tap where each new sentence starts.': the first sentence also starts at 'The', so a boy who taps The, we, a is marked wrong although he is right. Fix the ask: 'Tap the 2 words that start the second and third sentences.' (find we, a)."
+   ],
+   "should": [
+    "L2 tap: the lowercase words we and a are the only possible run-on starts; ok, but the hint 'Find each new subject' helps. Fine.",
+    "New sort cards in L1 and check always put the comma-and-join line in the middle bin: all three bins are used once per sort, fine."
+   ],
+   "notes": "Worked: 3 new sorts (run-on / whole / fragment): keys right except the 'so' off-skill card; 2 gap picks ', but' / ',' / 'but,' right = ', but'; 'so,' / ', so' / 'so' right = ', so' (off-skill); tap has find 'we','a' each once. Other items unchanged and right."
+  },
+  "grammar/g5-8": {
+   "verdict": "Pass",
+   "files_at": "44c30899f",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "must": [],
+   "should": [
+    "Check sort card 'It was cold but we stayed outside.' is short (7 words); the header keeps short pairs out because the comma can be left off. Lengthen: 'It was cold outside but we stayed in the sukkah.'"
+   ],
+   "notes": "Worked: 3 new sorts (needs a comma / no comma): 'The bell rang and woke Zeidy.' no, 'Avrumi and Nosson ran in.' no, 'We can stay or we can go home.' yes, 'Yehuda swept the floor and Tzvi washed the window.' yes; all keys right, each card one answer. 3 new taps: torn+empty, dark+back, old+lamp; each find word once; the one-subject sentences are the right decoys; every key right."
+  },
+  "grammar/g5-9": {
+   "verdict": "Pass",
+   "files_at": "44c30899f",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "must": [],
+   "should": [
+    "Builds with a duplicate-word decoy tile ('key', 'Yehuda'): the decoy is the same word as a needed tile, so it can never be wrong; use a different decoy (e.g. 'keys', 'Yehuda's')."
+   ],
+   "notes": "Worked: 4 new sorts (join the subjects / join the verbs / move the word in): every pair fits exactly one bin; 4 new builds, tiles and alt right (Avrumi and Binyamin has the reverse order in alt). All keys right."
+  },
+  "grammar/g5-11": {
+   "verdict": "Fix first (one MUST)",
+   "files_at": "44c30899f",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 3,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "must": [
+    "L2 build 'Reb Shimon climbed the iron stairs.' (ask 'Add who: Reb Shimon. Build it.', show 'Climbed the iron stairs.') is the same item as L3[0] (same sentence, same show, same decoy idea): a boy can see it twice in one ladder. Fix: change L2 to a new sentence, e.g. 'Dovid rang the fog bell.' from 'Rang the fog bell.'"
+   ],
+   "should": [
+    "L2 build 'The gulls cried. The boat turned.' and L3[1] 'The gulls cried. Our boat turned.' are near twins; and L2 pick 'The gulls cried the boat turned.' is the same sentence again. Vary one."
+   ],
+   "notes": "Worked: 5 new sorts (run-on / fragment / whole; add the part / put a period / leave it) every card one answer and every card ends in a mark so none is sorted by looks; 'The lamp was bright, it lit the bay.' run-on right; 3 builds correct."
+  },
+  "grammar/g5-12": {
+   "verdict": "Pass with should",
+   "files_at": "44c30899f",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "must": [],
+   "should": [
+    "Common/proper sorts: capitalised cards are the proper nouns and lowercase the common ones, so a boy can sort by the capital alone. Inherent to the skill but weak; add one sort with a lowercase-first context (cards in a sentence) or a tap where the capital is not shown.",
+    "The 3 new 'Tap the 2 common nouns' taps all have a lowercase noun after 'the' twice; fine, but vary one so the two common nouns are not both after 'the'."
+   ],
+   "notes": "Worked: tap 'Reb Shimon took the boys to the lighthouse.' (boys, lighthouse), 'Cody fixed the radio and the lamp on the Shoshana.' (radio, lamp), 'On Friday the crew cleaned the deck near Thomas Point.' (crew, deck); each find word once, no other common noun (Point is part of Thomas Point), the count 2 matches. Keys right."
+  },
+  "grammar/g5-14": {
+   "verdict": "Pass",
+   "files_at": "44c30899f",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "must": [],
+   "should": [],
+   "notes": "Worked: tap 'we sailed on the shoshana with cody.' (we, shoshana, cody), 'the gulls flew over chesapeake bay in june.' (the, chesapeake, bay, june), 'yehuda and the keeper rang the bell on friday.' (yehuda, friday; keeper and the stay small). Each find word once, sets complete, keys right, not doable by looks since all words are lowercase. Whole lesson keys right."
+  },
+  "grammar/g5-36": {
+   "verdict": "Fix first (2 MUSTs)",
+   "files_at": "44c30899f",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 3,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 3,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 3
+   },
+   "wrong_answers": [],
+   "must": [
+    "L2[6] 'Put in the right mark.' show '“We are lost___” said Avrumi.' choices , / . / ! key ',': '!' is also right ('“We are lost!” said Avrumi.' is normal and the header keeps out 'a ! line where a comma could also go'). Two-right. Fix: use a plainly told line, e.g. '“We are near the trail___” said Avrumi.' with , / . / ? or drop the !.",
+    "L2[8] tap '“Stay on this trail,” said the ranger.': the tap splitter drops an opening quotation mark at the very start of the text (verified: the first card carries no mark), so the boy sees 'Stay on this trail,” said the ranger.' with a lone closing mark while the hint says 'only the words inside the marks'. Fix: put a word before the quote, e.g. 'Said the ranger, “Stay on this trail.”' (find Stay, on, this, trail), so the opening mark is kept."
+   ],
+   "should": [
+    "The new mark gaps reuse sentences the boy just saw in the neighbouring picks ('We are lost,' L2[0] and L2[6]; 'Is that a drone?' L2[1] and L2[7]; 'Are you hurt?' L3 'Who says the second line'): the answer is already on screen. Use fresh sentences.",
+    "':' is offered as a wrong mark after said in two gaps; some style guides accept it. Swap ':' for ';'.",
+    "The 3 new 'Tap the words X said.' taps repeat one pattern (name said, Capitalised words); fine."
+   ],
+   "notes": "Worked the 8 new items: 'Yehuda said___' key , ok (colon discussed); '“Is that a drone___”' ? ok; '“Are you hurt___”' ? ok; 'Tzvi Hirsch said___' , ok; '“My feet are wet___”' , ok (no ! offered); taps Binyamin/Dovid/ranger find sets right and each word once. The older pick turned into a mark gap is right."
+  },
+  "grammar/g5-39": {
+   "verdict": "Pass with should",
+   "files_at": "44c30899f",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "must": [],
+   "should": [
+    "New sort 'What is the missing word?' (am / is / will): each contraction is placed by its ending ('m, 's, 'll) with no thinking; fine for the skill, but he's/it's could be 'has': the header keeps has out, so say 'is' in the ask ('What is the missing word? (is, am or will)') or keep as is.",
+    "New tap 'Tap the 2 short forms.' hint 'A short form has an apostrophe' gives the answer by looks; change the hint to 'Say it the long way.'"
+   ],
+   "notes": "Worked: sort I'm=am; he's, it's=is; we'll, you'll, I'll=will right; tap We're + they've (each once, no third contraction); tap 'Avrumi says hes sure well find it.' fix set hes, well right (well = we'll in context). All keys right."
+  },
+  "grammar/g5-40": {
+   "verdict": "Pass with should",
+   "files_at": "44c30899f",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "must": [],
+   "should": [
+    "Check tap 'Ask Mr Gomez to come on wed. at noon.' is a twin of L2 tap 'Ask mr Gomez to come on fri. at noon.'; change the check sentence.",
+    "The 2 new sorts: 'Mr.', 'Dr.', 'p.m.', 'Aug.', 'Fri.' fine; no card repeats the earlier 'we' sort except Mr./Mon.: ok."
+   ],
+   "notes": "Worked: sort 'What does it name?' keys right (Mr., Dr. before a name; p.m., a.m. a time; Aug., Fri., Dec., Mon. day/month); taps: Mr+Ave (find), mr+fri, y+Dr, dr+rd, aug+Ave, Mr+wed (each exactly the 2 wrong short forms, each once). All keys right."
+  },
+  "grammar/g5-45": {
+   "verdict": "Fix first (wrong key)",
+   "files_at": "44c30899f",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 3,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 1,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [
+    "check[10] 'Which mark ends the line?' show 'The candle burned, small and bright___ / We read the map by its light.' key ',': the second line is a whole sentence, so a comma there is a comma splice (a run-on in g5-7) and the right mark is '.'. The header says a run-on across a line is never right, and check[6] ('The map was torn and old___ / We held it close.' key '.') is the same structure with the opposite key."
+   ],
+   "must": [
+    "check[10]: fix the item so the second line continues the sentence: show 'When we lit the candle, small and bright___ / We read the map by its light.' key ',' (a '.' would leave a fragment), or change the key to '.' and the explanation to 'Two sentences: a period.'"
+   ],
+   "should": [
+    "The title taps 'a lamp in the window', 'a key by the door', 'a map of the bay' (and the old 'a map in the attic', 'a ship on the sea') are one pattern: tap the first word, the last word and the one other big word. Vary two of them (a title starting with 'the' or 'up', or with 'and' in the middle) so it is not looks alone.",
+    "L2[6] key '.' vs ',': correct, but it is the same pattern as check[6]; fine."
+   ],
+   "notes": "Worked the new items: 'The box was heavy and tall___' '.' right (comma = splice); 'We opened the lid, slow and wide___ / And found...' ',' right (a period leaves the fragment 'And found...'); 'Who drew this map so long ago___' '?' right; taps: a+lamp+window, zeidy+old+ship, a+key+door, a+map+bay each once and complete (in, the, by, of, and stay small)."
+  },
+  "grammar/g5-47": {
+   "verdict": "Fix first (one MUST)",
+   "files_at": "44c30899f",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 3,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 3,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "must": [
+    "check sort 'Can it stand alone?' cards 'The map is old.' / 'Zeidy laughed.' (capital and period) against 'because it rained' / 'if we hurry' (lowercase, no mark): the independent ones can be sorted by the capital and the mark alone. The same in Together (We found a map. / because it was old) and L1 sort 2 (after we ate / We ate.). Fix: show all cards the same way, lowercase and no end mark (as the new sorts in L1 [3], L2 and check [10] do), e.g. 'the map is old', 'zeidy laughed' (use 'the boys laughed').",
+    "Sort ask 'Can it stand alone?' with bins Independent / Dependent does not match (the answer to the ask is yes/no). Fix: ask 'Which kind is it?' (as in L2 'Which part is it?')."
+   ],
+   "should": [
+    "The new sorts are decided by the first word (when, because, if, after, before): this is the taught rule, but add one dependent clause that starts a card with a lowercase subject first and the joining word second, so he reads the clause."
+   ],
+   "notes": "Worked new sorts: L1[3] (the ship came in / when the ship came in / because the map was old / the map was old), L2 (if the key fits, before Zeidy came up = dependent; we can open the box, the boys waited = independent) and check (after the snow stopped, if it gets cold dependent; the snow stopped, we went sledding independent): all keys right, all cards lowercase, no marks. Gap picks and taps unchanged and right."
+  }
+ },
+ "games": {
+  "verdict": "Fix first (IP5 has two-right rows)",
+  "files_at": "44c30899f",
+  "OG5": {
+   "skill_match": "g5-16 (-o plurals and collective nouns): matches; 20 rows, every key right, every lever wrong.",
+   "wrong_answers": [],
+   "must": [],
+   "should": [
+    "Only 6 o words over 10 rows: pianos, radios, photos, tomatoes each appear twice with a different sentence; add heroes and potatoes once more or a second -es set so it is not the same word twice.",
+    "'The crew _ ready to sail.' is/are: right per the lesson (one group); some readers accept 'are'. The lesson header keeps the same line, so fine."
+   ]
+  },
+  "IP5": {
+   "skill_match": "g5-17 (irregular plurals): matches the skill; rows with a number cue are right.",
+   "wrong_answers": [
+    "'The _ flew over the lighthouse. (goose)' key geese, lever goose: 'The goose flew over the lighthouse.' is also right (no number cue).",
+    "'Reb Shimon set traps for the _. (mouse)' key mice, lever mouse: 'for the mouse' is also right.",
+    "'Avrumi stood on his tired _. (foot)' key feet, lever foot: 'on his tired foot' is also right.",
+    "'The _ sang at the table. (child)' key children, lever child: 'The child sang' is also right.",
+    "'The dentist looked at his _. (tooth)' key teeth, lever tooth: 'looked at his tooth' is also right."
+   ],
+   "must": [
+    "Give each of those 5 rows a number word the way the good rows do: 'The six _ flew over the lighthouse. (goose)', 'Reb Shimon set traps for the two _. (mouse)', 'Avrumi stood on his two tired _. (foot)', 'The five _ sang at the table. (child)', 'The dentist looked at both his front _. (tooth)'.",
+    "Row 7 'Many _ came to the lighthouse. (person)' lever 'persons': the g5-17 header keeps 'persons' out as a real word in some uses, and 'persons' is correct in formal writing. Use a made-up lever ('persones') or the singular 'person' (it fits 'Many _' wrongly)."
+   ],
+   "should": [
+    "Row 3 'Captain Turner's _ tied the boat. (man)' is fine; row 2 'We heard _ in the shed.' lever 'mouses' ok."
+   ]
+  },
+  "AP5": {
+   "skill_match": "g5-18 (appositives with commas): matches; the row skill is GRAM.L05.39 and also GRAM.L05.15; every appositive starts with a, an or our (the no-comma kind is kept out, as the g5-18 header says).",
+   "wrong_answers": [],
+   "must": [],
+   "should": [
+    "The level opens for g5-18 and g5-48 with the same 20 rows; if the same boy plays both lessons he sees identical rows. Add 4 new rows or split the bank when seats allow."
+   ]
+  },
+  "reviewed": "Worked every row of OG5 (20), IP5 (20) and AP5 (20): keys right except the IP5 rows listed; every wrong lever wrong except those rows; no she/her; kosher; no Divine Name."
+ }
+}

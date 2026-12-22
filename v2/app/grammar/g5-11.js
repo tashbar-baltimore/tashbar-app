@@ -19,6 +19,7 @@
    Story: Book B5, the lighthouse on iron legs (the workboat Shoshana, Reb Shimon, the boat light, Captain Turner);
    weekday chapters only (ch1, ch2, ch6, ch9, ch11, ch12). */
 var T = GR.tap, B = GR.build, So = GR.sort, P = GR.pick, W = GR.who, F = GR.find;
+var HB = ['Add the missing part', 'Put a period', 'Leave it'];
 var WK = 'What is it?', WKO = ['a run-on', 'a fragment', 'a whole sentence'];
 var FX = 'Which one fixes it?';
 var HF = 'How do you fix it?', HFO = ['Add the missing part.', 'Put a period between them.', 'Leave it. It is whole.'];
@@ -77,7 +78,10 @@ GRU({
     P(WK, '<b>A tiny green light far out on the water.</b>', WKO, 1, 'What did the light do? No verb: a <b>fragment</b>.'),
     P(WK, '<b>Reb Shimon read the old logbook.</b>', WKO, 2, '<b>A whole sentence.</b>'),
     P(WK, '<b>Because the radio was quiet.</b>', WKO, 1, 'Because the radio was quiet, what? A <b>fragment</b>.'),
-    P(WK, '<b>The fog lifted, we saw the shore.</b>', WKO, 0, 'Two sentences and only a comma: a <b>run-on</b>.')
+    P(WK, '<b>The fog lifted, we saw the shore.</b>', WKO, 0, 'Two sentences and only a comma: a <b>run-on</b>.'),
+    So('Sort: what is it?', WKO, [['The waves hit the dock we ran inside.', 0], ['Up the narrow iron stairs.', 1], ['Reb Shimon lit the lamp.', 2]], 'Run-on: <b>The waves hit the dock we ran inside</b> (no stop). Fragment: <b>Up the narrow iron stairs</b> (who did what?). Whole: <b>Reb Shimon lit the lamp.</b>', { hint: 'Two sentences with no stop? A piece? Or whole?' }),
+    So('Sort: what is it?', WKO, [['When the bell stopped.', 1], ['The boys slept on the floor.', 2], ['The lamp was bright, it lit the bay.', 0]], 'Fragment: <b>When the bell stopped</b> (then what?). Whole: <b>The boys slept on the floor.</b> Run-on: two sentences with only a comma.', { hint: 'Two sentences with no stop? A piece? Or whole?' }),
+    So('Sort: what is it?', WKO, [['Cody tied the boat to the dock.', 2], ['The radio buzzed the captain called.', 0], ['A cold wet rope on the deck.', 1]], 'Whole: <b>Cody tied the boat to the dock.</b> Run-on: <b>The radio buzzed the captain called</b>. Fragment: <b>A cold wet rope on the deck</b> (did what?).', { hint: 'Two sentences with no stop? A piece? Or whole?' })
   ],
   L2: [
     P(HF, '<b>Climbed the iron stairs.</b>', HFO, 0, 'Who climbed? Add the subject.'),
@@ -85,7 +89,10 @@ GRU({
     P(HF, '<b>Captain Turner shook our hands.</b>', HFO, 2, 'It is whole. Leave it.'),
     P(FX, '<b>The bell rang the gulls flew off.</b>', ['The bell rang. The gulls flew off.', 'The bell rang, the gulls flew off.', 'The bell rang the gulls. Flew off.'], 0, 'A period between the two sentences: <b>rang. The gulls</b>.'),
     P(FX, '<b>The old logbook on the shelf.</b>', ['The old logbook. On the shelf.', 'The old logbook sat on the shelf.', 'The old logbook on the dusty wooden shelf.'], 1, 'Add a verb: <b>The old logbook sat on the shelf.</b>'),
-    P(FX, '<b>If the fog comes back.</b>', ['If the fog comes back.', 'If the fog comes back, we will ring the bell.', 'If the fog comes back. We will ring the bell then.'], 1, 'Join it to a whole sentence: <b>If the fog comes back, we will ring the bell.</b>')
+    P(FX, '<b>If the fog comes back.</b>', ['If the fog comes back.', 'If the fog comes back, we will ring the bell.', 'If the fog comes back. We will ring the bell then.'], 1, 'Join it to a whole sentence: <b>If the fog comes back, we will ring the bell.</b>'),
+    So('Sort: how do you fix it?', HB, [['Rowed out to the boat.', 0], ['The tide rose the dock got wet.', 1], ['The gulls sat on the rail.', 2]], 'Add who: <b>Rowed out to the boat</b>. A period: <b>The tide rose. The dock got wet.</b> Leave it: <b>The gulls sat on the rail.</b> is whole.', { hint: 'A part missing? Two sentences? Or is it whole?' }),
+    B('The gulls cried. Our boat turned.', 'Fix it with a period.', 'End the first sentence: <b>cried. Our boat turned.</b>', [','], { show: sp('The gulls cried our boat turned.') }),
+    B('Captain Turner tied the rope.', 'Add who: Captain Turner. Build it.', 'Who tied it? <b>Captain Turner tied the rope.</b>', ['because'], { show: sp('Tied the rope.') })
   ],
   L3: [
     B('Reb Shimon climbed the iron stairs.', 'Add a subject. Build it.', 'Who climbed? <b>Reb Shimon</b>.', ['and'], { show: sp('Climbed the iron stairs.') }),
@@ -122,7 +129,9 @@ GRU({
     P(FX, '<b>The boat was small, it was strong.</b>', ['The boat was very small, it was very strong.', 'The boat was small, but it was strong.', 'The boat was small it was strong.'], 1, 'A comma and <b>but</b>: small, and still strong.'),
     B('The keeper lit the lamp.', 'Add a subject. Build it.', 'Who lit it? <b>The keeper</b>.', ['and'], { show: sp('Lit the lamp.') }),
     B('The fog lifted. We saw the shore.', 'Fix it with a period.', 'End the first sentence: <b>lifted. We</b>.', [','], { show: sp('The fog lifted we saw the shore.') }),
-    W('Who is right?', 'Fix it: <b>The tide came in, the boat floated.</b>', ['Yehuda', 'The tide came in the boat floated.<br>Take out the comma.'], ['Avrumi', 'The tide came in, and the boat floated.<br>Add and after the comma.'], 1, 'Two whole sentences: a comma and <b>and</b>.', { c: ['Tzvi Hirsch', 'The tide came in, the boat floated.<br>It is already right.'] })
+    W('Who is right?', 'Fix it: <b>The tide came in, the boat floated.</b>', ['Yehuda', 'The tide came in the boat floated.<br>Take out the comma.'], ['Avrumi', 'The tide came in, and the boat floated.<br>Add and after the comma.'], 1, 'Two whole sentences: a comma and <b>and</b>.', { c: ['Tzvi Hirsch', 'The tide came in, the boat floated.<br>It is already right.'] }),
+    So('Sort: what is it?', WKO, [['The rain stopped we went out.', 0], ['After the long night.', 1], ['Dovid rang the fog bell.', 2]], 'Run-on: <b>The rain stopped we went out</b>. Fragment: <b>After the long night</b>. Whole: <b>Dovid rang the fog bell.</b>'),
+    B('The fog was thick. We stayed inside.', 'Fix it with a period.', 'End the first sentence: <b>thick. We stayed inside.</b>', [','], { show: sp('The fog was thick, we stayed inside.') })
   ],
   done: { say: 'I can fix run-ons and fragments!', pic: '/pics/core-c45-b5-ch12.webp', alt: 'A boy rings the fog bell at sunset',
     made: 'The keeper\'s log, fixed', home: 'Find one long sentence in a book. Is it whole?' }
