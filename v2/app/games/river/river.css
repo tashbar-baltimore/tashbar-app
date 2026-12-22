@@ -79,5 +79,5 @@ body.st,body{background:#cfe2ea;overflow:hidden;height:100vh;margin:0;font-famil
 .rv-say p{margin:0;font:800 20px/1.2 Andika,"Trebuchet MS",system-ui,sans-serif;color:#13324a}
 .rv-say.out{opacity:0;transition:opacity .35s}
 @keyframes rv-say{0%{opacity:0;transform:translateY(10px) scale(.9)}100%{opacity:1;transform:none}}
-@media (max-width:600px){.rv-say{top:auto;bottom:5%;left:8px;max-width:72vw}.rv-say p{font-size:17px}.rv-say img{width:38px;height:44px}}
+@media (max-width:600px){.rv-say{top:15%;bottom:auto;left:8px;max-width:72vw}.rv-say p{font-size:17px}.rv-say img{width:38px;height:44px}}
 @media (prefers-reduced-motion:reduce){.rv-say{animation:none}}
