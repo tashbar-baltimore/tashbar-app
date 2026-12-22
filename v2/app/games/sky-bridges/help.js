@@ -81,7 +81,7 @@
     if (it.kind === 'pair') return ['A factor pair: two numbers that multiply to ' + a + '.', 'Count by ' + b + 's to ' + a + '. How many jumps?'];
     if (lv === 'C1') return op === '+' ? ['Start at ' + a + '.', 'Count on ' + b + '.'] : ['Taking away ' + b + '? Start at ' + a + '.', 'Count back ' + b + '.'];
     if (op === '+') {
-      if (lv === 'A2' || a === b) return ['A double: the same number twice.', 'Double ' + a + '.'];
+      if (lv === 'A2' || a === b) return ['A double: the same number twice.', a === 0 ? 'Adding 0 changes nothing.' : a <= 2 ? 'Start at ' + a + '. Count on ' + a + ' more.' : a <= 5 ? 'Count by ' + a + 's two times.' : a === 10 ? '10 is one ten. How much is two tens?' : a > 10 ? 'Add the tens, then add the ones.' : '5 + 5 is 10. Then add ' + (a - 5) + ' + ' + (a - 5) + '.'];   /* a way in, not the question again (REV-G-SKY rev1) */
       if (Math.abs(a - b) === 1) return ['Near doubles: double the smaller number.', 'Double ' + lo + ', then 1 more.'];
       if (lo <= 2) return ['Adding ' + lo + '? Start at ' + hi + '.', 'Count on ' + lo + (lo === 1 ? ' more.' : lo === 0 ? ': nothing more.' : ' more.')];
       if (hi === 10) return ['Adding to 10? Keep the 10.', 'The ' + lo + ' goes in the ones place.'];   /* 10 + 8: a ten and 8 ones (review 2: no 'fill 10 up to 10') */
@@ -128,6 +128,7 @@
   /* a level's own example, in its own strategy; k is the number every fact of the level shares (it may be on the card too) */
   var EXL = { 'C1+': { k: 0, ex: [[7, 2, 'Example: 7 + 2. Start at 7, count on: 8, 9.'], [8, 3, 'Example: 8 + 3. Start at 8, count on: 9, 10, 11.'], [5, 1, 'Example: 5 + 1. Start at 5, count on: 6.']] },
     'C1-': { k: 0, ex: [[9, 2, 'Example: 9 − 2. Start at 9, count back: 8, 7.'], [11, 3, 'Example: 11 − 3. Start at 11, count back: 10, 9, 8.'], [6, 1, 'Example: 6 − 1. Start at 6, count back: 5.']] },
+    A2: { k: 0, ex: [[6, 6, 'Example: 6 + 6. Count by 6s two times: 6, 12.'], [8, 8, 'Example: 8 + 8. 5 + 5 is 10, 3 + 3 is 6: 16.'], [4, 4, 'Example: 4 + 4. Count by 4s two times: 4, 8.']] },   /* doubles teach doubles, not near doubles (REV-G-SKY rev1) */
     MQ: { k: 0, ex: [[6, 6, 'Example: 6 × 6. 5 × 6 is 30, one more 6: 36.'], [3, 3, 'Example: 3 × 3. Count by 3s: 3, 6, 9.'], [8, 8, 'Example: 8 × 8. 5 × 8 is 40, 3 × 8 is 24: 64.']] },
     M4: { k: 4, ex: [[4, 7, 'Example: 4 × 7. Double 7 is 14. Double 14 is 28.'], [4, 6, 'Example: 4 × 6. Double 6 is 12. Double 12 is 24.']] },
     M5: { k: 3, ex: [[3, 6, 'Example: 3 × 6. Double 6 is 12, one more 6: 18.'], [3, 7, 'Example: 3 × 7. Double 7 is 14, one more 7: 21.']] },
