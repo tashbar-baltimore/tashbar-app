@@ -7,7 +7,7 @@
    Builds on: Level 3, Lesson 13: compound sentences. Engine: gr-unit.js. Story: the backyard campout (g2-camp pages). Seat 3L2. */
 var T = GR.tap, B = GR.build, So = GR.sort, P = GR.pick, W = GR.who;
 var sh = function (s) { return '<p class="spsent"><b>' + s + '</b></p>'; };
-var NC = ['yes, before the joining word', 'it has the comma already', 'no comma']   /* each is right somewhere (MISTAKES 47; FIX4 for 3L2) */, NQ = 'Does it need a comma?', CB = ['Needs a comma', 'No comma'];
+var NC = ['add a comma before the joining word', 'keep the comma it has', 'no comma: leave it']   /* each is right somewhere (MISTAKES 47; FIX4 for 3L2) */, NQ = 'What should you do?', CB = ['Needs a comma', 'No comma'];
 GRU({
   id: 'gr-g3-14', code: 'MECH.L03.03', game: { game: 'case', skill: 'MECH.L03.03' },
   alt: {},
