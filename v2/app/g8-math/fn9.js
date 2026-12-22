@@ -176,7 +176,7 @@
       { kind: 'pad', n: 60, max: 2, say: 'The volume of the box?', show: Bs('5 × 4 × 3 = ' + Q), short: '5 × 4 × 3', why: '5 × 4 × 3 = <b>60</b>.' },
       { kind: 'pad', n: 25, max: 2, say: 'A cake went from $40 to $50. Up by what percent?', show: Bs('$40 → $50'), short: '40 to 50', why: 'Up $10. 10 ÷ 40 = 0.25 = <b>25</b>%.' },
       { kind: 'pad', n: 6, max: 2, say: 'Solve. What is n?', show: Bs('4n − 9 = 15'), short: '4n − 9 = 15', why: 'Add 9: 4n = 24. Divide by 4: n = <b>6</b>.' },
-      A.out()   /* today's skill in the mixed review (MISTAKES 7), on the chart */
+      A.step()   /* today's skill in the mixed review (MISTAKES 7), on the chart; not A.out, the check's first (MISTAKES 3f) */
     ]);
   } });
   G4.checkScreen(S, checkSet, box);
