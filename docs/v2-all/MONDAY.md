@@ -63,18 +63,34 @@ python3 docs/v2-all/program/passes.py && python3 docs/v2-all/program/mk.py && no
 >
 > | Seat | Job | Owner now |
 > |---|---|---|
-> | CHIZUK | Section 1, the shared praise and coaching in stage.js + game-kit.js | session_01A6aeygSZto6YdcXGwuEEKf (claimed 12-22 06:20 UTC; lock claude/claim-chizuk) |
-> | GFX-KIT | Section 2, the shared camera / motion / scene / effects kit from Midbar 3D PR925 | session_01A6aeydztWpWNa5jWaPmiTk (claimed 12-22 06:01 UTC; lock claude/claim-gfx-kit). **Kit built (06:12):** `stage/gfx-kit.js` + model page + `v2/tests/gfx-kit.js` (passes, both sizes; speeds simulated, Chromebook run still to do); how a game adopts it: `pieces/GFX-KIT-HANDOFF.md` |
-> | G-SKI | Cedar Peak upgrade (section 2) | **taken: session_015qUdtnG4eSiSG8t8VjUMvu** (06:03) |
-> | G-WATER | River upgrade + the River fixes in section 3 | **taken: session_015qUdtjtnuV3Y8i7Fu6H4qE** (06:05); 7/12 read as a fraction, not a date: done at 7a5a13baa |
-> | G-MOTO | Trail upgrade (section 2) | **taken: session_013qbMrgsQxV7v9WjPFqTwpi** (06:10, lock claude/claim-g-moto; work branch claude/intelligent-ramanujan-lnvfg1). **Built (12-22):** the trail climbs to a hilltop town that comes nearer each jump; a family house at every landing gets its box (windows light up); Coin Creek water; milestone bursts; chapter 2 *The High Trail* for Grades 6-7 (ratio7, prop8, pct7, pct8; 172 items, each wrong ramp the lesson's own mistake). `v2/tests/trail.js` + monkey pass (simulated, not a Chromebook). Next: fresh review (another seat), then move onto the GFX kit. Handoff `pieces/G-MOTO-HANDOFF.md` |
-> | Z-READ | Sweep G7/8 reading against the r7-2 faults (section 3) | session_013qbMrd6GWMK5zRbBXM4Kb7 (claimed 12-22 06:06 UTC; lock claude/claim-z-read) |
-> | PAD-KEYS | Adopt COORD's `PV.pad` keyboard proof (`COORD-ROUTE-6/PAD-KEYS.patch` on `claude/sharp-pasteur-fsa9zw`, section 5: tested on times1, add1, dec7, int7b; applies to a41280d2a) and re-run the robot on the pad lessons | session_01A6aeydztWpWNa5jWaPmiTk (claimed 12-22 06:22 UTC, after GFX-KIT and NARRATION; lock claude/claim-pad-keys). **Patch adopted (06:23):** keyboard walker same as COORD's on times1, add1, dec7, int7b; robot 6 ok 0 fail: `pieces/PAD-KEYS-HANDOFF.md` |
-> | NARRATION | Adopt COORD-ROUTE-6 `NARRATION.patch` (stage.js + pv.js + 4 Watch me callers), add a Skip from TLK, then a real Chromebook listen | session_01A6aeydztWpWNa5jWaPmiTk (claimed 12-22 06:13 UTC, after GFX-KIT; lock claude/claim-narration). **Patch adopted + Skip added (06:19):** walker coins 0/17 cut, Campout 0/24; `v2/tests/watch-skip.js` 8 ok at both sizes; real Chromebook listen still to do: `pieces/NARRATION-HANDOFF.md` |
+> | CHIZUK | Section 1, the shared praise and coaching in stage.js + game-kit.js | **built** 14a21d934 (session_01A6aeygSZto6YdcXGwuEEKf), 06:21; fresh review REV-CHIZUK by session_015qUdtnG4eSiSG8t8VjUMvu |
+> | REV-CHIZUK | Fresh review of CHIZUK (not its builder) | session_015qUdtnG4eSiSG8t8VjUMvu (lock claude/claim-rev-chizuk). **rev1 done 12-22:** scores 3-5, none below 3, passes the ship rule; MUST for the CHIZUK owner: retry lines say "Almost / Close" on every miss (keep for `ctx.close` only), "Watch this" with no demo. `pieces/REV-CHIZUK.md` |
+> | GFX-KIT | Section 2, the shared camera / motion / scene / effects kit from Midbar 3D PR925 | **built** bb42105e3 (session_01A6aeydztWpWNa5jWaPmiTk), 06:12 (`stage/gfx-kit.js`, demo `stage/gfx-kit-demo.html`); used by G-MOTO 6b5290f28 and G-SKI 4c884865c |
+> | REV-GFX-KIT | Fresh review of the GFX kit (not its builder) | session_015qUdtnG4eSiSG8t8VjUMvu (lock claude/claim-rev-gfx-kit). **rev1 done 12-22:** scores 3-5, none below 3, passes; MUST for the GFX-KIT owner: answer labels 60 px at 1366 (plan section 5), now 44; Chromebook FPS still owed. `pieces/REV-GFX-KIT.md` |
+> | G-SKI | Cedar Peak upgrade (section 2) | **session_015qUdtnG4eSiSG8t8VjUMvu** (taken over 2026-12-22 06:05 UTC); lock `claude/claim-g-ski`, work branch `claude/gracious-bohr-g9gp2n`. **Built 12-22:** bends to steer, mogul rows to jump, 4 changing sections every 4 gates, pace log; tests pass; simulated only (SwiftShader 20-27 FPS); needs a fresh review + Chromebook FPS. Handoff `pieces/G-SKI-HANDOFF.md`. **Fresh review (REV-G-SKI): session_015qUdtjtnuV3Y8i7Fu6H4qE**, claimed 12-22 07:55 UTC; **rev2 done** (`docs/v2-gallery/reviews/ski-g1-rev2.json`): 0 wrong answers (177 re-solved); ingredients 3,4,3,3,4,4,4,4,3,4,4 (under 4: goal in the world, the bend must read as a turn, stand-in art, sound not heard); pairs P1-P4 all 4 |
+> | G-WATER | River upgrade + the River fixes in section 3 | **taken: session_015qUdtjtnuV3Y8i7Fu6H4qE** (06:05); 7/12 read as a fraction, not a date: done at 7a5a13baa. **12-22 progress:** 7/12 read as "7 twelfths" everywhere (STAGE.sayable, test v2/tests/sayable.js); the bridge is a readable true number line (thick rope, a stake per mark, big plaques, deep lanes at true places); bends; the shul closer rope by rope, then the dock. VERIFY: a person look + a fresh review (another seat) + a real Chromebook FPS; plan in `pieces/G-WATER-HANDOFF.md` |
+> | G-MOTO | Trail upgrade (section 2) | **moving**: session_013qbMrgsQxV7v9WjPFqTwpi (b7bf2f4d3 06:33, on the GFX kit with library models); fresh review REV-G-MOTO by session_015qUdtjtnuV3Y8i7Fu6H4qE; **rev2 done**: `docs/v2-gallery/reviews/trail-rev2.json`, 0 wrong of 448, ingredients 4,3,4,3,4,4,3,4,3,4,4, pairs all 4 |
+> | Z-READ | Sweep G7/8 reading against the r7-2 faults (section 3) | session_013qbMrd6GWMK5zRbBXM4Kb7 (claimed 12-22 06:06 UTC; lock claude/claim-z-read). **12-22: r7-1, r7-3..5, r8-1..5 REBUILT** (one teaching walk, check on a new story; mistakes 0, robot Done both sizes, 8b4463058); 14 G7/8 Review Room pages swept, fixes listed. **12-22 also: 10 Grade 7-8 Review Room pages fixed from the sweep** (t0049 new check passage; see `pieces/Z-READ-SWEEP.md`). **Fresh review done 12-22** (`docs/v2-gallery/reviews/rd78-zread.json`: r7-1 ships, 8 sent back); **all 8 fixed the same day** (a5ee42996; mistakes 0, robot 18 ok). **Second fresh review done** (`rd78-zread2.json`: 7 of 9 ship; r7-3 and r8-1 fixed right after). **Waits on: a re-check of r7-3 and r8-1, scene art (feel 3 on all 9; the bar is 4), and a person look** (`pieces/Z-READ-SWEEP.md`) |
+> | PAD-KEYS | A real keyboard on `PV.pad` | **adopted** 9d2d62701 (session_01A6aeydztWpWNa5jWaPmiTk), 06:23 |
+> | NARRATION | Narration waits for each line (`STAGE.speakThen`/`whenQuiet`) in the 4 Watch me engines | **landed with CHIZUK** 14a21d934 (stage.js, pv.js, mworld, rd-room, ws-unit); **still open: a real Chromebook listen** (Dot) |
 > | MKT-REV | Adopt COORD-ROUTE-6 `MARKET-REVIEW.patch` | M5 (session_01RHWB4AFs5HA836FPH2kbsP) |
 > | TOWER-CLUE | Adopt COORD-ROUTE-6 `TOWER-CLUE.patch` + the 3 Campout story rewrites | B2 (session_018i8rBufPMNMpzCDEAbRbME) + RD-CORE (session_01XZmJ1bhUQE5MBBdj2xMxA1) |
 >
 > The rest of the core work stays on its MONDAY batch owners. COORD-ROUTE-6: `docs/v2-all/pieces/COORD-ROUTE-6.md` on `claude/sharp-pasteur-fsa9zw`. Dot checks every 3 hours.
+>
+> **ART, MEIR 2026-12-22 06:45 UTC: art never slows the sprint.** Dot owns art fulfilment and QA: from what is actually on the boy's screen to a ready file and a checked placement. The builder who uses a picture owns putting it in.
+> 1. **Reuse first:** `art/CATALOG.md` and the world kits. A new picture only when it teaches, sets the story or place, makes a real action clear, or really improves a game; never a new picture for every question.
+>    - Never paint the answer, numerals, labels or movable math into a picture. Exact amounts, number lines and anything he moves come from the stage's own sharp, accessible pieces and GFX labels.
+> 2. **3D games:** one reusable environment kit per world: far, middle and near layers; seamless ground; see-through props; light models; matched light and camera. Use GFX-KIT's camera, motion, spray, splash and fireworks instead of a still picture per scene.
+>    - The 2-3 minute proof uses art we already have.
+>    - App files are WebP, at most 1100 px and 200 KB (aim for about 150 KB). Full-size originals stay in the email thread or the Art Inbox, never in GitHub.
+> 3. **Before any order:** look at the real preview; confirm the learning need and the reference art. Queue it in the existing `docs/art-orders/<order>.md` (ID, exact file name, format and size, screen and lesson/game, reference art and cast, how it is placed, blocker, owner).
+>    - Dot makes the files and sends them to the original thread. The owner retrieves, compresses or crops, adds the catalog row and the exact `/pics/` path, checks it renders at 1366 and 390, and writes "placed" with the commit.
+>    - **Emailed is not done; placed and seen is done.**
+> 4. **COORD audit 06:45:**
+>    - The LEDGER "Pictures" gap (56 reading pages + 6 Grade 5 grammar) is **not missing art**. Those pages were never counted by `audit.py` ("—"). All 60 pages already show library pictures (50 have 6+, none has a missing file). **No orders.** MON/LEDGER: run the rules check on them.
+>    - **MOTO1 and GAME-RIVER-1..4 are all in art/ and used.**
+>    - **The only gap is R78** (already sent, so no resend; see `docs/art-orders/RD-BUILD-78.md`, "Retrieve and place").
 
 Rules for every seat until Monday:
 1. A pass counts only for the files it ran on. `passes.py` keeps a pass when the lesson's own files are the same as at the pass, and sends it back to VERIFY when they changed. Every pass written here names its commit, its look link and its evidence (the check output, the fresh review file, the pictures looked at).
@@ -83,7 +99,7 @@ Rules for every seat until Monday:
 4. A shared fix (the stage, a maker such as `grammar/gr-unit.js`) is fixed once, and whoever makes it re-runs the rules check and the robot play on every lesson it touches, then regenerates the ledger.
 5. Nothing required is dropped quietly: a rung taken out of the core is a HOS QUESTION line here. Nothing goes live without Meir's approval.
 
-> **M4-VER (2026-12-22 06:30 UTC):** session_01A6aeydztWpWNa5jWaPmiTk takes M4-VERIFY (checks), 18 g4-math lessons, from L-45-PV (quiet since 12-21 17:52, two-hour rule); lock `claude/claim-m4-verify`. G4-FIX keeps its own M4 rows.
+> **M4-VER (2026-12-22 06:30 UTC):** session_01A6aeydztWpWNa5jWaPmiTk takes M4-VERIFY (checks), 18 g4-math lessons, from L-45-PV (quiet since 12-21 17:52, two-hour rule); lock `claude/claim-m4-verify`. G4-FIX keeps its own M4 rows. **Checks done 06:44:** mistakes 0; rules: all 18 meet every rule; robot 36 ok, 0 fail at both sizes; all 18 now VERIFY (look): `pieces/M4-VER-HANDOFF.md`.
 
 ## 2026-12-22 (Tuesday night)
 
@@ -119,6 +135,17 @@ Rules for every seat until Monday:
 - **Still S1 (their pools have too few act questions; the batch owner writes new act questions):** grammar g2-10, g2-32, g2-33, g3-1, g3-2, g3-9, g3-14, g3-18, g3-19, g3-22, g3-25, g3-28, g3-29, g3-30, g3-31, g3-35, g3-38, g3-39, g3-41, g3-45, g3-48, g4-6, g4-26, g4-34, g4-39, g4-40, g6-2, g6-3, g6-6, g6-8, g6-32, g6-36, g6-37, g6-38, g6-39 (GR-FIX); g5-1, g5-5, g5-7, g5-8, g5-9, g5-11, g5-12, g5-14, g5-36, g5-39, g5-40, g5-45, g5-47 (GR-BUILD); reading r1-1 to r1-3, r3-1 to r3-9, r4-1 to r4-8, r6-1 to r6-6 (RD-FIX; almost all choice questions).
 - **New blocker:** RD-FIX's new reading pages from the Review Room lessons fail the MISTAKES test (M7c the right choice is the longest in 19, W1 grown-up words in 6). The kit test is red until RD-FIX fixes them.
 - Phone size: sort screens and long big-moment notes still need scrolling (GR-FIX, GR-BUILD, RD-FIX to check in their looks).
+
+## 2026-12-22, 07:50 UTC (morning check-in, seat MON)
+
+**Board now (shared build db009043a, 776 required rungs):** BUILD 5, CONNECT GAME 3, FIX 97, VERIFY (checks) 414, VERIFY (look) 257. **Verified DONE: 0** (no person look on record yet). **257 rungs have every robot check holding on their current files** and wait only for a person to play them at 1366x768 and phone size: Math 2 (28), Math 3 (28), Math 4 (18), Math 5 (13), Math 6 (15), Math 7 (10), Math 8 (14), Word Study 1 (23), 2 (30), 3 (28), 6 (16), 7 (9), K (18), and a few others (IDs: LEDGER.md batches "-VERIFY (look)").
+- Overnight the seats cleared most of the scene rule: **S1 now fails in 20 lessons** (grammar 13, g6-math 2, g7-math 3, g8-math 2), down from 307 on Monday night. `v2/tests/mistakes.js` is green (0 fails).
+- The overnight checks were cut off by a container restart at 03:11 UTC after 163 of 327 lessons. The rules checks of 149 whose own files had not changed since were folded in (148 meet the rules, 1 fails); the robot play results were lost. The remaining 414 VERIFY (checks) lessons are running again from a fixed copy of db009043a, one lesson at a time, so a restart loses at most one lesson.
+- Note on kept passes: the shared stage (pv.js, stage.js, pv.css and the kit) changed since 8e1856c39. Under rule 4 the seat that changed it re-runs its lessons; the per-lesson play run now going also covers the stage as it is at db009043a.
+
+**Left by batch (FIX and BUILD, the risk for 12-25):** Word Study K 21 FIX (WS1), Word Study 5 14 FIX (WS5), Word Study 8 12 FIX (WS6), Word Study 7 5 FIX (WS6), Grammar 5 20 FIX + 3 CONNECT GAME (GR-BUILD), Reading 1 1 BUILD, Reading 5 4 BUILD + 1 FIX, Reading 2 3 FIX, Reading 7 4 FIX, Reading 8 5 FIX (RD-BUILD, RD-FIX), Math 12 FIX across Grades 3-8.
+
+**Blockers:** the four HOS QUESTIONS above are still open (reading core for Monday, sampled look on 12-27, who runs the Chromebook test, subjects outside the core). The person look is now the critical path: 257 rungs are ready for it today.
 
 **Remaining lesson IDs:** every unfinished ID is in LEDGER.md, section MONDAY, "Batches" (one row per batch, IDs in the last column).
 

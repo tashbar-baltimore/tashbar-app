@@ -44,7 +44,7 @@
   "GR-B": "taken over 2026-12-22 05:16 UTC by G5-TAIL (session_018i8rBwim55m2qdX1ffV1cc): GR-B quiet since 03:15 (two-hour rule). G5-TAIL brings core-gr-b's built g5-19..23 and g5-50..54 into v2-all (copy and wire, as g5-29..34; its g5-16..18 not merged, v2-all's kept) and builds g5-24..28",
   "Z-GRAM-G5": "branch claude/z-gram-g5-build: its g5-16 is a duplicate (v2-all's kept); rows g5-62..68 taken over 2026-12-22 05:35 UTC by G5-TAIL (last commit 02:48, two-hour rule)",
   "Z-GRAM-S1": "branch claude/z-gram-s1-scene: STOP editing gr-unit.js (GR-A owns it); hand GR-A the choice-on-a-sentence piece; then fresh reviewer of Grammar 5",
-  "WSK-GAME": "session_01BjtXCR1YH1d1PoWju9GkT2",
+  "WSK-GAME": "session_01A6aeygSZto6YdcXGwuEEKf (taken over 2026-12-22 06:45 UTC from session_01BjtXCR1YH1d1PoWju9GkT2, two-hour rule): k-read r21-r46: warm-ups for r33-r44 done, robot 52/52 Done at both sizes, fresh review 2 (reviews/wsk-game-rev2.json) and its 3 must_fix done; review 3 (reviews/wsk-game-rev3.json): r23 r24 r26 r29 r31 correct 5, r33 warm-up 5, no must_fix; next: should_fix list, person look; handoff pieces/WSK-GAME-HANDOFF.md; lock claude/claim-wsk-game",
   "S1-FIX": "session_01BjtXCSm242N5Ftc7dM72 (new seat by MON 2026-12-22 03:42; taken 04:10; WS5-FIX g5-words ws1-ws14 with library scenes instead of waiting on order WS5-1; then math S1-only FIX batches of quiet seats, two-hour rule)",
   "G5-TAIL": "session_018i8rBwim55m2qdX1ffV1cc (new seat 2026-12-22 03:55 UTC, split from GR-B's 24-34 to balance Grade 5: built g5-29..34; took GR-B over 05:16 (19-28, 50-54) and rows 55-68 at 05:35 (GR-BUILD and Z-GRAM-G5 quiet); pushes to claude/v2-all)",
   "GR6-M3C": "session_01MRZDZMb6rhpdKjXMsqWthH (new seat 2026-12-22 06:04 UTC; GR-FIX quiet since 02:53, two-hour rule): grammar g6 FIX M3c/M7c g6-4 g6-5 g6-9 g6-10 g6-13 g6-20 (GR6-FIX keeps its 9 S1 lessons); branch claude/compassionate-cannon-x23m69, merged into v2-all",
@@ -64,8 +64,10 @@
   "PAD-KEYS": "session_01A6aeydztWpWNa5jWaPmiTk (claimed 2026-12-22 06:22 UTC): adopt COORD-ROUTE-6 PAD-KEYS.patch into PV.pad, re-run the robot on the pad lessons; lock claude/claim-pad-keys",
   "M4-VER": "session_01A6aeydztWpWNa5jWaPmiTk (taken over 2026-12-22 06:30 UTC from L-45-PV session_01BjtXCU9FTcXa3q6z37jCsb, no commit since 12-21 17:52, two-hour rule): M4-VERIFY (checks) g4-math pv5a pv5b pv5c pv5d fact12 expr5 cmp5 word5 fact5 ang5 efr5 mix5 afr5 dec5 unit5 area5 plot5 neg5: rules check and robot play at 1366 and 390 on current files, fix what fails; lock claude/claim-m4-verify",
   "GR2-FIX": "session_01AAtYykvnPrEcxqcoYczSUf (taken over 2026-12-22 05:25 UTC from GR-FIX, no grammar commit since 02:53): grammar g2 FIX (done: M7c g2-9; S1 g2-10, g2-32, g2-33; g2-2 scene back) and GR2 VERIFY (checks); lock claude/claim-gr2-fix; handoff pieces/GR2-FIX-HANDOFF.md",
-  "CHIZUK": "session_01A6aeygSZto6YdcXGwuEEKf (claimed 2026-12-22 06:20 UTC): section 1 of MONDAY START HERE, the shared praise and coaching in stage/stage.js + game-kit.js; lock claude/claim-chizuk",
-  "G-SKI": "session_015qUdtnG4eSiSG8t8VjUMvu (taken over 2026-12-22 06:05 UTC from session_01Ub8m75wP8Bo44KhBCJA47o, cedar-peak quiet since 12-21 05:03, two-hour rule): section 2 of MONDAY START HERE, Cedar Peak upgrade (downhill turns, moguls, a changing race); lock claude/claim-g-ski; work branch claude/gracious-bohr-g9gp2n",
+  "CHIZUK": "session_01A6aeygSZto6YdcXGwuEEKf: built 12-22; fresh review 1 (reviews/chizuk-rev1.json) must_fix both done (note never over words or answers; praise names only cheerWhat); chizuk.js, market.js, sky-bridges.js, cedar-peak.js 0 fails; next: lessons and games add cheerWhat (owners), a Chromebook listen, a person look; handoff pieces/CHIZUK.md",
+  "G-SKI": "session_015qUdtnG4eSiSG8t8VjUMvu (taken over 2026-12-22 06:05 UTC from session_01Ub8m75wP8Bo44KhBCJA47o, cedar-peak quiet since 12-21 05:03, two-hour rule): section 2 of MONDAY START HERE, Cedar Peak upgrade (downhill turns, moguls, a changing race); lock claude/claim-g-ski; work branch claude/gracious-bohr-g9gp2n. Built 12-22 (bends, moguls + jump, 4 sections, pace log), tests pass, simulated only; needs fresh review + Chromebook FPS",
+  "REV-CHIZUK": "session_015qUdtnG4eSiSG8t8VjUMvu (claimed 2026-12-22, G-SKI built): the fresh review of CHIZUK (another seat, not its builder): its 5 moments and lines, no repeat, milestones, coaching, never over an instruction, mute and Calm; a younger and an older lesson and a game; lock claude/claim-rev-chizuk. rev1 DONE 12-22 (pieces/REV-CHIZUK.md): none below 3, passes; MUST for CHIZUK owner: retry lines claim closeness on every miss, Watch this with no demo",
+  "REV-GFX-KIT": "session_015qUdtnG4eSiSG8t8VjUMvu (claimed 2026-12-22 06:58 UTC; a user of the kit in Cedar Peak, not its builder): fresh review of stage/gfx-kit.js against MONDAY section 2 and GAME-KIT-PLAN.md, its test, the demo page at both sizes; lock claude/claim-rev-gfx-kit. rev1 DONE 12-22 (pieces/REV-GFX-KIT.md): none below 3, passes; MUST for GFX-KIT owner: labels 60 px at 1366 (now 44)",
   "G-WATER": "session_015qUdtjtnuV3Y8i7Fu6H4qE (taken over 2026-12-22 06:50 UTC from session_01XZmJ1bEH2v8bRuYzH2NKJY, river quiet since 12-21 04:53, two-hour rule): section 2 + 3 of MONDAY START HERE, River upgrade (bends, bridges as a readable true number line, rapids, the shul getting closer, the dock) and the fraction-read fix (7/12 never read as a date); lock claude/claim-g-water; work branch claude/youthful-heisenberg-9jiq15",
   "G-MOTO": "session_013qbMrgsQxV7v9WjPFqTwpi (built 12-22: climb, hilltop town, family delivery, creek, bursts, chapter 2 The High Trail; taken over 2026-12-22 06:10 UTC from session_018i8rBvbTFErWYRpi4WkiFq, trail quiet since 12-21 02:35, two-hour rule): section 2 of MONDAY START HERE, Trail upgrade (climb, ramp setup, creek, family delivery; real ratio/rate/percent for older boys); lock claude/claim-g-moto; work branch claude/intelligent-ramanujan-lnvfg1"
  },
@@ -105,6 +107,8 @@
   }
  },
  "reviewer": {
+  "G-MOTO": "REV-G-MOTO (session_015qUdtjtnuV3Y8i7Fu6H4qE, claimed 2026-12-22 08:30 UTC: the fresh review of The Trail after the MONDAY upgrade; never the builder)",
+  "G-SKI": "REV-G-SKI (session_015qUdtjtnuV3Y8i7Fu6H4qE, claimed 2026-12-22 07:55 UTC: the fresh review of Cedar Peak, docs/v2-gallery/reviews/cedar-rev*.json; never the builder)",
   "L-K1": "L-23",
   "L-23": "L-45",
   "L-45": "L-68",
@@ -212,6 +216,12 @@
    "re": "^g2-words/ws[0-9]+$",
    "seat": "WS2-0A",
    "why": "2026-12-22 05:25: WS2 quiet since 12-21 14:52 (two-hour rule); WS2-0A fixed Level 2's untaught words and runs the checks on all 30"
+  },
+  {
+   "sn": "Math",
+   "re": "^g4-math/(pv5a|pv5b|pv5c|pv5d|fact12|expr5|cmp5|word5|fact5|ang5|efr5|mix5|afr5|dec5|unit5|area5|plot5|neg5)$",
+   "seat": "M4-VER",
+   "why": "M4-VER 2026-12-22 06:30: L-45-PV quiet since 2026-12-21 17:52 (two-hour rule); M4-VERIFY"
   },
   {
    "sn": "Math",

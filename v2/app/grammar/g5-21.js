@@ -38,11 +38,11 @@ GRU({
     'Scout found us at dawn.': ['At dawn Scout found us.']
   },
   photos: [['/pics/core-c45-b2-ch3.webp', 'Two boys crouch on their packs in the rain, lightning far off'], ['/pics/core-c45-b2-ch6.webp', 'Building a giant arrow of white stones at dawn']],
-  hook: { label: 'Where?', title: 'Which one tells more?',
+  hook: { label: 'Where?', title: 'Which one is a prepositional phrase?',
     pic: '/pics/core-c45-b2-ch3.webp', alt: 'Two boys crouch on their packs in the rain, lightning far off',
     pair: [{ text: 'We sat.' }, { text: 'We sat <b>under the ledge</b>.' }], point: 'A phrase like under the ledge tells where.',
     lines: ['We sat.', 'We sat under the ledge.'] },
-  hookb: P(IS + ' Which one?', '', ['in the rain', 'the cold rain', 'it rained'], 0, '<b>in</b> starts it. <b>rain</b> ends it.', { pay: 'Yes!' }),
+  hookb: P('Which one is a prepositional phrase?', '', ['in the rain', 'the cold rain', 'it rained'], 0, '<b>in</b> starts it. <b>rain</b> ends it.', { pay: 'Yes!' }),
   warm: [
     P('Which word is a preposition?', S('The cap is on the rock.'), ['on', 'cap', 'is'], 0, '<b>on</b> tells where the cap is.'),
     B('The boys\' packs were wet.', 'Many boys own the packs. Build it.', 'Many owners that end in s: <b>boys\'</b>.', ['boy\'s'], { show: S('The ___ packs were wet. (boys)') })
@@ -63,7 +63,7 @@ GRU({
   ],
   we: [
     T('Scout ran across the wet rocks.', ['across', 'the', 'wet', 'rocks'], TP, '<b>across</b> starts it. <b>rocks</b> ends it.', { hint: 'Find a word like in, on or across.' }),
-    F(TPR, ['under', 'ledge', 'during', 'storm', 'near'], ['under', 'during', 'near'], '<b>under, during, near</b> start phrases. Ledge and storm are nouns.', { hint: 'Can it go before the ledge?' }),
+    F(TPR, ['under', 'ledge', 'during', 'storm', 'near'], ['under', 'during', 'near'], '<b>under, during, near</b> start phrases. Ledge and storm are nouns.', { hint: 'Which ones are nouns? Leave them.' }),
     W('Who is right?', S('We ate after the hike.'), ['Avrumi', '<b>after the hike</b>.<br>after starts it. hike ends it.'], ['Tzvi Hirsch', '<b>We ate</b>.<br>It comes first.'], 0, '<b>after</b> starts it. The noun <b>hike</b> ends it.', { c: ['Yehuda', '<b>after</b>.<br>One word is the phrase.'], hint: 'Find the noun after after.', pay: 'Avrumi got it!' }),
     B('We slept near the fire.', ADD, '<b>near the fire</b> tells where.', ['fires'], { show: S('We slept. (Where? near the fire)'), hint: 'Put the phrase after slept.' })
   ],
@@ -97,9 +97,9 @@ GRU({
       B('Scout found us at dawn.', 'Add: at dawn. Build it.', '<b>at dawn</b> tells when.', ['dawns'], { from: 'Scout found us.', to: '*' }),
       W('Who is right?', S('Scout ran down the path.'), ['Yehuda', '<b>down the path</b>.<br>down starts it. path ends it.'], ['Binyamin', '<b>Scout ran</b>.<br>It comes first.'], 0, '<b>down</b> starts it. The noun <b>path</b> ends it.', { c: ['Tzvi Hirsch', '<b>down</b>.<br>One word is the phrase.'] })
     ] },
-  oops: { who: 'Binyamin', say: 'Binyamin wrote this. What went wrong?', wrote: 'Binyamin wrote: <b>We sat near.</b>',
-    opts: ['The phrase has no noun at the end.', 'It needs a ? at the end.', 'Nothing. It is right.'], right: 0,
-    why: 'A phrase ends with a noun: <b>We sat near the fire.</b>', pay: 'Sharp!',
+  oops: { who: 'Binyamin', say: 'Binyamin wrote this. What went wrong?', wrote: 'Binyamin wrote: <b>In "We sat near the fire," the phrase is near.</b>',
+    opts: ['The phrase goes on to the noun: near the fire.', 'The phrase is We sat.', 'Nothing. It is right.'], right: 0,
+    why: 'near starts it. The noun ends it: <b>near the fire</b>.', pay: 'You got it!',
     fix: B('We sat near the fire.', 'Add the noun. Build it.', 'near starts it. <b>fire</b> ends it.', ['fires'], { show: S('We sat near ___. (the fire)') }) },
   mixed: [
     P('Which one is right?', S('Two boys own the packs.'), ['the boys\' packs', 'the boy\'s packs', 'the boys packs'], 0, 'Many owners that end in s: <b>boys\'</b>.'),

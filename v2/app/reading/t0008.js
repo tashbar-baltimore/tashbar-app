@@ -1,10 +1,10 @@
-/* v2/app/reading/t0008.js: Reading Grade 8, Review Room T-0008 (version 5) on the shared stage.
+/* v2/app/reading/t0008.js: Reading Grade 8, Review Room T-0008 (version 6) on the shared stage.
    MADE BY docs/v2-all/program/rr2stage.js from review-room/lessons/T-0008.json: do not edit here; change the Review Room file and run it again.
    Player: rd-room.js (seat RD-CORE). */
 RDR(Object.assign({ code: 'RDG.RR0008.L08', game: { game: 'word-tower', skill: 'RDG.RR0008.L08' } }, {
  "id": "rd-t0008",
  "rr": "T-0008",
- "version": 5,
+ "version": 6,
  "skill": "I can pick the evidence that proves a point best, and leave out facts that are true but prove nothing.",
  "builds": [
   "READ.COMP.L09.01 Argument Judge",
@@ -51,7 +51,7 @@ RDR(Object.assign({ code: 'RDG.RR0008.L08', game: { game: 'word-tower', skill: '
     "q": "Yossi's coat is wet. Is that alone enough to prove it rained?",
     "choices": [
      "No, but two more clues point to rain",
-     "Yes: a wet coat on its own always means rain",
+     "Yes: the wet coat proves it rained",
      "No, and nothing else points to rain"
     ],
     "answer": "No, but two more clues point to rain",
@@ -537,8 +537,8 @@ RDR(Object.assign({ code: 'RDG.RR0008.L08', game: { game: 'word-tower', skill: '
     "q": "His backpack weighed a ton. What does that stretch tell you?",
     "choices": [
      "It felt very, very heavy to him.",
-     "It really weighed two thousand pounds.",
-     "He was just tired from the hill."
+     "He packed every book he owned that day.",
+     "He was carrying it for a friend."
     ],
     "answer": "It felt very, very heavy to him.",
     "proof": [

@@ -25,7 +25,6 @@ GRU({
     'Tomorrow Avrumi will ask the Rav.': ['Avrumi will ask the Rav tomorrow.'],
     'Last week Avrumi found a dark dot.': ['Avrumi found a dark dot last week.'],
     'Yesterday the boys took the notebook.': ['The boys took the notebook yesterday.'],
-    'Next week Dovid will draw the esrog.': ['Dovid will draw the esrog next week.'],
     'Yesterday Tzvi Hirsch hurried up the stairs.': ['Tzvi Hirsch hurried up the stairs yesterday.'],
     'Yesterday we searched every room.': ['We searched every room yesterday.'],
     'Every day Rabbi Feldman checks the box.': ['Rabbi Feldman checks the box every day.'],
@@ -37,8 +36,8 @@ GRU({
   photos: [['/pics/core-c45-b1-ch1-empty.webp', 'After recess, the silver box is open and empty'], ['/pics/core-c45-b1-ch6.webp', 'Dovid lies flat on the floor sliding a taped ruler behind an old radiator']],
   hook: { label: 'Look at the time word', title: 'Which one is right?',
     pic: '/pics/core-c45-b1-ch1-empty.webp', alt: 'After recess, the silver box is open and empty',
-    pair: [{ text: 'Yesterday the esrog is gone.' }, { text: '<b>Yesterday</b> the esrog <b>was</b> gone.' }], point: 'Yesterday is the past. Was is the past.',
-    lines: ['Yesterday the esrog is gone.', 'Yesterday the esrog was gone.'] },
+    pair: [{ text: 'Yesterday the boys open the box.' }, { text: '<b>Yesterday</b> the boys <b>opened</b> the box.' }], point: 'Yesterday tells the past. Use opened.',
+    lines: ['Yesterday the boys open the box.', 'Yesterday the boys opened the box.'] },
   hookb: P(VF, S('Yesterday we ___ the box.'), ['opened', 'open', 'will open'], 0, '<b>Yesterday</b> is the past: <b>opened</b>.', { pay: 'Yes!' }),
   warm: [
     P(VF, S('The box of maps ___ heavy.'), ['is', 'are', 'were'], 0, 'Cover <b>of maps</b>. The box <b>is</b>.'),
@@ -51,7 +50,7 @@ GRU({
       end: 'Yesterday, last week: add -ed.' },
     { label: 'now, later', title: 'Every day and tomorrow', text: 'Every day Dovid looks. Tomorrow Dovid will look.',
       steps: [['<b>Every day</b>: now. <b>looks</b>.', [0, 1, 3], 'hA'],
-        ['<b>Tomorrow</b>: later. <b>will look</b>.', [4, 6, 7], 'hB']],
+        ['<b>Tomorrow</b>: later. <b>will look</b>.', [5, 7, 8], 'hB']],
       end: 'Later: will and the plain verb.' },
     { label: 'spell it', title: 'Spell the past', text: 'stop stopped carry carried go went',
       steps: [['stop: double the p. <b>stopped</b>.', [0, 1], 'hA'],
@@ -68,7 +67,7 @@ GRU({
   levels: ['Level 1: the time word', 'Level 2: spell the past', 'Level 3: verbs that change'],
   L1: [
     So('When did it happen?', ['past', 'now', 'later'], [['Yesterday we looked.', 0], ['Every day we look.', 1], ['Tomorrow we will look.', 2], ['Last week we looked.', 0], ['Next week we will look.', 2]], 'Yesterday, last week: past. Every day: now. Tomorrow, next week: later.'),
-    P(VF, S('Next week Dovid ___ the esrog.'), ['will draw', 'drawed', 'draws'], 0, '<b>Next week</b> is later: <b>will draw</b>.'),
+    P(VF, S('Next week Dovid ___ the esrog.'), ['will paint', 'painted', 'will painted'], 0, '<b>Next week</b> is later: <b>will paint</b>.'),
     B('Every day Rabbi Feldman checks the box.', BT, '<b>Every day</b> is now: <b>checks</b>.', ['checked', 'check'], { show: S('Every day Rabbi Feldman ___ the box. (check)') }),
     T('Last week Avrumi asked the rebbe.', ['Last', 'week', 'asked'], TT, '<b>Last week</b>: past. <b>asked</b>.'),
     P(VF, S('Yesterday the boys ___ the room.'), ['cleaned', 'clean', 'will clean'], 0, '<b>Yesterday</b> is the past: <b>cleaned</b>.')
@@ -83,7 +82,7 @@ GRU({
   L3: [
     P(VF, S('Yesterday we ___ leaves on the stairs. (see)'), ['saw', 'seed', 'seen'], 0, 'see changes: <b>saw</b>.'),
     B('Last week Avrumi found a dark dot.', BT, 'find changes: <b>found</b>.', ['finded', 'finds'], { show: S('Last week Avrumi ___ a dark dot. (find)') }),
-    F('Tap every verb that changes in the past.', ['go', 'look', 'take', 'stop', 'make', 'carry'], ['go', 'take', 'make'], 'go, <b>went</b>. take, <b>took</b>. make, <b>made</b>.'),
+    F('Tap every verb that never gets -ed.', ['go', 'look', 'take', 'open', 'make', 'ask'], ['go', 'take', 'make'], 'go, <b>went</b>. take, <b>took</b>. make, <b>made</b>. The others add -ed.'),
     B('Yesterday the boys took the notebook.', BT, 'take changes: <b>took</b>.', ['taked', 'take'], { show: S('Yesterday the boys ___ the notebook. (take)') }),
     P(VF, S('Last week the boys ___ to the Rav. (go)'), ['went', 'goed', 'will go'], 0, 'go changes: <b>went</b>.')
   ],
@@ -93,15 +92,15 @@ GRU({
       B('Yesterday Dovid stopped by the radiator.', 'Fix the verb. Build it.', 'stop: double the p. <b>stopped</b>.', ['stoped', 'stops'], { from: 'Yesterday Dovid stoped by the radiator.', to: '*', pay: 'In the notes!' }),
       B('He found a yellow paper.', 'Fix the verb. Build it.', 'find changes: <b>found</b>.', ['finded', 'finds'], { from: 'He finded a yellow paper.', to: '*' }),
       B('Tomorrow we will look again.', 'Fix the verb. Build it.', 'Later: will and the plain verb. <b>will look</b>.', ['looked', 'looks'], { from: 'Tomorrow we will looked again.', to: '*' }),
-      W('Who is right?', S('Yesterday the rebbe ___ the window. (close)'), ['Binyamin', '<b>closed</b>.<br>Yesterday is the past.'], ['Tzvi Hirsch', '<b>will close</b>.<br>He closes it later.'], 0, '<b>Yesterday</b> is the past: <b>closed</b>.', { c: ['Yehuda', '<b>closes</b>.<br>He closes it every day.'] })
+      W('Who is right?', S('Yesterday the rebbe ___ the box. (lock)'), ['Binyamin', '<b>locked</b>.<br>Yesterday is the past.'], ['Tzvi Hirsch', '<b>will lock</b>.<br>He locks it later.'], 0, '<b>Yesterday</b> is the past: <b>locked</b>.', { c: ['Yehuda', '<b>locks</b>.<br>He locks it every day.'] })
     ] },
   oops: { who: 'Nosson', say: 'Nosson wrote this. What went wrong?', wrote: 'Nosson wrote: <b>Yesterday we goed to the Rav.</b>',
     opts: ['go changes: went.', 'It needs will go.', 'Nothing is wrong with this sentence.'], right: 0,
-    why: 'go changes: <b>Yesterday we went to the Rav.</b>', pay: 'Sharp!',
+    why: 'go changes: <b>Yesterday we went to the Rav.</b>', pay: 'You got it!',
     fix: B('Yesterday we went to the Rav.', BT, 'go changes: <b>went</b>.', ['goed', 'go'], { show: S('Yesterday we ___ to the Rav. (go)') }) },
   mixed: [
     P(VF, S('Avrumi and Yehuda ___ ready.'), ['are', 'is', 'was'], 0, 'Two subjects joined by and: <b>are</b>.'),
-    P('Which verb is stronger?', S('Nosson ___ the news. (said it softly)'), ['whispered', 'said it', 'shouted out loud'], 0, 'Said softly: <b>whispered</b>.'),
+    P('Which verb is stronger?', S('Nosson ___ the news. (said it softly)'), ['whispered', 'said', 'screamed'], 0, 'Said softly: <b>whispered</b>.'),
     P('Which word is the subject?', S('The leaves on the stairs were wet.'), ['leaves', 'stairs', 'the stairs'], 0, 'Cover <b>on the stairs</b>. The leaves were wet.'),
     P('Which words are the prepositional phrase?', S('Dovid looked behind the radiator.'), ['behind the radiator', 'Dovid looked', 'looked behind the radiator'], 0, '<b>behind</b> starts it. <b>radiator</b> ends it.')
   ],
@@ -114,7 +113,7 @@ GRU({
     P(SP, S('Yesterday the boys ___ the box. (carry)'), ['carried', 'carryed', 'carred'], 0, 'carry: y turns to i. <b>carried</b>.'),
     B('Yesterday we searched every room.', BT, '<b>Yesterday</b> is the past: <b>searched</b>.', ['search', 'searches'], { show: S('Yesterday we ___ every room. (search)') }),
     P(VF, S('Last week Nosson ___ to the third floor. (come)'), ['came', 'comed', 'will come'], 0, 'come changes: <b>came</b>.'),
-    F('Tap every verb that changes in the past.', ['see', 'hop', 'find', 'try', 'come', 'ask'], ['see', 'find', 'come'], 'see, <b>saw</b>. find, <b>found</b>. come, <b>came</b>.'),
+    F('Tap every verb that never gets -ed.', ['see', 'jump', 'find', 'open', 'come', 'ask'], ['see', 'find', 'come'], 'see, <b>saw</b>. find, <b>found</b>. come, <b>came</b>. The others add -ed.'),
     B('Tomorrow Avrumi will ask the Rav.', BT, 'Later: will and the plain verb. <b>will ask</b>.', ['asked', 'asks'], { show: S('Tomorrow Avrumi ___ the Rav. (ask)') }),
     P(VF, S('Every day the boys ___ the window. (check)'), ['check', 'checked', 'will checked'], 0, '<b>Every day</b> is now: <b>check</b>.'),
     P(SP, S('Last week we ___ by the stairs. (stop)'), ['stopped', 'stoped', 'stopd'], 0, 'stop: double the p. <b>stopped</b>.')

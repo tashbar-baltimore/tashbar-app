@@ -1,10 +1,10 @@
-/* v2/app/reading/t0036.js: Reading Grade 8, Review Room T-0036 (version 2) on the shared stage.
+/* v2/app/reading/t0036.js: Reading Grade 8, Review Room T-0036 (version 3) on the shared stage.
    MADE BY docs/v2-all/program/rr2stage.js from review-room/lessons/T-0036.json: do not edit here; change the Review Room file and run it again.
    Player: rd-room.js (seat RD-CORE). */
 RDR(Object.assign({ code: 'RDG.RR0036.L08', game: { game: 'word-tower', skill: 'RDG.RR0036.L08' } }, {
  "id": "rd-t0036",
  "rr": "T-0036",
- "version": 2,
+ "version": 3,
  "skill": "I can compare how two texts are built, and explain how each build shapes what the text means, and prove it with the text.",
  "builds": [
   "Grade 7: READ.LIT.L08.10 How the Parts Fit (T-0035)",
@@ -532,7 +532,7 @@ RDR(Object.assign({ code: 'RDG.RR0036.L08', game: { game: 'word-tower', skill: '
     {
      "q": "How does From Barter to Coins begin?",
      "choices": [
-      "It asks a question and corrects a common idea.",
+      "It gives the date the first coins were made.",
       "It puts you inside a problem from the past.",
       "It gives the long history of banks and loans."
      ],
@@ -567,7 +567,7 @@ RDR(Object.assign({ code: 'RDG.RR0036.L08', game: { game: 'word-tower', skill: '
      "q": "How is How a Bank Lends built differently?",
      "choices": [
       "It tells a story about a family in time order.",
-      "It puts you inside a problem from the past.",
+      "It lists the steps a bank takes to lend.",
       "It asks a question, then clears up a mistake."
      ],
      "answer": "It asks a question, then clears up a mistake.",

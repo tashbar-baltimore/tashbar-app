@@ -51,9 +51,12 @@ Done (2026-12-22):
 - Looked at (test browser, simulated): R4 creek and house at 1366; the town at 1366; the box in flight at 390; H1, H3 at 1366; H4 at 390 (a wrong ramp shows "60 is the change. Divide it by the start."); the chapter map at both sizes; the end card ("Shabbos boxes you brought home").
 - Not measured: frames per second on a real Chromebook (the test browser draws 3D in software). Added cost: 3 landing houses (5 meshes each), the town (about 40 small meshes), one points system.
 
+- **RULES 17 kept:** the houses, the hilltop town and the shul are the shared library models `game-house-2` / `game-shul-2`; the box in flight is `game-crate-chute-2` with its chute hidden; the town hill wears the meadow picture. Code adds only light (a warm glow on a delivered house), water and particles. The gate ribbons I first drew in code were taken out.
+- **On the shared GFX kit** (`v2/app/stage/gfx-kit.js`): adaptive quality 2/1/0 (key `trail`; `?q=` forces one), the frame meter (`W.meter()`, also in `__trail.state().meter`), and the kit's one pooled particle system for dust, creek splash, sparks and the milestone fireworks (my own two particle systems removed). Test browser (software drawing): 14 fps, settles at quality 0; a real Chromebook number is still to take.
+
 Next step (exact):
 1. Fresh review of chapter 2 by another seat (rev2 for the whole game), file `docs/v2-gallery/reviews/trail-rev2.json`.
-2. When GFX-KIT lands (`claude/claim-gfx-kit`), move the camera kick, dust and sparks onto its shared camera / effects kit; merge the town into one instanced set.
+2. Done 12-22 (kit quality, meter, effects). Left: the kit's chaseCam does not fit a side view, so the trail keeps its own camera.
 3. Ramp setup decisions for chapter 2 (choose the speed from the rate before the jump) once the review agrees the board move reads well for older boys.
 4. A real Chromebook play: FPS, his answer pace against paper, idle gaps.
 

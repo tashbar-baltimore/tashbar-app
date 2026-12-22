@@ -53,23 +53,23 @@
   /* the column layout for a teach step: carry digits (red, over their column), a, × b, the answer so far */
   var colv = function (a, b, cr, ans) { var L = function (txt, cls, sg, st) { return '<div class="mrow ' + (cls || '') + '"' + (st ? ' style="' + st + '"' : '') + '><span class="ms">' + (sg || '') + '</span><span class="mn">' + txt + '</span></div>'; };
     return '<div style="text-align:center"><div class="mul2t">' + L(cr || '\u2007', '', '', 'color:#e0452b;min-height:30px;font-size:26px') + L(String(a)) + L(String(b), 'mb', '×') + L(ans || '\u2007', 'mt') + '</div></div>'; };
-  S.push({ id: 'teach1', sec: 'learn', label: 'Learn: 20 and 3', run: function (sc) {
-    G4.worked(sc, '4 × 23. 23 is <em>20 and 3</em>.', model(4, [20, 3], [80, 12]),
-      ['23 is 20 and 3.', '4 × 20 = 80.', '4 × 3 = 12.', '80 + 12 = 92.'], '4 × 23 = 92.');
-  } });
-  S.push({ id: 'teach2', sec: 'learn', label: 'Learn: in columns', run: function (sc) {
-    G4.worked(sc, 'Multiply in <em>columns</em>. Start at the ones.', [colv(23, 4), colv(23, 4, '1\u2007', '2'), colv(23, 4, '1\u2007', '92')],
-      ['Write 23. Write 4 under the ones.', '3 × 4 = 12. Write 2. Carry the 1.', '2 × 4 = 8. Add the carried 1: 9.'], '4 × 23 = 92.');
-  } });
-  S.push({ id: 'teach3', sec: 'learn', label: 'Learn: three digits', run: function (sc) {
-    G4.worked(sc, 'Three digits: the <em>same steps</em>.', [colv(214, 3), colv(214, 3, '\u20071\u2007', '2'), colv(214, 3, '\u20071\u2007', '42'), colv(214, 3, '\u20071\u2007', '642')],
-      ['214 × 3. Start at the ones.', '4 × 3 = 12. Write 2. Carry 1.', '1 × 3 = 3. Add the 1: 4.', '2 × 3 = 6. 642. Close to 600: it makes sense.'], '3 × 214 = 642.');
+  /* TEACH (1b, review l23g3-s1-fresh3): Watch me plays the way on the picture (PV.playDemo), then Together right after */
+  S.push({ id: 'teach2', sec: 'learn', label: 'Watch me: in columns', run: function (sc) {
+    PV.playDemo(sc, 'Multiply <em>23 × 4</em> in columns.', I.col(23, 4), [
+      { line: 'Ones: 3 × 4 = 12. Write 2, carry 1.', sel: ['[data-k="1"]', '[data-k="2"]', '[data-k="ck"]'] },
+      { line: 'Tens: 2 × 4 = 8, and the 1: 9. <b>92</b>.', sel: ['[data-k="9"]'], mark: '[data-k="ck"]', wait: 1800 }]);
   } });
   S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['4 × 6 = 24. Write 4, carry 2.', false]; var it = I.col(34, 6); it.pay = '204!'; PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['Did he add the carried 2?', true];
     PV.ask(sc, { kind: 'who', say: 'What is 24 × 5? Who\'s right?', show: colv(24, 5),
       opts: [{ name: 'Dovid', say: '4 × 5 = 20. 2 × 5 = 10. So 1,020.', pic: PIC.dovid }, { name: 'Eli', say: 'Write 0, carry 2. 2 × 5 = 10. So 100.', pic: PIC.eli }, { name: 'Chaim', say: 'Write 0, carry 2. 10 + 2 = 12. So 120.', pic: PIC.chaim }], right: 2,
       why: '4 × 5 = 20: write 0, carry 2. 2 × 5 = 10, plus 2 = 12. <b>120</b>. Dovid wrote 20 in one column. Eli forgot the carried 2.', pay: 'Chaim carried the 2!' }, 'learn', PV.go);
+  } });
+  S.push({ id: 'teach3', sec: 'learn', label: 'Watch me: three digits', run: function (sc) {
+    PV.playDemo(sc, 'Multiply <em>214 × 3</em>.', I.col(214, 3), [
+      { line: 'Ones: 4 × 3 = 12. Write 2, carry 1.', sel: ['[data-k="1"]', '[data-k="2"]', '[data-k="ck"]'] },
+      { line: 'Tens: 1 × 3 = 3, and the 1: 4.', sel: ['[data-k="4"]', '[data-k="ck"]'] },
+      { line: 'Hundreds: 2 × 3 = 6. <b>642</b>. Close to 600.', sel: ['[data-k="6"]'], mark: '[data-k="ck"]', wait: 1800 }]);
   } });
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Only one digit fits in a column.', true]; PV.ask(sc, I.carry(), 'learn', PV.go); } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Ones, then tens, then hundreds.', true]; PV.ask(sc, I.col(117, 4), 'learn', PV.go); } });

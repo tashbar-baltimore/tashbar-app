@@ -243,7 +243,7 @@
       return on({ kind: 'sort', say: 'Listen to the middle sound. Put each one there.', bins: vs.map(lab), cards: cs.map(function (q) { return [card(q[0]), q[1]]; }),
         why: vs.map(function (v, j) { return '<b>' + cs.filter(function (q) { return q[1] === j; }).map(function (q) { return q[0]; }).join(', ') + '</b>: the middle sound of ' + KEY[v]; }).join('. ') + '.', short: 'Middle sound', ansText: vs.join('/') }); };
     /* read a word, put its picture on it (any words that have pictures) */
-    var readPic = function (ws0) { var ws = shuffle((ws0 || C.words).filter(function (w) { return PIC[w]; })).slice(0, 3);
+    var readPic = function (ws0) { var ws = shuffle((ws0 || C.words).filter(function (w) { return PIC[w] && BAN.indexOf(w) < 0; })).slice(0, 3);   /* never a BAN picture (review 2: the r33 warm-up showed the safety pin) */
       return on({ kind: 'sort', say: 'Read each word. Put its picture on it.', bins: ws.map(wd), cards: shuffle(ws.map(function (w, i) { return [card(w), i]; })),
         why: ws.map(function (w) { return '<b>' + w + '</b>'; }).join(', ') + '.', short: 'Read ' + ws.join(', '), ansText: ws.join(', ') }); };
     /* sentences: word cards go on places 1, 2, 3, 4 (left to right) */
@@ -283,7 +283,7 @@
 
     var lastFam = null;
     var rhyme = function () { var fam = pick(RIME.filter(function (f) { return f !== lastFam; })); lastFam = fam; var t = fam[0], yes = fam.slice(1, 3), no = [];
-      var SAFE = CLAP[1].filter(function (w) { return BAN.indexOf(w) < 0; }).concat(['bug', 'lock', 'rock', 'shell', 'goat', 'snake', 'spoon', 'star', 'car', 'tree', 'bee', 'key', 'map', 'pin', 'pot', 'pan', 'net', 'nut', 'nest', 'egg', 'ant', 'ink']);
+      var SAFE = CLAP[1].filter(function (w) { return BAN.indexOf(w) < 0; }).concat(['bug', 'lock', 'rock', 'shell', 'goat', 'snake', 'spoon', 'star', 'car', 'tree', 'bee', 'key', 'map', 'pin', 'pot', 'pan', 'net', 'nut', 'nest', 'egg', 'ant', 'ink']).filter(function (w) { return BAN.indexOf(w) < 0; });   /* review 3: the added words were never checked against BAN */
       shuffle(SAFE).forEach(function (w) { if (no.length < 6 - yes.length && no.indexOf(w) < 0 && fam.indexOf(w) < 0 && !fam.some(function (f) { return f.slice(-2) === w.slice(-2) || f.slice(-1) === w.slice(-1); })) no.push(w); });
       return on({ kind: 'findall', say: 'Tap the picture' + (yes.length > 1 ? 's' : '') + ' that rhyme' + (yes.length > 1 ? '' : 's') + ' with ' + t + '.', show: '<div class="krkey"><img src="' + PIC[t] + '" alt=""></div>',
         cards: shuffle(yes.concat(no)).map(card), find: yes.map(card), why: '<b>' + yes.join(', ') + '</b> end' + (yes.length > 1 ? '' : 's') + ' like ' + t + '.', short: 'Rhymes with ' + t, ansText: yes.join(', ') }); };
@@ -331,7 +331,7 @@
         why: ws.map(function (w) { return '<b>' + w + '</b>'; }).join(', ') + '.', short: 'Read ' + ws.join(', '), ansText: ws.join(', ') }); };
     /* COUNT the sounds: each word he hears goes on 2 boxes or 3 boxes */
     var TWO = ['at', 'in', 'it', 'an', 'am'];
-    var count = function () { var SM = C.small || TWO, n0 = SM[0].length, a = shuffle(SM).slice(0, 2), b = shuffle(C.words.filter(function (w) { return w.length === n0 + 1; })).slice(0, 2), cs = shuffle(a.map(function (w) { return [w, 0]; }).concat(b.map(function (w) { return [w, 1]; })));
+    var count = function (sm, ws) { var SM = sm || C.small || TWO, n0 = SM[0].length, a = shuffle(SM).slice(0, 2), b = shuffle((ws || C.words).filter(function (w) { return w.length === n0 + 1; })).slice(0, 2), cs = shuffle(a.map(function (w) { return [w, 0]; }).concat(b.map(function (w) { return [w, 1]; })));
       var lab = function (n) { return '<span class="krbin krbx">' + Array(n + 1).join('<i></i>') + '</span>'; };
       return ({ kind: 'sort', say: 'How many sounds? Put it on ' + n0 + ' or ' + (n0 + 1) + ' boxes.', bins: [lab(n0), lab(n0 + 1)], cards: cs.map(function (c, i) { return [ear(c[0], i + 1), c[1]]; }),   /* review kread-r1-20 r14: not on the scene, where 2 bins were tiny and cut off at 390 */
         why: n0 + ' sounds: <b>' + a.join(', ') + '</b>. ' + (n0 + 1) + ' sounds: <b>' + b.join(', ') + '</b>.', short: 'Count the sounds', ansText: a.join(', ') + ' | ' + b.join(', ') }); };
@@ -441,7 +441,8 @@
         setTimeout(function () { STAGE.speak(C.kind === 'claps' ? w + '. Clap it slowly.' : C.kind === 'letter' && HOLD[L] ? w + '. ' + HOLD[L] + '... ' + w + '.' : w + '. Say it slowly. ' + w + '.'); }, 300);
         PV.next('Next', one); };
       PV.show(sc, STAGE.say('Let\'s <em>look at it again</em>.')); PV.next('Show me', one); };
-    window.__KR = { hearPic: hearPic, rhymeSort: rhymeSort, hearSort: hearSort, letterSort: letterSort, three: three, start: start, two: two, letter: letter, rhyme: rhyme, claps: claps, joinW: joinW, order: order, build: build, gen: gen, checkSet: checkSet, FIRST: FIRST, PIC: PIC, RIME: RIME, CLAP: CLAP, cfg: C };
+    /* warm-ups of r33-r44 (WSK-GAME 2026-12-22): each reviews the lesson before; count(sm, ws) counts the sounds of an earlier lesson's words */
+    window.__KR = { readPic: readPic, count: count, nameHear: nameHear, capSort: capSort, sentOrder: sentOrder, nameAct: nameAct, digSort: digSort, hearPic: hearPic, rhymeSort: rhymeSort, hearSort: hearSort, letterSort: letterSort, three: three, start: start, two: two, letter: letter, rhyme: rhyme, claps: claps, joinW: joinW, order: order, build: build, gen: gen, checkSet: checkSet, FIRST: FIRST, PIC: PIC, RIME: RIME, CLAP: CLAP, cfg: C };
     window.addEventListener('DOMContentLoaded', function () { PV.run({ id: C.id, skill: C.skill, builds: C.builds, game: C.game, hear: true, grower: { label: 'Stars', slots: 24 }, screens: S, scene: SCN || undefined, reteach: reteach, photos: W ? [[W.pic, W.alt]] : [] }); });
   };
 })();

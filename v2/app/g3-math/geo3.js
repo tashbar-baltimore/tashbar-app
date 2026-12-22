@@ -74,7 +74,7 @@
     tapRA: function () { return tap(pick4(['sq', 'rect', 'sqT', 'rectT'], ['rhom', 'rhom2', 'trap', 'kite']), RAS, 'Tap every shape with <em>4 right angles</em>.', 'Squares and rectangles have 4 square corners, even turned. A square is a rectangle too!', 'tap 4 right angles'); },
     tapEq: function () { return tap(pick4(['sq', 'sqT', 'rhom', 'rhom2'], ['rect', 'rectT', 'trap', 'kite']), EQS, 'Tap every shape with <em>4 equal sides</em>.', 'Squares and rhombuses: all 4 sides the same. A square is a rhombus too!', 'tap 4 equal sides'); },
     /* acts (S1): he tests every corner of the shape himself, finds the square corners among four angles, finds the rays among lines */
-    corners: function () { var k = PV.pick(['rect', 'rtri', 'rtrap', 'house', 'rtri2', 'sq']), c = SH[k].RA;
+    corners: function (k0) { var k = k0 || PV.pick(['rect', 'rtri', 'rtrap', 'house', 'rtri2', 'sq']), c = SH[k].RA;
       return { kind: 'trace', what: 'corner', pts: SH[k].p, find: c, say: 'Tap every <em>square corner</em>.', n: c.length, short: 'square corners of a ' + (SH[k].name || 'shape'), act: true,
         why: 'Hold a square corner to each corner. ' + (c.length === 4 ? 'All <b>4</b> fit.' : 'Only <b>' + c.length + '</b> fit' + (c.length === 1 ? 's' : '') + '.') }; },
     angF: function () { var w = R(0, 1), sets = [[[90, 0], [90, 180], [R(30, 60), 0], [R(120, 150), 0]], [[R(25, 45), 0], [R(55, 70), 180], [90, 0], [R(125, 150), 0]]][w],
@@ -112,26 +112,31 @@
     G4.worked(sc, 'Look at the <em>ends</em>.', [ln(0), ln(1), ln(2)],
       ['A segment stops at two dots.', 'A ray starts at a dot. It goes on.', 'A line goes on both ways.'], 'Dots stop. <b>Arrows go on.</b>');
   } });
+  S.push({ id: 'we0', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Dots stop. Arrows go on.', false]; PV.ask(sc, I.line(), 'learn', PV.go); } });
   S.push({ id: 'teach2', sec: 'learn', label: 'Learn: angles', run: function (sc) {
     G4.worked(sc, 'Two rays from one point make an <em>angle</em>.', [ang(90, true), ang(40), ang(130)],
       ['A square corner is a right angle.', 'Narrower: smaller than a right angle.', 'Wider: bigger than a right angle.'], 'Compare it with a <b>square corner</b>.');
   } });
+  S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Narrower or wider than a square corner?', false];
+    PV.ask(sc, { kind: 'pick', keep: true, say: 'Which kind of angle is it?', show: ang(140), opts: ANG, right: 2, n: ANG[2], short: 'angle 140', why: 'It opens wider than a square corner. <b>Bigger than a right angle</b>.', pay: 'Wider!' }, 'learn', PV.go); } });
   S.push({ id: 'teach3', sec: 'learn', label: 'Learn: four sides', run: function (sc) {
     G4.worked(sc, 'Sort four-sided shapes by <em>sides and angles</em>.', [box(sh('rect', { marks: true })), box(sh('rhom')), box(sh('sq', { marks: true }))],
       ['A rectangle has 4 right angles.', 'A rhombus has 4 equal sides.', 'A square has both!'], 'A square is a rectangle <b>and</b> a rhombus.');
   } });
-  S.push({ id: 'teach4', sec: 'learn', label: 'Learn: right triangles', run: function (sc) {
-    G4.worked(sc, 'Triangles can have a <em>right angle</em> too.', [box(sh('rtri', { marks: true })), box(sh('tri')), box(sh('otri'))],
-      ['This triangle has one square corner.', 'This one has none: all are smaller.', 'This one has a wide corner.'], 'A triangle has <b>at most one</b> right angle.');
-  } });
-  S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Narrower or wider than a square corner?', false];
-    PV.ask(sc, { kind: 'pick', keep: true, say: 'Which kind of angle is it?', show: ang(140), opts: ANG, right: 2, n: ANG[2], short: 'angle 140', why: 'It opens wider than a square corner. <b>Bigger than a right angle</b>.', pay: 'Wider!' }, 'learn', PV.go); } });
-  S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['Check each corner.', true];
-    PV.ask(sc, { kind: 'who', say: 'How many right angles? Who\'s right?', show: box(sh('rtri')),
-      opts: [{ name: 'Avi', say: '3', pic: PIC.avi }, { name: 'Chaim', say: '1', pic: PIC.chaim }, { name: 'Naftali', say: '0', pic: PIC.naftali }], right: 1,
-      why: 'Only the bottom corner is square: <b>1</b>. Avi counted every corner. Naftali missed the square one.', pay: 'Chaim checked each corner!' }, 'learn', PV.go); } });
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Look for square corners.', true]; PV.ask(sc, I.tapRA(), 'learn', PV.go); } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Read the side lengths.', true]; PV.ask(sc, I.tapEq(), 'learn', PV.go); } });
+  /* TEACH (1b, review l23g3-s1-fresh3): Watch me holds the square to each corner on the shape (PV.playDemo), then Together right after */
+  S.push({ id: 'teach4', sec: 'learn', label: 'Watch me: right triangles', run: function (sc) {
+    PV.playDemo(sc, 'Which corner is a <em>square corner</em>?', I.corners('rtri'), [
+      { line: 'I hold the square to the top corner. It is narrower.' },
+      { line: 'The right corner is narrower too.' },
+      { line: 'This corner fits the square: a right angle.', sel: '[data-tp="1"]' },
+      { line: 'A triangle has <b>at most one</b> right angle.', wait: 1800 }]);
+  } });
+  S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['Check each corner.', true];
+    PV.ask(sc, { kind: 'who', say: 'How many right angles? Who\'s right?', show: box(sh('rtri2')),
+      opts: [{ name: 'Avi', say: '3', pic: PIC.avi }, { name: 'Chaim', say: '1', pic: PIC.chaim }, { name: 'Naftali', say: '0', pic: PIC.naftali }], right: 1,
+      why: 'Only the bottom corner is square: <b>1</b>. Avi counted every corner. Naftali missed the square one.', pay: 'Chaim checked each corner!' }, 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
   /* five sukkah checks */
   var CHK = [
@@ -163,7 +168,7 @@
   } });
   G4.checkScreen(S, checkSet, bx);
   G4.done(S, { say: 'Check the corners. <em>Read the sides.</em>', pic: PIC.end, alt: PIC.ealt, title: 'Your sukkah checks', home: 'Find 3 square corners at home.' }, bx);
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, scene: { pic: PIC.scene, alt: PIC.alt, grows: { drawn: true },   /* every first-try right answer hangs a new paper link on the chain along the top of the sukkah wall (drawn below) */
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, look: { why: 'The math is the drawn shape: he taps each corner and side, and holds the square to it. On the small sukkah picture the shapes would be too small to tap on a Chromebook, so they are drawn big beside it; the picture shows the carpenter square he uses, and the paper chain on its top beam grows with each right answer.' }, scene: { pic: PIC.scene, alt: PIC.alt, grows: { drawn: true },   /* every first-try right answer hangs a new paper link on the chain along the top of the sukkah wall (drawn below) */
       draw: function (grew) { var k = Math.min(18, STAGE.state ? STAGE.state().filled : 0), h = '', C = ['#e0452b', '#f2b33d', '#2f8e4f', '#2c6aad'];
         for (var i = 0; i < k; i++) { var t = i / 17, x = 47 + t * 50, y = 5 + Math.sin(t * Math.PI) * 5;
           h += '<span class="' + (grew && i === k - 1 ? 'pv-piece new' : 'pv-piece') + '" style="left:' + x + '%;top:' + y + '%;width:3.2%;height:4.2%;transform:translate(-50%,-50%) rotate(' + (i % 2 ? 90 : 0) + 'deg);border-radius:50%;border:4px solid ' + C[i % 4] + ';box-sizing:border-box;background:transparent"></span>'; }

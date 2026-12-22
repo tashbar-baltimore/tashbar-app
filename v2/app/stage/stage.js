@@ -152,11 +152,11 @@
       var b = document.querySelector('.st-say'); if (b) b.onclick = function () { S.speak(b.dataset.say || ''); };
     },
     say: function (html) { return '<div class="st-cmd"><h1>' + html + '</h1><button class="st-say" data-say="' + String(html).replace(/<sup>(\d+)<\/sup>/g, ' to the power of $1').replace(/<[^>]+>/g, '').replace(/"/g, '&quot;') + '" aria-label="Hear it again">🔊</button></div>'; },
-    item: function () { S.paid = false; S.miss = false; S.fresh = false; S.items++; S.t0 = Date.now(); },
+    item: function () { S.paid = false; S.miss = false; S.fresh = false; S.items++; S.t0 = Date.now(); S.cheerLine = ''; S.cheerKind = ''; S.cheered = false; },
     quiet: function (on) { S.silent = !!on; },
-    burst: function (el) {
-      if (!el || !el.getBoundingClientRect) return; var r = el.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
-      for (var i = 0; i < 14; i++) { var s = document.createElement('i'); s.className = 'st-spark'; var a = i / 14 * 6.283, d = 60 + Math.random() * 50;
+    burst: function (el, n) {
+      if (!el || !el.getBoundingClientRect || S.calm()) return; var r = el.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2; n = n || 14;   /* Calm: no sparks */
+      for (var i = 0; i < n; i++) { var s = document.createElement('i'); s.className = 'st-spark'; var a = i / n * 6.283, d = (n > 14 ? 90 : 60) + Math.random() * 50;
         s.style.left = cx + 'px'; s.style.top = cy + 'px'; var dx = Math.max(4 - cx, Math.min(innerWidth - 14 - cx, Math.cos(a) * d)); s.style.setProperty('--dx', dx + 'px');   /* a spark never leaves the screen (a phone scrolled sideways, 2L 2026-12-17) */ s.style.setProperty('--dy', Math.sin(a) * d + 'px');
         s.style.background = ['#f5b800', '#2e9e4f', '#ff7a3d', '#4aa3ff'][i % 4]; document.body.appendChild(s); (function (s) { setTimeout(function () { s.remove(); }, 700); })(s); }
     },
@@ -175,24 +175,30 @@
       if (!S.game) TLS.answer({ n: S.items, ok: ok, first: true, phase: 'practice', ms: ms }, want);
       else if (TLS.gameAnswer) TLS.gameAnswer(ok, ms, want);
     },
-    right: function (el) {
+    right: function (el, ctx) {
       el = el || S.last; if (S.silent) return;
-      S.burst(el); S.glow(); S.tone([[660, .12], [880, .12], [1320, .22]]);
-      if (S.paid || S.miss) return;
+      var first = !S.paid && !S.miss, ms = Date.now() - (S.t0 || Date.now()), mile = first && S.MILES(S.streak + 1);
+      S.glow(); S.cheerTone(first ? S.streak + 1 : 0);
+      if (!S.cheered) { S.cheered = true;   /* one cheer per question: a fixed miss or a gate that came back is "getting better" */
+        S.cheer(!first ? 'better' : mile ? 'mastery' : S.prevMiss ? 'back' : ms > 15000 ? 'effort' : 'right', Object.assign({ n: S.streak + 1, el: el, big: !!mile }, ctx || {})); }
+      S.burst(el, mile ? 30 : 14);
+      if (S.paid || S.miss) { S.prevMiss = false; return; }
       S.paid = true; S.firstTry++; S.streak++; if (S.streak > S.bestStreak) S.bestStreak = S.streak; S.cents += S.rates.right;
       if (window.TLS) S.report(true, S.rates.right + (S.streak % 10 === 0 ? S.rates.streak : 0));   /* the server pays the same rule (src/V2Money.js) */
       if (S.filled < S.slots) { S.filled++; S.fresh = true; }
-      S.coin(el); setTimeout(function () { S.tone([[1568, .08, .12, 'sine'], [2093, .14, .12, 'sine']]); }, 250);
+      S.coin(el); var up = 1 + Math.min(S.streak, 9) * 0.02; setTimeout(function () { S.tone([[Math.round(1568 * up), .08, .12, 'sine'], [Math.round(2093 * up), .14, .12, 'sine']]); }, 250);
       if (S.streak % 10 === 0) { var bonus = S.rates.streak; S.cents += bonus; S.bonuses++; S.held = (S.held || 0) + bonus; var n = S.streak;
         /* the jar shows the bonus when the banner leaves (400 ms + 1.6 s), so he sees it go up (BLEND-4 note, 2G2); S.cents is the real total */
         setTimeout(function () { S.held = Math.max(0, (S.held || 0) - bonus); S.jarUp = true; S.redraw(); S.jarUp = false; }, 2050);
         setTimeout(function () { S.banner('<b>' + n + ' in a row!</b> +$' + (S.rates.streak / 100).toFixed(2)); S.tone([[523, .1], [659, .1], [784, .1], [1047, .3]]); }, 400); }
-      setTimeout(S.redraw, 420);
+      else if (mile) setTimeout(function () { S.tone([[587, .09, .14], [740, .09, .14], [880, .09, .14], [1175, .26, .14]]); }, 380);   /* 3 and 6 in a row: a bigger cheer, no banner over the question */
+      S.prevMiss = false; setTimeout(S.redraw, 420);
     },
-    wrong: function (el) {
-      el = el || S.last; if (S.silent) return; if (window.TLS && !S.miss && !S.paid) S.report(false, 0); S.miss = true; S.misses.push(((window.__pv && window.__pv.id) || '') + '#' + S.items + ':' + JSON.stringify(window.__ai || {}).slice(0, 160));
+    wrong: function (el, ctx) {
+      el = el || S.last; if (S.silent) return; if (window.TLS && !S.miss && !S.paid) S.report(false, 0); S.miss = true; S.prevMiss = true;
+      S.cheer('retry', Object.assign({ el: el }, ctx || {})); S.misses.push(((window.__pv && window.__pv.id) || '') + '#' + S.items + ':' + JSON.stringify(window.__ai || {}).slice(0, 160));
       if (el && el.classList) { el.classList.remove('st-shake'); void el.offsetWidth; el.classList.add('st-shake'); }
-      S.tone([[180, .18, .2, 'sawtooth'], [140, .22, .15, 'sawtooth']]);
+      S.tone(S.pickOf('wrongTone', [[[330, .14, .12, 'sine'], [262, .22, .1, 'sine']], [[294, .14, .12, 'sine'], [247, .22, .1, 'sine']], [[349, .12, .1, 'sine'], [294, .2, .1, 'sine']]]));   /* a soft "hmm", never a buzzer (chizuk: coaching, never shame) */
       if (S.streak) { S.streak = 0; setTimeout(S.redraw, 100); }
     },
     finish: function (stars) {
@@ -202,7 +208,7 @@
       var nb = S.cents > old && old > 0;
       S.tone([[523, .12], [659, .12], [784, .12], [1047, .4]]);
       return '<div class="st-stars">' + [1, 2, 3].map(function (i) { return '<span class="' + (i <= stars ? 'on' : '') + '" style="animation-delay:' + i * 0.25 + 's">★</span>'; }).join('') + '</div>' +
-        '<p style="text-align:center;font-size:22px;margin:4px 0 14px">' + (S.noMoney ? '' : '<b>$' + (S.cents / 100).toFixed(2) + '</b> earned' + (S.rates.preview ? (S.rates.wait ? ' (saving…)' : ' (preview)') : '') + ' · ') + '<b>' + S.filled + '</b> on the ' + S.label + (nb ? ' · <span class="st-nb">New best!</span>' : '') + '</p>' + S.dayBack();
+        '<p style="text-align:center;font-size:22px;margin:4px 0 14px">' + (S.noMoney ? '' : '<b>$' + (S.cents / 100).toFixed(2) + '</b> earned' + (S.rates.preview ? (S.rates.wait ? ' (saving…)' : ' (preview)') : '') + ' · ') + '<b>' + S.filled + '</b> on the ' + S.label + (nb ? ' · <span class="st-nb">New best!</span>' : '') + '</p>' + '<p class="st-cheerline" style="text-align:center;font-size:20px;margin:0 0 12px">' + S.praise((stars || 0) >= 3 ? 'mastery' : (stars || 0) >= 1 ? 'effort' : 'better', { end: true }) + '</p>' + S.dayBack();
     },
     /* the day (BLEND, PROMPT-V6 3.4): a lesson opened from the day page ends with the way back to it: "Day done" when Learn and Play are both done */
     dayBack: function () {
@@ -210,6 +216,95 @@
       var x = H.get(), done = !!(x.learn && x.play);
       return '<p class="st-dayback" style="text-align:center;margin:0 0 14px"><a class="st-go" style="display:inline-block;text-decoration:none" href="' + u + '">' + (done ? 'Day done' : 'Back to my day') + '</a></p>';
     },
-    state: function () { return { filled: S.filled, cents: S.cents, streak: S.streak, bestStreak: S.bestStreak, firstTry: S.firstTry, items: S.items, bonuses: S.bonuses, misses: S.misses.slice(), spoken: S.lastSpoken }; }
+    /* ---------- CHIZUK (seat CHIZUK, MONDAY START HERE section 1, 2026-12-22): real, varied praise and coaching, made once for every
+       lesson and game. Five moments: a right answer, effort (a long think that came right), a retry (warm coaching on a mistake),
+       getting better (a miss fixed, or right after a miss) and mastery (3 / 6 / 10 in a row, a level, the check). A lesson or game
+       names what he did with right(el, { what: 'the clue' }); a line is never the same as the last one, and each moment's lines all
+       come round before one comes back. Small and fast on each right answer, bigger at a milestone. It never blocks: a line goes in
+       the lesson's own feedback box (pv.js) or, in a game, in a small note by his answer that takes no tap; the voice says a game's
+       cheer only at a milestone and only when nothing else is being said, so it never talks over an instruction. Mute stops the
+       voice and the sounds; Calm (a device that asks for less motion, ?calm=1, or GKIT.still) stops the sparks and the movement.
+       STAGE.praise(moment, ctx) -> a line · STAGE.cheer(moment, ctx) shows it · STAGE.cheerLine / cheerKind: the last one. */
+    LINES: {
+      right: ['Yes!', "That's it!", 'You got it!', 'Nice work!', 'Exactly right!', 'Sharp thinking!', 'You nailed it!', 'Spot on!', 'Good eye!', 'Way to go!', 'Smart move!'],
+      rightWhat: ['You found {what}!', 'Yes, {what}!', 'You got {what}!', 'Good eye for {what}!', 'You worked out {what}!', '{What}. Exactly!'],
+      effort: ['You stuck with it!', 'You kept thinking. It worked!', 'You took your time and got it.', 'A hard one, and you did it!', 'That took real thinking!', "You didn't give up!", 'Careful work pays off.'],
+      retry: ["Let's try it this way.", 'Not yet. Here is the way.', "Let's look at it this way.", 'Good try. Here is how.', "Let's look at it together.", "Not quite. Here's the idea.", "That's okay. Let's see why.", 'Mistakes help us learn. Look here.'],
+      better: ['You fixed it!', "That's it, you figured it out!", "Now you've got it!"],   /* the same question, right after a miss */
+      back: ["Look how far you've come!", "You're getting stronger!", 'Better and better!', 'You learned from that one!', "You're getting the hang of it!"],   /* the next question right after a miss */
+      mastery: ['{n} in a row!', '{n} in a row. Wow!', 'You really know this now!', "Look at that streak!", "You're a pro at this!", "That's real skill!"],
+      masteryEnd: ['You mastered it!', 'Wonderful work today!', "You've got this skill now!", 'Be proud of that work!']
+    },
+    MILES: function (n) { return n === 3 || n === 6 || (n > 0 && n % 10 === 0); },
+    calm: function () {
+      return !!((window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) || /[?&]calm=1(&|$)/.test(location.search) ||
+        document.documentElement.classList.contains('gk-still') || document.body.classList.contains('calm'));
+    },
+    bags: {}, cheerLog: [], cheerLine: '', cheerKind: '',
+    /* a shuffled bag per list: every line comes round before one comes back, and never the same line twice in a row */
+    pickOf: function (key, list) {
+      var b = S.bags[key]; if (!b || !b.left.length || b.n !== list.length) {
+        var o = list.map(function (x, i) { return i; }); for (var i = o.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = o[i]; o[i] = o[j]; o[j] = t; }
+        if (b && o.length > 1 && o[o.length - 1] === b.last) { var t2 = o[o.length - 1]; o[o.length - 1] = o[0]; o[0] = t2; }
+        b = S.bags[key] = { left: o, n: list.length, last: b ? b.last : -1 };
+      }
+      var k = b.left.pop(); b.last = k; return list[k];
+    },
+    praise: function (moment, ctx) {
+      ctx = ctx || {}; var L = S.LINES, what = String(ctx.what || '').replace(/<[^>]+>/g, '').trim(), key = moment, list = L[moment] || L.right;
+      if (moment === 'back') { key = 'back'; list = L.back; }
+      if (moment === 'right' && what && what.split(/\s+/).length <= 4 && Math.random() < 0.6) { key = 'rightWhat'; list = L.rightWhat; }
+      if (moment === 'mastery' && (ctx.end || !ctx.n || ctx.n < 3)) { key = 'masteryEnd'; list = L.masteryEnd; }
+      var t = '', tries = 0; do { t = S.pickOf(key, list); tries++; } while (t === S._lastPraise && tries < 4);
+      S._lastPraise = t;
+      return t.replace('{n}', ctx.n || '').replace('{what}', what).replace('{What}', what.charAt(0).toUpperCase() + what.slice(1));
+    },
+    cheer: function (moment, ctx) {
+      ctx = ctx || {}; var t = S.praise(moment, ctx);
+      S.cheerLine = t; S.cheerKind = moment; S.cheerLog.push(moment + ': ' + t); if (S.cheerLog.length > 60) S.cheerLog.shift();
+      if (S.game && !S.noCheer && moment !== 'retry') S.note(t, ctx.el, moment, ctx.big);   /* a game's miss is coached by its own miss line (GKIT.miss); the coaching line is in cheerLine for it */
+      if (S.game && ctx.big) S.sayIdle(t);
+      return t;
+    },
+    /* a game's cheer: a small note by his answer, gone in a moment, that never takes a tap and never sits on the question */
+    note: function (t, el, moment, big) {
+      var old = document.querySelector('.st-cheer'); if (old) old.remove();
+      var d = document.createElement('div'); d.className = 'st-cheer ' + (moment === 'retry' ? 'coach' : 'yay') + (big ? ' big' : '') + (S.calm() ? ' still' : '');
+      d.setAttribute('role', 'status'); d.textContent = t; d.style.visibility = 'hidden'; document.body.appendChild(d);
+      var r = el && el.getBoundingClientRect ? el.getBoundingClientRect() : null, w = d.offsetWidth || 160, h = d.offsetHeight || 40, W = innerWidth, H = innerHeight,
+        cx = r ? r.left + r.width / 2 : W / 2, cands = r ? [[cx - w / 2, r.top - h - 10], [cx - w / 2, r.bottom + 10], [r.right + 10, r.top + r.height / 2 - h / 2], [r.left - w - 10, r.top + r.height / 2 - h / 2], [W / 2 - w / 2, H * 0.3], [W / 2 - w / 2, H * 0.45]] : [[W / 2 - w / 2, 70], [W / 2 - w / 2, H * 0.3]];   /* last: open space in the middle of the scene */
+      /* review chizuk-rev1: the note sat on a game's instruction line. It goes only where it covers no words, button, answer card or picture
+         he needs; nowhere clear: no note (the sound and sparks still cheer). If words appear under it (the next instruction), it leaves at once. */
+      var pos = null; for (var i = 0; i < cands.length && !pos; i++) { var x = Math.max(6, Math.min(W - w - 6, cands[i][0])), y = Math.max(64, Math.min(H - h - 6, cands[i][1])); if (S.clear(x, y, w, h, el)) pos = [x, y]; }
+      if (!pos) { d.remove(); S.noteAt = null; return; }
+      d.style.left = pos[0] + 'px'; d.style.top = pos[1] + 'px'; d.style.visibility = ''; S.noteAt = pos;
+      var end = Date.now() + (big ? 1500 : 1000), watch = setInterval(function () {
+        if (!d.isConnected || Date.now() > end || !S.clear(pos[0], pos[1], w, h, el)) { clearInterval(watch); d.remove(); } }, 150);
+    },
+    /* is this box free of anything he reads or taps? (a big background, a 3D canvas or the scene's frame do not count) */
+    clear: function (x, y, w, h, own) {
+      if (!document.elementsFromPoint) return true; var big = innerWidth * innerHeight * 0.35;
+      for (var i = 0; i < 3; i++) for (var j = 0; j < 3; j++) {
+        var px = x + w * (0.1 + 0.4 * i), py = y + h * (0.15 + 0.35 * j), es = document.elementsFromPoint(px, py);
+        for (var k = 0; k < es.length; k++) { var e = es[k]; if (e.classList && e.classList.contains('st-cheer')) continue;
+          if (e === document.body || e === document.documentElement || e.tagName === 'CANVAS' || e.tagName === 'MAIN') break;
+          var rb = e.getBoundingClientRect(); if (rb.width * rb.height > big && e.tagName !== 'BUTTON') break;   /* a background or a panel: look no further */
+          if (/^(BUTTON|A|INPUT|SELECT|TEXTAREA|IMG|SVG|VIDEO)$/i.test(e.tagName) || e.getAttribute('role') === 'button' || e.hasAttribute('data-tap') || getComputedStyle(e).cursor === 'pointer') return false;   /* an answer card drawn as a div is tappable too */
+          for (var n = e.firstChild; n; n = n.nextSibling) if (n.nodeType === 3 && /\S/.test(n.nodeValue)) return false;
+          break; } }
+      return true;
+    },
+    /* say it only when the voice is free: never cut off an instruction or a question (COORD-ROUTE-6 section 1) */
+    sayIdle: function (t) {
+      if (S.mute || !window.speechSynthesis) return; try { if (speechSynthesis.speaking || speechSynthesis.pending) return; } catch (e) { return; }
+      if (S.speakThen) S.speakThen(t, function () {}); else S.speak(t);
+    },
+    /* a right answer's sound: one of four short tunes, a little higher as the streak climbs, so it is never the same sound over and over */
+    cheerTone: function (n) {
+      var tunes = [[[660, .1], [880, .1], [1320, .2]], [[587, .1], [784, .1], [1175, .2]], [[698, .09], [880, .09], [1047, .18]], [[523, .08], [784, .08], [1047, .08], [1319, .16]]],
+        up = 1 + Math.min(n || 0, 9) * 0.025, t = S.pickOf('rightTone', tunes);
+      S.tone(t.map(function (x) { return [Math.round(x[0] * up), x[1], 0.16]; }));
+    },
+    state: function () { return { filled: S.filled, cents: S.cents, streak: S.streak, bestStreak: S.bestStreak, firstTry: S.firstTry, items: S.items, bonuses: S.bonuses, misses: S.misses.slice(), spoken: S.lastSpoken, cheer: S.cheerLine, cheerKind: S.cheerKind, cheers: S.cheerLog.slice(-20) }; }
   };
 })();
