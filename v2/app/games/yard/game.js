@@ -543,7 +543,7 @@ function right(it, el) {
   const op = it.op;
   if (!it.again) { R.right++; R.answers.push(1); }
   if (R.race && FK[R.race]) W.finaleStep(FK[R.race], R.right / BOSS[R.race].pass);   /* the prize comes closer with each right order (M3 review 4, suspense) */
-  R.streak++; R.best = Math.max(R.best, R.streak); P.loads++;
+  R.streak++; R.best = Math.max(R.best, R.streak); P.loads++; if (numOf(it) != null) R.lastNum = numOf(it);   /* the Delivery Run's door number */
   if (op === 'place' || op === 'join' || op === 'jump') W.setLoad(0, Number(it.right)); if (op === 'part') W.setLoad(0, Number(it.d[0])); if (op === 'jump') W.relabel(0, String(it.right)); if (op === 'big') W.relabel(0, fmt(it.right), true); if (op === 'hop') { W.setLoad(0, Number(it.d[1])); W.relabel(0, String(it.d[1])); tradeSay('That was ' + it.right + '!'); } if (op === 'cmp') tradeSay(it.d[0] + ' ' + it.right + ' ' + it.d[1], H.missSay(it, it.right), true);   /* YARD-3A: the sign of her Lesson 16, after every right tap */   /* the proof: the load of his slip */
   S.right(spot(proofLane(it))); W.cheer(); if (R.streak > 1) setTimeout(() => SFX.streak(R.streak), 180); MUSIC.level(R.streak);   /* a streak chime that climbs with each one in a row (GREAT-GAMES 5) */ setTimeout(hud, 460);
   const lane = proofLane(it), run = R; SFX.creak();
@@ -552,13 +552,49 @@ function right(it, el) {
   W.zoom(!!fast); if (fast) setTimeout(() => { if (R === run) W.trick(); }, 300);
   const nm = STREAK[R.streak]; if (nm) setTimeout(() => trickPop(nm, true), 700);
   /* GREAT-GAMES 5 (GDIR): an ordinary stone does not stop him: the crane takes the load and the next wagon rolls in while it swings; the camera goes to the gate only for the big stones (gold, a new house, halfway, the Gate Raising) */
-  const gold = it.rush && performance.now() - it.t0 < RUSH_MS, nS = W.stones() + 1, big = R.race || gold || nS % 4 === 0 || nS === 10;
+  const gold = it.rush && performance.now() - it.t0 < RUSH_MS, nS = W.stones() + (W.busy() ? 1 : 0) + 1, big = R.race || gold || nS % 4 === 0 || nS === 10;
   const lay = () => { W.lay(gold, R.race === 'c1' && R.right >= RACE_PASS); SFX.stone(big); if (R.race === 'c1') W.dusk(0.35 + 0.65 * Math.min(1, R.right / RACE_PASS)); W.kick(big ? 0.45 : 0.25); };
   if (!big) { setTimeout(() => { if (R !== run) return; $('#card').style.visibility = $('#panel').style.visibility = 'hidden';
       W.liftTo(lane, () => { if (R !== run) return; lay(); W.quarterTo(Math.floor(W.stones() / 4)); }, () => setTimeout(() => { if (R === run) next(); }, fast ? 40 : 120)); }, (fast ? 120 : 250) + fill); save(); return; }
   setTimeout(() => { if (R !== run) return; $('#card').style.visibility = $('#panel').style.visibility = 'hidden'; W.shot('gate'); W.liftTo(lane, () => { if (R !== run) return; lay();
-      let hold = R.race ? 1500 : 650; /* YARD-GDIR-5: hold on each new arch stone for a beat */ if (!R.race) { const n = W.stones(); W.quarterTo(Math.floor(n / 4)); if (gold || n % 4 === 0 || n === 10) hold = 2400; if (gold) S.speak('Just in time! A gold stone!'); else if (n === 10) S.speak('Halfway! Look, the new houses are going up.'); else if (n % 4 === 0) S.speak('A new house is up!'); } setTimeout(() => { if (R !== run) return; W.shot('wagon'); setTimeout(() => { if (R === run) next(); }, 1100); }, hold); }); }, 500 + fill);
+      let hold = R.race ? 1500 : 650; /* YARD-GDIR-5: hold on each new arch stone for a beat */ if (!R.race) { const n = W.stones(), num = numOf(it) != null ? numOf(it) : R.lastNum; if (n % 4 === 0 && num != null && n !== 10) { W.quarterTo(Math.floor(n / 4) - 1); return delivery(num, run, n); }   /* THE DELIVERY RUN (seat G-YARD): a new house needs its load */
+        W.quarterTo(Math.floor(n / 4)); if (gold || n % 4 === 0 || n === 10) hold = 2400; if (gold) S.speak('Just in time! A gold stone!'); else if (n === 10) S.speak('Halfway! Look, the new houses are going up.'); else if (n % 4 === 0) S.speak('A new house is up!'); } setTimeout(() => { if (R !== run) return; W.shot('wagon'); setTimeout(() => { if (R === run) next(); }, 1100); }, hold); }); }, 500 + fill);
   save();
+}
+/* THE DELIVERY RUN (seat G-YARD, MONDAY section 2 "HUMOR, DANGER, SUSPENSE", Meir 2026-12-22): every 4th stone a new house goes up, and he
+   rides its load down the hill road himself (world run.js on the shared GFX kit): he steers round rocks and the mule that will not move, hops the
+   planks, and rides through the door with the number he built (the other doors: the look-alikes boys mix up, 41 for 14). A bump or a wrong door
+   costs only a few seconds, never money and never his answer; nothing runs a clock while he reads the doors. Lines: plain words, never the same twice in a row. */
+const numOf = it => { const v = String(it.right == null ? '' : it.right).replace(/,/g, ''); return /^\d{1,5}$/.test(v) && !/cmp|order|stretch|has/.test(it.op) ? Number(v) : null; };
+const LINE = (() => { const last = {}; return (k, list) => { let i; do { i = Math.floor(Math.random() * list.length); } while (list.length > 1 && i === last[k]); last[k] = i; return list[i]; }; })();
+const RUN_SAY = {
+  go: ['The new house needs its load! Ride the wagon down the hill.', 'A house is waiting for this load. Take it down the hill!', 'The wagon is full. Ride it to the new house!'],
+  near: ['That was close!', 'Just missed it!', 'Phew! Missed it!', 'Nice steering!'],
+  rock: ['Bump! The load stayed on.', 'Oops, a rock! Still rolling.', 'Bump! Hold on, Yehuda!'],
+  mule: ['The mule did not move!', 'That mule never moves! Go around him.', 'Excuse us, Mr. Mule!'],
+  plank: ['Thud! Hop the planks next time.', 'Bump! Jump the planks.'],
+  ok: ['Right door! The house can go up.', 'You brought it all the way!', 'Delivered to the right house!', 'You steered it home!'],
+  up: ['A new house is up!', 'Look, the new house is going up!', 'Another family has a home!'] };
+const TOUCH = () => matchMedia('(pointer: coarse)').matches;
+function delivery(num, run, n) {
+  const say = t => { S.speak(t); }, pop = t => trickPop(t);
+  $('#card').style.visibility = $('#panel').style.visibility = 'hidden';
+  const how = TOUCH() ? 'Tap a side to steer. Swipe up to hop.' : 'Arrows to steer. Space to hop.';
+  const bar = document.createElement('div'); bar.className = 'yd-runbar'; bar.innerHTML = '<b>Deliver it!</b> <span>' + esc(how) + '</span>'; document.body.appendChild(bar);
+  say(LINE('go', RUN_SAY.go) + ' ' + how); MUSIC.level(6);
+  const auto = navigator.webdriver && !/drive=manual/.test(location.search);   /* a test robot rides on its own; a boy always steers */
+  let autoT = null;
+  W.drive({ n: num, want: num, onEvent: (k, x) => {
+      if (R !== run) return;
+      if (k === 'hop') SFX.block(true); else if (k === 'land') SFX.block(false);
+      else if (k === 'near') pop(LINE('near', RUN_SAY.near));
+      else if (k === 'bump') { SFX.fall(); const l = LINE(x.k, RUN_SAY[x.k] || RUN_SAY.rock); pop(l); say(l); }
+      else if (k === 'doors') { bar.innerHTML = '<b>Which house ordered ' + esc(fmt(x.want)) + '?</b> <span>' + (TOUCH() ? 'Tap its door.' : 'Steer to its door, then Space.') + '</span>'; say('Which house ordered ' + x.want + '? ' + (TOUCH() ? 'Tap its door.' : 'Steer to its door. Then press Space.'));
+        if (auto) autoT = setTimeout(function ride() { const st = W.run.state(); if (!st) return; const want = st.doors.indexOf(st.want); if (st.lane < want) W.run.right(); else if (st.lane > want) W.run.left(); else return W.run.pick(); autoT = setTimeout(ride, 250); }, 600); }
+      else if (k === 'door') { if (x.ok) { SFX.jingle('game-jingle-summit'); const l = LINE('ok', RUN_SAY.ok); pop('Delivered!'); say(l); bar.innerHTML = '<b>' + esc(l) + '</b>'; }
+        else { SFX.creak(); const l = 'That door says ' + x.got + '. You built ' + x.n + '. Find the door for ' + x.n + '.'; say(l); bar.innerHTML = '<b>That door says ' + esc(fmt(x.got)) + '.</b> <span>You built ' + esc(fmt(x.n)) + '. Find its door.</span>'; } } },
+    onDone: () => { clearTimeout(autoT); bar.remove(); if (R !== run) return; W.shot('gate'); W.quarterTo(Math.floor(n / 4)); W.kick(0.45); SFX.stone(true); say(LINE('up', RUN_SAY.up));
+      setTimeout(() => { if (R !== run) return; W.shot('wagon'); setTimeout(() => { if (R === run) next(); }, 900); }, 1900); } });
 }
 /* ZOOM AND TRICKS (HoS 2026-12-18): a right first try within FAST_MS of the order coming up (and without How to do it) zooms the crane and earns a trick;
    its name pops by him; a streak name at 3, 6, 10 and 15 in a row (words rotate, never "Grade"); the foreman waves at a big trick */
@@ -716,6 +752,7 @@ $('#world').addEventListener('pointerdown', e => {
   else if (cur.op === 'order') orderTap(i);
 });
 addEventListener('keydown', e => {
+  if (W && W.driving() && e.key === 'Enter') { W.run.pick(); e.preventDefault(); return; }   /* the Delivery Run: Enter rides in at the doors too */
   if (!armed || !inp) return;
   if (/^[0-9]$/.test(e.key) && $('.yd-pad')) { key(e.key); e.preventDefault(); }
   else if (e.key === 'Backspace' && $('.yd-pad')) { key('⌫'); e.preventDefault(); }

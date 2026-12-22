@@ -263,3 +263,15 @@ body.st{background:#f0dcc0;overflow:hidden;height:100vh}
 .yd-lpc{cursor:pointer}
 .yd-lpc.yd-lpon .yd-lpx i{color:#1d7a3a;text-shadow:0 0 6px #b9f5c8}
 .yd-lpc.yd-lpon b{background:#d8f6df;border-radius:6px}
+/* THE DELIVERY RUN (seat G-YARD, run.js): the line at the top while he rides, and the door numbers (crisp DOM labels from the GFX kit) */
+.yd-runbar{position:fixed;left:50%;top:74px;transform:translateX(-50%);z-index:20;max-width:min(92vw,760px);padding:10px 20px;border-radius:18px;background:rgba(255,248,232,.96);border:3px solid #6b4320;box-shadow:0 6px 18px rgba(60,30,5,.25);font:700 clamp(17px,2.2vw,24px) Andika,system-ui,sans-serif;color:#2b1d10;text-align:center;pointer-events:none}
+.yd-runbar b{color:#7a3a0c}
+.yd-runbar span{font-weight:600;color:#4a3420}
+.yd-door{min-width:96px;padding:6px 20px;border-radius:20px;background:#fff3d8;border:6px solid #6b4320;font:900 56px/1.1 Andika,"Trebuchet MS",sans-serif;color:#2b1d10;text-align:center;cursor:pointer;box-shadow:0 6px 0 rgba(60,30,5,.35);transition:background .15s,border-color .15s}
+.yd-door.on{background:#ffe07a;border-color:#a8620e}
+.yd-door.yes{background:#c8f0b4;border-color:#2f7a1e}
+.yd-door.no{background:#ffd9cf;border-color:#c0392b;text-decoration:line-through;text-decoration-color:#c0392b}
+.yd-door.dim{opacity:.55}
+.yd-door.hint{animation:yd-doorhint 1s ease-in-out infinite}
+@keyframes yd-doorhint{0%,100%{box-shadow:0 6px 0 rgba(60,30,5,.35),0 0 0 0 rgba(255,200,60,.0)}50%{box-shadow:0 6px 0 rgba(60,30,5,.35),0 0 0 10px rgba(255,200,60,.75)}}
+@media (prefers-reduced-motion:reduce){.yd-door.hint{animation:none;outline:6px solid #ffc21a}}

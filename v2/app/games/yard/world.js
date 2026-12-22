@@ -13,6 +13,7 @@
 if (document.fonts && document.fonts.load) document.fonts.load('900 40px Andika');   /* rule 13 (FIX2): the words on the boards use Andika, the round a and g; load its bold face before the first board */
 import * as THREE from '../../lib/three.module.min.js';
 import { GLTFLoader } from '../../lib/GLTFLoader.js';
+import { makeRun } from './run.js';
 
 function rnd(seed) { let t = seed >>> 0; return function () { t += 0x6D2B79F5; let r = Math.imul(t ^ (t >>> 15), 1 | t); r ^= r + Math.imul(r ^ (r >>> 7), 61 | r); return ((r ^ (r >>> 14)) >>> 0) / 4294967296; }; }
 function dig(n) { n = Number(n) || 0; return [Math.floor(n / 100) % 10, Math.floor(n / 10) % 10, n % 10]; }
@@ -479,14 +480,16 @@ export async function createYard(canvas) {
     else { if (boyP.head) boyP.head.rotation.z = 0; if (foreP.head) foreP.head.rotation.y = 0; }
     if (Math.random() < dt * 2) emit(DU, -4 + Math.random() * 10, 0.05, -2 + Math.random() * 4, 2, 0.6, 0.3);   /* yard dust drifts */
     stepPool(DU, dt, 0.4); stepPool(GL, dt, 5);
-    /* camera eases to its shot */
+    /* camera eases to its shot; on the Delivery Run (run.js) the kit's chase camera rides behind the wagon instead */
+    if (RUN && RUN.active()) RUN.tick(raw); else {
     cam.pos.lerp(cam.tp, Math.min(1, raw * 2)); cam.look.lerp(cam.tl, Math.min(1, raw * 2.4));
-    camera.position.copy(cam.pos); if (kick > 0) { kick = Math.max(0, kick - raw); const a = kick * 0.5; camera.position.x += Math.sin(t * 70) * a * 0.12; camera.position.y += Math.cos(t * 55) * a * 0.1; } camera.lookAt(cam.look); sky.position.copy(camera.position);
+    camera.position.copy(cam.pos); if (kick > 0) { kick = Math.max(0, kick - raw); const a = kick * 0.5; camera.position.x += Math.sin(t * 70) * a * 0.12; camera.position.y += Math.cos(t * 55) * a * 0.1; } camera.lookAt(cam.look); sky.position.copy(camera.position); }
     renderer.render(scene, camera);
     if (dt > 1 / 22) slowT += dt; else slowT = Math.max(0, slowT - dt * 0.5);
     if (slowT > 2.5 && pr > 0.6) { pr = Math.max(0.6, pr - 0.3); renderer.setPixelRatio(pr); if (pr <= 0.9) renderer.shadowMap.enabled = false; resize(); renderer.render(scene, camera); slowT = 0; }   /* draw again at once: a resize clears the canvas, and on a slow machine the next frame is long (M3 review: a flat beige screen at 390) */
   }
   let cheerK = 0, walk = null, oops = 0, gearLan = false, duskK = 0, wind = 1, find = null, DAY = DAYS.B, cheer = 0, talk = 0, kick = 0, SFX_FALL = () => {};
+  const RUN = makeRun({ scene, camera, TL, paint, makeWagon, makeLoad, box, stoneM, gl, canvas });   /* THE DELIVERY RUN (seat G-YARD) */
   requestAnimationFrame(loop);
 
   const proj = new THREE.Vector3();
@@ -533,6 +536,8 @@ export async function createYard(canvas) {
     count() { return wagons.length; },
     busy() { return !!lift; },
     stats() { return { pr, stones: laid.length, wagons: wagons.map(w => w.n) }; },
+    /* THE DELIVERY RUN: he rides the full wagon down the hill road to the new house (run.js); the yard camera comes back after it */
+    drive(o) { const done = o.onDone; return RUN.start(Object.assign({}, o, { onDone: r => { resize(); cam.pos.copy(cam.tp); if (done) done(r); } })); }, driving() { return RUN.active(); }, run: RUN,
     /* RULES 15: what his miss shows (the test reads it): ghosts where pieces are missing, extras that fell off */
     crate: crateShow, crateFill, crateFx() { return crate && crate.fx; },
     missFx() { const o = { ghosts: 0, extras: 0, fallen: 0, marks: 0, signs: wagons.filter(w => w.wrongSeen).length }; if (crate && crate.fx) ['ghosts', 'extras', 'fallen', 'marks'].forEach(k => { o[k] += crate.fx[k]; }); wagons.forEach(w => ((w.load && w.load.userData.fx) || []).forEach(f => { if (f.k === 'mark') { o.marks++; return; } if (f.k === 'ghost') o.ghosts++; else { o.extras++; if (f.done) o.fallen++; } })); return o; },
