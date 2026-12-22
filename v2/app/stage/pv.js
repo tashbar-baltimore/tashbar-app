@@ -69,6 +69,14 @@
     draw(); return { get: function () { return v.slice(); }, set: function (n) { v = n.slice(); draw(); } };
   };
 
+  /* PV.workOn(it, sel) (G4-FIX 2026-12-22, check S1): it.on = [x0, y0, x1, y1] in % of the scene picture (the order sheet, the packing
+     list): the written work (sel: the long division, the two rows, the answer line) moves onto that place in the picture, shrunk to fit;
+     the keypad and the step line stay in the task card. Under 700 px the work stays in the card (too small to read on a phone). */
+  PV.workOn = function (it, sel) { var host = $('#pvspots'), el = typeof sel === 'string' ? $('#w ' + sel) : sel;   /* sel: a selector inside #w, or the element itself (L68-REST: the expr line) */ if (!it.on || !host || !el || window.innerWidth < 700) return;
+    var b = it.on; host.innerHTML = '<div class="pv-onwork" style="left:' + b[0] + '%;top:' + b[1] + '%;width:' + (b[2] - b[0]) + '%;height:' + (b[3] - b[1]) + '%"><div class="pv-onin"></div></div>';
+    var box = $('#pvspots .pv-onwork'), inn = $('#pvspots .pv-onin'); inn.appendChild(el); if ($('#pvsc')) $('#pvsc').classList.add('asking');
+    var k = Math.min(1, (box.clientWidth - 6) / Math.max(1, inn.offsetWidth), (box.clientHeight - 6) / Math.max(1, inn.offsetHeight)); inn.style.transform = 'translate(-50%, -50%) scale(' + k.toFixed(3) + ')'; };
+
   /* THE PLACE CHART + KEYPAD: digits fill from the left; tap a place to fix it. */
   PV.chart = function (host, places, onCheck, o) {
     o = o || {}; var names = places === 2 ? ['tens', 'ones'] : places > 3 ? PV.PLACES10.slice(10 - places) : PV.PLACE, d = [], cur = 0;
@@ -1355,7 +1363,8 @@
             if (last) { finish(!xbad && val === it.n, val, el, it.why); return; }
             xget(xt, xsel.slice(0, -1))[xsel.slice(-1)] = want; xsel = null; STAGE.tone([[700, .05, .08, 'sine']]); drawX(); }, 6, { neg: it.neg }); }; });
       };
-      drawX(); return;
+      drawX(); if (it.on) PV.workOn(it, $('#xe'));   /* it.on (L68-REST 2026-12-22, check S1): the expression is written on its place in the scene (the market sign); the keypad stays in the card */
+      return;
     }
     if (it.kind === 'barq') {   /* THE BAR MODEL WITH A LETTER (Grade 4): it.top = the whole bar (a number or the letter), it.parts = the parts below (numbers or the letter);
          he taps the sign that finds the letter (it.op, from it.a and it.b), then writes it. it.L = the letter (default n). */
@@ -1403,13 +1412,6 @@
       };
       drawM(); return;
     }
-    /* PV.workOn(it, sel) (G4-FIX 2026-12-22, check S1): it.on = [x0, y0, x1, y1] in % of the scene picture (the order sheet, the packing
-       list): the written work (sel: the long division, the two rows, the answer line) moves onto that place in the picture, shrunk to fit;
-       the keypad and the step line stay in the task card. Under 700 px the work stays in the card (too small to read on a phone). */
-    PV.workOn = function (it, sel) { var host = $('#pvspots'), el = $('#w ' + sel); if (!it.on || !host || !el || window.innerWidth < 700) return;
-      var b = it.on; host.innerHTML = '<div class="pv-onwork" style="left:' + b[0] + '%;top:' + b[1] + '%;width:' + (b[2] - b[0]) + '%;height:' + (b[3] - b[1]) + '%"><div class="pv-onin"></div></div>';
-      var box = $('#pvspots .pv-onwork'), inn = $('#pvspots .pv-onin'); inn.appendChild(el); if ($('#pvsc')) $('#pvsc').classList.add('asking');
-      var k = Math.min(1, (box.clientWidth - 6) / Math.max(1, inn.offsetWidth), (box.clientHeight - 6) / Math.max(1, inn.offsetHeight)); inn.style.transform = 'translate(-50%, -50%) scale(' + k.toFixed(3) + ')'; };
     if (it.kind === 'mul2') {   /* MULTIPLY BY 2 DIGITS, the standard way (Grade 5): it.a (2-4 digits) × it.b (2 digits). Row 1: a × the ones digit; row 2: a × the tens
          (a 0 holds the ones place); then he adds the two rows. it._steps = row 1, row 2, the total. */
       var mo = it.b % 10, mt = it.b - mo, mr = [it.a * mo, it.a * mt], mv = [], mi = 0, mbuf = '', mbad = false;
