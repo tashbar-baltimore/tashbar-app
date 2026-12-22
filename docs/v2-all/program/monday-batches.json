@@ -1,6 +1,6 @@
 [
  {
-  "id": "MK-FIX",
+  "id": "MK-FIX-WS1-CONNEC",
   "sn": "Math",
   "g": "K",
   "m": "FIX",
@@ -8,8 +8,8 @@
   "ids": [
    "g0-math/say10"
   ],
-  "owner": "L-K1 session_01XZmJ1f9wT8uuWy1pRr3bZT",
-  "rev": "L-23 (fresh reviewer agent)",
+  "owner": "WS1-CONNEC",
+  "rev": "WS4",
   "due": "2026-12-25"
  },
  {
