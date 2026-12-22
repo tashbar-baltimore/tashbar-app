@@ -11,7 +11,7 @@
 var T = GR.tap, B = GR.build, So = GR.sort, P = GR.pick, W = GR.who, F = GR.find;
 var S = function (t) { return '<p class="spsent">' + t + '</p>'; };
 var HIT = ['he', 'it', 'they'];
-var BOLD = 'What can take the place of the bold?';
+var BOLD = 'Which word can take the place of the <b>bold</b> words?';
 GRU({
   id: 'gr-g2-22', code: 'GRAM.L02.21',
   skill: 'I can use a pronoun for a noun.',
