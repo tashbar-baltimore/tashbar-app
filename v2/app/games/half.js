@@ -482,6 +482,7 @@
     'grammar/g5-47': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L05.38', does: "can the clause stand alone?" },
     'grammar/g5-48': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L05.39', does: "commas around an appositive" },
     'grammar/g5-49': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L05.40', does: "clause or phrase" },
+    'grammar/g5-58': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L05.47', does: "find the adverb: the word that tells how, when or where about the verb" },
     'grammar/g5-57': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L05.46', does: "better or best, worse or worst, by how many things" },
     'grammar/g5-56': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L05.45', does: "the right way to compare: more or most for long words, -er or -est for short ones, never both" },
     'grammar/g5-55': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L05.44', does: "the -er word for two things or the -est word for three or more, spelled right" },
