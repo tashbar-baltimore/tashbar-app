@@ -36,10 +36,37 @@
   var copy = function (it) { var o = JSON.parse(JSON.stringify(it)); delete o.tiles; delete o.want; return o; };
   /* draw from a pool without repeats until it runs out */
   var bag = function (pool) { var left = []; return function () { if (!left.length) left = PV.shuf(pool.map(function (_, i) { return i; })); return copy(pool[left.pop()]); }; };
+  /* THE SCENE IS THE LESSON (HoS 2026-12-20, LESSON-STAGE.md section 0, MISTAKES S1): the kinds where he works on the sentence itself
+     (taps its words where they stand, builds it from tiles, sorts it), not a row of finished sentences to pick from */
+  var ACTK = /^(findall|wbuild|sort|scene)$/;
+  /* where the 'pick from a row' slots go among n slots: spread out from the end, first only when all are */
+  var pickAt = function (n, np) { var at = {}; for (var j = 0; j < np; j++) at[n - 1 - Math.floor(j * n / np)] = 1; return at; };
+  /* the practice ladder and the check draw so that at least two of every three questions are acts, as far as the lesson has them:
+     each slot is an act slot or a choice slot (the same slot is the same sort of question every time, so the count is honest).
+     A level keeps one choice question in its slots when it has any (the choice questions teach too); a lesson with too few acts
+     gets as many as it has. */
+  var planOf = function (C) {
+    var lv = [C.L1, C.L2, C.L3].map(function (pool) { var a = pool.filter(function (it) { return ACTK.test(it.kind); }).length; return { pool: pool, a: a, p: pool.length - a }; });
+    var n = C.per || 4, ca = C.check.filter(function (it) { return ACTK.test(it.kind); }).length, cp = C.check.length - ca;
+    lv.forEach(function (l) { l.na = Math.min(l.a, Math.max(Math.ceil(n * 2 / 3), n - l.p)); });
+    var cna = Math.min(ca, Math.max(4, 6 - cp)), want = Math.ceil((3 * n + 6) * 2 / 3), got = function () { return lv.reduce(function (s, l) { return s + l.na; }, cna); };
+    lv.forEach(function (l) { while (got() < want && l.na < Math.min(l.a, n)) l.na++; });   /* too few acts in one level: more from another, if it has them */
+    while (got() < want && cna < Math.min(ca, 6)) cna++;
+    return { n: n, lv: lv, cna: cna };
+  };
+  var split2 = function (pool) { var A = [], P = []; pool.forEach(function (it) { (ACTK.test(it.kind) ? A : P).push(it); }); return { A: A, P: P }; };
+  var gen = function (l, n) { var s = split2(l.pool), bA = s.A.length ? bag(s.A) : null, bP = s.P.length ? bag(s.P) : null, at = pickAt(n, n - l.na);
+    return function (k) { if (k === undefined) return (bA || bP)();   /* the mixed review: today's skill, as an act when there is one */
+      return (at[k % n] && bP ? bP : bA || bP)(); }; };
+  /* the sentence wall grows in the scene: two rows of bricks along the bottom of the story picture, one for each first-try right answer */
+  var WALL = { pieces: ['/pics/m2-cut-brick.webp'], size: 9, n: 24, at: (function () { var a = []; for (var i = 0; i < 24; i++) a.push([4.6 + (i % 12) * 8.25, 94 - Math.floor(i / 12) * 7, 0]); return a; })() };
 
   window.GRU = function (C) {
     /* C.alt = { 'Eli and Shmuli sold plums.': ['Shmuli and Eli sold plums.'] }: other right orders for a built sentence */
     (function walk(o) { if (!o || typeof o !== 'object') return; if (o.kind === 'wbuild' && C.alt && C.alt[o.n]) o.alt = (o.alt || []).concat(C.alt[o.n]); if (o.kind === 'wbuild' && C.alt2 && C.alt2[o.n]) o.alt = (o.alt || []).concat(C.alt2[o.n]);   /* alt2: other right orders found by CHECK2 (docs/v2-all/program/tworight.js) */ for (var k in o) if (k !== 'alt') walk(o[k]); })(C);
+    /* the scene: the lesson's story picture (C.hook.pic) stays beside every task (above it on a phone) and the sentence wall grows in it;
+       C.scene: a lesson's own { pic, alt, grows }; C.scene = false and C.look = { why } for a lesson a scene does not fit */
+    var SC = C.scene === false ? {} : Object.assign({ pic: C.hook.pic, alt: C.hook.alt, grows: WALL }, C.scene || {});
     var S = [], H = function (t) { return '<p style="margin:0 0 4px;font-weight:800;color:' + (t[1] || '#2c6aad') + '">' + t[0] + '</p>'; };
     var seq = function (sc, items, label, color, after, each) { var i = 0, one = function () { if (i >= items.length) { after(); return; }
       PV.ask(sc, copy(items[i]), 'learn', function (ok, it, ans) { if (each) each(items[i], i, ans); i++; one(); }, { head: H([label + ' · ' + (i + 1) + ' of ' + items.length, color]) }); }; one(); };
@@ -69,11 +96,11 @@
     } }); });
     C.we.forEach(function (it, i) { S.push({ id: 'we' + (i + 1), sec: 'together', label: it.kind === 'who' ? 'Together · Who\'s right?' : 'Together', run: function (sc) {
       if (it.hint) PV.nextHint = [it.hint, i > 0]; var c = copy(it); delete c.hint; PV.ask(sc, c, 'learn', PV.go); } }); });
-    var L = [C.L1, C.L2, C.L3].map(bag);
+    var PL = planOf(C), L = PL.lv.map(function (l) { return gen(l, PL.n); });
     S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, C.levels.map(function (nm, j) { return { name: nm, n: C.per || 4, gen: L[j] }; }), PV.go); } });   /* C.per (3L4, backward-safe): items per level; Level 6 uses 5, so the ladder is 15 (RULES AIM FOR, Grades 6-8) */
     /* THE BIG MOMENT: a boy's note; each step fixes one line, and the fixed lines are what he made */
     S.push({ id: 'big', sec: 'build', label: C.big.label, run: function (sc) {
-      var note = '<div class="story"><img src="' + C.big.pic + '" alt="' + C.big.alt + '"><div>' + C.big.lines.map(function (l) { return '<p>' + l + '</p>'; }).join('') + '</div></div>';
+      var note = '<div class="story">' + (SC.pic === C.big.pic || !SC.pic ? '<img src="' + C.big.pic + '" alt="' + C.big.alt + '">' : '') + '<div>' + C.big.lines.map(function (l) { return '<p>' + l + '</p>'; }).join('') + '</div></div>';
       var steps = C.big.steps.map(function (st, i) { st = copy(st); if (!st.show && st.from) st.show = '<p class="spsent">The note says: <b>' + st.from + '</b></p>'; if (!i) st.show = note + (st.show || ''); return st; });
       seq(sc, steps, C.big.label, '#b5651d', PV.go, function (st, i, ans) { if (st.to) PV.log.product.push({ from: st.from, to: st.to === '*' ? (typeof ans === 'string' ? ans : st.n) : st.to }); });   /* to: '*' = his own line, as he built it */
     } });
@@ -83,19 +110,25 @@
         var fx = copy(o.fix); if (!fx.show) fx.show = '<p class="spsent">' + o.wrote + '</p>'; PV.ask(sc, fx, 'learn', PV.go); });
     } });
     S.push({ id: 'mixed', sec: 'mixed', label: 'Mixed review', run: function (sc) { var m = C.mixed; seq(sc, [L[1](), m[0], L[2](), m[1], m[2]], 'Mixed review', '#2c6aad', PV.go); } });   /* today's skill twice, earlier lessons three times (review 1) */
-    var stars = 1, ck = PV.shuf(C.check.map(function (_, i) { return i; })), set = 0;
-    var checkSet = function () { var a = ck.slice((set % 2) * 6, (set % 2) * 6 + 6); set++; return a.map(function (i) { var c = copy(C.check[i]); delete c.hint; return c; }); };
+    /* the check: set A (everyone sees it) gets its acts first; set B (after a miss and a reteach) the questions left; a short list fills up from the start */
+    var stars = 1, cs = split2(C.check), set = 0, sets;
+    var deal = function () { var cA = PV.shuf(cs.A.slice()), cP = PV.shuf(cs.P.slice());   /* a fresh deal for each pair of sets */
+      return [PL.cna, Math.min(cA.length - PL.cna, 6)].map(function (na, h) { na = Math.max(0, Math.min(na, cA.length)); if (!cP.length) na = 6;
+        var at = pickAt(6, 6 - na), ia = h ? PL.cna : 0, ip = h ? 6 - PL.cna : 0, a = [];
+        for (var j = 0; j < 6; j++) a.push(at[j] ? cP[ip++ % cP.length] : cA[ia++ % cA.length]);
+        return a; }); };
+    var checkSet = function () { if (set % 2 === 0) sets = deal(); var a = sets[set % 2]; set++; return a.map(function (it) { var c = copy(it); delete c.hint; return c; }); };
     S.push({ id: 'check', sec: 'check', label: 'Check', run: function (sc) {
       PV.show(sc, STAGE.say('Now the <em>check</em>. No hints.') + '<p style="font-size:22px">6 questions. Get 5 right to pass.</p>');
       PV.next('Start', function () { PV.check(sc, checkSet, function (st) { stars = st; PV.go(); }); });
     } });
     S.push({ id: 'done', sec: 'done', label: 'Done', run: function (sc) {
-      PV.show(sc, STAGE.say(C.done.say) + '<div class="donepic"><img src="' + C.done.pic + '" alt="' + C.done.alt + '"><div>' + STAGE.finish(stars) + '</div></div>' +
+      PV.show(sc, STAGE.say(C.done.say) + '<div class="donepic">' + (SC.pic ? '<div class="donesc">' + PV.sceneHtml() + '</div>' : '<img src="' + C.done.pic + '" alt="' + C.done.alt + '">') + '<div>'   /* the end: his finished wall in the story picture */ + STAGE.finish(stars) + '</div></div>' +
         '<p style="font-size:20px;text-align:center;margin:0 0 8px"><b>' + C.done.made + '</b></p><div class="product">' +
         PV.log.product.map(function (o) { return '<div class="slip">' + (o.from ? '<s>' + o.from + '</s>' : '') + '<b>' + o.to + '</b></div>'; }).join('') + '</div>' +
         '<div class="home">🏠 <b>At home:</b> ' + C.done.home + '</div>');
       window.__pv.done = true;
     } });
-    window.addEventListener('DOMContentLoaded', function () { PV.run({ id: C.id, shufPicks: C.shufPicks !== false, /* MONDAY 2026-12-22: every grammar lesson shuffles its choices (MISTAKES 3c in 40 lessons); a unit sets shufPicks: false to keep an order */ skill: C.skill, builds: C.builds, game: C.game, grower: C.grower || { label: 'Sentence wall', slots: 40 }, photos: C.photos || [], guide: C.guide, screens: S }); });
+    window.addEventListener('DOMContentLoaded', function () { PV.run({ id: C.id, shufPicks: C.shufPicks !== false, /* MONDAY 2026-12-22: every grammar lesson shuffles its choices (MISTAKES 3c in 40 lessons); a unit sets shufPicks: false to keep an order */ skill: C.skill, builds: C.builds, game: C.game, grower: C.grower || { label: 'Sentence wall', slots: 40 }, scene: SC.pic ? SC : undefined, look: C.look, photos: C.photos || [], guide: C.guide, screens: S }); });
   };
 })();

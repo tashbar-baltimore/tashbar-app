@@ -70,12 +70,12 @@ GRU({
     T('Before the sun rose, Avrumi woke up.', ['Before', 'the', 'sun', 'rose'], PART, '<b>Before the sun rose</b> is not done by itself.')
   ],
   L2: [
-    P(WD, '<b>Tzvi Hirsch slid down the hill ___ he chased his cap.</b>', ['until', 'because', 'if'], 1, 'Why did he slide? He chased his cap: <b>because</b>.'),
+    P(WD, '<b>Tzvi Hirsch slid down the hill ___ he chased his cap.</b>', ['until', 'because', 'without'], 1, 'Why did he slide? He chased his cap: <b>because</b>.'),
     P(WD, '<b>We will be safe ___ we stay together.</b>', ['if', 'until', 'but'], 0, 'Safe, but only if we stay together: <b>if</b>.'),
-    P(WD, '<b>The map tore ___ it was soaking wet.</b>', ['because', 'until', 'but'], 0, 'Why did it tear? It was wet: <b>because</b>.'),
-    P(WD, '<b>Dovid shouted with joy ___ he saw the arrow.</b>', ['but', 'when', 'or'], 1, 'At the time he saw it: <b>when</b>. <b>But</b> makes no sense here.'),
+    P(WD, '<b>The map tore ___ it was soaking wet.</b>', ['because', 'until', 'without'], 0, 'Why did it tear? It was wet: <b>because</b>.'),
+    P(WD, '<b>Dovid shouted with joy ___ he saw the arrow.</b>', ['but', 'when', 'unless'], 1, 'At the time he saw it: <b>when</b>. <b>But</b> makes no sense here.'),
     P(WD, '<b>Wait here ___ the ranger comes.</b>', ['until', 'but', 'because'], 0, 'Wait up to the time he comes: <b>until</b>. <b>But</b> makes no sense here.'),
-    P(WD, '<b>The boys whispered ___ Avrumi drew a new map.</b>', ['if', 'while', 'or'], 1, 'At the same time: <b>while</b>.')
+    P(WD, '<b>The boys whispered ___ Avrumi drew a new map.</b>', ['if', 'while', 'unless'], 1, 'At the same time: <b>while</b>.')
   ],
   L3: [
     B('Because the trail was dark, the boys stayed put.', 'Move the because part to the front.', 'The because part comes first, so a comma goes after it.', [], { show: '<p class="spsent">The boys stayed put because the trail was dark.</p>' }),
@@ -106,7 +106,7 @@ GRU({
   check: [
     T('Until the sun rose, Avrumi kept watch.', ['Until', 'the', 'sun', 'rose'], PART, 'It cannot stand alone: <b>Until the sun rose</b>.'),
     T('Scout wagged his tail when he saw the boys.', ['when', 'he', 'saw', 'the', 'boys'], PART, 'It cannot stand alone: <b>when he saw the boys</b>.'),
-    P(WD, '<b>The boys were hungry ___ they had not eaten.</b>', ['because', 'until', 'but'], 0, 'Why were they hungry? They had not eaten: <b>because</b>.'),
+    P(WD, '<b>The boys were hungry ___ they had not eaten.</b>', ['because', 'until', 'without'], 0, 'Why were they hungry? They had not eaten: <b>because</b>.'),
     P(WD, '<b>Blow the whistle three times ___ you are lost.</b>', ['until', 'if', 'but'], 1, 'Only when you are lost: <b>if</b>.'),
     P('Which one has the comma right?', '', ['While Avrumi slept, Tzvi Hirsch kept watch.', 'While Avrumi slept Tzvi Hirsch, kept watch.', 'While, Avrumi slept Tzvi Hirsch kept watch.'], 0, 'The while part comes first, so the comma goes after it: <b>slept,</b>'),
     P(CC, '<b>Avrumi slept, and Tzvi Hirsch kept watch.</b>', CX, 1, 'Both parts can stand alone: <b>compound</b>.', { keep: true }),
