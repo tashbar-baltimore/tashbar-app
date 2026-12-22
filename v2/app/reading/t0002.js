@@ -65,7 +65,7 @@ RDU({
     T('Abba can bake. Hop can sniff!', ['bake'], TAP1, 'b, a, k, e: <b>bake</b>. The e is quiet.', { hint: 'Find the word that ends in e.' })
   ],
   levels: ['Try it'],
-  /* find the quiet e words in the book */
+  /* find the quiet e words: lines like the book's (Hop ate the cake is a new line) */
   L1: [
     T('Shmuli and Abba bake a cake.', ['bake', 'cake'], TAP2, 'The quiet e: <b>bake</b>, <b>cake</b>.'),
     T('Hop ate the cake!', ['ate', 'cake'], TAP2, 'The quiet e: <b>ate</b>, <b>cake</b>.'),
