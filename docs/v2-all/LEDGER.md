@@ -20,7 +20,7 @@ Seats are from STATUS.md (sections F, H). Grammar, Writing, Science, History and
 | Math | 7 | 13 | 13 | 10 | 13 | 13 | 13 | 13 | L-68 |
 | Math | 8 | 17 | 17 | 15 | 17 | 17 | 17 | 17 | L-68 |
 | Word Study and Spelling | K | 46 | 46 | 0 | 0 | 46 | 0 | 15 | WS1 |
-| Word Study and Spelling | 1 | 23 | 23 | 21 | 21 | 23 | 23 | 21 | WS1 |
+| Word Study and Spelling | 1 | 23 | 23 | 21 | 21 | 23 | 23 | 23 | WS1 |
 | Word Study and Spelling | 2 | 30 | 30 | 30 | 30 | 30 | 30 | 30 | WS2 |
 | Word Study and Spelling | 3 | 28 | 28 | 0 | 0 | 28 | 0 | 0 | WS3 |
 | Word Study and Spelling | 4 | 28 | 28 | 28 | 28 | 28 | 28 | 28 | WS4 |
@@ -46,7 +46,7 @@ Seats are from STATUS.md (sections F, H). Grammar, Writing, Science, History and
 | Science (Niflaos HaBorei) | 1-8 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | no seat yet |
 | History and geography | 2-8 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | no seat yet |
 | Financial literacy | 6-8 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | no seat yet |
-| **All** | | **781** | **737** | **440** | **542** | **730** | **584** | **595** | |
+| **All** | | **781** | **737** | **440** | **542** | **730** | **584** | **597** | |
 
 ## MONDAY: what is left in every required unit (finish 2026-12-28)
 
@@ -495,8 +495,8 @@ Required: Math, Word Study and Spelling, Grammar, capitals and punctuation, Read
 | WS.G1.U15 | r-controlled vowels | `/g1-words/ws15.html` | yes | meets | yes, none below 3 | yes: Snowline | yes | yes (robot, 2026-12-21) | **VERIFY (checks)** | rules pass at 851da40f6 is stale (ws15.js changed); play at dca802540 is stale | a person looks at 1366 and phone size | WS1 |
 | WS.G1.U16 | Diphthongs ou, ow, oi, oy | `/g1-words/ws16.html` | yes | meets | yes, none below 3 | yes: Snowline | yes | yes (robot, 2026-12-21) | **VERIFY (checks)** | rules pass at 851da40f6 is stale (ws16.js changed); play at dca802540 is stale | a person looks at 1366 and phone size | WS1 |
 | WS.G1.U16B | oo (moon, book) | `/g1-words/ws16b.html` | yes | meets | yes, none below 3 | yes: Snowline | yes | yes (robot, 2026-12-21) | **VERIFY (checks)** | rules pass at 10a8c811c is stale (ws16b.js changed); play at dca802540 is stale | a person looks at 1366 and phone size | WS1 |
-| WS.G1.R22 | two-part words (sunset, napkin) | `/g1-words/parts.html` | yes | FAILS 1: NEVER BEND independent review, no score below 3: none yet | missing or below 3 | yes: Snowline | yes | — | **FIX** | FAILS 1: NEVER BEND independent review, no score below 3: none yet | fix the rules it fails | WS1 |
-| WS.G1.R23 | endings -s, -ing, -ed | `/g1-words/ends.html` | yes | FAILS 1: NEVER BEND independent review, no score below 3: none yet | missing or below 3 | yes: Snowline | yes | — | **FIX** | FAILS 1: NEVER BEND independent review, no score below 3: none yet | fix the rules it fails | WS1 |
+| WS.G1.R22 | two-part words (sunset, napkin) | `/g1-words/parts.html` | yes | FAILS 1: NEVER BEND independent review, no score below 3: none yet | missing or below 3 | yes: Snowline | yes | yes (robot, 2026-12-22) | **FIX** | FAILS 1: NEVER BEND independent review, no score below 3: none yet | fix the rules it fails | WS1 |
+| WS.G1.R23 | endings -s, -ing, -ed | `/g1-words/ends.html` | yes | FAILS 1: NEVER BEND independent review, no score below 3: none yet | missing or below 3 | yes: Snowline | yes | yes (robot, 2026-12-22) | **FIX** | FAILS 1: NEVER BEND independent review, no score below 3: none yet | fix the rules it fails | WS1 |
 
 ## Word Study and Spelling, Grade 2
 
