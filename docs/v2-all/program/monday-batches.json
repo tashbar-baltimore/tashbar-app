@@ -176,40 +176,15 @@
   "id": "M6-VERIFY-M678-S1",
   "sn": "Math",
   "g": "6",
-  "m": "VERIFY (checks)",
-  "n": 1,
-  "ids": [
-   "g6-math/dec7"
-  ],
-  "owner": "M678-S1",
-  "rev": "COORD",
-  "due": "2026-12-26"
- },
- {
-  "id": "M6-VERIFY-M678-S1",
-  "sn": "Math",
-  "g": "6",
   "m": "VERIFY (look)",
-  "n": 1,
+  "n": 2,
   "ids": [
+   "g6-math/dec7",
    "g6-math/gcf7"
   ],
   "owner": "M678-S1",
   "rev": "COORD",
   "due": "2026-12-27"
- },
- {
-  "id": "M7-VERIFY-M678-S1",
-  "sn": "Math",
-  "g": "7",
-  "m": "VERIFY (checks)",
-  "n": 1,
-  "ids": [
-   "g7-math/dec8"
-  ],
-  "owner": "M678-S1",
-  "rev": "COORD",
-  "due": "2026-12-26"
  },
  {
   "id": "M7-VERIFY-L68-REST",
