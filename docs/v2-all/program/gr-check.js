@@ -2,7 +2,7 @@
 const fs=require('fs'),vm=require('vm'),path=require('path');
 const dir=process.argv[2];
 for(const n of process.argv.slice(3)){
-  const ctx={window:{addEventListener(){}},PV:{},STAGE:{},console};ctx.window.PV=ctx.PV;
+  const ctx={document:{createElement:()=>({}),head:{appendChild(){}},documentElement:{appendChild(){},classList:{add(){}}}},window:{addEventListener(){}},PV:{},STAGE:{},console};ctx.window.PV=ctx.PV;
   vm.createContext(ctx);
   vm.runInContext(fs.readFileSync(path.join(dir,'gr-unit.js'),'utf8').replace(/window\./g,'this.'),ctx);
   let C; ctx.GRU=c=>{C=c};

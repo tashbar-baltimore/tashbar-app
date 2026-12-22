@@ -589,6 +589,7 @@
     'grammar/g5-40': { game: 'case', name: 'The Case Files', skill: 'MECH.L05.07', does: "short forms: Mr. and Dr., initials, a.m. and p.m." },
     'grammar/g5-42': { game: 'case', name: 'The Case Files', skill: 'MECH.L05.08', does: "the owner's apostrophe for one or more, and -self words" },
     'grammar/g5-45': { game: 'case', name: 'The Case Files', skill: 'MECH.L05.09', does: "capitals and end marks in our poem, and capitals in its title" },
+    'grammar/g5-23': { game: 'case', name: 'The Case Files', skill: 'MECH.L05.04', does: "capitals in a title; commas in the date, the greeting and the closing of a letter" },
     'grammar/g5-54': { game: 'case', name: 'The Case Files', skill: 'MECH.L05.11', does: "capitals for the first word, names, places, days, months and a title with a name; the right end mark" },
     'grammar/g5-51': { game: 'case', name: 'The Case Files', skill: 'MECH.L05.10', does: "a comma after a clause that comes first; none when it comes last" },
     'grammar/g6-1': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L06.01', does: "sorts sentences into statement, question, command and exclamation by their job" },

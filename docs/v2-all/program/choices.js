@@ -20,7 +20,7 @@ for (const d of fs.readdirSync(APP)) {
 let total = 0, warn = 0; const out = [], byPage = {};   /* --json: { 'grammar/g2-1': { two: [...], never: [...] } } for audit.py */
 for (const f of files) {
   const src = fs.readFileSync(f, 'utf8'); let C = null;
-  const ctx = { console, window: {}, PV: { pick: a => a[0], rnd: a => a, shuf: a => a }, STAGE: {} };
+  const ctx = { console, document:{createElement:()=>({}),head:{appendChild(){}},documentElement:{appendChild(){},classList:{add(){}}}}, window: {}, PV: { pick: a => a[0], rnd: a => a, shuf: a => a }, STAGE: {} };
   ctx.GRU = ctx.WSU = ctx.L1U = c => { C = c; }; ctx.window.GRU = ctx.GRU; ctx.window.WSU = ctx.WSU; ctx.window.L1U = ctx.L1U;
   try { vm.createContext(ctx);
     const mk = path.join(path.dirname(f), '..', 'grammar', 'gr-unit.js');   /* grammar data uses the maker's helpers (GR.*) */
