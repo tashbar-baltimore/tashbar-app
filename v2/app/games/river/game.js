@@ -400,7 +400,7 @@ function finish() {
     '<p class="rv-res">' + ok + ' of ' + n + ' ropes right on the first try' + (r.best >= 4 ? ' · best: ' + Math.min(r.best, n) + ' in a row' : '') + '.</p>' +
     '<p class="rv-res2">' + (pass ? 'You passed ' + esc(L.name) + '. The boat goes on!' : 'Get ' + need + ' of ' + n + ' right to pass. Ride it again!') + '</p>' +
     '<p class="rv-chal' + (rec ? ' done' : '') + '">' + (rec && hadTime ? '⏱ New best time! ' + clockOf(secs) : rec ? '⏱ Your time: ' + clockOf(secs) + '. Beat it next ride!' : '⏱ Time: ' + clockOf(secs) + (old.time ? ' · your best: ' + clockOf(old.time) : '')) +
-      (r.flown ? ' · straight through without stopping: ' + r.flown : '') + (r.dodges ? ' · rocks missed: ' + r.dodges : '') + '</p>' +
+      (r.flown ? ' · ropes you rowed right through: ' + r.flown : '') + (r.dodges ? ' · rocks you steered around: ' + r.dodges : '') + '</p>' +
     (r.rapids ? '<p class="rv-chal' + (r.rapids.won ? ' done' : '') + '">' + (r.rapids.won ? '✓ You got through the fast water.' : 'The fast water was too hard this time. Try again next run!') + '</p>' : '') +
     (r.crates ? '<p class="rv-chal done">Crates for the shul: ' + r.crates + (r.skips ? ' · crates you let go by: ' + r.skips : '') + '</p>' : '') +
     (dayDone && !FROM ? '<p class="rv-chal done">That is today’s river. Well done! Come back tomorrow.</p>' : '') +
