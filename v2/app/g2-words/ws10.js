@@ -56,7 +56,7 @@ WSU({
 "shred": "We ___ the cheese for the dish."
 },
 "CLUE": {
-"strange": "not like what you know",
+"strange": "odd, not like the rest",
 "shred": "to cut into strips",
 "split": "to cut in two",
 "scrape": "to rub mud off a mat",

@@ -48,7 +48,7 @@ WSU({
 "unit": "We did a ___ on time in math.",
 "menu": "Pick a dish from the ___.",
 "few": "I have a ___ dimes.",
-"cute": "The lamb is ___.",
+"cute": "The cub is ___.",
 "cube": "An ice ___ is cold.",
 "fumes": "The car makes ___.",
 "mew": "The cat will ___ for milk.",
