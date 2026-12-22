@@ -619,7 +619,7 @@
   "due": "2026-12-27"
  },
  {
-  "id": "WS3-VERIFY",
+  "id": "WS3-VERIFY-WS3-VER",
   "sn": "Word Study and Spelling",
   "g": "3",
   "m": "VERIFY (checks)",
@@ -654,8 +654,8 @@
    "g3-words/ws27",
    "g3-words/ws28"
   ],
-  "owner": "WS3 session_01MRZDZMAPpXnwDoENcex7qi",
-  "rev": "WS4 (fresh reviewer agent)",
+  "owner": "WS3-VER",
+  "rev": "WS4",
   "due": "2026-12-26"
  },
  {
@@ -1141,6 +1141,30 @@
   "due": "2026-12-25"
  },
  {
+  "id": "GR5-FIX-G5-TAIL",
+  "sn": "Grammar, capitals and punctuation",
+  "g": "5",
+  "m": "FIX",
+  "n": 12,
+  "ids": [
+   "grammar/g5-19",
+   "grammar/g5-20",
+   "grammar/g5-21",
+   "grammar/g5-22",
+   "grammar/g5-23",
+   "grammar/g5-24",
+   "grammar/g5-25",
+   "grammar/g5-50",
+   "grammar/g5-51",
+   "grammar/g5-52",
+   "grammar/g5-53",
+   "grammar/g5-54"
+  ],
+  "owner": "G5-TAIL",
+  "rev": "COORD",
+  "due": "2026-12-25"
+ },
+ {
   "id": "GR5-VERIFY",
   "sn": "Grammar, capitals and punctuation",
   "g": "5",
@@ -1160,23 +1184,11 @@
   "sn": "Grammar, capitals and punctuation",
   "g": "5",
   "m": "VERIFY (checks)",
-  "n": 15,
+  "n": 3,
   "ids": [
-   "grammar/g5-19",
-   "grammar/g5-20",
-   "grammar/g5-21",
-   "grammar/g5-22",
-   "grammar/g5-23",
-   "grammar/g5-24",
-   "grammar/g5-25",
    "grammar/g5-26",
    "grammar/g5-27",
-   "grammar/g5-28",
-   "grammar/g5-50",
-   "grammar/g5-51",
-   "grammar/g5-52",
-   "grammar/g5-53",
-   "grammar/g5-54"
+   "grammar/g5-28"
   ],
   "owner": "G5-TAIL",
   "rev": "COORD",
