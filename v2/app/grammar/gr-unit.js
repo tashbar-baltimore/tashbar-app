@@ -33,13 +33,69 @@
   /* words that keep their capital anywhere in a sentence: a small first-word tile (or card) must not give the answer away (review 1) */
   var NAMES = /^(?!Is$)(I|Abba|Zeidy|Gavriel|Ephraim|Menashe|Eli|Shmuli|Dovid|Dov|Shaul|Moshe|Yossi|Avi|Chaim|Naftali|Hop|Pita|Kiddush|Sunday|Monday|Tuesday|Wednesday|Thursday|Friday|Shabbos|Sukkos|Chanukah|Purim|Pesach|Shavuos|Baltimore|Avrumi|Tzvi|Yehuda|Binyamin|Nosson|Akiva|Reb|Rabbi|Ranger|Scout|Morales|Captain|Cody|Shimon|Feldman|Gomez|Glen|Mr|Ezra|Yisroel|Menachem|Rosen|Yosef|Yaakov|Pharaoh|Bubby|Dr|July|August)('s|s|'m|'ve|'ll)?$/;   /* 's or s: a name written without its mark (Elis hat) in a 'needs a mark?' item keeps its capital */
   var lowFirst = function (c) { var w = String(c).split(' ')[0]; return NAMES.test(w) ? c : c.charAt(0).toLowerCase() + c.slice(1); };
-  var copy = function (it) { var o = JSON.parse(JSON.stringify(it)); delete o.tiles; delete o.want; return o; };
+  /* SCENE (seat Z-GRAM-S1 2026-12-22, rule S1: LESSON-STAGE.md section 0). The lesson's story picture stays the middle of every screen,
+     and a row of cards (books in Reading) grows in it with each first-try right answer. A choice question that has a sentence (it.show) is played ON
+     the scene: the sentence sits on a board in the picture, and he moves the right piece into it (into the blank ___, onto the end of
+     the sentence, or as a tag under it), or he taps the word in the sentence itself when every choice is a word of it. Same content,
+     same answers, same order; only where and how he does it changes. A choice question with no sentence stays a row of choices. */
+  var ON = false;
+  var esc = function (t) { return String(t).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); };
+  var WCH = "A-Za-z'\u2019";
+  var actFor = function (o) {
+    if (!ON || o.kind !== 'pick' || o.noAct || !strip(o.show || '').trim() || !Array.isArray(o.opts) || o.opts.some(function (x) { return typeof x !== 'string'; })) return o;
+    o.act = true; o.drawn = 1;
+    o.draw = function (sc, head, finish, quiet) { drawPick(o, sc, head, finish, quiet); };
+    o.auto = function (wrong) { var k = wrong ? (o.right + 1) % o.opts.length : o.right, b = document.querySelector('[data-grp="' + k + '"]'); if (b) b.click(); };
+    return o; };
+  var copy = function (it) { var o = JSON.parse(JSON.stringify(it)); delete o.tiles; delete o.want; return actFor(o); };
+  /* the act: a board on the scene with the sentence; the pieces in the tray under the line (or the words of the sentence itself) */
+  var drawPick = function (it, sc, head, finish, quiet) {
+    var opts = it.opts.map(strip), show = String(it.show).replace(/<p class="spsent">|<\/p>/g, ' ').trim(), txt = strip(show);
+    var marks = opts.every(function (x) { return /^[.?!,;:]$/.test(x); });
+    var once = function (x) { return (txt.match(new RegExp('(^|[^' + WCH + '])' + esc(x) + '(?![' + WCH + '])', 'g')) || []).length === 1; };
+    /* every choice is one word that is in the sentence once: he taps it there */
+    var inSent = !marks && !/_{2,}/.test(txt) && opts.every(function (x) { return new RegExp('^[' + WCH + ']+$').test(x) && once(x); });
+    var slot = '<span class="grslot' + (marks ? ' mk' : '') + '" id="grslot">&nbsp;</span>', board;
+    if (inSent) { board = show; opts.forEach(function (x, i) {   /* wrap the word in the text, never inside a tag */
+        board = board.replace(new RegExp('(^|>|[^' + WCH + '<])(' + esc(x) + ')(?![' + WCH + '])(?![^<]*>)'), function (m, a, w) { return a + '<button class="grw" data-grp="' + i + '">' + w + '</button>'; }); }); }
+    else if (/_{2,}/.test(show)) board = show.replace(/_{2,}/, slot);
+    else if (marks) board = show.replace(/([^\s>]+)\s*(<\/b>)?\s*$/, function (m, w, b) { return '<span style="white-space:nowrap">' + w + slot + '</span>' + (b || ''); });   /* the mark's place sits right after the last word */
+    else board = show + '<div class="grtag">' + slot + '</div>';
+    var order = PV.shuf(opts.map(function (_, i) { return i; }));   /* the right piece is never always in one place */
+    PV.show(sc, head + STAGE.say(it.say) + (inSent ? '' : '<div class="grtray">' + order.map(function (i) {
+      return '<button class="grpc' + (marks ? ' mk' : '') + '" data-grp="' + i + '">' + it.opts[i] + '</button>'; }).join('') + '</div>'));
+    var html = '<div class="grboard' + (txt.length > 90 ? ' long' : '') + '">' + board + '</div>', host = document.getElementById('pvspots');
+    if (host) { host.innerHTML = html; var w = document.getElementById('pvsc'); if (w) w.classList.add('asking'); }
+    else { var nav = document.getElementById('nav'); if (nav) nav.insertAdjacentHTML('beforebegin', '<div class="grsolo">' + html + '</div>'); }
+    var done = false;
+    PV.$$('[data-grp]').forEach(function (b) { b.onclick = function () { if (done) return; done = true; var i = +b.dataset.grp, ok = i === it.right, s = document.getElementById('grslot');
+      if (s) { s.innerHTML = it.opts[i]; s.classList.add('full'); b.classList.add('used'); } else b.classList.add('lit');
+      if (!quiet) (s || b).classList.add(ok ? 'ok' : 'no');
+      finish(ok, i, s || b, it.why); }; });
+  };
+  var CSS = '.pv-scene{container-type:inline-size}' +
+    '.grboard{position:absolute;left:4%;right:4%;bottom:22%;background:rgba(255,251,240,.95);border-radius:16px;padding:10px 14px;box-shadow:0 4px 14px rgba(0,0,0,.25);text-align:center;font-size:clamp(19px,4cqw,32px);line-height:1.45;color:#2a2a2a}' +
+    '.grboard.long{font-size:clamp(17px,3.2cqw,26px)}.grsolo .grboard{position:relative;left:0;right:0;top:0;margin:8px auto;max-width:720px;font-size:24px}' +
+    '.grslot{display:inline-block;min-width:2.6em;min-height:1.25em;line-height:1.2;margin:0 .15em;border:3px dashed #b5651d;background:#fff;padding:0 .25em;border-radius:8px;font-weight:800;vertical-align:middle}.grslot.mk{min-width:1.2em;font-size:1.3em}' +
+    '.grslot.full{border-style:solid;background:#fff3c4;animation:grpop .35s ease-out}.grslot.ok{background:#d6f5d6;border-color:#2e8b3e}.grslot.no{background:#fbd9d3;border-color:#c0392b}' +
+    '.grtag{margin-top:.35em}.grtag .grslot{min-width:6em}' +
+    '.grw{font:inherit;font-weight:800;color:#1d4f8a;background:#fff;border:3px solid #9cc0e8;border-radius:10px;padding:0 .2em;margin:0 .05em;cursor:pointer;line-height:1.25}.grw.lit{background:#fff3c4}.grw.lit.ok{background:#d6f5d6;border-color:#2e8b3e}.grw.lit.no{background:#fbd9d3;border-color:#c0392b}' +
+    '.grtray{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:12px 0}.grpc{font:inherit;font-size:24px;font-weight:800;min-height:56px;min-width:64px;padding:8px 16px;background:#fffaf0;border:3px solid #b5651d;border-bottom-width:6px;border-radius:14px;cursor:pointer;color:#3a2400}' +
+    '.grpc.mk{font-size:40px;min-width:76px;line-height:1}.grpc.used{opacity:.3}@keyframes grpop{0%{transform:scale(1.5)}100%{transform:scale(1)}}' +
+    '@media (max-width:700px){.grpc{font-size:20px;min-height:50px}.grpc.mk{font-size:34px}}';
   /* draw from a pool without repeats until it runs out */
   var bag = function (pool) { var left = []; return function () { if (!left.length) left = PV.shuf(pool.map(function (_, i) { return i; })); return copy(pool[left.pop()]); }; };
 
   window.GRU = function (C) {
     /* C.alt = { 'Eli and Shmuli sold plums.': ['Shmuli and Eli sold plums.'] }: other right orders for a built sentence */
     (function walk(o) { if (!o || typeof o !== 'object') return; if (o.kind === 'wbuild' && C.alt && C.alt[o.n]) o.alt = (o.alt || []).concat(C.alt[o.n]); if (o.kind === 'wbuild' && C.alt2 && C.alt2[o.n]) o.alt = (o.alt || []).concat(C.alt2[o.n]);   /* alt2: other right orders found by CHECK2 (docs/v2-all/program/tworight.js) */ for (var k in o) if (k !== 'alt') walk(o[k]); })(C);
+    /* SCENE: C.scene = { pic, alt } (a unit's own picture), else the lesson's story picture (C.hook.pic); C.scene === false: none */
+    ON = C.scene !== false; var SCN = null;
+    if (ON) { var rd = /^rd-/.test(C.id) || /\/reading\//.test(location.pathname), at = [];
+      for (var a = 0; a < 24; a++) at.push([5 + (a % 12) * 8.2, 92 - Math.floor(a / 12) * 9]);   /* two rows of 12 along the bottom: a card (a book in Reading) for each first-try right answer */
+      SCN = { pic: (C.scene && C.scene.pic) || C.hook.pic, alt: (C.scene && C.scene.alt) || C.hook.alt, off: /^done$/,
+        grows: { pieces: [rd ? '/pics/ws1-piece-reads.webp' : '/pics/ws6-cut-card.webp'], size: 7, n: 24, at: at } };
+      if (!document.getElementById('grcss')) { var cs = document.createElement('style'); cs.id = 'grcss'; cs.textContent = CSS; (document.head || document.documentElement).appendChild(cs); } }
     var S = [], H = function (t) { return '<p style="margin:0 0 4px;font-weight:800;color:' + (t[1] || '#2c6aad') + '">' + t[0] + '</p>'; };
     var seq = function (sc, items, label, color, after, each) { var i = 0, one = function () { if (i >= items.length) { after(); return; }
       PV.ask(sc, copy(items[i]), 'learn', function (ok, it, ans) { if (each) each(items[i], i, ans); i++; one(); }, { head: H([label + ' · ' + (i + 1) + ' of ' + items.length, color]) }); }; one(); };
@@ -73,7 +129,7 @@
     S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, C.levels.map(function (nm, j) { return { name: nm, n: C.per || 4, gen: L[j] }; }), PV.go); } });   /* C.per (3L4, backward-safe): items per level; Level 6 uses 5, so the ladder is 15 (RULES AIM FOR, Grades 6-8) */
     /* THE BIG MOMENT: a boy's note; each step fixes one line, and the fixed lines are what he made */
     S.push({ id: 'big', sec: 'build', label: C.big.label, run: function (sc) {
-      var note = '<div class="story"><img src="' + C.big.pic + '" alt="' + C.big.alt + '"><div>' + C.big.lines.map(function (l) { return '<p>' + l + '</p>'; }).join('') + '</div></div>';
+      var note = '<div class="story">' + (ON ? '' : '<img src="' + C.big.pic + '" alt="' + C.big.alt + '">') + '<div>'   /* with the scene on, the note goes on the board (no second picture) */ + C.big.lines.map(function (l) { return '<p>' + l + '</p>'; }).join('') + '</div></div>';
       var steps = C.big.steps.map(function (st, i) { st = copy(st); if (!st.show && st.from) st.show = '<p class="spsent">The note says: <b>' + st.from + '</b></p>'; if (!i) st.show = note + (st.show || ''); return st; });
       seq(sc, steps, C.big.label, '#b5651d', PV.go, function (st, i, ans) { if (st.to) PV.log.product.push({ from: st.from, to: st.to === '*' ? (typeof ans === 'string' ? ans : st.n) : st.to }); });   /* to: '*' = his own line, as he built it */
     } });
@@ -96,6 +152,6 @@
         '<div class="home">🏠 <b>At home:</b> ' + C.done.home + '</div>');
       window.__pv.done = true;
     } });
-    window.addEventListener('DOMContentLoaded', function () { PV.run({ id: C.id, shufPicks: !!C.shufPicks, skill: C.skill, builds: C.builds, game: C.game, grower: C.grower || { label: 'Sentence wall', slots: 40 }, photos: C.photos || [], guide: C.guide, screens: S }); });
+    window.addEventListener('DOMContentLoaded', function () { PV.run({ id: C.id, shufPicks: !!C.shufPicks, skill: C.skill, builds: C.builds, game: C.game, grower: C.grower || { label: 'Sentence wall', slots: 40 }, photos: C.photos || [], guide: C.guide, screens: S, scene: SCN || undefined }); });
   };
 })();
