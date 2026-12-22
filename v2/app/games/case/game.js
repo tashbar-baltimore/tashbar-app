@@ -188,7 +188,7 @@ function caseStrip(line, fresh, who) { const c = $('#case'); if (!c || !R) retur
       Array.from({ length: BOSS_PASS }, (_, k) => '<i class="' + (k < R.right ? 'on' : '') + (fresh && k === R.right - 1 ? ' new' : '') + '"></i>').join('') + ' · <b class="cf-slips' + (slips <= 0 ? ' last' : '') + '">' + (slips > 0 ? 'One slip left' : 'No slips left!') + '</b></span>' +
       (line ? '<span class="cf-tzvi"><b>' + esc(who || 'Reb Tzvi') + ':</b> ' + esc(line) + '</span>' : ''); return; }
   const notes = R.boss ? '' : ' · <b>Case notes ' + got + ' of ' + RUN / NOTE + '</b> ' + Array.from({ length: RUN / NOTE }, (_, k) => '<i class="' + (k < got ? 'on' : '') + (fresh && k === got - 1 ? ' new' : '') + '"></i>').join('');
-  c.innerHTML = '<span class="cf-pins cf-notes" aria-label="' + got + ' of ' + RUN / NOTE + ' case notes; ' + n + ' of ' + B.chapters.length + ' clues on the board">Clues ' + n + ' of ' + B.chapters.length + '<em class="cf-place-n"> · ' + esc(H.STORY[R.ch][0]) + '</em>' + notes + '</span>' +
+  c.innerHTML = '<span class="cf-pins cf-notes" aria-label="' + got + ' of ' + RUN / NOTE + ' case notes; ' + n + ' of ' + B.chapters.length + ' clues on the board">' + (n ? 'Clues ' + n + ' of ' + B.chapters.length + '<em class="cf-place-n"> · ' + esc(H.STORY[R.ch][0]) + '</em>' : esc(H.STORY[R.ch][0]) + '<em class="cf-place-n"> · first clue here</em>') + notes + '</span>' +
     (line ? '<span class="cf-tzvi"><b>' + esc(who || 'Reb Tzvi') + ':</b> ' + esc(line) + '</span>' : ''); }
 function hud() { const h = $('#hud'); if (h) { h.innerHTML = S.hud(); S.wire(); } }
 
