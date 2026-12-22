@@ -9685,7 +9685,6 @@
  "grammar/g5-16": {
   "exceptions": [],
   "fails": [
-   "NEVER BEND no guessing: 3+ choices (rule 12): 3 with 2 choices: C.L1[4]: 2 choices: \"Which verb fits?\" (has / have)",
    "NEVER BEND independent review, no score below 3: none yet"
   ],
   "meets": [
@@ -9698,10 +9697,11 @@
    "something that grows",
    "pictures only from the art library",
    "a picture on every screen",
+   "no guessing: 3+ choices (rule 12)",
    "every choice is right somewhere (MISTAKES 47)"
   ],
   "ok": false,
-  "src": "964a16a6da"
+  "src": "af45f65bba"
  },
  "grammar/g5-17": {
   "exceptions": [],
@@ -10071,9 +10071,7 @@
  },
  "grammar/g5-36": {
   "exceptions": [],
-  "fails": [
-   "AIM FOR every choice is right somewhere (MISTAKES 47): \"Put in the right mark.\": \".\" offered 6 times, never right"
-  ],
+  "fails": [],
   "meets": [
    "a hook",
    "review of an earlier lesson",
@@ -10085,10 +10083,11 @@
    "pictures only from the art library",
    "a picture on every screen",
    "no guessing: 3+ choices (rule 12)",
+   "every choice is right somewhere (MISTAKES 47)",
    "independent review, no score below 3"
   ],
-  "ok": false,
-  "src": "b10ac2350d"
+  "ok": true,
+  "src": "b5552bb507"
  },
  "grammar/g5-37": {
   "exceptions": [],
