@@ -64,6 +64,39 @@ FEEDBACK.md rows (GATE adds them in his words with its next kriyah-system merge)
 - HOS-1222-5 "Who is reading today? shows the same name many times (bro, bro, bro)." | big
 - HOS-1222-6 "I don't know what happens next; levels feel random; I can't measure the goals or progress." | big
 - HOS-1222-7 "Movement is choppy." | big
+- HOS-1222-8 "Step 4 of 4 will not let a new teacher in without the microphone and recording consent." | big, RELEASE BLOCKER
+
+## RELEASE BLOCKER, QA 2026-12-22 2 PM ET (Dot, on pre-live 84947e2, a made-up test teacher, no child data). Seats: GATE fixes, ONE-COURSE keeps the cloud record, SHIP reviews. No new seat. Do not publish.
+
+**What happens:**
+1. New here → Rebbe or teacher → make an account → add a made-up reader.
+2. Step 4 of 4 blocks the way in: "The microphone must be on", together with one consent that the reading may be recorded and used for other children.
+3. There is no skip. (Dot stopped there: no microphone, no recording, no consent given.)
+
+**Where in the code:** `app-door.js` blob 061c1656 lines 124-153:
+- the cloud path has no skip;
+- `micgo` requires `heard`;
+- `consent.saves = cloud`;
+- `micNeeded` gates the lessons again.
+
+This breaks two things in force now: recordings are on HOLD, and a grown-up scores the boy's reading.
+
+**Fix (GATE):**
+1. A clear "Continue with a grown-up, no microphone" on Step 4. That path asks for no microphone, records nothing, and collects nothing; it is not merely a hidden button. Cloud-saved progress still works on it (ONE-COURSE: the one record).
+2. Consent split into separate, optional parts, never tied to getting in:
+   - (a) a parent's or guardian's consent to any future recording;
+   - (b) a separate consent to use recordings for training or research, offered only after proper review.
+   Neither is offered as a condition of access. No real child recordings now.
+3. `micNeeded` never gates a lesson for the grown-up path.
+
+**Proof (SHIP, independent review, kept private, evidence only):**
+1. A fresh sign-up with a made-up teacher and reader.
+2. Real scored cards with the grown-up, including one deliberate miss.
+3. Save, close and reopen with no microphone. Progress is there.
+4. The network log shows no getUserMedia, no audio and no upload.
+5. Screens at 1366 and 390.
+
+Write the commit, the pre-live link and the review in the GATE and SHIP rows.
 
 ## HoS 2026-12-22 09:32 ET: the first session is not ready (newest; wins where it differs). Seats: GATE builds, SHIP plays, RECORDINGS waits. No new seat.
 
