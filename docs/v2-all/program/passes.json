@@ -1979,12 +1979,16 @@
 "play": {
 "at": "80bfdea94",
 "both": true,
-"stale": []
+"stale": [
+"v2/app/g3-math/frac3e.js"
+]
 },
 "rules": {
 "at": "513c6adaf",
 "ok": true,
-"stale": []
+"stale": [
+"v2/app/g3-math/frac3e.js"
+]
 }
 },
 "g3-math/geo3": {
@@ -1995,12 +1999,16 @@
 "play": {
 "at": "80bfdea94",
 "both": true,
-"stale": []
+"stale": [
+"v2/app/g3-math/geo3.js"
+]
 },
 "rules": {
 "at": "513c6adaf",
 "ok": true,
-"stale": []
+"stale": [
+"v2/app/g3-math/geo3.js"
+]
 }
 },
 "g3-math/meas3a": {
@@ -5419,14 +5427,16 @@
 "v2/app/g8-math/root9.js"
 ],
 "play": {
-"at": "dca802540",
+"at": "e2e87fc48",
 "both": true,
 "stale": []
 },
 "rules": {
 "at": "bbdf2d948",
 "ok": true,
-"stale": []
+"stale": [
+"v2/app/g8-math/root9.js"
+]
 }
 },
 "g8-math/slope9": {
