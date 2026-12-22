@@ -255,7 +255,7 @@ U[13] = dict(
 
 U[14] = dict(
  skill="I can add -s or -es to make more than one.",
- builds="Level 3, Unit 1: short vowels with blends",
+ builds="Level 1, Lesson R23: words that end in s, ing and ed",
  scene=S(14, 'grocery', ['ws-w-box', 'ws-w-milk', 'ws-w-bag', 'ws-w-jam', 'ws-w-tuna', 'ws-w-pickle', 'ws-w-box', 'ws-w-jam']),
  act="One item is on the shelf; he puts -s or -es on its price tag and a second one appears beside it.",
  groups=[
