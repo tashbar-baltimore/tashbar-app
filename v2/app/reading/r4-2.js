@@ -29,7 +29,8 @@ var CH = [
 var t1 = 'The young man said he had no money. He did not want to embarrass the man.',
   t2 = 'The young man thought the man would feel bad. He did not want the man to know.',
   t3 = 'He dressed a servant in torn clothes. He wanted to help the man with honor.';
-GRU({
+RDU({
+  pages: CH, pics: ['/pics/rough-diamond-crystal.webp','/pics/rough-diamond-crystal.webp','/pics/rough-diamond-crystal.webp','/pics/three-coin-jars.webp','/pics/three-coin-jars.webp','/pics/three-coin-jars.webp','/pics/blue-front-door-yellow-house.webp','/pics/blue-front-door-yellow-house.webp','/pics/blue-front-door-yellow-house.webp'],
   id: 'rd-r4-2', code: 'RDG.L04.02', game: { game: 'word-tower', skill: 'RDG.L04.02' }, shufPicks: true,
   grower: { label: 'Story shelf', slots: 40 },
   skill: 'I can find why a person in the story does something.',

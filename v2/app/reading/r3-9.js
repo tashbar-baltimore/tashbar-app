@@ -22,7 +22,8 @@ var CH = [
   'Shmuli sits on a stool, sad. Then the hat jumps again. Shmuli thinks: Hop hops to the bench. The hat was on the bench.',
   'Shmuli says, “Abba, look in your hat!” Abba lifts it. There is Hop, snug inside. “You are right!” says Abba. “Good job.”'
 ];
-GRU({
+RDU({
+  pages: CH, pics: ['/pics/g1-hop-p1.webp','/pics/g1-hop-p2.webp','/pics/g1-hop-p3.webp','/pics/g1-hop-p4.webp','/pics/g1-hop-p5.webp','/pics/g1-hop-p6.webp','/pics/g1-hop-p7.webp','/pics/g1-hop-p8.webp'],
   id: 'rd-r3-9', code: 'RDG.L03.09', game: { game: 'word-tower', skill: 'RDG.L03.09' }, shufPicks: true,
   grower: { label: 'Story shelf', slots: 40 },
   skill: 'I can find the clues and solve a mystery.',

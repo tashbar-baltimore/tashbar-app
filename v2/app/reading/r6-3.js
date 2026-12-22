@@ -24,7 +24,8 @@ var CH = [
   '“N, e, c, e, s, s, a, r, y,” he spelled slowly. The hall was silent. Then the judge smiled. “That is correct.”',
   'The other boy, Shaul, missed his word. Avrumi had won! Before he took the prize, he walked over to Shaul and shook his hand. “You were great,” he whispered.'
 ];
-GRU({
+RDU({
+  pages: CH, pics: ['/pics/core-c45-p-spell.webp','/pics/core-c45-p-spell.webp','/pics/core-c45-p-spell.webp','/pics/headset-with-microphone.webp','/pics/headset-with-microphone.webp'],
   id: 'rd-r6-3', code: 'RDG.L06.03', game: { game: 'word-tower', skill: 'RDG.L06.03' }, shufPicks: true, per: 5,
   grower: { label: 'Story shelf', slots: 40 },
   skill: 'I can name three kinds of beginnings that pull a reader in.',

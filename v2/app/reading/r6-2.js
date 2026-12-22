@@ -27,7 +27,8 @@ var CH = [
   'But Zeidy was not smiling his usual smile. He looked at the board, surprised. “You made me think hard tonight,” he said. “That has not happened in a long time.”',
   'Binyamin had not won the game. But he had beaten his own fast hand. And he knew that one day soon, he would win a real game against Zeidy.'
 ];
-GRU({
+RDU({
+  pages: CH, pics: ['/pics/core-c45-p-chess.webp','/pics/core-c45-p-chess.webp','/pics/core-c45-p-chess.webp','/pics/core-c45-p-chess.webp','/pics/chess-pieces-on-board.webp','/pics/chess-pieces-on-board.webp','/pics/chess-pieces-on-board.webp','/pics/chess-pieces-on-board.webp'],
   id: 'rd-r6-2', code: 'RDG.L06.02', game: { game: 'word-tower', skill: 'RDG.L06.02' }, shufPicks: true, per: 5,
   grower: { label: 'Story shelf', slots: 40 },
   skill: 'I can tell what a character wants and what stands in his way.',

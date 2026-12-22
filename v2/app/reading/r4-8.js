@@ -28,7 +28,8 @@ var SUM = 'Yehuda wanted to raise money for the Gold family. But it rained on hi
 var t1 = 'Yehuda wanted to raise money. But it rained. So the boys made cocoa.',
   t2 = 'They made a big sign. They raised fifty dollars for the family.',
   t3 = 'Yehuda helped a family after a fire. He raised money for them.';
-GRU({
+RDU({
+  pages: CH, pics: ['/pics/raindrops-on-window-glass.webp','/pics/raindrops-on-window-glass.webp','/pics/raindrops-on-window-glass.webp','/pics/hot-cocoa-glass-mug.webp','/pics/hot-cocoa-glass-mug.webp','/pics/hot-cocoa-glass-mug.webp','/pics/core-c45-cast-yehuda.webp','/pics/core-c45-cast-yehuda.webp'],
   id: 'rd-r4-8', code: 'RDG.L04.08', game: { game: 'word-tower', skill: 'RDG.L04.08' }, shufPicks: true,
   grower: { label: 'Story shelf', slots: 40 },
   skill: 'I can sum up a story in a few sentences.',

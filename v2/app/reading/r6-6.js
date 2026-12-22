@@ -22,7 +22,8 @@ var S = [
   'It was not his. Eli felt dejected. He sat on the bench with his head down and did not say a word.',
   'Then Reb Hillel reached deep into the box. He lifted out a dark blue siddur with a torn corner. “I am so grateful!” Eli said. “Thank you so much!”'
 ];
-GRU({
+RDU({
+  pages: S, pics: ['/pics/read-comp-lost-siddur.webp','/pics/read-comp-lost-siddur.webp','/pics/read-comp-lost-siddur.webp','/pics/old-shul-interior-wooden-benches.webp','/pics/old-shul-interior-wooden-benches.webp','/pics/old-shul-interior-wooden-benches.webp'],
   id: 'rd-r6-6', code: 'RDG.L06.06', game: { game: 'word-tower', skill: 'RDG.L06.06' }, shufPicks: true, per: 5,
   grower: { label: 'Story shelf', slots: 40 },
   skill: 'I can figure out a hard word from the words around it.',

@@ -23,7 +23,8 @@ var CH = [
   'Chaim takes one egg. “I did a mitzvah!” he said.'
 ];
 var bl = function (s) { return '<b>' + s + '</b>'; };
-GRU({
+RDU({
+  pages: CH, pics: ['/pics/dove-sitting-on-its-nest.webp','/pics/dove-sitting-on-its-nest.webp','/pics/dove-sitting-on-its-nest.webp','/pics/dove-sitting-on-its-nest.webp','/pics/kabc-pic-nest.webp','/pics/kabc-pic-nest.webp','/pics/kabc-pic-nest.webp'],
   id: 'rd-r1-3', code: 'RDG.L01.03', game: { game: 'word-tower', skill: 'RDG.L01.03' }, shufPicks: true,
   grower: { label: 'Story shelf', slots: 40 },
   skill: 'I can use bank words when I read.',

@@ -27,7 +27,8 @@ var CH = [
 var t1 = 'It is not ours, Avrumi explains. He gives the wallet back.',
   t2 = 'At the end, Moshe says he will give things back too.',
   t3 = 'The money is for my rent. Returning it is a mitzvah.';
-GRU({
+RDU({
+  pages: CH, pics: ['/pics/brown-wallet-in-pocket.webp','/pics/brown-wallet-in-pocket.webp','/pics/brown-wallet-in-pocket.webp','/pics/dollar-bills-and-coins.webp','/pics/dollar-bills-and-coins.webp','/pics/core-c45-cast-avrumi.webp','/pics/core-c45-cast-avrumi.webp'],
   id: 'rd-r4-5', code: 'RDG.L04.05', game: { game: 'word-tower', skill: 'RDG.L04.05' }, shufPicks: true,
   grower: { label: 'Story shelf', slots: 40 },
   skill: 'I can tell the message of a story, with a reason from the story.',

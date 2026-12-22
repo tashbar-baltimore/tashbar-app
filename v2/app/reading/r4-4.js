@@ -26,7 +26,8 @@ var CH = [
 var t1 = 'The street is white, and the trees are bare. He pulls on his boots and his warm hat.',
   t2 = 'His lip shakes. He holds a new backpack tight.',
   t3 = 'Shaya\'s face lights up. He sits with Binyamin.';
-GRU({
+RDU({
+  pages: CH, pics: ['/pics/core-c45-p-snow.webp','/pics/core-c45-p-snow.webp','/pics/core-c45-p-snow.webp','/pics/blue-school-backpack.webp','/pics/blue-school-backpack.webp','/pics/core-c45-cast-binyamin.webp','/pics/core-c45-cast-binyamin.webp'],
   id: 'rd-r4-4', code: 'RDG.L04.04', game: { game: 'word-tower', skill: 'RDG.L04.04' }, shufPicks: true,
   grower: { label: 'Story shelf', slots: 40 },
   skill: 'I can tell what the story does not say, from its clues.',

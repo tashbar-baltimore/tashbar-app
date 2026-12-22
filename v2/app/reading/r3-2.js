@@ -25,7 +25,8 @@ var CH = [
   'Then the door opens. It is Zeidy! He sees the flat cake.',
   'Zeidy takes a big bite. “It is the best cake. You made it for me!”'
 ];
-GRU({
+RDU({
+  pages: CH, pics: ['/pics/g1-cake-p1.webp','/pics/g1-cake-p2.webp','/pics/g1-cake-p3.webp','/pics/g1-cake-p4.webp','/pics/g1-cake-p5.webp','/pics/g1-cake-p6.webp','/pics/g1-cake-p7.webp','/pics/g1-cake-p8.webp'],
   id: 'rd-r3-2', code: 'RDG.L03.02', game: { game: 'word-tower', skill: 'RDG.L03.02' }, shufPicks: true,
   grower: { label: 'Story shelf', slots: 40 },
   skill: 'I can tell why something happens in a story.',
