@@ -2,10 +2,10 @@
 
 | Field | Value |
 |---|---|
-| Seat / session | G-BAKE / session_01DTZeS9JBFNr38SzyewA2MM |
-| Lock / work branch | `claude/claim-g-bake` / `claude/eloquent-fermat-vaz86h` (merged into `claude/v2-all`) |
+| Seat / session | G-BAKE / session_01Cri5bSAT4nYJupCJ6zQeCx (took over 2026-12-22 18:50 UTC, two-hour rule; steps 1-4 by session_01DTZeS9JBFNr38SzyewA2MM) |
+| Lock / work branch | `claude/claim-g-bake-2` / `claude/lucid-bell-bp871w` (merged into `claude/v2-all`; steps 1-4: `claude/claim-g-bake`, `claude/eloquent-fermat-vaz86h`) |
 | HoS ask (his words) | "Upgrade ALL games to be genuinely exciting, immersive and replayable: fast movement, academic decisions, humor, suspense, age-appropriate danger, satisfying victories and authentic varied chizuk ... Improve existing games ... reuse art" |
-| Files I own | `v2/app/games/bakery/*`, `v2/tests/bakery.js` |
+| Files I own | `v2/app/games/bakery/*` (incl. `ride.js`), `v2/tests/bakery.js` |
 | Not mine (do not edit) | `stage/stage.js`, `stage/game-kit.js` (CHIZUK), `stage/gfx-kit.js` (GFX-KIT), `games/half.js` |
 
 ## Done, step 1 (2026-12-22)
@@ -60,3 +60,18 @@
 - Checks: `BK_LV=B1,B4 node docs/v2-all/program/run-test.js $PWD/v2/tests/bakery.js` FAILS 0 (6 OKS); looked at 1366 (B1 order 16, B4 order 17 and end card) and 390.
 - The rev1 nice-to-have "hold the next question a beat" is covered by the shared kit (the praise note lasts 1 s and leaves when words appear under it).
 - Waits on: a fresh rev2 (another seat), a person look, Chromebook FPS.
+
+## Step 5 (2026-12-22, 19:40 UTC): THE DELIVERY RUN, GAME LOOP FIRST (MONDAY: "a real normal racing game, not a quiz with effects")
+- **Before:** the morning ended with the delivery bike riding by on its own (1.4 s, autopilot); every move in the game was stop-and-answer.
+- **Now he rides it** (`ride.js`, one canvas for the street, DOM for labels, basket and words): steer 3 lanes (Up/Down, W/S, tap a lane, swipe), pedal or brake (hold Right/Left), hop a plank or a wandering cat (Space, swipe up, a Hop button on touch). House fronts (game-e4-*) and cobbles stream by; the sky turns gold toward candle lighting as the boxes go out. Bumps cost time only.
+- **The skill is the route:** 10 families wait along the street, one per lane, each holding an order label; the box in his basket shows a cake with its dark part (`BAKEBANK.rush`). The lane he rides into when he reaches them is his answer (`BAKEBANK.judgeRush`). The other labels are the real naming mistakes. Right lanes come from a shuffled bag of 3 (balanced, never a cycle); never steering earns 0-1 of 10 first tries (test).
+- **Advantage from the math:** every 3 first tries in a row = a tailwind (1.5x speed for 3 s, 1 s off his time). **A miss:** "Not ours!", that mistake's coaching line, a wobble; the same box rides on to the next families in new places. 2 misses on one box: the next families wait for him ("Take your time"), the clock stops, the 3 How-to steps show. "Stop at each family" turns the speed pressure off (kept per device).
+- **Pressure (FOCUS-TRAINING):** every 4 answers 3-4 right speeds the street up (x1.12, up to 1.6), 0-1 slows it (x0.82, down to 0.65); the skill never moves.
+- **Replay:** his best time per level is the record (a see-through bike shows where his best run was; ahead/behind at each delivery). Stars are only for first tries (10 = 3, 8-9 = 2). End card: gold "Ride again" (Enter), "The bakery" or "Back to the lesson". A run is about 2.5 minutes.
+- Opens: the map row "Delivery Run" (any morning he finished), "Ride the deliveries" on every morning's end card, `?ride=<level>`.
+- Checks: `BK_LV=B1,RUSH,RIDE node v2/tests/bakery.js` FAILS 0 (RIDE: 10 boxes by keys with one coached miss and Enter rides again; never-steering cannot earn 2 stars and the bike waits; 390 by tapping the labels). game-mistakes: bakery clean. Looked at 1366 and 390 (headless, 60 fps simulated; not a Chromebook).
+
+## Next (exact, after step 5)
+1. Fix every MUST in the fresh review `docs/v2-gallery/reviews/bakery-gbake-rev2.json` (REV of the Delivery Run).
+2. Level-matched rides for Grade 3 (now every level rides on naming the part, like Ticket Rush): B3B equal fractions (the label that is the same amount), B3C wholes, B3D compare (ride to the bigger share).
+3. A person look on the board link `/games/bakery/index.html?ride=B1` at both sizes, and a real Chromebook frame rate.
