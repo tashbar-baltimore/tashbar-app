@@ -15,7 +15,7 @@ Seats are from STATUS.md (sections F, H). Grammar, Writing, Science, History and
 | Math | 2 | 28 | 28 | 28 | 28 | 28 | 28 | 28 | L-23 |
 | Math | 3 | 29 | 29 | 28 | 28 | 28 | 29 | 29 | L-23 |
 | Math | 4 | 29 | 29 | 26 | 29 | 29 | 29 | 28 | L-45 |
-| Math | 5 | 14 | 14 | 13 | 14 | 14 | 14 | 13 | L-45 |
+| Math | 5 | 14 | 14 | 13 | 14 | 14 | 14 | 14 | L-45 |
 | Math | 6 | 17 | 17 | 15 | 17 | 17 | 17 | 17 | L-68 |
 | Math | 7 | 13 | 13 | 10 | 13 | 13 | 13 | 13 | L-68 |
 | Math | 8 | 17 | 17 | 15 | 17 | 17 | 17 | 17 | L-68 |
@@ -46,7 +46,7 @@ Seats are from STATUS.md (sections F, H). Grammar, Writing, Science, History and
 | Science (Niflaos HaBorei) | 1-8 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | no seat yet |
 | History and geography | 2-8 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | no seat yet |
 | Financial literacy | 6-8 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | no seat yet |
-| **All** | | **781** | **760** | **510** | **555** | **753** | **650** | **639** | |
+| **All** | | **781** | **760** | **510** | **555** | **753** | **650** | **640** | |
 
 ## MONDAY: what is left in every required unit (finish 2026-12-28)
 
@@ -169,12 +169,12 @@ Required: Math, Word Study and Spelling, Grammar, capitals and punctuation, Read
 
 | Next step | Rungs |
 |---|---|
-| a person looks at 1366 and phone size | 493 |
+| a person looks at 1366 and phone size | 494 |
 | fix the rules it fails | 140 |
 | run the rules check (audit.py) | 58 |
 | move onto the shared stage (a reading/ page), then the rules check | 52 |
 | write and build the lesson | 21 |
-| fix the play test | 16 |
+| fix the play test | 15 |
 | wire its game half (half.js) | 1 |
 
 ## Math, Kindergarten
@@ -341,20 +341,20 @@ Required: Math, Word Study and Spelling, Grammar, capitals and punctuation, Read
 
 | Code | Skill | Lesson | Built | Rules | Review | Game half | Pictures | Played | MONDAY | Why | Next step | Seat |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| MATH.PV.L06.01 | Place value to billions; powers of ten | `/g5-math/pv6a.html` | yes | meets | yes, none below 3 | yes: The Builders’ Yard | yes | yes (robot, 2026-12-21) | **VERIFY (checks)** | rules pass at 851da40f6 is stale (pv6a.js changed); play at dca802540 is stale | a person looks at 1366 and phone size | L-45 |
-| MATH.OPS.L06.01 | Multiply multi-digit numbers | `/g5-math/mul6.html` | yes | meets | yes, none below 3 | yes: The Builders’ Yard | yes | yes (robot, 2026-12-21) | **VERIFY (checks)** | rules pass at 851da40f6 is stale (mul6.js changed); play at dca802540 is stale | a person looks at 1366 and phone size | L-45 |
-| MATH.OPS.L06.06 | Divide by tens; estimate each quotient digit | `/g5-math/div6a.html` | yes | meets | yes, none below 3 | yes: The Builders’ Yard | yes | yes (robot, 2026-12-21) | **VERIFY (checks)** | rules pass at 851da40f6 is stale (div6a.js changed); play at dca802540 is stale | a person looks at 1366 and phone size | L-45 |
+| MATH.PV.L06.01 | Place value to billions; powers of ten | `/g5-math/pv6a.html` | yes | meets | yes, none below 3 | yes: The Builders’ Yard | yes | yes (robot, 2026-12-22) | **VERIFY (checks)** | rules pass at 851da40f6 is stale (pv6a.js changed); play at cf40bf644 is stale | a person looks at 1366 and phone size | L-45 |
+| MATH.OPS.L06.01 | Multiply multi-digit numbers | `/g5-math/mul6.html` | yes | meets | yes, none below 3 | yes: The Builders’ Yard | yes | yes (robot, 2026-12-22) | **VERIFY (checks)** | rules pass at 851da40f6 is stale (mul6.js changed) | a person looks at 1366 and phone size | L-45 |
+| MATH.OPS.L06.06 | Divide by tens; estimate each quotient digit | `/g5-math/div6a.html` | yes | meets | yes, none below 3 | yes: The Builders’ Yard | yes | yes (robot, 2026-12-22) | **VERIFY (checks)** | rules pass at 851da40f6 is stale (div6a.js changed); play at cf40bf644 is stale | a person looks at 1366 and phone size | L-45 |
 | MATH.OPS.L06.02 | Long division by 2 digits | `/g5-math/div6b.html` | yes | FAILS MISTAKES S1, M7c (mistakes-baseline.json) | yes, none below 3 | yes: The Builders’ Yard | yes | yes (robot, 2026-12-21) | **FIX** | FAILS MISTAKES S1, M7c (mistakes-baseline.json) | fix the rules it fails | L-45 |
-| MATH.OPS.L06.05 | Order of operations | `/g5-math/ord6.html` | yes | meets | yes, none below 3 | yes: The Builders’ Yard | yes | yes (robot, 2026-12-21) | **VERIFY (checks)** | rules pass at 851da40f6 is stale (ord6.js changed); play at dca802540 is stale | a person looks at 1366 and phone size | L-45 |
-| MATH.OPS.L06.07 | Write and read expressions | `/g5-math/expr6.html` | yes | meets | yes, none below 3 | yes: The Builders’ Yard | yes | yes (robot, 2026-12-21) | **VERIFY (checks)** | rules pass at 851da40f6 is stale (expr6.js changed); play at dca802540 is stale | a person looks at 1366 and phone size | L-45 |
-| MATH.OPS.L06.08 | Letters for unknowns (bar model to equation) | `/g5-math/eq6.html` | yes | meets | yes, none below 3 | yes: The Builders’ Yard | yes | yes (robot, 2026-12-21) | **VERIFY (checks)** | rules pass at 851da40f6 is stale (eq6.js changed); play at dca802540 is stale | a person looks at 1366 and phone size | L-45 |
+| MATH.OPS.L06.05 | Order of operations | `/g5-math/ord6.html` | yes | meets | yes, none below 3 | yes: The Builders’ Yard | yes | yes (robot, 2026-12-22) | **VERIFY (checks)** | rules pass at 851da40f6 is stale (ord6.js changed) | a person looks at 1366 and phone size | L-45 |
+| MATH.OPS.L06.07 | Write and read expressions | `/g5-math/expr6.html` | yes | meets | yes, none below 3 | yes: The Builders’ Yard | yes | yes (robot, 2026-12-22) | **VERIFY (checks)** | rules pass at 851da40f6 is stale (expr6.js changed); play at cf40bf644 is stale | a person looks at 1366 and phone size | L-45 |
+| MATH.OPS.L06.08 | Letters for unknowns (bar model to equation) | `/g5-math/eq6.html` | yes | meets | yes, none below 3 | yes: The Builders’ Yard | yes | yes (robot, 2026-12-22) | **VERIFY (checks)** | rules pass at 851da40f6 is stale (eq6.js changed); play at cf40bf644 is stale | a person looks at 1366 and phone size | L-45 |
 | MATH.FRAC.L06.01 | Add and subtract unlike fractions | `/g5-math/ufr6.html` | yes | meets | yes, none below 3 | yes: The River Run W5 | yes | yes (robot, 2026-12-21) | **VERIFY (checks)** | rules pass at 4b54edef6 is stale (ufr6.js changed); play at dca802540 is stale | a person looks at 1366 and phone size | L-45 |
 | MATH.FRAC.L06.02 | Multiply fractions | `/g5-math/mfr6.html` | yes | meets | yes, none below 3 | yes: The River Run W6 | yes | yes (robot, 2026-12-21) | **VERIFY (checks)** | rules pass at 4b54edef6 is stale (mfr6.js changed); play at dca802540 is stale | a person looks at 1366 and phone size | L-45 |
 | MATH.FRAC.L06.03 | Divide a fraction by a whole number and a whole by a fraction | `/g5-math/dfr6.html` | yes | meets | yes, none below 3 | yes: The River Run W7 | yes | yes (robot, 2026-12-21) | **VERIFY (checks)** | rules pass at 4b54edef6 is stale (dfr6.js changed); play at dca802540 is stale | a person looks at 1366 and phone size | L-45 |
-| MATH.FRAC.L06.04 | Decimals: multiply and divide | `/g5-math/mdec6.html` | yes | meets | yes, none below 3 | yes: The Harbour Pilot C1,C2 | yes | yes (robot, 2026-12-21) | **VERIFY (checks)** | rules pass at 3f1298136 is stale (mdec6.js changed); play at dca802540 is stale | a person looks at 1366 and phone size | L-45 |
-| MATH.MEAS.L06.01 | Volume of prisms | `/g5-math/vol6.html` | yes | meets | yes, none below 3 | yes: The Builders’ Yard | yes | yes (robot, 2026-12-21) | **VERIFY (checks)** | rules pass at 3f1298136 is stale (vol6.js changed); play at dca802540 is stale | a person looks at 1366 and phone size | L-45 |
-| MATH.GEO.L06.01 | Patterns from rules on the coordinate grid | `/g5-math/cgrid6.html` | yes | meets | yes, none below 3 | yes: The Builders’ Yard | yes | FAILS: did not reach Done at one size | **VERIFY (checks)** | rules pass at d840c6496 is stale (cgrid6.js changed); play at c8dbda240 is stale | fix the play test | L-45 |
-| MATH.MEAS.L06.02 | Convert units; line plots with fractions | `/g5-math/conv6.html` | yes | meets | yes, none below 3 | yes: The Builders’ Yard U3,U4 | yes | yes (robot, 2026-12-21) | **VERIFY (checks)** | rules pass at d840c6496 is stale (conv6.js changed); play at dca802540 is stale | a person looks at 1366 and phone size | L-45 |
+| MATH.FRAC.L06.04 | Decimals: multiply and divide | `/g5-math/mdec6.html` | yes | meets | yes, none below 3 | yes: The Harbour Pilot C1,C2 | yes | yes (robot, 2026-12-22) | **VERIFY (checks)** | rules pass at 3f1298136 is stale (mdec6.js changed); play at cf40bf644 is stale | a person looks at 1366 and phone size | L-45 |
+| MATH.MEAS.L06.01 | Volume of prisms | `/g5-math/vol6.html` | yes | meets | yes, none below 3 | yes: The Builders’ Yard | yes | yes (robot, 2026-12-22) | **VERIFY (checks)** | rules pass at 3f1298136 is stale (vol6.js changed); play at cf40bf644 is stale | a person looks at 1366 and phone size | L-45 |
+| MATH.GEO.L06.01 | Patterns from rules on the coordinate grid | `/g5-math/cgrid6.html` | yes | meets | yes, none below 3 | yes: The Builders’ Yard | yes | yes (robot, 2026-12-22) | **VERIFY (checks)** | rules pass at d840c6496 is stale (cgrid6.js changed) | a person looks at 1366 and phone size | L-45 |
+| MATH.MEAS.L06.02 | Convert units; line plots with fractions | `/g5-math/conv6.html` | yes | meets | yes, none below 3 | yes: The Builders’ Yard U3,U4 | yes | yes (robot, 2026-12-22) | **VERIFY (checks)** | rules pass at d840c6496 is stale (conv6.js changed); play at cf40bf644 is stale | a person looks at 1366 and phone size | L-45 |
 
 ## Math, Grade 6
 

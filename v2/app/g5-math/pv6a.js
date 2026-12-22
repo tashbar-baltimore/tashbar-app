@@ -17,6 +17,10 @@
      He builds a number on it from its words (types each place), or he moves every digit left (× a power of ten) or right (÷) one place
      at a time and counts the moves himself: the answer is never shown before he checks. A first-try right answer lights one more star. ---- */
   var $1 = function (q) { return document.querySelector(q); }, $$1 = function (q) { return [].slice.call(document.querySelectorAll(q)); };
+  /* a screen with no scene (the big moment, the mixed review): the act brings the scene picture into the card and draws on it */
+  var inl = function (sc) { if (document.querySelector('#pvspots')) return; var d = document.createElement('div'); d.id = 'pvspots';
+    d.style.cssText = 'position:relative;width:min(100%,440px);aspect-ratio:960/628;margin:6px auto;border-radius:14px;overflow:hidden;background:url(' + PIC.scene + ') center/cover';
+    var say = document.querySelector('.st-cmd'); if (say && say.parentNode) say.parentNode.insertBefore(d, say.nextSibling); };
   var PER = ['ones', 'thousands', 'millions', 'billions'];
   /* d: array of digits ('' for empty), cur: the place being typed (-1 none) */
   var drawChart = function (d, cur, note) { var L = d.length, out = '', i = 0, first = L % 3 || 3;
@@ -38,7 +42,7 @@
       show: '<p class="num" style="text-align:center;font-size:24px;line-height:1.3">' + words(n) + '</p>' };
     it.draw = function (sc, head, finish) { var d = [], cur = 0, i; for (i = 0; i < L; i++) d.push('');
       var keys = ''; for (i = 1; i <= 10; i++) keys += '<button class="trade pv-key" data-pk="' + (i % 10) + '">' + (i % 10) + '</button>';
-      PV.show(sc, head + STAGE.say(it.say) + it.show + '<div class="hopbtns" id="pkb">' + keys + '<button class="trade pv-key" id="pkx" aria-label="erase">⌫</button><button class="trade" id="pkk">Check</button></div>'); if ($1('#pvsc')) $1('#pvsc').classList.add('asking');
+      PV.show(sc, head + STAGE.say(it.say) + it.show + '<div class="hopbtns" id="pkb">' + keys + '<button class="trade pv-key" id="pkx" aria-label="erase">⌫</button><button class="trade" id="pkk">Check</button></div>'); if ($1('#pvsc')) $1('#pvsc').classList.add('asking'); inl(sc);
       var show = function () { drawChart(d, cur, 'Tap a place to change it.'); $$1('[data-pc]').forEach(function (c) { c.onclick = function () { cur = +c.dataset.pc; d[cur] = ''; show(); }; }); };
       $$1('[data-pk]').forEach(function (k) { k.onclick = function () { if (cur >= L) return; d[cur] = k.dataset.pk; cur = Math.min(cur + 1, L); STAGE.tone([[520 + 30 * cur, .05, .08, 'sine']]); show(); }; });
       $1('#pkx').onclick = function () { if (cur > 0 && (cur >= L || d[cur] === '')) cur--; d[cur] = ''; show(); };
@@ -51,7 +55,7 @@
   var moveAct = function (start, k, dir, say, show, short, why) { var L = 10, goal = dir > 0 ? start * Math.pow(10, k) : start / Math.pow(10, k);
     var it = { kind: 'skymove', act: true, drawn: 1, n: F(goal), say: say, show: show, short: short, why: why };
     it.draw = function (sc, head, finish) { var v = start, moved = 0;
-      PV.show(sc, head + STAGE.say(it.say) + it.show + '<div class="hopbtns"><button class="trade" id="pml">◀ Move left</button><button class="trade" id="pmr">Move right ▶</button><button class="trade" id="pmk">Check</button></div>'); if ($1('#pvsc')) $1('#pvsc').classList.add('asking');
+      PV.show(sc, head + STAGE.say(it.say) + it.show + '<div class="hopbtns"><button class="trade" id="pml">◀ Move left</button><button class="trade" id="pmr">Move right ▶</button><button class="trade" id="pmk">Check</button></div>'); if ($1('#pvsc')) $1('#pvsc').classList.add('asking'); inl(sc);
       var draw = function () { drawChart(digits(v, L), -1, moved ? 'Moved ' + Math.abs(moved) + (Math.abs(moved) === 1 ? ' place ' : ' places ') + (moved > 0 ? 'left' : 'right') : 'Every digit moves together.'); };
       $1('#pml').onclick = function () { if (v * 10 >= 1e10) { PV.info('No more room on the chart.'); return; } v *= 10; moved++; STAGE.tone([[520 + 40 * Math.abs(moved), .05, .08, 'sine']]); draw(); };
       $1('#pmr').onclick = function () { if (v % 10) { PV.info('The ones digit would fall off. ' + (dir > 0 ? 'Move left.' : 'Look again.')); return; } v /= 10; moved--; STAGE.tone([[520 + 40 * Math.abs(moved), .05, .08, 'sine']]); draw(); };

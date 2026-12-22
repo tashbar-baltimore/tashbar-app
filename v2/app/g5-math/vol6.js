@@ -32,6 +32,10 @@
      missing height he stacks layers himself until the crate holds the cubes he is told (the count is never shown). Two crates for two
      boxes. The filling crate is what grows (scene.work). ---- */
   var $1 = function (q) { return document.querySelector(q); };
+  /* a screen with no scene (the big moment, the mixed review): the act brings the scene picture into the card and draws on it */
+  var inl = function (sc) { if (document.querySelector('#pvspots')) return; var d = document.createElement('div'); d.id = 'pvspots';
+    d.style.cssText = 'position:relative;width:min(100%,440px);aspect-ratio:1100/550;margin:6px auto;border-radius:14px;overflow:hidden;background:url(' + PIC.scene + ') center/cover';
+    var say = document.querySelector('.st-cmd'); if (say && say.parentNode) say.parentNode.insertBefore(d, say.nextSibling); };
   var isoFill = function (L, W, H, k) { var u = 30, cx = 0.866 * u, cy = 0.5 * u, ox = W * cx + 4, oy = H * u + 4,
       P = function (i, j, z) { return [(ox + (i - j) * cx).toFixed(1), (oy + (i + j) * cy - z * u).toFixed(1)]; },
       poly = function (pts, fill, dash) { return '<polygon points="' + pts.map(function (p) { return p.join(','); }).join(' ') + '" fill="' + fill + '" stroke="#5a3d1e" stroke-width="1.6"' + (dash ? ' stroke-dasharray="5 4"' : '') + '/>'; },
@@ -60,7 +64,7 @@
   var crateAct = function (o) {
     var it = { kind: 'crate', act: true, drawn: 1, n: o.stack ? o.boxes[0][2] : o.steps[o.steps.length - 1][1], say: o.say, show: o.show, short: o.short, why: o.why, res: o.res };
     it.draw = function (sc, head, finish) { var fill = (o.start || o.boxes.map(function () { return 0; })).slice(), st = 0; o1 = !!o.floor;
-      PV.show(sc, head + STAGE.say(it.say) + (it.show || '') + '<p class="runline" id="crl"></p><div id="w"></div>'); if ($1('#pvsc')) $1('#pvsc').classList.add('asking');
+      PV.show(sc, head + STAGE.say(it.say) + (it.show || '') + '<p class="runline" id="crl"></p><div id="w"></div>'); if ($1('#pvsc')) $1('#pvsc').classList.add('asking'); inl(sc);
       var disp = o.stack ? [[o.boxes[0][0], o.boxes[0][1], o.boxes[0][2] + 2]] : o.boxes;   /* a missing height: the crate drawn taller, so its outline does not tell the height */
       var next = function () { drawCrates(disp, fill, !!o.stack);
         if (st < o.steps.length) { var stp = o.steps[st]; $1('#crl').innerHTML = stp[0];

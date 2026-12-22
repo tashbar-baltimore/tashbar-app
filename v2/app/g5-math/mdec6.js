@@ -21,6 +21,10 @@
      10, 100, 1,000), or he works the digits as if there were no points (types them), and then taps where the point goes on the tag:
      the tag shows the number his point makes. A first-try right answer adds a dime to the money raised. ---- */
   var $1 = function (q) { return document.querySelector(q); }, $$1 = function (q) { return [].slice.call(document.querySelectorAll(q)); };
+  /* a screen with no scene (the big moment, the mixed review): the act brings the scene picture into the card and draws on it */
+  var inl = function (sc) { if (document.querySelector('#pvspots')) return; var d = document.createElement('div'); d.id = 'pvspots';
+    d.style.cssText = 'position:relative;width:min(100%,440px);aspect-ratio:1100/620;margin:6px auto;border-radius:14px;overflow:hidden;background:url(' + PIC.scene + ') center/cover';
+    var say = document.querySelector('.st-cmd'); if (say && say.parentNode) say.parentNode.insertBefore(d, say.nextSibling); };
   var tag = function (inner, note) { var el = $1('#pvspots'); if (!el) return; el.innerHTML = '<div style="position:absolute;left:3%;top:66%;width:50%;height:31%;container-type:size;background:#fffaf0;border:2px solid #8a5a2b;border-radius:12px 40px 40px 12px;box-shadow:0 4px 12px rgba(0,0,0,.4);pointer-events:none">' +
       '<div style="position:absolute;left:4cqw;right:8cqw;top:10cqh;height:56cqh;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:min(13cqw,46cqh);line-height:1;color:#2a1a08">' + inner + '</div>' +
       '<div style="position:absolute;left:0;right:4cqw;bottom:6cqh;text-align:center;font-weight:800;font-size:min(5.4cqw,16cqh);color:#7a4a1c">' + (note || '') + '</div></div>'; };
@@ -29,7 +33,7 @@
   var moveAct = function (a, p, up, n, base) { var k = String(p).length - 1;
     var it = Object.assign({}, base, { kind: 'tagmove', act: true, drawn: 1 });
     it.draw = function (sc, head, finish) { var v = a, m = 0;
-      PV.show(sc, head + STAGE.say(it.say) + it.show + '<div class="hopbtns"><button class="trade" id="dml">◀ Point left</button><button class="trade" id="dmr">Point right ▶</button><button class="trade" id="dmk">Check</button></div>'); if ($1('#pvsc')) $1('#pvsc').classList.add('asking');
+      PV.show(sc, head + STAGE.say(it.say) + it.show + '<div class="hopbtns"><button class="trade" id="dml">◀ Point left</button><button class="trade" id="dmr">Point right ▶</button><button class="trade" id="dmk">Check</button></div>'); if ($1('#pvsc')) $1('#pvsc').classList.add('asking'); inl(sc);
       var draw = function () { tag(ds(v).replace('.', DOT), m ? 'Moved ' + Math.abs(m) + (Math.abs(m) === 1 ? ' place ' : ' places ') + (m > 0 ? 'right' : 'left') : 'Move the point.'); };
       $1('#dml').onclick = function () { if (m <= -4) return; v = fx(v / 10); m--; STAGE.tone([[520 + 40 * Math.abs(m), .05, .08, 'sine']]); draw(); };
       $1('#dmr').onclick = function () { if (m >= 4) return; v = fx(v * 10); m++; STAGE.tone([[520 + 40 * Math.abs(m), .05, .08, 'sine']]); draw(); };
@@ -48,7 +52,7 @@
           $$1('[data-dg]').forEach(function (g) { g.onclick = function () { at = +g.dataset.dg; STAGE.tone([[700, .05, .08, 'sine']]); draw(); }; }); };
         $1('#dpk').onclick = function () { if (at < 0) { PV.info('Tap a gap on the tag first.'); return; } var v = fx(D / Math.pow(10, ds0.length - at)); finish(v === n, ds(v), $1('#dpk'), v === n ? it.why : ds(v) + ' is not it. ' + it.why); };
         draw(); };
-      PV.show(sc, head + STAGE.say(it.say) + it.show + '<div id="dpw"></div>'); if ($1('#pvsc')) $1('#pvsc').classList.add('asking');
+      PV.show(sc, head + STAGE.say(it.say) + it.show + '<div id="dpw"></div>'); if ($1('#pvsc')) $1('#pvsc').classList.add('asking'); inl(sc);
       if (!ask) { step2(); return; }
       tag(ask[0], 'No points yet.');
       $1('#dpw').innerHTML = '<p class="runline">' + ask[1] + '</p><div id="w"></div>';

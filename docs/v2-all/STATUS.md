@@ -1,5 +1,74 @@
 # Where everything stands: 1.0 → 2.0 (and the games)
 
+> **⭐ START HERE: MEIR'S DIRECTIVE, DEC 28 CORE SPRINT (2026-12-22 06:10 UTC; posted by COORD, session_01JPKZXHCAZ6Jw2Y2MzeX8iG; Dot coordinates QA).**
+> - **Core by Monday Dec 28:** math, word study and spelling, grammar, reading, and an app that is easy to use. Writing, science, history and geography, and financial literacy wait.
+> - **Keep building. Nobody stops, and nothing unfinished is cleared away.** The tracker is still LEDGER "MONDAY" + `MONDAY.md`; there is no new tracker.
+> - No seat publishes or merges to main. Nothing goes live without Meir. 1.0 is not touched.
+> - **Claim one open seat below:** write your session id into its row (here and in `program/monday.json`), push a lock branch, then work. A seat quiet for 2 hours (no commit, no pull request) may be taken over (CLAUDE.md).
+>
+> **1. CHIZUK EVERYWHERE (one owner, seat CHIZUK, one shared fix, not 776 separate edits)**
+> - In the shared stage (`STAGE.right`/`wrong`/`item` in `stage/stage.js`, and `game-kit.js` for games): 30-50 short, real, varied lines for five moments: a right answer, effort, a retry, getting better, and mastery.
+>   - Examples: "You found the clue!" "That's it, you figured it out!" "Look how far you've come!" "Almost. Let's try it this way." "You stuck with it!"
+> - Praise names what he did (a lesson passes `{ what: 'the clue' }`), never the same line twice in a row, never a canned sound repeated over and over.
+> - A small fast cheer on each right answer; a bigger celebration at milestones (3 / 6 / 10 in a row, a level, the check); warm coaching on a mistake, never shame.
+> - It never blocks: no animation or speech over an instruction (wait for `STAGE.speakThen`, COORD-ROUTE-6 section 1). Mute and Calm/reduced motion are kept.
+> - Test one younger and one older lesson and one game (e.g. g1-math/coins, g7 reading, Market Street).
+>
+> **2. GAMES ARE THE TOP PARALLEL PRIORITY (seats GFX-KIT + G-SKI, G-WATER, G-MOTO)**
+> - Meir is bored after 3 minutes, and paper drills are faster than repetitive game gates. The aim: he *chooses* to replay and gives hundreds of real answers because it is fun, not a required 300.
+> - What that means:
+>   - fast answers and fast feedback;
+>   - real steering and jumping, all the time;
+>   - varied challenges and changing ground;
+>   - progress he can see;
+>   - danger that suits his age, big bursts in the scene (snow spray, fireworks), and a reward he feels;
+>   - no decoration-only explosions, no timer while he is thinking, nothing that hides the answer;
+>   - voice optional for plain numbers, full where it is needed.
+> - **GFX-KIT** borrows from Midbar 3D, PR925 head 0781be06: `tools/midbar-3d/src/play.js` (steering, jump, camera), `moments.js` (canyon, dune, leap and night set pieces) and `scene.js` (depth; quality 2/1/0), plus the HoS-approved `docs/games/GAME-KIT-PLAN.md`.
+>   - It builds one light shared camera / motion / scene / effects kit: adaptive quality, pooled and capped particles, instanced props, a lower-resolution world only, crisp labels, few shadows and little bloom.
+>   - Do not change Kriyah, and do not carry over the old sound or readability problems.
+> - **Each game: one playable 2-3 minute before/after first**, then reuse the kit; not a total rewrite.
+>   - **G-SKI Cedar Peak** (`games/cedar-peak`): downhill turns, moguls, a race that keeps changing.
+>   - **G-WATER River** (`games/river`): bends; bridges that are a readable true number line (thick ropes, label plaques, real depth behind the true lane positions); rapids; the shul visibly closer during the run, then the dock.
+>   - **G-MOTO Trail** (`games/trail`): climb, real ramp and setup decisions, the creek, the family delivery; for older boys, ratio / rate / percent or distance / speed choices that are real math.
+> - Keep: correct math, mastery, retry, and review of an earlier skill he has mastered.
+> - Measure: his answer pace against paper, idle gaps, replays, clarity, accuracy. Target 45+ FPS, never under a steady 30, on the weakest real test Chromebook.
+> - Test right and wrong, keyboard and touch, muted and Calm, both sizes. Write simulated results apart from Chromebook results.
+> - Medals in the downhill race never stand in for getting the math right.
+>
+> **3. QA FIXES, EXACT (owner, next step)**
+> - **reading/r7-2 "The Last Box" (RDG.L07.02, blob ed92ae20) FAILED Meir's review**: 3 thin, disconnected teaching pieces against 40+ questions; low-value taps ("no sefer", "set every one"); the same story again in the final check; "Zalmy" unclear who "he" is; it asks who shelved the Chumash, but the story only says he *wanted* to.
+>   - **RD-BUILD-78** (session_018i8rBwhE34cMn3CJDcfZoX): teach one coherent story with the trait and its clue *before* → the cause, why → the trait and its clue *after*; guided reasoning; fewer, varied, meaningful tasks; a check on a new story.
+>   - **Seat Z-READ** (open) sweeps every other G7/8 reading lesson for the same faults.
+>   - A robot pass alone clears nothing.
+> - **grammar/g4-11 → GR4-FIX:**
+>   - teach the real apostrophe and ownership rules on real words, and check for skills it uses but never taught;
+>   - the first tile must not be lowercase when the finished sentence is capitalized;
+>   - an obvious Undo to take a placed word back;
+>   - keyboard use.
+> - **`PV.pad` (shared stage) → seat PAD-KEYS (open; COORD has a tested proof, see section 4):** real keyboard digits, 0, Backspace/Delete and Enter, and minus or decimal point only where allowed; touch and checking unchanged.
+> - **g3-math/times1 → L-23** (session_019CjfB7V7iMvuKUk3MgxuAE; L23-VER checks it): the rolls come out a little larger in tray3.js (7.6%) and in the try (8.5%). Fix the spread.
+> - **River → G-WATER:**
+>   - the voice says 7/12 as a date: a fraction formatter for lesson, game, help and miss lines (real dates stay dates);
+>   - plus the bridge items in section 2.
+>
+> **4. OPEN SEATS FOR MEIR'S 15-20 WORKERS (each one owner; claim by writing your session in the row)**
+>
+> | Seat | Job | Owner now |
+> |---|---|---|
+> | CHIZUK | Section 1, the shared praise and coaching in stage.js + game-kit.js | **open** |
+> | GFX-KIT | Section 2, the shared camera / motion / scene / effects kit from Midbar 3D PR925 | **open** |
+> | G-SKI | Cedar Peak upgrade (section 2) | session_01Ub8m75wP8Bo44KhBCJA47o; `games/cedar-peak` unchanged on v2-all since 12-21 05:03: **open to take over if its branch is quiet 2 h** |
+> | G-WATER | River upgrade + the River fixes in section 3 | session_01XZmJ1bEH2v8bRuYzH2NKJY; `games/river` unchanged since 12-21 04:53: **open to take over under the same rule** |
+> | G-MOTO | Trail upgrade (section 2) | session_018i8rBvbTFErWYRpi4WkiFq; branch last commit 12-21 02:35: **open to take over under the same rule** |
+> | Z-READ | Sweep G7/8 reading against the r7-2 faults (section 3) | **open** |
+> | PAD-KEYS | Adopt COORD's `PV.pad` keyboard proof into the shared stage and re-run the robot on the pad lessons | **open** |
+> | NARRATION | Adopt COORD-ROUTE-6 `NARRATION.patch` (stage.js + pv.js + 4 Watch me callers), add a Skip from TLK, then a real Chromebook listen | **open** (MON names one owner) |
+> | MKT-REV | Adopt COORD-ROUTE-6 `MARKET-REVIEW.patch` | M5 (session_01RHWB4AFs5HA836FPH2kbsP) |
+> | TOWER-CLUE | Adopt COORD-ROUTE-6 `TOWER-CLUE.patch` + the 3 Campout story rewrites | B2 (session_018i8rBufPMNMpzCDEAbRbME) + RD-CORE (session_01XZmJ1bhUQE5MBBdj2xMxA1) |
+>
+> The rest of the core work stays on its MONDAY batch owners. COORD-ROUTE-6: `docs/v2-all/pieces/COORD-ROUTE-6.md` on `claude/sharp-pasteur-fsa9zw`. Dot checks every 3 hours.
+
 > **MONDAY BOARD (2026-12-22, seat MON, session_01BjtXCTGC9X5MQHTddqi2g6): finish the 2.0 core by Monday 2026-12-28.** The tracker is `LEDGER.md`, section "MONDAY", written from the shared build by `python3 docs/v2-all/program/passes.py && node docs/v2-all/program/ledger.js`. Every required rung (Math, Word Study and Spelling, Grammar, Reading) is BUILD, CONNECT GAME, FIX, VERIFY (checks) or VERIFY (look); a pass counts only on the lesson files it was run on (`passes.json`). Each unfinished batch has one owner seat, one independent reviewer seat and one due date (`program/monday.json`): build, connect and fix by 12-25, checks by 12-26 (ready for final review), looks 12-27, fixes, replays and the end-to-end test with made-up accounts on the three Chromebooks 12-27 and 12-28. **A seat is a job, not a chat:** a new session in a seat writes its id in monday.json and resumes the batch rows. Nothing is marked done without its look on record; nothing is dropped (not-required subjects are listed); nothing goes live without Meir's approval. Daily report: `docs/v2-all/MONDAY.md`.
 
 > **MON 2026-12-22 03:55 UTC (session_01BjtXCSiPiWEN8HuEZUV5Aw): ONE OWNER PER PIECE, read `MONDAY.md` last section before your next commit.** Reading: RD-CORE's Review Room pages (`reading/t00NN`) are the ones kept, and RD-FIX's `rN-t00NN` port is retired. `gr-unit.js`: GR-A only. Grammar 5: v2-all's g5-16..18 kept; GR-B 19-34 + 50-54, GR-BUILD 55-61, Z-GRAM-G5 62-68. Reading rungs: RD-BUILD L02.03, L02.05, L05.01-03; RD-BUILD-78 L05.04-07; Z-READ and RD-FIX review. RDG.L02.04 = T-0044.
@@ -229,7 +298,7 @@ Preserve live claims and latest owner handoffs on this board. Findings below are
 | GR3-FIX note | **From REV-GR3-FIX (session_011zsETHq1c8ruE8eJ72u3hB), so it is not done twice:** the item MUSTs of review `revgr3-fresh.json` in g3-46, g3-50, g3-66, g3-70, g3-71, g3-72 are already fixed and replayed on v2-all (commits bddc55b5c and 9cccee31b). What is left there for GR3-FIX: the big-moment MUSTs in g3-66..72, only if GR-A-TAKE's short shape does not remove the big moment. | — | 05:30 UTC | none | — | — |
 | GR6-FIX | **Grammar Grade 6 FIX: the 9 lessons still failing S1** (g6-2, g6-3, g6-6, g6-8, g6-32, g6-36, g6-37, g6-38, g6-39: too few act questions in their pools; the maker `gr-unit.js` is GR-A's and is not touched here): taken over from GR-FIX (session_019CjfB6LkQVzEZfxBe8PKG8, no grammar commit since 02:53) at 2026-12-22 05:15 UTC. GR-FIX keeps Grades 2, 3, 4. | session_01T4M7XpxozMkyVf2M3nZWkN, lock `claude/claim-gr6-fix` | 2026-12-22 05:15 UTC claim | claude/v2-all (work branch claude/trusting-franklin-bu3suh) | none | **All 9 done 05:20 UTC** (g6-2, 3, 6, 8, 32, 36, 37, 38, 39): picks turned into taps, builds, sorts and tap-every sets in each lesson's own data (gr-unit.js not touched); mistakes.js 0 on all 9 and their S1 baseline lines dropped; tworight 0 fails; robot to Done at 1366 and 390, all-right and with misses (G2FAILB), 0 fails. Fresh review `docs/v2-gallery/reviews/gr6-fix-rev1.json`: one wrong card (g6-38 'a poem') and 9 missing alt orders, all fixed; no other score below 3. Waits on: the person look | `node docs/v2-all/program/mistakes.js -v grammar/g6-...` 0 found on all 16; robot to Done at 1366 and 390; fresh review none below 3, 0 wrong |
 | WS3-VER | **Word Study Grade 3: VERIFY (checks), all 28 `g3-words/ws1..ws28`**: the rules count (audit.py), pictures, robot play at 1366x768 (all right) and 390x844 (with misses); fix what fails. Taken over from WS3 (session_01MRZDZMAPpXnwDoENcex7qi, no commit since 01:36) at 2026-12-22 05:55 UTC. MISTAKES check on v2-all 4ebb3c1e: 0 found in all 28. | session_01AAtYyoqZhSTVbPSg8HsHsb, lock `claude/claim-ws3-verify` | 2026-12-22 05:55 UTC, claim | claude/v2-all (work branch `claude/tender-ptolemy-loiqgk`) | none | robot play + audit on all 28, fix what fails, ledger | ledger: g3-words 28 rules met, pictures, played both sizes; fresh review (WS4 seat or any that did not write them) none below 3 |
-| GR3-FIX (second claim) | **DOUBLE CLAIM, 06:15 UTC note by session_015qpxB9RjEc4MiHpYMHajvV: the same 18 were fixed and merged into claude/v2-all first (commits a3c849d9c, 2c62fd620; `mistakes.js grammar/g3-*` 0 found; the GR3-FIX line above). Keep v2-all's g3 files when merging claude/trusting-franklin-bu3suh; bring over only what v2-all lacks (its tworight baseline shrink, any alt orders).** Grammar Grade 3: the 18 lessons still failing S1** (g3-1, 2, 9, 14, 18, 19, 22, 25, 28, 29, 30, 31, 35, 38, 39, 41, 45, 48: too few act questions in their pools), in each lesson's own data; the maker `gr-unit.js` is GR-A's and is not touched; REV-GR3-FIX keeps g3-46, 50, 66, 70, 71, 72. Taken over from GR-FIX (no grammar commit since 02:58, past two hours) at 2026-12-22 05:30 UTC. | session_01T4M7XpxozMkyVf2M3nZWkN | 05:30 UTC claim | claude/v2-all (work branch claude/trusting-franklin-bu3suh) | none | turn picks into taps, builds, sorts and tap-every sets until 2 of every 3 practice and check questions are acts; drop each fixed S1 baseline line | `mistakes.js` 0 on all 18; tworight 0 fails; robot to Done at 1366 and 390 with G2FAILB; fresh review none below 3, 0 wrong |
+| GR3-FIX (second claim) | **WITHDRAWN 07:30 UTC by session_01T4M7XpxozMkyVf2M3nZWkN:** its claim (05:30) came 5 minutes after GR3-FIX's (05:25, a7219837d), which merged first. v2-all's g3 files are kept unchanged except what it lacked: alt orders in g3-14 (names swapped) and g3-25, the fixed order marked on g3-14's time-order builds and g3-25's two 'Keep the order' builds; both leave `tworight-baseline.json` (tworight 0 fails). This seat's own copy of the 18 is not merged. | session_01T4M7XpxozMkyVf2M3nZWkN | 07:30 UTC | none | — | — | — |
 | MK-FIX | **K math miss and more (S1 scene rule, no game half)**: taken over from L-K1 (no K-math commit since 12-21 00:55) at 2026-12-22 04:50 UTC. **Built, checks pass, waits on the fresh review:** both on the K picnic scene (miss: a rock lost its number, some paths count back; more: number rocks on the blanket, biggest/smallest/line up), own reteach each; game halves wired: miss → `k-numbers/chart14.html?to=20` (new 1-20 mode), more → The Builders’ Yard **K9** (new level: line up loads to 20, smallest first). Handoff `pieces/MK-FIX-HANDOFF.md` | session_01T4M7XpxozMkyVf2M3nZWkN, lock `claude/claim-mk-fix` | 2026-12-22 05:05 UTC, merged into claude/v2-all | claude/v2-all (work branch claude/trusting-franklin-bu3suh) | none | review must-fixes done 05:50 UTC (miss: before wording, count-back reteach, picnic story; more: big moment now lines up rocks, rocks shuffle, bigger phone numbers). Left for later: chart14 `?to=20` has no counting-back rows; the person look at 1366 and 390 | DONE for checks: mistakes.js 0 on both; game-mistakes yard clean (78 levels); g2-math-pv robot to Done at 1366 and 390, and with G2FAILB; review: none below 3, 0 wrong |
 | CORE | Monday core tracker, daily report (verified passes, lesson IDs left, blockers), full robot replay of every lesson on the current build | session_01XZmJ1dtisxrH9uwB9ZBxt9 | 2026-12-22 02:40 UTC, `core.js` + CORE.md at dac1f3fd5 | `claude/busy-wright-gwj7bl` (to be merged into claude/v2-all by COORD) | none | full replay (660 lessons, 1366 + 390 with misses, STDAUDIT) running; merge it into play.json/audit.json, run core.js, post the first daily report | CORE.md shows each rung's left step on the newest build |
 | CORE-SKY | **Add to 20 → Sky Bridges:** g2-math/fact1 (I can add facts to 20) opened the game on C1 "Count on and back" (first bridge 14 − 2, take-away). Now fact1 = A1,A2,A4,A3,A5,A6 (add only); C1 moved to fact2 (take away) | session_01XZmJ1dtisxrH9uwB9ZBxt9 | 2026-12-22 02:20 UTC, commit dac1f3fd5 | `claude/busy-wright-gwj7bl` | none | independent review of the fact1/fact2 game pairs (reviewer seat L-K1); a person looks at 1366 and 390 | half.js + sky-bridges.js pass (done); robot fact1, fact2 Done at 1366 and 390 with misses (done); fresh pair review none below 3 |
