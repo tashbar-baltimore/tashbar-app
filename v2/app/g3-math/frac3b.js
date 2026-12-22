@@ -71,10 +71,6 @@
       opts: [{ name: 'Avi', say: '4/5: add 3 to each', pic: PIC.avi }, { name: 'Shmuli', say: '3/6: times 3', pic: PIC.shmuli }, { name: 'Eli', say: '1/6: one piece of 6', pic: PIC.eli }], right: 1,
       why: 'Each half becomes 3 pieces: <b>3/6</b>. Cutting is times. Avi added. Eli counted only one piece.', pay: 'Shmuli multiplied!' }, 'learn', PV.go);
   } });
-  S.push({ id: 'teach3', sec: 'learn', label: 'Learn: equivalent', run: function (sc) {
-    worked(sc, 'Same share, new name: <em>equivalent</em>.', bars(3, 2, 6, 4),
-      ['2/3 on top.', 'Cut each third in 2.', '2 × 2 = 4. 3 × 2 = 6.', '2/3 = 4/6. Equivalent!'], 'Times top and bottom by the same.');
-  } });
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Times the bottom. Then the top.', true]; PV.ask(sc, I.same(), 'learn', PV.go); } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Each third is 2 pieces.', true]; PV.ask(sc, I.cover([2, 3, 6]), 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });

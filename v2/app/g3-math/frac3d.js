@@ -70,10 +70,6 @@
       opts: [{ name: 'Naftali', say: '1/6: 6 is bigger', pic: PIC.naftali }, { name: 'Eli', say: 'The same: both have a 1', pic: PIC.eli }, { name: 'Avi', say: '1/3: bigger pieces', pic: PIC.avi }], right: 2,
       why: 'Cut in 3, each piece is bigger: <b>1/3 > 1/6</b>. Eli looked only at the tops.', pay: 'Avi looked at the pieces!' }, 'learn', PV.go);
   } });
-  S.push({ id: 'teach3', sec: 'learn', label: 'Learn: same pan', run: function (sc) {
-    worked(sc, 'Compare only the <em>same size</em> whole.', pans(2, 4, 2, 6),
-      ['Both pans are the same size.', '2/4: two big pieces.', '2/6: two smaller pieces.', '2/4 > 2/6.'], 'Same whole, then compare.');
-  } });
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Same top: the smaller bottom is more.', true]; PV.ask(sc, I.top(), 'learn', PV.go); } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Same bottom: count the pieces.', true]; PV.ask(sc, I.bottom({ pre: true }), 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });

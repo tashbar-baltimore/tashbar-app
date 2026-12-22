@@ -1,5 +1,5 @@
 /* v2/app/g3-math/est2.js: Grade 3 Math, Unit 2, Lesson 9, from 1.0 MATH.OPS.L04.03 ("Estimate first: is the answer about right?").
-   I can estimate a sum or difference and tell if an answer is reasonable. Builds on est1 (round to the nearest 10 and 100).
+   I can estimate a sum or difference and tell if an answer makes sense. Builds on est1 (round to the nearest 10 and 100).
    Story: Rabbi Toledano's case file of tzedakah slips. He rounds each number on the line, builds the estimate on the place-value mat, and finds the slips to count again.
    Scene (S1, seat L23-G3 2026-12-22): the class tzedakah box (fresh review l23g3: the marble picture did not match the story); the rounding line lies on the table in the picture; he builds estimates on the mat and finds slips to count again; each first-try right answer puts a coin on the bookshelf.
    Big moment: build the estimate for three slips; a wrong build shows what he built. Template: docs/v2-g2-math/LESSON-TEMPLATE.md. */
@@ -30,9 +30,9 @@
     one: function (s) { s = s || slip(1); var v = s.a, lo = Math.floor(v / 100) * 100; return { kind: 'round', act: true, box: [19, 72, 77, 99], v: v, lo: s.h ? lo : Math.floor(v / 10) * 10, st: s.h ? 10 : 1, n: s.ra, nop: true,
       say: 'Slip: ' + txt(s) + '. Round ' + v + ' to the nearest ' + s.unit + '.', short: 'round ' + v, why: v + ' rounds to <b>' + s.ra + '</b>.' }; },
     reas: function () { var s = slip(1), off = R(0, 1), ans = off ? far(s) : s.exact;
-      return { kind: 'pick', say: 'A slip says ' + txt(s) + ' = ' + big(ans) + '. Reasonable?', show: '<div class="num" style="text-align:center">' + txt(s) + ' = ' + big(ans) + '</div>',
-        opts: ['Reasonable: it is close', 'Not reasonable: too big', 'Not reasonable: too small'], keep: true, right: !off ? 0 : (ans > s.est ? 1 : 2), n: !off ? 'reasonable' : (ans > s.est ? 'too big' : 'too small'), short: 'reas ' + txt(s),
-        why: 'Estimate: ' + s.ra + ' ' + s.op + ' ' + s.rb + ' = ' + s.est + '. ' + big(ans) + ' is ' + (off ? 'hundreds ' + (ans > s.est ? 'more' : 'less') + ': <b>too ' + (ans > s.est ? 'big' : 'small') + '</b>. Count again.' : 'within 100: <b>reasonable</b>.') }; },
+      return { kind: 'pick', say: 'A slip says ' + txt(s) + ' = ' + big(ans) + '. Is it close to the estimate?', show: '<div class="num" style="text-align:center">' + txt(s) + ' = ' + big(ans) + '</div>',
+        opts: ['Close: it makes sense', 'Too big: count again', 'Too small: count again'], keep: true, right: !off ? 0 : (ans > s.est ? 1 : 2), n: !off ? 'close' : (ans > s.est ? 'too big' : 'too small'), short: 'reas ' + txt(s),
+        why: 'Estimate: ' + s.ra + ' ' + s.op + ' ' + s.rb + ' = ' + s.est + '. ' + big(ans) + ' is ' + (off ? 'hundreds ' + (ans > s.est ? 'more' : 'less') + ': <b>too ' + (ans > s.est ? 'big' : 'small') + '</b>. Count again.' : 'within 100 of it: <b>close, it makes sense</b>.') }; },
     again: function () { var cards = [], find = [];
       for (var i = 0; i < 6; i++) { var s = slip(1, i % 2 ? '−' : '+'), off = i % 3 === 0 || i === 4, ans = off ? far(s) : s.exact, c = txt(s) + ' = ' + big(ans);
         cards.push(c); if (off) find.push(c); }
@@ -43,7 +43,7 @@
   var LEVELS = [
     { name: 'Level 1: round, then build', n: 2, gen: function (k) { return [function () { return I.one(); }, function () { return I.build(slip(0, '+')); }, function () { return I.one(slip(1)); }, function () { return I.build(slip(1, '+')); }][k](); } },
     { name: 'Level 2: take away, too', n: 2, gen: function (k) { return [function () { return I.build(slip(1, '−')); }, function () { return I.build(slip(1, '+')); }, function () { return I.build(slip(0, '−')); }, function () { return I.pad(); }][k](); } },
-    { name: 'Level 3: is it reasonable?', n: 2, gen: function (k) { return [I.reas, I.again, function () { return I.build(slip(1, '−')); }, I.reas][k](); } }
+    { name: 'Level 3: does it make sense?', n: 2, gen: function (k) { return [I.reas, I.again, function () { return I.build(slip(1, '−')); }, I.reas][k](); } }
   ];
   var checkSet = function () { return [I.build(slip(1, '+')), I.reas(), I.build(slip(0, '+')), I.build(slip(1, '−')), I.one(), I.pad(slip(0, '−'))]; };
 
@@ -119,5 +119,5 @@
       for (var i = 0; i < k; i++) { var row = Math.floor(i / 10), x = 31 + (i % 10) * 3.7 + row * 1.85, y = 4 + row * 5;
         h += '<span class="' + (grew && i === k - 1 ? 'pv-piece new' : 'pv-piece') + '" style="' + PV.keepTag + 'left:' + x + '%;top:' + y + '%;width:3.5%;height:4.4%;transform:translate(-50%,-50%) rotate(' + (i % 2 ? 3 : -3) + 'deg);border-radius:2px;color:#3a2400;text-shadow:none;' +
           'background:#fff8e0;border:1px solid #a8864a;box-shadow:0 1px 2px rgba(0,0,0,.3)">' + P[i] + '</span>'; }
-      return h; } }, photos: [['/pics/dollar-bills-and-coins.webp', 'Dollar bills and coins']], id: 'g3-est2', skill: 'I can estimate a sum or difference and check if it is reasonable.', builds: 'Rounding to the nearest 10 and 100', grower: { label: 'Slips checked', slots: 40 }, screens: S }); });
+      return h; } }, photos: [['/pics/dollar-bills-and-coins.webp', 'Dollar bills and coins']], id: 'g3-est2', skill: 'I can estimate a sum or difference and check if an answer makes sense.', builds: 'Rounding to the nearest 10 and 100', grower: { label: 'Slips checked', slots: 40 }, screens: S }); });
 })();

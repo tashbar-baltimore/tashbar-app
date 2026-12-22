@@ -112,6 +112,7 @@
     G4.worked(sc, 'Look at the <em>ends</em>.', [ln(0), ln(1), ln(2)],
       ['A segment stops at two dots.', 'A ray starts at a dot. It goes on.', 'A line goes on both ways.'], 'Dots stop. <b>Arrows go on.</b>');
   } });
+  S.push({ id: 'we0', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Dots stop. Arrows go on.', false]; PV.ask(sc, I.line(), 'learn', PV.go); } });
   S.push({ id: 'teach2', sec: 'learn', label: 'Learn: angles', run: function (sc) {
     G4.worked(sc, 'Two rays from one point make an <em>angle</em>.', [ang(90, true), ang(40), ang(130)],
       ['A square corner is a right angle.', 'Narrower: smaller than a right angle.', 'Wider: bigger than a right angle.'], 'Compare it with a <b>square corner</b>.');

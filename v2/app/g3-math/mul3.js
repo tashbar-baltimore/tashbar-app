@@ -54,10 +54,6 @@
   var colv = function (a, b, cr, ans) { var L = function (txt, cls, sg, st) { return '<div class="mrow ' + (cls || '') + '"' + (st ? ' style="' + st + '"' : '') + '><span class="ms">' + (sg || '') + '</span><span class="mn">' + txt + '</span></div>'; };
     return '<div style="text-align:center"><div class="mul2t">' + L(cr || '\u2007', '', '', 'color:#e0452b;min-height:30px;font-size:26px') + L(String(a)) + L(String(b), 'mb', '×') + L(ans || '\u2007', 'mt') + '</div></div>'; };
   /* TEACH (1b, review l23g3-s1-fresh3): Watch me plays the way on the picture (PV.playDemo), then Together right after */
-  S.push({ id: 'teach1', sec: 'learn', label: 'Learn: 20 and 3', run: function (sc) {
-    G4.worked(sc, '4 × 23. 23 is <em>20 and 3</em>.', model(4, [20, 3], [80, 12]),
-      ['23 is 20 and 3.', '4 × 20 = 80.', '4 × 3 = 12.', '80 + 12 = 92.'], '4 × 23 = 92.');
-  } });
   S.push({ id: 'teach2', sec: 'learn', label: 'Watch me: in columns', run: function (sc) {
     PV.playDemo(sc, 'Multiply <em>23 × 4</em> in columns.', I.col(23, 4), [
       { line: 'Ones: 3 × 4 = 12. Write 2, carry 1.', sel: ['[data-k="1"]', '[data-k="2"]', '[data-k="ck"]'] },

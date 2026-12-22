@@ -75,9 +75,10 @@
       opts: [{ name: 'Chaim', say: 'Yes: 6/3 = 2', pic: PIC.chaim }, { name: 'Naftali', say: 'No: a fraction is less than 1', pic: PIC.naftali }, { name: 'Eli', say: 'No: 6/3 = 1/2', pic: PIC.eli }], right: 0,
       why: '3 thirds make 1. 6 thirds make <b>2</b>. Eli turned it upside down.', pay: 'Chaim is right: 6/3 = 2!' }, 'learn', PV.go);
   } });
-  S.push({ id: 'teach3', sec: 'learn', label: 'Learn: on the line', run: function (sc) {
-    worked(sc, 'Wholes sit on the <em>number line</em>, too.', '<div class="num" style="text-align:center">0 &nbsp; 3/3 &nbsp; 6/3 &nbsp; 9/3</div>',
-      ['3 jumps of 1/3 reach 1.', '6 jumps reach 2. 6/3 = 2.', '9 jumps reach 3. 9/3 = 3.', 'And 3/1 = 3: three whole pieces.'], 'Wholes have many names.');
+  S.push({ id: 'teach3', sec: 'learn', label: 'Watch me: on the line', run: function (sc) {
+    PV.playDemo(sc, 'Where is <em>6/3</em> on the line?', { kind: 'fline', mode: 'place', d: 3, wn: 3, a: 6, say: 'Tap 6/3 on the line.' }, [
+      { line: '3 jumps of 1/3 reach 1. 3/3 = 1.', mark: '#fl [data-fm="3"]' },
+      { line: '6 jumps reach 2. <b>6/3 = 2</b>.', mark: '#fl [data-fm="6"]', wait: 1800 }]);
   } });
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Count the jumps to each whole.', true]; PV.ask(sc, I.line(2, 2), 'learn', PV.go); } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Top and bottom the same?', true]; PV.ask(sc, I.one(), 'learn', PV.go); } });

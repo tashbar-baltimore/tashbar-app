@@ -116,9 +116,10 @@
       { line: '7 more: 47 cents.', sel: ['[data-hc="40"]', '[data-hc="41"]', '[data-hc="42"]', '[data-hc="43"]', '[data-hc="44"]', '[data-hc="45"]', '[data-hc="46"]'] },
       { line: '47 cents is <b>$0.47</b>.', wait: 1800 }]);
   } });
-  S.push({ id: 'teach4', sec: 'learn', label: 'Learn: cents take 2 places', run: function (sc) {
-    G4.worked(sc, 'Cents take <em>2 places</em>.', [B('3 dollars 5 cents'), B('$3.__'), B('$3.05')],
-      ['3 dollars and 5 cents.', '3 dollars, then the point.', '5 cents in 2 places: 05.'], '<b>$3.05</b>, never $3.5.');
+  S.push({ id: 'teach4', sec: 'learn', label: 'Watch me: cents take 2 places', run: function (sc) {
+    PV.playDemo(sc, 'Shade <em>5 cents</em>.', { kind: 'hsq', n: 5, say: 'Shade $0.05.', short: 'shade $0.05' }, [
+      { line: '5 cents: 5 squares. Not a whole row.', sel: ['[data-hc="0"]', '[data-hc="1"]', '[data-hc="2"]', '[data-hc="3"]', '[data-hc="4"]'] },
+      { line: '0 tenths, 5 hundredths: <b>$0.05</b>. Never $0.5.', wait: 1800 }]);
   } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['9 cents needs 2 places.', true]; PV.ask(sc, I.cents(2, 9), 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
