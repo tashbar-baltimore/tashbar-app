@@ -62,18 +62,17 @@
   /* ---- THE HUNDRED ON THE PICTURE (L68-REST 2026-12-22, check S1). A hundred grid lies on the picture: 100 coins, one square each.
      One tap fills every square up to the one he taps, row by row (tap it again to take one back), then Check. To shade 3/4 or 0.35
      he must first make it hundredths: 75 is 7 full rows and 5 more. The squares he shades are what grows (scene.work). ---- */
-  var GB = [2, 3, 52, 77];   /* the picture is 1100 x 743: 50% wide = 74% high, square cells, on the blurred garden */
+  var GB = [2, 3, 63.5, 94];   /* the picture is 1100 x 743: 61.5% wide = 91% high, square cells (fresh review: bigger squares at 390) */
   var $1 = function (q) { return document.querySelector(q); };
   var hund = function (o) {
     var it = { kind: 'h100', act: true, drawn: 1, ans: o.p, n: o.p + ' of 100', say: o.say, show: o.show || '', short: o.short, pay: o.pay || o.p + ' of 100!', why: o.why };
     it.draw = function (sc, head, finish) { var k = 0;
       PV.show(sc, head + STAGE.say(it.say) + it.show + '<div class="runline" id="rl"></div><div class="hopbtns"><button class="trade" id="hck">Check</button></div>'); if ($1('#pvsc')) $1('#pvsc').classList.add('asking');
       var show = function () { var c = 20, h = '<svg viewBox="-2 -2 204 204" preserveAspectRatio="none" style="width:100%;height:100%" role="img" aria-label="a grid of 100 squares, ' + k + ' shaded">';
-        for (var i = 0; i < 100; i++) h += '<rect data-hq="' + (i + 1) + '" x="' + (i % 10) * c + '" y="' + Math.floor(i / 10) * c + '" width="' + c + '" height="' + c + '" fill="' + (i < k ? '#e8a33a' : 'rgba(255,250,240,.93)') + '" stroke="#7a5a2a" stroke-width="' + ((i % 10) === 9 ? 1 : 1) + '" style="cursor:pointer"/>';
+        for (var i = 0; i < 100; i++) h += '<rect data-hq="' + (i + 1) + '" x="' + (i % 10) * c + '" y="' + Math.floor(i / 10) * c + '" width="' + c + '" height="' + c + '" fill="' + (i < k ? '#e8a33a' : o.part && Math.floor(i / o.part) % 2 ? 'rgba(214,232,250,.95)' : 'rgba(255,250,240,.93)') + '" stroke="#7a5a2a" stroke-width="' + ((i % 10) === 9 ? 1 : 1) + '" style="cursor:pointer"/>';
         for (var r = 1; r < 10; r++) h += '<line x1="0" y1="' + r * c + '" x2="200" y2="' + r * c + '" stroke="#7a5a2a" stroke-width="' + (r === 5 ? 2.2 : 1) + '" pointer-events="none"/>';
-        var el = $1('#pvspots'); if (el) el.innerHTML = '<div style="position:absolute;left:' + GB[0] + '%;top:' + GB[1] + '%;width:' + (GB[2] - GB[0]) + '%;height:' + (GB[3] - GB[1]) + '%;box-shadow:0 4px 12px rgba(40,25,5,.45)">' + h + '</svg></div>' +
-          '<div class="pv-vlab big" style="left:' + (GB[0] + GB[2]) / 2 + '%;top:' + (GB[3] + 7) + '%">' + k + ' of 100</div>';
-        $1('#rl').textContent = k + ' of 100 = ' + k + '%';
+        var el = $1('#pvspots'); if (el) el.innerHTML = '<div style="position:absolute;left:' + GB[0] + '%;top:' + GB[1] + '%;width:' + (GB[2] - GB[0]) + '%;height:' + (GB[3] - GB[1]) + '%;box-shadow:0 4px 12px rgba(40,25,5,.45)">' + h + '</svg></div>';
+        $1('#rl').textContent = o.part ? Math.floor(k / o.part) + (Math.floor(k / o.part) === 1 ? ' part' : ' parts') + (k % o.part ? ' and ' + (k % o.part) + ' more squares' : '') : k + ' of 100';
         document.querySelectorAll('[data-hq]').forEach(function (q) { q.onclick = function () { var v = +q.dataset.hq; k = v === k ? v - 1 : v; STAGE.tone([[420 + k * 4, .04, .06, 'sine']]); show(); }; }); };
       $1('#hck').onclick = function () { if (!k) { PV.info('Tap a square to fill up to it.'); return; } finish(k === o.p, k + ' of 100', $1('#hck'), it.why); };
       show(); };
@@ -83,7 +82,7 @@
   var A = {
     /* a fraction: make it hundredths, then shade it */
     f2p: function () { var f = FR(), k = 100 / f.b, w = PV.pick(['Shimi', 'Avi', 'Moshe', 'Dovid']);
-      return hund({ p: f.p, say: 'Shade ' + f.a + '/' + f.b + ' of the 100 coins.', show: '<div class="tstory">' + w + ' gives ' + f.a + '/' + f.b + ' of his 100 coins.</div>', short: 'shade ' + f.a + '/' + f.b,
+      return hund({ p: f.p, part: f.b <= 10 ? k : 0, say: 'Shade ' + f.a + '/' + f.b + ' of the grid.', show: '<div class="tstory">' + w + ' gives ' + f.a + '/' + f.b + ' of his 100 coins. One square is one coin.' + (f.b <= 10 ? ' The colors show ' + f.b + ' equal parts.' : '') + '</div>', short: 'shade ' + f.a + '/' + f.b,
         why: 'Times ' + k + ' on top and bottom: ' + f.a + '/' + f.b + ' = ' + f.p + '/100. Shade ' + rows(f.p) + ': <b>' + f.p + '%</b>.' }); },
     /* a decimal: hundredths, then shade it (0.5 is 50, not 5) */
     d2p: function () { var p = [R(11, 99), R(1, 9) * 10, R(1, 9)][R(0, 2)];

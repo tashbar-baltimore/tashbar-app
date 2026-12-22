@@ -45,7 +45,7 @@
   var seg = function (m, b) { var P = []; [0, 10].forEach(function (x) { var y = m * x + b; if (y >= 0 && y <= 10) P.push([x, y]); });
     if (m) [0, 10].forEach(function (y) { var x = (y - b) / m; if (x > 0 && x < 10) P.push([x, y]); });
     P.sort(function (p, q) { return p[0] - q[0]; }); return P.length > 1 ? [P[0], P[P.length - 1]] : []; };
-  var onWall = function (o) { return { kind: 'plot', box: BOX, min: 0, max: 10, pin: PIC.bike, pinSize: 2.6, paths: o.paths, at: o.at, say: o.say, show: o.show || '',
+  var onWall = function (o) { return { kind: 'plot', readout: true, box: BOX, min: 0, max: 10, pin: PIC.bike, pinSize: 2.6, paths: o.paths, at: o.at, say: o.say, show: o.show || '',
     n: pt(o.at[0], o.at[1]), short: o.short, why: o.why, pay: o.pay || pt(o.at[0], o.at[1]) + '!' }; };
   var A = {
     /* the two lines are drawn: put the bike where they cross */
