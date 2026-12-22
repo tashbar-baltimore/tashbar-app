@@ -92,6 +92,6 @@
     /* every first-try right answer adds a slice of pizza on the shelf (drawn below) */
     grows: { drawn: true },
     draw: function (grew) { var P = KEPT.slice(-18), k = P.length, h = '';
-      for (var i = 0; i < k; i++) { var x = 3 + (i % 9) * 3.9, y = 8 + Math.floor(i / 9) * 6; h += '<span class="' + (grew && i === k - 1 ? 'pv-piece new' : 'pv-piece') + '" style="' + PV.keepTag + 'left:' + x + '%;top:' + y + '%;transform:translate(-50%,-50%);width:3.7%;height:5%;border-radius:2px 2px 50% 50%/2px 2px 100% 100%;color:#3a2400;text-shadow:none;background:linear-gradient(#c0392b 0 18%,#f5c542 18%)">' + P[i] + '</span>'; }
+      for (var i = 0; i < k; i++) { var x = 4 + (i % 6) * 5.4, y = 6 + Math.floor(i / 6) * 6.5;   /* labels need room: 6 a row */ h += '<span class="' + (grew && i === k - 1 ? 'pv-piece new' : 'pv-piece') + '" style="' + PV.keepTag + 'left:' + x + '%;top:' + y + '%;transform:translate(-50%,-50%);width:4.8%;height:5%;border-radius:2px 2px 50% 50%/2px 2px 100% 100%;color:#3a2400;text-shadow:none;background:linear-gradient(#c0392b 0 18%,#f5c542 18%)">' + P[i] + '</span>'; }
       return h; } }, photos: [['/pics/cheese-pizza-basil.webp', 'A cheese pizza with basil']], id: 'g3-frac3b', skill: 'I can find equal fractions: the same share with a new name.', builds: 'Fractions on a number line', grower: { label: 'Fair shares', slots: 40 }, screens: S }); });
 })();
