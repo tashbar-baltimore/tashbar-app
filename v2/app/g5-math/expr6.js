@@ -90,7 +90,7 @@
       $1('#tbh').onclick = function () { st[2] = st[2] ? 0 : 1; draw(); };
       $1('#tbk').onclick = function () { var ok = st[0] === goal[0] && st[1] === goal[1] && st[2] === goal[2]; finish(ok, words(st), $1('#tbk'), ok ? it.why : it.why); };
       draw(); };
-    it.auto = function (wrong) { var i; for (i = 1; i < goal[0] + (wrong ? 1 : 0); i++) $1('#tba').click(); if (goal[1] > 0) $1('#tbr').click(); if (goal[1] < 0) $1('#tbm').click(); if (goal[2]) $1('#tbh').click(); $1('#tbk').click(); };
+    it.auto = function (wrong) { var i, nb = wrong ? (goal[0] < 9 ? goal[0] + 1 : goal[0] - 1) : goal[0]; for (i = 1; i < nb; i++) $1('#tba').click();   /* the wrong move is always wrong (9 is the most boxes) */ if (goal[1] > 0) $1('#tbr').click(); if (goal[1] < 0) $1('#tbm').click(); if (goal[2]) $1('#tbh').click(); $1('#tbk').click(); };
     return it; };
   var form = function (k) { var f = FORMS[k == null ? R(0, FORMS.length - 1) : k](); if (T(f[3][0][0]) === T(f[1]) || T(f[3][1][0]) === T(f[1])) return form(k); return f; };
   var I = {
