@@ -77,7 +77,7 @@ GRU({
   L1: [
     So(TT, BINS, [['Captives', 0], ['Hashem can turn bad into good', 1], ['A ship at sea in a storm', 0], ['Be humble', 1]], 'Topics: <b>captives, a ship</b>. Themes: <b>the lessons</b>.'),
     F('Tap every theme.', ['A lost dog', 'Be honest even when it is hard', 'The dog ran into the park', 'A friend helps when it counts'], ['Be honest even when it is hard', 'A friend helps when it counts'], 'Themes are lessons for anyone: <b>be honest, a friend helps</b>. The dog running is a thing that happens, not a lesson.'),
-    P('Which is a topic?', '', ['a lost dog', 'Be honest even when it is hard.', 'Hard work pays off in the end.'], 0, 'A word or two: <b>a lost dog</b>.'),
+    P('Which is a topic?', '', ['A lost dog', 'Be honest even when it is hard', 'Hard work pays off in the end'], 0, 'What it is about, not a lesson: <b>a lost dog</b>.'),
     P('How do you say a theme?', '', ['as a lesson for anyone', 'as one word', 'as the place where it happens'], 0, 'Say it <b>as a lesson for anyone</b>.')
   ],
   L2: [
@@ -98,7 +98,7 @@ GRU({
     F('Tap each good thing from the hard time.', ['Reb Leib taught him chess.', 'He could not play ball.', 'He was the best chess player in his bunk.', 'He broke his arm in the first week.'], ['Reb Leib taught him chess.', 'He was the best chess player in his bunk.'], 'Good that came from the broken arm: <b>chess, and the best in his bunk</b>.', { show: '<p class="spsent">' + CK[1] + ' ' + CK[3] + '</p>' }),
     F('Tap every theme.', ['A lake', 'Good can come from a hard time', 'Shloimy sat by the lake every day', 'A kind word can make a friend'], ['Good can come from a hard time', 'A kind word can make a friend'], 'Lessons for anyone: <b>good from a hard time, a kind word</b>. Sitting by the lake is a thing that happens.'),
     W(RT, CK[4] + ' What is the theme of The Broken Arm?', ['Tzvi Hirsch', 'A hard time can bring something good.'], ['Avrumi', 'Shloimy went to camp in the summer.'], 0, 'Tzvi Hirsch gives a lesson that fits <b>every part</b>.', { c: ['Naftali', 'Chess is the best game.'] }),
-    P('Which is the topic?', '', ['a broken arm at camp', 'A hard time can bring good.', 'Be kind to a new boy.'], 0, 'A few words, not a lesson: <b>a broken arm at camp</b>.'),
+    P('Which is the topic?', '', ['A broken arm at camp', 'A hard time can bring good', 'Be kind to a new boy'], 0, 'A few words, not a lesson: <b>a broken arm at camp</b>.'),
     P('What second theme does part 3 teach?', CK[2], ['Be a friend to someone who is alone.', 'Chess is a hard game to learn well.', 'New boys should learn English first.'], 0, 'Nobody played with him, and Shloimy did: <b>be a friend to someone alone</b>.'),
     P('Why did Shloimy learn chess?', CK[0] + ' ' + CK[1], ['His arm kept him out of sports.', 'His Abba sent him a chess set in the mail.', 'He wanted to beat the new boy at it.'], 0, 'He could not swim or play ball (part 1), so he sat with Reb Leib: <b>his arm kept him out</b>.'),
     P('Why does Shloimy call it his best summer?', CK[4], ['Good came from his broken arm.', 'He swam more than anyone else at camp.', 'His arm did not hurt him at all.'], 0, 'Chess and a new friend: <b>good came from his broken arm</b>.'),

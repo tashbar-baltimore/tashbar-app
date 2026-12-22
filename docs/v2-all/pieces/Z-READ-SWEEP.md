@@ -75,3 +75,10 @@ The fresh reviewer scored the 9 at 2e04c1feb: r7-1 ships; 8 "fix first" (wrong a
 - Pictures: stand-in sefer photos replaced from the library (challah tray, mezuzah on a doorpost, keys, sailboats, gold coins, mezuzah case). r8-1 still waits for map order R78-2.
 - r7-1 should-fix: "sport" no longer offered as a part of transport.
 - **Still open: feel 3 on every lesson** (text and taps on one photo; the bar is 4). That needs drawn scenes the boy acts on, i.e. art orders, not text fixes. **Waits on: a second fresh review of the fixed 9, and scene art.**
+
+## Second fresh review 12-22 (`docs/v2-gallery/reviews/rd78-zread2.json`, at 042bd1277)
+7 of 9 ship (r7-1, r7-4, r7-5, r8-2, r8-3, r8-4, r8-5); every earlier must and wrong answer resolved except the look-alike cards in r7-3 and r8-1. Fixed right after:
+- r7-3: "Tap every stage direction" (a term never taught) is now "Tap what he does, in brackets."; the -ing giveaway is gone (brackets "with a big grin", "with a sigh", "eyes on the floor", "out of breath"; spoken lines "Working on it!", "Running late!", "Waiting for you all day!"); scene picture now the boys at the shelf of chumashim.
+- r8-1: both topic picks write all three choices the same way.
+mistakes 0, robot 4 ok. Shoulds left (listed in the review): r7-4 shortest-right picks, r7-5 sort 2 line not shown, r8-2 I/He cards, r8-3 "real people" for a ship, r8-5 repeated picks.
+**Still open: feel 3 on all 9** (the bar is 4): needs drawn scenes the boy acts on (art orders), not text. **Waits on: a re-check of r7-3 and r8-1, scene art, and a person look.**
