@@ -91,9 +91,9 @@
   S.push({ id: 'done', sec: 'done', label: 'Done', run: function (sc) {
     PV.show(sc, STAGE.say('You round to tens and <em>hundreds</em>!') +
       '<div class="donepic"><img src="' + PIC.scene + '" alt="Boys pack cans and boxes of pasta into cardboard boxes"><div>' + STAGE.finish(stars) + '</div></div>' +
-      '<p style="font-size:20px;text-align:center;margin:0 0 8px"><b>Your can report</b></p><div class="product">' +
-      PV.log.product.map(function (o) { return '<div class="slip">' + o.who + '<b>' + o.slip + '</b></div>'; }).join('') + '</div>' +
-      '<div class="home"><b>At home:</b> count the cans in your kitchen. About how many, to the nearest ten?</div>');
+      (PV.log.product.length ? '<p style="font-size:20px;text-align:center;margin:0 0 8px"><b>Your can report</b></p><div class="product">' +
+      PV.log.product.map(function (o) { return '<div class="slip">' + o.who + '<b>' + o.slip + '</b></div>'; }).join('') + '</div>' : '') +   /* no big moment in the lean lesson: no empty report (review 4) */
+      '');
     window.__pv.done = true;
   } });
   window.addEventListener('DOMContentLoaded', function () { PV.run({ lean: true, game: { game: 'yard', skill: 'MATH.PV.L04.01' }, shufPicks: true, scene: { pic: PIC.scene, alt: 'Boys pack cans and boxes of pasta into cardboard boxes while their rebbe tapes one shut',

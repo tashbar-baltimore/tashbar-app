@@ -11,15 +11,15 @@
   var BOARD = [50, 4, 98, 52];
   var I = {
     /* 6 × 40: a fact, then tens */
-    one: function () { var a = R(2, 9), b = R(2, 9), z = PV.pick([10, 100]), n = a * b * z; return { kind: 'two', act: true, box: BOARD, a: a, op1: '×', b: b, r1: a * b, op2: '×', c: z, n: n, say: 'Work out ' + a + ' × ' + F(b * z) + '.',
+    one: function () { var a = R(2, 9), b = R(2, 9), z = PV.pick([10, 100]), n = a * b * z; return { kind: 'two', act: true, signs: false, box: BOARD, a: a, op1: '×', b: b, r1: a * b, op2: '×', c: z, n: n, say: 'Work out ' + a + ' × ' + F(b * z) + '.',
       story: a + ' × ' + F(b * z) + ' is ' + a + ' × ' + b + ', then × ' + z + '.', short: a + ' × ' + F(b * z),
       why: a + ' × ' + b + ' = ' + a * b + '. ' + a * b + ' ' + (z === 10 ? 'tens' : 'hundreds') + ' = <b>' + F(n) + '</b>.' }; },
     /* 30 × 40: the fact, then 10 × 10 = 100 */
-    both: function () { var a = R(2, 9), b = R(2, 9), n = a * b * 100; return { kind: 'two', act: true, box: BOARD, a: a, op1: '×', b: b, r1: a * b, op2: '×', c: 100, n: n, say: 'Work out ' + a * 10 + ' × ' + b * 10 + '.',
+    both: function () { var a = R(2, 9), b = R(2, 9), n = a * b * 100; return { kind: 'two', act: true, signs: false, box: BOARD, a: a, op1: '×', b: b, r1: a * b, op2: '×', c: 100, n: n, say: 'Work out ' + a * 10 + ' × ' + b * 10 + '.',
       story: a * 10 + ' × ' + b * 10 + ' is ' + a + ' × ' + b + ', then × 100.', short: a * 10 + ' × ' + b * 10,
       why: a + ' × ' + b + ' = ' + a * b + '. Ten × ten is a hundred: ' + a * b + ' hundreds = <b>' + F(n) + '</b>.' }; },
     /* 14 × 20 as two steps: 14 × 2, then × 10 */
-    split: function (a, t) { a = a || R(11, 49); t = t || R(2, 6); return { kind: 'two', act: true, box: BOARD, a: a, op1: '×', b: t, r1: a * t, op2: '×', c: 10, n: a * t * 10, say: 'Work out ' + a + ' × ' + t * 10 + '.',
+    split: function (a, t) { a = a || R(11, 49); t = t || R(2, 6); return { kind: 'two', act: true, signs: false, box: BOARD, a: a, op1: '×', b: t, r1: a * t, op2: '×', c: 10, n: a * t * 10, say: 'Work out ' + a + ' × ' + t * 10 + '.',
       story: a + ' × ' + t * 10 + ' is ' + a + ' × ' + t + ', then × 10.', short: a + ' × ' + t * 10, why: a + ' × ' + t + ' = ' + a * t + '. ' + a * t + ' × 10 = <b>' + F(a * t * 10) + '</b>.' }; },
     /* how big? The fact may have its own zero (5 × 60 = 300, not 30) */
     size: function () { var p = PV.pick([[5, 6], [4, 5], [5, 8], [2, 5], [6, 5], [5, 4]]), a = p[0] * 10, b = p[1] * 10, n = a * b, right = F(n);
@@ -80,7 +80,7 @@
   var ORD = [['Our yeshiva', 30, 40], ['Lakewood', 60, 50], ['Monsey', 16, 40], ['Baltimore', 24, 30], ['Toronto', 70, 50]], oi = 0;
   S.push({ id: 'big', sec: 'build', label: 'Bus orders', run: function bigRun(sc) {
     var o = ORD[oi], tens = o[1] % 10 === 0, a = tens ? o[1] / 10 : o[1], b = o[2] / 10, z = tens ? 100 : 10, n = o[1] * o[2]; window.__big = { ask: true }; STAGE.item();
-    var it = { kind: 'two', a: a, op1: '×', b: b, r1: a * b, op2: '×', c: z, n: n, say: 'Order ' + (oi + 1) + ': how many boys?', short: o[1] + ' × ' + o[2],
+    var it = { kind: 'two', signs: false, a: a, op1: '×', b: b, r1: a * b, op2: '×', c: z, n: n, say: 'Order ' + (oi + 1) + ': how many boys?', short: o[1] + ' × ' + o[2],
       story: o[0] + ' sends ' + o[1] + ' buses of ' + o[2] + ' boys.' + (oi < 2 ? ' ' + o[1] + ' × ' + o[2] + ' is ' + a + ' × ' + b + ', then × ' + z + '.' : ''),   /* the split is said for the first two orders only */
       why: a + ' × ' + b + ' = ' + a * b + '. ' + a * b + ' × ' + z + ' = <b>' + F(n) + '</b>.', pay: F(n) + ' boys!' };
     PV.ask(sc, it, 'learn', function (ok) { if (!ok) { bigRun(sc); return; } PV.log.product.push({ who: o[0], slip: o[1] + ' × ' + o[2] + ' = ' + F(n) + ' boys' }); oi++; if (oi < ORD.length) bigRun(sc); else PV.go(); },
