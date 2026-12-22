@@ -20,7 +20,7 @@
   function words(t) { return String(t || '').replace(/<[^>]+>/g, ' ').trim().split(/\s+/).filter(Boolean).length; }
   function check(kind, t) { var n = words(t); if (n > LIMIT[kind]) { var w = kind + ' line has ' + n + ' words (at most ' + LIMIT[kind] + '): ' + t; K.warnings.push(w); if (window.console) console.warn('GKIT: ' + w); } }
   function pic(p) { var s = String(p || ''); if (s && s.indexOf('/') < 0) s = '/pics/' + s + (/\.\w+$/.test(s) ? '' : '.webp'); if (s && !/^\/pics\//.test(s)) K.warnings.push('picture not from art/pics: ' + s); return s; }
-  var still = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var still = !!((window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) || /[?&]calm=1(&|$)/.test(location.search));   /* REV-G-MARKET 12-22: the same Calm sources as STAGE.calm(); ?calm=1 never reached games that ask only GKIT.still() (market, flight, cable-car, cedar-peak, focus-cart, harbour) */
   K.still = function (on) {   /* with no argument it only reads: a Calm set by the page (the gk-still class) is never wiped (REV-G-YARD / switch-yard rev2) */
     var cl = document.documentElement.classList;
     if (on != null) { still = !!on; cl.toggle('gk-still', still); }
