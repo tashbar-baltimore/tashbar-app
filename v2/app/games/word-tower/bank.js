@@ -282,7 +282,7 @@
       ['word', 'The king is Hashem. The blind guard is the body. The lame guard is the neshama.', 'The lame guard is like what? Tap it.', ['neshama'], 'The nimshal says: the lame guard is the <b>neshama</b>.'],
       ['pick', 'The king is Hashem. The blind guard is the body.', 'Who is the king like?', ['Hashem', 'the body', 'the guard'], 'The nimshal says: the king is <b>Hashem</b>.'],
       ['pick', '', 'The blind guard can walk but can not see. Who is he like?', ['the body', 'the king', 'the figs'], 'The body can walk, but needs the neshama to lead it: <b>the body</b>.'],
-      ['line', 'The king came back. He put the lame guard on the blind guard. He judged them together.', 'Tap the sentence that shows they act as one.', 'He put the lame guard on the blind guard.', 'Back on his shoulders: they did it <b>together</b>.'],
+      ['line', 'The king came back. He put the lame guard on the blind guard. He judged them together.', 'Tap the sentence that tells how he judged them.', 'He judged them together.', 'He judged them <b>together</b>, as one.'],
       ['pick', 'A captain steers the ship. The sailors row it. The captain is the neshama. The sailors are the body.', 'Who are the sailors like?', ['the body', 'the neshama', 'the ship'], 'The nimshal says: the sailors are <b>the body</b>.'],
       ['word', 'A captain steers the ship. The sailors row it. The captain is the neshama.', 'Who is like the neshama? Tap him.', ['captain'], 'The nimshal says: the <b>captain</b> is the neshama.'],
       ['pick', '', 'What does a nimshal tell you?', ['who is like who', 'how long the story is', 'the name of the writer'], 'A nimshal tells <b>who is like who</b>.'],
@@ -332,15 +332,15 @@
       ['word', 'Dovid wanted the sukkah to stay up.', 'Tap the word for step 2.', ['wanted'], '<b>Wanted</b>: what he wants.'],
       ['word', 'But big winds came at night.', 'Tap the word that starts the problem.', ['But'], '<b>But</b>: the problem step.'],
       ['word', 'So Dovid built a wind alarm.', 'Tap the word that starts step 4.', ['So'], '<b>So</b>: what he did about it.'],
-      ['line', 'Dovid wanted the sukkah up. Then the bell rang. The walls were cloth.', 'Tap the small detail a summary leaves out.', 'The walls were cloth.', 'A summary leaves out <b>small details</b>.'],
-      ['pick', 'Dovid wanted the sukkah up. So he built an alarm. Then the bell rang.', 'Which point is missing?', ['But: winds came at night.', 'So: he built an alarm.', 'Then: the bell rang.'], 'The problem is missing: <b>But</b> winds came at night.'],
+      ['line', 'Dovid wanted the sukkah up. Then it stayed up. The walls were cloth.', 'Tap the small detail a summary leaves out.', 'The walls were cloth.', 'A summary leaves out <b>small details</b>.'],
+      ['pick', 'Dovid wanted the sukkah up. So he built an alarm. Then the sukkah stayed up.', 'Which point is missing?', ['But: winds came at night.', 'So: he built an alarm.', 'Then: the sukkah stayed up.'], 'The problem is missing: <b>But</b> winds came at night.'],
       ['pick', 'Reb Zalman wanted challah. But none were left. Then he smiled.', 'Which point is missing?', ['So: Tzvi Hirsch gave his own.', 'But: none were left.', 'Somebody: Reb Zalman.'], '<b>So</b> is missing: what Tzvi Hirsch did.'],
       ['pick', '', 'What are the 5 steps?', ['Somebody, Wanted, But, So, Then', 'First, Next, Then, Last, End', 'Who, Where, When, Why, How'], '<b>Somebody, Wanted, But, So, Then.</b>'],
       ['pick', '', 'Which word starts the end step?', ['Then', 'But', 'Wanted'], 'How it ends: <b>Then</b>.']
     ] },
     { id: 'R5-7', skill: 'RDG.L05.07', lesson: 'reading/r5-7', name: 'The message', items: [
       ['line', 'The boys slept under a ledge. A drone saw the arrow. When you are lost, stop and think.', 'Tap the message, not an event.', 'When you are lost, stop and think.', 'It teaches: <b>when you are lost, stop and think</b>.'],
-      ['word', 'Avrumi said they should stay in one place.', 'What did Avrumi say to do? Tap it.', ['stay'], 'He said to <b>stay</b> in one place.'],
+      ['pick', '', 'A boy is lost in a big store. What does the message tell him?', ['Stop and think.', 'Run and look.', 'Run out the door.'], 'The message: <b>stop and think</b>.'],
       ['pick', 'They stayed in one place. They built an arrow. A ranger found them.', 'What is the message?', ['Stop and think when you are lost.', 'A ranger has a dog.', 'Rain is cold.'], 'What they did teaches: <b>stop and think when you are lost</b>.'],
       ['pick', '', 'Which act shows stop and think?', ['They built a stone arrow.', 'His cap was red.', 'It was a camp hike.'], 'A plan: <b>they built a stone arrow</b>.'],
       ['line', 'His cap was red. They did not run off. It rained all night.', 'Tap the act that shows the message.', 'They did not run off.', 'Calm: <b>they did not run off</b>.'],
@@ -434,7 +434,7 @@
       ['pick', '', 'What do words in brackets tell you?', ['what he does', 'what he says aloud', 'who wrote it'], 'Brackets tell <b>what he does</b>.'],
       ['word', 'Binyamin kneels down and puts his hand under Avi\'s hand.', 'Tap what Binyamin does first.', ['kneels'], 'He <b>kneels</b> down to Avi.'],
       ['pick', 'BINYAMIN: (kneeling down) We will carry it together.', 'What does it show about him?', ['he is kind and patient', 'he is in a big hurry', 'he wants it all alone'], 'He kneels and says together: <b>kind and patient</b>.'],
-      ['line', 'Reb Shimon points at the shelf. He asks who will carry the Chumash.', 'Tap the sentence that tells what he does.', 'Reb Shimon points at the shelf.', 'Pointing is <b>what he does</b>. Asking is what he says.'],
+      ['line', 'Reb Shimon points at the shelf. He asks who will carry the Chumash. The boys look up.', 'Tap the sentence that tells what he does.', 'Reb Shimon points at the shelf.', 'Pointing is <b>what he does</b>. Asking is what he says.'],
       ['pick', 'TZVI HIRSCH: (grinning) Binyamin, of course.', 'How does Tzvi Hirsch feel?', ['happy for his friend', 'angry at his friend', 'sleepy and bored'], '<b>Grinning</b>: he is happy for his friend.'],
       ['pick', '', 'How do you know who speaks in a play?', ['the name before the words', 'the words in the brackets', 'the very last line'], 'The <b>name before the words</b>.']
     ] },
@@ -462,7 +462,7 @@
       ['pick', '', 'Which is a theme?', ['Hashem can turn bad into good.', 'captives at sea', 'the city of Cordoba'], 'A lesson for life: <b>Hashem can turn bad into good</b>.'],
       ['pick', '', 'Which is a topic?', ['a ship', 'A great person is humble.', 'Do not give up.'], 'A word or two: <b>a ship</b>.'],
       ['word', 'In Kairouan the Jews freed Rabbi Chushiel. He opened a yeshiva there.', 'Tap what he opened.', ['yeshiva'], 'Good from the bad: a <b>yeshiva</b>.'],
-      ['line', 'The rabbanim were sold as slaves. Rabbi Shemaryahu led Torah in Egypt.', 'Tap the sentence with good from the bad.', 'Rabbi Shemaryahu led Torah in Egypt.', 'After the bad thing, <b>he led Torah in Egypt</b>.'],
+      ['line', 'Pirates took their ship at sea. The rabbanim were sold as slaves. Rabbi Shemaryahu led Torah in Egypt.', 'Tap the sentence with good from the bad.', 'Rabbi Shemaryahu led Torah in Egypt.', 'After the bad thing, <b>he led Torah in Egypt</b>.'],
       ['pick', 'Rav Nasan said the stranger should be dayan instead of him.', 'What does Rav Nasan teach?', ['a great person is humble', 'a dayan must always win', 'sit in the front row'], 'He gave his place: <b>humble</b>.'],
       ['pick', '', 'Where does a theme show?', ['in many parts of the story', 'only in the title', 'only in the last word'], 'A theme shows <b>in many parts</b>.'],
       ['word', 'Shimmy lost the race. He trained every day. Next year he won.', 'Tap the word that shows the lesson.', ['trained'], 'He <b>trained</b>: keep trying.'],
@@ -505,7 +505,7 @@
       ['word', 'The sofer read every word slowly. One letter had cracked in two.', 'Read again. Tap what the letter did.', ['cracked'], 'It had <b>cracked</b> in two.'],
       ['pick', 'The text says: He read every word slowly.', 'Which choice is surely wrong?', ['he read it very fast', 'he read every word', 'he read slowly'], 'Fast is <b>the opposite</b> of slowly.'],
       ['pick', '', 'What makes a choice surely wrong?', ['not in the text, or the opposite', 'it is short', 'it is the first one you see on the page'], 'Not in the text, or <b>the opposite</b>.'],
-      ['line', 'Binyamin carried each mezuzah in a soft cloth bag. He put the new one on the right side.', 'Tap the line that tells where it went.', 'He put the new one on the right side.', 'Where: <b>on the right side</b> of the door.'],
+      ['line', 'Binyamin carried each mezuzah in a soft cloth bag. Abba held the step stool. Binyamin put the new one on the right side.', 'Tap the line that tells where it went.', 'Binyamin put the new one on the right side.', 'Where: <b>on the right side</b> of the door.'],
       ['pick', '', 'A question is too hard. What do you do?', ['skip it and come back', 'stop the whole test and go home', 'pick the longest one'], '<b>Skip it and come back</b> at the end.'],
       ['word', 'A cracked letter in a mezuzah cannot be fixed. The family bought a new one.', 'Tap the word that answers: fixed or not?', ['cannot'], 'It <b>cannot</b> be fixed.'],
       ['pick', '', 'Which is the best order?', ['read, read again, cross out, choose', 'choose, then read', 'cross out first, then read the question, then the text'], '<b>Read, read again, cross out, choose.</b>']
@@ -537,6 +537,8 @@
     lines: lines,
     norm: norm,
     /* THE JUDGE: the page sends what he tapped (a lantern's words, a word, or a sentence) and gets { ok, right, why } */
+    /* the clue step of a pick message (d[6]): is this the sentence that shows it? */
+    clue: function (lv, i, chosen) { var l = BY[lv], d = l && l.items[i]; return { ok: !!(d && d[6]) && String(chosen).trim() === d[6], right: d && d[6] || '' }; },
     judge: function (lv, i, chosen) {
       var l = BY[lv], d = l && l.items[i]; if (!d) return { ok: false, right: '', why: '' };
       var ok = d[0] === 'pick' ? chosen === d[3][0] : d[0] === 'word' ? d[3].some(function (w) { return norm(w) === norm(chosen); }) : String(chosen).trim() === d[3];

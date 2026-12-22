@@ -1,0 +1,42 @@
+{
+ "batch": "reading r5-1 and r5-3 re-review",
+ "reviewer": "fresh reviewer agent (built none of the lessons)",
+ "date": "2026-12-22",
+ "supersedes": ["rd-build-5a-r5-rev2.json (r5-1, r5-3)"],
+ "how": "Read r5-1.js, r5-3.js and the R5-1 and R5-3 floors of word-tower/bank.js as they are now. Checked each rev2 fix line by line. Redid the two-right test by hand on every item (taps, picks, who's-right, sorts, bank items). Ran a script over every GR.tap in both files: every key word appears exactly once in its text, case-sensitive (no failures). Read word-tower game.js: bank 'word' items match by the word's text, so a repeated word would still be marked right there. Looked at 4 robot screenshots (shots13: r5-1 teach1 and practice L2, r5-3 practice L2 and teach3). Pictures were judged honestly: the r5-1 mashal is still never shown, only the classroom; art is ordered in docs/art-orders/RD5.md but not built.",
+ "lessons": {
+  "reading/r5-1": {
+   "scores": {"skill": 4, "hook": 3, "review": 3, "teach": 4, "together": 4, "practice": 3, "big": "n/a", "mistakes": 4, "mixed": "n/a", "check": 3, "walkaway": 4, "pictures": 2, "words": 3},
+   "feel": 3,
+   "verdict": "Fail",
+   "wrong_answers": [],
+   "must": [
+     "Pictures 2 (below 3 fails): the mashal itself (orchard, two guards, king) is never shown; every screen is the classroom with a note. Needs the mashal picture cards (docs/art-orders/RD5.md), or a written reason a picture does not fit that the coordinator accepts. Not a code fault: this is waiting for art."
+   ],
+   "should": [
+     "Fixed and checked: L2 and check sort cards ('the one who points the way', 'the rider who leads') fit only the lame guard / neshama in this mashal; Word Tower R5-1 #4 'Tap the sentence that tells how he judged them.' now has one natural answer ('He judged them together.').",
+     "Check 'What did the lame guard do? Tap 2.' (pointed, way): 'Together they ate the figs' could tempt 'ate figs'. Ask 'What did the lame guard do for the blind guard?'.",
+     "'the one who points the way' and 'the rider who leads' could tempt a boy toward Hashem (who leads); they are taught in the story, so they pass, but 'the one who is carried' would be safer.",
+     "Bank R5-1 #6 text says 'captain' twice (the game accepts either, so no wrong answer); make the first one 'A ship has a captain.' to keep the one-word rule.",
+     "Long questions for a weak reader: 'Why did the king put the lame guard back on the blind guard?' (13 words). 'lame' is never explained.",
+     "Scene note is cut off mid-sentence and shows warm-up lines ('Our team won the game.')."
+   ]
+  },
+  "reading/r5-3": {
+   "scores": {"skill": 4, "hook": 4, "review": 4, "teach": 4, "together": 4, "practice": 3, "big": "n/a", "mistakes": 4, "mixed": "n/a", "check": 4, "walkaway": 4, "pictures": 3, "words": 3},
+   "feel": 3,
+   "verdict": "Pass",
+   "wrong_answers": [],
+   "must": [],
+   "should": [
+     "Fixed and checked: the four cause taps now give a count and key the whole cause (It rained hard / The milk was left out / Dovi studied each night / Moshe forgot his coat); 'What did he do to every step? Tap it.' has one answer, 'cleared' (shovel is not in that paragraph; 'shoveled' is gone).",
+     "'Why could he walk to shul? Tap 3.' and check 'Why could he not get out? Tap 3.' drop 'his' from a 4-word cause; the 3 words he taps (steps were clear / steps were buried) are the natural ones, but 'Tap 4' with his would match the other taps.",
+     "L1 sort why line has a typo: 'Eli missed Shacharis out'. Remove 'out'.",
+     "'How many men were there? Tap it.' is still next to 'one man short'; use 'How many men waited?'.",
+     "Scene note still shows last lesson's 'A person may not write on Shabbos.' (the warm-up halacha pick) and is cut off.",
+     "Who's right? still uses K-3 cast names (Eli, Shmuli, Dovid, Chaim).",
+     "Practice 3: no drawn chain; a chain that grows would lift feel to 4."
+   ]
+  }
+ }
+}

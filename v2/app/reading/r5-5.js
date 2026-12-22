@@ -24,11 +24,11 @@ var CH = [
   'Next, the bees chew the flakes to make them soft. Then they press the wax into six-sided cells.',
   'Last, the bees fill the cells. Some cells hold honey. Some hold baby bees.',
   'Paper wasps build cells too. But they do not make wax. They chew bits of wood into paper.',
-  'Both nests have six-sided cells. Unlike a hive, a wasp nest has no honey in it.'
+  'Both nests have six-sided cells. Unlike a hive, a paper wasp nest has no honey in it.'
 ];
 GRU({
   id: 'rd-r5-5', code: 'RDG.L05.05', game: { game: 'word-tower', skill: 'RDG.L05.05' }, shufPicks: true, short: true,
-  grower: { label: 'Comb cells', slots: 24 },
+  grower: { label: 'Comb cells', slots: 18 },
   scene: { pic: PIC, alt: ALT },
   skill: 'I can read a fact text that tells steps or compares.',
   builds: 'Reading Level 5, Lesson 4: compare two stories',
@@ -46,14 +46,14 @@ GRU({
     { label: 'compare', title: 'Same and different', text: 'Both build six-sided cells, but bees use wax and wasps use paper.',
       steps: [['<b>Both</b>: what is the same.', [0, 1, 2, 3], 'hA'], ['<b>But</b>: a difference comes next.', [4], 'hD'], ['Bees use <b>wax</b>. Wasps use <b>paper</b>.', [5, 6, 7, 8, 9, 10, 11], 'hB']],
       end: 'Compare words: both, too, but, unlike.' },
-    { label: 'which form', title: 'Steps or compare?', text: 'Last, the bees fill the cells. Unlike bees, wasps make no honey.',
+    { label: 'which form', title: 'Steps, or same and different?', text: 'Last, the bees fill the cells. Unlike bees, wasps make no honey.',
       steps: [['<b>Last</b> is an order word. This part tells steps.', [0], 'hA'], ['<b>Unlike</b> is a compare word. This part compares.', [6], 'hD'], ['The difference: wasps <b>make no honey</b>.', [8, 9, 10, 11], 'hB']],
       end: 'The clue words tell the form: steps, or same and different.' }
   ],
   we: [
     T(CH[2], ['Next'], 'Tap the order word for step 2.', '<b>Next</b>: step 2. They chew the wax.', { hint: 'First, next, then or last.' }),
     T(CH[4], ['But'], 'Tap the word that starts a difference.', '<b>But</b>: wasps do not make wax.', { hint: 'Both, too, but or unlike.' }),
-    W('Is this part steps or a compare?', CH[5], ['Yehuda', 'A compare. It says both and unlike.'], ['Chaim', 'Steps. It tells what comes first.'], 0, 'Yehuda found the clue words: <b>both</b> and <b>unlike</b>. It compares.', { c: ['Eli', 'A story about a boy.'], hint: 'Look for first or both.' })
+    W('Steps, or same and different?', CH[5], ['Yehuda', 'Same and different. It says both and unlike.'], ['Chaim', 'Steps. It tells what comes first.'], 0, 'Yehuda found the clue words: <b>both</b> and <b>unlike</b>. It compares.', { c: ['Eli', 'A story about a boy.'], hint: 'Look for first or both.' })
   ],
   levels: ['Level 1: steps in order', 'Level 2: compare', 'Level 3: which form'],
   L1: [
@@ -75,8 +75,8 @@ GRU({
     P('What is the same in both nests?', '', ['six-sided cells', 'wax', 'honey'], 0, 'Both have <b>six-sided cells</b>.')
   ],
   L3: [
-    So('Steps or compare?', ['steps', 'compare'], [['First, bees make wax.', 0], ['Both build cells.', 1], ['Last, they fill the cells.', 0], ['Unlike bees, wasps chew wood.', 1]], '<b>First, last</b>: steps. <b>Both, unlike</b>: compare.'),
-    W('Is this part steps or a compare?', 'Last, the bees fill the cells.', ['Dovid', 'Steps. Last is an order word.'], ['Avrumi', 'A compare. It tells same and different.'], 0, 'Dovid found the order word: <b>last</b>. It tells a step.', { c: ['Shmuli', 'A story. It has a problem.'], pay: 'You found the form!' }),
+    So('Steps, or same and different?', ['steps', 'same and different'], [['First, bees make wax.', 0], ['Both build cells.', 1], ['Last, they fill the cells.', 0], ['Unlike bees, wasps chew wood.', 1]], '<b>First, last</b>: steps. <b>Both, unlike</b>: compare.'),
+    W('Steps, or same and different?', 'Last, the bees fill the cells.', ['Dovid', 'Steps. Last is an order word.'], ['Avrumi', 'Same and different. It compares.'], 0, 'Dovid found the order word: <b>last</b>. It tells a step.', { c: ['Shmuli', 'A story. It has a problem.'], pay: 'You found the form!' }),
     P('You want to know how to build a sukkah. Which form fits?', '', ['steps in order', 'same and different', 'a story with a problem'], 0, 'Building it: <b>steps in order</b>.'),
     P('You want to know how bees and wasps are not alike. Which form fits?', '', ['same and different', 'steps in order', 'a list of names'], 0, 'Not alike: <b>same and different</b>.'),
     T(CH[3], ['honey'], 'What food do some cells hold? Tap it.', 'Some cells hold <b>honey</b>.'),
@@ -90,7 +90,7 @@ GRU({
     T(CH[0], ['six'], 'How many sides does each cell have? Tap the word.', 'Each cell has <b>six</b> sides.'),
     P(WF, 'First, bees make wax. ___, they chew it.', ['Next', 'Unlike', 'Both'], 0, 'Step 2: <b>next</b>.'),
     P(WF, '___ bees, wasps make no honey.', ['Unlike', 'Because', 'Like'], 0, 'A difference: <b>unlike</b>.'),
-    W('Is this part steps or a compare?', 'Bees use wax, but wasps use paper.', ['Binyamin', 'A compare. But tells it.'], ['Naftali', 'Steps. It tells what comes next.'], 0, 'Binyamin found <b>but</b>: it compares.', { c: ['Chaim', 'A story about a boy.'] }),
+    W('Steps, or same and different?', 'Bees use wax, but wasps use paper.', ['Binyamin', 'Same and different. But tells it.'], ['Naftali', 'Steps. It tells what comes next.'], 0, 'Binyamin found <b>but</b>: it compares.', { c: ['Chaim', 'A story about a boy.'] }),
     P('How do bees make the flakes soft?', CH[2], ['They chew them.', 'They fill them with honey.', 'They press them into cells.'], 0, 'They <b>chew</b> the flakes soft.'),
     P('How do you read a steps text?', '', ['Find the order words. Follow the steps.', 'Read only the last line, and skip the rest.', 'Look for a name.'], 0, '<b>Find the order words. Follow the steps.</b>'),
     P('How do you read a compare text?', '', ['Find what is the same and what is different.', 'Count how many steps there are in the text.', 'Read the title only.'], 0, '<b>Find what is the same and what is different.</b>'),

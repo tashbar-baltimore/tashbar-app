@@ -18,7 +18,7 @@ var MIX = function (c) { return c.length === 3 ? [c[2], c[0], c[1]] : c.length =
 var So = function (say, bins, cards, why, o) { return GR.sort(say, bins, MIX(cards), why, o); };
 var RT = 'Who\'s right?', WF = 'Which word fits?', ST = ['Tenth Man', 'Last Challah'], B3 = ['Tenth Man', 'both', 'Last Challah'];
 var PIC = '/pics/core-c45-p-bakery.webp', ALT = 'Friday morning in a kosher bakery: Tzvi Hirsch and Abba by shelves of challah';
-var A = 'The Tenth Man: Snow buried the steps of old Reb Mendel, who lives alone. Tzvi Hirsch cleared them with a shovel. So Reb Mendel came to shul as the tenth man.';
+var A = 'Snow buried the steps of old Reb Mendel, who lives alone. Tzvi Hirsch cleared them with a shovel. So Reb Mendel came to shul as the tenth man.';
 var CH = [
   'The Last Challah: On Friday, Tzvi Hirsch helped Abba at the bakery. By noon, every shelf was empty.',
   'Old Reb Zalman lives alone on the corner. His hands shake, so he cannot bake.',
@@ -28,7 +28,7 @@ var CH = [
 ];
 GRU({
   id: 'rd-r5-4', code: 'RDG.L05.04', game: { game: 'word-tower', skill: 'RDG.L05.04' }, shufPicks: true, short: true,
-  grower: { label: 'Challahs on the shelf', slots: 24 },
+  grower: { label: 'Challahs on the shelf', slots: 18 },
   scene: { pic: PIC, alt: ALT },
   skill: 'I can compare two stories: what is the same and what is different.',
   builds: 'Reading Level 5, Lesson 3: cause and effect across a story',
@@ -51,7 +51,7 @@ GRU({
       end: 'Compare what happens. Then compare the lesson.' }
   ],
   we: [
-    T(A, ['alone'], 'Reb Zalman lives alone. Tap the word that is the same here.', 'Both old men live <b>alone</b>. That is the same.', { hint: 'Find the word about how he lives.' }),
+    T(A, ['alone'], 'How does Reb Mendel live? Tap the word.', 'Reb Mendel lives <b>alone</b>, like Reb Zalman. That is the same.', { hint: 'Find the word about how he lives.' }),
     T('In one story it snows, but in the other it is Friday.', ['but'], 'Tap the clue word for a difference.', '<b>But</b> tells you a difference comes next.', { hint: 'Both, also or but?' }),
     W(RT, 'What lesson do both stories teach?', ['Yehuda', 'Help a neighbor who cannot do it alone.'], ['Chaim', 'Always keep a shovel.'], 0, 'Yehuda compared the lessons: <b>help a neighbor who cannot do it alone</b>.', { c: ['Eli', 'Bakeries sell out on Friday.'], hint: 'What did Tzvi Hirsch do in both stories?' })
   ],
@@ -62,7 +62,7 @@ GRU({
     P('Which word tells what is the same?', '', ['both', 'but', 'unlike'], 0, '<b>Both</b> tells what is the same.'),
     T(CH[3], ['saved'], 'Tap the word that means kept for later.', 'He had one challah <b>saved</b> for his family.'),
     P('Who gives the help in both stories?', '', ['a boy', 'an old man', 'the rav'], 0, 'In both, <b>a boy</b>, Tzvi Hirsch, helps.'),
-    T(CH[1], ['alone'], 'Reb Mendel lives alone too. Tap the word.', 'Both men live <b>alone</b>.')
+    T(CH[1], ['alone'], 'How does Reb Zalman live? Tap the word.', 'Reb Zalman lives <b>alone</b>, like Reb Mendel.')
   ],
   L2: [
     So('Which story is it in?', ST, [['snow on the steps', 0], ['an empty shelf', 1], ['a shovel', 0], ['a wrapped challah', 1]], 'Tenth Man: <b>snow, a shovel</b>. Last Challah: <b>an empty shelf, a wrapped challah</b>.'),

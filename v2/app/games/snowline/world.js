@@ -34,7 +34,7 @@ function rnd(seed) { let t = seed >>> 0; return function () { t += 0x6D2B79F5; l
 export async function createWorld(canvas, opt) {
   opt = opt || {};
   /* SKI (The Cedar Peak Cup, seat G-SKI, MONDAY 2026-12-22 section 2): the course bends, mogul rows to jump, a pull to steer against.
-     Only with opt.ski; Snowline (no opt.ski) runs exactly as before. */
+     Only with opt.ski (Cedar Peak, and Snowline since G-SNOW 2026-12-22). */
   const SKI = !!opt.ski, CALM = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
   const bend = { cur: 0, tgt: 0 }, bendU = { value: 0 }, BL = 60;
   function bx(z) { if (!SKI || !bend.cur) return 0; const d = Math.max(0, -z); return d < BL ? bend.cur * (d / BL) * (d / BL) : bend.cur * (1 + 2 * (d - BL) / BL); }   /* how far the course has curved sideways at z (metres ahead) */
@@ -51,7 +51,7 @@ export async function createWorld(canvas, opt) {
   const camera = new THREE.PerspectiveCamera(58, 1, 0.1, 1400);
   /* SKI: the shared 3D kit (v2/app/stage/gfx-kit.js, seat GFX-KIT): adaptive quality (world only), the meter, pooled sprays and fireworks */
   const GK = SKI ? await import('../../stage/gfx-kit.js').then(m => m.default || m).catch(() => null) : null;
-  const GQ = GK ? GK.quality(renderer, { key: 'cedarpeak' }) : null, GM = GK ? GK.meter() : null, GF = GK ? GK.fx(scene, camera, GQ) : null;
+  const GQ = GK ? GK.quality(renderer, { key: opt.qkey || 'cedarpeak' }) : null, GM = GK ? GK.meter() : null, GF = GK ? GK.fx(scene, camera, GQ) : null;
   if (GQ) pr = renderer.getPixelRatio();
   const texL = new THREE.TextureLoader();
   function tex(u, rep) { const t = texL.load(u); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy()); if (rep) t.repeat.set(rep, rep); return t; }
@@ -521,6 +521,9 @@ export async function createWorld(canvas, opt) {
     rivalOops() { if (!SKI || sl.lead == null || !sledM.visible || sl.oops > 0) return false; sl.oops = 1; return true; },
     slide(gap) { if (!SKI || (G && !G.passed)) return null; const lane = Math.max(-3.2, Math.min(3.2, Math.round(st.x / 3.2) * 3.2)), sd = lane ? Math.sign(lane) : (Math.random() < 0.5 ? -1 : 1);
       const m = new THREE.Mesh(moundGeo, moundMat); m.scale.set(0.01, 0.01, 0.01); scene.add(m); const o = { m, x: lane, s: Tr + (gap || 34), done: false, slide: true, grow: 0, from: sd * 12 }; mounds.push(o); return o; },
+    /* G-SNOW: a gust drops snow on him between gates (a harmless puff, a little wobble); never while gates wait, never in Calm */
+    poof() { if (!SKI || CALM || !st.ride || st.paused || st.air > 0 || (G && !G.passed)) return false; const gy = H(st.x, Tr);
+      if (GF) GF.spray({ x: st.x, y: gy + 2.4, z: -0.2 }, 0, 12); puff(st.x, gy + 2.1, 0.2, 34, 0.7, 0); st.stumble = Math.max(st.stumble || 0, 0.35); st.speed *= 0.9; return true; },
     bendNow() { return bend.cur; }, fps() { return GM ? GM.fps : Math.round(st.fpsE || 0); }, meter() { return GM ? Object.assign(GM.report(), { q: GQ.q }) : null; },
     /* a reward he earned (a streak milestone, a section, a race): fireworks over the slope ahead; never on a miss, never over the gates */
     cheer(big) { if (!GF) return; const y = H(st.x, Tr + 18); GF.fireworks({ x: st.x, y: y + 2, z: -18 }, big ? 4 : 2); }, moguls() { return moguls.filter(r => !r.done).map(r => r.s - Tr); },

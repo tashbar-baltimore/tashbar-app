@@ -33,7 +33,7 @@ warm: [ ['progress', 'The chart shows our progress.'], ['sequence', 'Put the pic
 review: [ ['microscope', 'We saw cells under the microscope.'], ['thermometer', 'The thermometer showed it was hot.'] ],
 heart: [ ['island', 'We sailed to a small island.'], ['colonel', 'The colonel led the soldiers.'] ],
 sortSay: 'Sort by the root.', sortHint: 'Tap 🔊. Phys, astr or aster, or cycl?',
-hook: { label: 'Roots phys, astr, cycl', title: 'Nature, stars, circles.', pic: '/pics/ws6-sc-rooftop.webp', alt: 'The rooftop at night: a telescope, the moon, and a chalkboard with four empty circles',
+hook: { label: 'Roots phys, astr, cycl', title: 'Body, stars, circles.', pic: '/pics/ws6-sc-rooftop.webp', alt: 'The rooftop at night: a telescope, the moon, and a chalkboard with four empty circles',
  pair: [ { text: 'An <b>astronaut</b> on the moon.', pic: '/pics/astronaut-on-the-moon.webp', alt: 'An astronaut in a white space suit standing on the gray surface of the Moon' },
          { text: 'A <b>bicycle</b> has two wheels.', pic: '/pics/bicycle-at-rack.webp', alt: 'A bicycle with orange wheels parked at a metal bike rack' } ] },
 hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="spsent">In ___ class we learned why a ball falls.</p>', opts: ['fysics', 'physics'], right: 1, n: 'ph',
