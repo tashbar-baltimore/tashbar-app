@@ -272,7 +272,22 @@
   "sn": "Math",
   "g": "5",
   "m": "VERIFY (checks)",
-  "n": 13,
+  "n": 3,
+  "ids": [
+   "g5-math/ufr6",
+   "g5-math/mfr6",
+   "g5-math/dfr6"
+  ],
+  "owner": "L68-REST",
+  "rev": "L-45-MEAS",
+  "due": "2026-12-26"
+ },
+ {
+  "id": "M5-VERIFY-L68-REST",
+  "sn": "Math",
+  "g": "5",
+  "m": "VERIFY (look)",
+  "n": 10,
   "ids": [
    "g5-math/pv6a",
    "g5-math/mul6",
@@ -280,9 +295,6 @@
    "g5-math/ord6",
    "g5-math/expr6",
    "g5-math/eq6",
-   "g5-math/ufr6",
-   "g5-math/mfr6",
-   "g5-math/dfr6",
    "g5-math/mdec6",
    "g5-math/vol6",
    "g5-math/cgrid6",
@@ -290,7 +302,7 @@
   ],
   "owner": "L68-REST",
   "rev": "L-45-MEAS",
-  "due": "2026-12-26"
+  "due": "2026-12-27"
  },
  {
   "id": "M6-FIX-S1-FIX",
@@ -890,11 +902,10 @@
   "sn": "Grammar, capitals and punctuation",
   "g": "3",
   "m": "FIX",
-  "n": 10,
+  "n": 9,
   "ids": [
    "grammar/g3-5",
    "grammar/g3-6",
-   "grammar/g3-14",
    "grammar/g3-59",
    "grammar/g3-66",
    "grammar/g3-67",
@@ -911,8 +922,22 @@
   "id": "GR3-VERIFY-GR3-FIX",
   "sn": "Grammar, capitals and punctuation",
   "g": "3",
+  "m": "VERIFY (checks)",
+  "n": 2,
+  "ids": [
+   "grammar/g3-14",
+   "grammar/g3-25"
+  ],
+  "owner": "GR3-FIX",
+  "rev": "GR6-FIX",
+  "due": "2026-12-26"
+ },
+ {
+  "id": "GR3-VERIFY-GR3-FIX",
+  "sn": "Grammar, capitals and punctuation",
+  "g": "3",
   "m": "VERIFY (look)",
-  "n": 62,
+  "n": 61,
   "ids": [
    "grammar/g3-1",
    "grammar/g3-2",
@@ -935,7 +960,6 @@
    "grammar/g3-22",
    "grammar/g3-23",
    "grammar/g3-24",
-   "grammar/g3-25",
    "grammar/g3-26",
    "grammar/g3-27",
    "grammar/g3-28",
