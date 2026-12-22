@@ -22,8 +22,11 @@ Checks: `node docs/v2-all/program/mistakes.js <7 pages>` 0 found (baseline lines
 robot Done at 1366 and 390 with misses on all 7 (play.json). Watch out: two lessons already had a function with the
 name I first used (`tree` in gcf7, `steps` in dec8): mine are `ftree` and `dsteps`.
 
+## Review 1 done
+`m678-s1-fresh.json`: no wrong answers; 5 Fix first, all must-fixes fixed (see the commit 'fresh review fixes').
+
 ## Next step
-Fresh review (a reviewer that did not build them): `docs/v2-gallery/reviews/m678-s1-fresh.json`. Fix its MUSTs and any
+Re-review `m678-s1-fresh2.json` (supersedes); then a person look. Earlier plan: fresh review (a reviewer that did not build them): `docs/v2-gallery/reviews/m678-s1-fresh.json`. Fix its MUSTs and any
 wrong answer, re-run mistakes.js and the robot on what changes, `ledger.js --play`, then a person looks at both sizes.
 
 ## How to run the checks
