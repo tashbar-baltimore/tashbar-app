@@ -1781,11 +1781,9 @@
 "v2/app/g3-math/col3.js"
 ],
 "play": {
-"at": "e275745ee",
+"at": "80bfdea94",
 "both": true,
-"stale": [
-"v2/app/g3-math/col3.js"
-]
+"stale": []
 },
 "rules": {
 "at": "bc446a4c4",
@@ -1799,11 +1797,9 @@
 "v2/app/g3-math/dec3.js"
 ],
 "play": {
-"at": "e275745ee",
+"at": "80bfdea94",
 "both": true,
-"stale": [
-"v2/app/g3-math/dec3.js"
-]
+"stale": []
 },
 "rules": {
 "at": "bc446a4c4",
@@ -1881,11 +1877,9 @@
 "v2/app/g3-math/est1.js"
 ],
 "play": {
-"at": "e275745ee",
+"at": "80bfdea94",
 "both": true,
-"stale": [
-"v2/app/g3-math/est1.js"
-]
+"stale": []
 },
 "rules": {
 "at": "bc446a4c4",
@@ -1899,11 +1893,9 @@
 "v2/app/g3-math/est2.js"
 ],
 "play": {
-"at": "e275745ee",
+"at": "80bfdea94",
 "both": true,
-"stale": [
-"v2/app/g3-math/est2.js"
-]
+"stale": []
 },
 "rules": {
 "at": "bc446a4c4",
@@ -1917,11 +1909,9 @@
 "v2/app/g3-math/frac3a.js"
 ],
 "play": {
-"at": "e275745ee",
+"at": "80bfdea94",
 "both": true,
-"stale": [
-"v2/app/g3-math/frac3a.js"
-]
+"stale": []
 },
 "rules": {
 "at": "bc446a4c4",
@@ -1935,11 +1925,9 @@
 "v2/app/g3-math/frac3b.js"
 ],
 "play": {
-"at": "e275745ee",
+"at": "80bfdea94",
 "both": true,
-"stale": [
-"v2/app/g3-math/frac3b.js"
-]
+"stale": []
 },
 "rules": {
 "at": "bc446a4c4",
@@ -1953,11 +1941,9 @@
 "v2/app/g3-math/frac3c.js"
 ],
 "play": {
-"at": "e275745ee",
+"at": "80bfdea94",
 "both": true,
-"stale": [
-"v2/app/g3-math/frac3c.js"
-]
+"stale": []
 },
 "rules": {
 "at": "bc446a4c4",
@@ -1971,11 +1957,9 @@
 "v2/app/g3-math/frac3d.js"
 ],
 "play": {
-"at": "e275745ee",
+"at": "80bfdea94",
 "both": true,
-"stale": [
-"v2/app/g3-math/frac3d.js"
-]
+"stale": []
 },
 "rules": {
 "at": "bc446a4c4",
@@ -1989,11 +1973,9 @@
 "v2/app/g3-math/frac3e.js"
 ],
 "play": {
-"at": "e275745ee",
+"at": "80bfdea94",
 "both": true,
-"stale": [
-"v2/app/g3-math/frac3e.js"
-]
+"stale": []
 },
 "rules": {
 "at": "bc446a4c4",
@@ -2007,15 +1989,13 @@
 "v2/app/g3-math/geo3.js"
 ],
 "play": {
-"at": "e275745ee",
+"at": "80bfdea94",
 "both": true,
-"stale": [
-"v2/app/g3-math/geo3.js"
-]
+"stale": []
 },
 "rules": {
 "at": "bc446a4c4",
-"ok": false,
+"ok": true,
 "stale": []
 }
 },
@@ -2041,11 +2021,9 @@
 "v2/app/g3-math/mul3.js"
 ],
 "play": {
-"at": "e275745ee",
+"at": "80bfdea94",
 "both": true,
-"stale": [
-"v2/app/g3-math/mul3.js"
-]
+"stale": []
 },
 "rules": {
 "at": "bc446a4c4",
@@ -2091,11 +2069,9 @@
 "v2/app/g3-math/pv10k.js"
 ],
 "play": {
-"at": "e275745ee",
+"at": "80bfdea94",
 "both": true,
-"stale": [
-"v2/app/g3-math/pv10k.js"
-]
+"stale": []
 },
 "rules": {
 "at": "bc446a4c4",
@@ -2109,11 +2085,9 @@
 "v2/app/g3-math/rem3.js"
 ],
 "play": {
-"at": "e275745ee",
+"at": "80bfdea94",
 "both": true,
-"stale": [
-"v2/app/g3-math/rem3.js"
-]
+"stale": []
 },
 "rules": {
 "at": "bc446a4c4",
@@ -2255,11 +2229,9 @@
 "v2/app/g3-math/word3.js"
 ],
 "play": {
-"at": "e275745ee",
+"at": "80bfdea94",
 "both": true,
-"stale": [
-"v2/app/g3-math/word3.js"
-]
+"stale": []
 },
 "rules": {
 "at": "bc446a4c4",
@@ -4841,14 +4813,16 @@
 "v2/app/g7-math/circ8.js"
 ],
 "play": {
-"at": "dca802540",
+"at": "b5606abd5",
 "both": true,
 "stale": []
 },
 "rules": {
 "at": "cbeb15529",
 "ok": true,
-"stale": []
+"stale": [
+"v2/app/g7-math/circ8.js"
+]
 }
 },
 "g7-math/dec8": {
@@ -4857,7 +4831,7 @@
 "v2/app/g7-math/dec8.js"
 ],
 "play": {
-"at": "dca802540",
+"at": "7d192aed0",
 "both": true,
 "stale": []
 },
@@ -11164,8 +11138,67 @@
 "v2/app/reading/r5-4.html",
 "v2/app/reading/r5-4.js"
 ],
+"play": {
+"at": "c046ec999",
+"both": true,
+"stale": []
+},
 "rules": {
 "at": "84cdb7278",
+"ok": false,
+"stale": []
+}
+},
+"reading/r5-5": {
+"files": [
+"v2/app/reading/r5-5.html",
+"v2/app/reading/r5-5.js"
+],
+"play": {
+"at": "c046ec999",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "",
+"ok": false,
+"stale": []
+}
+},
+"reading/r5-6": {
+"files": [
+"v2/app/reading/r5-6.html",
+"v2/app/reading/r5-6.js"
+],
+"play": {
+"at": "c046ec999",
+"both": true,
+"stale": [
+"v2/app/reading/r5-6.html",
+"v2/app/reading/r5-6.js"
+]
+},
+"rules": {
+"at": "",
+"ok": false,
+"stale": []
+}
+},
+"reading/r5-7": {
+"files": [
+"v2/app/reading/r5-7.html",
+"v2/app/reading/r5-7.js"
+],
+"play": {
+"at": "c046ec999",
+"both": true,
+"stale": [
+"v2/app/reading/r5-7.html",
+"v2/app/reading/r5-7.js"
+]
+},
+"rules": {
+"at": "",
 "ok": false,
 "stale": []
 }
