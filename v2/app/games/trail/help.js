@@ -5,7 +5,7 @@
 (function () {
   'use strict';
   function esc(t) { return String(t == null ? '' : t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
-  function nums(t) { return esc(t).replace(/(\d+:\d\d|\d+¢|\d+)/g, '<b class="tr-x">$1</b>'); }
+  function nums(t) { return esc(t).replace(/([+−]?\$?\d+(?:\.\d+)?%|\$\d+(?:\.\d\d)?|\d+:\d\d|\d+¢|\d+(?:\.\d+)?)/g, '<b class="tr-x">$1</b>'); }
   var CV = { q: 25, d: 10, n: 5, p: 1 }, CN = { q: 'quarter', d: 'dime', n: 'nickel', p: 'penny' };
 
   /* the ruler with the ribbon on it (pv.js PV.ruler, the lesson's model): inches 0-12 or cm 0-15; a second (blue) ribbon for "how much longer" */
@@ -33,8 +33,26 @@
   function coins(cs) { return '<div class="tr-coins">' + cs.map(function (c) { return '<span class="tr-coin c-' + c + '" role="img" aria-label="' + CN[c] + ', ' + CV[c] + ' cents"><i>' + CV[c] + '¢</i></span>'; }).join('') + '</div>'; }
   function buy(p) { return '<div class="tr-buy"><span class="tr-tag" aria-label="It costs ' + p + ' cents">' + p + '¢</span><span class="tr-pay">You pay <b>$1</b> = 100¢</span></div>'; }
   function units(u) { return '<div class="tr-units"><span class="tr-u in">1 inch</span><span class="tr-u cm">1 cm</span></div>'; }
+  /* chapter 2 pictures: the ratio table (each column the first one times the same number), the map scale, the percent bar cut in equal
+     parts (each part shows its percent, never its dollars: pct7 / pct8), and the start and new bars for a percent of change */
+  function table(rows) { return '<table class="tr-rt" aria-label="A ratio table">' + rows.map(function (r) { return '<tr><th>' + esc(r[0]) + '</th>' + r.slice(1).map(function (c) { return '<td' + (c === '?' ? ' class="q"' : '') + '>' + esc(c) + '</td>'; }).join('') + '</tr>'; }).join('') + '</table>'; }
+  function scale(o) { var W = 600, u = Math.min(46, (W - 40) / o.cm), out = '<svg viewBox="0 0 ' + W + ' 96" class="tr-scale" role="img" aria-label="The trail on the map, ' + o.cm + ' centimeters; 1 centimeter is ' + o.km + ' kilometers">';
+    out += '<path d="M20 40 ' + Array.apply(null, Array(o.cm)).map(function (_, i) { return 'L' + (20 + (i + 1) * u) + ' ' + (40 + (i % 2 ? -10 : 10)); }).join(' ') + '" fill="none" stroke="#8a5a2b" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 9"/>';
+    for (var i = 0; i <= o.cm; i++) out += '<line x1="' + (20 + i * u) + '" y1="66" x2="' + (20 + i * u) + '" y2="' + (i % 5 ? 74 : 80) + '" stroke="#3a2400" stroke-width="2"/>';
+    out += '<line x1="20" y1="66" x2="' + (20 + o.cm * u) + '" y2="66" stroke="#3a2400" stroke-width="2"/><text x="' + (20 + o.cm * u / 2) + '" y="94" font-size="18" font-weight="800" text-anchor="middle" fill="#3a2400">' + o.cm + ' cm on the map</text></svg>' +
+      '<div class="tr-key">1 cm = ' + o.km + ' km</div>';
+    return out; }
+  function bar(o) { var n = o.parts, each = 100 / n, cells = '';
+    for (var i = 0; i < n; i++) cells += '<span>' + (each % 1 ? each.toFixed(1) : each) + '%</span>';
+    return '<div class="tr-pbar"><div class="tr-pwhole">' + esc(o.whole) + ' = 100%' + (o.tax ? ' · tax: ' + o.pc + '%' : '') + '</div><div class="tr-pcells" style="grid-template-columns:repeat(' + n + ',1fr)">' + cells + '</div></div>'; }
+  function cbar(o) { var M = Math.max(o.a, o.b), w = function (v) { return Math.round(v / M * 100); };
+    return '<div class="tr-cbar"><div><small>start</small><b><i style="width:' + w(o.a) + '%">' + o.a + '</i></b></div><div><small>new</small><b><i class="n" style="width:' + w(o.b) + '%">' + o.b + '</i></b></div></div>'; }
   function pic(p) {
     if (!p) return '';
+    if (p.table) return table(p.table.rows);
+    if (p.scale) return scale(p.scale);
+    if (p.bar) return bar(p.bar);
+    if (p.cbar) return cbar(p.cbar);
     if (p.ruler) return ruler(p.ruler);
     if (p.clock) return clock(p.clock.h, p.clock.m);
     if (p.coins) return coins(p.coins);
@@ -42,7 +60,7 @@
     if (p.units) return units(p.units);
     return '';
   }
-  var TAG = { zero: 'Measure', off: 'Measure', cmp: 'How much longer?', unit: 'Inches and cm', clock: 'Read the clock', coins: 'Count the coins', change: 'Make change' };
+  var TAG = { zero: 'Measure', off: 'Measure', cmp: 'How much longer?', unit: 'Inches and cm', clock: 'Read the clock', coins: 'Count the coins', change: 'Make change', table: 'Ratio table', unit: 'Price of 1', scale: 'Map scale', speed: 'Miles in 1 hour', half: 'Miles in 1 hour', prop: 'Price of more', far: 'How far?', pof: 'Percent of', off: 'Sale price', tax: 'Add the tax', chg: 'Percent of change' };
   function prompt(it) { return { tag: TAG[it.kind] || '', html: '<p class="tr-qline">' + nums(it.t) + '</p><div class="tr-pic">' + pic(it.pic) + '</div>', say: it.say }; }
 
   var STEPS = {
@@ -50,6 +68,10 @@
     R2: ['Centimeters are small. Count them like inches.', 'Find the start and the end. End minus start.', 'How much longer: long one minus short one.', 'A cm is smaller than an inch, so you need more of them.'],
     R3: ['The short hand tells the hour. It is past the number it just left.', 'The long hand tells the minutes. Count by 5s: 5, 10, 15, 20.', 'Long hand on 4: 4 fives = 20 minutes.', 'Write the hour, then the minutes: 3:20.'],
     R4: ['Start with the biggest coins.', 'Quarter 25¢, dime 10¢, nickel 5¢, penny 1¢.', 'Count on: 25, 35, 45, 50, 51.', 'Count cents, not coins.'],
+    H1: ['In a ratio table, both rows change the same way.', 'Find the times: 2 crates to 8 crates is × 4.', 'Do the same to the other row: 6 × 4 = 24.', 'Price of 1: share the price by how many.', 'Map scale: cm × the km in 1 cm.'],
+    H2: ['Find the rate for 1 first: divide.', '30 miles in 3 hours: 30 ÷ 3 = 10 miles in 1 hour.', 'From 0.5 hour: ÷ 0.5 doubles it.', 'Then times the new number: 10 × 5 hours = 50 miles.', 'Never add the extra on: more hours means times.'],
+    H3: ['A percent is a part of each 100.', 'Change it to a decimal: 25% = 0.25.', 'Times the whole: 0.25 × 60 = 15.', 'A sale: take that part away. Tax: add it on.'],
+    H4: ['Find the change: new minus start.', 'Divide the change by the START number.', '10 ÷ 40 = 0.25 = 25%.', 'Up is plus. Down is minus.'],
     R5: ['Start at the price.', 'Count up to the next 5 or 10.', 'Then count by tens to 100.', 'Add up the jumps: that is the change.', 'It costs 85¢: 90, 100. Change: 15¢.']
   };
   /* the same mistake twice: the teaching for THAT mistake, in the lesson's own words (then "This one: <rule>") */
@@ -73,10 +95,29 @@
     drop: ['Touch each coin as you count it.', 'Every coin gets counted once.'],
     price: ['The change is what you get back.', 'Count up from the price to 100.'],
     ten: ['Count up slowly, one jump at a time.', 'Then add up the jumps.'],
-    stop: ['Do not stop at the next 10.', 'Keep counting up until you reach 100.']
+    stop: ['Do not stop at the next 10.', 'Keep counting up until you reach 100.'],
+    radd: ['A ratio table multiplies. It never adds.', 'Find the times on top. Do it to the bottom too.'],
+    rtimes: ['That number is how many times bigger.', 'Now multiply the other row by it.'],
+    utimes: ['The rate for 1 is smaller: share it out.', 'Divide by how many there are.'],
+    uminus: ['For the price of 1, share the price.', 'Divide by how many. Do not take away.'],
+    sadd: ['Each cm on the map stands for the same km.', 'So multiply the cm by the km in 1 cm.'],
+    sone: ['The map is small. The real trail is long.', 'Each cm is many km: multiply.'],
+    half: ['Half an hour goes into 1 hour two times.', 'So divide by 0.5: the miles double.'],
+    padd: ['Find the rate for 1 first.', 'Then multiply by the new number. Never add.'],
+    punit: ['The price of 1 is only the first step.', 'Now times how many you need.'],
+    pdollar: ['A percent is not dollars.', '25% means 25 of each 100: 0.25 × the whole.'],
+    pleft: ['Read what is asked: the part, not the rest.', 'Percent × the whole is the part.'],
+    ppart: ['That part comes off the price.', 'Whole minus the part is the sale price.'],
+    tdollar: ['6% is a part of the price, not $6.', '0.06 × the price is the tax.'],
+    tpart: ['The tax is added on top.', 'Price plus the tax is the total.'],
+    cnew: ['The percent of change is cut on the START.', 'Change ÷ start number. Never the new one.'],
+    cdiff: ['The change is not yet a percent.', 'Divide it by the start, then make it a percent.'],
+    csign: ['Did it go up or down?', 'Down is minus. Up is plus.']
   };
   function steps(lv) { return STEPS[lv] || []; }
   function teach(lv, slip) { return TEACH[slip] || null; }
-  function spoken(t) { return String(t || '').replace(/<[^>]+>/g, '').replace(/(\d+)¢/g, '$1 cents').replace(/\$1\b/g, 'one dollar').replace(/(\d+) cm\b/g, '$1 centimeters').replace(/ − /g, ' minus ').replace(/ \+ /g, ' plus ').replace(/ = /g, ' equals ').replace(/\b(\d+):0(\d)\b/g, '$1 oh $2'); }
+  function spoken(t) { return String(t || '').replace(/<[^>]+>/g, '').replace(/(\d+)¢/g, '$1 cents').replace(/\$1\b(?!\.\d)/g, 'one dollar').replace(/(\d+) cm\b/g, '$1 centimeters').replace(/ − /g, ' minus ').replace(/ \+ /g, ' plus ').replace(/ = /g, ' equals ').replace(/\b(\d+):0(\d)\b/g, '$1 oh $2')
+    .replace(/\$(\d+)\.(\d\d)/g, function (m, d, c) { return (+d ? (d === '1' ? 'one dollar' : d + ' dollars') + (+c ? ' and ' + (+c) + ' cents' : '') : (+c) + ' cents'); }).replace(/\$(\d+)/g, '$1 dollars')
+    .replace(/([+−-])(\d+)%/g, function (m, g, n) { return (g === '+' ? 'up ' : 'down ') + n + ' percent'; }).replace(/(\d+)%/g, '$1 percent').replace(/(\d+) km\b/g, '$1 kilometers').replace(/ × /g, ' times ').replace(/ ÷ /g, ' divided by '); }
   window.TRAILHELP = { esc: esc, nums: nums, prompt: prompt, steps: steps, teach: teach, spoken: spoken, ruler: ruler, clock: clock, coins: coins };
 })();
