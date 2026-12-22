@@ -60,7 +60,8 @@
   "GR5-FIX2": "session_01CJTs1epcLF4T32djrnbZUq (taken over 2026-12-22 05:45 UTC from GR-BUILD, no commit since 02:48, two-hour rule; G5-TAIL took only its build rows): grammar g5 FIX (g5-1 2 4 5 7 8 9 11 12 14 36 39 40 45 46 47 48), CONNECT GAME (g5-16 17 18), VERIFY checks (g5-3 15 49); not g5-37 (REV-GR3-FIX); lock claude/claim-gr5-fix2",
   "GFX-KIT": "session_01A6aeydztWpWNa5jWaPmiTk (claimed 2026-12-22 06:01 UTC): section 2 of MONDAY START HERE, the shared camera / motion / scene / effects kit from Midbar 3D PR925; lock claude/claim-gfx-kit",
   "GR2-FIX": "session_01AAtYykvnPrEcxqcoYczSUf (taken over 2026-12-22 05:25 UTC from GR-FIX, no grammar commit since 02:53): grammar g2 FIX (done: M7c g2-9; S1 g2-10, g2-32, g2-33; g2-2 scene back) and GR2 VERIFY (checks); lock claude/claim-gr2-fix; handoff pieces/GR2-FIX-HANDOFF.md",
-  "CHIZUK": "session_01A6aeygSZto6YdcXGwuEEKf (claimed 2026-12-22 06:20 UTC): section 1 of MONDAY START HERE, the shared praise and coaching in stage/stage.js + game-kit.js; lock claude/claim-chizuk"
+  "CHIZUK": "session_01A6aeygSZto6YdcXGwuEEKf (claimed 2026-12-22 06:20 UTC): section 1 of MONDAY START HERE, the shared praise and coaching in stage/stage.js + game-kit.js; lock claude/claim-chizuk",
+  "G-SKI": "session_015qUdtnG4eSiSG8t8VjUMvu (taken over 2026-12-22 06:05 UTC from session_01Ub8m75wP8Bo44KhBCJA47o, cedar-peak quiet since 12-21 05:03, two-hour rule): section 2 of MONDAY START HERE, Cedar Peak upgrade (downhill turns, moguls, a changing race); lock claude/claim-g-ski; work branch claude/gracious-bohr-g9gp2n"
  },
  "owner": {
   "Math": {
