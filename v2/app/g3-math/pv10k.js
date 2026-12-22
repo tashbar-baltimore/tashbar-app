@@ -60,26 +60,37 @@
     mark();
   };
   var dl = function (cls, n, lab) { var s = ''; for (var i = 0; i < n; i++) s += '<i class="disc ' + cls + '" style="display:inline-grid;margin:2px">' + lab + '</i>'; return s; };
-  S.push({ id: 'teach1', sec: 'learn', label: 'Learn: a new place', run: function (sc) {
-    worked(sc, '10 hundreds make <em>1 thousand</em>.', '<div style="text-align:center">' + dl('dk2', 10, '100') + ' &nbsp;→&nbsp; ' + dl('dk3', 1, '1,000') + '</div>',
-      ['A disc stands for a group.', 'Ten 100 discs make 1,000.', 'Trade them for one 1,000 disc.', 'Thousands get a new place, left of the hundreds.'], '10 hundreds = 1 thousand.');
-  } });
-  S.push({ id: 'teach2', sec: 'learn', label: 'Learn: read it', run: function (sc) {
-    worked(sc, 'Read <em>4,062</em> place by place.', big('4,062'),
-      ['4 thousands: four thousand.', 'The comma comes after the thousands.', '0 hundreds: the 0 holds the place.', '62: sixty-two. Four thousand sixty-two.'], '4,062 = four thousand sixty-two.');
-  } });
-  S.push({ id: 'teach3', sec: 'learn', label: 'Learn: stretch it', run: function (sc) {
-    worked(sc, 'Stretch it: <em>what each digit is worth</em>.', big('5,308'),
-      ['The 5 is in the thousands: 5,000.', 'The 3 is in the hundreds: 300.', 'No tens. The 8 is 8 ones.', '5,308 = 5,000 + 300 + 8.'], '5,308 = 5,000 + 300 + 8.');
+  /* TEACH (1b, review l23g3-s1-fresh3): Watch me plays the way on the picture (PV.playDemo), then Together right after */
+  S.push({ id: 'teach1', sec: 'learn', label: 'Watch me: a new place', run: function (sc) {
+    PV.playDemo(sc, '10 hundreds make <em>1 thousand</em>.', I.discs(1000), [
+      { line: 'I put ten 100 discs.', sel: '[data-da="1"]', times: 10 },
+      { line: '10 hundreds: I trade them.', sel: '[data-dt="1"]' },
+      { line: 'One 1,000 disc. A new place, left of the hundreds.', wait: 1800 }]);
   } });
   S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Two 1,000 discs, four 100 discs, five 1 discs.', false]; var it = I.discs(2405); it.pay = '2,405 on the mat!'; PV.ask(sc, it, 'learn', PV.go); } });
+  S.push({ id: 'teach2', sec: 'learn', label: 'Watch me: read it', run: function (sc) {
+    PV.playDemo(sc, 'Make <em>4,062</em>.', I.discs(4062), [
+      { line: '4 thousands.', sel: '[data-da="0"]', times: 4 },
+      { line: '0 hundreds: no discs. The 0 holds the place.' },
+      { line: '6 tens.', sel: '[data-da="2"]', times: 6 },
+      { line: '2 ones.', sel: '[data-da="3"]', times: 2 },
+      { line: '<b>4,062</b>: four thousand sixty-two.', wait: 1800 }]);
+  } });
+  S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Empty place? Write 0.', true]; PV.ask(sc, I.words(7009), 'learn', PV.go); } });
   S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['Which place is the 5 in?', true];
     PV.ask(sc, { kind: 'who', say: 'How do we read 3,050? Who\'s right?', show: big('3,050'),
       opts: [{ name: 'Dovid', say: 'Three thousand five hundred', pic: PIC.dovid }, { name: 'Eli', say: 'Thirty fifty', pic: PIC.eli }, { name: 'Chaim', say: 'Three thousand fifty', pic: PIC.chaim }], right: 2,
       why: 'The 5 is in the tens: 50. <b>Three thousand fifty</b>. Eli lost the thousands.', pay: 'Chaim read each place!' }, 'learn', PV.go);
   } });
+  S.push({ id: 'teach3', sec: 'learn', label: 'Watch me: what each digit is worth', run: function (sc) {
+    PV.playDemo(sc, 'What is each digit in <em>5,308</em> worth?', I.discs(5308), [
+      { line: 'The 5 is in the thousands: 5,000.', sel: '[data-da="0"]', times: 5 },
+      { line: 'The 3 is in the hundreds: 300.', sel: '[data-da="1"]', times: 3 },
+      { line: '0 tens: no discs.' },
+      { line: 'The 8 is 8 ones.', sel: '[data-da="3"]', times: 8 },
+      { line: '<b>5,308 = 5,000 + 300 + 8</b>.', wait: 1800 }]);
+  } });
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Say each place out loud first.', true]; PV.ask(sc, I.worth(), 'learn', PV.go); } });
-  S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Empty place? Write 0.', true]; PV.ask(sc, I.words(7009), 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
   var stars = 1;
   S.push({ id: 'check', sec: 'check', label: 'On your own', run: function (sc) {

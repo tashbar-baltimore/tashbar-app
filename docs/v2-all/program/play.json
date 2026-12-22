@@ -558,7 +558,7 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "2034ef69a",
+   "commit": "4311dd8f9",
    "date": "2026-12-22"
   },
   "g5-math/ufr6": {
@@ -3861,7 +3861,7 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "2c43f382c",
+   "commit": "4311dd8f9",
    "date": "2026-12-22"
   },
   "g3-math/div3": {
