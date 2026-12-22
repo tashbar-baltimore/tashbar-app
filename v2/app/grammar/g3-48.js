@@ -10,7 +10,7 @@
    Two-right test: each pick has one right line; every tap target is in its line once.
    Who's right?: Avi (we), Dovid (L2), Chaim (check).
    Builds on: Level 3, Lesson 47: because, when, if. Engine: gr-unit.js. Story: Pickle the turtle (g2-turtle pages). Seat 3L2. */
-var T = GR.tap, B = GR.build, So = GR.sort, P = GR.pick, W = GR.who, F = GR.find;
+var T = GR.tap, B = GR.build, So = GR.sort, P = GR.pick, W = GR.who;
 var S = function (t) { return '<p class="spsent">' + t + '</p>'; };
 var RW = 'Which one is written right?', AFTER = 'Tap the word the comma goes after.', NEED = 'Does it need a comma?',
   BINS = ['Needs a comma', 'No comma'], FIRST = 'Put the leaning part first. Build it.', WHERE = 'Where does the comma go?';
@@ -53,17 +53,21 @@ GRU({
   levels: ['Level 1: part first', 'Level 2: first or last', 'Level 3: build and fix'],
   L1: [
     T('When Eli jumped in the water splashed.', ['in'], AFTER, '<b>When Eli jumped in,</b> the water splashed.'),
-    F('Tap every one that is written right.', ['Because the turtle was small, Eli held Pickle gently.', 'Because the turtle was small Eli held Pickle gently.', 'Because, the turtle was small Eli held Pickle gently.', 'After Pickle ate the apple, the boys cheered.', 'After Pickle ate the apple the boys cheered.', 'After Pickle ate, the apple the boys cheered.'], ['Because the turtle was small, Eli held Pickle gently.', 'After Pickle ate the apple, the boys cheered.'], 'The because part is first: a comma after <b>small</b>.' + ' ' + 'The after part is first: a comma after <b>apple</b>.'),
+    P(RW, '', ['Because the turtle was small, Eli held Pickle gently.', 'Because the turtle was small Eli held Pickle gently.', 'Because, the turtle was small Eli held Pickle gently.'], 0, 'The because part is first: a comma after <b>small</b>.'),
     P(WHERE, S('Before Shmuli fed the turtle Eli washed the apple.'), ['after turtle', 'after Before', 'after washed'], 0, '<b>Before Shmuli fed the turtle,</b> Eli washed the apple.'),
     T('If the tub is clean Pickle will be happy.', ['clean'], AFTER, '<b>If the tub is clean,</b> Pickle will be happy.'),
+    P(RW, '', ['After Pickle ate the apple, the boys cheered.', 'After Pickle ate the apple the boys cheered.', 'After Pickle ate, the apple the boys cheered.'], 0, 'The after part is first: a comma after <b>apple</b>.'),
     T('When Hop peeked in the tub Pickle hid.', ['tub'], AFTER, '<b>When Hop peeked in the tub,</b> Pickle hid.')
   ],
   L2: [
     So(NEED, BINS, [['After the boys looked everywhere Eli found Pickle.', 0], ['Eli found Pickle after the boys looked everywhere.', 1], ['When the door opened Pickle walked out.', 0], ['Pickle walked out when the door opened.', 1]], 'Leaning part first: a comma. Leaning part last: no comma.'),
-    F('Tap every one that is written right.', ['Eli cried when the tub was empty.', 'Eli cried, when the tub was empty.', 'Eli cried when, the tub was empty.', 'If the boys look under the table, Dov may find Pickle.', 'If the boys look under the table Dov may find Pickle.', 'If the boys look, under the table Dov may find Pickle.'], ['Eli cried when the tub was empty.', 'If the boys look under the table, Dov may find Pickle.'], 'The when part is last: <b>no comma</b>.' + ' ' + 'The if part is first: a comma after <b>table</b>.'),
+    P(RW, '', ['Eli cried when the tub was empty.', 'Eli cried, when the tub was empty.', 'Eli cried when, the tub was empty.'], 0, 'The when part is last: <b>no comma</b>.'),
     W('Which one is written right? Who\'s right?', '', ['Naftali', 'Pickle swam, after the boys let the turtle go.'], ['Dovid', 'After the boys let Pickle go, the turtle swam.'], 1, 'The after part is first: <b>a comma after go</b>.', { c: ['Shmuli', 'After the boys let Pickle go the turtle swam.'], pay: 'Dovid is right!' }),
+    P(RW, '', ['If the boys look under the table, Dov may find Pickle.', 'If the boys look under the table Dov may find Pickle.', 'If the boys look, under the table Dov may find Pickle.'], 0, 'The if part is first: a comma after <b>table</b>.'),
     P(NEED, S('Abba smiled when Pickle swam in the pond.'), ['No. The when part is last.', 'Yes. A comma after smiled.', 'Yes. A comma after when.'], 0, 'The when part is last: <b>no comma</b>.'),
-    P(NEED, S('Before the boys went home Pickle swam away.'), ['Yes. A comma after home.', 'No. The before part is last.', 'Yes. A comma after Pickle.'], 0, 'The before part is first: <b>Before the boys went home,</b>')
+    P(NEED, S('Before the boys went home Pickle swam away.'), ['Yes. A comma after home.', 'No. The before part is last.', 'Yes. A comma after Pickle.'], 0, 'The before part is first: <b>Before the boys went home,</b>'),
+    T('Before Pickle ate his lunch Eli filled the tub.', ['lunch'], AFTER, 'The leaning part ends at lunch: <b>Before Pickle ate his lunch,</b> Eli filled the tub.', { hint: 'Where does the before part end?' }),
+    T('Because the water was cold Pickle hid in his shell.', ['cold'], AFTER, 'The leaning part ends at cold: <b>Because the water was cold,</b> Pickle hid in his shell.', { hint: 'Where does the because part end?' })
   ],
   L3: [
     B('When Eli jumped in, the water splashed.', FIRST, 'The when part first, then a comma.', [], { show: S('The water splashed when Eli jumped in.') }),
@@ -93,8 +97,9 @@ GRU({
     P('Which word is the helping verb?', S('Pickle is eating an apple.'), ['is', 'eating', 'apple'], 0, '<b>Is</b> helps the main verb, eating.')
   ],
   check: [
-    F('Tap every one that is written right.', ['When Abba came out, Eli showed the turtle.', 'When Abba came out Eli showed the turtle.', 'When, Abba came out Eli showed the turtle.', 'Eli laughed when Pickle took a bite.', 'Eli laughed, when Pickle took a bite.', 'Eli laughed when, Pickle took a bite.'], ['When Abba came out, Eli showed the turtle.', 'Eli laughed when Pickle took a bite.'], 'The when part is first: a comma after <b>out</b>.' + ' ' + 'The when part is last: <b>no comma</b>.'),
+    P(RW, '', ['When Abba came out, Eli showed the turtle.', 'When Abba came out Eli showed the turtle.', 'When, Abba came out Eli showed the turtle.'], 0, 'The when part is first: a comma after <b>out</b>.'),
     T('Because Pickle liked water Eli made a little pool.', ['water'], AFTER, '<b>Because Pickle liked water,</b> Eli made a little pool.'),
+    P(RW, '', ['Eli laughed when Pickle took a bite.', 'Eli laughed, when Pickle took a bite.', 'Eli laughed when, Pickle took a bite.'], 0, 'The when part is last: <b>no comma</b>.'),
     So(NEED, BINS, [['If the tub is empty Eli will cry.', 0], ['Eli will cry if the tub is empty.', 1], ['When the boys looked Pickle was gone.', 0]], 'Leaning part first: a comma. Leaning part last: no comma.'),
     W('Does it need a comma? Who\'s right?', S('Pickle hid in the shell when Hop peeked in.'), ['Chaim', 'No. The when part is last.'], ['Naftali', 'Yes. A comma after shell.'], 0, 'The when part is last: <b>no comma</b>.', { c: ['Avi', 'Yes. A comma after when.'] }),
     B('After the rain stopped, Eli held Pickle.', FIRST, 'The after part first, then a comma.', [], { show: S('Eli held Pickle after the rain stopped.') }),

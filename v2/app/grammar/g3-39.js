@@ -9,7 +9,7 @@
    Two-right test: each pick has one right line; tap items name the verbs, and every target word is in the text once.
    Who's right?: Chaim (we), Avi (L2), Naftali (check).
    Builds on: Lesson 37 (verbs that match). Engine: gr-unit.js. Story: The Missing Cupcake (g2-cup pages). Seat 3L2. */
-var T = GR.tap, So = GR.sort, P = GR.pick, W = GR.who, F = GR.find, B = GR.build;
+var T = GR.tap, So = GR.sort, P = GR.pick, W = GR.who;
 var S = function (t) { return '<p class="spsent">' + t + '</p>'; };
 var J = 'Which sentence joins them right?', TV = 'Tap the action words (verbs).', TM = 'Tap the verb that does not match.', ONE = 'Which one is written right?';
 var BINS = ['Already happened', 'Happens now'];
@@ -50,24 +50,29 @@ GRU({
     T('Shmuli sat and read.', ['sat', 'read'], TV, 'Two verbs: <b>sat</b> and <b>read</b>.'),
     So('When does it happen?', BINS, [['mixed', 0], ['baked', 0], ['frosted', 0], ['mixes', 1], ['bakes', 1], ['frosts', 1]], 'Already happened: mixed, baked, frosted. Now: mixes, bakes, frosts.'),
     T('Hop hopped, sniffed, and hid.', ['hopped', 'sniffed', 'hid'], TV, 'Three verbs: <b>hopped, sniffed, hid</b>.'),
-    T('Eli ran in, stopped, and stared.', ['ran', 'stopped', 'stared'], TV, '<b>Three</b>: ran, stopped, stared.'),
+    P('How many actions?', S('Eli ran in, stopped, and stared.'), ['three', 'two', 'one'], 0, '<b>Three</b>: ran, stopped, stared.'),
     T('Abba smiled and nodded.', ['smiled', 'nodded'], TV, 'Two verbs: <b>smiled</b> and <b>nodded</b>.'),
-    T('Shmuli looked up, shook his head, and read.', ['Shmuli'], 'Tap the doer.', 'One doer: <b>Shmuli</b>.')
+    P('Who is the doer?', S('Shmuli looked up, shook his head, and read.'), ['Shmuli', 'his head', 'the book'], 0, 'One doer: <b>Shmuli</b>.')
   ],
   L2: [
-    B('Eli bent down and looked.', 'Join them. Say Eli once. Build one sentence.', '<b>Eli bent down and looked.</b>', ['Eli'], { show: S('Eli bent down. Eli looked.'), one: 'time order' }),
-    B('Abba filled the cups, baked them, and frosted them.', 'Join them. Say Abba once. Build one sentence.', 'Commas, and the doer once: <b>Abba filled the cups, baked them, and frosted them.</b>', ['Abba'], { show: S('Abba filled the cups. Abba baked them. Abba frosted them.'), one: 'time order' }),
+    P(J, S('Eli bent down. Eli looked.'), ['Eli bent down and looked.', 'Eli bent down and Eli looked.', 'Eli bent down looked.'], 0, '<b>Eli bent down and looked.</b>'),
+    P(J, S('Abba filled the cups. Abba baked them. Abba frosted them.'), ['Abba filled the cups, baked them, and frosted them.', 'Abba filled the cups baked them and frosted them.', 'Abba filled the cups, Abba baked them, and frosted them.'], 0, 'Commas, and the doer once: <b>Abba filled the cups, baked them, and frosted them.</b>'),
     W('How do you join them? Who\'s right?', S('Shmuli sat. Shmuli read. Shmuli smiled.'), ['Avi', 'Shmuli sat, read, and smiled.'], ['Dovid', 'Shmuli sat, read, and smiles.'], 0, 'The verbs match: <b>Shmuli sat, read, and smiled.</b>', { c: ['Naftali', 'Shmuli sat read and smiled.'], pay: 'Avi is right!' }),
-    B('Hop sat up and licked his nose.', 'Join them. Say Hop once. Build one sentence.', '<b>Hop sat up and licked his nose.</b>', ['Hop'], { show: S('Hop sat up. Hop licked his nose.'), one: 'time order' }),
-    B('Eli ran to the den and asked Shmuli.', 'Join them. Say Eli once. Build one sentence.', 'Say Eli once: <b>Eli ran to the den and asked Shmuli.</b>', ['Eli'], { show: S('Eli ran to the den. Eli asked Shmuli.'), one: 'time order' }),
-    B('Abba came in, held a plate, and smiled.', 'Join them. Say Abba once. Build one sentence.', '<b>Abba came in, held a plate, and smiled.</b>', ['Abba'], { show: S('Abba came in. Abba held a plate. Abba smiled.'), one: 'time order' })
+    P(J, S('Hop sat up. Hop licked his nose.'), ['Hop sat up and licked his nose.', 'Hop sat up and licks his nose.', 'Hop sat up, licked his nose.'], 0, '<b>Hop sat up and licked his nose.</b>'),
+    P(J, S('Eli ran to the den. Eli asked Shmuli.'), ['Eli ran to the den and asked Shmuli.', 'Eli ran to the den and Eli asked Shmuli.', 'Eli ran to the den asked Shmuli.'], 0, 'Say Eli once: <b>Eli ran to the den and asked Shmuli.</b>'),
+    P(J, S('Abba came in. Abba held a plate. Abba smiled.'), ['Abba came in, held a plate, and smiled.', 'Abba came in held a plate and smiled.', 'Abba came in, held a plate, and smiles.'], 0, '<b>Abba came in, held a plate, and smiled.</b>'),
+    T('Eli bent down and looked.', ['bent', 'looked'], TV, '<b>Bent</b> and <b>looked</b>: one doer, two actions, joined with and.', { hint: 'What did Eli do? Find two actions.' }),
+    T('Hop sat up, licks his nose, and hopped off.', ['licks'], TM, '<b>Licks</b> does not match: sat, licked, hopped.', { hint: 'Two verbs already happened. Which one happens now?' }),
+    T('Abba came in, held a plate, and smiles.', ['smiles'], TM, '<b>Smiles</b> does not match: came, held, smiled.', { hint: 'Two verbs already happened. Which one happens now?' })
   ],
   L3: [
     T('Eli knelt, thought, and looks at Hop.', ['looks'], TM, '<b>Looks</b> does not match: knelt, thought, and looked.'),
-    F('Tap every one that is written right.', ['Shmuli shut his book, stood up, and ran.', 'Shmuli shut his book stood up and ran.', 'Shmuli shut his book, stood up, and runs.', 'Hop sniffed the plate and hopped off.', 'Hop sniffed the plate and Hop hopped off.', 'Hop sniffed the plate hopped off.'], ['Shmuli shut his book, stood up, and ran.', 'Hop sniffed the plate and hopped off.'], '<b>Shmuli shut his book, stood up, and ran.</b>' + ' ' + '<b>Hop sniffed the plate and hopped off.</b>'),
+    P(ONE, '', ['Shmuli shut his book, stood up, and ran.', 'Shmuli shut his book stood up and ran.', 'Shmuli shut his book, stood up, and runs.'], 0, '<b>Shmuli shut his book, stood up, and ran.</b>'),
     T('Abba walked in, sets the plate down, and smiled.', ['sets'], TM, '<b>Sets</b> does not match: walked, set, smiled.'),
+    P(ONE, '', ['Hop sniffed the plate and hopped off.', 'Hop sniffed the plate and Hop hopped off.', 'Hop sniffed the plate hopped off.'], 0, '<b>Hop sniffed the plate and hopped off.</b>'),
     P('What is wrong?', S('Eli looked under the bench Eli looked on the sofa and smiled.'), ['Eli is said twice, and it needs commas.', 'Smiled should be smiles.', 'Nothing is wrong.'], 0, 'Say Eli once, with commas: <b>Eli looked under the bench, looked on the sofa, and smiled.</b>'),
-    P(ONE, '', ['Zeidy tasted the cupcake, laughed, and said thank you.', 'Zeidy tasted the cupcake, laughed, and says thank you.', 'Zeidy tasted the cupcake laughed and said thank you.'], 0, '<b>Zeidy tasted the cupcake, laughed, and said thank you.</b>')
+    P(ONE, '', ['Zeidy tasted the cupcake, laughed, and said thank you.', 'Zeidy tasted the cupcake, laughed, and says thank you.', 'Zeidy tasted the cupcake laughed and said thank you.'], 0, '<b>Zeidy tasted the cupcake, laughed, and said thank you.</b>'),
+    T('Shmuli shut his book, stood up, and ran.', ['shut', 'stood', 'ran'], TV, '<b>Shut</b>, <b>stood</b> and <b>ran</b>: one doer, three actions, with commas.')
   ],
   big: { label: 'Write the cupcake story', pic: '/pics/g2-cup-p9.webp', alt: 'Abba walks into the kitchen holding a small plate with one pink cupcake while Eli and Shmuli turn to look and Hop sits at their feet',
     lines: ['<b>Eli is writing what happened.</b>', 'Join his short sentences.'],
@@ -89,17 +94,19 @@ GRU({
     P('Which past verb is spelled right?', S('<b>Hop ___ under the bench. (hop)</b>'), ['hopped', 'hoped', 'hopd'], 0, 'Short vowel: double the p. <b>hopped</b>.')
   ],
   check: [
-    B('Shmuli read and smiled.', 'Join them. Say Shmuli once. Build one sentence.', '<b>Shmuli read and smiled.</b>', ['Shmuli'], { show: S('Shmuli read. Shmuli smiled.'), one: 'time order' }),
+    P(J, S('Shmuli read. Shmuli smiled.'), ['Shmuli read and smiled.', 'Shmuli read and Shmuli smiled.', 'Shmuli read smiled.'], 0, '<b>Shmuli read and smiled.</b>'),
     T('Eli ran, jumped, and waved.', ['ran', 'jumped', 'waved'], TV, 'Three verbs: <b>ran, jumped, waved</b>.'),
-    B('Abba mixed, poured, and baked.', 'Join them. Say Abba once. Build one sentence.', '<b>Abba mixed, poured, and baked.</b>', ['Abba'], { show: S('Abba mixed. Abba poured. Abba baked.'), one: 'time order' }),
+    P(J, S('Abba mixed. Abba poured. Abba baked.'), ['Abba mixed, poured, and baked.', 'Abba mixed poured and baked.', 'Abba mixed, poured, and bakes.'], 0, '<b>Abba mixed, poured, and baked.</b>'),
     T('Hop hopped, sat, and licks his nose.', ['licks'], TM, '<b>Licks</b> does not match: licked.'),
     W('How do you join them? Who\'s right?', S('Eli knelt. Eli looked at Hop.'), ['Naftali', 'Eli knelt and looked at Hop.'], ['Dovid', 'Eli knelt and Eli looked at Hop.'], 0, 'Say Eli once: <b>Eli knelt and looked at Hop.</b>', { c: ['Chaim', 'Eli knelt looked at Hop.'] }),
-    T('Zeidy sat up, ate the cupcake, and smiled.', ['Zeidy'], 'Tap the doer.', 'One doer: <b>Zeidy</b>.'),
-    F('Tap every one that is written right.', ['Shmuli closed the door and sat down.', 'Shmuli closed the door and sits down.', 'Shmuli closed the door sat down.', 'The boys sang, clapped, and danced.', 'The boys sang clapped and danced.', 'The boys sang, clapped, and dance.'], ['Shmuli closed the door and sat down.', 'The boys sang, clapped, and danced.'], '<b>Shmuli closed the door and sat down.</b>' + ' ' + '<b>The boys sang, clapped, and danced.</b>'),
-    B('Abba washed the bowl, dried it, and put it away.', 'Join them. Say Abba once. Build one sentence.', '<b>Abba washed the bowl, dried it, and put it away.</b>', ['Abba'], { show: S('Abba washed the bowl. Abba dried it. Abba put it away.'), one: 'time order' }),
-    T('Hop sniffed and hid.', ['sniffed', 'hid'], TV, '<b>Two</b>: sniffed, hid.'),
+    P('Who is the doer?', S('Zeidy sat up, ate the cupcake, and smiled.'), ['Zeidy', 'the cupcake', 'Abba'], 0, 'One doer: <b>Zeidy</b>.'),
+    P(ONE, '', ['Shmuli closed the door and sat down.', 'Shmuli closed the door and sits down.', 'Shmuli closed the door sat down.'], 0, '<b>Shmuli closed the door and sat down.</b>'),
+    P(J, S('Abba washed the bowl. Abba dried it. Abba put it away.'), ['Abba washed the bowl, dried it, and put it away.', 'Abba washed the bowl dried it and put it away.', 'Abba washed the bowl, Abba dried it, and put it away.'], 0, '<b>Abba washed the bowl, dried it, and put it away.</b>'),
+    P('How many actions?', S('Hop sniffed and hid.'), ['two', 'three', 'four'], 0, '<b>Two</b>: sniffed, hid.'),
     T('Eli shouted, ran, and opens the door.', ['opens'], TM, '<b>Opens</b> does not match: opened.'),
-    P('What is wrong?', S('Abba sliced the fruit Abba washed it and Abba served it.'), ['Abba is said three times, and it needs commas.', 'Served should be serves.', 'It needs and two times.'], 0, '<b>Abba sliced the fruit, washed it, and served it.</b>')
+    P('What is wrong?', S('Abba sliced the fruit Abba washed it and Abba served it.'), ['Abba is said three times, and it needs commas.', 'Served should be serves.', 'It needs and two times.'], 0, '<b>Abba sliced the fruit, washed it, and served it.</b>'),
+    P(ONE, '', ['The boys sang, clapped, and danced.', 'The boys sang clapped and danced.', 'The boys sang, clapped, and dance.'], 0, '<b>The boys sang, clapped, and danced.</b>'),
+    T('Eli opened the box, looked in, and laughs.', ['laughs'], TM, '<b>Laughs</b> does not match: opened, looked, laughed.')
   ],
   done: { say: 'I can join sentences!', pic: '/pics/g2-cup-p10.webp', alt: 'Abba, smiling, holds a small plate with one pink cupcake and points toward the hallway while Eli and Shmuli look up, surprised and happy',
     made: 'Eli\'s cupcake story', home: 'Tell what you did this morning in one sentence with three actions.' }

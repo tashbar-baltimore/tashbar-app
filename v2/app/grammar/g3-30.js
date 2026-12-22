@@ -9,7 +9,7 @@
    Two-right test: each pick sentence has one action verb or none; "Is there an action verb?" asks offer the being verb, a describing word
    and "No action verb"; build decoys fit nowhere in the line (cups; was, were or is where they make no English, or only the line with no action, which the ask rules out), never a describing word or a thing that fits (GRAM-G3-F note: 'the long chain', 'the wet boys' were second right lines).
    Builds on: Level 3, Lesson 29 (verbs). Engine: gr-unit.js. Story: Rain on the Sukkah (g1-sukkah pages). Seat 3L2. */
-var T = GR.tap, B = GR.build, So = GR.sort, P = GR.pick, W = GR.who, F = GR.find;
+var T = GR.tap, B = GR.build, So = GR.sort, P = GR.pick, W = GR.who;
 var sh = function (s) { return '<p class="spsent"><b>' + s + '</b></p>'; }, fixit = function (s) { return '<p class="spsent">Fix it: <b>' + s + '</b></p>'; };
 var AV = 'Which word is the action verb?', TA = 'Tap every action verb.', ANY = 'Is there an action verb?', HAS = 'Which sentence has an action verb?';
 var BINS = ['Action verb', 'Verb, not an action', 'Not a verb'], NO = 'No action verb', BU = 'Build it. Use an action verb.';
@@ -47,12 +47,15 @@ GRU({
   ],
   levels: ['Level 1: find the action', 'Level 2: action or not?', 'Level 3: build with actions'],
   L1: [
-    T('Abba carried a pot.', ['carried'], 'Tap the action verb.', '<b>Carried</b> tells what Abba did.'),
-    T('Eli wished for sun.', ['wished'], 'Tap the action verb.', '<b>Wished</b> is an action in Eli\'s head.'),
-    T('The boys ran outside.', ['ran'], 'Tap the action verb.', '<b>Ran</b> tells what the boys did.'),
+    P(AV, sh('Abba carried a pot.'), ['Abba', 'carried', 'pot'], 1, '<b>Carried</b> tells what Abba did.'),
+    P(AV, sh('Eli wished for sun.'), ['wished', 'Eli', 'sun'], 0, '<b>Wished</b> is an action in Eli\'s head.'),
+    P(AV, sh('The boys ran outside.'), ['boys', 'outside', 'ran'], 2, '<b>Ran</b> tells what the boys did.'),
     P(ANY, sh('The sukkah was pretty.'), ['Yes: was', 'Yes: pretty', NO], 2, 'Was is a verb, but not an action. <b>No action verb.</b>'),
-    T('Zeidy ate the soup.', ['ate'], 'Tap the action verb.', '<b>Ate</b> tells what Zeidy did.'),
-    T('Shmuli thinks of a plan.', ['thinks'], 'Tap the action verb.', '<b>Thinks</b> is an action in his head.')
+    P(AV, sh('Zeidy ate the soup.'), ['ate', 'soup', 'Zeidy'], 0, '<b>Ate</b> tells what Zeidy did.'),
+    P(AV, sh('Shmuli thinks of a plan.'), ['plan', 'thinks', 'Shmuli'], 1, '<b>Thinks</b> is an action in his head.'),
+    T('Abba carried a pot. Zeidy ate the soup.', ['carried', 'ate'], TA, '<b>Carried</b> tells what Abba did. <b>Ate</b> tells what Zeidy did.', { hint: 'Ask: what did each one do?' }),
+    T('The sky was gray, but the boys ran outside and laughed.', ['ran', 'laughed'], TA, '<b>Ran</b> and <b>laughed</b> are actions. <b>Was</b> is a verb, but nobody does anything.', { hint: 'Was is a verb, but not an action.' }),
+    T('Eli wished for sun. The sukkah was pretty, and Shmuli smiled.', ['wished', 'smiled'], TA, '<b>Wished</b> is an action in his head. <b>Smiled</b> is an action too. <b>Was</b> is not an action.', { hint: 'An action can be in your head, like wish or think.' })
   ],
   L2: [
     So('What kind of word is it?', BINS, [['hung', 0], ['are', 1], ['table', 2], ['laughed', 0], ['was', 1], ['red', 2]], 'Actions: hung, laughed. Verbs, not actions: are, was. Not verbs: table, red.'),
@@ -65,8 +68,9 @@ GRU({
   L3: [
     B('Shmuli hung the chain.', BU, '<b>Hung</b> tells what Shmuli did.', ['were', 'and'], { show: sh('Shmuli ___ the chain. (He put it up.)') }),
     B('Eli cut the paper.', BU, '<b>Cut</b> tells what Eli did.', ['were', 'and'], { show: sh('Eli ___ the paper. (He used scissors.)') }),
-    F('Tap every sentence with an action verb.', ['The rain was cold.', 'The boys ran outside.', 'The sukkah is pretty.', 'Zeidy is happy.', 'The soup was hot.', 'Zeidy ate soup.'], ['The boys ran outside.', 'Zeidy ate soup.'], '<b>Ran</b> tells what the boys did.' + ' ' + '<b>Ate</b> tells what Zeidy did.'),
+    P(HAS, '', ['The rain was cold.', 'The boys ran outside.', 'The sukkah is pretty.'], 1, '<b>Ran</b> tells what the boys did.'),
     T('Abba thinks. Eli wishes for sun.', ['thinks', 'wishes'], TA, '<b>Thinks</b> and <b>wishes</b>: actions in their heads.'),
+    P(HAS, '', ['Zeidy is happy.', 'The soup was hot.', 'Zeidy ate soup.'], 2, '<b>Ate</b> tells what Zeidy did.'),
     B('The boys ate in the sukkah.', BU, '<b>Ate</b> tells what the boys did.', ['were', 'and'], { show: sh('The boys ___ in the sukkah. (They had soup.)') })
   ],
   big: { label: 'The sukkah list', pic: '/pics/g1-sukkah-p2.webp', alt: 'Shmuli stands on a step stool and hangs the paper chain across the sukkah while Eli holds the other end',
@@ -88,17 +92,18 @@ GRU({
     P('Which word fits? (many men)', sh('The ___ hats were black.'), ['mens\'', 'men\'s', 'mens'], 1, 'Men has no s at the end: <b>men\'s</b>.')
   ],
   check: [
-    T('Eli climbed the ladder.', ['climbed'], 'Tap the action verb.', '<b>Climbed</b> tells what Eli did.'),
+    P(AV, sh('Eli climbed the ladder.'), ['Eli', 'climbed', 'ladder'], 1, '<b>Climbed</b> tells what Eli did.'),
     P(ANY, sh('The chain was long.'), ['Yes: was', 'Yes: long', NO], 2, 'Was is a verb, but not an action. <b>No action verb.</b>'),
     T('Shmuli cut. Eli taped.', ['cut', 'taped'], TA, '<b>Cut</b> and <b>taped</b>.'),
     So('What kind of word is it?', BINS, [['ran', 0], ['is', 1], ['chair', 2], ['thinks', 0]], 'Actions: ran, thinks. Verb, not an action: is. Not a verb: chair.'),
     W('Which word is the action verb? Who\'s right?', sh('Abba wishes for sun.'), ['Naftali', 'Sun. The sun shines.'], ['Avi', 'There is none. You cannot see a wish.'], 2, '<b>Wishes</b> is an action in Abba\'s head.', { c: ['Dovid', 'Wishes. Wishing is an action too.'] }),
-    F('Tap every sentence with an action verb.', ['The soup is hot.', 'Zeidy stirred the soup.', 'The soup was good.', 'The boys ran home.', 'The boys were wet.', 'The sukkah is big.'], ['Zeidy stirred the soup.', 'The boys ran home.'], '<b>Stirred</b> tells what Zeidy did.' + ' ' + '<b>Ran</b> tells what the boys did.'),
-    T('The boys hope for sun.', ['hope'], 'Tap the action verb.', '<b>Hope</b> is an action in their heads.'),
+    P(HAS, '', ['The soup is hot.', 'Zeidy stirred the soup.', 'The soup was good.'], 1, '<b>Stirred</b> tells what Zeidy did.'),
+    P(AV, sh('The boys hope for sun.'), ['boys', 'hope', 'sun'], 1, '<b>Hope</b> is an action in their heads.'),
     B('Hop jumped on the chair.', BU, '<b>Jumped</b> tells what Hop did.', ['is'], { show: sh('Hop ___ on the chair.') }),
     P(ANY, sh('Zeidy smiled.'), ['Yes: smiled', 'Yes: Zeidy', NO], 0, '<b>Smiled</b> tells what Zeidy did.'),
     T('Abba stirred. Zeidy poured.', ['stirred', 'poured'], TA, '<b>Stirred</b> and <b>poured</b>.'),
-    T('The boys are hungry. Abba cooks.', ['cooks'], 'Tap the action verb.', '<b>Cooks</b> tells what Abba does. Are is not an action.')
+    P(AV, sh('The boys are hungry. Abba cooks.'), ['are', 'hungry', 'cooks'], 2, '<b>Cooks</b> tells what Abba does. Are is not an action.'),
+    P(HAS, '', ['The boys ran home.', 'The boys were wet.', 'The sukkah is big.'], 0, '<b>Ran</b> tells what the boys did.')
   ],
   done: { say: 'I can find action verbs!', pic: '/pics/g1-sukkah-p7.webp', alt: 'Abba, Shmuli, Eli and Zeidy eat soup in the sukkah with challah, chicken and salads on the table',
     made: 'The sukkah list', home: 'Act out three action verbs for your family.' }

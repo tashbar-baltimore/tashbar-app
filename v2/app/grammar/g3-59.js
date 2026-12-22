@@ -48,7 +48,7 @@ GRU({
   levels: ['Level 1: find the contraction', 'Level 2: pick the contraction', 'Level 3: build it'],
   L1: [
     T('I\'m by the pen. Pita\'s card is wet.', ['I\'m'], TC, 'I am: <b>I\'m</b>. Pita\'s tells whose card.'),
-    So('Sort the words.', BINS, [['I\'m', 0], ['it\'s', 0], ['I\'ve', 1], ['we\'ve', 1], ['I\'ll', 2], ['we\'ll', 2]], 'Am, is, are: <b>I\'m, it\'s</b>. Have: <b>I\'ve, we\'ve</b>. Will: <b>I\'ll, we\'ll</b>.'),
+    So('Sort the words.', BINS, [['I\'m', 0], ['you\'re', 0], ['I\'ve', 1], ['we\'ve', 1], ['I\'ll', 2], ['we\'ll', 2]], 'Am, is, are: <b>I\'m, you\'re</b>. Have: <b>I\'ve, we\'ve</b>. Will: <b>I\'ll, we\'ll</b>.'),
     P(W2, S('they\'ve'), ['they have', 'they are', 'they will'], 0, '<b>They\'ve</b> is they have.'),
     T('They\'re in the shed. Zeidy\'s truck is red.', ['They\'re'], TC, 'They are: <b>They\'re</b>. Zeidy\'s tells whose truck.'),
     P(W2, S('we\'ll'), ['we are', 'we will', 'we have'], 1, '<b>We\'ll</b> is we will.'),
@@ -95,7 +95,7 @@ GRU({
     B('They\'ve found a card.', UC, 'They have: <b>They\'ve found a card.</b>', ['theyve'], { show: S('<b>They have</b> found a card.') }),
     P(W2, S('I\'ll'), ['I will', 'I am', 'I have'], 0, '<b>I\'ll</b> is I will.'),
     W(RT, S('Which two words make we\'ve?'), ['Tzvi Hirsch', 'We have. The apostrophe takes the place of h and a.'], ['Naftali', 'We are. Both start with we.'], 0, '<b>We\'ve</b> is we have.', { c: ['Avi', 'We will. It is about later.'] }),
-    So('Sort the words.', BINS, [['they\'re', 0], ['he\'s', 0], ['they\'ve', 1], ['I\'ve', 1], ['we\'ll', 2], ['I\'ll', 2]], 'Am, is, are: <b>they\'re, he\'s</b>. Have: <b>they\'ve, I\'ve</b>. Will: <b>we\'ll, I\'ll</b>.'),
+    So('Sort the words.', BINS, [['they\'re', 0], ['we\'re', 0], ['they\'ve', 1], ['I\'ve', 1], ['we\'ll', 2], ['I\'ll', 2]], 'Am, is, are: <b>they\'re, we\'re</b>. Have: <b>they\'ve, I\'ve</b>. Will: <b>we\'ll, I\'ll</b>.'),
     P(WC, S('Shmuli says: ___ cold. (I am)'), ['I\'m', 'I\'ll', 'I\'ve'], 0, 'I am: <b>I\'m</b>.'),
     B('It\'s in the shed.', UC, 'It is: <b>It\'s in the shed.</b>', ['its'], { show: S('<b>It is</b> in the shed.') }),
     P(WC, S('___ pull the wagon. (We will)'), ['We\'re', 'Well', 'We\'ll'], 2, 'We will: <b>We\'ll</b>.'),

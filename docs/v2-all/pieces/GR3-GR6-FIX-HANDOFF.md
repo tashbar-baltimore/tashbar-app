@@ -2,7 +2,9 @@
 
 ## What was asked
 The scene rule (S1): at least 2 of every 3 practice and check questions are acts (tap, build, sort, tap-every, gap).
-27 grammar lessons failed it: Grade 6 (g6-2, 3, 6, 8, 32, 36, 37, 38, 39) and Grade 3 (g3-1, 2, 9, 14, 18, 19, 22, 25, 28, 29, 30, 31, 35, 38, 39, 41, 45, 48).
+9 Grade 6 grammar lessons failed it: g6-2, 3, 6, 8, 32, 36, 37, 38, 39.
+
+**Grade 3 (GR3-FIX): withdrawn as a double claim.** Session_015qpxB9RjEc4MiHpYMHajvV claimed the same 18 Grade 3 lessons at 05:25 and merged first; its files are kept. From this seat only the missing alt orders and fixed-order marks in g3-14 and g3-25 were added (tworight 0 fails; both left `tworight-baseline.json`).
 
 ## What was done
 Each lesson's own data was changed; the maker `gr-unit.js` (GR-A's) was not touched.
@@ -15,14 +17,14 @@ Each lesson's own data was changed; the maker `gr-unit.js` (GR-A's) was not touc
 - Swapped orders the two-right check found (names, lists) were added to alt.
 
 ## Checks (all on the shared build)
-- `node docs/v2-all/program/mistakes.js` 0 on all 27; their S1 lines left `mistakes-baseline.json`.
-- `node docs/v2-all/program/tworight.js` 0 fails on all 27; g3-14 and g3-25 left `tworight-baseline.json`.
-- Robot `v2/tests/g2-math-pv.js` (G2ONLY, and G2FAILB=1) to Done at 1366 and 390: Grade 6 all 9 clean; Grade 3 see STATUS.
-- Fresh reviews: `docs/v2-gallery/reviews/gr6-fix-rev1.json` (fixed: one wrong card, missing alts); `gr3-fix-rev1.json`.
+- `node docs/v2-all/program/mistakes.js` 0 on all 9; their S1 lines left `mistakes-baseline.json`.
+- `node docs/v2-all/program/tworight.js` 0 fails on all 9.
+- Robot `v2/tests/g2-math-pv.js` (G2ONLY, and G2FAILB=1) to Done at 1366 and 390: all 9 clean.
+- Fresh review `docs/v2-gallery/reviews/gr6-fix-rev1.json` (fixed: one wrong card, missing alts; none below 3).
 
 ## Scripts used (scratch, not in the project)
 The conversions were made by small Python scripts and then read line by line; anything odd was fixed by hand.
 
 ## Open
-- The person look at 1366 and 390 for all 27.
+- The person look at 1366 and 390 for all 9.
 - Shared `v2/tests/tworight.js` fails on grammar/g5-46 and g5-48 (Grade 5 builders' new lessons, not this seat's).

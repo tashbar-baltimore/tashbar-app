@@ -30,7 +30,7 @@ GRU({
   hookb: P(SW, '<b>Mister</b>', ['Mr.', 'mr.', 'Mr'], 0, 'A capital and a period: <b>Mr.</b>', { pay: 'Mr.!' }),
   warm: [
     P('Which title is right?', '', ['Lost on Ridge Trail', 'Lost On Ridge Trail', 'lost on Ridge Trail'], 0, 'On stays small: <b>Lost on Ridge Trail</b>.'),
-    P('Which word stays small?', '<b>The Dog and the Drone</b>', ['Dog', 'and', 'Drone'], 1, '<b>and</b> is a small word inside the title.')
+    P('Which title is right?', '', ['The Dog And the Drone', 'The Dog and the Drone', 'the Dog and the Drone'], 1, 'The first word and the big words get capitals; <b>and</b> stays small: <b>The Dog and the Drone</b>.')
   ],
   teach: [
     { label: 'people', title: 'Short forms for <em>people</em>', text: 'Mr. Morales called Dr. Katz.',

@@ -9,7 +9,7 @@
    or says it owns nothing ("three cats in the yard"); boy's / boys' are pinned with "(one boy)" / "(two boys)" or a show line; sort cards
    are meanings ("the hats of two boys"), so the mark is never on the card (he decides it: MISTAKES 7c).
    Builds on: Level 3, Lesson 27 (more than one owner). Engine: gr-unit.js. Story: Shmuli's book (g2-story pages). Seat 3L2. */
-var T = GR.tap, B = GR.build, So = GR.sort, P = GR.pick, W = GR.who, F = GR.find;
+var T = GR.tap, B = GR.build, So = GR.sort, P = GR.pick, W = GR.who;
 var sh = function (s) { return '<p class="spsent"><b>' + s + '</b></p>'; }, fixit = function (s) { return '<p class="spsent">Fix it: <b>' + s + '</b></p>'; };
 var BINS = ['No mark', 'Add \'s', 'Add only \''], HOW = 'How do you write it?';
 var NM = 'Tap every word that needs a mark.', NW = 'Which word needs a mark?', WH = 'Where does the mark go?';
@@ -47,15 +47,19 @@ GRU({
   ],
   levels: ['Level 1: mark or no mark', 'Level 2: where it goes', 'Level 3: fix it'],
   L1: [
-    T('Two pages fell off Elis desk.', ['Elis'], 'Tap the word that needs a mark.', 'Eli owns the desk: <b>Eli\'s</b>. Pages owns nothing.'),
-    T('The mens coats hung on hooks.', ['mens'], 'Tap the word that needs a mark.', 'The men own the coats: <b>men\'s</b>. Coats and hooks own nothing.'),
-    F('Tap every one that is right.', ['Two book\'s fell.', 'Two books fell.', 'Two books\' fell.', 'We sold plum\'s.', 'We sold plums.', 'We sold plums\'.'], ['Two books fell.', 'We sold plums.'], 'Books owns nothing: <b>Two books fell.</b>' + ' ' + 'Plums owns nothing: <b>We sold plums.</b>'),
-    T('The pens are in the boys bags.', ['boys'], 'Tap the word that needs a mark.', 'The boys own the bags: <b>boys\'</b>. Pens and bags own nothing.'),
-    T('Hops ears stood up.', ['Hops'], 'Tap the word that needs a mark.', 'Hop owns the ears: <b>Hop\'s</b>.')
+    P(NW, sh('Two pages fell off Elis desk.'), ['pages', 'Elis', 'desk'], 1, 'Eli owns the desk: <b>Eli\'s</b>. Pages owns nothing.'),
+    P(NW, sh('The mens coats hung on hooks.'), ['mens', 'coats', 'hooks'], 0, 'The men own the coats: <b>men\'s</b>. Coats and hooks own nothing.'),
+    P('Which one is right?', '', ['Two book\'s fell.', 'Two books fell.', 'Two books\' fell.'], 1, 'Books owns nothing: <b>Two books fell.</b>'),
+    P(NW, sh('The pens are in the boys bags.'), ['pens', 'boys', 'bags'], 1, 'The boys own the bags: <b>boys\'</b>. Pens and bags own nothing.'),
+    P('Which one is right?', '', ['We sold plum\'s.', 'We sold plums.', 'We sold plums\'.'], 1, 'Plums owns nothing: <b>We sold plums.</b>'),
+    P(NW, sh('Hops ears stood up.'), ['Hops', 'ears', 'up'], 0, 'Hop owns the ears: <b>Hop\'s</b>.'),
+    T('Two pages fell off Elis desk onto Zeidys rug.', ['Elis', 'Zeidys'], NM, 'Eli owns the desk and Zeidy owns the rug: <b>Eli\'s</b>, <b>Zeidy\'s</b>. Pages owns nothing.', { hint: 'Find each owner. Does the word after it belong to him?' }),
+    T('Hops ears stood up when the mens hats fell.', ['Hops', 'mens'], NM, 'Hop owns the ears and the men own the hats: <b>Hop\'s</b>, <b>men\'s</b>. Ears and hats own nothing.', { hint: 'Find each owner. Does the word after it belong to him?' }),
+    T('Six plums sat in Avis basket by Dovids cups.', ['Avis', 'Dovids'], NM, 'Avi owns the basket and Dovid owns the cups: <b>Avi\'s</b>, <b>Dovid\'s</b>. Plums and cups own nothing.', { hint: 'Plums and cups just name more than one. Who owns something?' })
   ],
   L2: [
-    P(WH + ' (one boy)', sh('the boys pencil'), ['boy\'s', 'boys\'', 'no mark'], 0, 'One boy: <b>boy\'s</b>.'),
-    P(WH + ' (two boys)', sh('the boys pencils'), ['boy\'s', 'boys\'', 'no mark'], 1, 'Two boys: <b>boys\'</b>.'),
+    P('Which word fits? (one boy)', 'the ___ pencil', ['boy\'s', 'boys\'', 'boys'], 0, 'One boy owns it: <b>the boy\'s pencil</b>.', { hint: 'One owner: add \'s.' }),
+    P('Which word fits? (two boys)', 'the ___ pencils', ['boy\'s', 'boys\'', 'boys'], 1, 'Two boys own them, and boys ends in s: <b>the boys\' pencils</b>.', { hint: 'Many owners that end in s: the mark goes after the s.' }),
     So(HOW, BINS, [['the bag of one boy', 1], ['the bags of two boys', 2], ['three bags on a hook', 0], ['the toys of many children', 1], ['the caps of four boys', 2], ['four caps on a peg', 0]], 'No owner: bags, caps. One boy or many children: boy\'s, children\'s. Many boys: boys\'.'),
     W('How do you fix it? Who\'s right?', sh('Shmuli wrote: Two apple\'s fell.'), ['Eli', 'Apple\'s is right. It ends in s.'], ['Naftali', 'Apples. The apples own nothing.'], 1, 'The apples own nothing: <b>Two apples fell.</b> No mark.', { c: ['Avi', 'Apples\'. Two of them, so the mark goes last.'] }),
     P(WH + ' (many men)', sh('the mens shoes'), ['mens\'', 'men\'s', 'no mark'], 1, 'Men has no s at the end: <b>men\'s</b>.'),
@@ -88,7 +92,7 @@ GRU({
     P('Where does the comma go?', sh('Dear Rabbi Gold'), ['After Dear.', 'After Gold.', 'After Rabbi.'], 1, 'After the whole greeting: <b>Dear Rabbi Gold,</b>')
   ],
   check: [
-    T('Three cups sat on Avis tray.', ['Avis'], 'Tap the word that needs a mark.', 'Avi owns the tray: <b>Avi\'s</b>. Cups owns nothing.'),
+    P(NW, sh('Three cups sat on Avis tray.'), ['cups', 'Avis', 'tray'], 1, 'Avi owns the tray: <b>Avi\'s</b>. Cups owns nothing.'),
     P(WH + ' (two boys)', sh('the boys bikes'), ['boy\'s', 'boys\'', 'no mark'], 1, 'Two boys: <b>boys\'</b>.'),
     So(HOW, BINS, [['the hat of one boy', 1], ['the hats of two boys', 2], ['two hats on a hook', 0], ['the shoes of many men', 1]], 'No owner: hats. One boy or many men: boy\'s, men\'s. Two boys: boys\'.'),
     B('Two dogs ran home.', 'Fix it. Nobody owns anything.', 'No owner: <b>Two dogs ran home.</b>', ['dog\'s'], { show: fixit('Two dog\'s ran home.') }),

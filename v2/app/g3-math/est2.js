@@ -28,7 +28,7 @@
     pad: function (s) { s = s || slip(1); return { kind: 'pad', n: s.est, say: 'Round to the nearest ' + s.unit + '. About how much is ' + txt(s) + '?', short: 'about ' + txt(s),
       show: '<div class="num" style="text-align:center">' + txt(s) + ' ≈ <span style="color:#e0452b">?</span></div>', why: why(s) }; },
     one: function (s) { s = s || slip(1); var v = s.a, lo = Math.floor(v / 100) * 100; return { kind: 'round', act: true, box: [19, 72, 77, 99], v: v, lo: s.h ? lo : Math.floor(v / 10) * 10, st: s.h ? 10 : 1, n: s.ra, nop: true,
-      say: 'Slip: ' + txt(s) + '. Round ' + v + ' first.', short: 'round ' + v, why: v + ' rounds to <b>' + s.ra + '</b>.' }; },
+      say: 'Slip: ' + txt(s) + '. Round ' + v + ' to the nearest ' + s.unit + '.', short: 'round ' + v, why: v + ' rounds to <b>' + s.ra + '</b>.' }; },
     reas: function () { var s = slip(1), off = R(0, 1), ans = off ? far(s) : s.exact;
       return { kind: 'pick', say: 'A slip says ' + txt(s) + ' = ' + big(ans) + '. Reasonable?', show: '<div class="num" style="text-align:center">' + txt(s) + ' = ' + big(ans) + '</div>',
         opts: ['Reasonable: it is close', 'Not reasonable: too big', 'Not reasonable: too small'], keep: true, right: !off ? 0 : (ans > s.est ? 1 : 2), n: !off ? 'reasonable' : (ans > s.est ? 'too big' : 'too small'), short: 'reas ' + txt(s),
@@ -96,7 +96,7 @@
   var CASE = [{ a: 296, b: 412, op: '+', ra: 300, rb: 400, est: 700, unit: 'hundred' }, { a: 675, b: 219, op: '+', ra: 700, rb: 200, est: 900, unit: 'hundred' }, { a: 538, b: 207, op: '−', ra: 500, rb: 200, est: 300, unit: 'hundred' }, { a: 452, b: 386, op: '−', ra: 500, rb: 400, est: 100, unit: 'hundred' }], ci = 0;
   S.push({ id: 'big', sec: 'build', label: 'The case file', run: function bigRun(sc) {
     var s = CASE[ci]; window.__big = { ask: true }; STAGE.item();
-    var it = I.build(s); it.say = 'Slip ' + (ci + 1) + ': ' + txt(s) + '. Build the estimate.'; it.pay = 'About ' + s.est + '!';
+    var it = I.build(s); it.say = 'Slip ' + (ci + 1) + ': ' + txt(s) + '. Round to the nearest ' + s.unit + '. Build it.'; it.pay = 'About ' + s.est + '!';
     PV.ask(sc, it, 'learn', function (ok) { if (!ok) { bigRun(sc); return; } PV.log.product.push({ who: 'Slip ' + (ci + 1), slip: txt(s) + ' ≈ ' + s.est }); ci++; if (ci < CASE.length) bigRun(sc); else PV.go(); },
       { head: '<div class="guide"><img src="' + PIC.scene + '" alt="The class tzedakah box" style="border-radius:12px;width:96px;height:64px;object-fit:cover"><p style="margin:0">Rabbi Toledano\'s tzedakah slips. Estimate each one.</p></div>' });
   } });
@@ -108,7 +108,7 @@
     PV.ask(sc, { kind: 'pick', say: 'Chaim estimated 538 − 207 as 400. What went wrong?', show: '<div class="guide" style="justify-content:center"><img src="' + PIC.chaim + '" alt="Chaim" style="width:84px;height:84px;border-radius:50%;object-fit:cover"><div class="num">538 − 207 ≈ 400 ?</div></div>',
       opts: ['538 rounds to 500, not 600.', 'He should add, not take away.', '207 rounds to 300, not 200.'], right: 0, n: '500',
       why: 'The tens digit of 538 is 3: round down to 500. 500 − 200 = 300.', pay: 'Round down to 500!' }, 'learn', function () {
-      var it = I.build({ a: 538, b: 207, op: '−', ra: 500, rb: 200, est: 300, unit: 'hundred' }); it.say = 'Fix it. Build the estimate.'; PV.ask(sc, it, 'learn', PV.go);
+      var it = I.build({ a: 538, b: 207, op: '−', ra: 500, rb: 200, est: 300, unit: 'hundred' }); it.say = 'Fix it. Round to the nearest hundred. Build it.'; PV.ask(sc, it, 'learn', PV.go);
     });
   } });
   S.push({ id: 'mixed', sec: 'mixed', label: 'Mixed review', run: function (sc) {

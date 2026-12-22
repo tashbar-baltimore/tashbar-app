@@ -9,7 +9,7 @@
    Two-right test: each pick sentence has exactly one verb; each tap line has exactly the verbs it names; build decoys make wrong English (big steps: thing words only, never a describing word or a verb, GRAM-G3-F note: 'red ship', 'wet ship', 'big ship' were second right lines)
    (The ship splash across, The ship red over), never a second right sentence.
    Builds on: Level 3, Lesson 10 (predicates). Engine: gr-unit.js. Story: The Little Red Ship (g1-ship pages). Seat 3L2. */
-var T = GR.tap, B = GR.build, P = GR.pick, W = GR.who, So = GR.sort, F = GR.find;
+var T = GR.tap, B = GR.build, P = GR.pick, W = GR.who;
 var sh = function (s) { return '<p class="spsent"><b>' + s + '</b></p>'; }, fixit = function (s) { return '<p class="spsent">Fix it: <b>' + s + '</b></p>'; };
 var VB = 'Which word is the verb?', TV = 'Tap every verb.', SN = 'Which one is a sentence?';
 GRU({
@@ -46,11 +46,15 @@ GRU({
   ],
   levels: ['Level 1: one verb', 'Level 2: every verb', 'Level 3: thing or action?'],
   L1: [
-    So('Sort the words: verb or not a verb?', ['Verb', 'Not a verb'], [['sleeps', 0], ['Hop', 1], ['pushed', 0], ['sailboat', 1], ['smiled', 0], ['tub', 1]], 'A verb tells what someone does or is: <b>sleeps, pushed, smiled</b>. Hop, sailboat and tub name things.'),
-    T('Eli pushed the sailboat.', ['pushed'], 'Tap the verb.', '<b>Pushed</b> tells what Eli did.'),
-    T('The tub is full.', ['is'], 'Tap the verb.', '<b>Is</b> tells what the tub is.'),
-    T('Abba smiled at us.', ['smiled'], 'Tap the verb.', '<b>Smiled</b> tells what Abba did.'),
-    T('The sailboat tipped over.', ['tipped'], 'Tap the verb.', '<b>Tipped</b> tells what the sailboat did.')
+    P(VB, sh('Hop sleeps on a towel.'), ['Hop', 'sleeps', 'towel'], 1, '<b>Sleeps</b> tells what Hop does.'),
+    P(VB, sh('The boys are wet.'), ['boys', 'are', 'wet'], 1, '<b>Are</b> tells what the boys are.'),
+    P(VB, sh('Eli pushed the sailboat.'), ['pushed', 'Eli', 'sailboat'], 0, '<b>Pushed</b> tells what Eli did.'),
+    P(VB, sh('The tub is full.'), ['tub', 'full', 'is'], 2, '<b>Is</b> tells what the tub is.'),
+    P(VB, sh('Abba smiled at us.'), ['Abba', 'us', 'smiled'], 2, '<b>Smiled</b> tells what Abba did.'),
+    P(VB, sh('The sailboat tipped over.'), ['sailboat', 'tipped', 'over'], 1, '<b>Tipped</b> tells what the sailboat did.'),
+    T('Eli pushed the sailboat. It tipped over.', ['pushed', 'tipped'], TV, '<b>Pushed</b> tells what Eli did. <b>Tipped</b> tells what it did.', { hint: 'Find who or what in each sentence. Then ask: what did it do?' }),
+    T('Hop sleeps on a towel. The towel is soft.', ['sleeps', 'is'], TV, '<b>Sleeps</b> tells what Hop does. <b>Is</b> tells what the towel is.', { hint: 'Is, are, was and were are verbs too.' }),
+    T('The boys are wet. Abba smiled at them.', ['are', 'smiled'], TV, '<b>Are</b> tells what the boys are. <b>Smiled</b> tells what Abba did.', { hint: 'Is, are, was and were are verbs too.' })
   ],
   L2: [
     T('Shmuli smiled. Eli laughed.', ['smiled', 'laughed'], TV, '<b>Smiled</b> and <b>laughed</b>.'),
@@ -61,12 +65,12 @@ GRU({
     T('The boys were hot. Abba fanned them.', ['were', 'fanned'], TV, '<b>Were</b> tells what the boys were. <b>Fanned</b> tells what Abba did.')
   ],
   L3: [
-    T('Hop took a long nap.', ['took'], 'Tap the verb.', '<b>Took</b> tells what Hop did. Here nap is a thing: a long nap.'),
-    T('The splash soaked Hop.', ['soaked'], 'Tap the verb.', '<b>Soaked</b> tells what the splash did. The splash is the subject.'),
+    P(VB, sh('Hop took a long nap.'), ['took', 'nap', 'long'], 0, '<b>Took</b> tells what Hop did. Here nap is a thing: a long nap.'),
+    P(VB, sh('The splash soaked Hop.'), ['splash', 'soaked', 'Hop'], 1, '<b>Soaked</b> tells what the splash did. The splash is the subject.'),
     P(SN, '', ['A wet bunny on a towel.', 'Hop slept on a towel.', 'The towel in the sun.'], 1, 'It has a verb: <b>slept</b> tells what Hop did.'),
     B('Hop slept on a towel.', 'Build it. Add the verb.', '<b>Slept</b> is the verb: <b>Hop slept on a towel.</b>', ['sleeping'], { show: sh('Hop ___ on a towel.') }),
     T('Shmuli waved. Hop was sleepy.', ['waved', 'was'], TV, '<b>Waved</b> tells what Shmuli did. <b>Was</b> tells what Hop was.'),
-    T('Eli gave Hop a hug.', ['gave'], 'Tap the verb.', '<b>Gave</b> tells what Eli did. Here hug is a thing he gave.')
+    P(VB, sh('Eli gave Hop a hug.'), ['hug', 'gave', 'Hop'], 1, '<b>Gave</b> tells what Eli did. Here hug is a thing he gave.')
   ],
   big: { label: 'The ship story', pic: '/pics/g1-ship-p7.webp', alt: 'A giant splash from the tub soaks Shmuli, Eli and a surprised wet Hop, with the ship upside down',
     lines: ['<b>Eli wrote the ship story.</b>', 'Some lines lost their verbs. Put them back.'],
@@ -87,18 +91,18 @@ GRU({
     P('Which is the plural of box?', '', ['boxs', 'boxes', 'boxies'], 1, 'Box ends in x. Add es: <b>boxes</b>.')
   ],
   check: [
-    T('Eli splashed the water.', ['splashed'], 'Tap the verb.', '<b>Splashed</b> tells what Eli did.'),
-    T('The towel is warm.', ['is'], 'Tap the verb.', '<b>Is</b> tells what the towel is.'),
+    P(VB, sh('Eli splashed the water.'), ['Eli', 'splashed', 'water'], 1, '<b>Splashed</b> tells what Eli did.'),
+    P(VB, sh('The towel is warm.'), ['towel', 'warm', 'is'], 2, '<b>Is</b> tells what the towel is.'),
     T('Hop hid. Shmuli looked.', ['hid', 'looked'], TV, '<b>Hid</b> and <b>looked</b>.'),
     W('Which word is the verb? Who\'s right?', sh('Shmuli made a wish.'), ['Chaim', 'Wish. Wishing is something you do.'], ['Dovid', 'Shmuli. He does the action.'], 2, '<b>Made</b> tells what Shmuli did. Here wish is a thing he made. Shmuli is the subject.', { c: ['Eli', 'Made. It tells what Shmuli did.'] }),
     P(SN, '', ['The fish on the ship.', 'The fish fell off.', 'A yellow duck.'], 1, 'It has a verb: <b>fell</b>.'),
-    T('The boys were happy.', ['were'], 'Tap the verb.', '<b>Were</b> tells what the boys were.'),
+    P(VB, sh('The boys were happy.'), ['were', 'boys', 'happy'], 0, '<b>Were</b> tells what the boys were.'),
     T('Abba laughed and clapped.', ['laughed', 'clapped'], TV, 'Abba did two things: <b>laughed</b> and <b>clapped</b>.'),
     B('The duck sat on the ship.', 'Build it. Add the verb.', '<b>Sat</b> tells what the duck did.', ['sitting'], { show: sh('The duck ___ on the ship.') }),
-    T('Eli gave a big yawn.', ['gave'], 'Tap the verb.', '<b>Gave</b> tells what Eli did. Here yawn is a thing.'),
-    T('The ship sank.', ['sank'], 'Tap the verb.', '<b>Sank</b> tells what the ship did.'),
+    P(VB, sh('Eli gave a big yawn.'), ['yawn', 'gave', 'big'], 1, '<b>Gave</b> tells what Eli did. Here yawn is a thing.'),
+    P(VB, sh('The ship sank.'), ['The', 'ship', 'sank'], 2, '<b>Sank</b> tells what the ship did.'),
     T('The tub was full. Abba smiled.', ['was', 'smiled'], TV, '<b>Was</b> and <b>smiled</b>.'),
-    T('Shmuli dried the ship.', ['dried'], 'Tap the verb.', '<b>Dried</b> tells what Shmuli did.')
+    P(VB, sh('Shmuli dried the ship.'), ['dried', 'Shmuli', 'ship'], 0, '<b>Dried</b> tells what Shmuli did.')
   ],
   done: { say: 'I can find the verb!', pic: '/pics/g1-ship-p8.webp', alt: 'Hop sleeps on a striped towel while Shmuli and Eli tiptoe away with the ship',
     made: 'The ship story', home: 'Watch someone at home. Say three verbs for what he does.' }

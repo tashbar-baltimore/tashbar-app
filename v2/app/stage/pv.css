@@ -305,7 +305,7 @@ p > .slip{display:inline-block}p > .slip b{white-space:nowrap}@media (max-width:
 .colgrid s{color:#b9a58a;font-size:34px}
 .pv-oncol{position:absolute;container-type:size;display:grid;place-items:center}   /* col kind on the scene (it.on): the columns are written on the sheet in the picture */
 .pv-oncol .colgrid{grid-template-columns:repeat(var(--L),calc(100cqw / var(--L)));font-size:min(calc(64cqw / var(--L)),16cqh);background:rgba(255,253,245,.9);border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,.25)}
-.pv-oncol .colgrid .cc{height:min(20cqh,calc(100cqw / var(--L)))}.pv-oncol .colgrid .mk{font-size:.55em;height:min(12cqh,calc(60cqw / var(--L)))}.pv-oncol .colgrid s{font-size:.66em}
+.pv-oncol .colgrid .cc{height:min(20cqh,calc(100cqw / var(--L)))}.pv-oncol .colgrid .mk{font-size:.7em;height:min(12cqh,calc(60cqw / var(--L)))}.pv-oncol .colgrid s{font-size:.66em}
 .pv-onwork{position:absolute}.pv-onin{position:absolute;left:50%;top:50%;width:max-content;transform:translate(-50%,-50%);transform-origin:center;background:rgba(255,253,245,.92);border-radius:10px;padding:4px 10px;box-shadow:0 2px 8px rgba(0,0,0,.25)}   /* PV.workOn: the written work on the scene */
 .colside{display:flex;flex-direction:column;align-items:center;gap:10px}
 .colnow{font-size:20px;font-weight:800;color:#2e7a3c;text-transform:uppercase}
@@ -381,7 +381,7 @@ p > .slip{display:inline-block}p > .slip b{white-space:nowrap}@media (max-width:
 .chart.c10{gap:4px;align-items:flex-end;flex-wrap:nowrap}.ask2.stack{display:flex;flex-direction:column;align-items:center;gap:6px}.ask2.stack>div{width:auto}.chart.c10 .per{display:flex;flex-direction:column;align-items:center;gap:2px}.chart.c10 .pn{font-size:12px;font-weight:800;color:#7a5a2e;text-transform:uppercase;letter-spacing:.04em}.chart.c10 .pcells{display:flex;gap:4px}.chart.c10 .pl small{font-size:12px;min-height:0;width:auto;text-align:center}.chart.c10 .pl b{width:46px;height:62px;font-size:34px;border-radius:10px}.chart.c10 .comma{font-size:36px;font-weight:800;color:#7a5a2e;align-self:flex-end;padding-bottom:4px}
 @media (max-width:700px){.chart.c10{gap:2px}.chart.c10 .pcells{gap:2px}.chart.c10 .pl b{width:27px;height:44px;font-size:22px;border-radius:7px}.chart.c10 .pn{font-size:9px}.chart.c10 .pl small{font-size:10px}.chart.c10 .comma{font-size:22px;padding-bottom:2px}}
 /* mul2: multiply by 2 digits in rows (Grade 5) */
-.mul2t{display:inline-flex;flex-direction:column;align-items:stretch;font-size:36px;font-weight:800;font-variant-numeric:tabular-nums;min-width:220px}.mul2t .mrow{display:flex;justify-content:space-between;gap:16px;padding:2px 10px;border-radius:10px;min-height:48px;align-items:center}.mul2t .ms{color:#7a5a2e;min-width:24px}.mul2t .mn{text-align:right}.mul2t .mb{border-bottom:4px solid #3a2400}.mul2t .mp.cur,.mul2t .mt.cur{background:#fff1cc}.mul2t .mt{border-top:4px solid #3a2400}
+.mul2t{display:inline-flex;flex-direction:column;align-items:stretch;width:max-content;font-size:36px;font-weight:800;font-variant-numeric:tabular-nums;min-width:220px}.mul2t .mrow{display:flex;justify-content:space-between;gap:16px;padding:2px 10px;border-radius:10px;min-height:48px;align-items:center}.mul2t .ms{color:#7a5a2e;min-width:24px;width:auto}.mul2t .mn{text-align:right;width:auto}.mul2t .mb{border-bottom:4px solid #3a2400}.mul2t .mp.cur,.mul2t .mt.cur{background:#fff1cc}.mul2t .mt{border-top:4px solid #3a2400}
 @media (max-width:700px){.mul2t{font-size:28px;min-width:180px}.mul2t .mrow{min-height:40px}}
 .padbox.long{font-size:40px}@media (max-width:700px){.padbox.long{font-size:26px;min-width:0;max-width:86vw;padding:0 8px}}   /* 8-10 digits fit a phone (MATH-G6) */
 /* tenf (Level 1 counters on ten frames, seat 2L0): two rows of five per frame; red were there, blue he put, a crossed one he took away */
@@ -480,6 +480,7 @@ ol.demo{font-size:22px;line-height:1.45;margin:6px 0 0 1.2em;padding:0}ol.demo l
 .pv-onsc .spbox{min-width:0;flex:1 1 0;max-width:clamp(34px,7vw,72px);height:auto;aspect-ratio:.86;padding:0;font-size:clamp(18px,3vw,40px);border-width:3px;box-shadow:0 3px 10px rgba(0,0,0,.35)}
 .pv-onbin{position:absolute;transform:translate(-50%,-50%);background:rgba(255,255,255,.82);border-width:3px;padding:4px;min-height:0;box-shadow:0 3px 12px rgba(0,0,0,.3)}
 .pv-onbin>b{font-size:clamp(11px,1.6vw,19px);margin-bottom:2px;line-height:1.1}
+@media (max-width:600px){.pv-onbin>b{font-size:14px}}   /* WS3-VER 2026-12-22: a pile's name on a phone was 11px, too small for a weak reader */
 .pv-onbin .sochip{font-size:clamp(12px,1.6vw,18px)}
 .pv-onbin>span{display:flex;flex-wrap:wrap;justify-content:center;gap:2px}
 .pv-onbin .sochip{padding:1px 4px;margin:0;line-height:1.1}
@@ -646,3 +647,9 @@ button.pv-cpc:hover,button.pv-cpc:focus{background:rgba(255,231,168,.35)}
 .pv-rboard .rt:not(.rend){z-index:2}   /* a tick beside an end stays tappable on a narrow board (robot est1 at 390: 29 under the 30 button) */
 /* col with it.dp (decimals): the point after the ones, in one line down every row */
 .colgrid .cc.pt{position:relative}.colgrid .cc.pt::after{content:'.';position:absolute;right:-.14em;bottom:.02em;font-weight:900;color:#2a1a08;line-height:1}
+
+/* hsq: the square of 100 he shades (dec3, L23-G3): a row tab shades a tenth, a square a hundredth */
+.hsqbox{display:flex;justify-content:center;margin:8px 0}.hsq{display:grid;grid-template-columns:30px repeat(10,26px);gap:0}
+.hsq button{font-family:inherit;padding:0;margin:0;cursor:pointer}.hsc{width:26px;height:26px;border:1px solid #3a2510;background:#fffdf5}.hsc.on{background:#f2a33a}
+.hsr{width:26px;height:24px;margin:1px 4px 1px 0!important;border:2px solid #2c6aad;border-radius:6px;background:#e8f0fa;color:#2c6aad;font-size:13px;font-weight:900;line-height:1}.hsr.on{background:#2c6aad;color:#fff}
+@media (max-width:400px){.hsq{grid-template-columns:28px repeat(10,23px)}.hsc{width:23px;height:23px}.hsr{height:21px;width:24px}}

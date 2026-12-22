@@ -5,5 +5,6 @@ id: 'k-r1', rung: 'K-R1', kind: 'order', scene: 'snow', skill: "I can read pictu
 game: { game: 'k-abc', skill: 'WS.GK.R01' },
 known: [],
 today: "Today: we read from <em>left to right</em>.", todayPic: null,
+warm: function () { return __KR.hearPic(); },
 done: { say: "I read from left to right!", home: "Point to the words in a book as Abba reads: left to right." }
 });

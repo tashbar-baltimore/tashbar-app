@@ -10,7 +10,7 @@
    Two-right test: each pick has one right answer; every tap target is in its line once.
    Who's right?: Dovid (we), Chaim (L2), Avi (check).
    Builds on: Lesson 3 (capitals and end marks). Engine: gr-unit.js. Story: the rainy sukkah (g1-sukkah pages). Seat 3L2. */
-var T = GR.tap, So = GR.sort, P = GR.pick, W = GR.who, F = GR.find;
+var T = GR.tap, So = GR.sort, P = GR.pick, W = GR.who;
 var S = function (t) { return '<p class="spsent">' + t + '</p>'; };
 var ONE = 'Which one is written right?', TDV = 'Tap the doer and the verb.', MISS = 'What is missing?';
 var WHOLE = 'Which one is a whole sentence?';
@@ -60,17 +60,24 @@ GRU({
     T('Zeidy ate the soup.', ['Zeidy', 'ate'], TDV, '<b>Zeidy</b> is the doer. <b>Ate</b> is the verb.')
   ],
   L2: [
-    F('Tap every one that is written right.', ['Is the sukkah wet?', 'Is the sukkah wet', 'Is the sukkah wet.', 'Abba brought the soup.', 'Abba brought the soup', 'abba brought the soup.'], ['Is the sukkah wet?', 'Abba brought the soup.'], 'It asks: <b>Is the sukkah wet?</b>' + ' ' + 'A capital and a period: <b>Abba brought the soup.</b>'),
+    P(ONE, '', ['Is the sukkah wet?', 'Is the sukkah wet', 'Is the sukkah wet.'], 0, 'It asks: <b>Is the sukkah wet?</b>'),
+    P(ONE, '', ['Abba brought the soup.', 'Abba brought the soup', 'abba brought the soup.'], 0, 'A capital and a period: <b>Abba brought the soup.</b>'),
     W('Which end mark? Who\'s right?', S('Help, the chain is falling'), ['Naftali', 'A period. It tells.'], ['Chaim', 'An exclamation mark. Help shows a strong feeling.'], 1, '<b>Help, the chain is falling!</b>', { c: ['Dovid', 'A question mark. It is about the chain.'], pay: 'Chaim is right!' }),
     SM([['Abba held the box', 0], ['Is it raining', 1], ['Oh no, the box is wet', 2], ['Zeidy came in', 0], ['Why is Eli sad', 1], ['Wow, a rainbow', 2]], 'Telling: a period. Asking: a question mark. Oh no and Wow: an exclamation mark.'),
-    F('Tap every one that is written right.', ['Wow, look at the rainbow!', 'Wow, look at the rainbow?', 'wow, look at the rainbow!', 'Who made the paper chain?', 'Who made the paper chain.', 'who made the paper chain?'], ['Wow, look at the rainbow!', 'Who made the paper chain?'], 'Wow shows a strong feeling: <b>Wow, look at the rainbow!</b>' + ' ' + 'It asks: <b>Who made the paper chain?</b>')
+    P(ONE, '', ['Wow, look at the rainbow!', 'Wow, look at the rainbow?', 'wow, look at the rainbow!'], 0, 'Wow shows a strong feeling: <b>Wow, look at the rainbow!</b>'),
+    P(ONE, '', ['Who made the paper chain?', 'Who made the paper chain.', 'who made the paper chain?'], 0, 'It asks: <b>Who made the paper chain?</b>'),
+    T('The wind shook the sukkah.', ['wind', 'shook'], TDV, '<b>Wind</b> is the doer. <b>Shook</b> is the verb.', { hint: 'What did it? What did it do?' }),
+    So('Whole sentence, or is a part missing?', BINS, [['Eli taped the chain.', 0], ['Under the table.', 1], ['Abba smiled at us.', 0], ['Ran to the sukkah.', 1]], 'Whole: a doer and a verb. <b>Under the table.</b> has no doer and no verb. <b>Ran to the sukkah.</b> has no doer.', { hint: 'Is there a doer? Is there a verb?' })
   ],
   L3: [
-    F('Tap every one that is written right.', ['The boys ran in the rain.', 'Ran in the rain.', 'The boys ran in the rain', 'Can we eat in the sukkah?', 'Can we eat in the sukkah.', 'Can we eat in the sukkah'], ['The boys ran in the rain.', 'Can we eat in the sukkah?'], 'A doer, a verb and a period: <b>The boys ran in the rain.</b>' + ' ' + 'It asks: <b>Can we eat in the sukkah?</b>'),
+    P(ONE, '', ['The boys ran in the rain.', 'Ran in the rain.', 'The boys ran in the rain'], 0, 'A doer, a verb and a period: <b>The boys ran in the rain.</b>'),
     P(WHOLE, '', ['Hop hid in a boot.', 'Hid in a boot.', 'Hop in a boot.'], 0, 'A doer and a verb: <b>Hop hid in a boot.</b>'),
+    P(ONE, '', ['Can we eat in the sukkah?', 'Can we eat in the sukkah.', 'Can we eat in the sukkah'], 0, 'It asks: <b>Can we eat in the sukkah?</b>'),
     P(ONE, '', ['Oh no, the box is wet!', 'Oh no, the box is wet?', 'oh no, the box is wet!'], 0, 'Oh no shows a strong feeling: <b>Oh no, the box is wet!</b>'),
     P(MISS, S('Splashed on his kippah.'), ['a doer', 'a verb', 'an end mark'], 0, 'What splashed? <b>A drop splashed on his kippah.</b>'),
-    T('The boys looked at the rain.', ['boys', 'looked'], TDV, '<b>Boys</b> is the doer. <b>Looked</b> is the verb.')
+    T('The boys looked at the rain.', ['boys', 'looked'], TDV, '<b>Boys</b> is the doer. <b>Looked</b> is the verb.'),
+    T('Zeidy hung the paper chain.', ['Zeidy', 'hung'], TDV, '<b>Zeidy</b> is the doer. <b>Hung</b> is the verb.', { hint: 'Who did it? What did he do?' }),
+    SM([['Hop sat in the box', 0], ['Where did the tape go', 1], ['Hooray, the sun is out', 2], ['Can we eat now', 1]], 'Telling: a period. Asking: a question mark. Hooray: an exclamation mark.', { hint: 'Does it tell, ask, or show a strong feeling?' })
   ],
   big: { label: 'Eli\'s sukkah note', pic: '/pics/g1-sukkah-p7.webp', alt: 'Abba, Shmuli, Eli and Zeidy eat soup in the sukkah with challah, chicken and salads on the table, while Hop peeks from under the tablecloth',
     lines: ['<b>Eli wrote a note about the sukkah.</b>', 'Fix each line.'],
@@ -93,15 +100,18 @@ GRU({
   ],
   check: [
     T('Shmuli held the stool.', ['Shmuli', 'held'], TDV, '<b>Shmuli</b> is the doer. <b>Held</b> is the verb.'),
-    F('Tap every one that is written right.', ['Where is Hop?', 'Where is Hop!', 'where is Hop?', 'Eli folded his arms.', 'Folded his arms.', 'Eli folded his arms'], ['Where is Hop?', 'Eli folded his arms.'], 'It asks: <b>Where is Hop?</b>' + ' ' + 'A doer, a verb and a period: <b>Eli folded his arms.</b>'),
+    P(ONE, '', ['Where is Hop?', 'Where is Hop!', 'where is Hop?'], 0, 'It asks: <b>Where is Hop?</b>'),
     SM([['Abba made soup', 0], ['Is it cold', 1], ['Hooray, a rainbow', 2]], 'Telling: a period. Asking: a question mark. Hooray: an exclamation mark.'),
     P(MISS, S('Ran to the sukkah.'), ['a doer', 'a verb', 'an end mark'], 0, 'Who ran? <b>Eli ran to the sukkah.</b>'),
     W('Is it a whole sentence? Who\'s right?', S('The wet paper chain.'), ['Eli', 'No. It needs a question mark.'], ['Avi', 'No. It needs a verb.'], 1, 'No verb: <b>The wet paper chain fell.</b>', { c: ['Shmuli', 'Yes. It has a period.'] }),
+    P(ONE, '', ['Eli folded his arms.', 'Folded his arms.', 'Eli folded his arms'], 0, 'A doer, a verb and a period: <b>Eli folded his arms.</b>'),
     P(MISS, S('The soup was hot'), ['an end mark', 'a doer', 'a verb'], 0, 'It tells: <b>The soup was hot.</b>'),
-    F('Tap every one that is written right.', ['Wow, the chain is long!', 'Wow, the chain is long?', 'wow, the chain is long!', 'Who is at the door?', 'Who is at the door', 'Who is at the door.'], ['Wow, the chain is long!', 'Who is at the door?'], 'Wow shows a strong feeling: <b>Wow, the chain is long!</b>' + ' ' + 'It asks: <b>Who is at the door?</b>'),
+    P(ONE, '', ['Wow, the chain is long!', 'Wow, the chain is long?', 'wow, the chain is long!'], 0, 'Wow shows a strong feeling: <b>Wow, the chain is long!</b>'),
+    P(ONE, '', ['Who is at the door?', 'Who is at the door', 'Who is at the door.'], 0, 'It asks: <b>Who is at the door?</b>'),
     T('The rain splashed his kippah.', ['rain', 'splashed'], TDV, '<b>Rain</b> is the doer. <b>Splashed</b> is the verb.'),
     P(WHOLE, '', ['Zeidy ate challah.', 'Ate challah.', 'Zeidy and challah.'], 0, 'A doer and a verb: <b>Zeidy ate challah.</b>'),
-    P(ONE, '', ['Can Hop come in?', 'Can Hop come in.', 'can Hop come in?'], 0, 'It asks: <b>Can Hop come in?</b>')
+    P(ONE, '', ['Can Hop come in?', 'Can Hop come in.', 'can Hop come in?'], 0, 'It asks: <b>Can Hop come in?</b>'),
+    T('The boys hung the chain.', ['boys', 'hung'], TDV, '<b>Boys</b> is the doer. <b>Hung</b> is the verb.')
   ],
   done: { say: 'I can use end marks!', pic: '/pics/g1-sukkah-p8.webp', alt: 'Eli laughs with his hands out as a drop of rain splashes on his kippah in the sukkah, while Abba, Shmuli and Zeidy laugh and Hop peeks from under the table',
     made: 'Eli\'s sukkah note', home: 'Say a telling, an asking and a Wow sentence.' }
