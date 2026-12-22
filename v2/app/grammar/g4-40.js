@@ -44,7 +44,7 @@ GRU({
   we: [
     P(WR, '', ['Your friend,', 'Your Friend,', 'your friend,'], 0, 'Only the first word: <b>Your friend,</b>', { hint: 'Only the first word gets a capital.' }),
     P(WR, '', ['July, 9 2026', 'July 9, 2026', 'July 9 2026,'], 1, 'The comma goes before the year: <b>July 9, 2026</b>', { hint: 'Where does the year start?' }),
-    T('dear zeidy', ['dear', 'zeidy'], 'Tap the 2 words that need a capital.', '<b>Dear Zeidy,</b>: every word of the greeting.'),
+    T('dear zeidy, your grandson,', ['dear', 'zeidy', 'your'], 'Tap the 3 words that need a capital.', 'Every word of the greeting: <b>Dear Zeidy,</b> Only the first word of the closing: <b>Your grandson,</b>'),
     W('Who is right?', '<b>Which closing is right?</b>', ['Binyamin', 'With thanks,<br>Only the first word gets a capital.'], ['Dovid', 'With Thanks,<br>Every word gets a capital.'], 0, 'Only the first word: <b>With thanks,</b> A closing ends with a comma, not a period.', { c: ['Avrumi', 'With thanks.<br>A closing ends with a period.'], pay: 'Binyamin got it!' })
   ],
   levels: ['Level 1: greeting and closing', 'Level 2: the date', 'Level 3: build it'],
@@ -55,7 +55,7 @@ GRU({
     P(WR, '', ['Your Camper,', 'your camper,', 'Your camper,'], 2, 'Only the first word: <b>Your camper,</b>'),
     P(WR, '', ['Love Always,', 'Love always,', 'love always,'], 1, 'Only the first word: <b>Love always,</b>'),
     P(WR, '', ['Thank You Again,', 'Thank you again,', 'thank you again,'], 1, 'Only the first word: <b>Thank you again,</b>'),
-    T('dear ranger morales', ['dear', 'ranger', 'morales'], 'Tap the words that need a capital.', 'Every word of the greeting gets a capital: <b>Dear Ranger Morales,</b>', { mark: 'find', hint: 'In a greeting, every word starts with a capital.' }),
+    T('dear ranger morales, your thankful camper,', ['dear', 'ranger', 'morales', 'your'], 'Tap the 4 words that need a capital.', 'Every word of the greeting: <b>Dear Ranger Morales,</b> Only the first word of the closing: <b>Your thankful camper,</b>', { mark: 'find', hint: 'Greeting: every word. Closing: only the first word.' }),
     T('Your Thankful Camper,', ['Thankful', 'Camper'], 'Tap the 2 words that should start small.', 'A closing has a capital on its first word only: <b>Your thankful camper,</b>', { mark: 'fix', hint: 'A closing: only the first word gets a capital.' }),
     P(PM, '<b>Dear Zeidy___</b>', [',', '.', '!'], 0, 'A greeting ends with a comma: <b>Dear Zeidy,</b>', { hint: 'How does a greeting end?' }),
     P(PM, '<b>Your grandson___</b>', ['.', ',', '!'], 1, 'A closing ends with a comma: <b>Your grandson,</b>', { hint: 'How does a closing end?' })
@@ -103,7 +103,7 @@ GRU({
     P(WR, '', ['Your Son,', 'Your son,', 'your son,'], 1, 'Only the first word: <b>Your son,</b>'),
     P(WR, '', ['May 4 2026', 'May 4, 2026', 'May, 4 2026'], 1, '<b>May 4, 2026</b>'),
     P('Where does the comma go?', '<b>Dear Ranger Morales</b>', ['after Dear', 'after Ranger', 'after Morales'], 2, 'A greeting ends with a comma: <b>Dear Ranger Morales,</b>'),
-    T('dear reb akiva', ['dear', 'reb', 'akiva'], 'Tap the words that need a capital.', '<b>Dear Reb Akiva,</b>: every word of the greeting.'),
+    T('dear reb akiva, your talmid,', ['dear', 'reb', 'akiva', 'your'], 'Tap the 4 words that need a capital.', 'Every word of the greeting: <b>Dear Reb Akiva,</b> Only the first word of the closing: <b>Your talmid,</b>'),
     W('Who is right?', '<b>Which closing is right?</b>', ['Dovid', 'Your Thankful Talmid,<br>Every word gets a capital.'], ['Yehuda', 'Your thankful talmid.<br>A closing ends with a period.'], 2, 'Only the first word, then a comma: <b>Your thankful talmid,</b>', { c: ['Avrumi', 'Your thankful talmid,<br>Only the first word, then a comma.'] }),
     B('Dear Reb Akiva,', BL, 'A capital on each word, then a comma.', ['.'], { show: S('dear reb akiva') }),
     B('Your friend,', BL, 'Only the first word, then a comma.', ['Friend'], { show: S('your friend') }),

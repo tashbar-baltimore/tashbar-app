@@ -103,7 +103,7 @@ GRU({
     why: 'Two sentences need more than a comma: <b>The fog lifted, and we saw the shore.</b> Or use a period.', pay: 'Fixed!',
     fix: B('The fog lifted, and we saw the shore.', 'Fix it. Build it.', 'A comma and <b>and</b>, or a period and a capital. Both are right.', ['.', 'We']) },
   mixed: [
-    P('What kind of sentence is it?', '<b>Hold on to the rail ___</b>', ['Statement', 'Question', 'Command', 'Exclamation'], 2, 'It tells someone what to do. It is a <b>command</b>.'),
+    P('What kind of sentence is it?', '<b>Hold on to the rail.</b>', ['Statement', 'Question', 'Command', 'Exclamation'], 2, 'It tells someone what to do. It is a <b>command</b>.', { noGap: true }),
     P('What is the simple subject?', '<b>The old lighthouse stood in the bay.</b>', ['old', 'lighthouse', 'stood in the bay'], 1, 'What stood in the bay? The <b>lighthouse</b>. That is the simple subject.'),
     P('Compound or complex?', '<b>The boat turned when the bell rang.</b>', ['simple', 'compound', 'complex'], 2, '<b>When the bell rang</b> cannot stand alone. It is a <b>complex</b> sentence.')
   ],
