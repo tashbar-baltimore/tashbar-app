@@ -516,9 +516,16 @@ function endCard(r, html, say, win, again) {
   $('#toboard').onclick = board;
 }
 
+/* KEYBOARD (MONDAY 12-22: "fix keyboard, undo"): on a Chromebook he can type the letters of a spelling note (Backspace takes one back),
+   press 1, 2 or 3 for a stamp, or a number for the next part in order; Enter sends. Every key does what a tap does, nothing more. */
 addEventListener('keydown', e => {
-  if (!armed || !inp) return;
-  if (e.key === 'Enter') { const s = $('#send'); if (s && !s.disabled) sendNow(); }
+  if (!armed || !cur || e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
+  const k = cur.kind, n = /^[1-9]$/.test(e.key) ? +e.key - 1 : -1;
+  if ((k === 'pick' || k === 'fix') && n >= 0) { const b = document.querySelectorAll('.cf-stamp:not(.cf-clean)')[n]; if (b) { e.preventDefault(); b.click(); } return; }
+  if (k === 'order' && inp && n >= 0) { const b = document.querySelector('.cf-part[data-i="' + n + '"]'); if (b) { e.preventDefault(); b.click(); } return; }
+  if (k === 'type' && inp && e.key === 'Backspace') { e.preventDefault(); block(-1); return; }
+  if (k === 'type' && inp && /^[a-z']$/i.test(e.key)) { const b = [...document.querySelectorAll('.cf-blk:not(.cf-back)')].find(x => !x.disabled && x.textContent.toLowerCase() === e.key.toLowerCase()); if (b) { e.preventDefault(); block(+b.dataset.i); } return; }
+  if (e.key === 'Enter' && inp) { const s = $('#send'); if (s && !s.disabled) { e.preventDefault(); sendNow(); } }
 });
 
 (async function () {
