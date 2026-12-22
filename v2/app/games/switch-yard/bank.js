@@ -3314,6 +3314,26 @@ var SW_NEW = {
     ['_ (Max is an old gray cat.)', 'Max, an old gray cat, slept all day.', 'In the middle: a comma before it and a comma after it.', 'Max an old gray cat slept all day.'],
     ['_ (Avrumi is our oldest cousin.)', 'Zeidy gave the map to Avrumi, our oldest cousin.', 'At the end: one comma before it.', 'Zeidy gave the map, to Avrumi our oldest cousin.']
   ],
+  OC5: [   /* GRAM.L05.13 (grammar/g5-16): -o plurals (only tomatoes, potatoes, heroes; radios, pianos, photos) and group words (team, crew, family, flock, class) with one verb. No zeros, mosquitos; no staff, audience; never are after a group word */
+    ["We packed ten _. (potato)", "potatoes", "Potato adds -es: potatoes.", "potatos"],
+    ["Reb Shimon sliced two _. (tomato)", "tomatoes", "Tomato adds -es: tomatoes.", "tomatos"],
+    ["The town thanked the _. (hero)", "heroes", "Hero adds -es: heroes.", "heros"],
+    ["The boat has two _. (radio)", "radios", "Radio adds just -s: radios.", "radioes"],
+    ["Cody took six _. (photo)", "photos", "Photo adds just -s: photos.", "photoes"],
+    ["The school has three _. (piano)", "pianos", "Piano adds just -s: pianos.", "pianoes"],
+    ["The crew _ ready.", "is", "A crew is one group: is.", "are"],
+    ["The flock _ flying south.", "is", "A flock is one group: is.", "are"],
+    ["Our class _ singing.", "is", "A class is one group: is.", "are"],
+    ["The team _ on the dock.", "is", "A team is one group: is.", "are"],
+    ["Our family _ home.", "is", "A family is one group: is.", "are"],
+    ["Two teams _ on the dock.", "are", "Two teams: more than one group: are.", "is"],
+    ["The gulls _ on the rocks.", "are", "Many gulls: are.", "is"],
+    ["Three classes _ in the yard.", "are", "Three classes: more than one group: are.", "is"],
+    ["The crew _ a new radio.", "has", "A crew is one group: has.", "have"],
+    ["The two families _ potatoes.", "have", "Two families: more than one group: have.", "has"],
+    ["The heroes fixed the _. (radio)", "radios", "Radio adds just -s: radios.", "radioes"],
+    ["We ate baked _. (potato)", "potatoes", "Potato adds -es: potatoes.", "potatos"]
+  ],
   CL5: [   /* GRAM.L05.40 clauses and phrases (grammar/g5-49): a clause has a subject and a verb; a phrase has none (in the dusty attic); the same first word can start either (after lunch, after we ate). No commands, no -ing or to phrases, no until. */
     ['We rested *after lunch*.', 'Phrase', 'After lunch has no subject and no verb. It is a phrase.'],
     ['We rested *after we ate*.', 'Clause', 'We ate: a subject and a verb. It is a clause.'],
@@ -4259,6 +4279,7 @@ var SW_LEVELS = [
   {id: "IC5", ch: "q5b", op: "idc", skill: "GRAM.L05.38", name: "Can It Stand Alone?"},
   {id: "AP5", ch: "q5b", op: "pick", skill: "GRAM.L05.39", name: "Zeidy, a Sailor"},
   {id: "CL5", ch: "q5b", op: "clp", skill: "GRAM.L05.40", name: "Clause or Phrase?"},
+  {id: "OC5", ch: "q5a", op: "pick", skill: "GRAM.L05.13", name: "Potatoes and the Crew"},
   /* Level 6 lines (Mountain Line) */
   {id: "KS6", ch: "q6a", op: "kind4", skill: "GRAM.L06.01", name: "Four Kinds of Sentences"},
   {id: "FR6", ch: "q6a", op: "rof", skill: "GRAM.L06.02", name: "Fragment, Run-on, or Whole?"},
@@ -4453,6 +4474,7 @@ var SW_CHAPTERS = [{id: "q1",name: "The Sentence Line"},{id: "q2",name: "The Nou
     IC5: ["Read the yellow part. Does it have a subject and a verb?", "Does it start with when, because, after, before or if? It cannot stand alone.", "No joining word? It stands alone."],
     AP5: ["Find the words that rename the name before them.", "In the middle: a comma before and a comma after.", "At the end: one comma before it."],
     CL5: ["Read the yellow part.", "Is there a subject and a verb? Clause.", "No subject and verb? Phrase."],
+    OC5: ["Read the word in ( ), or find who does it.", "Tomato, potato, hero: add -es. Radio, piano, photo: add -s.", "One group, like crew or team: is, has. More than one: are, have."],
     AV4: ["Ask: what did someone or something do?", "Some actions you see, like climbed. Some happen inside, like thought or knew.", "A word like map can be a thing or an action. Look at how it is used here."],
     PA4: ["Find the noun the gap stands for. It comes first.", "One boy or man: he, him. One thing: it.", "More than one: they, them."],
     PP4: ["Read who owns it in ( ).", "A thing comes next? my, his, its, our, their.", "Alone at the end? mine, his, ours, theirs. Never an apostrophe."],
