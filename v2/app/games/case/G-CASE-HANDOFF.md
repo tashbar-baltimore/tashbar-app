@@ -22,6 +22,7 @@
 6. **Test** `v2/tests/case.js`: the M1 and S1 full runs now also check the chase closes and catches, and that praise names what he found.
 
 ## Checks
+- 2026-12-22 ~15:45 UTC: `node v2/tests/case.js` 28 ok, 0 FAIL (new: chase 7.0 > 5.0 > 3.1 then caught, at 1366 M1 and 390 S1; praise named "You found a clean note!"). Bug the new check caught and fixed: a zoomed last answer ended the run before the 0.9 s catch finished.
 - `node v2/tests/case.js` (about 8 minutes: full runs at 1366 and 390).
 - Look: `V2_OUT=<dir> node v2/build.js`, serve `<dir>`, open `/games/case/index.html?lv=M1`; answer 17 to reach the big clue.
 - Simulated only (headless SwiftShader); **no real Chromebook FPS yet** (Dot).

@@ -236,7 +236,8 @@ export async function createTown(canvas) {
      funny gust that lifts it higher and further (nothing he has is lost); the last right answer catches it: it swoops up to his view,
      spins and bursts in sparks and fireworks. Never a timer: the note only moves when he answers. */
   const chaseM = noteM.clone(); const ch$ = { m: null, gap: 0, tgap: 0, gust: 0, catch: -1, steps: 0, caught: 0, gusts: 0 };
-  function chase(on) { if (ch$.m) { scene.remove(ch$.m); ch$.m = null; } ch$.catch = -1; if (!on) return;
+  function chase(on, force) { if (!on && !force && ch$.catch >= 0) return;   /* a run that ends lets the catch finish (it is the win) */
+    if (ch$.m) { scene.remove(ch$.m); ch$.m = null; } ch$.catch = -1; if (!on) return;
     ch$.m = new THREE.Mesh(new THREE.PlaneGeometry(1.7, 1.7), chaseM); ch$.m.renderOrder = 4; scene.add(ch$.m); ch$.gap = ch$.tgap = 7; ch$.gust = 1.2; ch$.steps = 0; }
   function chaseTo(left) { if (!ch$.m || ch$.catch >= 0) return; ch$.steps++;
     if (left <= 0) { ch$.catch = 0; return; } ch$.tgap = Math.max(1.2, Math.min(ch$.tgap, 1.2 + left * 1.9)); }
@@ -247,7 +248,7 @@ export async function createTown(canvas) {
     if (ch$.catch >= 0) { ch$.catch += raw; const k = Math.min(1, ch$.catch / 0.9), e = 1 - Math.pow(1 - k, 3);   /* the catch: it swoops to his view and spins */
       m.position.set((1 - e) * m.position.x, (tall ? 3.6 : 2.85) + Math.sin(k * Math.PI) * 0.6, (baseZ - ch$.gap) * (1 - e) + (cam.pos.z - 8) * e);   /* caught a little way in front of him, never in his face */
       m.rotation.set(0, k * Math.PI * 4, (1 - e) * 0.4); m.scale.setScalar(1 + e * 0.15);
-      if (k >= 1) { const at = m.position.clone(); at.z -= 2; FX.sparks(at, 18, 0xffe9a8); FX.fireworks(new THREE.Vector3(0, 3, walk.z - 22), 4); ch$.caught++; chase(false); }
+      if (k >= 1) { const at = m.position.clone(); at.z -= 2; FX.sparks(at, 18, 0xffe9a8); FX.fireworks(new THREE.Vector3(0, 3, walk.z - 22), 4); ch$.caught++; chase(false, true); }
       return; }
     const g = ch$.gust;
     m.position.set(0.4 + Math.sin(t * 1.3) * 1.4 * wob + Math.sin(t * 7) * g * 0.6, (tall ? 3.3 : 3.35) + Math.sin(t * 2.4) * 0.3 * wob + g * 1.4, baseZ - ch$.gap - g * 0.8);
