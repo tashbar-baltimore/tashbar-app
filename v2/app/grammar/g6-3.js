@@ -43,7 +43,7 @@ GRU({
     'Ezra and Akiva sang the solo.': ['Akiva and Ezra sang the solo.'],
     'The fathers clapped and smiled.': ['The fathers smiled and clapped.'],
     'The lights dimmed, and the menorah glowed.': ['The menorah glowed, and the lights dimmed.'],
-    'The boys bowed, and the fathers cheered.': ['The boys bowed, and the fathers clapped.', 'The fathers cheered, and the boys bowed.', 'The fathers clapped, and the boys bowed.', 'The fathers bowed, and the boys cheered.', 'The fathers bowed, and the boys clapped.', 'The boys cheered, and the fathers bowed.', 'The boys clapped, and the fathers bowed.'],   /* his own line: every compound sentence the tiles can make */
+    'The boys bowed, and the fathers cheered.': ['The boys bowed, and the fathers clapped.', 'The fathers cheered, and the boys bowed.', 'The fathers clapped, and the boys bowed.', 'The fathers bowed, and the boys cheered.', 'The fathers bowed, and the boys clapped.', 'The boys cheered, and the fathers bowed.', 'The boys clapped, and the fathers bowed.', 'The boys cheered, and the fathers clapped.', 'The boys clapped, and the fathers cheered.', 'The fathers cheered, and the boys clapped.', 'The fathers clapped, and the boys cheered.'],   /* his own line: every compound sentence the tiles can make */
     'The boys sang and clapped.': ['The boys clapped and sang.'],
     'Ezra and Menachem folded the programs.': ['Menachem and Ezra folded the programs.'],
     'The menorah glowed, but the hall was dark.': ['The hall was dark, but the menorah glowed.'],

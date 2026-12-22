@@ -1544,10 +1544,13 @@
       drawA(); return;
     }
     if (it.kind === 'col') {   /* the column way: add or subtract big numbers place by place, from the ones. + : type the column's total (13 writes 3 and carries 1). − : when the top digit is smaller, tap Trade first (across zeros: each 0 becomes 9). it.a, it.b, it.op '+' or '-' */
-      var add = it.op !== '-' && it.op !== '−', As = String(it.a), Bs = String(it.b), L = Math.max(As.length, Bs.length);
+      /* it.dp (G4-FIX 2026-12-22, decimals): it.a and it.b are whole numbers of tenths (dp 1) or hundredths (dp 2), written with their zeros
+         (2.5 + 1.25 is 250 + 125, dp 2); the point stands in one line down every row; it.n is the decimal answer. */
+      var dp = it.dp || 0, add = it.op !== '-' && it.op !== '−', As = String(it.a).padStart(dp + 1, '0'), Bs = String(it.b).padStart(dp + 1, '0'), L = Math.max(As.length, Bs.length);
       var A = As.padStart(L, ' ').split('').map(function (x) { return x === ' ' ? null : +x; }), B = Bs.padStart(L, ' ').split('').map(function (x) { return x === ' ' ? null : +x; });
       var T = A.map(function (x) { return x || 0; }), was = A.map(function () { return null; }), carry = A.map(function () { return 0; }), ans = [], c = L - 1, buf = '', bad = false;
-      var cname = function (k) { return PV.PLACES7[7 - L + k]; };
+      var cname = function (k) { var pos = L - 1 - k; return pos < dp ? (dp - pos === 1 ? 'tenths' : 'hundredths') : PV.PLACES7[6 - (pos - dp)]; },
+        pt = function (k) { return dp && k === L - 1 - dp ? ' pt' : ''; };
       /* the steps (for the test and for the why): computed the same way he works */
       var steps = [], T0 = T.slice(), cr = 0;
       for (var k0 = L - 1; k0 >= 0; k0--) { var bt = B[k0] || 0;
@@ -1558,9 +1561,9 @@
       var drawC = function () {
         var cell = function (x, cls) { return '<span class="cc ' + (cls || '') + '">' + (x == null ? '' : x) + '</span>'; }, h = '<div class="colwrap"><div class="colgrid" style="--L:' + (L + 1) + '">';
         h += cell(''); for (var k = 0; k < L; k++) h += cell(add ? (carry[k] ? carry[k] : '') : (was[k] != null ? T[k] : ''), 'mk' + (k === c ? ' cur' : ''));
-        h += cell(''); for (k = 0; k < L; k++) h += cell(A[k] == null ? '' : (!add && was[k] != null ? '<s>' + was[k] + '</s>' : A[k]), 'tp' + (k === c ? ' cur' : ''));
-        h += cell(add ? '+' : '−', 'op'); for (k = 0; k < L; k++) h += cell(B[k], 'bt' + (k === c ? ' cur' : ''));
-        h += cell(ans.extra != null ? ans.extra : '', 'an ln'); for (k = 0; k < L; k++) h += cell(k === c ? (buf || '?') : ans[k], 'an ln' + (k === c ? ' cur' : '') + (k > c && ans.lead > k ? ' lead' : ''));
+        h += cell(''); for (k = 0; k < L; k++) h += cell(A[k] == null ? '' : (!add && was[k] != null ? '<s>' + was[k] + '</s>' : A[k]), 'tp' + (k === c ? ' cur' : '') + pt(k));
+        h += cell(add ? '+' : '−', 'op'); for (k = 0; k < L; k++) h += cell(B[k], 'bt' + (k === c ? ' cur' : '') + pt(k));
+        h += cell(ans.extra != null ? ans.extra : '', 'an ln'); for (k = 0; k < L; k++) h += cell(k === c ? (buf || '?') : ans[k], 'an ln' + (k === c ? ' cur' : '') + (k > c && ans.lead > k ? ' lead' : '') + pt(k));
         /* ON THE SCENE (G4-FIX 2026-12-22, check S1): it.on = [x0, y0, x1, y1] in % of the scene picture (the account sheet, the fund board):
            the columns are written there, in the story's own book; the keypad stays beside it. Same steps, same checks. On a phone (under 700 px)
            the sheet in the picture is too small to read, so the columns stay in the task card. */
@@ -1591,7 +1594,7 @@
           else ans[c] = v;
           STAGE.tone([[560 + 40 * (L - c), .05, .08, 'sine']]);
           c--;
-          if (c < 0) { var got = +(String(ans.extra || '') + ans.join('')); drawC(); finish(!bad && got === it.n, got, b, it.why || ('The answer is <b>' + PV.fmt(it.n) + '</b>.')); return; }
+          if (c < 0) { var got = +(String(ans.extra || '') + ans.join('')); if (dp) got = got / Math.pow(10, dp); drawC(); finish(!bad && Math.abs(got - it.n) < 1e-9, got, b, it.why || ('The answer is <b>' + PV.fmt(it.n) + '</b>.')); return; }
           drawC(); }; });
       };
       drawC(); return;
