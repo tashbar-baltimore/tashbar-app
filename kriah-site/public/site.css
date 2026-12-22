@@ -1182,19 +1182,19 @@ body:has(#app > .panel.kkquest) > header{display:none}
 .place.kkquest .kid .big{font-size:clamp(96px,16vh,150px)}
 .place.kkquest .kid .big.word{font-size:clamp(72px,12vh,120px)}
 .place.kkquest .kid .big.line{font-size:clamp(34px,6vh,54px)}
-.place .pq-adult{position:fixed;left:0;right:0;bottom:0;z-index:66;margin:0;padding:8px 190px;background:linear-gradient(#1a0f06cc,#0e0804f2);border-top:1px solid #ffe08a44;color:#ffe9b0;
+.place .pq-adult,.kkgw .pq-adult{position:fixed;left:0;right:0;bottom:0;z-index:66;margin:0;padding:8px 190px;background:linear-gradient(#1a0f06cc,#0e0804f2);border-top:1px solid #ffe08a44;color:#ffe9b0;
  display:flex;align-items:center;gap:16px;flex-wrap:wrap;justify-content:center}
-.place .pq-adult .should{margin:0;color:#ffe9b0;font:600 16px/1.4 Nunito,sans-serif}.place .pq-adult .should b{color:#ffe08a;font-weight:900}.place .pq-adult .should b{color:#fff}
-.place .pq-adult .answers{margin:0;display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
-.place .pq-adult .muted{display:none}
-.place .pq-adult .row{margin:0}
+.place .pq-adult .should,.kkgw .pq-adult .should{margin:0;color:#ffe9b0;font:600 16px/1.4 Nunito,sans-serif}.place .pq-adult .should b{color:#ffe08a;font-weight:900}.place .pq-adult .should b{color:#fff}
+.place .pq-adult .answers,.kkgw .pq-adult .answers{margin:0;display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.place .pq-adult .muted,.kkgw .pq-adult .muted{display:none}
+.place .pq-adult .row,.kkgw .pq-adult .row{margin:0}
 .kkbarred #app > .panel.place{margin-bottom:96px}
 @media (max-width:760px){
  #app > .panel.kkquest{margin:1vh 6px 16px}
- .place .pq-adult{padding:6px 8px 8px 124px;gap:6px;min-height:64px}   /* the key's corner is kept free: a tap meant for Right never lands on Stop */
- body:has(#app > .panel.place) .kkbarkey,body:has(#app > .panel.place) #app .row>button.kkbk{bottom:12px!important}
- .place .pq-adult .should{flex-basis:100%;text-align:left;font-size:15px}
- .place .pq-adult .answers button{padding:8px 12px;font-size:16px}
+ .place .pq-adult,.kkgw .pq-adult{padding:6px 8px 8px 124px;gap:6px;min-height:64px}   /* the key's corner is kept free: a tap meant for Right never lands on Stop */
+ body:has(#app > .panel.place) .kkbarkey,body:has(#app > .panel.place) #app .row>button.kkbk,body:has(#app > .panel.kkgw) .kkbarkey,body:has(#app > .panel.kkgw) #app .row>button.kkbk{bottom:12px!important}
+ .place .pq-adult .should,.kkgw .pq-adult .should{flex-basis:100%;text-align:left;font-size:15px}
+ .place .pq-adult .answers button,.kkgw .pq-adult .answers button{padding:8px 12px;font-size:16px}
  .pq-hi img{width:54px;height:54px}.pq-hi p{font-size:16px}
  .kkbarred #app > .panel.place{margin-bottom:150px}}
 @media (prefers-reduced-motion:reduce){.pq-lamp.now,.pq-hi{animation:none}}
@@ -1204,3 +1204,28 @@ body:has(#app > .panel.kkquest) > header{display:none}
 .smtab td{border-bottom:1px solid #eee3cc;padding:5px 6px;vertical-align:top}.smtab tr.gap td{background:#fdeee8}.smtab tr.now td{background:#fff6d6}.smtab tr.ok td:nth-child(4){color:#2f7a2f;font-weight:700}
 .smtab .hx{font:700 20px 'Frank Ruhl Libre','David Libre',serif}.skillmap details{margin:6px 0}.skillmap summary{cursor:pointer;font-weight:700}
 @media (max-width:600px){.smtab{font-size:12.5px}.smtab th:nth-child(2),.smtab td:nth-child(2){display:none}}
+
+/* GATE 12-22: the road to the Chumash Hall (journey.js). The gate to his next land: its closed picture behind, the carved word big;
+   opened, the open picture and what the word means. The courtyard strip: this land, its lessons as stones, the gate, the goal. */
+#app > .panel.kkgw{text-align:center;background:#fffaf0e6;padding-bottom:12px}
+body:has(#app > .panel.kkgw){background-size:cover!important;background-position:center!important;transition:background-image .6s}
+.kgw-to{margin:0 0 4px;font-weight:800;color:#6b4a1e;letter-spacing:.02em}
+.kkgw .kid .big{font-size:clamp(84px,14vh,140px)}.kkgw .kid .big.line{font-size:clamp(56px,10vh,96px);letter-spacing:.12em}
+.kkgw .pq-hi{justify-content:center}
+.kkgw.opened .kid .big{color:#8a5a00;text-shadow:0 0 18px #ffd34d;animation:kgwopen .7s cubic-bezier(.3,1.5,.5,1)}
+@keyframes kgwopen{from{transform:scale(.85)}}
+.kgw-mean{font-size:22px;margin:8px 0 0;color:#4a2d12}
+.kgw-go{justify-content:center;margin-top:10px}
+.kkbarred #app > .panel.kkgw{margin-bottom:96px}
+#kkjourney{position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:60;pointer-events:none;background:#1a0f06d9;border:1.5px solid #ffe08a88;border-radius:16px;
+ padding:6px 14px 7px;color:#ffe9b0;font:700 14px/1.3 Nunito,sans-serif;box-shadow:0 4px 14px #0006;max-width:94vw}
+#kkjourney[hidden]{display:none}
+.kj-row{display:flex;align-items:center;gap:10px;white-space:nowrap}
+.kj-land{color:#fff;font-weight:900}
+.kj-stones{display:inline-flex;gap:4px}.kj-st{width:11px;height:11px;border-radius:50%;background:#5b4a35;border:1.5px solid #a07a3a;display:inline-block}
+.kj-st.done{background:#ffd34d;border-color:#ffd34d}.kj-st.now{background:#fff3c4;box-shadow:0 0 8px #ffd34d;border-color:#fff}
+.kj-gate{font-family:'Frank Ruhl Libre','David',serif;font-size:18px;color:#ffd34d;border:1.5px solid #ffd34d88;border-radius:8px;padding:0 6px;direction:rtl}
+.kj-to b{color:#fff}
+.kj-goal{display:flex;align-items:center;gap:8px;margin-top:4px;font-size:12px;opacity:.9}
+.kj-bar{flex:1;height:5px;border-radius:3px;background:#ffffff22;overflow:hidden;min-width:80px}.kj-bar i{display:block;height:100%;background:linear-gradient(90deg,#ffd34d,#fff3c4)}
+@media (max-width:760px){#kkjourney{top:200px;font-size:12px;padding:5px 10px;width:88vw}.kj-row{gap:6px;flex-wrap:wrap;justify-content:center;white-space:normal}.kj-st{width:9px;height:9px}}

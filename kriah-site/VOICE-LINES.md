@@ -406,3 +406,17 @@ Today's lesson! · Warm-up Garden · Library · Treasury · Map · For grown-ups
 | tour-go | This is your kingdom. Let's go! |
 
 The room's lights ("{letter}: yours for good!", "read it to light it!", "coming soon!") are under "Waiting for the rebbe's recordings" (a letter's name inside).
+| road-1 | Your road ends at the Chumash Hall, where the Torah is read. |
+| gate-word | Words are carved on this gate. Read them, and it opens. |
+| gate-seal | Three letters are carved on this gate. Read them, and it opens. |
+| gate-open | The gate opens! |
+| gate-wait | Not yet. The gate will wait for you. Practise, and come back. |
+| gate-after-3 | The gate opens! The gate says: came! Someone came through here. Now you. |
+| gate-after-4 | The gate opens! "Who?" asks the gate. You answered by reading it! |
+| gate-after-5 | The gate opens! Torah! That is where this road is going. |
+| gate-after-6 | The gate opens! A bracha. Now you can read words like it. |
+| gate-after-7 | The gate opens! Shabbos! You read the word of the holy day. |
+| gate-after-8 | The gate opens! Baruch: the first word of every bracha in the siddur. |
+| gate-after-9 | The gate opens! The first word of the Torah. You read it yourself. |
+| road-gate-seal | Your road ends at the Chumash Hall, where the Torah is read. Three letters are carved on this gate. Read them, and it opens. |
+| road-gate-word | Your road ends at the Chumash Hall, where the Torah is read. Words are carved on this gate. Read them, and it opens. |
