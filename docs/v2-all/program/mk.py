@@ -11,7 +11,10 @@ for s in d['subjects']:
         g = {k: list(v) for k, v in s['grades'].items()} if isinstance(s['grades'], dict) else {}
         for x in rr:
             if str(x.get('subject', '')).lower().startswith('read'):
-                g.setdefault(str(x['grade']), []).append({'skill': x['title'], 'lesson': '/board/', 'source': 'Reading Review Room ' + x['job'], 'status': x.get('lessonStatus', '')})
+                # RD-FIX (CORE-28): a Review Room lesson moved onto the shared stage (docs/v2-all/program/rr-port.py) is its reading/ page
+                pg = 'reading/r%s-t%s' % (x['grade'], x['job'][2:])
+                ported = os.path.exists(os.path.join(REPO, 'v2/app', pg + '.html'))
+                g.setdefault(str(x['grade']), []).append({'skill': x['title'], 'lesson': '/' + pg + '.html' if ported else '/board/', 'source': 'Reading Review Room ' + x['job'], 'status': ('on the shared stage; ' if ported else '') + x.get('lessonStatus', '')})
         s['grades'] = dict(sorted(g.items(), key=lambda kv: int(kv[0]) if str(kv[0]).isdigit() else 99))
 games, seen = [], set()
 for subj in json.load(open(os.path.join(R, '..', 'board', 'board.json'))):

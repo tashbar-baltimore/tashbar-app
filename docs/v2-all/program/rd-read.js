@@ -20,24 +20,27 @@ for (const u of fs.readdirSync(G1).filter(f => /^ws\d+[bc]?\.js$/.test(f))) {
 }
 const NAMES = new Set('hop shmuli eli naftali avi dovid chaim zaidy zeidy abba ima rebbe shul shabbos challah hashem sefer sefarim pita tzedakah mezuzah dov moshe yehuda shimon nachum'.split(' '));
 const SPOKEN = /^(say|hint|pay|why)$/;
-for (const page of process.argv.slice(2)) {
+const DUMP = process.argv.includes('--dump');   /* --dump: print every word as JSON [[word, 'screen'|'spoken'], ...] (Level 2: rd-read2.py checks them by her Level 2 units) */
+for (const page of process.argv.slice(2).filter(a => !/^--/.test(a))) {
   const fp = path.join(ROOT, 'v2/app', page + '.js'), src = fs.readFileSync(fp, 'utf8');
   const extra = new Set(((src.match(/RD-READ-OK:([^*\n]*)/) || [])[1] || '').split(',').map(x => x.trim().split(/\s+/)[0].toLowerCase()).filter(Boolean));
   let C = null; const win = { addEventListener() {} }; win.window = win;
   const del = { appendChild() {}, style: {} }, ctx = { window: win, document: { getElementById: () => null, createElement: () => del, head: del, body: del, addEventListener() {} }, console, PV: {}, STAGE: {} }; vm.createContext(ctx);
   vm.runInContext(fs.readFileSync(path.join(ROOT, 'v2/app/grammar/gr-unit.js'), 'utf8'), ctx);
   ctx.GR = win.GR; ctx.GRU = c => { C = c; }; vm.runInContext(src, ctx);
-  const flags = new Map();
+  const flags = new Map(), ALL = [];
   (function walk(o, key) {
     if (typeof o === 'string') { if (/^\/pics\/|^[a-z0-9-]+$/.test(o) && /\//.test(o)) return;
       if (/^(id|code|pic|alt|kind|mark|game|skill)$/.test(key)) return;
       for (const w of (o.replace(/<[^>]+>/g, ' ').replace(/___/g, ' ').match(/[A-Za-z]+(?:['’][a-z]+)?/g) || [])) {
         const lw = w.toLowerCase().replace(/['’].*/, '');
+        if (DUMP) { if (!extra.has(lw)) ALL.push([lw, SPOKEN.test(key) ? 'spoken' : 'screen']); continue; }
         if (lw.length <= 2 || NAMES.has(lw) || heart.has(lw) || extra.has(lw) || ok(lw, 16.5)) continue;
         const where = SPOKEN.test(key) ? 'spoken' : 'screen'; flags.set(lw, (flags.get(lw) || new Set()).add(where));
       } return; }
     if (Array.isArray(o)) o.forEach(x => walk(x, key)); else if (o && typeof o === 'object') for (const k in o) walk(o[k], k);
   })(C, '');
+  if (DUMP) { console.log(JSON.stringify(ALL)); continue; }
   const scr = [...flags].filter(([, s]) => s.has('screen')), sp = [...flags].filter(([, s]) => !s.has('screen'));
   console.log(page + ': ' + scr.length + ' on screen' + (scr.length ? ': ' + scr.map(x => x[0]).join(', ') : '') + (sp.length ? ' | spoken only: ' + sp.map(x => x[0]).join(', ') : ''));
 }
