@@ -83,7 +83,7 @@ GRU({
     ] },
   oops: { who: 'Binyamin', say: 'Binyamin wrote this. What went wrong?', wrote: 'Binyamin wrote: <b>The ranger checked their map.</b>',
     opts: ['One ranger: his, not their.', 'Map should be maps here.', 'Nothing is wrong. It is right.'], right: 0,
-    why: 'One ranger: <b>The ranger checked his map.</b>', pay: 'Sharp!',
+    why: 'One ranger: <b>The ranger checked his map.</b>', pay: 'You got it!',
     fix: B('The ranger checked his map.', 'Fix the pronoun. Build it.', 'One ranger: <b>his</b>.', ['their', 'its'], { show: S('The ranger checked ___ map.') }) },
   mixed: [
     P(FIT, S('Yesterday we ___ to the lake. (go)'), ['went', 'gone', 'goed'], 0, 'No helper: the past form, <b>went</b>.'),

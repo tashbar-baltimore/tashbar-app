@@ -81,7 +81,7 @@ GRU({
     ] },
   oops: { who: 'Avrumi', say: 'Avrumi wrote this. What went wrong?', wrote: 'Avrumi wrote: <b>I read the book “Ships of the Old Harbor.”</b>',
     opts: ['A book is long. It needs slanted letters.', 'The marks need to go after the period.', 'Nothing is wrong. It is right.'], right: 0,
-    why: 'A book is a long work: <b>I read the book <i>Ships of the Old Harbor</i>.</b>', pay: 'Sharp!',
+    why: 'A book is a long work: <b>I read the book <i>Ships of the Old Harbor</i>.</b>', pay: 'You got it!',
     fix: P(HOW, S('a book: Ships of the Old Harbor'), MK, 1, 'A book: <b>slanted letters</b>.') },
   mixed: [
     P('Which title is right?', '', ['The Map in the Attic', 'The Map In The Attic', 'the map in the attic'], 0, 'Capitals on the first, last and big words.'),

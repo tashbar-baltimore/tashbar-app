@@ -79,7 +79,7 @@ GRU({
     ] },
   oops: { who: 'Nosson', say: 'Nosson wrote this. What went wrong?', wrote: 'Nosson wrote: <b>Of the two boxes, this one is best.</b>',
     opts: ['Two boxes: better.', 'It needs most best.', 'Nothing is wrong with this sentence.'], right: 0,
-    why: 'Two boxes: <b>Of the two boxes, this one is better.</b>', pay: 'Sharp!',
+    why: 'Two boxes: <b>Of the two boxes, this one is better.</b>', pay: 'You got it!',
     fix: B('Of the two boxes, this one is better.', BC, 'Two boxes: <b>better</b>.', ['best', 'more'], { show: S('Of the two boxes, this one is ___. (good)') }) },
   mixed: [
     P(WF, S('Of all the boys, Avrumi was the most ___. (helpful)'), ['helpful', 'helpfuller', 'more helpful'], 0, 'most is there: just <b>helpful</b>.'),

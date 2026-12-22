@@ -19,6 +19,7 @@ GRU({
   builds: 'Level 4: contractions',
   game: { game: 'switch-yard', skill: 'GRAM.L05.50' },
   alt: {
+    'We don\'t row at night.': ['At night we don\'t row.'],
     'The boat won\'t leave tonight.': ['Tonight the boat won\'t leave.'],
     'The boat won\'t come tonight.': ['Tonight the boat won\'t come.']
   },
@@ -55,7 +56,7 @@ GRU({
   levels: ['Level 1: no-words', 'Level 2: short forms', 'Level 3: both'],
   L1: [
     F('Tap every no-word.', ['nowhere', 'lamp', 'none', 'boat', 'never', 'rope'], ['nowhere', 'none', 'never'], 'nowhere, none, never say no.'),
-    T('We could find the key nowhere.', ['nowhere'], TN, '<b>nowhere</b>: no place.'),
+    T('The key was nowhere.', ['nowhere'], TN, '<b>nowhere</b>: no place.'),
     P('Which no-word fits?', S('___ of the boats came back. (not one)'), ['None', 'Nobody', 'Nowhere'], 0, 'not one: <b>None</b>.'),
     T('Nobody rang the bell.', ['Nobody'], TN, '<b>Nobody</b>: no person.')
   ],
@@ -81,7 +82,7 @@ GRU({
     ] },
   oops: { who: 'Binyamin', say: 'Binyamin wrote this. What went wrong?', wrote: 'Binyamin wrote: <b>The radio was\'nt on.</b>',
     opts: ['The mark takes the o\'s place: wasn\'t.', 'It needs won\'t.', 'Nothing is wrong with this sentence.'], right: 0,
-    why: 'was not: <b>The radio wasn\'t on.</b>', pay: 'Sharp!',
+    why: 'was not: <b>The radio wasn\'t on.</b>', pay: 'You got it!',
     fix: B('The radio wasn\'t on.', BS, 'was not: <b>wasn\'t</b>.', ['was\'nt', 'wasnt'], { show: S('The radio was not on.') }) },
   mixed: [
     P('Which word tells how much?', S('The night was very dark.'), ['very', 'dark', 'the night'], 0, '<b>very</b> tells how dark.'),

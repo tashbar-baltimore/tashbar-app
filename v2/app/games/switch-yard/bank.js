@@ -3783,7 +3783,7 @@ var SW_NEW = {
     ["We _ go out in the storm. (do not)", "don't", "do not: don't.", "do'nt"],
     ["_ of the boats came back. (not one)", "None", "not one: None.", "Nowhere"],
     ["_ rang the bell. (no person)", "Nobody", "no person: Nobody.", "Nothing"],
-    ["We could find the key _. (no place)", "nowhere", "no place: nowhere.", "nobody"],
+    ["The key was _. (in no place)", "nowhere", "in no place: nowhere.", "nobody"],
     ["We saw _ in the fog. (no thing)", "nothing", "no thing: nothing.", "nobody"],
     ["Reb Shimon _ sleep. (did not)", "didn't", "did not: didn't.", "didnt"],
     ["The boys _ leave tomorrow. (will not)", "won't", "will not: won't.", "wont"],
@@ -3812,7 +3812,7 @@ var SW_NEW = {
     ["Avrumi didn't hear _.", "anything", "didn't is the no-word. anything.", "nothing"],
     ["We didn't go _.", "anywhere", "didn't is the no-word. anywhere.", "nowhere"],
     ["I can't see _ on the trail.", "anybody", "can't is the no-word. anybody.", "nobody"],
-    ["We had _ food.", "no", "had says yes. So no is the one no-word.", "not no"]
+    ["We had _ food.", "no", "had says yes. So no is the one no-word.", "none"]
   ],
   CB5: [   /* GRAM.L05.52 (grammar/g5-64): the two short sentences come first; the right lever moves the word or phrase in; the other lever puts it in the wrong place. No who/which clauses, no and-joins */
     ["The box was empty. It was silver. _", "The silver box was empty.", "silver moves in before box.", "The box silver was empty."],
@@ -3871,7 +3871,7 @@ var SW_NEW = {
     ["The ranger with the map smiled. _", "which ranger", "with the map comes right after ranger.", "how he smiled"],
     ["At noon the ranger came. _", "when he came", "At noon tells when.", "which ranger"],
     ["We slept under the ledge. _", "where we slept", "under the ledge tells where.", "which ledge"],
-    ["The boys hiked in the rain. _", "how they hiked", "in the rain tells about hiked.", "which boys"],
+    ["Avrumi hiked with a stick. _", "how he hiked", "with a stick tells how he hiked.", "which stick"],
     ["The dog with the vest barked. _", "which dog", "with the vest comes right after dog.", "how he barked"]
   ],
   PN5: [   /* GRAM.L05.55 (grammar/g5-68): every blank sits right after with, to, for or between, so only the object pronoun fits; the other lever is the subject pronoun. Take the other person out to test */

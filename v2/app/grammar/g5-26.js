@@ -36,8 +36,8 @@ GRU({
   photos: [['/pics/core-c45-b1-ch1-empty.webp', 'After recess, the silver box is open and empty'], ['/pics/core-c45-b1-ch6.webp', 'Dovid lies flat on the floor sliding a taped ruler behind an old radiator']],
   hook: { label: 'Look at the time word', title: 'Which one is right?',
     pic: '/pics/core-c45-b1-ch1-empty.webp', alt: 'After recess, the silver box is open and empty',
-    pair: [{ text: 'Yesterday the esrog is gone.' }, { text: '<b>Yesterday</b> the esrog <b>was</b> gone.' }], point: 'Yesterday is the past. Was is the past.',
-    lines: ['Yesterday the esrog is gone.', 'Yesterday the esrog was gone.'] },
+    pair: [{ text: 'Yesterday the boys open the box.' }, { text: '<b>Yesterday</b> the boys <b>opened</b> the box.' }], point: 'Yesterday tells the past. Use opened.',
+    lines: ['Yesterday the boys open the box.', 'Yesterday the boys opened the box.'] },
   hookb: P(VF, S('Yesterday we ___ the box.'), ['opened', 'open', 'will open'], 0, '<b>Yesterday</b> is the past: <b>opened</b>.', { pay: 'Yes!' }),
   warm: [
     P(VF, S('The box of maps ___ heavy.'), ['is', 'are', 'were'], 0, 'Cover <b>of maps</b>. The box <b>is</b>.'),
@@ -96,7 +96,7 @@ GRU({
     ] },
   oops: { who: 'Nosson', say: 'Nosson wrote this. What went wrong?', wrote: 'Nosson wrote: <b>Yesterday we goed to the Rav.</b>',
     opts: ['go changes: went.', 'It needs will go.', 'Nothing is wrong with this sentence.'], right: 0,
-    why: 'go changes: <b>Yesterday we went to the Rav.</b>', pay: 'Sharp!',
+    why: 'go changes: <b>Yesterday we went to the Rav.</b>', pay: 'You got it!',
     fix: B('Yesterday we went to the Rav.', BT, 'go changes: <b>went</b>.', ['goed', 'go'], { show: S('Yesterday we ___ to the Rav. (go)') }) },
   mixed: [
     P(VF, S('Avrumi and Yehuda ___ ready.'), ['are', 'is', 'was'], 0, 'Two subjects joined by and: <b>are</b>.'),

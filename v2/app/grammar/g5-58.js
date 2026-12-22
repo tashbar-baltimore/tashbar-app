@@ -19,14 +19,15 @@ GRU({
   builds: 'g5-52: adjectives',
   game: { game: 'switch-yard', skill: 'GRAM.L05.47' },
   alt: {
+    'The boys waited downstairs.': ['Downstairs the boys waited.'],
     'Reb Shimon spoke calmly into the radio.': ['Reb Shimon calmly spoke into the radio.', 'Reb Shimon spoke into the radio calmly.', 'Calmly Reb Shimon spoke into the radio.'],
-    'The boat came back safely.': ['The boat safely came back.', 'Safely the boat came back.'],
+    'The boat came back safely.': ['The boat safely came back.', 'Safely the boat came back.', 'The boat came safely back.'],
     'Reb Shimon climbed the stairs slowly.': ['Reb Shimon slowly climbed the stairs.', 'Slowly Reb Shimon climbed the stairs.'],
     'The boat will come soon.': ['Soon the boat will come.'],
     'Cody rang the bell loudly.': ['Cody loudly rang the bell.', 'Loudly Cody rang the bell.'],
     'We will row home tomorrow.': ['Tomorrow we will row home.'],
     'Nosson carefully lit the lamp.': ['Nosson lit the lamp carefully.', 'Carefully Nosson lit the lamp.'],
-    'The waves crashed loudly.': ['Loudly the waves crashed.'],
+    'The waves crashed loudly.': ['Loudly the waves crashed.', 'The waves loudly crashed.'],
     'Reb Shimon spoke softly.': ['Softly Reb Shimon spoke.']
   },
   photos: [['/pics/core-c45-b5-ch5.webp', 'Reb Shimon climbs to the lantern room with a flashlight; the boys watch'], ['/pics/core-c45-b5-ch2.webp', 'The workboat in steep waves; Reb Shimon on the radio']],
@@ -88,7 +89,7 @@ GRU({
     ] },
   oops: { who: 'Binyamin', say: 'Binyamin wrote this. What went wrong?', wrote: 'Binyamin wrote: <b>In "Cody rang the bell loudly," the adverb is bell.</b>',
     opts: ['loudly tells how he rang.', 'rang is the adverb.', 'Nothing is wrong. bell is the adverb.'], right: 0,
-    why: 'Ask how he rang: <b>loudly</b>.', pay: 'Sharp!',
+    why: 'Ask how he rang: <b>loudly</b>.', pay: 'You got it!',
     fix: T('Cody rang the bell loudly.', ['loudly'], TA, 'How did he ring? <b>loudly</b>.') },
   mixed: [
     P('Which word fits?', S('Of the two lamps, this one is ___. (good)'), ['better', 'best', 'more good'], 0, 'Two lamps: <b>better</b>.'),

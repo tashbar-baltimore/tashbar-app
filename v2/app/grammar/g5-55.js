@@ -20,7 +20,7 @@ GRU({
   builds: 'g5-52: adjectives',
   game: { game: 'switch-yard', skill: 'GRAM.L05.44' },
   alt: {
-    'Of all the stones, this one is the whitest.': ['Of all the stones, this one is whitest.'],
+    'Of all the stones, this one is the whitest.': ['Of all the stones, this one is whitest.', 'This one is the whitest of all the stones.'],
     'This rock is bigger than that rock.': ['That rock is bigger than this rock.'],
     'Avrumi is taller than Tzvi Hirsch.': ['Tzvi Hirsch is taller than Avrumi.']
   },
@@ -75,16 +75,16 @@ GRU({
     F('Tap every word spelled right.', ['bigger', 'flatest', 'wettest', 'muddyer', 'safer', 'wideer'], ['bigger', 'wettest', 'safer'], 'Double: bigger, wettest. e: just -r: safer.')
   ],
   big: { label: 'Pick the arrow stones', pic: '/pics/core-c45-b2-ch6.webp', alt: 'Building a giant arrow of white stones at dawn',
-    lines: ['<b>Avrumi\'s note on the stones, first try:</b>', 'This stone is bigest of the two. Of all the stones, this one is whiter. The slab is flater than the trail.'],
+    lines: ['<b>Avrumi\'s note on the stones, first try:</b>', 'This stone is bigest than that one. Of all the stones, this one is whiter. The slab is flater than the trail.'],
     steps: [
-      B('This stone is bigger than that one.', 'Fix the word. Build it.', 'Two stones: -er. big: double the g. <b>bigger</b>.', ['bigest', 'biggest'], { from: 'This stone is bigest of the two.', to: '*', pay: 'In the note!' }),
+      B('This stone is bigger than that one.', 'Fix the word. Build it.', 'Two stones: -er. big: double the g. <b>bigger</b>.', ['bigest', 'biggest'], { from: 'This stone is bigest than that one.', to: '*', pay: 'In the note!' }),
       B('Of all the stones, this one is the whitest.', 'Fix the word. Build it.', 'All the stones: -est. white ends in e: <b>whitest</b>.', ['whiter', 'whiteest'], { from: 'Of all the stones, this one is whiter.', to: '*' }),
       B('The slab is flatter than the trail.', 'Fix the word. Build it.', 'Two places: -er. flat: double the t. <b>flatter</b>.', ['flater', 'flattest'], { from: 'The slab is flater than the trail.', to: '*' }),
       W('Who is right?', S('Of the three boys, Tzvi Hirsch was the ___. (muddy)'), ['Yehuda', '<b>muddiest</b>.<br>Three boys: -est. y turns to i.'], ['Binyamin', '<b>muddier</b>.<br>He was muddy, so -er.'], 0, 'Three boys: -est. <b>muddiest</b>.', { c: ['Avrumi', '<b>muddyest</b>.<br>Just add -est.'] })
     ] },
   oops: { who: 'Tzvi Hirsch', say: 'Tzvi Hirsch wrote this. What went wrong?', wrote: 'Tzvi Hirsch wrote: <b>Of the two caps, mine is the reddest.</b>',
     opts: ['Two caps: -er. redder.', 'red needs only one d.', 'Nothing is wrong with this sentence.'], right: 0,
-    why: 'Two caps: <b>Of the two caps, mine is redder.</b>', pay: 'Sharp!',
+    why: 'Two caps: <b>Of the two caps, mine is redder.</b>', pay: 'You got it!',
     fix: B('Of the two caps, mine is redder.', BC, 'Two caps: -er. red: double the d. <b>redder</b>.', ['reddest', 'reder'], { show: S('Of the two caps, mine is ___. (red)') }) },
   mixed: [
     P('Which word is an adjective?', S('The boys slept under a wide ledge.'), ['wide', 'slept', 'boys'], 0, '<b>wide</b> tells what kind of ledge.'),

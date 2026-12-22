@@ -72,7 +72,7 @@ GRU({
     ] },
   oops: { who: 'Binyamin', say: 'Binyamin wrote this. What went wrong?', wrote: 'Binyamin wrote: <b>In "The bell on the tower rang," on the tower tells about rang.</b>',
     opts: ['It tells which bell.', 'It tells about tower.', 'Nothing is wrong with what he wrote.'], right: 0,
-    why: '<b>on the tower</b> comes right after <b>bell</b>. It tells which bell.', pay: 'Sharp!',
+    why: '<b>on the tower</b> comes right after <b>bell</b>. It tells which bell.', pay: 'You got it!',
     fix: P(TN, S('The bell on the tower rang.'), ['bell', 'tower', 'rang'], 0, '<b>on the tower</b> tells which <b>bell</b>.') },
   mixed: [
     P('Which one sentence is right?', S('The rope was long. It was on the dock.'), ['The rope on the dock was long.', 'On the rope dock was long.', 'The rope was long it was on the dock.'], 0, 'The phrase goes after rope.'),

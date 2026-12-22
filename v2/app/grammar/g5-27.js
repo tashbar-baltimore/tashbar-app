@@ -18,6 +18,7 @@ GRU({
   skill: 'I can keep a story in one time.',
   builds: 'g5-26: past, present and future',
   game: { game: 'switch-yard', skill: 'GRAM.L05.23' },
+  alt: { 'Zeidy gave back the box. Yehuda thanked him.': ['Zeidy gave the box back. Yehuda thanked him.'] },
   notRight: {
     'He looked at the map. Nosson came in.': 'story order: Nosson came in comes first',
     'He looked at the photo. Nosson walked in.': 'story order: Nosson walked in comes first',
@@ -82,7 +83,7 @@ GRU({
     ] },
   oops: { who: 'Dovid', say: 'Dovid wrote this. What went wrong?', wrote: 'Dovid wrote: <b>We looked at the old paper. Nosson points at the ship.</b>',
     opts: ['points slips to now: pointed.', 'looked should be looks.', 'Nothing is wrong with these sentences.'], right: 0,
-    why: 'looked is the past: <b>Nosson pointed at the ship.</b>', pay: 'Sharp!',
+    why: 'looked is the past: <b>Nosson pointed at the ship.</b>', pay: 'You got it!',
     fix: B('Nosson pointed at the ship.', FB, 'looked is the past. Stay there: <b>pointed</b>.', ['points', 'will'], { from: 'Nosson points at the ship.', to: '*' }) },
   mixed: [
     P('Which verb fits?', S('Tomorrow we ___ the Rav.'), ['will ask', 'asked', 'will asked'], 0, '<b>Tomorrow</b> is later: <b>will ask</b>.'),

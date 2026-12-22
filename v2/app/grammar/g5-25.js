@@ -88,7 +88,7 @@ GRU({
     ] },
   oops: { who: 'Binyamin', say: 'Binyamin wrote this. What went wrong?', wrote: 'Binyamin wrote: <b>The box of maps are heavy.</b>',
     opts: ['Cover of maps. The box is.', 'Maps should be one map.', 'Nothing is wrong with this sentence.'], right: 0,
-    why: 'Cover <b>of maps</b>: <b>The box of maps is heavy.</b>', pay: 'Sharp!',
+    why: 'Cover <b>of maps</b>: <b>The box of maps is heavy.</b>', pay: 'You got it!',
     fix: B('The box of maps is heavy.', CB, 'Cover <b>of maps</b>. The box <b>is</b>.', ['are', 'were'], { show: S('The box of maps ___ heavy. (is or are?)') }) },
   mixed: [
     P('Which verb is stronger?', S('The wind ___ all night. (blew loudly)'), ['howled', 'whispered softly', 'hummed'], 0, 'Blew loudly: <b>howled</b>.'),

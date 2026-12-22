@@ -90,7 +90,7 @@ GRU({
     ] },
   oops: { who: 'Avrumi', say: 'Avrumi wrote this. What went wrong?', wrote: 'Avrumi wrote: <b>Rabbi Feldman read the note to Yehuda and I.</b>',
     opts: ['After to, use me: Yehuda and me.', 'Yehuda needs to come last.', 'Nothing is wrong with what he wrote.'], right: 0,
-    why: 'Take Yehuda out: to <b>me</b>.', pay: 'Sharp!',
+    why: 'Take Yehuda out: to <b>me</b>.', pay: 'You got it!',
     fix: P(FIT, S('Rabbi Feldman read the note to Yehuda and ___.'), ['me', 'I', 'my'], 0, 'Take Yehuda out: to <b>me</b>.') },
   mixed: [
     P('What does the phrase tell?', S('We waited until morning.'), ['when', 'where', 'how'], 0, '<b>until morning</b> tells when.'),

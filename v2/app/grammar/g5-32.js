@@ -80,7 +80,7 @@ GRU({
     ] },
   oops: { who: 'Yehuda', say: 'Yehuda wrote this. What went wrong?', wrote: 'Yehuda wrote: <b>Cody has took the rope.</b>',
     opts: ['After has, use taken.', 'Has should be have here.', 'Nothing is wrong. It is right.'], right: 0,
-    why: 'Take, took, taken. After has: <b>Cody has taken the rope.</b>', pay: 'Sharp!',
+    why: 'Take, took, taken. After has: <b>Cody has taken the rope.</b>', pay: 'You got it!',
     fix: B('Cody has taken the rope.', 'Fix the verb. Build it.', 'After has: the third form, <b>taken</b>.', ['took', 'taked'], { show: S('Cody has ___ the rope. (take)') }) },
   mixed: [
     P('How do you show a product name?', S('Bright Flame oil'), ['no marks', 'marks around it', 'a capital on oil'], 0, 'A product: capitals on the brand, <b>no marks</b>.'),

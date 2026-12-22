@@ -83,7 +83,7 @@ GRU({
     ] },
   oops: { who: 'Yehuda', say: 'Yehuda wrote this. What went wrong?', wrote: 'Yehuda wrote: <b>The mens\' coats are in the hall.</b>',
     opts: ['Men has no s: it should be men\'s.', 'It should be mans\'.', 'Nothing. It is right.'], right: 0,
-    why: 'Men has no s at the end: add \'s. <b>men\'s</b>.', pay: 'Sharp!',
+    why: 'Men has no s at the end: add \'s. <b>men\'s</b>.', pay: 'You got it!',
     fix: B('The men\'s coats are in the hall.', FIX, 'Men has no s: <b>men\'s</b>.', ['mens\'']) },
   mixed: [
     P('Which one is spelled right?', '', ['the boss\'s desk', 'the bosses desk', 'the boss desk\'s'], 0, 'One boss: add \'s.'),
