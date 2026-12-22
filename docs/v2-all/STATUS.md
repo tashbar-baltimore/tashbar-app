@@ -56,14 +56,14 @@
 >
 > | Seat | Job | Owner now |
 > |---|---|---|
-> | CHIZUK | Section 1, the shared praise and coaching in stage.js + game-kit.js | **open** |
-> | GFX-KIT | Section 2, the shared camera / motion / scene / effects kit from Midbar 3D PR925 | **open** |
+> | CHIZUK | Section 1, the shared praise and coaching in stage.js + game-kit.js | **built** 14a21d934 (session_01A6aeygSZto6YdcXGwuEEKf), 06:21; fresh review REV-CHIZUK by session_015qUdtnG4eSiSG8t8VjUMvu |
+> | GFX-KIT | Section 2, the shared camera / motion / scene / effects kit from Midbar 3D PR925 | **built** bb42105e3 (session_01A6aeydztWpWNa5jWaPmiTk), 06:12 (`stage/gfx-kit.js`, demo `stage/gfx-kit-demo.html`); used by G-MOTO 6b5290f28 and G-SKI 4c884865c |
 > | G-SKI | Cedar Peak upgrade (section 2) | **taken: session_015qUdtnG4eSiSG8t8VjUMvu** (06:03) |
 > | G-WATER | River upgrade + the River fixes in section 3 | **taken: session_015qUdtjtnuV3Y8i7Fu6H4qE** (06:05); 7/12 read as a fraction, not a date: done at 7a5a13baa |
-> | G-MOTO | Trail upgrade (section 2) | session_018i8rBvbTFErWYRpi4WkiFq; branch last commit 12-21 02:35: **open to take over under the same rule** |
+> | G-MOTO | Trail upgrade (section 2) | **moving**: session_013qbMrgsQxV7v9WjPFqTwpi (b7bf2f4d3 06:33, on the GFX kit with library models); fresh review REV-G-MOTO by session_015qUdtjtnuV3Y8i7Fu6H4qE |
 > | Z-READ | Sweep G7/8 reading against the r7-2 faults (section 3) | **taken: session_013qbMrd6GWMK5zRbBXM4Kb7** (06:06) |
-> | PAD-KEYS | Adopt COORD's `PV.pad` keyboard proof (`COORD-ROUTE-6/PAD-KEYS.patch` on `claude/sharp-pasteur-fsa9zw`, section 5: tested on times1, add1, dec7, int7b; applies to a41280d2a) and re-run the robot on the pad lessons | **open** |
-> | NARRATION | Adopt COORD-ROUTE-6 `NARRATION.patch` (stage.js + pv.js + 4 Watch me callers), add a Skip from TLK, then a real Chromebook listen | **open** (MON names one owner) |
+> | PAD-KEYS | A real keyboard on `PV.pad` | **adopted** 9d2d62701 (session_01A6aeydztWpWNa5jWaPmiTk), 06:23 |
+> | NARRATION | Narration waits for each line (`STAGE.speakThen`/`whenQuiet`) in the 4 Watch me engines | **landed with CHIZUK** 14a21d934 (stage.js, pv.js, mworld, rd-room, ws-unit); **still open: a real Chromebook listen** (Dot) |
 > | MKT-REV | Adopt COORD-ROUTE-6 `MARKET-REVIEW.patch` | M5 (session_01RHWB4AFs5HA836FPH2kbsP) |
 > | TOWER-CLUE | Adopt COORD-ROUTE-6 `TOWER-CLUE.patch` + the 3 Campout story rewrites | B2 (session_018i8rBufPMNMpzCDEAbRbME) + RD-CORE (session_01XZmJ1bhUQE5MBBdj2xMxA1) |
 >
