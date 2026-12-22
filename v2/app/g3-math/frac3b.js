@@ -51,23 +51,28 @@
       if (k < notes.length - 1) PV.next('Show me', function () { k++; mark(); }); else { var ul = PV.$$('.steps')[0]; if (ul) ul.insertAdjacentHTML('afterend', '<div class="hpoint">' + end + '</div>'); else PV.fb('ok', end, false); PV.next(); var nb = document.getElementById('next'); if (nb && nb.scrollIntoView) nb.scrollIntoView({ block: 'nearest' }); } };   /* rule 14: the end of the worked example in its own box (no label: it is often the answer); Next scrolls into view when the screen is tall (FIX3-C review) */
     mark();
   };
-  S.push({ id: 'teach1', sec: 'learn', label: 'Learn: the same share', run: function (sc) {
-    worked(sc, '1/2 and 2/4 cover the <em>same</em>.', bars(2, 1, 4, 2),
-      ['The top tray: 1 of 2 pieces.', 'The bottom tray: 2 of 4 pieces.', 'They cover the same part.', '1/2 = 2/4.'], 'Same share, new name.');
-  } });
-  S.push({ id: 'teach2', sec: 'learn', label: 'Learn: cut every piece', run: function (sc) {
-    worked(sc, 'Cut each piece in <em>3</em>.', bars(2, 1, 6, 3),
-      ['1/2: each half is cut in 3.', 'Now 6 pieces. 3 are shaded.', 'Bottom × 3: 2 × 3 = 6.', 'Top × 3: 1 × 3 = 3. Not plus!'], '1/2 = 3/6.');
-  } });
-  S.push({ id: 'teach3', sec: 'learn', label: 'Learn: equivalent', run: function (sc) {
-    worked(sc, 'Same share, new name: <em>equivalent</em>.', bars(3, 2, 6, 4),
-      ['2/3 on top.', 'Cut each third in 2.', '2 × 2 = 4. 3 × 2 = 6.', '2/3 = 4/6. Equivalent!'], 'Times top and bottom by the same.');
+  /* TEACH (1b, review l23g3-s1-fresh3): Watch me plays the way on the picture's board (PV.playDemo), then Together right after */
+  S.push({ id: 'teach1', sec: 'learn', label: 'Watch me: the same share', run: function (sc) {
+    PV.playDemo(sc, 'Shade the same as <em>1/2</em>.', I.cover([1, 2, 4]), [
+      { line: 'My tray is cut in 4.' },
+      { line: 'I shade until it covers the half.', sel: ['[data-fb="1"]', '[data-fb="2"]'] },
+      { line: '2 of 4 covers the same: <b>1/2 = 2/4</b>.', wait: 1800 }]);
   } });
   S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Shade until the two trays line up.', false]; var it = I.cover([1, 2, 4]); it.pay = '2/4 = 1/2!'; PV.ask(sc, it, 'learn', PV.go); } });
+  S.push({ id: 'teach2', sec: 'learn', label: 'Watch me: cut every piece', run: function (sc) {
+    PV.playDemo(sc, 'Shade the same as <em>2/3</em>.', I.cover([2, 3, 6]), [
+      { line: 'Each third is cut in 2.' },
+      { line: 'I shade 4 pieces.', sel: ['[data-fb="1"]', '[data-fb="2"]', '[data-fb="3"]', '[data-fb="4"]'] },
+      { line: 'They cover the same: <b>2/3 = 4/6</b>.', wait: 1800 }]);
+  } });
   S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['Cut means times, not plus.', true];
     PV.ask(sc, { kind: 'who', say: 'Cut each half of 1/2 in 3. Who\'s right?', show: bars(2, 1, 6, 0),
       opts: [{ name: 'Avi', say: '4/5: add 3 to each', pic: PIC.avi }, { name: 'Shmuli', say: '3/6: times 3', pic: PIC.shmuli }, { name: 'Eli', say: '1/6: one piece of 6', pic: PIC.eli }], right: 1,
       why: 'Each half becomes 3 pieces: <b>3/6</b>. Cutting is times. Avi added. Eli counted only one piece.', pay: 'Shmuli multiplied!' }, 'learn', PV.go);
+  } });
+  S.push({ id: 'teach3', sec: 'learn', label: 'Learn: equivalent', run: function (sc) {
+    worked(sc, 'Same share, new name: <em>equivalent</em>.', bars(3, 2, 6, 4),
+      ['2/3 on top.', 'Cut each third in 2.', '2 × 2 = 4. 3 × 2 = 6.', '2/3 = 4/6. Equivalent!'], 'Times top and bottom by the same.');
   } });
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Times the bottom. Then the top.', true]; PV.ask(sc, I.same(), 'learn', PV.go); } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Each third is 2 pieces.', true]; PV.ask(sc, I.cover([2, 3, 6]), 'learn', PV.go); } });
