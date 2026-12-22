@@ -157,6 +157,11 @@
     /* the first level a lesson code opens (half.js ?skill=), or its named levels (?lv=T1,T2,T3) */
     rung: function (code) { return LV.filter(function (l) { return l.skill === code || (l.also || []).indexOf(code) >= 0; }).filter(function (l) { return !l.boss; }); },
     make: function (id, k) { var l = this.level(id); if (!l) return null; var e = l.make(k || 0); e.lv = id; e.k0 = k || 0; return e; },
-    judge: judge, steps: steps, mins: mins
+    judge: judge, steps: steps, mins: mins,
+    /* G-CABLE 12-22: a compare job's first step is the lesson's own move, "change it to the small unit first" (unit3 and unit5):
+       the left amount as a down job (3 feet = ? inches) or a two-part job (5 m 24 cm = ? cm), judged and explained by judge() above */
+    conv: function (e) { if (!e || e.kind !== 'cmp') return null; var x = U[e.u], k = Math.floor(e.a / x[4]), r = e.a % x[4];
+      var j = r ? J.two(e.u) : J.down(e.u, k); if (r) { j.k = k; j.r = r; j.n = e.a; j.ans = String(e.a); } j.lv = e.lv; j.conv = true;
+      j.say = 'First change ' + (r ? e.left : nm(e.u, k)) + ' to ' + x[3] + '.'; j.ask = (r ? e.left : nm(e.u, k)) + ' = ? ' + x[3] + '.'; return j; }
   };
 })();
