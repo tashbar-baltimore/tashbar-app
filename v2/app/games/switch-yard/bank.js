@@ -3812,7 +3812,7 @@ var SW_NEW = {
     ["Avrumi didn't hear _.", "anything", "didn't is the no-word. anything.", "nothing"],
     ["We didn't go _.", "anywhere", "didn't is the no-word. anywhere.", "nowhere"],
     ["I can't see _ on the trail.", "anybody", "can't is the no-word. anybody.", "nobody"],
-    ["We had _ food.", "no", "had says yes. So no is the one no-word.", "not any"]
+    ["We had _ food.", "no", "had says yes. So no is the one no-word.", "none"]
   ],
   CB5: [   /* GRAM.L05.52 (grammar/g5-64): the two short sentences come first; the right lever moves the word or phrase in; the other lever puts it in the wrong place. No who/which clauses, no and-joins */
     ["The box was empty. It was silver. _", "The silver box was empty.", "silver moves in before box.", "The box silver was empty."],

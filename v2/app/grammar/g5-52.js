@@ -28,7 +28,7 @@ GRU({
   hookb: P(TN, S('The steep stairs went up.'), ['stairs', 'went', 'up'], 0, '<b>steep</b> tells about the <b>stairs</b>.', { pay: 'Yes!' }),
   warm: [
     So('Does it need a comma?', ['Needs a comma', 'No comma'], [['When the bell rang we ran.', 0], ['We ran when the bell rang.', 1], ['If it rains we stay in.', 0], ['We stay in if it rains.', 1]], 'The clause first: a comma. Last: no comma.'),
-    P('Which word fits?', S('We will sail ___ the sea is calm. (it must happen first)'), ['if', 'although', 'because'], 0, 'It must happen first: <b>if</b>.')
+    P('Which word fits?', S('We will sail ___ the sea is calm. (only then)'), ['if', 'although', 'because'], 0, 'Only then: <b>if</b>.')
   ],
   teach: [
     { label: 'what kind', title: 'An <em>adjective</em>', text: 'The old keeper climbed the steep stairs.',

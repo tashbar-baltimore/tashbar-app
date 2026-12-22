@@ -20,7 +20,7 @@ GRU({
   builds: 'g5-52: adjectives',
   game: { game: 'switch-yard', skill: 'GRAM.L05.44' },
   alt: {
-    'Of all the stones, this one is the whitest.': ['Of all the stones, this one is whitest.'],
+    'Of all the stones, this one is the whitest.': ['Of all the stones, this one is whitest.', 'This one is the whitest of all the stones.'],
     'This rock is bigger than that rock.': ['That rock is bigger than this rock.'],
     'Avrumi is taller than Tzvi Hirsch.': ['Tzvi Hirsch is taller than Avrumi.']
   },

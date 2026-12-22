@@ -19,7 +19,9 @@ GRU({
   skill: 'I can use commas and colons.',
   builds: 'Level 5, Lesson 5: commas in a list',
   game: { game: 'case', skill: 'MECH.L05.13' },
+  notRight: { 'We found two clues.': 'the ask is to keep the list', 'We need three things.': 'the ask is to add the three things' },
   alt: {
+    'We found two clues: a date and a name.': ['We found two clues: a name and a date.'],
     'We need three things: a pen, a pad, and the map.': ['We need three things: a pen, the map, and a pad.', 'We need three things: a pad, a pen, and the map.', 'We need three things: a pad, the map, and a pen.', 'We need three things: the map, a pen, and a pad.', 'We need three things: the map, a pad, and a pen.']
   },
   photos: [['/pics/core-c45-b4-ch2-map.webp', 'Six boys and Zeidy study the old harbor map'], ['/pics/core-c45-b4-ch4-archive.webp', 'The archivist opens a water-stained minute book']],
@@ -63,7 +65,7 @@ GRU({
     P(WR, '', ['Bring three things: a pen, a pad, and a lamp.', 'Bring: a pen, a pad, and a lamp.', 'Bring three things, a pen: a pad, and a lamp.'], 0, 'A whole sentence, then the colon, then the list.'),
     So(RW, ['right', 'wrong'], [['The bus comes at 8:10.', 0], ['The bus comes at 8,10.', 1], ['We saw three ships: two boats and a barge.', 0], ['We saw: two boats and a barge.', 1]], 'A colon in a time, and after a whole sentence.'),
     W('Who is right?', '', ['Binyamin', '<b>Havdalah is at 7:45.</b><br>A time gets a colon.'], ['Avrumi', '<b>Havdalah is at 7,45.</b><br>A comma splits numbers.'], 0, 'A time: <b>7:45</b>.', { c: ['Tzvi Hirsch', '<b>Havdalah is at: 7 45.</b><br>The colon goes after at.'] }),
-    P(WR, '', ['We found two clues: a date and a name.', 'We found: two clues a date and a name.', 'We found two clues, a date: and a name.'], 0, 'A whole sentence, then the colon.')
+    B('We found two clues: a date and a name.', 'Add the colon. Keep the list. Build it.', 'A whole sentence, then the colon.', ['three'], { show: S('We found two clues a date and a name.') })
   ],
   L3: [
     F('Tap every one that is right.', ['We leave at 6:00.', 'We leave at 6,00.', 'Yes, I will come.', 'Yes I will come.', 'He had two things: a cap and a coat.', 'He had: a cap and a coat.'], ['We leave at 6:00.', 'Yes, I will come.', 'He had two things: a cap and a coat.'], 'A time: a colon. Yes: a comma. A colon after a whole sentence.'),
@@ -74,7 +76,7 @@ GRU({
   big: { label: 'Plan the trip', pic: '/pics/core-c45-b4-ch4-archive.webp', alt: 'The archivist opens a water-stained minute book',
     lines: ['<b>Yehuda\'s plan, first try:</b>', 'Yes we can go. We leave at 9,30. We need: a pen, a pad, and the map.'],
     steps: [
-      B('Yes, we can go.', 'Fix the marks. Build it.', '<b>Yes</b> opens it: a comma after.', ['No'], { from: 'Yes we can go.', to: '*', pay: 'In the plan!' }),
+      B('Yes, we can go.', 'Fix the marks. Build it.', '<b>Yes</b> opens it: a comma after.', ['no'], { from: 'Yes we can go.', to: '*', pay: 'In the plan!' }),
       P(WR, '', ['We leave at 9:30.', 'We leave at 9,30.', 'We leave at 9 30.'], 0, 'A time: <b>9:30</b>.'),
       B('We need three things: a pen, a pad, and the map.', 'Add three things and the colon. Build it.', 'A whole sentence first, then the colon.', ['four'], { from: 'We need: a pen, a pad, and the map.', to: '*' }),
       W('Who is right?', '', ['Tzvi Hirsch', '<b>Well, the archive is open.</b><br>Well opens it, so a comma.'], ['Avrumi', '<b>Well the archive, is open.</b><br>The comma goes before is.'], 0, '<b>Well</b> opens it: a comma after.', { c: ['Binyamin', '<b>Well: the archive is open.</b><br>Well gets a colon.'] })
