@@ -556,31 +556,6 @@
   "due": "2026-12-25"
  },
  {
-  "id": "WS1-VERIFY-WS1-CONNEC",
-  "sn": "Word Study and Spelling",
-  "g": "1",
-  "m": "VERIFY (checks)",
-  "n": 13,
-  "ids": [
-   "g1-words/ws2",
-   "g1-words/ws5",
-   "g1-words/ws5b",
-   "g1-words/ws6",
-   "g1-words/ws7",
-   "g1-words/ws8",
-   "g1-words/ws8b",
-   "g1-words/ws8c",
-   "g1-words/ws9",
-   "g1-words/ws9b",
-   "g1-words/ws10",
-   "g1-words/ws13",
-   "g1-words/ws14"
-  ],
-  "owner": "WS1-CONNEC",
-  "rev": "WS4",
-  "due": "2026-12-26"
- },
- {
   "id": "WS1-VERIFY-WSK1-VERIFY",
   "sn": "Word Study and Spelling",
   "g": "1",
@@ -599,6 +574,31 @@
   "owner": "WSK1-VERIFY",
   "rev": "WS4",
   "due": "2026-12-26"
+ },
+ {
+  "id": "WS1-VERIFY-WS1-CONNEC",
+  "sn": "Word Study and Spelling",
+  "g": "1",
+  "m": "VERIFY (look)",
+  "n": 13,
+  "ids": [
+   "g1-words/ws2",
+   "g1-words/ws5",
+   "g1-words/ws5b",
+   "g1-words/ws6",
+   "g1-words/ws7",
+   "g1-words/ws8",
+   "g1-words/ws8b",
+   "g1-words/ws8c",
+   "g1-words/ws9",
+   "g1-words/ws9b",
+   "g1-words/ws10",
+   "g1-words/ws13",
+   "g1-words/ws14"
+  ],
+  "owner": "WS1-CONNEC",
+  "rev": "WS4",
+  "due": "2026-12-27"
  },
  {
   "id": "WS2-VERIFY-WS2-0A",
