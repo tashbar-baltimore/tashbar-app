@@ -292,7 +292,7 @@
       var toks = C.par.text.split(/\s+/), cards = [], tail = [];
       toks.forEach(function (t) { var m = t.match(/^(["“]?)([A-Za-z'’]+)([.,!?:;"”]*)$/); if (!m) { tail[tail.length - 1] += t + ' '; return; }
         if (m[1] && tail.length) tail[tail.length - 1] += m[1]; cards.push(m[2]); tail.push((m[3] || '') + ' '); });
-      PV.ask(sc, { kind: 'findall', inline: true, mark: 'fix', tail: tail, say: C.par.who + '\'s note has ' + n + ' mistakes. Tap them.', show: '<div class="story"><img src="' + C.par.pic + '" alt="' + C.par.alt + '"><div><p>Read ' + C.par.who + '\'s note. Tap each word he spelled wrong.</p></div></div>',
+      PV.ask(sc, { kind: 'findall', inline: true, mark: 'fix', tail: tail, say: C.par.who + '\'s note has ' + n + ' mistakes. Tap them.', show: '<div class="story"><img src="' + C.par.pic + '" alt="' + C.par.alt + '"><div><p>Read ' + C.par.who + '\'s note. ' + (C.par.tap || 'Tap each word he spelled wrong.') + '</p></div></div>',
         cards: cards, find: PAR.map(function (p) { return p[0]; }), why: 'The ' + n + ' mistakes: <b>' + PAR.map(function (p) { return p[0]; }).join(', ') + '</b>.', pay: 'You found all ' + n + '!' }, 'learn', PV.go);
     } });
     S.push({ id: 'big2', sec: 'build', label: 'Fix the note', run: function (sc) {
