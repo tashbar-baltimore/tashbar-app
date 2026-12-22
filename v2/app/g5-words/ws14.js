@@ -18,6 +18,7 @@ groups: [
  { blank: '[^aeiou]{2}le$', bin: 'short vowel + two consonants + le', tap: 'two consonants before le', tapSay: 'Tap words with two consonants before le.', words: ['saddle', 'cattle', 'stumble', 'kettle', 'ripple', 'sample'] },
  { blank: '[^aeiou](?:al|el)$', bin: 'al or el', tap: 'al or el at the end', tapSay: 'Tap words that end in al or el.', words: ['royal', 'hospital', 'legal', 'label', 'vocal', 'journal', 'medal', 'several'] }
 ],
+cue: { 'medal': 'a prize you wear' },
 SENT: {
  stable: 'The horse sleeps in the ___.', table: 'Set the ___ for Shabbos.', noble: 'Saving the kitten was a ___ deed.', beetle: 'A shiny black ___ crawled by.', eagle: 'The ___ built a nest high up.',
  saddle: 'Put the ___ on the horse.', cattle: 'The farmer has fifty ___.', stumble: 'Don’t ___ on the stairs.', kettle: 'The ___ whistled on the stove.', ripple: 'A stone made a ___ in the pond.', sample: 'Try a ___ of the new cake.',

@@ -18,6 +18,7 @@ groups: [
  { blank: 'ur', bin: 'ur', tap: 'ur', tapSay: 'Tap words where /er/ is spelled ur.', words: ['surf', 'lurk', 'spurts', 'lurch', 'blurt', 'spur', 'return'] },
  { blank: 'ear|or', bin: 'or, ear', tap: 'or or ear', tapSay: 'Tap words with /er/ spelled or, ear.', words: ['word', 'work', 'learning', 'yearns'] }
 ],
+cue: { 'surf': 'ocean waves' },
 SENT: {
  nerve: 'A ___ in my tooth hurt.', verse: 'We sang the first ___ of the song.', stern: 'The rebbi gave a ___ look.', midterm: 'We studied hard for the ___ test.', swerve: 'The bike had to ___ around the rock.',
  squirt: 'Don’t ___ water at your brother!', thirst: 'Cold water will quench your ___.', shirt: 'Tuck in your ___.', squirm: 'Try not to ___ in your seat.',

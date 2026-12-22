@@ -10,6 +10,7 @@ groups: [
  { blank: 'ai|ay', bin: 'ai, ay', tap: 'ai or ay', words: ['rail', 'drain', 'paint', 'clay', 'tray'] },
  { blank: 'eigh|ey$|a(?=j)', bin: 'eigh, ey, a', tap: 'eigh, ey, or a', words: ['eight', 'weigh', 'they', 'obey', 'major'] }
 ],
+cue: { 'eight': 'a number', 'gate': 'in a fence', 'pale': 'not bright', 'weigh': 'on a scale' },
 SENT: {
  pale: 'He looked ___ when he was sick.', slate: 'The roof is made of gray ___.', face: 'Wash your ___ and hands.', ache: 'My legs ___ after the long hike.', gate: 'Close the ___ so the dog stays in.',
  rail: 'Hold the ___ on the stairs.', drain: 'The water went down the ___.', paint: 'We will ___ the fence white.', clay: 'Yosef made a cup from ___.', tray: 'Ima put the challah on a ___.',
