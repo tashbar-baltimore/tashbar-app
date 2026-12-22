@@ -18,7 +18,12 @@
 (function () {
   var B = window.BAKEBANK, S = window.STAGE, K = window.GKIT, $ = function (q) { return document.querySelector(q); };
   var PIC = { shop: '/pics/core-c45-p-bakery.webp', front: '/pics/game-e4-housefront-3.webp', tzvi: '/pics/core-c45-cast-tzvi.webp', tzst: '/pics/bk-tzvi-stand.webp',
-    bun: '/pics/ws-w-bun.webp', table: '/pics/core-math-frac0405-today.webp', family: '/pics/game-e5-family.webp', cake: '/pics/kabc-pic-cake.webp', top: null };
+    bun: '/pics/ws-w-bun.webp', table: '/pics/core-math-frac0405-today.webp', family: '/pics/game-e5-family.webp', cake: '/pics/kabc-pic-cake.webp', top: '/pics/bake-cake-top.webp',
+    /* G-BAKE 2026-12-22: the GAME7-BAKERY order, arrived 12-20 and placed here: a calm counter with an empty middle (the work), Tzvi Hirsch
+       and Abba in four poses each, the roll for the tower, the delivery bike and the Shabbos street */
+    counter: '/pics/bake-counter-wide.webp', street: '/pics/bake-shabbos-street.webp', bike: '/pics/bake-bike.webp', roll: '/pics/g4-bake-roll-top.webp', babka: '/pics/bake-babka-long.webp',
+    tzp: ['/pics/bake-tzvi-poses-1.webp', '/pics/bake-tzvi-poses-2.webp', '/pics/bake-tzvi-poses-3.webp', '/pics/bake-tzvi-poses-4.webp'],
+    abba: ['/pics/bake-abba-poses-1.webp', '/pics/bake-abba-poses-2.webp', '/pics/bake-abba-poses-3.webp', '/pics/bake-abba-poses-4.webp'] };
   /* ZOOM AND TRICKS (docs/v2-all/ZOOM-AND-TRICKS.md): a right first try within FAST_MS makes the next order come sooner and plays a trick
      (a movement of the pictures already here, at most 1 second, never the same twice in a row, a bigger one every 4th quick order in a row).
      No money for speed: the stage pays only for right answers. The painted clock on the bakery wall (core-c45-p-bakery, its face at 364,66 of
@@ -32,6 +37,8 @@
   var esc = function (t) { return String(t == null ? '' : t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
   var shuf = function (a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; };
   var STARS = {}; try { STARS = JSON.parse(localStorage.getItem('bk-stars') || '{}'); } catch (e) {}
+  /* G-BAKE: his best run of first-try right orders on each morning (a record to beat; never time, never money) */
+  var BEST = {}; try { BEST = JSON.parse(localStorage.getItem('bk-best') || '{}'); } catch (e) {}
   var R = null, cur = null, busy = false, seen = false;
   try { seen = localStorage.getItem('bk-seen') === '1'; } catch (e) {}
   function hush() { if (K && K.hush) K.hush(); else S.speak(''); }
@@ -55,7 +62,8 @@
     hush(); if (K) K.music.play('game-music-city');
     var rows = B.levels.map(function (l) { var st = STARS[l.id] || 0;
       return '<button class="bk-lv' + (st ? ' done' : '') + '" data-lv="' + l.id + '"><span class="bk-lvn">Level ' + (l.n + 1) + '</span><b>' + esc(l.name) + '</b>' +
-        '<span class="bk-st">' + [1, 2, 3].map(function (i) { return '<i class="' + (i <= st ? 'on' : '') + '">★</i>'; }).join('') + '</span></button>'; }).join('');
+        '<span class="bk-st">' + [1, 2, 3].map(function (i) { return '<i class="' + (i <= st ? 'on' : '') + '">★</i>'; }).join('') + '</span>' +
+        (BEST[l.id] ? '<span class="bk-best">Best: ' + BEST[l.id] + ' in a row</span>' : '') + '</button>'; }).join('');
     $('#ui').innerHTML = '<div class="bk-map" style="background-image:url(' + PIC.front + ')"><div class="bk-map-in"><h1>The Bakery</h1><p class="bk-home">' + home() + '</p>' +
       '<p class="bk-sub">Pick a morning at the counter.</p><div class="bk-lvs">' + rows + '</div><button class="bk-plain" id="again">Watch the story</button></div></div>';
     [].forEach.call(document.querySelectorAll('.bk-lv'), function (b) { b.onclick = function () { start(b.dataset.lv); }; });
@@ -67,22 +75,31 @@
       Array.apply(null, Array(Math.min(SENT, 24))).map(function (x, i) { return '<i class="bk-sent" style="background-image:url(' + (i % 2 ? PIC.bun : PIC.cake) + ')"></i>'; }).join(''); }
 
   /* ---------- a morning: 8 orders ---------- */
-  var TZVI = { right: ['Out the door!', 'Fair and square!', 'They love it!', 'Next order!', 'Perfect!'], wrong: ['Not this order. Look again.', 'Look again.', 'Let us look again.'], again: 'There it is!' };
+  /* G-BAKE: who is at the counter (warm, never about him): one line each, never the same twice in a morning */
+  var WHO = ['Reb Feivel is here. He measures with a ruler!', 'The Katz twins! They check who got more.', 'Zeide Berel wants it just right.',
+    'Six hungry cousins are at the door!', 'Shmuli forgot his wallet again. Abba says it is fine.', 'The rebbe\'s grandchildren are here!',
+    'Reb Getzel counts every crumb.', 'The new family on the block! Make it nice.', 'The mashgiach is watching. Fair pieces!',
+    'Yanky brought his little brother. He wants the same!', 'The choir boys sang all the way here!', 'Reb Nosson ran here in his slippers!'];
+  var ABBA = { streak: ['Look at that line move!', 'That is how a baker works!', 'Abba is proud of you!', 'Fair every time!'],
+    flour: ['Achoo! Too much flour!', 'Oops! The flour bag tipped over!', 'Who put the flour on the fan?'] };
+  var TZVI = { right: ['Out the door!', 'Fair pieces!', 'They love it!', 'Next order!', 'Perfect!'], wrong: ['Not this order. Look again.', 'Look again.', 'Let us look again.'], again: 'There it is!' };
   function start(lv) {
     var l = B.by[lv]; if (!l) return map();
-    S.mount({ grower: { label: 'Orders', slots: RUN + 1 }, key: 'bakery' });
-    R = { lv: lv, l: l, queue: order(l), done: 0, firsts: 0, crumbs: 0, final: false, k: 0, zoom: 0, last: '', surp: 2 + Math.floor(Math.random() * 3), gold: [] };   /* REV2: one rush order each morning (order 3, 4 or 5): a golden box for a first-try right */
+    S.mount({ grower: { label: 'Orders', slots: RUN + 1 }, key: 'bakery' }); FX.pool = null;
+    R = { lv: lv, l: l, run: 0, best0: BEST[lv] || 0, queue: order(l), done: 0, firsts: 0, crumbs: 0, final: false, k: 0, zoom: 0, last: '', surp: 2 + Math.floor(Math.random() * 3), gold: [] };   /* REV2: one rush order each morning (order 3, 4 or 5): a golden box for a first-try right */
     var away = AWAY[lv];   /* REV2: B3C and B3D play in a second place (out front, the back room) */
-    $('#ui').innerHTML = '<div class="bk-play' + (away ? ' bk-away bk-away-' + lv : '') + '" id="play"><div class="bk-bg" style="background-image:url(' + (away ? away.bg : PIC.shop) + ')"></div>' +
-      '<div class="bk-clock" id="clock" aria-hidden="true"><i class="h"></i><i class="m"></i></div><div class="bk-steam"><i></i><i></i><i></i></div>' +
+    $('#ui').innerHTML = '<div class="bk-play' + (away ? ' bk-away bk-away-' + lv : '') + '" id="play"><div class="bk-bg" style="background-image:url(' + (away ? away.bg : PIC.counter) + ')"></div>' +
+      '<div class="bk-clock" id="clock" aria-hidden="true"><b class="f"></b><i class="h"></i><i class="m"></i></div><div class="bk-steam"><i></i><i></i><i></i></div>' +
+      '<img class="bk-tzv" id="tzv" src="' + PIC.tzp[0] + '" alt="Tzvi Hirsch at the counter"><div class="bk-abba" id="abba" aria-hidden="true"><img alt="" src="' + PIC.abba[1] + '"><span class="bk-abub"></span></div>' +
+      '<div class="bk-tower" id="tower" aria-label="The Shabbos roll tower"></div><div class="bk-fx" id="fx" aria-hidden="true"></div>' +
       '<div class="bk-top"><div id="hud"></div><div class="bk-tag" id="tag"></div></div>' +
-      (lv === 'B3C' ? '<img class="bk-tzbig" id="tzb" src="' + PIC.tzst + '" alt="Tzvi Hirsch out front">' : '') + '<i class="bk-walk" id="walk" style="background-image:url(' + PIC.family + ')"></i><div class="bk-trick" id="trick"></div>' +
+      '<i class="bk-walk" id="walk" style="background-image:url(' + PIC.family + ')"></i><div class="bk-trick" id="trick"></div>' +
       '<div class="bk-counter" id="counter"></div>' +
       '<div class="bk-shelf" id="shelf" aria-label="Orders sent"></div></div>';
     if (l.boss) { R.final = true; R.news = 'The shul\'s list! Every kind of order, before Shabbos!'; }   /* REV3: the Erev Shabbos rush is a rush from the first order */
     hud(); place(); clock(); if (K) K.music.play(l.boss ? 'game-music-boss' : 'game-music-city'); if (l.boss) $('#play').classList.add('bk-rush');
     S.banner('<b>' + esc(l.name) + '.</b> ' + (l.boss ? 'The clock is late. Every order before Shabbos!' : away ? away.line : innerWidth < 600 ? '' : 'Make every order fair.'));
-    setTimeout(next, 1500);
+    setTimeout(next, 900);
   }
   /* the morning's 8 orders: shuffled, but never the same kind 3 times in a row when the level has more than one kind */
   /* M5-REV1: 9 orders a morning: 2 review orders from the level before (mixed in), and the last order is the shul's kiddush in 2 parts
@@ -96,9 +113,9 @@
       if (bad < 0) break; var j = Math.floor(Math.random() * q.length), x = q[bad]; q[bad] = q[j]; q[j] = x; }
     return q.concat(kid); }
   /* the clock face in the painting, wherever the painting is cropped (background-size: cover) */
-  function place() { var b = $('.bk-bg'), c = $('#clock'); if (!b || !c) return; var r = b.getBoundingClientRect(), k = Math.max(r.width / 1100, r.height / 620),
-      px = innerWidth < 760 ? 0.3 : 0.5, ox = (r.width - 1100 * k) * px, oy = (r.height - 620 * k) * 0.35;
-    c.style.left = (r.left + ox + 364 * k) + 'px'; c.style.top = (r.top + oy + 66 * k) + 'px'; c.style.setProperty('--r', (30 * k) + 'px'); }
+  function place() { var b = $('.bk-bg'), c = $('#clock'); if (!b || !c) return; var r = b.getBoundingClientRect(), k = Math.max(r.width / 1100, r.height / 619),
+      px = innerWidth < 760 ? 0.3 : 0.5, ox = (r.width - 1100 * k) * px, oy = (r.height - 619 * k) * 0.35;
+    c.style.left = (r.left + ox + 988 * k) + 'px'; c.style.top = (r.top + oy + 75 * k) + 'px'; c.style.setProperty('--r', (54 * k) + 'px'); }
   function clock() { var c = $('#clock'); if (!c || !R) return; var m = 420 + R.done / RUN * 570;   /* 7:00 to 16:30, candle lighting */
     c.querySelector('.h').style.transform = 'rotate(' + ((m / 60 % 12) * 30) + 'deg)'; c.querySelector('.m').style.transform = 'rotate(' + (m % 60 * 6) + 'deg)';
     c.classList.toggle('late', R.final); }
@@ -122,17 +139,49 @@
     } else cur.seq = ++R.k;
     cur.t0 = Date.now(); clock(); var news = R.news; R.news = '';
     var d = cur.d, kind = d[0], c = $('#counter');
-    c.innerHTML = '<div class="bk-ticket' + (R.final ? ' big' : '') + (cur.kid ? ' kid' : '') + (cur.surp ? ' surp' : '') + '"><div class="bk-who"><i class="bk-tz" id="tz" style="background-image:url(' + PIC.tzvi + ')"></i><span class="bk-bub" id="bub">' +
-      (again ? 'Here is a new one.' : news || (R.done ? 'Next order!' : 'Our first order!')) + '</span></div>' +
+    c.innerHTML = '<div class="bk-ticket' + (R.final ? ' big' : '') + (cur.kid ? ' kid' : '') + (cur.surp ? ' surp' : '') + '"><div class="bk-who"><i class="bk-tz" id="tz" style="background-image:url(' + PIC.tzp[0] + ')"></i><span class="bk-bub" id="bub">' +
+      (again ? 'Here is a new one.' : news || who()) + '</span></div>' +
       '<div class="bk-ask"><h2>' + esc(ask(d)) + '</h2><button class="bk-say" aria-label="Hear it again">🔊</button></div></div>' +
       '<div class="bk-work bk-k-' + kind + '" id="work"></div>';
     $('#tag').textContent = cur.surp ? 'A rush order!' : cur.kid ? 'The kiddush order: part ' + cur.kid + ' of 2' : R.final ? 'Shabbos orders: ' + (RUN - R.done) + ' to go' : 'Order ' + (R.done + 1) + ' of ' + (RUN + 1);
-    cur.say = ask(d); S.speak(cur.say);
+    cur.say = ask(d); S.speak(cur.say); pose(1);
+    var ab = !news || innerWidth < 760 ? null : /kiddush/.test(news) ? [1, 'Fresh challah for the kiddush!'] : /shul/.test(news) ? [3, 'Here comes the shul\'s list!'] :
+      /Shabbos orders/.test(news) ? [3, 'Three big ones before Shabbos!'] : /rush/i.test(news) ? [3, 'Quick! A rush order!'] : null;
+    if (ab) abba(ab[0], ab[1], 1900);
     c.querySelector('.bk-say').onclick = function () { S.speak(cur.say); };
     ({ cut: cutOrder, box: boxOrder, big: bigOrder, share: shareOrder, line: lineOrder, jumps: lineOrder, tray: trayOrder, equal: equalOrder, wholes: wholesOrder, cmp: cmpOrder, same: cmpOrder, name: nameOrder })[kind]();
     c.classList.remove('bk-in'); void c.offsetWidth; c.classList.add('bk-in');
   }
-  function ask(d) { return d[d.length - 2]; }   /* every order: [kind, ..., ask, why] */
+  function ask(d) { return d[d.length - 2]; }
+  function who() { if (!R.done && !R.k0) { R.k0 = 1; return 'Our first order!'; } R.who = R.who || shuf(WHO); return R.who.length ? R.who.shift() : 'Next order!'; }   /* every order: [kind, ..., ask, why] */
+
+  /* ---------- G-BAKE: the people, the roll tower and the bursts (pictures from art/ only; code adds movement and sparks) ---------- */
+  var calm = function () { return !!(K && K.still && K.still()) || (S.calm && S.calm()); };
+  function pose(n) { var t = $('#tzv'); if (!t || t.dataset.p === String(n)) return; t.dataset.p = n; t.src = PIC.tzp[n - 1]; t.classList.remove('bk-pop'); void t.offsetWidth; t.classList.add('bk-pop'); }
+  var abbaT = 0;
+  function abba(n, line, ms) { var a = $('#abba'); if (!a) return; a.querySelector('img').src = PIC.abba[n - 1]; a.querySelector('.bk-abub').textContent = line || '';
+    a.classList.remove('on'); void a.offsetWidth; a.classList.add('on'); clearTimeout(abbaT); abbaT = setTimeout(function () { a.classList.remove('on'); }, ms || 2300); }
+  /* the Shabbos roll tower: every order out adds a roll; the taller it gets, the more it sways. A miss makes it wobble, never fall. */
+  function tower(add, gold) { var t = $('#tower'); if (!t) return;
+    if (add) { var i = t.children.length, row = 0, k = i; while (k >= 4 - row && row < 3) { k -= 4 - row; row++; }
+      var r = document.createElement('i'); r.className = 'bk-troll' + (gold ? ' gold' : ''); r.style.backgroundImage = 'url(' + PIC.roll + ')';
+      if (row > 2) { k = 0; row = 3 + (i - 9); }   /* past 9: one more roll on top each time (the tower gets tall and sways) */
+      r.style.left = (row > 2 ? 37.5 : k * 25 + row * 12.5) + '%'; r.style.bottom = (row * 21) + '%'; t.appendChild(r); }
+    t.style.setProperty('--sway', Math.min(6, t.children.length * 0.6) + 'deg'); }
+  function wobble() { var t = $('#tower'); if (!t || !t.children.length) return; t.classList.remove('bk-wob'); void t.offsetWidth; t.classList.add('bk-wob'); }
+  /* sprinkles: one pooled, capped layer of small coloured sparks (at most 48 at a time; 10 in Calm) */
+  var FX = { pool: null };
+  function burst(el, n, big) { var f = $('#fx'); if (!f) return; n = Math.min(n, calm() ? 10 : 48);
+    if (!FX.pool || !FX.pool[0].isConnected) { FX.pool = []; f.innerHTML = ''; for (var j = 0; j < 48; j++) { var e = document.createElement('i'); f.appendChild(e); FX.pool.push(e); } }
+    var r = el && el.getBoundingClientRect ? el.getBoundingClientRect() : { left: innerWidth / 2, top: innerHeight / 2, width: 0, height: 0 },
+      x0 = r.left + r.width / 2, y0 = r.top + r.height / 2, C = ['#ff5a5f', '#ffd23f', '#3ec1d3', '#7bd389', '#ff9f1c', '#ffffff', '#c77dff'];
+    for (var i = 0; i < n; i++) { var p = FX.pool[i], a = Math.random() * Math.PI * 2, d = (big ? 160 : 90) + Math.random() * (big ? 260 : 120);
+      p.style.left = x0 + 'px'; p.style.top = y0 + 'px'; p.style.background = C[i % C.length];
+      p.style.setProperty('--dx', Math.cos(a) * d + 'px'); p.style.setProperty('--dy', (Math.sin(a) * d * 0.8 + (big ? 120 : 60)) + 'px'); p.style.setProperty('--rz', (Math.random() * 720 - 360) + 'deg');
+      p.className = ''; void p.offsetWidth; p.className = big ? 'go big' : 'go'; } }
+  function flour() { var f = $('#play'); if (!f) return; var d = document.createElement('div'); d.className = 'bk-flour'; f.appendChild(d); setTimeout(function () { d.remove(); }, 1500); }
+  var WHAT = { cut: 'the fair cut', box: 'the right pieces', big: 'the bigger piece', share: 'the fair share', line: 'the right spot', jumps: 'the right spot',
+    tray: 'the right part', equal: 'the same amount', wholes: 'the whole trays', cmp: 'the bigger share', same: 'the same amount', name: 'the right fraction' };
 
   /* ---------- the pie (radius 100, the middle at 0,0) ---------- */
   function pt(a, r) { a = a * Math.PI / 180; return [Math.cos(a) * r, Math.sin(a) * r]; }
@@ -143,11 +192,13 @@
     return 'M0,0L' + p[0].toFixed(2) + ',' + p[1].toFixed(2) + 'A' + r + ',' + r + ' 0 ' + big + ' 1 ' + q[0].toFixed(2) + ',' + q[1].toFixed(2) + 'Z'; }
   var DEFS = '<defs><radialGradient id="bkg" cx="0" cy="0" r="100" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#f7dc9a"/><stop offset=".78" stop-color="#eec070"/>' +
     '<stop offset=".9" stop-color="#d79443"/><stop offset="1" stop-color="#b9732c"/></radialGradient></defs>';
+  var FILL = function () { return PIC.top ? 'url(#bkt)' : 'url(#bkg)'; };
+  if (PIC.top) DEFS = DEFS.replace('</defs>', '<pattern id="bkt" patternUnits="userSpaceOnUse" x="-126.7" y="-126.7" width="253.4" height="253.4"><image href="' + PIC.top + '" width="253.4" height="253.4"/></pattern></defs>');   /* the cake in the picture has radius 404 of 1024 */
   function pieSvg(id, parts, start) {   /* parts: null (whole) or n equal pieces */
     var n = parts || 1, w = 360 / n, s = start || -90, g = '';
-    for (var i = 0; i < n; i++) g += '<path class="bk-pc" data-pc="' + i + '" d="' + sector(s + i * w, s + (i + 1) * w, PR) + '" fill="url(#bkg)"/>';
+    for (var i = 0; i < n; i++) g += '<path class="bk-pc" data-pc="' + i + '" d="' + sector(s + i * w, s + (i + 1) * w, PR) + '" fill="' + FILL() + '"/>';
     return '<svg class="bk-pie" id="' + id + '" viewBox="-115 -115 230 230" role="img" aria-label="A round pie' + (parts ? ' cut in ' + parts + ' equal pieces' : '') + '">' + DEFS +
-      (PIC.top ? '<image href="' + PIC.top + '" x="-100" y="-100" width="200" height="200"/>' : '') + '<g class="bk-pcs">' + g + '</g><g class="bk-cuts"></g><line class="bk-knife" x1="0" y1="0" x2="0" y2="0"/></svg>';
+      '<circle class="bk-board" r="108"/><g class="bk-pcs">' + g + '</g><g class="bk-cuts"></g><line class="bk-knife" x1="0" y1="0" x2="0" y2="0"/></svg>';
   }
   function lift(path, on, mid) { var p = pt(mid, on ? 14 : 0); path.style.transform = 'translate(' + p[0] + 'px,' + p[1] + 'px)'; path.classList.toggle('up', !!on); }
 
@@ -187,7 +238,7 @@
       busy = true; var v = B.judge(cur.lv, cur.i, { cuts: cuts.slice(), off: off });
       if (v.ok) {   /* the pieces come apart, each exactly fair */
         var s = cuts.slice().sort(function (p, q) { return p - q; })[0], g = svg.querySelector('.bk-pcs'), wdg = 360 / n, h = '';
-        for (var i = 0; i < n; i++) h += '<path class="bk-pc" d="' + sector(s + i * wdg, s + (i + 1) * wdg, PR) + '" fill="url(#bkg)" style="transform:translate(' + pt(s + (i + 0.5) * wdg, 7).join('px,') + 'px)"/>';
+        for (var i = 0; i < n; i++) h += '<path class="bk-pc" d="' + sector(s + i * wdg, s + (i + 1) * wdg, PR) + '" fill="' + FILL() + '" style="transform:translate(' + pt(s + (i + 0.5) * wdg, 7).join('px,') + 'px)"/>';
         g.innerHTML = h; svg.querySelector('.bk-cuts').innerHTML = ''; svg.classList.add('cut');
         return right(svg, v);
       }
@@ -332,27 +383,34 @@
 
   /* ---------- right and wrong ---------- */
   function right(el, v) {
-    S.right(el); snd('game-sfx-crystal', 0.55);
-    react('bk-thop');   /* M5-REV1: Tzvi Hirsch answers every right order */
+    S.right(el, { what: WHAT[cur.d[0]] }); snd('game-sfx-crystal', 0.55);
+    react('bk-thop'); pose(2); burst(el, cur.missed ? 10 : 18, false);   /* M5-REV1: Tzvi Hirsch answers every right order; G-BAKE: he cheers, sprinkles fly */
+    tower(true, cur.surp && !cur.missed);
     if (!cur.missed) R.firsts++;
+    R.run = cur.missed ? 0 : R.run + 1;
+    if (R.run > (BEST[R.lv] || 0)) { BEST[R.lv] = R.run; try { localStorage.setItem('bk-best', JSON.stringify(BEST)); } catch (e) {}
+      if (R.best0 >= 2 && !R.newBest) { R.newBest = true; setTimeout(function () { S.banner('<b>New record!</b> ' + R.run + ' in a row'); burst($('#tower') || el, 48, true); snd('game-sfx-sparkle', 0.6); }, 300); } }
     if (cur.surp && !cur.missed) { R.gold.push(R.done); snd('game-sfx-sparkle', 0.6); }
     if (cur.kid !== 1) R.done++; SENT++; try { localStorage.setItem('bk-sent', SENT); } catch (e) {} hud(); shelf(); clock();
     var fast = !cur.missed && Date.now() - cur.t0 < FAST_MS;
     R.zoom = fast ? R.zoom + 1 : 0; $('#play').classList.toggle('bk-zoom', R.zoom > 0);
     say(cur.surp && !cur.missed ? 'A golden box! The rush order is out!' : cur.kid === 1 ? 'Part 1 is out! Now part 2!' : cur.missed ? TZVI.again : TZVI.right[R.done % TZVI.right.length], 'happy');
-    var wait = 1700, out = 500;   /* ZOOM: a quick right first try brings the next order sooner (after the trick, never before it ends) */
-    if (cur.missed) { S.banner('<b>Yes!</b> ' + v.why); wait = 2400; }
-    else if (fast) { trick(); wait = 1250; out = 250; }
-    if (!cur.missed && S.streak && S.streak % 3 === 0) { S.banner('<b>' + STREAK[(S.streak / 3 - 1) % STREAK.length] + '</b>'); snd('sfx-streak-3', 0.5); }
-    setTimeout(function () { var w = $('#work'); if (w) w.classList.add('bk-out'); snd('sfx-bell-1', 0.35); walk(); }, wait - out);
+    var wait = 1150, out = 380;   /* ZOOM: a quick right first try brings the next order sooner (after the trick, never before it ends). G-BAKE: faster all round */
+    if (cur.missed) { S.banner('<b>Yes!</b> ' + v.why); wait = 2100; }
+    else if (fast) { trick(); wait = 900; out = 220; }
+    if (!cur.missed && S.streak && S.streak % 3 === 0) { S.banner('<b>' + STREAK[(S.streak / 3 - 1) % STREAK.length] + '</b>'); snd('sfx-streak-3', 0.5);
+      burst($('#tower') || el, 40, true); if (innerWidth >= 760) abba(2, ABBA.streak[(S.streak / 3 - 1) % ABBA.streak.length]); }
+    else if (!cur.missed && !R.floured && R.done >= 4 && !R.final && Math.random() < 0.5) {   /* once a morning: Abba and the flour (the joke is on the flour, never on him) */
+      R.floured = true; setTimeout(function () { flour(); snd('sfx-drop-1', 0.3); if (innerWidth >= 760) abba(4, ABBA.flour[Math.floor(Math.random() * ABBA.flour.length)], 2000); else say(ABBA.flour[0], 'happy'); }, 250); }
+    setTimeout(function () { var w = $('#work'); if (w) w.classList.add('bk-out'); snd('sfx-bell-1', 0.35); walk(); pose(4); }, wait - out);
     setTimeout(function () { next(false); }, wait);
   }
   function wrong(el, v, line) {
-    cur.missed = true; R.zoom = 0; $('#play').classList.remove('bk-zoom'); S.wrong(el); hud(); R.crumbs++; shelf();
-    say(TZVI.wrong[R.k % TZVI.wrong.length], 'sad'); react('bk-tsag'); var wk = $('#walk'); if (wk) { wk.classList.remove('wait', 'go'); void wk.offsetWidth; wk.classList.add('wait'); } snd('game-sfx-soft-miss', 0.5);
+    cur.missed = true; R.zoom = 0; R.run = 0; $('#play').classList.remove('bk-zoom'); S.wrong(el); hud(); R.crumbs++; shelf();
+    say(TZVI.wrong[R.k % TZVI.wrong.length], 'sad'); react('bk-tsag'); pose(3); wobble(); var wk = $('#walk'); if (wk) { wk.classList.remove('wait', 'go'); void wk.offsetWidth; wk.classList.add('wait'); } snd('game-sfx-soft-miss', 0.5);
     var w = $('#work'); if (w) { w.classList.remove('bk-shake'); void w.offsetWidth; w.classList.add('bk-shake'); }
     setTimeout(function () {
-      var go0 = function () { if (w) w.classList.add('bk-crumbs'); snd('sfx-drop-1', 0.4); setTimeout(function () { next(true); }, 450); };
+      var go0 = function () { if (w) w.classList.add('bk-crumbs'); snd('sfx-drop-1', 0.4); setTimeout(function () { next(true); }, 380); };
       /* TEACH, PRACTICE, DEEPEN (HoS 2026-12-20): the same mistake twice in a morning sends him back to the teaching for it first */
       var key = cur.d[0]; R.mk = R.mk || {}; R.mk[key] = (R.mk[key] || 0) + 1;
       var go = R.mk[key] >= 2 ? function () { R.mk[key] = 0; teachAgain(key, v, go0); } : go0;
@@ -391,17 +449,21 @@
     var stars = R.firsts >= RUN + 1 ? 3 : R.firsts >= RUN - 1 ? 2 : 1;   /* 9 orders: the kiddush has 2 parts */
     if ((STARS[R.lv] || 0) < stars) { STARS[R.lv] = stars; try { localStorage.setItem('bk-stars', JSON.stringify(STARS)); } catch (e) {} }
     if (K) K.music.play(null);
+    /* G-BAKE: the delivery bike rides through with the boxes (1.4 s), sprinkles over the tower, then Shabbos comes in on the street */
+    var play = $('#play'); if (play) { var bk = document.createElement('img'); bk.className = 'bk-bike'; bk.src = PIC.bike; bk.alt = 'The delivery bike rides off with the boxes'; play.appendChild(bk);
+      burst($('#tower'), 48, true); snd('sfx-streak-3', 0.5); pose(2); }
     var card = function () {
       snd('game-jingle-summit', 0.6);
       var l = R.l, nx = B.levels[l.n + 1];
-      $('#ui').innerHTML = '<div class="bk-end" style="background-image:url(' + PIC.table + ')"><div class="bk-end-in"><h1>' + (stars === 3 ? 'Every order was fair!' : 'All the orders went out!') + '</h1>' + S.finish(stars) +
+      $('#ui').innerHTML = '<div class="bk-end" style="background-image:url(' + PIC.street + ')"><div class="bk-end-in"><h1>' + (stars === 3 ? 'Every order was fair!' : 'All the orders went out!') + '</h1>' + S.finish(stars) +
         '<p class="bk-sub">' + R.firsts + ' of ' + (RUN + 1) + ' orders right the first time.</p>' +
+        '<p class="bk-sub bk-rec">' + (R.newBest ? '<b>New record!</b> ' : '') + 'Your best: ' + (BEST[R.lv] || 0) + ' right in a row.' + (!R.newBest && R.best0 ? ' Can you beat it?' : '') + '</p>' +
         (FROM ? '<button class="bk-gold" id="back">Back to the lesson</button>' :
           (nx ? '<button class="bk-gold" id="nx">Next: ' + esc(nx.name) + '</button>' : '') + '<button class="bk-plain" id="street">The bakery</button><button class="bk-plain" id="redo">Play this morning again</button>') + '</div></div>';
       if (FROM) $('#back').onclick = function () { hush(); window.parent.postMessage('half-done', location.origin); };
       else { if (nx) $('#nx').onclick = function () { start(nx.id); }; $('#street').onclick = map; $('#redo').onclick = function () { start(R.lv); }; }
     };
-    if (K) K.payoff({ bg: PIC.table, alt: 'Two boys at the Shabbos table, candles lit, each tasting kugel from a different pan', line: stars === 3 ? 'Every family has fair pieces. Good Shabbos!' : 'The orders are out. Good Shabbos!', stars: stars, go: 'Next', onDone: card });
+    if (K) setTimeout(function () { K.payoff({ bg: PIC.street, alt: 'Men and boys walk home on Friday with white bakery boxes and challah while the bakery window glows', line: stars === 3 ? 'Every family has fair pieces. Good Shabbos!' : 'The orders are out. Good Shabbos!', stars: stars, go: 'Next', onDone: card }); }, calm() ? 300 : 1400);
     else card();
   }
 

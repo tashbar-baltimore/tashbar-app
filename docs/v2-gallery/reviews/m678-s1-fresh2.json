@@ -1,0 +1,176 @@
+{
+ "batch": "M678-S1",
+ "reviewer": "fresh reviewer agent (built none of these lessons)",
+ "date": "2026-12-22",
+ "kind": "fresh_review",
+ "how": "Re-review of dec7, dec8, circ8, geo8, root9 after the builder's fixes: re-ran my node vm key checks (3000 draws; independent recomputation of every key, including the new geo8 'more' act and the circ8 middle-to-edge variant), the browser play test (G2ONLY, all five reach Done, no fails) and looked at contact sheets of every practice screen at 390 plus full screens at 390 and 1366. gcf7 and real9 are copied unchanged from m678-s1-fresh.json. First-pass how: Read all seven lesson files (the new ON THE PICTURE / ON THE TABLE acts and every maker). Loaded each lesson in a node vm (copy of docs/v2-all/program/mistakes.js loader) with stubbed PV/G4/STAGE/window/document and ran the practice makers and the check set 150 to 3000 times each: top-line sentences over 8 words, keypad digits against max, duplicate or tied choices; and independent recomputation of every key (area product and its follow-up pad, hop totals, gcd and lcm for bags and packs, prime-tree ends, long-division digits and remainders, zoom gaps, 3.14 × d and r², roll gaps, cylinder, triangle prism and layers, square and cube roots, and the true class of every real9 card). No wrong answer found. Then ran the browser play test for each lesson (G2ONLY, 1366 and 390, all seven reach Done with no fails) and looked at about 20 screenshots at 1366 and 390 plus contact sheets of every practice screen at 390.",
+ "lessons": {
+  "g6-math/dec7": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 3,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 4,
+    "feel": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "wrong_answers": [],
+   "must_fix": [],
+   "notes": "Re-review. Keys re-run (3000 draws): area product and the follow-up pad, every hop total (hops now at most 12 marks), no plural bug ('1 column', '1 row' now correct), Level 3 is all divide. Phone hop line is readable and each zone is about 28 px. Area story variants ('a cloth ... 0.5 m by 0.9 m') help, but 'Mark it on the board' is still about 9 of 24 items; should-fix, not blocking: add one more twist (a miss to find on the board). Big moment is still the keypad price tags (big 3)."
+  },
+  "g6-math/gcf7": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 4,
+    "feel": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "wrong_answers": [],
+   "must_fix": [],
+   "notes": "Answers right in 3000 draws: bag counts equal gcd for every pair (the pairs are coprime after dividing by g, so no bigger bag count also works); hop meeting point is the LCM and is reachable (the line ends before 2 × LCM); every tree path ends in primes; findall prime/common sets are right; 'which' picks have one right. Three different acts (grow the tree, make the bags, hop both packs) plus findall and picks, so levels differ and each act is the thinking (the bag board shows what is left over). Should fix before it is called polished (not blocking): on a phone the bag board is a 12-bag SVG scaled by the short board height, so each bag is about 24 by 40 px (gcf7.js line 91) and the factor tree (line 63-80) text is about 8-9 px; make the board taller on a phone or give the bag row two rows of bigger bags. Packs act repeats 4 of 6 in Level 3 ('Hop both until they meet'), mild. The 'Which one do you need?' pick says 'The GCF/LCM' (taught words, fine). Pictures 3: the board hides most of the scene on both sizes."
+  },
+  "g7-math/dec8": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 3,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 4,
+    "feel": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "wrong_answers": [],
+   "must_fix": [],
+   "notes": "Re-review. All long-division digits, remainders and zoom gaps right in 2000 draws; 2/3 and 8/9 now get their bar question (no ldec of a repeating decimal lacks one); no two bar choices equal. Board is cropped and zoom labels are readable at 390. Fewer long divisions in a row (about 7 of 18). 'Divide the top by the bottom. What happens?' is clear. Phone division working lines are still small (about 10 px) but legible; should-fix only."
+  },
+  "g7-math/circ8": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 3,
+    "big": 3,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 3,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 4,
+    "feel": 3
+   },
+   "overall": 3,
+   "verdict": "Fix first",
+   "wrong_answers": [],
+   "must_fix": [
+    "v2/app/g7-math/circ8.js lines 124-127 (LEVELS): 'Tap where the wheel starts / the middle of the wheel' is still 4 of 6 in Level 2 and 3 of 6 in Levels 1 and 3, plus 3 of 6 in the check (about 10 of 18). The middle-to-edge twist helps but it is the same screen with new numbers; swap two of the Level 2 measures for the roll act, a pick, or a 'which reading is wrong' screen."
+   ],
+   "notes": "Re-review. Fixed and checked: wheel is never cut (dynamic viewBox, seen at 1366 and 390), ruler is d+4 with d up to 10, the middle-to-edge variant is right (r, then 3.14 × 2r and 3.14 × r² keys agree with their why lines in 3000 draws), roll gaps contain 3.14 × d (and 6.28 × d), top lines say 'It is N cm across / to the edge', back asks 'How far across is it?'. No wrong answer. Tap zones about 24 px on a phone (L up to 14): should-fix, not blocking. The show lines still use d, r (3.14 × r × r); the teach screens define them."
+  },
+  "g7-math/geo8": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 3,
+    "big": 3,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 3,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 3,
+    "feel": 3
+   },
+   "overall": 3,
+   "verdict": "Fix first",
+   "wrong_answers": [],
+   "must_fix": [
+    "v2/app/g7-math/geo8.js lines 137-160 and LEVELS (lines 164-167): the new 'Which tank holds more? Tap it.' act is 3 of 6 in Level 1, 2 of 6 in Level 2, 4 of 6 in Level 3 and 2 of 6 in the check. The work is done on paper (the line says 'Work out both. Then tap one.') and the drawing does not carry it, so it is a two-way pick; the prism tanks are drawn as small skewed slivers (390 shots 049-056) that do not look like the given b, height, L. Draw the tanks to scale with their labels, or make the board do the work (for example he fills each tank layer by layer), and keep it to 2 of 6 per level.",
+    "v2/app/g7-math/geo8.js line ~140 (show text of 'more' for prisms): 'triangle b = 6, height = 4, L = 11' still uses b and L for words; write 'base 6, height 4, length 11' (or label the picture with the words)."
+   ],
+   "notes": "Re-review. Keys right in 3000 draws: every 'more' answer matches the real volumes (no ties; the gap is at least 12 percent; the taller tank is not always the bigger one), layers (A × h = volume) and the running total is gone, base-tap only in we3 and Level 2 item 1 (so the look-and-tap is no longer the practice), 'Now find the volume.' and 'How tall is it?' are plain. Better than before; the remaining problem is the new act's drawing and how often it repeats."
+  },
+  "g8-math/root9": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 3,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 3,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "feel": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "wrong_answers": [],
+   "must_fix": [],
+   "notes": "Re-review. Keys right in 3000 draws (squares, cubes, both x² answers k and -k; x² now k = 3..6 so the line is -8..8). Level 1 has 3 squares in 6, labels are larger (16) and readable at 390. Tap zones on the number line are about 20 px on a phone: should-fix (show fewer marks or a wider line), not blocking because the zones are tall and the marks are labelled. Tile and cube boards are good models."
+  },
+  "g8-math/real9": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 3,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "feel": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "wrong_answers": [],
+   "must_fix": [],
+   "notes": "No wrong answer: I classified every card of 24,000 sort items and every findall/count independently (perfect-square roots, repeating decimals, fractions, negatives, pi) and found no card in the wrong pile; ends/mixed-form cases are consistent with the lesson's own definitions. The act is real thinking: each card needs a decision (sqrt 49 is whole, 0.333... repeats so it is rational, sqrt 50 is not), the piles sit on the beis medrash table, and the levels change (three piles, two piles, tap all, count, fraction pad). Watch (not wrong, but a boy may argue): the 'Rational, not whole' pile holds negative whole numbers such as -13 and the 'A whole number' pile holds 4.0 and 16/4; this follows the lesson's own teach screens (whole = 0, 1, 2 ...), so a short line on the teach screen 'Minus numbers are not whole numbers here' would stop the dispute. On a phone the piles are small (labels about 9 px, chips about 9 px) and the board hides the scene, but they stay tappable because a card is picked first and then the pile (about 100 px wide). Big moment is pick then pad on the keypad, not on the table (big 3)."
+  }
+ },
+ "supersedes": "m678-s1-fresh.json"
+}

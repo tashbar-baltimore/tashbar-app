@@ -585,7 +585,9 @@ RDR(Object.assign({ code: 'RDG.RR0035.L07', game: { game: 'word-tower', skill: '
        "answer": "It shows how the problem was solved.",
        "proof": [
         "The answer was a clock.",
-        "A ship could carry a clock set to the time at its home port."
+        "A ship could carry a clock set to the time at its home port.",
+        "At noon, when the sun was highest, sailors compared the two times.",
+        "Each hour of difference meant the ship had gone a set distance east or west."
        ],
        "pickHint": "Paragraph 1 ends in danger. Does paragraph 2 add more danger, or deal with it?",
        "hint": "Find the sentence that turns from the problem to the answer.",
