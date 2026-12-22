@@ -46,7 +46,7 @@ GRU({
     P(FIT, S('He ___ up the slope.'), ['slides', 'slide', 'sliding'], 0, 'He: add -s. <b>slides</b>.', { hint: 'He: does the verb get -s?' }),
     So('Which verb goes with each word?', ['walks', 'walk'], [['he', 0], ['it', 0], ['everyone', 0], ['they', 1], ['we', 1], ['I', 1]], 'He, it, everyone: <b>walks</b>. They, we, I: <b>walk</b>.', { hint: 'He and it take -s.' }),
     P(FIT, S('We ___ cold and wet.'), ['are', 'is', 'am'], 0, 'We: <b>are</b>.', { hint: 'We is more than one.' }),
-    W('Who is right?', 'You ___ a good friend, Avrumi.', ['Yehuda', 'is<br>Avrumi is one boy.'], ['Tzvi Hirsch', 'are<br>You always takes are.'], 1, 'You takes are, even for one boy: <b>You are</b>.', { c: ['Binyamin', 'am<br>It is about me.'], pay: 'Tzvi Hirsch got it!' })
+    W('Who is right?', 'You ___ a good friend, Avrumi.', ['Yehuda', 'is<br>Avrumi is one boy.'], ['Tzvi Hirsch', 'are<br>With you, always use are.'], 1, 'With you, use are, even for one boy: <b>You are</b>.', { c: ['Binyamin', 'am<br>It is about me.'], pay: 'Tzvi Hirsch got it!' })
   ],
   levels: ['Level 1: -s or no -s?', 'Level 2: am, is, are, was, were', 'Level 3: fix it'],
   L1: [
@@ -62,7 +62,7 @@ GRU({
     P(FIT, S('It ___ getting dark.'), ['is', 'are', 'am'], 0, 'It: <b>is</b>.'),
     P(FIT, S('They ___ under the ledge last night.'), ['were', 'was', 'is'], 0, 'They, in the past: <b>were</b>.'),
     P(FIT, S('He ___ very brave yesterday.'), ['was', 'were', 'are'], 0, 'He, in the past: <b>was</b>.'),
-    P(FIT, S('You ___ my best friend.'), ['are', 'is', 'am'], 0, 'You takes are: <b>are</b>.'),
+    P(FIT, S('You ___ my best friend.'), ['are', 'is', 'am'], 0, 'With you, use are: <b>are</b>.'),
     P(FIT, S('Nobody ___ hurt.'), ['is', 'are', 'am'], 0, 'Nobody is one: <b>is</b>.')
   ],
   L3: [
@@ -99,7 +99,7 @@ GRU({
     P(FIT, S('Many ___ the drone.'), ['watch', 'watches', 'watching'], 0, 'Many is more than one: <b>watch</b>.'),
     W('Who is right?', 'Nobody ___ the trail.', ['Avrumi', 'know<br>Nobody means no boys.'], ['Binyamin', 'knows<br>Nobody is one: not one person.'], 1, 'Nobody is one: <b>Nobody knows the trail.</b>', { c: ['Tzvi Hirsch', 'knowing<br>It is still going on.'] }),
     B('It is not here.', FIX, 'It: <b>is</b>.', ['are'], { show: S('It are not here.') }),
-    P(WRONG, '', ['You is brave.', 'You are brave.', 'He is brave.'], 0, 'You takes are: <b>You are brave.</b>'),
+    P(WRONG, '', ['You is brave.', 'You are brave.', 'He is brave.'], 0, 'With you, use are: <b>You are brave.</b>'),
     T('They needs a map.', ['needs'], 'Tap the verb that does not match.', 'They: no -s. <b>They need a map.</b>'),
     P(FIT, S('I ___ glad we are home.'), ['am', 'is', 'are'], 0, 'I: <b>am</b>.')
   ],

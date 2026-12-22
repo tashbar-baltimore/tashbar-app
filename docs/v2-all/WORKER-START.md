@@ -20,6 +20,8 @@ Gives v2/, tests/, docs/v2-all/, the rule docs (docs/*.md, art/README + CATALOG)
 | Shared files I must NOT edit (their owner seat, from MONDAY.md) | e.g. `stage/stage.js`, `game-kit.js` |
 | Tests that cover my files | `bash /tmp/lane.sh --tests ~/job` |
 
+- **Art (Meir 2026-12-22):** all original art is Dot's. Order it in `docs/art-orders/` (one owner per file name; path, size, reference, screen). Place any row marked `READY TO PLACE` when its owner is not working on that part: look at 1366 and 390, write `PLACED` with the commit and the link, release it. Full rule: START HERE, ART POOL.
+
 ## 3. Never bend (short; the full text is in the linked file)
 - Nothing goes live, merges to main or publishes without Meir; 1.0 untouched; no `hold`; no draft PRs ([CLAUDE.md](../../CLAUDE.md), MONDAY directive).
 - Teach, practice, deepen; at least Khan Academy level; plain words; real art from `art/` ([CLAUDE.md](../../CLAUDE.md) Teaching standard, [TEACH-PRACTICE-DEEPEN](../TEACH-PRACTICE-DEEPEN.md), [LESSON-STAGE](../LESSON-STAGE.md) section 0, [RULES](RULES.md) "NEVER BEND").

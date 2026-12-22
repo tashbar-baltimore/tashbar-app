@@ -23,6 +23,19 @@
    both texts; T-0030 twins fit the pictures (seal page is now a penguin page); T-0044 lantern twin has no one-sentence clue step.
    SHOULDs done: rocks stay off Reb Shimon and the dock; "Tap it. Tap the sentence." gone; no double period before "It says"; the last answer says they are home.
 
+## THE SAIL HOME (2026-12-22 19:00-20:30 UTC, session_015qUdtmnjpurHfVRvogAZGW, took the seat over: quiet since 14:55)
+HoS ask (his words): "a real normal racing game, not a quiz with effects ... real continuous input and visible consequences ... fit the skill into the choices (the route, the lane, the boost)".
+**Before:** the painting with a reading card; he tapped, and the boat moved by itself (DOM boat on the painting). **After (`sail.js`, one file, shared GFX kit):**
+- He steers the Shoshana himself in a 3D night sea (held arrows / A D, the big arrow buttons, or a finger held on a side of the sea); a cross-wind that changes along the way keeps him steering; rocks on every stretch (a hit: a harmless bump and spray, she slows).
+- Every message has a reef with three lantern gaps. A pick: the three lanterns are his answers; he steers into the gap of the one he chose and sails through (Up / the gold Go button; tapping the lantern on the card still works). A tap-the-word / sentence message: his tap lights the one safe gap; he steers through it; the dark gaps show their hidden rocks.
+- Right: the lighthouse beam lights the gap, the sails fill (first try: a boost and a faster base speed for a streak), sparks. Wrong: that lantern goes out, a harmless wave pushes her back, lightning; the message stays and the judge/How to do it/second-miss flow is unchanged.
+- No clock on his thinking: she slows and waits before the reef until he has answered; calm water there so the gap he chose holds. Reading fast and right means she never stops: his time home is shorter (best time per floor kept, "New best!").
+- Changing sea: fog nights clear as he answers; the last 3 (the rocks): bigger rocks, stronger wind, lightning. Two-boat night: Captain Turner sails alongside and he can overtake him ("You passed Captain Turner!"). The lighthouse (the book cover painting) grows ahead; the dock, Reb Shimon and fireworks at the end; "Sail it again" on the end card, from a lesson too.
+- Phone: the world is drawn in the strip above the card; the crew's line shows on the sea. Calm: no shake, bob, lightning; fewer drops. No WebGL or `?flat=1`: the painting night as before.
+- Library only: models game-boat-3 / boat-2 / rock-2 / lantern-2, pictures cover, gull, plank, Reb Shimon; code draws light, rain and spray.
+**Checks:** `node v2/tests/word-tower.js` 0 fails (full night at 1366 with 2 misses and one pick answered by steering; 3 messages at 390; the flat night). `game-mistakes.js word-tower`: clean. Frame rate **simulated only** (headless SwiftShader, quality 0): 34-41 fps; a real Chromebook reading is owed.
+**Next (exact):** act on the fresh review (`docs/v2-gallery/reviews/word-tower-sail-rev1.json`); then a person look on the board link (`/games/word-tower/index.html?lv=R1-1`, `?lv=R2-5` two boats, `?lv=R1-2` fog) at both sizes; Chromebook FPS.
+
 ## Checks (local, a quick signal; GitHub's run and a person look are the gate)
 - `node v2/tests/word-tower.js`: 0 fails (was 1).
 - `node v2/tests/game-mistakes.js`: 1 fail, **not from this seat**: G7c R5-7 (the right choice is the only longest in 4 of 6), the floor RD5-BUILD added at 13:32 (session_01CJTs1fjDA4DPEqJgaU7aDy).

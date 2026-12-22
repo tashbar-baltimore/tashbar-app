@@ -212,6 +212,24 @@ module.exports = async function (browser) {
       if (/trail went cold/.test(await pg.textContent('.cf-endcard'))) out.oks.push('Case chapter test: two slips and the trail goes cold (the test can be lost)'); else out.fails.push('Case chapter test: two slips did not end it');
     } catch (e) { out.fails.push('Case chapter test: ' + String(e).slice(0, 200)); }
     await ctx.close(); }   /* F1: miss a note and its re-ask: the teaching comes back */
+  { /* KEYBOARD (MONDAY 12-22): a Chromebook boy plays with keys: letters + Backspace in a spelling note, 1-3 for a stamp, numbers for parts, Enter */
+    const ctx = await browser.newContext({ viewport: { width: 1366, height: 768 } }), pg = await ctx.newPage(), got = {};
+    await pg.route('**/*', r => { const u = new URL(r.request().url()); const f = path.join(dist, decodeURIComponent(u.pathname.slice(1))); if (u.host === 'v2.test' && f.startsWith(dist) && fs.existsSync(f)) return r.fulfill({ body: fs.readFileSync(f), contentType: TYPES[path.extname(f)] || 'application/octet-stream' }); return r.abort(); });
+    try { await pg.goto('http://v2.test/games/case/index.html?lv=M1&calm=1'); await pg.waitForFunction(() => window.__case, null, { timeout: 60000 });
+      for (const [lv, want] of [['M2', 'type'], ['S1', 'pick'], ['F1', 'order']]) { await pg.evaluate(lv => window.__case.start(lv), lv);
+        for (let n = 0; n < 14 && !got[want]; n++) { await pg.waitForFunction(() => window.__case.state().armed, null, { timeout: 60000 });
+          const c = await pg.evaluate(() => { const s = window.__case.state(), c = s.cur; return { kind: c.kind, it: window.__case.B.item(c.lv, c.i, c.deal), a: window.__case.B.judge(c.lv, c.i, '__').right, r: s.R.right }; });
+          if (c.kind === want) {
+            if (want === 'type') { await pg.keyboard.press('x'); await pg.keyboard.press('Backspace'); for (const ch of c.a) await pg.keyboard.press(ch); await pg.keyboard.press('Enter'); }
+            if (want === 'pick') await pg.keyboard.press(String(c.it.tiles.indexOf(c.a) + 1));
+            if (want === 'order') { for (const p of c.a.split(' | ')) await pg.keyboard.press(String(c.it.parts.indexOf(p) + 1)); await pg.keyboard.press('Enter'); }
+            await pg.waitForTimeout(400); got[want] = (await pg.evaluate(() => window.__case.state().R.right)) === c.r + 1 ? 'right' : 'wrong'; }
+          else await pg.evaluate(() => { const c = window.__case.state().cur; window.__case.send(window.__case.B.judge(c.lv, c.i, '__').right, document.body); });
+          await pg.waitForTimeout(1200); } }
+      if (['type', 'pick', 'order'].every(k => got[k] === 'right')) out.oks.push('Case keyboard: a spelling note typed (with Backspace), a stamp by number and an order by numbers, all judged right');
+      else out.fails.push('Case keyboard: ' + JSON.stringify(got));
+    } catch (e) { out.fails.push('Case keyboard: ' + String(e).slice(0, 200)); }
+    await ctx.close(); }
   return out;
 };
 if (require.main === module) (async () => {
