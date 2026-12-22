@@ -440,5 +440,5 @@ document.addEventListener('click', e => { const g = e.target.closest('[data-go]'
   else if(v==='signout'){ save(true); Store.signOut(); } });
 function fail(e){ app.innerHTML = `<section class="panel"><h2>Something did not load</h2><p>${esc(e&&e.message||e)}</p><div class="row"><button class="gold" onclick="location.reload()">Try again</button></div></section>`; }
 
-Store.onUser(u => { drawAcct(); if(JOIN){ if(u && JOIN.flow[JOIN.i]==='account') JOIN.i++; return joinStep(); } if(!u) welcome(); else if(!BID) startPage().catch(fail); });
+Store.onUser(u => { drawAcct(); if(Store.mode==='school') return u ? startPage().catch(fail) : schoolLost(); if(JOIN){ if(u && JOIN.flow[JOIN.i]==='account') JOIN.i++; return joinStep(); } if(!u) welcome(); else if(!BID) startPage().catch(fail); });
 window.__kriah = {get K(){return K;}, court: ()=>court(), RANKS, rankOf: ()=>K&&rankOf(K), Brain, Store, summaryOf: ()=>K&&summaryOf(K), piecesOf, buildWords, pegRound, traceList, catchPair};

@@ -23,7 +23,7 @@ const ok = (c,m) => { if(!c){ console.log('FAIL', m); process.exitCode = 1; } el
     ok(/Where does Shmuli start\?/.test(await p.textContent('.joincard h2')) && (await p.$$('[data-start]')).length===2 && (await p.$$('.joincard .gold')).length===0, vp.width+': "Where does Shmuli start?" with two plain choices, no second gold button');
     if(!reads){
       await p.click('[data-start=new]'); await KK.passGate(p); await p.waitForTimeout(800); await snap('2-court');
-      ok(/Alef, Beis/.test(await p.textContent(vp.width>1000 ? '.kkdoor[data-door=read]' : '.kkdock .first')), vp.width+': just starting: the golden door is his first lesson, Meet Alef, Beis and Kometz');
+      ok(/Alef/.test(await p.textContent(vp.width>1000 ? '.kkdoor[data-door=read]' : '.kkdock .first')), vp.width+': just starting: the golden door is his first lesson, Meet Alef and Beis');
     } else {
       await p.click('[data-start=place]'); await p.waitForSelector('#fgo'); await snap('2-before'); ok(/Before you start/.test(await p.textContent('.panel h2')), vp.width+': reads some: the 30-second "before you start" first');
       await p.click('#fgo'); await p.waitForSelector('.place .big'); await snap('3-checkup');

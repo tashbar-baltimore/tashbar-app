@@ -147,14 +147,12 @@ hears its stars by `postMessage`. Kingdom lives on another site with another sig
 6. The lesson engine, one land at a time (section 7).
 
 ## HANDOFF (ONE-COURSE, at most 12 lines)
-- Done: this plan (77f0379); the K Kriyah pictures in `art/` (PR #1521, live 17:24 UTC, no Mommy/Bubby); on branch
-  `claude/kriyah-garden-train`: the letter train (`trainPage()`), Find the mistake (`mistakePage()`, Yaakov's train with one
-  wrong car; nothing Hebrew said) Memory match (`memoryPage()`, a letter with its own memory picture) and End partners (`memoryPage('ends')`), each with its ONE-LADDER row, VOICE-LINES lines, play-garden<game>.js, looked at 1366 and 390.
-- Why a side branch: `claude/kriyah-system` is SHIP's PR #1518 (a push restarts its tests). Merge it in once #1518 is live.
-- FOR PRACTICE (pegsPage): `Stage.demo`'s hand outlives round 1 (its check `!!app.querySelector('.pegq')` stays true) and eats the
-  next tap for up to 1.5 s; the new games clear it on any tap (`handOff()` in app-garden.js). Same fix fits pegsPage.
-- Next: Feel the Shape on the Library shelf (three.js size check first), then the 10 storybooks; Dot Builder waits on the sounds.
-- Checked here: play-garden (EXIT 0) with the 4 new games in the ring; GitHub plays the rest when this branch is in a pull request.
-- New voice lines (batch 2, after the 167): train-start, demo-car, demo-carwhich, mistake-start, mistake-found, demo-carwrong,
-  demo-tapwrong, memory-start, demo-card, demo-partner, ends-start, and the plaques "The letter train", "Find the mistake", "Memory match", "End partners".
-- Waits on: HOS QUESTIONS 1-4 (section 6); the rebbe's 25 letter sounds (Sound Match, Hopscotch).
+- Done: steps 1-2 (plan, K Kriyah pictures #1521); step 3 four Garden games (merged by GATE 12-20); **step 4 school mode, 12-22
+  (session_01Ranvkm6S5, branch `claude/vibrant-archimedes-mq6fbd` on kriyah-system b6ae36a)**: `?from=v2` in a frame runs `SchoolStore`
+  (store.js; messages listed there): no Firebase, no sign-in, no readers' gate; a new boy gets only "Where does he start?", then his own
+  gate; every save goes to the 2.0 page under his 2.0 id; "Back to my path" saves, then sends `exit`. Families: no change. Test: play-school.js (both sizes, green).
+- Merge it into `claude/kriyah-system` after GATE's FLOW combine lands (touches store.js, index.html, app-door.js, 1 line each app.js, app-grownups.js).
+- Next (step 5, on `claude/v2-all`): `tools/kriyah-into-v2.js` copies kriah-site/public to `v2/app/kriyah/`; a host page in `v2/app/royal/`
+  frames `kriyah/?from=v2`, answers `hello` with {id,name,grade} and his record; the `kriyahState` get/put action on the 2.0 server; the Kriyah pack in k1.js.
+- FOR GATE/SHIP: play-local fails 4 checks on kriyah-system b6ae36a before this work too (golden door text "Meet Alef and Beis"; placement asks); play-start's door check fixed here.
+- Waits on: HOS QUESTIONS 1-4 (section 6); the rebbe's 25 letter sounds (Sound Match, Hopscotch). Garden next: Feel the Shape, the 10 storybooks.

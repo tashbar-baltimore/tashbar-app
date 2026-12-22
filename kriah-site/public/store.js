@@ -171,7 +171,45 @@ function CloudStore(F, config){
   };
 }
 
+/* ---------- school mode (docs/kriah/INTO-2.0.md section 4): opened inside Tashbar Learning 2.0 as ?from=v2, in its frame ----------
+   His 2.0 sign-in is the only one: no Royal Gate sign-in, no shields to pick, no Google. The 2.0 page tells it who he is and hands it his
+   saved record; every save goes back to the 2.0 page, which keeps it on the 2.0 server under his student id. The record is the same
+   packed record the cloud keeps (state/main), so nothing new is invented about a skill or a lesson. Messages (all carry kk):
+     here -> 2.0: {kk:'hello',v:1}  {kk:'state',v:1,seq,id,S}  {kk:'summary',v:1,id,sum}  {kk:'exit',v:1}
+     2.0 -> here: {kk:'boy',v:1,boy:{id,name,grade},state}      {kk:'saved',v:1,seq,ok,error}
+   Only the 2.0 site (or a test page on this computer) may answer; after it answers, every message goes to it alone. */
+const V2_SITES = ['https://tashbar-learning-v2.web.app', 'https://tashbar-learning-v2.firebaseapp.com'];
+const isV2 = o => V2_SITES.includes(o) || /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(String(o));
+function SchoolStore(win){
+  const host = win.parent && win.parent !== win ? win.parent : null;
+  let me = null, boy = null, st = null, origin = null, seq = 0, gave = false, tries = 0;
+  const waits = {}, users = [], send = m => { if(host) host.postMessage(Object.assign({v:1}, m), origin || '*'); };   // hello carries nothing about him
+  const tell = () => { gave = true; users.forEach(cb => { try{ cb(me); }catch(e){ console.warn(e); } }); };
+  win.addEventListener('message', e => { const m = e.data; if(!m || typeof m !== 'object' || !m.kk || e.source !== host || !isV2(e.origin)) return;
+    if(m.kk === 'boy' && !boy && m.boy && m.boy.id){ origin = e.origin; boy = {id:String(m.boy.id), name:cleanName(m.boy.name) || 'Reader', grade:m.boy.grade != null ? String(m.boy.grade) : null,
+        classId:null, classCode:null, summary:null}; st = m.state || null; me = {uid:'school', name:'Tashbar Learning 2.0', school:true}; tell(); }
+    else if(m.kk === 'saved' && waits[m.seq]){ const w = waits[m.seq]; delete waits[m.seq]; m.ok ? w.ok() : w.no(new Error(m.error || 'the school did not save it')); } });
+  const hello = () => { if(boy) return; if(++tries > 30){ if(!gave) tell(); return; } send({kk:'hello'}); setTimeout(hello, 1000); };   // the 2.0 page may still be loading: say hello for 30 s, then "open it from your path"
+  if(host) setTimeout(hello, 0); else setTimeout(tell, 0);
+  const no = () => Promise.reject(new Error('In school, this is done in Tashbar Learning 2.0.'));
+  return {
+    mode:'school', records:false, canSchool:false, canShare:false,
+    async ready(){ return me; }, user(){ return me; }, onUser(cb){ users.push(cb); if(gave) cb(me); },
+    async signOut(){ send({kk:'exit'}); },
+    async boys(){ return boy ? [boy] : []; },
+    async getState(bid){ const S = unpack(bid === (boy && boy.id) ? st : null); if(boy && boy.grade && !S.grade) S.grade = boy.grade; return S; },
+    putState(bid, S){ if(!boy || bid !== boy.id) return Promise.resolve(); const P = pack(S), n = ++seq; st = P;
+      return new Promise((ok, bad) => { const t = setTimeout(() => { delete waits[n]; bad(new Error('no answer from Tashbar Learning 2.0')); }, 10000);
+        waits[n] = {ok:() => { clearTimeout(t); ok(); }, no:e => { clearTimeout(t); bad(e); }}; send({kk:'state', seq:n, id:boy.id, S:P}); }); },
+    async putSummary(bid, sum){ if(boy && bid === boy.id) send({kk:'summary', id:boy.id, sum:JSON.parse(JSON.stringify(sum || null))}); },
+    addBoy: no, removeBoy: no, joinClass: no, leaveClass: no, addClass: no, shareBoy: no, joinBoy: no,
+    async classes(){ return []; }, async classBoys(){ return []; }, async schools(){ return []; }, async leaveBoy(){},
+    mine(){ return false; }, async library(){ return null; }, async addClip(){}
+  };
+}
+
 const cfg = root.KRIAH_FIREBASE;
-root.KriahStore = (cfg && root.KriahFB) ? CloudStore(root.KriahFB, cfg) : (typeof localStorage!=='undefined' ? LocalStore() : null);
-root.KriahStoreTools = {pack, unpack, newCode, cleanCode, cleanName};
+const fromV2 = typeof location !== 'undefined' && /[?&]from=v2(&|$)/.test(location.search);
+root.KriahStore = fromV2 ? SchoolStore(root) : (cfg && root.KriahFB) ? CloudStore(root.KriahFB, cfg) : (typeof localStorage!=='undefined' ? LocalStore() : null);
+root.KriahStoreTools = {pack, unpack, newCode, cleanCode, cleanName, isV2};
 })(typeof self !== 'undefined' ? self : this);
