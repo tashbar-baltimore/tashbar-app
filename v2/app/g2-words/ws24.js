@@ -7,7 +7,7 @@ WSU({
 "id": "g2-ws24",
 "skill": "I can spell the sound in saw with aw, au, augh, ough, al and all.",
 "builds": "Unit 23: the sounds in moon and book",
-"scene": {"pic": "/pics/g2-draw-c2p2.webp", "alt": "A boy kneels on a stone path and draws a big chalk hawk while a white hare watches", "places": [{"x": 10, "y": 87, "w": 19, "h": 17}, {"x": 30, "y": 87, "w": 19, "h": 17}, {"x": 50, "y": 87, "w": 19, "h": 17}, {"x": 70, "y": 87, "w": 19, "h": 17}, {"x": 90, "y": 87, "w": 19, "h": 17}], "at": {"x": 25, "y": 15, "w": 38}, "grows": {"pieces": ["/pics/ws-w-footprint.webp"], "size": 4, "n": 10, "at": [[12, 96, 0], [18, 92, 0], [24, 96, 0], [30, 92, 0], [36, 96, 0], [42, 92, 0], [48, 96, 0], [54, 92, 0], [60, 96, 0], [66, 92, 0]]}},
+"scene": {"pic": "/pics/g2-draw-c2p2.webp", "alt": "A boy kneels on a stone path and draws a big chalk hawk while a white bunny watches", "places": [{"x": 10, "y": 87, "w": 19, "h": 17}, {"x": 30, "y": 87, "w": 19, "h": 17}, {"x": 50, "y": 87, "w": 19, "h": 17}, {"x": 70, "y": 87, "w": 19, "h": 17}, {"x": 90, "y": 87, "w": 19, "h": 17}], "at": {"x": 25, "y": 15, "w": 38}, "grows": {"pieces": ["/pics/ws-w-footprint.webp"], "size": 4, "n": 10, "at": [[12, 96, 0], [18, 92, 0], [24, 96, 0], [30, 92, 0], [36, 96, 0], [42, 92, 0], [48, 96, 0], [54, 92, 0], [60, 96, 0], [66, 92, 0]]}},
 "today": "The sound in saw: aw, au, all, alk.",
 "reteach": {"way": "all and alk keep their a", "teach": [{"label": "ball", "title": "Say <em>ball</em>.", "parts": ["b", "all"], "notes": ["b.", "all."], "end": "<b>ball</b>."}, {"label": "paw", "title": "Say <em>paw</em>. At the end: aw.", "parts": ["p", "aw"], "notes": ["p.", "aw at the end."], "end": "<b>paw</b>."}]},
 "cue": {
@@ -83,7 +83,7 @@ WSU({
 "jaw": "the part of your face that chews",
 "chalk": "you write on a board with it",
 "small": "not big",
-"paw": "the foot of a cat or a hare",
+"paw": "the foot of a cat or a pet",
 "sought": "went to find"
 },
 "RHY": [
@@ -176,7 +176,7 @@ WSU({
 "text": "Take a <b>walk</b>."
 },
 {
-"text": "The hare lifts a <b>paw</b>."
+"text": "The pet lifts a <b>paw</b>."
 }
 ],
 "point": "<b>Walk</b> has al. <b>Paw</b> has aw. Both say aw."
@@ -271,7 +271,7 @@ WSU({
 "who": "Shmuli",
 "pic": "/pics/ws-bg-park.webp",
 "alt": "A sunny park with a big tree and a bench",
-"text": "We went for a wawk in the park. I drew a hawk on the path with chawk. A hare put its pau on it! We sat on a bench for a pawse. Then we had fish with sawce. At home, I threw my bal.",
+"text": "We went for a wawk in the park. I drew a hawk on the path with chawk. A pet put its pau on it! We sat on a bench for a pawse. Then we had fish with sawce. At home, I threw my bal.",
 "fix": [
 [
 "wawk",

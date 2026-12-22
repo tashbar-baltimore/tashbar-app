@@ -526,6 +526,7 @@
     /* M6 (2026-12-20): lessons that fit a level already built */
     'g1-math/add3n': { game: 'yard', name: 'The Builders’ Yard', skill: 'MATH.OPS.L03.05', lv: 'D7', does: 'add three numbers: find a ten' },
     'g1-math/story': { game: 'yard', name: 'The Builders’ Yard', skill: 'MATH.OPS.L03.06', lv: 'W3', does: 'story orders: add or take away?' },
+    'g3-math/meas3a': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.MEAS.L05.02', lv: 'AA', does: 'area: rows times mats, and a missing side' },   /* L23-G3 2026-12-22: area only (perimeter is per3's AR) */
     'g3-math/per3': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.MEAS.L05.02', lv: 'AR', does: 'area and perimeter' },
     /* M6 (2026-12-20): Level 6 lessons in Sky chapter c8, Level 8 est9 and pyth9 in c11 */
     'g6-math/area7': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.GEO.L07.01', lv: 'AZ', does: 'areas of shapes' },

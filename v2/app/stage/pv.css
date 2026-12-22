@@ -630,3 +630,7 @@ button.pv-cpc:hover,button.pv-cpc:focus{background:rgba(255,231,168,.35)}
 .pv-note li.new{animation:pvnote .8s ease-out}
 @keyframes pvnote{from{background:#ffe27a;transform:scale(1.08)}to{background:transparent;transform:none}}
 @media (max-width:999px),(orientation:portrait){.pv-note{width:40%}.pv-note li{font-size:8.2cqw}}
+/* the rounding line on a board in the scene (pv.js kind 'round' with it.box; L23-G3 2026-12-22) */
+.pv-rboard{position:absolute;box-sizing:border-box;background:rgba(255,248,232,.94);border:3px solid #b98a4e;border-radius:14px;box-shadow:0 4px 10px rgba(0,0,0,.3);display:flex;align-items:center}
+.pv-rboard{min-height:128px}.pv-rboard .rline{flex:1;margin:4px 40px 0;height:118px}.pv-rboard .rt b{font-size:20px}
+@media (max-width:600px){.pv-rboard{min-height:122px}.pv-rboard .rline{margin:2px 30px 0;height:116px}.pv-rboard .rt b{font-size:16px}.pv-rboard .rhalf span{font-size:12px}.pv-rboard .rdot span{font-size:18px}}

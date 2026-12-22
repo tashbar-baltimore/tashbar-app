@@ -1,19 +1,21 @@
 /* v2/app/g3-math/est1.js: Grade 3 Math, Unit 2, Lesson 8, from 1.0 MATH.PV.L04.01 ("Round to the nearest 10 or 100").
    I can round a number to the nearest ten or hundred. Builds on Grade 2 place value (g2-math num1: numbers on a line) and times5 (tens).
    Story: Rabbi Toledano's class collects cans for families before Yom Tov. New kind `round` (pv.js): he puts the number on the line, then taps the nearer end.
+   Scene (S1, seat L23-G3 2026-12-22): the can drive classroom; the line hangs on the wall in the picture, and each first-try right answer puts a can in the big box (drawn cans, scene.draw).
    Big moment: round each class's cans for the report; a wrong end shows how far each end is. Template: docs/v2-g2-math/LESSON-TEMPLATE.md. */
 (function () {
   var R = PV.rnd;
   var PIC = { scene: '/pics/read-comp-food-drive.webp', eli: '/pics/core-f-cast-eli.webp', shmuli: '/pics/core-f-cast-shmuli.webp', avi: '/pics/core-f-cast-avi.webp' };
+  var BOX = [14, 2, 86, 23];   /* the rounding line hangs on the classroom wall in the scene (pv.js 'round' with box; S1) */
   var near10 = function (v) { return Math.floor(v / 10) * 10 + (v % 10 >= 5 ? 10 : 0); }, near100 = function (v) { return Math.floor(v / 100) * 100 + (v % 100 >= 50 ? 100 : 0); };
   var I = {
     ten: function (v, nop) { v = v || (R(1, 9) * 10 + PV.pick([1, 2, 3, 4, 6, 7, 8, 9])); var lo = Math.floor(v / 10) * 10, n = near10(v);
-      return { kind: 'round', v: v, lo: lo, st: 1, n: n, nop: !!nop, say: 'Round ' + v + ' to the nearest ten.', short: v + ' → ten',
+      return { kind: 'round', act: true, box: BOX, v: v, lo: lo, st: 1, n: n, nop: !!nop, say: 'Round ' + v + ' to the nearest ten.', short: v + ' → ten',
         why: v + ' is ' + (v - lo) + ' from ' + lo + ' and ' + (lo + 10 - v) + ' from ' + (lo + 10) + '. <b>' + n + '</b>.' }; },
-    half: function (nop) { var v = R(1, 9) * 10 + 5, lo = v - 5; return { kind: 'round', v: v, lo: lo, st: 1, n: lo + 10, nop: !!nop, say: 'Round ' + v + ' to the nearest ten.', short: v + ' → ten',
+    half: function (nop) { var v = R(1, 9) * 10 + 5, lo = v - 5; return { kind: 'round', act: true, box: BOX, v: v, lo: lo, st: 1, n: lo + 10, nop: !!nop, say: 'Round ' + v + ' to the nearest ten.', short: v + ' → ten',
       why: v + ' is right at halfway. Halfway rounds up: <b>' + (lo + 10) + '</b>.' }; },
     hund: function (v) { v = v || (R(1, 8) * 100 + R(1, 9) * 10 + R(0, 9)); if (Math.floor(v / 10) % 10 === 5 && v % 10 === 0) v++; var lo = Math.floor(v / 100) * 100, n = near100(v), t = Math.floor(v / 10) % 10;
-      return { kind: 'round', v: v, lo: lo, st: 10, n: n, nop: true, say: 'Round ' + v + ' to the nearest hundred.', short: v + ' → hundred',
+      return { kind: 'round', act: true, box: BOX, v: v, lo: lo, st: 10, n: n, nop: true, say: 'Round ' + v + ' to the nearest hundred.', short: v + ' → hundred',
         why: 'The tens digit is ' + t + '. ' + (t >= 5 ? '5 or more rounds up' : '0 to 4 rounds down') + ': <b>' + n + '</b>.' }; },
     rounds: function (T) { T = T || PV.pick([30, 50, 70, 80]); var find = PV.pick([[T - 5, T - 3, T + 2, T + 4], [T - 4, T - 2, T + 1, T + 3], [T - 5, T - 1, T + 3, T + 4]]), near = [T - 6, T + 5, T - 8, T + 7];
       var cards = find.concat(near).map(String).sort(function () { return Math.random() - .5; });
@@ -116,5 +118,12 @@
       '<div class="home"><b>At home:</b> count the cans in your kitchen. About how many, to the nearest ten?</div>');
     window.__pv.done = true;
   } });
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [['/pics/plain-tin-can.webp', 'A plain metal can standing on a table']], id: 'g3-est1', skill: 'I can round a number to the nearest ten or hundred.', builds: 'Numbers on a number line, and times tens', grower: { label: 'Cans counted', slots: 40 }, screens: S }); });
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, scene: { pic: PIC.scene, alt: 'Boys pack cans and boxes of pasta into cardboard boxes while their rebbe tapes one shut',
+    /* every first-try right answer puts a can in the big box */
+    grows: { drawn: true },   /* the cans are drawn by draw() below (no picture pieces) */
+    draw: function (grew) { var k = Math.min(18, STAGE.state ? STAGE.state().filled : 0), h = '', C = ['#c0392b', '#2e7a3c', '#d4a017'];
+      for (var i = 0; i < k; i++) { var row = Math.floor(i / 9), x = 38 + (i % 9) * 3.6 + row * 1.8, y = 79 - row * 6;
+        h += '<span class="' + (grew && i === k - 1 ? 'pv-piece new' : 'pv-piece') + '" style="left:' + x + '%;top:' + y + '%;width:3.2%;height:7%;transform:translate(-50%,-50%);border-radius:3px/6px;' +
+          'background:linear-gradient(90deg,#8d9096,#e8e9ec 40%,#9a9ca1);box-shadow:inset 0 -6px 0 ' + C[i % 3] + ',inset 0 6px 0 ' + C[i % 3] + ',0 2px 3px rgba(0,0,0,.35)"></span>'; }
+      return h; } }, photos: [['/pics/plain-tin-can.webp', 'A plain metal can standing on a table']], id: 'g3-est1', skill: 'I can round a number to the nearest ten or hundred.', builds: 'Numbers on a number line, and times tens', grower: { label: 'Cans counted', slots: 40 }, screens: S }); });
 })();

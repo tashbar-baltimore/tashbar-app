@@ -805,6 +805,9 @@
     if (it.kind === 'round') {   /* rounding: put it.v on the line (tap its tick), then tap the nearer end; it.st = tick step (1 or 10), it.lo..it.lo+10*st; it.nop = the dot is already placed */
       var rs = it.st || 1, rlo = it.lo, rhi = rlo + 10 * rs, placed = !!it.nop, rpos = function (v) { return (v - rlo) / (rhi - rlo) * 100; };
       PV.show(sc, head + STAGE.say(it.say) + (it.show || '') + '<div class="rline' + (rhi >= 10000 ? ' bigr' : '') + '" id="rln"></div><div class="runline" id="rl"></div>');
+      if (it.box && $('#pvspots')) {   /* on the scene (L23-G3 2026-12-22, check S1): the line hangs on a board in the picture, it.box = [x0, y0, x1, y1] in % of the scene */
+        var rb = it.box, rln0 = $('#rln'); $('#pvspots').innerHTML = '<div class="pv-rboard" style="left:' + rb[0] + '%;top:' + rb[1] + '%;width:' + (rb[2] - rb[0]) + '%;height:' + (rb[3] - rb[1]) + '%"></div>';
+        $('#pvspots .pv-rboard').appendChild(rln0); if ($('#pvsc')) $('#pvsc').classList.add('asking'); }
       var drawR = function () {
         var h = '<div class="rbar"></div><div class="rhalf" style="left:' + rpos(rlo + 5 * rs) + '%"><span>halfway</span></div>';
         for (var i = 0; i <= 10; i++) { var v = rlo + i * rs, end = i === 0 || i === 10;

@@ -50,7 +50,7 @@ WSU({
 "CLUE": {
 "dug": "made a hole in the ground",
 "huge": "so big",
-"cub": "a young fox",
+"cub": "a fox that is not big yet",
 "plum": "you can eat it; it has a pit",
 "must": "have to",
 "fuse": "join two things"
