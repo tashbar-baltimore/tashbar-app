@@ -207,7 +207,7 @@
      "q": "Why does the narrator's line matter for the rest of the scene?",
      "choices": [
       "We know nothing was stolen, so the alarm is a mistake",
-      "It tells us which boy stole the trophy",
+      "It tells us which one of the boys took the trophy away",
       "It explains why the boys lost the game"
      ],
      "answer": "We know nothing was stolen, so the alarm is a mistake",
@@ -280,7 +280,7 @@
      "q": "How does Berl's answer change the direction of the scene?",
      "choices": [
       "Gedalya could not have done it, so they must look elsewhere",
-      "It proves that Berl is the one who left the gate open",
+      "It proves that Berl himself is the one who left the gate open",
       "It shows that the goats got out at eleven"
      ],
      "answer": "Gedalya could not have done it, so they must look elsewhere",
@@ -471,7 +471,7 @@
       "q": "What does Berel's answer reveal about him?",
       "choices": [
        "He is kind to a newcomer because he knows how it feels",
-       "He is too shy to go along with the joke",
+       "He is too shy and quiet to go along with Eliezer's joke",
        "He forgot which room the class is in"
       ],
       "answer": "He is kind to a newcomer because he knows how it feels",

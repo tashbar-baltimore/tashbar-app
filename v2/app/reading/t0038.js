@@ -1,7 +1,7 @@
 /* v2/app/reading/t0038.js: Reading Grade 3, Review Room T-0038 (version 4) on the shared stage.
    MADE BY docs/v2-all/program/rr2stage.js from review-room/lessons/T-0038.json: do not edit here; change the Review Room file and run it again.
    Player: rd-room.js (seat RD-CORE). */
-RDR({
+RDR(Object.assign({ code: 'RDG.RR0038.L03', game: { game: 'word-tower', skill: 'RDG.RR0038.L03' } }, {
  "id": "rd-t0038",
  "rr": "T-0038",
  "version": 4,
@@ -575,7 +575,7 @@ RDR({
      "choices": [
       "The baby can't go out to get food",
       "The worms are too big to eat",
-      "The baby's beak is shut tight"
+      "The baby's beak is shut too tight to eat"
      ],
      "answer": "The baby can't go out to get food",
      "proof": [
@@ -661,4 +661,4 @@ RDR({
    }
   }
  ]
-});
+}));

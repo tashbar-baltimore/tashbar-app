@@ -1,7 +1,7 @@
 /* v2/app/reading/t0047.js: Reading Grade 5, Review Room T-0047 (version 5) on the shared stage.
    MADE BY docs/v2-all/program/rr2stage.js from review-room/lessons/T-0047.json: do not edit here; change the Review Room file and run it again.
    Player: rd-room.js (seat RD-CORE). */
-RDR({
+RDR(Object.assign({ code: 'RDG.RR0047.L05', game: { game: 'word-tower', skill: 'RDG.RR0047.L05' } }, {
  "id": "rd-t0047",
  "rr": "T-0047",
  "version": 5,
@@ -164,7 +164,7 @@ RDR({
      "choices": [
       "We see a coat far too big, and it is funny.",
       "It shows his little brother felt sad.",
-      "It shows the coat fit Yossi just right."
+      "It shows the coat fit Yossi just right, not too big."
      ],
      "answer": "We see a coat far too big, and it is funny.",
      "proof": [
@@ -640,4 +640,4 @@ RDR({
    }
   }
  ]
-});
+}));

@@ -1,7 +1,7 @@
 /* v2/app/reading/t0042.js: Reading Grade 7, Review Room T-0042 (version 5) on the shared stage.
    MADE BY docs/v2-all/program/rr2stage.js from review-room/lessons/T-0042.json: do not edit here; change the Review Room file and run it again.
    Player: rd-room.js (seat RD-CORE). */
-RDR({
+RDR(Object.assign({ code: 'RDG.RR0042.L07', game: { game: 'word-tower', skill: 'RDG.RR0042.L07' } }, {
  "id": "rd-t0042",
  "rr": "T-0042",
  "version": 5,
@@ -688,7 +688,7 @@ RDR({
      "choices": [
       "As something that spoils their plans",
       "As a chance to splash in puddles",
-      "As good weather for a ball game"
+      "As good weather for playing a ball game"
      ],
      "answer": "As something that spoils their plans",
      "proof": [
@@ -724,7 +724,7 @@ RDR({
      "q": "Which part of the setting creates the problem?",
      "choices": [
       "Very hot weather that empties the fountain",
-      "Two hundred boys at the kitchen door",
+      "Two hundred boys waiting in line at the kitchen door",
       "The ball field far from the kitchen"
      ],
      "answer": "Very hot weather that empties the fountain",
@@ -737,4 +737,4 @@ RDR({
    }
   }
  ]
-});
+}));

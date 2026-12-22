@@ -1,7 +1,7 @@
 /* v2/app/reading/t0041.js: Reading Grade 6, Review Room T-0041 (version 5) on the shared stage.
    MADE BY docs/v2-all/program/rr2stage.js from review-room/lessons/T-0041.json: do not edit here; change the Review Room file and run it again.
    Player: rd-room.js (seat RD-CORE). */
-RDR({
+RDR(Object.assign({ code: 'RDG.RR0041.L06', game: { game: 'word-tower', skill: 'RDG.RR0041.L06' } }, {
  "id": "rd-t0041",
  "rr": "T-0041",
  "version": 5,
@@ -695,4 +695,4 @@ RDR({
    }
   }
  ]
-});
+}));

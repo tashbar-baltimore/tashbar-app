@@ -1,7 +1,7 @@
 /* v2/app/reading/t0040.js: Reading Grade 5, Review Room T-0040 (version 4) on the shared stage.
    MADE BY docs/v2-all/program/rr2stage.js from review-room/lessons/T-0040.json: do not edit here; change the Review Room file and run it again.
    Player: rd-room.js (seat RD-CORE). */
-RDR({
+RDR(Object.assign({ code: 'RDG.RR0040.L05', game: { game: 'word-tower', skill: 'RDG.RR0040.L05' } }, {
  "id": "rd-t0040",
  "rr": "T-0040",
  "version": 4,
@@ -129,7 +129,7 @@ RDR({
      "q": "What does Coach Levi care about most?",
      "choices": [
       "How his team played the game",
-      "How full the gym was",
+      "How full the gym was with all the fathers",
       "How sore his voice got"
      ],
      "answer": "How his team played the game",
@@ -256,7 +256,7 @@ RDR({
      "q": "Which fact do two of the accounts share?",
      "choices": [
       "Houses lost electricity.",
-      "A tree fell down.",
+      "A tree fell down near the street.",
       "Twelve men came."
      ],
      "answer": "Houses lost electricity.",
@@ -706,4 +706,4 @@ RDR({
    }
   }
  ]
-});
+}));

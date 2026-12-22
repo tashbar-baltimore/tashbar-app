@@ -1,7 +1,7 @@
 /* v2/app/reading/t0033.js: Reading Grade 5, Review Room T-0033 (version 4) on the shared stage.
    MADE BY docs/v2-all/program/rr2stage.js from review-room/lessons/T-0033.json: do not edit here; change the Review Room file and run it again.
    Player: rd-room.js (seat RD-CORE). */
-RDR({
+RDR(Object.assign({ code: 'RDG.RR0033.L05', game: { game: 'word-tower', skill: 'RDG.RR0033.L05' } }, {
  "id": "rd-t0033",
  "rr": "T-0033",
  "version": 4,
@@ -403,7 +403,7 @@ RDR({
      "q": "What job does the last stanza do?",
      "choices": [
       "It turns it around: a neighbor brings what they need.",
-      "It sets the scene: the snow and the roads.",
+      "It sets the scene: the snow, the roads and the empty bakery.",
       "It tells that the bakery opened again."
      ],
      "answer": "It turns it around: a neighbor brings what they need.",
@@ -530,7 +530,7 @@ RDR({
       "q": "What job does stanza 2 do?",
       "choices": [
        "It turns things around: the sun comes out.",
-       "It tells more about the rain.",
+       "It tells more about the rain that would not stop.",
        "It sets the scene: when and where."
       ],
       "answer": "It turns things around: the sun comes out.",
@@ -765,4 +765,4 @@ RDR({
    }
   }
  ]
-});
+}));

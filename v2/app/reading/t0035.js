@@ -1,7 +1,7 @@
 /* v2/app/reading/t0035.js: Reading Grade 7, Review Room T-0035 (version 4) on the shared stage.
    MADE BY docs/v2-all/program/rr2stage.js from review-room/lessons/T-0035.json: do not edit here; change the Review Room file and run it again.
    Player: rd-room.js (seat RD-CORE). */
-RDR({
+RDR(Object.assign({ code: 'RDG.RR0035.L07', game: { game: 'word-tower', skill: 'RDG.RR0035.L07' } }, {
  "id": "rd-t0035",
  "rr": "T-0035",
  "version": 4,
@@ -141,7 +141,7 @@ RDR({
      "choices": [
       "It sets up the bigger plan the text will explain next.",
       "It proves the soil works.",
-      "It retells that one seed grew."
+      "It retells that the one bean seed our class planted grew well."
      ],
      "answer": "It sets up the bigger plan the text will explain next.",
      "proof": [
@@ -190,7 +190,7 @@ RDR({
      "choices": [
       "Two things that make the job hard",
       "How small the porch is",
-      "That the wind is gentle up there"
+      "That the wind is soft and gentle up there"
      ],
      "answer": "Two things that make the job hard",
      "proof": [
@@ -234,7 +234,7 @@ RDR({
      "choices": [
       "To name the one who will fix the troubles",
       "To show the roof was new",
-      "To show that Reb Shmuel goes to our shul"
+      "To show that Reb Shmuel is a man who goes to our shul"
      ],
      "answer": "To name the one who will fix the troubles",
      "proof": [
@@ -311,7 +311,7 @@ RDR({
      "choices": [
       "To explain why the secret makes the contest fair",
       "To say there were two judges",
-      "To show the judges knew every baker's cake"
+      "To show the judges knew who baked every single cake"
      ],
      "answer": "To explain why the secret makes the contest fair",
      "proof": [
@@ -350,7 +350,7 @@ RDR({
      "choices": [
       "How many people helped with the big job",
       "That only the fathers helped",
-      "That one boy did all the learning"
+      "That just one boy did all the learning for the siyum"
      ],
      "answer": "How many people helped with the big job",
      "proof": [
@@ -391,7 +391,7 @@ RDR({
      "choices": [
       "It gives the reply to what Moshe wondered.",
       "It tells how long he waited.",
-      "It shows the feeder brought no birds."
+      "It shows the new feeder brought no birds at all."
      ],
      "answer": "It gives the reply to what Moshe wondered.",
      "proof": [
@@ -672,7 +672,7 @@ RDR({
      "choices": [
       "As something that spoils their plans",
       "As a chance to splash in puddles",
-      "As good weather for a ball game"
+      "As good weather for playing a ball game"
      ],
      "answer": "As something that spoils their plans",
      "proof": [
@@ -708,7 +708,7 @@ RDR({
      "q": "Which part of the setting creates the problem?",
      "choices": [
       "Very hot weather that empties the fountain",
-      "Two hundred boys at the kitchen door",
+      "Two hundred boys waiting in line at the kitchen door",
       "The ball field far from the kitchen"
      ],
      "answer": "Very hot weather that empties the fountain",
@@ -759,4 +759,4 @@ RDR({
    }
   }
  ]
-});
+}));

@@ -458,7 +458,7 @@
      "q": "What job does the last stanza do?",
      "choices": [
       "It turns it around: a neighbor brings what they need.",
-      "It sets the scene: the snow and the roads.",
+      "It sets the scene: the snow, the roads and the empty bakery.",
       "It tells that the bakery opened again."
      ],
      "answer": "It turns it around: a neighbor brings what they need.",
@@ -585,7 +585,7 @@
       "q": "What job does stanza 2 do?",
       "choices": [
        "It turns things around: the sun comes out.",
-       "It tells more about the rain.",
+       "It tells more about the rain that would not stop.",
        "It sets the scene: when and where."
       ],
       "answer": "It turns things around: the sun comes out.",

@@ -1,7 +1,7 @@
 /* v2/app/reading/t0004.js: Reading Grade 5, Review Room T-0004 (version 9) on the shared stage.
    MADE BY docs/v2-all/program/rr2stage.js from review-room/lessons/T-0004.json: do not edit here; change the Review Room file and run it again.
    Player: rd-room.js (seat RD-CORE). */
-RDR({
+RDR(Object.assign({ code: 'RDG.RR0004.L05', game: { game: 'word-tower', skill: 'RDG.RR0004.L05' } }, {
  "id": "rd-t0004",
  "rr": "T-0004",
  "version": 9,
@@ -227,7 +227,7 @@ RDR({
      "q": "How does the class feel when Rebbe reads the note?",
      "choices": [
       "Worried that the news is bad",
-      "Bored and ready for recess",
+      "Bored and waiting to go out to recess",
       "Excited about a class trip"
      ],
      "answer": "Worried that the news is bad",
@@ -263,7 +263,7 @@ RDR({
      "choices": [
       "Nervous about what the doctor will say",
       "Happy to have a day off from work",
-      "Calm, because the visit is small"
+      "Calm, because he knows nothing is wrong at all"
      ],
      "answer": "Nervous about what the doctor will say",
      "proof": [
@@ -300,7 +300,7 @@ RDR({
      "q": "Where will the boys sleep tonight?",
      "choices": [
       "Here in the gym, not in their own beds",
-      "At home in their own beds",
+      "At home in their own beds, after the bus drives them",
       "On the bus, driving all night"
      ],
      "answer": "Here in the gym, not in their own beds",
@@ -538,7 +538,7 @@ RDR({
      "q": "What is a kayak?",
      "choices": [
       "A slim boat you paddle.",
-      "A big ship with sails.",
+      "A big ship with tall sails.",
       "A lake in the woods."
      ],
      "answer": "A slim boat you paddle.",
@@ -626,4 +626,4 @@ RDR({
    }
   }
  ]
-});
+}));

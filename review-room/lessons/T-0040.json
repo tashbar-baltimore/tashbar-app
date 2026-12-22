@@ -204,7 +204,7 @@
      "q": "What does Coach Levi care about most?",
      "choices": [
       "How his team played the game",
-      "How full the gym was",
+      "How full the gym was with all the fathers",
       "How sore his voice got"
      ],
      "answer": "How his team played the game",
@@ -331,7 +331,7 @@
      "q": "Which fact do two of the accounts share?",
      "choices": [
       "Houses lost electricity.",
-      "A tree fell down.",
+      "A tree fell down near the street.",
       "Twelve men came."
      ],
      "answer": "Houses lost electricity.",

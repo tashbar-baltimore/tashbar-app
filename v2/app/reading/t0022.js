@@ -1,7 +1,7 @@
 /* v2/app/reading/t0022.js: Reading Grade 8, Review Room T-0022 (version 4) on the shared stage.
    MADE BY docs/v2-all/program/rr2stage.js from review-room/lessons/T-0022.json: do not edit here; change the Review Room file and run it again.
    Player: rd-room.js (seat RD-CORE). */
-RDR({
+RDR(Object.assign({ code: 'RDG.RR0022.L08', game: { game: 'word-tower', skill: 'RDG.RR0022.L08' } }, {
  "id": "rd-t0022",
  "rr": "T-0022",
  "version": 4,
@@ -159,7 +159,7 @@ RDR({
      "q": "Why does the narrator's line matter for the rest of the scene?",
      "choices": [
       "We know nothing was stolen, so the alarm is a mistake",
-      "It tells us which boy stole the trophy",
+      "It tells us which one of the boys took the trophy away",
       "It explains why the boys lost the game"
      ],
      "answer": "We know nothing was stolen, so the alarm is a mistake",
@@ -232,7 +232,7 @@ RDR({
      "q": "How does Berl's answer change the direction of the scene?",
      "choices": [
       "Gedalya could not have done it, so they must look elsewhere",
-      "It proves that Berl is the one who left the gate open",
+      "It proves that Berl himself is the one who left the gate open",
       "It shows that the goats got out at eleven"
      ],
      "answer": "Gedalya could not have done it, so they must look elsewhere",
@@ -423,7 +423,7 @@ RDR({
       "q": "What does Berel's answer reveal about him?",
       "choices": [
        "He is kind to a newcomer because he knows how it feels",
-       "He is too shy to go along with the joke",
+       "He is too shy and quiet to go along with Eliezer's joke",
        "He forgot which room the class is in"
       ],
       "answer": "He is kind to a newcomer because he knows how it feels",
@@ -641,4 +641,4 @@ RDR({
    }
   }
  ]
-});
+}));

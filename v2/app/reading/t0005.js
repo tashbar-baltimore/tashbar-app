@@ -1,7 +1,7 @@
 /* v2/app/reading/t0005.js: Reading Grade 7, Review Room T-0005 (version 7) on the shared stage.
    MADE BY docs/v2-all/program/rr2stage.js from review-room/lessons/T-0005.json: do not edit here; change the Review Room file and run it again.
    Player: rd-room.js (seat RD-CORE). */
-RDR({
+RDR(Object.assign({ code: 'RDG.RR0005.L07', game: { game: 'word-tower', skill: 'RDG.RR0005.L07' } }, {
  "id": "rd-t0005",
  "rr": "T-0005",
  "version": 7,
@@ -192,7 +192,7 @@ RDR({
      "q": "Which of these is stated directly in the text, with nothing to infer?",
      "choices": [
       "Abba wants to know if the back door is locked",
-      "Ima forgot to lock the door",
+      "Ima forgot to lock the back door before she left",
       "Abba is angry at Ima for being late"
      ],
      "answer": "Abba wants to know if the back door is locked",
@@ -264,7 +264,7 @@ RDR({
      "q": "What can you infer about why Shloimy gives the cake away?",
      "choices": [
       "He thinks his brother needs it more",
-      "He does not like this kind of cake",
+      "He does not like this kind of cake very much",
       "Ima told him he has to share it"
      ],
      "answer": "He thinks his brother needs it more",
@@ -539,7 +539,7 @@ RDR({
       "q": "What can you infer about the boy?",
       "choices": [
        "He does not have enough money",
-       "He does not like the bakery",
+       "He does not like the bread at this bakery",
        "He is waiting for his father"
       ],
       "answer": "He does not have enough money",
@@ -775,4 +775,4 @@ RDR({
    }
   }
  ]
-});
+}));

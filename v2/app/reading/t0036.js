@@ -1,7 +1,7 @@
 /* v2/app/reading/t0036.js: Reading Grade 8, Review Room T-0036 (version 2) on the shared stage.
    MADE BY docs/v2-all/program/rr2stage.js from review-room/lessons/T-0036.json: do not edit here; change the Review Room file and run it again.
    Player: rd-room.js (seat RD-CORE). */
-RDR({
+RDR(Object.assign({ code: 'RDG.RR0036.L08', game: { game: 'word-tower', skill: 'RDG.RR0036.L08' } }, {
  "id": "rd-t0036",
  "rr": "T-0036",
  "version": 2,
@@ -182,7 +182,7 @@ RDR({
      "choices": [
       "Warning signs that came before",
       "When the ceiling fell in",
-      "That Abba's patch worked"
+      "That Abba's patch fixed the brown spot"
      ],
      "answer": "Warning signs that came before",
      "proof": [
@@ -220,7 +220,7 @@ RDR({
      "q": "How does the second sentence build on the first?",
      "choices": [
       "It shows how the tent's material led to the damage.",
-      "It says the tent was made of plastic.",
+      "It says again that the tent was made of thin plastic.",
       "It shows the plastic held strong."
      ],
      "answer": "It shows how the tent's material led to the damage.",
@@ -302,7 +302,7 @@ RDR({
      "choices": [
       "A comparison, with the results saved for later",
       "The ending of both stories",
-      "That only one brother got a puppy"
+      "That only one of the two brothers got a puppy last spring"
      ],
      "answer": "A comparison, with the results saved for later",
      "proof": [
@@ -346,7 +346,7 @@ RDR({
      "q": "Why tell it in order, step by step?",
      "choices": [
       "So you see one choice lead to what followed",
-      "To show Dovi was told to take a coat",
+      "To show that Dovi was told to take his coat when he went out",
       "To show the weather was warm"
      ],
      "answer": "So you see one choice lead to what followed",
@@ -389,7 +389,7 @@ RDR({
      "choices": [
       "To make the difference between them stand out",
       "To show both teams lost",
-      "To say the first team practiced once"
+      "To say the first team practiced only once, on game day"
      ],
      "answer": "To make the difference between them stand out",
      "proof": [
@@ -554,7 +554,7 @@ RDR({
       "choices": [
        "It puts you inside a scene from the past.",
        "It asks a question and answers it.",
-       "It describes the smoky fire first."
+       "It describes the smoky fire first, before anything else."
       ],
       "answer": "It puts you inside a scene from the past.",
       "proof": [
@@ -827,4 +827,4 @@ RDR({
    }
   }
  ]
-});
+}));

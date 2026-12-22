@@ -1,7 +1,7 @@
 /* v2/app/reading/t0031.js: Reading Grade 3, Review Room T-0031 (version 4) on the shared stage.
    MADE BY docs/v2-all/program/rr2stage.js from review-room/lessons/T-0031.json: do not edit here; change the Review Room file and run it again.
    Player: rd-room.js (seat RD-CORE). */
-RDR({
+RDR(Object.assign({ code: 'RDG.RR0031.L03', game: { game: 'word-tower', skill: 'RDG.RR0031.L03' } }, {
  "id": "rd-t0031",
  "rr": "T-0031",
  "version": 4,
@@ -160,7 +160,7 @@ RDR({
      "q": "Why can't we see the grass in the morning?",
      "choices": [
       "A thick white layer covers it",
-      "The grass died in the night",
+      "The grass died in the cold of the night",
       "It is too dark to see it"
      ],
      "answer": "A thick white layer covers it",
@@ -236,7 +236,7 @@ RDR({
      "choices": [
       "It shows what was inside the plain rock",
       "It tells about a different rock",
-      "It says the river washed the rock"
+      "It says the river washed the gray off the rock"
      ],
      "answer": "It shows what was inside the plain rock",
      "proof": [
@@ -272,7 +272,7 @@ RDR({
      "choices": [
       "Nuts the squirrel forgot start to grow",
       "The squirrel plants trees on purpose",
-      "The squirrel eats every nut it buries"
+      "The squirrel eats every single nut that it buries"
      ],
      "answer": "Nuts the squirrel forgot start to grow",
      "proof": [
@@ -308,7 +308,7 @@ RDR({
      "choices": [
       "He gives it a drink each day",
       "A green shoot comes up",
-      "He picks a cup for the seed"
+      "He picks out a big cup for the bean seed"
      ],
      "answer": "He gives it a drink each day",
      "proof": [
@@ -435,7 +435,7 @@ RDR({
       "choices": [
        "The baby can't go out to get food",
        "The worms are too big to eat",
-       "The baby's beak is shut tight"
+       "The baby's beak is shut too tight to eat"
       ],
       "answer": "The baby can't go out to get food",
       "proof": [
@@ -694,4 +694,4 @@ RDR({
    }
   }
  ]
-});
+}));

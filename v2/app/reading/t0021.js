@@ -1,7 +1,7 @@
 /* v2/app/reading/t0021.js: Reading Grade 7, Review Room T-0021 (version 5) on the shared stage.
    MADE BY docs/v2-all/program/rr2stage.js from review-room/lessons/T-0021.json: do not edit here; change the Review Room file and run it again.
    Player: rd-room.js (seat RD-CORE). */
-RDR({
+RDR(Object.assign({ code: 'RDG.RR0021.L07', game: { game: 'word-tower', skill: 'RDG.RR0021.L07' } }, {
  "id": "rd-t0021",
  "rr": "T-0021",
  "version": 5,
@@ -153,7 +153,7 @@ RDR({
      "q": "What does the smooth snow tell the shammes?",
      "choices": [
       "No one has used the back door since the snow fell.",
-      "Someone cleaned the steps early in the morning.",
+      "Someone swept the steps clean early in the morning.",
       "The back door is locked for the whole week."
      ],
      "answer": "No one has used the back door since the snow fell.",
@@ -189,7 +189,7 @@ RDR({
      "q": "Why will the shed door not open?",
      "choices": [
       "Rain and a cold night froze the wood solid.",
-      "Someone nailed it shut after the rain.",
+      "Someone nailed the door shut after all the rain.",
       "The old wood fell apart in the rain."
      ],
      "answer": "Rain and a cold night froze the wood solid.",
@@ -230,7 +230,7 @@ RDR({
      "q": "What does Yehuda's work on the ice show about him?",
      "choices": [
       "He keeps helping even when it is cold and hard.",
-      "He wants to skate on the pond all day.",
+      "He wants to stay out and skate on the pond all day.",
       "He is angry at the little boys."
      ],
      "answer": "He keeps helping even when it is cold and hard.",
@@ -269,7 +269,7 @@ RDR({
      "choices": [
       "It canceled the trip, so they stayed in school.",
       "It sent the class on a longer trip.",
-      "It made the teacher cancel the board games."
+      "It made the teacher cancel the board games in class."
      ],
      "answer": "It canceled the trip, so they stayed in school.",
      "proof": [
@@ -307,7 +307,7 @@ RDR({
      "choices": [
       "The muddy walk takes longer than the time left.",
       "He is too tired to walk to the stop.",
-      "The bus stop is closed because of the mud."
+      "The bus stop is closed today because of all the mud."
      ],
      "answer": "The muddy walk takes longer than the time left.",
      "proof": [
@@ -419,7 +419,7 @@ RDR({
      "q": "How does Yankel feel at the end, and why?",
      "choices": [
       "Cheerful: the cocoa and laughing cheered him up.",
-      "Upset: he is still angry about the loss.",
+      "Upset: he is still angry that his team lost the game.",
       "Cold: the rain made him want to go home."
      ],
      "answer": "Cheerful: the cocoa and laughing cheered him up.",
@@ -542,7 +542,7 @@ RDR({
       "q": "Which part of the setting creates the problem?",
       "choices": [
        "Very hot weather that empties the fountain",
-       "Two hundred boys at the kitchen door",
+       "Two hundred boys waiting in line at the kitchen door",
        "The ball field far from the kitchen"
       ],
       "answer": "Very hot weather that empties the fountain",
@@ -811,4 +811,4 @@ RDR({
    }
   }
  ]
-});
+}));

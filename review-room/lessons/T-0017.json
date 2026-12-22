@@ -185,7 +185,7 @@
      "q": "Why does Eli stand on his chair?",
      "choices": [
       "Someone blocks his view of the Torah",
-      "He wants to talk to the tall man",
+      "He wants to talk to the tall man in front of him",
       "He wants to be as tall as the man"
      ],
      "answer": "Someone blocks his view of the Torah",
@@ -313,7 +313,7 @@
      "q": "What does Chaim want?",
      "choices": [
       "To save the lettuce from the rabbits",
-      "To plant more lettuce in the garden",
+      "To plant more rows of lettuce in the garden",
       "To feed the rabbits some lettuce"
      ],
      "answer": "To save the lettuce from the rabbits",
@@ -353,7 +353,7 @@
      "q": "Why is Meir against the hose?",
      "choices": [
       "He does not want the cat to get sick.",
-      "He wants to use the hose himself.",
+      "He wants to use the hose on the cat himself.",
       "He is afraid Rafi will get wet."
      ],
      "answer": "He does not want the cat to get sick.",

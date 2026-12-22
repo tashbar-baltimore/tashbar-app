@@ -474,7 +474,7 @@
      "q": "When does the dog bark?",
      "choices": [
       "When the mailman comes",
-      "On Mondays",
+      "Every day, even when no mail comes",
       "All day long"
      ],
      "answer": "When the mailman comes",
@@ -602,7 +602,7 @@
       "q": "What does Abba know about the milk?",
       "choices": [
        "It is new from today.",
-       "It is old.",
+       "It was bought a long time ago.",
        "Eli bought it."
       ],
       "answer": "It is new from today.",

@@ -1,7 +1,7 @@
 /* v2/app/reading/t0044.js: Reading Grade 2, Review Room T-0044 (version 6) on the shared stage.
    MADE BY docs/v2-all/program/rr2stage.js from review-room/lessons/T-0044.json: do not edit here; change the Review Room file and run it again.
    Player: rd-room.js (seat RD-CORE). */
-RDR({
+RDR(Object.assign({ code: 'RDG.RR0044.L02', game: { game: 'word-tower', skill: 'RDG.RR0044.L02' } }, {
  "id": "rd-t0044",
  "rr": "T-0044",
  "version": 6,
@@ -131,7 +131,7 @@ RDR({
      "q": "What is a cookout? Find the clue.",
      "choices": [
       "a meal made and eaten outdoors",
-      "a grill for hot dogs",
+      "a big grill for making hot dogs",
       "a nap outside"
      ],
      "answer": "a meal made and eaten outdoors",
@@ -175,7 +175,7 @@ RDR({
      "choices": [
       "a lamp you can carry",
       "a bag for a trip",
-      "a seat on the porch"
+      "a big seat on the porch"
      ],
      "answer": "a lamp you can carry",
      "proof": [
@@ -316,7 +316,7 @@ RDR({
      "q": "Yaakov was pounding. What was he doing?",
      "choices": [
       "hitting the door hard",
-      "sitting by the door",
+      "sitting by the front door",
       "sleeping late"
      ],
      "answer": "hitting the door hard",
@@ -732,4 +732,4 @@ RDR({
    }
   }
  ]
-});
+}));

@@ -1,7 +1,7 @@
 /* v2/app/reading/t0029.js: Reading Grade 8, Review Room T-0029 (version 6) on the shared stage.
    MADE BY docs/v2-all/program/rr2stage.js from review-room/lessons/T-0029.json: do not edit here; change the Review Room file and run it again.
    Player: rd-room.js (seat RD-CORE). */
-RDR({
+RDR(Object.assign({ code: 'RDG.RR0029.L08', game: { game: 'word-tower', skill: 'RDG.RR0029.L08' } }, {
  "id": "rd-t0029",
  "rr": "T-0029",
  "version": 6,
@@ -155,7 +155,7 @@ RDR({
      "choices": [
       "We know what he is hiding, and his excuse is silly",
       "Abba tells a funny joke at bedtime",
-      "Avi really does sleep best in a lumpy bed"
+      "Avi truly does sleep best in a lumpy bed every night"
      ],
      "answer": "We know what he is hiding, and his excuse is silly",
      "proof": [
@@ -234,7 +234,7 @@ RDR({
      "choices": [
       "We worry he will treat a helper like a thief",
       "We wonder if the dry plants will die",
-      "We think Nosson is really stealing plants"
+      "We think Nosson is really sneaking in to steal plants"
      ],
      "answer": "We worry he will treat a helper like a thief",
      "proof": [
@@ -588,4 +588,4 @@ RDR({
    }
   }
  ]
-});
+}));

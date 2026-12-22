@@ -1,7 +1,7 @@
 /* v2/app/reading/t0013.js: Reading Grade 6, Review Room T-0013 (version 8) on the shared stage.
    MADE BY docs/v2-all/program/rr2stage.js from review-room/lessons/T-0013.json: do not edit here; change the Review Room file and run it again.
    Player: rd-room.js (seat RD-CORE). */
-RDR({
+RDR(Object.assign({ code: 'RDG.RR0013.L06', game: { game: 'word-tower', skill: 'RDG.RR0013.L06' } }, {
  "id": "rd-t0013",
  "rr": "T-0013",
  "version": 8,
@@ -118,7 +118,7 @@ RDR({
      "choices": [
       "He seems healthy, yet he still skips the game.",
       "He missed school all week long.",
-      "His mother said that he was sick."
+      "His mother called to say that he was sick in bed."
      ],
      "answer": "He seems healthy, yet he still skips the game.",
      "proof": [
@@ -155,7 +155,7 @@ RDR({
      "choices": [
       "How far away he keeps his sefer",
       "Where he left his hat",
-      "How he laughs about it"
+      "How he laughs when he leaves his hat on the bench"
      ],
      "answer": "How far away he keeps his sefer",
      "proof": [
@@ -189,7 +189,7 @@ RDR({
      "choices": [
       "That the stairs may keep Reb Klein away",
       "Where the shiur will be next year",
-      "Whether he can skip the stairs himself"
+      "Whether he himself can skip the stairs to the shiur"
      ],
      "answer": "That the stairs may keep Reb Klein away",
      "proof": [
@@ -222,7 +222,7 @@ RDR({
      "q": "How does Ephraim support his idea when Abba asks?",
      "choices": [
       "He lists the things he saw, one by one.",
-      "He says all his friends think so.",
+      "He says that all of his friends think so too.",
       "He says the baker told him."
      ],
      "answer": "He lists the things he saw, one by one.",
@@ -298,7 +298,7 @@ RDR({
      "q": "This is the turning point. What makes Yoni's choice so wise?",
      "choices": [
       "He gives Baruch a chance to earn it, with no word about money.",
-      "He pays for the trip himself and tells Baruch.",
+      "He pays for the whole trip himself, and then he tells Baruch about it.",
       "He asks Rebbi to cancel the trip."
      ],
      "answer": "He gives Baruch a chance to earn it, with no word about money.",
@@ -333,7 +333,7 @@ RDR({
      "q": "How does Reb Shraga's answer show the plan worked?",
      "choices": [
       "He turns it into a fair trade, so he can accept help proudly.",
-      "He tells Dovid he can carry the bags himself.",
+      "He tells Dovid that he can still carry all the heavy bags by himself.",
       "He asks Dovid to do all of his shopping."
      ],
      "answer": "He turns it into a fair trade, so he can accept help proudly.",
@@ -581,7 +581,7 @@ RDR({
      "choices": [
       "He has used it for many years",
       "He bought it last week",
-      "He hardly ever takes it out"
+      "He hardly ever takes it out to use it"
      ],
      "answer": "He has used it for many years",
      "proof": [
@@ -673,4 +673,4 @@ RDR({
    }
   }
  ]
-});
+}));

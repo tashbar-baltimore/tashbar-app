@@ -1,7 +1,7 @@
 /* v2/app/reading/t0023.js: Reading Grade 2, Review Room T-0023 (version 5) on the shared stage.
    MADE BY docs/v2-all/program/rr2stage.js from review-room/lessons/T-0023.json: do not edit here; change the Review Room file and run it again.
    Player: rd-room.js (seat RD-CORE). */
-RDR({
+RDR(Object.assign({ code: 'RDG.RR0023.L02', game: { game: 'word-tower', skill: 'RDG.RR0023.L02' } }, {
  "id": "rd-t0023",
  "rr": "T-0023",
  "version": 5,
@@ -145,7 +145,7 @@ RDR({
      "q": "How does Zeidy see Moshe's plan?",
      "choices": [
       "A ball is for outside, not here.",
-      "A ball is fun to bring to shul.",
+      "A ball is fun to bring into shul.",
       "Zeidy is glad to see the ball."
      ],
      "answer": "A ball is for outside, not here.",
@@ -185,7 +185,7 @@ RDR({
      "choices": [
       "He is stuck. He has no plan.",
       "He has a new pen to use.",
-      "He is happy to have a test."
+      "He is glad to have a test today."
      ],
      "answer": "He is stuck. He has no plan.",
      "proof": [
@@ -387,7 +387,7 @@ RDR({
      "choices": [
       "The boy is proud. Zeidy is shocked.",
       "Both of them are sad.",
-      "Tzvi is scared. Zeidy is mad."
+      "Tzvi is scared. Zeidy is very angry."
      ],
      "answer": "The boy is proud. Zeidy is shocked.",
      "proof": [
@@ -782,4 +782,4 @@ RDR({
    }
   }
  ]
-});
+}));

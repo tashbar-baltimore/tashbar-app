@@ -203,7 +203,7 @@
      "q": "How does Zeidy see Moshe's plan?",
      "choices": [
       "A ball is for outside, not here.",
-      "A ball is fun to bring to shul.",
+      "A ball is fun to bring into shul.",
       "Zeidy is glad to see the ball."
      ],
      "answer": "A ball is for outside, not here.",
@@ -243,7 +243,7 @@
      "choices": [
       "He is stuck. He has no plan.",
       "He has a new pen to use.",
-      "He is happy to have a test."
+      "He is glad to have a test today."
      ],
      "answer": "He is stuck. He has no plan.",
      "proof": [
@@ -445,7 +445,7 @@
      "choices": [
       "The boy is proud. Zeidy is shocked.",
       "Both of them are sad.",
-      "Tzvi is scared. Zeidy is mad."
+      "Tzvi is scared. Zeidy is very angry."
      ],
      "answer": "The boy is proud. Zeidy is shocked.",
      "proof": [

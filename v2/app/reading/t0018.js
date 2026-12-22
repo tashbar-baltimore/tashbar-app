@@ -1,7 +1,7 @@
 /* v2/app/reading/t0018.js: Reading Grade 4, Review Room T-0018 (version 7) on the shared stage.
    MADE BY docs/v2-all/program/rr2stage.js from review-room/lessons/T-0018.json: do not edit here; change the Review Room file and run it again.
    Player: rd-room.js (seat RD-CORE). */
-RDR({
+RDR(Object.assign({ code: 'RDG.RR0018.L04', game: { game: 'word-tower', skill: 'RDG.RR0018.L04' } }, {
  "id": "rd-t0018",
  "rr": "T-0018",
  "version": 7,
@@ -122,7 +122,7 @@ RDR({
      "q": "How does Abba feel about the sefer?",
      "choices": [
       "It is dear to him, and he guards it",
-      "It is too heavy for anyone else",
+      "It is too heavy for anyone else to carry",
       "He wants to leave it in the car"
      ],
      "answer": "It is dear to him, and he guards it",
@@ -192,7 +192,7 @@ RDR({
      "q": "What kind of boy is Ari?",
      "choices": [
       "Curious: he wants to learn about new things",
-      "Bored: he does not care about the globe",
+      "Bored: he does not care about the new globe at all",
       "Rough: he spins things to break them"
      ],
      "answer": "Curious: he wants to learn about new things",
@@ -230,7 +230,7 @@ RDR({
      "q": "What does Meir DO when it is his turn?",
      "choices": [
       "He takes his time and studies the details",
-      "He takes a fast look and passes it on",
+      "He takes one fast look and passes it to the next boy",
       "He turns the knob as fast as he can"
      ],
      "answer": "He takes his time and studies the details",
@@ -271,7 +271,7 @@ RDR({
      "choices": [
       "Careful: he checks the little things",
       "Rushed: he runs out the door",
-      "Forgetful: he forgets his tzitzis"
+      "Forgetful: he often forgets to put on his tzitzis"
      ],
      "answer": "Careful: he checks the little things",
      "proof": [
@@ -343,7 +343,7 @@ RDR({
      "choices": [
       "The puppy will get into the cake",
       "Chaim will drop the phone",
-      "The cake will burn in the oven"
+      "The cake will burn because it is still in the oven"
      ],
      "answer": "The puppy will get into the cake",
      "proof": [
@@ -681,4 +681,4 @@ RDR({
    }
   }
  ]
-});
+}));

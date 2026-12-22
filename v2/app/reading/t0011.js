@@ -1,7 +1,7 @@
 /* v2/app/reading/t0011.js: Reading Grade 4, Review Room T-0011 (version 6) on the shared stage.
    MADE BY docs/v2-all/program/rr2stage.js from review-room/lessons/T-0011.json: do not edit here; change the Review Room file and run it again.
    Player: rd-room.js (seat RD-CORE). */
-RDR({
+RDR(Object.assign({ code: 'RDG.RR0011.L04', game: { game: 'word-tower', skill: 'RDG.RR0011.L04' } }, {
  "id": "rd-t0011",
  "rr": "T-0011",
  "version": 6,
@@ -163,7 +163,7 @@ RDR({
      "choices": [
       "His team is ahead, and he expects to win",
       "His friends told him a funny joke",
-      "The game is over, and he can rest"
+      "The game is over, and now he can go home and rest"
      ],
      "answer": "His team is ahead, and he expects to win",
      "proof": [
@@ -274,7 +274,7 @@ RDR({
      "q": "Why did Shaya's team really lose?",
      "choices": [
       "He looked away, and someone passed him",
-      "The coach picked the wrong runners",
+      "The coach picked the wrong runners for the relay team",
       "Shaya's shoe came untied"
      ],
      "answer": "He looked away, and someone passed him",
@@ -691,4 +691,4 @@ RDR({
    }
   }
  ]
-});
+}));

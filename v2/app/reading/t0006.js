@@ -1,7 +1,7 @@
 /* v2/app/reading/t0006.js: Reading Grade 4, Review Room T-0006 (version 6) on the shared stage.
    MADE BY docs/v2-all/program/rr2stage.js from review-room/lessons/T-0006.json: do not edit here; change the Review Room file and run it again.
    Player: rd-room.js (seat RD-CORE). */
-RDR({
+RDR(Object.assign({ code: 'RDG.RR0006.L04', game: { game: 'word-tower', skill: 'RDG.RR0006.L04' } }, {
  "id": "rd-t0006",
  "rr": "T-0006",
  "version": 6,
@@ -125,7 +125,7 @@ RDR({
      "choices": [
       "He takes his time and notices small things.",
       "He is always in a hurry.",
-      "He is tired and wants to rest."
+      "He is tired and wants to sit by the fence to rest."
      ],
      "answer": "He takes his time and notices small things.",
      "proof": [
@@ -565,7 +565,7 @@ RDR({
       "choices": [
        "He saw a man who could not lift it.",
        "The man asked Ari to carry it.",
-       "Ari wanted to see what was in it."
+       "Ari wanted to see what kind of food was in it."
       ],
       "answer": "He saw a man who could not lift it.",
       "proof": [
@@ -778,7 +778,7 @@ RDR({
      "choices": [
       "The baby can't go out to get food",
       "The worms are too big to eat",
-      "The baby's beak is shut tight"
+      "The baby's beak is shut too tight to eat"
      ],
      "answer": "The baby can't go out to get food",
      "proof": [
@@ -789,4 +789,4 @@ RDR({
    }
   }
  ]
-});
+}));

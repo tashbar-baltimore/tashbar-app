@@ -1,7 +1,7 @@
 /* v2/app/reading/t0019.js: Reading Grade 5, Review Room T-0019 (version 6) on the shared stage.
    MADE BY docs/v2-all/program/rr2stage.js from review-room/lessons/T-0019.json: do not edit here; change the Review Room file and run it again.
    Player: rd-room.js (seat RD-CORE). */
-RDR({
+RDR(Object.assign({ code: 'RDG.RR0019.L05', game: { game: 'word-tower', skill: 'RDG.RR0019.L05' } }, {
  "id": "rd-t0019",
  "rr": "T-0019",
  "version": 6,
@@ -202,7 +202,7 @@ RDR({
      "text": "Yaakov said he did not need a map for the hike. “I know every trail,” he said. After an hour, the path came to the same big rock for the third time. Yaakov stopped. “Okay,” he said slowly. “Where is that map?”",
      "q": "What makes Yaakov change his mind about the map?",
      "choices": [
-      "He wants to find the big rock on the map",
+      "He wants to find where the big rock is on the map",
       "He is sure that he knows every trail",
       "He sees they keep coming back to the same place"
      ],
@@ -280,7 +280,7 @@ RDR({
      "choices": [
       "Now he thinks that tests are a waste of time",
       "Now he wants to learn his brother's careful way",
-      "He still laughs at his brother's slow writing"
+      "He still laughs at his brother's slow, neat writing"
      ],
      "answer": "Now he wants to learn his brother's careful way",
      "proof": [
@@ -705,7 +705,7 @@ RDR({
      "q": "What is a kayak?",
      "choices": [
       "A slim boat you paddle.",
-      "A big ship with sails.",
+      "A big ship with tall sails.",
       "A lake in the woods."
      ],
      "answer": "A slim boat you paddle.",
@@ -717,4 +717,4 @@ RDR({
    }
   }
  ]
-});
+}));

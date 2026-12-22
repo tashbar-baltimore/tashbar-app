@@ -1,7 +1,7 @@
 /* v2/app/reading/t0017.js: Reading Grade 3, Review Room T-0017 (version 6) on the shared stage.
    MADE BY docs/v2-all/program/rr2stage.js from review-room/lessons/T-0017.json: do not edit here; change the Review Room file and run it again.
    Player: rd-room.js (seat RD-CORE). */
-RDR({
+RDR(Object.assign({ code: 'RDG.RR0017.L03', game: { game: 'word-tower', skill: 'RDG.RR0017.L03' } }, {
  "id": "rd-t0017",
  "rr": "T-0017",
  "version": 6,
@@ -125,7 +125,7 @@ RDR({
      "q": "Why does Eli stand on his chair?",
      "choices": [
       "Someone blocks his view of the Torah",
-      "He wants to talk to the tall man",
+      "He wants to talk to the tall man in front of him",
       "He wants to be as tall as the man"
      ],
      "answer": "Someone blocks his view of the Torah",
@@ -253,7 +253,7 @@ RDR({
      "q": "What does Chaim want?",
      "choices": [
       "To save the lettuce from the rabbits",
-      "To plant more lettuce in the garden",
+      "To plant more rows of lettuce in the garden",
       "To feed the rabbits some lettuce"
      ],
      "answer": "To save the lettuce from the rabbits",
@@ -293,7 +293,7 @@ RDR({
      "q": "Why is Meir against the hose?",
      "choices": [
       "He does not want the cat to get sick.",
-      "He wants to use the hose himself.",
+      "He wants to use the hose on the cat himself.",
       "He is afraid Rafi will get wet."
      ],
      "answer": "He does not want the cat to get sick.",
@@ -773,4 +773,4 @@ RDR({
    }
   }
  ]
-});
+}));

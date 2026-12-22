@@ -1,7 +1,7 @@
 /* v2/app/reading/t0049.js: Reading Grade 7, Review Room T-0049 (version 6) on the shared stage.
    MADE BY docs/v2-all/program/rr2stage.js from review-room/lessons/T-0049.json: do not edit here; change the Review Room file and run it again.
    Player: rd-room.js (seat RD-CORE). */
-RDR({
+RDR(Object.assign({ code: 'RDG.RR0049.L07', game: { game: 'word-tower', skill: 'RDG.RR0049.L07' } }, {
  "id": "rd-t0049",
  "rr": "T-0049",
  "version": 6,
@@ -382,7 +382,7 @@ RDR({
      "q": "Boom, boom, boom and stamp, stamp, stamp. What do the repeated words do?",
      "choices": [
       "They build a loud, strong beat, like marching.",
-      "They make the parade sound quiet and soft.",
+      "They make the whole parade sound quiet and soft.",
       "They show the drummers were tired."
      ],
      "answer": "They build a loud, strong beat, like marching.",
@@ -417,7 +417,7 @@ RDR({
      "q": "The story ends with one word: Home. What tone does it set?",
      "choices": [
       "Warm and thankful: they belong here again.",
-      "Angry about the fire that took the shul.",
+      "Angry about the fire that took the old shul away.",
       "Sad and hopeless: the old shul is gone."
      ],
      "answer": "Warm and thankful: they belong here again.",
@@ -754,7 +754,7 @@ RDR({
      "choices": [
       "As something that spoils their plans",
       "As a chance to splash in puddles",
-      "As good weather for a ball game"
+      "As good weather for playing a ball game"
      ],
      "answer": "As something that spoils their plans",
      "proof": [
@@ -766,4 +766,4 @@ RDR({
    }
   }
  ]
-});
+}));

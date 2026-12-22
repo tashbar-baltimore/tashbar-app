@@ -1,7 +1,7 @@
 /* v2/app/reading/t0050.js: Reading Grade 8, Review Room T-0050 (version 5) on the shared stage.
    MADE BY docs/v2-all/program/rr2stage.js from review-room/lessons/T-0050.json: do not edit here; change the Review Room file and run it again.
    Player: rd-room.js (seat RD-CORE). */
-RDR({
+RDR(Object.assign({ code: 'RDG.RR0050.L08', game: { game: 'word-tower', skill: 'RDG.RR0050.L08' } }, {
  "id": "rd-t0050",
  "rr": "T-0050",
  "version": 5,
@@ -625,7 +625,7 @@ RDR({
      "choices": [
       "It puts you inside a scene from the past.",
       "It asks a question and answers it.",
-      "It describes the smoky fire first."
+      "It describes the smoky fire first, before anything else."
      ],
      "answer": "It puts you inside a scene from the past.",
      "proof": [
@@ -671,4 +671,4 @@ RDR({
    }
   }
  ]
-});
+}));

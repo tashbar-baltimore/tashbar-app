@@ -1,7 +1,7 @@
 /* v2/app/reading/t0020.js: Reading Grade 6, Review Room T-0020 (version 7) on the shared stage.
    MADE BY docs/v2-all/program/rr2stage.js from review-room/lessons/T-0020.json: do not edit here; change the Review Room file and run it again.
    Player: rd-room.js (seat RD-CORE). */
-RDR({
+RDR(Object.assign({ code: 'RDG.RR0020.L06', game: { game: 'word-tower', skill: 'RDG.RR0020.L06' } }, {
  "id": "rd-t0020",
  "rr": "T-0020",
  "version": 7,
@@ -662,7 +662,7 @@ RDR({
      "choices": [
       "He has used it for many years",
       "He bought it last week",
-      "He hardly ever takes it out"
+      "He hardly ever takes it out to use it"
      ],
      "answer": "He has used it for many years",
      "proof": [
@@ -711,4 +711,4 @@ RDR({
    }
   }
  ]
-});
+}));

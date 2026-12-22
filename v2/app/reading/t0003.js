@@ -1,7 +1,7 @@
 /* v2/app/reading/t0003.js: Reading Grade 3, Review Room T-0003 (version 6) on the shared stage.
    MADE BY docs/v2-all/program/rr2stage.js from review-room/lessons/T-0003.json: do not edit here; change the Review Room file and run it again.
    Player: rd-room.js (seat RD-CORE). */
-RDR({
+RDR(Object.assign({ code: 'RDG.RR0003.L03', game: { game: 'word-tower', skill: 'RDG.RR0003.L03' } }, {
  "id": "rd-t0003",
  "rr": "T-0003",
  "version": 6,
@@ -422,7 +422,7 @@ RDR({
      "q": "When does the dog bark?",
      "choices": [
       "When the mailman comes",
-      "On Mondays",
+      "Every day, even when no mail comes",
       "All day long"
      ],
      "answer": "When the mailman comes",
@@ -550,7 +550,7 @@ RDR({
       "q": "What does Abba know about the milk?",
       "choices": [
        "It is new from today.",
-       "It is old.",
+       "It was bought a long time ago.",
        "Eli bought it."
       ],
       "answer": "It is new from today.",
@@ -747,4 +747,4 @@ RDR({
    }
   }
  ]
-});
+}));

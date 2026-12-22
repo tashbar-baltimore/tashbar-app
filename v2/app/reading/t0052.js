@@ -1,7 +1,7 @@
 /* v2/app/reading/t0052.js: Reading Grade 4, Review Room T-0052 (version 5) on the shared stage.
    MADE BY docs/v2-all/program/rr2stage.js from review-room/lessons/T-0052.json: do not edit here; change the Review Room file and run it again.
    Player: rd-room.js (seat RD-CORE). */
-RDR({
+RDR(Object.assign({ code: 'RDG.RR0052.L04', game: { game: 'word-tower', skill: 'RDG.RR0052.L04' } }, {
  "id": "rd-t0052",
  "rr": "T-0052",
  "version": 5,
@@ -194,7 +194,7 @@ RDR({
      "choices": [
       "He knew it without reading.",
       "He loved the song.",
-      "He sang it very loudly."
+      "He sang it very loudly at the siyum."
      ],
      "answer": "He knew it without reading.",
      "proof": [
@@ -399,7 +399,7 @@ RDR({
       "q": "What is a kayak?",
       "choices": [
        "A slim boat you paddle.",
-       "A big ship with sails.",
+       "A big ship with tall sails.",
        "A lake in the woods."
       ],
       "answer": "A slim boat you paddle.",
@@ -628,4 +628,4 @@ RDR({
    }
   }
  ]
-});
+}));

@@ -1,7 +1,7 @@
 /* v2/app/reading/t0012.js: Reading Grade 5, Review Room T-0012 (version 4) on the shared stage.
    MADE BY docs/v2-all/program/rr2stage.js from review-room/lessons/T-0012.json: do not edit here; change the Review Room file and run it again.
    Player: rd-room.js (seat RD-CORE). */
-RDR({
+RDR(Object.assign({}, {
  "id": "rd-t0012",
  "rr": "T-0012",
  "version": 4,
@@ -686,7 +686,7 @@ RDR({
      "q": "What is a kayak?",
      "choices": [
       "A slim boat you paddle.",
-      "A big ship with sails.",
+      "A big ship with tall sails.",
       "A lake in the woods."
      ],
      "answer": "A slim boat you paddle.",
@@ -737,4 +737,4 @@ RDR({
    }
   }
  ]
-});
+}));

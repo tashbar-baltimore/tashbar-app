@@ -1,7 +1,7 @@
 /* v2/app/reading/t0034.js: Reading Grade 6, Review Room T-0034 (version 3) on the shared stage.
    MADE BY docs/v2-all/program/rr2stage.js from review-room/lessons/T-0034.json: do not edit here; change the Review Room file and run it again.
    Player: rd-room.js (seat RD-CORE). */
-RDR({
+RDR(Object.assign({ code: 'RDG.RR0034.L06', game: { game: 'word-tower', skill: 'RDG.RR0034.L06' } }, {
  "id": "rd-t0034",
  "rr": "T-0034",
  "version": 3,
@@ -215,7 +215,7 @@ RDR({
      "q": "Why does the author add the lake behind the yeshiva?",
      "choices": [
       "To bring the idea close to home for the reader",
-      "To show that geese live in the yeshiva",
+      "To show that the geese live inside the yeshiva building",
       "To name where the geese start out"
      ],
      "answer": "To bring the idea close to home for the reader",
@@ -256,7 +256,7 @@ RDR({
      "choices": [
       "It links the facts back to the bike from the start.",
       "It tells how bikes fall over.",
-      "It says the bike fell on hard ground."
+      "It says the bike fell over on hard, dry ground in the yard."
      ],
      "answer": "It links the facts back to the bike from the start.",
      "proof": [
@@ -294,7 +294,7 @@ RDR({
      "choices": [
       "It adds more things strong winds can do.",
       "It says winds only knock down trees.",
-      "It repeats that winds knock down trees."
+      "It repeats that strong winds knock down trees."
      ],
      "answer": "It adds more things strong winds can do.",
      "proof": [
@@ -376,7 +376,7 @@ RDR({
      "choices": [
       "It answers Mendy's question from the start.",
       "It tells how long Mendy watched.",
-      "It says the moon really changes shape."
+      "It says the moon really does change its shape each night."
      ],
      "answer": "It answers Mendy's question from the start.",
      "proof": [
@@ -499,7 +499,7 @@ RDR({
       "choices": [
        "It asks the question the article will answer.",
        "It tells where the storks live.",
-       "It answers how storks find their way."
+       "It answers how the storks find their way back home."
       ],
       "answer": "It asks the question the article will answer.",
       "proof": [
@@ -691,4 +691,4 @@ RDR({
    }
   }
  ]
-});
+}));
