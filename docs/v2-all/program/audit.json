@@ -2240,7 +2240,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "8459acacd7"
+  "src": "507116de95"
  },
  "g3-math/frac3a": {
   "exceptions": [],
@@ -2258,7 +2258,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "60c80a4370"
+  "src": "1f5cbd566f"
  },
  "g3-math/frac3b": {
   "exceptions": [],
@@ -2276,7 +2276,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "fb84e72140"
+  "src": "70d7aab91b"
  },
  "g3-math/frac3c": {
   "exceptions": [],
@@ -2294,7 +2294,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "9b64baa63c"
+  "src": "bde5ab0020"
  },
  "g3-math/frac3d": {
   "exceptions": [],
@@ -2330,11 +2330,13 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "4c3585b1a8"
+  "src": "2dd87e4311"
  },
  "g3-math/geo3": {
   "exceptions": [],
-  "fails": [],
+  "fails": [
+   "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/l23g3-s1-fresh5.json: lowest score 2"
+  ],
   "meets": [
    "a hook",
    "review of an earlier lesson",
@@ -2348,11 +2350,10 @@
    "walk away with",
    "something that grows",
    "pictures only from the art library",
-   "a picture on every screen",
-   "independent review, no score below 3"
+   "a picture on every screen"
   ],
-  "ok": true,
-  "src": "cf3ca6acce"
+  "ok": false,
+  "src": "8da2f8f4c9"
  },
  "g3-math/meas3a": {
   "exceptions": [],
@@ -2622,7 +2623,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "ba8845f7c9"
+  "src": "bedb154da8"
  },
  "g3-words/ws1": {
   "exceptions": [],
@@ -3225,7 +3226,8 @@
    "a picture on every screen",
    "independent review, no score below 3"
   ],
-  "ok": true
+  "ok": true,
+  "src": "db14b5c2f2"
  },
  "g4-math/afr5": {
   "exceptions": [],
@@ -3359,7 +3361,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "25ca35c30d"
+  "src": "249af854fc"
  },
  "g4-math/efr5": {
   "exceptions": [],
@@ -3493,7 +3495,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "b0640e512d"
+  "src": "ab1b43f28c"
  },
  "g4-math/mul5b": {
   "exceptions": [],
@@ -3537,7 +3539,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "ee9561b220"
+  "src": "c484473ff1"
  },
  "g4-math/neg5": {
   "exceptions": [],
@@ -3666,7 +3668,8 @@
    "a picture on every screen",
    "independent review, no score below 3"
   ],
-  "ok": true
+  "ok": true,
+  "src": "ffdb8656f0"
  },
  "g4-math/sub5": {
   "exceptions": [],
@@ -4389,7 +4392,8 @@
    "a picture on every screen",
    "independent review, no score below 3"
   ],
-  "ok": true
+  "ok": true,
+  "src": "d6997d5104"
  },
  "g5-math/eq6": {
   "exceptions": [],

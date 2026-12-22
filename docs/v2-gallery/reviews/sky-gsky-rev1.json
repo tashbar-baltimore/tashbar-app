@@ -1,0 +1,90 @@
+{
+ "game": "sky-bridges",
+ "chapter": "G-SKY upgrade (MONDAY section 2: no clock while he thinks, creaking bridge, eagle on Reb Ezra's hat, milestone fireworks)",
+ "reviewer": "fresh (did not build it): REV-G-SKY, session_01MRZDZHk8im3V1Ht77Q2AZP (the G-CART seat)",
+ "date": "2026-12-22",
+ "branch": "claude/v2-all",
+ "commit": "c7961e07 (contains G-SKY fd2eae290)",
+ "how": "Bank: NOBROWSER=1 node v2/tests/sky-bridges.js (99 levels, 3074 facts: keys, judge, help, steps; 73 Math map rows open real levels). Played headless (SwiftShader, NOT a Chromebook) as a boy: A2 Doubles at 1366x768 (bridges 1-11, two misses of the same fact, 'Who's right?', 'Pick the beam', rock spire, crystals, storm), M4 Times 4 at 390x844 (13 in a row, 'Check the beam', 'Who's right?', a miss), A2 in Calm (reduced motion). Every answer re-solved with SKYBANK.judge before it was given.",
+ "ingredients": {
+  "1": {
+   "score": 4,
+   "why": "Bridges to the island houses with Reb Ezra; the job is clear on every screen (the next island, the house). The opening was skipped in this run, so the story screens themselves were not re-read."
+  },
+  "2": {
+   "score": 4,
+   "why": "The storm now moves only with his answers ('The storm is coming! Every right beam pushes it back!'), rock spires to land on, crystals to catch. No clock while he thinks anywhere I played. The creaking bridge (6, 14) did not come up in my runs (it needs a first-try right on that bridge); not seen, not scored down."
+  },
+  "3": {
+   "score": 3,
+   "why": "The beam grows plank by plank, the boy walks, the eagle lands and leaves, the storm darkens. Between answers the camera and island mostly sit still; on a phone the world is small (about 40% of the screen) and the boy is tiny."
+  },
+  "4": {
+   "score": 4,
+   "why": "Painted floating islands, houses, pines, spires and cloud sea; beams read clearly in the card's two colours."
+  },
+  "5": {
+   "score": 4,
+   "why": "A tap answers at once: the beam builds from his number, right lands with a bounce, short tips, long sticks out red. Zoom tricks on quick rights."
+  },
+  "6": {
+   "score": 4,
+   "why": "A miss tips the beam, the storm comes closer, he builds it right, the fact comes back ('AGAIN', 'ONE MORE LIKE IT'); the same mistake twice opens 'Let's look at how'. A miss is never more fun than a right beam."
+  },
+  "7": {
+   "score": 5,
+   "why": "New turns every few bridges: Who's right? (decoys are real slips: 13 = 4 + 9, 27 = 3 x 9 for 4 x 9), Pick the beam, Check the beam (It fits / Fix it), rock spires, crystals, storm, the eagle."
+  },
+  "8": {
+   "score": 4,
+   "why": "Right-first-time bar of 20, crystals counted, islands and chapters on the map."
+  },
+  "9": {
+   "score": 3,
+   "why": "Not heard (headless). Music and effects are wired (game-music-play, boss for the storm run); a person listen is owed."
+  },
+  "10": {
+   "score": 5,
+   "why": "The typed number IS the beam's length: a wrong number is a beam that does not fit. Levels follow the Math facts map."
+  },
+  "11": {
+   "score": 3,
+   "why": "On A2 Doubles the How to do it after the same mistake twice says '1. A double: the same number twice. 2. Double 5.' and the example is 'Example: 6 + 7. Double 6 is 12, one more: 13.', a near-double, another skill. Step 2 only repeats the question. See must_fix 1."
+  }
+ },
+ "humor": {
+  "score": 4,
+  "why": "The eagle on Reb Ezra's hat, with his lines, at both sizes; warm, never about a miss."
+ },
+ "danger": {
+  "score": 3,
+  "why": "The storm and the spires read as danger; the creaking bridge did not come up in my runs, so the biggest danger moment is unseen by this review."
+ },
+ "suspense": {
+  "score": 4,
+  "why": "The storm pushed back by right beams; spires; the run of 20 with the bar filling."
+ },
+ "feel": {
+  "score": 4,
+  "why": "Fast tap to beam; quick next fact."
+ },
+ "wrong_answers": "none (3074 bank facts re-solved by the test; every fact played, 30+, re-solved with SKYBANK.judge)",
+ "words": {
+  "score": 4,
+  "why": "Plain lines: '1 plank too long! 7 + 7 = 14.', 'Check the beam! Does it fit?', 'A rock spire! Land your beam on it.' Only the A2 help step (must_fix 1) is weak."
+ },
+ "ships": true,
+ "must_fix": [
+  "help.js: give A2 (Doubles) its own example in EXL (a double, never the card's fact), e.g. 'Example: 6 + 6. Count on 6 from 6: 7, 8, 9, 10, 11, 12. That is 12.' and a second one for a 6 card; and make step 2 a real step ('Double 5: 5 and 5 more.') instead of repeating the question. Today A2 borrows the '+' example 'Example: 6 + 7. Double 6 is 12, one more: 13.' (a near-double)."
+ ],
+ "nice_to_have": [
+  "Phone: give the 3D world more of the screen while the keypad is up (the boy and the beam are small at 390x844).",
+  "Make sure a boy sees the creaking bridge in his first road (today only a first-try right on bridge 6 or 14 brings it)."
+ ],
+ "not_done": "No Chromebook FPS (simulated SwiftShader: about 7 fps at 1366, 25 at 390, meaningless for a real Chromebook), no person listen, no pace-vs-paper measure; the person look at 1366 and phone is still owed (MONDAY rule 2).",
+ "screens_looked_at": [
+  "A2 1366: bridges 1-11 (eagle on the hat, miss and Build it right, Who's right?, Pick the beam, rock spire, crystal, storm dark, the same mistake again card)",
+  "M4 390x844: Check the beam, Who's right?, miss, storm line, spire",
+  "A2 Calm 1366: two bridges"
+ ]
+}

@@ -367,10 +367,21 @@
       d.querySelector('.st-go').onclick = function () { d.remove(); R.ride = null; R.pi++; R.lv = n; R.done = 0; R.slips = {}; R.rush = false; screen(); K.music.play(n.boss ? 'game-music-boss' : 'game-music-play'); next(); };
     }, K.still() ? 300 : 2000);
   }
+  /* G-CABLE (rev4 item 8, progress he keeps): every stop he finishes sends a postcard of its own place (the stop's painting). The end card
+     shows the trip's postcards (a new one flips in), and the map keeps them all: "Postcards: 4 of 9". */
+  function card(l, cls) { var p = P[l.place]; return '<figure class="cc-pc ' + (cls || '') + '"><i style="background-image:url(' + p[0] + ');background-position:' + p[2] + '"></i><figcaption>' + esc(l.name) + '</figcaption></figure>'; }
+  function cardsHtml(path, fresh) {
+    return '<div class="cc-pcs" aria-label="Postcards from this trip">' + path.map(function (l, i) { var nw = fresh.indexOf(l.id) >= 0;
+      return card(l, (nw ? 'new' : '') + '" style="--i:' + i).replace('</figcaption>', '</figcaption>' + (nw ? '<em>New!</em>' : '')); }).join('') + '</div>' +
+      (fresh.length ? '<p class="cc-pcline">' + (fresh.length === 1 ? 'A new postcard for your trip!' : fresh.length + ' new postcards for your trip!') + '</p>' : '');
+  }
+  function bagHtml() { var got = B.levels.filter(function (l) { return STARS[l.id]; }).length;
+    return '<div class="cc-bag"><b>Postcards: ' + got + ' of ' + B.levels.length + '</b><span>' + B.levels.map(function (l) { return STARS[l.id] ? card(l, 'mini') : '<figure class="cc-pc mini none" aria-label="Not yet"><i></i></figure>'; }).join('') + '</span></div>'; }
   /* ---------- the end of a stop, of a run ---------- */
   function stars() { return R.misses === 0 ? 3 : R.misses <= 2 ? 2 : 1; }
   function stopDone() {
-    var l = R.lv, s = stars(); STARS[l.id] = Math.max(STARS[l.id] || 0, s); try { localStorage.setItem('cc-stars', JSON.stringify(STARS)); } catch (e) {}
+    var l = R.lv, s = stars(); if (!STARS[l.id]) (R.cards = R.cards || []).push(l.id);   /* G-CABLE: a new postcard from this stop */
+    STARS[l.id] = Math.max(STARS[l.id] || 0, s); try { localStorage.setItem('cc-stars', JSON.stringify(STARS)); } catch (e) {}
     K.sound('game-jingle-chapter', 0.6); pose('cheer');
     if (R.pi + 1 < R.path.length) {   /* on to the next stop of the lesson's trip */
       ride(R.path[R.pi + 1]);
@@ -384,7 +395,7 @@
   }
   function endCard() {
     var s = stars(), l = R.lv, nxt = B.levels[l.n + 1];
-    ui().innerHTML = '<div class="cc-root">' + bgHtml(l) + '<main class="cc-end st-card"><h1>' + esc(R.path.length > 1 ? 'The trip is on time!' : l.name + ': done!') + '</h1>' + S.finish(s) +
+    ui().innerHTML = '<div class="cc-root">' + bgHtml(l) + '<main class="cc-end st-card"><h1>' + esc(R.path.length > 1 ? 'The trip is on time!' : l.name + ': done!') + '</h1>' + S.finish(s) + cardsHtml(R.path, R.cards || []) +
       '<p class="cc-endgo">' + (FROM ? '<button type="button" class="st-go" id="go">Back to the lesson</button>' : '<button type="button" class="st-go" id="go">' + (nxt && open(nxt) ? 'Next stop: ' + esc(nxt.name) : 'The map') + '</button>') +
       '<button type="button" class="cc-again" id="again">Play again</button></p></main></div>';
     $('#go').onclick = function () { if (FROM) return backToLesson(); if (nxt && open(nxt)) startRun([nxt]); else map(); };
@@ -396,7 +407,7 @@
   function open(l) { if (!l) return false; if (/^(T1|U1|U3)$/.test(l.id)) return true; if (l.boss) return !!(STARS.T3 && STARS.U2); var p = B.levels[l.n - 1]; return !!STARS[p.id]; }
   function map() {
     K.music.play('game-music-play'); var nextL = B.levels.filter(function (l) { return open(l) && !STARS[l.id]; })[0] || B.levels[0];
-    ui().innerHTML = '<div class="cc-root cc-maproot">' + bgHtml({ place: 'home' }) + '<header class="cc-top cc-title"><h1>The Last Cable Car</h1><p>Keep the trip on time. The last car home leaves at 6:45.</p></header>' +
+    ui().innerHTML = '<div class="cc-root cc-maproot">' + bgHtml({ place: 'home' }) + '<header class="cc-top cc-title"><h1>The Last Cable Car</h1><p>Keep the trip on time. The last car home leaves at 6:45.</p>' + bagHtml() + '</header>' +
       '<main class="cc-map">' + B.levels.map(function (l) { var p = P[l.place], o = open(l), s = STARS[l.id] || 0;
         return '<button type="button" class="cc-stop' + (o ? '' : ' locked') + (l === nextL ? ' next' : '') + '" data-lv="' + l.id + '"' + (o ? '' : ' disabled') + '><i style="background-image:url(' + p[0] + ');background-position:' + p[2] + '"></i><b>' + esc(l.name) + '</b><small>' + esc(l.does) + '</small><span class="cc-st">' + [1, 2, 3].map(function (k) { return '<em class="' + (k <= s ? 'on' : '') + '">★</em>'; }).join('') + '</span></button>'; }).join('') +
       '</main><footer class="cc-mapgo"><button type="button" class="cc-again" id="story">Watch the story</button><button type="button" class="st-go" id="start">Start: ' + esc(nextL.name) + '</button></footer></div>';

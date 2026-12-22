@@ -124,6 +124,8 @@
     hush(); busy = false;
     if (R.done >= RUN) return end();
     var o = R.q[R.done], it = B.item(o.lv, R.n++);
+    if (!o.form && !o.rev) { var cand = [it]; for (var c = 0; c < 4; c++) cand.push(B.item(o.lv, R.n++)); cand.sort(function (a, b) { return hard(a) - hard(b); });
+      it = cand[R.done < 4 ? 0 : R.done < 8 ? 2 : 4]; }
     for (var tr = 0; o.form && tr < 40 && form(it) !== o.form; tr++) it = B.item(o.lv, R.n++);   /* one more like the one he missed: the same kind of question */ it.rev = o.rev; cur = { it: it, val: it.kind === 'fill' ? it.from : null, typed: '', missed: false, seq: ++seq, t0: Date.now() };
     S.item();
     var tag = '<span class="hb-tn">' + (it.rev ? 'From before: ' + esc(B.level(it.lv).name) : esc(B.level(it.lv).name)) + ' \u00b7 </span>lock ' + (R.done + 1) + ' of ' + RUN;
@@ -131,7 +133,7 @@
       '<div class="hb-why" id="why" hidden></div><div class="hb-cbtn"><button class="hb-say" id="say" aria-label="Say it again">\ud83d\udd0a</button><button class="hb-how" id="how">How to do it</button></div>';
     $('#say').onclick = function () { S.speak(sayMath(it.say)); };
     $('#how').onclick = function () { help(it, false); };
-    $('#play').classList.toggle('hb-ongauge', it.kind !== 'pad');
+    $('#play').classList.toggle('hb-ongauge', it.kind !== 'pad'); $('#play').classList.remove('hb-padg');
     $('#gate').classList.remove('open', 'hb-rattle'); $('#boat').classList.remove('out', 'bump', 'rock'); $('#quay').classList.remove('hb-wet');
     var lk = $('#lock'); lk.classList.remove('hb-rise'); void lk.offsetWidth; if (R.done) lk.classList.add('hb-enter');
     gauge(); setWater(it.kind === 'read' ? it.level : it.kind === 'fill' ? it.from : 0, true); controls();
@@ -142,12 +144,14 @@
   function gauge() {
     var it = cur.it, g = it.g || { max: 1000, step: 100 }, svg = $('#gauge'), h = 1000, w = 200, top = 20, bot = 980, Y = function (k) { return bot - (bot - top) * k / g.max; };
     var o = '<rect x="36" y="' + top + '" width="96" height="' + (bot - top) + '" rx="12" fill="#fbf3df" fill-opacity=".92" stroke="#5a3a18" stroke-width="6"/>';
+    if (g.lab) { for (var q = 0; q <= g.max; q += g.tick || g.lab / 5) { var yb = Y(q).toFixed(1), B5 = q % g.lab === 0; o += '<line x1="36" x2="' + (B5 ? 150 : 96) + '" y1="' + yb + '" y2="' + yb + '" stroke="#3a2510" stroke-width="' + (B5 ? 9 : 4) + '"/>'; } }
     var small = g.max <= 1000 ? 10 : 100, big = 100;
-    for (var k = 0; k <= g.max; k += small) { var isBig = k % big === 0, isW = k % 1000 === 0, y = Y(k).toFixed(1);
+    for (var k = 0; !g.lab && k <= g.max; k += small) { var isBig = k % big === 0, isW = k % 1000 === 0, y = Y(k).toFixed(1);
       if (g.max > 1000 && !isBig) continue;
       o += '<line x1="36" x2="' + (isW ? 150 : isBig ? 132 : 80) + '" y1="' + y + '" y2="' + y + '" stroke="#3a2510" stroke-width="' + (isW ? 10 : isBig ? 7 : 3.4) + '"/>'; }
     var lab = function (k, t) { return '<text x="158" y="' + Math.min(985, Math.max(62, Y(k) + 22)) + '" font-size="64" font-weight="700" fill="#fff" stroke="#2a1a08" stroke-width="14" paint-order="stroke">' + t + '</text>'; };
     if (g.pct) { o += lab(0, '0%') + lab(500, '50%') + lab(1000, '100%'); }
+    else if (g.lab) { for (var m = 0; m <= g.max; m += g.lab) o += lab(m, B.fmt(m)); }
     else if (g.max > 1000) { for (var m = 0; m <= g.max; m += 1000) o += lab(m, B.fmt(m)); }
     else o += lab(0, '0') + lab(1000, '1');
     o += '<g id="gk"></g><g id="gm"></g>';
@@ -225,7 +229,7 @@
       if (!cur.missed) R.right++;
       S.right(btn, { what: it.kind === 'fill' ? 'the mark' : it.kind === 'read' ? 'the reading' : 'the answer' });
       R.done++; if (S.streak > R.best) R.best = S.streak; hud(); snd('game-sfx-gate', 0.6); setTimeout(function () { snd('game-sfx-water', 0.4); }, 200);
-      if (it.kind !== 'fill' && it.g) setWater(it.level); else if (!it.g) setWater(1000);   /* a price paid: the lock fills to the top */
+      if (it.kind === 'pad') { if (!showTyped(it, it.k, true)) setWater(1000); } else if (it.g) setWater(it.level);   /* a typed answer: the water rises to it */
       var w = $('#why'); w.hidden = !cur.missed; w.className = 'hb-why ok'; w.textContent = cur.missed ? 'That is it. The gate opens.' : '';
       var wt = at($('#water')), bt = at($('#boat'), 0.85);
       if (FX && wt) FX.spray(wt.x, wt.y, wt.w, 22, { up: 200 });
@@ -246,7 +250,7 @@
     var want = it.kind === 'fill' ? it.k : it.kind === 'read' ? it.level : null, wt = at($('#water')), bt = at($('#boat'), 0.85);
     if (it.kind === 'fill' && cur.val > want) { if (FX && wt) FX.spill(wt.x + wt.w * 0.9, wt.y, 36); $('#quay').classList.remove('hb-wet'); void $('#quay').offsetWidth; $('#quay').classList.add('hb-wet'); snd('sfx-splash-1', 0.45); shout('Whoa! The water sloshes over!'); }
     else if (it.kind === 'fill') { if (FX && bt) FX.spray(bt.x + bt.w * 0.2, bt.y, bt.w * 0.6, 18, { col: 'sand', up: 120 }); shout('Scrape! The boat sits too low.'); }
-    else { var gt = $('#gate'); gt.classList.remove('hb-rattle'); void gt.offsetWidth; gt.classList.add('hb-rattle'); }
+    else { var gt = $('#gate'); gt.classList.remove('hb-rattle'); void gt.offsetWidth; gt.classList.add('hb-rattle'); showTyped(it, B.toK(v), false); }
     var first = !cur.missed; cur.missed = true;
     if (it.g && it.kind !== 'pad') goldMark(it.kind === 'read' ? it.level : it.k);
     var w = $('#why'); w.hidden = false; w.className = 'hb-why'; w.innerHTML = (it.kind === 'fill' ? 'You filled to ' + esc(fmtShow(it, cur.val)) + '. ' : 'You wrote ' + esc(v) + '. ') + esc(it.w);
@@ -278,6 +282,18 @@
         if (c.n % 3 === 0) { var last = c.log.slice(-3).filter(function (x) { return x.ok; }).length; c.speed = Math.max(0, Math.min(2, c.speed + (last === 3 ? 1 : last <= 1 ? -1 : 0))); }
         R.chanRun = null; $('#lock').classList.remove('hb-away'); $('#card').classList.remove('hb-away'); $('#ctl').classList.remove('hb-dim'); next(ln); } });
   }
+  /* a typed answer moves the world (review 1, ingredient 8): the water rises to the number he typed on a gauge sized to the answer,
+     so 0.36 for 3.6 stands ten times too low beside the gold mark, and 36 runs over the top */
+  function padGauge(k) { var S5 = [1000, 2000, 5000, 10000, 20000, 50000], m = S5.find(function (x) { return x >= k * 1.15; }); return m ? { max: m, step: 100, lab: m / 5, tick: { 1000: 100, 2000: 100, 5000: 500, 10000: 1000, 20000: 1000, 50000: 5000 }[m], pad: true } : null; }
+  function showTyped(it, k, right) {
+    if (it.kind !== 'pad' || isNaN(k) || k < 0) return false;
+    if (!it.g || !it.g.pad) { var pg = padGauge(it.k); if (!pg) return false; it.g = pg; gauge(); }
+    $('#play').classList.add('hb-padg'); setWater(Math.min(k, it.g.max)); if (!right) goldMark(it.k);
+    if (k > it.g.max) { var wt = at($('#water')); if (FX && wt) FX.spill(wt.x + wt.w * 0.9, wt.y, 40); shout('Way over the top!'); }
+    return true;
+  }
+  /* how hard an item is, for the order inside a run: more places, a named trap, typing, fine marks, bigger numbers */
+  function hard(it) { var a = String(it.ans), pl = (a.split('.')[1] || '').length; return pl * 2 + (it.slip != null ? 2 : 0) + (it.kind === 'pad' ? 1 : 0) + (it.g && it.g.step <= 10 ? 1 : 0) + (it.g && it.g.step === 1 ? 1 : 0) + Math.min(2, a.replace(/\D/g, '').length / 3); }
   function form(it) { return it.kind + ':' + String(it.t).replace(/[\d.,\/$%×÷−+]+/g, '#'); }
   function fmtShow(it, k) { return it.g && it.g.pct ? Math.round(k / 10) + '%' : B.fmt(k); }
   function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
