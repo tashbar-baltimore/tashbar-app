@@ -31,7 +31,7 @@ Seats are from STATUS.md (sections F, H). Grammar, Writing, Science, History and
 | Grammar, capitals and punctuation | 2 | 33 | 33 | 21 | 33 | 33 | 33 | 33 | no seat yet |
 | Grammar, capitals and punctuation | 3 | 72 | 72 | 31 | 59 | 72 | 72 | 72 | no seat yet |
 | Grammar, capitals and punctuation | 4 | 40 | 40 | 26 | 40 | 40 | 40 | 40 | no seat yet |
-| Grammar, capitals and punctuation | 5 | 68 | 33 | 12 | 26 | 30 | 30 | 30 | no seat yet |
+| Grammar, capitals and punctuation | 5 | 68 | 39 | 18 | 32 | 36 | 36 | 36 | no seat yet |
 | Grammar, capitals and punctuation | 6 | 40 | 40 | 27 | 35 | 40 | 40 | 40 | no seat yet |
 | Reading comprehension | 1 | 6 | 6 | 0 | 0 | 5 | 3 | 3 | A8/J3 (Review Rooms) |
 | Reading comprehension | 2 | 12 | 10 | 0 | 0 | 10 | 0 | 0 | A8/J3 (Review Rooms) |
@@ -46,7 +46,7 @@ Seats are from STATUS.md (sections F, H). Grammar, Writing, Science, History and
 | Science (Niflaos HaBorei) | 1-8 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | no seat yet |
 | History and geography | 2-8 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | no seat yet |
 | Financial literacy | 6-8 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | no seat yet |
-| **All** | | **781** | **737** | **440** | **542** | **730** | **584** | **597** | |
+| **All** | | **781** | **743** | **446** | **548** | **736** | **590** | **603** | |
 
 ## MONDAY: what is left in every required unit (finish 2026-12-28)
 
@@ -77,7 +77,7 @@ Required: Math, Word Study and Spelling, Grammar, capitals and punctuation, Read
 | Grammar, capitals and punctuation | 2 | 33 | 0 | 0 | 12 | 20 | 1 |
 | Grammar, capitals and punctuation | 3 | 72 | 0 | 0 | 32 | 25 | 15 |
 | Grammar, capitals and punctuation | 4 | 40 | 0 | 0 | 14 | 24 | 2 |
-| Grammar, capitals and punctuation | 5 | 68 | 35 | 3 | 18 | 3 | 9 |
+| Grammar, capitals and punctuation | 5 | 68 | 29 | 3 | 18 | 3 | 15 |
 | Grammar, capitals and punctuation | 6 | 40 | 0 | 0 | 12 | 13 | 15 |
 | Reading comprehension | 1 | 6 | 1 | 0 | 0 | 5 | 0 |
 | Reading comprehension | 2 | 12 | 2 | 0 | 0 | 10 | 0 |
@@ -87,7 +87,7 @@ Required: Math, Word Study and Spelling, Grammar, capitals and punctuation, Read
 | Reading comprehension | 6 | 13 | 0 | 0 | 0 | 13 | 0 |
 | Reading comprehension | 7 | 12 | 0 | 0 | 4 | 8 | 0 |
 | Reading comprehension | 8 | 12 | 0 | 0 | 5 | 7 | 0 |
-| **All required** | | **776** | **42** | **3** | **143** | **542** | **46** |
+| **All required** | | **776** | **36** | **3** | **143** | **542** | **52** |
 
 **Not required for Monday:** Writing 4 (1), Writing 6 (1), Science (Niflaos HaBorei) 1-8 (1), History and geography 2-8 (1), Financial literacy 6-8 (1). Not in the Monday core (the Royal Road order, HoS 2026-12-20 decision 4: math, word study and spelling, grammar, reading comprehension). Listed, never dropped. HOS QUESTION: are Writing, Science, History and Financial literacy out of the Monday core?
 
@@ -120,8 +120,8 @@ Required: Math, Word Study and Spelling, Grammar, capitals and punctuation, Read
 | M8-VERIFY-S1-FIX | Math | 8 | VERIFY (look) | 1 | S1-FIX (session_01BjtXCSm242N5Ftc7dM72 (new seat by MON 2026-12-22 03:42; taken 04:10; WS5-FIX g5-words ws1-ws14 with library scenes instead of waiting on order WS5-1; then math S1-only FIX batches of quiet seats, two-hour rule)) | WS6 | 2026-12-27 | `g8-math/slope9` |
 | WSK-VERIFY-WSK1-VERIFY | Word Study and Spelling | K | VERIFY (checks) | 20 | WSK1-VERIFY (session_01CJTs1fKDXCa2TRQG34uBsp (2026-12-22 05:10 UTC; WS1 quiet since 12-21 05:16, two-hour rule): VERIFY (checks) of k-read r1-r20 and g1-words ws1 ws3 ws4 ws11 ws12 ws15 ws16 ws16b: rules check and robot play at both sizes, fix what fails) | WS4 | 2026-12-26 | `k-read/r1` `k-read/r2` `k-read/r3` `k-read/r4` `k-read/r5` `k-read/r6` `k-read/r7` `k-read/r8` `k-read/r9` `k-read/r10` `k-read/r11` `k-read/r12` `k-read/r13` `k-read/r14` `k-read/r15` `k-read/r16` `k-read/r17` `k-read/r18` `k-read/r19` `k-read/r20` |
 | WSK-VERIFY-WSK-GAME | Word Study and Spelling | K | VERIFY (checks) | 26 | WSK-GAME (session_01BjtXCR1YH1d1PoWju9GkT2) | WS4 | 2026-12-26 | `k-read/r21` `k-read/r22` `k-read/r23` `k-read/r24` `k-read/r25` `k-read/r26` `k-read/r27` `k-read/r28` `k-read/r29` `k-read/r30` `k-read/r31` `k-read/r32` `k-read/r33` `k-read/r34` `k-read/r35` `k-read/r36` `k-read/r37` `k-read/r38` `k-read/r39` `k-read/r40` `k-read/r41` `k-read/r42` `k-read/r43` `k-read/r44` `k-read/r45` `k-read/r46` |
-| WS1-FIX-WS1-CONNEC | Word Study and Spelling | 1 | FIX | 2 | WS1-CONNEC (session_01CJTs1fjDA4DPEqJgaU7aDy (claimed 2026-12-22 04:45 UTC, branch claude/charming-meitner-a2anzp: Snowline levels for g1-words/parts and g1-words/ends; WS1 quiet since 2026-12-21 05:16, two-hour rule)) | WS4 | 2026-12-25 | `g1-words/parts` `g1-words/ends` |
-| WS1-VERIFY | Word Study and Spelling | 1 | VERIFY (checks) | 13 | WS1 session_016N866vVn9ddNo1i3zy2wkE | WS2 (fresh reviewer agent) | 2026-12-26 | `g1-words/ws2` `g1-words/ws5` `g1-words/ws5b` `g1-words/ws6` `g1-words/ws7` `g1-words/ws8` `g1-words/ws8b` `g1-words/ws8c` `g1-words/ws9` `g1-words/ws9b` `g1-words/ws10` `g1-words/ws13` `g1-words/ws14` |
+| WS1-FIX-WS1-CONNEC | Word Study and Spelling | 1 | FIX | 2 | WS1-CONNEC (session_01CJTs1fjDA4DPEqJgaU7aDy (2026-12-22 04:45 UTC, branch claude/charming-meitner-a2anzp): game halves g1-words/parts, ends DONE in v2-all (Snowline G1R22, G1R23); then WS1-VERIFY g1-words ws2 ws5 ws5b ws6-ws10 ws8b ws8c ws9b ws13 ws14 (claimed 05:40 UTC, WS1 quiet since 12-21 05:16)) | WS4 | 2026-12-25 | `g1-words/parts` `g1-words/ends` |
+| WS1-VERIFY-WS1-CONNEC | Word Study and Spelling | 1 | VERIFY (checks) | 13 | WS1-CONNEC (session_01CJTs1fjDA4DPEqJgaU7aDy (2026-12-22 04:45 UTC, branch claude/charming-meitner-a2anzp): game halves g1-words/parts, ends DONE in v2-all (Snowline G1R22, G1R23); then WS1-VERIFY g1-words ws2 ws5 ws5b ws6-ws10 ws8b ws8c ws9b ws13 ws14 (claimed 05:40 UTC, WS1 quiet since 12-21 05:16)) | WS4 | 2026-12-26 | `g1-words/ws2` `g1-words/ws5` `g1-words/ws5b` `g1-words/ws6` `g1-words/ws7` `g1-words/ws8` `g1-words/ws8b` `g1-words/ws8c` `g1-words/ws9` `g1-words/ws9b` `g1-words/ws10` `g1-words/ws13` `g1-words/ws14` |
 | WS1-VERIFY-WSK1-VERIFY | Word Study and Spelling | 1 | VERIFY (checks) | 8 | WSK1-VERIFY (session_01CJTs1fKDXCa2TRQG34uBsp (2026-12-22 05:10 UTC; WS1 quiet since 12-21 05:16, two-hour rule): VERIFY (checks) of k-read r1-r20 and g1-words ws1 ws3 ws4 ws11 ws12 ws15 ws16 ws16b: rules check and robot play at both sizes, fix what fails) | WS4 | 2026-12-26 | `g1-words/ws1` `g1-words/ws3` `g1-words/ws4` `g1-words/ws11` `g1-words/ws12` `g1-words/ws15` `g1-words/ws16` `g1-words/ws16b` |
 | WS2-VERIFY-WS2-0A | Word Study and Spelling | 2 | VERIFY (checks) | 30 | WS2-0A (session_01CJTs1fKDXCa2TRQG34uBsp (2026-12-22 05:00 UTC, WS2 quiet since 12-21 14:52, two-hour rule): MISTAKES 0a fix in Level 2 (done), then WS2-VERIFY: rules check and robot play on all 30 g2-words units) | WS1 | 2026-12-26 | `g2-words/ws1` `g2-words/ws2` `g2-words/ws3` `g2-words/ws4` `g2-words/ws5` `g2-words/ws6` `g2-words/ws7` `g2-words/ws8` `g2-words/ws9` `g2-words/ws10` `g2-words/ws11` `g2-words/ws12` `g2-words/ws13` `g2-words/ws14` `g2-words/ws15` `g2-words/ws16` `g2-words/ws17` `g2-words/ws18` `g2-words/ws19` `g2-words/ws20` `g2-words/ws21` `g2-words/ws22` `g2-words/ws23` `g2-words/ws24` `g2-words/ws25` `g2-words/ws26` `g2-words/ws27` `g2-words/ws28` `g2-words/ws29` `g2-words/ws30` |
 | WS3-VERIFY | Word Study and Spelling | 3 | VERIFY (checks) | 28 | WS3 session_01MRZDZMAPpXnwDoENcex7qi | WS4 (fresh reviewer agent) | 2026-12-26 | `g3-words/ws1` `g3-words/ws2` `g3-words/ws3` `g3-words/ws4` `g3-words/ws5` `g3-words/ws6` `g3-words/ws7` `g3-words/ws8` `g3-words/ws9` `g3-words/ws10` `g3-words/ws11` `g3-words/ws12` `g3-words/ws13` `g3-words/ws14` `g3-words/ws15` `g3-words/ws16` `g3-words/ws17` `g3-words/ws18` `g3-words/ws19` `g3-words/ws20` `g3-words/ws21` `g3-words/ws22` `g3-words/ws23` `g3-words/ws24` `g3-words/ws25` `g3-words/ws26` `g3-words/ws27` `g3-words/ws28` |
@@ -141,13 +141,13 @@ Required: Math, Word Study and Spelling, Grammar, capitals and punctuation, Read
 | GR4-VERIFY | Grammar, capitals and punctuation | 4 | VERIFY (checks) | 24 | GR-FIX session_019CjfB6LkQVzEZfxBe8PKG8 | GR-BUILD (fresh reviewer agent) | 2026-12-26 | `grammar/g4-1` `grammar/g4-3` `grammar/g4-5` `grammar/g4-7` `grammar/g4-9` `grammar/g4-10` `grammar/g4-11` `grammar/g4-12` `grammar/g4-14` `grammar/g4-15` `grammar/g4-16` `grammar/g4-17` `grammar/g4-18` `grammar/g4-19` `grammar/g4-23` `grammar/g4-24` `grammar/g4-25` `grammar/g4-27` `grammar/g4-28` `grammar/g4-29` `grammar/g4-31` `grammar/g4-33` `grammar/g4-36` `grammar/g4-38` |
 | GR4-VERIFY | Grammar, capitals and punctuation | 4 | VERIFY (look) | 2 | GR-FIX session_019CjfB6LkQVzEZfxBe8PKG8 | GR-BUILD (fresh reviewer agent) | 2026-12-27 | `grammar/g4-8` `grammar/g4-35` |
 | GR5-BUILD | Grammar, capitals and punctuation | 5 | BUILD | 7 | GR-BUILD session_019CjfB3zsWm4uSjFBSCM6Mq (build GRAM.L05.13-55, then fix g5-1..30) | GR-FIX (fresh reviewer agent) | 2026-12-25 | `GRAM.L05.44` `GRAM.L05.45` `GRAM.L05.46` `GRAM.L05.47` `GRAM.L05.48` `MECH.L05.12` `GRAM.L05.49` |
-| GR5-BUILD-G5-TAIL | Grammar, capitals and punctuation | 5 | BUILD | 6 | G5-TAIL (session_018i8rBwim55m2qdX1ffV1cc (new seat 2026-12-22 03:55 UTC, split from GR-B's 24-34 to balance Grade 5: builds g5-29..34 = GRAM.L05.25-29, MECH.L05.05 on core-gr-b's maker; branch claude/sharp-dijkstra-mhxke1; GR-B keeps 24-28)) | COORD | 2026-12-25 | `GRAM.L05.25` `GRAM.L05.26` `MECH.L05.05` `GRAM.L05.27` `GRAM.L05.28` `GRAM.L05.29` |
 | GR5-BUILD-GR-B | Grammar, capitals and punctuation | 5 | BUILD | 15 | GR-B (branch claude/core-gr-b: Grammar 5 g5-19..34 (keeps its 19-23, builds 24-28; 29-34 went to G5-TAIL) and g5-50..54) | GR-FIX | 2026-12-25 | `GRAM.L05.16` `GRAM.L05.17` `GRAM.L05.18` `GRAM.L05.19` `MECH.L05.04` `GRAM.L05.20` `GRAM.L05.21` `GRAM.L05.22` `GRAM.L05.23` `GRAM.L05.24` `GRAM.L05.41` `MECH.L05.10` `GRAM.L05.42` `GRAM.L05.43` `MECH.L05.11` |
 | GR5-BUILD-Z-GRAM-G5 | Grammar, capitals and punctuation | 5 | BUILD | 7 | Z-GRAM-G5 (branch claude/z-gram-g5-build: its g5-16 is a duplicate (v2-all's kept); builds g5-62..68) | GR-FIX | 2026-12-25 | `GRAM.L05.50` `GRAM.L05.51` `GRAM.L05.52` `MECH.L05.13` `GRAM.L05.53` `GRAM.L05.54` `GRAM.L05.55` |
 | GR5-CONNEC | Grammar, capitals and punctuation | 5 | CONNECT GAME | 3 | GR-BUILD session_019CjfB3zsWm4uSjFBSCM6Mq (build GRAM.L05.13-55, then fix g5-1..30) | GR-FIX (fresh reviewer agent) | 2026-12-25 | `grammar/g5-16` `grammar/g5-17` `grammar/g5-18` |
 | GR5-FIX | Grammar, capitals and punctuation | 5 | FIX | 18 | GR-BUILD session_019CjfB3zsWm4uSjFBSCM6Mq (build GRAM.L05.13-55, then fix g5-1..30) | GR-FIX (fresh reviewer agent) | 2026-12-25 | `grammar/g5-1` `grammar/g5-2` `grammar/g5-4` `grammar/g5-5` `grammar/g5-7` `grammar/g5-8` `grammar/g5-9` `grammar/g5-11` `grammar/g5-12` `grammar/g5-14` `grammar/g5-36` `grammar/g5-37` `grammar/g5-39` `grammar/g5-40` `grammar/g5-45` `grammar/g5-46` `grammar/g5-47` `grammar/g5-48` |
 | GR5-VERIFY | Grammar, capitals and punctuation | 5 | VERIFY (checks) | 3 | GR-BUILD session_019CjfB3zsWm4uSjFBSCM6Mq (build GRAM.L05.13-55, then fix g5-1..30) | GR-FIX (fresh reviewer agent) | 2026-12-26 | `grammar/g5-3` `grammar/g5-15` `grammar/g5-49` |
 | GR5-VERIFY | Grammar, capitals and punctuation | 5 | VERIFY (look) | 9 | GR-BUILD session_019CjfB3zsWm4uSjFBSCM6Mq (build GRAM.L05.13-55, then fix g5-1..30) | GR-FIX (fresh reviewer agent) | 2026-12-27 | `grammar/g5-6` `grammar/g5-10` `grammar/g5-13` `grammar/g5-35` `grammar/g5-38` `grammar/g5-41` `grammar/g5-42` `grammar/g5-43` `grammar/g5-44` |
+| GR5-VERIFY-G5-TAIL | Grammar, capitals and punctuation | 5 | VERIFY (look) | 6 | G5-TAIL (session_018i8rBwim55m2qdX1ffV1cc (new seat 2026-12-22 03:55 UTC, split from GR-B's 24-34 to balance Grade 5: builds g5-29..34 = GRAM.L05.25-29, MECH.L05.05 on core-gr-b's maker; branch claude/sharp-dijkstra-mhxke1; GR-B keeps 24-28)) | COORD | 2026-12-27 | `grammar/g5-29` `grammar/g5-30` `grammar/g5-31` `grammar/g5-32` `grammar/g5-33` `grammar/g5-34` |
 | GR6-FIX | Grammar, capitals and punctuation | 6 | FIX | 12 | GR-FIX session_019CjfB6LkQVzEZfxBe8PKG8 | GR-BUILD (fresh reviewer agent) | 2026-12-25 | `grammar/g6-4` `grammar/g6-5` `grammar/g6-6` `grammar/g6-9` `grammar/g6-10` `grammar/g6-13` `grammar/g6-20` `grammar/g6-32` `grammar/g6-36` `grammar/g6-37` `grammar/g6-38` `grammar/g6-39` |
 | GR6-VERIFY | Grammar, capitals and punctuation | 6 | VERIFY (checks) | 13 | GR-FIX session_019CjfB6LkQVzEZfxBe8PKG8 | GR-BUILD (fresh reviewer agent) | 2026-12-26 | `grammar/g6-1` `grammar/g6-2` `grammar/g6-3` `grammar/g6-7` `grammar/g6-8` `grammar/g6-11` `grammar/g6-12` `grammar/g6-14` `grammar/g6-15` `grammar/g6-24` `grammar/g6-31` `grammar/g6-35` `grammar/g6-40` |
 | GR6-VERIFY | Grammar, capitals and punctuation | 6 | VERIFY (look) | 15 | GR-FIX session_019CjfB6LkQVzEZfxBe8PKG8 | GR-BUILD (fresh reviewer agent) | 2026-12-27 | `grammar/g6-16` `grammar/g6-17` `grammar/g6-18` `grammar/g6-19` `grammar/g6-21` `grammar/g6-22` `grammar/g6-23` `grammar/g6-25` `grammar/g6-26` `grammar/g6-27` `grammar/g6-28` `grammar/g6-29` `grammar/g6-30` `grammar/g6-33` `grammar/g6-34` |
@@ -171,11 +171,11 @@ Required: Math, Word Study and Spelling, Grammar, capitals and punctuation, Read
 
 | Next step | Rungs |
 |---|---|
-| a person looks at 1366 and phone size | 425 |
+| a person looks at 1366 and phone size | 431 |
 | fix the rules it fails | 144 |
 | run the rules check (audit.py) | 101 |
 | move onto the shared stage (a reading/ page), then the rules check | 52 |
-| write and build the lesson | 44 |
+| write and build the lesson | 38 |
 | fix the play test | 15 |
 
 ## Math, Kindergarten
@@ -881,12 +881,12 @@ Required: Math, Word Study and Spelling, Grammar, capitals and punctuation, Read
 | GRAM.L05.22 | Verb tenses |  | no | — | — | named, not wired: The Switch Yard, line T3 Walked, Walk, Will Walk (from 1.0) | — | — | **BUILD** | not written | write and build the lesson | no seat yet |
 | GRAM.L05.23 | Avoid shifting tenses |  | no | — | — | named, not wired: The Switch Yard (level to come) | — | — | **BUILD** | not written | write and build the lesson | no seat yet |
 | GRAM.L05.24 | Main and helping verbs |  | no | — | — | named, not wired: The Switch Yard (level to come) | — | — | **BUILD** | not written | write and build the lesson | no seat yet |
-| GRAM.L05.25 | Participles and perfect tenses |  | no | — | — | named, not wired: The Switch Yard (level to come) | — | — | **BUILD** | not written | write and build the lesson | no seat yet |
-| GRAM.L05.26 | Linking verbs |  | no | — | — | named, not wired: The Switch Yard (level to come) | — | — | **BUILD** | not written | write and build the lesson | no seat yet |
-| MECH.L05.05 | Punctuating titles and product names |  | no | — | — | named, not wired: The Case Files (level to come) | — | — | **BUILD** | not written | write and build the lesson | no seat yet |
-| GRAM.L05.27 | Irregular verbs |  | no | — | — | named, not wired: The Switch Yard, line F2 Sang, Brought, Thought 2 (from 1.0) | — | — | **BUILD** | not written | write and build the lesson | no seat yet |
-| GRAM.L05.28 | Pronouns and antecedents |  | no | — | — | named, not wired: The Switch Yard (level to come) | — | — | **BUILD** | not written | write and build the lesson | no seat yet |
-| GRAM.L05.29 | Kinds of pronouns |  | no | — | — | named, not wired: The Switch Yard (level to come) | — | — | **BUILD** | not written | write and build the lesson | no seat yet |
+| GRAM.L05.25 | Participles and perfect tenses | `/grammar/g5-29.html` | yes | meets | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-22) | **VERIFY (look)** | rules 68ccf2e39, play 19dae4908: kept, files unchanged | a person looks at 1366 and phone size | no seat yet |
+| GRAM.L05.26 | Linking verbs | `/grammar/g5-30.html` | yes | meets | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-22) | **VERIFY (look)** | rules 68ccf2e39, play 19dae4908: kept, files unchanged | a person looks at 1366 and phone size | no seat yet |
+| MECH.L05.05 | Punctuating titles and product names | `/grammar/g5-31.html` | yes | meets | yes, none below 3 | yes: The Case Files | yes | yes (robot, 2026-12-22) | **VERIFY (look)** | rules 68ccf2e39, play 19dae4908: kept, files unchanged | a person looks at 1366 and phone size | no seat yet |
+| GRAM.L05.27 | Irregular verbs | `/grammar/g5-32.html` | yes | meets | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-22) | **VERIFY (look)** | rules 68ccf2e39, play 19dae4908: kept, files unchanged | a person looks at 1366 and phone size | no seat yet |
+| GRAM.L05.28 | Pronouns and antecedents | `/grammar/g5-33.html` | yes | meets | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-22) | **VERIFY (look)** | rules 68ccf2e39, play 19dae4908: kept, files unchanged | a person looks at 1366 and phone size | no seat yet |
+| GRAM.L05.29 | Kinds of pronouns | `/grammar/g5-34.html` | yes | meets | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-22) | **VERIFY (look)** | rules 68ccf2e39, play 19dae4908: kept, files unchanged | a person looks at 1366 and phone size | no seat yet |
 | GRAM.L05.30 | Subject and object pronouns | `/grammar/g5-35.html` | yes | meets | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | **VERIFY (look)** | rules df20b30f3, play dca802540: kept, files unchanged | a person looks at 1366 and phone size | no seat yet |
 | MECH.L05.06 | Quotation marks in dialogue | `/grammar/g5-36.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Case Files | yes | yes (robot, 2026-12-21) | **FIX** | FAILS MISTAKES S1 (mistakes-baseline.json) | fix the rules it fails | no seat yet |
 | GRAM.L05.31 | Indefinite and other pronouns | `/grammar/g5-37.html` | yes | FAILS 1: NEVER BEND independent review, no score below 3: none yet | missing or below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | **FIX** | FAILS 1: NEVER BEND independent review, no score below 3: none yet | fix the rules it fails | no seat yet |

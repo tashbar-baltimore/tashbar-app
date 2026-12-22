@@ -556,7 +556,7 @@
   "due": "2026-12-25"
  },
  {
-  "id": "WS1-VERIFY",
+  "id": "WS1-VERIFY-WS1-CONNEC",
   "sn": "Word Study and Spelling",
   "g": "1",
   "m": "VERIFY (checks)",
@@ -576,8 +576,8 @@
    "g1-words/ws13",
    "g1-words/ws14"
   ],
-  "owner": "WS1 session_016N866vVn9ddNo1i3zy2wkE",
-  "rev": "WS2 (fresh reviewer agent)",
+  "owner": "WS1-CONNEC",
+  "rev": "WS4",
   "due": "2026-12-26"
  },
  {
