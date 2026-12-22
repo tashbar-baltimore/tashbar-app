@@ -65,7 +65,10 @@ GRU({
     W('Which one is written right? Who\'s right?', '', ['Eli', '“Look at it go,” Shouted Shmuli.'], ['Chaim', '“Look at it go!” shouted Shmuli.'], 1, 'A strong feeling keeps its !: <b>“Look at it go!” shouted Shmuli.</b>', { c: ['Naftali', '“Look at it go!,” shouted Shmuli.'], pay: 'Chaim is right!' }),
     P(WR, '', ['“What is in the basket?” asked Rabbi Gold.', '“What is in the basket,” asked Rabbi Gold.', '“What is in the basket?” Asked Rabbi Gold.'], 0, 'A ?, and asked starts small: <b>“What is in the basket?” asked Rabbi Gold.</b>'),
     P(WR, '', ['“It is time to go,” said Abba.', '“It is time to go.” said Abba.', '“It is time to go”, said Abba.'], 0, 'A comma, inside the marks: <b>“It is time to go,” said Abba.</b>'),
-    P(WR, '', ['“Can I hold it?” asked Eli.', '“Can I hold it?,” asked Eli.', '“Can I hold it.” asked Eli.'], 0, 'A question keeps its ?, with no comma: <b>“Can I hold it?” asked Eli.</b>')
+    P(WR, '', ['“Can I hold it?” asked Eli.', '“Can I hold it?,” asked Eli.', '“Can I hold it.” asked Eli.'], 0, 'A question keeps its ?, with no comma: <b>“Can I hold it?” asked Eli.</b>'),
+    T('This is my robot, said Eli.', ['This', 'is', 'my', 'robot'], TW('Eli'), 'His words: <b>“This is my robot,” said Eli.</b>', { hint: 'Which words come before said?' }),
+    T('Does it have a tail? asked Dov.', ['Dov'], WHO, '<b>Dov</b> is asking: <b>“Does it have a tail?” asked Dov.</b>', { hint: 'Look after asked.' }),
+    CM([['Is the nose pink', 1], ['We used a box', 0], ['What does it eat', 1], ['The tail is fluffy', 0]], 'A question gets a ?: Is the nose pink? What does it eat? A told line gets a comma.', { hint: 'Does he ask?' })
   ],
   L3: [
     P(FX, S('“The robot is ready.” said Shmuli.'), ['“The robot is ready,” said Shmuli.', '“The robot is ready.” Said Shmuli.', '“The robot is ready”, said Shmuli.'], 0, 'Said comes after, so a comma: <b>“The robot is ready,” said Shmuli.</b>'),
@@ -73,7 +76,10 @@ GRU({
     P(FX, S('“We did it”, said the boys.'), ['“We did it,” said the boys.', '“We did it”. said the boys.', '“We did it,” Said the boys.'], 0, 'The comma goes inside: <b>“We did it,” said the boys.</b>'),
     P('Look at Shmuli\'s line. What should we do?', S('“My rabbit is real!” shouted Shmuli.'), ['Keep it. It is right.', 'Put a comma after the !', 'Give shouted a capital.'], 0, 'A strong feeling keeps its !, with no comma. It is right.'),
     P(FX, S('“Who made the ears.” asked Rabbi Gold.'), ['“Who made the ears?” asked Rabbi Gold.', '“Who made the ears,” asked Rabbi Gold.', '“Who made the ears.” Asked Rabbi Gold.'], 0, 'He asks: <b>“Who made the ears?” asked Rabbi Gold.</b>'),
-    P(FX, S('“Hop was in the basket,” Said Dov.'), ['“Hop was in the basket,” said Dov.', '“Hop was in the basket.” said Dov.', '“Hop was in the basket”, said Dov.'], 0, 'Said starts small: <b>“Hop was in the basket,” said Dov.</b>')
+    P(FX, S('“Hop was in the basket,” Said Dov.'), ['“Hop was in the basket,” said Dov.', '“Hop was in the basket.” said Dov.', '“Hop was in the basket”, said Dov.'], 0, 'Said starts small: <b>“Hop was in the basket,” said Dov.</b>'),
+    T('Hand me the glue, said Shmuli.', ['Hand', 'me', 'the', 'glue'], TW('Shmuli'), 'His words: <b>“Hand me the glue,” said Shmuli.</b>', { hint: 'Which words come before said?' }),
+    T('It hopped! shouted Rabbi Gold.', ['Rabbi', 'Gold'], WHO, '<b>Rabbi Gold</b> is shouting: <b>“It hopped!” shouted Rabbi Gold.</b>'),
+    CM([['Who made the ears', 1], ['I found the button', 0], ['Can it talk', 1], ['It is so soft', 0]], 'A question gets a ?: Who made the ears? Can it talk? A told line gets a comma.', { hint: 'Does he ask?' })
   ],
   big: { label: 'Show and tell', pic: '/pics/g2-robot-c3p3.webp', alt: 'A real rabbit leaps out of a basket. A tin-can robot rabbit tips over. The class gasps',
     lines: ['<b>Write the show and tell story.</b>', 'Pick the right line each time.'],
@@ -106,7 +112,8 @@ GRU({
     P(WR, '', ['“I like the ears,” said Rabbi Gold.', '“I like the ears.” said Rabbi Gold.', '“I like the ears,” Said Rabbi Gold.'], 0, 'A comma, and said starts small: <b>“I like the ears,” said Rabbi Gold.</b>'),
     P(FX, S('“It jumped”! shouted Eli.'), ['“It jumped!” shouted Eli.', '“It jumped!,” shouted Eli.', '“It jumped,” Shouted Eli.'], 0, 'The ! goes inside, with no comma: <b>“It jumped!” shouted Eli.</b>'),
     P(WR, '', ['Abba said, “I am proud of you.”', 'Abba said, “i am proud of you.”', 'Abba said, “I am proud of you”.'], 0, 'Said first: <b>Abba said, “I am proud of you.”</b>'),
-    P('Look at Dov\'s line. What should we do?', S('“Can we make one more?” asked Dov.'), ['Keep it. It is right.', 'Put a comma after the ?', 'Give asked a capital.'], 0, 'A question keeps its ?, with no comma. It is right.')
+    P('Look at Dov\'s line. What should we do?', S('“Can we make one more?” asked Dov.'), ['Keep it. It is right.', 'Put a comma after the ?', 'Give asked a capital.'], 0, 'A question keeps its ?, with no comma. It is right.'),
+    T('The ears go here, said Dov.', ['The', 'ears', 'go', 'here'], TW('Dov'), 'His words: <b>“The ears go here,” said Dov.</b>')
   ],
   done: { say: 'I can write what people say!', pic: '/pics/g2-robot-c3p4.webp', alt: 'The boys clap. Rabbi Gold smiles and holds Hop. Shmuli hugs the robot rabbit',
     made: 'The show and tell story', home: 'Write two lines your family said today.' }

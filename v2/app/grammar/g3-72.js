@@ -50,11 +50,11 @@ GRU({
   ],
   levels: ['Level 1: find it', 'Level 2: pick it', 'Level 3: build it'],
   L1: [
-    T('Well we can try again.', ['Well'], TC, 'Well starts it: <b>Well,</b>'),
+    T('The cake did not rise. Well we can try again.', ['Well'], TC, 'Well starts it: <b>Well,</b>'),
     P('Which word needs a comma after it?', S('Oh the cake is flat.'), ['Oh', 'cake', 'flat'], 0, 'Oh starts it: <b>Oh,</b> the cake is flat.'),
     T('Finally we eat the cake.', ['Finally'], TC, 'Finally starts it: <b>Finally,</b>'),
     So('Comma or no comma?', BINS, [['No it fell.', 0], ['Well it is flat.', 0], ['Oh it is sweet.', 0], ['No one ate it.', 1], ['It is well made.', 1], ['We ate it first.', 1]], 'Starting words: <b>No, Well, Oh</b>. No comma: No one, well made, first at the end.'),
-    T('Next Abba turns on the oven.', ['Next'], TC, 'Next starts it: <b>Next,</b>'),
+    T('We mix it first. Next Abba turns on the oven.', ['Next'], TC, 'Next starts it: <b>Next,</b>'),
     P(WR, '', ['Yes, Zeidy will come.', 'Yes Zeidy will come.', 'Yes Zeidy, will come.'], 0, 'Yes starts it: <b>Yes, Zeidy will come.</b>')
   ],
   L2: [
@@ -91,17 +91,17 @@ GRU({
     P('Which words fit?', S('It was the ___ cake of all.'), ['more delicious', 'most delicious', 'deliciousest'], 1, 'Of all: <b>most delicious</b>.')
   ],
   check: [
-    T('Yes Zeidy loved the cake.', ['Yes'], TC, 'Yes starts it: <b>Yes,</b>'),
+    T('Did Zeidy like the cake? Yes he loved it.', ['Yes'], TC, 'Yes starts it: <b>Yes,</b>'),
     P(WR, '', ['Next, we cool the cake.', 'Next we, cool the cake.', 'Next we cool, the cake.'], 0, 'Next starts it: <b>Next, we cool the cake.</b>'),
     B('Well, we can try again.', BC, 'Well starts it: <b>Well, we can try again.</b>', [','], { low: false, show: S('Well we can try again.') }),
     P(NEED, '', ['We ate it first.', 'Oh it is sweet.', 'No one saw Hop.'], 1, 'Oh starts it: <b>Oh, it is sweet.</b>'),
     W(RT, '', ['Naftali', 'Finally Zeidy, came.<br>After Zeidy.'], ['Chaim', 'Finally, Zeidy came.<br>Finally starts it.'], 1, 'Finally starts it: <b>Finally, Zeidy came.</b>', { c: ['Avi', 'Finally Zeidy came.<br>No comma.'] }),
     So('Comma or no comma?', BINS, [['Yes it is.', 0], ['Next we stir.', 0], ['Well it is good.', 0], ['We stir next.', 1], ['No one came.', 1], ['He did well.', 1]], 'Starting words: <b>Yes, Next, Well</b>. No comma: next at the end, No one, did well.'),
-    T('First Shmuli cracked the eggs.', ['First'], TC, 'First starts it: <b>First,</b>'),
+    T('Shmuli got the big bowl. First he cracked the eggs.', ['First'], TC, 'First starts it: <b>First,</b>'),
     P(WR, '', ['We add the sugar last.', 'We add the sugar, last.', 'We, add the sugar last.'], 0, 'Last is at the end: <b>no comma</b>.'),
     B('No, the cake is not ready.', BC, 'No starts it: <b>No, the cake is not ready.</b>', [','], { low: false, show: S('No the cake is not ready.') }),
     P(WR, '', ['Oh, Hop is in the flour!', 'Oh Hop, is in the flour!', 'Oh Hop is, in the flour!'], 0, 'Oh starts it: <b>Oh, Hop is in the flour!</b>'),
-    T('Finally Abba cut the cake.', ['Finally'], TC, 'Finally starts it: <b>Finally,</b>'),
+    T('We waited a long time. Finally Abba cut the cake.', ['Finally'], TC, 'Finally starts it: <b>Finally,</b>'),
     P(NEED, '', ['No one cut it.', 'Abba cut it first.', 'Next Abba cut it.'], 2, 'Next starts it: <b>Next, Abba cut it.</b>')
   ],
   done: { say: 'I can use commas after starting words!', pic: '/pics/g1-cake-p8.webp', alt: 'Zeidy holds up a plate with a piece of the flat cake while he, Shmuli and Abba laugh',

@@ -55,7 +55,10 @@ GRU({
     P('What is missing?', '<p class="spsent"><b>Shmuli and Zeidy.</b></p>', MS3, 1, 'It names two people. What did they do? It does not say. Add a predicate.'),
     P('What is missing?', '<p class="spsent"><b>Hopped onto the table.</b></p>', MS3, 0, 'Who hopped? It does not say. Add a subject: <b>Hop</b>.'),
     P('What is missing?', '<p class="spsent"><b>Then the cake slid off the plate.</b></p>', MS3, 2, 'Who or what? <b>The cake</b>. What happened? <b>Slid off the plate</b>. Nothing is missing: it is whole.'),
-    P('What is missing?', '<p class="spsent"><b>The pan in the hot oven.</b></p>', MS3, 1, 'What about the pan? It does not say. Add a predicate.')
+    P('What is missing?', '<p class="spsent"><b>The pan in the hot oven.</b></p>', MS3, 1, 'What about the pan? It does not say. Add a predicate.'),
+    So('What is missing? Sort them.', MS, [['Cracked three eggs.', 0], ['The sticky wooden spoon.', 1], ['Hopped onto the table.', 0], ['Shmuli and Zeidy.', 1]], 'No who: <b>Cracked three eggs. Hopped onto the table.</b> No what happened: <b>The sticky wooden spoon. Shmuli and Zeidy.</b>', { hint: 'Ask: who did it? Then ask: what happened?' }),
+    So('What is missing? Sort them.', MS, [['Licked the spoon.', 0], ['The big blue bowl.', 1], ['Ran to the door.', 0], ['Abba and Eli.', 1]], 'No who: <b>Licked the spoon. Ran to the door.</b> No what happened: <b>The big blue bowl. Abba and Eli.</b>', { hint: 'Ask: who did it? Then ask: what happened?' }),
+    So('What is missing? Sort them.', MS3, [['Fell on the floor.', 0], ['The warm, soft rolls.', 1], ['Hop ate a crumb.', 2], ['Mixed in the sugar.', 0], ['Zeidy came in.', 2]], 'No who: <b>Fell on the floor. Mixed in the sugar.</b> No what happened: <b>The warm, soft rolls.</b> Whole: <b>Hop ate a crumb. Zeidy came in.</b>', { hint: 'Does it say who? Does it say what happened?' })
   ],
   L3: [
     B('Hop sniffed the batter.', 'Add who. Build the sentence.', 'Add the subject: <b>Hop</b> sniffed the batter.', ['sniffing'], { show: fr('Sniffed the batter.', 'Who? Hop.') }),

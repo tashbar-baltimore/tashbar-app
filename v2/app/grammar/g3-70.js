@@ -17,7 +17,7 @@ var S = function (t) { return '<p class="spsent">' + t + '</p>'; };
 var TP = 'Tap the preposition.', QP = 'Which word is the preposition?', RT = 'Which word is the preposition? Who\'s right?',
   WT = 'What does it tell?', HAS = 'Which one has a preposition?', WR = 'Which one is written right?';
 var BINS = ['Tells where', 'Tells when'], TELL = ['where', 'when', 'how'];
-var bw = function (w) { return 'Use one word for ' + w + '. Build it.'; };
+var bw = function (w) { return (/ /.test(w) ? 'Use one word for <b>' : 'Use a word that means <b>') + w + '</b>. Build it.'; };   /* REV-GR3: above, below, inside are one word already */   /* REV-GR3: above, below, inside are one word already */
 GRU({
   id: 'gr-g3-70', code: 'GRAM.L03.55', shufPicks: true, game: { game: 'switch-yard', skill: 'GRAM.L03.55' },
   alt: { 'We ate corn before the party.': ['Before the party we ate corn.'] },

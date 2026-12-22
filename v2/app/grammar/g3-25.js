@@ -14,6 +14,9 @@ var DIF = 'What is different?', DO3 = ['the doer', 'the thing', 'everything'], J
 GRU({
   id: 'gr-g3-25', code: 'GRAM.L03.19', game: { game: 'switch-yard', skill: 'GRAM.L03.19' },
   alt: {
+    'Abba and Zeidy smiled.': ['Zeidy and Abba smiled.'],
+    'Eli lost a mitten and a hat.': ['Eli lost a hat and a mitten.'],
+    'Abba brought coats and hats.': ['Abba brought hats and coats.'],
     'Shmuli and Eli jumped in the snow.': ['Eli and Shmuli jumped in the snow.'],
     'Abba and Zeidy carried coats.': ['Zeidy and Abba carried coats.'],
     'Eli found a stick and a stone.': ['Eli found a stone and a stick.'],
@@ -66,7 +69,9 @@ GRU({
     P(DIF, sh('Shmuli threw snow. Eli ate a plum.'), DO3, 2, 'Everything is different. Join with a comma and and: <b>Shmuli threw snow, and Eli ate a plum.</b>'),
     T('Eli wanted a carrot. Eli wanted a plum.', ['carrot', 'plum'], 'Tap the two things.', 'The things: <b>carrot</b> and <b>plum</b>. Eli wanted a carrot and a plum.'),
     P(DIF, sh('Hop ate the plum. Hop ate the carrot.'), DO3, 1, 'The things are different: Hop ate <b>the plum and the carrot</b>.'),
-    P(DIF, sh('Shmuli wore mittens. Abba wore mittens.'), DO3, 0, 'The doers are different: <b>Shmuli and Abba</b> wore mittens.')
+    P(DIF, sh('Shmuli wore mittens. Abba wore mittens.'), DO3, 0, 'The doers are different: <b>Shmuli and Abba</b> wore mittens.'),
+    T('Abba shoveled snow. Zeidy shoveled snow.', ['Abba', 'Zeidy'], 'Tap the two doers.', 'The doers: <b>Abba</b> and <b>Zeidy</b>. Abba and Zeidy shoveled snow.', { hint: 'Who did it? Find a name in each sentence.' }),
+    T('Eli lost a mitten. Eli lost a hat.', ['mitten', 'hat'], 'Tap the two things.', 'The things: <b>mitten</b> and <b>hat</b>. Eli lost a mitten and a hat.', { hint: 'What did Eli lose? Find it in each sentence.' })
   ],
   L2: [
     P(JN, sh('Shmuli slid. Eli slid.'), ['Shmuli and Eli slid.', 'Shmuli slid and slid.', 'Shmuli slid Eli.'], 0, 'Same action, two doers: <b>Shmuli and Eli slid.</b>'),
@@ -74,7 +79,10 @@ GRU({
     P(JN, sh('Eli found sticks. Eli found stones. Eli found a plum.'), ['Eli found sticks stones and a plum.', 'Eli found sticks, stones, and, a plum.', 'Eli found sticks, stones, and a plum.'], 2, 'Three things: <b>sticks, stones, and a plum</b>.'),
     W('How do you join them? Who\'s right?', sh('Abba smiled. Zeidy smiled.'), ['Naftali', 'Abba smiled and Zeidy.'], ['Chaim', 'Abba and Zeidy smiled.'], 1, 'Join the doers: <b>Abba and Zeidy smiled.</b>', { c: ['Avi', 'Abba smiled Zeidy smiled.'] }),
     P(DIF, sh('Eli lost a mitten. Eli lost a hat.'), DO3, 1, 'The things are different: Eli lost <b>a mitten and a hat</b>.'),
-    P(JN, sh('Abba brought coats. Abba brought hats.'), ['Abba brought coats and hats.', 'Abba and coats brought hats.', 'Abba brought coats and Abba.'], 0, 'Same doer, two things: <b>Abba brought coats and hats.</b>')
+    P(JN, sh('Abba brought coats. Abba brought hats.'), ['Abba brought coats and hats.', 'Abba and coats brought hats.', 'Abba brought coats and Abba.'], 0, 'Same doer, two things: <b>Abba brought coats and hats.</b>'),
+    B('Abba and Zeidy smiled.', JB, 'Same action, two doers: <b>Abba and Zeidy smiled.</b>', ['smiled'], { show: sh('Abba smiled. Zeidy smiled.'), hint: 'The action is the same. Join the two doers with and.' }),
+    B('Eli lost a mitten and a hat.', JB, 'Same doer, two things: <b>Eli lost a mitten and a hat.</b>', ['lost'], { show: sh('Eli lost a mitten. Eli lost a hat.'), hint: 'Eli did both. Join the two things with and.' }),
+    B('Abba brought coats and hats.', JB, 'Same doer, two things: <b>Abba brought coats and hats.</b>', ['brought'], { show: sh('Abba brought coats. Abba brought hats.'), hint: 'Abba did both. Join the two things with and.' })
   ],
   L3: [
     B('Abba and Zeidy carried coats.', JB, 'Same action: <b>Abba and Zeidy carried coats.</b>', ['carried'], { show: sh('Abba carried coats. Zeidy carried coats.') }),

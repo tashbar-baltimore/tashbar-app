@@ -83,7 +83,7 @@ GRU({
   ],
   L2: [
     B('The bell rang. Everyone sat down.', 'Fix the run-on. Make two sentences.', 'Two sentences, each with its own period: <b>The bell rang. Everyone sat down.</b>', [','], { show: S('The bell rang everyone sat down.') }),
-    B('It was late, but we stayed to help.', 'Fix it with a comma and but.', 'A comma and <b>but</b> join the two sentences: <b>It was late, but we stayed to help.</b>', [], { show: S('It was late we stayed to help.') }),
+    B('It was late, but we stayed to help.', 'Fix it with a comma and but.', 'A comma and <b>but</b> join the two sentences: <b>It was late, but we stayed to help.</b>', [], { alt: ['We stayed to help, but it was late.'], show: S('It was late we stayed to help.') }),
     T('We set up tables. After the rain stopped. The sale began.', ['After', 'the', 'rain', 'stopped'], TF, '<b>After the rain stopped</b> needs more. Alone, it is a fragment.'),
     P(WHAT, '<b>We sold many sefarim we sold few cookies.</b>', S3, 2, 'Two sentences with no mark: a <b>run-on</b>.'),
     F('Tap every run-on.', ['It rained, we stayed.', 'It rained, so we stayed.', 'It rained we stayed.', 'It rained. We stayed.'], ['It rained, we stayed.', 'It rained we stayed.'], 'Run-ons: <b>It rained, we stayed.</b> (only a comma) and <b>It rained we stayed.</b> (no mark).'),

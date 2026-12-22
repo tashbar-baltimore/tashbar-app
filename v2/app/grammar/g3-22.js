@@ -54,11 +54,11 @@ GRU({
     Sp('knives', SPL, 'Abba washed the ___.', 'Knife ends in fe: change it to ves, <b>knives</b>.')
   ],
   L2: [
-    P(PL('half'), '', ['halfs', 'halves', 'halfes'], 1, 'Half ends in f: <b>halves</b>.'),
-    P(PL('dish'), '', ['dishes', 'dishs', 'dishies'], 0, 'Dish ends in sh: <b>dishes</b>.'),
+    P(PL('half'), 'Cut the plum into two ___.', ['halfs', 'halves', 'halfes'], 1, 'Half ends in f: <b>halves</b>.'),
+    P(PL('dish'), 'Abba washed the ___ after lunch.', ['dishes', 'dishs', 'dishies'], 0, 'Dish ends in sh: <b>dishes</b>.'),
     P(PL('life'), '', ['lifes', 'lifs', 'lives'], 2, 'Life ends in fe: <b>lives</b>.'),
     F('Tap every word that changes to ves.', ['leaf', 'plum', 'shelf', 'cup', 'calf', 'stand'], ['leaf', 'shelf', 'calf'], 'Leaf, shelf and calf end in f: <b>leaves, shelves, calves</b>.'),
-    P(PL('family'), '', ['familys', 'families', 'familyes'], 1, 'L before y: <b>families</b>.'),
+    P(PL('family'), 'Three ___ came to the snack stand.', ['familys', 'families', 'familyes'], 1, 'L before y: <b>families</b>.'),
     W('How do you make leaf plural? Who\'s right?', sh('The ___ turned red.'), ['Naftali', 'Leaves. F turns to v.'], ['Chaim', 'Leafs. Just add s.'], 0, 'Leaf ends in f: <b>leaves</b>.', { c: ['Avi', 'Leafies. Add ies.'] })
   ],
   L3: [
@@ -67,7 +67,8 @@ GRU({
     Sp('boxes', SPL, 'Eli carried two ___.', 'Box ends in x: <b>boxes</b>.'),
     B('The shelves were full of buns.', BP, 'Shelf ends in f: <b>shelves</b>.', ['shelfs', 'shelf'], { show: sh('The ___ were full of buns. (shelf)') }),
     Sp('wolves', SPL, 'The ___ howled at night.', 'Wolf ends in f: <b>wolves</b>.'),
-    P('How many words change to ves?', sh('leaf, box, knife, plum, half'), ['2 words', '3 words', '4 words'], 1, 'Leaf, knife and half: three. Box adds es. Plum adds s.')
+    P('How many words change to ves?', sh('leaf, box, knife, plum, half'), ['2 words', '3 words', '4 words'], 1, 'Leaf, knife and half: three. Box adds es. Plum adds s.'),
+    P(PL('leaf'), 'In the fall, the ___ turn red.', ['leafs', 'leaves', 'leafes'], 1, 'Leaf ends in f: <b>leaves</b>.', { hint: 'Leaf ends in f. What does f change to?' })
   ],
   big: { label: 'The snack stand sign', pic: '/pics/g1-snack-p5.webp', alt: 'Three boys look up at the snack stand where Abba and Zeidy smile over baskets of plums and challah',
     lines: ['<b>Eli wrote a sign for the stand.</b>', 'Some plurals are spelled wrong. Fix them.'],
@@ -89,7 +90,7 @@ GRU({
     P('Which noun is abstract?', sh('The boys felt joy at the stand.'), ['joy', 'boys', 'stand'], 0, 'You cannot touch <b>joy</b>. It is a feeling.')
   ],
   check: [
-    P(PL('leaf'), '', ['leafs', 'leafes', 'leaves'], 2, 'Leaf ends in f: <b>leaves</b>.'),
+    P(PL('leaf'), 'The ___ fell from the tree.', ['leafs', 'leafes', 'leaves'], 2, 'Leaf ends in f: <b>leaves</b>.'),
     P(DO('fox'), '', [S1, ES, VES], 1, 'Fox ends in x: <b>foxes</b>.'),
     Sp('knives', SPL, 'Put the ___ on the table.', 'Knife ends in fe: <b>knives</b>.'),
     P(DO('cherry'), '', [IES, VES, S1], 0, 'R before y: <b>cherries</b>.'),
@@ -97,7 +98,7 @@ GRU({
     F('Tap every word that changes to ves.', ['half', 'bun', 'wolf', 'dish', 'life'], ['half', 'wolf', 'life'], 'Half, wolf and life: <b>halves, wolves, lives</b>.'),
     P(DO('plum'), '', [VES, ES, S1], 2, 'Plum ends in m: just add s. <b>Plums</b>.'),
     B('The calves drank milk.', BP, 'Calf ends in f: <b>calves</b>.', ['calfs', 'calf'], { show: sh('The ___ drank milk. (calf)') }),
-    P(PL('lunch'), '', ['lunchs', 'lunches', 'lunchies'], 1, 'Lunch ends in ch: <b>lunches</b>.'),
+    P(PL('lunch'), 'We packed two ___ for the trip.', ['lunchs', 'lunches', 'lunchies'], 1, 'Lunch ends in ch: <b>lunches</b>.'),
     So('How do you make it plural?', [VES, IES, ES], [['loaf', 0], ['baby', 1], ['box', 2], ['knife', 0]], 'F and fe: loaves, knives. B before y: babies. X: boxes.'),
     P(DO('half'), '', [ES, IES, VES], 2, 'Half ends in f: <b>halves</b>.'),
     Sp('loaves', SPL, 'Zeidy baked two ___.', 'Loaf ends in f: <b>loaves</b>.')

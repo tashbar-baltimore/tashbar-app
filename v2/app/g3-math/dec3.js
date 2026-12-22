@@ -2,6 +2,8 @@
    I can read and write tenths and hundredths, and write money with a point. Builds on g3-math/frac3e (what a fraction means) and coins (Level 2).
    Story: the school canteen writes its prices on the board with a point; the boys fill in the board and pay with coins.
    Model: a tray cut in 10 (tenths), a square of 100 (hundredths), and coins: a dollar is 100 cents, so a cent is one hundredth of a dollar.
+   Scene (S1, seat L23-G3 2026-12-22): the canteen (the whole picture); each right answer writes a price in chalk on its board. He shades
+   tenths on trays and hundredths on a square of 100 (kind hsq: a row tab shades a tenth, a square a hundredth), and pays with coins (act).
    Kinds: trays (shade the tenths), pick (read the square), pad with the point key, pay (make it with coins), who.
    Mistake met head-on: 2 dollars 5 cents written $2.5 (cents always take 2 places). Big moment: the canteen board, five prices. */
 (function () {
@@ -17,7 +19,7 @@
     for (var i = 0; i < 100; i++) h += '<rect x="' + (2 + (i % 10) * 22) + '" y="' + (2 + Math.floor(i / 10) * 22) + '" width="22" height="22" fill="' + (i < k ? '#f2a33a' : '#fffdf5') + '" stroke="#3a2510" stroke-width="1.4"/>';
     return '<div style="text-align:center">' + h + '</div>'; };
   /* a tray cut in 10 with k shaded */
-  var bar = function (k) { var h = '<svg viewBox="0 0 334 48" style="width:420px;max-width:86vw;height:auto" role="img" aria-label="a tray cut in 10, ' + k + ' shaded">';
+  var bar = function (k) { var h = '<svg viewBox="0 0 334 48" style="width:320px;max-width:100%;height:auto" role="img" aria-label="a tray cut in 10, ' + k + ' shaded">';
     for (var i = 0; i < 10; i++) h += '<rect x="' + (2 + i * 33) + '" y="2" width="33" height="44" fill="' + (i < k ? '#f2a33a' : '#fffdf5') + '" stroke="#3a2510" stroke-width="2"/>';
     return '<div style="text-align:center">' + h + '</div>'; };
   var tk = function () { return R(1, 9); };
@@ -45,16 +47,23 @@
     cents: function (d, c) { if (d == null) { d = R(0, 1) ? 0 : R(1, 9); c = d && R(0, 2) === 0 ? R(1, 9) : R(11, 99); }
       return { kind: 'pad', n: (d * 100 + c) / 100, max: 3, dec: true, say: 'Write it with a dollar point.', show: B((d ? d + ' dollar' + (d > 1 ? 's' : '') + ' ' : '') + c + ' cent' + (c > 1 ? 's' : '') + ' = $' + Q), short: usd(d * 100 + c),
         why: (d ? d + ' dollars, ' : '0 dollars, ') + 'point, then cents in 2 places: <b>' + usd(d * 100 + c) + '</b>.' }; },
+    /* shade it on the square of 100 (S1 act): hundredths; tenths (whole rows); cents of a dollar */
+    hsq: function () { var k = hk();
+      return { kind: 'hsq', n: k, act: true, say: 'Shade <em>0.' + k + '</em>.', short: 'shade 0.' + k, why: '0.' + k + ' is ' + Math.floor(k / 10) + ' rows of 10 and ' + k % 10 + ' more: <b>' + k + '</b> hundredths.' }; },
+    hsqT: function () { var k = tk();
+      return { kind: 'hsq', n: k * 10, act: true, say: 'Shade <em>0.' + k + '</em>. It is tenths.', short: 'shade 0.' + k + ' of 100', why: '0.' + k + ' is ' + k + ' tenths. Each tenth is a row of 10: <b>' + k * 10 + '</b> hundredths.' }; },
+    hsqM: function () { var k = hk();
+      return { kind: 'hsq', n: k, act: true, say: 'A dollar is 100 cents. Shade <em>$0.' + k + '</em>.', short: 'shade $0.' + k, why: '$0.' + k + ' is ' + k + ' cents: <b>' + k + '</b> of the 100.' }; },
     /* make it with coins */
     pay: function (c) { c = c || R(31, 94);
-      return { kind: 'pay', n: c, say: 'Make <em>' + usd(c) + '</em> with coins.', short: 'make ' + usd(c), why: usd(c) + ' is ' + c + ' cents. Quarters first, then dimes, nickels, pennies.' }; }
+      return { kind: 'pay', n: c, act: true, say: 'Make <em>' + usd(c) + '</em> with coins.', short: 'make ' + usd(c), why: usd(c) + ' is ' + c + ' cents. Quarters first, then dimes, nickels, pennies.' }; }
   };
   var LEVELS = [
-    { name: 'Level 1: tenths', n: 6, gen: function (k) { return [function () { return I.shade(); }, I.tw, function () { return I.shade(); }, I.tw, function () { return I.shade(true); }, I.same][k](); } },
-    { name: 'Level 2: hundredths', n: 6, gen: function (k) { return [I.read, function () { return I.hw(); }, I.same, I.read, function () { return I.hw(); }, function () { return I.cents(); }][k](); } },
-    { name: 'Level 3: money', n: 6, gen: function (k) { return [function () { return I.cents(); }, function () { return I.pay(); }, function () { return I.cents(); }, I.read, function () { return I.pay(); }, function () { return I.cents(); }][k](); } }
+    { name: 'Level 1: tenths', n: 6, gen: function (k) { return [function () { return I.shade(); }, I.tw, function () { return I.shade(); }, I.hsqT, function () { return I.shade(true); }, I.same][k](); } },
+    { name: 'Level 2: hundredths', n: 6, gen: function (k) { return [I.hsq, I.read, I.hsq, I.hsqT, I.hsq, function () { return I.hw(); }][k](); } },
+    { name: 'Level 3: money', n: 6, gen: function (k) { return [function () { return I.cents(); }, function () { return I.pay(); }, I.hsqM, function () { return I.pay(); }, I.hsq, function () { return I.cents(); }][k](); } }
   ];
-  var checkSet = function () { return [I.shade(), I.read(), I.hw(), I.cents(), I.pay(), I.same()]; };
+  var checkSet = function () { return [I.shade(), I.read(), I.hsq(), I.cents(), I.pay(), I.hsqT()]; };
   var S = [], box = { stars: 1 };
   S.push({ id: 'hook', sec: 'warm', label: 'The canteen board', run: function (sc) {
     PV.show(sc, STAGE.say('The canteen board is <em>empty</em>!') + '<div class="scene"><img src="' + PIC.scene + '" alt="' + PIC.alt + '"><div class="side">' +
@@ -126,5 +135,9 @@
   } });
   G4.checkScreen(S, checkSet, box);
   G4.done(S, { say: 'Tenths: 1 place. Hundredths and cents: <em>2 places</em>.', pic: PIC.end, alt: PIC.ealt, title: 'Your canteen board', home: 'Find a price at the store. Read the dollars and the cents.' }, box);
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [[PIC.scene, PIC.alt]], id: 'g3-dec3', skill: 'I can read and write tenths and hundredths, and write money with a point.', builds: 'What a fraction means (Level 3), and counting coins', grower: { label: 'Coins', slots: 40 }, screens: S }); });
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, scene: { pic: PIC.scene, alt: PIC.alt, tall: true, grows: { drawn: true },   /* every first-try right answer writes one more price in chalk on the canteen board (drawn below) */
+      draw: function (grew) { var k = Math.min(18, STAGE.state ? STAGE.state().filled : 0), h = '', P = ['$0.45', '$1.25', '$0.80', '$2.05', '$0.35', '$1.10', '$0.60', '$3.50', '$0.95', '$1.75', '$0.08', '$2.40', '$0.55', '$1.05', '$0.70', '$4.25', '$0.15', '$1.90'];
+        for (var i = 0; i < k; i++) { var x = 54 + (i % 3) * 15.5, y = 8 + Math.floor(i / 3) * 3.9;
+          h += '<span class="' + (grew && i === k - 1 ? 'pv-piece new' : 'pv-piece') + '" style="left:' + x + '%;top:' + y + '%;transform:translate(-50%,-50%);color:#f4f1e6;font-weight:800;font-size:clamp(9px,1.25vw,17px);white-space:nowrap;text-shadow:0 0 2px rgba(255,255,255,.35)">' + P[i] + '</span>'; }
+        return h; } }, photos: [[PIC.scene, PIC.alt]], id: 'g3-dec3', skill: 'I can read and write tenths and hundredths, and write money with a point.', builds: 'What a fraction means (Level 3), and counting coins', grower: { label: 'Coins', slots: 40 }, screens: S }); });
 })();
