@@ -56,7 +56,7 @@
 - `WITNESS.c5` = `game-e5-workers` (Builders' Yard stone workers, unnamed, shared library), line "We saw a man with a big key!" (matches the c5 clue: someone has a key). Looked at 1366 and 390.
 
 ## Keyboard (16:55 UTC)
-- game.js keydown: letters/Backspace in type notes, 1-9 for stamps (pick/fix) and order parts, Enter sends. Proof: scratch key.js, 8 of 8 right by keys. Not yet in case.js (add a key-press check next time the file is touched).
+- game.js keydown: letters/Backspace in type notes, 1-9 for stamps (pick/fix) and order parts, Enter sends. Proof: scratch key.js, 8 of 8 right by keys. case.js now checks it (34 ok 0 FAIL).
 
 ## Exact next step
 1. A fresh review (not this session) of the chase, fronts and fireworks at 1366 and 390 (REV4 in the old card); then fix what it sends back.
