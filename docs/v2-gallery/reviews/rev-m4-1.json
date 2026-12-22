@@ -1,0 +1,492 @@
+{
+ "batch": "M4-VERIFY-M4-VER + M4-VERIFY-G4-FIX (28 g4-math lessons)",
+ "reviewer": "fresh (session_0185JPkz1NDK6c12fpbT68Hm, the G-FLIGHT seat; built none of these lessons)",
+ "date": "2026-12-22",
+ "kind": "lesson",
+ "commit": "v2-all 219c38491 + this review's pv.js fix",
+ "look": "Board preview https://tashbar-learning-v2--board-att1d7su.web.app/g4-math/<id>.html (after the next rebuild); live 2.0 once published: https://tashbar-learning-v2.web.app/g4-math/<id>.html",
+ "how": "Built v2 and played all 28 lessons to Done with the shared robot (v2/tests/g2-math-pv.js, G2ONLY = the 28): 1366x768 all right and 390x844 with misses, 56 plays, FAILS 0. Recorded the text of every screen (3,080 screens) and read the lines a boy sees; a script re-did every arithmetic statement on screen (348: all right; the planted wrong ones in 'What went wrong?', 'Is it right?' and 'X says' items are really wrong the way their choices say). Looked at 390 contact sheets of div5a, mul5c, efr5 and ang5 and full screens where something looked off (fact5, ang5 at both sizes, pv5a). Claude look, not a person look.",
+ "common": [
+  "MUST, fixed here: stage/pv.js line 272 (CHIZUK) redefined PV.words, so PV.wordsL printed '1 thousand 1' for any number in words (g4 pv5a check; also g3 pv10k and g5 pv6a). Renamed the counter PV.nwords; PV.wordsL(90006) is 'ninety thousand six' again.",
+  "The '10 in a row! +$1.00' toast sits over the top bar for a moment at 390 (shared stage, noted before)."
+ ],
+ "summary": "28 of 28 pass after the pv.js fix: 0 wrong answers, no score below 3. Should-fix: div5b 'Where does the answer start?' choices; ang5 protractor size on a phone; efr5 sign row wrap at 390; pv5c one long line; fact5 practice tags.",
+ "lessons": {
+  "g4-math/fact5": {
+   "scores": {
+    "1 skill stated": 5,
+    "2 builds on": 4,
+    "3 proven order": 5,
+    "4 every tap thinks": 4,
+    "5 words a weak reader gets": 4,
+    "6 How to do it": 4,
+    "7 right answers": 5,
+    "8 pictures": 4,
+    "9 frum/warm/kosher": 5
+   },
+   "lowest score": 4,
+   "wrongAnswers": 0,
+   "pair": "yes: The Sky Bridges F5",
+   "why": "Rolls in equal rows: factor pairs found by building rows, prime by 'only 1 row', multiples by stacking rows. Small: the practice tag says 'Every way' on 'Is 5 a factor of 32?' and 'Multiples' on an every-way item."
+  },
+  "g4-math/word5": {
+   "scores": {
+    "1 skill stated": 5,
+    "2 builds on": 4,
+    "3 proven order": 5,
+    "4 every tap thinks": 4,
+    "5 words a weak reader gets": 4,
+    "6 How to do it": 4,
+    "7 right answers": 5,
+    "8 pictures": 4,
+    "9 frum/warm/kosher": 5
+   },
+   "lowest score": 4,
+   "wrongAnswers": 0,
+   "pair": "yes: The Builders’ Yard",
+   "why": "The last van or bag decides: needed vans round up, full bags drop the rest, 'what is left' asks the remainder. Clear stories."
+  },
+  "g4-math/div5b": {
+   "scores": {
+    "1 skill stated": 5,
+    "2 builds on": 4,
+    "3 proven order": 5,
+    "4 every tap thinks": 3,
+    "5 words a weak reader gets": 4,
+    "6 How to do it": 4,
+    "7 right answers": 5,
+    "8 pictures": 4,
+    "9 frum/warm/kosher": 5
+   },
+   "lowest score": 3,
+   "wrongAnswers": 0,
+   "pair": "yes: The Builders’ Yard",
+   "why": "Long division one place at a time with a Who's right and a missing-0 fix. Should-fix: 'Where does the answer start?' choices carry their own reason, so the wrong one is a false comparison ('In the tens: 8 is less than 8', '9 is less than 8'); he can pick by the comparison alone. Make the choices 'In the hundreds / tens / ones' and put the reason in the feedback."
+  },
+  "g4-math/div5a": {
+   "scores": {
+    "1 skill stated": 5,
+    "2 builds on": 4,
+    "3 proven order": 5,
+    "4 every tap thinks": 4,
+    "5 words a weak reader gets": 4,
+    "6 How to do it": 4,
+    "7 right answers": 5,
+    "8 pictures": 4,
+    "9 frum/warm/kosher": 5
+   },
+   "lowest score": 4,
+   "wrongAnswers": 0,
+   "pair": "yes: The Builders’ Yard",
+   "why": "Remainders with a check (groups x size + rest) and tens/hundreds division. 'Is this answer right?' items name the real slip (7 left is more than 5)."
+  },
+  "g4-math/mul5c": {
+   "scores": {
+    "1 skill stated": 5,
+    "2 builds on": 4,
+    "3 proven order": 5,
+    "4 every tap thinks": 4,
+    "5 words a weak reader gets": 4,
+    "6 How to do it": 4,
+    "7 right answers": 5,
+    "8 pictures": 4,
+    "9 frum/warm/kosher": 5
+   },
+   "lowest score": 4,
+   "wrongAnswers": 0,
+   "pair": "yes: The Builders’ Yard",
+   "why": "Two-row multiplication; every product checked (55x84=4,620, 69x84=5,796, 77x46=3,542, 97x60=5,820, 94x86=8,084, 98x55=5,390, 24x13=312, 32x15=480, 18x26=468, 45x22=990, 37x41=1,517, 34x12=408). The estimate Watch me says why 900 is fine against 1,200."
+  },
+  "g4-math/mul5a": {
+   "scores": {
+    "1 skill stated": 5,
+    "2 builds on": 4,
+    "3 proven order": 5,
+    "4 every tap thinks": 4,
+    "5 words a weak reader gets": 4,
+    "6 How to do it": 4,
+    "7 right answers": 5,
+    "8 pictures": 4,
+    "9 frum/warm/kosher": 5
+   },
+   "lowest score": 4,
+   "wrongAnswers": 0,
+   "pair": "yes: The Builders’ Yard",
+   "why": "The fact, then the zeros; 'Who's right' on a fact with its own zero (50 x 80)."
+  },
+  "g4-math/mul5b": {
+   "scores": {
+    "1 skill stated": 5,
+    "2 builds on": 4,
+    "3 proven order": 5,
+    "4 every tap thinks": 4,
+    "5 words a weak reader gets": 4,
+    "6 How to do it": 4,
+    "7 right answers": 5,
+    "8 pictures": 4,
+    "9 frum/warm/kosher": 5
+   },
+   "lowest score": 4,
+   "wrongAnswers": 0,
+   "pair": "yes: The Builders’ Yard",
+   "why": "Columns with carrying; the planted 305 x 4 = 1,200 names the lost carry."
+  },
+  "g4-math/cmp5": {
+   "scores": {
+    "1 skill stated": 5,
+    "2 builds on": 4,
+    "3 proven order": 5,
+    "4 every tap thinks": 4,
+    "5 words a weak reader gets": 4,
+    "6 How to do it": 4,
+    "7 right answers": 5,
+    "8 pictures": 4,
+    "9 frum/warm/kosher": 5
+   },
+   "lowest score": 4,
+   "wrongAnswers": 0,
+   "pair": "yes: The Sky Bridges T5",
+   "why": "Times as many with same-size boxes; 'more or times' items make him choose the model."
+  },
+  "g4-math/expr5": {
+   "scores": {
+    "1 skill stated": 5,
+    "2 builds on": 4,
+    "3 proven order": 5,
+    "4 every tap thinks": 4,
+    "5 words a weak reader gets": 4,
+    "6 How to do it": 4,
+    "7 right answers": 5,
+    "8 pictures": 4,
+    "9 frum/warm/kosher": 5
+   },
+   "lowest score": 4,
+   "wrongAnswers": 0,
+   "pair": "yes: The Builders’ Yard",
+   "why": "( ) first, with an order card story."
+  },
+  "g4-math/pv5a": {
+   "scores": {
+    "1 skill stated": 5,
+    "2 builds on": 4,
+    "3 proven order": 5,
+    "4 every tap thinks": 4,
+    "5 words a weak reader gets": 4,
+    "6 How to do it": 4,
+    "7 right answers": 5,
+    "8 pictures": 4,
+    "9 frum/warm/kosher": 5
+   },
+   "lowest score": 4,
+   "wrongAnswers": 0,
+   "pair": "yes: The Builders’ Yard M1",
+   "why": "Place value to a million on the disc board. MUST (fixed in this review at the shared stage): the check item read 'Naftali wrote 1 thousand 1 as 906.' because stage/pv.js redefined PV.words as a word counter (CHIZUK 14a21d934), so every number in words came out as 1. Now 'ninety thousand six'."
+  },
+  "g4-math/pv5b": {
+   "scores": {
+    "1 skill stated": 5,
+    "2 builds on": 4,
+    "3 proven order": 5,
+    "4 every tap thinks": 4,
+    "5 words a weak reader gets": 4,
+    "6 How to do it": 4,
+    "7 right answers": 5,
+    "8 pictures": 4,
+    "9 frum/warm/kosher": 5
+   },
+   "lowest score": 4,
+   "wrongAnswers": 0,
+   "pair": "yes: The Builders’ Yard M2",
+   "why": "10 times as much, one place left, on the board; planted 10 x 207 = 2,700 to fix."
+  },
+  "g4-math/pv5c": {
+   "scores": {
+    "1 skill stated": 5,
+    "2 builds on": 4,
+    "3 proven order": 5,
+    "4 every tap thinks": 4,
+    "5 words a weak reader gets": 3,
+    "6 How to do it": 4,
+    "7 right answers": 5,
+    "8 pictures": 4,
+    "9 frum/warm/kosher": 5
+   },
+   "lowest score": 3,
+   "wrongAnswers": 0,
+   "pair": "yes: The Builders’ Yard M3",
+   "why": "Compare by the first place that differs. Small: 'From the left, the first place that is different is the hundred thousands: 0 and 1.' is a long line for a weak reader."
+  },
+  "g4-math/pv5d": {
+   "scores": {
+    "1 skill stated": 5,
+    "2 builds on": 4,
+    "3 proven order": 5,
+    "4 every tap thinks": 4,
+    "5 words a weak reader gets": 4,
+    "6 How to do it": 4,
+    "7 right answers": 5,
+    "8 pictures": 4,
+    "9 frum/warm/kosher": 5
+   },
+   "lowest score": 4,
+   "wrongAnswers": 0,
+   "pair": "yes: The Builders’ Yard M4",
+   "why": "Round by tapping the nearer end and the place he looks at."
+  },
+  "g4-math/add5": {
+   "scores": {
+    "1 skill stated": 5,
+    "2 builds on": 4,
+    "3 proven order": 5,
+    "4 every tap thinks": 4,
+    "5 words a weak reader gets": 4,
+    "6 How to do it": 4,
+    "7 right answers": 5,
+    "8 pictures": 4,
+    "9 frum/warm/kosher": 5
+   },
+   "lowest score": 4,
+   "wrongAnswers": 0,
+   "pair": "yes: The Builders’ Yard",
+   "why": "Big numbers in columns, estimate to check; planted sums are really too big or too small."
+  },
+  "g4-math/sub5": {
+   "scores": {
+    "1 skill stated": 5,
+    "2 builds on": 4,
+    "3 proven order": 5,
+    "4 every tap thinks": 4,
+    "5 words a weak reader gets": 4,
+    "6 How to do it": 4,
+    "7 right answers": 5,
+    "8 pictures": 4,
+    "9 frum/warm/kosher": 5
+   },
+   "lowest score": 4,
+   "wrongAnswers": 0,
+   "pair": "yes: The Builders’ Yard",
+   "why": "Across zeros, add back to check (200,003 - 167,649 shown as 32,364: adds back to 200,013, too big)."
+  },
+  "g4-math/fact12": {
+   "scores": {
+    "1 skill stated": 5,
+    "2 builds on": 4,
+    "3 proven order": 5,
+    "4 every tap thinks": 4,
+    "5 words a weak reader gets": 4,
+    "6 How to do it": 4,
+    "7 right answers": 5,
+    "8 pictures": 4,
+    "9 frum/warm/kosher": 5
+   },
+   "lowest score": 4,
+   "wrongAnswers": 0,
+   "pair": "yes: The Sky Bridges",
+   "why": "11s and 12s by rows, then by heart."
+  },
+  "g4-math/ang5": {
+   "scores": {
+    "1 skill stated": 5,
+    "2 builds on": 4,
+    "3 proven order": 5,
+    "4 every tap thinks": 4,
+    "5 words a weak reader gets": 4,
+    "6 How to do it": 4,
+    "7 right answers": 5,
+    "8 pictures": 3,
+    "9 frum/warm/kosher": 5
+   },
+   "lowest score": 3,
+   "wrongAnswers": 0,
+   "pair": "yes: The Sky Bridges",
+   "why": "Protractor: which row to read, make an angle, parts of 180 and 90; check has a second set after 4 of 6. Should-fix at 390: the protractor is about 190 px wide, its numbers about 7 px and the 0 circles he taps about 18 px, with empty space below it; make it bigger on a phone."
+  },
+  "g4-math/shp5": {
+   "scores": {
+    "1 skill stated": 5,
+    "2 builds on": 4,
+    "3 proven order": 5,
+    "4 every tap thinks": 4,
+    "5 words a weak reader gets": 4,
+    "6 How to do it": 4,
+    "7 right answers": 5,
+    "8 pictures": 4,
+    "9 frum/warm/kosher": 5
+   },
+   "lowest score": 4,
+   "wrongAnswers": 0,
+   "pair": "yes: The Valley Flight F1,F2,F3",
+   "why": "Parallel and perpendicular, triangles by sides and by their biggest corner, symmetry."
+  },
+  "g4-math/efr5": {
+   "scores": {
+    "1 skill stated": 5,
+    "2 builds on": 4,
+    "3 proven order": 5,
+    "4 every tap thinks": 4,
+    "5 words a weak reader gets": 4,
+    "6 How to do it": 4,
+    "7 right answers": 5,
+    "8 pictures": 4,
+    "9 frum/warm/kosher": 5
+   },
+   "lowest score": 4,
+   "wrongAnswers": 0,
+   "pair": "yes: The River Run W1",
+   "why": "Same place, new name on the rope with floats; compare by putting one on the rope first. Small at 390: in 'Now tap the sign' the second fraction wraps under the < = > buttons."
+  },
+  "g4-math/mix5": {
+   "scores": {
+    "1 skill stated": 5,
+    "2 builds on": 4,
+    "3 proven order": 5,
+    "4 every tap thinks": 4,
+    "5 words a weak reader gets": 4,
+    "6 How to do it": 4,
+    "7 right answers": 5,
+    "8 pictures": 4,
+    "9 frum/warm/kosher": 5
+   },
+   "lowest score": 4,
+   "wrongAnswers": 0,
+   "pair": "yes: The River Run W2",
+   "why": "Mixed numbers and fractions on the rope."
+  },
+  "g4-math/afr5": {
+   "scores": {
+    "1 skill stated": 5,
+    "2 builds on": 4,
+    "3 proven order": 5,
+    "4 every tap thinks": 4,
+    "5 words a weak reader gets": 4,
+    "6 How to do it": 4,
+    "7 right answers": 5,
+    "8 pictures": 4,
+    "9 frum/warm/kosher": 5
+   },
+   "lowest score": 4,
+   "wrongAnswers": 0,
+   "pair": "yes: The River Run W4",
+   "why": "Same bottoms: add the tops; Eli's 3/6 + 1/6 = 4/12 fixed."
+  },
+  "g4-math/dec5": {
+   "scores": {
+    "1 skill stated": 5,
+    "2 builds on": 4,
+    "3 proven order": 5,
+    "4 every tap thinks": 4,
+    "5 words a weak reader gets": 4,
+    "6 How to do it": 4,
+    "7 right answers": 5,
+    "8 pictures": 4,
+    "9 frum/warm/kosher": 5
+   },
+   "lowest score": 4,
+   "wrongAnswers": 0,
+   "pair": "yes: The River Run W3",
+   "why": "Weights to thousandths on a scale; which side goes down."
+  },
+  "g4-math/adec5": {
+   "scores": {
+    "1 skill stated": 5,
+    "2 builds on": 4,
+    "3 proven order": 5,
+    "4 every tap thinks": 4,
+    "5 words a weak reader gets": 4,
+    "6 How to do it": 4,
+    "7 right answers": 5,
+    "8 pictures": 4,
+    "9 frum/warm/kosher": 5
+   },
+   "lowest score": 4,
+   "wrongAnswers": 0,
+   "pair": "yes: The Harbour Pilot Q1,Q2",
+   "why": "Line up the points; 'Which one is lined up right?'."
+  },
+  "g4-math/unit5": {
+   "scores": {
+    "1 skill stated": 5,
+    "2 builds on": 4,
+    "3 proven order": 5,
+    "4 every tap thinks": 4,
+    "5 words a weak reader gets": 4,
+    "6 How to do it": 4,
+    "7 right answers": 5,
+    "8 pictures": 4,
+    "9 frum/warm/kosher": 5
+   },
+   "lowest score": 4,
+   "wrongAnswers": 0,
+   "pair": "yes: The Last Cable Car U3,U4,U5",
+   "why": "Big units to small: multiply, then add; Dovid's 3 feet 9 inches = 39 fixed (45)."
+  },
+  "g4-math/area5": {
+   "scores": {
+    "1 skill stated": 5,
+    "2 builds on": 4,
+    "3 proven order": 5,
+    "4 every tap thinks": 4,
+    "5 words a weak reader gets": 4,
+    "6 How to do it": 4,
+    "7 right answers": 5,
+    "8 pictures": 4,
+    "9 frum/warm/kosher": 5
+   },
+   "lowest score": 4,
+   "wrongAnswers": 0,
+   "pair": "yes: The Sky Bridges AA",
+   "why": "One row times the rows; perimeter boards around 4 by 7."
+  },
+  "g4-math/plot5": {
+   "scores": {
+    "1 skill stated": 5,
+    "2 builds on": 4,
+    "3 proven order": 5,
+    "4 every tap thinks": 4,
+    "5 words a weak reader gets": 4,
+    "6 How to do it": 4,
+    "7 right answers": 5,
+    "8 pictures": 4,
+    "9 frum/warm/kosher": 5
+   },
+   "lowest score": 4,
+   "wrongAnswers": 0,
+   "pair": "yes: The Sky Bridges",
+   "why": "Line plot: an X for each seedling, mode, median by crossing off ends, range."
+  },
+  "g4-math/neg5": {
+   "scores": {
+    "1 skill stated": 5,
+    "2 builds on": 4,
+    "3 proven order": 5,
+    "4 every tap thinks": 4,
+    "5 words a weak reader gets": 4,
+    "6 How to do it": 4,
+    "7 right answers": 5,
+    "8 pictures": 4,
+    "9 frum/warm/kosher": 5
+   },
+   "lowest score": 4,
+   "wrongAnswers": 0,
+   "pair": "yes: The Sky Bridges NG",
+   "why": "Temperatures below zero on a thermometer; how far it moves."
+  },
+  "g4-math/grid5": {
+   "scores": {
+    "1 skill stated": 5,
+    "2 builds on": 4,
+    "3 proven order": 5,
+    "4 every tap thinks": 4,
+    "5 words a weak reader gets": 4,
+    "6 How to do it": 4,
+    "7 right answers": 5,
+    "8 pictures": 4,
+    "9 frum/warm/kosher": 5
+   },
+   "lowest score": 4,
+   "wrongAnswers": 0,
+   "pair": "yes: The Valley Flight G1,G2,G3",
+   "why": "Across first, then up; plot clues on the yard grid."
+  }
+ }
+}
