@@ -125,13 +125,14 @@
   "due": "2026-12-27"
  },
  {
-  "id": "M3-CONNEC-L23-G3",
+  "id": "M3-FIX-L23-G3",
   "sn": "Math",
   "g": "3",
-  "m": "CONNECT GAME",
-  "n": 1,
+  "m": "FIX",
+  "n": 2,
   "ids": [
-   "g3-math/geo3"
+   "g3-math/geo3",
+   "g3-math/dec3"
   ],
   "owner": "L23-G3",
   "rev": "COORD",
@@ -141,8 +142,8 @@
   "id": "M3-VERIFY-L23-G3",
   "sn": "Math",
   "g": "3",
-  "m": "VERIFY (checks)",
-  "n": 15,
+  "m": "VERIFY (look)",
+  "n": 14,
   "ids": [
    "g3-math/est1",
    "g3-math/est2",
@@ -157,12 +158,11 @@
    "g3-math/col3",
    "g3-math/mul3",
    "g3-math/rem3",
-   "g3-math/per3",
-   "g3-math/dec3"
+   "g3-math/per3"
   ],
   "owner": "L23-G3",
   "rev": "COORD",
-  "due": "2026-12-26"
+  "due": "2026-12-27"
  },
  {
   "id": "M3-VERIFY-L23-VER",
@@ -255,19 +255,6 @@
   "due": "2026-12-26"
  },
  {
-  "id": "M5-FIX-L68-REST",
-  "sn": "Math",
-  "g": "5",
-  "m": "FIX",
-  "n": 1,
-  "ids": [
-   "g5-math/dfr6"
-  ],
-  "owner": "L68-REST",
-  "rev": "L-45-MEAS",
-  "due": "2026-12-25"
- },
- {
   "id": "M5-FIX-G4-FIX",
   "sn": "Math",
   "g": "5",
@@ -284,8 +271,23 @@
   "id": "M5-VERIFY-L68-REST",
   "sn": "Math",
   "g": "5",
+  "m": "VERIFY (checks)",
+  "n": 3,
+  "ids": [
+   "g5-math/ufr6",
+   "g5-math/mfr6",
+   "g5-math/dfr6"
+  ],
+  "owner": "L68-REST",
+  "rev": "L-45-MEAS",
+  "due": "2026-12-26"
+ },
+ {
+  "id": "M5-VERIFY-L68-REST",
+  "sn": "Math",
+  "g": "5",
   "m": "VERIFY (look)",
-  "n": 12,
+  "n": 10,
   "ids": [
    "g5-math/pv6a",
    "g5-math/mul6",
@@ -293,8 +295,6 @@
    "g5-math/ord6",
    "g5-math/expr6",
    "g5-math/eq6",
-   "g5-math/ufr6",
-   "g5-math/mfr6",
    "g5-math/mdec6",
    "g5-math/vol6",
    "g5-math/cgrid6",
@@ -452,7 +452,7 @@
   "sn": "Word Study and Spelling",
   "g": "K",
   "m": "FIX",
-  "n": 19,
+  "n": 20,
   "ids": [
    "k-read/r1",
    "k-read/r2",
@@ -463,6 +463,7 @@
    "k-read/r7",
    "k-read/r8",
    "k-read/r9",
+   "k-read/r10",
    "k-read/r11",
    "k-read/r12",
    "k-read/r13",
@@ -515,19 +516,6 @@
   "owner": "WSK-GAME",
   "rev": "WS4",
   "due": "2026-12-25"
- },
- {
-  "id": "WSK-VERIFY-WSK1-VERIFY",
-  "sn": "Word Study and Spelling",
-  "g": "K",
-  "m": "VERIFY (checks)",
-  "n": 1,
-  "ids": [
-   "k-read/r10"
-  ],
-  "owner": "WSK1-VERIFY",
-  "rev": "WS4",
-  "due": "2026-12-26"
  },
  {
   "id": "WS1-VERIFY-WS1-CONNEC",
@@ -622,8 +610,23 @@
   "id": "WS3-VERIFY-WS3-VER",
   "sn": "Word Study and Spelling",
   "g": "3",
+  "m": "VERIFY (checks)",
+  "n": 3,
+  "ids": [
+   "g3-words/ws25",
+   "g3-words/ws26",
+   "g3-words/ws27"
+  ],
+  "owner": "WS3-VER",
+  "rev": "WS4",
+  "due": "2026-12-26"
+ },
+ {
+  "id": "WS3-VERIFY-WS3-VER",
+  "sn": "Word Study and Spelling",
+  "g": "3",
   "m": "VERIFY (look)",
-  "n": 28,
+  "n": 25,
   "ids": [
    "g3-words/ws1",
    "g3-words/ws2",
@@ -649,9 +652,6 @@
    "g3-words/ws22",
    "g3-words/ws23",
    "g3-words/ws24",
-   "g3-words/ws25",
-   "g3-words/ws26",
-   "g3-words/ws27",
    "g3-words/ws28"
   ],
   "owner": "WS3-VER",
@@ -766,7 +766,7 @@
   "id": "WS6-VERIFY-WS1-CONNEC",
   "sn": "Word Study and Spelling",
   "g": "6",
-  "m": "VERIFY (look)",
+  "m": "VERIFY (checks)",
   "n": 16,
   "ids": [
    "g6-words/ws1",
@@ -788,7 +788,7 @@
   ],
   "owner": "WS1-CONNEC",
   "rev": "WS4",
-  "due": "2026-12-27"
+  "due": "2026-12-26"
  },
  {
   "id": "WS7-FIX-WS1-CONNEC",
@@ -811,7 +811,7 @@
   "id": "WS7-VERIFY-WS1-CONNEC",
   "sn": "Word Study and Spelling",
   "g": "7",
-  "m": "VERIFY (look)",
+  "m": "VERIFY (checks)",
   "n": 9,
   "ids": [
    "g7-words/ws1",
@@ -826,7 +826,7 @@
   ],
   "owner": "WS1-CONNEC",
   "rev": "WS4",
-  "due": "2026-12-27"
+  "due": "2026-12-26"
  },
  {
   "id": "WS8-FIX-WS1-CONNEC",
@@ -857,13 +857,37 @@
   "sn": "Grammar, capitals and punctuation",
   "g": "2",
   "m": "VERIFY (checks)",
-  "n": 7,
+  "n": 31,
   "ids": [
+   "grammar/g2-1",
    "grammar/g2-2",
+   "grammar/g2-3",
+   "grammar/g2-4",
+   "grammar/g2-5",
+   "grammar/g2-6",
+   "grammar/g2-7",
+   "grammar/g2-8",
    "grammar/g2-9",
    "grammar/g2-10",
+   "grammar/g2-11",
+   "grammar/g2-12",
+   "grammar/g2-13",
+   "grammar/g2-14",
+   "grammar/g2-15",
+   "grammar/g2-16",
+   "grammar/g2-17",
+   "grammar/g2-18",
    "grammar/g2-19",
+   "grammar/g2-20",
+   "grammar/g2-21",
+   "grammar/g2-22",
    "grammar/g2-23",
+   "grammar/g2-25",
+   "grammar/g2-26",
+   "grammar/g2-27",
+   "grammar/g2-28",
+   "grammar/g2-29",
+   "grammar/g2-30",
    "grammar/g2-32",
    "grammar/g2-33"
   ],
@@ -876,33 +900,9 @@
   "sn": "Grammar, capitals and punctuation",
   "g": "2",
   "m": "VERIFY (look)",
-  "n": 26,
+  "n": 2,
   "ids": [
-   "grammar/g2-1",
-   "grammar/g2-3",
-   "grammar/g2-4",
-   "grammar/g2-5",
-   "grammar/g2-6",
-   "grammar/g2-7",
-   "grammar/g2-8",
-   "grammar/g2-11",
-   "grammar/g2-12",
-   "grammar/g2-13",
-   "grammar/g2-14",
-   "grammar/g2-15",
-   "grammar/g2-16",
-   "grammar/g2-17",
-   "grammar/g2-18",
-   "grammar/g2-20",
-   "grammar/g2-21",
-   "grammar/g2-22",
    "grammar/g2-24",
-   "grammar/g2-25",
-   "grammar/g2-26",
-   "grammar/g2-27",
-   "grammar/g2-28",
-   "grammar/g2-29",
-   "grammar/g2-30",
    "grammar/g2-31"
   ],
   "owner": "GR2-FIX",
@@ -935,12 +935,26 @@
   "id": "GR3-VERIFY-GR3-FIX",
   "sn": "Grammar, capitals and punctuation",
   "g": "3",
-  "m": "VERIFY (look)",
-  "n": 62,
+  "m": "VERIFY (checks)",
+  "n": 4,
   "ids": [
-   "grammar/g3-1",
    "grammar/g3-2",
    "grammar/g3-3",
+   "grammar/g3-25",
+   "grammar/g3-31"
+  ],
+  "owner": "GR3-FIX",
+  "rev": "GR6-FIX",
+  "due": "2026-12-26"
+ },
+ {
+  "id": "GR3-VERIFY-GR3-FIX",
+  "sn": "Grammar, capitals and punctuation",
+  "g": "3",
+  "m": "VERIFY (look)",
+  "n": 58,
+  "ids": [
+   "grammar/g3-1",
    "grammar/g3-4",
    "grammar/g3-7",
    "grammar/g3-8",
@@ -959,13 +973,11 @@
    "grammar/g3-22",
    "grammar/g3-23",
    "grammar/g3-24",
-   "grammar/g3-25",
    "grammar/g3-26",
    "grammar/g3-27",
    "grammar/g3-28",
    "grammar/g3-29",
    "grammar/g3-30",
-   "grammar/g3-31",
    "grammar/g3-32",
    "grammar/g3-33",
    "grammar/g3-34",
