@@ -20,7 +20,9 @@ var PROG = ['present progressive', 'past progressive', 'future progressive'];
 var S = function (t) { return '<p class="spsent">' + t + '</p>'; };
 GRU({
   id: 'gr-g6-12', code: 'GRAM.L06.12', per: 5, shufPicks: true,
-  skill: 'I can tell which verbs need an object.',
+  alt: {   /* REV-GR6A 2026-12-22: the when part moved to the end is right too (CHECK2 B5) */
+    'When the rebbe walks in, everyone rises.': ['Everyone rises when the rebbe walks in.'] },
+  skill: 'I can choose lie or lay, sit or set, rise or raise.',
   builds: 'Level 6, Lesson 11: progressive forms',
   game: { game: 'switch-yard', skill: 'GRAM.L06.12' },
   photos: [['/pics/lang-mech7-coat-rack.webp', 'A boy holds up a warm coat from the rack'], ['/pics/lang-mech7-choir-concert.webp', 'A boys\' choir sings at the Chanukah concert while fathers clap']],
@@ -111,6 +113,6 @@ GRU({
     P(FIT, '<b>The sun ___ at six.</b>', ['rises', 'raises', 'lays'], 0, 'It goes up by itself: <b>rises</b>.'),
     P(DOQ, '<b>Yisroel sets the plates down.</b>', ['Yisroel', 'plates', 'down'], 1, 'Sets what? The <b>plates</b>.')
   ],
-  done: { say: 'I can tell which verbs need an object.', pic: '/pics/lang-mech7-choir-concert.webp', alt: 'A boys\' choir sings at the Chanukah concert while fathers clap',
+  done: { say: 'I can choose lie or lay, sit or set, rise or raise!', pic: '/pics/lang-mech7-choir-concert.webp', alt: 'A boys\' choir sings at the Chanukah concert while fathers clap',
     made: 'Ezra\'s concert notes, fixed', home: 'Say one sentence with lay and one with lie.' }
 });

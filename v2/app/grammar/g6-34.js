@@ -41,7 +41,7 @@ GRU({
   teach: [
     { label: 'everyone and both', title: 'Everyone <em>is</em>, both <em>are</em>', text: 'Everyone is ready for Shabbos.',
       steps: [['<b>Everyone</b> means each one.', [0], 'hA'], ['One at a time: <b>is</b>.', [1], 'hB']],
-      end: 'Everyone, someone, each, nobody: is. Both, many, several: are.' },
+      end: 'Everyone, someone, each, neither, nobody: is. Both, few, many, several: are.' },
     { label: 'some of', title: 'Some: look after <em>of</em>', text: 'Some of the boys are cold.',
       steps: [['<b>Some</b> can go either way. Look after <b>of</b>.', [0, 1], 'hA'], ['<b>Boys</b> are many: <b>are</b>.', [3, 4], 'hB']],
       end: 'All, some, most: look at the noun after of.' },
