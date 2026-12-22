@@ -7,7 +7,7 @@
   var R = PV.rnd;
   var PIC = { scene: '/pics/core-math-frac0402-today.webp', avi: '/pics/core-f-cast-avi.webp', dovid: '/pics/core-f-cast-dovid.webp', chaim: '/pics/core-f-cast-chaim.webp', eli: '/pics/core-f-cast-eli.webp' };
   var turn = 0;
-  var strip = function (w, a) { return '<div class="fbars"><div class="fbrow"><div class="fbar mine">' + w.map(function (x, i) { return '<span class="fbp' + (i < (a || 0) ? ' on' : '') + '" style="flex:' + x + '"></span>'; }).join('') + '</div></div></div>'; };
+  var strip = function (w, a) { return '<div class="fbars" style="width:440px;max-width:86vw;margin:0 auto"><div class="fbrow" style="width:100%"><div class="fbar mine" style="flex:1;width:100%">' + w.map(function (x, i) { return '<span class="fbp' + (i < (a || 0) ? ' on' : '') + '" style="flex:' + x + '"></span>'; }).join('') + '</div></div></div>'; };
   var I = {
     cut: function (d, a) { d = d || PV.pick([3, 4, 6, 8]); a = a || R(1, d - 1); return { kind: 'fcut', d: d, a: a, say: 'Cut it in ' + d + '. Shade ' + a + '.', short: 'cut ' + a + '/' + d,
       why: d + ' equal parts: the bottom is ' + d + '. ' + a + ' shaded: the top is ' + a + '. <b>' + a + '/' + d + '</b>.' }; },

@@ -66,8 +66,8 @@
       { line: 'I shade 4 pieces.', sel: ['[data-fb="1"]', '[data-fb="2"]', '[data-fb="3"]', '[data-fb="4"]'] },
       { line: 'They cover the same: <b>2/3 = 4/6</b>.', wait: 1800 }]);
   } });
-  S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['Cut means times, not plus.', true];
-    PV.ask(sc, { kind: 'who', say: 'Cut each half of 1/2 in 3. Who\'s right?', show: bars(2, 1, 6, 0),
+  S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['Each half is cut in 3. Count the pieces.', true];
+    PV.ask(sc, { kind: 'who', say: 'Each half is cut in 3 pieces. What is the same as 1/2? Who\'s right?', show: bars(2, 1, 6, 0),
       opts: [{ name: 'Avi', say: '4/5: add 3 to each', pic: PIC.avi }, { name: 'Shmuli', say: '3/6: times 3', pic: PIC.shmuli }, { name: 'Eli', say: '1/6: one piece of 6', pic: PIC.eli }], right: 1,
       why: 'Each half becomes 3 pieces: <b>3/6</b>. Cutting is times. Avi added. Eli counted only one piece.', pay: 'Shmuli multiplied!' }, 'learn', PV.go);
   } });
@@ -80,7 +80,7 @@
     PV.next('Start', function () { PV.check(sc, checkSet, function (st) { stars = st; PV.go(); }); });
   } });
   S.push({ id: 'done', sec: 'done', label: 'Done', run: function (sc) {
-    PV.show(sc, STAGE.say('Same share, new name: <em>equivalent</em>!') +
+    PV.show(sc, STAGE.say('The same share can have a <em>new name</em>!') +
       '<div class="donepic"><img src="' + PIC.scene + '" alt="Two boys hold up pizza pieces to compare them"><div>' + STAGE.finish(stars) + '</div></div>' +
       (PV.log.product.length ? '<p style="font-size:20px;text-align:center;margin:0 0 8px"><b>Your fair shares</b></p><div class="product">' +
       PV.log.product.map(function (o) { return '<div class="slip">' + o.who + '<b>' + o.slip + '</b></div>'; }).join('') + '</div>' : '') +   /* no big moment in the lean lesson: no empty report (review 4) */

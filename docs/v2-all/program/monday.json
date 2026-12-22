@@ -83,7 +83,8 @@
   "WS78-REV": "session_011zsETLPEPqzVHRfAgcdjBz: DONE 2026-12-22. All 17 (g7-words ws10-ws14, g8-words ws1-ws12) read, fixed (ws10 bin, ws9 brave + ry, ws8 and ws14 rhyme decoys, small lines), fresh review docs/v2-gallery/reviews/ws78-rev.json all Pass, lowest 4; robot Done at 1366 and 390 (34 ok, 0 fails); audit: all rules met. Waits on a person's look and approval.",
   "G-TOWER": "session_01T4M7XnxwNNWQ3U8iGRXqJ7 (2026-12-22 14:10 UTC): Word Tower upgrade + TOWER-CLUE (taken over from B2/RD-CORE, quiet); lock claude/claim-g-tower",
   "G-BAKE": "session_01DTZeS9JBFNr38SzyewA2MM (claimed 2026-12-22 14:30 UTC; no upgrade seat): The Bakery upgrade (fractions game half of 7 math lessons), MONDAY section 2; lock claude/claim-g-bake, branch claude/eloquent-fermat-vaz86h",
-  "G-CART": "session_01MRZDZHk8im3V1Ht77Q2AZP (claimed 2026-12-22 14:40 UTC; C-FOCUS quiet since 12-21 02:06, two-hour rule): The Downhill Run upgrade (MONDAY section 2, humor, danger, suspense; times1-4 game half); lock claude/claim-g-cart; work branch claude/jolly-mendel-kbidor, merged into claude/v2-all"
+  "G-CART": "session_01MRZDZHk8im3V1Ht77Q2AZP (claimed 2026-12-22 14:40 UTC; C-FOCUS quiet since 12-21 02:06, two-hour rule): The Downhill Run upgrade (MONDAY section 2, humor, danger, suspense; times1-4 game half); lock claude/claim-g-cart; work branch claude/jolly-mendel-kbidor, merged into claude/v2-all",
+  "REV-G-SKY": "session_01MRZDZHk8im3V1Ht77Q2AZP (the G-CART seat, not the Sky Bridges builder): fresh review of the G-SKY upgrade (fd2eae290); lock claude/claim-rev-g-sky; file docs/v2-gallery/reviews/sky-gsky-rev1.json"
  },
  "owner": {
   "Math": {
