@@ -9,3 +9,15 @@ HoS ask (MONDAY directive): "Upgrade ALL games to be genuinely exciting, immersi
 - Humor: Zeidy on the radio after about half the right turns (a small note, no tap, no voice so it never talks over a question), 8 lines for crates, 7 for fields, 4 for the storm, 4 for the night, never the same twice in a row. One wind gust a run at most (between turns, never while he thinks, off in Calm): the plane rocks, "Whoa! My hat almost flew to the next farm!"
 - Victories: fireworks over the farm at 3 / 6 / 10 in a row and on every level passed (pooled sparks; none in Calm).
 - Chizuk: shared STAGE praise now names what he did (`{ what: 'the point' | 'the field' | ... }`); the fast-answer pop-ups are plain words (CHIZUK note: no figures of speech).
+- The storm reads as a storm from above: storm light darker (sun and sky light drop as it comes), bigger rain.
+- **New: the game half of g3-math/geo3** (LEDGER M3-CONNEC-L23-G3, which waited on a game): chapter 3 "The first fields" (E1 Count the sides, E2 Square corners, E3 Zeidy's carpenter square, mixed), the lesson's own skills and words: triangle, quadrilateral, pentagon (the lesson's house shape), hexagon; square corners = right angles; rectangle vs rhombus. No square-corner marks on these fields (finding them is his job); after a miss on square corners the marks show. Each chapter opens by itself. half.js `g3-math/geo3` → E1,E2,E3; program.json row gets code MATH.GEO.L04.01 and the game; mk.py run (data.js, plan.js).
+- Test: `v2/tests/flight.js` (new; the game had none): bank (226 items, one right answer each, 121 crossings tried per drop, miss lines ≤ 10 words, swap named) + page (1366 lesson run with the same slip twice, payoff painting, half-done; storm meter and radio; 390 field miss).
+
+## Checks run
+- `node v2/tests/flight.js`: bank ok; page part being fixed (a wait in the test, see next step).
+- `node v2/tests/half.js`: the map and every built lesson's rung ok; 1 FAIL not from this seat (g0-math/miss shows "On to K Numbers").
+- Looked at 1366 (SwiftShader, simulated): title, opening 3 scenes, G4 storm intro, storm at 0.8, E1/E2 turns and misses, map. Phone not looked at yet.
+
+## Next step
+1. Fix the page test's wait (FL_DEBUG=1 node v2/tests/flight.js prints each turn), then look at 390x844.
+2. Fresh review (another seat) of chapter 3 and the upgrade; a real Chromebook FPS; a person look.

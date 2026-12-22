@@ -28,15 +28,15 @@ const GEAR = [   /* earned by finishing a level; each one changes the flight */
 const has = (g) => { const x = GEAR.find(x => x.id === g); return !!(x && passed(x.lv)); };
 function passed(id) { return !!(P.lv[id] && P.lv[id].pass); }
 const nextLevel = () => B.levels.find(l => !passed(l.id)) || B.levels[B.levels.length - 1];
-const open = (l) => l.n === 0 || passed(B.levels[l.n - 1].id) || passed(l.id) || (l.n === 4);   /* chapter 2 opens by itself: shp5 never waits on grid5 */
+const open = (l) => l.n === 0 || passed(B.levels[l.n - 1].id) || passed(l.id) || B.levels[l.n - 1].ch !== l.ch;   /* every chapter opens by itself: shp5 never waits on grid5, geo3 (Grade 3) never waits on either */
 
 /* ---------- pictures (library stand-ins until order GAME-FLIGHT-1 comes: docs/art-orders/QUEUE.md) and sounds ---------- */
 const PIC = { title: '/pics/game-flight-title.webp', bridge: '/pics/game-flight-bridge.webp', plane: '/pics/game-flight-zeidy-plane.webp', storm: '/pics/game-flight-storm.webp',
   night: '/pics/game-flight-night.webp', party: '/pics/game-flight-simcha.webp', zeidy: '/pics/game-flight-zeidy-cut.webp', shmuli: '/pics/game-flight-shmuli-cut.webp' };   /* order GAME-FLIGHT-1, placed by G-FLIGHT 12-22 */
 const ZEIDY = { pic: PIC.zeidy, alt: 'Zeidy waving, flying goggles on his hat', side: 'left' }, SHMULI = { pic: PIC.shmuli, alt: 'Shmuli holding a crate, thumbs up', side: 'right' };
 const SOUND = { right: 'game-sfx-glide', thud: 'game-sfx-water', miss: 'game-sfx-soft-miss', bell: 'game-sfx-horn' };   /* /sounds/game-sfx-glide.mp3 /sounds/game-sfx-water.mp3 /sounds/game-sfx-horn.mp3 /sounds/game-sfx-soft-miss.mp3 /sounds/game-sfx-wind.mp3 /sounds/sfx-thunder-1.mp3 /sounds/game-music-play.mp3 /sounds/game-music-boss.mp3 /sounds/sfx-whoosh-2.mp3 */
-const MOOD = { G1: 'day', G2: 'day', G3: 'gold', G4: 'storm', F1: 'gold', F2: 'gold', F3: 'day', F4: 'night' };
-const PAY = { G1: [PIC.plane], G2: [PIC.plane], G3: [PIC.title, [ZEIDY]], G4: [PIC.storm, [SHMULI]], F1: [PIC.title, [ZEIDY]], F2: [PIC.plane], F3: [PIC.title, [SHMULI]], F4: [PIC.party] };
+const MOOD = { G1: 'day', G2: 'day', G3: 'gold', G4: 'storm', F1: 'gold', F2: 'gold', F3: 'day', F4: 'night', E1: 'day', E2: 'gold', E3: 'gold' };
+const PAY = { E1: [PIC.title, [ZEIDY]], E2: [PIC.plane], E3: [PIC.title, [SHMULI]], G1: [PIC.plane], G2: [PIC.plane], G3: [PIC.title, [ZEIDY]], G4: [PIC.storm, [SHMULI]], F1: [PIC.title, [ZEIDY]], F2: [PIC.plane], F3: [PIC.title, [SHMULI]], F4: [PIC.party] };
 const PAYALT = { [PIC.plane]: 'Zeidy points to the sky beside the small red plane; Shmuli holds a crate', [PIC.title]: 'The valley fields from the sky, the red plane over them',
   [PIC.storm]: 'Dark storm clouds over the valley; the red plane flies low to the barn', [PIC.party]: 'Zeidy, Shmuli, Eli and the men dance by the barn at the simcha' };
 /* Zeidy on the radio after a right turn (G-FLIGHT 12-22, MONDAY humor): warm, short, never about a miss; the storm and the night have their own */
@@ -56,7 +56,10 @@ const LINE = {   /* Zeidy at the start of each level (said, and shown on the car
   F1: 'Land on the field I ask for. Read the sides.',
   F2: 'Now look at the corners.',
   F3: 'Fold each field in your mind.',
-  F4: 'It is dark. The lanterns show the fields. Land on each!'
+  F4: 'It is dark. The lanterns show the fields. Land on each!',
+  E1: 'New fields! Count the sides before you land.',
+  E2: 'Check each corner with my carpenter square.',
+  E3: 'Sides and square corners. Show me everything!'
 };
 const STORY = {   /* the payoff line when a level is done (12 words at most) */
   G1: 'Every flare found! The crates are coming.',
@@ -66,7 +69,10 @@ const STORY = {   /* the payoff line when a level is done (12 words at most) */
   F1: 'You landed on every field! Zeidy is proud.',
   F2: 'The tables are set in the right fields.',
   F3: 'Every field is folded and ready.',
-  F4: 'The simcha has begun! Everyone is dancing.'
+  F4: 'The simcha has begun! Everyone is dancing.',
+  E1: 'You counted every side! The new fields are ready.',
+  E2: 'Every square corner found! Zeidy is proud.',
+  E3: 'You know your shapes! Now the big fields.'
 };
 
 /* ---------- screens ---------- */
@@ -161,7 +167,7 @@ function build(it) {
   else if (it.kind === 'far') { W.flare(d.a, 'red'); W.flare(d.b, 'blue'); W.gates(it.labels); }
   else if (it.kind === 'corner') d.lit.forEach(p => W.lantern(p));
   else if (it.kind === 'walk') W.flare(d.from, 'red');
-  else if (it.kind === 'land') W.fields(d.fields, { shapes: B.shapes, labels: d.labels });
+  else if (it.kind === 'land') W.fields(d.fields, { shapes: B.shapes, labels: d.labels, corners: d.corners });
   else if (it.kind === 'count') { W.fields(d.fields, { shapes: B.shapes, labels: false, corners: d.what === 'pp' }); W.gates(it.labels); }
   else if (it.kind === 'roads') { W.roads(d); W.gates(it.labels); }
 }
@@ -210,7 +216,7 @@ const WHAT = { gate: 'the point', what: 'the point', far: 'how far', count: 'the
 let lastRadio = '';
 function radio(line) {   /* Zeidy on the radio: a small note by the corner, no tap, no voice (it never talks over the next question) */
   const L = R && B.level(R.lv); if (!L) return;
-  const pool = RADIO[MOOD[R.lv] === 'storm' ? 'storm' : MOOD[R.lv] === 'night' ? 'night' : L.ch];
+  const pool = RADIO[MOOD[R.lv] === 'storm' ? 'storm' : MOOD[R.lv] === 'night' ? 'night' : L.ch] || RADIO.c2;
   if (!line) { do { line = pool[Math.floor(Math.random() * pool.length)]; } while (pool.length > 1 && line === lastRadio); } lastRadio = line;
   document.querySelectorAll('.fl-radio').forEach(x => x.remove());
   const d = document.createElement('div'); d.className = 'fl-radio'; d.setAttribute('role', 'status');
@@ -259,6 +265,7 @@ function answered(ok) {
   R.streak = 0; W.lamps(MOOD[R.lv] === 'night'); S.wrong(spot()); K.music.level(0); setTimeout(hud, 160); K.sound(SOUND.miss, 0.4);
   if (counts) { pressure(); stormStep(false); }
   if (it.path) W.path(it.path);
+  if (it.d && ((it.d.corners === false && /square corner|rectangle|rhombus/.test(it.t)) || it.d.what === 'ra')) W.showCorners();   /* the square corners show after a miss (chapter 3) */
   const slip = it.v.slip || 'other'; R.slips[it.lv + ':' + slip] = (R.slips[it.lv + ':' + slip] || 0) + 1;
   R.sendBack = R.slips[it.lv + ':' + slip] >= 2;   /* the same mistake twice: the teaching for that mistake */
   if (!it.again) {   /* the same turn 2 later, then a new one like it 6 later */
