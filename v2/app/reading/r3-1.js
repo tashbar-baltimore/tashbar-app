@@ -25,7 +25,8 @@ var CH = [
   'Then Eli spots Hop the bunny. Hop sits on the snowman\'s face. He is the new nose! The plum is in the snow, half gone.'
 ];
 RDU({
-  pages: CH, pics: ['/pics/g1-snow-p4.webp','/pics/g1-snow-p4.webp','/pics/g1-snow-p2.webp','/pics/g1-snow-p2.webp','/pics/g1-snow-p5.webp','/pics/g1-snow-p5.webp','/pics/g1-snow-p7.webp'],
+  pages: CH, pics: ['/pics/g1-snow-p1.webp','/pics/g1-snow-p3.webp','/pics/g1-snow-p4.webp','/pics/g1-snow-p5.webp','/pics/g1-snow-p6.webp','/pics/g1-snow-p7.webp','/pics/g1-snow-p8.webp'],
+  alts: ['Snow falls outside a window while Shmuli and Eli press their hands to the glass from inside, thrilled, and Hop peeks from behind the curtain', 'Shmuli and Eli in knitted hats and scarves reach up to set a black hat on a three-ball snowman with stick arms and no face; Hop peeks from behind the snowman\'s base', 'Shmuli, hand on chin and looking puzzled, stands beside a snowman with eyes but no nose while Eli points at its face; Hop peeks from a snowdrift', 'Shmuli on tiptoe presses a round purple plum onto the snowman\'s face as a nose while Eli laughs with his hands together; Hop peeks from the snow', 'Abba in the doorway holds out two warm coats with a smile as Shmuli and Eli run toward him, shivering; tiny paw prints cross the snow and Hop hides behind the snowman', 'Shmuli and Eli in coats stare in shock with hands on their cheeks at the snowman, whose nose is gone, leaving a dent; paw prints are all around and one brown ear tip shows behind the snowman', 'Hop the bunny perches on the snowman\'s face like a nose, sniffing; the half-eaten plum lies in the snow below as Shmuli and Eli laugh and point'],
   id: 'rd-r3-1', code: 'RDG.L03.01', game: { game: 'word-tower', skill: 'RDG.L03.01' }, shufPicks: true,
   grower: { label: 'Story shelf', slots: 40 },
   alt: { 'The nose is a plum.': ['A plum is the nose.', 'The plum is a nose.'] },

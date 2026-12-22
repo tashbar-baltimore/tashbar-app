@@ -14,6 +14,8 @@ From the fresh review `docs/v2-gallery/reviews/kread-r21-46-fresh.json`: these l
 3. Play r22, r27, r28, r30, r31 and r43 at 1366 and 390.
 4. Write PLACED with the commit and the look link, then release it.
 
+**CLAIMED to place: session_0185JPkxwtKw228ZfkseTthv, 2026-12-22 19:20 UTC** (lock `claude/claim-kread-place`). Only the PIC map, DIG and BAN lines in `kr-unit.js`; KREAD-FEEL's work in the same file is left as it is.
+
 | # | File name (art/pics/...) | Screen and size | Exact prompt | Lessons waiting | Ordered by (row) | Status |
 |---|---|---|---|---|---|---|
 | KR-1 | kabc-pic-jacket.webp | K reading letter cards, square | A plain zip-up boy's jacket, navy, zipped, no hood strings, front view, plain light background, no text | k-read r27 (j) | KREAD-FIX | READY TO PLACE: `art/pics/kabc-pic-jacket.webp` e5a1b9ea71d3 |

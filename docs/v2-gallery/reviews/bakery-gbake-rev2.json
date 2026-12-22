@@ -1,0 +1,94 @@
+{
+ "game": "bakery",
+ "chapter": "G-BAKE step 3: THE DELIVERY RUN (ride.js: steer 3 lanes, pedal/brake, hop, families holding the order labels; wired in game.js rideRow/ride; CSS .bk-ride, .bk-rsign, .bk-rslot, .bk-rbox)",
+ "reviewer": "fresh (did not build it): independent reviewer agent",
+ "date": "2026-12-22",
+ "branch": "claude/lucid-bell-bp871w",
+ "commit": "e5a0cf23f",
+ "how": "BK_LV=RIDE node v2/tests/bakery.js with BK_SHOTS: FAILS 0 (bank 113 orders; Ticket Rush bank 3,200 rounds; ridePlay B1 at 1366, B3E 'never steering' at 1366, B2 tap at 390). Then my own real-time Playwright driver (no speed override) on a fresh build: B1 at 1366 and B3E at 390 with keyboard steering, one deliberate wrong family, the end card; B3 at 1366 and B1 at 390 with two wrong families in a row; 'Stop at each family' then Enter. Screenshots at 1366x768 and 390x844 (scale 1) looked at. Re-solved BAKEBANK.rush by reading it and by 20,000 simulated rounds per level (B1, B2, B3E, B3, B4): the right label always names the dark part (dark pieces over all equal pieces; words for Grades 1-2), every look-alike is a real mistake (light pieces, flipped, bottom without the dark, cut lines counted, the whole, wrong size of piece) and never equal in value to the right one; every round has 2 look-alikes. Spread: always-middle 33% in every level, longest-label 13-16% (B1, B2) and 33% (B3+): not exploitable. Headless SwiftShader, not a Chromebook; sound not heard.",
+ "wrong_answers": {
+  "count": 0,
+  "examples": [],
+  "note": "Only BAKEBANK.judgeRush says right or wrong; nothing in ride.js judges. But see must-fix 1: after 'Stop at each family' or two misses the bike can never be sent on, so the boy is stuck and cannot answer at all."
+ },
+ "ingredients": {
+  "1": {
+   "score": 4,
+   "why": "Tzvi Hirsch's bike down Glen Avenue before Shabbos, ten families, the shul at the end: a clear, warm job a 7-10 year old gets at once ('Ride into the lane of the family with the label for your box.')."
+  },
+  "2": {
+   "score": 4,
+   "why": "Real continuous input (lane, pedal, brake, hop), a race clock, his own best as a see-through bike, a tailwind every 3 first-try rights. Stakes are mild (time, stars) but real. Held at 4, not 5, because the wait is broken (must-fix 1)."
+  },
+  "3": {
+   "score": 4,
+   "why": "Steering is instant (lane eases in 0.1 s), the next family is already coming, a right answer flies the roll to the door and bursts. The stuck wait takes away the feel in 'Stop' mode."
+  },
+  "4": {
+   "score": 4,
+   "why": "All art from art/: street, houses, cobble, bike, families, baker, cat, plank crate, end card. Layers are clean at 1366. At 390 the three lanes are tight: the families in lanes 0-2 overlap heads and shoulders (my-390 picture), still readable because the labels sit on top."
+  },
+  "5": {
+   "score": 4,
+   "why": "Taps and keys act at once. The next box is in the basket long before its labels scroll in (about 1.8-2.9 s to read and steer at 1366), and the pace slows after misses."
+  },
+  "6": {
+   "score": 3,
+   "why": "The first miss is warm and names the mistake ('That counts the light pieces. Count the dark ones.', 'Count all the pieces. That tells their name.') and a bubble 'Not ours!'. The second miss is meant to show the 3-step How to do it, but it is replaced after one frame by 'Take your time. Pick the lane...' (must-fix 3), so the teaching is never read."
+  },
+  "7": {
+   "score": 4,
+   "why": "A different box each time (pie or bar), the right family in a shuffled lane, a cat and planks that change, houses that change, the sky turns gold, pace moves up and down. Planks and cat can be avoided or bumped, not really blocking."
+  },
+  "8": {
+   "score": 4,
+   "why": "Deliveries bar fills, in-a-row pill, money jar (preview), tailwind, ahead/behind his best, stars, record time, 'Watch out for: ...' on the end card (names the mistake that caught him)."
+  },
+  "9": {
+   "score": 3,
+   "why": "Not heard (headless). The code plays whoosh, crystal, soft-miss, streak-3, stone bump, start and summit jingles and the two city and boss tracks."
+  }
+ },
+ "section2": {
+  "humor": {
+   "score": 3,
+   "why": "A cat that wanders across ('Mrrrow! The cat wins.'), Tzvi's bike, the families' warm lines. Kind, never at a wrong answer; a little less funny than the flour joke in the morning mode."
+  },
+  "danger": {
+   "score": 3,
+   "why": "Age-right: planks and a cat to hop, a bump slows him, a clock he races. Nothing can really go wrong, which is right for 7-10."
+  },
+  "suspense": {
+   "score": 4,
+   "why": "The labels scroll in from far right while he is looking at the cake; the sky goes gold; the see-through best bike pulls ahead or falls behind; the baker waits in the last lane at the shul."
+  },
+  "feel": {
+   "score": 3,
+   "why": "A real driving loop in place of the old autopilot bike: a clear MONDAY 'GAME LOOP FIRST' win. At 1366 clean (one gold-less screen, hint on top, basket at right). At 390 the bike can stop before any family is on screen (must-fix 2). The lane has the bike passing under a label as it answers, which is fine."
+  },
+  "words": {
+   "score": 4,
+   "why": "Plain, short, kind: 'Not ours!', 'Still warm! Thank you!', 'Fair pieces! Yasher koach!'. 'Stop at each family' / 'Ride on its own' is clear."
+  }
+ },
+ "focus_training": {
+  "score": 4,
+  "why": "Matches docs/games/FOCUS-TRAINING.md: two jobs at once (steer and name the dark part), look-alikes are the real mistakes, every lane is an answer, pressure moves every 4 answers (pace 0.65-1.6; test showed 1.0 > 1.12 > 1.25 after 3 and 4 right), 'Stop at each family' turns speed off, two misses stop the bike, stars only for first-try rights, a short 10-box run, no health words. Held at 4 because the wait that is the safety valve for a struggling boy does not work (must-fix 1) and its teaching line is overwritten (must-fix 3). Blind play: always-middle and always-one-lane earn 1 of 10 first tries (test) and cannot reach 2 stars; a boy who ignores the cake and only drops 'x/x' and 'bigger/smaller' fractions gets about 58% of the Grade 3 rows (nice-to-have 1)."
+ },
+ "must_fix": [
+  "SOFT LOCK: v2/app/games/bakery/ride.js:103 go() sets G.stopFor = null, so on the very next frame tick (ride.js:142: need && !G.waiting && G.stopFor !== row ...) sees stopFor !== row and waits again at once. 'Stop at each family' and the two-miss wait can never be released: I pressed Enter (and the same path runs from tapping a family or Hop) and the bike stayed waiting=true, v=0, gap unchanged for 3+ s, at 1366 and at 390 (script run in real time). The bike never reaches the families, so no box can be delivered. The test missed it because ridePlay only checks that it waited, and its tap run never waits. Fix: in go() remove 'G.stopFor = null;' (stopFor is already per row object and a new row is a new object). I patched a copy of the build with exactly that and Enter released the bike and a box was delivered. Add to ridePlay: after 'waited', press Enter and require gap to fall / got to rise within a few seconds.",
+  "PHONE: ride.js:142 waits when gapPx < L.bw * 1.9, but at 390 wide the bike is at bx=23 and bw is about 207 px, so it stops with the family 417 px from the left, off the 390 px screen: 'Take your time. Pick the lane, then tap its family' while no family or label is on screen (two-miss screenshot two-390-B1.png and the 'wait' mode). Fix: stop at min(L.bw * 1.9, L.W * 0.8 - L.bx) (so the labels are on screen), keep the 0.6*bw lower bound.",
+  "TEACHING OVERWRITTEN: ride.js:166 puts the 3-step How to do it (HOW.join) in the hint after the second miss, then ride.js:142 sets the hint to 'Take your time. Pick the lane, then tap its family (or press Enter).' on the next frame (measured: after 300 ms only the Take-your-time line is there). The boy never reads 'Count all the equal pieces...' that the rule 'show the mistake, teach it' needs. Fix: at ride.js:142 build the line as (G.miss >= 2 ? HOW.join(' ') + ' ' : '') + 'Tap a family (or press Enter).' so the teaching stays while it waits, and wrap/size the phone .bk-rhint (172 px wide at 390) so 3 sentences fit without covering the lane buttons."
+ ],
+ "nice_to_have": [
+  "Grade 3 (B3E, B3, B4): a boy who never looks at the cake and just rejects labels whose top is not smaller than the bottom gets about 58% of rows right (simulated, 20,000 rounds per level); always-middle stays 33%, longest label 33%. Add a look-alike that is a proper fraction in the flip/whole slots (e.g. (d+1-k)/d or k/(d-1)) so at least two labels need the cake.",
+  "ride.js:rightLane (bag of 3 lanes refilled every 3 rows) lets a boy who tracks which lane was right know the last row of each 3-row bag. Plain uniform with 'not the same lane 3 times in a row' removes it.",
+  "Pedal/brake: Right-arrow barely changed speed in my measurement (368 vs 382 px/s at 1366, 129 vs 173 at 390 with a bump in between); give the pedal a clearer lift (1.4x is there but the 2.2/s smoothing hides it for short taps) and show it with the lines behind the bike.",
+  "The bike passes under the label as it answers (the label hides the bike's back wheel at 1366); a short fade of the label to 60% as the bike reaches it would let him see his own lane at the moment of the answer.",
+  "At 390 the three lanes of families overlap heads; give lanes a little more spacing (top at 0.34*H instead of 0.36*H) or draw the families at 1.25*lh instead of 1.45*lh.",
+  "Stars on the end card were 1 star shown at capture with 9 first tries (should be 2); check the S.finish animation is complete before the card is judged.",
+  "Add to ridePlay a 2-miss run that presses Enter and requires the bike to go on, a 390 run that checks a family label is on screen when waiting is true, and a run that reads #rhint after the second miss."
+ ],
+ "ships": false,
+ "ship_rule": "0 wrong answers in the bank and no score below 3, but a real defect stops play (the bike can never be sent on once it waits, so 'Stop at each family' and the two-miss rule leave the boy stuck): fix must-fix 1-3 on the branch (about 6 changed lines in ride.js plus a test step), re-run BK_LV=RIDE, then it ships by the rule."
+}

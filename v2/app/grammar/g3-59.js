@@ -48,7 +48,7 @@ GRU({
   levels: ['Level 1: find the contraction', 'Level 2: pick the contraction', 'Level 3: build it'],
   L1: [
     T('I\'m by the pen. Pita\'s card is wet.', ['I\'m'], TC, 'I am: <b>I\'m</b>. Pita\'s tells whose card.'),
-    So('Sort the words.', BINS, [['I\'m', 0], ['you\'re', 0], ['I\'ve', 1], ['we\'ve', 1], ['I\'ll', 2], ['we\'ll', 2]], 'Am, is, are: <b>I\'m, you\'re</b>. Have: <b>I\'ve, we\'ve</b>. Will: <b>I\'ll, we\'ll</b>.'),
+    So('Sort the words.', BINS, [['I\'m', 0], ['they\'re', 0], ['I\'ve', 1], ['we\'ve', 1], ['I\'ll', 2], ['we\'ll', 2]], 'Am, is, are: <b>I\'m, they\'re</b>. Have: <b>I\'ve, we\'ve</b>. Will: <b>I\'ll, we\'ll</b>.'),
     P(W2, S('they\'ve'), ['they have', 'they are', 'they will'], 0, '<b>They\'ve</b> is they have.'),
     T('They\'re in the shed. Zeidy\'s truck is red.', ['They\'re'], TC, 'They are: <b>They\'re</b>. Zeidy\'s tells whose truck.'),
     P(W2, S('we\'ll'), ['we are', 'we will', 'we have'], 1, '<b>We\'ll</b> is we will.'),
