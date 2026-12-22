@@ -1,0 +1,135 @@
+{
+ "batch": "reading r1-3, r2-2, r2-3, r2-5 re-review",
+ "reviewer": "fresh reviewer agent (built none of the lessons)",
+ "date": "2026-12-22",
+ "supersedes": [
+  "rd16-fresh.json (r1-3)",
+  "rdb-fresh.json (r2-2)",
+  "rd-build-2a-r2.json"
+ ],
+ "how": "Read the four lesson files and the floors in v2/app/games/word-tower/bank.js (R1-3, R2-2, R2-3, R2-5). Re-ran the two-right test by hand on every item (tap keys once and case-sensitive in the text, pick/who/sort/find one natural answer). Recomputed teach-card token indexes with gr-unit.js's teach tokenizer (words AND , . ? ! ; : and the quote marks “ ” are separate tokens) against every teach step. Read gr-unit.js split for the tap cards. Looked at about 3 screenshots per lesson in shots12/reading (r1-3 hook, teach3, try-it; r2-2 teach2 and we2; r2-3 check end; r2-5 start/end sort).",
+ "lessons": {
+  "reading/r1-3": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 3
+   },
+   "verdict": "Pass",
+   "wrong_answers": [],
+   "must": [],
+   "should": [
+    "Chaim takes one ___ (L2 item 6; options egg, tree, mom) has no context line, and 'Chaim takes one tree.' is a sentence a boy can believe. Put 'The mom flaps off.' before it, as the other fill-ins do.",
+    "Teach 3 step 2 ('Then we may take an egg. That is the mitzvah.') lights 'send' [2], but the card text has no 'mitzvah' or 'egg'; light nothing or change the card text.",
+    "The bank is shown on the hook and at the end of teach 1 only, not on practice screens; fine now that every keyed word is in it, but a small 'Bank' line on the Try-it screens would help the weakest reader.",
+    "Opening-quote defect (see r2-2): the L3 tap on CH[3] and the check tap on CH[4] show 'We must send the mom off,” said Abba.' with a lone closing mark. Fix in gr-unit.js split.",
+    "Tense mix 'Chaim asks' / 'said Abba' / 'he said' is still there."
+   ],
+   "earlier_musts": {
+    "bank shown/widened so every keyed word is a bank word (nest, egg, eggs, tree, send, hand, mitzvah)": "fixed (hook line and teach 1 end list all seven; every 'Which bank word is in it?' key is in the bank; 'hand' and 'tree' now count)",
+    "teach 3 'he' unclear: say 'Then we may take an egg.'": "fixed (step 2 reads 'Then we may take an egg. That is the mitzvah.')"
+   }
+  },
+  "reading/r2-2": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 2,
+    "together": 4,
+    "practice": 3,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 3
+   },
+   "verdict": "Fail",
+   "wrong_answers": [],
+   "must": [
+    "Teach 2 ('what he says') highlights are shifted. The teach tokenizer makes the quote marks and the comma their own tokens: 0 “ 1 I 2 want 3 him 4 to 5 be 6 glad 7 , 8 ” 9 says 10 Avi 11 . The steps still say [7,8] for 'Avi tells us why' and [0..5] for 'I want him to be glad'. So step 1 lights the comma and the closing mark, and step 2 lights the opening mark and I..be but NOT 'glad' (screenshot r2-2-1366-013-teach2.png). The builder's claim that indexes do not move holds for the TAP cards (gr-unit split keeps marks on the words) but NOT for teach cards. Change to [9,10] and [1,2,3,4,5,6].",
+    "The leading-quote defect: Engine defect in gr-unit.js split (line 18-19): an opening quote on the FIRST word of a tapped text is dropped (`if (m[1] && tail.length)` is false for the first card), so the boy sees a lone closing mark. Seen in screenshot r2-2-1366-014-we2.png: 'Dov has no pals in this class,” says Avi. “I want him to be glad.”' (starts with no opening mark). Fix in split (e.g. keep a leading mark on the first card as a head string, or start tap texts one word earlier). Affects CH[5] taps in we, L3 and check, and the Zaidy item 'I can not lift the box,” says Zaidy.'",
+    "Floor R2-2 in bank.js still has no quote marks on any spoken line ('I want him to be glad, says Avi.', 'I can not lift the box, says Zaidy.'). Add “ ”.",
+    "Floor R2-2 item 5: 'Eli runs fast. It is late. The bus will go.' Why does Eli run? Both 'It is late.' and 'The bus will go.' are natural reasons. Drop or change the bus line."
+   ],
+   "should": [
+    "L2 'Zaidy has a cast, so Chaim lifts his bag.': whose bag? Say 'Zaidy's bag'."
+   ],
+   "earlier_musts": {
+    "quote marks on every spoken line, teach-2 highlights moved": "partly fixed (marks are on every lesson line and show on cards; teach 2 highlights NOT moved, still wrong; first-word opening mark dropped by the engine; floor has no marks)"
+   }
+  },
+  "reading/r2-3": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 3,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 3
+   },
+   "verdict": "Pass",
+   "wrong_answers": [],
+   "must": [],
+   "should": [
+    "'The man digs it. Tap the hole.' still says 'digs it' before the hole is named: 'The man digs a hole. Tap the hole.'",
+    "Level 1 is still four name taps (who, what), not first/next/last; two of the six in the try are these.",
+    "'Zaidy' here and in r2-5 vs 'Zeidy' in the floors and r1-x lessons: one spelling."
+   ],
+   "earlier_musts": {
+    "quote marks on every spoken line (CH[2], CH[3], CH[6], check 'Why does the man set the tree?')": "fixed (CH[2], CH[3], CH[6] all marked and CH[3] is shown with its marks in the check pick; no tap text starts with a quote, so no marks are lost; teach texts contain no quotes so highlights [0],[7],[11],[2,3,4],[6..9] land right)"
+   }
+  },
+  "reading/r2-5": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 3,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 3
+   },
+   "verdict": "Fail",
+   "wrong_answers": [],
+   "must": [
+    "The leading-quote defect: Engine defect in gr-unit.js split (line 18-19): an opening quote on the FIRST word of a tapped text is dropped (`if (m[1] && tail.length)` is false for the first card), so the boy sees a lone closing mark. Seen in screenshot r2-2-1366-014-we2.png: 'Dov has no pals in this class,” says Avi. “I want him to be glad.”' (starts with no opening mark). Fix in split (e.g. keep a leading mark on the first card as a head string, or start tap texts one word earlier). In r2-5 the tap on CH[1] ('What does Dov say first?', in L3 and check) starts with “Stop and loses its opening mark: 'Stop,” says Dov. “If it is...'. Level 3 teaches 'tap what he says', so the marks must show.",
+    "Floor R2-5 in bank.js has no marks on spoken lines: 'Stop, says Dov. That is lashon hara.', 'Did you do it? asks Ima. Yes, says Avi. I did it.', 'Eli is a pest, says Avi. Dov says stop.'. Add “ ” (and the sort card 'Gavi says: Did you hear?' in L2 should be 'Gavi says, “Did you hear?”')."
+   ],
+   "should": [
+    "Sort reason 'A bad thing about a man: lashon hara': say 'about someone'.",
+    "LC 'Help a man in need.' for Shmuli and the cane: 'Help someone who needs it.'",
+    "Level 1 is four name taps; 'Tap the lunch on Dov's tray' teaches nothing."
+   ],
+   "earlier_musts": {
+    "quote marks on every spoken line (CH[0], CH[1], CH[2], story D)": "mostly fixed (all lines and story D are marked; teach highlights [0..3],[9..12],[3,4,5],[6..9] still land right since no teach text has quotes; but the first-word opening mark is dropped on CH[1] taps, and the floor has no marks)"
+   }
+  }
+ },
+ "summary": "r1-3 Pass; r2-3 Pass; r2-2 Fail (teach 2 highlights shifted by the quote tokens, plus engine first-word quote drop and unmarked floor); r2-5 Fail (engine first-word quote drop on CH[1], unmarked floor). All answers keyed right in the four lessons (index 0 right except r2-3 we 'Who tells it in order?' which is index 1 and correct). One floor item (R2-2 'The bus will go') has two natural answers."
+}

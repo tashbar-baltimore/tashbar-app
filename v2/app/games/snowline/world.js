@@ -361,6 +361,12 @@ export async function createWorld(canvas, opt) {
       const cross = Math.abs(sl.x - skX) < side * 0.85, tx = skX + sl.side * side * (st.tumble > 0 ? 1.4 : 1),   /* more room while he tumbles */ tz2 = cross ? Math.min(tz, -5) : tz;   /* changing sides, it runs ahead up the slope, never across him */   /* SNOW-STORY-1 (3G2): on a phone it was half off the right edge: closer beside him, a little further ahead */
       sl.z += (tz2 - sl.z) * Math.min(1, dt * (cross ? 3 : 1.6)); sl.x += (tx - sl.x) * Math.min(1, dt * (cross && sl.z > -4 ? 0.3 : 2.5));
       sledM.visible = true; sledM.scale.set(sh * sa, sh, 1); sledM.position.set(sl.x, H(sl.x, Tr - sl.z) + sh / 2 - 0.08 + Math.abs(Math.sin(st.t * 9)) * 0.04, sl.z);
+      if (sl.oops > 0) { sl.oops = Math.max(0, sl.oops - dt / 2.0); const ph = 1 - sl.oops, sd = sl.side || 1;   /* SKI: the Pine Ridge racer shows off, hops, and lands in the snow (a harmless tumble), then pops up */
+        if (ph < 0.3) { sledM.position.y += Math.sin(ph / 0.3 * Math.PI) * 1.1; sledM.rotation.z = CALM ? 0 : -sd * ph / 0.3 * 2.4; }
+        else if (ph < 0.75) { if (!sl.plop) { sl.plop = 1; const p0 = { x: sl.x, y: H(sl.x, Tr - sl.z) + 0.3, z: sl.z }; if (GF) GF.splash(p0, CALM ? 10 : 40, 0xffffff); else puff(sl.x, p0.y, sl.z, 40, 1.6, 0); }
+          sledM.rotation.z = CALM ? 0 : -sd * 1.45; sledM.position.y -= sh * 0.42; }
+        else { sledM.rotation.z *= 0.8; sledM.position.y -= sh * 0.42 * (1 - (ph - 0.75) / 0.25); }
+        if (!sl.oops) { sledM.rotation.z = 0; sl.plop = 0; } }
     }
     if (st.air > 0) { const k0 = st.air; st.air = Math.max(0, st.air - dt / (st.airDur || 1.35)); const ph = 1 - st.air; skier.position.y += Math.sin(ph * Math.PI) * (st.airH || 1.6); skier.rotation.z = Math.sin(ph * Math.PI * 2) * 0.16;
       if (k0 > 0 && st.air === 0) puff(st.x, gy, 0, 30, 1.3, 0); }
@@ -403,10 +409,12 @@ export async function createWorld(canvas, opt) {
     if (nos.visible) { const nd = nosS - Tr, ht = st.t - nosT0, hop = ht < 0.9 ? Math.abs(Math.sin(ht / 0.9 * Math.PI * 2)) * 0.55 : 0;   /* two happy hops */
       nos.position.set(nosX + bx(-nd), H(nosX, nosS) - 0.1 + hop, -nd); if (nd < -6) nos.visible = false; }
     for (let k = mounds.length - 1; k >= 0; k--) { const o = mounds[k]; o.m.position.set(o.x + bx(-(o.s - Tr)), H(o.x, o.s) - 0.1, -(o.s - Tr)); if (SKI) o.m.visible = o.s - Tr > -2;
+      if (o.slide && o.grow < 1) { o.grow = Math.min(1, o.grow + dt / 1.3); const e = o.grow, z = -(o.s - Tr), sx = o.from + (o.x - o.from) * Math.min(1, e * 1.3);   /* SKI snow slide: powder pours down the side slope onto his lane and piles up */
+        o.m.scale.set(1.9 * e, 1.15 * e, 1.5 * e); if (GF) { const at = { x: sx + bx(z), y: H(sx, o.s) + 0.6 + (1 - e) * 4.5, z }; if (!CALM) GF.splash(at, 9, 0xf7fbff); if (Math.random() < (CALM ? 0.25 : 0.6)) GF.dust(at, CALM ? 2 : 5, 0xffffff); } else puff(sx, H(sx, o.s) + 1, z, 6, 1.4, -Math.sign(o.from)); }
       if (o.ramp) { o.m.position.y = H(o.x, o.s); if (!o.done && Tr >= o.s + 1.2) { o.done = true; const on = Math.abs(st.x - o.x) < 1.5; if (on) { st.air = 1; st.airDur = 1.35; st.airH = 1.6; st.speed = Math.max(st.speed, 12); } if (onJump) onJump(on); } }
       else if (!o.done && Tr >= o.s - 0.9) { o.done = true; const hit = Math.abs(st.x - o.x) < 1.35;
         if (hit) { st.speed *= o.rock ? 0.2 : 0.35; st.stumble = Math.max(st.stumble, o.rock ? 0.8 : 0.55); puff(o.x, H(o.x, o.s) + 0.5, 0, 36, 1.5, 0); if (!o.rock) o.m.scale.y = 0.25; }
-        if (onBump) onBump(hit, !!o.rock); }
+        if (onBump) onBump(hit, !!o.rock, Math.abs(st.x - o.x)); }   /* SKI: how close he came (a near miss is a cheer) */
       if (o.s < Tr - 12) { scene.remove(o.m); mounds.splice(k, 1); } }
     /* past a gate with no mound ahead, he glides back to the middle (with a mound, he must steer himself) */
     if ((!G || (G.passed && G.s - Tr < -6)) && !mounds.some(o => !o.done) && !(SKI && seg)) st.tx = 0;
@@ -508,6 +516,11 @@ export async function createWorld(canvas, opt) {
     onBump(f) { onBump = f; }, clearMounds,
     /* SKI (opt.ski): a bending stretch with mogul rows; is it still running (the gates wait); a jump; his mogul and bank events */
     segment, segActive() { return !!(seg && seg.s0 + seg.len - Tr > 12); }, jump, onMogul(f) { onMogul = f; }, onWide(f) { onWide = f; },
+    /* SKI humor and danger (MONDAY 2026-12-22): the Pine Ridge racer's show-off tumble (only while he is in view); a snow slide that pours
+       onto his lane ahead, between gates only, so he steers around it (a near miss is a cheer, a hit only a stumble: never money, never the answer) */
+    rivalOops() { if (!SKI || sl.lead == null || !sledM.visible || sl.oops > 0) return false; sl.oops = 1; return true; },
+    slide(gap) { if (!SKI || (G && !G.passed)) return null; const lane = Math.max(-3.2, Math.min(3.2, Math.round(st.x / 3.2) * 3.2)), sd = lane ? Math.sign(lane) : (Math.random() < 0.5 ? -1 : 1);
+      const m = new THREE.Mesh(moundGeo, moundMat); m.scale.set(0.01, 0.01, 0.01); scene.add(m); const o = { m, x: lane, s: Tr + (gap || 34), done: false, slide: true, grow: 0, from: sd * 12 }; mounds.push(o); return o; },
     /* G-SNOW: a gust drops snow on him between gates (a harmless puff, a little wobble); never while gates wait, never in Calm */
     poof() { if (!SKI || CALM || !st.ride || st.paused || st.air > 0 || (G && !G.passed)) return false; const gy = H(st.x, Tr);
       if (GF) GF.spray({ x: st.x, y: gy + 2.4, z: -0.2 }, 0, 12); puff(st.x, gy + 2.1, 0.2, 34, 0.7, 0); st.stumble = Math.max(st.stumble || 0, 0.35); st.speed *= 0.9; return true; },

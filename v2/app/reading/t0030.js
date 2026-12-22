@@ -459,11 +459,11 @@ RDR(Object.assign({ code: 'RDG.RR0030.L02', game: { game: 'word-tower', skill: '
       {
        "q": "Webbed is a bold word. What does webbed mean?",
        "choices": [
-        "joined together, with no gaps",
+        "toes joined by skin",
         "the pond where ducks swim",
         "a kind of duck that swims"
        ],
-       "answer": "joined together, with no gaps",
+       "answer": "toes joined by skin",
        "proof": [
         "with skin between the toes"
        ],
