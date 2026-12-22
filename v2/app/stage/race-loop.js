@@ -188,7 +188,7 @@ export function race(o) {
     if (SHW) { /* a kart: it tilts into the turn, bounces a little with speed, and its shadow stays on the ground (smaller in a jump) */
       me.material.rotation = calm() ? 0 : -P.lean * 0.13 - a.bank * 0.5; if (!P.air && !calm()) me.position.y += Math.abs(Math.sin(P.t * 17)) * 0.025 * Math.min(1, P.v / 18);
       const g0 = pt(C, P.s, P.off, 0.03); meSh.position.copy(g0); meSh.rotation.y = -a.h; meSh.scale.setScalar(SHW * Math.max(0.55, 1 - P.y * 0.12)); }
-    rivals.forEach((r) => { const q = pt(C, r.s, r.off); r.sp.position.copy(q); if (SHW) { r.sp.userData.sh.position.copy(q).add(new THREE.Vector3(0, 0.03, 0)); r.sp.userData.sh.rotation.y = -C.at(r.s).h; } r.pin.el.style.opacity = (r.s - P.s > -1 && r.s - P.s < 20 && Math.abs(r.off - P.off) < 2.6) ? 0 : 1; r.pin.at.copy(q).add(new THREE.Vector3(0, 2.3, 0)); });
+    rivals.forEach((r) => { const q = pt(C, r.s, r.off); r.sp.position.copy(q); if (SHW) { r.sp.userData.sh.position.copy(q).add(new THREE.Vector3(0, 0.03, 0)); r.sp.userData.sh.rotation.y = -C.at(r.s).h; } r.pin.el.style.opacity = (r.s - P.s > -8 && r.s - P.s < 20 && Math.abs(r.off - P.off) < 2.6) ? 0 : 1; r.pin.at.copy(q).add(new THREE.Vector3(0, 2.3, 0)); });
     /* the camera: behind him along the course's heading, a little lower and wider when fast, leaning into a turn */
     const hh = a.h, back = (o.cam && o.cam.back || 7.2) - Math.min(1.5, P.boost), up = (o.cam && o.cam.up || 3.1), port = camera.aspect < 0.9;
     const bk = back + (port ? 2.4 : 0);   /* forward along the course is (sin h, 0, -cos h): the camera sits bk behind that */
