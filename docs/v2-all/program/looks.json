@@ -2800,6 +2800,526 @@
    "teaching": "pass",
    "date": "2026-12-22T19:03Z",
    "note": "Claude look, robot played to Done at both sizes; review docs/v2-gallery/reviews/rev-gr3a-1.json"
+  },
+  {
+   "lesson": "grammar/g5-1",
+   "commit": "e838092a0",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/grammar/g5-1.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_0185JPkzCFZBgsyJp5EzAx6Q",
+   "builder": "GR-BUILD / GR5-FIX2 / G5-TAIL seats",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T19:16Z",
+   "note": "Claude look, robot played to Done at both sizes; review docs/v2-gallery/reviews/rev-gr5b-1.json"
+  },
+  {
+   "lesson": "grammar/g5-2",
+   "commit": "e838092a0",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/grammar/g5-2.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_0185JPkzCFZBgsyJp5EzAx6Q",
+   "builder": "GR-BUILD / GR5-FIX2 / G5-TAIL seats",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T19:16Z",
+   "note": "Claude look, robot played to Done at both sizes; review docs/v2-gallery/reviews/rev-gr5b-1.json"
+  },
+  {
+   "lesson": "grammar/g5-3",
+   "commit": "e838092a0",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/grammar/g5-3.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_0185JPkzCFZBgsyJp5EzAx6Q",
+   "builder": "GR-BUILD / GR5-FIX2 / G5-TAIL seats",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T19:16Z",
+   "note": "Claude look, robot played to Done at both sizes; review docs/v2-gallery/reviews/rev-gr5b-1.json"
+  },
+  {
+   "lesson": "grammar/g5-4",
+   "commit": "e838092a0",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/grammar/g5-4.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_0185JPkzCFZBgsyJp5EzAx6Q",
+   "builder": "GR-BUILD / GR5-FIX2 / G5-TAIL seats",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T19:16Z",
+   "note": "Claude look, robot played to Done at both sizes; review docs/v2-gallery/reviews/rev-gr5b-1.json"
+  },
+  {
+   "lesson": "grammar/g5-5",
+   "commit": "e838092a0",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/grammar/g5-5.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_0185JPkzCFZBgsyJp5EzAx6Q",
+   "builder": "GR-BUILD / GR5-FIX2 / G5-TAIL seats",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T19:16Z",
+   "note": "Claude look, robot played to Done at both sizes; review docs/v2-gallery/reviews/rev-gr5b-1.json"
+  },
+  {
+   "lesson": "grammar/g5-6",
+   "commit": "e838092a0",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/grammar/g5-6.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_0185JPkzCFZBgsyJp5EzAx6Q",
+   "builder": "GR-BUILD / GR5-FIX2 / G5-TAIL seats",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T19:16Z",
+   "note": "Claude look, robot played to Done at both sizes; review docs/v2-gallery/reviews/rev-gr5b-1.json"
+  },
+  {
+   "lesson": "grammar/g5-7",
+   "commit": "e838092a0",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/grammar/g5-7.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_0185JPkzCFZBgsyJp5EzAx6Q",
+   "builder": "GR-BUILD / GR5-FIX2 / G5-TAIL seats",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T19:16Z",
+   "note": "Claude look, robot played to Done at both sizes; review docs/v2-gallery/reviews/rev-gr5b-1.json"
+  },
+  {
+   "lesson": "grammar/g5-8",
+   "commit": "e838092a0",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/grammar/g5-8.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_0185JPkzCFZBgsyJp5EzAx6Q",
+   "builder": "GR-BUILD / GR5-FIX2 / G5-TAIL seats",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T19:16Z",
+   "note": "Claude look, robot played to Done at both sizes; review docs/v2-gallery/reviews/rev-gr5b-1.json"
+  },
+  {
+   "lesson": "grammar/g5-9",
+   "commit": "e838092a0",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/grammar/g5-9.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_0185JPkzCFZBgsyJp5EzAx6Q",
+   "builder": "GR-BUILD / GR5-FIX2 / G5-TAIL seats",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T19:16Z",
+   "note": "Claude look, robot played to Done at both sizes; review docs/v2-gallery/reviews/rev-gr5b-1.json"
+  },
+  {
+   "lesson": "grammar/g5-10",
+   "commit": "e838092a0",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/grammar/g5-10.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_0185JPkzCFZBgsyJp5EzAx6Q",
+   "builder": "GR-BUILD / GR5-FIX2 / G5-TAIL seats",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T19:16Z",
+   "note": "Claude look, robot played to Done at both sizes; review docs/v2-gallery/reviews/rev-gr5b-1.json"
+  },
+  {
+   "lesson": "grammar/g5-11",
+   "commit": "e838092a0",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/grammar/g5-11.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_0185JPkzCFZBgsyJp5EzAx6Q",
+   "builder": "GR-BUILD / GR5-FIX2 / G5-TAIL seats",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T19:16Z",
+   "note": "Claude look, robot played to Done at both sizes; review docs/v2-gallery/reviews/rev-gr5b-1.json"
+  },
+  {
+   "lesson": "grammar/g5-12",
+   "commit": "e838092a0",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/grammar/g5-12.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_0185JPkzCFZBgsyJp5EzAx6Q",
+   "builder": "GR-BUILD / GR5-FIX2 / G5-TAIL seats",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T19:16Z",
+   "note": "Claude look, robot played to Done at both sizes; review docs/v2-gallery/reviews/rev-gr5b-1.json"
+  },
+  {
+   "lesson": "grammar/g5-13",
+   "commit": "e838092a0",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/grammar/g5-13.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_0185JPkzCFZBgsyJp5EzAx6Q",
+   "builder": "GR-BUILD / GR5-FIX2 / G5-TAIL seats",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T19:16Z",
+   "note": "Claude look, robot played to Done at both sizes; review docs/v2-gallery/reviews/rev-gr5b-1.json"
+  },
+  {
+   "lesson": "grammar/g5-14",
+   "commit": "e838092a0",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/grammar/g5-14.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_0185JPkzCFZBgsyJp5EzAx6Q",
+   "builder": "GR-BUILD / GR5-FIX2 / G5-TAIL seats",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T19:16Z",
+   "note": "Claude look, robot played to Done at both sizes; review docs/v2-gallery/reviews/rev-gr5b-1.json"
+  },
+  {
+   "lesson": "grammar/g5-15",
+   "commit": "e838092a0",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/grammar/g5-15.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_0185JPkzCFZBgsyJp5EzAx6Q",
+   "builder": "GR-BUILD / GR5-FIX2 / G5-TAIL seats",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 3
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T19:16Z",
+   "note": "Claude look, robot played to Done at both sizes; review docs/v2-gallery/reviews/rev-gr5b-1.json"
+  },
+  {
+   "lesson": "grammar/g5-16",
+   "commit": "e838092a0",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/grammar/g5-16.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_0185JPkzCFZBgsyJp5EzAx6Q",
+   "builder": "GR-BUILD / GR5-FIX2 / G5-TAIL seats",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T19:16Z",
+   "note": "Claude look, robot played to Done at both sizes; review docs/v2-gallery/reviews/rev-gr5b-1.json"
+  },
+  {
+   "lesson": "grammar/g5-17",
+   "commit": "e838092a0",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/grammar/g5-17.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_0185JPkzCFZBgsyJp5EzAx6Q",
+   "builder": "GR-BUILD / GR5-FIX2 / G5-TAIL seats",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 3
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T19:16Z",
+   "note": "Claude look, robot played to Done at both sizes; review docs/v2-gallery/reviews/rev-gr5b-1.json"
+  },
+  {
+   "lesson": "grammar/g5-18",
+   "commit": "e838092a0",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/grammar/g5-18.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_0185JPkzCFZBgsyJp5EzAx6Q",
+   "builder": "GR-BUILD / GR5-FIX2 / G5-TAIL seats",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T19:16Z",
+   "note": "Claude look, robot played to Done at both sizes; review docs/v2-gallery/reviews/rev-gr5b-1.json"
+  },
+  {
+   "lesson": "grammar/g5-36",
+   "commit": "e838092a0",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/grammar/g5-36.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_0185JPkzCFZBgsyJp5EzAx6Q",
+   "builder": "GR-BUILD / GR5-FIX2 / G5-TAIL seats",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T19:16Z",
+   "note": "Claude look, robot played to Done at both sizes; review docs/v2-gallery/reviews/rev-gr5b-1.json"
+  },
+  {
+   "lesson": "grammar/g5-39",
+   "commit": "e838092a0",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/grammar/g5-39.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_0185JPkzCFZBgsyJp5EzAx6Q",
+   "builder": "GR-BUILD / GR5-FIX2 / G5-TAIL seats",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 3
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T19:16Z",
+   "note": "Claude look, robot played to Done at both sizes; review docs/v2-gallery/reviews/rev-gr5b-1.json"
+  },
+  {
+   "lesson": "grammar/g5-40",
+   "commit": "e838092a0",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/grammar/g5-40.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_0185JPkzCFZBgsyJp5EzAx6Q",
+   "builder": "GR-BUILD / GR5-FIX2 / G5-TAIL seats",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T19:16Z",
+   "note": "Claude look, robot played to Done at both sizes; review docs/v2-gallery/reviews/rev-gr5b-1.json"
+  },
+  {
+   "lesson": "grammar/g5-45",
+   "commit": "e838092a0",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/grammar/g5-45.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_0185JPkzCFZBgsyJp5EzAx6Q",
+   "builder": "GR-BUILD / GR5-FIX2 / G5-TAIL seats",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T19:16Z",
+   "note": "Claude look, robot played to Done at both sizes; review docs/v2-gallery/reviews/rev-gr5b-1.json"
+  },
+  {
+   "lesson": "grammar/g5-46",
+   "commit": "e838092a0",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/grammar/g5-46.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_0185JPkzCFZBgsyJp5EzAx6Q",
+   "builder": "GR-BUILD / GR5-FIX2 / G5-TAIL seats",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T19:16Z",
+   "note": "Claude look, robot played to Done at both sizes; review docs/v2-gallery/reviews/rev-gr5b-1.json"
+  },
+  {
+   "lesson": "grammar/g5-47",
+   "commit": "e838092a0",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/grammar/g5-47.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_0185JPkzCFZBgsyJp5EzAx6Q",
+   "builder": "GR-BUILD / GR5-FIX2 / G5-TAIL seats",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T19:16Z",
+   "note": "Claude look, robot played to Done at both sizes; review docs/v2-gallery/reviews/rev-gr5b-1.json"
+  },
+  {
+   "lesson": "grammar/g5-48",
+   "commit": "e838092a0",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/grammar/g5-48.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_0185JPkzCFZBgsyJp5EzAx6Q",
+   "builder": "GR-BUILD / GR5-FIX2 / G5-TAIL seats",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T19:16Z",
+   "note": "Claude look, robot played to Done at both sizes; review docs/v2-gallery/reviews/rev-gr5b-1.json"
+  },
+  {
+   "lesson": "grammar/g5-49",
+   "commit": "e838092a0",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/grammar/g5-49.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_0185JPkzCFZBgsyJp5EzAx6Q",
+   "builder": "GR-BUILD / GR5-FIX2 / G5-TAIL seats",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T19:16Z",
+   "note": "Claude look, robot played to Done at both sizes; review docs/v2-gallery/reviews/rev-gr5b-1.json"
   }
  ]
 }
