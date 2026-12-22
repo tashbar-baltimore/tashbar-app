@@ -370,6 +370,20 @@
   "due": "2026-12-27"
  },
  {
+  "id": "M8-VERIFY-S1-FIX",
+  "sn": "Math",
+  "g": "8",
+  "m": "VERIFY (checks)",
+  "n": 2,
+  "ids": [
+   "g8-math/exp9",
+   "g8-math/nonlin9"
+  ],
+  "owner": "S1-FIX",
+  "rev": "WS6",
+  "due": "2026-12-26"
+ },
+ {
   "id": "M8-VERIFY-L68-REST",
   "sn": "Math",
   "g": "8",
@@ -411,12 +425,10 @@
   "sn": "Math",
   "g": "8",
   "m": "VERIFY (look)",
-  "n": 4,
+  "n": 2,
   "ids": [
    "g8-math/slope9",
-   "g8-math/line9",
-   "g8-math/exp9",
-   "g8-math/nonlin9"
+   "g8-math/line9"
   ],
   "owner": "S1-FIX",
   "rev": "WS6",

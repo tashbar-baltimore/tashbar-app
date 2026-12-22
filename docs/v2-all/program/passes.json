@@ -5665,14 +5665,16 @@
 "v2/app/g8-math/exp9.js"
 ],
 "play": {
-"at": "14ea5e0bc",
+"at": "af00fcd2a",
 "both": true,
 "stale": []
 },
 "rules": {
 "at": "2a7cf1caf",
-"ok": true,
-"stale": []
+"ok": false,
+"stale": [
+"v2/app/g8-math/exp9.js"
+]
 }
 },
 "g8-math/fn9": {
@@ -5713,14 +5715,16 @@
 "v2/app/g8-math/nonlin9.js"
 ],
 "play": {
-"at": "14ea5e0bc",
+"at": "af00fcd2a",
 "both": true,
 "stale": []
 },
 "rules": {
 "at": "2a7cf1caf",
-"ok": true,
-"stale": []
+"ok": false,
+"stale": [
+"v2/app/g8-math/nonlin9.js"
+]
 }
 },
 "g8-math/pyth9": {
