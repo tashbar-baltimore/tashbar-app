@@ -46,7 +46,7 @@ teach: [
  { label: 'the same', title: 'Watch me spell <em>comparison</em>.', parts: ['com', 'par', 'i', 'son'], notes: ['From <b>compare</b>.', 'Drop the e. The middle sound is i.'], end: 'com + par + i + son: comparison.' },
  { label: 'different', title: 'Now <em>difference</em>.', parts: ['dif', 'fer', 'ence'], notes: ['From <b>differ</b>: double f.', 'The ending is <b>ence</b>.'], end: 'dif + fer + ence: difference.' },
  { label: 'why', title: 'Now <em>because</em>.', parts: ['be', 'cause'], notes: ['Inside is <b>cause</b>.', 'Cause ends in a silent e.'], end: 'be + cause: because.' },
- { label: 'after', title: 'Now <em>consequence</em>.', parts: ['con', 'se', 'quence'], notes: ['The root <b>sequ</b>: follow.', 'It follows: what came after.'], end: 'con + se + quence: consequence.' }
+ { label: 'after', title: 'Now <em>consequence</em>.', parts: ['con', 'sequ', 'ence'], notes: ['The root <b>sequ</b>: follow.', 'It follows: what came after.'], end: 'con + sequ + ence: consequence.' }
 ],
 reteach: { way: 'One example of each', teach: [
  { title: 'Same and different.', parts: ['com', 'pare'], notes: ['Two balls: both are round. Compare.', 'One is red, one is blue. Contrast.'], end: 'Same: compare. Different: contrast.' },

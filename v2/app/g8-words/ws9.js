@@ -45,8 +45,8 @@ teach: [
  { label: 'ory', title: 'Now <em>memory</em>.', parts: ['mem', 'o', 'ry'], notes: ['Say <b>memorial</b>.', 'You hear or: memory ends in <b>ory</b>.'], end: 'mem + o + ry: memory.' }
 ],
 reteach: { way: 'Family word first', teach: [
- { title: 'Is there a whole word?', parts: ['scene', 'ry'], notes: ['Scenery: inside is scene.', 'Scene + ry: it ends in <b>ery</b>.'], end: 'A whole word inside: ery.' },
- { title: 'No whole word? Say the family word.', parts: ['his', 'to', 'ry'], notes: ['History: say historian.', 'You hear or: <b>ory</b>.'], end: 'Hear or: ory. Hear ar: ary.' } ] },
+ { title: 'Is there a word that ends in e?', parts: ['scene', 'ry'], notes: ['Scenery: inside is scene. It ends in e.', 'Scene + ry: it ends in <b>ery</b>.'], end: 'A word with e inside, + ry: ery.' },
+ { title: 'No such word? Say the family word.', parts: ['his', 'to', 'ry'], notes: ['History: say historian.', 'You hear or: <b>ory</b>.'], end: 'Hear or: ory. Hear ar: ary.' } ] },
 who: { kind: 'who', say: 'Who spelled the missing word right?', show: '<p class="spsent">Cars are made in a ___.</p>',
  opts: [ { name: 'Akiva', pic: '/pics/ws6-cast-akiva.webp', say: 'factory' }, { name: 'Eli', pic: '/pics/ws6-cast-eli.webp', say: 'factery' } ], right: 0, c: 'factary',
  why: 'Factor is spelled with or. <b>factory</b>.', pay: 'Akiva heard or!', hint: 'Say factor.' },
@@ -55,7 +55,7 @@ par: { who: 'Gavriel', pic: '/pics/ws6-sc-archive.webp', alt: 'The archive: two 
  text: 'We found an old box in the school archive. Inside was a card about the histery of our school. It was first a bakary. Then it was a factery. One card told of the bravary of a fireman. Another card was a memery of the first class. We will put the cards in the librery.',
  fix: [['histery', 'history'], ['bakary', 'bakery'], ['factery', 'factory'], ['bravary', 'bravery'], ['memery', 'memory'], ['librery', 'library']] },
 oops: { say: 'Yoni spelled dictionary as dictionery. Why is it wrong?', pic: '/pics/ws6-cast-yoni.webp', alt: 'Yoni',
- wrote: 'Look up the word in the <b>dictionery</b>.', opts: ['There is no whole word + ery. Like library, it ends in ary.', 'It is a whole word + ery: dictionery.', 'Like history, it ends in ory.'], right: 0, n: 'ary',
+ wrote: 'Look up the word in the <b>dictionery</b>.', opts: ['Diction does not end in e, so not ery. Like library, it ends in ary.', 'It is a whole word + ery: dictionery.', 'Like history, it ends in ory.'], right: 0, n: 'ary',
  why: 'dic + tion + ar + y: <b>dictionary</b>.', pay: 'ary!', w: 'dictionary' },
 done: { say: 'I can spell ary, ery and ory words!', pic: '/pics/ws6-sc-archive.webp', alt: 'The archive: two boys with flashlights by a cork board with four blank cards', home: 'Name a bakery, a library and a factory near you. Spell each one.' }
 });
