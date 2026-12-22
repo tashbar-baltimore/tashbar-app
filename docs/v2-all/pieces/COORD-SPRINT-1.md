@@ -97,9 +97,23 @@ Which tests need the three physical Chromebooks (everything else runs by robot):
 - **Dec 23-26:** B1 first (the biggest unblock), then B2 and B3 on the same engine. B4, B5 and B6 in parallel by their seats. B7 by L-23. Each batch is re-checked with its own regression before it counts.
 - **Dec 27-28:** a full regression (ledger, mistakes, game-mistakes, robot play of all core), a fresh review sample, the three Chromebooks, then Meir decides.
 
-## 6. Rules check on the never-counted rungs (running)
+## 6. Rules check on the never-counted rungs (done, 03:55 UTC)
 
-`audit.py` over the 96 never-counted pages at 1aa50f4a8 (G2ONLY = the 3a list; about 15 s a lesson). Results are added here when it finishes.
+Run: `audit.py` over the 96 never-counted pages at 1aa50f4a8 (robot G2ONLY = the 3a list, then `mk.py`, then the ledger, privately; nothing pushed to v2-all).
+- **95 of 96 played to Done**. `k-read/r11` did not: "no new question at check (1366px)". Owner WS1.
+- Ready on every check is **unchanged at 241**: every newly counted page fails at least one rule. Now the counts are real instead of "—".
+- The pictures column rose to 654 (Word Study K 42/46, Grade 3 28/28).
+
+What the newly counted pages fail, grouped (one repair for each group):
+
+| Group | Pages | Fails | One repair | Owner |
+|---|---|---|---|---|
+| Word Study Grades 3, 7, 8 (g3-words 28, g7-words 5, g8-words 12) | 45 | "practice ladder: 6 questions in 1 level (aim 5+ in 3)", and **no independent review yet** | **Rules-check question, not a lesson fault.** `g2-words/ws-unit.js` 286-289 makes the short try one level of 6 when its Snowline level is ready (Meir 12-20: "a short try of about 6 replaces the 18-question practice"). `audit.py` line 99 still asks for 3 levels when a game follows. Either audit.py drops the 3-level aim for a gamed short try, or the engine splits the 6 into 3 levels of 2; one line either way. COORD does not change a gate. | **J1/LEDGER** owns audit.py and decides; WS3/WS6 follow. Then **the fresh review of all 45** (the real blocker) |
+| Kindergarten reading (k-read, the 46 Word Study K rungs) | 45 | "teach (I do): 1 teaching screen (aim 2+)", no review; 8 also no earlier-lesson review; 3 pictures not from the library | the k-read engine's Watch me (one place) | **WS1** |
+| Grammar | 22 | no independent review | review only | B1's owner |
+| g1-words 2, reading 4, g3/g6/g8-math 1 each | 9 | no review (g1-words also no earlier-lesson review) | review only | their seats |
+
+So the biggest blocker in these groups is **about 120 independent reviews**, not building.
 
 ## 7. Capacity risk: Monday is at risk in Grammar and Reading
 
