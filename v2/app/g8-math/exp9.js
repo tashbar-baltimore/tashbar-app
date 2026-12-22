@@ -59,7 +59,7 @@
         why: 'The point moved ' + Math.abs(it.k) + ' places ' + (it.k > 0 ? 'left' : 'right') + ': <b>' + sg(it.k) + '</b>.' }; return it; },   /* REV-M8: he writes the power himself; the point alone is not the answer */
     pointSci0: function (small) { var dg = DG(), k = small ? -R(2, 5) : R(3, 8), d = dg.split(''), D, p0, at;
       if (k > 0) { D = d.concat(zeros(k + 1 - d.length)); p0 = D.length; at = 1; } else { D = zeros(-k).concat(d); p0 = 1; at = -k + 1; }
-      return pointAct({ dg: D, p0: p0, at: at, say: 'Make a number from 1 up to 10.', show: Bs(OUT(dg, k) + ' = ' + C(dg) + ' × 10' + SQ), short: 'point sci ' + OUT(dg, k), n: C(dg) + ' × 10' + SUP(k), k: k, out: OUT(dg, k), c: C(dg), pay: 'The point is in place!',
+      return pointAct({ dg: D, p0: p0, at: at, say: 'Put the point after the first digit.', show: Bs(OUT(dg, k)), short: 'point sci ' + OUT(dg, k), n: C(dg) + ' × 10' + SUP(k), k: k, out: OUT(dg, k), c: C(dg), pay: 'The point is in place!',
         why: 'The point goes after the first digit: ' + C(dg) + '. It moved ' + Math.abs(k) + ' places ' + (k > 0 ? 'left' : 'right') + ', so the power is <b>' + sg(k) + '</b>: ' + C(dg) + ' × 10' + SUP(k) + '.' }); },
     /* written out by moving the point (c: 1 for 10 below zero) */
     pointStd: function (c0, k0) { var c = c0 || R(2, 9), k = k0 || PV.pick([2, 3, 4, -1, -2]), D, p0, at, out = OUT(String(c), k).replace(/,/g, '');
@@ -109,15 +109,15 @@
         why: a + ' ÷ ' + b + ' = ' + q + '. ' + P(10, p) + ' ÷ ' + P(10, s) + ' = ' + P(10, p - s) + '. ' + q + ' × ' + Math.pow(10, p - s) + ' = <b>' + q * Math.pow(10, p - s) + '</b>.' }; }
   };
   var LEVELS = [   /* 12 of 18 move the point in the sky (S1) */
-    { name: 'Level 1: the power rules', n: 2, gen: function (k) { return [I.val, function () { return I.rule(0); }, I.pointLow, function () { return I.rule(1); }, I.same, I.pointLow][k](); } },
-    { name: 'Level 2: scientific notation', n: 2, gen: function (k) { return [I.pointSci, I.pointStd, function () { return I.pointSci(1); }, I.pointStd, I.pointLow, I.pointSci][k](); } },
-    { name: 'Level 3: work with big and small', n: 2, gen: function (k) { return [I.mul, function () { return I.pointSci(1); }, I.times, I.pointStd, function () { return I.rule(2); }, I.pointSci][k](); } }
+    { name: 'Level 1: the power rules', n: 2, gen: function (k) { return [function () { return I.rule(0); }, function () { return I.rule(1); }, I.pointLow, function () { return I.rule(1); }, I.same, I.pointLow][k](); } },
+    { name: 'Level 2: power of a power, 0 and below', n: 2, gen: function (k) { return [function () { return I.rule(2); }, I.low, function () { return I.pointSci(1); }, I.pointStd, I.pointLow, I.pointSci][k](); } },
+    { name: 'Level 3: scientific notation', n: 2, gen: function (k) { return [I.pointSci, function () { return I.pointSci(1); }, I.times, I.pointStd, function () { return I.rule(2); }, I.pointSci][k](); } }
   ];
-  var checkSet = function () { return [I.rule(0), I.pointSci(), I.pointStd(), function () { return I.pointSci(1); }(), I.pointLow(), I.pointStd()]; };   /* 5 of 6 in the sky; mul and times stay in Level 3 */
+  var checkSet = function () { return [I.rule(0), I.rule(2), I.low(), I.pointSci(), I.rule(1), function () { return I.pointSci(1); }()]; };   /* REV-M8 round 3: every way taught is asked */   /* 5 of 6 in the sky; mul and times stay in Level 3 */
   var S = [], box = { stars: 1 };
   S.push({ id: 'hook', sec: 'warm', label: 'The moon', run: function (sc) {
     PV.show(sc, STAGE.say('Kiddush <em>Levana</em>!') + '<div class="scene"><img src="' + PIC.scene + '" alt="' + PIC.alt + '"><div class="side">' +
-      '<p>Eli looks up at the moon.</p><p>It is about 384,000 km away.</p><p>Big books write it short: 3.84 × 10⁵ km.</p><p>What does 10⁵ mean?</p></div></div>');
+      '<p>Eli looks up at the moon.</p><p>It is about 384,000 km away.</p><p>We can write it short: 3.84 × 10⁵ km.</p><p>What does 10⁵ mean?</p></div></div>');
     PV.next('Let\'s find out');
   } });
   S.push({ id: 'hookb', sec: 'warm', label: 'The moon', run: function (sc) {
@@ -130,34 +130,40 @@
   S.push({ id: 'review2', sec: 'warm', label: 'Warm-up', run: function (sc) {
     PV.ask(sc, { kind: 'pad', n: 4500, max: 4, say: 'Warm-up! Times 1000.', show: Bs('4.5 × 1000 = ' + Q), short: '4.5 × 1000', why: 'The point moves 3 places right: <b>4500</b>.' }, 'learn', PV.go);
   } });
+  /* REV-M8 round 3 (TEACH-PRACTICE-DEEPEN 1b): each way is shown, then tried together right away, one way at a time */
   S.push({ id: 'teach1', sec: 'learn', label: 'Learn: a power', run: function (sc) {
     G4.worked(sc, 'A power is <em>times again and again</em>.', [Bs('2⁵'), Bs('2 × 2 × 2 × 2 × 2'), Bs('2⁵ = 32')],
       ['2 is the base. 5 is the power.', 'Five 2s, times each other.', '4, 8, 16, 32.'], 'The power says how many times.');
   } });
+  S.push({ id: 'we0', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Times it again and again.', false]; PV.ask(sc, I.val(), 'learn', PV.go); } });
   S.push({ id: 'teach2', sec: 'learn', label: 'Learn: the power rules', run: function (sc) {
     G4.worked(sc, 'Same base? Times <em>adds</em> the powers.', [Bs('3⁴ × 3²'), Bs('(3 × 3 × 3 × 3) × (3 × 3)'), Bs('3⁶')],
       ['Both have base 3.', 'Four 3s and two more 3s.', 'Six 3s: 4 + 2 = 6.'], 'Times: add the powers.');
   } });
+  S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Same base: times adds.', false]; PV.ask(sc, I.rule(0), 'learn', PV.go); } });
   S.push({ id: 'teach3', sec: 'learn', label: 'Learn: ÷ and power of a power', run: function (sc) {
     G4.worked(sc, '÷ <em>takes away</em>. A power of a power <em>multiplies</em>.', [Bs('5⁶ ÷ 5² = 5⁴'), Bs('(2³)²'), Bs('2³ × 2³ = 2⁶')],
       ['÷ takes away the powers: 6 − 2 = 4.', 'Two lots of 2³.', 'Add: 3 + 3. Or multiply: 3 × 2 = 6.'], '÷: take away. Power of a power: multiply.');
   } });
+  S.push({ id: 'weD', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['÷: take away the powers.', true]; PV.ask(sc, I.rule(1), 'learn', PV.go); } });
+  S.push({ id: 'weP', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['A power of a power: multiply.', true]; PV.ask(sc, I.rule(2), 'learn', PV.go); } });
   S.push({ id: 'teach4', sec: 'learn', label: 'Learn: 0 and below', run: function (sc) {
     G4.worked(sc, 'Each step down is <em>÷ 10</em>.', [Bs('10² = 100. 10¹ = 10'), Bs('10⁰ = 1'), Bs('10⁻¹ = 0.1. 2⁻³ = 1 ÷ 8')],
       ['Down one power: ÷ 10.', '10 ÷ 10 = 1. Power 0 is always 1.', 'Below zero: 1 ÷ the power.'], 'Power 0 is 1. A minus power is 1 ÷ it.');
   } });
-  S.push({ id: 'teach5', sec: 'learn', label: 'Learn: scientific notation', run: function (sc) {
-    G4.worked(sc, 'Big and small: <em>scientific notation</em>.', [Bs('384,000'), Bs('3.84 × 10⁵'), Bs('0.0007 = 7 × 10⁻⁴')],
-      ['A big number with many zeros.', 'Put the point after 3: 5 places left.', 'Small: the point moves right, so minus.'], 'From 1 up to 10, times a power of 10.');
+  S.push({ id: 'weL', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Power 0 is 1. A minus power is 1 ÷ it.', true]; PV.ask(sc, I.low(), 'learn', PV.go); } });
+  S.push({ id: 'teach5', sec: 'learn', label: 'Watch me: scientific notation', run: function (sc) {
+    PV.playDemo(sc, 'Write <em>384,000</em> with a power of 10.', pointAct({ dg: ['3', '8', '4', '0', '0', '0'], p0: 6, at: 1, say: '', show: Bs('384,000'), short: 'demo 384,000', n: '3.84 × 10⁵', pay: '', why: '' }), [
+      { line: 'The point is at the end: 384,000.', wait: 1600 },
+      { line: 'I move it left, to just after the 3.', sel: '#ptL', times: 5 },
+      { line: '3.84 is from 1 up to 10. The point moved 5 places: <b>3.84 × 10⁵</b>.', mark: '#ptk', wait: 2400 }]);
   } });
-  S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Same base: times adds.', false]; PV.ask(sc, I.rule(0), 'learn', PV.go); } });
   S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['From 1 up to 10, then the power.', true];
     PV.ask(sc, { kind: 'who', say: '0.0005 in scientific notation?', show: Bs('0.0005'),
       opts: [{ name: 'Avrumi', say: 'It is 5 × 10⁴. Four places.', pic: PIC.avrumi }, { name: 'Dovid', say: 'It is 5 × 10⁻⁴. Small, so minus.', pic: PIC.dovid }, { name: 'Binyamin', say: 'It is 0.5 × 10⁻³. The same number.', pic: PIC.binyamin }], right: 1,
       why: 'The point moves 4 places right: <b>5 × 10⁻⁴</b>. 0.5 is less than 1, so Binyamin\'s is not scientific.', pay: 'Dovid is right!' }, 'learn', PV.go);
   } });
-  S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Count the places the point moves.', true]; PV.ask(sc, I.sci(), 'learn', PV.go); } });
-  S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Times the first parts. Add the powers.', true]; PV.ask(sc, I.mul(), 'learn', PV.go); } });
+  S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Put the point after the first digit.', true]; PV.ask(sc, I.pointSci(), 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
   /* REV-M8 round 2 (TEACH-PRACTICE-DEEPEN 1b): the Sky Bridges follows, so no big moment, What went wrong or mixed review: the short try, then the check */
   G4.checkScreen(S, checkSet, box);

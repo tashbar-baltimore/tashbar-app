@@ -53,7 +53,10 @@
     nextPt: function (t) { var k = t === undefined ? R(0, 2) : t, y = smallYs(k), st = [y[1] - y[0], y[2] - y[1]];
       var w = k < 2 ? 'The same step, ' + sg(st[0]) + ', each time: ' + y[2] + (st[0] < 0 ? ' − ' + (-st[0]) : ' + ' + st[0]) + ' = <b>' + y[3] + '</b>. Linear.'
         : y[0] === 0 ? 'Steps 1, then 3, then 5 (x × x): 4 + 5 = <b>9</b>. Not linear.' : 'It doubles: 4 × 2 = <b>8</b>. Not linear.';
-      return onFloor({ pts: [[0, y[0], ''], [1, y[1], ''], [2, y[2], '']], at: [3, y[3]], say: k < 2 ? 'Lay the next mat, at x = 3.' : (y[0] === 0 ? 'y = x × x. Lay the next mat, at x = 3.' : 'y doubles each time. Lay the next mat, at x = 3.'), show: TAB([0, 1, 2, 3], [y[0], y[1], y[2], '?']), short: 'next pt ' + y.join(',')   /* REV-M8: a bending table says its rule (1, 2, 4 could go on to 7 or 8) */, why: w, pay: '(3, ' + y[3] + ')!' }); },
+      var pt = onFloor({ pts: [[0, y[0], ''], [1, y[1], ''], [2, y[2], '']], at: [3, y[3]], say: k < 2 ? 'Lay the next mat, at x = 3.' : (y[0] === 0 ? 'y = x × x. Lay the next mat, at x = 3.' : 'y doubles each time. Lay the next mat, at x = 3.'), show: TAB([0, 1, 2, 3], [y[0], y[1], y[2], '?']), short: 'next pt ' + y.join(','), why: w, pay: '(3, ' + y[3] + ')!' });
+      /* REV-M8 round 3: he tells linear from not linear first (the skill); then lays the mat */
+      return { kind: 'pick', say: 'Look at the steps. Is it linear?', show: TAB([0, 1, 2], [y[0], y[1], y[2]]), opts: ['Linear: the same step each time', 'Not linear: the steps change'], right: k < 2 ? 0 : 1, n: k < 2 ? 'linear' : 'not linear', short: 'lin? ' + y.slice(0, 3).join(','),
+        why: 'The steps: ' + sg(st[0]) + ', ' + sg(st[1]) + '. ' + (k < 2 ? 'The same: <b>linear</b>.' : 'They change: <b>not linear</b>.'), then: pt }; },
     /* two points of a straight line: lay the third so it stays straight */
     keepLine: function () { var k = R(0, 1), y = smallYs(k);
       return onFloor({ pts: [[0, y[0], ''], [1, y[1], '']], at: [3, y[3]], say: 'Keep it straight. Lay the mat at x = 3.', show: tell('A straight line goes the same step each time.'), short: 'keep ' + y.join(','), pay: 'Straight!',
@@ -122,34 +125,36 @@
   S.push({ id: 'review2', sec: 'warm', label: 'Warm-up', run: function (sc) {
     PV.ask(sc, { kind: 'pad', n: 3, max: 2, neg: true, say: 'Warm-up! What is the slope?', show: Bs('(1, 5) and (4, 14)'), short: 'slope (1,5)(4,14)', why: '(14 − 5) ÷ (4 − 1) = 9 ÷ 3 = <b>3</b>.' }, 'learn', PV.go);
   } });
+  /* REV-M8 round 3 (TEACH-PRACTICE-DEEPEN 1b): each way is shown, then tried together right away, one way at a time */
   S.push({ id: 'teach1', sec: 'learn', label: 'Learn: the same step', run: function (sc) {
     G4.worked(sc, 'Linear: the <em>same step</em> each time.', [TAB([1, 2, 3, 4], [5, 8, 11, 14]), Bs('+3, +3, +3'), Bs('y = 3x + 2: linear')],
       ['x goes up by 1 each time.', 'y goes up by 3 each time.', 'The same step: a straight line.'], 'Equal steps: linear.');
   } });
-  S.push({ id: 'teach2', sec: 'learn', label: 'Learn: steps that change', run: function (sc) {
-    G4.worked(sc, 'Not linear: the steps <em>change</em>.', [TAB([1, 2, 3, 4], [1, 4, 9, 16]), Bs('+3, +5, +7'), Bs('y = x²: not linear')],
-      ['The tiles: side × side.', 'The steps grow: 3, then 5, then 7.', 'It goes up, but not the same each time.'], 'Steps that change: not linear.');
-  } });
-  S.push({ id: 'teach3', sec: 'learn', label: 'Learn: the graph', run: function (sc) {
-    G4.worked(sc, 'A linear graph is <em>straight</em>.', [GRID([[0, 2], [1, 4], [2, 6], [3, 8]]), GRID([[0, 0], [1, 1], [2, 4], [3, 9]]), GRID([[0, 1], [1, 2], [2, 4], [3, 8]])],
-      ['y = 2x + 2: the dots sit on a straight line.', 'y = x²: the dots bend up.', 'Doubling, 1, 2, 4, 8: it bends too.'], 'Straight: linear. Bends: not linear.');
-  } });
-  S.push({ id: 'teach4', sec: 'learn', label: 'Learn: the rule', run: function (sc) {
-    G4.worked(sc, 'Linear rules: <em>y = mx + b</em>.', [Bs('y = 5x − 1'), Bs('y = x² + 3'), Bs('y = 2ˣ. y = 12 ÷ x')],
-      ['mx + b: linear.', 'x × x: not linear.', 'A power of x, or ÷ x: not linear.'], 'Only mx + b is linear.');
-  } });
+  S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Find each step. Are they the same?', false]; PV.ask(sc, I.table(0), 'learn', PV.go); } });
   S.push({ id: 'teach5', sec: 'learn', label: 'Learn: down is linear too', run: function (sc) {
     G4.worked(sc, 'The same step <em>down</em> is linear too.', [TAB([1, 2, 3, 4], [20, 16, 12, 8]), Bs('−4, −4, −4'), Bs('y = −4x + 24')],
       ['y goes down as x goes up.', 'The same step each time: −4.', 'A minus slope: linear, going down.'], 'The same step, up or down: linear.');
   } });
-  S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Find each step. Are they the same?', false]; PV.ask(sc, I.table(), 'learn', PV.go); } });
+  S.push({ id: 'weDn', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['The same step down is linear too.', true]; PV.ask(sc, I.table(1), 'learn', PV.go); } });
+  S.push({ id: 'teach2', sec: 'learn', label: 'Learn: steps that change', run: function (sc) {
+    G4.worked(sc, 'Not linear: the steps <em>change</em>.', [TAB([1, 2, 3, 4], [1, 4, 9, 16]), Bs('+3, +5, +7'), Bs('y = x²: not linear')],
+      ['The tiles: side × side.', 'The steps grow: 3, then 5, then 7.', 'It goes up, but not the same each time.'], 'Steps that change: not linear.');
+  } });
   S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['Look at the steps, not just up.', true];
     PV.ask(sc, { kind: 'who', say: '3, 6, 12, 24. Linear?', show: TAB([1, 2, 3, 4], [3, 6, 12, 24]),
       opts: [{ name: 'Binyamin', say: 'Linear. It goes up each time.', pic: PIC.binyamin }, { name: 'Avrumi', say: 'Not linear. Steps 3, 6, 12 change.', pic: PIC.avrumi }, { name: 'Tzvi', say: 'Linear. The step is 3.', pic: PIC.tzvi }], right: 1,
       why: 'Steps 3, 6, 12 are not the same. It doubles: <b>not linear</b>.', pay: 'Avrumi is right!' }, 'learn', PV.go);
   } });
+  S.push({ id: 'teach3', sec: 'learn', label: 'Learn: the graph', run: function (sc) {
+    G4.worked(sc, 'A linear graph is <em>straight</em>.', [GRID([[0, 2], [1, 4], [2, 6], [3, 8]]), GRID([[0, 0], [1, 1], [2, 4], [3, 9]]), GRID([[0, 1], [1, 2], [2, 4], [3, 8]])],
+      ['y = 2x + 2: the dots sit on a straight line.', 'y = x²: the dots bend up.', 'Doubling, 1, 2, 4, 8: it bends too.'], 'Straight: linear. Bends: not linear.');
+  } });
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Straight, or does it bend?', true]; PV.ask(sc, I.graph(), 'learn', PV.go); } });
-  S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Find the steps. What is the next step?', true]; PV.ask(sc, I.next(2), 'learn', PV.go); } });
+  S.push({ id: 'teach4', sec: 'learn', label: 'Learn: the rule', run: function (sc) {
+    G4.worked(sc, 'Linear rules: <em>y = mx + b</em>.', [Bs('y = 5x − 1'), Bs('y = x² + 3'), Bs('y = 2ˣ. y = 12 ÷ x')],
+      ['mx + b: linear.', 'x × x: not linear.', 'A power of x, or ÷ x: not linear.'], 'Only mx + b is linear.');
+  } });
+  S.push({ id: 'weR', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Only mx + b is linear.', true]; PV.ask(sc, I.rule(), 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
   /* REV-M8 round 2 (TEACH-PRACTICE-DEEPEN 1b): the Sky Bridges follows, so no big moment, What went wrong or mixed review: the short try, then the check */
   G4.checkScreen(S, checkSet, box);
