@@ -28,7 +28,7 @@ export function look(o = {}) {
     renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.08;
     scene.fog.near = 70; scene.fog.far = 560;
     /* 1. the valley: columns across the track (dense near it), a row every 2 samples */
-    const OFFS = [-300, -190, -120, -75, -46, -28, -17, -11, -(ROAD + 3), ROAD + 3, 11, 17, 28, 46, 75, 120, 190, 300];
+    const OFFS = [-260, -110, -50, -22, -11, -(ROAD + 3), ROAD + 3, 11, 22, 50, 110, 260];
     const stretch = (i0, i1, url) => {
       const pos = [], uv = [], col = [], idx = []; let rows = 0;
       for (let i = i0; i <= i1; i += 2) { const s = i * DZ; rows++;
@@ -65,20 +65,22 @@ export function look(o = {}) {
       const at = (s, off, up = 0) => { const a = C.at(s); return [a.x + Math.cos(a.h) * off, ground(C, s, off, ROAD) + up, -s + Math.sin(a.h) * off]; };
       const rnd = (k) => { const x = Math.sin(k * 127.1) * 43758.5453; return x - Math.floor(x); };
       /* lanterns on both shoulders, every 32 units */
-      const lanterns = []; for (let s = 20; s < C.len; s += 32) [-1, 1].forEach((sd) => { const p = at(s, sd * (ROAD + 2.1)); lanterns.push([p[0], p[1], p[2], -C.at(s).h, 1.1]); });
+      const lanterns = []; for (let s = 20; s < C.len; s += 44) [-1, 1].forEach((sd) => { const p = at(s, sd * (ROAD + 2.1)); lanterns.push([p[0], p[1], p[2], -C.at(s).h, 1.1]); });
       place(lan, lanterns, 200);
       /* trees by stretch: snowy pines high up, green pines low down; rocks in the canyon */
       const tS = [], tG = [], rk = [];
-      for (let s = 10, k = 0; s < C.len + 200; s += 5, k++) { const th = C.at(Math.min(s, C.len - 1)).theme, sd = rnd(k) < 0.5 ? -1 : 1, off = sd * (ROAD + 6 + rnd(k + 7) * 70), p = at(Math.min(s, C.len - 1), off);
+      for (let s = 10, k = 0; s < C.len + 200; s += 9, k++) { const th = C.at(Math.min(s, C.len - 1)).theme, sd = rnd(k) < 0.5 ? -1 : 1, off = sd * (ROAD + 6 + rnd(k + 7) * 70), p = at(Math.min(s, C.len - 1), off);
         const q = [p[0], p[1] - 0.3, p[2], rnd(k + 3) * 6, 1.1 + rnd(k + 5) * 1.6];
         if (th === 'canyon') rk.push([q[0], q[1], q[2], q[3], 1.5 + rnd(k + 9) * 3.5]); else if (th === 'meadow') tG.push(q); else tS.push(q); }
-      place(pineS, tS, 320); place(pine, tG, 240); place(rock, rk, 120);
+      const lv = Q && Q.q >= 0 ? Q.q : 2, k3 = [0.34, 0.67, 1][lv] || 1;
+      place(pineS, tS, n(160 * k3)); place(pine, tG, n(130 * k3)); place(rock, rk, n(60 * k3));
       /* rocks on the track: the ones race-loop plays (ctx.ROCKS) */
       place(rock, ctx.ROCKS.map((r) => { const a = C.at(r.s); return [a.x + Math.cos(a.h) * r.off, a.y + r.off * a.bank, -r.s + Math.sin(a.h) * r.off, r.s, 1.5]; }), 80);
       /* far mountains, both sides, a little nearer in the high stretches */
       const mS = [], mG = []; for (let s = -200, k = 0; s < C.len + 600; s += 110, k++) [-1, 1].forEach((sd) => { const off = sd * (420 + rnd(k * 2 + (sd > 0)) * 300), a = C.at(clamp(s, 0, C.len - 1));
         const p = [a.x + Math.cos(a.h) * off, a.y - 30 - rnd(k) * 15, -s + Math.sin(a.h) * off, rnd(k + 1) * 6, 22 + rnd(k + 2) * 30]; (s < C.len * 0.55 ? mS : mG).push(p); });
-      place(peakS, mS, 90); place(peak, mG, 90);
+      /* far mountains: the painted sky panorama does this (Dot's game-race-pano-* when they come); models only when asked */
+      if (o.peakModels) { place(peakS, mS, 40); place(peak, mG, 40); }
       /* clouds, high */
       const cl = []; for (let k = 0; k < 26; k++) { const s = rnd(k + 40) * (C.len + 400), a = C.at(clamp(s, 0, C.len - 1)), off = (rnd(k + 60) - 0.5) * 500; cl.push([a.x + off, a.y + 55 + rnd(k + 80) * 45, -s, rnd(k) * 6, 4 + rnd(k + 90) * 5]); }
       cloudsMesh = place(cloud, cl, 26);
@@ -87,7 +89,7 @@ export function look(o = {}) {
       place(house, hs, 14);
       if (shul) { const m = shul.clone(); m.scale.setScalar(o.shulScale || 4.2); m.position.set(ea.x, ea.y - 0.3, -(end + 70)); m.rotation.y = -ea.h; m.traverse((x) => { if (x.isMesh) { x.material = x.material.clone(); x.material.fog = false; } }); scene.add(m); L.shul = m; }
       if (gate) { const m = gate.clone(), b = new THREE.Box3().setFromObject(gate), w = b.max.x - b.min.x || 1; m.scale.setScalar((2 * ROAD + 2.4) / w); m.position.set(ea.x, ea.y, -(end - 4)); m.rotation.y = -ea.h; scene.add(m); }
-      L.stats.props = { lanterns: lanterns.length, snowPines: Math.min(320, tS.length), pines: Math.min(240, tG.length), rocks: Math.min(120, rk.length), peaks: mS.length + mG.length, clouds: cl.length, houses: hs.length };
+      L.stats.props = { lanterns: lanterns.length, snowPines: Math.min(n(160 * k3), tS.length), pines: Math.min(n(130 * k3), tG.length), rocks: Math.min(n(60 * k3), rk.length), peaks: o.peakModels ? 80 : 0, clouds: cl.length, houses: hs.length };
     });
     /* 4. the boost trail: a ribbon from the back of his kart (gold after a right answer, faint dust otherwise) */
     const N = 34, tp = new Float32Array(N * 2 * 3), ta = new Float32Array(N * 2), ti = [];
