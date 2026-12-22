@@ -121,3 +121,6 @@ immersive and replayable: fast movement, academic decisions, humor, suspense, ag
   until the first miss), the 56-minute jobs (lesson max 55). Then a person look at 1366 and phone, and a real Chromebook frame rate.
 - Playable (board, rebuilt from claude/v2-all every half hour): https://tashbar-learning-v2--board-att1d7su.web.app/games/cable-car/index.html?skill=MATH.MEAS.L04.07&lv=T1,T2,T3&from=lesson
   (units: `?skill=MATH.MEAS.L05.01&lv=U1,U2&from=lesson`, two-part: `?skill=MATH.MEAS.L05.02&lv=U3,U4,U5&from=lesson`).
+- **12-22 later: rev4 item 8 (progress he keeps) in part:** every stop he finishes sends a postcard of its own place (its painting, no new
+  art). The end card shows the trip's postcards (new ones flip in with "New!", "2 new postcards for your trip!"); the map keeps them all
+  ("Postcards: 2 of 9", the missing ones blank). Looked at 1366 and 390 (end card, map). Still open for 8: a trip clock toward 6:45.

@@ -44,13 +44,15 @@ All six must-fixes done the same day:
 Should-fix taken: **the look-alike to skip** (FOCUS-TRAINING) is now the channel (`channel.js`): after he is steady (4 of his first 5 locks first try), every second lock the boat runs a channel; three buoys float down: one is his number in another true form (0.81 = 81/100, 0.810, 81%), two are its real slips (digits swapped, point moved right or left, the item's own slip); he steers (arrows, A/D, 1-3, or a tap). The pressure (buoy speed 3.6/3.0/2.4 s) moves every 3 channels toward about 8 of 10; a wrong buoy is a soft bump and one line why; no money in the channel; "Channel buoys: on/off" on the map (FOCUS rule 3); Calm turns it off. The test checks every channel's buoys are true (1,609 channels).
 
 ## Checks
-- `node v2/tests/harbour.js`: 5 ok, 0 fail (bank 4500 items, channel 1609, map 6/6, whole stretch at 1366 T2 and 390 K1).
+- `node v2/tests/harbour.js`: 5 ok, 0 fail (rerun after these two) (bank 4500 items, channel 1609, map 6/6, whole stretch at 1366 T2 and 390 K1).
 - Looked at 1366 and 390 (simulated, SwiftShader): T2 read and fill, N1 storm with a miss and the last light, the top. Chromebook FPS: not measured yet (Dot).
 
+## Done after review 1 (ingredients 2 and 8)
+- **Harder inside a run:** each lock picks from 5 fresh items by `hard()` (places, a named trap, typing, fine marks, size): locks 1-4 the plainest, 5-8 the middle, 9-12 the hardest; review locks and "one more like it" are left as they are.
+- **A typed answer moves the world:** on pad levels the water rises to the number he typed on a gauge sized to the answer (0-1, 2, 5, 10, 20 or 50, real tenth marks), so 3.6 for 36 stands ten times too low beside the gold mark and 3.3 for 0.33 runs over the top ("Way over the top!").
+
 ## Next step
-1. Ingredient 2 (3): a run that gets harder inside it (locks 1-4 plain numbers, 5-8 the lesson's named trap, 9-12 the hardest form).
-2. Ingredient 8 (3): on pad levels the typed answer moves the world (the price is the crane's load mark; the quotient sets the water).
-3. Then a fresh review 2 (another seat), a person look at 1366 and phone, and a Chromebook FPS.
+1. a fresh review 2 (another seat), a person look at 1366 and phone, and a Chromebook FPS.
 
 ## Open
 - Real Chromebook FPS (target 45+, never under 30).
