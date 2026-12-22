@@ -9301,12 +9301,12 @@
 "v2/app/grammar/g6-10.js"
 ],
 "play": {
-"at": "dca802540",
+"at": "c281f7846",
 "both": true,
 "stale": []
 },
 "rules": {
-"at": "fc2488930",
+"at": "6cccafb5a",
 "ok": true,
 "stale": []
 }
@@ -9353,12 +9353,12 @@
 "v2/app/grammar/g6-13.js"
 ],
 "play": {
-"at": "dca802540",
+"at": "c281f7846",
 "both": true,
 "stale": []
 },
 "rules": {
-"at": "ed6447eed",
+"at": "6cccafb5a",
 "ok": true,
 "stale": []
 }
@@ -9489,12 +9489,12 @@
 "v2/app/grammar/g6-20.js"
 ],
 "play": {
-"at": "dca802540",
+"at": "c281f7846",
 "both": true,
 "stale": []
 },
 "rules": {
-"at": "46782305d",
+"at": "6cccafb5a",
 "ok": true,
 "stale": []
 }
@@ -9857,16 +9857,14 @@
 "v2/app/grammar/g6-4.js"
 ],
 "play": {
-"at": "dca802540",
+"at": "c281f7846",
 "both": true,
 "stale": []
 },
 "rules": {
-"at": "bc18a41d5",
+"at": "6cccafb5a",
 "ok": true,
-"stale": [
-"v2/app/grammar/g6-4.js"
-]
+"stale": []
 }
 },
 "grammar/g6-40": {
@@ -9893,16 +9891,14 @@
 "v2/app/grammar/g6-5.js"
 ],
 "play": {
-"at": "dca802540",
+"at": "c281f7846",
 "both": true,
 "stale": []
 },
 "rules": {
-"at": "bc18a41d5",
+"at": "6cccafb5a",
 "ok": true,
-"stale": [
-"v2/app/grammar/g6-5.js"
-]
+"stale": []
 }
 },
 "grammar/g6-6": {
@@ -9969,16 +9965,14 @@
 "v2/app/grammar/g6-9.js"
 ],
 "play": {
-"at": "dca802540",
+"at": "c281f7846",
 "both": true,
 "stale": []
 },
 "rules": {
-"at": "fc2488930",
+"at": "6cccafb5a",
 "ok": true,
-"stale": [
-"v2/app/grammar/g6-9.js"
-]
+"stale": []
 }
 },
 "k-read/r1": {
