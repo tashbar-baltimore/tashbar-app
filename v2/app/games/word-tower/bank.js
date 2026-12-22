@@ -409,6 +409,16 @@
       ['line', 'Abba smiled. A sofer writes with a quill. Writing a Torah takes about a year.', 'Tap the sentence that is only in the story.', 'Abba smiled.', 'Feelings are <b>only in the story</b>.'],
       ['pick', '', 'Why read them side by side?', ['the facts explain the story', 'they are the very same text', 'both are made up']
 , '<b>The facts explain the story.</b>']
+    ] },
+    { id: 'R8-5', skill: 'RDG.L08.05', lesson: 'reading/r8-5', name: 'Check-round skills', items: [
+      ['pick', '', 'What do you read first?', ['the question', 'the answer choices', 'the last line of the text'], 'First, read <b>the question</b>.'],
+      ['word', 'The sofer read every word slowly. One letter had cracked in two.', 'Read again. Tap what the letter did.', ['cracked'], 'It had <b>cracked</b> in two.'],
+      ['pick', 'The text says: He read every word slowly.', 'Which choice is surely wrong?', ['he read it very fast', 'he read every word', 'he read slowly'], 'Fast is <b>the opposite</b> of slowly.'],
+      ['pick', '', 'What makes a choice surely wrong?', ['not in the text, or the opposite', 'it is short', 'it is the first one you see on the page'], 'Not in the text, or <b>the opposite</b>.'],
+      ['line', 'Binyamin carried each mezuzah in a soft cloth bag. He put the new one on the right side.', 'Tap the line that tells where it went.', 'He put the new one on the right side.', 'Where: <b>on the right side</b> of the door.'],
+      ['pick', '', 'A question is too hard. What do you do?', ['skip it and come back', 'stop the whole test and go home', 'pick the longest one'], '<b>Skip it and come back</b> at the end.'],
+      ['word', 'A cracked letter in a mezuzah cannot be fixed. The family bought a new one.', 'Tap the word that answers: fixed or not?', ['cannot'], 'It <b>cannot</b> be fixed.'],
+      ['pick', '', 'Which is the best order?', ['read, read again, cross out, choose', 'choose, then read', 'cross out first, then read the question, then the text'], '<b>Read, read again, cross out, choose.</b>']
     ] }
   ];
   var BY = {};

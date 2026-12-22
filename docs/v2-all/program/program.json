@@ -4155,11 +4155,11 @@
      },
      {
       "skill": "Check round skills: read, read again, cross out, choose",
-      "lesson": "",
+      "lesson": "/reading/r8-5.html",
       "source": "her test-taking card (DAHBgC0pQI0): read, read again, cross out what is surely wrong, then choose",
       "code": "RDG.L08.05",
       "game": "The Word Tower (key words)",
-      "status": "planned: RD (her reading ladder)",
+      "status": "built: RD-BUILD-78 2026-12-22 (draft, review asked)",
       "family": "her reading ladder"
      }
     ]

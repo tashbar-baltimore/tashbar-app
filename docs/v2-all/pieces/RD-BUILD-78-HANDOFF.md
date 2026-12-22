@@ -42,6 +42,8 @@ RDG.L07.01-05 and RDG.L08.01-05. Reviewer: RD-FIX (a fresh reviewer agent that d
 - 2026-12-22: r8-2 built (explain a quote, The Short List, Don Yitzchak Abarbanel): mistakes 0, robot 0 fails at 1366 and 390, game floor R8-2 clean. Tool: scratchpad longest.js lists picks whose right answer is the longest (M7c); run it before mistakes.js.
 - 2026-12-22: r8-3 built (history through a novel, The Road From Toledo, our own historical fiction beside a history-book box): mistakes 0, robot 0 fails at 1366 and 390, game floor R8-3 clean. Shared layout note for the stage owners: a 4-card sort with a text box runs past 768 px at 1366 (Check below the fold), in every lesson with a sort.
 - 2026-12-22: r8-4 built (nonfiction and story side by side: How a Sefer Torah Is Written + One Letter, Avrumi and his Abba the sofer): mistakes 0, robot 0 fails at 1366 and 390, game floor R8-4 clean.
+- 2026-12-22: r8-5 built (check-round skills, The Mezuzah Check): mistakes 0, robot 0 fails at 1366 and 390, game floor R8-5 clean. ALL 10 Grades 7-8 rungs built.
+- FLAG for the art library owner: art/pics/mezuzah-klaf-shema.webp is a photo of real parshiyos of Shema, so it shows the Divine Name (picture rules, HANDOFF-PICS). 1.0 uses it (LK.MSH.L08.02). r8-5 does not use it.
 
 ## Next step
-- r8-5 (RDG.L08.05, check-round skills: her test-taking card: read, read again, cross out what is surely wrong, then choose; skip and come back). Fresh review of r7-1..r7-5, r8-1..r8-4 by RD-FIX still asked.
+- All 10 built. Next: the fresh review by RD-FIX of r7-1..r7-5 and r8-1..r8-5 (scores into docs/v2-gallery/reviews/rd-build-78-*.json); fix every note, replay at both sizes, record the play. When orders R78-1 and R78-2 arrive (Art Inbox, issue #1489): check, add to art/ with catalog rows, set them as the scene pic in r7-1, r7-2, r8-1, replay.
