@@ -1893,11 +1893,9 @@
 "v2/app/g3-math/est2.js"
 ],
 "play": {
-"at": "80bfdea94",
+"at": "5aea57f44",
 "both": true,
-"stale": [
-"v2/app/g3-math/est2.js"
-]
+"stale": []
 },
 "rules": {
 "at": "513c6adaf",
@@ -1913,7 +1911,7 @@
 "v2/app/g3-math/frac3a.js"
 ],
 "play": {
-"at": "80bfdea94",
+"at": "5aea57f44",
 "both": true,
 "stale": []
 },
@@ -1929,7 +1927,7 @@
 "v2/app/g3-math/frac3b.js"
 ],
 "play": {
-"at": "80bfdea94",
+"at": "5aea57f44",
 "both": true,
 "stale": []
 },
@@ -1945,7 +1943,7 @@
 "v2/app/g3-math/frac3c.js"
 ],
 "play": {
-"at": "80bfdea94",
+"at": "5aea57f44",
 "both": true,
 "stale": []
 },
@@ -1977,11 +1975,9 @@
 "v2/app/g3-math/frac3e.js"
 ],
 "play": {
-"at": "80bfdea94",
+"at": "5aea57f44",
 "both": true,
-"stale": [
-"v2/app/g3-math/frac3e.js"
-]
+"stale": []
 },
 "rules": {
 "at": "513c6adaf",
@@ -1997,11 +1993,9 @@
 "v2/app/g3-math/geo3.js"
 ],
 "play": {
-"at": "80bfdea94",
+"at": "5aea57f44",
 "both": true,
-"stale": [
-"v2/app/g3-math/geo3.js"
-]
+"stale": []
 },
 "rules": {
 "at": "513c6adaf",
@@ -2241,11 +2235,9 @@
 "v2/app/g3-math/word3.js"
 ],
 "play": {
-"at": "80bfdea94",
+"at": "5aea57f44",
 "both": true,
-"stale": [
-"v2/app/g3-math/word3.js"
-]
+"stale": []
 },
 "rules": {
 "at": "513c6adaf",
