@@ -1,0 +1,10960 @@
+{
+"add1": {
+"files": [
+"v2/app/g2-math/add1.html",
+"v2/app/g2-math/add1.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g2-math/add1.html",
+"v2/app/g2-math/add1.js"
+]
+},
+"rules": {
+"at": "79d9d7f40",
+"ok": true,
+"stale": [
+"v2/app/g2-math/add1.js"
+]
+}
+},
+"add2": {
+"files": [
+"v2/app/g2-math/add2.html",
+"v2/app/g2-math/add2.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g2-math/add2.html",
+"v2/app/g2-math/add2.js"
+]
+},
+"rules": {
+"at": "67f170d29",
+"ok": true,
+"stale": []
+}
+},
+"add3": {
+"files": [
+"v2/app/g2-math/add3.html",
+"v2/app/g2-math/add3.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g2-math/add3.html",
+"v2/app/g2-math/add3.js"
+]
+},
+"rules": {
+"at": "67f170d29",
+"ok": true,
+"stale": []
+}
+},
+"add4": {
+"files": [
+"v2/app/g2-math/add4.html",
+"v2/app/g2-math/add4.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g2-math/add4.html",
+"v2/app/g2-math/add4.js"
+]
+},
+"rules": {
+"at": "67f170d29",
+"ok": true,
+"stale": [
+"v2/app/g2-math/add4.js"
+]
+}
+},
+"cap1": {
+"files": [
+"v2/app/g2-math/cap1.html",
+"v2/app/g2-math/cap1.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g2-math/cap1.html",
+"v2/app/g2-math/cap1.js"
+]
+},
+"rules": {
+"at": "a03122568",
+"ok": true,
+"stale": [
+"v2/app/g2-math/cap1.js"
+]
+}
+},
+"data1": {
+"files": [
+"v2/app/g2-math/data1.html",
+"v2/app/g2-math/data1.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g2-math/data1.html",
+"v2/app/g2-math/data1.js"
+]
+},
+"rules": {
+"at": "851da40f6",
+"ok": true,
+"stale": [
+"v2/app/g2-math/data1.html",
+"v2/app/g2-math/data1.js"
+]
+}
+},
+"fact1": {
+"files": [
+"v2/app/g2-math/fact1.html",
+"v2/app/g2-math/fact1.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g2-math/fact1.js"
+]
+},
+"rules": {
+"at": "cfa7895bd",
+"ok": true,
+"stale": [
+"v2/app/g2-math/fact1.js"
+]
+}
+},
+"fact2": {
+"files": [
+"v2/app/g2-math/fact2.html",
+"v2/app/g2-math/fact2.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g2-math/fact2.js"
+]
+},
+"rules": {
+"at": "cfa7895bd",
+"ok": true,
+"stale": [
+"v2/app/g2-math/fact2.js"
+]
+}
+},
+"frac1": {
+"files": [
+"v2/app/g2-math/frac1.html",
+"v2/app/g2-math/frac1.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g2-math/frac1.html",
+"v2/app/g2-math/frac1.js"
+]
+},
+"rules": {
+"at": "851da40f6",
+"ok": true,
+"stale": [
+"v2/app/g2-math/frac1.html",
+"v2/app/g2-math/frac1.js"
+]
+}
+},
+"g0-math/count": {
+"files": [
+"v2/app/g0-math/count.html",
+"v2/app/g0-math/count.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "10a8c811c",
+"ok": true,
+"stale": [
+"v2/app/g0-math/count.html",
+"v2/app/g0-math/count.js"
+]
+}
+},
+"g0-math/count10": {
+"files": [
+"v2/app/g0-math/count10.html",
+"v2/app/g0-math/count10.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "f9edfcd32",
+"ok": true,
+"stale": [
+"v2/app/g0-math/count10.html",
+"v2/app/g0-math/count10.js"
+]
+}
+},
+"g0-math/join": {
+"files": [
+"v2/app/g0-math/join.html",
+"v2/app/g0-math/join.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "16250b59f",
+"ok": true,
+"stale": [
+"v2/app/g0-math/join.html",
+"v2/app/g0-math/join.js"
+]
+}
+},
+"g0-math/kreview": {
+"files": [
+"v2/app/g0-math/kreview.html",
+"v2/app/g0-math/kreview.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "f9edfcd32",
+"ok": true,
+"stale": [
+"v2/app/g0-math/kreview.html",
+"v2/app/g0-math/kreview.js"
+]
+}
+},
+"g0-math/long": {
+"files": [
+"v2/app/g0-math/long.html",
+"v2/app/g0-math/long.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "10a8c811c",
+"ok": true,
+"stale": [
+"v2/app/g0-math/long.html",
+"v2/app/g0-math/long.js"
+]
+}
+},
+"g0-math/look5": {
+"files": [
+"v2/app/g0-math/look5.html",
+"v2/app/g0-math/look5.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "90ff3337d",
+"ok": true,
+"stale": [
+"v2/app/g0-math/look5.html",
+"v2/app/g0-math/look5.js"
+]
+}
+},
+"g0-math/miss": {
+"files": [
+"v2/app/g0-math/miss.html",
+"v2/app/g0-math/miss.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "16250b59f",
+"ok": true,
+"stale": [
+"v2/app/g0-math/miss.js"
+]
+}
+},
+"g0-math/more": {
+"files": [
+"v2/app/g0-math/more.html",
+"v2/app/g0-math/more.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "16250b59f",
+"ok": true,
+"stale": [
+"v2/app/g0-math/more.js"
+]
+}
+},
+"g0-math/more10": {
+"files": [
+"v2/app/g0-math/more10.html",
+"v2/app/g0-math/more10.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "f9edfcd32",
+"ok": true,
+"stale": [
+"v2/app/g0-math/more10.html",
+"v2/app/g0-math/more10.js"
+]
+}
+},
+"g0-math/next": {
+"files": [
+"v2/app/g0-math/next.html",
+"v2/app/g0-math/next.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "06454b51e",
+"ok": true,
+"stale": [
+"v2/app/g0-math/next.html",
+"v2/app/g0-math/next.js"
+]
+}
+},
+"g0-math/num05": {
+"files": [
+"v2/app/g0-math/num05.html",
+"v2/app/g0-math/num05.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "f9edfcd32",
+"ok": true,
+"stale": [
+"v2/app/g0-math/num05.html",
+"v2/app/g0-math/num05.js"
+]
+}
+},
+"g0-math/num610": {
+"files": [
+"v2/app/g0-math/num610.html",
+"v2/app/g0-math/num610.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "f9edfcd32",
+"ok": true,
+"stale": [
+"v2/app/g0-math/num610.html",
+"v2/app/g0-math/num610.js"
+]
+}
+},
+"g0-math/order10": {
+"files": [
+"v2/app/g0-math/order10.html",
+"v2/app/g0-math/order10.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "f9edfcd32",
+"ok": true,
+"stale": [
+"v2/app/g0-math/order10.html",
+"v2/app/g0-math/order10.js"
+]
+}
+},
+"g0-math/parts": {
+"files": [
+"v2/app/g0-math/parts.html",
+"v2/app/g0-math/parts.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "10a8c811c",
+"ok": true,
+"stale": [
+"v2/app/g0-math/parts.html",
+"v2/app/g0-math/parts.js"
+]
+}
+},
+"g0-math/parts5": {
+"files": [
+"v2/app/g0-math/parts5.html",
+"v2/app/g0-math/parts5.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "f9edfcd32",
+"ok": true,
+"stale": [
+"v2/app/g0-math/parts5.html",
+"v2/app/g0-math/parts5.js"
+]
+}
+},
+"g0-math/say10": {
+"files": [
+"v2/app/g0-math/say10.html",
+"v2/app/g0-math/say10.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "90ff3337d",
+"ok": true,
+"stale": [
+"v2/app/g0-math/say10.html",
+"v2/app/g0-math/say10.js"
+]
+}
+},
+"g0-math/sort": {
+"files": [
+"v2/app/g0-math/sort.html",
+"v2/app/g0-math/sort.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "f9edfcd32",
+"ok": true,
+"stale": [
+"v2/app/g0-math/sort.html",
+"v2/app/g0-math/sort.js"
+]
+}
+},
+"g0-math/take": {
+"files": [
+"v2/app/g0-math/take.html",
+"v2/app/g0-math/take.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "10a8c811c",
+"ok": true,
+"stale": [
+"v2/app/g0-math/take.html",
+"v2/app/g0-math/take.js"
+]
+}
+},
+"g0-math/teen": {
+"files": [
+"v2/app/g0-math/teen.html",
+"v2/app/g0-math/teen.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "16250b59f",
+"ok": true,
+"stale": [
+"v2/app/g0-math/teen.html",
+"v2/app/g0-math/teen.js"
+]
+}
+},
+"g0-math/ten": {
+"files": [
+"v2/app/g0-math/ten.html",
+"v2/app/g0-math/ten.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "10a8c811c",
+"ok": true,
+"stale": [
+"v2/app/g0-math/ten.html",
+"v2/app/g0-math/ten.js"
+]
+}
+},
+"g0-math/tens": {
+"files": [
+"v2/app/g0-math/tens.html",
+"v2/app/g0-math/tens.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "06454b51e",
+"ok": true,
+"stale": [
+"v2/app/g0-math/tens.html",
+"v2/app/g0-math/tens.js"
+]
+}
+},
+"g0-math/where": {
+"files": [
+"v2/app/g0-math/where.html",
+"v2/app/g0-math/where.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "10a8c811c",
+"ok": true,
+"stale": [
+"v2/app/g0-math/where.html",
+"v2/app/g0-math/where.js"
+]
+}
+},
+"g0-math/which": {
+"files": [
+"v2/app/g0-math/which.html",
+"v2/app/g0-math/which.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "10a8c811c",
+"ok": true,
+"stale": [
+"v2/app/g0-math/which.html",
+"v2/app/g0-math/which.js"
+]
+}
+},
+"g1-math/add1": {
+"files": [
+"v2/app/g1-math/add1.html",
+"v2/app/g1-math/add1.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "851da40f6",
+"ok": true,
+"stale": [
+"v2/app/g1-math/add1.html",
+"v2/app/g1-math/add1.js"
+]
+}
+},
+"g1-math/add3n": {
+"files": [
+"v2/app/g1-math/add3n.html",
+"v2/app/g1-math/add3n.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "10a8c811c",
+"ok": true,
+"stale": [
+"v2/app/g1-math/add3n.html",
+"v2/app/g1-math/add3n.js"
+]
+}
+},
+"g1-math/addsub": {
+"files": [
+"v2/app/g1-math/addsub.html",
+"v2/app/g1-math/addsub.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "851da40f6",
+"ok": true,
+"stale": [
+"v2/app/g1-math/addsub.html",
+"v2/app/g1-math/addsub.js"
+]
+}
+},
+"g1-math/addt": {
+"files": [
+"v2/app/g1-math/addt.html",
+"v2/app/g1-math/addt.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "851da40f6",
+"ok": true,
+"stale": [
+"v2/app/g1-math/addt.html",
+"v2/app/g1-math/addt.js"
+]
+}
+},
+"g1-math/cback": {
+"files": [
+"v2/app/g1-math/cback.html",
+"v2/app/g1-math/cback.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "1d67361a8",
+"ok": true,
+"stale": [
+"v2/app/g1-math/cback.html",
+"v2/app/g1-math/cback.js"
+]
+}
+},
+"g1-math/clock": {
+"files": [
+"v2/app/g1-math/clock.html",
+"v2/app/g1-math/clock.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "851da40f6",
+"ok": true,
+"stale": [
+"v2/app/g1-math/clock.html",
+"v2/app/g1-math/clock.js"
+]
+}
+},
+"g1-math/cmp": {
+"files": [
+"v2/app/g1-math/cmp.html",
+"v2/app/g1-math/cmp.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "10a8c811c",
+"ok": true,
+"stale": [
+"v2/app/g1-math/cmp.html",
+"v2/app/g1-math/cmp.js"
+]
+}
+},
+"g1-math/coins": {
+"files": [
+"v2/app/g1-math/coins.html",
+"v2/app/g1-math/coins.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "952bffebd",
+"ok": true,
+"stale": [
+"v2/app/g1-math/coins.html",
+"v2/app/g1-math/coins.js"
+]
+}
+},
+"g1-math/count20": {
+"files": [
+"v2/app/g1-math/count20.html",
+"v2/app/g1-math/count20.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "851da40f6",
+"ok": true,
+"stale": [
+"v2/app/g1-math/count20.html",
+"v2/app/g1-math/count20.js"
+]
+}
+},
+"g1-math/dbl": {
+"files": [
+"v2/app/g1-math/dbl.html",
+"v2/app/g1-math/dbl.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "10a8c811c",
+"ok": true,
+"stale": [
+"v2/app/g1-math/dbl.html",
+"v2/app/g1-math/dbl.js"
+]
+}
+},
+"g1-math/eqs": {
+"files": [
+"v2/app/g1-math/eqs.html",
+"v2/app/g1-math/eqs.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "10a8c811c",
+"ok": true,
+"stale": [
+"v2/app/g1-math/eqs.html",
+"v2/app/g1-math/eqs.js"
+]
+}
+},
+"g1-math/frev": {
+"files": [
+"v2/app/g1-math/frev.html",
+"v2/app/g1-math/frev.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "1d67361a8",
+"ok": true,
+"stale": []
+}
+},
+"g1-math/graph": {
+"files": [
+"v2/app/g1-math/graph.html",
+"v2/app/g1-math/graph.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "952bffebd",
+"ok": true,
+"stale": [
+"v2/app/g1-math/graph.html",
+"v2/app/g1-math/graph.js"
+]
+}
+},
+"g1-math/half": {
+"files": [
+"v2/app/g1-math/half.html",
+"v2/app/g1-math/half.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "952bffebd",
+"ok": true,
+"stale": [
+"v2/app/g1-math/half.js"
+]
+}
+},
+"g1-math/meas": {
+"files": [
+"v2/app/g1-math/meas.html",
+"v2/app/g1-math/meas.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "952bffebd",
+"ok": true,
+"stale": [
+"v2/app/g1-math/meas.html",
+"v2/app/g1-math/meas.js"
+]
+}
+},
+"g1-math/miss": {
+"files": [
+"v2/app/g1-math/miss.html",
+"v2/app/g1-math/miss.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "10a8c811c",
+"ok": true,
+"stale": [
+"v2/app/g1-math/miss.html",
+"v2/app/g1-math/miss.js"
+]
+}
+},
+"g1-math/pv1": {
+"files": [
+"v2/app/g1-math/pv1.html",
+"v2/app/g1-math/pv1.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "851da40f6",
+"ok": true,
+"stale": [
+"v2/app/g1-math/pv1.html",
+"v2/app/g1-math/pv1.js"
+]
+}
+},
+"g1-math/shp": {
+"files": [
+"v2/app/g1-math/shp.html",
+"v2/app/g1-math/shp.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "06454b51e",
+"ok": true,
+"stale": [
+"v2/app/g1-math/shp.html",
+"v2/app/g1-math/shp.js"
+]
+}
+},
+"g1-math/story": {
+"files": [
+"v2/app/g1-math/story.html",
+"v2/app/g1-math/story.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "10a8c811c",
+"ok": true,
+"stale": [
+"v2/app/g1-math/story.html",
+"v2/app/g1-math/story.js"
+]
+}
+},
+"g1-math/takt": {
+"files": [
+"v2/app/g1-math/takt.html",
+"v2/app/g1-math/takt.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "10a8c811c",
+"ok": true,
+"stale": [
+"v2/app/g1-math/takt.html",
+"v2/app/g1-math/takt.js"
+]
+}
+},
+"g1-math/ten": {
+"files": [
+"v2/app/g1-math/ten.html",
+"v2/app/g1-math/ten.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "851da40f6",
+"ok": true,
+"stale": [
+"v2/app/g1-math/ten.html",
+"v2/app/g1-math/ten.js"
+]
+}
+},
+"g1-math/tenml": {
+"files": [
+"v2/app/g1-math/tenml.html",
+"v2/app/g1-math/tenml.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "10a8c811c",
+"ok": true,
+"stale": [
+"v2/app/g1-math/tenml.html",
+"v2/app/g1-math/tenml.js"
+]
+}
+},
+"g1-math/tens1": {
+"files": [
+"v2/app/g1-math/tens1.html",
+"v2/app/g1-math/tens1.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "851da40f6",
+"ok": true,
+"stale": [
+"v2/app/g1-math/tens1.html",
+"v2/app/g1-math/tens1.js"
+]
+}
+},
+"g1-math/tens2": {
+"files": [
+"v2/app/g1-math/tens2.html",
+"v2/app/g1-math/tens2.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "851da40f6",
+"ok": true,
+"stale": [
+"v2/app/g1-math/tens2.html",
+"v2/app/g1-math/tens2.js"
+]
+}
+},
+"g1-math/tens3": {
+"files": [
+"v2/app/g1-math/tens3.html",
+"v2/app/g1-math/tens3.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "10a8c811c",
+"ok": true,
+"stale": [
+"v2/app/g1-math/tens3.html",
+"v2/app/g1-math/tens3.js"
+]
+}
+},
+"g1-math/tens4": {
+"files": [
+"v2/app/g1-math/tens4.html",
+"v2/app/g1-math/tens4.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "10a8c811c",
+"ok": true,
+"stale": [
+"v2/app/g1-math/tens4.html",
+"v2/app/g1-math/tens4.js"
+]
+}
+},
+"g1-words/ws1": {
+"files": [
+"v2/app/g1-words/ws1.html",
+"v2/app/g1-words/ws1.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g1-words/ws1.js"
+]
+},
+"rules": {
+"at": "10a8c811c",
+"ok": true,
+"stale": [
+"v2/app/g1-words/ws1.js"
+]
+}
+},
+"g1-words/ws10": {
+"files": [
+"v2/app/g1-words/ws10.html",
+"v2/app/g1-words/ws10.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "851da40f6",
+"ok": true,
+"stale": [
+"v2/app/g1-words/ws10.js"
+]
+}
+},
+"g1-words/ws11": {
+"files": [
+"v2/app/g1-words/ws11.html",
+"v2/app/g1-words/ws11.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g1-words/ws11.js"
+]
+},
+"rules": {
+"at": "851da40f6",
+"ok": true,
+"stale": [
+"v2/app/g1-words/ws11.js"
+]
+}
+},
+"g1-words/ws12": {
+"files": [
+"v2/app/g1-words/ws12.html",
+"v2/app/g1-words/ws12.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g1-words/ws12.js"
+]
+},
+"rules": {
+"at": "851da40f6",
+"ok": true,
+"stale": [
+"v2/app/g1-words/ws12.js"
+]
+}
+},
+"g1-words/ws13": {
+"files": [
+"v2/app/g1-words/ws13.html",
+"v2/app/g1-words/ws13.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "851da40f6",
+"ok": true,
+"stale": [
+"v2/app/g1-words/ws13.js"
+]
+}
+},
+"g1-words/ws14": {
+"files": [
+"v2/app/g1-words/ws14.html",
+"v2/app/g1-words/ws14.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "851da40f6",
+"ok": true,
+"stale": [
+"v2/app/g1-words/ws14.js"
+]
+}
+},
+"g1-words/ws15": {
+"files": [
+"v2/app/g1-words/ws15.html",
+"v2/app/g1-words/ws15.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g1-words/ws15.js"
+]
+},
+"rules": {
+"at": "851da40f6",
+"ok": true,
+"stale": [
+"v2/app/g1-words/ws15.js"
+]
+}
+},
+"g1-words/ws16": {
+"files": [
+"v2/app/g1-words/ws16.html",
+"v2/app/g1-words/ws16.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g1-words/ws16.js"
+]
+},
+"rules": {
+"at": "851da40f6",
+"ok": true,
+"stale": [
+"v2/app/g1-words/ws16.js"
+]
+}
+},
+"g1-words/ws16b": {
+"files": [
+"v2/app/g1-words/ws16b.html",
+"v2/app/g1-words/ws16b.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g1-words/ws16b.js"
+]
+},
+"rules": {
+"at": "10a8c811c",
+"ok": true,
+"stale": [
+"v2/app/g1-words/ws16b.js"
+]
+}
+},
+"g1-words/ws2": {
+"files": [
+"v2/app/g1-words/ws2.html",
+"v2/app/g1-words/ws2.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "10a8c811c",
+"ok": true,
+"stale": [
+"v2/app/g1-words/ws2.js"
+]
+}
+},
+"g1-words/ws3": {
+"files": [
+"v2/app/g1-words/ws3.html",
+"v2/app/g1-words/ws3.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g1-words/ws3.js"
+]
+},
+"rules": {
+"at": "10a8c811c",
+"ok": true,
+"stale": [
+"v2/app/g1-words/ws3.js"
+]
+}
+},
+"g1-words/ws4": {
+"files": [
+"v2/app/g1-words/ws4.html",
+"v2/app/g1-words/ws4.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g1-words/ws4.js"
+]
+},
+"rules": {
+"at": "10a8c811c",
+"ok": true,
+"stale": [
+"v2/app/g1-words/ws4.js"
+]
+}
+},
+"g1-words/ws5": {
+"files": [
+"v2/app/g1-words/ws5.html",
+"v2/app/g1-words/ws5.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "10a8c811c",
+"ok": true,
+"stale": [
+"v2/app/g1-words/ws5.js"
+]
+}
+},
+"g1-words/ws5b": {
+"files": [
+"v2/app/g1-words/ws5b.html",
+"v2/app/g1-words/ws5b.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "851da40f6",
+"ok": true,
+"stale": [
+"v2/app/g1-words/ws5b.js"
+]
+}
+},
+"g1-words/ws6": {
+"files": [
+"v2/app/g1-words/ws6.html",
+"v2/app/g1-words/ws6.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "851da40f6",
+"ok": true,
+"stale": [
+"v2/app/g1-words/ws6.js"
+]
+}
+},
+"g1-words/ws7": {
+"files": [
+"v2/app/g1-words/ws7.html",
+"v2/app/g1-words/ws7.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "851da40f6",
+"ok": true,
+"stale": [
+"v2/app/g1-words/ws7.js"
+]
+}
+},
+"g1-words/ws8": {
+"files": [
+"v2/app/g1-words/ws8.html",
+"v2/app/g1-words/ws8.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "851da40f6",
+"ok": true,
+"stale": [
+"v2/app/g1-words/ws8.js"
+]
+}
+},
+"g1-words/ws8b": {
+"files": [
+"v2/app/g1-words/ws8b.html",
+"v2/app/g1-words/ws8b.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "851da40f6",
+"ok": true,
+"stale": [
+"v2/app/g1-words/ws8b.js"
+]
+}
+},
+"g1-words/ws8c": {
+"files": [
+"v2/app/g1-words/ws8c.html",
+"v2/app/g1-words/ws8c.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "10a8c811c",
+"ok": true,
+"stale": [
+"v2/app/g1-words/ws8c.js"
+]
+}
+},
+"g1-words/ws9": {
+"files": [
+"v2/app/g1-words/ws9.html",
+"v2/app/g1-words/ws9.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "851da40f6",
+"ok": true,
+"stale": [
+"v2/app/g1-words/ws9.js"
+]
+}
+},
+"g1-words/ws9b": {
+"files": [
+"v2/app/g1-words/ws9b.html",
+"v2/app/g1-words/ws9b.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "06454b51e",
+"ok": true,
+"stale": [
+"v2/app/g1-words/ws9b.js"
+]
+}
+},
+"g2-words/ws1": {
+"files": [
+"v2/app/g2-words/ws1.html",
+"v2/app/g2-words/ws1.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g2-words/ws1.js"
+]
+},
+"rules": {
+"at": "851da40f6",
+"ok": true,
+"stale": [
+"v2/app/g2-words/ws1.js"
+]
+}
+},
+"g2-words/ws10": {
+"files": [
+"v2/app/g2-words/ws10.html",
+"v2/app/g2-words/ws10.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g2-words/ws10.js"
+]
+},
+"rules": {
+"at": "95deb540d",
+"ok": true,
+"stale": [
+"v2/app/g2-words/ws10.js"
+]
+}
+},
+"g2-words/ws11": {
+"files": [
+"v2/app/g2-words/ws11.html",
+"v2/app/g2-words/ws11.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g2-words/ws11.js"
+]
+},
+"rules": {
+"at": "851da40f6",
+"ok": true,
+"stale": [
+"v2/app/g2-words/ws11.js"
+]
+}
+},
+"g2-words/ws12": {
+"files": [
+"v2/app/g2-words/ws12.html",
+"v2/app/g2-words/ws12.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g2-words/ws12.js"
+]
+},
+"rules": {
+"at": "10a8c811c",
+"ok": true,
+"stale": [
+"v2/app/g2-words/ws12.js"
+]
+}
+},
+"g2-words/ws13": {
+"files": [
+"v2/app/g2-words/ws13.html",
+"v2/app/g2-words/ws13.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g2-words/ws13.js"
+]
+},
+"rules": {
+"at": "851da40f6",
+"ok": true,
+"stale": [
+"v2/app/g2-words/ws13.js"
+]
+}
+},
+"g2-words/ws14": {
+"files": [
+"v2/app/g2-words/ws14.html",
+"v2/app/g2-words/ws14.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g2-words/ws14.js"
+]
+},
+"rules": {
+"at": "851da40f6",
+"ok": true,
+"stale": [
+"v2/app/g2-words/ws14.js"
+]
+}
+},
+"g2-words/ws15": {
+"files": [
+"v2/app/g2-words/ws15.html",
+"v2/app/g2-words/ws15.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g2-words/ws15.js"
+]
+},
+"rules": {
+"at": "10a8c811c",
+"ok": true,
+"stale": [
+"v2/app/g2-words/ws15.js"
+]
+}
+},
+"g2-words/ws16": {
+"files": [
+"v2/app/g2-words/ws16.html",
+"v2/app/g2-words/ws16.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g2-words/ws16.js"
+]
+},
+"rules": {
+"at": "2a7a83544",
+"ok": true,
+"stale": [
+"v2/app/g2-words/ws16.js"
+]
+}
+},
+"g2-words/ws17": {
+"files": [
+"v2/app/g2-words/ws17.html",
+"v2/app/g2-words/ws17.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g2-words/ws17.js"
+]
+},
+"rules": {
+"at": "2a7a83544",
+"ok": true,
+"stale": [
+"v2/app/g2-words/ws17.js"
+]
+}
+},
+"g2-words/ws18": {
+"files": [
+"v2/app/g2-words/ws18.html",
+"v2/app/g2-words/ws18.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g2-words/ws18.js"
+]
+},
+"rules": {
+"at": "2a7a83544",
+"ok": true,
+"stale": [
+"v2/app/g2-words/ws18.js"
+]
+}
+},
+"g2-words/ws19": {
+"files": [
+"v2/app/g2-words/ws19.html",
+"v2/app/g2-words/ws19.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g2-words/ws19.js"
+]
+},
+"rules": {
+"at": "2a7a83544",
+"ok": true,
+"stale": [
+"v2/app/g2-words/ws19.js"
+]
+}
+},
+"g2-words/ws2": {
+"files": [
+"v2/app/g2-words/ws2.html",
+"v2/app/g2-words/ws2.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g2-words/ws2.js"
+]
+},
+"rules": {
+"at": "851da40f6",
+"ok": true,
+"stale": [
+"v2/app/g2-words/ws2.js"
+]
+}
+},
+"g2-words/ws20": {
+"files": [
+"v2/app/g2-words/ws20.html",
+"v2/app/g2-words/ws20.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g2-words/ws20.js"
+]
+},
+"rules": {
+"at": "2a7a83544",
+"ok": true,
+"stale": [
+"v2/app/g2-words/ws20.js"
+]
+}
+},
+"g2-words/ws21": {
+"files": [
+"v2/app/g2-words/ws21.html",
+"v2/app/g2-words/ws21.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g2-words/ws21.js"
+]
+},
+"rules": {
+"at": "411564466",
+"ok": true,
+"stale": [
+"v2/app/g2-words/ws21.js"
+]
+}
+},
+"g2-words/ws22": {
+"files": [
+"v2/app/g2-words/ws22.html",
+"v2/app/g2-words/ws22.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g2-words/ws22.js"
+]
+},
+"rules": {
+"at": "411564466",
+"ok": true,
+"stale": [
+"v2/app/g2-words/ws22.js"
+]
+}
+},
+"g2-words/ws23": {
+"files": [
+"v2/app/g2-words/ws23.html",
+"v2/app/g2-words/ws23.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g2-words/ws23.js"
+]
+},
+"rules": {
+"at": "57b70c163",
+"ok": true,
+"stale": [
+"v2/app/g2-words/ws23.js"
+]
+}
+},
+"g2-words/ws24": {
+"files": [
+"v2/app/g2-words/ws24.html",
+"v2/app/g2-words/ws24.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g2-words/ws24.js"
+]
+},
+"rules": {
+"at": "57b70c163",
+"ok": true,
+"stale": [
+"v2/app/g2-words/ws24.js"
+]
+}
+},
+"g2-words/ws25": {
+"files": [
+"v2/app/g2-words/ws25.html",
+"v2/app/g2-words/ws25.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g2-words/ws25.js"
+]
+},
+"rules": {
+"at": "411564466",
+"ok": true,
+"stale": [
+"v2/app/g2-words/ws25.js"
+]
+}
+},
+"g2-words/ws26": {
+"files": [
+"v2/app/g2-words/ws26.html",
+"v2/app/g2-words/ws26.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g2-words/ws26.js"
+]
+},
+"rules": {
+"at": "4a2d118e3",
+"ok": true,
+"stale": [
+"v2/app/g2-words/ws26.js"
+]
+}
+},
+"g2-words/ws27": {
+"files": [
+"v2/app/g2-words/ws27.html",
+"v2/app/g2-words/ws27.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g2-words/ws27.js"
+]
+},
+"rules": {
+"at": "65e5a6c07",
+"ok": true,
+"stale": [
+"v2/app/g2-words/ws27.js"
+]
+}
+},
+"g2-words/ws28": {
+"files": [
+"v2/app/g2-words/ws28.html",
+"v2/app/g2-words/ws28.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g2-words/ws28.js"
+]
+},
+"rules": {
+"at": "65e5a6c07",
+"ok": true,
+"stale": [
+"v2/app/g2-words/ws28.js"
+]
+}
+},
+"g2-words/ws29": {
+"files": [
+"v2/app/g2-words/ws29.html",
+"v2/app/g2-words/ws29.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g2-words/ws29.js"
+]
+},
+"rules": {
+"at": "65e5a6c07",
+"ok": true,
+"stale": [
+"v2/app/g2-words/ws29.js"
+]
+}
+},
+"g2-words/ws3": {
+"files": [
+"v2/app/g2-words/ws3.html",
+"v2/app/g2-words/ws3.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g2-words/ws3.js"
+]
+},
+"rules": {
+"at": "95deb540d",
+"ok": true,
+"stale": [
+"v2/app/g2-words/ws3.js"
+]
+}
+},
+"g2-words/ws30": {
+"files": [
+"v2/app/g2-words/ws30.html",
+"v2/app/g2-words/ws30.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g2-words/ws30.js"
+]
+},
+"rules": {
+"at": "029643f5b",
+"ok": true,
+"stale": [
+"v2/app/g2-words/ws30.js"
+]
+}
+},
+"g2-words/ws4": {
+"files": [
+"v2/app/g2-words/ws4.html",
+"v2/app/g2-words/ws4.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g2-words/ws4.js"
+]
+},
+"rules": {
+"at": "851da40f6",
+"ok": true,
+"stale": [
+"v2/app/g2-words/ws4.js"
+]
+}
+},
+"g2-words/ws5": {
+"files": [
+"v2/app/g2-words/ws5.html",
+"v2/app/g2-words/ws5.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g2-words/ws5.js"
+]
+},
+"rules": {
+"at": "851da40f6",
+"ok": true,
+"stale": [
+"v2/app/g2-words/ws5.js"
+]
+}
+},
+"g2-words/ws6": {
+"files": [
+"v2/app/g2-words/ws6.html",
+"v2/app/g2-words/ws6.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g2-words/ws6.js"
+]
+},
+"rules": {
+"at": "851da40f6",
+"ok": true,
+"stale": [
+"v2/app/g2-words/ws6.js"
+]
+}
+},
+"g2-words/ws7": {
+"files": [
+"v2/app/g2-words/ws7.html",
+"v2/app/g2-words/ws7.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g2-words/ws7.js"
+]
+},
+"rules": {
+"at": "851da40f6",
+"ok": true,
+"stale": [
+"v2/app/g2-words/ws7.js"
+]
+}
+},
+"g2-words/ws8": {
+"files": [
+"v2/app/g2-words/ws8.html",
+"v2/app/g2-words/ws8.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g2-words/ws8.js"
+]
+},
+"rules": {
+"at": "95deb540d",
+"ok": true,
+"stale": [
+"v2/app/g2-words/ws8.js"
+]
+}
+},
+"g2-words/ws9": {
+"files": [
+"v2/app/g2-words/ws9.html",
+"v2/app/g2-words/ws9.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g2-words/ws9.js"
+]
+},
+"rules": {
+"at": "95deb540d",
+"ok": true,
+"stale": [
+"v2/app/g2-words/ws9.js"
+]
+}
+},
+"g3-math/col3": {
+"files": [
+"v2/app/g3-math/col3.html",
+"v2/app/g3-math/col3.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g3-math/col3.js"
+]
+},
+"rules": {
+"at": "851da40f6",
+"ok": true,
+"stale": [
+"v2/app/g3-math/col3.js"
+]
+}
+},
+"g3-math/dec3": {
+"files": [
+"v2/app/g3-math/dec3.html",
+"v2/app/g3-math/dec3.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "bc18a41d5",
+"ok": true,
+"stale": [
+"v2/app/g3-math/dec3.js"
+]
+}
+},
+"g3-math/div1": {
+"files": [
+"v2/app/g3-math/div1.html",
+"v2/app/g3-math/div1.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g3-math/div1.html",
+"v2/app/g3-math/div1.js"
+]
+},
+"rules": {
+"at": "ac6d87ec7",
+"ok": true,
+"stale": []
+}
+},
+"g3-math/div2": {
+"files": [
+"v2/app/g3-math/div2.html",
+"v2/app/g3-math/div2.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g3-math/div2.html",
+"v2/app/g3-math/div2.js"
+]
+},
+"rules": {
+"at": "ac6d87ec7",
+"ok": true,
+"stale": []
+}
+},
+"g3-math/div3": {
+"files": [
+"v2/app/g3-math/div3.html",
+"v2/app/g3-math/div3.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g3-math/div3.html",
+"v2/app/g3-math/div3.js"
+]
+},
+"rules": {
+"at": "ac6d87ec7",
+"ok": true,
+"stale": []
+}
+},
+"g3-math/div4": {
+"files": [
+"v2/app/g3-math/div4.html",
+"v2/app/g3-math/div4.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g3-math/div4.html",
+"v2/app/g3-math/div4.js"
+]
+},
+"rules": {
+"at": "ac6d87ec7",
+"ok": true,
+"stale": []
+}
+},
+"g3-math/est1": {
+"files": [
+"v2/app/g3-math/est1.html",
+"v2/app/g3-math/est1.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "851da40f6",
+"ok": true,
+"stale": [
+"v2/app/g3-math/est1.js"
+]
+}
+},
+"g3-math/est2": {
+"files": [
+"v2/app/g3-math/est2.html",
+"v2/app/g3-math/est2.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "851da40f6",
+"ok": true,
+"stale": [
+"v2/app/g3-math/est2.js"
+]
+}
+},
+"g3-math/frac3a": {
+"files": [
+"v2/app/g3-math/frac3a.html",
+"v2/app/g3-math/frac3a.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g3-math/frac3a.js"
+]
+},
+"rules": {
+"at": "851da40f6",
+"ok": true,
+"stale": [
+"v2/app/g3-math/frac3a.js"
+]
+}
+},
+"g3-math/frac3b": {
+"files": [
+"v2/app/g3-math/frac3b.html",
+"v2/app/g3-math/frac3b.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "851da40f6",
+"ok": true,
+"stale": [
+"v2/app/g3-math/frac3b.js"
+]
+}
+},
+"g3-math/frac3c": {
+"files": [
+"v2/app/g3-math/frac3c.html",
+"v2/app/g3-math/frac3c.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "851da40f6",
+"ok": true,
+"stale": [
+"v2/app/g3-math/frac3c.js"
+]
+}
+},
+"g3-math/frac3d": {
+"files": [
+"v2/app/g3-math/frac3d.html",
+"v2/app/g3-math/frac3d.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "851da40f6",
+"ok": true,
+"stale": [
+"v2/app/g3-math/frac3d.js"
+]
+}
+},
+"g3-math/frac3e": {
+"files": [
+"v2/app/g3-math/frac3e.html",
+"v2/app/g3-math/frac3e.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "851da40f6",
+"ok": true,
+"stale": [
+"v2/app/g3-math/frac3e.js"
+]
+}
+},
+"g3-math/geo3": {
+"files": [
+"v2/app/g3-math/geo3.html",
+"v2/app/g3-math/geo3.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "bc18a41d5",
+"ok": true,
+"stale": []
+}
+},
+"g3-math/meas3a": {
+"files": [
+"v2/app/g3-math/meas3a.html",
+"v2/app/g3-math/meas3a.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g3-math/meas3a.html",
+"v2/app/g3-math/meas3a.js"
+]
+},
+"rules": {
+"at": "851da40f6",
+"ok": true,
+"stale": [
+"v2/app/g3-math/meas3a.html",
+"v2/app/g3-math/meas3a.js"
+]
+}
+},
+"g3-math/mul3": {
+"files": [
+"v2/app/g3-math/mul3.html",
+"v2/app/g3-math/mul3.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "851da40f6",
+"ok": true,
+"stale": [
+"v2/app/g3-math/mul3.js"
+]
+}
+},
+"g3-math/pat1": {
+"files": [
+"v2/app/g3-math/pat1.html",
+"v2/app/g3-math/pat1.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g3-math/pat1.html",
+"v2/app/g3-math/pat1.js"
+]
+},
+"rules": {
+"at": "ac6d87ec7",
+"ok": true,
+"stale": []
+}
+},
+"g3-math/per3": {
+"files": [
+"v2/app/g3-math/per3.html",
+"v2/app/g3-math/per3.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g3-math/per3.html",
+"v2/app/g3-math/per3.js"
+]
+},
+"rules": {
+"at": "076a7d609",
+"ok": false,
+"stale": [
+"v2/app/g3-math/per3.js"
+]
+}
+},
+"g3-math/pv10k": {
+"files": [
+"v2/app/g3-math/pv10k.html",
+"v2/app/g3-math/pv10k.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g3-math/pv10k.js"
+]
+},
+"rules": {
+"at": "851da40f6",
+"ok": true,
+"stale": [
+"v2/app/g3-math/pv10k.js"
+]
+}
+},
+"g3-math/rem3": {
+"files": [
+"v2/app/g3-math/rem3.html",
+"v2/app/g3-math/rem3.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "851da40f6",
+"ok": true,
+"stale": [
+"v2/app/g3-math/rem3.js"
+]
+}
+},
+"g3-math/sq1": {
+"files": [
+"v2/app/g3-math/sq1.html",
+"v2/app/g3-math/sq1.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g3-math/sq1.html",
+"v2/app/g3-math/sq1.js"
+]
+},
+"rules": {
+"at": "ac6d87ec7",
+"ok": true,
+"stale": []
+}
+},
+"g3-math/time3": {
+"files": [
+"v2/app/g3-math/time3.html",
+"v2/app/g3-math/time3.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g3-math/time3.html",
+"v2/app/g3-math/time3.js"
+]
+},
+"rules": {
+"at": "edbcc8c8c",
+"ok": true,
+"stale": [
+"v2/app/g3-math/time3.js"
+]
+}
+},
+"g3-math/times1": {
+"files": [
+"v2/app/g3-math/times1.html",
+"v2/app/g3-math/times1.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g3-math/times1.html",
+"v2/app/g3-math/times1.js"
+]
+},
+"rules": {
+"at": "ac6d87ec7",
+"ok": true,
+"stale": []
+}
+},
+"g3-math/times2": {
+"files": [
+"v2/app/g3-math/times2.html",
+"v2/app/g3-math/times2.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g3-math/times2.html",
+"v2/app/g3-math/times2.js"
+]
+},
+"rules": {
+"at": "ac6d87ec7",
+"ok": true,
+"stale": []
+}
+},
+"g3-math/times3": {
+"files": [
+"v2/app/g3-math/times3.html",
+"v2/app/g3-math/times3.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g3-math/times3.html",
+"v2/app/g3-math/times3.js"
+]
+},
+"rules": {
+"at": "ac6d87ec7",
+"ok": true,
+"stale": []
+}
+},
+"g3-math/times4": {
+"files": [
+"v2/app/g3-math/times4.html",
+"v2/app/g3-math/times4.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g3-math/times4.html",
+"v2/app/g3-math/times4.js"
+]
+},
+"rules": {
+"at": "ac6d87ec7",
+"ok": true,
+"stale": []
+}
+},
+"g3-math/times5": {
+"files": [
+"v2/app/g3-math/times5.html",
+"v2/app/g3-math/times5.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g3-math/times5.html",
+"v2/app/g3-math/times5.js"
+]
+},
+"rules": {
+"at": "ac6d87ec7",
+"ok": true,
+"stale": []
+}
+},
+"g3-math/unit3": {
+"files": [
+"v2/app/g3-math/unit3.html",
+"v2/app/g3-math/unit3.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g3-math/unit3.html",
+"v2/app/g3-math/unit3.js"
+]
+},
+"rules": {
+"at": "edbcc8c8c",
+"ok": true,
+"stale": [
+"v2/app/g3-math/unit3.js"
+]
+}
+},
+"g3-math/word3": {
+"files": [
+"v2/app/g3-math/word3.html",
+"v2/app/g3-math/word3.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "851da40f6",
+"ok": true,
+"stale": [
+"v2/app/g3-math/word3.js"
+]
+}
+},
+"g4-math/add5": {
+"files": [
+"v2/app/g4-math/add5.html",
+"v2/app/g4-math/add5.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g4-math/add5.js"
+]
+},
+"rules": {
+"at": "851da40f6",
+"ok": true,
+"stale": [
+"v2/app/g4-math/add5.js"
+]
+}
+},
+"g4-math/adec5": {
+"files": [
+"v2/app/g4-math/adec5.html",
+"v2/app/g4-math/adec5.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "4481ecb23",
+"ok": true,
+"stale": []
+}
+},
+"g4-math/afr5": {
+"files": [
+"v2/app/g4-math/afr5.html",
+"v2/app/g4-math/afr5.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g4-math/afr5.html",
+"v2/app/g4-math/afr5.js"
+]
+},
+"rules": {
+"at": "8c480da90",
+"ok": true,
+"stale": [
+"v2/app/g4-math/afr5.js"
+]
+}
+},
+"g4-math/ang5": {
+"files": [
+"v2/app/g4-math/ang5.html",
+"v2/app/g4-math/ang5.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g4-math/ang5.js"
+]
+},
+"rules": {
+"at": "c4732a5fe",
+"ok": true,
+"stale": []
+}
+},
+"g4-math/area5": {
+"files": [
+"v2/app/g4-math/area5.html",
+"v2/app/g4-math/area5.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g4-math/area5.html",
+"v2/app/g4-math/area5.js"
+]
+},
+"rules": {
+"at": "62b3ef646",
+"ok": true,
+"stale": [
+"v2/app/g4-math/area5.html",
+"v2/app/g4-math/area5.js"
+]
+}
+},
+"g4-math/cmp5": {
+"files": [
+"v2/app/g4-math/cmp5.html",
+"v2/app/g4-math/cmp5.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "dd9188a67",
+"ok": true,
+"stale": [
+"v2/app/g4-math/cmp5.js"
+]
+}
+},
+"g4-math/dec5": {
+"files": [
+"v2/app/g4-math/dec5.html",
+"v2/app/g4-math/dec5.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g4-math/dec5.js"
+]
+},
+"rules": {
+"at": "62b3ef646",
+"ok": true,
+"stale": [
+"v2/app/g4-math/dec5.js"
+]
+}
+},
+"g4-math/div5a": {
+"files": [
+"v2/app/g4-math/div5a.html",
+"v2/app/g4-math/div5a.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "851da40f6",
+"ok": true,
+"stale": [
+"v2/app/g4-math/div5a.js"
+]
+}
+},
+"g4-math/div5b": {
+"files": [
+"v2/app/g4-math/div5b.html",
+"v2/app/g4-math/div5b.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g4-math/div5b.js"
+]
+},
+"rules": {
+"at": "851da40f6",
+"ok": true,
+"stale": [
+"v2/app/g4-math/div5b.js"
+]
+}
+},
+"g4-math/efr5": {
+"files": [
+"v2/app/g4-math/efr5.html",
+"v2/app/g4-math/efr5.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g4-math/efr5.html",
+"v2/app/g4-math/efr5.js"
+]
+},
+"rules": {
+"at": "8c480da90",
+"ok": true,
+"stale": [
+"v2/app/g4-math/efr5.js"
+]
+}
+},
+"g4-math/expr5": {
+"files": [
+"v2/app/g4-math/expr5.html",
+"v2/app/g4-math/expr5.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g4-math/expr5.js"
+]
+},
+"rules": {
+"at": "851da40f6",
+"ok": true,
+"stale": [
+"v2/app/g4-math/expr5.js"
+]
+}
+},
+"g4-math/fact12": {
+"files": [
+"v2/app/g4-math/fact12.html",
+"v2/app/g4-math/fact12.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "cc633128f",
+"ok": true,
+"stale": [
+"v2/app/g4-math/fact12.js"
+]
+}
+},
+"g4-math/fact5": {
+"files": [
+"v2/app/g4-math/fact5.html",
+"v2/app/g4-math/fact5.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "b113aaaab",
+"ok": true,
+"stale": [
+"v2/app/g4-math/fact5.js"
+]
+}
+},
+"g4-math/grid5": {
+"files": [
+"v2/app/g4-math/grid5.html",
+"v2/app/g4-math/grid5.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "dcb4d5a20",
+"ok": true,
+"stale": [
+"v2/app/g4-math/grid5.js"
+]
+}
+},
+"g4-math/mix5": {
+"files": [
+"v2/app/g4-math/mix5.html",
+"v2/app/g4-math/mix5.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g4-math/mix5.html",
+"v2/app/g4-math/mix5.js"
+]
+},
+"rules": {
+"at": "8c480da90",
+"ok": true,
+"stale": [
+"v2/app/g4-math/mix5.js"
+]
+}
+},
+"g4-math/mul5a": {
+"files": [
+"v2/app/g4-math/mul5a.html",
+"v2/app/g4-math/mul5a.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g4-math/mul5a.js"
+]
+},
+"rules": {
+"at": "851da40f6",
+"ok": true,
+"stale": [
+"v2/app/g4-math/mul5a.js"
+]
+}
+},
+"g4-math/mul5b": {
+"files": [
+"v2/app/g4-math/mul5b.html",
+"v2/app/g4-math/mul5b.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g4-math/mul5b.js"
+]
+},
+"rules": {
+"at": "851da40f6",
+"ok": true,
+"stale": [
+"v2/app/g4-math/mul5b.js"
+]
+}
+},
+"g4-math/mul5c": {
+"files": [
+"v2/app/g4-math/mul5c.html",
+"v2/app/g4-math/mul5c.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "851da40f6",
+"ok": true,
+"stale": [
+"v2/app/g4-math/mul5c.js"
+]
+}
+},
+"g4-math/neg5": {
+"files": [
+"v2/app/g4-math/neg5.html",
+"v2/app/g4-math/neg5.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g4-math/neg5.js"
+]
+},
+"rules": {
+"at": "c4732a5fe",
+"ok": true,
+"stale": []
+}
+},
+"g4-math/plot5": {
+"files": [
+"v2/app/g4-math/plot5.html",
+"v2/app/g4-math/plot5.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g4-math/plot5.js"
+]
+},
+"rules": {
+"at": "c4732a5fe",
+"ok": true,
+"stale": []
+}
+},
+"g4-math/pv5a": {
+"files": [
+"v2/app/g4-math/pv5a.html",
+"v2/app/g4-math/pv5a.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g4-math/pv5a.html",
+"v2/app/g4-math/pv5a.js"
+]
+},
+"rules": {
+"at": "8c480da90",
+"ok": true,
+"stale": [
+"v2/app/g4-math/pv5a.js"
+]
+}
+},
+"g4-math/pv5b": {
+"files": [
+"v2/app/g4-math/pv5b.html",
+"v2/app/g4-math/pv5b.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g4-math/pv5b.html",
+"v2/app/g4-math/pv5b.js"
+]
+},
+"rules": {
+"at": "8c480da90",
+"ok": true,
+"stale": [
+"v2/app/g4-math/pv5b.js"
+]
+}
+},
+"g4-math/pv5c": {
+"files": [
+"v2/app/g4-math/pv5c.html",
+"v2/app/g4-math/pv5c.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g4-math/pv5c.html",
+"v2/app/g4-math/pv5c.js"
+]
+},
+"rules": {
+"at": "8c480da90",
+"ok": true,
+"stale": []
+}
+},
+"g4-math/pv5d": {
+"files": [
+"v2/app/g4-math/pv5d.html",
+"v2/app/g4-math/pv5d.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g4-math/pv5d.html",
+"v2/app/g4-math/pv5d.js"
+]
+},
+"rules": {
+"at": "8c480da90",
+"ok": true,
+"stale": [
+"v2/app/g4-math/pv5d.js"
+]
+}
+},
+"g4-math/shp5": {
+"files": [
+"v2/app/g4-math/shp5.html",
+"v2/app/g4-math/shp5.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "d9155b49f",
+"ok": true,
+"stale": [
+"v2/app/g4-math/shp5.js"
+]
+}
+},
+"g4-math/sub5": {
+"files": [
+"v2/app/g4-math/sub5.html",
+"v2/app/g4-math/sub5.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "851da40f6",
+"ok": true,
+"stale": [
+"v2/app/g4-math/sub5.js"
+]
+}
+},
+"g4-math/unit5": {
+"files": [
+"v2/app/g4-math/unit5.html",
+"v2/app/g4-math/unit5.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g4-math/unit5.html",
+"v2/app/g4-math/unit5.js"
+]
+},
+"rules": {
+"at": "4481ecb23",
+"ok": true,
+"stale": [
+"v2/app/g4-math/unit5.html",
+"v2/app/g4-math/unit5.js"
+]
+}
+},
+"g4-math/word5": {
+"files": [
+"v2/app/g4-math/word5.html",
+"v2/app/g4-math/word5.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g4-math/word5.js"
+]
+},
+"rules": {
+"at": "851da40f6",
+"ok": true,
+"stale": [
+"v2/app/g4-math/word5.js"
+]
+}
+},
+"g4-words/ws1": {
+"files": [
+"v2/app/g4-words/ws1.html",
+"v2/app/g4-words/ws1.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g4-words/ws1.js"
+]
+},
+"rules": {
+"at": "851da40f6",
+"ok": true,
+"stale": [
+"v2/app/g4-words/ws1.html",
+"v2/app/g4-words/ws1.js"
+]
+}
+},
+"g4-words/ws10": {
+"files": [
+"v2/app/g4-words/ws10.html",
+"v2/app/g4-words/ws10.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g4-words/ws10.js"
+]
+},
+"rules": {
+"at": "851da40f6",
+"ok": true,
+"stale": [
+"v2/app/g4-words/ws10.html",
+"v2/app/g4-words/ws10.js"
+]
+}
+},
+"g4-words/ws11": {
+"files": [
+"v2/app/g4-words/ws11.html",
+"v2/app/g4-words/ws11.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g4-words/ws11.js"
+]
+},
+"rules": {
+"at": "851da40f6",
+"ok": true,
+"stale": [
+"v2/app/g4-words/ws11.html",
+"v2/app/g4-words/ws11.js"
+]
+}
+},
+"g4-words/ws12": {
+"files": [
+"v2/app/g4-words/ws12.html",
+"v2/app/g4-words/ws12.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g4-words/ws12.js"
+]
+},
+"rules": {
+"at": "851da40f6",
+"ok": true,
+"stale": [
+"v2/app/g4-words/ws12.html",
+"v2/app/g4-words/ws12.js"
+]
+}
+},
+"g4-words/ws13": {
+"files": [
+"v2/app/g4-words/ws13.html",
+"v2/app/g4-words/ws13.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g4-words/ws13.js"
+]
+},
+"rules": {
+"at": "851da40f6",
+"ok": true,
+"stale": [
+"v2/app/g4-words/ws13.html",
+"v2/app/g4-words/ws13.js"
+]
+}
+},
+"g4-words/ws14": {
+"files": [
+"v2/app/g4-words/ws14.html",
+"v2/app/g4-words/ws14.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g4-words/ws14.js"
+]
+},
+"rules": {
+"at": "851da40f6",
+"ok": true,
+"stale": [
+"v2/app/g4-words/ws14.html",
+"v2/app/g4-words/ws14.js"
+]
+}
+},
+"g4-words/ws15": {
+"files": [
+"v2/app/g4-words/ws15.html",
+"v2/app/g4-words/ws15.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "851da40f6",
+"ok": true,
+"stale": [
+"v2/app/g4-words/ws15.html",
+"v2/app/g4-words/ws15.js"
+]
+}
+},
+"g4-words/ws16": {
+"files": [
+"v2/app/g4-words/ws16.html",
+"v2/app/g4-words/ws16.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "851da40f6",
+"ok": true,
+"stale": [
+"v2/app/g4-words/ws16.html",
+"v2/app/g4-words/ws16.js"
+]
+}
+},
+"g4-words/ws17": {
+"files": [
+"v2/app/g4-words/ws17.html",
+"v2/app/g4-words/ws17.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "851da40f6",
+"ok": true,
+"stale": [
+"v2/app/g4-words/ws17.html",
+"v2/app/g4-words/ws17.js"
+]
+}
+},
+"g4-words/ws18": {
+"files": [
+"v2/app/g4-words/ws18.html",
+"v2/app/g4-words/ws18.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "851da40f6",
+"ok": true,
+"stale": [
+"v2/app/g4-words/ws18.html",
+"v2/app/g4-words/ws18.js"
+]
+}
+},
+"g4-words/ws19": {
+"files": [
+"v2/app/g4-words/ws19.html",
+"v2/app/g4-words/ws19.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "851da40f6",
+"ok": true,
+"stale": [
+"v2/app/g4-words/ws19.html",
+"v2/app/g4-words/ws19.js"
+]
+}
+},
+"g4-words/ws2": {
+"files": [
+"v2/app/g4-words/ws2.html",
+"v2/app/g4-words/ws2.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g4-words/ws2.js"
+]
+},
+"rules": {
+"at": "851da40f6",
+"ok": true,
+"stale": [
+"v2/app/g4-words/ws2.html",
+"v2/app/g4-words/ws2.js"
+]
+}
+},
+"g4-words/ws20": {
+"files": [
+"v2/app/g4-words/ws20.html",
+"v2/app/g4-words/ws20.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "851da40f6",
+"ok": true,
+"stale": [
+"v2/app/g4-words/ws20.html",
+"v2/app/g4-words/ws20.js"
+]
+}
+},
+"g4-words/ws21": {
+"files": [
+"v2/app/g4-words/ws21.html",
+"v2/app/g4-words/ws21.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "851da40f6",
+"ok": true,
+"stale": [
+"v2/app/g4-words/ws21.html",
+"v2/app/g4-words/ws21.js"
+]
+}
+},
+"g4-words/ws22": {
+"files": [
+"v2/app/g4-words/ws22.html",
+"v2/app/g4-words/ws22.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "851da40f6",
+"ok": true,
+"stale": [
+"v2/app/g4-words/ws22.html",
+"v2/app/g4-words/ws22.js"
+]
+}
+},
+"g4-words/ws23": {
+"files": [
+"v2/app/g4-words/ws23.html",
+"v2/app/g4-words/ws23.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g4-words/ws23.js"
+]
+},
+"rules": {
+"at": "851da40f6",
+"ok": true,
+"stale": [
+"v2/app/g4-words/ws23.html",
+"v2/app/g4-words/ws23.js"
+]
+}
+},
+"g4-words/ws24": {
+"files": [
+"v2/app/g4-words/ws24.html",
+"v2/app/g4-words/ws24.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g4-words/ws24.js"
+]
+},
+"rules": {
+"at": "851da40f6",
+"ok": true,
+"stale": [
+"v2/app/g4-words/ws24.html",
+"v2/app/g4-words/ws24.js"
+]
+}
+},
+"g4-words/ws25": {
+"files": [
+"v2/app/g4-words/ws25.html",
+"v2/app/g4-words/ws25.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "851da40f6",
+"ok": true,
+"stale": [
+"v2/app/g4-words/ws25.html",
+"v2/app/g4-words/ws25.js"
+]
+}
+},
+"g4-words/ws26": {
+"files": [
+"v2/app/g4-words/ws26.html",
+"v2/app/g4-words/ws26.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g4-words/ws26.js"
+]
+},
+"rules": {
+"at": "851da40f6",
+"ok": true,
+"stale": [
+"v2/app/g4-words/ws26.html",
+"v2/app/g4-words/ws26.js"
+]
+}
+},
+"g4-words/ws27": {
+"files": [
+"v2/app/g4-words/ws27.html",
+"v2/app/g4-words/ws27.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "851da40f6",
+"ok": true,
+"stale": [
+"v2/app/g4-words/ws27.html",
+"v2/app/g4-words/ws27.js"
+]
+}
+},
+"g4-words/ws28": {
+"files": [
+"v2/app/g4-words/ws28.html",
+"v2/app/g4-words/ws28.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g4-words/ws28.js"
+]
+},
+"rules": {
+"at": "851da40f6",
+"ok": true,
+"stale": [
+"v2/app/g4-words/ws28.html",
+"v2/app/g4-words/ws28.js"
+]
+}
+},
+"g4-words/ws3": {
+"files": [
+"v2/app/g4-words/ws3.html",
+"v2/app/g4-words/ws3.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g4-words/ws3.js"
+]
+},
+"rules": {
+"at": "851da40f6",
+"ok": true,
+"stale": [
+"v2/app/g4-words/ws3.html",
+"v2/app/g4-words/ws3.js"
+]
+}
+},
+"g4-words/ws4": {
+"files": [
+"v2/app/g4-words/ws4.html",
+"v2/app/g4-words/ws4.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g4-words/ws4.js"
+]
+},
+"rules": {
+"at": "851da40f6",
+"ok": true,
+"stale": [
+"v2/app/g4-words/ws4.html",
+"v2/app/g4-words/ws4.js"
+]
+}
+},
+"g4-words/ws5": {
+"files": [
+"v2/app/g4-words/ws5.html",
+"v2/app/g4-words/ws5.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g4-words/ws5.js"
+]
+},
+"rules": {
+"at": "851da40f6",
+"ok": true,
+"stale": [
+"v2/app/g4-words/ws5.html",
+"v2/app/g4-words/ws5.js"
+]
+}
+},
+"g4-words/ws6": {
+"files": [
+"v2/app/g4-words/ws6.html",
+"v2/app/g4-words/ws6.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g4-words/ws6.js"
+]
+},
+"rules": {
+"at": "851da40f6",
+"ok": true,
+"stale": [
+"v2/app/g4-words/ws6.html",
+"v2/app/g4-words/ws6.js"
+]
+}
+},
+"g4-words/ws7": {
+"files": [
+"v2/app/g4-words/ws7.html",
+"v2/app/g4-words/ws7.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g4-words/ws7.js"
+]
+},
+"rules": {
+"at": "851da40f6",
+"ok": true,
+"stale": [
+"v2/app/g4-words/ws7.html",
+"v2/app/g4-words/ws7.js"
+]
+}
+},
+"g4-words/ws8": {
+"files": [
+"v2/app/g4-words/ws8.html",
+"v2/app/g4-words/ws8.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g4-words/ws8.js"
+]
+},
+"rules": {
+"at": "851da40f6",
+"ok": true,
+"stale": [
+"v2/app/g4-words/ws8.html",
+"v2/app/g4-words/ws8.js"
+]
+}
+},
+"g4-words/ws9": {
+"files": [
+"v2/app/g4-words/ws9.html",
+"v2/app/g4-words/ws9.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g4-words/ws9.js"
+]
+},
+"rules": {
+"at": "851da40f6",
+"ok": true,
+"stale": [
+"v2/app/g4-words/ws9.html",
+"v2/app/g4-words/ws9.js"
+]
+}
+},
+"g5-math/cgrid6": {
+"files": [
+"v2/app/g5-math/cgrid6.html",
+"v2/app/g5-math/cgrid6.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "d840c6496",
+"ok": true,
+"stale": []
+}
+},
+"g5-math/conv6": {
+"files": [
+"v2/app/g5-math/conv6.html",
+"v2/app/g5-math/conv6.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "d840c6496",
+"ok": true,
+"stale": []
+}
+},
+"g5-math/dfr6": {
+"files": [
+"v2/app/g5-math/dfr6.html",
+"v2/app/g5-math/dfr6.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g5-math/dfr6.js"
+]
+},
+"rules": {
+"at": "4b54edef6",
+"ok": true,
+"stale": [
+"v2/app/g5-math/dfr6.js"
+]
+}
+},
+"g5-math/div6a": {
+"files": [
+"v2/app/g5-math/div6a.html",
+"v2/app/g5-math/div6a.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "851da40f6",
+"ok": true,
+"stale": [
+"v2/app/g5-math/div6a.js"
+]
+}
+},
+"g5-math/div6b": {
+"files": [
+"v2/app/g5-math/div6b.html",
+"v2/app/g5-math/div6b.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "851da40f6",
+"ok": true,
+"stale": [
+"v2/app/g5-math/div6b.js"
+]
+}
+},
+"g5-math/eq6": {
+"files": [
+"v2/app/g5-math/eq6.html",
+"v2/app/g5-math/eq6.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "851da40f6",
+"ok": true,
+"stale": [
+"v2/app/g5-math/eq6.js"
+]
+}
+},
+"g5-math/expr6": {
+"files": [
+"v2/app/g5-math/expr6.html",
+"v2/app/g5-math/expr6.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "851da40f6",
+"ok": true,
+"stale": [
+"v2/app/g5-math/expr6.js"
+]
+}
+},
+"g5-math/mdec6": {
+"files": [
+"v2/app/g5-math/mdec6.html",
+"v2/app/g5-math/mdec6.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "3f1298136",
+"ok": true,
+"stale": [
+"v2/app/g5-math/mdec6.js"
+]
+}
+},
+"g5-math/mfr6": {
+"files": [
+"v2/app/g5-math/mfr6.html",
+"v2/app/g5-math/mfr6.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g5-math/mfr6.js"
+]
+},
+"rules": {
+"at": "4b54edef6",
+"ok": true,
+"stale": [
+"v2/app/g5-math/mfr6.js"
+]
+}
+},
+"g5-math/mul6": {
+"files": [
+"v2/app/g5-math/mul6.html",
+"v2/app/g5-math/mul6.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "851da40f6",
+"ok": true,
+"stale": [
+"v2/app/g5-math/mul6.js"
+]
+}
+},
+"g5-math/ord6": {
+"files": [
+"v2/app/g5-math/ord6.html",
+"v2/app/g5-math/ord6.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "851da40f6",
+"ok": true,
+"stale": [
+"v2/app/g5-math/ord6.js"
+]
+}
+},
+"g5-math/pv6a": {
+"files": [
+"v2/app/g5-math/pv6a.html",
+"v2/app/g5-math/pv6a.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "851da40f6",
+"ok": true,
+"stale": [
+"v2/app/g5-math/pv6a.js"
+]
+}
+},
+"g5-math/ufr6": {
+"files": [
+"v2/app/g5-math/ufr6.html",
+"v2/app/g5-math/ufr6.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g5-math/ufr6.js"
+]
+},
+"rules": {
+"at": "4b54edef6",
+"ok": true,
+"stale": [
+"v2/app/g5-math/ufr6.js"
+]
+}
+},
+"g5-math/vol6": {
+"files": [
+"v2/app/g5-math/vol6.html",
+"v2/app/g5-math/vol6.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "3f1298136",
+"ok": true,
+"stale": []
+}
+},
+"g5-words/ws1": {
+"files": [
+"v2/app/g5-words/ws1.html",
+"v2/app/g5-words/ws1.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g5-words/ws1.html"
+]
+},
+"rules": {
+"at": "95deb540d",
+"ok": true,
+"stale": [
+"v2/app/g5-words/ws1.html",
+"v2/app/g5-words/ws1.js"
+]
+}
+},
+"g5-words/ws10": {
+"files": [
+"v2/app/g5-words/ws10.html",
+"v2/app/g5-words/ws10.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g5-words/ws10.html"
+]
+},
+"rules": {
+"at": "95deb540d",
+"ok": true,
+"stale": [
+"v2/app/g5-words/ws10.html",
+"v2/app/g5-words/ws10.js"
+]
+}
+},
+"g5-words/ws11": {
+"files": [
+"v2/app/g5-words/ws11.html",
+"v2/app/g5-words/ws11.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g5-words/ws11.html"
+]
+},
+"rules": {
+"at": "95deb540d",
+"ok": true,
+"stale": [
+"v2/app/g5-words/ws11.html",
+"v2/app/g5-words/ws11.js"
+]
+}
+},
+"g5-words/ws12": {
+"files": [
+"v2/app/g5-words/ws12.html",
+"v2/app/g5-words/ws12.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g5-words/ws12.html"
+]
+},
+"rules": {
+"at": "95deb540d",
+"ok": true,
+"stale": [
+"v2/app/g5-words/ws12.html",
+"v2/app/g5-words/ws12.js"
+]
+}
+},
+"g5-words/ws13": {
+"files": [
+"v2/app/g5-words/ws13.html",
+"v2/app/g5-words/ws13.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g5-words/ws13.html"
+]
+},
+"rules": {
+"at": "95deb540d",
+"ok": true,
+"stale": [
+"v2/app/g5-words/ws13.html",
+"v2/app/g5-words/ws13.js"
+]
+}
+},
+"g5-words/ws14": {
+"files": [
+"v2/app/g5-words/ws14.html",
+"v2/app/g5-words/ws14.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g5-words/ws14.html"
+]
+},
+"rules": {
+"at": "95deb540d",
+"ok": true,
+"stale": [
+"v2/app/g5-words/ws14.html",
+"v2/app/g5-words/ws14.js"
+]
+}
+},
+"g5-words/ws15": {
+"files": [
+"v2/app/g5-words/ws15.html",
+"v2/app/g5-words/ws15.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g5-words/ws15.html",
+"v2/app/g5-words/ws15.js"
+]
+},
+"rules": {
+"at": "95deb540d",
+"ok": true,
+"stale": [
+"v2/app/g5-words/ws15.html",
+"v2/app/g5-words/ws15.js"
+]
+}
+},
+"g5-words/ws16": {
+"files": [
+"v2/app/g5-words/ws16.html",
+"v2/app/g5-words/ws16.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g5-words/ws16.html",
+"v2/app/g5-words/ws16.js"
+]
+},
+"rules": {
+"at": "851da40f6",
+"ok": true,
+"stale": [
+"v2/app/g5-words/ws16.html",
+"v2/app/g5-words/ws16.js"
+]
+}
+},
+"g5-words/ws17": {
+"files": [
+"v2/app/g5-words/ws17.html",
+"v2/app/g5-words/ws17.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g5-words/ws17.html",
+"v2/app/g5-words/ws17.js"
+]
+},
+"rules": {
+"at": "851da40f6",
+"ok": true,
+"stale": [
+"v2/app/g5-words/ws17.html",
+"v2/app/g5-words/ws17.js"
+]
+}
+},
+"g5-words/ws18": {
+"files": [
+"v2/app/g5-words/ws18.html",
+"v2/app/g5-words/ws18.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g5-words/ws18.html",
+"v2/app/g5-words/ws18.js"
+]
+},
+"rules": {
+"at": "851da40f6",
+"ok": true,
+"stale": [
+"v2/app/g5-words/ws18.html",
+"v2/app/g5-words/ws18.js"
+]
+}
+},
+"g5-words/ws19": {
+"files": [
+"v2/app/g5-words/ws19.html",
+"v2/app/g5-words/ws19.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g5-words/ws19.html",
+"v2/app/g5-words/ws19.js"
+]
+},
+"rules": {
+"at": "851da40f6",
+"ok": true,
+"stale": [
+"v2/app/g5-words/ws19.html",
+"v2/app/g5-words/ws19.js"
+]
+}
+},
+"g5-words/ws2": {
+"files": [
+"v2/app/g5-words/ws2.html",
+"v2/app/g5-words/ws2.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g5-words/ws2.html"
+]
+},
+"rules": {
+"at": "95deb540d",
+"ok": true,
+"stale": [
+"v2/app/g5-words/ws2.html",
+"v2/app/g5-words/ws2.js"
+]
+}
+},
+"g5-words/ws20": {
+"files": [
+"v2/app/g5-words/ws20.html",
+"v2/app/g5-words/ws20.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g5-words/ws20.html",
+"v2/app/g5-words/ws20.js"
+]
+},
+"rules": {
+"at": "851da40f6",
+"ok": true,
+"stale": [
+"v2/app/g5-words/ws20.html",
+"v2/app/g5-words/ws20.js"
+]
+}
+},
+"g5-words/ws21": {
+"files": [
+"v2/app/g5-words/ws21.html",
+"v2/app/g5-words/ws21.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g5-words/ws21.html",
+"v2/app/g5-words/ws21.js"
+]
+},
+"rules": {
+"at": "10a8c811c",
+"ok": true,
+"stale": [
+"v2/app/g5-words/ws21.html",
+"v2/app/g5-words/ws21.js"
+]
+}
+},
+"g5-words/ws22": {
+"files": [
+"v2/app/g5-words/ws22.html",
+"v2/app/g5-words/ws22.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g5-words/ws22.html",
+"v2/app/g5-words/ws22.js"
+]
+},
+"rules": {
+"at": "851da40f6",
+"ok": true,
+"stale": [
+"v2/app/g5-words/ws22.html",
+"v2/app/g5-words/ws22.js"
+]
+}
+},
+"g5-words/ws23": {
+"files": [
+"v2/app/g5-words/ws23.html",
+"v2/app/g5-words/ws23.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g5-words/ws23.html",
+"v2/app/g5-words/ws23.js"
+]
+},
+"rules": {
+"at": "10a8c811c",
+"ok": true,
+"stale": [
+"v2/app/g5-words/ws23.html",
+"v2/app/g5-words/ws23.js"
+]
+}
+},
+"g5-words/ws24": {
+"files": [
+"v2/app/g5-words/ws24.html",
+"v2/app/g5-words/ws24.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g5-words/ws24.html",
+"v2/app/g5-words/ws24.js"
+]
+},
+"rules": {
+"at": "10a8c811c",
+"ok": true,
+"stale": [
+"v2/app/g5-words/ws24.html",
+"v2/app/g5-words/ws24.js"
+]
+}
+},
+"g5-words/ws25": {
+"files": [
+"v2/app/g5-words/ws25.html",
+"v2/app/g5-words/ws25.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g5-words/ws25.html",
+"v2/app/g5-words/ws25.js"
+]
+},
+"rules": {
+"at": "f2d47a052",
+"ok": true,
+"stale": [
+"v2/app/g5-words/ws25.html",
+"v2/app/g5-words/ws25.js"
+]
+}
+},
+"g5-words/ws26": {
+"files": [
+"v2/app/g5-words/ws26.html",
+"v2/app/g5-words/ws26.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g5-words/ws26.html",
+"v2/app/g5-words/ws26.js"
+]
+},
+"rules": {
+"at": "10a8c811c",
+"ok": true,
+"stale": [
+"v2/app/g5-words/ws26.html",
+"v2/app/g5-words/ws26.js"
+]
+}
+},
+"g5-words/ws27": {
+"files": [
+"v2/app/g5-words/ws27.html",
+"v2/app/g5-words/ws27.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g5-words/ws27.html",
+"v2/app/g5-words/ws27.js"
+]
+},
+"rules": {
+"at": "95deb540d",
+"ok": true,
+"stale": [
+"v2/app/g5-words/ws27.html",
+"v2/app/g5-words/ws27.js"
+]
+}
+},
+"g5-words/ws28": {
+"files": [
+"v2/app/g5-words/ws28.html",
+"v2/app/g5-words/ws28.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g5-words/ws28.html",
+"v2/app/g5-words/ws28.js"
+]
+},
+"rules": {
+"at": "3cff75490",
+"ok": true,
+"stale": [
+"v2/app/g5-words/ws28.html",
+"v2/app/g5-words/ws28.js"
+]
+}
+},
+"g5-words/ws3": {
+"files": [
+"v2/app/g5-words/ws3.html",
+"v2/app/g5-words/ws3.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g5-words/ws3.html"
+]
+},
+"rules": {
+"at": "95deb540d",
+"ok": true,
+"stale": [
+"v2/app/g5-words/ws3.html",
+"v2/app/g5-words/ws3.js"
+]
+}
+},
+"g5-words/ws4": {
+"files": [
+"v2/app/g5-words/ws4.html",
+"v2/app/g5-words/ws4.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g5-words/ws4.html"
+]
+},
+"rules": {
+"at": "95deb540d",
+"ok": true,
+"stale": [
+"v2/app/g5-words/ws4.html",
+"v2/app/g5-words/ws4.js"
+]
+}
+},
+"g5-words/ws5": {
+"files": [
+"v2/app/g5-words/ws5.html",
+"v2/app/g5-words/ws5.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g5-words/ws5.html"
+]
+},
+"rules": {
+"at": "95deb540d",
+"ok": true,
+"stale": [
+"v2/app/g5-words/ws5.html",
+"v2/app/g5-words/ws5.js"
+]
+}
+},
+"g5-words/ws6": {
+"files": [
+"v2/app/g5-words/ws6.html",
+"v2/app/g5-words/ws6.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g5-words/ws6.html"
+]
+},
+"rules": {
+"at": "95deb540d",
+"ok": true,
+"stale": [
+"v2/app/g5-words/ws6.html",
+"v2/app/g5-words/ws6.js"
+]
+}
+},
+"g5-words/ws7": {
+"files": [
+"v2/app/g5-words/ws7.html",
+"v2/app/g5-words/ws7.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g5-words/ws7.html"
+]
+},
+"rules": {
+"at": "95deb540d",
+"ok": true,
+"stale": [
+"v2/app/g5-words/ws7.html",
+"v2/app/g5-words/ws7.js"
+]
+}
+},
+"g5-words/ws8": {
+"files": [
+"v2/app/g5-words/ws8.html",
+"v2/app/g5-words/ws8.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g5-words/ws8.html"
+]
+},
+"rules": {
+"at": "95deb540d",
+"ok": true,
+"stale": [
+"v2/app/g5-words/ws8.html",
+"v2/app/g5-words/ws8.js"
+]
+}
+},
+"g5-words/ws9": {
+"files": [
+"v2/app/g5-words/ws9.html",
+"v2/app/g5-words/ws9.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g5-words/ws9.html"
+]
+},
+"rules": {
+"at": "95deb540d",
+"ok": true,
+"stale": [
+"v2/app/g5-words/ws9.html",
+"v2/app/g5-words/ws9.js"
+]
+}
+},
+"g6-math/area7": {
+"files": [
+"v2/app/g6-math/area7.html",
+"v2/app/g6-math/area7.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g6-math/area7.js"
+]
+},
+"rules": {
+"at": "ea34750ab",
+"ok": true,
+"stale": [
+"v2/app/g6-math/area7.js"
+]
+}
+},
+"g6-math/dec7": {
+"files": [
+"v2/app/g6-math/dec7.html",
+"v2/app/g6-math/dec7.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "c4cce4cf2",
+"ok": true,
+"stale": [
+"v2/app/g6-math/dec7.js"
+]
+}
+},
+"g6-math/eq7": {
+"files": [
+"v2/app/g6-math/eq7.html",
+"v2/app/g6-math/eq7.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g6-math/eq7.js"
+]
+},
+"rules": {
+"at": "c4cce4cf2",
+"ok": true,
+"stale": [
+"v2/app/g6-math/eq7.js"
+]
+}
+},
+"g6-math/exp7": {
+"files": [
+"v2/app/g6-math/exp7.html",
+"v2/app/g6-math/exp7.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g6-math/exp7.js"
+]
+},
+"rules": {
+"at": "a59be54ff",
+"ok": true,
+"stale": [
+"v2/app/g6-math/exp7.js"
+]
+}
+},
+"g6-math/expr7": {
+"files": [
+"v2/app/g6-math/expr7.html",
+"v2/app/g6-math/expr7.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g6-math/expr7.js"
+]
+},
+"rules": {
+"at": "c4cce4cf2",
+"ok": true,
+"stale": [
+"v2/app/g6-math/expr7.js"
+]
+}
+},
+"g6-math/fdp7": {
+"files": [
+"v2/app/g6-math/fdp7.html",
+"v2/app/g6-math/fdp7.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "ea34750ab",
+"ok": true,
+"stale": [
+"v2/app/g6-math/fdp7.js"
+]
+}
+},
+"g6-math/frac7": {
+"files": [
+"v2/app/g6-math/frac7.html",
+"v2/app/g6-math/frac7.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g6-math/frac7.js"
+]
+},
+"rules": {
+"at": "c4cce4cf2",
+"ok": true,
+"stale": [
+"v2/app/g6-math/frac7.js"
+]
+}
+},
+"g6-math/gcf7": {
+"files": [
+"v2/app/g6-math/gcf7.html",
+"v2/app/g6-math/gcf7.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "a59be54ff",
+"ok": true,
+"stale": [
+"v2/app/g6-math/gcf7.js"
+]
+}
+},
+"g6-math/int7a": {
+"files": [
+"v2/app/g6-math/int7a.html",
+"v2/app/g6-math/int7a.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g6-math/int7a.js"
+]
+},
+"rules": {
+"at": "a59be54ff",
+"ok": true,
+"stale": [
+"v2/app/g6-math/int7a.js"
+]
+}
+},
+"g6-math/int7b": {
+"files": [
+"v2/app/g6-math/int7b.html",
+"v2/app/g6-math/int7b.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g6-math/int7b.js"
+]
+},
+"rules": {
+"at": "a59be54ff",
+"ok": true,
+"stale": [
+"v2/app/g6-math/int7b.js"
+]
+}
+},
+"g6-math/pct7": {
+"files": [
+"v2/app/g6-math/pct7.html",
+"v2/app/g6-math/pct7.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g6-math/pct7.js"
+]
+},
+"rules": {
+"at": "ea34750ab",
+"ok": true,
+"stale": [
+"v2/app/g6-math/pct7.js"
+]
+}
+},
+"g6-math/prob7": {
+"files": [
+"v2/app/g6-math/prob7.html",
+"v2/app/g6-math/prob7.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g6-math/prob7.js"
+]
+},
+"rules": {
+"at": "d984e3cd1",
+"ok": true,
+"stale": [
+"v2/app/g6-math/prob7.js"
+]
+}
+},
+"g6-math/prop7": {
+"files": [
+"v2/app/g6-math/prop7.html",
+"v2/app/g6-math/prop7.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g6-math/prop7.js"
+]
+},
+"rules": {
+"at": "3f02e90e9",
+"ok": true,
+"stale": [
+"v2/app/g6-math/prop7.js"
+]
+}
+},
+"g6-math/quad7": {
+"files": [
+"v2/app/g6-math/quad7.html",
+"v2/app/g6-math/quad7.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g6-math/quad7.js"
+]
+},
+"rules": {
+"at": "0580c1be7",
+"ok": false,
+"stale": [
+"v2/app/g6-math/quad7.js"
+]
+}
+},
+"g6-math/ratio7": {
+"files": [
+"v2/app/g6-math/ratio7.html",
+"v2/app/g6-math/ratio7.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g6-math/ratio7.js"
+]
+},
+"rules": {
+"at": "ea34750ab",
+"ok": true,
+"stale": [
+"v2/app/g6-math/ratio7.js"
+]
+}
+},
+"g6-math/stat7": {
+"files": [
+"v2/app/g6-math/stat7.html",
+"v2/app/g6-math/stat7.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g6-math/stat7.js"
+]
+},
+"rules": {
+"at": "ea34750ab",
+"ok": true,
+"stale": [
+"v2/app/g6-math/stat7.js"
+]
+}
+},
+"g6-math/vol7": {
+"files": [
+"v2/app/g6-math/vol7.html",
+"v2/app/g6-math/vol7.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g6-math/vol7.js"
+]
+},
+"rules": {
+"at": "d984e3cd1",
+"ok": true,
+"stale": [
+"v2/app/g6-math/vol7.js"
+]
+}
+},
+"g6-words/ws1": {
+"files": [
+"v2/app/g6-words/ws1.html",
+"v2/app/g6-words/ws1.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g6-words/ws1.html",
+"v2/app/g6-words/ws1.js"
+]
+},
+"rules": {
+"at": "8ac8cc8ca",
+"ok": true,
+"stale": [
+"v2/app/g6-words/ws1.html",
+"v2/app/g6-words/ws1.js"
+]
+}
+},
+"g6-words/ws10": {
+"files": [
+"v2/app/g6-words/ws10.html",
+"v2/app/g6-words/ws10.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g6-words/ws10.html",
+"v2/app/g6-words/ws10.js"
+]
+},
+"rules": {
+"at": "f6bb342a6",
+"ok": true,
+"stale": [
+"v2/app/g6-words/ws10.html",
+"v2/app/g6-words/ws10.js"
+]
+}
+},
+"g6-words/ws11": {
+"files": [
+"v2/app/g6-words/ws11.html",
+"v2/app/g6-words/ws11.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g6-words/ws11.html",
+"v2/app/g6-words/ws11.js"
+]
+},
+"rules": {
+"at": "854e0a5f5",
+"ok": true,
+"stale": [
+"v2/app/g6-words/ws11.html",
+"v2/app/g6-words/ws11.js"
+]
+}
+},
+"g6-words/ws12": {
+"files": [
+"v2/app/g6-words/ws12.html",
+"v2/app/g6-words/ws12.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g6-words/ws12.html",
+"v2/app/g6-words/ws12.js"
+]
+},
+"rules": {
+"at": "854e0a5f5",
+"ok": true,
+"stale": [
+"v2/app/g6-words/ws12.html",
+"v2/app/g6-words/ws12.js"
+]
+}
+},
+"g6-words/ws13": {
+"files": [
+"v2/app/g6-words/ws13.html",
+"v2/app/g6-words/ws13.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g6-words/ws13.html",
+"v2/app/g6-words/ws13.js"
+]
+},
+"rules": {
+"at": "854e0a5f5",
+"ok": true,
+"stale": [
+"v2/app/g6-words/ws13.html",
+"v2/app/g6-words/ws13.js"
+]
+}
+},
+"g6-words/ws14": {
+"files": [
+"v2/app/g6-words/ws14.html",
+"v2/app/g6-words/ws14.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g6-words/ws14.html",
+"v2/app/g6-words/ws14.js"
+]
+},
+"rules": {
+"at": "854e0a5f5",
+"ok": true,
+"stale": [
+"v2/app/g6-words/ws14.html",
+"v2/app/g6-words/ws14.js"
+]
+}
+},
+"g6-words/ws15": {
+"files": [
+"v2/app/g6-words/ws15.html",
+"v2/app/g6-words/ws15.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g6-words/ws15.html",
+"v2/app/g6-words/ws15.js"
+]
+},
+"rules": {
+"at": "854e0a5f5",
+"ok": true,
+"stale": [
+"v2/app/g6-words/ws15.html",
+"v2/app/g6-words/ws15.js"
+]
+}
+},
+"g6-words/ws16": {
+"files": [
+"v2/app/g6-words/ws16.html",
+"v2/app/g6-words/ws16.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g6-words/ws16.html",
+"v2/app/g6-words/ws16.js"
+]
+},
+"rules": {
+"at": "373b173ca",
+"ok": true,
+"stale": [
+"v2/app/g6-words/ws16.html",
+"v2/app/g6-words/ws16.js"
+]
+}
+},
+"g6-words/ws2": {
+"files": [
+"v2/app/g6-words/ws2.html",
+"v2/app/g6-words/ws2.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g6-words/ws2.html",
+"v2/app/g6-words/ws2.js"
+]
+},
+"rules": {
+"at": "8ac8cc8ca",
+"ok": true,
+"stale": [
+"v2/app/g6-words/ws2.html",
+"v2/app/g6-words/ws2.js"
+]
+}
+},
+"g6-words/ws3": {
+"files": [
+"v2/app/g6-words/ws3.html",
+"v2/app/g6-words/ws3.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g6-words/ws3.html",
+"v2/app/g6-words/ws3.js"
+]
+},
+"rules": {
+"at": "8ac8cc8ca",
+"ok": true,
+"stale": [
+"v2/app/g6-words/ws3.html",
+"v2/app/g6-words/ws3.js"
+]
+}
+},
+"g6-words/ws4": {
+"files": [
+"v2/app/g6-words/ws4.html",
+"v2/app/g6-words/ws4.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g6-words/ws4.html",
+"v2/app/g6-words/ws4.js"
+]
+},
+"rules": {
+"at": "8ac8cc8ca",
+"ok": true,
+"stale": [
+"v2/app/g6-words/ws4.html",
+"v2/app/g6-words/ws4.js"
+]
+}
+},
+"g6-words/ws5": {
+"files": [
+"v2/app/g6-words/ws5.html",
+"v2/app/g6-words/ws5.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g6-words/ws5.html",
+"v2/app/g6-words/ws5.js"
+]
+},
+"rules": {
+"at": "8ac8cc8ca",
+"ok": true,
+"stale": [
+"v2/app/g6-words/ws5.html",
+"v2/app/g6-words/ws5.js"
+]
+}
+},
+"g6-words/ws6": {
+"files": [
+"v2/app/g6-words/ws6.html",
+"v2/app/g6-words/ws6.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g6-words/ws6.html",
+"v2/app/g6-words/ws6.js"
+]
+},
+"rules": {
+"at": "f6bb342a6",
+"ok": true,
+"stale": [
+"v2/app/g6-words/ws6.html",
+"v2/app/g6-words/ws6.js"
+]
+}
+},
+"g6-words/ws7": {
+"files": [
+"v2/app/g6-words/ws7.html",
+"v2/app/g6-words/ws7.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g6-words/ws7.html",
+"v2/app/g6-words/ws7.js"
+]
+},
+"rules": {
+"at": "f6bb342a6",
+"ok": true,
+"stale": [
+"v2/app/g6-words/ws7.html",
+"v2/app/g6-words/ws7.js"
+]
+}
+},
+"g6-words/ws8": {
+"files": [
+"v2/app/g6-words/ws8.html",
+"v2/app/g6-words/ws8.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g6-words/ws8.html",
+"v2/app/g6-words/ws8.js"
+]
+},
+"rules": {
+"at": "f6bb342a6",
+"ok": true,
+"stale": [
+"v2/app/g6-words/ws8.html",
+"v2/app/g6-words/ws8.js"
+]
+}
+},
+"g6-words/ws9": {
+"files": [
+"v2/app/g6-words/ws9.html",
+"v2/app/g6-words/ws9.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g6-words/ws9.html",
+"v2/app/g6-words/ws9.js"
+]
+},
+"rules": {
+"at": "f6bb342a6",
+"ok": true,
+"stale": [
+"v2/app/g6-words/ws9.html",
+"v2/app/g6-words/ws9.js"
+]
+}
+},
+"g7-math/circ8": {
+"files": [
+"v2/app/g7-math/circ8.html",
+"v2/app/g7-math/circ8.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "cbeb15529",
+"ok": true,
+"stale": []
+}
+},
+"g7-math/dec8": {
+"files": [
+"v2/app/g7-math/dec8.html",
+"v2/app/g7-math/dec8.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "510b15348",
+"ok": true,
+"stale": [
+"v2/app/g7-math/dec8.js"
+]
+}
+},
+"g7-math/eq8": {
+"files": [
+"v2/app/g7-math/eq8.html",
+"v2/app/g7-math/eq8.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g7-math/eq8.js"
+]
+},
+"rules": {
+"at": "510b15348",
+"ok": true,
+"stale": [
+"v2/app/g7-math/eq8.js"
+]
+}
+},
+"g7-math/geo8": {
+"files": [
+"v2/app/g7-math/geo8.html",
+"v2/app/g7-math/geo8.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "cbeb15529",
+"ok": true,
+"stale": []
+}
+},
+"g7-math/ineq8": {
+"files": [
+"v2/app/g7-math/ineq8.html",
+"v2/app/g7-math/ineq8.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g7-math/ineq8.js"
+]
+},
+"rules": {
+"at": "9ef1a2fbd",
+"ok": true,
+"stale": [
+"v2/app/g7-math/ineq8.js"
+]
+}
+},
+"g7-math/int8": {
+"files": [
+"v2/app/g7-math/int8.html",
+"v2/app/g7-math/int8.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g7-math/int8.js"
+]
+},
+"rules": {
+"at": "788acbde2",
+"ok": true,
+"stale": [
+"v2/app/g7-math/int8.js"
+]
+}
+},
+"g7-math/pct8": {
+"files": [
+"v2/app/g7-math/pct8.html",
+"v2/app/g7-math/pct8.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g7-math/pct8.js"
+]
+},
+"rules": {
+"at": "9ef1a2fbd",
+"ok": true,
+"stale": [
+"v2/app/g7-math/pct8.js"
+]
+}
+},
+"g7-math/prop8": {
+"files": [
+"v2/app/g7-math/prop8.html",
+"v2/app/g7-math/prop8.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g7-math/prop8.js"
+]
+},
+"rules": {
+"at": "9ef1a2fbd",
+"ok": true,
+"stale": [
+"v2/app/g7-math/prop8.js"
+]
+}
+},
+"g7-math/rat8a": {
+"files": [
+"v2/app/g7-math/rat8a.html",
+"v2/app/g7-math/rat8a.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g7-math/rat8a.js"
+]
+},
+"rules": {
+"at": "510b15348",
+"ok": true,
+"stale": [
+"v2/app/g7-math/rat8a.js"
+]
+}
+},
+"g7-math/rat8b": {
+"files": [
+"v2/app/g7-math/rat8b.html",
+"v2/app/g7-math/rat8b.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g7-math/rat8b.js"
+]
+},
+"rules": {
+"at": "510b15348",
+"ok": true,
+"stale": [
+"v2/app/g7-math/rat8b.js"
+]
+}
+},
+"g7-math/scale8": {
+"files": [
+"v2/app/g7-math/scale8.html",
+"v2/app/g7-math/scale8.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g7-math/scale8.js"
+]
+},
+"rules": {
+"at": "9ef1a2fbd",
+"ok": true,
+"stale": [
+"v2/app/g7-math/scale8.js"
+]
+}
+},
+"g7-math/simp8": {
+"files": [
+"v2/app/g7-math/simp8.html",
+"v2/app/g7-math/simp8.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g7-math/simp8.js"
+]
+},
+"rules": {
+"at": "510b15348",
+"ok": true,
+"stale": [
+"v2/app/g7-math/simp8.js"
+]
+}
+},
+"g7-math/story8": {
+"files": [
+"v2/app/g7-math/story8.html",
+"v2/app/g7-math/story8.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g7-math/story8.js"
+]
+},
+"rules": {
+"at": "9ef1a2fbd",
+"ok": true,
+"stale": [
+"v2/app/g7-math/story8.js"
+]
+}
+},
+"g7-words/ws1": {
+"files": [
+"v2/app/g7-words/ws1.html",
+"v2/app/g7-words/ws1.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g7-words/ws1.html",
+"v2/app/g7-words/ws1.js"
+]
+},
+"rules": {
+"at": "373b173ca",
+"ok": true,
+"stale": [
+"v2/app/g7-words/ws1.html",
+"v2/app/g7-words/ws1.js"
+]
+}
+},
+"g7-words/ws10": {
+"files": [
+"v2/app/g7-words/ws10.html",
+"v2/app/g7-words/ws10.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g7-words/ws10.html",
+"v2/app/g7-words/ws10.js"
+]
+}
+},
+"g7-words/ws11": {
+"files": [
+"v2/app/g7-words/ws11.html",
+"v2/app/g7-words/ws11.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g7-words/ws11.html",
+"v2/app/g7-words/ws11.js"
+]
+}
+},
+"g7-words/ws12": {
+"files": [
+"v2/app/g7-words/ws12.html",
+"v2/app/g7-words/ws12.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g7-words/ws12.html",
+"v2/app/g7-words/ws12.js"
+]
+}
+},
+"g7-words/ws13": {
+"files": [
+"v2/app/g7-words/ws13.html",
+"v2/app/g7-words/ws13.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g7-words/ws13.html",
+"v2/app/g7-words/ws13.js"
+]
+}
+},
+"g7-words/ws14": {
+"files": [
+"v2/app/g7-words/ws14.html",
+"v2/app/g7-words/ws14.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g7-words/ws14.html",
+"v2/app/g7-words/ws14.js"
+]
+}
+},
+"g7-words/ws2": {
+"files": [
+"v2/app/g7-words/ws2.html",
+"v2/app/g7-words/ws2.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g7-words/ws2.html",
+"v2/app/g7-words/ws2.js"
+]
+},
+"rules": {
+"at": "373b173ca",
+"ok": true,
+"stale": [
+"v2/app/g7-words/ws2.html",
+"v2/app/g7-words/ws2.js"
+]
+}
+},
+"g7-words/ws3": {
+"files": [
+"v2/app/g7-words/ws3.html",
+"v2/app/g7-words/ws3.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g7-words/ws3.html",
+"v2/app/g7-words/ws3.js"
+]
+},
+"rules": {
+"at": "373b173ca",
+"ok": true,
+"stale": [
+"v2/app/g7-words/ws3.html",
+"v2/app/g7-words/ws3.js"
+]
+}
+},
+"g7-words/ws4": {
+"files": [
+"v2/app/g7-words/ws4.html",
+"v2/app/g7-words/ws4.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g7-words/ws4.html",
+"v2/app/g7-words/ws4.js"
+]
+},
+"rules": {
+"at": "373b173ca",
+"ok": true,
+"stale": [
+"v2/app/g7-words/ws4.html",
+"v2/app/g7-words/ws4.js"
+]
+}
+},
+"g7-words/ws5": {
+"files": [
+"v2/app/g7-words/ws5.html",
+"v2/app/g7-words/ws5.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g7-words/ws5.html",
+"v2/app/g7-words/ws5.js"
+]
+},
+"rules": {
+"at": "3a334e4b0",
+"ok": true,
+"stale": [
+"v2/app/g7-words/ws5.html",
+"v2/app/g7-words/ws5.js"
+]
+}
+},
+"g7-words/ws6": {
+"files": [
+"v2/app/g7-words/ws6.html",
+"v2/app/g7-words/ws6.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g7-words/ws6.html",
+"v2/app/g7-words/ws6.js"
+]
+},
+"rules": {
+"at": "3a334e4b0",
+"ok": true,
+"stale": [
+"v2/app/g7-words/ws6.html",
+"v2/app/g7-words/ws6.js"
+]
+}
+},
+"g7-words/ws7": {
+"files": [
+"v2/app/g7-words/ws7.html",
+"v2/app/g7-words/ws7.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g7-words/ws7.html",
+"v2/app/g7-words/ws7.js"
+]
+},
+"rules": {
+"at": "3a334e4b0",
+"ok": true,
+"stale": [
+"v2/app/g7-words/ws7.html",
+"v2/app/g7-words/ws7.js"
+]
+}
+},
+"g7-words/ws8": {
+"files": [
+"v2/app/g7-words/ws8.html",
+"v2/app/g7-words/ws8.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g7-words/ws8.html",
+"v2/app/g7-words/ws8.js"
+]
+},
+"rules": {
+"at": "3a334e4b0",
+"ok": true,
+"stale": [
+"v2/app/g7-words/ws8.html",
+"v2/app/g7-words/ws8.js"
+]
+}
+},
+"g7-words/ws9": {
+"files": [
+"v2/app/g7-words/ws9.html",
+"v2/app/g7-words/ws9.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g7-words/ws9.html",
+"v2/app/g7-words/ws9.js"
+]
+},
+"rules": {
+"at": "3a334e4b0",
+"ok": true,
+"stale": [
+"v2/app/g7-words/ws9.html",
+"v2/app/g7-words/ws9.js"
+]
+}
+},
+"g8-math/ang9": {
+"files": [
+"v2/app/g8-math/ang9.html",
+"v2/app/g8-math/ang9.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g8-math/ang9.js"
+]
+},
+"rules": {
+"at": "788acbde2",
+"ok": true,
+"stale": [
+"v2/app/g8-math/ang9.js"
+]
+}
+},
+"g8-math/data9": {
+"files": [
+"v2/app/g8-math/data9.html",
+"v2/app/g8-math/data9.js"
+],
+"play": {
+"at": "22e3687a3",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "788acbde2",
+"ok": true,
+"stale": [
+"v2/app/g8-math/data9.js"
+]
+}
+},
+"g8-math/est9": {
+"files": [
+"v2/app/g8-math/est9.html",
+"v2/app/g8-math/est9.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g8-math/est9.js"
+]
+},
+"rules": {
+"at": "d984e3cd1",
+"ok": true,
+"stale": [
+"v2/app/g8-math/est9.js"
+]
+}
+},
+"g8-math/exp9": {
+"files": [
+"v2/app/g8-math/exp9.html",
+"v2/app/g8-math/exp9.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "bb78ba909",
+"ok": true,
+"stale": []
+}
+},
+"g8-math/fn9": {
+"files": [
+"v2/app/g8-math/fn9.html",
+"v2/app/g8-math/fn9.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "10495527a",
+"ok": true,
+"stale": [
+"v2/app/g8-math/fn9.js"
+]
+}
+},
+"g8-math/line9": {
+"files": [
+"v2/app/g8-math/line9.html",
+"v2/app/g8-math/line9.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "10495527a",
+"ok": true,
+"stale": []
+}
+},
+"g8-math/nonlin9": {
+"files": [
+"v2/app/g8-math/nonlin9.html",
+"v2/app/g8-math/nonlin9.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "bbdf2d948",
+"ok": true,
+"stale": []
+}
+},
+"g8-math/pyth9": {
+"files": [
+"v2/app/g8-math/pyth9.html",
+"v2/app/g8-math/pyth9.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g8-math/pyth9.js"
+]
+},
+"rules": {
+"at": "d984e3cd1",
+"ok": true,
+"stale": [
+"v2/app/g8-math/pyth9.js"
+]
+}
+},
+"g8-math/real9": {
+"files": [
+"v2/app/g8-math/real9.html",
+"v2/app/g8-math/real9.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "bbdf2d948",
+"ok": true,
+"stale": []
+}
+},
+"g8-math/rep9": {
+"files": [
+"v2/app/g8-math/rep9.html",
+"v2/app/g8-math/rep9.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g8-math/rep9.js"
+]
+},
+"rules": {
+"at": "d984e3cd1",
+"ok": true,
+"stale": [
+"v2/app/g8-math/rep9.js"
+]
+}
+},
+"g8-math/root9": {
+"files": [
+"v2/app/g8-math/root9.html",
+"v2/app/g8-math/root9.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "bbdf2d948",
+"ok": true,
+"stale": []
+}
+},
+"g8-math/slope9": {
+"files": [
+"v2/app/g8-math/slope9.html",
+"v2/app/g8-math/slope9.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "a5bb180f5",
+"ok": true,
+"stale": []
+}
+},
+"g8-math/solve9": {
+"files": [
+"v2/app/g8-math/solve9.html",
+"v2/app/g8-math/solve9.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "bb78ba909",
+"ok": true,
+"stale": [
+"v2/app/g8-math/solve9.js"
+]
+}
+},
+"g8-math/sys9": {
+"files": [
+"v2/app/g8-math/sys9.html",
+"v2/app/g8-math/sys9.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "bb78ba909",
+"ok": true,
+"stale": [
+"v2/app/g8-math/sys9.js"
+]
+}
+},
+"g8-math/table9": {
+"files": [
+"v2/app/g8-math/table9.html",
+"v2/app/g8-math/table9.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g8-math/table9.js"
+]
+},
+"rules": {
+"at": "788acbde2",
+"ok": true,
+"stale": [
+"v2/app/g8-math/table9.js"
+]
+}
+},
+"g8-math/tran9": {
+"files": [
+"v2/app/g8-math/tran9.html",
+"v2/app/g8-math/tran9.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g8-math/tran9.js"
+]
+},
+"rules": {
+"at": "0580c1be7",
+"ok": false,
+"stale": [
+"v2/app/g8-math/tran9.js"
+]
+}
+},
+"g8-math/vol9": {
+"files": [
+"v2/app/g8-math/vol9.html",
+"v2/app/g8-math/vol9.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g8-math/vol9.js"
+]
+},
+"rules": {
+"at": "788acbde2",
+"ok": true,
+"stale": [
+"v2/app/g8-math/vol9.js"
+]
+}
+},
+"g8-words/ws1": {
+"files": [
+"v2/app/g8-words/ws1.html",
+"v2/app/g8-words/ws1.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g8-words/ws1.html",
+"v2/app/g8-words/ws1.js"
+]
+}
+},
+"g8-words/ws10": {
+"files": [
+"v2/app/g8-words/ws10.html",
+"v2/app/g8-words/ws10.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g8-words/ws10.html",
+"v2/app/g8-words/ws10.js"
+]
+}
+},
+"g8-words/ws11": {
+"files": [
+"v2/app/g8-words/ws11.html",
+"v2/app/g8-words/ws11.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g8-words/ws11.html",
+"v2/app/g8-words/ws11.js"
+]
+}
+},
+"g8-words/ws12": {
+"files": [
+"v2/app/g8-words/ws12.html",
+"v2/app/g8-words/ws12.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g8-words/ws12.html",
+"v2/app/g8-words/ws12.js"
+]
+}
+},
+"g8-words/ws2": {
+"files": [
+"v2/app/g8-words/ws2.html",
+"v2/app/g8-words/ws2.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g8-words/ws2.html",
+"v2/app/g8-words/ws2.js"
+]
+}
+},
+"g8-words/ws3": {
+"files": [
+"v2/app/g8-words/ws3.html",
+"v2/app/g8-words/ws3.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g8-words/ws3.html",
+"v2/app/g8-words/ws3.js"
+]
+}
+},
+"g8-words/ws4": {
+"files": [
+"v2/app/g8-words/ws4.html",
+"v2/app/g8-words/ws4.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g8-words/ws4.html",
+"v2/app/g8-words/ws4.js"
+]
+}
+},
+"g8-words/ws5": {
+"files": [
+"v2/app/g8-words/ws5.html",
+"v2/app/g8-words/ws5.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g8-words/ws5.html",
+"v2/app/g8-words/ws5.js"
+]
+}
+},
+"g8-words/ws6": {
+"files": [
+"v2/app/g8-words/ws6.html",
+"v2/app/g8-words/ws6.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g8-words/ws6.html",
+"v2/app/g8-words/ws6.js"
+]
+}
+},
+"g8-words/ws7": {
+"files": [
+"v2/app/g8-words/ws7.html",
+"v2/app/g8-words/ws7.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g8-words/ws7.html",
+"v2/app/g8-words/ws7.js"
+]
+}
+},
+"g8-words/ws8": {
+"files": [
+"v2/app/g8-words/ws8.html",
+"v2/app/g8-words/ws8.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g8-words/ws8.html",
+"v2/app/g8-words/ws8.js"
+]
+}
+},
+"g8-words/ws9": {
+"files": [
+"v2/app/g8-words/ws9.html",
+"v2/app/g8-words/ws9.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g8-words/ws9.html",
+"v2/app/g8-words/ws9.js"
+]
+}
+},
+"geo1": {
+"files": [
+"v2/app/g2-math/geo1.html",
+"v2/app/g2-math/geo1.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g2-math/geo1.html",
+"v2/app/g2-math/geo1.js"
+]
+},
+"rules": {
+"at": "851da40f6",
+"ok": true,
+"stale": [
+"v2/app/g2-math/geo1.html",
+"v2/app/g2-math/geo1.js"
+]
+}
+},
+"grammar/g2-1": {
+"files": [
+"v2/app/grammar/g2-1.html",
+"v2/app/grammar/g2-1.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "851da40f6",
+"ok": true,
+"stale": [
+"v2/app/grammar/g2-1.js"
+]
+}
+},
+"grammar/g2-10": {
+"files": [
+"v2/app/grammar/g2-10.html",
+"v2/app/grammar/g2-10.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "851da40f6",
+"ok": true,
+"stale": [
+"v2/app/grammar/g2-10.js"
+]
+}
+},
+"grammar/g2-11": {
+"files": [
+"v2/app/grammar/g2-11.html",
+"v2/app/grammar/g2-11.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "851da40f6",
+"ok": true,
+"stale": [
+"v2/app/grammar/g2-11.js"
+]
+}
+},
+"grammar/g2-12": {
+"files": [
+"v2/app/grammar/g2-12.html",
+"v2/app/grammar/g2-12.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "10a8c811c",
+"ok": true,
+"stale": [
+"v2/app/grammar/g2-12.js"
+]
+}
+},
+"grammar/g2-13": {
+"files": [
+"v2/app/grammar/g2-13.html",
+"v2/app/grammar/g2-13.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "851da40f6",
+"ok": true,
+"stale": [
+"v2/app/grammar/g2-13.js"
+]
+}
+},
+"grammar/g2-14": {
+"files": [
+"v2/app/grammar/g2-14.html",
+"v2/app/grammar/g2-14.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "851da40f6",
+"ok": true,
+"stale": [
+"v2/app/grammar/g2-14.js"
+]
+}
+},
+"grammar/g2-15": {
+"files": [
+"v2/app/grammar/g2-15.html",
+"v2/app/grammar/g2-15.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "851da40f6",
+"ok": true,
+"stale": [
+"v2/app/grammar/g2-15.js"
+]
+}
+},
+"grammar/g2-16": {
+"files": [
+"v2/app/grammar/g2-16.html",
+"v2/app/grammar/g2-16.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "10a8c811c",
+"ok": true,
+"stale": [
+"v2/app/grammar/g2-16.js"
+]
+}
+},
+"grammar/g2-17": {
+"files": [
+"v2/app/grammar/g2-17.html",
+"v2/app/grammar/g2-17.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "10a8c811c",
+"ok": true,
+"stale": [
+"v2/app/grammar/g2-17.js"
+]
+}
+},
+"grammar/g2-18": {
+"files": [
+"v2/app/grammar/g2-18.html",
+"v2/app/grammar/g2-18.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "10a8c811c",
+"ok": true,
+"stale": [
+"v2/app/grammar/g2-18.js"
+]
+}
+},
+"grammar/g2-19": {
+"files": [
+"v2/app/grammar/g2-19.html",
+"v2/app/grammar/g2-19.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "10a8c811c",
+"ok": true,
+"stale": [
+"v2/app/grammar/g2-19.js"
+]
+}
+},
+"grammar/g2-2": {
+"files": [
+"v2/app/grammar/g2-2.html",
+"v2/app/grammar/g2-2.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "851da40f6",
+"ok": true,
+"stale": [
+"v2/app/grammar/g2-2.js"
+]
+}
+},
+"grammar/g2-20": {
+"files": [
+"v2/app/grammar/g2-20.html",
+"v2/app/grammar/g2-20.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "10a8c811c",
+"ok": true,
+"stale": [
+"v2/app/grammar/g2-20.js"
+]
+}
+},
+"grammar/g2-21": {
+"files": [
+"v2/app/grammar/g2-21.html",
+"v2/app/grammar/g2-21.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "7a78f1fe4",
+"ok": true,
+"stale": [
+"v2/app/grammar/g2-21.js"
+]
+}
+},
+"grammar/g2-22": {
+"files": [
+"v2/app/grammar/g2-22.html",
+"v2/app/grammar/g2-22.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "7a78f1fe4",
+"ok": true,
+"stale": [
+"v2/app/grammar/g2-22.js"
+]
+}
+},
+"grammar/g2-23": {
+"files": [
+"v2/app/grammar/g2-23.html",
+"v2/app/grammar/g2-23.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "7a78f1fe4",
+"ok": true,
+"stale": [
+"v2/app/grammar/g2-23.js"
+]
+}
+},
+"grammar/g2-24": {
+"files": [
+"v2/app/grammar/g2-24.html",
+"v2/app/grammar/g2-24.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "ccb61a50f",
+"ok": true,
+"stale": []
+}
+},
+"grammar/g2-25": {
+"files": [
+"v2/app/grammar/g2-25.html",
+"v2/app/grammar/g2-25.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "7a78f1fe4",
+"ok": true,
+"stale": [
+"v2/app/grammar/g2-25.js"
+]
+}
+},
+"grammar/g2-26": {
+"files": [
+"v2/app/grammar/g2-26.html",
+"v2/app/grammar/g2-26.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "dbeabfbec",
+"ok": true,
+"stale": [
+"v2/app/grammar/g2-26.js"
+]
+}
+},
+"grammar/g2-27": {
+"files": [
+"v2/app/grammar/g2-27.html",
+"v2/app/grammar/g2-27.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "dbeabfbec",
+"ok": true,
+"stale": [
+"v2/app/grammar/g2-27.js"
+]
+}
+},
+"grammar/g2-28": {
+"files": [
+"v2/app/grammar/g2-28.html",
+"v2/app/grammar/g2-28.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "dbeabfbec",
+"ok": true,
+"stale": [
+"v2/app/grammar/g2-28.js"
+]
+}
+},
+"grammar/g2-29": {
+"files": [
+"v2/app/grammar/g2-29.html",
+"v2/app/grammar/g2-29.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "dbeabfbec",
+"ok": true,
+"stale": [
+"v2/app/grammar/g2-29.js"
+]
+}
+},
+"grammar/g2-3": {
+"files": [
+"v2/app/grammar/g2-3.html",
+"v2/app/grammar/g2-3.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "851da40f6",
+"ok": true,
+"stale": [
+"v2/app/grammar/g2-3.js"
+]
+}
+},
+"grammar/g2-30": {
+"files": [
+"v2/app/grammar/g2-30.html",
+"v2/app/grammar/g2-30.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "dbeabfbec",
+"ok": true,
+"stale": [
+"v2/app/grammar/g2-30.js"
+]
+}
+},
+"grammar/g2-31": {
+"files": [
+"v2/app/grammar/g2-31.html",
+"v2/app/grammar/g2-31.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "b87efb671",
+"ok": true,
+"stale": []
+}
+},
+"grammar/g2-32": {
+"files": [
+"v2/app/grammar/g2-32.html",
+"v2/app/grammar/g2-32.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "b87efb671",
+"ok": true,
+"stale": []
+}
+},
+"grammar/g2-33": {
+"files": [
+"v2/app/grammar/g2-33.html",
+"v2/app/grammar/g2-33.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "b87efb671",
+"ok": true,
+"stale": [
+"v2/app/grammar/g2-33.js"
+]
+}
+},
+"grammar/g2-4": {
+"files": [
+"v2/app/grammar/g2-4.html",
+"v2/app/grammar/g2-4.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "851da40f6",
+"ok": true,
+"stale": [
+"v2/app/grammar/g2-4.js"
+]
+}
+},
+"grammar/g2-5": {
+"files": [
+"v2/app/grammar/g2-5.html",
+"v2/app/grammar/g2-5.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "851da40f6",
+"ok": true,
+"stale": [
+"v2/app/grammar/g2-5.js"
+]
+}
+},
+"grammar/g2-6": {
+"files": [
+"v2/app/grammar/g2-6.html",
+"v2/app/grammar/g2-6.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "851da40f6",
+"ok": true,
+"stale": [
+"v2/app/grammar/g2-6.js"
+]
+}
+},
+"grammar/g2-7": {
+"files": [
+"v2/app/grammar/g2-7.html",
+"v2/app/grammar/g2-7.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "851da40f6",
+"ok": true,
+"stale": [
+"v2/app/grammar/g2-7.js"
+]
+}
+},
+"grammar/g2-8": {
+"files": [
+"v2/app/grammar/g2-8.html",
+"v2/app/grammar/g2-8.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "851da40f6",
+"ok": true,
+"stale": [
+"v2/app/grammar/g2-8.js"
+]
+}
+},
+"grammar/g2-9": {
+"files": [
+"v2/app/grammar/g2-9.html",
+"v2/app/grammar/g2-9.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "851da40f6",
+"ok": true,
+"stale": [
+"v2/app/grammar/g2-9.js"
+]
+}
+},
+"grammar/g3-1": {
+"files": [
+"v2/app/grammar/g3-1.html",
+"v2/app/grammar/g3-1.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "851da40f6",
+"ok": true,
+"stale": [
+"v2/app/grammar/g3-1.js"
+]
+}
+},
+"grammar/g3-10": {
+"files": [
+"v2/app/grammar/g3-10.html",
+"v2/app/grammar/g3-10.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "851da40f6",
+"ok": true,
+"stale": [
+"v2/app/grammar/g3-10.js"
+]
+}
+},
+"grammar/g3-11": {
+"files": [
+"v2/app/grammar/g3-11.html",
+"v2/app/grammar/g3-11.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "10a8c811c",
+"ok": true,
+"stale": [
+"v2/app/grammar/g3-11.js"
+]
+}
+},
+"grammar/g3-12": {
+"files": [
+"v2/app/grammar/g3-12.html",
+"v2/app/grammar/g3-12.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "10a8c811c",
+"ok": true,
+"stale": [
+"v2/app/grammar/g3-12.js"
+]
+}
+},
+"grammar/g3-13": {
+"files": [
+"v2/app/grammar/g3-13.html",
+"v2/app/grammar/g3-13.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "10a8c811c",
+"ok": true,
+"stale": [
+"v2/app/grammar/g3-13.js"
+]
+}
+},
+"grammar/g3-14": {
+"files": [
+"v2/app/grammar/g3-14.html",
+"v2/app/grammar/g3-14.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "3dd3582a1",
+"ok": true,
+"stale": []
+}
+},
+"grammar/g3-15": {
+"files": [
+"v2/app/grammar/g3-15.html",
+"v2/app/grammar/g3-15.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "10a8c811c",
+"ok": true,
+"stale": [
+"v2/app/grammar/g3-15.js"
+]
+}
+},
+"grammar/g3-16": {
+"files": [
+"v2/app/grammar/g3-16.html",
+"v2/app/grammar/g3-16.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "f5bb0d1cf",
+"ok": true,
+"stale": [
+"v2/app/grammar/g3-16.js"
+]
+}
+},
+"grammar/g3-17": {
+"files": [
+"v2/app/grammar/g3-17.html",
+"v2/app/grammar/g3-17.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "f5bb0d1cf",
+"ok": true,
+"stale": [
+"v2/app/grammar/g3-17.js"
+]
+}
+},
+"grammar/g3-18": {
+"files": [
+"v2/app/grammar/g3-18.html",
+"v2/app/grammar/g3-18.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "f5bb0d1cf",
+"ok": true,
+"stale": [
+"v2/app/grammar/g3-18.js"
+]
+}
+},
+"grammar/g3-19": {
+"files": [
+"v2/app/grammar/g3-19.html",
+"v2/app/grammar/g3-19.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "f5bb0d1cf",
+"ok": true,
+"stale": [
+"v2/app/grammar/g3-19.js"
+]
+}
+},
+"grammar/g3-2": {
+"files": [
+"v2/app/grammar/g3-2.html",
+"v2/app/grammar/g3-2.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "851da40f6",
+"ok": true,
+"stale": [
+"v2/app/grammar/g3-2.js"
+]
+}
+},
+"grammar/g3-20": {
+"files": [
+"v2/app/grammar/g3-20.html",
+"v2/app/grammar/g3-20.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "f5bb0d1cf",
+"ok": true,
+"stale": [
+"v2/app/grammar/g3-20.js"
+]
+}
+},
+"grammar/g3-21": {
+"files": [
+"v2/app/grammar/g3-21.html",
+"v2/app/grammar/g3-21.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "06cea12bd",
+"ok": true,
+"stale": []
+}
+},
+"grammar/g3-22": {
+"files": [
+"v2/app/grammar/g3-22.html",
+"v2/app/grammar/g3-22.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "723c7cac7",
+"ok": true,
+"stale": [
+"v2/app/grammar/g3-22.js"
+]
+}
+},
+"grammar/g3-23": {
+"files": [
+"v2/app/grammar/g3-23.html",
+"v2/app/grammar/g3-23.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "06cea12bd",
+"ok": true,
+"stale": [
+"v2/app/grammar/g3-23.js"
+]
+}
+},
+"grammar/g3-24": {
+"files": [
+"v2/app/grammar/g3-24.html",
+"v2/app/grammar/g3-24.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "723c7cac7",
+"ok": true,
+"stale": [
+"v2/app/grammar/g3-24.js"
+]
+}
+},
+"grammar/g3-25": {
+"files": [
+"v2/app/grammar/g3-25.html",
+"v2/app/grammar/g3-25.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "723c7cac7",
+"ok": true,
+"stale": [
+"v2/app/grammar/g3-25.js"
+]
+}
+},
+"grammar/g3-26": {
+"files": [
+"v2/app/grammar/g3-26.html",
+"v2/app/grammar/g3-26.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "03efbd10f",
+"ok": true,
+"stale": [
+"v2/app/grammar/g3-26.html",
+"v2/app/grammar/g3-26.js"
+]
+}
+},
+"grammar/g3-27": {
+"files": [
+"v2/app/grammar/g3-27.html",
+"v2/app/grammar/g3-27.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "03efbd10f",
+"ok": true,
+"stale": [
+"v2/app/grammar/g3-27.html",
+"v2/app/grammar/g3-27.js"
+]
+}
+},
+"grammar/g3-28": {
+"files": [
+"v2/app/grammar/g3-28.html",
+"v2/app/grammar/g3-28.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "03efbd10f",
+"ok": true,
+"stale": [
+"v2/app/grammar/g3-28.html",
+"v2/app/grammar/g3-28.js"
+]
+}
+},
+"grammar/g3-29": {
+"files": [
+"v2/app/grammar/g3-29.html",
+"v2/app/grammar/g3-29.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "03efbd10f",
+"ok": true,
+"stale": [
+"v2/app/grammar/g3-29.js"
+]
+}
+},
+"grammar/g3-3": {
+"files": [
+"v2/app/grammar/g3-3.html",
+"v2/app/grammar/g3-3.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "851da40f6",
+"ok": true,
+"stale": [
+"v2/app/grammar/g3-3.js"
+]
+}
+},
+"grammar/g3-30": {
+"files": [
+"v2/app/grammar/g3-30.html",
+"v2/app/grammar/g3-30.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "03efbd10f",
+"ok": true,
+"stale": [
+"v2/app/grammar/g3-30.js"
+]
+}
+},
+"grammar/g3-31": {
+"files": [
+"v2/app/grammar/g3-31.html",
+"v2/app/grammar/g3-31.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "3548adff0",
+"ok": true,
+"stale": []
+}
+},
+"grammar/g3-32": {
+"files": [
+"v2/app/grammar/g3-32.html",
+"v2/app/grammar/g3-32.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "3548adff0",
+"ok": true,
+"stale": []
+}
+},
+"grammar/g3-33": {
+"files": [
+"v2/app/grammar/g3-33.html",
+"v2/app/grammar/g3-33.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "3548adff0",
+"ok": true,
+"stale": []
+}
+},
+"grammar/g3-34": {
+"files": [
+"v2/app/grammar/g3-34.html",
+"v2/app/grammar/g3-34.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "3548adff0",
+"ok": true,
+"stale": []
+}
+},
+"grammar/g3-35": {
+"files": [
+"v2/app/grammar/g3-35.html",
+"v2/app/grammar/g3-35.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "3548adff0",
+"ok": true,
+"stale": []
+}
+},
+"grammar/g3-36": {
+"files": [
+"v2/app/grammar/g3-36.html",
+"v2/app/grammar/g3-36.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "37ed7f45f",
+"ok": true,
+"stale": []
+}
+},
+"grammar/g3-37": {
+"files": [
+"v2/app/grammar/g3-37.html",
+"v2/app/grammar/g3-37.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "37ed7f45f",
+"ok": true,
+"stale": []
+}
+},
+"grammar/g3-38": {
+"files": [
+"v2/app/grammar/g3-38.html",
+"v2/app/grammar/g3-38.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "37ed7f45f",
+"ok": true,
+"stale": [
+"v2/app/grammar/g3-38.html"
+]
+}
+},
+"grammar/g3-39": {
+"files": [
+"v2/app/grammar/g3-39.html",
+"v2/app/grammar/g3-39.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "eef424cdd",
+"ok": true,
+"stale": [
+"v2/app/grammar/g3-39.html"
+]
+}
+},
+"grammar/g3-4": {
+"files": [
+"v2/app/grammar/g3-4.html",
+"v2/app/grammar/g3-4.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "851da40f6",
+"ok": true,
+"stale": [
+"v2/app/grammar/g3-4.js"
+]
+}
+},
+"grammar/g3-40": {
+"files": [
+"v2/app/grammar/g3-40.html",
+"v2/app/grammar/g3-40.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "eef424cdd",
+"ok": true,
+"stale": [
+"v2/app/grammar/g3-40.html"
+]
+}
+},
+"grammar/g3-41": {
+"files": [
+"v2/app/grammar/g3-41.html",
+"v2/app/grammar/g3-41.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "7a938e501",
+"ok": true,
+"stale": []
+}
+},
+"grammar/g3-42": {
+"files": [
+"v2/app/grammar/g3-42.html",
+"v2/app/grammar/g3-42.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "7a938e501",
+"ok": true,
+"stale": []
+}
+},
+"grammar/g3-43": {
+"files": [
+"v2/app/grammar/g3-43.html",
+"v2/app/grammar/g3-43.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "7a938e501",
+"ok": true,
+"stale": []
+}
+},
+"grammar/g3-44": {
+"files": [
+"v2/app/grammar/g3-44.html",
+"v2/app/grammar/g3-44.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "7a938e501",
+"ok": true,
+"stale": []
+}
+},
+"grammar/g3-45": {
+"files": [
+"v2/app/grammar/g3-45.html",
+"v2/app/grammar/g3-45.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "7a938e501",
+"ok": true,
+"stale": []
+}
+},
+"grammar/g3-46": {
+"files": [
+"v2/app/grammar/g3-46.html",
+"v2/app/grammar/g3-46.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "3a6b966aa",
+"ok": false,
+"stale": []
+}
+},
+"grammar/g3-47": {
+"files": [
+"v2/app/grammar/g3-47.html",
+"v2/app/grammar/g3-47.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "3a6b966aa",
+"ok": false,
+"stale": [
+"v2/app/grammar/g3-47.js"
+]
+}
+},
+"grammar/g3-48": {
+"files": [
+"v2/app/grammar/g3-48.html",
+"v2/app/grammar/g3-48.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "3a6b966aa",
+"ok": false,
+"stale": [
+"v2/app/grammar/g3-48.js"
+]
+}
+},
+"grammar/g3-49": {
+"files": [
+"v2/app/grammar/g3-49.html",
+"v2/app/grammar/g3-49.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "3a6b966aa",
+"ok": false,
+"stale": [
+"v2/app/grammar/g3-49.js"
+]
+}
+},
+"grammar/g3-5": {
+"files": [
+"v2/app/grammar/g3-5.html",
+"v2/app/grammar/g3-5.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "851da40f6",
+"ok": true,
+"stale": []
+}
+},
+"grammar/g3-50": {
+"files": [
+"v2/app/grammar/g3-50.html",
+"v2/app/grammar/g3-50.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "3a6b966aa",
+"ok": false,
+"stale": [
+"v2/app/grammar/g3-50.js"
+]
+}
+},
+"grammar/g3-51": {
+"files": [
+"v2/app/grammar/g3-51.html",
+"v2/app/grammar/g3-51.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "6da1035a1",
+"ok": true,
+"stale": []
+}
+},
+"grammar/g3-52": {
+"files": [
+"v2/app/grammar/g3-52.html",
+"v2/app/grammar/g3-52.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "2fa64345b",
+"ok": true,
+"stale": []
+}
+},
+"grammar/g3-53": {
+"files": [
+"v2/app/grammar/g3-53.html",
+"v2/app/grammar/g3-53.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "2fa64345b",
+"ok": true,
+"stale": [
+"v2/app/grammar/g3-53.js"
+]
+}
+},
+"grammar/g3-54": {
+"files": [
+"v2/app/grammar/g3-54.html",
+"v2/app/grammar/g3-54.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "2fa64345b",
+"ok": true,
+"stale": []
+}
+},
+"grammar/g3-55": {
+"files": [
+"v2/app/grammar/g3-55.html",
+"v2/app/grammar/g3-55.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "2fa64345b",
+"ok": true,
+"stale": []
+}
+},
+"grammar/g3-56": {
+"files": [
+"v2/app/grammar/g3-56.html",
+"v2/app/grammar/g3-56.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "c0eed0a7b",
+"ok": true,
+"stale": [
+"v2/app/grammar/g3-56.js"
+]
+}
+},
+"grammar/g3-57": {
+"files": [
+"v2/app/grammar/g3-57.html",
+"v2/app/grammar/g3-57.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "eef424cdd",
+"ok": true,
+"stale": []
+}
+},
+"grammar/g3-58": {
+"files": [
+"v2/app/grammar/g3-58.html",
+"v2/app/grammar/g3-58.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "eef424cdd",
+"ok": true,
+"stale": []
+}
+},
+"grammar/g3-59": {
+"files": [
+"v2/app/grammar/g3-59.html",
+"v2/app/grammar/g3-59.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "eef424cdd",
+"ok": false,
+"stale": []
+}
+},
+"grammar/g3-6": {
+"files": [
+"v2/app/grammar/g3-6.html",
+"v2/app/grammar/g3-6.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "851da40f6",
+"ok": true,
+"stale": [
+"v2/app/grammar/g3-6.js"
+]
+}
+},
+"grammar/g3-60": {
+"files": [
+"v2/app/grammar/g3-60.html",
+"v2/app/grammar/g3-60.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "eef424cdd",
+"ok": true,
+"stale": []
+}
+},
+"grammar/g3-61": {
+"files": [
+"v2/app/grammar/g3-61.html",
+"v2/app/grammar/g3-61.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "a24d37c67",
+"ok": true,
+"stale": []
+}
+},
+"grammar/g3-62": {
+"files": [
+"v2/app/grammar/g3-62.html",
+"v2/app/grammar/g3-62.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "7bded22e6",
+"ok": true,
+"stale": []
+}
+},
+"grammar/g3-63": {
+"files": [
+"v2/app/grammar/g3-63.html",
+"v2/app/grammar/g3-63.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "a24d37c67",
+"ok": true,
+"stale": [
+"v2/app/grammar/g3-63.js"
+]
+}
+},
+"grammar/g3-64": {
+"files": [
+"v2/app/grammar/g3-64.html",
+"v2/app/grammar/g3-64.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "7bded22e6",
+"ok": true,
+"stale": []
+}
+},
+"grammar/g3-65": {
+"files": [
+"v2/app/grammar/g3-65.html",
+"v2/app/grammar/g3-65.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "a24d37c67",
+"ok": true,
+"stale": []
+}
+},
+"grammar/g3-66": {
+"files": [
+"v2/app/grammar/g3-66.html",
+"v2/app/grammar/g3-66.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "0cae3b496",
+"ok": false,
+"stale": [
+"v2/app/grammar/g3-66.js"
+]
+}
+},
+"grammar/g3-67": {
+"files": [
+"v2/app/grammar/g3-67.html",
+"v2/app/grammar/g3-67.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "86b82626f",
+"ok": false,
+"stale": [
+"v2/app/grammar/g3-67.js"
+]
+}
+},
+"grammar/g3-68": {
+"files": [
+"v2/app/grammar/g3-68.html",
+"v2/app/grammar/g3-68.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "699babaef",
+"ok": false,
+"stale": [
+"v2/app/grammar/g3-68.js"
+]
+}
+},
+"grammar/g3-69": {
+"files": [
+"v2/app/grammar/g3-69.html",
+"v2/app/grammar/g3-69.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "193189d0d",
+"ok": false,
+"stale": []
+}
+},
+"grammar/g3-7": {
+"files": [
+"v2/app/grammar/g3-7.html",
+"v2/app/grammar/g3-7.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "851da40f6",
+"ok": true,
+"stale": [
+"v2/app/grammar/g3-7.js"
+]
+}
+},
+"grammar/g3-70": {
+"files": [
+"v2/app/grammar/g3-70.html",
+"v2/app/grammar/g3-70.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "7187c7719",
+"ok": false,
+"stale": [
+"v2/app/grammar/g3-70.js"
+]
+}
+},
+"grammar/g3-71": {
+"files": [
+"v2/app/grammar/g3-71.html",
+"v2/app/grammar/g3-71.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "b863c24f4",
+"ok": false,
+"stale": [
+"v2/app/grammar/g3-71.js"
+]
+}
+},
+"grammar/g3-72": {
+"files": [
+"v2/app/grammar/g3-72.html",
+"v2/app/grammar/g3-72.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "ee3bd9cf1",
+"ok": false,
+"stale": []
+}
+},
+"grammar/g3-8": {
+"files": [
+"v2/app/grammar/g3-8.html",
+"v2/app/grammar/g3-8.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "851da40f6",
+"ok": true,
+"stale": [
+"v2/app/grammar/g3-8.js"
+]
+}
+},
+"grammar/g3-9": {
+"files": [
+"v2/app/grammar/g3-9.html",
+"v2/app/grammar/g3-9.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "851da40f6",
+"ok": true,
+"stale": [
+"v2/app/grammar/g3-9.js"
+]
+}
+},
+"grammar/g4-1": {
+"files": [
+"v2/app/grammar/g4-1.html",
+"v2/app/grammar/g4-1.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "851da40f6",
+"ok": true,
+"stale": [
+"v2/app/grammar/g4-1.js"
+]
+}
+},
+"grammar/g4-10": {
+"files": [
+"v2/app/grammar/g4-10.html",
+"v2/app/grammar/g4-10.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "10a8c811c",
+"ok": true,
+"stale": [
+"v2/app/grammar/g4-10.js"
+]
+}
+},
+"grammar/g4-11": {
+"files": [
+"v2/app/grammar/g4-11.html",
+"v2/app/grammar/g4-11.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "10a8c811c",
+"ok": true,
+"stale": [
+"v2/app/grammar/g4-11.js"
+]
+}
+},
+"grammar/g4-12": {
+"files": [
+"v2/app/grammar/g4-12.html",
+"v2/app/grammar/g4-12.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "10a8c811c",
+"ok": true,
+"stale": [
+"v2/app/grammar/g4-12.js"
+]
+}
+},
+"grammar/g4-13": {
+"files": [
+"v2/app/grammar/g4-13.html",
+"v2/app/grammar/g4-13.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "10a8c811c",
+"ok": true,
+"stale": [
+"v2/app/grammar/g4-13.js"
+]
+}
+},
+"grammar/g4-14": {
+"files": [
+"v2/app/grammar/g4-14.html",
+"v2/app/grammar/g4-14.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "10a8c811c",
+"ok": true,
+"stale": [
+"v2/app/grammar/g4-14.js"
+]
+}
+},
+"grammar/g4-15": {
+"files": [
+"v2/app/grammar/g4-15.html",
+"v2/app/grammar/g4-15.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "10a8c811c",
+"ok": true,
+"stale": [
+"v2/app/grammar/g4-15.js"
+]
+}
+},
+"grammar/g4-16": {
+"files": [
+"v2/app/grammar/g4-16.html",
+"v2/app/grammar/g4-16.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "d1bcccc35",
+"ok": true,
+"stale": [
+"v2/app/grammar/g4-16.js"
+]
+}
+},
+"grammar/g4-17": {
+"files": [
+"v2/app/grammar/g4-17.html",
+"v2/app/grammar/g4-17.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "95deb540d",
+"ok": true,
+"stale": [
+"v2/app/grammar/g4-17.js"
+]
+}
+},
+"grammar/g4-18": {
+"files": [
+"v2/app/grammar/g4-18.html",
+"v2/app/grammar/g4-18.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "95deb540d",
+"ok": true,
+"stale": [
+"v2/app/grammar/g4-18.js"
+]
+}
+},
+"grammar/g4-19": {
+"files": [
+"v2/app/grammar/g4-19.html",
+"v2/app/grammar/g4-19.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "95deb540d",
+"ok": true,
+"stale": [
+"v2/app/grammar/g4-19.js"
+]
+}
+},
+"grammar/g4-2": {
+"files": [
+"v2/app/grammar/g4-2.html",
+"v2/app/grammar/g4-2.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "0d760f14a",
+"ok": true,
+"stale": []
+}
+},
+"grammar/g4-20": {
+"files": [
+"v2/app/grammar/g4-20.html",
+"v2/app/grammar/g4-20.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "d1bcccc35",
+"ok": true,
+"stale": [
+"v2/app/grammar/g4-20.js"
+]
+}
+},
+"grammar/g4-21": {
+"files": [
+"v2/app/grammar/g4-21.html",
+"v2/app/grammar/g4-21.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "53eec524a",
+"ok": true,
+"stale": [
+"v2/app/grammar/g4-21.js"
+]
+}
+},
+"grammar/g4-22": {
+"files": [
+"v2/app/grammar/g4-22.html",
+"v2/app/grammar/g4-22.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "53eec524a",
+"ok": true,
+"stale": [
+"v2/app/grammar/g4-22.js"
+]
+}
+},
+"grammar/g4-23": {
+"files": [
+"v2/app/grammar/g4-23.html",
+"v2/app/grammar/g4-23.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "53eec524a",
+"ok": true,
+"stale": [
+"v2/app/grammar/g4-23.js"
+]
+}
+},
+"grammar/g4-24": {
+"files": [
+"v2/app/grammar/g4-24.html",
+"v2/app/grammar/g4-24.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "53eec524a",
+"ok": true,
+"stale": [
+"v2/app/grammar/g4-24.js"
+]
+}
+},
+"grammar/g4-25": {
+"files": [
+"v2/app/grammar/g4-25.html",
+"v2/app/grammar/g4-25.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "53eec524a",
+"ok": true,
+"stale": [
+"v2/app/grammar/g4-25.js"
+]
+}
+},
+"grammar/g4-26": {
+"files": [
+"v2/app/grammar/g4-26.html",
+"v2/app/grammar/g4-26.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "44e35bfef",
+"ok": true,
+"stale": [
+"v2/app/grammar/g4-26.js"
+]
+}
+},
+"grammar/g4-27": {
+"files": [
+"v2/app/grammar/g4-27.html",
+"v2/app/grammar/g4-27.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "c4cce4cf2",
+"ok": true,
+"stale": [
+"v2/app/grammar/g4-27.js"
+]
+}
+},
+"grammar/g4-28": {
+"files": [
+"v2/app/grammar/g4-28.html",
+"v2/app/grammar/g4-28.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "44e35bfef",
+"ok": true,
+"stale": [
+"v2/app/grammar/g4-28.js"
+]
+}
+},
+"grammar/g4-29": {
+"files": [
+"v2/app/grammar/g4-29.html",
+"v2/app/grammar/g4-29.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "44e35bfef",
+"ok": true,
+"stale": [
+"v2/app/grammar/g4-29.js"
+]
+}
+},
+"grammar/g4-3": {
+"files": [
+"v2/app/grammar/g4-3.html",
+"v2/app/grammar/g4-3.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "851da40f6",
+"ok": true,
+"stale": [
+"v2/app/grammar/g4-3.js"
+]
+}
+},
+"grammar/g4-30": {
+"files": [
+"v2/app/grammar/g4-30.html",
+"v2/app/grammar/g4-30.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "0456da96a",
+"ok": true,
+"stale": [
+"v2/app/grammar/g4-30.js"
+]
+}
+},
+"grammar/g4-31": {
+"files": [
+"v2/app/grammar/g4-31.html",
+"v2/app/grammar/g4-31.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "9b936e15b",
+"ok": true,
+"stale": [
+"v2/app/grammar/g4-31.js"
+]
+}
+},
+"grammar/g4-32": {
+"files": [
+"v2/app/grammar/g4-32.html",
+"v2/app/grammar/g4-32.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "9b936e15b",
+"ok": true,
+"stale": []
+}
+},
+"grammar/g4-33": {
+"files": [
+"v2/app/grammar/g4-33.html",
+"v2/app/grammar/g4-33.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "9b936e15b",
+"ok": true,
+"stale": [
+"v2/app/grammar/g4-33.js"
+]
+}
+},
+"grammar/g4-34": {
+"files": [
+"v2/app/grammar/g4-34.html",
+"v2/app/grammar/g4-34.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "9b936e15b",
+"ok": true,
+"stale": [
+"v2/app/grammar/g4-34.js"
+]
+}
+},
+"grammar/g4-35": {
+"files": [
+"v2/app/grammar/g4-35.html",
+"v2/app/grammar/g4-35.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "9b936e15b",
+"ok": true,
+"stale": []
+}
+},
+"grammar/g4-36": {
+"files": [
+"v2/app/grammar/g4-36.html",
+"v2/app/grammar/g4-36.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "86d645a85",
+"ok": true,
+"stale": [
+"v2/app/grammar/g4-36.js"
+]
+}
+},
+"grammar/g4-37": {
+"files": [
+"v2/app/grammar/g4-37.html",
+"v2/app/grammar/g4-37.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "86d645a85",
+"ok": true,
+"stale": []
+}
+},
+"grammar/g4-38": {
+"files": [
+"v2/app/grammar/g4-38.html",
+"v2/app/grammar/g4-38.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "83ba0ca70",
+"ok": true,
+"stale": [
+"v2/app/grammar/g4-38.js"
+]
+}
+},
+"grammar/g4-39": {
+"files": [
+"v2/app/grammar/g4-39.html",
+"v2/app/grammar/g4-39.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "9ef1a2fbd",
+"ok": true,
+"stale": [
+"v2/app/grammar/g4-39.js"
+]
+}
+},
+"grammar/g4-4": {
+"files": [
+"v2/app/grammar/g4-4.html",
+"v2/app/grammar/g4-4.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "0d760f14a",
+"ok": true,
+"stale": []
+}
+},
+"grammar/g4-40": {
+"files": [
+"v2/app/grammar/g4-40.html",
+"v2/app/grammar/g4-40.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "86d645a85",
+"ok": true,
+"stale": [
+"v2/app/grammar/g4-40.js"
+]
+}
+},
+"grammar/g4-5": {
+"files": [
+"v2/app/grammar/g4-5.html",
+"v2/app/grammar/g4-5.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "0d760f14a",
+"ok": true,
+"stale": [
+"v2/app/grammar/g4-5.js"
+]
+}
+},
+"grammar/g4-6": {
+"files": [
+"v2/app/grammar/g4-6.html",
+"v2/app/grammar/g4-6.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "30099d53c",
+"ok": true,
+"stale": [
+"v2/app/grammar/g4-6.js"
+]
+}
+},
+"grammar/g4-7": {
+"files": [
+"v2/app/grammar/g4-7.html",
+"v2/app/grammar/g4-7.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "10a8c811c",
+"ok": true,
+"stale": [
+"v2/app/grammar/g4-7.js"
+]
+}
+},
+"grammar/g4-8": {
+"files": [
+"v2/app/grammar/g4-8.html",
+"v2/app/grammar/g4-8.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "0d760f14a",
+"ok": true,
+"stale": []
+}
+},
+"grammar/g4-9": {
+"files": [
+"v2/app/grammar/g4-9.html",
+"v2/app/grammar/g4-9.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "0d760f14a",
+"ok": true,
+"stale": [
+"v2/app/grammar/g4-9.js"
+]
+}
+},
+"grammar/g5-1": {
+"files": [
+"v2/app/grammar/g5-1.html",
+"v2/app/grammar/g5-1.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "a749df234",
+"ok": true,
+"stale": []
+}
+},
+"grammar/g5-10": {
+"files": [
+"v2/app/grammar/g5-10.html",
+"v2/app/grammar/g5-10.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "eb01a5888",
+"ok": true,
+"stale": []
+}
+},
+"grammar/g5-11": {
+"files": [
+"v2/app/grammar/g5-11.html",
+"v2/app/grammar/g5-11.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "7bded22e6",
+"ok": true,
+"stale": []
+}
+},
+"grammar/g5-12": {
+"files": [
+"v2/app/grammar/g5-12.html",
+"v2/app/grammar/g5-12.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "a5bb180f5",
+"ok": true,
+"stale": []
+}
+},
+"grammar/g5-13": {
+"files": [
+"v2/app/grammar/g5-13.html",
+"v2/app/grammar/g5-13.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "a5bb180f5",
+"ok": true,
+"stale": []
+}
+},
+"grammar/g5-14": {
+"files": [
+"v2/app/grammar/g5-14.html",
+"v2/app/grammar/g5-14.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "a5bb180f5",
+"ok": true,
+"stale": []
+}
+},
+"grammar/g5-15": {
+"files": [
+"v2/app/grammar/g5-15.html",
+"v2/app/grammar/g5-15.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "0073473dc",
+"ok": true,
+"stale": []
+}
+},
+"grammar/g5-2": {
+"files": [
+"v2/app/grammar/g5-2.html",
+"v2/app/grammar/g5-2.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "a749df234",
+"ok": true,
+"stale": []
+}
+},
+"grammar/g5-3": {
+"files": [
+"v2/app/grammar/g5-3.html",
+"v2/app/grammar/g5-3.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "d0b01687a",
+"ok": true,
+"stale": [
+"v2/app/grammar/g5-3.js"
+]
+}
+},
+"grammar/g5-35": {
+"files": [
+"v2/app/grammar/g5-35.html",
+"v2/app/grammar/g5-35.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "df20b30f3",
+"ok": true,
+"stale": []
+}
+},
+"grammar/g5-36": {
+"files": [
+"v2/app/grammar/g5-36.html",
+"v2/app/grammar/g5-36.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "df20b30f3",
+"ok": true,
+"stale": []
+}
+},
+"grammar/g5-37": {
+"files": [
+"v2/app/grammar/g5-37.html",
+"v2/app/grammar/g5-37.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "a65255b11",
+"ok": false,
+"stale": []
+}
+},
+"grammar/g5-38": {
+"files": [
+"v2/app/grammar/g5-38.html",
+"v2/app/grammar/g5-38.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "df20b30f3",
+"ok": true,
+"stale": []
+}
+},
+"grammar/g5-39": {
+"files": [
+"v2/app/grammar/g5-39.html",
+"v2/app/grammar/g5-39.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "df20b30f3",
+"ok": false,
+"stale": []
+}
+},
+"grammar/g5-4": {
+"files": [
+"v2/app/grammar/g5-4.html",
+"v2/app/grammar/g5-4.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "d0b01687a",
+"ok": true,
+"stale": [
+"v2/app/grammar/g5-4.js"
+]
+}
+},
+"grammar/g5-40": {
+"files": [
+"v2/app/grammar/g5-40.html",
+"v2/app/grammar/g5-40.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "c2e0553c1",
+"ok": true,
+"stale": []
+}
+},
+"grammar/g5-41": {
+"files": [
+"v2/app/grammar/g5-41.html",
+"v2/app/grammar/g5-41.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "c2e0553c1",
+"ok": true,
+"stale": []
+}
+},
+"grammar/g5-42": {
+"files": [
+"v2/app/grammar/g5-42.html",
+"v2/app/grammar/g5-42.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "c2e0553c1",
+"ok": true,
+"stale": []
+}
+},
+"grammar/g5-43": {
+"files": [
+"v2/app/grammar/g5-43.html",
+"v2/app/grammar/g5-43.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "c2e0553c1",
+"ok": true,
+"stale": []
+}
+},
+"grammar/g5-44": {
+"files": [
+"v2/app/grammar/g5-44.html",
+"v2/app/grammar/g5-44.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "c2e0553c1",
+"ok": true,
+"stale": []
+}
+},
+"grammar/g5-45": {
+"files": [
+"v2/app/grammar/g5-45.html",
+"v2/app/grammar/g5-45.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "5feeda3a9",
+"ok": true,
+"stale": []
+}
+},
+"grammar/g5-46": {
+"files": [
+"v2/app/grammar/g5-46.html",
+"v2/app/grammar/g5-46.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "5feeda3a9",
+"ok": false,
+"stale": []
+}
+},
+"grammar/g5-47": {
+"files": [
+"v2/app/grammar/g5-47.html",
+"v2/app/grammar/g5-47.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "5feeda3a9",
+"ok": true,
+"stale": []
+}
+},
+"grammar/g5-48": {
+"files": [
+"v2/app/grammar/g5-48.html",
+"v2/app/grammar/g5-48.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "5feeda3a9",
+"ok": false,
+"stale": []
+}
+},
+"grammar/g5-49": {
+"files": [
+"v2/app/grammar/g5-49.html",
+"v2/app/grammar/g5-49.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "5feeda3a9",
+"ok": true,
+"stale": []
+}
+},
+"grammar/g5-5": {
+"files": [
+"v2/app/grammar/g5-5.html",
+"v2/app/grammar/g5-5.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "d0b01687a",
+"ok": true,
+"stale": []
+}
+},
+"grammar/g5-6": {
+"files": [
+"v2/app/grammar/g5-6.html",
+"v2/app/grammar/g5-6.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "02528f243",
+"ok": true,
+"stale": []
+}
+},
+"grammar/g5-7": {
+"files": [
+"v2/app/grammar/g5-7.html",
+"v2/app/grammar/g5-7.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "eb01a5888",
+"ok": true,
+"stale": []
+}
+},
+"grammar/g5-8": {
+"files": [
+"v2/app/grammar/g5-8.html",
+"v2/app/grammar/g5-8.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "eb01a5888",
+"ok": true,
+"stale": []
+}
+},
+"grammar/g5-9": {
+"files": [
+"v2/app/grammar/g5-9.html",
+"v2/app/grammar/g5-9.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "eb01a5888",
+"ok": true,
+"stale": [
+"v2/app/grammar/g5-9.js"
+]
+}
+},
+"grammar/g6-1": {
+"files": [
+"v2/app/grammar/g6-1.html",
+"v2/app/grammar/g6-1.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "bc18a41d5",
+"ok": true,
+"stale": [
+"v2/app/grammar/g6-1.js"
+]
+}
+},
+"grammar/g6-10": {
+"files": [
+"v2/app/grammar/g6-10.html",
+"v2/app/grammar/g6-10.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "fc2488930",
+"ok": true,
+"stale": []
+}
+},
+"grammar/g6-11": {
+"files": [
+"v2/app/grammar/g6-11.html",
+"v2/app/grammar/g6-11.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "ed6447eed",
+"ok": true,
+"stale": [
+"v2/app/grammar/g6-11.js"
+]
+}
+},
+"grammar/g6-12": {
+"files": [
+"v2/app/grammar/g6-12.html",
+"v2/app/grammar/g6-12.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "ed6447eed",
+"ok": true,
+"stale": [
+"v2/app/grammar/g6-12.js"
+]
+}
+},
+"grammar/g6-13": {
+"files": [
+"v2/app/grammar/g6-13.html",
+"v2/app/grammar/g6-13.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "ed6447eed",
+"ok": true,
+"stale": []
+}
+},
+"grammar/g6-14": {
+"files": [
+"v2/app/grammar/g6-14.html",
+"v2/app/grammar/g6-14.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "ed6447eed",
+"ok": true,
+"stale": [
+"v2/app/grammar/g6-14.js"
+]
+}
+},
+"grammar/g6-15": {
+"files": [
+"v2/app/grammar/g6-15.html",
+"v2/app/grammar/g6-15.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "ed6447eed",
+"ok": true,
+"stale": [
+"v2/app/grammar/g6-15.js"
+]
+}
+},
+"grammar/g6-16": {
+"files": [
+"v2/app/grammar/g6-16.html",
+"v2/app/grammar/g6-16.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "46782305d",
+"ok": true,
+"stale": []
+}
+},
+"grammar/g6-17": {
+"files": [
+"v2/app/grammar/g6-17.html",
+"v2/app/grammar/g6-17.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "677ee3904",
+"ok": true,
+"stale": []
+}
+},
+"grammar/g6-18": {
+"files": [
+"v2/app/grammar/g6-18.html",
+"v2/app/grammar/g6-18.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "677ee3904",
+"ok": true,
+"stale": []
+}
+},
+"grammar/g6-19": {
+"files": [
+"v2/app/grammar/g6-19.html",
+"v2/app/grammar/g6-19.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "677ee3904",
+"ok": true,
+"stale": []
+}
+},
+"grammar/g6-2": {
+"files": [
+"v2/app/grammar/g6-2.html",
+"v2/app/grammar/g6-2.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "bc18a41d5",
+"ok": true,
+"stale": [
+"v2/app/grammar/g6-2.js"
+]
+}
+},
+"grammar/g6-20": {
+"files": [
+"v2/app/grammar/g6-20.html",
+"v2/app/grammar/g6-20.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "46782305d",
+"ok": true,
+"stale": []
+}
+},
+"grammar/g6-21": {
+"files": [
+"v2/app/grammar/g6-21.html",
+"v2/app/grammar/g6-21.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "d4d3efd7f",
+"ok": true,
+"stale": []
+}
+},
+"grammar/g6-22": {
+"files": [
+"v2/app/grammar/g6-22.html",
+"v2/app/grammar/g6-22.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "d4d3efd7f",
+"ok": true,
+"stale": []
+}
+},
+"grammar/g6-23": {
+"files": [
+"v2/app/grammar/g6-23.html",
+"v2/app/grammar/g6-23.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "d4d3efd7f",
+"ok": true,
+"stale": []
+}
+},
+"grammar/g6-24": {
+"files": [
+"v2/app/grammar/g6-24.html",
+"v2/app/grammar/g6-24.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "d4d3efd7f",
+"ok": true,
+"stale": []
+}
+},
+"grammar/g6-25": {
+"files": [
+"v2/app/grammar/g6-25.html",
+"v2/app/grammar/g6-25.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "d4d3efd7f",
+"ok": true,
+"stale": []
+}
+},
+"grammar/g6-26": {
+"files": [
+"v2/app/grammar/g6-26.html",
+"v2/app/grammar/g6-26.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "9ea49dba8",
+"ok": true,
+"stale": []
+}
+},
+"grammar/g6-27": {
+"files": [
+"v2/app/grammar/g6-27.html",
+"v2/app/grammar/g6-27.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "9ea49dba8",
+"ok": true,
+"stale": []
+}
+},
+"grammar/g6-28": {
+"files": [
+"v2/app/grammar/g6-28.html",
+"v2/app/grammar/g6-28.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "9ea49dba8",
+"ok": true,
+"stale": []
+}
+},
+"grammar/g6-29": {
+"files": [
+"v2/app/grammar/g6-29.html",
+"v2/app/grammar/g6-29.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "9ea49dba8",
+"ok": true,
+"stale": []
+}
+},
+"grammar/g6-3": {
+"files": [
+"v2/app/grammar/g6-3.html",
+"v2/app/grammar/g6-3.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "bc18a41d5",
+"ok": true,
+"stale": [
+"v2/app/grammar/g6-3.js"
+]
+}
+},
+"grammar/g6-30": {
+"files": [
+"v2/app/grammar/g6-30.html",
+"v2/app/grammar/g6-30.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "9ea49dba8",
+"ok": true,
+"stale": []
+}
+},
+"grammar/g6-31": {
+"files": [
+"v2/app/grammar/g6-31.html",
+"v2/app/grammar/g6-31.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "70eec25ba",
+"ok": true,
+"stale": [
+"v2/app/grammar/g6-31.js"
+]
+}
+},
+"grammar/g6-32": {
+"files": [
+"v2/app/grammar/g6-32.html",
+"v2/app/grammar/g6-32.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "70eec25ba",
+"ok": true,
+"stale": [
+"v2/app/grammar/g6-32.js"
+]
+}
+},
+"grammar/g6-33": {
+"files": [
+"v2/app/grammar/g6-33.html",
+"v2/app/grammar/g6-33.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "a5bb180f5",
+"ok": true,
+"stale": []
+}
+},
+"grammar/g6-34": {
+"files": [
+"v2/app/grammar/g6-34.html",
+"v2/app/grammar/g6-34.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "70eec25ba",
+"ok": true,
+"stale": []
+}
+},
+"grammar/g6-35": {
+"files": [
+"v2/app/grammar/g6-35.html",
+"v2/app/grammar/g6-35.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "70eec25ba",
+"ok": true,
+"stale": [
+"v2/app/grammar/g6-35.js"
+]
+}
+},
+"grammar/g6-36": {
+"files": [
+"v2/app/grammar/g6-36.html",
+"v2/app/grammar/g6-36.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "b22c1bcc4",
+"ok": false,
+"stale": []
+}
+},
+"grammar/g6-37": {
+"files": [
+"v2/app/grammar/g6-37.html",
+"v2/app/grammar/g6-37.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "b22c1bcc4",
+"ok": false,
+"stale": []
+}
+},
+"grammar/g6-38": {
+"files": [
+"v2/app/grammar/g6-38.html",
+"v2/app/grammar/g6-38.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "b22c1bcc4",
+"ok": false,
+"stale": []
+}
+},
+"grammar/g6-39": {
+"files": [
+"v2/app/grammar/g6-39.html",
+"v2/app/grammar/g6-39.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "b22c1bcc4",
+"ok": false,
+"stale": []
+}
+},
+"grammar/g6-4": {
+"files": [
+"v2/app/grammar/g6-4.html",
+"v2/app/grammar/g6-4.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "bc18a41d5",
+"ok": true,
+"stale": [
+"v2/app/grammar/g6-4.js"
+]
+}
+},
+"grammar/g6-40": {
+"files": [
+"v2/app/grammar/g6-40.html",
+"v2/app/grammar/g6-40.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "b22c1bcc4",
+"ok": false,
+"stale": [
+"v2/app/grammar/g6-40.js"
+]
+}
+},
+"grammar/g6-5": {
+"files": [
+"v2/app/grammar/g6-5.html",
+"v2/app/grammar/g6-5.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "bc18a41d5",
+"ok": true,
+"stale": [
+"v2/app/grammar/g6-5.js"
+]
+}
+},
+"grammar/g6-6": {
+"files": [
+"v2/app/grammar/g6-6.html",
+"v2/app/grammar/g6-6.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "fc2488930",
+"ok": true,
+"stale": [
+"v2/app/grammar/g6-6.js"
+]
+}
+},
+"grammar/g6-7": {
+"files": [
+"v2/app/grammar/g6-7.html",
+"v2/app/grammar/g6-7.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "03efbd10f",
+"ok": true,
+"stale": [
+"v2/app/grammar/g6-7.js"
+]
+}
+},
+"grammar/g6-8": {
+"files": [
+"v2/app/grammar/g6-8.html",
+"v2/app/grammar/g6-8.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "fc2488930",
+"ok": true,
+"stale": [
+"v2/app/grammar/g6-8.js"
+]
+}
+},
+"grammar/g6-9": {
+"files": [
+"v2/app/grammar/g6-9.html",
+"v2/app/grammar/g6-9.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "fc2488930",
+"ok": true,
+"stale": [
+"v2/app/grammar/g6-9.js"
+]
+}
+},
+"k-read/r1": {
+"files": [
+"v2/app/k-read/r1.html",
+"v2/app/k-read/r1.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+}
+},
+"k-read/r10": {
+"files": [
+"v2/app/k-read/r10.html",
+"v2/app/k-read/r10.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+}
+},
+"k-read/r11": {
+"files": [
+"v2/app/k-read/r11.html",
+"v2/app/k-read/r11.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/k-read/r11.js"
+]
+}
+},
+"k-read/r12": {
+"files": [
+"v2/app/k-read/r12.html",
+"v2/app/k-read/r12.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/k-read/r12.js"
+]
+}
+},
+"k-read/r13": {
+"files": [
+"v2/app/k-read/r13.html",
+"v2/app/k-read/r13.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/k-read/r13.js"
+]
+}
+},
+"k-read/r14": {
+"files": [
+"v2/app/k-read/r14.html",
+"v2/app/k-read/r14.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/k-read/r14.js"
+]
+}
+},
+"k-read/r15": {
+"files": [
+"v2/app/k-read/r15.html",
+"v2/app/k-read/r15.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+}
+},
+"k-read/r2": {
+"files": [
+"v2/app/k-read/r2.html",
+"v2/app/k-read/r2.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+}
+},
+"k-read/r3": {
+"files": [
+"v2/app/k-read/r3.html",
+"v2/app/k-read/r3.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/k-read/r3.js"
+]
+}
+},
+"k-read/r4": {
+"files": [
+"v2/app/k-read/r4.html",
+"v2/app/k-read/r4.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/k-read/r4.js"
+]
+}
+},
+"k-read/r5": {
+"files": [
+"v2/app/k-read/r5.html",
+"v2/app/k-read/r5.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/k-read/r5.js"
+]
+}
+},
+"k-read/r6": {
+"files": [
+"v2/app/k-read/r6.html",
+"v2/app/k-read/r6.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/k-read/r6.js"
+]
+}
+},
+"k-read/r7": {
+"files": [
+"v2/app/k-read/r7.html",
+"v2/app/k-read/r7.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/k-read/r7.js"
+]
+}
+},
+"k-read/r8": {
+"files": [
+"v2/app/k-read/r8.html",
+"v2/app/k-read/r8.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/k-read/r8.js"
+]
+}
+},
+"k-read/r9": {
+"files": [
+"v2/app/k-read/r9.html",
+"v2/app/k-read/r9.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/k-read/r9.js"
+]
+}
+},
+"len1": {
+"files": [
+"v2/app/g2-math/len1.html",
+"v2/app/g2-math/len1.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g2-math/len1.html",
+"v2/app/g2-math/len1.js"
+]
+},
+"rules": {
+"at": "35577622e",
+"ok": true,
+"stale": [
+"v2/app/g2-math/len1.js"
+]
+}
+},
+"len2": {
+"files": [
+"v2/app/g2-math/len2.html",
+"v2/app/g2-math/len2.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g2-math/len2.html",
+"v2/app/g2-math/len2.js"
+]
+},
+"rules": {
+"at": "784184426",
+"ok": true,
+"stale": [
+"v2/app/g2-math/len2.js"
+]
+}
+},
+"money1": {
+"files": [
+"v2/app/g2-math/money1.html",
+"v2/app/g2-math/money1.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g2-math/money1.html",
+"v2/app/g2-math/money1.js"
+]
+},
+"rules": {
+"at": "923795345",
+"ok": true,
+"stale": [
+"v2/app/g2-math/money1.js"
+]
+}
+},
+"money2": {
+"files": [
+"v2/app/g2-math/money2.html",
+"v2/app/g2-math/money2.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g2-math/money2.html",
+"v2/app/g2-math/money2.js"
+]
+},
+"rules": {
+"at": "500aae6cc",
+"ok": true,
+"stale": [
+"v2/app/g2-math/money2.js"
+]
+}
+},
+"num1": {
+"files": [
+"v2/app/g2-math/num1.html",
+"v2/app/g2-math/num1.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g2-math/num1.js"
+]
+},
+"rules": {
+"at": "00b8a509c",
+"ok": true,
+"stale": [
+"v2/app/g2-math/num1.js"
+]
+}
+},
+"num2": {
+"files": [
+"v2/app/g2-math/num2.html",
+"v2/app/g2-math/num2.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g2-math/num2.js"
+]
+},
+"rules": {
+"at": "5be13f8a9",
+"ok": true,
+"stale": [
+"v2/app/g2-math/num2.js"
+]
+}
+},
+"pv1": {
+"files": [
+"v2/app/g2-math/pv1.html",
+"v2/app/g2-math/pv1.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g2-math/pv1.html",
+"v2/app/g2-math/pv1.js"
+]
+},
+"rules": {
+"at": "851da40f6",
+"ok": true,
+"stale": [
+"v2/app/g2-math/pv1.html",
+"v2/app/g2-math/pv1.js"
+]
+}
+},
+"pv2": {
+"files": [
+"v2/app/g2-math/pv2.html",
+"v2/app/g2-math/pv2.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g2-math/pv2.html",
+"v2/app/g2-math/pv2.js"
+]
+},
+"rules": {
+"at": "923795345",
+"ok": true,
+"stale": [
+"v2/app/g2-math/pv2.js"
+]
+}
+},
+"pv3": {
+"files": [
+"v2/app/g2-math/pv3.html",
+"v2/app/g2-math/pv3.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g2-math/pv3.html",
+"v2/app/g2-math/pv3.js"
+]
+},
+"rules": {
+"at": "923795345",
+"ok": true,
+"stale": [
+"v2/app/g2-math/pv3.js"
+]
+}
+},
+"pv4": {
+"files": [
+"v2/app/g2-math/pv4.html",
+"v2/app/g2-math/pv4.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g2-math/pv4.html",
+"v2/app/g2-math/pv4.js"
+]
+},
+"rules": {
+"at": "923795345",
+"ok": true,
+"stale": [
+"v2/app/g2-math/pv4.js"
+]
+}
+},
+"reading/r1-1": {
+"files": [
+"v2/app/reading/r1-1.html",
+"v2/app/reading/r1-1.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+}
+},
+"reading/r1-2": {
+"files": [
+"v2/app/reading/r1-2.html",
+"v2/app/reading/r1-2.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+}
+},
+"reading/r1-3": {
+"files": [
+"v2/app/reading/r1-3.html",
+"v2/app/reading/r1-3.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+}
+},
+"reading/r3-1": {
+"files": [
+"v2/app/reading/r3-1.html",
+"v2/app/reading/r3-1.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "df058f38d",
+"ok": true,
+"stale": []
+}
+},
+"reading/r3-2": {
+"files": [
+"v2/app/reading/r3-2.html",
+"v2/app/reading/r3-2.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "df058f38d",
+"ok": true,
+"stale": []
+}
+},
+"reading/r3-3": {
+"files": [
+"v2/app/reading/r3-3.html",
+"v2/app/reading/r3-3.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "df058f38d",
+"ok": true,
+"stale": []
+}
+},
+"reading/r3-4": {
+"files": [
+"v2/app/reading/r3-4.html",
+"v2/app/reading/r3-4.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "df058f38d",
+"ok": true,
+"stale": []
+}
+},
+"reading/r3-5": {
+"files": [
+"v2/app/reading/r3-5.html",
+"v2/app/reading/r3-5.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "df058f38d",
+"ok": true,
+"stale": []
+}
+},
+"reading/r3-6": {
+"files": [
+"v2/app/reading/r3-6.html",
+"v2/app/reading/r3-6.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "eef424cdd",
+"ok": true,
+"stale": []
+}
+},
+"reading/r3-7": {
+"files": [
+"v2/app/reading/r3-7.html",
+"v2/app/reading/r3-7.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "eef424cdd",
+"ok": true,
+"stale": []
+}
+},
+"reading/r3-8": {
+"files": [
+"v2/app/reading/r3-8.html",
+"v2/app/reading/r3-8.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "eef424cdd",
+"ok": true,
+"stale": []
+}
+},
+"reading/r3-9": {
+"files": [
+"v2/app/reading/r3-9.html",
+"v2/app/reading/r3-9.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "72842c751",
+"ok": true,
+"stale": []
+}
+},
+"reading/r4-1": {
+"files": [
+"v2/app/reading/r4-1.html",
+"v2/app/reading/r4-1.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "bc157301d",
+"ok": true,
+"stale": []
+}
+},
+"reading/r4-2": {
+"files": [
+"v2/app/reading/r4-2.html",
+"v2/app/reading/r4-2.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "bc157301d",
+"ok": true,
+"stale": []
+}
+},
+"reading/r4-3": {
+"files": [
+"v2/app/reading/r4-3.html",
+"v2/app/reading/r4-3.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "bc157301d",
+"ok": true,
+"stale": []
+}
+},
+"reading/r4-4": {
+"files": [
+"v2/app/reading/r4-4.html",
+"v2/app/reading/r4-4.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "bc157301d",
+"ok": true,
+"stale": []
+}
+},
+"reading/r4-5": {
+"files": [
+"v2/app/reading/r4-5.html",
+"v2/app/reading/r4-5.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "bc157301d",
+"ok": true,
+"stale": []
+}
+},
+"reading/r4-6": {
+"files": [
+"v2/app/reading/r4-6.html",
+"v2/app/reading/r4-6.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "b187c9523",
+"ok": true,
+"stale": []
+}
+},
+"reading/r4-7": {
+"files": [
+"v2/app/reading/r4-7.html",
+"v2/app/reading/r4-7.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "b187c9523",
+"ok": true,
+"stale": []
+}
+},
+"reading/r4-8": {
+"files": [
+"v2/app/reading/r4-8.html",
+"v2/app/reading/r4-8.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "b187c9523",
+"ok": true,
+"stale": []
+}
+},
+"reading/r6-1": {
+"files": [
+"v2/app/reading/r6-1.html",
+"v2/app/reading/r6-1.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "ca2f6d4cb",
+"ok": true,
+"stale": [
+"v2/app/reading/r6-1.js"
+]
+}
+},
+"reading/r6-2": {
+"files": [
+"v2/app/reading/r6-2.html",
+"v2/app/reading/r6-2.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "8b58ae362",
+"ok": true,
+"stale": [
+"v2/app/reading/r6-2.js"
+]
+}
+},
+"reading/r6-3": {
+"files": [
+"v2/app/reading/r6-3.html",
+"v2/app/reading/r6-3.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "ca2f6d4cb",
+"ok": true,
+"stale": []
+}
+},
+"reading/r6-4": {
+"files": [
+"v2/app/reading/r6-4.html",
+"v2/app/reading/r6-4.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "ca2f6d4cb",
+"ok": true,
+"stale": []
+}
+},
+"reading/r6-5": {
+"files": [
+"v2/app/reading/r6-5.html",
+"v2/app/reading/r6-5.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "ca2f6d4cb",
+"ok": true,
+"stale": []
+}
+},
+"reading/r6-6": {
+"files": [
+"v2/app/reading/r6-6.html",
+"v2/app/reading/r6-6.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "d9842fbcf",
+"ok": false,
+"stale": []
+}
+},
+"share0": {
+"files": [
+"v2/app/g2-math/share0.html",
+"v2/app/g2-math/share0.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g2-math/share0.js"
+]
+},
+"rules": {
+"at": "00b8a509c",
+"ok": true,
+"stale": [
+"v2/app/g2-math/share0.js"
+]
+}
+},
+"sub1": {
+"files": [
+"v2/app/g2-math/sub1.html",
+"v2/app/g2-math/sub1.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g2-math/sub1.html",
+"v2/app/g2-math/sub1.js"
+]
+},
+"rules": {
+"at": "67f170d29",
+"ok": true,
+"stale": []
+}
+},
+"sub2": {
+"files": [
+"v2/app/g2-math/sub2.html",
+"v2/app/g2-math/sub2.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g2-math/sub2.html",
+"v2/app/g2-math/sub2.js"
+]
+},
+"rules": {
+"at": "67f170d29",
+"ok": true,
+"stale": []
+}
+},
+"time1": {
+"files": [
+"v2/app/g2-math/time1.html",
+"v2/app/g2-math/time1.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g2-math/time1.html",
+"v2/app/g2-math/time1.js"
+]
+},
+"rules": {
+"at": "ac894ff36",
+"ok": true,
+"stale": [
+"v2/app/g2-math/time1.js"
+]
+}
+},
+"times0": {
+"files": [
+"v2/app/g2-math/times0.html",
+"v2/app/g2-math/times0.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g2-math/times0.js"
+]
+},
+"rules": {
+"at": "00b8a509c",
+"ok": true,
+"stale": [
+"v2/app/g2-math/times0.js"
+]
+}
+},
+"word1": {
+"files": [
+"v2/app/g2-math/word1.html",
+"v2/app/g2-math/word1.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g2-math/word1.html",
+"v2/app/g2-math/word1.js"
+]
+},
+"rules": {
+"at": "67f170d29",
+"ok": true,
+"stale": [
+"v2/app/g2-math/word1.js"
+]
+}
+},
+"word2": {
+"files": [
+"v2/app/g2-math/word2.html",
+"v2/app/g2-math/word2.js"
+],
+"play": {
+"at": "dca802540",
+"both": true,
+"stale": [
+"v2/app/g2-math/word2.html",
+"v2/app/g2-math/word2.js"
+]
+},
+"rules": {
+"at": "67f170d29",
+"ok": true,
+"stale": [
+"v2/app/g2-math/word2.js"
+]
+}
+}
+}
