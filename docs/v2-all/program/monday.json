@@ -44,7 +44,8 @@
   "WSK-GAME": "session_01BjtXCR1YH1d1PoWju9GkT2",
   "S1-FIX": "session_01BjtXCSm242N5Ftc7dM72 (new seat by MON 2026-12-22 03:42; taken 04:10; WS5-FIX g5-words ws1-ws14 with library scenes instead of waiting on order WS5-1; then math S1-only FIX batches of quiet seats, two-hour rule)",
   "G5-TAIL": "session_018i8rBwim55m2qdX1ffV1cc (new seat 2026-12-22 03:55 UTC, split from GR-B's 24-34 to balance Grade 5: builds g5-29..34 = GRAM.L05.25-29, MECH.L05.05 on core-gr-b's maker; branch claude/sharp-dijkstra-mhxke1; GR-B keeps 24-28)",
-  "L23-G3": "session_01T5wrcmCmzQTWTknGobFeSf (taken over 2026-12-22 04:45 UTC from L-23, quiet since 12-21 16:05): g3-math FIX (S1 scene on est1 est2 frac3a-e word3 pv10k col3 mul3 rem3 geo3 dec3, per3 review), meas3a game half"
+  "L23-G3": "session_01T5wrcmCmzQTWTknGobFeSf (taken over 2026-12-22 04:45 UTC from L-23, quiet since 12-21 16:05): g3-math FIX (S1 scene on est1 est2 frac3a-e word3 pv10k col3 mul3 rem3 geo3 dec3, per3 review), meas3a game half",
+  "L68-FIX": "session_01CJTs1fKDXCa2TRQG34uBsp (new seat 2026-12-22 04:50 UTC: L-68's 5 FIX lessons that fail more than S1 (g6 exp7 fdp7, g8 fn9 solve9 sys9); L-68 quiet since 12-21 15:37, two-hour rule; quad7 tran9 left with S1-FIX's plot re-run)"
  },
  "owner": {
   "Math": {
@@ -104,9 +105,16 @@
   "Z-GRAM-G5": "GR-FIX",
   "GR-A": "WS4",
   "WSK-GAME": "WS4",
-  "S1-FIX": "WS6"
+  "S1-FIX": "WS6",
+  "L68-FIX": "WS6"
  },
  "split": [
+  {
+   "sn": "Math",
+   "re": "^(g6-math/(exp7|fdp7)|g8-math/(fn9|solve9|sys9))$",
+   "seat": "L68-FIX",
+   "why": "2026-12-22 04:50: L-68 quiet since 12-21 15:37 (two-hour rule); these 5 fail more than S1, so S1-FIX did not take them"
+  },
   {
    "sn": "Math",
    "re": "^g3-math/(est1|est2|frac3[a-e]|word3|pv10k|col3|mul3|rem3|geo3|dec3|per3|meas3a)$",
