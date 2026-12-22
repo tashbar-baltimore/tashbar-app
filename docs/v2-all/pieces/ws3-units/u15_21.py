@@ -48,7 +48,7 @@ U[15] = dict(
 
 U[16] = dict(
  skill="I can add -ed and -ing.",
- builds="Level 3, Unit 1: short vowels with blends",
+ builds="Level 3, Unit 14: adding an ending (-s, -es)",
  scene=S(16, 'ballfield', ['ws-w-medal', 'ws-w-cap', 'ws-w-medal', 'ws-w-cap', 'ws-w-medal', 'ws-w-cap', 'ws-w-medal', 'ws-w-cap']),
  act="He adds the ending to the word on the scoreboard, then sorts -ed words by what -ed says (t, d, or a new beat).",
  groups=[

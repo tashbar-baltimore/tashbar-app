@@ -3,7 +3,7 @@
    Builds on: Level 3, Unit 26: split after a long vowel. Engine: ws-unit.js. Code: WS.G3.U27. */
 WSU({
 "id": "g3-ws27",
-"skill": "I can split peanut into pea and nut.",
+"skill": "I can split a word and keep the vowel team: pea · nut.",
 "builds": "Level 3, Unit 26: split after a long vowel",
 "scene": {
 "pic": "/pics/ws3-u27-seashore.webp",

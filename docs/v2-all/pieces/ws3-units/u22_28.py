@@ -93,7 +93,7 @@ U[23] = dict(
 # unit 24: see u24.py (rewritten 2026-12-20 so the sort is the real choice)
 
 U[25] = dict(
- skill="I can split rabbit into rab and bit.",
+ skill="I can split a word between two consonants: rab · bit.",
  builds="Level 2, Unit 26: closed and open parts",
  scene=S(25, 'picnic', ['ws-w-basket', 'ws-w-napkin', 'ws-w-apple', 'ws-w-pickle', 'ws-w-blanket', 'ws-w-basket', 'ws-w-napkin', 'ws-w-apple']),
  act="He cuts each word between the two middle consonants (rab|bit), then spells each part; a picnic thing comes out of the basket.",
@@ -134,7 +134,7 @@ U[25] = dict(
 
 U[26] = dict(
  skill="I can split a word after a long vowel.",
- builds="Level 3, Unit 25: split rabbit into rab and bit",
+ builds="Level 3, Unit 25: split between two consonants",
  scene=S(26, 'zoo', ['ws-w-tiger', 'ws-w-bison', 'ws-w-pony', 'ws-w-penguin', 'ws-w-cub', 'ws-w-fox', 'ws-w-eagle', 'ws-w-tiger']),
  act="He slides the cut line to just after the first vowel (ti|ger) and hears it say its name; the animal comes into its yard.",
  groups=[
@@ -173,7 +173,7 @@ U[26] = dict(
   {'label': 'both2', 'title': 'Now <em>bagel</em>.', 'parts': ['bag', 'el', 'ba', 'gel'], 'notes': ['bag.', 'bag-el? No.', 'ba.', 'ba-gel? Yes.'], 'end': 'ba | gel: long a, one g.'}]})
 
 U[27] = dict(
- skill="I can split peanut into pea and nut.",
+ skill="I can split a word and keep the vowel team: pea · nut.",
  builds="Level 3, Unit 26: split after a long vowel",
  scene=S(27, 'seashore', ['ws-w-surf', 'ws-w-dock', 'ws-w-surf', 'ws-w-dock', 'ws-w-surf', 'ws-w-dock', 'ws-w-surf', 'ws-w-dock']),
  act="He cuts each word into its two parts on the sand, keeping the team together (pea|nut, cor|ner); a wave brings in a shell or a boat with each right word.",
@@ -213,7 +213,7 @@ U[27] = dict(
   {'label': 'circle2', 'title': 'Circle the team in <em>corner</em>.', 'parts': ['c', 'or', 'ner'], 'notes': ['c.', 'or: circle it.', 'ner.'], 'end': 'cor | ner.'}]})
 
 U[28] = dict(
- skill="I can split candle into can and dle.",
+ skill="I can split a word that ends in le: can · dle.",
  builds="Level 3, Units 25-26: cutting words into parts",
  scene=S(28, 'candleshop', ['ws-w-candle', 'ws-w-marble', 'ws-w-candle', 'ws-w-bubble', 'ws-w-candle', 'ws-w-marble', 'ws-w-candle', 'ws-w-table']),
  act="He cuts each word before the consonant + le (can|dle, ta|ble) and spells both parts; a candle or toy goes onto the shelf.",
