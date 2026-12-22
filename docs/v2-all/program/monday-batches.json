@@ -89,11 +89,9 @@
   "sn": "Math",
   "g": "2",
   "m": "VERIFY (checks)",
-  "n": 28,
+  "n": 24,
   "ids": [
    "g2-math/add1",
-   "g2-math/add2",
-   "g2-math/add3",
    "g2-math/add4",
    "g2-math/data1",
    "g2-math/frac1",
@@ -108,8 +106,6 @@
    "g2-math/pv2",
    "g2-math/pv3",
    "g2-math/pv4",
-   "g2-math/sub1",
-   "g2-math/sub2",
    "g2-math/time1",
    "g2-math/word1",
    "g2-math/word2",
@@ -123,6 +119,22 @@
   "owner": "L23-VER",
   "rev": "L-45",
   "due": "2026-12-26"
+ },
+ {
+  "id": "M2-VERIFY-L23-VER",
+  "sn": "Math",
+  "g": "2",
+  "m": "VERIFY (look)",
+  "n": 4,
+  "ids": [
+   "g2-math/add2",
+   "g2-math/add3",
+   "g2-math/sub1",
+   "g2-math/sub2"
+  ],
+  "owner": "L23-VER",
+  "rev": "L-45",
+  "due": "2026-12-27"
  },
  {
   "id": "M3-FIX-L23-G3",
@@ -169,7 +181,21 @@
   "sn": "Math",
   "g": "3",
   "m": "VERIFY (checks)",
-  "n": 13,
+  "n": 2,
+  "ids": [
+   "g3-math/time3",
+   "g3-math/unit3"
+  ],
+  "owner": "L23-VER",
+  "rev": "L-45",
+  "due": "2026-12-26"
+ },
+ {
+  "id": "M3-VERIFY-L23-VER",
+  "sn": "Math",
+  "g": "3",
+  "m": "VERIFY (look)",
+  "n": 11,
   "ids": [
    "g3-math/div1",
    "g3-math/div2",
@@ -181,13 +207,11 @@
    "g3-math/times5",
    "g3-math/sq1",
    "g3-math/div3",
-   "g3-math/div4",
-   "g3-math/time3",
-   "g3-math/unit3"
+   "g3-math/div4"
   ],
   "owner": "L23-VER",
   "rev": "L-45",
-  "due": "2026-12-26"
+  "due": "2026-12-27"
  },
  {
   "id": "M4-FIX-G4-FIX",
@@ -237,7 +261,7 @@
   "sn": "Math",
   "g": "4",
   "m": "VERIFY (checks)",
-  "n": 9,
+  "n": 10,
   "ids": [
    "g4-math/add5",
    "g4-math/sub5",
@@ -247,24 +271,12 @@
    "g4-math/div5a",
    "g4-math/div5b",
    "g4-math/shp5",
+   "g4-math/adec5",
    "g4-math/grid5"
   ],
   "owner": "G4-FIX",
   "rev": "COORD",
   "due": "2026-12-26"
- },
- {
-  "id": "M4-VERIFY-G4-FIX",
-  "sn": "Math",
-  "g": "4",
-  "m": "VERIFY (look)",
-  "n": 1,
-  "ids": [
-   "g4-math/adec5"
-  ],
-  "owner": "G4-FIX",
-  "rev": "COORD",
-  "due": "2026-12-27"
  },
  {
   "id": "M5-FIX-L68-REST",
