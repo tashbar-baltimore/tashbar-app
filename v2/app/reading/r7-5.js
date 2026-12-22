@@ -23,7 +23,7 @@ var RT = 'Who\'s right?', RQ = 'Right there, or must you think?', QW = 'Which qu
 var BINS = ['right there', 'I must think'];
 var RA = ['yes, in one line', 'no, I must think', 'no answer at all'];
 var ST = function (q) { return '<b>' + q + '</b></p><p class="spsent">' + [].slice.call(arguments, 1).join(' '); };
-var PIC = '/pics/core-gm-world-chumash.webp', ALT = 'A closed sefer with a blue velvet cover and gold edges';
+var PIC = '/pics/house-keys-on-keyring.webp', ALT = 'A bunch of house keys on a key ring';
 /* the story he is taught on */
 var CH = [
   'On Monday, Reb Shimon came early to open the new shul. He reached into his coat. The key was gone.',
@@ -82,7 +82,7 @@ GRU({
   L2: [
     P('Why did Yehuda ask about the way home?', CH[2], ['The key may have fallen on the way.', 'Yehuda wanted to buy some rolls.', 'Yehuda forgot the way to the shul.'], 0, 'Put clues together: <b>the key may have fallen on the way</b> home.'),
     P(RH, ST('Who found the key?', CH[4]), RA, 0, 'One line says it: <b>the baker</b> found it in the snow.'),
-    So(RQ, BINS, [['Why did the men wait in the cold?', 1], ['What did the baker find?', 0], ['Where did the men wait?', 0], ['Why did the boys run to the bakery?', 1]], 'Right there: <b>the key, on the steps</b>. Think: <b>the shul was locked; the key might be there</b>.', { show: '<p class="spsent">' + CH[1] + '</p>' }),
+    So(RQ, BINS, [['Why did the men wait in the cold?', 1], ['What did the baker find?', 0], ['Where did the men wait?', 0], ['Why did the boys run to the bakery?', 1]], 'Right there: <b>the key, on the steps</b>. Think: <b>the shul was locked; the key might be there</b>.', { show: '<p class="spsent">' + CH[1] + ' ' + CH[4] + '</p>' }),
     B('Did the key fall at the bakery?', 'Build Yehuda\'s question.', 'Yehuda wonders: <b>did the key fall at the bakery?</b>', ['when'])
   ],
   L3: [
@@ -92,16 +92,16 @@ GRU({
     P('When should you ask questions?', '', ['as you read', 'only at the very end of it', 'never, just keep reading'], 0, 'Good readers ask <b>as they read</b>.')
   ],
   check: [
-    So(RQ, BINS, [['Where did Moshe daven?', 0], ['Why did the rebbe ask where he davened?', 1], ['What was on the cover?', 0], ['Why was the siddur by the window?', 1]], 'Right there: <b>the small room, his name in gold</b>. Think: <b>why the rebbe asked, why it was there</b>.', { show: '<p class="spsent">' + CK[2] + ' ' + CK[3] + '</p>' }),
-    So(RQ, BINS, [['What day was it?', 0], ['Why did Moshe run to the small room?', 1], ['Where did Moshe look first?', 0], ['How did Eli know whose it was?', 1]], 'Right there: <b>Friday, under his desk</b>. Think: <b>why he ran, how Eli knew</b>.', { show: '<p class="spsent">' + CK[0] + ' ' + CK[1] + '</p>' }),
-    F('Tap every question.', ['Where is my siddur?', 'It had his name in gold.', 'Why did he run?', 'Moshe looked in his bag.'], ['Where is my siddur?', 'Why did he run?'], 'Questions: <b>where is my siddur, why did he run</b>. A question word and a question mark.'),
-    B('Where did Moshe leave his siddur?', 'Build a question.', 'A question word first: <b>Where did Moshe leave his siddur?</b>', ['was']),
     P('What would a good reader wonder here?', CK[0], ['Where is the siddur?', 'How many pages are in a new siddur?', 'Is Friday a short day at school?'], 0, 'What matters: it is lost. <b>Where is the siddur?</b>'),
+    So(RQ, BINS, [['Where did Moshe daven?', 0], ['Why did the rebbe ask where he davened?', 1], ['What was on the cover?', 0], ['Why was the siddur by the window?', 1]], 'Right there: <b>the small room, his name in gold</b>. Think: <b>why the rebbe asked, why it was there</b>.', { show: '<p class="spsent">' + CK[0] + ' ' + CK[2] + ' ' + CK[3] + '</p>' }),
+    So(RQ, BINS, [['What day was it?', 0], ['Why did Moshe run to the small room?', 1], ['Where did Moshe look first?', 0], ['Why did he ask his rebbe for help?', 1]], 'Right there: <b>Friday, under his desk</b>. Think: <b>why he ran, why he asked</b>.', { show: '<p class="spsent">' + CK[0] + ' ' + CK[1] + '</p>' }),
+    F('Tap every question the story answers.', ['Where was the siddur?', 'Who left the note?', 'What color was the siddur?', 'Where does Eli live?'], ['Where was the siddur?', 'Who left the note?'], 'The story says <b>on the window sill</b> and <b>Eli</b>. It never tells the color or where Eli lives.', { show: '<p class="spsent">' + CK[0] + ' ' + CK[3] + ' ' + CK[4] + '</p>' }),
+    B('Where did Moshe leave his siddur?', 'Build a question.', 'A question word first: <b>Where did Moshe leave his siddur?</b>', ['was']),
     W(RT, CK[2] + ' What did the rebbe wonder?', ['Tzvi Hirsch', 'Did Moshe leave it where he davened?'], ['Avrumi', 'Did Moshe daven at all today?'], 0, 'Tzvi Hirsch put it together: the rebbe wondered if <b>it was still where Moshe davened</b>.', { c: ['Naftali', 'Is the window open?'] }),
     P(RH, ST('Where was the siddur?', CK[3]), RA, 0, 'One line says it: <b>on the window sill</b>.'),
     P(RH, ST('Why did the rebbe ask where Moshe davened?', CK[2], CK[3]), RA, 1, 'No line says why. Think: <b>a siddur stays where you daven</b>.'),
     P(RH, ST('What color was the siddur?', CK[0], CK[3]), RA, 2, 'The story says gold letters, but never its color: <b>no answer at all</b>.'),
-    P('How did Eli know whose siddur it was?', CK[4], ['He saw Moshe\'s name on it.', 'He saw Moshe put it on the sill.', 'The rebbe told Eli to look for it.'], 0, 'Put two clues together: his name is in gold on the cover, and Eli wrote to Moshe. <b>Eli saw the name.</b>'),
+    P('How did Eli know whose siddur it was?', CK[0] + ' ' + CK[4], ['He saw Moshe\'s name on it.', 'He saw Moshe put it on the sill.', 'The rebbe told Eli to look for it.'], 0, 'Put two clues together: his name is in gold on the cover, and Eli wrote to Moshe. <b>Eli saw the name.</b>'),
     P(QW, 'Answer: <b>in the small room</b>', ['Where', 'Who', 'When'], 0, 'A place: <b>Where</b>.'),
     P('What do good readers do?', '', ['Ask questions, then read on.', 'Skip the parts that are hard to read.', 'Read only the title.'], 0, 'They <b>ask questions, then read on</b> to find answers.')
   ],

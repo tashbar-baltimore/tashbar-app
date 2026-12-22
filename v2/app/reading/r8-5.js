@@ -41,7 +41,7 @@ var CK = [
 ];
 var QS = function (q, t) { return (t ? '<p class="spsent">' + t + '</p>' : '') + '<p class="spsent"><b>Question:</b> ' + q + '</p>'; };
 /* not mezuzah-klaf-shema: that photo shows the parshiyos with the Divine Name (picture rules); flagged in the handoff */
-var PIC = '/pics/kkriyah-torah.webp', ALT = 'A sefer Torah in a plain blue velvet cover with gold bands';
+var PIC = '/pics/mezuzah-case.jpg', ALT = 'A mezuzah case';
 GRU({
   id: 'rd-r8-5', code: 'RDG.L08.05', game: { game: 'word-tower', skill: 'RDG.L08.05' }, shufPicks: true, short: true,
   grower: { label: 'Check round', slots: 24 },
@@ -96,10 +96,10 @@ GRU({
     So(CX, BINS, [['A strong wind blew.', 1], ['It snowed all night.', 0], ['One wall fell down.', 1], ['The roof caught fire.', 0]], 'Surely wrong: <b>snow, fire</b>. Could be right: <b>wind, a wall fell</b>.', { show: QS('What happened in the night?', CK[1]) }),
     So(CX, BINS, [['They tied it with rope.', 1], ['They bought a new sukkah.', 0], ['They lifted it back up.', 1], ['They left it on the ground.', 0]], 'Surely wrong: <b>a new sukkah, left it down</b>. Could be right: <b>lifted, tied</b>.', { show: QS('How did they fix the wall?', CK[2]) }),
     So(CX, BINS, [['branches', 1], ['a metal sheet', 0], ['a cloth tent', 0], ['cut branches', 1]], 'Surely wrong: <b>metal, cloth</b>. Could be right: <b>branches</b>.', { show: QS('What was the roof made of?', CK[0]) }),
-    T(CK[3], ['last', 'knot'], TA, 'Moshe tied <b>the last knot</b> himself.', { show: QS('What did Moshe do by himself?') }),
+    T(CK[3], ['tied', 'last', 'knot'], TA, 'Moshe <b>tied the last knot</b> himself.', { show: QS('What did Moshe do by himself?') }),
     T(CK[1], ['strong', 'wind'], TA, 'A <b>strong wind</b> blew in the night.', { show: QS('What made the wall fall?') }),
     P('Choose the best answer.', QS('Why did they tie the wall to the posts?', CK[1] + ' ' + CK[2]), ['So it would stay up in the wind.', 'So Moshe could practice his knots.', 'So the sukkah would look new.'], 0, 'The wind knocked it down. Tied, <b>it stays up</b>.'),
-    P('Which choice is surely wrong?', QS('Where did the family eat that night?', CK[3]), ['in the kitchen', 'in the sukkah', 'outside in the yard'], 0, 'The text says <b>in the sukkah</b>, in the yard. The kitchen is surely wrong.'),
+    P('Which choice is surely wrong?', QS('Where did the family eat that night?', CK[0] + ' ' + CK[3]), ['in the kitchen', 'in the sukkah', 'outside in the yard'], 0, 'The text says <b>in the sukkah</b>, in the yard. The kitchen is surely wrong.'),
     W(RT, CK[3] + ' Choice: Abba tied the last knot. Surely wrong?', ['Tzvi Hirsch', 'Yes. Moshe tied it himself.'], ['Avrumi', 'No. It could be.'], 0, 'Tzvi Hirsch reads again: <b>Moshe tied the last knot himself</b>.', { c: ['Naftali', 'No. It is a short choice.'] }),
     P('What do you read first?', '', ['the question', 'the answer choices', 'the last line of the text'], 0, 'First, read <b>the question</b>.'),
     P('A question is too hard. What do you do?', '', ['Skip it and come back.', 'Stop the whole test and go home.', 'Pick the longest one.'], 0, '<b>Skip it and come back</b> at the end.'),

@@ -19,7 +19,7 @@
 var So = GR.sort, P = GR.pick, W = GR.who, F = GR.find;
 var RT = 'Who\'s right?', BD = 'Big point or small detail?';
 var BINS = ['big point', 'small detail'];
-var PIC = '/pics/core-gm-world-chumash.webp', ALT = 'A closed sefer with a blue velvet cover and gold edges';
+var PIC = '/pics/mezuzah-on-stone-doorpost.webp', ALT = 'An old dark metal mezuzah case on a stone doorpost';
 /* the chapter he is taught on */
 var CH = [
   'Sunday was opening day for the new shul. The whole street was coming. They would hang the mezuzah in a big tent in the yard.',
@@ -86,7 +86,7 @@ GRU({
     P('Which is the best summary?', ALL, ['Rain came, so the boys moved the chairs in. The shul opened inside.', 'It rained on Sunday. The end.', 'Clouds came at ten. Some chairs had blue cushions. Everyone sang very loudly at noon.'], 0, 'It has <b>every big point</b>, and no small details.'),
     P('What is wrong with this summary?', 'Summary: The boys sang loudly. The cushions were blue.', ['It has only small details.', 'It is far too long for a summary of a chapter.', 'It names the boys in the chapter.'], 0, 'It has <b>only small details</b>. No big point.'),
     So(BD, BINS, [['The boys helped without being asked.', 0], ['They went one row at a time.', 1], ['Everyone crowded inside.', 0], ['The hall was warm.', 1]], 'Big points: <b>they helped, everyone came in</b>. Details: <b>one row, warm</b>.'),
-    P('What is the last step?', '', ['Check that every big point is in.', 'Add more small details about the colors.', 'Change how the chapter ends.'], 0, 'Last, <b>check</b> that every big point is in.')
+    P('This summary leaves out a big point. Which one?', '<b>Summary:</b> Rain came. The shul opened in the hall.', ['The boys moved the chairs inside.', 'The clouds were dark and low.', 'It was ten o\'clock.'], 0, 'The middle is missing: <b>the boys moved the chairs inside</b>. Clouds and the time are small details.', { show: '<p class="spsent">' + ALL + '</p><p class="spsent"><b>Summary:</b> Rain came. The shul opened in the hall.</p>' })
   ],
   check: [
     So(BD, BINS, [['The bus broke down.', 0], ['Mr. Gold wore a brown hat.', 1], ['The boys sang while they waited.', 0], ['Some songs were very old.', 1]], 'Big points: <b>the bus broke down, they sang while they waited</b>. Details: <b>the hat, old songs</b>.', { show: '<p class="spsent">' + CK[1] + ' ' + CK[3] + '</p>' }),
@@ -100,7 +100,7 @@ GRU({
     W(RT, CK[3] + ' What is the big point here?', ['Yehuda', 'The boys said Tehillim and sang while they waited.'], ['Naftali', 'Some of the songs were very old.'], 0, 'Yehuda keeps what they did: <b>they said Tehillim and sang</b>.', { c: ['Chaim', 'They sat on the grass.'] }),
     P('How did the chapter end?', CK[4], ['The boys got home safe.', 'The boys slept at the zoo that night.', 'Mr. Gold fixed the bus by himself.'], 0, 'Late, but <b>safe and happy</b>.'),
     P('What does a summary keep?', '', ['the big points', 'every small detail in it', 'only the first line'], 0, 'A summary keeps <b>the big points</b>.'),
-    P('After a summary, what do you do?', '', ['Check that every big point is in.', 'Add the colors of all the things you can.', 'Read only the title one more time.'], 0, '<b>Check</b> that every big point is in.')
+    P('This summary leaves out a big point. Which one?', '<b>Summary:</b> The bus broke down on the way home. At six, a new bus came.', ['The boys said Tehillim and sang while they waited.', 'Mr. Gold wore a brown hat.', 'Some of the songs were very old.'], 0, 'The middle is missing: <b>what the boys did while they waited</b>. The hat and the old songs are small details.', { show: '<p class="spsent">' + ALL2 + '</p><p class="spsent"><b>Summary:</b> The bus broke down on the way home. At six, a new bus came.</p>' })
   ],
   done: { say: 'I can summarize a chapter!', pic: '/pics/core-math-ops0401-today.webp', alt: 'Two boys point at chumashim standing in neat rows on a long bookshelf',
     made: 'My summary card', home: 'Tell someone at home a story you read. Only the big points, in three sentences.' }

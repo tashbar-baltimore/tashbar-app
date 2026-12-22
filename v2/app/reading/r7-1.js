@@ -74,7 +74,7 @@ GRU({
     So('Sort them.', BINS, [['porter', 0], ['preheat', 1], ['portion', 2], ['transport', 0], ['sport', 2], ['predawn', 1]], 'Carry: <b>porter, transport</b>. Before: <b>preheat, predawn</b>. Just letters: <b>portion, sport</b>.'),
     T('The porter carried a portrait and a portable lamp after the sport.', ['porter', 'portable'], EV, 'A person who carries, can be carried: <b>porter, portable</b>. A portrait is a painting; a sport is a game.'),
     P('Ex means out. What does export mean?', 'Eretz Yisrael exports oranges to lands far away.', ['carry out', 'carry in', 'carry back'], 0, 'Ex + port: <b>carry out</b>, to lands far away.'),
-    P('Which part of transport means across?', '<b>transport</b>', ['trans', 'port', 'sport'], 0, '<b>Trans</b> means across. Port means carry.')
+    P('Which part of transport means across?', '<b>transport</b>', ['trans', 'port', 'ex'], 0, '<b>Trans</b> means across. Port means carry.')
   ],
   L2: [
     T(CH[5], ['porters'], EV, '<b>porters</b>: people who carry. A portion is a part, so its port is just letters.'),
