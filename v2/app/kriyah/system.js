@@ -61,6 +61,8 @@ function codeSkills(code){ const m = /^(N?TWIN):(.+)\|(.+)$/.exec(code||''); if(
    o: {day, hint (read right only after "fix it"), code, src, kind} */
 function recordItem(S, show, ok, o){ o = o || {}; const C = CO(), day = o.day||0, ids = [...C.skillsOf(show, o.kind, o.answer)]; if(!ids.length) return [];
   let hit = ids; const Y = sys(S);
+  { const now = o.now || Date.now(), g = now - (Y.tl||0); Y.t = Y.t || {};   // reading time (the grown-up's skill map): the gap since his last read, if under 90 s, counts; a longer gap is a break
+    if(g > 0 && g < 90000) Y.t[day] = (Y.t[day]||0) + Math.round(g/1000); Y.tl = now; Object.keys(Y.t).map(Number).sort((a,b)=>a-b).slice(0, -14).forEach(d => delete Y.t[d]); }
   if(!ok){ const named = codeSkills(o.code).filter(id=>ids.includes(id));
     hit = named.length ? named : [blame(S, ids, day)]; if(named.length){ (Y.mix = Y.mix || {})[o.code] = (Y.mix[o.code]||0) + 1; }   // his mix-ups, for Catch the letter
     if(!named.length){ Y.miss = (Y.miss||[]).concat([{d:day, ids}]).filter(m=>day-m.d <= TUNE.blameDays).slice(-TUNE.blameKeep);
@@ -212,7 +214,11 @@ function againItem(it, P){ const t = placeTally(P), bad = new Set(Object.keys(t)
   return Object.assign({}, it, {show:pick.show, say:pick.say, kind:pick.kind==='beat'||pick.kind==='name' ? pick.kind : (it.kind==='line' ? 'line' : pick.kind), answer:pick.answer, upTo:undefined}, {again:true}); }
 function placeItem(P){ const secs = placeSections(), holes = placeHoles(P), cut = holes.length >= 2 ? holes[1].lesson : Infinity, holeIds = new Set(holes.map(h=>h.id));
   const T = placeTally(P), sure = id => T[id] && T[id].right >= 2 && !T[id].miss;   // read right twice, no miss: enough (about 2 minutes)
-  const skip = it => needsUpTo(it) >= cut || sure(it.skill) || [...PSK(it)].some(id=>holeIds.has(id));
+  const cr = P.lettersBack ? credit(P) : null, proven = id => cr && (cr[id]||0) >= 2 && !(T[id] && T[id].miss);   // GATE 12-22 (HoS: "stop probing what is already clear"): a letter read right inside 2 words
+  const KB = root.KriahBrain || (typeof require==='function' ? require('./brain.js') : null),
+    twinCard = it => it.kind!=='pick' && KB && [...String(it.show||'')].some(c => KB.twinsOf(c).length);   // a letter with a look-alike is always asked: the twin tap is the gap evidence (HoS 12-22: "keep enough evidence to find the exact gaps")
+  const skipBack = it => P.lettersBack && it.sec==='letters' && !twinCard(it) && (it.kind==='pick' ? [...PSK(it)].filter(id=>id.startsWith('L:')).every(proven) : proven(it.skill));
+  const skip = it => needsUpTo(it) >= cut || sure(it.skill) || [...PSK(it)].some(id=>holeIds.has(id)) || skipBack(Object.assign({sec:secs[P.si] && secs[P.si].id}, it));
   P.again = P.again.filter(a => !holeIds.has(a.it.skill) && needsUpTo(a.it) < cut);
   if(P.res.length >= TUNE.placeStop && !P.res.some(x=>x.ok)){ P.done = true; P.none = true; return null; }   // none of his first 3 cards right: it ends, kindly (he starts at the first lesson; nothing is earlier)
   while(P.si < secs.length){ const sec = secs[P.si];
@@ -221,10 +227,22 @@ function placeItem(P){ const secs = placeSections(), holes = placeHoles(P), cut 
     if(due) return due.it;
     if(stop){ P.stopped = P.stopped || sec.id; P.si++; P.k = 0; continue; }   // real trouble in this section: on to the next section
     while(P.k < sec.items.length && skip(sec.items[P.k])) P.k++;
+    if(sec.id==='letters' && !P.lettersBack && !P.fast && fastLane(P)){ P.fast = true; P.backK = P.k; P.si++; P.k = 0; continue; }   // GATE 12-22: letters are clear: on to nekudos and words; the rest of the letters come back at the end
     if(P.k < sec.items.length) return Object.assign({sec:sec.id, secName:sec.name}, sec.items[P.k]);
-    P.si++; P.k = 0; }
+    P.si++; P.k = 0;
+    if(P.lettersBack && sec.id==='letters'){ P.si = secs.length; break; }   // the letters that came back were the last thing to ask
+    if(P.si >= secs.length && P.fast && !P.lettersBack){ P.lettersBack = true; P.si = 0; P.k = P.backK; } }   // ... only the letters no word has shown he reads
   P.done = true; return null; }
-function placeAnswer(S, P, ok, day, code){ const it = placeItem(P); if(!it) return null; P.res.push({lesson:it.lesson, skill:it.skill, ok:!!ok, sec:it.sec, again:!!it.again});
+/* GATE 12-22, the fast lane (HoS 12-22: "Stop probing what is already clear, but keep enough evidence to find the exact gaps"):
+   8 letter cards read right in a row, no miss in the letters: the checkup goes on to nekudos and words. At the end it comes back
+   and asks only the letters (and look-alike pairs) that no 2 right-read words have shown. A miss anywhere keeps the full walk. */
+const FAST = 8;
+function fastLane(P){ const L = P.res.filter(x=>x.sec==='letters'); return L.length >= FAST && L.every(x=>x.ok); }
+function provenCards(P, cr){ if(!P.fast) return []; const T = placeTally(P), ok = id => (cr[id]||0) >= 2 && !(T[id] && T[id].miss);   // the letter cards the fast lane skipped: shown in words, so they count as asked
+  const KB = root.KriahBrain || (typeof require==='function' ? require('./brain.js') : null);
+  return placeSections()[0].items.filter(it => !(it.kind!=='pick' && KB && [...String(it.show||'')].some(c => KB.twinsOf(c).length))).filter(it => it.kind==='pick' ? [...PSK(it)].filter(id=>id.startsWith('L:')).every(ok) : ok(it.skill)).map(it => it.skill); }
+function credit(P){ const c = {}; P.res.forEach(x => { if(!x.ok || !x.show || x.kind==='name' || x.kind==='pick') return; [...CO().skillsOf(x.show, x.kind, x.answer)].filter(id=>id.startsWith('L:')).forEach(id => { c[id] = (c[id]||0) + 1; }); }); return c; }
+function placeAnswer(S, P, ok, day, code){ const it = placeItem(P); if(!it) return null; P.res.push({lesson:it.lesson, skill:it.skill, ok:!!ok, sec:it.sec, again:!!it.again, show:it.show, kind:it.kind, answer:it.answer});
   if(!ok) P.miss[it.sec] = (P.miss[it.sec]||0) + 1;
   if(it.again) P.again = P.again.filter(a => a.it !== it); else P.k++;
   P.n++;
@@ -248,7 +266,7 @@ function placeResult(P){ const C = CO(), t = placeTally(P), holes = placeHoles(P
     const lone = h1.lesson > 0 && holes.filter(h=>h.lesson===h1.lesson).length===1 && right >= 4 && right >= .8*between.length
       && !C.SEQ.some((s,i) => i>h1.lesson && i<hi && s.set && s.set.v.some(v => 'N:'+v===h1.id));   // a nekudah the next sets read with every letter (Part B) is never skipped   // the first lesson (Alef, Beis, Kometz: every beat) is never a lone hole
     if(lone){ fix = h1.id; start = h2 ? h2.lesson : fallback();
-      const asked = new Set(P.res.map(x=>x.skill)), inPlace = new Set(placeSections().flatMap(sec=>sec.items.map(x=>x.skill)));
+      const cr = credit(P), asked = new Set(P.res.map(x=>x.skill).concat(provenCards(P, cr))), inPlace = new Set(placeSections().flatMap(sec=>sec.items.map(x=>x.skill)));
       const untold = C.SEQ.findIndex((s,i) => i < start && (s.teaches||[]).some(id => id!==fix && !(fix.startsWith('L:') && (id.startsWith('TW:') && id.slice(3).split('|').includes(fix.slice(2)) || id.startsWith('B:') && C.skillsOf(id.slice(2)).has(fix))) && inPlace.has(id) && !asked.has(id)));   /* his missing letter's look-alike pair and its beats (Part B sets) are part of the same fix */   // a skill skipped because of the hole (or never reached) is not known
       if(untold >= 0 && untold < start){ start = untold; if(untold <= h1.lesson) fix = null; } }
     else start = h1.lesson; }
@@ -281,8 +299,26 @@ function view(S){ const C = CO(), at = C.at(S), Y = sys(S), counts = {solid:0, o
   const t = today(S, 'view');
   return {at, lesson:C.SEQ[at], land:C.LANDS[C.SEQ[at].u], lands, counts, slipping, soft, tomorrow:t.warm.map(it=>({show:it.show, why:why(S, it.why)})), repair:Y.repair, reps:Y.reps.slice(-5), signs:(Y.signs||[]).slice(-3), line:t.line}; }
 
+/* THE GROWN-UP'S LIVE SKILL MAP (HoS 2026-12-22 11:30 ET, FIX-PROMPT item 5: "Expected skill, actual unaided right answers, the gap, the next
+   action, time"). Read from the one record only. Expected: every skill the course has taught by his lesson now (placement counts as taught).
+   Unaided: his own reads (not pointing, not counted by placement), right with no help, out of his last reads. A gap: an expected skill that
+   is slipping or not yet right. Each row names what the app does next about it. Time: minutes of reading today and in the last 7 days. */
+function skillMap(S, day){ const C = CO(), at = C.at(S), Y = sys(S), t = today(S, day), warm = new Set(t.warm.map(it=>it.why)), rep = Y.repair && Y.repair.id;
+  const rows = [], seen = new Set();
+  C.SEQ.slice(0, at+1).forEach((s, i) => (s.teaches||[]).forEach(id => { if(seen.has(id)) return; seen.add(id);
+    const h = hist(S, id).filter(x=>x[3]!=='p' && x[3]!=='k' && x[3]!=='c'), last = h.slice(-10), right = last.filter(x=>x[1] && !x[2]).reduce((n,x)=>n+Math.min(50, x[4]||1), 0),
+      reads = last.reduce((n,x)=>n+(x[1] && !x[2] ? Math.min(50, x[4]||1) : 1), 0), st = state(S, id), now = i === at;
+    const gap = !now && ['slipping','missed'].includes(st), placed = st==='new' && !now;
+    const next = st==='solid' ? 'Solid. It comes back now and then.' : id===rep ? 'Repair lesson next: the lesson that teaches it, then back.'
+      : now ? 'Today\'s lesson teaches it.' : warm.has(id) ? 'In the next warm-up.' : placed ? 'Placement counted it. The warm-ups check it.'
+      : st==='once' ? 'Right once. The warm-ups bring it back until it is solid.' : 'The warm-ups bring it back.';
+    rows.push({id, name:C.skillName(id), lesson:i, now, state:st, word:WORDS[st], right, reads, gap, next}); }));
+  const mins = d => Math.round((Y.t||{})[d]/60) || 0, week = Object.keys(Y.t||{}).map(Number).filter(d=>d>day-7 && d<=day).reduce((n,d)=>n+((Y.t||{})[d]||0), 0);
+  return {at, lesson:C.SEQ[at], land:C.LANDS[C.SEQ[at].u], rows, expected:rows.filter(r=>!r.now).length, solid:rows.filter(r=>!r.now && r.state==='solid').length,
+    gaps:rows.filter(r=>r.gap), next:t.line, today:mins(day), week:Math.round(week/60)}; }
+
 const jewelsOn = (S, day) => (sys(S).jewels||[]).filter(j=>j.day===day && !j.old);   // the new ones he earned today (not the ones the checkup found he knew)
 const API = {jewelsOn, TUNE, WORDS, state, recordItem, warmup, why, today, begin, lessonGate, landGate, landSkills, repairDue, repairDone, poolFor, itemFor,
-  placeSections, placeStart, placeItem, placeAnswer, placeResult, placeApply, placeLine, view, hist};
+  placeSections, placeStart, placeItem, placeAnswer, placeResult, placeApply, placeLine, view, hist, skillMap};
 if (typeof module !== 'undefined' && module.exports) module.exports = API; else root.KriahSystem = API;
 })(typeof self !== 'undefined' ? self : this);

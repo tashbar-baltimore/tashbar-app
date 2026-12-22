@@ -63,7 +63,7 @@ const AGREE_V=2;
 function newJoin(adding){ const signedIn = Store.mode==='local' || !!Store.user();
   return {i:0, role: adding ? (localStorage.getItem('kriah:role')||'parent') : null, grade:null, boys:[],
     flow: adding ? ['name','mic','start'] : ['who'].concat(signedIn ? [] : ['account'], ['name','mic','start'])}; }
-function joinCard(body){ if(Gate) Gate.close();
+function joinCard(body){ if(Gate) Gate.close(); if(window.KKGrown) KKGrown.hide();   /* sign-up: every screen is the grown-up's */
   const n = JOIN.flow.length, dots = Array.from({length:n}, (_,k)=>`<i class="${k<=JOIN.i?'on':''}"></i>`).join('');
   app.innerHTML = `<section class="joinpage"><div class="joincard" role="form"><div class="dots" aria-label="Step ${JOIN.i+1} of ${n}">${dots}</div>${body}
     ${(JOIN.i===0 && JOIN.flow[0]==='who' && Store.user()) || Store.mode==='school' ? '' : '<p><button class="plain" id="jback">Back</button></p>'}</div></section>`; scrollTo(0,0);
@@ -120,7 +120,7 @@ function startStep(){ const b = JOIN.boys[0], one = esc(b.name);
 function micStep(){ const cloud = Store.mode==='cloud', one = JOIN.boys.length===1 ? esc(JOIN.boys[0].name) : 'him';
   joinCard(`<h2>Turn on the microphone</h2><p>Kriyah Kingdom listens while ${one} reads. The microphone must be on.</p>
     <button class="gold" id="micon">Turn on the microphone</button>
-    <div id="mict" hidden><p>Now have ${one} say this, nice and loud:</p><p class="big">"ah!"</p><p class="muted">Say it first; he says it after you.</p>
+    <div id="mict" hidden><p>Now have ${one} say this, nice and loud:</p><p class="big" dir="ltr" style="direction:ltr">"ah!"</p><p class="muted">Say it first; he says it after you.</p>
       <div class="meter" aria-hidden="true"><b></b></div><p class="heard" id="mics" aria-live="polite">Listening...</p></div>
     <div id="micx" hidden><p class="err">The microphone is blocked.</p><ul class="help">
       <li><b>Chromebook or computer:</b> tap the small sign at the left of the web address, and set Microphone to Allow.</li>

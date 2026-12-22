@@ -164,7 +164,7 @@ function guide(front, pose, line, where){
   const talk = ms => { hush(); if(now!==1 || still()) return; const end=performance.now()+ms;   // open, shut, open... like real speech, then rest with a smile
     const flip = () => { if(!host || performance.now()>end) return hush(); m.classList.toggle('on'); mouth=setTimeout(flip, m.classList.contains('on') ? 110+Math.random()*90 : 70+Math.random()*80); }; flip(); };
   const say = (t, heb) => { talk(String(t).split(' ').length*150+600); p.innerHTML = esc(t).split(' ').map((w,i)=>`<span style="animation-delay:${i*70}ms">${w}</span>`).join(' ');
-    p.parentNode.classList.remove('pop'); void p.offsetWidth; p.parentNode.classList.add('pop'); p.parentNode.classList.remove('aloud');
+    p.parentNode.classList.remove('pop','stale'); void p.offsetWidth; p.parentNode.classList.add('pop'); p.parentNode.classList.remove('aloud');
     if(!(root.KKSay && KKSay.speak(t, heb))){ snd('word'); if(root.KKSay && KKSay.why==='heb') aloud(); } el.classList.remove('talk'); void el.offsetWidth; el.classList.add('talk'); };
   /* VOICE: a line that waits for its recording (it has Hebrew in it) still works for a boy who cannot read: the Hebrew he is looking at
      glows, and unless the grown-up's own panel already tells her what to say, the scroll asks the grown-up to read it to him */
@@ -189,7 +189,10 @@ const tap = (el, fn) => { el.onpointerdown = e => { if(e.button>0) return; e.pre
    says its name and makes it glow; the same place tapped again goes there (WORLD-PLAN 8.2: a boy who cannot read hears where he is going
    before he is in; before, the same touch also walked, and the walk's line cut the name off). Keyboard and grown-ups' buttons: one tap. */
 let armed = '';
-const go = (b, key, fn) => tap(b, e => { if(e && e.pointerType==='touch' && armed!==key){ armed = key;
+/* SHIP 12-22: his ONE way today (the gold door before his lesson, the Garden after it) goes on the first touch: the General already
+   said where it leads, and the gold is unmistakable. Every other place keeps "first tap says its name". */
+const goldWay = b => { const d = b.dataset && b.dataset.door; if(!d) return false; return b.closest('.kkplayed') ? d==='garden' : d==='read'; };
+const go = (b, key, fn) => tap(b, e => { if(e && e.pointerType==='touch' && armed!==key && !goldWay(b)){ armed = key;
     host.querySelectorAll('.kkarm').forEach(x => x.classList.remove('kkarm')); host.querySelectorAll(`[data-door="${key}"],[data-g="${key}"]`).forEach(x => x.classList.add('kkarm'));
     snd('hover'); hoverSay(b); return; }
   armed = ''; fn(e); });
@@ -269,11 +272,11 @@ function shutTap(d, o, G, scope){ if(!o.shut || !DOORPIC[d]) return false;
 /* CLEAR-1: the side doors open up, one by one, the first time he sees the courtyard after today's lesson (or after a grown-up opened them):
    each plaque drops onto its door with a burst of light and a chime, then, after his lesson, the Garden (the gold thing then) calls him */
 function doorsOpen(scope, G, burst, still3, rose){ if(!scope.dataset.justOpened) return; delete scope.dataset.justOpened; if(rose) return;   // a new rank has its own ceremony
-  const ks = ['garden','library','treasury','map'], base = still3 ? 3200 : 2200;
-  ks.forEach((k, i) => after(base + i*420, () => { const d = scope.querySelector(`.kkdoor[data-door=${k}]`); if(!d) return;
+  const ks = ['garden','library','treasury','map'], base = still3 ? 1800 : 1200;   // FLOW 12-22: the Garden (his next place) lights up while he is still looking, not 5 s later
+  ks.forEach((k, i) => after(base + i*300, () => { const d = scope.querySelector(`.kkdoor[data-door=${k}]`); if(!d) return;
     d.classList.add('kkopening'); const r = d.getBoundingClientRect(); if(r.width && r.right > 0 && r.left < innerWidth){ const [x,y] = center(d); burst(x, y, 70, ['#ffd34d','#fff6c8','#ffffff','#9ad7ff'], 420, 1.4, 90); }
     snd('jewel', i); after(1600, () => d.classList.remove('kkopening')); }));
-  after(base + ks.length*420 + 300, () => { if(!scope.classList.contains('kkplayed')) return;   // after his lesson the Garden is the gold thing (CLEAR-2's line says so); a grown-up's opening keeps the gold on the lesson
+  after(base + ks.length*300 + 200, () => { if(!scope.classList.contains('kkplayed')) return;   // after his lesson the Garden is the gold thing (CLEAR-2's line says so); a grown-up's opening keeps the gold on the lesson
     G.pose && G.pose(3); scope.querySelectorAll('.kkdoor[data-door=garden], .kkdock [data-door=garden]').forEach(g => { g.classList.remove('kkcall'); void g.offsetWidth; g.classList.add('kkcall'); }); }); }
 /* the courtyard in 3D: the five doors are real buttons laid over the painted doors; he walks to the one he taps */
 async function court3(o, K){
@@ -306,7 +309,7 @@ async function court3(o, K){
   const narrow = matchMedia('(max-aspect-ratio:1599/1000)'); let dockY = -1, dockH = 0, dockRO = null;
   const hangDock = fr => { const d = front.querySelector('.kkdock.kknear'); if(!d || !fr || !narrow.matches){ if(d && dockY>=0){ d.style.transform=''; d.style.top=''; dockY=-1; } return; }
     if(!dockRO){ dockRO = new ResizeObserver(() => { dockH = d.offsetHeight; dockY = -1; }); dockRO.observe(d); dockH = d.offsetHeight; d.style.top = '0px'; d.style.bottom = 'auto'; }
-    const y = Math.round(Math.max(60, Math.min(fr.bottom + 4, innerHeight - dockH - 34))); if(Math.abs(y-dockY) < 1) return; dockY = y; d.style.transform = `translate3d(-50%,${y}px,0)`; };
+    const y = Math.round(Math.max(60, Math.min(fr.bottom + 4, innerHeight - dockH - 34 - (document.body.classList.contains('kkbarred') ? 56 : 0)))); if(Math.abs(y-dockY) < 1) return; dockY = y; d.style.transform = `translate3d(-50%,${y}px,0)`; };
   place();
   front.insertAdjacentHTML('beforeend', `<div class="kktop">${o.rank}<span class="grow"></span><button class="kkglass" data-door="grownups">For grown-ups</button></div>
     <nav class="kkdock" aria-label="Doors">${['read','garden','library','treasury','map'].map((k,i)=>`<button class="kkplaque ${k==='read'?'first main':''}" style="--i:${i}" data-door="${k}">${k==='read'&&o.heb?`<bdi class="kkheb" dir="rtl">${esc(o.heb)}</bdi>`:''}<span>${esc(NAME[k])}</span></button>`).join('')}</nav>`);
@@ -384,7 +387,8 @@ async function garden(o){
   const firstOpen = Math.max(0, GAMES.findIndex(([g]) => !LK[g]));
   front.insertAdjacentHTML('beforeend', `<nav class="kkring kkgames" aria-label="Games">${GAMES.map(([g,t,ic])=>
     `<button class="kkri ${LK[g]?'kklocked':''}" data-g="${g}"><img class="kkrimg" alt="" src="${A(ic)}"><b class="kkrname"><span>${t}</span>${LK[g]?'<small><i aria-hidden="true">&#128274;</i> Not yet</small>':''}</b></button>`).join('')}</nav>
-    <button class="kkplaque quiet kkringback" data-g="court"><span>Back to the courtyard</span></button>`);
+    <button class="kkplaque quiet kkringback" data-g="court"><span>Back to the courtyard</span></button><button class="kkglass" data-kkbar="grownups">For grown-ups</button>`);
+  { const gk = front.querySelector('[data-kkbar]'); tap(gk, () => { if(host.dataset.going) return; snd('tap'); close(); o.onGo('grownups'); }); }   // FLOW 12-22: the grown-up's one key is here too (bar.js)
   if(root.KriahRing) KriahRing.make(front.querySelector('.kkgames'), {start: firstOpen});
   armed = ''; front.querySelectorAll('[data-g]').forEach(b => { b.onpointerenter = () => { snd('hover'); hoverSay(b); };
     // a game his lessons have not opened: it stays here, shakes, and the General says "Not yet!" (VOICE-LINES not-yet)

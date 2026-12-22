@@ -72,14 +72,22 @@ async function openBoy(b, then){ who = b.name; if(window.KKSay) KKSay.name(b.nam
 function fromOld(){ const S=K.S; if(!S.course && !S.fromOld && (S.checkupDone || (S.sessions||0)>0 || Object.keys(S.items||{}).length)){ S.fromOld=1; save(true); } }
 /* ---- the front door (gate.js): every day starts at the Royal Gate, then the courtyard ---- */
 const Gate = window.KriahGate;
-function front(){ if(window.KriahHeart) KriahHeart.apply(K.S); if(!Gate) return home(); const w=K.S.withToday;
+/* SHIP 12-22: the grown-ups' corner (grown.js), one place on every screen from the gate on. Outside a lesson or the tour one tap is the grown-ups' page. */
+function grownTap(){ const G=window.KKGrown; if(!G) return home();
+  const tourOn=document.querySelector('.kktour');
+  if(tourOn) return G.ask([['Skip the tour', ()=>{ const s=document.querySelector('.kktour [data-t=skip]'); if(s) s.click(); else dispatchEvent(new KeyboardEvent('keydown',{key:'Escape'})); }, true], ['Grown-ups page', toGrown]]);
+  if(document.querySelector('.qtop')) return G.ask([['Keep going', null, true], ['Leave the lesson (it is saved)', ()=>{ if(window.KriahQuest) KriahQuest.stop(); }]]);
+  if(window.KriahDash && KriahDash.on()) return G.ask([['Keep running', null, true], ['Go to the Garden', ()=>KriahDash.skip()], ['Grown-ups page', ()=>{ KriahDash.stop(); toGrown(); }]]);
+  toGrown(); }
+function toGrown(){ if(window.KriahTour && document.querySelector('.kktour')) dispatchEvent(new KeyboardEvent('keydown',{key:'Escape'})); if(Gate) Gate.close(); Stage.off(); if(RUN&&RUN.stop) RUN.stop(); RUN=null; Voice.off&&Voice.off(); save(true); home(); }
+function front(){ if(window.KriahHeart) KriahHeart.apply(K.S); if(!Gate) return home(); if(window.KKGrown) KKGrown.show(grownTap); const w=K.S.withToday;
   if(w && w.day===today()) return court();
   const auto = picked; picked = false;   // he already tapped his name on the readers' gate: it opens by itself
   if(!K.S.tourSeen && window.KriahTour){ tourNext = true; KriahTour.preload(); }   // his first time in: the tour is ready when the gate opens
   Gate.gate({name:who||'Yanky', fresh:!(window.KriahCourse?KriahCourse.at(K.S):0), auto, onOpen:()=>{ K.S.withToday={day:today(), who:roleWho()}; save(true); court(); }}); }
 let picked = false;
 const roleWho = () => { let r=''; try{ r=localStorage.getItem('kriah:role')||''; }catch(e){} return ({parent:'Abba', rebbe:'My rebbe', tutor:'A tutor', family:'A big brother'})[r] || 'Someone else'; };
-function court(won){ if(!Gate) return home(); app.innerHTML=''; const w=K.S.withToday||{}, r=Gate.WHO.find(x=>x[0]===w.who)||Gate.WHO[0], R=rankOf(K), done=K.S.checkupDone;
+function court(won){ if(!Gate) return home(); if(wonLater){ won=true; wonLater=false; } app.innerHTML=''; if(window.KKGrown) KKGrown.show(grownTap); const w=K.S.withToday||{}, r=Gate.WHO.find(x=>x[0]===w.who)||Gate.WHO[0], R=rankOf(K), done=K.S.checkupDone;
   const cr = courseRank(K).r, rose = cr > (K.S.rank||0); if(rose){ K.S.rank = cr; save(true); }   // a rank from the course is celebrated here; one from practice on the reward screen
   const CL = window.KriahCourse, L = CL.SEQ[CL.at(K.S)], land = CL.LANDS[L.u];
   // today's new letters and nekudos, in Hebrew, on the gold door: a boy who cannot read English still sees what he will learn (WORLD-PLAN section 8)
@@ -89,10 +97,23 @@ function court(won){ if(!Gate) return home(); app.innerHTML=''; const w=K.S.with
   const rheb = !rp ? '' : rk==='L' ? rx : rk==='N' ? (rx==='shuruk' ? 'וּ' : rx==='cholamvav' ? 'וֹ' : CL.NEK[rx] ? 'מ'+CL.NEK[rx][0] : '') : '';
   const cy = Gate.courtyard({rank:crown(R.name), read: rp ? 'Fix it: '+CL.skillName(rp.id) : L.t, heb: rp ? rheb : heb, land: land.id, rose, won:!!won, shut: doorsShut(), played: K.S.pathDay === today() && !rp,   /* CLEAR-2: his lesson is done today: the Garden is the gold thing, the lesson door says "Next time" */   // HOS-1218-7: one path, the lesson first
     line: rose ? (window.KriahHeart ? KriahHeart.rankLine(K.S, who||'', R.name) : `${who||'You'} ${who?'is':'are'} now ${/^[AEIOU]/.test(R.name)?'an':'a'} ${R.name}!`) : won ? (((window.KriahHeart && KriahHeart.castle && KriahHeart.castle(K.S, today(), CL.at(K.S))) || `Great work today${who?', '+who:''}!`) + (K.S.pathDay === today() ? ' The Garden is open. Come play!' : '')) : K.S.pathDay === today() && !rp ? 'The Garden is open. Come play!' : K.S.fromOld ? 'Show what you can read!' : (window.KriahCourse?KriahCourse.at(K.S):0) ? ((window.KriahHeart && KriahHeart.greet(K.S, today(), who||'')) || `Today: ${L.t}. ${land.line}`) : 'Today you start reading! Tap the gold door.',
-    onGo: d => { if(d==='read') (K.S.fromOld ? placePage() : startCourse()); else if(d==='garden') Gate.garden({locked:gardenLocked(), onGo:g=>{ if(g==='court') court(); else if(g==='catch') catchPage(); else if(g==='build') buildPage(); else if(g==='race') race(); else if(g==='trace') tracePage(); else if(g==='train') trainPage(); else if(g==='mistake') mistakePage(); else if(g==='memory') memoryPage(); else if(g==='ends') memoryPage('ends'); else if(g==='listen'){ const E=['clap','first','blend'], n=K.S.earNext||0; K.S.earNext=(n+1)%3; save(true); startCourse(E[n]); } else pegsPage(); }});
+    onGo: d => { if(d==='read') (K.S.fromOld ? placePage() : startCourse()); else if(d==='garden') toGarden();
       else if(d==='library'){ roomBack='court'; room(ROOMS.find(x=>x.id==='library')); } else if(d==='treasury'){ roomBack='court'; room(ROOMS.find(x=>x.id==='treasury')); } else if(d==='map') palace();
       else if(d==='grownups') home(); else if(d==='tour') tour(L.u); else startPage().catch(fail); }});
   if(tourNext && !won && !rose) Promise.resolve(cy).then(() => tour(L.u), () => {}); tourNext = false; }   // the tour starts once the courtyard stands behind it
+function toGarden(){ Gate.garden({locked:gardenLocked(), onGo:g=>{ if(g==='court') court(); else if(g==='grownups') home(); else if(g==='catch') catchPage(); else if(g==='build') buildPage(); else if(g==='race') race(); else if(g==='trace') tracePage(); else if(g==='train') trainPage(); else if(g==='mistake') mistakePage(); else if(g==='memory') memoryPage(); else if(g==='ends') memoryPage('ends'); else if(g==='listen'){ const E=['clap','first','blend'], n=K.S.earNext||0; K.S.earNext=(n+1)%3; save(true); startCourse(E[n]); } else pegsPage(); }}); }
+/* SHIP 12-22: THE ROYAL RUN (dash.js). His lesson done, he runs from the lesson to the Garden through 6 gates of letters he was taught
+   (no wait at doors, no second tap). A new rank still goes to the courtyard first: its ceremony is there. */
+function runLetters(){ const C=window.KriahCourse; if(!C) return []; const met=trainMet(), L=C.SEQ[Math.max(0, C.at(K.S)-1)], todays=(L&&L.n||[]).filter(t=>C.NAME&&C.NAME[t]);
+  const first=met.filter(c=>todays.some(t=>t.replace(/[\u0591-\u05C7]/g,'')===c.replace(/[\u0591-\u05C7]/g,'')));
+  return first.concat(met.filter(c=>!first.includes(c)).reverse()); }
+let wonLater = false;
+function canRun(){ return !!window.KriahDash && courseRank(K).r <= (K.S.rank||0) && runLetters().length >= 2; }
+function royalRun(){ if(!canRun()) return court(true); app.innerHTML='';
+  const PG=window.KriahPegs, picOf=c=>{ const P=PG&&PG.letters&&(PG.letters[c]||PG.letters[c.replace(/[\u0591-\u05C7]/g,'')]); return P&&P.pic ? '/pics/'+P.pic+'.webp' : null; };
+  wonLater = true;   /* the courtyard's own praise (and a land's castle line) comes when he walks back from the Garden */
+  KriahDash.run({letters:runLetters(), pic:picOf, twins:c=>twinsOf(c.replace(/[\u0591-\u05C7]/g,'')).map(t=>t.o), S:K.S, day:today(), name:who||'', art:n=>'/pics/'+n+'.webp',
+    onEnd:()=>{ save(true); toGarden(); }}); }
 /* HOS-1218-7 ("you start, you get here, you do this"): one path a day. Until today's lesson is done, only the gold door opens;
    the other doors open after it, or when a grown-up opens them for today (For grown-ups). */
 function doorsShut(){ const d = today(); return K.S.pathDay !== d && K.S.openDay !== d; }
@@ -105,14 +126,14 @@ const heb = s => esc(s).replace(/[\u0590-\u05FF][\u0590-\u05FF\s\/]*[\u0590-\u05
 const esc = t => String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const catchN = () => window.KriahCourse && KriahCourse.catchUp ? KriahCourse.catchUp(K.S).length : 0;   // lessons the new course put before his place (optional; his place never moves back)
 const hisName = () => esc(who || 'him');
-function home(){
+function home(){ if(window.KKGrown) KKGrown.hide();   // the grown-ups' page itself: the corner steps away (its own buttons lead back)
  const H = K.holes(), done = K.S.checkupDone || !!(K.S.course && Object.keys(K.S.course.done||{}).length);   /* WEEK W1: "He is just starting" has no checkup; once he passed a lesson, the page is his day and his map, not "Start the checkup" */
  app.innerHTML = `<section class="panel">
   ${(()=>{ const R=rankOf(K); return `<p style="margin:0 0 8px">${crown(R.name)}${R.next&&done?` <span class="muted">Next rank: <b>${esc(R.next)}</b>, ${R.left} ${R.unit||'step'}${R.left===1?'':'s'} to go</span>`:''}</p>`; })()}
   <h2>${K.S.fromOld?'A new course: find his place':done?'Ready for today':'Start with the checkup'}</h2>
   <p class="muted">${K.S.fromOld?`${who?hisName():'He'} practiced here before. A short checkup (10 to 15 minutes) finds where he starts, so he never goes back to the beginning.`:done?'About 10 minutes: a warm-up of what slipped, then his next lesson.':'10 to 15 minutes. It finds the lesson he should start with.'}</p>
   ${done?homeGame():''}
-  <div class="row">${K.S.fromOld?`<button class="gold" data-go="check">Find his place</button>`:done?`<button class="gold" data-go="lesson">Today's lesson</button>${catchN()?`<button data-go="catchup">A catch-up lesson (${catchN()} left)</button>`:''}<button data-go="palace">The palace</button><button data-go="map">${hisName()}'s gap map</button>`:`<button class="gold" data-go="check">Start the checkup</button>`}</div>
+  <div class="row">${K.S.fromOld?`<button class="gold" data-go="check">Find his place</button>`:done?`<button class="gold" data-go="lesson">Today's lesson</button>${catchN()?`<button data-go="catchup">A catch-up lesson (${catchN()} left)</button>`:''}<button data-go="palace">The palace</button><button data-go="map">${hisName()}'s skill map</button>`:`<button class="gold" data-go="check">Start the checkup</button><button data-go="map">${hisName()}'s skill map</button>`}</div>
   ${done&&catchN()?`<p class="muted">The course got new short lessons before his place. Play them any day you like. His place stays where it is.</p>`:''}
   ${done&&H[0]?`<p style="margin-top:14px"><b>Working on now:</b> ${esc(H[0].t)} (${esc(H[0].where)})</p>`:''}
  </section>
@@ -125,8 +146,8 @@ function home(){
   <li><b>Same time, same device, every day.</b> 10 minutes is enough. Daily matters more than long.</li>
   <li><b>Calm and kind.</b> A slip is information, not a failure. Say "Let's look again," never "No!"</li>
   <li><b>Tap what really happened,</b> even when he fixes it himself a moment later. That is how it finds what he still needs.</li>
-  <li><b>Stop on a win.</b> If he is tired, tap "Stop for now"; it is saved.</li>
-  <li><b>Once a week,</b> open his gap map and tap "Send to his rebbe."</li></ol>
+  <li><b>Stop on a win.</b> If he is tired, tap <b>Grown-ups</b> (bottom right), then "Leave the lesson"; it is saved.</li>
+  <li><b>Once a week,</b> open his skill map and tap "Send to his rebbe."</li></ol>
   <div class="row"><button data-go="court">The courtyard</button><button data-go="tour">The kingdom tour</button>${doorsShut()?`<button data-go="opendoors">Open every door today</button>`:''}<button data-go="boys">Back to my boys</button><button data-go="grownups">For grown-ups: ${hisName()}'s report</button><button class="plain" data-go="reset">Start over for ${hisName()}</button></div></section>`;
 }
 let RUN = null;
@@ -165,7 +186,7 @@ async function startCourse(ear, at){   // at: a catch-up lesson (its place in th
     const lab = o => `<bdi dir="rtl" lang="he">${esc(o)}</bdi> <small>${esc(it.kind==='name'||it.kind==='pick' ? (KriahCourse.NAME[o]||'') : (KriahCourse.V[o]||''))}</small>`;   // the letter and what it says, so a grown-up who reads no Hebrew can tap it (LESSONS)
     const KN = KriahCourse.knownAfter(KriahCourse.at(K.S)), taught = o => KN.has(o);   // only look-alikes he has been taught: he cannot say one he never learned (LESSONS seat)
     return i.parts.flatMap(p=>twinsOf(p).filter(t=>taught(t.o)).map(t=>({code:'TWIN:'+key(p,t.o), label:lab(t.o)}))).concat(i.neks.flatMap(k=>ntwinsOf(k).filter(t=>taught(t.o)).map(t=>({code:'NTWIN:'+key(k,t.o), label:esc(N[t.o].n)})))).slice(0,3); };   // the same item in the checkup's bank: the gap finder sees it
-  window.KriahQuest.play({ear, at, opens:!ear && doorsShut(), S:K.S, day:today(), name:who||'', record, twins, save:n=>save(n), start:it=>Voice.start(it), clip:(it,m)=>keepClip(it,m), onDone:()=>{ if(!ear && at==null) K.S.pathDay = today(); /* HOS-1218-7: today's path is done, every door opens */ if(window.KriahReport) KriahReport.snapshot(K, today()); back(true); }, onStop:()=>back()});   // the week-by-week report counts lessons (was after the old practice)
+  window.KriahQuest.play({ear, at, run:r=>!ear && at==null && canRun() && !(r && r.landDone), opens:!ear && doorsShut(), S:K.S, day:today(), name:who||'', record, twins, save:n=>save(n), start:it=>Voice.start(it), clip:(it,m)=>keepClip(it,m), onDone:res=>{ if(!ear && at==null) K.S.pathDay = today(); /* HOS-1218-7: today's path is done, every door opens */ if(window.KriahReport) KriahReport.snapshot(K, today()); if(!ear && at==null && canRun() && !(res && res.landDone)){ Voice.cancel(); Voice.on = false; save(true); return royalRun(); } back(true); }, onStop:()=>back()});   // the week-by-week report counts lessons (was after the old practice)
 }
 function nextSection(){ // checkup: move on, skipping a section whose foundation was mostly wrong
  while(++RUN.si<RUN.secs.length){ const s=RUN.secs[RUN.si]; if(!s.need||K.sectionOk(s.need)){ RUN.q=s.items.map(id=>({id})); RUN.i=0; return true; } RUN.total-=s.items.length; }
@@ -303,6 +324,19 @@ function courseCard(){ const C=window.KriahCourse, Y=window.KriahSystem, S=K.S.c
    ${v.tomorrow.length?`<p>Comes back in tomorrow's warm-up:</p><ul class="tomorrow">${v.tomorrow.map(t=>`<li><bdi dir="rtl" lang="he" class="slip">${esc(t.show)}</bdi> ${esc(t.why)}</li>`).join('')}</ul>`:''}
    ${v.signs.length?`<p><b>Worth checking:</b> ${v.signs.map(x=>nm(x.id)).join(', ')} still slips after 2 repair lessons. Read it with him slowly for a week. If it still slips, ask his rebbe.</p>`:''}
    ${v.reps.length?`<p>Repair lessons: ${v.reps.map(r=>`${nm(r.id)} (${ago(r.day)}${r.pass?'':', again tomorrow'})`).join('; ')}.</p>`:''}</section>`; }
+/* the grown-up's LIVE SKILL MAP (HoS 2026-12-22 11:30 ET, FIX-PROMPT item 5): expected skill, his unaided right answers, the gap, the next action, time.
+   One row per skill the course has taught by his lesson now, gaps first, then today's lesson; the rest fold under one line. system.js skillMap reads the one record. */
+function skillCard(){ const Y=window.KriahSystem; if(!Y||!Y.skillMap||!window.KriahCourse) return '';
+  const m=Y.skillMap(K.S, today()), hx=t=>esc(t).replace(/[\u0590-\u05FF][\u0590-\u05FF\s\/+]*[\u0590-\u05FF]|[\u0590-\u05FF]/g, x=>'<bdi dir="rtl" lang="he" class="hx">'+x+'</bdi>');
+  const row=r=>`<tr class="${r.gap?'gap':r.now?'now':r.state==='solid'?'ok':''}"><td>${hx(r.name)}</td><td>${r.now?'today':'lesson '+(r.lesson+1)}</td><td>${r.reads?`<b>${r.right}</b> of ${r.reads}`:'<span class="muted">none yet</span>'}</td><td>${esc(r.word)}</td><td>${esc(r.next)}</td></tr>`;
+  const head='<tr><th>Skill</th><th>Expected by</th><th>Right, no help</th><th>Now</th><th>What happens next</th></tr>';
+  const first=m.rows.filter(r=>r.gap).concat(m.rows.filter(r=>r.now)), rest=m.rows.filter(r=>!r.gap&&!r.now).reverse();
+  return `<section class="panel skillmap"><h3 style="margin-top:0">${hisName()}'s skill map</h3>
+   <p class="smsum"><span><b>${m.solid}</b> of ${m.expected} expected skills solid</span><span class="${m.gaps.length?'bad':''}"><b>${m.gaps.length}</b> gap${m.gaps.length===1?'':'s'}</span><span>Reading time: <b>${m.today}</b> min today, <b>${m.week}</b> min this week</span></p>
+   <p><b>Next:</b> ${hx(m.next.replace(/^Today: ./, x=>x.slice(-1).toUpperCase()))} <span class="muted">(lesson ${m.at+1}, ${esc(m.land.name)})</span></p>
+   <table class="smtab">${head}${first.map(row).join('')}</table>
+   ${rest.length?`<details><summary>The other ${rest.length} skills he has had, newest first</summary><table class="smtab">${head}${rest.map(row).join('')}</table></details>`:''}
+   <p class="muted">Solid: right 3 times in a row, on 2 different days, with no help. A gap: a skill he has had that is slipping or not right yet. "Right, no help" counts his own reads (his last 10), not pointing or the checkup.</p></section>`; }
 function map(justDone){
  const R=rankOf(K), rose = justDone && R.i > (K.S.rank||0); if(R.i > (K.S.rank||0)){ K.S.rank=R.i; save(true); }
  const H=K.holes(), st=id=>K.status(id), cls=s=>s==='FAST'||s==='KEPT'?'g':s==='RIGHT'?'y':s==='LEARNING'?'r':'';
@@ -310,10 +344,10 @@ function map(justDone){
  /* the tiles read the one record (system.js), the same as the course card above them (REVIEW 2026-12-17: Hei 'right once' above, 'not yet' below) */
  const Y=window.KriahSystem, ycls={solid:'g',once:'y',slipping:'r',missed:'r',new:''}, ylab={solid:'solid',once:'right once',slipping:'slipping',missed:'not yet',new:'not met yet'};
  const tiles=step=>K.BANK.filter(i=>i.step===step).map(i=>{ const y=Y&&Y.state(K.S,i.id); return `<div class="tile ${y?ycls[y]:cls(st(i.id))}" title="${esc(i.say)}"><b>${esc(i.show)}</b><small>${esc(y?ylab[y]:lab[st(i.id)])}</small></div>`; }).join('');
- app.innerHTML=`${rose?`<section class="panel newrank"><div class="bigcrown">&#9819;</div><h2>${hisName()} is now ${esc(/^[AEIOU]/.test(R.name)?'an':'a')} ${esc(R.name)}!</h2><p>${hisName()} ${esc(RANKS[R.i].why)}. That is a real step up in the Kriyah Kingdom.</p></section>`:''}<section class="panel"><h2>${justDone?'Saved. ':''}${hisName()}'s gap map</h2>
+ app.innerHTML=`${skillCard()}${rose?`<section class="panel newrank"><div class="bigcrown">&#9819;</div><h2>${hisName()} is now ${esc(/^[AEIOU]/.test(R.name)?'an':'a')} ${esc(R.name)}!</h2><p>${hisName()} ${esc(RANKS[R.i].why)}. That is a real step up in the Kriyah Kingdom.</p></section>`:''}<section class="panel"><h2>${justDone?'Saved. ':''}Mix-ups to watch at home</h2>
   ${H.length?`<p class="muted">The top one is what to work on now. Today's lesson works on it by itself.</p>${H.slice(0,3).map((h,n)=>`<div class="hole ${n?'second':''}"><h3>${n?'Also: ':''}${esc(h.t)}${h.where?' — <span dir="auto">'+esc(h.where)+'</span>':''}</h3><p class="muted">${esc(h.ev)}</p>
    <dl>${h.cue?`<dt>What to look for</dt><dd><b>${esc(h.cue)}</b></dd>`:''}<dt>What it means</dt><dd>${esc(h.means)}</dd><dt>The fix</dt><dd>${esc(h.fix)}</dd>${courseFor(h)}<dt>Tonight (2 min)</dt><dd>${esc(h.tonight)}</dd></dl></div>`).join('')}`
-   :`<p>${Object.keys(K.S.items).length?'No clear gap from his answers so far. Keep the daily lesson going; the map sharpens with every day.':'No answers yet. Start with the checkup.'}</p>`}
+   :`<p>${Object.keys(K.S.items).length||Object.keys((K.S.sys||{}).r||{}).length?'No pattern of mistakes so far. Keep the daily lesson going.':'No reading yet. His first lesson starts the map.'}</p>`}
   ${courseCard()}<div class="row"><button class="gold" data-go="home">Back</button>${Object.keys(K.S.items).length?'<button data-go="send">Send to his rebbe</button>':''}</div><div id="sendbox"></div></section>
  <section class="panel"><h3 style="margin-top:0">Letters</h3><div class="tiles">${tiles('let')}</div><h3>Nekudos</h3><div class="tiles">${tiles('nek')}</div>
   <p class="muted" style="margin-top:12px">${window.KriahSystem?'Green: solid (right the last 3 times, on 2 days, with no help). Yellow: right once. Red: slipping or not yet. Grey: not met yet.':'Green: right and quick. Yellow: right, slow. Red: not right yet. Grey: not tried yet.'}</p></section>`;
@@ -321,7 +355,7 @@ function map(justDone){
 app.addEventListener('click',e=>{ const g=e.target.closest('[data-go]'); if(!g) return; const v=g.dataset.go; Voice.cancel(); Stage.off();
  if(RUN&&RUN.stop) RUN.stop(); RUN=null;
  if(v==='tour'){ tourNext = true; court(); return; }   // CLEAR-1: the tour is behind the grown-up door now (the courtyard's top bar keeps only his rank and sound)
- if(v==='opendoors'){ K.S.openDay = today(); save(true); court(); } else if(v==='home'||v==='court') court(); else if(v==='adult') home(); else if(v==='check') (K.S.introSeen||K.S.checkupDone ? placePage() : firstTime(placePage)); else if(v==='lesson') startCourse(); else if(v==='catchup'){ const c=KriahCourse.catchUp(K.S); if(c.length) startCourse(undefined, c[0]); else home(); } else if(v==='today') startCourse();   /* THE ONE SYSTEM B7: the old daily practice is folded into the course (docs/kriah/ONE-LADDER.md) */ else if(v==='map') map(); else if(v==='race') race(); else if(v==='catch') catchPage(); else if(v==='build') buildPage(); else if(v==='page') pagePage(); else if(v==='pegs') pegsPage(); else if(v==='trace') tracePage(); else if(v==='train') trainPage(); else if(v==='mistake') mistakePage(); else if(v==='memory') memoryPage(); else if(v==='ends') memoryPage('ends');
+ if(v==='opendoors'){ K.S.openDay = today(); save(true); court(); } else if(v==='home'||v==='court') court(); else if(v==='garden') toGarden();   /* GATE 12-22: a Garden game's Back goes back to the Garden (he picks the next game), not the courtyard */ else if(v==='adult') home(); else if(v==='check') (K.S.introSeen||K.S.checkupDone ? placePage() : firstTime(placePage)); else if(v==='lesson') startCourse(); else if(v==='catchup'){ const c=KriahCourse.catchUp(K.S); if(c.length) startCourse(undefined, c[0]); else home(); } else if(v==='today') startCourse();   /* THE ONE SYSTEM B7: the old daily practice is folded into the course (docs/kriah/ONE-LADDER.md) */ else if(v==='map') map(); else if(v==='race') race(); else if(v==='catch') catchPage(); else if(v==='build') buildPage(); else if(v==='page') pagePage(); else if(v==='pegs') pegsPage(); else if(v==='trace') tracePage(); else if(v==='train') trainPage(); else if(v==='mistake') mistakePage(); else if(v==='memory') memoryPage(); else if(v==='ends') memoryPage('ends');
  else if(v==='send'){ map(); const t=summary(), box=document.getElementById('sendbox');
   box.innerHTML='<div class="ask" style="background:transparent;border:2px solid var(--line)"><b>Copy this into an email to his rebbe.</b><textarea id="sumtext" readonly style="width:100%;min-height:220px;margin-top:8px;font:15px/1.45 Nunito,system-ui,sans-serif;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)"></textarea><div class="row"><button id="copysum" class="gold">Copy</button></div></div>';
   document.getElementById('sumtext').value=t; box.scrollIntoView({block:'start'});
@@ -436,7 +470,7 @@ document.addEventListener('click', e => { const g = e.target.closest('[data-go]'
   if(v==='shield' && window.KriahHeart){ KriahHeart.chooser(K.S, {art:'/pics/kk-shields.webp', picked:()=>{ save(true); Game.Sound.play('sfx-chest', .6); room(ROOMS.find(x=>x.id==='treasury')); }}); return; }   // HEART: he chooses his shield
   if(v==='calm' && window.KriahHeart){ const on=!KriahHeart.calm(K.S); KriahHeart.setCalm(K.S, on); save(true); g.textContent = on?'Slow and big: on':'Slow and big: off'; return; }   // HEART: one tap for the grown-up
 
-  if(v==='boys'){ Voice.off(); if(RUN&&RUN.stop) RUN.stop(); RUN=null; save(true); boysPage().catch(fail); }
+  if(v==='boys'){ Voice.off(); if(RUN&&RUN.stop) RUN.stop(); RUN=null; save(true); (Store.mode==='school' ? startPage() : boysPage()).catch(fail); }   // in school (inside 2.0) there is one boy: his own kingdom
   else if(v==='signout'){ save(true); Store.signOut(); } });
 function fail(e){ app.innerHTML = `<section class="panel"><h2>Something did not load</h2><p>${esc(e&&e.message||e)}</p><div class="row"><button class="gold" onclick="location.reload()">Try again</button></div></section>`; }
 
