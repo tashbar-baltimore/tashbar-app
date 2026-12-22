@@ -79,6 +79,7 @@
   "G-MARKET": "session_01GJ5WbA9FXJW8r1h6nzc8Bk: MKT-REV (MARKET-REVIEW.patch) then the Market Street upgrade; took over from M5 (quiet since 12-20) 2026-12-22 14:30 UTC",
   "G-SNOW": "session_01GJ5WbA9FXJW8r1h6nzc8Bk: Snowline upgrade (bends, moguls, sections, GFX kit, humor/suspense), claimed 2026-12-22 14:00 UTC, branch claude/admiring-lamport-s63kus",
   "MK-WORDS": "session_0185JPkzCFZBgsyJp5EzAx6Q: REV-MK words must-fixes in g0-math which + kreview; DONE 15:18 UTC, robot play FAILS 0; needs a words re-read by another seat",
+  "REV-M3G": "session_0185JPkzCFZBgsyJp5EzAx6Q: fresh review + look (1366 and 390) of M3-VERIFY-L23-G3, 16 g3-math lessons built by L23-G3; claimed 2026-12-22 15:56 UTC; lock claude/claim-rev-m3g",
   "REV-M2": "session_0185JPkzCFZBgsyJp5EzAx6Q: fresh review + look (1366 and 390) of M2-VERIFY-L23-VER, 27 g2-math lessons; look reviewer L-45 quiet since 12-21 17:52; claimed 2026-12-22 15:25 UTC; lock claude/claim-rev-m2; DONE 15:50 UTC rev-m2-1.json 27/27 pass, add2 hint fixed",
   "REV-M1": "session_0185JPkzCFZBgsyJp5EzAx6Q: fresh review + look (1366 and 390) of M1-VERIFY, 26 g1-math lessons, on current files; taken from reviewer seat L-23 (quiet since 12-21 16:05); claimed 2026-12-22 14:58 UTC; lock claude/claim-rev-m1; DONE 15:12 UTC rev-m1-1.json 26/26 pass, 0 wrong",
   "REV-MK": "session_0185JPkzCFZBgsyJp5EzAx6Q: fresh review + look (1366 and 390) of MK-VERIFY, 22 g0-math lessons, on current files; taken from reviewer seat L-23 (quiet since 12-21 16:05); claimed 2026-12-22 15:00 UTC; lock claude/claim-rev-mk",
