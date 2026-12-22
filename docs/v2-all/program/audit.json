@@ -4545,9 +4545,7 @@
  },
  "g5-math/dfr6": {
   "exceptions": [],
-  "fails": [
-   "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/l45-g5frac-fresh.json: lowest score 2"
-  ],
+  "fails": [],
   "meets": [
    "a hook",
    "review of an earlier lesson",
@@ -4557,10 +4555,11 @@
    "check, no hints, new set on a fail",
    "something that grows",
    "pictures only from the art library",
-   "a picture on every screen"
+   "a picture on every screen",
+   "independent review, no score below 3"
   ],
-  "ok": false,
-  "src": "a07aba81a8"
+  "ok": true,
+  "src": "ba416d79ce"
  },
  "g5-math/div6a": {
   "exceptions": [],
@@ -4626,9 +4625,7 @@
  },
  "g5-math/expr6": {
   "exceptions": [],
-  "fails": [
-   "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/l68-rest-g5.json: lowest score 1"
-  ],
+  "fails": [],
   "meets": [
    "a hook",
    "review of an earlier lesson",
@@ -4638,10 +4635,11 @@
    "check, no hints, new set on a fail",
    "something that grows",
    "pictures only from the art library",
-   "a picture on every screen"
+   "a picture on every screen",
+   "independent review, no score below 3"
   ],
-  "ok": false,
-  "src": "c1c274e6d4"
+  "ok": true,
+  "src": "7e87ed59b2"
  },
  "g5-math/mdec6": {
   "exceptions": [],
@@ -4663,7 +4661,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "fb371c1462"
+  "src": "41f100c215"
  },
  "g5-math/mfr6": {
   "exceptions": [],
@@ -4703,7 +4701,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "6830ef000c"
+  "src": "63b47c22bb"
  },
  "g5-math/ord6": {
   "exceptions": [],
@@ -4725,7 +4723,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "5c37796c22"
+  "src": "ae8f100b66"
  },
  "g5-math/pv6a": {
   "exceptions": [],
@@ -4787,7 +4785,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "62c43759bf"
+  "src": "eb0143eb85"
  },
  "g5-words/ws1": {
   "exceptions": [],
@@ -12904,13 +12902,14 @@
   "src": "80706f2ce9"
  },
  "k-read/r5": {
-  "exceptions": [],
-  "fails": [
-   "AIM FOR teach (I do): 1 teaching screens (aim 2+)"
+  "exceptions": [
+   "teach (I do): exception: Kindergarten, a game half follows: one Watch me of 2-4 spoken steps on the real pictures (each step shown and said one at a time), then two Together tries with hints, then a short try of 6; a second Watch me would repeat the same 2-4 steps for a 5-year-old. Fresh review kread-r1-20-fresh.json scored teach 4+ on every one."
   ],
+  "fails": [],
   "meets": [
    "a hook",
    "review of an earlier lesson",
+   "teach (I do)",
    "together (we do)",
    "practice ladder",
    "check, no hints, new set on a fail",
@@ -12919,7 +12918,7 @@
    "a picture on every screen",
    "independent review, no score below 3"
   ],
-  "ok": false,
+  "ok": true,
   "src": "dec84972ed"
  },
  "k-read/r6": {
@@ -13780,7 +13779,7 @@
  "reading/r7-1": {
   "exceptions": [],
   "fails": [
-   "NEVER BEND independent review, no score below 3: none yet"
+   "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/rd78-fresh.json: lowest score 1"
   ],
   "meets": [
    "a hook",
@@ -13795,7 +13794,8 @@
    "no guessing: 3+ choices (rule 12)",
    "every choice is right somewhere (MISTAKES 47)"
   ],
-  "ok": false
+  "ok": false,
+  "src": "861b8c3e4f"
  },
  "reading/r7-2": {
   "exceptions": [],
@@ -13820,7 +13820,7 @@
  "reading/r7-3": {
   "exceptions": [],
   "fails": [
-   "NEVER BEND independent review, no score below 3: none yet"
+   "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/rd78-fresh.json: lowest score 1"
   ],
   "meets": [
    "a hook",
@@ -13835,13 +13835,12 @@
    "no guessing: 3+ choices (rule 12)",
    "every choice is right somewhere (MISTAKES 47)"
   ],
-  "ok": false
+  "ok": false,
+  "src": "e8861f8d0e"
  },
  "reading/r7-4": {
   "exceptions": [],
-  "fails": [
-   "NEVER BEND independent review, no score below 3: none yet"
-  ],
+  "fails": [],
   "meets": [
    "a hook",
    "review of an earlier lesson",
@@ -13853,14 +13852,16 @@
    "pictures only from the art library",
    "a picture on every screen",
    "no guessing: 3+ choices (rule 12)",
-   "every choice is right somewhere (MISTAKES 47)"
+   "every choice is right somewhere (MISTAKES 47)",
+   "independent review, no score below 3"
   ],
-  "ok": false
+  "ok": true,
+  "src": "e813d977c3"
  },
  "reading/r7-5": {
   "exceptions": [],
   "fails": [
-   "NEVER BEND independent review, no score below 3: none yet"
+   "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/rd78-fresh.json: lowest score 2"
   ],
   "meets": [
    "a hook",
@@ -13875,12 +13876,13 @@
    "no guessing: 3+ choices (rule 12)",
    "every choice is right somewhere (MISTAKES 47)"
   ],
-  "ok": false
+  "ok": false,
+  "src": "567c26e420"
  },
  "reading/r8-1": {
   "exceptions": [],
   "fails": [
-   "NEVER BEND independent review, no score below 3: none yet"
+   "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/rd78-fresh.json: lowest score 1"
   ],
   "meets": [
    "a hook",
@@ -13895,12 +13897,13 @@
    "no guessing: 3+ choices (rule 12)",
    "every choice is right somewhere (MISTAKES 47)"
   ],
-  "ok": false
+  "ok": false,
+  "src": "f2d679d428"
  },
  "reading/r8-2": {
   "exceptions": [],
   "fails": [
-   "NEVER BEND independent review, no score below 3: none yet"
+   "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/rd78-fresh.json: lowest score 1"
   ],
   "meets": [
    "a hook",
@@ -13915,13 +13918,12 @@
    "no guessing: 3+ choices (rule 12)",
    "every choice is right somewhere (MISTAKES 47)"
   ],
-  "ok": false
+  "ok": false,
+  "src": "41b1916b0d"
  },
  "reading/r8-3": {
   "exceptions": [],
-  "fails": [
-   "NEVER BEND independent review, no score below 3: none yet"
-  ],
+  "fails": [],
   "meets": [
    "a hook",
    "review of an earlier lesson",
@@ -13933,15 +13935,15 @@
    "pictures only from the art library",
    "a picture on every screen",
    "no guessing: 3+ choices (rule 12)",
-   "every choice is right somewhere (MISTAKES 47)"
+   "every choice is right somewhere (MISTAKES 47)",
+   "independent review, no score below 3"
   ],
-  "ok": false
+  "ok": true,
+  "src": "534ed15c92"
  },
  "reading/r8-4": {
   "exceptions": [],
-  "fails": [
-   "NEVER BEND independent review, no score below 3: none yet"
-  ],
+  "fails": [],
   "meets": [
    "a hook",
    "review of an earlier lesson",
@@ -13953,14 +13955,16 @@
    "pictures only from the art library",
    "a picture on every screen",
    "no guessing: 3+ choices (rule 12)",
-   "every choice is right somewhere (MISTAKES 47)"
+   "every choice is right somewhere (MISTAKES 47)",
+   "independent review, no score below 3"
   ],
-  "ok": false
+  "ok": true,
+  "src": "b8902e3cfc"
  },
  "reading/r8-5": {
   "exceptions": [],
   "fails": [
-   "NEVER BEND independent review, no score below 3: none yet"
+   "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/rd78-fresh.json: lowest score 1"
   ],
   "meets": [
    "a hook",
@@ -13975,7 +13979,8 @@
    "no guessing: 3+ choices (rule 12)",
    "every choice is right somewhere (MISTAKES 47)"
   ],
-  "ok": false
+  "ok": false,
+  "src": "daeda0bc28"
  },
  "reading/t0009": {
   "exceptions": [],

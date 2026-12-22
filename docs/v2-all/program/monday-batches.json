@@ -150,19 +150,6 @@
   "due": "2026-12-25"
  },
  {
-  "id": "M3-FIX-L23-VER",
-  "sn": "Math",
-  "g": "3",
-  "m": "FIX",
-  "n": 1,
-  "ids": [
-   "g3-math/div3"
-  ],
-  "owner": "L23-VER",
-  "rev": "L-45",
-  "due": "2026-12-25"
- },
- {
   "id": "M3-VERIFY-L23-G3",
   "sn": "Math",
   "g": "3",
@@ -206,7 +193,7 @@
   "sn": "Math",
   "g": "3",
   "m": "VERIFY (look)",
-  "n": 12,
+  "n": 13,
   "ids": [
    "g3-math/div1",
    "g3-math/div2",
@@ -217,6 +204,7 @@
    "g3-math/times4",
    "g3-math/times5",
    "g3-math/sq1",
+   "g3-math/div3",
    "g3-math/div4",
    "g3-math/time3",
    "g3-math/unit3"
@@ -295,10 +283,9 @@
   "sn": "Math",
   "g": "5",
   "m": "FIX",
-  "n": 2,
+  "n": 1,
   "ids": [
-   "g5-math/eq6",
-   "g5-math/dfr6"
+   "g5-math/eq6"
   ],
   "owner": "L68-REST",
   "rev": "L-45-MEAS",
@@ -322,9 +309,14 @@
   "sn": "Math",
   "g": "5",
   "m": "VERIFY (checks)",
-  "n": 1,
+  "n": 6,
   "ids": [
-   "g5-math/expr6"
+   "g5-math/mul6",
+   "g5-math/ord6",
+   "g5-math/expr6",
+   "g5-math/dfr6",
+   "g5-math/mdec6",
+   "g5-math/vol6"
   ],
   "owner": "L68-REST",
   "rev": "L-45-MEAS",
@@ -335,16 +327,12 @@
   "sn": "Math",
   "g": "5",
   "m": "VERIFY (look)",
-  "n": 10,
+  "n": 6,
   "ids": [
    "g5-math/pv6a",
-   "g5-math/mul6",
    "g5-math/div6a",
-   "g5-math/ord6",
    "g5-math/ufr6",
    "g5-math/mfr6",
-   "g5-math/mdec6",
-   "g5-math/vol6",
    "g5-math/cgrid6",
    "g5-math/conv6"
   ],
@@ -500,13 +488,12 @@
   "sn": "Word Study and Spelling",
   "g": "K",
   "m": "FIX",
-  "n": 20,
+  "n": 19,
   "ids": [
    "k-read/r1",
    "k-read/r2",
    "k-read/r3",
    "k-read/r4",
-   "k-read/r5",
    "k-read/r6",
    "k-read/r7",
    "k-read/r8",
@@ -576,6 +563,19 @@
   "owner": "WSK-GAME",
   "rev": "WS4",
   "due": "2026-12-26"
+ },
+ {
+  "id": "WSK-VERIFY-WSK1-VERIFY",
+  "sn": "Word Study and Spelling",
+  "g": "K",
+  "m": "VERIFY (look)",
+  "n": 1,
+  "ids": [
+   "k-read/r5"
+  ],
+  "owner": "WSK1-VERIFY",
+  "rev": "WS4",
+  "due": "2026-12-27"
  },
  {
   "id": "WS1-VERIFY-WS1-CONNEC",

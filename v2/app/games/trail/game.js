@@ -334,7 +334,7 @@ $('#world').addEventListener('pointerdown', () => { if (R && W && W.flagScreen()
     const it = cur, nudge = () => { if (cur !== it || it.ok != null || !R) return; if (!W.isPaused()) { SP(it.say); hint('Tap the ramp with the right answer.'); } setTimeout(nudge, 14000); };
     setTimeout(nudge, 14000); });
   requestAnimationFrame(placeBoards);
-  window.__trail = { W, B, state: () => ({ R, cur: cur && { lv: cur.lv, i: cur.i, keys: cur.keys, kind: cur.kind }, armed, P, stage: S.state() }), choose, start, map, title };
+  window.__trail = { W, B, state: () => ({ R, cur: cur && { lv: cur.lv, i: cur.i, keys: cur.keys, kind: cur.kind }, armed, P, stage: S.state(), meter: W.meter() }), choose, start, map, title };
   document.body.classList.add('tr-ready');
   const q = new URLSearchParams(location.search), want = B.level(q.get('lv') || '') || B.levels.find(l => l.skill === q.get('skill'));
   if (want) { P.seen = true; save(); start(want.id); } else title();

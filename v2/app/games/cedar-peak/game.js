@@ -19,6 +19,17 @@ const TELL = (x) => { const t = HP.spoken(String(x || '').replace(/<[^>]+>/g, ''
   const drain = () => { if (!bq.length) { draining = false; return; } if (document.querySelector('.st-banner')) return setTimeout(drain, 150); ban(bq.shift()); setTimeout(drain, 200); };
   S.banner = (t, low) => { const up = document.querySelector('.st-banner'); if (!up && !draining) return ban(t); if (low) return; bq.push(t); if (!draining) { draining = true; drain(); } }; }
 const KEY = 'cedarpeak1';
+/* THE COURSE KEEPS CHANGING (MONDAY 2026-12-22, section 2: "downhill turns, moguls, a race that keeps changing"): every 4 gates the ground
+   changes. Between gates a stretch of course comes first (a bend to steer, mogul rows to jump), while the next problem is already on its card,
+   so the steering never waits on the math and the math never waits on a clock. The gates rise only on a straight, calm piece of slope.
+   A bump or the bank costs speed, never money and never the answer. */
+const SECTIONS = [
+  { id: 'bowl', name: 'Lodge Bowl', say: 'Lodge Bowl. Lean into the turns!', tip: 'The course bends. Steer into the turn.', seg: k => ({ len: 36, B: k % 2 ? 12 : -12 }) },
+  { id: 'moguls', name: 'Mogul Field', say: 'Mogul field! Jump the bumps.', tip: 'Bumps! Jump them: Space, or tap the middle.', seg: k => ({ len: 46, B: k % 2 ? 4 : -4, moguls: 3 }) },
+  { id: 'chute', name: 'Pine Chute', say: 'Pine Chute. Quick turns!', tip: 'Left, then right. Keep steering.', seg: k => ({ len: 44, B: k % 2 ? 13 : -13, shape: 's' }) },
+  { id: 'wall', name: 'The Wall', say: 'The Wall! Steep and bumpy.', tip: 'Fast! Steer the turn and jump the bumps.', speed: 1.15, seg: k => ({ len: 44, B: k % 2 ? -11 : 11, moguls: 2 }) }
+];
+const SEC_GATES = 4;
 const RUN = 20, REVIEW = 4, PASS = 17, RACE = 10, RACE_PASS = 9;
 const SLOPE = {   /* Coach Shimon's lines per run (chapter) */
   c1: ['Lodge Run, the first run of the Cup.', 'Every clean gate adds tzedakah for the ambulance.']
@@ -182,7 +193,8 @@ function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.fl
 
 function start(id, race) {
   const lv = race ? null : B.level(id), ch = race ? id : lv.ch;
-  R = { lv: race ? null : id, ch, race: !!race, q: pickRun(id, race), k: 0, right: 0, asked: 0, again: [], streak: 0, best: 0, answers: [], tuck: false };
+  R = { lv: race ? null : id, ch, race: !!race, q: pickRun(id, race), k: 0, right: 0, asked: 0, again: [], streak: 0, best: 0, answers: [], tuck: false, pace: [], t0: performance.now() };
+  P.plays = (P.plays || 0) + 1; save();
   S.mount({ grower: { label: race ? 'Race' : 'Course', slots: race ? RACE : RUN }, key: 'cedarpeak' });
   W.setMood(ch); W.lanterns(has('lanterns')); W.gold(has('gold')); W.speed(race ? 15.5 : 13); W.ride(true); W.tuck(false); SFX.wind(true, 0.04); SFX.music(race ? 'game-music-boss' : 'game-music-play'); SFX.level(0); K.sound('game-jingle-start', 0.5);
   ui.innerHTML = '<div class="sl-run"><div id="hud"></div><div class="sl-card" id="card"></div><div class="sl-why" id="why" hidden></div><div class="sl-hint" id="hint" hidden></div></div>';
@@ -193,7 +205,7 @@ function start(id, race) {
   SP(lines.join(' '));
   const run = R; setTimeout(() => { if (R === run) next(); }, race ? 3800 : again ? 2600 : 4800);
 }
-function hud() { $('#hud').innerHTML = S.hud() + '<div class="sl-tag" id="tag"></div>'; S.wire(); home(); }
+function hud() { $('#hud').innerHTML = S.hud() + '<div class="sl-tag" id="tag"></div>'; S.wire(); home(); tag(); }
 /* J4 review 3 MUST 6: the hollow comes nearer as he skis: the village at the end of the trail grows and lights up with every gate */
 function home() { const g = document.querySelector('#hud .st-grow'); if (!g || !R) return; const f = Math.max(0, Math.min(1, R.k / Math.max(1, R.q.length)));
   const im = document.createElement('img'); im.className = 'sl-home'; im.src = '/pics/snow-village-dusk.webp'; im.alt = 'the finish, ' + Math.round(f * 100) + '% of the way';
@@ -201,6 +213,20 @@ function home() { const g = document.querySelector('#hud .st-grow'); if (!g || !
 function card(html) { const c = $('#card'); if (c) { c.innerHTML = html; c.style.visibility = ''; } }
 
 let cur = null, armed = false, seq = 0;
+/* the stretch of course before this gate: which section he is in (it changes every SEC_GATES gates), told once when it starts */
+function course(again) {
+  if (!R || again || R.k <= 1 || (R.twist && !R.twist.done && R.twist.kind === 'rush')) return;
+  const g = R.k - 1, si = Math.floor(g / SEC_GATES) % SECTIONS.length, sec = SECTIONS[si], first = g % SEC_GATES === 0 || R.sec == null;
+  if (first && R.sec !== si) { R.sec = si; R.secs = (R.secs || 0) + 1; if (R.base == null) R.base = W.want(); if (!(R.twist && !R.twist.done && R.twist.sp)) W.speed(R.base * (sec.speed || 1));
+    S.banner('<b>' + esc(sec.name) + '!</b>' + (innerWidth < 600 ? '' : ' ' + esc(sec.say.split('. ').slice(1).join('. ') || sec.say)));
+    TELL(sec.say); P.tips = P.tips || {}; if (!P.tips[sec.id]) { P.tips[sec.id] = 1; tip(sec.tip); } }
+  W.segment(sec.seg(R.k)); tag();
+}
+function tip(t) { const h = $('#hint'); if (!h) return; if (innerWidth < 600 || (window.matchMedia && matchMedia('(pointer: coarse)').matches)) t = t.replace('Space, or tap the middle', 'tap the middle'); h.hidden = false; h.classList.add('cp-tip'); h.textContent = t; const run = R; setTimeout(() => { if (h && R === run && h.textContent === t) h.hidden = true; }, 4500); }
+function mogul(clear) { if (!R) return; if (clear) { R.clean = (R.clean || 0) + 1; trickPop('Clean jump!'); SFX.air(); } else { R.bounced = (R.bounced || 0) + 1; SFX.whump(); } }
+function wide() { if (!R) return; R.wide = (R.wide || 0) + 1; SFX.whump(); if (R.wide === 1 || R.wide % 4 === 0) tip('Steer into the turn: tap the side it bends to.'); }
+/* MEASURE (MONDAY section 2): his pace per gate, the quiet gaps, replays. Kept on the device only; nothing is shown to him */
+function input() { if (!R) return; const t = performance.now(); if (R.lastIn && t - R.lastIn > 8000) R.idle = (R.idle || 0) + Math.round((t - R.lastIn) / 1000); R.lastIn = t; }
 function next() {
   if (!R || !$('#why')) return;
   $('#why').hidden = true; W.pause(false);   /* the card that paused the slope (How to do it) is gone: never leave him frozen with no button (G6 found it) */
@@ -215,6 +241,7 @@ function next() {
   if (!again && !R.race && !R.stretch && R.q.length >= STRETCH * 2 && R.k === R.q.length - STRETCH + 1) stretchStart();
   if (!again && R.twist && R.twist.left-- <= 0) twistEnd();
   if (!again && !R.race && !R.twist && R.q.length >= 15 && R.k === 9) twistStart();   /* the 5th gate from the end */
+  course(again || more);
   it.again = again; it.more = more; cur = it; armed = false; seq++; S.item(); if (again) { S.paid = true; }   /* a gate that comes back does not pay twice */
   const p = HP.prompt(it), lvName = (B.level(it.lv) || {}).name || '';
   card('<div class="sl-q"><img class="sl-face" src="/pics/snow-nosson.webp" alt=""><div class="sl-qt"><small>' + esc(again ? 'Again: ' + p.tag : more ? 'One more like it' : it.review ? (('Review: ' + lvName).length > 24 ? 'Review: ' + p.tag : 'Review: ' + lvName) : p.tag) + '</small><h2>' + p.html + '</h2></div>' +
@@ -222,11 +249,11 @@ function next() {
   $('#hear').onclick = () => SP(p.say);
   $('#how').onclick = () => howTo(it);
   SP(p.say);
-  const rise = () => { if (cur !== it) return; if (W.moundAhead() || document.querySelector('.st-banner')) return setTimeout(rise, 120); const hn = $('#hint'); if (hn && /Snow ahead/.test(hn.textContent)) hn.hidden = true; W.spawnGates(it.gates); };   /* J4 review 2: the steer hint is gone before the gates arm */   /* never while a snow mound is still ahead, nor under a banner (review 3: Big air, Final stretch sat over live gate words) */
+  const rise = () => { if (cur !== it) return; if (W.moundAhead() || W.segActive() || document.querySelector('.st-banner')) return setTimeout(rise, 120); const hn = $('#hint'); if (hn && /Snow ahead/.test(hn.textContent)) hn.hidden = true; W.spawnGates(it.gates); };   /* J4 review 2: the steer hint is gone before the gates arm */   /* never while a snow mound is still ahead, nor under a banner (review 3: Big air, Final stretch sat over live gate words) */
   setTimeout(rise, R && R.twist && !R.twist.done && R.twist.kind === 'rush' ? 150 : 700);   /* the voice leads, then the gates rise; he may choose once he can read them (onNear) */
 }
 function hint() {
-  const h = $('#hint'); if (!h) return; h.hidden = false; h.innerHTML = 'Tap the gate to ski through it.';
+  const h = $('#hint'); if (!h) return; h.hidden = false; h.classList.remove('cp-tip'); h.innerHTML = 'Tap the gate to ski through it.';
   setTimeout(() => { if (h) h.hidden = true; }, 5000);
 }
 let lastMiss = null;
@@ -256,12 +283,12 @@ function choose(lane) {
   const words = W.stats().gates, it = cur, chosen = words[lane]; if (chosen == null) return;
   const v = B.judge(it.lv, it.i, chosen);          /* THE JUDGE decides, never the screen */
   const rightLane = words.indexOf(v.right);
-  armed = false; P.lv.__taught = 1; const h = $('#hint'); if (h) h.hidden = true;
+  armed = false; P.lv.__taught = 1; input(); if (it.t0) R.pace.push(Math.round(performance.now() - it.t0)); const h = $('#hint'); if (h) h.hidden = true;
   const fast = v.ok && !it.again && !!it.t0 && performance.now() - it.t0 < FAST_MS;   /* he knew it: zoom and a trick (no money for speed: the server pays only for right) */
   W.commit(lane, v.ok, rightLane, fast); SFX.carve();
   /* a snow mound behind the gate (not in the first gates, not after a miss): steering around it is the move; a bump costs speed, never money */
   if (v.ok && !it.again && (R.streak + 1) % 3 === 0) W.ramp();   /* every 3rd clean gate in a row earns a jump ramp behind the gate (review 2: a jump that needs a right gate first) */
-  else if (v.ok && R.asked >= 2 && Math.random() < (R.ch === 'c7' ? 0.7 : 0.35) && W.mound()) moundHint();
+  else if (v.ok && R.asked >= 2 && !(R.sec != null && SECTIONS[R.sec].seg(0).moguls) && Math.random() < (R.ch === 'c7' ? 0.7 : 0.35) && W.mound()) moundHint();   /* no rock in the mogul rows */
   it.ok = v.ok; it.right = v.right; it.chosen = chosen; it.mistake = v.mistake;
 }
 /* one challenge per slope (seat 1G, excitement): shown when the run starts, cheered when he does it, named on the end card; no money (the server sets money) */
@@ -276,7 +303,7 @@ function challenge() {   /* checked after every gate and mound; cheers once */
 let moundTold = false;
 function moundHint() {
   if (moundTold) return; moundTold = true;
-  const h = $('#hint'); if (!h) return; h.hidden = false; h.innerHTML = 'Snow ahead! Tap left or right to steer around it.';
+  const h = $('#hint'); if (!h) return; h.hidden = false; h.classList.remove('cp-tip'); h.innerHTML = 'Snow ahead! Tap left or right to steer around it.';
   setTimeout(() => { if (h) h.hidden = true; }, 4500);
 }
 function jumped(on) {
@@ -381,13 +408,15 @@ function twistEnd(quiet) { const t = R.twist; if (!t || t.done) return; t.done =
   else if (t.kind !== 'crystal' && !quiet) S.banner('<b>Through it!</b>', true); }
 function trickPop(name) { const d = document.createElement('div'); d.className = 'sl-trick'; d.textContent = name; document.body.appendChild(d); SFX.carve(); setTimeout(() => d.remove(), 1100); }
 function spot() { const d = document.createElement('div'), sp = W.screenOf(Math.max(0, W.stats().chosen)) || { x: innerWidth / 2, y: innerHeight / 2 }; d.style.cssText = 'position:fixed;width:2px;height:2px;left:' + sp.x + 'px;top:' + sp.y + 'px'; document.body.appendChild(d); setTimeout(() => d.remove(), 900); return d; }
-function tag() { const t = $('#tag'); if (!t || !R) return; t.textContent = R.race ? R.right + ' of ' + R.answers.length + ' right (win: ' + RACE_PASS + ' of ' + RACE + ')' : (R.streak >= 3 ? R.streak + ' clean in a row' : ''); }
+function tag() { const t = $('#tag'); if (!t || !R) return; const sn = R.sec != null ? SECTIONS[R.sec].name : ''; t.textContent = R.race ? R.right + ' of ' + R.answers.length + ' right (win: ' + RACE_PASS + ' of ' + RACE + ')' : (R.streak >= 3 ? R.streak + ' clean in a row' + (sn ? ' · ' + sn : '') : sn); }
 
 /* ---------- 4. the end of a run ---------- */
 function afterBanner(fn) { setTimeout(function wait() { if (document.querySelector('.st-banner')) return setTimeout(wait, 150); fn(); }, 450); }   /* a streak banner comes 400 ms after the pay */
 function finish() {
   if (R && R.twist && !R.twist.done) { twistEnd(true); }
   const r = R; R = null; cur = null; W.sled(null); W.ride(false); W.tuck(false); SFX.wind(false); K.music.stop();
+  { const pc = r.pace.slice().sort((x, y) => x - y); P.log = (P.log || []).concat([{ at: Date.now(), lv: r.lv || r.ch, n: r.answers.length, right: r.right, secs: Math.round((performance.now() - r.t0) / 1000),
+      paceMed: pc.length ? pc[Math.floor(pc.length / 2)] : 0, idle: r.idle || 0, clean: r.clean || 0, bounced: r.bounced || 0, wide: r.wide || 0, fps: W.fps ? W.fps() : 0 }]).slice(-12); }   /* MEASURE: kept on the device for the pace check */
   const n = r.race ? RACE : Math.min(RUN, Math.max(1, r.asked)), ok = r.right, need = r.race ? RACE_PASS : Math.ceil(PASS * n / RUN),   /* review 13: of the gates he really skied (a race ends the run early) */ wasAll = B.levels.every(l => P.lv[l.id] && P.lv[l.id].pass);
   let html, say, win = false;
   if (r.race) {
@@ -440,15 +469,19 @@ function backToLesson() { try { SP(''); if (window.speechSynthesis) window.speec
 
 /* ---------- input: tap the gate, arrow keys, 1-3 ---------- */
 function laneFromKey(k) { const n = W.lanes(); if (!n) return -1; if (k === 'ArrowLeft') return 0; if (k === 'ArrowRight') return n - 1; if ((k === 'ArrowUp' || k === 'ArrowDown') && n === 3) return 1; const d = parseInt(k, 10); return d >= 1 && d <= n ? d - 1 : -1; }
-addEventListener('keydown', e => { const l = laneFromKey(e.key); if (l >= 0 && armed) { e.preventDefault(); choose(l); }
-  else if (!armed && R && (e.key === 'ArrowLeft' || e.key === 'ArrowRight') && W.steer(e.key === 'ArrowLeft' ? -1 : 1)) e.preventDefault(); });
-$('#world').addEventListener('pointerdown', e => { if (!armed) { if (R) { const r = e.currentTarget.getBoundingClientRect(); W.steer(e.clientX < r.left + r.width / 2 ? -1 : 1); } return; }
+let steerAt = 0;
+addEventListener('keydown', e => { const l = laneFromKey(e.key); input(); if (l >= 0 && armed) { e.preventDefault(); if (!/^Arrow/.test(e.key) || performance.now() - steerAt > 700) choose(l); }   /* an arrow still held from steering a bend never picks a gate by itself */
+  else if (!armed && R && (e.key === 'ArrowLeft' || e.key === 'ArrowRight') && W.steer(e.key === 'ArrowLeft' ? -1 : 1)) { e.preventDefault(); steerAt = performance.now(); }
+  else if (R && (e.key === ' ' || (e.key === 'ArrowUp' && !armed)) && $('#why') && $('#why').hidden && !document.querySelector('.gk-pay, .sl-end')) {   /* jump: Space (any time he rides, never a focused button's click), or Up between gates */
+    e.preventDefault(); if (document.activeElement && document.activeElement !== document.body) document.activeElement.blur(); W.jump(); } });
+$('#world').addEventListener('pointerdown', e => { input(); if (!armed) { if (R) { const r = e.currentTarget.getBoundingClientRect(), f = (e.clientX - r.left) / r.width;
+    if (f > 0.35 && f < 0.65) W.jump(); else W.steer(f < 0.5 ? -1 : 1); } return; }   /* between gates: the middle jumps, the sides steer */
   const l = W.laneAt(e.clientX); if (l >= 0) choose(l); });
 
 /* ---------- start ---------- */
 (async function () {
-  W = await createWorld($('#world'), { pics: { sled: '/pics/snow-skier-back.webp', sledTint: 0xff9c8c } });
-  W.onPass(ok => passed(ok)); W.onBump(bumped); W.onJump(jumped);
+  W = await createWorld($('#world'), { ski: true, pics: { sled: '/pics/snow-skier-back.webp', sledTint: 0xff9c8c } });
+  W.onPass(ok => passed(ok)); W.onBump(bumped); W.onJump(jumped); W.onMogul(mogul); W.onWide(wide);
   W.onTrick(trickPop);
   W.onNear(() => { if (!cur || cur.ok != null) return; armed = true; cur.t0 = performance.now(); if (!P.lv.__taught) hint();
     const it = cur, nudge = () => { if (cur !== it || it.ok != null || !R) return; if (!W.isPaused()) { SP(HP.prompt(it).say); hint(); } setTimeout(nudge, 12000); };   /* he waits: the word again, and where to tap */
