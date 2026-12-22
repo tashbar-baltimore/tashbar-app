@@ -1117,6 +1117,42 @@
 ]
 }
 },
+"g1-words/ends": {
+"files": [
+"v2/app/g1-words/ends.html",
+"v2/app/g1-words/ends.js"
+],
+"play": {
+"at": "82d3054ba",
+"both": true,
+"stale": [
+"v2/app/g1-words/ends.js"
+]
+},
+"rules": {
+"at": "",
+"ok": false,
+"stale": []
+}
+},
+"g1-words/parts": {
+"files": [
+"v2/app/g1-words/parts.html",
+"v2/app/g1-words/parts.js"
+],
+"play": {
+"at": "82d3054ba",
+"both": true,
+"stale": [
+"v2/app/g1-words/parts.js"
+]
+},
+"rules": {
+"at": "",
+"ok": false,
+"stale": []
+}
+},
 "g1-words/ws1": {
 "files": [
 "v2/app/g1-words/ws1.html",
@@ -8873,6 +8909,25 @@
 "stale": []
 }
 },
+"grammar/g5-29": {
+"files": [
+"v2/app/grammar/g5-29.html",
+"v2/app/grammar/g5-29.js"
+],
+"play": {
+"at": "19dae4908",
+"both": true,
+"stale": [
+"v2/app/grammar/g5-29.html",
+"v2/app/grammar/g5-29.js"
+]
+},
+"rules": {
+"at": "",
+"ok": true,
+"stale": []
+}
+},
 "grammar/g5-3": {
 "files": [
 "v2/app/grammar/g5-3.html",
@@ -8889,6 +8944,101 @@
 "stale": [
 "v2/app/grammar/g5-3.js"
 ]
+}
+},
+"grammar/g5-30": {
+"files": [
+"v2/app/grammar/g5-30.html",
+"v2/app/grammar/g5-30.js"
+],
+"play": {
+"at": "19dae4908",
+"both": true,
+"stale": [
+"v2/app/grammar/g5-30.html",
+"v2/app/grammar/g5-30.js"
+]
+},
+"rules": {
+"at": "",
+"ok": true,
+"stale": []
+}
+},
+"grammar/g5-31": {
+"files": [
+"v2/app/grammar/g5-31.html",
+"v2/app/grammar/g5-31.js"
+],
+"play": {
+"at": "19dae4908",
+"both": true,
+"stale": [
+"v2/app/grammar/g5-31.html",
+"v2/app/grammar/g5-31.js"
+]
+},
+"rules": {
+"at": "",
+"ok": true,
+"stale": []
+}
+},
+"grammar/g5-32": {
+"files": [
+"v2/app/grammar/g5-32.html",
+"v2/app/grammar/g5-32.js"
+],
+"play": {
+"at": "19dae4908",
+"both": true,
+"stale": [
+"v2/app/grammar/g5-32.html",
+"v2/app/grammar/g5-32.js"
+]
+},
+"rules": {
+"at": "",
+"ok": true,
+"stale": []
+}
+},
+"grammar/g5-33": {
+"files": [
+"v2/app/grammar/g5-33.html",
+"v2/app/grammar/g5-33.js"
+],
+"play": {
+"at": "19dae4908",
+"both": true,
+"stale": [
+"v2/app/grammar/g5-33.html",
+"v2/app/grammar/g5-33.js"
+]
+},
+"rules": {
+"at": "",
+"ok": true,
+"stale": []
+}
+},
+"grammar/g5-34": {
+"files": [
+"v2/app/grammar/g5-34.html",
+"v2/app/grammar/g5-34.js"
+],
+"play": {
+"at": "19dae4908",
+"both": true,
+"stale": [
+"v2/app/grammar/g5-34.html",
+"v2/app/grammar/g5-34.js"
+]
+},
+"rules": {
+"at": "",
+"ok": true,
+"stale": []
 }
 },
 "grammar/g5-35": {
