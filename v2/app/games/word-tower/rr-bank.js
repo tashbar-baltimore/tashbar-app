@@ -4332,7 +4332,7 @@ window.TOWER_RR = [
    ],
    [
     "pick",
-    "Benny nodded.\n\n\"You will not walk it,\" said Mr. Ashkenazi. \"You will ask.\"",
+    "\"Six miles,\" Benny said. \"In the rain.\"\n\n\"You will not walk it,\" said Mr. Ashkenazi. \"You will ask.\"",
     "What does Mr. Ashkenazi push Benny to do, instead of sitting still?",
     [
      "Take charge and go get help himself",
