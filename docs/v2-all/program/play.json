@@ -657,7 +657,7 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "47e69f8c2",
+   "commit": "eb7f7551e",
    "date": "2026-12-22"
   },
   "g3-math/times5": {
@@ -668,7 +668,7 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "47e69f8c2",
+   "commit": "eb7f7551e",
    "date": "2026-12-22"
   },
   "g3-math/pat1": {
@@ -679,7 +679,7 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "47e69f8c2",
+   "commit": "eb7f7551e",
    "date": "2026-12-22"
   },
   "g3-math/frac3d": {
@@ -2164,7 +2164,7 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "47e69f8c2",
+   "commit": "eb7f7551e",
    "date": "2026-12-22"
   },
   "g6-math/eq7": {
@@ -2230,7 +2230,7 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "47e69f8c2",
+   "commit": "eb7f7551e",
    "date": "2026-12-22"
   },
   "times0": {
@@ -3957,7 +3957,7 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "47e69f8c2",
+   "commit": "eb7f7551e",
    "date": "2026-12-22"
   },
   "g3-math/est2": {
@@ -5596,7 +5596,7 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "47e69f8c2",
+   "commit": "eb7f7551e",
    "date": "2026-12-22"
   },
   "g3-math/div2": {
