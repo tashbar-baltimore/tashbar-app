@@ -1532,19 +1532,6 @@
   "due": "2026-12-26"
  },
  {
-  "id": "RD8-BUILD-RD-BUILD-78",
-  "sn": "Reading comprehension",
-  "g": "8",
-  "m": "BUILD",
-  "n": 1,
-  "ids": [
-   "RDG.L08.05"
-  ],
-  "owner": "RD-BUILD-78",
-  "rev": "RD-FIX",
-  "due": "2026-12-25"
- },
- {
   "id": "RD8-BUILD-RD-FIX",
   "sn": "Reading comprehension",
   "g": "8",
@@ -1568,12 +1555,13 @@
   "sn": "Reading comprehension",
   "g": "8",
   "m": "FIX",
-  "n": 4,
+  "n": 5,
   "ids": [
    "reading/r8-1",
    "reading/r8-2",
    "reading/r8-3",
-   "reading/r8-4"
+   "reading/r8-4",
+   "reading/r8-5"
   ],
   "owner": "RD-BUILD-78",
   "rev": "RD-FIX",
