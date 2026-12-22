@@ -14,9 +14,9 @@
   var teen = function () { return K.teen(R(11, 19), { src: [K.STAR, K.APPLE, K.NUT][R(0, 2)] }); };
   var cnt = function () { return K.count(R(6, 10), { src: K.FISH, say: 'How many fish? Touch each one.' }); };
   var ord = function () { var r = []; while (r.length < 3) { var v = R(1, 10); if (r.indexOf(v) < 0) r.push(v); } return K.order(r); };
-  var after = function () { var s = R(11, 19); return K.hop(s, s + 1, { say: 'The duck is on ' + s + '. What comes after? Hop 1.' }); };
-  var up = function () { var a = R(2, 6), b = R(1, 3); return K.give(a + b, { start: a, max: 10, src: K.DUCK, say: a + ' ducks. ' + b + ' more come. Show it. Then tap Done.', why: b + ' more come, so put ' + b + ' more. ' + a + ' + ' + b + ' = <b>' + (a + b) + '</b>.' }); };
-  var down = function () { var a = R(5, 9), b = R(1, 3); return K.give(a - b, { start: a, max: 10, src: K.APPLE, say: a + ' apples. Eli eats ' + b + '. Show it. Then tap Done.', why: 'Eli eats ' + b + '. They are gone, so take ' + b + ' away. ' + a + ' − ' + b + ' = <b>' + (a - b) + '</b>.' }); };
+  var after = function () { var s = R(11, 19); return K.hop(s, s + 1, { say: 'The duck is on ' + s + '. What comes after? Hop 1 rock.' }); };
+  var up = function () { var a = R(2, 6), b = R(2, 3);   /* at least 2: '1 more ducks come' is not English (mk-words-rev2) */ return K.give(a + b, { start: a, max: 10, src: K.DUCK, say: a + ' ducks. ' + b + ' more come. Show it. Then tap Done.', why: b + ' more come, so put ' + b + ' more. ' + a + ' + ' + b + ' = <b>' + (a + b) + '</b>.' }); };
+  var down = function () { var a = R(5, 9), b = R(2, 3); return K.give(a - b, { start: a, max: 10, src: K.APPLE, say: a + ' apples. Eli eats ' + b + '. Show it. Then tap Done.', why: 'Eli eats ' + b + '. They are gone, so take ' + b + ' away. ' + a + ' − ' + b + ' = <b>' + (a - b) + '</b>.' }); };
   var hide = function () { var n = R(5, 10); return K.part(n, R(2, n - 1), { src: K.PEAR }); };
   var oops = function () { return K.teen(13, { src: K.STAR, say: 'Eli says 3. How many stars in all?', why: 'Eli counted only the 3. The full blanket is 10. 10 and 3 is <b>13</b>.' }); };
   var LEVELS = [

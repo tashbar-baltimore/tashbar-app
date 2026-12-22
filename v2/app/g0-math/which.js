@@ -14,16 +14,16 @@
   var UP = [[K.DUCK, 'ducks', function (b) { return b + ' more ducks come.'; }], [K.APPLE, 'apples', function (b) { return 'Abba brings ' + b + ' more.'; }],
     [K.CUPCAKE, 'cupcakes', function (b) { return 'Zeidy gives ' + b + ' more.'; }], [K.FISH, 'fish', function (b) { return b + ' more fish swim in.'; }]];
   var DOWN = [[K.DUCK, 'ducks', function (b) { return b + ' ducks fly away.'; }], [K.APPLE, 'apples', function (b) { return 'Eli eats ' + b + '.'; }],
-    [K.CUPCAKE, 'cupcakes', function (b) { return 'Shmuli eats ' + b + '.'; }], [K.NUT, 'nuts', function (b) { return 'A squirrel takes ' + b + '.'; }]];
+    [K.CUPCAKE, 'cupcakes', function (b) { return 'Shmuli eats ' + b + '.'; }], [K.NUT, 'nuts', function (b) { return 'A squirrel takes ' + b + ' nuts.'; }]];
   var story = function (add, a, b, t) { t = t || (add ? UP : DOWN)[R(0, 3)]; var n = add ? a + b : a - b;
     return K.give(n, { start: a, max: 10, src: t[0], short: a + (add ? ' + ' : ' − ') + b,
       say: a + ' ' + t[1] + '. ' + t[2](b) + ' Show it. Then tap Done.',
       why: (add ? 'There are ' + b + ' more, so put ' + b + ' more. ' + a + ' + ' + b + ' = ' : b + ' are gone, so take ' + b + ' away. ' + a + ' − ' + b + ' = ') + '<b>' + n + '</b>.' }); };
-  var up = function () { var a = R(2, 6); return story(true, a, R(1, Math.min(4, 10 - a))); };
-  var down = function () { var a = R(4, 9); return story(false, a, R(1, Math.min(4, a - 1))); };
+  var up = function () { var a = R(2, 6); return story(true, a, R(2, Math.min(4, 10 - a)));   /* at least 2: '1 more ducks come' is not English (mk-words-rev2) */ };
+  var down = function () { var a = R(4, 9); return story(false, a, R(2, Math.min(4, a - 1))); };
   var oops = function () { var a = R(5, 7), b = R(2, 3); var it = story(false, a, b, DOWN[0]);
     it.say = a + ' ducks. ' + b + ' fly away. Eli put ' + b + ' more. Show it the right way. Then tap Done.';
-    it.why = 'They fly away, so take them away. ' + a + ' − ' + b + ' = <b>' + (a - b) + '</b>. Eli put more, but they went away.'; return it; };
+    it.why = 'They fly away, so take them away. ' + a + ' − ' + b + ' = <b>' + (a - b) + '</b>. Eli put more. But the ducks flew away, so there are fewer.'; return it; };
   var LEVELS = [
     { name: 'More come', n: 2, gen: up },
     { name: 'Some go', n: 2, gen: down },
