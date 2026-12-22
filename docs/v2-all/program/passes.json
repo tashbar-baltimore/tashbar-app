@@ -1123,13 +1123,13 @@
 "v2/app/g1-words/ends.js"
 ],
 "play": {
-"at": "82d3054ba",
+"at": "65ab32c82",
 "both": true,
 "stale": []
 },
 "rules": {
-"at": "82d3054ba",
-"ok": false,
+"at": "773b71526",
+"ok": true,
 "stale": []
 }
 },
@@ -1139,13 +1139,13 @@
 "v2/app/g1-words/parts.js"
 ],
 "play": {
-"at": "82d3054ba",
+"at": "65ab32c82",
 "both": true,
 "stale": []
 },
 "rules": {
-"at": "82d3054ba",
-"ok": false,
+"at": "773b71526",
+"ok": true,
 "stale": []
 }
 },
@@ -7433,7 +7433,9 @@
 "play": {
 "at": "dca802540",
 "both": true,
-"stale": []
+"stale": [
+"v2/app/grammar/g3-50.js"
+]
 },
 "rules": {
 "at": "3a6b966aa",
@@ -7717,7 +7719,9 @@
 "play": {
 "at": "dca802540",
 "both": true,
-"stale": []
+"stale": [
+"v2/app/grammar/g3-66.js"
+]
 },
 "rules": {
 "at": "0cae3b496",
@@ -7829,7 +7833,9 @@
 "play": {
 "at": "dca802540",
 "both": true,
-"stale": []
+"stale": [
+"v2/app/grammar/g3-71.js"
+]
 },
 "rules": {
 "at": "b863c24f4",
@@ -7847,12 +7853,16 @@
 "play": {
 "at": "dca802540",
 "both": true,
-"stale": []
+"stale": [
+"v2/app/grammar/g3-72.js"
+]
 },
 "rules": {
 "at": "ee3bd9cf1",
 "ok": false,
-"stale": []
+"stale": [
+"v2/app/grammar/g3-72.js"
+]
 }
 },
 "grammar/g3-8": {
@@ -9017,12 +9027,16 @@
 "play": {
 "at": "dca802540",
 "both": true,
-"stale": []
+"stale": [
+"v2/app/grammar/g5-37.js"
+]
 },
 "rules": {
 "at": "a65255b11",
 "ok": false,
-"stale": []
+"stale": [
+"v2/app/grammar/g5-37.js"
+]
 }
 },
 "grammar/g5-38": {
@@ -10001,7 +10015,9 @@
 "play": {
 "at": "dca802540",
 "both": true,
-"stale": []
+"stale": [
+"v2/app/grammar/g6-40.js"
+]
 },
 "rules": {
 "at": "b22c1bcc4",

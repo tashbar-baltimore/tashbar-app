@@ -902,7 +902,7 @@
   "sn": "Grammar, capitals and punctuation",
   "g": "3",
   "m": "FIX",
-  "n": 32,
+  "n": 31,
   "ids": [
    "grammar/g3-1",
    "grammar/g3-2",
@@ -934,8 +934,7 @@
    "grammar/g3-56",
    "grammar/g3-57",
    "grammar/g3-59",
-   "grammar/g3-69",
-   "grammar/g3-72"
+   "grammar/g3-69"
   ],
   "owner": "GR3-FIX",
   "rev": "GR6-FIX",
@@ -946,7 +945,7 @@
   "sn": "Grammar, capitals and punctuation",
   "g": "3",
   "m": "VERIFY (checks)",
-  "n": 25,
+  "n": 26,
   "ids": [
    "grammar/g3-3",
    "grammar/g3-4",
@@ -972,7 +971,8 @@
    "grammar/g3-67",
    "grammar/g3-68",
    "grammar/g3-70",
-   "grammar/g3-71"
+   "grammar/g3-71",
+   "grammar/g3-72"
   ],
   "owner": "GR3-FIX",
   "rev": "GR6-FIX",
@@ -1115,7 +1115,7 @@
   "sn": "Grammar, capitals and punctuation",
   "g": "5",
   "m": "FIX",
-  "n": 18,
+  "n": 17,
   "ids": [
    "grammar/g5-1",
    "grammar/g5-2",
@@ -1128,7 +1128,6 @@
    "grammar/g5-12",
    "grammar/g5-14",
    "grammar/g5-36",
-   "grammar/g5-37",
    "grammar/g5-39",
    "grammar/g5-40",
    "grammar/g5-45",
@@ -1169,10 +1168,11 @@
   "sn": "Grammar, capitals and punctuation",
   "g": "5",
   "m": "VERIFY (checks)",
-  "n": 3,
+  "n": 4,
   "ids": [
    "grammar/g5-3",
    "grammar/g5-15",
+   "grammar/g5-37",
    "grammar/g5-49"
   ],
   "owner": "GR-BUILD session_019CjfB3zsWm4uSjFBSCM6Mq (build GRAM.L05.13-55, then fix g5-1..30)",
