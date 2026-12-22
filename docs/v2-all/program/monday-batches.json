@@ -821,7 +821,7 @@
    "grammar/g2-32",
    "grammar/g2-33"
   ],
-  "owner": "MON-GR",
+  "owner": "GR-FIX",
   "rev": "WS4",
   "due": "2026-12-25"
  },
@@ -905,7 +905,7 @@
    "grammar/g3-71",
    "grammar/g3-72"
   ],
-  "owner": "MON-GR",
+  "owner": "GR-FIX",
   "rev": "WS4",
   "due": "2026-12-25"
  },
@@ -957,7 +957,7 @@
    "grammar/g4-40",
    "grammar/g4-35"
   ],
-  "owner": "MON-GR",
+  "owner": "GR-FIX",
   "rev": "WS4",
   "due": "2026-12-25"
  },
@@ -1101,7 +1101,7 @@
    "grammar/g6-39",
    "grammar/g6-40"
   ],
-  "owner": "MON-GR",
+  "owner": "GR-FIX",
   "rev": "WS4",
   "due": "2026-12-25"
  },
