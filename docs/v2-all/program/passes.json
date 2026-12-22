@@ -1109,6 +1109,28 @@
 ]
 }
 },
+"g1-words/ends": {
+"files": [
+"v2/app/g1-words/ends.html",
+"v2/app/g1-words/ends.js"
+],
+"rules": {
+"at": "82d3054ba",
+"ok": false,
+"stale": []
+}
+},
+"g1-words/parts": {
+"files": [
+"v2/app/g1-words/parts.html",
+"v2/app/g1-words/parts.js"
+],
+"rules": {
+"at": "82d3054ba",
+"ok": false,
+"stale": []
+}
+},
 "g1-words/ws1": {
 "files": [
 "v2/app/g1-words/ws1.html",

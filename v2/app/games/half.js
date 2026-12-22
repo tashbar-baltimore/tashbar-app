@@ -181,6 +181,9 @@
     'g1-words/ws15': { game: 'snowline', name: 'Snowline', skill: 'WS.G1.U15', does: 'ski the gates for Level 1 Word Study Unit 15' },
     'g1-words/ws16': { game: 'snowline', name: 'Snowline', skill: 'WS.G1.U16', does: 'ski the gates for Level 1 Word Study Unit 16' },
     'g1-words/ws16b': { game: 'snowline', name: 'Snowline', skill: 'WS.G1.U16B', does: 'ski the gates for Level 1 Word Study Unit 16b' },
+    /* Grade 1 reading G1-R22, G1-R23 (seat WS1-CONNEC 2026-12-22): Snowline levels G1R22, G1R23, made by mk-ws.js from the lessons' own words (k-read/kr-unit.js) */
+    'g1-words/parts': { game: 'snowline', name: 'Snowline', skill: 'WS.G1.R22', does: 'ski the gate that splits a long word into its two parts' },
+    'g1-words/ends': { game: 'snowline', name: 'Snowline', skill: 'WS.G1.R23', does: 'ski the word with the right ending: s, ing or ed' },
     'g2-words/ws1': { game: 'snowline', name: 'Snowline', skill: 'WS.G2.U01', does: 'ski the gates for Word Study Unit 1' },
     'g2-words/ws2': { game: 'snowline', name: 'Snowline', skill: 'WS.G2.U02', does: 'ski the gates for Word Study Unit 2' },
     'g2-words/ws3': { game: 'snowline', name: 'Snowline', skill: 'WS.G2.U03', does: 'ski the gates for Word Study Unit 3' },

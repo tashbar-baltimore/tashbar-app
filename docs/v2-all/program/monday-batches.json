@@ -542,10 +542,10 @@
   "due": "2026-12-26"
  },
  {
-  "id": "WS1-CONNEC-WS1-CONNEC",
+  "id": "WS1-FIX-WS1-CONNEC",
   "sn": "Word Study and Spelling",
   "g": "1",
-  "m": "CONNECT GAME",
+  "m": "FIX",
   "n": 2,
   "ids": [
    "g1-words/parts",
