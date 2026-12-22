@@ -1,0 +1,241 @@
+{
+ "note": "THE MONDAY CORE (2026-12-28): one owner, one independent reviewer (never the builder) and a due date per batch. ledger.js reads this file and writes docs/v2-all/BATCHES.md. A rung belongs to the first batch whose 'pages' prefix or 'codes' matches it, else to its subject and grade batch. Edit owners here when a seat changes; the next builder resumes the batch row on the board (STATUS.md section Z), never an old chat. Due: builds and fixes ready for final review by 2026-12-26; 2026-12-27/28 fixes, replays and the end-to-end Chromebook test.",
+ "required": [
+  "Math",
+  "Word Study and Spelling",
+  "Grammar, capitals and punctuation",
+  "Reading comprehension"
+ ],
+ "not_in_core": {
+  "Writing": "2 sample rungs, no seat; not in the HoS order for Monday (math, word study and spelling, grammar, reading). Listed, not dropped: HOS QUESTION Z-Q1.",
+  "Science (Niflaos HaBorei)": "skill map not written; HOS QUESTION Z-Q1.",
+  "History and geography": "skill map not written; HOS QUESTION Z-Q1.",
+  "Financial literacy": "skill map not written; HOS QUESTION Z-Q1."
+ },
+ "batches": [
+  {
+   "id": "Z-ADD20",
+   "what": "Add to 20 -> Sky Bridges hand-off (g2-math fact1, fact2)",
+   "pages": [
+    "g2-math/fact1",
+    "g2-math/fact2"
+   ],
+   "owner": "Z-CORE session_01Ngf5sZsrrsVkQYshee8drd",
+   "reviewer": "M4 (Sky Bridges seat, done) session_01Ub8m74rdbD4AdrvAk2kRrp",
+   "due": "2026-12-23"
+  },
+  {
+   "id": "Z-GRAM-S1",
+   "what": "Grammar and reading maker (grammar/gr-unit.js): one big scene that grows, and acts on it, for every grammar and reading lesson (S1, fix once, retest all 241)",
+   "pages": [],
+   "owner": "Z-GRAM-S1 (new seat, started 2026-12-22)",
+   "reviewer": "WS4 (Word Study Level 4, done) session_016N866ut7J4quBHRzngUeSC",
+   "due": "2026-12-25"
+  },
+  {
+   "id": "Z-GRAM-G5",
+   "what": "Grammar Level 5: build the 38 missing lessons (plans: pieces/grammar-3L3-G5B/C/D-PLAN.md, grammar-3L4-G5A-D-PLAN.md), each with its Switch Yard / Case Files level",
+   "codes": [
+    "GRAM.L05.",
+    "MECH.L05."
+   ],
+   "owner": "Z-GRAM-G5 (new seat, started 2026-12-22)",
+   "reviewer": "WS7 (Snowline, done) session_01BjtXCRejRF6GSzUycpfPpn",
+   "due": "2026-12-26",
+   "only": "BUILD"
+  },
+  {
+   "id": "Z-GRAM-23",
+   "what": "Grammar Levels 2-3: S1 retest after Z-GRAM-S1, fix what is left, reviews below 3",
+   "pages": [
+    "grammar/g2-",
+    "grammar/g3-"
+   ],
+   "owner": "Z-GRAM-S1 (after the maker fix)",
+   "reviewer": "WS4 session_016N866ut7J4quBHRzngUeSC",
+   "due": "2026-12-26"
+  },
+  {
+   "id": "Z-GRAM-46",
+   "what": "Grammar Levels 4 and 6: S1 retest after Z-GRAM-S1, fix what is left, reviews below 3",
+   "pages": [
+    "grammar/g4-",
+    "grammar/g6-"
+   ],
+   "owner": "Z-GRAM-S1 (after the maker fix)",
+   "reviewer": "WS7 session_01BjtXCRejRF6GSzUycpfPpn",
+   "due": "2026-12-26"
+  },
+  {
+   "id": "Z-READ-NEW",
+   "what": "Reading: build the 24 missing ladder lessons (RDG L1.04-05, L2.01-05, L5.01-07, L7.01-05, L8.01-05) on the shared stage, each opening its Word Tower floor",
+   "codes": [
+    "RDG."
+   ],
+   "owner": "Z-READ (new seat, started 2026-12-22)",
+   "reviewer": "J3 / A8 reading reviewer, else WS6 session_01T5wrckMiz7NRSEWdjMijBZ",
+   "due": "2026-12-26",
+   "only": "BUILD"
+  },
+  {
+   "id": "Z-READ-RR",
+   "what": "Reading: the 52 Review Room lessons (T-0001..T-0052) onto the shared stage (reading/ pages). HOS QUESTION Z-Q2: all 52 by Monday, or after?",
+   "pages": [
+    "T-"
+   ],
+   "owner": "A8/J3 session_01WBvMWymsziSWuQW6gMYBVh",
+   "reviewer": "WS6 session_01T5wrckMiz7NRSEWdjMijBZ",
+   "due": "2026-12-26"
+  },
+  {
+   "id": "Z-READ-WT",
+   "what": "Word Tower floors for reading r3-6..r3-9 and every new reading lesson",
+   "pages": [
+    "reading/r3-6",
+    "reading/r3-7",
+    "reading/r3-8",
+    "reading/r3-9"
+   ],
+   "owner": "B2 / GAME6 session_018i8rBufPMNMpzCDEAbRbME",
+   "reviewer": "WS7 session_01BjtXCRejRF6GSzUycpfPpn",
+   "due": "2026-12-25"
+  },
+  {
+   "id": "Z-M-K1",
+   "subject": "Math",
+   "grades": [
+    "K",
+    "1"
+   ],
+   "what": "Math K-1",
+   "owner": "L-K1 session_01XZmJ1f9wT8uuWy1pRr3bZT",
+   "reviewer": "M1 session_01WBvMWzA3VnZy6ERdhw9c1x",
+   "due": "2026-12-25"
+  },
+  {
+   "id": "Z-M-23",
+   "subject": "Math",
+   "grades": [
+    "2",
+    "3"
+   ],
+   "what": "Math 2-3",
+   "owner": "L-23 session_019CjfB7V7iMvuKUk3MgxuAE",
+   "reviewer": "M2 session_01Ub8m78pXi2xXNNvttUtgyX",
+   "due": "2026-12-25"
+  },
+  {
+   "id": "Z-M-45",
+   "subject": "Math",
+   "grades": [
+    "4",
+    "5"
+   ],
+   "what": "Math 4-5 (sub-seats L-45-*: each keeps its own unit)",
+   "owner": "L-45 session_019CjfB3ShzTC9mC3EAbLWVX",
+   "reviewer": "M4 (Sky Bridges, done; built no G4-5 lesson) session_01Ub8m74rdbD4AdrvAk2kRrp",
+   "due": "2026-12-26"
+  },
+  {
+   "id": "Z-M-68",
+   "subject": "Math",
+   "grades": [
+    "6",
+    "7",
+    "8"
+   ],
+   "what": "Math 6-8",
+   "owner": "L-68 session_01Ub8m78pXi2xXNNvttUtgyX",
+   "reviewer": "M1 session_01WBvMWzA3VnZy6ERdhw9c1x",
+   "due": "2026-12-26"
+  },
+  {
+   "id": "Z-WS-K1",
+   "subject": "Word Study and Spelling",
+   "grades": [
+    "K",
+    "1"
+   ],
+   "what": "Word Study K-1",
+   "owner": "WS1 session_016N866vVn9ddNo1i3zy2wkE",
+   "reviewer": "WS4 session_016N866ut7J4quBHRzngUeSC",
+   "due": "2026-12-25"
+  },
+  {
+   "id": "Z-WS-2",
+   "subject": "Word Study and Spelling",
+   "grades": [
+    "2"
+   ],
+   "what": "Word Study Level 2",
+   "owner": "WS2 session_01BjtXCTRms5D9ayHtB6JCEP",
+   "reviewer": "WS7 session_01BjtXCRejRF6GSzUycpfPpn",
+   "due": "2026-12-25"
+  },
+  {
+   "id": "Z-WS-3",
+   "subject": "Word Study and Spelling",
+   "grades": [
+    "3"
+   ],
+   "what": "Word Study Level 3 (built, no review or rules count yet)",
+   "owner": "WS3 session_018i8rBvbTFErWYRpi4WkiFq",
+   "reviewer": "WS4 session_016N866ut7J4quBHRzngUeSC",
+   "due": "2026-12-25"
+  },
+  {
+   "id": "Z-WS-45",
+   "subject": "Word Study and Spelling",
+   "grades": [
+    "4",
+    "5"
+   ],
+   "what": "Word Study Levels 4-5 (Level 5 units 1-14 wait on WS5-1 pictures)",
+   "owner": "WS5 session_01BjtXCRejRF6GSzUycpfPpn",
+   "reviewer": "WS6 session_01T5wrckMiz7NRSEWdjMijBZ",
+   "due": "2026-12-26"
+  },
+  {
+   "id": "Z-WS-68",
+   "subject": "Word Study and Spelling",
+   "grades": [
+    "6",
+    "7",
+    "8"
+   ],
+   "what": "Word Study Levels 6-8",
+   "owner": "WS6 session_01T5wrckMiz7NRSEWdjMijBZ",
+   "reviewer": "WS4 session_016N866ut7J4quBHRzngUeSC",
+   "due": "2026-12-25"
+  },
+  {
+   "id": "Z-GRAM-5",
+   "subject": "Grammar, capitals and punctuation",
+   "grades": [
+    "5"
+   ],
+   "what": "Grammar Level 5, the 30 built: S1 retest after Z-GRAM-S1, reviews below 3",
+   "owner": "Z-GRAM-G5 (new seat)",
+   "reviewer": "WS7 session_01BjtXCRejRF6GSzUycpfPpn",
+   "due": "2026-12-26"
+  },
+  {
+   "id": "Z-READ-OLD",
+   "subject": "Reading comprehension",
+   "grades": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8"
+   ],
+   "what": "Reading, the 26 built ladder lessons: S1 retest after Z-GRAM-S1, M7c",
+   "owner": "Z-READ (new seat)",
+   "reviewer": "WS6 session_01T5wrckMiz7NRSEWdjMijBZ",
+   "due": "2026-12-26"
+  }
+ ]
+}

@@ -20,6 +20,29 @@ Written 2026-12-15 05:10 UTC from GitHub (every branch with work not yet on main
 
 **Status words:** MOVING = a commit in the last 2 days · QUIET = nothing for 3+ days, needs a builder (prompt in `RESTART-PROMPTS.md`) · WAITS = waits on something named · IN = already in the one spot.
 
+## Z. THE MONDAY CORE: finish 2.0 core by 2026-12-28 (seat Z-CORE, session_01Ngf5sZsrrsVkQYshee8drd, branch `claude/tender-heisenberg-0re9hf`, 2026-12-22)
+**The ask (Meir, 2026-12-22), in one line:** every required unit of Math, Word Study and Spelling, Grammar and Reading finished as students will use it (show the skill, try with help, a fresh problem with no hints; the game move inside the lesson when it teaches the skill), ready for final review by **12-26**; **12-27/28** fixes, replays and the end-to-end test with fictional accounts on the three Chromebooks; nothing published without Meir's approval.
+- **The tracker is generated, never hand-edited:** `node docs/v2-all/program/ledger.js` writes `LEDGER.md` (every rung) and **`BATCHES.md` (every batch: owner, independent reviewer, due date, what is left as BUILD / FIX / CONNECT GAME / VERIFY, and the lesson IDs)**. Owners, reviewers and dates live in `program/batches.json`. **A robot pass is kept only on an unchanged build** (the page and every file it loads, unchanged since the pass commit; in half.js only its own line).
+- **Seat change:** the next builder opens `BATCHES.md`, finds the batch row, takes the row below in this table and starts at its "next action". Never resume from an old chat. Write "taken over from <session> at <time>" here and change the owner in batches.json.
+- **Every pass needs:** the exact version (commit), the playable link (or the build command and page), and the evidence (test output, review file, pictures). A robot pass is not done: the fresh review of the version a student sees and the person look are still needed.
+- **Daily report** (Z-CORE, once a day): verified passes, remaining lesson IDs (BATCHES.md), blockers, and anything that threatens Monday, at the bottom of `docs/v2-all/pieces/Z-CORE-HANDOFF.md`.
+
+| Batch | Owner | Reviewer | Due | Last checkpoint | Blocker | Next action | Test for done |
+|---|---|---|---|---|---|---|---|
+| Z-ADD20 | Z-CORE | M4 | 12-23 | e67c3a7d9: fact1 now opens adding levels only (A3,A5,A2,A4,A1,A6); C1 count on and back moved to fact2 | none | M4 fresh review of fact1 → Sky Bridges and fact2 → Sky Bridges (pair, ingredient 11) | half.js 0 fails (done); robot fact1/fact2 to Done at 1366 and 390; review none below 3 |
+| Z-GRAM-S1 | new seat (started 12-22 by Z-CORE) | WS4 | 12-25 | — | none | Upgrade `v2/app/grammar/gr-unit.js` once: one big scene that grows, practice and check items as acts on it (tap the word in the sentence on the scene, move word pieces), so S1 passes for all 215 grammar and 26 reading lessons; then retest every one | `node docs/v2-all/program/mistakes.js grammar reading` S1 = 0, entries leave mistakes-baseline.json; robot play all 241 at 1366 and 390 |
+| Z-GRAM-G5 | new seat (started 12-22 by Z-CORE) | WS7 | 12-26 | — | none | Build the 38 missing Level 5 grammar lessons from the G5 plans, on gr-unit (and on Z-GRAM-S1's scene as soon as it lands), each with its half.js line | BATCHES.md Z-GRAM-G5 BUILD 0; mistakes.js 0; robot to Done at both sizes; fresh review none below 3 |
+| Z-GRAM-23, Z-GRAM-46, Z-GRAM-5 | Z-GRAM-S1 (2-4, 6), Z-GRAM-G5 (5) | WS4, WS7 | 12-26 | — | Z-GRAM-S1 | After the maker fix: retest, fix what is left lesson by lesson, the 6 reviews below 3 | BATCHES.md FIX 0 in each |
+| Z-READ-NEW, Z-READ-OLD | new seat Z-READ (started 12-22 by Z-CORE) | J3/A8, else WS6 | 12-26 | — | none | Build the 24 missing ladder lessons on the reading stage (r1-4.. r8-5), each opening its Word Tower floor; then S1/M7c on the 22 built | BATCHES.md BUILD 0, FIX 0 for both |
+| Z-READ-RR | A8/J3 | WS6 | 12-26 | — | HOS QUESTION Z-Q2 | Move the 52 Review Room lessons onto the shared stage | BATCHES.md Z-READ-RR BUILD 0 |
+| Z-READ-WT | B2/GAME6 | WS7 | 12-25 | 12-22: r3-6..r3-9 linked on the ladder (they passed RD-L3-B fix 3 on 12-18) | none | Word Tower floors R3-6..R3-9, then one per new reading lesson | half.js lines; word-tower.js 0 fails |
+| Z-M-*, Z-WS-* | the math and word study seats (F, H) | see BATCHES.md | 12-25/26 | 12-22: every old robot pass is STALE (the stage engine changed after it: money) | none | FIX lines first, then VERIFY (Z-CORE replays every page on the new build tonight) | BATCHES.md FIX 0, VERIFY 0 |
+| LIVE-GIVE, LIVE-PROGRESS | stay with their current owners (section I) | — | 12-26 | — | — | unchanged | the end-to-end run 12-27/28 |
+| Z-E2E | Z-CORE + a person at the school | — | 12-28 | — | needs a person with the three Chromebooks | 12-27/28: fictional students signed up, given work, lessons to Done, game halves, progress and logs, on each Chromebook | a written run with versions, links and pictures |
+
+**HOS QUESTION Z-Q1:** Writing, Science, History and Financial literacy have no skill map or seat; they are listed in BATCHES.md "Not in the Monday core". Are they out of Monday's core (as the HoS order math, word study, grammar, reading says)?
+**HOS QUESTION Z-Q2:** Reading has 24 ladder lessons to build and 52 Review Room lessons to move onto the shared stage. Are all 52 Review Room lessons required for Monday, or only the ladder (102 rungs in all)?
+
 ## A. 2.0 lessons and pieces (in the one spot, `claude/v2-all`)
 
 | Job | What | State | Where | Next step |
