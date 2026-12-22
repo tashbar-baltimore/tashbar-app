@@ -16,15 +16,17 @@
   "WS6": "session_01T5wrckMiz7NRSEWdjMijBZ",
   "MON-GR": "session_01BjtXCTGC9X5MQHTddqi2g6",
   "MON-RD": "session_01BjtXCTGC9X5MQHTddqi2g6",
+  "GR-FIX": "session_019CjfB6LkQVzEZfxBe8PKG8 (CORE-28 seat: grammar 2, 3, 4, 6 FIX; CORE-28 board batches.json)",
   "A8/J3": "session_01WBvMWymsziSWuQW6gMYBVh (quiet since 2026-12-18; two-hour rule applies)",
   "RD-FIX": "session_019CjfB43Q4WgRzbr44nvxFv",
+  "RD-BUILD": "session_019CjfB7TnqrweK5ngBHPyJm",
   "COORD": "coordinator seat (STATUS I)"
  },
  "owner": {
   "Math": { "K": "L-K1", "1": "L-K1", "2": "L-23", "3": "L-23", "4": "L-45", "5": "L-45", "6": "L-68", "7": "L-68", "8": "L-68" },
   "Word Study and Spelling": { "K": "WS1", "1": "WS1", "2": "WS2", "3": "WS3", "4": "WS4", "5": "WS5", "6": "WS6", "7": "WS6", "8": "WS6" },
   "Grammar, capitals and punctuation": { "*": "MON-GR" },
-  "Reading comprehension": { "*": "MON-RD" }
+  "Reading comprehension": { "1": "RD-BUILD", "2": "RD-BUILD", "3": "RD-BUILD", "5": "RD-BUILD", "7": "RD-BUILD", "8": "RD-BUILD", "*": "MON-RD" }
  },
  "reviewer": { "L-K1": "L-23", "L-23": "L-45", "L-45": "L-68", "L-68": "L-K1", "WS1": "WS4", "WS2": "WS5", "WS3": "WS4", "WS4": "WS2", "WS5": "WS6", "WS6": "WS5", "MON-GR": "WS4", "MON-RD": "WS5", "RD-FIX": "RD-BUILD", "RD-BUILD": "RD-FIX" },
  "split": [
