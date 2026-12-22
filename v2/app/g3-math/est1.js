@@ -54,26 +54,33 @@
     mark();
   };
   var line = function (v, lo, st) { return '<div class="num" style="text-align:center">' + lo + ' &nbsp;…&nbsp; <span style="color:#e0452b">' + v + '</span> &nbsp;…&nbsp; ' + (lo + 10 * st) + '</div>'; };
-  S.push({ id: 'teach1', sec: 'learn', label: 'Learn: the nearer ten', run: function (sc) {
-    worked(sc, '<em>Rounding</em> finds the nearer ten.', line(72, 70, 1),
-      ['72 sits between 70 and 80.', 'Back to 70: 2 steps.', 'Up to 80: 8 steps.', '70 is nearer. 72 rounds to 70.'], '72 rounds to 70.');
-  } });
-  S.push({ id: 'teach2', sec: 'learn', label: 'Learn: halfway', run: function (sc) {
-    worked(sc, 'A 5 in the ones is <em>halfway</em>.', line(35, 30, 1),
-      ['35 is 5 from 30.', '35 is 5 from 40, too.', 'Halfway always rounds up.', '35 rounds to 40.'], 'Ones 0 to 4: down. 5 to 9: up.');
-  } });
-  S.push({ id: 'teach3', sec: 'learn', label: 'Learn: hundreds', run: function (sc) {
-    worked(sc, 'For hundreds, look at the <em>tens</em>.', line(238, 200, 10),
-      ['238 sits between 200 and 300.', 'The tens digit is 3.', '3 is 0 to 4: round down.', '238 rounds to 200.'], '238 rounds to 200.');
+  /* TEACH (1b, review l23g3-s1-fresh3): for each way, Watch me plays it on the can-drive wall (PV.playDemo), then Together right after */
+  S.push({ id: 'teach1', sec: 'learn', label: 'Watch me: the nearer ten', run: function (sc) {
+    PV.playDemo(sc, 'Round <em>72</em> to the nearest ten.', I.ten(72), [
+      { line: 'I find 72. I tap it.', sel: '[data-rt="72"]' },
+      { line: 'Back to 70: 2 steps. Up to 80: 8 steps.' },
+      { line: '70 is nearer. 72 rounds to <b>70</b>.', mark: '[data-re="70"]', wait: 1800 }]);
   } });
   S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Count the ticks from the left end.', false]; var it = I.ten(64); it.pay = '60! 4 steps back.'; PV.ask(sc, it, 'learn', PV.go); } });
-  S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['Is 25 at halfway?', true];
+  S.push({ id: 'teach2', sec: 'learn', label: 'Watch me: halfway', run: function (sc) {
+    PV.playDemo(sc, 'Round <em>35</em> to the nearest ten.', I.half(), [
+      { line: 'I find 35. I tap it.', sel: '[data-rt="35"]' },
+      { line: '5 back to 30. 5 up to 40. It is halfway.' },
+      { line: 'Halfway rounds up. 35 rounds to <b>40</b>.', mark: '[data-re="40"]', wait: 1800 }]);
+  } });
+  S.push({ id: 'we2', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Halfway rounds up.', false]; PV.ask(sc, I.half(), 'learn', PV.go); } });
+  S.push({ id: 'we3', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['Is 25 at halfway?', true];
     PV.ask(sc, { kind: 'who', say: 'Round 25 to the nearest ten. Who\'s right?', show: '<div class="num" style="text-align:center">25</div>',
       opts: [{ name: 'Shmuli', say: '30: halfway rounds up', pic: PIC.shmuli }, { name: 'Eli', say: '20: it starts with 2', pic: PIC.eli }, { name: 'Avi', say: '25: it is already round', pic: PIC.avi }], right: 0,
       why: '25 is right at halfway. Halfway rounds up: <b>30</b>. Eli kept the tens digit. Avi did not round.', pay: 'Shmuli knows halfway!' }, 'learn', PV.go);
   } });
-  S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Look at the tens digit.', true]; var it = I.hund(262); PV.ask(sc, it, 'learn', PV.go); } });
-  S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Five or more rounds up.', true]; PV.ask(sc, I.half(true), 'learn', PV.go); } });
+  S.push({ id: 'teach3', sec: 'learn', label: 'Watch me: hundreds', run: function (sc) {
+    PV.playDemo(sc, 'Round <em>238</em> to the nearest hundred.', I.hund(238), [
+      { line: '238 is between 200 and 300.' },
+      { line: 'The tens digit is 3. 0 to 4 rounds down.' },
+      { line: '238 rounds to <b>200</b>.', mark: '[data-re="200"]', wait: 1800 }]);
+  } });
+  S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Look at the tens digit.', true]; PV.ask(sc, I.hund(262), 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
   var stars = 1;
   S.push({ id: 'check', sec: 'check', label: 'On your own', run: function (sc) {

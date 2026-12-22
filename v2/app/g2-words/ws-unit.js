@@ -330,10 +330,10 @@
       else if (SCN.at) document.getElementById('dmo').insertAdjacentHTML('beforebegin', bxs.replace(' pv-onboxes', ''));
       var k = 0, step = function () { var bx = PV.$$('#tb .spbox'), ol = document.getElementById('dmo'); if (!ol) return;
         if (k >= t.notes.length) { for (var r = k; r < bx.length; r++) { bx[r].textContent = t.parts[r]; bx[r].classList.add('on'); }
-          ol.insertAdjacentHTML('beforeend', '<li><b>' + t.end + '</b></li>'); STAGE.speak(t.end); PV.next('Your turn! I will help', PV.go); return; }
+          ol.insertAdjacentHTML('beforeend', '<li><b>' + t.end + '</b></li>'); if (!(STAGE.skipOn && STAGE.skipOn())) STAGE.speak(t.end); PV.next('Your turn! I will help', PV.go); return; }
         if (bx[k]) { bx[k].textContent = t.parts[k]; bx[k].classList.add('on'); }
-        ol.insertAdjacentHTML('beforeend', '<li>' + t.notes[k] + '</li>'); STAGE.speak(t.notes[k]); STAGE.tone([[560 + k * 40, .05, .08, 'triangle']]); k++; setTimeout(step, 1500); };
-      setTimeout(step, 700);
+        ol.insertAdjacentHTML('beforeend', '<li>' + t.notes[k] + '</li>'); STAGE.tone([[560 + k * 40, .05, .08, 'triangle']]); k++; STAGE.speakThen(t.notes[k - 1], step, { min: 1500 }); };
+      STAGE.whenQuiet(step, 700);
     };
     if (LEAN) {
       var L = [];

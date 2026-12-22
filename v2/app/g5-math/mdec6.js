@@ -25,7 +25,7 @@
   var inl = function (sc) { if (document.querySelector('#pvspots')) return; var d = document.createElement('div'); d.id = 'pvspots';
     d.style.cssText = 'position:relative;width:min(100%,440px);aspect-ratio:1100/620;margin:6px auto;border-radius:14px;overflow:hidden;background:url(' + PIC.scene + ') center/cover';
     var say = document.querySelector('.st-cmd'); if (say && say.parentNode) say.parentNode.insertBefore(d, say.nextSibling); };
-  var tag = function (inner, note) { var el = $1('#pvspots'); if (!el) return; el.innerHTML = '<div style="position:absolute;left:3%;top:66%;width:50%;height:31%;container-type:size;background:#fffaf0;border:2px solid #8a5a2b;border-radius:12px 40px 40px 12px;box-shadow:0 4px 12px rgba(0,0,0,.4);pointer-events:none">' +
+  var tag = function (inner, note) { var el = $1('#pvspots'); if (!el) return; el.innerHTML = '<div style="position:absolute;' + (el.clientWidth < 500 ? 'left:2%;top:40%;width:96%;height:57%' : 'left:3%;top:66%;width:50%;height:31%') + ';container-type:size;background:#fffaf0;border:2px solid #8a5a2b;border-radius:12px 40px 40px 12px;box-shadow:0 4px 12px rgba(0,0,0,.4);pointer-events:none">' +
       '<div style="position:absolute;left:4cqw;right:8cqw;top:10cqh;height:56cqh;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:min(13cqw,46cqh);line-height:1;color:#2a1a08">' + inner + '</div>' +
       '<div style="position:absolute;left:0;right:4cqw;bottom:6cqh;text-align:center;font-weight:800;font-size:min(5.4cqw,16cqh);color:#7a4a1c">' + (note || '') + '</div></div>'; };
   var DOT = '<span style="color:#e0452b;font-size:1.3em;line-height:.7">.</span>';
@@ -47,7 +47,7 @@
     it.draw = function (sc, head, finish) { var at = -1;
       var step2 = function () { $1('#dpw').innerHTML = '<p class="runline">Tap where the point goes on the tag.</p><div class="hopbtns"><button class="trade" id="dpk">Check</button></div>';
         var draw = function () { var h = '', L = ds0.length;
-          for (var i = 0; i <= L; i++) { h += '<span data-dg="' + i + '" style="display:inline-grid;place-items:center;min-width:4cqw;height:46cqh;margin:0 .2cqw;border-radius:1cqw;pointer-events:auto;cursor:pointer;' + (i === at ? '' : 'border-bottom:1.2cqh solid #e0a040') + '">' + (i === at ? (i === 0 ? '0' + DOT : DOT) : '') + '</span>' + (i < L ? ds0[i] : ''); }
+          for (var i = 0; i <= L; i++) { h += '<span data-dg="' + i + '" style="display:inline-grid;place-items:center;min-width:7cqw;height:46cqh;margin:0 .2cqw;border-radius:1cqw;pointer-events:auto;cursor:pointer;' + (i === at ? '' : 'border-bottom:1.2cqh solid #e0a040') + '">' + (i === at ? (i === 0 ? '0' + DOT : DOT) : '') + '</span>' + (i < L ? ds0[i] : ''); }
           tag(h, at < 0 ? 'Tap a gap.' : 'It reads ' + ds(D / Math.pow(10, L - at)) + '.');
           $$1('[data-dg]').forEach(function (g) { g.onclick = function () { at = +g.dataset.dg; STAGE.tone([[700, .05, .08, 'sine']]); draw(); }; }); };
         $1('#dpk').onclick = function () { if (at < 0) { PV.info('Tap a gap on the tag first.'); return; } var v = fx(D / Math.pow(10, ds0.length - at)); finish(v === n, ds(v), $1('#dpk'), v === n ? it.why : ds(v) + ' is not it. ' + it.why); };
