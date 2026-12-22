@@ -4,7 +4,7 @@ Seat S1-FIX (session_01BjtXCSm242N5Ftc7dM72), Monday core sprint, coordinator MO
 
 ## Batch 1: WS5-FIX, Grade 5 Word Study Units 1-14 (g5-words/ws1..ws14)
 
-Taken over from WS5 (session_01T5wrcjgr9cy41TZCzVnzJU) 2026-12-22 ~04:10 UTC: no commit in g5-words since 2026-12-21 15:37; order WS5-1 (pictures for Units 1-14) is not in the Art Inbox (searched again 04:10, nothing named ws5-u0*). STATUS.md row WS5 says "taken over by S1-FIX".
+Taken over from WS5 (session_01T5wrcjgr9cy41TZCzVnzJU) 2026-12-22 ~03:50 UTC: no commit in g5-words since 2026-12-21 15:37; order WS5-1 (pictures for Units 1-14) is not in the Art Inbox (searched again 03:50, nothing named ws5-u0*). STATUS.md row WS5 says "taken over by S1-FIX".
 
 **Done (commits aef8e43, 6408038, 62d890c):** every unit has a library scene (art rule a: reuse what fits), the piles sit on the scene's own places, he spells each word on the scene, and pieces grow on it. No unit shares a scene with its neighbour; no picture was ordered.
 

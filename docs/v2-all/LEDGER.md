@@ -24,7 +24,7 @@ Seats are from STATUS.md (sections F, H). Grammar, Writing, Science, History and
 | Word Study and Spelling | 2 | 30 | 30 | 30 | 30 | 30 | 30 | 30 | WS2 |
 | Word Study and Spelling | 3 | 28 | 28 | 0 | 0 | 28 | 0 | 0 | WS3 |
 | Word Study and Spelling | 4 | 28 | 28 | 28 | 28 | 28 | 28 | 28 | WS4 |
-| Word Study and Spelling | 5 | 28 | 28 | 14 | 28 | 28 | 28 | 28 | WS5 |
+| Word Study and Spelling | 5 | 28 | 28 | 28 | 28 | 28 | 28 | 28 | WS5 |
 | Word Study and Spelling | 6 | 16 | 16 | 16 | 16 | 16 | 16 | 16 | WS6 |
 | Word Study and Spelling | 7 | 14 | 14 | 9 | 9 | 14 | 9 | 14 | WS6 |
 | Word Study and Spelling | 8 | 12 | 12 | 0 | 0 | 12 | 0 | 12 | WS6 |
@@ -46,7 +46,7 @@ Seats are from STATUS.md (sections F, H). Grammar, Writing, Science, History and
 | Science (Niflaos HaBorei) | 1-8 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | no seat yet |
 | History and geography | 2-8 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | no seat yet |
 | Financial literacy | 6-8 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | no seat yet |
-| **All** | | **781** | **734** | **393** | **540** | **694** | **579** | **611** | |
+| **All** | | **781** | **734** | **407** | **540** | **694** | **579** | **611** | |
 
 ## MONDAY: what is left in every required unit (finish 2026-12-28)
 
@@ -70,7 +70,7 @@ Required: Math, Word Study and Spelling, Grammar, capitals and punctuation, Read
 | Word Study and Spelling | 2 | 30 | 0 | 0 | 0 | 30 | 0 |
 | Word Study and Spelling | 3 | 28 | 0 | 0 | 0 | 28 | 0 |
 | Word Study and Spelling | 4 | 28 | 0 | 0 | 0 | 18 | 10 |
-| Word Study and Spelling | 5 | 28 | 0 | 0 | 14 | 14 | 0 |
+| Word Study and Spelling | 5 | 28 | 0 | 0 | 0 | 28 | 0 |
 | Word Study and Spelling | 6 | 16 | 0 | 0 | 0 | 16 | 0 |
 | Word Study and Spelling | 7 | 14 | 0 | 0 | 0 | 14 | 0 |
 | Word Study and Spelling | 8 | 12 | 0 | 0 | 0 | 12 | 0 |
@@ -87,7 +87,7 @@ Required: Math, Word Study and Spelling, Grammar, capitals and punctuation, Read
 | Reading comprehension | 6 | 13 | 0 | 0 | 0 | 13 | 0 |
 | Reading comprehension | 7 | 12 | 0 | 0 | 4 | 8 | 0 |
 | Reading comprehension | 8 | 12 | 0 | 0 | 5 | 7 | 0 |
-| **All required** | | **776** | **45** | **34** | **178** | **345** | **174** |
+| **All required** | | **776** | **45** | **34** | **164** | **359** | **174** |
 
 **Not required for Monday:** Writing 4 (1), Writing 6 (1), Science (Niflaos HaBorei) 1-8 (1), History and geography 2-8 (1), Financial literacy 6-8 (1). Not in the Monday core (the Royal Road order, HoS 2026-12-20 decision 4: math, word study and spelling, grammar, reading comprehension). Listed, never dropped. HOS QUESTION: are Writing, Science, History and Financial literacy out of the Monday core?
 
@@ -107,11 +107,13 @@ Required: Math, Word Study and Spelling, Grammar, capitals and punctuation, Read
 | M4-VERIFY | Math | 4 | VERIFY (look) | 3 | L-45-PV session_01BjtXCU9FTcXa3q6z37jCsb (coordinates the L-45-* parts already claimed on STATUS F) | L-68 (fresh reviewer agent) | 2026-12-27 | `g4-math/fact12` `g4-math/cmp5` `g4-math/fact5` |
 | M5-FIX | Math | 5 | FIX | 11 | L-45-G5MULDIV session_01JPKZXDSYPw7HZBdZUg2t7c (also takes the unclaimed pv6a, ord6, expr6, eq6, vol6, cgrid6, conv6) | L-68 (fresh reviewer agent) | 2026-12-25 | `g5-math/pv6a` `g5-math/mul6` `g5-math/div6a` `g5-math/div6b` `g5-math/ord6` `g5-math/expr6` `g5-math/eq6` `g5-math/mdec6` `g5-math/vol6` `g5-math/cgrid6` `g5-math/conv6` |
 | M5-VERIFY | Math | 5 | VERIFY (checks) | 3 | L-45-G5MULDIV session_01JPKZXDSYPw7HZBdZUg2t7c (also takes the unclaimed pv6a, ord6, expr6, eq6, vol6, cgrid6, conv6) | L-68 (fresh reviewer agent) | 2026-12-26 | `g5-math/ufr6` `g5-math/mfr6` `g5-math/dfr6` |
-| M6-FIX | Math | 6 | FIX | 5 | L-68 session_01Ub8m78pXi2xXNNvttUtgyX | L-45-MEAS session_01XZmJ1c9Lu186qS5528SDZd (fresh reviewer agent) | 2026-12-25 | `g6-math/exp7` `g6-math/dec7` `g6-math/gcf7` `g6-math/fdp7` `g6-math/quad7` |
+| M6-FIX | Math | 6 | FIX | 3 | L-68 session_01Ub8m78pXi2xXNNvttUtgyX | L-45-MEAS session_01XZmJ1c9Lu186qS5528SDZd (fresh reviewer agent) | 2026-12-25 | `g6-math/exp7` `g6-math/fdp7` `g6-math/quad7` |
+| M6-FIX-S1-FIX | Math | 6 | FIX | 2 | S1-FIX (session_01BjtXCSm242N5Ftc7dM72 (new seat by MON 2026-12-22 03:42; taken 04:10; WS5-FIX g5-words ws1-ws14 with library scenes instead of waiting on order WS5-1; then math S1-only FIX batches of quiet seats, two-hour rule)) | WS6 | 2026-12-25 | `g6-math/dec7` `g6-math/gcf7` |
 | M6-VERIFY | Math | 6 | VERIFY (checks) | 12 | L-68 session_01Ub8m78pXi2xXNNvttUtgyX | L-45-MEAS session_01XZmJ1c9Lu186qS5528SDZd (fresh reviewer agent) | 2026-12-26 | `g6-math/prop7` `g6-math/frac7` `g6-math/int7a` `g6-math/int7b` `g6-math/expr7` `g6-math/eq7` `g6-math/ratio7` `g6-math/pct7` `g6-math/stat7` `g6-math/area7` `g6-math/vol7` `g6-math/prob7` |
-| M7-FIX | Math | 7 | FIX | 3 | L-68 session_01Ub8m78pXi2xXNNvttUtgyX | L-45-MEAS session_01XZmJ1c9Lu186qS5528SDZd (fresh reviewer agent) | 2026-12-25 | `g7-math/dec8` `g7-math/circ8` `g7-math/geo8` |
+| M7-FIX-S1-FIX | Math | 7 | FIX | 3 | S1-FIX (session_01BjtXCSm242N5Ftc7dM72 (new seat by MON 2026-12-22 03:42; taken 04:10; WS5-FIX g5-words ws1-ws14 with library scenes instead of waiting on order WS5-1; then math S1-only FIX batches of quiet seats, two-hour rule)) | WS6 | 2026-12-25 | `g7-math/dec8` `g7-math/circ8` `g7-math/geo8` |
 | M7-VERIFY | Math | 7 | VERIFY (checks) | 10 | L-68 session_01Ub8m78pXi2xXNNvttUtgyX | L-45-MEAS session_01XZmJ1c9Lu186qS5528SDZd (fresh reviewer agent) | 2026-12-26 | `g7-math/rat8a` `g7-math/rat8b` `g7-math/simp8` `g7-math/eq8` `g7-math/story8` `g7-math/ineq8` `g7-math/prop8` `g7-math/scale8` `g7-math/pct8` `g7-math/int8` |
-| M8-FIX | Math | 8 | FIX | 10 | L-68 session_01Ub8m78pXi2xXNNvttUtgyX | L-45-MEAS session_01XZmJ1c9Lu186qS5528SDZd (fresh reviewer agent) | 2026-12-25 | `g8-math/fn9` `g8-math/slope9` `g8-math/solve9` `g8-math/line9` `g8-math/sys9` `g8-math/exp9` `g8-math/nonlin9` `g8-math/root9` `g8-math/real9` `g8-math/tran9` |
+| M8-FIX | Math | 8 | FIX | 4 | L-68 session_01Ub8m78pXi2xXNNvttUtgyX | L-45-MEAS session_01XZmJ1c9Lu186qS5528SDZd (fresh reviewer agent) | 2026-12-25 | `g8-math/fn9` `g8-math/solve9` `g8-math/sys9` `g8-math/tran9` |
+| M8-FIX-S1-FIX | Math | 8 | FIX | 6 | S1-FIX (session_01BjtXCSm242N5Ftc7dM72 (new seat by MON 2026-12-22 03:42; taken 04:10; WS5-FIX g5-words ws1-ws14 with library scenes instead of waiting on order WS5-1; then math S1-only FIX batches of quiet seats, two-hour rule)) | WS6 | 2026-12-25 | `g8-math/slope9` `g8-math/line9` `g8-math/exp9` `g8-math/nonlin9` `g8-math/root9` `g8-math/real9` |
 | M8-VERIFY | Math | 8 | VERIFY (checks) | 6 | L-68 session_01Ub8m78pXi2xXNNvttUtgyX | L-45-MEAS session_01XZmJ1c9Lu186qS5528SDZd (fresh reviewer agent) | 2026-12-26 | `g8-math/est9` `g8-math/rep9` `g8-math/pyth9` `g8-math/ang9` `g8-math/vol9` `g8-math/table9` |
 | M8-VERIFY | Math | 8 | VERIFY (look) | 1 | L-68 session_01Ub8m78pXi2xXNNvttUtgyX | L-45-MEAS session_01XZmJ1c9Lu186qS5528SDZd (fresh reviewer agent) | 2026-12-27 | `g8-math/data9` |
 | WSK-CONNEC-WSK-GAME | Word Study and Spelling | K | CONNECT GAME | 26 | WSK-GAME (session_01BjtXCR1YH1d1PoWju9GkT2) | WS4 | 2026-12-25 | `k-read/r21` `k-read/r22` `k-read/r23` `k-read/r24` `k-read/r25` `k-read/r26` `k-read/r27` `k-read/r28` `k-read/r29` `k-read/r30` `k-read/r31` `k-read/r32` `k-read/r33` `k-read/r34` `k-read/r35` `k-read/r36` `k-read/r37` `k-read/r38` `k-read/r39` `k-read/r40` `k-read/r41` `k-read/r42` `k-read/r43` `k-read/r44` `k-read/r45` `k-read/r46` |
@@ -123,8 +125,8 @@ Required: Math, Word Study and Spelling, Grammar, capitals and punctuation, Read
 | WS3-VERIFY | Word Study and Spelling | 3 | VERIFY (checks) | 28 | WS3 session_01MRZDZMAPpXnwDoENcex7qi | WS4 (fresh reviewer agent) | 2026-12-26 | `g3-words/ws1` `g3-words/ws2` `g3-words/ws3` `g3-words/ws4` `g3-words/ws5` `g3-words/ws6` `g3-words/ws7` `g3-words/ws8` `g3-words/ws9` `g3-words/ws10` `g3-words/ws11` `g3-words/ws12` `g3-words/ws13` `g3-words/ws14` `g3-words/ws15` `g3-words/ws16` `g3-words/ws17` `g3-words/ws18` `g3-words/ws19` `g3-words/ws20` `g3-words/ws21` `g3-words/ws22` `g3-words/ws23` `g3-words/ws24` `g3-words/ws25` `g3-words/ws26` `g3-words/ws27` `g3-words/ws28` |
 | WS4-VERIFY | Word Study and Spelling | 4 | VERIFY (checks) | 18 | WS4 session_016N866ut7J4quBHRzngUeSC | WS3 (fresh reviewer agent) | 2026-12-26 | `g4-words/ws1` `g4-words/ws2` `g4-words/ws3` `g4-words/ws4` `g4-words/ws5` `g4-words/ws6` `g4-words/ws7` `g4-words/ws8` `g4-words/ws9` `g4-words/ws10` `g4-words/ws11` `g4-words/ws12` `g4-words/ws13` `g4-words/ws14` `g4-words/ws23` `g4-words/ws24` `g4-words/ws26` `g4-words/ws28` |
 | WS4-VERIFY | Word Study and Spelling | 4 | VERIFY (look) | 10 | WS4 session_016N866ut7J4quBHRzngUeSC | WS3 (fresh reviewer agent) | 2026-12-27 | `g4-words/ws15` `g4-words/ws16` `g4-words/ws17` `g4-words/ws18` `g4-words/ws19` `g4-words/ws20` `g4-words/ws21` `g4-words/ws22` `g4-words/ws25` `g4-words/ws27` |
-| WS5-FIX-S1-FIX | Word Study and Spelling | 5 | FIX | 14 | S1-FIX (session_01BjtXCSm242N5Ftc7dM72 (new seat by MON 2026-12-22 03:42; taken 04:10; WS5-FIX g5-words ws1-ws14 with library scenes instead of waiting on order WS5-1; then math S1-only FIX batches of quiet seats, two-hour rule)) | WS6 | 2026-12-25 | `g5-words/ws1` `g5-words/ws2` `g5-words/ws3` `g5-words/ws4` `g5-words/ws5` `g5-words/ws6` `g5-words/ws7` `g5-words/ws8` `g5-words/ws9` `g5-words/ws10` `g5-words/ws11` `g5-words/ws12` `g5-words/ws13` `g5-words/ws14` |
 | WS5-VERIFY | Word Study and Spelling | 5 | VERIFY (checks) | 14 | WS5 session_01T5wrcjgr9cy41TZCzVnzJU | WS6 (fresh reviewer agent) | 2026-12-26 | `g5-words/ws15` `g5-words/ws16` `g5-words/ws17` `g5-words/ws18` `g5-words/ws19` `g5-words/ws20` `g5-words/ws21` `g5-words/ws22` `g5-words/ws23` `g5-words/ws24` `g5-words/ws25` `g5-words/ws26` `g5-words/ws27` `g5-words/ws28` |
+| WS5-VERIFY-S1-FIX | Word Study and Spelling | 5 | VERIFY (checks) | 14 | S1-FIX (session_01BjtXCSm242N5Ftc7dM72 (new seat by MON 2026-12-22 03:42; taken 04:10; WS5-FIX g5-words ws1-ws14 with library scenes instead of waiting on order WS5-1; then math S1-only FIX batches of quiet seats, two-hour rule)) | WS6 | 2026-12-26 | `g5-words/ws1` `g5-words/ws2` `g5-words/ws3` `g5-words/ws4` `g5-words/ws5` `g5-words/ws6` `g5-words/ws7` `g5-words/ws8` `g5-words/ws9` `g5-words/ws10` `g5-words/ws11` `g5-words/ws12` `g5-words/ws13` `g5-words/ws14` |
 | WS6-VERIFY | Word Study and Spelling | 6 | VERIFY (checks) | 16 | WS6 session_01T5wrckMiz7NRSEWdjMijBZ | WS5 (fresh reviewer agent) | 2026-12-26 | `g6-words/ws1` `g6-words/ws2` `g6-words/ws3` `g6-words/ws4` `g6-words/ws5` `g6-words/ws6` `g6-words/ws7` `g6-words/ws8` `g6-words/ws9` `g6-words/ws10` `g6-words/ws11` `g6-words/ws12` `g6-words/ws13` `g6-words/ws14` `g6-words/ws15` `g6-words/ws16` |
 | WS7-VERIFY | Word Study and Spelling | 7 | VERIFY (checks) | 14 | WS6 session_01T5wrckMiz7NRSEWdjMijBZ | WS5 (fresh reviewer agent) | 2026-12-26 | `g7-words/ws1` `g7-words/ws2` `g7-words/ws3` `g7-words/ws4` `g7-words/ws5` `g7-words/ws6` `g7-words/ws7` `g7-words/ws8` `g7-words/ws9` `g7-words/ws10` `g7-words/ws11` `g7-words/ws12` `g7-words/ws13` `g7-words/ws14` |
 | WS8-VERIFY | Word Study and Spelling | 8 | VERIFY (checks) | 12 | WS6 session_01T5wrckMiz7NRSEWdjMijBZ | WS5 (fresh reviewer agent) | 2026-12-26 | `g8-words/ws1` `g8-words/ws2` `g8-words/ws3` `g8-words/ws4` `g8-words/ws5` `g8-words/ws6` `g8-words/ws7` `g8-words/ws8` `g8-words/ws9` `g8-words/ws10` `g8-words/ws11` `g8-words/ws12` |
@@ -170,8 +172,8 @@ Required: Math, Word Study and Spelling, Grammar, capitals and punctuation, Read
 
 | Next step | Rungs |
 |---|---|
-| a person looks at 1366 and phone size | 392 |
-| fix the rules it fails | 186 |
+| a person looks at 1366 and phone size | 406 |
+| fix the rules it fails | 172 |
 | run the rules check (audit.py) | 103 |
 | move onto the shared stage (a reading/ page), then the rules check | 52 |
 | write and build the lesson | 47 |
@@ -602,20 +604,20 @@ Required: Math, Word Study and Spelling, Grammar, capitals and punctuation, Read
 
 | Code | Skill | Lesson | Built | Rules | Review | Game half | Pictures | Played | MONDAY | Why | Next step | Seat |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| WS.G5.U01 | Short Vowels | `/g5-words/ws1.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: Snowline | yes | yes (robot, 2026-12-21) | **FIX** | FAILS MISTAKES S1 (mistakes-baseline.json) | fix the rules it fails | WS5 |
-| WS.G5.U02 | Long Vowels | `/g5-words/ws2.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: Snowline | yes | yes (robot, 2026-12-21) | **FIX** | FAILS MISTAKES S1 (mistakes-baseline.json) | fix the rules it fails | WS5 |
-| WS.G5.U03 | Words with /uˉ /, /u̇/, and /ü/ | `/g5-words/ws3.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: Snowline | yes | yes (robot, 2026-12-21) | **FIX** | FAILS MISTAKES S1 (mistakes-baseline.json) | fix the rules it fails | WS5 |
-| WS.G5.U04 | r-Controlled Vowels | `/g5-words/ws4.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: Snowline | yes | yes (robot, 2026-12-21) | **FIX** | FAILS MISTAKES S1 (mistakes-baseline.json) | fix the rules it fails | WS5 |
-| WS.G5.U05 | r-Controlled Vowel /ûr/ | `/g5-words/ws5.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: Snowline | yes | yes (robot, 2026-12-21) | **FIX** | FAILS MISTAKES S1 (mistakes-baseline.json) | fix the rules it fails | WS5 |
-| WS.G5.U06 | Variant Vowel /ô/; Diphthongs /oi/, /ou/ | `/g5-words/ws6.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: Snowline | yes | yes (robot, 2026-12-21) | **FIX** | FAILS MISTAKES S1 (mistakes-baseline.json) | fix the rules it fails | WS5 |
-| WS.G5.U07 | Plurals | `/g5-words/ws7.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: Snowline | yes | yes (robot, 2026-12-21) | **FIX** | FAILS MISTAKES S1 (mistakes-baseline.json) | fix the rules it fails | WS5 |
-| WS.G5.U08 | Inflectional Endings | `/g5-words/ws8.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: Snowline | yes | yes (robot, 2026-12-21) | **FIX** | FAILS MISTAKES S1 (mistakes-baseline.json) | fix the rules it fails | WS5 |
-| WS.G5.U09 | Contractions | `/g5-words/ws9.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: Snowline | yes | yes (robot, 2026-12-21) | **FIX** | FAILS MISTAKES S1 (mistakes-baseline.json) | fix the rules it fails | WS5 |
-| WS.G5.U10 | Closed Syllables | `/g5-words/ws10.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: Snowline | yes | yes (robot, 2026-12-21) | **FIX** | FAILS MISTAKES S1 (mistakes-baseline.json) | fix the rules it fails | WS5 |
-| WS.G5.U11 | Open Syllables | `/g5-words/ws11.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: Snowline | yes | yes (robot, 2026-12-21) | **FIX** | FAILS MISTAKES S1 (mistakes-baseline.json) | fix the rules it fails | WS5 |
-| WS.G5.U12 | Open Syllables (V/V) | `/g5-words/ws12.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: Snowline | yes | yes (robot, 2026-12-21) | **FIX** | FAILS MISTAKES S1 (mistakes-baseline.json) | fix the rules it fails | WS5 |
-| WS.G5.U13 | Vowel Team Syllables | `/g5-words/ws13.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: Snowline | yes | yes (robot, 2026-12-21) | **FIX** | FAILS MISTAKES S1 (mistakes-baseline.json) | fix the rules it fails | WS5 |
-| WS.G5.U14 | Consonant + le Syllables | `/g5-words/ws14.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: Snowline | yes | yes (robot, 2026-12-21) | **FIX** | FAILS MISTAKES S1 (mistakes-baseline.json) | fix the rules it fails | WS5 |
+| WS.G5.U01 | Short Vowels | `/g5-words/ws1.html` | yes | meets | yes, none below 3 | yes: Snowline | yes | yes (robot, 2026-12-21) | **VERIFY (checks)** | play at dca802540 is stale | a person looks at 1366 and phone size | WS5 |
+| WS.G5.U02 | Long Vowels | `/g5-words/ws2.html` | yes | meets | yes, none below 3 | yes: Snowline | yes | yes (robot, 2026-12-21) | **VERIFY (checks)** | play at dca802540 is stale | a person looks at 1366 and phone size | WS5 |
+| WS.G5.U03 | Words with /uˉ /, /u̇/, and /ü/ | `/g5-words/ws3.html` | yes | meets | yes, none below 3 | yes: Snowline | yes | yes (robot, 2026-12-21) | **VERIFY (checks)** | play at dca802540 is stale | a person looks at 1366 and phone size | WS5 |
+| WS.G5.U04 | r-Controlled Vowels | `/g5-words/ws4.html` | yes | meets | yes, none below 3 | yes: Snowline | yes | yes (robot, 2026-12-21) | **VERIFY (checks)** | play at dca802540 is stale | a person looks at 1366 and phone size | WS5 |
+| WS.G5.U05 | r-Controlled Vowel /ûr/ | `/g5-words/ws5.html` | yes | meets | yes, none below 3 | yes: Snowline | yes | yes (robot, 2026-12-21) | **VERIFY (checks)** | play at dca802540 is stale | a person looks at 1366 and phone size | WS5 |
+| WS.G5.U06 | Variant Vowel /ô/; Diphthongs /oi/, /ou/ | `/g5-words/ws6.html` | yes | meets | yes, none below 3 | yes: Snowline | yes | yes (robot, 2026-12-21) | **VERIFY (checks)** | play at dca802540 is stale | a person looks at 1366 and phone size | WS5 |
+| WS.G5.U07 | Plurals | `/g5-words/ws7.html` | yes | meets | yes, none below 3 | yes: Snowline | yes | yes (robot, 2026-12-21) | **VERIFY (checks)** | play at dca802540 is stale | a person looks at 1366 and phone size | WS5 |
+| WS.G5.U08 | Inflectional Endings | `/g5-words/ws8.html` | yes | meets | yes, none below 3 | yes: Snowline | yes | yes (robot, 2026-12-21) | **VERIFY (checks)** | play at dca802540 is stale | a person looks at 1366 and phone size | WS5 |
+| WS.G5.U09 | Contractions | `/g5-words/ws9.html` | yes | meets | yes, none below 3 | yes: Snowline | yes | yes (robot, 2026-12-21) | **VERIFY (checks)** | play at dca802540 is stale | a person looks at 1366 and phone size | WS5 |
+| WS.G5.U10 | Closed Syllables | `/g5-words/ws10.html` | yes | meets | yes, none below 3 | yes: Snowline | yes | yes (robot, 2026-12-21) | **VERIFY (checks)** | play at dca802540 is stale | a person looks at 1366 and phone size | WS5 |
+| WS.G5.U11 | Open Syllables | `/g5-words/ws11.html` | yes | meets | yes, none below 3 | yes: Snowline | yes | yes (robot, 2026-12-21) | **VERIFY (checks)** | play at dca802540 is stale | a person looks at 1366 and phone size | WS5 |
+| WS.G5.U12 | Open Syllables (V/V) | `/g5-words/ws12.html` | yes | meets | yes, none below 3 | yes: Snowline | yes | yes (robot, 2026-12-21) | **VERIFY (checks)** | play at dca802540 is stale | a person looks at 1366 and phone size | WS5 |
+| WS.G5.U13 | Vowel Team Syllables | `/g5-words/ws13.html` | yes | meets | yes, none below 3 | yes: Snowline | yes | yes (robot, 2026-12-21) | **VERIFY (checks)** | play at dca802540 is stale | a person looks at 1366 and phone size | WS5 |
+| WS.G5.U14 | Consonant + le Syllables | `/g5-words/ws14.html` | yes | meets | yes, none below 3 | yes: Snowline | yes | yes (robot, 2026-12-21) | **VERIFY (checks)** | play at dca802540 is stale | a person looks at 1366 and phone size | WS5 |
 | WS.G5.U15 | r-Controlled Vowel Syllables | `/g5-words/ws15.html` | yes | meets | yes, none below 3 | yes: Snowline | yes | yes (robot, 2026-12-21) | **VERIFY (checks)** | play at dca802540 is stale | a person looks at 1366 and phone size | WS5 |
 | WS.G5.U16 | Words with Final /әl/ and /әn/ | `/g5-words/ws16.html` | yes | meets | yes, none below 3 | yes: Snowline | yes | yes (robot, 2026-12-21) | **VERIFY (checks)** | play at dca802540 is stale | a person looks at 1366 and phone size | WS5 |
 | WS.G5.U17 | Prefixes | `/g5-words/ws17.html` | yes | meets | yes, none below 3 | yes: Snowline | yes | yes (robot, 2026-12-21) | **VERIFY (checks)** | play at dca802540 is stale | a person looks at 1366 and phone size | WS5 |

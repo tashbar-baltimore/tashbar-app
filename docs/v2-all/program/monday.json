@@ -107,6 +107,12 @@
  },
  "split": [
   {
+   "sn": "Math",
+   "re": "^(g8-math/(exp9|line9|nonlin9|real9|root9|slope9)|g7-math/(circ8|dec8|geo8)|g6-math/(dec7|gcf7))$",
+   "seat": "S1-FIX",
+   "why": "S1-FIX 2026-12-22 04:30: the 11 L-68 lessons failing only S1; L-68 quiet since 2026-12-21 15:37 (two-hour rule)"
+  },
+  {
    "sn": "Reading comprehension",
    "re": "^reading/r[78]-[0-9]+$",
    "seat": "RD-BUILD-78",
