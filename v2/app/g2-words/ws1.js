@@ -59,7 +59,7 @@ WSU({
 "has": "owns it now",
 "six": "five and one",
 "wag": "to move back and forth",
-"bad": "not fine"
+"bad": "not right"
 },
 "RHY": [
 [

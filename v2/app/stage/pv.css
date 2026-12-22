@@ -101,6 +101,7 @@
 .story img{width:110px;height:110px;object-fit:cover;border-radius:14px;flex:none}main .story p,.story p{margin:4px 0;font-size:28px !important;line-height:1.35;font-weight:600}
 .story b{color:#b5651d}.story.shop{width:fit-content;margin:4px auto;padding:6px 14px}.story.shop img{width:84px;height:84px}.story.shop .price b{font-size:34px}.opbtns{display:flex;gap:12px;justify-content:center;margin:8px 0}.opbtns .pk{font-size:26px;min-width:200px}
 @media (max-width:600px){.story img{width:70px;height:70px}main .story p,.story p{font-size:22px !important}.opbtns .pk{min-width:0;flex:1;white-space:nowrap;padding-left:8px;padding-right:8px;font-size:21px}}
+.pv-task .opbtns .pk{min-width:0;flex:1 1 0;padding-left:8px;padding-right:8px}   /* a scene lesson's narrow task column: the four sign buttons fit (G4-FIX 2026-12-22, mul5b review2 at 1366) */
 .sortcards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:8px 0}.sortcards .card{font-size:20px;padding:12px;min-height:70px}
 .sortbins{display:grid;grid-template-columns:1fr 1fr;gap:12px}.bin{display:block !important;background:#fff8e6;border:4px dashed #d9b46a;border-radius:18px;min-height:110px;padding:8px;font:inherit;cursor:pointer;text-align:left}
 .bin b{display:block;font-size:26px;text-align:center}.bin i{display:block;font-style:normal;font-size:16px;background:#fff;border-radius:8px;padding:3px 8px;margin:4px 0}
@@ -629,3 +630,9 @@ button.pv-cpc:hover,button.pv-cpc:focus{background:rgba(255,231,168,.35)}
 .pv-note li.new{animation:pvnote .8s ease-out}
 @keyframes pvnote{from{background:#ffe27a;transform:scale(1.08)}to{background:transparent;transform:none}}
 @media (max-width:999px),(orientation:portrait){.pv-note{width:40%}.pv-note li{font-size:8.2cqw}}
+/* the rounding line on a board in the scene (pv.js kind 'round' with it.box; L23-G3 2026-12-22) */
+.pv-rboard{position:absolute;box-sizing:border-box;background:rgba(255,248,232,.94);border:3px solid #b98a4e;border-radius:14px;box-shadow:0 4px 10px rgba(0,0,0,.3);display:flex;align-items:center}
+.pv-rboard{min-height:128px}.pv-rboard .rline{flex:1;margin:4px 40px 0;height:118px}.pv-rboard .rt b{font-size:20px}
+@media (max-width:600px){.pv-rboard{min-height:122px}.pv-rboard .rline{margin:2px 30px 0;height:116px}.pv-rboard .rt b{font-size:16px}.pv-rboard .rhalf span{font-size:12px}.pv-rboard .rdot span{font-size:18px}}
+.pv-rboard.tboard{flex-direction:column;justify-content:center;gap:2px;padding:6px 4px}.tboard .tplan{gap:4px}.tboard .trow{font-size:26px;padding:3px 10px}.tboard .topbs{margin:4px 0 0}.tboard .topb{font-size:28px;min-width:58px;padding:2px 0}
+@media (max-width:600px){.tboard .trow{font-size:19px;gap:4px;padding:2px 6px}.tboard .tlab{width:40px;font-size:11px}.tboard .tn,.tboard .top{min-width:26px}.tboard .topb{font-size:22px;min-width:46px}}
