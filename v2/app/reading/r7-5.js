@@ -80,7 +80,7 @@ GRU({
     B('Who lost the key?', 'Build a question.', 'A question word first: <b>Who lost the key?</b>', ['the'])
   ],
   L2: [
-    P('Why did Yehuda ask which way Reb Shimon walked?', CH[2], ['The key may have fallen on the way.', 'Yehuda wanted to buy some rolls.', 'Yehuda forgot the way to the shul.'], 0, 'Put clues together: <b>the key may have fallen on the way</b> home.'),
+    P('Why did Yehuda ask about the way home?', CH[2], ['The key may have fallen on the way.', 'Yehuda wanted to buy some rolls.', 'Yehuda forgot the way to the shul.'], 0, 'Put clues together: <b>the key may have fallen on the way</b> home.'),
     P(RH, ST('Who found the key?', CH[4]), RA, 0, 'One line says it: <b>the baker</b> found it in the snow.'),
     So(RQ, BINS, [['Why did the men wait in the cold?', 1], ['What did the baker find?', 0], ['Where did the men wait?', 0], ['Why did the boys run to the bakery?', 1]], 'Right there: <b>the key, on the steps</b>. Think: <b>the shul was locked; the key might be there</b>.', { show: '<p class="spsent">' + CH[1] + '</p>' }),
     B('Did the key fall at the bakery?', 'Build Yehuda\'s question.', 'Yehuda wonders: <b>did the key fall at the bakery?</b>', ['when'])
