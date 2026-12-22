@@ -118,7 +118,7 @@ const MID = [['cat', 'cat'], ['pot', 'pot'], ['sun', 'sun'], ['net', 'net'], ['m
 const mid = {
   world(G) { const W = scenery(G, 'garden'); G.board = shelf(G.S, -2.8, 2.8, -1.2, 1.2, 0xC98A4B, 1.2); G.view(VIEW); G.mendyAt = { wide: [-5.1, 0.4, 0.8], narrow: [-1.6, 4.9, 0.4] }; return W; },
   async play(G) {
-    const S = G.S, n = () => G.narrow(); G.rounds(MID.length); await G.say('Every word here lost its middle sound.', 'Listen, then put it back.');
+    const S = G.S, n = () => G.narrow(); G.rounds(MID.length); await G.say('Each word needs its middle sound.', 'Listen. Then put it in.');
     for (const [ri, [w, p]] of MID.entries()) {
       G.newRound(); const T = toks(w), sp = () => n() ? 0.95 : 1.25, at = i => () => V((i - 1) * sp(), n() ? 2.0 : 1.95, -1.0);
       const pic = G.item(p, () => n() ? V(0, 3.4, -1.0) : V(3.6, 2.4, -1.0), { size: n() ? 0.8 : 1.0 });
@@ -164,7 +164,7 @@ const boxes = {
         if (c === need) { await G.right(bx(need - 1), cap(say(w === 'jump' ? 'jump' : w)) + '. ' + (need === 4 ? 'Four' : 'Three') + ' sounds!'); break; }
         tokens.splice(0).forEach(t => S.scene.remove(t)); c = 0; setExp(); await G.wrong(['Let\'s say it slowly.', sounds(w), 'One chip for each sound.']); }
       el.removeEventListener('pointerdown', down); removeEventListener('pointerup', up);
-      tokens.forEach(t => S.scene.remove(t)); S.scene.remove(pile); await pic.remove();
+      tokens.forEach(t => S.scene.remove(t)); S.scene.remove(pile); pic.placed = true; await pic.moveTo(n() ? V(-1.6 + wi * 0.62, 4.5, -1.6) : V(-4.2 + wi * 1.0, 3.9, -2.0), 350); pic.size *= 0.55;   /* every word he finishes joins the row on top */
     }
     await G.done('You hear every sound!');
   } };
@@ -215,7 +215,7 @@ const things = {
       const a = G.item('cat', () => n() ? V(0, 3.2, 1.0) : V(0, 3.0, 0.4), { size: 0.9 }); await G.say('Watch me. A cat. A cat is a thing.'); await G.trail(a.obj.position, to[0]()); a.placed = true; await a.moveTo(lab(0)(), 350); a.size *= 0.7; a.at = lab(0);
       const b = G.item('jumping', () => n() ? V(0, 3.2, 1.0) : V(0, 3.0, 0.4), { size: 0.9 }); await G.say('Jumping. Jumping is something we do.'); await G.trail(b.obj.position, to[1]()); b.placed = true; await b.moveTo(lab(1)(), 350); b.size *= 0.7; b.at = lab(1);
       const lay0 = G.W.layout; G.W.layout = () => { lay0(); a.obj.position.copy(lab(0)()); b.obj.position.copy(lab(1)()); }; await G.say('Now you!'); }
-    const set = THINGS.filter(([w]) => w !== 'cat' && w !== 'jumping').concat([['sun', 0], ['kicking', 1]]);
+    const set = THINGS.filter(([w]) => w !== 'cat' && w !== 'jumping').concat([['drum', 0], ['kicking', 1]]);
     G.rounds(set.length);
     for (const [w, gi] of shuffle(set)) {
       G.newRound(); const it = G.item(w, () => n() ? V(0, 3.2, 1.0) : V(0, 3.0, 0.4), { size: n() ? 0.85 : 1.0, drag: true }); await G.wait(250); await it.say();
@@ -246,7 +246,7 @@ const sh = {
   } };
 
 /* =========================================================== K-R45 the story path: read it, tap its picture =========================================================== */
-const STORY2 = [['Eli can dig.', 'digging'], ['He sees a bug.', 'bug'], ['The bug is on a web.', 'web'], ['Eli gets a jar.', 'jar'], ['The hen has eggs.', 'eggs']];
+const STORY2 = [['Eli can dig.', 'digging'], ['The bug is on a web.', 'web'], ['Eli gets a jar.', 'jar'], ['The hen has eggs.', 'eggs']];   /* the bug picture (a ladybug) is a two-name picture: never an answer or a choice */
 function sentenceRow(G, text, at, k) { const S = G.S, g = new THREE.Group(), ws = text.replace(/\.$/, '').split(' '); let x = 0; const parts = [];
   ws.forEach((w, i) => { const t = wordTiles(w + (i === ws.length - 1 ? '' : ''), 0.42), wd = toks(w).length * 0.42 * 1.3; t.position.x = x + wd / 2; x += wd + 0.42; g.add(t); parts.push({ w, t, wd }); });
   const tot = x - 0.42; g.children.forEach(c => c.position.x -= tot / 2); const dot = new THREE.Mesh(new THREE.SphereGeometry(0.07, 12, 8), toon(0x2E6BE6)); dot.position.set(tot / 2 + 0.12, -0.24, 0); g.add(dot);
@@ -262,7 +262,7 @@ const story2 = {
       const good = its[ps.indexOf(p)];
       if (ri === 0) await G.say('Read it with your finger, from left to right.');
       G.hint(async () => { await G.say('Let\'s read it together.', text); good.glow(true); });
-      await tapOne(G, its, good, async it => { await it.say(); await G.wrong(['Read it again. Does it say ' + say(it.name) + '?'], it); });
+      await tapOne(G, its, good, async it => { await it.say(); await G.wrong(['Read it again. Look at each word.'], it); });
       await G.right(good.obj.position, text);
       S.scene.remove(row.g); strip.push(p); good.placed = true; const sx = strip.length - 1; await good.moveTo(n() ? V(-1.6 + sx * 0.8, 4.6, -1.6) : V(-4.6 + sx * 1.1, 4.1, -2.2), 350); good.size *= 0.55;
       await Promise.all(its.filter(i => i !== good).map(i => i.remove(150)));
@@ -308,7 +308,7 @@ const notHeart = ['it', 'he', 'so', 'at', 'sit', 'ten'];
 export const GAMES = { abc, caps, mid,
   read: slide(['cat', 'map', 'pot', 'web', 'van', 'fox'], 'Read the words on the slide!', { cat: 'map', map: 'pot', pot: 'cat', web: 'van', van: 'fox', fox: 'web' }),
   boxes,
-  heart: hunt('peek', { ch: 't', key: 'star', mode: 'word', target: true, yes: ['the', 'is', 'to', 'see'], no: notHeart, ask: w => ['Find the word ' + w + '.'], pal: 'morning' }),
+  heart: hunt('peek', { ch: 't', key: 'star', mode: 'word', target: true, n: 5, yes: ['the', 'I', 'is', 'to', 'see'], no: notHeart, ask: w => ['Find the word ' + w + '.'], pal: 'morning' }),
   heart2: hunt('kite', { ch: 't', key: 'kite', mode: 'word', target: true, n: 4, yes: ['and', 'my', 'we', 'go', 'like', 'you'], no: [], ask: w => ['Swipe up ' + w + '.'], pal: 'meadow' }),
   mix: hunt('arm', { ch: 't', key: 'octopus', mode: 'word', target: true, n: 4, yes: ['cat', 'sun', 'the', 'see', 'and', 'like'], no: [], ask: w => ['Find ' + w + '.'], pal: 'pond' }),
   sent, things, sh, story, story2, story3 };

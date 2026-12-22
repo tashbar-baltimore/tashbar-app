@@ -13,15 +13,16 @@ import { hunt } from './hunts.js';
 import { slide, PIC } from './u2.js';
 import { notWords } from './picks.js';
 
+const K = 'satpinmdgockeurhbf';   /* letters taught before K-R26 (k-read mk.js known) */
 export const ORDER = ['l-hunt', 'j-hunt', 'v-hunt', 'w-hunt', 'y-hunt', 'z-hunt', 'slide'];
 export const TITLES = { 'l-hunt': 'Word Kites', 'j-hunt': 'Dig and Keep', 'v-hunt': 'Peek-a-Boo', 'w-hunt': 'The Long Arm', 'y-hunt': 'Mystery Eggs', 'z-hunt': 'Word Kites', slide: 'The Word Slide' };
 Object.assign(PIC, { fox: 'fox' });
 export const GAMES = {
-  'l-hunt': hunt('kite', { ch: 'l', key: 'lock', mode: 'word', yes: ['lip', 'lid', 'log'], no: notWords('l'), pal: 'meadow' }),
-  'j-hunt': hunt('dig', { ch: 'j', key: 'jar', mode: 'word', yes: ['jam', 'jet', 'jug'], no: notWords('j'), pal: 'hills' }),
-  'v-hunt': hunt('peek', { ch: 'v', key: 'van', mode: 'word', yes: ['van', 'vet', 'vat'], no: notWords('v'), pal: 'garden' }),
-  'w-hunt': hunt('arm', { ch: 'w', key: 'web', mode: 'word', yes: ['wet', 'win', 'wig'], no: notWords('w'), pal: 'pond' }),
-  'y-hunt': hunt('eggs', { ch: 'y', key: 'yarn', mode: 'word', yes: ['yes', 'yum', 'yam'], no: notWords('y'), pal: 'golden' }),
-  'z-hunt': hunt('kite', { ch: 'z', key: 'zebra', mode: 'word', yes: ['zip', 'zap', 'zag'], no: notWords('z'), pal: 'sunset' }),
+  'l-hunt': hunt('kite', { ch: 'l', key: 'lock', mode: 'word', yes: ['lip', 'lid', 'log'], no: notWords('l', K + 'l'), pal: 'meadow' }),
+  'j-hunt': hunt('dig', { ch: 'j', key: 'jar', mode: 'word', yes: ['jam', 'jet', 'jug'], no: notWords('j', K + 'lj'), pal: 'hills' }),
+  'v-hunt': hunt('peek', { ch: 'v', key: 'van', mode: 'word', yes: ['van', 'vet', 'vat'], no: notWords('v', K + 'ljv'), pal: 'garden' }),
+  'w-hunt': hunt('arm', { ch: 'w', key: 'web', mode: 'word', yes: ['wet', 'win', 'wig'], no: notWords('w', K + 'ljvw'), pal: 'pond' }),
+  'y-hunt': hunt('eggs', { ch: 'y', key: 'yarn', mode: 'word', yes: ['yes', 'yum', 'yam'], no: notWords('y', K + 'ljvwy'), pal: 'golden' }),
+  'z-hunt': hunt('kite', { ch: 'z', key: 'zebra', mode: 'word', yes: ['zip', 'zap', 'zag'], no: notWords('z', K + 'ljvwyz'), pal: 'sunset' }),
   slide: slide(['box', 'fox', 'six', 'mix', 'quit', 'quiz'], 'Two new letters on the word slide!', 'sun')
 };
