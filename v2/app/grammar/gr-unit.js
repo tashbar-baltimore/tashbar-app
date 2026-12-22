@@ -64,7 +64,8 @@
     if (o.kind === 'pick' && !o.keep && Array.isArray(o.opts) && o.opts.length >= 3 && typeof o.right === 'number') { var r = o.opts[o.right], sh = PV.shuf(o.opts.slice()); o.right = sh.indexOf(r); o.opts = sh; o._sh = true; }   /* MISTAKES 3c: a 3-choice pick never keeps its right answer in one place */
     return gapify(o); };
   /* draw from a pool without repeats until it runs out */
-  var bag = function (pool) { var left = []; return function () { if (!left.length) left = PV.shuf(pool.map(function (_, i) { return i; })); return copy(pool[left.pop()]); }; };
+  var mix = function (o) { if (o.kind === 'findall' && !o.inline && !o.keep && Array.isArray(o.cards)) o.cards = PV.shuf(o.cards); return o; };   /* GR-FIX 2026-12-22: in practice and the check the cards of a 'tap every ...' come in a new order (never the right ones first); a story's own lines keep theirs */
+  var bag = function (pool) { var left = []; return function () { if (!left.length) left = PV.shuf(pool.map(function (_, i) { return i; })); return mix(copy(pool[left.pop()])); }; };
 
   window.GRU = function (C) {
     GAP = C.gap !== false && C.scene !== false;   /* GR-FIX 2026-12-22: on in every lesson now that every lesson has its scene; gap: false keeps the picks */
@@ -117,7 +118,7 @@
     } });
     if (!C.short) S.push({ id: 'mixed', sec: 'mixed', label: 'Mixed review', run: function (sc) { var m = C.mixed; seq(sc, [L[1](), m[0], L[2](), m[1], m[2]], 'Mixed review', '#2c6aad', PV.go); } });   /* today's skill twice, earlier lessons three times (review 1) */
     var stars = 1, ck = PV.shuf(C.check.map(function (_, i) { return i; })), set = 0;
-    var checkSet = function () { var a = ck.slice((set % 2) * 6, (set % 2) * 6 + 6); set++; return a.map(function (i) { var c = copy(C.check[i]); delete c.hint; return c; }); };
+    var checkSet = function () { var a = ck.slice((set % 2) * 6, (set % 2) * 6 + 6); set++; return a.map(function (i) { var c = mix(copy(C.check[i])); delete c.hint; return c; }); };
     S.push({ id: 'check', sec: 'check', label: 'Check', run: function (sc) {
       PV.show(sc, STAGE.say('Now the <em>check</em>. No hints.') + '<p style="font-size:22px">6 questions. Get 5 right to pass.</p>');
       PV.next('Start', function () { PV.check(sc, checkSet, function (st) { stars = st; PV.go(); }); });

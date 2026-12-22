@@ -45,13 +45,13 @@ GRU({
     B('Zeidy lives in Miami, Florida.', 'Build it with a comma.', 'City, comma, state: <b>Miami, Florida</b>.', [','], { show: S('Zeidy lives in Miami Florida.'), hint: 'Put the comma after the city.' })
   ],
   levels: ['Level 1: places and letter parts', 'Level 2: which is right?', 'Level 3: write it with commas'],
-  L1: [
-    P(WH, 'Dallas Texas', ['Dallas Texas,', 'Dallas, Texas', ',Dallas Texas'], 1, 'Between the city and the state: <b>Dallas, Texas</b>.'),
-    P(WH, 'Dear Naftali', ['Dear Naftali,', 'Dear, Naftali', ',Dear Naftali'], 0, 'After the greeting: <b>Dear Naftali,</b>'),
-    P(PART, sh('Your friend,'), LP, 1, 'It says goodbye. It is <b>the closing</b>.'),
-    P(PART, sh('Dear Chaim,'), LP, 0, 'It says hello. It is <b>the greeting</b>.'),
+  L1: [   /* GR-FIX 2026-12-22 (S1): he puts the comma in (builds the line) or taps the parts of the letter, instead of picking a label */
+    B('Dallas, Texas', 'Put the comma in. Build it.', 'Between the city and the state: <b>Dallas, Texas</b>.', [], { low: false, show: '<p class="spsent">Dallas Texas</p>' }),
+    B('Dear Naftali,', 'Put the comma in. Build it.', 'After the greeting: <b>Dear Naftali,</b>', [], { low: false, show: '<p class="spsent">Dear Naftali</p>' }),
+    F('Tap every closing.', ['Your friend,', 'Dear Chaim,', 'June 9, 2026', 'Love,', 'Dear Abba,'], ['Your friend,', 'Love,'], 'They say goodbye: <b>Your friend,</b> and <b>Love,</b> are closings. <b>Dear Chaim,</b> says hello (the greeting). <b>June 9, 2026</b> is the date.'),
+    F('Tap every greeting.', ['Dear Chaim,', 'Your friend,', 'Dear Zeidy,', 'May 3, 2026', 'Love,'], ['Dear Chaim,', 'Dear Zeidy,'], 'They say hello: <b>Dear Chaim,</b> and <b>Dear Zeidy,</b> are greetings.'),
     P(PART, sh('June 9, 2026'), LP, 2, 'A month, a day and a year: <b>the date</b>.'),
-    P(WH, 'Miami Florida', [',Miami Florida', 'Miami Florida,', 'Miami, Florida'], 2, 'Between the city and the state: <b>Miami, Florida</b>.')
+    B('Miami, Florida', 'Put the comma in. Build it.', 'Between the city and the state: <b>Miami, Florida</b>.', [], { low: false, show: '<p class="spsent">Miami Florida</p>' })
   ],
   L2: [
     P('Which closing is written right?', '', ['Your friend,', 'Your, friend', ',Your friend'], 0, 'The comma comes after the closing: <b>Your friend,</b>'),

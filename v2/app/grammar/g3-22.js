@@ -45,13 +45,13 @@ GRU({
     Sp('halves', SPL, 'Eli cut the plums into ___.', 'Half ends in f: <b>halves</b>.', { hint: 'half, f turns to v, then es.' })
   ],
   levels: ['Level 1: which way?', 'Level 2: pick the plural', 'Level 3: spell it'],
-  L1: [
-    P(DO('wolf'), '', [ES, VES, S1], 1, 'Wolf ends in f: <b>wolves</b>.'),
-    P(DO('box'), '', [ES, S1, VES], 0, 'Box ends in x: <b>boxes</b>.'),
-    P(DO('bun'), '', [VES, IES, S1], 2, 'Bun ends in n: just add s. <b>Buns</b>.'),
-    P(DO('puppy'), '', [S1, IES, ES], 1, 'P before y: <b>puppies</b>.'),
-    P(DO('knife'), '', [IES, S1, VES], 2, 'Knife ends in fe: <b>knives</b>.'),
-    P(DO('lunch'), '', [ES, VES, IES], 0, 'Lunch ends in ch: <b>lunches</b>.')
+  L1: [   /* GR-FIX 2026-12-22 (S1): he sorts the words by how they make the plural, or spells the plural, instead of picking a rule */
+    So('How does it make the plural? Sort the words.', [ES, VES, S1], [['box', 0], ['wolf', 1], ['bun', 2]], 'Box ends in x: <b>boxes</b>. Wolf ends in f: <b>wolves</b>. Bun: just add s, <b>buns</b>.'),
+    So('How does it make the plural? Sort the words.', [IES, ES, VES], [['puppy', 0], ['lunch', 1], ['knife', 2]], 'P before y: <b>puppies</b>. Lunch ends in ch: <b>lunches</b>. Knife ends in fe: <b>knives</b>.'),
+    So('How does it make the plural? Sort the words.', [S1, IES, VES], [['day', 0], ['berry', 1], ['leaf', 2]], 'A before y: just add s, <b>days</b>. R before y: <b>berries</b>. Leaf ends in f: <b>leaves</b>.'),
+    So('How does it make the plural? Sort the words.', [ES, S1, IES], [['dish', 0], ['plum', 1], ['baby', 2]], 'Dish ends in sh: <b>dishes</b>. Plum: just add s, <b>plums</b>. B before y: <b>babies</b>.'),
+    Sp('boxes', SPL, 'We packed the plums in ___.', 'Box ends in x: add es, <b>boxes</b>.'),
+    Sp('knives', SPL, 'Abba washed the ___.', 'Knife ends in fe: change it to ves, <b>knives</b>.')
   ],
   L2: [
     P(PL('half'), '', ['halfs', 'halves', 'halfes'], 1, 'Half ends in f: <b>halves</b>.'),
