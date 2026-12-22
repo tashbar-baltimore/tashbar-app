@@ -1,0 +1,86 @@
+{
+ "game": "yard",
+ "chapter": "G-YARD upgrade (8eac4d116: fireworks over the Stone Gate at 3/6/10 in a row, the builders' dust poof at 5 and 10, a volley when the keystone goes in or a finale is won, on stage/gfx-kit.js; Calm cuts it)",
+ "reviewer": "fresh (did not build it): REV-G-YARD, session_01MRZDZHk8im3V1Ht77Q2AZP (the G-CART seat)",
+ "date": "2026-12-22",
+ "branch": "claude/v2-all",
+ "commit": "5f7a2c14 (contains G-YARD 8eac4d116)",
+ "how": "Bank: node v2/tests/yard.js (YARD_ONLY=play:K1,C2): order 78 levels, bank 8549 items (keys, judge, help, choices), trades, K3 390, K1 and C2 at 390 with a miss: all ok, no page errors. Played as a boy (headless SwiftShader, NOT a Chromebook) K1 at 1366x768 (7 right in a row), K1 at 390x844 (6 in a row) and K1 in Calm (reduced motion, ?calm=1), every answer from YARDBANK.judge; pictures at 3, 5 and 6 in a row. The Gate Raising finale (W.party) was not reached in my runs: not seen, not scored.",
+ "wrong_answers": {
+  "count": 0,
+  "examples": [],
+  "note": "Nothing in the bank, answers, timing or pay changed (diff: world.js + 3 calls in game.js); the bank test re-checks all 8549 items."
+ },
+ "ingredients": {
+  "1": {
+   "score": 4,
+   "why": "Unchanged: the Stone Gate for the family's new quarter, Reb Avraham's orders; clear for a Kindergarten boy."
+  },
+  "2": {
+   "score": 4,
+   "why": "Unchanged pace: the next order is ready quickly, rush orders and finales. The upgrade adds no new tension (nothing a 5-year-old can feel at risk); fine for the age, but section 2 'age-right danger' is not touched."
+  },
+  "3": {
+   "score": 3,
+   "why": "The fireworks do not read as fireworks: each spark is about 0.75 world units in a scene where a man is about 2 units tall, so 46 sparks make soft solid blobs (an orange/blue smear behind the blocks at 1366, a big red blob at the left edge at 390). This is the kit's shader size, the same on any GPU, not only SwiftShader. They also burst low, between the gate posts and up behind the order card."
+  },
+  "4": {
+   "score": 4,
+   "why": "Library pictures and models as before; the kit draws only light and dust (RULES 17 kept)."
+  },
+  "5": {
+   "score": 4,
+   "why": "Unchanged: the crane answers his load at once; tricks on fast loads."
+  },
+  "6": {
+   "score": 4,
+   "why": "Unchanged miss flow (ghost pieces, +n marks, a short line, How to do it); the test's miss rounds pass."
+  },
+  "7": {
+   "score": 4,
+   "why": "Rush orders, dusk finales, the cart, the mule, the cornerstone; the bursts add a milestone moment."
+  },
+  "8": {
+   "score": 4,
+   "why": "Gate stones bar, in-a-row pill, money jar (preview); fireworks at 3, 6 and 10 now mark the streak in the world."
+  },
+  "9": {
+   "score": 3,
+   "why": "Not heard (headless). The bursts add no sound of their own; the streak chime was there before."
+  }
+ },
+ "section2": {
+  "humor": {
+   "score": 3,
+   "why": "The dust poof at 5 and 10 is small and thin (the kit keeps dust from hiding things) and the builders' wobble is hard to see; a 5-year-old will likely miss the joke."
+  },
+  "danger": {
+   "score": 3,
+   "why": "No change; nothing at stake in the world beyond the order (fine for Kindergarten, not raised)."
+  },
+  "suspense": {
+   "score": 4,
+   "why": "Unchanged finales with the prize coming closer each right order."
+  },
+  "feel": {
+   "score": 3,
+   "why": "At 6 in a row three texts stack on top of each other in the middle of the yard (the chizuk line 'You really know this now!' / '6 in a row. Wow!', the streak banner 'On fire!', and the trick name 'Twirl!' / 'Crane swing!'), plus the firework blobs: busy, not a clean reward moment. The stacking was there before; the burst adds to it."
+  },
+  "words": {
+   "score": 4,
+   "why": "No new words (the poof is wordless). 'On fire!' is a figure of speech a K boy may take literally next to the orange blob."
+  }
+ },
+ "must_fix": [
+  "Fireworks read as blobs (world.js burst/party with gfx-kit fireworks): in the yard's scale the sparks are too big. Pass a smaller spark size for this scene (e.g. a scale option on FX.fireworks, or call it with fewer, smaller sparks), and burst higher in the sky above the gate (clear of the order card at 1366 and of the screen edge at 390), so he sees rings of sparkles, not coloured smears.",
+  "One reward text at a time at a streak milestone: at 6 in a row the chizuk line, the streak banner and the trick name sit on top of each other (seen at 1366, 390 and Calm). Show the fireworks plus one line; drop or delay the others."
+ ],
+ "nice_to_have": [
+  "Make the dust-poof joke visible: a bigger, slower cloud and a clear wobble or a hat that pops up, so a 5-year-old laughs.",
+  "A short pop or whistle sound with each firework (library sfx).",
+  "Calm: the trick name ('Crane swing!') still shows; fine, but check it is wanted.",
+  "Measure the fireworks on a real Chromebook (700-point pool is one draw call; should be cheap)."
+ ],
+ "ships": true,
+ "ship_rule": "0 wrong answers, no score below 3: ships by the rule; the 2 must-fix go in the builder's next commit."
+}

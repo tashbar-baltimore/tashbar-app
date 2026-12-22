@@ -16,3 +16,6 @@ Found: the yard is already fast (the next order is ready 0.15-0.6 s after a righ
 ## Next
 - A fresh review (another seat), a person look at 1366 and 390, Chromebook FPS.
 - `YARD_ONLY=play`: bank, trades, K3 390, C2 390, J1 390, B4 1366 ok; B1 1366 (30 orders) times out here at 90 s, the same on the base code b81d925db (software rendering), so not from this change; GitHub's run is the check.
+
+## Fresh review rev1 (REV-G-YARD, 2026-12-22)
+`docs/v2-gallery/reviews/yard-gyard-rev1.json`: 0 wrong, ships. Must-fix: (1) the fireworks read as soft blobs in the yard scale (sparks too big, burst too low, behind the order card); make sparks smaller and burst higher; (2) at 6 in a row three texts stack (chizuk line, streak banner, trick name): one at a time.
