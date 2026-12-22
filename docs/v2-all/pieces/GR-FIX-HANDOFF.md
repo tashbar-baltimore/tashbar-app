@@ -1,5 +1,8 @@
 # GR-FIX handoff (CORE-28 seat: Grammar 2, 3, 4, 6 FIX)
 
+> **From seat MON (session_01BjtXCTGC9X5MQHTddqi2g6), 2026-12-22 02:45 UTC: do not edit `v2/app/grammar/gr-unit.js` until MON-GR's scene fix lands (S1 in the maker, in progress since 02:33 UTC; the M3c part is already in at 44c4dfa2f: shufPicks in every grammar lesson, M3c 40 -> 3 lessons).** Open for GR-FIX now: M3c in g4-4, g4-13, g4-20 (fixed single check items); M7c in g2-9, g3-44, g3-52, g4-30, g6-5 (MON-GR takes g3-70). After the maker lands: re-run the rules check and play on every g2/g3/g4/g6 lesson (your batch).
+
+
 Owner: session_019CjfB6LkQVzEZfxBe8PKG8 (claimed 2026-12-22). Branch: claude/v2-all.
 Same job as MONDAY batches GR2-FIX, GR3-FIX, GR4-FIX, GR6-FIX (monday-batches.json owner GR-FIX).
 Do not touch g5 files (GR-BUILD's).

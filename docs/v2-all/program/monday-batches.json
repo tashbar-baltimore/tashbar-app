@@ -9,8 +9,8 @@
    "g0-math/miss",
    "g0-math/more"
   ],
-  "owner": "L-K1",
-  "rev": "L-23",
+  "owner": "L-K1 session_01XZmJ1f9wT8uuWy1pRr3bZT",
+  "rev": "L-23 (fresh reviewer agent)",
   "due": "2026-12-25"
  },
  {
@@ -42,8 +42,8 @@
    "g0-math/where",
    "g0-math/count"
   ],
-  "owner": "L-K1",
-  "rev": "L-23",
+  "owner": "L-K1 session_01XZmJ1f9wT8uuWy1pRr3bZT",
+  "rev": "L-23 (fresh reviewer agent)",
   "due": "2026-12-26"
  },
  {
@@ -79,8 +79,8 @@
    "g1-math/half",
    "g1-math/graph"
   ],
-  "owner": "L-K1",
-  "rev": "L-23",
+  "owner": "L-K1 session_01XZmJ1f9wT8uuWy1pRr3bZT",
+  "rev": "L-23 (fresh reviewer agent)",
   "due": "2026-12-26"
  },
  {
@@ -92,8 +92,8 @@
   "ids": [
    "g1-math/frev"
   ],
-  "owner": "L-K1",
-  "rev": "L-23",
+  "owner": "L-K1 session_01XZmJ1f9wT8uuWy1pRr3bZT",
+  "rev": "L-23 (fresh reviewer agent)",
   "due": "2026-12-27"
  },
  {
@@ -132,8 +132,8 @@
    "g2-math/times0",
    "g2-math/share0"
   ],
-  "owner": "L-23",
-  "rev": "L-45",
+  "owner": "L-23 session_019CjfB7V7iMvuKUk3MgxuAE",
+  "rev": "L-K1 (fresh reviewer agent)",
   "due": "2026-12-26"
  },
  {
@@ -145,8 +145,8 @@
   "ids": [
    "g3-math/meas3a"
   ],
-  "owner": "L-23",
-  "rev": "L-45",
+  "owner": "L-23 session_019CjfB7V7iMvuKUk3MgxuAE",
+  "rev": "L-K1 (fresh reviewer agent)",
   "due": "2026-12-25"
  },
  {
@@ -171,8 +171,8 @@
    "g3-math/geo3",
    "g3-math/dec3"
   ],
-  "owner": "L-23",
-  "rev": "L-45",
+  "owner": "L-23 session_019CjfB7V7iMvuKUk3MgxuAE",
+  "rev": "L-K1 (fresh reviewer agent)",
   "due": "2026-12-25"
  },
  {
@@ -197,8 +197,8 @@
    "g3-math/per3",
    "g3-math/unit3"
   ],
-  "owner": "L-23",
-  "rev": "L-45",
+  "owner": "L-23 session_019CjfB7V7iMvuKUk3MgxuAE",
+  "rev": "L-K1 (fresh reviewer agent)",
   "due": "2026-12-26"
  },
  {
@@ -220,8 +220,8 @@
    "g4-math/adec5",
    "g4-math/grid5"
   ],
-  "owner": "L-45",
-  "rev": "L-68",
+  "owner": "L-45-PV session_01BjtXCU9FTcXa3q6z37jCsb (coordinates the L-45-* parts already claimed on STATUS F)",
+  "rev": "L-68 (fresh reviewer agent)",
   "due": "2026-12-25"
  },
  {
@@ -250,8 +250,8 @@
    "g4-math/plot5",
    "g4-math/neg5"
   ],
-  "owner": "L-45",
-  "rev": "L-68",
+  "owner": "L-45-PV session_01BjtXCU9FTcXa3q6z37jCsb (coordinates the L-45-* parts already claimed on STATUS F)",
+  "rev": "L-68 (fresh reviewer agent)",
   "due": "2026-12-26"
  },
  {
@@ -273,8 +273,8 @@
    "g5-math/cgrid6",
    "g5-math/conv6"
   ],
-  "owner": "L-45",
-  "rev": "L-68",
+  "owner": "L-45-G5MULDIV session_01JPKZXDSYPw7HZBdZUg2t7c (also takes the unclaimed pv6a, ord6, expr6, eq6, vol6, cgrid6, conv6)",
+  "rev": "L-68 (fresh reviewer agent)",
   "due": "2026-12-25"
  },
  {
@@ -288,8 +288,8 @@
    "g5-math/mfr6",
    "g5-math/dfr6"
   ],
-  "owner": "L-45",
-  "rev": "L-68",
+  "owner": "L-45-G5MULDIV session_01JPKZXDSYPw7HZBdZUg2t7c (also takes the unclaimed pv6a, ord6, expr6, eq6, vol6, cgrid6, conv6)",
+  "rev": "L-68 (fresh reviewer agent)",
   "due": "2026-12-26"
  },
  {
@@ -304,8 +304,8 @@
    "g6-math/gcf7",
    "g6-math/fdp7"
   ],
-  "owner": "L-68",
-  "rev": "L-K1",
+  "owner": "L-68 session_01Ub8m78pXi2xXNNvttUtgyX",
+  "rev": "L-45-MEAS session_01XZmJ1c9Lu186qS5528SDZd (fresh reviewer agent)",
   "due": "2026-12-25"
  },
  {
@@ -329,8 +329,8 @@
    "g6-math/prob7",
    "g6-math/quad7"
   ],
-  "owner": "L-68",
-  "rev": "L-K1",
+  "owner": "L-68 session_01Ub8m78pXi2xXNNvttUtgyX",
+  "rev": "L-45-MEAS session_01XZmJ1c9Lu186qS5528SDZd (fresh reviewer agent)",
   "due": "2026-12-26"
  },
  {
@@ -344,8 +344,8 @@
    "g7-math/circ8",
    "g7-math/geo8"
   ],
-  "owner": "L-68",
-  "rev": "L-K1",
+  "owner": "L-68 session_01Ub8m78pXi2xXNNvttUtgyX",
+  "rev": "L-45-MEAS session_01XZmJ1c9Lu186qS5528SDZd (fresh reviewer agent)",
   "due": "2026-12-25"
  },
  {
@@ -366,8 +366,8 @@
    "g7-math/pct8",
    "g7-math/int8"
   ],
-  "owner": "L-68",
-  "rev": "L-K1",
+  "owner": "L-68 session_01Ub8m78pXi2xXNNvttUtgyX",
+  "rev": "L-45-MEAS session_01XZmJ1c9Lu186qS5528SDZd (fresh reviewer agent)",
   "due": "2026-12-26"
  },
  {
@@ -387,8 +387,8 @@
    "g8-math/root9",
    "g8-math/real9"
   ],
-  "owner": "L-68",
-  "rev": "L-K1",
+  "owner": "L-68 session_01Ub8m78pXi2xXNNvttUtgyX",
+  "rev": "L-45-MEAS session_01XZmJ1c9Lu186qS5528SDZd (fresh reviewer agent)",
   "due": "2026-12-25"
  },
  {
@@ -407,8 +407,8 @@
    "g8-math/data9",
    "g8-math/table9"
   ],
-  "owner": "L-68",
-  "rev": "L-K1",
+  "owner": "L-68 session_01Ub8m78pXi2xXNNvttUtgyX",
+  "rev": "L-45-MEAS session_01XZmJ1c9Lu186qS5528SDZd (fresh reviewer agent)",
   "due": "2026-12-26"
  },
  {
@@ -445,8 +445,8 @@
    "k-read/r45",
    "k-read/r46"
   ],
-  "owner": "WS1",
-  "rev": "WS4",
+  "owner": "WS1 session_016N866vVn9ddNo1i3zy2wkE",
+  "rev": "WS2 (fresh reviewer agent)",
   "due": "2026-12-25"
  },
  {
@@ -477,8 +477,8 @@
    "k-read/r19",
    "k-read/r20"
   ],
-  "owner": "WS1",
-  "rev": "WS4",
+  "owner": "WS1 session_016N866vVn9ddNo1i3zy2wkE",
+  "rev": "WS2 (fresh reviewer agent)",
   "due": "2026-12-26"
  },
  {
@@ -491,8 +491,8 @@
    "g1-words/parts",
    "g1-words/ends"
   ],
-  "owner": "WS1",
-  "rev": "WS4",
+  "owner": "WS1 session_016N866vVn9ddNo1i3zy2wkE",
+  "rev": "WS2 (fresh reviewer agent)",
   "due": "2026-12-25"
  },
  {
@@ -524,8 +524,8 @@
    "g1-words/ws16",
    "g1-words/ws16b"
   ],
-  "owner": "WS1",
-  "rev": "WS4",
+  "owner": "WS1 session_016N866vVn9ddNo1i3zy2wkE",
+  "rev": "WS2 (fresh reviewer agent)",
   "due": "2026-12-26"
  },
  {
@@ -566,8 +566,8 @@
    "g2-words/ws29",
    "g2-words/ws30"
   ],
-  "owner": "WS2",
-  "rev": "WS5",
+  "owner": "WS2 session_01MRZDZLtJgZ9PoWfU6i9Kno",
+  "rev": "WS1 (fresh reviewer agent)",
   "due": "2026-12-26"
  },
  {
@@ -606,8 +606,8 @@
    "g3-words/ws27",
    "g3-words/ws28"
   ],
-  "owner": "WS3",
-  "rev": "WS4",
+  "owner": "WS3 session_01MRZDZMAPpXnwDoENcex7qi",
+  "rev": "WS4 (fresh reviewer agent)",
   "due": "2026-12-26"
  },
  {
@@ -646,8 +646,8 @@
    "g4-words/ws27",
    "g4-words/ws28"
   ],
-  "owner": "WS4",
-  "rev": "WS2",
+  "owner": "WS4 session_016N866ut7J4quBHRzngUeSC",
+  "rev": "WS3 (fresh reviewer agent)",
   "due": "2026-12-26"
  },
  {
@@ -672,8 +672,8 @@
    "g5-words/ws13",
    "g5-words/ws14"
   ],
-  "owner": "WS5",
-  "rev": "WS6",
+  "owner": "WS5 session_01T5wrcjgr9cy41TZCzVnzJU",
+  "rev": "WS6 (fresh reviewer agent)",
   "due": "2026-12-25"
  },
  {
@@ -698,8 +698,8 @@
    "g5-words/ws27",
    "g5-words/ws28"
   ],
-  "owner": "WS5",
-  "rev": "WS6",
+  "owner": "WS5 session_01T5wrcjgr9cy41TZCzVnzJU",
+  "rev": "WS6 (fresh reviewer agent)",
   "due": "2026-12-26"
  },
  {
@@ -726,8 +726,8 @@
    "g6-words/ws15",
    "g6-words/ws16"
   ],
-  "owner": "WS6",
-  "rev": "WS5",
+  "owner": "WS6 session_01T5wrckMiz7NRSEWdjMijBZ",
+  "rev": "WS5 (fresh reviewer agent)",
   "due": "2026-12-26"
  },
  {
@@ -752,8 +752,8 @@
    "g7-words/ws13",
    "g7-words/ws14"
   ],
-  "owner": "WS6",
-  "rev": "WS5",
+  "owner": "WS6 session_01T5wrckMiz7NRSEWdjMijBZ",
+  "rev": "WS5 (fresh reviewer agent)",
   "due": "2026-12-26"
  },
  {
@@ -776,8 +776,8 @@
    "g8-words/ws11",
    "g8-words/ws12"
   ],
-  "owner": "WS6",
-  "rev": "WS5",
+  "owner": "WS6 session_01T5wrckMiz7NRSEWdjMijBZ",
+  "rev": "WS5 (fresh reviewer agent)",
   "due": "2026-12-26"
  },
  {
@@ -821,8 +821,8 @@
    "grammar/g2-32",
    "grammar/g2-33"
   ],
-  "owner": "GR-FIX",
-  "rev": "WS4",
+  "owner": "GR-FIX session_019CjfB6LkQVzEZfxBe8PKG8",
+  "rev": "GR-BUILD (fresh reviewer agent)",
   "due": "2026-12-25"
  },
  {
@@ -905,8 +905,8 @@
    "grammar/g3-71",
    "grammar/g3-72"
   ],
-  "owner": "GR-FIX",
-  "rev": "WS4",
+  "owner": "GR-FIX session_019CjfB6LkQVzEZfxBe8PKG8",
+  "rev": "GR-BUILD (fresh reviewer agent)",
   "due": "2026-12-25"
  },
  {
@@ -957,8 +957,8 @@
    "grammar/g4-40",
    "grammar/g4-35"
   ],
-  "owner": "GR-FIX",
-  "rev": "WS4",
+  "owner": "GR-FIX session_019CjfB6LkQVzEZfxBe8PKG8",
+  "rev": "GR-BUILD (fresh reviewer agent)",
   "due": "2026-12-25"
  },
  {
@@ -1007,8 +1007,8 @@
    "GRAM.L05.54",
    "GRAM.L05.55"
   ],
-  "owner": "MON-GR",
-  "rev": "WS4",
+  "owner": "GR-BUILD session_01BjtXCTGC9X5MQHTddqi2g6 (seat MON-GR; claimed 2026-12-22 02:50 UTC: build GRAM.L05.13-55, then fix g5-1..30)",
+  "rev": "GR-FIX (fresh reviewer agent)",
   "due": "2026-12-25"
  },
  {
@@ -1049,8 +1049,8 @@
    "grammar/g5-48",
    "grammar/g5-49"
   ],
-  "owner": "MON-GR",
-  "rev": "WS4",
+  "owner": "GR-BUILD session_01BjtXCTGC9X5MQHTddqi2g6 (seat MON-GR; claimed 2026-12-22 02:50 UTC: build GRAM.L05.13-55, then fix g5-1..30)",
+  "rev": "GR-FIX (fresh reviewer agent)",
   "due": "2026-12-25"
  },
  {
@@ -1101,8 +1101,8 @@
    "grammar/g6-39",
    "grammar/g6-40"
   ],
-  "owner": "GR-FIX",
-  "rev": "WS4",
+  "owner": "GR-FIX session_019CjfB6LkQVzEZfxBe8PKG8",
+  "rev": "GR-BUILD (fresh reviewer agent)",
   "due": "2026-12-25"
  },
  {
@@ -1116,8 +1116,8 @@
    "RDG.L01.05",
    "T-0002"
   ],
-  "owner": "RD-BUILD",
-  "rev": "RD-FIX",
+  "owner": "RD-BUILD (new seat CORE-28; RD quiet since 2026-12-18)",
+  "rev": "RD-FIX (fresh reviewer agent)",
   "due": "2026-12-25"
  },
  {
@@ -1131,8 +1131,8 @@
    "reading/r1-2",
    "reading/r1-3"
   ],
-  "owner": "RD-BUILD",
-  "rev": "RD-FIX",
+  "owner": "RD-BUILD (new seat CORE-28; RD quiet since 2026-12-18)",
+  "rev": "RD-FIX (fresh reviewer agent)",
   "due": "2026-12-26"
  },
  {
@@ -1155,8 +1155,8 @@
    "T-0037",
    "T-0044"
   ],
-  "owner": "RD-BUILD",
-  "rev": "RD-FIX",
+  "owner": "RD-BUILD (new seat CORE-28)",
+  "rev": "RD-FIX (fresh reviewer agent)",
   "due": "2026-12-25"
  },
  {
@@ -1178,8 +1178,8 @@
    "T-0038",
    "T-0045"
   ],
-  "owner": "RD-BUILD",
-  "rev": "RD-FIX",
+  "owner": "RD-BUILD (new seat CORE-28)",
+  "rev": "RD-FIX (fresh reviewer agent)",
   "due": "2026-12-25"
  },
  {
@@ -1195,8 +1195,8 @@
    "reading/r3-4",
    "reading/r3-5"
   ],
-  "owner": "RD-BUILD",
-  "rev": "RD-FIX",
+  "owner": "RD-BUILD (new seat CORE-28)",
+  "rev": "RD-FIX (fresh reviewer agent)",
   "due": "2026-12-25"
  },
  {
@@ -1216,8 +1216,8 @@
    "T-0051",
    "T-0052"
   ],
-  "owner": "MON-RD",
-  "rev": "WS5",
+  "owner": "RD-FIX session_01BjtXCTGC9X5MQHTddqi2g6 (seat MON-RD; claimed 2026-12-22 02:50 UTC: Review Room lessons onto the shared stage, Levels 4 and 6)",
+  "rev": "RD-BUILD (fresh reviewer agent)",
   "due": "2026-12-25"
  },
  {
@@ -1236,8 +1236,8 @@
    "reading/r4-7",
    "reading/r4-8"
   ],
-  "owner": "MON-RD",
-  "rev": "WS5",
+  "owner": "RD-FIX session_01BjtXCTGC9X5MQHTddqi2g6 (seat MON-RD; claimed 2026-12-22 02:50 UTC: Review Room lessons onto the shared stage, Levels 4 and 6)",
+  "rev": "RD-BUILD (fresh reviewer agent)",
   "due": "2026-12-25"
  },
  {
@@ -1262,8 +1262,8 @@
    "T-0040",
    "T-0047"
   ],
-  "owner": "RD-BUILD",
-  "rev": "RD-FIX",
+  "owner": "RD-BUILD (new seat CORE-28)",
+  "rev": "RD-FIX (fresh reviewer agent)",
   "due": "2026-12-25"
  },
  {
@@ -1281,8 +1281,8 @@
    "T-0041",
    "T-0048"
   ],
-  "owner": "MON-RD",
-  "rev": "WS5",
+  "owner": "RD-FIX session_01BjtXCTGC9X5MQHTddqi2g6 (seat MON-RD; claimed 2026-12-22 02:50 UTC: Review Room lessons onto the shared stage, Levels 4 and 6)",
+  "rev": "RD-BUILD (fresh reviewer agent)",
   "due": "2026-12-25"
  },
  {
@@ -1299,8 +1299,8 @@
    "reading/r6-5",
    "reading/r6-6"
   ],
-  "owner": "MON-RD",
-  "rev": "WS5",
+  "owner": "RD-FIX session_01BjtXCTGC9X5MQHTddqi2g6 (seat MON-RD; claimed 2026-12-22 02:50 UTC: Review Room lessons onto the shared stage, Levels 4 and 6)",
+  "rev": "RD-BUILD (fresh reviewer agent)",
   "due": "2026-12-25"
  },
  {
@@ -1323,8 +1323,8 @@
    "T-0042",
    "T-0049"
   ],
-  "owner": "RD-BUILD",
-  "rev": "RD-FIX",
+  "owner": "RD-BUILD (new seat CORE-28)",
+  "rev": "RD-FIX (fresh reviewer agent)",
   "due": "2026-12-25"
  },
  {
@@ -1347,8 +1347,8 @@
    "T-0043",
    "T-0050"
   ],
-  "owner": "RD-BUILD",
-  "rev": "RD-FIX",
+  "owner": "RD-BUILD (new seat CORE-28)",
+  "rev": "RD-FIX (fresh reviewer agent)",
   "due": "2026-12-25"
  }
 ]
