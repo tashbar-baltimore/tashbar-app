@@ -16,6 +16,7 @@
  },
  "seats": {
   "L-K1": "session_01XZmJ1f9wT8uuWy1pRr3bZT",
+  "GR4-FIX": "session_01CJTs1epcLF4T32djrnbZUq (taken over 2026-12-22 05:30 UTC from GR-FIX, no grammar commit since 02:53): grammar g4 FIX (now 6 left: S1 g4-6 g4-26 g4-34 g4-39 g4-40, M7c g4-30; the 8 M3c ones pass after the shuffle) and GR4 VERIFY (checks); lock claude/claim-gr4-fix",
   "GR6-FIX": "session_01T4M7XpxozMkyVf2M3nZWkN (taken over 2026-12-22 05:15 UTC from GR-FIX, quiet since 02:53): grammar g6 FIX, the 9 still S1; lock claude/claim-gr6-fix",
   "MK-FIX": "session_01T4M7XpxozMkyVf2M3nZWkN (taken over 2026-12-22 04:50 UTC from L-K1, no K-math commit since 12-21 00:55): g0-math miss, more: S1 scene + game half; lock claude/claim-mk-fix",
   "L-23": "session_019CjfB7V7iMvuKUk3MgxuAE",
@@ -117,9 +118,16 @@
   "WS1-CONNEC": "WS4",
   "RD-BUILD-5A": "Z-READ",
   "WS2-0A": "WS1",
-  "WSK1-VERIFY": "WS4"
+  "WSK1-VERIFY": "WS4",
+  "GR4-FIX": "GR-BUILD"
  },
  "split": [
+  {
+   "sn": "Grammar, capitals and punctuation",
+   "re": "^grammar/g4-[0-9]+$",
+   "seat": "GR4-FIX",
+   "why": "2026-12-22 05:30: GR-FIX quiet since 02:53 (two-hour rule); GR4-FIX takes all of Grade 4 grammar (FIX and VERIFY checks). GR-FIX keeps Grades 2 and 3."
+  },
   {
    "sn": "Word Study and Spelling",
    "re": "^g1-words/(ws2|ws5|ws5b|ws6|ws7|ws8|ws8b|ws8c|ws9|ws9b|ws10|ws13|ws14)$",
