@@ -6392,9 +6392,7 @@
  },
  "g8-math/slope9": {
   "exceptions": [],
-  "fails": [
-   "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/math-l8-a-rev4.json: lowest score 2"
-  ],
+  "fails": [],
   "meets": [
    "a hook",
    "review of an earlier lesson",
@@ -6408,9 +6406,10 @@
    "walk away with",
    "something that grows",
    "pictures only from the art library",
-   "a picture on every screen"
+   "a picture on every screen",
+   "independent review, no score below 3"
   ],
-  "ok": false
+  "ok": true
  },
  "g8-math/solve9": {
   "exceptions": [],
