@@ -268,6 +268,16 @@
       ['pick', '', 'What does a nimshal tell you?', ['who is like who', 'how long the story is', 'the name of the writer'], 'A nimshal tells <b>who is like who</b>.'],
       ['pick', '', 'After you match each part, what do you ask?', ['Why are they alike?', 'How many words are there?', 'Who drew the picture?'], 'Ask: <b>why are they alike?</b>']
     ] },
+    { id: 'R5-2', skill: 'RDG.L05.02', lesson: 'reading/r5-2', name: 'The halacha that solves it', items: [
+      ['word', 'On Shabbos, a person may not write, even a short note.', 'Tap what a person may not do on Shabbos.', ['write'], 'A person may not <b>write</b> on Shabbos.'],
+      ['pick', 'The note was in ink. Avrumi came Friday. Yehuda came on Shabbos.', 'Which halacha solves it?', ['No writing on Shabbos.', 'Wait after meat before milk.', 'Wash before eating bread.'], 'A note and Shabbos: <b>no writing on Shabbos</b>.'],
+      ['pick', 'Avrumi came Friday. Yehuda came on Shabbos. No one writes on Shabbos.', 'Who wrote the note?', ['Avrumi', 'Yehuda', 'no one'], 'Yehuda came on Shabbos, so <b>Avrumi</b> wrote it on Friday.'],
+      ['line', 'Chaim ate chicken ten minutes ago. Dov ate a bagel. After meat, a person waits before milk.', 'Tap the halacha that solves it.', 'After meat, a person waits before milk.', 'The halacha: <b>wait after meat before milk</b>. So Dov had the ice cream.'],
+      ['pick', 'Chaim ate chicken ten minutes ago. Dov ate a bagel.', 'Who could eat the ice cream?', ['Dov', 'Chaim', 'both boys'], 'Chaim must wait after meat: <b>Dov</b>.'],
+      ['word', 'A chalk picture is on the sidewalk. Dovi came on Shabbos. Eli came on Sunday.', 'Who could draw it? Tap him.', ['Eli'], 'No drawing on Shabbos, so <b>Eli</b> drew it on Sunday.'],
+      ['pick', 'The note was tied with a ___ of string.', 'Which word fits?', ['knot', 'not', 'note'], 'A tie in a string: <b>knot</b>.'],
+      ['pick', '', 'How do you solve a halacha mystery?', ['List clues, find the halacha, rule out.', 'Pick whoever came last.', 'Ask who owns the room.'], '<b>List the clues, find the halacha, rule out.</b>']
+    ] },
     { id: 'R6-1', skill: 'RDG.L06.01', lesson: 'reading/r6-1', name: 'Clues to a new word', items: [
       ['word', 'Tzvi Hirsch kneaded the dough. He pressed it and folded it until it was smooth and soft.', 'Kneaded means pressed and folded. Tap a clue word.', ['pressed', 'folded'], 'He <b>pressed</b> and <b>folded</b> it: that is kneading.'],
       ['pick', 'Preheat the oven before you put in the challah.', 'What does preheat mean?', ['to heat it before', 'to heat it again and again', 'to not heat it'], 'Pre means before: <b>heat it before</b>.'],

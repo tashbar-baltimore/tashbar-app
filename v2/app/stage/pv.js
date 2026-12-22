@@ -1551,6 +1551,11 @@
         h += cell(''); for (k = 0; k < L; k++) h += cell(A[k] == null ? '' : (!add && was[k] != null ? '<s>' + was[k] + '</s>' : A[k]), 'tp' + (k === c ? ' cur' : ''));
         h += cell(add ? '+' : '−', 'op'); for (k = 0; k < L; k++) h += cell(B[k], 'bt' + (k === c ? ' cur' : ''));
         h += cell(ans.extra != null ? ans.extra : '', 'an ln'); for (k = 0; k < L; k++) h += cell(k === c ? (buf || '?') : ans[k], 'an ln' + (k === c ? ' cur' : '') + (k > c && ans.lead > k ? ' lead' : ''));
+        /* ON THE SCENE (G4-FIX 2026-12-22, check S1): it.on = [x0, y0, x1, y1] in % of the scene picture (the account sheet, the fund board):
+           the columns are written there, in the story's own book; the keypad stays beside it. Same steps, same checks. On a phone (under 700 px)
+           the sheet in the picture is too small to read, so the columns stay in the task card. */
+        if (it.on && $('#pvspots') && window.innerWidth >= 700) { var bx = it.on;   /* a phone keeps the columns in the task card, big enough to read */ $('#pvspots').innerHTML = '<div class="pv-oncol" style="left:' + bx[0] + '%;top:' + bx[1] + '%;width:' + (bx[2] - bx[0]) + '%;height:' + (bx[3] - bx[1]) + '%">' + h + '</div></div>';
+          if ($('#pvsc')) $('#pvsc').classList.add('asking'); h = '<div class="colwrap"><div class="colgrid" style="display:none">'; }
         h += '</div><div class="colside">' + (c >= 0 ? '<div class="colnow">' + cname(c) + '</div>' + (add ? '' : '<button class="trade" data-ctr="1">Trade 1 from the left</button>') : '') +
           '<div class="keys">' + [1, 2, 3, 4, 5, 6, 7, 8, 9, 0].map(function (n) { return '<button data-k="' + n + '">' + n + '</button>'; }).join('') + '<button data-k="del" aria-label="erase">⌫</button><button class="ck" data-k="ck">Write</button></div></div></div>';
         $('#w').innerHTML = h;
