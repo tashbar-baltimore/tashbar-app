@@ -78,7 +78,7 @@
      gets as many as it has. */
   var planOf = function (C) {
     var lv = [C.L1, C.L2, C.L3].map(function (pool) { var a = pool.filter(isAct).length; return { pool: pool, a: a, p: pool.length - a }; });
-    var n = C.per || (C.short ? 2 : 4), ca = C.check.filter(isAct).length, cp = C.check.length - ca;
+    var n = (C.short ? 2 : C.per || 4), ca = C.check.filter(isAct).length, cp = C.check.length - ca;
     lv.forEach(function (l) { l.na = Math.min(l.a, Math.max(Math.ceil(n * 2 / 3), n - l.p)); });   /* a level with one act: it is his first try in its slot; after a miss the fresh one may be a choice (gen) */
     var cna = Math.min(ca, Math.max(4, 6 - cp)), want = Math.ceil((3 * n + 6) * 2 / 3), got = function () { return lv.reduce(function (s, l) { return s + l.na; }, cna); };
     lv.forEach(function (l) { while (got() < want && l.na < Math.min(l.a, n)) l.na++; });   /* too few acts in one level: more from another, if it has them */
@@ -93,6 +93,11 @@
     return function (k) { if (k === undefined) return draw(bA || bP, bA ? bP : null);   /* the mixed review: today's skill, as an act when there is one */
       return at[k % n] && bP ? draw(bP, bA) : draw(bA || bP, bA ? bP : null); }; };
   window.GRU = function (C) {
+    /* TEACH, PRACTICE, DEEPEN 1b (HoS 2026-12-20, binding; MON 2026-12-22: on this maker, GR-A-TAKE): a lesson whose game level is ready
+       (games/half.js MAP line, the game hands back) only teaches and checks: the short shape below (C.short). Same test as Word Study's LEAN.
+       short: false (or lean: false) keeps the long shape. */
+    if (C.short === undefined) C.short = (function () { if (C.lean === false || !window.HALF || !HALF.map) return false;
+      var m = location.pathname.match(/([a-z0-9-]+\/[a-z0-9-]+)(?:\.html)?\/?$/), h = m && HALF.map[m[1]]; return !!(h && HALF.games && HALF.games[h.game] && HALF.games[h.game].back !== false); })();
     GAP = C.gap !== false && C.scene !== false;   /* GR-FIX 2026-12-22: on in every lesson now that every lesson has its scene; gap: false keeps the picks */
     /* C.alt = { 'Eli and Shmuli sold plums.': ['Shmuli and Eli sold plums.'] }: other right orders for a built sentence */
     (function walk(o) { if (!o || typeof o !== 'object') return; if (o.kind === 'wbuild' && C.alt && C.alt[o.n]) o.alt = (o.alt || []).concat(C.alt[o.n]); if (o.kind === 'wbuild' && C.alt2 && C.alt2[o.n]) o.alt = (o.alt || []).concat(C.alt2[o.n]);   /* alt2: other right orders found by CHECK2 (docs/v2-all/program/tworight.js) */ for (var k in o) if (k !== 'alt') walk(o[k]); })(C);
@@ -106,7 +111,7 @@
       if (C.hook.pair) PV.show(sc, STAGE.say(C.hook.title) + (C.hook.pic ? '<img src="' + C.hook.pic + '" alt="' + C.hook.alt + '" style="display:block;max-width:100%;max-height:150px;margin:4px auto 0;border-radius:14px">' : '') +
         '<div class="hpair">' + C.hook.pair.map(function (p, k) {
           return '<div class="hpc" style="justify-content:center">' + (p.pic ? '<img src="' + p.pic + '" alt="' + p.alt + '">' : '') + '<p><span class="hpn">' + (k + 1) + '</span>' + p.text + '</p></div>'; }).join('<div class="hpvs" aria-hidden="true">⇄</div>') +
-        '</div>' + (C.hook.point ? '<div class="hpoint"><span>The point</span>' + C.hook.point + '</div>' : ''));
+        '</div>' + (C.hook.point ? '<div class="hpoint">' + (C.short ? '' : '<span>The point</span>') + C.hook.point + '</div>' : ''));
       else PV.show(sc, STAGE.say(C.hook.title) + '<div class="scene"><img src="' + C.hook.pic + '" alt="' + C.hook.alt + '"><div class="side">' + C.hook.lines.map(function (l) { return '<p>' + l + '</p>'; }).join('') + '</div></div>');
       PV.next('Let\'s see');
     } });
@@ -129,7 +134,7 @@
     if (C.short) TS.forEach(function (t, i) { S.push(t); if (WS[i]) S.push(WS[i]); if (i === TS.length - 1) WS.slice(TS.length).forEach(function (w) { S.push(w); }); });
     else { TS.forEach(function (t) { S.push(t); }); WS.forEach(function (w) { S.push(w); }); }
     var PL = planOf(C), L = PL.lv.map(function (l) { return gen(l, PL.n); });
-    S.push({ id: 'practice', sec: 'practice', label: C.short ? 'Your turn' : 'Practice', run: function (sc) { PV.ladder(sc, C.levels.map(function (nm, j) { return { name: nm, n: C.per || (C.short ? 2 : 4), gen: L[j] }; }), PV.go); } });   /* C.per (3L4, backward-safe): items per level; Level 6 uses 5, so the ladder is 15 (RULES AIM FOR, Grades 6-8) */
+    S.push({ id: 'practice', sec: 'practice', label: C.short ? 'Your turn' : 'Practice', run: function (sc) { PV.ladder(sc, C.levels.map(function (nm, j) { return { name: nm, n: (C.short ? 2 : C.per || 4), gen: L[j] }; }), PV.go); } });   /* C.per (3L4, backward-safe): items per level; Level 6 uses 5, so the ladder is 15 (RULES AIM FOR, Grades 6-8) */
     /* THE BIG MOMENT: a boy's note; each step fixes one line, and the fixed lines are what he made */
     if (!C.short) S.push({ id: 'big', sec: 'build', label: C.big.label, run: function (sc) {
       var note = '<div class="story"><img src="' + C.big.pic + '" alt="' + C.big.alt + '"><div>' + C.big.lines.map(function (l) { return '<p>' + l + '</p>'; }).join('') + '</div></div>';
@@ -183,7 +188,7 @@
     /* MON-GR 2026-12-22: the words are the task, so on a wide screen the task gets the wider column (the sort bins and Check stay on the
        1366 x 768 screen) and 'tap every' cards are a little smaller; a phone keeps the stage's sizes (the note in the scene stays readable) */
     if (SC && !own.grows) document.head.insertAdjacentHTML('beforeend', '<style>@media (min-width:1000px) and (orientation:landscape){.pv-sc .pv-scwrap{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}}.fagrid{gap:8px;margin:8px auto}.facard{font-size:22px;padding:10px 14px}</style>');
-    window.addEventListener('DOMContentLoaded', function () { PV.run({ id: C.id, shufPicks: C.shufPicks !== false, /* MONDAY 2026-12-22: every grammar lesson shuffles its choices (MISTAKES 3c in 40 lessons); a unit sets shufPicks: false to keep an order */ skill: C.skill, builds: C.builds, game: C.game, grower: C.grower || { label: 'Sentence wall', slots: 40 }, photos: C.photos || [], guide: C.guide, screens: S,
+    window.addEventListener('DOMContentLoaded', function () { PV.run({ id: C.id, lean: !!C.short, shufPicks: C.shufPicks !== false, /* MONDAY 2026-12-22: every grammar lesson shuffles its choices (MISTAKES 3c in 40 lessons); a unit sets shufPicks: false to keep an order */ skill: C.skill, builds: C.builds, game: C.game, grower: C.grower || { label: 'Sentence wall', slots: 40 }, photos: C.photos || [], guide: C.guide, screens: S,
       /* the scene (above: every lesson, GR-FIX; GR-BUILD made it first, opt-in, on g5-15); C.look = { why } where a scene does not fit */
       scene: SC || undefined, look: C.look }); });
   };
