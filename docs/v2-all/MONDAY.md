@@ -119,6 +119,13 @@ python3 docs/v2-all/program/passes.py && python3 docs/v2-all/program/mk.py && no
 >   - **River → G-WATER and the board preview:**
 >     - The fix is in the source (game.js 99039198, 39dcf58d3 15:13), but the board link still builds **05b9d34 (run 11:21 UTC)**: the `v2-board` workflow on main has not run since.
 >     - Whoever owns the preview runs it (no publish to the boys), then G-WATER plays 2/5 and 1/4, a helped answer not counted, the fresh check, both sizes, and logs the commit the link built.
+>     - **Refreshed 16:55 UTC by COORD (Meir 11:07 ET):** run 51105049519 built **b2cd7f6** (River game.js 99039198) onto the board channel only.
+>       - The every-30-minutes schedule has not fired since 11:20, so the board falls behind until someone starts the run by hand.
+>       - Not final. Gap to Midbar, per owner:
+>         - Downhill (B11/G-CART): flat painted side view, no steering.
+>         - Word Tower (B2): a painted picture beside a reading card.
+>         - River, Valley Flight and Snowline: real 3D scenes, but you tap a gate and the game does the steering.
+>       - Next for each game owner: he steers or moves himself, the scenery changes as he goes, and the math or reading choice is the move.
 >   - **Art delivered 10:36 ET, retrieve from the original threads, no reorder:**
 >     - `rd5-mashal-guards.webp` and `rd5-mashal-king.webp` (640x400, RD5) → WS1-CONNEC, session_01CJTs1fjDA4DPEqJgaU7aDy;
 >     - `game-race-finish-2.webp` (1100x550, FOCUS-CART-2) → G-CART, session_01MRZDZHk8im3V1Ht77Q2AZP.
