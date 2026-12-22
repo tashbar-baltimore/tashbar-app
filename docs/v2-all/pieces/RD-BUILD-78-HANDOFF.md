@@ -36,6 +36,8 @@ RDG.L07.01-05 and RDG.L08.01-05. Reviewer: RD-FIX (a fresh reviewer agent that d
 - 2026-12-22: picture order R78-1 SENT (thread 1a29baf679f5a04a, docs/art-orders/RD-BUILD-78.md, 2 story scenes, cast cards attached).
 - 2026-12-22: r7-3 built (a play, The New Shelf): mistakes 0, robot 0 fails at 1366 and 390, game floor R7-3 clean. Lesson: the tap kind drops NAME: and (brackets), so taps show the play head with `show`; teach cards need `marks: true` to keep the brackets.
 - 2026-12-22: r7-4 built (summarize a chapter, Rain on Opening Day): mistakes 0, robot 0 fails at 1366 and 390, game floor R7-4 clean.
+- 2026-12-22: r7-5 built (ask your own questions, The Lost Key): mistakes 0, robot 0 fails at 1366 and 390, game floor R7-5 clean. Level 7 complete.
+- Lesson learned: the shared scene note lists earlier right sentences; never make a later build or pick ask for a sentence the note already shows (r7-5 opening, r7-4 last build changed for this).
 
 ## Next step
-- r7-5 (RDG.L07.05, ask your own questions: canva.md Context Words, question starters What, Why, How, Who), the same boys; then r8-1..r8-5. Fresh review of r7-1..r7-4 by RD-FIX still asked.
+- r8-1 (RDG.L08.01, theme: what the story teaches), then r8-2..r8-5 (program.json names each skill and source). Fresh review of r7-1..r7-5 by RD-FIX still asked.

@@ -89,7 +89,7 @@ GRU({
       T(CH[1], ['rain', 'poured'], 'What went wrong? Tap 2 words.', '<b>Rain poured</b> down.', { to: 'Rain poured down.' }),
       So(BD, BINS, [['The tent sagged.', 0], ['Some cushions were blue.', 1], ['The boys moved the chairs.', 0], ['It was ten o\'clock.', 1]], 'Keep: <b>the tent, the chairs</b>. Leave out: <b>blue, ten</b>.', { to: 'The boys moved the chairs in.' }),
       P('How did it end?', CH[4], ['The shul opened inside.', 'Everyone went home.', 'The tent fell down.'], 0, '<b>The shul opened inside</b> the warm hall.', { to: 'The shul opened inside.' }),
-      B('The boys moved the chairs inside.', 'Build the big point.', 'The big point: <b>the boys moved the chairs inside</b>.', ['blue'], { to: 'My summary is done.' })
+      B('They saved the chairs from the rain.', 'Build the big point.', 'The big point: <b>they saved the chairs from the rain</b>.', ['blue'], { to: 'My summary is done.' })
     ] },
   oops: { who: 'Chaim', say: 'Chaim wrote a summary. What went wrong?', wrote: 'Chaim writes: <b>Some chairs had blue cushions. It was ten o\'clock.</b>',
     opts: ['It has only small details.', 'It is the wrong chapter.', 'It needs the word Sunday.'], right: 0,

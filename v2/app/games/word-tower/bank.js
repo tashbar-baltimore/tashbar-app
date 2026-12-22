@@ -357,6 +357,16 @@
       ['pick', '', 'What does a summary leave out?', ['small details', 'what went wrong', 'how it ended'], 'Leave out <b>small details</b>.'],
       ['word', 'Moshe missed the yellow bus. His Abba drove him to school.', 'Tap the small detail word.', ['yellow'], 'The colour does not matter: <b>yellow</b>.'],
       ['pick', '', 'What is the last step of a summary?', ['check every big point is in', 'add more colours and times', 'change how it ends'], 'Last, <b>check</b> every big point is in.']
+    ] },
+    { id: 'R7-5', skill: 'RDG.L07.05', lesson: 'reading/r7-5', name: 'Ask your own questions', items: [
+      ['pick', 'Answer: the bakery', 'Which question word fits?', ['Where', 'Who', 'When'], 'A place: <b>Where</b>.'],
+      ['pick', 'Answer: Reb Shimon', 'Which question word fits?', ['Who', 'Why', 'Where'], 'A person: <b>Who</b>.'],
+      ['pick', 'Answer: after Maariv', 'Which question word fits?', ['When', 'How', 'Who'], 'A time: <b>When</b>.'],
+      ['pick', 'Answer: because the door was locked', 'Which question word fits?', ['Why', 'When', 'Where'], 'A reason: <b>Why</b>.'],
+      ['line', 'The key was gone. Where did the key go? Reb Shimon looked in his coat.', 'Tap the sentence that is a question.', 'Where did the key go?', 'A question word and a question mark: <b>Where did the key go?</b>'],
+      ['word', 'Yehuda asked where he walked. Then he ran to the bakery.', 'Tap the question word.', ['where'], '<b>where</b> asks for a place.'],
+      ['pick', 'Where did the key hang?', 'Is the answer right there?', ['yes, in one line', 'no, I must think', 'no answer at all'], 'One line says it: <b>on a hook</b>.'],
+      ['pick', '', 'When do good readers ask questions?', ['as they read', 'only at the very end', 'never at all'], 'Good readers ask <b>as they read</b>.']
     ] }
   ];
   var BY = {};
