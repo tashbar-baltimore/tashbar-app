@@ -4280,6 +4280,246 @@
    "teaching": "pass",
    "date": "2026-12-22T19:17Z",
    "note": "Claude look, robot played to Done at both sizes; review docs/v2-gallery/reviews/rev-gr5b-1.json"
+  },
+  {
+   "lesson": "reading/r5-2",
+   "commit": "b7ac9b8b1",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/reading/r5-2.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_0185JPkzCFZBgsyJp5EzAx6Q",
+   "builder": "RD5/RD6 builders",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T19:29Z",
+   "note": "REV-RD56: robot both sizes Done; look at 390 and 1366; rev-rd56-1.json"
+  },
+  {
+   "lesson": "reading/r5-3",
+   "commit": "b7ac9b8b1",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/reading/r5-3.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_0185JPkzCFZBgsyJp5EzAx6Q",
+   "builder": "RD5/RD6 builders",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T19:29Z",
+   "note": "REV-RD56: robot both sizes Done; look at 390 and 1366; rev-rd56-1.json"
+  },
+  {
+   "lesson": "reading/r5-4",
+   "commit": "b7ac9b8b1",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/reading/r5-4.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_0185JPkzCFZBgsyJp5EzAx6Q",
+   "builder": "RD5/RD6 builders",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T19:29Z",
+   "note": "REV-RD56: robot both sizes Done; look at 390 and 1366; rev-rd56-1.json"
+  },
+  {
+   "lesson": "reading/r5-5",
+   "commit": "b7ac9b8b1",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/reading/r5-5.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_0185JPkzCFZBgsyJp5EzAx6Q",
+   "builder": "RD5/RD6 builders",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T19:29Z",
+   "note": "REV-RD56: robot both sizes Done; look at 390 and 1366; rev-rd56-1.json"
+  },
+  {
+   "lesson": "reading/r5-6",
+   "commit": "b7ac9b8b1",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/reading/r5-6.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_0185JPkzCFZBgsyJp5EzAx6Q",
+   "builder": "RD5/RD6 builders",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T19:29Z",
+   "note": "REV-RD56: robot both sizes Done; look at 390 and 1366; rev-rd56-1.json"
+  },
+  {
+   "lesson": "reading/r5-7",
+   "commit": "b7ac9b8b1",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/reading/r5-7.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_0185JPkzCFZBgsyJp5EzAx6Q",
+   "builder": "RD5/RD6 builders",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T19:29Z",
+   "note": "REV-RD56: robot both sizes Done; look at 390 and 1366; rev-rd56-1.json"
+  },
+  {
+   "lesson": "reading/r6-1",
+   "commit": "b7ac9b8b1",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/reading/r6-1.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_0185JPkzCFZBgsyJp5EzAx6Q",
+   "builder": "RD5/RD6 builders",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T19:29Z",
+   "note": "REV-RD56: robot both sizes Done; look at 390 and 1366; rev-rd56-1.json"
+  },
+  {
+   "lesson": "reading/r6-2",
+   "commit": "b7ac9b8b1",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/reading/r6-2.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_0185JPkzCFZBgsyJp5EzAx6Q",
+   "builder": "RD5/RD6 builders",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T19:29Z",
+   "note": "REV-RD56: robot both sizes Done; look at 390 and 1366; rev-rd56-1.json"
+  },
+  {
+   "lesson": "reading/r6-3",
+   "commit": "b7ac9b8b1",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/reading/r6-3.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_0185JPkzCFZBgsyJp5EzAx6Q",
+   "builder": "RD5/RD6 builders",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T19:29Z",
+   "note": "REV-RD56: robot both sizes Done; look at 390 and 1366; rev-rd56-1.json"
+  },
+  {
+   "lesson": "reading/r6-4",
+   "commit": "b7ac9b8b1",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/reading/r6-4.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_0185JPkzCFZBgsyJp5EzAx6Q",
+   "builder": "RD5/RD6 builders",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T19:29Z",
+   "note": "REV-RD56: robot both sizes Done; look at 390 and 1366; rev-rd56-1.json"
+  },
+  {
+   "lesson": "reading/r6-5",
+   "commit": "b7ac9b8b1",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/reading/r6-5.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_0185JPkzCFZBgsyJp5EzAx6Q",
+   "builder": "RD5/RD6 builders",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T19:29Z",
+   "note": "REV-RD56: robot both sizes Done; look at 390 and 1366; rev-rd56-1.json"
+  },
+  {
+   "lesson": "reading/r6-6",
+   "commit": "b7ac9b8b1",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/reading/r6-6.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_0185JPkzCFZBgsyJp5EzAx6Q",
+   "builder": "RD5/RD6 builders",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T19:29Z",
+   "note": "REV-RD56: robot both sizes Done; look at 390 and 1366; rev-rd56-1.json"
   }
  ]
 }
