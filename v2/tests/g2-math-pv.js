@@ -196,6 +196,8 @@ module.exports = async function (browser) {
       if (ai.kind === 'pairs') { for (let i = 0; i < ai.n - (ai.n % 2); i++) await pg.click(`[data-tk="${i}"]`); const oe = ai.n % 2 ? 'odd' : 'even'; await pg.click(`[data-oe="${wrong ? (oe === 'odd' ? 'even' : 'odd') : oe}"]`); continue; }
       if (ai.kind === 'bset') { for (let i = 0; i < ai.cats.length; i++) { if ((ai.keep || []).includes(i)) continue; const fi = ai.cats.findIndex((_, j) => !(ai.keep || []).includes(j)); const v = ai.vals[i] + (wrong && i === fi ? 1 : 0); if (v > 0) await pg.click(`[data-bc="${i},${v}"]`); } await pg.click('#bsk'); await pg.waitForTimeout(60); continue; }
       if (ai.kind === 'shapes') { await pg.click(`[data-sh="${wrong ? (ai.right + 1) % ai.opts.length : ai.right}"]`); continue; }
+      if (ai.kind === 'hsq') { const m = wrong ? ai.n - 1 : ai.n, rows = Math.floor(m / 10);   /* the square of 100: whole rows, then single squares */
+        for (let r = 0; r < rows; r++) await pg.click(`[data-hr="${r}"]`); for (let j = 0; j < m % 10; j++) await pg.click(`[data-hc="${rows * 10 + j}"]`); await pg.click('#hsk'); await pg.waitForTimeout(60); continue; }
       if (ai.kind === 'trace') { const tp = ai.find ? (wrong ? ai.pts.map((p, i) => i).filter(i => ai.find.indexOf(i) < 0).slice(0, 1) : ai.find) : [...Array(wrong ? ai.pts.length - 1 : ai.pts.length).keys()];   /* ai.find: only those corners (tap every square corner) */
         for (const i of tp) await pg.click(`[data-tp="${i}"]`); await pg.click('#trk'); await pg.waitForTimeout(60); continue; }
       if (ai.kind === 'ineq') { await pg.click(`[data-iq="${ai.a}"]`); if (ai.op === '≥' || ai.op === '≤') await pg.click(`[data-iq="${ai.a}"]`);

@@ -17,12 +17,14 @@ Batch: M3-FIX (S1 on est1 est2 frac3a-e word3 pv10k col3 mul3 rem3 geo3 dec3; pe
 | mul3 | scene: the classroom carpet; the column problem slip lies on the carpet; chumashim stack grows | 69d4a95a2 |
 | pv10k | scene: the seforim library (core-math-pv0401-today); the truck slip sits on the table; he builds every number with discs (words, expanded form, trades); seforim stack grows; 12 of 18 acts; robot Done 1366 + 390 | this commit |
 | fresh-review fixes | review `docs/v2-gallery/reviews/l23g3-s1-fresh.json`: frac3e wrong answer fixed (big2 Zeidy's cake), est1 never asks a multiple of 10 and Level 2/3 harder, halfway line says 'Halfway rounds up', est2 on the tzedakah box picture with the line on the scene, frac3a-d wording and balance, rem3 more names; robot Done 1366 + 390 for each | this commit |
+| geo3 | scene: the sukkah wall with the carpenter square; paper chain grows on the top beam; he taps every square corner of a shape (`trace` with `find`, new in pv.js), finds square corners among turned angles and rays among lines (findall); 18 of 24 acts; robot Done 1366 + 390 | 7d37e0159 |
+| dec3 | scene: the canteen (tall); each right answer writes a price in chalk on its board; new kind `hsq` (pv.js): a square of 100, a row tab shades a tenth, a square a hundredth; pay counts as an act; 16 of 24 acts; robot Done 1366 + 390 | this commit |
 | frac3a-e | `PV.run({ board })`: every fraction model (line, bars, trays, pans, strips) sits on a board in the story picture; a drawn piece grows per right answer. frac3c, 3e: one or two items changed to act kinds (12 of 18); frac3d: shaded pans count as acts (`act: !bare`), one check item shades himself; frac3e oops choice lengths (M7c) | this commit |
 
 **Shared engine (pv.js / pv.css), opt-in only, no other lesson changes:** `PV.toBoard(box, sels)`, `PV.BOARDSEL`, `PV.run({ board })`, `it.box` on kinds round, two, fline, fbar, trays, fcmp, fcut. A board low in the picture grows upward; it grows with its content up to the picture's height.
 
 ## EXACT NEXT STEP
-1. geo3, dec3 (last two S1 in the batch).
+1. All 13 of the batch are off the S1 list. Next: a second fresh review (below).
 2. per3: its fresh review (`docs/v2-gallery/reviews/l23-g3-area-fresh.json`) has a score of 1: read it, fix, ask a fresh reviewer (reviewer seat L-K1).
 3. A second fresh review of everything above (est1, est2, frac3b scored feel 3 for sameness; word3 stories vs picture 3), then regenerate: `python3 docs/v2-all/program/passes.py && python3 docs/v2-all/program/mk.py && node docs/v2-all/program/ledger.js`.
 
