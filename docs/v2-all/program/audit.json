@@ -10152,7 +10152,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "7682a24d68"
+  "src": "c3a98b343e"
  },
  "grammar/g5-2": {
   "exceptions": [],
@@ -10195,7 +10195,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "0c7654a5bd"
+  "src": "0940c102b8"
  },
  "grammar/g5-21": {
   "exceptions": [],
@@ -10215,7 +10215,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "73a7ab4954"
+  "src": "6a9ef9a23c"
  },
  "grammar/g5-22": {
   "exceptions": [],
@@ -10235,7 +10235,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "5d71f377dc"
+  "src": "0fff944198"
  },
  "grammar/g5-23": {
   "exceptions": [],
@@ -10255,7 +10255,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "80c91b287c"
+  "src": "bc5053203e"
  },
  "grammar/g5-24": {
   "exceptions": [],
@@ -10275,7 +10275,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "4fbc68bf3c"
+  "src": "21f2c2d002"
  },
  "grammar/g5-25": {
   "exceptions": [],
@@ -10295,13 +10295,11 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "90216389e3"
+  "src": "499a21ba33"
  },
  "grammar/g5-26": {
   "exceptions": [],
-  "fails": [
-   "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/grammar-g5-tail-24-28-fresh2.json: lowest score 1"
-  ],
+  "fails": [],
   "meets": [
    "a hook",
    "review of an earlier lesson",
@@ -10313,16 +10311,15 @@
    "pictures only from the art library",
    "a picture on every screen",
    "no guessing: 3+ choices (rule 12)",
-   "every choice is right somewhere (MISTAKES 47)"
+   "every choice is right somewhere (MISTAKES 47)",
+   "independent review, no score below 3"
   ],
-  "ok": false,
-  "src": "41afa68b08"
+  "ok": true,
+  "src": "a011611215"
  },
  "grammar/g5-27": {
   "exceptions": [],
-  "fails": [
-   "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/grammar-g5-tail-24-28-fresh2.json: lowest score 1"
-  ],
+  "fails": [],
   "meets": [
    "a hook",
    "review of an earlier lesson",
@@ -10334,10 +10331,11 @@
    "pictures only from the art library",
    "a picture on every screen",
    "no guessing: 3+ choices (rule 12)",
-   "every choice is right somewhere (MISTAKES 47)"
+   "every choice is right somewhere (MISTAKES 47)",
+   "independent review, no score below 3"
   ],
-  "ok": false,
-  "src": "a5cfedc3bd"
+  "ok": true,
+  "src": "1a83513d6f"
  },
  "grammar/g5-28": {
   "exceptions": [],
@@ -10357,7 +10355,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "46b94e31fd"
+  "src": "5b568edb83"
  },
  "grammar/g5-29": {
   "exceptions": [],
@@ -10376,7 +10374,8 @@
    "every choice is right somewhere (MISTAKES 47)",
    "independent review, no score below 3"
   ],
-  "ok": true
+  "ok": true,
+  "src": "d60b10cd6a"
  },
  "grammar/g5-3": {
   "exceptions": [],
@@ -10419,7 +10418,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "35fe4885bd"
+  "src": "e4ff8896d0"
  },
  "grammar/g5-31": {
   "exceptions": [],
@@ -10439,7 +10438,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "1cf9510873"
+  "src": "6a71c87ad0"
  },
  "grammar/g5-32": {
   "exceptions": [],
@@ -10459,7 +10458,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "18b2811bec"
+  "src": "18a5b527ba"
  },
  "grammar/g5-33": {
   "exceptions": [],
@@ -10479,7 +10478,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "a1a5c94db7"
+  "src": "6db962713b"
  },
  "grammar/g5-34": {
   "exceptions": [],
@@ -10498,7 +10497,8 @@
    "every choice is right somewhere (MISTAKES 47)",
    "independent review, no score below 3"
   ],
-  "ok": true
+  "ok": true,
+  "src": "d8b8b8d785"
  },
  "grammar/g5-35": {
   "exceptions": [],
@@ -10909,7 +10909,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "b35f5a2ea8"
+  "src": "1bc28f7b86"
  },
  "grammar/g5-51": {
   "exceptions": [],
@@ -10929,7 +10929,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "eef26bd053"
+  "src": "1bbe0ca2dd"
  },
  "grammar/g5-52": {
   "exceptions": [],
@@ -10949,7 +10949,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "79d4fd1461"
+  "src": "15b88df077"
  },
  "grammar/g5-53": {
   "exceptions": [],
@@ -10969,7 +10969,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "a04b0b8128"
+  "src": "8b8b778e81"
  },
  "grammar/g5-54": {
   "exceptions": [],
@@ -10989,7 +10989,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "37c7d731da"
+  "src": "5080d0eb91"
  },
  "grammar/g5-55": {
   "exceptions": [],
@@ -11009,7 +11009,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "065cd8134f"
+  "src": "ddd840b76b"
  },
  "grammar/g5-56": {
   "exceptions": [],
@@ -11029,7 +11029,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "979800247f"
+  "src": "3ef0db6341"
  },
  "grammar/g5-57": {
   "exceptions": [],
@@ -11049,7 +11049,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "a3aad6fb87"
+  "src": "13ba16b189"
  },
  "grammar/g5-58": {
   "exceptions": [],
@@ -11069,7 +11069,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "59a5e3fcc0"
+  "src": "57ae7b8944"
  },
  "grammar/g5-59": {
   "exceptions": [],
@@ -11089,7 +11089,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "bc09b0df27"
+  "src": "55f94a8107"
  },
  "grammar/g5-6": {
   "exceptions": [],
@@ -11132,7 +11132,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "0dd6616b50"
+  "src": "47e2b7a642"
  },
  "grammar/g5-61": {
   "exceptions": [],
@@ -11152,7 +11152,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "08c8d4a747"
+  "src": "755d88a936"
  },
  "grammar/g5-62": {
   "exceptions": [],
@@ -11172,7 +11172,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "0155291d49"
+  "src": "f9fdaef062"
  },
  "grammar/g5-63": {
   "exceptions": [],
@@ -11192,7 +11192,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "358311ab7f"
+  "src": "716b41cdc9"
  },
  "grammar/g5-64": {
   "exceptions": [],
@@ -11212,7 +11212,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "ea2918753a"
+  "src": "d076da88b1"
  },
  "grammar/g5-65": {
   "exceptions": [],
@@ -11232,7 +11232,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "3227290c0d"
+  "src": "f103ae668c"
  },
  "grammar/g5-66": {
   "exceptions": [],
@@ -11252,7 +11252,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "3e9103d620"
+  "src": "6b4715f810"
  },
  "grammar/g5-67": {
   "exceptions": [],
@@ -11272,7 +11272,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "d796fee4ea"
+  "src": "2ab9bc5677"
  },
  "grammar/g5-68": {
   "exceptions": [],
@@ -11292,7 +11292,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "8df35f4de5"
+  "src": "8b2490e049"
  },
  "grammar/g5-7": {
   "exceptions": [],

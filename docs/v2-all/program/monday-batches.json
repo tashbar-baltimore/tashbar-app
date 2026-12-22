@@ -137,10 +137,10 @@
   "due": "2026-12-27"
  },
  {
-  "id": "M3-FIX-L23-G3",
+  "id": "M3-CONNEC-L23-G3",
   "sn": "Math",
   "g": "3",
-  "m": "FIX",
+  "m": "CONNECT GAME",
   "n": 1,
   "ids": [
    "g3-math/geo3"
@@ -153,24 +153,36 @@
   "id": "M3-VERIFY-L23-G3",
   "sn": "Math",
   "g": "3",
-  "m": "VERIFY (look)",
-  "n": 15,
+  "m": "VERIFY (checks)",
+  "n": 9,
   "ids": [
-   "g3-math/est1",
    "g3-math/est2",
-   "g3-math/frac3a",
    "g3-math/frac3b",
    "g3-math/frac3c",
    "g3-math/frac3d",
    "g3-math/frac3e",
    "g3-math/word3",
+   "g3-math/mul3",
+   "g3-math/rem3",
+   "g3-math/dec3"
+  ],
+  "owner": "L23-G3",
+  "rev": "COORD",
+  "due": "2026-12-26"
+ },
+ {
+  "id": "M3-VERIFY-L23-G3",
+  "sn": "Math",
+  "g": "3",
+  "m": "VERIFY (look)",
+  "n": 6,
+  "ids": [
+   "g3-math/est1",
+   "g3-math/frac3a",
    "g3-math/meas3a",
    "g3-math/pv10k",
    "g3-math/col3",
-   "g3-math/mul3",
-   "g3-math/rem3",
-   "g3-math/per3",
-   "g3-math/dec3"
+   "g3-math/per3"
   ],
   "owner": "L23-G3",
   "rev": "COORD",
@@ -1088,20 +1100,6 @@
   "due": "2026-12-25"
  },
  {
-  "id": "GR5-FIX-G5-TAIL",
-  "sn": "Grammar, capitals and punctuation",
-  "g": "5",
-  "m": "FIX",
-  "n": 2,
-  "ids": [
-   "grammar/g5-26",
-   "grammar/g5-27"
-  ],
-  "owner": "G5-TAIL",
-  "rev": "COORD",
-  "due": "2026-12-25"
- },
- {
   "id": "GR5-VERIFY",
   "sn": "Grammar, capitals and punctuation",
   "g": "5",
@@ -1145,38 +1143,28 @@
   "sn": "Grammar, capitals and punctuation",
   "g": "5",
   "m": "VERIFY (checks)",
-  "n": 11,
+  "n": 35,
   "ids": [
    "grammar/g5-19",
    "grammar/g5-20",
    "grammar/g5-21",
+   "grammar/g5-22",
+   "grammar/g5-23",
    "grammar/g5-24",
    "grammar/g5-25",
+   "grammar/g5-26",
+   "grammar/g5-27",
+   "grammar/g5-28",
+   "grammar/g5-29",
    "grammar/g5-30",
    "grammar/g5-31",
    "grammar/g5-32",
    "grammar/g5-33",
-   "grammar/g5-52",
-   "grammar/g5-53"
-  ],
-  "owner": "G5-TAIL",
-  "rev": "COORD",
-  "due": "2026-12-26"
- },
- {
-  "id": "GR5-VERIFY-G5-TAIL",
-  "sn": "Grammar, capitals and punctuation",
-  "g": "5",
-  "m": "VERIFY (look)",
-  "n": 22,
-  "ids": [
-   "grammar/g5-22",
-   "grammar/g5-23",
-   "grammar/g5-28",
-   "grammar/g5-29",
    "grammar/g5-34",
    "grammar/g5-50",
    "grammar/g5-51",
+   "grammar/g5-52",
+   "grammar/g5-53",
    "grammar/g5-54",
    "grammar/g5-55",
    "grammar/g5-56",
@@ -1195,7 +1183,7 @@
   ],
   "owner": "G5-TAIL",
   "rev": "COORD",
-  "due": "2026-12-27"
+  "due": "2026-12-26"
  },
  {
   "id": "GR6-VERIFY",
