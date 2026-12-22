@@ -4,7 +4,7 @@
 (function () {
   var H = {
     T1: [['The lock gauge has 10 big marks.', 'Each big mark is one tenth: 0.1.', 'Fill up to the right big mark.'], ['Example: 0.4 is 4 tenths. Fill up 4 big marks.', 'Example: 0.8 is 8 tenths. Fill up 8 big marks.']],
-    T2: [['Each big mark is a tenth. Between two big marks are 10 small marks.', 'Each small mark is one hundredth: 0.01.', 'The first digit is the big marks. The second digit is the small marks.'],
+    T2: [['Each big mark is a tenth. Between two big marks are 10 small marks.', 'Each small mark is one hundredth: 0.01.', 'The first digit after the point is the big marks. The next digit is the small marks.'],
       ['Example: 0.36 is 3 big marks and 6 small marks.', 'Example: 0.61 is 6 big marks and 1 small mark.']],
     T3: [['Dollars go before the point.', 'Cents go after the point, always in 2 places.', 'Dimes are tenths. Pennies are hundredths.'], ['Example: 4 dollars and 8 cents is $4.08, not $4.8.', 'Example: 2 dollars and 9 cents is $2.09, not $2.9.']],
     K1: [['After the point: tenths, then hundredths, then thousandths.', 'One digit in each place.', 'No tenths? Write 0 in the tenths place.'], ['Example: 0.704 is 7 tenths, 0 hundredths and 4 thousandths.', 'Example: 0.058 is 0 tenths, 5 hundredths and 8 thousandths.']],
@@ -13,7 +13,7 @@
     Q2: [['Write the points in one line.', 'A whole number has a point at its end: 9 is 9.00.', 'Add or take away as usual. The point goes straight down.'], ['Example: $6 − $2.15 = $6.00 − $2.15 = $3.85.', 'Example: $8 − $4.35 = $8.00 − $4.35 = $3.65.']],
     C1: [['Times 10, 100 or 1000: the point moves right, 1, 2 or 3 places.', 'Divided by 10, 100 or 1000: the point moves left, 1, 2 or 3 places.', 'Count the zeros. Fill empty places with 0.'],
       ['Example: 0.27 × 100 = 27. 805 ÷ 1000 = 0.805.', 'Example: 0.43 × 10 = 4.3. 62 ÷ 100 = 0.62.']],
-    C2: [['Multiply as if there were no points.', 'Count the digits after the points in the numbers.', 'Put that many digits after the point in the answer. Divided by a whole: the point goes straight up.'],
+    C2: [['Multiply as if there were no points.', 'Count the digits after the points in the numbers.', 'Put that many digits after the point in the answer.', 'Dividing by a whole number? Put the point in the answer right above the point in the number.'],
       ['Example: 2.3 × 0.4: 23 × 4 = 92. Two places: 0.92.', 'Example: 1.6 × 0.3: 16 × 3 = 48. Two places: 0.48.']],
     M1: [['Multiply as if there were no points.', 'Count the places after the points: add them up.', 'Put that many places in the answer. Use 0 if you need more.'], ['Example: 0.7 × 0.1: 7 × 1 = 7. Two places: 0.07.', 'Example: 0.3 × 0.3: 3 × 3 = 9. Two places: 0.09.']],
     M2: [['Make the number you divide by a whole number: move its point right.', 'Move the other point the same number of places.', 'Divide as usual.'], ['Example: 3.6 ÷ 0.9 = 36 ÷ 9 = 4.', 'Example: 4.2 ÷ 0.7 = 42 ÷ 7 = 6.']],

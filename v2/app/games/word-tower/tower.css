@@ -274,3 +274,10 @@ button{font-family:inherit}
 .gk-still .wt-shake,.gk-still .wt-hull,.gk-still .wt-gull.shoo,.gk-still .wt-t-jump .wt-hull,.gk-still .wt-t-spin .wt-gull{animation:none !important}
 .gk-still .wt-gull img{animation:none}.gk-still .wt-gull img+img{display:none}
 .wt-dock{z-index:2;filter:brightness(.5) saturate(.8) drop-shadow(0 6px 6px rgba(0,0,0,.6))}
+
+/* a fact page's marks (review 2026-12-22): heading, bold word, a caption under its library picture */
+.wt-msg .wt-hd { display: block; font-size: 1.08em; margin: 0 0 4px; color: #3b2a10; }
+.wt-msg .wt-fig { display: block; margin: 6px 0 0; }
+.wt-msg .wt-figpic { display: block; height: 86px; max-width: 60%; object-fit: cover; border-radius: 8px; border: 3px solid #fff; box-shadow: 0 2px 6px rgba(0,0,0,.25); margin: 0 0 4px; }
+.wt-msg .wt-fig i, .wt-msg .wt-s.wt-cap { font-style: italic; font-size: .92em; }
+@media (max-width: 600px) { .wt-msg .wt-figpic { height: 64px; } }

@@ -3,7 +3,7 @@
 KRU({
 id: 'k-r21', rung: 'K-R21', kind: 'letter', scene: 'barn', skill: "I can find the letter for the start of umbrella.", builds: "K-R20: the letter for egg",
 game: { game: 'k-abc', skill: 'WS.GK.R21' },
-L: 'u', known: ["s","a","t","p","i","n","m","d","g","o","c","k","e"], words: ["sun","nut","mud","gum","cut","tug","dug","sum"],
+L: 'u', known: ["s","a","t","p","i","n","m","d","g","o","c","k","e"], words: ["sun","nut","mud","gum","cut","tug","dug","hug"],
 today: "Today: a <em>new letter</em>.", todayPic: ['u', 'umbrella'],
 warm: function () { return __KR.hearSort('e'); },
 done: { say: "I know a new letter!", home: "Find an umbrella at home." }
