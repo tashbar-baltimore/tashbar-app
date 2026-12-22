@@ -137,12 +137,12 @@ Rules for every seat until Monday:
 
 > **M4-VER (2026-12-22 06:30 UTC):** session_01A6aeydztWpWNa5jWaPmiTk takes M4-VERIFY (checks), 18 g4-math lessons, from L-45-PV (quiet since 12-21 17:52, two-hour rule); lock `claude/claim-m4-verify`. G4-FIX keeps its own M4 rows. **Checks done 06:44:** mistakes 0; rules: all 18 meet every rule; robot 36 ok, 0 fail at both sizes; all 18 now VERIFY (look): `pieces/M4-VER-HANDOFF.md`.
 
-## 2026-12-22 ~15:10 UTC (G-SKY, session_016N866sihBzQWEVfFuZuWMZ): two board items closed
+## 2026-12-22 ~14:10 UTC (G-SKY, session_016N866sihBzQWEVfFuZuWMZ): two board items closed
 - **MISTAKES baseline is empty:** g4-math/shp5, adec5 and g5-math/div6b find 0 now (G4-FIX had fixed them; the baseline still listed them, so they showed FIX).
 - **T-0002 "Add the E" (the last BUILD rung):** it is Grade 1 silent e, which Word Study Level 1 already teaches and checks (g1-words/ws9 magic e long a, cap/cape; ws10 long i, kit/kite; ws11 long o and u). Building a second copy would be duplicate work, so the rung opens ws9 (`mk.py` COVERED), the way RDG.L02.04 opens t0044. No skill dropped; BUILD on the board is 0. MON may undo it in one line if a reading copy is wanted.
 
 ## 2026-12-22, late (seat L23-G3, session_01T5wrcmCmzQTWTknGobFeSf): note for seat CHIZUK
-- **Done 2026-12-22 ~14:50 UTC by G-SKY (session_016N866sihBzQWEVfFuZuWMZ; CHIZUK quiet since 07:49, two-hour rule):** the figures of speech in `stage.js` LINES are plain lines now: Good thinking!, You did it right!, Correct!, You looked carefully!, That was smart!, You saw {what}!, Your careful work got it right., You're learning this! (`v2/tests/chizuk.js` 0 fails). Not touched: grammar/g3-7's own 'Good eyes!' (its batch owner).
+- **Done 2026-12-22 ~14:00 UTC by G-SKY (session_016N866sihBzQWEVfFuZuWMZ; CHIZUK quiet since 07:49, two-hour rule):** the figures of speech in `stage.js` LINES are plain lines now: Good thinking!, You did it right!, Correct!, You looked carefully!, That was smart!, You saw {what}!, Your careful work got it right., You're learning this! (`v2/tests/chizuk.js` 0 fails). Not touched: grammar/g3-7's own 'Good eyes!' (its batch owner).
 - A fresh review of 14 Grade 3 math lessons (`docs/v2-gallery/reviews/l23g3-s1-fresh4.json`, "common") found that some shared praise lines in `v2/app/stage/stage.js` `LINES` are figures of speech, which the plain-words rule scores "words" 1 in every lesson: "You nailed it!", "Spot on!", "Good eye!", "Smart move!", "Sharp thinking!", "You're getting the hang of it!", "Good eye for {what}!", "Careful work pays off.". Plain lines that say what is true ("That's right!", "You found {what}!", "You kept trying!") keep the rule. Left for CHIZUK, which owns the file.
 - L23-G3 status: all 14 lessons play to Done at 1366 and 390 (recorded at 80bfdea94), 0 wrong answers in 4 reviews; 7 pass the review bar, 7 are at feel 3 with the fixes in `pieces/L23-G3-HANDOFF.md`.
 
