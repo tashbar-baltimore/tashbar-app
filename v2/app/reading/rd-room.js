@@ -15,17 +15,30 @@
    Done. Left out as busy screens: the tip card, Case solved. */
 (function () {
   var esc = function (s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); };
-  var norm = function (s) { return String(s == null ? '' : s).toLowerCase().replace(/[\u201c\u201d"\u2018\u2019'.,!?:;\u2014()*-]/g, ' ').replace(/\s+/g, ' ').trim(); };
+  var norm = function (s) { return String(s == null ? '' : s).toLowerCase().replace(/[\u201c\u201d"\u2018\u2019'.,!?:;\u2014()*#^-]/g, ' ').replace(/\s+/g, ' ').trim(); };
   var has = function (a, b) { a = ' ' + norm(a) + ' '; b = norm(b); return !!b && a.indexOf(' ' + b + ' ') >= 0; };
   var shuf = function (a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; };
   /* sentences (and clauses ending in ; or :, and lines), as the Review Room player counts them */
   var sents = function (text) { var out = [];
     String(text).split('\n').forEach(function (ln, li) { var cur = [];
-      ln.split(/\s+/).filter(Boolean).forEach(function (t) { cur.push(t); if (/[.!?;:]["\u201d\u2019'*)]*$/.test(t) && !/^["\u201c\u2018']*(Mr|Mrs|Ms|Dr|St)\.$/.test(t)) { out.push({ t: cur.join(' '), br: false }); cur = []; } });
-      if (cur.length) out.push({ t: cur.join(' '), br: false }); if (out.length && li < String(text).split('\n').length - 1) out[out.length - 1].br = true; });
+      var inQ = false, par = 0, tk = ln.split(/\s+/).filter(Boolean);   /* RD-VERIFY 2026-12-22: a quote's last word or two stay with it ("Sidewalk! Sidewalk!" was cut in two, so t0027's proof could not be tapped); longer quotes still split by sentence */
+      tk.forEach(function (t, i) { cur.push(t); (t.match(/["\u201c\u201d]/g) || []).forEach(function (c) { inQ = c === '\u201c' ? true : c === '\u201d' ? false : !inQ; });
+        var tail = false; if (inQ) for (var k = i + 1; k <= i + 2 && k < tk.length; k++) if (/["\u201d]/.test(tk[k])) { tail = true; break; }
+        if (/\(/.test(t)) par++; if (/\)/.test(t)) par = Math.max(0, par - 1);
+        /* RR-G68: no cut at ; or : inside a quote or ( ), after initials (Y.S.), or at a quote's end when "he said" follows */
+        var nx = tk[i + 1] || '', said = /["\u201d]$/.test(t) && /^[a-z]/.test(nx), soft = /[;:]["\u201d\u2019'*)]*$/.test(t) && (inQ || par > 0);
+        if (!tail && !said && !soft && /[.!?;:]["\u201d\u2019'*)]*$/.test(t) && !/^["\u201c\u2018'(]*(Mr|Mrs|Ms|Dr|St)\.$/i.test(t) && !/^["\u201c\u2018'(]*([A-Z]\.){2,}$/.test(t)) { out.push({ t: cur.join(' '), br: false }); cur = []; } });
+      if (cur.length) out.push({ t: cur.join(' '), br: false }); else if (out.length && !tk.length) out[out.length - 1].gap = true;   /* a blank line: a gap, so stanzas and paragraphs show (RR-G45) */
+      if (out.length && li < String(text).split('\n').length - 1) out[out.length - 1].br = true; });
     return out; };
+  /* RR-PLAYER 2026-12-22 (fresh review RR-G23): the Review Room marks are drawn, never shown raw: a line "# Food for Birds" is a heading,
+     "^ A cardinal in snow." a caption under the picture, *feeder* a bold word (t0030 teaches headings, bold words and captions) */
+  var mk = function (h) { return h.replace(/(^|\s)\*([^*]+?)\*(?=[\s.,!?;:\u201d"']|$)/g, '$1<b class="rdb">$2</b>').replace(/\*/g, ''); };
+  var lineKind = function (t) { return /^#\s/.test(t) ? 'rdh' : /^\^\s/.test(t) ? 'rdcap' : ''; };
+  var strip = function (t) { return String(t).replace(/^[#^]\s+/, ''); };
+  var wtxt = function (t) { return String(t).split('\n').map(function (l) { var k = lineKind(l); return k ? '<span class="rdline ' + k + '">' + mk(esc(strip(l))) + '</span>' : mk(esc(l)) + '<br>'; }).join('').replace(/(<br>)+$/, ''); };   /* Watch me: headings and captions look the same as on the story pages */
   var groups = function (a) { return a.proofAll ? [].concat(a.proof).map(function (p) { return [].concat(p); }) : [[].concat(a.proof).reduce(function (x, y) { return x.concat(y); }, [])]; };
-  var proves = function (s, list) { return list.some(function (p) { return has(s, p) || (norm(p).split(' ').length >= 3 && has(p, s)); }); };
+  var proves = function (s, list) { return list.some(function (p) { return has(s, p) || ((norm(s).split(' ').length >= 3 || /\.["\u201d\u2019']*$/.test(s)) && has(p, s));   /* RR-G45: a short call or question ('Elchanan!', 'Test?') is not proof; a short sentence inside the proof is ('That way. West.') */   /* a card inside a proof counts when it is a real part of a sentence (3+ words, or it ends one: "West." in t0025); a heading like 'Beavers' is not proof (t0038) */ }); };
 
   var short8 = function (t) { return String(t).replace(/<[^>]+>/g, '').split(/[.!?]/).every(function (x) { return x.trim().split(/\s+/).filter(Boolean).length <= 8; }); };
   var big = function (t, fall) { return short8(t) ? STAGE.say(esc(t)) : STAGE.say(fall) + '<div class="rdq">' + esc(t) + '</div>'; };
@@ -39,9 +52,18 @@
     /* the story page as HTML: sentences (tappable when tap = 's'), or words (tap = 'w') */
     var pageHtml = function (text, leaf, tap) {
       var ss = sents(text), wi = 0;
-      return '<div class="rdpage" role="group" aria-label="The story">' + ss.map(function (s, k) { var on = leaf && leaf.got[k] ? ' proved' : '';
-        var inner = tap === 'w' ? s.t.split(' ').map(function (w) { return '<button class="rdw" data-rw="' + (wi++) + '">' + esc(w) + '</button>'; }).join(' ') : esc(s.t);
-        return (tap === 's' ? '<button class="rds' + on + '" data-rs="' + k + '">' + inner + '</button>' : '<span class="rds' + on + '">' + inner + '</span>') + (s.br ? '<br>' : ' '); }).join('') + '</div>'; };
+      return '<div class="rdpage" role="group" aria-label="The story">' + ss.map(function (s, k) { var on = leaf && leaf.got[k] ? ' proved' : '', lk = lineKind(s.t), bold = false;
+        var inner = tap === 'w' ? s.t.split(' ').map(function (w) { var i = wi++; if (/^[#^]$/.test(w)) return '';
+            var b = bold || /^[^\w*]*\*/.test(w); bold = b && !/\*[^\w*]*$/.test(w); return '<button class="rdw' + (b ? ' rdb' : '') + '" data-rw="' + i + '">' + esc(w.replace(/\*/g, '')) + '</button>'; }).join(' ').trim()
+          : mk(esc(strip(s.t)));
+        var el = (tap === 's' ? '<button class="rds' + on + (lk ? ' ' + lk : '') + '" data-rs="' + k + '">' + inner + '</button>' : '<span class="rds' + on + (lk ? ' ' + lk : '') + '">' + inner + '</span>');
+        return lk ? '<span class="rdline ' + lk + '">' + el + '</span>' : el + (s.br ? '<br>' + (s.gap ? '<span class="rdgap"></span>' : '') : ' '); }).join('') + '</div>'; };
+    /* a word tap is right only inside the answer's own words in the story (RR-G23: "Shmuli" anywhere counted for "Shmuli read ten books") */
+    var spanOf = function (words, ans) { var W = words.map(function (w) { return norm(w); }), ok = {}, any = false;
+      ans.forEach(function (x) { var A = norm(x).split(' ').filter(Boolean); if (!A.length) return;
+        for (var i = 0; i + A.length <= W.length; i++) { var j = 0, k = i, got = []; while (j < A.length && k < W.length) { if (!W[k]) { k++; continue; } if (W[k] !== A[j]) break; got.push(k); j++; k++; }
+          if (j === A.length) { got.forEach(function (g) { ok[g] = true; }); any = true; } } });
+      return any ? ok : null; };
     /* ONE QUESTION ON THE PAGE (an act on the scene): it.draw / it.auto as the stage asks (pv.js "A LESSON'S OWN ACT") */
     var askItem = function (text, P, a, o) {
       o = o || {}; var leaf = o.leaf || null, ss = sents(text), G = a.choices ? groups(a) : null;
@@ -54,7 +76,8 @@
           var miss = false, stage = choices ? 0 : 1, got = {}, gHit = {}, nextT = null;
           it._toProof = function () { if (stage === 0 && nextT) { clearTimeout(nextT); nextT = null; stage = 1; paint(); } };
           var paint = function () {
-            var ask = stage === 0 ? 'Read it. Tap the answer.' : G ? (a.proofAll ? 'Now tap the 2 sentences that show it.' : 'Now show me where it says so.') : 'Tap the answer in the story.';
+            var ask = stage === 0 ? 'Read it. Tap the answer.' : G ? (a.proofAll ? 'Now tap the ' + G.length + ' sentences that show it.' : 'Now show me where it says so.') : 'Tap the answer in the story.';
+            if (stage === 1 && !quiet && o.hint !== false && a.pickHint && a.hint) PV._hint = { text: esc(a.hint), open: false };   /* RR-G68: the proof step has its own hint */
             PV.show(sc, head + STAGE.say(ask) + '<div class="rdq">' + esc(a.q) + (stage === 1 && choices ? '<span class="rdans">' + esc(a.answer) + ' ✔</span>' : '') + '</div>' +
               pageHtml(text, leaf, stage === 1 ? (G ? 's' : 'w') : '') + (stage === 0 ? '<div class="picks">' + choices.map(function (c, i) { return '<button class="pk" data-c="' + i + '">' + esc(c) + '</button>'; }).join('') + '</div>' : ''));
             PV.$$('[data-rs]').forEach(function (b) { if (got[b.dataset.rs]) b.classList.add('pick'); });
@@ -67,26 +90,27 @@
               got[k] = true; gHit[gi] = true; b.classList.add('pick'); STAGE.tone([[700, .05, .08, 'sine']]);
               if (G.every(function (g, j) { return gHit[j]; })) { b.closest('.rdpage').classList.add('done'); end(!miss, ss[k].t, b); } }; });
             var words = text.split(/\s+/).filter(Boolean), ans = [a.answer].concat(a.also || []);
-            var key = function (w) { return norm(w); }, STOP = /^(a|an|the|to|on|in|at|of|by|it|he|his)$/;
+            var key = function (w) { return norm(w); }, STOP = /^(a|an|the|to|on|in|at|of|by|it|he|his)$/, sp = spanOf(words, ans);
+            var good = function (i) { var w = key(words[i]); return !!w && !STOP.test(w) && (sp ? !!sp[i] : ans.some(function (x) { return (' ' + norm(x) + ' ').indexOf(' ' + w + ' ') >= 0; })); };
             PV.$$('[data-rw]').forEach(function (b) { b.onclick = function () { if (b.closest('.rdpage').classList.contains('done')) return; b.closest('.rdpage').classList.add('done');
-              var w = key(words[+b.dataset.rw]), ok = !STOP.test(w) && ans.some(function (x) { return (' ' + norm(x) + ' ').indexOf(' ' + w + ' ') >= 0; });
-              b.classList.add(ok ? 'pick' : 'nope'); if (!ok && !quiet) PV.$$('[data-rw]').forEach(function (x) { var v = key(words[+x.dataset.rw]); if (!STOP.test(v) && has(a.answer, v)) x.classList.add('show'); });
+              var ok = good(+b.dataset.rw);
+              b.classList.add(ok ? 'pick' : 'nope'); if (!ok && !quiet) PV.$$('[data-rw]').forEach(function (x) { if (good(+x.dataset.rw)) x.classList.add('show'); });
               end(ok, words[+b.dataset.rw], b); }; });
           };
           var end = function (ok, ans, el) { if (ok && leaf && !quiet) { Object.keys(got).forEach(function (k) { leaf.got[k] = true; }); }
-            if (!ok && o.twin && a.twin) missed.push([a.twin, a.kind]); finish(ok, ans, el, why); };
+            if (!ok && o.twin && a.twin && !seenTw[a.twin.text]) missed.push([a.twin, a.kind]); finish(ok, ans, el, why); };
           paint();
         },
         auto: function (wrong) {   /* the test robot plays it with real taps */
           var click = function (sel) { var b = document.querySelector(sel); if (b) b.click(); return !!b; };
           var step2 = function () { if (G) { if (wrong) { var bad = sents(text).map(function (s, k) { return k; }).filter(function (k) { return !G.some(function (g) { return proves(sents(text)[k].t, g); }); })[0]; if (bad != null) { click('[data-rs="' + bad + '"]'); return; } }
               G.forEach(function (g) { var k = sents(text).map(function (s, k) { return k; }).filter(function (k) { return proves(sents(text)[k].t, g); })[0]; click('[data-rs="' + k + '"]:not(.pick)'); }); }
-            else { var ws = text.split(/\s+/).filter(Boolean), j = -1; ws.forEach(function (w, i) { var v = norm(w); if (j < 0 && v && !/^(a|an|the|to|on|in|at|of|by|it|he|his)$/.test(v) && (wrong ? !has(a.answer, v) && !(a.also || []).some(function (x) { return has(x, v); }) : has(a.answer, v))) j = i; }); click('[data-rw="' + j + '"]'); } };
+            else { var ws = text.split(/\s+/).filter(Boolean), sp = spanOf(ws, [a.answer].concat(a.also || [])), j = -1; ws.forEach(function (w, i) { var v = norm(w); if (j < 0 && v && !/^(a|an|the|to|on|in|at|of|by|it|he|his)$/.test(v) && (sp ? (wrong ? !sp[i] && !has(a.answer, v) : sp[i]) : (wrong ? !has(a.answer, v) && !(a.also || []).some(function (x) { return has(x, v); }) : has(a.answer, v)))) j = i; }); click('[data-rw="' + j + '"]'); } };
           if (choices) { click('[data-c="' + (wrong ? (right + 1) % choices.length : right) + '"]'); if (it._toProof) it._toProof(); } step2(); }
       };
       return it;
     };
-    var seenTw = {};   /* twin stories he has already met (missed ones, mixed review): the check takes only new ones */
+    /* (seenTw is declared before the screens: Watch me prove it takes one twin) */   /* twin stories he has already met (missed ones, mixed review): the check takes only new ones */
     var twinItem = function (t, P, kind) { seenTw[t.text] = 1; return askItem(t.text, P, t, { kind: kind }); };   /* the twin is a whole question: choices and proof when it has them */
     var because = function (s) {   /* Say it with proof: the answer, then the proof, from cards */
       var bT = null, A = shuf(s.answers), Pf = shuf(s.proofs), rA = A.filter(function (x) { return x.ok; })[0], rP = Pf.filter(function (x) { return x.ok; })[0];
@@ -103,24 +127,38 @@
         auto: function (wrong) { var c = function (i) { var b = document.querySelector('[data-b="' + i + '"]'); if (b) b.click(); };
           c(wrong ? A.indexOf(A.filter(function (x) { return !x.ok; })[0]) : A.indexOf(rA)); if (this._go) this._go(); c(Pf.indexOf(rP)); } };
     };
+    /* RR-PLAYER 2026-12-22: Watch me prove it (I do for the act he does next): the guide answers one question and taps its proof.
+       It plays on the twin of the first Together question (same kind, a new short story), so no question he will answer is given away. */
+    var prove = function (sc, t) {
+      var ss = sents(t.text), G = t.choices ? groups(t) : null, on = ss.map(function (x) { return G ? G.some(function (g) { return proves(x.t, g); }) : has(x.t, t.answer); });
+      var line = '', paint = function (st) { PV.show(sc, STAGE.say('My turn. Watch me prove it.') + '<div class="rdq">' + esc(t.q) + (st >= 2 ? '<span class="rdans">' + esc(t.answer) + ' ✔</span>' : '') + '</div>' +
+        '<div class="rdpage">' + ss.map(function (x, k) { var lk = lineKind(x.t), el = '<span class="rds' + (st >= 3 && on[k] ? ' show' : '') + (lk ? ' ' + lk : '') + '">' + mk(esc(strip(x.t))) + '</span>'; return lk ? '<span class="rdline ' + lk + '">' + el + '</span>' : el + (x.br ? '<br>' + (x.gap ? '<span class="rdgap"></span>' : '') : ' '); }).join('') + '</div>' +
+        (t.choices && st < 3 ? '<div class="picks">' + t.choices.map(function (c) { return '<span class="pk' + (st >= 2 && c === t.answer ? ' pick' : '') + '">' + esc(c) + '</span>'; }).join('') + '</div>' : '') + '<ol class="demo rdone" id="dmo">' + (line ? '<li>' + esc(line) + '</li>' : '') + '</ol>'); };
+      var lines = [[1, 'First I read the question.'], [2, t.choices ? 'I tap the answer.' : 'I find the answer.'], [3, G ? 'Now I tap where it says so.' : 'It is right here in the story.'], [3, 'The story shows it. That is my proof.']], k = 0;
+      var step = function () { if (k >= lines.length) { PV.next('Your turn! I will help', PV.go); return; } var l = lines[k++]; line = l[1]; paint(l[0]); STAGE.tone([[560 + k * 40, .05, .08, 'triangle']]); STAGE.speakThen(l[1], step, { min: 1400 }); };
+      paint(0); STAGE.whenQuiet(step, 700);
+    };
     var watch = function (sc, s) {   /* My turn. Just watch: each line lights the words it talks about */
       setPic(pic(s.pic), s.alt);
-      PV.show(sc, STAGE.say('My turn. Just watch.') + '<div class="rdq">' + esc(s.say) + '</div><div class="rdpage" id="rdw">' + esc(s.text).replace(/\n/g, '<br>') + '</div><ol class="demo rdone" id="dmo"></ol>');
-      var k = 0, base = esc(s.text).replace(/\n/g, '<br>'), step = function () { var ol = document.getElementById('dmo'); if (!ol) return;
+      PV.show(sc, STAGE.say('My turn. Just watch.') + '<div class="rdq">' + esc(s.say) + '</div><div class="rdpage" id="rdw">' + wtxt(s.text) + '</div><ol class="demo rdone" id="dmo"></ol>');
+      var k = 0, base = wtxt(s.text), step = function () { var ol = document.getElementById('dmo'); if (!ol) return;
         if (k >= s.demo.length) { PV.next('Your turn! I will help', PV.go); return; }
         var d = s.demo[k]; String(d.mark || '').split('|').filter(Boolean).forEach(function (m) { var e = esc(m), at = base.indexOf(e); if (at >= 0 && base.lastIndexOf('<mark', at) <= base.lastIndexOf('</mark>', at)) base = base.slice(0, at) + '<mark class="rdhl">' + e + '</mark>' + base.slice(at + e.length); });   /* the marks stay lit */
-        document.getElementById('rdw').innerHTML = base; ol.innerHTML = '<li>' + esc(d.say) + '</li>';   /* one short line at a time (HoS reading note 2) */ STAGE.speak(d.say); STAGE.tone([[560 + k * 40, .05, .08, 'triangle']]); k++; setTimeout(step, 2400); };
-      setTimeout(step, 700);
+        document.getElementById('rdw').innerHTML = base; ol.innerHTML = '<li>' + esc(d.say) + '</li>';   /* one short line at a time (HoS reading note 2) */ STAGE.tone([[560 + k * 40, .05, .08, 'triangle']]); k++; STAGE.speakThen(d.say, step, { min: 1500 }); };
+      STAGE.whenQuiet(step, 700);
     };
 
     /* ---------- the screens ---------- */
+    var caseMore = [], seenTw = {};   /* twin stories he has already met (the demo, missed ones): the check takes only new ones */
     var S = [], H = function (t, c) { return '<p style="margin:0 0 4px;font-weight:800;color:' + (c || '#2c6aad') + '">' + t + '</p>'; }, sc0 = L.scenes, n = 0, warmDone = false, caseAsks = [], checkS = null;
     sc0.forEach(function (s, idx) {
       var id = function (b) { n++; return b + n; }, P = { src: pic(s.pic), alt: s.alt };
       if (s.type === 'hook') S.push({ id: 'hook', sec: 'warm', label: 'Today', run: function (sc) { setPic(P.src, P.alt); PV.show(sc, big(s.title, 'Today we read a story.') + '<div class="rdhook"><p>' + esc(s.say) + '</p></div>'); PV.next(s.button || 'Let\'s read'); } });
       else if (s.type === 'page' && !warmDone && /review/i.test(s.title || '') && s.ask) { warmDone = s;
         S.push({ id: 'review1', sec: 'warm', label: 'Warm-up', run: function (sc) { var it = askItem(s.text, P, s.ask, { leaf: null }); PV.nextHint = it.hint ? [esc(it.hint), true] : null; PV.ask(sc, it, 'learn', PV.go, { head: H('From the lesson before', '#8a5cc2') }); } }); }
-      else if (s.type === 'watch') S.push({ id: id('teach'), sec: 'learn', label: 'Watch me', run: function (sc) { watch(sc, s); } });
+      else if (s.type === 'watch') { S.push({ id: id('teach'), sec: 'learn', label: 'Watch me', run: function (sc) { watch(sc, s); } });
+        var tp = sc0.filter(function (x) { return x.type === 'page' && x.ask && x.ask.twin && x !== warmDone && !/review/i.test(x.title || ''); })[0];
+        if (tp) { seenTw[tp.ask.twin.text] = 1; S.push({ id: id('teach'), sec: 'learn', label: 'Watch me prove it', run: function (sc) { setPic(pic(tp.pic), tp.alt); prove(sc, tp.ask.twin); } }); } }
       else if (s.type === 'page') {
         if (!s.ask) S.push({ id: id('read'), sec: 'together', label: 'Read', run: function (sc) { setPic(P.src, P.alt); leafOf(s); PV.show(sc, (s.title ? big(s.title, 'Read this page.') : '') + pageHtml(s.text, leafOf(s), '')); PV.info('Read this page. Then turn it.'); PV.next('Turn the page'); } });
         else S.push({ id: id('we'), sec: 'together', label: 'Together', run: function (sc) { var it = askItem(s.text, P, s.ask, { leaf: leafOf(s), twin: true }); PV.nextHint = it.hint ? [esc(it.hint), true] : null; PV.ask(sc, it, 'learn', PV.go); } });
@@ -131,10 +169,15 @@
         window.__ai = { kind: 'guess', drawn: 1, n: s.title, auto: function () { var b = document.querySelector('[data-g="0"]'); if (b) b.click(); } }; } });   /* his guess: no right answer, no pay; the reply says what the clues show */
       else if (s.type === 'twins') S.push({ id: id('twin'), sec: 'together', label: 'One more like it', run: function (sc) {
         var list = missed.splice(0); if (!list.length) { PV.go(); return; } var i = 0, one = function () { if (i >= list.length) { PV.go(); return; } var it = twinItem(list[i][0], null, list[i][1]); PV.nextHint = it.hint ? [esc(it.hint), true] : null; PV.ask(sc, it, 'learn', function () { i++; one(); }, { head: H('One more like it · ' + (i + 1) + ' of ' + list.length) }); }; one(); } });
-      else if (s.type === 'because') S.push({ id: 'we-proof', sec: 'together', label: 'Say it with proof', run: function (sc) { PV.ask(sc, because(s), 'learn', PV.go); } });
-      else if (s.type === 'case') { caseAsks = s.asks.map(function (a) { return { text: s.text, P: P, a: a }; });
-        S.push({ id: 'practice', sec: 'practice', label: 'Try it', run: function (sc) { var lastK = -1, list = caseAsks;
-          PV.ladder(sc, [{ name: 'Try it: ' + (s.title || '').replace(/^New [a-z]+: /i, ''), n: list.length, gen: function (k) { var c = list[k % list.length]; if (k === lastK && c.a.twin) { lastK = -1; return twinItem(c.a.twin, null, c.a.kind); } lastK = k; return askItem(c.text, c.P, c.a, {}); } }], PV.go); } }); }
+      else if (s.type === 'because') S.push({ id: S.some(function (x) { return x.id === 'we-proof'; }) ? 'we-proof2' : 'we-proof', sec: 'together', label: 'Say it with proof', run: function (sc) { PV.ask(sc, because(s), 'learn', PV.go); } });
+      else if (s.type === 'case') { var first = !caseAsks.length; (s.more || []).forEach(function (m) { (m.asks || []).forEach(function (q) { caseMore.push({ s: m, a: q }); }); }); caseAsks = caseAsks.concat(s.asks.map(function (a) { return { text: s.text, P: P, a: a }; }));   /* RR-G45: a lesson with two Try it stories plays both */
+        if (first) S.push({ id: 'practice', sec: 'practice', label: 'Try it', run: function (sc) {   /* RR-PLAYER: a try of about 6 (TEACH-PRACTICE-DEEPEN 1b): the case, then a new short story for each of its questions */
+          var q = caseAsks.map(function (c) { return function () { return askItem(c.text, c.P, c.a, {}); }; })
+            .concat(caseAsks.filter(function (c) { return c.a.twin; }).map(function (c) { return function () { return twinItem(c.a.twin, null, c.a.kind); }; }))
+            .concat(caseMore.map(function (m) { return function () { return askItem(m.s.text, { src: pic(m.s.pic), alt: m.s.alt }, m.a, {}); }; }))   /* RR-TRY6: case.more = one more short story with the case's questions, so the try is about 6 */
+            .concat(tryMore().map(function (m) { return function () { return askItem(m.s.text, { src: pic(m.s.pic), alt: m.s.alt }, m.a, {}); }; }));
+          var i = 0;   /* each call is the next question: a miss shows why, then a new one (no question twice in a row) */
+          PV.ladder(sc, [{ name: sc0.filter(function (x) { return x.type === 'case'; }).length > 1 ? 'Try it' : 'Try it: ' + (s.title || '').replace(/^New [a-z]+: /i, ''), n: Math.min(6, q.length), gen: function () { return q[i++ % q.length](); } }], PV.go); } }); }
       else if (s.type === 'check') checkS = s;
     });
     /* MIXED REVIEW (no game level follows yet): today's skill twice (the case's twin stories), earlier lessons of his grade three times (L.mix, made by rr2stage.js) */
@@ -147,12 +190,23 @@
     var stars = 1, set = 0;
     /* the check: set A = the unseen story's questions, topped up to 4 with new twin stories; set B (and C) = 4 more new twin stories */
     var twPool = function () { var o = []; sc0.forEach(function (x) { [x.ask].concat(x.asks || []).forEach(function (a) { if (a && a.twin && !seenTw[a.twin.text] && o.every(function (y) { return y[0].text !== a.twin.text; })) o.push([a.twin, a.kind]); }); }); return shuf(o); };
+    /* RR-PLAYER 2026-12-22: the check bank. check.more = more short unseen stories on today's skill ({ text, pic, alt, asks }), then L.next (Tomorrow's story,
+       rr2stage.js), for the check of 6 (NEVER BEND: no hints, a new set on a fail). The try takes the last ones it needs; set A, B and C take the rest in order.
+       Until a lesson has them, the check tops up with unseen twin stories, as before. */
+    var bank = []; (checkS && checkS.more || []).concat(L.next || []).forEach(function (m) { (m.asks || [m]).forEach(function (a) { bank.push({ s: m, a: a }); }); });
+    var tryNeed = function () { return Math.max(0, 6 - caseMore.length - 2 * caseAsks.filter(function (c) { return c.a.twin; }).length - caseAsks.filter(function (c) { return !c.a.twin; }).length); };
+    var tryMore = function () { var n = Math.min(tryNeed(), Math.max(0, bank.length - 12 + (checkS ? checkS.asks.length : 0))); return n ? bank.splice(bank.length - n, n) : []; };
+    var bk = 0, fromBank = function (n) { var out = []; while (out.length < n && bk < bank.length) { var m = bank[bk++]; var it = askItem(m.s.text, { src: pic(m.s.pic), alt: m.s.alt }, m.a, { hint: false }); delete it.hint; out.push(it); } return out; };
     var used = {}, fresh = function (n) { var out = []; twPool().forEach(function (t) { if (out.length < n && !used[t[0].text]) { used[t[0].text] = 1; out.push(t); } }); if (out.length < n) { used = {}; } return out.map(function (t) { var it = twinItem(t[0], null, t[1]); delete it.hint; return it; }); };
-    var checkSet = function () { var w = set++;
-      if (w === 0) { var a = shuf(checkS.asks).map(function (a) { var it = askItem(checkS.text, { src: pic(checkS.pic), alt: checkS.alt }, a, { hint: false }); delete it.hint; return it; }); return a.concat(fresh(Math.max(0, 4 - a.length))); }
-      return fresh(4); };
+    var pend = null, checkSet = function () {   /* RR-PLAYER: PV.check asks again when a question has the same words as the one before (a new story, same question): give the same set in a new order, never use up new stories on a retry (t0012 had a check of 3) */
+      if (pend && !pend.used) return shuf(pend.items);
+      var out = checkSet0(); pend = { items: out, used: false }; out.forEach(function (it) { var d = it.draw; it.draw = function () { pend.used = true; return d.apply(this, arguments); }; }); return out; };
+    var checkSet0 = function () { var w = set++;
+      if (w === 0) { var a = shuf(checkS.asks).map(function (a) { var it = askItem(checkS.text, { src: pic(checkS.pic), alt: checkS.alt }, a, { hint: false }); delete it.hint; return it; }); a = a.concat(fromBank(6 - a.length)); return a.concat(fresh(Math.max(0, 6 - a.length))); }
+      if (bk >= bank.length && bank.length >= 6) bk = 0;   /* set C, after he learns it again: the bank from the top (set A's new stories, not set B's) */
+      var b = fromBank(6); return b.concat(fresh(6 - b.length)); };
     if (checkS) S.push({ id: 'check', sec: 'check', label: 'Check', run: function (sc) {
-      PV.show(sc, STAGE.say('Now the <em>check</em>. No hints.') + '<p style="font-size:22px">A new story. ' + checkS.asks.length + ' questions. You may miss 1.</p>');
+      PV.show(sc, STAGE.say('Now the <em>check</em>. No hints.') + '<p style="font-size:22px">New stories. 6 questions. You may miss 1.</p>');
       PV.next('Start', function () { PV.check(sc, checkSet, function (st) { stars = st; PV.go(); }); }); } });
     var done = sc0.filter(function (s) { return s.type === 'done'; })[0] || { say: 'You did it!', pic: sc0[0].pic, alt: sc0[0].alt };
     S.push({ id: 'done', sec: 'done', label: 'Done', run: function (sc) {
@@ -177,5 +231,6 @@
     '.rdtap{font-size:20px;font-weight:700;color:#2c6aad;margin:2px 0 0}.rdans{font-size:21px;font-weight:800;color:#2e7d32;margin:4px 0 0}.rdhook p,.rdhook{font-size:22px;margin:6px 0}' +
     '.rdone{list-style:none;padding:0;font-size:22px;font-weight:700;color:#2c6aad;min-height:3em}mark.rdhl{background:#ffe08a;border-radius:6px;padding:0 3px}.rdbec{font-size:21px;margin:8px 0;line-height:1.6}.rdbec span{display:inline-block;min-width:80px;border-bottom:3px solid #e6b400;font-weight:700}' +
     '.rdbook{display:grid;gap:10px;margin:6px 0 10px}.rdleaf{display:grid;grid-template-columns:120px 1fr;gap:10px;align-items:center}.rdleaf img{width:120px;border-radius:10px}.rdleaf .rdpage{font-size:17px;margin:0}' +
+    '.rdgap{display:block;height:.6em}.rdline{display:block;margin:2px 0}.rdline.rdh{font-size:1.12em;font-weight:900;color:#1f4f86}.rdline.rdcap{font-size:.85em;font-style:italic;color:#5b5b5b}b.rdb,.rdw.rdb{font-weight:900}' +
     '@media (max-width:700px){.rdpage{font-size:19px;padding:10px 12px;line-height:1.6}.rdleaf{grid-template-columns:80px 1fr}.rdleaf img{width:80px}}';
 })();

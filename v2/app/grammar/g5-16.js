@@ -23,7 +23,7 @@ GRU({
   skill: 'I can spell plurals and use collective nouns.',
   builds: 'Level 5, Lesson 15: singular and plural nouns',
   game: { game: 'switch-yard', skill: 'GRAM.L05.13' },
-  alt: { 'We packed six potatoes for the trip.': ['For the trip we packed six potatoes.'], 'The crew took two radios up the trail.': ['Up the trail the crew took two radios.'], 'The class is on the bus now.': ['Now the class is on the bus.', 'The class is now on the bus.'] },
+  alt: { 'The flock has a nest by the lake.': ['By the lake the flock has a nest.'], 'The crew is ready at six.': ['At six the crew is ready.'], 'We ate four tomatoes at the camp.': ['At the camp we ate four tomatoes.'], 'We packed six potatoes for the trip.': ['For the trip we packed six potatoes.'], 'The crew took two radios up the trail.': ['Up the trail the crew took two radios.'], 'The class is on the bus now.': ['Now the class is on the bus.', 'The class is now on the bus.'] },
   photos: [['/pics/core-c45-b2-ch1.webp', 'The bunk on Ridge Trail; Avrumi points at an anvil cloud'], ['/pics/core-c45-b2-ch4.webp', 'Everything from their packs laid out on a poncho; a deer runs off']],
   hook: { label: 'Pack for the hike', title: 'Potatos? Potatoes!',
     pic: '/pics/core-c45-b2-ch1.webp', alt: 'The bunk on Ridge Trail; Avrumi points at an anvil cloud',
@@ -38,7 +38,7 @@ GRU({
     { label: 'o words with -es', title: 'Some o words add -es.', text: 'One tomato. Two tomatoes. One hero. Two heroes.',
       steps: [['<b>Tomato</b> ends in o. It adds <b>-es</b>.', [4], 'hA'],
         ['<b>Hero</b> adds <b>-es</b> too.', [10], 'hB'],
-        ['Learn these by heart: tomatoes, potatoes, heroes, echoes.', [4, 10], 'hD']],
+        ['These four add -es: tomatoes, potatoes, heroes, echoes.', [4, 10], 'hD']],
       end: 'Tomatoes, potatoes, heroes and echoes add -es.' },
     { label: 'o words with -s', title: 'Other o words add -s.', text: 'One radio. Two radios. One piano. Two pianos.',
       steps: [['<b>Radio</b> just adds <b>-s</b>.', [4], 'hA'],
@@ -68,15 +68,15 @@ GRU({
     T('A flock flew over our crew at dawn.', ['flock', 'crew'], 'Tap the 2 collective nouns.', 'A <b>flock</b> of birds and our <b>crew</b> of boys: each is one group.'),
     T('Our class sang for the family in the hall.', ['class', 'family'], 'Tap the 2 collective nouns.', '<b>Class</b> and <b>family</b> each name a group as one thing.'),
     T('The herd ran when the team came near.', ['herd', 'team'], 'Tap the 2 collective nouns.', 'A <b>herd</b> of deer and a <b>team</b> of boys: each is one group.'),
-    P(VB, 'The crew ___ the map.', ['has', 'have'], 0, 'One group: <b>has</b>.'),
-    P(VB, 'The boys ___ at the trail.', ['was', 'were'], 1, '<b>Boys</b> is a plural, not a group word: <b>were</b>.')
+    P(VB, 'The crew ___ the map.', ['has', 'have', 'having'], 0, 'One group: <b>has</b>.'),
+    P(VB, 'The boys ___ at the trail.', ['was', 'were', 'being'], 1, '<b>Boys</b> is a plural, not a group word: <b>were</b>.')
   ],
   L2: [
     P(WP, 'Ranger Morales showed us two ___.', ['videos', 'videoes', 'videose'], 0, 'Video adds -s: <b>videos</b>.'),
     P(WP, 'We heard two ___ in the valley.', ['echos', 'echoes', 'echose'], 1, 'Echo adds -es: <b>echoes</b>.'),
     P(WP, 'The boys took ten ___ of the stone arrow.', ['photoes', 'photos', 'photose'], 1, 'Photo adds -s: <b>photos</b>.'),
     P(WP, 'Dovid cut up three ___ for the soup.', ['tomatos', 'tomatoes', 'tomatose'], 1, 'Tomato adds -es: <b>tomatoes</b>.'),
-    P(VB, 'The team ___ ready for the hike.', ['is', 'are'], 0, 'One group: <b>is</b>.'),
+    P(VB, 'The team ___ ready for the hike.', ['is', 'are', 'being'], 0, 'One group: <b>is</b>.'),
     So('How does each one become more than one?', ['Add -es', 'Add -s'], [['potato', 0], ['zoo', 1], ['tomato', 0], ['piano', 1]], 'Add -es: <b>potatoes, tomatoes</b>. Add -s: <b>zoos, pianos</b>.')
   ],
   L3: [
@@ -96,7 +96,7 @@ GRU({
     ] },
   oops: { who: 'Yehuda', say: 'Yehuda wrote this. What went wrong?', wrote: 'Yehuda wrote: <b>The herd were by the lake.</b>',
     opts: ['A herd is one group: was.', 'Herd should be herds.', 'Nothing. It is right.'], right: 0,
-    why: 'A <b>herd</b> is one group, so it takes <b>was</b>.', pay: 'Sharp!',
+    why: 'A <b>herd</b> is one group, so it takes <b>was</b>.', pay: 'You got it!',
     fix: B('The herd was by the lake.', 'Fix it. Build it.', 'One group: <b>was</b>.', ['were']) },
   mixed: [
     P('Which plural fits?', 'We cut the bread with two ___.', ['knifes', 'knives', 'knivs'], 1, 'Knife changes f to v: <b>knives</b>.'),

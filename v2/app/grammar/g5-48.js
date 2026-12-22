@@ -13,10 +13,11 @@
    Builds on: Level 5, Lesson 8: commas (MECH.L05.02). Engine: gr-unit.js. */
 var T = GR.tap, B = GR.build, So = GR.sort, P = GR.pick, W = GR.who;
 var APP = 'Which words are the appositive?', CR = 'Which one has the commas right?', RN = 'Which noun does it rename?', NEED = 'Which one needs commas?',
-  PUT = 'Put in the appositive. Build it.', JOINA = 'Join them with an appositive. Build it.', FIX = 'Fix it. Build it.';
+  PUT = 'Put it right after the noun. Build it.', JOINA = 'Join them. Put it right after the noun. Build it.', FIX = 'Fix it. Build it.';
 var S = function (t) { return '<p class="spsent">' + t + '</p>'; };
 GRU({
   id: 'gr-g5-48', code: 'GRAM.L05.39', shufPicks: true,
+  alt: { 'The ship, a fishing boat, sailed at dawn.': ['At dawn the ship, a fishing boat, sailed.'], 'We met Reb Shimon, a kind man.': ['We met a kind man, Reb Shimon.'], 'We met Reb Shimon, a tall man.': ['We met a tall man, Reb Shimon.'], 'The key opened the box, an old chest.': ['The key opened an old chest, the box.'] },   /* review rev3: the same tiles make a second right appositive */
   skill: 'I can use an appositive.',
   builds: 'Level 5, Lesson 8: the comma in a compound sentence',
   game: { game: 'switch-yard', skill: 'GRAM.L05.39' },
@@ -77,7 +78,7 @@ GRU({
       B('The harbor, a busy place, had many ships.', JOINA, 'Commas go around <b>a busy place</b>.', [], { from: 'The harbor had many ships. It was a busy place.', to: 'The harbor, a busy place, had many ships.' }),
       B('The key opened the box, an old chest.', 'Put the appositive at the end. Build it.', 'At the end: one comma before it.', [], { from: 'The key opened the box. The box was an old chest.', to: 'The key opened the box, an old chest.' }),
       B('Reb Shimon, a kind archivist, found the book.', JOINA, 'Commas go around <b>a kind archivist</b>.', [], { from: 'Reb Shimon found the book. He was a kind archivist.', to: 'Reb Shimon, a kind archivist, found the book.' }),
-      W('Who is right?', 'Why do commas go around an appositive?', ['Avrumi', 'It is the main part.<br>Commas show it off.'], ['Binyamin', 'It adds more about a noun.<br>Take it out and it still works.'], 1, 'It adds more: <b>take it out and the sentence still works</b>.', { c: ['Tzvi Hirsch', 'It is a new sentence.<br>Commas start it.'] })
+      W('Who is right?', 'Why do commas go around an appositive?', ['Avrumi', 'It is the main part.<br>Commas go around the main part.'], ['Binyamin', 'It adds more about a noun.<br>Take it out and it still works.'], 1, 'It adds more: <b>take it out and the sentence still works</b>.', { c: ['Tzvi Hirsch', 'It is a new sentence.<br>Commas start it.'] })
     ] },
   oops: { who: 'Tzvi Hirsch', say: 'Tzvi Hirsch wrote this. What went wrong?', wrote: 'Tzvi Hirsch wrote: <b>The box, an old chest was heavy.</b>',
     opts: ['A comma goes after chest too.', 'Box needs a capital.', 'Nothing. It is right.'], right: 0,

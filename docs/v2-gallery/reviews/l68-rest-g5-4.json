@@ -1,0 +1,48 @@
+{
+ "batch": "M5-FIX L68-REST (re-review 4 after fresh review 3 fixes): mul6 + dfr6",
+ "reviewer": "fresh reviewer (not the builder)",
+ "date": "2026-12-22",
+ "kind": "fresh_review",
+ "commit": "4311dd8f9 (HEAD)",
+ "how": "Read l68-rest-g5-3.json and both lessons in full. Checked the makers by hand: mul6 I.zero (Chaim r1 + a x t/10, Dovid r1 + r2; t >= 10 so Chaim's total is always smaller, never equal; right = Dovid), dfr6 share n = b x w, pieces n = w x b, who (w forced != b; Avi w/b, Naftali w x b, Eli 1/(w x b), all different). Built 2.0 (V2_OUT=scratchpad/rev8/dist). Ran the 2.0 robot (v2/tests/g2-math-pv.js, G2ONLY on the 2 lessons, G2SHOTS on): 0 fails, both reach Done at 1366x768 and 390x844 with misses. Wrote Playwright scripts that type every row of all 5 big-moment halls at both sizes (picture after each row, full page on row 2), play the mul6 ladder to the Level 3 Who's right?, and open dfr6 review1, we2 (with a miss) and practice. Measured the big moment: hall 247-416 px, Write key 927-985 px at 1366x768; hall 254-422, Write 848-900 at 390x844. Ran docs/v2-all/program/mistakes.js on the 2 (0 found). No page errors.",
+ "lessons": {
+  "g5-math/mul6": {
+   "scores": {
+    "right_answers": 5,
+    "teaches": 4,
+    "scene_acts": 3,
+    "feel": 4,
+    "words": 1,
+    "phone": 4
+   },
+   "overall": 1,
+   "verdict": "Fail (words only; three small line fixes, the rest passes)",
+   "wrong_answers": [],
+   "must_fix": [
+    "Words 1 (CLAUDE.md 'Plain words': every word means just what it says; one unclear line scores words 1): (a) the new Level 3 Who's right? asks '86 x 67. Who added the rows right?' but both boys added correctly (Chaim: 602 + 516 = 1,118 is a right sum); his mistake is row 2, not the adding. A boy who checks the sums finds both right. Say 'Who is right?' or 'Whose row 2 is right?'. (b) That item sits in 'Level 3: 4 digits by 2 digits' but is 2 digits by 2 digits (a = R(13, 98)); the level name does not mean what it says (the same fault that failed dfr6's 'Bigger pans' last time). Use a 4-digit number in I.zero. (c) Big moment, the stadium: the line says '26 sections of 1,250' but the blocks on the hall say '20 rows: 25,000' and '6 rows: 7,500' (bigRun calls m2 without o[3], so grp stays 'rows'); pass o[3]."
+   ],
+   "notes": "All keys right; Dovid is always right and Chaim always wrong, never equal. Claimed fixes verified: the big moment now has a small hall above the sheet whose chair blocks fill as each row is written ('4 rows: 144', '20 rows: 720'); the floor line adds in the sheet's order ('144 + 720 = ?'); Level 3 has the 0 Who's right?, so the practice now changes as it climbs (row 2 pick, estimate, Who's right?). Feel 4 (just): the hall grows with every right answer and every row sets out its block; the algorithm is repeated about 20 times, which fits this skill, but the scene is still a wallpaper of tiny chair icons over the photo. Phone 4: at 390x844 the Write key is about 56 px below the fold; a small scroll shows the hall and the key together, so it does not block him. Should fix: at 1366x768 the big moment's Write key is also below the fold (927 px of 768) and after a tap the hall is mostly off the top; put the hall beside the sheet on wide screens or shrink the gaps so it fits. All 5 halls (the stadium too) use the same simcha-hall photo. The floor line still reads '144 + 720 = ?' after he checks the total (show '864 seats'). The bottom label of the small hall is cut off ('24 rows in all', '7,500 + 25,000 = ?'). 'parts of the big hall' / 'parts of the stadium' are still vague ('sections' would match the blocks)."
+  },
+  "g5-math/dfr6": {
+   "scores": {
+    "right_answers": 5,
+    "teaches": 4,
+    "scene_acts": 4,
+    "feel": 4,
+    "words": 4,
+    "phone": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "wrong_answers": [],
+   "must_fix": [],
+   "notes": "All four claimed fixes verified on screen at both sizes: the skill line is 'I can divide with 1/2, 1/3, 1/4 and so on.' (PV.run and the file header agree); the we2 and reteach hint names the item's own fraction ('1/3 means: cut each pan in 3. Then count all the pieces.', '1/2 means: cut each pan in 2. ...'); Level 3 is 'Mixed'; the warm-up says 'Warm-up! Multiply. 1/2 of 1/3 is what part?' with no 'bottoms'. Every line read as the weakest Grade 5 reader: plain, says what to do. Keys right. Robot plays to Done at both sizes, no page errors; MISTAKES 0. Should fix (carried): the reteach's hop bar is a code-drawn yellow strip; the pans in the pieces act are stretched a little tall; the same two acts about 14 times (a game follows, so this is acceptable); 'Count every pan piece.' (we1 hint) reads a little stiff ('Count all the pieces in the pan.')."
+  }
+ },
+ "supersedes": [
+  "l68-rest-g5-3.json",
+  "l68-rest-g5-2.json",
+  "l68-rest-g5.json",
+  "l45-g5frac-fresh.json"
+ ]
+}

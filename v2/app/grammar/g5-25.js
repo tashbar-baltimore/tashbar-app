@@ -22,6 +22,7 @@ GRU({
   builds: 'g5-22: the subject is never in a phrase',
   game: { game: 'switch-yard', skill: 'GRAM.L05.21' },
   alt: {
+    'Scout and the drone have looked.': ['The drone and Scout have looked.'],
     'Avrumi and Yehuda are ready.': ['Yehuda and Avrumi are ready.'],
     'The map and the compass are in the pack.': ['The compass and the map are in the pack.', 'In the pack are the map and the compass.'],
     'Scout and the ranger were near the boys.': ['The ranger and Scout were near the boys.'],
@@ -87,7 +88,7 @@ GRU({
     ] },
   oops: { who: 'Binyamin', say: 'Binyamin wrote this. What went wrong?', wrote: 'Binyamin wrote: <b>The box of maps are heavy.</b>',
     opts: ['Cover of maps. The box is.', 'Maps should be one map.', 'Nothing is wrong with this sentence.'], right: 0,
-    why: 'Cover <b>of maps</b>: <b>The box of maps is heavy.</b>', pay: 'Sharp!',
+    why: 'Cover <b>of maps</b>: <b>The box of maps is heavy.</b>', pay: 'You got it!',
     fix: B('The box of maps is heavy.', CB, 'Cover <b>of maps</b>. The box <b>is</b>.', ['are', 'were'], { show: S('The box of maps ___ heavy. (is or are?)') }) },
   mixed: [
     P('Which verb is stronger?', S('The wind ___ all night. (blew loudly)'), ['howled', 'whispered softly', 'hummed'], 0, 'Blew loudly: <b>howled</b>.'),

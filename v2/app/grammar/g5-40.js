@@ -16,6 +16,7 @@
    Who's right?: Yehuda right in Together, Binyamin in the big step, Avrumi in the check (plan grammar-3L4-G5B-PLAN.md).
    Builds on: Level 3, Lesson 35: short forms of words. Engine: gr-unit.js. */
 var T = GR.tap, So = GR.sort, P = GR.pick, W = GR.who;
+var TW = 'Tap the 2 short forms written wrong.';
 var WR = 'Which one is written right?', SF = 'What is the short form?', TS = 'Tap the 2 short forms.', FIXQ = 'Fix it. Which one is right?';
 var S = function (t) { return '<p class="spsent">' + t + '</p>'; }, sh = function (t) { return '<p class="spsent"><b>' + t + '</b></p>'; },
   fixit = function (t) { return '<p class="spsent">Fix it: <b>' + t + '</b></p>'; };
@@ -60,7 +61,9 @@ GRU({
     P('What does Ave. stand for?', S('Our school is on <b>Glen Ave.</b> in Baltimore.'), ['Avenue', 'Average', 'Away'], 0, '<b>Ave.</b> is short for Avenue.'),
     T('Rabbi Y. Feldman locked the box on Fri. at noon.', ['Y', 'Fri'], TS, '<b>Y.</b> is Yaakov. <b>Fri.</b> is Friday.'),
     P('What does Aug. stand for?', S('He ordered the esrog on <b>Aug.</b> 20.'), ['August', 'Again', 'Aunt'], 0, '<b>Aug.</b> is short for August.'),
-    P(SF, S('ten in the <b>morning</b>'), ['10 a.m.', '10 p.m.', '10 m.a.'], 0, 'Morning is before noon: <b>10 a.m.</b>')
+    P(SF, S('ten in the <b>morning</b>'), ['10 a.m.', '10 p.m.', '10 m.a.'], 0, 'Morning is before noon: <b>10 a.m.</b>'),
+    So('What does it name?', BINS, [['Mr.', 0], ['p.m.', 1], ['Aug.', 2], ['Dr.', 0], ['a.m.', 1], ['Fri.', 2]], 'Before a name: <b>Mr., Dr.</b> A time: <b>a.m., p.m.</b> A day or a month: <b>Aug., Fri.</b>', { hint: 'Does it come before a name, tell the time, or name a day or month?' }),
+    T('Mr. Gomez came to Glen Ave. on Sunday.', ['Mr', 'Ave'], TS, '<b>Mr.</b> is Mister. <b>Ave.</b> is Avenue. <b>Sunday</b> is written in full.', { mark: 'find', hint: 'A short form ends with a period.' })
   ],
   L2: [
     P(WR, '', ['Mr. R. Gomez', 'Mr. r. Gomez', 'Mr R. Gomez'], 0, 'Capitals and periods: <b>Mr. R. Gomez</b>.'),
@@ -68,7 +71,9 @@ GRU({
     P(SF, S('Oak <b>Road</b>'), ['Rd.', 'rd.', 'Rod.'], 0, 'A capital and a period: <b>Rd.</b>'),
     So('Before noon or after noon?', ['a.m.', 'p.m.'], [['Shacharis at 7', 0], ['recess at 10', 0], ['breakfast at 8', 0], ['Mincha at 4', 1], ['supper at 6', 1], ['bedtime at 9', 1]], 'Morning: <b>a.m.</b> (Shacharis, recess, breakfast). After noon: <b>p.m.</b> (Mincha, supper, bedtime).'),
     P(WR, '', ['Mr. Gomez came on Mon. at 7 a.m. to fix it.', 'Mr. Gomez came on mon. at 7 a.m. to fix it.', 'Mr. Gomez came on Mon. at 7 a.m to fix it.'], 0, 'Capitals and periods: <b>Mon.</b> and <b>a.m.</b>'),
-    P(SF, S('<b>Doctor</b> Klein'), ['Dr. Klein', 'dr. Klein', 'Dtr. Klein'], 0, 'A capital and a period: <b>Dr. Klein</b>.')
+    P(SF, S('<b>Doctor</b> Klein'), ['Dr. Klein', 'dr. Klein', 'Dtr. Klein'], 0, 'A capital and a period: <b>Dr. Klein</b>.'),
+    T('Ask mr Gomez to come on fri. at noon.', ['mr', 'fri'], TW, 'A capital and a period: <b>Mr.</b> Gomez, <b>Fri.</b>', { mark: 'fix', hint: 'Each short form needs a capital and a period.' }),
+    T('Rabbi y Feldman met Dr Klein today.', ['y', 'Dr'], TW, '<b>Y.</b> needs a capital and a period. <b>Dr.</b> needs a period.', { mark: 'fix', hint: 'Each short form needs a capital and a period.' })
   ],
   L3: [
     P(FIXQ, fixit('Ask mr Gomez for the key.'), ['Ask Mr. Gomez for the key.', 'Ask Mr Gomez for the key.', 'Ask mr. Gomez for the key.'], 0, 'A capital and a period: <b>Mr. Gomez</b>.'),
@@ -76,7 +81,9 @@ GRU({
     P(FIXQ, fixit('Rabbi y Feldman locked it.'), ['Rabbi Y. Feldman locked it.', 'Rabbi Y Feldman locked it.', 'Rabbi y. Feldman locked it.'], 0, 'A capital and a period: <b>Y.</b>'),
     T('Dr. Klein and Mr. Gomez met on Glen Ave. today.', ['Dr', 'Mr', 'Ave'], 'Tap the 3 short forms.', '<b>Dr.</b>, <b>Mr.</b> and <b>Ave.</b>'),
     P(FIXQ, fixit('Come on Fri at 2 p.m. to see it.'), ['Come on Fri. at 2 p.m. to see it.', 'Come on fri. at 2 p.m. to see it.', 'Come on Fri. at 2 pm. to see it.'], 0, 'A period after <b>Fri.</b>; <b>p.m.</b> has two.'),
-    P(FIXQ, fixit('It came from Oak rd on Aug. 20.'), ['It came from Oak Rd. on Aug. 20.', 'It came from Oak Rd on Aug. 20.', 'It came from oak Rd. on Aug. 20.'], 0, 'A capital and a period: <b>Oak Rd.</b>')
+    P(FIXQ, fixit('It came from Oak rd on Aug. 20.'), ['It came from Oak Rd. on Aug. 20.', 'It came from Oak Rd on Aug. 20.', 'It came from oak Rd. on Aug. 20.'], 0, 'A capital and a period: <b>Oak Rd.</b>'),
+    T('We met dr. Klein on Oak rd on Monday.', ['dr', 'rd'], TW, 'A capital and a period: <b>Dr.</b> Klein, Oak <b>Rd.</b>', { mark: 'fix', hint: 'Each short form needs a capital and a period.' }),
+    T('The box came on aug. 20 from Glen Ave to us.', ['aug', 'Ave'], TW, '<b>Aug.</b> needs a capital. <b>Ave.</b> needs a period.', { mark: 'fix', hint: 'Each short form needs a capital and a period.' })
   ],
   big: { label: 'Fix the case notes', pic: '/pics/core-c45-b1-ch7.webp', alt: 'The boys lean close over Avrumi\'s drawing of an esrog as one points to a dark dot near the stem',
     lines: ['<b>Binyamin wrote the case notes fast.</b>', 'The short forms are wrong. Fix each line.'],
@@ -107,7 +114,9 @@ GRU({
     P(FIXQ, fixit('Come at 4 p.m on Mon. to see.'), ['Come at 4 p.m. on Mon. to see.', 'Come at 4 P.m. on Mon. to see.', 'Come at 4 pm. on Mon. to see.'], 0, 'Two periods: <b>p.m.</b>'),
     P('What does Y. stand for?', S('The note was signed <b>Y.</b> Feldman.'), ['his first name', 'a street', 'yesterday'], 0, 'One letter and a period: <b>his first name</b>.'),
     P(SF, S('the month of <b>February</b>'), ['Feb.', 'feb.', 'Fe.'], 0, 'A capital and a period: <b>Feb.</b>'),
-    P(WR, '', ['Mr. R. Gomez came at 8 a.m. today.', 'Mr. R Gomez came at 8 a.m. today.', 'Mr. R. Gomez came at 8 a.m today.'], 0, 'Every short form has its period: <b>Mr.</b>, <b>R.</b>, <b>a.m.</b>')
+    P(WR, '', ['Mr. R. Gomez came at 8 a.m. today.', 'Mr. R Gomez came at 8 a.m. today.', 'Mr. R. Gomez came at 8 a.m today.'], 0, 'Every short form has its period: <b>Mr.</b>, <b>R.</b>, <b>a.m.</b>'),
+    So('What does it name?', BINS, [['Dr.', 0], ['p.m.', 1], ['Dec.', 2], ['Mon.', 2]], 'Before a name: <b>Dr.</b> A time: <b>p.m.</b> A day or a month: <b>Dec., Mon.</b>'),
+    T('Ask Mr Gomez to come on wed. at noon.', ['Mr', 'wed'], TW, '<b>Mr.</b> needs a period. <b>Wed.</b> needs a capital.', { mark: 'fix' })
   ],
   done: { say: 'I can write abbreviations!', pic: '/pics/core-c45-b1-ch8.webp', alt: 'The boys crowd the doorway of the Rav\'s office holding a notebook, a drawing and a tiny plastic bag',
     made: 'The case notes', home: 'Find a short form on a sign, a letter or a calendar at home.' }

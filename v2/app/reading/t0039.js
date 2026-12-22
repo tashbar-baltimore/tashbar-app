@@ -110,7 +110,9 @@ RDR(Object.assign({ code: 'RDG.RR0039.L04', game: { game: 'word-tower', skill: '
     ],
     "answer": "Firsthand: it is told by someone who was there.",
     "proof": [
-     "Wilbur and I waited"
+     "Wilbur and I waited",
+     "ice covered the puddles near our camp",
+     "so we decided to try anyway"
     ],
     "pickHint": "Who is the “I”? Was he at the camp that morning?",
     "hint": "Tap the words that show the writer was at the camp.",
@@ -146,7 +148,10 @@ RDR(Object.assign({ code: 'RDG.RR0039.L04', game: { game: 'word-tower', skill: '
     "answer": "How it felt to fly the plane",
     "proof": [
      "my heart was pounding",
-     "Cold air rushed past my face"
+     "Cold air rushed past my face",
+     "My hands are so cold that I can hardly write.",
+     "it was hard to keep it steady",
+     "I was flying!"
     ],
     "pickHint": "Read what Orville tells about his heart, his face and his hands.",
     "hint": "Tap a feeling or a sight from inside the plane.",
@@ -163,7 +168,8 @@ RDR(Object.assign({ code: 'RDG.RR0039.L04', game: { game: 'word-tower', skill: '
      "answer": "What skating felt like to him",
      "proof": [
       "Wind stung my cheeks, and I laughed out loud.",
-      "When I fell, the cold went right through my pants."
+      "When I fell, the cold went right through my pants.",
+      "The ice on the pond was so smooth that my skates flew."
      ],
      "hint": "Look at what he felt on his cheeks and his body. What kind of facts are those?"
     }
@@ -234,7 +240,9 @@ RDR(Object.assign({ code: 'RDG.RR0039.L04', game: { game: 'word-tower', skill: '
     "answer": "What came after, even today",
     "proof": [
      "sent a telegram home",
-     "Today, the Flyer hangs in a museum"
+     "Today, the Flyer hangs in a museum",
+     "At first, few people believed the news.",
+     "The longest, by Wilbur, lasted 59 seconds"
     ],
     "pickHint": "Orville wrote his diary that same day. What could only a later writer know?",
     "hint": "Look for facts a writer could only learn later. Tap one.",
@@ -468,7 +476,8 @@ RDR(Object.assign({ code: 'RDG.RR0039.L04', game: { game: 'word-tower', skill: '
      ],
      "answer": "What the contest felt like to Binyamin",
      "proof": [
-      "When Mr. Halpern called my name, my hands were shaking."
+      "When Mr. Halpern called my name, my hands were shaking.",
+      "My glider landed near the big oak tree."
      ],
      "pickHint": "Is Account 1 mostly numbers, or what Binyamin felt and saw?",
      "hint": "Find what Binyamin tells about his own hands and his own glider.",
@@ -513,7 +522,8 @@ RDR(Object.assign({ code: 'RDG.RR0039.L04', game: { game: 'word-tower', skill: '
      ],
      "answer": "Only the firsthand account",
      "proof": [
-      "my feet hurt"
+      "my feet hurt",
+      "my voice shook"
      ],
      "slot": "first",
      "label": "Only firsthand",
@@ -544,7 +554,8 @@ RDR(Object.assign({ code: 'RDG.RR0039.L04', game: { game: 'word-tower', skill: '
      "answer": "The boys danced after the siyum.",
      "proof": [
       [
-       "everyone jumped up to dance"
+       "everyone jumped up to dance",
+       "We danced until the clock struck nine."
       ],
       [
        "sang and danced"
@@ -603,6 +614,83 @@ RDR(Object.assign({ code: 'RDG.RR0039.L04', game: { game: 'word-tower', skill: '
    "alt": "Two boys of the crew kneel in an attic and unfold an old map from a trunk."
   }
  ],
+ "next": [
+  {
+   "text": "Account 1: By Nosson, in Grade 4.\n\nThe bell rang so loud that I dropped my pencil. We lined up fast and walked outside without talking. It was cold, and I wished I had my coat.\n\nAccount 2: A note from the principal.\n\nOn Wednesday at 10:15, the school held a fire drill. All the boys walked outside in 2 minutes and 40 seconds, faster than last time.",
+   "pic": "/pics/round-wall-clock-white.webp",
+   "alt": "A round white wall clock.",
+   "asks": [
+    {
+     "q": "Which account tells how cold it was?",
+     "choices": [
+      "Only the secondhand account",
+      "Both accounts",
+      "Only the firsthand account"
+     ],
+     "answer": "Only the firsthand account",
+     "proof": [
+      "It was cold"
+     ],
+     "slot": "first",
+     "label": "Only firsthand",
+     "icon": "who"
+    },
+    {
+     "q": "Which account tells how long it took?",
+     "choices": [
+      "Both accounts",
+      "Only the secondhand account",
+      "Only the firsthand account"
+     ],
+     "answer": "Only the secondhand account",
+     "proof": [
+      "2 minutes and 40 seconds"
+     ],
+     "slot": "second",
+     "label": "Only secondhand",
+     "icon": "what"
+    },
+    {
+     "q": "Which fact is in BOTH accounts?",
+     "choices": [
+      "Nosson dropped his pencil.",
+      "It was faster than last time.",
+      "Everyone went out of the building."
+     ],
+     "answer": "Everyone went out of the building.",
+     "proof": [
+      [
+       "We lined up fast and walked outside"
+      ],
+      [
+       "All the boys walked outside"
+      ]
+     ],
+     "slot": "both",
+     "label": "Both",
+     "icon": "glass",
+     "proofAll": true,
+     "partNote": "Good. Now find it in the other account."
+    },
+    {
+     "q": "What does Account 2 mostly tell about?",
+     "choices": [
+      "How loud the bell was and how fast they lined up",
+      "How cold the boys felt when they stood outside",
+      "The time and speed of the drill"
+     ],
+     "answer": "The time and speed of the drill",
+     "proof": [
+      "the school held a fire drill.",
+      "All the boys walked outside in 2 minutes and 40 seconds, faster than last time."
+     ],
+     "slot": "focus",
+     "label": "Focus",
+     "icon": "when"
+    }
+   ]
+  }
+ ],
  "mix": [
   {
    "from": "T-0032",
@@ -618,8 +706,15 @@ RDR(Object.assign({ code: 'RDG.RR0039.L04', game: { game: 'word-tower', skill: '
     ],
     "answer": "Problem and solution: soft sand, and the camel's foot",
     "proof": [
-     "your feet sink with every step.",
-     "A camel can walk on sand all day and hardly sink at all."
+     [
+      "your feet sink with every step.",
+      "Each step takes extra work."
+     ],
+     [
+      "A camel's foot has two toes and a wide, thick pad underneath.",
+      "the pad spreads out flat, like a snowshoe.",
+      "A camel can walk on sand all day and hardly sink at all."
+     ]
     ],
     "pickHint": "Something is hard here. What is it, and what helps?",
     "hint": "First find what is hard about sand. Then find what the camel has for it.",
@@ -638,7 +733,10 @@ RDR(Object.assign({ code: 'RDG.RR0039.L04', game: { game: 'word-tower', skill: '
      "answer": "Problem and solution: slippery ice, and what fixes it",
      "proof": [
       "Ice on the sidewalk makes people slip and fall.",
-      "The salt melts the ice."
+      [
+       "The salt melts the ice.",
+       "So in winter, Reb Zalman spreads salt on the path to his store."
+      ]
      ],
      "hint": "First find what is hard. Then find what helps.",
      "proofAll": true,
@@ -663,7 +761,13 @@ RDR(Object.assign({ code: 'RDG.RR0039.L04', game: { game: 'word-tower', skill: '
     "answer": "Dovid: first person",
     "proof": [
      "I had not slept all night",
-     "those were my friends"
+     "those were my friends",
+     "The ranger let me stand behind her",
+     "I saw it",
+     "I wondered if they were cold.",
+     "I wondered if they were scared.",
+     "I could not tell from up there.",
+     "But I knew one thing for sure"
     ],
     "pickHint": "Who stands behind the ranger? Who says I?",
     "hint": "Find a line where the teller says I or my.",

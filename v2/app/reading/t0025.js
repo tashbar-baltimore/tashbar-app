@@ -110,10 +110,13 @@ RDR(Object.assign({ code: 'RDG.RR0025.L04', game: { game: 'word-tower', skill: '
     "answer": "Tzvi Hirsch, inside the story: first person",
     "proof": [
      "She knocked me right over",
-     "I was laughing and crying at the same time"
+     "I was laughing and crying at the same time",
+     "The first thing I remember is the dog.",
+     "I was lying flat on my back on the rock",
+     "ran straight across our stone arrow"
     ],
     "pickHint": "Who is the dog licking? Who says \"me\"?",
-    "hint": "Tap two places where the teller says I or me about himself.",
+    "hint": "Tap a place where the teller says I or me.",
     "kind": "first person: clue words",
     "twin": {
      "text": "The bus stopped short, and my lunch bag flew off the seat. I grabbed for it and missed. Eli laughed so hard he fell into the aisle. I laughed too, even with my sandwich on the floor.",
@@ -298,7 +301,11 @@ RDR(Object.assign({ code: 'RDG.RR0025.L04', game: { game: 'word-tower', skill: '
     "answer": "A teller outside the story: third person",
     "proof": [
      "He counted",
-     "Reb Akiva felt as if the ground had dropped out from under him"
+     "Reb Akiva felt as if the ground had dropped out from under him",
+     "Reb Akiva did what he always did.",
+     "He had left camp with ten boys.",
+     "Then he did what counselors are trained to do.",
+     "He made himself breathe slowly."
     ],
     "pickHint": "Does the teller say \"I counted\" or \"he counted\"?",
     "hint": "Find words that talk ABOUT Reb Akiva from outside: he, or his name.",
@@ -375,7 +382,10 @@ RDR(Object.assign({ code: 'RDG.RR0025.L04', game: { game: 'word-tower', skill: '
     ],
     "answer": "Tell what happened in two places at the same time",
     "proof": [
-     "Back at camp, nobody felt like eating supper.",
+     [
+      "Back at camp, nobody felt like eating supper.",
+      "Rabbi Weiss gathered the whole camp in the dining room"
+     ],
      "Up on the mountain, the searchers spread out across the west slope."
     ],
     "proofAll": true,
@@ -465,7 +475,13 @@ RDR(Object.assign({ code: 'RDG.RR0025.L04', game: { game: 'word-tower', skill: '
      "answer": "Dovid: first person",
      "proof": [
       "I had not slept all night",
-      "those were my friends"
+      "those were my friends",
+      "The ranger let me stand behind her",
+      "I saw it",
+      "I wondered if they were cold.",
+      "I wondered if they were scared.",
+      "I could not tell from up there.",
+      "But I knew one thing for sure"
      ],
      "pickHint": "Who stands behind the ranger? Who says I?",
      "hint": "Find a line where the teller says I or my.",
@@ -500,7 +516,8 @@ RDR(Object.assign({ code: 'RDG.RR0025.L04', game: { game: 'word-tower', skill: '
      "answer": "How the two boys on the rock feel",
      "proof": [
       "I could not tell from up there",
-      "I wondered if they were scared"
+      "I wondered if they were scared",
+      "I wondered if they were cold."
      ],
      "pickHint": "He can see the screen. Can he see inside the boys?",
      "hint": "Find where he says he could not tell.",
@@ -548,7 +565,9 @@ RDR(Object.assign({ code: 'RDG.RR0025.L04', game: { game: 'word-tower', skill: '
      "answer": "The one Avrumi wrote",
      "proof": [
       "My arms ached",
-      "I set the last stone"
+      "I set the last stone",
+      "I looked at Tzvi Hirsch and hoped he would not run off again.",
+      "I could not know what he was thinking."
      ],
      "slot": "first",
      "label": "First person?",
@@ -595,6 +614,69 @@ RDR(Object.assign({ code: 'RDG.RR0025.L04', game: { game: 'word-tower', skill: '
    "say": "You can tell who is telling, and what he can know!",
    "pic": "/pics/core-c45-b2-ch10.webp",
    "alt": "Boys sit around a campfire at night. One boy stands and tells a story; a ranger holds up a red cap."
+  }
+ ],
+ "next": [
+  {
+   "text": "Shmuly Rosen chewed his pencil. He had slept through the whole night, and now he had to write the camp news by lunch. He wished he had been awake for it. Across the dining room, Nosson sat quietly with his cereal. Nobody had asked him anything yet, and he did not mind at all. He knew what he had seen.",
+   "pic": "/pics/core-c45-b2-ch7.webp",
+   "alt": "Two boys jump and wave on a rock beside a stone arrow as a drone flies overhead in the morning fog.",
+   "asks": [
+    {
+     "q": "Who is telling this?",
+     "choices": [
+      "Outside teller: third person",
+      "Shmuly: first person",
+      "Nosson: first person"
+     ],
+     "answer": "Outside teller: third person",
+     "proof": [
+      "Shmuly Rosen chewed his pencil",
+      "He had slept through the whole night",
+      "He wished he had been awake for it.",
+      "Nosson sat quietly with his cereal.",
+      "Nobody had asked him anything yet",
+      "He knew what he had seen."
+     ],
+     "slot": "teller",
+     "label": "Teller?",
+     "icon": "who"
+    },
+    {
+     "q": "Whose thoughts does this teller let you know?",
+     "choices": [
+      "Shmuly's and Nosson's",
+      "Only Shmuly's thoughts",
+      "Only Nosson's"
+     ],
+     "answer": "Shmuly's and Nosson's",
+     "proof": [
+      "He wished he had been awake for it",
+      "he did not mind at all",
+      "He knew what he had seen"
+     ],
+     "slot": "heads",
+     "label": "Whose heads?",
+     "icon": "where"
+    },
+    {
+     "q": "Could Nosson, if he told this with I, say what Shmuly wished?",
+     "choices": [
+      "Yes. He sat in the same room, so he would know.",
+      "No. He could only tell his own thoughts.",
+      "No. He was not in the same room as Shmuly."
+     ],
+     "answer": "No. He could only tell his own thoughts.",
+     "proof": [
+      "Across the dining room, Nosson sat quietly with his cereal.",
+      "He wished he had been awake for it."
+     ],
+     "proofAll": true,
+     "slot": "limit",
+     "label": "I can't know:",
+     "icon": "what"
+    }
+   ]
   }
  ],
  "mix": [
@@ -685,11 +767,11 @@ RDR(Object.assign({ code: 'RDG.RR0025.L04', game: { game: 'word-tower', skill: '
    "ask": {
     "q": "How did Shimon feel about the work outside?",
     "choices": [
-     "He was eager to pitch in.",
+     "He was eager to help.",
      "He was cold and wanted to stay in.",
      "He was watching Abba, not helping."
     ],
-    "answer": "He was eager to pitch in.",
+    "answer": "He was eager to help.",
     "proof": [
      "Then Shimon pulled on two pairs of socks and ran out to help."
     ],

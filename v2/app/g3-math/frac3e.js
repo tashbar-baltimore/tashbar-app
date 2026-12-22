@@ -1,5 +1,5 @@
 /* v2/app/g3-math/frac3e.js: Grade 3 Math, Unit 4 opener (taught before frac3a), from 1.0 MATH.FRAC.L04.02 ("A fraction names equal parts of a whole").
-   I can name a fraction: the bottom counts the equal parts, the top counts the parts we mean. Builds on Grade 2 halves, thirds and fourths (g2-math frac1).
+   I can name a fraction: the bottom counts the equal parts, the top counts the shaded parts. Builds on Grade 2 halves, thirds and fourths (g2-math frac1).
    Story: Zeidy cuts honey cake for Rosh Hashanah. New kind `fcut` (pv.js): he cuts a strip into equal parts with ◀ ▶, then shades the parts asked for.
    Big moment: cut and serve three honey cakes; a wrong cut says what he made. Template: docs/v2-g2-math/LESSON-TEMPLATE.md.
    Scene (S1, seat L23-G3 2026-12-22): the story picture stays; the fraction model he works on sits on a board in it (PV.run board), and each first-try right answer adds a slice of honey cake on the shelf. */
@@ -20,10 +20,11 @@
       first.then = { kind: 'pick', say: 'What fraction is shaded?', show: strip(w, a), opts: opts, right: opts.indexOf(right), n: right, short: 'name ' + right,
         why: d + ' equal parts in all, ' + a + ' shaded: <b>' + right + '</b>.' }; return first; }
   };
-  var LEVELS = [
-    { name: 'Level 1: cut it fair', n: 4, gen: function (k) { return [function () { return I.cut([4, 3, 6][turn++ % 3], 1); }, I.fair, function () { return I.cut(4); }, I.name][k](); } },
-    { name: 'Level 2: top and bottom', n: 4, gen: function (k) { return [function () { return I.cut(); }, I.name, function () { return I.cut(5); }, function () { return I.cut(); }][k](); } },
-    { name: 'Level 3: more parts', n: 4, gen: function (k) { return [function () { return I.cut(8); }, I.name, function () { return I.cut(PV.pick([5, 6])); }, function () { return I.cut(PV.pick([3, 4])); }][k](); } }
+  var KEPT = PV.keep(I, function (it) { var k = it.kind; return k === 'fline' || k === 'fcut' ? it.a + '/' + it.d : k === 'fbar' ? it.n + '/' + it.d : k === 'trays' ? it.n + '/' + it.b : k === 'fcmp' ? it.a1 + '/' + it.b1 + it.n + it.a2 + '/' + it.b2 : null; });   /* the grower shows the fractions he made (review l23g3-s1-fresh3) */
+  var LEVELS = [   /* F6: a short try of 6; The Bakery does the rest */
+    { name: 'Cut it fair', n: 2, gen: function (k) { return k ? I.fair() : I.cut([4, 3, 6][turn++ % 3], 1); } },
+    { name: 'Top and bottom', n: 2, gen: function (k) { return k ? I.name() : I.cut(); } },
+    { name: 'More parts', n: 2, gen: function (k) { return k ? I.cut(PV.pick([5, 6])) : I.cut(8); } }
   ];
   var checkSet = function () { return [I.cut(4), I.name(), I.fair(), I.cut(6), I.cut(8), I.cut(3)]; };
 
@@ -51,19 +52,20 @@
       if (k < notes.length - 1) PV.next('Show me', function () { k++; mark(); }); else { var ul = PV.$$('.steps')[0]; if (ul) ul.insertAdjacentHTML('afterend', '<div class="hpoint">' + end + '</div>'); else PV.fb('ok', end, false); PV.next(); var nb = document.getElementById('next'); if (nb && nb.scrollIntoView) nb.scrollIntoView({ block: 'nearest' }); } };   /* rule 14: the end of the worked example in its own box (no label: it is often the answer); Next scrolls into view when the screen is tall (FIX3-C review) */
     mark();
   };
-  S.push({ id: 'teach1', sec: 'learn', label: 'Learn: equal parts', run: function (sc) {
-    worked(sc, 'First cut the whole in <em>equal parts</em>.', strip([1, 1, 1, 1]),
-      ['One whole cake.', 'Cut in 4 pieces.', 'Every piece is the same size.', 'Now each piece is 1/4.'], 'Equal parts first.');
+  /* TEACH (1b, review l23g3-s1-fresh3): Watch me plays the way on the picture's board (PV.playDemo), then Together right after */
+  S.push({ id: 'teach1', sec: 'learn', label: 'Watch me: cut and shade', run: function (sc) {
+    PV.playDemo(sc, 'Cut it in <em>4</em>. Shade 3.', I.cut(4, 3), [
+      { line: 'I cut the cake in 4 equal parts.', sel: '[data-cu="1"]', times: 3 },
+      { line: 'I shade 3 parts.', sel: ['[data-cs="1"]', '[data-cs="2"]', '[data-cs="3"]'] },
+      { line: '3 of 4 equal parts: <b>3/4</b>.', wait: 1800 }]);
   } });
-  S.push({ id: 'teach2', sec: 'learn', label: 'Learn: the bottom', run: function (sc) {
-    worked(sc, 'The <em>bottom</em> counts all the parts.', strip([1, 1, 1, 1], 1),
-      ['Count every part: 4.', 'The 4 goes on the bottom.', 'One part is shaded.', 'That is 1/4.'], 'Bottom: all the equal parts.');
+  S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Tap More until there are 6.', false]; var it = I.cut(6, 2); it.pay = '2/6 of the cake!'; PV.ask(sc, it, 'learn', PV.go); } });
+  S.push({ id: 'teach2', sec: 'learn', label: 'Watch me: bottom and top', run: function (sc) {
+    PV.playDemo(sc, 'Cut it in <em>5</em>. Shade 2.', I.cut(5, 2), [
+      { line: 'I cut it in 5 equal parts. 5 goes on the bottom.', sel: '[data-cu="1"]', times: 4 },
+      { line: 'I shade 2 parts. 2 goes on top.', sel: ['[data-cs="1"]', '[data-cs="2"]'] },
+      { line: 'Top: the shaded parts. Bottom: all the parts. <b>2/5</b>.', wait: 1800 }]);
   } });
-  S.push({ id: 'teach3', sec: 'learn', label: 'Learn: the top', run: function (sc) {
-    worked(sc, 'The <em>top</em> counts the parts we mean.', strip([1, 1, 1, 1], 3),
-      ['Dovi ate 3 pieces.', 'The 3 goes on top.', 'Still 4 parts in all.', 'Dovi ate 3/4.'], 'Top: the parts we mean.');
-  } });
-  S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Tap More until there are 4.', false]; var it = I.cut(4, 3); it.pay = '3/4 of the cake!'; PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['What does the bottom count?', true];
     PV.ask(sc, { kind: 'who', say: 'What fraction is shaded? Who\'s right?', show: strip([1, 1, 1, 1, 1], 2),
       opts: [{ name: 'Avi', say: '2/3: 2 shaded, 3 not', pic: PIC.avi }, { name: 'Eli', say: '3/5: 3 parts not shaded', pic: PIC.eli }, { name: 'Chaim', say: '2/5: 5 parts in all', pic: PIC.chaim }], right: 2,
@@ -72,54 +74,24 @@
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Are all the pieces the same size?', true]; PV.ask(sc, I.fair(), 'learn', PV.go); } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['All 6 parts must be the same size.', true]; PV.ask(sc, I.cut(6), 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
-  /* the big moment: cut and serve three honey cakes */
-  var CAKES = [['The Levy table', 4, 3], ['The Katz table', 6, 5], ['The Stern table', 8, 3], ['The Cohen table', 3, 2], ['The Gold table', 5, 4]], ci = 0;
-  S.push({ id: 'big', sec: 'build', label: 'Serve the cakes', run: function bigRun(sc) {
-    var c = CAKES[ci]; window.__big = { ask: true }; STAGE.item();
-    var it = I.cut(c[1], c[2]); it.say = c[0] + ': cut in ' + c[1] + '. Serve ' + c[2] + '.'; it.pay = c[2] + '/' + c[1] + ' served!';
-    PV.ask(sc, it, 'learn', function (ok) { if (!ok) { bigRun(sc); return; } PV.log.product.push({ who: c[0], slip: c[2] + '/' + c[1] + ' served' }); ci++; if (ci < CAKES.length) bigRun(sc); else PV.go(); },
-      { head: '<div class="guide"><img src="' + PIC.scene + '" alt="Zeidy cuts honey cake" style="border-radius:12px;width:96px;height:64px;object-fit:cover"><p style="margin:0">Five tables want honey cake. Cut fair, then serve.</p></div>' });
-  } });
-  S.push({ id: 'big2', sec: 'build', label: 'Serve the cakes', run: function (sc) {
-    /* review fix (l23g3-s1-fresh): first count the parts of Zeidy's cake, then name the shaded part left on his plate */
-    var it = I.name(); it.say = 'Zeidy\'s cake. How many equal parts in all?'; it.then.say = 'The shaded part is left on Zeidy\'s plate. What fraction is it?'; it.then.pay = 'Right: ' + it.then.n + '!';
-    PV.ask(sc, it, 'learn', function () { PV.log.product.push({ who: 'Zeidy\'s plate', slip: it.then.n }); PV.go(); });
-  } });
-  S.push({ id: 'oops', sec: 'build', label: 'What went wrong?', run: function (sc) {
-    PV.ask(sc, { kind: 'pick', say: 'Dovid says this is 1/3. What went wrong?', show: '<div class="guide" style="justify-content:center"><img src="' + PIC.dovid + '" alt="Dovid" style="width:84px;height:84px;border-radius:50%;object-fit:cover"></div>' + strip([2, 1, 1], 1),
-      opts: ['The parts are not equal.', 'The top and bottom should swap: 3/1.', 'Nothing is wrong.'], right: 0, n: 'not equal',
-      why: 'The big piece is twice as big. Thirds need 3 equal parts.', pay: 'Equal parts first!' }, 'learn', function () {
-      var it = I.cut(3, 1); it.say = 'Fix it. Cut in 3. Shade 1.'; PV.ask(sc, it, 'learn', PV.go);
-    });
-  } });
-  S.push({ id: 'mixed', sec: 'mixed', label: 'Mixed review', run: function (sc) {
-    var items = [
-      { kind: 'pad', n: 63, say: 'What is 7 × 9?', show: '<div class="num" style="text-align:center">7 × 9 = <span style="color:#e0452b">?</span></div>', why: '70 − 7 = <b>63</b>.' },
-      { kind: 'pad', n: 240, say: 'What is 4 × 60?', show: '<div class="num" style="text-align:center">4 × 60 = <span style="color:#e0452b">?</span></div>', why: '4 × 6 = 24. 24 tens = <b>240</b>.' },
-      I.name(),
-      { kind: 'pad', n: 8, say: 'What is 56 ÷ 7?', show: '<div class="num" style="text-align:center">56 ÷ 7 = <span style="color:#e0452b">?</span></div>', why: '7 × 8 = 56: <b>8</b>.' }
-    ];
-    var i = 0, one = function () { if (i >= items.length) { PV.go(); return; } PV.ask(sc, items[i], 'learn', function () { i++; one(); }, { head: '<p style="margin:0 0 4px;font-weight:800;color:#2e7a3c">Mixed review<span class="lvl">' + (i + 1) + ' of ' + items.length + '</span></p>' }); };
-    one();
-  } });
   var stars = 1;
   S.push({ id: 'check', sec: 'check', label: 'On your own', run: function (sc) {
     PV.show(sc, STAGE.say('Now <em>on your own</em>. 6 questions. No hints.') + '<p style="font-size:22px">Get 5 right to pass. Take your time.</p>');
     PV.next('Start', function () { PV.check(sc, checkSet, function (st) { stars = st; PV.go(); }); });
   } });
   S.push({ id: 'done', sec: 'done', label: 'Done', run: function (sc) {
-    PV.show(sc, STAGE.say('The bottom counts all the parts. The <em>top</em> counts the parts we mean.') +
+    PV.show(sc, STAGE.say('The bottom counts all the parts. The <em>top</em> counts the shaded parts.') +
       '<div class="donepic"><img src="' + PIC.scene + '" alt="Zeidy cuts a round honey cake into equal slices"><div>' + STAGE.finish(stars) + '</div></div>' +
       '<p style="font-size:20px;text-align:center;margin:0 0 8px"><b>Your honey cakes</b></p><div class="product">' +
       PV.log.product.map(function (o) { return '<div class="slip">' + o.who + '<b>' + o.slip + '</b></div>'; }).join('') + '</div>' +
       '<div class="home"><b>At home:</b> fold a napkin into 4 equal parts. Color 1/4.</div>');
     window.__pv.done = true;
   } });
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, board: [3, 74, 97, 99],   /* every fraction model of the lesson sits on a board in the scene (S1) */
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ lean: true, game: { game: 'bakery', skill: 'MATH.FRAC.L04.02' }, shufPicks: true, board: [3, 74, 97, 99],   /* every fraction model of the lesson sits on a board in the scene (S1) */
     scene: { pic: PIC.scene, alt: 'Zeidy cuts a round honey cake while two boys watch',
     /* every first-try right answer adds a slice of honey cake on the shelf (drawn below) */
     grows: { drawn: true },
-    draw: function (grew) { var k = Math.min(18, STAGE.state ? STAGE.state().filled : 0), h = '';
-      for (var i = 0; i < k; i++) { var x = 3 + (i % 9) * 2.6, y = 8 + Math.floor(i / 9) * 6; h += '<span class="' + (grew && i === k - 1 ? 'pv-piece new' : 'pv-piece') + '" style="left:' + x + '%;top:' + y + '%;transform:translate(-50%,-50%);width:2.4%;height:5%;border-radius:2px;background:linear-gradient(#c8782a,#8a4a12);border:1px solid #5a2e05"></span>'; }
-      return h; } }, photos: [['/pics/honey-jars-and-honeycomb.webp', 'Jars of honey and a honeycomb']], id: 'g3-frac3e', skill: 'I can name a fraction: the bottom counts the equal parts, the top counts the parts we mean.', builds: 'Halves, thirds and fourths (Grade 2)', grower: { label: 'Cake slices', slots: 40 }, screens: S }); });
+    draw: function (grew) { var P = KEPT.slice(-18), k = P.length, h = '';
+      for (var i = 0; i < k; i++) { var x = 3 + (i % 9) * 3.9, y = 8 + Math.floor(i / 9) * 6; h += '<span class="' + (grew && i === k - 1 ? 'pv-piece new' : 'pv-piece') + '" style="' + PV.keepTag + 'left:' + x + '%;top:' + y + '%;transform:translate(-50%,-50%);width:3.7%;height:5%;border-radius:2px;background:linear-gradient(#c8782a,#8a4a12);border:1px solid #5a2e05">' + P[i] + '</span>'; }
+      return h; } }, photos: [['/pics/honey-jars-and-honeycomb.webp', 'Jars of honey and a honeycomb']], id: 'g3-frac3e', skill: 'I can name a fraction: the bottom counts the equal parts, the top counts the shaded parts.', builds: 'Halves, thirds and fourths (Grade 2)', grower: { label: 'Cake slices', slots: 40 }, screens: S }); });
 })();

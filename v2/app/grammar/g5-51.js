@@ -100,7 +100,7 @@ GRU({
     ] },
   oops: { who: 'Avrumi', say: 'Avrumi wrote this. What went wrong?', wrote: 'Avrumi wrote: <b>If we hurry we can catch the boat.</b>',
     opts: ['It needs a comma after hurry.', 'It needs a comma after If.', 'Nothing. It is right.'], right: 0,
-    why: 'The if clause is first: <b>If we hurry, we can catch the boat.</b>', pay: 'Sharp!',
+    why: 'The if clause is first: <b>If we hurry, we can catch the boat.</b>', pay: 'You got it!',
     fix: B('If we hurry, we can catch the boat.', FIX, 'The if clause is first: a comma after it.', []) },
   mixed: [
     P('Which word fits?', S('We stayed inside ___ it was raining. (why)'), ['because', 'although', 'if'], 0, 'Why: <b>because</b>.'),

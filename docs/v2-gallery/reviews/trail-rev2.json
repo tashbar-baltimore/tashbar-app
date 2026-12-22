@@ -1,0 +1,111 @@
+{
+ "game": "trail",
+ "chapter": "c1 (R1-R5) + c2 (H1-H4) after the MONDAY section 2 upgrade",
+ "reviewer": "fresh (did not build it): REV-G-MOTO, session_015qUdtjtnuV3Y8i7Fu6H4qE",
+ "date": "2026-12-22",
+ "branch": "claude/v2-all",
+ "commit": "b7bf2f4d3",
+ "how": "Played headless (SwiftShader, NOT a Chromebook): v2/tests/trail.js with SHOTS (title, map, wait, two misses of the same mistake, payoff, end; phone wait and map; H4 on a phone). All 448 items re-solved by an independent script from the item's own picture data (ruler, clock, coins) or words (ratio, rate, percent, change): 0 wrong keys, no wrong board equal to the right one. Sound not heard.",
+ "ingredients": {
+  "1": {
+   "score": 4,
+   "why": "The goal is now in the world: Shabbos boxes to the families, a house at every landing that gets its box and lights up, the hilltop town nearer each jump, boxes counted on the tag and the end card."
+  },
+  "2": {
+   "score": 3,
+   "why": "Pressure and the big jumps exist, but in the screens a level has no stretch that visibly rises to its end apart from the last level.",
+   "change": "A last stretch per level that grows (wider gap, the creek, the canyon) with the town across it."
+  },
+  "3": {
+   "score": 4,
+   "why": "The bike rides, climbs, jumps; the box flies to the door; dust and splash; the town comes nearer."
+  },
+  "4": {
+   "score": 3,
+   "why": "Library houses and shul read well; the rider is a bicycle cut-out stand-in and the hills are plain (MOTO1 not arrived)."
+  },
+  "5": {
+   "score": 4,
+   "why": "A tap on a board sends the bike at once; the miss bar comes up fast."
+  },
+  "6": {
+   "score": 4,
+   "why": "A short or long jump is the miss (short lands short, bigger overshoots), one line why, and the same mistake twice opens its teaching ('Look at the very end of the ribbon ... This one: It starts at 0 and ends at 3')."
+  },
+  "7": {
+   "score": 3,
+   "why": "Ribbon Ridge ribbons, Coin Creek water and the High Trail are new places, but no surprise per level yet (handoff open problem)."
+  },
+  "8": {
+   "score": 4,
+   "why": "Jump bar, boxes home, stars, gear (Knobby tires), the town nearer and still behind the end card."
+  },
+  "9": {
+   "score": 3,
+   "why": "Not heard (headless). Spoken lines are plain and read numbers in words ('half an hour, zero point five hours')."
+  },
+  "10": {
+   "score": 4,
+   "why": "The ramp he picks IS his answer; chapter 2 is real ratio, rate and percent math. Ramp setup decisions (choose a speed from the rate) are still to come (handoff next step 3)."
+  },
+  "11": {
+   "score": 4,
+   "why": "Each level is its lesson's skill and numbers; each wrong board is the lesson's head-on mistake with a teaching for it."
+  }
+ },
+ "pairs": {
+  "len1-R1": {
+   "score": 4,
+   "why": "ok"
+  },
+  "len2-R2": {
+   "score": 4,
+   "why": "cm, not at 0, how much longer, inches vs cm"
+  },
+  "time1-R3": {
+   "score": 4,
+   "why": "ok"
+  },
+  "money1-R4": {
+   "score": 4,
+   "why": "ok"
+  },
+  "money2-R5": {
+   "score": 4,
+   "why": "ok"
+  },
+  "ratio7-H1": {
+   "score": 4,
+   "why": "table, price of 1, map scale"
+  },
+  "prop8-H2": {
+   "score": 4,
+   "why": "unit rate, from 0.5 hour, proportion"
+  },
+  "pct7-H3": {
+   "score": 4,
+   "why": "percent of, sale price, tax"
+  },
+  "pct8-H4": {
+   "score": 4,
+   "why": "percent of change up and down"
+  }
+ },
+ "wrong_answers": "none (448 of 448 re-solved)",
+ "words": "End card '8 of 10 jumps right on the first try · best: 10 in a row' reads as a contradiction to a boy (the 10 counts the jumps that came back). Say 'best: 10 right in a row, with the jumps that came back' or count first-try only.",
+ "must_fix": [
+  "A rising last stretch per level",
+  "One surprise per level",
+  "The end-card streak line",
+  "Art (MOTO1) for the rider"
+ ],
+ "not_done": "No Chromebook FPS (target 45+), no person listen, no answer pace vs paper: rule 2 still needs a person's look at 1366 and phone.",
+ "screens_looked_at": [
+  "title",
+  "map 1366 and 390",
+  "wait 1366 and 390",
+  "miss 1 and 2 (teaching)",
+  "payoff",
+  "end card"
+ ]
+}

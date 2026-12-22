@@ -1,0 +1,22 @@
+{
+ "batch": "g3-67 after the fifth read",
+ "reviewer": "independent fresh reviewer agent (built none of these)",
+ "date": "2026-12-22",
+ "kind": "lesson review",
+ "how": "Read g3-67 whole against the wbuild grader in v2/app/stage/pv.js (his line must equal n or an alt word for word; unused tiles fine; low:true from GR.build gives the first tile its capital, so any word may open the line). Confirmed the fifth-read fix: C.alt for 'We will sing in the sukkah later.' now lists 'We will later sing in the sukkah.', and C.notRight has 'It rained hard.' and 'Abba will come soon.'. Then re-tried the two builds in C.check (check[2] 'We will sing in the sukkah later.' tiles we will sing in the sukkah later . yesterday; check[8] 'Yesterday Hop hid in a boot.' tiles Hop hid in a boot . yesterday tomorrow): time word at the start, after the subject, after will, after the verb, at the end, phrase first, and with tiles left out (leaving the time word out is ruled out by the ask 'Use the word that tells when' and the show line with its blank). Ran tworight.js -w -v grammar/g3-67 (0 fail, 0 warnings) and mistakes.js grammar/g3-67 (0 found). No browser.",
+ "lessons": {
+  "grammar/g3-67": {
+   "scores": {"skill": 4, "hook": 4, "review": 4, "teach": 4, "together": 4, "practice": 4, "big": 4, "mistakes": 4, "mixed": 4, "check": 3, "walkaway": 4, "pictures": 4, "words": 3},
+   "overall": 3,
+   "verdict": "Ready",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "fixes": [
+    "Confirmed fixed: check[2] 'We will later sing in the sukkah.' is now accepted; alt has start, after-will, after-verb and end orders.",
+    "Should (check 3, not a blocker): a phrase-first order is right English but not in alt (stilted for Grade 3, the same call as the fifth read made for g3-71): check[2] 'In the sukkah we will sing later.' (also 'In the sukkah later we will sing.'); check[8] 'In a boot Hop hid yesterday.' and 'Hop yesterday hid in a boot.' Add them to C.alt to make the check fully two-right.",
+    "Should (words 3, still open): why lines 'Will is later: ...' read as a riddle; say 'Will: it has not happened yet. <b>tomorrow</b>.'",
+    "Checked and fine: check[2] and check[8] otherwise; no other right sentence builds; decoys yesterday/tomorrow are ruled out by the verb's time."
+   ]
+  }
+ }
+}

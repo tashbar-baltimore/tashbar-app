@@ -1,10 +1,10 @@
-/* v2/app/reading/t0028.js: Reading Grade 7, Review Room T-0028 (version 6) on the shared stage.
+/* v2/app/reading/t0028.js: Reading Grade 7, Review Room T-0028 (version 7) on the shared stage.
    MADE BY docs/v2-all/program/rr2stage.js from review-room/lessons/T-0028.json: do not edit here; change the Review Room file and run it again.
    Player: rd-room.js (seat RD-CORE). */
 RDR(Object.assign({ code: 'RDG.RR0028.L07', game: { game: 'word-tower', skill: 'RDG.RR0028.L07' } }, {
  "id": "rd-t0028",
  "rr": "T-0028",
- "version": 6,
+ "version": 7,
  "skill": "I can tell how an author builds and contrasts the points of view of different characters, prove each view with their words, thoughts and actions, and tell what the reader knows that a character does not.",
  "builds": [
   "Strand 4 'Point of view and the author', Grade 6: T-0027 How the Author Builds a Narrator",
@@ -105,7 +105,9 @@ RDR(Object.assign({ code: 'RDG.RR0028.L07', game: { game: 'word-tower', skill: '
     ],
     "answer": "As good news, because Zeidy will live close by.",
     "proof": [
-     "That meant Zeidy for Shabbos lunch every week,"
+     "That meant Zeidy for Shabbos lunch every week,",
+     "Zeidy was moving to an apartment two blocks from them.",
+     "Two blocks!"
     ],
     "hint": "Find what Shuey thinks the move will mean for him, week after week.",
     "pickHint": "Shuey runs up the steps two at a time. Is he sad?",
@@ -165,7 +167,7 @@ RDR(Object.assign({ code: 'RDG.RR0028.L07', game: { game: 'word-tower', skill: '
    "type": "page",
    "pic": "/pics/brown-cardboard-box.webp",
    "alt": "A stack of cardboard boxes with lids.",
-   "text": "SHUEY\n\nShuey did not understand his brother. It was a broken lamp. It didn't even have a plug. He went down the attic stairs and sat on the bottom step with his chin on his knees. He had wanted to help. Helping was the whole point.\n\nZeidy found him there. He sat down beside him, slowly, because of his knee. \"Your brother is not angry at you,\" he said.\n\n\"He's angry at something.\"\n\n\"Yes,\" said Zeidy. \"At the calendar. Nobody can win against the calendar. Not even a professional.\"",
+   "text": "SHUEY\n\nShuey did not understand his brother. It was a broken lamp. It didn't even have a plug. He went down the attic stairs and sat on the bottom step with his chin on his knees. He had wanted to help. Helping was the whole point.\n\nZeidy found Shuey there. Zeidy sat down beside him, slowly, because of his knee. \"Your brother is not angry at you,\" he said.\n\n\"He's angry at something,\" Shuey said.\n\n\"Yes,\" said Zeidy. \"At the calendar. Nobody can win against the calendar. Not even a professional.\"",
    "ask": {
     "q": "In this part, why is Shuey hurt?",
     "choices": [
@@ -175,7 +177,8 @@ RDR(Object.assign({ code: 'RDG.RR0028.L07', game: { game: 'word-tower', skill: '
     ],
     "answer": "He was trying to help, and Nachum snapped at him.",
     "proof": [
-     "Helping was the whole point."
+     "Helping was the whole point.",
+     "He had wanted to help."
     ],
     "hint": "We are inside Shuey's head now. What did Shuey want to do in the attic?",
     "pickHint": "The same moment, seen by Shuey. What did he want?",
@@ -200,7 +203,7 @@ RDR(Object.assign({ code: 'RDG.RR0028.L07', game: { game: 'word-tower', skill: '
    "pic": "/pics/g7-lit-attic-stairs.webp",
    "alt": "A dark attic with old trunks and books, lit by a flashlight.",
    "order": "g7-zeidy-attic-bench",
-   "text": "ZEIDY\n\nThat night, after the boys went home, Zeidy climbed back up to the attic alone. He found the lamp where Nachum had put it down, very carefully, on top of the Pesach bench. He sat on the bench for a long time.\n\nHe had not told the boys why he was really selling. The stairs had become hard for him, yes. But there was a second reason. A young couple from shul, with a baby and very little money, needed a house near the shul. Zeidy had set the price low enough that they could afford it. He had not told anyone. A chesed that is announced, he believed, is already half spent.",
+   "text": "ZEIDY\n\nThat night, after the boys went home, Zeidy climbed back up to the attic alone. He found the lamp where Shuey had put it down, very carefully, on top of the Pesach bench. He sat on the bench for a long time.\n\nHe had not told the boys why he was really selling. The stairs had become hard for him, yes. But there was a second reason. A young couple from shul, with a baby and very little money, needed a house near the shul. Zeidy had set the price low enough that they could afford it. He had not told anyone. A chesed that is announced, he believed, is already half spent.",
    "ask": {
     "q": "What does the reader learn here that neither brother knows?",
     "choices": [
@@ -211,7 +214,9 @@ RDR(Object.assign({ code: 'RDG.RR0028.L07', game: { game: 'word-tower', skill: '
     "answer": "Zeidy is quietly helping a poor young couple buy a home.",
     "proof": [
      "Zeidy had set the price low enough that they could afford it.",
-     "He had not told the boys why he was really selling."
+     "He had not told the boys why he was really selling.",
+     "A young couple from shul, with a baby and very little money, needed a house near the shul.",
+     "He had not told anyone."
     ],
     "hint": "This part is inside Zeidy's head. Find the second reason he has told no one.",
     "pickHint": "Zeidy keeps a secret. Is it about the lamp, or about who will live in the house?",
@@ -324,14 +329,16 @@ RDR(Object.assign({ code: 'RDG.RR0028.L07', game: { game: 'word-tower', skill: '
      "choices": [
       "As wasted time that will make them miss things.",
       "As a chance to learn some Gemara, the same as Pinchas.",
-      "As a punishment, because the buses are always late on purpose"
+      "As a fun break, the same as Pinchas"
      ],
      "answer": "As wasted time that will make them miss things.",
      "proof": [
-      "They would miss the opening."
+      "They would miss the opening.",
+      "They would miss the breakfast.",
+      "Yehuda sat on the curb and checked his watch every thirty seconds."
      ],
      "hint": "We are with Yehuda first. What does he keep thinking about?",
-     "pickHint": "He checks his watch every thirty seconds. Happy or upset?",
+     "pickHint": "How often does he look at the time? Happy or upset?",
      "slot": "v1",
      "twin": {
       "text": "The rain started just as the boys reached the park. Shimon stamped his foot. \"Now the whole game is ruined!\" His brother Akiva pulled on his boots and ran for the biggest puddle.",
@@ -424,7 +431,7 @@ RDR(Object.assign({ code: 'RDG.RR0028.L07', game: { game: 'word-tower', skill: '
      "q": "What does the reader know that the father does not?",
      "choices": [
       "The pot is fine, so his hurry is for nothing.",
-      "Mendy knows the flame is too high.",
+      "The father knows Mendy took a spoonful.",
       "The pot is burning on the bottom."
      ],
      "answer": "The pot is fine, so his hurry is for nothing.",
@@ -442,6 +449,57 @@ RDR(Object.assign({ code: 'RDG.RR0028.L07', game: { game: 'word-tower', skill: '
    "say": "You can set two characters' views side by side, prove each one, and see what the reader knows that they do not!",
    "pic": "/pics/g7-gram-park-drinks.webp",
    "alt": "On a park bench, a grandfather with a white beard and kippah hands cold drinks to three boys after a ball game."
+  }
+ ],
+ "next": [
+  {
+   "text": "When the snow started on Thursday night, Ari pressed his nose to the window and davened for a snow day. His older brother Meir, at the kitchen table, groaned. Meir's bechina on Bava Metzia was set for Friday, and he had studied for two weeks. If yeshiva closed, the bechina would move to after Pesach. He would have to keep all of it in his head for another month. In the morning the phone rang. Ari cheered. Meir put his head down on his notebook. In the hall, their father hung up the phone and smiled. He had a plan for both boys: Meir would study until noon, and then they would all go sledding.",
+   "pic": "/pics/core-c45-p-snow.webp",
+   "alt": "A quiet snowy street of rowhouses; a father shovels.",
+   "asks": [
+    {
+     "q": "How does Ari see the snow?",
+     "choices": [
+      "As a hoped-for day off.",
+      "As a problem for his bechina.",
+      "As a long wait until Pesach."
+     ],
+     "answer": "As a hoped-for day off.",
+     "proof": [
+      "davened for a snow day."
+     ],
+     "slot": "v1",
+     "label": "Ari sees?"
+    },
+    {
+     "q": "Why does Meir see the same snow differently?",
+     "choices": [
+      "A snow day would delay his bechina.",
+      "He wants school to stay open so Ari cannot rest.",
+      "He is cross that Ari davened for snow."
+     ],
+     "answer": "A snow day would delay his bechina.",
+     "proof": [
+      "If yeshiva closed, the bechina would move to after Pesach."
+     ],
+     "slot": "v2",
+     "label": "Meir sees?"
+    },
+    {
+     "q": "What does the reader know that neither brother knows yet?",
+     "choices": [
+      "Their father is about to give each son a good day.",
+      "Their father is as upset about the snow as Meir is.",
+      "Their father thinks Ari should go to yeshiva anyway."
+     ],
+     "answer": "Their father is about to give each son a good day.",
+     "proof": [
+      "He had a plan for both boys: Meir would study until noon, and then they would all go sledding."
+     ],
+     "slot": "gap",
+     "label": "We know?"
+    }
+   ]
   }
  ],
  "mix": [
@@ -488,7 +546,7 @@ RDR(Object.assign({ code: 'RDG.RR0028.L07', game: { game: 'word-tower', skill: '
    "pic": "/pics/read-comp-saba-aron-kodesh.webp",
    "alt": "An old man carves leaves into a wooden aron kodesh door while a boy watches.",
    "ask": {
-    "q": "What is Snapshot 2, the test?",
+    "q": "What is the test?",
     "choices": [
      "He hurries his first letter and ruins the board",
      "Saba hands him a practice board instead of the sign he wanted",
@@ -504,7 +562,7 @@ RDR(Object.assign({ code: 'RDG.RR0028.L07', game: { game: 'word-tower', skill: '
     "slot": "what",
     "twin": {
      "text": "Yitzy wanted to bake challah alone for the first time. He did not wait for the dough to rise. The challah came out flat and hard as a brick. The next week he waited the whole hour.",
-     "q": "What is Snapshot 2, the test?",
+     "q": "What is the test?",
      "choices": [
       "He skips a step, and the bread fails",
       "He bakes challah alone for the first time",

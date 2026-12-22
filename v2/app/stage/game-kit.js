@@ -23,6 +23,11 @@
   var still = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
   K.still = function (on) { if (on != null) still = !!on; document.documentElement.classList.toggle('gk-still', still); return still; };
   K.still();
+  /* CHIZUK (seat CHIZUK 2026-12-22): STAGE.right / STAGE.wrong already cheer and coach in every game (a small note by his answer, a bigger
+     one at 3 / 6 / 10 in a row). A game names what he did with STAGE.right(el, { what: 'the bridge' }), or cheers a level it finished with
+     GKIT.cheer('mastery', { end: true, big: true, el }). GKIT.miss with no line of its own coaches with a shared warm line. */
+  K.cheer = function (moment, ctx) { return S.cheer ? S.cheer(moment, ctx) : ''; };
+  K.praise = function (moment, ctx) { return S.praise ? S.praise(moment, ctx) : ''; };
 
   /* ---------- sounds and music: recorded files only (GREAT-GAMES 9). Name each file as /sounds/<name>.mp3 in your game's code so
      v2/build.js copies it (pictures the same: /pics/<name>.webp); the kit’s own: /sounds/game-jingle-start.mp3 /sounds/game-jingle-summit.mp3 /sounds/game-sfx-soft-miss.mp3
@@ -107,7 +112,7 @@
      Returns { close }. GKIT.miss.close() closes the open one. */
   var openMiss = null;
   K.miss = function (o) {
-    o = o || {}; check('miss', o.line); if (openMiss) openMiss.close(true);
+    o = o || {}; if (!o.line && S.praise) o.line = S.praise('retry'); check('miss', o.line); if (openMiss) openMiss.close(true);
     var host = o.host || document.body, bar = document.createElement('div'), st = K.state.miss = { line: o.line, open: true, how: false };
     bar.className = 'gk-miss' + (o.at === 'top' ? ' gk-top' : ''); bar.setAttribute('role', 'status');
     bar.innerHTML = '<p class="gk-missline">' + esc(o.line) + '</p><div class="gk-missgo">' + (o.howTo ? '<button class="gk-how" type="button">How to do it</button>' : '') +

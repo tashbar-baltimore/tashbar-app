@@ -445,7 +445,7 @@ RDR(Object.assign({ code: 'RDG.RR0031.L03', game: { game: 'word-tower', skill: '
      }
     },
     {
-     "q": "The author helps you picture it. What is it like?",
+     "q": "What does each seed spin like?",
      "choices": [
       "a bird flapping its wings",
       "a leaf floating to the ground",
@@ -540,7 +540,7 @@ RDR(Object.assign({ code: 'RDG.RR0031.L03', game: { game: 'word-tower', skill: '
      "kind": "cause (link word: because)"
     },
     {
-     "q": "Find the compare. What does the author say it is like?",
+     "q": "The author says the bear's fat is like what?",
      "choices": [
       "a kitchen shelf stocked with food",
       "a warm, thick blanket over the bear",
@@ -578,6 +578,57 @@ RDR(Object.assign({ code: 'RDG.RR0031.L03', game: { game: 'word-tower', skill: '
    "say": "You can see how the parts of an article link together!",
    "pic": "/pics/core-w13-sortnotes-today.webp",
    "alt": "Two boys sit on the clubhouse floor and sort note cards into piles under a green, a yellow and a red leaf."
+  }
+ ],
+ "next": [
+  {
+   "text": "In the fall, the fields up north freeze, so the cranes cannot find food. First, they gather in big flocks. Then they fly south in a long V, like a team on a trip. At last, they rest in warm fields where there is plenty to eat.",
+   "pic": "/pics/cranes-in-field.webp",
+   "alt": "A big flock of gray cranes resting in a green field.",
+   "asks": [
+    {
+     "q": "Why do the cranes leave the north?",
+     "choices": [
+      "The frozen fields have no food for them.",
+      "They want to rest in the warm fields.",
+      "They want to join a big flock."
+     ],
+     "answer": "The frozen fields have no food for them.",
+     "proof": [
+      "the fields up north freeze,"
+     ],
+     "slot": "cause",
+     "label": "Cause:",
+     "icon": "what"
+    },
+    {
+     "q": "What do the cranes do first?",
+     "choices": [
+      "They fly south alone.",
+      "They rest in the warm fields down south.",
+      "They meet in large groups."
+     ],
+     "answer": "They meet in large groups.",
+     "proof": [
+      "they gather in big flocks."
+     ],
+     "slot": "order",
+     "label": "First:",
+     "icon": "when"
+    },
+    {
+     "q": "What is the long V of cranes like?",
+     "choices": [
+      "a group of players on a journey",
+      "a flock gathering in a field",
+      "a line of tired birds stopping to rest"
+     ],
+     "answer": "a group of players on a journey",
+     "proof": [
+      "Then they fly south in a long V, like a team on a trip."
+     ]
+    }
+   ]
   }
  ],
  "mix": [

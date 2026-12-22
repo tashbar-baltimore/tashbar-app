@@ -17,14 +17,15 @@ var WW = 'Which word fits?', TWH = 'Tap the word that tells where.', TWN = 'Tap 
 var BINS = ['Where', 'When'];
 GRU({
   id: 'gr-g3-67', code: 'GRAM.L03.52', shufPicks: true, game: { game: 'switch-yard', skill: 'GRAM.L03.52' },
-  alt: {   /* a time word can open the sentence too (MISTAKES 65) */
-    'We will eat in the sukkah tomorrow.': ['Tomorrow we will eat in the sukkah.'],
+  alt: { "Abba will come home soon.": ["Soon Abba will come home.", "Abba will soon come home."], "Yesterday it rained hard.": ["It rained hard yesterday."], "Last week we ate in the sukkah.": ["We ate last week in the sukkah.", "We ate in the sukkah last week."],   /* a time word can open the sentence too (MISTAKES 65) */
+    'We will eat in the sukkah tomorrow.': ["We will eat tomorrow in the sukkah.", 'Tomorrow we will eat in the sukkah.'],
     'Yesterday we hung the chain.': ['We hung the chain yesterday.'],
-    'Shmuli will come back soon.': ['Soon Shmuli will come back.'],
-    'Abba will light the candles later.': ['Later Abba will light the candles.'],
+    'Shmuli will come back soon.': ["Shmuli will soon come back.", 'Soon Shmuli will come back.'],
+    'Abba will light the candles later.': ["Abba will later light the candles.", 'Later Abba will light the candles.'],
     'Zeidy will visit tomorrow.': ['Tomorrow Zeidy will visit.'],
-    'We will sing in the sukkah later.': ['Later we will sing in the sukkah.'],
-    'Yesterday Hop hid in a boot.': ['Hop hid in a boot yesterday.'] },
+    'We will sing in the sukkah later.': ["In the sukkah we will sing later.", "We will later sing in the sukkah.", "We will sing later in the sukkah.", 'Later we will sing in the sukkah.'],
+    'Yesterday Hop hid in a boot.': ["In a boot Hop hid yesterday.", "Hop yesterday hid in a boot.", "Hop hid yesterday in a boot.", 'Hop hid in a boot yesterday.'] },
+  notRight: {"It rained hard.": "fix the time word: do not leave it out", "Abba will come soon.": "keep home: fix only the time word", "We ate in the sukkah.": "fix the time word: do not leave it out", "Abba will come home.": "fix the word: do not leave it out"},
   skill: 'I can find adverbs for where and when.',
   builds: 'Level 3, Lesson 66: adverbs that tell how',
   photos: [['/pics/g1-sukkah-p2.webp', 'Shmuli stands on a step stool and hangs the paper chain across the sukkah while Eli holds the other end'], ['/pics/g1-sukkah-p5.webp', 'Shmuli and Eli lean on their hands at the table and look happily out at the rain, while Hop sits in a boot by the door'], ['/pics/g1-sukkah-p7.webp', 'Abba, Shmuli, Eli and Zeidy eat soup in the sukkah with challah, chicken and salads on the table']],
@@ -52,7 +53,7 @@ GRU({
     T('Hop hid inside.', ['inside'], TWH, 'Where did Hop hide? <b>Inside</b>.', { hint: 'Find the action. Then ask where.' }),
     W('Which word tells when? Who\'s right?', S('Abba will come home soon.'), ['Avi', 'Home. It is a place.'], ['Dovid', 'Soon. It tells when.'], 1, 'When will he come? <b>Soon</b>. Home tells where.', { c: ['Chaim', 'Will. It means later.'], hint: 'Ask: when?', pay: 'Dovid got it!' }),
     So('Where or when?', BINS, [['here', 0], ['today', 1], ['outside', 0], ['soon', 1]], 'Where: <b>here, outside</b>. When: <b>today, soon</b>.', { hint: 'Ask: where? or when?' }),
-    B('We will eat in the sukkah tomorrow.', BW, 'Will is later: <b>tomorrow</b>.', ['yesterday'], { show: S('We will eat in the sukkah ___.'), hint: 'Will means it has not happened yet.' })
+    B('We will eat in the sukkah tomorrow.', BW, 'Will means not yet: <b>tomorrow</b>.', ['yesterday'], { show: S('We will eat in the sukkah ___.'), hint: 'Will means it has not happened yet.' })
   ],
   levels: ['Level 1: find it', 'Level 2: pick the word', 'Level 3: build it'],
   L1: [
@@ -65,31 +66,31 @@ GRU({
   ],
   L2: [
     P(WW, S('___ we hung the paper chain.'), ['Yesterday', 'Tomorrow', 'Next week'], 0, 'Hung already happened: <b>Yesterday</b>.'),
-    P(WW, S('We will eat in the sukkah ___.'), ['tomorrow', 'yesterday', 'last night'], 0, 'Will is later: <b>tomorrow</b>.'),
+    P(WW, S('We will eat in the sukkah ___.'), ['tomorrow', 'yesterday', 'last night'], 0, 'Will means not yet: <b>tomorrow</b>.'),
     W('Which word tells where? Who\'s right?', S('Hop sat there.'), ['Naftali', 'There. It tells where.'], ['Shmuli', 'Sat. It is the action.'], 0, 'Where did he sit? <b>There</b>.', { c: ['Avi', 'Hop. He is in the sukkah.'], pay: 'Naftali got it!' }),
     P(WW, S('Abba lit the candles ___.'), ['yesterday', 'tomorrow', 'next week'], 0, 'Lit already happened: <b>yesterday</b>.'),
     P(QWH, S('Hop hopped away.'), ['Hop', 'hopped', 'away'], 2, 'Where did he hop? <b>Away</b>.'),
     P('Which word tells how?', S('Eli ran outside quickly.'), ['ran', 'outside', 'quickly'], 2, 'How did he run? <b>Quickly</b>. Outside tells where.')
   ],
   L3: [
-    B('Shmuli will come back soon.', BW, 'Will is later: <b>soon</b>.', ['yesterday'], { show: S('Shmuli will come back ___.') }),
-    B('Abba will light the candles later.', BW, 'Will is later: <b>later</b>.', ['yesterday'], { show: S('Abba will light the candles ___.') }),
+    B('Shmuli will come back soon.', BW, 'Will means not yet: <b>soon</b>.', ['yesterday'], { show: S('Shmuli will come back ___.') }),
+    B('Abba will light the candles later.', BW, 'Will means not yet: <b>later</b>.', ['yesterday'], { show: S('Abba will light the candles ___.') }),
     B('Hop stayed inside.', 'Hop did not go out in the rain. Build it.', 'Not out in the rain: <b>inside</b>.', ['outside'], { show: S('Where did Hop stay?') }),
     B('Yesterday we hung the chain.', BW, 'Hung already happened: <b>Yesterday</b>.', ['tomorrow'], { show: S('___ we hung the chain.') })
   ],
   big: { label: 'The sukkah note', pic: '/pics/g1-sukkah-p6.webp', alt: 'Shmuli and Eli run out of the house and point up at a rainbow over the sukkah',
     lines: ['<b>Eli wrote about the rain.</b>', 'Five time words do not match. Fix them.'],
     steps: [
-      P(WR, S('<b>Tomorrow it rained hard.</b>'), ['Yesterday it rained hard.', 'Tomorrow it rained hard.', 'Next week it rained hard.'], 0, 'Rained already happened: <b>Yesterday</b>.', { from: 'Tomorrow it rained hard.', to: 'Yesterday it rained hard.', pay: 'Fixed!' }),
-      P(WR, S('<b>We will eat yesterday.</b>'), ['We will eat later.', 'We will eat yesterday.', 'We will eat last night.'], 0, 'Will is later: <b>later</b>.', { from: 'We will eat yesterday.', to: 'We will eat later.' }),
-      P(WR, S('<b>Abba will come home last week.</b>'), ['Abba will come home soon.', 'Abba will come home last week.', 'Abba will come home yesterday.'], 0, 'Will is later: <b>soon</b>.', { from: 'Abba will come home last week.', to: 'Abba will come home soon.' }),
-      P(WR, S('<b>The sun came out tomorrow.</b>'), ['The sun came out later.', 'The sun came out tomorrow.', 'The sun came out next week.'], 0, 'Came already happened: <b>later</b>.', { from: 'The sun came out tomorrow.', to: 'The sun came out later.' }),
-      P(WR, S('<b>Next week we ate in the sukkah.</b>'), ['Then we ate in the sukkah.', 'Next week we ate in the sukkah.', 'Tomorrow we ate in the sukkah.'], 0, 'Ate already happened: <b>Then</b>.', { from: 'Next week we ate in the sukkah.', to: 'Then we ate in the sukkah.' })
+      B("Yesterday it rained hard.", "Fix it. Build it.", "Rained already happened: <b>Yesterday</b>.", ["Tomorrow", "will"], {"from": "Tomorrow it rained hard.", "to": "*", "pay": "Fixed!"}),
+      T("We will eat yesterday.", ["yesterday"], "Tap the wrong word.", "Will means not yet. Use <b>later</b>.", {"from": "We will eat yesterday.", "to": "We will eat later."}),
+      B("Abba will come home soon.", "Fix it. Build it.", "Will means not yet. Use <b>soon</b>.", ["last", "week"], {"from": "Abba will come home last week.", "to": "*"}),
+      T("The sun came out tomorrow.", ["tomorrow"], "Tap the wrong word.", "Came already happened: <b>yesterday</b>.", {"from": "The sun came out tomorrow.", "to": "The sun came out yesterday."}),
+      B("Last week we ate in the sukkah.", "Fix it. Build it.", "Ate already happened: <b>Last week</b>.", ["Tomorrow"], {"from": "Next week we ate in the sukkah.", "to": "*"})
     ] },
   oops: { who: 'Chaim', say: 'Chaim wrote about the sukkah. What went wrong?', wrote: 'We will eat in the sukkah <b>yesterday</b>.',
     opts: ['Will means later: use tomorrow.', 'Sukkah needs a capital.', 'We should be us.'], right: 0,
-    why: 'Will is later: <b>We will eat in the sukkah tomorrow.</b>', pay: 'Tomorrow!',
-    fix: B('Zeidy will visit tomorrow.', BW, 'Will is later: <b>tomorrow</b>.', ['yesterday'], { show: S('Zeidy will visit ___.') }) },
+    why: 'Will means not yet: <b>We will eat in the sukkah tomorrow.</b>', pay: 'Tomorrow!',
+    fix: B('Zeidy will visit tomorrow.', BW, 'Will means not yet: <b>tomorrow</b>.', ['yesterday'], { show: S('Zeidy will visit ___.') }) },
   mixed: [
     P('Which word tells how?', S('Abba carried the pot carefully.'), ['carried', 'pot', 'carefully'], 2, 'How did he carry it? <b>Carefully</b>.'),
     P('Which one is punctuated right?', '', ['We had soup, challah, and salad.', 'We had soup challah and salad.', 'We had, soup, challah and salad.'], 0, 'Commas between the three foods: <b>soup, challah, and salad</b>.'),
@@ -99,7 +100,7 @@ GRU({
   check: [
     T('The boys ran outside.', ['outside'], TWH, 'Where did they run? <b>Outside</b>.'),
     P(WW, S('___ it rained on the sukkah.'), ['Yesterday', 'Tomorrow', 'Next week'], 0, 'Rained already happened: <b>Yesterday</b>.'),
-    B('We will sing in the sukkah later.', BW, 'Will is later: <b>later</b>.', ['yesterday'], { show: S('We will sing in the sukkah ___.') }),
+    B('We will sing in the sukkah later.', BW, 'Will means not yet: <b>later</b>.', ['yesterday'], { show: S('We will sing in the sukkah ___.') }),
     P(QWN, S('We will eat soon.'), ['will', 'eat', 'soon'], 2, 'When will we eat? <b>Soon</b>.'),
     W('Which word tells where? Who\'s right?', S('Eli waited here.'), ['Naftali', 'Waited. It is the action.'], ['Avi', 'Here. It tells where.'], 1, 'Where did he wait? <b>Here</b>.', { c: ['Dovid', 'Eli. He is the boy.'] }),
     So('Where, when or how?', ['Where', 'When', 'How'], [['inside', 0], ['outside', 0], ['tomorrow', 1], ['soon', 1], ['slowly', 2], ['neatly', 2]], 'Where: <b>inside, outside</b>. When: <b>tomorrow, soon</b>. How: <b>slowly, neatly</b>.'),

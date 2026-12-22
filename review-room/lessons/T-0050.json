@@ -74,7 +74,7 @@
    "pic": "microphone-on-stand-warm-light",
    "alt": "A microphone on a stand, with soft warm lights behind it.",
    "title": "Words that do two jobs",
-   "say": "At graduation, Akiva gives his last speech as editor of The Beacon. Then you go back to a morning in the newsroom. Smart writers make words do two jobs. Find the irony, word play and callbacks.",
+   "say": "At graduation, Akiva gives his last speech as editor of The Beacon. Then you go back to a morning in the newsroom. Smart writers make words do two jobs. Find the irony, word play and words that point back.",
    "button": "Open the speech"
   },
   {
@@ -93,7 +93,7 @@
     },
     {
      "slot": "who",
-     "say": "Ask why the writer said it this way. A laugh? A sting? A callback? A big idea in a few words? Prove it."
+     "say": "Ask why the writer said it this way. A laugh? A sting? Words that point back to a story? A big idea in a few words? Prove it."
     }
    ],
    "button": "Show me"
@@ -130,7 +130,7 @@
    "say": "Watch me catch words that do two jobs.",
    "demo": [
     {
-     "say": "He is soaked, and he says lovely. He means the opposite. That is verbal irony. It turns a bad moment into a dry joke.",
+     "say": "He is soaked, and he says lovely. He means the opposite. That is verbal irony. It turns a bad moment into a joke.",
      "mark": "What lovely weather,"
     },
     {
@@ -161,7 +161,9 @@
     ],
     "answer": "Both: one paper at a time, and one problem at a time.",
     "proof": [
-     "Our first issue had four spelling mistakes on the front page."
+     "Our first issue had four spelling mistakes on the front page.",
+     "Our second issue came out two weeks late.",
+     "Our third issue had a headline about the wrong basketball team."
     ],
     "pickHint": "Read about their first issues. Were they papers? Did they have problems?",
     "hint": "Tap the line about their very first issue.",
@@ -261,7 +263,7 @@
    "alt": "Five younger boys around a kitchen table make a club newsletter with paper and pencils.",
    "text": "To them I want to say one thing. A newspaper is a promise. It is a promise to the reader that you looked carefully, that you were fair, and that you told the truth, even when the truth was not exciting.\n\nThat promise is not only for newspapers. It is a good promise for a whole life.",
    "ask": {
-    "q": "Akiva starts with a newspaper's promise. Where does he take that word?",
+    "q": "Akiva starts with a newspaper's promise. What does he say the promise is for, in the end?",
     "choices": [
      "From newspapers to a whole way of living.",
      "From being fair to being exciting, like a good story.",
@@ -269,13 +271,14 @@
     ],
     "answer": "From newspapers to a whole way of living.",
     "proof": [
-     "It is a good promise for a whole life."
+     "It is a good promise for a whole life.",
+     "That promise is not only for newspapers."
     ],
     "pickHint": "Read the last two lines. Is the promise only for reporters?",
     "hint": "Tap the line that takes the promise further.",
     "twin": {
      "text": "Zeidy fixed old clocks. He would say, “A clock must be wound every day, or it stops.” Then he winked. “Same with a good habit.”",
-     "q": "Zeidy starts with winding a clock. Where does he take that idea?",
+     "q": "Zeidy starts with winding a clock. What does he say it is like, in the end?",
      "choices": [
       "From clocks to the habits people keep.",
       "From one clock to a whole shop of clocks.",
@@ -585,11 +588,11 @@
     {
      "q": "Why does Yoni make a joke instead of just saying it is a bad start?",
      "choices": [
-      "A dry joke lets him stay cheerful about a bad start.",
+      "A joke lets him stay cheerful about a bad start.",
       "He is truly happy about the trip.",
       "He is making fun of Rebbi for waiting."
      ],
-     "answer": "A dry joke lets him stay cheerful about a bad start.",
+     "answer": "A joke lets him stay cheerful about a bad start.",
      "proof": [
       "Yoni smiled at the long line of cars."
      ],
@@ -623,7 +626,8 @@
     ],
     "answer": "Splash means a spill, and also getting lots of attention.",
     "proof": [
-     "Benny spilled a whole bottle of ink across the front page."
+     "Benny spilled a whole bottle of ink across the front page.",
+     "“Well,” he said, “that is one way to make a splash.”"
     ],
     "slot": "splash",
     "icon": "what",
@@ -638,7 +642,8 @@
     ],
     "answer": "It is a mess.",
     "proof": [
-     "Akiva sighed."
+     "Akiva sighed.",
+     "Benny spilled a whole bottle of ink across the front page."
     ],
     "slot": "perfect",
     "icon": "glass",
@@ -678,9 +683,9 @@
   "g10_interesting": 4,
   "g11_connection": 4,
   "g12_independentProof": 4,
-  "scoredBy": "fresh reviewer, delta review of changedQs (did not write it)",
+  "scoredBy": "fresh reviewer agent for session_016N866w1UakZ7PjeXrUbgpR, re-review rr-g68-fresh2.json (did not write or fix it)",
   "scoredVersion": 5,
-  "date": "2026-12-18",
+  "date": "2026-12-22",
   "notes": "Clever speech and good irony, pun and allusion practice; the last case covers all three. The newsroom scene is off the skill.",
   "wrongAnswers": [],
   "proofCheck": [
@@ -794,6 +799,14 @@
    },
    {
     "q": "Perfect. Just perfect. What does Akiva really mean?",
+    "ok": "yes"
+   },
+   {
+    "q": "Akiva starts with a newspaper's promise. What does he say the promise is for, in the end?",
+    "ok": "yes"
+   },
+   {
+    "q": "Zeidy starts with winding a clock. What does he say it is like, in the end?",
     "ok": "yes"
    }
   ],

@@ -41,7 +41,7 @@
 .chart .pl.lit b{background:#fff1c9}.chart .pl.bad b{border-color:#c8442f;background:#fde9e4}
 .keys{display:grid;grid-template-columns:repeat(6,60px);gap:8px}
 .keys button{font:inherit;font-size:30px;font-weight:800;height:58px;border:0;border-radius:14px;background:#fff;box-shadow:0 4px 0 #d9c49c;cursor:pointer;color:#3a2400}
-.keys button:active{transform:translateY(3px);box-shadow:0 1px 0 #d9c49c}
+.keys button:active,.keys button.kb{transform:translateY(3px);box-shadow:0 1px 0 #d9c49c}
 .keys .ck{grid-column:span 2;background:linear-gradient(#f7c948,#d99a00);box-shadow:0 4px 0 #a67400;font-size:24px}
 .ask2{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:center}
 .picbox{background:#f6ead1;border-radius:18px;padding:16px;min-height:200px;display:grid;place-items:center}
@@ -644,7 +644,7 @@ button.pv-cpc:hover,button.pv-cpc:focus{background:rgba(255,231,168,.35)}
 .pv-rboard .fbars,.pv-rboard .fl{margin-top:8px;margin-bottom:6px}.pv-rboard .fbars{gap:6px;padding:0 8px}
 .pv-rboard .fbar{height:46px}.pv-rboard .fbl{font-size:22px;width:52px}@media (max-width:600px){.pv-rboard .fbar{height:36px}.pv-rboard .fbl{font-size:17px;width:40px}}
 .pv-rboard .pile{margin:4px 8px;padding:4px;gap:3px;min-height:30px}.pv-rboard .pile .tk{width:22px;height:22px}.pv-rboard .plates{flex-wrap:nowrap;gap:6px;margin:4px 6px}.pv-rboard .plate{flex:1 1 0;min-width:0;min-height:78px;padding:4px;gap:2px}.pv-rboard .pin .tk{width:18px;height:18px}.pv-rboard .pin{gap:2px}.pv-rboard .pname{font-size:13px}.pv-rboard .plate b{font-size:18px}@media (max-width:700px){.pv-rboard .pile .tk{width:13px;height:13px}.pv-rboard .plates{gap:3px}.pv-rboard .plate{min-height:56px;padding:2px}.pv-rboard .pin .tk{width:10px;height:10px}.pv-rboard .pin{gap:1px}.pv-rboard .pname{font-size:10px}.pv-rboard .plate b{font-size:14px}}
-.pv-rboard .rt:not(.rend){z-index:2}   /* a tick beside an end stays tappable on a narrow board (robot est1 at 390: 29 under the 30 button) */
+.pv-rboard .rt:not(.rend){z-index:2;height:44px}   /* height: the end button's middle and label stay free (est2 robot: 310 over the 300 end); a tick beside an end stays tappable on a narrow board (robot est1 at 390: 29 under the 30 button) */
 /* col with it.dp (decimals): the point after the ones, in one line down every row */
 .colgrid .cc.pt{position:relative}.colgrid .cc.pt::after{content:'.';position:absolute;right:-.14em;bottom:.02em;font-weight:900;color:#2a1a08;line-height:1}
 
@@ -653,3 +653,11 @@ button.pv-cpc:hover,button.pv-cpc:focus{background:rgba(255,231,168,.35)}
 .hsq button{font-family:inherit;padding:0;margin:0;cursor:pointer}.hsc{width:26px;height:26px;border:1px solid #3a2510;background:#fffdf5}.hsc.on{background:#f2a33a}
 .hsr{width:26px;height:24px;margin:1px 4px 1px 0!important;border:2px solid #2c6aad;border-radius:6px;background:#e8f0fa;color:#2c6aad;font-size:13px;font-weight:900;line-height:1}.hsr.on{background:#2c6aad;color:#fff}
 @media (max-width:400px){.hsq{grid-template-columns:28px repeat(10,23px)}.hsc{width:23px;height:23px}.hsr{height:21px;width:24px}}
+
+/* PV.playDemo (L23-G3): Watch me plays the model by itself; his taps do nothing until 'Your turn' */
+.pv-demoing .pv-task button:not(#nav button),.pv-demoing #pvspots button{pointer-events:none}
+.pv-demoing #dlk,.pv-demoing #trk,.pv-demoing #hsk,.pv-demoing #fak,.pv-demoing #shk,.pv-demoing #mkc,.pv-demoing #dck,.pv-demoing #actok,.pv-demoing #flk,.pv-demoing #fck,.pv-demoing #agk,.pv-demoing #hck,.pv-demoing #matck,.pv-demoing #fbk{visibility:hidden}
+.demo-mark b,.demo-mark.facard,button.demo-mark{box-shadow:0 0 0 5px #2c6aad,0 0 0 11px #cfe0f6!important;border-radius:12px;animation:demoPulse 1s ease-in-out infinite alternate}
+@keyframes demoPulse{from{transform:scale(1)}to{transform:scale(1.06)}}
+.pv-demoing #rl,.pv-demoing .runline{visibility:hidden}
+#dmo li.old{display:none}

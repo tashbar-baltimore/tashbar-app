@@ -513,6 +513,60 @@ RDR(Object.assign({ code: 'RDG.RR0052.L04', game: { game: 'word-tower', skill: '
    "alt": "Camp boys sit around a campfire at night by a cabin, listening and smiling."
   }
  ],
+ "next": [
+  {
+   "text": "Ezra and Abba drove to the park. After the storm, the trail was impassable. Fallen trees lay across the path, so no one could get through. Abba sighed. He turned the car around. At home, Abba said, “Ezra, please unbuckle your seat belt.” Ezra pressed the button, and the belt came loose.",
+   "pic": "/pics/forest-hiking-path-leaves.webp",
+   "alt": "A hiking path covered in fallen leaves, winding through a forest.",
+   "asks": [
+    {
+     "q": "What does impassable mean?",
+     "choices": [
+      "Nobody can get by.",
+      "Easy to get by on the path.",
+      "Wet from the storm."
+     ],
+     "answer": "Nobody can get by.",
+     "proof": [
+      "Fallen trees lay across the path, so no one could get through."
+     ],
+     "slot": "imp",
+     "icon": "glass",
+     "label": "impassable:"
+    },
+    {
+     "q": "Who turned the car around?",
+     "choices": [
+      "Ezra's father.",
+      "Ezra.",
+      "Ezra and his father, together."
+     ],
+     "answer": "Ezra's father.",
+     "proof": [
+      "Abba sighed."
+     ],
+     "slot": "he",
+     "icon": "who",
+     "label": "He:"
+    },
+    {
+     "q": "What does unbuckle mean?",
+     "choices": [
+      "Open it so it is not fastened.",
+      "Fasten the seat belt tight.",
+      "Pull it out longer."
+     ],
+     "answer": "Open it so it is not fastened.",
+     "proof": [
+      "Ezra pressed the button, and the belt came loose."
+     ],
+     "slot": "unb",
+     "icon": "glass",
+     "label": "unbuckle:"
+    }
+   ]
+  }
+ ],
  "mix": [
   {
    "from": "T-0051",

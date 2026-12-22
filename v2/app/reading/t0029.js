@@ -105,7 +105,9 @@ RDR(Object.assign({ code: 'RDG.RR0029.L08', game: { game: 'word-tower', skill: '
     ],
     "answer": "He will be gone after Thursday.",
     "proof": [
-     "Thirty-one years, and he's leaving."
+     "Thirty-one years, and he's leaving.",
+     "(stunned) His last day.",
+     "Thursday."
     ],
     "hint": "Listen to the boys' first lines. What do they think 'last day' means?",
     "pickHint": "They heard only half the call. Which half?",
@@ -144,7 +146,9 @@ RDR(Object.assign({ code: 'RDG.RR0029.L08', game: { game: 'word-tower', skill: '
       "SHIMMY sits down on a large paper bag."
      ],
      [
-      "My back is very old."
+      "My back is very old.",
+      "It's a cushion.",
+      "For my back."
      ]
     ],
     "hint": "Tap both: what Shimmy sits on, and the excuse he gives. We know what is in the bag.",
@@ -163,7 +167,8 @@ RDR(Object.assign({ code: 'RDG.RR0029.L08', game: { game: 'word-tower', skill: '
        "Avi hid a box of cookies under his blanket for his brother's birthday."
       ],
       [
-       "I like a lumpy bed,"
+       "I like a lumpy bed,",
+       "It is good for sleeping."
       ]
      ],
      "hint": "Tap both: what Avi hid, and the excuse he gives. We know what is under the blanket.",
@@ -259,7 +264,9 @@ RDR(Object.assign({ code: 'RDG.RR0029.L08', game: { game: 'word-tower', skill: '
     ],
     "answer": "All their goodbyes were for a rebbe who is staying.",
     "proof": [
-     "My last day in this ROOM."
+     "My last day in this ROOM.",
+     "Tomorrow we move to the new building.",
+     "I'll still be here."
     ],
     "hint": "At last the boys learn what we heard in Scene 1. Find Rabbi Fein's line that clears it up.",
     "pickHint": "When the gap closes, the boys find out what we knew all along. What was it?",
@@ -303,7 +310,7 @@ RDR(Object.assign({ code: 'RDG.RR0029.L08', game: { game: 'word-tower', skill: '
    ],
    "proofs": [
     {
-     "t": "“Thursday is my last day in it.” Then the door closes softly, and Rabbi Fein does not notice.",
+     "t": "Thursday is my last day in it.",
      "ok": true,
      "why": "They heard the line about his last day, but the door closed before he said he was only changing rooms."
     },
@@ -414,7 +421,8 @@ RDR(Object.assign({ code: 'RDG.RR0029.L08', game: { game: 'word-tower', skill: '
      ],
      "answer": "Only a little of the liver is left.",
      "proof": [
-      "Most of it lands on the floor."
+      "Most of it lands on the floor.",
+      "He scrapes the little that is left into a small dish, wipes the floor, and covers the dish with foil."
      ],
      "slot": "know",
      "label": "We know?"
@@ -461,7 +469,8 @@ RDR(Object.assign({ code: 'RDG.RR0029.L08', game: { game: 'word-tower', skill: '
        "The best batch I ever made."
       ],
       [
-       "Most of it lands on the floor."
+       "Most of it lands on the floor.",
+       "He scrapes the little that is left into a small dish, wipes the floor, and covers the dish with foil."
       ]
      ],
      "slot": "humor",
@@ -475,6 +484,58 @@ RDR(Object.assign({ code: 'RDG.RR0029.L08', game: { game: 'word-tower', skill: '
    "say": "You can spot dramatic irony and tell how it builds suspense and humor!",
    "pic": "/pics/read-flu-twelve-seconds-play.webp",
    "alt": "Boys act out a class play on a stage with a model airplane while boys and men in the audience watch."
+  }
+ ],
+ "next": [
+  {
+   "text": "The whole class knew the fire drill would be at ten o'clock. The menahel had told everyone except Rabbi Gross, who was out sick on Monday. At 9:58 Rabbi Gross was in the middle of his favorite story, about his grandfather and the wolf. He had just reached the best part. The boys kept looking at the clock. Rabbi Gross thought they were bored, so he began to tell it faster and faster. At 9:59 he reached the wolf. At 10:00 the alarm rang.",
+   "pic": "/pics/round-wall-clock-white.webp",
+   "alt": "A round wall clock with a white face.",
+   "asks": [
+    {
+     "q": "What did the boys know that Rabbi Gross did not?",
+     "choices": [
+      "A drill was coming at ten.",
+      "The end of Rabbi Gross’s favorite story.",
+      "That Rabbi Gross's story is about a wolf."
+     ],
+     "answer": "A drill was coming at ten.",
+     "proof": [
+      "The whole class knew the fire drill would be at ten o'clock."
+     ],
+     "slot": "know",
+     "label": "We know?"
+    },
+    {
+     "q": "What did Rabbi Gross wrongly believe?",
+     "choices": [
+      "That the boys were bored.",
+      "That the boys liked the story best",
+      "That the menahel had cancelled the drill"
+     ],
+     "answer": "That the boys were bored.",
+     "proof": [
+      "Rabbi Gross thought they were bored,"
+     ],
+     "slot": "think",
+     "label": "He believes?"
+    },
+    {
+     "q": "What does the gap make the audience feel?",
+     "choices": [
+      "Suspense, then humor, as we wait for the alarm to cut him off.",
+      "Sympathy: we feel sorry for the boys, stuck in a long story",
+      "Worry: we fear something dangerous is about to happen to the class"
+     ],
+     "answer": "Suspense, then humor, as we wait for the alarm to cut him off.",
+     "proof": [
+      "Rabbi Gross thought they were bored, so he began to tell it faster and faster.",
+      "At 10:00 the alarm rang."
+     ],
+     "slot": "effect",
+     "label": "Gap makes?"
+    }
+   ]
   }
  ],
  "mix": [
@@ -528,7 +589,8 @@ RDR(Object.assign({ code: 'RDG.RR0029.L08', game: { game: 'word-tower', skill: '
     ],
     "answer": "He rushed the list, and he changes how he does it.",
     "proof": [
-     "He checked off names fast, laughing with his friends,"
+     "He checked off names fast, laughing with his friends,",
+     "On the way home, Moshe counted every boy twice before he let the vans move, even when his friends groaned."
     ],
     "hint": "Find how Moshe did the job the first time.",
     "pickHint": "Was it luck, or something Moshe did?",
@@ -563,7 +625,8 @@ RDR(Object.assign({ code: 'RDG.RR0029.L08', game: { game: 'word-tower', skill: '
     ],
     "answer": "How many people carry a card",
     "proof": [
-     "Millions of people carry one in their wallets."
+     "Millions of people carry one in their wallets.",
+     "Cards are very popular."
     ],
     "hint": "Take each fact away, one at a time. Which one can go without making Eli's claim weaker?",
     "pickHint": "All three are true. Which one does not help a young man decide about a card today?",

@@ -1,0 +1,465 @@
+{
+ "batch": "RR-G23 fresh review (Review Room reading, Grades 2-3, 14 lessons)",
+ "reviewer": "fresh reviewer agent for session_016N866w1UakZ7PjeXrUbgpR (built none of these lessons)",
+ "date": "2026-12-22",
+ "kind": "fresh independent review, every answer worked from its text",
+ "summary": "14 lessons, every page ask, twin, because card, case ask, check ask and nextDay ask worked from its text; every proof string checked against the player's sentence split (none is split). Verdicts: Pass 2 (t0010, t0045); Pass with MUSTs 3 (t0009, t0024, t0031); Fix first 9 (t0001, t0016, t0023, t0030, t0037, t0044, t0003, t0017, t0038). Wrong answers: t0001 twin with an unclear 'he'; t0030 heading/caption word taps that accept a word from the wrong line; t0037 warm-up 'How does Shmuli feel?' keyed to a fact; t0003 two 'two right' choices (#10, case #15.1); t0017 'Why can't Naftali sleep?' two right and a twin whose second true proof is marked wrong; t0038 a Try it proof that marks the 'change shape' sentence wrong. Batch-wide: (1) the player shows raw '# ', '*word*' and '^ ' marks instead of headings, bold words and captions (seen at 1366 in t0030; also t0031 warm-up, t0037), so t0030 cannot teach its skill; (2) word-tap questions accept any word of the answer anywhere on the page (t0030 headings, t0016 'Shmuli read ten books', t0001 'pink'); (3) three hooks still ask him to 'fill a file' (t0016, t0017, t0044), a Review Room card the 2.0 player does not show; (4) a few idioms in asks (t0023 'take', t0024 'kept him', t0044 'flips', t0017 'owns up'). Looked at as a boy: t0001, t0010 and t0030 at 1366 (watch, prove, story pages, try, check, done): real drawn art matching each page, one short line at a time, proof sentences starred on Done (t0010); feels like reading a real book with a purpose, not a tapping game; t0030 reads as plain marked-up text. Content: modest frum life, boys and men, kosher, no Divine Name; facts checked true.",
+ "lessons": {
+  "reading/t0001": {
+   "verdict": "Fix first",
+   "files_at": "62876b17d",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 3,
+    "mistakes": 1,
+    "check": 4,
+    "pictures": 5,
+    "words": 4,
+    "feel": 4
+   },
+   "wrong_answers": [
+    "scenes[12].ask.twin (shown in One more like it and in the check top-up): text \"Zeidy came in with Dov. He had a mop. It had mud on it.\" q \"Who had the mop?\" key \"Zeidy\". \"He\" can point to Dov or Zeidy (its own hint asks \"Who had the mop: Dov or Zeidy?\"), so \"Dov\" is also right. In a lesson that teaches who \"he\" is, the pronoun must have one name to point to."
+   ],
+   "must": [
+    "scenes[12].ask.twin.text \"Zeidy came in with Dov. He had a mop.\" -> make \"he\" point to one name, e.g. \"Zeidy came in. He had a mop. It had mud on it.\" (and fix its hint \"Who had the mop: Dov or Zeidy?\" to \"He points back to a name. Read the sentence before he.\").",
+    "scenes[18].asks[0].twin (Try it): text \"Mendel and Levi had a pet frog. Mendel ran to the pond with it.\" hint \"He points back to a name. Read back to find it.\" There is no \"he\"; the question needs no skill. Fix: \"Mendel had a pet frog. He ran to the pond with it.\""
+   ],
+   "should": [
+    "scenes[6].ask: answer \"a dab of pink frosting\" is checked word by word anywhere on the page, so tapping \"pink\" in \"A pink trail went to the den.\" counts as right. Ask for \"frosting\" (also) or make the player check the word is inside the answer sentence.",
+    "scenes[9].ask is \"who + he (clue)\" but its twin asks \"Where did the cat sit?\" (where + it). Keep the twin the same kind.",
+    "Try it is only 4 questions (2 case asks + 2 twins); add one more short \"check.more\" story so the try is about 6.",
+    "Done shows no \"The proof you found\" leaves because every question here is a word tap; the Done screen is a picture and a line on an empty page."
+   ],
+   "notes": [
+    "Looked at as a boy (1366): Watch me lights \"Friday.\" and \"Abba\" one line at a time; story pages and the Try it (Zev and the hat) have real drawn art that matches the text (5 cupcakes left: 3 green, 2 pink). Feels like a real little mystery.",
+    "Every other answer worked: Abba, At lunch, a dab of pink frosting, on the rug, the green ones, Hop, jump up on the bench, Abba, Zeidy, at ten; check Zev / a kite / to the pond / Sunday; nextDay a boat / in the tub. The because cards are right."
+   ]
+  },
+  "reading/t0009": {
+   "verdict": "Pass, with MUSTs",
+   "files_at": "f196d3b30",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "mistakes": 4,
+    "check": 4,
+    "pictures": 4,
+    "words": 3,
+    "feel": 4
+   },
+   "wrong_answers": [],
+   "must": [
+    "scenes[7].ask.q \"Can Shmuli and Dov fetch the ball themselves?\" -> \"fetch\" and \"themselves\" are hard for the weakest Grade 2 reader. Fix: \"Can the boys get the ball back by themselves?\" (twin: \"Can Gavi get his cat down by himself?\" is fine).",
+    "scenes[3].demo[3].say \"The lesson: take care of what you are given, every day. Now it is your turn, with a whole book!\" -> 19 words and \"what you are given\" is grown-up. Fix: \"The lesson: take care of your things every day.\" then \"Now you try!\""
+   ],
+   "should": [
+    "scenes[14].ask key \"They show him how to kick.\" - Dov tells him (\"Look at the ball. Then kick it hard!\"). \"They tell him how to kick.\" says just what the page shows.",
+    "scenes[14].ask.twin \"Then push hard!\" for riding a bike is odd; \"Then push the pedals!\"",
+    "Several Grade 2 choices run past 8 words (e.g. scenes[12].ask \"Shaul keeps the ball, so Shmuli is very sad.\").",
+    "nextDay asks[0] key \"He can't find the bird's name.\" - the text says \"Chaim looked up a bird\" but never says \"name\"; \"He can't find the bird in the books.\" fits the words."
+   ],
+   "notes": [
+    "Every answer worked and right: the ball lost over the wall, wall too high, the bird drawing is the small part, Shaul gives it back / Shmuli likes his art, kicking is hard, they show/tell him how, big kick and up it goes, help a new boy join in; case: reads too fast / slow down and try again; check: Dov has no paper, both have paper, the red is the small part, share. Proof sentences all split cleanly.",
+    "Teaches the stated skill: Watch me retells the bean story start, middle, end, lesson; the check asks trouble, end, skip, lesson."
+   ]
+  },
+  "reading/t0016": {
+   "verdict": "Fix first",
+   "files_at": "faa35edc6",
+   "scores": {
+    "skill": 4,
+    "hook": 3,
+    "review": 4,
+    "teach": 4,
+    "together": 3,
+    "practice": 4,
+    "mistakes": 4,
+    "check": 3,
+    "pictures": 4,
+    "words": 2,
+    "feel": 4
+   },
+   "wrong_answers": [],
+   "must": [
+    "scenes[0].say \"Read and fill a file on each boy.\" -> there is no file in the 2.0 player (it was the Review Room case card), so he cannot do what it says. Fix: \"Trouble comes! One boy gives up. One boy gets an idea. What does each boy do?\"",
+    "scenes[4].ask (word tap) answer \"Shmuli read ten books\": the player accepts any word of the answer anywhere, so tapping \"Shmuli\" in \"Rabbi Gold called Shmuli up.\" or \"He gave Shmuli a gold star badge.\" counts as right. Same in its twin with \"Yechiel\". Fix: answer \"read ten books\" (also \"ten books\"), and in the twin \"helped clean the shul\".",
+    "nextDay (used in the check) text \"The path of stumps fell. Dani sat down. ... Avrumi stacked big ones first.\" -> a weak reader cannot picture a \"path of stumps\" that \"fell\". Fix: \"The block tower fell. Dani sat down. \\\"I'm done,\\\" he said. Avrumi put the big blocks at the bottom.\" and q \"What does Dani do when the tower falls?\""
+   ],
+   "should": [
+    "scenes[21].asks[0] and the check scenes[23].asks[1]: proof is one group of two strings, so the lone piece \"said Eli.\" / \"said Yosef.\" counts as proof by itself. Use proofAll or proof just the action sentence.",
+    "scenes[21].asks[0].q \"What does Eli do when the bag tore?\" -> \"when the bag tears?\"",
+    "Done say \"You can tell what each character does when trouble comes, and prove it!\" is 13 words for Grade 2; \"You can tell what each boy does, and prove it!\"",
+    "scenes[4].ask (why he got the badge) is a detail question, not \"what each character does\"."
+   ],
+   "notes": [
+    "All other keys right: proud, he takes it off to show him, the badge falls off the bridge, Dov tries to grab it, Shmuli is sad and stops looking, Shaul thinks of a way, Dov ties the net, Shmuli scoops it himself, Dov finds the frog funny; case: Eli gets upset, Ari fixes the mess; check: Chaim sits quiet and sad, Yosef shares; nextDay: Dani quits, Avrumi thinks of a fix.",
+    "Strong on skill: every Together page asks what one boy does when the badge is lost, with the boys acting three different ways."
+   ]
+  },
+  "reading/t0023": {
+   "verdict": "Fix first",
+   "files_at": "3ab0df9f6",
+   "scores": {
+    "skill": 4,
+    "hook": 3,
+    "review": 4,
+    "teach": 5,
+    "together": 4,
+    "practice": 4,
+    "mistakes": 4,
+    "check": 4,
+    "pictures": 3,
+    "words": 2,
+    "feel": 4
+   },
+   "wrong_answers": [],
+   "must": [
+    "scenes[0].title \"Same thing, different eyes\" -> a figure of speech in the first big line. Fix: \"Same thing, two ways to see it\".",
+    "scenes[13].ask.q \"How does the class take Robo-Hop at first?\" and its twin \"How do the boys take the shell at first?\" -> \"take\" here is a grown-up idiom; a weak reader reads \"take\" as pick up. Fix: \"What does the class do when they see Robo-Hop?\" / \"What do the boys do when they see the shell?\""
+   ],
+   "should": [
+    "scenes[15].ask: the page sentence \"\\u201cHop!\\u201d\" (what Shmuli says) counts as proof because it is inside \"the real Hop!\"; only \"Out of the basket hopped the real Hop!\" proves it. Make the player skip one-word sentences, or proof \"Out of the basket hopped\".",
+    "nextDay spells \"Zaidy\"; every other lesson says \"Zeidy\".",
+    "Done picture g2-camp-cover (the tent with cupcakes) is T-0044's cover, not this story; use a Robo-Hop picture.",
+    "scenes[12].ask key \"No one. Only we know.\" - the idea \"only we, the readers, know\" is new and never taught; fine for the skill but say it in Watch me first or in the hint."
+   ],
+   "notes": [
+    "Every key worked and right (glad, Abba says no pets, Shmuli stuck, Dov sees a fix, brown ear like Hop, no one saw Hop, very quiet, Dov glad / rebbe shocked, Hop made it shake, just this once; case: fun day / hard work; check: nothing will happen / a chick is coming / he looks away; nextDay right).",
+    "Watch me (Avi and Naftali see the same rain) teaches exactly the skill, and the case and check are two people seeing one thing."
+   ]
+  },
+  "reading/t0030": {
+   "verdict": "Fix first",
+   "files_at": "faa35edc6",
+   "scores": {
+    "skill": 3,
+    "hook": 3,
+    "review": 4,
+    "teach": 2,
+    "together": 1,
+    "practice": 3,
+    "mistakes": 3,
+    "check": 3,
+    "pictures": 3,
+    "words": 2,
+    "feel": 2
+   },
+   "wrong_answers": [
+    "scenes[4].ask (tap the heading) answer \"Food for Birds\": the player checks each tapped word against the answer, so tapping \"Birds\" in the wrong heading \"Keep Birds Safe\" is marked right. Its twin \"What Frogs Eat\" is worse: \"Frogs\" is in all three headings, so tapping \"Frogs\" in \"Where Frogs Live\" or \"How Frogs Grow\" is marked right.",
+    "scenes[9].ask.twin (tap the caption) answer \"A frog naps in the mud.\": tapping \"mud\" in the body line \"Frogs sleep in the mud.\" is marked right, so he can miss the caption and still be told he found it."
+   ],
+   "must": [
+    "The skill is headings, bold words and captions, but the player draws none of them: the boy sees raw \"# Winter Is Hard\", \"A *feeder* holds seeds\", \"*hawk*\", \"^ This bird eats seeds.\" (looked at, 1366: teach1, we3, we7, we9). Watch me says \"This word is dark and thick: feeder.\" while the screen shows \"*feeder*\" in plain type. Fix rd-room.js pageHtml/watch: \"# \" lines as a big heading, *word* as bold, \"^ \" lines as a caption set under or beside the picture. Until then the lesson cannot teach its skill.",
+    "Heading and caption taps: accept only a tap inside the right line (match the line, not single words), for scenes[4].ask, its twin, scenes[9].ask.twin and the case scenes[16].asks[1].",
+    "scenes[0].say \"A fact page has tools, like road signs.\" and hints \"Read the headings like road signs.\" -> figure of speech, never taught. Fix: \"A fact page has headings, bold words and captions. They help you find facts fast.\""
+   ],
+   "should": [
+    "scenes[5].ask key \"one kind of seed\" -> the text says \"Cardinals love big seeds.\"; use \"big seeds\".",
+    "scenes[10].ask key \"what the bird in the picture likes for lunch\" -> \"what the bird in the picture eats\" (the caption does not say lunch).",
+    "nextDay asks[0] key \"a fluffy top that drifts\" uses harder words than the word box \"a soft top that floats\"; use the box words.",
+    "scenes[8].ask, scenes[12].ask and the because (why blue jays yell) are not about headings, bold words or captions; swap one for a heading or caption task.",
+    "Done say \"You can use text tools to find facts fast!\" -> \"text tools\" is a grown-up name; \"You can use headings, bold words and captions!\"",
+    "Done picture core-f-cast-b23 (the club in its clubhouse) has nothing to do with birds."
+   ],
+   "notes": [
+    "Keys of the choice questions all right (one kind of seed / food that swims, beak = the part a bird eats with, to warn the others, the caption fact, lots of bird visits; case talons; check Keeping Warm, close together in a round shape; nextDay right).",
+    "Looked at as a boy (1366): real bird photos; the page reads as plain text with # and * marks, not as a fact page."
+   ]
+  },
+  "reading/t0037": {
+   "verdict": "Fix first",
+   "files_at": "f196d3b30",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 1,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "mistakes": 4,
+    "check": 4,
+    "pictures": 4,
+    "words": 3,
+    "feel": 4
+   },
+   "wrong_answers": [
+    "scenes[2].ask (Warm-up) q \"How does Shmuli feel?\" key \"He can't find Hop.\" - that is not a feeling, so the question has no right choice as written. Fix: q \"Why does Shmuli ask where Hop is?\" key \"He can't find Hop.\", or keep the q and make the key \"Worried. He can't find Hop.\""
+   ],
+   "must": [
+    "scenes[4].text \"# The Story ...\" and scenes[8].text \"# The Poem ...\" show a raw \"#\" to the boy (the player does not draw headings). Write \"The Story\" / \"The Poem\" with no \"#\", or fix the player (see t0030)."
+   ],
+   "should": [
+    "scenes[5].ask distractor \"Eli does not like the rain.\" is true (its own showWhy says so). A careful boy can call that the problem. Use a distractor that is false, e.g. \"The chain fell down in the rain.\"",
+    "scenes[10]/[11] poem says \"The Club sings once more\" - \"The Club\" is never named in this lesson; say \"The boys sing once more\".",
+    "nextDay asks[0] (\"What is the same?\") proofs are the two DIFFERENT sentences (\"Gavi made a snowman.\" / \"Gavi made a fort.\"); the same thing is \"It snowed!\" in both. Prove it with that.",
+    "scenes[14].ask.twin \"high in the blue\" is a figure of speech; \"high in the sky\".",
+    "Watch me / Done \"side by side\" - say \"compare\" plainly: \"Watch me see what is the same and what is different.\""
+   ],
+   "notes": [
+    "All other keys right: Shmuli and Eli, they must wait, a rainbow, he likes it now, Avi does not like it, to keep the hat dry, rain in both, friends sing in the sun, wet end / sunny end; case: Yossi loses his mitten / who finds it; check: Avi bakes with Abba / how the challah came out.",
+    "Good, clear same/different teaching; the story and poem pages are real side-by-side reading."
+   ]
+  },
+  "reading/t0044": {
+   "verdict": "Fix first",
+   "files_at": "3ab0df9f6",
+   "scores": {
+    "skill": 5,
+    "hook": 3,
+    "review": 4,
+    "teach": 5,
+    "together": 4,
+    "practice": 4,
+    "mistakes": 4,
+    "check": 5,
+    "pictures": 4,
+    "words": 2,
+    "feel": 4
+   },
+   "wrong_answers": [],
+   "must": [
+    "scenes[0].say \"Stuck on a hard word? The words around it hide a clue. Read the book and fill Shmuli's word file.\" -> two figures of speech (\"stuck on\", \"hide a clue\") and a \"word file\" the 2.0 player does not show, so he cannot do it. Title \"Stuck on a word? Hunt for the clue!\" too. Fix: title \"What does the word mean?\", say \"Do you know a word? The words next to it can tell you. Read and find out.\"",
+    "\"flips\" (scenes[3].demo[2] \"But flips it to the opposite.\", scenes[22].asks[0].hint \"Find the word that flips it.\", partNote \"Now find the word that flips it.\") -> a figure of speech in the teaching line he uses all lesson. Fix: \"But tells you the next part is the opposite.\""
+   ],
+   "should": [
+    "scenes[13].ask proof \"At sunrise, we get up,\" said Dov. does not show what \"No matter what\" means; the meaning is not in the text. Either drop this idiom from a context-clue lesson or add a clue sentence (\"Even if it rains, we get up!\").",
+    "scenes[6].ask key \"a small lamp you carry\" - \"carry\" is not in the clue; \"a light you hold\" or keep, it is still the only fit.",
+    "Done say \"...find the clue and figure it out!\" -> \"figure it out\" is an idiom; \"You can find what a word means!\""
+   ],
+   "notes": [
+    "Every key right: laugh a little, a sleepover outdoors, a small lamp you carry, it fell down, for sure, banging his foot down, the time the sun comes up, in a deep sleep; case silent / huge; check tidy / drowsy; nextDay crowded / enormous. All proofs split cleanly.",
+    "Best teaching in the Grade 2 set: Watch me models a same-meaning clue (ancient = very old) and an opposite clue (but ... cool), and the check uses the same two kinds."
+   ]
+  },
+  "reading/t0003": {
+   "verdict": "Fix first",
+   "files_at": "3ab0df9f6",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 1,
+    "practice": 1,
+    "mistakes": 4,
+    "check": 4,
+    "pictures": 4,
+    "words": 3,
+    "feel": 4
+   },
+   "wrong_answers": [
+    "scenes[10].ask q \"Chaim crosses out Avi's idea. What is his proof?\" distractor \"Reb Shloime locks the tower door every night.\" - Chaim says this as part of his proof (\"Reb Shloime locks the tower door every night. And the clock stops in the afternoon...\"), so a boy who picks it picks Chaim's own words: two right. Replace it with something Chaim does not say, e.g. \"The clock is too high to climb.\"",
+    "scenes[15].asks[1] (Try it) q \"What does Chaim know about the kite?\" choices include \"It is a red kite.\" - Chaim (and everyone) can see that, so it is also something he knows: two right. Fix the q: \"What does Chaim know about WHEN the kite got stuck?\""
+   ],
+   "must": [
+    "scenes[3].say \"Watch me prove something. Avi says: the clock has stopped.\" but on the next page Avi says \"Maybe it's just slow\" and Dovid says \"It's stopped\". Change to \"Dovid says: the clock has stopped.\""
+   ],
+   "should": [
+    "scenes[6].ask key \"It runs again after a small help.\" -> not plain English; \"It starts again after a little push.\"",
+    "scenes[7].ask key \"They know. Zeidy inspected the clock and found it fine.\" -> \"inspected\" is hard; \"Zeidy looked at every gear and found nothing wrong.\"",
+    "scenes[12] (because) proof card \"And Shabbos was sunny. And Sunday. And today.\" is one day list; fine, but the q \"Why does the clock stop?\" answer \"The clock stops on sunny days\" is a pattern, not why; say \"When does the clock stop?\""
+   ],
+   "notes": [
+    "All other keys right: it had stopped, the same time twice, it runs again after a push, they know (Zeidy looked), something from a bird, bright and sunny, only on sunny days; case: Naftali only guesses; check: the rabbit is a guess, a person took them (boot prints, shovel); nextDay: proved by the bubbling test, the dough got too cold (true: cold slows yeast).",
+    "Skill (fact vs. guess, prove it) runs through every page, the case and the check."
+   ]
+  },
+  "reading/t0010": {
+   "verdict": "Pass",
+   "files_at": "c42c70f0d",
+   "scores": {
+    "skill": 5,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "mistakes": 4,
+    "check": 5,
+    "pictures": 4,
+    "words": 4,
+    "feel": 5
+   },
+   "wrong_answers": [],
+   "must": [],
+   "should": [
+    "scenes[12].ask.twin key \"Someone took his ride.\" -> \"ride\" is slang and \"someone took\" is a guess; \"His bike is gone.\"",
+    "scenes[16].text \"A little head came up. It looked like a wave.\" -> a figure of speech the lesson does not teach; \"A little head came up, as if to say goodbye.\"",
+    "scenes[3].demo[3] \"A broken kite is just a fact. The moral is a lesson for anyone.\" -> the first sentence confuses; drop it.",
+    "nextDay asks[1] key \"Help a friend in need, even when it costs you.\" -> \"costs you\" is a figure; \"even when you want it too\".",
+    "Done picture core-f-cast-k1 (a father giving challah in a bakery) is not this story; use the turtle cover."
+   ],
+   "notes": [
+    "Looked at as a boy (1366): Watch me prove it lights \"Out hopped a tiny brown bird!\"; story pages have warm drawn art that matches (Pickle at the back door pointing at the pond); the check story (peanuts, rainbow) has its own picture; Done shows every proved sentence with a star beside its page picture. Feels like a real book, not a tapping game.",
+    "Every key right: a little turtle, wants a pet but it belongs in the wild, they love having him, his pet is missing, the water he came from, let him go back, the moral; case: hide or tell / tell the truth even when nobody saw; check: wants all the treats for his class / share with someone lonely; nextDay right."
+   ]
+  },
+  "reading/t0017": {
+   "verdict": "Fix first",
+   "files_at": "3ab0df9f6",
+   "scores": {
+    "skill": 4,
+    "hook": 3,
+    "review": 4,
+    "teach": 4,
+    "together": 1,
+    "practice": 4,
+    "mistakes": 1,
+    "check": 4,
+    "pictures": 4,
+    "words": 2,
+    "feel": 4
+   },
+   "wrong_answers": [
+    "scenes[14].ask q \"Why can't Naftali sleep?\" distractor \"He keeps wondering what a crow would want.\" - the page says \"He kept thinking about the crow on his drawing\" and \"If he were a crow, he wondered, what would he want?\", so this choice is also true: two right. Replace with a false one, e.g. \"He is too hungry to sleep.\"",
+    "scenes[5].ask.twin proof is only \"A tall man stood right in front of him.\" - the sentence \"\\u201cI can't see the Torah!\\u201d Eli said.\" proves the same answer (\"Someone blocks his view of the Torah\") and is marked wrong if he taps it. Put both in proof (one group)."
+   ],
+   "must": [
+    "scenes[0].say \"Read chapters 4 to 6, and fill a character file for the boys.\" -> no file in the 2.0 player, so he cannot do it. Fix: \"Read chapters 4 to 6. Why does each boy do what he does?\"",
+    "scenes[16].ask.twin key \"He owns his mistake and lets the new boy in.\" and nextDay asks[1] key \"He owns up and fixes it\" -> idioms. Fix: \"He says he was wrong and lets the new boy play.\" / \"He says it is his fault and fixes it.\""
+   ],
+   "should": [
+    "Check scenes[22].asks[2] (Ari is careful): \"\\u201cIt looks crooked.\\u201d\" also proves he checks the work; add it to proof.",
+    "scenes[3].demo[3] \"Trait, reason, what happens next.\" -> \"trait\" is never taught; \"What he is like, why he does it, what happens next.\"",
+    "scenes[9].ask (which boy says the clue first) is a detail tap, not the character skill.",
+    "Done say is 19 words; shorten."
+   ],
+   "notes": [
+    "Other keys right: the truck hides the clock, upset they missed it, Shimon notices what others miss, Naftali wants to stop the crow, Avi does not want the bird hurt, Dovid stays out of it, Avi walks out, Naftali gives up his plan and makes up; case: Boruch careful / they fix it in time; check: to finish by dark, the sukkah ends up well built, Ari careful; nextDay right.",
+    "Good chapter book with real character change (Naftali tears up the spikes plan)."
+   ]
+  },
+  "reading/t0024": {
+   "verdict": "Pass, with MUSTs",
+   "files_at": "f196d3b30",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 3,
+    "together": 4,
+    "practice": 4,
+    "mistakes": 4,
+    "check": 3,
+    "pictures": 3,
+    "words": 3,
+    "feel": 4
+   },
+   "wrong_answers": [],
+   "must": [
+    "Check scenes[18].asks[2] q \"Now YOU: was Yossi's day really ruined? Say your view from the clues.\" key \"It was not ruined. Ari found a fun game.\" - the clues are about Ari's fun, not Yossi's day, so \"It was ruined. They could not play outside.\" is a fair view too. Ask about what the clues show: \"Was it really the worst day ever for everyone?\" key \"No. Ari found a fun game.\"",
+    "The lesson leans on \"narrator\" (scenes[4].ask, case, check, nextDay) but Watch me never says who that is. Add to scenes[3] a first demo line: \"The narrator is the one who tells the story.\"",
+    "scenes[9].ask q \"What does Chaim say kept him?\" and twin \"What does Leibel say kept him?\" -> \"kept him\" is an idiom. Fix: \"What does Chaim say made him late?\""
+   ],
+   "should": [
+    "Hook and Done use the same picture (core-f-cast-b23, the clubhouse); a picture of Chaim with the nest would fit the story.",
+    "scenes[7] (type \"guess\") is not shown by the player; drop it or make it a \"suspects\" scene if a guess screen is wanted.",
+    "nextDay asks[2] key \"A bird had made her home near the entrance.\" -> \"entrance\" is harder than the text's \"door\"; \"near the door\"."
+   ],
+   "notes": [
+    "All keys right: Ben sees snow spoil his plans, the usually-early boy is missing, Chaim did not remember (Dovid's guess), Avi says he always remembers, busy outside, a fallen nest, Dovid's first idea was wrong, saving the eggs mattered more; case: Moishe sees a lazy bird / the robin is hunting; check: a ruined day / Ari found fun; nextDay right.",
+    "Watch me (the flat tire: Shimmy's view, the narrator's clues, my view) teaches all three views clearly."
+   ]
+  },
+  "reading/t0031": {
+   "verdict": "Pass, with MUSTs",
+   "files_at": "3ab0df9f6",
+   "scores": {
+    "skill": 4,
+    "hook": 3,
+    "review": 3,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "mistakes": 4,
+    "check": 4,
+    "pictures": 4,
+    "words": 3,
+    "feel": 4
+   },
+   "wrong_answers": [],
+   "must": [
+    "Warm-up scenes[2].text \"# What Turtles Eat ... # Turtles in Winter\" shows a raw \"#\" before each heading (the player does not draw headings), in a warm-up that is about using headings. Fix the player (see t0030) or write the headings without \"#\" and make them stand alone.",
+    "Check scenes[16].asks[1] q \"Find the compare. What does the author say it is like?\" -> \"it\" could be the bear or the fat. Fix: \"The author says the bear's fat is like what?\" Same in the case scenes[14].asks[1] \"What is it like?\" -> \"What does each seed spin like?\""
+   ],
+   "should": [
+    "scenes[0].say \"This article answers in a chain of links. Find each link!\" -> a figure the boy has not been taught yet; \"This article tells why. Find how each part leads to the next.\"",
+    "\"compare\" as a noun (\"Find the compare\", \"Like is a compare word\") is a grown-up shortcut; \"Find the word like.\"",
+    "Check scenes[16].asks[1] key \"a kitchen shelf stocked with food\" -> \"stocked\" is hard; \"a shelf full of food\"."
+   ],
+   "notes": [
+    "Every key right and the science true (chlorophyll hides the yellow and orange; maples make new red from trapped sugar; a thin wall cuts off water; samaras spin and fall slowly; bears store fat). Case and check test cause, compare and sequence: on today's skill.",
+    "Proof splitting checked: \"Remember: a leaf is like a little kitchen.\" splits at the colon, and \"a leaf is like a little kitchen.\" still counts as proof."
+   ]
+  },
+  "reading/t0038": {
+   "verdict": "Fix first",
+   "files_at": "10fc5bbe2",
+   "scores": {
+    "skill": 5,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 1,
+    "mistakes": 4,
+    "check": 5,
+    "pictures": 4,
+    "words": 4,
+    "feel": 4
+   },
+   "wrong_answers": [
+    "Try it scenes[12].asks[1] q \"What is Text 2 mostly about?\" key \"Why the moon shines and seems to change shape\" but proof is only \"Sunlight bounces off it\". The sentence that proves \"seems to change shape\" (\"As it goes around the earth, we see more or less of its sunny side.\") is marked wrong if he taps it. Put both sentences in proof (one group)."
+   ],
+   "must": [
+    "Fix the proof of scenes[12].asks[1] as above."
+   ],
+   "should": [
+    "scenes[4].text \"old barns, church towers and hollow trees\" -> for a frum school, \"old barns, towers and hollow trees\" says the same fact.",
+    "scenes[12].asks[2] (\"What do BOTH texts tell?\") proof is one string found in both texts, so one tap ends it; use proofAll with one sentence from each text, as in scenes[8].ask.",
+    "scenes[6].ask proof \"It uses its ears\" is a fine pick; the title line \"How an Owl Hunts in the Dark\" is not tappable proof (it has no end mark and is under 3 words of a proof), which is right."
+   ],
+   "notes": [
+    "All other keys right and facts true (barn owls' uneven ears, soft-edged feathers, pellets; the moon has no air or water, astronauts 1969, reflected light; beaver teeth keep growing, dams make ponds; pine needles waxy, cones open when dry).",
+    "Strong on the skill: main point of each text, what both tell, what only one tells, in Together, Try it and the check."
+   ]
+  },
+  "reading/t0045": {
+   "verdict": "Pass",
+   "files_at": "f196d3b30",
+   "scores": {
+    "skill": 5,
+    "hook": 4,
+    "review": 4,
+    "teach": 5,
+    "together": 4,
+    "practice": 5,
+    "mistakes": 4,
+    "check": 5,
+    "pictures": 4,
+    "words": 4,
+    "feel": 4
+   },
+   "wrong_answers": [],
+   "must": [],
+   "should": [
+    "scenes[0].say \"Read The Missing Map and sort them out.\" -> \"sort them out\" is an idiom and there is no sorting; \"Read The Missing Map. Find which words mean just what they say.\"",
+    "scenes[15].ask key \"He felt a sudden thrill.\" -> \"thrill\" is hard; \"He felt very excited.\"",
+    "scenes[15].ask.twin: the split-off \"he called.\" counts as proof by itself; proof \"My new sefer is here!\" only.",
+    "scenes[13].ask.twin \"Yossi was dying to see the new puppy\" -> a death idiom for a 3rd grader; \"Yossi could not wait to see the new puppy\" is not an idiom, so pick another, e.g. \"Yossi had ants in his pants\"."
+   ],
+   "notes": [
+    "Every key right: the clocks ticked at once, only dust, the map really tore (literal), bookworm, mouth watering, heart jump, lost in thought; case under the weather / lend a hand; check in hot water, top shelf (literal), a breeze; nextDay all ears, over my head, told a story (literal).",
+    "The check mixes literal and nonliteral lines, so it really tests telling them apart; Watch me (a piece of cake) models the test \"does it fit word for word?\"."
+   ]
+  }
+ }
+}

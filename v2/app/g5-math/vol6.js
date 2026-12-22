@@ -32,6 +32,10 @@
      missing height he stacks layers himself until the crate holds the cubes he is told (the count is never shown). Two crates for two
      boxes. The filling crate is what grows (scene.work). ---- */
   var $1 = function (q) { return document.querySelector(q); };
+  /* a screen with no scene (the big moment, the mixed review): the act brings the scene picture into the card and draws on it */
+  var inl = function (sc) { if (document.querySelector('#pvspots')) return; var d = document.createElement('div'); d.id = 'pvspots';
+    d.style.cssText = 'position:relative;width:min(100%,440px);aspect-ratio:1100/550;margin:6px auto;border-radius:14px;overflow:hidden;background:url(' + PIC.scene + ') center/cover';
+    var say = document.querySelector('.st-cmd'); if (say && say.parentNode) say.parentNode.insertBefore(d, say.nextSibling); };
   var isoFill = function (L, W, H, k) { var u = 30, cx = 0.866 * u, cy = 0.5 * u, ox = W * cx + 4, oy = H * u + 4,
       P = function (i, j, z) { return [(ox + (i - j) * cx).toFixed(1), (oy + (i + j) * cy - z * u).toFixed(1)]; },
       poly = function (pts, fill, dash) { return '<polygon points="' + pts.map(function (p) { return p.join(','); }).join(' ') + '" fill="' + fill + '" stroke="#5a3d1e" stroke-width="1.6"' + (dash ? ' stroke-dasharray="5 4"' : '') + '/>'; },
@@ -60,7 +64,7 @@
   var crateAct = function (o) {
     var it = { kind: 'crate', act: true, drawn: 1, n: o.stack ? o.boxes[0][2] : o.steps[o.steps.length - 1][1], say: o.say, show: o.show, short: o.short, why: o.why, res: o.res };
     it.draw = function (sc, head, finish) { var fill = (o.start || o.boxes.map(function () { return 0; })).slice(), st = 0; o1 = !!o.floor;
-      PV.show(sc, head + STAGE.say(it.say) + (it.show || '') + '<p class="runline" id="crl"></p><div id="w"></div>'); if ($1('#pvsc')) $1('#pvsc').classList.add('asking');
+      PV.show(sc, head + STAGE.say(it.say) + (it.show || '') + '<p class="runline" id="crl"></p><div id="w"></div>'); if ($1('#pvsc')) $1('#pvsc').classList.add('asking'); inl(sc);
       var disp = o.stack ? [[o.boxes[0][0], o.boxes[0][1], o.boxes[0][2] + 2]] : o.boxes;   /* a missing height: the crate drawn taller, so its outline does not tell the height */
       var next = function () { drawCrates(disp, fill, !!o.stack);
         if (st < o.steps.length) { var stp = o.steps[st]; $1('#crl').innerHTML = stp[0];
@@ -185,7 +189,7 @@
   S.push({ id: 'mixed', sec: 'mixed', label: 'Mixed review', run: function (sc) {
     G4.mixed(sc, [
       { kind: 'pad', n: 7.2, max: 3, dec: true, say: 'Multiply. Then count the digits after the point.', show: G4.big('2.4 × 3 = ?'), short: '2.4 × 3', why: '24 × 3 = 72. One digit after the point: <b>7.2</b>.' },
-      { kind: 'pad', n: 12, max: 2, say: 'Divide. Flip, then multiply.', show: G4.big('3 ÷ 1/4 = ?'), short: '3 ÷ 1/4', why: '3 × 4 = <b>12</b>.' },
+      { kind: 'pad', n: 12, max: 2, say: 'How many fourths are in 3?', show: G4.big('3 ÷ 1/4 = ?'), short: '3 ÷ 1/4', why: 'Each whole has 4 fourths. 3 × 4 = <b>12</b> fourths.' },
       I.vol(),   /* today's skill in the mixed review (MISTAKES 7) */
       { kind: 'pad', n: 54, max: 2, say: 'What is the area?', show: G4.big('9 ft by 6 ft'), short: '9 × 6', why: '9 × 6 = <b>54</b> square feet.' },
       { kind: 'pad', n: 5, max: 2, say: 'Add. Make the bottoms the same.', show: G4.big('1/3 + 1/2 = ?/6'), short: '1/3 + 1/2', why: '2/6 + 3/6 = <b>5</b>/6.' }

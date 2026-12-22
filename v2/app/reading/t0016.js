@@ -18,7 +18,7 @@ RDR(Object.assign({ code: 'RDG.RR0016.L02', game: { game: 'word-tower', skill: '
    "pic": "/pics/g2-badge-cover.webp",
    "alt": "Shmuli, Dov and Shaul lean over an old stone bridge. Shaul holds a long stick with a tea-strainer net toward a gold star badge on a rock below.",
    "title": "Who does what when trouble comes?",
-   "say": "Trouble comes! One boy gives up. One boy gets an idea. Read and fill a file on each boy.",
+   "say": "Trouble comes! One boy gives up. One boy gets an idea. What does each boy do?",
    "button": "Open the book"
   },
   {
@@ -98,18 +98,18 @@ RDR(Object.assign({ code: 'RDG.RR0016.L02', game: { game: 'word-tower', skill: '
    "text": "Rabbi Gold called Shmuli up. “Shmuli read ten books!” he said. He gave Shmuli a gold star badge.",
    "ask": {
     "q": "Why did Rabbi Gold give Shmuli a badge?",
-    "answer": "Shmuli read ten books",
+    "answer": "read ten books",
     "also": [
-     "read ten books"
+     "ten books"
     ],
     "hint": "Find what Rabbi Gold said about Shmuli.",
     "showWhy": "Rabbi Gold said, “Shmuli read ten books!” That is why he got the badge.",
     "twin": {
      "text": "Rebbe called Yechiel up. “Yechiel helped clean the shul!” he said. He gave him a prize.",
      "q": "Why did Rebbe give Yechiel a prize?",
-     "answer": "Yechiel helped clean the shul",
+     "answer": "helped clean the shul",
      "also": [
-      "helped clean the shul"
+      "clean the shul"
      ],
      "hint": "Find what Rebbe said about Yechiel."
     }
@@ -660,6 +660,45 @@ RDR(Object.assign({ code: 'RDG.RR0016.L02', game: { game: 'word-tower', skill: '
    "alt": "The class claps as Shmuli, beaming, holds his gold star badge on his chest."
   }
  ],
+ "next": [
+  {
+   "text": "Dani lined up stumps. They fell over. Dani sat down. “I’m done,” he said. Avrumi put big ones down first.",
+   "pic": "/pics/core-math-alg0401-today.webp",
+   "alt": "Boys watch a friend line up wooden stumps like stepping stones on the floor.",
+   "asks": [
+    {
+     "q": "What does Dani do when the stumps fall?",
+     "choices": [
+      "He quits",
+      "He puts big ones down first",
+      "He makes a path"
+     ],
+     "answer": "He quits",
+     "proof": [
+      "I’m done,"
+     ],
+     "slot": "dani",
+     "icon": "who",
+     "label": "Dani:"
+    },
+    {
+     "q": "What does Avrumi do?",
+     "choices": [
+      "He thinks of a fix",
+      "He quits like Dani",
+      "He sits down, too"
+     ],
+     "answer": "He thinks of a fix",
+     "proof": [
+      "Avrumi put big ones down first."
+     ],
+     "slot": "avrumi",
+     "icon": "who",
+     "label": "Avrumi:"
+    }
+   ]
+  }
+ ],
  "mix": [
   {
    "from": "T-0009",
@@ -720,7 +759,7 @@ RDR(Object.assign({ code: 'RDG.RR0016.L02', game: { game: 'word-tower', skill: '
     "label": "Who?",
     "kind": "who + he",
     "twin": {
-     "text": "Mendel and Levi had a pet frog. Mendel ran to the pond with it.",
+     "text": "Mendel had a pet frog. He ran to the pond with it.",
      "q": "Who ran to the pond?",
      "answer": "Mendel",
      "hint": "He points back to a name. Read back to find it."

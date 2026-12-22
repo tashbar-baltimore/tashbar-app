@@ -1,10 +1,10 @@
-/* v2/app/reading/t0035.js: Reading Grade 7, Review Room T-0035 (version 4) on the shared stage.
+/* v2/app/reading/t0035.js: Reading Grade 7, Review Room T-0035 (version 5) on the shared stage.
    MADE BY docs/v2-all/program/rr2stage.js from review-room/lessons/T-0035.json: do not edit here; change the Review Room file and run it again.
    Player: rd-room.js (seat RD-CORE). */
 RDR(Object.assign({ code: 'RDG.RR0035.L07', game: { game: 'word-tower', skill: 'RDG.RR0035.L07' } }, {
  "id": "rd-t0035",
  "rr": "T-0035",
- "version": 4,
+ "version": 5,
  "skill": "I can explain how each major section of a text adds to the whole and to its ideas, and prove it with the text.",
  "builds": [
   "Grade 6: READ.COMP.L07.03 Author's Build (T-0034)",
@@ -92,7 +92,7 @@ RDR(Object.assign({ code: 'RDG.RR0035.L07', game: { game: 'word-tower', skill: '
    "say": "Watch me find the job of section 1.",
    "demo": [
     {
-     "say": "The article opens on one morning in 1954. Children line up for a shot. A real scene pulls you in.",
+     "say": "The article opens on one morning in 1954. Children line up for a shot. It starts with a real morning, so you want to read on.",
      "mark": "On the morning of April 26, 1954, a line of young children waited outside the nurse's office at an elementary school in McLean, Virginia."
     },
     {
@@ -100,7 +100,7 @@ RDR(Object.assign({ code: 'RDG.RR0035.L07', game: { game: 'word-tower', skill: '
      "mark": "When it was over, each child got a lollipop and a little button that read \"Polio Pioneer.\""
     },
     {
-     "say": "Now the author pulls back. That one line was a tiny part of something huge.",
+     "say": "Now the author tells how big the test was. That one line was a tiny part of something huge.",
      "mark": "Those children were the first of almost two million children who took part in the largest medical test in American history."
     },
     {
@@ -162,18 +162,21 @@ RDR(Object.assign({ code: 'RDG.RR0035.L07', game: { game: 'word-tower', skill: '
     "choices": [
      "How polio spread from one town to the next",
      "Two problems that made a fair test hard",
-     "Why Salk's first test was too small"
+     "Why the vaccine failed at first"
     ],
     "answer": "Two problems that made a fair test hard",
     "proof": [
      [
       "Here was the problem.",
       "If scientists gave the vaccine to a few thousand children and none of them got polio, that would prove nothing.",
-      "To see a real difference, the test needed hundreds of thousands of children."
+      "To see a real difference, the test needed hundreds of thousands of children.",
+      "Polio was frightening, but in any one year, only a small number of children caught the paralyzing form.",
+      "Most of them would not have gotten polio anyway."
      ],
      [
       "There was a second problem.",
-      "If vaccinated children lived in one place and unvaccinated children lived in another, any difference could be caused by the place, not the vaccine."
+      "If vaccinated children lived in one place and unvaccinated children lived in another, any difference could be caused by the place, not the vaccine.",
+      "Polio struck some towns hard one summer and left them almost untouched the next."
      ]
     ],
     "pickHint": "Look at how each paragraph begins. What is the author lining up before the plan comes?",
@@ -583,7 +586,7 @@ RDR(Object.assign({ code: 'RDG.RR0035.L07', game: { game: 'word-tower', skill: '
      "q": "What job does the first paragraph do?",
      "choices": [
       "It tells how each vaccine was made.",
-      "It shows what the two doctors had in common.",
+      "It tells which doctor was right.",
       "It sets up an argument that the rest will explain."
      ],
      "answer": "It sets up an argument that the rest will explain.",
@@ -646,6 +649,62 @@ RDR(Object.assign({ code: 'RDG.RR0035.L07', game: { game: 'word-tower', skill: '
    "alt": "At an outdoor table, a boy ties a red ribbon around a stack of finished pages."
   }
  ],
+ "next": [
+  {
+   "text": "How does one bee tell the others where the flowers are?\n\nWhen a honeybee finds good flowers, it flies back to the hive. There, it does a dance. It runs in a straight line while shaking its body, then circles back and does it again. The direction of the run points the way to the flowers. The longer it shakes, the farther away they are.\n\nA scientist named Karl von Frisch spent years watching bees to work this out. In 1973, he won the Nobel Prize for it.\n\nSo the next time a bee buzzes past, remember: it may be on its way to tell the others.",
+   "pic": "/pics/honey-bee-pollen-flower.webp",
+   "alt": "A honey bee on a purple flower with a yellow center.",
+   "asks": [
+    {
+     "q": "What job does the second paragraph do?",
+     "choices": [
+      "It tells who found out about the dance.",
+      "It answers the opening question.",
+      "It tells how a bee flies back to the hive."
+     ],
+     "answer": "It answers the opening question.",
+     "proof": [
+      "There, it does a dance.",
+      "The direction of the run points the way to the flowers.",
+      "The longer it shakes, the farther away they are."
+     ],
+     "slot": "p2",
+     "label": "Paragraph 2:",
+     "icon": "what"
+    },
+    {
+     "q": "Why does the article add the paragraph about the scientist?",
+     "choices": [
+      "To explain how the dance works",
+      "To show the facts are well studied",
+      "To show that bees can win a Nobel Prize"
+     ],
+     "answer": "To show the facts are well studied",
+     "proof": [
+      "A scientist named Karl von Frisch spent years watching bees to work this out."
+     ],
+     "slot": "p3",
+     "label": "Paragraph 3:",
+     "icon": "glass"
+    },
+    {
+     "q": "What job does the last paragraph do?",
+     "choices": [
+      "It brings the reader back to how bees share news.",
+      "It adds one more fact about the dance.",
+      "It tells how Karl von Frisch won his prize."
+     ],
+     "answer": "It brings the reader back to how bees share news.",
+     "proof": [
+      "So the next time a bee buzzes past, remember: it may be on its way to tell the others."
+     ],
+     "slot": "end",
+     "label": "Ending:",
+     "icon": "when"
+    }
+   ]
+  }
+ ],
  "mix": [
   {
    "from": "T-0028",
@@ -657,14 +716,16 @@ RDR(Object.assign({ code: 'RDG.RR0035.L07', game: { game: 'word-tower', skill: '
     "choices": [
      "As wasted time that will make them miss things.",
      "As a chance to learn some Gemara, the same as Pinchas.",
-     "As a punishment, because the buses are always late on purpose"
+     "As a fun break, the same as Pinchas"
     ],
     "answer": "As wasted time that will make them miss things.",
     "proof": [
-     "They would miss the opening."
+     "They would miss the opening.",
+     "They would miss the breakfast.",
+     "Yehuda sat on the curb and checked his watch every thirty seconds."
     ],
     "hint": "We are with Yehuda first. What does he keep thinking about?",
-    "pickHint": "He checks his watch every thirty seconds. Happy or upset?",
+    "pickHint": "How often does he look at the time? Happy or upset?",
     "slot": "v1",
     "twin": {
      "text": "The rain started just as the boys reached the park. Shimon stamped his foot. \"Now the whole game is ruined!\" His brother Akiva pulled on his boots and ran for the biggest puddle.",
@@ -726,7 +787,7 @@ RDR(Object.assign({ code: 'RDG.RR0035.L07', game: { game: 'word-tower', skill: '
    "pic": "/pics/read-comp-saba-aron-kodesh.webp",
    "alt": "An old man carves leaves into a wooden aron kodesh door while a boy watches.",
    "ask": {
-    "q": "What is Snapshot 2, the test?",
+    "q": "What is the test?",
     "choices": [
      "He hurries his first letter and ruins the board",
      "Saba hands him a practice board instead of the sign he wanted",
@@ -742,7 +803,7 @@ RDR(Object.assign({ code: 'RDG.RR0035.L07', game: { game: 'word-tower', skill: '
     "slot": "what",
     "twin": {
      "text": "Yitzy wanted to bake challah alone for the first time. He did not wait for the dough to rise. The challah came out flat and hard as a brick. The next week he waited the whole hour.",
-     "q": "What is Snapshot 2, the test?",
+     "q": "What is the test?",
      "choices": [
       "He skips a step, and the bread fails",
       "He bakes challah alone for the first time",

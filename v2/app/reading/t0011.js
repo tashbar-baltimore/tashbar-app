@@ -463,7 +463,8 @@ RDR(Object.assign({ code: 'RDG.RR0011.L04', game: { game: 'word-tower', skill: '
      "answer": "Some jobs go better when you let others help.",
      "proof": [
       [
-       "Every time he taped one corner, another corner fell down."
+       "Every time he taped one corner, another corner fell down.",
+       "After an hour, the lantern was still flat."
       ],
       [
        "With four hands instead of two, the lantern stood up in five minutes."
@@ -523,7 +524,8 @@ RDR(Object.assign({ code: 'RDG.RR0011.L04', game: { game: 'word-tower', skill: '
      "proofAll": true,
      "proof": [
       [
-       "Yaakov missed “rhythm.”"
+       "Yaakov missed “rhythm.”",
+       "Yaakov was sure he could spell any word, so he never studied."
       ],
       [
        "That night, Yaakov sat down with the word list.",
@@ -549,7 +551,8 @@ RDR(Object.assign({ code: 'RDG.RR0011.L04', game: { game: 'word-tower', skill: '
       ],
       [
        "He studied a little every day.",
-       "At the next spelling bee, he spelled every word and came in first."
+       "At the next spelling bee, he spelled every word and came in first.",
+       "That night, Yaakov sat down with the word list."
       ]
      ],
      "slot": "lesson",
@@ -565,6 +568,60 @@ RDR(Object.assign({ code: 'RDG.RR0011.L04', game: { game: 'word-tower', skill: '
    "alt": "The boys of the Glen Avenue crew lean close over a pencil drawing of an esrog."
   }
  ],
+ "next": [
+  {
+   "text": "After the big snow, Moshe wanted to play in the park all day. “Shoveling is for grown-ups,” he told Abba. Then he looked out the window. Old Mr. Abrams was pushing a heavy shovel, one slow scoop at a time. Moshe put on his boots. “Mr. Abrams, can I do your steps?” It took forty minutes, and his fingers froze. Then Mr. Abrams brought out hot cocoa. Moshe smiled the whole way to the park.",
+   "pic": "/pics/core-c45-p-snow.webp",
+   "alt": "A quiet snowy street of brick rowhouses. A man in a black hat shovels his front steps.",
+   "asks": [
+    {
+     "q": "What does Moshe learn?",
+     "choices": [
+      "Helping someone can feel better than playing.",
+      "Shoveling is only a job for grown-ups.",
+      "Hot cocoa is the best part of a snow day."
+     ],
+     "answer": "Helping someone can feel better than playing.",
+     "proofAll": true,
+     "proof": [
+      [
+       "Shoveling is for grown-ups",
+       "Moshe wanted to play in the park all day"
+      ],
+      [
+       "Moshe smiled the whole way to the park"
+      ]
+     ],
+     "slot": "learn",
+     "label": "What he learns",
+     "icon": "what"
+    },
+    {
+     "q": "What lesson does this story teach everyone?",
+     "choices": [
+      "Helping someone can matter more than having fun.",
+      "Boys should always do what grown-ups say.",
+      "Hard work is worth it when it ends with a treat."
+     ],
+     "answer": "Helping someone can matter more than having fun.",
+     "proofAll": true,
+     "proof": [
+      [
+       "Moshe wanted to play in the park all day",
+       "Shoveling is for grown-ups"
+      ],
+      [
+       "can I do your steps?",
+       "Moshe smiled the whole way to the park"
+      ]
+     ],
+     "slot": "lesson",
+     "label": "The lesson",
+     "icon": "glass"
+    }
+   ]
+  }
+ ],
  "mix": [
   {
    "from": "T-0006",
@@ -574,11 +631,11 @@ RDR(Object.assign({ code: 'RDG.RR0011.L04', game: { game: 'word-tower', skill: '
    "ask": {
     "q": "How did Shimon feel about the work outside?",
     "choices": [
-     "He was eager to pitch in.",
+     "He was eager to help.",
      "He was cold and wanted to stay in.",
      "He was watching Abba, not helping."
     ],
-    "answer": "He was eager to pitch in.",
+    "answer": "He was eager to help.",
     "proof": [
      "Then Shimon pulled on two pairs of socks and ran out to help."
     ],

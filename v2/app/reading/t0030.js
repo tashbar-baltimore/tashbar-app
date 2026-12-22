@@ -18,7 +18,7 @@ RDR(Object.assign({ code: 'RDG.RR0030.L02', game: { game: 'word-tower', skill: '
    "pic": "/pics/core-w13-findit-today.webp",
    "alt": "Two boys in a library hold up a book with a picture of a red bird.",
    "title": "Birds at the Feeder",
-   "say": "A fact page has tools, like road signs. Use them to find facts about birds in winter, fast!",
+   "say": "A fact page has headings, bold words and captions. They help you find facts fast!",
    "button": "Open the page"
   },
   {
@@ -27,7 +27,7 @@ RDR(Object.assign({ code: 'RDG.RR0030.L02', game: { game: 'word-tower', skill: '
    "rows": [
     {
      "slot": "where",
-     "say": "A heading is a short name for a part. Read the headings first, like road signs."
+     "say": "A heading is a short name for a part. Read the headings first."
     },
     {
      "slot": "glass",
@@ -106,7 +106,7 @@ RDR(Object.assign({ code: 'RDG.RR0030.L02', game: { game: 'word-tower', skill: '
    "ask": {
     "q": "You want to know what cardinals eat. Which part should you read? Tap its heading.",
     "answer": "Food for Birds",
-    "hint": "Read the headings like road signs. Which one is about eating?",
+    "hint": "Read the headings. Which one is about eating?",
     "showWhy": "Food is what birds eat. So read the part called Food for Birds.",
     "kind": "use a heading to pick the part",
     "twin": {
@@ -494,6 +494,45 @@ RDR(Object.assign({ code: 'RDG.RR0030.L02', game: { game: 'word-tower', skill: '
    "say": "You can use text tools to find facts fast!",
    "pic": "/pics/core-f-cast-b23.webp",
    "alt": "The four boys of the Shabbos Street Club and their grandfather in their clubhouse."
+  }
+ ],
+ "next": [
+  {
+   "text": "# Seeds Fly\n\nEach seed has a *parachute*.\n\n^ A dandelion has many seeds.\n\n*parachute*: a soft top that floats",
+   "pic": "/pics/dandelion-seed-head.webp",
+   "alt": "A white, fluffy dandelion seed head on its stem in the grass.",
+   "asks": [
+    {
+     "q": "What is a parachute on a seed?",
+     "choices": [
+      "a fluffy top that drifts",
+      "one of the many seeds it has",
+      "a kind of dandelion flower"
+     ],
+     "answer": "a fluffy top that drifts",
+     "proof": [
+      "a soft top that floats"
+     ],
+     "slot": "bold",
+     "label": "Bold word:",
+     "icon": "glass"
+    },
+    {
+     "q": "What does the caption tell you that the other lines do not?",
+     "choices": [
+      "which plant the seeds come from",
+      "what a parachute on a seed is",
+      "what a seed needs to grow well"
+     ],
+     "answer": "which plant the seeds come from",
+     "proof": [
+      "A dandelion has many seeds."
+     ],
+     "slot": "cap",
+     "label": "Caption:",
+     "icon": "what"
+    }
+   ]
   }
  ],
  "mix": [

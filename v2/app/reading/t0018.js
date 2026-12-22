@@ -18,7 +18,7 @@ RDR(Object.assign({ code: 'RDG.RR0018.L04', game: { game: 'word-tower', skill: '
    "pic": "/pics/core-c45-b1-ch1-silverbox.webp",
    "alt": "Rabbi Feldman holds an open silver box with a yellow esrog on a white cloth. Boys in kippot crowd close; one looks through a magnifying glass.",
    "title": "Inside the Silver Box",
-   "say": "Nobody in a story wears a sign that says 'careful' or 'brave'. A good reader figures it out. Read chapter one of The Missing Esrog, and build Yehuda's character file.",
+   "say": "Read chapter one of The Missing Esrog. Find out what kind of boy Yehuda is. The story does not say it. What he does shows it.",
    "button": "Open the chapter"
   },
   {
@@ -113,9 +113,10 @@ RDR(Object.assign({ code: 'RDG.RR0018.L04', game: { game: 'word-tower', skill: '
     ],
     "answer": "He thinks it is precious and must not be hurt",
     "proof": [
-     "Slowly. Carefully. With both hands."
+     "Slowly. Carefully. With both hands.",
+     "He held it the way you hold a full cup of hot tea."
     ],
-    "pickHint": "How do you carry a full cup of hot tea?",
+    "pickHint": "How do you carry something you must not spill?",
     "hint": "Find how he holds the box: three short sentences.",
     "twin": {
      "text": "Abba carried the old sefer from the car to the house. He walked slowly and held it close to his chest. He did not let anyone else take it.",
@@ -219,7 +220,9 @@ RDR(Object.assign({ code: 'RDG.RR0018.L04', game: { game: 'word-tower', skill: '
     "answer": "He studies it closely and slowly",
     "proof": [
      "looked for a long time",
-     "He noticed a tiny scratch on the silver lid."
+     "He noticed a tiny scratch on the silver lid.",
+     "He noticed that the esrog was wider at the bottom, like a pear.",
+     "He noticed that the cloth smelled sweet and sharp, like lemons."
     ],
     "pickHint": "Read what Yehuda does with the magnifying glass. Is it quick?",
     "hint": "Find how long he looks, or one tiny thing he notices.",
@@ -450,7 +453,8 @@ RDR(Object.assign({ code: 'RDG.RR0018.L04', game: { game: 'word-tower', skill: '
      ],
      "answer": "Determined: he does not give up",
      "proof": [
-      "Shmuel started again from the bottom, slower this time."
+      "Shmuel started again from the bottom, slower this time.",
+      "He started again from the bottom."
      ],
      "pickHint": "A trait is what he is like most of the time. One choice is only a feeling.",
      "hint": "Find the words that show he tries again, more carefully.",
@@ -528,7 +532,10 @@ RDR(Object.assign({ code: 'RDG.RR0018.L04', game: { game: 'word-tower', skill: '
      "answer": "Kind: he welcomes a new boy",
      "proof": [
       "I saved you a seat.",
-      "kept his hand on that chair"
+      "kept his hand on that chair",
+      "He showed Elchanan which page they were up to.",
+      "Gavriel pointed to the line without a word",
+      "He had asked the office that morning."
      ],
      "pickHint": "",
      "hint": "",
@@ -560,6 +567,50 @@ RDR(Object.assign({ code: 'RDG.RR0018.L04', game: { game: 'word-tower', skill: '
    "say": "You can describe a character from what he does, says and thinks!",
    "pic": "/pics/core-c45-u41-opener.webp",
    "alt": "The boys of the crew work like detectives in a classroom office: one reads with a magnifying glass, one writes, one pins a map to the wall."
+  }
+ ],
+ "next": [
+  {
+   "text": "The principal asked the class to draw a map of the school for the parents' night. Avrumi took the job.\n\nHe walked every hallway and counted his steps. He drew each room with a ruler. When he finished, he checked the whole map again, room by room. Then he checked it a second time.\n\nOn the night itself, his stomach fluttered as the parents crowded around his map. But not one parent got lost.",
+   "pic": "/pics/core-c45-cast-avrumi.webp",
+   "alt": "Avrumi Katz, a boy in glasses and a kippah, holding a green notebook.",
+   "asks": [
+    {
+     "q": "What is Avrumi like, most of the time?",
+     "choices": [
+      "Careful: he checks his work",
+      "Nervous: his stomach fluttered",
+      "Lazy: he lets others draw"
+     ],
+     "answer": "Careful: he checks his work",
+     "proof": [
+      "he checked the whole map again",
+      "checked it a second time"
+     ],
+     "pickHint": "",
+     "hint": "",
+     "slot": "trait",
+     "label": "Trait",
+     "icon": "who"
+    },
+    {
+     "q": "His stomach fluttered. Is that a trait or a feeling?",
+     "choices": [
+      "A feeling: he is nervous just that night",
+      "A feeling: he is calm and glad that night",
+      "A trait: he is nervous every day"
+     ],
+     "answer": "A feeling: he is nervous just that night",
+     "proof": [
+      "On the night itself, his stomach fluttered"
+     ],
+     "pickHint": "",
+     "hint": "",
+     "slot": "feel",
+     "label": "Feeling",
+     "icon": "when"
+    }
+   ]
   }
  ],
  "mix": [
@@ -611,11 +662,11 @@ RDR(Object.assign({ code: 'RDG.RR0018.L04', game: { game: 'word-tower', skill: '
    "ask": {
     "q": "How did Shimon feel about the work outside?",
     "choices": [
-     "He was eager to pitch in.",
+     "He was eager to help.",
      "He was cold and wanted to stay in.",
      "He was watching Abba, not helping."
     ],
-    "answer": "He was eager to pitch in.",
+    "answer": "He was eager to help.",
     "proof": [
      "Then Shimon pulled on two pairs of socks and ran out to help."
     ],

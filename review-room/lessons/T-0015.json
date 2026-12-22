@@ -4,7 +4,7 @@
  "NOTE": "2.0 lesson format v4 (Story Case), Grade 8, strand 2 'The lesson of the story', RL.8.2. He reads a whole library short story, follows how setting and plot push the character, finds the turning point, tests readings against the text (supported or not), writes nothing but picks a fair summary, and proves the theme. A new story with help, then a last story alone.",
  "meta": {
   "jobId": "T-0015",
-  "version": 8,
+  "version": 9,
   "status": "PREVIEW READY",
   "subject": "READ",
   "grade": "8",
@@ -12,7 +12,7 @@
   "pathPosition": "Grade 8 reading; 1.0 READ.LIT.L09.13 What It Means to Me (unit 8.8)",
   "builder": "Claude Code session (Dec 13)",
   "reviewer": "",
-  "lastChanged": "2026-12-14",
+  "lastChanged": "2026-12-22 Z-READ: s8: decoy 1 now leaves out the main events; twin says \"brings\" like the text",
   "from1": {
    "lessonId": "READ.LIT.L09.13",
    "title": "What It Means to Me",
@@ -20,9 +20,9 @@
    "sourceVersion": "tashbar-app main @ fe0ac77, 2026-12-13",
    "seenHow": "source only; no live playthrough"
   },
-  "playedVersion": 8,
-  "playedBy": "session play robot (build-kit/play-record.js): laptop 1366x768 and phone 390x844, 2+ misses on purpose",
-  "playedDate": "2026-12-18"
+  "playedVersion": 9,
+  "playedBy": "robot v2/tests/g2-math-pv.js on the 2.0 page reading/t0015: laptop 1366x768 and phone 390, all right and with misses, reached Done (commit 659476a89, RR-PLAYER session)",
+  "playedDate": "2026-12-22"
  },
  "skill": {
   "iCan": "I can say what a whole story means, show how its setting, plot and characters build that theme, test a reading against the text, and sum the story up fairly.",
@@ -99,7 +99,7 @@
    "picAfter": true,
    "text": "Eli wanted to write his dvar Torah in one night. Rebbi told him to write one part each day for a week. Eli rushed anyway, and he left out the main point. For his next dvar Torah, he wrote one part a day, and it was the best in the class.",
    "ask": {
-    "q": "A theme starts as a seed, gets tested, then grows. Which moment shows it fully grown?",
+    "q": "Which part shows the lesson at the end?",
     "choices": [
      "Eli goes slowly later, and it pays off",
      "Eli wants it all written in one night",
@@ -226,7 +226,8 @@
     ],
     "answer": "Benny helps a stranger, and her husband notices.",
     "proof": [
-     "Without thinking, Benny reached up and lifted it down for her."
+     "Without thinking, Benny reached up and lifted it down for her.",
+     "Her husband, who had been on the phone outside in the rain, came back in, saw the suitcase on the floor, and asked who had helped."
     ],
     "hint": "Asking keeps failing. What does Benny do that is not asking?",
     "pickHint": "A turning point changes where the plot goes. What changes it here?",
@@ -290,9 +291,9 @@
    "alt": "A small red train rolls through green fields past two big trees.",
    "text": "The train was crowded and slow. Benny davened Minchah standing between two cars, with the fields going by in the dusk. At nine o'clock exactly, the train pulled into Cleveland. His father was waiting on the platform in his suit, holding Benny's suit on a hanger.\n\n\"Change in the car,\" his father said. \"We have twenty-five minutes.\"\n\nBenny walked into the hall just as the music began. He stood next to his brother under the chuppah, in a suit that he had put on in the back seat of a car, with his hair still damp from the rain. Ezra looked over at him and grinned. Benny grinned back.",
    "ask": {
-    "q": "Pick the fair, objective summary of this page.",
+    "q": "Pick the fair summary of this page, with no opinions.",
     "choices": [
-     "Benny davens Minchah between two cars, rides the slow train, meets his father, puts on a suit, and sees his brother grin.",
+     "Benny davens Minchah between two cars, and his hair is still damp from the rain.",
      "Benny is amazing, and the train company should be proud of him.",
      "Benny's father is upset that Benny arrives so late.",
      "Benny's train reaches Cleveland, he changes in a car, and he stands at the chuppah just in time."
@@ -300,17 +301,23 @@
     "answer": "Benny's train reaches Cleveland, he changes in a car, and he stands at the chuppah just in time.",
     "proof": [
      "At nine o'clock exactly, the train pulled into Cleveland.",
-     "Change in the car",
-     "Benny walked into the hall just as the music began."
+     [
+      "Change in the car",
+      "His father was waiting on the platform in his suit, holding Benny's suit on a hanger."
+     ],
+     [
+      "Benny walked into the hall just as the music began.",
+      "He stood next to his brother under the chuppah, in a suit that he had put on in the back seat of a car, with his hair still damp from the rain."
+     ]
     ],
     "hint": "A summary keeps the big events, leaves out small ones, and adds no opinions.",
     "pickHint": "One choice has an opinion, one is too short, one is too long.",
     "twin": {
      "text": "Ari forgot his lunch on the day of the class trip. He told his rebbe at the bus. His rebbe called Ari's father, who brought the lunch to the zoo by noon. Ari ate it on a bench by the seals.",
-     "q": "Pick the fair, objective summary.",
+     "q": "Pick the fair summary, with no opinions.",
      "choices": [
       "Ari's rebbe is upset that Ari forgot his lunch.",
-      "Ari forgets lunch, tells his rebbe, his rebbe calls, his father drives, and Ari eats by the seals.",
+      "Ari forgets lunch, tells his rebbe, his rebbe calls, his father brings it, and Ari eats by the seals.",
       "Ari leaves his food at home, and his dad brings it to the trip.",
       "Ari is careless, and his father is very kind."
      ],
@@ -367,7 +374,7 @@
    "alt": "An apple cut in half.",
    "text": "On the way home on Wednesday, Benny took the same bus. This time he sat next to a younger boy who was traveling alone for the first time, and who looked, Benny thought, exactly the way he must have looked on Tuesday. Benny took out his last apple and cut it in half.\n\n\"Your first time traveling alone?\" he asked.",
    "ask": {
-    "q": "The ending circles back. Which theme does the whole story prove?",
+    "q": "The ending goes back to the start. Which theme does the whole story prove?",
     "choices": [
      "Good planning is what gets a boy anywhere.",
      "Benny takes the same bus home on Wednesday and sits next to a younger boy.",
@@ -387,7 +394,7 @@
     "partNote": "That is what he gives. Now find the question he asks, the same words Mr. Ashkenazi once asked him.",
     "twin": {
      "text": "When Meir was new in yeshiva, an older boy showed him where everything was. Two years later, Meir saw a new boy lost in the hall. He walked over and showed him around, just as he had been shown.",
-     "q": "The ending circles back. Which theme does the whole story prove?",
+     "q": "The ending goes back to the start. Which theme does the whole story prove?",
      "choices": [
       "New boys get lost in big buildings.",
       "New boys should find their own way without help.",
@@ -464,7 +471,8 @@
      ],
      "answer": "He rushed the list, and he changes how he does it.",
      "proof": [
-      "He checked off names fast, laughing with his friends,"
+      "He checked off names fast, laughing with his friends,",
+      "On the way home, Moshe counted every boy twice before he let the vans move, even when his friends groaned."
      ],
      "hint": "Find how Moshe did the job the first time.",
      "pickHint": "Was it luck, or something Moshe did?",
@@ -494,7 +502,8 @@
      ],
      "answer": "Being in charge means caring for every person.",
      "proof": [
-      "Moshe counted every boy twice before he let the vans move,"
+      "Moshe counted every boy twice before he let the vans move,",
+      "He stood by the gate until the last van came with Shloimy, and he walked him over himself."
      ],
      "hint": "Compare Moshe at the start and at the end.",
      "pickHint": "A theme is a sentence about life that fits the whole story.",
@@ -530,7 +539,7 @@
    "text": "Gedalya was the last one off the city bus when he saw it: a brown wallet on the bottom step, thick with bills. The driver was looking at his mirror. Nobody else was near. Gedalya thought about the new bike in the store window on Park Heights. Then he thought about how he would feel if it were his own wallet. He picked it up and handed it to the driver. \"Somebody dropped this,\" he said. The driver opened it, found a card, and made a call. The next morning, an old man was waiting at the bus stop. He did not offer Gedalya money. He shook his hand for a long time and said, \"Your parents should be proud.\" Gedalya walked to yeshiva taller than he had ever felt.",
    "asks": [
     {
-     "q": "Pick the fair, objective summary.",
+     "q": "Pick the fair summary, with no opinions.",
      "choices": [
       "Gedalya sees a wallet, thinks about a bike, thinks about feelings, picks it up, talks to the driver, and walks to yeshiva.",
       "Gedalya finds a full wallet on a bus, gives it to the driver, and its owner thanks him the next day.",
@@ -539,7 +548,11 @@
      ],
      "answer": "Gedalya finds a full wallet on a bus, gives it to the driver, and its owner thanks him the next day.",
      "proof": [
-      "He picked it up and handed it to the driver."
+      "He picked it up and handed it to the driver.",
+      "Gedalya was the last one off the city bus when he saw it:",
+      "a brown wallet on the bottom step, thick with bills.",
+      "The next morning, an old man was waiting at the bus stop.",
+      "He shook his hand for a long time and said, \"Your parents should be proud.\""
      ],
      "slot": "what",
      "label": "Summary?"
@@ -554,7 +567,8 @@
      ],
      "answer": "Doing right when no one is watching helps a person grow inside.",
      "proof": [
-      "walked to yeshiva taller than he had ever felt."
+      "walked to yeshiva taller than he had ever felt.",
+      "Nobody else was near."
      ],
      "slot": "glass",
      "label": "Theme?"
@@ -608,7 +622,7 @@
     "label": "Theme?"
    },
    {
-    "q": "Pick the fair, objective summary.",
+    "q": "Pick the fair summary, with no opinions.",
     "choices": [
      "Yitzy is kind, and all boys should miss their vans to help old men.",
      "Yitzy stays to help an old man find Aleinu, misses his van, and later asks for a later one.",
@@ -682,9 +696,9 @@
   "g10_interesting": 4,
   "g11_connection": 5,
   "g12_independentProof": 4,
-  "scoredBy": "fresh reviewer, delta review of changedQs (did not write it)",
-  "scoredVersion": 8,
-  "date": "2026-12-18",
+  "scoredBy": "fresh reviewer agent for session_016N866w1UakZ7PjeXrUbgpR, re-review rr-g68-fresh2.json (did not write or fix it)",
+  "scoredVersion": 9,
+  "date": "2026-12-22",
   "fixedAfterScoring": [
    "14 Dec 2026: audit upgrade: review page from Grade 7, 9 twins with two twins scenes, a build-the-because scene, hook cut to 40 words, balanced answer lengths, wrong choices about things on the page; suitcase and apple pictures shown after he answers.",
    "15 Dec 2026 upgrade review: both must-fixes and most should-fixes applied.",
@@ -696,7 +710,7 @@
   "wrongAnswers": [],
   "proofCheck": [
    {
-    "q": "A theme starts as a seed, gets tested, then grows. Which moment shows it fully grown?",
+    "q": "Which part shows the lesson at the end?",
     "ok": "yes"
    },
    {
@@ -740,11 +754,11 @@
     "ok": "yes"
    },
    {
-    "q": "Pick the fair, objective summary.",
+    "q": "Pick the fair summary, with no opinions.",
     "ok": "yes"
    },
    {
-    "q": "Pick the fair, objective summary.",
+    "q": "Pick the fair summary, with no opinions.",
     "ok": "yes"
    },
    {
@@ -762,11 +776,11 @@
     "note": ""
    },
    {
-    "q": "The ending circles back. Which theme does the whole story prove?",
+    "q": "The ending goes back to the start. Which theme does the whole story prove?",
     "ok": "yes"
    },
    {
-    "q": "The ending circles back. Which theme does the whole story prove?",
+    "q": "The ending goes back to the start. Which theme does the whole story prove?",
     "ok": "yes"
    },
    {
@@ -799,6 +813,14 @@
     "q": "A reader says, 'Yitzy was unlucky to miss his van.' What does the story show?",
     "ok": "yes",
     "note": "Both proof sentences together show he chose to stay and was glad; wrong choices ruled out."
+   },
+   {
+    "q": "Pick the fair summary of this page, with no opinions.",
+    "ok": "yes"
+   },
+   {
+    "q": "What does Benny's trip mean? Say it with the best proof.",
+    "ok": "yes"
    }
   ],
   "mustFix": [],

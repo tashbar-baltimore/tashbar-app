@@ -4,7 +4,7 @@
  "NOTE": "2.0 lesson format v4 (Story Case), Grade 7, strand 4 'Point of view and the author', RL.7.6. Rebuilt from 1.0 READ.LIT.L08.02 Whose View? He reads a whole story told in turns by two brothers (and once by their Zeidy) and sees how the author builds and contrasts their points of view on the same event, and what the reader knows that neither boy does. Then a new story with help, and a last story alone.",
  "meta": {
   "jobId": "T-0028",
-  "version": 6,
+  "version": 7,
   "status": "PREVIEW READY",
   "subject": "READ",
   "grade": "7",
@@ -12,7 +12,7 @@
   "pathPosition": "Grade 7 reading; 1.0 READ.LIT.L08.02 Whose View? (unit C68.U75)",
   "builder": "Claude Code session (Dec 14)",
   "reviewer": "",
-  "lastChanged": "2026-12-15",
+  "lastChanged": "2026-12-22 Z-READ: s7 Shuey put the lamp down; s6 speaker named, he/him pinned; check decoy no longer absurd",
   "from1": {
    "lessonId": "READ.LIT.L08.02",
    "title": "Whose View? (Contrast how two characters see the same thing)",
@@ -20,9 +20,9 @@
    "sourceVersion": "tashbar-app main @ fe0ac77, 2026-12-14",
    "seenHow": "source only; no live playthrough"
   },
-  "playedVersion": 6,
-  "playedBy": "session play robot (build-kit/play-record.js): laptop 1366x768 and phone 390x844, 2+ misses on purpose",
-  "playedDate": "2026-12-18"
+  "playedVersion": 7,
+  "playedBy": "robot v2/tests/g2-math-pv.js on the 2.0 page reading/t0028: laptop 1366x768 and phone 390, all right and with misses, reached Done (commit 659476a89, RR-PLAYER session)",
+  "playedDate": "2026-12-22"
  },
  "skill": {
   "iCan": "I can tell how an author builds and contrasts the points of view of different characters, prove each view with their words, thoughts and actions, and tell what the reader knows that a character does not.",
@@ -156,7 +156,9 @@
     ],
     "answer": "As good news, because Zeidy will live close by.",
     "proof": [
-     "That meant Zeidy for Shabbos lunch every week,"
+     "That meant Zeidy for Shabbos lunch every week,",
+     "Zeidy was moving to an apartment two blocks from them.",
+     "Two blocks!"
     ],
     "hint": "Find what Shuey thinks the move will mean for him, week after week.",
     "pickHint": "Shuey runs up the steps two at a time. Is he sad?",
@@ -216,7 +218,7 @@
    "type": "page",
    "pic": "brown-cardboard-box",
    "alt": "A stack of cardboard boxes with lids.",
-   "text": "SHUEY\n\nShuey did not understand his brother. It was a broken lamp. It didn't even have a plug. He went down the attic stairs and sat on the bottom step with his chin on his knees. He had wanted to help. Helping was the whole point.\n\nZeidy found him there. He sat down beside him, slowly, because of his knee. \"Your brother is not angry at you,\" he said.\n\n\"He's angry at something.\"\n\n\"Yes,\" said Zeidy. \"At the calendar. Nobody can win against the calendar. Not even a professional.\"",
+   "text": "SHUEY\n\nShuey did not understand his brother. It was a broken lamp. It didn't even have a plug. He went down the attic stairs and sat on the bottom step with his chin on his knees. He had wanted to help. Helping was the whole point.\n\nZeidy found Shuey there. Zeidy sat down beside him, slowly, because of his knee. \"Your brother is not angry at you,\" he said.\n\n\"He's angry at something,\" Shuey said.\n\n\"Yes,\" said Zeidy. \"At the calendar. Nobody can win against the calendar. Not even a professional.\"",
    "ask": {
     "q": "In this part, why is Shuey hurt?",
     "choices": [
@@ -226,7 +228,8 @@
     ],
     "answer": "He was trying to help, and Nachum snapped at him.",
     "proof": [
-     "Helping was the whole point."
+     "Helping was the whole point.",
+     "He had wanted to help."
     ],
     "hint": "We are inside Shuey's head now. What did Shuey want to do in the attic?",
     "pickHint": "The same moment, seen by Shuey. What did he want?",
@@ -251,7 +254,7 @@
    "pic": "g7-lit-attic-stairs",
    "alt": "A dark attic with old trunks and books, lit by a flashlight.",
    "order": "g7-zeidy-attic-bench",
-   "text": "ZEIDY\n\nThat night, after the boys went home, Zeidy climbed back up to the attic alone. He found the lamp where Nachum had put it down, very carefully, on top of the Pesach bench. He sat on the bench for a long time.\n\nHe had not told the boys why he was really selling. The stairs had become hard for him, yes. But there was a second reason. A young couple from shul, with a baby and very little money, needed a house near the shul. Zeidy had set the price low enough that they could afford it. He had not told anyone. A chesed that is announced, he believed, is already half spent.",
+   "text": "ZEIDY\n\nThat night, after the boys went home, Zeidy climbed back up to the attic alone. He found the lamp where Shuey had put it down, very carefully, on top of the Pesach bench. He sat on the bench for a long time.\n\nHe had not told the boys why he was really selling. The stairs had become hard for him, yes. But there was a second reason. A young couple from shul, with a baby and very little money, needed a house near the shul. Zeidy had set the price low enough that they could afford it. He had not told anyone. A chesed that is announced, he believed, is already half spent.",
    "ask": {
     "q": "What does the reader learn here that neither brother knows?",
     "choices": [
@@ -262,7 +265,9 @@
     "answer": "Zeidy is quietly helping a poor young couple buy a home.",
     "proof": [
      "Zeidy had set the price low enough that they could afford it.",
-     "He had not told the boys why he was really selling."
+     "He had not told the boys why he was really selling.",
+     "A young couple from shul, with a baby and very little money, needed a house near the shul.",
+     "He had not told anyone."
     ],
     "hint": "This part is inside Zeidy's head. Find the second reason he has told no one.",
     "pickHint": "Zeidy keeps a secret. Is it about the lamp, or about who will live in the house?",
@@ -375,14 +380,16 @@
      "choices": [
       "As wasted time that will make them miss things.",
       "As a chance to learn some Gemara, the same as Pinchas.",
-      "As a punishment, because the buses are always late on purpose"
+      "As a fun break, the same as Pinchas"
      ],
      "answer": "As wasted time that will make them miss things.",
      "proof": [
-      "They would miss the opening."
+      "They would miss the opening.",
+      "They would miss the breakfast.",
+      "Yehuda sat on the curb and checked his watch every thirty seconds."
      ],
      "hint": "We are with Yehuda first. What does he keep thinking about?",
-     "pickHint": "He checks his watch every thirty seconds. Happy or upset?",
+     "pickHint": "How often does he look at the time? Happy or upset?",
      "slot": "v1",
      "twin": {
       "text": "The rain started just as the boys reached the park. Shimon stamped his foot. \"Now the whole game is ruined!\" His brother Akiva pulled on his boots and ran for the biggest puddle.",
@@ -475,7 +482,7 @@
      "q": "What does the reader know that the father does not?",
      "choices": [
       "The pot is fine, so his hurry is for nothing.",
-      "Mendy knows the flame is too high.",
+      "The father knows Mendy took a spoonful.",
       "The pot is burning on the bottom."
      ],
      "answer": "The pot is fine, so his hurry is for nothing.",
@@ -589,9 +596,9 @@
   "g10_interesting": 4,
   "g11_connection": 4,
   "g12_independentProof": 4,
-  "scoredBy": "fresh reviewer, delta review of changedQs (did not write it)",
-  "scoredVersion": 6,
-  "date": "2026-12-18",
+  "scoredBy": "fresh reviewer agent for session_016N866w1UakZ7PjeXrUbgpR, re-review rr-g68-fresh2.json (did not write or fix it)",
+  "scoredVersion": 7,
+  "date": "2026-12-22",
   "wrongAnswers": [],
   "proofCheck": [
    {
@@ -678,6 +685,10 @@
     "q": "How does Mendy feel about the cholent?",
     "ok": "yes",
     "note": "All three same shape; Worried is the father's feeling, Annoyed from 'up before dawn'; proof alone shows he loves the smell."
+   },
+   {
+    "q": "How does Nachum see Zeidy's sale? Say it with proof.",
+    "ok": "yes"
    }
   ],
   "mustFix": [],

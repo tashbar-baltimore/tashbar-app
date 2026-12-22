@@ -13,6 +13,8 @@ for (const t of ids) {
   const L = JSON.parse(fs.readFileSync(path.join(RR, t + '.json'), 'utf8')), name = 't' + t.slice(2), info = rows[t] || {};
   const fix = o => { if (Array.isArray(o)) return o.map(fix); if (o && typeof o === 'object') { const c = {}; for (const k of Object.keys(o)) c[k] = (k === 'pic' && typeof o[k] === 'string') ? (ext(o[k]) ? '/pics/' + o[k] + '.' + ext(o[k]) : (() => { throw new Error(t + ': no picture ' + o[k]); })()) : fix(o[k]); return c; } return o; };
   const data = { id: 'rd-' + name, rr: t, version: (L.meta || {}).version, skill: (L.skill || {}).iCan, builds: (L.skill || {}).buildsOn || (L.skill || {}).builds || '', grade: info.grade, home: (L.nextDay && (L.nextDay.home || L.nextDay.say)) || '', scenes: fix(L.scenes) };
+  /* RR-PLAYER 2026-12-22: Tomorrow's story (unseen, today's skill, reviewed) joins the check bank, so a new set after a miss is new */
+  const nd = [].concat(L.nextDay || []).filter(x => x && x.text && (x.asks || x.ask)); if (nd.length) data.next = fix(nd.map(x => ({ text: x.text, pic: x.pic, alt: x.alt, asks: x.asks || [x.ask] })));
   /* mixed review: one case question from each of the 3 lessons before it in his grade (index order), else the grade below */
   const idx = JSON.parse(fs.readFileSync(path.join(RR, 'index.json'), 'utf8')).filter(x => /^read/i.test(String(x.subject || '')) && x.job !== 'T-0002');
   const me = idx.findIndex(x => x.job === t), g = +info.grade, before = idx.slice(0, me).filter(x => +x.grade === g).reverse().concat(idx.filter(x => +x.grade === g - 1).reverse()).slice(0, 3);

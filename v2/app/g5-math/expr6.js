@@ -31,17 +31,30 @@
      right (2 × (5 + 7) or (5 + 7) × 2). Reading without working it out: the sum is one bakery box; he makes the top from boxes
      (3 times the sum is 3 boxes; 5 more is one box and 5 rolls; half is half a box). A first-try right answer adds a challah. ---- */
   var $1 = function (q) { return document.querySelector(q); }, $$1 = function (q) { return [].slice.call(document.querySelectorAll(q)); };
+  /* a screen with no scene (the big moment, the mixed review): the act brings the scene picture into the card and draws on it */
+  var inl = function (sc) { if (document.querySelector('#pvspots')) return; var d = document.createElement('div'); d.id = 'pvspots';
+    d.style.cssText = 'position:relative;width:min(100%,440px);aspect-ratio:1100/620;margin:6px auto;border-radius:14px;overflow:hidden;background:url(' + PIC.scene + ') center/cover';
+    var say = document.querySelector('.st-cmd'); if (say && say.parentNode) say.parentNode.insertBefore(d, say.nextSibling); };
   var BOXP = '/pics/g4-bake-box-top.webp', ROLL = '/pics/g4-bake-roll-top.webp';
   var slip = function (inner) { var el = $1('#pvspots'); if (!el) return; el.innerHTML = '<div style="position:absolute;left:3%;top:60%;width:94%;height:37%;container-type:size;background:rgba(255,252,240,.95);border:2px solid #b5541c;border-radius:12px;box-shadow:0 4px 12px rgba(0,0,0,.4);pointer-events:none">' + inner + '</div>'; };
   var tok = function (t) { return t.match(/\(|\)|\[|\]|[×÷+−]|[\d,]+/g); };
   var val = function (ts) { var js = ts.map(function (t) { return t === '×' ? '*' : t === '÷' ? '/' : t === '−' ? '-' : t === '[' ? '(' : t === ']' ? ')' : t.replace(/,/g, ''); }).join(' ');
     if (!/^[\d\s()+\-*\/]+$/.test(js)) return NaN; try { return Function('return (' + js + ')')(); } catch (e) { return NaN; } };
+  /* the slip says the same thing only when its tree is the same (fresh review 2026-12-22): + and × may swap their parts, nothing else; brackets must pair */
+  var canon = function (ts) { var i = 0, ops = { '+': 1, '−': 1, '×': 2, '÷': 2 };
+    var atom = function () { var t = ts[i++]; if (t === '(' || t === '[') { var e = expr(0), c = ts[i++]; if (c !== (t === '(' ? ')' : ']')) throw 0; return e; }
+      if (t == null || !/\d/.test(t)) throw 0; return String(+t.replace(/,/g, '')); };
+    var expr = function (mp) { var a = atom(); while (i < ts.length && ops[ts[i]] >= mp) { var o = ts[i++]; a = [o, a, expr(ops[o] + 1)]; } return a; };
+    var flat = function (n, o) { return typeof n === 'string' || n[0] !== o ? [n] : flat(n[1], o).concat(flat(n[2], o)); };
+    var str = function (n) { if (typeof n === 'string') return n; var o = n[0];
+      if (o === '+' || o === '×') return o + '{' + flat(n, o).map(str).sort().join(',') + '}'; return o + '(' + str(n[1]) + ',' + str(n[2]) + ')'; };
+    try { var t = expr(1); if (i !== ts.length) return null; return str(t); } catch (e) { return null; } };
   var writeAct = function (f, say) { var right = T(f[1]), want = tok(right), signs = ['+', '−', '×', '÷'].filter(function (x) { return want.indexOf(x) < 0; }), decoy = signs.length ? PV.pick(signs) : '+';
     var tiles = want.concat([decoy]).map(function (t, i) { return { t: t, i: i }; }).sort(function () { return Math.random() - .5; });
     var it = { kind: 'slip', act: true, drawn: 1, n: right, say: say || 'Build it on the order slip.', show: B(cap(f[0]) + '.'), short: f[0], why: f[2] + ' <b>' + right + '</b>.' };
     it.draw = function (sc, head, finish) { var put = [];
       PV.show(sc, head + STAGE.say(it.say) + it.show + '<div class="hopbtns" id="ttb">' + tiles.map(function (x, j) { return '<button class="trade pv-key" data-tt="' + j + '">' + x.t + '</button>'; }).join('') +
-        '<button class="trade pv-key" id="ttx" aria-label="erase">⌫</button><button class="trade" id="ttk">Check</button></div>'); if ($1('#pvsc')) $1('#pvsc').classList.add('asking');
+        '<button class="trade pv-key" id="ttx" aria-label="erase">⌫</button><button class="trade" id="ttk">Check</button></div>'); if ($1('#pvsc')) $1('#pvsc').classList.add('asking'); inl(sc);
       var draw = function () { var boxes = ''; for (var i = 0; i < want.length; i++) boxes += '<div data-ts="' + i + '" style="flex:1 1 0;min-width:0;display:grid;place-items:center;height:46cqh;border-radius:1.5cqw;border:.6cqw ' + (put[i] != null ? 'solid #b5541c;background:#fff' : 'dashed #c9a06a') + ';font-weight:900;font-size:min(' + Math.min(9, 60 / want.length).toFixed(1) + 'cqw,30cqh);color:#2a1a08;pointer-events:auto;cursor:pointer">' + (put[i] != null ? tiles[put[i]].t : '') + '</div>';
         slip('<div style="position:absolute;left:3cqw;right:3cqw;top:8cqh;text-align:center;font-weight:800;font-size:min(4.4cqw,15cqh);color:#7a4a1c">Order slip</div><div style="position:absolute;left:3cqw;right:3cqw;top:34cqh;display:flex;gap:1cqw">' + boxes + '</div>');
         $$1('[data-tt]').forEach(function (b) { b.disabled = put.indexOf(+b.dataset.tt) >= 0; b.style.opacity = b.disabled ? .3 : 1; });
@@ -50,7 +63,7 @@
       $1('#ttx').onclick = function () { put.pop(); draw(); };
       $1('#ttk').onclick = function () { if (put.length < want.length) { PV.info('Fill every box on the slip.'); return; }
         var ts = put.map(function (j) { return tiles[j].t; }), nums = function (a) { return a.filter(function (x) { return /\d/.test(x); }).sort().join(); };
-        var ok = nums(ts) === nums(want) && Math.abs(val(ts) - V(f[1])) < 1e-9, txt = ts.join(' ').replace(/\( /g, '(').replace(/ \)/g, ')');
+        var cs = canon(ts), ok = cs !== null && cs === canon(want) && nums(ts) === nums(want) && Math.abs(val(ts) - V(f[1])) < 1e-9, txt = ts.join(' ').replace(/\( /g, '(').replace(/ \)/g, ')');
         finish(ok, txt, $1('#ttk'), ok ? it.why : txt + ' does not tell it. ' + it.why); };
       draw(); };
     it.auto = function (wrong) { var used = [], seq = want.slice(); if (wrong) seq[seq.findIndex(function (x) { return /\d/.test(x); })] = decoy;
@@ -63,7 +76,7 @@
     it.why = (f <= 1 ? 'It is ' + k + ' groups of the same sum' : f === 2 ? 'It is the same sum, plus ' + k : f === 3 ? 'It is the same sum, minus ' + k : 'It is the same sum, cut in 2') + ': <b>' + right.toLowerCase() + '</b>.';
     it.draw = function (sc, head, finish) { var st = [1, 0, 0], kk = f === 4 ? 2 : k;
       PV.show(sc, head + STAGE.say(it.say) + it.show + '<div class="hopbtns"><button class="trade" id="tba">Add a box</button><button class="trade" id="tbt">Take a box</button><button class="trade" id="tbr">Add ' + kk + ' rolls</button>' +
-        '<button class="trade" id="tbm">Take ' + kk + ' rolls</button><button class="trade" id="tbh">Cut in half</button><button class="trade" id="tbk">Check</button></div>'); if ($1('#pvsc')) $1('#pvsc').classList.add('asking');
+        '<button class="trade" id="tbm">Take ' + kk + ' rolls</button><button class="trade" id="tbh">Cut in half</button><button class="trade" id="tbk">Check</button></div>'); if ($1('#pvsc')) $1('#pvsc').classList.add('asking'); inl(sc);
       var draw = function () { var h = '', n = st[0], bw = Math.min(16, 70 / Math.max(n, 1)), i;
         for (i = 0; i < n; i++) h += '<div style="position:absolute;left:' + (4 + bw * i) + 'cqw;top:12cqh;width:' + (bw * .92) + 'cqw;height:62cqh;overflow:hidden"><img src="' + BOXP + '" alt="" style="height:100%;width:auto;' + (st[2] ? 'clip-path:inset(0 50% 0 0);' : '') + 'filter:drop-shadow(0 3px 4px rgba(60,30,0,.55)) saturate(1.6)"></div>' +
           '<div class="pv-vlab" style="left:' + (4 + bw * (i + .46)) + 'cqw;top:82cqh">' + (st[2] ? 'half' : 'sum') + '</div>';
@@ -77,7 +90,7 @@
       $1('#tbh').onclick = function () { st[2] = st[2] ? 0 : 1; draw(); };
       $1('#tbk').onclick = function () { var ok = st[0] === goal[0] && st[1] === goal[1] && st[2] === goal[2]; finish(ok, words(st), $1('#tbk'), ok ? it.why : it.why); };
       draw(); };
-    it.auto = function (wrong) { var i; for (i = 1; i < goal[0] + (wrong ? 1 : 0); i++) $1('#tba').click(); if (goal[1] > 0) $1('#tbr').click(); if (goal[1] < 0) $1('#tbm').click(); if (goal[2]) $1('#tbh').click(); $1('#tbk').click(); };
+    it.auto = function (wrong) { var i, nb = wrong ? (goal[0] < 9 ? goal[0] + 1 : goal[0] - 1) : goal[0]; for (i = 1; i < nb; i++) $1('#tba').click();   /* the wrong move is always wrong (9 is the most boxes) */ if (goal[1] > 0) $1('#tbr').click(); if (goal[1] < 0) $1('#tbm').click(); if (goal[2]) $1('#tbh').click(); $1('#tbk').click(); };
     return it; };
   var form = function (k) { var f = FORMS[k == null ? R(0, FORMS.length - 1) : k](); if (T(f[3][0][0]) === T(f[1]) || T(f[3][1][0]) === T(f[1])) return form(k); return f; };
   var I = {

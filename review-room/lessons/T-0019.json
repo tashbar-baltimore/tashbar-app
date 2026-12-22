@@ -222,8 +222,14 @@
     ],
     "answer": "Tzvi Hirsch rushes; Binyamin wants to test first",
     "proof": [
-     "glue them, done. Let's go!",
-     "Before we glue anything, let's test one tube."
+     [
+      "We roll the paper into tubes, glue them, done.",
+      "Let's go!"
+     ],
+     [
+      "Wait.",
+      "Before we glue anything, let's test one tube."
+     ]
     ],
     "pickHint": "Who says 'Let's go'? Who says 'Wait'?",
     "hint": "Find what each boy says about the glue.",
@@ -465,8 +471,13 @@
      ],
      "answer": "Ari was quiet; Levi talked, then quit",
      "proof": [
-      "he never said them out loud",
-      "he closed his book and gave up"
+      [
+       "Ari was the quietest boy in the class.",
+       "he never said them out loud"
+      ],
+      [
+       "he closed his book and gave up"
+      ]
      ],
      "pickHint": "Read the first two paragraphs. One for each boy.",
      "hint": "Find what Ari never did, and what Levi did when it got hard.",
@@ -585,7 +596,10 @@
      ],
      "answer": "Always rushing",
      "proof": [
-      "He even tied his shoes in a hurry, so they always came undone."
+      "He even tied his shoes in a hurry, so they always came undone.",
+      "Moshe did everything in a hurry.",
+      "He ate in a hurry and davened in a hurry.",
+      "Moshe rushed and dropped it three times."
      ],
      "slot": "b",
      "label": "Moshe before",
@@ -624,7 +638,8 @@
      ],
      "answer": "He gave him a light, so Zeidy can see his work again",
      "proof": [
-      "Now Zeidy shines it into every watch."
+      "Now Zeidy shines it into every watch.",
+      "So Moshe showed him the flashlight on his own old phone."
      ],
      "pickHint": "",
      "hint": "",
@@ -746,9 +761,9 @@
   "g10_interesting": 4,
   "g11_connection": 5,
   "g12_independentProof": 4,
-  "scoredBy": "fresh reviewer, delta review of changedQs (did not write it)",
+  "scoredBy": "fresh reviewer RR-G45 re-review (did not write it); every answer worked from its text; proof check of the changed questions",
   "scoredVersion": 6,
-  "date": "2026-12-18",
+  "date": "2026-12-22",
   "fixedAfterScoring": [
    "15 Dec 2026: audit upgrade: review page from Grade 4, 9 twins with two twins scenes, a build-the-because scene, balanced answer lengths, Ari's help said as a conclusion.",
    "15 Dec 2026 upgrade review: every must-fix and the should-fixes applied.",
