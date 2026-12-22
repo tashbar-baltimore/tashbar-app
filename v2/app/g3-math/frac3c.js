@@ -1,7 +1,8 @@
 /* v2/app/g3-math/frac3c.js: Grade 3 Math, Unit 4, Lesson 14, from 1.0 MATH.FRAC.L04.04 ("Spot whole numbers dressed as fractions").
    I can see when a fraction is a whole number: 4/4 = 1, 8/4 = 2. Builds on frac3b (equal fractions) and frac3a (the number line).
    Story: the baker's Erev Shabbos challah orders. New kind `trays` (pv.js): he shades pieces across challah trays; the line `fline` now runs past 1 (it.wn).
-   Big moment: fill three challah orders; a wrong shade says how many pieces he shaded. Template: docs/v2-g2-math/LESSON-TEMPLATE.md. */
+   Big moment: fill three challah orders; a wrong shade says how many pieces he shaded. Template: docs/v2-g2-math/LESSON-TEMPLATE.md.
+   Scene (S1, seat L23-G3 2026-12-22): the story picture stays; the fraction model he works on sits on a board in it (PV.run board), and each first-try right answer adds a small roll on the shelf. */
 (function () {
   var R = PV.rnd;
   var PIC = { scene: '/pics/core-math-frac0404-today.webp', naftali: '/pics/core-f-cast-naftali.webp', chaim: '/pics/core-f-cast-chaim.webp', dovid: '/pics/core-f-cast-dovid.webp', eli: '/pics/core-f-cast-eli.webp' };
@@ -23,7 +24,7 @@
   };
   var LEVELS = [
     { name: 'Level 1: fill the trays', n: 4, gen: function (k) { return [function () { return I.tray([4, 3, 2][turn++ % 3], 1); }, function () { return I.tray(4, 2); }, I.one, function () { return I.tray(3, 2); }][k](); } },
-    { name: 'Level 2: on the line', n: 4, gen: function (k) { return [function () { return I.line(); }, function () { return I.tray(PV.pick([2, 6]), R(2, 3)); }, I.wholes, function () { return I.line(PV.pick([2, 3])); }][k](); } },
+    { name: 'Level 2: on the line', n: 4, gen: function (k) { return [function () { return I.line(); }, function () { return I.tray(PV.pick([2, 6]), R(2, 3)); }, I.one, function () { return I.line(PV.pick([2, 3])); }][k](); } },
     { name: 'Level 3: in your head', n: 4, gen: function (k) { return [I.wholes, I.name, I.one, I.wholes][k](); } }
   ];
   var checkSet = function () { return [I.tray(4, 2), I.wholes(), I.line(3, 2), I.one(), I.name(), I.wholes()]; };
@@ -115,5 +116,11 @@
       '<div class="home"><b>At home:</b> on Shabbos, count the challah pieces. How many make one challah?</div>');
     window.__pv.done = true;
   } });
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [['/pics/braided-challah-sesame.webp', 'A braided challah with sesame seeds']], id: 'g3-frac3c', skill: 'I can see when a fraction is a whole number.', builds: 'Equal fractions', grower: { label: 'Challahs', slots: 40 }, screens: S }); });
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, board: [3, 74, 97, 99],   /* every fraction model of the lesson sits on a board in the scene (S1) */
+    scene: { pic: PIC.scene, alt: 'A boy lifts a cloth off a braided challah while his friend peeks',
+    /* every first-try right answer adds a small roll on the shelf (drawn below) */
+    grows: { drawn: true },
+    draw: function (grew) { var k = Math.min(18, STAGE.state ? STAGE.state().filled : 0), h = '';
+      for (var i = 0; i < k; i++) { var x = 60 + (i % 9) * 2.6, y = 52 - Math.floor(i / 9) * 5; h += '<span class="' + (grew && i === k - 1 ? 'pv-piece new' : 'pv-piece') + '" style="left:' + x + '%;top:' + y + '%;transform:translate(-50%,-50%);width:2.4%;height:3.6%;border-radius:50%;background:radial-gradient(circle at 40% 35%,#f6c36b,#b5651d);border:1px solid #6b3a0e"></span>'; }
+      return h; } }, photos: [['/pics/braided-challah-sesame.webp', 'A braided challah with sesame seeds']], id: 'g3-frac3c', skill: 'I can see when a fraction is a whole number.', builds: 'Equal fractions', grower: { label: 'Challahs', slots: 40 }, screens: S }); });
 })();

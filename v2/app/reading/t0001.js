@@ -1,7 +1,7 @@
 /* v2/app/reading/t0001.js: Reading Grade 2, Review Room T-0001 (version 8) on the shared stage.
    MADE BY docs/v2-all/program/rr2stage.js from review-room/lessons/T-0001.json: do not edit here; change the Review Room file and run it again.
    Player: rd-room.js (seat RD-CORE). */
-RDR(Object.assign({}, {
+RDR(Object.assign({ code: 'RDG.RR0001.L02', game: { game: 'word-tower', skill: 'RDG.RR0001.L02' } }, {
  "id": "rd-t0001",
  "rr": "T-0001",
  "version": 8,

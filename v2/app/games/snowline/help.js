@@ -144,7 +144,9 @@
     if (k === 'oo') return '<div><b>' + esc(d[1]) + '</b>: oo like <b>' + esc(a) + '</b>.</div>';
     if (k === 'loud') return '<div><b>' + esc(d[1]) + '</b> means <b>' + esc(a) + '</b>. The loud part tells you which.</div>';
     if (k === 'oc') return '<div><b>' + esc(d[1]) + '</b> ' + (a === 'open' ? 'ends with a vowel, so it is open. The vowel says its name.' : 'ends with a consonant, so it is closed. The vowel is short.') + '</div>';
-    if (k === 'split' && String(d[1]).charAt(0) === '#') return '<div><b>' + esc(BEATS[a] || a) + '</b>: ' + esc(d[1].slice(1)) + (d[1] === '#1' ? ' beat' : ' beats') + '. Each beat has a vowel.</div>';
+    var BT = (WSL[it.lv] && WSL[it.lv].beats) || {};   /* G1R22 (WS1-CONNEC): the lesson's own parts, sun-set */
+    if (k === 'split' && BT[d[1]]) return '<div><b>' + esc(a) + '</b></div><div>' + esc(a.split('-').join(' + ') + ' = ' + d[1] + '. Each part has one vowel.') + '</div>';
+    if (k === 'split' && String(d[1]).charAt(0) === '#') return '<div><b>' + esc(BT[a] || BEATS[a] || a) + '</b>: ' + esc(d[1].slice(1)) + (d[1] === '#1' ? ' beat' : ' beats') + '. Each beat has a vowel.</div>';
     if (k === 'split') return '<div><b>' + esc(a) + '</b></div><div>' + esc(splitWhy(d[1], a)) + '</div>';
     if (k === 'sort') return safe(d[1], it.lv) ? '<div>' + soundLine(d[1]) + '</div>' : '';
     if (k === 'find') return safe(a, it.lv) ? '<div>' + soundLine(a) + '</div>' : '';   /* the miss card's heading already says 'nest has s, not sh.' */

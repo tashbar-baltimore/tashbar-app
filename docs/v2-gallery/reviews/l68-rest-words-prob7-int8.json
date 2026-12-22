@@ -1,0 +1,55 @@
+{
+ "reviewer": "fresh reviewer agent for seat L-45-MEAS (wrote neither lesson)",
+ "method": "Read the current prob7.js and int8.js. Grepped both files for event/outcome (prob7), rate (int8) and other grown-up words (probability, sample space, principal, compound, expected, annual, deposit, account). Traced every maker use in LEVELS, checkSet, mixed, the screens and reteach to see which strings a boy can reach. Read every reachable say/line/why/home/label string. Kept the rev7 scores; only 'words' changed.",
+ "lessons": {
+  "g6-math/prob7": {
+   "scores": {
+    "goal": 5,
+    "teaching": 4,
+    "progression": 4,
+    "thinking": 3,
+    "mistakes": 4,
+    "variety": 4,
+    "taught": 4,
+    "correct": 4,
+    "warm": 4,
+    "feel": 4,
+    "words": 4,
+    "answers": 5,
+    "pair": 4
+   },
+   "verdict": "PASS",
+   "must_fix": [],
+   "notes": [
+    "Fixed: the Today line (PV.run skill, line 224) is now 'I can find the chance of a pick, and count the pairs for two dreidels.'",
+    "'event' and 'outcome(s)' are now only in the header comment and in I.outs (lines 133-137, 'How many outcomes in all?'). I.outs is used nowhere: not in LEVELS (148-152), checkSet (153), the screens or reteach (165). A boy cannot reach it. It is dead code; the builder may delete it so it cannot come back.",
+    "Every other reachable line is plain: chance, winners ÷ all, parts, pairs, 'as likely as not', 'about how many'. No untaught grown-up word."
+   ]
+  },
+  "g7-math/int8": {
+   "scores": {
+    "goal": 5,
+    "teaching": 4,
+    "progression": 3,
+    "thinking": 4,
+    "mistakes": 4,
+    "variety": 4,
+    "taught": 4,
+    "correct": 5,
+    "warm": 4,
+    "feel": 4,
+    "words": 3,
+    "answers": 5,
+    "pair": 4
+   },
+   "verdict": "PASS",
+   "must_fix": [],
+   "notes": [
+    "Fixed: the at-home line (line 200) is now 'Ask a parent what percent a year a bank pays on savings.'",
+    "'rate' is now only in comments and in I.rate (lines 111-113, 'What rate did the bank pay?'). I.rate is used nowhere: not in LEVELS (131-135), checkSet (136), the screens or reteach (148). A boy cannot reach it. It is dead code; the builder may delete it.",
+    "'Interest', I, P, r and t are taught in teach1 ('Interest: the money the bank adds', 'r: the percent a year').",
+    "Words 3, not 4: 'account' is a boy-facing word never introduced; teach says 'the jar'. It appears in I.tot ('How much is in the account then?', line 109; in practice and the check) and in the Who's right? turn (line 186). It is an everyday word, not a method name, so it does not block. Suggest 'How much is in the jar then?' to match teach."
+   ]
+  }
+ }
+}

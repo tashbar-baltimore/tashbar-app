@@ -1,6 +1,6 @@
 /* v2/app/g0-math/more.js: Level K Math, Lesson 4: more and less, to 20 (MATH.NUM.L01.04; her "10-20+ kg math" book order: larger or smaller).
    I can find the biggest and the smallest number. Builds on Level K, Lesson 2 (after and before: later on the path is bigger).
-   Story: the snack stand; boxes of plums. Later on the number path = more. The mistake taught head-on: 12 is more than 9 (a full ten), even though 9 looks big.
+   Story: the K picnic (number rocks on the blanket and the rock path; was the snack stand). Later on the number path = more. The mistake taught head-on: 12 is more than 9 (a full ten), even though 9 looks big.
    Kinds: compare (3 numbers), pick with frames, who, tenf (+1 / -1 in the big moment). Big moment: five boxes, one more or one less. Shared pieces: g4.js, g1m.js, kworld.js.
    Seat MK-FIX (2026-12-22, S1 scene rule): the lesson lives in the K picnic world (kworld.js, like next and more10). Practice and check
    are acts on the blanket: number rocks lie on it; he taps the biggest or the smallest, or lines them up smallest first (K.order).
@@ -32,10 +32,11 @@
     t: trap, bm: function () { return boxes(true); }, bf: function () { return boxes(false); } };
   /* ROCKS: three number rocks on the blanket; he taps the biggest (most) or the smallest */
   var RQ = 5000, SPOT = [[.2, .42], [.5, .68], [.8, .42]];
-  var rocks = function (a, most) { var t = most ? Math.max.apply(null, a) : Math.min.apply(null, a);
+  if (!document.getElementById('kwbigcss')) { var cs = document.createElement('style'); cs.id = 'kwbigcss'; cs.textContent = '.kw-pc.kw-rock.kw-big i{font-size:clamp(16px,2.6vw,28px)}'; document.head.appendChild(cs); }
+  var rocks = function (a, most) { a = a.slice().sort(function () { return Math.random() - .5; }); var t = most ? Math.max.apply(null, a) : Math.min.apply(null, a);
     var it = { kind: 'kwrock', q: ++RQ, act: true, drawn: 1, n: String(t), say: most ? 'Tap the rock with the biggest number.' : 'Tap the rock with the smallest number.', short: (most ? 'big rock ' : 'small rock ') + a.join(' '), why: most ? whyB(a) : whyS(a) };
     it.draw = function (sc, head, finish) { PV.show(sc, head + STAGE.say(it.say) + '<div class="runline">Tap a rock.</div>');
-      K.draw({ boxes: [K.ONE], pieces: a.map(function (v, i) { return { x: K.ONE.x + SPOT[i][0] * K.ONE.w, y: K.ONE.y + SPOT[i][1] * K.ONE.h, src: '/pics/g1y-stone.webp', tag: v, tap: true, cls: 'kw-rock', w: 14 }; }) });
+      K.draw({ boxes: [K.ONE], pieces: a.map(function (v, i) { return { x: K.ONE.x + SPOT[i][0] * K.ONE.w, y: K.ONE.y + SPOT[i][1] * K.ONE.h, src: '/pics/g1y-stone.webp', tag: v, tap: true, cls: 'kw-rock kw-big', w: 14 }; }) });
       all('[data-kp]').forEach(function (b) { b.onclick = function () { var v = a[+b.dataset.kp]; finish(v === t, v, b, it.why); }; }); };
     it.auto = function (wrong) { var i = a.indexOf(t); if (wrong) i = (i + 1) % a.length; var b = document.querySelector('[data-kp="' + i + '"]'); if (b) b.click(); };
     return it; };
@@ -48,14 +49,14 @@
     { name: 'Level 2: the smallest number', n: 2, gen: function (k) { return [J.rs, J.rst][k](); } },
     { name: 'Level 3: line them up', n: 2, gen: function (k) { return [J.ord, J.rb][k](); } }
   ];
-  var checkSet = function () { return [J.rtr(), J.ord(), J.rst(), I.bf(), J.rbt(), J.rs()]; };   /* 5 of 6 on the blanket */
+  var checkSet = function () { return [J.rtr(), J.ord(), J.rst(), I.st(), J.rbt(), J.rs()]; };   /* 5 of 6 on the blanket */
   var S = [], box = { stars: 1 };
   S.push({ id: 'hook', sec: 'warm', label: 'The picnic', run: function (sc) {
     PV.show(sc, STAGE.say('Which number is <em>more</em>?') + '<div class="runline">17 comes later. 17 is more than 13.</div>');
     K.path({ base: 11, hits: [13, 17], duck: 17 }); PV.next('Let\'s look');
   } });
-  S.push({ id: 'hookb', sec: 'warm', label: 'The snack stand', run: function (sc) {
-    var it = boxes(true); it.pay = 'That box has the most!'; PV.ask(sc, it, 'learn', PV.go);
+  S.push({ id: 'hookb', sec: 'warm', label: 'The picnic', run: function (sc) {
+    var it = rocks([13, 17, 11], true); it.pay = '17 is the most!'; PV.ask(sc, it, 'learn', PV.go);
   } });
   S.push({ id: 'review1', sec: 'warm', label: 'Warm-up', run: function (sc) {
     PV.ask(sc, { kind: 'pad', n: 15, max: 2, say: 'Warm-up! What comes right after 14?', show: BG('14, ?'), short: 'after 14', why: 'After 14 comes <b>15</b>.' }, 'learn', PV.go); } });
@@ -86,14 +87,12 @@
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Which one do we say first when we count?', true]; PV.ask(sc, rocks([17, 14, 20], false), 'learn', PV.go); } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Which one has no full ten?', true]; PV.ask(sc, small3([13, 9, 17]), 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
-  /* five boxes: one more or one less plum */
-  var ORD = [[13, 1], [16, -1], [10, 1], [19, 1], [12, -1]], oi = 0;
-  S.push({ id: 'big', sec: 'build', label: 'Fill the boxes', run: function bigRun(sc) {
-    var o = ORD[oi], hd = G4.bigHead(PIC.cover, PIC.coverAlt, 'Five boxes for the stand.'); window.__big = { ask: true }; STAGE.item();
-    var it = o[1] > 0 ? G1M.add(o[0], 1, 'Box ' + (oi + 1) + ': put 1 more plum. How many?', '1 more than ' + o[0] + ' is <b>' + (o[0] + 1) + '</b>.')
-      : G1M.take(o[0], 1, 'Box ' + (oi + 1) + ': take 1 plum. How many?', '1 less than ' + o[0] + ' is <b>' + (o[0] - 1) + '</b>.');
-    it.cells = 20; it.pay = (o[0] + o[1]) + (o[1] > 0 ? ' is 1 more!' : ' is 1 less!');
-    PV.ask(sc, it, 'learn', function (ok) { if (!ok) { bigRun(sc); return; } PV.log.product.push({ who: 'Box ' + (oi + 1), slip: o[0] + (o[1] > 0 ? ' and 1 more: ' : ' take 1: ') + (o[0] + o[1]) }); oi++; if (oi < ORD.length) bigRun(sc); else PV.go(); }, hd);
+  /* five rows of rocks for the picnic path: he lines each row up, smallest first (a one-digit rock in most rows) */
+  var ROWS = [[12, 9, 15], [18, 6, 11], [14, 20, 3], [10, 16, 13], [7, 19, 17]], oi = 0;
+  S.push({ id: 'big', sec: 'build', label: 'Line up the rocks', run: function bigRun(sc) {
+    var row = ROWS[oi]; window.__big = { ask: true }; STAGE.item();
+    var it = K.order(row, { say: 'Row ' + (oi + 1) + ' of 5. Line up the rocks. Smallest first.' }); it.pay = 'Row ' + (oi + 1) + ' is in order!';
+    PV.ask(sc, it, 'learn', function (ok) { if (!ok) { bigRun(sc); return; } PV.log.product.push({ who: 'Row ' + (oi + 1), slip: row.slice().sort(function (x, y) { return x - y; }).join(', ') }); oi++; if (oi < ROWS.length) bigRun(sc); else PV.go(); });
   } });
   S.push({ id: 'oops', sec: 'build', label: 'What went wrong?', run: function (sc) {
     PV.ask(sc, { kind: 'pick', say: 'Eli picked the biggest. What went wrong?', show: BG('7, 15, 10') + G4.oopsShow(PIC.eli, 'Eli', '7'),
@@ -112,7 +111,7 @@
     ]);
   } });
   G4.checkScreen(S, checkSet, box);
-  G4.done(S, { say: 'I can find the <em>biggest</em> and the <em>smallest</em>!', pic: PIC.end, alt: PIC.endAlt, title: 'The snack stand', home: 'Which is more: 13 apples or 9 apples?' }, box);
+  G4.done(S, { say: 'I can find the <em>biggest</em> and the <em>smallest</em>!', pic: K.SCENE.pic, alt: K.SCENE.alt, title: 'The picnic', home: 'Which is more: 13 apples or 9 apples?' }, box);
   /* TEACH IT AGAIN, ANOTHER WAY (F3): count along the rocks; the number you say later is more */
   var reteach = function (sc, back) { var g = K.again(back);
     K.watch(sc, 'Let\'s count to find out.', [
@@ -123,5 +122,5 @@
       PV.ask(sc, rocks([9, 12, 6], true), 'learn', g.back);
     });
   };
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, scene: K.SCENE, reteach: reteach, game: { game: 'yard', skill: 'MATH.NUM.L01.04' }, photos: [[PIC.scene, PIC.alt], [PIC.cover, PIC.coverAlt]], id: 'g0-more', skill: 'I can find the biggest and the smallest number.', builds: 'Level K, Lesson 2: after and before', grower: { label: 'Rocks', slots: 40 }, hear: true, screens: S }); });
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, scene: K.SCENE, reteach: reteach, game: { game: 'yard', skill: 'MATH.NUM.L01.04' }, photos: [[K.SCENE.pic, K.SCENE.alt]], id: 'g0-more', skill: 'I can find the biggest and the smallest number.', builds: 'Level K, Lesson 2: after and before', grower: { label: 'Rocks', slots: 40 }, hear: true, screens: S }); });
 })();

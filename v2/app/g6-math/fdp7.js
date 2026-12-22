@@ -72,7 +72,7 @@
         for (var i = 0; i < 100; i++) h += '<rect data-hq="' + (i + 1) + '" x="' + (i % 10) * c + '" y="' + Math.floor(i / 10) * c + '" width="' + c + '" height="' + c + '" fill="' + (i < k ? '#e8a33a' : o.part && Math.floor(i / o.part) % 2 ? 'rgba(214,232,250,.95)' : 'rgba(255,250,240,.93)') + '" stroke="#7a5a2a" stroke-width="' + ((i % 10) === 9 ? 1 : 1) + '" style="cursor:pointer"/>';
         for (var r = 1; r < 10; r++) h += '<line x1="0" y1="' + r * c + '" x2="200" y2="' + r * c + '" stroke="#7a5a2a" stroke-width="' + (r === 5 ? 2.2 : 1) + '" pointer-events="none"/>';
         var el = $1('#pvspots'); if (el) el.innerHTML = '<div style="position:absolute;left:' + GB[0] + '%;top:' + GB[1] + '%;width:' + (GB[2] - GB[0]) + '%;height:' + (GB[3] - GB[1]) + '%;box-shadow:0 4px 12px rgba(40,25,5,.45)">' + h + '</svg></div>';
-        $1('#rl').textContent = o.part ? Math.floor(k / o.part) + (Math.floor(k / o.part) === 1 ? ' part' : ' parts') + (k % o.part ? ' and ' + (k % o.part) + ' more squares' : '') : k + ' of 100';
+        var np = o.part ? Math.floor(k / o.part) : 0, ex = o.part ? k % o.part : k; $1('#rl').textContent = !o.part ? k + ' of 100' : np ? np + (np === 1 ? ' part' : ' parts') + (ex ? ' and ' + ex + (ex === 1 ? ' more square' : ' more squares') : '') : ex + (ex === 1 ? ' square' : ' squares');
         document.querySelectorAll('[data-hq]').forEach(function (q) { q.onclick = function () { var v = +q.dataset.hq; k = v === k ? v - 1 : v; STAGE.tone([[420 + k * 4, .04, .06, 'sine']]); show(); }; }); };
       $1('#hck').onclick = function () { if (!k) { PV.info('Tap a square to fill up to it.'); return; } finish(k === o.p, k + ' of 100', $1('#hck'), it.why); };
       show(); };
@@ -81,8 +81,8 @@
   var rows = function (p) { var r = Math.floor(p / 10), e = p % 10; return r ? r + (r === 1 ? ' row' : ' rows') + (e ? ' and ' + e + ' more' : '') : e + ' squares'; };
   var A = {
     /* a fraction: make it hundredths, then shade it */
-    f2p: function () { var f = FR(), k = 100 / f.b, w = PV.pick(['Shimi', 'Avi', 'Moshe', 'Dovid']);
-      return hund({ p: f.p, part: f.b <= 10 ? k : 0, say: 'Shade ' + f.a + '/' + f.b + ' of the grid.', show: '<div class="tstory">' + w + ' gives ' + f.a + '/' + f.b + ' of his 100 coins. One square is one coin.' + (f.b <= 10 ? ' The colors show ' + f.b + ' equal parts.' : '') + '</div>', short: 'shade ' + f.a + '/' + f.b,
+    f2p: function (plain) { var f = FR(), k = 100 / f.b, cut = !plain && f.b <= 10, w = PV.pick(['Shimi', 'Avi', 'Moshe', 'Dovid']);
+      return hund({ p: f.p, part: cut ? k : 0, say: 'Shade ' + f.a + '/' + f.b + ' of the grid.', show: '<div class="tstory">' + w + ' gives ' + f.a + '/' + f.b + ' of his 100 coins. One square is one coin.' + (cut ? ' The colors show ' + f.b + ' equal parts.' : '') + '</div>', short: 'shade ' + f.a + '/' + f.b,
         why: 'Times ' + k + ' on top and bottom: ' + f.a + '/' + f.b + ' = ' + f.p + '/100. Shade ' + rows(f.p) + ': <b>' + f.p + '%</b>.' }); },
     /* a decimal: hundredths, then shade it (0.5 is 50, not 5) */
     d2p: function () { var p = [R(11, 99), R(1, 9) * 10, R(1, 9)][R(0, 2)];
@@ -104,7 +104,7 @@
     { name: 'Level 2: back and forth', n: 6, gen: function (k) { return [I.p2d, A.d2p, I.p2f, A.f2p, A.order, A.d2p][k](); } },
     { name: 'Level 3: compare them', n: 6, gen: function (k) { return [A.order, A.maaser, I.p2f, A.order, A.f2p, A.maaser][k](); } }
   ];
-  var checkSet = function () { return [A.f2p(), A.d2p(), I.p2d(), I.p2f(), A.order(), I.grid()]; };
+  var checkSet = function () { return [A.f2p(1), A.d2p(), I.p2d(), I.p2f(), A.order(), I.grid()]; };
   var S = [], box = { stars: 1 };
   S.push({ id: 'hook', sec: 'warm', label: 'Matanos l\'evyonim', run: function (sc) {
     PV.show(sc, STAGE.say('Who gave the <em>biggest part</em>?') + '<div class="scene"><img src="' + PIC.scene + '" alt="' + PIC.alt + '"><div class="side">' +

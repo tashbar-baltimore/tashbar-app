@@ -1,0 +1,150 @@
+{
+ "batch": "GRAMMAR G5-TAIL re-review at commit 60979426d (g5-29..g5-34; Switch Yard HV5, LK5, IR5, AN5, DQ5; Case Files G531)",
+ "reviewer": "independent fresh reviewer agent 2 (built none of these)",
+ "date": "2026-12-22",
+ "kind": "lesson review",
+ "how": "Checked every finding in grammar-g5-tail-fresh1.json against the current files and git show 60979426d, then read every item of all six lessons (hook, hookb, warm, teach with highlight indices, we, L1-L3, big, oops, mixed, check) and all 90 Switch Yard items and 20 Case Files G531 items for a wrong or doubly-right answer. Did not play in a browser.",
+ "fresh1_findings": "All fresh1 wrong-answer findings are fixed (g5-29 seen removed, will have taught, phrase ask, before-we-woke; g5-30 lone feel/look removed; g5-31 chapter, magazine, Bright Flame brand, 3-word tap; g5-33 two unclear items replaced; g5-34 pointing-or-asking ask). Not fixed, only partly: g5-30 big moment is still tile ordering (one verb tile fits); g5-31 lower-case brand taps still do not say how far the brand runs (only we #2 has a hint); g5-31 we #4 vs the Who's right before it (short story vs chapter) unchanged; g5-34 teach screen 3 second step shows What/Which text while highlighting Who.",
+ "lessons": {
+  "grammar/g5-29": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "notes": "Every answer right and single. will have now taught and practised (teach 4, L3 build, check #10, HV5). No lone has seen/saw clash. Mild: Level 3 title says only had first."
+  },
+  "grammar/g5-30": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 3,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "notes": "All taps now list only true links or true actions. Big moment still weak: the tiles allow one verb, so it is ordering, not choosing (score 3). Fix if time: let him pick the verb first."
+  },
+  "grammar/g5-31": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 3,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 3
+   },
+   "overall": 4,
+   "verdict": "Pass with small fix",
+   "ready": "Ready after one-line hints",
+   "wrong_answers": [
+    "Brand taps: L3 'zeidy uses sea breeze soap.', L3 'we packed sunny day juice.', check 'we bought shine bright crayons.', check 'nosson likes crunchy oats cereal.', big step 4 'we bought bright flame oil.': nothing says where the brand ends, so a boy could defend Soap/Oil/Juice capitalised or only the first brand word. Fix: add the brand to the hint, e.g. hint 'The brand is Sea Breeze.'"
+   ],
+   "notes": "Titles, chapter, magazine and Bright Flame fixes all landed. Only residual is the brand extent on lower-case taps."
+  },
+  "grammar/g5-32": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "notes": "Past vs third form right everywhere; bridge line now in teach 3; Bright Flame fixed in mixed #1. No build has another order."
+  },
+  "grammar/g5-33": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "notes": "Both ambiguous clear/not-clear items replaced; every pronoun tap lists all pronouns. Big step 4 and L3 models are good."
+  },
+  "grammar/g5-34": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 3,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 3,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 3,
+   "verdict": "Fix small first",
+   "ready": "Ready after the Who/What fix",
+   "wrong_answers": [
+    "L2 #2 sort 'Who or what?' (___ is in the box?, ___ fell behind the radiator?) and check #6 sort (___ is under the desk?, ___ is in the drawer?, ___ rang the bell?, ___ opened the door?): no (a person)/(a thing) note, and both words fit ('Who is under the desk?', 'What rang the bell?', 'Who fell behind the radiator?'). Fix: add (a thing) or (a person) to each card, as the picks and the Switch Yard items already do."
+   ],
+   "notes": "Pointing items and taps are now right. Teach 3 step 2 highlights Who while the line is about What and Which; point the highlight at the new line or give it its own screen."
+  }
+ },
+ "games": {
+  "switch-yard HV5, LK5, IR5, AN5, DQ5": "All 90 items checked: single answer, other lever wrong. HV5 will have item added and right. DQ5 'fell behind the radiator? (a thing)' carries its hint.",
+  "case G531": "All 20 items right and single; Glow Lamp replaced by Bright Flame in items 16 and 20. Spot items with 'No mistake' are correct."
+ }
+}
