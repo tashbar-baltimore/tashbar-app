@@ -36,7 +36,7 @@
      say, show, n, why, done: what the number reads at the end }. Every first-try right answer adds a planet in the sky. */
   var $ = function (q) { return document.querySelector(q); };
   var pointAct = function (o) { var L = o.dg.length;
-    var it = { kind: 'point', act: true, drawn: 1, ans: o.at, say: o.say, show: o.show, short: o.short, n: o.n, pay: o.pay, why: o.why };
+    var it = { kind: 'point', act: true, drawn: 1, ans: o.at, say: o.say, show: o.show, short: o.short, n: o.n, pay: o.pay, why: o.why, k: o.k, out: o.out, c: o.c };
     var read = function (p) { var a = o.dg.slice(0, p).join(''), b = o.dg.slice(p).join(''); return b ? a + '.' + b : a; };
     it.draw = function (sc, head, finish, quiet) { var p = o.p0;
       PV.show(sc, head + STAGE.say(it.say) + (it.show || '') + '<p class="tf-cue">Move the point.</p><div class="runline" id="ptl"></div><div class="hopbtns"><button class="trade" id="ptL" aria-label="move the point left">◀</button><button class="trade" id="ptR" aria-label="move the point right">▶</button><button class="trade" id="ptk">Check</button></div>');
@@ -55,9 +55,11 @@
   var zeros = function (n) { var a = []; for (var i = 0; i < n; i++) a.push('0'); return a; };
   var I = {
     /* scientific notation by moving the point (small: below 1) */
-    pointSci: function (small) { var dg = DG(), k = small ? -R(2, 5) : R(3, 8), d = dg.split(''), D, p0, at;
+    pointSci: function (small) { var it = I.pointSci0(small); it.then = { kind: 'pad', n: it.k, max: 2, neg: true, say: 'Now write the power of 10.', show: Bs(it.out + ' = ' + it.c + ' × 10' + SQ), short: 'sci pow ' + it.out,
+        why: 'The point moved ' + Math.abs(it.k) + ' places ' + (it.k > 0 ? 'left' : 'right') + ': <b>' + sg(it.k) + '</b>.' }; return it; },   /* REV-M8: he writes the power himself; the point alone is not the answer */
+    pointSci0: function (small) { var dg = DG(), k = small ? -R(2, 5) : R(3, 8), d = dg.split(''), D, p0, at;
       if (k > 0) { D = d.concat(zeros(k + 1 - d.length)); p0 = D.length; at = 1; } else { D = zeros(-k).concat(d); p0 = 1; at = -k + 1; }
-      return pointAct({ dg: D, p0: p0, at: at, say: 'Make a number from 1 up to 10.', show: Bs(OUT(dg, k) + ' = ' + C(dg) + ' × 10' + SQ), short: 'point sci ' + OUT(dg, k), n: C(dg) + ' × 10' + SUP(k), pay: '× 10' + SUP(k) + '!',
+      return pointAct({ dg: D, p0: p0, at: at, say: 'Make a number from 1 up to 10.', show: Bs(OUT(dg, k) + ' = ' + C(dg) + ' × 10' + SQ), short: 'point sci ' + OUT(dg, k), n: C(dg) + ' × 10' + SUP(k), k: k, out: OUT(dg, k), c: C(dg), pay: '× 10' + SUP(k) + '!',
         why: 'The point goes after the first digit: ' + C(dg) + '. It moved ' + Math.abs(k) + ' places ' + (k > 0 ? 'left' : 'right') + ', so the power is <b>' + sg(k) + '</b>: ' + C(dg) + ' × 10' + SUP(k) + '.' }); },
     /* written out by moving the point (c: 1 for 10 below zero) */
     pointStd: function (c0, k0) { var c = c0 || R(2, 9), k = k0 || PV.pick([2, 3, 4, -1, -2]), D, p0, at, out = OUT(String(c), k).replace(/,/g, '');
