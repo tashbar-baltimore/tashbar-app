@@ -296,7 +296,7 @@
   }
   /* ZOOM AND TRICKS (docs/v2-all/ZOOM-AND-TRICKS.md): a quick right first try makes the kart fly for a moment and he does a trick;
      never the same trick twice in a row; no money for speed; a miss never gets one */
-  var TRICKS = [['fc-t-hop', 'Hop!'], ['fc-t-spin', 'Spin!'], ['fc-t-flip', 'Flip!'], ['fc-t-wiggle', 'Wheelie!'], ['fc-t-jump', 'Big air!']], lastTrick = -1;
+  var TRICKS = [['fc-t-hop', 'Hop!'], ['fc-t-spin', 'Spin!'], ['fc-t-flip', 'Flip!'], ['fc-t-wiggle', 'Wheelie!'], ['fc-t-jump', 'Jump!']], lastTrick = -1;
   function trick(big) {
     var n; do { n = Math.floor(Math.random() * TRICKS.length); } while (n === lastTrick); lastTrick = n;
     var t = TRICKS[n], el = cart.boy; el.classList.remove.apply(el.classList, TRICKS.map(function (x) { return x[0]; })); void el.offsetWidth; el.classList.add(t[0]);
