@@ -31,7 +31,7 @@ var CH = [
   'In another town, the wells dried up. Rabbi Pinchas asked, “Are you careful with maaser?” They were not. They promised to keep maaser. The wells filled up again.'
 ];
 var NS = { title: 'The Bridge Test', pic: '/pics/g4-bridge-c4.webp', alt: 'In a basement workshop a craft-stick bridge snaps at one end and sand sprays across the floor from the tipped bucket as the boys stare',
-  text: 'Their teacher gave the boys a job: build a bridge out of craft sticks. It must hold a bucket of sand. Binyamin and Avrumi worked in the basement all week. Avrumi glued the sticks together. On Thursday they hung the red bucket and poured in the sand. Crack! One end of the bridge snapped. Sand sprayed across the floor. Everyone stared in shock. \u201cIt was too weak at the end,\u201d said Binyamin. \u201cNext time we will add more sticks.\u201d' };
+  text: 'Their teacher gave the boys a job: build a bridge out of craft sticks. It must hold a bucket of sand. Binyamin and Avrumi worked in the basement all week. Avrumi glued the sticks together. On Thursday they hung the bucket and poured in the sand. Crack! One end of the bridge snapped. Sand sprayed across the floor. Everyone stared in shock. \u201cIt was too weak at the end,\u201d said Binyamin. \u201cNext time we will add more sticks.\u201d' };
 RDU({
   pages: CH, pics: ['/pics/golden-barley-field-close.webp','/pics/golden-barley-field-close.webp','/pics/grain-spilling-from-sack.webp','/pics/grain-spilling-from-sack.webp','/pics/px-mice.webp','/pics/px-mice.webp','/pics/deep-empty-pit-looking-down.webp','/pics/deep-empty-pit-looking-down.webp'],
   alts: ['Ripe golden grain growing in a field', 'Ripe golden grain growing in a field', 'Grain in an open white sack and on a wooden floor', 'Grain in an open white sack and on a wooden floor', 'Three small white mice, drawing', 'Three small white mice, drawing', 'Looking down into a deep, round pit lined with stones', 'Looking down into a deep, round pit lined with stones'],
@@ -115,12 +115,12 @@ RDU({
   check: [
     P('What was the bridge made of?', NS.text, ['craft sticks', 'big stones and sand', 'red bricks'], 0, 'The job: <b>build a bridge out of craft sticks</b>.'),
     P('What did the bridge have to hold?', NS.text, ['a bucket of sand', 'all the boys in the class', 'a big pile of books'], 0, 'It says: <b>It must hold a bucket of sand.</b>'),
-    P('Where did the boys build it? Prove it.', NS.text, ['in the basement', 'in the shul yard', 'in Mr. Halpern\'s car'], 0, 'It says: <b>Binyamin and Avrumi worked in the basement all week.</b>'),
+    P('Where did the boys build it? Prove it.', NS.text, ['in the basement', 'in the shul yard', 'in their teacher\'s car'], 0, 'It says: <b>Binyamin and Avrumi worked in the basement all week.</b>'),
     P('Who glued the sticks? Prove it.', NS.text, ['Avrumi', 'their teacher', 'Yehuda'], 0, 'It says: <b>Avrumi glued the sticks together.</b>'),
-    P('When did they test the bridge?', NS.text, ['on Thursday', 'on Shabbos', 'the next year'], 0, 'It says: <b>On Thursday they hung the red bucket and poured in the sand.</b>'),
-    P('The bridge did not pass. Prove it.', NS.text, ['One end snapped.', 'It held all the sand.', 'The boys cheered and clapped.'], 0, 'It says: <b>One end of the bridge snapped.</b>'),
+    P('When did they test the bridge?', NS.text, ['on Thursday', 'on Shabbos', 'the next year'], 0, 'It says: <b>On Thursday they hung the bucket and poured in the sand.</b>'),
+    P('The bridge did not pass. Prove it.', NS.text, ['One end snapped.', 'It held all the sand.', 'The boys cheered and clapped.'], 0, 'It says: <b>One end of the bridge snapped.</b>', { also: [5] }),
     P('The test made a mess. Prove it.', NS.text, ['Sand sprayed across the floor.', 'The boys ate cake.', 'The glue dried fast.'], 0, 'It says: <b>Sand sprayed across the floor.</b>'),
-    P('Nobody expected it to break. Prove it.', NS.text, ['Everyone stared in shock.', 'Mr. Halpern went home early.', 'Avrumi laughed and ran upstairs.'], 0, 'They were shocked: <b>Everyone stared in shock.</b>'),
+    P('Nobody expected it to break. Prove it.', NS.text, ['Everyone stared in shock.', 'Their teacher went home early.', 'Avrumi laughed and ran upstairs.'], 0, 'They were shocked: <b>Everyone stared in shock.</b>'),
     P('What went wrong, says Binyamin?', NS.text, ['It was too weak at the end.', 'The sand was much too wet.', 'The bucket had a hole.'], 0, 'He says: <b>\u201cIt was too weak at the end,\u201d said Binyamin.</b>'),
     P('What is their plan for next time?', NS.text, ['add more sticks', 'use a much smaller bucket', 'give up on bridges'], 0, 'He says: <b>\u201cNext time we will add more sticks.\u201d</b>'),
     W(RT, CH[5] + ' What did Rabbi Pinchas do?', ['Naftali', 'He called the mice. It says: He summoned all the mice.'], ['Yehuda', 'He set a trap. Mice go in traps.'], 0, 'Naftali points to the words: <b>He summoned all the mice.</b>', { c: ['Avrumi', 'He ran away. Mice are scary.'] }),
