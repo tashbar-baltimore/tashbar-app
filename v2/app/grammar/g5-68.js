@@ -32,7 +32,7 @@ GRU({
     'Rabbi Feldman gave the box to Dovid.': 'the ask is to fix the line: both boys stay'
   },
   photos: [['/pics/core-c45-b1-ch5.webp', 'Rabbi Feldman stands by his desk beside the silver box'], ['/pics/core-c45-b1-ch9b.webp', 'Rabbi Feldman and the six boys lean in, delighted']],
-  hook: { label: 'I or me?', title: '<em>for Dovid and I</em> or <em>for Dovid and me</em>?',
+  hook: { label: 'I or me?', title: '<em>Dovid and I</em> or <em>Dovid and me</em>?',
     pic: '/pics/core-c45-b1-ch9b.webp', alt: 'Rabbi Feldman and the six boys lean in, delighted',
     pair: [{ text: 'The prize is for Dovid and I.' }, { text: 'The prize is for Dovid and <b>me</b>.' }], point: 'Take Dovid out: "for me." So <b>me</b> is right.',
     lines: ['The prize is for Dovid and I.', 'The prize is for Dovid and <b>me</b>.'] },
