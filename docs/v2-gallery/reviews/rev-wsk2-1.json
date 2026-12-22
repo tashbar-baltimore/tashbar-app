@@ -1,0 +1,713 @@
+{
+ "batch": "REV-WSK2: WSK-VERIFY-WSK-GAME, the 26 Kindergarten reading lessons k-read r21..r46 and their K ABC game halves (Units 5, 6, 7)",
+ "reviewer": "fresh (seat REV-WSK2, session_01TScHB33Gda9LZuUuXsHv2o; built none of these: WSK-GAME session_01A6aeygSZto6YdcXGwuEEKf / KREAD-FEEL / KREAD-FIX, maker kr-unit.js and mk.js)",
+ "date": "2026-12-22",
+ "kind": "lesson",
+ "look": "Built v2 locally and played every lesson to Done as a made-up boy (robot v2/tests/g2-math-pv.js, G2ONLY=k-read/r21..r46) at 1366x768 and 390x844, with misses so set B and Look again show; screenshots (G2SHOTS) of each distinct screen, looked at on contact sheets (about one in three or four per lesson) and at full size where in doubt: 52 plays, 0 fails. Fixed lessons played again with screenshots and looked at (r14 r21 r25 r37 r41 r44 r46). Final re-play on the current files: r21-r33 26 plays 0 fails, r34-r46 26 plays 0 fails (rules audit with it). Game halves: K ABC robots k-abc-unit5, unit6, unit7 (27 games, real mouse, both sizes) 0 fails, again after the game fixes; round screenshots of every game looked at on contact sheets; the fixed games (Story Path, Fix the Story, Peek-a-Boo u and v) re-shot and looked at at both sizes. Not looked at on the preview site.",
+ "how": "Screens looked at on contact sheets, about one screen in three or four of each lesson (every lesson at 390; r21 also at 1366), and at full size where a sheet showed a doubt; robot screenshots from local builds of v2, not the preview site; lesson table v2/app/k-read/mk.js read for every rung (words, home lines, warm-ups); each fault traced to kr-unit.js or mk.js and fixed there; the fixed lessons played again with screenshots and looked at; then all 26 played again at both sizes with the rules audit.",
+ "summary": "26 of 26 pass, 0 wrong answers, no score below 4. 8 faults fixed by this seat (10 must entries across the lessons; kr-unit.js, mk.js, K ABC u7.js and hunts.js). The 27 K ABC games of Units 5-7 play to the end at both sizes (robot k-abc-unit5/6/7: 0 fails, run again after the game fixes); their round screenshots were looked at on contact sheets (Unit 5 at 1366, Units 6 and 7 at 390) and the fixed games at both sizes.",
+ "lessons": {
+  "k-read/r21": {
+   "reviewer": "fresh (seat REV-WSK2, session_01TScHB33Gda9LZuUuXsHv2o; built none of these: WSK-GAME session_01A6aeygSZto6YdcXGwuEEKf / KREAD-FEEL / KREAD-FIX, maker kr-unit.js and mk.js)",
+   "date": "2026-12-22",
+   "kind": "lesson",
+   "scores": {
+    "skill": 5,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "mistakes": 4,
+    "check": 4,
+    "pictures": 4,
+    "words": 4,
+    "feel": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready (after a person look)",
+   "wrong_answers": [],
+   "notes": "Letter lesson for u: find the picture that starts with it, look closely at the letter shape, build and read words with it on the scene sign.",
+   "must_fix": [
+    "Look again: umbrella starts like umbrella: this letter. FIXED: umbrella starts with this letter: u."
+   ],
+   "should_fix": [
+    "The 11 letter lessons r21-r31 use the same few task kinds in the same order; the games differ, the lessons feel alike. Vary one task per lesson (for example a picture hunt on the scene)."
+   ]
+  },
+  "k-read/r22": {
+   "reviewer": "fresh (seat REV-WSK2, session_01TScHB33Gda9LZuUuXsHv2o; built none of these: WSK-GAME session_01A6aeygSZto6YdcXGwuEEKf / KREAD-FEEL / KREAD-FIX, maker kr-unit.js and mk.js)",
+   "date": "2026-12-22",
+   "kind": "lesson",
+   "scores": {
+    "skill": 5,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "mistakes": 4,
+    "check": 4,
+    "pictures": 4,
+    "words": 4,
+    "feel": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready (after a person look)",
+   "wrong_answers": [],
+   "notes": "Letter lesson for r: find the picture that starts with it, look closely at the letter shape, build and read words with it on the scene sign.",
+   "must_fix": [],
+   "should_fix": [
+    "The 11 letter lessons r21-r31 use the same few task kinds in the same order; the games differ, the lessons feel alike. Vary one task per lesson (for example a picture hunt on the scene)."
+   ]
+  },
+  "k-read/r23": {
+   "reviewer": "fresh (seat REV-WSK2, session_01TScHB33Gda9LZuUuXsHv2o; built none of these: WSK-GAME session_01A6aeygSZto6YdcXGwuEEKf / KREAD-FEEL / KREAD-FIX, maker kr-unit.js and mk.js)",
+   "date": "2026-12-22",
+   "kind": "lesson",
+   "scores": {
+    "skill": 5,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "mistakes": 4,
+    "check": 4,
+    "pictures": 4,
+    "words": 4,
+    "feel": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready (after a person look)",
+   "wrong_answers": [],
+   "notes": "Letter lesson for h: find the picture that starts with it, look closely at the letter shape, build and read words with it on the scene sign.",
+   "must_fix": [],
+   "should_fix": [
+    "The 11 letter lessons r21-r31 use the same few task kinds in the same order; the games differ, the lessons feel alike. Vary one task per lesson (for example a picture hunt on the scene)."
+   ]
+  },
+  "k-read/r24": {
+   "reviewer": "fresh (seat REV-WSK2, session_01TScHB33Gda9LZuUuXsHv2o; built none of these: WSK-GAME session_01A6aeygSZto6YdcXGwuEEKf / KREAD-FEEL / KREAD-FIX, maker kr-unit.js and mk.js)",
+   "date": "2026-12-22",
+   "kind": "lesson",
+   "scores": {
+    "skill": 5,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "mistakes": 4,
+    "check": 4,
+    "pictures": 4,
+    "words": 4,
+    "feel": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready (after a person look)",
+   "wrong_answers": [],
+   "notes": "Letter lesson for b: find the picture that starts with it, look closely at the letter shape, build and read words with it on the scene sign.",
+   "must_fix": [],
+   "should_fix": [
+    "The 11 letter lessons r21-r31 use the same few task kinds in the same order; the games differ, the lessons feel alike. Vary one task per lesson (for example a picture hunt on the scene)."
+   ]
+  },
+  "k-read/r25": {
+   "reviewer": "fresh (seat REV-WSK2, session_01TScHB33Gda9LZuUuXsHv2o; built none of these: WSK-GAME session_01A6aeygSZto6YdcXGwuEEKf / KREAD-FEEL / KREAD-FIX, maker kr-unit.js and mk.js)",
+   "date": "2026-12-22",
+   "kind": "lesson",
+   "scores": {
+    "skill": 5,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "mistakes": 4,
+    "check": 4,
+    "pictures": 4,
+    "words": 4,
+    "feel": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready (after a person look)",
+   "wrong_answers": [],
+   "notes": "Letter lesson for f: find the picture that starts with it, look closely at the letter shape, build and read words with it on the scene sign.",
+   "must_fix": [],
+   "should_fix": [
+    "The 11 letter lessons r21-r31 use the same few task kinds in the same order; the games differ, the lessons feel alike. Vary one task per lesson (for example a picture hunt on the scene)."
+   ]
+  },
+  "k-read/r26": {
+   "reviewer": "fresh (seat REV-WSK2, session_01TScHB33Gda9LZuUuXsHv2o; built none of these: WSK-GAME session_01A6aeygSZto6YdcXGwuEEKf / KREAD-FEEL / KREAD-FIX, maker kr-unit.js and mk.js)",
+   "date": "2026-12-22",
+   "kind": "lesson",
+   "scores": {
+    "skill": 5,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "mistakes": 4,
+    "check": 4,
+    "pictures": 4,
+    "words": 4,
+    "feel": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready (after a person look)",
+   "wrong_answers": [],
+   "notes": "Letter lesson for l: find the picture that starts with it, look closely at the letter shape, build and read words with it on the scene sign.",
+   "must_fix": [],
+   "should_fix": [
+    "The 11 letter lessons r21-r31 use the same few task kinds in the same order; the games differ, the lessons feel alike. Vary one task per lesson (for example a picture hunt on the scene)."
+   ]
+  },
+  "k-read/r27": {
+   "reviewer": "fresh (seat REV-WSK2, session_01TScHB33Gda9LZuUuXsHv2o; built none of these: WSK-GAME session_01A6aeygSZto6YdcXGwuEEKf / KREAD-FEEL / KREAD-FIX, maker kr-unit.js and mk.js)",
+   "date": "2026-12-22",
+   "kind": "lesson",
+   "scores": {
+    "skill": 5,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "mistakes": 4,
+    "check": 4,
+    "pictures": 4,
+    "words": 4,
+    "feel": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready (after a person look)",
+   "wrong_answers": [],
+   "notes": "Letter lesson for j: find the picture that starts with it, look closely at the letter shape, build and read words with it on the scene sign.",
+   "must_fix": [],
+   "should_fix": [
+    "The 11 letter lessons r21-r31 use the same few task kinds in the same order; the games differ, the lessons feel alike. Vary one task per lesson (for example a picture hunt on the scene)."
+   ]
+  },
+  "k-read/r28": {
+   "reviewer": "fresh (seat REV-WSK2, session_01TScHB33Gda9LZuUuXsHv2o; built none of these: WSK-GAME session_01A6aeygSZto6YdcXGwuEEKf / KREAD-FEEL / KREAD-FIX, maker kr-unit.js and mk.js)",
+   "date": "2026-12-22",
+   "kind": "lesson",
+   "scores": {
+    "skill": 5,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "mistakes": 4,
+    "check": 4,
+    "pictures": 4,
+    "words": 4,
+    "feel": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready (after a person look)",
+   "wrong_answers": [],
+   "notes": "Letter lesson for v: find the picture that starts with it, look closely at the letter shape, build and read words with it on the scene sign.",
+   "must_fix": [
+    "K ABC Peek-a-Boo (v-hunt, and u-hunt): the van and its letter sign stood at the edge and the v was cut off, at 390 and at 1366 (where it also sat over the last bush). FIXED in hunts.js: above the bushes."
+   ],
+   "should_fix": [
+    "The 11 letter lessons r21-r31 use the same few task kinds in the same order; the games differ, the lessons feel alike. Vary one task per lesson (for example a picture hunt on the scene)."
+   ]
+  },
+  "k-read/r29": {
+   "reviewer": "fresh (seat REV-WSK2, session_01TScHB33Gda9LZuUuXsHv2o; built none of these: WSK-GAME session_01A6aeygSZto6YdcXGwuEEKf / KREAD-FEEL / KREAD-FIX, maker kr-unit.js and mk.js)",
+   "date": "2026-12-22",
+   "kind": "lesson",
+   "scores": {
+    "skill": 5,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "mistakes": 4,
+    "check": 4,
+    "pictures": 4,
+    "words": 4,
+    "feel": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready (after a person look)",
+   "wrong_answers": [],
+   "notes": "Letter lesson for w: find the picture that starts with it, look closely at the letter shape, build and read words with it on the scene sign.",
+   "must_fix": [],
+   "should_fix": [
+    "The 11 letter lessons r21-r31 use the same few task kinds in the same order; the games differ, the lessons feel alike. Vary one task per lesson (for example a picture hunt on the scene)."
+   ]
+  },
+  "k-read/r30": {
+   "reviewer": "fresh (seat REV-WSK2, session_01TScHB33Gda9LZuUuXsHv2o; built none of these: WSK-GAME session_01A6aeygSZto6YdcXGwuEEKf / KREAD-FEEL / KREAD-FIX, maker kr-unit.js and mk.js)",
+   "date": "2026-12-22",
+   "kind": "lesson",
+   "scores": {
+    "skill": 5,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "mistakes": 4,
+    "check": 4,
+    "pictures": 4,
+    "words": 4,
+    "feel": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready (after a person look)",
+   "wrong_answers": [],
+   "notes": "Letter lesson for y: find the picture that starts with it, look closely at the letter shape, build and read words with it on the scene sign.",
+   "must_fix": [],
+   "should_fix": [
+    "The 11 letter lessons r21-r31 use the same few task kinds in the same order; the games differ, the lessons feel alike. Vary one task per lesson (for example a picture hunt on the scene)."
+   ]
+  },
+  "k-read/r31": {
+   "reviewer": "fresh (seat REV-WSK2, session_01TScHB33Gda9LZuUuXsHv2o; built none of these: WSK-GAME session_01A6aeygSZto6YdcXGwuEEKf / KREAD-FEEL / KREAD-FIX, maker kr-unit.js and mk.js)",
+   "date": "2026-12-22",
+   "kind": "lesson",
+   "scores": {
+    "skill": 5,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "mistakes": 4,
+    "check": 4,
+    "pictures": 4,
+    "words": 4,
+    "feel": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready (after a person look)",
+   "wrong_answers": [],
+   "notes": "Letter lesson for z: find the picture that starts with it, look closely at the letter shape, build and read words with it on the scene sign.",
+   "must_fix": [],
+   "should_fix": [
+    "The 11 letter lessons r21-r31 use the same few task kinds in the same order; the games differ, the lessons feel alike. Vary one task per lesson (for example a picture hunt on the scene)."
+   ]
+  },
+  "k-read/r32": {
+   "reviewer": "fresh (seat REV-WSK2, session_01TScHB33Gda9LZuUuXsHv2o; built none of these: WSK-GAME session_01A6aeygSZto6YdcXGwuEEKf / KREAD-FEEL / KREAD-FIX, maker kr-unit.js and mk.js)",
+   "date": "2026-12-22",
+   "kind": "lesson",
+   "scores": {
+    "skill": 5,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "mistakes": 4,
+    "check": 4,
+    "pictures": 4,
+    "words": 4,
+    "feel": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready (after a person look)",
+   "wrong_answers": [],
+   "notes": "x and qu: hear, build and read box, fox, quiz; build tasks on the barn sign.",
+   "must_fix": [],
+   "should_fix": [
+    "Today says two new letters for x and qu; qu is two letters. Say: Today: x, and q with u."
+   ]
+  },
+  "k-read/r33": {
+   "reviewer": "fresh (seat REV-WSK2, session_01TScHB33Gda9LZuUuXsHv2o; built none of these: WSK-GAME session_01A6aeygSZto6YdcXGwuEEKf / KREAD-FEEL / KREAD-FIX, maker kr-unit.js and mk.js)",
+   "date": "2026-12-22",
+   "kind": "lesson",
+   "scores": {
+    "skill": 5,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "mistakes": 4,
+    "check": 4,
+    "pictures": 4,
+    "words": 4,
+    "feel": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready (after a person look)",
+   "wrong_answers": [],
+   "notes": "ABC order of 3 then 4 letters, hear a letter name and put it on its letter.",
+   "must_fix": [],
+   "should_fix": []
+  },
+  "k-read/r34": {
+   "reviewer": "fresh (seat REV-WSK2, session_01TScHB33Gda9LZuUuXsHv2o; built none of these: WSK-GAME session_01A6aeygSZto6YdcXGwuEEKf / KREAD-FEEL / KREAD-FIX, maker kr-unit.js and mk.js)",
+   "date": "2026-12-22",
+   "kind": "lesson",
+   "scores": {
+    "skill": 5,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "mistakes": 4,
+    "check": 4,
+    "pictures": 4,
+    "words": 4,
+    "feel": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready (after a person look)",
+   "wrong_answers": [],
+   "notes": "Big onto small and small onto big; look-alike pairs (b d) kept apart.",
+   "must_fix": [],
+   "should_fix": []
+  },
+  "k-read/r35": {
+   "reviewer": "fresh (seat REV-WSK2, session_01TScHB33Gda9LZuUuXsHv2o; built none of these: WSK-GAME session_01A6aeygSZto6YdcXGwuEEKf / KREAD-FEEL / KREAD-FIX, maker kr-unit.js and mk.js)",
+   "date": "2026-12-22",
+   "kind": "lesson",
+   "scores": {
+    "skill": 5,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "mistakes": 4,
+    "check": 4,
+    "pictures": 4,
+    "words": 4,
+    "feel": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready (after a person look)",
+   "wrong_answers": [],
+   "notes": "Middle sound sort with a key picture per vowel; hat or hut makes him read the middle.",
+   "must_fix": [
+    "At home: Which middle sound is different? (cat and pot are both different). FIXED: Say cat and pot slowly. Say the middle sound of each."
+   ],
+   "should_fix": []
+  },
+  "k-read/r36": {
+   "reviewer": "fresh (seat REV-WSK2, session_01TScHB33Gda9LZuUuXsHv2o; built none of these: WSK-GAME session_01A6aeygSZto6YdcXGwuEEKf / KREAD-FEEL / KREAD-FIX, maker kr-unit.js and mk.js)",
+   "date": "2026-12-22",
+   "kind": "lesson",
+   "scores": {
+    "skill": 5,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "mistakes": 4,
+    "check": 4,
+    "pictures": 4,
+    "words": 4,
+    "feel": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready (after a person look)",
+   "wrong_answers": [],
+   "notes": "Read a short word, put its picture on it; build from sounds.",
+   "must_fix": [],
+   "should_fix": []
+  },
+  "k-read/r37": {
+   "reviewer": "fresh (seat REV-WSK2, session_01TScHB33Gda9LZuUuXsHv2o; built none of these: WSK-GAME session_01A6aeygSZto6YdcXGwuEEKf / KREAD-FEEL / KREAD-FIX, maker kr-unit.js and mk.js)",
+   "date": "2026-12-22",
+   "kind": "lesson",
+   "scores": {
+    "skill": 5,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "mistakes": 4,
+    "check": 4,
+    "pictures": 4,
+    "words": 4,
+    "feel": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready (after a person look)",
+   "wrong_answers": [],
+   "notes": "3 or 4 sounds sort, build nest and tent; the ear cards had 2/3/4 labels (fixed).",
+   "must_fix": [
+    "Ear cards on How many sounds? carried 2, 3, 4 labels a boy reads as the answer. FIXED: no label."
+   ],
+   "should_fix": []
+  },
+  "k-read/r38": {
+   "reviewer": "fresh (seat REV-WSK2, session_01TScHB33Gda9LZuUuXsHv2o; built none of these: WSK-GAME session_01A6aeygSZto6YdcXGwuEEKf / KREAD-FEEL / KREAD-FIX, maker kr-unit.js and mk.js)",
+   "date": "2026-12-22",
+   "kind": "lesson",
+   "scores": {
+    "skill": 5,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "mistakes": 4,
+    "check": 4,
+    "pictures": 4,
+    "words": 4,
+    "feel": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready (after a person look)",
+   "wrong_answers": [],
+   "notes": "the, a, I, is, to, see by heart, then whole sentences matched to pictures.",
+   "must_fix": [],
+   "should_fix": [
+    "At 390 the sentence places on the scene hold small text (about 15px); readable, but a K boy would do better with bigger."
+   ]
+  },
+  "k-read/r39": {
+   "reviewer": "fresh (seat REV-WSK2, session_01TScHB33Gda9LZuUuXsHv2o; built none of these: WSK-GAME session_01A6aeygSZto6YdcXGwuEEKf / KREAD-FEEL / KREAD-FIX, maker kr-unit.js and mk.js)",
+   "date": "2026-12-22",
+   "kind": "lesson",
+   "scores": {
+    "skill": 5,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "mistakes": 4,
+    "check": 4,
+    "pictures": 4,
+    "words": 4,
+    "feel": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready (after a person look)",
+   "wrong_answers": [],
+   "notes": "and, my, we, go, like, you, then sentences.",
+   "must_fix": [],
+   "should_fix": [
+    "At 390 the sentence places on the scene hold small text (about 15px); readable, but a K boy would do better with bigger."
+   ]
+  },
+  "k-read/r40": {
+   "reviewer": "fresh (seat REV-WSK2, session_01TScHB33Gda9LZuUuXsHv2o; built none of these: WSK-GAME session_01A6aeygSZto6YdcXGwuEEKf / KREAD-FEEL / KREAD-FIX, maker kr-unit.js and mk.js)",
+   "date": "2026-12-22",
+   "kind": "lesson",
+   "scores": {
+    "skill": 5,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "mistakes": 4,
+    "check": 4,
+    "pictures": 4,
+    "words": 4,
+    "feel": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready (after a person look)",
+   "wrong_answers": [],
+   "notes": "Review of short and heart words.",
+   "must_fix": [],
+   "should_fix": []
+  },
+  "k-read/r41": {
+   "reviewer": "fresh (seat REV-WSK2, session_01TScHB33Gda9LZuUuXsHv2o; built none of these: WSK-GAME session_01A6aeygSZto6YdcXGwuEEKf / KREAD-FEEL / KREAD-FIX, maker kr-unit.js and mk.js)",
+   "date": "2026-12-22",
+   "kind": "lesson",
+   "scores": {
+    "skill": 5,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "mistakes": 4,
+    "check": 4,
+    "pictures": 4,
+    "words": 4,
+    "feel": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready (after a person look)",
+   "wrong_answers": [],
+   "notes": "Make the sentence left to right on the sukkah; words overlapped in their places (fixed).",
+   "must_fix": [
+    "Placed words ran together (likegrapes) at both sizes. FIXED: the fit class krg1w."
+   ],
+   "should_fix": []
+  },
+  "k-read/r42": {
+   "reviewer": "fresh (seat REV-WSK2, session_01TScHB33Gda9LZuUuXsHv2o; built none of these: WSK-GAME session_01A6aeygSZto6YdcXGwuEEKf / KREAD-FEEL / KREAD-FIX, maker kr-unit.js and mk.js)",
+   "date": "2026-12-22",
+   "kind": "lesson",
+   "scores": {
+    "skill": 5,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "mistakes": 4,
+    "check": 4,
+    "pictures": 4,
+    "words": 4,
+    "feel": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready (after a person look)",
+   "wrong_answers": [],
+   "notes": "Thing or doing word, as words and as pictures.",
+   "must_fix": [],
+   "should_fix": []
+  },
+  "k-read/r43": {
+   "reviewer": "fresh (seat REV-WSK2, session_01TScHB33Gda9LZuUuXsHv2o; built none of these: WSK-GAME session_01A6aeygSZto6YdcXGwuEEKf / KREAD-FEEL / KREAD-FIX, maker kr-unit.js and mk.js)",
+   "date": "2026-12-22",
+   "kind": "lesson",
+   "scores": {
+    "skill": 5,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "mistakes": 4,
+    "check": 4,
+    "pictures": 4,
+    "words": 4,
+    "feel": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready (after a person look)",
+   "wrong_answers": [],
+   "notes": "sh, ch, th: sort by first sound, build shell, chip.",
+   "must_fix": [],
+   "should_fix": []
+  },
+  "k-read/r44": {
+   "reviewer": "fresh (seat REV-WSK2, session_01TScHB33Gda9LZuUuXsHv2o; built none of these: WSK-GAME session_01A6aeygSZto6YdcXGwuEEKf / KREAD-FEEL / KREAD-FIX, maker kr-unit.js and mk.js)",
+   "date": "2026-12-22",
+   "kind": "lesson",
+   "scores": {
+    "skill": 5,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "mistakes": 4,
+    "check": 4,
+    "pictures": 4,
+    "words": 4,
+    "feel": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready (after a person look)",
+   "wrong_answers": [],
+   "notes": "Listen to a story, match pictures, order them left to right; Look again showed 0,1,5 (fixed).",
+   "must_fix": [
+    "Look again showed raw numbers 0,1,5. FIXED."
+   ],
+   "should_fix": [
+    "At 390 the sentence places on the scene hold small text (about 15px); readable, but a K boy would do better with bigger."
+   ]
+  },
+  "k-read/r45": {
+   "reviewer": "fresh (seat REV-WSK2, session_01TScHB33Gda9LZuUuXsHv2o; built none of these: WSK-GAME session_01A6aeygSZto6YdcXGwuEEKf / KREAD-FEEL / KREAD-FIX, maker kr-unit.js and mk.js)",
+   "date": "2026-12-22",
+   "kind": "lesson",
+   "scores": {
+    "skill": 5,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "mistakes": 4,
+    "check": 4,
+    "pictures": 4,
+    "words": 4,
+    "feel": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready (after a person look)",
+   "wrong_answers": [],
+   "notes": "Second story (Eli, the ant, the jar, the duck); same fixes as r44.",
+   "must_fix": [
+    "Look again showed raw numbers 0,2,4. FIXED.",
+    "K ABC The Story Path: on the phone the long sentences ran off both edges, and the game told another story (bug, hen) than the lesson (ant, duck). FIXED in u7.js."
+   ],
+   "should_fix": [
+    "At 390 the sentence places on the scene hold small text (about 15px); readable, but a K boy would do better with bigger."
+   ]
+  },
+  "k-read/r46": {
+   "reviewer": "fresh (seat REV-WSK2, session_01TScHB33Gda9LZuUuXsHv2o; built none of these: WSK-GAME session_01A6aeygSZto6YdcXGwuEEKf / KREAD-FEEL / KREAD-FIX, maker kr-unit.js and mk.js)",
+   "date": "2026-12-22",
+   "kind": "lesson",
+   "scores": {
+    "skill": 5,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "mistakes": 4,
+    "check": 4,
+    "pictures": 4,
+    "words": 4,
+    "feel": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready (after a person look)",
+   "wrong_answers": [],
+   "notes": "Third story on the reads scene; its order places stood in a column on the shelf while he is told Start on the left (fixed: a row on the chalkboard).",
+   "must_fix": [
+    "Start on the left with three places in a column. FIXED: a row on the chalkboard for order tasks; sentence matching stays on the wide shelf.",
+    "Look again showed raw numbers 3,4,5. FIXED."
+   ],
+   "should_fix": [
+    "At 390 the sentence places on the scene hold small text (about 15px); readable, but a K boy would do better with bigger."
+   ]
+  }
+ }
+}
