@@ -2,6 +2,15 @@
 
 Session session_018i8rBvkeQBGb82E91rDnAE took the seat over 2026-12-21 01:55 UTC (claimed 2026-12-20 16:47 by session_01Ub8m74rdbD4AdrvAk2kRrp, no work after). Lock `claude/claim-math-finish-G-MOTO`; working branch `claude/fervent-lovelace-iunwrt`, merged into `claude/v2-all` after each step.
 
+## 2026-12-22 16:26 UTC: taken over by session_01MRZDZHk8im3V1Ht77Q2AZP (two-hour rule), the trail-rev2 must-fixes
+- **The big jumps rise (ingredient 2):** every level's last 3 jumps (`bossStart`, already there) now look different, not only sound different: fast water in every gap from there on (`W.canyon` turns on the gap water that only Coin Creek had), a 45% higher arc, a slow look at the top of each big jump (none with reduced motion), and a short landing in them splashes into the water.
+- **One surprise a level:** after a right jump between jumps 3 and 5 (never in the big jumps), an animal steps onto the trail ahead (`W.cross`, library pictures only: R1/H1 goat, R2/H2 rabbit, R3/H3 hen, R4 ducks, R5/H4 turtle). The bike brakes with a little skid, Zaidy says one funny line ("A turtle! This could take a while."), it walks off into the field, then the next gate comes (no question waits on it, no clock). No flag on that jump.
+- **End-card streak line:** counts first tries only (`R.fbest`): "best: 6 first tries in a row", shown only when 4+ and less than the first-try total, so it never contradicts "8 of 10 right on the first try".
+- **Bug found and fixed:** help.js TAG had `off` and `unit` twice, so Grade 2 ribbons read "Sale price" and inches-and-cm read "Price of 1". The Lower Trail now keeps "Measure" / "Inches and cm".
+- The camera rises with the bike and pulls back a little in the big jumps, so the high arc stays under the card (1366 and 390 looked). The delivery sparks go up above the roof (they sat on the house front and read as flames in Red Canyon).
+- Checks: trail.js 6 ok, trail-monkey.js 2 ok, game-mistakes clean; driver plays R1, R2, R4, R5 at 1366/390: every surprise seen and heard, the big jumps over water, 0 page errors.
+- Still open: art MOTO1 (the rider; stand-in bike picture), Chromebook FPS, a person's look and listen, wobbly cargo (MONDAY idea, not built).
+
 ## The ask (HoS words, MATH-FINISH-PROMPT 3)
 "A motorcycle or something fun like that": a dirt-bike ride over a trail of jumps; before each jump he works out what the ride needs, and the bike flies, lands short or overshoots from his answer. Takes measurement, money and time (Market Street lessons), and Grades 6-8 ratio, rate, percent, expressions, equations.
 

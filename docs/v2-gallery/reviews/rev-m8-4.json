@@ -1,0 +1,41 @@
+{
+  "reviewer": "fresh subagent, seat REV-M8 round 4",
+  "date": "2026-12-22",
+  "build": "a7147f6a6",
+  "batch": "M8-VERIFY",
+  "method": "Read exp9.js and nonlin9.js in full, PV.ladder in v2/app/stage/pv.js (lines 1766-1782: k runs 0..n-1, so with n: 2 only the first two gen entries of each level are asked), TEACH-PRACTICE-DEEPEN 1b, the CLAUDE.md teaching standard, and only these two lessons' entries in rev-m8-2/3. Worked every reachable generator by hand: exp9 hookb, review1/2, val (a 2/3/5/10), rule 0/1/2 (all m, n, d, p, q), low (k 0/1/2, 10^-t exact in JS), pointSci0/pointSci big (k 3-8) and small (k -2..-5) for every DG digit string, its then-pad, the teach5 demo, we2 who; also the unreached same, pointStd, pointLow, times. nonlin9 hookb, review1/2, teach tables, smallYs k 0/1/2, nextPt pick + mat, keepLine, offLine (uniqueness of the off dot: any other four-dot set holds three original dots, so it is the original line), table and graph kinds via ys, rule, notRule, floor; we2 who. Looked at exp9-1366-007, 020, 029, 048, 050, exp9-390-060; nonlin9-1366-022, 034, 041, 043, nonlin9-390-040, 048.",
+  "common": [
+    "Shared stage, not scored: the '10 in a row! +$1.00' toast sits over the Stars bar (nonlin9-1366-041, 043); the flying 50-cent coin and confetti cover the Check button for a moment (exp9-1366-050, nonlin9-1366-043). Money shows as preview; the server sets it.",
+    "Shared teach tool: G4.worked is a text slide with faded lines and 'Show me' beside a picture that does not change (exp9-1366-007, nonlin9-1366-022). 1b asks for Watch me played on the picture; only exp9 teach5 uses PV.playDemo.",
+    "PV.ladder with n: 2 asks only gen(0) and gen(1) of each level; the other 4-5 entries of every LEVELS array are unreachable, and the comments '12 of 18 move the point' / '12 of 18 on the sukkah floor' are stale. Real try: exp9 rule(0), rule(1), rule(2), low, pointSci+pad, pointSci(small)+pad (2 of 6 on the picture); nonlin9 table, keepLine, graph, offLine, nextPt(2) pick+mat, floor (3 of 6 on the picture).",
+    "Game pairing skill ids differ in form: exp9 'MATH.ALG.L09.02', nonlin9 'g8-math/nonlin9'; check half.js maps both."
+  ],
+  "lessons": {
+    "g8-math/exp9": {
+      "scores": { "1 skill stated": 5, "2 builds on": 5, "3 proven order": 3, "4 every tap thinks": 3, "5 words a weak reader gets": 3, "6 How to do it": 5, "7 right answers": 5, "8 pictures": 3, "9 frum/warm/kosher": 5, "feel": 3, "pair": 5, "words": 3 },
+      "lowest score": 3,
+      "wrongAnswers": 0,
+      "why": "Round-3 fixes are in: each way is now shown then tried at once (teach1 > we0 ... teach4 > weL), scientific notation is a played Watch me on the sky (exp9-1366-029), the try and check ask times, ÷, power of a power, 0 and below and both directions of scientific notation, and the pad no longer shows the power above the point (exp9-1366-048, exp9-390-060). Every reachable key works out. But 4 of the 6 try items and 4 of the 6 check items are formula pads beside a sky that does not change except for the grow pieces (exp9-1366-020 '7^7 ÷ 7^6 = 7^?'), ways 1-4 are text slides, and for a small number 'Put the point after the first digit.' is wrong when the first digit he sees is 0, with the result read as '00005.2' (exp9-1366-050). weD asks rule(1) before 0 and minus powers are taught, and 15 of its 40 draws have an answer of 0 or below.",
+      "mustFix": [
+        "pointSci0 small (and the we/teach lines): say 'Put the point after the first digit that is not 0.' and hide the zeros left of the first digit once the point passes them, so the line reads 5.2, not 00005.2 (exp9-1366-050; round-3 not-blocking, now a words fail).",
+        "weD (and Level 1 rule(1)) comes before teach4: keep d > n there (e.g. d = n + R(1, 5)) so ÷ never gives 0 or a minus power before it is taught; allow d <= n only after teach4 (Level 2 on).",
+        "1b 'the picture is the math': ways 1-4 are G4.worked text slides and their Together/try/check items are pads beside an unchanged sky. Play each on the picture (e.g. 10^n as the point moving n places in the sky boxes, 3^4 × 3^2 as the boxes of factors joining) and put at least 4 of 6 try items on the picture.",
+        "Small numbers: the Watch me shows only 384,000; Dovid's line in we2 is the first place a minus power for a small number appears. Add a short Watch me step (0.00052: the point moves right 4, so 10^-4) before we2."
+      ],
+      "pass": false
+    },
+    "g8-math/nonlin9": {
+      "scores": { "1 skill stated": 5, "2 builds on": 5, "3 proven order": 3, "4 every tap thinks": 3, "5 words a weak reader gets": 3, "6 How to do it": 5, "7 right answers": 5, "8 pictures": 3, "9 frum/warm/kosher": 5, "feel": 3, "pair": 5, "words": 3 },
+      "lowest score": 3,
+      "wrongAnswers": 0,
+      "why": "Round-3 fixes are in: each way (steps up, steps down, steps that change, the graph, the rule) is shown then tried together right away, and the next-point items now first ask 'Look at the steps. Is it linear?' before he lays the mat (nonlin9-1366-041, then 043). All keys check out, including the single off dot. Laying mats on the sukkah floor grid is real work at 1366 (nonlin9-1366-034), but at 390 the grid is about 150 px with dots 10 px apart (nonlin9-390-040), asked for in rounds 2 and 3 too. The red dots are called 'mats' ('One mat breaks the straight line', 'Four mats sit on one straight line') though they are dots, the floor item is still told-formula arithmetic (round-3 must-fix), and the teach screens are text slides; the mat acts get no Watch me or Together before the try.",
+      "mustFix": [
+        "Phone size: make the floor grid big enough to read and tap at 390 (nonlin9-390-040; third round asked), e.g. a larger BOX or a zoomed floor crop at narrow widths.",
+        "Words: call what he sees by one name: 'One dot is off the straight line. Tap it.' / 'Four dots sit on one straight line.' (or draw them as mats); the hook says 'square tiles' while the picture shows straw mats.",
+        "Level 3 slot 2 floor() gives the formula ('Tiles = side × side') and asks arithmetic, not the skill; replace it with an item where he decides linear or not (round-3 must-fix still open).",
+        "1b: teach on the floor (Watch me lays three mats with the same step, then a bending set), and give keepLine or offLine a Together before the try; now the first mat act is try item 2 with no help shown."
+      ],
+      "pass": false
+    }
+  }
+}

@@ -44,12 +44,13 @@
     return null;
   }
   /* one channel's three buoys, or null when this number has no true other form */
+  function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), x = a[i]; a[i] = a[j]; a[j] = x; } return a; }   /* Fisher-Yates: every place equally likely (review: sort(random) put the true buoy left 44%, middle 19%) */
   function make(k, o) {
     o = o || {}; var same = sames(k, o.pct); if (!same.length) return null;
     var lu = lures(k, o.slip); if (lu.length < 2) return null;
-    var right = same[Math.floor(Math.random() * same.length)], two = lu.sort(function () { return Math.random() - 0.5; }).slice(0, 2);
+    var right = same[Math.floor(Math.random() * same.length)], two = shuffle(lu).slice(0, 2);
     var twin = lookAlike(k, right.t); if (twin) two[0] = twin;   /* review 2: one slip in the true buoy's own form, so the shape alone never wins */
-    var buoys = [{ t: right.t, ok: true, w: right.w }].concat(two.map(function (x) { return { t: x.t, ok: false, w: x.w }; })).sort(function () { return Math.random() - 0.5; });
+    var buoys = [{ t: right.t, ok: true, w: right.w }].concat(two.map(function (x) { return { t: x.t, ok: false, w: x.w }; })); buoys = shuffle(buoys);
     return { k: k, buoys: buoys, ask: 'Which buoy is the same as ' + fmt(k) + '? Steer to it!' };
   }
   /* run it in host (the play area). speed 0..2 = the pressure. onDone({ caught: true|false|null, buoy }) */

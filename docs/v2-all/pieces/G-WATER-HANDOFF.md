@@ -3,6 +3,21 @@
 Seat from `docs/v2-all/MATH-FINISH-PROMPT.md` section 3. Lock `claude/claim-math-finish-G-WATER`.
 Session: session_01XZmJ1bEH2v8bRuYzH2NKJY. Working branch `claude/brave-carson-lfxquw`, merged into `claude/v2-all` after each step.
 
+## 2026-12-22 17:30-18:30 UTC: HE PILOTS THE BOAT (session_015qUdtmKWiuVGjkD76yBLtY, MONDAY "GAME LOOP FIRST")
+Took the seat over (river quiet since 15:13, two-hour rule; lock `claude/claim-g-water-3`, branch `claude/gracious-archimedes-yczbk2`, merged into v2-all).
+- **Before:** at every rope the boat stopped; he tapped a channel (or an arrow key picked one) and the boat steered itself there. Robot: the boat stood still at each rope.
+- **After (world.js `input/row/linedUp/waiting/flew/snag`, game.js input block):**
+  - Hold Left/Right (A/D, or hold the left or right side of the water) to steer; the current pushes the boat off line (more in white water, none in Calm water, a third while a rope is near so it never pulls him out of a channel while he thinks). The bank bumps and slows him.
+  - Up/W rows hard (1.3x) and on through the next rope; Down/S back-paddles (0.4x). Space, Enter or the gold Row button rows on.
+  - The channel he is in when he crosses the line 10 m before the rope (`COMMIT`) is his answer; `RIVERBANK.judge` decides. A neutral white ring marks the channel he is lined up with (the same on every channel).
+  - A boy who thinks: the boat waits at the rope (12 m) with no clock; the Row button shows. A fluent boy holding Up never stops: it counts as a fast trick (boost) and "ropes you rowed right through" on the end card.
+  - River rocks (library `game-rock-2.glb`) between ropes after a right rope when no crate comes; a bump only slows him (no score); "Nice steering!" for a dodge; a joke line now and then. None in Calm water.
+  - The race: his time per run and best time per stretch (passed runs) on the end card; "Ride it again" is one tap.
+- **Checks:** robot fluent 1366 (Up held, steering into the right channel): 0 s stopped, 0 page errors; robot thinking 390 with a planned miss: Row button, ring, miss and recovery, 0 errors; `river-monkey` 45 s both sizes 0 fails; end card checked. Bank unchanged (game-mistakes as before). Simulated only (SwiftShader).
+- **Fresh review river-pilot-rev1** (`docs/v2-gallery/reviews/river-pilot-rev1.json`, a sonnet reviewer that did not build it): 4,4,4,3,4,4,3,4,3,4,3, feel 3, words 4; none below 3. Never-steer drivers fail (0/4 holding Up, 1/5 tapping Space). **Its MUST fixed:** a mouse-clicked button no longer takes the steering away (keys steer, Space rows; checked: moved -0.64, rowed). **SHOULDs fixed:** the ring shows only when he is really in a channel; finer steering (half speed) at a rope; the current pulls back toward the middle, never pins him to a bank; a one-time touch hint ("Hold the left or right side of the water to steer. Then tap Row."); the miss buttons say "Next rope", not "Row on". river-monkey 40 s both sizes 0 fails.
+- **Open:** SHOULD 3 (on number-line ropes the right place is the middle of the three values 46% of the time; it was so before; a run still needs 10 of 12, and the places are real number-line places, so the fix is to vary the targets in bank.js, not to move channels); feel 3 (rivals on the river would lift it: the shared `stage/race-loop.js` once it is in v2-all); a Chromebook FPS; a person look.
+- **Next step:** bank.js W1-W4 'spot' ropes: pick targets so the right value is lowest / middle / highest of the three about equally (game-mistakes G3 spread), then a fresh rev2. Candidates after that: the shared `stage/race-loop.js` (COORD proof, not yet in v2-all) for rivals on the river.
+
 ## 2026-12-22 15:20 UTC: river-fun-rev2 SHOULDs (session_011zsETJhg7b3MzrikJCvpFY)
 - Fresh review rev2 (`docs/v2-gallery/reviews/river-fun-rev2.json`): no MUST, 0 wrong of 760 re-solved.
 - SHOULD 1 fixed: on a phone the bank bubble is placed just below the question card (measured), never on it. Looked at 390.

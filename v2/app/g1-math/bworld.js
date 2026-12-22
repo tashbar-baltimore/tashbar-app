@@ -170,7 +170,7 @@
     return it; };
   /* JOIN: move the second load onto the first (beams with beams, blocks with blocks), then type the total */
   B.join = function (a, b, o) { o = o || {}; var ta = Math.floor(a / 10), ka = a % 10, tb = Math.floor(b / 10), kb = b % 10, n = a + b;
-    var it = { kind: 'bwjoin', q: ++Q, act: true, drawn: 1, n: n, say: o.say || (a + ' + ' + b + '. Tap the ' + b + ' to put them with the ' + a + '. How many now?'), short: o.short || 'join ' + a + '+' + b,
+    var it = { kind: 'bwjoin', q: ++Q, act: true, drawn: 1, n: n, say: o.say || (a + ' + ' + b + '. Tap the ' + b + '. Put them with the ' + a + '. How many now?'), short: o.short || 'join ' + a + '+' + b,
       why: o.why || ('Beams with beams: ' + ta + ' + ' + tb + ' = ' + (ta + tb) + ' tens. Blocks with blocks: ' + ka + ' + ' + kb + ' = ' + (ka + kb) + '. <b>' + n + '</b>.') };
     it.draw = function (sc, head, finish, quiet) { var mb = 0, mk = 0;
       PV.show(sc, head + STAGE.say(it.say) + '<div id="bwpad"></div>');

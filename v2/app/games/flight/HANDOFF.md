@@ -28,7 +28,7 @@ HoS ask (MONDAY directive): "Upgrade ALL games to be genuinely exciting, immersi
 
 ## Next step
 1. A person look at 1366 and phone on the board preview: /games/flight/index.html and /g3-math/geo3.html.
-2. A real Chromebook FPS (the storm adds rain points and lightning; SwiftShader here is not a measure).
+2. A real Chromebook FPS (the storm adds rain points and lightning; SwiftShader here is not a measure). Relative check 12-22 16:55 UTC, same container, software GL, 1366x768, 8 s of play: Flight 4.6 fps, Midbar Dash 3.8, River 3.6, Sky Bridges 6.9 (Cable Car, no WebGL, 58.5). So Flight is no heavier than Midbar Dash; pixel ratio is already capped at 1.5.
 3. A person look at 1366 and phone on the board preview: /games/flight/index.html (map: The first fields), /g3-math/geo3.html → "On to The Valley Flight".
 - Looked at 390x844 (simulated): title, storm intro, radio note, E2 land and miss. The radio note lasts 2 s so it is gone before the next turn's gates can be tapped.
 - Not from this seat: v2/tests/half.js FAIL g0-math/miss ("On to K Numbers", want Finish).

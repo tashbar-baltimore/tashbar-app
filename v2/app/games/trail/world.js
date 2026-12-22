@@ -127,7 +127,7 @@ export async function createWorld(canvas) {
   }
   function placeJump(j) { const s = jumps.find(x => x.j === j) || jumps.reduce((a, b) => (a.j < b.j ? a : b)); if (s.j === j) return; s.j = j; const X = JX(j);
     shape(s.up, X); shape(s.land, X); shape(s.pit, X); s.pit.position.y = 0; s.gate.position.set(X + GATEU, H(X + GATEU), 0);
-    s.water.visible = !!M.creek; s.water.position.set(X + GAP / 2, rise(X + GAP / 2) - 0.75, 0);
+    s.water.visible = !!M.creek || !!st.canyon; s.water.position.set(X + GAP / 2, rise(X + GAP / 2) - 0.75, 0);
     const hx = X + GAP + 11; s.house.g.position.set(hx, groundY(hx, -6.2) - 0.1, -6.2); s.house.g.rotation.y = 0.12; s.house.lit = s.house.want = 0; glow(s.house, 0); }
   function glow(h, k) { h.mats.forEach(m => { if (m.emissive) { m.emissive.setHex(0xffb24a); m.emissiveIntensity = k * 0.32; } }); }
   const jumpAt = j => jumps.find(x => x.j === j);
@@ -212,7 +212,7 @@ export async function createWorld(canvas) {
   function deliver() { const s = jumpAt(st.j); if (!s) return; const h = s.house; dv.house = h; dv.t = 0; dv.a.set(st.x, H(st.x) + 1.4, 0.4); dv.b.copy(h.g.position).add(new THREE.Vector3(0, 0.5, 1.6)); flyBox.visible = true; }
   function boxFrame(dt) {
     if (dv.t >= 0) { dv.t += dt / 0.85; const k = Math.min(1, dv.t); flyBox.position.lerpVectors(dv.a, dv.b, k); flyBox.position.y += 3.2 * 4 * k * (1 - k); flyBox.rotation.set(k * 5, k * 3, 0);
-      if (k >= 1) { dv.t = -1; flyBox.visible = false; dv.house.want = 1; puff(dv.b.x, dv.b.y, 8, 1.5, 1.5); burst(dv.b.x, dv.b.y + 1.5, 18, 3.2); if (cb.delivered) cb.delivered(); } }
+      if (k >= 1) { dv.t = -1; flyBox.visible = false; dv.house.want = 1; puff(dv.b.x, dv.b.y, 8, 1.5, 1.5); burst(dv.b.x, dv.b.y + 3.4, 14, 3.2); if (cb.delivered) cb.delivered(); } }
     jumps.forEach(s => { const h = s.house; if (h.lit !== h.want) { h.lit += Math.sign(h.want - h.lit) * Math.min(Math.abs(h.want - h.lit), dt * 2); glow(h, h.lit); } });
   }
 
@@ -247,14 +247,16 @@ export async function createWorld(canvas) {
     if (!st.air && st.ride && !st.paused && st.speed > 0.5 && Math.random() < 0.5) puff(st.x - 1.1, gy + 0.1, 1, 0.6, 0.8, M.wall ? 0xd89a70 : 0xd9c49a);
     shadow.position.set(st.x, Math.max(gy, H(st.x)) + 0.06, 0.4); const above = Math.max(0, y - gy); shadow.scale.set(1.4 / (1 + above * 0.25), 0.5 / (1 + above * 0.25), 1); shadow.material.opacity = 0.25 / (1 + above * 0.4);
     /* camera */
-    const fx = camGoal(), dist = narrow ? 17 : 21, cy = Math.max(H(fx), rise(fx)) + (narrow ? 4.2 : 3.6);
-    cam.x += (fx - cam.x) * Math.min(1, dt * 3.2); cam.y += (cy - cam.y) * Math.min(1, dt * 2.5);
+    /* in the big jumps the camera rises with the bike and pulls back a little, so the high arc stays under the card */
+    const lift = st.air && st.canyon ? Math.max(0, y - gy) * 0.95 : 0; st.lift = (st.lift || 0) + (lift - (st.lift || 0)) * Math.min(1, dt * 6);
+    const fx = camGoal(), dist = (narrow ? 17 : 21) + st.lift * 0.6, cy = Math.max(H(fx), rise(fx)) + (narrow ? 4.2 : 3.6) + st.lift;
+    cam.x += (fx - cam.x) * Math.min(1, dt * 3.2); cam.y += (cy - cam.y) * Math.min(1, dt * (st.lift > 0.1 ? 6 : 2.5));
     camera.position.set(cam.x, cam.y + 1.6 - (st.kick || 0) * Math.sin(st.t * 40) * 0.6, dist); cam.look.set(cam.x, cam.y - (narrow ? 0.4 : 0.6), 0); camera.lookAt(cam.look);
     sky.position.copy(camera.position); pano.position.x = camera.position.x; pano.position.z = camera.position.z; pano.position.y = camera.position.y + 56;
     sun.position.set(camera.position.x + 30, 50, 40); sun.target.position.set(camera.position.x, 0, 0);
     if (wall.visible) { wall.position.x = cam.x; wall.position.y = 14 + rise(cam.x); }
     townFrame(dt);
-    F.tick(dt); boxFrame(dt); Q.tick(dt);
+    F.tick(dt); boxFrame(dt); Q.tick(dt); crossFrame(dt);
     placeChunks(st.x);
     if (Math.floor(st.t * 4) !== Math.floor((st.t - dt) * 4)) placeDeco(st.x);
     renderer.render(scene, camera);
@@ -270,7 +272,7 @@ export async function createWorld(canvas) {
     if (st.mode === 'ride') {   /* ride to the waiting place before the gate */
       const wx = X + WAITU; st.speed += (st.base - st.speed) * Math.min(1, dt * 2);
       const left = wx - st.x; if (left < 6) st.speed = Math.max(1.2, Math.min(st.speed, left * 1.3));
-      st.x += st.speed * dt;
+      st.x += st.speed * dt; brake();
       if (st.x >= wx - 0.05) { st.x = Math.max(st.x, wx); st.mode = 'wait'; st.speed = 0; if (cb.near) cb.near(); }
       return;
     }
@@ -280,24 +282,33 @@ export async function createWorld(canvas) {
       st.speed = Math.min(st.speed + 22 * dt, 14); st.x += st.speed * dt;
       if (st.x >= X) launch(X); return; }
     if (st.mode === 'air') {
-      const f = st.fly; f.t += dt; const k = Math.min(1, f.t / f.dur);
+      const f = st.fly, k0 = f.t / f.dur; f.t += dt * (st.canyon && !still && k0 > 0.3 && k0 < 0.62 ? 0.45 : 1); const k = Math.min(1, f.t / f.dur);
       st.x = f.x0 + (f.x1 - f.x0) * k; st.y = f.y0 + (f.y1 - f.y0) * k + f.arc * 4 * k * (1 - k);
       f.pitch = 0.35 - 0.7 * k;
       if (k >= 1) touch(f); return; }
     if (st.mode === 'stuck') return;
     if (st.mode === 'roll') {   /* rolling on after a jump, toward the next gate when the game says so */
-      st.speed += (st.base * 0.8 - st.speed) * Math.min(1, dt * 1.5); st.x += st.speed * dt; return; }
+      st.speed += (st.base * 0.8 - st.speed) * Math.min(1, dt * 1.5); st.x += st.speed * dt; brake(); return; }
   }
+  /* the animal on the trail: the bike stops short of it (a little skid), it waits, then walks off into the field */
+  const xs = { on: false, tex: {}, mesh: new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ transparent: true, alphaTest: 0.1, side: THREE.DoubleSide })) };
+  xs.mesh.geometry.translate(0, 0.5, 0); xs.mesh.visible = false; xs.mesh.renderOrder = 4; scene.add(xs.mesh);
+  function brake() { if (!xs.on || xs.z < -2.2) return; const lim = xs.x - 3.4; if (st.x > lim) { if (st.speed > 1.5) { puff(lim, H(lim), 10, 1.5, 1.2, 0xd9c49a); if (!still) st.crash = 0.35; } st.x = lim; st.speed = 0; } }
+  function crossFrame(dt) { if (!xs.on) return; xs.t += dt; const w = xs.t - xs.stay, k = Math.max(0, Math.min(1, w / xs.walk));
+    if (w > 0) { xs.z = 0.2 - 8 * k; xs.x += dt * 1.2; }
+    const bob = still ? 0 : xs.hop ? Math.abs(Math.sin(xs.t * 9)) * 0.5 * (w > 0 ? 1 : 0.3) : Math.abs(Math.sin(xs.t * 6)) * 0.08;
+    xs.mesh.position.set(xs.x, groundY(xs.x, xs.z) - xs.foot * xs.sz + bob, xs.z); xs.mesh.material.opacity = 1 - Math.max(0, k - 0.75) * 4;
+    if (k >= 1) { xs.on = false; xs.mesh.visible = false; const d = xs.done; xs.done = null; if (d) d(); } }
   function launch(X) {
     const land = st.land, x1 = land === 'ok' ? X + GAP + 1.4 : land === 'short' ? X + GAP * 0.52 : X + GAP + 10.5;
-    const y1 = H(x1) + 0.02, dur = land === 'over' ? 1.25 : land === 'short' ? 0.75 : 1.0, arc = land === 'over' ? 4.2 : land === 'short' ? 1.6 : 3.0;
+    const big = st.canyon ? 1.3 : 1, y1 = H(x1) + 0.02, dur = (land === 'over' ? 1.25 : land === 'short' ? 0.75 : 1.0) * (st.canyon ? 1.15 : 1), arc = (land === 'over' ? 4.2 : land === 'short' ? 1.6 : 3.0) * big;
     st.mode = 'air'; st.air = true; st.fly = { t: 0, dur, x0: X, y0: H(X) + 0.02, x1, y1, arc, pitch: 0.35, land };
     puff(X, H(X), 10, 2, 2);
   }
   function touch(f) {
     st.air = false; st.fly = null; st.x = f.x1;
     if (f.land === 'ok') { puff(st.x, H(st.x), 26, 4, 3); st.mode = 'roll'; st.speed = st.base; if (!still) { st.stop = 0.09; st.kick = 0.35; } }   /* review 1 (feel): a hit-stop and a camera kick on a clean landing */
-    else if (f.land === 'short') { if (M.creek) { st.x = Math.min(st.x, JX(st.j) + GAP * 0.5); puff(st.x, rise(st.x) - 0.6, 40, 5, 5, 0x9fd4f0); } else puff(st.x, H(st.x), 34, 4, 4, 0xead6a6); st.mode = 'stuck'; st.speed = 0; st.crash = 1; }
+    else if (f.land === 'short') { if (M.creek || st.canyon) { st.x = Math.min(st.x, JX(st.j) + GAP * 0.5); puff(st.x, rise(st.x) - 0.6, 40, 5, 5, 0x9fd4f0); } else puff(st.x, H(st.x), 34, 4, 4, 0xead6a6); st.mode = 'stuck'; st.speed = 0; st.crash = 1; }
     else { puff(st.x, H(st.x), 30, 5, 3, 0x9a8a60); st.mode = 'stuck'; st.speed = 0; st.crash = 1; }
     if (cb.landed) cb.landed(f.land === 'ok', f.land);
   }
@@ -319,7 +330,14 @@ export async function createWorld(canvas) {
     ride(on) { st.ride = !!on; if (!on && st.mode === 'roll') st.speed = 0; },
     speed(s) { st.base = s; }, creep(s) { st.creep = s; },
     pause(p) { st.paused = !!p; }, isPaused: () => st.paused,
-    canyon(on) { st.canyon = !!on; },
+    /* the big jumps at the end of every level (review 2, ingredient 2): fast water in every gap from here on, a higher arc, a slow look at the top */
+    canyon(on) { st.canyon = !!on; jumps.forEach(s => { if (s.j > st.j) s.water.visible = !!M.creek || st.canyon; }); },
+    /* the surprise (one a level, review 2): an animal steps onto the trail ahead; the bike brakes and waits; it walks off into the field.
+       done() when the trail is clear. Pictures only (art/); code moves it. */
+    cross(pic, o, done) { const x = st.x + 9; if (xs.on || (st.j >= 0 && x > JX(st.j + 1) + WAITU - 4)) return false;
+      const t = xs.tex[pic] || (xs.tex[pic] = texL.load(pic)); t.colorSpace = THREE.SRGBColorSpace;
+      const sz = o.size || 1.8; xs.mesh.material.map = t; xs.mesh.material.needsUpdate = true; xs.mesh.scale.set(sz, sz, 1);
+      Object.assign(xs, { on: true, x, z: 0.2, t: 0, stay: o.stay || 1.6, walk: o.walk || 1.6, hop: !!o.hop, foot: o.foot || 0, sz, done }); xs.mesh.visible = true; return true; },
     /* the gate's beam on the screen: the game hangs the three boards there */
     gateScreen() { if (st.j < 0) return null; const X = JX(st.j) + GATEU, y = H(X) + 3.7; return { l: screenOf(X - 2.9, y, 0), r: screenOf(X + 2.9, y, 0), c: screenOf(X, y, 0) }; },
     bikeScreen() { return screenOf(st.x, (st.air ? st.y : H(st.x)) + 1.2, 0.4); },
@@ -338,6 +356,6 @@ export async function createWorld(canvas) {
     deliver() { setTimeout(deliver, 250); },
     onDelivered(f) { cb.delivered = f; },
     onNear(f) { cb.near = f; }, onLanded(f) { cb.landed = f; }, onFlag(f) { cb.flag = f; },
-    clear() { st.mode = 'idle'; st.ride = false; st.flag = null; flagPost.visible = false; }
+    clear() { st.mode = 'idle'; st.ride = false; st.flag = null; flagPost.visible = false; xs.on = false; xs.mesh.visible = false; xs.done = null; }
   };
 }

@@ -656,7 +656,7 @@ button.pv-cpc:hover,button.pv-cpc:focus{background:rgba(255,231,168,.35)}
 
 /* PV.playDemo (L23-G3): Watch me plays the model by itself; his taps do nothing until 'Your turn' */
 .pv-demoing .pv-task button:not(#nav button),.pv-demoing #pvspots button{pointer-events:none}
-.pv-demoing #dlk,.pv-demoing #trk,.pv-demoing #hsk,.pv-demoing #fak,.pv-demoing #shk,.pv-demoing #mkc,.pv-demoing #dck,.pv-demoing #actok,.pv-demoing #flk,.pv-demoing #fck,.pv-demoing #agk,.pv-demoing #hck,.pv-demoing #matck,.pv-demoing #fbk{visibility:hidden}
+.pv-demoing #dlk,.pv-demoing #trk,.pv-demoing #hsk,.pv-demoing #fak,.pv-demoing #shk,.pv-demoing #mkc,.pv-demoing #dck,.pv-demoing #actok,.pv-demoing #flk,.pv-demoing #fck,.pv-demoing #agk,.pv-demoing #hck,.pv-demoing #matck,.pv-demoing #fbk,.pv-demoing #plk{visibility:hidden}
 .demo-mark b,.demo-mark.facard,button.demo-mark{box-shadow:0 0 0 5px #2c6aad,0 0 0 11px #cfe0f6!important;border-radius:12px;animation:demoPulse 1s ease-in-out infinite alternate}
 @keyframes demoPulse{from{transform:scale(1)}to{transform:scale(1.06)}}
 .pv-demoing #rl,.pv-demoing .runline{visibility:hidden}

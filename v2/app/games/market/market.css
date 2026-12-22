@@ -371,3 +371,24 @@ button.mk-tk { cursor: pointer; border-radius: 6px; } button.mk-tk:hover { backg
 @media (max-width: 760px) { .mk-critter { width: 42px; height: 42px; } .mk-goat { width: 48px; height: 48px; } .mk-duck { width: 30px; height: 30px; } .mk-duck.small { width: 22px; height: 22px; } .mk-stow { width: 26px; height: 26px; bottom: 26px; } }
 .gk-still .mk-critter, .gk-still .mk-wagon.mk-leap, .gk-still .mk-wagon.mk-brake, .gk-still .mk-load, .gk-still .mk-spark, .gk-still .mk-tumble { animation: none !important; }
 @media (prefers-reduced-motion: reduce) { .mk-critter, .mk-wagon.mk-leap, .mk-wagon.mk-brake, .mk-wagon.mk-wobbly .mk-load { animation: none !important; } }
+/* ---------- G-MARKET: THE RUN (drive.js): he steers Shmuli down the street between shops and races Dovi ---------- */
+.mk-drive { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; display: none; touch-action: none; cursor: pointer; opacity: 1; transition: opacity .26s; }
+.mk-driving .mk-drive { display: block; }
+.mk-drive.out { opacity: 0; }
+.mk-driving .mk-card, .mk-driving .mk-guide, .mk-driving .mk-walker, .mk-driving .mk-front, .mk-driving .mk-tower { opacity: 0 !important; pointer-events: none !important; }
+.mk-hop { position: absolute; right: 18px; bottom: 18px; z-index: 4; width: 92px; height: 92px; border-radius: 50%; border: 4px solid #fff; background: #2f7fd6; color: #fff;
+  font: 800 22px/1 system-ui, sans-serif; box-shadow: 0 6px 16px rgba(0,0,0,.35); cursor: pointer; display: none; }
+.mk-driving .mk-hop:not([hidden]) { display: block; }
+.mk-hop:active { transform: scale(.94); }
+.mk-dhint { position: absolute; left: 50%; top: 150px; transform: translateX(-50%); z-index: 4; background: rgba(40,24,8,.82); color: #fff; padding: 10px 18px; border-radius: 14px;
+  font: 600 20px/1.3 system-ui, sans-serif; opacity: 0; transition: opacity .3s; pointer-events: none; white-space: nowrap; }
+.mk-dhint b { color: #ffd65a; }
+.mk-driving .mk-dhint.on { opacity: 1; }
+.mk-dovi { position: absolute; bottom: 30px; left: calc(4px + var(--p, 0) * (100% - 60px)); width: 52px; height: auto; z-index: 0; transition: left .2s linear; filter: drop-shadow(0 2px 2px rgba(0,0,0,.45)); pointer-events: none; }
+.mk-race { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 10px; margin: 4px 0 10px; font-weight: 700; font-size: 19px; }
+.mk-race img { height: 44px; }
+.mk-race span { flex-basis: 100%; font-weight: 500; font-size: 16px; opacity: .85; }
+.mk-race.won { color: #1f7a2e; }
+@media (max-width: 760px) { .mk-hop { width: 78px; height: 78px; right: 12px; bottom: 14px; font-size: 19px; } .mk-dhint { top: 152px; font-size: 16px; white-space: normal; width: 86vw; text-align: center; }
+  .mk-dovi { width: 40px; bottom: 34px; } }
+.mk-driving .mk-top { z-index: 3; }
