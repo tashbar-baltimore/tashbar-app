@@ -292,6 +292,9 @@
       var lab = function (n) { return '<span class="krbin"><b>' + n + '</b><span class="krclap">' + Array(n + 1).join('👏') + '</span></span>'; };
       return on({ kind: 'sort', say: 'Clap each word. Put it with 1, 2 or 3 claps.', bins: [lab(1), lab(2), lab(3)], cards: cs.map(function (c) { return [card(c[0]), c[1]]; }),
         why: cs.map(function (c) { return c[0] + ': ' + (c[1] + 1); }).join(', ') + '.', short: 'Clap and sort', ansText: cs.map(function (c) { return c[0] + ' ' + (c[1] + 1); }).join(', ') }); };
+    /* WSK1-VERIFY 2026-12-22: the warm-up of K-R1 (builds on listening): he hears a word and taps its picture */
+    var hearPic = function () { var ws = shuffle(CLAP[1].filter(function (w) { return BAN.indexOf(w) < 0 && PIC[w]; })).slice(0, 4), w = ws[0];
+      return on({ kind: 'findall', say: 'Listen: ' + w + '. Tap the ' + w + '.', hear: w, cards: shuffle(ws).map(card), find: [card(w)], why: 'This is the <b>' + w + '</b>.', short: 'Find ' + w, ansText: w }); };
     var order = function () { var ws = shuffle(CLAP[1]).slice(0, 3);
       var lab = function (n) { return '<span class="krbin"><b>' + n + '</b>' + (n === 1 ? '<span class="krclap">👉</span>' : '') + '</span>'; };
       return on({ kind: 'sort', say: 'Listen: ' + ws.join(', ') + '. Put them in order. Start on the left.', hear: ws.join('. '), bins: [lab(1), lab(2), lab(3)], cards: shuffle(ws.map(function (w, i) { return [card(w), i]; })),
@@ -430,7 +433,7 @@
         setTimeout(function () { STAGE.speak(C.kind === 'claps' ? w + '. Clap it slowly.' : C.kind === 'letter' && HOLD[L] ? w + '. ' + HOLD[L] + '... ' + w + '.' : w + '. Say it slowly. ' + w + '.'); }, 300);
         PV.next('Next', one); };
       PV.show(sc, STAGE.say('Let\'s <em>look at it again</em>.')); PV.next('Show me', one); };
-    window.__KR = { rhymeSort: rhymeSort, hearSort: hearSort, letterSort: letterSort, three: three, start: start, two: two, letter: letter, rhyme: rhyme, claps: claps, joinW: joinW, order: order, build: build, gen: gen, checkSet: checkSet, FIRST: FIRST, PIC: PIC, RIME: RIME, CLAP: CLAP, cfg: C };
+    window.__KR = { hearPic: hearPic, rhymeSort: rhymeSort, hearSort: hearSort, letterSort: letterSort, three: three, start: start, two: two, letter: letter, rhyme: rhyme, claps: claps, joinW: joinW, order: order, build: build, gen: gen, checkSet: checkSet, FIRST: FIRST, PIC: PIC, RIME: RIME, CLAP: CLAP, cfg: C };
     window.addEventListener('DOMContentLoaded', function () { PV.run({ id: C.id, skill: C.skill, builds: C.builds, game: C.game, hear: true, grower: { label: 'Stars', slots: 24 }, screens: S, scene: SCN || undefined, reteach: reteach, photos: W ? [[W.pic, W.alt]] : [] }); });
   };
 })();
