@@ -10981,6 +10981,22 @@
 "stale": []
 }
 },
+"reading/r8-1": {
+"files": [
+"v2/app/reading/r8-1.html",
+"v2/app/reading/r8-1.js"
+],
+"play": {
+"at": "07ffb9d11b9211285de1bb518746a06af5cca3a4",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "",
+"ok": false,
+"stale": []
+}
+},
 "share0": {
 "files": [
 "v2/app/g2-math/share0.html",

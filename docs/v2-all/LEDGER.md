@@ -40,13 +40,13 @@ Seats are from STATUS.md (sections F, H). Grammar, Writing, Science, History and
 | Reading comprehension | 5 | 14 | 7 | 0 | 0 | 0 | 0 | 0 | A8/J3 (Review Rooms) |
 | Reading comprehension | 6 | 13 | 13 | 0 | 5 | 6 | 6 | 6 | A8/J3 (Review Rooms) |
 | Reading comprehension | 7 | 12 | 12 | 0 | 0 | 5 | 5 | 5 | A8/J3 (Review Rooms) |
-| Reading comprehension | 8 | 12 | 7 | 0 | 0 | 0 | 0 | 0 | A8/J3 (Review Rooms) |
+| Reading comprehension | 8 | 12 | 8 | 0 | 0 | 1 | 1 | 1 | A8/J3 (Review Rooms) |
 | Writing | 4 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | no seat yet |
 | Writing | 6 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | no seat yet |
 | Science (Niflaos HaBorei) | 1-8 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | no seat yet |
 | History and geography | 2-8 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | no seat yet |
 | Financial literacy | 6-8 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | no seat yet |
-| **All** | | **781** | **728** | **371** | **540** | **639** | **574** | **606** | |
+| **All** | | **781** | **729** | **371** | **540** | **640** | **575** | **607** | |
 
 ## MONDAY: what is left in every required unit (finish 2026-12-28)
 
@@ -86,8 +86,8 @@ Required: Math, Word Study and Spelling, Grammar, capitals and punctuation, Read
 | Reading comprehension | 5 | 14 | 14 | 0 | 0 | 0 | 0 |
 | Reading comprehension | 6 | 13 | 7 | 0 | 6 | 0 | 0 |
 | Reading comprehension | 7 | 12 | 7 | 0 | 4 | 1 | 0 |
-| Reading comprehension | 8 | 12 | 12 | 0 | 0 | 0 | 0 |
-| **All required** | | **776** | **102** | **32** | **189** | **410** | **43** |
+| Reading comprehension | 8 | 12 | 11 | 0 | 1 | 0 | 0 |
+| **All required** | | **776** | **101** | **32** | **190** | **410** | **43** |
 
 **Not required for Monday:** Writing 4 (1), Writing 6 (1), Science (Niflaos HaBorei) 1-8 (1), History and geography 2-8 (1), Financial literacy 6-8 (1). Not in the Monday core (the Royal Road order, HoS 2026-12-20 decision 4: math, word study and spelling, grammar, reading comprehension). Listed, never dropped. HOS QUESTION: are Writing, Science, History and Financial literacy out of the Monday core?
 
@@ -159,17 +159,18 @@ Required: Math, Word Study and Spelling, Grammar, capitals and punctuation, Read
 | RD7-BUILD-RD-FIX | Reading comprehension | 7 | BUILD | 7 | RD-FIX (session_019CjfB43Q4WgRzbr44nvxFv) | RD-BUILD | 2026-12-25 | `reading/r7-t0005` `reading/r7-t0014` `reading/r7-t0021` `reading/r7-t0028` `reading/r7-t0035` `reading/r7-t0042` `reading/r7-t0049` |
 | RD7-FIX-RD-BUILD-78 | Reading comprehension | 7 | FIX | 4 | RD-BUILD-78 (session_018i8rBwhE34cMn3CJDcfZoX (split from RD-BUILD 2026-12-22 03:20 UTC: RDG.L07.01-05, RDG.L08.01-05; RD-BUILD keeps Grades 1, 2, 3, 5)) | RD-FIX | 2026-12-25 | `reading/r7-1` `reading/r7-2` `reading/r7-3` `reading/r7-5` |
 | RD7-VERIFY-RD-BUILD-78 | Reading comprehension | 7 | VERIFY (checks) | 1 | RD-BUILD-78 (session_018i8rBwhE34cMn3CJDcfZoX (split from RD-BUILD 2026-12-22 03:20 UTC: RDG.L07.01-05, RDG.L08.01-05; RD-BUILD keeps Grades 1, 2, 3, 5)) | RD-FIX | 2026-12-26 | `reading/r7-4` |
-| RD8-BUILD-RD-BUILD-78 | Reading comprehension | 8 | BUILD | 5 | RD-BUILD-78 (session_018i8rBwhE34cMn3CJDcfZoX (split from RD-BUILD 2026-12-22 03:20 UTC: RDG.L07.01-05, RDG.L08.01-05; RD-BUILD keeps Grades 1, 2, 3, 5)) | RD-FIX | 2026-12-25 | `RDG.L08.01` `RDG.L08.02` `RDG.L08.03` `RDG.L08.04` `RDG.L08.05` |
+| RD8-BUILD-RD-BUILD-78 | Reading comprehension | 8 | BUILD | 4 | RD-BUILD-78 (session_018i8rBwhE34cMn3CJDcfZoX (split from RD-BUILD 2026-12-22 03:20 UTC: RDG.L07.01-05, RDG.L08.01-05; RD-BUILD keeps Grades 1, 2, 3, 5)) | RD-FIX | 2026-12-25 | `RDG.L08.02` `RDG.L08.03` `RDG.L08.04` `RDG.L08.05` |
 | RD8-BUILD-RD-FIX | Reading comprehension | 8 | BUILD | 7 | RD-FIX (session_019CjfB43Q4WgRzbr44nvxFv) | RD-BUILD | 2026-12-25 | `reading/r8-t0008` `reading/r8-t0015` `reading/r8-t0022` `reading/r8-t0029` `reading/r8-t0036` `reading/r8-t0043` `reading/r8-t0050` |
+| RD8-FIX-RD-BUILD-78 | Reading comprehension | 8 | FIX | 1 | RD-BUILD-78 (session_018i8rBwhE34cMn3CJDcfZoX (split from RD-BUILD 2026-12-22 03:20 UTC: RDG.L07.01-05, RDG.L08.01-05; RD-BUILD keeps Grades 1, 2, 3, 5)) | RD-FIX | 2026-12-25 | `reading/r8-1` |
 
 ## The gaps, by next step
 
 | Next step | Rungs |
 |---|---|
 | a person looks at 1366 and phone size | 370 |
-| fix the rules it fails | 203 |
+| fix the rules it fails | 204 |
 | run the rules check (audit.py) | 102 |
-| write and build the lesson | 53 |
+| write and build the lesson | 52 |
 | move onto the shared stage (a reading/ page), then the rules check | 52 |
 | wire its game half (half.js) | 1 |
 
@@ -1091,7 +1092,7 @@ Required: Math, Word Study and Spelling, Grammar, capitals and punctuation, Read
 
 | Code | Skill | Lesson | Built | Rules | Review | Game half | Pictures | Played | MONDAY | Why | Next step | Seat |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| RDG.L08.01 | Theme across a long story |  | no | — | — | named, not wired: The Word Tower (key words) | — | — | **BUILD** | not written | write and build the lesson | A8/J3 (Review Rooms) |
+| RDG.L08.01 | Theme across a long story | `/reading/r8-1.html` | yes | FAILS 1: NEVER BEND independent review, no score below 3: none yet | missing or below 3 | yes: The Word Tower | yes | yes (robot, 2026-12-22) | **FIX** | FAILS 1: NEVER BEND independent review, no score below 3: none yet | fix the rules it fails | A8/J3 (Review Rooms) |
 | RDG.L08.02 | Explain a quote and why it matters |  | no | — | — | named, not wired: The Word Tower (key words) | — | — | **BUILD** | not written | write and build the lesson | A8/J3 (Review Rooms) |
 | RDG.L08.03 | History through a real Jewish novel (books to read shelf) |  | no | — | — | named, not wired: The Word Tower (key words) | — | — | **BUILD** | not written | write and build the lesson | A8/J3 (Review Rooms) |
 | RDG.L08.04 | Nonfiction and story side by side |  | no | — | — | named, not wired: The Word Tower (key words) | — | — | **BUILD** | not written | write and build the lesson | A8/J3 (Review Rooms) |

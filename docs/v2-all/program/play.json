@@ -6643,6 +6643,17 @@
    "nfails": 0,
    "commit": "4d77310bbbafa3f3fcf8225e44c307341f5df682",
    "date": "2026-12-22"
+  },
+  "reading/r8-1": {
+   "both": true,
+   "sizes": [
+    "1366",
+    "390"
+   ],
+   "fails": [],
+   "nfails": 0,
+   "commit": "07ffb9d11b9211285de1bb518746a06af5cca3a4",
+   "date": "2026-12-22"
   }
  },
  "note": "Robot play (v2/tests/g2-math-pv.js): 1366x768 all right, 390x844 with misses. A robot play is not a person looking."
