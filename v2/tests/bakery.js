@@ -168,11 +168,12 @@ module.exports = async function (browser) {
     } catch (e) { out.fails.push('Bakery ' + tag + ': ' + String(e).slice(0, 220)); }
     await ctx.close();
   }
-  await play(1366, 768, true, 2, B.levels[0]);
-  await play(1366, 768, true, 1, B.levels[1]);
-  await play(390, 844, false, 1, B.levels[1]);
-  await play(390, 844, false, 0, B.levels[0]);
-  for (const id of ['B3E', 'B3', 'B3B', 'B3C', 'B3D', 'B4']) { await play(1366, 768, true, 2, B.by[id]); await play(390, 844, false, 1, B.by[id]); }
+  const ONLY = process.env.BK_LV ? process.env.BK_LV.split(',') : null, want = id => !ONLY || ONLY.indexOf(id) >= 0;   /* BK_LV=B1,B3 plays only those (a quick look) */
+  if (want(B.levels[0].id)) await play(1366, 768, true, 2, B.levels[0]);
+  if (want(B.levels[1].id)) await play(1366, 768, true, 1, B.levels[1]);
+  if (want(B.levels[1].id)) await play(390, 844, false, 1, B.levels[1]);
+  if (want(B.levels[0].id)) await play(390, 844, false, 0, B.levels[0]);
+  for (const id of ['B3E', 'B3', 'B3B', 'B3C', 'B3D', 'B4']) if (want(id)) { await play(1366, 768, true, 2, B.by[id]); await play(390, 844, false, 1, B.by[id]); }
   return out;
 };
 if (require.main === module) {

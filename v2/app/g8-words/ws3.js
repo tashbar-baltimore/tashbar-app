@@ -44,7 +44,7 @@ teach: [
  { label: 'cycl', title: 'Now <em>bicycle</em>.', parts: ['bi', 'cycl', 'e'], notes: ['<b>Bi</b> means two.', 'The root <b>cycl</b> means circle, wheel.'], end: 'bi + cycl + e: bicycle.', we: { w: 'recycle', hint: 'Like bicycle: re, cycl, then e.' } }
 ],
 reteach: { way: 'One picture for each root', teach: [
- { title: 'Star: <em>asteroid</em>.', parts: ['aster', 'oid'], notes: ['Star is <b>aster</b>.', 'A rock that shines like a star.'], end: 'Star: astr, aster.' },
+ { title: 'Star: <em>asteroid</em>.', parts: ['aster', 'oid'], notes: ['Star is <b>aster</b>.', 'A rock in space, named for the stars.'], end: 'Star: astr, aster.' },
  { title: 'Circle: <em>recycle</em>.', parts: ['re', 'cycl', 'e'], notes: ['The paper goes around again.', 'Circle is <b>cycl</b>, with y.'], end: 'Circle: cycl.' } ] },
 who: { kind: 'who', say: 'Who spelled the missing word right?', show: '<p class="spsent">We ___ old newspapers.</p>',
  opts: [ { name: 'Gavriel', pic: '/pics/ws6-cast-gavriel.webp', say: 'recycle' }, { name: 'Yoni', pic: '/pics/ws6-cast-yoni.webp', say: 'resycle' } ], right: 0, c: 'recicle',

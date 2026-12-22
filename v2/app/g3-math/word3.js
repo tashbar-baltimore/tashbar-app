@@ -65,7 +65,7 @@
   /* TEACH (1b, review l23g3-s1-fresh3): Watch me plays the way on the picture (PV.playDemo), then Together right after */
   S.push({ id: 'teach1', sec: 'learn', label: 'Watch me: two steps', run: function (sc) {
     PV.playDemo(sc, 'How many boys in all?', two(function () { return T.chairs(3, 4, 5); }), [
-      { line: '3 benches of 4 boys: the same size. Times.', sel: '[data-op="×"]' },
+      { line: '4 boys on each of 3 benches. The same on each: times.', sel: '[data-op="×"]' },
       { line: '3 × 4 = 12 boys.', sel: ['[data-k="1"]', '[data-k="2"]', '[data-k="ck"]'] },
       { line: '5 more come: plus.', sel: '[data-op="+"]' },
       { line: '12 + 5 = <b>17</b> boys.', sel: ['[data-k="1"]', '[data-k="7"]'], mark: '[data-k="ck"]', wait: 1800 }]);
