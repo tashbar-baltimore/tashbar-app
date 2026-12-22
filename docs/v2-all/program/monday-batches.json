@@ -912,9 +912,12 @@
   "sn": "Grammar, capitals and punctuation",
   "g": "3",
   "m": "VERIFY (checks)",
-  "n": 1,
+  "n": 4,
   "ids": [
-   "grammar/g3-25"
+   "grammar/g3-2",
+   "grammar/g3-3",
+   "grammar/g3-25",
+   "grammar/g3-31"
   ],
   "owner": "GR3-FIX",
   "rev": "GR6-FIX",
@@ -925,11 +928,9 @@
   "sn": "Grammar, capitals and punctuation",
   "g": "3",
   "m": "VERIFY (look)",
-  "n": 61,
+  "n": 58,
   "ids": [
    "grammar/g3-1",
-   "grammar/g3-2",
-   "grammar/g3-3",
    "grammar/g3-4",
    "grammar/g3-7",
    "grammar/g3-8",
@@ -953,7 +954,6 @@
    "grammar/g3-28",
    "grammar/g3-29",
    "grammar/g3-30",
-   "grammar/g3-31",
    "grammar/g3-32",
    "grammar/g3-33",
    "grammar/g3-34",

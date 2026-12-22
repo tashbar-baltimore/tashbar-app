@@ -21,7 +21,7 @@ GRU({
   hookb: P('Which sign is written right?', '', ['shmuli and i bake cakes', 'Shmuli and I bake cakes.', 'Shmuli and i bake cakes.'], 1, 'A capital to start, a capital for <b>I</b>, and a period: <b>Shmuli and I bake cakes.</b>', { pay: 'A good sign!' }),
   warm: [
     P('Which question matches?', sh('Abba is busy.'), ['Abba is busy?', 'Busy is Abba?', 'Is Abba busy?'], 2, 'Move <b>is</b> to the front: <b>Is Abba busy?</b>'),
-    P('Which end mark does it need?', 'Abba says calmly: <b>Shmuli asked if the cake was ready___</b>', EM, 0, 'It tells what Shmuli asked. It is a statement. It needs a period.')
+    P('Which end mark does it need?', 'Abba says calmly: <b>Shmuli asked if the cake was <span style="white-space:nowrap">ready___</span></b>', EM, 0, 'It tells what Shmuli asked. It is a statement. It needs a period.')
   ],
   teach: [
     { label: 'the start', title: 'A sentence starts with a <em>capital</em>.', text: 'The cake is ready.',
@@ -53,9 +53,9 @@ GRU({
     P('Which line is written right?', '', ['Can eli help?', 'Can Eli help?', 'can Eli help?'], 1, 'Capital start, capital name, question mark: <b>Can Eli help?</b>'),
     P('Which line is written right?', '', ['Hop and I hid.', 'hop and I hid.', 'Hop and i hid.'], 0, 'A name and I both get capitals: <b>Hop and I hid.</b>'),
     P('Which line is written right?', '', ['Shmuli frosted the cake?', 'shmuli frosted the cake.', 'Shmuli frosted the cake.'], 2, 'It tells, so it ends with a period: <b>Shmuli frosted the cake.</b>'),
-    P('Which end mark does it need?', 'Eli says calmly: <b>Is the cake ready___</b>', EM, 1, 'It asks. It needs a question mark.'),
-    P('Which end mark does it need?', 'Abba says calmly: <b>Eli and I washed the bowls___</b>', EM, 0, 'It tells. It needs a period.'),
-    P('Which end mark does it need?', 'Eli shouts: <b>Hooray, the cake is ready___</b>', EM, 2, 'Hooray shows a strong feeling, and Eli shouts. It needs an exclamation mark.', { hint: 'Does it ask or tell? Is he calm, or does he shout?' }),
+    P('Which end mark does it need?', 'Eli says calmly: <b>Is the cake <span style="white-space:nowrap">ready___</span></b>', EM, 1, 'It asks. It needs a question mark.'),
+    P('Which end mark does it need?', 'Abba says calmly: <b>Eli and I washed the <span style="white-space:nowrap">bowls___</span></b>', EM, 0, 'It tells. It needs a period.'),
+    P('Which end mark does it need?', 'Eli shouts: <b>Hooray, the cake is <span style="white-space:nowrap">ready___</span></b>', EM, 2, 'Hooray shows a strong feeling, and Eli shouts. It needs an exclamation mark.', { hint: 'Does it ask or tell? Is he calm, or does he shout?' }),
     W('Is it written right? Who\'s right?', sh('Where is Hop?'), ['Avi', 'Yes. Capital start, capital name, question mark.'], ['Naftali', 'No. It tells where Hop is, so it needs a period.'], 0, 'It asks where Hop is. All three things are right.', { c: ['Dovid', 'No. Hop does not need a capital.'] })
   ],
   L3: [
@@ -89,8 +89,8 @@ GRU({
     T('Now hop and shmuli play.', ['hop', 'shmuli'], TC, 'Two names: <b>Hop, Shmuli</b>.'),
     P('Which line is written right?', '', ['I like Hop.', 'i like Hop.', 'I like hop.'], 0, '<b>I</b> and the name <b>Hop</b> get capitals.'),
     P('Which line is written right?', '', ['Is shmuli here?', 'is Shmuli here?', 'Is Shmuli here?'], 2, 'Capital start and capital name: <b>Is Shmuli here?</b>'),
-    P('Which end mark does it need?', 'Eli says calmly: <b>Where did the flour go___</b>', EM, 1, 'It asks. It needs a question mark.'),
-    P('Which end mark does it need?', 'Abba says calmly: <b>Shmuli and I swept the floor___</b>', EM, 0, 'It tells. It needs a period.'),
+    P('Which end mark does it need?', 'Eli says calmly: <b>Where did the flour <span style="white-space:nowrap">go___</span></b>', EM, 1, 'It asks. It needs a question mark.'),
+    P('Which end mark does it need?', 'Abba says calmly: <b>Shmuli and I swept the <span style="white-space:nowrap">floor___</span></b>', EM, 0, 'It tells. It needs a period.'),
     B('Eli and I sang.', FC, 'A name and I: <b>Eli and I sang.</b>', ['eli', 'i'], { show: fixit('eli and i sang.') }),
     B('Can Hop come in?', FX, 'A capital name, and it asks: <b>Can Hop come in?</b>', ['hop', '.'], { show: fixit('can hop come in.') }),
     W('Is it written right? Who\'s right?', sh('Did eli bring the eggs?'), ['Dovid', 'Yes. It ends with a question mark.'], ['Avi', 'No. The name Eli needs a capital.'], 1, 'The end is right, but the name needs a capital: <b>Did Eli bring the eggs?</b>', { c: ['Chaim', 'No. It needs a period at the end.'] }),

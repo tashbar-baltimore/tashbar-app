@@ -6648,9 +6648,11 @@
 "v2/app/grammar/g3-2.js"
 ],
 "play": {
-"at": "021c47381",
+"at": "4f8faebc4",
 "both": true,
-"stale": []
+"stale": [
+"v2/app/grammar/g3-2.js"
+]
 },
 "rules": {
 "at": "8daddbe25",
@@ -6826,9 +6828,11 @@
 "v2/app/grammar/g3-3.js"
 ],
 "play": {
-"at": "021c47381",
+"at": "4f8faebc4",
 "both": true,
-"stale": []
+"stale": [
+"v2/app/grammar/g3-3.js"
+]
 },
 "rules": {
 "at": "8daddbe25",
@@ -6858,9 +6862,11 @@
 "v2/app/grammar/g3-31.js"
 ],
 "play": {
-"at": "2c62fd620",
+"at": "4f8faebc4",
 "both": true,
-"stale": []
+"stale": [
+"v2/app/grammar/g3-31.js"
+]
 },
 "rules": {
 "at": "8daddbe25",
