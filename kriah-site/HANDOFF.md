@@ -315,4 +315,13 @@ Other screen tests: `ls kriah-site/tests/play-*.js`. Pictures for your own look:
 - Checks: play-run 29, doors 26, path 17, room 24, garden 142, catchup 10, check-voice/onedoor/items/spine: 0 fail.
   Failing the SAME on GATE's own build (not this work): play-system 9, play-start 2, play-heart 3, gardentrace 5 ("no lesson
   for placed at Kaf/Sin"), play-local 4 (lesson 1 title, Veis placement, map) -> course after the reorder (CURRICULUM/SPINE).
-- NEXT: kriyah-system fast-forward (pre-live rebuilds), play the pre-live link (host needs allowing); then fix the stale tests above.
+- DONE (HOS-1222-1): placement is his first quest (app.js placePage, site.css "first quest"): the gate behind it, the General's
+  word on the first card (no extra screen), a lantern per part lit when the part is done (never for right/wrong; no hints, no
+  clock), Right / Not yet on the bottom strip like a lesson, the key's corner kept free (a tap for Right never hits Stop).
+  Stop saves it (K.S.placeP, v:1); the grown-ups' button says "Go on with the checkup"; nothing is set until the end.
+  Played 1366 + 390: stop at 14, resume "Welcome back!", strong reader 91 taps to the end; no page errors.
+- TRIED AND REVERTED (a9ca3ee, do not redo): a placement "fast lane" (8 letters right -> words first, letters back at the end).
+  Strong reader 91 -> 81 cards, but a boy with a late letter gap (play-local's Veis boy) 35 -> 82. Net loss: reverted to cf94434a.
+  A safer cut, if wanted: fewer cards inside the letters part itself (e.g. two letters per card), with sim-system.
+- Pre-existing on base too: play-local hangs at the build game (locked for that boy), play-course 6, play-firstminute 2.
+- NEXT: fast-forward kriyah-system; play pre-live (host needs allowing); new + returning paths with results, time, taps.

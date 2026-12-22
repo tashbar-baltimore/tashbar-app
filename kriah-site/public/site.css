@@ -1161,3 +1161,40 @@ body:has(#app > .panel.reward){background:#2f4d22 url(art/kk-garden-open.webp) c
 @keyframes kkrew{from{transform:scale(.85) translateY(20px);opacity:0}}
 @media (prefers-reduced-motion:reduce){#app > .panel.reward{animation:none}}
 body:has(#app > .panel.reward) > header{display:none}   /* GATE 12-22: the page title (and its untaught Hebrew) never sits over the Garden picture */
+
+/* GATE 12-22 (HoS 12-22: "placement becomes a happy first quest"): the checkup is his first quest at the kingdom gate. Big Hebrew on a
+   parchment card, a lantern for each part (lit when the part is done, never for right or wrong), the General's word on the first card
+   and at each checkpoint, and the grown-up's Right / Not yet on the bottom strip, as in a lesson. */
+body:has(#app > .panel.kkquest){background:#1a0f06 url(art/kk-gate-open.webp) center/cover no-repeat fixed}
+body:has(#app > .panel.kkquest) > header{display:none}
+#app > .panel.kkquest{max-width:760px;margin:3vh auto 16px;background:#fffaf0f2;border:3px solid #e9b949;box-shadow:0 0 36px #ffd34d66,0 10px 30px #0007;position:relative}
+#app > .panel.place{padding-bottom:12px}
+.pq-lamps{display:flex;justify-content:center;gap:14px;margin:-2px 0 10px}
+.pq-lamp{width:22px;height:30px;border-radius:9px 9px 6px 6px;background:#5b4a35;border:2px solid #8a6a3a;position:relative;transition:background .5s,box-shadow .5s}
+.pq-lamp::before{content:"";position:absolute;left:50%;top:-7px;width:8px;height:6px;margin-left:-4px;border-radius:3px 3px 0 0;background:#8a6a3a}
+.pq-lamp.now{background:#c9902d;box-shadow:0 0 8px #ffcf5a88;animation:pqglow 1.6s ease-in-out infinite}
+.pq-lamp.lit{background:#ffd34d;box-shadow:0 0 14px #ffd34dcc,0 0 4px #fff inset}
+@keyframes pqglow{50%{box-shadow:0 0 16px #ffcf5acc}}
+.pq-hi{display:flex;align-items:center;gap:10px;margin:4px 0 6px;animation:pqhi .5s cubic-bezier(.3,1.5,.5,1)}
+.pq-hi img{width:72px;height:72px;object-fit:contain;flex:none}
+.pq-hi p{margin:0;background:#f6e3b4;border:2px solid #c9a35a;border-radius:14px;padding:8px 12px;font-weight:700;color:#4a2d12;font-size:18px}
+@keyframes pqhi{from{transform:translateY(-10px);opacity:0}}
+.place.kkquest .kid .big{font-size:clamp(96px,16vh,150px)}
+.place.kkquest .kid .big.word{font-size:clamp(72px,12vh,120px)}
+.place.kkquest .kid .big.line{font-size:clamp(34px,6vh,54px)}
+.place .pq-adult{position:fixed;left:0;right:0;bottom:0;z-index:66;margin:0;padding:8px 190px;background:linear-gradient(#1a0f06cc,#0e0804f2);border-top:1px solid #ffe08a44;color:#ffe9b0;
+ display:flex;align-items:center;gap:16px;flex-wrap:wrap;justify-content:center}
+.place .pq-adult .should{margin:0;color:#ffe9b0;font:600 16px/1.4 Nunito,sans-serif}.place .pq-adult .should b{color:#ffe08a;font-weight:900}.place .pq-adult .should b{color:#fff}
+.place .pq-adult .answers{margin:0;display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.place .pq-adult .muted{display:none}
+.place .pq-adult .row{margin:0}
+.kkbarred #app > .panel.place{margin-bottom:96px}
+@media (max-width:760px){
+ #app > .panel.kkquest{margin:1vh 6px 16px}
+ .place .pq-adult{padding:6px 8px 8px 124px;gap:6px;min-height:64px}   /* the key's corner is kept free: a tap meant for Right never lands on Stop */
+ body:has(#app > .panel.place) .kkbarkey,body:has(#app > .panel.place) #app .row>button.kkbk{bottom:12px!important}
+ .place .pq-adult .should{flex-basis:100%;text-align:left;font-size:15px}
+ .place .pq-adult .answers button{padding:8px 12px;font-size:16px}
+ .pq-hi img{width:54px;height:54px}.pq-hi p{font-size:16px}
+ .kkbarred #app > .panel.place{margin-bottom:150px}}
+@media (prefers-reduced-motion:reduce){.pq-lamp.now,.pq-hi{animation:none}}

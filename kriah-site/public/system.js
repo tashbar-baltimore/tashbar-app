@@ -212,11 +212,7 @@ function againItem(it, P){ const t = placeTally(P), bad = new Set(Object.keys(t)
   return Object.assign({}, it, {show:pick.show, say:pick.say, kind:pick.kind==='beat'||pick.kind==='name' ? pick.kind : (it.kind==='line' ? 'line' : pick.kind), answer:pick.answer, upTo:undefined}, {again:true}); }
 function placeItem(P){ const secs = placeSections(), holes = placeHoles(P), cut = holes.length >= 2 ? holes[1].lesson : Infinity, holeIds = new Set(holes.map(h=>h.id));
   const T = placeTally(P), sure = id => T[id] && T[id].right >= 2 && !T[id].miss;   // read right twice, no miss: enough (about 2 minutes)
-  const cr = P.lettersBack ? credit(P) : null, proven = id => cr && (cr[id]||0) >= 2 && !(T[id] && T[id].miss);   // GATE 12-22 (HoS: "stop probing what is already clear"): a letter read right inside 2 words
-  const KB = root.KriahBrain || (typeof require==='function' ? require('./brain.js') : null),
-    twinCard = it => it.kind!=='pick' && KB && [...String(it.show||'')].some(c => KB.twinsOf(c).length);   // a letter with a look-alike is always asked: the twin tap is the gap evidence (HoS 12-22: "keep enough evidence to find the exact gaps")
-  const skipBack = it => P.lettersBack && it.sec==='letters' && !twinCard(it) && (it.kind==='pick' ? [...PSK(it)].filter(id=>id.startsWith('L:')).every(proven) : proven(it.skill));
-  const skip = it => needsUpTo(it) >= cut || sure(it.skill) || [...PSK(it)].some(id=>holeIds.has(id)) || skipBack(Object.assign({sec:secs[P.si] && secs[P.si].id}, it));
+  const skip = it => needsUpTo(it) >= cut || sure(it.skill) || [...PSK(it)].some(id=>holeIds.has(id));
   P.again = P.again.filter(a => !holeIds.has(a.it.skill) && needsUpTo(a.it) < cut);
   if(P.res.length >= TUNE.placeStop && !P.res.some(x=>x.ok)){ P.done = true; P.none = true; return null; }   // none of his first 3 cards right: it ends, kindly (he starts at the first lesson; nothing is earlier)
   while(P.si < secs.length){ const sec = secs[P.si];
@@ -225,22 +221,10 @@ function placeItem(P){ const secs = placeSections(), holes = placeHoles(P), cut 
     if(due) return due.it;
     if(stop){ P.stopped = P.stopped || sec.id; P.si++; P.k = 0; continue; }   // real trouble in this section: on to the next section
     while(P.k < sec.items.length && skip(sec.items[P.k])) P.k++;
-    if(sec.id==='letters' && !P.lettersBack && !P.fast && fastLane(P)){ P.fast = true; P.backK = P.k; P.si++; P.k = 0; continue; }   // GATE 12-22: letters are clear: on to nekudos and words; the rest of the letters come back at the end
     if(P.k < sec.items.length) return Object.assign({sec:sec.id, secName:sec.name}, sec.items[P.k]);
-    P.si++; P.k = 0;
-    if(P.lettersBack && sec.id==='letters'){ P.si = secs.length; break; }   // the letters that came back were the last thing to ask
-    if(P.si >= secs.length && P.fast && !P.lettersBack){ P.lettersBack = true; P.si = 0; P.k = P.backK; } }   // ... only the letters no word has shown he reads
+    P.si++; P.k = 0; }
   P.done = true; return null; }
-/* GATE 12-22, the fast lane (HoS 12-22: "Stop probing what is already clear, but keep enough evidence to find the exact gaps"):
-   8 letter cards read right in a row, no miss in the letters: the checkup goes on to nekudos and words. At the end it comes back
-   and asks only the letters (and look-alike pairs) that no 2 right-read words have shown. A miss anywhere keeps the full walk. */
-const FAST = 8;
-function fastLane(P){ const L = P.res.filter(x=>x.sec==='letters'); return L.length >= FAST && L.every(x=>x.ok); }
-function provenCards(P, cr){ if(!P.fast) return []; const T = placeTally(P), ok = id => (cr[id]||0) >= 2 && !(T[id] && T[id].miss);   // the letter cards the fast lane skipped: shown in words, so they count as asked
-  const KB = root.KriahBrain || (typeof require==='function' ? require('./brain.js') : null);
-  return placeSections()[0].items.filter(it => !(it.kind!=='pick' && KB && [...String(it.show||'')].some(c => KB.twinsOf(c).length))).filter(it => it.kind==='pick' ? [...PSK(it)].filter(id=>id.startsWith('L:')).every(ok) : ok(it.skill)).map(it => it.skill); }
-function credit(P){ const c = {}; P.res.forEach(x => { if(!x.ok || !x.show || x.kind==='name' || x.kind==='pick') return; [...CO().skillsOf(x.show, x.kind, x.answer)].filter(id=>id.startsWith('L:')).forEach(id => { c[id] = (c[id]||0) + 1; }); }); return c; }
-function placeAnswer(S, P, ok, day, code){ const it = placeItem(P); if(!it) return null; P.res.push({lesson:it.lesson, skill:it.skill, ok:!!ok, sec:it.sec, again:!!it.again, show:it.show, kind:it.kind, answer:it.answer});
+function placeAnswer(S, P, ok, day, code){ const it = placeItem(P); if(!it) return null; P.res.push({lesson:it.lesson, skill:it.skill, ok:!!ok, sec:it.sec, again:!!it.again});
   if(!ok) P.miss[it.sec] = (P.miss[it.sec]||0) + 1;
   if(it.again) P.again = P.again.filter(a => a.it !== it); else P.k++;
   P.n++;
@@ -264,7 +248,7 @@ function placeResult(P){ const C = CO(), t = placeTally(P), holes = placeHoles(P
     const lone = h1.lesson > 0 && holes.filter(h=>h.lesson===h1.lesson).length===1 && right >= 4 && right >= .8*between.length
       && !C.SEQ.some((s,i) => i>h1.lesson && i<hi && s.set && s.set.v.some(v => 'N:'+v===h1.id));   // a nekudah the next sets read with every letter (Part B) is never skipped   // the first lesson (Alef, Beis, Kometz: every beat) is never a lone hole
     if(lone){ fix = h1.id; start = h2 ? h2.lesson : fallback();
-      const cr = credit(P), asked = new Set(P.res.map(x=>x.skill).concat(provenCards(P, cr))), inPlace = new Set(placeSections().flatMap(sec=>sec.items.map(x=>x.skill)));
+      const asked = new Set(P.res.map(x=>x.skill)), inPlace = new Set(placeSections().flatMap(sec=>sec.items.map(x=>x.skill)));
       const untold = C.SEQ.findIndex((s,i) => i < start && (s.teaches||[]).some(id => id!==fix && !(fix.startsWith('L:') && (id.startsWith('TW:') && id.slice(3).split('|').includes(fix.slice(2)) || id.startsWith('B:') && C.skillsOf(id.slice(2)).has(fix))) && inPlace.has(id) && !asked.has(id)));   /* his missing letter's look-alike pair and its beats (Part B sets) are part of the same fix */   // a skill skipped because of the hole (or never reached) is not known
       if(untold >= 0 && untold < start){ start = untold; if(untold <= h1.lesson) fix = null; } }
     else start = h1.lesson; }

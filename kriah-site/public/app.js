@@ -133,7 +133,7 @@ function home(){ if(window.KKGrown) KKGrown.hide();   // the grown-ups' page its
   <h2>${K.S.fromOld?'A new course: find his place':done?'Ready for today':'Start with the checkup'}</h2>
   <p class="muted">${K.S.fromOld?`${who?hisName():'He'} practiced here before. A short checkup (10 to 15 minutes) finds where he starts, so he never goes back to the beginning.`:done?'About 10 minutes: a warm-up of what slipped, then his next lesson.':'10 to 15 minutes. It finds the lesson he should start with.'}</p>
   ${done?homeGame():''}
-  <div class="row">${K.S.fromOld?`<button class="gold" data-go="check">Find his place</button>`:done?`<button class="gold" data-go="lesson">Today's lesson</button>${catchN()?`<button data-go="catchup">A catch-up lesson (${catchN()} left)</button>`:''}<button data-go="palace">The palace</button><button data-go="map">${hisName()}'s gap map</button>`:`<button class="gold" data-go="check">Start the checkup</button>`}</div>
+  <div class="row">${K.S.fromOld?`<button class="gold" data-go="check">${K.S.placeP&&(K.S.placeP.res||[]).length?'Go on with the checkup':'Find his place'}</button>`:done?`<button class="gold" data-go="lesson">Today's lesson</button>${catchN()?`<button data-go="catchup">A catch-up lesson (${catchN()} left)</button>`:''}<button data-go="palace">The palace</button><button data-go="map">${hisName()}'s gap map</button>`:`<button class="gold" data-go="check">${K.S.placeP&&(K.S.placeP.res||[]).length?'Go on with the checkup':'Start the checkup'}</button>`}</div>${K.S.placeP&&(K.S.placeP.res||[]).length?`<p class="muted">Checkup saved: ${K.S.placeP.res.length} cards read. It goes on from the card where he stopped. Nothing is set until the end.</p>`:''}
   ${done&&catchN()?`<p class="muted">The course got new short lessons before his place. Play them any day you like. His place stays where it is.</p>`:''}
   ${done&&H[0]?`<p style="margin-top:14px"><b>Working on now:</b> ${esc(H[0].t)} (${esc(H[0].where)})</p>`:''}
  </section>
@@ -405,20 +405,33 @@ let lastWasCheck = false;
    then each rule with 4 words, then the siddur lines); a section stops after 3 misses. He starts at the first lesson with something
    he did not read right; what comes before counts as "read right once" and comes back in his warm-ups until it is solid.
    The grown-up confirms the start: nothing moves by itself. */
-function placePage(){ const Y=window.KriahSystem, C=window.KriahCourse, day=today(), P=Y.placeStart(), secs=Y.placeSections();
+/* GATE 12-22 (HoS 12-22 09:32 ET: "placement becomes a happy first quest; its validity stays"): the checkup is his first quest in the
+   kingdom. The gate behind it, the General greeting him on the first card (no extra screen, no waiting), a lantern for each part of
+   the checkup that lights when the part is done (never for right or wrong: the scoring stays neutral, no hints, no clock), a word at
+   each checkpoint, and the grown-up's Right / Not yet on the same bottom strip as in a lesson. Stopping keeps his place: the next
+   checkup goes on from the card he stopped at. Nothing about where he starts is set until the end, when the grown-up confirms. */
+const PQ_HI = ['Welcome to the kingdom! Read me what you can.', 'Welcome back! On we go.'];
+const PQ_CHECK = ['A lantern is lit! On to the next part.', 'One more lantern shines! Keep going.', 'Another part done! The road is getting brighter.'];
+function placePage(){ const Y=window.KriahSystem, C=window.KriahCourse, day=today(), secs=Y.placeSections();
+  const back = K.S.placeP && !K.S.placeP.done && K.S.placeP.v===1 && (K.S.placeP.res||[]).length ? K.S.placeP : null, P = back || Object.assign(Y.placeStart(), {v:1, seen:[]});
+  K.S.placeP = P; let hi = back ? PQ_HI[1] : PQ_HI[0], pose = 'forward', lastSec = null, cp = 0;
   const norm=x=>String(x||'').normalize('NFC'), byShow={}; K.BANK.forEach(i=>{ const k=norm(i.show); if(!byShow[k]) byShow[k]=i.id; });
   Stage.off(); Voice.cancel(); let it=Y.placeItem(P), n=0;
-  const draw=()=>{ if(!it) return placeEnd(P);
+  const draw=()=>{ if(!it){ delete K.S.placeP; return placeEnd(P); }
+    if(lastSec && it.sec!==lastSec && !P.seen.includes(lastSec)) P.seen.push(lastSec);
+    if(lastSec && it.sec!==lastSec){ hi = PQ_CHECK[cp++ % PQ_CHECK.length]; pose = 'cheer'; } lastSec = it.sec;
+    const lamps = secs.map(s=>`<span class="pq-lamp ${s.id===it.sec?'now':P.seen.includes(s.id)?'lit':''}" title="${esc(s.name)}"></span>`).join('');
     const sec=secs.find(x=>x.id===it.sec), k=sec.items.findIndex(x=>x.show===it.show)+1, line=/\s/.test(it.show), word=!line&&it.show.replace(/[^א-ת]/g,'').length>1;
     const ids=[...C.skillsOf(it.show, it.kind)], lets=ids.filter(x=>x.startsWith('L:')).map(x=>x.slice(2)), neks=ids.filter(x=>x.startsWith('N:')).map(x=>x.slice(2)).filter(x=>N[x]);
     const opts=lets.flatMap(p=>twinsOf(p).map(t=>({code:'TWIN:'+key(p,t.o), label:'Said '+esc(t.o)}))).concat(neks.flatMap(q=>ntwinsOf(q).map(t=>({code:'NTWIN:'+key(q,t.o), label:'Said '+esc(N[t.o].n)})))).slice(0,3);
-    app.innerHTML=`<section class="panel run place"><div class="hud"><div class="bar"><i style="width:${Math.round(100*(P.si+k/sec.items.length)/secs.length)}%"></i></div><div class="top"><span>Checkup: ${esc(sec.name)}</span><span>${k} of ${sec.items.length}</span></div></div>
+    app.innerHTML=`<section class="panel run place kkquest"><div class="pq-lamps" aria-hidden="true">${lamps}</div><div class="hud"><div class="bar"><i style="width:${Math.round(100*(P.si+k/sec.items.length)/secs.length)}%"></i></div><div class="top"><span>Checkup: ${esc(sec.name)}</span><span>${k} of ${sec.items.length}</span></div></div>
+      ${hi?`<div class="pq-hi"><img src="art/kk2-general-${pose==='cheer'?'cheer':'forward'}.webp" alt=""><p>${esc(hi)}</p></div>`:''}
       <div class="kid"><div class="big ${line?'line':word?'word':''}">${esc(it.show)}</div></div>
-      <div class="adult"><p class="should">He should say: <b>${esc(it.say)}</b></p>
-      <div class="answers"><button class="ok" data-a="1">Right</button>${opts.map(o=>`<button class="no" data-a="0" data-c="${esc(o.code)}">${o.label}</button>`).join('')}<button class="no" data-a="0">Not yet</button></div>
+      <div class="adult pq-adult"><p class="should">He should say: <b>${esc(it.say)}</b></p>
+      <div class="answers"><button class="ok qok" data-a="1">Right</button>${opts.map(o=>`<button class="no qno" data-a="0" data-c="${esc(o.code)}">${o.label}</button>`).join('')}<button class="no qno" data-a="0">Not yet</button></div>
       <p class="muted">If he slips, another card asks it again later. At the end, you choose where he starts.</p>
-      <div class="row"><button class="plain" data-go="home">Stop for now</button></div></div></section>`;
-    if(scrollY>0) scrollTo(0,0);
+      <div class="row"><button class="plain" data-go="home" data-kkbar="stopcheck">Stop for now</button></div></div></section>`;
+    if(scrollY>0) scrollTo(0,0); if(hi && window.KKSay) KKSay.speak(hi); hi = '';
     app.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{ const ok=b.dataset.a==='1', code=b.dataset.c||null, id=byShow[norm(it.show)];
       if(id) K.record(id, ok, ok?null:(code||'WRONG'), 1500, day, 'check');   // the old gap map still sees it
       it=Y.placeAnswer(K.S, P, ok, day, code); n++; save(); draw(); }); };
@@ -426,7 +439,8 @@ function placePage(){ const Y=window.KriahSystem, C=window.KriahCourse, day=toda
 function placeEnd(P){ const Y=window.KriahSystem, C=window.KriahCourse, r=Y.placeResult(P), L=r.lesson, land=C.LANDS[L.u];
   K.S.checkupDone=true; save(true);
   const land0=C.SEQ.findIndex(s=>s.u===L.u), earlier=land0>=0 && land0<r.start ? land0 : (r.start>0 ? r.start-1 : -1);   // starting earlier: the start of his land (or the lesson before)
-  app.innerHTML=`<section class="panel placeend"><h2>Where ${hisName()} starts</h2>
+  if(window.KKSay) KKSay.speak('Every lantern is lit! Your road starts here.');
+  app.innerHTML=`<section class="panel placeend kkquest"><div class="pq-lamps done" aria-hidden="true">${Y.placeSections().map(()=>'<span class="pq-lamp lit"></span>').join('')}</div><h2>Where ${hisName()} starts</h2>
     <p class="placeline">${esc(r.line).replace(esc(L.t), '<b>'+esc(L.t)+'</b>')}</p>
     <p class="muted">${esc(land.name)}, lesson ${r.start+1} of ${C.SEQ.length}. Everything before it comes back in his warm-ups until it is solid.</p>
     <div class="row"><button class="gold" id="placego">Start him at ${esc(L.t)}</button>${earlier>0?`<button id="placeearly">Start earlier: ${esc(C.SEQ[earlier].t)}</button>`:''}${r.start?`<button id="place0">Start at the first lesson</button>`:''}</div></section>`;
