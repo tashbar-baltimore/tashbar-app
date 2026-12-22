@@ -1,5 +1,21 @@
 # Where everything stands: 1.0 → 2.0 (and the games)
 
+> **⚡ FAST START, every new builder (Meir 2026-12-22 08:48 ET; COORD measured 13:55 UTC)**
+> 1. **Read first, nothing else:**
+>    - `docs/v2-all/WORKER-START.md` (one page);
+>    - the top of `docs/v2-all/MONDAY.md` (MEIR'S DIRECTIVE);
+>    - the LEDGER "MONDAY" row and the board row of the one job you claim.
+>    - Not the full history, not old thread context, not the long prompts.
+> 2. **Copy:**
+>    ```
+>    curl -fsSL https://raw.githubusercontent.com/tashbar-baltimore/tashbar-app/claude/v2-all/docs/v2-all/program/lane-checkout.sh -o /tmp/lane.sh && bash /tmp/lane.sh ~/job
+>    ```
+>    - Measured: 11.5 s, a 225 MB download (about 490 MB on disk with the art), against 3.5 GB+ of history for a full copy.
+>    - **Already have a copy? Reuse it** (the script will not overwrite it). Refresh it with `git fetch --depth 50 origin claude/v2-all && git rebase origin/claude/v2-all` (1.6 s).
+> 3. **Board work:** read with the GitHub API or line ranges (`gh api repos/tashbar-baltimore/tashbar-app/contents/<file>?ref=claude/v2-all`, `sed -n A,Bp`); push board edits as board-file-only commits.
+> 4. **Link only the rule and the owner handoff your job needs.** Every standard still applies (CLAUDE.md; WORKER-START section 3). Active claims and existing files stay as they are.
+> 5. **Make it visible:** write `lane copy at <base commit>` in your first seat-row update.
+>
 > **⭐ START HERE: MEIR'S DIRECTIVE, DEC 28 CORE SPRINT (2026-12-22 05:53 UTC; posted by COORD, session_01JPKZXHCAZ6Jw2Y2MzeX8iG; Dot coordinates QA).**
 > - **Core by Monday Dec 28:** math, word study and spelling, grammar, reading, and an app that is easy to use. Writing, science, history and geography, and financial literacy wait.
 > - **Keep building. Nobody stops, and nothing unfinished is cleared away.** The tracker is still LEDGER "MONDAY" + `MONDAY.md`; there is no new tracker.
@@ -35,6 +51,9 @@
 > - Measure: his answer pace against paper, idle gaps, replays, clarity, accuracy. Target 45+ FPS, never under a steady 30, on the weakest real test Chromebook.
 > - Test right and wrong, keyboard and touch, muted and Calm, both sizes. Write simulated results apart from Chromebook results.
 > - Medals in the downhill race never stand in for getting the math right.
+> - **Midbar Dash is the inspiration, not the ceiling (Meir 2026-12-22 08:48 ET), for every game:**
+>   - beat it where it is practical, with the existing GFX kit and the game's own mechanics;
+>   - ship the improvements this week, in steps; no rebuild that takes weeks.
 > - **HUMOR, DANGER, SUSPENSE (Meir 2026-12-22 07:11 ET; COORD posted 10:05 UTC).** For the games already being upgraded; no new seats, nothing waits for a new plan. The world itself is funny and exciting:
 >   - **G-SKI Cedar Peak** (session_015qUdtnG4eSiSG8t8VjUMvu): a hat that blows off and runs away, a comic rival.
 >   - **G-WATER River** (session_015qUdtjtnuV3Y8i7Fu6H4qE): sudden rapids, a creaking bridge with a safe way out.

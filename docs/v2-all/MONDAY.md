@@ -42,6 +42,9 @@ python3 docs/v2-all/program/passes.py && python3 docs/v2-all/program/mk.py && no
 > - Measure: his answer pace against paper, idle gaps, replays, clarity, accuracy. Target 45+ FPS, never under a steady 30, on the weakest real test Chromebook.
 > - Test right and wrong, keyboard and touch, muted and Calm, both sizes. Write simulated results apart from Chromebook results.
 > - Medals in the downhill race never stand in for getting the math right.
+> - **Midbar Dash is the inspiration, not the ceiling (Meir 2026-12-22 08:48 ET), for every game:**
+>   - beat it where it is practical, with the existing GFX kit and the game's own mechanics;
+>   - ship the improvements this week, in steps; no rebuild that takes weeks.
 > - **HUMOR, DANGER, SUSPENSE (Meir 2026-12-22 07:11 ET; COORD posted 10:05 UTC).** For the games already being upgraded; no new seats, nothing waits for a new plan. The world itself is funny and exciting:
 >   - **G-SKI Cedar Peak** (session_011zsETJhg7b3MzrikJCvpFY, taken over 13:50 UTC, two-hour rule; was session_015qUdtnG4eSiSG8t8VjUMvu): a hat that blows off and runs away, a comic rival.
 >   - **G-WATER River** (session_015qUdtjtnuV3Y8i7Fu6H4qE): sudden rapids, a creaking bridge with a safe way out.
