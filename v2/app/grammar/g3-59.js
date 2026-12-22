@@ -86,7 +86,7 @@ GRU({
   mixed: [
     P('Which pronoun fits?', S('Zeidy hugged ___. (Shmuli and Eli)'), ['they', 'them', 'their'], 1, 'After hugged: <b>them</b>.'),
     P('Which word fits?', S('Pita ate ___ plum. (It is Pita\'s.)'), ['he', 'his', 'him'], 1, 'It is Pita\'s: <b>his</b> plum.'),
-    P('Which word fits?', S('Eli hid ___ in the hay. (No one hid him.)'), ['himself', 'hisself', 'his'], 0, 'Eli is the doer: <b>himself</b>.'),
+    P('Which word fits?', S('Eli hid ___ in the hay. (He hid. No one else hid him.)'), ['himself', 'hisself', 'his'], 0, 'Eli is the doer: <b>himself</b>.'),
     P('Which one is right?', '', ['They pulls.', 'They pull.', 'He pull.'], 1, 'They: no -s. <b>They pull.</b>')
   ],
   check: [

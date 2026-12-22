@@ -11,7 +11,7 @@ var NC = ['add a comma before the joining word', 'keep the comma it has', 'no co
 GRU({
   id: 'gr-g3-14', code: 'MECH.L03.03', game: { game: 'case', skill: 'MECH.L03.03' },
   alt: {},
-  skill: 'I can put a comma in a compound sentence.',
+  skill: 'I can put a comma in compound sentences.',
   builds: 'Level 3, Lesson 13: compound sentences',
   photos: [['/pics/g2-camp-c1p2.webp', 'Dov points happily toward the sun while Shmuli, amazed, asks about a real campout'], ['/pics/g2-camp-c1p4.webp', 'Abba winks and hands the boys a box of homemade cupcakes'], ['/pics/g2-camp-c2p2.webp', 'The tent has flopped again as Dov\'s Abba hurries over smiling to help']],
   hook: { label: 'Comma or not?', title: 'Comma or <em>not</em>?',

@@ -73,14 +73,14 @@ GRU({
     B('Hop slept under the table.', bw('below'), 'Below: <b>under</b>.', ['on'], { show: S('Hop slept below the table.') }),
     B('We ate corn before the party.', bw('earlier than'), 'Earlier than: <b>before</b>.', ['after'], { show: S('We ate corn earlier than the party.') })
   ],
-  big: { label: 'The barn map', pic: '/pics/g1-barn-p4.webp', alt: 'Zeidy winks and points into the open barn full of hay while Shmuli and Eli look nervous',
+  big: { label: 'Eli\'s barn list', pic: '/pics/g1-barn-p4.webp', alt: 'Zeidy winks and points into the open barn full of hay while Shmuli and Eli look nervous',
     lines: ['<b>Eli wrote where each thing was.</b>', 'Zeidy says where it really is. Fix each line.'],
     steps: [
-      P(WR, S('Zeidy: The lantern is <b>above</b> the door.<br>Eli wrote: The lantern is under the door.'), ['The lantern is over the door.', 'The lantern is under the door.', 'The lantern is in the door.'], 0, 'Above: <b>over</b>.', { from: 'The lantern is under the door.', to: 'The lantern is over the door.', pay: 'Fixed!' }),
-      P(WR, S('Zeidy: The goats are <b>inside</b> the barn.<br>Eli wrote: The goats are on the barn.'), ['The goats are in the barn.', 'The goats are on the barn.', 'The goats are over the barn.'], 0, 'Inside: <b>in</b>.', { from: 'The goats are on the barn.', to: 'The goats are in the barn.' }),
-      P(WR, S('Zeidy: Hop is <b>at the back of</b> the pumpkin.<br>Eli wrote: Hop is on the pumpkin.'), ['Hop is behind the pumpkin.', 'Hop is on the pumpkin.', 'Hop is in the pumpkin.'], 0, 'At the back of: <b>behind</b>.', { from: 'Hop is on the pumpkin.', to: 'Hop is behind the pumpkin.' }),
-      P(WR, S('Zeidy: We eat <b>when the party is over</b>.<br>Eli wrote: We eat before the party.'), ['We eat after the party.', 'We eat before the party.', 'We eat during the party.'], 0, 'When it is over: <b>after</b>.', { from: 'We eat before the party.', to: 'We eat after the party.' }),
-      P(WR, S('Zeidy: The table is <b>next to</b> the tree.<br>Eli wrote: The table is over the tree.'), ['The table is beside the tree.', 'The table is over the tree.', 'The table is under the tree.'], 0, 'Next to: <b>beside</b>.', { from: 'The table is over the tree.', to: 'The table is beside the tree.' })
+      B("The lantern is over the door.", "Fix it. Build it.", "Above: <b>over</b>.", ["under", "in"], {"from": "The lantern is under the door.", "to": "*", "pay": "Fixed!", "show": "<p class=\"spsent\">Zeidy: The lantern is <b>above</b> the door.<br>Eli wrote: The lantern is under the door.</p>"}),
+      T("The goats are on the barn.", ["on"], "Tap the wrong word.", "Inside: <b>in</b>.", {"from": "The goats are on the barn.", "to": "The goats are in the barn.", "show": "<p class=\"spsent\">Zeidy: The goats are <b>inside</b> the barn.<br>Eli wrote: The goats are on the barn.</p>"}),
+      B("Hop is behind the pumpkin.", "Fix it. Build it.", "At the back of: <b>behind</b>.", ["on", "in"], {"from": "Hop is on the pumpkin.", "to": "*", "show": "<p class=\"spsent\">Zeidy: Hop is <b>at the back of</b> the pumpkin.<br>Eli wrote: Hop is on the pumpkin.</p>"}),
+      T("We eat before the party.", ["before"], "Tap the wrong word.", "When it is over: <b>after</b>.", {"from": "We eat before the party.", "to": "We eat after the party.", "show": "<p class=\"spsent\">Zeidy: We eat <b>when the party is over</b>.<br>Eli wrote: We eat before the party.</p>"}),
+      B("The table is beside the tree.", "Fix it. Build it.", "Next to: <b>beside</b>.", ["over", "under"], {"from": "The table is over the tree.", "to": "*", "show": "<p class=\"spsent\">Zeidy: The table is <b>next to</b> the tree.<br>Eli wrote: The table is over the tree.</p>"})
     ] },
   oops: { who: 'Dovid', say: 'Dovid looked for the preposition. What went wrong?', wrote: 'Hop sat near the gate. The preposition is <b>gate</b>.',
     opts: ['Near is the preposition. Gate comes after it.', 'Hop is the preposition.', 'There is no preposition.'], right: 0,
