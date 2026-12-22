@@ -16,7 +16,7 @@
    Money: the stage shows the server's rates as PREVIEW only. Right or wrong: only MARKETBANK.judge says.
    THE HANDOFF (games/half.js): ?skill=<code>&from=lesson opens that lesson's shop; the end card's gold button is "Back to the lesson". */
 (function () {
-  var B = window.MARKETBANK, S = window.STAGE, K = window.GKIT, $ = function (q) { return document.querySelector(q); };
+  var B = window.MARKETBANK, S = window.STAGE, K = window.GKIT, ST = window.MKSTREET, $ = function (q) { return document.querySelector(q); };
   var JP = { cup: '/pics/kabc-pic-milk.webp', pint: '/pics/px-milk.webp', quart: '/pics/px-pitcher.webp' }, JA = { cup: 'a glass of milk', pint: 'a bottle of milk', quart: 'a pitcher' };   /* the lesson cap1's glass, bottle and pitcher */
   var HP = { pin: '/pics/px-pin.webp', feather: '/pics/soft-white-feather.webp', melon: '/pics/watermelon-cut-open.webp', pumpkin: '/pics/kabc-pic-pumpkin.webp' };
   var PIC = { square: '/pics/g1-market-square-bg.webp', tower: '/pics/g1-clock-tower-town-bg.webp', street: '/pics/g1-shabbos-street-bg.webp',
@@ -33,7 +33,6 @@
   /* the tower's blank clock face in g1-clock-tower-town-bg (1100x550): centre and radius as parts of the picture */
   var FACE = { x: 0.6425, y: 0.2556, r: 0.043, w: 1100, h: 550 };
   var RUN = 8, FINAL = 3, RUSH = 3;
-  var WHAT = { len: 'the right ribbon', tset: 'the time', tread: 'the time', pay: 'the right coins', count: 'how much', diff: 'the difference', rread: 'the length', rdiff: 'the difference', rcut: 'the mark', bar: 'it on the graph', graph: 'it on the graph', barset: 'the bar', jug: 'how many cups', jugfill: 'how many cups', jugmore: 'which holds more', heavy: 'the right unit', put: 'the right spot', units: 'the length', sides: 'the sides', sname: 'the shape', smake: 'the shape' };
   var Q = new URLSearchParams(location.search), FROM = Q.get('from') === 'lesson';
   var esc = function (t) { return String(t == null ? '' : t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
   var STARS = {}; try { STARS = JSON.parse(localStorage.getItem('mk-stars') || '{}'); } catch (e) {}
@@ -78,6 +77,11 @@
     jugmore: ['Count each one in cups.', '1 pint is 2 cups. 1 quart is 4 cups.', 'More cups holds more milk. The same cups: tap The same.'],
     heavy: ['Light things are weighed in ounces or grams.', 'Heavy things are weighed in pounds or kilograms.', 'Look at each thing. Is it light or heavy?']
   };
+  /* CHIZUK: the shared praise names what he did ("You found the right coins!") */
+  var WHAT = { len: 'the right ribbon', tset: 'the time', tread: 'the time', pay: 'the right coins', count: 'how much he has', put: 'the right spot',
+    units: 'how long it is', sides: 'the right sign', sname: 'the shape', smake: 'the shape', graph: 'it on the graph', bar: 'it on the graph',
+    barset: 'the bar', diff: 'how much longer', rdiff: 'how much longer', rread: 'the length', rcut: 'the right mark',
+    jug: 'the cups', jugfill: 'the cups', jugmore: 'which holds more', heavy: 'the right unit' };
   function howKey(e) { return (e.kind === 'tset' || e.kind === 'tread') && e.m % 30 ? e.kind + '5' : e.kind === 'pay' && e.change ? 'change' :
     e.kind === 'pay' && e.coinset && e.coinset.indexOf('q') >= 0 ? 'qpay' : e.kind === 'count' && e.coins.indexOf('q') >= 0 ? 'qcount' :
     e.kind === 'sname' && (e.g2 || e.opts.indexOf('quadrilateral') >= 0) ? 'sname2' : e.kind === 'graph' && e.q === 'all' ? 'graphall' : e.kind === 'graph' && e.q === 'set' ? 'gset' : e.kind === 'bar' && (e.q === 'two' || e.q === 'all') ? 'barall' : e.kind; }
@@ -179,6 +183,7 @@
       '<div class="mk-guide"><img class="mk-shmuli" id="shmuli" src="' + PIC.pose.think + '" alt="Shmuli"><span class="mk-bub" id="bub"></span></div>' +
       '<img class="mk-walker" id="walker" src="' + PIC.pull + '" alt="">' +
       '<div class="mk-card" id="card"></div></div>';
+    if (ST) { ST.reset(); ST.pile(0, RUN); }
     place(); road(); hud();
     if (l.boss) { R.final = true; $('#play').classList.add('mk-final', 'mk-boss'); if (K) K.music.play('game-music-boss'); S.banner('<b>Before the clock strikes!</b> Every shop, one last time.'); say('Zeidy is waiting! Every shop once more, before the tower strikes four.', 'think'); }
     else { if (K) K.music.play('game-music-city'); S.banner('<b>' + esc(l.name) + '.</b>'); }
@@ -231,7 +236,8 @@
     card.innerHTML = (remind ? '<p class="mk-from">' + remind + '</p>' : '') + '<div class="mk-ask"><h2>' + esc(e.ask) + '</h2><button class="mk-say" aria-label="Hear it again">🔊</button></div>' + body(e);
     wire(e, card);
     card.classList.toggle('mk-rushcard', rush);
-    S.speak((remind ? remind + ' ' : '') + e.ask); say(rush ? 'A rush errand! Get it right for a golden parcel!' : rv ? 'Zeidy needs one from ' + rv.name.replace(/^The /, 'the ').replace(/:.*$/, '') + ' too.' : e.change ? 'Eli needs his change.' : e.kind === 'pay' ? 'Zeidy wants ' + e.what + '.' : R.done ? 'Next errand!' : 'Zeidy\'s first errand!');
+    S.speak((remind ? remind + ' ' : '') + e.ask); say(rush ? (ST && !(K && K.still && K.still()) ? 'A goat on the road! Get it right to leap over!' : 'A rush errand! Get it right for a golden parcel!') : R.done === RUN - 1 ? 'Last errand! Zeidy is at the door!' : rv ? 'Zeidy needs one from ' + rv.name.replace(/^The /, 'the ').replace(/:.*$/, '') + ' too.' : e.change ? 'Eli needs his change.' : e.kind === 'pay' ? 'Zeidy wants ' + e.what + '.' : R.done ? 'Next errand!' : 'Zeidy\'s first errand!');
+    if (rush && ST) ST.goatIn();
     if (rush) { R.rushed = true; if (K) K.sound('sfx-bell-1', 0.5); }   /* no banner: it covered the question (M5-REV1); Shmuli says it and the card goes gold */
     card.querySelector('.mk-say').onclick = function () { S.speak(e.ask); };
     card.classList.remove('mk-in'); void card.offsetWidth; card.classList.add('mk-in');
@@ -383,10 +389,12 @@
     if (busy) return; busy = true;
     var v = B.judge(cur.e, a);   /* THE JUDGE decides, never the screen */
     if (v.ok) {
-      el && el.classList && el.classList.add('mk-ok'); S.right(el, { what: WHAT[cur.e.kind] });   /* CHIZUK: the praise names what he did */ if (!cur.missed) R.firsts++;
+      el && el.classList && el.classList.add('mk-ok'); S.right(el, { what: WHAT[cur.e.kind] || 'it' }); if (!cur.missed) R.firsts++;
       if (K) { K.sound(R.l.shop === 'clock' ? 'sfx-bell-2' : R.l.shop === 'stall' ? 'sfx-coin-3' : 'game-sfx-crystal', 0.6); setTimeout(function () { K.sound('game-sfx-step', 0.4); }, 300); }
       if (cur.rush && !cur.missed) { R.gold.push(R.done); S.banner('<b>Golden parcel!</b>'); if (K) K.sound('game-sfx-crystal', 0.7); }
+      var leap = cur.rush && !cur.missed && ST && ST.goat;
       R.done++; road(); hud();
+      if (ST) { ST.right({ first: !cur.missed, done: R.done, milestone: !cur.missed && STREAK[S.streak] ? S.streak : 0 }); ST.pile(R.done, RUN); }
       try { localStorage.setItem('mk-parcels', String((+localStorage.getItem('mk-parcels') || 0) + 1)); } catch (x) {}
       if (K && !cur.missed && S.streak > 1) K.sound('sfx-combo-' + Math.min(5, S.streak - 1), 0.4);   /* the streak climbs in sound */
       var lamp = document.querySelector('.mk-lamp[data-i="' + (R.done - 1) + '"]'); if (lamp) { lamp.classList.add('flare'); }
@@ -394,14 +402,14 @@
       var fr = $('#front'); if (fr) { fr.classList.remove('yes'); void fr.offsetWidth; fr.classList.add('yes'); }   /* the shop in the street answers (3G's note for a 5) */
       say(cur.missed ? AGAIN : RIGHT[R.done % RIGHT.length], 'happy');
       var zoom = !cur.missed && !cur.how && Date.now() - cur.t0 < QUICK;
-      if (zoom) { R.quick++; trick(R.quick % 4 === 0); } else R.quick = 0;
-      if (!cur.missed && !R.l.boss && !R.bump && R.done === 4 && !zoom) { R.bump = 1; bump(); }   /* G-MARKET: once a run, halfway, a comic bump on the wagon */
+      if (zoom) { R.quick++; if (!leap) trick(R.quick % 4 === 0); } else R.quick = 0;   /* the goat leap is its own trick */
       if (!cur.missed && STREAK[S.streak]) { S.banner('<b>' + STREAK[S.streak] + '</b>'); if (K) K.sound('sfx-streak-3', 0.5); }
       var p = $('#play'); p.classList.remove('mk-roll'); void p.offsetWidth; p.classList.add('mk-roll');
       setTimeout(next, cur.missed ? 1400 : zoom ? 600 : 1100);
     } else {
       cur.missed = true; R.misses++; S.wrong(el); hud();
-      R.done = Math.max(0, R.done - (R.l.boss ? 2 : 1)); road();   /* the wagon jolts back one shop (two on the last street, REV2/REV3: the clock is against him); its lamps go out */
+      if (ST) ST.miss();   /* the top parcel tumbles off; a goat on the road bumps the wagon */
+      R.done = Math.max(0, R.done - (R.l.boss ? 2 : 1)); road(); if (ST) ST.pile(R.done, RUN);   /* the wagon jolts back one shop (two on the last street, REV2/REV3: the clock is against him); its lamps go out */
       var w = $('#play'); w.classList.remove('mk-jolt'); void w.offsetWidth; w.classList.add('mk-jolt');
       say('', 'sad');   /* one line of words on a miss (RULES 15): the bar's */
       setTimeout(function () { show(v, a); }, 250);
@@ -418,15 +426,6 @@
     var wk = $('#walker'); if (wk) { wk.classList.remove('hop'); void wk.offsetWidth; wk.classList.add('go', 'hop'); }   /* REV2: the trick is on the big Shmuli-and-wagon in the street too */
     if (big) { var p = $('#play'); p.classList.remove('mk-swoop'); void p.offsetWidth; p.classList.add('mk-swoop'); }
   }
-  /* G-MARKET (MONDAY 2026-12-22, humor): halfway down the street the wagon hits a bump; a fruit hops out and Eli catches it. Never on a miss,
-     never on the last street, never over the errand card; it does not wait (the next errand comes on time); Calm keeps only the words */
-  var BUMPS = [['apple', 'Whoops! Eli caught the apple!'], ['pear', 'Bump! The pear tried to run away!'], ['banana', 'Boing! A flying banana! Got it!'], ['grape', 'Bump! Eli saved the grapes!']];
-  function bump() { var w = $('#wagon'); if (!w) return; var n = (+(localStorage.getItem('mk-bumps') || 0)) || 0; try { localStorage.setItem('mk-bumps', String(n + 1)); } catch (x) {}
-    var b = BUMPS[n % BUMPS.length], r = w.getBoundingClientRect(), calm = document.body.classList.contains('gk-still') || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
-    if (!calm) { var f = document.createElement('img'); f.className = 'mk-bumpfruit'; f.src = PIC[b[0]]; f.alt = ''; f.style.left = (r.left + r.width * 0.45) + 'px'; f.style.top = (r.top - 4) + 'px'; document.body.appendChild(f); setTimeout(function () { f.remove(); }, 1300);
-      w.classList.remove('tk-hop'); void w.offsetWidth; w.classList.add('tk-hop'); }
-    var t = document.createElement('span'); t.className = 'mk-trick mk-bumpline'; t.textContent = b[1]; if (innerWidth < 600) { t.style.left = '50%'; t.style.top = Math.round(innerHeight * 0.36) + 'px'; t.style.marginLeft = '-150px'; t.style.width = '300px'; t.style.textAlign = 'center'; t.style.whiteSpace = 'normal'; } else { t.style.left = Math.max(8, Math.min(innerWidth - 330, r.left)) + 'px'; t.style.top = (r.bottom + 6) + 'px'; }   /* a phone: in the open sky, never on Shmuli's bubble */ document.body.appendChild(t); setTimeout(function () { t.remove(); }, 1700);
-    if (K) K.sound('sfx-bump-1', 0.45); }
   /* RULES 15: the world shows what was wrong, then one short line; Got it brings a new errand of the same kind */
   function show(v, a) {
     var e = cur.e, line = 'That is not it. Look again.';
@@ -491,15 +490,19 @@
       if (FROM) $('#back').onclick = backToLesson;
       else { if (nx) $('#nx').onclick = function () { start(nx.id); }; $('#street').onclick = map; $('#redo').onclick = function () { start(R.lv); }; }
     };
+    var fin = function () {
     if (K) K.payoff({ bg: PIC.evening, alt: 'Market Street at sunset, every lamp lit, before Shabbos',
       who: [{ pic: PIC.pull, alt: 'Shmuli pulls the full wagon home', side: 'left', h: 44 }, { pic: PIC.pose.happy, alt: 'Shmuli cheers', side: 'right', h: 50 }],
       line: stars === 3 ? 'Every errand is done. Good Shabbos!' : 'The wagon made it home. Good Shabbos!', stars: stars, go: 'Next', onDone: card });
     else card();
+    };
+    /* G-MKT: every lamp on the street flares with sparks first (about a second; none in Calm) */
+    if (ST && !(K && K.still && K.still())) { ST.finale(); setTimeout(fin, 1100); } else fin();
   }
   function backToLesson() { hush(); window.parent.postMessage('half-done', location.origin); }
 
   window.addEventListener('resize', place);
-  window.__market = { B: B, bump: function () { bump(); }, state: function () { return { lv: R && R.lv, taught: R && R.taught || 0, done: R && R.done, firsts: R && R.firsts, cur: cur && { e: cur.e, rev: cur.rev, missed: cur.missed, seq: cur.seq, a: cur.a, tray: cur.tray, rush: cur.rush }, gold: R && R.gold.length, rushed: R && R.rushed, quick: R && R.quick, tricks: R && R.tricks, stage: { firstTry: S.firstTry, cents: S.cents } }; }, map: function () { map(); } };
+  window.__market = { B: B, state: function () { return { lv: R && R.lv, taught: R && R.taught || 0, done: R && R.done, firsts: R && R.firsts, cur: cur && { e: cur.e, rev: cur.rev, missed: cur.missed, seq: cur.seq, a: cur.a, tray: cur.tray, rush: cur.rush }, gold: R && R.gold.length, rushed: R && R.rushed, quick: R && R.quick, tricks: R && R.tricks, stage: { firstTry: S.firstTry, cents: S.cents } }; }, map: function () { map(); } };
   /* the handoff: a 2.0 lesson opens its shop by itself (?lv=<id> or ?skill=<code>) */
   var want = Q.get('lv') || '', sk = Q.get('skill') || '';
   var lv = B.by[want] ? want : (B.levels.filter(function (l) { return l.skill === sk; })[0] || {}).id;

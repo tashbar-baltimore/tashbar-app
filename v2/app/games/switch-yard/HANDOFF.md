@@ -251,3 +251,8 @@ Base: claude/v2-all b81d925db. Files: game.js (world only, and two test hooks), 
 ### Looked at (SwiftShader, simulated, not a Chromebook)
 - 1366x768: S5 (cut line, a miss on car 5), AV2 (q1, golden car, fog twist, 8 cars right): the ride, the switch sparks, the golden car's line, the fireworks, 0 page errors. 390x844: AV2 5 cars, the golden car's line over Reb Yona clear of the card and levers, 0 errors.
 - FPS here is the software renderer (6 at 1366, 16 at 390), same as before the change (5.5): no Chromebook number yet.
+### Fresh review REV G-SWITCH 1 (fresh agent, not the builder): `docs/v2-gallery/reviews/switch-yard-gswitch-rev1.json`
+- Scores 4,4,4,4,4,4,4,5,**2**,4,5; 0 wrong keys in 162 re-solved Grade 5 cars; 0 page errors.
+- MUST 1 (Calm did not reach the kit on ?calm=1): fixed, Calm now sets `gk-still` (sparks a quarter, one firework shell). MUST 2 (the sneeze wobbled in Calm): fixed, no sneeze or wobble in Calm.
+- SHOULD fixed: quips kept inside the screen at 390 (a row of one); a "new record" only from 5 in a row. Left: the express is far back at 1366 (check on a Chromebook); the older whistle race (practice lines he has passed only; it never stops him, it only blows).
+- After the fixes: bank 0 fails, 1366 lesson play ok. Next: a second fresh read of point 9 (Calm), the person look, Chromebook FPS.

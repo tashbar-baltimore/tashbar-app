@@ -57,11 +57,12 @@
        every move starts from his answer or from the car he is about to read, and the levers wake exactly when they did before. */
     var FX = null, QL = null, ride = null, baseFov = 46, quipN = 0;
     function still() { return reduce || (S.calm && S.calm()); }
+    if (still()) { document.documentElement.classList.add('gk-still'); if (window.GKIT && window.GKIT.still) window.GKIT.still(true); }   /* REV G-SWITCH 1: ?calm=1 / the app's Calm reach the kit too (it cuts sparks to a quarter, one firework shell) */
     import('/stage/gfx-kit.js').then(function (m) { var G = m.default || window.GFX; if (!G) return; FX = G.fx(scene, cam, null); FX.night = !!api._night;
       QL = G.labels(cam, document.getElementById('stage')); }).catch(function () {});
     function quip(obj, text, ms) {   /* a short line in the world, over the one who says it (never on the card, never over the levers) */
       if (!QL || !obj) return; var el = document.createElement('div'); el.className = 'sw-quip'; el.textContent = text;
-      var it = QL.pin(el, obj.getWorldPosition(new T.Vector3()).add(new T.Vector3(0, 2.6, 0)), { scale: false }); setTimeout(function () { QL.drop(it); }, ms || 1800); }
+      var it = QL.pin(el, obj.getWorldPosition(new T.Vector3()).add(new T.Vector3(0, 2.6, 0)), { scale: false, row: 'q' + quipN });   /* a row of one: the kit keeps it inside the screen (390) */ setTimeout(function () { QL.drop(it); }, ms || 1800); }
     function pick(a) { quipN++; return a[quipN % a.length]; }
 
     /* the painted gold sky on the kit's dome (1.0: GAME-ART items 21-24) */
@@ -376,10 +377,10 @@
       },
       streak: function (n) { var up = n > streakN; streakN = n; if (!up) return;
         if (n === 3 || n === 6 || n === 10 || (n > 10 && n % 5 === 0)) { if (FX) FX.fireworks(new T.Vector3(0, 1, -36), n >= 10 ? 4 : n >= 6 ? 3 : 2); toot(n >= 10 ? 523 : 440); }
-        if (n === 6 || n === 12) setTimeout(function () {   /* the funny moment: a full engine sneezes steam all over the platform */
+        if ((n === 6 || n === 12) && !still()) setTimeout(function () {   /* the funny moment: a full engine sneezes steam all over the platform */
           var tr = TRAIN[Math.floor(Math.random() * TRAIN.length)]; if (!tr) return; var at = tr.stack.getWorldPosition(new T.Vector3());
           for (var i = 0; i < 14; i++) puff(at.clone().add(new T.Vector3((Math.random() - 0.5) * 2, 0.2 + Math.random(), 1 + Math.random() * 2)), '#ffffff', 0.9, 1.2, 0.6);
-          S.tone([[620, .06, .05, 'square'], [300, .18, .06, 'square']]); blown = 1.0; quip(tr.eng, 'Ah... CHOO!', 1300);
+          S.tone([[620, .06, .05, 'square'], [300, .18, .06, 'square']]); if (!still()) blown = 1.0; quip(tr.eng, 'Ah... CHOO!', 1300);
           setTimeout(function () { quip(yona, pick(['Gesundheit, engine!', 'Bless you! Now back to work.', 'Too much steam! You are fast!'])); }, 900); }, 700);
       },
       signal: function (c) { lampMat.color.set(c); lampMat.emissive.set(c); },
@@ -834,7 +835,7 @@
     var r = R; R = null; cur = null; armed = false; $('#levers').innerHTML = '';
     var n = Math.max(1, r.fresh), ok = r.first, frac = ok / n, pass = frac >= PASS, st = ok === n ? 3 : pass ? 2 : 1, l = B.level(r.lv), old = P.lv[r.lv] || {};
     P.lv[r.lv] = { pass: !!(old.pass || pass), best: Math.max(old.best || 0, ok), stars: Math.max(old.stars || 0, st), rec: Math.max(old.rec || 0, r.best) }; save();
-    var rec = old.rec && r.best > old.rec;   /* replay (MONDAY section 2): his own best run on this line; beating it is a record (it never pays: the money is the server's) */
+    var rec = r.best >= 5 && r.best > (old.rec || 0) && (old.rec || 0) > 0;   /* replay (MONDAY section 2): his own best run on this line; beating it is a record (it never pays: the money is the server's) */
     $('#card').innerHTML = '<div class="sw-q">' + (pass ? 'All aboard! On\u00a0time.' : 'The trains are loaded.') + '</div>';
     speak(pass ? 'All aboard! The trains leave on time!' : 'The trains are loaded. Try the line again to get more right the first time.');
     var chLs = B.levels.filter(function (o) { return o.ch === l.ch; }), chEnd = pass && chLs[chLs.length - 1].id === r.lv;   /* the chapter's last line: its finale */

@@ -8,6 +8,7 @@
 (function () {
   var MAP = {
     /* Level 4 Math geometry (seat C-GEO, docs/v2-all/pieces/C-GEO.md) -> The Valley Flight */
+    'g3-math/geo3': { game: 'flight', name: 'The Valley Flight', skill: 'MATH.GEO.L04.01', lv: 'E1,E2,E3', does: 'land on fields by their sides and square corners' },   /* G-FLIGHT 2026-12-22: the Grade 3 chapter */
     'g4-math/grid5': { game: 'flight', name: 'The Valley Flight', skill: 'MATH.GEO.L05.03', lv: 'G1,G2,G3', does: 'drop crates on points of the farm grid' },
     'g4-math/shp5': { game: 'flight', name: 'The Valley Flight', skill: 'MATH.GEO.L05.02', lv: 'F1,F2,F3', does: 'land on fields by their sides, corners and folds' },
     /* Level 1 Math (seat 2L0) -> The Sky Bridges, chapter 1 (add and take away facts to 20) */
