@@ -47,7 +47,7 @@
   "WSK-GAME": "session_01BjtXCR1YH1d1PoWju9GkT2",
   "S1-FIX": "session_01BjtXCSm242N5Ftc7dM72 (new seat by MON 2026-12-22 03:42; taken 04:10; WS5-FIX g5-words ws1-ws14 with library scenes instead of waiting on order WS5-1; then math S1-only FIX batches of quiet seats, two-hour rule)",
   "G5-TAIL": "session_018i8rBwim55m2qdX1ffV1cc (new seat 2026-12-22 03:55 UTC, split from GR-B's 24-34 to balance Grade 5: built g5-29..34; took GR-B over 05:16 (19-28, 50-54) and rows 55-68 at 05:35 (GR-BUILD and Z-GRAM-G5 quiet); pushes to claude/v2-all)",
-  "GR6-M3C": "session_01MRZDZMb6rhpdKjXMsqWthH (new seat 2026-12-22 06:15 UTC; GR-FIX quiet since 02:53, two-hour rule): grammar g6 FIX M3c/M7c g6-4 g6-5 g6-9 g6-10 g6-13 g6-20 (GR6-FIX keeps its 9 S1 lessons); branch claude/compassionate-cannon-x23m69, merged into v2-all",
+  "GR6-M3C": "session_01MRZDZMb6rhpdKjXMsqWthH (new seat 2026-12-22 06:04 UTC; GR-FIX quiet since 02:53, two-hour rule): grammar g6 FIX M3c/M7c g6-4 g6-5 g6-9 g6-10 g6-13 g6-20 (GR6-FIX keeps its 9 S1 lessons); branch claude/compassionate-cannon-x23m69, merged into v2-all",
   "L68-REST": "session_01MRZDZMb6rhpdKjXMsqWthH (new seat 2026-12-22 04:50 UTC; L-68 quiet since 12-21 15:37, two-hour rule): M6-FIX exp7 fdp7 quad7 and M8-FIX fn9 solve9 sys9 tran9 (not the S1-only ones S1-FIX took); branch claude/compassionate-cannon-x23m69, merged into v2-all; 2026-12-22 06:40 UTC also takes L-68's VERIFY batches M6-VERIFY, M7-VERIFY, M8-VERIFY (28 lessons: rules check and robot play on current files, fix what fails); 2026-12-22 05:20 UTC also takes L-45-G5MULDIV's M5-FIX (g5 pv6a mul6 div6a ord6 expr6 eq6 mdec6 vol6 cgrid6 conv6) and M5-VERIFY (ufr6 mfr6 dfr6): quiet since 12-21 17:34",
   "L23-G3": "session_01T5wrcmCmzQTWTknGobFeSf (taken over 2026-12-22 04:45 UTC from L-23, quiet since 12-21 16:05): g3-math FIX (S1 scene on est1 est2 frac3a-e word3 pv10k col3 mul3 rem3 geo3 dec3, per3 review), meas3a game half",
   "WS1-CONNEC": "session_01CJTs1fjDA4DPEqJgaU7aDy (2026-12-22 04:45 UTC, branch claude/charming-meitner-a2anzp): game halves g1-words/parts, ends DONE in v2-all (Snowline G1R22, G1R23); then WS1-VERIFY g1-words ws2 ws5 ws5b ws6-ws10 ws8b ws8c ws9b ws13 ws14 (claimed 05:40 UTC, WS1 quiet since 12-21 05:16); then WS678-VERIFY g6-words, g7-words, g8-words (claimed 06:10 UTC, WS6 quiet since 12-21 16:07); then WS45-VERIFY: the 32 Grade 4-5 Word Study checks (claimed 07:40 UTC; WS4 quiet since 12-21 05:16, WS5 since 12-21 13:59)",
@@ -190,7 +190,7 @@
    "sn": "Grammar, capitals and punctuation",
    "re": "^grammar/g6-(4|5|9|10|13|20)$",
    "seat": "GR6-M3C",
-   "why": "2026-12-22 06:15: GR-FIX quiet since 02:53 (two-hour rule); the 6 Grade 6 grammar lessons failing M3c/M7c (GR6-FIX did the S1 ones)"
+   "why": "2026-12-22 06:04: GR-FIX quiet since 02:53 (two-hour rule); the 6 Grade 6 grammar lessons failing M3c/M7c (GR6-FIX did the S1 ones)"
   },
   {
    "sn": "Math",
