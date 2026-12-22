@@ -46,7 +46,7 @@ GRU({
       steps: [['What does Avi do? <b>Avi helps him</b>.', [5, 6, 7], 'hB'], ['Why? <b>Dov is sad</b>. That is the reason.', [0, 1, 2], 'hA'], ['The reason ends at <b>so</b>.', [4], 'hD']],
       end: 'Why? Find the reason. It is in the words.' },
     { label: 'what he says', title: 'Why? He tells us.', text: '“I want him to be glad,” says Avi.',
-      steps: [['Avi tells us why.', [7, 8], 'hB'], ['<b>I want him to be glad</b>. That is the reason.', [0, 1, 2, 3, 4, 5], 'hA']],
+      steps: [['Avi tells us why.', [9, 10], 'hB'], ['<b>I want him to be glad</b>. That is the reason.', [1, 2, 3, 4, 5, 6], 'hA']],
       end: 'What a man says can tell why he did it.' }
   ],
   we: [
