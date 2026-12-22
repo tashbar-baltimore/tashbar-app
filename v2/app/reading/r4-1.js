@@ -32,6 +32,7 @@ var CH = [
 ];
 RDU({
   pages: CH, pics: ['/pics/golden-barley-field-close.webp','/pics/golden-barley-field-close.webp','/pics/grain-spilling-from-sack.webp','/pics/grain-spilling-from-sack.webp','/pics/px-mice.webp','/pics/px-mice.webp','/pics/deep-empty-pit-looking-down.webp','/pics/deep-empty-pit-looking-down.webp'],
+  alts: ['Ripe golden grain growing in a field', 'Ripe golden grain growing in a field', 'Grain in an open white sack and on a wooden floor', 'Grain in an open white sack and on a wooden floor', 'Three small white mice, drawing', 'Three small white mice, drawing', 'Looking down into a deep, round pit lined with stones', 'Looking down into a deep, round pit lined with stones'],
   id: 'rd-r4-1', code: 'RDG.L04.01', game: { game: 'word-tower', skill: 'RDG.L04.01' }, shufPicks: true,
   grower: { label: 'Story shelf', slots: 40 },
   skill: 'I can prove my answer with a sentence from the story.',
@@ -111,12 +112,10 @@ RDU({
   check: [
     P('What was gone from the silo?', CH[0], ['half of the wheat', 'all of the bread in the house', 'the candles'], 0, 'It says: <b>half of it was gone</b>.'),
     P('Which sentence proves Shimon lost wheat too?', CH[0], ['Shimon said, “The same thing happened to me!”', 'Reuven\'s silo was full of wheat.', 'In the morning, half of it was gone!'], 0, 'Shimon says: <b>The same thing happened to me!</b>'),
-    P(WF, '<b>Rosh Chodesh is next ___.</b>', ['week', 'weak', 'woke'], 0, 'Seven days: <b>week</b>.'),
     W(RT, CH[5] + ' What did Rabbi Pinchas do?', ['Naftali', 'He called the mice. It says: He summoned all the mice.'], ['Yehuda', 'He set a trap. Mice go in traps.'], 0, 'Naftali points to the words: <b>He summoned all the mice.</b>', { c: ['Avrumi', 'He ran away. Mice are scary.'] }),
     P('How do you prove an answer?', '', ['Point to the sentence that shows it.', 'Say it in a loud voice so all can hear.', 'Pick the one you like.'], 0, '<b>Point to the sentence that shows it.</b>'),
     T('The mice never came back.', ['never'], 'Did they leave for good? Tap the word.', '<b>never</b> came back: they left for good.'),
     P('Why did the wells dry up?', CH[7], ['They were not careful with maaser.', 'It did not rain all winter long.', 'Mice drank the water.'], 0, 'They were not careful with <b>maaser</b>.'),
-    P(WF, '<b>The sick man felt ___.</b>', ['weak', 'week', 'wick'], 0, 'Not strong: <b>weak</b>.'),
     P('Which sentence proves Rabbi Pinchas was right?', CH[7], ['The wells filled up again.', 'In another town, the wells dried up.', 'They promised to keep maaser.'], 0, 'They kept maaser, and <b>the wells filled up again</b>.'),
     B('Shimon felt weak.', 'Fix it. Build it.', 'Not strong: <b>weak</b>.', ['week'], { show: fixit('Shimon felt week.') }),
     P('What did the people promise?', CH[6], ['to take maaser', 'to catch the mice', 'to give him wheat'], 0, 'It says: <b>The people promised to take maaser.</b>'),

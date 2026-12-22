@@ -27,6 +27,7 @@ var CH = [
 ];
 RDU({
   pages: CH, pics: ['/pics/g1-cake-p1.webp','/pics/g1-cake-p2.webp','/pics/g1-cake-p3.webp','/pics/g1-cake-p4.webp','/pics/g1-cake-p5.webp','/pics/g1-cake-p6.webp','/pics/g1-cake-p7.webp','/pics/g1-cake-p8.webp'],
+  alts: ['Shmuli and Abba pour flour and eggs into a big blue-patterned mixing bowl in the bakery, with Hop peeking out of a flour sack', 'Shmuli stirs the batter hard with a wooden spoon while Abba slides a cake pan into the brick oven and Hop sniffs the air from a stool', 'Shmuli rests his chin on his hands and imagines Zeidy smiling in a thought bubble, as he looks at a tall frosted cake on a stand with Hop\'s tail peeking out behind it', 'Hop leaps through the air toward the cake as Shmuli and Abba look on, startled', 'Shmuli and Hop stare in shock at the flat cake splattered on the table, with the empty cake stand tipped over beside it', 'Shmuli throws up his arms in dismay at the flat cake while Abba laughs behind his hand and Hop peeks out from under the tablecloth', 'Zeidy opens the bakery door with his arms wide and a big smile as Shmuli and Abba look on, with the flat cake on the table and Hop peeking from behind Abba', 'Zeidy holds up a plate with a piece of the flat cake while he, Shmuli and Abba laugh, with Hop sitting in a flour sack'],
   id: 'rd-r3-2', code: 'RDG.L03.02', game: { game: 'word-tower', skill: 'RDG.L03.02' }, shufPicks: true,
   grower: { label: 'Story shelf', slots: 40 },
   skill: 'I can tell why something happens in a story.',

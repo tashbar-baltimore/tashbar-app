@@ -23,6 +23,7 @@ var CH = [
 ];
 RDU({
   pages: CH, pics: ['/pics/g1-ding-p1.webp','/pics/g1-ding-p2.webp','/pics/g1-ding-p3.webp','/pics/g1-ding-p4.webp','/pics/g1-ding-p5.webp','/pics/g1-ding-p6.webp','/pics/g1-ding-p7.webp','/pics/g1-ding-p8.webp'],
+  alts: ['Zeidy smiles as he hangs a big brass bell on a wooden frame while Shmuli and Eli clap their hands and Hop peeks over the top', 'Shmuli and Eli race happily toward the swinging bell on its post, with Hop peeking out of a barrel', 'Shmuli and Eli stand puzzled under the bell, shrugging and thinking, while Pita grazes nearby and Hop hides behind the post', 'Eli asks Zeidy a question in the garden while Zeidy waters the vegetables with a watering can, and Hop peeks out of the flowers', 'Shmuli and Eli run and run toward the swinging bell with their tongues out and sweating, while Hop watches from a watering can', 'Shmuli stands with his hands on his hips looking suspicious and Eli thinks with a finger on his chin, while Hop peeks over the fence and the bell hangs behind them', 'Eli points and laughs as Pita pulls the bell rope with his teeth, making the bell ring, while Hop giggles on the ground', 'Abba, Zeidy, Shmuli and Eli laugh at the table with challah, apples and carrots while Pita wearing a napkin tugs the bell rope and Hop nibbles a carrot'],
   id: 'rd-r3-6', code: 'RDG.L03.06', game: { game: 'word-tower', skill: 'RDG.L03.06' }, shufPicks: true,
   grower: { label: 'Story shelf', slots: 40 },
   skill: 'I can find what a word means from the words around it.',
@@ -102,13 +103,10 @@ RDU({
   check: [
     P(MEAN('dash'), CH[4], ['run fast', 'sit down', 'go to sleep'], 0, 'They dash back, then puff and pant: <b>run fast</b>.'),
     P(MEAN('timid'), 'The new boy is timid. He hides behind Abba.', ['shy', 'loud', 'tall'], 0, 'He hides: <b>shy</b>.'),
-    P(WF, '<b>They go ___ lunch.</b>', ['to', 'too', 'two'], 0, 'To a place: go <b>to</b> lunch.'),
     W(RT, 'Clang, clang! The bell rings again. What is clang?', ['Dovid', 'A sound. The bell rings.'], ['Avi', 'A food. They want lunch.'], 0, 'The bell rings: <b>clang</b> is its sound.', { c: ['Chaim', 'A game. They run.'] }),
     T('The pup is soggy. It drips on the rug.', ['drips'], 'Tap the clue for soggy.', 'It <b>drips</b>: soggy means very wet.'),
     P('Pita gives the rope a tug. What is a tug?', CH[6], ['a pull', 'a push', 'a nap'], 0, 'The rope is in his teeth, and the bell rings: <b>a pull</b>.'),
     P(MEAN('slurps'), 'Avi slurps his soup. It makes a loud sound.', ['drinks with a noise', 'cooks it', 'spills it'], 0, 'A loud sound: <b>drinks with a noise</b>.'),
-    P(WF, '<b>I have ___ hands.</b>', ['two', 'to', 'too'], 0, 'The number: <b>two</b> hands.'),
-    P(WF, '<b>Eli is hungry ___.</b>', ['too', 'two', 'to'], 0, 'Also: <b>too</b>.'),
     P(MEAN('lugs'), 'Abba lugs a big box. It is so heavy!', ['carries', 'drops', 'opens'], 0, 'A heavy box: <b>carries</b>.'),
     B('Eli runs to the garden.', 'Fix it. Build it.', 'To a place: runs <b>to</b> the garden.', ['two'], { show: fixit('Eli runs too the garden.') }),
     P('How do you learn a new word?', '', ['Read the words around it.', 'Skip it.', 'Say it fast.'], 0, '<b>Read the words around it.</b>')

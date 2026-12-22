@@ -6,13 +6,14 @@ Meir 2026-12-22: Dot and ChatGPT make the pictures; Claude does the moving, the 
 **PLACED:** `game-race-kart-red-back.webp` (600x800, sha256 93fe5dfd1166..., `art/pics/`): commit 5b1795811, `v2/app/lab/race2/`.
 **PLACED 2026-12-22 (COORD):** items 1-3, from Dot, verified (600x800 RGBA, sha256 matches): `game-race-kart-red-left.webp` 0db176dd9bfd, `game-race-kart-red-right.webp` 7937b76707eb, `game-race-kart-red-air.webp` aeed5698f546, all in `art/pics/` with catalog rows. Commit 83d9d9edf, `v2/app/lab/race2/` and `race3/`. Seen in play at 1366 and 390: steering left shows the left picture, right the right, straight the back.
 **PLACED 2026-12-22 (COORD), items 4-6:** `game-race-kart-green-back.webp` (Max) 1875fb6651b1, `game-race-kart-yellow-back.webp` (Eli) afff79e622ca, `game-race-kart-blue-back.webp` (Sam) 912b83c48ca3. Commit 45b1dbf05, `lab/race2` and `lab/race3`. Seen at 1366 and 390. The jump picture (item 3) is also seen in play.
-**READY TO PLACE (in `art/pics/` with catalog rows, commit 45b1dbf05; not yet rendered):**
-- item 7, `game-race-tex-track.webp`, 634831427865: edges a little different from the inside; check the seam on screen;
-- item 8, `game-race-tex-kerb.webp`, bdd33e6b4a7c: stripes run across the image; turn it to run along the road;
-- item 13, `game-race-gate-arch.webp`, e153900e9664: write the answer on the empty panel; keep the real gate positions; close camera;
-- item 14, `game-race-finish-arch.webp`, 93d3e2684054.
-Owner: COORD (GFX-KIT), placing next in `stage/race-look.js`. G-CART takes them with the loop.
-**Dot is making now:** items 9-12 (the four skies).
+**PLACED 2026-12-22 (COORD), items 7-14** in race proof 3 (`v2/app/lab/race3/`, `stage/race-look.js`), commit 3073ee213 on `claude/sharp-pasteur-fsa9zw`. Seen in each stretch at 1366 and on a phone:
+- item 7, `game-race-tex-track.webp`: mirror-wrapped, no seam line.
+- item 8, `game-race-tex-kerb.webp`: turned to run along the road.
+- items 9-12, `game-race-pano-peak/forest/canyon/meadow.webp`: one per stretch, cross-faded. Mirror-wrapped, so there is no seam line, but the mountains show as mirror pairs.
+- item 13, `game-race-gate-arch.webp`: one arch at each of the three real answer places; the answer sits on its empty panel.
+- item 14, `game-race-finish-arch.webp`: across the road at the finish.
+**All 14 of RACE-ART-1 are placed. The order is CLOSED.**
+
 
 **Rules for every item:**
 - WebP, at most 1,100 px wide and at most 200 KB.

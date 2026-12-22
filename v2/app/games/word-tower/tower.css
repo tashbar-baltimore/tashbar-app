@@ -310,3 +310,8 @@ button{font-family:inherit}
 @media (max-width:760px){.ws-b{width:58px;height:58px;font-size:24px}.ws-tag{font-size:15px;max-width:140px;padding:4px 8px}.ws-say{top:96px;font-size:18px;white-space:normal;max-width:90vw}.ws-time{top:96px;font-size:14px}}
 .wt-3d .wt-card,.wt-3d .wt-right{z-index:5}
 @media (max-width:760px){.wt-3d .wt-lamprow{display:none}.wt-3d .wt-card{max-height:56%}}
+/* review 1 MUST 1: on a phone the card never takes the strip of sea and its buttons (at least 300 px stay above it) */
+@media (max-width:760px){.wt-3d .wt-card{max-height:calc(100% - 300px);overflow:auto}}
+/* review 1 MUST 3: in 3D the coach bar never sits on the steering buttons: on a big screen under the message card, on a phone over the HUD */
+@media (min-width:761px){.wt-sail .gk-miss{left:auto;right:2vw;margin:0;width:min(720px,calc(96vw - 75vh - 5vw))}}
+@media (max-width:760px){.wt-sail .gk-miss.gk-top{top:6px}}

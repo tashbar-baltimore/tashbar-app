@@ -87,6 +87,7 @@
     line: ['Read the question first.', 'Read each sentence of the message.', 'Tap the sentence that answers it.'],
     clue: ['Read the question first.', 'Read each sentence. Ask: does this one help answer it?', 'The clue is the sentence that shows the answer. Tap it.', 'Then light the lantern that says the same.'] };
   function start(lv) {
+    document.body.classList.remove('wt-sail');
     var l = B.by[lv]; if (!l) return map();
     S.mount({ grower: { label: 'trip home', slots: RUN }, key: 'word-tower' });
     R = { mode: ['storm', 'fog', 'two'][l.n % 3], lv: lv, l: l, queue: shuf(l.items.map(function (d, i) { return i; })).slice(0, RUN), done: 0, firsts: 0, boat: 0, final: false, k: 0, ang: 25 };
@@ -121,7 +122,7 @@
         onRock: function () { if (K) K.sound('sfx-bump-1', 0.35); },
         onPass: function () { if (K) K.sound('game-sfx-horn', 0.35); boy('We passed Captain Turner! He waves.', 'happy'); },
         onHome: function () { if (R.homeWait) { R.homeWait = false; end(); } } });
-      if (!R.sail) return; $('#play').classList.add('wt-3d'); if (window.__wtRobot) R.sail.drive({});
+      if (!R.sail) return; $('#play').classList.add('wt-3d'); document.body.classList.add('wt-sail'); if (window.__wtRobot) R.sail.drive({});
       if (cur && R.k === k0 + 1 && cur.d) R.sail.gate(cur.d[0] === 'pick' ? 'pick' : 'tap', cur.d[0] === 'pick' && !cur.clue ? cur.opts : null, R.final); };
     if (SV.ready) mountIt(); else SV.whenReady(function (ok) { if (ok) mountIt(); });
   }
@@ -366,7 +367,7 @@
 
   /* ---------- the end: the boat at the dock, stars, back to the lesson ---------- */
   function end() {
-    var secs = R.sail ? Math.round(R.sail.time()) : 0, best = 0, newBest = false; if (R.sail) { R.sail.stop(); R.sail = null; }
+    var secs = R.sail ? Math.round(R.sail.time()) : 0, best = 0, newBest = false; if (R.sail) { R.sail.stop(); R.sail = null; } document.body.classList.remove('wt-sail');
     if (secs) { try { var BT = JSON.parse(localStorage.getItem('wt-best') || '{}'); best = BT[R.lv] || 0; if (!best || secs < best) { newBest = !!best; BT[R.lv] = secs; localStorage.setItem('wt-best', JSON.stringify(BT)); } } catch (e) {} }
     R.secs = secs; R.best = best; R.newBest = newBest;
     var stars = R.firsts >= RUN ? 3 : R.firsts >= RUN - 2 ? 2 : 1;
