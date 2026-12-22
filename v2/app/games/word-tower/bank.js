@@ -123,7 +123,7 @@
       ['line', 'Shmuli makes a tall cake. It is a gift for Zeidy. Hop sits in the flour.', 'Why does Shmuli make it? Tap the sentence.', 'It is a gift for Zeidy.', 'He makes it because <b>it is a gift for Zeidy</b>.'],
       ['pick', 'The stand tips over. The gift is a mess.', 'Why is the gift a mess?', ['The stand tips over.', 'Zeidy opens the door.', 'The cream is white.'], 'It is a mess because <b>the stand tips over</b>.'],
       ['line', 'Abba puts the pan in the oven. The cake must bake a long time. Shmuli waits.', 'Why does Shmuli wait? Tap the sentence.', 'The cake must bake a long time.', 'He waits because <b>the cake must bake a long time</b>.'],
-      ['pick', 'The cake is flat. Shmuli throws up his hands. Oh no!', 'Why does Shmuli throw up his hands?', ['The cake is flat.', 'He wants to wave hello to Abba.', 'He sees a bird.'], 'He throws up his hands because <b>the cake is flat</b>.'],
+      ['pick', 'The cake is flat. Shmuli holds his head. Oh no!', 'Why does Shmuli hold his head?', ['The cake is flat.', 'He wants to wave hello to Abba.', 'He sees a bird.'], 'He holds his head because <b>the cake is flat</b>.'],
       ['word', 'Hop sits in a sack of flour. Now Hop is all white!', 'Why is Hop white? Tap the word.', ['flour'], 'He sat in <b>flour</b>. That is why he is white.'],
       ['pick', 'Abba just laughs. A flat cake is still sweet.', 'Why does Abba laugh?', ['A flat cake is still sweet.', 'Hop is hungry.', 'The oven is cold.'], 'Abba laughs because <b>a flat cake is still sweet</b>.']
     ] },

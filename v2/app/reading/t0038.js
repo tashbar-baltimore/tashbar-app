@@ -102,7 +102,7 @@ RDR(Object.assign({ code: 'RDG.RR0038.L03', game: { game: 'word-tower', skill: '
    "type": "page",
    "pic": "/pics/barn-owl.webp",
    "alt": "A barn owl with a round white face.",
-   "text": "Text 1: Barn Owls\n\nA barn owl is a bird that hunts at night. It has a white, heart-shaped face and dark eyes. Barn owls often live in old barns, church towers and hollow trees. That is how they got their name.",
+   "text": "Text 1: Barn Owls\n\nA barn owl is a bird that hunts at night. It has a white, heart-shaped face and dark eyes. Barn owls often live in old barns, silos and hollow trees. That is how they got their name.",
    "ask": {
     "q": "Where do barn owls often live?",
     "choices": [
@@ -112,7 +112,7 @@ RDR(Object.assign({ code: 'RDG.RR0038.L03', game: { game: 'word-tower', skill: '
     ],
     "answer": "In old buildings and holes in trees",
     "proof": [
-     "often live in old barns, church towers and hollow trees"
+     "often live in old barns, silos and hollow trees"
     ],
     "pickHint": "Read the whole list of places, not just the first one.",
     "hint": "Find the sentence that tells where they live.",
