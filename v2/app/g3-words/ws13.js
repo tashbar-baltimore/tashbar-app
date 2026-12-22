@@ -221,7 +221,7 @@ WSU({
 ]
 ],
 "sortSay": "Tap 🔊 to hear it. aw, au or al?",
-"sortHint": "At the end: aw. Before n, k, l: aw.",
+"sortHint": "Like lawn, hawk, crawl: aw. Like tall, salt: a.",
 "hook": {
 "label": "Garden",
 "title": "The garden markers are wrong!",
@@ -264,7 +264,7 @@ WSU({
 "aw.",
 "k."
 ],
-"end": "aw before k, n, l: hawk, lawn, crawl."
+"end": "aw: hawk, lawn, crawl. a: tall, salt."
 },
 {
 "label": "au",
