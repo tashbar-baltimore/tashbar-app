@@ -69,12 +69,12 @@ GRU({
     T('Will the boat come back?', ['Will', 'come'], TH, '<b>Will</b> helps. <b>come</b> is the main verb.'),
     B('Has the storm stopped?', AH, '<b>Has</b> helps <b>stopped</b>.', ['Have', 'stops'], { show: S('___ the storm stopped? (has)') })
   ],
-  big: { label: 'Mark the keeper\'s log', pic: '/pics/core-c45-b5-ch12.webp', alt: 'A boy rings the fog bell at sunset',
-    lines: ['<b>The keeper\'s log:</b>', 'The fog is rolling in. Cody will ring the bell. The boat has not come back.'],
+  big: { label: 'Fix the keeper\'s log', pic: '/pics/core-c45-b5-ch12.webp', alt: 'A boy rings the fog bell at sunset',
+    lines: ['<b>The keeper\'s log, first try:</b>', 'The fog rolling in. Cody ring the bell. The boat not come back.'],
     steps: [
-      T('The fog is rolling in.', ['is', 'rolling'], TH, '<b>is</b> helps. <b>rolling</b> is the main verb.', { pay: 'Marked!' }),
-      T('Cody will ring the bell.', ['will', 'ring'], TH, '<b>will</b> helps. <b>ring</b> is the main verb.'),
-      T('The boat has not come back.', ['has', 'come'], TH, '<b>has</b> helps. Skip not. <b>come</b> is the main verb.'),
+      B('The fog is rolling in.', AH, '<b>is</b> helps <b>rolling</b>.', ['are', 'rolls'], { show: S('The fog ___ rolling in. (is)'), from: 'The fog rolling in.', to: '*', pay: 'In the log!' }),
+      B('Cody will ring the bell.', AH, '<b>will</b> helps <b>ring</b>.', ['rings', 'rang'], { show: S('Cody ___ ring the bell. (will)'), from: 'Cody ring the bell.', to: '*' }),
+      B('The boat has not come back.', AH, '<b>has</b> helps <b>come</b>. not sits between.', ['have', 'came'], { show: S('The boat ___ not come back. (has)'), from: 'The boat not come back.', to: '*' }),
       W('Who is right?', S('Should we wait for the boat?'), ['Avrumi', 'The main verb is <b>wait</b>.<br>Should helps it.'], ['Yehuda', 'The main verb is <b>Should</b>.<br>It comes first.'], 0, '<b>Should</b> helps. <b>wait</b> is the main verb.', { c: ['Tzvi Hirsch', 'The main verb is <b>boat</b>.<br>It is the last word.'] })
     ] },
   oops: { who: 'Binyamin', say: 'Binyamin wrote this. What went wrong?', wrote: 'Binyamin wrote: <b>In "Cody has not seen it," the verbs are has and not.</b>',
