@@ -112,11 +112,23 @@
   "id": "M2-VERIFY-L23-VER",
   "sn": "Math",
   "g": "2",
+  "m": "VERIFY (checks)",
+  "n": 1,
+  "ids": [
+   "g2-math/add2"
+  ],
+  "owner": "L23-VER",
+  "rev": "L-45",
+  "due": "2026-12-26"
+ },
+ {
+  "id": "M2-VERIFY-L23-VER",
+  "sn": "Math",
+  "g": "2",
   "m": "VERIFY (look)",
-  "n": 28,
+  "n": 27,
   "ids": [
    "g2-math/add1",
-   "g2-math/add2",
    "g2-math/add3",
    "g2-math/add4",
    "g2-math/data1",
@@ -153,8 +165,9 @@
   "sn": "Math",
   "g": "3",
   "m": "FIX",
-  "n": 1,
+  "n": 2,
   "ids": [
+   "g3-math/time3",
    "g3-math/unit3"
   ],
   "owner": "L23-VER",
@@ -162,33 +175,18 @@
   "due": "2026-12-25"
  },
  {
-  "id": "M3-VERIFY-L23-G3",
-  "sn": "Math",
-  "g": "3",
-  "m": "VERIFY (checks)",
-  "n": 2,
-  "ids": [
-   "g3-math/est2",
-   "g3-math/word3"
-  ],
-  "owner": "L23-G3",
-  "rev": "COORD",
-  "due": "2026-12-26"
- },
- {
   "id": "M3-VERIFY-L23-VER",
   "sn": "Math",
   "g": "3",
   "m": "VERIFY (checks)",
-  "n": 7,
+  "n": 6,
   "ids": [
    "g3-math/div1",
    "g3-math/pat1",
    "g3-math/times2",
    "g3-math/times3",
    "g3-math/times5",
-   "g3-math/div4",
-   "g3-math/time3"
+   "g3-math/div4"
   ],
   "owner": "L23-VER",
   "rev": "L-45",
@@ -199,14 +197,16 @@
   "sn": "Math",
   "g": "3",
   "m": "VERIFY (look)",
-  "n": 14,
+  "n": 16,
   "ids": [
    "g3-math/est1",
+   "g3-math/est2",
    "g3-math/frac3a",
    "g3-math/frac3b",
    "g3-math/frac3c",
    "g3-math/frac3d",
    "g3-math/frac3e",
+   "g3-math/word3",
    "g3-math/meas3a",
    "g3-math/pv10k",
    "g3-math/col3",

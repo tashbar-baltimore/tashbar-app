@@ -23,12 +23,16 @@
 "play": {
 "at": "ddcde8431",
 "both": true,
-"stale": []
+"stale": [
+"v2/app/g2-math/add2.js"
+]
 },
 "rules": {
 "at": "1f2f95e9f",
 "ok": true,
-"stale": []
+"stale": [
+"v2/app/g2-math/add2.js"
+]
 }
 },
 "add3": {
@@ -1832,11 +1836,9 @@
 ]
 },
 "rules": {
-"at": "1f2f95e9f",
+"at": "a36a143a1",
 "ok": true,
-"stale": [
-"v2/app/g3-math/div1.js"
-]
+"stale": []
 }
 },
 "g3-math/div2": {
@@ -1884,11 +1886,9 @@
 ]
 },
 "rules": {
-"at": "1f2f95e9f",
+"at": "a36a143a1",
 "ok": true,
-"stale": [
-"v2/app/g3-math/div4.js"
-]
+"stale": []
 }
 },
 "g3-math/est1": {
@@ -1918,11 +1918,9 @@
 "stale": []
 },
 "rules": {
-"at": "18f4cf2ba",
+"at": "a36a143a1",
 "ok": true,
-"stale": [
-"v2/app/g3-math/est2.js"
-]
+"stale": []
 }
 },
 "g3-math/frac3a": {
@@ -2066,11 +2064,9 @@
 ]
 },
 "rules": {
-"at": "1f2f95e9f",
+"at": "a36a143a1",
 "ok": true,
-"stale": [
-"v2/app/g3-math/pat1.js"
-]
+"stale": []
 }
 },
 "g3-math/per3": {
@@ -2150,11 +2146,9 @@
 ]
 },
 "rules": {
-"at": "1f2f95e9f",
+"at": "a36a143a1",
 "ok": false,
-"stale": [
-"v2/app/g3-math/time3.js"
-]
+"stale": []
 }
 },
 "g3-math/times1": {
@@ -2186,11 +2180,9 @@
 ]
 },
 "rules": {
-"at": "1f2f95e9f",
+"at": "a36a143a1",
 "ok": true,
-"stale": [
-"v2/app/g3-math/times2.js"
-]
+"stale": []
 }
 },
 "g3-math/times3": {
@@ -2206,11 +2198,9 @@
 ]
 },
 "rules": {
-"at": "1f2f95e9f",
+"at": "a36a143a1",
 "ok": true,
-"stale": [
-"v2/app/g3-math/times3.js"
-]
+"stale": []
 }
 },
 "g3-math/times4": {
@@ -2242,11 +2232,9 @@
 ]
 },
 "rules": {
-"at": "1f2f95e9f",
+"at": "a36a143a1",
 "ok": true,
-"stale": [
-"v2/app/g3-math/times5.js"
-]
+"stale": []
 }
 },
 "g3-math/unit3": {
@@ -2260,7 +2248,7 @@
 "stale": []
 },
 "rules": {
-"at": "1f2f95e9f",
+"at": "a36a143a1",
 "ok": false,
 "stale": []
 }
@@ -2276,11 +2264,9 @@
 "stale": []
 },
 "rules": {
-"at": "18f4cf2ba",
+"at": "a36a143a1",
 "ok": true,
-"stale": [
-"v2/app/g3-math/word3.js"
-]
+"stale": []
 }
 },
 "g3-words/ws1": {
