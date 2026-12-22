@@ -26,6 +26,8 @@ var CH = [
 var t1 = 'The street is white, and the trees are bare. He pulls on his boots and his warm hat.',
   t2 = 'His lip shakes. He holds a new backpack tight.',
   t3 = 'Shaya\'s face lights up. He sits with Binyamin.';
+var NS = { title: 'In the Shul at Night', pic: '/pics/g3-clock-c12.webp', alt: 'On the first night of Chanukah, five boys and a row of smiling men gather around the shul’s golden menorah as the rabbi lights the shamash, with doughnuts on the table',
+  text: 'It is dark and cold outside. Inside the shul, the boys stand close together. Rabbi Feld holds a small flame in his hand. He lights one candle on the golden menorah. The men begin to sing. On the table there are jelly doughnuts, dusted with sugar. Naftali licks his lips. Ari pulls a little top from his pocket and whispers, \u201cWho wants to play after?\u201d' };
 RDU({
   pages: CH, pics: ['/pics/core-c45-p-snow.webp','/pics/core-c45-p-snow.webp','/pics/core-c45-p-snow.webp','/pics/blue-school-backpack.webp','/pics/blue-school-backpack.webp','/pics/core-c45-cast-binyamin.webp','/pics/core-c45-cast-binyamin.webp'],
   alts: ['Passage: a quiet snowy street of rowhouses, a father shovels', 'Passage: a quiet snowy street of rowhouses, a father shovels', 'Passage: a quiet snowy street of rowhouses, a father shovels', 'A blue school backpack full of pencils and supplies', 'A blue school backpack full of pencils and supplies', 'Character card: Binyamin Yusupov, full body', 'Character card: Binyamin Yusupov, full body'],
@@ -105,15 +107,18 @@ RDU({
     P('What does ashamed mean?', 'He felt ashamed. He looked down, and his face got red.', ['feeling bad and shy', 'feeling proud', 'feeling hungry'], 0, 'He looked down: <b>feeling bad and shy</b>.'),
     P(WF, '<b>He was sick and ___.</b>', ['weak', 'week', 'wick'], 0, 'Not strong: <b>weak</b>.')
   ],
+  checkStory: NS,
   check: [
-    P('What is the weather like?', CH[0], ['cold and snowy', 'hot and dry', 'warm and sunny'], 0, 'A white street, a warm hat: <b>cold and snowy</b>.'),
-    P('How does Shaya feel at the stop?', CH[2], ['scared', 'glad', 'angry'], 0, 'His lip shakes: <b>scared</b>.'),
+    P('What holiday is it? Find a clue.', NS.text, ['Chanukah', 'Pesach', 'Sukkos'], 0, 'A menorah, doughnuts, a top: <b>He lights one candle on the golden menorah.</b>', { also: [5, 7] }),
+    P('Which night of the holiday is it?', NS.text, ['the first night', 'the last night', 'the fifth night'], 0, 'Just one candle: <b>He lights one candle on the golden menorah.</b>'),
+    P('Is it day or night? Find the clue.', NS.text, ['night', 'morning', 'noon'], 0, 'Dark outside: <b>It is dark and cold outside.</b>'),
+    P('What is the small flame for?', NS.text, ['to light the menorah', 'to cook the doughnuts', 'to read a book'], 0, 'He uses it next: <b>Rabbi Feld holds a small flame in his hand.</b>', { also: [3] }),
+    P('Naftali wants a doughnut. Find the clue.', NS.text, ['Naftali licks his lips.', 'Naftali sings.', 'Naftali goes home.'], 0, 'It says: <b>Naftali licks his lips.</b>'),
+    P('Are the doughnuts sweet? Find the clue.', NS.text, ['Yes. They have sugar on them.', 'No. They are salty.', 'No. They are burnt.'], 0, 'It says: <b>On the table there are jelly doughnuts, dusted with sugar.</b>'),
+    P('What is the little top?', NS.text, ['a dreidel', 'a ball', 'a pen'], 0, 'A top for Chanukah: <b>Ari pulls a little top from his pocket</b>.'),
+    P('What does Ari want to play?', NS.text, ['dreidel', 'tag', 'chess'], 0, 'He whispers: <b>Who wants to play after?</b>'),
+    P('Why does Ari whisper, not shout?', NS.text, ['The men are singing in shul.', 'He has a cold.', 'He is angry.'], 0, 'They are in shul, and <b>The men begin to sing.</b>', { also: [1] }),
     W(RT, CH[6] + ' How does Shaya feel about Binyamin?', ['Yehuda', 'He likes him. He talked about him all night.'], ['Chaim', 'He is scared of him.'], 0, 'Yehuda uses the clue: <b>talked about Binyamin all night</b>.', { c: ['Dovid', 'He does not know him at all.'] }),
-    P('What is an inference?', '', ['what the clues show', 'the name of the story', 'the last word'], 0, '<b>What the clues show.</b>'),
-    P('Why did the boys cheer?', CH[5], ['The bus came at last.', 'School was closed.', 'They won the ball game.'], 0, '<b>At last the bus comes.</b>'),
-    P('What can you tell about Binyamin?', CH[4], ['He is kind.', 'He is mean.', 'He is lazy.'], 0, 'He smiles and sits with Shaya: <b>he is kind</b>.'),
-    B('This seat is for you.', 'Fix it. Build it.', 'To give to you: <b>for</b>.', ['four'], { show: fixit('This seat is four you.') }),
-    P('How did the boys at the stop feel?', CH[1], ['cold', 'hot', 'sleepy'], 0, 'They blow on their hands: <b>cold</b>.'),
     P('Where is Dov?', 'Dov walks in quietly. Books fill the shelves. A man stamps his card.', ['at the library', 'at the bakery', 'at the bus stop'], 0, 'Books and a card: <b>at the library</b>.'),
     P('How do you check an inference?', '', ['Every clue must fit.', 'Pick the first answer.', 'Read the title only.'], 0, '<b>Every clue must fit.</b>')
   ],

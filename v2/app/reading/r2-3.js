@@ -90,5 +90,5 @@ GRU({
     W(RT, 'Who tells it in order?', ['Avi', 'The man sets a tree. Then Choni sleeps.'], ['Dov', 'Choni sleeps. Then the man sets a tree.'], 0, 'The tree comes <b>first</b>, then Choni sleeps: <b>Avi</b>.', { c: ['Shimon', 'A man picks a crop. Then Choni sleeps.'] }),
     P('Why does the man set the tree?', CH[3], ['It is for his sons.', 'It is for his lunch.', 'It is for Choni.'], 0, 'The man says: <b>I set this tree for my sons</b>.')
   ],
-  done: { say: 'I can tell a story in order!', pic: PIC, alt: ALT, made: '', home: 'At home: tell what Choni sees, first, next, last.' }
+  done: { say: 'I can tell a story in order!', pic: PIC, alt: ALT, made: '', home: 'Tell what Choni sees, first, next, last.' }
 });

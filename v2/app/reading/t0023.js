@@ -722,7 +722,7 @@ RDR(Object.assign({ code: 'RDG.RR0023.L02', game: { game: 'word-tower', skill: '
  ],
  "next": [
   {
-   "text": "The lights went out. “I can't see a thing!” cried Dovid. Zaidy smiled. “Now we can see the stars.”",
+   "text": "The lights went out. “I can't see a thing!” cried Dovid. Zeidy smiled. “Now we can see the stars.”",
    "pic": "/pics/crescent-moon-twilight-trees.webp",
    "alt": "The moon and a few stars in the evening sky above dark trees.",
    "asks": [
@@ -742,7 +742,7 @@ RDR(Object.assign({ code: 'RDG.RR0023.L02', game: { game: 'word-tower', skill: '
      "label": "Dovid:"
     },
     {
-     "q": "How does Zaidy see the dark?",
+     "q": "How does Zeidy see the dark?",
      "choices": [
       "As a good time to see stars.",
       "As scary and a bad thing.",
@@ -754,7 +754,7 @@ RDR(Object.assign({ code: 'RDG.RR0023.L02', game: { game: 'word-tower', skill: '
      ],
      "slot": "zaidy",
      "icon": "who",
-     "label": "Zaidy:"
+     "label": "Zeidy:"
     }
    ]
   }
@@ -766,7 +766,7 @@ RDR(Object.assign({ code: 'RDG.RR0023.L02', game: { game: 'word-tower', skill: '
    "pic": "/pics/core-math-frac0503-today.webp",
    "alt": "In a kitchen, a boy scoops flour into a big bowl while his friend holds the flour bag.",
    "ask": {
-    "q": "What does Eli do when the bag tore?",
+    "q": "What does Eli do when the bag tears?",
     "choices": [
      "He gets upset.",
      "He gets the broom.",

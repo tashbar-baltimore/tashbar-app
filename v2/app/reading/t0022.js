@@ -234,7 +234,7 @@ RDR(Object.assign({ code: 'RDG.RR0022.L08', game: { game: 'word-tower', skill: '
     "slot": "glass",
     "fill": "moves the story forward",
     "twin": {
-     "text": "AHARON: (sure) It was Gedalya who left the gate open. The goats got out at noon.\n\nBERL: (shaking his head) Gedalya was with me at the dentist from eleven to one.",
+     "text": "AHARON: (sure) Gedalya left the gate open at noon, and the goats got out.\n\nBERL: (shaking his head) Gedalya was with me at the dentist from eleven to one.",
      "q": "How does Berl's answer change the direction of the scene?",
      "choices": [
       "Gedalya could not have done it, so they must look elsewhere",
@@ -243,11 +243,11 @@ RDR(Object.assign({ code: 'RDG.RR0022.L08', game: { game: 'word-tower', skill: '
      ],
      "answer": "Gedalya could not have done it, so they must look elsewhere",
      "proof": [
-      "The goats got out at noon.",
+      "Gedalya left the gate open at noon, and the goats got out.",
       "Gedalya was with me at the dentist from eleven to one."
      ],
      "proofAll": true,
-     "partNote": "That is when the goats got out. Now find where Gedalya was then.",
+     "partNote": "That is when Aharon says it happened. Now find where Gedalya was then.",
      "hint": "Compare when the trouble happened with where Gedalya was at that time."
     }
    }

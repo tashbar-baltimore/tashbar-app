@@ -524,7 +524,7 @@ RDR(Object.assign({ code: 'RDG.RR0048.L06', game: { game: 'word-tower', skill: '
        "hint": "Tap what Pinchas did when the wind howled.",
        "slot": "scream",
        "icon": "what",
-       "label": "screamed:"
+       "label": "howled:"
       },
       {
        "q": "What tone do howled, crashed and rattled set?",

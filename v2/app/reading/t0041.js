@@ -182,7 +182,7 @@ RDR(Object.assign({ code: 'RDG.RR0041.L06', game: { game: 'word-tower', skill: '
    "title": "Where Akiva agrees",
    "pic": "/pics/lang-use7-red-pen-cut.webp",
    "alt": "At a newsroom desk under a lamp, a boy with glasses draws red lines through extra words on a draft while a friend points.",
-   "text": "I agree with Eli on one point completely: we waste too many copies. We should print fewer, perhaps two hundred instead of three hundred, and stop leaving piles on the bus. That change alone would save about a third of the paper and a good part of the cost.",
+   "text": "I agree with Eli on one point completely: we waste too many copies. We should print fewer, perhaps two hundred instead of three hundred, and stop leaving piles on the bus. That change alone would save about a third of the paper. Some costs stay the same however many copies we print, so the bill would drop only a little.",
    "ask": {
     "q": "Which of Eli's reasons does Akiva fully agree with here?",
     "choices": [

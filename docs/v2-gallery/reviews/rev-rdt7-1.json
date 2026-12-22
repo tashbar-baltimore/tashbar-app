@@ -1,0 +1,233 @@
+{
+ "batch": "REV-RDT7: RD7-VERIFY-WS1-CONNEC, the 7 Grade 7 Review Room reading pages t0005 t0014 t0021 t0028 t0035 t0042 t0049",
+ "reviewer": "fresh (seat REV-RDT7, session_01TScHB33Gda9LZuUuXsHv2o; built none of these: RD-CORE rr2stage.js from the Review Room files, fixed by the Z-READ sweep). Read in full by a fresh helper of this seat; every must checked by hand in review-room/lessons/T-*.json before it was applied",
+ "date": "2026-12-22",
+ "kind": "lesson",
+ "look": "Built v2 and played every page to Done as a made-up boy (robot v2/tests/g2-math-pv.js, G2ONLY=the 7): 1366x768 all right and 390x844 with misses; every screen captured (G2SHOTS) and looked at on contact sheets (t0014 at 1366, t0021 at 390, others sampled). After the fixes the 6 changed pages (t0005 t0014 t0021 t0028 t0035 t0049) were re-played at both sizes: 12 plays, FAILS 0; rules audit re-run on them. A Claude look, not a person's.",
+ "how": "A helper script confirmed every proof sentence appears word for word in its text and every key is one of its choices; every key re-solved; each must checked in the T-*.json source, applied there and rebuilt with rr2stage.js (a rebuild before the edits gave no diff, so the Z-READ fixes are in the source).",
+ "summary": "7 of 7 pass, 0 wrong answers, no score below 3. 6 musts fixed by this seat (t0005 key not stated, t0014 unclear 'he' and a time jump, t0021 unclear 'he' in the check, t0035 Sabin not introduced, t0049 a partly-true decoy). Threes: t0014 mistakes/check (thin 2-question check), t0035 check (same subject as the lesson), t0049 check (thin).",
+ "lessons": {
+  "reading/t0005": {
+   "reviewer": "fresh (seat REV-RDT7, session_01TScHB33Gda9LZuUuXsHv2o; built none of these: RD-CORE rr2stage.js from the Review Room files, fixed by the Z-READ sweep). Read in full by a fresh helper of this seat; every must checked by hand in review-room/lessons/T-*.json before it was applied",
+   "date": "2026-12-22",
+   "kind": "lesson",
+   "scores": {
+    "skill": 5,
+    "hook": 4,
+    "review": 5,
+    "teach": 5,
+    "together": 5,
+    "practice": 5,
+    "mistakes": 4,
+    "check": 4,
+    "pictures": 4,
+    "words": 4,
+    "feel": 5
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready (after a person look)",
+   "wrong_answers": [],
+   "notes": "Said outright vs inferred, two clues make a claim stronger; case, check and next day are new texts.",
+   "must_fix": [
+    "scenes[17].asks[0].twin key 'still hanging there late that evening' is not in the text ('It was there after Maariv') in a 'stated directly' question -> 'still hanging there after Maariv' (choice + answer; copy in t0028 rebuilt) DONE"
+   ],
+   "should_fix": [
+    "scenes[3].demo[2] says 'two clues point the same way' twice"
+   ],
+   "threes": []
+  },
+  "reading/t0014": {
+   "reviewer": "fresh (seat REV-RDT7, session_01TScHB33Gda9LZuUuXsHv2o; built none of these: RD-CORE rr2stage.js from the Review Room files, fixed by the Z-READ sweep). Read in full by a fresh helper of this seat; every must checked by hand in review-room/lessons/T-*.json before it was applied",
+   "date": "2026-12-22",
+   "kind": "lesson",
+   "scores": {
+    "skill": 5,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "mistakes": 3,
+    "check": 3,
+    "pictures": 4,
+    "words": 4,
+    "feel": 5
+   },
+   "overall": 3,
+   "verdict": "Pass",
+   "ready": "Ready (after a person look)",
+   "wrong_answers": [],
+   "notes": "Theme tracked from start to test to end (The Clock That Stopped at 4:17).",
+   "must_fix": [
+    "scenes[9] 'This time he did not hurry.' right after Zeidy speaks -> 'This time Shuey did not hurry.' DONE",
+    "scenes[10] jumped from 'Thursday night' to 'Candle lighting is in twenty minutes' -> 'On Friday afternoon, Shuey bent over tooth sixty. Then Zeidy...' DONE"
+   ],
+   "should_fix": [
+    "scenes[11] opens 'Mr. Tavares was quiet for a long time.' with no bridge (clock fixed, why he is there)",
+    "check scenes[17] has only 2 questions and no 'test' step",
+    "decoys 'do exactly what his grandfather says, even when he is angry' are absurd",
+    "1366: one Together screen puts the picture low-left, empty space above"
+   ],
+   "threes": [
+    "mistakes: see should_fix",
+    "check: see should_fix"
+   ]
+  },
+  "reading/t0021": {
+   "reviewer": "fresh (seat REV-RDT7, session_01TScHB33Gda9LZuUuXsHv2o; built none of these: RD-CORE rr2stage.js from the Review Room files, fixed by the Z-READ sweep). Read in full by a fresh helper of this seat; every must checked by hand in review-room/lessons/T-*.json before it was applied",
+   "date": "2026-12-22",
+   "kind": "lesson",
+   "scores": {
+    "skill": 5,
+    "hook": 4,
+    "review": 4,
+    "teach": 5,
+    "together": 5,
+    "practice": 5,
+    "mistakes": 4,
+    "check": 4,
+    "pictures": 4,
+    "words": 5,
+    "feel": 5
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready (after a person look)",
+   "wrong_answers": [],
+   "notes": "Setting shapes characters and plot (snow, early sunset, fog); the check is a new fog story.",
+   "must_fix": [
+    "scenes[19] check: '\"I steered by your bell,\" he said.' with Reuven and Zeidy both there -> 'Zeidy said.' DONE"
+   ],
+   "should_fix": [
+    "scenes[19].asks[0] decoy 'Zeidy's engine has trouble' is true -> 'It makes the water too rough for his boat.'",
+    "check picture (desert camp) does not match the snow-at-camp question"
+   ],
+   "threes": []
+  },
+  "reading/t0028": {
+   "reviewer": "fresh (seat REV-RDT7, session_01TScHB33Gda9LZuUuXsHv2o; built none of these: RD-CORE rr2stage.js from the Review Room files, fixed by the Z-READ sweep). Read in full by a fresh helper of this seat; every must checked by hand in review-room/lessons/T-*.json before it was applied",
+   "date": "2026-12-22",
+   "kind": "lesson",
+   "scores": {
+    "skill": 5,
+    "hook": 4,
+    "review": 4,
+    "teach": 5,
+    "together": 5,
+    "practice": 4,
+    "mistakes": 4,
+    "check": 4,
+    "pictures": 4,
+    "words": 5,
+    "feel": 5
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready (after a person look)",
+   "wrong_answers": [],
+   "notes": "Two points of view and what the reader knows more; every speaker tagged; new check text.",
+   "must_fix": [],
+   "should_fix": [
+    "scenes[14].asks[2].proof[1] opens 'He' = Mendy; could name him"
+   ],
+   "threes": []
+  },
+  "reading/t0035": {
+   "reviewer": "fresh (seat REV-RDT7, session_01TScHB33Gda9LZuUuXsHv2o; built none of these: RD-CORE rr2stage.js from the Review Room files, fixed by the Z-READ sweep). Read in full by a fresh helper of this seat; every must checked by hand in review-room/lessons/T-*.json before it was applied",
+   "date": "2026-12-22",
+   "kind": "lesson",
+   "scores": {
+    "skill": 5,
+    "hook": 4,
+    "review": 4,
+    "teach": 5,
+    "together": 5,
+    "practice": 5,
+    "mistakes": 4,
+    "check": 3,
+    "pictures": 4,
+    "words": 4,
+    "feel": 4
+   },
+   "overall": 3,
+   "verdict": "Pass",
+   "ready": "Ready (after a person look)",
+   "wrong_answers": [],
+   "notes": "Section by section: what job each paragraph does; history accurate.",
+   "must_fix": [
+    "scenes[17] check: Sabin never introduced -> 'Two scientists did more than anyone else to defeat polio: Jonas Salk and Albert Sabin.' DONE"
+   ],
+   "should_fix": [
+    "the check is again about polio and Salk (same subject as the taught article): close to Meir's 'same story again'; a new topic with the same 3-paragraph shape is better (e.g. two builders, two bridges)",
+    "scenes[4] 'showed the defenders the body makes' -> 'showed that their bodies had made defenses'"
+   ],
+   "threes": [
+    "check: see should_fix"
+   ]
+  },
+  "reading/t0042": {
+   "reviewer": "fresh (seat REV-RDT7, session_01TScHB33Gda9LZuUuXsHv2o; built none of these: RD-CORE rr2stage.js from the Review Room files, fixed by the Z-READ sweep). Read in full by a fresh helper of this seat; every must checked by hand in review-room/lessons/T-*.json before it was applied",
+   "date": "2026-12-22",
+   "kind": "lesson",
+   "scores": {
+    "skill": 5,
+    "hook": 4,
+    "review": 4,
+    "teach": 5,
+    "together": 5,
+    "practice": 5,
+    "mistakes": 4,
+    "check": 4,
+    "pictures": 4,
+    "words": 4,
+    "feel": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready (after a person look)",
+   "wrong_answers": [],
+   "notes": "Compare two authors: focus, words, the same fact, endings; fresh lighthouse pair in the check.",
+   "must_fix": [],
+   "should_fix": [
+    "scenes[12] twin 'farmer's diary' about bees -> 'beekeeper's'",
+    "scenes[5] accepts 6 proof lines (low-value taps)"
+   ],
+   "threes": []
+  },
+  "reading/t0049": {
+   "reviewer": "fresh (seat REV-RDT7, session_01TScHB33Gda9LZuUuXsHv2o; built none of these: RD-CORE rr2stage.js from the Review Room files, fixed by the Z-READ sweep). Read in full by a fresh helper of this seat; every must checked by hand in review-room/lessons/T-*.json before it was applied",
+   "date": "2026-12-22",
+   "kind": "lesson",
+   "scores": {
+    "skill": 5,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "mistakes": 4,
+    "check": 3,
+    "pictures": 4,
+    "words": 4,
+    "feel": 4
+   },
+   "overall": 3,
+   "verdict": "Pass",
+   "ready": "Ready (after a person look)",
+   "wrong_answers": [],
+   "notes": "Word choice and sound: hyperbole, metaphor, repetition; Johnstown facts accurate.",
+   "must_fix": [
+    "nextDay asks[0] decoy 'It was climbing a steep hill.' is partly true (it crawled up the hill) -> 'It had broken down at the bottom of the hill.' DONE"
+   ],
+   "should_fix": [
+    "the check (scenes[18]) is 3 sentences for 4 questions; asks[2] and [3] share one proof: give it 5-6 sentences",
+    "scenes[5] 'The lake was held back' before any lake",
+    "scenes[9] poem 'at night' vs the 3 p.m. dam break"
+   ],
+   "threes": [
+    "check: see should_fix"
+   ]
+  }
+ }
+}

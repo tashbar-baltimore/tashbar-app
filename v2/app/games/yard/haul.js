@@ -86,9 +86,13 @@
     var h = Math.floor(n / 100), t = Math.floor(n / 10) % 10, o = n % 10, u = 10, g = 1.4, x = 0, s = '', H = 10 * u, big = n <= 20 && !h;
     var U = big ? 16 : u;   /* the youngest: bigger blocks */
     function sq(x0, y0, w, hh, c, e) { return '<rect x="' + x0 + '" y="' + y0 + '" width="' + w + '" height="' + hh + '" rx="1.5" fill="' + c + '" stroke="' + e + '" stroke-width="1.2"/>'; }
-    for (var i = 0; i < h; i++) { for (var r = 0; r < 10; r++) for (var c = 0; c < 10; c++) s += sq(x + c * u, r * u, u - g, u - g, '#c8432f', '#7a2416'); x += 10 * u + 8; }
+    /* slabs fan out like the yard's (each one's edge shows, 18 apart), so a big load stays narrow and its beams and blocks stay big enough to count (rev1 MUST) */
+    for (var i = 0; i < h; i++) { var sx0 = x + i * 18; s += '<g>'; if (i < h - 1) s += '<rect x="' + sx0 + '" y="0" width="' + (10 * u - g) + '" height="' + (10 * u - g) + '" fill="' + (i % 2 ? '#d4523c' : '#c8432f') + '"/>';   /* the slabs behind: solid, each edge bold */
+      else for (var r = 0; r < 10; r++) for (var c = 0; c < 10; c++) s += sq(sx0 + c * u, r * u, u - g, u - g, '#c8432f', '#7a2416');
+      s += '<rect x="' + sx0 + '" y="0" width="' + (10 * u - g) + '" height="' + (10 * u - g) + '" fill="none" stroke="#3d0d04" stroke-width="3.2"/></g>'; }
+    if (h) x += (h - 1) * 18 + 10 * u + 8;
     if (h && (t || o)) x += 6;
-    for (i = 0; i < t; i++) { for (r = 0; r < 10; r++) s += sq(x, r * (big ? U : u), (big ? U : u) - g, (big ? U : u) - g, '#2f6ea8', '#173f66'); x += (big ? U : u) + 6; }
+    for (i = 0; i < t; i++) { for (r = 0; r < 10; r++) s += sq(x, r * (big ? U : u), (big ? U : u) - g, (big ? U : u) - g, '#2f6ea8', '#173f66'); x += (big ? U : u) + 7; }
     if (t && o) x += 8;
     var HH = big ? 10 * U : H, cols = Math.ceil(o / 5);
     for (i = 0; i < o; i++) { var col = Math.floor(i / 5), row = i % 5; s += sq(x + col * (U + 5), HH - (row + 1) * (U + 3) + 3, U - g, U - g, '#f2b632', '#9a6a08'); }
@@ -220,7 +224,7 @@
       cx.fillStyle = 'rgba(70,40,10,0.35)'; cx.fillRect(0, top - 2 * g.k, g.w, 3 * g.k);
       var sh = cx.createLinearGradient(0, top, 0, g.h); sh.addColorStop(0, 'rgba(60,36,10,0.45)'); sh.addColorStop(0.12, 'rgba(60,36,10,0.08)'); sh.addColorStop(0.9, 'rgba(60,36,10,0.12)'); sh.addColorStop(1, 'rgba(60,36,10,0.4)');
       cx.fillStyle = sh; cx.fillRect(0, top, g.w, g.h - top);
-      cx.save(); cx.strokeStyle = 'rgba(255,240,210,0.35)'; cx.lineWidth = 3 * g.k; cx.setLineDash([22 * g.k, 18 * g.k]); cx.lineDashOffset = me * g.ppm;   /* the lane lines */
+      cx.save(); cx.strokeStyle = 'rgba(255,244,220,0.6)'; cx.lineWidth = 4 * g.k; cx.setLineDash([22 * g.k, 18 * g.k]); cx.lineDashOffset = me * g.ppm;   /* the lane lines */
       for (var l = 0; l < 2; l++) { var yy = (laneY(g, l) + laneY(g, l + 1)) / 2 + g.hS * 0.08; cx.beginPath(); cx.moveTo(0, yy); cx.lineTo(g.w, yy); cx.stroke(); } cx.restore();
     }
     function rig(g, x, yFoot, h, alpha, lean, load) {   /* the mule faces the road; the wagon behind it (the painting turned so its shaft reaches the mule) */
@@ -331,7 +335,7 @@
       if (got === fork.n) { fork.right = true; phase = 'done'; D.stats.forkRight++; if (fork.tries === 1) D.stats.forkFirst++; note('fork-right'); snd('sfx-bell-1', 0.45); snd('sfx-pop-2', 0.4);
         var g = geo(); spark(g.px + g.ppm * 1.2, laneY(g, l) - g.hS, 22); var site = (o.sites && o.sites[l]) || 'the site';
         say(fork.tries === 1 ? 'Delivered! Just right!' : 'Delivered!', g.px + g.ppm, laneY(g, l) - g.hS * 1.35, true);
-        tell('<b>' + fork.n + ' for ' + site + '!</b>', 0); speak(fork.n + '. Delivered to ' + site + '!');
+        tell('<b>' + fork.n + ' for ' + site + '!</b>' + (fork.tries === 1 ? ' Next haul, the mule trots!' : ''), 0); speak(fork.n + '. Delivered to ' + site + '!');
         card.querySelector('.yh-num') && (card.querySelector('.yh-num').textContent = fork.n, card.querySelector('.yh-num').hidden = false);
         setTimeout(arrive, 1500 / SPEED); return; }
       D.stats.forkWrong++; note('fork-wrong'); fork.gone.push(l); snd('sfx-wrong-1', 0.35); shake = calm ? 0 : 0.25;
