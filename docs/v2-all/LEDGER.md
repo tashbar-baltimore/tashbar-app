@@ -34,8 +34,8 @@ Seats are from STATUS.md (sections F, H). Grammar, Writing, Science, History and
 | Grammar, capitals and punctuation | 5 | 68 | 30 | 0 | 26 | 30 | 30 | 30 | no seat yet |
 | Grammar, capitals and punctuation | 6 | 40 | 40 | 0 | 35 | 40 | 40 | 40 | no seat yet |
 | Reading comprehension | 1 | 6 | 6 | 0 | 0 | 5 | 0 | 3 | A8/J3 (Review Rooms) |
-| Reading comprehension | 2 | 12 | 7 | 0 | 0 | 0 | 0 | 0 | A8/J3 (Review Rooms) |
-| Reading comprehension | 3 | 16 | 16 | 0 | 9 | 5 | 9 | 9 | A8/J3 (Review Rooms) |
+| Reading comprehension | 2 | 12 | 8 | 0 | 0 | 1 | 0 | 0 | A8/J3 (Review Rooms) |
+| Reading comprehension | 3 | 16 | 16 | 0 | 9 | 9 | 9 | 9 | A8/J3 (Review Rooms) |
 | Reading comprehension | 4 | 17 | 17 | 0 | 8 | 8 | 8 | 8 | A8/J3 (Review Rooms) |
 | Reading comprehension | 5 | 14 | 7 | 0 | 0 | 0 | 0 | 0 | A8/J3 (Review Rooms) |
 | Reading comprehension | 6 | 13 | 13 | 0 | 5 | 6 | 6 | 6 | A8/J3 (Review Rooms) |
@@ -46,7 +46,7 @@ Seats are from STATUS.md (sections F, H). Grammar, Writing, Science, History and
 | Science (Niflaos HaBorei) | 1-8 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | no seat yet |
 | History and geography | 2-8 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | no seat yet |
 | Financial literacy | 6-8 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | no seat yet |
-| **All** | | **781** | **718** | **257** | **540** | **628** | **566** | **601** | |
+| **All** | | **781** | **719** | **257** | **540** | **633** | **566** | **601** | |
 
 ## MONDAY: what is left in every required unit (finish 2026-12-28)
 
@@ -80,14 +80,14 @@ Required: Math, Word Study and Spelling, Grammar, capitals and punctuation, Read
 | Grammar, capitals and punctuation | 5 | 68 | 38 | 0 | 30 | 0 | 0 |
 | Grammar, capitals and punctuation | 6 | 40 | 0 | 0 | 40 | 0 | 0 |
 | Reading comprehension | 1 | 6 | 1 | 0 | 0 | 5 | 0 |
-| Reading comprehension | 2 | 12 | 12 | 0 | 0 | 0 | 0 |
+| Reading comprehension | 2 | 12 | 11 | 0 | 0 | 1 | 0 |
 | Reading comprehension | 3 | 16 | 7 | 0 | 9 | 0 | 0 |
 | Reading comprehension | 4 | 17 | 9 | 0 | 8 | 0 | 0 |
 | Reading comprehension | 5 | 14 | 14 | 0 | 0 | 0 | 0 |
 | Reading comprehension | 6 | 13 | 7 | 0 | 6 | 0 | 0 |
 | Reading comprehension | 7 | 12 | 12 | 0 | 0 | 0 | 0 |
 | Reading comprehension | 8 | 12 | 12 | 0 | 0 | 0 | 0 |
-| **All required** | | **776** | **112** | **29** | **306** | **328** | **1** |
+| **All required** | | **776** | **111** | **29** | **306** | **329** | **1** |
 
 **Not required for Monday:** Writing 4 (1), Writing 6 (1), Science (Niflaos HaBorei) 1-8 (1), History and geography 2-8 (1), Financial literacy 6-8 (1). Not in the Monday core (the Royal Road order, HoS 2026-12-20 decision 4: math, word study and spelling, grammar, reading comprehension). Listed, never dropped. HOS QUESTION: are Writing, Science, History and Financial literacy out of the Monday core?
 
@@ -134,7 +134,8 @@ Required: Math, Word Study and Spelling, Grammar, capitals and punctuation, Read
 | RD1-BUILD-RD-FIX | Reading comprehension | 1 | BUILD | 1 | RD-FIX (session_019CjfB43Q4WgRzbr44nvxFv) | RD-BUILD | 2026-12-25 | `T-0002` |
 | RD1-VERIFY-RD-FIX | Reading comprehension | 1 | VERIFY (checks) | 5 | RD-FIX (session_019CjfB43Q4WgRzbr44nvxFv) | RD-BUILD | 2026-12-26 | `reading/r1-1` `reading/r1-2` `reading/r1-3` `reading/r1-4` `reading/r1-5` |
 | RD2-BUILD-RD-FIX | Reading comprehension | 2 | BUILD | 7 | RD-FIX (session_019CjfB43Q4WgRzbr44nvxFv) | RD-BUILD | 2026-12-25 | `T-0001` `T-0009` `T-0016` `T-0023` `T-0030` `T-0037` `T-0044` |
-| RD2-BUILD-RD-BUILD | Reading comprehension | 2 | BUILD | 5 | RD-BUILD (session_019CjfB7TnqrweK5ngBHPyJm) | RD-FIX | 2026-12-25 | `RDG.L02.01` `RDG.L02.02` `RDG.L02.03` `RDG.L02.04` `RDG.L02.05` |
+| RD2-BUILD-RD-BUILD | Reading comprehension | 2 | BUILD | 4 | RD-BUILD (session_019CjfB7TnqrweK5ngBHPyJm) | RD-FIX | 2026-12-25 | `RDG.L02.02` `RDG.L02.03` `RDG.L02.04` `RDG.L02.05` |
+| RD2-VERIFY-RD-FIX | Reading comprehension | 2 | VERIFY (checks) | 1 | RD-FIX (session_019CjfB43Q4WgRzbr44nvxFv) | RD-BUILD | 2026-12-26 | `reading/r2-1` |
 | RD3-BUILD-RD-FIX | Reading comprehension | 3 | BUILD | 7 | RD-FIX (session_019CjfB43Q4WgRzbr44nvxFv) | RD-BUILD | 2026-12-25 | `T-0003` `T-0010` `T-0017` `T-0024` `T-0031` `T-0038` `T-0045` |
 | RD3-FIX-RD-FIX | Reading comprehension | 3 | FIX | 9 | RD-FIX (session_019CjfB43Q4WgRzbr44nvxFv) | RD-BUILD | 2026-12-25 | `reading/r3-1` `reading/r3-2` `reading/r3-3` `reading/r3-4` `reading/r3-5` `reading/r3-6` `reading/r3-7` `reading/r3-8` `reading/r3-9` |
 | RD4-BUILD-RD-FIX | Reading comprehension | 4 | BUILD | 9 | RD-FIX (session_019CjfB43Q4WgRzbr44nvxFv) | RD-BUILD | 2026-12-25 | `T-0006` `T-0011` `T-0018` `T-0025` `T-0032` `T-0039` `T-0046` `T-0051` `T-0052` |
@@ -154,8 +155,8 @@ Required: Math, Word Study and Spelling, Grammar, capitals and punctuation, Read
 |---|---|
 | fix the rules it fails | 309 |
 | a person looks at 1366 and phone size | 256 |
-| run the rules check (audit.py) | 100 |
-| write and build the lesson | 63 |
+| run the rules check (audit.py) | 101 |
+| write and build the lesson | 62 |
 | move onto the shared stage (a reading/ page), then the rules check | 52 |
 | wire its game half (half.js) | 1 |
 
@@ -963,7 +964,7 @@ Required: Math, Word Study and Spelling, Grammar, capitals and punctuation, Read
 
 | Code | Skill | Lesson | Built | Rules | Review | Game half | Pictures | Played | MONDAY | Why | Next step | Seat |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| RDG.L02.01 | Who, what, where, when, and show where it says so |  | no | — | — | named, not wired: The Word Tower (key words) | — | — | **BUILD** | not written | write and build the lesson | A8/J3 (Review Rooms) |
+| RDG.L02.01 | Who, what, where, when, and show where it says so | `/reading/r2-1.html` | yes | — | — | yes: The Word Tower | — | — | **VERIFY (checks)** | rules never run; never played | run the rules check (audit.py) | A8/J3 (Review Rooms) |
 | RDG.L02.02 | Why did he do it? The reason in the story |  | no | — | — | named, not wired: The Word Tower (key words) | — | — | **BUILD** | not written | write and build the lesson | A8/J3 (Review Rooms) |
 | RDG.L02.03 | Retell a Chazal story in order (Choni, Gam Zu) |  | no | — | — | named, not wired: The Word Tower (key words) | — | — | **BUILD** | not written | write and build the lesson | A8/J3 (Review Rooms) |
 | RDG.L02.04 | A new word from the words around it |  | no | — | — | named, not wired: The Word Tower (key words) | — | — | **BUILD** | not written | write and build the lesson | A8/J3 (Review Rooms) |
@@ -985,10 +986,10 @@ Required: Math, Word Study and Spelling, Grammar, capitals and punctuation, Read
 | RDG.L03.03 | Infer: what the clues tell you | `/reading/r3-3.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Word Tower | yes | yes (robot, 2026-12-21) | **FIX** | FAILS MISTAKES S1 (mistakes-baseline.json) | fix the rules it fails | A8/J3 (Review Rooms) |
 | RDG.L03.04 | What do you think, and why? A reason from the story | `/reading/r3-4.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Word Tower | yes | yes (robot, 2026-12-21) | **FIX** | FAILS MISTAKES S1 (mistakes-baseline.json) | fix the rules it fails | A8/J3 (Review Rooms) |
 | RDG.L03.05 | The message of the story | `/reading/r3-5.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Word Tower | yes | yes (robot, 2026-12-21) | **FIX** | FAILS MISTAKES S1 (mistakes-baseline.json) | fix the rules it fails | A8/J3 (Review Rooms) |
-| RDG.L03.06 | A word's meaning from the words around it | `/reading/r3-6.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | named, not wired: The Word Tower (key words) | yes | yes (robot, 2026-12-21) | **FIX** | FAILS MISTAKES S1 (mistakes-baseline.json) | fix the rules it fails | A8/J3 (Review Rooms) |
-| RDG.L03.07 | First, next, finally: the order of events | `/reading/r3-7.html` | yes | FAILS MISTAKES M7c, S1 (mistakes-baseline.json) | yes, none below 3 | named, not wired: The Word Tower (key words) | yes | yes (robot, 2026-12-21) | **FIX** | FAILS MISTAKES M7c, S1 (mistakes-baseline.json) | fix the rules it fails | A8/J3 (Review Rooms) |
-| RDG.L03.08 | A mashal: who is the lion like? (mashal and nimshal) | `/reading/r3-8.html` | yes | FAILS MISTAKES M7c, S1 (mistakes-baseline.json) | yes, none below 3 | named, not wired: The Word Tower (key words) | yes | yes (robot, 2026-12-21) | **FIX** | FAILS MISTAKES M7c, S1 (mistakes-baseline.json) | fix the rules it fails | A8/J3 (Review Rooms) |
-| RDG.L03.09 | Find the clue: a frum mystery | `/reading/r3-9.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | named, not wired: The Word Tower (key words) | yes | yes (robot, 2026-12-21) | **FIX** | FAILS MISTAKES S1 (mistakes-baseline.json) | fix the rules it fails | A8/J3 (Review Rooms) |
+| RDG.L03.06 | A word's meaning from the words around it | `/reading/r3-6.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Word Tower | yes | yes (robot, 2026-12-21) | **FIX** | FAILS MISTAKES S1 (mistakes-baseline.json) | fix the rules it fails | A8/J3 (Review Rooms) |
+| RDG.L03.07 | First, next, finally: the order of events | `/reading/r3-7.html` | yes | FAILS MISTAKES M7c, S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Word Tower | yes | yes (robot, 2026-12-21) | **FIX** | FAILS MISTAKES M7c, S1 (mistakes-baseline.json) | fix the rules it fails | A8/J3 (Review Rooms) |
+| RDG.L03.08 | A mashal: who is the lion like? (mashal and nimshal) | `/reading/r3-8.html` | yes | FAILS MISTAKES M7c, S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Word Tower | yes | yes (robot, 2026-12-21) | **FIX** | FAILS MISTAKES M7c, S1 (mistakes-baseline.json) | fix the rules it fails | A8/J3 (Review Rooms) |
+| RDG.L03.09 | Find the clue: a frum mystery | `/reading/r3-9.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Word Tower | yes | yes (robot, 2026-12-21) | **FIX** | FAILS MISTAKES S1 (mistakes-baseline.json) | fix the rules it fails | A8/J3 (Review Rooms) |
 |  | The Case of the Tower Clock: prove it from the book | `T-0003` | yes (Review Room T-0003) | — | — | none | — | — | **BUILD** | Review Room only: build it on the shared stage (a reading/ page) | move onto the shared stage (a reading/ page), then the rules check | A8/J3 (Review Rooms) |
 |  | Moral of the Story: the hard choice and what it teaches | `T-0010` | yes (Review Room T-0010) | — | — | none | — | — | **BUILD** | Review Room only: build it on the shared stage (a reading/ page) | move onto the shared stage (a reading/ page), then the rules check | A8/J3 (Review Rooms) |
 |  | Why They Act: traits, reasons and what happens next | `T-0017` | yes (Review Room T-0017) | — | — | none | — | — | **BUILD** | Review Room only: build it on the shared stage (a reading/ page) | move onto the shared stage (a reading/ page), then the rules check | A8/J3 (Review Rooms) |

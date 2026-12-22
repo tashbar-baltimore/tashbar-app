@@ -1159,9 +1159,8 @@
   "sn": "Reading comprehension",
   "g": "2",
   "m": "BUILD",
-  "n": 5,
+  "n": 4,
   "ids": [
-   "RDG.L02.01",
    "RDG.L02.02",
    "RDG.L02.03",
    "RDG.L02.04",
@@ -1170,6 +1169,19 @@
   "owner": "RD-BUILD",
   "rev": "RD-FIX",
   "due": "2026-12-25"
+ },
+ {
+  "id": "RD2-VERIFY-RD-FIX",
+  "sn": "Reading comprehension",
+  "g": "2",
+  "m": "VERIFY (checks)",
+  "n": 1,
+  "ids": [
+   "reading/r2-1"
+  ],
+  "owner": "RD-FIX",
+  "rev": "RD-BUILD",
+  "due": "2026-12-26"
  },
  {
   "id": "RD3-BUILD-RD-FIX",
