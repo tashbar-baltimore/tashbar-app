@@ -480,10 +480,10 @@
   "due": "2026-12-25"
  },
  {
-  "id": "WSK-VERIFY-WSK-GAME",
+  "id": "WSK-FIX-WSK-GAME",
   "sn": "Word Study and Spelling",
   "g": "K",
-  "m": "VERIFY (checks)",
+  "m": "FIX",
   "n": 26,
   "ids": [
    "k-read/r21",
@@ -515,14 +515,28 @@
   ],
   "owner": "WSK-GAME",
   "rev": "WS4",
-  "due": "2026-12-26"
+  "due": "2026-12-25"
+ },
+ {
+  "id": "WS1-FIX-WS1-CONNEC",
+  "sn": "Word Study and Spelling",
+  "g": "1",
+  "m": "FIX",
+  "n": 2,
+  "ids": [
+   "g1-words/parts",
+   "g1-words/ends"
+  ],
+  "owner": "WS1-CONNEC",
+  "rev": "WS4",
+  "due": "2026-12-25"
  },
  {
   "id": "WS1-VERIFY-WS1-CONNEC",
   "sn": "Word Study and Spelling",
   "g": "1",
   "m": "VERIFY (look)",
-  "n": 15,
+  "n": 13,
   "ids": [
    "g1-words/ws2",
    "g1-words/ws5",
@@ -536,9 +550,7 @@
    "g1-words/ws9b",
    "g1-words/ws10",
    "g1-words/ws13",
-   "g1-words/ws14",
-   "g1-words/parts",
-   "g1-words/ends"
+   "g1-words/ws14"
   ],
   "owner": "WS1-CONNEC",
   "rev": "WS4",

@@ -1,10 +1,10 @@
 /* v2/app/g3-words/ws14.js: Level 3 Word Study, Unit 14 (Plurals: -s and -es).
    SOURCE: our own Level 3 list (HoS 2026-12-20), docs/v2-all/khaver-core/sources/spelling-g3-ours.md; written in docs/v2-all/pieces/ws3-units/.
-   Builds on: Level 3, Unit 1: short vowels with blends. Engine: ws-unit.js. Code: WS.G3.U14. */
+   Builds on: Level 1, Lesson R23: words that end in s, ing and ed. Engine: ws-unit.js. Code: WS.G3.U14. */
 WSU({
 "id": "g3-ws14",
 "skill": "I can add -s or -es to make more than one.",
-"builds": "Level 3, Unit 1: short vowels with blends",
+"builds": "Level 1, Lesson R23: words that end in s, ing and ed",
 "scene": {
 "pic": "/pics/ws3-u14-grocery.webp",
 "alt": "",
