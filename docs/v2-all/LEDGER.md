@@ -29,10 +29,10 @@ Seats are from STATUS.md (sections F, H). Grammar, Writing, Science, History and
 | Word Study and Spelling | 7 | 14 | 14 | 9 | 9 | 14 | 9 | 14 | WS6 |
 | Word Study and Spelling | 8 | 12 | 12 | 0 | 0 | 12 | 0 | 12 | WS6 |
 | Grammar, capitals and punctuation | 2 | 33 | 33 | 21 | 33 | 33 | 33 | 33 | no seat yet |
-| Grammar, capitals and punctuation | 3 | 72 | 72 | 59 | 59 | 72 | 72 | 72 | no seat yet |
+| Grammar, capitals and punctuation | 3 | 72 | 72 | 61 | 61 | 72 | 72 | 72 | no seat yet |
 | Grammar, capitals and punctuation | 4 | 40 | 40 | 40 | 40 | 40 | 40 | 40 | no seat yet |
-| Grammar, capitals and punctuation | 5 | 68 | 54 | 18 | 32 | 51 | 48 | 48 | no seat yet |
-| Grammar, capitals and punctuation | 6 | 40 | 40 | 29 | 35 | 40 | 40 | 40 | no seat yet |
+| Grammar, capitals and punctuation | 5 | 68 | 54 | 19 | 33 | 51 | 48 | 48 | no seat yet |
+| Grammar, capitals and punctuation | 6 | 40 | 40 | 30 | 36 | 40 | 40 | 40 | no seat yet |
 | Reading comprehension | 1 | 6 | 6 | 0 | 0 | 5 | 3 | 3 | A8/J3 (Review Rooms) |
 | Reading comprehension | 2 | 12 | 12 | 0 | 0 | 12 | 2 | 0 | A8/J3 (Review Rooms) |
 | Reading comprehension | 3 | 16 | 16 | 9 | 9 | 16 | 9 | 9 | A8/J3 (Review Rooms) |
@@ -46,7 +46,7 @@ Seats are from STATUS.md (sections F, H). Grammar, Writing, Science, History and
 | Science (Niflaos HaBorei) | 1-8 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | no seat yet |
 | History and geography | 2-8 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | no seat yet |
 | Financial literacy | 6-8 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | no seat yet |
-| **All** | | **781** | **760** | **492** | **550** | **753** | **650** | **639** | |
+| **All** | | **781** | **760** | **496** | **554** | **753** | **650** | **639** | |
 
 ## MONDAY: what is left in every required unit (finish 2026-12-28)
 
@@ -170,8 +170,8 @@ Required: Math, Word Study and Spelling, Grammar, capitals and punctuation, Read
 
 | Next step | Rungs |
 |---|---|
-| a person looks at 1366 and phone size | 477 |
-| fix the rules it fails | 158 |
+| a person looks at 1366 and phone size | 481 |
+| fix the rules it fails | 154 |
 | run the rules check (audit.py) | 58 |
 | move onto the shared stage (a reading/ page), then the rules check | 52 |
 | write and build the lesson | 21 |
@@ -775,11 +775,11 @@ Required: Math, Word Study and Spelling, Grammar, capitals and punctuation, Read
 | MECH.L03.12 | Using apostrophes | `/grammar/g3-43.html` | yes | meets | yes, none below 3 | yes: The Case Files | yes | yes (robot, 2026-12-21) | **VERIFY (look)** | rules 7a938e501, play dca802540: kept, files unchanged | a person looks at 1366 and phone size | no seat yet |
 | GRAM.L03.32 | Main and helping verbs | `/grammar/g3-44.html` | yes | meets | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | **VERIFY (look)** | rules 7a938e501, play dca802540: kept, files unchanged | a person looks at 1366 and phone size | no seat yet |
 | MECH.L03.13 | Commas and quotation marks in dialogue | `/grammar/g3-45.html` | yes | meets | yes, none below 3 | yes: The Case Files | yes | yes (robot, 2026-12-21) | **VERIFY (checks)** | rules pass at 7a938e501 is stale (g3-45.js changed); play at dca802540 is stale | a person looks at 1366 and phone size | no seat yet |
-| GRAM.L03.33 | Complex sentences | `/grammar/g3-46.html` | yes | FAILS 1: NEVER BEND independent review, no score below 3: none yet | missing or below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | **VERIFY (checks)** | rules pass at 3a6b966aa is stale (g3-46.js changed); play at dca802540 is stale | fix the rules it fails | no seat yet |
+| GRAM.L03.33 | Complex sentences | `/grammar/g3-46.html` | yes | meets | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | **VERIFY (checks)** | rules pass at 3a6b966aa is stale (g3-46.js changed); play at dca802540 is stale | a person looks at 1366 and phone size | no seat yet |
 | GRAM.L03.34 | Subordinating conjunctions (because, when, if) | `/grammar/g3-47.html` | yes | FAILS 1: NEVER BEND independent review, no score below 3: none yet | missing or below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | **VERIFY (checks)** | rules pass at 3a6b966aa is stale (g3-47.js changed) | fix the rules it fails | no seat yet |
 | MECH.L03.14 | Commas in complex sentences | `/grammar/g3-48.html` | yes | FAILS 1: NEVER BEND independent review, no score below 3: none yet | missing or below 3 | yes: The Case Files | yes | yes (robot, 2026-12-21) | **VERIFY (checks)** | rules pass at 3a6b966aa is stale (g3-48.js changed); play at dca802540 is stale | fix the rules it fails | no seat yet |
 | GRAM.L03.35 | Irregular verbs | `/grammar/g3-49.html` | yes | FAILS 1: NEVER BEND independent review, no score below 3: none yet | missing or below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | **VERIFY (checks)** | rules pass at 3a6b966aa is stale (g3-49.js changed) | fix the rules it fails | no seat yet |
-| GRAM.L03.36 | Forms of have and do | `/grammar/g3-50.html` | yes | FAILS 1: NEVER BEND independent review, no score below 3: none yet | missing or below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | **VERIFY (checks)** | rules pass at 3a6b966aa is stale (g3-50.js changed); play at dca802540 is stale | fix the rules it fails | no seat yet |
+| GRAM.L03.36 | Forms of have and do | `/grammar/g3-50.html` | yes | meets | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | **VERIFY (checks)** | rules pass at 3a6b966aa is stale (g3-50.js changed); play at dca802540 is stale | a person looks at 1366 and phone size | no seat yet |
 | GRAM.L03.37 | Pronouns | `/grammar/g3-51.html` | yes | meets | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | **VERIFY (look)** | rules 6da1035a1, play dca802540: kept, files unchanged | a person looks at 1366 and phone size | no seat yet |
 | GRAM.L03.38 | Pronoun agreement | `/grammar/g3-52.html` | yes | meets | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | **VERIFY (look)** | rules 2fa64345b, play dca802540: kept, files unchanged | a person looks at 1366 and phone size | no seat yet |
 | GRAM.L03.39 | Singular and plural pronouns | `/grammar/g3-53.html` | yes | meets | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | **VERIFY (checks)** | rules pass at 2fa64345b is stale (g3-53.js changed) | a person looks at 1366 and phone size | no seat yet |
@@ -795,13 +795,13 @@ Required: Math, Word Study and Spelling, Grammar, capitals and punctuation, Read
 | MECH.L03.15 | Commas in a series and in dates | `/grammar/g3-63.html` | yes | meets | yes, none below 3 | yes: The Case Files | yes | yes (robot, 2026-12-21) | **VERIFY (checks)** | rules pass at a24d37c67 is stale (g3-63.js changed) | a person looks at 1366 and phone size | no seat yet |
 | GRAM.L03.49 | Adjectives that compare | `/grammar/g3-64.html` | yes | meets | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | **VERIFY (look)** | rules 7bded22e6, play dca802540: kept, files unchanged | a person looks at 1366 and phone size | no seat yet |
 | GRAM.L03.50 | Comparing with spelling changes | `/grammar/g3-65.html` | yes | meets | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | **VERIFY (look)** | rules a24d37c67, play dca802540: kept, files unchanged | a person looks at 1366 and phone size | no seat yet |
-| GRAM.L03.51 | Adverbs that tell how | `/grammar/g3-66.html` | yes | FAILS 1: NEVER BEND independent review, no score below 3: none yet | missing or below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | **VERIFY (checks)** | rules pass at 0cae3b496 is stale (g3-66.js changed); play at dca802540 is stale | fix the rules it fails | no seat yet |
+| GRAM.L03.51 | Adverbs that tell how | `/grammar/g3-66.html` | yes | FAILS 1: NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/revgr3-fresh.json: lowest score 2 | missing or below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | **VERIFY (checks)** | rules pass at 0cae3b496 is stale (g3-66.js changed); play at dca802540 is stale | fix the rules it fails | no seat yet |
 | GRAM.L03.52 | Adverbs that tell where and when | `/grammar/g3-67.html` | yes | FAILS 1: NEVER BEND independent review, no score below 3: none yet | missing or below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | **VERIFY (checks)** | rules pass at 86b82626f is stale (g3-67.js changed) | fix the rules it fails | no seat yet |
 | GRAM.L03.53 | Adverbs that compare | `/grammar/g3-68.html` | yes | FAILS 1: NEVER BEND independent review, no score below 3: none yet | missing or below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | **VERIFY (checks)** | rules pass at 699babaef is stale (g3-68.js changed); play at dca802540 is stale | fix the rules it fails | no seat yet |
 | GRAM.L03.54 | Using more and most | `/grammar/g3-69.html` | yes | FAILS 1: NEVER BEND independent review, no score below 3: none yet | missing or below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | **FIX** | FAILS 1: NEVER BEND independent review, no score below 3: none yet | fix the rules it fails | no seat yet |
-| GRAM.L03.55 | Prepositions | `/grammar/g3-70.html` | yes | FAILS 1: NEVER BEND independent review, no score below 3: none yet | missing or below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | **VERIFY (checks)** | rules pass at 7187c7719 is stale (g3-70.js changed); play at dca802540 is stale | fix the rules it fails | no seat yet |
-| GRAM.L03.56 | Prepositional phrases | `/grammar/g3-71.html` | yes | FAILS 1: NEVER BEND independent review, no score below 3: none yet | missing or below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | **VERIFY (checks)** | rules pass at b863c24f4 is stale (g3-71.js changed); play at dca802540 is stale | fix the rules it fails | no seat yet |
-| MECH.L03.16 | Commas after introductory words | `/grammar/g3-72.html` | yes | FAILS 1: NEVER BEND independent review, no score below 3: none yet | missing or below 3 | yes: The Case Files | yes | yes (robot, 2026-12-21) | **VERIFY (checks)** | rules pass at ee3bd9cf1 is stale (g3-72.js changed); play at dca802540 is stale | fix the rules it fails | no seat yet |
+| GRAM.L03.55 | Prepositions | `/grammar/g3-70.html` | yes | FAILS 1: NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/revgr3-fresh.json: lowest score 2 | missing or below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | **VERIFY (checks)** | rules pass at 7187c7719 is stale (g3-70.js changed); play at dca802540 is stale | fix the rules it fails | no seat yet |
+| GRAM.L03.56 | Prepositional phrases | `/grammar/g3-71.html` | yes | FAILS 1: NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/revgr3-fresh.json: lowest score 2 | missing or below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | **VERIFY (checks)** | rules pass at b863c24f4 is stale (g3-71.js changed); play at dca802540 is stale | fix the rules it fails | no seat yet |
+| MECH.L03.16 | Commas after introductory words | `/grammar/g3-72.html` | yes | FAILS 1: NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/revgr3-fresh.json: lowest score 2 | missing or below 3 | yes: The Case Files | yes | yes (robot, 2026-12-21) | **VERIFY (checks)** | rules pass at ee3bd9cf1 is stale (g3-72.js changed); play at dca802540 is stale | fix the rules it fails | no seat yet |
 
 ## Grammar, capitals and punctuation, Grade 4
 
@@ -888,7 +888,7 @@ Required: Math, Word Study and Spelling, Grammar, capitals and punctuation, Read
 | GRAM.L05.29 | Kinds of pronouns | `/grammar/g5-34.html` | yes | meets | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-22) | **VERIFY (look)** | rules 68ccf2e39, play a8b8dfa67: kept, files unchanged | a person looks at 1366 and phone size | no seat yet |
 | GRAM.L05.30 | Subject and object pronouns | `/grammar/g5-35.html` | yes | meets | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | **VERIFY (look)** | rules df20b30f3, play dca802540: kept, files unchanged | a person looks at 1366 and phone size | no seat yet |
 | MECH.L05.06 | Quotation marks in dialogue | `/grammar/g5-36.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Case Files | yes | yes (robot, 2026-12-21) | **FIX** | FAILS MISTAKES S1 (mistakes-baseline.json) | fix the rules it fails | no seat yet |
-| GRAM.L05.31 | Indefinite and other pronouns | `/grammar/g5-37.html` | yes | FAILS 1: NEVER BEND independent review, no score below 3: none yet | missing or below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | **VERIFY (checks)** | rules pass at a65255b11 is stale (g5-37.js changed); play at dca802540 is stale | fix the rules it fails | no seat yet |
+| GRAM.L05.31 | Indefinite and other pronouns | `/grammar/g5-37.html` | yes | meets | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | **VERIFY (checks)** | rules pass at a65255b11 is stale (g5-37.js changed); play at dca802540 is stale | a person looks at 1366 and phone size | no seat yet |
 | GRAM.L05.32 | Pronoun-verb agreement | `/grammar/g5-38.html` | yes | meets | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | **VERIFY (look)** | rules df20b30f3, play dca802540: kept, files unchanged | a person looks at 1366 and phone size | no seat yet |
 | GRAM.L05.33 | Subject pronoun-verb contractions | `/grammar/g5-39.html` | yes | FAILS 1: NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/grammar-g5-l4-a-rd2.json: lowest score 2 | missing or below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | **FIX** | FAILS 1: NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/grammar-g5-l4-a-rd2.json: lowest score 2 | fix the rules it fails | no seat yet |
 | MECH.L05.07 | Abbreviations | `/grammar/g5-40.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Case Files | yes | yes (robot, 2026-12-21) | **FIX** | FAILS MISTAKES S1 (mistakes-baseline.json) | fix the rules it fails | no seat yet |
@@ -964,7 +964,7 @@ Required: Math, Word Study and Spelling, Grammar, capitals and punctuation, Read
 | MECH.L06.03 | Semicolons and colons | `/grammar/g6-37.html` | yes | FAILS 1: NEVER BEND independent review, no score below 3: none yet | missing or below 3 | yes: The Case Files | yes | yes (robot, 2026-12-21) | **VERIFY (checks)** | rules pass at b22c1bcc4 is stale (g6-37.js changed); play at dca802540 is stale | fix the rules it fails | no seat yet |
 | MECH.L06.04 | Quotation marks and italics | `/grammar/g6-38.html` | yes | FAILS 1: NEVER BEND independent review, no score below 3: none yet | missing or below 3 | yes: The Case Files | yes | yes (robot, 2026-12-21) | **VERIFY (checks)** | rules pass at b22c1bcc4 is stale (g6-38.js changed); play at dca802540 is stale | fix the rules it fails | no seat yet |
 | MECH.L06.05 | Apostrophes, hyphens, dashes and parentheses | `/grammar/g6-39.html` | yes | FAILS 1: NEVER BEND independent review, no score below 3: none yet | missing or below 3 | yes: The Case Files | yes | yes (robot, 2026-12-21) | **VERIFY (checks)** | rules pass at b22c1bcc4 is stale (g6-39.js changed); play at dca802540 is stale | fix the rules it fails | no seat yet |
-| GRAM.L06.35 | Usage: commonly confused words (accept, except; affect, effect; than, then) | `/grammar/g6-40.html` | yes | FAILS 1: NEVER BEND independent review, no score below 3: none yet | missing or below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | **VERIFY (checks)** | rules pass at b22c1bcc4 is stale (g6-40.js changed); play at dca802540 is stale | fix the rules it fails | no seat yet |
+| GRAM.L06.35 | Usage: commonly confused words (accept, except; affect, effect; than, then) | `/grammar/g6-40.html` | yes | meets | yes, none below 3 | yes: The Switch Yard | yes | yes (robot, 2026-12-21) | **VERIFY (checks)** | rules pass at b22c1bcc4 is stale (g6-40.js changed); play at dca802540 is stale | a person looks at 1366 and phone size | no seat yet |
 
 ## Reading comprehension, Grade 1
 
