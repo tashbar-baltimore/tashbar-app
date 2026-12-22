@@ -647,3 +647,9 @@ button.pv-cpc:hover,button.pv-cpc:focus{background:rgba(255,231,168,.35)}
 .pv-rboard .rt:not(.rend){z-index:2}   /* a tick beside an end stays tappable on a narrow board (robot est1 at 390: 29 under the 30 button) */
 /* col with it.dp (decimals): the point after the ones, in one line down every row */
 .colgrid .cc.pt{position:relative}.colgrid .cc.pt::after{content:'.';position:absolute;right:-.14em;bottom:.02em;font-weight:900;color:#2a1a08;line-height:1}
+
+/* hsq: the square of 100 he shades (dec3, L23-G3): a row tab shades a tenth, a square a hundredth */
+.hsqbox{display:flex;justify-content:center;margin:8px 0}.hsq{display:grid;grid-template-columns:30px repeat(10,26px);gap:0}
+.hsq button{font-family:inherit;padding:0;margin:0;cursor:pointer}.hsc{width:26px;height:26px;border:1px solid #3a2510;background:#fffdf5}.hsc.on{background:#f2a33a}
+.hsr{width:26px;height:24px;margin:1px 4px 1px 0!important;border:2px solid #2c6aad;border-radius:6px;background:#e8f0fa;color:#2c6aad;font-size:13px;font-weight:900;line-height:1}.hsr.on{background:#2c6aad;color:#fff}
+@media (max-width:400px){.hsq{grid-template-columns:28px repeat(10,23px)}.hsc{width:23px;height:23px}.hsr{height:21px;width:24px}}

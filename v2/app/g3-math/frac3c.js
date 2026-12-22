@@ -6,7 +6,7 @@
 (function () {
   var R = PV.rnd;
   var PIC = { scene: '/pics/core-math-frac0404-today.webp', naftali: '/pics/core-f-cast-naftali.webp', chaim: '/pics/core-f-cast-chaim.webp', dovid: '/pics/core-f-cast-dovid.webp', eli: '/pics/core-f-cast-eli.webp' };
-  var NM = { 2: 'halves', 3: 'thirds', 4: 'fourths', 6: 'sixths' }, turn = 0;
+  var NM = { 2: 'halves', 3: 'thirds', 4: 'fourths', 6: 'sixths', 8: 'eighths' }, turn = 0;
   var shown = function (w, b, full) { var h = '<div class="fbars">'; for (var i = 0; i < w; i++) h += '<div class="fbrow"><span class="fbl">' + (i + 1) + '</span><div class="fbar mine">' + PV.fbarH(b, i < full ? b : 0) + '</div></div>'; return h + '</div>'; };
   var I = {
     tray: function (b, k) { b = b || PV.pick([2, 3, 4, 6]); k = k || R(1, 3); var n = b * k; return { kind: 'trays', b: b, w: k + 1, n: n, say: 'Shade ' + n + '/' + b + '.', short: 'tray ' + n + '/' + b,
@@ -80,7 +80,7 @@
   var ORD = [['Order 1', 4, 2], ['Order 2', 3, 3], ['Order 3', 6, 2], ['Order 4', 8, 1]], oi = 0;
   S.push({ id: 'big', sec: 'build', label: 'Fill the orders', run: function bigRun(sc) {
     var o = ORD[oi]; window.__big = { ask: true }; STAGE.item();
-    var it = I.tray(o[1], o[2]); it.say = o[0] + ': ' + it.n + '/' + o[1] + ' challah.'; it.pay = it.n + '/' + o[1] + ' = ' + o[2] + ' challahs!';
+    var it = I.tray(o[1], o[2]); it.say = o[0] + ': ' + it.n + '/' + o[1] + ' challah. Shade it.'; it.pay = it.n + '/' + o[1] + ' = ' + o[2] + (o[2] === 1 ? ' challah!' : ' challahs!');
     PV.ask(sc, it, 'learn', function (ok) { if (!ok) { bigRun(sc); return; } PV.log.product.push({ who: o[0], slip: it.n + '/' + o[1] + ' = ' + o[2] + ' challahs' }); oi++; if (oi < ORD.length) bigRun(sc); else PV.go(); },
       { head: '<div class="guide"><img src="' + PIC.scene + '" alt="A cut challah under a cloth" style="border-radius:12px;width:96px;height:64px;object-fit:cover"><p style="margin:0">Each order is written as a fraction. Fill it.</p></div>' });
   } });
