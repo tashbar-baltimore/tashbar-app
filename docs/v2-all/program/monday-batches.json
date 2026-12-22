@@ -255,7 +255,7 @@
   "due": "2026-12-26"
  },
  {
-  "id": "M5-FIX",
+  "id": "M5-FIX-L68-REST",
   "sn": "Math",
   "g": "5",
   "m": "FIX",
@@ -272,8 +272,8 @@
    "g5-math/cgrid6",
    "g5-math/conv6"
   ],
-  "owner": "L-45-G5MULDIV session_01JPKZXDSYPw7HZBdZUg2t7c (also takes the unclaimed pv6a, ord6, expr6, eq6, vol6, cgrid6, conv6)",
-  "rev": "L-68 (fresh reviewer agent)",
+  "owner": "L68-REST",
+  "rev": "L-45-MEAS",
   "due": "2026-12-25"
  },
  {
@@ -290,7 +290,7 @@
   "due": "2026-12-25"
  },
  {
-  "id": "M5-VERIFY",
+  "id": "M5-VERIFY-L68-REST",
   "sn": "Math",
   "g": "5",
   "m": "VERIFY (checks)",
@@ -300,8 +300,8 @@
    "g5-math/mfr6",
    "g5-math/dfr6"
   ],
-  "owner": "L-45-G5MULDIV session_01JPKZXDSYPw7HZBdZUg2t7c (also takes the unclaimed pv6a, ord6, expr6, eq6, vol6, cgrid6, conv6)",
-  "rev": "L-68 (fresh reviewer agent)",
+  "owner": "L68-REST",
+  "rev": "L-45-MEAS",
   "due": "2026-12-26"
  },
  {

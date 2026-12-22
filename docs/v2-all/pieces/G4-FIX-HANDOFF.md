@@ -24,6 +24,8 @@ Lessons: g4-math add5 sub5 mul5a mul5b mul5c div5a div5b shp5 adec5 grid5, g5-ma
 
 - **mul5a** (multiply by tens and hundreds): the scene is now the row of yellow buses (`row-of-yellow-buses`; the old bus-seat photo stays in PIC.seats); 6 × 40 and 30 × 40 are planned in two steps (the fact, then × 10 or × 100) on the bus order board in the sky (`two` kind with `it.box`, L23-G3's PV.toBoard), like the 14 × 20 items already were; a first-try right answer parks a bus (`m2-cut-trip-bus`) in the lot. 9 of 12 practice, 4 of 6 check are acts; the "use the fact" and "how big" items stay. mistakes.js 0, off the baseline; robot Done at 1366 and 390, 0 fails; looked at both sizes.
 
+- **g4-math/shp5** (2026-12-22): street scene (`core-math-geo0401-today`), kites (`ws4-cut-kite`) fly up in the sky with each right answer. New acts: tap every fold line where the halves match (the rectangle's corner lines are the decoys; "None" card so 0 is an answer), tap each pair of parallel sides (highlighted blue), tap every pair of parallel/perpendicular lines, sort triangles into Equilateral / Isosceles / Scalene piles. 17/24 acts; big moment window and awning are acts too. mistakes.js 0; off the S1 baseline; robot Done 1366 (3 stars) and 390 with misses (2 stars), 0 fails; screens looked at.
+
 ## Next
 add5, sub5 (Builders' Yard columns), then mul5a-c, div5a-b, div6b, adec5, shp5. Then one fresh review (a reviewer agent that did not write it) of the whole batch, its must-fixes, and the ledger.
 
