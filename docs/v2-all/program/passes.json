@@ -4840,7 +4840,7 @@
 ],
 "play": {
 "at": "978831bdb",
-"both": false,
+"both": true,
 "stale": []
 },
 "rules": {
@@ -4888,7 +4888,7 @@
 ],
 "play": {
 "at": "978831bdb",
-"both": false,
+"both": true,
 "stale": []
 },
 "rules": {
