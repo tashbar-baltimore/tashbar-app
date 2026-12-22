@@ -1,0 +1,23 @@
+# WS1-CONNEC handoff (session_01CJTs1fjDA4DPEqJgaU7aDy, branch claude/charming-meitner-a2anzp, merged into claude/v2-all)
+
+## Done
+- **Game halves for Grade 1 `g1-words/parts` (G1-R22) and `g1-words/ends` (G1-R23)**: Snowline levels G1R22 and G1R23, made by
+  `v2/app/games/snowline/mk-ws.js` from the lessons' own lists in `k-read/kr-unit.js` (PARTS, ONE, ENDS, ED). G1R22: where does the long
+  word split (wrong cuts never two readable parts: no muff-in, butt-on, eggs-hell), clap it: which word has 1 part / 2 parts, read the long
+  word he hears. G1R23: read the word he hears among its family (jump, jumped, jumping), which ending fits (Now I am _. Yesterday I _. I see two _. I have one _.).
+  `half.js` maps both; `bank.js` opens ?lv=G1R22; `help.js` uses the lesson's words (parts, clap) and only the endings taught.
+  `v2/tests/snowline.js` checks the reading levels' code, kinds and place.
+- Lessons: warm-ups added (parts: clap the parts; ends: build a two-part word, G1-R22); long words fit their scene bins (krg1w in kr-unit.js).
+- Reviews: game `docs/v2-all/reviews/ws1-connec-g1r-rev1.json` (fixed); lessons `docs/v2-gallery/reviews/g1-words-parts-ends-rev1.json`
+  (parts Fail, fixed) and `g1-words-parts-rev2.json` (parts Pass, ends Pass). Both lessons meet every rule; robot Done at 1366 and 390.
+- **WS1-VERIFY**: g1-words ws2 ws5 ws5b ws6-ws10 ws8b ws8c ws9b ws13 ws14: robot Done at both sizes, 0 fails, every rule met.
+- **WS678-VERIFY**: all 42 g6/g7/g8-words: robot Done at both sizes (run one lesson at a time; a 42-lesson run in one process timed out
+  waiting for [data-st="-1"], not reproduced per lesson), 0 fails. 25 meet every rule; g7 ws10-14 and g8 ws1-12 lacked a lesson review in
+  docs/v2-gallery/reviews (WS6's samples are in docs/v2-all/reviews, which audit.py does not read): fresh review `ws-g78-verify-rev1.json` running.
+
+## Next step
+Read ws-g78-verify-rev1.json; fix every wrong answer and score below 3 in the unit files; re-run robot (`G2ONLY=... STDAUDIT=...
+node docs/v2-all/program/run-test.js $PWD/v2/tests/g2-math-pv.js`, one lesson per process) and audit.py; re-review what was fixed.
+
+## Left for a person
+The look at 1366 and phone size on all of the above (VERIFY (look)).
