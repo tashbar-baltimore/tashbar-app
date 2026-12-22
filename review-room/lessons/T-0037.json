@@ -636,6 +636,56 @@
       "hint": "Read the end of each story. Is it the same?"
      }
     }
+   ],
+   "more": [
+    {
+     "text": "Story 1: Moshe planted a seed. A bean grew.\n\nStory 2: Moshe planted a seed. A flower grew.",
+     "pic": "bean-sprout-pushing-up-from-soil",
+     "alt": "A young bean sprout pushing up out of dark soil.",
+     "asks": [
+      {
+       "q": "What is the same in both stories?",
+       "choices": [
+        "In both, Moshe plants a seed.",
+        "In both, a bean grows.",
+        "A flower grows in both stories."
+       ],
+       "answer": "In both, Moshe plants a seed.",
+       "proof": [
+        "Moshe planted a seed."
+       ],
+       "pickHint": "Which one is in Story 1 AND in Story 2?",
+       "hint": "Find how each story starts. Are the starts the same?",
+       "slot": "same",
+       "icon": "glass",
+       "label": "Same"
+      },
+      {
+       "q": "What is different in the two stories?",
+       "choices": [
+        "what grew from the seed",
+        "who planted the seed",
+        "what Moshe planted"
+       ],
+       "answer": "what grew from the seed",
+       "proof": [
+        [
+         "A bean grew."
+        ],
+        [
+         "A flower grew."
+        ]
+       ],
+       "pickHint": "Read the end of each story. Is it the same?",
+       "hint": "Find how Story 1 ends. Then find how Story 2 ends.",
+       "partNote": "Good. Now find what grew in the other story.",
+       "slot": "diff",
+       "icon": "what",
+       "label": "Different",
+       "proofAll": true
+      }
+     ]
+    }
    ]
   },
   {

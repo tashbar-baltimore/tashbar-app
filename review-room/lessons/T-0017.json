@@ -635,7 +635,50 @@
      }
     }
    ],
-   "picAfter": true
+   "picAfter": true,
+   "more": [
+    {
+     "text": "Before the bar mitzvah, Yisroel and Tuvia set up the hall. Tuvia wanted to put out the chairs fast. Yisroel took out the guest list. “Let’s count first,” he said. Tuvia sighed, but he helped count. There were forty guests and only thirty-eight chairs! They found two more chairs in the closet just in time.",
+     "pic": "core-math-num0501-today",
+     "alt": "Boys set up folding chairs in rows in a simcha hall.",
+     "asks": [
+      {
+       "q": "What is Yisroel like?",
+       "choices": [
+        "Careful",
+        "Fast: he puts out the chairs",
+        "Grumpy: he sighs"
+       ],
+       "answer": "Careful",
+       "proof": [
+        "Let’s count first,"
+       ],
+       "pickHint": "What does Yisroel want to do before they put out the chairs?",
+       "hint": "Tap what Yisroel says.",
+       "slot": "boruch",
+       "icon": "who",
+       "label": "Boruch:"
+      },
+      {
+       "q": "What happens because Yisroel counts?",
+       "choices": [
+        "They fix it in time",
+        "They put out the chairs fast",
+        "Two guests have no chair"
+       ],
+       "answer": "They fix it in time",
+       "proof": [
+        "They found two more chairs in the closet just in time."
+       ],
+       "pickHint": "What do they find out? What do they do?",
+       "hint": "Tap what they do in the end.",
+       "slot": "then",
+       "icon": "when",
+       "label": "So then:"
+      }
+     ]
+    }
+   ]
   },
   {
    "type": "twins"

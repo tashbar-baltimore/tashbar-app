@@ -436,6 +436,47 @@
       "hint": "Look at the end. What does he say when the wait is over?"
      }
     }
+   ],
+   "more": [
+    {
+     "text": "The power went out on a winter night, just as the boys sat down to play a board game. Mordechai groaned and kept flipping the light switch. Now the whole night was ruined. They could not even see the board.\n\nAcross the table, his brother Zalman lit two candles and opened his Tehillim. \"Listen how quiet it is,\" he said happily. \"No buzzing fridge, no phones.\"\n\nMordechai did not want quiet. He wanted the lights. When they blinked back on an hour later, Zalman looked almost sorry. He finished the perek by the candles anyway.",
+     "pic": "kabc-pic-candles",
+     "alt": "Two white candles in silver candlesticks with small flames.",
+     "asks": [
+      {
+       "q": "How does Mordechai see the dark?",
+       "choices": [
+        "As a problem that ruins their night.",
+        "As a chance to say Tehillim, the same as Zalman.",
+        "As a quiet rest, the same as Zalman"
+       ],
+       "answer": "As a problem that ruins their night.",
+       "proof": [
+        "Mordechai groaned and kept flipping the light switch.",
+        "Now the whole night was ruined.",
+        "They could not even see the board."
+       ],
+       "pickHint": "Does he groan or smile? Happy or upset?",
+       "hint": "We are with Mordechai first. What does he keep doing and thinking?",
+       "slot": "v1"
+      },
+      {
+       "q": "Which detail shows that Zalman truly enjoys the dark?",
+       "choices": [
+        "He seems a little sorry when the lights come back.",
+        "He keeps flipping the light switch on and off.",
+        "He says the whole night is ruined."
+       ],
+       "answer": "He seems a little sorry when the lights come back.",
+       "proof": [
+        "When they blinked back on an hour later, Zalman looked almost sorry."
+       ],
+       "pickHint": "Someone who loves the quiet feels how when it ends?",
+       "hint": "Look at the very end. How does Zalman look when the lights come on?",
+       "slot": "v2"
+      }
+     ]
+    }
    ]
   },
   {

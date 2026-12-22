@@ -570,6 +570,55 @@ RDR(Object.assign({ code: 'RDG.RR0009.L02', game: { game: 'word-tower', skill: '
      "proofAll": true,
      "partNote": "Good. Now find how it ended."
     }
+   ],
+   "more": [
+    {
+     "text": "Eli ate too fast. He spilled his soup. “Go slow,” said Zeidy. Eli did. His shirt stayed clean!",
+     "pic": "/pics/kabc-pic-soup.webp",
+     "alt": "A bowl of chicken soup with carrots and parsley.",
+     "asks": [
+      {
+       "q": "What goes wrong at the start?",
+       "choices": [
+        "He eats so fast, he spills.",
+        "Zeidy eats too fast and spills.",
+        "Eli eats too slow."
+       ],
+       "answer": "He eats so fast, he spills.",
+       "proof": [
+        "Eli ate too fast.",
+        "He spilled his soup."
+       ],
+       "pickHint": "What did Eli do at the start?",
+       "hint": "Find the words that tell how he ate at the start.",
+       "partNote": "Good. Now find what went wrong when he ate fast.",
+       "slot": "first",
+       "icon": "when",
+       "label": "First:",
+       "proofAll": true
+      },
+      {
+       "q": "What is the lesson of this story?",
+       "choices": [
+        "Slow down and try again.",
+        "Always eat as fast as you can.",
+        "Let Zeidy eat it for you."
+       ],
+       "answer": "Slow down and try again.",
+       "proof": [
+        "“Go slow,” said Zeidy.",
+        "His shirt stayed clean!"
+       ],
+       "pickHint": "What did Eli do the second time? How did it end?",
+       "hint": "Find the words that show how it ended.",
+       "partNote": "Good. Now find how it ended.",
+       "slot": "lesson",
+       "icon": "who",
+       "label": "Lesson:",
+       "proofAll": true
+      }
+     ]
+    }
    ]
   },
   {

@@ -518,6 +518,50 @@ RDR(Object.assign({ code: 'RDG.RR0014.L07', game: { game: 'word-tower', skill: '
       "hint": "Compare Shmuli on the first day and by Pesach. A theme is a full sentence about life."
      }
     }
+   ],
+   "more": [
+    {
+     "text": "Gedalya wanted to build a birdhouse, and he wanted it done by Sunday. Zeidy handed him sandpaper first. \"First smooth the boards, then the nails,\" he said. Gedalya sighed and rubbed each board once. Then he hammered the roof on in a rush. A nail went in crooked, and the roof split. He dropped the hammer on the bench. Zeidy picked up the two pieces and said nothing. The next morning Gedalya came back and asked for a new board. He sanded it for an hour, marked each nail hole with a pencil, and tapped every nail in slowly. It took him three weeks to finish. Birds nest in it every spring, and he says the roof is the part he is proudest of.",
+     "pic": "/pics/red-wooden-birdhouse-on-post.webp",
+     "alt": "A small red wooden birdhouse with a white roof, on a wooden post.",
+     "asks": [
+      {
+       "q": "What is the test?",
+       "choices": [
+        "He rushes the roof and splits it",
+        "Zeidy hands him sandpaper instead of nails",
+        "He sighs at Zeidy's advice"
+       ],
+       "answer": "He rushes the roof and splits it",
+       "proof": [
+        "A nail went in crooked, and the roof split.",
+        "Then he hammered the roof on in a rush."
+       ],
+       "pickHint": "The test is where he slips.",
+       "hint": "Find the moment things go wrong because of how Gedalya worked.",
+       "slot": "what",
+       "proofAll": true
+      },
+      {
+       "q": "Which theme does the whole story build?",
+       "choices": [
+        "Patient, careful work builds something that lasts.",
+        "Wood is hard to nail.",
+        "Gedalya is proud of the birdhouse that birds nest in each spring.",
+        "A boy should always do exactly what his grandfather says, even when he is upset."
+       ],
+       "answer": "Patient, careful work builds something that lasts.",
+       "proof": [
+        "It took him three weeks to finish.",
+        "He sanded it for an hour, marked each nail hole with a pencil, and tapped every nail in slowly.",
+        "Birds nest in it every spring, and he says the roof is the part he is proudest of."
+       ],
+       "pickHint": "A theme is a full sentence that fits the start, the test and the end.",
+       "hint": "Compare Gedalya on the first day and at the end.",
+       "slot": "glass"
+      }
+     ]
+    }
    ]
   },
   {

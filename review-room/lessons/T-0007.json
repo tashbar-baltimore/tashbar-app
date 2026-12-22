@@ -610,6 +610,53 @@
       "hint": "Look at what is packed, and at the paper in the pocket. Where is he going?"
      }
     }
+   ],
+   "more": [
+    {
+     "text": "After Maariv, Shimon found a small blue sefer left on the windowsill of the shul. Its cover was faded, and the spine was held together with old tape. Many pages had notes in tiny pencil writing along the edges. A folded paper marked the chapter on how to build a sukkah. On the paper, someone had drawn a frame of boards and written how long each side was.",
+     "pic": "core-math-meas0501-today",
+     "alt": "Boys and a father measure a long wooden board in a lumber store; the father holds a drawing of a sukkah.",
+     "asks": [
+      {
+       "q": "What does the sefer show about its owner?",
+       "choices": [
+        "He bought it only a week ago",
+        "He has used it for years",
+        "He hardly ever opened it at all"
+       ],
+       "answer": "He has used it for years",
+       "proof": [
+        "Its cover was faded, and the spine was held together with old tape.",
+        "Many pages had notes in tiny pencil writing along the edges."
+       ],
+       "pickHint": "Look at how worn the sefer is. New books do not look like this.",
+       "hint": "Find the words about the cover or the pages. That is your clue.",
+       "slot": "used",
+       "icon": "what",
+       "label": "How he used it",
+       "kind": "inferred: object clue"
+      },
+      {
+       "q": "What was the owner most likely getting ready to do?",
+       "choices": [
+        "Daven Maariv, like every night",
+        "Move to a new shul",
+        "Build a sukkah"
+       ],
+       "answer": "Build a sukkah",
+       "proof": [
+        "A folded paper marked the chapter on how to build a sukkah.",
+        "On the paper, someone had drawn a frame of boards and written how long each side was."
+       ],
+       "pickHint": "Which chapter did he mark? What did he draw?",
+       "hint": "Find the marked chapter and the drawing on the paper.",
+       "slot": "plan",
+       "icon": "when",
+       "label": "His plans",
+       "kind": "inferred: background knowledge + clue"
+      }
+     ]
+    }
    ]
   },
   {

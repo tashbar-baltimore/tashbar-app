@@ -471,7 +471,36 @@
      }
     }
    ],
-   "picAfter": true
+   "picAfter": true,
+   "more": [
+    {
+     "text": "Gad had a red kite. He ran up the hill with it. It got stuck in a tree!",
+     "pic": "striped-kite-with-tail",
+     "alt": "A striped kite with a long tail flying in the sky.",
+     "asks": [
+      {
+       "q": "Who ran up the hill?",
+       "answer": "Gad",
+       "hint": "He points back to a name. Read back to find it.",
+       "showWhy": "Gad had a red kite. He ran up the hill. He is Gad.",
+       "slot": "who",
+       "icon": "who",
+       "label": "Who?",
+       "kind": "who + he"
+      },
+      {
+       "q": "Where was the kite?",
+       "answer": "in a tree",
+       "hint": "It points back to the kite. Look for a place word.",
+       "showWhy": "It got stuck in a tree. It is the kite.",
+       "slot": "where",
+       "icon": "where",
+       "label": "Where?",
+       "kind": "where + it"
+      }
+     ]
+    }
+   ]
   },
   {
    "type": "twins"

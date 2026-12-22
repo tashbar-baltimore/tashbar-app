@@ -629,6 +629,51 @@
       "hint": "Did the man ask for help? Look at what is wrong with his hand."
      }
     }
+   ],
+   "more": [
+    {
+     "text": "The wind had blown all night. By morning, wet leaves covered every yard on the block. Yitzy watched from the window as Abba raked the front path. Then Yitzy put down his game, grabbed his gloves and ran out to help. Next door, old Mr. Gold stood on his porch with a cane, looking at the leaves on his steps. Yitzy looked at Abba. Abba nodded. Yitzy carried his rake next door and started on the top step.",
+     "pic": "ws-w-rake",
+     "alt": "A garden rake with a wooden handle.",
+     "asks": [
+      {
+       "q": "How did Yitzy feel about the work outside?",
+       "choices": [
+        "He was eager to help.",
+        "He wanted to stay in and play.",
+        "He was watching Abba, not helping."
+       ],
+       "answer": "He was eager to help.",
+       "proof": [
+        "Then Yitzy put down his game, grabbed his gloves and ran out to help."
+       ],
+       "pickHint": "What did Yitzy do once he saw Abba working? Slowly or fast?",
+       "hint": "Actions show feelings. What did Yitzy do, and how fast?",
+       "slot": "feel",
+       "icon": "who",
+       "label": "Shimon felt:",
+       "kind": "inference + proof"
+      },
+      {
+       "q": "What made Yitzy carry his rake to the neighbor's house?",
+       "choices": [
+        "He saw a neighbor who needed help.",
+        "Mr. Gold called him over to help.",
+        "His own path was already clean."
+       ],
+       "answer": "He saw a neighbor who needed help.",
+       "proof": [
+        "Next door, old Mr. Gold stood on his porch with a cane, looking at the leaves on his steps."
+       ],
+       "pickHint": "Did Mr. Gold say anything? Look at what he holds and what he looks at.",
+       "hint": "Clue plus what you know: what can an old man with a cane do on wet, leafy steps?",
+       "slot": "why",
+       "icon": "glass",
+       "label": "Why he went:",
+       "kind": "inference (clue + what I know); trap: called him over"
+      }
+     ]
+    }
    ]
   },
   {

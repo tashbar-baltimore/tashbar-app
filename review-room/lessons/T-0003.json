@@ -612,6 +612,51 @@
       "hint": "A know comes from what someone did or saw. What did Abba do?"
      }
     }
+   ],
+   "more": [
+    {
+     "text": "After lunch, Yossi went to get his bike from the rack. The front tire was flat. “A nail must have made a hole in it,” said Dovi. Yossi shook his head. “I rode it this morning, and the tire was full.”",
+     "pic": "bicycle-at-rack",
+     "alt": "A bicycle with orange wheels parked at a metal bike rack.",
+     "asks": [
+      {
+       "q": "Is Dovi's idea proved?",
+       "choices": [
+        "No. It is only his guess.",
+        "No. Yossi saw the nail go in.",
+        "Yes. The tire is flat."
+       ],
+       "answer": "No. It is only his guess.",
+       "proof": [
+        "“A nail must have made a hole in it,” said Dovi."
+       ],
+       "pickHint": "Did Dovi see a nail? Look for guess words.",
+       "hint": "Must have is like maybe: a guess. Find his words.",
+       "slot": "think",
+       "icon": "what",
+       "label": "Proved?",
+       "kind": "know or think"
+      },
+      {
+       "q": "What does Yossi know about when the tire went flat?",
+       "choices": [
+        "It went flat after this morning.",
+        "It went flat last week.",
+        "It is the front tire."
+       ],
+       "answer": "It went flat after this morning.",
+       "proof": [
+        "“I rode it this morning, and the tire was full.”"
+       ],
+       "pickHint": "What did Yossi see this morning?",
+       "hint": "A know comes from what someone saw. What did Yossi see?",
+       "slot": "proof",
+       "icon": "glass",
+       "label": "Proof:",
+       "kind": "pick and prove"
+      }
+     ]
+    }
    ]
   },
   {

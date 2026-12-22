@@ -500,6 +500,50 @@ RDR(Object.assign({ code: 'RDG.RR0024.L03', game: { game: 'word-tower', skill: '
       "hint": "Skip what Eli says. Find what the dog does when someone comes."
      }
     }
+   ],
+   "more": [
+    {
+     "text": "Every day, a squirrel ran back and forth on the fence. “That squirrel just plays all day,” said Yehuda. But the squirrel was not playing. Each time, it carried a nut to a hole in the old tree. Winter was coming, and it was saving food.",
+     "pic": "/pics/squirrel-carrying-nut.webp",
+     "alt": "A squirrel running along the top of a wooden fence.",
+     "asks": [
+      {
+       "q": "How does Yehuda see the squirrel?",
+       "choices": [
+        "As an animal that only plays.",
+        "As a busy worker saving food.",
+        "As an animal that is afraid of the tree."
+       ],
+       "answer": "As an animal that only plays.",
+       "proof": [
+        "That squirrel just plays all day,"
+       ],
+       "pickHint": "Read Yehuda's words. What does he say the squirrel does?",
+       "hint": "Find what Yehuda says the squirrel does all day.",
+       "slot": "moishe",
+       "icon": "who",
+       "label": "Moishe thinks:"
+      },
+      {
+       "q": "The narrator shows more than Yehuda sees. What do you know?",
+       "choices": [
+        "The squirrel is busy saving food.",
+        "The squirrel really is just playing, like Yehuda says.",
+        "The squirrel runs on the fence to rest."
+       ],
+       "answer": "The squirrel is busy saving food.",
+       "proof": [
+        "Each time, it carried a nut to a hole in the old tree.",
+        "Winter was coming, and it was saving food."
+       ],
+       "pickHint": "What was the squirrel really doing on the fence?",
+       "hint": "Find what the squirrel carried.",
+       "slot": "clues",
+       "icon": "glass",
+       "label": "Clues say:"
+      }
+     ]
+    }
    ]
   },
   {

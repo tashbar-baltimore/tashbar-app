@@ -486,6 +486,49 @@
       "hint": "Is there like or as? Does a thing act like a person? Or is it a saying with a hidden meaning?"
      }
     }
+   ],
+   "more": [
+    {
+     "text": "Moshe was supposed to lead Ashrei for the class. Just before, he got cold feet. He sat down and asked Yitzy to lead instead. The next day, Moshe stood up and led it after all.",
+     "pic": "lang-gram-siddur-shelf",
+     "alt": "A classroom shelf of matching siddurim; one boy puts his siddur back while another reads.",
+     "asks": [
+      {
+       "q": "Moshe got cold feet. What does that mean?",
+       "choices": [
+        "He got too scared to do it.",
+        "His feet got cold from the floor.",
+        "He forgot to wear his socks."
+       ],
+       "answer": "He got too scared to do it.",
+       "proof": [
+        "He sat down and asked Yitzy to lead instead."
+       ],
+       "pickHint": "Were Moshe's feet really cold? Read what he did next.",
+       "hint": "Tap what Moshe did after he got cold feet.",
+       "slot": "ice",
+       "icon": "what",
+       "label": "break the ice:"
+      },
+      {
+       "q": "Which kind of picture words is cold feet?",
+       "choices": [
+        "an idiom",
+        "a simile",
+        "personification"
+       ],
+       "answer": "an idiom",
+       "proof": [
+        "he got cold feet."
+       ],
+       "pickHint": "Is there like or as? Does a thing act like a person? Or is it a saying with a hidden meaning?",
+       "hint": "Tap the saying.",
+       "slot": "kind",
+       "icon": "glass",
+       "label": "kind:"
+      }
+     ]
+    }
    ]
   },
   {

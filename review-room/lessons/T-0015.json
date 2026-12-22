@@ -524,6 +524,48 @@
       "hint": "Compare Dov the first week and the next week. A theme is a sentence about life."
      }
     }
+   ],
+   "more": [
+    {
+     "text": "Rabbi Gold put Ezra in charge of the food for the shul's Chanukah party. Ezra felt very proud. He ordered the donuts quickly, between games of ball, and never counted how many boys had signed up. At the party, the trays were empty before the younger boys reached the front. Little Avi stood holding an empty plate. Ezra's face went hot. He ran to the bakery on the corner with his own money and came back with a box for the boys still waiting. The next year, Ezra counted the sign-up list three times before he ordered, even when his friends called him to come play.",
+     "pic": "kabc-pic-donut",
+     "alt": "A pink-iced donut with colorful sprinkles.",
+     "asks": [
+      {
+       "q": "A reader says, 'Ezra just had bad luck.' What does the story show?",
+       "choices": [
+        "He rushed the order, and he changes how he does it.",
+        "It was only bad luck that more boys came than he planned.",
+        "The younger boys just happened to reach the front too late."
+       ],
+       "answer": "He rushed the order, and he changes how he does it.",
+       "proof": [
+        "He ordered the donuts quickly, between games of ball, and never counted how many boys had signed up.",
+        "The next year, Ezra counted the sign-up list three times before he ordered, even when his friends called him to come play."
+       ],
+       "pickHint": "Was it luck, or something Ezra did?",
+       "hint": "Find how Ezra did the job the first time.",
+       "slot": "what"
+      },
+      {
+       "q": "Which theme does the story develop?",
+       "choices": [
+        "Big jobs should go only to grown-ups.",
+        "Ezra counts the list three times the next year, even when his friends call him.",
+        "Having fun with friends matters more than finishing a job.",
+        "Being in charge means thinking of every person you serve."
+       ],
+       "answer": "Being in charge means thinking of every person you serve.",
+       "proof": [
+        "He ran to the bakery on the corner with his own money and came back with a box for the boys still waiting.",
+        "The next year, Ezra counted the sign-up list three times before he ordered, even when his friends called him to come play."
+       ],
+       "pickHint": "A theme is a sentence about life that fits the whole story.",
+       "hint": "Compare Ezra at the start and at the end.",
+       "slot": "glass"
+      }
+     ]
+    }
    ]
   },
   {
