@@ -2254,7 +2254,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "10c99be06f"
+  "src": "8a8fc5f45e"
  },
  "g3-math/dec3": {
   "exceptions": [],
@@ -2273,7 +2273,7 @@
    "a picture on every screen"
   ],
   "ok": false,
-  "src": "3e5a78af63"
+  "src": "5cc6a22614"
  },
  "g3-math/div1": {
   "exceptions": [],
@@ -2530,7 +2530,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "a792bb5f34"
+  "src": "44d7425728"
  },
  "g3-math/pat1": {
   "exceptions": [],

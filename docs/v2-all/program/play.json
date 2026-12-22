@@ -624,7 +624,7 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "f4d973654",
+   "commit": "8e6ae98e4",
    "date": "2026-12-22"
   },
   "g4-math/pv5b": {
@@ -1556,7 +1556,7 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "f4d973654",
+   "commit": "8e6ae98e4",
    "date": "2026-12-22"
   },
   "g4-math/efr5": {
@@ -2271,7 +2271,7 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "f4d973654",
+   "commit": "8e6ae98e4",
    "date": "2026-12-22"
   },
   "g4-math/pv5c": {
