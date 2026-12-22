@@ -4068,13 +4068,13 @@
 "v2/app/g5-math/mul6.js"
 ],
 "play": {
-"at": "4311dd8f9",
+"at": "6ad95c8e6",
 "both": true,
 "stale": []
 },
 "rules": {
-"at": "7b7c45c44",
-"ok": true,
+"at": "ca3159577",
+"ok": false,
 "stale": []
 }
 },

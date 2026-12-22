@@ -283,8 +283,9 @@
   "sn": "Math",
   "g": "5",
   "m": "FIX",
-  "n": 1,
+  "n": 2,
   "ids": [
+   "g5-math/mul6",
    "g5-math/dfr6"
   ],
   "owner": "L68-REST",
@@ -309,10 +310,9 @@
   "sn": "Math",
   "g": "5",
   "m": "VERIFY (look)",
-  "n": 12,
+  "n": 11,
   "ids": [
    "g5-math/pv6a",
-   "g5-math/mul6",
    "g5-math/div6a",
    "g5-math/ord6",
    "g5-math/expr6",
