@@ -24,12 +24,12 @@
       first.then = { kind: 'pick', say: 'Is ' + t + '/' + b + ' one whole?', show: '<div class="num" style="text-align:center">' + t + '/' + b + '</div>', opts: ['Yes, one whole', 'No, more than one whole', 'No, less than one whole'], keep: true, right: ok ? 0 : (t > b ? 1 : 2), n: ok ? 'yes' : (t > b ? 'more' : 'less'), short: 'one ' + t + '/' + b,
         why: 'One whole is ' + b + '/' + b + '. ' + (ok ? '<b>Yes</b>.' : t + '/' + b + ' is <b>' + (t < b ? 'less' : 'more') + '</b>.') }; return first; }
   };
-  var LEVELS = [
-    { name: 'Level 1: fill the trays', n: 4, gen: function (k) { return [function () { return I.tray([4, 3, 2][turn++ % 3], 1); }, function () { return I.tray(4, 2); }, I.one, function () { return I.tray(3, 2); }][k](); } },
-    { name: 'Level 2: on the line', n: 4, gen: function (k) { return [function () { return I.line(); }, function () { return I.tray(PV.pick([2, 6]), R(2, 3)); }, I.one, function () { return I.line(PV.pick([2, 3])); }][k](); } },
-    { name: 'Level 3: in your head', n: 4, gen: function (k) { return [I.wholes, I.name, I.one, I.wholes][k](); } }
+  var LEVELS = [   /* F6: a short try of 6; The Bakery does the rest */
+    { name: 'Fill the trays', n: 2, gen: function (k) { return k ? I.tray(4, 2) : I.tray([4, 3, 2][turn++ % 3], 1); } },
+    { name: 'On the line', n: 2, gen: function (k) { return k ? I.tray(PV.pick([2, 6]), R(2, 3)) : I.line(); } },
+    { name: 'In your head', n: 2, gen: function (k) { return k ? I.wholes() : I.line(PV.pick([2, 3])); } }
   ];
-  var checkSet = function () { return [I.tray(4, 2), I.wholes(), I.line(3, 2), I.one(), I.name(), I.wholes()]; };
+  var checkSet = function () { return [I.tray(4, 2), I.wholes(), I.line(3, 2), I.one(), I.name(), I.line()]; };
 
   var S = [];
   S.push({ id: 'hook', sec: 'warm', label: 'Challah orders', run: function (sc) {
@@ -76,35 +76,6 @@
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Count the jumps to each whole.', true]; PV.ask(sc, I.line(2, 2), 'learn', PV.go); } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Top and bottom the same?', true]; PV.ask(sc, I.one(), 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
-  /* the big moment: fill three challah orders */
-  var ORD = [['Order 1', 4, 2], ['Order 2', 3, 3], ['Order 3', 6, 2], ['Order 4', 8, 1]], oi = 0;
-  S.push({ id: 'big', sec: 'build', label: 'Fill the orders', run: function bigRun(sc) {
-    var o = ORD[oi]; window.__big = { ask: true }; STAGE.item();
-    var it = I.tray(o[1], o[2]); it.say = o[0] + ': ' + it.n + '/' + o[1] + ' challah. Shade it.'; it.pay = it.n + '/' + o[1] + ' = ' + o[2] + (o[2] === 1 ? ' challah!' : ' challahs!');
-    PV.ask(sc, it, 'learn', function (ok) { if (!ok) { bigRun(sc); return; } PV.log.product.push({ who: o[0], slip: it.n + '/' + o[1] + ' = ' + o[2] + ' challahs' }); oi++; if (oi < ORD.length) bigRun(sc); else PV.go(); },
-      { head: '<div class="guide"><img src="' + PIC.scene + '" alt="A cut challah under a cloth" style="border-radius:12px;width:96px;height:64px;object-fit:cover"><p style="margin:0">Each order is written as a fraction. Fill it.</p></div>' });
-  } });
-  S.push({ id: 'big2', sec: 'build', label: 'Fill the orders', run: function (sc) {
-    var it = I.line(2, 3); it.say = 'The last order: 6/2. Tap it.'; it.pay = '6/2 = 3 challahs!';
-    PV.ask(sc, it, 'learn', function () { PV.log.product.push({ who: 'Order 5', slip: '6/2 = 3 challahs' }); PV.go(); });
-  } });
-  S.push({ id: 'oops', sec: 'build', label: 'What went wrong?', run: function (sc) {
-    PV.ask(sc, { kind: 'pick', say: 'Dovid says 4/4 is 4 challahs. What went wrong?', show: '<div class="guide" style="justify-content:center"><img src="' + PIC.dovid + '" alt="Dovid" style="width:84px;height:84px;border-radius:50%;object-fit:cover"><div class="num">4/4 = 4 ?</div></div>',
-      opts: ['4/4 is 4 pieces of one challah: 1.', '4/4 is 0.', '4/4 is 8.'], right: 0, n: '1 whole',
-      why: '4 fourths make one challah. 4/4 = 1.', pay: '4/4 = 1!' }, 'learn', function () {
-      var it = I.tray(4, 1); it.say = 'Fix it. Shade 4/4.'; PV.ask(sc, it, 'learn', PV.go);
-    });
-  } });
-  S.push({ id: 'mixed', sec: 'mixed', label: 'Mixed review', run: function (sc) {
-    var items = [
-      { kind: 'fbar', a: 2, b: 3, d: 6, n: 4, say: 'Shade the same as 2/3.', why: 'Each third is 2 sixths: <b>4/6</b>.' },
-      { kind: 'pad', n: 42, say: 'What is 7 × 6?', show: '<div class="num" style="text-align:center">7 × 6 = <span style="color:#e0452b">?</span></div>', why: '7 × 6 = <b>42</b>.' },
-      I.tray(4, 2),
-      { kind: 'pad', n: 150, say: 'What is 5 × 30?', show: '<div class="num" style="text-align:center">5 × 30 = <span style="color:#e0452b">?</span></div>', why: '5 × 3 = 15. 15 tens = <b>150</b>.' }
-    ];
-    var i = 0, one = function () { if (i >= items.length) { PV.go(); return; } PV.ask(sc, items[i], 'learn', function () { i++; one(); }, { head: '<p style="margin:0 0 4px;font-weight:800;color:#2e7a3c">Mixed review<span class="lvl">' + (i + 1) + ' of ' + items.length + '</span></p>' }); };
-    one();
-  } });
   var stars = 1;
   S.push({ id: 'check', sec: 'check', label: 'On your own', run: function (sc) {
     PV.show(sc, STAGE.say('Now <em>on your own</em>. 6 questions. No hints.') + '<p style="font-size:22px">Get 5 right to pass. Take your time.</p>');
@@ -118,7 +89,7 @@
       '<div class="home"><b>At home:</b> on Shabbos, count the challah pieces. How many make one challah?</div>');
     window.__pv.done = true;
   } });
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, board: [3, 74, 97, 99],   /* every fraction model of the lesson sits on a board in the scene (S1) */
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ lean: true, game: { game: 'bakery', skill: 'MATH.FRAC.L04.04' }, shufPicks: true, board: [3, 74, 97, 99],   /* every fraction model of the lesson sits on a board in the scene (S1) */
     scene: { pic: PIC.scene, alt: 'A boy lifts a cloth off a braided challah while his friend peeks',
     /* every first-try right answer adds a small roll on the shelf (drawn below) */
     grows: { drawn: true },

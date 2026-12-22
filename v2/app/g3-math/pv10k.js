@@ -30,9 +30,9 @@
   var shuf = function (it) { var o = it.opts.map(function (x, i) { return [x, i]; }).sort(function () { return Math.random() - .5; }); it.right = o.map(function (x) { return x[1]; }).indexOf(it.right); it.opts = o.map(function (x) { return x[0]; }); return it; };
   var val = function () { return shuf(I.value()); };
   var LEVELS = [
-    { name: 'Level 1: build it', n: 4, gen: function (k) { return [function () { return I.discs(); }, I.worth, function () { return I.discs(num(1)); }, I.stretchD][k](); } },
-    { name: 'Level 2: write it', n: 4, gen: function (k) { return [function () { return I.wordsD(); }, I.stretchD, val, function () { return I.words(); }][k](); } },
-    { name: 'Level 3: trade and read', n: 4, gen: function (k) { return [I.tradeD, val, function () { return I.wordsD(); }, I.tradeD][k](); } }
+    { name: 'Level 1: build it', n: 2, gen: function (k) { return [function () { return I.discs(); }, I.worth, function () { return I.discs(num(1)); }, I.stretchD][k](); } },
+    { name: 'Level 2: write it', n: 2, gen: function (k) { return [function () { return I.wordsD(); }, I.stretchD, val, function () { return I.words(); }][k](); } },
+    { name: 'Level 3: trade and read', n: 2, gen: function (k) { return [I.tradeD, val, function () { return I.wordsD(); }, I.tradeD][k](); } }
   ];
   var checkSet = function () { return [I.words(), I.discs(num(1)), I.stretchD(), val(), I.tradeD(), I.wordsD()]; };
 
@@ -81,33 +81,6 @@
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Say each place out loud first.', true]; PV.ask(sc, I.worth(), 'learn', PV.go); } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Empty place? Write 0.', true]; PV.ask(sc, I.words(7009), 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
-  /* the big moment: the truck's slips; each shelf has more than 9 of a place, so he lays it out and trades */
-  var SLIPS = [[1, 12, 3, 4, 'Shelf 1: Chumashim'], [3, 10, 6, 0, 'Shelf 2: Siddurim'], [2, 15, 0, 8, 'Shelf 3: Mishnayos'], [3, 11, 1, 6, 'Shelf 4: Gemaras'], [0, 25, 3, 0, 'Shelf 5: Tehillim']], si = 0;
-  S.push({ id: 'big', sec: 'build', label: 'Stock the shelves', run: function bigRun(sc) {
-    var o = SLIPS[si], n = o[0] * 1000 + o[1] * 100 + o[2] * 10 + o[3]; window.__big = { ask: true }; STAGE.item();
-    var it = { kind: 'discs', n: n, places: 4, start: [o[0], o[1], o[2], o[3]], say: o[4] + '. Trade, then check.', pay: F(n) + ' on the shelf!',
-      why: '10 hundreds = 1 thousand. So ' + o[0] + ' thousands and ' + o[1] + ' hundreds = ' + (o[0] + 1) + ' thousands, ' + (o[1] - 10) + ' hundreds: <b>' + F(n) + '</b>.' };
-    PV.ask(sc, it, 'learn', function (ok) { if (!ok) { bigRun(sc); return; } PV.log.product.push({ who: o[4].split(': ')[1], slip: F(n) }); si++; if (si < SLIPS.length) bigRun(sc); else PV.go(); },
-      { head: '<div class="guide"><img src="' + PIC.scene + '" alt="' + PIC.alt + '" style="border-radius:12px;width:96px;height:64px;object-fit:cover"><p style="margin:0">The truck brought too many hundreds!</p></div>' });
-  } });
-  S.push({ id: 'oops', sec: 'build', label: 'What went wrong?', run: function (sc) {
-    PV.ask(sc, { kind: 'pick', say: 'Dovid wrote four thousand sixty-two as 462.', show: '<div class="guide" style="justify-content:center"><img src="' + PIC.dovid + '" alt="Dovid" style="width:84px;height:84px;border-radius:50%;object-fit:cover"><div class="num">462 ?</div></div>',
-      opts: ['He left out the 0.', 'It should be 4,620.', 'He wrote it backwards.'], right: 0, n: 'the 0',
-      why: 'There are 0 hundreds. The 0 holds the place: 4,062.', pay: 'Zero holds the place!' }, 'learn', function () {
-      var it = I.words(4062); it.say = 'Fix it. Write four thousand sixty-two.'; PV.ask(sc, it, 'learn', PV.go);
-    });
-  } });
-  S.push({ id: 'mixed', sec: 'mixed', label: 'Mixed review', run: function (sc) {
-    var items = [
-      { kind: 'pad', n: 42, say: 'What is 6 × 7?', show: big('6 × 7 = <span style="color:#e0452b">?</span>'), why: '6 × 7 = <b>42</b>.' },
-      { kind: 'pad', n: 500, say: 'Round 482 to the nearest hundred.', show: big('482'), why: '482 is between 400 and 500. 82 is past halfway: <b>500</b>.' },
-      { kind: 'pad', n: 9, say: 'What is 72 ÷ 8?', show: big('72 ÷ 8 = <span style="color:#e0452b">?</span>'), why: '8 × 9 = 72: <b>9</b>.' },
-      { kind: 'pad', n: 761, say: 'What is 10 more than 751?', show: big('751 + 10'), why: 'Only the tens change: <b>761</b>.' },
-      I.worth()   /* today's skill in the mixed review (MISTAKES 7) */
-    ];
-    var i = 0, one = function () { if (i >= items.length) { PV.go(); return; } PV.ask(sc, items[i], 'learn', function () { i++; one(); }, { head: '<p style="margin:0 0 4px;font-weight:800;color:#2e7a3c">Mixed review<span class="lvl">' + (i + 1) + ' of ' + items.length + '</span></p>' }); };
-    one();
-  } });
   var stars = 1;
   S.push({ id: 'check', sec: 'check', label: 'On your own', run: function (sc) {
     PV.show(sc, STAGE.say('Now <em>on your own</em>. 6 questions. No hints.') + '<p style="font-size:22px">Get 5 right to pass. Take your time.</p>');
@@ -121,7 +94,7 @@
       '<div class="home"><b>At home:</b> find a number over 1,000 on a box or a page. Read it aloud.</div>');
     window.__pv.done = true;
   } });
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, scene: { pic: '/pics/core-math-pv0401-today.webp', alt: 'A boy on a step stool looks up at a very long shelf of seforim', grows: { drawn: true },   /* every first-try right answer adds a sefer to the stacks beside the stool (drawn below) */
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ lean: true, game: { game: 'yard', skill: 'MATH.PV.L04.02' }, shufPicks: true, scene: { pic: '/pics/core-math-pv0401-today.webp', alt: 'A boy on a step stool looks up at a very long shelf of seforim', grows: { drawn: true },   /* every first-try right answer adds a sefer to the stacks beside the stool (drawn below) */
       draw: function (grew) { var k = Math.min(20, STAGE.state ? STAGE.state().filled : 0), h = '', C = ['#8e2f2f', '#2f4f8e', '#2f6b45', '#7a5a2a'];
         for (var i = 0; i < k; i++) { var col = Math.floor(i / 10), x = 47 + col * 7, y = 97 - (i % 10) * 2.6;
           h += '<span class="' + (grew && i === k - 1 ? 'pv-piece new' : 'pv-piece') + '" style="left:' + x + '%;top:' + y + '%;width:5.6%;height:2.4%;transform:translate(-50%,-50%);border-radius:2px;background:' + C[i % 4] + ';border:1px solid #2a1a0a;box-shadow:inset 0 -2px 0 #e6c56a"></span>'; }
