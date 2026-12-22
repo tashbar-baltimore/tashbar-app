@@ -19,8 +19,8 @@
     top: function (o) { var a = PV.pick([1, 1, 2, 3]), bs = [2, 3, 4, 6, 8].filter(function (b) { return b > a; }), b1 = PV.pick(bs), b2 = PV.pick(bs); while (b2 === b1) b2 = PV.pick(bs); return mk(a, b1, a, b2, o); }
   };
   var LEVELS = [
-    { name: 'Level 1: pieces and parts', n: 2, gen: function (k) { return [function () { return [mk(3, 8, 5, 8), mk(2, 6, 5, 6), mk(3, 4, 1, 4)][turn++ % 3]; }, function () { return I.bottom(); }, function () { return mk(1, 3, 1, 6); }, function () { return I.eq(); }][k](); } },
-    { name: 'Level 2: same number of pieces', n: 2, gen: function (k) { return [function () { return I.top(); }, function () { return I.top(); }, function () { return I.bottom({ pre: true }); }, function () { return I.top({ pre: true }); }][k](); } },
+    { name: 'Level 1: pieces and parts', n: 2, gen: function (k) { return [function () { return [mk(3, 8, 5, 8), mk(2, 6, 5, 6), mk(3, 4, 1, 4)][turn++ % 3]; }, function () { return I.eq(); }, function () { return mk(1, 3, 1, 6); }, function () { return I.eq(); }][k](); } },
+    { name: 'Level 2: same number of pieces', n: 2, gen: function (k) { return [function () { return I.top(); }, function () { return I.bottom(); }, function () { return I.bottom({ pre: true }); }, function () { return I.top({ pre: true }); }][k](); } },
     { name: 'Level 3: no pans', n: 2, gen: function (k) { return [function () { return I.top({ bare: true }); }, function () { return I.bottom({ bare: true }); }, function () { return I.top({ bare: true }); }, function () { return I.bottom({ bare: true }); }][k](); } }
   ];
   var checkSet = function () { return [I.bottom({ pre: true }), I.top({ bare: true }), I.top({ pre: true }), I.bottom(), I.top({ bare: true }), I.eq({ pre: true })].sort(function () { return Math.random() - .5; }); };   /* shuffled: '=' is not always last */
@@ -67,7 +67,7 @@
       opts: [{ name: 'Naftali', say: '1/6: 6 is bigger', pic: PIC.naftali }, { name: 'Eli', say: 'The same: both have a 1', pic: PIC.eli }, { name: 'Avi', say: '1/3: bigger pieces', pic: PIC.avi }], right: 2,
       why: 'Cut in 3, each piece is bigger: <b>1/3 > 1/6</b>. Eli looked only at the tops.', pay: 'Avi looked at the pieces!' }, 'learn', PV.go);
   } });
-  S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Same top: smaller bottom wins.', true]; PV.ask(sc, I.top(), 'learn', PV.go); } });
+  S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Same top: the smaller bottom is more.', true]; PV.ask(sc, I.top(), 'learn', PV.go); } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Same bottom: count the pieces.', true]; PV.ask(sc, I.bottom({ pre: true }), 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
   var stars = 1;

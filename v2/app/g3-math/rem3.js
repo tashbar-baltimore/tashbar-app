@@ -33,11 +33,11 @@
       d.who.map(function (w) { return '<span class="plate full"><span class="pname">' + w + '</span><span class="pin">' + tk(t.q) + '</span><b>' + t.q + '</b></span>'; }).join('') + '</div></div>'; };
     return d; };
   var LEVELS = [   /* F6: a short try of 6; The Builders' Yard does the rest */
-    { name: 'Deal and see', n: 2, gen: function () { return I.deal(); } },
-    { name: 'Deal again', n: 2, gen: function () { return I.deal(); } },
-    { name: 'What is left', n: 2, gen: function (k) { return k ? dealThen('left') : I.deal(); } }
+    { name: 'Deal and see', n: 2, gen: function (k) { return k ? dealThen('left') : I.deal(); } },
+    { name: 'How many each', n: 2, gen: function (k) { return k ? dealThen('each') : I.deal(); } },
+    { name: 'Deal again', n: 2, gen: function (k) { return k ? dealThen('each') : I.deal(); } }
   ];
-  var checkSet = function () { return [I.deal(), dealThen('left'), I.deal(), dealThen('each'), I.deal(), I.which()]; };
+  var checkSet = function () { return [dealThen('left'), I.fact(), dealThen('each'), I.which(), I.left(), I.each()]; };   /* review 3: two deals; the rest need the times fact */
   var S = [], box = { stars: 1 };
   S.push({ id: 'hook', sec: 'warm', label: 'Kiddush plates', run: function (sc) {
     PV.show(sc, STAGE.say('Cookies for the <em>kiddush</em>!') + '<div class="scene"><img src="' + PIC.scene + '" alt="' + PIC.alt + '"><div class="side">' +
