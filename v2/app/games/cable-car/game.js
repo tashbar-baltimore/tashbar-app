@@ -146,7 +146,7 @@
     cols.forEach(function (c) { var me = c === k, gap = c === '…';
       top += '<td class="' + (gap ? 'gap' : me ? 'me' : '') + '">' + (gap ? '…' : me && e.kind === 'up' ? '<span class="cc-cell">?</span>' : c) + '</td>';
       bot += '<td class="' + (gap ? 'gap' : me ? 'me' : '') + '">' + (gap ? '…' : me ? (e.kind === 'up' ? B.fmt(e.small) : '<span class="cc-cell">?</span>') : B.fmt(c * x[4])) + '</td>'; });
-    var plus = e.kind === 'two' ? '<p class="cc-plus">then add ' + B.fmt(e.r) + ' ' + x[3] + '</p>' : '';
+    var plus = e.kind === 'two' ? '<p class="cc-plus" hidden>then add ' + B.fmt(e.r) + ' ' + x[3] + '</p>' : '';
     return '<div class="cc-fill"><table><tr><th>' + x[1] + '</th>' + top + '</tr><tr><th>' + x[3] + '</th>' + bot + '</tr></table>' + plus + '</div>';
   }
   function padHtml(e) {
@@ -262,7 +262,7 @@
     if (e.kind === 'set' || e.kind === 'later') { var g = $('.cc-ghost', svg); g.setAttribute('opacity', '1'); hands(svg, tot(e.h, e.m), 'ghost'); svg.classList.add('show'); }
     else if (e.kind === 'read') { var o = $('.cc-out'); if (o) o.insertAdjacentHTML('beforeend', '<em class="cc-was">' + esc(e.ans) + '</em>'); }
     else if ($('.cc-fill')) { var cl = $('.cc-cell'), f = $('.cc-fill'); if (cl) { cl.textContent = e.kind === 'two' ? B.fmt(e.k * B.U[e.u][4]) : e.ans; cl.className = 'cc-cell ok'; }   /* the table shows the right number */
-      f.insertAdjacentHTML('beforeend', '<b class="cc-step">' + esc(B.steps(e).slice(-1)[0]) + '</b>'); }
+      var pl = $('.cc-plus'); if (pl) pl.hidden = false; f.insertAdjacentHTML('beforeend', '<b class="cc-step">' + esc(B.steps(e).slice(-1)[0]) + '</b>'); }
     else { var w = $('.cc-tool'); if (w) w.insertAdjacentHTML('beforeend', model(e)); }
   }
   /* the picture of the math: the hop to the hour (time), or the units table (1, 2, 3 big over the small they hold) */

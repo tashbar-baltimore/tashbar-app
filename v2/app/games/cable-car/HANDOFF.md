@@ -124,3 +124,5 @@ immersive and replayable: fast movement, academic decisions, humor, suspense, ag
 - **12-22 later: rev4 item 8 (progress he keeps) in part:** every stop he finishes sends a postcard of its own place (its painting, no new
   art). The end card shows the trip's postcards (new ones flip in with "New!", "2 new postcards for your trip!"); the map keeps them all
   ("Postcards: 2 of 9", the missing ones blank). Looked at 1366 and 390 (end card, map). Still open for 8: a trip clock toward 6:45.
+- **12-22 later: more rev4 notes done:** no "minutes later"/"how long" job over 55 minutes (0 in 180,000); The Farm's six jobs now have a
+  compare (big to small first) in the middle; "then add N" on two-part jobs shows only after a miss. Tests 5 ok; game-mistakes clean.
