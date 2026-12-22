@@ -1,0 +1,20 @@
+{
+ "game": "Cedar Peak (games/cedar-peak), place value P1-P4",
+ "reviewer": "session_01BjE2Dd2td9DSo8foH29uof (REV-G-SKI-3; did not build Cedar Peak)",
+ "date": "2026-12-22",
+ "commit": "854594ea2 (claude/v2-all as reviewed)",
+ "asked": "G-SKI row waits on 'a fresh rev2 of the P3/P4 pairs with top3'; plus MONDAY 7 (choices that cannot be gamed) on every level",
+ "how": "Loaded bank.js in node; for every non-fixed item compared the right gate's value with the two wrong gates (smallest, middle, biggest) and, for top3, whether the right number has the smallest ones digit; read top3 and the P1/P2 generators and the miss lines in help.js.",
+ "must_fix": [
+  "top3 (P3, 20 items): the right number had the smallest ones digit in 2000 of 2000 dealt items (r ones 0-6, the 'ones' decoy bigger ones, the 'nines' decoy ones 7-9). A boy who picks 'the smallest last digit', the wrong idea, passes every one.",
+  "P1 parts (3 hundreds, 0 tens, 5 ones): right is always the middle value of the three gates (35 < 305 < 350), 100%.",
+  "P2 gap (300 + 5): right is always the middle value, 100%.",
+  "P1 unsaid (3 hundreds, 4 tens): right is always the biggest value (34, 304 < 340), 100%."
+ ],
+ "fixed_by_reviewer": "G-SKI quiet since 15:08 (two-hour rule), so the reviewer made the fix and asked a second fresh reviewer to check it: bank.js vary() draws the two wrong gates from real mistakes (skip the 0, wrong place, 300 then 5 written 3005, hundreds and tens switched) so the right one is the smallest, middle or biggest in turn; top3 right ones 0-8 and the 'nines' decoy any ones. After: parts min 55% mid 45%, gap min 55% mid 45%, unsaid 18/45/36%, top3 smallest-ones right 1000 of 2000 (a coin flip); game-mistakes cedar-peak clean.",
+ "pairs_P3_P4": "P3 cmp: gates fixed < = > by meaning (allowed); the = rows are 2 of 9. P4 jump: right value min 27% mid 43% max 30%; the trade (693 + 10) and direction mistakes are real. top3 miss lines ('Same hundreds, so look at the tens.' / 'Hundreds first.') name the mistake in plain words. No wrong key found (every right gate re-derived from the numbers).",
+ "wrong_answers": 0,
+ "words": "Ski to the biggest number. / new miss line 'The hundreds and the tens got switched.' plain.",
+ "not_done": "Not played on screen by this reviewer (bank-level review); Chromebook FPS and a person look still wait, as in the G-SKI row.",
+ "recheck": "Second fresh reviewer (sonnet subagent): 0 wrong answers, codes and miss lines true; found 'pick the only 3-digit number not ending in 0' still won parts and gap (11/11) and 'the 3-digit number ending in 0' unsaid (~86%), and 'squeeze the parts' jargon. Fixed: one wrong gate always has the right one's shape (hundreds and ones switched, 503; hundreds and tens switched, 430); stack line now 'Write one digit in each place.' After: odd-one-out wins parts 0/11, gap 0/11, squeeze 0/11, unsaid 2/11; value rank parts 2/8/1, unsaid 2/7/2, gap 5/2/4, squeeze 6/5/0; no item with two equal gates."
+}

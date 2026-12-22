@@ -13,7 +13,7 @@
    games: case switch-yard sky-bridges focus-cart yard snowline cedar-peak river trail flight market bakery word-tower quiz-show midbar-dash harbour cable-car. Exit 1 when anything is found. */
 const fs = require('fs'), vm = require('vm'), path = require('path');
 const ROOT = path.join(__dirname, '..', '..', '..'), G = path.join(ROOT, 'v2', 'app', 'games');
-const args = process.argv.slice(2), V = args.includes('-v'), JSON_OUT = args.includes('--json');
+const args = process.argv.slice(2), V = args.includes('-v'), JSON_OUT = args.includes('--json'), VALUES = args.includes('--values'), VAL = []; let GNOW = '';
 const mdAt = args.indexOf('--md'), MD = mdAt >= 0 ? args[mdAt + 1] : null;
 const want = args.filter((a, i) => !/^-/.test(a) && !(mdAt >= 0 && i === mdAt + 1));
 
@@ -126,6 +126,11 @@ const GAMES = {
 
 /* ---------- the checks, per level ---------- */
 function check(lv) {
+  /* --values (report only, MONDAY 7, 12-22 REV-G-SKI-3): number choices where the right one is the smallest, middle or biggest value in 75%+ of 6+ items,
+     so 'always pick the smallest' passes without the skill. Not counted in the exit code; a level whose question asks for the biggest or smallest is fine. */
+  if (VALUES) { const num = lv.items.filter(x => x.choices && x.choices.length >= 3 && x.choices.every(c => /^-?\d+(\.\d+)?$/.test(String(c).trim())) && x.choices.includes(x.right));
+    if (num.length >= 6) { const rk = {}; num.forEach(x => { const v = x.choices.map(Number).sort((a, b) => a - b), r = Number(x.right), k = r === v[0] ? 'smallest' : r === v[v.length - 1] ? 'biggest' : 'middle'; rk[k] = (rk[k] || 0) + 1; });
+      const top = Object.keys(rk).sort((a, b) => rk[b] - rk[a])[0]; if (rk[top] / num.length >= 0.75) VAL.push(GNOW + ' ' + lv.id + ' ' + (lv.name || '') + ': the right one is the ' + top + ' number in ' + rk[top] + ' of ' + num.length); } }
   const f = [], its = lv.items, n = its.length;
   if (lv.said) { lv = Object.assign({}, lv, { drawn: true }); }
   const ci = its.filter(x => x.choices && x.choices.length);
@@ -163,7 +168,7 @@ function check(lv) {
 }
 
 const rep = {};
-for (const g of Object.keys(GAMES)) {
+for (const g of Object.keys(GAMES)) { GNOW = g;
   if (want.length && !want.includes(g)) continue;
   const r = rep[g] = { levels: 0, items: 0, codes: {}, fail: [], errors: [] };
   let lvs; try { lvs = GAMES[g](); } catch (e) { r.errors.push(String(e && e.stack || e).split('\n').slice(0, 2).join(' ')); continue; }
@@ -187,4 +192,5 @@ if (MD) {
     r.errors.forEach(x => L.push('- ERROR ' + x)); r.fail.forEach(x => L.push('- ' + x.replace(/\|/g, '/'))); L.push(''); }
   fs.writeFileSync(path.join(ROOT, MD), L.join('\n'));
 }
+if (VALUES) { console.log('Value habits (report only): ' + VAL.length); VAL.forEach(x => console.log('  ' + x)); }
 process.exit(bad ? 1 : 0);
