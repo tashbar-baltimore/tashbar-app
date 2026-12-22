@@ -2855,12 +2855,16 @@
 "play": {
 "at": "db009043a",
 "both": true,
-"stale": []
+"stale": [
+"v2/app/g4-math/div5b.js"
+]
 },
 "rules": {
 "at": "31ca7d0ff",
 "ok": true,
-"stale": []
+"stale": [
+"v2/app/g4-math/div5b.js"
+]
 }
 },
 "g4-math/efr5": {
@@ -3001,12 +3005,16 @@
 "play": {
 "at": "db009043a",
 "both": true,
-"stale": []
+"stale": [
+"v2/app/g4-math/mul5c.js"
+]
 },
 "rules": {
 "at": "31ca7d0ff",
 "ok": true,
-"stale": []
+"stale": [
+"v2/app/g4-math/mul5c.js"
+]
 }
 },
 "g4-math/neg5": {
