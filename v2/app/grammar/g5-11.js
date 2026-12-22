@@ -96,7 +96,7 @@ GRU({
   ],
   L3: [
     B('Reb Shimon climbed the iron stairs.', 'Add a subject. Build it.', 'Who climbed? <b>Reb Shimon</b>.', ['and'], { show: sp('Climbed the iron stairs.') }),
-    B('The gulls cried. Our boat turned.', 'Fix it with a period.', 'End the first sentence: <b>cried. Our</b>.', [','], { show: sp('The gulls cried our boat turned.') }),
+    B('The lamp glowed. Cody cheered.', 'Fix it with a period.', 'End the first sentence: <b>glowed. Cody</b>.', [','], { show: sp('The lamp glowed Cody cheered.') }),
     B('The wind was cold, but the boys stayed on deck.', 'Fix it with a comma and but.', 'Cold, and still they stayed: <b>, but</b>.', ['and'], { show: sp('The wind was cold the boys stayed on deck.') }),
     B('We stayed in because the fog came.', 'Join the because part to the sentence.', '<b>We stayed in because the fog came.</b>', ['and'], { show: sp('We stayed in. Because the fog came.') })
   ],

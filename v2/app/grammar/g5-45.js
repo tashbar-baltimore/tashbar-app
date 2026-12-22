@@ -44,7 +44,7 @@ GRU({
   ],
   we: [
     P(TITLE, '', ['The Map in the Attic', 'The map in the attic', 'the Map in the Attic'], 0, 'First, last and big words: <b>The Map in the Attic</b>.', { hint: 'Which words are big?' }),
-    P(WRL, '', ['Down came the snow, soft and white,<br>It covered the roof all night.', 'Down came the snow, soft and white,<br>it covered the roof all night.', 'Down came the snow. Soft and white,<br>It covered the roof all night.'], 0, 'A capital on each line; a period only at the end.', { hint: 'Look at the start of each line.' }),
+    P(WRL, '', ['Down came the snow, soft and white,<br>And covered the roof all night.', 'Down came the snow, soft and white,<br>and covered the roof all night.', 'Down came the snow. Soft and white,<br>And covered the roof all night.'], 0, 'A capital on each line; a period only at the end.', { hint: 'Look at the start of each line.' }),
     T('snow on the attic roof', ['snow', 'attic', 'roof'], CAP3, 'First, last and big words: <b>Snow</b>, <b>Attic</b>, <b>Roof</b>.', { hint: 'On and the stay small.' }),
     W('Who is right?', 'Which line goes under <b>We climbed the stairs,</b>?', ['Avrumi', 'one step, then two.<br>The sentence goes on.'], ['Binyamin', 'One step, then two.<br>A new line gets a capital.'], 1, 'In our poems each line starts with a capital: <b>One</b>.', { c: ['Yehuda', 'One step then two<br>A poem needs no marks.'], pay: 'Binyamin got it!' })
   ],

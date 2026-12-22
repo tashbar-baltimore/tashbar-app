@@ -21,7 +21,7 @@ GRU({
   skill: 'I can spell irregular plural nouns.',
   builds: 'Level 5, Lesson 16: more plurals and collective nouns',
   game: { game: 'switch-yard', skill: 'GRAM.L05.14' },
-  alt: { 'Two men fixed the bell.': [], 'The geese flew over the lighthouse at dawn.': ['At dawn the geese flew over the lighthouse.'], 'We saw three deer by the shore.': ['By the shore we saw three deer.'], 'The children waved from the boat.': ['From the boat the children waved.'] },
+  alt: { 'They pulled six children from the boat.': ['From the boat they pulled six children.'], 'We saw five deer on the hill.': ['On the hill we saw five deer.'], 'We saw two deer in the fog.': ['In the fog we saw two deer.'], 'My feet got wet on the rocks.': ['On the rocks my feet got wet.'], 'Six geese swam by the boat.': ['By the boat six geese swam.'], 'Two men fixed the bell.': [], 'The geese flew over the lighthouse at dawn.': ['At dawn the geese flew over the lighthouse.'], 'We saw three deer by the shore.': ['By the shore we saw three deer.'], 'The children waved from the boat.': ['From the boat the children waved.'] },
   photos: [['/pics/core-c45-b5-ch1.webp', 'The workboat Shoshana and the lighthouse on iron legs'], ['/pics/core-c45-b5-ch9.webp', 'Captain Turner shakes hands with the boys; Cody beside him']],
   hook: { label: 'At the lighthouse', title: 'Two mans? Two men!',
     pic: '/pics/core-c45-b5-ch1.webp', alt: 'The workboat Shoshana and the lighthouse on iron legs',

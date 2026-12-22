@@ -30,7 +30,7 @@ GRU({
     'The date was right, and we cheered.': ['We cheered, and the date was right.'],
     'Zeidy waited, but the bus never came.': ['The bus never came, but Zeidy waited.'] },
   id: 'gr-g5-7', code: 'GRAM.L05.06', shufPicks: true,
-  skill: 'I can find a run-on sentence and fix it two ways.',
+  skill: 'I can find and fix a run-on.',
   builds: 'Level 5, Lesson 6: compound sentences',
   game: { game: 'switch-yard', skill: 'GRAM.L05.06' },
   photos: [['/pics/core-c45-b4-ch3-microfilm.webp', 'Reading a 1904 newspaper on microfilm'], ['/pics/core-c45-b4-ch4-archive.webp', 'The archivist opens a water-stained minute book'], ['/pics/core-c45-b4-ch2-map.webp', 'Six boys and Zeidy study the old harbor map']],
@@ -104,7 +104,7 @@ GRU({
   big: { label: 'Fix Yehuda\'s diary', pic: '/pics/core-c45-b4-ch3-microfilm.webp', alt: 'Reading a 1904 newspaper on microfilm',
     lines: ['<b>Yehuda\'s diary, Sunday:</b>', 'We went to the library the machine was old. Nosson turned the knob, the pages flew by. We found the newspaper. The page was torn Zeidy taped it. The date was right we cheered.'],
     steps: [
-      F('Tap the 4 run-ons.', ['We went to the library the machine was old.', 'Nosson turned the knob, the pages flew by.', 'We found the newspaper.', 'The light was dim. We read slowly.', 'The page was torn Zeidy taped it.', 'The date was right we cheered.'], ['We went to the library the machine was old.', 'Nosson turned the knob, the pages flew by.', 'The page was torn Zeidy taped it.', 'The date was right we cheered.'], 'Only <b>We found the newspaper.</b> is one whole sentence.', { pay: 'Found them!' }),
+      F('Tap the 4 run-ons.', ['We went to the library the machine was old.', 'Nosson turned the knob, the pages flew by.', 'We found the newspaper.', 'The page was torn Zeidy taped it.', 'The date was right we cheered.'], ['We went to the library the machine was old.', 'Nosson turned the knob, the pages flew by.', 'The page was torn Zeidy taped it.', 'The date was right we cheered.'], 'Only <b>We found the newspaper.</b> is one whole sentence.', { pay: 'Found them!' }),
       B('We went to the library. The machine was old.', 'Fix it with a period.', 'End the first sentence: <b>library.</b> Then <b>The</b>.', ['and'], { from: 'We went to the library the machine was old.', to: 'We went to the library. The machine was old.' }),
       B('Nosson turned the knob, and the pages flew by.', 'Fix it with a comma and and.', 'Keep the comma and add <b>and</b>.', ['but'], { from: 'Nosson turned the knob, the pages flew by.', to: 'Nosson turned the knob, and the pages flew by.' }),
       B('The page was torn, but Zeidy taped it.', 'Fix it with a comma and but.', 'Add a comma and <b>but</b>.', ['or'], { from: 'The page was torn Zeidy taped it.', to: 'The page was torn, but Zeidy taped it.' }),

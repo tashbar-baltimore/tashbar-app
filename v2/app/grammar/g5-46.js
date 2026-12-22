@@ -70,8 +70,8 @@ GRU({
   ],
   L3: [
     B('They\'re happy with the map.', 'They are: use a short form. Build it.', '<b>They\'re</b> = they are.', ['there'], { show: S('They are happy with the map.') }),
-    B('There is a ship on the map.', 'There is tells what is. Build it.', '<b>There</b> is: it tells what is.', ['they\'re']),
-    B('Their key is up there.', 'The key is owned by them. Build it.', 'Owned: <b>Their</b>. A place: <b>there</b>.', ['they\'re']),
+    B('There is a ship on the map.', 'Start with There is. Build it.', '<b>There</b> is: it tells what is.', ['they\'re'], { show: S('A ship is on the map.') }),
+    B('Their key is up there.', 'Use their. Build it.', 'Owned: <b>Their</b>. A place: <b>there</b>.', ['they\'re'], { show: S('The key they own is up there.') }),
     B('Who\'s up there?', 'Who is: use a short form. Build it.', '<b>Who\'s</b> = who is.', ['whose'], { show: S('Who is up there?') })
   ],
   big: { label: 'Copy Zeidy\'s old letter', pic: '/pics/core-c45-b4-ch1-photo.webp', alt: 'Zeidy holds an old photograph on Chanukah night',
