@@ -1,0 +1,29 @@
+{
+ "scores": {
+  "feel": 3,
+  "steering": 3,
+  "skill_drives_choice": 4,
+  "suspense_reward": 3,
+  "replay": 3,
+  "clarity": 3,
+  "rules": 4
+ },
+ "wrong_answers": [
+  "No wrong right/wrong decisions found: judge only via TOWERBANK; a steered wrong gap (Chaim) went out and was judged wrong; answer never shown. One exposure: pressing Up while between gaps commits to whichever gap wind drifts into (see must_fix 2)."
+ ],
+ "must_fix": [
+  "1. Phone (390x844, ?lv=R1-1): the on-screen steer buttons (left, up, right) are mostly hidden under the message card (only the tops of the circles show at y~430); a boy on touch must rely on dragging the sea strip. Repro: open at 390x844, reach the first message, look at the sea strip.",
+  "2. Up commits to whichever gap the wind carries him into: steer to x about 2.1 (between gaps) on a pick message, press ArrowUp and do not steer; the cross-wind slides the boat into a gap and it is judged (a lantern goes out) without him aiming at it. Polled x drifted 2.3 -> 3.9 with no key held. Needs: going cancels when he is not in a gap, or wind off while going, or confirm only when aimed.",
+  "3. After a wrong pick the 'How to do it' coach bar appears at the bottom of the screen (1366: it covers the right steer button and part of the Go button; 390: it covers the reef labels at the top of the strip). He must tap Got it before steering normally."
+ ],
+ "should": [
+  "Free rocks drop onto the very first stretch, in his path, with a Bump on message 1 (screenshot d1-clear): his first seconds are a penalty.",
+  "A robot that always steers right still took 6-12 bumps in a night; bumps feel noisy, not meaningful (no cost except slowdown).",
+  "Phone sea strip is only about 280px tall; the boat and reef are small.",
+  "Repeated pick message loops when Up is pressed before he reaches the reef and wind pushes him out (needs a second Up); give a clearer 'steer then press' cue.",
+  "Wrong-gap bump says 'That lantern is out' fine, but the hidden-rock reveal is subtle; the lit gap is far from the boat on tap messages, so the beam helps less than it could."
+ ],
+ "test_result": "node v2/tests/word-tower.js: FAILS 0 (bank 100 floors/800 messages ok; 1366 R2-5 night, 390 R1-2 and 1366 R1-1 first 3 messages ok). Played R1-1 at 1366x768 with real keys: 8/8 firsts, 42 s, 0 page errors, fps 30-35 (swiftshader). Calm at 390: 60 fps, no errors. Not played: R4-2, R6-3 full.",
+ "reviewer": "fresh subagent (did not build it), for G-TOWER session_015qUdtmnjpurHfVRvogAZGW",
+ "acted_on": "MUST 1 phone pad: card capped, sea strip at least 300 px, re-fit on every card change (ResizeObserver). MUST 2 drift: Go locks the gap he is in (not in a gap: \"Steer into a gap first\"), calm water while going, steering away cancels. MUST 3 coach bar: under the card on a big screen, over the HUD on a phone. SHOULD: no rock in the first 24 m; rock hit size matches the rock. Left: the lit gap on tap messages is still random; phone boat small."
+}

@@ -119,7 +119,7 @@ function live(h, o){
     const br = calm?0:Math.sin(t/4200)*.008, dx = calm?0:Math.sin(t/7300)*.4, dy = calm?0:Math.cos(t/9100)*.3;
     const wb = walking ? -Math.abs(Math.sin(t/300))*.9*walking : 0, ws = walking ? Math.sin(t/600)*.25*walking : 0;   // walking: a soft step bob and sway
     sc.style.transform=`translate3d(${cam.x+dx-ptr.x*1.1+ws}%,${cam.y+dy-ptr.y*.7+wb}%,0) scale(${cam.z*(1.04+br)})`;
-    front.style.transform=`translate3d(${ptr.x*-10}px,${ptr.y*-6}px,0)`;
+    front.style.transform=front.classList.contains('inroom')?'none':`translate3d(${ptr.x*-10}px,${ptr.y*-6}px,0)`;   // SHIP 12-22: in a lesson the front holds still, so Right / Not yet never drift with the mouse
     // true depth: each layer slides with the finger and zooms with the camera by its own amount (near things fast, the sky slow)
     for(const L of layers){ const s=1+(cam.z-1)*L.d*.55+(calm?0:br*L.d*2); L.el.style.transform=`translate3d(${(-ptr.x*1.6+dx*.6)*L.d}%,${(-ptr.y*.9+dy*.5)*L.d+(cam.y*L.d*.12)}%,0) scale(${s})`; }
     const busy = parts.length || birds.length || (!calm && !w3 && (springs.length || !indoor));   // an empty layer is not cleared and redrawn every frame

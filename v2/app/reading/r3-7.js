@@ -22,6 +22,7 @@ var CH = [
 ];
 RDU({
   pages: CH, pics: ['/pics/g1-snack-p1.webp','/pics/g1-snack-p2.webp','/pics/g1-snack-p3.webp','/pics/g1-snack-p4.webp','/pics/g1-snack-p5.webp','/pics/g1-snack-p6.webp','/pics/g1-snack-p7.webp','/pics/g1-snack-p8.webp'],
+  alts: ['Two boys carry a heavy wooden stand with a rolled-up striped awning through a sunny stone courtyard, and Hop peeks out of a cardboard box', 'One boy holds up a big plum and the other holds a warm bun at their snack stand, while Hop peeks out from under the table', 'Three boys in kippahs run past the snack stand with a ball while two surprised boys behind the stand reach out to them', 'Two sad boys sit on the step in front of their snack stand with their chins in their hands, while Hop smiles on the counter', 'Three boys in kippahs, seen from behind, look up at the snack stand where Abba, Zeidy, Pita and Hop smile over baskets of plums and challah', 'Three running boys turn back to the snack stand, where Abba and Zeidy are smiling and Hop sits on the counter', 'A crowd of laughing boys pet Hop and share plums and challah at the stand while Abba, Zeidy and Pita laugh along', 'A crowd of happy boys eat plums and buns at the stand while Hop hugs the one big plum and Abba, Zeidy and Pita laugh'],
   id: 'rd-r3-7', code: 'RDG.L03.07', game: { game: 'word-tower', skill: 'RDG.L03.07' }, shufPicks: true, alt: { 'First, they carry the stand out.': ['First, they carry out the stand.'] },
   grower: { label: 'Story shelf', slots: 40 },
   skill: 'I can tell the order of a story: first, next, finally.',

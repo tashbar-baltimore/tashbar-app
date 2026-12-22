@@ -29,6 +29,7 @@ var t1 = 'It is not ours, Avrumi explains. He gives the wallet back.',
   t3 = 'The money is for my rent. Returning it is a mitzvah.';
 RDU({
   pages: CH, pics: ['/pics/brown-wallet-in-pocket.webp','/pics/brown-wallet-in-pocket.webp','/pics/brown-wallet-in-pocket.webp','/pics/dollar-bills-and-coins.webp','/pics/dollar-bills-and-coins.webp','/pics/core-c45-cast-avrumi.webp','/pics/core-c45-cast-avrumi.webp'],
+  alts: ['A brown wallet in a trouser pocket', 'A brown wallet in a trouser pocket', 'A brown wallet in a trouser pocket', 'One dollar bills with a few coins on top', 'One dollar bills with a few coins on top', 'Character card: Avrumi Katz, full body', 'Character card: Avrumi Katz, full body'],
   id: 'rd-r4-5', code: 'RDG.L04.05', game: { game: 'word-tower', skill: 'RDG.L04.05' }, shufPicks: true,
   grower: { label: 'Story shelf', slots: 40 },
   skill: 'I can tell the message of a story, with a reason from the story.',

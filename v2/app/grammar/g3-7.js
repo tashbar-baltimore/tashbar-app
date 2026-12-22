@@ -70,7 +70,7 @@ GRU({
   big: { label: 'Who did it?', pic: '/pics/g1-barn-p5.webp', alt: 'Eli holds on to Shmuli\'s arm in the dark barn as Zeidy lifts a lantern',
     lines: ['<b>Eli\'s barn story</b> is missing who did it!', 'Give each sentence a subject.'],
     steps: [
-      So('First, sort Eli\'s parts.', MS, [['Zeidy', 0], ['lifted the lantern', 1], ['the barn', 0], ['was very dark', 1]], 'Who or what: <b>Zeidy, the barn</b>.', { pay: 'All four!' }),
+      So('First, sort the parts of Eli\'s story.', MS, [['Zeidy', 0], ['lifted the lantern', 1], ['the barn', 0], ['was very dark', 1]], 'Who or what: <b>Zeidy, the barn</b>.', { pay: 'All four!' }),
       B('The barn was very dark.', 'What was dark? Build it.', 'What was dark? <b>The barn</b>.', ['lantern'], { from: '___ was very dark.', to: 'The barn was very dark.', show: sh('___ was very dark.') }),
       B('Eli held on to Shmuli.', 'Who held on? Build it.', 'Who held on? <b>Eli</b>.', ['hay'], { from: '___ held on to Shmuli.', to: 'Eli held on to Shmuli.', show: sh('___ held on to Shmuli.') }),
       B('Zeidy lifted the lantern.', 'Who lifted it? Build it.', 'Who lifted it? <b>Zeidy</b>.', ['corn'], { from: '___ lifted the lantern.', to: 'Zeidy lifted the lantern.', show: sh('___ lifted the lantern.') }),

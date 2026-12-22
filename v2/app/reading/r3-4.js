@@ -26,7 +26,8 @@ var CH = [
   'Abba, Zeidy and the boys eat soup in the sukkah. A drop of rain lands on Eli\'s kippah. They all laugh.'
 ];
 RDU({
-  pages: CH, pics: ['/pics/g1-sukkah-p1.webp','/pics/g1-sukkah-p2.webp','/pics/g1-sukkah-p3.webp','/pics/g1-sukkah-p4.webp','/pics/g1-sukkah-p5.webp','/pics/g1-sukkah-p6.webp','/pics/g1-sukkah-p7.webp','/pics/g1-sukkah-p8.webp'],
+  pages: CH, pics: ['/pics/g1-sukkah-p1.webp','/pics/g1-sukkah-p2.webp','/pics/g1-sukkah-p3.webp','/pics/g1-sukkah-p4.webp','/pics/g1-sukkah-p4.webp','/pics/g1-sukkah-p5.webp','/pics/g1-sukkah-p6.webp','/pics/g1-sukkah-p8.webp'],
+  alts: ['Shmuli and Eli hold up a long green and red paper chain at a kitchen table with scissors and paper scraps, while Hop peeks out of a box', 'Shmuli stands on a step stool and hangs the paper chain across the sukkah while Eli holds the other end and Hop peeks out of a basket of decorations', 'Shmuli, Eli and Abba run through the pouring rain with a box of decorations held over their heads, laughing, while Hop peeks out of the box', 'Abba carries a pot and talks to Eli, who stands unhappy with his arms folded by a door, while rain streaks the window and Hop peeks around the curtain', 'Abba carries a pot and talks to Eli, who stands unhappy with his arms folded by a door, while rain streaks the window and Hop peeks around the curtain', 'Shmuli and Eli lean on their hands at the table and look happily out at the rain, while Hop sits in a boot by the door', 'Shmuli and Eli run out of the house and point up at a rainbow over the sukkah, while Hop hides under a wooden chair', 'Eli laughs with his hands out as a drop of rain splashes on his kippah in the sukkah, while Abba, Shmuli and Zeidy laugh and Hop peeks from under the table'],
   id: 'rd-r3-4', code: 'RDG.L03.04', game: { game: 'word-tower', skill: 'RDG.L03.04' }, shufPicks: true,
   grower: { label: 'Story shelf', slots: 40 },
   skill: 'I can say what I think and give a reason from the story.',
