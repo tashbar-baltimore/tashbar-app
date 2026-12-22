@@ -1,0 +1,28 @@
+{"game":"switch-yard","reviewer":"fresh (did not build it)","date":"2026-12-22","commit":"5a91d6fe5",
+"how":"Read git diff b81d925db..HEAD for v2/app/games/switch-yard (game.js, sw.css, bank.js). Rebuilt v2 into the scratchpad dist and played on localhost:8765 with Playwright + SwiftShader (software rendering, about 6 fps at 1366 and 15 fps at 390: real frame rate NOT judged). Runs: AV2 at 1366x768 (8 cars, a miss on car 3, golden car), WP5 at 390x844 (7 cars, a miss), S5 at 1366 with &calm=1 (5 cars, a miss), and AV2 at 1366 / 390 / 1366 calm with world().streak(1..6) and world().express() to fire the milestone, sneeze and express. Checked quip boxes against #card and #levers rectangles (no overlap at either size). Re-solved all 162 cars of WP5, VS5, MH5, GB5, AD5, SB5, PP5, AN5, IR5 from the sentence alone. Ran the bank test with NOBROWSER=1: [].",
+"ingredients":{
+"1":{"score":4,"why":"Clear goal in the world: route each car to the right train so the families get home; progress bar of cars and the trains filling up are visible.","change":""},
+"2":{"score":4,"why":"The runaway golden car (fast roll in, screaming brakes, sparks, shake, 'That one was in a hurry!') gives suspense; the levers wake exactly when they did before, no timer added.","change":""},
+"3":{"score":4,"why":"The camera now rides each right car through the points (seen at 1366: close view of the car passing the station), the express gust and the sneeze move the yard.","change":""},
+"4":{"score":4,"why":"Switch sparks, coupling dust and fireworks over the station read well on the existing art; quip bubbles are crisp DOM. No new art.","change":""},
+"5":{"score":4,"why":"Warm humor: engine 'Ah... CHOO!' then Reb Yona 'Bless you! Now back to work.'; express lines. A miss only bumps the buffer with dust, no line, nobody laughs.","change":""},
+"6":{"score":4,"why":"Right/wrong shows at once (green 'tells how' line, wrong lever turns the car and shows the reason + Next car). Next car stands at the switch in about 1.3-1.7 s at 390 (software renderer); the ride does not delay the levers.","change":""},
+"7":{"score":4,"why":"Fireworks at 3/6/10 in a row then every 5, a bigger volley as the trains leave, and a 'new record: N in a row!' line with fireworks on the end card.","change":""},
+"8":{"score":5,"why":"Card at top and levers at bottom stayed clear at 1366 and 390 in every shot, also during the camera ride; quips (z-index 2) measured: never over #card or #levers.","change":""},
+"9":{"score":2,"why":"With ?calm=1 the camera ride, runaway and express gust are off (seen), but the GFX kit's calm() reads only the gk-still class or the media query, so with ?calm=1 / the in-app Calm the fireworks and sparks run at full strength (screenshot: full firework volley in the calm run). The sneeze also sets blown=1 (Reb Yona wobble) without checking still().","change":"When S.calm() is on, turn the kit down too (set GKIT.still(true) / add gk-still on <html>, or skip FX.fireworks and cut sparks when still()); gate the sneeze wobble with !still()."},
+"10":{"score":4,"why":"Own record per line ('new record' / 'your record: N') gives a reason to replay without touching pay; golden cars, varied quips.","change":""},
+"11":{"score":5,"why":"All 162 cars of the 9 lines re-solved from the sentence: 0 wrong keys. Right word now on the left in 9 of 18 for each line (was 18 of 18 for WP5, SB5); deal shuffles so the side follows no visible pattern. key->bolt/ring renames are sound. Bank test prints [].","change":""}
+},
+"wrong_keys":[],
+"must":[
+"Calm (?calm=1 / in-app Calm): the GFX kit is never told, so fireworks (3/6/10 streak, the leave volley, the record volley) and sparks play at full strength in Calm; the HANDOFF claim 'the kit cuts sparks to a quarter' holds only for the OS reduced-motion setting. Fix: tell the kit (GKIT.still / gk-still class) or skip/cut FX when still().",
+"Calm: the sneeze sets blown=1.0 (Reb Yona and the traveller wobble) and puffs steam without a still() check, unlike the express gust which is gated."
+],
+"should":[
+"Phone 390: a long Yona quip ('Bless you! Now back to work.') is pinned so it starts at the very left edge of the screen; clamp quips inside the viewport.",
+"Record: a record of 2 or 3 in a row is celebrated with fireworks and 'new record'; consider only counting records of 5+ (the card already uses 5 as the 'best' threshold).",
+"The express quip and the express itself happen far back (z=-43) and were not visible in any shot at 1366 here (software renderer timing); check on a real Chromebook that the gust/quip is noticeable.",
+"Leftover note, not this change: 'beat the whistle' races (game.js ~597) pre-exist; confirm they never time the boy while he is reading."
+],
+"page_errors":[]
+}
