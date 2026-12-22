@@ -9991,7 +9991,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "186b8730dc"
+  "src": "a6ee71fbba"
  },
  "grammar/g5-10": {
   "exceptions": [],
@@ -10034,7 +10034,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "ec1e6d4088"
+  "src": "f6832b5c37"
  },
  "grammar/g5-12": {
   "exceptions": [],
@@ -10054,7 +10054,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "8bb2e78db4"
+  "src": "d5afa0bad0"
  },
  "grammar/g5-13": {
   "exceptions": [],
@@ -10097,7 +10097,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "3af1bd40cd"
+  "src": "52d8e32e17"
  },
  "grammar/g5-15": {
   "exceptions": [],
@@ -10117,13 +10117,11 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "bc36de424c"
+  "src": "ae34af43f5"
  },
  "grammar/g5-16": {
   "exceptions": [],
-  "fails": [
-   "NEVER BEND independent review, no score below 3: none yet"
-  ],
+  "fails": [],
   "meets": [
    "a hook",
    "review of an earlier lesson",
@@ -10135,16 +10133,15 @@
    "pictures only from the art library",
    "a picture on every screen",
    "no guessing: 3+ choices (rule 12)",
-   "every choice is right somewhere (MISTAKES 47)"
+   "every choice is right somewhere (MISTAKES 47)",
+   "independent review, no score below 3"
   ],
-  "ok": false,
-  "src": "af45f65bba"
+  "ok": true,
+  "src": "038c011796"
  },
  "grammar/g5-17": {
   "exceptions": [],
-  "fails": [
-   "NEVER BEND independent review, no score below 3: none yet"
-  ],
+  "fails": [],
   "meets": [
    "a hook",
    "review of an earlier lesson",
@@ -10156,16 +10153,15 @@
    "pictures only from the art library",
    "a picture on every screen",
    "no guessing: 3+ choices (rule 12)",
-   "every choice is right somewhere (MISTAKES 47)"
+   "every choice is right somewhere (MISTAKES 47)",
+   "independent review, no score below 3"
   ],
-  "ok": false,
-  "src": "546a466a50"
+  "ok": true,
+  "src": "8a897b2f50"
  },
  "grammar/g5-18": {
   "exceptions": [],
-  "fails": [
-   "NEVER BEND independent review, no score below 3: none yet"
-  ],
+  "fails": [],
   "meets": [
    "a hook",
    "review of an earlier lesson",
@@ -10177,10 +10173,11 @@
    "pictures only from the art library",
    "a picture on every screen",
    "no guessing: 3+ choices (rule 12)",
-   "every choice is right somewhere (MISTAKES 47)"
+   "every choice is right somewhere (MISTAKES 47)",
+   "independent review, no score below 3"
   ],
-  "ok": false,
-  "src": "38f85f704b"
+  "ok": true,
+  "src": "0173323271"
  },
  "grammar/g5-19": {
   "exceptions": [],
@@ -10220,7 +10217,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "803cad76d9"
+  "src": "9d66554567"
  },
  "grammar/g5-20": {
   "exceptions": [],
@@ -10440,7 +10437,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "d5320d6f16"
+  "src": "d195a576c4"
  },
  "grammar/g5-30": {
   "exceptions": [],
@@ -10583,7 +10580,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "b5552bb507"
+  "src": "f11d60d7aa"
  },
  "grammar/g5-37": {
   "exceptions": [],
@@ -10646,7 +10643,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "7b477f30c3"
+  "src": "4c5339e529"
  },
  "grammar/g5-4": {
   "exceptions": [],
@@ -10666,7 +10663,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "3b0a5b6056"
+  "src": "61a014136f"
  },
  "grammar/g5-40": {
   "exceptions": [],
@@ -10686,7 +10683,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "7d01c10c9b"
+  "src": "04b9dffd1f"
  },
  "grammar/g5-41": {
   "exceptions": [],
@@ -10782,9 +10779,7 @@
  },
  "grammar/g5-45": {
   "exceptions": [],
-  "fails": [
-   "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/gr5fix2-fresh.json: lowest score 1"
-  ],
+  "fails": [],
   "meets": [
    "a hook",
    "review of an earlier lesson",
@@ -10796,16 +10791,15 @@
    "pictures only from the art library",
    "a picture on every screen",
    "no guessing: 3+ choices (rule 12)",
-   "every choice is right somewhere (MISTAKES 47)"
+   "every choice is right somewhere (MISTAKES 47)",
+   "independent review, no score below 3"
   ],
-  "ok": false,
-  "src": "1fff26ae59"
+  "ok": true,
+  "src": "dec7e91419"
  },
  "grammar/g5-46": {
   "exceptions": [],
-  "fails": [
-   "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/grammar-g5-l4-c-rev3.json: lowest score 1"
-  ],
+  "fails": [],
   "meets": [
    "a hook",
    "review of an earlier lesson",
@@ -10817,10 +10811,11 @@
    "pictures only from the art library",
    "a picture on every screen",
    "no guessing: 3+ choices (rule 12)",
-   "every choice is right somewhere (MISTAKES 47)"
+   "every choice is right somewhere (MISTAKES 47)",
+   "independent review, no score below 3"
   ],
-  "ok": false,
-  "src": "bbc9b70691"
+  "ok": true,
+  "src": "d6a3c743d1"
  },
  "grammar/g5-47": {
   "exceptions": [],
@@ -10840,13 +10835,11 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "41ee45e130"
+  "src": "0b589d454a"
  },
  "grammar/g5-48": {
   "exceptions": [],
-  "fails": [
-   "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/grammar-g5-l4-c-rev3.json: lowest score 1"
-  ],
+  "fails": [],
   "meets": [
    "a hook",
    "review of an earlier lesson",
@@ -10858,10 +10851,11 @@
    "pictures only from the art library",
    "a picture on every screen",
    "no guessing: 3+ choices (rule 12)",
-   "every choice is right somewhere (MISTAKES 47)"
+   "every choice is right somewhere (MISTAKES 47)",
+   "independent review, no score below 3"
   ],
-  "ok": false,
-  "src": "5260183365"
+  "ok": true,
+  "src": "b32f390c88"
  },
  "grammar/g5-49": {
   "exceptions": [],
@@ -10881,7 +10875,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "d2502f224d"
+  "src": "714e6602b7"
  },
  "grammar/g5-5": {
   "exceptions": [],
@@ -10901,7 +10895,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "c101cfaf58"
+  "src": "ca40c4159f"
  },
  "grammar/g5-50": {
   "exceptions": [],
@@ -11324,7 +11318,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "2754185b24"
+  "src": "356b939c96"
  },
  "grammar/g5-8": {
   "exceptions": [],
@@ -11344,7 +11338,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "da0fa4b4b5"
+  "src": "1c20c5ce6b"
  },
  "grammar/g5-9": {
   "exceptions": [],
@@ -11364,7 +11358,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "b12f5a9092"
+  "src": "47c1015358"
  },
  "grammar/g6-1": {
   "exceptions": [],
