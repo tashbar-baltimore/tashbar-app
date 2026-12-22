@@ -125,7 +125,7 @@
   "due": "2026-12-26"
  },
  {
-  "id": "M3-CONNEC",
+  "id": "M3-CONNEC-L23-G3",
   "sn": "Math",
   "g": "3",
   "m": "CONNECT GAME",
@@ -133,12 +133,12 @@
   "ids": [
    "g3-math/meas3a"
   ],
-  "owner": "L-23 session_019CjfB7V7iMvuKUk3MgxuAE",
-  "rev": "L-K1 (fresh reviewer agent)",
+  "owner": "L23-G3",
+  "rev": "COORD",
   "due": "2026-12-25"
  },
  {
-  "id": "M3-FIX",
+  "id": "M3-FIX-L23-G3",
   "sn": "Math",
   "g": "3",
   "m": "FIX",
@@ -160,8 +160,8 @@
    "g3-math/per3",
    "g3-math/dec3"
   ],
-  "owner": "L-23 session_019CjfB7V7iMvuKUk3MgxuAE",
-  "rev": "L-K1 (fresh reviewer agent)",
+  "owner": "L23-G3",
+  "rev": "COORD",
   "due": "2026-12-25"
  },
  {
