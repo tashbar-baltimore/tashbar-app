@@ -6593,11 +6593,9 @@
 "stale": []
 },
 "rules": {
-"at": "bc446a4c4",
+"at": "a99b747cf",
 "ok": true,
-"stale": [
-"v2/app/grammar/g2-1.js"
-]
+"stale": []
 }
 },
 "grammar/g2-10": {
@@ -6627,11 +6625,9 @@
 "stale": []
 },
 "rules": {
-"at": "bc446a4c4",
+"at": "a99b747cf",
 "ok": true,
-"stale": [
-"v2/app/grammar/g2-11.js"
-]
+"stale": []
 }
 },
 "grammar/g2-12": {
@@ -6645,11 +6641,9 @@
 "stale": []
 },
 "rules": {
-"at": "bc446a4c4",
+"at": "a99b747cf",
 "ok": true,
-"stale": [
-"v2/app/grammar/g2-12.js"
-]
+"stale": []
 }
 },
 "grammar/g2-13": {
@@ -6695,11 +6689,9 @@
 "stale": []
 },
 "rules": {
-"at": "bc446a4c4",
+"at": "a99b747cf",
 "ok": true,
-"stale": [
-"v2/app/grammar/g2-15.js"
-]
+"stale": []
 }
 },
 "grammar/g2-16": {
@@ -6713,11 +6705,9 @@
 "stale": []
 },
 "rules": {
-"at": "bc446a4c4",
+"at": "a99b747cf",
 "ok": true,
-"stale": [
-"v2/app/grammar/g2-16.js"
-]
+"stale": []
 }
 },
 "grammar/g2-17": {
@@ -6747,11 +6737,9 @@
 "stale": []
 },
 "rules": {
-"at": "bc446a4c4",
+"at": "a99b747cf",
 "ok": true,
-"stale": [
-"v2/app/grammar/g2-18.js"
-]
+"stale": []
 }
 },
 "grammar/g2-19": {
@@ -6765,11 +6753,9 @@
 "stale": []
 },
 "rules": {
-"at": "bc446a4c4",
+"at": "a99b747cf",
 "ok": true,
-"stale": [
-"v2/app/grammar/g2-19.js"
-]
+"stale": []
 }
 },
 "grammar/g2-2": {
@@ -6815,11 +6801,9 @@
 "stale": []
 },
 "rules": {
-"at": "bc446a4c4",
+"at": "a99b747cf",
 "ok": true,
-"stale": [
-"v2/app/grammar/g2-21.js"
-]
+"stale": []
 }
 },
 "grammar/g2-22": {
@@ -6833,11 +6817,9 @@
 "stale": []
 },
 "rules": {
-"at": "bc446a4c4",
+"at": "a99b747cf",
 "ok": true,
-"stale": [
-"v2/app/grammar/g2-22.js"
-]
+"stale": []
 }
 },
 "grammar/g2-23": {
@@ -6867,11 +6849,9 @@
 "stale": []
 },
 "rules": {
-"at": "bc446a4c4",
+"at": "a99b747cf",
 "ok": true,
-"stale": [
-"v2/app/grammar/g2-24.js"
-]
+"stale": []
 }
 },
 "grammar/g2-25": {
@@ -6885,11 +6865,9 @@
 "stale": []
 },
 "rules": {
-"at": "bc446a4c4",
+"at": "a99b747cf",
 "ok": true,
-"stale": [
-"v2/app/grammar/g2-25.js"
-]
+"stale": []
 }
 },
 "grammar/g2-26": {
@@ -6967,11 +6945,9 @@
 "stale": []
 },
 "rules": {
-"at": "bc446a4c4",
+"at": "a99b747cf",
 "ok": true,
-"stale": [
-"v2/app/grammar/g2-3.js"
-]
+"stale": []
 }
 },
 "grammar/g2-30": {
@@ -7017,11 +6993,9 @@
 "stale": []
 },
 "rules": {
-"at": "bc446a4c4",
+"at": "a99b747cf",
 "ok": true,
-"stale": [
-"v2/app/grammar/g2-32.js"
-]
+"stale": []
 }
 },
 "grammar/g2-33": {
@@ -7035,11 +7009,9 @@
 "stale": []
 },
 "rules": {
-"at": "bc446a4c4",
+"at": "a99b747cf",
 "ok": true,
-"stale": [
-"v2/app/grammar/g2-33.js"
-]
+"stale": []
 }
 },
 "grammar/g2-4": {
@@ -7085,11 +7057,9 @@
 "stale": []
 },
 "rules": {
-"at": "bc446a4c4",
+"at": "a99b747cf",
 "ok": true,
-"stale": [
-"v2/app/grammar/g2-6.js"
-]
+"stale": []
 }
 },
 "grammar/g2-7": {
@@ -7103,11 +7073,9 @@
 "stale": []
 },
 "rules": {
-"at": "bc446a4c4",
+"at": "a99b747cf",
 "ok": true,
-"stale": [
-"v2/app/grammar/g2-7.js"
-]
+"stale": []
 }
 },
 "grammar/g2-8": {
@@ -7183,11 +7151,9 @@
 "stale": []
 },
 "rules": {
-"at": "bc446a4c4",
+"at": "a99b747cf",
 "ok": true,
-"stale": [
-"v2/app/grammar/g3-10.js"
-]
+"stale": []
 }
 },
 "grammar/g3-11": {
@@ -7222,22 +7188,20 @@
 "at": "d06510ec9",
 "ok": true,
 "reviewer": "session_0185JPkzCFZBgsyJp5EzAx6Q",
-"stale": [],
+"stale": [
+"v2/app/grammar/g3-12.js"
+],
 "why": ""
 },
 "play": {
 "at": "960901798",
 "both": true,
-"stale": [
-"v2/app/grammar/g3-12.js"
-]
+"stale": []
 },
 "rules": {
-"at": "bc446a4c4",
+"at": "a99b747cf",
 "ok": true,
-"stale": [
-"v2/app/grammar/g3-12.js"
-]
+"stale": []
 }
 },
 "grammar/g3-13": {
@@ -8675,22 +8639,20 @@
 "at": "d06510ec9",
 "ok": true,
 "reviewer": "session_0185JPkzCFZBgsyJp5EzAx6Q",
-"stale": [],
+"stale": [
+"v2/app/grammar/g3-7.js"
+],
 "why": ""
 },
 "play": {
 "at": "960901798",
 "both": true,
-"stale": [
-"v2/app/grammar/g3-7.js"
-]
+"stale": []
 },
 "rules": {
-"at": "bc446a4c4",
+"at": "a99b747cf",
 "ok": true,
-"stale": [
-"v2/app/grammar/g3-7.js"
-]
+"stale": []
 }
 },
 "grammar/g3-70": {
@@ -9811,7 +9773,7 @@
 "stale": []
 },
 "rules": {
-"at": "be8a58cf9",
+"at": "3b3690aad",
 "ok": true,
 "stale": []
 }
@@ -9949,7 +9911,7 @@
 "stale": []
 },
 "rules": {
-"at": "be8a58cf9",
+"at": "3b3690aad",
 "ok": true,
 "stale": []
 }
@@ -10041,7 +10003,7 @@
 "stale": []
 },
 "rules": {
-"at": "be8a58cf9",
+"at": "3b3690aad",
 "ok": true,
 "stale": []
 }
@@ -10601,7 +10563,7 @@
 "stale": []
 },
 "rules": {
-"at": "be8a58cf9",
+"at": "3b3690aad",
 "ok": true,
 "stale": []
 }
@@ -10693,7 +10655,7 @@
 "stale": []
 },
 "rules": {
-"at": "be8a58cf9",
+"at": "3b3690aad",
 "ok": true,
 "stale": []
 }
@@ -12803,10 +12765,12 @@
 "play": {
 "at": "6d4dd8f37",
 "both": true,
-"stale": []
+"stale": [
+"v2/app/reading/r3-1.js"
+]
 },
 "rules": {
-"at": "bc446a4c4",
+"at": "3b3690aad",
 "ok": true,
 "stale": [
 "v2/app/reading/r3-1.js"
@@ -12826,7 +12790,7 @@
 ]
 },
 "rules": {
-"at": "bc446a4c4",
+"at": "3b3690aad",
 "ok": true,
 "stale": [
 "v2/app/reading/r3-2.js"
@@ -12853,11 +12817,9 @@
 ]
 },
 "rules": {
-"at": "bc446a4c4",
+"at": "3b3690aad",
 "ok": true,
-"stale": [
-"v2/app/reading/r3-3.js"
-]
+"stale": []
 }
 },
 "reading/r3-4": {
@@ -12868,10 +12830,12 @@
 "play": {
 "at": "86e3eea48",
 "both": true,
-"stale": []
+"stale": [
+"v2/app/reading/r3-4.js"
+]
 },
 "rules": {
-"at": "bc446a4c4",
+"at": "3b3690aad",
 "ok": false,
 "stale": [
 "v2/app/reading/r3-4.js"
@@ -12896,11 +12860,9 @@
 "stale": []
 },
 "rules": {
-"at": "bc446a4c4",
+"at": "3b3690aad",
 "ok": true,
-"stale": [
-"v2/app/reading/r3-5.js"
-]
+"stale": []
 }
 },
 "reading/r3-6": {
@@ -12921,11 +12883,9 @@
 "stale": []
 },
 "rules": {
-"at": "bc446a4c4",
+"at": "3b3690aad",
 "ok": true,
-"stale": [
-"v2/app/reading/r3-6.js"
-]
+"stale": []
 }
 },
 "reading/r3-7": {
@@ -12946,11 +12906,9 @@
 "stale": []
 },
 "rules": {
-"at": "bc446a4c4",
+"at": "3b3690aad",
 "ok": true,
-"stale": [
-"v2/app/reading/r3-7.js"
-]
+"stale": []
 }
 },
 "reading/r3-8": {
@@ -12971,11 +12929,9 @@
 "stale": []
 },
 "rules": {
-"at": "bc446a4c4",
+"at": "3b3690aad",
 "ok": true,
-"stale": [
-"v2/app/reading/r3-8.js"
-]
+"stale": []
 }
 },
 "reading/r3-9": {
@@ -12996,11 +12952,9 @@
 "stale": []
 },
 "rules": {
-"at": "bc446a4c4",
+"at": "3b3690aad",
 "ok": true,
-"stale": [
-"v2/app/reading/r3-9.js"
-]
+"stale": []
 }
 },
 "reading/r4-1": {
@@ -13021,11 +12975,9 @@
 "stale": []
 },
 "rules": {
-"at": "bc446a4c4",
+"at": "3b3690aad",
 "ok": true,
-"stale": [
-"v2/app/reading/r4-1.js"
-]
+"stale": []
 }
 },
 "reading/r4-2": {
@@ -13039,11 +12991,9 @@
 "stale": []
 },
 "rules": {
-"at": "bc446a4c4",
+"at": "3b3690aad",
 "ok": false,
-"stale": [
-"v2/app/reading/r4-2.js"
-]
+"stale": []
 }
 },
 "reading/r4-3": {
@@ -13057,11 +13007,9 @@
 "stale": []
 },
 "rules": {
-"at": "bc446a4c4",
+"at": "3b3690aad",
 "ok": false,
-"stale": [
-"v2/app/reading/r4-3.js"
-]
+"stale": []
 }
 },
 "reading/r4-4": {
@@ -13082,11 +13030,9 @@
 "stale": []
 },
 "rules": {
-"at": "bc446a4c4",
+"at": "3b3690aad",
 "ok": true,
-"stale": [
-"v2/app/reading/r4-4.js"
-]
+"stale": []
 }
 },
 "reading/r4-5": {
@@ -13107,11 +13053,9 @@
 "stale": []
 },
 "rules": {
-"at": "bc446a4c4",
+"at": "3b3690aad",
 "ok": true,
-"stale": [
-"v2/app/reading/r4-5.js"
-]
+"stale": []
 }
 },
 "reading/r4-6": {
@@ -13132,11 +13076,9 @@
 "stale": []
 },
 "rules": {
-"at": "bc446a4c4",
+"at": "3b3690aad",
 "ok": true,
-"stale": [
-"v2/app/reading/r4-6.js"
-]
+"stale": []
 }
 },
 "reading/r4-7": {
@@ -13157,11 +13099,9 @@
 "stale": []
 },
 "rules": {
-"at": "bc446a4c4",
+"at": "3b3690aad",
 "ok": true,
-"stale": [
-"v2/app/reading/r4-7.js"
-]
+"stale": []
 }
 },
 "reading/r4-8": {
@@ -13175,11 +13115,9 @@
 "stale": []
 },
 "rules": {
-"at": "bc446a4c4",
+"at": "3b3690aad",
 "ok": false,
-"stale": [
-"v2/app/reading/r4-8.js"
-]
+"stale": []
 }
 },
 "reading/r5-1": {
@@ -13727,7 +13665,9 @@
 "at": "ce15a55c9",
 "ok": true,
 "reviewer": "session_01Cri5bRk48qe7xYukUP71Dd",
-"stale": [],
+"stale": [
+"v2/app/reading/t0003.js"
+],
 "why": ""
 },
 "play": {
@@ -13786,20 +13726,16 @@
 "at": "f86e29cb1",
 "ok": true,
 "reviewer": "session_01RanvkpnEoptNnp6r3MFxkw",
-"stale": [
-"v2/app/reading/t0006.js"
-],
+"stale": [],
 "why": ""
 },
 "play": {
 "at": "f86e29cb1",
 "both": true,
-"stale": [
-"v2/app/reading/t0006.js"
-]
+"stale": []
 },
 "rules": {
-"at": "38b33e489",
+"at": "d6a360e43",
 "ok": true,
 "stale": []
 }
@@ -13861,7 +13797,9 @@
 "at": "ce15a55c9",
 "ok": true,
 "reviewer": "session_01Cri5bRk48qe7xYukUP71Dd",
-"stale": [],
+"stale": [
+"v2/app/reading/t0010.js"
+],
 "why": ""
 },
 "play": {
@@ -13991,7 +13929,9 @@
 "at": "ce15a55c9",
 "ok": true,
 "reviewer": "session_01Cri5bRk48qe7xYukUP71Dd",
-"stale": [],
+"stale": [
+"v2/app/reading/t0017.js"
+],
 "why": ""
 },
 "play": {
@@ -14018,20 +13958,16 @@
 "at": "f86e29cb1",
 "ok": true,
 "reviewer": "session_01RanvkpnEoptNnp6r3MFxkw",
-"stale": [
-"v2/app/reading/t0018.js"
-],
+"stale": [],
 "why": ""
 },
 "play": {
 "at": "f86e29cb1",
 "both": true,
-"stale": [
-"v2/app/reading/t0018.js"
-]
+"stale": []
 },
 "rules": {
-"at": "c4c10913d",
+"at": "d6a360e43",
 "ok": true,
 "stale": []
 }
@@ -14125,18 +14061,24 @@
 "at": "ce15a55c9",
 "ok": true,
 "reviewer": "session_01Cri5bRk48qe7xYukUP71Dd",
-"stale": [],
+"stale": [
+"v2/app/reading/t0024.js"
+],
 "why": ""
 },
 "play": {
 "at": "4dbc7183b",
 "both": true,
-"stale": []
+"stale": [
+"v2/app/reading/t0024.js"
+]
 },
 "rules": {
 "at": "38b33e489",
 "ok": true,
-"stale": []
+"stale": [
+"v2/app/reading/t0024.js"
+]
 }
 },
 "reading/t0025": {
@@ -14253,18 +14195,24 @@
 "at": "ce15a55c9",
 "ok": true,
 "reviewer": "session_01Cri5bRk48qe7xYukUP71Dd",
-"stale": [],
+"stale": [
+"v2/app/reading/t0031.js"
+],
 "why": ""
 },
 "play": {
 "at": "4dbc7183b",
 "both": true,
-"stale": []
+"stale": [
+"v2/app/reading/t0031.js"
+]
 },
 "rules": {
 "at": "c4c10913d",
 "ok": true,
-"stale": []
+"stale": [
+"v2/app/reading/t0031.js"
+]
 }
 },
 "reading/t0032": {
@@ -14379,7 +14327,9 @@
 "at": "ce15a55c9",
 "ok": true,
 "reviewer": "session_01Cri5bRk48qe7xYukUP71Dd",
-"stale": [],
+"stale": [
+"v2/app/reading/t0038.js"
+],
 "why": ""
 },
 "play": {
@@ -14511,7 +14461,9 @@
 "at": "ce15a55c9",
 "ok": true,
 "reviewer": "session_01Cri5bRk48qe7xYukUP71Dd",
-"stale": [],
+"stale": [
+"v2/app/reading/t0045.js"
+],
 "why": ""
 },
 "play": {
