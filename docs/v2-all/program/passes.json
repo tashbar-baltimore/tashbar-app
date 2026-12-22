@@ -698,7 +698,7 @@
 "stale": []
 },
 "rules": {
-"at": "b4e3486dd",
+"at": "1d67361a8",
 "ok": true,
 "stale": []
 }
@@ -1893,14 +1893,16 @@
 "v2/app/g3-math/est2.js"
 ],
 "play": {
-"at": "5aea57f44",
+"at": "798efc743",
 "both": true,
 "stale": []
 },
 "rules": {
-"at": "e882e0019",
+"at": "ef10cebc9",
 "ok": true,
-"stale": []
+"stale": [
+"v2/app/g3-math/est2.js"
+]
 }
 },
 "g3-math/frac3a": {
@@ -1909,14 +1911,16 @@
 "v2/app/g3-math/frac3a.js"
 ],
 "play": {
-"at": "5aea57f44",
+"at": "798efc743",
 "both": true,
 "stale": []
 },
 "rules": {
 "at": "513c6adaf",
 "ok": true,
-"stale": []
+"stale": [
+"v2/app/g3-math/frac3a.js"
+]
 }
 },
 "g3-math/frac3b": {
@@ -1925,14 +1929,16 @@
 "v2/app/g3-math/frac3b.js"
 ],
 "play": {
-"at": "5aea57f44",
+"at": "798efc743",
 "both": true,
 "stale": []
 },
 "rules": {
 "at": "513c6adaf",
 "ok": true,
-"stale": []
+"stale": [
+"v2/app/g3-math/frac3b.js"
+]
 }
 },
 "g3-math/frac3c": {
@@ -1941,14 +1947,16 @@
 "v2/app/g3-math/frac3c.js"
 ],
 "play": {
-"at": "5aea57f44",
+"at": "798efc743",
 "both": true,
 "stale": []
 },
 "rules": {
 "at": "513c6adaf",
 "ok": true,
-"stale": []
+"stale": [
+"v2/app/g3-math/frac3c.js"
+]
 }
 },
 "g3-math/frac3d": {
@@ -1973,14 +1981,16 @@
 "v2/app/g3-math/frac3e.js"
 ],
 "play": {
-"at": "5aea57f44",
+"at": "798efc743",
 "both": true,
 "stale": []
 },
 "rules": {
-"at": "e882e0019",
+"at": "ef10cebc9",
 "ok": true,
-"stale": []
+"stale": [
+"v2/app/g3-math/frac3e.js"
+]
 }
 },
 "g3-math/geo3": {
@@ -1989,14 +1999,16 @@
 "v2/app/g3-math/geo3.js"
 ],
 "play": {
-"at": "5aea57f44",
+"at": "798efc743",
 "both": true,
 "stale": []
 },
 "rules": {
-"at": "e882e0019",
-"ok": true,
-"stale": []
+"at": "ef10cebc9",
+"ok": false,
+"stale": [
+"v2/app/g3-math/geo3.js"
+]
 }
 },
 "g3-math/meas3a": {
@@ -2229,14 +2241,16 @@
 "v2/app/g3-math/word3.js"
 ],
 "play": {
-"at": "5aea57f44",
+"at": "798efc743",
 "both": true,
 "stale": []
 },
 "rules": {
-"at": "e882e0019",
+"at": "ef10cebc9",
 "ok": true,
-"stale": []
+"stale": [
+"v2/app/g3-math/word3.js"
+]
 }
 },
 "g3-words/ws1": {
@@ -2716,7 +2730,7 @@
 ]
 },
 "rules": {
-"at": "b4e3486dd",
+"at": "4481ecb23",
 "ok": true,
 "stale": [
 "v2/app/g4-math/adec5.js"
@@ -3098,7 +3112,7 @@
 ]
 },
 "rules": {
-"at": "b4e3486dd",
+"at": "d9155b49f",
 "ok": true,
 "stale": [
 "v2/app/g4-math/shp5.js"
@@ -3678,7 +3692,7 @@
 ]
 },
 "rules": {
-"at": "b4e3486dd",
+"at": "851da40f6",
 "ok": true,
 "stale": [
 "v2/app/g5-math/div6b.js"
@@ -5050,11 +5064,9 @@
 ]
 },
 "rules": {
-"at": "1aa59a321",
-"ok": false,
-"stale": [
-"v2/app/g7-words/ws10.js"
-]
+"at": "35fb0e447",
+"ok": true,
+"stale": []
 }
 },
 "g7-words/ws11": {
@@ -5068,8 +5080,8 @@
 "stale": []
 },
 "rules": {
-"at": "1aa59a321",
-"ok": false,
+"at": "35fb0e447",
+"ok": true,
 "stale": []
 }
 },
@@ -5084,8 +5096,8 @@
 "stale": []
 },
 "rules": {
-"at": "1aa59a321",
-"ok": false,
+"at": "35fb0e447",
+"ok": true,
 "stale": []
 }
 },
@@ -5100,8 +5112,8 @@
 "stale": []
 },
 "rules": {
-"at": "1aa59a321",
-"ok": false,
+"at": "35fb0e447",
+"ok": true,
 "stale": []
 }
 },
@@ -5113,11 +5125,13 @@
 "play": {
 "at": "5b6466479",
 "both": true,
-"stale": []
+"stale": [
+"v2/app/g7-words/ws14.js"
+]
 },
 "rules": {
-"at": "1aa59a321",
-"ok": false,
+"at": "35fb0e447",
+"ok": true,
 "stale": []
 }
 },
@@ -5534,8 +5548,8 @@
 "stale": []
 },
 "rules": {
-"at": "1aa59a321",
-"ok": false,
+"at": "35fb0e447",
+"ok": true,
 "stale": []
 }
 },
@@ -5550,8 +5564,8 @@
 "stale": []
 },
 "rules": {
-"at": "1aa59a321",
-"ok": false,
+"at": "35fb0e447",
+"ok": true,
 "stale": []
 }
 },
@@ -5563,11 +5577,13 @@
 "play": {
 "at": "5b6466479",
 "both": true,
-"stale": []
+"stale": [
+"v2/app/g8-words/ws11.js"
+]
 },
 "rules": {
-"at": "1aa59a321",
-"ok": false,
+"at": "35fb0e447",
+"ok": true,
 "stale": []
 }
 },
@@ -5582,8 +5598,8 @@
 "stale": []
 },
 "rules": {
-"at": "1aa59a321",
-"ok": false,
+"at": "35fb0e447",
+"ok": true,
 "stale": []
 }
 },
@@ -5600,11 +5616,9 @@
 ]
 },
 "rules": {
-"at": "1aa59a321",
-"ok": false,
-"stale": [
-"v2/app/g8-words/ws2.js"
-]
+"at": "35fb0e447",
+"ok": true,
+"stale": []
 }
 },
 "g8-words/ws3": {
@@ -5620,11 +5634,9 @@
 ]
 },
 "rules": {
-"at": "1aa59a321",
-"ok": false,
-"stale": [
-"v2/app/g8-words/ws3.js"
-]
+"at": "35fb0e447",
+"ok": true,
+"stale": []
 }
 },
 "g8-words/ws4": {
@@ -5638,8 +5650,8 @@
 "stale": []
 },
 "rules": {
-"at": "1aa59a321",
-"ok": false,
+"at": "35fb0e447",
+"ok": true,
 "stale": []
 }
 },
@@ -5654,8 +5666,8 @@
 "stale": []
 },
 "rules": {
-"at": "1aa59a321",
-"ok": false,
+"at": "35fb0e447",
+"ok": true,
 "stale": []
 }
 },
@@ -5667,11 +5679,13 @@
 "play": {
 "at": "5b6466479",
 "both": true,
-"stale": []
+"stale": [
+"v2/app/g8-words/ws6.js"
+]
 },
 "rules": {
-"at": "1aa59a321",
-"ok": false,
+"at": "35fb0e447",
+"ok": true,
 "stale": []
 }
 },
@@ -5686,8 +5700,8 @@
 "stale": []
 },
 "rules": {
-"at": "1aa59a321",
-"ok": false,
+"at": "35fb0e447",
+"ok": true,
 "stale": []
 }
 },
@@ -5704,11 +5718,9 @@
 ]
 },
 "rules": {
-"at": "1aa59a321",
-"ok": false,
-"stale": [
-"v2/app/g8-words/ws8.js"
-]
+"at": "35fb0e447",
+"ok": true,
+"stale": []
 }
 },
 "g8-words/ws9": {
@@ -5724,11 +5736,9 @@
 ]
 },
 "rules": {
-"at": "1aa59a321",
-"ok": false,
-"stale": [
-"v2/app/g8-words/ws9.js"
-]
+"at": "35fb0e447",
+"ok": true,
+"stale": []
 }
 },
 "geo1": {
@@ -10736,7 +10746,7 @@
 "stale": []
 },
 "rules": {
-"at": "152c4a73a",
+"at": "ef10cebc9",
 "ok": true,
 "stale": []
 }
@@ -10752,7 +10762,7 @@
 "stale": []
 },
 "rules": {
-"at": "e18aa6cd6",
+"at": "ef10cebc9",
 "ok": true,
 "stale": []
 }
@@ -10800,7 +10810,7 @@
 "stale": []
 },
 "rules": {
-"at": "152c4a73a",
+"at": "ef10cebc9",
 "ok": true,
 "stale": []
 }
@@ -10816,7 +10826,7 @@
 "stale": []
 },
 "rules": {
-"at": "152c4a73a",
+"at": "ef10cebc9",
 "ok": true,
 "stale": []
 }
@@ -10829,12 +10839,10 @@
 "play": {
 "at": "3beadb0e4",
 "both": true,
-"stale": [
-"v2/app/reading/r2-5.js"
-]
+"stale": []
 },
 "rules": {
-"at": "152c4a73a",
+"at": "ef10cebc9",
 "ok": true,
 "stale": []
 }
@@ -11122,7 +11130,7 @@
 "stale": []
 },
 "rules": {
-"at": "d7879606d",
+"at": "ef10cebc9",
 "ok": false,
 "stale": []
 }
@@ -11138,7 +11146,7 @@
 "stale": []
 },
 "rules": {
-"at": "fa9e787d5",
+"at": "ef10cebc9",
 "ok": true,
 "stale": []
 }
@@ -11154,7 +11162,7 @@
 "stale": []
 },
 "rules": {
-"at": "d7879606d",
+"at": "ef10cebc9",
 "ok": true,
 "stale": []
 }

@@ -141,17 +141,29 @@
   "id": "M3-VERIFY-L23-G3",
   "sn": "Math",
   "g": "3",
-  "m": "VERIFY (look)",
-  "n": 15,
+  "m": "VERIFY (checks)",
+  "n": 6,
   "ids": [
-   "g3-math/est1",
    "g3-math/est2",
    "g3-math/frac3a",
    "g3-math/frac3b",
    "g3-math/frac3c",
-   "g3-math/frac3d",
    "g3-math/frac3e",
-   "g3-math/word3",
+   "g3-math/word3"
+  ],
+  "owner": "L23-G3",
+  "rev": "COORD",
+  "due": "2026-12-26"
+ },
+ {
+  "id": "M3-VERIFY-L23-G3",
+  "sn": "Math",
+  "g": "3",
+  "m": "VERIFY (look)",
+  "n": 9,
+  "ids": [
+   "g3-math/est1",
+   "g3-math/frac3d",
    "g3-math/meas3a",
    "g3-math/pv10k",
    "g3-math/col3",
@@ -795,9 +807,10 @@
   "sn": "Word Study and Spelling",
   "g": "7",
   "m": "VERIFY (checks)",
-  "n": 1,
+  "n": 2,
   "ids": [
-   "g7-words/ws10"
+   "g7-words/ws10",
+   "g7-words/ws14"
   ],
   "owner": "WS78-REV",
   "rev": "COORD",
@@ -829,12 +842,11 @@
   "sn": "Word Study and Spelling",
   "g": "7",
   "m": "VERIFY (look)",
-  "n": 4,
+  "n": 3,
   "ids": [
    "g7-words/ws11",
    "g7-words/ws12",
-   "g7-words/ws13",
-   "g7-words/ws14"
+   "g7-words/ws13"
   ],
   "owner": "WS78-REV",
   "rev": "COORD",
@@ -845,12 +857,14 @@
   "sn": "Word Study and Spelling",
   "g": "8",
   "m": "VERIFY (checks)",
-  "n": 4,
+  "n": 6,
   "ids": [
    "g8-words/ws2",
    "g8-words/ws3",
+   "g8-words/ws6",
    "g8-words/ws8",
-   "g8-words/ws9"
+   "g8-words/ws9",
+   "g8-words/ws11"
   ],
   "owner": "WS78-REV",
   "rev": "COORD",
@@ -861,15 +875,13 @@
   "sn": "Word Study and Spelling",
   "g": "8",
   "m": "VERIFY (look)",
-  "n": 8,
+  "n": 6,
   "ids": [
    "g8-words/ws1",
    "g8-words/ws4",
    "g8-words/ws5",
-   "g8-words/ws6",
    "g8-words/ws7",
    "g8-words/ws10",
-   "g8-words/ws11",
    "g8-words/ws12"
   ],
   "owner": "WS78-REV",
@@ -1272,9 +1284,8 @@
   "sn": "Reading comprehension",
   "g": "2",
   "m": "VERIFY (checks)",
-  "n": 7,
+  "n": 6,
   "ids": [
-   "reading/r2-5",
    "reading/t0001",
    "reading/t0009",
    "reading/t0016",
@@ -1291,11 +1302,12 @@
   "sn": "Reading comprehension",
   "g": "2",
   "m": "VERIFY (look)",
-  "n": 4,
+  "n": 5,
   "ids": [
    "reading/r2-2",
    "reading/r2-3",
    "reading/t0044",
+   "reading/r2-5",
    "reading/t0044"
   ],
   "owner": "WS1-CONNEC",
