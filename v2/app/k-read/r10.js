@@ -3,7 +3,7 @@
 KRU({
 id: 'k-r10', rung: 'K-R10', kind: 'letter', scene: 'tooth', skill: "I can find the letter for the start of igloo.", builds: "K-R9: putting sounds together",
 game: { game: 'k-abc', skill: 'WS.GK.R10' },
-L: 'i', known: ["s","a","t","p"], words: ["sat","pat","tap","sap"],
+L: 'i', known: ["s","a","t","p"], words: ["sit","tip","pit","sat","tap","sip"],
 today: "Today: a <em>new letter</em>.", todayPic: ['i', 'igloo'],
 warm: function () { return __KR.build(); },
 done: { say: "I know a new letter!", home: "Find something that starts like igloo." }
