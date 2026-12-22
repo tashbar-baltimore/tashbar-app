@@ -1,0 +1,178 @@
+/* v2/app/stage/race-loop.js: THE SHARED RACE LOOP for 2.0 movement games (seat GFX-KIT; proof by COORD 2026-12-22, Meir 12:02 ET:
+   "a real normal racing game, not a quiz with effects"). Built on gfx-kit.js (quality, fx, props, labels, meter, calm); it adds what
+   the kit's lane steer() cannot do:
+     - CONTINUOUS steering: hold a side (keys or touch) and he slides across the road, any place, not three fixed slots;
+       bends push him outward, so he must steer through them; off the road (snow banks) slows him.
+     - SPEED he controls: Up / W faster, Down / S slower, Space jumps (over rocks). No timer runs on his thinking.
+     - A COURSE that changes: bends, dips and rises, and stretches with their own ground (o.segs[].theme), built once.
+     - RIVALS (sprites from art/) he can pass and who can pass him; ROCKS to dodge or jump; ICE strips on the inside of
+       some bends: a shortcut that is faster, next to the rocks.
+     - DECISION GATES: the game gives a question card and 2-3 choices; the card shows far before the gate (about 9 s at
+       cruising speed; braking gives more), each choice is a span across the road at a fixed place; the span he passes
+       through is his answer. A neutral ring marks the span he is lined up with (it never shows the answer).
+       Right: a boost (he really goes faster and passes rivals). Wrong: a skid, the right span lights, the game's
+       short "why" shows; the game decides what comes back later (a fresh item).
+   The game owns the skill: right or wrong is only the game's judge (o.pick). Code adds only movement, light and sparks;
+   every person and thing seen is library art (RULES 17). Calm (reduced motion) turns off shake and FOV punch. */
+import GFX from './gfx-kit.js';
+import { GLTFLoader } from '../lib/GLTFLoader.js';
+const THREE = GFX.THREE, { clamp, lerp, ease, calm } = GFX;
+const DZ = 2, ROAD = 6.2, SPANS = [-3.7, 0, 3.7];
+
+/* the course: heading h turns by seg.curve per unit; height follows seg.hill; samples every DZ units */
+export function course(segs) {
+  const X = [0], Y = [0], H = [0], T = [segs[0].theme], C = [0], ICE = [0];
+  let h = 0, x = 0, y = 0;
+  segs.forEach((g) => { for (let s = 0; s < g.len; s += DZ) {
+    h = clamp(h + (g.curve || 0) * DZ, -0.55, 0.55); if (!g.curve) h *= 0.985;
+    x += Math.sin(h) * DZ; y += (g.hill || 0) * DZ; X.push(x); Y.push(y); H.push(h); T.push(g.theme); C.push(g.curve || 0); ICE.push(g.ice ? Math.sign(g.curve || 1) : 0); } });
+  const n = X.length;
+  const at = (s) => { const f = clamp(s / DZ, 0, n - 1.001), i = f | 0, k = f - i;
+    return { x: lerp(X[i], X[i + 1], k), y: lerp(Y[i], Y[i + 1], k), z: -s, h: lerp(H[i], H[i + 1], k), curve: C[i], ice: ICE[i], theme: T[i] }; };
+  return { n, len: (n - 1) * DZ, at, X, Y, H, T, ICE };
+}
+
+/* a world point from a place along the course and a sideways offset */
+function pt(c, s, off, up = 0) { const a = c.at(s); return new THREE.Vector3(a.x + Math.cos(a.h) * off, a.y + up, -s + Math.sin(a.h) * off); }
+
+export function race(o) {
+  const box = o.box, canvas = o.canvas, segs = o.segs, C = course(segs);
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(58, 1, 0.1, 900);
+  scene.fog = new THREE.Fog(0xdbe9f2, 60, 300); scene.background = new THREE.Color(0x6a9ad8);
+  const Q = GFX.quality(renderer, { key: o.key || 'race' }), M = GFX.meter(), F = GFX.fx(scene, camera, Q), L = GFX.labels(camera, box, { minPx: 52 });
+  scene.add(new THREE.HemisphereLight(0xeef6ff, 0x8aa0b0, 1.35));
+  const sun = new THREE.DirectionalLight(0xfff4e0, 2.0); sun.position.set(30, 50, 20); scene.add(sun, sun.target);
+  const TL = new THREE.TextureLoader();
+  const tex = (u, r) => { const t = TL.load(u); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 4; if (r) t.repeat.set(r[0], r[1]); return t; };
+  /* the ground and the road: one ribbon per stretch of the same theme (its own picture), built once */
+  const TH = o.themes;   /* theme -> { ground: '/pics/..', road: '/pics/..', fog: 0x.., sky: 0x.., pano: '/pics/..' } */
+  function ribbon(i0, i1, half, lift, url, uvx, uvz) {
+    const cols = 2, rows = i1 - i0, pos = [], uv = [], idx = [];
+    for (let i = i0; i <= i1; i++) { const h = C.H[i], cx = C.X[i], cy = C.Y[i], z = -i * DZ;
+      for (let j = 0; j <= cols; j++) { const off = -half + (2 * half * j) / cols; pos.push(cx + Math.cos(h) * off, cy + lift - (j === 1 ? 0 : (half > 20 ? 1.2 : 0)), z + Math.sin(h) * off); uv.push((j / cols) * uvx, (i * DZ) / uvz); } }
+    for (let r = 0; r < rows; r++) for (let j = 0; j < cols; j++) { const a = r * (cols + 1) + j, b = a + cols + 1; idx.push(a, b, a + 1, b, b + 1, a + 1); }
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx); g.computeVertexNormals();
+    const m = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ map: tex(url), roughness: 0.95, side: THREE.DoubleSide })); scene.add(m); return m; }
+  let i0 = 0;
+  for (let i = 1; i < C.n; i++) if (i === C.n - 1 || C.T[i] !== C.T[i0]) { const t = TH[C.T[i0]], e = Math.min(C.n - 1, i + 1);
+    ribbon(i0, e, 90, -0.05, t.ground, 12, 24); ribbon(i0, e, ROAD + 0.6, 0.02, t.road, 4, 5); i0 = i; }
+  /* ice strips: the shortcut on the inside of a bend */
+  for (let i = 1; i < C.n; i++) if (C.ICE[i] && !C.ICE[i - 1]) { let e = i; while (e < C.n - 1 && C.ICE[e]) e++;
+    const side = -C.ICE[i], g = []; for (let k = i; k <= e; k++) g.push(k);
+    const pos = [], uv = [], idx = []; g.forEach((k, r) => { const h = C.H[k]; [side * (ROAD - 2.4), side * (ROAD - 0.2)].forEach((off, j) => { pos.push(C.X[k] + Math.cos(h) * off, C.Y[k] + 0.05, -k * DZ + Math.sin(h) * off); uv.push(j, k * DZ / 6); }); if (r) { const a = (r - 1) * 2; idx.push(a, a + 2, a + 1, a + 2, a + 3, a + 1); } });
+    const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); geo.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); geo.setIndex(idx); geo.computeVertexNormals();
+    scene.add(new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ map: tex(o.ice || '/pics/game-tex-ice.webp'), roughness: 0.25, metalness: 0.1, side: THREE.DoubleSide }))); i = e; }
+  /* the sky picture all round */
+  const pano = new THREE.Mesh(new THREE.CylinderGeometry(600, 600, 760, 48, 1, true), new THREE.MeshBasicMaterial({ map: tex(TH[segs[0].theme].pano, [3, 1]), side: THREE.BackSide, fog: false }));
+  pano.position.y = 250; scene.add(pano);
+
+  /* the racer and the rivals: painted sprites from art/ (o.racer: back/left/right/air; o.rivals: [{ name, pic, pace }]) */
+  const RT = {}; Object.keys(o.racer).forEach((k) => { RT[k] = tex(o.racer[k]); });
+  const me = new THREE.Sprite(new THREE.SpriteMaterial({ map: RT.back })); me.center.set(0.5, 0); me.scale.set(1.75, 2.33, 1); scene.add(me);
+  const rivals = (o.rivals || []).map((r, i) => { const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex(r.pic) })); sp.center.set(0.5, 0); sp.scale.set(1.65, 2.2, 1); scene.add(sp);
+    const tag = document.createElement('div'); tag.className = 'rl-tag'; tag.textContent = r.name; const pin = L.pin(tag, new THREE.Vector3(), { scale: false });
+    return { ...r, sp, pin, s: 10 + i * 6, off: [-3, 3, 0][i % 3], v: 0, want: [-3, 3, 0][i % 3] }; });
+
+  /* props: library models, instanced; rocks on the road are placed by the game's course (o.rocks: [s, off]) */
+  const loader = new GLTFLoader(), P = { s: 0, off: 0, v: 0, vo: 0, y: 0, vy: 0, air: false, boost: 0, skid: 0, lean: 0, place: 1, done: false, t: 0, hits: 0, ice: 0 };
+  const ROCKS = (o.rocks || []).map(([s, off]) => ({ s, off, hit: false }));
+  const load = (u) => new Promise((ok) => loader.load(u, (g) => ok(g.scene), undefined, () => ok(null)));
+  Promise.all([load(o.tree || '/models/game-pine-snow-2.glb'), load(o.tree2 || '/models/game-pine-2.glb'), load('/models/game-rock-2.glb'), load(o.gateModel || '/models/game-gate.glb')]).then(([t1, t2, rk, gm]) => {
+    const trees = [t1, t2].map((m) => m && GFX.propsFromModel(scene, m, 160, Q)), cnt = [0, 0];
+    for (let s = 20; s < C.len; s += 9) { const a = C.at(s), k = a.theme === (o.lowTheme || 'meadow') || a.theme === 'village' ? 1 : 0, tr = trees[k]; if (!tr || cnt[k] >= 160) continue;
+      [-1, 1].forEach((side) => { if (cnt[k] >= 160) return; const off = side * (ROAD + 3 + ((s * 7.31) % 1) * 14), p = pt(C, s, off); tr.place(cnt[k]++, p.x, p.y - 0.6, p.z, s, 0.9 + ((s * 3.7) % 1) * 0.8); }); }
+    if (rk) { const R = GFX.propsFromModel(scene, rk, Math.max(1, ROCKS.length), Q); ROCKS.forEach((r, i) => { const p = pt(C, r.s, r.off); R.place(i, p.x, p.y, p.z, r.s, 1.5); }); }
+    if (gm) { const b = new THREE.Box3().setFromObject(gm), w = b.max.x - b.min.x || 1; G.model = gm; G.k = 3.1 / w; G.ready = true; G.list.forEach(addArches); }
+  });
+
+  /* decision gates (o.gates: [s, ...]); o.ask(i) -> { card, items: [{ v }] } ; o.pick(i, item, k) -> { ok, why } */
+  const G = { list: [], ready: false, model: null, k: 1, cur: null };
+  (o.gates || []).forEach((s, i) => G.list.push({ s, i, q: null, pins: [], arches: [] }));
+  function addArches(g) { if (!g.q || g.arches.length || !G.model) return; g.q.items.forEach((it, k) => { const m = G.model.clone(), p = pt(C, g.s, SPANS[k]); m.position.copy(p); m.rotation.y = C.at(g.s).h; m.scale.setScalar(G.k); scene.add(m); g.arches.push(m); }); }
+  function open(g) { g.q = o.ask(g.i); if (!g.q) return; g.q.items.forEach((it, k) => { const el = document.createElement('div'); el.className = 'gfx-plaque rl-plaque'; el.textContent = it.v;
+      g.pins.push(L.pin(el, pt(C, g.s, SPANS[k], 3.4), { row: 'g' + g.i, minPx: o.minPx || 54 })); }); addArches(g); G.cur = g; if (o.onCard) o.onCard(g.q, g.i); }
+  function cross(g) { const k = SPANS.reduce((b, x, j) => (Math.abs(x - P.off) < Math.abs(SPANS[b] - P.off) ? j : b), 0), item = g.q.items[k];
+    const r = o.pick(g.i, item, k, g.pins[k].el) || {}; g.done = true; const at = pt(C, g.s, SPANS[k], 1);
+    if (r.ok) { P.boost = 1.4; F.sparks(at, 26); if (!calm()) F.fireworks && (P.streak = (P.streak || 0) + 1) % 3 === 0 && F.fireworks(pt(C, g.s + 30, 0, 2), 2); g.pins[k].el.classList.add('gfx-right'); }
+    else { P.skid = 1.0; P.v *= 0.55; P.streak = 0; F.spray && F.spray(at, -1, 18); cam.shake(0.35); const rk = g.q.items.findIndex((x) => x.right); if (rk >= 0) g.pins[rk].el.classList.add('gfx-right'); g.pins[k].el.classList.add('rl-miss'); }
+    if (o.onResult) o.onResult(g.i, r);
+    setTimeout(() => { g.pins.forEach((p) => L.drop(p)); }, 2600); }
+
+  /* input: held keys and held touch; steering is continuous */
+  const held = { l: 0, r: 0, up: 0, dn: 0 }; let touchU = 0, paused = false;
+  const kd = (e, on) => { const k = e.key; if (/INPUT|TEXTAREA/.test((document.activeElement || {}).tagName || '')) return;
+    if (k === 'ArrowLeft' || k === 'a' || k === 'A') held.l = on; else if (k === 'ArrowRight' || k === 'd' || k === 'D') held.r = on;
+    else if (k === 'ArrowUp' || k === 'w' || k === 'W') held.up = on; else if (k === 'ArrowDown' || k === 's' || k === 'S') held.dn = on;
+    else if (k === ' ' && on) jump(); else return; e.preventDefault(); };
+  addEventListener('keydown', (e) => kd(e, 1)); addEventListener('keyup', (e) => kd(e, 0));
+  const pdown = (e) => { if (e.target !== canvas) return; const r = canvas.getBoundingClientRect(), fx = (e.clientX - r.left) / r.width; touchU = fx < 0.4 ? -1 : fx > 0.6 ? 1 : 0; if (!touchU) jump(); };
+  canvas.addEventListener('pointerdown', pdown); addEventListener('pointerup', () => { touchU = 0; }); addEventListener('pointercancel', () => { touchU = 0; }); canvas.style.touchAction = 'none';
+  function jump() { if (P.air || P.done) return; P.air = true; P.vy = 8.5; }
+
+  const cam = { pos: new THREE.Vector3(), aim: new THREE.Vector3(), first: true, shakeK: 0, fov: 58, shake(k) { if (!calm()) this.shakeK = Math.max(this.shakeK, k); } };
+  function resize() { const w = box.clientWidth, h = box.clientHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); F.viewHeight && F.viewHeight(h); }
+  addEventListener('resize', resize); resize();
+  const CRUISE = o.cruise || 17, FAST = 25, SLOW = 8;
+  let lastTheme = null, stepT = 0;
+  const api = { P, C, G, M, Q, paused: false, steerU: () => clamp((held.r - held.l) + touchU, -1, 1),
+    pause(on) { paused = on; }, place: () => P.place, scene, camera, renderer };
+
+  function frame(now) {
+    const dt = M.tick(now); Q.tick && Q.tick(dt);
+    if (!paused && !P.done) step(dt);
+    draw(dt); L.update(); F.tick(dt); renderer.render(scene, camera); requestAnimationFrame(frame);
+  }
+  function step(dt) {
+    P.t += dt; const u = api.steerU(), a = C.at(P.s);
+    /* speed: cruise, faster or slower by his hand; a boost after a right answer; a skid after a wrong one; the snow bank slows */
+    let want = held.up ? FAST : held.dn ? SLOW : (o.cruiseNow ? o.cruiseNow() : CRUISE);
+    const offRoad = Math.abs(P.off) > ROAD, onIce = a.ice && Math.sign(-a.ice) === Math.sign(P.off) && Math.abs(P.off) > ROAD - 2.6;
+    if (offRoad) want = Math.min(want, 9); if (onIce) want += 7; P.ice = onIce ? 1 : 0;
+    P.boost = Math.max(0, P.boost - dt * 0.6); P.skid = Math.max(0, P.skid - dt);
+    want += P.boost * 10; if (P.skid > 0) want = Math.min(want, 6);
+    P.v += (want - P.v) * ease(P.v < want ? 1.6 : 2.6, dt);
+    /* steering: he slides where he holds; a bend pushes him outward (he must steer through it) */
+    P.vo += (u * 9 - P.vo) * ease(9, dt);
+    const push = a.curve * P.v * P.v * 0.55;
+    P.off = clamp(P.off + (P.vo - push) * dt, -ROAD - 4, ROAD + 4);
+    P.lean = lerp(P.lean, clamp(u - push * 0.12, -1, 1), ease(8, dt));
+    if (P.air) { P.y += P.vy * dt; P.vy -= 24 * dt; if (P.y <= 0) { P.y = 0; P.air = false; F.spray && F.spray(pt(C, P.s, P.off), 1, 10); } }
+    const s0 = P.s; P.s += P.v * dt;
+    /* rocks: jump them or go round */
+    ROCKS.forEach((r) => { if (!r.hit && s0 < r.s && P.s >= r.s && Math.abs(r.off - P.off) < 1.3 && P.y < 0.6) { r.hit = true; P.hits++; P.v *= 0.4; P.skid = 0.6; cam.shake(0.45); F.sparks(pt(C, r.s, r.off, 0.5), 14, 0xbfbfbf); if (o.onBump) o.onBump(); } });
+    /* gates: the card opens far ahead; the span he passes through is his answer */
+    G.list.forEach((g) => { if (!g.q && !g.done && P.s > g.s - (o.ahead || 160)) open(g); if (g.q && !g.done && s0 < g.s && P.s >= g.s) cross(g); });
+    G.list.forEach((g) => { if (g.q && !g.done) { const k = SPANS.reduce((b, x, j) => (Math.abs(x - P.off) < Math.abs(SPANS[b] - P.off) ? j : b), 0); g.pins.forEach((p, j) => p.el.classList.toggle('rl-near', j === k && P.s > g.s - 70)); } });
+    /* rivals: steady pace, they steer to their own line and round rocks; he can pass them */
+    rivals.forEach((r) => { const ra = C.at(r.s); r.v += ((o.cruise || 17) * r.pace * (1 + 0.05 * Math.sin(P.t * 0.7 + r.s * 0.01)) - r.v) * ease(1.2, dt);
+      const rock = ROCKS.find((x) => x.s > r.s && x.s - r.s < 25 && Math.abs(x.off - r.off) < 1.6); if (rock) r.want = rock.off > 0 ? rock.off - 2.6 : rock.off + 2.6; else if (Math.random() < dt * 0.15) r.want = [-3, 0, 3][(Math.random() * 3) | 0];
+      r.off += (r.want - r.off) * ease(1.5, dt) - ra.curve * r.v * r.v * 0.02 * dt; r.s = Math.min(C.len - 1, r.s + r.v * dt); });
+    P.place = 1 + rivals.filter((r) => r.s > P.s).length;
+    const th = a.theme; if (th !== lastTheme) { lastTheme = th; const t = TH[th]; scene.fog.color.setHex(t.fog || 0xdbe9f2); scene.background.setHex(t.sky || 0x6a9ad8); if (o.onTheme) o.onTheme(th); }
+    if (P.s >= C.len - 4) { P.done = true; if (o.onFinish) o.onFinish({ place: P.place, time: P.t, hits: P.hits }); }
+    /* the snow (or dust) he throws up when he turns hard or brakes */
+    stepT -= dt; if (stepT <= 0 && !P.air && (Math.abs(u) > 0.5 || held.dn) && F.spray) { stepT = 0.08; F.spray(pt(C, P.s, P.off), -Math.sign(u || 1), 5); }
+  }
+  function draw(dt) {
+    const a = C.at(P.s), p = pt(C, P.s, P.off, P.y); me.position.copy(p);
+    me.material.map = P.air ? (RT.air || RT.back) : P.lean < -0.35 ? (RT.left || RT.back) : P.lean > 0.35 ? (RT.right || RT.back) : RT.back;
+    rivals.forEach((r) => { const q = pt(C, r.s, r.off); r.sp.position.copy(q); r.pin.at.copy(q).add(new THREE.Vector3(0, 2.3, 0)); });
+    /* the camera: behind him along the course's heading, a little lower and wider when fast, leaning into a turn */
+    const hh = a.h, back = 7.2 - Math.min(1.5, P.boost), up = 3.1, port = camera.aspect < 0.9;
+    const bk = back + (port ? 2.4 : 0);   /* forward along the course is (sin h, 0, -cos h): the camera sits bk behind that */
+    const want = new THREE.Vector3(p.x - Math.sin(hh) * bk, a.y + up + (port ? 1 : 0) + P.y * 0.35, p.z + Math.cos(hh) * bk);
+    const ahead = C.at(P.s + 14), aim = new THREE.Vector3(ahead.x + Math.cos(ahead.h) * P.off * 0.6, ahead.y + 1.2, -(P.s + 14) + Math.sin(ahead.h) * P.off * 0.6);
+    if (cam.first || calm()) { cam.pos.copy(want); cam.aim.copy(aim); cam.first = false; } else { cam.pos.lerp(want, ease(8, dt)); cam.aim.lerp(aim, ease(10, dt)); }
+    camera.position.copy(cam.pos); if (cam.shakeK > 0) { cam.shakeK = Math.max(0, cam.shakeK - dt * 1.8); camera.position.x += (Math.random() - 0.5) * cam.shakeK * 0.5; camera.position.y += (Math.random() - 0.5) * cam.shakeK * 0.5; }
+    camera.lookAt(cam.aim); if (!calm()) camera.rotateZ(-P.lean * 0.04);
+    const fw = calm() ? 58 : 56 + clamp((P.v - 12) * 0.6, 0, 14); cam.fov = lerp(cam.fov, port ? fw + 14 : fw, ease(3, dt)); camera.fov = cam.fov; camera.updateProjectionMatrix();
+    pano.position.x = camera.position.x; pano.position.z = camera.position.z;
+    sun.position.set(p.x + 30, p.y + 50, p.z + 20); sun.target.position.copy(p);
+  }
+  requestAnimationFrame(frame);
+  window.__race = api;
+  return api;
+}
+export default { race, course };
