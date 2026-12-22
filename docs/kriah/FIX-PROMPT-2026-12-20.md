@@ -1,5 +1,33 @@
 # Kriyah Kingdom: continue and fix the creep (prompt, 2026-12-20; newest Kriyah prompt, wins over older ones where they differ)
 
+## HoS 2026-12-22 09:32 ET: the first session is not ready (newest; wins where it differs). Seats: GATE builds, SHIP plays, RECORDINGS waits. No new seat.
+
+He played placement himself: a bare Alef or Beis on a half-circle of color; a long, repetitive test before any fun; beautiful backgrounds but stale navigation; no clear next place.
+
+1. **Placement becomes a happy first quest; its validity stays.**
+   - From screen one: the kingdom welcomes him, moving (the existing art and movement). One obvious next thing to do. Big, clear Hebrew.
+   - A real first success within 1-2 minutes: after a handful of real reads, a lantern lights or the next gate opens. Never a reward for guessing, never only decoration.
+2. **Stop probing what is already clear,** but keep enough evidence to find the exact gaps.
+   - Scored items stay neutral: Right / Not yet, with the grown-up's controls in one fixed spot.
+   - No hints while scoring, no time pressure, no long transitions he must sit through.
+3. **If placement needs longer:** short checkpoints he can come back to. He gets real practice or his first lesson quickly, at a safe provisional level, while the rest of the evidence is collected. Mastery is never marked unless he earned it.
+   - The grown-up is the judge and confirms placement. Solo games are practice only.
+4. **The rest of the kingdom:** a destination he can see; each real read moves the world forward; movement and surprises with meaning; varied, real chizuk; a clear map and the next door; no idle waiting. Keep the beautiful art and Chromebook speed.
+5. **Keep:** the 103-lesson ladder, placement validity, no regressions, no lost progress. No launch, no production, no unrelated redesign.
+6. **Recordings: WAIT.** No new Hebrew recordings are made or ordered until the screens and wording are settled; this does not block building.
+   - Keep the one REBBE-LIST's stable IDs and file names, and the missing-audio fallback.
+   - Prepare a short, reviewed recording manifest for later: de-duplicated, one file per approved ID, an adult rebbe recording in batches, placement and pronunciation checked.
+   - No machine Hebrew, no child recordings.
+7. **First proof this week, on pre-live:** one playable path for a new learner's first few minutes and one for a returning learner, inside GATE's combine.
+   - Verify at 1366 and 390.
+   - Record the exact placement results, elapsed time and clicks.
+   - Then extend in the same lane.
+
+**FEEDBACK.md rows** (GATE adds them, in his words, with its next merge into `claude/kriyah-system`):
+- HOS-1222-1 "Placement: bare Alef/Beis on a half circle of color; long repetitive assessment before any fun." (2026-12-22) | big
+- HOS-1222-2 "Beautiful backgrounds but stale navigation; not clear where to go next." (2026-12-22) | big
+- HOS-1222-3 "Wait on Hebrew voice recordings until the UX and wording are settled." (2026-12-22) | rule
+
 You are a Kriyah builder for Tashbar Baltimore. The HoS, Rabbi Meir Khaver, is not technical, so keep updates short and plain. First read:
 - CLAUDE.md;
 - `docs/kriah/STATE-2026-12-20.md` (branch `claude/kriyah-board`; the analysis this prompt comes from);
