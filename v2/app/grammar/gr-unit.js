@@ -125,7 +125,7 @@
       PV.show(sc, STAGE.say(t.title) + (t.vs ? '<div class="hpair"><div class="hpc"><p class="gsent"><span class="hpn">1</span>' + t.vs + '</p></div><div class="hpvs" aria-hidden="true">⇄</div><div class="hpc"><p class="gsent"><span class="hpn">2</span>' + gs + '</p></div></div>' : '<p class="gsent">' + gs + '</p>') + '<ul class="steps">' + t.steps.map(function (s) { return '<li>' + s[0] + '</li>'; }).join('') + '</ul>');
       var more = function () { var s = t.steps[k]; (s[1] || []).forEach(function (j) { var g = PV.$$('.gw')[j]; if (g) g.classList.add(s[2] || 'hA'); });
         var li = PV.$$('.steps li')[k]; if (li) { li.classList.add('on'); STAGE.speak(li.innerHTML); } k++;
-        if (k < t.steps.length) PV.next('Show me', more); else { var ul = PV.$$('.steps')[0]; if (ul) ul.insertAdjacentHTML('afterend', '<div class="hpoint"><span>The point</span>' + t.end + '</div>'); else PV.fb('ok', t.end, false); PV.next(); var nb = document.getElementById('next'); if (nb && nb.scrollIntoView) nb.scrollIntoView({ block: 'nearest' }); } };   /* rule 14: the point in its own box */
+        if (k < t.steps.length) PV.next('Show me', more); else { var ul = PV.$$('.steps')[0]; if (ul && LEAN) { ul.insertAdjacentHTML('beforeend', '<li class="on"><b>' + t.end + '</b></li>'); STAGE.speak(t.end); } else if (ul) ul.insertAdjacentHTML('afterend', '<div class="hpoint"><span>The point</span>' + t.end + '</div>'); else PV.fb('ok', t.end, false); PV.next(); var nb = document.getElementById('next'); if (nb && nb.scrollIntoView) nb.scrollIntoView({ block: 'nearest' }); } };   /* rule 14: the point in its own box */
       PV.next('Show me', more);
     } }); });
     C.we.forEach(function (it, i) { S.push({ id: 'we' + (i + 1), sec: 'together', label: it.kind === 'who' ? 'Together · Who\'s right?' : 'Together', run: function (sc) {
@@ -157,14 +157,29 @@
       PV.show(sc, STAGE.say('Now the <em>check</em>. No hints.') + '<p style="font-size:22px">6 questions. Get 5 right to pass.</p>');
       PV.next('Start', function () { PV.check(sc, checkSet, function (st) { stars = st; PV.go(); }); });
     } });
+    /* TEACH, PRACTICE, DEEPEN 1b (HoS 2026-12-20: "just simply teaching ... no busy work and empty slides"; CLAUDE.md; Word Study's LEAN):
+       a lesson with a scene whose game level is there (games/half.js MAP) only teaches and checks: Today, the warm-ups, Watch me and
+       Together, a try of 6 on the scene (two from each practice level), the check. No pair box, no "The point", no big moment, no What went
+       wrong, no mixed review: the game practices and deepens. C.lean = false keeps the long shape. */
+    var LEAN = (function () { if (!SCN || C.lean === false || !window.HALF || !HALF.map) return false;
+      var m = location.pathname.match(/([a-z0-9-]+\/[a-z0-9-]+)\.html$/), h = m && HALF.map[m[1]]; return !!(h && HALF.games && HALF.games[h.game] && HALF.games[h.game].back !== false); })();
+    if (LEAN) {
+      var byId = function (id) { return S.filter(function (x) { return x.id === id; })[0]; }, N = [], we = S.filter(function (x) { return /^we\d/.test(x.id); }), th = S.filter(function (x) { return /^teach\d/.test(x.id); });
+      N.push({ id: 'hook', sec: 'warm', label: 'Today', run: function (sc) { PV.show(sc, STAGE.say(C.today || C.hook.title)); PV.next('Let\'s start'); } });
+      N = N.concat(S.filter(function (x) { return /^review/.test(x.id); }).slice(0, 2));
+      th.forEach(function (t, i) { N.push(t); if (we[i]) N.push(we[i]); }); N = N.concat(we.slice(th.length));   /* each Watch me, then its Together */
+      var TRY = [0, 1, 2].map(function (j) { return { name: 'Try it', n: 2, gen: function () { return onScene(L[j]()); } }; });
+      N.push({ id: 'practice', sec: 'practice', label: 'Try it', run: function (sc) { PV.ladder(sc, TRY, PV.go); } });
+      N.push(byId('check')); S = N;
+    }
     S.push({ id: 'done', sec: 'done', label: 'Done', run: function (sc) {
       home();
       PV.show(sc, STAGE.say(C.done.say) + '<div class="donepic">' + (SCN ? '<div class="pv-scene solo donesc"><img class="pv-scene-bg" src="' + SCN.pic + '" alt="' + SCN.alt + '"><div class="pv-grow" aria-hidden="true">' + PV.growHtml() + '</div></div>' : '<img src="' + C.done.pic + '" alt="' + C.done.alt + '">') + '<div>' + STAGE.finish(stars) + '</div></div>' +
-        '<p style="font-size:20px;text-align:center;margin:0 0 8px"><b>' + C.done.made + '</b></p><div class="product">' +
+        (LEAN ? '' : '<p style="font-size:20px;text-align:center;margin:0 0 8px"><b>' + C.done.made + '</b></p><div class="product">' +
         PV.log.product.map(function (o) { return '<div class="slip">' + (o.from ? '<s>' + o.from + '</s>' : '') + '<b>' + o.to + '</b></div>'; }).join('') + '</div>' +
-        '<div class="home">🏠 <b>At home:</b> ' + C.done.home + '</div>');
+        '<div class="home">🏠 <b>At home:</b> ' + C.done.home + '</div>'));
       window.__pv.done = true;
     } });
-    window.addEventListener('DOMContentLoaded', function () { PV.run({ id: C.id, shufPicks: C.shufPicks !== false, scene: SCN || undefined, skill: C.skill, builds: C.builds, game: C.game, grower: C.grower || { label: 'Sentence wall', slots: 40 }, photos: C.photos || [], guide: C.guide, screens: S }); });
+    window.addEventListener('DOMContentLoaded', function () { PV.run({ id: C.id, lean: LEAN, shufPicks: C.shufPicks !== false, scene: SCN || undefined, skill: C.skill, builds: C.builds, game: C.game, grower: C.grower || { label: 'Sentence wall', slots: 40 }, photos: C.photos || [], guide: C.guide, screens: S }); });
   };
 })();

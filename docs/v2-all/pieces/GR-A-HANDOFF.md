@@ -27,7 +27,8 @@ Seat GR-A, session_01XZmJ1esC8PRGMFVcPzDzCV, branch `claude/core-gr-a`. Board ro
 - No `look.why` excuse anywhere.
 
 ## Open problems
-- none yet
+- **Review 1** (`docs/v2-gallery/reviews/grammar-scene-gr-a-rev1.json`, fresh reviewer, 2026-12-22): all answers right; all five samples FAILED feel (2-3) and words (1: "Put it on the note." with no note). Fixed in 847e650: the note is real art on the picture; a sentence is written on the note and he fixes it there (takes the old line off and puts the right one in, the "fix" kind of the engine); a gap stays a gap on the note; a word answer goes on the note beside its sentence; big moment no longer shows the lines twice and its fixed lines are on the note; g3-39 oops and g4-12 step 4 lines. **A second fresh review is needed** before anything is called done.
+- Not fixed yet (from review 1): (a) the note's place on each picture (`C.scene.at`) is one default (x50 y80 w78); on some pictures it covers a story detail (g3-39 empty cupcake spot, g2-5 cat). Set per lesson where it matters. (b) Tap items (findall) are not on the picture (engine has no `at` for findall; no engine change on this seat). (c) Runs of the same screen in a ladder (g2-5 L2 six taps, g6-29 L1 seven gap picks) are lesson data. (d) **TEACH-PRACTICE-DEEPEN 1b:** lessons with a game level still run the 12-15 practice, the big moment and mixed review; the rule says a short try of about 6 and no mixed review. That is a shape change for every grammar lesson (Word Study has it as LEAN); not started: decide with COORD/CORE before Monday. (e) g5-35..39 have 10 check items, so set B has 4 under "6 questions" (GR-B's Level 5 fixes).
 
 ## Checks
 - `node docs/v2-all/program/mistakes.js grammar`
