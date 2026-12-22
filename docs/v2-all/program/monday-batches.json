@@ -242,26 +242,10 @@
   "sn": "Math",
   "g": "4",
   "m": "VERIFY (look)",
-  "n": 18,
+  "n": 2,
   "ids": [
-   "g4-math/pv5a",
-   "g4-math/pv5b",
    "g4-math/pv5c",
-   "g4-math/pv5d",
-   "g4-math/fact12",
-   "g4-math/expr5",
-   "g4-math/cmp5",
-   "g4-math/word5",
-   "g4-math/fact5",
-   "g4-math/ang5",
-   "g4-math/efr5",
-   "g4-math/mix5",
-   "g4-math/afr5",
-   "g4-math/dec5",
-   "g4-math/unit5",
-   "g4-math/area5",
-   "g4-math/plot5",
-   "g4-math/neg5"
+   "g4-math/ang5"
   ],
   "owner": "M4-VER",
   "rev": "COORD",
@@ -272,19 +256,9 @@
   "sn": "Math",
   "g": "4",
   "m": "VERIFY (look)",
-  "n": 11,
+  "n": 1,
   "ids": [
-   "g4-math/add5",
-   "g4-math/sub5",
-   "g4-math/mul5b",
-   "g4-math/mul5a",
-   "g4-math/mul5c",
-   "g4-math/div5a",
-   "g4-math/div5b",
-   "g5-math/div6b",
-   "g4-math/shp5",
-   "g4-math/adec5",
-   "g4-math/grid5"
+   "g4-math/div5b"
   ],
   "owner": "G4-FIX",
   "rev": "COORD",
@@ -295,37 +269,12 @@
   "sn": "Math",
   "g": "5",
   "m": "VERIFY (look)",
-  "n": 13,
+  "n": 1,
   "ids": [
-   "g5-math/pv6a",
-   "g5-math/mul6",
-   "g5-math/div6a",
-   "g5-math/ord6",
-   "g5-math/expr6",
-   "g5-math/eq6",
-   "g5-math/ufr6",
-   "g5-math/mfr6",
-   "g5-math/dfr6",
-   "g5-math/mdec6",
-   "g5-math/vol6",
-   "g5-math/cgrid6",
-   "g5-math/conv6"
+   "g5-math/ufr6"
   ],
   "owner": "L68-REST",
   "rev": "L-45-MEAS",
-  "due": "2026-12-27"
- },
- {
-  "id": "M5-VERIFY-G4-FIX",
-  "sn": "Math",
-  "g": "5",
-  "m": "VERIFY (look)",
-  "n": 1,
-  "ids": [
-   "g5-math/div6b"
-  ],
-  "owner": "G4-FIX",
-  "rev": "COORD",
   "due": "2026-12-27"
  },
  {
@@ -386,18 +335,9 @@
   "sn": "Math",
   "g": "7",
   "m": "VERIFY (look)",
-  "n": 10,
+  "n": 1,
   "ids": [
-   "g7-math/rat8a",
-   "g7-math/rat8b",
-   "g7-math/simp8",
-   "g7-math/eq8",
-   "g7-math/story8",
-   "g7-math/ineq8",
-   "g7-math/prop8",
-   "g7-math/scale8",
-   "g7-math/pct8",
-   "g7-math/int8"
+   "g7-math/scale8"
   ],
   "owner": "L68-REST",
   "rev": "L-45-MEAS",
@@ -408,9 +348,8 @@
   "sn": "Math",
   "g": "7",
   "m": "VERIFY (look)",
-  "n": 3,
+  "n": 2,
   "ids": [
-   "g7-math/dec8",
    "g7-math/circ8",
    "g7-math/geo8"
   ],
