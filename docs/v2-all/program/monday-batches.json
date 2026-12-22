@@ -821,7 +821,7 @@
    "grammar/g2-32",
    "grammar/g2-33"
   ],
-  "owner": "MON-GR",
+  "owner": "GR-FIX",
   "rev": "WS4",
   "due": "2026-12-25"
  },
@@ -905,7 +905,7 @@
    "grammar/g3-71",
    "grammar/g3-72"
   ],
-  "owner": "MON-GR",
+  "owner": "GR-FIX",
   "rev": "WS4",
   "due": "2026-12-25"
  },
@@ -957,7 +957,7 @@
    "grammar/g4-40",
    "grammar/g4-35"
   ],
-  "owner": "MON-GR",
+  "owner": "GR-FIX",
   "rev": "WS4",
   "due": "2026-12-25"
  },
@@ -1101,7 +1101,7 @@
    "grammar/g6-39",
    "grammar/g6-40"
   ],
-  "owner": "MON-GR",
+  "owner": "GR-FIX",
   "rev": "WS4",
   "due": "2026-12-25"
  },
@@ -1116,8 +1116,8 @@
    "RDG.L01.05",
    "T-0002"
   ],
-  "owner": "MON-RD",
-  "rev": "WS5",
+  "owner": "RD-BUILD",
+  "rev": "RD-FIX",
   "due": "2026-12-25"
  },
  {
@@ -1131,8 +1131,8 @@
    "reading/r1-2",
    "reading/r1-3"
   ],
-  "owner": "MON-RD",
-  "rev": "WS5",
+  "owner": "RD-BUILD",
+  "rev": "RD-FIX",
   "due": "2026-12-26"
  },
  {
@@ -1155,8 +1155,8 @@
    "T-0037",
    "T-0044"
   ],
-  "owner": "MON-RD",
-  "rev": "WS5",
+  "owner": "RD-BUILD",
+  "rev": "RD-FIX",
   "due": "2026-12-25"
  },
  {
@@ -1178,8 +1178,8 @@
    "T-0038",
    "T-0045"
   ],
-  "owner": "MON-RD",
-  "rev": "WS5",
+  "owner": "RD-BUILD",
+  "rev": "RD-FIX",
   "due": "2026-12-25"
  },
  {
@@ -1195,8 +1195,8 @@
    "reading/r3-4",
    "reading/r3-5"
   ],
-  "owner": "MON-RD",
-  "rev": "WS5",
+  "owner": "RD-BUILD",
+  "rev": "RD-FIX",
   "due": "2026-12-25"
  },
  {
@@ -1262,8 +1262,8 @@
    "T-0040",
    "T-0047"
   ],
-  "owner": "MON-RD",
-  "rev": "WS5",
+  "owner": "RD-BUILD",
+  "rev": "RD-FIX",
   "due": "2026-12-25"
  },
  {
@@ -1323,8 +1323,8 @@
    "T-0042",
    "T-0049"
   ],
-  "owner": "MON-RD",
-  "rev": "WS5",
+  "owner": "RD-BUILD",
+  "rev": "RD-FIX",
   "due": "2026-12-25"
  },
  {
@@ -1347,8 +1347,8 @@
    "T-0043",
    "T-0050"
   ],
-  "owner": "MON-RD",
-  "rev": "WS5",
+  "owner": "RD-BUILD",
+  "rev": "RD-FIX",
   "due": "2026-12-25"
  }
 ]
