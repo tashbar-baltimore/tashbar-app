@@ -136,7 +136,7 @@
   "GR23-REPLAY": "session_0185JPkxwtKw228ZfkseTthv (claimed 2026-12-22 20:35 UTC; G5-TAIL took these replays at 09:00 and is quiet, two-hour rule): VERIFY (checks) replay of GR2-VERIFY-GR2-FIX (grammar g2-1 3 6 7 11 12 15 16 18 19 21 22 24 25 32 33) and GR3-VERIFY-GR3-FIX (g3-7 10 12): rules audit and robot play at 1366 and 390 on the current files, fix what fails; lock claude/claim-gr23-replay",
   "REV-RD1278": "session_0185JPkzCFZBgsyJp5EzAx6Q (claimed 2026-12-22 19:30 UTC): fresh review + look (1366 and 390) of reading r1-1..r1-5, r2-1 r2-2 r2-3 r2-5, r7-1 r7-2 r7-4 r7-5, r8-2..r8-5 (17; r7-3 and r8-1 stay with REV-ZREAD3; no person look on record; I built none of them); lock claude/claim-rev-rd1278",
   "REV-RDT4": "session_01RanvkpnEoptNnp6r3MFxkw (claimed 2026-12-22 19:32 UTC): fresh review + look (1366 and 390) of RD4-VERIFY-WS1-CONNEC, the 9 Grade 4 Review Room pages; lock claude/claim-rev-rdt4; results docs/v2-gallery/reviews/rev-rdt4-1.json",
-  "REV-RDT7": "session_01TScHB33Gda9LZuUuXsHv2o (claimed 2026-12-22 19:52 UTC): fresh review + look (1366 and 390) of RD7-VERIFY-WS1-CONNEC, Grade 7 Review Room pages t0005 t0014 t0021 t0028 t0035 t0042 t0049; results docs/v2-gallery/reviews/rev-rdt7-1.json"
+  "REV-RDT7": "session_01TScHB33Gda9LZuUuXsHv2o (claimed 2026-12-22 19:52 UTC): fresh review + look (1366 and 390) of RD7-VERIFY-WS1-CONNEC, Grade 7 Review Room pages t0005 t0014 t0021 t0028 t0035 t0042 t0049; results docs/v2-gallery/reviews/rev-rdt7-1.json DONE 20:35 UTC: 7/7 pass, 0 wrong, 6 musts fixed, look records added."
  },
  "owner": {
   "Math": {

@@ -5590,6 +5590,146 @@
    "teaching": "pass",
    "date": "2026-12-22T19:31Z",
    "note": "REV-RD34 (rev-rd34-1.json): every answer worked from its page; robot play at 86e3eea48 1366 all right + 390 with misses, FAILS 0; Claude look, not a person look; link builds an older commit until the board refreshes; pictures 3 until order RD34 is placed"
+  },
+  {
+   "lesson": "reading/t0005",
+   "commit": "458791541",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/reading/",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01TScHB33Gda9LZuUuXsHv2o",
+   "builder": "RD-CORE session_01XZmJ1bhUQE5MBBdj2xMxA1 (rr2stage.js) + Z-READ session_013qbMrd6GWMK5zRbBXM4Kb7 (sweep fixes)",
+   "scores": {
+    "feel": 5,
+    "words": 4,
+    "teach": 5,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T19:49Z",
+   "note": "Claude look (REV-RDT7), not a person's: local build at 458791541 played to Done at 1366 all right and 390 with misses, every screen captured; review docs/v2-gallery/reviews/rev-rdt7-1.json"
+  },
+  {
+   "lesson": "reading/t0021",
+   "commit": "458791541",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/reading/",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01TScHB33Gda9LZuUuXsHv2o",
+   "builder": "RD-CORE session_01XZmJ1bhUQE5MBBdj2xMxA1 (rr2stage.js) + Z-READ session_013qbMrd6GWMK5zRbBXM4Kb7 (sweep fixes)",
+   "scores": {
+    "feel": 5,
+    "words": 4,
+    "teach": 5,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T19:49Z",
+   "note": "Claude look (REV-RDT7), not a person's: local build at 458791541 played to Done at 1366 all right and 390 with misses, every screen captured; review docs/v2-gallery/reviews/rev-rdt7-1.json"
+  },
+  {
+   "lesson": "reading/t0028",
+   "commit": "458791541",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/reading/",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01TScHB33Gda9LZuUuXsHv2o",
+   "builder": "RD-CORE session_01XZmJ1bhUQE5MBBdj2xMxA1 (rr2stage.js) + Z-READ session_013qbMrd6GWMK5zRbBXM4Kb7 (sweep fixes)",
+   "scores": {
+    "feel": 5,
+    "words": 4,
+    "teach": 5,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T19:49Z",
+   "note": "Claude look (REV-RDT7), not a person's: local build at 458791541 played to Done at 1366 all right and 390 with misses, every screen captured; review docs/v2-gallery/reviews/rev-rdt7-1.json"
+  },
+  {
+   "lesson": "reading/t0042",
+   "commit": "458791541",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/reading/",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01TScHB33Gda9LZuUuXsHv2o",
+   "builder": "RD-CORE session_01XZmJ1bhUQE5MBBdj2xMxA1 (rr2stage.js) + Z-READ session_013qbMrd6GWMK5zRbBXM4Kb7 (sweep fixes)",
+   "scores": {
+    "feel": 5,
+    "words": 4,
+    "teach": 5,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T19:49Z",
+   "note": "Claude look (REV-RDT7), not a person's: local build at 458791541 played to Done at 1366 all right and 390 with misses, every screen captured; review docs/v2-gallery/reviews/rev-rdt7-1.json"
+  },
+  {
+   "lesson": "reading/t0014",
+   "commit": "458791541",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/reading/",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01TScHB33Gda9LZuUuXsHv2o",
+   "builder": "RD-CORE session_01XZmJ1bhUQE5MBBdj2xMxA1 (rr2stage.js) + Z-READ session_013qbMrd6GWMK5zRbBXM4Kb7 (sweep fixes)",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 3
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T19:49Z",
+   "note": "Claude look (REV-RDT7), not a person's: local build at 458791541 played to Done at 1366 all right and 390 with misses, every screen captured; review docs/v2-gallery/reviews/rev-rdt7-1.json"
+  },
+  {
+   "lesson": "reading/t0035",
+   "commit": "458791541",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/reading/",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01TScHB33Gda9LZuUuXsHv2o",
+   "builder": "RD-CORE session_01XZmJ1bhUQE5MBBdj2xMxA1 (rr2stage.js) + Z-READ session_013qbMrd6GWMK5zRbBXM4Kb7 (sweep fixes)",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 3
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T19:49Z",
+   "note": "Claude look (REV-RDT7), not a person's: local build at 458791541 played to Done at 1366 all right and 390 with misses, every screen captured; review docs/v2-gallery/reviews/rev-rdt7-1.json"
+  },
+  {
+   "lesson": "reading/t0049",
+   "commit": "458791541",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/reading/",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01TScHB33Gda9LZuUuXsHv2o",
+   "builder": "RD-CORE session_01XZmJ1bhUQE5MBBdj2xMxA1 (rr2stage.js) + Z-READ session_013qbMrd6GWMK5zRbBXM4Kb7 (sweep fixes)",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 3
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T19:49Z",
+   "note": "Claude look (REV-RDT7), not a person's: local build at 458791541 played to Done at 1366 all right and 390 with misses, every screen captured; review docs/v2-gallery/reviews/rev-rdt7-1.json"
   }
  ]
 }
