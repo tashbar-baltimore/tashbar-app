@@ -7094,7 +7094,9 @@
 "play": {
 "at": "dca802540",
 "both": true,
-"stale": []
+"stale": [
+"v2/app/grammar/g3-19.js"
+]
 },
 "rules": {
 "at": "f5bb0d1cf",
@@ -8067,7 +8069,9 @@
 "play": {
 "at": "dca802540",
 "both": true,
-"stale": []
+"stale": [
+"v2/app/grammar/g3-70.js"
+]
 },
 "rules": {
 "at": "7187c7719",
@@ -8775,7 +8779,9 @@
 "play": {
 "at": "dca802540",
 "both": true,
-"stale": []
+"stale": [
+"v2/app/grammar/g4-5.js"
+]
 },
 "rules": {
 "at": "0d760f14a",

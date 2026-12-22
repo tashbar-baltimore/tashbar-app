@@ -146,9 +146,9 @@ Required: Math, Word Study and Spelling, Grammar, capitals and punctuation, Read
 | RD6-BUILD-RD-FIX | Reading comprehension | 6 | BUILD | 7 | RD-FIX (session_019CjfB43Q4WgRzbr44nvxFv) | RD-BUILD | 2026-12-25 | `T-0007` `T-0013` `T-0020` `T-0027` `T-0034` `T-0041` `T-0048` |
 | RD6-FIX-RD-FIX | Reading comprehension | 6 | FIX | 6 | RD-FIX (session_019CjfB43Q4WgRzbr44nvxFv) | RD-BUILD | 2026-12-25 | `reading/r6-1` `reading/r6-2` `reading/r6-3` `reading/r6-4` `reading/r6-5` `reading/r6-6` |
 | RD7-BUILD-RD-FIX | Reading comprehension | 7 | BUILD | 7 | RD-FIX (session_019CjfB43Q4WgRzbr44nvxFv) | RD-BUILD | 2026-12-25 | `T-0005` `T-0014` `T-0021` `T-0028` `T-0035` `T-0042` `T-0049` |
-| RD7-BUILD-RD-BUILD | Reading comprehension | 7 | BUILD | 5 | RD-BUILD (session_019CjfB7TnqrweK5ngBHPyJm) | RD-FIX | 2026-12-25 | `RDG.L07.01` `RDG.L07.02` `RDG.L07.03` `RDG.L07.04` `RDG.L07.05` |
+| RD7-BUILD-RD-BUILD-78 | Reading comprehension | 7 | BUILD | 5 | RD-BUILD-78 (session_018i8rBwhE34cMn3CJDcfZoX (split from RD-BUILD 2026-12-22 03:20 UTC: RDG.L07.01-05, RDG.L08.01-05; RD-BUILD keeps Grades 1, 2, 3, 5)) | RD-FIX | 2026-12-25 | `RDG.L07.01` `RDG.L07.02` `RDG.L07.03` `RDG.L07.04` `RDG.L07.05` |
 | RD8-BUILD-RD-FIX | Reading comprehension | 8 | BUILD | 7 | RD-FIX (session_019CjfB43Q4WgRzbr44nvxFv) | RD-BUILD | 2026-12-25 | `T-0008` `T-0015` `T-0022` `T-0029` `T-0036` `T-0043` `T-0050` |
-| RD8-BUILD-RD-BUILD | Reading comprehension | 8 | BUILD | 5 | RD-BUILD (session_019CjfB7TnqrweK5ngBHPyJm) | RD-FIX | 2026-12-25 | `RDG.L08.01` `RDG.L08.02` `RDG.L08.03` `RDG.L08.04` `RDG.L08.05` |
+| RD8-BUILD-RD-BUILD-78 | Reading comprehension | 8 | BUILD | 5 | RD-BUILD-78 (session_018i8rBwhE34cMn3CJDcfZoX (split from RD-BUILD 2026-12-22 03:20 UTC: RDG.L07.01-05, RDG.L08.01-05; RD-BUILD keeps Grades 1, 2, 3, 5)) | RD-FIX | 2026-12-25 | `RDG.L08.01` `RDG.L08.02` `RDG.L08.03` `RDG.L08.04` `RDG.L08.05` |
 
 ## The gaps, by next step
 
