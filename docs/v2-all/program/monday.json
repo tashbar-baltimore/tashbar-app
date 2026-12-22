@@ -69,7 +69,8 @@
   "REV-CHIZUK": "session_015qUdtnG4eSiSG8t8VjUMvu (claimed 2026-12-22, G-SKI built): the fresh review of CHIZUK (another seat, not its builder): its 5 moments and lines, no repeat, milestones, coaching, never over an instruction, mute and Calm; a younger and an older lesson and a game; lock claude/claim-rev-chizuk. rev1 DONE 12-22 (pieces/REV-CHIZUK.md): none below 3, passes; MUST for CHIZUK owner: retry lines claim closeness on every miss, Watch this with no demo",
   "REV-GFX-KIT": "session_015qUdtnG4eSiSG8t8VjUMvu (claimed 2026-12-22 06:58 UTC; a user of the kit in Cedar Peak, not its builder): fresh review of stage/gfx-kit.js against MONDAY section 2 and GAME-KIT-PLAN.md, its test, the demo page at both sizes; lock claude/claim-rev-gfx-kit. rev1 DONE 12-22 (pieces/REV-GFX-KIT.md): none below 3, passes; MUST for GFX-KIT owner: labels 60 px at 1366 (now 44)",
   "G-WATER": "session_015qUdtjtnuV3Y8i7Fu6H4qE (taken over 2026-12-22 06:50 UTC from session_01XZmJ1bEH2v8bRuYzH2NKJY, river quiet since 12-21 04:53, two-hour rule): section 2 + 3 of MONDAY START HERE, River upgrade (bends, bridges as a readable true number line, rapids, the shul getting closer, the dock) and the fraction-read fix (7/12 never read as a date); lock claude/claim-g-water; work branch claude/youthful-heisenberg-9jiq15",
-  "G-MOTO": "session_013qbMrgsQxV7v9WjPFqTwpi (built 12-22: climb, hilltop town, family delivery, creek, bursts, chapter 2 The High Trail; taken over 2026-12-22 06:10 UTC from session_018i8rBvbTFErWYRpi4WkiFq, trail quiet since 12-21 02:35, two-hour rule): section 2 of MONDAY START HERE, Trail upgrade (climb, ramp setup, creek, family delivery; real ratio/rate/percent for older boys); lock claude/claim-g-moto; work branch claude/intelligent-ramanujan-lnvfg1"
+  "G-MOTO": "session_013qbMrgsQxV7v9WjPFqTwpi (built 12-22: climb, hilltop town, family delivery, creek, bursts, chapter 2 The High Trail; taken over 2026-12-22 06:10 UTC from session_018i8rBvbTFErWYRpi4WkiFq, trail quiet since 12-21 02:35, two-hour rule): section 2 of MONDAY START HERE, Trail upgrade (climb, ramp setup, creek, family delivery; real ratio/rate/percent for older boys); lock claude/claim-g-moto; work branch claude/intelligent-ramanujan-lnvfg1",
+  "WS78-REV": "session_018i8rBwim55m2qdX1ffV1cc (G5-TAIL's session; 2026-12-22 10:05 UTC, WS1-CONNEC quiet since 06:03, two-hour rule): the 17 Grades 7-8 Word Study lessons with no full fresh review after their fixes (g7-words ws10-ws14, g8-words ws1-ws12): fresh review in v2-gallery form, fix what it finds, robot both sizes"
  },
  "owner": {
   "Math": {
@@ -156,6 +157,12 @@
    "re": "^grammar/g5-([1-9]|1[0-8]|36|39|40|4[5-9])$",
    "seat": "GR5-FIX2",
    "why": "2026-12-22 05:45: GR-BUILD quiet since 02:48 (two-hour rule); GR5-FIX2 takes its FIX, CONNECT GAME and VERIFY (checks) rows; g5-37 stays with REV-GR3-FIX"
+  },
+  {
+   "sn": "Word Study and Spelling",
+   "re": "^(g7-words/ws1[0-4]|g8-words/ws([1-9]|1[0-2]))$",
+   "seat": "WS78-REV",
+   "why": "2026-12-22 10:05 UTC: WS1-CONNEC quiet since 06:03 (two-hour rule); the 12-18 review pass stopped at g7-words ws9, and the ws6 sample reviews scored several of these 1-2 before their fixes; WS78-REV gets them a full fresh review and fixes"
   },
   {
    "sn": "Word Study and Spelling",
