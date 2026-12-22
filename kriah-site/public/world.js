@@ -191,7 +191,7 @@ export function createWorld(THREE, canvas, opts){
         mesh.material.map=t; mesh.material.alphaMap=am; mesh.material.needsUpdate=true; });
       D.art=land; return true; }); }
   function doorsFrame(dt){ for(const k in doors){ const D=doors[k]; if(D.a===D.to) continue;
-      const opening = D.to>D.a; D.a += Math.sign(D.to-D.a)*Math.min(Math.abs(D.to-D.a), dt/(opening?1.15:.9)); const e=opening ? 1-Math.pow(1-D.a,3) : D.a*D.a*(3-2*D.a);
+      const opening = D.to>D.a; D.a += Math.sign(D.to-D.a)*Math.min(Math.abs(D.to-D.a), dt/(opening?.8:.9)); const e=opening ? 1-Math.pow(1-D.a,3) : D.a*D.a*(3-2*D.a);
       D.leaves.forEach(g => { g.rotation.y = g.userData.side<0 ? e*1.62 : -e*1.62; }); D.hot.material.opacity=e*.6; D.pool.material.opacity=e*.6;
       if(D.a===D.to && D.done){ const f=D.done; D.done=null; f(); } } }
   function swing(k, open, done){ const D=doors[k]; if(!D) return done&&done(); D.to=open?1:0; D.done=done||null; if(opts.onDoor) opts.onDoor(open); }
@@ -345,7 +345,7 @@ export function createWorld(THREE, canvas, opts){
     // he walks up to a door
     // he walks up to a door; it swings open as he comes; he glides through it into the warm light (one move). onIn() when he is through
     toDoor(k, done){ const d=doorW[k], D=doors[k]; if(!d||!D) return done&&done(); for(const o in doors) if(o!==k && doors[o].to) swing(o, false); const side=k==='read'?(Math.random()<.5?-1:1):d.x<0?-1:1, yIn=D.yB+EYE;
-      glide([[side*4.2, EYE, CZ/2-1], [d.x*.9, EYE, CZ+6.5], [d.x, yIn, CZ+1.1], [d.x, yIn, CZ-2.6]], [d.x, yIn+.3, CZ-9], 1900, null, [[.25, () => swing(k, true)], [.8, () => done && done()]]); },   // under 2 s from his tap to the room (FEEDBACK HOS-1218-1: never a wait)
+      glide([[side*4.2, EYE, CZ/2-1], [d.x*.9, EYE, CZ+6.5], [d.x, yIn, CZ+1.1], [d.x, yIn, CZ-2.6]], [d.x, yIn+.3, CZ-9], 1900, null, [[.12, () => swing(k, true)], [.8, () => done && done()]]); },   // under 2 s from his tap to the room (FEEDBACK HOS-1218-1: never a wait)
     // back out of a door into the courtyard: he starts in the open doorway, walks out into the light and turns to the palace; the door closes behind him
     fromDoor(k, done){ const D=doors[k]; if(!D) return this.court();
       mode='court'; gateTo=1; gateK=1; const x=(D.x0+D.x1)/2, yIn=D.yB+EYE; D.a=.999; D.to=1;

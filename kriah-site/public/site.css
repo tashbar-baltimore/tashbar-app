@@ -1111,7 +1111,7 @@ body.inrun #app{padding-bottom:76px}   /* the last row can scroll clear of the e
 .kkgsheet[hidden]{display:none}
 .kkgsheet p{margin:0 2px 2px;font-size:15px}
 .kkgsheet button{min-height:44px;font-size:16px;border-radius:12px;border:1px solid #ffffff44;background:#ffffff14;color:#fff;cursor:pointer;text-align:left;padding:8px 14px}
-.kkgsheet button.gold{background:linear-gradient(#ffd34d,#f2b51e);color:#3a2600;border-color:#c98a00;font-weight:700}
+.kkgsheet button.first{background:#ffffff2e;border-color:#ffffffaa;font-weight:700}   /* never gold: gold is his one way */
 @media (max-width:560px){.kkgrown{width:48px;height:48px;padding:0;justify-content:center}.kkgrown span{display:none}.kkgrown svg{width:26px;height:26px}
   .kkgsheet{bottom:calc(max(10px,env(safe-area-inset-bottom)) + 56px)}}
 /* the lesson's strip and the tour's bar leave the corner free; the tour's own Skip is in the corner now */

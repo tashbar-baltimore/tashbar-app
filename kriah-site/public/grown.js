@@ -23,7 +23,7 @@ function make(){ if(btn) return;
 function shut(){ if(sheet){ sheet.hidden = true; sheet.innerHTML = ''; } }
 function show(fn){ make(); onTap = fn || onTap; btn.hidden = false; document.body.classList.add('kkgrownon'); }
 function hide(){ make(); shut(); btn.hidden = true; document.body.classList.remove('kkgrownon'); }
-function ask(items, line){ make(); sheet.innerHTML = (line ? `<p>${line}</p>` : '') + items.map(([t], k) => `<button type="button" data-gk="${k}" class="${items[k][2] ? 'gold' : ''}">${t}</button>`).join('');
+function ask(items, line){ make(); sheet.innerHTML = (line ? `<p>${line}</p>` : '') + items.map(([t], k) => `<button type="button" data-gk="${k}" class="${items[k][2] ? 'first' : ''}">${t}</button>`).join('');
   sheet.querySelectorAll('[data-gk]').forEach(b => b.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); const f = items[+b.dataset.gk][1]; shut(); if(f) f(); }));
   sheet.hidden = false; }
 root.KKGrown = {show, hide, ask, shut, get on(){ return !!btn && !btn.hidden; }};

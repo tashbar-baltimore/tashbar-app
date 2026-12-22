@@ -346,7 +346,7 @@ function treasure(w, stage, ad, r){ stage.querySelectorAll('.qcard').forEach(x =
   card(stage, `<p class="qname">A treasure word!</p><div class="qbig ${bigOf(w)}">${heb(w.show)}</div><p class="qmean">${esc(w.mean)}</p>`, 'chest'); snd('jewel', 3); say('A treasure word! You can read it!');
   const R = Q.W.R; R.burst(innerWidth/2, innerHeight*.35, 70, ['#ffd34d','#fff6c8','#ffffff'], 420, 1.4, 80);
   ad.innerHTML = `<p class="qwhat">He reads it to you: <b>${esc(w.say)}</b> (${esc(w.mean)}). It goes into his treasury.</p>`; ad.hidden = false;
-  go(Q.W.front, Q.o.run && Q.o.run() ? 'Run to the Garden!' : 'Back to the courtyard', () => { const res = Object.assign({score:Q.score, total:Q.total}, r); const oo = Q.o; Q = null; GK().close(); oo.onDone(res); }, 900); }
+  go(Q.W.front, Q.o.run && Q.o.run(r) ? 'Run to the Garden!' : 'Back to the courtyard', () => { const res = Object.assign({score:Q.score, total:Q.total}, r); const oo = Q.o; Q = null; GK().close(); oo.onDone(res); }, 900); }
 /* HEART: two slips in a row: a calm moment with a breathing lantern; the grown-up gets the words to say (WORLD-PLAN 4.8) */
 function breathe(s, stage, ad){ const B = root.KriahHeart.breathe(Q.o.name);
   card(stage, `<div class="qlantern" aria-hidden="true"><i></i></div><p class="qname">${esc(B.kid)}</p>`, 'breathe'); say(B.guide);
@@ -373,7 +373,7 @@ function end(s, stage, ad){
   const chest = HT && !o.ear && r.pass && typeof Q.i==='number' ? HT.pass(o.S, o.day, r.landDone) : null; if(chest) o.save(true);   // HEART: every 5th lesson passed, a treasure chest
   if(Q.W.room) Q.W.after(2600 + 900*Math.min(12, Q.lights.filter(l=>l.on).length), () => { if(Q) lamps(Q.W.front); });   // after the lights flare: tap one to hear it
   if(chest) return go(Q.W.front, 'Open the chest!', () => treasure(chest, stage, ad, r), 900);
-  go(Q.W.front, Q.o.run && Q.o.run() ? 'Run to the Garden!' : 'Back to the courtyard', () => { const res = Object.assign({score:Q.score, total:Q.total}, r); const oo = Q.o; if(Q.unseat) Q.unseat(); if(Q.lampT) clearInterval(Q.lampT); Q = null; GK().close(); oo.onDone(res); }, 900);
+  go(Q.W.front, Q.o.run && Q.o.run(r) ? 'Run to the Garden!' : 'Back to the courtyard', () => { const res = Object.assign({score:Q.score, total:Q.total}, r); const oo = Q.o; if(Q.unseat) Q.unseat(); if(Q.lampT) clearInterval(Q.lampT); Q = null; GK().close(); oo.onDone(res); }, 900);
 }
 
 root.KriahQuest = {play, stop:()=>stop()};

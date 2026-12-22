@@ -1,8 +1,9 @@
 /* Kriyah Kingdom: THE ROYAL RUN (SHIP audit 2026-12-22: "replace passive wandering with meaningful Midbar Dash-style movement,
    adventure, chizuk and visible accomplishment"; FOCUS-TRAINING: a skill the lesson already taught, every tap a real answer).
    After his lesson he does not wait for doors and camera walks: he RUNS from the lesson to the Garden, through his own eyes, up a
-   golden path. Six gates come toward him, two at a time. The shield at the top shows one letter; he runs through the gate with the
-   SAME letter (the other is a look-alike he was taught, or another letter he knows): he skips the look-alike, the move is the skill.
+   golden path. Six gates come toward him, two at a time. The shield at the top shows a letter's MEMORY PICTURE from his lessons
+   (the watermelon for Alef); he runs through the gate with that letter (the other is a look-alike he was taught, or another letter he
+   knows). Picture to letter is the lesson's own skill; the first two gates also show the letter faintly on the shield (I do, we do).
    - Only letters his lessons have taught (app.js passes them); nothing untaught, no nekudos, no words. The machine never says Hebrew:
      the shield shows the letter, the General's lines are plain English (VOICE-LINES.md, "The Royal Run").
    - A miss is quiet (HOS-1218-15): the right gate glows and waits for him; that lamp lights silver, not gold. Never a loss, never a timer.
@@ -44,6 +45,13 @@ const CSS = `
   background:linear-gradient(#fff8dd,#ffe7a1);border:6px solid #e0a100;border-radius:16px 16px 50% 50% / 16px 16px 38% 38%;box-shadow:0 6px 20px #0005,inset 0 0 0 3px #fff6;transition:transform .25s}
 .kr-shield bdi{font-size:min(15vh,96px);line-height:1;color:#1b1206;font-family:"Noto Serif Hebrew","Times New Roman",serif;font-weight:500}
 .kkrun.home .kr-shield{opacity:0;transform:scale(.7);transition:opacity .3s,transform .3s}
+.kr-shield img{width:82%;height:72%;object-fit:contain;display:block}
+.kr-shield.pic{flex-direction:column;gap:0}.kr-shield.pic bdi{font-size:min(6vh,36px);opacity:.45}
+.kr-run{position:absolute;left:50%;bottom:0;width:min(17vh,110px);height:min(34vh,220px);margin-left:calc(min(17vh,110px) / -2);z-index:2;pointer-events:none;
+  background-size:400% 100%;background-repeat:no-repeat;transition:transform .35s cubic-bezier(.3,.7,.4,1);filter:drop-shadow(0 6px 6px #0004)}
+.kkrun.moving .kr-run{animation:krlegs .5s steps(4) infinite}
+@keyframes krlegs{from{background-position:0 0}to{background-position:133.33% 0}}
+.kr-gen{animation:krgen 2.6s ease-in-out infinite alternate}@keyframes krgen{to{transform:translateY(-4px) rotate(-1deg)}}
 .kr-shield.pop{animation:krpop .45s cubic-bezier(.3,1.6,.5,1)}
 @keyframes krpop{from{transform:scale(.6)}to{transform:scale(1)}}
 .kr-gate{position:absolute;bottom:14%;width:min(34vw,34vh);height:min(44vh,44vw);margin-left:calc(min(34vw,34vh) / -2);transform-origin:50% 100%;z-index:2;cursor:pointer;
@@ -68,8 +76,8 @@ const CSS = `
 .kr-end.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
 .kr-end b{font:800 clamp(28px,6vh,48px)/1 system-ui,sans-serif;color:#fff;text-shadow:0 3px 12px #0008}
 .kr-end .mine{display:flex;gap:12px}.kr-end .mine bdi{display:flex;align-items:center;justify-content:center;width:min(13vh,84px);height:min(13vh,84px);border-radius:16px;background:#fffdf5;border:4px solid #ffd34d;box-shadow:0 0 24px #ffd34d;font:700 min(9vh,58px)/1 "Noto Serif Hebrew",serif;color:#1b1206}
-@media (max-width:560px){.kr-gen{height:min(26vh,190px)}.kr-say{left:8px;bottom:calc(min(26vh,190px) + 6px);max-width:62vw}.kr-gate{width:40vw;height:52vw;margin-left:-20vw;bottom:20%}.kr-gate .tile bdi{font-size:20vw}}
-@media (prefers-reduced-motion: reduce){.kkrun.moving .kr-road,.kkrun.moving .kr-view{animation:none}.kr-gate.thru{transition:none}}`;
+@media (max-width:560px){.kr-gen{height:min(15vh,120px)}.kr-say{left:72px;bottom:10px;max-width:calc(100vw - 150px);font-size:16px}.kr-run{height:min(16vh,130px);width:min(8vh,65px);margin-left:calc(min(8vh,65px) / -2)}.kr-gate{width:40vw;height:52vw;margin-left:-20vw;bottom:20%}.kr-gate .tile bdi{font-size:20vw}}
+@media (prefers-reduced-motion: reduce){.kkrun.moving .kr-road,.kkrun.moving .kr-view,.kkrun.moving .kr-run,.kr-gen{animation:none}.kr-gate.thru{transition:none}}`;
 
 function style(){ if(document.getElementById('kkrun-css')) return; const s = document.createElement('style'); s.id = 'kkrun-css'; s.textContent = CSS; document.head.appendChild(s); }
 
@@ -90,23 +98,26 @@ function run(o){
   if(!list.length){ if(o.onEnd) o.onEnd({skipped:true}); return false; }
   const A = o.art || (n => 'art/' + n + '.webp');
   const el = document.createElement('div'); el.className = 'kkrun'; el.setAttribute('role', 'application'); el.setAttribute('aria-label', 'The Royal Run to the Garden');
-  el.innerHTML = `<div class="kr-view"><div class="kr-far" style="background-image:url('${A('kk-garden-closed')}')"></div><div class="kr-far b" style="background-image:url('${A('kk-garden-open')}')"></div><div class="kr-road"></div></div>
+  el.innerHTML = `<div class="kr-view"><div class="kr-far" style="background-image:url('${A('kk-garden-closed')}')"></div><div class="kr-far b" style="background-image:url('${A('kk-garden-open')}')"></div><div class="kr-road"></div><i class="kr-run" style="background-image:url('${A('kk-walk-a-back-1')}')"></i></div>
     <div class="kr-top"><div class="kr-lamps" aria-label="Gates">${list.map(() => '<i></i>').join('')}</div><div class="kr-shield" aria-live="polite"><bdi dir="rtl" lang="he"></bdi></div></div>
     <img class="kr-gen" alt="" src="${A('kk2-general-forward')}"><p class="kr-say"></p><div class="kr-end"></div>`;
   document.body.appendChild(el);
   R = {el, timers:[], done:false, o, list, k:0, streak:0, ms:1700, res:{gold:0, silver:0}};
-  const after = (ms, f) => R && R.timers.push(setTimeout(() => { if(R && R.el === el) f(); }, still() ? Math.min(ms, 300) : ms));
+  const after = (ms, f, keep) => R && R.timers.push(setTimeout(() => { if(R && R.el === el) f(); }, still() && !keep ? Math.min(ms, 300) : ms));
   const bubble = el.querySelector('.kr-say'), gen = el.querySelector('.kr-gen'), shield = el.querySelector('.kr-shield'), lamps = [...el.querySelectorAll('.kr-lamps i')], far = el.querySelector('.kr-far');
   const line = (t, pose) => { bubble.textContent = t; bubble.classList.add('on'); say(t); if(pose) gen.src = A(pose); clearTimeout(R.bt); R.bt = setTimeout(() => bubble.classList.remove('on'), 2200); };
   const lane = r => innerWidth < 560 ? (r ? 74 : 26) : (r ? 66 : 34);
   const keys = e => { if(!R || !R.gates) return; if(e.key === 'ArrowLeft') pick(R.gates[0]); else if(e.key === 'ArrowRight') pick(R.gates[1]); };
   addEventListener('keydown', keys); R.keys = keys;
   requestAnimationFrame(() => el.classList.add('in'));
-  line('Run to the Garden! Find the same letter!', 'kk2-general-forward'); snd('enter');
+  line(o.pic ? 'Run to the Garden! Find the letter for the picture!' : 'Run to the Garden! Find the same letter!', 'kk2-general-forward'); snd('enter');
 
   function round(){
     const q = R.list[R.k]; if(!q) return home();
-    shield.querySelector('bdi').textContent = q.t; shield.classList.remove('pop'); void shield.offsetWidth; shield.classList.add('pop');
+    bubble.classList.remove('on'); clearTimeout(R.bt); if(R.k) gen.src = A('kk2-general-forward');
+    const pic = o.pic && o.pic(q.t); shield.classList.toggle('pic', !!pic); const oi = shield.querySelector('img'); if(oi) oi.remove();
+    if(pic){ shield.insertAdjacentHTML('afterbegin', `<img alt="" src="${esc(pic)}">`); }
+    shield.querySelector('bdi').textContent = pic && R.k >= 2 ? '' : q.t; shield.classList.remove('pop'); void shield.offsetWidth; shield.classList.add('pop');
     const mk = (c, right) => { const g = document.createElement('button'); g.type = 'button'; g.className = 'kr-gate'; g.dataset.right = right ? '1' : '0';
       g.setAttribute('aria-label', right ? 'gate' : 'gate'); g.innerHTML = `<span class="arch"></span><span class="tile"><bdi dir="rtl" lang="he">${esc(c)}</bdi></span>`;
       g.style.transition = 'none'; return g; };
@@ -125,7 +136,7 @@ function run(o){
     const [a, b] = R.gates, ok = g.dataset.right === '1', other = g === a ? b : a;
     if(!ok){ R.tries++; R.missed = true; R.streak = 0; R.ms = Math.min(2600, R.ms + 400); snd('tap');
       g.classList.add('no'); other.classList.add('hint'); el.classList.remove('shake'); void el.offsetWidth; el.classList.add('shake');
-      line('Look again. Find the same one!', 'kk2-general-arms'); return; }
+      line(o.pic ? 'Look again. Look at the picture!' : 'Look again. Find the same one!', 'kk2-general-arms'); return; }
     R.busy = true; clearTimeout(R.arrive); const lamp = lamps[R.k], gold = !R.missed;
     R.streak = gold ? R.streak + 1 : 0; if(R.streak >= 2) R.ms = Math.max(1000, R.ms - 250);
     R.res[gold ? 'gold' : 'silver']++;
@@ -134,6 +145,7 @@ function run(o){
     const x = parseFloat((g.style.transform.match(/translateX\(([-\d.]+)vw/) || [0, 0])[1]);
     g.classList.remove('wait', 'hint'); g.classList.add('thru'); g.style.transform = `translateX(${x * 2.2}vw) scale(3.2)`;
     if(lamp) lamp.className = gold ? LAMP_GOLD : LAMP_SILVER;
+    const rn = el.querySelector('.kr-run'); if(rn){ rn.style.transform = `translateX(${x * .6}vw)`; after(430, () => { rn.style.transform = ''; }); }
     far.style.transform = `scale(${(1 + (R.k + 1) * 0.07).toFixed(2)})`;
     if(gold && (R.k % 2 === 1 || R.streak >= 3)) line(CHEER[(R.k + R.res.silver) % CHEER.length], 'kk2-general-cheer');
     after(460, () => { [a, b].forEach(x => x.remove()); R.gates = null; R.busy = false; R.k++; if(R.k < R.list.length) round(); else home(); }); }
@@ -147,7 +159,7 @@ function run(o){
     lamps.forEach((l, i) => after(i * 90, () => { l.style.transform = 'scale(1.35)'; after(200, () => { l.style.transform = ''; }); }));
     snd('open'); line(R.res.silver ? 'You made it to the Garden! Your eyes are getting sharp!' : 'You ran all the way to the Garden!', 'kk2-general-cheer');
     after(350, () => end.classList.add('on'));
-    after(2600, () => finish(false)); }
+    after(2600, () => finish(false), true); }   // his gates and letters stay up long enough to see, reduced motion too
   after(900, round);
   return true; }
 

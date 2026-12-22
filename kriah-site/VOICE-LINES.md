@@ -300,8 +300,10 @@ A thing that starts with the letter's sound, beside the letter's shield in its l
 ### The Royal Run, from his lesson to the Garden (`dash.js`, SHIP 2026-12-22; plain English, the letter is shown, never said)
 | id | Words |
 |---|---|
-| run-start | Run to the Garden! Find the same letter! |
-| run-again | Look again. Find the same one! |
+| run-start | Run to the Garden! Find the letter for the picture! |
+| run-start2 | Run to the Garden! Find the same letter! |
+| run-again | Look again. Look at the picture! |
+| run-again2 | Look again. Find the same one! |
 | run-c1 | Fast feet! |
 | run-c2 | Sharp eyes! |
 | run-c3 | You know it! |
