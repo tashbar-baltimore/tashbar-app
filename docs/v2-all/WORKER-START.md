@@ -27,6 +27,8 @@ Gives v2/, tests/, docs/v2-all/, the rule docs (docs/*.md, art/README + CATALOG)
 - Art: search the catalog first, never delete/rename library items, picture rules ([art/README](../../art/README.md), [HANDOFF-PICS](../HANDOFF-PICS.md)).
 - Save credits: read line ranges, test only what you changed; push with a current HANDOFF at least every 20 minutes (CLAUDE.md "Save credits").
 
+- **Teaching gate (Meir 2026-12-22 10:56 ET), every core lesson:** the warm-up uses only what was learned before (a model at once if he misses); a new rule is shown and said plainly, a worked example shows how and why, one step together with fading help, then alone, then a fresh check; a missed earlier skill is taught, not re-asked; the lesson's real word every time; quick, no extra text. A game may do the teaching itself (model, coached step, fresh check inside it); game choices must pass dealt-run checks (no always-middle, left or right; no cycles; a coached answer is not mastery). Full text: the MONDAY START HERE block.
+
 ## 4. Check (local = quick signal only, NEVER launch clearance)
 ```
 bash /tmp/lane.sh --tests ~/job                       # tests for the v2/app folders you changed

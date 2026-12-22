@@ -69,6 +69,42 @@ python3 docs/v2-all/program/passes.py && python3 docs/v2-all/program/mk.py && no
 >   - keyboard use.
 > - **`PV.pad` (shared stage) → seat PAD-KEYS (open; COORD has a tested proof, see section 4):** real keyboard digits, 0, Backspace/Delete and Enter, and minus or decimal point only where allowed; touch and checking unchanged.
 > - **g3-math/times1 → L-23** (session_019CjfB7V7iMvuKUk3MgxuAE; L23-VER checks it): the rolls come out a little larger in tray3.js (7.6%) and in the try (8.5%). Fix the spread.
+> - **TEACHING GATE, every core lesson (Meir 2026-12-22 10:56 ET: "No one knows what a mark is"). Every look and fix applies it; no new queue.**
+>   1. Assume he has only a little of what came before. The warm-up asks only what he has already learned; if he misses it, show a model at once.
+>   2. A new rule is shown big and said in plain words, then a worked example shows how and why (the step happens on screen: the apostrophe moves into place).
+>   3. He does one step together with coaching, the help fades, then he uses it alone, then a fresh check with no help.
+>   4. A test of right answers, or a warm-up, is not teaching. A missed earlier skill: stop and teach that rule, not more questions or only feedback on the miss.
+>   5. Quick and hands-on: no extra text, no empty taps. Use the lesson's real word every time (apostrophe, never "mark") and no grown-up jargon ("a word owns the next word").
+>   6. **Games may teach (Meir 10:57 ET).** When a game teaches the skill well, a separate long lesson is not needed. The model, the coached practice and the fresh check with no help sit inside the game; no quiz before he understands. Reuse the existing mechanics; no rebuilds.
+>   7. **Game choices that cannot be gamed, every game.** `program/game-mistakes.js` (G3c, G3d, G3f) also checks real dealt runs across many seeds, not only the bank's averages:
+>      - repeated right answers or exact prompts;
+>      - too often the middle, left or right gate;
+>      - a predictable back-and-forth;
+>      - distractors that look the same;
+>      - the longest choice always right.
+>      Report the spread by level and game. Prove that always-middle, always-left and always-right cannot pass.
+>      - Interchangeable choices get balanced, shuffled places with ordinary variation, never a cycle.
+>      - Real number lines and real meaning-based places are not scrambled; vary the target and the distractors instead.
+>      - Fluency: vary facts and contexts with sense, and keep the spaced repeats he needs.
+>      - After a miss: show the mistake, teach it, then a fresh equivalent later. A coached answer is not mastery.
+>      - **Owners:** the checker belongs to the V2FIX-1 row (quiet since 12-18, so GFX-KIT, session_01A6aeydztWpWNa5jWaPmiTk, the active shared-games seat, takes it over). Each game's owner fixes its own bank and dealing (G-SKI, G-WATER, G-MOTO, G-CART, G-FLIGHT, M5 Market, B2 Word Tower), and the current game reviews apply it. A targeted fix and recheck, not a redesign.
+>   - A lesson or game that fails the gate goes back to FIX in its existing row.
+> - **11:00 ET QA (Dot), routed by COORD 16:05 UTC to existing owners:**
+>   - **Person looks → MON** (seat quiet since 09:40; any active seat may take it over, 2-hour rule). The LEDGER blob eaa2bda3 shows 768 VERIFY (look), 0 DONE, and `ledger.js` has no place to record a person's look, so nothing can reach DONE.
+>     - Add one look record per lesson: commit, look link, 1366 and 390, the reviewer's session (never the builder), scores, the teaching gate. Have `ledger.js` read it.
+>     - Split the unclaimed review packs to the REV-* seats already working (REV-M3G claimed 15:53). Report the real count.
+>   - **Reading note → WS1-CONNEC / RD12-FIX** (session_01CJTs1fjDA4DPEqJgaU7aDy, the last `gr-unit.js` editor at 14:04; GR-A-TAKE quiet since 06:25): the fix and recheck are in the GR-A-TAKE row.
+>     - Still open at `gr-unit.js` 0c084c19: Dot reproduced r7-3 at 11:00 ET (shelf picture, paper still "A small boy fell in the push.").
+>   - **g4-11 → GR4-11-QA** (session_01T4M7XnxwNNWQ3U8iGRXqJ7): see its row below.
+>   - **River → G-WATER and the board preview:**
+>     - The fix is in the source (game.js 99039198, 39dcf58d3 15:13), but the board link still builds **05b9d34 (run 11:21 UTC)**: the `v2-board` workflow on main has not run since.
+>     - Whoever owns the preview runs it (no publish to the boys), then G-WATER plays 2/5 and 1/4, a helped answer not counted, the fresh check, both sizes, and logs the commit the link built.
+>   - **Art delivered 10:36 ET, retrieve from the original threads, no reorder:**
+>     - `rd5-mashal-guards.webp` and `rd5-mashal-king.webp` (640x400, RD5) → WS1-CONNEC, session_01CJTs1fjDA4DPEqJgaU7aDy;
+>     - `game-race-finish-2.webp` (1100x550, FOCUS-CART-2) → G-CART, session_01MRZDZHk8im3V1Ht77Q2AZP.
+>     - At 15:55 none of these is in `art/`. R78: still not placed (`rd7-shul-moves` and `rd8-four-captives-map` absent; `rd7-last-box` unused).
+>     - SKI1-2 `ski-coach-hat.webp` is queued, not sent: G-SKI sends it normally with `ski-coach.webp` as reference if still needed; the game does not wait for it.
+>   - **Lane copy:** no seat row yet says `lane copy at <base>` (0 at 15:55).
 > - **River → G-WATER:**
 >   - the voice says 7/12 as a date: a fraction formatter for lesson, game, help and miss lines (real dates stay dates);
 >   - plus the bridge items in section 2.
