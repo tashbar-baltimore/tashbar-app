@@ -1,5 +1,7 @@
 # COORD-SPRINT-1: finish sprint to Monday Dec 28 (2026-12-22, night of Dec 21 ET)
 
+> **Superseded for owners and counts (2026-12-22 05:00 UTC):** the shared tracker is `MONDAY.md` + LEDGER "MONDAY" (seat MON). Use this card only for its evidence (section 3, the Add20 proof; section 6, the rules-check findings). See COORD-ROUTE-5.
+
 Seat: COORD (session_01JPKZXHCAZ6Jw2Y2MzeX8iG), private branch `claude/sharp-pasteur-fsa9zw`. Nothing merged, published or deployed; no student data; 1.0 untouched; no new board or worker. Direct session messages are not used (they all failed); Dot posts the board lines at the end. **Owner receipt: none yet.**
 
 Read from: `claude/v2-all` **1aa50f4a8** (2026-12-22 01:36 UTC; since COORD-ROUTE-4: art, K reading pictures, LIVE-ROYAL done, LIVE-STAFF run 1). STATUS read at the same commit.

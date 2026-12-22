@@ -1,0 +1,26 @@
+diff --git a/v2/app/g2-words/ws-unit.js b/v2/app/g2-words/ws-unit.js
+index eebae62ee..c74ec4a6b 100644
+--- a/v2/app/g2-words/ws-unit.js
++++ b/v2/app/g2-words/ws-unit.js
+@@ -322,6 +322,10 @@
+     var groupOfTeach = function (t, i) { var w = t.parts.join('');
+       for (var j = 0; j < G.length; j++) if (G[j].words.indexOf(w) >= 0) return j;   /* review 6 (WS6): a pile's own word list first; a wide blank (ive$) must not take another pile's word */
+       for (j = 0; j < G.length; j++) if (G[j].blank && new RegExp(G[j].blank).test(w)) return j; return i % G.length; };
++    /* the next Watch me step waits until the line has been said (at least min ms, at most 12 s, so muted or no voice never stalls);
++       a fixed 1.5 s cut every longer line off, because STAGE.speak cancels the line before it */
++    var said = function (fn, min) { var t0 = Date.now(), iv = setInterval(function () { var talk = !!window.speechSynthesis && speechSynthesis.speaking, dt = Date.now() - t0;
++      if ((dt >= min && !talk) || dt >= 12000) { clearInterval(iv); fn(); } }, 120); };
+     var watch = function (sc, t) {   /* My turn. Just watch: the boxes fill by themselves, each step said aloud */
+       var bxs = '<div class="spboxes' + (SCN.at ? ' pv-onboxes' : '') + '" id="tb">' + t.parts.map(function () { return '<span class="spbox' + (SCN.at && t.parts.some(function (q) { return q.length > 2; }) ? ' chunk' : '') + '"></span>'; }).join('') + '</div>';
+       PV.show(sc, '<p class="demo-mine">My turn. Just watch.</p>' + STAGE.say(t.title) + (SCN.at ? '' : bxs) + '<ol class="demo" id="dmo"></ol>');
+@@ -332,8 +336,8 @@
+         if (k >= t.notes.length) { for (var r = k; r < bx.length; r++) { bx[r].textContent = t.parts[r]; bx[r].classList.add('on'); }
+           ol.insertAdjacentHTML('beforeend', '<li><b>' + t.end + '</b></li>'); STAGE.speak(t.end); PV.next('Your turn! I will help', PV.go); return; }
+         if (bx[k]) { bx[k].textContent = t.parts[k]; bx[k].classList.add('on'); }
+-        ol.insertAdjacentHTML('beforeend', '<li>' + t.notes[k] + '</li>'); STAGE.speak(t.notes[k]); STAGE.tone([[560 + k * 40, .05, .08, 'triangle']]); k++; setTimeout(step, 1500); };
+-      setTimeout(step, 700);
++        ol.insertAdjacentHTML('beforeend', '<li>' + t.notes[k] + '</li>'); STAGE.speak(t.notes[k]); STAGE.tone([[560 + k * 40, .05, .08, 'triangle']]); k++; said(step, 1500); };
++      said(step, 700);
+     };
+     if (LEAN) {
+       var L = [];
