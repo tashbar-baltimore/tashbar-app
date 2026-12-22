@@ -45,19 +45,19 @@ GRU({
   ],
   levels: ['Level 1: one or more than one?', 'Level 2: s or es?', 'Level 3: spell the plural'],
   L1: [
-    P(WP, sh('Shmuli held a basket with two cups.'), ['basket', 'cups', 'Shmuli'], 1, '<b>Cups</b> names more than one cup.'),
-    P(WS, sh('The boys gave the rabbit three buttons.'), ['boys', 'rabbit', 'buttons'], 1, '<b>Rabbit</b> names one. Boys and buttons are plural.'),
+    T('Shmuli held a basket with two cups.', ['cups'], 'Tap the plural noun.', '<b>Cups</b> names more than one cup.'),
+    T('The boys gave the rabbit three buttons.', ['rabbit'], 'Tap the singular noun.', '<b>Rabbit</b> names one. Boys and buttons are plural.'),
     W('Is ears plural? Who\'s right?', sh('Robo-Hop has paper ears.'), ['Naftali', 'Yes. It names more than one ear.'], ['Chaim', 'No. It ends in s, so it is one.'], 0, '<b>Ears</b>: more than one ear. Plural.', { c: ['Avi', 'No. Ears is not a noun.'] }),
     So('One or more than one?', SP, [['bus', 0], ['rugs', 1], ['basket', 0], ['benches', 1]], 'One: bus, basket. More than one: rugs, benches.'),
-    P(WP, sh('The class has a rug and two benches.'), ['class', 'rug', 'benches'], 2, '<b>Benches</b> is plural. Class ends in s, but it names one class.'),
-    P(WS, sh('The boys packed lunches in a box.'), ['boys', 'lunches', 'box'], 2, '<b>Box</b> names one. It ends in x, but it is one box.')
+    T('The class has a rug and two benches.', ['benches'], 'Tap the plural noun.', '<b>Benches</b> is plural. Class ends in s, but it names one class.'),
+    T('The boys packed lunches in a box.', ['box'], 'Tap the singular noun.', '<b>Box</b> names one. It ends in x, but it is one box.')
   ],
   L2: [
     So('Add s or add es?', SE, [['cup', 0], ['brush', 1], ['rocket', 0], ['bus', 1], ['desk', 0], ['lunch', 1]], 'Brush, bus, lunch end in sh, s, ch: add es. The others add s.'),
-    P('Which is the plural of brush?', '', ['brushs', 'brushies', 'brushes'], 2, 'Brush ends in sh. Add es: <b>brushes</b>.'),
-    P('Which is the plural of rabbit?', '', ['rabbites', 'rabbits', 'rabbit'], 1, 'Rabbit ends in t. Just add s: <b>rabbits</b>.'),
+    B('We saw two brushes.', BP, 'Brush ends in sh. Add es: <b>brushes</b>.', ['brushs', 'brushies'], { show: sh('We saw two ___.') }),
+    B('Abba bought three rabbits.', BP, 'Rabbit ends in t. Just add s: <b>rabbits</b>.', ['rabbites', 'rabbit'], { show: sh('Abba bought three ___.') }),
     W('How do you make wish plural? Who\'s right?', sh('Eli made three ___.'), ['Dovid', 'Wishs. Most words add s.'], ['Avi', 'Wishes. Wish ends in sh, so add es.'], 1, 'Wish ends in sh. Add es: <b>wishes</b>.', { c: ['Chaim', 'Wish. It stays the same.'] }),
-    P('Which is the plural of class?', '', ['classes', 'class', 'classs'], 0, 'Class ends in s. Add es: <b>classes</b>.'),
+    B('Dov found four classes.', BP, 'Class ends in s. Add es: <b>classes</b>.', ['class', 'classs'], { show: sh('Dov found four ___.') }),
     F(FE, ['fox', 'cup', 'dish', 'can', 'bench', 'rug'], ['fox', 'dish', 'bench'], 'Fox, dish, bench end in x, sh, ch: <b>foxes, dishes, benches</b>.')
   ],
   L3: [
@@ -66,7 +66,7 @@ GRU({
     Sp('brushes', SPL, 'Shmuli washed the ___.', 'Brush ends in sh. Add es: <b>brushes</b>.'),
     T('Dov and Shmuli found boxes and cans.', ['boxes', 'cans'], TP, 'More than one: <b>boxes, cans</b>. Dov and Shmuli are two names, each one boy.'),
     B('Two buses came to school.', BP, 'Bus ends in s. Add es: <b>buses</b>.', ['bus', 'buss'], { show: sh('Two ___ came to school.') }),
-    P('How many plural nouns?', sh('The boys glued cups and buttons on a can.'), ['1 plural noun', '2 plural nouns', '3 plural nouns'], 2, 'Three: <b>boys, cups, buttons</b>. Can names one.')
+    T('The boys glued cups and buttons on a can.', ['boys', 'cups', 'buttons'], TP, 'Three: <b>boys, cups, buttons</b>. Can names one.')
   ],
   big: { label: 'The supply list', pic: '/pics/g2-robot-c2p2.webp', alt: 'The boys build Robo-Hop: a tin-can body, paper-cup ears (one brown) and a pink nose, while Hop watches',
     lines: ['<b>Shmuli and Dov need things to build Robo-Hop.</b>', 'Dov wrote a list. Fix each plural.'],
@@ -87,18 +87,18 @@ GRU({
     P('What kind of sentence is it?', sh('Dov made the body, and Shmuli made the ears.'), ['one simple sentence', 'a compound sentence', 'a fragment'], 1, 'Two subjects, each with its own predicate: compound.')
   ],
   check: [
-    P(WP, sh('Dov put two buttons on the can.'), ['buttons', 'can', 'Dov'], 0, '<b>Buttons</b> names more than one.'),
+    T('Dov put two buttons on the can.', ['buttons'], 'Tap the plural noun.', '<b>Buttons</b> names more than one.'),
     So('One or more than one?', SP, [['basket', 0], ['rugs', 1], ['class', 0], ['foxes', 1]], 'One: basket, class. More than one: rugs, foxes.'),
-    P('Which is the plural of lunch?', '', ['lunchs', 'lunches', 'lunchies'], 1, 'Lunch ends in ch. Add es: <b>lunches</b>.'),
+    B('There are many lunches.', BP, 'Lunch ends in ch. Add es: <b>lunches</b>.', ['lunchs', 'lunchies'], { show: sh('There are many ___.') }),
     W('How do you make bus plural? Who\'s right?', sh('Two ___ stopped at school.'), ['Dovid', 'Buses. Bus ends in s, so add es.'], ['Avi', 'Buss. Just add s.'], 0, 'Bus ends in s. Add es: <b>buses</b>.', { c: ['Chaim', 'Bus. It stays the same.'] }),
     B('The boys ate their lunches.', BP, 'Lunch ends in ch. Add es: <b>lunches</b>.', ['lunch', 'lunchs'], { show: sh('The boys ate their ___.') }),
     F(FE, ['dish', 'ear', 'box', 'nose'], ['dish', 'box'], 'Dish ends in sh, box in x: <b>dishes, boxes</b>.'),
-    P(WS, sh('Two rabbits and a fox sat by the benches.'), ['rabbits', 'fox', 'benches'], 1, '<b>Fox</b> names one. It ends in x, but it is one fox.'),
+    T('Two rabbits and a fox sat by the benches.', ['fox'], 'Tap the singular noun.', '<b>Fox</b> names one. It ends in x, but it is one fox.'),
     Sp('dishes', SPL, 'Eli dried the ___.', 'Dish ends in sh. Add es: <b>dishes</b>.'),
-    P('Which is the plural of desk?', '', ['desks', 'deskes', 'desk'], 0, 'Desk ends in k. Just add s: <b>desks</b>.'),
-    P('Which is the plural of fox?', '', ['foxs', 'fox', 'foxes'], 2, 'Fox ends in x. Add es: <b>foxes</b>.'),
+    B('Eli drew five desks.', BP, 'Desk ends in k. Just add s: <b>desks</b>.', ['deskes', 'desk'], { show: sh('Eli drew five ___.') }),
+    B('We saw two foxes.', BP, 'Fox ends in x. Add es: <b>foxes</b>.', ['foxs', 'fox'], { show: sh('We saw two ___.') }),
     T('The boys put cans and cups in the basket.', ['boys', 'cans', 'cups'], TP, 'More than one: <b>boys, cans, cups</b>. Basket names one.'),
-    P('How many plural nouns?', sh('Shmuli put two buttons on the can.'), ['1 plural noun', '2 plural nouns', '3 plural nouns'], 0, 'Just one: <b>buttons</b>. Shmuli and can name one.')
+    T('Shmuli put two buttons on the can.', ['buttons'], TP, 'Just one: <b>buttons</b>. Shmuli and can name one.')
   ],
   done: { say: 'I can tell one from more than one!', pic: '/pics/g2-robot-c3p4.webp', alt: 'The boys clap; the rebbi smiles and holds Hop; Shmuli hugs Robo-Hop',
     made: 'The supply list', home: 'Find three things at home that come in more than one. Spell each plural.' }
