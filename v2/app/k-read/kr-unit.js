@@ -293,8 +293,14 @@
       return on({ kind: 'sort', say: 'Put each picture on its sentence.', hear: STORY.map(function (t) { return t[0]; }).join(' '),
         bins: ss.map(function (i) { return '<b class="krsent" style="font-size:clamp(16px,2.2vw,26px)">' + STORY[i][0] + '</b>'; }), cards: shuffle(ss.map(function (i, j) { return [card(STORY[i][1]), j]; })),
         why: ss.map(function (i) { return '<b>' + STORY[i][0] + '</b>'; }).join(' '), short: 'The story', ansText: ss.join(',') }); };
+    /* KREAD-FEEL r35: two words that differ only in the middle sound (hat, hut): he must read the middle */
+    var vowPair = function () { return readPic(['hat', 'hut', pick(['fox', 'web', 'pot', 'jam', 'box', 'tub'])]); };
+    /* KREAD-FEEL r43: build a word from its sh, ch or th and the rest */
+    var digBuild = function () { var w = pick(['shop', 'chop', 'chip', 'shed', 'chin', 'thin', 'shut', 'chat']), d = w.slice(0, 2);
+      return chunkSpell(w, [d, w.slice(2)], ['sh', 'ch', 'th'].filter(function (x) { return x !== d; }), 'Listen. Build the word.'); };
     /* KREAD-FEEL: he hears three parts of the story and puts their pictures in order */
-    var storySeq = function () { var ix = [], seen = {}; STORY.forEach(function (t, i) { if (t[1] && PIC[t[1]] && !seen[t[1]]) { seen[t[1]] = 1; ix.push(i); } }); var st = Math.floor(Math.random() * Math.max(1, ix.length - 2)), ss = ix.slice(st, st + 3);
+    var seqK = Math.floor(Math.random() * 3);
+    var storySeq = function () { var ix = [], seen = {}; STORY.forEach(function (t, i) { if (t[1] && PIC[t[1]] && !seen[t[1]]) { seen[t[1]] = 1; ix.push(i); } }); var nst = Math.max(1, ix.length - 2), st = seqK++ % nst, ss = ix.slice(st, st + 3);   /* the next one takes another part of the story */
       var lab = function (n) { return '<span class="krbin"><b>' + n + '</b>' + (n === 1 ? '<span class="krclap">👉</span>' : '') + '</span>'; };
       return on({ kind: 'sort', say: 'Listen to the story. Put the pictures in order. Start on the left.', hear: ss.map(function (i) { return STORY[i][0]; }).join(' '), bins: ss.map(function (i, j) { return lab(j + 1); }), cards: shuffle(ss.map(function (i, j) { return [card(STORY[i][1]), j]; })),
         why: ss.map(function (i) { return '<b>' + STORY[i][0] + '</b>'; }).join(' '), short: 'Story order', ansText: ss.map(function (i) { return STORY[i][1]; }).join(' → ') }); };
@@ -390,12 +396,12 @@
       order: function (k) { return [order, firstPic, order, firstPic, firstPic, order][k](); },
       names: function (k) { return [abcOrder, nameHear, function () { return abcOrder(4); }, nameHear, function () { return abcOrder(4); }, nameHear][k](); },   /* KREAD-FEEL: four in order as he climbs */
       caps: function (k) { return [capSort, nameHear, smallSort, abcOrder, capSort, smallSort][k](); },   /* KREAD-FEEL: both ways round */
-      vowels: function (k) { return [vowSort, vowSort, read, vowSort, build, vowSort][k](); },
+      vowels: function (k) { return [vowSort, vowPair, read, vowSort, build, vowPair][k](); },   /* KREAD-FEEL: hat or hut, read the middle */
       cvc: function (k) { return [readPic, build, read, readPic, build, read][k](); },
       heart: function (k) { return [read, sentPic, build, findSent, read, sentPic][k](); },   /* fresh review r38-r39: the heart words read in sentences with pictures, not word cards only */
       sent: function (k) { return [sentOrder, sentPic, findSent, read, sentOrder, findSent][k](); },
       nameact: function (k) { return [nameAct, nameActPic, sentOrder, nameActPic, readPic, nameAct][k](); },   /* fresh review r42: pictures too, not the same word bins 10 times */
-      digraph: function (k) { return [digSort, readPic, digSort, readPic, digSort, readPic][k](); },
+      digraph: function (k) { return [digSort, readPic, digBuild, readPic, digSort, digBuild][k](); },   /* KREAD-FEEL: he builds sh, ch, th words too */
       story: function (k) { return [storyPic, storyOrder, findSent, storySeq, storyOrder, storySeq][k](); },   /* KREAD-FEEL: the story in order, not word cards */
       parts: function (k) { return [function () { return joinW(pick(REALP)); }, readP, partsCount, joinW, readP, joinW][k](); },
       ends: function (k) { return [buildE, readE, sOrIng, edSpell, nowDone, buildE][k](); },
