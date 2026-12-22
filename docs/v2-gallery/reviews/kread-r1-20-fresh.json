@@ -1,0 +1,373 @@
+{
+ "reviewer": "fresh agent (did not build it)",
+ "date": "2026-12-22",
+ "looked": "Contact sheets of every 1366 screen for k-read/r1 to r20 (29 screens each: hook, warm-up, Watch me, Together x2, Try it x6, check x6, Done; r1 from shotsR1), plus 8 of the 38 phone screens per lesson at 390 (hook, warm-ups, 3 Try it, a check, Done), and full-size zooms of r2, r9, r10, r13, r14, r16, r17 pictures and phone screens. Checked each question's pictures against its answer. Did not hear audio. A lesson with a must_fix is marked FAIL.",
+ "lessons": {
+  "k-read/r1": {
+   "scores": {
+    "correct": 5,
+    "teach": 3,
+    "words": 4,
+    "feel": 3,
+    "fit": 4,
+    "phone": 4
+   },
+   "wrong_answers": [],
+   "must_fix": [
+    "r1-1366-009..r1-1366-028 (Try it and check): all 14 rounds are 'hear 3 words, put them in order'; add a second kind of left-to-right move (tap the picture that comes first or last) so it is not one mechanic and the skill is reading direction, not remembering 3 spoken words"
+   ],
+   "should_fix": [
+    "r1-1366-011-practice: 'Put them in order. Start on the left.' is long; shorten to 'Left to right.' with the numbered slots",
+    "the snow scene shows no visible growth with right answers at 1366; make the sleds fill or the board get a picture"
+   ],
+   "verdict": "FAIL"
+  },
+  "k-read/r2": {
+   "scores": {
+    "correct": 5,
+    "teach": 4,
+    "words": 4,
+    "feel": 3,
+    "fit": 4,
+    "phone": 4
+   },
+   "wrong_answers": [],
+   "must_fix": [
+    "r2-1366-007..r2-1366-030: every Together, Try it and check round is 'Does it rhyme with X or Y? Put each one there' (14 times). Every round (Together x2, Try it x6, check x6) is the same one move with new pictures; add a second kind of tap so the 14 rounds are not one mechanic."
+   ],
+   "should_fix": [
+    "clock/lock/spoon pictures are small in the bins at 390 (r2-390-022-practice): enlarge",
+    "'Put each one there' is vague; say 'Drag each one to the word it rhymes with'"
+   ],
+   "verdict": "FAIL"
+  },
+  "k-read/r3": {
+   "scores": {
+    "correct": 4,
+    "teach": 4,
+    "words": 4,
+    "feel": 3,
+    "fit": 4,
+    "phone": 4
+   },
+   "wrong_answers": [],
+   "must_fix": [
+    "r3-1366-007..r3-1366-030: all 14 rounds are 'Clap each word. Put it with 1, 2 or 3 claps'. Every round (Together x2, Try it x6, check x6) is the same one move with new pictures; add a second kind of tap so the 14 rounds are not one mechanic."
+   ],
+   "should_fix": [
+    "orange goldfish named 'fish' (1 clap) may be said 'goldfish' (2 claps) (check 2 and 6): use a plain fish or drop it",
+    "candles picture (2 candles) could be 'candlesticks' (3 claps): use one candle or another word",
+    "the 1/2/3 clap bins at 390 are small with tiny pictures (r3-390-022-practice)"
+   ],
+   "verdict": "FAIL"
+  },
+  "k-read/r4": {
+   "scores": {
+    "correct": 4,
+    "teach": 4,
+    "words": 3,
+    "feel": 4,
+    "fit": 3,
+    "phone": 4
+   },
+   "wrong_answers": [],
+   "must_fix": [],
+   "should_fix": [
+    "the white feather in the f set and the butterfly net in the n set read as feather/quill and racket: use clearer fan/fork/nut pictures",
+    "red door in 'starts like bee' (check 5) is tiny and could read as a red book (b); swap it",
+    "'Put each picture with the same first sound' is abstract for the youngest: 'Which start like sun?'"
+   ],
+   "verdict": "PASS"
+  },
+  "k-read/r5": {
+   "scores": {
+    "correct": 5,
+    "teach": 4,
+    "words": 4,
+    "feel": 4,
+    "fit": 4,
+    "phone": 4
+   },
+   "wrong_answers": [],
+   "must_fix": [],
+   "should_fix": [
+    "Try it 5/6 'Look closely. Put each letter on the one like it' is visual copying only; fine once, keep it to one",
+    "treasure map picture is tiny at 390"
+   ],
+   "verdict": "PASS"
+  },
+  "k-read/r6": {
+   "scores": {
+    "correct": 5,
+    "teach": 4,
+    "words": 4,
+    "feel": 4,
+    "fit": 4,
+    "phone": 4
+   },
+   "wrong_answers": [],
+   "must_fix": [],
+   "should_fix": [
+    "Together 1 and Try it 1 are the same screen type; vary one"
+   ],
+   "verdict": "PASS"
+  },
+  "k-read/r7": {
+   "scores": {
+    "correct": 5,
+    "teach": 4,
+    "words": 4,
+    "feel": 4,
+    "fit": 4,
+    "phone": 4
+   },
+   "wrong_answers": [],
+   "must_fix": [],
+   "should_fix": [
+    "teapot (contains 'pot', the p picture taught next lesson) is a t picture; a boy may hear p; use turtle, tomato, top"
+   ],
+   "verdict": "PASS"
+  },
+  "k-read/r8": {
+   "scores": {
+    "correct": 5,
+    "teach": 4,
+    "words": 4,
+    "feel": 4,
+    "fit": 4,
+    "phone": 4
+   },
+   "wrong_answers": [],
+   "must_fix": [],
+   "should_fix": [
+    "silver pot with lid could read as 'pan'; give it a clear handle",
+    "teapot (t) appears in a p set: remove it",
+    "p vs q look-alike match uses q, which is not taught; use b or d"
+   ],
+   "verdict": "PASS"
+  },
+  "k-read/r9": {
+   "scores": {
+    "correct": 5,
+    "teach": 5,
+    "words": 4,
+    "feel": 4,
+    "fit": 4,
+    "phone": 4
+   },
+   "wrong_answers": [],
+   "must_fix": [],
+   "should_fix": [
+    "r9-390-024-practice: the 50c coin burst sits over the 'a' tile and Check; clear the burst before showing tiles",
+    "the ear 'hear it' cards are all identical; no cue which is which except the speaker"
+   ],
+   "verdict": "PASS"
+  },
+  "k-read/r10": {
+   "scores": {
+    "correct": 5,
+    "teach": 3,
+    "words": 4,
+    "feel": 4,
+    "fit": 4,
+    "phone": 4
+   },
+   "wrong_answers": [],
+   "must_fix": [],
+   "should_fix": [
+    "only one 'i' picture (igloo) in the whole lesson; add a second i picture so he sorts by sound, not by remembering one picture",
+    "blend words in Try it 3 and 4 use only a/s/t/p words, no i words (sit, pit, tip): the new letter is never read inside a word",
+    "mirror scene growth (stars) is small at 1366"
+   ],
+   "verdict": "PASS"
+  },
+  "k-read/r11": {
+   "scores": {
+    "correct": 5,
+    "teach": 4,
+    "words": 4,
+    "feel": 4,
+    "fit": 4,
+    "phone": 4
+   },
+   "wrong_answers": [],
+   "must_fix": [],
+   "should_fix": [
+    "butterfly 'net' looks like a racket at small size (r11-1366-005 and the checks): draw a clear net",
+    "nest picture is tiny in the bin at 1366; enlarge",
+    "n/h and n/r look-alike matches use h and r, taught later; one is enough"
+   ],
+   "verdict": "PASS"
+  },
+  "k-read/r12": {
+   "scores": {
+    "correct": 5,
+    "teach": 4,
+    "words": 4,
+    "feel": 4,
+    "fit": 4,
+    "phone": 4
+   },
+   "wrong_answers": [],
+   "must_fix": [],
+   "should_fix": [
+    "grey mouse could be 'rat'; only m distractors offered so safe",
+    "mailbox is small; fine with speaker name"
+   ],
+   "verdict": "PASS"
+  },
+  "k-read/r13": {
+   "scores": {
+    "correct": 5,
+    "teach": 4,
+    "words": 4,
+    "feel": 4,
+    "fit": 4,
+    "phone": 4
+   },
+   "wrong_answers": [],
+   "must_fix": [],
+   "should_fix": [
+    "red door fine zoomed in but tiny in the bins (r13-1366-011)",
+    "d vs b look-alike at phone is good; keep"
+   ],
+   "verdict": "PASS"
+  },
+  "k-read/r14": {
+   "scores": {
+    "correct": 4,
+    "teach": 4,
+    "words": 3,
+    "feel": 3,
+    "fit": 3,
+    "phone": 2
+   },
+   "wrong_answers": [],
+   "must_fix": [
+    "r14-390-012-practice (every 'Hear each word. How many sounds?' screen at 390): the '2 boxes' and '3 boxes' drop targets are drawn tiny in the top corner of the scene picture and the right one is cut off by the picture edge; a K boy cannot tap them reliably. Put two big bins (2 boxes / 3 boxes) in the answer area under the question, the size of the ear cards",
+    "r14-1366-009..012: the same targets are very small at 1366 too",
+    "four identical ear cards: nothing tells which word is which except the speaker; number the cards"
+   ],
+   "should_fix": [
+    "'How many sounds? Put it on 2 boxes or 3 boxes' is 12 words and mixes sounds and boxes; use 'Count the sounds. 2 or 3?'",
+    "the Try it rounds are two moves (count, build); scene shows no visible growth"
+   ],
+   "verdict": "FAIL"
+  },
+  "k-read/r15": {
+   "scores": {
+    "correct": 5,
+    "teach": 5,
+    "words": 4,
+    "feel": 4,
+    "fit": 4,
+    "phone": 4
+   },
+   "wrong_answers": [],
+   "must_fix": [],
+   "should_fix": [
+    "Watch me (r15-1366-007) only fades in 8 letters; make the I-do a spoken build of one word"
+   ],
+   "verdict": "PASS"
+  },
+  "k-read/r16": {
+   "scores": {
+    "correct": 3,
+    "teach": 4,
+    "words": 4,
+    "feel": 4,
+    "fit": 3,
+    "phone": 4
+   },
+   "wrong_answers": [],
+   "must_fix": [
+    "r16 check 5 ('Tap every picture that starts like goat'), check 6 ('m or g') and Together 'Goat or moon?': the milk picture is a glass of milk and 'glass' starts like goat; a boy who says 'glass' taps the wrong one. Replace milk with a non-glass m picture (mop, mitten) in every g set",
+    "gate picture reads as 'fence'/'garden'; use a clearer gate or another g word (gum, gift)"
+   ],
+   "should_fix": [
+    "grapes and goat pictures are clear"
+   ],
+   "verdict": "FAIL"
+  },
+  "k-read/r17": {
+   "scores": {
+    "correct": 5,
+    "teach": 4,
+    "words": 4,
+    "feel": 4,
+    "fit": 4,
+    "phone": 4
+   },
+   "wrong_answers": [],
+   "must_fix": [],
+   "should_fix": [
+    "olives is a hard word for K; use ox or another o word",
+    "r17 otter and olives are the only o pictures in the lesson"
+   ],
+   "verdict": "PASS"
+  },
+  "k-read/r18": {
+   "scores": {
+    "correct": 5,
+    "teach": 4,
+    "words": 4,
+    "feel": 4,
+    "fit": 4,
+    "phone": 4
+   },
+   "wrong_answers": [],
+   "must_fix": [],
+   "should_fix": [
+    "'Cat or tent?' set has teapot: remove it (teapot/pot ambiguity)"
+   ],
+   "verdict": "PASS"
+  },
+  "k-read/r19": {
+   "scores": {
+    "correct": 5,
+    "teach": 4,
+    "words": 4,
+    "feel": 4,
+    "fit": 4,
+    "phone": 4
+   },
+   "wrong_answers": [],
+   "must_fix": [],
+   "should_fix": [
+    "Today line 'a new letter. Kite and cat start the same.' is 4 lines at 390 (r19-390-000-hook): shorten",
+    "red kettle next to blue teapot in the same question (check 5): a boy may call the kettle 'teapot'; use key/kippah",
+    "check 5 has cat, car and cake all right for kite: correct and taught, but 3 right picks on the first k day is hard"
+   ],
+   "verdict": "PASS"
+  },
+  "k-read/r20": {
+   "scores": {
+    "correct": 3,
+    "teach": 4,
+    "words": 4,
+    "feel": 4,
+    "fit": 3,
+    "phone": 4
+   },
+   "wrong_answers": [],
+   "must_fix": [
+    "r20 'e or m' sets (Try it 5 and Say each one): the envelope picture may be called 'mail' or 'letter' (m/l) and sits next to the mailbox and milk; remove the envelope from any set with an m or l bin, or swap for elbow/engine"
+   ],
+   "should_fix": [
+    "plain white egg key picture has little detail at 390 (r20-390-000-hook)"
+   ],
+   "verdict": "FAIL"
+  }
+ },
+ "common": [
+  "Stage: after a right answer the 50c coin and confetti burst sits on top of the Check button and sometimes the tiles at 390 and 1366 (r2-390-022, r9-390-024, r16-390-024); Check also stays visible beside Next. Hide Check after the answer.",
+  "Done screen at 1366: the grown scene shrinks to a ~90px thumbnail in a mostly empty card (every rN-1366-0NN-done). The scene that grew all lesson should be the big payoff picture with the stars.",
+  "Scene growth is real but tiny (lamps along a roof, a row of stars, carrots, loaves) and hard to notice at 1366; make the growing piece bigger.",
+  "r1, r2, r3: one mechanic for all 14 rounds. The letter lessons mix 4-5 shapes and are fine.",
+  "Picture set collisions in the maker's picture table: milk is a glass (g), gate reads as fence, envelope reads as mail/letter, red kettle next to a teapot, goldfish as 'fish', butterfly net as racket, white feather. Add a maker check that no picture's other likely name starts with a letter or sound offered in the same question.",
+  "teapot (with 'pot' inside it) is used as a t picture in p sets (r7, r8, r18): drop it.",
+  "Instruction lines are 10-13 words ('Put each picture with the same first sound.', 'Hear each word. How many sounds? Put it on 2 boxes or 3 boxes.'); for the youngest use 'Which start like sun?' and 'Count the sounds. 2 or 3?'.",
+  "'Look closely. Put each letter on the one like it' is pure shape copying (no sound); fine once per lesson, and its look-alike decoys sometimes use letters not yet taught (q, x).",
+  "Drop targets drawn on the scene picture (r14 boxes, word slots in r10/r16) shrink at 390; keep every target in the answer area at finger size."
+ ]
+}

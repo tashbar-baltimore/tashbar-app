@@ -25,8 +25,8 @@ Batch: M3-FIX (S1 on est1 est2 frac3a-e word3 pv10k col3 mul3 rem3 geo3 dec3; pe
 
 ## EXACT NEXT STEP
 1. All 13 of the batch are off the S1 list. Next: a second fresh review (below).
-2. per3: its fresh review (`docs/v2-gallery/reviews/l23-g3-area-fresh.json`) has a score of 1: read it, fix, ask a fresh reviewer (reviewer seat L-K1).
-3. A second fresh review of everything above (est1, est2, frac3b scored feel 3 for sameness; word3 stories vs picture 3), then regenerate: `python3 docs/v2-all/program/passes.py && python3 docs/v2-all/program/mk.py && node docs/v2-all/program/ledger.js`.
+2. per3: round 2 of its fresh review (`l23-g3-area-fresh.json`) is 3, no wrong answer; its nits (count shown on the last foot, level name, duplicate comment) are already fixed. Nothing open.
+3. A second fresh review is running (file `docs/v2-gallery/reviews/l23g3-s1-fresh2.json`); fix its mustFix list, then record checks: one run of all 15 with STDAUDIT (runner that saves {fails, oks}: see 'How to run'), `audit.py`, `ledger.js --play <commit> <out>`. Earlier note: a second fresh review of everything above (est1, est2, frac3b scored feel 3 for sameness; word3 stories vs picture 3), then regenerate: `python3 docs/v2-all/program/passes.py && python3 docs/v2-all/program/mk.py && node docs/v2-all/program/ledger.js`.
 
 ## Known, not fixed
 - On a phone the fraction board covers most of the small picture while he works (the story picture comes back between questions).
@@ -36,3 +36,6 @@ Batch: M3-FIX (S1 on est1 est2 frac3a-e word3 pv10k col3 mul3 rem3 geo3 dec3; pe
 - `node docs/v2-all/program/mistakes.js g3-math/est1`
 - `G2ONLY=g3-math/est1 G2SHOTS=<scratch> node docs/v2-all/program/run-test.js $PWD/v2/tests/g2-math-pv.js` (one at a time: parallel runs time out)
 - `node v2/tests/sky-bridges.js` (about 10 minutes)
+
+- Recording checks for the ledger: `STDAUDIT=/tmp/aud.json G2ONLY=g3-math/est1,g3-math/est2,... node <runner> $PWD/v2/tests/g2-math-pv.js` where the runner saves `{fails, oks}` as JSON (run-test.js only prints); then `python3 docs/v2-all/program/audit.py /tmp/aud.json` and `node docs/v2-all/program/ledger.js --play <commit> out.json`.
+- GR5-CONNEC (grammar g5-16..18): GR5-FIX2 claimed it 5 minutes before this seat; this seat dropped its claim.
