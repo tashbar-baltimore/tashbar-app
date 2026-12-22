@@ -1207,12 +1207,16 @@
 "play": {
 "at": "9d99b60ea",
 "both": true,
-"stale": []
+"stale": [
+"v2/app/g1-words/ws6.js"
+]
 },
 "rules": {
 "at": "f26fcb754",
 "ok": true,
-"stale": []
+"stale": [
+"v2/app/g1-words/ws6.js"
+]
 }
 },
 "g1-words/ws7": {
@@ -2792,12 +2796,16 @@
 "play": {
 "at": "040f9f585",
 "both": true,
-"stale": []
+"stale": [
+"v2/app/g4-math/ang5.js"
+]
 },
 "rules": {
 "at": "31ca7d0ff",
 "ok": true,
-"stale": []
+"stale": [
+"v2/app/g4-math/ang5.js"
+]
 }
 },
 "g4-math/area5": {
@@ -2900,12 +2908,16 @@
 "play": {
 "at": "000389c02",
 "both": true,
-"stale": []
+"stale": [
+"v2/app/g4-math/div5b.js"
+]
 },
 "rules": {
 "at": "0e29b6758",
 "ok": true,
-"stale": []
+"stale": [
+"v2/app/g4-math/div5b.js"
+]
 }
 },
 "g4-math/efr5": {
@@ -5658,11 +5670,9 @@
 "stale": []
 },
 "rules": {
-"at": "bc446a4c4",
+"at": "b54a91b50",
 "ok": true,
-"stale": [
-"v2/app/g8-math/exp9.js"
-]
+"stale": []
 }
 },
 "g8-math/fn9": {
@@ -5708,11 +5718,9 @@
 "stale": []
 },
 "rules": {
-"at": "6ced548bd",
+"at": "b54a91b50",
 "ok": false,
-"stale": [
-"v2/app/g8-math/nonlin9.js"
-]
+"stale": []
 }
 },
 "g8-math/pyth9": {
@@ -5758,11 +5766,9 @@
 "stale": []
 },
 "rules": {
-"at": "59bedcfe5",
+"at": "b54a91b50",
 "ok": true,
-"stale": [
-"v2/app/g8-math/rep9.js"
-]
+"stale": []
 }
 },
 "g8-math/root9": {
