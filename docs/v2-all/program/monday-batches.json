@@ -141,17 +141,29 @@
   "id": "M3-VERIFY-L23-G3",
   "sn": "Math",
   "g": "3",
+  "m": "VERIFY (checks)",
+  "n": 2,
+  "ids": [
+   "g3-math/est2",
+   "g3-math/word3"
+  ],
+  "owner": "L23-G3",
+  "rev": "COORD",
+  "due": "2026-12-26"
+ },
+ {
+  "id": "M3-VERIFY-L23-G3",
+  "sn": "Math",
+  "g": "3",
   "m": "VERIFY (look)",
-  "n": 15,
+  "n": 13,
   "ids": [
    "g3-math/est1",
-   "g3-math/est2",
    "g3-math/frac3a",
    "g3-math/frac3b",
    "g3-math/frac3c",
    "g3-math/frac3d",
    "g3-math/frac3e",
-   "g3-math/word3",
    "g3-math/meas3a",
    "g3-math/pv10k",
    "g3-math/col3",
@@ -362,10 +374,11 @@
   "sn": "Math",
   "g": "7",
   "m": "VERIFY (checks)",
-  "n": 2,
+  "n": 3,
   "ids": [
    "g7-math/dec8",
-   "g7-math/circ8"
+   "g7-math/circ8",
+   "g7-math/geo8"
   ],
   "owner": "M678-S1",
   "rev": "COORD",
@@ -391,19 +404,6 @@
   ],
   "owner": "L68-REST",
   "rev": "L-45-MEAS",
-  "due": "2026-12-27"
- },
- {
-  "id": "M7-VERIFY-M678-S1",
-  "sn": "Math",
-  "g": "7",
-  "m": "VERIFY (look)",
-  "n": 1,
-  "ids": [
-   "g7-math/geo8"
-  ],
-  "owner": "M678-S1",
-  "rev": "COORD",
   "due": "2026-12-27"
  },
  {
@@ -1385,22 +1385,6 @@
   "due": "2026-12-27"
  },
  {
-  "id": "RD5-FIX-WS1-CONNEC",
-  "sn": "Reading comprehension",
-  "g": "5",
-  "m": "FIX",
-  "n": 4,
-  "ids": [
-   "reading/r5-4",
-   "reading/r5-5",
-   "reading/r5-6",
-   "reading/r5-7"
-  ],
-  "owner": "WS1-CONNEC",
-  "rev": "WS4",
-  "due": "2026-12-25"
- },
- {
   "id": "RD5-FIX-RD-BUILD-5A",
   "sn": "Reading comprehension",
   "g": "5",
@@ -1414,6 +1398,22 @@
   "owner": "RD-BUILD-5A",
   "rev": "Z-READ",
   "due": "2026-12-25"
+ },
+ {
+  "id": "RD5-VERIFY-WS1-CONNEC",
+  "sn": "Reading comprehension",
+  "g": "5",
+  "m": "VERIFY (checks)",
+  "n": 4,
+  "ids": [
+   "reading/r5-4",
+   "reading/r5-5",
+   "reading/r5-6",
+   "reading/r5-7"
+  ],
+  "owner": "WS1-CONNEC",
+  "rev": "WS4",
+  "due": "2026-12-26"
  },
  {
   "id": "RD5-VERIFY-RD-CORE",
@@ -1484,10 +1484,10 @@
   "due": "2026-12-27"
  },
  {
-  "id": "RD7-FIX-RD78-FIX",
+  "id": "RD7-VERIFY-RD78-FIX",
   "sn": "Reading comprehension",
   "g": "7",
-  "m": "FIX",
+  "m": "VERIFY (checks)",
   "n": 2,
   "ids": [
    "reading/r7-2",
@@ -1495,7 +1495,7 @@
   ],
   "owner": "RD78-FIX",
   "rev": "COORD",
-  "due": "2026-12-25"
+  "due": "2026-12-26"
  },
  {
   "id": "RD7-VERIFY-RD-CORE",
@@ -1544,17 +1544,17 @@
   "due": "2026-12-27"
  },
  {
-  "id": "RD8-FIX-RD78-FIX",
+  "id": "RD8-VERIFY-RD78-FIX",
   "sn": "Reading comprehension",
   "g": "8",
-  "m": "FIX",
+  "m": "VERIFY (checks)",
   "n": 1,
   "ids": [
    "reading/r8-1"
   ],
   "owner": "RD78-FIX",
   "rev": "COORD",
-  "due": "2026-12-25"
+  "due": "2026-12-26"
  },
  {
   "id": "RD8-VERIFY-RD-CORE",
