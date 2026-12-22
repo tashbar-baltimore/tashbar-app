@@ -96,6 +96,6 @@
         '<div class="home">🏠 <b>At home:</b> ' + C.done.home + '</div>');
       window.__pv.done = true;
     } });
-    window.addEventListener('DOMContentLoaded', function () { PV.run({ id: C.id, shufPicks: !!C.shufPicks, skill: C.skill, builds: C.builds, game: C.game, grower: C.grower || { label: 'Sentence wall', slots: 40 }, photos: C.photos || [], guide: C.guide, screens: S }); });
+    window.addEventListener('DOMContentLoaded', function () { PV.run({ id: C.id, shufPicks: C.shufPicks !== false, /* MONDAY 2026-12-22: every grammar lesson shuffles its choices (MISTAKES 3c in 40 lessons); a unit sets shufPicks: false to keep an order */ skill: C.skill, builds: C.builds, game: C.game, grower: C.grower || { label: 'Sentence wall', slots: 40 }, photos: C.photos || [], guide: C.guide, screens: S }); });
   };
 })();

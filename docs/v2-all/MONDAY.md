@@ -1,0 +1,41 @@
+# MONDAY: finish the 2.0 core by Monday 2026-12-28 (daily report)
+
+Seat MON (session_01BjtXCTGC9X5MQHTddqi2g6). The tracker is `LEDGER.md`, section "MONDAY" (batches with owner, reviewer, due date and lesson IDs), regenerated from the shared build `claude/v2-all` by:
+
+```
+python3 docs/v2-all/program/passes.py && python3 docs/v2-all/program/mk.py && node docs/v2-all/program/ledger.js
+```
+
+Rules for every seat until Monday:
+1. A pass counts only for the files it ran on. `passes.py` keeps a pass when the lesson's own files are the same as at the pass, and sends it back to VERIFY when they changed. Every pass written here names its commit, its look link and its evidence (the check output, the fresh review file, the pictures looked at).
+2. Nothing is DONE until a person has played it at 1366x768 and phone size on the exact version and its fresh review (another seat, never the owner) has no score below 3 and no wrong answer.
+3. A seat is a job, not a chat. A new session in a seat writes its id in `program/monday.json` and STATUS.md, then resumes the batch rows in LEDGER.md.
+4. A shared fix (the stage, a maker such as `grammar/gr-unit.js`) is fixed once, and whoever makes it re-runs the rules check and the robot play on every lesson it touches, then regenerates the ledger.
+5. Nothing required is dropped quietly: a rung taken out of the core is a HOS QUESTION line here. Nothing goes live without Meir's approval.
+
+## 2026-12-22 (Tuesday night)
+
+**Done tonight**
+- Tracker regenerated from the shared build (8e1856c39): 776 required rungs. BUILD 118, CONNECT GAME 29, FIX 301, VERIFY (checks) 327, VERIFY (look) 1. **Verified passes: 0 rungs are DONE** (no person look is on record for any required rung on its current files).
+- Kept passes: 130 rules passes and 364 play passes still hold on unchanged files. **421 rules passes and 235 play passes were run on older files** (the lesson was rebuilt after its check, e.g. g0-math/look5 checked 12-20 02:28, rebuilt 20:38): they are VERIFY again, not counted.
+- Bug fixed in the ledger: Grade 2 math play results were never read (key mismatch), so Grade 2 showed "never played".
+- **Add to 20 → Sky Bridges:** g1-math/add1 teaches sums to 20 by filling a tray of 10, but its game opened on "Add 0, 1 and 2". It now opens on "All facts to 20", then "Add 8 and 9" (`half.js`; `v2/tests/half.js` 0 fails; opened as a student: the first bridge is 8 + 7).
+- **Grammar, one shared fix:** every grammar lesson now shuffles its choices (`gr-unit.js`): "the answer is always in the same place" went from 40 grammar lessons to 3 (g4-4, g4-13, g4-20, single check items).
+- MISTAKES baseline shrunk: 21 lessons no longer fail S1 (the scene rule).
+- Running now: the rules check and robot play at both sizes on the 327 VERIFY (checks) lessons, on commit 8e1856c39 (3 runs in parallel; results go into audit.json, play.json and the ledger).
+
+**Threats to Monday (flagged now)**
+1. **The scene rule (S1) fails in 307 lessons**, 215 of them grammar and 26 reading, all made by one maker (`grammar/gr-unit.js`). One shared fix (a story scene that stays in the middle, a sentence wall that grows in it, the tasks as taps on the story's own sentences) clears most of them; it then needs a fresh review and a look at both sizes. Started tonight (seat MON-GR).
+2. **Reading is the largest gap: 80 of 102 reading rungs are BUILD.** 51 are finished Review Room lessons (preview ready in their own player, not on the one lesson engine); 26 rungs are not written (RDG.L01.04-05, L02.01-05, L03.06-09, L05.01-07, L07.01-05, L08.01-05). Plan: one converter from Review Room lessons to the engine (seat MON-RD), then write the missing rungs. **If the converter is not playing by 12-24, the 26 unwritten rungs cannot all be ready on 12-26.**
+3. **Grammar Grade 5: 38 rungs not built** (GRAM.L05.13-29, L05.41-51, MECH.L05.04, 05, 10, 11, 12 and others; full list in LEDGER.md batch GR5-BUILD).
+4. **A person look at every required rung (776) in two days** is not possible for one or two people. HOS QUESTION: may the look on 12-27 be a sample per batch (the first, the last and every changed lesson), with the robot play at both sizes on every lesson?
+5. **Word Study K: 26 rungs (k-read/r21-r46) have no game half**, and g1-words/parts and ends. Owner WS1.
+6. **Shared test already red on the shared build, not from tonight's changes:** `v2/tests/mistakes.js` fails on grammar/g3-70 (the right choice is the longest in 12 of 30) and on untaught words in Word Study Level 2 (Units 1, 4-8, 10, 15, 17, 21, 22, 24, 25, 27). Owners: MON-GR and WS2.
+7. The end-to-end test on the three Chromebooks (12-27, 12-28) needs a person at the machines with the made-up accounts. HOS QUESTION: who sits at the Chromebooks, and at what time?
+
+**HOS QUESTIONS**
+- Are Writing (Grades 4 and 6), Science, History and geography, and Financial literacy out of the Monday core? They are listed on the tracker, not dropped.
+- May the 12-27 look be a sample per batch (threat 4)?
+- Who runs the Chromebook end-to-end test, and when (threat 7)?
+
+**Remaining lesson IDs:** every unfinished ID is in LEDGER.md, section MONDAY, "Batches" (one row per batch, IDs in the last column).

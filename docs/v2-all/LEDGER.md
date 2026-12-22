@@ -16,7 +16,7 @@ Seats are from STATUS.md (sections F, H). Grammar, Writing, Science, History and
 | Math | 3 | 29 | 29 | 14 | 28 | 27 | 29 | 29 | L-23 |
 | Math | 4 | 29 | 29 | 18 | 29 | 29 | 29 | 29 | L-45 |
 | Math | 5 | 14 | 14 | 3 | 14 | 14 | 14 | 14 | L-45 |
-| Math | 6 | 17 | 17 | 13 | 16 | 17 | 17 | 17 | L-68 |
+| Math | 6 | 17 | 17 | 12 | 16 | 17 | 17 | 17 | L-68 |
 | Math | 7 | 13 | 13 | 10 | 13 | 13 | 13 | 13 | L-68 |
 | Math | 8 | 17 | 17 | 7 | 16 | 17 | 17 | 17 | L-68 |
 | Word Study and Spelling | K | 46 | 46 | 0 | 0 | 20 | 0 | 15 | WS1 |
@@ -46,7 +46,7 @@ Seats are from STATUS.md (sections F, H). Grammar, Writing, Science, History and
 | Science (Niflaos HaBorei) | 1-8 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | no seat yet |
 | History and geography | 2-8 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | no seat yet |
 | Financial literacy | 6-8 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | no seat yet |
-| **All** | | **781** | **712** | **258** | **536** | **626** | **562** | **597** | |
+| **All** | | **781** | **712** | **257** | **536** | **626** | **562** | **597** | |
 
 ## MONDAY: what is left in every required unit (finish 2026-12-28)
 
@@ -62,7 +62,7 @@ Required: Math, Word Study and Spelling, Grammar, capitals and punctuation, Read
 | Math | 3 | 29 | 0 | 1 | 14 | 14 | 0 |
 | Math | 4 | 29 | 0 | 0 | 11 | 18 | 0 |
 | Math | 5 | 14 | 0 | 0 | 11 | 3 | 0 |
-| Math | 6 | 17 | 0 | 0 | 3 | 14 | 0 |
+| Math | 6 | 17 | 0 | 0 | 4 | 13 | 0 |
 | Math | 7 | 13 | 0 | 0 | 3 | 10 | 0 |
 | Math | 8 | 17 | 0 | 0 | 9 | 8 | 0 |
 | Word Study and Spelling | K | 46 | 0 | 26 | 0 | 20 | 0 |
@@ -87,7 +87,7 @@ Required: Math, Word Study and Spelling, Grammar, capitals and punctuation, Read
 | Reading comprehension | 6 | 13 | 7 | 0 | 6 | 0 | 0 |
 | Reading comprehension | 7 | 12 | 12 | 0 | 0 | 0 | 0 |
 | Reading comprehension | 8 | 12 | 12 | 0 | 0 | 0 | 0 |
-| **All required** | | **776** | **118** | **29** | **301** | **327** | **1** |
+| **All required** | | **776** | **118** | **29** | **302** | **326** | **1** |
 
 **Not required for Monday:** Writing 4 (1), Writing 6 (1), Science (Niflaos HaBorei) 1-8 (1), History and geography 2-8 (1), Financial literacy 6-8 (1). Not in the Monday core (the Royal Road order, HoS 2026-12-20 decision 4: math, word study and spelling, grammar, reading comprehension). Listed, never dropped. HOS QUESTION: are Writing, Science, History and Financial literacy out of the Monday core?
 
@@ -107,8 +107,8 @@ Required: Math, Word Study and Spelling, Grammar, capitals and punctuation, Read
 | M4-VERIFY | Math | 4 | VERIFY (checks) | 18 | L-45 (session_019CjfB3ShzTC9mC3EAbLWVX) | L-68 | 2026-12-26 | `g4-math/pv5a` `g4-math/pv5b` `g4-math/pv5c` `g4-math/pv5d` `g4-math/fact12` `g4-math/expr5` `g4-math/cmp5` `g4-math/word5` `g4-math/fact5` `g4-math/ang5` `g4-math/efr5` `g4-math/mix5` `g4-math/afr5` `g4-math/dec5` `g4-math/unit5` `g4-math/area5` `g4-math/plot5` `g4-math/neg5` |
 | M5-FIX | Math | 5 | FIX | 11 | L-45 (session_019CjfB3ShzTC9mC3EAbLWVX) | L-68 | 2026-12-25 | `g5-math/pv6a` `g5-math/mul6` `g5-math/div6a` `g5-math/div6b` `g5-math/ord6` `g5-math/expr6` `g5-math/eq6` `g5-math/mdec6` `g5-math/vol6` `g5-math/cgrid6` `g5-math/conv6` |
 | M5-VERIFY | Math | 5 | VERIFY (checks) | 3 | L-45 (session_019CjfB3ShzTC9mC3EAbLWVX) | L-68 | 2026-12-26 | `g5-math/ufr6` `g5-math/mfr6` `g5-math/dfr6` |
-| M6-FIX | Math | 6 | FIX | 3 | L-68 (session_01Ub8m78pXi2xXNNvttUtgyX) | L-K1 | 2026-12-25 | `g6-math/dec7` `g6-math/gcf7` `g6-math/fdp7` |
-| M6-VERIFY | Math | 6 | VERIFY (checks) | 14 | L-68 (session_01Ub8m78pXi2xXNNvttUtgyX) | L-K1 | 2026-12-26 | `g6-math/exp7` `g6-math/prop7` `g6-math/frac7` `g6-math/int7a` `g6-math/int7b` `g6-math/expr7` `g6-math/eq7` `g6-math/ratio7` `g6-math/pct7` `g6-math/stat7` `g6-math/area7` `g6-math/vol7` `g6-math/prob7` `g6-math/quad7` |
+| M6-FIX | Math | 6 | FIX | 4 | L-68 (session_01Ub8m78pXi2xXNNvttUtgyX) | L-K1 | 2026-12-25 | `g6-math/exp7` `g6-math/dec7` `g6-math/gcf7` `g6-math/fdp7` |
+| M6-VERIFY | Math | 6 | VERIFY (checks) | 13 | L-68 (session_01Ub8m78pXi2xXNNvttUtgyX) | L-K1 | 2026-12-26 | `g6-math/prop7` `g6-math/frac7` `g6-math/int7a` `g6-math/int7b` `g6-math/expr7` `g6-math/eq7` `g6-math/ratio7` `g6-math/pct7` `g6-math/stat7` `g6-math/area7` `g6-math/vol7` `g6-math/prob7` `g6-math/quad7` |
 | M7-FIX | Math | 7 | FIX | 3 | L-68 (session_01Ub8m78pXi2xXNNvttUtgyX) | L-K1 | 2026-12-25 | `g7-math/dec8` `g7-math/circ8` `g7-math/geo8` |
 | M7-VERIFY | Math | 7 | VERIFY (checks) | 10 | L-68 (session_01Ub8m78pXi2xXNNvttUtgyX) | L-K1 | 2026-12-26 | `g7-math/rat8a` `g7-math/rat8b` `g7-math/simp8` `g7-math/eq8` `g7-math/story8` `g7-math/ineq8` `g7-math/prop8` `g7-math/scale8` `g7-math/pct8` `g7-math/int8` |
 | M8-FIX | Math | 8 | FIX | 9 | L-68 (session_01Ub8m78pXi2xXNNvttUtgyX) | L-K1 | 2026-12-25 | `g8-math/fn9` `g8-math/slope9` `g8-math/solve9` `g8-math/line9` `g8-math/sys9` `g8-math/exp9` `g8-math/nonlin9` `g8-math/root9` `g8-math/real9` |
@@ -131,25 +131,25 @@ Required: Math, Word Study and Spelling, Grammar, capitals and punctuation, Read
 | GR5-BUILD | Grammar, capitals and punctuation | 5 | BUILD | 38 | MON-GR (session_01BjtXCTGC9X5MQHTddqi2g6) | WS4 | 2026-12-25 | `GRAM.L05.13` `GRAM.L05.14` `GRAM.L05.15` `GRAM.L05.16` `GRAM.L05.17` `GRAM.L05.18` `GRAM.L05.19` `MECH.L05.04` `GRAM.L05.20` `GRAM.L05.21` `GRAM.L05.22` `GRAM.L05.23` `GRAM.L05.24` `GRAM.L05.25` `GRAM.L05.26` `MECH.L05.05` `GRAM.L05.27` `GRAM.L05.28` `GRAM.L05.29` `GRAM.L05.41` `MECH.L05.10` `GRAM.L05.42` `GRAM.L05.43` `MECH.L05.11` `GRAM.L05.44` `GRAM.L05.45` `GRAM.L05.46` `GRAM.L05.47` `GRAM.L05.48` `MECH.L05.12` `GRAM.L05.49` `GRAM.L05.50` `GRAM.L05.51` `GRAM.L05.52` `MECH.L05.13` `GRAM.L05.53` `GRAM.L05.54` `GRAM.L05.55` |
 | GR5-FIX | Grammar, capitals and punctuation | 5 | FIX | 30 | MON-GR (session_01BjtXCTGC9X5MQHTddqi2g6) | WS4 | 2026-12-25 | `grammar/g5-1` `grammar/g5-2` `grammar/g5-3` `grammar/g5-4` `grammar/g5-5` `grammar/g5-6` `grammar/g5-7` `grammar/g5-8` `grammar/g5-9` `grammar/g5-10` `grammar/g5-11` `grammar/g5-12` `grammar/g5-13` `grammar/g5-14` `grammar/g5-15` `grammar/g5-35` `grammar/g5-36` `grammar/g5-37` `grammar/g5-38` `grammar/g5-39` `grammar/g5-40` `grammar/g5-41` `grammar/g5-42` `grammar/g5-43` `grammar/g5-44` `grammar/g5-45` `grammar/g5-46` `grammar/g5-47` `grammar/g5-48` `grammar/g5-49` |
 | GR6-FIX | Grammar, capitals and punctuation | 6 | FIX | 40 | MON-GR (session_01BjtXCTGC9X5MQHTddqi2g6) | WS4 | 2026-12-25 | `grammar/g6-1` `grammar/g6-2` `grammar/g6-3` `grammar/g6-4` `grammar/g6-5` `grammar/g6-6` `grammar/g6-7` `grammar/g6-8` `grammar/g6-9` `grammar/g6-10` `grammar/g6-11` `grammar/g6-12` `grammar/g6-13` `grammar/g6-14` `grammar/g6-15` `grammar/g6-16` `grammar/g6-17` `grammar/g6-18` `grammar/g6-19` `grammar/g6-20` `grammar/g6-21` `grammar/g6-22` `grammar/g6-23` `grammar/g6-24` `grammar/g6-25` `grammar/g6-26` `grammar/g6-27` `grammar/g6-28` `grammar/g6-29` `grammar/g6-30` `grammar/g6-31` `grammar/g6-32` `grammar/g6-33` `grammar/g6-34` `grammar/g6-35` `grammar/g6-36` `grammar/g6-37` `grammar/g6-38` `grammar/g6-39` `grammar/g6-40` |
-| RD1-BUILD | Reading comprehension | 1 | BUILD | 3 | MON-RD (session_01BjtXCTGC9X5MQHTddqi2g6) | WS5 | 2026-12-25 | `RDG.L01.04` `RDG.L01.05` `board/` |
+| RD1-BUILD | Reading comprehension | 1 | BUILD | 3 | MON-RD (session_01BjtXCTGC9X5MQHTddqi2g6) | WS5 | 2026-12-25 | `RDG.L01.04` `RDG.L01.05` `T-0002` |
 | RD1-VERIFY | Reading comprehension | 1 | VERIFY (checks) | 3 | MON-RD (session_01BjtXCTGC9X5MQHTddqi2g6) | WS5 | 2026-12-26 | `reading/r1-1` `reading/r1-2` `reading/r1-3` |
-| RD2-BUILD | Reading comprehension | 2 | BUILD | 12 | MON-RD (session_01BjtXCTGC9X5MQHTddqi2g6) | WS5 | 2026-12-25 | `RDG.L02.01` `RDG.L02.02` `RDG.L02.03` `RDG.L02.04` `RDG.L02.05` `board/` `board/` `board/` `board/` `board/` `board/` `board/` |
-| RD3-BUILD | Reading comprehension | 3 | BUILD | 11 | MON-RD (session_01BjtXCTGC9X5MQHTddqi2g6) | WS5 | 2026-12-25 | `RDG.L03.06` `RDG.L03.07` `RDG.L03.08` `RDG.L03.09` `board/` `board/` `board/` `board/` `board/` `board/` `board/` |
+| RD2-BUILD | Reading comprehension | 2 | BUILD | 12 | MON-RD (session_01BjtXCTGC9X5MQHTddqi2g6) | WS5 | 2026-12-25 | `RDG.L02.01` `RDG.L02.02` `RDG.L02.03` `RDG.L02.04` `RDG.L02.05` `T-0001` `T-0009` `T-0016` `T-0023` `T-0030` `T-0037` `T-0044` |
+| RD3-BUILD | Reading comprehension | 3 | BUILD | 11 | MON-RD (session_01BjtXCTGC9X5MQHTddqi2g6) | WS5 | 2026-12-25 | `RDG.L03.06` `RDG.L03.07` `RDG.L03.08` `RDG.L03.09` `T-0003` `T-0010` `T-0017` `T-0024` `T-0031` `T-0038` `T-0045` |
 | RD3-FIX | Reading comprehension | 3 | FIX | 5 | MON-RD (session_01BjtXCTGC9X5MQHTddqi2g6) | WS5 | 2026-12-25 | `reading/r3-1` `reading/r3-2` `reading/r3-3` `reading/r3-4` `reading/r3-5` |
-| RD4-BUILD | Reading comprehension | 4 | BUILD | 9 | MON-RD (session_01BjtXCTGC9X5MQHTddqi2g6) | WS5 | 2026-12-25 | `board/` `board/` `board/` `board/` `board/` `board/` `board/` `board/` `board/` |
+| RD4-BUILD | Reading comprehension | 4 | BUILD | 9 | MON-RD (session_01BjtXCTGC9X5MQHTddqi2g6) | WS5 | 2026-12-25 | `T-0006` `T-0011` `T-0018` `T-0025` `T-0032` `T-0039` `T-0046` `T-0051` `T-0052` |
 | RD4-FIX | Reading comprehension | 4 | FIX | 8 | MON-RD (session_01BjtXCTGC9X5MQHTddqi2g6) | WS5 | 2026-12-25 | `reading/r4-1` `reading/r4-2` `reading/r4-3` `reading/r4-4` `reading/r4-5` `reading/r4-6` `reading/r4-7` `reading/r4-8` |
-| RD5-BUILD | Reading comprehension | 5 | BUILD | 14 | MON-RD (session_01BjtXCTGC9X5MQHTddqi2g6) | WS5 | 2026-12-25 | `RDG.L05.01` `RDG.L05.02` `RDG.L05.03` `RDG.L05.04` `RDG.L05.05` `RDG.L05.06` `RDG.L05.07` `board/` `board/` `board/` `board/` `board/` `board/` `board/` |
-| RD6-BUILD | Reading comprehension | 6 | BUILD | 7 | MON-RD (session_01BjtXCTGC9X5MQHTddqi2g6) | WS5 | 2026-12-25 | `board/` `board/` `board/` `board/` `board/` `board/` `board/` |
+| RD5-BUILD | Reading comprehension | 5 | BUILD | 14 | MON-RD (session_01BjtXCTGC9X5MQHTddqi2g6) | WS5 | 2026-12-25 | `RDG.L05.01` `RDG.L05.02` `RDG.L05.03` `RDG.L05.04` `RDG.L05.05` `RDG.L05.06` `RDG.L05.07` `T-0004` `T-0012` `T-0019` `T-0026` `T-0033` `T-0040` `T-0047` |
+| RD6-BUILD | Reading comprehension | 6 | BUILD | 7 | MON-RD (session_01BjtXCTGC9X5MQHTddqi2g6) | WS5 | 2026-12-25 | `T-0007` `T-0013` `T-0020` `T-0027` `T-0034` `T-0041` `T-0048` |
 | RD6-FIX | Reading comprehension | 6 | FIX | 6 | MON-RD (session_01BjtXCTGC9X5MQHTddqi2g6) | WS5 | 2026-12-25 | `reading/r6-1` `reading/r6-2` `reading/r6-3` `reading/r6-4` `reading/r6-5` `reading/r6-6` |
-| RD7-BUILD | Reading comprehension | 7 | BUILD | 12 | MON-RD (session_01BjtXCTGC9X5MQHTddqi2g6) | WS5 | 2026-12-25 | `RDG.L07.01` `RDG.L07.02` `RDG.L07.03` `RDG.L07.04` `RDG.L07.05` `board/` `board/` `board/` `board/` `board/` `board/` `board/` |
-| RD8-BUILD | Reading comprehension | 8 | BUILD | 12 | MON-RD (session_01BjtXCTGC9X5MQHTddqi2g6) | WS5 | 2026-12-25 | `RDG.L08.01` `RDG.L08.02` `RDG.L08.03` `RDG.L08.04` `RDG.L08.05` `board/` `board/` `board/` `board/` `board/` `board/` `board/` |
+| RD7-BUILD | Reading comprehension | 7 | BUILD | 12 | MON-RD (session_01BjtXCTGC9X5MQHTddqi2g6) | WS5 | 2026-12-25 | `RDG.L07.01` `RDG.L07.02` `RDG.L07.03` `RDG.L07.04` `RDG.L07.05` `T-0005` `T-0014` `T-0021` `T-0028` `T-0035` `T-0042` `T-0049` |
+| RD8-BUILD | Reading comprehension | 8 | BUILD | 12 | MON-RD (session_01BjtXCTGC9X5MQHTddqi2g6) | WS5 | 2026-12-25 | `RDG.L08.01` `RDG.L08.02` `RDG.L08.03` `RDG.L08.04` `RDG.L08.05` `T-0008` `T-0015` `T-0022` `T-0029` `T-0036` `T-0043` `T-0050` |
 
 ## The gaps, by next step
 
 | Next step | Rungs |
 |---|---|
-| fix the rules it fails | 304 |
-| a person looks at 1366 and phone size | 257 |
+| fix the rules it fails | 305 |
+| a person looks at 1366 and phone size | 256 |
 | run the rules check (audit.py) | 98 |
 | write and build the lesson | 69 |
 | move onto the shared stage (a reading/ page), then the rules check | 52 |
@@ -301,7 +301,7 @@ Required: Math, Word Study and Spelling, Grammar, capitals and punctuation, Read
 | MATH.OPS.L05.02 | Long division by 1 digit (after the fluency gate) | `/g4-math/div5b.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Builders’ Yard | yes | yes (robot, 2026-12-21) | **FIX** | FAILS MISTAKES S1 (mistakes-baseline.json) | fix the rules it fails | L-45 |
 | MATH.OPS.L05.05 | Stories: what the remainder means | `/g4-math/word5.html` | yes | meets | yes, none below 3 | yes: The Builders’ Yard | yes | yes (robot, 2026-12-21) | **VERIFY (checks)** | rules pass at 851da40f6 is stale (word5.js changed); play at dca802540 is stale | a person looks at 1366 and phone size | L-45 |
 | MATH.OPS.L05.11 | Factors, multiples, prime and composite | `/g4-math/fact5.html` | yes | meets | yes, none below 3 | yes: The Sky Bridges | yes | yes (robot, 2026-12-21) | **VERIFY (checks)** | rules pass at b113aaaab is stale (fact5.js changed) | a person looks at 1366 and phone size | L-45 |
-| MATH.OPS.L06.02 | Divide by 2 digits | `/g5-math/div6b.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Builders’ Yard | yes | yes (robot, 2026-12-21) | **FIX** | FAILS MISTAKES S1 (mistakes-baseline.json) | fix the rules it fails | L-45 |
+| MATH.OPS.L06.02 | Divide by 2 digits | `/g5-math/div6b.html` | yes | FAILS MISTAKES S1, M7c (mistakes-baseline.json) | yes, none below 3 | yes: The Builders’ Yard | yes | yes (robot, 2026-12-21) | **FIX** | FAILS MISTAKES S1, M7c (mistakes-baseline.json) | fix the rules it fails | L-45 |
 | MATH.GEO.L05.01 | Lines, rays, angles; measure angles | `/g4-math/ang5.html` | yes | meets | yes, none below 3 | yes: The Sky Bridges | yes | yes (robot, 2026-12-21) | **VERIFY (checks)** | play at dca802540 is stale | a person looks at 1366 and phone size | L-45 |
 | MATH.GEO.L05.02 | Classify triangles and quadrilaterals; symmetry | `/g4-math/shp5.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Valley Flight F1,F2,F3 | yes | yes (robot, 2026-12-21) | **FIX** | FAILS MISTAKES S1 (mistakes-baseline.json) | fix the rules it fails | L-45 |
 | MATH.FRAC.L05.01 | Equivalent fractions; compare and order | `/g4-math/efr5.html` | yes | meets | yes, none below 3 | yes: The River Run W1 | yes | yes (robot, 2026-12-21) | **VERIFY (checks)** | rules pass at 8c480da90 is stale (efr5.js changed); play at dca802540 is stale | a person looks at 1366 and phone size | L-45 |
@@ -322,14 +322,14 @@ Required: Math, Word Study and Spelling, Grammar, capitals and punctuation, Read
 | MATH.PV.L06.01 | Place value to billions; powers of ten | `/g5-math/pv6a.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Builders’ Yard | yes | yes (robot, 2026-12-21) | **FIX** | FAILS MISTAKES S1 (mistakes-baseline.json) | fix the rules it fails | L-45 |
 | MATH.OPS.L06.01 | Multiply multi-digit numbers | `/g5-math/mul6.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Builders’ Yard | yes | yes (robot, 2026-12-21) | **FIX** | FAILS MISTAKES S1 (mistakes-baseline.json) | fix the rules it fails | L-45 |
 | MATH.OPS.L06.06 | Divide by tens; estimate each quotient digit | `/g5-math/div6a.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Builders’ Yard | yes | yes (robot, 2026-12-21) | **FIX** | FAILS MISTAKES S1 (mistakes-baseline.json) | fix the rules it fails | L-45 |
-| MATH.OPS.L06.02 | Long division by 2 digits | `/g5-math/div6b.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Builders’ Yard | yes | yes (robot, 2026-12-21) | **FIX** | FAILS MISTAKES S1 (mistakes-baseline.json) | fix the rules it fails | L-45 |
+| MATH.OPS.L06.02 | Long division by 2 digits | `/g5-math/div6b.html` | yes | FAILS MISTAKES S1, M7c (mistakes-baseline.json) | yes, none below 3 | yes: The Builders’ Yard | yes | yes (robot, 2026-12-21) | **FIX** | FAILS MISTAKES S1, M7c (mistakes-baseline.json) | fix the rules it fails | L-45 |
 | MATH.OPS.L06.05 | Order of operations | `/g5-math/ord6.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Builders’ Yard | yes | yes (robot, 2026-12-21) | **FIX** | FAILS MISTAKES S1 (mistakes-baseline.json) | fix the rules it fails | L-45 |
 | MATH.OPS.L06.07 | Write and read expressions | `/g5-math/expr6.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Builders’ Yard | yes | yes (robot, 2026-12-21) | **FIX** | FAILS MISTAKES S1 (mistakes-baseline.json) | fix the rules it fails | L-45 |
 | MATH.OPS.L06.08 | Letters for unknowns (bar model to equation) | `/g5-math/eq6.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Builders’ Yard | yes | yes (robot, 2026-12-21) | **FIX** | FAILS MISTAKES S1 (mistakes-baseline.json) | fix the rules it fails | L-45 |
 | MATH.FRAC.L06.01 | Add and subtract unlike fractions | `/g5-math/ufr6.html` | yes | meets | yes, none below 3 | yes: The River Run W5 | yes | yes (robot, 2026-12-21) | **VERIFY (checks)** | rules pass at 4b54edef6 is stale (ufr6.js changed); play at dca802540 is stale | a person looks at 1366 and phone size | L-45 |
 | MATH.FRAC.L06.02 | Multiply fractions | `/g5-math/mfr6.html` | yes | meets | yes, none below 3 | yes: The River Run W6 | yes | yes (robot, 2026-12-21) | **VERIFY (checks)** | rules pass at 4b54edef6 is stale (mfr6.js changed); play at dca802540 is stale | a person looks at 1366 and phone size | L-45 |
 | MATH.FRAC.L06.03 | Divide a fraction by a whole number and a whole by a fraction | `/g5-math/dfr6.html` | yes | meets | yes, none below 3 | yes: The River Run W7 | yes | yes (robot, 2026-12-21) | **VERIFY (checks)** | rules pass at 4b54edef6 is stale (dfr6.js changed); play at dca802540 is stale | a person looks at 1366 and phone size | L-45 |
-| MATH.FRAC.L06.04 | Decimals: multiply and divide | `/g5-math/mdec6.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Harbour Pilot C1,C2 | yes | yes (robot, 2026-12-21) | **FIX** | FAILS MISTAKES S1 (mistakes-baseline.json) | fix the rules it fails | L-45 |
+| MATH.FRAC.L06.04 | Decimals: multiply and divide | `/g5-math/mdec6.html` | yes | FAILS MISTAKES S1, M3e (mistakes-baseline.json) | yes, none below 3 | yes: The Harbour Pilot C1,C2 | yes | yes (robot, 2026-12-21) | **FIX** | FAILS MISTAKES S1, M3e (mistakes-baseline.json) | fix the rules it fails | L-45 |
 | MATH.MEAS.L06.01 | Volume of prisms | `/g5-math/vol6.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Builders’ Yard | yes | yes (robot, 2026-12-21) | **FIX** | FAILS MISTAKES S1 (mistakes-baseline.json) | fix the rules it fails | L-45 |
 | MATH.GEO.L06.01 | Patterns from rules on the coordinate grid | `/g5-math/cgrid6.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Builders’ Yard | yes | yes (robot, 2026-12-21) | **FIX** | FAILS MISTAKES S1 (mistakes-baseline.json) | fix the rules it fails | L-45 |
 | MATH.MEAS.L06.02 | Convert units; line plots with fractions | `/g5-math/conv6.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Builders’ Yard U3,U4 | yes | yes (robot, 2026-12-21) | **FIX** | FAILS MISTAKES S1 (mistakes-baseline.json) | fix the rules it fails | L-45 |
@@ -338,11 +338,11 @@ Required: Math, Word Study and Spelling, Grammar, capitals and punctuation, Read
 
 | Code | Skill | Lesson | Built | Rules | Review | Game half | Pictures | Played | MONDAY | Why | Next step | Seat |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| MATH.OPS.L07.03 | Exponents and order of operations | `/g6-math/exp7.html` | yes | meets | yes, none below 3 | yes: The Sky Bridges | yes | yes (robot, 2026-12-21) | **VERIFY (checks)** | rules pass at a59be54ff is stale (exp7.js changed); play at dca802540 is stale | a person looks at 1366 and phone size | L-68 |
+| MATH.OPS.L07.03 | Exponents and order of operations | `/g6-math/exp7.html` | yes | FAILS MISTAKES M3e (mistakes-baseline.json) | yes, none below 3 | yes: The Sky Bridges | yes | yes (robot, 2026-12-21) | **FIX** | FAILS MISTAKES M3e (mistakes-baseline.json) | fix the rules it fails | L-68 |
 | MATH.ALG.L07.05 | Properties of numbers | `/g6-math/prop7.html` | yes | meets | yes, none below 3 | yes: The Sky Bridges | yes | yes (robot, 2026-12-21) | **VERIFY (checks)** | rules pass at 3f02e90e9 is stale (prop7.js changed); play at dca802540 is stale | a person looks at 1366 and phone size | L-68 |
 | MATH.OPS.L07.02 | Multiply and divide decimals | `/g6-math/dec7.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Harbour Pilot M1,M2 | yes | yes (robot, 2026-12-21) | **FIX** | FAILS MISTAKES S1 (mistakes-baseline.json) | fix the rules it fails | L-68 |
 | MATH.NUM.L07.02 | Prime factorization, GCF and LCM | `/g6-math/gcf7.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Builders’ Yard | yes | yes (robot, 2026-12-21) | **FIX** | FAILS MISTAKES S1 (mistakes-baseline.json) | fix the rules it fails | L-68 |
-| MATH.ALG.L07.07 | Fractions, decimals and percents | `/g6-math/fdp7.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Harbour Pilot P1,P2 | yes | yes (robot, 2026-12-21) | **FIX** | FAILS MISTAKES S1 (mistakes-baseline.json) | fix the rules it fails | L-68 |
+| MATH.ALG.L07.07 | Fractions, decimals and percents | `/g6-math/fdp7.html` | yes | FAILS MISTAKES S1, M3f (mistakes-baseline.json) | yes, none below 3 | yes: The Harbour Pilot P1,P2 | yes | yes (robot, 2026-12-21) | **FIX** | FAILS MISTAKES S1, M3f (mistakes-baseline.json) | fix the rules it fails | L-68 |
 | MATH.FRAC.L07.01 | Multiply and divide fractions and mixed numbers | `/g6-math/frac7.html` | yes | meets | yes, none below 3 | yes: The Sky Bridges | yes | yes (robot, 2026-12-21) | **VERIFY (checks)** | rules pass at c4cce4cf2 is stale (frac7.js changed); play at dca802540 is stale | a person looks at 1366 and phone size | L-68 |
 | MATH.NUM.L07.01 | Integers: compare, order, add, subtract | `/g6-math/int7a.html` | yes | meets | yes, none below 3 | yes: The Sky Bridges | yes | yes (robot, 2026-12-21) | **VERIFY (checks)** | rules pass at a59be54ff is stale (int7a.js changed); play at dca802540 is stale | a person looks at 1366 and phone size | L-68 |
 | MATH.NUM.L08.02 | Integers: multiply and divide | `/g6-math/int7b.html` | yes | meets | yes, none below 3 | yes: The Sky Bridges | yes | yes (robot, 2026-12-21) | **VERIFY (checks)** | rules pass at a59be54ff is stale (int7b.js changed); play at dca802540 is stale | a person looks at 1366 and phone size | L-68 |
@@ -378,11 +378,11 @@ Required: Math, Word Study and Spelling, Grammar, capitals and punctuation, Read
 
 | Code | Skill | Lesson | Built | Rules | Review | Game half | Pictures | Played | MONDAY | Why | Next step | Seat |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| MATH.FUNC.L09.01 | Functions and sequences | `/g8-math/fn9.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Sky Bridges | yes | yes (robot, 2026-12-21) | **FIX** | FAILS MISTAKES S1 (mistakes-baseline.json) | fix the rules it fails | L-68 |
+| MATH.FUNC.L09.01 | Functions and sequences | `/g8-math/fn9.html` | yes | FAILS MISTAKES S1, M7c (mistakes-baseline.json) | yes, none below 3 | yes: The Sky Bridges | yes | yes (robot, 2026-12-21) | **FIX** | FAILS MISTAKES S1, M7c (mistakes-baseline.json) | fix the rules it fails | L-68 |
 | MATH.ALG.L09.01 | Slope, rate of change, direct variation | `/g8-math/slope9.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Sky Bridges | yes | yes (robot, 2026-12-21) | **FIX** | FAILS MISTAKES S1 (mistakes-baseline.json) | fix the rules it fails | L-68 |
-| MATH.ALG.L09.03 | Solve multi-step linear equations | `/g8-math/solve9.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Sky Bridges | yes | yes (robot, 2026-12-21) | **FIX** | FAILS MISTAKES S1 (mistakes-baseline.json) | fix the rules it fails | L-68 |
+| MATH.ALG.L09.03 | Solve multi-step linear equations | `/g8-math/solve9.html` | yes | FAILS MISTAKES S1, M3d, M7c (mistakes-baseline.json) | yes, none below 3 | yes: The Sky Bridges | yes | yes (robot, 2026-12-21) | **FIX** | FAILS MISTAKES S1, M3d, M7c (mistakes-baseline.json) | fix the rules it fails | L-68 |
 | MATH.FUNC.L09.02 | Slope-intercept form; write linear equations | `/g8-math/line9.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Sky Bridges | yes | yes (robot, 2026-12-21) | **FIX** | FAILS MISTAKES S1 (mistakes-baseline.json) | fix the rules it fails | L-68 |
-| MATH.ALG.L09.04 | Systems of equations | `/g8-math/sys9.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Sky Bridges | yes | yes (robot, 2026-12-21) | **FIX** | FAILS MISTAKES S1 (mistakes-baseline.json) | fix the rules it fails | L-68 |
+| MATH.ALG.L09.04 | Systems of equations | `/g8-math/sys9.html` | yes | FAILS MISTAKES S1, M3d (mistakes-baseline.json) | yes, none below 3 | yes: The Sky Bridges | yes | yes (robot, 2026-12-21) | **FIX** | FAILS MISTAKES S1, M3d (mistakes-baseline.json) | fix the rules it fails | L-68 |
 | MATH.ALG.L09.02 | Exponents, negative exponents, scientific notation | `/g8-math/exp9.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Sky Bridges | yes | yes (robot, 2026-12-21) | **FIX** | FAILS MISTAKES S1 (mistakes-baseline.json) | fix the rules it fails | L-68 |
 |  | Linear and nonlinear functions | `/g8-math/nonlin9.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Sky Bridges NL | yes | yes (robot, 2026-12-21) | **FIX** | FAILS MISTAKES S1 (mistakes-baseline.json) | fix the rules it fails | L-68 |
 | MATH.NUM.L09.02 | Square roots and the real numbers | `/g8-math/root9.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Sky Bridges | yes | yes (robot, 2026-12-21) | **FIX** | FAILS MISTAKES S1 (mistakes-baseline.json) | fix the rules it fails | L-68 |

@@ -97,7 +97,7 @@ function row(s, g, r) {
   else if (!a || rStale || !pl || pStale) { mon = 'VERIFY (checks)'; why = [!a ? 'rules never run' : rStale ? 'rules pass at ' + rStale.at + ' is stale (' + rStale.stale.map(f => f.split('/').pop()).join(', ') + ' changed)' : '', !pl ? 'never played' : pStale ? 'play at ' + pStale.at + ' is stale' : ''].filter(Boolean).join('; '); }
   else { mon = 'VERIFY (look)'; why = 'rules ' + ps.rules.at + ', play ' + ps.play.at + ': kept, files unchanged'; }
   if (!req) { mon = 'NOT REQUIRED'; }
-  return { mon, why, id: L ? L.replace(/^\//, '').replace(/\.html$/, '') : (rr ? rr[1] : r.plan || r.code || ''), req, code: r.code || '', skill: (r.skill || '').replace(/\|/g, '/'), lesson: L === '/board/' && rr ? rr[1] : (L || r.plan || ''), built, rules, review, game, pics, played, next, seat };
+  return { mon, why, id: rr && (!L || L === '/board/') ? rr[1] : L ? L.replace(/^\//, '').replace(/\.html$/, '') : (r.plan || r.code || ''), req, code: r.code || '', skill: (r.skill || '').replace(/\|/g, '/'), lesson: L === '/board/' && rr ? rr[1] : (L || r.plan || ''), built, rules, review, game, pics, played, next, seat };
 }
 
 const rows = [], sum = [];
