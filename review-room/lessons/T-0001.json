@@ -369,7 +369,7 @@
    "pic": "g2-cup-p11",
    "order": "G2-CUP",
    "alt": "Earlier: Abba mixes pink frosting. The bunny sits on a chair by him. The clock shows ten.",
-   "text": "Hop sat by Abba at ten. He got pink frosting on his nose. Then he hopped to the den.",
+   "text": "Hop sat by Abba at ten. Hop got pink frosting on his nose. Then he hopped to the den.",
    "ask": {
     "q": "When did Hop get pink on his nose?",
     "answer": "at ten",
@@ -482,7 +482,7 @@
        "q": "Who ran up the hill?",
        "answer": "Gad",
        "hint": "He points back to a name. Read back to find it.",
-       "showWhy": "Gad had a red kite. He ran up the hill. He is Gad.",
+       "showWhy": "Gad had a new kite. He ran up the hill. He is Gad.",
        "slot": "who",
        "icon": "who",
        "label": "Who?",
@@ -576,7 +576,9 @@
     "q": "What did Eli float in the tub?",
     "answer": "a boat",
     "also": [
-     "boat"
+     "boat",
+     "a box",
+     "box"
     ],
     "slot": "what",
     "icon": "what",

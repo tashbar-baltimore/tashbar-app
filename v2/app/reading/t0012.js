@@ -251,7 +251,7 @@ RDR(Object.assign({ code: 'RDG.RR0012.L05', game: { game: 'word-tower', skill: '
     "slot": "glass",
     "fill": "A small kindness means a lot",
     "twin": {
-     "text": "Ari saw old Mrs. Stein struggling with her bags. He carried them up her three steps. It took one minute. She told everyone on the street about that boy for a week.",
+     "text": "Ari saw old Mr. Stein struggling with his bags. Ari carried them up his three steps. It took one minute. Mr. Stein told everyone on the street about that boy for a week.",
      "q": "What is the theme of the whole story?",
      "choices": [
       "A little help can mean a lot to someone.",
@@ -265,7 +265,7 @@ RDR(Object.assign({ code: 'RDG.RR0012.L05', game: { game: 'word-tower', skill: '
        "It took one minute"
       ],
       [
-       "She told everyone on the street about that boy for a week"
+       "told everyone on the street about that boy for a week"
       ]
      ],
      "hint": "A theme is for everyone. How long did his help take? How long did she remember it?",
@@ -561,12 +561,12 @@ RDR(Object.assign({ code: 'RDG.RR0012.L05', game: { game: 'word-tower', skill: '
     {
      "q": "Which is the best summary of this story?",
      "choices": [
-      "Dovid wanted a flashing doorbell for Bubby, but it would not light until his friends found the backwards battery, and then Bubby saw the light when guests came.",
+      "Dovid wanted a flashing doorbell for Bubby, but it would not light until his friend Nosson found the backwards battery, and then Bubby saw the light when guests came.",
       "Dovid wanted a flashing doorbell for Bubby, but it would not light, so he checked every wire and wanted to throw the whole thing in the trash and was close to quitting for good.",
       "Nosson looked closely at something in the basement and noticed a battery, and the friends were all working there together on a project.",
       "Dovid wanted a flashing doorbell for Bubby, but it would not light until he threw it away and built a brand new one the next day."
      ],
-     "answer": "Dovid wanted a flashing doorbell for Bubby, but it would not light until his friends found the backwards battery, and then Bubby saw the light when guests came.",
+     "answer": "Dovid wanted a flashing doorbell for Bubby, but it would not light until his friend Nosson found the backwards battery, and then Bubby saw the light when guests came.",
      "proof": [
       [
        "Dovid built a flashing doorbell for his Bubby"

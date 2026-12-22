@@ -331,11 +331,11 @@
    "ask": {
     "q": "What does the caption tell you that the other lines do not?",
     "choices": [
-     "what the bird in the picture likes for lunch",
+     "what the bird in the picture eats",
      "where you should hang a feeder in the yard",
      "where small birds can hide in the winter"
     ],
-    "answer": "what the bird in the picture likes for lunch",
+    "answer": "what the bird in the picture eats",
     "proof": [
      "This bird eats seeds."
     ],

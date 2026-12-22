@@ -784,7 +784,7 @@
   "pic": "crescent-moon-twilight-trees",
   "alt": "The moon and a few stars in the evening sky above dark trees.",
   "picAfter": true,
-  "text": "The lights went out. “I can't see a thing!” cried Dovid. Zaidy smiled. “Now we can see the stars.”",
+  "text": "The lights went out. “I can't see a thing!” cried Dovid. Zeidy smiled. “Now we can see the stars.”",
   "asks": [
    {
     "q": "How does Dovid see the dark?",
@@ -802,7 +802,7 @@
     "label": "Dovid:"
    },
    {
-    "q": "How does Zaidy see the dark?",
+    "q": "How does Zeidy see the dark?",
     "choices": [
      "As a good time to see stars.",
      "As scary and a bad thing.",
@@ -814,7 +814,7 @@
     ],
     "slot": "zaidy",
     "icon": "who",
-    "label": "Zaidy:"
+    "label": "Zeidy:"
    }
   ]
  },
@@ -956,7 +956,7 @@
     "ok": "yes"
    },
    {
-    "q": "How does Zaidy see the dark?",
+    "q": "How does Zeidy see the dark?",
     "ok": "yes"
    },
    {
