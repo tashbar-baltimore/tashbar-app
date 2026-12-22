@@ -40,11 +40,11 @@ GRU({
   teach: [
     { label: 'first verb', title: 'The first verb sets the time', text: 'Zeidy opened the box. He finds a map.',
       steps: [['<b>opened</b>: the past. The story is in the past.', [1], 'hA'],
-        ['<b>finds</b> slips to now. Fix it: <b>found</b>.', [5], 'hB']],
+        ['<b>finds</b> slips to now. Fix it: <b>found</b>.', [6], 'hB']],
       end: 'A story in the past stays in the past.' },
     { label: 'check each', title: 'Check every verb', text: 'We walked to the archive. Mr. Pollack opens a book.',
       steps: [['<b>walked</b>: the past.', [1], 'hA'],
-        ['<b>opens</b> slips. Fix it: <b>opened</b>.', [7], 'hB']],
+        ['<b>opens</b> slips. Fix it: <b>opened</b>.', [9], 'hB']],
       end: 'Check every verb after the first.' }
   ],
   we: [

@@ -91,7 +91,7 @@ GRU({
     T('The boys climbed and searched.', ['climbed', 'searched'], TA, '<b>climbed</b> and <b>searched</b>: what the boys did.'),
     P(ST, S('Binyamin ___ the door. (knocked hard)'), ['pounded on', 'tapped gently on', 'patted'], 0, 'Knocked hard: <b>pounded on</b>.'),
     F(AV, ['rowed', 'lantern', 'wondered', 'island', 'lifted'], ['rowed', 'wondered', 'lifted'], '<b>rowed, wondered, lifted</b> are actions. Lantern and island are things.'),
-    W('Who is right?', S('Tzvi Hirsch ___ the news. (said it softly)'), ['Yehuda', '<b>whispered</b>.<br>It tells exactly how.'], ['Avrumi', '<b>said</b>.<br>Said is the strongest verb here.'], 0, 'Said softly: <b>whispered</b>.', { c: ['Tzvi Hirsch', '<b>news</b>.<br>The news is the action in this line.'] }),
+    W('Who is right?', S('Tzvi Hirsch ___ the news. (said it softly)'), ['Yehuda', '<b>whispered</b>.<br>It tells exactly how.'], ['Avrumi', '<b>said</b>.<br>Said is the strongest verb here.'], 0, 'Said softly: <b>whispered</b>.', { c: ['Binyamin', '<b>news</b>.<br>The news is the action in this line.'] }),
     B('Cody dashed to the dock.', BS, '<b>dashed</b>: he went fast.', ['went', 'strolled'], { show: S('Cody went to the dock. (fast)') }),
     So('Seen or in the head?', ['seen', 'in the head'], [['swam', 0], ['hoped', 1], ['lifted', 0], ['remembered', 1]], 'You can see swam and lifted. Hoped and remembered happen in the head.'),
     P(ST, S('The wind ___ all night. (blew loudly)'), ['howled', 'whispered', 'hummed'], 0, 'Blew loudly: <b>howled</b>.'),

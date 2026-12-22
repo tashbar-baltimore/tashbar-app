@@ -40,7 +40,7 @@ GRU({
       end: 'Two things: -er.' },
     { label: 'three', title: 'Three or more: -est', text: 'Of the three boys, Avrumi is the tallest.',
       steps: [['Three boys. Compare them all.', [2, 3], 'hA'],
-        ['Add <b>-est</b>: <b>tallest</b>.', [7], 'hB']],
+        ['Add <b>-est</b>: <b>tallest</b>.', [8], 'hB']],
       end: 'Three or more: -est.' },
     { label: 'spell it', title: 'Spell it', text: 'big bigger muddy muddier wide wider',
       steps: [['big: double the g. <b>bigger</b>.', [0, 1], 'hA'],

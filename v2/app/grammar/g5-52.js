@@ -28,7 +28,7 @@ GRU({
   hookb: P(TN, S('The steep stairs went up.'), ['stairs', 'went', 'up'], 0, '<b>steep</b> tells about the <b>stairs</b>.', { pay: 'Yes!' }),
   warm: [
     So('Does it need a comma?', ['Needs a comma', 'No comma'], [['When the bell rang we ran.', 0], ['We ran when the bell rang.', 1], ['If it rains we stay in.', 0], ['We stay in if it rains.', 1]], 'The clause first: a comma. Last: no comma.'),
-    P('Which word fits?', S('We will sail ___ the sea is calm. (it must happen first)'), ['if', 'when', 'before'], 0, 'It must happen first: <b>if</b>.')
+    P('Which word fits?', S('We will sail ___ the sea is calm. (it must happen first)'), ['if', 'although', 'because'], 0, 'It must happen first: <b>if</b>.')
   ],
   teach: [
     { label: 'what kind', title: 'An <em>adjective</em>', text: 'The old keeper climbed the steep stairs.',
@@ -47,7 +47,7 @@ GRU({
   ],
   we: [
     T('Two tired boys sat on the wet dock.', ['Two', 'tired', 'wet'], TA, '<b>Two</b> (how many), <b>tired</b> and <b>wet</b> (what kind).', { hint: 'Which words tell about boys and dock?' }),
-    So(WT, WB, [['old', 0], ['four', 1], ['this', 2], ['wet', 0]], 'What kind: <b>old, wet</b>. How many: <b>four</b>. Which one: <b>this</b>.', { hint: 'Say it with a noun: four boats.' }),
+    So(WT, WB, [['old', 0], ['four', 1], ['this boat', 2], ['wet', 0]], 'What kind: <b>old, wet</b>. How many: <b>four</b>. Which one: <b>this</b> boat.', { hint: 'Say it with a noun: four boats.' }),
     W('Who is right?', 'Which word is an adjective?<br><b>The lamp was bright.</b>', ['Yehuda', 'bright<br>It tells about the lamp.'], ['Tzvi Hirsch', 'was<br>It comes after lamp.'], 0, '<b>bright</b> tells what kind of lamp.', { c: ['Avrumi', 'lamp<br>It is a thing.'], hint: 'Which word tells about the lamp?', pay: 'Yehuda got it!' }),
     B('The sea is calm.', TELL, 'the calm sea: <b>The sea is calm.</b>', ['are'], { show: S('the calm sea'), hint: 'Start with The sea.' })
   ],
@@ -60,9 +60,9 @@ GRU({
     T('Those boys found five shells.', ['Those', 'five'], TA, '<b>Those</b> (which one), <b>five</b> (how many).')
   ],
   L2: [
-    So(WT, WB, [['tall', 0], ['few', 1], ['that', 2], ['six', 1]], 'What kind: <b>tall</b>. How many: <b>few, six</b>. Which one: <b>that</b>.'),
+    So(WT, WB, [['tall', 0], ['few', 1], ['that tower', 2], ['six', 1]], 'What kind: <b>tall</b>. How many: <b>few, six</b>. Which one: <b>that</b> tower.'),
     T('The night was dark and cold.', ['dark', 'cold'], TA, '<b>dark</b> and <b>cold</b> tell about the night.'),
-    So(WT, WB, [['these', 2], ['seven', 1], ['shiny', 0], ['many', 1]], 'What kind: <b>shiny</b>. How many: <b>seven, many</b>. Which one: <b>these</b>.'),
+    So(WT, WB, [['these shells', 2], ['seven', 1], ['shiny', 0], ['many', 1]], 'What kind: <b>shiny</b>. How many: <b>seven, many</b>. Which one: <b>these</b> shells.'),
     P(WT, S('We saw <b>three</b> ships.'), ['how many', 'what kind', 'which one'], 0, '<b>three</b> tells how many.'),
     T('Reb Shimon is kind and wise.', ['kind', 'wise'], TA, '<b>kind</b> and <b>wise</b> tell about Reb Shimon.')
   ],
@@ -93,7 +93,7 @@ GRU({
   ],
   check: [
     T('Six small boats sailed past.', ['Six', 'small'], TA, '<b>Six</b> (how many), <b>small</b> (what kind).'),
-    So(WT, WB, [['wet', 0], ['ten', 1], ['that', 2], ['brave', 0]], 'What kind: <b>wet, brave</b>. How many: <b>ten</b>. Which one: <b>that</b>.'),
+    So(WT, WB, [['wet', 0], ['ten', 1], ['that rope', 2], ['brave', 0]], 'What kind: <b>wet, brave</b>. How many: <b>ten</b>. Which one: <b>that</b> rope.'),
     B('The dock was wet.', TELL, 'the wet dock: <b>The dock was wet.</b>', ['were'], { show: S('the wet dock') }),
     W('Who is right?', 'Which word is an adjective?<br><b>The crew was brave.</b>', ['Avrumi', 'brave<br>It tells about the crew.'], ['Binyamin', 'crew<br>It is a group.'], 0, '<b>brave</b> tells what kind of crew.', { c: ['Tzvi Hirsch', 'was<br>It comes after crew.'] }),
     T('The fog was thick and gray.', ['thick', 'gray'], TA, '<b>thick</b> and <b>gray</b> tell about the fog.'),
@@ -103,7 +103,7 @@ GRU({
     T('Those two boys were cold.', ['Those', 'two', 'cold'], TA, '<b>Those</b> (which one), <b>two</b> (how many), <b>cold</b> (what kind).'),
     B('The bell is loud.', TELL, 'the loud bell: <b>The bell is loud.</b>', ['are'], { show: S('the loud bell') }),
     P(TN, S('The sky was dark.'), ['sky', 'was', 'dark'], 0, '<b>dark</b> tells about the <b>sky</b>.'),
-    So(WT, WB, [['this', 2], ['many', 1], ['soft', 0]], 'What kind: <b>soft</b>. How many: <b>many</b>. Which one: <b>this</b>.')
+    So(WT, WB, [['this lamp', 2], ['many', 1], ['soft', 0]], 'What kind: <b>soft</b>. How many: <b>many</b>. Which one: <b>this</b> lamp.')
   ],
   done: { say: 'I can find adjectives!', pic: '/pics/core-c45-b5-ch5.webp', alt: 'Reb Shimon climbs to the lantern room with a flashlight; the boys watch',
     made: 'The lighthouse sign', home: 'Tell about your house with two adjectives: My house is ...' }

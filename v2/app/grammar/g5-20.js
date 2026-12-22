@@ -49,14 +49,14 @@ GRU({
     So(HOW, HB, [['the boy\'s', 0], ['the boys\'', 1], ['the man\'s', 0], ['the men\'s', 1]], 'One: <b>boy\'s, man\'s</b>. Many: <b>boys\', men\'s</b>.', { hint: 'Is the owner word one or many?' }),
     B('The boys\' coats were wet.', SHORT, 'Many boys: <b>the boys\' coats</b>.', ['boy\'s'], { show: S('The coats of the boys were wet.'), hint: 'Boys ends in s.' }),
     W('Who is right?', 'Say it the short way:<br><b>the room of the children</b>', ['Tzvi Hirsch', 'the children\'s room<br>No s at the end: add \'s.'], ['Avrumi', 'the childrens\' room<br>Many owners: add \'.'], 0, 'Children has no s: add \'s. <b>the children\'s room</b>.', { c: ['Yehuda', 'the childrens room<br>No mark at all.'], hint: 'Does children end in s?', pay: 'Tzvi Hirsch got it!' }),
-    T('The boys\' bikes were by the teachers\' room.', ['boys\'', 'teachers\''], MANY, 'Many owners: <b>boys\'</b> and <b>teachers\'</b>.', { hint: 'Look for the mark after the s.' })
+    T('The boys\' bikes were by the teacher\'s room.', ['boys\''], MANY, 'Many boys: <b>boys\'</b>. One teacher: teacher\'s.', { hint: 'One owner or many? Read each one.' })
   ],
   levels: ['Level 1: one or many?', 'Level 2: say it short', 'Level 3: add the marks'],
   L1: [
     So(HOW, HB, [['the dog\'s', 0], ['the dogs\'', 1], ['the child\'s', 0], ['the children\'s', 1]], 'One: <b>dog\'s, child\'s</b>. Many: <b>dogs\', children\'s</b>.'),
-    T('We saw the ships\' sails and the men\'s boots.', ['ships\'', 'men\'s'], MANY, 'Many owners: <b>ships\'</b> and <b>men\'s</b>.'),
+    T('We saw the ships\' sails and the man\'s boots.', ['ships\''], MANY, 'Many ships: <b>ships\'</b>. One man: man\'s.'),
     F(MANYF, ['the boys\'', 'the boy\'s', 'the men\'s', 'the man\'s', 'the birds\''], ['the boys\'', 'the men\'s', 'the birds\''], 'Many owners: <b>the boys\', the men\'s, the birds\'</b>.'),
-    T('The children\'s coats hung in the teachers\' room.', ['children\'s', 'teachers\''], MANY, 'Many owners: <b>children\'s</b> and <b>teachers\'</b>.'),
+    T('The children\'s coats hung in the teacher\'s room.', ['children\'s'], MANY, 'Many children: <b>children\'s</b>. One teacher: teacher\'s.'),
     P('Who owns the nest?', S('The bird\'s nest was high.'), ['one bird', 'many birds', 'the tree'], 0, '<b>bird\'s</b>: the mark is before the s. One bird.')
   ],
   L2: [
@@ -94,14 +94,14 @@ GRU({
   check: [
     So(HOW, HB, [['the cat\'s', 0], ['the cats\'', 1], ['the woman\'s', 0], ['the women\'s', 1]], 'One: <b>cat\'s, woman\'s</b>. Many: <b>cats\', women\'s</b>.'),
     B('The boys\' boat is blue.', SHORT, 'Many boys: <b>boys\'</b>.', ['boy\'s'], { show: S('The boat of the boys is blue.') }),
-    T('The campers\' packs were by the children\'s tent.', ['campers\'', 'children\'s'], MANY, 'Many owners: <b>campers\'</b> and <b>children\'s</b>.'),
+    T('The campers\' packs were by the child\'s tent.', ['campers\''], MANY, 'Many campers: <b>campers\'</b>. One child: child\'s.'),
     W('Who is right?', 'Say it the short way:<br><b>the toys of the babies</b>', ['Binyamin', 'the babies\' toys<br>Many babies, ending in s: add \'.'], ['Tzvi Hirsch', 'the baby\'s toys<br>Add \'s to the owner.'], 0, 'Many babies: <b>the babies\' toys</b>.', { c: ['Avrumi', 'the babys\' toys<br>Add \' after baby.'] }),
     B('The children\'s lunch was ready.', SHORT, 'Children has no s: <b>children\'s</b>.', ['childrens\''], { show: S('The lunch of the children was ready.') }),
     F(MANYF, ['the dogs\'', 'the dog\'s', 'the women\'s', 'the woman\'s', 'the ships\''], ['the dogs\'', 'the women\'s', 'the ships\''], 'Many owners: <b>the dogs\', the women\'s, the ships\'</b>.'),
     P(WS, '', ['the men\'s hats', 'the mens\' hats', 'the mens hats'], 0, 'Men has no s: add \'s.'),
     B('The two brothers\' bikes were new.', SHORT, 'Two brothers: <b>brothers\'</b>.', ['brother\'s'], { show: S('The bikes of the two brothers were new.') }),
     B('The people\'s cheers were loud.', SHORT, 'People has no s: <b>people\'s</b>.', ['peoples\''], { show: S('The cheers of the people were loud.') }),
-    T('The teachers\' cars and the boys\' bikes were wet.', ['teachers\'', 'boys\''], MANY, 'Many owners: <b>teachers\'</b> and <b>boys\'</b>.'),
+    T('The teachers\' cars and the boy\'s bike were wet.', ['teachers\''], MANY, 'Many teachers: <b>teachers\'</b>. One boy: boy\'s.'),
     P('Which one fits?', 'One boy owns it: the ___ cap.', ['boy\'s', 'boys\'', 'boys'], 0, 'One boy: <b>boy\'s</b>.'),
     B('The sailors\' ropes were long.', SHORT, 'Many sailors: <b>sailors\'</b>.', ['sailor\'s'], { show: S('The ropes of the sailors were long.') })
   ],

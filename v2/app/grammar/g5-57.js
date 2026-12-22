@@ -41,7 +41,7 @@ GRU({
       end: 'bad, worse, worst.' },
     { label: 'in a line', title: 'Count the things', text: 'Of the three maps, the wet one was the worst.',
       steps: [['Three maps.', [2, 3], 'hA'],
-        ['bad, three or more: <b>worst</b>.', [9], 'hB']],
+        ['bad, three or more: <b>worst</b>.', [10], 'hB']],
       end: 'Never more good. Never more better.' }
   ],
   we: [

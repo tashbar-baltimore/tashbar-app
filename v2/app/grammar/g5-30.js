@@ -43,7 +43,7 @@ GRU({
       end: 'Is, am, are, was, were, seem, feel, look, become.' },
     { label: 'link or action', title: 'Put in was', text: 'Dovid felt cold. He felt the radiator.',
       steps: [['Dovid <b>was</b> cold. It makes sense: a link.', [1, 2], 'hA'],
-        ['He <b>was</b> the radiator? No: an action.', [4, 5, 6], 'hB']],
+        ['He <b>was</b> the radiator? No: an action.', [4, 5, 7], 'hB']],
       end: 'Put in was. If it makes sense, it links.' }
   ],
   we: [

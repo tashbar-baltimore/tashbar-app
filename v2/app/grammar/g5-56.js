@@ -36,7 +36,7 @@ GRU({
       end: 'Long word, two things: more.' },
     { label: 'most', title: 'Three or more: most', text: 'Of all the clues, the dot was the most important.',
       steps: [['All the clues: three or more.', [1, 2, 3], 'hA'],
-        ['<b>most important</b>.', [8, 9], 'hB']],
+        ['<b>most important</b>.', [9, 10], 'hB']],
       end: 'Long word, three or more: most.' },
     { label: 'never both', title: 'Never both', text: 'taller more careful',
       steps: [['Short word: <b>taller</b>. No more.', [0], 'hA'],

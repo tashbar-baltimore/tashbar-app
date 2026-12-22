@@ -50,7 +50,7 @@ GRU({
       end: 'Yesterday, last week: add -ed.' },
     { label: 'now, later', title: 'Every day and tomorrow', text: 'Every day Dovid looks. Tomorrow Dovid will look.',
       steps: [['<b>Every day</b>: now. <b>looks</b>.', [0, 1, 3], 'hA'],
-        ['<b>Tomorrow</b>: later. <b>will look</b>.', [4, 6, 7], 'hB']],
+        ['<b>Tomorrow</b>: later. <b>will look</b>.', [5, 7, 8], 'hB']],
       end: 'Later: will and the plain verb.' },
     { label: 'spell it', title: 'Spell the past', text: 'stop stopped carry carried go went',
       steps: [['stop: double the p. <b>stopped</b>.', [0, 1], 'hA'],
@@ -92,7 +92,7 @@ GRU({
       B('Yesterday Dovid stopped by the radiator.', 'Fix the verb. Build it.', 'stop: double the p. <b>stopped</b>.', ['stoped', 'stops'], { from: 'Yesterday Dovid stoped by the radiator.', to: '*', pay: 'In the notes!' }),
       B('He found a yellow paper.', 'Fix the verb. Build it.', 'find changes: <b>found</b>.', ['finded', 'finds'], { from: 'He finded a yellow paper.', to: '*' }),
       B('Tomorrow we will look again.', 'Fix the verb. Build it.', 'Later: will and the plain verb. <b>will look</b>.', ['looked', 'looks'], { from: 'Tomorrow we will looked again.', to: '*' }),
-      W('Who is right?', S('Yesterday the rebbe ___ the window. (close)'), ['Binyamin', '<b>closed</b>.<br>Yesterday is the past.'], ['Tzvi Hirsch', '<b>will close</b>.<br>He closes it later.'], 0, '<b>Yesterday</b> is the past: <b>closed</b>.', { c: ['Yehuda', '<b>closes</b>.<br>He closes it every day.'] })
+      W('Who is right?', S('Yesterday the rebbe ___ the box. (lock)'), ['Binyamin', '<b>locked</b>.<br>Yesterday is the past.'], ['Tzvi Hirsch', '<b>will lock</b>.<br>He locks it later.'], 0, '<b>Yesterday</b> is the past: <b>locked</b>.', { c: ['Yehuda', '<b>locks</b>.<br>He locks it every day.'] })
     ] },
   oops: { who: 'Nosson', say: 'Nosson wrote this. What went wrong?', wrote: 'Nosson wrote: <b>Yesterday we goed to the Rav.</b>',
     opts: ['go changes: went.', 'It needs will go.', 'Nothing is wrong with this sentence.'], right: 0,
