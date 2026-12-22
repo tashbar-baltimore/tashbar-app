@@ -82,9 +82,9 @@
   S.push({ id: 'done', sec: 'done', label: 'Done', run: function (sc) {
     PV.show(sc, STAGE.say('Same share, new name: <em>equivalent</em>!') +
       '<div class="donepic"><img src="' + PIC.scene + '" alt="Two boys hold up pizza pieces to compare them"><div>' + STAGE.finish(stars) + '</div></div>' +
-      '<p style="font-size:20px;text-align:center;margin:0 0 8px"><b>Your fair shares</b></p><div class="product">' +
-      PV.log.product.map(function (o) { return '<div class="slip">' + o.who + '<b>' + o.slip + '</b></div>'; }).join('') + '</div>' +
-      '<div class="home"><b>At home:</b> fold a paper in half, then again. How many fourths make 1/2?</div>');
+      (PV.log.product.length ? '<p style="font-size:20px;text-align:center;margin:0 0 8px"><b>Your fair shares</b></p><div class="product">' +
+      PV.log.product.map(function (o) { return '<div class="slip">' + o.who + '<b>' + o.slip + '</b></div>'; }).join('') + '</div>' : '') +   /* no big moment in the lean lesson: no empty report (review 4) */
+      '');
     window.__pv.done = true;
   } });
   window.addEventListener('DOMContentLoaded', function () { PV.run({ lean: true, game: { game: 'bakery', skill: 'MATH.FRAC.L04.03' }, shufPicks: true, board: [3, 74, 97, 99],   /* every fraction model of the lesson sits on a board in the scene (S1) */

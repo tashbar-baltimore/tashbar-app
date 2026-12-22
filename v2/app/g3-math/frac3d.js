@@ -81,9 +81,9 @@
   S.push({ id: 'done', sec: 'done', label: 'Done', run: function (sc) {
     PV.show(sc, STAGE.say('Same bottom: count. Same top: <em>size</em>.') +
       '<div class="donepic"><img src="' + PIC.scene + '" alt="Two boys at a Shabbos table each hold a piece of kugel"><div>' + STAGE.finish(stars) + '</div></div>' +
-      '<p style="font-size:20px;text-align:center;margin:0 0 8px"><b>Your kugel answers</b></p><div class="product">' +
-      PV.log.product.map(function (o) { return '<div class="slip">' + o.who + '<b>' + o.slip + '</b></div>'; }).join('') + '</div>' +
-      '<div class="home"><b>At home:</b> on Shabbos, which is more: 1/4 of the kugel or 1/8?</div>');
+      (PV.log.product.length ? '<p style="font-size:20px;text-align:center;margin:0 0 8px"><b>Your kugel answers</b></p><div class="product">' +
+      PV.log.product.map(function (o) { return '<div class="slip">' + o.who + '<b>' + o.slip + '</b></div>'; }).join('') + '</div>' : '') +   /* no big moment in the lean lesson: no empty report (review 4) */
+      '');
     window.__pv.done = true;
   } });
   window.addEventListener('DOMContentLoaded', function () { PV.run({ lean: true, game: { game: 'bakery', skill: 'MATH.FRAC.L04.05' }, shufPicks: true, board: [3, 74, 97, 99],   /* every fraction model of the lesson sits on a board in the scene (S1) */
