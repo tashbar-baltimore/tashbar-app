@@ -5590,6 +5590,231 @@
    "teaching": "pass",
    "date": "2026-12-22T19:31Z",
    "note": "REV-RD34 (rev-rd34-1.json): every answer worked from its page; robot play at 86e3eea48 1366 all right + 390 with misses, FAILS 0; Claude look, not a person look; link builds an older commit until the board refreshes; pictures 3 until order RD34 is placed"
+  },
+  {
+   "lesson": "reading/t0006",
+   "commit": "f86e29cb1",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/reading/t0006.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01RanvkpnEoptNnp6r3MFxkw",
+   "builder": "session_01XZmJ1bhUQE5MBBdj2xMxA1",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "check": 4,
+    "pictures": 4,
+    "answers": 5,
+    "walkaway": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T19:45Z",
+   "note": "REV-RDT4 fresh review rev-rdt4-1.json; robot play 18 OK at 1366 and 390; Claude look"
+  },
+  {
+   "lesson": "reading/t0011",
+   "commit": "f86e29cb1",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/reading/t0011.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01RanvkpnEoptNnp6r3MFxkw",
+   "builder": "session_01XZmJ1bhUQE5MBBdj2xMxA1",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "check": 4,
+    "pictures": 4,
+    "answers": 5,
+    "walkaway": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T19:45Z",
+   "note": "REV-RDT4 fresh review rev-rdt4-1.json; robot play 18 OK at 1366 and 390; Claude look"
+  },
+  {
+   "lesson": "reading/t0018",
+   "commit": "f86e29cb1",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/reading/t0018.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01RanvkpnEoptNnp6r3MFxkw",
+   "builder": "session_01XZmJ1bhUQE5MBBdj2xMxA1",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "check": 4,
+    "pictures": 4,
+    "answers": 5,
+    "walkaway": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T19:45Z",
+   "note": "REV-RDT4 fresh review rev-rdt4-1.json; robot play 18 OK at 1366 and 390; Claude look"
+  },
+  {
+   "lesson": "reading/t0025",
+   "commit": "f86e29cb1",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/reading/t0025.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01RanvkpnEoptNnp6r3MFxkw",
+   "builder": "session_01XZmJ1bhUQE5MBBdj2xMxA1",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "check": 4,
+    "pictures": 4,
+    "answers": 5,
+    "walkaway": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T19:45Z",
+   "note": "REV-RDT4 fresh review rev-rdt4-1.json; robot play 18 OK at 1366 and 390; Claude look"
+  },
+  {
+   "lesson": "reading/t0032",
+   "commit": "f86e29cb1",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/reading/t0032.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01RanvkpnEoptNnp6r3MFxkw",
+   "builder": "session_01XZmJ1bhUQE5MBBdj2xMxA1",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "check": 4,
+    "pictures": 4,
+    "answers": 5,
+    "walkaway": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T19:45Z",
+   "note": "REV-RDT4 fresh review rev-rdt4-1.json; robot play 18 OK at 1366 and 390; Claude look"
+  },
+  {
+   "lesson": "reading/t0039",
+   "commit": "f86e29cb1",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/reading/t0039.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01RanvkpnEoptNnp6r3MFxkw",
+   "builder": "session_01XZmJ1bhUQE5MBBdj2xMxA1",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "check": 4,
+    "pictures": 4,
+    "answers": 5,
+    "walkaway": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T19:45Z",
+   "note": "REV-RDT4 fresh review rev-rdt4-1.json; robot play 18 OK at 1366 and 390; Claude look"
+  },
+  {
+   "lesson": "reading/t0046",
+   "commit": "f86e29cb1",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/reading/t0046.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01RanvkpnEoptNnp6r3MFxkw",
+   "builder": "session_01XZmJ1bhUQE5MBBdj2xMxA1",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "check": 4,
+    "pictures": 4,
+    "answers": 5,
+    "walkaway": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T19:45Z",
+   "note": "REV-RDT4 fresh review rev-rdt4-1.json; robot play 18 OK at 1366 and 390; Claude look"
+  },
+  {
+   "lesson": "reading/t0051",
+   "commit": "f86e29cb1",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/reading/t0051.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01RanvkpnEoptNnp6r3MFxkw",
+   "builder": "session_01XZmJ1bhUQE5MBBdj2xMxA1",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "check": 4,
+    "pictures": 4,
+    "answers": 5,
+    "walkaway": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T19:45Z",
+   "note": "REV-RDT4 fresh review rev-rdt4-1.json; robot play 18 OK at 1366 and 390; Claude look"
+  },
+  {
+   "lesson": "reading/t0052",
+   "commit": "f86e29cb1",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/reading/t0052.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01RanvkpnEoptNnp6r3MFxkw",
+   "builder": "session_01XZmJ1bhUQE5MBBdj2xMxA1",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "check": 4,
+    "pictures": 3,
+    "answers": 5,
+    "walkaway": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T19:45Z",
+   "note": "REV-RDT4 fresh review rev-rdt4-1.json; robot play 18 OK at 1366 and 390; Claude look"
   }
  ]
 }
