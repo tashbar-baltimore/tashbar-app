@@ -176,7 +176,7 @@ function CloudStore(F, config){
    saved record; every save goes back to the 2.0 page, which keeps it on the 2.0 server under his student id. The record is the same
    packed record the cloud keeps (state/main), so nothing new is invented about a skill or a lesson. Messages (all carry kk):
      here -> 2.0: {kk:'hello',v:1}  {kk:'state',v:1,seq,id,S}  {kk:'summary',v:1,id,sum}  {kk:'exit',v:1}
-     2.0 -> here: {kk:'boy',v:1,boy:{id,name,grade},state}      {kk:'saved',v:1,seq,ok,error}
+     2.0 -> here: {kk:'boy',v:1,boy:{id,name,grade,kk:{units}},state}      {kk:'saved',v:1,seq,ok,error}
    Only the 2.0 site (or a test page on this computer) may answer; after it answers, every message goes to it alone. */
 const V2_SITES = ['https://tashbar-learning-v2.web.app', 'https://tashbar-learning-v2.firebaseapp.com'];
 const SCHOOL_MAX = 45000;
@@ -188,7 +188,8 @@ function SchoolStore(win){
   const tell = () => { gave = true; users.forEach(cb => { try{ cb(me); }catch(e){ console.warn(e); } }); };
   win.addEventListener('message', e => { const m = e.data; if(!m || typeof m !== 'object' || !m.kk || e.source !== host || !isV2(e.origin)) return;
     if(m.kk === 'boy' && !boy && m.boy && m.boy.id){ origin = e.origin; boy = {id:String(m.boy.id), name:cleanName(m.boy.name) || 'Reader', grade:m.boy.grade != null ? String(m.boy.grade) : null,
-        classId:null, classCode:null, summary:null}; st = m.state || null; me = {uid:'school', name:'Tashbar Learning 2.0', school:true}; tell(); }
+        classId:null, classCode:null, summary:null,
+        kk: /* the 2.0 K Kriyah units he passed (INTO-2.0 section 4: never sent back) */ m.boy.kk && Array.isArray(m.boy.kk.units) ? {units:m.boy.kk.units.map(Number).filter(n=>n>=1 && n<=10).slice(0,10)} : null}; st = m.state || null; me = {uid:'school', name:'Tashbar Learning 2.0', school:true}; tell(); }
     else if(m.kk === 'saved' && waits[m.seq]){ const w = waits[m.seq]; delete waits[m.seq]; m.ok ? w.ok() : w.no(new Error(m.error || 'the school did not save it')); } });
   const hello = () => { if(boy) return; if(++tries > 30){ if(!gave) tell(); return; } send({kk:'hello'}); setTimeout(hello, 1000); };   // the 2.0 page may still be loading: say hello for 30 s, then "open it from your path"
   if(host) setTimeout(hello, 0); else setTimeout(tell, 0);
