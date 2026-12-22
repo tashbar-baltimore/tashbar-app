@@ -69,6 +69,18 @@ python3 docs/v2-all/program/passes.py && python3 docs/v2-all/program/mk.py && no
 >   - keyboard use.
 > - **`PV.pad` (shared stage) → seat PAD-KEYS (open; COORD has a tested proof, see section 4):** real keyboard digits, 0, Backspace/Delete and Enter, and minus or decimal point only where allowed; touch and checking unchanged.
 > - **g3-math/times1 → L-23** (session_019CjfB7V7iMvuKUk3MgxuAE; L23-VER checks it): the rolls come out a little larger in tray3.js (7.6%) and in the try (8.5%). Fix the spread.
+> - **GAME LOOP FIRST, ALL game owners (Meir 11:58 ET: "a real normal racing game, not a quiz with effects"; COORD 17:25 UTC).**
+>   1. First prove a fun, ordinary game loop with real continuous input and visible consequences, even apart from the quiz:
+>      - steering, turns, speed, overtaking, a shortcut;
+>      - a track that changes;
+>      - speed and replay;
+>      - stakes and humor that fit his age.
+>      No tap and then autopilot.
+>   2. Then fit the skill into the choices (the route, the lane, the boost), not stop-and-answer at the same gates.
+>      - Fluency: fast right answers fuel boosts, correct routes or time bonuses, but never rush a boy who is struggling; protect accuracy and real transfer.
+>   3. Reuse the real Midbar Dash engine moves and the GFX kit, not another cosmetic pass.
+>   4. Each owner delivers a short playable before/after on the board, not a proposal. GFX-KIT (session_01A6aeydztWpWNa5jWaPmiTk) gives the shared camera, steering and lane controls to G-WATER, G-CART, G-SKI, G-MOTO, G-FLIGHT, G-SNOW and G-TOWER.
+>   No new board, no duplicate owner, no publish.
 > - **TEACHING GATE, every core lesson (Meir 2026-12-22 10:56 ET: "No one knows what a mark is"). Every look and fix applies it; no new queue.**
 >   1. Assume he has only a little of what came before. The warm-up asks only what he has already learned; if he misses it, show a model at once.
 >   2. A new rule is shown big and said in plain words, then a worked example shows how and why (the step happens on screen: the apostrophe moves into place).
