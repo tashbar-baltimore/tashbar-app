@@ -149,7 +149,7 @@
     };
 
     /* ---------- the screens ---------- */
-    var seenTw = {};   /* twin stories he has already met (the demo, missed ones): the check takes only new ones */
+    var caseMore = [], seenTw = {};   /* twin stories he has already met (the demo, missed ones): the check takes only new ones */
     var S = [], H = function (t, c) { return '<p style="margin:0 0 4px;font-weight:800;color:' + (c || '#2c6aad') + '">' + t + '</p>'; }, sc0 = L.scenes, n = 0, warmDone = false, caseAsks = [], checkS = null;
     sc0.forEach(function (s, idx) {
       var id = function (b) { n++; return b + n; }, P = { src: pic(s.pic), alt: s.alt };
@@ -170,10 +170,11 @@
       else if (s.type === 'twins') S.push({ id: id('twin'), sec: 'together', label: 'One more like it', run: function (sc) {
         var list = missed.splice(0); if (!list.length) { PV.go(); return; } var i = 0, one = function () { if (i >= list.length) { PV.go(); return; } var it = twinItem(list[i][0], null, list[i][1]); PV.nextHint = it.hint ? [esc(it.hint), true] : null; PV.ask(sc, it, 'learn', function () { i++; one(); }, { head: H('One more like it · ' + (i + 1) + ' of ' + list.length) }); }; one(); } });
       else if (s.type === 'because') S.push({ id: S.some(function (x) { return x.id === 'we-proof'; }) ? 'we-proof2' : 'we-proof', sec: 'together', label: 'Say it with proof', run: function (sc) { PV.ask(sc, because(s), 'learn', PV.go); } });
-      else if (s.type === 'case') { var first = !caseAsks.length; caseAsks = caseAsks.concat(s.asks.map(function (a) { return { text: s.text, P: P, a: a }; }));   /* RR-G45: a lesson with two Try it stories plays both */
+      else if (s.type === 'case') { var first = !caseAsks.length; (s.more || []).forEach(function (m) { (m.asks || []).forEach(function (q) { caseMore.push({ s: m, a: q }); }); }); caseAsks = caseAsks.concat(s.asks.map(function (a) { return { text: s.text, P: P, a: a }; }));   /* RR-G45: a lesson with two Try it stories plays both */
         if (first) S.push({ id: 'practice', sec: 'practice', label: 'Try it', run: function (sc) {   /* RR-PLAYER: a try of about 6 (TEACH-PRACTICE-DEEPEN 1b): the case, then a new short story for each of its questions */
           var q = caseAsks.map(function (c) { return function () { return askItem(c.text, c.P, c.a, {}); }; })
             .concat(caseAsks.filter(function (c) { return c.a.twin; }).map(function (c) { return function () { return twinItem(c.a.twin, null, c.a.kind); }; }))
+            .concat(caseMore.map(function (m) { return function () { return askItem(m.s.text, { src: pic(m.s.pic), alt: m.s.alt }, m.a, {}); }; }))   /* RR-TRY6: case.more = one more short story with the case's questions, so the try is about 6 */
             .concat(tryMore().map(function (m) { return function () { return askItem(m.s.text, { src: pic(m.s.pic), alt: m.s.alt }, m.a, {}); }; }));
           var i = 0;   /* each call is the next question: a miss shows why, then a new one (no question twice in a row) */
           PV.ladder(sc, [{ name: sc0.filter(function (x) { return x.type === 'case'; }).length > 1 ? 'Try it' : 'Try it: ' + (s.title || '').replace(/^New [a-z]+: /i, ''), n: Math.min(6, q.length), gen: function () { return q[i++ % q.length](); } }], PV.go); } }); }
@@ -193,7 +194,7 @@
        rr2stage.js), for the check of 6 (NEVER BEND: no hints, a new set on a fail). The try takes the last ones it needs; set A, B and C take the rest in order.
        Until a lesson has them, the check tops up with unseen twin stories, as before. */
     var bank = []; (checkS && checkS.more || []).concat(L.next || []).forEach(function (m) { (m.asks || [m]).forEach(function (a) { bank.push({ s: m, a: a }); }); });
-    var tryNeed = function () { return Math.max(0, 6 - 2 * caseAsks.filter(function (c) { return c.a.twin; }).length - caseAsks.filter(function (c) { return !c.a.twin; }).length); };
+    var tryNeed = function () { return Math.max(0, 6 - caseMore.length - 2 * caseAsks.filter(function (c) { return c.a.twin; }).length - caseAsks.filter(function (c) { return !c.a.twin; }).length); };
     var tryMore = function () { var n = Math.min(tryNeed(), Math.max(0, bank.length - 12 + (checkS ? checkS.asks.length : 0))); return n ? bank.splice(bank.length - n, n) : []; };
     var bk = 0, fromBank = function (n) { var out = []; while (out.length < n && bk < bank.length) { var m = bank[bk++]; var it = askItem(m.s.text, { src: pic(m.s.pic), alt: m.s.alt }, m.a, { hint: false }); delete it.hint; out.push(it); } return out; };
     var used = {}, fresh = function (n) { var out = []; twPool().forEach(function (t) { if (out.length < n && !used[t[0].text]) { used[t[0].text] = 1; out.push(t); } }); if (out.length < n) { used = {}; } return out.map(function (t) { var it = twinItem(t[0], null, t[1]); delete it.hint; return it; }); };
