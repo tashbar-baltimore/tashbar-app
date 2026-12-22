@@ -81,7 +81,7 @@ GRU({
     why: 'Abba shouted it fast. A strong command ends with an exclamation mark: <b>Grab the rope!</b>', pay: 'Sharp ears!',
     fix: B('Grab the rope!', 'Fix it. Build it.', 'A strong command: <b>Grab the rope!</b>', ['.']) },
   mixed: [
-    P('What is it?', sh('Fed the goats.'), ['a command (do it now)', 'a fragment (no who)', 'a question (it asks)'], 1, 'It already happened, and it does not say who. A fragment.'),
+    P('What is it?', sh('Fed the goats.'), ['a command (do it now)', 'not whole (no who)', 'a question (it asks)'], 1, 'It does not say who fed the goats. It is not whole.'),
     P('Which line is written right?', '', ['Can Eli pet the goat?', 'can Eli pet the goat?', 'Can eli pet the goat?'], 0, 'Capital start, capital name, question mark: <b>Can Eli pet the goat?</b>'),
     P('Which question matches?', sh('The barn is warm.'), ['The barn is warm?', 'Is the barn warm?', 'Warm is the barn?'], 1, 'Move <b>is</b> to the front: <b>Is the barn warm?</b>')
   ],

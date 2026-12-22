@@ -23,7 +23,7 @@ GRU({
     lines: ['Zeidy sees the flat cake.', 'He laughs: <b>What a funny cake this is!</b>', 'Today: exclamations.'] },
   hookb: P('How does Zeidy feel?', sh('What a funny cake this is!'), ['very calm and very quiet', 'full of strong feeling', 'sleepy'], 1, 'He laughs out loud. Strong feeling ends with an exclamation mark.', { pay: 'You felt it!' }),
   warm: [
-    P('What is it?', sh('Rinse the bowl.'), ['a command (do it now)', 'a fragment (no who)', 'a question (it asks)'], 0, 'It tells you to do it now. It is a command.'),
+    P('What is it?', sh('Rinse the bowl.'), ['a command (do it now)', 'not whole (no who)', 'a question (it asks)'], 0, 'It tells you to do it now. It is a command.'),
     W('Who is the subject? Who\'s right?', sh('Please close the door.'), ['Chaim', 'The subject is you. It is hidden.'], ['Dovid', 'The subject is the door. It gets closed.'], 0, 'Who should close it? <b>You</b>. The door is what you close.', { c: ['Avi', 'There is no subject. It is a fragment.'] })
   ],
   teach: [
@@ -78,11 +78,11 @@ GRU({
       B('How good this cake is!', 'Pick a word. Build what Zeidy says.', 'Any of them works: <b>How good this cake is!</b>', ['sweet', 'soft', '?'], { to: '*', show: tell('Zeidy tastes it and is so happy: <b>How ___ this cake is!</b>') })
     ] },
   oops: { who: 'Chaim', say: 'Zeidy laughed with joy. What went wrong?', wrote: 'Chaim wrote what Zeidy said:<br><b>What a funny cake this is.</b>',
-    opts: ['It needs an exclamation mark.', 'It needs a question mark, because it starts with What.', 'It is a fragment with no predicate.'], right: 0,
+    opts: ['It needs an exclamation mark.', 'It needs a question mark, because it starts with What.', 'It is not whole. It has no doing part.'], right: 0,
     why: 'Zeidy laughed with joy. Strong feeling: <b>What a funny cake this is!</b>', pay: 'Sharp eyes!',
     fix: B('What a funny cake this is!', 'Fix it. Build it.', 'Strong feeling: an exclamation mark.', ['.']) },
   mixed: [
-    P('What is it?', sh('Can you fill the cup?'), ['a command (do it now)', 'a fragment (no who)', 'a question (it asks)'], 2, 'It asks you something. It ends with a question mark. A question.'),
+    P('What is it?', sh('Can you fill the cup?'), ['a command (do it now)', 'not whole (no who)', 'a question (it asks)'], 2, 'It asks you something. It ends with a question mark. A question.'),
     P('Which line is written right?', '', ['Eli and I sang.', 'Eli and i sang.', 'eli and I sang.'], 0, 'A capital name and a capital <b>I</b>: <b>Eli and I sang.</b>'),
     P('Which question matches?', sh('Zeidy is hungry.'), ['Zeidy is hungry?', 'Is Zeidy hungry?', 'Hungry is Zeidy?'], 1, 'Move <b>is</b> to the front: <b>Is Zeidy hungry?</b>')
   ],
