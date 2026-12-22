@@ -55,23 +55,28 @@
       if (k < notes.length - 1) PV.next('Show me', function () { k++; mark(); }); else { var ul = PV.$$('.steps')[0]; if (ul) ul.insertAdjacentHTML('afterend', '<div class="hpoint">' + end + '</div>'); else PV.fb('ok', end, false); PV.next(); var nb = document.getElementById('next'); if (nb && nb.scrollIntoView) nb.scrollIntoView({ block: 'nearest' }); } };   /* rule 14: the end of the worked example in its own box (no label: it is often the answer); Next scrolls into view when the screen is tall (FIX3-C review) */
     mark();
   };
-  S.push({ id: 'teach1', sec: 'learn', label: 'Learn: all the pieces', run: function (sc) {
-    worked(sc, 'All the pieces make <em>1 whole</em>.', shown(1, 4, 1),
-      ['The challah is cut in 4.', 'All 4 pieces are here.', 'That is 4/4.', '4/4 = 1 whole challah.'], 'Top and bottom the same: 1 whole.');
-  } });
-  S.push({ id: 'teach2', sec: 'learn', label: 'Learn: more than 1', run: function (sc) {
-    worked(sc, 'More pieces fill <em>more trays</em>.', shown(2, 4, 2),
-      ['4 fourths fill the first tray.', '4 more fill the second.', '8 fourths in all: 8/4.', '8 ÷ 4 = 2. 8/4 = 2.'], '8/4 = 2 wholes.');
-  } });
-  S.push({ id: 'teach3', sec: 'learn', label: 'Learn: on the line', run: function (sc) {
-    worked(sc, 'Wholes sit on the <em>number line</em>, too.', '<div class="num" style="text-align:center">0 &nbsp; 3/3 &nbsp; 6/3 &nbsp; 9/3</div>',
-      ['3 jumps of 1/3 reach 1.', '6 jumps reach 2. 6/3 = 2.', '9 jumps reach 3. 9/3 = 3.', 'And 3/1 = 3: three whole pieces.'], 'Wholes have many names.');
+  /* TEACH (1b, review l23g3-s1-fresh3): Watch me plays the way on the picture's board (PV.playDemo), then Together right after */
+  S.push({ id: 'teach1', sec: 'learn', label: 'Watch me: one whole', run: function (sc) {
+    PV.playDemo(sc, 'Shade <em>4/4</em>.', I.tray(4, 1), [
+      { line: 'The tray is cut in 4.' },
+      { line: 'I shade all 4 pieces.', sel: ['[data-tr="1"]', '[data-tr="2"]', '[data-tr="3"]', '[data-tr="4"]'] },
+      { line: 'All the pieces: <b>4/4 = 1</b> whole.', wait: 1800 }]);
   } });
   S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Fill one tray. Then the next.', false]; var it = I.tray(4, 2); it.pay = '8/4 = 2 challahs!'; PV.ask(sc, it, 'learn', PV.go); } });
+  S.push({ id: 'teach2', sec: 'learn', label: 'Watch me: more than 1', run: function (sc) {
+    PV.playDemo(sc, 'Shade <em>6/3</em>.', I.tray(3, 2), [
+      { line: 'Each tray is cut in 3.' },
+      { line: 'I shade 6 pieces.', sel: ['[data-tr="1"]', '[data-tr="2"]', '[data-tr="3"]', '[data-tr="4"]', '[data-tr="5"]', '[data-tr="6"]'] },
+      { line: '6 thirds fill 2 trays: <b>6/3 = 2</b>.', wait: 1800 }]);
+  } });
   S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['How many thirds make 1?', true];
     PV.ask(sc, { kind: 'who', say: 'Is 6/3 more than 1? Who\'s right?', show: '<div class="num" style="text-align:center">6/3</div>',
       opts: [{ name: 'Chaim', say: 'Yes: 6/3 = 2', pic: PIC.chaim }, { name: 'Naftali', say: 'No: a fraction is less than 1', pic: PIC.naftali }, { name: 'Eli', say: 'No: 6/3 = 1/2', pic: PIC.eli }], right: 0,
       why: '3 thirds make 1. 6 thirds make <b>2</b>. Eli turned it upside down.', pay: 'Chaim is right: 6/3 = 2!' }, 'learn', PV.go);
+  } });
+  S.push({ id: 'teach3', sec: 'learn', label: 'Learn: on the line', run: function (sc) {
+    worked(sc, 'Wholes sit on the <em>number line</em>, too.', '<div class="num" style="text-align:center">0 &nbsp; 3/3 &nbsp; 6/3 &nbsp; 9/3</div>',
+      ['3 jumps of 1/3 reach 1.', '6 jumps reach 2. 6/3 = 2.', '9 jumps reach 3. 9/3 = 3.', 'And 3/1 = 3: three whole pieces.'], 'Wholes have many names.');
   } });
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Count the jumps to each whole.', true]; PV.ask(sc, I.line(2, 2), 'learn', PV.go); } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Top and bottom the same?', true]; PV.ask(sc, I.one(), 'learn', PV.go); } });

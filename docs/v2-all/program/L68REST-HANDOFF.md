@@ -37,13 +37,19 @@ Fresh review 1 (docs/v2-gallery/reviews/l68-rest-g5.json): pv6a div6a vol6 pass;
 - expr6 slip: canon() compares expression trees (+, × may swap); unbalanced brackets fail. Was accepting wrong orders.
 - Phone: mdec6 tag fills the lower picture (gaps 24x50); conv6 slip fills the picture (X 34x23); cgrid6 grid in the card under 700 px.
 - conv6 count: tap the screws of one length, then write how many eighths long end to end. mul6: practice as hall story jobs.
-1. Robot on all 13 at 6abc8c0b3 (scratch playA/playB) -> merge audit + play.
-2. Fresh review 2 of the 7 (writes docs/v2-gallery/reviews/l68-rest-g5-2.json) -> fix must-fixes, commit both review files.
-3. Open should-fix: expr6 boxes act up to 8 taps / 6 buttons; div6a 1-digit quotients only, check gives a free retry; mdec6 L3 2 acts
-   in 6; vol6/mdec6 mixed review "Flip, then multiply."; ord6 story lines 9-12 words; big-moment keypad below 768 px.
+Fresh review 2 (06:39 UTC, docs/v2-gallery/reviews/l68-rest-g5-2.json): no wrong answers; expr6 eq6 mdec6 cgrid6 conv6 pass; mul6 ord6
+dfr6 feel 3. Then: mul6 rows set out on the hall floor as he writes each row (pv.js mul2 calls it.onStep; chair blocks); dfr6 real
+kugel pans (bake-kugel-pan) and the flip screens out (5.NF.7 is pictures and stories); expr6 robot wrong move always wrong (9-box cap);
+ord6 duplicate line. Robot 0 fails on each changed lesson (mul6 expr6 at 2034ef69a, dfr6 at 2c43f382c).
+1. ord6 feel: WAITING FOR ART, order docs/art-orders/G5-ORD6.md (esrog, lulav, hadassim, aravos cut-outs; NOT YET EMAILED: the next
+   session with the ART address emails it). Then each expression is a market bill and the goods come onto the table step by step.
+2. A third fresh review of mul6 and dfr6 (feel). 3. A person look at 1366 and 390 for all 13 (DONE needs it).
+4. Should-fix: expr6 boxes act 8 taps / "Top:" words; div6a 1-digit quotients, check free retry; mdec6 hook "about" + "Flip" in mixed
+   review + L3 2 acts in 6; cgrid6 "next" shows 3 dots, axes no x/y, L3 3 acts in 6; conv6 count sits in Level 1; ord6 long story lines.
 
 ## GR6-M3C (grammar g6-4 5 9 10 13 20, claimed 06:04 UTC)
-mistakes.js 0 found on all 6 on current files (fixed by a shared change elsewhere); their baseline lines removed. Next: robot on the 6.
+mistakes.js 0 found on all 6 (fixed by a shared change elsewhere), off the baseline; robot 0 fails; then also the 10 stale g6 lessons
+(1 7 11 12 14 15 24 31 35 40): mistakes 0, robot 0 fails. All 16 at VERIFY (look); only a person look is left.
 
 ## Open (should-fix from the review, not blocking)
 fn9: dots already on the chart let him continue a row without the rule (A.table, A.term). solve9: rolls one tap at a time; panels
