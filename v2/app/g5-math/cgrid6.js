@@ -41,15 +41,20 @@
   var two = function (p, k) { var c = 'padding:5px 12px;border:2px solid #3a2510;text-align:center;font-weight:800;font-size:21px', T = [0, 1, 2, 3];
     return '<div style="text-align:center"><table style="border-collapse:collapse;margin:0 auto"><tr><th style="' + c + ';background:#f4e6c8">A: add ' + p + '</th>' + T.map(function (t) { return '<td style="' + c + '">' + t * p + '</td>'; }).join('') + '</tr>' +
       '<tr><th style="' + c + ';background:#f4e6c8">B: add ' + k * p + '</th>' + T.map(function (t) { return '<td style="' + c + '">' + t * k * p + '</td>'; }).join('') + '</tr></table><p style="margin:6px 0 0;font-weight:700">Both start at 0.</p></div>'; };
+  /* ---- THE REBBE'S CHART (L68-REST 2026-12-22, check S1): the chart hangs on the right of the class scene (kind plot with it.box: the
+     grid drawn on the picture, square cells, the rebbe and the pushka stay free). He works out y from the rule and puts the point on
+     the chart; a first-try right answer drops one more coin into the pushka. ---- */
+  var BOX = [51, 7, 97.2, 89], COIN = '/pics/g2m-coin-dime.webp';
+  var onChart = function (o) { return { kind: 'plot', readout: true, panel: true, box: BOX, min: 0, max: 10, pin: COIN, pinSize: 1.6, pts: o.pts || [], at: o.at, say: o.say, show: o.show || '', short: o.short, why: o.why, pay: o.pay }; };
   var I = {
     /* a missing y in the table */
-    tab: function (r) { r = r || rule(); var X = xs(r), m = R(1, 3);
-      return { kind: 'pad', n: f(r, X[m]), max: 2, say: 'Use the rule. What is the missing y?', show: table(r, X, m), short: nm(r) + ' x=' + X[m],
-        why: 'Rule: ' + nm(r) + '. ' + how(r, X[m]) + ': <b>' + f(r, X[m]) + '</b>.' }; },
+    tab: function (r) { r = r || rule(); var X = xs(r), m = R(1, 3), e = [X[m], f(r, X[m])];
+      return onChart({ at: e, say: 'Use the rule. Put the missing point.', show: table(r, X, m), short: nm(r) + ' x=' + X[m],
+        why: 'Rule: ' + nm(r) + '. ' + how(r, X[m]) + '. Across ' + e[0] + ', up ' + e[1] + ': <b>' + pr(e) + '</b>.' }); },
     /* plot the next point of the rule */
     next: function (r) { r = r || rule(); var X = xs(r), P = ptsOf(r, X), e = P[3];
-      return { kind: 'plot', at: e, pts: P.slice(0, 3).map(function (q) { return [q[0], q[1], '']; }), say: 'Rule: ' + nm(r) + '. Plot the point for x = ' + e[0] + '.', short: 'next ' + nm(r) + ' ' + pr(e),
-        why: how(r, e[0]) + '. Across ' + e[0] + ', up ' + e[1] + ': <b>' + pr(e) + '</b>.' }; },
+      return onChart({ at: e, pts: P.slice(0, 3).map(function (q) { return [q[0], q[1], '']; }), say: 'Rule: ' + nm(r) + '. Plot the point for x = ' + e[0] + '.', short: 'next ' + nm(r) + ' ' + pr(e),
+        why: how(r, e[0]) + '. Across ' + e[0] + ', up ' + e[1] + ': <b>' + pr(e) + '</b>.' }); },
     /* which rule made these points: each decoy misses a shown point */
     which: function () { var r = rule(), X = xs(r).slice(0, 3), P = ptsOf(r, X), D = [];
       var C = [{ t: 'add', a: 1 }, { t: 'add', a: 2 }, { t: 'add', a: 3 }, { t: 'add', a: 4 }, { t: 'add', a: 5 }, { t: 'times', a: 2 }, { t: 'times', a: 3 }];
@@ -60,9 +65,9 @@
       return { kind: 'pick', keep: false, say: 'Which rule made these points?', show: grid(P.map(function (q) { return [q[0], q[1], pr(q)]; })), opts: opts, right: 0, n: Nm(r), short: 'which ' + nm(r) + ' ' + P.map(pr).join(' '),
         why: P.map(function (p) { return how(r, p[0]); }).join('. ') + '. <b>' + Nm(r) + '</b> makes every point.' }; },
     /* y for a far x: the rule, not counting dots */
-    far: function (r) { r = r || rule(); var x = R(6, 9);
-      return { kind: 'pad', n: f(r, x), max: 2, say: 'Rule: ' + nm(r) + '. What is y when x is ' + x + '?', show: table(r, [1, 2, 3, x], 3), short: 'far ' + nm(r) + ' x=' + x,
-        why: 'Put ' + x + ' into the rule: ' + how(r, x) + '. <b>' + f(r, x) + '</b>.' }; },
+    far: function () { var r = { t: 'add', a: R(1, 3) }, x = R(6, 10 - r.a), e = [x, f(r, x)];   /* far, and still on the chart */
+      return onChart({ at: e, say: 'Rule: ' + nm(r) + '. Put the point for x = ' + x + '.', show: table(r, [1, 2, 3, x], 3), short: 'far ' + nm(r) + ' x=' + x,
+        why: 'Put ' + x + ' into the rule: ' + how(r, x) + '. Across ' + x + ', up ' + e[1] + ': <b>' + pr(e) + '</b>.' }); },
     /* two rules from 0: how do they compare? */
     two: function () { var p = R(1, 3), k = R(2, 3);
       return { kind: 'pick', say: 'Look at each pair. Which is true?', show: two(p, k),
@@ -73,9 +78,9 @@
       return { kind: 'pad', n: 14 - d, max: 2, say: 'How many parim on day ' + d + '?', show: '<div class="tstory">On Sukkos, 13 parim (bulls) were brought on day 1. Each day had 1 fewer.</div>' + B('13, 12, ...'),
         short: 'parim day ' + d, why: 'Rule: take away 1 each day. Day ' + d + ': 13 − ' + (d - 1) + ' = <b>' + (14 - d) + '</b>.' }; },
     /* the pushka story: the same amount each week, from 0 */
-    story: function () { var a = R(2, 3), w = R(4, 9), bx = R(0, 1);
-      return { kind: 'pad', n: a * w, max: 2, say: 'How many dollars after week ' + w + '?', show: '<div class="tstory">Each week the class puts $' + a + ' in the pushka. It starts at $0.</div>' + table({ t: 'times', a: a }, [1, 2, 3], -1, 'Week', '$'),
-        short: 'pushka $' + a + ' week ' + w, why: 'Rule: times ' + a + '. ' + a + ' × ' + w + ' = <b>' + a * w + '</b> dollars.' }; }
+    story: function () { var a = R(1, 2), w = a === 1 ? R(4, 9) : R(4, 5), e = [w, a * w];
+      return onChart({ at: e, say: 'Put week ' + w + ' on the chart.', show: '<div class="tstory">Each week the class puts $' + a + ' in the pushka. It starts at $0.</div>' + table({ t: 'times', a: a }, [1, 2, 3], -1, 'Week', '$'),
+        short: 'pushka $' + a + ' week ' + w, why: 'Rule: times ' + a + '. ' + a + ' × ' + w + ' = ' + a * w + ' dollars: <b>' + pr(e) + '</b>.' }); }
   };
   var LEVELS = [
     { name: 'Level 1: the table', n: 6, gen: function (k) { return [I.tab, I.next, I.tab, I.which, I.next, I.tab][k](); } },
@@ -153,5 +158,7 @@
   } });
   G4.checkScreen(S, checkSet, bx);
   G4.done(S, { say: 'A rule makes the <em>points</em>.', pic: PIC.end, alt: PIC.ealt, title: 'Your pushka chart', home: 'Make a rule. Plot 4 points.' }, bx);
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [[PIC.scene, PIC.alt]], id: 'g5-cgrid6', skill: 'I can plot points from a rule and see the pattern on the grid.', builds: 'Naming and plotting points on a grid', grower: { label: 'Coins', slots: 40 }, screens: S }); });
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ scene: { pic: PIC.scene, alt: PIC.alt,
+    grows: { pieces: [COIN], size: 2.2, n: 10, at: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map(function (i) { return [35 + (i % 5) * 2.6, 64 - Math.floor(i / 5) * 3.2, 0]; }) } },   /* one more coin in the pushka */
+    shufPicks: true, photos: [[PIC.scene, PIC.alt]], id: 'g5-cgrid6', skill: 'I can plot points from a rule and see the pattern on the grid.', builds: 'Naming and plotting points on a grid', grower: { label: 'Coins', slots: 40 }, screens: S }); });
 })();

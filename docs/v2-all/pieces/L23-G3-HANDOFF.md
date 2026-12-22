@@ -24,9 +24,11 @@ Batch: M3-FIX (S1 on est1 est2 frac3a-e word3 pv10k col3 mul3 rem3 geo3 dec3; pe
 **Shared engine (pv.js / pv.css), opt-in only, no other lesson changes:** `PV.toBoard(box, sels)`, `PV.BOARDSEL`, `PV.run({ board })`, `it.box` on kinds round, two, fline, fbar, trays, fcmp, fcut. A board low in the picture grows upward; it grows with its content up to the picture's height.
 
 ## EXACT NEXT STEP
-1. All 13 of the batch are off the S1 list. Next: a second fresh review (below).
-2. per3: its fresh review (`docs/v2-gallery/reviews/l23-g3-area-fresh.json`) has a score of 1: read it, fix, ask a fresh reviewer (reviewer seat L-K1).
-3. A second fresh review of everything above (est1, est2, frac3b scored feel 3 for sameness; word3 stories vs picture 3), then regenerate: `python3 docs/v2-all/program/passes.py && python3 docs/v2-all/program/mk.py && node docs/v2-all/program/ledger.js`.
+Second fresh review done (`docs/v2-gallery/reviews/l23g3-s1-fresh2.json`, build 7b6cbd1e7): 0 wrong answers; feel 3 for most. Fixed since (f70bc2496, e9a56b543):
+plain words (est2, frac3d words 1 -> fixed; dec3, frac3a, frac3e, geo3, pv10k), frac3c eighths, geo3 shapes from bigger sets, rem3 deals a round a tap,
+no board on bare compare items, and **F6 lean shape on all 12 lessons with a game** (short try of 6 acts; big moment, What went wrong?, mixed review cut; `lean: true` and `game` in PV.run).
+1. A run of all 16 with STDAUDIT is going (out: scratchpad run2/aud.json, play.json). When it is green: `python3 docs/v2-all/program/audit.py <aud.json>` and `node docs/v2-all/program/ledger.js --play <commit> <play.json>`; commit audit.json/play.json/ledger.
+2. Still open from review 2 (feel 3): Watch me screens are text bullets, not played on the picture (`PV.sceneDemo` only does scene pieces); growers are drawn decoration, not the math (dec3 could write the prices he wrote); boards cover the picture's subject in est2, frac3c-e; col3/mul3 are a column worksheet beside the picture; word3 picture fits only the juice stories; frac3b practice is one kind; frac3e cut is "More" taps. Then a third fresh review.
 
 ## Known, not fixed
 - On a phone the fraction board covers most of the small picture while he works (the story picture comes back between questions).
@@ -36,3 +38,6 @@ Batch: M3-FIX (S1 on est1 est2 frac3a-e word3 pv10k col3 mul3 rem3 geo3 dec3; pe
 - `node docs/v2-all/program/mistakes.js g3-math/est1`
 - `G2ONLY=g3-math/est1 G2SHOTS=<scratch> node docs/v2-all/program/run-test.js $PWD/v2/tests/g2-math-pv.js` (one at a time: parallel runs time out)
 - `node v2/tests/sky-bridges.js` (about 10 minutes)
+
+- Recording checks for the ledger: `STDAUDIT=/tmp/aud.json G2ONLY=g3-math/est1,g3-math/est2,... node <runner> $PWD/v2/tests/g2-math-pv.js` where the runner saves `{fails, oks}` as JSON (run-test.js only prints); then `python3 docs/v2-all/program/audit.py /tmp/aud.json` and `node docs/v2-all/program/ledger.js --play <commit> out.json`.
+- GR5-CONNEC (grammar g5-16..18): GR5-FIX2 claimed it 5 minutes before this seat; this seat dropped its claim.
