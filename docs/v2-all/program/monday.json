@@ -45,6 +45,7 @@
   "WSK-GAME": "session_01BjtXCR1YH1d1PoWju9GkT2",
   "S1-FIX": "session_01BjtXCSm242N5Ftc7dM72 (new seat by MON 2026-12-22 03:42; taken 04:10; WS5-FIX g5-words ws1-ws14 with library scenes instead of waiting on order WS5-1; then math S1-only FIX batches of quiet seats, two-hour rule)",
   "G5-TAIL": "session_018i8rBwim55m2qdX1ffV1cc (new seat 2026-12-22 03:55 UTC, split from GR-B's 24-34 to balance Grade 5: builds g5-29..34 = GRAM.L05.25-29, MECH.L05.05 on core-gr-b's maker; branch claude/sharp-dijkstra-mhxke1; GR-B keeps 24-28)",
+  "L68-REST": "session_01MRZDZMb6rhpdKjXMsqWthH (new seat 2026-12-22 04:50 UTC; L-68 quiet since 12-21 15:37, two-hour rule): M6-FIX exp7 fdp7 quad7 and M8-FIX fn9 solve9 sys9 tran9 (not the S1-only ones S1-FIX took); branch claude/compassionate-cannon-x23m69, merged into v2-all",
   "L23-G3": "session_01T5wrcmCmzQTWTknGobFeSf (taken over 2026-12-22 04:45 UTC from L-23, quiet since 12-21 16:05): g3-math FIX (S1 scene on est1 est2 frac3a-e word3 pv10k col3 mul3 rem3 geo3 dec3, per3 review), meas3a game half",
   "WS1-CONNEC": "session_01CJTs1fjDA4DPEqJgaU7aDy (claimed 2026-12-22 04:45 UTC, branch claude/charming-meitner-a2anzp: Snowline levels for g1-words/parts and g1-words/ends; WS1 quiet since 2026-12-21 05:16, two-hour rule)"
  },
@@ -107,6 +108,7 @@
   "GR-A": "WS4",
   "WSK-GAME": "WS4",
   "S1-FIX": "WS6",
+  "L68-REST": "L-45-MEAS",
   "WS1-CONNEC": "WS4"
  },
  "split": [
@@ -121,6 +123,12 @@
    "re": "^g3-math/(est1|est2|frac3[a-e]|word3|pv10k|col3|mul3|rem3|geo3|dec3|per3|meas3a)$",
    "seat": "L23-G3",
    "why": "2026-12-22 04:45: L-23 quiet since 12-21 16:05 (two-hour rule); S1-FIX had it next, L23-G3 takes it so S1-FIX goes on to L-45"
+  },
+  {
+   "sn": "Math",
+   "re": "^(g6-math/(exp7|fdp7|quad7)|g8-math/(fn9|solve9|sys9|tran9))$",
+   "seat": "L68-REST",
+   "why": "2026-12-22 04:50: L-68 quiet since 2026-12-21 15:37 (two-hour rule); the 7 FIX lessons S1-FIX did not take"
   },
   {
    "sn": "Math",

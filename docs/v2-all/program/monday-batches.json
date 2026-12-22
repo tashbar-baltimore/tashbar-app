@@ -293,7 +293,7 @@
   "due": "2026-12-26"
  },
  {
-  "id": "M6-FIX",
+  "id": "M6-FIX-L68-REST",
   "sn": "Math",
   "g": "6",
   "m": "FIX",
@@ -303,8 +303,8 @@
    "g6-math/fdp7",
    "g6-math/quad7"
   ],
-  "owner": "L-68 session_01Ub8m78pXi2xXNNvttUtgyX",
-  "rev": "L-45-MEAS session_01XZmJ1c9Lu186qS5528SDZd (fresh reviewer agent)",
+  "owner": "L68-REST",
+  "rev": "L-45-MEAS",
   "due": "2026-12-25"
  },
  {
@@ -383,7 +383,7 @@
   "due": "2026-12-26"
  },
  {
-  "id": "M8-FIX",
+  "id": "M8-FIX-L68-REST",
   "sn": "Math",
   "g": "8",
   "m": "FIX",
@@ -394,8 +394,8 @@
    "g8-math/sys9",
    "g8-math/tran9"
   ],
-  "owner": "L-68 session_01Ub8m78pXi2xXNNvttUtgyX",
-  "rev": "L-45-MEAS session_01XZmJ1c9Lu186qS5528SDZd (fresh reviewer agent)",
+  "owner": "L68-REST",
+  "rev": "L-45-MEAS",
   "due": "2026-12-25"
  },
  {
@@ -542,7 +542,7 @@
   "due": "2026-12-26"
  },
  {
-  "id": "WS1-CONNEC",
+  "id": "WS1-CONNEC-WS1-CONNEC",
   "sn": "Word Study and Spelling",
   "g": "1",
   "m": "CONNECT GAME",
@@ -551,8 +551,8 @@
    "g1-words/parts",
    "g1-words/ends"
   ],
-  "owner": "WS1 session_016N866vVn9ddNo1i3zy2wkE",
-  "rev": "WS2 (fresh reviewer agent)",
+  "owner": "WS1-CONNEC",
+  "rev": "WS4",
   "due": "2026-12-25"
  },
  {
