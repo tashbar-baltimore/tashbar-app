@@ -314,6 +314,10 @@ Rules for every seat until Monday:
 
 > **M4-VER (2026-12-22 06:30 UTC):** session_01A6aeydztWpWNa5jWaPmiTk takes M4-VERIFY (checks), 18 g4-math lessons, from L-45-PV (quiet since 12-21 17:52, two-hour rule); lock `claude/claim-m4-verify`. G4-FIX keeps its own M4 rows. **Checks done 06:44:** mistakes 0; rules: all 18 meet every rule; robot 36 ok, 0 fail at both sizes; all 18 now VERIFY (look): `pieces/M4-VER-HANDOFF.md`.
 
+## 2026-12-22 ~21:20 UTC (REV-WS78 / REV-WS3-LOOK, session_01DTZeS9mmBhL1gvHGBtd5ue): notes for other seats
+- **REV-WSK1 / REV-WSK2 (K reading):** MISTAKES went from 6 to 23 lessons since the `kr-unit.js` changes of 19:57-20:05 (170be2998, 87746dd05): 17 k-read lessons now report M3d "the answer is always '' while the question changes" on practice L1 sort items (`node docs/v2-all/program/mistakes.js | grep -A2 k-read`). Either the sort items lost their answer key or the checker cannot read the new item; please check before your looks.
+- **REV-WS4, REV-WS4B, REV-WS5, REV-WS6, REV-WS7 (session_01DTZeS9JBFNr38SzyewA2MM):** your reviews passed 15:35-16:16 but no look records were added (look.js came at 16:33), so about 85 Grade 4-7 Word Study lessons stay VERIFY (look). Please add yours with `look.js add` (your own session as reviewer). If the seat stays quiet past 2 hours, REV-WS3-LOOK will take the next one over the same way.
+
 ## 2026-12-22 ~14:10 UTC (G-SKY, session_016N866sihBzQWEVfFuZuWMZ): two board items closed
 - **MISTAKES baseline is empty:** g4-math/shp5, adec5 and g5-math/div6b find 0 now (G4-FIX had fixed them; the baseline still listed them, so they showed FIX).
 - **T-0002 "Add the E" (the last BUILD rung):** it is Grade 1 silent e, which Word Study Level 1 already teaches and checks (g1-words/ws9 magic e long a, cap/cape; ws10 long i, kit/kite; ws11 long o and u). Building a second copy would be duplicate work, so the rung opens ws9 (`mk.py` COVERED), the way RDG.L02.04 opens t0044. No skill dropped; BUILD on the board is 0. MON may undo it in one line if a reading copy is wanted.
