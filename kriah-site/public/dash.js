@@ -15,6 +15,7 @@
 "use strict";
 const N = 6, LAMP_GOLD = 'gold', LAMP_SILVER = 'silver';
 const CHEER = ['Fast feet!', 'Sharp eyes!', 'You know it!', 'Strong running!', 'Keep going!', 'That is the one!'];
+const JOKE = ['Whoa! Slow down! I can\'t keep up with you!', 'Wait for me! My boots are too heavy!'];   // GATE 12-22: the General puffs behind him
 const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 const esc = t => String(t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const snd = (n, ...a) => { const S = root.KriahSound; if(S && S[n]) try{ S[n](...a); }catch(e){} };
@@ -62,6 +63,10 @@ const CSS = `
 .kr-gate.wait .arch{animation:krwait 1.2s ease-in-out infinite}
 @keyframes krwait{50%{box-shadow:0 0 0 3px #fff3b0 inset,0 0 26px #ffe58a}}
 .kr-gate.no{filter:grayscale(.8) brightness(.8);opacity:.55;transition:filter .3s,opacity .3s}
+.kr-gate.royal .arch{border-color:#ffd34d;box-shadow:0 0 0 3px #fff8 inset,0 0 34px #ffd34dcc}.kr-gate.royal{filter:drop-shadow(0 0 12px #ffe48f)}
+.kr-crown{font:800 clamp(18px,3.4vh,26px)/1 system-ui,sans-serif;font-style:normal;color:#5a3600;background:linear-gradient(#fff3b8,#ffd34d);border:3px solid #fff;border-radius:999px;padding:8px 18px;box-shadow:0 0 30px #ffd34d,0 4px 10px #0006;animation:krcrown .9s cubic-bezier(.3,1.6,.5,1)}
+@keyframes krcrown{from{transform:scale(.2) rotate(-12deg);opacity:0}}
+@media (prefers-reduced-motion: reduce){.kr-crown{animation:none}}
 .kr-gate.hint .arch{border-color:#ffd34d;box-shadow:0 0 0 4px #fff inset,0 0 40px #ffd34d}
 .kr-gate.hint .tile{animation:krhint .8s ease-in-out infinite}
 @keyframes krhint{50%{transform:scale(1.08)}}
@@ -124,6 +129,7 @@ function run(o){
       g.style.transition = 'none'; return g; };
     const a = mk(q.right ? q.d : q.t, !q.right), b = mk(q.right ? q.t : q.d, q.right);   // left, right
     R.gates = [a, b]; R.tries = 0; R.missed = false;
+    if(R.k === R.list.length - 1){ a.classList.add('royal'); b.classList.add('royal'); after(150, () => line('Last gate! The Garden is right there!', 'kk2-general-forward')); }   // GATE 12-22: suspense: the last gate is the Royal Gate
     [a, b].forEach((g, i) => { g.style.left = '50%'; g.style.transform = `translateX(${(i ? 1 : -1) * 4}vw) scale(.16)`; g.style.opacity = '0'; el.querySelector('.kr-view').appendChild(g);
       g.addEventListener('pointerdown', e => { e.preventDefault(); pick(g); }); g.addEventListener('click', e => { if(e.detail === 0) pick(g); }); });
     el.style.setProperty('--sp', (R.ms / 3400).toFixed(2) + 's'); el.classList.add('moving');
@@ -148,7 +154,8 @@ function run(o){
     if(lamp) lamp.className = gold ? LAMP_GOLD : LAMP_SILVER;
     const rn = el.querySelector('.kr-run'); if(rn){ rn.style.transform = `translateX(${x * .6}vw)`; after(430, () => { rn.style.transform = ''; }); }
     far.style.transform = `scale(${(1 + (R.k + 1) * 0.07).toFixed(2)})`;
-    if(gold && (R.k % 2 === 1 || R.streak >= 3)) line(CHEER[(R.k + R.res.silver) % CHEER.length], 'kk2-general-cheer');
+    if(gold && R.streak === 3 && !R.joked){ R.joked = true; line(JOKE[Math.floor(Math.random() * JOKE.length)], 'kk2-general-arms'); }   // GATE 12-22: warm humor, about his speed only
+    else if(gold && R.k < R.list.length - 1 && (R.k % 2 === 1 || R.streak >= 3)){ const ok = CHEER.filter(c => c !== R.last); R.last = ok[Math.floor(Math.random() * ok.length)]; line(R.last, 'kk2-general-cheer'); }
     after(460, () => { [a, b].forEach(x => x.remove()); R.gates = null; R.busy = false; R.k++; if(R.k < R.list.length) round(); else home(); }); }
 
   // the Garden gate opens: his letters shine over it, then into the Garden
@@ -158,7 +165,11 @@ function run(o){
     const mine = [...new Set(R.list.map(q => q.t))];
     const end = el.querySelector('.kr-end'); end.innerHTML = `<b>${R.res.gold + R.res.silver} gates!</b><div class="mine" dir="rtl">${mine.map(c => `<bdi lang="he">${esc(c)}</bdi>`).join('')}</div>`;
     lamps.forEach((l, i) => after(i * 90, () => { l.style.transform = 'scale(1.35)'; after(200, () => { l.style.transform = ''; }); }));
-    snd('open'); line(R.res.silver ? 'You made it to the Garden! Your eyes are getting sharp!' : 'You ran all the way to the Garden!', 'kk2-general-cheer');
+    const past = ((R.o.S && R.o.S.runs) || []).filter(x => x && typeof x.gold === 'number'), best = past.reduce((m, x) => Math.max(m, x.gold), 0), g = R.res.gold;
+    const perfect = g === R.list.length, newBest = !perfect && past.length > 0 && g > best;   // GATE 12-22: an achievement he can see and feel
+    if(perfect || newBest) end.insertAdjacentHTML('afterbegin', `<i class="kr-crown">${perfect ? 'A perfect run!' : 'Your best run yet!'}</i>`);
+    snd('open'); if(perfect || newBest) after(500, () => snd('jewel', 3));
+    line(perfect ? 'A perfect run! All six gold!' : newBest ? 'Your best run yet! You beat your record!' : R.res.silver ? 'You made it to the Garden! Your eyes are getting sharp!' : 'You ran all the way to the Garden!', 'kk2-general-cheer');
     after(350, () => end.classList.add('on'));
     after(2600, () => finish(false), true); }   // his gates and letters stay up long enough to see, reduced motion too
   after(900, round);

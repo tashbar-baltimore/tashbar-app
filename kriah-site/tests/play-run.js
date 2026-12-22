@@ -36,7 +36,9 @@ let bad=0; const ok=(c,m)=>{ console.log((c?'ok   ':'FAIL ')+m); if(!c) bad++; }
    (await p.$$eval('.kkrun .kr-gate .tile bdi',xs=>xs.map(x=>x.textContent))).forEach(x=>letters.add(x));
    if(!missed){ await p.waitForTimeout(600); await p.click('.kkrun .kr-gate[data-right="0"]',{force:true}); missed=true; await p.waitForTimeout(250);
     ok(!!(await p.$('.kkrun .kr-gate.hint[data-right="1"]')), W+': a miss is quiet: the right gate glows and waits'); if(shots) await p.screenshot({path:path.join(shots,'run-'+W+'-miss.png')}); }
+   if(k===5) ok(!!(await p.$('.kkrun .kr-gate.royal:not(.thru)')), W+': the last gate is the Royal Gate (suspense)');
    await p.click('.kkrun .kr-gate[data-right="1"]:not(.thru)',{force:true}); k++; await p.waitForTimeout(520); }
+  await p.waitForSelector('.kr-end.on',{timeout:8000}).catch(()=>{}); ok(!(await p.$('.kr-crown')), W+': a first run with a miss claims no record (no crown)');
   ok(k===6, W+': six gates ('+k+')'); ok([...letters].every(x=>taught.includes(x)), W+': only letters he was taught on the gates ('+[...letters].join(' ')+')');
   const lamps=await p.$$eval('.kr-lamps i',xs=>xs.map(x=>x.className)); ok(lamps.filter(x=>x==='silver').length===1 && lamps.filter(x=>x==='gold').length===5, W+': one silver lamp for the miss, gold for the rest ('+lamps+')');
   if(shots) await p.screenshot({path:path.join(shots,'run-'+W+'-home.png')});

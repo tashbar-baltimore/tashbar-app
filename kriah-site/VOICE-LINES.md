@@ -335,6 +335,11 @@ A thing that starts with the letter's sound, beside the letter's shield in its l
 | run-c6 | That is the one! |
 | run-home | You ran all the way to the Garden! |
 | run-home2 | You made it to the Garden! Your eyes are getting sharp! |
+| run-last | Last gate! The Garden is right there! |
+| run-joke1 | Whoa! Slow down! I can't keep up with you! |
+| run-joke2 | Wait for me! My boots are too heavy! |
+| run-perfect | A perfect run! All six gold! |
+| run-best | Your best run yet! You beat your record! |
 
 ### Waiting for the rebbe's recordings (Hebrew inside; never a machine)
 **The one list of these lines, word for word with ids, is `kriah-site/REBBE-LIST.md`** (made from the 103-lesson course by `tools/rebbe-list.js`; check-voice fails when it is out of date). The older `docs/kriah/RECORDINGS.csv` script (the first course) is replaced by it.
