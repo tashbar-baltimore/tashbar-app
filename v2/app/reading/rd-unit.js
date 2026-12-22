@@ -99,11 +99,12 @@
     });
     /* Try it: 6, done on the story; the acts first, a choice at most one in three */
     var pool = [].concat(C.L1 || [], C.L2 || [], C.L3 || []), acts = pool.filter(isAct), rest = pool.filter(function (x) { return !isAct(x); });
-    var tbag = [], tryGen = function (k) { if (!tbag.length) { var a = shuf(acts), r = shuf(rest); tbag = []; for (var q = 0; q < 6; q++) tbag.push((q % 3 === 2 && r.length) ? r.pop() : (a.pop() || r.pop())); tbag.reverse(); } return make(tbag.pop()); };
+    var seenTry = [], tbag = [], tryGen = function (k) { if (!tbag.length) { var a = shuf(acts), r = shuf(rest); tbag = []; for (var q = 0; q < 6; q++) tbag.push((q % 3 === 2 && r.length) ? r.pop() : (a.pop() || r.pop())); tbag.reverse(); } var x = tbag.pop(); seenTry.push(x); return make(x); };
     S.push({ id: 'practice', sec: 'practice', label: 'Try it', run: function (sc) { PV.ladder(sc, [{ name: 'Try it', n: C.tryN || 6, gen: tryGen }], PV.go); } });
     /* the check: 6, pass at 5, a second set of 6 on a fail; each set at most 2 choices */
     var CA = C.check.filter(isAct), CR = C.check.filter(function (x) { return !isAct(x); }), set = 0, sets = null;
-    var mkSets = function () { var a = shuf(CA), r = shuf(CR), out = [[], []];
+    /* the check's taps: its own, then the lesson's story questions he did not meet in his Try (fresh to him, no hints) */
+    var mkSets = function () { var a = shuf(acts.filter(function (x) { return seenTry.indexOf(x) < 0; })).concat(shuf(CA)), r = shuf(CR), out = [[], []];
       [0, 1].forEach(function (s) { for (var q = 0; q < 6; q++) { var useR = (q === 2 || q === 5) && r.length; out[s].push(useR ? r.pop() : (a.pop() || r.pop() || C.check[q])); } out[s] = shuf(out[s]); }); return out; };
     var checkSet = function () { if (!sets || set % 2 === 0) sets = mkSets(); var s = sets[set % 2]; set++; return s.map(function (it) { var c = make(it); delete c.hint; return c; }); };
     var stars = 1;
