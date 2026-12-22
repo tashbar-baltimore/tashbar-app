@@ -6,7 +6,7 @@ Where each column comes from: **Built** = the lesson page is in `v2/app` (or its
 
 Seats are from STATUS.md (sections F, H). Grammar, Writing, Science, History and Financial literacy have no seat yet: Grammar is next after Word Study (STATUS, top).
 
-## CORE-28: what is left for Monday, Dec. 28 (regenerated at 1aa50f4a8, 2026-12-22 02:33 UTC)
+## CORE-28: what is left for Monday, Dec. 28 (regenerated at 6164a92ff, 2026-12-22 02:35 UTC)
 
 **Dates:** every batch READY FOR FINAL REVIEW by **Sat Dec 26** (built, rules met, game connected, robot pass valid on its build, fresh review none below 3, 0 wrong). **Dec 27-28:** fixes, replays, and the end-to-end test with fictional accounts on the three Chromebooks. Nothing is published without Meir's approval (the 2.0 gate).
 
@@ -36,19 +36,19 @@ Seats are from STATUS.md (sections F, H). Grammar, Writing, Science, History and
 | WORD-6 | 16 | 0 | 0 | 0 | 16 | 0 | WS6 session_01T5wrckMiz7NRSEWdjMijBZ | WS5 (fresh reviewer agent) | Sat 2026-12-26 12:00 ET |
 | WORD-7 | 14 | 0 | 14 | 0 | 0 | 0 | WS6 session_01T5wrckMiz7NRSEWdjMijBZ | WS5 (fresh reviewer agent) | Sat 2026-12-26 12:00 ET |
 | WORD-8 | 12 | 0 | 12 | 0 | 0 | 0 | WS6 session_01T5wrckMiz7NRSEWdjMijBZ | WS5 (fresh reviewer agent) | Sat 2026-12-26 12:00 ET |
-| GRAMMAR-2 | 33 | 0 | 33 | 0 | 0 | 0 | GR-FIX (new seat CORE-28; 3L quiet since 2026-12-18) | GR-BUILD (fresh reviewer agent) | Sat 2026-12-26 12:00 ET |
-| GRAMMAR-3 | 72 | 0 | 72 | 0 | 0 | 0 | GR-FIX (new seat CORE-28; 3L2 quiet since 2026-12-18) | GR-BUILD (fresh reviewer agent) | Sat 2026-12-26 12:00 ET |
-| GRAMMAR-4 | 40 | 0 | 40 | 0 | 0 | 0 | GR-FIX (new seat CORE-28; 3L3 quiet since 2026-12-18) | GR-BUILD (fresh reviewer agent) | Sat 2026-12-26 12:00 ET |
-| GRAMMAR-5 | 68 | 38 | 30 | 0 | 0 | 0 | GR-BUILD (new seat CORE-28: build GRAM.L05.13-55, then fix g5-1..30; 3L3 quiet since 2026-12-18) | GR-FIX (fresh reviewer agent) | Sat 2026-12-26 12:00 ET |
-| GRAMMAR-6 | 40 | 0 | 40 | 0 | 0 | 0 | GR-FIX (new seat CORE-28; 3L4 quiet since 2026-12-18) | GR-BUILD (fresh reviewer agent) | Sat 2026-12-26 12:00 ET |
-| READING-1 | 6 | 2 | 4 | 0 | 0 | 0 | RD-BUILD (new seat CORE-28; RD quiet since 2026-12-18) | RD-FIX (fresh reviewer agent) | Sat 2026-12-26 12:00 ET |
-| READING-2 | 12 | 5 | 7 | 0 | 0 | 0 | RD-BUILD (new seat CORE-28) | RD-FIX (fresh reviewer agent) | Sat 2026-12-26 12:00 ET |
-| READING-3 | 16 | 4 | 12 | 0 | 0 | 0 | RD-BUILD (new seat CORE-28) | RD-FIX (fresh reviewer agent) | Sat 2026-12-26 12:00 ET |
-| READING-4 | 17 | 0 | 17 | 0 | 0 | 0 | RD-FIX (new seat CORE-28; Review Room lessons onto the shared stage) | RD-BUILD (fresh reviewer agent) | Sat 2026-12-26 12:00 ET |
-| READING-5 | 14 | 7 | 7 | 0 | 0 | 0 | RD-BUILD (new seat CORE-28) | RD-FIX (fresh reviewer agent) | Sat 2026-12-26 12:00 ET |
-| READING-6 | 13 | 0 | 13 | 0 | 0 | 0 | RD-FIX (new seat CORE-28) | RD-BUILD (fresh reviewer agent) | Sat 2026-12-26 12:00 ET |
-| READING-7 | 12 | 5 | 7 | 0 | 0 | 0 | RD-BUILD (new seat CORE-28) | RD-FIX (fresh reviewer agent) | Sat 2026-12-26 12:00 ET |
-| READING-8 | 12 | 5 | 7 | 0 | 0 | 0 | RD-BUILD (new seat CORE-28) | RD-FIX (fresh reviewer agent) | Sat 2026-12-26 12:00 ET |
+| GRAMMAR-2 | 33 | 0 | 33 | 0 | 0 | 0 | GR-FIX session_019CjfB6LkQVzEZfxBe8PKG8 (new seat CORE-28; 3L quiet since 2026-12-18) | GR-BUILD (fresh reviewer agent) | Sat 2026-12-26 12:00 ET |
+| GRAMMAR-3 | 72 | 0 | 72 | 0 | 0 | 0 | GR-FIX session_019CjfB6LkQVzEZfxBe8PKG8 (new seat CORE-28; 3L2 quiet since 2026-12-18) | GR-BUILD (fresh reviewer agent) | Sat 2026-12-26 12:00 ET |
+| GRAMMAR-4 | 40 | 0 | 40 | 0 | 0 | 0 | GR-FIX session_019CjfB6LkQVzEZfxBe8PKG8 (new seat CORE-28; 3L3 quiet since 2026-12-18) | GR-BUILD (fresh reviewer agent) | Sat 2026-12-26 12:00 ET |
+| GRAMMAR-5 | 68 | 38 | 30 | 0 | 0 | 0 | GR-BUILD session_019CjfB3zsWm4uSjFBSCM6Mq (new seat CORE-28: build GRAM.L05.13-55, then fix g5-1..30; 3L3 quiet since 2026-12-18) | GR-FIX (fresh reviewer agent) | Sat 2026-12-26 12:00 ET |
+| GRAMMAR-6 | 40 | 0 | 40 | 0 | 0 | 0 | GR-FIX session_019CjfB6LkQVzEZfxBe8PKG8 (new seat CORE-28; 3L4 quiet since 2026-12-18) | GR-BUILD (fresh reviewer agent) | Sat 2026-12-26 12:00 ET |
+| READING-1 | 6 | 2 | 4 | 0 | 0 | 0 | RD-BUILD session_019CjfB7TnqrweK5ngBHPyJm (new seat CORE-28; RD quiet since 2026-12-18) | RD-FIX (fresh reviewer agent) | Sat 2026-12-26 12:00 ET |
+| READING-2 | 12 | 5 | 7 | 0 | 0 | 0 | RD-BUILD session_019CjfB7TnqrweK5ngBHPyJm (new seat CORE-28) | RD-FIX (fresh reviewer agent) | Sat 2026-12-26 12:00 ET |
+| READING-3 | 16 | 4 | 12 | 0 | 0 | 0 | RD-BUILD session_019CjfB7TnqrweK5ngBHPyJm (new seat CORE-28) | RD-FIX (fresh reviewer agent) | Sat 2026-12-26 12:00 ET |
+| READING-4 | 17 | 0 | 17 | 0 | 0 | 0 | RD-FIX session_019CjfB43Q4WgRzbr44nvxFv (new seat CORE-28; Review Room lessons onto the shared stage) | RD-BUILD (fresh reviewer agent) | Sat 2026-12-26 12:00 ET |
+| READING-5 | 14 | 7 | 7 | 0 | 0 | 0 | RD-BUILD session_019CjfB7TnqrweK5ngBHPyJm (new seat CORE-28) | RD-FIX (fresh reviewer agent) | Sat 2026-12-26 12:00 ET |
+| READING-6 | 13 | 0 | 13 | 0 | 0 | 0 | RD-FIX session_019CjfB43Q4WgRzbr44nvxFv (new seat CORE-28) | RD-BUILD (fresh reviewer agent) | Sat 2026-12-26 12:00 ET |
+| READING-7 | 12 | 5 | 7 | 0 | 0 | 0 | RD-BUILD session_019CjfB7TnqrweK5ngBHPyJm (new seat CORE-28) | RD-FIX (fresh reviewer agent) | Sat 2026-12-26 12:00 ET |
+| READING-8 | 12 | 5 | 7 | 0 | 0 | 0 | RD-BUILD session_019CjfB7TnqrweK5ngBHPyJm (new seat CORE-28) | RD-FIX (fresh reviewer agent) | Sat 2026-12-26 12:00 ET |
 | **Core** | **776** | **66** | **468** | **1** | **241** | **0** | | | |
 
 ### Remaining lesson IDs, by batch
