@@ -182,9 +182,9 @@ function next() {
   $('#why').hidden = true; W.pause(false);
   let it = null, again = false, more = false;
   const due = R.again.findIndex(a => a.at <= R.k);
-  if (due >= 0 && !(cur && R.again[due].it.lv === cur.lv && R.again[due].it.i === cur.i && R.k < R.q.length)) { const a = R.again.splice(due, 1)[0]; it = a.it; again = !a.more; more = !!a.more; }
+  if (due >= 0 && !(cur && R.again[due].it.lv === cur.lv && R.again[due].it.i === cur.i && R.k < R.q.length)) { const a = R.again.splice(due, 1)[0]; it = a.it; again = !a.more && !a.sub; more = !!a.more; }
   else if (R.k < R.q.length) { const x = R.q[R.k]; it = B.item(x.lv, x.i); it.review = x.review; R.k++; }
-  else if (R.again.length) { const a = R.again.shift(); it = a.it; again = !a.more; more = !!a.more; }
+  else if (R.again.length) { const a = R.again.shift(); it = a.it; again = !a.more && !a.sub; more = !!a.more; }
   else return finish();
   if (!again && !more && R.k === RUN - rapidsN() + 1 && !R.rapids) rapidsStart();
   else if (R.rapids && !R.rapids.done && !R.creaked) { R.creaked = 1; const run = R; setTimeout(() => { if (R === run) say(PIC.keeper, pick(FUN.creak) + ' ' + pick(FUN.safe)); }, 2600); }   /* the old rope creaks in the fast water: the right channel is the safe way through */
@@ -215,23 +215,44 @@ function trick() { if (!R) return; let k; do { k = Math.floor(Math.random() * TR
   d.style.left = p.x + 'px'; d.style.top = (p.y - 90) + 'px'; document.body.appendChild(d); K.sound('sfx-whoosh-2', 0.4); setTimeout(() => d.remove(), 1200); }
 function hint(t) { const h = $('#hint'); if (!h) return; h.hidden = false; h.textContent = t; setTimeout(() => { if (h.textContent === t) h.hidden = true; }, 4500); }
 /* review 5: "Show me how" shows the rope itself: 0 to 1 (or 3), its marks, the right place in green, his choice in red */
-function ropePic(it, v) {
+function ropePic(it, v, pre) {
   if (!it || !it.line) return '';
   const L = it.line, W = 520, x = (val) => 20 + (val - L.lo) / (L.hi - L.lo) * (W - 40), n = Math.round((L.hi - L.lo) / L.tick);
-  let g = '<line x1="20" y1="60" x2="' + (W - 20) + '" y2="60" stroke="#6b4a2b" stroke-width="5" stroke-linecap="round"/>';
-  if (n <= 40) for (let k = 0; k <= n; k++) { const xx = x(L.lo + k * L.tick); g += '<line x1="' + xx + '" y1="50" x2="' + xx + '" y2="70" stroke="#6b4a2b" stroke-width="3"/>'; }
+  const r = it.gates.find(q => v && q.key === v.right), c = v && !v.ok && !pre ? it.gates.find(q => q.key === it.chosen) : null, gp = pre && groupsOf(it);
+  let g = '', said = 'The rope from ' + L.lo + ' to ' + L.hi + (n <= 40 ? ', ' + n + ' parts' : '');
+  /* G-WATER QA FIX (Dot 2026-12-22): before a miss, THIS rope: its parts grouped for the target's bottom (1/4 on twelfths: 4 groups of 3), the way from 0 lit */
+  if (gp) { for (let k = 0; k * gp.g < gp.n * Math.ceil(L.hi); k++) { const a = x(L.lo + k * gp.g * L.tick), b = x(L.lo + (k + 1) * gp.g * L.tick); if (b > W - 19) break;
+      g += '<rect x="' + a + '" y="44" width="' + (b - a) + '" height="32" rx="6" fill="' + (k % 2 ? '#e8d9b8' : '#f6ecd4') + '"/>'; }
+    said += ', cut in groups of ' + gp.g; }
+  if (pre && r && L.lo <= 0 && r.v !== 0) { const z = x(Math.max(L.lo, 0)); g += '<line x1="' + z + '" y1="60" x2="' + x(r.v) + '" y2="60" stroke="#f0b429" stroke-width="13" stroke-linecap="round"/>'; said += ', the way from 0 lit'; }
+  g += '<line x1="20" y1="60" x2="' + (W - 20) + '" y2="60" stroke="#6b4a2b" stroke-width="5" stroke-linecap="round"/>';
+  if (n <= 40) for (let k = 0; k <= n; k++) { const xx = x(L.lo + k * L.tick), big = gp && k % gp.g === 0; g += '<line x1="' + xx + '" y1="' + (big ? 44 : 50) + '" x2="' + xx + '" y2="' + (big ? 76 : 70) + '" stroke="#6b4a2b" stroke-width="' + (big ? 4 : 3) + '"/>'; }
   L.marks.forEach(m => { g += '<text x="' + x(m.v) + '" y="98" font-size="22" text-anchor="middle" fill="#1d3550" font-weight="700">' + esc(m.label) + '</text>'; });
-  const r = it.gates.find(q => v && q.key === v.right), c = v && !v.ok ? it.gates.find(q => q.key === it.chosen) : null;
-  if (c) g += '<circle cx="' + x(c.v) + '" cy="60" r="11" fill="#c8452f"/><text x="' + x(c.v) + '" y="30" font-size="20" text-anchor="middle" fill="#c8452f" font-weight="700">' + esc(c.label) + '</text>';
-  if (r) g += '<circle cx="' + x(r.v) + '" cy="60" r="12" fill="#2e9b47"/><text x="' + x(r.v) + '" y="' + (c && Math.abs(x(c.v) - x(r.v)) < 70 ? 12 : 30) + '" font-size="20" text-anchor="middle" fill="#2e9b47" font-weight="700">' + esc(r.label) + '</text>';
-  return '<svg class="rv-ropepic" viewBox="0 0 ' + W + ' 108" role="img" aria-label="The rope: the right place is green">' + g + '</svg>';
+  if (c) { g += '<circle cx="' + x(c.v) + '" cy="60" r="11" fill="#c8452f"/><text x="' + x(c.v) + '" y="30" font-size="20" text-anchor="middle" fill="#c8452f" font-weight="700">' + esc(c.label) + '</text>'; said += ', your choice red'; }
+  if (r) { g += '<circle cx="' + x(r.v) + '" cy="60" r="12" fill="#2e9b47"/><text x="' + x(r.v) + '" y="' + (c && Math.abs(x(c.v) - x(r.v)) < 70 ? 12 : 30) + '" font-size="20" text-anchor="middle" fill="#2e9b47" font-weight="700">' + esc(r.label) + '</text>'; said += ', the right place green'; }
+  return '<svg class="rv-ropepic" viewBox="0 0 ' + W + ' 108" role="img" aria-label="' + esc(said) + '">' + g + '</svg>';
+}
+/* the target is a plain fraction a/b and the rope's parts are smaller (twelfths for 1/4): group them, g parts to one 1/b */
+function groupsOf(it) { const m = /^Steer to (\d+)\/(\d+)\.$/.exec(it.t || ''), L = it.line; if (!m || !L) return null; const n = Math.round(1 / L.tick), b = +m[2];
+  return Math.abs(n * L.tick - 1) < 1e-9 && n % b === 0 && n / b > 1 ? { a: +m[1], b: b, n: n, g: n / b } : null; }
+function fmtN(x) { return String(+(+x).toFixed(6)).replace('-', '\u2212'); }
+/* the steps for THIS rope, from the item itself: the size of a mark, the target counted out (or grouped), then the bank's own rule line */
+function ropeSteps(it, pv) {
+  const L = it.line, r = L && it.gates.find(q => q.key === pv.right); if (!r) return null;
+  const n1 = Math.round(1 / L.tick), frac = /\//.test(pv.right + it.t), out = ['Each mark on this rope is ' + (frac && n1 > 1 && Math.abs(n1 * L.tick - 1) < 1e-9 ? '1/' + n1 : fmtN(L.tick)) + '.'];
+  const gp = groupsOf(it);
+  if (gp) out.push('1/' + gp.b + ' is ' + gp.g + ' marks.' + (gp.a > 1 ? ' So ' + gp.a + '/' + gp.b + ' is ' + gp.a + ' × ' + gp.g + ' = ' + gp.a * gp.g + ' marks.' : ''));
+  else if (L.lo <= 0 && L.hi >= 0) { const k = (r.v - 0) / L.tick; if (Math.abs(k - Math.round(k)) < 1e-6 && Math.abs(k) >= 1 && Math.abs(k) <= 40) out.push('Count ' + Math.abs(Math.round(k)) + (Math.abs(Math.round(k)) === 1 ? ' mark' : ' marks') + (k < 0 ? ' to the left of 0.' : ' from 0.')); }
+  out.push('This one: ' + pv.rule); return out;
 }
 function howTo(it, after, v) {
   W.pause(true);
   const w = $('#why'); w.hidden = false; w.className = 'rv-why';
   /* the same mistake twice: teach that mistake, then this rope worked out (its own rule line) */
-  const tk = v && v.slip ? HP.teach(it.lv, v.slip) : null, lines = tk ? tk.concat(['This one: ' + v.rule]) : HP.steps(it.lv);
-  w.innerHTML = '<h3>How to do it</h3>' + ropePic(it, v) + '<ol>' + lines.map(s => '<li>' + HP.nums(s) + '</li>').join('') + '</ol>' +
+  const pre = !v && it.ok == null, pv = pre ? B.judge(it.lv, it.i, '') : v;
+  if (pre) { it.helped = true; S.paid = true; }   /* QA FIX: help showed the place, so this rope pays nothing and does not count; a fresh one like it follows */
+  const tk = v && v.slip ? HP.teach(it.lv, v.slip) : null, own = pre ? ropeSteps(it, pv) : null, lines = tk ? tk.concat(['This one: ' + v.rule]) : own || HP.steps(it.lv);
+  w.innerHTML = '<h3>How to do it</h3>' + ropePic(it, pv, pre) + '<ol>' + lines.map(s => '<li>' + HP.nums(s) + '</li>').join('') + '</ol>' +
     (FROM && after && R && R.sendBack ? '<div class="rv-whygo"><button class="rv-plain" id="tolesson">Back to the lesson</button>' + go('Row on', 'gotit') + '</div>' : '<div class="rv-whygo">' + go('Got it', 'gotit') + '</div>');
   SP(lines.join(' '));
   $('#gotit').onclick = () => { K.hush(); w.hidden = true; W.pause(false); if (after) after(); };
@@ -270,8 +291,12 @@ function twin(it) {
 }
 function passedRope(ok) {
   const it = cur; if (!it || !R) return;
-  const counts = !it.again && !it.more;
+  const counts = !it.again && !it.more && !it.helped;
   if (counts) { R.asked++; R.answers.push(ok ? 1 : 0); }
+  if (it.helped && !it.again && !it.more && !it.subbed) { it.subbed = true;   /* a comparable fresh rope takes its place, and that one counts */
+    const L = B.level(it.lv), inRun = new Set(R.q.filter(x => x.lv === it.lv).map(x => x.i)), same = L.items.map((_, i) => i).filter(i => i !== it.i && !inRun.has(i) && B.item(it.lv, i).kind === it.kind);
+    const pool = same.length ? same : L.items.map((_, i) => i).filter(i => i !== it.i), j = pool[Math.floor(Math.random() * pool.length)];
+    R.again.push({ at: R.k + 1, it: B.item(it.lv, j), sub: true }); }
   if (ok) {
     if (counts) R.right++;
     R.streak++; R.best = Math.max(R.best, R.streak); P.ropes++;

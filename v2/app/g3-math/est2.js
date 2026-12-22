@@ -30,15 +30,18 @@
     pad: function (s) { s = s || slip(1); return { kind: 'pad', n: s.est, say: 'Round to the nearest ' + s.unit + '. About how much is ' + txt(s) + '?', short: 'about ' + txt(s),
       show: '<div class="num" style="text-align:center">' + txt(s) + ' ≈ <span style="color:#e0452b">?</span></div>', why: why(s) }; },
     one: function (s) { s = s || slip(1); var v = s.a, lo = Math.floor(v / 100) * 100; return { kind: 'round', act: true, box: [19, 72, 77, 99], v: v, lo: s.h ? lo : Math.floor(v / 10) * 10, st: s.h ? 10 : 1, n: s.ra, nop: true,
-      say: 'Slip: ' + txt(s) + '. Round ' + v + ' to the nearest ' + s.unit + '.', short: 'round ' + v, why: v + ' rounds to <b>' + s.ra + '</b>.' }; },
+      say: txt(s) + '. Round ' + v + ' to the nearest ' + s.unit + '.', short: 'round ' + v, why: v + ' rounds to <b>' + s.ra + '</b>.' }; },
     reas: function () { var s = slip(1), off = R(0, 1), ans = off ? far(s) : s.exact;
-      return { kind: 'pick', say: 'A slip says ' + txt(s) + ' = ' + big(ans) + '. Is it close to the estimate?', show: '<div class="num" style="text-align:center">' + txt(s) + ' = ' + big(ans) + '</div>',
+      /* review 5: he builds the estimate first, then says if the answer is close to it */
+      var pk = { kind: 'pick', say: 'Sam wrote ' + txt(s) + ' = ' + big(ans) + '. Is it close to your estimate?', show: '<div class="num" style="text-align:center">' + txt(s) + ' = ' + big(ans) + '</div>',
         opts: ['Close: it makes sense', 'Too big: count again', 'Too small: count again'], keep: true, right: !off ? 0 : (ans > s.est ? 1 : 2), n: !off ? 'close' : (ans > s.est ? 'too big' : 'too small'), short: 'reas ' + txt(s),
-        why: 'Estimate: ' + s.ra + ' ' + s.op + ' ' + s.rb + ' = ' + s.est + '. ' + big(ans) + ' is ' + (off ? 'hundreds ' + (ans > s.est ? 'more' : 'less') + ': <b>too ' + (ans > s.est ? 'big' : 'small') + '</b>. Count again.' : 'within 100 of it: <b>close, it makes sense</b>.') }; },
+        why: 'Estimate: ' + s.ra + ' ' + s.op + ' ' + s.rb + ' = ' + s.est + '. ' + big(ans) + ' is ' + (off ? 'hundreds ' + (ans > s.est ? 'more' : 'less') + ': <b>too ' + (ans > s.est ? 'big' : 'small') + '</b>. Count again.' : 'within 100 of it: <b>close, it makes sense</b>.') };
+      return { kind: 'build', act: true, n: s.est, est: true, bins: [1, 1, 0], then: pk, say: 'Sam wrote ' + txt(s) + ' = ' + big(ans) + '. First build your estimate.', short: 'reas ' + txt(s),
+        show: '<div class="num" style="text-align:center;font-size:20px;color:#7a5a2a">Round each to the nearest hundred.</div>', why: why(s) }; },
     again: function () { var cards = [], find = [];
       for (var i = 0; i < 6; i++) { var s = slip(1, i % 2 ? '−' : '+'), off = i % 3 === 0 || i === 4, ans = off ? far(s) : s.exact, c = txt(s) + ' = ' + big(ans);
         cards.push(c); if (off) find.push(c); }
-      return { kind: 'findall', cards: cards.sort(function () { return Math.random() - .5; }), find: find, say: 'Which slips must be counted again?', short: 'count again',
+      return { kind: 'findall', cards: cards.sort(function () { return Math.random() - .5; }), find: find, say: 'Which answers are too far from the estimate? Tap them.', short: 'count again',
         why: 'Estimate each one. Far from the estimate: <b>count again</b>.' }; }
   };
   var KEPT = PV.keep(I, function (it) { return typeof it.n === 'number' && it.kind !== 'pick' ? PV.fmt(it.n) : null; });   /* the grower shows what he made */
@@ -81,7 +84,7 @@
       { line: '9 tens. 47 + 38 is about <b>90</b>.', wait: 1800 }]);
   } });
   S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Round each one. Then build both.', false];
-    var it = I.build({ a: 312, b: 489, op: '+', ra: 300, rb: 500, est: 800, unit: 'hundred' }); it.pay = 'About 800!'; PV.ask(sc, it, 'learn', PV.go); } });
+    var it = I.build({ a: 286, b: 413, op: '+', ra: 300, rb: 400, est: 700, unit: 'hundred' }); it.pay = 'About 700!'; PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['Round 47 first.', true];
     PV.ask(sc, { kind: 'who', say: 'Estimate 47 + 38. Who\'s right?', show: '<div class="num" style="text-align:center">47 + 38</div>',
       opts: [{ name: 'Avi', say: '90: 50 + 40', pic: PIC.avi }, { name: 'Naftali', say: '80: 40 + 40', pic: PIC.naftali }, { name: 'Eli', say: '100: 50 + 50', pic: PIC.eli }], right: 0,
@@ -108,7 +111,7 @@
     PV.next('Start', function () { PV.check(sc, checkSet, function (st) { stars = st; PV.go(); }); });
   } });
   S.push({ id: 'done', sec: 'done', label: 'Done', run: function (sc) {
-    PV.show(sc, STAGE.say('1,008? Too big! An <em>estimate</em> catches it.') +
+    PV.show(sc, STAGE.say('Round first. Then you see a <em>wrong</em> answer.') +
       '<div class="donepic"><img src="' + PIC.scene + '" alt="Rabbi Toledano holds the class tzedakah box while boys drop in coins"><div>' + STAGE.finish(stars) + '</div></div>' +
       (PV.log.product.length ? '<p style="font-size:20px;text-align:center;margin:0 0 8px"><b>Your case file</b></p><div class="product">' +
       PV.log.product.map(function (o) { return '<div class="slip">' + o.who + '<b>' + o.slip + '</b></div>'; }).join('') + '</div>' : '') +   /* no big moment in the lean lesson: no empty report (review 4) */

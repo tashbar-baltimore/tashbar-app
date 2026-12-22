@@ -17,14 +17,14 @@
     /* review 4: after shading, he names the fraction (not by looks alone) */
     name: function (d, a) { var o = [a + '/' + d, a + '/' + (d + 1), d + '/' + a].sort(function () { return Math.random() - .5; });
       return { kind: 'pick', say: 'What fraction did you shade?', opts: o, right: o.indexOf(a + '/' + d), n: a + '/' + d, why: d + ' jumps make 1. ' + a + ' are shaded: <b>' + a + '/' + d + '</b>.' }; },
-    shade: function (d, a) { d = d || PV.pick([3, 4, 6, 8]); a = a || R(1, d - 1); return { kind: 'fline', mode: 'shade', d: d, a: a, then: I.name(d, a), say: 'Shade every jump from 0 to the dot.', short: 'shade ' + a + '/' + d,
+    shade: function (d, a) { d = d || PV.pick([3, 4, 6, 8]); a = a || R(1, d - 1); return { kind: 'fline', mode: 'shade', d: d, a: a, then: (function () { var t = I.name(d, a); t.onRight = function () { KEPT.push(a + '/' + d); }; return t; })(), noFrac: true, say: 'Shade every jump from 0 to the dot.', short: 'shade ' + a + '/' + d,
       why: d + ' jumps make 1. The dot is ' + a + ' jumps from 0: <b>' + a + '/' + d + '</b>.' }; },
     /* review 4: he shades the jumps from 0 to 1, then says how many (an act, not a plain pick) */
     jumps: function () { var d = PV.pick([3, 4, 5, 6, 8]), opts = [String(d), String(d + 1), String(PV.pick([d - 1, d + 2]))].sort(function () { return Math.random() - .5; });
       return { kind: 'fline', mode: 'shade', d: d, a: d, say: 'Shade every jump from 0 to 1.', short: 'jumps ' + d, act: true, why: (d + 1) + ' marks make <b>' + d + ' jumps</b>. Count the spaces.',
         then: { kind: 'pick', say: 'How many jumps make 1?', opts: opts, right: opts.indexOf(String(d)), n: String(d), why: (d + 1) + ' marks make <b>' + d + ' jumps</b>. Count the spaces.' } }; }
   };
-  var KEPT = PV.keep(I, function (it) { var k = it.kind; return k === 'fline' || k === 'fcut' ? it.a + '/' + it.d : k === 'fbar' ? it.n + '/' + it.d : k === 'trays' ? it.n + '/' + it.b : k === 'fcmp' ? it.a1 + '/' + it.b1 + it.n + it.a2 + '/' + it.b2 : null; });   /* the grower shows the fractions he made (review l23g3-s1-fresh3) */
+  var KEPT = PV.keep(I, function (it) { var k = it.kind; if (it.then) return null; return k === 'fline' || k === 'fcut' ? it.a + '/' + it.d : k === 'fbar' ? it.n + '/' + it.d : k === 'trays' ? it.n + '/' + it.b : k === 'fcmp' ? it.a1 + '/' + it.b1 + it.n + it.a2 + '/' + it.b2 : null; });   /* the grower shows the fractions he made (review l23g3-s1-fresh3) */
   var LEVELS = [
     { name: 'Level 1: halves and fourths', n: 2, gen: function (k) { return [function () { return I.place(4, 1 + (turn++ % 3)); }, function () { return I.shade(4); }, function () { return I.place(4); }, function () { return I.shade(PV.pick([2, 4])); }][k](); } },
     { name: 'Level 2: count the jumps', n: 2, gen: function (k) { return [function () { return I.shade(3); }, I.jumps, function () { return I.place(6); }, function () { return I.shade(6); }][k](); } },
@@ -73,6 +73,11 @@
     PV.playDemo(sc, 'Tap the mark for <em>5/8</em>.', I.place(8, 5), [
       { line: 'The bottom is 8: 8 jumps from 0 to 1.' },
       { line: 'The top is 5: I count 5 jumps from 0.' },
+      { line: '1 jump.', mark: '#fl [data-fm="1"]', wait: 700 },
+      { line: '2 jumps.', mark: '#fl [data-fm="2"]', wait: 700 },
+      { line: '3 jumps.', mark: '#fl [data-fm="3"]', wait: 700 },
+      { line: '4 jumps.', mark: '#fl [data-fm="4"]', wait: 700 },
+      { line: '5 jumps.', mark: '#fl [data-fm="5"]', wait: 700 },
       { line: 'This mark is <b>5/8</b>.', mark: '#fl [data-fm="5"]', wait: 1800 }]);
   } });
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Count jumps from 0.', false]; PV.ask(sc, I.place(6), 'learn', PV.go); } });

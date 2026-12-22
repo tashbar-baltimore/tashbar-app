@@ -179,6 +179,7 @@ RDR(Object.assign({ code: 'RDG.RR0044.L02', game: { game: 'word-tower', skill: '
      ],
      "answer": "a lamp you can carry",
      "proof": [
+      "Moshe carried a lantern outside.",
       "It lit up the dark porch."
      ],
      "hint": "Find what the lantern did. That is the clue."

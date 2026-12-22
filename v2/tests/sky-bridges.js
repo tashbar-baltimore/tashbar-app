@@ -12,7 +12,7 @@ module.exports = async function (browser) {
   const out = { fails: [], oks: [] }, D = path.join(R, 'v2', 'app', 'games', 'sky-bridges');
   const win = {}; const run = f => new Function('window', fs.readFileSync(path.join(D, f), 'utf8'))(win);
   run('bank.js'); run('help.js'); const B = win.SKYBANK, H = win.SKYHELP;
-  const want = 'C1 A2 A4 A3 A1 A5 A6 A7 EQ EQ2 S1 S2 FX OE R1 E1 H1 M1 M2 M3 MQ M4 M5 M6 M7 M8 M9 MX PT D0 D1 D9 D2 MT M11 M12 MZ DZ TA FP AA AR UN EL PL NG AN X7 P7 I7 I8 V7 Q7 AZ PU RO SD BX CH CH2 QU QU2 F7 RA RB S8 E8 NS IQ PR SC PC SI SI2 CI GV FN SL LN MS SY XP NL RT RL ES PY RD RD2 MV MV2 PA PA2 CS CS2 BP BP2 TW TW2';
+  const want = 'C1 A2 A4 A3 A1 A5 A6 A7 EQ EQ2 S1 S2 FX OE R1 E1 H1 M1 M2 M3 MQ M4 M5 M6 M7 M8 M9 MX PT D0 D1 D9 D2 MT M11 M12 MZ DZ TA FP T5 F5 AA AR UN EL PL NG AN X7 P7 I7 I8 V7 Q7 AZ PU RO SD BX CH CH2 QU QU2 F7 RA RB S8 E8 NS IQ PR SC PC SI SI2 CI GV FN SL LN MS SY XP NL RT RL ES PY RD RD2 MV MV2 PA PA2 CS CS2 BP BP2 TW TW2';
   if (B.levels.map(l => l.id).join(' ') !== want) out.fails.push('Sky bank: levels are ' + B.levels.map(l => l.id).join(' ') + ', want ' + want);
   let n = 0; const bad = [];
   B.levels.forEach((l, k) => {
@@ -122,6 +122,8 @@ module.exports = async function (browser) {
         if (!await pg.$('.gk-payok')) out.fails.push('Sky ' + tag + ': the run did not show its payoff (GKIT.payoff)'); else await pg.click('.gk-payok');
         await pg.waitForSelector('.sk-endcard', { timeout: 60000 }).catch(() => {});
         if (!await pg.$('.sk-endcard')) out.fails.push('Sky ' + tag + ': the run did not reach its end card');
+        { const lg = await pg.evaluate(() => (window.__sky.state().P.log || []).slice(-1)[0]);   /* G-SKY MEASURE: pace, idle gaps, replays kept on the device */
+          if (!lg || !(lg.paceMed > 0) || lg.n < 20) out.fails.push('Sky ' + tag + ': no pace log for the run (MONDAY section 2: measure his answer pace) ' + JSON.stringify(lg)); }
         ['who', 'pick'].forEach(m => { if (!moves[m]) out.fails.push('Sky ' + tag + ': the road had no ' + m + ' turn'); });
         if (facts >= 20 && !moves.creak) out.fails.push('Sky ' + tag + ': no creaking bridge on a whole road (G-SKY: danger with a safe way out)');
         if (facts >= 20 && !moves.perch) out.fails.push('Sky ' + tag + ': the eagle never sat on Reb Ezra\'s hat (G-SKY: humour)');

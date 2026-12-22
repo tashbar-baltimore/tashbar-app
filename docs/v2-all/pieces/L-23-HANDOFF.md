@@ -73,3 +73,5 @@ Session: session_019CjfB7V7iMvuKUk3MgxuAE, lock `claude/claim-math-finish-L-23`,
 - `node docs/v2-all/program/mistakes.js g2-math/fact1 g2-math/fact2`
 
 - FIXED 2026-12-21 15:10 by session_01XZmJ1bggXVMVXFJXs4EwbD (board P8: the reteach line now says "learn it again"). Was: 2026-12-21 (from seat MONEY, while doing F-LOOP F7): `node v2/tests/half.js` fails "Handoff g2-math/pv1: \"Learn it again\" did not start the teaching again (button \"Show me\")"; it fails the same way without the F7 change, so it comes from the pv1 rebuild. For L-23.
+
+- **2026-12-22, G-SKY (game seat) took the Sky Bridges pair-3 items here:** times0 → E1 2-5 groups in words; area5 → AA; cmp5 → new T5; fact5 → new F5; plot5 → PL out of order; ang5 → AN either order (55c05dbd4, `v2/app/games/sky-bridges/HANDOFF.md`). Re-score pair 3.

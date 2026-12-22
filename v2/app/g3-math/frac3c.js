@@ -26,11 +26,11 @@
   };
   var KEPT = PV.keep(I, function (it) { var k = it.kind; return k === 'fline' || k === 'fcut' ? it.a + '/' + it.d : k === 'fbar' ? it.n + '/' + it.d : k === 'trays' ? it.n + '/' + it.b : k === 'fcmp' ? it.a1 + '/' + it.b1 + it.n + it.a2 + '/' + it.b2 : null; });   /* the grower shows the fractions he made (review l23g3-s1-fresh3) */
   var LEVELS = [   /* F6: a short try of 6; The Bakery does the rest */
-    { name: 'Fill the trays', n: 2, gen: function (k) { return k ? I.tray(4, 2) : I.tray([4, 3, 2][turn++ % 3], 1); } },
+    { name: 'Fill the trays', n: 2, gen: function (k) { return k ? I.tray(PV.pick([3, 6]), 2) :   /* review 5: 8/4 was on too many screens */ I.tray([4, 3, 2][turn++ % 3], 1); } },
     { name: 'On the line', n: 2, gen: function (k) { return k ? I.tray(PV.pick([2, 6]), R(2, 3)) : I.line(); } },
-    { name: 'Line and head', n: 2, gen: function (k) { return k ? I.wholes() : I.line(PV.pick([2, 3])); } }
+    { name: 'Count the wholes', n: 2, gen: function (k) { return k ? I.wholes() : I.line(PV.pick([2, 3])); } }
   ];
-  var checkSet = function () { return [I.tray(4, 2), I.wholes(), I.line(3, 2), I.one(), I.name(), I.line()]; };
+  var checkSet = function () { return [I.tray(PV.pick([3, 5, 6]), 2), I.wholes(), I.line(3, 2), I.one(), I.name(), I.line()]; };
 
   var S = [];
   S.push({ id: 'hook', sec: 'warm', label: 'Challah orders', run: function (sc) {
