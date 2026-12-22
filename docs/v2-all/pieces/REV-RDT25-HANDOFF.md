@@ -11,7 +11,7 @@
 | Shared files NOT edited | `v2/app/reading/rd-room.js`, `rd-unit.js` (RD-CORE), `stage/*` |
 | Builder | WS1-CONNEC / RD-CORE (I built none of them) |
 
-## Done (2026-12-22 ~20:45 UTC)
+## Done (2026-12-22 20:04 UTC)
 - Fresh review `docs/v2-gallery/reviews/rev-rdt25-1.json`: 14/14 Pass, 0 wrong answers, lowest score 3, overall 4.0-4.5.
 - Must-fix fixed: t0026 check questions named "Dovid" in a story told by "I" (now "the teller").
 - Word fixes in 11 pages, also put into their source `review-room/lessons/T-*.json` (an rr2stage rebuild gives the same pages).
