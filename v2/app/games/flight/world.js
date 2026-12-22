@@ -17,7 +17,7 @@ const gx = x => (x - 5) * U, gz = y => -(y - 5) * U;
 const MOODS = {   /* sky top, horizon, fog, sun colour and strength, hemi light */
   day: { top: 0x3f7fd0, hor: 0xdbeaf4, fog: 0xd3e4ee, sun: 0xfff3dc, sunI: 2.5, hemi: 1.15, dark: 0 },
   gold: { top: 0x4c70b4, hor: 0xffdcb0, fog: 0xf2dcc4, sun: 0xffcf96, sunI: 2.1, hemi: 1.0, dark: 0 },
-  storm: { top: 0x47566b, hor: 0xb7c0c8, fog: 0xaab4be, sun: 0xe6ecf2, sunI: 1.3, hemi: 0.95, dark: 0 },
+  storm: { top: 0x47566b, hor: 0xb7c0c8, fog: 0xaab4be, sun: 0xd6dde6, sunI: 1.0, hemi: 0.8, dark: 0 },
   night: { top: 0x0d1838, hor: 0x2f3f6b, fog: 0x1f2b4c, sun: 0x9fb4ff, sunI: 0.55, hemi: 0.55, dark: 1 }
 };
 function rnd(seed) { let t = seed >>> 0; return function () { t += 0x6D2B79F5; let r = Math.imul(t ^ (t >>> 15), 1 | t); r ^= r + Math.imul(r ^ (r >>> 7), 61 | r); return ((r ^ (r >>> 14)) >>> 0) / 4294967296; }; }
@@ -113,6 +113,7 @@ export async function createWorld(canvas) {
 
   /* where the plane is: a calm loop round the farm, or a flight along a curve (a drop, a gate, a landing) */
   let loopA = 0, loopH = 12, loopR = 24, trick = null, flight = null, still = false, hitStop = 0, kick = 0, t0 = performance.now(), speedK = 1;
+  let gust = 0, flash = 0, onFlash = null;   /* G-FLIGHT 12-22: a wind gust rocks the plane; lightning in the storm (both off in Calm) */
   function loopPos(a) { return new THREE.Vector3(Math.cos(a) * loopR, loopH + Math.sin(a * 2) * 1.2, Math.sin(a) * loopR * 0.5 + 8); }   /* low and in front, so the plane is never under the card */
   function placePlane(p, ahead, bankX) {
     planeRoot.position.copy(p); const d = ahead.clone().sub(p); if (d.lengthSq() < 1e-6) return;
@@ -180,10 +181,11 @@ export async function createWorld(canvas) {
         /* boards just outside the hedges; small fields get small boards close in, so a board is always nearer its own field */
         const inner = size < 20, dd = inner ? 1.25 : 2.2, b = sprite(S.L[i] + (inner ? '' : ' m'), inner ? 2.0 : 3.6, inner ? 1.25 : 1.7, { size: 0.66 });
         b.position.set(cxm + nx * side * dd, 1.6, czm + nz * side * dd); g.add(b); } });
-    if (o.corners !== false) (S.RA || []).forEach(i => { const p0 = xy[i], p1 = xy[(i + 1) % xy.length], p2 = xy[(i + xy.length - 1) % xy.length], u = [p1[0] - p0[0], p1[1] - p0[1]], v = [p2[0] - p0[0], p2[1] - p0[1]], lu = Math.hypot(u[0], u[1]), lv = Math.hypot(v[0], v[1]), s = 1.3;
+    const cornerMark = (i) => { const p0 = xy[i], p1 = xy[(i + 1) % xy.length], p2 = xy[(i + xy.length - 1) % xy.length], u = [p1[0] - p0[0], p1[1] - p0[1]], v = [p2[0] - p0[0], p2[1] - p0[1]], lu = Math.hypot(u[0], u[1]), lv = Math.hypot(v[0], v[1]), s = 1.3;
       const c = [p0[0] + (u[0] / lu + v[0] / lv) * s, p0[1] + (u[1] / lu + v[1] / lv) * s];
-      const mk = new THREE.Mesh(new THREE.BoxGeometry(s * 1.05, 0.25, s * 1.05), new THREE.MeshStandardMaterial({ map: T.planks, color: 0xffffff })); mk.position.set((p0[0] + c[0]) / 2, 0.3, (p0[1] + c[1]) / 2); mk.rotation.y = -Math.atan2(u[1], u[0]); g.add(mk); });
-    turn.add(g); return { g, m, ring, xy, cx, cz }; }
+      const mk = new THREE.Mesh(new THREE.BoxGeometry(s * 1.05, 0.25, s * 1.05), new THREE.MeshStandardMaterial({ map: T.planks, color: 0xffffff })); mk.position.set((p0[0] + c[0]) / 2, 0.3, (p0[1] + c[1]) / 2); mk.rotation.y = -Math.atan2(u[1], u[0]); g.add(mk); };
+    if (o.corners !== false) (S.RA || []).forEach(cornerMark);
+    turn.add(g); return { g, m, ring, xy, cx, cz, marks: () => (S.RA || []).forEach(cornerMark) }; }
   function fields(list, o) { const n = list.length, size = n === 1 ? 30 : 11.5, xs = n === 1 ? [0] : [-15.5, 0, 15.5];
     list.forEach((f, i) => { const r = fieldAt(f, xs[i], n === 1 ? 2 : 4, size, Object.assign({ col: [0xf2d78a, 0xd8e8a0, 0xf6c99a][i % 3] }, o)); r.key = i; F.push(r); }); }
   function roads(d) { const g = new THREE.Group(), a = d.turn * Math.PI / 180, mk = (ang, off) => { const r = new THREE.Mesh(new THREE.PlaneGeometry(44, 2.6), new THREE.MeshStandardMaterial({ map: T.gravel, color: 0xeadfc4, polygonOffset: true, polygonOffsetFactor: -2 }));
@@ -231,14 +233,14 @@ export async function createWorld(canvas) {
 
   /* ---------- weather and light ---------- */
   let M = MOODS.day, storm = 0, lampOn = 0;
-  const rain = new THREE.Points(new THREE.BufferGeometry(), new THREE.PointsMaterial({ color: 0xcfe0f0, size: 0.35, transparent: true, opacity: 0.0, depthWrite: false }));
+  const rain = new THREE.Points(new THREE.BufferGeometry(), new THREE.PointsMaterial({ color: 0xdfeaf6, size: 0.9, transparent: true, opacity: 0.0, depthWrite: false }));
   { const a = new Float32Array(900 * 3); for (let i = 0; i < 900; i++) { a[i * 3] = (Math.random() - 0.5) * 120; a[i * 3 + 1] = Math.random() * 60; a[i * 3 + 2] = (Math.random() - 0.5) * 120; } rain.geometry.setAttribute('position', new THREE.BufferAttribute(a, 3)); } scene.add(rain);
   const stormClouds = []; for (let i = 0; i < 6; i++) { const c = copy('cloud', 46); c.traverse(o => { if (o.material) { o.material = o.material.clone(); o.material.color = new THREE.Color(0x58606c); o.material.transparent = true; o.material.opacity = 0.95; } }); c.visible = false; scene.add(c); stormClouds.push(c); }
   function applyMood() { const m = M, s = storm, mix = (a, b) => new THREE.Color(a).lerp(new THREE.Color(b), s);
     skyU.top.value.copy(mix(m.top, 0x39424f)); skyU.hor.value.copy(mix(m.hor, 0x8d969f)); skyU.glow.value.set(m.sun).multiplyScalar(1 - s);
     scene.fog.color.copy(mix(m.fog, 0x7f8892)); scene.fog.near = 120 - s * 60; scene.fog.far = 700 - s * 380;
-    sun.color.set(m.sun); sun.intensity = m.sunI * (1 - s * 0.55); hemi.intensity = m.hemi * (1 - s * 0.35);
-    rain.material.opacity = s > 0.35 ? (s - 0.35) * 1.2 : 0;
+    sun.color.set(m.sun); sun.intensity = m.sunI * (1 - s * 0.75); hemi.intensity = m.hemi * (1 - s * 0.45);   /* G-FLIGHT: the storm darkens the farm as it comes */
+    rain.material.opacity = s > 0.12 ? Math.min(0.85, (s - 0.12) * 1.3) : 0;   /* G-FLIGHT: the rain is there from the start of the storm level */
     stormClouds.forEach((c, i) => { c.visible = s > 0.02; c.position.set(-100 + i * 42, 38 + (i % 2) * 6, -260 + s * 190 + (i % 3) * 14); });
     lampL.intensity = (lampOn || m.dark) ? 40 : 0; }
   function setMood(k) { M = MOODS[k] || MOODS.day; storm = 0; applyMood(); }
@@ -268,6 +270,8 @@ export async function createWorld(canvas) {
     const dt0 = Math.min(0.05, (now - last) / 1000); last = now; const t = (now - t0) / 1000;
     let dt = paused ? 0 : dt0; if (hitStop > 0) { hitStop -= dt0; dt = 0; }
     if (prop) prop.rotation.z += dt0 * (paused ? 6 : 38);
+    if (storm > 0.4 && !still && !paused && !flash && Math.random() < dt0 * 0.35 * storm) { flash = 1; if (onFlash) onFlash(); }   /* lightning far off: light only, never over his answer */
+    if (flash > 0) { flash = Math.max(0, flash - dt0 * 3.5); hemi.intensity = M.hemi * (1 - storm * 0.45) + Math.sin(flash * Math.PI) * 2.4; skyU.top.value.setRGB(0.22 + flash * 0.6, 0.26 + flash * 0.6, 0.31 + flash * 0.6); if (!flash) applyMood(); }
     if (flight) { const f = flight; f.t = Math.min(1, f.t + dt / f.secs); const u = ease(f.t), p = f.curve.getPointAt(u), ah = f.curve.getPointAt(Math.min(1, u + 0.01)), tan = f.curve.getTangentAt(u), tan2 = f.curve.getTangentAt(Math.min(1, u + 0.04));
       const bank = Math.max(-0.7, Math.min(0.7, (tan.x * tan2.z - tan.z * tan2.x) * 18)); p.y += Math.sin(t * 30) * f.wobble * (1 - f.t);
       placePlane(p, f.t >= 1 ? p.clone().add(tan) : ah, bank);
@@ -281,10 +285,12 @@ export async function createWorld(canvas) {
       if (f.climb && !flight) { f.climb = Math.min(1, f.climb + dt * 1.5); planeRoot.position.y += Math.sin(f.climb * Math.PI) * 5; planeRoot.rotateX(-0.25 * Math.sin(f.climb * Math.PI)); }
       if (f.hit == null && f.t > 1.25) { f.hit = !f.climb; if (f.hit) { burst(planeRoot.position.x, planeRoot.position.y, planeRoot.position.z, 26, 0xffffff, 3, 6); kick = 0.6; } }
       if (f.t > 2.6) { birds.forEach(b => { b.visible = false; }); const r = f.res, h = f.hit; flock = null; r(!!h); } }
+    if (gust > 0 && !flight) { gust = Math.max(0, gust - dt0 / 1.6); const g = Math.sin(gust * Math.PI); planeRoot.rotateZ(Math.sin(t * 13) * 0.55 * g); planeRoot.position.y += Math.sin(t * 9) * 1.8 * g; planeRoot.position.x += g * 3; }
+    if (storm > 0 && !flight && !still) { planeRoot.position.y += Math.sin(t * 6.5) * storm * 0.7; planeRoot.rotateZ(Math.sin(t * 4.3) * storm * 0.18); }   /* the storm bumps the plane */
     for (let i = live.length - 1; i >= 0; i--) if (live[i].tick(dt, t) === false) live.splice(i, 1);
     for (let i = 0; i < NP; i++) { const p = pV[i]; if (p.life > 0) { p.life -= dt0 * 1.2; p.vy -= dt0 * 6; p.x += p.vx * dt0; p.y += p.vy * dt0; p.z += p.vz * dt0; pP.set([p.x, Math.max(0.1, p.y), p.z], i * 3); pC.set([p.c.r * p.life, p.c.g * p.life, p.c.b * p.life], i * 3); } else pP.set([0, -50, 0], i * 3); }
     pG.attributes.position.needsUpdate = true; pG.attributes.color.needsUpdate = true;
-    clouds.forEach((c, i) => { c.position.x += dt * (1.2 + i % 3 * 0.5) * (1 + storm * 3); if (c.position.x > 200) c.position.x = -200; });
+    clouds.forEach((c, i) => { c.position.x += dt * (1.2 + i % 3 * 0.5) * (1 + storm * 3 + gust * 8); if (c.position.x > 200) c.position.x = -200; });
     if (rain.material.opacity > 0) { const a = rain.geometry.attributes.position.array; for (let i = 0; i < a.length; i += 3) { a[i + 1] -= dt * 40; a[i] += dt * 6; if (a[i + 1] < 0) a[i + 1] += 60; } rain.geometry.attributes.position.needsUpdate = true; }
     if (aimRing.visible) { const s = 1 + Math.sin(t * 6) * 0.12; aimRing.scale.set(s, s, s); }
     G.forEach((g, i) => { g.g.position.y = 6 + Math.sin(t * 1.6 + i * 2) * 0.4; if (topDown) { g.g.quaternion.copy(camera.quaternion); } });
@@ -331,8 +337,13 @@ export async function createWorld(canvas) {
       if (fell) await fell; return { x: X, z: Z };
     },
     houses,
+    showCorners() { F.forEach(f => f.marks && f.marks()); },   /* G-FLIGHT: after a miss on square corners, the square corners are shown */
     trick(n) { if (!flight && !still && !trick) trick = { t: 0, k: n % 3 }; },
     land: () => { hitStop = still ? 0 : 0.09; kick = 0.5; },
+    /* G-FLIGHT 12-22: a gust of wind (between turns only), lightning news for the thunder, fireworks over the farm (pooled sparks) */
+    gust() { if (still) return false; gust = 1; kick = 0.5; return true; }, onLightning(fn) { onFlash = fn; },
+    fireworks(n) { if (still) return; const C = [0xffd23c, 0xff6b6b, 0x6bc5ff, 0x9bff8a, 0xffffff];
+      for (let k = 0; k < (n || 3); k++) setTimeout(() => { burst((Math.random() - 0.5) * 34, 22 + Math.random() * 8, -6 - Math.random() * 16, 55, C[(k + Math.floor(Math.random() * 5)) % 5], 5, 18); }, k * 260); },
     async through(i, ok) { const g = G[i]; if (!g) return; const p = g.g.position;
       if (ok) await fly([[p.x, p.y + 4, p.z + 18], [p.x, p.y, p.z], [p.x * 0.5, p.y + 8, p.z - 30]], 2.6, { at: [{ u: 0.5, fn: () => { hitStop = still ? 0 : 0.07; kick = 0.4; } }] });
       else await fly([[p.x, p.y + 4, p.z + 18], [p.x + 1.2, p.y - 0.5, p.z + 2], [p.x + 3, p.y + 2, p.z - 20]], 3.2, { wobble: 0.8, at: [{ u: 0.48, fn: () => { kick = 0.25; burst(p.x, p.y, p.z, 14, 0x9a9a9a, 1, 4); } }] }); },

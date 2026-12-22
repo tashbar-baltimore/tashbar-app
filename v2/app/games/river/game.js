@@ -40,6 +40,7 @@ const PIC = { title: '/pics/game-river-title.webp', open1: '/pics/game-river-ope
   map: '/pics/game-river-map.webp', yard: '/pics/game-river-timber-yard.webp',
   pay: { c1: '/pics/game-river-pay-c1.webp', c2: '/pics/game-river-pay-c2.webp', c3: '/pics/game-river-pay-c3.webp', c4: '/pics/game-river-pay-c4.webp' }, keeper: '/pics/game-harbour-keeper.webp',
   yossi: '/pics/game-harbour-pilot-front.webp', men: '/pics/game-harbour-men-group.webp', boy: '/pics/game-harbour-boy-rope.webp' };
+/* /sounds/sfx-splash-2.mp3 /sounds/sfx-splash-1.mp3 (the sudden rapids) */
 const SOUND = { right: 'game-sfx-water', glide: 'game-sfx-glide', miss: 'game-sfx-soft-miss', bell: 'game-sfx-horn', page: 'game-sfx-page' };   /* /sounds/game-sfx-water.mp3 /sounds/game-sfx-glide.mp3 /sounds/game-sfx-horn.mp3 /sounds/game-music-play.mp3 /sounds/game-music-boss.mp3 /sounds/sfx-whoosh-2.mp3 /sounds/game-sfx-sparkle.mp3 */
 const MOOD = { W0: 'c1', W1: 'c1', W2: 'c2', W3: 'c3', W4: 'c4', W5: 'c5', W6: 'c6', W7: 'c7', W8: 'c8', W9: 'c9', W10: 'c10', W11: 'c11', W12: 'c12', W13: 'c13', W14: 'c14', W15: 'c15', W16: 'c16' };   /* chapter 2: bright noon, grey clouds, red evening */   /* review 1 (ingredient 7): each level its own stretch: morning pines, the golden bend, the misty narrows, the evening approach */
 const LINE = {   /* Reb Shimon at the start of each level: what this stretch of river is */
@@ -186,6 +187,7 @@ function next() {
   else if (R.again.length) { const a = R.again.shift(); it = a.it; again = !a.more && !a.sub; more = !!a.more; }
   else return finish();
   if (!again && !more && R.k === RUN - rapidsN() + 1 && !R.rapids) rapidsStart();
+  else if (R.rapids && !R.rapids.done && !R.creaked) { R.creaked = 1; const run = R; setTimeout(() => { if (R === run) say(PIC.keeper, pick(FUN.creak) + ' ' + pick(FUN.safe)); }, 2600); }   /* the old rope creaks in the fast water: the right channel is the safe way through */
   it.again = again; it.more = more; cur = it; armed = false; S.item(); if (again) S.paid = true;   /* a rope that comes back does not pay twice */
   const p = HP.prompt(it), lvl = B.level(it.lv);
   card('<div class="rv-q"><div class="rv-qt"><small>' + esc(again ? 'Again: ' + p.tag : it.twin ? 'Twin rope: the same place' : more ? 'One more like it' : it.review ? 'Review: ' + lvl.name : p.tag) + '</small><h2>' + p.html + '</h2></div>' +
@@ -303,7 +305,10 @@ function passedRope(ok) {
     if (counts) { pressure(); rapidsStep(true); }
     if (counts && R.asked === 5 && !R.twin) twin(it);
     else if (!P.calm && !(R.rapids && !R.rapids.done) && R.asked >= 2 && R.asked < RUN && Math.random() < 0.6) crate(it);
-    const run = R; save(); tag(); setTimeout(() => { if (R === run) whenClear(next); }, W.zooming() ? 500 : 900);
+    const run = R; save(); tag();
+    if (counts && R.asked === SURGE_AT && !P.calm && !R.surged && !R.rapids) return surge(() => { if (R === run) whenClear(next); });   /* danger between ropes: never while a rope waits */
+    if (counts && (R.asked === 3 || R.asked === 8) && !R.rapids) setTimeout(() => { if (R === run) bankLine(); }, 700);
+    setTimeout(() => { if (R === run) whenClear(next); }, W.zooming() ? 500 : 900);
     return;
   }
   /* a miss: the boat scraped the shallows; one line why, with the rope showing every channel's place */
@@ -324,6 +329,32 @@ function passedRope(ok) {
   K.miss({ line, go: R.sendBack ? 'Show me how' : 'Row on', onGo: R.sendBack ? () => howTo(it, on, it.v) : on, howTo: R.sendBack ? null : (h) => { h.close(true); howTo(it, on, it.v); } });
   save(); tag();
 }
+/* ---------- HUMOR, DANGER, SUSPENSE (Meir 2026-12-22: "sudden rapids, a creaking bridge with a safe way out") ----------
+   Between ropes only (never while a rope waits for his choice): once a run the water turns white with no warning, he holds on (a crate
+   may come down in it: the same academic catch), then it calms. In the fast water the old rope creaks and the keeper says the right
+   channel is the safe way through. The river's people say warm, funny things, never about a miss. Calm water: no sudden rapids. */
+const SURGE_AT = 6;   /* after the 6th rope: the middle of the run, before the fast water at the end */
+const FUN = {
+  surge: ['Sudden rapids! Hold on tight!', 'White water! Hold on!', 'Whoa! The river is waking up!'],
+  surgeOut: ['Whew! Through the rapids!', 'Out of the white water!', 'What a wild ride! Row on.'],
+  creak: ['Creak! That old rope groans.', 'Hear the old rope creak?'],
+  safe: ['The right channel is the safe way.', 'Steer to the right place to be safe.'],
+  bank: [[PIC.keeper, 'My hat almost blew into the river!'], [PIC.men, 'We cheer so loud, the fish can hear!'], [PIC.boy, 'I rowed once. I went in circles!'], [PIC.keeper, 'The ducks say you row better than me.'], [PIC.men, 'Look! The shul is getting closer!'], [PIC.boy, 'Can I ride next time? Please?']]
+};
+const lastFun = new Map();
+function pick(a) { let x; do { x = a[Math.floor(Math.random() * a.length)]; } while (a.length > 1 && x === lastFun.get(a)); lastFun.set(a, x); return x; }   /* never the same line twice in a row */
+function say(pic, line) {   /* a short bubble at the river's edge; aria-live, never spoken over a rope's question */
+  if (!R || !line || W.gatesUp()) return; const old = document.querySelector('.rv-say'); if (old) old.remove();
+  const d = document.createElement('div'); d.className = 'rv-say'; d.setAttribute('role', 'status'); d.setAttribute('aria-live', 'polite');
+  d.innerHTML = '<img src="' + pic + '" alt=""><p>' + esc(line) + '</p>'; document.body.appendChild(d);
+  setTimeout(() => { d.classList.add('out'); setTimeout(() => d.remove(), 400); }, 2800);
+  const gone = setInterval(() => { if (!d.isConnected) return clearInterval(gone); if (W.gatesUp()) { d.remove(); clearInterval(gone); } }, 100); }   /* never up while a rope waits for him */
+function bankLine() { const b = pick(FUN.bank); say(b[0], b[1]); }
+function surge(then) {   /* the sudden rapids: about 5 seconds of white water between ropes, then calm */
+  R.surged = 1; R.surges = (R.surges || 0) + 1; const run = R, it = cur;
+  K.sound('sfx-splash-2', 0.7); W.rapids(true, false); S.banner('<b>' + pick(FUN.surge) + '</b>', true);
+  setTimeout(() => { if (R === run && it && !R.rapids) crate(it); }, 1400);   /* the second job still counts in the white water */
+  setTimeout(() => { if (R !== run) return; if (!R.rapids) W.rapids(false); K.sound('sfx-splash-1', 0.5); say(PIC.keeper, pick(FUN.surgeOut)); then(); }, 5200); }
 function whenClear(fn) { const t0 = Date.now(); (function wait() { if (!R) return; if ((W.logAhead() && Date.now() - t0 < 9000) || document.querySelector('.st-banner')) return setTimeout(wait, 150); fn(); })(); }
 /* THE SECOND JOB (FOCUS-TRAINING 2.1, review 1: it must be an academic answer): after a right rope, a crate floats down with a number.
    He catches it only if it equals the answer he just steered to (6/8 for 3/4, 0.70 for 0.7, 9/4 for 2 1/4), and steers around a

@@ -32,9 +32,10 @@
 
 ## Next (exact)
 1. Fresh review 2 of the Run at both sizes (a reviewer that did not write it): the review-1 MUSTs above, and the ingredients.
-2. Review-1 SHOULDs left: 66 messages have no message text (questions only: R-floors' "What does nonfiction give?" kind) -> give each a short message or move it out of the Run;
-   the end card's "6 on the trip home" wording; a 120-word message (RR-0028 #7) is too long for the card; RR-0044 #0 "Find the clue." with no clue step;
-   the payoff picture shows a different boat; give the Run more of the 1366 screen (the painting is 45% wide).
+2. Review-1 SHOULDs done at a084247a4: the 66 bare quiz items each got a message in the floor's story (the skill applied to it; written by a helper, read by G-TOWER);
+   RR-0028 #7 cut to the paragraph with the proof (rr2tower: story pages over 70 words); "Find the clue." only with a clue step; R7-3 #5 "with his hands";
+   phone boat bigger, rocks smaller. Left: the end card's "6 on the trip home" (the stage's fixed phrase "N on the <label>"); the payoff painting shows
+   a different boat (needs art); more of the 1366 screen for the Run. Fresh review 2 running (docs/v2-gallery/reviews/word-tower-run-rev2.json).
 3. A real Chromebook FPS reading (Dot).
 4. T-0030 lesson (RD-CORE's player rd-room.js): its twin stories that name "the picture" show the page's picture (a bird feeder), not the frog/duck/penguin. The game shows the right library picture (rr2tower CAPPIC); the lesson could take `twin.pic` the same way.
 

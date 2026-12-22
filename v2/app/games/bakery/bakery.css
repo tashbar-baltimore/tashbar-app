@@ -231,3 +231,18 @@ button{font-family:inherit}
 .bk-best{display:block;font-size:14px;font-weight:700;color:#7a4a1c;margin-top:2px}
 .bk-rec{font-weight:700}.bk-rec b{color:#c9302c}
 .bk-away .bk-bg{filter:brightness(.78) saturate(.9)}.bk-away .bk-work{background:rgba(255,246,228,.8);box-shadow:0 8px 22px rgba(40,20,0,.3)}
+/* G-BAKE Ticket Rush */
+.bk-rail{position:absolute;left:0;right:0;top:100px;height:112px;z-index:3;overflow:hidden;background:linear-gradient(rgba(90,50,20,0),rgba(90,50,20,0) 8px,#8a5a2e 8px,#6b4320 14px,rgba(0,0,0,0) 14px)}
+.bk-tkt{position:absolute;left:0;top:18px;min-width:150px;height:84px;padding:0 18px;border:0;border-radius:10px;background:linear-gradient(#fffdf6,#f4e8cc);color:#2a1a08;font-family:inherit;font-weight:800;font-size:38px;line-height:84px;box-shadow:0 6px 12px rgba(0,0,0,.35),inset 0 -4px 0 rgba(120,80,30,.18);cursor:pointer;will-change:transform;touch-action:manipulation}
+.bk-tkt::before{content:"";position:absolute;left:50%;top:-12px;width:4px;height:14px;margin-left:-2px;background:#6b4320}
+.bk-tkt.hit{background:linear-gradient(#fff6c6,#ffd23f);box-shadow:0 0 0 4px #ffd23f,0 0 20px #ffcf4a;transition:opacity .45s .1s;opacity:0}
+.bk-tkt.miss{animation:bk-shake .45s;box-shadow:0 0 0 4px #e0605a,0 6px 12px rgba(0,0,0,.35)}
+.bk-tkt:focus-visible{outline:4px solid #2f6b4a;outline-offset:2px}
+.bk-rwork{position:absolute;left:50%;transform:translateX(-50%);top:226px;bottom:20px;width:min(700px,96vw);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;z-index:2}
+.bk-rmodel{flex:1;min-height:0;width:100%;display:flex;align-items:center;justify-content:center}
+.bk-rmodel .bk-pie{height:100%;max-height:320px}
+.bk-rmodel.bk-in{animation:bk-up .35s ease-out}
+.bk-pc.dark{filter:brightness(.42) saturate(.7)}
+.bk-rstop{flex:none}
+.bk-rushes{margin-top:10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center}.bk-rushes span{font-size:15px}
+@media (max-width:760px){.bk-rail{top:86px;height:96px}.bk-tkt{min-width:104px;height:70px;font-size:28px;line-height:70px;top:16px}.bk-rwork{top:196px}}
