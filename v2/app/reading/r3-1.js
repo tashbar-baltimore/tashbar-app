@@ -37,7 +37,7 @@ RDU({
     lines: ['<b>It snows! The boys make a snowman.</b>', 'But where is its nose?', 'Today: find who, what, where and when.'] },
   hookb: P('Who makes the snowman?', CH[1], ['Shmuli and Eli', 'Abba and Zeidy', 'Hop the bunny'], 0, 'It says: <b>they make a big snowman</b>. They are Shmuli and Eli.', { pay: 'You found it!' }),
   warm: [
-    P('Who has the kite?', 'Dovid has a red kite. He runs up the hill with it.', ['Dovid', 'Abba', 'the hill'], 0, 'It says: <b>Dovid has a red kite</b>.'),
+    P('Who has the kite?', 'Dovid has a red kite. He runs up the hill with it.', ['Dovid', 'Abba and Zeidy', 'the hill'], 0, 'It says: <b>Dovid has a red kite</b>.'),
     P('Where does he run?', 'Dovid has a red kite. He runs up the hill with it.', ['up the hill', 'to the shop', 'into the shed'], 0, 'It says: he runs <b>up the hill</b>.')
   ],
   teach: [
@@ -64,7 +64,7 @@ RDU({
     P('What do the boys make?', CH[1], ['a snowman', 'a snow fort', 'a sled'], 0, 'It says: they make a big <b>snowman</b>.'),
     P('Who gets the plum?', CH[3], ['Eli', 'Shmuli', 'Abba'], 0, 'It says: <b>Eli</b> runs in. He comes back with a plum.'),
     P('Who calls the boys in?', CH[4], ['Abba', 'Zeidy', 'Hop'], 0, 'It says: <b>Abba</b> calls from the door.'),
-    P('Who sits on the snowman\'s face?', CH[6], ['Hop the bunny', 'Eli', 'Abba'], 0, 'It says: <b>Hop</b> sits on the snowman\'s face.')
+    P('Who sits on the snowman\'s face?', CH[6], ['Hop the bunny', 'Eli and Shmuli', 'Abba'], 0, 'It says: <b>Hop</b> sits on the snowman\'s face.')
   ],
   L2: [
     P('Where does the snow fall?', CH[0], ['on the yard', 'on the shed', 'on the shul'], 0, 'It says: snow falls <b>on the yard</b>.'),
