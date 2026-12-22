@@ -31,13 +31,22 @@ Taken over from WS5 (session_01T5wrcjgr9cy41TZCzVnzJU) 2026-12-22 ~03:50 UTC: no
 - Looked at the screens myself (scale 1, scratchpad): fixed Unit 6 (letters crushed on the small window) and Unit 7 (word ran off the right edge).
 - Order WS5-1 stays open: when it arrives, the ordered scenes can replace these (they were drawn for these units). Nothing in Units 1-14 waits on it now.
 
-## Evidence
-(filled in below as it comes)
+## Evidence (batch 1)
+- Fresh review `docs/v2-all/reviews/g5-words-ws1-14-s1fix.md` (c8dbda240): first pass 12 PASS, ws9 and ws14 NOT AT THE BAR (a pile sortable by looks; ws9 line unclear). Fixed in 600ff4aa4 and 135c70f85; re-score: all 14 PASS, every answer right, no score under 3. Left at 3 on purpose: ws6, ws12, ws13 Scene (no blank thing left in those pictures for the word or the piles; WS5-1 pictures would fix it), ws9 Feel, ws14 Words.
+- Also done in batch 1: ws11 line, ws4/6/9 spots.
+
+## Batch 2: L-68's 11 S1-only math lessons (taken over 04:30, 41b32fe9c)
+g8 exp9 line9 nonlin9 real9 root9 slope9; g7 circ8 dec8 geo8; g6 dec7 gcf7. Each gets acts on a library scene (the 'plot' kind with `box` puts a 0-10 grid on the picture; one shared change: pv.js passes `it.path`, a dashed line, to that grid).
+- slope9 (600ff4aa4, e47cc999a): the cable-car mountain; tap where the car is 1 across (or k across); 16 of 24 acts; mistakes 0; robot Done both sizes.
+- line9 (b6ad8fa45): the road to Bubby; tap where it crosses (b), the point for x, the next point, b from two points; 17 of 24; mistakes 0; Done both sizes.
+- nonlin9 (9067caa6e): the sukkah floor, straw mats; next point, keep it straight, the mat off the line; 16 of 24; mistakes 0; Done both sizes.
+- Evidence run (STDAUDIT + play JSON) for ws1-14, slope9 and the plot lessons (quad7 tran9 grid5 cgrid6, shared change) is running; then `node docs/v2-all/program/ledger.js --play <commit> play1.json`, `python3 docs/v2-all/program/audit.py aud.json`.
 
 ## EXACT NEXT STEP
-1. Fresh reviewer subagent scores ws1-ws14 (file `docs/v2-all/reviews/g5-words-ws1-14-s1fix.md`); fix anything under 3 or any wrong answer.
-2. Regenerate: `python3 docs/v2-all/program/passes.py && python3 docs/v2-all/program/mk.py && node docs/v2-all/program/ledger.js`.
-3. Batch 2: math FIX lessons failing only S1, oldest-quiet seat first (L-23 Grade 3: 14; L-45 Grade 4: 10, Grade 5: 9+; L-68 Grade 8: 6+, 7: 3, 6: 2), only when the owner has no commit in that grade folder for 2 hours; write the takeover in STATUS.
+1. exp9, real9, root9 (no graph: find a scene act that IS the skill), then g7 circ8 dec8 geo8, g6 dec7 gcf7.
+2. One fresh reviewer for the g8 six, one for g6-7; files in docs/v2-all/reviews/; take each lesson off mistakes-baseline.json once 0 found.
+3. Regenerate: `python3 docs/v2-all/program/passes.py && python3 docs/v2-all/program/mk.py && node docs/v2-all/program/ledger.js`.
+4. Then L-23 (Grade 3, 14 S1-only) if still quiet, then L-45 (Grade 4: 10, Grade 5: 9).
 
 ## How to run the checks
 - `node docs/v2-all/program/mistakes.js g5-words/ws1`
