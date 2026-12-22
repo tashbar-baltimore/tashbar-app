@@ -51,12 +51,12 @@
       return { kind: 'set', h: t[0], m: t[1], sh: s[0], sm: s[1], ask: 'Set the watch to ' + T(t[0], t[1]) + '.', say: (why || 'The cable car comes at') + ' ' + T(t[0], t[1]) + '. Set the watch.', ans: T(t[0], t[1]) }; },
     /* minutes later: the watch starts at the start; he winds it on to the end */
     later: function (what, h0, h1) { var s = [HR(h0 || 1, h1 || 11), R(1, 11) * 5], d = R(12, 50); if (Math.random() < 0.7) d = Math.max(d, 61 - s[1]); if (d > 55) d = 55;
-      if ((s[1] + d) % 60 === 0) d++; var e = add(s[0], s[1], d);
+      if ((s[1] + d) % 60 === 0) d += d >= 55 ? -1 : 1; var e = add(s[0], s[1], d);   /* rev4: never past the lesson's 55 */
       return { kind: 'later', h: e[0], m: e[1], sh: s[0], sm: s[1], d: d, ask: 'Start ' + T(s[0], s[1]) + '. ' + d + ' minutes. Set the end.', say: (what || 'We start at') + ' ' + T(s[0], s[1]) + '. It takes ' + d + ' minutes. Turn the hands to the end time.', ans: T(e[0], e[1]) }; },
     /* the finale: the car doors open before the last car leaves at 6:45 (rev2 must-fix: never 6:46 to 6:58) */
     /* how long: two watches; he types the minutes */
     long: function (what, h0, h1) { var s = [HR(h0 || 1, h1 || 11), R(1, 11) * 5 + (Math.random() < 0.4 ? R(1, 4) : 0)], d = R(12, 55); if (Math.random() < 0.7) d = Math.max(d, Math.min(55, 61 - s[1]));
-      if ((s[1] + d) % 60 === 0) d++; var e = add(s[0], s[1], d);
+      if ((s[1] + d) % 60 === 0) d += d >= 55 ? -1 : 1; var e = add(s[0], s[1], d);   /* rev4: never past the lesson's 55 */
       return { kind: 'long', sh: s[0], sm: s[1], h: e[0], m: e[1], n: d, ask: T(s[0], s[1]) + ' to ' + T(e[0], e[1]) + '. How many minutes?', say: (what || 'The walk starts at') + ' ' + T(s[0], s[1]) + '. ' + (what === 'We line up at' ? 'The car comes at' : 'It ends at') + ' ' + T(e[0], e[1]) + '. How many minutes?',   /* rev2 words: says where it ends */
         show: { two: [[s[0], s[1]], [e[0], e[1]]] }, ans: String(d), unit: 'minutes' }; },
     /* big to small: times */
@@ -86,9 +86,9 @@
     { id: 'T2', name: 'The Treehouses', does: 'Minutes later: turn the hands on', place: 'trees', skill: 'MATH.MEAS.L04.07', lesson: 'g3-math/time3',
       make: function (k) { return [J.later('We start the bridges at', 9, 11), J.later('Lunch starts at', 11, 12), J.read(10, 12), J.later('The climb starts at', 9, 11), J.later(null, 9, 11), J.set(10, 12)][k % 6]; } },
     { id: 'T3', name: 'The Lake', does: 'How long? Count on from the start to the end', place: 'lake', skill: 'MATH.MEAS.L04.07', lesson: 'g3-math/time3',
-      make: function (k) { return [J.long('The canoes go out at', 12, 2), J.long('The swim starts at', 12, 2), J.later('The boat leaves at', 1, 2), J.long('Fishing starts at', 1, 2), J.long(null, 12, 2), J.read(12, 2)][k % 6]; } },
+      make: function (k) { return [J.long('The canoe ride starts at', 12, 2), J.long('The swim starts at', 12, 2), J.later('The boat leaves at', 1, 2), J.long('Fishing starts at', 1, 2), J.long(null, 12, 2), J.read(12, 2)][k % 6]; } },
     { id: 'U1', name: 'The Farm', does: 'Big units to small: multiply', place: 'farm', skill: 'MATH.MEAS.L05.01', lesson: 'g3-math/unit3',
-      make: function (k) { return [J.down('lb'), J.down('gal'), J.down('yd'), J.down('ft'), J.down('qt'), J.down()][k % 6]; } },
+      make: function (k) { return [J.down('lb'), J.down('gal'), J.down('yd'), J.cmp(['ft', 'lb', 'gal']), J.down('qt'), J.down()][k % 6]; } },   /* rev4: a compare (big to small first) breaks the run */
     { id: 'U2', name: 'The Fair', does: 'Small units to big: divide. Compare.', place: 'fair', skill: 'MATH.MEAS.L05.01', lesson: 'g3-math/unit3',
       make: function (k) { return [J.up('ft'), J.cmp(), J.up('gal'), J.down(), J.cmp(), J.up()][k % 6]; } },
     { id: 'U3', name: 'The Beach', does: 'Change units: multiply, then add', place: 'beach', skill: 'MATH.MEAS.L05.01', lesson: 'g4-math/unit5',

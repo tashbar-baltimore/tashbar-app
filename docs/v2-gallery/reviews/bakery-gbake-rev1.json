@@ -1,0 +1,90 @@
+{
+ "game": "bakery",
+ "chapter": "G-BAKE upgrade: step 1 (the GAME7-BAKERY scene, Tzvi Hirsch and Abba poses, the Shabbos roll tower, sprinkles, comic customers, the flour joke, the delivery bike, faster pace, chizuk that names what he did) and step 2 TICKET RUSH (focus training)",
+ "reviewer": "fresh (did not build it): REV-G-BAKE, session_01MRZDZHk8im3V1Ht77Q2AZP (the G-CART seat)",
+ "date": "2026-12-22",
+ "branch": "claude/v2-all",
+ "commit": "v2-all at 14:50 UTC (contains G-BAKE steps 1-2)",
+ "how": "BK_LV=B1,B3C,RUSH node v2/tests/bakery.js with BK_SHOTS: FAILS 0 (B1 and B3C full mornings at 1366 with misses, How to do it, teach again, payoff and end card; both at 390; Ticket Rush B3E full round at 1366 with a look-alike, B1 at 390). game-mistakes: bakery clean (8 levels, 113 items). My own driver: ?rush=B3E at 1366 (the cake and its tickets), ?lv=B1&calm=1. Re-solved BAKEBANK.rush for B3E over 400 draws: every right ticket is the dark part over the pieces, and every look-alike is a real mistake (the light pieces, flipped, the dark over the rest, the edge marks counted, the whole), never equal in value to the right one. Headless SwiftShader, NOT a Chromebook; sound not heard. The flour joke, Abba's 3/6/9 visits and the bike were not caught on a picture: not scored down.",
+ "wrong_answers": {
+  "count": 0,
+  "examples": [],
+  "note": "Bank and judge unchanged by the scene work; Ticket Rush judged only by BAKEBANK.judgeRush (test: 3,200 rounds)."
+ },
+ "ingredients": {
+  "1": {
+   "score": 4,
+   "why": "Tzvi Hirsch's counter on erev Shabbos, named customers, the orders go out to the Shabbos street: a warm, clear job."
+  },
+  "2": {
+   "score": 3,
+   "why": "Rush orders, the clock, the swaying roll tower; the tower never falls (by design). Not much at stake beyond the morning's stars."
+  },
+  "3": {
+   "score": 4,
+   "why": "Pieces lift, sprinkles burst, the tower sways, Tzvi's poses answer each tap, the bike rides through. One glitch: see must-fix 1 (the Ticket Rush cake jumps in from the left)."
+  },
+  "4": {
+   "score": 4,
+   "why": "The arrived GAME7-BAKERY art used well: the calm counter, Tzvi's poses, the painted honey cake, the Shabbos street. Small customer figures walk across Tzvi's apron at a miss (1366, B1 order 2): a layering slip."
+  },
+  "5": {
+   "score": 4,
+   "why": "A tap lifts a piece at once; send shows right away; the next order comes 0.9-1.15 s after a right one."
+  },
+  "6": {
+   "score": 3,
+   "why": "A miss is soft (Tzvi's own oops, crumbs, a shake) and the same mistake twice sends him to the teaching. But the box miss says only 'That is not what the order says.' (B1, 2 quarters boxed for 1 quarter): it does not name his mistake. The tray miss does it well ('2 trays hold 12 pieces. We need 6.')."
+  },
+  "7": {
+   "score": 4,
+   "why": "Eight levels with different models (pies, babka line, bars, pans, wholes), rush orders, Ticket Rush as a second way to play."
+  },
+  "8": {
+   "score": 4,
+   "why": "Orders bar, in-a-row pill, the money jar (preview), the roll tower that grows, stars, Ticket Rush best per level."
+  },
+  "9": {
+   "score": 3,
+   "why": "Not heard (headless). The code plays a sound for each event (card place, drop, box open, crystal, soft miss, bell)."
+  }
+ },
+ "section2": {
+  "humor": {
+   "score": 4,
+   "why": "Comic customers on the ticket ('Reb Feivel is here. He measures with a ruler!') and Abba's flour joke, never on a wrong answer. Not seen live in my runs."
+  },
+  "danger": {
+   "score": 3,
+   "why": "Age-right: the tower wobbles hard on a miss ('whoa') but never falls; rush orders; the rail speeds up in Ticket Rush."
+  },
+  "suspense": {
+   "score": 4,
+   "why": "The tower gets taller and sways more; the last orders of the morning turn into a rush; Ticket Rush's moving rail with the right ticket sliding away."
+  },
+  "feel": {
+   "score": 4,
+   "why": "Fast and warm; one gold button; clean screens at 390 (Tzvi, Abba and the tower hidden near the answer)."
+  },
+  "words": {
+   "score": 4,
+   "why": "Plain lines; chizuk names what he did ('Fair pieces!'). 'Let us look again.' is fine."
+  }
+ },
+ "focus_training": {
+  "score": 4,
+  "why": "Ticket Rush follows docs/games/FOCUS-TRAINING.md: only after 2 stars, every tap a real answer, look-alikes are the real mistakes, pressure moves every 4 taps (50-230 px/s), 'Stop the rail' turns speed off and 2 misses stop it, ends after 12 right, no health words."
+ },
+ "must_fix": [
+  "Ticket Rush, each new cake slides in from the wrong place (bakery.css line 244: .bk-rmodel.bk-in uses @keyframes bk-up, which is translate(-50%,40px) -> translate(-50%,0), written for the centred .bk-counter). The model is not centred with -50%, so for 0.35 s the cake sits half a screen to the left, over Tzvi's face (seen in the test's rush-B3E-1 picture at 1366; at 390 the first picture had no cake on the screen), then snaps to the middle. Give .bk-rmodel its own keyframes (translateY(40px) -> 0, no -50%).",
+  "The box miss names nothing (game.js line 262: 'That is not what the order says.'). Say what he did and what was wanted, like the tray miss does: e.g. 'That is 2 pieces. One quarter is 1 piece.' (k pieces boxed vs cur.d[0] wanted)."
+ ],
+ "nice_to_have": [
+  "Customer figures (#walk) walk across Tzvi's apron at 1366 on a miss: keep them behind him or to the side.",
+  "On a right answer the ticket already shows the next order under the chizuk line ('Fair pieces!' over the next question): hold the next question a beat so the praise lands.",
+  "Ticket Rush at 390: the rail shows one ticket at a time at the start; check the spacing so 2-3 are on screen.",
+  "Something real at stake for suspense: the tower could reach a mark (the Shabbos rolls for the shul) that he sees coming."
+ ],
+ "ships": true,
+ "ship_rule": "0 wrong answers, no score below 3: ships by the rule; the 2 must-fix go in the builder's next commit."
+}

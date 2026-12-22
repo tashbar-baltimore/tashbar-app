@@ -16,7 +16,7 @@ body.st{background:#2e2a44;overflow:hidden;height:100vh}
 .cf-boardpage{margin:auto;width:min(1240px,calc(100% - 16px));max-height:calc(100vh - 16px);display:flex;flex-direction:column;gap:10px}
 .cf-boardtop{display:flex;gap:14px;align-items:center}.cf-boardtop .cf-bubble{flex:1}
 .cf-board{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;overflow:auto;background:#6f5233 url(/pics/game-e4-caseboard.webp) center/cover;border-radius:22px;padding:12px;box-shadow:inset 0 0 0 6px #5a3e22,0 12px 36px rgba(0,0,0,.4)}
-.cf-place{background:#fff8e6;border-radius:12px;padding:8px 10px 10px;box-shadow:0 4px 10px rgba(0,0,0,.3);transform:rotate(-.6deg)}
+.cf-place{background:rgba(255,248,230,.93);border-radius:12px;padding:8px 10px 10px;margin:6px;box-shadow:0 4px 10px rgba(0,0,0,.3);transform:rotate(-.6deg)}
 .cf-place:nth-child(2n){transform:rotate(.7deg)}.cf-place.shut{opacity:.55}.cf-place.here{outline:5px solid #ffcf4a}
 .cf-place h3{margin:0 0 6px;font-size:20px;color:#3a2410;display:flex;gap:8px;align-items:center}
 .cf-place h3 small{background:#7a3e10;color:#fff;border-radius:50%;width:28px;height:28px;display:inline-flex;align-items:center;justify-content:center;font-size:15px}
@@ -27,7 +27,7 @@ body.st{background:#2e2a44;overflow:hidden;height:100vh}
 .cf-lvl.ok{background:#e4f2d4}.cf-lvl.here{background:#ffe08a;box-shadow:0 0 0 3px #e0a200}.cf-lvl:disabled{opacity:.5;cursor:default}.cf-lvl i{color:#e0a200;font-style:normal;white-space:nowrap}
 .cf-bossbtn{margin-top:8px;width:100%;min-height:64px;border:0;border-radius:14px;background:linear-gradient(#ffdf6e,#f0b020);font:inherit;font-weight:900;font-size:20px;color:#4a2a00;cursor:pointer;box-shadow:0 4px 0 #b07a10}
 /* a run */
-.cf-run{display:flex;flex-direction:column;height:100%}
+.cf-run{display:flex;flex-direction:column;height:100%;position:relative;z-index:2}   /* REV4 MUST 2: the desk sits above the cast pictures beside it */
 .cf-case{align-self:flex-start;display:flex;flex-wrap:wrap;gap:6px;margin:6px 12px 0;max-width:calc(100% - 24px);pointer-events:none}
 .cf-case span{border-radius:999px;padding:5px 12px;font:700 15px "Andika",system-ui;box-shadow:0 3px 10px rgba(0,0,0,.3)}
 .cf-case .cf-pins{background:rgba(30,20,10,.78);color:#ffe9b0}.cf-notes em{font-style:normal}.cf-notes b{font-weight:800}@media (max-width:600px){.cf-place-n{display:none}.cf-case span{font-size:14px}}.cf-notes i{display:inline-block;width:14px;height:18px;margin-left:5px;vertical-align:-3px;border-radius:3px;border:2px solid #ffe9b0;opacity:.45}.cf-notes i.on{background:#fff6d8;opacity:1}.cf-notes i.new{animation:cfnote .9s ease-out}@keyframes cfnote{0%{transform:scale(2.2) rotate(-12deg)}100%{transform:none}}.cf-case .cf-tzvi{background:rgba(255,250,240,.96);color:#3a2410}

@@ -90,7 +90,7 @@
     { id: 'R2-3', skill: 'RDG.L02.03', lesson: 'reading/r2-3', name: 'First, next, last', items: [   /* RD-BUILD-2A 2026-12-22 */
       ['line','Eli gets up. He puts on his hat. He runs to shul.','What does Eli do first? Tap it.','Eli gets up.','First: <b>Eli gets up.</b>'],
       ['line','Dov digs a hole. He sets a plant in it. He fills the hole.','What does Dov do last? Tap it.','He fills the hole.','Last: <b>he fills the hole.</b>'],
-      ['word','Choni sleeps for 70 years. Then he gets up.','How long does Choni sleep? Tap the word that tells.',['years'],'He sleeps for <b>70 years</b>.'],
+      ['word','Choni sleeps for 70 years. Then he gets up.','How long does Choni sleep? Tap the word that tells.',['70', 'years'],'He sleeps for <b>70 years</b>.'],
       ['pick','Zaidy gets a pot. He fills it. Then he sets it on the stove.','What does Zaidy do next, after he gets the pot?',['He fills it.','He sets it on the stove.','He gets a cup.'],'Next: <b>he fills it</b>.'],
       ['word','Avi gets a rag. Then he wets it. Last, he rubs the pot.','Which word tells the end? Tap it.',['Last'],'<b>Last</b> tells the end.'],
       ['line','A man sets a tree. Choni sleeps. A man picks a crop.','What comes next, after the man sets the tree? Tap it.','Choni sleeps.','Next: <b>Choni sleeps.</b>'],
@@ -345,7 +345,7 @@
       ['pick', 'Avi\'s cap was red. The boys built a stone arrow on the rock. It was a camp hike.', 'Which act shows they stopped and thought?', ['They built a stone arrow.', 'Avi wore a red cap.', 'They went on a camp hike.'], 'A plan: <b>they built a stone arrow</b>.'],
       ['line', 'His cap was red. They did not run off. It rained all night.', 'Tap the act that shows the message.', 'They did not run off.', 'Calm: <b>they did not run off</b>.'],
       ['pick', 'Moishe would not share his blocks. Soon no one played with him. The next day he shared, and the boys came back.', 'What lesson does this story teach?', ['Share, and friends will come.', 'Blocks are fun to play with.', 'The boys came back the next day.'], 'The lesson: <b>share, and friends will come</b>.'],
-      ['pick', 'Tzvi Hirsch gave his own challah to Reb Zalman.', 'What is the message?', ['Help a neighbor in need.', 'Challah is for Shabbos.', 'Reb Zalman smiled.'], 'It teaches: <b>help a neighbor in need</b>.'],
+      ['pick', 'Reb Zalman had no challah for Shabbos. Tzvi Hirsch gave him his own challah.', 'What is the message?', ['Help a neighbor in need.', 'Challah is for Shabbos.', 'Reb Zalman smiled.'], 'It teaches: <b>help a neighbor in need</b>.'],
       ['line', 'Rafi spilled the juice. He did not hide it. He told Ima, and she thanked him. Telling the truth is always right.', 'Tap the sentence that gives the message.', 'Telling the truth is always right.', 'The message is often said at the end: <b>telling the truth is always right</b>.']
     ] },
     { id: 'R6-1', skill: 'RDG.L06.01', lesson: 'reading/r6-1', name: 'Clues to a new word', items: [
@@ -402,7 +402,7 @@
       ['word', 'Still, the siddur had vanished. It was gone, and no one knew where.', 'Tap the clue word for vanished.', ['gone'], 'It was <b>gone</b>: vanished means gone.'],
       ['pick', 'The box was crammed with hats and gloves. Not one more thing could fit.', 'What does crammed mean?', ['packed very full', 'empty', 'very old'], 'Not one more thing could fit: <b>packed very full</b>.'],
       ['pick', 'This siddur was pristine, not torn or worn at all.', 'What does pristine mean?', ['like new', 'torn', 'blue'], 'Not torn or worn: <b>like new</b>.'],
-      ['line', 'Eli felt dejected. He sat on the bench with his head down. He did not say a word.', 'Dejected means sad. Tap the clue sentence that shows it best.', 'He sat on the bench with his head down.', 'His head was down: <b>sad</b>.'],
+      ['line', 'Eli felt dejected. He sat on the bench with his head down. Then the bus came.', 'Dejected means sad. Tap the clue sentence that shows it best.', 'He sat on the bench with his head down.', 'His head was down: <b>sad</b>.'],
       ['word', 'The bench was sturdy. Ten boys sat on it, and it did not even creak.', 'Sturdy means strong. Tap the number that is a clue.', ['Ten'], '<b>Ten</b> boys, and no creak: strong.'],
       ['pick', 'Reb Hillel was weary. He yawned and rubbed his eyes.', 'What does weary mean?', ['tired', 'angry', 'hungry'], 'He yawned: <b>tired</b>.'],
       ['line', 'Moshe was famished. He ate three sandwiches and a bowl of soup. Then he smiled.', 'Famished means very hungry. Tap the clue sentence.', 'He ate three sandwiches and a bowl of soup.', 'He ate a lot: <b>very hungry</b>.'],
@@ -470,7 +470,7 @@
     ] },
     { id: 'R8-2', skill: 'RDG.L08.02', lesson: 'reading/r8-2', name: 'Explain a quote', items: [
       ['pick', 'The king asked how rich he was. Don Yitzchak wrote a small sum. He said, “This is what I gave to tzedakah.”', 'Which words did Don Yitzchak say?', ['This is what I gave to tzedakah.', 'The king asked him how rich he was.', 'He wrote a small sum.'], 'Quote marks hold his <b>exact words</b>.'],
-      ['pick', 'This is what I gave to tzedakah. Only that is truly mine.', 'What does that point to?', ['what he gave to tzedakah', 'his big house', 'the king\u2019s gold'], '<b>That</b> = what he gave to tzedakah.'],
+      ['pick', 'This is what I gave to tzedakah. Only that is truly mine.', 'In "Only that is truly mine," what does the word "that" point to?', ['what he gave to tzedakah', 'his big house', 'the king\u2019s gold'], '<b>That</b> = what he gave to tzedakah.'],
       ['pick', '“My houses and gold can be taken,” said Don Yitzchak. “But the tzedakah I gave is mine forever.”', 'What does he say no one can take?', ['the tzedakah he gave', 'his houses and his gold', 'the king\u2019s riches'], 'Tzedakah given is <b>his forever</b>.'],
       ['word', 'Don Yitzchak left his houses, his fields and his gold behind. His mitzvos went with him.', 'Tap what went with him.', ['mitzvos'], 'His <b>mitzvos</b> went with him.'],
       ['line', 'The king grew angry. He saw Don Yitzchak was not hiding anything. He was counting a different kind of riches.', 'Tap why he wrote a small sum.', 'He was counting a different kind of riches.', 'He counted <b>a different kind of riches</b>.'],
@@ -531,7 +531,7 @@
   /* sentences, one paragraph at a time ("# heading" with no period is not a sentence; "Mr. Levy" stays whole) */
   function lines(t) { return String(t).replace(/\b(Mr|Mrs|Ms|Dr)\./g, '$1\u0001').split(/\n+/).reduce(function (a, p) { return a.concat(p.match(/[^.!?]+[.!?]+/g) || []); }, [])
     .map(function (s) { return s.trim().replace(/\u0001/g, '.'); }); }
-  function norm(w) { return String(w).toLowerCase().replace(/[^a-z']/g, ''); }
+  function norm(w) { return String(w).toLowerCase().replace(/[^a-z0-9']/g, ''); }   /* digits count: "70" (review 2) */
   window.TOWERBANK = {
     levels: L,
     by: BY,
@@ -543,7 +543,7 @@
     judge: function (lv, i, chosen) {
       var l = BY[lv], d = l && l.items[i]; if (!d) return { ok: false, right: '', why: '' };
       var ok = d[0] === 'pick' ? chosen === d[3][0] : d[0] === 'word' ? d[3].some(function (w) { return norm(w) === norm(chosen); }) : String(chosen).trim() === d[3];
-      return { ok: ok, right: d[0] === 'pick' ? d[3][0] : d[0] === 'word' ? d[3].join(' / ') : d[3], why: d[4], hint: d[5] || '' };
+      return { ok: ok, right: d[0] === 'pick' ? d[3][0] : d[0] === 'word' ? d[3].join(' / ') : d[3], why: String(d[4] || '').replace(/(^|<b>|: )\^\s*/g, '$1').replace(/,\s*$/, '.'), hint: d[5] || '' };
     }
   };
 })();

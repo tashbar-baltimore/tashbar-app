@@ -1,16 +1,29 @@
 {
- "reviewer": "fresh agent, seat REV-G-CASE (session_011zsETJhg7b3MzrikJCvpFY, not the builder)",
- "commit": "e3ac2fefc",
- "scores": {"fun": 4, "suspense_danger": 4, "humor": 4, "clarity": 4, "never_blocks_grammar": 5, "plain_words": 4, "art_fit": 4, "rewards": 4, "calm": 4},
- "wrong_answers": 0,
- "wrong_answers_note": "Re-checked 30 random items (G438, G363, G514, G560, A1, T2, G639, G303, G531, G345, G439, U2, G341, G545, M3, G536, G436, P1, G306 and others) against grammar rules: all keys right. v2/tests/case.js bank checks also pass.",
- "must_fix": [],
- "small": [
-  "v2/app/games/case/game.js (next(), the big-clue line): the banner 'The wind took the note! Read N to catch it.' and the flying note also show in boss (chapter test) runs, where chaseLine is silent; harmless but the story line may be odd there.",
-  "v2/app/games/case/game.js (miss, boss branch): in a boss run the 'Careful! No more slips.' strip text and the gust can both land on the same miss; worth one look.",
-  "At 390 wide the runaway note flies over the two small walkers; nothing covers the question, but the note drifts in front of the pair.",
-  "Painted building fronts (post, herald, town hall, print) were not reached in my plays (only M1 market street); not looked at by me."
- ],
- "screens_looked_at": ["1366 M1 big clue (3 left, chase note in street, line 'Whoosh! The wind took my note!')", "1366 miss in big clue ('Whoa! The wind wants to read it first!', note lifted, fix glows)", "1366 end card with fireworks above the card, not over text", "390 big clue", "390 win payoff with stars", "chase gap at 1366 and 390: 7 > 5 > 3.1 > catch; a miss raised it to 5.7"],
- "notes": "Diff read (6194afdd2..8ed49cfb6). Chase state: start() calls chase(false,true) so nothing leaks into the next run; finish() lets an in-progress catch end. No timers: the note moves only on answers. Calm: smaller wobble via gk-still or reduced motion, and the kit cuts particles. The chase never ends a run early (my full M1 run to the catch at both sizes: 0 page errors). Chase lines rotate per kind, all 10 words or fewer, none about a wrong answer. node v2/tests/case.js: 28 ok, 0 fails. Not tested on a real Chromebook (headless only)."
+  "game": "The Case Files (games/case)",
+  "chapter": "M1 end marks and S1 whole thought / run-on, the G-CASE upgrade proof",
+  "reviewer": "fresh review seat REV-G-CASE (did not build Case Files)",
+  "date": "2026-12-22",
+  "branch": "claude/v2-all",
+  "commit": "8ed49cfb67beaf3d3a9895cb461f1561d05104b8",
+  "how": "Built v2 from claude/v2-all; played M1 at 1366x768 all 20 items + the 3-note big clue chase (22 notes, one planned miss on note 4, Got it then Keep on), and S1 at 390x844 for 10 notes (one planned miss); looked at 17 pictures (note, right, miss, big clue chase, end, phone). Re-solved every M1 item (40) and S1 item (27) from bank.js by hand. Simulated browser only; no Chromebook frame rate measured.",
+  "ingredients": {
+    "1": {"score": 4, "why": "The tap is the grammar answer: tap the wrong word or stamp Clean, stamp the right end mark, split the run-on. No busywork taps.", "change": ""},
+    "2": {"score": 4, "why": "Pace is quick once going: 2-4 s a note after the first few in the simulated run; the next note comes without a wait.", "change": "First note took 11 s from load (opening); fine, but watch it on a Chromebook."},
+    "3": {"score": 4, "why": "The runaway note chase in the last 3 notes (note flies up the street, 'The big clue: 3 left') gives real suspense with no timer while he reads.", "change": ""},
+    "4": {"score": 3, "why": "Reb Tzvi's lines ('Someone moved that box') and the note blowing away are light humor; little laugh-out-loud.", "change": "One funny townsperson moment per street (a baker reading the note upside down) would lift it."},
+    "5": {"score": 4, "why": "Fireworks + 'Top detective!' at 14 in a row, lantern row lights, case notes boxes fill.", "change": ""},
+    "6": {"score": 4, "why": "Chizuk is varied and names the skill ('Both marks are right. Clean!', 'You caught it! A detective never loses a clue.').", "change": ""},
+    "7": {"score": 4, "why": "Miss shows the right word in pink and one plain line why, then Next; no shaming.", "change": ""},
+    "8": {"score": 4, "why": "Painted street, lamps, market stalls, the boys and Reb Tzvi on screen; the world matches the story.", "change": ""},
+    "9": {"score": 3, "why": "End card is a sunny market painting after a night street; reads as a different place. 'Clues 0 of 7' stays at 0 all street, which can look stuck to a boy until the chapter test.", "change": "Say 'Clue test after 5 notes' beside 'Clues 0 of 7', or hide the clue count until the first test."},
+    "10": {"score": 4, "why": "Replay: streets, a chapter test, case board with 7 places; best-run fireworks.", "change": ""},
+    "11": {"score": 4, "why": "Phone 390: sentence, three stamps and How to do it all fit and are tappable; the 'Hot tip!' banner fades over the street but does not cover the work.", "change": ""}
+  },
+  "pairs": "Lesson half to game half match: M1 practices end marks (. ? !) exactly as taught; S1 practices whole thought / not whole yet / run-on and splitting a run-on. Score 4.",
+  "wrong_answers": "0 wrong of 67 items re-solved (M1 40, S1 27).",
+  "words": "Short, kid-plain lines; 'Tap the word with the mistake. No mistake? Stamp Clean.' is clear.",
+  "must_fix": [],
+  "should_fix": ["Clue count reads 0 of 7 through a whole street: add 'clue test next' or hide it until earned.", "End card painting (sunny market) does not match the night street he just played.", "Measure frame rate on a real Chromebook during the note chase with fireworks."],
+  "not_done": ["Chromebook frame rate", "Chapter clue test (boss) not played", "Type, order and multi-tap kinds beyond S1 not played"],
+  "screens_looked_at": ["1366 M1 note", "1366 M1 right", "1366 M1 miss", "1366 M1 big clue chase x3", "1366 M1 end", "390 S1 note", "390 S1 right", "390 S1 miss", "390 S1 end"]
 }
