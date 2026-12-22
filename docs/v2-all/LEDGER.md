@@ -653,7 +653,7 @@ Required: Math, Word Study and Spelling, Grammar, capitals and punctuation, Read
 | WS.G7.U11 | Often mixed up: advice, advise, breath, breathe | `/g7-words/ws11.html` | yes | meets | yes, none below 3 | yes: Snowline | yes | yes (robot, 2026-12-22) | **DONE** | person look 739556f72 by session_01DTZeS9mmBhL1gvHGBtd5ue (looks.json); rules 41d8dd5bf, play 739556f72: files unchanged | a person looks at 1366 and phone size | WS6 |
 | WS.G7.U12 | Endings tion, sion and cian | `/g7-words/ws12.html` | yes | meets | yes, none below 3 | yes: Snowline | yes | yes (robot, 2026-12-22) | **DONE** | person look 739556f72 by session_01DTZeS9mmBhL1gvHGBtd5ue (looks.json); rules 41d8dd5bf, play 739556f72: files unchanged | a person looks at 1366 and phone size | WS6 |
 | WS.G7.U13 | Prefix ad becomes ac, af, al, an, ap, at | `/g7-words/ws13.html` | yes | meets | yes, none below 3 | yes: Snowline | yes | yes (robot, 2026-12-22) | **VERIFY (look)** | rules 4754c02dc, play b3058ebed: kept, files unchanged | a person looks at 1366 and phone size | WS6 |
-| WS.G7.U14 | Number roots mono, poly, multi, kilo, milli | `/g7-words/ws14.html` | yes | meets | yes, none below 3 | yes: Snowline | yes | yes (robot, 2026-12-22) | **VERIFY (look)** | rules 4754c02dc, play b3058ebed: kept, files unchanged | a person looks at 1366 and phone size | WS6 |
+| WS.G7.U14 | Number roots mono, poly, multi, kilo, milli | `/g7-words/ws14.html` | yes | meets | yes, none below 3 | yes: Snowline | yes | yes (robot, 2026-12-22) | **VERIFY (look)** | rules 47fddce74, play 80970de87: kept, files unchanged | a person looks at 1366 and phone size | WS6 |
 
 ## Word Study and Spelling, Grade 8
 
