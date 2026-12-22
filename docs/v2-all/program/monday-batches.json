@@ -194,12 +194,11 @@
   "sn": "Math",
   "g": "4",
   "m": "FIX",
-  "n": 4,
+  "n": 3,
   "ids": [
    "g5-math/div6b",
    "g4-math/shp5",
-   "g4-math/adec5",
-   "g4-math/grid5"
+   "g4-math/adec5"
   ],
   "owner": "G4-FIX",
   "rev": "COORD",
@@ -240,7 +239,7 @@
   "sn": "Math",
   "g": "4",
   "m": "VERIFY (checks)",
-  "n": 7,
+  "n": 8,
   "ids": [
    "g4-math/add5",
    "g4-math/sub5",
@@ -248,7 +247,8 @@
    "g4-math/mul5a",
    "g4-math/mul5c",
    "g4-math/div5a",
-   "g4-math/div5b"
+   "g4-math/div5b",
+   "g4-math/grid5"
   ],
   "owner": "G4-FIX",
   "rev": "COORD",
@@ -323,11 +323,9 @@
   "sn": "Math",
   "g": "6",
   "m": "VERIFY (checks)",
-  "n": 14,
+  "n": 12,
   "ids": [
-   "g6-math/exp7",
    "g6-math/prop7",
-   "g6-math/fdp7",
    "g6-math/frac7",
    "g6-math/int7a",
    "g6-math/int7b",
@@ -349,8 +347,10 @@
   "sn": "Math",
   "g": "6",
   "m": "VERIFY (look)",
-  "n": 1,
+  "n": 3,
   "ids": [
+   "g6-math/exp7",
+   "g6-math/fdp7",
    "g6-math/quad7"
   ],
   "owner": "L68-REST",
@@ -413,11 +413,8 @@
   "sn": "Math",
   "g": "8",
   "m": "VERIFY (checks)",
-  "n": 10,
+  "n": 7,
   "ids": [
-   "g8-math/fn9",
-   "g8-math/solve9",
-   "g8-math/sys9",
    "g8-math/est9",
    "g8-math/rep9",
    "g8-math/pyth9",
@@ -435,11 +432,9 @@
   "sn": "Math",
   "g": "8",
   "m": "VERIFY (checks)",
-  "n": 3,
+  "n": 1,
   "ids": [
-   "g8-math/line9",
-   "g8-math/exp9",
-   "g8-math/nonlin9"
+   "g8-math/exp9"
   ],
   "owner": "S1-FIX",
   "rev": "WS6",
@@ -450,8 +445,11 @@
   "sn": "Math",
   "g": "8",
   "m": "VERIFY (look)",
-  "n": 1,
+  "n": 4,
   "ids": [
+   "g8-math/fn9",
+   "g8-math/solve9",
+   "g8-math/sys9",
    "g8-math/tran9"
   ],
   "owner": "L68-REST",
@@ -463,9 +461,11 @@
   "sn": "Math",
   "g": "8",
   "m": "VERIFY (look)",
-  "n": 1,
+  "n": 3,
   "ids": [
-   "g8-math/slope9"
+   "g8-math/slope9",
+   "g8-math/line9",
+   "g8-math/nonlin9"
   ],
   "owner": "S1-FIX",
   "rev": "WS6",
@@ -1489,10 +1489,8 @@
   "sn": "Reading comprehension",
   "g": "5",
   "m": "FIX",
-  "n": 3,
+  "n": 1,
   "ids": [
-   "reading/r5-1",
-   "reading/r5-2",
    "reading/r5-3"
   ],
   "owner": "RD-CORE",
@@ -1504,8 +1502,10 @@
   "sn": "Reading comprehension",
   "g": "5",
   "m": "VERIFY (checks)",
-  "n": 7,
+  "n": 9,
   "ids": [
+   "reading/r5-1",
+   "reading/r5-2",
    "reading/t0004",
    "reading/t0012",
    "reading/t0019",

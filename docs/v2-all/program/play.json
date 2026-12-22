@@ -6683,6 +6683,28 @@
    "commit": "eb91943cb17f334c4db56528f68d231767b9a603",
    "date": "2026-12-22"
   },
+  "g1-words/parts": {
+   "both": true,
+   "sizes": [
+    "1366",
+    "390"
+   ],
+   "fails": [],
+   "nfails": 0,
+   "commit": "82d3054ba",
+   "date": "2026-12-22"
+  },
+  "g1-words/ends": {
+   "both": true,
+   "sizes": [
+    "1366",
+    "390"
+   ],
+   "fails": [],
+   "nfails": 0,
+   "commit": "82d3054ba",
+   "date": "2026-12-22"
+  },
   "grammar/g5-29": {
    "both": true,
    "sizes": [
@@ -6747,28 +6769,6 @@
    "fails": [],
    "nfails": 0,
    "commit": "19dae4908",
-   "date": "2026-12-22"
-  },
-  "g1-words/parts": {
-   "both": true,
-   "sizes": [
-    "1366",
-    "390"
-   ],
-   "fails": [],
-   "nfails": 0,
-   "commit": "82d3054ba",
-   "date": "2026-12-22"
-  },
-  "g1-words/ends": {
-   "both": true,
-   "sizes": [
-    "1366",
-    "390"
-   ],
-   "fails": [],
-   "nfails": 0,
-   "commit": "82d3054ba",
    "date": "2026-12-22"
   }
  },
