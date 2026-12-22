@@ -16,15 +16,28 @@ moved to the short shape for each one (minPaid 9, product 0, as r5-3).
 
 | Lesson | Faults found | Status |
 |---|---|---|
-| r7-1 port means carry | F1, F3, F2 (copy taps), REV MUST "which way" | REBUILT 3b27200b3: mistakes 0, robot Done 1366 + 390, audit all but the review; looked at teach and check screens at both sizes |
-| r7-3 read a play | F1, F3, F2 (copy taps, "Who is NOT in the play?"), F5 (Avi "tossed a Siddur" is from another lesson's story) | REBUILT: mistakes 0, robot Done 1366 + 390 |
-| r7-4 summarize a chapter | F1, F3 | next |
-| r7-5 ask your own questions | F1, F3, F5 (REV MUST: "reached into his coat for rolls") | next |
-| r8-1 theme across a long story | F1, F3, REV MUST | next |
-| r8-2 explain a quote | F1, F3, F5 (the quote is never placed in the story) | next |
-| r8-3 history through a novel | F1, F3, F5 (false sort card; "the king" not in the box) | next |
-| r8-4 nonfiction and story | F1, F3 | next |
-| r8-5 check-round skills | F1, F3, F5 (REV MUST: "written in order" keyed but not in the passage) | next |
+| r7-1 port means carry | F1, F3, F2 (copy taps), REV MUST "which way" | REBUILT; new check story The Esrog Shop |
+| r7-3 read a play | F1, F3, F2 (copy taps, "Who is NOT in the play?"), F5 (Avi "tossed a Siddur" is from another lesson's story) | REBUILT; new check play Before Shabbos |
+| r7-4 summarize a chapter | F1, F3, copy taps | REBUILT; new check chapter The Bus Home |
+| r7-5 ask your own questions | F1, F3, F4 ("He asked Reb Shimon where he had walked"), F5 (REV MUST: rolls) | REBUILT; new check story The Missing Siddur |
+| r8-1 theme across a long story | F1, F3, F5 (warm-up asked about a story not yet shown), REV MUST | REBUILT; new check story The Broken Arm |
+| r8-2 explain a quote | F1, F3, F5 (the quote was never placed in the story), 7 copy taps | REBUILT; quote now in the story; new check story and quote The Early Friday |
+| r8-3 history through a novel | F1, F3, F5 (false sort card; "the king" not in the box; the box hid the sentence asked about) | REBUILT; new check page and box, New Amsterdam 1654 |
+| r8-4 nonfiction and story | F1, F3, copy taps | REBUILT; new check pair How Tefillin Are Made + The Gray Spot |
+| r8-5 check-round skills | F1, F3, F5 (REV MUST "written in order"; questions shown without their text) | REBUILT; new check story The Sukkah Wall |
+
+**Evidence (2026-12-22, commit 8b4463058 on claude/v2-all):** `mistakes.js` 0 on all 9; robot play all 9 in one run, Done at 1366 and at 390
+with misses, 0 fails (play.json merged, ledger regenerated); a static pass over every tap/find/sort/pick (each tapped word once in its text,
+every find key among its cards, every instruction sentence 8 words or fewer). Looked at as a boy (robot screenshots): r7-1 teach and check
+at 1366 and 390, r8-3 check at 390 (that look found the check screens without their story; fixed in r7-4, r7-5, r8-1, r8-2, r8-3).
+The test list (`v2/tests/g2-math-pv.js`) now expects the short shape for the 9 (minPaid 9, product 0, as r5-3).
+
+**REVIEW NEEDED (blocker for DONE):** `rd78-fresh.json` scored the OLD files, so audit.py still counts it (r7-4, r8-3, r8-4 even show
+"meets every rule"): that does not count. A seat that did not write them (REV-RD78 session_016N866w1UakZ7PjeXrUbgpR, or RD-FIX) re-reviews
+the 9 at the newest v2-all commit into `docs/v2-gallery/reviews/rd78-zread.json` (9 points + words; work every answer from its text).
+Then a person look at 1366 and phone size. Pictures: still the stand-in sefer scenes (orders R78-1, R78-2 waiting).
+**For the Word Tower owner (bank.js, not changed here):** R7-5 item 6 "Yehuda asked where he walked. Then he ran" has two people for
+he; item 7 "Where did the key hang?" asks "right there?" with no text shown.
 
 ## Review Room pages, Grades 7-8 (t pages; made from `review-room/lessons/T-00NN.json` by rr2stage.js: fix the JSON, never the t page)
 Swept 2026-12-22 (every answer worked from its passage). **No wrong keys. F3 is clean in all 14** (every case and check is a new passage).

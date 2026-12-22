@@ -89,8 +89,8 @@ GRU({
     P('What is the last step?', '', ['Check that every big point is in.', 'Add more small details about the colors.', 'Change how the chapter ends.'], 0, 'Last, <b>check</b> that every big point is in.')
   ],
   check: [
-    So(BD, BINS, [['The bus broke down.', 0], ['Mr. Gold wore a brown hat.', 1], ['The boys sang while they waited.', 0], ['Some songs were very old.', 1]], 'Big points: <b>the bus broke down, they sang while they waited</b>. Details: <b>the hat, old songs</b>.'),
-    So(BD, BINS, [['A new bus came at six.', 0], ['The trip was on a Thursday.', 1], ['The boys waited two hours.', 0], ['The road was busy.', 1]], 'Big points: <b>they waited, a new bus came</b>. Details: <b>Thursday, a busy road</b>.'),
+    So(BD, BINS, [['The bus broke down.', 0], ['Mr. Gold wore a brown hat.', 1], ['The boys sang while they waited.', 0], ['Some songs were very old.', 1]], 'Big points: <b>the bus broke down, they sang while they waited</b>. Details: <b>the hat, old songs</b>.', { show: '<p class="spsent">' + CK[1] + ' ' + CK[3] + '</p>' }),
+    So(BD, BINS, [['A new bus came at six.', 0], ['The trip was on a Thursday.', 1], ['The boys waited two hours.', 0], ['The road was busy.', 1]], 'Big points: <b>they waited, a new bus came</b>. Details: <b>Thursday, a busy road</b>.', { show: '<p class="spsent">' + CK[2] + ' ' + CK[4] + '</p>' }),
     F('Tap every big point.', ['The bus broke down.', 'The hat was brown.', 'A new bus came.', 'Some songs were very old.'], ['The bus broke down.', 'A new bus came.'], 'Big points: <b>it broke down, a new bus came</b>.'),
     F('Tap every small detail.', ['The hat was brown.', 'The boys waited for a new bus.', 'The road was busy.', 'The boys got home safe.'], ['The hat was brown.', 'The road was busy.'], 'Details: <b>the brown hat, the busy road</b>. The story is the same without them.'),
     P('Which is the best summary?', ALL2, ['The bus broke down, so the boys waited and sang. A new bus took them home.', 'On Thursday the class went to the zoo, and the driver, Mr. Gold, wore a brown hat all day.', 'The class went to the zoo.'], 0, 'It has <b>the problem, what they did, and the end</b>.'),

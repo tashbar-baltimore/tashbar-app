@@ -1,4 +1,4 @@
-# WSK-GAME handoff (seat WSK-GAME, session_01BjtXCR1YH1d1PoWju9GkT2)
+# WSK-GAME handoff (seat WSK-GAME, session_01BjtXCR1YH1d1PoWju9GkT2; taken over 2026-12-22 06:45 UTC by session_01A6aeygSZto6YdcXGwuEEKf, two-hour rule)
 
 Batch WSK-CONNEC: k-read/r21..r46 (26 Kindergarten reading rungs) get a game half in K ABC. Taken over from WS1 (quiet since 2026-12-21 05:06) on 2026-12-22.
 Branch: claude/v2-all only (merge, never force). Nothing goes live from this seat.
