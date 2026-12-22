@@ -34,10 +34,15 @@
   fill). Replayed 0 fails. The "feel" musts that need new visuals are not built: picture order `docs/art-orders/RD5.md` (not emailed:
   this seat has no image-account address). Fresh re-review running -> rd-build-5a-r5-rev2.json.
 
+- RD5-FIX result: rev2 then rev3 reviews; r5-2 and r5-3 Pass and meet every rule (VERIFY look). **r5-1: waiting for art** — no wrong
+  answers left (rev3), only pictures 2: the mashal (orchard, two guards, king) is never shown. Order in docs/art-orders/RD5.md (2 pictures)
+  needs to be emailed to the image account by someone who has its address; when they arrive, add them to art/ + catalog, show them
+  in r5-1 (scene and the Match-each-part screens), replay, and ask a fresh review of pictures/feel.
+
 ## Next step
-Read rd-build-5a-r5-rev2.json; fix what it lists; replay (one STDAUDIT file holding every page you audit: audit.py only
-recomputes pages in that file), audit.py, ledger --play, passes.py, mk.py, ledger.js; push with sync.sh. Then claim the next
-stalled task (check STATUS and monday.json activity first).
+Grade 5 reading r5-1..r5-7 is done except r5-1's art. Claim the next stalled task (check STATUS and monday.json activity first).
+Shoulds not done (shared maker, gr-unit.js scene note cut off and showing warm-up lines; K-3 cast names in Grade 5 Who's right?):
+for the gr-unit.js owner (GR-A seat).
 
 ## Left for a person
 The look at 1366 and phone size on all of the above (VERIFY (look)).

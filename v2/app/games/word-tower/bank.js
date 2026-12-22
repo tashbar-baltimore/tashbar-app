@@ -282,7 +282,7 @@
       ['word', 'The king is Hashem. The blind guard is the body. The lame guard is the neshama.', 'The lame guard is like what? Tap it.', ['neshama'], 'The nimshal says: the lame guard is the <b>neshama</b>.'],
       ['pick', 'The king is Hashem. The blind guard is the body.', 'Who is the king like?', ['Hashem', 'the body', 'the guard'], 'The nimshal says: the king is <b>Hashem</b>.'],
       ['pick', '', 'The blind guard can walk but can not see. Who is he like?', ['the body', 'the king', 'the figs'], 'The body can walk, but needs the neshama to lead it: <b>the body</b>.'],
-      ['line', 'The king came back. He put the lame guard on the blind guard. He judged them together.', 'Tap the sentence that shows they act as one.', 'He put the lame guard on the blind guard.', 'Back on his shoulders: they did it <b>together</b>.'],
+      ['line', 'The king came back. He put the lame guard on the blind guard. He judged them together.', 'Tap the sentence that tells how he judged them.', 'He judged them together.', 'He judged them <b>together</b>, as one.'],
       ['pick', 'A captain steers the ship. The sailors row it. The captain is the neshama. The sailors are the body.', 'Who are the sailors like?', ['the body', 'the neshama', 'the ship'], 'The nimshal says: the sailors are <b>the body</b>.'],
       ['word', 'A captain steers the ship. The sailors row it. The captain is the neshama.', 'Who is like the neshama? Tap him.', ['captain'], 'The nimshal says: the <b>captain</b> is the neshama.'],
       ['pick', '', 'What does a nimshal tell you?', ['who is like who', 'how long the story is', 'the name of the writer'], 'A nimshal tells <b>who is like who</b>.'],
