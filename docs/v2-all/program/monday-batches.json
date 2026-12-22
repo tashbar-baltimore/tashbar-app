@@ -1123,9 +1123,8 @@
   "sn": "Reading comprehension",
   "g": "1",
   "m": "BUILD",
-  "n": 2,
+  "n": 1,
   "ids": [
-   "RDG.L01.04",
    "RDG.L01.05"
   ],
   "owner": "RD-BUILD",
@@ -1137,11 +1136,12 @@
   "sn": "Reading comprehension",
   "g": "1",
   "m": "VERIFY (checks)",
-  "n": 3,
+  "n": 4,
   "ids": [
    "reading/r1-1",
    "reading/r1-2",
-   "reading/r1-3"
+   "reading/r1-3",
+   "reading/r1-4"
   ],
   "owner": "RD-FIX",
   "rev": "RD-BUILD",
@@ -1203,33 +1203,21 @@
   "due": "2026-12-25"
  },
  {
-  "id": "RD3-BUILD-RD-BUILD",
-  "sn": "Reading comprehension",
-  "g": "3",
-  "m": "BUILD",
-  "n": 4,
-  "ids": [
-   "RDG.L03.06",
-   "RDG.L03.07",
-   "RDG.L03.08",
-   "RDG.L03.09"
-  ],
-  "owner": "RD-BUILD",
-  "rev": "RD-FIX",
-  "due": "2026-12-25"
- },
- {
   "id": "RD3-FIX-RD-FIX",
   "sn": "Reading comprehension",
   "g": "3",
   "m": "FIX",
-  "n": 5,
+  "n": 9,
   "ids": [
    "reading/r3-1",
    "reading/r3-2",
    "reading/r3-3",
    "reading/r3-4",
-   "reading/r3-5"
+   "reading/r3-5",
+   "reading/r3-6",
+   "reading/r3-7",
+   "reading/r3-8",
+   "reading/r3-9"
   ],
   "owner": "RD-FIX",
   "rev": "RD-BUILD",
