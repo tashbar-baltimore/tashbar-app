@@ -64,7 +64,7 @@ WSU({
 "ahead": "out in front",
 "breath": "the air you take in",
 "dead": "it does not live",
-"trouble": "when something goes wrong"
+"trouble": "when a thing goes wrong"
 },
 "RHY": [
 [

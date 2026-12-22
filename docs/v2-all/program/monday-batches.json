@@ -190,7 +190,7 @@
   "due": "2026-12-26"
  },
  {
-  "id": "M4-FIX",
+  "id": "M4-FIX-G4-FIX",
   "sn": "Math",
   "g": "4",
   "m": "FIX",
@@ -208,8 +208,8 @@
    "g4-math/adec5",
    "g4-math/grid5"
   ],
-  "owner": "L-45-PV session_01BjtXCU9FTcXa3q6z37jCsb (coordinates the L-45-* parts already claimed on STATUS F)",
-  "rev": "L-68 (fresh reviewer agent)",
+  "owner": "G4-FIX",
+  "rev": "COORD",
   "due": "2026-12-25"
  },
  {
@@ -259,12 +259,11 @@
   "sn": "Math",
   "g": "5",
   "m": "FIX",
-  "n": 11,
+  "n": 10,
   "ids": [
    "g5-math/pv6a",
    "g5-math/mul6",
    "g5-math/div6a",
-   "g5-math/div6b",
    "g5-math/ord6",
    "g5-math/expr6",
    "g5-math/eq6",
@@ -275,6 +274,19 @@
   ],
   "owner": "L-45-G5MULDIV session_01JPKZXDSYPw7HZBdZUg2t7c (also takes the unclaimed pv6a, ord6, expr6, eq6, vol6, cgrid6, conv6)",
   "rev": "L-68 (fresh reviewer agent)",
+  "due": "2026-12-25"
+ },
+ {
+  "id": "M5-FIX-G4-FIX",
+  "sn": "Math",
+  "g": "5",
+  "m": "FIX",
+  "n": 1,
+  "ids": [
+   "g5-math/div6b"
+  ],
+  "owner": "G4-FIX",
+  "rev": "COORD",
   "due": "2026-12-25"
  },
  {
@@ -293,18 +305,16 @@
   "due": "2026-12-26"
  },
  {
-  "id": "M6-FIX",
+  "id": "M6-FIX-L68-REST",
   "sn": "Math",
   "g": "6",
   "m": "FIX",
-  "n": 3,
+  "n": 1,
   "ids": [
-   "g6-math/exp7",
-   "g6-math/fdp7",
-   "g6-math/quad7"
+   "g6-math/fdp7"
   ],
-  "owner": "L-68 session_01Ub8m78pXi2xXNNvttUtgyX",
-  "rev": "L-45-MEAS session_01XZmJ1c9Lu186qS5528SDZd (fresh reviewer agent)",
+  "owner": "L68-REST",
+  "rev": "L-45-MEAS",
   "due": "2026-12-25"
  },
  {
@@ -346,6 +356,32 @@
   "due": "2026-12-26"
  },
  {
+  "id": "M6-VERIFY-L68-REST",
+  "sn": "Math",
+  "g": "6",
+  "m": "VERIFY (checks)",
+  "n": 1,
+  "ids": [
+   "g6-math/exp7"
+  ],
+  "owner": "L68-REST",
+  "rev": "L-45-MEAS",
+  "due": "2026-12-26"
+ },
+ {
+  "id": "M6-VERIFY-L68-REST",
+  "sn": "Math",
+  "g": "6",
+  "m": "VERIFY (look)",
+  "n": 1,
+  "ids": [
+   "g6-math/quad7"
+  ],
+  "owner": "L68-REST",
+  "rev": "L-45-MEAS",
+  "due": "2026-12-27"
+ },
+ {
   "id": "M7-FIX-S1-FIX",
   "sn": "Math",
   "g": "7",
@@ -383,19 +419,17 @@
   "due": "2026-12-26"
  },
  {
-  "id": "M8-FIX",
+  "id": "M8-FIX-L68-REST",
   "sn": "Math",
   "g": "8",
   "m": "FIX",
-  "n": 4,
+  "n": 2,
   "ids": [
-   "g8-math/fn9",
    "g8-math/solve9",
-   "g8-math/sys9",
-   "g8-math/tran9"
+   "g8-math/sys9"
   ],
-  "owner": "L-68 session_01Ub8m78pXi2xXNNvttUtgyX",
-  "rev": "L-45-MEAS session_01XZmJ1c9Lu186qS5528SDZd (fresh reviewer agent)",
+  "owner": "L68-REST",
+  "rev": "L-45-MEAS",
   "due": "2026-12-25"
  },
  {
@@ -456,6 +490,20 @@
   ],
   "owner": "L-68 session_01Ub8m78pXi2xXNNvttUtgyX",
   "rev": "L-45-MEAS session_01XZmJ1c9Lu186qS5528SDZd (fresh reviewer agent)",
+  "due": "2026-12-27"
+ },
+ {
+  "id": "M8-VERIFY-L68-REST",
+  "sn": "Math",
+  "g": "8",
+  "m": "VERIFY (look)",
+  "n": 2,
+  "ids": [
+   "g8-math/fn9",
+   "g8-math/tran9"
+  ],
+  "owner": "L68-REST",
+  "rev": "L-45-MEAS",
   "due": "2026-12-27"
  },
  {
@@ -542,7 +590,7 @@
   "due": "2026-12-26"
  },
  {
-  "id": "WS1-CONNEC",
+  "id": "WS1-CONNEC-WS1-CONNEC",
   "sn": "Word Study and Spelling",
   "g": "1",
   "m": "CONNECT GAME",
@@ -551,8 +599,8 @@
    "g1-words/parts",
    "g1-words/ends"
   ],
-  "owner": "WS1 session_016N866vVn9ddNo1i3zy2wkE",
-  "rev": "WS2 (fresh reviewer agent)",
+  "owner": "WS1-CONNEC",
+  "rev": "WS4",
   "due": "2026-12-25"
  },
  {
@@ -1509,7 +1557,7 @@
   "due": "2026-12-25"
  },
  {
-  "id": "RD5-BUILD-RD-BUILD",
+  "id": "RD5-BUILD-RD-BUILD-5A",
   "sn": "Reading comprehension",
   "g": "5",
   "m": "BUILD",
@@ -1519,8 +1567,8 @@
    "RDG.L05.02",
    "RDG.L05.03"
   ],
-  "owner": "RD-BUILD",
-  "rev": "RD-FIX",
+  "owner": "RD-BUILD-5A",
+  "rev": "Z-READ",
   "due": "2026-12-25"
  },
  {
