@@ -8005,11 +8005,9 @@
 "stale": []
 },
 "rules": {
-"at": "bc446a4c4",
+"at": "fc82e65e1",
 "ok": true,
-"stale": [
-"v2/app/grammar/g3-58.js"
-]
+"stale": []
 }
 },
 "grammar/g3-59": {
@@ -8030,11 +8028,9 @@
 "stale": []
 },
 "rules": {
-"at": "bc446a4c4",
+"at": "fc82e65e1",
 "ok": true,
-"stale": [
-"v2/app/grammar/g3-59.js"
-]
+"stale": []
 }
 },
 "grammar/g3-6": {
@@ -8317,11 +8313,9 @@
 "stale": []
 },
 "rules": {
-"at": "bc446a4c4",
+"at": "fc82e65e1",
 "ok": true,
-"stale": [
-"v2/app/grammar/g3-70.js"
-]
+"stale": []
 }
 },
 "grammar/g3-71": {
