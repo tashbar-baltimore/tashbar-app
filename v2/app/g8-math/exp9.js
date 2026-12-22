@@ -42,8 +42,8 @@
       PV.show(sc, head + STAGE.say(it.say) + (it.show || '') + '<p class="tf-cue">Move the point.</p><div class="runline" id="ptl"></div><div class="hopbtns"><button class="trade" id="ptL" aria-label="move the point left">◀</button><button class="trade" id="ptR" aria-label="move the point right">▶</button><button class="trade" id="ptk">Check</button></div>');
       if ($('#pvsc')) $('#pvsc').classList.add('asking');
       var draw = function () { var h = '<div style="position:absolute;left:3%;right:3%;top:7%;display:flex;justify-content:center;align-items:flex-end;gap:2px">';
-        var lead = 0; while (lead < p - 1 && o.dg[lead] === '0') lead++;
-        for (var i = 0; i < L; i++) { h += '<span style="' + (i < lead ? 'opacity:.25;' : '') + 'display:inline-block;min-width:1.15em;padding:2px 3px;text-align:center;background:#fff7e0;border-radius:6px;font:900 clamp(16px,3.4vw,34px)/1.2 system-ui;color:#2a1a08">' + o.dg[i] + '</span>';
+        var lead = 0; while (lead < p - 1 && o.dg[lead] === '0') lead++; var tail = L; while (tail > p && o.dg[tail - 1] === '0') tail--;
+        for (var i = 0; i < L; i++) { h += '<span style="' + (i < lead || i >= tail ? 'opacity:.25;' : '') + 'display:inline-block;min-width:1.15em;padding:2px 3px;text-align:center;background:#fff7e0;border-radius:6px;font:900 clamp(16px,3.4vw,34px)/1.2 system-ui;color:#2a1a08">' + o.dg[i] + '</span>';
           if (i === p - 1 && p < L) h += '<span style="font:900 clamp(22px,4.4vw,44px)/1 system-ui;color:#ffd23f;margin:0 1px">.</span>'; }
         $('#pvspots').innerHTML = h + '</div>';
         var d = p - o.p0; $('#ptl').innerHTML = (d ? Math.abs(d) + (Math.abs(d) === 1 ? ' place ' : ' places ') + (d < 0 ? 'left' : 'right') + ': ' : '') + '<b>' + read(p) + '</b>'; };
@@ -92,7 +92,8 @@
       else { m = R(2, 3); n = R(2, 3); ans = m * n; D = ['1'].concat(zeros(ans)); p0 = 1; at = ans + 1; show = '(' + P(10, m) + ')' + SUP(n);
         say = 'Times ' + P(10, m) + ', ' + n + ' times. Move the point.'; why = n + ' times ' + m + ' places right. ' + m + ' × ' + n + ' = <b>' + ans + '</b>. A power of a power: multiply.'; }
       var it = pointAct({ dg: D, p0: p0, at: at, say: say, show: Bs(show + ' = 10' + SQ), short: 'sky ' + show, n: P(10, ans), pay: 'The point moved!', why: why });
-      it.then = { kind: 'pad', n: ans, max: 2, say: 'Now write the power.', show: Bs(show + ' = 10' + SQ), short: 'sky pow ' + show, why: why };
+      var big = '1' + zeros(ans).join(''); big = big.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+      it.then = { kind: 'pad', n: ans, max: 2, say: 'Now write the power.', show: Bs(show + ' = ' + big + ' = 10' + SQ), short: 'sky pow ' + show, why: why };
       return it; },
     /* which is the same? */
     same: function () { var a = PV.pick([2, 3, 5]), m = R(2, 5), n = R(3, 6);
