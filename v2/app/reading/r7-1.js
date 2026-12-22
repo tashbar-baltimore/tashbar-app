@@ -103,5 +103,5 @@ GRU({
     P('What does er mean in porter?', '<b>porter</b>', ['a person who', 'a thing that is carried across', 'before'], 0, 'A porter is <b>a person who</b> carries.')
   ],
   done: { say: 'I can unlock new words!', pic: PIC, alt: ALT,
-    made: 'My word-part key', home: 'At home, find 3 words with port. Does carry fit each one?' }
+    made: 'My word-part key', home: 'Find 3 words with port. Does carry fit each one?' }
 });

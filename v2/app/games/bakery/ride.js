@@ -29,6 +29,7 @@
   var NOPE = ['Not ours!', 'Not our order!', 'That is not what we asked for!'];
   var BUMP = { cat: ['Mrrrow! The cat wins.', 'The cat is not in a hurry!', 'Watch the cat!'], plank: ['Bump! Hop over the plank next time.', 'Oof! A plank!', 'Bumpy!'] };
   var TR = { left: 'counting the light pieces', whole: 'the whole cake', size: 'the wrong size of piece', flip: 'top and bottom swapped', rest: 'the bottom without the dark pieces', lines: 'counting the cut lines', other: 'another number' };
+  var SHORT = 'Bottom: count all the pieces. Top: count the dark ones. Then tap that family.';
   var HOW = ['Count all the equal pieces: that is the bottom (the name of the piece).', 'Count the dark pieces: that is the top.', 'Ride to the family whose label says it.'];
   var BEST = {}; try { BEST = JSON.parse(localStorage.getItem('bk-ride') || '{}'); } catch (e) {}
   var STOPPREF = false; try { STOPPREF = localStorage.getItem('bk-ride-stop') === '1'; } catch (e) {}
@@ -80,11 +81,12 @@
       [].forEach.call(m.querySelectorAll('.bk-pc'), function (p, i) { if ((i - st + r.d) % r.d < r.k) p.classList.add('dark'); }); }
     else m.innerHTML = H.bar('ridebar', r.d, r.k, false);
     var b = $('#rbox'); b.classList.remove('bk-in'); void b.offsetWidth; b.classList.add('bk-in'); }
-  /* the right lane: a shuffled bag of the 3 lanes, refilled every 3 rows (balanced, never a cycle he can learn); the look-alikes random */
-  function rightLane() { if (!G.bag.length) { G.bag = shuf([0, 1, 2]); if (G.lastRight != null && G.bag[0] === G.lastRight && Math.random() < 0.6) G.bag.push(G.bag.shift()); }
-    return (G.lastRight = G.bag.shift()); }
-  function spawnRow(x) { var r = G.r, rl = rightLane(), looks = shuf(r.looks).slice(0, 2), labels = [], li = 0, row = { x: x, lanes: [], done: false, box: r, shul: G.got === GOAL - 1 };
-    for (var i = 0; i < 3; i++) labels.push(i === rl ? r.right : looks[li] ? looks[li++].t : null);
+  /* the right lane: random each row, never the same lane 3 rows running (rev2: a shuffled bag of 3 gave away the last lane of each group) */
+  function rightLane() { var h = G.lanesHist || (G.lanesHist = []), l;
+    do { l = Math.floor(Math.random() * 3); } while (h.length >= 2 && h[h.length - 1] === l && h[h.length - 2] === l);
+    h.push(l); return (G.lastRight = l); }
+  function spawnRow(x) { var r = G.r, rl = rightLane(), prop = function (t) { var m = /^(\d+)\/(\d+)$/.exec(t); return !m || +m[1] < +m[2]; }, looks = shuf(r.looks).sort(function (a, b) { return prop(b.t) - prop(a.t); }).slice(0, 2), labels = [], li = 0, row = { x: x, lanes: [], done: false, box: r, shul: G.got === GOAL - 1 };
+    for (var i = 0; i < 3; i++) labels.push(i === rl ? r.right : looks[li] ? looks[li++].t : null);   /* rev2: looks with the top smaller than the bottom come first, so 'skip the top-heavy labels' is no shortcut */
     labels.forEach(function (t, i) { var el = null;
       var wrap = null;   /* the slot moves with the street; the label inside it can shake or glow without losing its place */
       if (t != null) { wrap = document.createElement('div'); wrap.className = 'bk-rslot'; el = document.createElement('button'); el.type = 'button'; el.className = 'bk-rsign'; el.textContent = t; el.setAttribute('aria-label', 'Lane ' + (i + 1) + ': the family waiting for ' + t);
@@ -100,7 +102,7 @@
   /* ---------- input: his hands on the bike ---------- */
   function steer(l) { if (!G || G.mode === 'end') return; l = Math.max(0, Math.min(2, l)); if (l !== G.lane) { G.lane = l; snd('sfx-whoosh-2', 0.15); } }
   function jump() { if (!G || G.mode !== 'play' || G.air) { if (G && G.waiting) go(); return; } G.air = 1; G.vy = 2.4; G.hop = 0; snd('sfx-whoosh-2', 0.3); }
-  function go() { if (!G || !G.waiting) return; G.waiting = false; G.stopFor = null; hint(''); }
+  function go() { if (!G || !G.waiting) return; G.waiting = false; hint(''); }   /* stopFor stays: these families never stop him twice */
   function wire() {
     var kd = function (e) { if (!G) return; var k = e.key, a = document.activeElement; if (a && /INPUT|TEXTAREA/.test(a.tagName)) return;
       if (G.mode === 'end') { if (k === 'Enter' && $('#ragain')) { e.preventDefault(); $('#ragain').click(); } return; }
@@ -139,7 +141,8 @@
     /* the families: stop before them if he asked, or after two misses on this box; else he rides through, and his lane is his answer */
     var row = G.rows.filter(function (r) { return !r.done; })[0];
     if (row && play) { var gapPx = row.x - G.dist, need = G.stopPref || G.miss >= 2;
-      if (need && !G.waiting && G.stopFor !== row && gapPx < L.bw * 1.9 && gapPx > L.bw * 0.6) { G.waiting = true; G.stopFor = row; G.v *= 0.3; hint((G.miss >= 2 ? 'Take your time. ' : '') + 'Pick the lane, then tap its family (or press Enter).'); }
+      if (need && !G.waiting && G.stopFor !== row && gapPx < Math.min(L.bw * 1.9, L.W * 0.8 - L.bx) && gapPx > L.bw * 0.6) { G.waiting = true; G.stopFor = row; G.v *= 0.3;   /* the families are on the screen (a phone too) */
+        hint(G.miss >= 2 ? 'Take your time. ' + SHORT : 'Pick the lane, then tap its family (or press Enter).'); }
       if (!G.waiting && gapPx < L.bw * 0.55) resolve(row); }
     G.haz.forEach(function (h) { if (h.kind === 'cat') { var sx = h.x - G.dist; if (!h.dir && sx < L.W * 0.9) h.dir = h.lane < 1 ? 1 : -1; h.lane += h.dir * dt * 0.55; }
       var d = h.x - G.dist; if (!h.hit && d < L.bw * 0.7 && d > L.bw * 0.15 && Math.abs(h.lane - G.y) < 0.55) { h.hit = true;

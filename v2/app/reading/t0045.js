@@ -523,7 +523,7 @@ RDR(Object.assign({ code: 'RDG.RR0045.L03', game: { game: 'word-tower', skill: '
        "hint": "Tap the next sentence. What did Ari do?",
        "slot": "weather",
        "icon": "what",
-       "label": "under the weather:"
+       "label": "all ears:"
       },
       {
        "q": "What does hit the hay mean?",
@@ -540,7 +540,7 @@ RDR(Object.assign({ code: 'RDG.RR0045.L03', game: { game: 'word-tower', skill: '
        "hint": "Tap what Ari did at nine.",
        "slot": "lend",
        "icon": "glass",
-       "label": "lend a hand:"
+       "label": "hit the hay:"
       }
      ]
     }
@@ -614,12 +614,12 @@ RDR(Object.assign({ code: 'RDG.RR0045.L03', game: { game: 'word-tower', skill: '
  ],
  "next": [
   {
-   "text": "Dovid was all ears when Rabbi Feld told a story in class. He did not miss one word. Shimon said, “That story was over my head. I did not get it.”",
+   "text": "Dovid hung on every word when Rabbi Feld told a story in class. He did not miss one word. Shimon said, “That story was over my head. I did not get it.”",
    "pic": "/pics/empty-classroom-desks.webp",
    "alt": "An empty classroom with rows of desks and chairs facing the board.",
    "asks": [
     {
-     "q": "Dovid was all ears. What does that mean?",
+     "q": "Dovid hung on every word. What does that mean?",
      "choices": [
       "He listened closely.",
       "He heard every noise in the room.",
@@ -631,7 +631,7 @@ RDR(Object.assign({ code: 'RDG.RR0045.L03', game: { game: 'word-tower', skill: '
      ],
      "slot": "ears",
      "icon": "what",
-     "label": "all ears:"
+     "label": "hung on every word:"
     },
     {
      "q": "The story was over his head. What does that mean?",
@@ -658,7 +658,7 @@ RDR(Object.assign({ code: 'RDG.RR0045.L03', game: { game: 'word-tower', skill: '
      "answer": "He really told a story out loud.",
      "proof": [
       "He did not miss one word.",
-      "Dovid was all ears when Rabbi Feld told a story in class."
+      "Dovid hung on every word when Rabbi Feld told a story in class."
      ],
      "slot": "told",
      "icon": "who",

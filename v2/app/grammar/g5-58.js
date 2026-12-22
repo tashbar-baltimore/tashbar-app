@@ -68,7 +68,7 @@ GRU({
     F('Tap every adverb.', ['quietly', 'lamp', 'bravely', 'tall', 'softly', 'rope'], ['quietly', 'bravely', 'softly'], 'Each one tells how.')
   ],
   L2: [
-    So(AQ, ['when', 'where'], [['now', 0], ['here', 1], ['later', 0], ['there', 1], ['early', 0], ['away', 1]], 'When: now, later, early. Where: here, there, away.'),
+    So('When or where?', ['when', 'where'], [['now', 0], ['here', 1], ['later', 0], ['there', 1], ['early', 0], ['away', 1]], 'When: now, later, early. Where: here, there, away.'),
     T('The boat will come soon.', ['soon'], TA, 'When will it come? <b>soon</b>.'),
     P(WA, S('The gulls flew away.'), ['away', 'flew', 'the gulls'], 0, '<b>away</b> tells where they flew.'),
     B('We will row home tomorrow.', BA, '<b>tomorrow</b> tells when.', ['tomorrows', 'day'], { show: S('We will row home. (the next day)') })

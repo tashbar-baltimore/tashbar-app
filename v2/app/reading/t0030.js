@@ -276,11 +276,11 @@ RDR(Object.assign({ code: 'RDG.RR0030.L02', game: { game: 'word-tower', skill: '
    "ask": {
     "q": "What does the caption tell you that the other lines do not?",
     "choices": [
-     "what the bird in the picture likes for lunch",
+     "what the bird in the picture eats",
      "where you should hang a feeder in the yard",
      "where small birds can hide in the winter"
     ],
-    "answer": "what the bird in the picture likes for lunch",
+    "answer": "what the bird in the picture eats",
     "proof": [
      "This bird eats seeds."
     ],
@@ -616,7 +616,7 @@ RDR(Object.assign({ code: 'RDG.RR0030.L02', game: { game: 'word-tower', skill: '
    "pic": "/pics/core-math-frac0503-today.webp",
    "alt": "In a kitchen, a boy scoops flour into a big bowl while his friend holds the flour bag.",
    "ask": {
-    "q": "What does Eli do when the bag tore?",
+    "q": "What does Eli do when the bag tears?",
     "choices": [
      "He gets upset.",
      "He gets the broom.",

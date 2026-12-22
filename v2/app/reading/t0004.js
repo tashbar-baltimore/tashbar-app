@@ -174,10 +174,10 @@ RDR(Object.assign({ code: 'RDG.RR0004.L05', game: { game: 'word-tower', skill: '
     "q": "When did Binyamin find out how these legs work?",
     "choices": [
      "From Reb Shimon, on the boat",
-     "At home, ahead of time",
+     "Ahead of time, on his own",
      "From Dovid, who asked the question"
     ],
-    "answer": "At home, ahead of time",
+    "answer": "Ahead of time, on his own",
     "proof": [
      "read about it the night before"
     ],
@@ -277,7 +277,7 @@ RDR(Object.assign({ code: 'RDG.RR0004.L05', game: { game: 'word-tower', skill: '
    "type": "page",
    "pic": "/pics/core-c45-b5-cover.webp",
    "alt": "A small white lighthouse on iron legs stands in a stormy bay at night.",
-   "text": "“Return to the lighthouse and stay put,” said the voice on the radio.\n\n“That structure has stood through more storms than any of us. It is the safest place you can be. We will check on you by radio through the night.”\n\nReb Shimon thanked them and turned the Shoshana around. They climbed up, wet and quiet, and stood on the gallery. Tzvi Hirsch looked toward Baltimore. He could not see it anymore.",
+   "text": "“Return to the lighthouse and stay put,” said the voice on the radio.\n\n“That structure has stood through more storms than any of us. It is the safest place you can be. We will check on you by radio through the night.”\n\nReb Shimon thanked them and turned the boat around. They climbed up, wet and quiet, and stood on the gallery. Tzvi Hirsch looked toward Baltimore. He could not see it anymore.",
    "ask": {
     "q": "Where will the boys spend Shabbos?",
     "choices": [
@@ -290,8 +290,8 @@ RDR(Object.assign({ code: 'RDG.RR0004.L05', game: { game: 'word-tower', skill: '
      "check on you by radio through the night",
      "stay put"
     ],
-    "pickHint": "Nobody says the word Shabbos. But when does the Coast Guard say they will check on them?",
-    "hint": "Find what the Coast Guard will do through the night, or what it tells them to do.",
+    "pickHint": "Nobody says the word Shabbos. But when does the voice on the radio say they will check on them?",
+    "hint": "Find what the radio voice will do through the night, or what it tells them to do.",
     "slot": "glass",
     "fill": "Shabbos out there",
     "kind": "what will happen (prediction from clues)",

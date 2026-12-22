@@ -20,7 +20,8 @@
   var strip = function (h) { return String(h == null ? '' : h).replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim(); };
   var norm = function (s) { return strip(s).toLowerCase().replace(/[\u201c\u201d"\u2018\u2019'.,!?:;\u2014()-]/g, ' ').replace(/\s+/g, ' ').trim(); };
   var sents = function (t) { t = strip(t); var m = t.match(/[^.!?]+[.!?]+[\u201d"]?(?=\s|$)/g) || [t]; var out = m.map(function (s) { return s.trim(); }).filter(Boolean);
-    var rest = t.slice(m.join(' ').length).trim(); if (rest && norm(out.join(' ')) !== norm(t)) out.push(rest); return out; };
+    var rest = t.slice(m.join(' ').length).trim(); if (rest && norm(out.join(' ')) !== norm(t)) out.push(rest);
+    return out.reduce(function (a, s) { if (a.length && /\b(Mr|Mrs|Dr)\.$/.test(a[a.length - 1])) a[a.length - 1] += ' ' + s; else a.push(s); return a; }, []); };   /* RD-NEWCHECK: 'Mr. Levy' stays one sentence */
   var copy = function (it) { return JSON.parse(JSON.stringify(it)); };
   var shuf = function (a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; };
 
@@ -57,7 +58,7 @@
       var why = src.why || ('It says: <b>' + P.ss[P.right] + '</b>');
       return Object.assign({ kind: 'proof', act: true, drawn: 1, say: src.say, n: P.ss[P.right], ansText: P.ss[P.right], why: why, short: strip(src.say) + ' / ' + strip(P.ss[P.right]), pay: src.pay, page: P.page,
         draw: function (sc, head, finish, quiet) {
-          if (P.page >= 0) setPic(story[P.page].pic, story[P.page].alt);
+          if (P.page >= 0) setPic(story[P.page].pic, story[P.page].alt); else if (C.checkStory && norm(P.text) === norm(C.checkStory.text)) setPic(C.checkStory.pic, C.checkStory.alt);   /* RD3-FIX: the check's new story shows its own picture */
           PV.show(sc, head + STAGE.say(src.say) + '<p class="rdtap">👆 Tap the sentence that tells you.</p>' + pageHtml(P, true));
           PV.$$('[data-rs]').forEach(function (b) { b.onclick = function () { if (b.closest('.rdpage').classList.contains('done')) return; b.closest('.rdpage').classList.add('done'); var i = +b.dataset.rs, ok = i === P.right || P.also.indexOf(i) >= 0;
             b.classList.add('pick'); if (ok && !quiet && P.page >= 0) { (marks[P.page] = marks[P.page] || {})[i] = true; b.classList.add('proved'); }
@@ -84,6 +85,7 @@
       var why = src.why || ('It says: <b>' + strip(src.opts[src.right]) + '</b>');
       return { kind: 'proof', act: true, drawn: 1, say: src.say, n: strip(src.opts[src.right]), ansText: strip(src.opts[src.right]), why: why, short: strip(src.say) + ' / tap', pay: src.pay,
         draw: function (sc, head, finish, quiet) {
+          if (freshQ(src)) setPic(C.checkStory.pic, C.checkStory.alt);   /* RD3-FIX: a word tap on the new story shows its picture too */
           PV.show(sc, head + STAGE.say(src.say) + '<p class="rdtap">👆 Tap the answer in the story.</p><div class="rdpage">' + W.toks.map(function (t, i) { return '<button class="rds rdw" data-rw="' + i + '">' + t + '</button>'; }).join(' ') + '</div>');
           PV.$$('[data-rw]').forEach(function (b) { b.onclick = function () { var pg = b.closest('.rdpage'); if (pg.classList.contains('done')) return; pg.classList.add('done');
             var ok = W.key.indexOf(norm(W.toks[+b.dataset.rw])) >= 0; b.classList.add('pick');
@@ -92,7 +94,7 @@
         },
         auto: function (wrong) { var j = -1; W.toks.forEach(function (t, i) { var v = norm(t); if (j < 0 && v && (wrong ? W.key.indexOf(v) < 0 && !STOPW.test(v) : W.key.indexOf(v) >= 0)) j = i; }); var b = document.querySelector('[data-rw="' + j + '"]'); if (b) b.click(); } };
     };
-    var make = function (it) { var P = proofOf(it, story); if (P) return proofItem(it, P); var W = wordOf(it); if (W) return wordItem(it, W); return copy(it); };
+    var make = function (it) { var P = proofOf(it, story); if (P) return proofItem(it, P); var W = wordOf(it); if (W) return wordItem(it, W); var c = copy(it); if (freshQ(it)) c.keepDraw = function () { setPic(C.checkStory.pic, C.checkStory.alt); }; return c; };   /* RD-NEWCHECK: a plain choice on the new story shows its picture */
     var isAct = function (it) { return !!proofOf(it, story) || !!wordOf(it) || /^(findall|sort|wbuild|build)$/.test(it.kind); };
     window.RDU_isAct = isAct;   /* for the count in the HANDOFF tools */
 
@@ -130,12 +132,19 @@
     /* the check: 6, pass at 5, a second set of 6 on a fail; each set at most 2 choices */
     var CA = C.check.filter(isAct), CR = C.check.filter(function (x) { return !isAct(x); }), set = 0, sets = null;
     /* the check's taps: its own, then the lesson's story questions he did not meet in his Try (fresh to him, no hints) */
-    var mkSets = function () { var a = shuf(acts.filter(function (x) { return seenTry.indexOf(x) < 0; })).concat(shuf(CA)), r = shuf(CR), out = [[], []];
+    /* RD3-FIX 2026-12-22 (teaching gate, Meir's r7-2 review: "a check on a new story"): a page may give C.checkStory = { title, text, pic, alt }.
+       Then each check set of 6 is mostly questions on that new story (C.check items whose show is its text), 1 review question on the
+       lesson's own story (the other C.check items) at place 4, and any non-tap check items at places 2 and 5, and the Try's leftover questions are not used. Pages without it are unchanged. */
+    var freshQ = function (x) { return !!C.checkStory && norm(x.show) === norm(C.checkStory.text); };
+    if (C.checkStory) var mkSets = function () { var fr = shuf(CA.filter(freshQ)), od = shuf(CA.filter(function (x) { return !freshQ(x); })), r = shuf(CR), out = [[], []];
+      [0, 1].forEach(function (s) { for (var q = 0; q < 6; q++) { var useR = (q === 2 || q === 5) && r.length; out[s].push(useR ? r.pop() : (q === 4 && od.length) ? od.pop() : (fr.pop() || od.pop() || r.pop() || C.check[q])); } out[s] = shuf(out[s]); }); return out; };
+    else var mkSets = function () { var a = shuf(acts.filter(function (x) { return seenTry.indexOf(x) < 0; })).concat(shuf(CA)), r = shuf(CR), out = [[], []];
       [0, 1].forEach(function (s) { for (var q = 0; q < 6; q++) { var useR = (q === 2 || q === 5) && r.length; out[s].push(useR ? r.pop() : (a.pop() || r.pop() || C.check[q])); } out[s] = shuf(out[s]); }); return out; };
     var checkSet = function () { if (!sets || set % 2 === 0) sets = mkSets(); var s = sets[set % 2]; set++; return s.map(function (it) { var c = make(it); delete c.hint; return c; }); };
     var stars = 1;
     S.push({ id: 'check', sec: 'check', label: 'Check', run: function (sc) {
-      PV.show(sc, STAGE.say('Now the <em>check</em>. No hints.') + '<p style="font-size:22px">6 questions. Get 5 right to pass.</p>');
+      if (C.checkStory) setPic(C.checkStory.pic, C.checkStory.alt);
+      PV.show(sc, STAGE.say('Now the <em>check</em>. No hints.') + (C.checkStory ? '<p style="font-size:22px">A new story: <b>' + C.checkStory.title + '</b>.</p>' : '') + '<p style="font-size:22px">6 questions. Get 5 right to pass.</p>');
       PV.next('Start', function () { PV.check(sc, checkSet, function (st) { stars = st; PV.go(); }); }); } });
     S.push({ id: 'done', sec: 'done', label: 'Done', run: function (sc) {
       var got = Object.keys(marks).map(Number).sort(function (a, b) { return a - b; });

@@ -689,7 +689,7 @@
    "alt": "A small pile of white sugar cubes.",
    "picAfter": true,
    "unseen": true,
-   "text": "# Two Doctors, Two Answers\n\nTwo scientists did more than anyone else to defeat polio. Both wanted, more than anything, to protect children. And for much of their lives, they disagreed sharply about the right way to do it.\n\nSalk's answer was a killed-virus vaccine. Salk's vaccine was given as a shot. Sabin's answer was a live-virus vaccine. His vaccine was swallowed, often on a sugar cube or as drops on the tongue.\n\nSo who was right? In a way, both of them were. Today, thanks to both vaccines, wild polio has been wiped out in almost every country on earth.",
+   "text": "# Two Doctors, Two Answers\n\nTwo scientists did more than anyone else to defeat polio: Jonas Salk and Albert Sabin. Both wanted, more than anything, to protect children. And for much of their lives, they disagreed sharply about the right way to do it.\n\nSalk's answer was a killed-virus vaccine. Salk's vaccine was given as a shot. Sabin's answer was a live-virus vaccine. His vaccine was swallowed, often on a sugar cube or as drops on the tongue.\n\nSo who was right? In a way, both of them were. Today, thanks to both vaccines, wild polio has been wiped out in almost every country on earth.",
    "asks": [
     {
      "q": "What job does the first paragraph do?",

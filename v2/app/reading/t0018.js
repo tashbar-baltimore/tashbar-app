@@ -91,7 +91,8 @@ RDR(Object.assign({ code: 'RDG.RR0018.L04', game: { game: 'word-tower', skill: '
     },
     {
      "say": "He is yawning. Is 'tired' his trait? No. Tired is only how he feels this morning. It comes and goes.",
-     "mark": "he was yawning."
+     "mark": "he was yawning.",
+     "no": true
     }
    ],
    "fill": {

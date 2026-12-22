@@ -22,7 +22,8 @@ var CH = [
   'Now Shmuli and Eli are not afraid at all. They laugh with Zeidy. “Can we give it a name?” asks Eli.'
 ];
 RDU({
-  pages: CH, pics: ['/pics/g1-barn-p4.webp','/pics/g1-barn-p4.webp','/pics/g1-barn-p2.webp','/pics/g1-barn-p2.webp','/pics/g1-barn-p5.webp','/pics/g1-barn-p5.webp','/pics/g1-barn-p7.webp'],
+  pages: CH, pics: ['/pics/g1-barn-p2.webp','/pics/g1-barn-p3.webp','/pics/g1-barn-p4.webp','/pics/g1-barn-p5.webp','/pics/g1-barn-p6.webp','/pics/g1-barn-p7.webp','/pics/g1-barn-p8.webp'],
+  alts: ['Abba, Shmuli and Eli run happily down a dirt path toward the farm with their arms out, while Hop peeks out of the tall grass', 'Shmuli, Eli and Abba laugh and eat corn on the cob at a table with jam jars and challah, while Hop peeks out of a basket of corn', 'Zeidy winks and points into the open barn full of hay while Shmuli and Eli look nervous and Abba stands behind them, with Hop peeking from the doorway', 'Eli holds on to Shmuli\'s arm in the dark barn as Zeidy lifts a lantern, with Hop peeking out of a pile of hay', 'Shmuli and Eli kneel in the hay with wide eyes as Zeidy holds up a lantern, and a mother goat lies with her new baby goat, while Hop peeks over the hay', 'Shmuli gently pets a soft baby goat while Eli claps his hands and the mother goat smiles, with Hop peeking over the hay', 'Shmuli, Eli and Zeidy laugh together in the barn beside the mother goat and her little ones, while a donkey in a party hat looks in at the window'],
   id: 'rd-r3-3', code: 'RDG.L03.03', game: { game: 'word-tower', skill: 'RDG.L03.03' }, shufPicks: true,
   grower: { label: 'Story shelf', slots: 40 },
   alt: { 'Eli is afraid at the barn door.': ['At the barn door Eli is afraid.'] },
@@ -111,7 +112,7 @@ RDU({
     P('How does Shmuli feel with the goat?', CH[5], ['glad', 'afraid', 'cross'], 0, 'He pets it, and Eli claps: <b>glad</b>.'),
     P(WC + ' Eli likes the goat?', '', ['Eli claps his hands.', 'Eli grabs Shmuli\'s arm.', 'They run down the path.'], 0, '<b>Eli claps his hands.</b>'),
     P('Where are they at the start?', 'They run down the dirt path. Hens peck. A big red barn is near.', ['on a farm', 'in a city', 'at the shul'], 0, 'A dirt path, hens, a barn: <b>a farm</b>.'),
-    P('How does Hop feel?', 'Hop hides in a basket. He shakes his ears.', ['afraid', 'glad', 'hungry'], 0, 'He hides and shakes: <b>afraid</b>.')
+    P('How does Hop feel?', 'Hop hides in a basket. He shakes and shakes.', ['afraid', 'glad', 'hungry'], 0, 'He hides and shakes: <b>afraid</b>.')
   ],
   done: { say: 'I can use clues to infer!', pic: '/pics/g1-barn-p8.webp', alt: 'Shmuli, Eli and Zeidy laugh together in the barn beside the mother goat and her little ones',
     made: 'The clue card', home: 'At home, find a clue. Tell what it shows.' }

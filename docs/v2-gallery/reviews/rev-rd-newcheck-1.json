@@ -1,0 +1,28 @@
+{
+  "batch": "RD-NEWCHECK",
+  "lessons": ["reading/r4-1", "reading/r4-2", "reading/r4-4", "reading/r4-5", "reading/r4-8", "reading/r6-2"],
+  "builder": "session_01Cri5bRk48qe7xYukUP71Dd (new-story checks via checkStory)",
+  "reviewer": "fresh helpers of session_01Cri5bRk48qe7xYukUP71Dd that did not write the change (code read, sents/proofOf run, pictures looked at); r6-2 re-reviewed by a second fresh helper after its rewrite",
+  "wrong_answers": 0,
+  "new_stories": {
+    "reading/r4-1": "The Bridge Test (g4-bridge-c4)",
+    "reading/r4-2": "The Extra Juice Box (g2-bench-no-drink)",
+    "reading/r4-4": "In the Shul at Night (g3-clock-c12; the holiday is inferred, never named)",
+    "reading/r4-5": "One Stone Each (g4-bridge-c7b)",
+    "reading/r4-8": "The Second Try (g4-bridge-c9)",
+    "reading/r6-2": "The Red Cap (core-c45-b2-ch2-wide)"
+  },
+  "scores": {
+    "reading/r4-1": { "feel": 4, "words": 4, "teach": 4, "thinks": 3, "verdict": "Pass (small fixes applied)" },
+    "reading/r4-2": { "feel": 4, "words": 4, "teach": 4, "thinks": 3, "verdict": "Pass (also-sentences added)" },
+    "reading/r4-4": { "feel": 4, "words": 4, "teach": 3, "thinks": 3, "verdict": "Pass (also-sentences added)" },
+    "reading/r4-5": { "feel": 3, "words": 4, "teach": 3, "thinks": 3, "verdict": "Fix first -> fixed: the message question stays a choice (a message is not one sentence); a 'find a reason for the message' tap added" },
+    "reading/r4-8": { "feel": 4, "words": 4, "teach": 4, "thinks": 3, "verdict": "Pass" },
+    "reading/r6-2": { "feel": 4, "words": 4, "teach": 4, "thinks": 3, "verdict": "first review 3/4/3/2 (too easy, picture mismatch) -> story rewritten for Grade 6 and the picture -> second fresh review Pass" }
+  },
+  "scores_of_3": "thinks 3 on most: several check taps are plain recall (where, who) beside the skill questions; r4-4 teach 3: two of nine are literal, not inference",
+  "engine": "rd-unit.js: sents keeps 'Mr. Levy' one sentence (old story pages in r4-5, r4-7, r4-8, r6-1 showed 'Mr.' as its own tappable sentence); a plain choice on the new story shows its picture (keepDraw)",
+  "not_done": "r6-1 (a word-meaning skill: its check items are word choices, not taps) and r6-5 (its skill pairs the lesson's fact text with a story) keep their checks; r1-1..r1-3 are REV-RD1278's",
+  "checks": "mistakes.js 0 found (6 lessons); robot g2-math-pv 6 lessons at 1366 and 390: FAILS 0, OKS 12",
+  "look": "Claude look by the builder seat (check screens at 1366 and 390); not a person look and not a fresh look record"
+}

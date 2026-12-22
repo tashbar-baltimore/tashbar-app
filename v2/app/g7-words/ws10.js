@@ -40,7 +40,7 @@ hook: { label: 'Look-alike words', title: 'Lose or loose?', pic: '/pics/ws6-sc-l
 hookb: { kind: 'pick', say: 'Which word fits?', show: '<p class="spsent">The board on the bench is ___.</p>', opts: ['lose', 'loose'], right: 1, n: 'oo',
  why: 'Not tight: <b>loose</b>, two o’s.', pay: 'loose!' },
 teach: [
- { label: 'than, then', title: 'Watch me use <em>than</em>.', parts: ['th', 'a', 'n'], notes: ['<b>Than</b> compares: taller than.', '<b>Then</b> tells when: next.', 'Compare? Use a.'], end: 'Dovid is taller than Eli. Then we ate.', we: { w: 'then', hint: 'It tells when. Spell it with e.' } },
+ { label: 'than, then', title: 'Watch me use <em>than</em>.', parts: ['th', 'a', 'n'], notes: ['<b>Than</b> compares two things: taller than.', '<b>Then</b> tells when: next.', 'To compare, spell it with a: than.'], end: 'Dovid is taller than Eli. Then we ate.', we: { w: 'then', hint: 'It tells when. Spell it with e.' } },
  { label: 'lose, loose', title: 'Now <em>lose</em> and <em>loose</em>.', parts: ['lo', 'se'], notes: ['<b>Lose</b> is an action. One o.', '<b>Loose</b> describes: not tight. Two o’s.'], end: 'Do not lose the loose button.' },
  { label: 'quiet, quite', title: 'Now <em>quiet</em> and <em>quite</em>.', parts: ['qui', 'et'], notes: ['<b>Quiet</b> describes: no noise. Two parts.', '<b>Quite</b> means very.'], end: 'The room was quite quiet.' }
 ],
@@ -52,7 +52,7 @@ par: { who: 'Ezra', pic: '/pics/library-bookshelves-lamps.webp', alt: 'Long shel
  text: 'We went to the library. It was very quite. First I found a book, than I sat down. The book was bigger then my bag. My shoe lace was lose, so I tied it. I did not want to loose my place. The room got quietter at noon.',
  fix: [['quite', 'quiet'], ['than', 'then'], ['then', 'than'], ['lose', 'loose'], ['loose', 'lose'], ['quietter', 'quieter']] },
 oops: { say: 'Akiva wrote then to compare. Why is it wrong?', pic: '/pics/ws6-cast-akiva.webp', alt: 'Akiva',
- wrote: 'Benny is taller <b>then</b> Eli.', opts: ['To compare, use than with a.', 'To compare, use then: bigger then.', 'Than and then mean the same.'], right: 0, n: 'a',
+ wrote: 'Benny is taller <b>then</b> Eli.', opts: ['To compare, use than, spelled with a.', 'To compare, use then: bigger then.', 'Than and then mean the same.'], right: 0, n: 'a',
  why: 'To compare: <b>than</b>.', pay: 'than!', w: 'than' },
 done: { say: 'I can choose than or then!', pic: '/pics/ws6-sc-layout.webp', alt: 'The layout table: a big page with four blank columns', home: 'Say one sentence with than and one with then.' }
 });

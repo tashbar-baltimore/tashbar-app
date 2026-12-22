@@ -32,6 +32,7 @@ var t1 = 'He was born in 1838. He died in 1933.',
   t3 = 'He lived in Radin. He wrote the Mishnah Berurah.';
 RDU({
   pages: CH, pics: ['/pics/chofetz-chaim-1923-photo.webp','/pics/chofetz-chaim-1923-photo.webp','/pics/chofetz-chaim-1923-photo.webp','/pics/chofetz-chaim-1923-photo.webp','/pics/chofetz-chaim-1923-photo.webp','/pics/chofetz-chaim-1923-photo.webp','/pics/chofetz-chaim-1923-photo.webp','/pics/chofetz-chaim-1923-photo.webp'],
+  alts: ['The Chofetz Chaim, Rabbi Yisrael Meir Kagan, walking with other men in 1923', 'The Chofetz Chaim, Rabbi Yisrael Meir Kagan, walking with other men in 1923', 'The Chofetz Chaim, Rabbi Yisrael Meir Kagan, walking with other men in 1923', 'The Chofetz Chaim, Rabbi Yisrael Meir Kagan, walking with other men in 1923', 'The Chofetz Chaim, Rabbi Yisrael Meir Kagan, walking with other men in 1923', 'The Chofetz Chaim, Rabbi Yisrael Meir Kagan, walking with other men in 1923', 'The Chofetz Chaim, Rabbi Yisrael Meir Kagan, walking with other men in 1923', 'The Chofetz Chaim, Rabbi Yisrael Meir Kagan, walking with other men in 1923'],
   id: 'rd-r4-7', code: 'RDG.L04.07', game: { game: 'word-tower', skill: 'RDG.L04.07' }, shufPicks: true,
   grower: { label: 'Story shelf', slots: 40 },
   skill: 'I can read a biography card: born, died and known for.',
