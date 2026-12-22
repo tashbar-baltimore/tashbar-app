@@ -6615,6 +6615,506 @@
    "teaching": "pass",
    "date": "2026-12-22T19:50Z",
    "note": "REV-GR3A re-check after GR23-REPLAY 960901798: only accepted-answer data and not-right whys changed (read the diff; whys plain); robot both sizes Done, FAILS 0"
+  },
+  {
+   "lesson": "k-read/r1",
+   "commit": "8e78958e8",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/k-read/r1.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01RanvkpnEoptNnp6r3MFxkw",
+   "builder": "session_01CJTs1fKDXCa2TRQG34uBsp",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "check": 4,
+    "pictures": 4,
+    "answers": 5,
+    "walkaway": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T20:18Z",
+   "note": "REV-WSK1 fresh look rev-wsk1-1.json; robot play at 1366 and 390 after the kr-unit fixes; Claude look"
+  },
+  {
+   "lesson": "k-read/r2",
+   "commit": "8e78958e8",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/k-read/r2.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01RanvkpnEoptNnp6r3MFxkw",
+   "builder": "session_01CJTs1fKDXCa2TRQG34uBsp",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "check": 4,
+    "pictures": 4,
+    "answers": 5,
+    "walkaway": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T20:18Z",
+   "note": "REV-WSK1 fresh look rev-wsk1-1.json; robot play at 1366 and 390 after the kr-unit fixes; Claude look"
+  },
+  {
+   "lesson": "k-read/r3",
+   "commit": "8e78958e8",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/k-read/r3.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01RanvkpnEoptNnp6r3MFxkw",
+   "builder": "session_01CJTs1fKDXCa2TRQG34uBsp",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "check": 4,
+    "pictures": 4,
+    "answers": 5,
+    "walkaway": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T20:18Z",
+   "note": "REV-WSK1 fresh look rev-wsk1-1.json; robot play at 1366 and 390 after the kr-unit fixes; Claude look"
+  },
+  {
+   "lesson": "k-read/r4",
+   "commit": "8e78958e8",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/k-read/r4.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01RanvkpnEoptNnp6r3MFxkw",
+   "builder": "session_01CJTs1fKDXCa2TRQG34uBsp",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "check": 4,
+    "pictures": 3,
+    "answers": 5,
+    "walkaway": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T20:18Z",
+   "note": "REV-WSK1 fresh look rev-wsk1-1.json; robot play at 1366 and 390 after the kr-unit fixes; Claude look"
+  },
+  {
+   "lesson": "k-read/r5",
+   "commit": "8e78958e8",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/k-read/r5.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01RanvkpnEoptNnp6r3MFxkw",
+   "builder": "session_01CJTs1fKDXCa2TRQG34uBsp",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "check": 4,
+    "pictures": 4,
+    "answers": 5,
+    "walkaway": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T20:18Z",
+   "note": "REV-WSK1 fresh look rev-wsk1-1.json; robot play at 1366 and 390 after the kr-unit fixes; Claude look"
+  },
+  {
+   "lesson": "k-read/r6",
+   "commit": "8e78958e8",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/k-read/r6.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01RanvkpnEoptNnp6r3MFxkw",
+   "builder": "session_01CJTs1fKDXCa2TRQG34uBsp",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "check": 4,
+    "pictures": 4,
+    "answers": 5,
+    "walkaway": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T20:18Z",
+   "note": "REV-WSK1 fresh look rev-wsk1-1.json; robot play at 1366 and 390 after the kr-unit fixes; Claude look"
+  },
+  {
+   "lesson": "k-read/r7",
+   "commit": "8e78958e8",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/k-read/r7.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01RanvkpnEoptNnp6r3MFxkw",
+   "builder": "session_01CJTs1fKDXCa2TRQG34uBsp",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "check": 4,
+    "pictures": 4,
+    "answers": 5,
+    "walkaway": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T20:18Z",
+   "note": "REV-WSK1 fresh look rev-wsk1-1.json; robot play at 1366 and 390 after the kr-unit fixes; Claude look"
+  },
+  {
+   "lesson": "k-read/r8",
+   "commit": "8e78958e8",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/k-read/r8.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01RanvkpnEoptNnp6r3MFxkw",
+   "builder": "session_01CJTs1fKDXCa2TRQG34uBsp",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "check": 4,
+    "pictures": 4,
+    "answers": 5,
+    "walkaway": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T20:18Z",
+   "note": "REV-WSK1 fresh look rev-wsk1-1.json; robot play at 1366 and 390 after the kr-unit fixes; Claude look"
+  },
+  {
+   "lesson": "k-read/r9",
+   "commit": "8e78958e8",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/k-read/r9.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01RanvkpnEoptNnp6r3MFxkw",
+   "builder": "session_01CJTs1fKDXCa2TRQG34uBsp",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "check": 4,
+    "pictures": 4,
+    "answers": 5,
+    "walkaway": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T20:18Z",
+   "note": "REV-WSK1 fresh look rev-wsk1-1.json; robot play at 1366 and 390 after the kr-unit fixes; Claude look"
+  },
+  {
+   "lesson": "k-read/r10",
+   "commit": "8e78958e8",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/k-read/r10.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01RanvkpnEoptNnp6r3MFxkw",
+   "builder": "session_01CJTs1fKDXCa2TRQG34uBsp",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "check": 4,
+    "pictures": 4,
+    "answers": 5,
+    "walkaway": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T20:18Z",
+   "note": "REV-WSK1 fresh look rev-wsk1-1.json; robot play at 1366 and 390 after the kr-unit fixes; Claude look"
+  },
+  {
+   "lesson": "k-read/r11",
+   "commit": "8e78958e8",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/k-read/r11.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01RanvkpnEoptNnp6r3MFxkw",
+   "builder": "session_01CJTs1fKDXCa2TRQG34uBsp",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "check": 4,
+    "pictures": 4,
+    "answers": 5,
+    "walkaway": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T20:18Z",
+   "note": "REV-WSK1 fresh look rev-wsk1-1.json; robot play at 1366 and 390 after the kr-unit fixes; Claude look"
+  },
+  {
+   "lesson": "k-read/r12",
+   "commit": "8e78958e8",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/k-read/r12.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01RanvkpnEoptNnp6r3MFxkw",
+   "builder": "session_01CJTs1fKDXCa2TRQG34uBsp",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "check": 4,
+    "pictures": 4,
+    "answers": 5,
+    "walkaway": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T20:18Z",
+   "note": "REV-WSK1 fresh look rev-wsk1-1.json; robot play at 1366 and 390 after the kr-unit fixes; Claude look"
+  },
+  {
+   "lesson": "k-read/r13",
+   "commit": "8e78958e8",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/k-read/r13.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01RanvkpnEoptNnp6r3MFxkw",
+   "builder": "session_01CJTs1fKDXCa2TRQG34uBsp",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "check": 4,
+    "pictures": 4,
+    "answers": 5,
+    "walkaway": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T20:18Z",
+   "note": "REV-WSK1 fresh look rev-wsk1-1.json; robot play at 1366 and 390 after the kr-unit fixes; Claude look"
+  },
+  {
+   "lesson": "k-read/r14",
+   "commit": "8e78958e8",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/k-read/r14.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01RanvkpnEoptNnp6r3MFxkw",
+   "builder": "session_01CJTs1fKDXCa2TRQG34uBsp",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "check": 4,
+    "pictures": 4,
+    "answers": 5,
+    "walkaway": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T20:18Z",
+   "note": "REV-WSK1 fresh look rev-wsk1-1.json; robot play at 1366 and 390 after the kr-unit fixes; Claude look"
+  },
+  {
+   "lesson": "k-read/r15",
+   "commit": "8e78958e8",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/k-read/r15.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01RanvkpnEoptNnp6r3MFxkw",
+   "builder": "session_01CJTs1fKDXCa2TRQG34uBsp",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "check": 4,
+    "pictures": 4,
+    "answers": 5,
+    "walkaway": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T20:18Z",
+   "note": "REV-WSK1 fresh look rev-wsk1-1.json; robot play at 1366 and 390 after the kr-unit fixes; Claude look"
+  },
+  {
+   "lesson": "k-read/r16",
+   "commit": "8e78958e8",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/k-read/r16.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01RanvkpnEoptNnp6r3MFxkw",
+   "builder": "session_01CJTs1fKDXCa2TRQG34uBsp",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "check": 4,
+    "pictures": 3,
+    "answers": 5,
+    "walkaway": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T20:18Z",
+   "note": "REV-WSK1 fresh look rev-wsk1-1.json; robot play at 1366 and 390 after the kr-unit fixes; Claude look"
+  },
+  {
+   "lesson": "k-read/r17",
+   "commit": "8e78958e8",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/k-read/r17.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01RanvkpnEoptNnp6r3MFxkw",
+   "builder": "session_01CJTs1fKDXCa2TRQG34uBsp",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "check": 4,
+    "pictures": 4,
+    "answers": 5,
+    "walkaway": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T20:18Z",
+   "note": "REV-WSK1 fresh look rev-wsk1-1.json; robot play at 1366 and 390 after the kr-unit fixes; Claude look"
+  },
+  {
+   "lesson": "k-read/r18",
+   "commit": "8e78958e8",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/k-read/r18.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01RanvkpnEoptNnp6r3MFxkw",
+   "builder": "session_01CJTs1fKDXCa2TRQG34uBsp",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "check": 4,
+    "pictures": 4,
+    "answers": 5,
+    "walkaway": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T20:18Z",
+   "note": "REV-WSK1 fresh look rev-wsk1-1.json; robot play at 1366 and 390 after the kr-unit fixes; Claude look"
+  },
+  {
+   "lesson": "k-read/r19",
+   "commit": "8e78958e8",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/k-read/r19.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01RanvkpnEoptNnp6r3MFxkw",
+   "builder": "session_01CJTs1fKDXCa2TRQG34uBsp",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "check": 4,
+    "pictures": 4,
+    "answers": 5,
+    "walkaway": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T20:18Z",
+   "note": "REV-WSK1 fresh look rev-wsk1-1.json; robot play at 1366 and 390 after the kr-unit fixes; Claude look"
+  },
+  {
+   "lesson": "k-read/r20",
+   "commit": "8e78958e8",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/k-read/r20.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01RanvkpnEoptNnp6r3MFxkw",
+   "builder": "session_01CJTs1fKDXCa2TRQG34uBsp",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "check": 4,
+    "pictures": 4,
+    "answers": 5,
+    "walkaway": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T20:18Z",
+   "note": "REV-WSK1 fresh look rev-wsk1-1.json; robot play at 1366 and 390 after the kr-unit fixes; Claude look"
   }
  ]
 }

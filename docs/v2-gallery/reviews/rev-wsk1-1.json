@@ -3,9 +3,9 @@
  "reviewer": "fresh (seat REV-WSK1, session_01RanvkpnEoptNnp6r3MFxkw; built none of K reading: WS1 / WSK1-VERIFY / KREAD-FIX / KREAD-FEEL sessions did)",
  "date": "2026-12-22",
  "kind": "lesson",
- "commit": "170be2998 (claude/v2-all), the fixes below included",
+ "commit": "8e78958e8 (claude/v2-all), the fixes below included",
  "why_again": "The paper review kread-r1-20-fresh.json (06:01) predates the shared kr-unit.js changes (second Watch me, KREAD-FEEL, KREAD-FIX art at 19:25). This is a fresh look on the current files.",
- "look": "Built v2 and played all 20 to Done as a made-up boy (robot play v2/tests/g2-math-pv.js): before the fixes 40 plays, FAILS 0 (1366 all right, 390 with misses). After them, all 46 K reading lessons replayed (the player is shared). The reviewer looked at contact sheets: r1, r5, r18 at 390 (8 screens each); r10, r14 at 1366 (6-8 screens); r3, r7, r12, r16, r20 at 1366 (Together, Try it, check). Did not hear audio. A Claude look, not a person's.",
+ "look": "Built v2 and played all 20 to Done as a made-up boy (robot play v2/tests/g2-math-pv.js): before the fixes 40 plays, FAILS 0 (1366 all right, 390 with misses). After them, all 46 K reading lessons replayed (the player is shared): 92 plays OK; the only fails were the new count line at 9 words (K limit 8) in r14 r37 r38, shortened to 'Put each word on 2 or 3 boxes.' and replayed: 6 plays, FAILS 0. The reviewer looked at contact sheets: r1, r5, r18 at 390 (8 screens each); r10, r14 at 1366 (6-8 screens); r3, r7, r12, r16, r20 at 1366 (Together, Try it, check). Did not hear audio. A Claude look, not a person's.",
  "fixed_by_this_seat": [
   "Count the sounds: 'How many sounds? Put it on 2 or 3 boxes.' -> 'Put each word on 2 or 3 boxes.' (four cards; 'it' was unclear).",
   "Look again (after a missed check): sort questions printed a raw answer line with ' | ' ('carrot, car | grapes, gate'); now the answer line is empty and the plain why line ('Like cat: carrot, car. Like goat: grapes, gate.') tells it. kr-unit.js, 9 question kinds."

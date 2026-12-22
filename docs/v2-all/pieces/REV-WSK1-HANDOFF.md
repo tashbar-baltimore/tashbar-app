@@ -10,7 +10,7 @@
   - The Look again screen no longer prints a raw `a, b | c, d` answer line on sort questions. The why line below it says the same thing in words.
 - Review: `docs/v2-gallery/reviews/rev-wsk1-1.json`, 20 of 20 Pass.
 
-**Next step:** after the replay of all 46 (the player is shared), record the play, add the look records, run passes/mk/ledger, and mark the row DONE.
+**DONE 20:18 UTC.** All 46 replayed after the fixes (92 OK; r14 r37 r38 again after the last fix, 6 OK); play and look records written; row marked DONE. **Next step for anyone:** a person's look at 1366 and phone size.
 
 **Open (not this seat's, should_fix):**
 - The coin burst covers the used Check button for a moment (shared stage `pv.js`).
