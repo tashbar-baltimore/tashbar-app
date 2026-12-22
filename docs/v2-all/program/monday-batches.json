@@ -829,7 +829,7 @@
   "due": "2026-12-26"
  },
  {
-  "id": "GR2-VERIFY",
+  "id": "GR2-VERIFY-GR2-FIX",
   "sn": "Grammar, capitals and punctuation",
   "g": "2",
   "m": "VERIFY (checks)",
@@ -843,12 +843,12 @@
    "grammar/g2-32",
    "grammar/g2-33"
   ],
-  "owner": "GR-FIX session_019CjfB6LkQVzEZfxBe8PKG8",
-  "rev": "GR-BUILD (fresh reviewer agent)",
+  "owner": "GR2-FIX",
+  "rev": "GR-BUILD",
   "due": "2026-12-26"
  },
  {
-  "id": "GR2-VERIFY",
+  "id": "GR2-VERIFY-GR2-FIX",
   "sn": "Grammar, capitals and punctuation",
   "g": "2",
   "m": "VERIFY (look)",
@@ -881,8 +881,8 @@
    "grammar/g2-30",
    "grammar/g2-31"
   ],
-  "owner": "GR-FIX session_019CjfB6LkQVzEZfxBe8PKG8",
-  "rev": "GR-BUILD (fresh reviewer agent)",
+  "owner": "GR2-FIX",
+  "rev": "GR-BUILD",
   "due": "2026-12-27"
  },
  {
