@@ -4088,12 +4088,12 @@
 "v2/app/g5-math/mul6.js"
 ],
 "play": {
-"at": "6ad95c8e6",
+"at": "b1034df85",
 "both": true,
 "stale": []
 },
 "rules": {
-"at": "ca3159577",
+"at": "24c6d8f82",
 "ok": false,
 "stale": []
 }
