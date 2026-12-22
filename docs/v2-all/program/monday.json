@@ -134,7 +134,7 @@
   "REV-RD34": "session_01RanvkpnEoptNnp6r3MFxkw (claimed 2026-12-22 19:15 UTC): fresh review + look (1366 and 390) of RD3-VERIFY-RD-CORE (reading r3-1..r3-9) and RD4-VERIFY-RD-CORE (r4-1..r4-8); the t00NN pages stay with RD-TVER; lock claude/claim-rev-rd34; results docs/v2-gallery/reviews/rev-rd34-1.json",
   "REV-RD56": "session_0185JPkzCFZBgsyJp5EzAx6Q: DONE 2026-12-22 19:30 UTC. reading r5-2..r5-7, r6-1..r6-6: 12/12 pass (reviews/rev-rd56-1.json), 12 look records; robot 26 plays Done, FAILS 0; r5-2 warm-up ask fixed. r5-1 still waits for the mashal art (art-orders/RD5.md). Lock claude/claim-rev-rd56",
   "GR23-REPLAY": "session_0185JPkxwtKw228ZfkseTthv (claimed 2026-12-22 20:35 UTC; G5-TAIL took these replays at 09:00 and is quiet, two-hour rule): VERIFY (checks) replay of GR2-VERIFY-GR2-FIX (grammar g2-1 3 6 7 11 12 15 16 18 19 21 22 24 25 32 33) and GR3-VERIFY-GR3-FIX (g3-7 10 12): rules audit and robot play at 1366 and 390 on the current files, fix what fails; lock claude/claim-gr23-replay",
-  "REV-RD1278": "session_0185JPkzCFZBgsyJp5EzAx6Q (claimed 2026-12-22 19:30 UTC): fresh review + look (1366 and 390) of reading r1-1..r1-5, r2-1 r2-2 r2-3 r2-5, r7-1 r7-2 r7-4 r7-5, r8-2..r8-5 (17; r7-3 and r8-1 stay with REV-ZREAD3; no person look on record; I built none of them); lock claude/claim-rev-rd1278"
+  "REV-RD1278": "session_0185JPkzCFZBgsyJp5EzAx6Q: DONE 2026-12-22 19:47 UTC. reading r1-1..5, r2-1 2 3 5, r7-1 2 4 5, r8-2..5: 17/17 pass (reviews/rev-rd1278-1.json), 17 look records; robot 34 plays Done, FAILS 0; fixed r1-4 quote marks, doubled 'At home:' in 6, r8-5 scene picture. Lock claude/claim-rev-rd1278"
  },
  "owner": {
   "Math": {
