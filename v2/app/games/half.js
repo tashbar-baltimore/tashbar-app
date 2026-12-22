@@ -665,6 +665,8 @@
     'reading/r6-5': { game: 'word-tower', name: 'The Word Tower', skill: 'RDG.L06.05', does: 'guide the boat: the facts behind the story' },
     'reading/r1-4': { game: 'word-tower', name: 'The Word Tower', skill: 'RDG.L01.04', does: 'guide the boat: first, next, last' },
     'reading/r1-5': { game: 'word-tower', name: 'The Word Tower', skill: 'RDG.L01.05', does: 'guide the boat: the middah' },
+    'reading/r2-1': { game: 'word-tower', name: 'The Word Tower', skill: 'RDG.L02.01', does: 'guide the boat: who, what, where, when' },
+    'reading/r2-2': { game: 'word-tower', name: 'The Word Tower', skill: 'RDG.L02.02', does: 'guide the boat: why he did it' },
     'reading/r6-6': { game: 'word-tower', name: 'The Word Tower', skill: 'RDG.L06.06', does: 'guide the boat: the clue words around a hard word' }
   };
   /* THE GAME HALF (seat BLEND, PROMPT-V4 section 4): every core game, its picture (from art/) and whether it can open from a lesson.
