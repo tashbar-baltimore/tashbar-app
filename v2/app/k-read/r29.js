@@ -3,7 +3,7 @@
 KRU({
 id: 'k-r29', rung: 'K-R29', kind: 'letter', scene: 'sukkah', skill: "I can find the letter for the start of web.", builds: "K-R28: the letter for van",
 game: { game: 'k-abc', skill: 'WS.GK.R29' },
-L: 'w', known: ["s","a","t","p","i","n","m","d","g","o","c","k","e","u","r","h","b","f","l","j","v"],
+L: 'w', known: ["s","a","t","p","i","n","m","d","g","o","c","k","e","u","r","h","b","f","l","j","v"], words: ["web","wet","win","wag"],
 today: "Today: a <em>new letter</em>.", todayPic: ['w', 'web'],
 warm: function () { return __KR.hearSort('v'); },
 done: { say: "I know a new letter!", home: "Find a window at home." }

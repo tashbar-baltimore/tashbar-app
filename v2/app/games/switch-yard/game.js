@@ -57,7 +57,7 @@
        every move starts from his answer or from the car he is about to read, and the levers wake exactly when they did before. */
     var FX = null, QL = null, ride = null, baseFov = 46, quipN = 0;
     function still() { return reduce || (S.calm && S.calm()); }
-    if (still()) document.documentElement.classList.add('gk-still');   /* REV G-SWITCH 1: ?calm=1 / the app's Calm reach the kit too (it cuts sparks to a quarter, one firework shell) */
+    if (still()) { document.documentElement.classList.add('gk-still'); if (window.GKIT && window.GKIT.still) window.GKIT.still(true); }   /* REV G-SWITCH 1: ?calm=1 / the app's Calm reach the kit too (it cuts sparks to a quarter, one firework shell) */
     import('/stage/gfx-kit.js').then(function (m) { var G = m.default || window.GFX; if (!G) return; FX = G.fx(scene, cam, null); FX.night = !!api._night;
       QL = G.labels(cam, document.getElementById('stage')); }).catch(function () {});
     function quip(obj, text, ms) {   /* a short line in the world, over the one who says it (never on the card, never over the levers) */

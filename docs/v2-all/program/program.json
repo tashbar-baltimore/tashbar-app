@@ -2732,9 +2732,10 @@
       "skill": "Lines, angles, polygons, triangles, quadrilaterals",
       "lesson": "/g3-math/geo3.html",
       "source": "Harcourt practice book order (sources/math-workbooks.md)",
+      "code": "MATH.GEO.L04.01",
       "family": "other Math (fractions, decimals: family 4; measurement, geometry, data: later)",
       "plan": "/g3-math/geo3.html",
-      "game": "none yet: no game practices shapes (waits on a game for it)",
+      "game": "The Valley Flight (G-FLIGHT 2026-12-22): The first fields E1-E3, count the sides, square corners",
       "status": "reviewed: passed independent review, every answer right (docs/v2-gallery/reviews); HoS look on the panel next (MATH-L3-G)"
      },
      {

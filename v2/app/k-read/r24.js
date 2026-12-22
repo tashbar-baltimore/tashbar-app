@@ -3,7 +3,7 @@
 KRU({
 id: 'k-r24', rung: 'K-R24', kind: 'letter', scene: 'ding', skill: "I can find the letter for the start of bee.", builds: "K-R23: the letter for horse",
 game: { game: 'k-abc', skill: 'WS.GK.R24' },
-L: 'b', known: ["s","a","t","p","i","n","m","d","g","o","c","k","e","u","r","h"],
+L: 'b', known: ["s","a","t","p","i","n","m","d","g","o","c","k","e","u","r","h"], words: ["bag","bat","bed","bus","big"],
 today: "Today: a <em>new letter</em>.", todayPic: ['b', 'bee'],
 warm: function () { return __KR.hearSort('h'); },
 done: { say: "I know a new letter!", home: "Find 3 things that start like bee." }
