@@ -49,35 +49,17 @@
   "id": "M1-VERIFY",
   "sn": "Math",
   "g": "1",
-  "m": "VERIFY (look)",
-  "n": 22,
+  "m": "VERIFY (checks)",
+  "n": 4,
   "ids": [
-   "g1-math/addsub",
-   "g1-math/count20",
-   "g1-math/tens1",
-   "g1-math/tens2",
    "g1-math/tens3",
    "g1-math/tens4",
-   "g1-math/addt",
    "g1-math/pv1",
-   "g1-math/cback",
-   "g1-math/clock",
-   "g1-math/add3n",
-   "g1-math/cmp",
-   "g1-math/tenml",
-   "g1-math/takt",
-   "g1-math/eqs",
-   "g1-math/story",
-   "g1-math/coins",
-   "g1-math/meas",
-   "g1-math/shp",
-   "g1-math/half",
-   "g1-math/graph",
-   "g1-math/frev"
+   "g1-math/add3n"
   ],
   "owner": "L-K1 session_01XZmJ1f9wT8uuWy1pRr3bZT",
   "rev": "L-23 (fresh reviewer agent)",
-  "due": "2026-12-27"
+  "due": "2026-12-26"
  },
  {
   "id": "M2-VERIFY-L23-VER",
@@ -984,20 +966,6 @@
   "owner": "RD-CORE",
   "rev": "RD-FIX",
   "due": "2026-12-25"
- },
- {
-  "id": "RD4-VERIFY-WS1-CONNEC",
-  "sn": "Reading comprehension",
-  "g": "4",
-  "m": "VERIFY (checks)",
-  "n": 2,
-  "ids": [
-   "reading/t0006",
-   "reading/t0018"
-  ],
-  "owner": "WS1-CONNEC",
-  "rev": "WS4",
-  "due": "2026-12-26"
  },
  {
   "id": "RD5-FIX-WS1-CONNEC",
