@@ -31,7 +31,7 @@
   "READING-4": { "owner": "RD-FIX session_019CjfB43Q4WgRzbr44nvxFv (Review Room lessons onto the shared stage)", "reviewer": "RD-BUILD (fresh reviewer agent)" },
   "READING-5": { "owner": "RD-BUILD (new seat CORE-28)", "reviewer": "RD-FIX (fresh reviewer agent)", "fix_owner": "RD-FIX session_019CjfB43Q4WgRzbr44nvxFv (its FIX list: existing reading/ pages and Review Room T-xxxx lessons)" },
   "READING-6": { "owner": "RD-FIX session_019CjfB43Q4WgRzbr44nvxFv", "reviewer": "RD-BUILD (fresh reviewer agent)" },
-  "READING-7": { "owner": "RD-BUILD (new seat CORE-28)", "reviewer": "RD-FIX (fresh reviewer agent)", "fix_owner": "RD-FIX session_019CjfB43Q4WgRzbr44nvxFv (its FIX list: existing reading/ pages and Review Room T-xxxx lessons)" },
-  "READING-8": { "owner": "RD-BUILD (new seat CORE-28)", "reviewer": "RD-FIX (fresh reviewer agent)", "fix_owner": "RD-FIX session_019CjfB43Q4WgRzbr44nvxFv (its FIX list: existing reading/ pages and Review Room T-xxxx lessons)" }
+  "READING-7": { "owner": "RD-BUILD-78 session_018i8rBwhE34cMn3CJDcfZoX (split from RD-BUILD 2026-12-22)", "reviewer": "RD-FIX (fresh reviewer agent)", "fix_owner": "RD-FIX session_019CjfB43Q4WgRzbr44nvxFv (its FIX list: existing reading/ pages and Review Room T-xxxx lessons)" },
+  "READING-8": { "owner": "RD-BUILD-78 session_018i8rBwhE34cMn3CJDcfZoX (split from RD-BUILD 2026-12-22)", "reviewer": "RD-FIX (fresh reviewer agent)", "fix_owner": "RD-FIX session_019CjfB43Q4WgRzbr44nvxFv (its FIX list: existing reading/ pages and Review Room T-xxxx lessons)" }
  }
 }
