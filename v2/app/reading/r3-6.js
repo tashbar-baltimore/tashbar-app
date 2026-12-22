@@ -23,6 +23,7 @@ var CH = [
 ];
 RDU({
   pages: CH, pics: ['/pics/g1-ding-p1.webp','/pics/g1-ding-p2.webp','/pics/g1-ding-p3.webp','/pics/g1-ding-p4.webp','/pics/g1-ding-p5.webp','/pics/g1-ding-p6.webp','/pics/g1-ding-p7.webp','/pics/g1-ding-p8.webp'],
+  alts: ['Zeidy smiles as he hangs a big brass bell on a wooden frame while Shmuli and Eli clap their hands and Hop peeks over the top', 'Shmuli and Eli race happily toward the swinging bell on its post, with Hop peeking out of a barrel', 'Shmuli and Eli stand puzzled under the bell, shrugging and thinking, while Pita grazes nearby and Hop hides behind the post', 'Eli asks Zeidy a question in the garden while Zeidy waters the vegetables with a watering can, and Hop peeks out of the flowers', 'Shmuli and Eli run and run toward the swinging bell with their tongues out and sweating, while Hop watches from a watering can', 'Shmuli stands with his hands on his hips looking suspicious and Eli thinks with a finger on his chin, while Hop peeks over the fence and the bell hangs behind them', 'Eli points and laughs as Pita pulls the bell rope with his teeth, making the bell ring, while Hop giggles on the ground', 'Abba, Zeidy, Shmuli and Eli laugh at the table with challah, apples and carrots while Pita wearing a napkin tugs the bell rope and Hop nibbles a carrot'],
   id: 'rd-r3-6', code: 'RDG.L03.06', game: { game: 'word-tower', skill: 'RDG.L03.06' }, shufPicks: true,
   grower: { label: 'Story shelf', slots: 40 },
   skill: 'I can find what a word means from the words around it.',
