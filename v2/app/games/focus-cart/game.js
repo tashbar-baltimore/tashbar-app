@@ -533,7 +533,7 @@
     G.places = (G.places || []).concat([place]); setRivalK(rivalK() * (place === 1 ? 0.95 : place === 4 ? 1.06 : 1));
     if (G.bestToday == null || T < G.bestToday) G.bestToday = T;
     var last = session.done();
-    var line = (place === 1 ? 'You won! ' : PLACE[place] + ' place. ') + secs(T) + ' seconds.' + (isBest ? ' New best!' : '');
+    var line = (place === 1 ? 'You won! Your name goes on the Cup! ' : PLACE[place] + ' place. ') + secs(T) + ' seconds.' + (isBest ? ' New best!' : '');   /* the stakes (G-CART review 1, story): a win puts his name on the Mountain Cup */
     K.payoff({ bg: 'game-race-finish', alt: 'A boy in a red kart crosses the finish line', who: [], stars: medal, line: line,
       go: last ? 'Next' : 'Race again',
       onDone: function () { if (last) return end(); G.race++; resetRace(); countdown(); } });
@@ -543,7 +543,8 @@
   function resetRace() { resetRivals(); if (G.goat && G.goat.el) G.goat.el.remove(); G.goat = null; G.haz = []; G.beat = null; G.air = 0; G.landed = null; G.parts = []; G.finWait = false; G.nitro = 0; G.nitroOn = 0; G.gates = 0; G.gateRight = 0; G.inRoadRight = 0; G.splits = []; G.clock = 0; G.boost = 0; G.skid = 0; S.filled = 0; S.redraw(); top(); }
   function end() {
     G.mode = 'end'; K.music.stop(); var rep = F.report(), n = G.medals.length, gold = G.medals.filter(function (m) { return m === 3; }).length;
-    ui.innerHTML = '<div class="fc-cover"><div class="fc-panel"><h1>Great racing!</h1><p class="fc-big">' + n + ' ' + (n === 1 ? 'race' : 'races') + (G.bestToday != null ? ' · best ' + secs(G.bestToday) + ' s' : '') + '</p>' +
+    var wins = (G.places || []).filter(function (x) { return x === 1; }).length;
+    ui.innerHTML = '<div class="fc-cover"><div class="fc-panel">' + (wins ? '<img class="fc-cup" src="' + pic('game-race-trophy') + '" alt="The Mountain Cup">' : '') + '<h1>' + (wins ? 'Your name is on the Cup!' : 'Great racing!') + '</h1><p class="fc-big">' + n + ' ' + (n === 1 ? 'race' : 'races') + (G.bestToday != null ? ' · best ' + secs(G.bestToday) + ' s' : '') + '</p>' +
       ((G.places || []).filter(function (x) { return x === 1; }).length ? '<p class="fc-big">' + G.places.filter(function (x) { return x === 1; }).length + ' ' + (G.places.filter(function (x) { return x === 1; }).length === 1 ? 'win' : 'wins') + '!</p>' : '') +
       '<p>' + rep.right + ' right gates. ' + G.skipped + ' wrong gates you did not take.' + (gold ? ' ' + gold + ' gold ' + (gold === 1 ? 'medal' : 'medals') + '.' : '') + '</p>' +
       S.finish(Math.max(0, Math.max.apply(null, G.medals.concat([0])))) + '<button class="st-go" type="button">' + (FROM_LESSON ? 'Back to the lesson' : 'Done') + '</button></div></div>';
@@ -601,9 +602,9 @@
     if (seen || Q.get('skip') === '1') return play();
     ui.innerHTML = '';
     K.opening({ title: 'The Downhill Run', scenes: [
-      { bg: 'game-race-start', alt: 'Four karts at the top of a mountain road', line: 'Four karts. One big race down the mountain.' },
+      { bg: 'game-race-start', alt: 'Four karts at the top of a mountain road', line: 'The Mountain Cup! Four karts race down the mountain.' },
       { bg: 'game-race-start', focus: { x: 14, y: 38, zoom: 1.8 }, alt: 'The red kart at the start', line: 'You drive the red kart. Each gate has a number.' },
-      { bg: 'game-race-finish', alt: 'A boy in a red kart crosses the finish line', line: 'Drive through the right answer. Right answers make you fast!' }
+      { bg: 'game-race-finish', alt: 'A boy in a red kart crosses the finish line', line: 'Drive through the right answer. Win, and your name goes on the Cup!' }
     ], onDone: function () { try { localStorage.setItem('focus-race-opened', new Date().toDateString()); } catch (e) {} play(); } });
     var sc = document.querySelector('.gk-scene[data-i="1"]');
     if (sc) { var box = document.createElement('div'); box.className = 'fc-opcart'; sc.appendChild(box);

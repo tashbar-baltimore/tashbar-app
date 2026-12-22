@@ -5,6 +5,7 @@
 - Nice-to-haves done: the rolling rock (from race 2, and the last rock beat of race 1: a rock next to the gap rolls into it at 0.7 of the screen, "It's rolling! Steer again!"); rival karts fade to 45% during a rock beat so the rocks show on the phone; the rivals stay on screen at the photo finish (G.finShow); 2 × 0's look-alike says "Times 0 is always 0." (stage/focus.js waySlip, used only by this game).
 - Also done: the karts start spread (Eli ahead, no kart covers his); the same rival calls out a pass at most once in 5 s.
 - The goat (humor in the world): once a race (always in race 1, then half the time) a library goat (kabc-pic-goat) stands by the road at gate 7, bleats a cheer (sfx-animal-goats) while it is still ahead of him, and a rival answers ("Hi, goat! Bye, goat!").
+- The stakes (review 1, story 3): The Mountain Cup. The opening says a win puts his name on the Cup; a win's payoff says "You won! Your name goes on the Cup!"; the end card shows the Cup (game-race-trophy) and "Your name is on the Cup!" when he won a race.
 - Next (not done): voices for the jokes (needs recorded clips); a Chromebook frame-rate check.
 
 HoS ask (MONDAY section 2, his words): "exciting, immersive, and replayable. Fast movement, academic decisions, humor, suspense,
