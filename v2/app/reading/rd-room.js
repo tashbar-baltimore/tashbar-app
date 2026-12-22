@@ -109,8 +109,8 @@
       var k = 0, base = esc(s.text).replace(/\n/g, '<br>'), step = function () { var ol = document.getElementById('dmo'); if (!ol) return;
         if (k >= s.demo.length) { PV.next('Your turn! I will help', PV.go); return; }
         var d = s.demo[k]; String(d.mark || '').split('|').filter(Boolean).forEach(function (m) { var e = esc(m), at = base.indexOf(e); if (at >= 0 && base.lastIndexOf('<mark', at) <= base.lastIndexOf('</mark>', at)) base = base.slice(0, at) + '<mark class="rdhl">' + e + '</mark>' + base.slice(at + e.length); });   /* the marks stay lit */
-        document.getElementById('rdw').innerHTML = base; ol.innerHTML = '<li>' + esc(d.say) + '</li>';   /* one short line at a time (HoS reading note 2) */ STAGE.speak(d.say); STAGE.tone([[560 + k * 40, .05, .08, 'triangle']]); k++; setTimeout(step, 2400); };
-      setTimeout(step, 700);
+        document.getElementById('rdw').innerHTML = base; ol.innerHTML = '<li>' + esc(d.say) + '</li>';   /* one short line at a time (HoS reading note 2) */ STAGE.tone([[560 + k * 40, .05, .08, 'triangle']]); k++; STAGE.speakThen(d.say, step, { min: 1500 }); };
+      STAGE.whenQuiet(step, 700);
     };
 
     /* ---------- the screens ---------- */

@@ -72,10 +72,23 @@
   /* PV.workOn(it, sel) (G4-FIX 2026-12-22, check S1): it.on = [x0, y0, x1, y1] in % of the scene picture (the order sheet, the packing
      list): the written work (sel: the long division, the two rows, the answer line) moves onto that place in the picture, shrunk to fit;
      the keypad and the step line stay in the task card. Under 700 px the work stays in the card (too small to read on a phone). */
-  PV.workOn = function (it, sel) { var host = $('#pvspots'), el = typeof sel === 'string' ? $('#w ' + sel) : sel;   /* sel: a selector inside #w, or the element itself (L68-REST: the expr line) */ if (!it.on || !host || !el || window.innerWidth < 700) return;
-    var b = it.on; host.innerHTML = '<div class="pv-onwork" style="left:' + b[0] + '%;top:' + b[1] + '%;width:' + (b[2] - b[0]) + '%;height:' + (b[3] - b[1]) + '%"><div class="pv-onin"></div></div>';
+  /* Never too small to read (fresh review 2026-12-22): the work keeps a size of at least PV.ON_MIN px per digit. When it would shrink below
+     that, its place grows around its middle (up to the whole picture); when even the whole picture is too small, that item's work stays in
+     the task card for the rest of the item (it._offScene). A ResizeObserver refits it as rows are added (the total of the two rows). */
+  PV.ON_MIN = 20;
+  PV.workOn = function (it, sel) { var host = $('#pvspots'), el = typeof sel === 'string' ? $('#w ' + sel) : sel;   /* sel: a selector inside #w, or the element itself */ if (!it.on || it._offScene || !host || !el || window.innerWidth < 700) return;
+    var b = it.on, home = el.parentNode, next = el.nextSibling;
+    host.innerHTML = '<div class="pv-onwork" style="left:' + b[0] + '%;top:' + b[1] + '%;width:' + (b[2] - b[0]) + '%;height:' + (b[3] - b[1]) + '%"><div class="pv-onin"></div></div>';
     var box = $('#pvspots .pv-onwork'), inn = $('#pvspots .pv-onin'); inn.appendChild(el); if ($('#pvsc')) $('#pvsc').classList.add('asking');
-    var k = Math.min(1, (box.clientWidth - 6) / Math.max(1, inn.offsetWidth), (box.clientHeight - 6) / Math.max(1, inn.offsetHeight)); inn.style.transform = 'translate(-50%, -50%) scale(' + k.toFixed(3) + ')'; };
+    var fs = parseFloat(getComputedStyle(el).fontSize) || 30, minK = Math.min(1, PV.ON_MIN / fs);
+    var fit = function () { if (!box.isConnected) return; var W = host.clientWidth, H = host.clientHeight, w = inn.offsetWidth + 6, h = inn.offsetHeight + 6, bw = W * (b[2] - b[0]) / 100, bh = H * (b[3] - b[1]) / 100,
+        k = Math.min(1, bw / w, bh / h);
+      if (k < minK) { var nw = Math.max(bw, w * minK), nh = Math.max(bh, h * minK);
+        if (nw > W || nh > H) { it._offScene = true; if (ro) ro.disconnect(); home.insertBefore(el, next && next.parentNode === home ? next : null); host.innerHTML = ''; if ($('#pvsc')) $('#pvsc').classList.remove('asking'); return; }
+        var cx = W * (b[0] + b[2]) / 200, cy = H * (b[1] + b[3]) / 200, l = Math.min(Math.max(0, cx - nw / 2), W - nw), t = Math.min(Math.max(0, cy - nh / 2), H - nh);
+        box.style.left = l + 'px'; box.style.top = t + 'px'; box.style.width = nw + 'px'; box.style.height = nh + 'px'; k = Math.min(1, nw / w, nh / h); }
+      inn.style.transform = 'translate(-50%, -50%) scale(' + k.toFixed(3) + ')'; };
+    var ro = window.ResizeObserver ? new ResizeObserver(fit) : null; if (ro) ro.observe(inn); fit(); };
 
   /* THE PLACE CHART + KEYPAD: digits fill from the left; tap a place to fix it. */
   PV.chart = function (host, places, onCheck, o) {
@@ -202,8 +215,19 @@
         if (k === 'ck') { if (!d || d === '.') { PV.info('Type a number first.'); return; } var v = +d; onCheck(neg ? -v : v, b); return; }
         if (d.replace('.', '').length < max) { d = (d === '0' ? '' : d) + k; draw(); } }; });
     };
-    draw();
+    draw(); PV.pad.on = host;   /* the newest pad on the screen takes the keyboard */
   };
+  /* THE KEYBOARD (Meir QA 2026-12-22, seat PAD-KEYS): a real keyboard works the pad by pressing its own buttons, so touch, limits and checking
+     stay exactly the same: 0-9 (and the number pad), Backspace or Delete = erase, Enter = Check, - and . only where the lesson shows those keys.
+     Not while typing in a text box, and not with Ctrl/Alt/Cmd. */
+  if (!PV.pad.keys) { PV.pad.keys = true; document.addEventListener('keydown', function (e) {
+    var host = PV.pad.on; if (!host || !document.body.contains(host) || e.ctrlKey || e.altKey || e.metaKey) return;
+    var t = e.target, tag = t && t.tagName; if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (t && t.isContentEditable)) return;
+    var c = /^Numpad([0-9])$/.exec(e.code || ''), k = c ? c[1] : e.code === 'NumpadDecimal' ? '.' : e.key, want = /^[0-9]$/.test(k) ? k : k === 'Backspace' || k === 'Delete' ? 'del' : k === 'Enter' ? 'ck' : k === '-' || k === '−' ? 'neg' : k === '.' || k === ',' ? 'dot' : '';
+    if (!want) return;   /* Enter is always Check, even on a focused pad button (preventDefault stops the browser pressing that button too) */
+    var b = host.querySelector('[data-k="' + want + '"]'); if (!b || b.disabled || !b.offsetParent) return;
+    e.preventDefault(); b.click(); b.classList.add('kb'); setTimeout(function () { b.classList.remove('kb'); }, 140);
+  }); }
 
   /* EXPRESSIONS (kind expr): PV.X(o, a, b, p) makes a part (p = in ( )); PV.xval works it out; PV.xtxt writes it as text */
   PV.X = function (o, a, b, p) { return { o: o, a: a, b: b, p: p === 2 ? 2 : !!p }; };   /* p: true = ( ), 2 = [ ] (Grade 5 brackets) */
@@ -363,21 +387,45 @@
       if (d) el.style.marginLeft = (d * 2) + 'px'; };   /* translate(-50%) halves a margin-left shift, so move by 2d */
     fit(); if (window.ResizeObserver) { var ro = new ResizeObserver(fit); [].forEach.call(el.querySelectorAll('.spbox'), function (b) { ro.observe(b); }); }
   };
+  /* "Watch me" with the lesson's own model, on the scene (L23-G3 2026-12-22, TEACH-PRACTICE-DEEPEN 1b; review l23g3-s1-fresh3: the teach
+     screens were word lists beside a still drawing). It draws the item as a question would (its board on the picture), then plays
+     `moves` by itself, one short line each: { line, sel (a button of the model to press), times (press it n times), mark (a button to
+     light up, never pressed: the answer he will tap), wait (ms) }. Nothing he taps counts and nothing is paid; it never presses a button
+     that checks. It ends 'Your turn! I will help' (or it.end) and goes to done (default PV.go). */
+  PV.playDemo = function (sc, title, it, moves, done) {
+    var d = {}; for (var k0 in it) d[k0] = it[k0]; d.say = title; d.hint = null; d.pay = ''; d.onRight = null; PV.nextHint = null;
+    PV.ask(sc, d, 'learn', function () {});
+    document.body.classList.add('pv-demoing');
+    var cmd = document.querySelector('.st-cmd');
+    if (cmd) { cmd.insertAdjacentHTML('beforebegin', '<p class="demo-mine">My turn. Just watch.</p>'); cmd.insertAdjacentHTML('afterend', '<ol class="demo" id="dmo"></ol>'); }
+    var nav = $('#nav'); if (nav) nav.innerHTML = '';
+    var k = 0, press = function (sel) { var el = sel && document.querySelector(sel); if (el) el.click(); };
+    var step = function () {
+      if (k >= moves.length) { var rl0 = $('#rl'); if (rl0) rl0.innerHTML = ''; document.body.classList.remove('pv-demoing'); [].forEach.call(document.querySelectorAll('.pv-task button,#pvspots button'), function (b) { if (!b.closest('#nav')) b.disabled = true; }); ['dlk', 'trk', 'hsk', 'fak', 'shk', 'mkc', 'dck', 'actok', 'flk', 'fck', 'agk', 'hck'].forEach(function (id) { var b = document.getElementById(id); if (b) b.style.visibility = 'hidden'; });
+        PV.next(it.end || 'Your turn! I will help', function () { document.body.classList.remove('pv-demoing'); (done || PV.go)(); }); return; }
+      var m = moves[k++], sels = [].concat(m.sel || []), n = m.times || sels.length, q = 0, dmo = $('#dmo');   /* sel: one button (pressed `times` times) or a list pressed in turn */
+      if (dmo && m.line) { dmo.insertAdjacentHTML('beforeend', '<li>' + m.line + '</li>'); STAGE.speak(m.line.replace(/<[^>]+>/g, '')); }
+      if (m.mark) { var mk = document.querySelector(m.mark); if (mk) mk.classList.add('demo-mark'); }
+      var one = function () { if (n-- > 0) { press(sels[Math.min(q++, sels.length - 1)]); setTimeout(one, 450); } else setTimeout(step, m.wait || 1400); };
+      setTimeout(one, 500);
+    };
+    setTimeout(step, 700);
+  };
   PV.sceneDemo = function (sc, title, it, steps, done) {
     PV.show(sc, '<p class="demo-mine">My turn. Just watch.</p>' + STAGE.say(title) + '<ol class="demo" id="dmo"></ol>');
     var st = { n: it.a, gone: {}, tap: '' }, k = 0; PV.scenePieces(it, st);
     var step = function () {
       if (k >= steps.length) { PV.next(it.end || 'Next', done || function () { PV.go(); }); return; }
       var s = steps[k++], add = s.put || 0, take = s.take || 0, t = 0;
-      $('#dmo').insertAdjacentHTML('beforeend', '<li>' + s.line + '</li>'); STAGE.speak(s.line);
+      $('#dmo').insertAdjacentHTML('beforeend', '<li>' + s.line + '</li>'); if (!(STAGE.skipOn && STAGE.skipOn())) STAGE.speak(s.line); var scr = window.__pv;
       var one = function () {
         if (add > 0) { st.n++; st.fresh = st.n - 1; add--; } else if (take > 0) { var live = []; for (var i = 0; i < st.n; i++) if (!st.gone[i]) live.push(i); st.gone[live[live.length - 1]] = 1; take--; }
-        else { setTimeout(step, 900); return; }
+        else { if (window.__pv === scr) STAGE.whenQuiet(step, 900); return; }   /* the next line waits until this one is said (COORD proof) */
         STAGE.tone([[520 + st.n * 25, .05, .08, 'triangle']]); PV.scenePieces(it, st); setTimeout(one, 420); };
       setTimeout(one, 700);
     };
     if (it.tap) PV.next('Show me', function () { $('#nav').innerHTML = ''; step(); });
-    else { $('#nav').innerHTML = ''; setTimeout(step, 600); }
+    else { $('#nav').innerHTML = ''; STAGE.whenQuiet(step, 600); }
   };
   /* a coordinate grid drawn over the scene picture (seat M2, g6-math quad7: the fair yard from above). o = { box: [x0, y0, x1, y1] in % of the
      scene (where the lines from min to max sit), min, max, pts: [[x, y, label]], pins: [[x, y, src]] (pictures standing on points),
@@ -604,6 +652,7 @@
     PV._hint = (!quiet && it.hint && typeof it.hint === 'string') ? { text: it.hint, open: !it.hintBtn } : null;
     var head = (extra && extra.head) || '';
     var finish = function (ok, ans, el, why) {
+      if (ok && typeof it.onRight === 'function') it.onRight(ans);   /* a lesson keeps what he made right (L23-G3 dec3: the prices he wrote go on the board) */
       if (quiet) { done(ok, it, ans); return; }
       if (ok) { STAGE.right(el, { what: it.what }); PV.cheer(STAGE.cheerLine || 'Yes!', it.pay || ''); PV.lock(); PV.next('Next', function () { done(true, it, ans); }); }
       else {
@@ -838,8 +887,8 @@
       if (it.rounds) { var pe = document.getElementById('pile'); pe.style.cursor = 'pointer'; pe.setAttribute('role', 'button');
         pe.onclick = function () { if (pile < it.k) { PV.info(pile ? 'Not enough for every plate.' : 'The pile is empty.'); return; }
           pile -= it.k; for (var q0 = 0; q0 < it.k; q0++) pl[q0]++; STAGE.tone([[520 + pl[0] * 30, .05, .08, 'triangle']]); drawD(); }; }
-      $('#dlk').onclick = function () { if (pile && !(it.rem && pile < it.k)) { PV.info(it.rem ? 'Keep dealing while every plate can get one.' : 'Deal them all out first.'); return; } var fair = pl.every(function (v) { return v === pl[0]; });
-        finish(fair && pl[0] === it.ans, pl.slice(), $('#dlk'), it.why); };
+      $('#dlk').onclick = function () { if (pile && !it.rounds && !(it.rem && pile < it.k)) { PV.info(it.rem ? 'Keep dealing while every plate can get one.' : 'Deal them all out first.'); return; } var fair = pl.every(function (v) { return v === pl[0]; });
+        finish(fair && pl[0] === it.ans && (!it.rounds || pile < it.k), pl.slice(), $('#dlk'), it.why); };
       drawD(); return;
     }
     if (it.kind === 'round') {   /* rounding: put it.v on the line (tap its tick), then tap the nearer end; it.st = tick step (1 or 10), it.lo..it.lo+10*st; it.nop = the dot is already placed */
@@ -912,7 +961,7 @@
         if (it.mode === 'shade') h += '<div class="fldot" style="left:' + fpos(it.a) + '%"></div>';
         if (it.home) h += '<span class="flend l">' + it.home[0] + '</span><span class="flend r">' + it.home[1] + '</span>';
         $('#fl').innerHTML = h;
-        if (!quiet) $('#rl').innerHTML = it.mode === 'place' ? 'Count the jumps. Tap the mark.' : (n ? n + ' jumps: ' + n + '/' + it.d : 'Shade each jump from 0 to the dot.');
+        if (!quiet) $('#rl').innerHTML = it.mode === 'place' ? 'Count the jumps. Tap the mark.' : (n ? n + (n === 1 ? ' jump: ' : ' jumps: ') + n + '/' + it.d : 'Shade each jump from 0 to the dot.');
         $$('#fl [data-fs]').forEach(function (b) { b.onclick = function () { var k = +b.dataset.fs; fsh[k] = !fsh[k]; STAGE.tone([[500 + k * 40, .03, .05, 'sine']]); drawF(); }; });
         $$('#fl [data-fm]').forEach(function (b) { b.onclick = function () { var v = +b.dataset.fm; it.res = v === it.a ? '' : 'That mark is ' + v + '/' + it.d + '. We need ' + it.a + '/' + it.d + '.'; b.classList.add('pick'); finish(v === it.a, v, b, it.why); }; });
       };
@@ -1239,7 +1288,7 @@
           finish(okS, got, e.currentTarget, it.why); };
       };
       onSc = it.at ? $('#pvspots') : null; if (onSc && $('#pvsc')) $('#pvsc').classList.add('asking'); if (onSc && $('#spw')) $('#spw').parentNode.classList.add('pv-sponsc');   /* boxes are on the scene: a smaller clue picture and tiles keep Check on the screen (review 2026-12-20) */   /* after PV.show: the scene of THIS screen */
-      drawSp(); setTimeout(function () { STAGE.speak(hear); }, 450); return;
+      drawSp(); STAGE.whenQuiet(function () { STAGE.speak(hear); }, 450); return;   /* the word comes after the instruction is said (COORD proof) */
     }
     if (it.kind === 'sort') {   /* WORD STUDY: sort word cards into piles. Tap a card, then its pile (tap a card in a pile to take it back); Check when every card is in a pile.
          it.bins = pile names; it.cards = [[word, pile index], ...]. No right or wrong shows until Check. */
@@ -1423,23 +1472,6 @@
     /* PV.workOn(it, sel) (G4-FIX 2026-12-22, check S1): it.on = [x0, y0, x1, y1] in % of the scene picture (the order sheet, the packing
        list): the written work (sel: the long division, the two rows, the answer line) moves onto that place in the picture, shrunk to fit;
        the keypad and the step line stay in the task card. Under 700 px the work stays in the card (too small to read on a phone). */
-    /* Never too small to read (fresh review 2026-12-22): the work keeps a size of at least PV.ON_MIN px per digit. When it would shrink below
-       that, its place grows around its middle (up to the whole picture); when even the whole picture is too small, that item's work stays in
-       the task card for the rest of the item (it._offScene). A ResizeObserver refits it as rows are added (the total of the two rows). */
-    PV.ON_MIN = 20;
-    PV.workOn = function (it, sel) { var host = $('#pvspots'), el = $('#w ' + sel); if (!it.on || it._offScene || !host || !el || window.innerWidth < 700) return;
-      var b = it.on, home = el.parentNode, next = el.nextSibling;
-      host.innerHTML = '<div class="pv-onwork" style="left:' + b[0] + '%;top:' + b[1] + '%;width:' + (b[2] - b[0]) + '%;height:' + (b[3] - b[1]) + '%"><div class="pv-onin"></div></div>';
-      var box = $('#pvspots .pv-onwork'), inn = $('#pvspots .pv-onin'); inn.appendChild(el); if ($('#pvsc')) $('#pvsc').classList.add('asking');
-      var fs = parseFloat(getComputedStyle(el).fontSize) || 30, minK = Math.min(1, PV.ON_MIN / fs);
-      var fit = function () { if (!box.isConnected) return; var W = host.clientWidth, H = host.clientHeight, w = inn.offsetWidth + 6, h = inn.offsetHeight + 6, bw = W * (b[2] - b[0]) / 100, bh = H * (b[3] - b[1]) / 100,
-          k = Math.min(1, bw / w, bh / h);
-        if (k < minK) { var nw = Math.max(bw, w * minK), nh = Math.max(bh, h * minK);
-          if (nw > W || nh > H) { it._offScene = true; if (ro) ro.disconnect(); home.insertBefore(el, next && next.parentNode === home ? next : null); host.innerHTML = ''; if ($('#pvsc')) $('#pvsc').classList.remove('asking'); return; }
-          var cx = W * (b[0] + b[2]) / 200, cy = H * (b[1] + b[3]) / 200, l = Math.min(Math.max(0, cx - nw / 2), W - nw), t = Math.min(Math.max(0, cy - nh / 2), H - nh);
-          box.style.left = l + 'px'; box.style.top = t + 'px'; box.style.width = nw + 'px'; box.style.height = nh + 'px'; k = Math.min(1, nw / w, nh / h); }
-        inn.style.transform = 'translate(-50%, -50%) scale(' + k.toFixed(3) + ')'; };
-      var ro = window.ResizeObserver ? new ResizeObserver(fit) : null; if (ro) ro.observe(inn); fit(); };
     if (it.kind === 'mcol') {   /* MULTIPLY IN COLUMNS (Grade 4): it.a (2-4 digits) × it.b (1 digit). From the ones: he types the column's total, the digit times b plus what was
          carried (7 × 6 = 42: writes 2, carries 4); the last column writes its whole total. it._steps = the totals, for the test and the why. */
       var mD = String(it.a).split('').map(Number), mL = mD.length, mc = 0, mw = [], mcar = [], mk = mL - 1, mbuf = '', mbad = false;
@@ -1776,7 +1808,9 @@
      it again (PV.reteach) and gives set C. The game opens only after a pass. */
   PV.check = function (sc, makeSet, done) {
     var mk0 = makeSet; makeSet = function () { var set, t = 0, J = function (x) { return JSON.stringify(x); };   /* never the same question twice in a row */
-      do { set = mk0(); t++; } while (t < 12 && set.some(function (x, i) { return i && J(x) === J(set[i - 1]); })); return set; };
+      /* and a new set never repeats a question of the set he just did (L23-VER 2026-12-22: len1's set B opened with set A's last question) */
+      do { set = mk0(); t++; } while (t < 12 && set.some(function (x, i) { return i && J(x) === J(set[i - 1]) || last.indexOf(J(x)) >= 0; })); last = set.map(J); return set; };
+    var last = [];
     var run = function (set, which) {
       var i = 0, res = [];
       var one = function () {

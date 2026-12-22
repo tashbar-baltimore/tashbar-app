@@ -29,9 +29,21 @@ line plot. Engine (pv.js): PV.workOn at module level and takes an element; expr 
 M5-VERIFY ufr6 mfr6 dfr6: MISTAKES 0 found.
 
 ## Next step
-1. Robot results for the 10 (runs started 12-22; scratch playM1/playM2): fix any fail, then merge with audit.py and ledger.js --play,
-   passes.py, ledger.js; also the 3 VERIFY (ufr6 mfr6 dfr6) robot run.
-2. A fresh review of the 10 Grade 5 lessons (not the builder), then fixes; a person look at 1366 and 390 (DONE needs it).
+Done 12-22 06:02 UTC: robot on all 13 Grade 5 lessons, 0 fails; all 13 at VERIFY (look). ufr6: the robot's wrong path asked for 25 parts
+(cap 24) -> stops one short.
+Fresh review 1 (docs/v2-gallery/reviews/l68-rest-g5.json): pv6a div6a vol6 pass; 7 failed. Fixed 12-22 06:10-06:16 UTC:
+- pv.js had TWO PV.workOn (a merge put a copy inside PV.ask; after any pad question every element call threw): one copy now, at module
+  level, selector or element, with the 20 px rule (this hit ord6, eq6 blocker, expr6; any lesson calling workOn with an element).
+- expr6 slip: canon() compares expression trees (+, × may swap); unbalanced brackets fail. Was accepting wrong orders.
+- Phone: mdec6 tag fills the lower picture (gaps 24x50); conv6 slip fills the picture (X 34x23); cgrid6 grid in the card under 700 px.
+- conv6 count: tap the screws of one length, then write how many eighths long end to end. mul6: practice as hall story jobs.
+1. Robot on all 13 at 6abc8c0b3 (scratch playA/playB) -> merge audit + play.
+2. Fresh review 2 of the 7 (writes docs/v2-gallery/reviews/l68-rest-g5-2.json) -> fix must-fixes, commit both review files.
+3. Open should-fix: expr6 boxes act up to 8 taps / 6 buttons; div6a 1-digit quotients only, check gives a free retry; mdec6 L3 2 acts
+   in 6; vol6/mdec6 mixed review "Flip, then multiply."; ord6 story lines 9-12 words; big-moment keypad below 768 px.
+
+## GR6-M3C (grammar g6-4 5 9 10 13 20, claimed 06:04 UTC)
+mistakes.js 0 found on all 6 on current files (fixed by a shared change elsewhere); their baseline lines removed. Next: robot on the 6.
 
 ## Open (should-fix from the review, not blocking)
 fn9: dots already on the chart let him continue a row without the rule (A.table, A.term). solve9: rolls one tap at a time; panels
