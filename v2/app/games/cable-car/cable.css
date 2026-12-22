@@ -271,3 +271,7 @@ body.st{background:#1d2a3d;overflow:hidden}
 }
 .cc-pan img+img{margin-left:-8%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 16%);mask-image:linear-gradient(90deg,transparent,#000 16%)}
 .cc-pan img:first-child{width:54%}
+@media (max-width:700px){
+  .cc-rideroot:not(.carded) .cc-rlabel{display:block;left:16px;right:16px;top:330px;max-width:none;font-size:18px;text-align:center}
+  .cc-rideroot.go1:not(.carded) .cc-hang{top:130px;right:auto;left:50%;height:190px;transform:translateX(-50%)}
+}

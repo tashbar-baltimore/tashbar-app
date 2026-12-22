@@ -110,3 +110,14 @@ immersive and replayable: fast movement, academic decisions, humor, suspense, ag
 - Checks: `node v2/tests/cable-car.js` 5 ok, 0 fails (new 2d: watch by keyboard, compare in two steps, the ride's job and arrival, bubble
   off the card); `node docs/v2-all/program/game-mistakes.js cable-car` 540 items clean. Looked at 1366x768 and 390x844: the ride (gust, label,
   car), compare step 1 and step 2 (the strip), a bubble, the arrival. Simulated only; no Chromebook FPS yet (DOM + CSS transforms only, no 3D).
+- **Fresh review 4** (`docs/v2-all/reviews/cable-car-rev4.json`, a fresh agent, commit aaa91f062): 1-11 = 4 4 4 4 4 4 4 3 3 4 4; words 3; feel 4;
+  pairs time3 4, unit3 4, unit5 4; **0 wrong answers in 112,000 jobs** (plus every compare's first step). Up from rev3: 5, 7, 10.
+  FIXED after it: compare step 2 miss says the strip's numbers ("3,000 milliliters is more than 2,750. Tap >."); "Nine in a row" only at 9
+  (later: lines with no count); the finale's last job says "The doors are open..." and the finale's last stretch has its own cue; no
+  "The car is coming!" banner over the jar, bubble or miss bar (the red tag and Rebbe say it); compare step 1 said in full words, two-part
+  minutes in 5s; on a phone the ride's event (car big, the label) shows for about 2 s before the job card.
+- **Still under 4 (next, in order):** 8 progress he keeps (a keepsake per stop on the map; a trip clock toward 6:45), 9 Rebbe's recorded
+  voice (waits on the voices, HOS QUESTION in GAME-MEAS-2), words 3 (break up the run of "big to small" at The Farm; hide "then add N"
+  until the first miss), the 56-minute jobs (lesson max 55). Then a person look at 1366 and phone, and a real Chromebook frame rate.
+- Playable (board, rebuilt from claude/v2-all every half hour): https://tashbar-learning-v2--board-att1d7su.web.app/games/cable-car/index.html?skill=MATH.MEAS.L04.07&lv=T1,T2,T3&from=lesson
+  (units: `?skill=MATH.MEAS.L05.01&lv=U1,U2&from=lesson`, two-part: `?skill=MATH.MEAS.L05.02&lv=U3,U4,U5&from=lesson`).

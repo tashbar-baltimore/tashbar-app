@@ -196,8 +196,9 @@
     if (cur.surprise) { S.banner('<b>The watch stopped!</b>'); K.sound('game-sfx-soft-miss', 0.4); }
     if (!R.ride && l.jobs - R.done <= RUSH && !R.rush) {   /* the last stretch of every stop: the car is coming (no timer: it comes one step a right answer) */
       R.rush = true; document.querySelector('.cc-root').classList.add('rush'); redrawTrail();
-      if (!l.boss) { S.banner('<b>The car is coming!</b>'); K.music.play('game-music-boss'); K.sound('game-sfx-glide', 0.5); bubble(pickLine('rush')); }
-      else if (l.jobs - R.done === 1) { K.sound('game-sfx-glide', 0.5); bubble(pickLine('doors')); } }   /* the finale's last job: the doors are open (no banner over the job) */
+      if (!l.boss) { K.music.play('game-music-boss'); K.sound('game-sfx-glide', 0.5); bubble(pickLine('rush')); }   /* rev4: the red tag and Rebbe say it; no banner over the jar or the bubble */
+      else bubble('The last car is in sight. Three more jobs!'); }
+    if (!R.ride && l.boss && l.jobs - R.done === 1) { K.sound('game-sfx-glide', 0.5); bubble(pickLine('doors')); }   /* the finale's last job: the doors are open */
     var svg = $('.cc-card .cc-watch');
     if (cur.kind === 'set' || cur.kind === 'later') {
       var st = tot(cur.sh, cur.sm); watch = wire(svg, st, cur.kind === 'later' ? function () { arc(svg, st, st + watch.u); } : null, cur.kind === 'later');
@@ -226,6 +227,8 @@
 
   function answer(v, el) {
     armed = false; var j = B.judge(job(), v), quick = (Date.now() - R.tJob) / 1000 < (cur.kind === 'set' || cur.kind === 'later' || cur.kind === 'long' ? ZOOMW : ZOOM);
+    if (!j.ok && cur.kind === 'cmp' && cur.step === 2) { var ux = B.U[cur.u][3];   /* rev4: the strip already has both in the small unit */
+      j.why = cur.ans === '=' ? 'They are the same: ' + B.fmt(cur.a) + ' ' + ux + '. Tap =.' : B.fmt(cur.a) + ' ' + ux + ' is ' + (cur.ans === '>' ? 'more' : 'less') + ' than ' + B.fmt(cur.b) + '. Tap ' + cur.ans + '.'; }
     if (j.ok && cur.step === 1) {   /* the first step of a compare: the table fills in, then both amounts go on the strip */
       K.sound('game-sfx-crystal', 0.5); var c1 = $('.cc-cell'); if (c1) { c1.textContent = B.fmt(+cur.conv.ans); c1.className = 'cc-cell ok'; } proof(cur.conv); setTimeout(step2, 1500); return; }
     if (j.ok) {
@@ -237,7 +240,7 @@
       var wk = $('.cc-walk'); if (wk) { wk.classList.remove('hop'); void wk.offsetWidth; wk.classList.add('hop'); }
       /* rev3 5: the scene pushes in a little on every right answer; on every 3 in a row the Rebbe and the boys cheer */
       var rt = $('.cc-root'); if (rt) { rt.classList.remove('kick'); void rt.offsetWidth; rt.classList.add('kick'); }
-      if (S.streak && S.streak % 3 === 0) { pose('cheer'); bubble(pickLine(S.streak >= 9 ? 'nine' : S.streak >= 6 ? 'six' : 'three')); if (wk) wk.classList.add('cheer'); K.sound('game-sfx-sparkle', 0.5); setTimeout(function () { var w2 = $('.cc-walk'); if (w2) w2.classList.remove('cheer'); }, 900); }   /* rev2 6: the boys jump on a right answer */
+      if (S.streak && S.streak % 3 === 0) { pose('cheer'); bubble(pickLine(S.streak === 9 ? 'nine' : S.streak === 6 ? 'six' : S.streak === 3 ? 'three' : 'more')); if (wk) wk.classList.add('cheer'); K.sound('game-sfx-sparkle', 0.5); setTimeout(function () { var w2 = $('.cc-walk'); if (w2) w2.classList.remove('cheer'); }, 900); }   /* rev2 6: the boys jump on a right answer */
       if (first && quick) zoom();
       var shown = proof(cur);
       setTimeout(next, shown ? 2000 : first && quick ? 1300 : 900);   /* G-CABLE: quicker on to the next job */
@@ -315,6 +318,7 @@
     three: ['Three in a row! My watch is impressed.', 'Three right. We are ahead of time!', 'Three! Keep that pace.'],
     six: ['Six in a row! At this pace we will be early.', 'Six! Early? That never happens on a trip!', 'Six right. The car driver will be surprised.'],
     nine: ['Nine in a row! Maybe you should keep the watch.', 'Nine! I will tell your parents about this.', 'Nine right. A real trip leader!'],
+    more: ['Still going! Every job right.', 'What a run. Keep it up!', 'The whole bunk is watching you work.'],
     rush: ['Here comes the car! Everyone hold your bags.', 'The car is coming. Nobody leave a sandwich behind!', 'I hear the cable. The car is close!'],
     doors: ['The doors are open. One more job and we ride!', 'Last job, then everyone in!']
   };
@@ -348,7 +352,8 @@
       if (!R || R.ride === null || !$('.cc-rideroot')) return; root.classList.add('ev-' + ev.cls); var tb = $('.cc-rideroot .cc-trail'); if (tb) { tb.classList.add('alert'); tb.innerHTML = '<b>' + esc(ev.banner) + '</b>'; }   /* on the scene, never over the job */
       root.insertAdjacentHTML('beforeend', '<div class="cc-rlabel" role="status">' + esc(ev.lead) + '</div>');
       K.sound(ev.cls === 'gust' ? 'game-sfx-wind' : 'game-sfx-soft-miss', 0.5); pose('think');
-      setTimeout(function () { bubble(ev.line); next(); }, calm ? 200 : 900);
+      var phone = matchMedia('(max-width:700px)').matches;
+      setTimeout(function () { bubble(ev.line); root.classList.add('carded'); next(); }, calm ? 200 : phone ? 1800 : 900);
     }, calm ? 400 : 2300);
   }
   function rideOn() {
