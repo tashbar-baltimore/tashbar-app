@@ -21,8 +21,8 @@ Seat G5-TAIL, session_018i8rBwim55m2qdX1ffV1cc. Works straight on `claude/v2-all
 | g5-66 | GRAM.L05.53 | a phrase that tells which one | B5 | Switch Yard WP5 | 3 | clean | 0 | 0 |
 | g5-67 | GRAM.L05.54 | a phrase that tells where, when or how | B2 | Switch Yard WH5 | 3 | clean | 0 | 0 |
 | g5-68 | GRAM.L05.55 | me, him, us, them after with, to, for | B1 | Switch Yard PN5 | 3 | clean | 0 | 0 |
-Who's right follows plan 3L4 (55 A, 56 Y, 57 B, 58 T ... 68 Y; big = next, check = the one after). Robot: 55-59 FAILS 0; 60-68 in `scratchpad rob.out` (copy results here). `game-mistakes.js switch-yard` 206 levels clean.
-Review: `docs/v2-gallery/reviews/grammar-g5-tail-55-68-fresh1.json` (fresh agent, running 2026-12-22). Earlier fixes found by review 2: highlight indices count punctuation as tokens (fixed in 26, 27, 30-33, 55-58).
+Who's right follows plan 3L4 (55 A, 56 Y, 57 B, 58 T ... 68 Y; big = next, check = the one after). Robot after the review fixes: 55-68 all FAILS 0 (Done 1366 3 stars, 390 with misses 2 stars); `v2/tests/case.js` FAILS 0. `game-mistakes.js switch-yard` 206 levels clean.
+Review 1: `docs/v2-gallery/reviews/grammar-g5-tail-55-68-fresh1.json`: 5 Fix first (55, 58, 63, 64, 67: right sentences a build marked wrong; 62: cannot -> can't taught wrong). All fixed (alt orders, cannot rule, than Nosson, Zeidy, highlights, game rows CB5 17, NW5 3/14, AC5 13, DN5 18, PN5); 65's big moment now builds two lines. Second read of every fixed row (19, 21, 25, 52-55, 58, 62-65, 67): `grammar-g5-tail-fixed-second-read.json` (running). Earlier fixes found by review 2: highlight indices count punctuation as tokens (fixed in 26, 27, 30-33, 55-58).
 
 ## Rows 24-28 (built by G5-TAIL from GR-B's plan rows)
 | Row | Code | Skill | Book | Switch Yard | gr-check | tworight | mistakes | robot |
