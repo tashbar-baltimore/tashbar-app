@@ -1085,14 +1085,9 @@
   "sn": "Reading comprehension",
   "g": "5",
   "m": "VERIFY (look)",
-  "n": 13,
+  "n": 8,
   "ids": [
    "reading/r5-2",
-   "reading/r5-3",
-   "reading/r5-4",
-   "reading/r5-5",
-   "reading/r5-6",
-   "reading/r5-7",
    "reading/t0004",
    "reading/t0012",
    "reading/t0019",
@@ -1122,24 +1117,6 @@
   ],
   "owner": "WS1-CONNEC",
   "rev": "WS4",
-  "due": "2026-12-27"
- },
- {
-  "id": "RD6-VERIFY-RD-CORE",
-  "sn": "Reading comprehension",
-  "g": "6",
-  "m": "VERIFY (look)",
-  "n": 6,
-  "ids": [
-   "reading/r6-1",
-   "reading/r6-2",
-   "reading/r6-3",
-   "reading/r6-4",
-   "reading/r6-5",
-   "reading/r6-6"
-  ],
-  "owner": "RD-CORE",
-  "rev": "RD-FIX",
   "due": "2026-12-27"
  },
  {
