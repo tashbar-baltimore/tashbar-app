@@ -4031,7 +4031,9 @@
  },
  "g5-math/dfr6": {
   "exceptions": [],
-  "fails": [],
+  "fails": [
+   "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/l45-g5frac-fresh.json: lowest score 2"
+  ],
   "meets": [
    "a hook",
    "review of an earlier lesson",
@@ -4041,10 +4043,10 @@
    "check, no hints, new set on a fail",
    "something that grows",
    "pictures only from the art library",
-   "a picture on every screen",
-   "independent review, no score below 3"
+   "a picture on every screen"
   ],
-  "ok": true
+  "ok": false,
+  "src": "a07aba81a8"
  },
  "g5-math/div6a": {
   "exceptions": [],
@@ -4162,7 +4164,8 @@
    "a picture on every screen",
    "independent review, no score below 3"
   ],
-  "ok": true
+  "ok": true,
+  "src": "b939ea844e"
  },
  "g5-math/mul6": {
   "exceptions": [],
@@ -4245,7 +4248,8 @@
    "a picture on every screen",
    "independent review, no score below 3"
   ],
-  "ok": true
+  "ok": true,
+  "src": "0b98256db5"
  },
  "g5-math/vol6": {
   "exceptions": [],
