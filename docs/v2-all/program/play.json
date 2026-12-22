@@ -107,7 +107,7 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "aead7d703",
+   "commit": "cc28b3288",
    "date": "2026-12-22"
   },
   "g8-math/tran9": {
@@ -3429,7 +3429,7 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "aead7d703",
+   "commit": "cc28b3288",
    "date": "2026-12-22"
   },
   "g7-math/story8": {
@@ -5046,7 +5046,7 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "aead7d703",
+   "commit": "cc28b3288",
    "date": "2026-12-22"
   },
   "g8-math/pyth9": {
