@@ -149,9 +149,10 @@ WSU({
 ]
 ],
 [
-"need",
+"room",
 [
-"seaweed"
+"mushroom",
+"bedroom"
 ],
 [
 "peanut",
