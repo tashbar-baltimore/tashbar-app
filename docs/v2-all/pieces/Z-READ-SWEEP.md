@@ -1,0 +1,51 @@
+# Z-READ: Grades 7-8 reading swept against the r7-2 faults (MONDAY START HERE, section 3)
+
+Seat Z-READ, session_013qbMrd6GWMK5zRbBXM4Kb7, claimed 2026-12-22 06:06 UTC, lock `claude/claim-z-read`.
+Meir's r7-2 faults: **F1** thin, disconnected teaching against 40+ questions; **F2** low-value taps or choices (copy the words, absurd decoys);
+**F3** the check reuses the taught story; **F4** a "he" a weak reader cannot pin to one person; **F5** a question the text does not answer, or a key it does not support.
+r7-2 itself is RD-BUILD-78's (not touched here). A robot pass alone clears nothing: each rebuilt lesson still needs a fresh review and a person look.
+
+## Engine lessons r7-*, r8-* (RD-BUILD-78's build, 12-22 03:00-03:32): all MAJOR, same template as r7-2
+All 9 had F1 (3 teaching cards against about 48 items: 7+7+6 practice pool at 5 a level, big moment, oops, mixed, 12-item check),
+F3 (the check drew on the same CH[] story), and copy taps ("Where was the shul moving? Tap 2 words").
+**Fix (Z-READ):** each is rebuilt in the short shape (TEACH-PRACTICE-DEEPEN 1b, a game follows: `short: true`, like r5-3):
+warm-up, ONE teaching walk through the story in its order (Watch me then Together for each step), a short try of 6, and the
+check on a NEW story or passage (CK/CP), never the taught one; copy taps replaced with taps and sorts that are the skill;
+every REV-RD78 MUST/SHOULD (`docs/v2-gallery/reviews/rd78-fresh.json`) folded in. The test list (`v2/tests/g2-math-pv.js`) is
+moved to the short shape for each one (minPaid 9, product 0, as r5-3).
+
+| Lesson | Faults found | Status |
+|---|---|---|
+| r7-1 port means carry | F1, F3, F2 (copy taps), REV MUST "which way" | REBUILT 3b27200b3: mistakes 0, robot Done 1366 + 390, audit all but the review; looked at teach and check screens at both sizes |
+| r7-3 read a play | F1, F3, F2 (copy taps, "Who is NOT in the play?"), F5 (Avi "tossed a Siddur" is from another lesson's story) | REBUILT: mistakes 0, robot Done 1366 + 390 |
+| r7-4 summarize a chapter | F1, F3 | next |
+| r7-5 ask your own questions | F1, F3, F5 (REV MUST: "reached into his coat for rolls") | next |
+| r8-1 theme across a long story | F1, F3, REV MUST | next |
+| r8-2 explain a quote | F1, F3, F5 (the quote is never placed in the story) | next |
+| r8-3 history through a novel | F1, F3, F5 (false sort card; "the king" not in the box) | next |
+| r8-4 nonfiction and story | F1, F3 | next |
+| r8-5 check-round skills | F1, F3, F5 (REV MUST: "written in order" keyed but not in the passage) | next |
+
+## Review Room pages, Grades 7-8 (t pages; made from `review-room/lessons/T-00NN.json` by rr2stage.js: fix the JSON, never the t page)
+Swept 2026-12-22 (every answer worked from its passage). **No wrong keys. F3 is clean in all 14** (every case and check is a new passage).
+Teaching is one running story or article per lesson (not disconnected), with a tip and a watch scene against 18-31 asks (twins included).
+Shared pattern: some wrong choices are absurd or use absolutes (always, never, really), so they fall without reading.
+
+| Page | Verdict | Exact items to fix |
+|---|---|---|
+| t0005 | MINOR | s8 decoy "Tatty's argument finally won her over" is partly supported: use one the text rules out; check Q3 stem reword ("He kept a seat free for weeks because he was once new.") |
+| t0008 | MINOR | s2 answer guessable from "always" in the wrong choice; case Q2 key lifted from the tip, decoy "Cards never charge interest to anyone" absurd |
+| t0014 | MINOR | F4 s5 "the two men", "Kenny" never introduced; F4 s6 "Inside" with no drawer; F4 check: say "his brother Chaim"; absurd theme decoys (s11, case Q2) |
+| t0015 | MINOR | s8 "fair, objective summary": option 1 is also objective, twin option 2 says "drives" (text: "brought"); s9 and case: two "luck" choices, odd one out is the key; check story repeats t0005's wallet plot |
+| t0021 | MINOR | check Q4 (why a bell, not the lights) not stated, and "Zeidy had taught him" also supported; Q2 = Q4; s6 says rain at noon, s3 says snow at lunch; absurd "sledding" decoys |
+| t0022 | MINOR | F5 s6 key "jealous about the front page": Eli's story is already on it; use "he treats a wish as proof" |
+| t0028 | MINOR | F5 s7 "where Nachum had put it down" should be Shuey; F4 s6 untagged "He's angry at something." and three he/him; check: Q1 = Q2, copy-the-sentence |
+| t0029 | MINOR (near clean) | check Q1 and Q2 the same question; absurd decoys |
+| t0035 | MINOR | s5 option 3 also partly in section 2; check Q1 option 2 is literally in paragraph 1 |
+| t0036 | MINOR (near clean) | case Q1/Q2 eliminate each other (each one's decoys are the other's key) |
+| t0042 | MINOR | s7 decoy 3 is a true description of both texts; s5 accepts 6 proof lines |
+| t0043 | MINOR | case Q1 and check solvable by "all/every/always" alone; check Q2, Q3 trivial |
+| t0049 | **MAJOR (check and case only)** | check is 3 sentences, 4 elimination questions (Q3 = Q4); case the same: replace with a real passage whose questions need a quote |
+| t0050 | MINOR | s9-s11 switch to another skill, s11 has no question; case Q1 reuses the taught allusion; check Q1 copies the demo |
+
+Owner of the Review Room JSON fixes: RD-CORE / RD-FIX (the t pages' reviewers). Z-READ takes them after the 9 engine lessons if no one has.
