@@ -78,14 +78,13 @@
    "date": "2026-12-22"
   },
   "g7-math/circ8": {
-   "both": true,
+   "both": false,
    "sizes": [
-    "1366",
-    "390"
+    "1366"
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "4cb080fe1",
+   "commit": "978831bdb",
    "date": "2026-12-22"
   },
   "g8-math/line9": {
@@ -1728,14 +1727,13 @@
    "date": "2026-12-22"
   },
   "g7-math/geo8": {
-   "both": true,
+   "both": false,
    "sizes": [
-    "1366",
-    "390"
+    "1366"
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "4cb080fe1",
+   "commit": "978831bdb",
    "date": "2026-12-22"
   },
   "g8-math/solve9": {
