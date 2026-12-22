@@ -555,6 +555,50 @@
       "hint": "Add up the feelings of the words. Then read what Moshe says about the day."
      }
     }
+   ],
+   "more": [
+    {
+     "text": "Wind howled around the house. Pinchas pulled his blanket up to his chin. Thunder crashed, and the windows rattled. “I want this storm to be over,” he whispered.",
+     "pic": "lightning",
+     "alt": "Bright lightning bolts flashing from a dark cloud at night.",
+     "asks": [
+      {
+       "q": "Why does the writer say the wind howled, not blew?",
+       "choices": [
+        "It was wild and scary, and Pinchas was afraid.",
+        "It was the loudest sound, louder than the thunder.",
+        "It blew softly, so Pinchas could sleep."
+       ],
+       "answer": "It was wild and scary, and Pinchas was afraid.",
+       "proof": [
+        "Pinchas pulled his blanket up to his chin.",
+        "I want this storm to be over,"
+       ],
+       "pickHint": "What howls? Something wild. Read what Pinchas did next.",
+       "hint": "Tap what Pinchas did when the wind howled.",
+       "slot": "scream",
+       "icon": "what",
+       "label": "screamed:"
+      },
+      {
+       "q": "What tone do howled, crashed and rattled set?",
+       "choices": [
+        "Scary and tense: the storm frightens him.",
+        "Gloomy but peaceful: Pinchas is snug in bed.",
+        "Happy and loud: a party fills the house."
+       ],
+       "answer": "Scary and tense: the storm frightens him.",
+       "proof": [
+        "I want this storm to be over,"
+       ],
+       "pickHint": "Add up the three feelings. Then read what Pinchas says.",
+       "hint": "Tap what Pinchas says.",
+       "slot": "tone",
+       "icon": "glass",
+       "label": "tone:"
+      }
+     ]
+    }
    ]
   },
   {
@@ -849,6 +893,14 @@
    },
    {
     "q": "How does the tone of the volcano article change? Say it with proof.",
+    "ok": "yes"
+   },
+   {
+    "q": "Why does the writer say the wind howled, not blew?",
+    "ok": "yes"
+   },
+   {
+    "q": "What tone do howled, crashed and rattled set?",
     "ok": "yes"
    }
   ],

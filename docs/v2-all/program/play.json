@@ -514,8 +514,8 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "dca802540",
-   "date": "2026-12-21"
+   "commit": "7eb4f1d1c",
+   "date": "2026-12-22"
   },
   "g6-math/expr7": {
    "both": true,
@@ -2153,8 +2153,8 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "dca802540",
-   "date": "2026-12-21"
+   "commit": "bceda5252",
+   "date": "2026-12-22"
   },
   "g3-math/time3": {
    "both": true,
@@ -5090,8 +5090,8 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "dca802540",
-   "date": "2026-12-21"
+   "commit": "7d192aed0",
+   "date": "2026-12-22"
   },
   "g7-math/eq8": {
    "both": true,

@@ -35,7 +35,7 @@
   var S = [], box = { stars: 1 };
   S.push({ id: 'hook', sec: 'warm', label: 'New seforim', run: function (sc) {
     PV.show(sc, STAGE.say('New <em>seforim</em> for the yeshiva!') + '<div class="scene"><img src="' + PIC.scene + '" alt="' + PIC.alt + '"><div class="side">' +
-      '<p>A box of 96 chumashim comes.</p><p>4 classes share them the same.</p><p>How many for each class?</p></div></div>');
+      '<p>A box of 96 chumashim comes.</p><p>4 classes each get the same number.</p><p>How many for each class?</p></div></div>');
     PV.next('Let\'s see');
   } });
   S.push({ id: 'hookb', sec: 'warm', label: 'New seforim', run: function (sc) {

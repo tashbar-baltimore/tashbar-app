@@ -514,6 +514,49 @@
       "hint": "Look for like or as in that line."
      }
     }
+   ],
+   "more": [
+    {
+     "text": "In June, the classroom was an oven. Every boy fanned his face with a paper. At recess, Chaim drank water as cold as snow.",
+     "pic": "empty-classroom-desks",
+     "alt": "An empty classroom with rows of desks and chairs facing the board.",
+     "asks": [
+      {
+       "q": "The classroom was an oven. What does that mean?",
+       "choices": [
+        "very hot",
+        "full of food",
+        "cold and dark"
+       ],
+       "answer": "very hot",
+       "proof": [
+        "Every boy fanned his face with a paper."
+       ],
+       "pickHint": "Can a room be an oven? What do boys do when they are hot? Read the next line.",
+       "hint": "Tap what every boy did.",
+       "slot": "jelly",
+       "icon": "what",
+       "label": "legs were jelly:"
+      },
+      {
+       "q": "Which kind of picture words is as cold as snow?",
+       "choices": [
+        "a simile",
+        "a metaphor",
+        "plain words"
+       ],
+       "answer": "a simile",
+       "proof": [
+        "as cold as snow."
+       ],
+       "pickHint": "Look for like or as.",
+       "hint": "Tap the words that compare the water to something.",
+       "slot": "kind",
+       "icon": "glass",
+       "label": "as cold as ice:"
+      }
+     ]
+    }
    ]
   },
   {
@@ -801,6 +844,14 @@
    },
    {
     "q": "As fast as a race car. What does it tell you?",
+    "ok": "yes"
+   },
+   {
+    "q": "The classroom was an oven. What does that mean?",
+    "ok": "yes"
+   },
+   {
+    "q": "Which kind of picture words is as cold as snow?",
     "ok": "yes"
    }
   ],

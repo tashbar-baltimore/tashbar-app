@@ -556,6 +556,56 @@ RDR(Object.assign({ code: 'RDG.RR0044.L02', game: { game: 'word-tower', skill: '
       "hint": "Find where the shell fit. Is that a big spot?"
      }
     }
+   ],
+   "more": [
+    {
+     "text": "The yard was bright. But the shed was dim. Yonah saw a tiny ant. It was smaller than a crumb!",
+     "pic": "/pics/kabc-pic-ant.webp",
+     "alt": "A black ant seen from the side, with six legs and two feelers.",
+     "asks": [
+      {
+       "q": "What does dim mean?",
+       "choices": [
+        "a bit dark",
+        "bright, like the yard",
+        "tiny, like the ant"
+       ],
+       "answer": "a bit dark",
+       "proof": [
+        [
+         "The yard was bright."
+        ],
+        [
+         "But the shed was dim."
+        ]
+       ],
+       "pickHint": "Find the word but. The next part is the opposite. What is the opposite of bright?",
+       "hint": "Find the word that says opposite. Then find the opposite part.",
+       "partNote": "Good. Now find the word that says opposite.",
+       "slot": "silent",
+       "icon": "what",
+       "label": "silent:",
+       "proofAll": true
+      },
+      {
+       "q": "What does tiny mean?",
+       "choices": [
+        "very small",
+        "very big",
+        "very long"
+       ],
+       "answer": "very small",
+       "proof": [
+        "It was smaller than a crumb!"
+       ],
+       "pickHint": "Read the next sentence. Was the ant big or small?",
+       "hint": "Read the next sentence. How big was the ant?",
+       "slot": "huge",
+       "icon": "glass",
+       "label": "huge:"
+      }
+     ]
+    }
    ]
   },
   {

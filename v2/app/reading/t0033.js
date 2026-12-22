@@ -541,6 +541,55 @@ RDR(Object.assign({ code: 'RDG.RR0033.L05', game: { game: 'word-tower', skill: '
       "hint": "Find the word that starts stanza 2. What changes?"
      }
     }
+   ],
+   "more": [
+    {
+     "text": "I built a snowman by our door,\nwith stones for eyes and nose.\nBy Sunday he had shrunk in half,\nand dripped from head to toes.\n\nThe sun came out and warmed him up,\nthe rain came pouring through,\nand by the week's end, just his hat\nlay in a puddle, too.\n\nBut in our freezer, wrapped up tight,\na snowball waits for me,\npacked on the coldest day of all,\nas hard as hard can be.",
+     "pic": "/pics/big-snowball-on-lawn.webp",
+     "alt": "A big rolled snowball sitting on a lawn with patches of snow.",
+     "asks": [
+      {
+       "q": "What does stanza 2 add to stanza 1?",
+       "choices": [
+        "Where the snowman stood, and when",
+        "How the snowman melted away",
+        "What the freezer looks like inside"
+       ],
+       "answer": "How the snowman melted away",
+       "proof": [
+        "The sun came out and warmed him up,",
+        "the rain came pouring through,"
+       ],
+       "pickHint": "Stanza 1 says the snowman shrank. Does stanza 2 tell you how?",
+       "hint": "Find the lines in stanza 2 about the sun and the rain.",
+       "slot": "s2",
+       "icon": "what",
+       "label": "Stanza 2:",
+       "kind": "what a stanza adds"
+      },
+      {
+       "q": "What job does stanza 3 do in the poem?",
+       "choices": [
+        "It tells more about the snowman by the door.",
+        "It tells how sun and rain melted the snowman.",
+        "It turns the poem to a place where the snow stays."
+       ],
+       "answer": "It turns the poem to a place where the snow stays.",
+       "proof": [
+        "But in our freezer, wrapped up tight,",
+        "a snowball waits for me,",
+        "packed on the coldest day of all,",
+        "as hard as hard can be."
+       ],
+       "pickHint": "Stanzas 1 and 2 are about snow that melts. Which clue word starts stanza 3? What is different there?",
+       "hint": "Stanza 3 starts with a word that turns things around. Find it, then read where the snow is.",
+       "slot": "s3",
+       "icon": "glass",
+       "label": "Stanza 3:",
+       "kind": "job of a stanza: the turn (G5: one wrong choice is real but weaker)"
+      }
+     ]
+    }
    ]
   },
   {

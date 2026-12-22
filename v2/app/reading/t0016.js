@@ -606,6 +606,51 @@ RDR(Object.assign({ code: 'RDG.RR0016.L02', game: { game: 'word-tower', skill: '
       "hint": "Find what Leibel gets, and what he says."
      }
     }
+   ],
+   "more": [
+    {
+     "text": "The tower fell. Dov kicked the box. “No!” said Dov. Gavi got the blocks. “We can fix it,” said Gavi.",
+     "pic": "/pics/core-math-ops0405-today.webp",
+     "alt": "Boys watch a friend build a tower of colored blocks.",
+     "asks": [
+      {
+       "q": "What does Dov do when the tower fell?",
+       "choices": [
+        "He gets upset.",
+        "He picks up the blocks.",
+        "He builds it again."
+       ],
+       "answer": "He gets upset.",
+       "proof": [
+        "Dov kicked the box.",
+        "“No!” said Dov."
+       ],
+       "pickHint": "What does Dov do with his foot? What does he say?",
+       "hint": "Find the words that show what Dov does.",
+       "slot": "eli",
+       "icon": "who",
+       "label": "Eli:"
+      },
+      {
+       "q": "What does Gavi do?",
+       "choices": [
+        "He helps fix it.",
+        "He kicks the box too.",
+        "He knocks the tower down."
+       ],
+       "answer": "He helps fix it.",
+       "proof": [
+        "Gavi got the blocks.",
+        "“We can fix it,” said Gavi."
+       ],
+       "pickHint": "What does Gavi get? What does he say they can do?",
+       "hint": "Find the words that show what Gavi does.",
+       "slot": "ari",
+       "icon": "who",
+       "label": "Ari:"
+      }
+     ]
+    }
    ]
   },
   {

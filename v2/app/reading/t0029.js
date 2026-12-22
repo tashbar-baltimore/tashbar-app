@@ -398,6 +398,46 @@ RDR(Object.assign({ code: 'RDG.RR0029.L08', game: { game: 'word-tower', skill: '
       "hint": "Look at what Rafi does. Why does he move so fast?"
      }
     }
+   ],
+   "more": [
+    {
+     "text": "Chaim hid Zeidy's birthday present, a new sefer wrapped in blue paper, in the pantry behind the cereal boxes. He told no one, not even his little brother.\n\nAfter Maariv, Zeidy came into the kitchen rubbing his hands. \"I could use a bowl of cereal,\" he said, and he opened the pantry door.\n\nFrom the table, Chaim dropped his spoon and ran. He pushed in front of the shelf. \"Wait! Zeidy! I'll get it for you!\"\n\nZeidy raised his eyebrows. \"Since when do you serve me?\" He laughed and sat down.\n\nChaim grabbed the box at the front, closed the door and let out a long breath.",
+     "pic": "/pics/g2m-gift-box-ribbon.webp",
+     "alt": "A wrapped box tied with a ribbon.",
+     "asks": [
+      {
+       "q": "What does the reader know that Zeidy does not, when he opens the pantry?",
+       "choices": [
+        "A secret gift is hidden in the pantry.",
+        "The cereal box in the pantry is empty.",
+        "Chaim hid his own snack in the pantry."
+       ],
+       "answer": "A secret gift is hidden in the pantry.",
+       "proof": [
+        "Chaim hid Zeidy's birthday present, a new sefer wrapped in blue paper, in the pantry behind the cereal boxes."
+       ],
+       "pickHint": "What is hidden, and where is it?",
+       "hint": "Go back to the first sentence. What did Chaim do that no one saw?",
+       "slot": "know"
+      },
+      {
+       "q": "What feeling does this gap build?",
+       "choices": [
+        "Suspense, then relief: will Zeidy find it?",
+        "Surprise: we did not know about the gift",
+        "Sadness: we feel sorry for Chaim"
+       ],
+       "answer": "Suspense, then relief: will Zeidy find it?",
+       "proof": [
+        "Chaim dropped his spoon and ran.",
+        "Chaim grabbed the box at the front, closed the door and let out a long breath."
+       ],
+       "pickHint": "We worry the secret will be found. What is that feeling called?",
+       "hint": "Look at how fast Chaim moves. Why does he run?",
+       "slot": "effect"
+      }
+     ]
+    }
    ]
   },
   {
