@@ -1,0 +1,108 @@
+{
+ "batch": "CORE GR-A review 2: grammar maker on claude/core-gr-a at 3ef5e796e (scene, choices onto the note, TEACH-PRACTICE-DEEPEN 1b lean shape); sample g2-5 (review 1's), g3-22, g4-26, g6-8 (the fewest acts on v2-all)",
+ "reviewer": "REV-GRA2, session_016N866w1UakZ7PjeXrUbgpR (built none of grammar and none of the maker)",
+ "date": "2026-12-22",
+ "kind": "lesson review (maker)",
+ "how": "Robot play of the four lessons on core-gr-a with screenshots at every new screen (G2SHOTS), 1366x768 and 390x844 with misses: all 8 runs reach Done (3 stars, 2 stars). Looked at scale 1 at teach, together, each Try it item before and after, the check and Done. Worked every answer seen. Read gr-unit.js lines 80-100 (how a pick becomes a card on the note). Did not hear the voice.",
+ "must_fix": [
+  "WRONG ANSWER (maker): a pick whose sentence marks the asked word in bold loses the bold on the note. gr-unit.js line 94 builds the note from strip(show), so g6-8 Try it 3 shows 'Ezra thanked the leader.' and asks 'What is the bold word?' with nothing bold (also 'The rain became snow.' at 390). About 70 items in 30 lessons ask about a bold word or 'take the place of the bold' (g2-22..28, g3-51..53, g5-12..15, g6-6, g6-8..11, g6-14, 15, 19..21, 27, 30..34). Keep the bold: when show has <b>, leave the sentence with its bold in the task (show: show) and put only the answer on the note, or let the note part carry the <b> mark.",
+  "1366x768: on a tall picture the note is below the screen. g4-26 (attic picture) is 988 px tall at 1366; the empty box he must fill sits at about y 790, under the fold, so he drops a card on a box he cannot see. Cap the picture to the screen height or move the note up (C.scene.at) on portrait pictures; check every grammar story picture taller than it is wide."
+ ],
+ "should": [
+  "Review 1 (a) still open: the empty note covers the story (g3-22: the bunny and the baskets of the stand; g4-26: the map they point at; g6-8: the boys' work). A lower or smaller note, or C.scene.at per lesson.",
+  "Review 1 (b) still open: tap items (findall) sit beside the picture, so in g2-5 four of six Try it screens do nothing on the scene.",
+  "Feel: when there is no gap, putting a card in the box under the sentence is still a choice row (g3-22: all 6 Try it and all 6 check items are 'Put it on the note' with a rule card like 'Change y to i, add es'). For plurals, let him build the plural on the note (shelf -> shelves) instead of choosing a rule.",
+  "390: g4-26 page is 1047 px tall; the Check button is under the fold.",
+  "The '10 in a row! +$1.00' toast sits over the question at the start of the check (g3-22 check 2: 'Put it on the note' hidden for a moment).",
+  "Done shows the plain story picture, not the scene with his notes pinned (g6-8 Done: '12 on the Sentence wall' but no notes on the picture)."
+ ],
+ "kept": [
+  "TEACH-PRACTICE-DEEPEN 1b works: Today, warm-ups, Watch me + Together, Try it 1 of 6, check of 6 (5 to pass), Done; no big moment or mixed review when a game follows.",
+  "The note is real art now and a sentence sits on it (review 1's words 1 'Put it on the note.' with no note is fixed).",
+  "Sorting piles on the picture (g2-5) are a real act."
+ ],
+ "lessons": {
+  "grammar/g2-5": {
+   "scores": {
+    "skill": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 3,
+    "big": 4,
+    "check": 4,
+    "pictures": 3,
+    "words": 4,
+    "feel": 3
+   },
+   "overall": 3,
+   "verdict": "Pass at 3 (feel 3: four of six Try it items are taps beside the picture)",
+   "wrong_answers": [],
+   "notes": [
+    "Sort on the piles, Who's right (where the predicate starts), then taps; every answer right; the Try it sentences (a bird on the roof, Zeidy's story) are not about the sukkah picture."
+   ]
+  },
+  "grammar/g3-22": {
+   "scores": {
+    "skill": 4,
+    "teach": 4,
+    "together": 3,
+    "practice": 2,
+    "big": 4,
+    "check": 3,
+    "pictures": 3,
+    "words": 4,
+    "feel": 2
+   },
+   "overall": 3,
+   "verdict": "Fail (feel 2, practice 2: twelve rule cards into one empty box; the note hides the stand)",
+   "wrong_answers": [],
+   "notes": [
+    "Every answer right (shelves, add es for box/dish, change y to i for puppy/cherry).",
+    "The note covers the bunny and the baskets the story is about."
+   ]
+  },
+  "grammar/g4-26": {
+   "scores": {
+    "skill": 4,
+    "teach": 4,
+    "together": 3,
+    "practice": 3,
+    "big": 4,
+    "check": 3,
+    "pictures": 3,
+    "words": 4,
+    "feel": 3
+   },
+   "overall": 3,
+   "verdict": "Fail (the note is below the screen at 1366)",
+   "wrong_answers": [],
+   "notes": [
+    "Every answer right: a small old key, a big brown box, a nice new coat, five white candles, 'old big' tapped.",
+    "The note covers the map."
+   ]
+  },
+  "grammar/g6-8": {
+   "scores": {
+    "skill": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 1,
+    "big": 4,
+    "check": 4,
+    "pictures": 3,
+    "words": 3,
+    "feel": 3
+   },
+   "overall": 1,
+   "verdict": "Fail (wrong answer: the bold word is not bold)",
+   "wrong_answers": [
+    "Try it 3 'What is the bold word?' on 'Ezra thanked the leader.': no word is bold on the note, so the question cannot be answered (the data has <b>leader</b>)."
+   ],
+   "notes": [
+    "Linking-verb items: the sentence is on the note and the word goes in the box under it; right answers (seemed, became).",
+    "Hook title 'The same boy?' says nothing a weak reader can act on until the two lines show (lesson data, GR-FIX)."
+   ]
+  }
+ },
+ "next": "GR-A fixes the two MUSTs in the maker; a narrow re-check of g6-8 and g4-26 by a seat that did not make the fix; then GR-A merges v2-all and tells GR-B the maker is ready."
+}
