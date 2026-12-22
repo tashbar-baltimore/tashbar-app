@@ -105,6 +105,7 @@
   }
  },
  "reviewer": {
+  "G-MOTO": "REV-G-MOTO (session_015qUdtjtnuV3Y8i7Fu6H4qE, claimed 2026-12-22 08:30 UTC: the fresh review of The Trail after the MONDAY upgrade; never the builder)",
   "G-SKI": "REV-G-SKI (session_015qUdtjtnuV3Y8i7Fu6H4qE, claimed 2026-12-22 07:55 UTC: the fresh review of Cedar Peak, docs/v2-gallery/reviews/cedar-rev*.json; never the builder)",
   "L-K1": "L-23",
   "L-23": "L-45",
@@ -213,6 +214,12 @@
    "re": "^g2-words/ws[0-9]+$",
    "seat": "WS2-0A",
    "why": "2026-12-22 05:25: WS2 quiet since 12-21 14:52 (two-hour rule); WS2-0A fixed Level 2's untaught words and runs the checks on all 30"
+  },
+  {
+   "sn": "Math",
+   "re": "^g4-math/(pv5a|pv5b|pv5c|pv5d|fact12|expr5|cmp5|word5|fact5|ang5|efr5|mix5|afr5|dec5|unit5|area5|plot5|neg5)$",
+   "seat": "M4-VER",
+   "why": "M4-VER 2026-12-22 06:30: L-45-PV quiet since 2026-12-21 17:52 (two-hour rule); M4-VERIFY"
   },
   {
    "sn": "Math",

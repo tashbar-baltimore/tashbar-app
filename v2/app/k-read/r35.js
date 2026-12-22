@@ -5,5 +5,6 @@ id: 'k-r35', rung: 'K-R35', kind: 'vowels', scene: 'hop', skill: "I can hear the
 game: { game: 'k-abc', skill: 'WS.GK.R35' },
 known: ["s","a","t","p","i","n","m","d","g","o","c","k","e","u","r","h","b","f","l","j","v","w","y","z"], words: ["cat","pin","pot","bug","net","map","sun","hen"],
 today: "Today: the <em>middle</em> sound.", todayPic: ["a e i o u",null],
+warm: function () { return __KR.capSort(); },
 done: { say: "I can hear the middle sound!", home: "Say cat and pot. Which middle sound is different?" }
 });
