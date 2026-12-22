@@ -412,6 +412,8 @@
           if (dr.pts !== k) throwSwitch(k);
           var RD = routeTo(k, slD.z + (ovD ? 1.4 : 0)), u0D = uOf(RD, c.car.position), LD = RD.getLength();
           dr.ph = 'br'; dr.R = RD; dr.L = LD; dr.s = u0D * LD; dr.k = k; dr.slot = slD; dr.over = ovD; dr.done = done; dr.sparked = false; dr.hot = false;
+          if (steamN && !still()) { dr.v = Math.min(top() + 2, dr.v + 1.5 + steamN * 1.5); puff(TRAIN[k].stack.getWorldPosition(new T.Vector3()).setY(3.6), '#ffffff', 0.7, 1.0, 2.0);   /* the right track gives a steam surge (more steam, more surge): his grammar is the speed, his brake is the landing */
+            if (FX) FX.sparks(v1.copy(c.car.position).add(new T.Vector3(0, 0.3, 0.9)), 6 + steamN * 4, 0xffc85a); }
           return; }
         throwSwitch(k);
         var tr = TRAIN[k], slot = tr.slots[Math.min(tr.next, SLOTS - 1)], over = tr.next >= SLOTS; tr.next++;
@@ -702,7 +704,7 @@
   function stretch(last, secs) {
     if (!last || !R) return '';
     if (!R.tense) { R.tense = true; S.banner('<b>Last cars!</b> The trains are almost full.'); try { if (MUS.a) MUS.a.playbackRate = 1.12; } catch (e) {} }
-    if (!(P.lv[R.lv] && P.lv[R.lv].pass)) return '';
+    if (!(P.lv[R.lv] && P.lv[R.lv].pass) || drivable()) return '';   /* driving: no whistle bar (the car's own stop board and his run time replace it; review G-SWITCH-DRIVE should 2) */
     var mine = seq; cur.raceEnd = Date.now() + secs * 1000; R.races = (R.races || 0) + 1;
     setTimeout(function () { var b = document.querySelector('#card .sw-whistle'); if (b && mine === seq) b.classList.add('go'); }, 60);
     setTimeout(function () { if (mine !== seq || !cur || !cur.raceEnd) return; cur.raceEnd = 0; S.tone([[1175, .25, .2], [1568, .5, .2]]);
@@ -739,6 +741,7 @@
   function groundFor(gold) {   /* the ground changes car to car: plain for the first cars, then a down grade or a goat now and then (never on a golden car) */
     if (!R || !drivable()) return ''; R.cars++; if (gold || R.cars < 3 || (cur && cur.again)) return '';
     return R.gcyc[R.cars % R.gcyc.length]; }
+  function unpause() { if (R && R.pz) { R.paused = (R.paused || 0) + Date.now() - R.pz; R.pz = 0; } }   /* the run clock never counts the time he reads why */
   function steamUp(right, miss) { if (!R) return; R.steam = miss ? 0 : right ? Math.min(3, R.steam + 1) : R.steam; if (W && W.steam) W.steam(R.steam); }
   function setPts(k) {   /* a lever sets the points; the car crossing them is the answer (flat yard: the lever is the answer, as before) */
     if (!armed || !cur || !R) return;
@@ -893,7 +896,7 @@
       var mine2 = seq;
       W.wrong(k, rk, function () { if (mine2 !== seq) return;
         $('#levers').innerHTML = '<div class="sw-nextwrap">' + go(last ? 'Next cars' : 'Next car', 'nextcar') + '</div>'; $('#levers').className = 'sw-levers';
-        $('#nextcar').onclick = function () { cutCar(); };  backBtn(t2); }, (it.plate === '?' || it.plate === '…') ? right : '');
+        R.pz = Date.now(); $('#nextcar').onclick = function () { unpause(); cutCar(); };  backBtn(t2); }, (it.plate === '?' || it.plate === '…') ? right : '');
       setTimeout(hud, 160);
     }
   }
@@ -938,7 +941,7 @@
       var mine2 = seq;
       W.wrong(k, rk, function () { if (mine2 !== seq) return;
         $('#levers').innerHTML = '<div class="sw-nextwrap">' + go('Next car', 'nextcar') + '</div>'; $('#levers').className = 'sw-levers';
-        $('#nextcar').onclick = function () { next(); };  backBtn(t2); }, (it.plate === '?' || it.plate === '…') ? right : '');
+        R.pz = Date.now(); $('#nextcar').onclick = function () { unpause(); next(); };  backBtn(t2); }, (it.plate === '?' || it.plate === '…') ? right : '');
       setTimeout(hud, 160);
     }
   }
@@ -958,7 +961,7 @@
   }
   function finish() {
     var r = R; R = null; cur = null; armed = false; $('#levers').innerHTML = ''; driving(false);
-    var secsRun = Math.round((Date.now() - r.t0) / 1000), cpl = r.c0 && W.couples ? { soft: W.couples.soft - r.c0.soft, ok: W.couples.ok - r.c0.ok, bump: W.couples.bump - r.c0.bump } : null;
+    var secsRun = Math.round((Date.now() - r.t0 - (r.paused || 0)) / 1000), cpl = r.c0 && W.couples ? { soft: W.couples.soft - r.c0.soft, ok: W.couples.ok - r.c0.ok, bump: W.couples.bump - r.c0.bump } : null;
     var n = Math.max(1, r.fresh), ok = r.first, frac = ok / n, pass = frac >= PASS, st = ok === n ? 3 : pass ? 2 : 1, l = B.level(r.lv), old = P.lv[r.lv] || {};
     var fast = pass && old.time && secsRun < old.time;   /* his own best run time on a line he finished: a race against himself, never a clock while he plays */
     P.lv[r.lv] = { pass: !!(old.pass || pass), best: Math.max(old.best || 0, ok), stars: Math.max(old.stars || 0, st), rec: Math.max(old.rec || 0, r.best), time: pass ? Math.min(old.time || 1e9, secsRun) : old.time }; save();
@@ -996,7 +999,8 @@
     if (busyKey(e)) return;
     if (/^[1-4]$/.test(e.key) && armed && cur && Number(e.key) <= cur.it.levers.length) { e.preventDefault(); setPts(Number(e.key) - 1); return; }
     if (!document.body.classList.contains('sw-driving')) return;
-    if (GOK[e.key] || BRK[e.key]) { e.preventDefault(); KH[GOK[e.key] ? 'go' : 'br'] = 1; W.pedal(GOK[e.key] ? 'go' : 'br', 1); pedalLook(); return; }
+    var fb = document.activeElement && document.activeElement.tagName === 'BUTTON' && !/^p(go|br)$/.test(document.activeElement.id);
+    if ((GOK[e.key] || BRK[e.key]) && !(fb && e.key === ' ') && W.drive()) { e.preventDefault(); KH[GOK[e.key] ? 'go' : 'br'] = 1; W.pedal(GOK[e.key] ? 'go' : 'br', 1); pedalLook(); return; }
     if ((e.key === 'ArrowLeft' || e.key === 'ArrowRight' || e.key === 'a' || e.key === 'A' || e.key === 'd' || e.key === 'D') && armed && cur) {
       var n = cur.it.levers.length, dv = W.drive(), p = dv ? dv.pts : -1, lf = e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A';
       e.preventDefault(); setPts(p < 0 ? (lf ? 0 : n - 1) : Math.max(0, Math.min(n - 1, p + (lf ? -1 : 1)))); } });

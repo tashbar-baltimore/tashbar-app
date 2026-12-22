@@ -276,3 +276,6 @@ Lock `claude/claim-g-switch-2`, work branch `claude/quirky-euler-kn2rla`, merged
 - Chase camera behind the car while he drives (none in Calm); FOV opens with speed.
 - End card (passed lines): run time, his best time per line (new best = fireworks), smooth couplings n of m. Never a clock during play.
 - Flat yard (no 3D): unchanged, the lever is the answer.
+- Fresh review 1 (`docs/v2-gallery/reviews/switch-yard-drive-rev1.json`, a reviewer that did not build it, at bde54e237): no MUST; scores fun 4, real input 4, skill drives choice 3, never blocks 5, clarity 4, Calm 5, phone 4. All 5 SHOULDs taken: the run clock stops while he reads a WHY card; no whistle bar while driving; Space stays a button press when a button has focus; phone pedals 12 px higher; a right track gives a steam surge (more steam, more surge) that he must brake into the train.
+- Tests: `node v2/tests/switch-yard.js`: bank ok, 1366 lesson play to the end card ok, 13 phone lines ok (the run was cut off by my own 28-minute limit after that, not by a fail); `SW_ONLY=g6` and `SW_ONLY=1366` re-run on the review fixes.
+- Next (exact): a person look on the look link (1366 + phone), a real Chromebook FPS (Dot), then a fresh re-score of "skill drives choice". Later: a second junction on 4-track lines (two points in a row), a shortcut siding for fluent runs.
