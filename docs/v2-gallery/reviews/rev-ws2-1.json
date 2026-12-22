@@ -1,0 +1,598 @@
+{
+ "batch": "WS2-VERIFY-WS2-0A: 30 Level 2 Word Study lessons (g2-words/ws1-ws30)",
+ "reviewer": "fresh (seat REV-WS2, session_01BjE2DdaTvBLeagdB3Dn9zs; built none of the Level 2 Word Study lessons; took the seat over from session_011zsETJhg7b3MzrikJCvpFY, which left no review)",
+ "date": "2026-12-22",
+ "kind": "lesson",
+ "commit": "read and played at claude/v2-all 3b3690a (g2-words last changed at 9a62f697; engine ws-unit.js at 01b9b27f); fixes in 572e0060 (claude/dreamy-pasteur-azq2ez)",
+ "look": "Robot play v2/tests/g2-math-pv.js, G2ONLY=g2-words/ws1..ws30: 1366x768 all right and 390x844 with misses, 60 plays, FAILS 0, OKS 60 (27 min). Replay of the 5 changed units on the fixed files: ws11 ws13 ws14 ws18 ws29 at 1366 and 390, 10 plays, FAILS 0; the ws11 test card now reads 'w? (on a scale)' at 390. The reviewer looked at contact sheets at 390 (ws1, ws11, ws16, ws23, ws29) and 1366 (ws8, ws20, ws30) and the fixed cards. This is a Claude look, not a person's look. Look link once published: https://tashbar-learning-v2.web.app/g2-words/<id>.html .",
+ "how": "Read every line a boy sees or hears in all 30 (today, pile words and tags, tap lines, sort say/hint, Watch me titles/parts/notes/ends, Together, Who's right?, warm-up, review and heart words, SENT, CLUE, reteach) and the engine to see what the short shape shows. A script checked every Watch me's parts spell its word, every SENT/CLUE word, one blank per sentence, every blank regex, and warm-ups from the unit before; the rest by hand. Sound-alike check: every hidden part swapped for each other pile's spelling, the result looked up in an English word list and the CMU pronouncing dictionary; every same-sound real word with no cue listed. The robot answers with each item's own key, so the piles and lines were checked by hand.",
+ "common": [
+  "Robot play: all 30 reach Done at 1366x768 (all right, 3 stars) and 390x844 (with misses), 60 plays, 0 fails, 0 page errors.",
+  "MUST (found and fixed by this seat): the sort and tap cards hide the part that decides the pile and the speaker says only the word, so a word with a real sound-alike in another pile could not be sorted by ear (pre-fix picture: the ws11 test card 'sl?' says 'sleigh', which is also 'slay' in the ay pile). Fixed with a meaning cue on the card (cfg.cue), as ws19 and ws20 already do: ws11 hay, prey, weigh, sleigh; ws13 toe; ws14 bee, we; ws18 oar.",
+  "Same check on every other grade (not this batch, for their owners): g3-words/ws5 grown ~ groan, g4-words/ws2 weigh ~ way, g4-words/ws9 worn ~ warn, g5-words/ws5 surf ~ serf, g3-words/ws3 beach ~ beech have no cue.",
+  "Same Try it frame in all 30 (gap, sort, sentence, fix, clue in varied order via tryActs): hands-on, but alike, so appeal 3 everywhere (as REV-WS3 found for Level 3).",
+  "Several third Watch me end lines list the other pile words' spellings in one breath (ws3, ws9, ws11, ws14, ws23, ws29): one idea per line is the teaching-gate rule; a SHOULD for the owner.",
+  "Phone 390: the pile tags on the scene are small but readable; 1366: an empty area under the card (shared, as in REV-WS3)."
+ ],
+ "summary": "30 of 30 pass after this seat's fixes: 0 wrong answers, no score below 3. Four units (ws11, ws13, ws14, ws18) had sort cards no boy could sort by ear (sound-alike words, no cue); fixed. Two lines fixed (ws13 'Learn most by heart' with a pattern, ws29 'Meadow has ea' where ea is short e). SHOULDs for the owner WS2-0A in each lesson.",
+ "lessons": {
+  "g2-words/ws1": {
+   "scores": {
+    "correct": 5,
+    "teaches": 4,
+    "words": 4,
+    "appeal": 3,
+    "fit": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "wrong_answers": [],
+   "must": [],
+   "should": [],
+   "notes": "Short a / short i by the middle sound; ll rule (will, hill) and x = k + s taught on screen. 10 words, piles right; every SENT and CLUE fits.",
+   "threes": [
+    "appeal"
+   ]
+  },
+  "g2-words/ws2": {
+   "scores": {
+    "correct": 5,
+    "teaches": 4,
+    "words": 4,
+    "appeal": 3,
+    "fit": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "wrong_answers": [],
+   "must": [],
+   "should": [],
+   "notes": "Short e, o, u. Piles right. Each vowel modelled with its own Watch me.",
+   "threes": [
+    "appeal"
+   ]
+  },
+  "g2-words/ws3": {
+   "scores": {
+    "correct": 5,
+    "teaches": 4,
+    "words": 4,
+    "appeal": 3,
+    "fit": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "wrong_answers": [],
+   "must": [],
+   "should": [
+    "Watch me 3 (crack) ends with a list of other blends ('Clap and plans start with cl, pl. Milk and belt end with lk, lt.'): one idea per line; the list could go to the sort hint."
+   ],
+   "notes": "Two-letter blends at the start and end; ck rule. Piles right.",
+   "threes": [
+    "appeal"
+   ]
+  },
+  "g2-words/ws4": {
+   "scores": {
+    "correct": 5,
+    "teaches": 4,
+    "words": 4,
+    "appeal": 3,
+    "fit": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "wrong_answers": [],
+   "must": [],
+   "should": [],
+   "notes": "cap → cape on screen (silent e changes the word); back/bake ck vs k + silent e. Piles right.",
+   "threes": [
+    "appeal"
+   ]
+  },
+  "g2-words/ws5": {
+   "scores": {
+    "correct": 5,
+    "teaches": 4,
+    "words": 4,
+    "appeal": 3,
+    "fit": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "wrong_answers": [],
+   "must": [],
+   "should": [],
+   "notes": "fin → line; pick (ck). Piles right; reteach counts sounds (silent e gets none).",
+   "threes": [
+    "appeal"
+   ]
+  },
+  "g2-words/ws6": {
+   "scores": {
+    "correct": 5,
+    "teaches": 4,
+    "words": 4,
+    "appeal": 3,
+    "fit": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "wrong_answers": [],
+   "must": [],
+   "should": [
+    "CLUE home: 'The place where you live' starts with a capital in the middle of the clue screen; 'the place where you live'."
+   ],
+   "notes": "pot → rope; lock/poke. Piles right.",
+   "threes": [
+    "appeal"
+   ]
+  },
+  "g2-words/ws7": {
+   "scores": {
+    "correct": 5,
+    "teaches": 4,
+    "words": 4,
+    "appeal": 3,
+    "fit": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "wrong_answers": [],
+   "must": [],
+   "should": [],
+   "notes": "cub → cube reteach is a good picture change. fuse is a hard book word for Grade 2 but its sentence and clue explain it.",
+   "threes": [
+    "appeal"
+   ]
+  },
+  "g2-words/ws8": {
+   "scores": {
+    "correct": 5,
+    "teaches": 4,
+    "words": 4,
+    "appeal": 3,
+    "fit": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "wrong_answers": [],
+   "must": [],
+   "should": [
+    "range: 'Cows graze on the ___.' is a rare meaning for a Grade 2 boy; 'The cows ran on the open ___.' or a clue would help."
+   ],
+   "notes": "c says s before e; g says j; dge after a short vowel. Piles right.",
+   "threes": [
+    "appeal"
+   ]
+  },
+  "g2-words/ws9": {
+   "scores": {
+    "correct": 5,
+    "teaches": 4,
+    "words": 4,
+    "appeal": 3,
+    "fit": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "wrong_answers": [],
+   "must": [],
+   "should": [
+    "Watch me 1 and 3 ends list other teams ('So are sh in shape, ch in chop, wh in while.', 'ng in bring is one sound too.'): one idea per line."
+   ],
+   "notes": "Digraphs, tch after a short vowel (much, rich exceptions named), ph says f. Piles right.",
+   "threes": [
+    "appeal"
+   ]
+  },
+  "g2-words/ws10": {
+   "scores": {
+    "correct": 5,
+    "teaches": 4,
+    "words": 4,
+    "appeal": 3,
+    "fit": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "wrong_answers": [],
+   "must": [],
+   "should": [],
+   "notes": "Three-letter blends; shrub/throne taught correctly as sh + r, th + r (not 'three sounds'). Piles right.",
+   "threes": [
+    "appeal"
+   ]
+  },
+  "g2-words/ws11": {
+   "scores": {
+    "correct": 5,
+    "teaches": 4,
+    "words": 4,
+    "appeal": 3,
+    "fit": 4
+   },
+   "overall": 4,
+   "verdict": "Pass (after this seat's fix)",
+   "wrong_answers": [],
+   "must": [
+    "FIXED by this seat: the sort and tap cards hide the long-a part and the speaker says only the word, so hay (hey), prey (pray), weigh (way) and sleigh (slay) could go in two piles by ear. Each now has a meaning cue on its card (cfg.cue, as Units 19 and 20 do)."
+   ],
+   "should": [
+    "CLUE main: 'the big road in town' leads to 'Main Street', not to the word; try 'the most important one'.",
+    "Watch me 3 end lists three spellings in one line."
+   ],
+   "notes": "Long a: ai inside, ay at the end, ea/eigh/ey. Every word in its right pile.",
+   "threes": [
+    "appeal"
+   ]
+  },
+  "g2-words/ws12": {
+   "scores": {
+    "correct": 5,
+    "teaches": 4,
+    "words": 4,
+    "appeal": 3,
+    "fit": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "wrong_answers": [],
+   "must": [],
+   "should": [],
+   "notes": "Long i: igh, y at the end, i before ld/nd, ie. Piles right.",
+   "threes": [
+    "appeal"
+   ]
+  },
+  "g2-words/ws13": {
+   "scores": {
+    "correct": 5,
+    "teaches": 4,
+    "words": 4,
+    "appeal": 3,
+    "fit": 4
+   },
+   "overall": 4,
+   "verdict": "Pass (after this seat's fix)",
+   "wrong_answers": [],
+   "must": [
+    "FIXED by this seat: toe (card 't?', says 'toe') could be 'tow' in the ow pile by ear; it now has the cue 'on your foot'."
+   ],
+   "should": [],
+   "notes": "Long o: oa, ow, o (most, told), oe. FIXED line: 'Learn most by heart' removed (the end line says told and cold follow the same pattern, so it is not a heart word).",
+   "threes": [
+    "appeal"
+   ]
+  },
+  "g2-words/ws14": {
+   "scores": {
+    "correct": 5,
+    "teaches": 4,
+    "words": 4,
+    "appeal": 3,
+    "fit": 4
+   },
+   "overall": 4,
+   "verdict": "Pass (after this seat's fix)",
+   "wrong_answers": [],
+   "must": [
+    "FIXED by this seat: bee ('b?') could be 'be' in the e pile, and we ('w?') could be 'wee' in the ee pile, by ear; cues 'it can sting' and 'you and I' added."
+   ],
+   "should": [
+    "Watch me 3 (pony) end lists four spellings in one line."
+   ],
+   "notes": "Long e spellings; piles right.",
+   "threes": [
+    "appeal"
+   ]
+  },
+  "g2-words/ws15": {
+   "scores": {
+    "correct": 5,
+    "teaches": 4,
+    "words": 4,
+    "appeal": 3,
+    "fit": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "wrong_answers": [],
+   "must": [],
+   "should": [],
+   "notes": "Long u: u_e, u alone (music, unit, menu), ew/ue. 'You hear z. Write s.' in music is a good touch. Piles right.",
+   "threes": [
+    "appeal"
+   ]
+  },
+  "g2-words/ws16": {
+   "scores": {
+    "correct": 5,
+    "teaches": 4,
+    "words": 4,
+    "appeal": 3,
+    "fit": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "wrong_answers": [],
+   "must": [],
+   "should": [],
+   "notes": "Silent letters kn, wr, gn, mb, sc; reteach covers the quiet letter. Piles right.",
+   "threes": [
+    "appeal"
+   ]
+  },
+  "g2-words/ws17": {
+   "scores": {
+    "correct": 5,
+    "teaches": 4,
+    "words": 4,
+    "appeal": 3,
+    "fit": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "wrong_answers": [],
+   "must": [],
+   "should": [],
+   "notes": "er/ir/ur/or (after w). Piles right; reteach uses word families he knows (her → herd, sir → stir).",
+   "threes": [
+    "appeal"
+   ]
+  },
+  "g2-words/ws18": {
+   "scores": {
+    "correct": 5,
+    "teaches": 4,
+    "words": 4,
+    "appeal": 3,
+    "fit": 4
+   },
+   "overall": 4,
+   "verdict": "Pass (after this seat's fix)",
+   "wrong_answers": [],
+   "must": [
+    "FIXED by this seat: the oar card is all hidden ('?') and says only 'oar', which sounds the same as or and ore, the other two piles: no boy could sort it. Cue 'to row a boat' added."
+   ],
+   "should": [],
+   "notes": "or/ore/oar and ar. Piles right; the or and ar piles have exact tap lines.",
+   "threes": [
+    "appeal"
+   ]
+  },
+  "g2-words/ws19": {
+   "scores": {
+    "correct": 5,
+    "teaches": 4,
+    "words": 4,
+    "appeal": 3,
+    "fit": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "wrong_answers": [],
+   "must": [],
+   "should": [
+    "Reteach says 'three spellings' but shows two (deer, dear)."
+   ],
+   "notes": "eer/ear/ere; deer/dear already have cues. Piles right.",
+   "threes": [
+    "appeal"
+   ]
+  },
+  "g2-words/ws20": {
+   "scores": {
+    "correct": 5,
+    "teaches": 4,
+    "words": 4,
+    "appeal": 3,
+    "fit": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "wrong_answers": [],
+   "must": [],
+   "should": [],
+   "notes": "are/air/ear/ere; every sound-alike has a cue (pair, pear, fare, bear, there, where, stare, hair). 'There has here in it!' is a good hook.",
+   "threes": [
+    "appeal"
+   ]
+  },
+  "g2-words/ws21": {
+   "scores": {
+    "correct": 5,
+    "teaches": 4,
+    "words": 4,
+    "appeal": 3,
+    "fit": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "wrong_answers": [],
+   "must": [],
+   "should": [],
+   "notes": "ou/ow with the n-or-l-at-the-end rule. Piles right.",
+   "threes": [
+    "appeal"
+   ]
+  },
+  "g2-words/ws22": {
+   "scores": {
+    "correct": 5,
+    "teaches": 4,
+    "words": 4,
+    "appeal": 3,
+    "fit": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "wrong_answers": [],
+   "must": [],
+   "should": [],
+   "notes": "oi inside, oy at the end. Piles right.",
+   "threes": [
+    "appeal"
+   ]
+  },
+  "g2-words/ws23": {
+   "scores": {
+    "correct": 5,
+    "teaches": 3,
+    "words": 4,
+    "appeal": 3,
+    "fit": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "wrong_answers": [],
+   "must": [],
+   "should": [
+    "Watch me 1 models room, which the unit itself keeps out of every by-ear ask because it is said two ways; a word like moon or food would be a safer model.",
+    "Watch me 1 end lists four spellings ('June and flu have just u. New has ew. Fruit has ui.') in one line; fruit (ui) and flu/June (u) get no step of their own but are in the test."
+   ],
+   "notes": "moon vs book sound; sort by ear with whole words (no blanks). Piles right.",
+   "threes": [
+    "teaches",
+    "appeal"
+   ]
+  },
+  "g2-words/ws24": {
+   "scores": {
+    "correct": 5,
+    "teaches": 4,
+    "words": 4,
+    "appeal": 3,
+    "fit": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "wrong_answers": [],
+   "must": [],
+   "should": [
+    "ball ('b?') sounds like bawl (aw pile); bawl is rare for Grade 2, so a cue is optional."
+   ],
+   "notes": "all/aw/au/augh/alk; taught has its cue. Piles right.",
+   "threes": [
+    "appeal"
+   ]
+  },
+  "g2-words/ws25": {
+   "scores": {
+    "correct": 5,
+    "teaches": 4,
+    "words": 4,
+    "appeal": 3,
+    "fit": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "wrong_answers": [],
+   "must": [],
+   "should": [],
+   "notes": "Short e with ea, short u with ou, short i with y; gym's g says j taught. Piles right.",
+   "threes": [
+    "appeal"
+   ]
+  },
+  "g2-words/ws26": {
+   "scores": {
+    "correct": 5,
+    "teaches": 4,
+    "words": 4,
+    "appeal": 3,
+    "fit": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "wrong_answers": [],
+   "must": [],
+   "should": [
+    "Watch me 3 end 'In supper, the p comes twice.' does not say why (short u: close the part with p), as the Who's right? for letter does."
+   ],
+   "notes": "Open and closed first parts (mag · net, la · dy). Piles right.",
+   "threes": [
+    "appeal"
+   ]
+  },
+  "g2-words/ws27": {
+   "scores": {
+    "correct": 5,
+    "teaches": 4,
+    "words": 4,
+    "appeal": 3,
+    "fit": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "wrong_answers": [],
+   "must": [],
+   "should": [],
+   "notes": "Silent-e parts in long words; ninety keeps the e of nine; replace and ninety are taught in Watch me and practised in sentences, not sorted (fine).",
+   "threes": [
+    "appeal"
+   ]
+  },
+  "g2-words/ws28": {
+   "scores": {
+    "correct": 5,
+    "teaches": 4,
+    "words": 4,
+    "appeal": 3,
+    "fit": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "wrong_answers": [],
+   "must": [],
+   "should": [
+    "SENT mid: 'It is ___night, and we are asleep.' blanks part of a word (midnight)."
+   ],
+   "notes": "le words: lit → little, pad → paddle; doubling taught. Piles right.",
+   "threes": [
+    "appeal"
+   ]
+  },
+  "g2-words/ws29": {
+   "scores": {
+    "correct": 5,
+    "teaches": 3,
+    "words": 4,
+    "appeal": 3,
+    "fit": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "wrong_answers": [],
+   "must": [],
+   "should": [
+    "Watch me 3 (balloon) end lists four other spellings (root, reach, meadow, enjoy) in one line, and the Try it sentence and clue acts draw those words (root, balloon, reach, enjoy, meadow: earlier-taught teams, never sorted here)."
+   ],
+   "notes": "ay at the end, ai inside, in long words. FIXED line: 'Meadow has ea and ow' (ea there says short e, not long e) now 'In meadow, ea says short e, like head.'",
+   "threes": [
+    "teaches",
+    "appeal"
+   ]
+  },
+  "g2-words/ws30": {
+   "scores": {
+    "correct": 5,
+    "teaches": 4,
+    "words": 4,
+    "appeal": 3,
+    "fit": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "wrong_answers": [],
+   "must": [],
+   "should": [
+    "The er pile's tap line 'Tap the words that end with er.' includes doctor (or); say 'that end with the er sound, like her'."
+   ],
+   "notes": "er/ar/air parts in long words; doctor 'learn it'. Piles right.",
+   "threes": [
+    "appeal"
+   ]
+  }
+ }
+}

@@ -22,7 +22,7 @@ GRU({
   skill: 'I can choose the right possessive or contraction.',
   builds: 'Level 6, Lesson 14: pronouns and antecedents',
   game: { game: 'switch-yard', skill: 'GRAM.L06.15' },
-  alt: { 'It\'s blue and soft.': ['It\'s soft and blue.'] },
+  alt: { 'It\'s blue and soft.': ['It\'s soft and blue.'], 'If you\'re missing it, ask Ezra.': ['Ask Ezra if you\'re missing it.'] },   /* REV-GR6A: the if part at the end is right too (CHECK2 B5) */
   photos: [['/pics/lang-mech7-coat-rack.webp', 'A boy holds up a warm coat from the rack'], ['/pics/core-c45-p-snow.webp', 'A quiet snowy street of rowhouses while a father shovels']],
   hook: { label: 'Its or it\'s', title: 'Its or <em>it\'s</em>?',
     pic: '/pics/core-c45-p-snow.webp', alt: 'A quiet snowy street of rowhouses while a father shovels',
@@ -42,8 +42,9 @@ GRU({
       steps: [['<b>It\'s</b> means it is.', [0], 'hA'], ['<b>You\'re</b> means you are.', [4], 'hB']],
       end: 'In a contraction, the apostrophe stands for the missing letters.' },
     { label: 'the long way', title: 'Say the long <em>way</em>', vs: 'They\'re coats are wet.', text: 'Their coats are wet.',
-      steps: [['Say the long way: they are coats? No.', [0], 'hA'], ['So it is <b>their</b>: it tells whose coats.', [0, 1], 'hB']],
-      end: 'Test: say the long way. If it makes sense, use the apostrophe.' }
+      steps: [['Say the long way: they are coats? No.', [0], 'hA'], ['So it is <b>their</b>: it tells whose coats.', [0, 1], 'hB'],
+        ['<b>There</b> is different. It tells a place: over there.', [], 'hB']],   /* REV-GR6A 2026-12-22: there was asked in 6 items and never taught */
+      end: 'Test: say the long way. If it makes sense, use the apostrophe. There tells a place.' }
   ],
   we: [
     P(FIT, '<b>___ coming to the concert tonight?</b>', ['Whose', 'Who\'s', 'Their'], 1, 'Say the long way: <b>who is</b> coming? Yes: <b>Who\'s</b>.', { hint: 'Say the long way: who is.' }),

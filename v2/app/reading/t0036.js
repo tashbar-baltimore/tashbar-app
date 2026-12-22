@@ -39,7 +39,7 @@ RDR(Object.assign({ code: 'RDG.RR0036.L08', game: { game: 'word-tower', skill: '
     },
     {
      "slot": "when",
-     "say": "Then ask the big question: how does this build shape what the text means, and how it sounds?"
+     "say": "Then ask the big question: how does this build shape what the text means?"
     }
    ],
    "button": "Let's read",
@@ -97,11 +97,11 @@ RDR(Object.assign({ code: 'RDG.RR0036.L08', game: { game: 'word-tower', skill: '
      "mark": "A REPORT FOR STUDENTS, written in the style of an engineers' report."
     },
     {
-     "say": "Look! Section 1 gives away the whole story. The bridge fell.",
+     "say": "Look! Section 1 gives away the whole story. The main span, the long middle part of the bridge, fell.",
      "mark": "On November 7, 1940, the main span of the Tacoma Narrows Bridge twisted itself apart in a steady wind of about 40 miles per hour and fell into the water below."
     },
     {
-     "say": "It even names the cause, right at the start.",
+     "say": "It even names the cause, right at the start: the deck, the flat road part of the bridge.",
      "mark": "The failure was caused by the shape of the bridge's deck, which was too thin and too flexible for the wind at that place."
     },
     {
@@ -326,7 +326,7 @@ RDR(Object.assign({ code: 'RDG.RR0036.L08', game: { game: 'word-tower', skill: '
    "title": "The second text, Philadelphia",
    "pic": "/pics/big-bass-drum-drawing.webp",
    "alt": "A drawing of a big round drum standing on its side.",
-   "text": "In September 1918, Philadelphia was planning a giant parade to sell war bonds, a way for citizens to lend money to the government to pay for the war. A few days before the parade, sailors in the city began to fall sick with the flu. Some doctors warned that a crowd of hundreds of thousands of people, packed shoulder to shoulder, would spread the disease. City leaders went ahead. On September 28, about 200,000 people lined the streets to watch the marching bands and soldiers.\n\nWithin three days, every hospital bed in the city was full. Within a week, thousands of people were sick. The city closed its schools, houses of worship, theaters and other gathering places on October 3, but by then the flu was everywhere. In the worst week of October, more than 4,500 people in Philadelphia died.",
+   "text": "In September 1918, Philadelphia was planning a giant parade to sell war bonds, a way for citizens to lend money to the government to pay for the war. Not long before the parade, sailors in the city began to fall sick with the flu. Some doctors warned that a crowd of hundreds of thousands of people, packed shoulder to shoulder, would spread the disease. City leaders went ahead. On September 28, about 200,000 people lined the streets to watch the marching bands and soldiers.\n\nWithin three days, every hospital bed in the city was full. Within a week, thousands of people were sick. The city closed its schools, houses of worship, theaters and other gathering places on October 3, but by then the flu was everywhere. In the worst week of October, more than 4,500 people in Philadelphia died.",
    "ask": {
     "q": "Why does the author tell Philadelphia's part step by step, in order?",
     "choices": [
@@ -375,7 +375,7 @@ RDR(Object.assign({ code: 'RDG.RR0036.L08', game: { game: 'word-tower', skill: '
    "title": "The second text, St. Louis",
    "pic": "/pics/t2c-empty-red-theater-seats.webp",
    "alt": "Rows of empty red seats in a theater.",
-   "text": "St. Louis acted differently. The flu reached the city a little later, and by then its leaders had read the frightening reports from the cities in the east. When the first cases appeared, the city's health commissioner, Dr. Max Starkloff, moved quickly. Within days, St. Louis closed its schools, theaters, movie houses and pool halls, and it stopped large public gatherings. Business owners complained. Some newspapers called the rules too strict. Dr. Starkloff held firm.\n\nSt. Louis did not escape the flu. Thousands of its people died too. But the deaths came more slowly, and the hospitals were not overwhelmed in the same way.",
+   "text": "St. Louis acted differently. The flu reached the city a little later, and by then its leaders had read the frightening reports from the cities in the east. When the first cases appeared, the city's health commissioner, Dr. Max Starkloff, moved quickly. Within days, St. Louis closed its schools, theaters, movie houses and pool halls, and it stopped large public gatherings. Business owners complained. Some newspapers called the rules too strict. Dr. Starkloff held firm.\n\nSt. Louis did not escape the flu. More than a thousand of its people died too. But the deaths came more slowly, and the hospitals were not overwhelmed in the same way.",
    "ask": {
     "q": "Why does the author put St. Louis right after Philadelphia?",
     "choices": [

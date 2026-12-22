@@ -305,7 +305,7 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "4dbc7183b",
+   "commit": "170be2998",
    "date": "2026-12-22"
   },
   "k-read/r7": {
@@ -316,7 +316,7 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "4dbc7183b",
+   "commit": "170be2998",
    "date": "2026-12-22"
   },
   "k-read/r11": {
@@ -327,7 +327,7 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "4dbc7183b",
+   "commit": "170be2998",
    "date": "2026-12-22"
   },
   "k-read/r15": {
@@ -338,7 +338,7 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "4dbc7183b",
+   "commit": "170be2998",
    "date": "2026-12-22"
   },
   "g0-math/num610": {
@@ -1955,7 +1955,7 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "4dbc7183b",
+   "commit": "170be2998",
    "date": "2026-12-22"
   },
   "k-read/r8": {
@@ -1966,7 +1966,7 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "4dbc7183b",
+   "commit": "170be2998",
    "date": "2026-12-22"
   },
   "k-read/r12": {
@@ -1977,7 +1977,7 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "4dbc7183b",
+   "commit": "170be2998",
    "date": "2026-12-22"
   },
   "g0-math/say10": {
@@ -3594,7 +3594,7 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "4dbc7183b",
+   "commit": "170be2998",
    "date": "2026-12-22"
   },
   "k-read/r5": {
@@ -3605,7 +3605,7 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "4dbc7183b",
+   "commit": "170be2998",
    "date": "2026-12-22"
   },
   "k-read/r9": {
@@ -3616,7 +3616,7 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "4dbc7183b",
+   "commit": "170be2998",
    "date": "2026-12-22"
   },
   "k-read/r13": {
@@ -3627,7 +3627,7 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "4dbc7183b",
+   "commit": "170be2998",
    "date": "2026-12-22"
   },
   "g0-math/count10": {
@@ -5244,7 +5244,7 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "4dbc7183b",
+   "commit": "170be2998",
    "date": "2026-12-22"
   },
   "k-read/r6": {
@@ -5255,7 +5255,7 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "4dbc7183b",
+   "commit": "170be2998",
    "date": "2026-12-22"
   },
   "k-read/r10": {
@@ -5266,7 +5266,7 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "4dbc7183b",
+   "commit": "170be2998",
    "date": "2026-12-22"
   },
   "k-read/r14": {
@@ -5277,7 +5277,7 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "4dbc7183b",
+   "commit": "8e78958e8",
    "date": "2026-12-22"
   },
   "g0-math/num05": {
@@ -6795,7 +6795,7 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "4dbc7183b",
+   "commit": "170be2998",
    "date": "2026-12-22"
   },
   "k-read/r17": {
@@ -6806,7 +6806,7 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "4dbc7183b",
+   "commit": "170be2998",
    "date": "2026-12-22"
   },
   "k-read/r18": {
@@ -6817,7 +6817,7 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "4dbc7183b",
+   "commit": "170be2998",
    "date": "2026-12-22"
   },
   "k-read/r19": {
@@ -6828,7 +6828,7 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "4dbc7183b",
+   "commit": "170be2998",
    "date": "2026-12-22"
   },
   "k-read/r20": {
@@ -6839,7 +6839,7 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "4dbc7183b",
+   "commit": "170be2998",
    "date": "2026-12-22"
   },
   "grammar/g5-19": {
@@ -6982,7 +6982,7 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "ae78be509",
+   "commit": "170be2998",
    "date": "2026-12-22"
   },
   "k-read/r22": {
@@ -6993,7 +6993,7 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "ab2d1091f",
+   "commit": "170be2998",
    "date": "2026-12-22"
   },
   "k-read/r23": {
@@ -7004,7 +7004,7 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "ae78be509",
+   "commit": "170be2998",
    "date": "2026-12-22"
   },
   "k-read/r24": {
@@ -7015,7 +7015,7 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "ae78be509",
+   "commit": "170be2998",
    "date": "2026-12-22"
   },
   "k-read/r25": {
@@ -7026,7 +7026,7 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "ae78be509",
+   "commit": "170be2998",
    "date": "2026-12-22"
   },
   "k-read/r26": {
@@ -7037,7 +7037,7 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "ae78be509",
+   "commit": "170be2998",
    "date": "2026-12-22"
   },
   "k-read/r27": {
@@ -7048,7 +7048,7 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "ab2d1091f",
+   "commit": "170be2998",
    "date": "2026-12-22"
   },
   "k-read/r28": {
@@ -7059,7 +7059,7 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "ab2d1091f",
+   "commit": "170be2998",
    "date": "2026-12-22"
   },
   "k-read/r29": {
@@ -7070,7 +7070,7 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "ae78be509",
+   "commit": "170be2998",
    "date": "2026-12-22"
   },
   "k-read/r30": {
@@ -7081,7 +7081,7 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "ab2d1091f",
+   "commit": "170be2998",
    "date": "2026-12-22"
   },
   "k-read/r31": {
@@ -7092,7 +7092,7 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "ab2d1091f",
+   "commit": "170be2998",
    "date": "2026-12-22"
   },
   "k-read/r32": {
@@ -7103,7 +7103,7 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "ae78be509",
+   "commit": "170be2998",
    "date": "2026-12-22"
   },
   "k-read/r33": {
@@ -7114,7 +7114,7 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "ae78be509",
+   "commit": "170be2998",
    "date": "2026-12-22"
   },
   "k-read/r34": {
@@ -7125,7 +7125,7 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "ae78be509",
+   "commit": "170be2998",
    "date": "2026-12-22"
   },
   "k-read/r35": {
@@ -7136,7 +7136,7 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "ae78be509",
+   "commit": "170be2998",
    "date": "2026-12-22"
   },
   "k-read/r36": {
@@ -7147,7 +7147,7 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "ae78be509",
+   "commit": "170be2998",
    "date": "2026-12-22"
   },
   "k-read/r37": {
@@ -7158,7 +7158,7 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "ae78be509",
+   "commit": "8e78958e8",
    "date": "2026-12-22"
   },
   "k-read/r38": {
@@ -7169,7 +7169,7 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "ae78be509",
+   "commit": "8e78958e8",
    "date": "2026-12-22"
   },
   "k-read/r39": {
@@ -7180,7 +7180,7 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "ae78be509",
+   "commit": "170be2998",
    "date": "2026-12-22"
   },
   "k-read/r40": {
@@ -7191,7 +7191,7 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "ae78be509",
+   "commit": "170be2998",
    "date": "2026-12-22"
   },
   "k-read/r41": {
@@ -7202,7 +7202,7 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "ae78be509",
+   "commit": "170be2998",
    "date": "2026-12-22"
   },
   "k-read/r42": {
@@ -7213,7 +7213,7 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "ae78be509",
+   "commit": "170be2998",
    "date": "2026-12-22"
   },
   "k-read/r43": {
@@ -7224,7 +7224,7 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "ab2d1091f",
+   "commit": "170be2998",
    "date": "2026-12-22"
   },
   "k-read/r44": {
@@ -7235,7 +7235,7 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "ae78be509",
+   "commit": "170be2998",
    "date": "2026-12-22"
   },
   "k-read/r45": {
@@ -7246,7 +7246,7 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "ae78be509",
+   "commit": "170be2998",
    "date": "2026-12-22"
   },
   "k-read/r46": {
@@ -7257,7 +7257,7 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "ae78be509",
+   "commit": "170be2998",
    "date": "2026-12-22"
   },
   "g3-words/ws1": {
