@@ -137,10 +137,10 @@
   "due": "2026-12-27"
  },
  {
-  "id": "M3-FIX-L23-G3",
+  "id": "M3-CONNEC-L23-G3",
   "sn": "Math",
   "g": "3",
-  "m": "FIX",
+  "m": "CONNECT GAME",
   "n": 1,
   "ids": [
    "g3-math/geo3"
@@ -153,8 +153,8 @@
   "id": "M3-VERIFY-L23-G3",
   "sn": "Math",
   "g": "3",
-  "m": "VERIFY (look)",
-  "n": 15,
+  "m": "VERIFY (checks)",
+  "n": 10,
   "ids": [
    "g3-math/est1",
    "g3-math/est2",
@@ -164,9 +164,21 @@
    "g3-math/frac3d",
    "g3-math/frac3e",
    "g3-math/word3",
-   "g3-math/meas3a",
    "g3-math/pv10k",
-   "g3-math/col3",
+   "g3-math/col3"
+  ],
+  "owner": "L23-G3",
+  "rev": "COORD",
+  "due": "2026-12-26"
+ },
+ {
+  "id": "M3-VERIFY-L23-G3",
+  "sn": "Math",
+  "g": "3",
+  "m": "VERIFY (look)",
+  "n": 5,
+  "ids": [
+   "g3-math/meas3a",
    "g3-math/mul3",
    "g3-math/rem3",
    "g3-math/per3",
@@ -1046,27 +1058,6 @@
   "due": "2026-12-26"
  },
  {
-  "id": "GR5-BUILD-G5-TAIL",
-  "sn": "Grammar, capitals and punctuation",
-  "g": "5",
-  "m": "BUILD",
-  "n": 9,
-  "ids": [
-   "MECH.L05.12",
-   "GRAM.L05.49",
-   "GRAM.L05.50",
-   "GRAM.L05.51",
-   "GRAM.L05.52",
-   "MECH.L05.13",
-   "GRAM.L05.53",
-   "GRAM.L05.54",
-   "GRAM.L05.55"
-  ],
-  "owner": "G5-TAIL",
-  "rev": "COORD",
-  "due": "2026-12-25"
- },
- {
   "id": "GR5-CONNEC-GR5-FIX2",
   "sn": "Grammar, capitals and punctuation",
   "g": "5",
@@ -1169,7 +1160,7 @@
   "sn": "Grammar, capitals and punctuation",
   "g": "5",
   "m": "VERIFY (checks)",
-  "n": 19,
+  "n": 28,
   "ids": [
    "grammar/g5-19",
    "grammar/g5-20",
@@ -1189,7 +1180,16 @@
    "grammar/g5-56",
    "grammar/g5-57",
    "grammar/g5-58",
-   "grammar/g5-59"
+   "grammar/g5-59",
+   "grammar/g5-60",
+   "grammar/g5-61",
+   "grammar/g5-62",
+   "grammar/g5-63",
+   "grammar/g5-64",
+   "grammar/g5-65",
+   "grammar/g5-66",
+   "grammar/g5-67",
+   "grammar/g5-68"
   ],
   "owner": "G5-TAIL",
   "rev": "COORD",
