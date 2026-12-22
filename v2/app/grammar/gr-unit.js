@@ -79,16 +79,19 @@
   var planOf = function (C) {
     var lv = [C.L1, C.L2, C.L3].map(function (pool) { var a = pool.filter(isAct).length; return { pool: pool, a: a, p: pool.length - a }; });
     var n = C.per || (C.short ? 2 : 4), ca = C.check.filter(isAct).length, cp = C.check.length - ca;
-    lv.forEach(function (l) { l.na = Math.min(l.a, Math.max(Math.ceil(n * 2 / 3), n - l.p)); });
+    lv.forEach(function (l) { l.na = Math.min(l.a, Math.max(Math.ceil(n * 2 / 3), n - l.p)); });   /* a level with one act: it is his first try in its slot; after a miss the fresh one may be a choice (gen) */
     var cna = Math.min(ca, Math.max(4, 6 - cp)), want = Math.ceil((3 * n + 6) * 2 / 3), got = function () { return lv.reduce(function (s, l) { return s + l.na; }, cna); };
     lv.forEach(function (l) { while (got() < want && l.na < Math.min(l.a, n)) l.na++; });   /* too few acts in one level: more from another, if it has them */
     while (got() < want && cna < Math.min(ca, 6)) cna++;
     return { n: n, lv: lv, cna: cna };
   };
   var split2 = function (pool) { var A = [], P = []; pool.forEach(function (it) { (isAct(it) ? A : P).push(it); }); return { A: A, P: P }; };
-  var gen = function (l, n) { var s = split2(l.pool), bA = s.A.length ? bag(s.A) : null, bP = s.P.length ? bag(s.P) : null, at = pickAt(n, n - l.na);
-    return function (k) { if (k === undefined) return (bA || bP)();   /* the mixed review: today's skill, as an act when there is one */
-      return (at[k % n] && bP ? bP : bA || bP)(); }; };
+  /* a fresh question after a miss (never the one he just missed): a bag that names the item it drew, and a second try (or the other bag) on a repeat */
+  var ibag = function (pool) { var left = []; return function () { if (!left.length) left = PV.shuf(pool.map(function (_, i) { return i; })); var i = left.pop(); return { i: i, it: pool[i] }; }; };
+  var gen = function (l, n) { var s = split2(l.pool), bA = s.A.length ? ibag(s.A) : null, bP = s.P.length ? ibag(s.P) : null, at = pickAt(n, n - l.na), last = null;
+    var draw = function (b, o) { var d = b(); if (d.it === last) d = b(); if (d.it === last && o) d = o(); last = d.it; return mix(copy(d.it)); };
+    return function (k) { if (k === undefined) return draw(bA || bP, bA ? bP : null);   /* the mixed review: today's skill, as an act when there is one */
+      return at[k % n] && bP ? draw(bP, bA) : draw(bA || bP, bA ? bP : null); }; };
   window.GRU = function (C) {
     GAP = C.gap !== false && C.scene !== false;   /* GR-FIX 2026-12-22: on in every lesson now that every lesson has its scene; gap: false keeps the picks */
     /* C.alt = { 'Eli and Shmuli sold plums.': ['Shmuli and Eli sold plums.'] }: other right orders for a built sentence */
