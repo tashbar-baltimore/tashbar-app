@@ -49,12 +49,75 @@
       return G4.shuf({ kind: 'pick', say: 'Which is a perfect square?', show: tell('A perfect square is a whole number times itself.'), opts: [String(k * k), String(k * k + 1), String((k + 1) * (k + 1) - 1)], right: 0, n: String(k * k), short: 'perfect ' + k * k,
         why: k + ' × ' + k + ' = <b>' + k * k + '</b>. The others sit between two squares.' }); }
   };
+  /* ---- THE BOARD ON THE PICTURE (M678-S1 2026-12-22, check S1). Three models he works on, on a board beside Zeidy's chessboard (on a
+     phone the board covers the picture, so every tap is big enough for a finger):
+     SQUARE: N tiles make a square. He taps a tile to mark rows and columns; the board says how many that makes. The side of the square
+     that uses all N is √N (and a rectangle is not a square).
+     CUBE: N small cubes make a big cube. He picks how many along an edge; the board builds that cube and counts it: ∛N.
+     TWO ANSWERS: x² = p on a number line: he taps every x that works. −k times −k makes p too. ---- */
+  var $1 = function (q) { return document.querySelector(q); }, $$1 = function (q) { return Array.prototype.slice.call(document.querySelectorAll(q)); };
+  var BOARD = [40, 3, 97, 96], boxes = function () { BOARD = window.innerWidth < 700 ? [2, 3, 98, 97] : [40, 3, 97, 96]; };
+  var onPic = function (inner) { var el = $1('#pvspots'); if (!el) return false; el.innerHTML = '<div style="position:absolute;left:' + BOARD[0] + '%;top:' + BOARD[1] + '%;width:' + (BOARD[2] - BOARD[0]) + '%;height:' + (BOARD[3] - BOARD[1]) + '%;background:rgba(255,250,240,.95);border:3px solid #7a5a2a;border-radius:8px;box-shadow:0 4px 12px rgba(40,25,5,.45)">' + inner + '</div>'; if ($1('#pvsc')) $1('#pvsc').classList.add('asking'); return true; };
+  var tap = function (q) { var e = $1(q); if (e) e.dispatchEvent(new MouseEvent('click', { bubbles: true })); };
+  var square = function (k, story) {
+    var N = k * k, G = Math.min(15, k + 3), it = { kind: 'tsq', act: true, drawn: 1, n: k, say: story ? 'How long is a side? Make the square.' : 'Make a square of ' + N + ' tiles.', show: story ? tell('A square board has area ' + N + ' square inches.') : Bs('√' + N + ' = ' + Q), short: (story ? 'area ' : '√') + N,
+      why: k + ' rows of ' + k + ': ' + k + ' × ' + k + ' = ' + N + '. So √' + N + ' = <b>' + k + '</b>' + (story ? ' inches.' : '.'), pay: k + ' × ' + k + '!' };
+    it.draw = function (sc, head, finish) { var r = 0, c = 0; boxes();
+      PV.show(sc, head + STAGE.say(it.say) + it.show + '<div class="runline" id="rl"></div><div class="hopbtns"><button class="trade" id="hck">Check</button></div>');
+      var shw = function () { var u = 300 / G, h = '<svg viewBox="0 0 330 330" style="width:100%;height:100%" role="img" aria-label="a board of tiles">';
+        for (var y = 0; y < G; y++) for (var x = 0; x < G; x++) h += '<rect data-tq="' + y + ',' + x + '" x="' + (15 + x * u) + '" y="' + (15 + y * u) + '" width="' + u + '" height="' + u + '" fill="' + (y < r && x < c ? ((x + y) % 2 ? '#6b4a2a' : '#e8c48a') : '#fffaf0') + '" stroke="#b39a6e" stroke-width="1" style="cursor:pointer"/>';
+        onPic(h + '</svg>');
+        $1('#rl').innerHTML = !r ? 'Need ' + N + ' tiles. Tap a tile to mark a corner.' : r + ' × ' + c + ' = <b>' + r * c + '</b> tiles' + (r !== c ? ' &nbsp; (not a square)' : '') + (r * c !== N ? ' &nbsp; need ' + N : '');
+        $$1('[data-tq]').forEach(function (q) { q.onclick = function () { var p = q.dataset.tq.split(','); r = +p[0] + 1; c = +p[1] + 1; STAGE.tone([[400 + r * c * 2, .04, .06, 'sine']]); shw(); }; }); };
+      $1('#hck').onclick = function () { if (!r) { PV.info('Tap a tile first.'); return; } finish(r === k && c === k, r + ' × ' + c, $1('#hck'), it.why); };
+      shw(); };
+    it.auto = function (wrong) { tap('[data-tq="' + (k - 1) + ',' + (wrong ? k : k - 1) + '"]'); $1('#hck').click(); };
+    return it; };
+  var cubeOf = function (k, story) {
+    var N = k * k * k, it = { kind: 'tcube', act: true, drawn: 1, n: k, say: story ? 'How many along one edge?' : 'Build a cube of ' + N + ' small cubes.', show: story ? tell(N + ' small cubes make one big cube.') : Bs('∛' + N + ' = ' + Q), short: (story ? 'cubes ' : '∛') + N,
+      why: k + ' × ' + k + ' × ' + k + ' = ' + N + '. So ∛' + N + ' = <b>' + k + '</b>.', pay: k + ' along each edge!' };
+    var iso = function (e) { if (!e) return ''; var u = Math.min(36, 150 / e), ox = 165, oy = 60, h = '', P = function (x, y, z) { return [ox + (x - y) * u * 0.87, oy + (x + y) * u * 0.5 + (e - z) * u]; },
+        q = function (a, b, c, d, f) { return '<polygon points="' + [a, b, c, d].map(function (p) { return p.join(','); }).join(' ') + '" fill="' + f + '" stroke="#3a2a1a" stroke-width="1.2"/>'; };
+      for (var i = 0; i < e; i++) for (var j = 0; j < e; j++) h += q(P(i, j, e), P(i + 1, j, e), P(i + 1, j + 1, e), P(i, j + 1, e), '#f2c14e');
+      for (i = 0; i < e; i++) for (var z = 0; z < e; z++) { h += q(P(i, e, z), P(i + 1, e, z), P(i + 1, e, z + 1), P(i, e, z + 1), '#d98f2b'); h += q(P(e, i, z), P(e, i + 1, z), P(e, i + 1, z + 1), P(e, i, z + 1), '#b8711a'); }
+      return h; };
+    it.draw = function (sc, head, finish) { var e = 0; boxes();
+      PV.show(sc, head + STAGE.say(it.say) + it.show + '<div class="runline" id="rl"></div><div class="hopbtns">' + [1, 2, 3, 4, 5, 6, 7].map(function (g) { return '<button class="trade" data-ce="' + g + '" style="min-width:48px">' + g + '</button>'; }).join('') + '<button class="trade" id="hck">Check</button></div>');
+      var shw = function () { onPic('<svg viewBox="0 0 330 330" style="width:100%;height:100%" role="img" aria-label="a cube of small cubes, ' + e + ' along each edge">' + iso(e) + '</svg>');
+        $1('#rl').innerHTML = !e ? 'Need ' + N + ' small cubes. Tap how many along an edge.' : e + ' × ' + e + ' × ' + e + ' = <b>' + e * e * e + '</b>' + (e * e * e !== N ? ' &nbsp; need ' + N : ''); };
+      $$1('[data-ce]').forEach(function (b) { b.onclick = function () { e = +b.dataset.ce; STAGE.tone([[420 + e * 50, .05, .08, 'triangle']]); shw(); }; });
+      $1('#hck').onclick = function () { if (!e) { PV.info('Tap a number first.'); return; } finish(e === k, e, $1('#hck'), it.why); };
+      shw(); };
+    it.auto = function (wrong) { tap('[data-ce="' + (wrong ? k + 1 : k) + '"]'); $1('#hck').click(); };
+    return it; };
+  var both = function (k) {
+    var p = k * k, M = k + 3, it = { kind: 'tline', act: true, drawn: 1, n: k + ' and −' + k, say: 'x² = ' + p + '. Tap every x that works.', show: Bs('x × x = ' + p), short: 'x² = ' + p,
+      why: k + ' × ' + k + ' = ' + p + ', and −' + k + ' × −' + k + ' = ' + p + ' too. <b>' + k + ' and −' + k + '</b>.', pay: 'Both of them!' };
+    it.draw = function (sc, head, finish) { var on = {}; boxes();
+      PV.show(sc, head + STAGE.say(it.say) + it.show + '<div class="runline" id="rl"></div><div class="hopbtns"><button class="trade" id="hck">Check</button></div>');
+      var shw = function () { var X = function (v) { return 165 + v * 150 / M; }, h = '<svg viewBox="0 70 330 170" style="width:100%;height:100%" role="img" aria-label="a number line from −' + M + ' to ' + M + '">';
+        h += '<line x1="10" y1="160" x2="320" y2="160" stroke="#3a2a1a" stroke-width="3"/>';
+        for (var v = -M; v <= M; v++) { h += '<line x1="' + X(v) + '" y1="' + (v ? 150 : 142) + '" x2="' + X(v) + '" y2="170" stroke="#3a2a1a" stroke-width="' + (v ? 1.8 : 3) + '"/>' + (v % 2 === 0 || M <= 8 ? '<text x="' + X(v) + '" y="192" font-size="12" font-weight="800" text-anchor="middle" fill="#3a2a1a">' + sg(v) + '</text>' : '');
+          if (on[v]) h += '<circle cx="' + X(v) + '" cy="160" r="8" fill="#e0452b"/><text x="' + X(v) + '" y="132" font-size="12" font-weight="800" text-anchor="middle" fill="#e0452b">' + sg(v) + '</text>';
+          h += '<rect data-tl="' + v + '" x="' + (X(v) - 75 / M) + '" y="100" width="' + 150 / M + '" height="110" fill="rgba(0,0,0,0)" style="cursor:pointer"/>'; }
+        onPic(h + '</svg>'); var ks = Object.keys(on).map(Number).sort(function (a, b) { return a - b; });
+        $1('#rl').innerHTML = ks.length ? ks.map(function (v) { return sg(v) + ' × ' + sg(v) + ' = ' + v * v; }).join(' &nbsp; ') : 'Tap a number. Tap it again to take it back.';
+        $$1('[data-tl]').forEach(function (q) { q.onclick = function () { var v = +q.dataset.tl; if (on[v]) delete on[v]; else on[v] = 1; STAGE.tone([[500 + v * 10, .05, .08, 'triangle']]); shw(); }; }); };
+      $1('#hck').onclick = function () { var ks = Object.keys(on).map(Number); if (!ks.length) { PV.info('Tap a number first.'); return; } finish(ks.length === 2 && on[k] && on[-k], ks.sort(function (a, b) { return a - b; }).map(sg).join(' and '), $1('#hck'), it.why); };
+      shw(); };
+    it.auto = function (wrong) { tap('[data-tl="' + k + '"]'); if (!wrong) tap('[data-tl="' + (-k) + '"]'); $1('#hck').click(); };
+    return it; };
+  I.SQ = function () { return square(R(2, 12)); };
+  I.SA = function () { return square(R(3, 12), true); };
+  I.CB = function () { return cubeOf(R(2, 6)); };
+  I.CV = function () { return cubeOf(R(2, 6), true); };
+  I.TW = function () { return both(R(3, 9)); };
   var LEVELS = [
-    { name: 'Level 1: square roots', n: 6, gen: function (k) { return [I.sq, I.area, I.perfect, I.sq, I.dec, I.area][k](); } },
-    { name: 'Level 2: cube roots', n: 6, gen: function (k) { return [I.cube, I.vol, function () { return I.cube(1); }, I.sq, I.vol, I.cube][k](); } },
-    { name: 'Level 3: solve x² and x³', n: 6, gen: function (k) { return [I.two, I.three, I.dec, I.two, I.perfect, I.three][k](); } }
+    { name: 'Level 1: square roots', n: 6, gen: function (k) { return [I.SQ, I.SA, I.perfect, I.SQ, I.dec, I.SA][k](); } },
+    { name: 'Level 2: cube roots', n: 6, gen: function (k) { return [I.CB, I.CV, function () { return I.cube(1); }, I.SQ, I.CV, I.cube][k](); } },
+    { name: 'Level 3: solve x² and x³', n: 6, gen: function (k) { return [I.TW, I.three, I.TW, I.SQ, I.TW, I.three][k](); } }
   ];
-  var checkSet = function () { return [I.sq(), I.cube(), I.area(), I.vol(), I.two(), I.three()]; };
+  var checkSet = function () { return [I.SQ(), I.cube(), I.SA(), I.CV(), I.TW(), I.three()]; };
   var S = [], box = { stars: 1 };
   S.push({ id: 'hook', sec: 'warm', label: 'Zeidy\'s chessboard', run: function (sc) {
     PV.show(sc, STAGE.say('Zeidy\'s <em>chessboard</em>!') + '<div class="scene"><img src="' + PIC.scene + '" alt="' + PIC.alt + '"><div class="side">' +
@@ -91,13 +154,13 @@
     G4.worked(sc, 'Roots of <em>small numbers</em> too.', [Bs('√0.25 = ?'), Bs('0.5 × 0.5 = 0.25'), Bs('√0.25 = 0.5')],
       ['0.25 is less than 1.', 'Try 0.5: it makes 0.25.', 'So the square root is 0.5.'], 'Check it: times itself.');
   } });
-  S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Which number times itself?', false]; PV.ask(sc, I.sq(), 'learn', PV.go); } });
+  S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Same number of rows and columns.', false]; PV.ask(sc, square(6), 'learn', PV.go); } });
   S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['Try a minus number too.', true];
     PV.ask(sc, { kind: 'who', say: 'x² = 36. What is x?', show: Bs('x² = 36'),
       opts: [{ name: 'Yehuda', say: 'It is 18. 36 ÷ 2 = 18.', pic: PIC.yehuda }, { name: 'Tzvi', say: 'It is 6 only.', pic: PIC.tzvi }, { name: 'Binyamin', say: 'It is 6 or −6. Both make 36.', pic: PIC.binyamin }], right: 2,
       why: '6 × 6 = 36 and −6 × −6 = 36: <b>6 or −6</b>.', pay: 'Binyamin is right!' }, 'learn', PV.go);
   } });
-  S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Three of the same make it.', true]; PV.ask(sc, I.vol(), 'learn', PV.go); } });
+  S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['The same number along every edge.', true]; PV.ask(sc, cubeOf(3, true), 'learn', PV.go); } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Minus three times stays minus.', true]; PV.ask(sc, I.cube(1), 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
   /* five boards, boxes and squares: [name, story, right way, two slips, answer] */
@@ -135,5 +198,5 @@
   } });
   G4.checkScreen(S, checkSet, box);
   G4.done(S, { say: '√: <em>what times itself</em> makes it?', pic: PIC.scene, alt: PIC.alt, title: 'Your boards and boxes', home: 'Find a square tile floor. Count one side.' }, box);
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [[PIC.scene, PIC.alt]], id: 'g8-root9', skill: 'I can find square roots and cube roots, and solve x² = 49.', builds: 'Level 8: powers and scientific notation', grower: { label: 'Squares', slots: 40 }, screens: S }); });
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, scene: { pic: PIC.scene, alt: PIC.alt, work: true }, photos: [[PIC.scene, PIC.alt]], id: 'g8-root9', skill: 'I can find square roots and cube roots, and solve x² = 49.', builds: 'Level 8: powers and scientific notation', grower: { label: 'Squares', slots: 40 }, screens: S }); });
 })();
