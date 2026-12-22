@@ -30,3 +30,9 @@
 
 ## How to check
 `node docs/v2-all/program/ledger.js` · `NOBROWSER=1 node v2/tests/sky-bridges.js` (bank) · `node v2/tests/sky-bridges.js` (plays) · `node v2/tests/half.js` · `node v2/tests/game-mistakes.js`.
+
+## 2026-12-22 21:50 UTC (daily check-in)
+- The four CORE-28 child seats (GR-BUILD, GR-FIX, RD-BUILD, RD-FIX) stopped at 02:54 UTC: the account hit its 5-hour usage limit. Their rows were taken over on the MONDAY board (seat MON); not restarted.
+- The MONDAY board (`LEDGER.md` section MONDAY, `MONDAY.md`, `program/monday.json`) is the one tracker; it reads `batches.json`. CORE-28 runs no second tracker. This branch merged claude/v2-all with its docs kept as they are there.
+- SKY-20 is a candidate on this branch for the Sky Bridges owner (G-SKY): add1 → AT, fact1 → AF, instead of the board's 'A6,A5' and 'A1,A2,A4,A3,A5,A6' (two fresh reviews favour AT/AF). New check found g4-math area5, cmp5, fact5 still opening AR, TA, FP after G-SKY-MATCH moved them to AA, T5, F5: lesson lines fixed here. sky-bridges.js on the merged build 8955c1a7c: 18 ok, 0 fails (AT whole road at 1366, AF at 390).
+- Next: the owner merges this branch into claude/v2-all (or says no); lesson replays of add1, fact1, area5, cmp5, fact5 on 8955c1a7c.
