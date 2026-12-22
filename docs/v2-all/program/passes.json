@@ -1793,7 +1793,7 @@
 "v2/app/g3-math/col3.js"
 ],
 "play": {
-"at": "80bfdea94",
+"at": "eb39917a2",
 "both": true,
 "stale": []
 },
@@ -1809,7 +1809,7 @@
 "v2/app/g3-math/dec3.js"
 ],
 "play": {
-"at": "80bfdea94",
+"at": "eb39917a2",
 "both": true,
 "stale": []
 },
@@ -1889,7 +1889,7 @@
 "v2/app/g3-math/est1.js"
 ],
 "play": {
-"at": "80bfdea94",
+"at": "eb39917a2",
 "both": true,
 "stale": []
 },
@@ -1905,18 +1905,14 @@
 "v2/app/g3-math/est2.js"
 ],
 "play": {
-"at": "80c7d05e4",
+"at": "eb39917a2",
 "both": true,
-"stale": [
-"v2/app/g3-math/est2.js"
-]
+"stale": []
 },
 "rules": {
-"at": "5b8428875",
+"at": "18f4cf2ba",
 "ok": true,
-"stale": [
-"v2/app/g3-math/est2.js"
-]
+"stale": []
 }
 },
 "g3-math/frac3a": {
@@ -1925,7 +1921,7 @@
 "v2/app/g3-math/frac3a.js"
 ],
 "play": {
-"at": "67030cb44",
+"at": "eb39917a2",
 "both": true,
 "stale": []
 },
@@ -1941,18 +1937,14 @@
 "v2/app/g3-math/frac3b.js"
 ],
 "play": {
-"at": "80c7d05e4",
+"at": "eb39917a2",
 "both": true,
-"stale": [
-"v2/app/g3-math/frac3b.js"
-]
+"stale": []
 },
 "rules": {
-"at": "5b8428875",
+"at": "18f4cf2ba",
 "ok": true,
-"stale": [
-"v2/app/g3-math/frac3b.js"
-]
+"stale": []
 }
 },
 "g3-math/frac3c": {
@@ -1961,18 +1953,14 @@
 "v2/app/g3-math/frac3c.js"
 ],
 "play": {
-"at": "80c7d05e4",
+"at": "eb39917a2",
 "both": true,
-"stale": [
-"v2/app/g3-math/frac3c.js"
-]
+"stale": []
 },
 "rules": {
-"at": "5b8428875",
+"at": "18f4cf2ba",
 "ok": true,
-"stale": [
-"v2/app/g3-math/frac3c.js"
-]
+"stale": []
 }
 },
 "g3-math/frac3d": {
@@ -1981,7 +1969,7 @@
 "v2/app/g3-math/frac3d.js"
 ],
 "play": {
-"at": "80bfdea94",
+"at": "eb39917a2",
 "both": true,
 "stale": []
 },
@@ -1997,7 +1985,7 @@
 "v2/app/g3-math/frac3e.js"
 ],
 "play": {
-"at": "67030cb44",
+"at": "eb39917a2",
 "both": true,
 "stale": []
 },
@@ -2013,13 +2001,13 @@
 "v2/app/g3-math/geo3.js"
 ],
 "play": {
-"at": "798efc743",
+"at": "eb39917a2",
 "both": true,
 "stale": []
 },
 "rules": {
-"at": "0e29b6758",
-"ok": false,
+"at": "18f4cf2ba",
+"ok": true,
 "stale": []
 }
 },
@@ -2045,7 +2033,7 @@
 "v2/app/g3-math/mul3.js"
 ],
 "play": {
-"at": "80bfdea94",
+"at": "eb39917a2",
 "both": true,
 "stale": []
 },
@@ -2093,7 +2081,7 @@
 "v2/app/g3-math/pv10k.js"
 ],
 "play": {
-"at": "80bfdea94",
+"at": "eb39917a2",
 "both": true,
 "stale": []
 },
@@ -2109,7 +2097,7 @@
 "v2/app/g3-math/rem3.js"
 ],
 "play": {
-"at": "80bfdea94",
+"at": "eb39917a2",
 "both": true,
 "stale": []
 },
@@ -2253,18 +2241,14 @@
 "v2/app/g3-math/word3.js"
 ],
 "play": {
-"at": "80c7d05e4",
+"at": "eb39917a2",
 "both": true,
-"stale": [
-"v2/app/g3-math/word3.js"
-]
+"stale": []
 },
 "rules": {
-"at": "5b8428875",
+"at": "18f4cf2ba",
 "ok": true,
-"stale": [
-"v2/app/g3-math/word3.js"
-]
+"stale": []
 }
 },
 "g3-words/ws1": {

@@ -624,7 +624,7 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "80bfdea94",
+   "commit": "eb39917a2",
    "date": "2026-12-22"
   },
   "g4-math/pv5b": {
@@ -690,7 +690,7 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "80bfdea94",
+   "commit": "eb39917a2",
    "date": "2026-12-22"
   },
   "g2-words/ws2": {
@@ -1559,7 +1559,7 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "80bfdea94",
+   "commit": "eb39917a2",
    "date": "2026-12-22"
   },
   "g4-math/efr5": {
@@ -2274,7 +2274,7 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "80bfdea94",
+   "commit": "eb39917a2",
    "date": "2026-12-22"
   },
   "g4-math/pv5c": {
@@ -2318,7 +2318,7 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "80bfdea94",
+   "commit": "eb39917a2",
    "date": "2026-12-22"
   },
   "g3-math/frac3a": {
@@ -2329,7 +2329,7 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "67030cb44",
+   "commit": "eb39917a2",
    "date": "2026-12-22"
   },
   "g3-math/frac3e": {
@@ -2340,7 +2340,7 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "67030cb44",
+   "commit": "eb39917a2",
    "date": "2026-12-22"
   },
   "g2-words/ws3": {
@@ -3209,7 +3209,7 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "798efc743",
+   "commit": "eb39917a2",
    "date": "2026-12-22"
   },
   "g4-math/mix5": {
@@ -3924,7 +3924,7 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "80bfdea94",
+   "commit": "eb39917a2",
    "date": "2026-12-22"
   },
   "g4-math/pv5d": {
@@ -3968,7 +3968,7 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "80c7d05e4",
+   "commit": "eb39917a2",
    "date": "2026-12-22"
   },
   "g3-math/frac3b": {
@@ -3979,7 +3979,7 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "80c7d05e4",
+   "commit": "eb39917a2",
    "date": "2026-12-22"
   },
   "g3-math/meas3a": {
@@ -5563,7 +5563,7 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "80bfdea94",
+   "commit": "eb39917a2",
    "date": "2026-12-22"
   },
   "g4-math/pv5a": {
@@ -5618,7 +5618,7 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "80c7d05e4",
+   "commit": "eb39917a2",
    "date": "2026-12-22"
   },
   "g3-math/frac3c": {
@@ -5629,7 +5629,7 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "80c7d05e4",
+   "commit": "eb39917a2",
    "date": "2026-12-22"
   },
   "g2-words/ws1": {
