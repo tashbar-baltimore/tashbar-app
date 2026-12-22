@@ -7,7 +7,17 @@
   "how": "Answers: generated 8,160 errands (every level, 40 rounds x 12 errands, all 21 kinds) through MARKETBANK.make and re-solved each one from its own data, not the judge's text: coin sums, differences, jug and pint conversions, bar and picture-graph questions (more, all, two, most, fewest, with no ties), pay with the fewest coins accepted and one extra penny refused, times on the 5s. Ran v2/tests/market.js with screenshots (FAILS 0: all 15 shops at 1366 with 2 misses each, first 3 errands of every shop at 390) and looked at the coins, clock, where, long and graph screens, the rush (goat), miss cards, How to do it, the teach-again card and the payoff. Played c-clock at 390 to a clock read; played c-coins with ?calm=1 at 1366. 0 page errors. SwiftShader only, no Chromebook FPS.",
   "wrong_answers": 0,
   "wrong_answers_checked": 8160,
-  "scores": { "fun": 4, "danger_suspense": 3, "humor": 4, "clarity": 4, "never_blocks": 5, "words": 4, "art": 4, "rewards": 4, "calm": 2 },
+  "scores": {
+    "fun": 4,
+    "danger_suspense": 3,
+    "humor": 4,
+    "clarity": 4,
+    "never_blocks": 5,
+    "words": 4,
+    "art": 4,
+    "rewards": 4,
+    "calm": 2
+  },
   "must_fix": [
     "Calm: with ?calm=1 the street life still plays (c-coins, 2 errands in: the kitten is in the wagon; gk-still is false). street.js still() asks only GKIT.still(), and the kit starts still only from the device's reduced-motion, so ?calm=1 (and body.calm) never reach it. Fix in street.js: function still() { ... || (window.STAGE && STAGE.calm && STAGE.calm()); } (STAGE.calm() reads reduced-motion, ?calm=1, gk-still and body.calm). Then the goat, kitten, ducks, sparks and leap stay off in Calm as the handoff says."
   ],
@@ -17,6 +27,16 @@
     "The payoff painting shows the same boy twice (pulling the wagon on the left, cheering on the right).",
     "On the count miss card the running totals (10, 20, 25, 26) show over the coins: good teaching; the nickel looks the same size as the dimes in the coin row (art)."
   ],
-  "screens_looked_at": ["1366 c-coins rush with the goat", "1366 c-coins count miss", "1366 k-where teach-again", "1366 k-long payoff", "390 c-clock miss", "390 c-coins pay", "390 c-clock read (12:00)", "1366 c-coins with ?calm=1 (kitten in the wagon)"],
-  "notes": "The street life is driven by his answers, never a clock: the goat waits while he thinks and he leaps it with a first-try right answer; a miss tumbles a parcel and rolls the wagon back one shop; nothing mocks a miss. The miss cards teach in one line, How to do it gives the steps, and the same kind missed twice brings 'Let us learn it again'. Passes once the Calm MUST is fixed (Calm scores 2 until then)."
+  "screens_looked_at": [
+    "1366 c-coins rush with the goat",
+    "1366 c-coins count miss",
+    "1366 k-where teach-again",
+    "1366 k-long payoff",
+    "390 c-clock miss",
+    "390 c-coins pay",
+    "390 c-clock read (12:00)",
+    "1366 c-coins with ?calm=1 (kitten in the wagon)"
+  ],
+  "notes": "The street life is driven by his answers, never a clock: the goat waits while he thinks and he leaps it with a first-try right answer; a miss tumbles a parcel and rolls the wagon back one shop; nothing mocks a miss. The miss cards teach in one line, How to do it gives the steps, and the same kind missed twice brings 'Let us learn it again'. Passes once the Calm MUST is fixed (Calm scores 2 until then).",
+  "must_fix_status": "Fixed 2026-12-22 16:00 UTC by the reviewer at the shared kit: v2/app/stage/game-kit.js starts still when ?calm=1 (the same sources as STAGE.calm()). Re-played c-coins with ?calm=1: gk-still on, no animals, no sparks. v2/tests/game-kit.js ok. Calm would now score 4."
 }
