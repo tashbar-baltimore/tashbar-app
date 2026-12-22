@@ -22,8 +22,8 @@
         why: a + '/' + b + ' = ' + a * d / b + '/' + d + '. ' + (ok ? '<b>Yes</b>, the same.' : '<b>No</b>, ' + n + '/' + d + ' is ' + (n * b > a * d ? 'more' : 'less') + '.') }; return first; }
   };
   var LEVELS = [
-    { name: 'Level 1: halves', n: 4, gen: function (k) { return [function () { return I.cover([[1, 2, 4], [1, 2, 6], [1, 2, 8]][turn++ % 3]); }, function () { return I.cover([1, 3, 6]); }, function () { return I.cover([1, 4, 8]); }, function () { return I.cover([1, 2, 10]); }][k](); } },
-    { name: 'Level 2: more than one piece', n: 4, gen: function (k) { return [function () { return I.cover(PV.pick([[2, 3, 6], [3, 4, 8], [2, 5, 10]])); }, I.same, function () { return I.cover(); }, I.same][k](); } },
+    { name: 'Level 1: one piece', n: 4, gen: function (k) { return [function () { return I.cover([[1, 2, 4], [1, 2, 6], [1, 2, 8]][turn++ % 3]); }, function () { return I.cover([1, 3, 6]); }, function () { return I.cover([1, 4, 8]); }, function () { return I.cover([1, 2, 10]); }][k](); } },
+    { name: 'Level 2: more than one piece', n: 4, gen: function (k) { return [function () { return I.cover(PV.pick([[2, 3, 6], [3, 4, 8], [2, 5, 10]])); }, I.same, function () { return I.name(); }, function () { return I.cover(); }][k](); } },
     { name: 'Level 3: times top and bottom', n: 4, gen: function (k) { return [function () { return I.name(); }, function () { return I.cover(); }, function () { return I.name(); }, I.same][k](); } }
   ];
   var checkSet = function () { return [I.cover([1, 2, 4]), I.name([1, 3, 6]), I.same(), I.cover([3, 4, 8]), I.name([2, 3, 6]), I.cover([1, 2, 6])]; };

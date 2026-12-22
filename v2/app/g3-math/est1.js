@@ -9,7 +9,7 @@
   var BOX = [14, 2, 86, 23];   /* the rounding line hangs on the classroom wall in the scene (pv.js 'round' with box; S1) */
   var near10 = function (v) { return Math.floor(v / 10) * 10 + (v % 10 >= 5 ? 10 : 0); }, near100 = function (v) { return Math.floor(v / 100) * 100 + (v % 100 >= 50 ? 100 : 0); };
   var I = {
-    ten: function (v, nop) { v = v || (R(1, 9) * 10 + PV.pick([1, 2, 3, 4, 6, 7, 8, 9])); var lo = Math.floor(v / 10) * 10, n = near10(v);
+    ten: function (v, nop) { v = v || (R(1, 9) * 10 + PV.pick([1, 2, 3, 4, 6, 7, 8, 9])); if (v % 10 === 0) v++;   /* never a number that is already a ten (fresh review l23g3) */ var lo = Math.floor(v / 10) * 10, n = near10(v);
       return { kind: 'round', act: true, box: BOX, v: v, lo: lo, st: 1, n: n, nop: !!nop, say: 'Round ' + v + ' to the nearest ten.', short: v + ' → ten',
         why: v + ' is ' + (v - lo) + ' from ' + lo + ' and ' + (lo + 10 - v) + ' from ' + (lo + 10) + '. <b>' + n + '</b>.' }; },
     half: function (nop) { var v = R(1, 9) * 10 + 5, lo = v - 5; return { kind: 'round', act: true, box: BOX, v: v, lo: lo, st: 1, n: lo + 10, nop: !!nop, say: 'Round ' + v + ' to the nearest ten.', short: v + ' → ten',
@@ -24,8 +24,8 @@
   };
   var LEVELS = [
     { name: 'Level 1: find it, then round', n: 4, gen: function (k) { return [function () { return I.ten(); }, function () { return I.ten(); }, function () { return I.half(); }, function () { return I.ten(); }][k](); } },
-    { name: 'Level 2: halfway and tens', n: 4, gen: function (k) { return [function () { return I.ten(0, true); }, function () { return I.half(true); }, function () { return I.rounds(); }, function () { return I.ten(0, true); }][k](); } },
-    { name: 'Level 3: hundreds', n: 4, gen: function (k) { return [function () { return I.hund(); }, function () { return I.hund(); }, function () { return I.ten(0, true); }, function () { return I.hund(); }][k](); } }
+    { name: 'Level 2: halfway and tens', n: 4, gen: function (k) { return [function () { return I.ten(); }, function () { return I.half(true); }, function () { return I.rounds(); }, function () { return I.ten(R(101, 189)); }][k](); } },
+    { name: 'Level 3: hundreds', n: 4, gen: function (k) { return [function () { return I.hund(); }, function () { return I.ten(R(201, 289)); }, function () { return I.hund(); }, function () { return I.hund(); }][k](); } }
   ];
   var checkSet = function () { return [I.ten(0, true), I.hund(), I.half(true), I.ten(R(11, 39), true), I.hund(), I.ten(R(61, 94), true)]; };
 
