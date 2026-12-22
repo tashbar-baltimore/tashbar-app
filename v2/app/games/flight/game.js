@@ -127,7 +127,7 @@ function start(id) {
   hud(); fitCam();
   card('<div class="fl-intro' + (L.boss ? ' fl-boss' : '') + '"' + (L.boss ? ' style="background-image:url(' + (MOOD[id] === 'night' ? PIC.night : PIC.storm) + ')"' : '') + '><img src="' + PIC.zeidy + '" alt="Zeidy"><p>' + HP.nums(LINE[id] || '') + '</p></div>');
   SP(LINE[id] || '');
-  const run = R; setTimeout(() => { if (R === run) next(); }, 2600);
+  const run = R; setTimeout(() => { if (R === run) next(); }, 2100);
 }
 function speedNow() { return (P.calm ? 0.8 : 1 + (R ? R.pressure : 0) * 0.25) + (has('engine') ? 0.2 : 0); }
 function hud() { const h = $('#hud'); if (!h) return; h.innerHTML = S.hud() + '<div class="fl-tag" id="tag"></div>' + (R && B.level(R.lv).boss ? '<div class="fl-storm' + (MOOD[R.lv] === 'night' ? ' dark' : '') + '" id="storm"><span>' + (MOOD[R.lv] === 'night' ? 'The dark' : 'The storm') + '</span><i><b></b></i><span>The farm</span></div>' : ''); S.wire(); tag(); stormBar(); }
@@ -257,7 +257,7 @@ function answered(ok) {
     if (R.streak % 3 === 0) setTimeout(() => W.trick(R.streak / 3 - 1), 300);
     if (counts) { pressure(); stormStep(true); }
     const run = R; save(); tag();
-    setTimeout(async () => { if (R !== run) return; await maybeBirds(); if (R === run) next(); }, 1400);
+    setTimeout(async () => { if (R !== run) return; await maybeBirds(); if (R === run) next(); }, 900);   /* G-FLIGHT pace: about 1.5 s less a turn than before (MONDAY: fast answers and fast feedback) */
     return;
   }
   /* a miss: the plane goes round; one line why, with the path, the right gate or the right field showing */
