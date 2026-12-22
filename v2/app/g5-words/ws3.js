@@ -4,6 +4,11 @@
    /ŭ/ (book) is oo (hooks). hoof is sorted with book (the way most of our boys say it). Builds on: Grade 4 Unit 18. Engine: ../g2-words/ws-unit.js. */
 WSU({
 id: 'g5-ws3', skill: 'I can spell the sounds in you, moon and book.', builds: 'Level 4 Unit 18: the oo sounds in moon and book', teams: 'oo|ew|ue|iew|ui|th|ion|ook',
+scene: { pic: '/pics/ws1-scene-sukkah.webp', alt: 'A sukkah with a leafy roof, a blank board at the front and three blank hanging cards',
+ /* S1-FIX 2026-12-22: library scene (art rule a) while order WS5-1 never came: the three piles hang on the three cards (you, moon, book); he spells each word on the big board; a piece is added with each first-try right answer */
+ places: [{ x: 34, y: 43, w: 17, h: 14 }, { x: 52, y: 43, w: 17, h: 14 }, { x: 71, y: 43, w: 17, h: 14 }],
+ at: { x: 50, y: 19, w: 50 },
+ grows: { pieces: ['/pics/ws-w-bamboo.webp', '/pics/ws-w-hoof.webp', '/pics/ws-w-tuna.webp'], size: 7, n: 8, path: [[22,6],[78,6],0] } },
 say: { beautiful: 'beau · ti · ful', shoe: 'sh · oe (oe says /oo/)', two: 't · w · o (w is silent; o says /oo/)', yolk: 'y · o · lk (l is silent)', type: 't · y · p + silent e (y says long i)', few: 'f · ew (says /yoo/)', mute: 'm · u · t + silent e (u says /yoo/)', amuse: 'a · muse (u says /yoo/, s says /z/)', hue: 'h · ue (says /yoo/)', view: 'v · iew (says /yoo/)', union: 'u · nion (u says /yoo/)',
  tuna: 'tu · na (u says /oo/)', duty: 'du · ty (u says /oo/)', lose: 'l · o · s · e (o says /oo/, s says /z/)', prove: 'p · r · o · v · e (o says /oo/)', plume: 'p · l · u · m + silent e (u says /oo/)', bruise: 'b · r · ui · s · e (ui says /oo/, s says /z/)',
  soothe: 's · oo · th · e', bamboo: 'bam · boo', handbook: 'hand + book', crooks: 'c · r · oo · k · s (oo as in book)', hooks: 'h · oo · k · s (oo as in book)', hoof: 'h · oo · f',

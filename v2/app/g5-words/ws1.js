@@ -4,6 +4,11 @@
    ou in rough and tough, au in laugh, ue in guess, ea in lead (the metal), o_e in dove (the bird). Builds on: Grade 4 Unit 1. Engine: ../g2-words/ws-unit.js. */
 WSU({
 id: 'g5-ws1', skill: 'I can spell short vowels, even tricky ones.', builds: 'Level 4 Unit 1: short vowels', teams: 'ough|augh|ue|ea|tch|ck|sh|ng|th|ff|ss',
+scene: { pic: '/pics/ws3-u01-hardware.webp', alt: 'A hardware store: a wall of empty wooden bins with blank tags above a long counter; two boys',
+ /* S1-FIX 2026-12-22: library scene (art rule a) while order WS5-1 never came: each pile goes into its own bin; he spells each word on the counter; a piece is added with each first-try right answer */
+ places: [{ x: 22, y: 20, w: 13, h: 15 }, { x: 45, y: 20, w: 13, h: 15 }, { x: 67, y: 20, w: 13, h: 15 }],
+ at: { x: 38, y: 80, w: 50 },
+ grows: { pieces: ['/pics/ws-w-stump.webp', '/pics/ws-w-wood.webp'], size: 7, n: 8, path: [[14,58],[66,58],0] } },
 say: { does: 'd · oe · s (oe says short u)', rough: 'r · ou · gh (ou says short u, gh says /f/)', tough: 't · ou · gh (ou says short u, gh says /f/)', laugh: 'l · au · gh (au says short a, gh says /f/)', guess: 'g · ue · ss (u is silent, e is short)',
  lead: 'l · ea · d (ea says short e, like the metal)', dove: 'd · o · v · e (o says short u; no word ends in v)', sense: 's · e · n · s · e (the e at the end is silent)',
  happily: 'happy: y to i, + ly', unkind: 'un + kind', carefully: 'care + ful + ly' },
