@@ -923,24 +923,12 @@
   "id": "GR3-VERIFY-GR3-FIX",
   "sn": "Grammar, capitals and punctuation",
   "g": "3",
-  "m": "VERIFY (checks)",
-  "n": 2,
-  "ids": [
-   "grammar/g3-2",
-   "grammar/g3-3"
-  ],
-  "owner": "GR3-FIX",
-  "rev": "GR6-FIX",
-  "due": "2026-12-26"
- },
- {
-  "id": "GR3-VERIFY-GR3-FIX",
-  "sn": "Grammar, capitals and punctuation",
-  "g": "3",
   "m": "VERIFY (look)",
-  "n": 60,
+  "n": 62,
   "ids": [
    "grammar/g3-1",
+   "grammar/g3-2",
+   "grammar/g3-3",
    "grammar/g3-4",
    "grammar/g3-7",
    "grammar/g3-8",
