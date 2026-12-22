@@ -28,11 +28,27 @@
     if (o.length < 2) add(k + (k % 100 === 0 ? 10 : 100), fmt(k + (k % 100 === 0 ? 10 : 100)) + ' is a different number from ' + s + '.');
     return o;
   }
+  /* a slip written the same way as the true buoy: 81/100 beside 81/1000 or 18/100, 60% beside 6%, 0.810 beside 0.0810 */
+  function lookAlike(k, t) {
+    var m = t.match(/^(\d+)\/(10|100|1000)$/);
+    if (m) {
+      var n = m[1], d = +m[2], sw = n.length === 2 && n[0] !== n[1] && n[1] !== '0' ? n[1] + n[0] : null;
+      if (sw && Math.random() < 0.5) return { t: sw + '/' + d, w: sw + '/' + d + ' has the digits swapped. ' + fmt(k) + ' is ' + n + '/' + d + '.' };
+      var d2 = d === 1000 ? 100 : d * 10, v = +n * 1000 / d2;
+      if (v !== k) return { t: n + '/' + d2, w: n + '/' + d2 + ' is ' + fmt(v) + ', not ' + fmt(k) + '. Count the places.' };
+      return null;
+    }
+    m = t.match(/^(\d+)%$/);
+    if (m) { var p = +m[1], q = p % 10 === 0 ? p / 10 : p * 10; if (q > 0 && q <= 100) return { t: q + '%', w: q + '% is ' + fmt(q * 10) + ', not ' + fmt(k) + '.' }; return null; }
+    if (/0$/.test(t) && t.indexOf('.') > 0) { var v2 = k / 10; if (v2 >= 1 && v2 % 1 === 0) return { t: fmt(v2) + '0', w: fmt(v2) + '0 is ' + fmt(v2) + ', 10 times less than ' + fmt(k) + '.' }; }
+    return null;
+  }
   /* one channel's three buoys, or null when this number has no true other form */
   function make(k, o) {
     o = o || {}; var same = sames(k, o.pct); if (!same.length) return null;
     var lu = lures(k, o.slip); if (lu.length < 2) return null;
     var right = same[Math.floor(Math.random() * same.length)], two = lu.sort(function () { return Math.random() - 0.5; }).slice(0, 2);
+    var twin = lookAlike(k, right.t); if (twin) two[0] = twin;   /* review 2: one slip in the true buoy's own form, so the shape alone never wins */
     var buoys = [{ t: right.t, ok: true, w: right.w }].concat(two.map(function (x) { return { t: x.t, ok: false, w: x.w }; })).sort(function () { return Math.random() - 0.5; });
     return { k: k, buoys: buoys, ask: 'Which buoy is the same as ' + fmt(k) + '? Steer to it!' };
   }

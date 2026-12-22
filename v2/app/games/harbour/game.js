@@ -53,10 +53,10 @@
     $('#ui').innerHTML = '';
     K.opening({ title: 'The Harbour Pilot', music: 'game-music-play',
       scenes: [
-        { bg: PIC.title, focus: { x: 22, y: 82, zoom: 1.7 }, alt: 'A canal boat waits at the foot of a hill of stone locks in the harbour', line: 'It is Friday. The shul\u2019s boat is down in the harbour.',
+        { bg: PIC.title, ground: 8, focus: { x: 22, y: 82, zoom: 1.7 }, alt: 'A canal boat waits at the foot of a hill of stone locks in the harbour', line: 'It is Friday. The shul\u2019s boat is down in the harbour.',
           who: [{ pic: PIC.keeper, alt: 'The lock keeper', side: 'right', h: 62 }] },
         { bg: PIC.title, focus: { x: 52, y: 16, zoom: 1.8 }, alt: 'The stone shul with lit windows at the top of the hill of locks', line: 'The shul is at the top. Shabbos comes at sunset.' },
-        { bg: PIC.title, alt: 'The whole harbour town: the lighthouse, the locks and the shul on the hill', line: 'You are the pilot. Fill each lock to its mark!',
+        { bg: PIC.title, ground: 6, alt: 'The whole harbour town: the lighthouse, the locks and the shul on the hill', line: 'You are the pilot. Fill each lock to its mark!',
           who: [{ pic: PIC.front, alt: 'Yossi the pilot waves', side: 'left', h: 60 }] }],
       onDone: function () { seen = true; try { localStorage.setItem('hb-seen', '1'); } catch (e) {} done(); } });
   }
@@ -124,8 +124,15 @@
     hush(); busy = false;
     if (R.done >= RUN) return end();
     var o = R.q[R.done], it = B.item(o.lv, R.n++);
-    if (!o.form && !o.rev) { var cand = [it]; for (var c = 0; c < 4; c++) cand.push(B.item(o.lv, R.n++)); cand.sort(function (a, b) { return hard(a) - hard(b); });
-      it = cand[R.done < 4 ? 0 : R.done < 8 ? 2 : 4]; }
+    R.seen = R.seen || {}; R.forms = R.forms || {};
+    if (!o.form && !o.rev) {   /* review 2: mix the kinds first (the least used so far), never a card he already had, then easy / middle / hard within that kind */
+      var cand = [it]; for (var c = 0; c < 11; c++) cand.push(B.item(o.lv, R.n++));
+      var fresh = cand.filter(function (x) { return !R.seen[x.t]; }); if (fresh.length) cand = fresh;
+      var low = Math.min.apply(null, cand.map(function (x) { return R.forms[form(x)] || 0; })), mine = cand.filter(function (x) { return (R.forms[form(x)] || 0) === low; });
+      var f0 = form(mine[Math.floor(Math.random() * mine.length)]); mine = mine.filter(function (x) { return form(x) === f0; }).sort(function (a, b) { return hard(a) - hard(b); });
+      it = mine[R.done < 4 ? 0 : R.done < 8 ? Math.floor((mine.length - 1) / 2) : mine.length - 1]; }
+    else { for (var t2 = 0; t2 < 20 && R.seen[it.t]; t2++) { var nx = B.item(o.lv, R.n++); if (!o.form || form(nx) === o.form) it = nx; } }
+    R.seen[it.t] = 1; R.forms[form(it)] = (R.forms[form(it)] || 0) + 1;
     for (var tr = 0; o.form && tr < 40 && form(it) !== o.form; tr++) it = B.item(o.lv, R.n++);   /* one more like the one he missed: the same kind of question */ it.rev = o.rev; cur = { it: it, val: it.kind === 'fill' ? it.from : null, typed: '', missed: false, seq: ++seq, t0: Date.now() };
     S.item();
     var tag = '<span class="hb-tn">' + (it.rev ? 'From before: ' + esc(B.level(it.lv).name) : esc(B.level(it.lv).name)) + ' \u00b7 </span>lock ' + (R.done + 1) + ' of ' + RUN;
@@ -133,7 +140,7 @@
       '<div class="hb-why" id="why" hidden></div><div class="hb-cbtn"><button class="hb-say" id="say" aria-label="Say it again">\ud83d\udd0a</button><button class="hb-how" id="how">How to do it</button></div>';
     $('#say').onclick = function () { S.speak(sayMath(it.say)); };
     $('#how').onclick = function () { help(it, false); };
-    $('#play').classList.toggle('hb-ongauge', it.kind !== 'pad'); $('#play').classList.remove('hb-padg');
+    $('#play').classList.toggle('hb-ongauge', it.kind !== 'pad' && it.kind !== 'pick'); $('#play').classList.remove('hb-padg');
     $('#gate').classList.remove('open', 'hb-rattle'); $('#boat').classList.remove('out', 'bump', 'rock'); $('#quay').classList.remove('hb-wet');
     var lk = $('#lock'); lk.classList.remove('hb-rise'); void lk.offsetWidth; if (R.done) lk.classList.add('hb-enter');
     gauge(); setWater(it.kind === 'read' ? it.level : it.kind === 'fill' ? it.from : 0, true); controls();
@@ -193,6 +200,9 @@
       c.querySelectorAll('[data-d]').forEach(function (b) { b.onclick = function () { if (busy) return; snd('game-sfx-water', 0.25); setWater(cur.lvl + Number(b.dataset.d)); }; });
       $('#open').onclick = function () { check(B.fmt(cur.val)); };
       drag();
+    } else if (it.kind === 'pick') {
+      c.innerHTML = '<div class="hb-pick">' + it.opts.map(function (o, i) { return '<button class="st-go hb-opt" data-v="' + (i + 1) + '">' + esc(o) + '</button>'; }).join('') + '</div>';
+      c.querySelectorAll('[data-v]').forEach(function (b) { b.onclick = function () { if (busy) return; cur.typed = b.dataset.v; $('#blank').textContent = b.textContent; check(b.dataset.v); }; });
     } else {
       c.innerHTML = '<div class="hb-pad">' + ['1', '2', '3', '4', '5', '6', '7', '8', '9', '.', '0', '\u232b'].map(function (k) { return '<button data-k="' + k + '"' + (k === '\u232b' ? ' aria-label="Rub out"' : '') + '>' + k + '</button>'; }).join('') +
         '</div><button class="st-go hb-open" id="open">' + (it.kind === 'read' ? 'Check' : 'Open the gate') + '</button>';
@@ -210,6 +220,7 @@
     else if (it.kind === 'fill') { var g = it.g, big = e.shiftKey || /^Page/.test(k), d = big ? Math.max(100, g.step) : g.step;
       if (k === 'ArrowUp' || k === 'PageUp') { e.preventDefault(); snd('game-sfx-water', 0.2); setWater(cur.lvl + d); return; }
       if (k === 'ArrowDown' || k === 'PageDown') { e.preventDefault(); snd('game-sfx-water', 0.2); setWater(cur.lvl - d); return; } }
+    else if (it.kind === 'pick') { if (k === '1' || k === '2') b = document.querySelector('.hb-pick [data-v="' + k + '"]'); if (k === 'Enter') b = null; }
     else { var m = k === 'Backspace' || k === 'Delete' ? '\u232b' : k === ',' ? '.' : k; if (/^[0-9.]$/.test(m) || m === '\u232b') b = document.querySelector('.hb-pad [data-k="' + m + '"]'); }
     if (b) { e.preventDefault(); b.click(); }
   });
@@ -253,7 +264,7 @@
     else { var gt = $('#gate'); gt.classList.remove('hb-rattle'); void gt.offsetWidth; gt.classList.add('hb-rattle'); showTyped(it, B.toK(v), false); }
     var first = !cur.missed; cur.missed = true;
     if (it.g && it.kind !== 'pad') goldMark(it.kind === 'read' ? it.level : it.k);
-    var w = $('#why'); w.hidden = false; w.className = 'hb-why'; w.innerHTML = (it.kind === 'fill' ? 'You filled to ' + esc(fmtShow(it, cur.val)) + '. ' : 'You wrote ' + esc(v) + '. ') + esc(it.w);
+    var w = $('#why'); w.hidden = false; w.className = 'hb-why'; w.innerHTML = (it.kind === 'fill' ? 'You filled to ' + esc(fmtShow(it, cur.val)) + '. ' : it.kind === 'pick' ? 'You chose \u201c' + esc(it.opts[+v - 1] || v) + '\u201d. ' : 'You wrote ' + esc(v) + '. ') + esc(it.w);
     S.speak(sayMath(it.w));
     if (it.kind !== 'fill') { cur.typed = ''; $('#blank').textContent = '?'; }
     if (first) {
@@ -269,7 +280,7 @@
   function channelFor(it) {
     if (!CH || !R || R.done >= RUN || (K && K.still && K.still()) || P.noChannel) return null;
     if (!R.chan.on) { var p5 = R.pace.slice(0, 5); if (p5.length < 5 || p5.filter(function (x) { return x.first; }).length < 4) return null; R.chan.on = true; }
-    if (R.done % 2) return null;
+    if (R.done % 2 || it.kind === 'pick' || it.k % 1000 === 0) return null;
     return CH.make(it.k, { pct: !!(it.g && it.g.pct), slip: it.slip });
   }
   function runChannel(ch, ln) {
@@ -323,7 +334,7 @@
       '<p class="hb-rec">' + (rec ? '<b>New best on this stretch!</b> ' : '') + 'Best run: <b>' + runBest + '</b> in a row \u00b7 Locks climbed in all: <b>' + P.locks + '</b>' + (r.chan.n ? ' \u00b7 Buoys: <b>' + r.chan.right + ' of ' + r.chan.n + '</b>' : '') + '</p>';
     if (FX) FX.weather(null);
     if (pass && FX && $('#play') && !(K && K.still && K.still())) { var pr = at($('#play')); FX.show(pr.w * 0.62, pr.h * 0.28, pr.w * 0.5, 7); snd('game-jingle-chapter', 0.5); setTimeout(pay, 1500); } else pay();
-    function pay() { K.payoff({ bg: r.PL.bg, focus: { x: 52, y: 18, zoom: 1.5 }, phone: 52, alt: 'The shul at the top of the locks, its windows lit', line: chDone ? 'The cargo is at the shul. Shabbos is ready!' : pass ? 'The boat is at the top lock!' : 'Good try. The boat will climb next time.',
+    function pay() { K.payoff({ bg: r.PL.bg, ground: 4, focus: { x: 52, y: 18, zoom: 1.5 }, phone: 52, alt: 'The shul at the top of the locks, its windows lit', line: chDone ? 'The cargo is at the shul. Shabbos is ready!' : pass ? 'The boat is at the top lock!' : 'Good try. The boat will climb next time.',
       stars: stars, go: 'Next', who: pass ? [{ pic: PIC.front, alt: 'Yossi the pilot cheers', side: 'left', h: 56 }, { pic: PIC.keeper, alt: 'The lock keeper waves', side: 'right', h: 56 }] : [], onDone: card }); }
     function card() {
       var nx = B.levels.find(function (l) { return l.n > L.n && !passed(l.id); }) || B.levels.find(function (l) { return !passed(l.id); });
