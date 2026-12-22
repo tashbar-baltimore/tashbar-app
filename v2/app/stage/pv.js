@@ -369,6 +369,9 @@
     for (var j = lo; j <= M; j++) { if (j) h += lab(X(j), Y(0) + 15, sg(j), 'middle') + lab(X(0) - 5, Y(j) + 4, sg(j), 'end'); }
     h += lab(X(0) - 5, Y(0) + 15, '0', 'end');
     if (o.path && o.path.length > 1) h += '<polyline points="' + o.path.map(function (q) { return X(q[0]) + ',' + Y(q[1]); }).join(' ') + '" fill="none" stroke="#ffb000" stroke-width="5" stroke-dasharray="9 6" stroke-linecap="round"/>';
+    /* o.paths (L68-REST, sys9): several solid lines, each its own colour (two lines and the point on both) */
+    (o.paths || []).forEach(function (pp, k) { var pl = pp.map(function (q) { return X(q[0]) + ',' + Y(q[1]); }).join(' '), c = ['#1f6fb2', '#d9473b', '#2e8b3a'][k % 3];
+      h += '<polyline points="' + pl + '" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round"/><polyline points="' + pl + '" fill="none" stroke="' + c + '" stroke-width="4.5" stroke-linecap="round"/>'; });
     var ps = (o.pinSize || 1.9) * cs, TF = { flipx: 'scale(1,-1)', flipy: 'scale(-1,1)', half: 'rotate(180)', cw: 'rotate(90)', ccw: 'rotate(-90)' };
     /* q[3]: how the picture is turned, as words in order ('flipx', 'flipy', 'half', 'cw', 'ccw'); q[4]: see-through (the tile before the move) */
     (o.pins || []).forEach(function (q) { var cx = X(q[0]), cy = Y(q[1]), t = q[3] ? 'translate(' + cx + ' ' + cy + ') ' + q[3].split(' ').reverse().map(function (w) { return TF[w] || ''; }).join(' ') + ' translate(' + (-cx) + ' ' + (-cy) + ')' : '';
@@ -1063,7 +1066,7 @@
         finish(ok, '(' + at.map(sg).join(', ') + ')', $('#plk'), it.why || ('Across ' + it.at[0] + ', then up ' + it.at[1] + '.')); };
       if (it.box && $('#pvspots')) {   /* on the scene (quad7): the grid lies on the picture; his dot is it.pin, the thing he puts there; it.path a dashed line on it (S1-FIX, slope9: the cable) */
         $('#plb').style.display = 'none';
-        drawP = function () { $('#pvspots').innerHTML = PV.sceneGrid({ box: it.box, min: lo, max: M, tap: true, pinSize: it.pinSize, path: it.path, pts: (it.pts || []).concat(at && !it.pin ? [[at[0], at[1], '']] : []), pins: (it.pins || []).concat(at && it.pin ? [[at[0], at[1], it.pin, it.pinT]].concat((it.pinCells || []).map(function (c) { return [at[0] + c[0], at[1] + c[1], it.pin, it.pinT]; }).filter(function (q) { return q[0] >= lo && q[0] <= M && q[1] >= lo && q[1] <= M; })) : []) });   /* it.pinCells: the other cells of his piece (tran9's L) */
+        drawP = function () { $('#pvspots').innerHTML = PV.sceneGrid({ box: it.box, min: lo, max: M, tap: true, pinSize: it.pinSize, path: it.path, paths: it.paths, pts: (it.pts || []).concat(at && !it.pin ? [[at[0], at[1], '']] : []), pins: (it.pins || []).concat(at && it.pin ? [[at[0], at[1], it.pin, it.pinT]].concat((it.pinCells || []).map(function (c) { return [at[0] + c[0], at[1] + c[1], it.pin, it.pinT]; }).filter(function (q) { return q[0] >= lo && q[0] <= M && q[1] >= lo && q[1] <= M; })) : []) });   /* it.pinCells: the other cells of his piece (tran9's L) */
           $('#pvsc').classList.add('asking');
           $$('[data-pl]').forEach(function (g) { g.onclick = function () { at = g.dataset.pl.split(',').map(Number); STAGE.tone([[560, .04, .06, 'sine']]); drawP(); }; }); };
       }
