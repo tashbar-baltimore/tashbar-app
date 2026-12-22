@@ -149,6 +149,10 @@ WSU({
 ]
 ],
 "sortSay": "Sort by how long e is spelled.",
+"cue": {
+"bee": "it can sting",
+"we": "you and I"
+},
 "sortHint": "Look for ee, ea, or the rest.",
 "hook": {
 "label": "Find out",
