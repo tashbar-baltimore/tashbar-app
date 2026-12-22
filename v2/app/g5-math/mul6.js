@@ -45,18 +45,19 @@
     three: function () { var a = R(102, 999), b = two(); return m2(a, b, b + ' sections of the big hall. ' + F(a) + ' chairs in each section. How many chairs?', 'sections'); },
     four: function () { var a = R(1002, 4999), b = two(); return m2(a, b, b + ' sections of the stadium. ' + F(a) + ' seats in each section. How many seats?', 'sections'); },
     /* row 2: what does a times the tens make? */
-    row2: function () { var a = R(102, 999), t = R(2, 9), v = a * t * 10, right = F(v);
+    row2: function (dg) { var a = dg === 2 ? R(13, 98) : dg === 4 ? R(1002, 4999) : R(102, 999), t = R(2, 9),   /* dg: digits, to match the level's name (fresh review 5) */
+      v = a * t * 10, right = F(v);
       return G4.shuf({ kind: 'pick', say: 'Row 2 of ' + F(a) + ' × ' + t + R(1, 9) + '. It is ' + F(a) + ' × ' + t + '0. What does it make?', show: B(F(a) + ' × ' + t + '0'), opts: G4.tens3(v, F), right: 0, n: right, short: F(a) + ' × ' + t + '0',
-        why: F(a) + ' × ' + t + ' = ' + F(a * t) + '. Times ' + t + ' tens: a 0 holds the ones. <b>' + right + '</b>.' }); },
+        why: F(a) + ' × ' + t + ' = ' + F(a * t) + '. ' + F(a) + ' × ' + t + '0 is 10 times as much: write a 0 in the ones place. <b>' + right + '</b>.' }); },
     /* about how much? round the big number to its first place, the 2-digit one to tens */
-    est: function () { for (;;) { var a = R(110, 980), b = two(), ra = Math.round(a / 100) * 100, rb = Math.round(b / 10) * 10, e = ra * rb; if (!ra || !rb) continue;
+    est: function (dg) { for (;;) { var big = dg === 4, a = big ? R(1100, 4900) : R(110, 980), b = two(), P = big ? 1000 : 100, ra = Math.round(a / P) * P, rb = Math.round(b / 10) * 10, e = ra * rb; if (!ra || !rb) continue;
       var right = 'About ' + F(e); return G4.shuf({ kind: 'pick', say: 'About how much is ' + F(a) + ' × ' + b + '?', show: B(F(a) + ' × ' + b), opts: G4.tens3(e, function (x) { return 'About ' + F(x); }), right: 0, n: right, short: 'about ' + F(a) + ' × ' + b,
         why: F(a) + ' is about ' + F(ra) + '. ' + b + ' is about ' + rb + '. ' + F(ra) + ' × ' + rb + ' = <b>' + F(e) + '</b>.' }); } }
   };
   var LEVELS = [
-    { name: 'Level 1: 2 digits by 2 digits', n: 4, gen: function (k) { return [I.two2, I.row2, I.two2, I.two2][k](); } },
+    { name: 'Level 1: 2 digits by 2 digits', n: 4, gen: function (k) { return [I.two2, function () { return I.row2(2); }, I.two2, I.two2][k](); } },
     { name: 'Level 2: 3 digits by 2 digits', n: 4, gen: function (k) { return [I.three, I.est, I.three, I.three][k](); } },
-    { name: 'Level 3: 4 digits by 2 digits', n: 4, gen: function (k) { return [I.four, I.zero, I.four, I.est][k](); } }
+    { name: 'Level 3: 4 digits by 2 digits', n: 4, gen: function (k) { return [I.four, I.zero, I.four, function () { return I.est(4); }][k](); } }
   ];
   var checkSet = function () { return [I.three(), I.est(), I.two2(), I.row2(), I.four(), I.three()]; };
   var S = [], box = { stars: 1 };
@@ -94,13 +95,13 @@
       why: 'Row 2 is 125 × 30 = 3,750. <b>4,000</b>. Dovid left out the 0. Chaim added wrong.', pay: 'Eli kept the 0!' }, 'learn', PV.go);
   } });
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Row 2: 218 × 30 = ?', true]; PV.ask(sc, m2(218, 35), 'learn', PV.go); } });
-  S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Round to the first place.', true]; PV.ask(sc, I.est(), 'learn', PV.go); } });
+  S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { var e4 = I.est(); PV.nextHint = [e4.why.split('. ').slice(0, 2).join('. ') + '.', true]; PV.ask(sc, e4, 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
   /* five halls: [the hall, rows, chairs in a row] */
   var ORD = [['The shul hall', 24, 36, 'rows'], ['The yeshiva gym', 18, 125, 'rows'], ['The big tent', 32, 215, 'rows'], ['The convention hall', 45, 128, 'rows'], ['The stadium', 26, 1250, 'sections']], oi = 0;
   S.push({ id: 'big', sec: 'build', label: 'Set up the halls', run: function bigRun(sc) {
     var o = ORD[oi], a = o[2], b = o[1]; window.__big = { ask: true }; STAGE.item();
-    var it = m2(a, b, o[0] + ': ' + b + ' ' + o[3] + ' of ' + F(a) + '.', o[3]); it.pay = F(a * b) + ' seats!';
+    var it = m2(a, b, o[0] + ': ' + b + ' ' + o[3] + ' of ' + F(a) + ' seats.', o[3]); it.pay = F(a * b) + ' seats!';
     PV.ask(sc, it, 'learn', function (ok) { if (!ok) { bigRun(sc); return; } PV.log.product.push({ who: o[0], slip: F(a) + ' × ' + b + ' = ' + F(a * b) }); oi++; if (oi < ORD.length) bigRun(sc); else PV.go(); },
       G4.bigHead(PIC.scene, PIC.alt, 'Five halls for the siyum. Count every seat.'));
   } });
