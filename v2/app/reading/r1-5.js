@@ -79,8 +79,8 @@ GRU({
     T(CH[3], ['sit', 'play'], 'What do they do with Dovid? Tap 2 words.', 'They <b>sit</b> and <b>play</b>.'),
     So(SRT, BINS, [['Avi grabs a cake and runs.', 2], ['Dov sits by Zaidy, who is sick.', 0], ['Chaim puts a coin in the box.', 1]], 'Grabs a cake: <b>not good</b>. Zaidy is sick: <b>bikur cholim</b>. A coin: <b>tzedakah</b>.'),
     So(SRT, BINS, [['Moshe brings a sick pal a snack.', 0], ['Eli hands cash to a man in need.', 1], ['Shmuli will not let Dov sit.', 2]], 'A sick pal: <b>bikur cholim</b>. Cash: <b>tzedakah</b>. Will not let him sit: <b>not good</b>.'),
-    P('What is bikur cholim?', CH[4], ['come to see a sick pal', 'put a coin in a box', 'play in the yard'], 0, 'Eli said it: <b>we come to see a sick pal</b>.'),
-    P('Who comes to see Dovid?', CH[1], ['Naftali and Eli', 'Abba and Zaidy', 'Avi and Chaim'], 0, 'It says: <b>Naftali and Eli</b> come to see him.'),
+    P('What is bikur cholim?', CH[4], ['come to see a sick pal', 'put a coin in a box', 'play a game in the yard'], 0, 'Eli said it: <b>we come to see a sick pal</b>.'),
+    P('Who comes to see Dovid?', CH[1], ['Naftali and Eli', 'Zaidy and his dog', 'Avi and Chaim'], 0, 'It says: <b>Naftali and Eli</b> come to see him.'),
     W(RT, CH[4] + ' What is the mitzvah?', ['Shimon', 'tzedakah'], ['Yehuda', 'bikur cholim'], 1, 'Eli said: this is <b>bikur cholim</b>.', { c: ['Moshe', 'Shabbos'] }),
     P('How is Dovid at the end?', CH[5], ['not sad', 'sick and sad', 'mad at Eli'], 0, 'It says: Dovid is <b>not sad</b> now.')
   ],

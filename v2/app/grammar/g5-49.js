@@ -40,7 +40,7 @@ GRU({
     pic: '/pics/core-c45-b4-ch6-tape.webp', alt: 'Taping the key back under the box in the attic',
     pair: [{ text: '<b>We taped the key.</b>' }, { text: 'under the old box' }], point: 'A clause has a subject and a verb. A phrase does not.',
     lines: ['We taped the key: we did it.', 'Under the old box: no one does anything.'] },
-  hookb: P('Which one has a subject and a verb?', '', ['Yehuda found the key.', 'under the wooden box', 'in the dark attic'], 0, '<b>Yehuda</b> is the subject. <b>found</b> is the verb.', { pay: 'Found it!' }),
+  hookb: P('Which one has a subject and a verb?', '', ['Yehuda found the key.', 'under the old wooden box', 'in the dark attic'], 0, '<b>Yehuda</b> is the subject. <b>found</b> is the verb.', { pay: 'Found it!' }),
   warm: [
     P('Which one is a dependent clause?', '', ['because the box was locked', 'The box was locked.', 'We opened the locked box.'], 0, 'It starts with because: it cannot stand alone.'),
     P('Which one has the commas right?', '', ['Zeidy, a sailor, smiled.', 'Zeidy, a sailor smiled.', 'Zeidy a, sailor, smiled.'], 0, 'Commas go around the appositive: <b>a sailor</b>.')
@@ -65,7 +65,7 @@ GRU({
   levels: ['Level 1: clause or phrase', 'Level 2: same first word', 'Level 3: build it'],
   L1: [
     T('The old ship sailed.', ['sailed'], TV, 'What did the ship do? <b>sailed</b>.'),
-    P(CL, '', ['we climbed the stairs', 'up the dusty stairs', 'on the very top step'], 0, '<b>we climbed</b>: a subject and a verb.'),
+    P(CL, '', ['we climbed the stairs', 'up the long and dusty stairs', 'on the very top step'], 0, '<b>we climbed</b>: a subject and a verb.'),
     P(PH, '', ['near the window', 'Zeidy sat near the window', 'the light came in'], 0, 'No one does anything: <b>near the window</b>.'),
     So(CP, BINS, [['the map was torn', 0], ['on the shelf', 1], ['Shmuel laughed', 0], ['by the old harbor', 1]], 'Clause: a subject and a verb. Phrase: no subject and verb.'),
     T('Zeidy found the map in a box.', ['Zeidy', 'found'], TSV, '<b>Zeidy</b> found. It is a clause.'),
@@ -95,11 +95,11 @@ GRU({
       W('Who is right?', 'Can <b>on the wall</b> be a sentence by itself?', ['Avrumi', 'Yes. It tells a place.<br>That is enough.'], ['Tzvi Hirsch', 'No. It is a phrase.<br>It needs a clause.'], 1, 'A phrase has no subject and verb. It needs a <b>clause</b>.', { c: ['Binyamin', 'Yes. Give it a capital<br>and a period.'] })
     ] },
   oops: { who: 'Avrumi', say: 'Avrumi wrote this. What went wrong?', wrote: 'Avrumi wrote: <b>In the box. The note was.</b>',
-    opts: ['In the box is a phrase, not a sentence.', 'Box needs a capital.', 'Nothing. It is right.'], right: 0,
+    opts: ['In the box is a phrase, not a sentence.', 'The word box needs a capital letter here.', 'Nothing. It is right.'], right: 0,
     why: 'A phrase cannot stand alone. Join it: <b>The note was in the box.</b>', pay: 'Joined!',
     fix: B('The note was in the box.', FIX, 'Clause, then phrase: <b>in the box</b>.', []) },
   mixed: [
-    P('Which one has the commas right?', '', ['Reb Shimon, a kind man, smiled.', 'Reb Shimon, a kind man smiled.', 'Reb Shimon a kind, man smiled.'], 0, 'Commas go around <b>a kind man</b>.'),
+    P('Which one has the commas right?', '', ['Reb Shimon, a kind man, smiled.', 'Reb Shimon, a kind man smiled.', 'Reb Shimon a kind, man, smiled.'], 0, 'Commas go around <b>a kind man</b>.'),
     P('Which word fits?', S('___ going up to the attic.'), ['They\'re', 'Their', 'There'], 0, 'They are going: <b>They\'re</b>.'),
     P('Which one can stand alone?', '', ['The ship came in.', 'If the ship came in.', 'When the ship came in.'], 0, 'No joining word: <b>The ship came in.</b>'),
     P('Which word fits?', S('The box lost ___ lid.'), ['its', 'it\'s', 'it'], 0, 'Owned by the box: <b>its</b> lid.')

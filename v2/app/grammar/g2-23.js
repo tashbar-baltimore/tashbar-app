@@ -64,7 +64,7 @@ GRU({
     W('Who\'s right?', 'Zeidy hugged Eli and ___.', ['Avi', 'Zeidy hugged Eli and I.'], ['Dovid', 'Zeidy hugged Eli and me.'], 1, 'Take away Eli: Zeidy hugged <b>me</b>.', { c: ['Naftali', 'Zeidy hugged Eli and my.'] }),
     P(RIGHT, '', ['Eli and me ate the cake.', 'Eli and I ate the cake.', 'Me and Eli ate the cake.'], 1, 'Take away Eli: <b>I</b> ate.'),
     F('Tap every one that fits.', ['Abba and I', 'Abba and me', 'Me and Abba', 'Eli and I', 'Me and Eli', 'Eli and me'], ['Abba and I', 'Eli and I'], 'They do the action: <b>Abba and I, Eli and I</b>.', { show: S('___ made a cake.') }),
-    P(RIGHT, '', ['Abba smiled at Eli and I.', 'Abba smiled at Eli and me.', 'Abba smiled at me and I.'], 1, 'Take away Eli: Abba smiled at <b>me</b>.'),
+    P(RIGHT, '', ['Abba smiled at Eli and I.', 'Abba smiled at Eli and me.', 'Abba smiled at both Eli and I.'], 1, 'Take away Eli: Abba smiled at <b>me</b>.'),
     F('Tap every one that fits.', ['Abba and me', 'Abba and I', 'Eli and me', 'I and Eli', 'Eli and I', 'me'], ['Abba and me', 'Eli and me', 'me'], 'After the action: <b>Abba and me, Eli and me, me</b>.', { show: S('Hop jumped at ___.') })
   ],
   L3: [
@@ -100,12 +100,12 @@ GRU({
     B('Abba and I mixed the eggs.', 'Build it. Pick I or me.', 'Take away Abba: <b>I</b> mixed.', ['me'], { show: S('Abba and ___ mixed the eggs.') }),
     So('I or me? Sort.', IM, [['Abba waves at ___.', 1], ['___ eat the cake.', 0], ['Eli and ___ stir.', 0], ['Zeidy hugs Eli and ___.', 1]], 'I is for the one who does it. Me comes after the action.'),
     W('Who\'s right?', '___ ate the flat cake.', ['Avi', 'Me and Eli ate the flat cake.'], ['Chaim', 'Eli and I ate the flat cake.'], 1, 'Take away Eli: <b>I</b> ate.', { c: ['Dovid', 'Eli and me ate the flat cake.'] }),
-    P(RIGHT, '', ['Zeidy smiled at Eli and me.', 'Zeidy smiled at Eli and I.', 'Zeidy smiled at I and Eli.'], 0, 'Take away Eli: smiled at <b>me</b>.'),
+    P(RIGHT, '', ['Zeidy smiled at Eli and me.', 'Zeidy smiled at Eli and I.', 'Zeidy smiled at both I and Eli.'], 0, 'Take away Eli: smiled at <b>me</b>.'),
     F('Tap every one that fits.', ['Eli and I', 'Eli and me', 'Abba and I', 'Me and Abba', 'Abba and me', 'Me and Eli'], ['Eli and I', 'Abba and I'], 'They do the action: <b>Eli and I, Abba and I</b>.', { show: S('___ ran to the oven.') }),
     B('Hop looked at Eli and me.', 'Build it. Pick I or me.', 'Take away Eli: at <b>me</b>.', ['I'], { show: S('Hop looked at Eli and ___.') }),
     P(RIGHT, '', ['Me see the flat cake.', 'I see the flat cake.', 'I sees the flat cake.'], 1, '<b>I</b> is for the one who does it: I see.'),
     T('Eli and I laugh. Zeidy smiles at me.', ['I', 'me'], 'Tap every pronoun.', '<b>I</b> is for the one who does it. <b>Me</b> comes after the action.'),
-    P(RIGHT, '', ['Abba gave Eli and I a spoon.', 'Abba gave I a spoon.', 'Abba gave Eli and me a spoon.'], 2, 'Take away Eli: gave <b>me</b> a spoon.'),
+    P(RIGHT, '', ['Abba gave Eli and I a spoon.', 'Abba gave both Eli and I a spoon.', 'Abba gave Eli and me a spoon.'], 2, 'Take away Eli: gave <b>me</b> a spoon.'),
     W('Who\'s right?', 'Zeidy came to see ___.', ['Naftali', 'Zeidy came to see Abba and I.'], ['Avi', 'Zeidy came to see Abba and me.'], 1, 'Take away Abba: to see <b>me</b>.', { c: ['Dovid', 'Zeidy came to see I.'] })
   ],
   done: { say: 'I can choose I or me!', pic: '/pics/g1-cake-p8.webp', alt: 'Zeidy holds up a plate with a piece of the flat cake while he, Shmuli and Abba laugh',

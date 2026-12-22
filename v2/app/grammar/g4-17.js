@@ -100,7 +100,7 @@ GRU({
     So(SORTL, B3L, [['The boat was fast.', 0], ['The boat was rocking.', 1], ['The boat rocked.', 2], ['I am cold.', 0]], 'Links: <b>was fast, am cold</b>. Helps: <b>was rocking</b>. Action: <b>rocked</b>.'),
     B('The waves were tall.', LB, 'Many waves, before: <b>were</b>.', ['was', 'is'], { show: S('(before) The waves ___ tall.') }),
     W('Who is right?', '<b>Cody is a fisherman.</b>', ['Avrumi', 'Is helps an action.'], ['Binyamin', 'Is links Cody to fisherman.'], 1, '<b>Is</b> links Cody to what he is: <b>a fisherman</b>.', { c: ['Dovid', 'Fisherman is the action.'] }),
-    P('Which word tells about the sea?', '<b>The sea was gray.</b>', ['gray', 'was', 'sea'], 0, '<b>Was</b> links the sea to <b>gray</b>.'),
+    P('Which word tells about the ocean?', '<b>The ocean was gray.</b>', ['gray', 'was', 'ocean'], 0, '<b>Was</b> links the ocean to <b>gray</b>.'),
     T('I am tired, and the crew is hungry.', ['am', 'is'], LINKT, 'Links: <b>am</b> tired, <b>is</b> hungry.'),
     P(DOES, '<b>The boys were singing.</b>', D3, 1, 'An -ing verb after it: <b>were</b> helps <b>singing</b>.', { keep: true }),
     P(DOES, '<b>The boys sang.</b>', D3, 2, '<b>Sang</b> is an action.', { keep: true }),

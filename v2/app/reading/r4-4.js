@@ -63,9 +63,9 @@ GRU({
     P('What time of day is it?', 'Dov yawns. The sky is dark, and the stars are out. Ima tucks in his blanket.', ['night', 'morning', 'lunch time'], 0, 'Stars and a blanket: <b>night</b>.'),
     P('How does Avi feel?', 'Avi opens the box. It is the game he wanted! He jumps up and down.', ['excited', 'bored', 'scared'], 0, 'He jumps up and down: <b>excited</b>.'),
     P('What happened to Chaim?', 'Chaim\'s shirt is wet. His umbrella is at home. Dark clouds fill the sky.', ['He got caught in the rain.', 'He went swimming.', 'He took a bath.'], 0, 'Dark clouds, no umbrella: <b>caught in the rain</b>.'),
-    P('Who is at the door?', 'Ding dong! Naftali opens the door. A man holds a big box. “Sign here, please,” he says.', ['a mailman with a box', 'Zeidy', 'a friend from class'], 0, 'A box and “sign here”: <b>a mailman</b>.'),
+    P('Who is at the door?', 'Ding dong! Naftali opens the door. A man holds a big box. “Sign here, please,” he says.', ['a mailman with a box', 'Zeidy', 'a friend from his class'], 0, 'A box and “sign here”: <b>a mailman</b>.'),
     P('What is an inference?', '', ['what the clues show', 'the first line of the story', 'a word that means the same'], 0, 'An inference is <b>what the clues show</b>.'),
-    P('How do you check an inference?', '', ['Every clue must fit it.', 'Ask a friend to guess.', 'Read only the title.'], 0, '<b>Every clue must fit it.</b>')
+    P('How do you check an inference?', '', ['Every clue must fit it.', 'Ask a friend to guess it.', 'Read only the title.'], 0, '<b>Every clue must fit it.</b>')
   ],
   L2: [
     P('Why do the boys stamp their feet?', CH[1], ['Their feet are cold.', 'They want to make music.', 'Their shoes are too big.'], 0, 'It is snowy: <b>their feet are cold</b>.'),
@@ -109,7 +109,7 @@ GRU({
     W(RT, CH[6] + ' How does Shaya feel about Binyamin?', ['Yehuda', 'He likes him. He talked about him all night.'], ['Chaim', 'He is scared of him.'], 0, 'Yehuda uses the clue: <b>talked about Binyamin all night</b>.', { c: ['Dovid', 'He does not know him at all.'] }),
     P(WF, '<b>We waited ___ an hour.</b>', ['for', 'four', 'fur'], 0, 'How long: <b>for</b> an hour.'),
     P('What is an inference?', '', ['what the clues show', 'the name of the story', 'the last word'], 0, '<b>What the clues show.</b>'),
-    P('Why did the boys cheer?', CH[5], ['The bus came at last.', 'School was closed.', 'They won a game.'], 0, '<b>At last the bus comes.</b>'),
+    P('Why did the boys cheer?', CH[5], ['The bus came at last.', 'School was closed.', 'They won the ball game.'], 0, '<b>At last the bus comes.</b>'),
     P('What can you tell about Binyamin?', CH[4], ['He is kind.', 'He is mean.', 'He is lazy.'], 0, 'He smiles and sits with Shaya: <b>he is kind</b>.'),
     P(WF, '<b>A chair has ___ legs.</b>', ['four', 'for', 'fur'], 0, 'The number 4: <b>four</b>.'),
     B('This seat is for you.', 'Fix it. Build it.', 'To give to you: <b>for</b>.', ['four'], { show: fixit('This seat is four you.') }),

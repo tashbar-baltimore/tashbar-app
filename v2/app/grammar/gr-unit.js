@@ -67,6 +67,31 @@
   var mix = function (o) { if (o.kind === 'findall' && !o.inline && !o.keep && Array.isArray(o.cards)) o.cards = PV.shuf(o.cards); return o; };   /* GR-FIX 2026-12-22: in practice and the check the cards of a 'tap every ...' come in a new order (never the right ones first); a story's own lines keep theirs */
   var bag = function (pool) { var left = []; return function () { if (!left.length) left = PV.shuf(pool.map(function (_, i) { return i; })); return mix(copy(pool[left.pop()])); }; };
 
+  /* THE SCENE IS THE LESSON (HoS 2026-12-20, LESSON-STAGE.md section 0, MISTAKES S1): the kinds where he works on the sentence itself
+     (taps its words where they stand, builds it from tiles, sorts it), not a row of finished sentences to pick from */
+  var ACTK = /^(findall|wbuild|sort|scene)$/, isAct = function (it) { return ACTK.test(it.kind) || gapOK(it); };   /* a gap pick (GR-BUILD's gap act, when the unit has it on) is an act */
+  /* where the 'pick from a row' slots go among n slots: spread out from the end, first only when all are */
+  var pickAt = function (n, np) { var at = {}; for (var j = 0; j < np; j++) at[n - 1 - Math.floor(j * n / np)] = 1; return at; };
+  /* the practice ladder and the check draw so that at least two of every three questions are acts, as far as the lesson has them:
+     each slot is an act slot or a choice slot (the same slot is the same sort of question every time, so the count is honest).
+     A level keeps one choice question in its slots when it has any (the choice questions teach too); a lesson with too few acts
+     gets as many as it has. */
+  var planOf = function (C) {
+    var lv = [C.L1, C.L2, C.L3].map(function (pool) { var a = pool.filter(isAct).length; return { pool: pool, a: a, p: pool.length - a }; });
+    var n = C.per || (C.short ? 2 : 4), ca = C.check.filter(isAct).length, cp = C.check.length - ca;
+    lv.forEach(function (l) { l.na = Math.min(l.a, Math.max(Math.ceil(n * 2 / 3), n - l.p)); });   /* a level with one act: it is his first try in its slot; after a miss the fresh one may be a choice (gen) */
+    var cna = Math.min(ca, Math.max(4, 6 - cp)), want = Math.ceil((3 * n + 6) * 2 / 3), got = function () { return lv.reduce(function (s, l) { return s + l.na; }, cna); };
+    lv.forEach(function (l) { while (got() < want && l.na < Math.min(l.a, n)) l.na++; });   /* too few acts in one level: more from another, if it has them */
+    while (got() < want && cna < Math.min(ca, 6)) cna++;
+    return { n: n, lv: lv, cna: cna };
+  };
+  var split2 = function (pool) { var A = [], P = []; pool.forEach(function (it) { (isAct(it) ? A : P).push(it); }); return { A: A, P: P }; };
+  /* a fresh question after a miss (never the one he just missed): a bag that names the item it drew, and a second try (or the other bag) on a repeat */
+  var ibag = function (pool) { var left = []; return function () { if (!left.length) left = PV.shuf(pool.map(function (_, i) { return i; })); var i = left.pop(); return { i: i, it: pool[i] }; }; };
+  var gen = function (l, n) { var s = split2(l.pool), bA = s.A.length ? ibag(s.A) : null, bP = s.P.length ? ibag(s.P) : null, at = pickAt(n, n - l.na), last = null;
+    var draw = function (b, o) { var d = b(); if (d.it === last) d = b(); if (d.it === last && o) d = o(); last = d.it; return mix(copy(d.it)); };
+    return function (k) { if (k === undefined) return draw(bA || bP, bA ? bP : null);   /* the mixed review: today's skill, as an act when there is one */
+      return at[k % n] && bP ? draw(bP, bA) : draw(bA || bP, bA ? bP : null); }; };
   window.GRU = function (C) {
     GAP = C.gap !== false && C.scene !== false;   /* GR-FIX 2026-12-22: on in every lesson now that every lesson has its scene; gap: false keeps the picks */
     /* C.alt = { 'Eli and Shmuli sold plums.': ['Shmuli and Eli sold plums.'] }: other right orders for a built sentence */
@@ -103,7 +128,7 @@
       if (it.hint) PV.nextHint = [it.hint, i > 0]; var c = copy(it); delete c.hint; PV.ask(sc, c, 'learn', PV.go); } }); });
     if (C.short) TS.forEach(function (t, i) { S.push(t); if (WS[i]) S.push(WS[i]); if (i === TS.length - 1) WS.slice(TS.length).forEach(function (w) { S.push(w); }); });
     else { TS.forEach(function (t) { S.push(t); }); WS.forEach(function (w) { S.push(w); }); }
-    var L = [C.L1, C.L2, C.L3].map(bag);
+    var PL = planOf(C), L = PL.lv.map(function (l) { return gen(l, PL.n); });
     S.push({ id: 'practice', sec: 'practice', label: C.short ? 'Your turn' : 'Practice', run: function (sc) { PV.ladder(sc, C.levels.map(function (nm, j) { return { name: nm, n: C.per || (C.short ? 2 : 4), gen: L[j] }; }), PV.go); } });   /* C.per (3L4, backward-safe): items per level; Level 6 uses 5, so the ladder is 15 (RULES AIM FOR, Grades 6-8) */
     /* THE BIG MOMENT: a boy's note; each step fixes one line, and the fixed lines are what he made */
     if (!C.short) S.push({ id: 'big', sec: 'build', label: C.big.label, run: function (sc) {
@@ -117,8 +142,14 @@
         var fx = copy(o.fix); if (!fx.show) fx.show = '<p class="spsent">' + o.wrote + '</p>'; PV.ask(sc, fx, 'learn', PV.go); });
     } });
     if (!C.short) S.push({ id: 'mixed', sec: 'mixed', label: 'Mixed review', run: function (sc) { var m = C.mixed; seq(sc, [L[1](), m[0], L[2](), m[1], m[2]], 'Mixed review', '#2c6aad', PV.go); } });   /* today's skill twice, earlier lessons three times (review 1) */
-    var stars = 1, ck = PV.shuf(C.check.map(function (_, i) { return i; })), set = 0;
-    var checkSet = function () { var a = ck.slice((set % 2) * 6, (set % 2) * 6 + 6); set++; return a.map(function (i) { var c = mix(copy(C.check[i])); delete c.hint; return c; }); };
+    /* the check: set A (everyone sees it) gets its acts first; set B (after a miss and a reteach) the questions left; a short list fills up from the start */
+    var stars = 1, cs = split2(C.check), set = 0, sets;
+    var deal = function () { var cA = PV.shuf(cs.A.slice()), cP = PV.shuf(cs.P.slice());   /* a fresh deal for each pair of sets */
+      return [PL.cna, Math.min(cA.length - PL.cna, 6)].map(function (na, h) { na = Math.max(0, Math.min(na, cA.length)); if (!cP.length) na = 6;
+        var at = pickAt(6, 6 - na), ia = h ? PL.cna : 0, ip = h ? 6 - PL.cna : 0, a = [];
+        for (var j = 0; j < 6; j++) a.push(at[j] ? cP[ip++ % cP.length] : cA[ia++ % cA.length]);
+        return a; }); };
+    var checkSet = function () { if (set % 2 === 0) sets = deal(); var a = sets[set % 2]; set++; return a.map(function (it) { var c = mix(copy(it)); delete c.hint; return c; }); };
     S.push({ id: 'check', sec: 'check', label: 'Check', run: function (sc) {
       PV.show(sc, STAGE.say('Now the <em>check</em>. No hints.') + '<p style="font-size:22px">6 questions. Get 5 right to pass.</p>');
       PV.next('Start', function () { PV.check(sc, checkSet, function (st) { stars = st; PV.go(); }); });
@@ -149,6 +180,9 @@
     if (SC && own.grows) SC.grows = own.grows;
     else if (SC) { SC.work = true; SC.draw = function (grew) { var l = grew ? lineOf(window.__ai) : ''; if (l && NOTE[NOTE.length - 1] !== l) NOTE.push(l);
         return '<div class="pv-note"><img src="/pics/case-note-paper.webp" alt=""><ol>' + NOTE.slice(-4).map(function (t, i, a) { return '<li' + (grew && l && i === a.length - 1 ? ' class="new"' : '') + '>' + t + '</li>'; }).join('') + '</ol></div>'; }; }
+    /* MON-GR 2026-12-22: the words are the task, so on a wide screen the task gets the wider column (the sort bins and Check stay on the
+       1366 x 768 screen) and 'tap every' cards are a little smaller; a phone keeps the stage's sizes (the note in the scene stays readable) */
+    if (SC && !own.grows) document.head.insertAdjacentHTML('beforeend', '<style>@media (min-width:1000px) and (orientation:landscape){.pv-sc .pv-scwrap{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}}.fagrid{gap:8px;margin:8px auto}.facard{font-size:22px;padding:10px 14px}</style>');
     window.addEventListener('DOMContentLoaded', function () { PV.run({ id: C.id, shufPicks: C.shufPicks !== false, /* MONDAY 2026-12-22: every grammar lesson shuffles its choices (MISTAKES 3c in 40 lessons); a unit sets shufPicks: false to keep an order */ skill: C.skill, builds: C.builds, game: C.game, grower: C.grower || { label: 'Sentence wall', slots: 40 }, photos: C.photos || [], guide: C.guide, screens: S,
       /* the scene (above: every lesson, GR-FIX; GR-BUILD made it first, opt-in, on g5-15); C.look = { why } where a scene does not fit */
       scene: SC || undefined, look: C.look }); });

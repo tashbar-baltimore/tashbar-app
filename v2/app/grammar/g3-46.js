@@ -13,7 +13,7 @@
 var T = GR.tap, B = GR.build, So = GR.sort, P = GR.pick, W = GR.who;
 var S = function (t) { return '<p class="spsent">' + t + '</p>'; };
 var TS = 'Tap the starting word.', TA = 'Tap the part that can stand alone.', STAND = 'Which part can stand alone?',
-  SQ = 'What kind of sentence is it?', SQ3 = ['compound', 'complex', 'a fragment'], CC = ['Compound', 'Complex'], JB = 'Join them with because. Build it.',
+  SQ = 'What kind of sentence is it?', SQ3 = ['compound', 'complex', 'fragment'], CC = ['Compound', 'Complex'], JB = 'Join them with because. Build it.',
   ONEC = 'Which one is a complex sentence?', FW = 'Which starting word fits best?';
 GRU({
   id: 'gr-g3-46', shufPicks: true, code: 'GRAM.L03.33', game: { game: 'switch-yard', skill: 'GRAM.L03.33' },
@@ -68,7 +68,7 @@ GRU({
   ],
   L3: [
     B('Eli woke up because the stairs creaked.', JB, 'Because tells why Eli woke up.', [], { show: S('Eli woke up. The stairs creaked.') }),
-    P(FW, S('<b>Eli hid ___ the shape was scary.</b>'), ['because', 'or', 'but'], 0, 'It tells why: <b>because</b>.'),
+    P(FW, S('<b>Eli hid ___ the shape was scary.</b>'), ['because', 'or', 'although'], 0, 'It tells why: <b>because</b>.'),
     B('Shmuli held out the pear because the bear looked hungry.', JB, 'Because tells why Shmuli held out the pear.', [], { show: S('Shmuli held out the pear. The bear looked hungry.') }),
     P(SQ, S('After Abba turned on the light, the boys laughed.'), SQ3, 1, '<b>After</b> starts a leaning part: complex.'),
     T('The boys laughed when Hop sat on the bear.', ['The', 'boys', 'laughed'], TA, '<b>The boys laughed</b> can stand alone.'),
@@ -102,7 +102,7 @@ GRU({
     T('After Abba came in, Hop jumped on the bear.', ['Hop', 'jumped', 'on', 'the', 'bear'], TA, '<b>Hop jumped on the bear</b> can stand alone.'),
     P('Which one is a fragment?', '', ['When Abba turned on the light.', 'Abba turned on the light.', 'The boys laughed when Abba turned on the light.'], 0, '<b>When Abba turned on the light</b> cannot stand alone.'),
     So(SQ, CC, [['The bear was soft, and the boys smiled.', 0], ['The boys smiled because the bear was soft.', 1], ['Eli smiled when Abba winked.', 1]], 'And: compound. Because, when: complex.'),
-    P(FW, S('<b>Shmuli was scared ___ the shape was so big.</b>'), ['because', 'but', 'and'], 0, 'It tells why: <b>because</b>.'),
+    P(FW, S('<b>Shmuli was scared ___ the shape was so big.</b>'), ['because', 'but', 'although'], 0, 'It tells why: <b>because</b>.'),
     P(ONEC, '', ['Abba laughed when Hop sat on the bear.', 'Abba laughed, and Hop sat on the bear.', 'Abba and Hop sat on the bear.'], 0, '<b>When</b> starts a leaning part: complex.'),
     T('Before the boys went to bed, Eli hugged the bear.', ['Before'], TS, '<b>Before</b> starts the leaning part.'),
     P(SQ, S('After the boys hugged the bear.'), SQ3, 2, 'Only a leaning part: <b>a fragment</b>.')

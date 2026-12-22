@@ -55,11 +55,11 @@ GRU({
   ],
   L2: [
     P('Which word fits?', 'Now Abba ___ a black hat.', ['have', 'has', 'had'], 1, 'Abba is one, now: <b>has</b>.'),
-    P('Which word fits?', 'Now I ___ a bunny.', ['has', 'have', 'had'], 1, 'With I: <b>have</b>.'),
+    P('Which word fits?', 'Now I ___ a bunny.', ['has', 'have', 'had', 'having'], 1, 'With I: <b>have</b>.'),
     P('Which word fits?', 'Yesterday the boys ___ a box.', ['has', 'have', 'had'], 2, 'Before: <b>had</b>.'),
     W('Who\'s right?', 'Now you ___ the bag.', ['Dovid', 'You has the bag.'], ['Naftali', 'You have the bag.'], 1, 'With you, now: <b>have</b>.', { c: ['Avi', 'You had the bag.'] }),
     F('Tap every one that is right.', ['Hop has jumped', 'Hop have jumped', 'the boys have looked', 'the boys has looked', 'Abba has looked', 'Abba have looked'], ['Hop has jumped', 'the boys have looked', 'Abba has looked'], 'Has and have help a verb. One: has. More: have.'),
-    P('Which word fits?', 'Now Dov and Shmuli ___ rolls.', ['has', 'have', 'had'], 1, 'Two boys, now: <b>have</b>.')
+    P('Which word fits?', 'Now Dov and Shmuli ___ rolls.', ['has', 'have', 'had', 'having'], 1, 'Two boys, now: <b>have</b>.')
   ],
   L3: [
     B('Now Abba has a black hat.', 'Build it. Pick the right word.', 'Abba is one: <b>has</b>.', ['have'], { show: S('Now Abba ___ a black hat.') }),
@@ -94,7 +94,7 @@ GRU({
     W('Who\'s right?', 'Now Abba ___ the bunny.', ['Chaim', 'Abba have the bunny.'], ['Dovid', 'Abba has the bunny.'], 1, 'Abba is one, now: <b>has</b>.', { c: ['Avi', 'Abba had the bunny.'] }),
     P('Which word fits?', 'Last night we ___ hot rolls.', ['have', 'had', 'has'], 1, 'Last night is before: <b>had</b>.'),
     F('Tap every one that tells before.', ['Dov had', 'Dov has', 'you had', 'you have', 'Hop had', 'Hop has'], ['Dov had', 'you had', 'Hop had'], 'Before, for all: <b>had</b>.'),
-    P('Which word fits?', 'Now you ___ a hat.', ['has', 'had', 'have'], 2, 'With you, now: <b>have</b>.'),
+    P('Which word fits?', 'Now you ___ a hat.', ['has', 'had', 'have', 'having'], 2, 'With you, now: <b>have</b>.'),
     B('Yesterday the boys had a box of rugelach.', 'Build it. Pick the right word.', 'Before: <b>had</b>.', ['have'], { show: S('Yesterday the boys ___ a box of rugelach.') }),
     F('Tap every one that is right.', ['Hop has jumped', 'Hop have jumped', 'we have looked', 'we has looked', 'Dov has looked', 'Dov have looked'], ['Hop has jumped', 'we have looked', 'Dov has looked'], 'Has and have help a verb. One: has. We: have.'),
     GR.spell('have', 'Spell the word.', 'Now I ___ a bunny.', 'With I: <b>have</b>.'),
