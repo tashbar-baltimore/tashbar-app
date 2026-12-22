@@ -129,12 +129,19 @@
      "mark": "Tomorrow morning the printer picks up the final issue of the year."
     },
     {
+     "say": "Look at Akiva's line, and the word in brackets: firmly. He takes charge right away. That line reveals a character: Akiva is the leader.",
+     "mark": "All right, everyone."
+    },
+    {
      "say": "Gavriel's line gives the facts: where the pages were and what was on them.",
      "mark": "I left them right here on the long table, in the blue folder."
     },
     {
      "say": "Then Yoni's line: the table is empty. Now there is a problem, and the play has to move. That line moves the story forward.",
      "mark": "The table is empty."
+    },
+    {
+     "say": "Later, watch for a line that makes someone stop and choose what to do. That line makes the characters choose what to do."
     }
    ],
    "fill": {

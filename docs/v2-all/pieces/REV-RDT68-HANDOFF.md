@@ -16,7 +16,12 @@
 - Fixed in 530f44bfc: t0029 premise, t0041 sums, t0034 title, t0015 check text, t0022 twin alibi, t0048 and t0050 labels.
 - Look records for 9 (t0007 t0020 t0027 t0034 t0041 t0048 t0008 t0029 t0043).
 
-## Next step
+## Since
+- 22:30 UTC: t0050 fixed (irony item, tip row, 'a real Hillel'), re-checked fresh, replayed; rules check and play re-recorded for all 9 changed pages. 14 of 14 look records. Seat DONE, claim released.
+- t0013 t0015 t0022 t0036 fixed (7d50aaa90, 8d2bf8daa), fresh re-check passed, replayed, look records added (13 of 14).
+- t0050: check allusion replaced (Noach); practice drift left for its owner.
+
+## Next step (was)
 Fix the five with a 3 (see `threes`/`should_fix` in rev-rdt68-1.json), in the Review Room JSON, then `node docs/v2-all/program/rr2stage.js T-00NN`, replay, a fresh re-read, then their look records:
 - t0013: one demo step on problem and turning point; one fair-summary item on the main story.
 - t0015: split tip row 3; fix scene 8 pickHint; one demo step on the turning point.

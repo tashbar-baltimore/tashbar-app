@@ -86,7 +86,7 @@ GRU({
       B('Each of the hats has a tag.', FIXV, 'Cover of the hats. Each <b>has</b> a tag.', ['have'], { from: 'Each of the hats have a tag.', to: 'Each of the hats has a tag.' }),
       B('Some of the money goes to the food bank.', FIXV, 'Some follows money. One thing: <b>goes</b>.', ['go'], { from: 'Some of the money go to the food bank.', to: 'Some of the money goes to the food bank.' }),
       B('Both of our classes are helping.', FIXV, 'Both means two: <b>are</b>.', ['is'], { from: 'Both of our classes is helping.', to: 'Both of our classes are helping.' }),
-      P('Which word in the sign means two?', '', ['welcome', 'money', 'Both'], 2, '<b>Both</b> means two.')
+      P('Which word in the sign means two?', '', ['welcome', 'money', 'both'], 2, '<b>Both</b> means two.')   /* REV-GR6A 2026-12-22: the only capital gave the answer away */
     ] },
   oops: { who: 'Yehuda', say: 'Yehuda wrote this. What went wrong?', wrote: 'Yehuda wrote: <b>Each of the boys have a scarf.</b>',
     opts: ['Cover of the boys. Each has.', 'Boys needs a capital letter.', 'Nothing is wrong with it.'], right: 0,

@@ -10,6 +10,7 @@ groups: [
  { blank: 'ar', bin: 'ar', tap: 'ar', words: ['dart', 'spark', 'charge', 'guard', 'argue', 'carpet'] },
  { blank: 'or', bin: 'or', tap: 'or', words: ['fort', 'worn', 'torch', 'horn', 'morning', 'stormy'] }
 ],
+cue: { 'worn': 'used a lot' },
 SENT: {
  dart: 'The fish can ___ under a rock.', spark: 'A ___ flew from the fire.', charge: 'The store did not ___ us for the bag.', guard: 'A ___ stood at the gate.',
  fort: 'We built a ___ out of snow.', worn: 'My old shoes are ___ out.', torch: 'He held a ___ in the dark cave.', horn: 'We heard the shofar, a ram\u2019s ___.',
