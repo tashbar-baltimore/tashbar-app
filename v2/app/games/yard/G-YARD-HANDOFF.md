@@ -16,3 +16,9 @@ Found: the yard is already fast (the next order is ready 0.15-0.6 s after a righ
 ## Next
 - A fresh review (another seat), a person look at 1366 and 390, Chromebook FPS.
 - `YARD_ONLY=play`: bank, trades, K3 390, C2 390, J1 390, B4 1366 ok; B1 1366 (30 orders) times out here at 90 s, the same on the base code b81d925db (software rendering), so not from this change; GitHub's run is the check.
+
+## Fresh review G-YARD 1 (fresh agent, not the builder): `docs/v2-gallery/reviews/yard-gyard-rev1.json`
+- Scores: reward 4, humor 4, nothing hidden 4, Calm **2**, suits a 5-year-old 4, no regressions 5; 0 page errors; next order still about 0.2 s after a right load.
+- MUST (Calm lost after the first fireworks: game-kit.js's own still() cleared gk-still): fixed, Calm sets GKIT.still(true) too; checked on K1 &calm=1: gk-still on after each of 4 right loads, 0 errors. Same guard added to the Switch Yard.
+- SHOULD fixed: the 10-in-a-row and finale volleys burst lower, below the order card. Left: daytime bursts start as solid colour (the kit's day look, GFX-KIT's), the dust joke is easy to miss.
+- Next: a second read of Calm, the person look at 1366 and 390, Chromebook FPS.
