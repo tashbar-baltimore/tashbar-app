@@ -237,7 +237,7 @@
   "sn": "Math",
   "g": "4",
   "m": "VERIFY (checks)",
-  "n": 9,
+  "n": 10,
   "ids": [
    "g4-math/add5",
    "g4-math/sub5",
@@ -247,24 +247,12 @@
    "g4-math/div5a",
    "g4-math/div5b",
    "g4-math/shp5",
+   "g4-math/adec5",
    "g4-math/grid5"
   ],
   "owner": "G4-FIX",
   "rev": "COORD",
   "due": "2026-12-26"
- },
- {
-  "id": "M4-VERIFY-G4-FIX",
-  "sn": "Math",
-  "g": "4",
-  "m": "VERIFY (look)",
-  "n": 1,
-  "ids": [
-   "g4-math/adec5"
-  ],
-  "owner": "G4-FIX",
-  "rev": "COORD",
-  "due": "2026-12-27"
  },
  {
   "id": "M5-FIX-L68-REST",
@@ -1021,14 +1009,17 @@
   "id": "GR4-VERIFY-GR4-FIX",
   "sn": "Grammar, capitals and punctuation",
   "g": "4",
-  "m": "VERIFY (checks)",
-  "n": 34,
+  "m": "VERIFY (look)",
+  "n": 40,
   "ids": [
    "grammar/g4-1",
+   "grammar/g4-2",
    "grammar/g4-3",
+   "grammar/g4-4",
    "grammar/g4-5",
    "grammar/g4-6",
    "grammar/g4-7",
+   "grammar/g4-8",
    "grammar/g4-9",
    "grammar/g4-10",
    "grammar/g4-11",
@@ -1052,29 +1043,14 @@
    "grammar/g4-29",
    "grammar/g4-30",
    "grammar/g4-31",
+   "grammar/g4-32",
    "grammar/g4-33",
    "grammar/g4-34",
    "grammar/g4-36",
+   "grammar/g4-37",
    "grammar/g4-38",
    "grammar/g4-39",
-   "grammar/g4-40"
-  ],
-  "owner": "GR4-FIX",
-  "rev": "GR-BUILD",
-  "due": "2026-12-26"
- },
- {
-  "id": "GR4-VERIFY-GR4-FIX",
-  "sn": "Grammar, capitals and punctuation",
-  "g": "4",
-  "m": "VERIFY (look)",
-  "n": 6,
-  "ids": [
-   "grammar/g4-2",
-   "grammar/g4-4",
-   "grammar/g4-8",
-   "grammar/g4-32",
-   "grammar/g4-37",
+   "grammar/g4-40",
    "grammar/g4-35"
   ],
   "owner": "GR4-FIX",

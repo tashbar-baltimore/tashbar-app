@@ -9578,9 +9578,7 @@
  },
  "grammar/g4-40": {
   "exceptions": [],
-  "fails": [
-   "AIM FOR every choice is right somewhere (MISTAKES 47): \"Put in the right mark.\": \".\" offered 4 times, never right"
-  ],
+  "fails": [],
   "meets": [
    "a hook",
    "review of an earlier lesson",
@@ -9592,10 +9590,11 @@
    "pictures only from the art library",
    "a picture on every screen",
    "no guessing: 3+ choices (rule 12)",
+   "every choice is right somewhere (MISTAKES 47)",
    "independent review, no score below 3"
   ],
-  "ok": false,
-  "src": "9a7b3f87af"
+  "ok": true,
+  "src": "bf28b84fc2"
  },
  "grammar/g4-5": {
   "exceptions": [],
