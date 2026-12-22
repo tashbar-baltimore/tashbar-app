@@ -532,7 +532,7 @@
   "sn": "Word Study and Spelling",
   "g": "K",
   "m": "FIX",
-  "n": 26,
+  "n": 19,
   "ids": [
    "k-read/r21",
    "k-read/r22",
@@ -546,24 +546,36 @@
    "k-read/r30",
    "k-read/r31",
    "k-read/r32",
-   "k-read/r33",
-   "k-read/r34",
-   "k-read/r35",
    "k-read/r36",
    "k-read/r37",
-   "k-read/r38",
    "k-read/r39",
    "k-read/r40",
    "k-read/r41",
-   "k-read/r42",
-   "k-read/r43",
-   "k-read/r44",
    "k-read/r45",
    "k-read/r46"
   ],
   "owner": "WSK-GAME",
   "rev": "WS4",
   "due": "2026-12-25"
+ },
+ {
+  "id": "WSK-VERIFY-WSK-GAME",
+  "sn": "Word Study and Spelling",
+  "g": "K",
+  "m": "VERIFY (checks)",
+  "n": 7,
+  "ids": [
+   "k-read/r33",
+   "k-read/r34",
+   "k-read/r35",
+   "k-read/r38",
+   "k-read/r42",
+   "k-read/r43",
+   "k-read/r44"
+  ],
+  "owner": "WSK-GAME",
+  "rev": "WS4",
+  "due": "2026-12-26"
  },
  {
   "id": "WS1-VERIFY-WS1-CONNEC",
