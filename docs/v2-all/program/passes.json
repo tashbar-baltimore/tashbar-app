@@ -1751,11 +1751,9 @@
 "v2/app/g2-words/ws24.js"
 ],
 "play": {
-"at": "0192e4199",
+"at": "e6cacc14c",
 "both": true,
-"stale": [
-"v2/app/g2-words/ws24.js"
-]
+"stale": []
 },
 "rules": {
 "at": "59bedcfe5",

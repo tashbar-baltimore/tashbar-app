@@ -580,21 +580,8 @@
   "id": "WS2-VERIFY-WS2-0A",
   "sn": "Word Study and Spelling",
   "g": "2",
-  "m": "VERIFY (checks)",
-  "n": 1,
-  "ids": [
-   "g2-words/ws24"
-  ],
-  "owner": "WS2-0A",
-  "rev": "WS1",
-  "due": "2026-12-26"
- },
- {
-  "id": "WS2-VERIFY-WS2-0A",
-  "sn": "Word Study and Spelling",
-  "g": "2",
   "m": "VERIFY (look)",
-  "n": 29,
+  "n": 30,
   "ids": [
    "g2-words/ws1",
    "g2-words/ws2",
@@ -619,6 +606,7 @@
    "g2-words/ws21",
    "g2-words/ws22",
    "g2-words/ws23",
+   "g2-words/ws24",
    "g2-words/ws25",
    "g2-words/ws26",
    "g2-words/ws27",
