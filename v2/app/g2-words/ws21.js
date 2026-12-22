@@ -46,7 +46,7 @@ WSU({
 "clown": "On Purim, Eli was a ___ with a red nose.",
 "brown": "The bear is big and ___.",
 "crown": "The king has a gold ___.",
-"howl": "Wolves ___ at night.",
+"howl": "At night, the wolf will lift its nose and ___.",
 "growl": "Grr! The bear will ___ at the fox."
 },
 "CLUE": {
