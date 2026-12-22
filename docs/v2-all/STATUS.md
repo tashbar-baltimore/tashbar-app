@@ -209,6 +209,20 @@
 >
 > The rest of the core work stays on its MONDAY batch owners. COORD-ROUTE-6: `docs/v2-all/pieces/COORD-ROUTE-6.md` on `claude/sharp-pasteur-fsa9zw`. Dot checks every 3 hours.
 >
+> **ART POOL, MEIR 2026-12-22 1:49 PM ET (newest; wins where it differs): all original art in every Tashbar project is Dot's (ChatGPT). Claude builds, places and animates it. The one order system is `docs/art-orders/` (email only as a fallback).**
+>
+> 1. **ORDER:** one row per exact file name, one owner per file; search `art/CATALOG.md` first (no duplicate art). Each row gives:
+>    - the file name and `art/pics/` path;
+>    - the size and format;
+>    - the reference picture;
+>    - the screen and the lesson or game that uses it.
+> 2. **READY TO PLACE:** Dot checks the open rows and delivers each verified file to the shared library (`art/` plus a catalog row, by the coordinator or any builder). The row then says `READY TO PLACE` with the file name, sha256 and path.
+> 3. **PLACE:** any available builder may claim the placement (write your session and the UTC time in the row) when the owner is not working on that part right now (no commit there in the last 2 hours).
+>    - Never take over a builder who is active; for that part, leave a note in their row.
+>    - Plug it in and look at the real result at 1366 and 390.
+> 4. **PLACED:** write the commit and the look link in the row, then release it.
+> The art is a lasting library file, not tied to any chat or seat; lessons and games are finished as soon as their art is placed. No new queue, no production. Live orders now: `RACE-ART-1.md` (the kart race) and `KREAD-FIX` (K reading).
+
 > **ART, MEIR 2026-12-22 06:45 UTC: art never slows the sprint.** Dot owns art fulfilment and QA: from what is actually on the boy's screen to a ready file and a checked placement. The builder who uses a picture owns putting it in.
 > 1. **Reuse first:** `art/CATALOG.md` and the world kits. A new picture only when it teaches, sets the story or place, makes a real action clear, or really improves a game; never a new picture for every question.
 >    - Never paint the answer, numerals, labels or movable math into a picture. Exact amounts, number lines and anything he moves come from the stage's own sharp, accessible pieces and GFX labels.
