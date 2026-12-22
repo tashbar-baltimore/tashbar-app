@@ -39,6 +39,30 @@ if (argv[0] === '--play') {
 }
 
 const P = load('v2/app/program/data.js', 'PROGRAM');
+/* VERSION STAMPS (Monday plan 2026-12-22: "keep valid passes on unchanged builds"): a pass counts only for the build it was made on.
+   One git log gives the newest commit time of every file; a lesson's own build = its page and its same-name script (+ Review Room file).
+   A robot play, a fresh review or a person's pass made BEFORE the lesson's own files last changed is void ("verify again"). */
+const cp = require('child_process');
+const git = a => { try { return cp.execFileSync('git', ['-C', R].concat(a), { encoding: 'utf8', maxBuffer: 1 << 28 }); } catch (e) { return ''; } };
+const FT = {}; { let t = 0; for (const l of git(['log', '--since=2026-11-01', '--format=@%ct', '--name-only', '--', 'v2/app', 'review-room/lessons', 'docs/v2-gallery/reviews']).split('\n')) { if (l[0] === '@') t = +l.slice(1); else if (l && !(l in FT)) FT[l] = t; } }
+const CT = {}; const ctime = c => c in CT ? CT[c] : (CT[c] = +(git(['show', '-s', '--format=%ct', c]).trim() || 0));
+const HEAD = git(['rev-parse', '--short', 'HEAD']).trim();
+function ownT(key, rr) { const f = ['v2/app/' + key + '.html', 'v2/app/' + key + '.js']; if (rr) f.push('review-room/lessons/' + rr + '.json'); return Math.max(0, ...f.map(x => FT[x] || 0)); }
+/* the newest review file naming each lesson (the same names audit.py reads: "lessons" map, "id", "scores" map) */
+const REVT = {}; { const dir = path.join(R, 'docs', 'v2-gallery', 'reviews');
+  for (const f of fs.readdirSync(dir).filter(f => f.endsWith('.json'))) { let d; try { d = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')); } catch (e) { continue; }
+    const t = FT['docs/v2-gallery/reviews/' + f] || 0, keys = [];
+    if (d.lessons && typeof d.lessons === 'object' && !Array.isArray(d.lessons)) keys.push(...Object.keys(d.lessons)); else if (d.id) keys.push(d.id);
+    if (d.scores && typeof d.scores === 'object') for (const k of Object.keys(d.scores)) keys.push(/^g\d-\d+$/.test(k) ? 'grammar/' + k : /^r\d-\d+$/.test(k) ? 'reading/' + k : k);
+    for (const k of keys) if (!REVT[k] || REVT[k].t < t) REVT[k] = { t, file: f }; } }
+const revOf = key => [key, key.replace('/', '-'), 'g2-' + key, key.split('/').pop()].map(k => REVT[k]).filter(Boolean).sort((a, b) => b.t - a.t)[0];
+/* a person's pass (the last step): docs/v2-all/program/passes.json { "<page>": { commit, link, evidence, by, date } }, void if the page changed after its commit */
+const PASSES = (function () { try { return JSON.parse(fs.readFileSync(path.join(__dirname, 'passes.json'), 'utf8')).pages || {}; } catch (e) { return {}; } })();
+/* every unfinished rung belongs to one batch: one owner, one independent reviewer, one due date (docs/v2-all/program/batches.json) */
+const BATCHES = JSON.parse(fs.readFileSync(path.join(__dirname, 'batches.json'), 'utf8'));
+const batchOf = (sn, g, key, code) => BATCHES.batches.find(b => b.subject === sn && b.grades.includes(g) && (!b.match || new RegExp(b.match).test(key + ' ' + code)));
+const CORE = BATCHES.core;   /* the Monday core: the subjects every rung of which must be finished */
+const stamp = { kept: 0, voidPlay: 0, voidRev: 0 };
 const HALF = load('v2/app/games/half.js', 'HALF').map;
 const play = fs.existsSync(PLAY) ? JSON.parse(fs.readFileSync(PLAY, 'utf8')).pages : {};
 
@@ -67,8 +91,14 @@ function row(s, g, r) {
   const pics = !a ? '—' : has(a.fails, /picture/) ? 'no' : has(a.meets, /picture on every screen/) ? 'yes' : '—';
   const h = HALF[key];
   const game = h ? 'yes: ' + h.name + (h.lv ? ' ' + h.lv : '') : r.game ? 'named, not wired: ' + r.game : 'none';
-  const pl = play[key];
-  const played = !pl ? '—' : pl.both ? 'yes (robot, ' + pl.date + ')' : 'FAILS: ' + (pl.fails[0] || 'did not reach Done at ' + (pl.sizes.length ? 'one size' : 'either size'));
+  const pl = play[key] || play[key.replace(/^g2-math\//, '')];   /* Level 2 math is played under its bare name (add1) */
+  const own = ownT(key, rr && rr[1]);
+  const stalePlay = pl && pl.both && pl.commit && ctime(pl.commit) < own;
+  if (stalePlay) stamp.voidPlay++; else if (pl && pl.both) stamp.kept++;
+  const played = !pl ? '—' : stalePlay ? 'VOID: changed after its play at ' + pl.commit : pl.both ? 'yes (robot at ' + pl.commit + ', ' + pl.date + ')' : 'FAILS: ' + (pl.fails[0] || 'did not reach Done at ' + (pl.sizes.length ? 'one size' : 'either size'));
+  const rv = revOf(key), staleRev = review.startsWith('yes') && rv && rv.t < own;
+  if (staleRev) stamp.voidRev++;
+  const ps = PASSES[key], personOk = ps && ps.commit && ctime(ps.commit) >= own;
   let next = '';
   if (!built.startsWith('yes')) next = built === 'planned' ? 'build the lesson' : 'write and build the lesson';
   else if (!a && rr) next = 'move onto the shared stage (a reading/ page), then the rules check';
@@ -79,14 +109,44 @@ function row(s, g, r) {
   else if (!pl && L && L !== '/board/') next = 'play it at both sizes';
   else next = 'a person looks at 1366 and phone size';
   const seat = (SEATS[s.name] || {})[g] || (SEATS[s.name] || {})['*'] || 'no seat yet';
-  return { code: r.code || '', skill: (r.skill || '').replace(/\|/g, '/'), lesson: L === '/board/' && rr ? rr[1] : (L || r.plan || ''), built, rules, review, game, pics, played, next, seat };
+  /* WHAT IS LEFT, in the four Monday words (build, connect game, fix, verify); the first is the one to do now */
+  const left = [];
+  if (!built.startsWith('yes') || (!a && rr)) left.push('build');
+  else {
+    if ((a && (!a.ok && a.fails.some(f => !/independent review/.test(f)))) || mb.length || (pl && !pl.both)) left.push('fix');
+    if (!h) left.push('connect game');
+    const v = [];
+    if (!a) v.push('rules check'); if (!review.startsWith('yes') || staleRev) v.push(staleRev ? 'fresh review (changed after ' + rv.file + ')' : 'fresh review');
+    if (!pl || !pl.both || stalePlay) v.push('robot play'); if (!personOk) v.push('person pass at 1366 + phone');
+    if (v.length) left.push('verify: ' + v.join(', '));
+  }
+  const b = CORE.includes(s.name) ? batchOf(s.name, g, key, r.code || '') : null;
+  return { key: L === '/board/' && rr ? rr[1] : key || r.plan || r.code || '', left: left.length ? left.join(' + ') : 'done (person pass at ' + ps.commit + ')', batch: b ? b.id : CORE.includes(s.name) ? 'NO BATCH' : 'not in the Monday core', code: r.code || '', skill: (r.skill || '').replace(/\|/g, '/'), lesson: L === '/board/' && rr ? rr[1] : (L || r.plan || ''), built, rules, review, game, pics, played, next, seat };
 }
 
 const rows = [], sum = [];
 for (const s of subjects) for (const g of Object.keys(s.grades).sort((a, b) => GORD(a) - GORD(b))) {
   const rs = s.grades[g].map(r => row(s, g, r)); rows.push([s.name, g, rs]);
+  for (const r of rs) r.subject = s.name, r.grade = g;
   const c = f => rs.filter(f).length;
   sum.push([s.name, g, rs.length, c(r => r.built.startsWith('yes')), c(r => r.rules === 'meets'), c(r => r.review.startsWith('yes')), c(r => r.game.startsWith('yes')), c(r => r.pics === 'yes'), c(r => r.played.startsWith('yes')), rs[0] ? rs[0].seat : '']);
+}
+function board() {
+  const all = rows.flatMap(x => x[2]), out = [], by = {};
+  for (const r of all) if (r.batch !== 'not in the Monday core' && !r.left.startsWith('done')) (by[r.batch] = by[r.batch] || []).push(r);
+  const first = r => r.left.split(' + ')[0].replace(/:.*/, '');
+  out.push('## Monday board (finish the 2.0 core by 2026-12-28)', '',
+    'Generated at `' + HEAD + '` on ' + new Date().toISOString().slice(0, 16).replace('T', ' ') + ' UTC. **Left** is the first of: build, connect game, fix, verify. A pass counts only for the build it was made on: ' + stamp.kept + ' robot plays kept (lesson unchanged since), ' + stamp.voidPlay + ' voided by a later change to the lesson, ' + stamp.voidRev + ' fresh reviews older than the lesson\'s last change. "Done" needs a person pass in `program/passes.json` (exact commit, playable link, evidence) made on the current build; ' + Object.keys(PASSES).length + ' recorded so far.', '',
+    'Dates (Meir 2026-12-22): every batch ready for final review by **2026-12-26**; 2026-12-27/28 fixes, replays and the end-to-end test with fictional accounts on the three Chromebooks. When a seat changes, the next builder resumes the batch row here and its handoff file, not the old chat.', '',
+    '| Batch | Owner | Reviewer (independent) | Due | Build | Connect game | Fix | Verify | Lessons left |', '|---|---|---|---|---|---|---|---|---|');
+  const bs = BATCHES.batches.concat([{ id: 'NO BATCH', owner: '**none: give it a batch**', reviewer: '', due: '' }]);
+  for (const b of bs) { const rs = by[b.id]; if (!rs) continue; const n = k => rs.filter(r => first(r) === k).length;
+    out.push('| ' + [b.id + (b.what ? ': ' + b.what : ''), b.owner, b.reviewer, b.due, n('build'), n('connect game'), n('fix'), n('verify'), rs.map(r => r.key).join(', ')].join(' | ') + ' |'); }
+  const done = BATCHES.batches.filter(b => !by[b.id]).map(b => b.id);
+  out.push('', 'Batches with nothing left: ' + (done.join(', ') || 'none') + '.', '');
+  const off = all.filter(r => r.batch === 'not in the Monday core');
+  out.push('**Not in the Monday core (' + off.length + ' rungs, listed, not dropped):** ' + [...new Set(off.map(r => r.subject + ' ' + r.grade))].join('; ') + '. ' + BATCHES.offCoreNote, '');
+  return out;
 }
 const tot = i => sum.reduce((n, x) => n + x[i], 0);
 const md = [];
@@ -94,17 +154,17 @@ md.push('# 2.0 coverage ledger', '',
   'Written by `node docs/v2-all/program/ledger.js` from the code itself (CONTINUE-PROMPT section 5). **Do not edit by hand:** fix the source and run it again. Work comes from its gaps.', '',
   'Where each column comes from: **Built** = the lesson page is in `v2/app` (or its Review Room file); **Rules** = LESSON-STAGE section 0 as counted by `program/audit.py` (— = never counted), and not excused in `program/mistakes-baseline.json` (an excused MISTAKES finding such as S1 is a fail); **Review** = a fresh review on record with no score below 3 (from the same count); **Game half** = a line in `v2/app/games/half.js` (\"named, not wired\" = the ladder names a game but the lesson does not open it); **Pictures** = a picture on every screen, all from the art library; **Played** = the robot play test (`v2/tests/g2-math-pv.js`) reached Done at 1366x768 (all right) and 390x844 (with misses). A robot play is **not** a person looking: every row still needs a person to look at both sizes, and no column here records that yet.', '',
   'Seats are from STATUS.md (sections F, H). Grammar, Writing, Science, History and Financial literacy have no seat yet: Grammar is next after Word Study (STATUS, top).', '',
-  '## Totals', '', '| Subject | Grade | Rungs | Built | Rules met | Review ok | Game half | Pictures | Played both sizes | Seat |', '|---|---|---|---|---|---|---|---|---|---|');
+  ...board(), '## Totals', '', '| Subject | Grade | Rungs | Built | Rules met | Review ok | Game half | Pictures | Played both sizes | Seat |', '|---|---|---|---|---|---|---|---|---|---|');
 for (const x of sum) md.push('| ' + x.join(' | ') + ' |');
 md.push('| **All** | | **' + tot(2) + '** | **' + tot(3) + '** | **' + tot(4) + '** | **' + tot(5) + '** | **' + tot(6) + '** | **' + tot(7) + '** | **' + tot(8) + '** | |', '');
-const gaps = {}; for (const [, , rs] of rows) for (const r of rs) gaps[r.next] = (gaps[r.next] || 0) + 1;
+const gaps = {}; for (const [, , rs] of rows) for (const r of rs) { const k = r.left.split(' + ')[0].replace(/:.*/, ''); gaps[k] = (gaps[k] || 0) + 1; }
 md.push('## The gaps, by next step', '', '| Next step | Rungs |', '|---|---|');
 for (const [k, v] of Object.entries(gaps).sort((a, b) => b[1] - a[1])) md.push('| ' + k + ' | ' + v + ' |');
 md.push('');
 for (const [sn, g, rs] of rows) {
   md.push('## ' + sn + ', ' + (g === 'K' ? 'Kindergarten' : /^\d$/.test(g) ? 'Grade ' + g : 'Grades ' + g), '',
-    '| Code | Skill | Lesson | Built | Rules | Review | Game half | Pictures | Played | Next step | Seat |', '|---|---|---|---|---|---|---|---|---|---|---|');
-  for (const r of rs) md.push('| ' + [r.code, r.skill, r.lesson ? '`' + r.lesson + '`' : '', r.built, r.rules, r.review, r.game, r.pics, r.played, r.next, r.seat].join(' | ') + ' |');
+    '| Code | Skill | Lesson | Built | Rules | Review | Game half | Pictures | Played | Left | Batch |', '|---|---|---|---|---|---|---|---|---|---|---|');
+  for (const r of rs) md.push('| ' + [r.code, r.skill, r.lesson ? '`' + r.lesson + '`' : '', r.built, r.rules, r.review, r.game, r.pics, r.played, r.left, r.batch].join(' | ') + ' |');
   md.push('');
 }
 fs.writeFileSync(OUT, md.join('\n'));
