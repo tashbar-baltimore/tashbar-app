@@ -2963,7 +2963,7 @@
       "family": "other Math (fractions, decimals: family 4; measurement, geometry, data: later)",
       "code": "MATH.FRAC.L05.01",
       "plan": "/g4-math/efr5.html",
-      "game": "The Bakery (level to come; handed over by 2G, 2026-12-18)",
+      "game": "The River Run, level W1",
       "status": "reviewed: passed independent review, every answer right (docs/v2-gallery/reviews/math-l4-a-rev3.json); HoS look on the panel next (MATH-L4-A)"
      },
      {
@@ -2973,7 +2973,7 @@
       "family": "other Math (fractions, decimals: family 4; measurement, geometry, data: later)",
       "code": "MATH.FRAC.L05.03",
       "plan": "/g4-math/mix5.html",
-      "game": "The Bakery (level to come; handed over by 2G, 2026-12-18)",
+      "game": "The River Run, level W2",
       "status": "reviewed: passed independent review, every answer right (docs/v2-gallery/reviews/math-l4-a-rev3.json); HoS look on the panel next (MATH-L4-A)"
      },
      {
@@ -2983,7 +2983,7 @@
       "family": "other Math (fractions, decimals: family 4; measurement, geometry, data: later)",
       "code": "MATH.FRAC.L05.02",
       "plan": "/g4-math/afr5.html",
-      "game": "The Bakery (level to come; handed over by 2G, 2026-12-18)",
+      "game": "The River Run, level W4",
       "status": "reviewed: passed independent review, every answer right (docs/v2-gallery/reviews/math-l4-a-rev3.json); HoS look on the panel next (MATH-L4-A)"
      },
      {
@@ -2993,7 +2993,7 @@
       "family": "other Math (fractions, decimals: family 4; measurement, geometry, data: later)",
       "code": "MATH.FRAC.L05.04",
       "plan": "/g4-math/dec5.html",
-      "game": "The Harbour Pilot, level K1",
+      "game": "The River Run, level W3",
       "status": "reviewed: passed independent review, every answer right (docs/v2-gallery/reviews/math-l4-b-3g2.json); HoS look on the panel next (MATH-L4-B)"
      },
      {
@@ -3132,7 +3132,7 @@
       "family": "other Math (fractions, decimals: family 4; measurement, geometry, data: later)",
       "plan": "/g5-math/ufr6.html",
       "code": "MATH.FRAC.L06.01",
-      "game": "The Bakery (level to come; handed over by 2G, 2026-12-18)",
+      "game": "The River Run, level W5",
       "status": "reviewed: passed independent review, every answer right (docs/v2-gallery/reviews); HoS look on the panel next"
      },
      {
@@ -3142,7 +3142,7 @@
       "family": "other Math (fractions, decimals: family 4; measurement, geometry, data: later)",
       "plan": "/g5-math/mfr6.html",
       "code": "MATH.FRAC.L06.02",
-      "game": "The Bakery (level to come; handed over by 2G, 2026-12-18)",
+      "game": "The River Run, level W6",
       "status": "reviewed: passed independent review, every answer right (docs/v2-gallery/reviews); HoS look on the panel next"
      },
      {
@@ -3152,7 +3152,7 @@
       "family": "other Math (fractions, decimals: family 4; measurement, geometry, data: later)",
       "plan": "/g5-math/dfr6.html",
       "code": "MATH.FRAC.L06.03",
-      "game": "The Bakery (level to come; handed over by 2G, 2026-12-18)",
+      "game": "The River Run, level W7",
       "status": "reviewed: passed independent review, every answer right (docs/v2-gallery/reviews); HoS look on the panel next"
      },
      {
