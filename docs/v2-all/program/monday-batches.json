@@ -671,7 +671,7 @@
   "due": "2026-12-27"
  },
  {
-  "id": "WS4-VERIFY",
+  "id": "WS4-VERIFY-WS1-CONNEC",
   "sn": "Word Study and Spelling",
   "g": "4",
   "m": "VERIFY (checks)",
@@ -696,8 +696,8 @@
    "g4-words/ws26",
    "g4-words/ws28"
   ],
-  "owner": "WS4 session_016N866ut7J4quBHRzngUeSC",
-  "rev": "WS3 (fresh reviewer agent)",
+  "owner": "WS1-CONNEC",
+  "rev": "WS4",
   "due": "2026-12-26"
  },
  {
@@ -749,7 +749,7 @@
   "due": "2026-12-25"
  },
  {
-  "id": "WS5-VERIFY",
+  "id": "WS5-VERIFY-WS1-CONNEC",
   "sn": "Word Study and Spelling",
   "g": "5",
   "m": "VERIFY (checks)",
@@ -770,8 +770,8 @@
    "g5-words/ws27",
    "g5-words/ws28"
   ],
-  "owner": "WS5 session_01T5wrcjgr9cy41TZCzVnzJU",
-  "rev": "WS6 (fresh reviewer agent)",
+  "owner": "WS1-CONNEC",
+  "rev": "WS4",
   "due": "2026-12-26"
  },
  {
