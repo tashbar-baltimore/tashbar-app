@@ -3,6 +3,18 @@
 HoS 2026-12-15: "our best games must be rebuilt in 2.0 now. Stop patching the 1.0 Sky Bridges ... rebuild The Sky Bridges in 2.0
 (v2/app/games/), starting from your newest work." Rules: docs/v2-all/PROMPT.md (G0-G8).
 
+
+## G-SKY, 2026-12-22 (session_01GJ5WbA9FXJW8r1h6nzc8Bk; MONDAY section 2 + "every game half matches its lesson")
+The lesson seats left four "pair 3" blockers here because the game was closed to new work; a game seat now owns them:
+- **E1 (g2-math/times0):** 2-5 groups (was 1-6), said in words on the card: "3 groups of 5: ? in all" (times0 teaches baskets of 2, 5, 10).
+- **area5:** opens level **AA** (area and a missing side), not AR: area5 never teaches perimeter. AR stays for g3-math/per3.
+- **New level T5 (g4-math/cmp5), 28 facts:** Tzvi's and Abba's kugel pans: "3 times as many" and "3 more" side by side (he must read which; each one's likely slip is the other), share back (Abba 24, 3 times as many as Tzvi), how many times as many.
+- **New level F5 (g4-math/fact5), 34 facts:** rolls in equal rows (how many left over), how many factor pairs, which is prime (of 3), multiples (row r of rows of k ends at). Steps and examples in help.js (EXS, EXK).
+- **PL (plot5):** the heights come as measured, out of order; the median's why puts them in order and crosses off both ends; the likely slip is the middle of the list as given.
+- **AN (ang5):** the two numbers come in either order (the first is right 3 of 6 times), so he finds the row of his 0, never the first number.
+- `v2/tests/sky-bridges.js` level list now has T5 F5 after FP. Bank: 101 levels, 3130 facts, 0 problems. half.js: cmp5 lv T5, fact5 lv F5, area5 lv AA.
+- NOT yet: a fresh review of T5/F5 (another seat), a person look. Movement/juice upgrade (MONDAY section 2) not started: next step for G-SKY.
+
 ## ZOOM AND TRICKS (2G2, 2026-12-18, HoS: "if you know the answer, you can zoom through ... do flips and tricks"; `docs/v2-all/ZOOM-AND-TRICKS.md`)
 - A right first try within 4.5 s (`ZOOM` in game.js; not again, not after How to do it, not a coin-flip check) sets `W.zoom(true)`: the planks count 1.7x faster, he walks over 1.8x faster with a gold trail, and the next fact comes 90 ms after landing (220 before). No money for speed.
 - Each zoomed crossing plays a trick (world.js `TRICKS`: Spin, Flip, Cartwheel, Twist, High jump; never the same twice in a row; every 4th zoom in a row a Double flip), turning him about his middle; Reb Ezra hops along. The name pops over him (`trickPop`, `.sk-trick`) with a whoosh (`sfx-whoosh-2`).
@@ -241,3 +253,13 @@ The code-built people (person(), face()) are gone from `world.js`. The game sky 
 - EXACT NEXT STEP: SKY-L4L7 waits for a fresh reviewer (review gate; never wait on it). Then the small NL note left by the map session (a card where he decides linear or not himself). Meanwhile: dec5/adec5 need a game with a dot key (HOS-free: ask GDIR or the Builders' Yard seat whether one fits), and later Level 7 lessons as they pass.
 - 20:15 UTC: the NL note done (6 'Next step = ?' cards: 3 linear, 3 with doubling steps, shifted so the step is never the last y; solved from text 6 of 6; bank 0 fails; game-mistakes clean). RE-REVIEW asked: SKY-L8-C-FIX.
 - EXACT NEXT STEP: both SKY-L4L7 and SKY-L8-C-FIX wait for a fresh reviewer; fix what comes back. Nothing else open on the seat except dec5/adec5 (decimals: Sky's keypad has no dot; they need a game that takes one) and Level 7-8 lessons as they pass.
+
+## G-SKY (MONDAY section 2, session_016N866sihBzQWEVfFuZuWMZ, claimed 2026-12-22 13:55 UTC; lock `claude/claim-g-sky`, work branch `claude/quirky-hopper-vh58j6`)
+HoS ask (Meir 2026-12-22): "fast answers and fast feedback ... danger that suits his age ... humor ... no timer while he is thinking ... Calm mode turns the drama down."
+- **No clock while he thinks, on any road:** the storm-run fuse is gone (`R.rush` is always false) and the storm no longer creeps in by the clock on passed roads (`stormTick` only checks the music). The storm moves only with his answers: a miss brings it closer, a right beam pushes it back. The STORM RUN (bridges 11-13) is now "three right beams and the storm falls back": each right beam there cracks lightning behind him (`GALE` lines) and pushes the storm further back.
+- **Danger with a safe way out, the creaking bridge (bridges 6 and 14, first-try right only):** `W.creak()` makes the next crossing an old bridge: it creaks, he runs, its planks drop into the cloud behind him (never under him), and he leaps the last stretch onto the island (dust, a landing thump). The next fact waits until he has landed, so he sees it. No trick on that crossing. Calm: no shake, a smaller leap.
+- **Humour, the eagle on Reb Ezra's hat (once a road, from bridge 3):** the library eagle (`game-sky-eagle-1/2`) lands on his hat with a line from Reb Ezra (`PERCH`); his next right beam sends it off (`UNPERCH`). Lines are never the same twice in a row; banners only (no voice over the next fact); never about a wrong answer.
+- **Milestone fireworks:** 3/7/13 in a row a small burst, 5/10 a big one (`W.burst`), over the far island (Calm: one).
+- **No fact twice in a row:** a deck refill could deal 0 + 0, 0 + 0 (seen on A2); `pickRun` now swaps it apart.
+- Test (`v2/tests/sky-bridges.js`): the storm must not creep by the clock on a passed road either; a whole road must have a creaking bridge and the eagle; a fuse anywhere fails.
+- Looked at as a boy (SwiftShader, simulated, not a Chromebook): A2 at 1366x768 and 390x844, bridges 3-9: eagle on the hat at both sizes, the creaking bridge, no page errors.

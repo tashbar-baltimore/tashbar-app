@@ -32,7 +32,7 @@
     /* ends after 1 place, after 2 or more, or repeats? sometimes not in simplest form (3/6 is 1/2: it ends) */
     ends: function () { var c = R(0, 2), b = [ENDS1, ENDS2, REPS][c][R(0, [ENDS1, ENDS2, REPS][c].length - 1)], a = coprime(b), k = R(0, 3) ? 1 : R(2, 3), A = a * k, Bb = b * k, d = rep(a, b);
       var whyB = (k > 1 ? A + '/' + Bb + ' is ' + a + '/' + b + ' in simplest form. ' : '') + a + ' ÷ ' + b + ' = ' + show(d) + (d.r ? '...' : '') + '. ';
-      return { kind: 'pick', say: 'Divide in your head or on paper. What happens?', show: B(A + '/' + Bb), opts: KIND.slice(), right: c, n: KIND[c], short: 'ends or repeats ' + A + '/' + Bb,
+      return { kind: 'pick', say: 'Divide the top by the bottom. What happens?', show: B(A + '/' + Bb), opts: KIND.slice(), right: c, n: KIND[c], short: 'ends or repeats ' + A + '/' + Bb,
         why: whyB + (c === 2 ? 'The bottom ' + b + ' has a factor that is not 2 or 5: it <b>repeats</b>.' : 'The bottom ' + b + ' has only 2s and 5s: it <b>ends</b>.') }; },
     /* write it as a decimal that ends (pad with the point key) */
     dec: function () { var b = [4, 5, 8, 20, 25][R(0, 4)], a = coprime(b), w = R(0, 3) ? 0 : 1, d = rep(a, b), v = w + val(d);
@@ -72,10 +72,10 @@
     var st = dsteps(a, b), d = rep(a, b), ends = !d.r;
     var it = { kind: 'ldec', act: true, drawn: 1, n: show(d), say: say || ('Divide ' + a + ' ÷ ' + b + '. Tap each digit.'), show: B(a + '/' + b + ' = ' + a + ' ÷ ' + b), short: a + ' ÷ ' + b,
       why: st.map(function (x) { return x[0] + ' ÷ ' + b + ' = ' + x[1] + ', ' + x[2] + ' left'; }).join('. ') + '. ' + (ends ? 'It ends: <b>0.' + d.n + '</b>.' : 'A remainder came back, so it repeats: <b>' + show(d) + '</b>.'), pay: ends ? '0.' + d.n + '!' : 'It repeats!' };
-    if (!ends) { var o = three(d, mix([{ n: d.n + d.r, r: '' }, d.n ? { n: '', r: d.n + d.r } : null, { n: d.n, r: d.r + d.r.charAt(0) }, a + 1 < b ? rep(a + 1, b) : null]));
+    if (!ends) { var o = three(d, mix([{ n: d.n + d.r, r: '' }, d.n ? { n: '', r: d.n + d.r } : null, { n: d.n, r: d.r + d.r.charAt(0) }, a + 1 < b ? rep(a + 1, b) : null, a > 1 ? rep(a - 1, b) : null, { n: d.n + d.r + d.r, r: '' }]));
       if (o) it.then = G4.shuf({ kind: 'pick', say: 'Which decimal is it? Use the bar.', show: B(a + '/' + b), opts: o, right: 0, n: o[0], short: a + '/' + b + ' with the bar',
         why: 'The digits from the remainder that came back repeat: <b>' + o[0] + '</b>.' }); }
-    var board = function (k) { var h = '<svg viewBox="0 0 360 300" style="width:100%;height:100%" role="img" aria-label="long division of ' + a + ' by ' + b + '">';
+    var board = function (k) { var h = '<svg viewBox="0 8 360 ' + (84 + st.length * 40) + '" style="width:100%;height:100%" role="img" aria-label="long division of ' + a + ' by ' + b + '">';   /* only as tall as its rows, so the words are big on a phone */
       var q = '0.' + st.slice(0, k).map(function (x) { return x[1]; }).join('');
       h += '<text x="20" y="40" font-size="26" font-weight="800" fill="#3a2510">' + a + ' ÷ ' + b + ' = ' + q + (k && k === st.length && !ends ? '...' : '') + '</text>';
       h += '<text x="20" y="72" font-size="15" font-weight="700" fill="#7a5a2a">left over: <tspan fill="#2c6aad" font-weight="800">' + a + '</tspan></text>';
@@ -101,11 +101,11 @@
       why: show(d) + ' = ' + v.toFixed(4) + '... It is past ' + (lo + g / 100).toFixed(2) + ' and before ' + (lo + (g + 1) / 100).toFixed(2) + '.', pay: 'Right between!' };
     it.draw = function (sc, head, finish) { var t = -1; boxes();
       PV.show(sc, head + STAGE.say(it.say) + it.show + '<div class="runline" id="rl"></div><div class="hopbtns"><button class="trade" id="hck">Check</button></div>');
-      var shw = function () { var X = function (i) { return 20 + i * 32; }, h = '<svg viewBox="0 0 360 300" style="width:100%;height:100%" role="img" aria-label="a number line from ' + lo.toFixed(1) + ' to ' + (lo + 0.1).toFixed(1) + ' in hundredths">';
+      var shw = function () { var X = function (i) { return 20 + i * 32; }, h = '<svg viewBox="0 36 360 206" style="width:100%;height:100%" role="img" aria-label="a number line from ' + lo.toFixed(1) + ' to ' + (lo + 0.1).toFixed(1) + ' in hundredths">';
         h += '<text x="180" y="60" font-size="17" font-weight="800" text-anchor="middle" fill="#3a2510">' + lo.toFixed(1) + ' to ' + (lo + 0.1).toFixed(1) + ', in hundredths</text>';
         for (var i = 0; i < 10; i++) h += '<rect data-zg="' + i + '" x="' + X(i) + '" y="110" width="32" height="90" fill="' + (i === t ? 'rgba(242,193,78,.75)' : 'rgba(0,0,0,0)') + '" style="cursor:pointer"/>';
         h += '<line x1="20" y1="160" x2="340" y2="160" stroke="#3a2510" stroke-width="3" pointer-events="none"/>';
-        for (i = 0; i <= 10; i++) h += '<line x1="' + X(i) + '" y1="' + (i % 10 ? 146 : 136) + '" x2="' + X(i) + '" y2="174" stroke="#3a2510" stroke-width="' + (i % 10 ? 2 : 3.5) + '" pointer-events="none"/><text x="' + X(i) + '" y="' + (i % 2 ? 230 : 198) + '" font-size="12.5" font-weight="800" text-anchor="middle" fill="#3a2510" pointer-events="none">' + (lo + i / 100).toFixed(2) + '</text>';
+        for (i = 0; i <= 10; i++) h += '<line x1="' + X(i) + '" y1="' + (i % 10 ? 146 : 136) + '" x2="' + X(i) + '" y2="174" stroke="#3a2510" stroke-width="' + (i % 10 ? 2 : 3.5) + '" pointer-events="none"/><text x="' + X(i) + '" y="' + (i % 2 ? 230 : 198) + '" font-size="15" font-weight="800" text-anchor="middle" fill="#3a2510" pointer-events="none">' + (lo + i / 100).toFixed(2) + '</text>';
         onPic(h + '</svg>'); $1('#rl').innerHTML = t < 0 ? 'Tap the gap between two marks.' : 'Between <b>' + (lo + t / 100).toFixed(2) + '</b> and <b>' + (lo + (t + 1) / 100).toFixed(2) + '</b>';
         $$1('[data-zg]').forEach(function (q) { q.onclick = function () { t = +q.dataset.zg; STAGE.tone([[500 + t * 20, .05, .08, 'triangle']]); shw(); }; }); };
       $1('#hck').onclick = function () { if (t < 0) { PV.info('Tap a gap first.'); return; } finish(t === g, t, $1('#hck'), it.why); };
@@ -116,9 +116,9 @@
   I.ldecR = function () { var b = LB[R(0, 5)]; return ldec(coprime(b), b); };
   I.zoom = function () { for (;;) { var b = [3, 6, 7, 9, 11, 12, 15][R(0, 6)], a = coprime(b), v = a / b; if (Math.abs(v * 100 - Math.round(v * 100)) < 0.05) continue; return zoom(a, b); } };
   var LEVELS = [
-    { name: 'Level 1: top ÷ bottom', n: 6, gen: function (k) { return [I.ldec, I.ends, I.ldec, I.ldec, I.ldec, I.dec][k](); } },
-    { name: 'Level 2: repeats and the bar', n: 6, gen: function (k) { return [I.ldecR, I.bar, I.ldecR, I.ldecR, I.ends, I.zoom][k](); } },
-    { name: 'Level 3: compare them', n: 6, gen: function (k) { return [I.zoom, I.bar, I.ldec, I.zoom, I.zoom, I.most][k](); } }
+    { name: 'Level 1: top ÷ bottom', n: 6, gen: function (k) { return [I.ldec, I.ends, I.ldec, I.dec, I.ldec, I.ends][k](); } },
+    { name: 'Level 2: repeats and the bar', n: 6, gen: function (k) { return [I.ldecR, I.bar, I.ldecR, I.digit, I.zoom, I.zoom][k](); } },
+    { name: 'Level 3: compare them', n: 6, gen: function (k) { return [I.zoom, I.bar, I.ldec, I.zoom, I.ldecR, I.zoom][k](); } }
   ];
   var checkSet = function () { return [I.ends(), I.ldecR(), I.zoom(), I.ldec(), I.zoom(), I.bar()]; };   /* not I.dec first: the mixed review ends with it (MISTAKES 3f) */
   var S = [], box = { stars: 1 };

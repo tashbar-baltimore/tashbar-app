@@ -36,3 +36,5 @@ In Together, a wrong move is refused with a one-line help (plot5 wrong height, a
 - Engine (shared pv.js): the "10 in a row +$1.00" toast covers the question for a moment (already listed by L-45).
 - On a 390 phone the thermometer and protractor are small (they sit on the scene picture); the big readout in the task (neg5: the red number; ang5: the degrees) carries the number. A person should try both on a real Chromebook and a phone.
 - half.js lists plot5 and ang5 by skill without `lv`; the lessons pass `game.lv` ('PL', 'AN') in PV.run, as fact5 does.
+
+- **2026-12-22, G-SKY (game seat) took the Sky Bridges pair-3 items here:** times0 → E1 2-5 groups in words; area5 → AA; cmp5 → new T5; fact5 → new F5; plot5 → PL out of order; ang5 → AN either order (55c05dbd4, `v2/app/games/sky-bridges/HANDOFF.md`). Re-score pair 3.
