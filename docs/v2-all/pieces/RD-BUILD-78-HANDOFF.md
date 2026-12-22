@@ -38,6 +38,7 @@ RDG.L07.01-05 and RDG.L08.01-05. Reviewer: RD-FIX (a fresh reviewer agent that d
 - 2026-12-22: r7-4 built (summarize a chapter, Rain on Opening Day): mistakes 0, robot 0 fails at 1366 and 390, game floor R7-4 clean.
 - 2026-12-22: r7-5 built (ask your own questions, The Lost Key): mistakes 0, robot 0 fails at 1366 and 390, game floor R7-5 clean. Level 7 complete.
 - Lesson learned: the shared scene note lists earlier right sentences; never make a later build or pick ask for a sentence the note already shows (r7-5 opening, r7-4 last build changed for this).
+- 2026-12-22: r8-1 built (theme across a long story, The Four Captives, retold from Sefer HaKabbalah): mistakes 0, robot 0 fails at 1366 and 390, game floor R8-1 clean. The library sea map shows the Atlantic (wrong places), so the sefer stands in; picture order R78-2 SENT (thread 1a29bbe131c41b56, a Mediterranean map). Kodesh/history: a rebbe reviews it once live.
 
 ## Next step
-- r8-1 (RDG.L08.01, theme: what the story teaches), then r8-2..r8-5 (program.json names each skill and source). Fresh review of r7-1..r7-5 by RD-FIX still asked.
+- r8-2 (RDG.L08.02, explain a quote and why it matters; a Sages story from reading-sages.md, e.g. 13 The Sealed Letter: what I gave to tzedakah is truly mine), then r8-3..r8-5 (program.json names each skill and source). Fresh review of r7-1..r7-5 and r8-1 by RD-FIX still asked.

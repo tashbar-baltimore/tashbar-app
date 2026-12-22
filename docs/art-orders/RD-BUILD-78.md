@@ -15,3 +15,10 @@ Rules for every picture: boys and men only; modest, frum; no words, letters or w
 |---|---|---|---|---|---|---|
 | R78-1-1 | rd7-shul-moves.webp | reading/r7-1 story scene, 1100x620 (landscape) | A sunny street in front of a small shul with an open front door. Four boys about 12 (Binyamin, Tzvi Hirsch, Avrumi and Yehuda, as in the reference cards, black kippahs, tzitzis) carry cardboard boxes of seforim and a rolled carpet out of the shul toward a white moving van with its back door open. An older man with a gray beard and a hat holds the shul door. Warm, busy, happy. No writing on the boxes, the van or the shul. | RDG.L07.01 | RD-BUILD-78 | ordered |
 | R78-1-2 | rd7-last-box.webp | reading/r7-2 story scene, 1100x620 (landscape) | Inside an almost empty shul room with bare shelves and one last open cardboard box on the floor. Binyamin (as in the reference card), a boy about 12, kneels by the box and holds a very old, worn brown Chumash with both hands, carefully, looking at it quietly. Behind him, his friend Tzvi Hirsch stops at the door with a box in his arms, watching. Soft afternoon light from a window. No writing anywhere, the Chumash cover plain. | RDG.L07.02 | RD-BUILD-78 | ordered |
+
+## R78-2: Level 8, The Four Captives (1 picture)
+**Status: SENT 2026-12-22 (thread 1a29bbe131c41b56)** by email to the image account. A real map may show its own printed place names (HoS 2026-12-01).
+
+| # | File name (art/pics/...) | Screen and size | Exact prompt | Lessons waiting | Ordered by (row) | Status |
+|---|---|---|---|---|---|---|
+| R78-2-1 | rd8-four-captives-map.webp | reading/r8-1 story scene, 1100x620 (landscape) | An old-style illustrated map of the Mediterranean Sea about a thousand years ago, warm parchment colours. A small wooden sailing ship starts at Bari on the heel of Italy. Three dotted routes go from the sea near Italy: one to Alexandria in Egypt, one to Kairouan in Tunisia (North Africa), one to Cordoba in Spain; a small city drawing at the end of each route. The map may show only these place names: Bari, Alexandria, Kairouan, Cordoba. No people, no other writing. | RDG.L08.01 | RD-BUILD-78 | ordered |

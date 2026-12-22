@@ -367,6 +367,16 @@
       ['word', 'Yehuda asked where he walked. Then he ran to the bakery.', 'Tap the question word.', ['where'], '<b>where</b> asks for a place.'],
       ['pick', 'Where did the key hang?', 'Is the answer right there?', ['yes, in one line', 'no, I must think', 'no answer at all'], 'One line says it: <b>on a hook</b>.'],
       ['pick', '', 'When do good readers ask questions?', ['as they read', 'only at the very end', 'never at all'], 'Good readers ask <b>as they read</b>.']
+    ] },
+    { id: 'R8-1', skill: 'RDG.L08.01', lesson: 'reading/r8-1', name: 'Theme across a long story', items: [
+      ['pick', '', 'Which is a theme?', ['Hashem can turn bad into good.', 'captives at sea', 'the city of Cordoba'], 'A lesson for life: <b>Hashem can turn bad into good</b>.'],
+      ['pick', '', 'Which is a topic?', ['a ship', 'A great person is humble.', 'Do not give up.'], 'A word or two: <b>a ship</b>.'],
+      ['word', 'In Kairouan the Jews freed Rabbi Chushiel. He opened a yeshiva there.', 'Tap what he opened.', ['yeshiva'], 'Good from the bad: a <b>yeshiva</b>.'],
+      ['line', 'The rabbanim were sold as slaves. Rabbi Shemaryahu led Torah in Egypt.', 'Tap the sentence with good from the bad.', 'Rabbi Shemaryahu led Torah in Egypt.', 'After the bad thing, <b>he led Torah in Egypt</b>.'],
+      ['pick', 'Rav Nasan said the stranger should be dayan instead of him.', 'What does Rav Nasan teach?', ['a great person is humble', 'a dayan must always win', 'sit in the front row'], 'He gave his place: <b>humble</b>.'],
+      ['pick', '', 'Where does a theme show?', ['in many parts of the story', 'only in the title', 'only in the last word'], 'A theme shows <b>in many parts</b>.'],
+      ['word', 'Shimmy lost the race. He trained every day. Next year he won.', 'Tap the word that shows the lesson.', ['trained'], 'He <b>trained</b>: keep trying.'],
+      ['pick', 'The theme is captives.', 'What is wrong?', ['captives is a topic, not a lesson', 'captives is spelled wrong', 'it needs one more word'], 'A theme is <b>a lesson</b>, not a topic.']
     ] }
   ];
   var BY = {};
