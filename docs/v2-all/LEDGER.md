@@ -13,7 +13,7 @@ Seats are from STATUS.md (sections F, H). Grammar, Writing, Science, History and
 | Math | K | 23 | 23 | 23 | 23 | 23 | 23 | 23 | L-K1 |
 | Math | 1 | 26 | 26 | 26 | 26 | 26 | 26 | 26 | L-K1 |
 | Math | 2 | 28 | 28 | 28 | 28 | 28 | 28 | 28 | L-23 |
-| Math | 3 | 29 | 29 | 23 | 28 | 28 | 29 | 29 | L-23 |
+| Math | 3 | 29 | 29 | 24 | 28 | 28 | 29 | 29 | L-23 |
 | Math | 4 | 29 | 29 | 26 | 29 | 29 | 29 | 28 | L-45 |
 | Math | 5 | 14 | 14 | 3 | 14 | 14 | 14 | 13 | L-45 |
 | Math | 6 | 17 | 17 | 15 | 17 | 17 | 17 | 17 | L-68 |
@@ -46,7 +46,7 @@ Seats are from STATUS.md (sections F, H). Grammar, Writing, Science, History and
 | Science (Niflaos HaBorei) | 1-8 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | no seat yet |
 | History and geography | 2-8 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | no seat yet |
 | Financial literacy | 6-8 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | no seat yet |
-| **All** | | **781** | **743** | **446** | **548** | **736** | **590** | **603** | |
+| **All** | | **781** | **743** | **447** | **548** | **736** | **590** | **603** | |
 
 ## MONDAY: what is left in every required unit (finish 2026-12-28)
 
@@ -59,7 +59,7 @@ Required: Math, Word Study and Spelling, Grammar, capitals and punctuation, Read
 | Math | K | 23 | 0 | 0 | 0 | 23 | 0 |
 | Math | 1 | 26 | 0 | 0 | 0 | 25 | 1 |
 | Math | 2 | 28 | 0 | 0 | 0 | 28 | 0 |
-| Math | 3 | 29 | 0 | 0 | 5 | 24 | 0 |
+| Math | 3 | 29 | 0 | 0 | 4 | 25 | 0 |
 | Math | 4 | 29 | 0 | 0 | 3 | 26 | 0 |
 | Math | 5 | 14 | 0 | 0 | 11 | 3 | 0 |
 | Math | 6 | 17 | 0 | 0 | 2 | 12 | 3 |
@@ -87,7 +87,7 @@ Required: Math, Word Study and Spelling, Grammar, capitals and punctuation, Read
 | Reading comprehension | 6 | 13 | 0 | 0 | 0 | 13 | 0 |
 | Reading comprehension | 7 | 12 | 0 | 0 | 4 | 8 | 0 |
 | Reading comprehension | 8 | 12 | 0 | 0 | 5 | 7 | 0 |
-| **All required** | | **776** | **36** | **3** | **140** | **538** | **59** |
+| **All required** | | **776** | **36** | **3** | **139** | **539** | **59** |
 
 **Not required for Monday:** Writing 4 (1), Writing 6 (1), Science (Niflaos HaBorei) 1-8 (1), History and geography 2-8 (1), Financial literacy 6-8 (1). Not in the Monday core (the Royal Road order, HoS 2026-12-20 decision 4: math, word study and spelling, grammar, reading comprehension). Listed, never dropped. HOS QUESTION: are Writing, Science, History and Financial literacy out of the Monday core?
 
@@ -99,9 +99,9 @@ Required: Math, Word Study and Spelling, Grammar, capitals and punctuation, Read
 | M1-VERIFY | Math | 1 | VERIFY (checks) | 25 | L-K1 session_01XZmJ1f9wT8uuWy1pRr3bZT | L-23 (fresh reviewer agent) | 2026-12-26 | `g1-math/add1` `g1-math/addsub` `g1-math/count20` `g1-math/tens1` `g1-math/tens2` `g1-math/tens3` `g1-math/tens4` `g1-math/addt` `g1-math/dbl` `g1-math/pv1` `g1-math/cback` `g1-math/clock` `g1-math/ten` `g1-math/miss` `g1-math/add3n` `g1-math/cmp` `g1-math/tenml` `g1-math/takt` `g1-math/eqs` `g1-math/story` `g1-math/coins` `g1-math/meas` `g1-math/shp` `g1-math/half` `g1-math/graph` |
 | M1-VERIFY | Math | 1 | VERIFY (look) | 1 | L-K1 session_01XZmJ1f9wT8uuWy1pRr3bZT | L-23 (fresh reviewer agent) | 2026-12-27 | `g1-math/frev` |
 | M2-VERIFY | Math | 2 | VERIFY (checks) | 28 | L-23 session_019CjfB7V7iMvuKUk3MgxuAE | L-K1 (fresh reviewer agent) | 2026-12-26 | `g2-math/add1` `g2-math/add2` `g2-math/add3` `g2-math/add4` `g2-math/data1` `g2-math/frac1` `g2-math/geo1` `g2-math/len1` `g2-math/len2` `g2-math/money1` `g2-math/money2` `g2-math/num1` `g2-math/num2` `g2-math/pv1` `g2-math/pv2` `g2-math/pv3` `g2-math/pv4` `g2-math/sub1` `g2-math/sub2` `g2-math/time1` `g2-math/word1` `g2-math/word2` `g2-math/fact1` `g2-math/fact2` `g2-math/pv3` `g2-math/cap1` `g2-math/times0` `g2-math/share0` |
-| M3-FIX-L23-G3 | Math | 3 | FIX | 5 | L23-G3 (session_01T5wrcmCmzQTWTknGobFeSf (taken over 2026-12-22 04:45 UTC from L-23, quiet since 12-21 16:05): g3-math FIX (S1 scene on est1 est2 frac3a-e word3 pv10k col3 mul3 rem3 geo3 dec3, per3 review), meas3a game half) | COORD | 2026-12-25 | `g3-math/pv10k` `g3-math/col3` `g3-math/mul3` `g3-math/geo3` `g3-math/dec3` |
+| M3-FIX-L23-G3 | Math | 3 | FIX | 4 | L23-G3 (session_01T5wrcmCmzQTWTknGobFeSf (taken over 2026-12-22 04:45 UTC from L-23, quiet since 12-21 16:05): g3-math FIX (S1 scene on est1 est2 frac3a-e word3 pv10k col3 mul3 rem3 geo3 dec3, per3 review), meas3a game half) | COORD | 2026-12-25 | `g3-math/pv10k` `g3-math/col3` `g3-math/geo3` `g3-math/dec3` |
 | M3-VERIFY | Math | 3 | VERIFY (checks) | 13 | L-23 session_019CjfB7V7iMvuKUk3MgxuAE | L-K1 (fresh reviewer agent) | 2026-12-26 | `g3-math/div1` `g3-math/div2` `g3-math/pat1` `g3-math/times1` `g3-math/times2` `g3-math/times3` `g3-math/times4` `g3-math/times5` `g3-math/sq1` `g3-math/div3` `g3-math/div4` `g3-math/time3` `g3-math/unit3` |
-| M3-VERIFY-L23-G3 | Math | 3 | VERIFY (checks) | 11 | L23-G3 (session_01T5wrcmCmzQTWTknGobFeSf (taken over 2026-12-22 04:45 UTC from L-23, quiet since 12-21 16:05): g3-math FIX (S1 scene on est1 est2 frac3a-e word3 pv10k col3 mul3 rem3 geo3 dec3, per3 review), meas3a game half) | COORD | 2026-12-26 | `g3-math/est1` `g3-math/est2` `g3-math/frac3a` `g3-math/frac3b` `g3-math/frac3c` `g3-math/frac3d` `g3-math/frac3e` `g3-math/word3` `g3-math/meas3a` `g3-math/rem3` `g3-math/per3` |
+| M3-VERIFY-L23-G3 | Math | 3 | VERIFY (checks) | 12 | L23-G3 (session_01T5wrcmCmzQTWTknGobFeSf (taken over 2026-12-22 04:45 UTC from L-23, quiet since 12-21 16:05): g3-math FIX (S1 scene on est1 est2 frac3a-e word3 pv10k col3 mul3 rem3 geo3 dec3, per3 review), meas3a game half) | COORD | 2026-12-26 | `g3-math/est1` `g3-math/est2` `g3-math/frac3a` `g3-math/frac3b` `g3-math/frac3c` `g3-math/frac3d` `g3-math/frac3e` `g3-math/word3` `g3-math/meas3a` `g3-math/mul3` `g3-math/rem3` `g3-math/per3` |
 | M4-FIX-G4-FIX | Math | 4 | FIX | 3 | G4-FIX (session_011zsETLPEPqzVHRfAgcdjBz (taken 2026-12-22 04:55 UTC: L-45-PV quiet since 12-21 17:52, two-hour rule): M4-FIX g4-math add5 sub5 mul5b mul5a mul5c div5a div5b shp5 adec5 grid5 and g5-math/div6b; branch claude/hopeful-heisenberg-lwvu4p, merged into v2-all after every step) | COORD | 2026-12-25 | `g5-math/div6b` `g4-math/shp5` `g4-math/adec5` |
 | M4-VERIFY | Math | 4 | VERIFY (checks) | 18 | L-45-PV session_01BjtXCU9FTcXa3q6z37jCsb (coordinates the L-45-* parts already claimed on STATUS F) | L-68 (fresh reviewer agent) | 2026-12-26 | `g4-math/pv5a` `g4-math/pv5b` `g4-math/pv5c` `g4-math/pv5d` `g4-math/fact12` `g4-math/expr5` `g4-math/cmp5` `g4-math/word5` `g4-math/fact5` `g4-math/ang5` `g4-math/efr5` `g4-math/mix5` `g4-math/afr5` `g4-math/dec5` `g4-math/unit5` `g4-math/area5` `g4-math/plot5` `g4-math/neg5` |
 | M4-VERIFY-G4-FIX | Math | 4 | VERIFY (checks) | 8 | G4-FIX (session_011zsETLPEPqzVHRfAgcdjBz (taken 2026-12-22 04:55 UTC: L-45-PV quiet since 12-21 17:52, two-hour rule): M4-FIX g4-math add5 sub5 mul5b mul5a mul5c div5a div5b shp5 adec5 grid5 and g5-math/div6b; branch claude/hopeful-heisenberg-lwvu4p, merged into v2-all after every step) | COORD | 2026-12-26 | `g4-math/add5` `g4-math/sub5` `g4-math/mul5b` `g4-math/mul5a` `g4-math/mul5c` `g4-math/div5a` `g4-math/div5b` `g4-math/grid5` |
@@ -171,8 +171,8 @@ Required: Math, Word Study and Spelling, Grammar, capitals and punctuation, Read
 
 | Next step | Rungs |
 |---|---|
-| a person looks at 1366 and phone size | 431 |
-| fix the rules it fails | 144 |
+| a person looks at 1366 and phone size | 432 |
+| fix the rules it fails | 143 |
 | run the rules check (audit.py) | 101 |
 | move onto the shared stage (a reading/ page), then the rules check | 52 |
 | write and build the lesson | 38 |
@@ -297,7 +297,7 @@ Required: Math, Word Study and Spelling, Grammar, capitals and punctuation, Read
 | MATH.PV.L04.02 | Place value to 10,000 | `/g3-math/pv10k.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Builders’ Yard | yes | yes (robot, 2026-12-21) | **FIX** | FAILS MISTAKES S1 (mistakes-baseline.json) | fix the rules it fails | L-23 |
 | MATH.OPS.L04.14 | Add and subtract 3- and 4-digit numbers | `/g3-math/col3.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Builders’ Yard | yes | yes (robot, 2026-12-21) | **FIX** | FAILS MISTAKES S1 (mistakes-baseline.json) | fix the rules it fails | L-23 |
 |  | Time to the minute, elapsed time | `/g3-math/time3.html` | yes | meets | yes, none below 3 | yes: The Last Cable Car T1,T2,T3 | yes | yes (robot, 2026-12-21) | **VERIFY (checks)** | rules pass at edbcc8c8c is stale (time3.js changed); play at dca802540 is stale | a person looks at 1366 and phone size | L-23 |
-| MATH.OPS.L04.15 | Multiply 2- and 3-digit by 1-digit | `/g3-math/mul3.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | yes: The Builders’ Yard | yes | yes (robot, 2026-12-21) | **FIX** | FAILS MISTAKES S1 (mistakes-baseline.json) | fix the rules it fails | L-23 |
+| MATH.OPS.L04.15 | Multiply 2- and 3-digit by 1-digit | `/g3-math/mul3.html` | yes | meets | yes, none below 3 | yes: The Builders’ Yard | yes | yes (robot, 2026-12-21) | **VERIFY (checks)** | rules pass at 851da40f6 is stale (mul3.js changed) | a person looks at 1366 and phone size | L-23 |
 | MATH.OPS.L04.16 | Divide with remainders | `/g3-math/rem3.html` | yes | meets | yes, none below 3 | yes: The Builders’ Yard | yes | yes (robot, 2026-12-21) | **VERIFY (checks)** | rules pass at 851da40f6 is stale (rem3.js changed); play at dca802540 is stale | a person looks at 1366 and phone size | L-23 |
 |  | Lines, angles, polygons, triangles, quadrilaterals | `/g3-math/geo3.html` | yes | FAILS MISTAKES S1 (mistakes-baseline.json) | yes, none below 3 | named, not wired: none yet: no game practices shapes (waits on a game for it) | yes | yes (robot, 2026-12-21) | **FIX** | FAILS MISTAKES S1 (mistakes-baseline.json) | fix the rules it fails | L-23 |
 |  | Perimeter | `/g3-math/per3.html` | yes | FAILS 1: NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/l23-g3-area-fresh.json: lowest score 1 | missing or below 3 | yes: The Sky Bridges AR | yes | yes (robot, 2026-12-21) | **VERIFY (checks)** | rules pass at 076a7d609 is stale (per3.js changed); play at dca802540 is stale | fix the rules it fails | L-23 |
@@ -475,23 +475,23 @@ Required: Math, Word Study and Spelling, Grammar, capitals and punctuation, Read
 | Code | Skill | Lesson | Built | Rules | Review | Game half | Pictures | Played | MONDAY | Why | Next step | Seat |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | WS.G1.U01 | Short a | `/g1-words/ws1.html` | yes | meets | yes, none below 3 | yes: Snowline | yes | yes (robot, 2026-12-21) | **VERIFY (checks)** | rules pass at 10a8c811c is stale (ws1.js changed); play at dca802540 is stale | a person looks at 1366 and phone size | WS1 |
-| WS.G1.U02 | Short i | `/g1-words/ws2.html` | yes | meets | yes, none below 3 | yes: Snowline | yes | yes (robot, 2026-12-21) | **VERIFY (checks)** | rules pass at 10a8c811c is stale (ws2.js changed) | a person looks at 1366 and phone size | WS1 |
+| WS.G1.U02 | Short i | `/g1-words/ws2.html` | yes | meets | yes, none below 3 | yes: Snowline | yes | yes (robot, 2026-12-22) | **VERIFY (checks)** | rules pass at 10a8c811c is stale (ws2.js changed) | a person looks at 1366 and phone size | WS1 |
 | WS.G1.U03 | Short o | `/g1-words/ws3.html` | yes | meets | yes, none below 3 | yes: Snowline | yes | yes (robot, 2026-12-21) | **VERIFY (checks)** | rules pass at 10a8c811c is stale (ws3.js changed); play at dca802540 is stale | a person looks at 1366 and phone size | WS1 |
 | WS.G1.U04 | Short e | `/g1-words/ws4.html` | yes | meets | yes, none below 3 | yes: Snowline | yes | yes (robot, 2026-12-21) | **VERIFY (checks)** | rules pass at 10a8c811c is stale (ws4.js changed); play at dca802540 is stale | a person looks at 1366 and phone size | WS1 |
-| WS.G1.U05 | Short u | `/g1-words/ws5.html` | yes | meets | yes, none below 3 | yes: Snowline | yes | yes (robot, 2026-12-21) | **VERIFY (checks)** | rules pass at 10a8c811c is stale (ws5.js changed) | a person looks at 1366 and phone size | WS1 |
-| WS.G1.U05B | Double endings ck, ff, ll, ss | `/g1-words/ws5b.html` | yes | meets | yes, none below 3 | yes: Snowline | yes | yes (robot, 2026-12-21) | **VERIFY (checks)** | rules pass at 851da40f6 is stale (ws5b.js changed) | a person looks at 1366 and phone size | WS1 |
-| WS.G1.U06 | Blends | `/g1-words/ws6.html` | yes | meets | yes, none below 3 | yes: Snowline | yes | yes (robot, 2026-12-21) | **VERIFY (checks)** | rules pass at 851da40f6 is stale (ws6.js changed) | a person looks at 1366 and phone size | WS1 |
-| WS.G1.U07 | Digraphs th, sh | `/g1-words/ws7.html` | yes | meets | yes, none below 3 | yes: Snowline | yes | yes (robot, 2026-12-21) | **VERIFY (checks)** | rules pass at 851da40f6 is stale (ws7.js changed) | a person looks at 1366 and phone size | WS1 |
-| WS.G1.U08 | Digraphs ch, tch, wh, ph | `/g1-words/ws8.html` | yes | meets | yes, none below 3 | yes: Snowline | yes | yes (robot, 2026-12-21) | **VERIFY (checks)** | rules pass at 851da40f6 is stale (ws8.js changed) | a person looks at 1366 and phone size | WS1 |
-| WS.G1.U08B | Endings ng, nk | `/g1-words/ws8b.html` | yes | meets | yes, none below 3 | yes: Snowline | yes | yes (robot, 2026-12-21) | **VERIFY (checks)** | rules pass at 851da40f6 is stale (ws8b.js changed) | a person looks at 1366 and phone size | WS1 |
-| WS.G1.U08C | x, qu, zz | `/g1-words/ws8c.html` | yes | meets | yes, none below 3 | yes: Snowline | yes | yes (robot, 2026-12-21) | **VERIFY (checks)** | rules pass at 10a8c811c is stale (ws8c.js changed) | a person looks at 1366 and phone size | WS1 |
-| WS.G1.U09 | Long a (a_e) | `/g1-words/ws9.html` | yes | meets | yes, none below 3 | yes: Snowline | yes | yes (robot, 2026-12-21) | **VERIFY (checks)** | rules pass at 851da40f6 is stale (ws9.js changed) | a person looks at 1366 and phone size | WS1 |
-| WS.G1.U09B | Long a (ai, ay) | `/g1-words/ws9b.html` | yes | meets | yes, none below 3 | yes: Snowline | yes | yes (robot, 2026-12-21) | **VERIFY (checks)** | rules pass at 06454b51e is stale (ws9b.js changed) | a person looks at 1366 and phone size | WS1 |
-| WS.G1.U10 | Long i (i_e) | `/g1-words/ws10.html` | yes | meets | yes, none below 3 | yes: Snowline | yes | yes (robot, 2026-12-21) | **VERIFY (checks)** | rules pass at 851da40f6 is stale (ws10.js changed) | a person looks at 1366 and phone size | WS1 |
+| WS.G1.U05 | Short u | `/g1-words/ws5.html` | yes | meets | yes, none below 3 | yes: Snowline | yes | yes (robot, 2026-12-22) | **VERIFY (checks)** | rules pass at 10a8c811c is stale (ws5.js changed) | a person looks at 1366 and phone size | WS1 |
+| WS.G1.U05B | Double endings ck, ff, ll, ss | `/g1-words/ws5b.html` | yes | meets | yes, none below 3 | yes: Snowline | yes | yes (robot, 2026-12-22) | **VERIFY (checks)** | rules pass at 851da40f6 is stale (ws5b.js changed) | a person looks at 1366 and phone size | WS1 |
+| WS.G1.U06 | Blends | `/g1-words/ws6.html` | yes | meets | yes, none below 3 | yes: Snowline | yes | yes (robot, 2026-12-22) | **VERIFY (checks)** | rules pass at 851da40f6 is stale (ws6.js changed) | a person looks at 1366 and phone size | WS1 |
+| WS.G1.U07 | Digraphs th, sh | `/g1-words/ws7.html` | yes | meets | yes, none below 3 | yes: Snowline | yes | yes (robot, 2026-12-22) | **VERIFY (checks)** | rules pass at 851da40f6 is stale (ws7.js changed) | a person looks at 1366 and phone size | WS1 |
+| WS.G1.U08 | Digraphs ch, tch, wh, ph | `/g1-words/ws8.html` | yes | meets | yes, none below 3 | yes: Snowline | yes | yes (robot, 2026-12-22) | **VERIFY (checks)** | rules pass at 851da40f6 is stale (ws8.js changed) | a person looks at 1366 and phone size | WS1 |
+| WS.G1.U08B | Endings ng, nk | `/g1-words/ws8b.html` | yes | meets | yes, none below 3 | yes: Snowline | yes | yes (robot, 2026-12-22) | **VERIFY (checks)** | rules pass at 851da40f6 is stale (ws8b.js changed) | a person looks at 1366 and phone size | WS1 |
+| WS.G1.U08C | x, qu, zz | `/g1-words/ws8c.html` | yes | meets | yes, none below 3 | yes: Snowline | yes | yes (robot, 2026-12-22) | **VERIFY (checks)** | rules pass at 10a8c811c is stale (ws8c.js changed) | a person looks at 1366 and phone size | WS1 |
+| WS.G1.U09 | Long a (a_e) | `/g1-words/ws9.html` | yes | meets | yes, none below 3 | yes: Snowline | yes | yes (robot, 2026-12-22) | **VERIFY (checks)** | rules pass at 851da40f6 is stale (ws9.js changed) | a person looks at 1366 and phone size | WS1 |
+| WS.G1.U09B | Long a (ai, ay) | `/g1-words/ws9b.html` | yes | meets | yes, none below 3 | yes: Snowline | yes | yes (robot, 2026-12-22) | **VERIFY (checks)** | rules pass at 06454b51e is stale (ws9b.js changed) | a person looks at 1366 and phone size | WS1 |
+| WS.G1.U10 | Long i (i_e) | `/g1-words/ws10.html` | yes | meets | yes, none below 3 | yes: Snowline | yes | yes (robot, 2026-12-22) | **VERIFY (checks)** | rules pass at 851da40f6 is stale (ws10.js changed) | a person looks at 1366 and phone size | WS1 |
 | WS.G1.U11 | Long o and u (o_e, u_e) | `/g1-words/ws11.html` | yes | meets | yes, none below 3 | yes: Snowline | yes | yes (robot, 2026-12-21) | **VERIFY (checks)** | rules pass at 851da40f6 is stale (ws11.js changed); play at dca802540 is stale | a person looks at 1366 and phone size | WS1 |
 | WS.G1.U12 | Long e (e, ee, ea) | `/g1-words/ws12.html` | yes | meets | yes, none below 3 | yes: Snowline | yes | yes (robot, 2026-12-21) | **VERIFY (checks)** | rules pass at 851da40f6 is stale (ws12.js changed); play at dca802540 is stale | a person looks at 1366 and phone size | WS1 |
-| WS.G1.U13 | Long o (o, oa, ow) | `/g1-words/ws13.html` | yes | meets | yes, none below 3 | yes: Snowline | yes | yes (robot, 2026-12-21) | **VERIFY (checks)** | rules pass at 851da40f6 is stale (ws13.js changed) | a person looks at 1366 and phone size | WS1 |
-| WS.G1.U14 | Long i (i, y, igh) | `/g1-words/ws14.html` | yes | meets | yes, none below 3 | yes: Snowline | yes | yes (robot, 2026-12-21) | **VERIFY (checks)** | rules pass at 851da40f6 is stale (ws14.js changed) | a person looks at 1366 and phone size | WS1 |
+| WS.G1.U13 | Long o (o, oa, ow) | `/g1-words/ws13.html` | yes | meets | yes, none below 3 | yes: Snowline | yes | yes (robot, 2026-12-22) | **VERIFY (checks)** | rules pass at 851da40f6 is stale (ws13.js changed) | a person looks at 1366 and phone size | WS1 |
+| WS.G1.U14 | Long i (i, y, igh) | `/g1-words/ws14.html` | yes | meets | yes, none below 3 | yes: Snowline | yes | yes (robot, 2026-12-22) | **VERIFY (checks)** | rules pass at 851da40f6 is stale (ws14.js changed) | a person looks at 1366 and phone size | WS1 |
 | WS.G1.U15 | r-controlled vowels | `/g1-words/ws15.html` | yes | meets | yes, none below 3 | yes: Snowline | yes | yes (robot, 2026-12-21) | **VERIFY (checks)** | rules pass at 851da40f6 is stale (ws15.js changed); play at dca802540 is stale | a person looks at 1366 and phone size | WS1 |
 | WS.G1.U16 | Diphthongs ou, ow, oi, oy | `/g1-words/ws16.html` | yes | meets | yes, none below 3 | yes: Snowline | yes | yes (robot, 2026-12-21) | **VERIFY (checks)** | rules pass at 851da40f6 is stale (ws16.js changed); play at dca802540 is stale | a person looks at 1366 and phone size | WS1 |
 | WS.G1.U16B | oo (moon, book) | `/g1-words/ws16b.html` | yes | meets | yes, none below 3 | yes: Snowline | yes | yes (robot, 2026-12-21) | **VERIFY (checks)** | rules pass at 10a8c811c is stale (ws16b.js changed); play at dca802540 is stale | a person looks at 1366 and phone size | WS1 |

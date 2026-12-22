@@ -129,11 +129,10 @@
   "sn": "Math",
   "g": "3",
   "m": "FIX",
-  "n": 5,
+  "n": 4,
   "ids": [
    "g3-math/pv10k",
    "g3-math/col3",
-   "g3-math/mul3",
    "g3-math/geo3",
    "g3-math/dec3"
   ],
@@ -171,7 +170,7 @@
   "sn": "Math",
   "g": "3",
   "m": "VERIFY (checks)",
-  "n": 11,
+  "n": 12,
   "ids": [
    "g3-math/est1",
    "g3-math/est2",
@@ -182,6 +181,7 @@
    "g3-math/frac3e",
    "g3-math/word3",
    "g3-math/meas3a",
+   "g3-math/mul3",
    "g3-math/rem3",
    "g3-math/per3"
   ],
