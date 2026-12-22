@@ -15,9 +15,20 @@
   waiting for [data-st="-1"], not reproduced per lesson), 0 fails. 25 meet every rule; g7 ws10-14 and g8 ws1-12 lacked a lesson review in
   docs/v2-gallery/reviews (WS6's samples are in docs/v2-all/reviews, which audit.py does not read): fresh review `ws-g78-verify-rev1.json` running.
 
+- WS678 review: handed to WS78-REV (it claimed that review 09:56 first; my agent stopped).
+- **RD5-BUILD** (RDG.L05.04-07, claimed 13:20 UTC, RD-BUILD-78 quiet since 03:32): built `v2/app/reading/r5-4..r5-7` in RD-BUILD-5A's
+  r5-1..3 shape (gr-unit.js, short: true), each with a Word Tower floor R5-4..R5-7 (word-tower/bank.js) and a half.js MAP line;
+  program.json rows filled; pages added to v2/tests/g2-math-pv.js LESSONS. r5-4 compare two stories (The Tenth Man vs The Last Challah,
+  core-c45-p-bakery); r5-5 nonfiction steps and compare (how bees and wasps build, core-c45-p-bees); r5-6 summarize in 5 steps
+  Somebody/Wanted/But/So/Then (The Wind Alarm, core-c45-p-gadget); r5-7 the message (The Stone Arrow, core-c45-b2-ch6-wide).
+  mistakes.js 0 found each; robot Done at 1366 and 390 with misses, 0 fails; audit: every rule met but the independent review.
+  Looked: hook, teach, practice, Who's right at 1366; the whole check at 390; the 5-bin sort at 390 (tall, it scrolls; readable).
+  Fresh review running -> docs/v2-gallery/reviews/rd5-build-r5-4-7-rev1.json.
+
 ## Next step
-Read ws-g78-verify-rev1.json; fix every wrong answer and score below 3 in the unit files; re-run robot (`G2ONLY=... STDAUDIT=...
-node docs/v2-all/program/run-test.js $PWD/v2/tests/g2-math-pv.js`, one lesson per process) and audit.py; re-review what was fixed.
+Read rd5-build-r5-4-7-rev1.json; fix every wrong answer, must and score below 3; re-run mistakes.js, the robot
+(`STDAUDIT=f G2ONLY=reading/r5-4,... node docs/v2-all/program/run-test.js $PWD/v2/tests/g2-math-pv.js`), audit.py, ledger --play.
+Then claim the next stalled task (check STATUS/monday.json activity first).
 
 ## Left for a person
 The look at 1366 and phone size on all of the above (VERIFY (look)).

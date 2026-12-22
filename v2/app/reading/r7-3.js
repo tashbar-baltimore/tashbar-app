@@ -69,18 +69,18 @@ GRU({
   ],
   we: [
     P('Who says these words?', L(1), ['Tzvi Hirsch', 'Binyamin', 'Reb Shimon'], 0, 'The name before the words: <b>TZVI HIRSCH</b>.', { hint: 'Step 1: look at the name before the words.' }),
-    So(SD, BINS, [['I will be careful', 0], ['Holding the Chumash close', 1], ['Can I help too', 0], ['Tugging at his sleeve', 1]], 'Said aloud: <b>the words</b>. What he does: <b>the words in brackets</b>.', { show: PS(PL), hint: 'Step 2: words in brackets are not said.' }),
+    So(SD, BINS, [['I will be careful', 0], ['Holding the Chumash close', 1], ['Can I help too', 0], ['With a big grin', 1]], 'Said aloud: <b>the words</b>. What he does: <b>the words in brackets</b>.', { show: PS(PL), hint: 'Step 2: words in brackets are not said.' }),
     W(RT, L(3) + ' Avi says <b>"this time."</b> What does that show?', ['Yehuda', 'He was not careful with a sefer before.'], ['Naftali', 'He has never been in a shul.'], 0, 'Yehuda read his words: <b>not this time</b> means it happened before. Now he wants to do better.', { c: ['Chaim', 'He wants to carry it all alone.'], hint: 'Step 3: "this time" means another time was different.', pay: 'Yehuda read his words!' })
   ],
   levels: ['Level 1: names and brackets', 'Level 2: The New Shelf', 'Level 3: what it shows'],
   L1: [
-    P('Who speaks?', '<b>SHLOIMY:</b> <i>(running in)</i> The bus is here!', ['Shloimy', 'the bus driver', 'no one'], 0, 'The name before the words: <b>SHLOIMY</b>.'),
-    P('What does Dovi say aloud?', '<b>DOVI:</b> <i>(looking under the bed)</i> Where is my other shoe?', ['Where is my other shoe?', 'looking under the bed', 'DOVI'], 0, 'He says only the words <b>after the brackets</b>.'),
+    P('Who speaks?', '<b>SHLOIMY:</b> <i>(running in)</i> The bus is here!', ['Shloimy', 'The bus driver', 'His rebbe'], 0, 'The name before the words: <b>SHLOIMY</b>.'),
+    P('What does Dovi say aloud?', '<b>DOVI:</b> <i>(looking under the bed)</i> Where is my other shoe?', ['Where is my other shoe?', 'Looking under the bed.', 'Dovi, where is my shoe?'], 0, 'He says only the words <b>after the brackets</b>.'),
     So(SD, BINS, [['Good morning, Zeidy', 0], ['At the door, with a wave', 1], ['Waiting for you all day', 0], ['Sitting down slowly', 1]], 'Said aloud: <b>good morning, waiting for you</b>. Done: <b>the wave, sitting down</b>.', { show: PS(P2) }),
     F('Tap what he does, in brackets.', ['Out of breath', 'Running late', 'Looking under the bed', 'Where is my other shoe'], ['Out of breath', 'Looking under the bed'], 'In brackets, done, not said: <b>out of breath, looking under the bed</b>. Running late is said aloud.', { show: PS(P3) })
   ],
   L2: [
-    P('Who is he in Tzvi Hirsch\'s line?', L(1), ['Binyamin', 'Reb Shimon', 'Avi'], 0, 'Tzvi Hirsch names him first: <b>Binyamin</b>, of course. He is the one holding it.'),
+    P('Tzvi Hirsch says he. Who is he?', L(1), ['Binyamin', 'Reb Shimon', 'Avi'], 0, 'Tzvi Hirsch names him first: <b>Binyamin</b>, of course. He is the one holding it.'),
     So(SD, BINS, [['Binyamin, of course', 0], ['With a big grin', 1], ['Kneeling down', 1], ['We will carry it together', 0]], 'Said aloud: <b>of course, together</b>. Done: <b>the grin, kneeling</b>.', { show: PS(PL) }),
     P('Why does Binyamin hold the Chumash close?', L(2), ['It was his great-zeidy\'s.', 'It is very heavy.', 'Reb Shimon told him to hold it.'], 0, 'He says it: <b>it was my great-zeidy\'s</b>. It matters to him.'),
     F('Tap every line Binyamin says.', ['I will be careful', 'Can I help too', 'Put your hand under mine', 'Binyamin, of course'], ['I will be careful', 'Put your hand under mine'], 'Binyamin says: <b>I will be careful</b> and <b>put your hand under mine</b>.', { show: PS(PL) })
@@ -98,10 +98,10 @@ GRU({
     F('Tap every line Shmuli says.', ['Here it is', 'I am sorry', 'Is the table set', 'Did you hide it again'], ['Here it is', 'I am sorry'], 'Shmuli says: <b>here it is</b> and <b>I am sorry</b>.', { show: PS(CP) }),
     F('Tap every line Moshe says.', ['Working on it', 'Did you hide it again', 'Here it is', 'Thank you for telling the truth'], ['Working on it', 'Did you hide it again'], 'Moshe says: <b>working on it</b> and <b>did you hide it again</b>.', { show: PS(CP) }),
     P('Who says this?', C(1), ['Moshe', 'Abba', 'Shmuli'], 0, 'The name before the words: <b>MOSHE</b>.'),
-    P('What does Shmuli say aloud?', C(2), ['Here it is.', 'pulling it out from under the couch', 'SHMULI'], 0, 'He says only the words <b>after the brackets</b>.'),
-    P('Who is you in Moshe\'s line?', C(3), ['Shmuli', 'Abba', 'Moshe'], 0, 'Moshe says his name first: <b>Shmuli</b>, did you hide it again?'),
+    P('What does Shmuli say aloud?', C(2), ['Here it is.', 'Pulling it out from under the couch.', 'Shmuli, here it is.'], 0, 'He says only the words <b>after the brackets</b>.'),
+    P('Moshe says you. Who is that?', C(3), ['Shmuli', 'Abba', 'Moshe'], 0, 'Moshe says his name first: <b>Shmuli</b>, did you hide it again?'),
     P('What does it show about Shmuli?', C(4), ['He tells the truth about what he did.', 'He is proud of the game he played with it.', 'He wants to go to bed.'], 0, 'He looks down and says yes and I am sorry: <b>he tells the truth</b>.'),
-    W(RT, C(0) + ' ' + C(1) + ' Why is Moshe folding fast?', ['Tzvi Hirsch', 'Shabbos starts in one hour.'], ['Avrumi', 'Abba told him to fold slowly.'], 0, 'Tzvi Hirsch read two lines together: Abba says <b>Shabbos starts in one hour</b>.', { c: ['Naftali', 'He does not like napkins.'] }),
+    W(RT, C(0) + ' ' + C(1) + ' Why is Moshe folding fast?', ['Tzvi Hirsch', 'Shabbos starts in one hour.'], ['Avrumi', 'He wanted to go play.'], 0, 'Tzvi Hirsch read two lines together: Abba says <b>Shabbos starts in one hour</b>.', { c: ['Naftali', 'He does not like napkins.'] }),
     P('What does Abba\'s last line show?', C(5), ['He is glad Shmuli told the truth.', 'He is angry at Moshe for sighing at Shmuli.', 'He wants to eat now.'], 0, 'A hand on his shoulder and thank you: <b>he is glad Shmuli told the truth</b>.'),
     P('How do you know who speaks?', '', ['The name comes before his words.', 'The words in brackets say who it is.', 'The speaker with the longest line.'], 0, '<b>The name before the words</b> tells who speaks.')
   ],
