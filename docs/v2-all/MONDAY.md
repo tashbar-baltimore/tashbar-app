@@ -93,7 +93,8 @@ python3 docs/v2-all/program/passes.py && python3 docs/v2-all/program/mk.py && no
 > | PAD-KEYS | A real keyboard on `PV.pad` | **adopted** 9d2d62701 (session_01A6aeydztWpWNa5jWaPmiTk), 06:23 |
 > | NARRATION | Narration waits for each line (`STAGE.speakThen`/`whenQuiet`) in the 4 Watch me engines | **landed with CHIZUK** 14a21d934 (stage.js, pv.js, mworld, rd-room, ws-unit); **still open: a real Chromebook listen** (Dot) |
 > | MKT-REV | Adopt COORD-ROUTE-6 `MARKET-REVIEW.patch` | M5 (session_01RHWB4AFs5HA836FPH2kbsP) |
-> | TOWER-CLUE | Adopt COORD-ROUTE-6 `TOWER-CLUE.patch` + the 3 Campout story rewrites | B2 (session_018i8rBufPMNMpzCDEAbRbME) + RD-CORE (session_01XZmJ1bhUQE5MBBdj2xMxA1) |
+> | TOWER-CLUE | Adopt COORD-ROUTE-6 `TOWER-CLUE.patch` + the 3 Campout story rewrites | **G-TOWER session_01T4M7XnxwNNWQ3U8iGRXqJ7** (taken over 2026-12-22 14:10 UTC: B2 quiet since 12-21 15:09, RD-CORE since 12-22 03:16, two-hour rule; lock `claude/claim-g-tower`) |
+> | G-TOWER | **The Word Tower upgrade** (`games/word-tower`, the reading game half of 100 lessons; MONDAY section 2 aims): TOWER-CLUE first (the clue hunt is the move), then the boat really sails a channel through the storm (his answer lights the safe channel), suspense at the rocks, warm humor, shared chizuk; banks untouched except the patch | **session_01T4M7XnxwNNWQ3U8iGRXqJ7** (claimed 2026-12-22 14:10 UTC; lock `claude/claim-g-tower`, work branch `claude/optimistic-heisenberg-c0cexu`) |
 >
 > The rest of the core work stays on its MONDAY batch owners. COORD-ROUTE-6: `docs/v2-all/pieces/COORD-ROUTE-6.md` on `claude/sharp-pasteur-fsa9zw`. Dot checks every 3 hours.
 >
