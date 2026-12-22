@@ -321,7 +321,7 @@ export async function createWorld(canvas) {
   }
   function touch(f) {
     st.air = false; st.fly = null; st.x = f.x1;
-    if (f.land === 'ok') { puff(st.x, H(st.x), 26, 4, 3); st.mode = 'roll'; setTimeout(deliver, 250); st.speed = st.base; if (!still) { st.stop = 0.09; st.kick = 0.35; } }   /* review 1 (feel): a hit-stop and a camera kick on a clean landing */
+    if (f.land === 'ok') { puff(st.x, H(st.x), 26, 4, 3); st.mode = 'roll'; st.speed = st.base; if (!still) { st.stop = 0.09; st.kick = 0.35; } }   /* review 1 (feel): a hit-stop and a camera kick on a clean landing */
     else if (f.land === 'short') { if (M.creek) { st.x = Math.min(st.x, JX(st.j) + GAP * 0.5); puff(st.x, rise(st.x) - 0.6, 40, 5, 5, 0x9fd4f0); } else puff(st.x, H(st.x), 34, 4, 4, 0xead6a6); st.mode = 'stuck'; st.speed = 0; st.crash = 1; }
     else { puff(st.x, H(st.x), 30, 5, 3, 0x9a8a60); st.mode = 'stuck'; st.speed = 0; st.crash = 1; }
     if (cb.landed) cb.landed(f.land === 'ok', f.land);
@@ -357,6 +357,8 @@ export async function createWorld(canvas) {
     progress(p) { tw.p = Math.max(0, Math.min(1, p)); }, resetTown() { tw.p = tw.show = 0; },
     /* a milestone (3, 6, 10 in a row, the big jumps made): sparks over the bike */
     burst(n) { burst(st.x + 1, (st.air ? st.y : H(st.x)) + 3.2, n || 30, n > 40 ? 6 : 4.5); },
+    /* the game says when this landing brings a family its box (not on the extra practice jumps) */
+    deliver() { setTimeout(deliver, 250); },
     onDelivered(f) { cb.delivered = f; },
     onNear(f) { cb.near = f; }, onLanded(f) { cb.landed = f; }, onFlag(f) { cb.flag = f; },
     clear() { st.mode = 'idle'; st.ride = false; st.flag = null; flagPost.visible = false; }

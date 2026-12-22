@@ -26,7 +26,9 @@ function save() { try { localStorage.setItem(KEY, JSON.stringify(P)); } catch (e
 const GEAR = [   /* earned by passing a level; each one changes the ride */
   { id: 'tires', lv: 'R1', name: 'Knobby tires', what: 'Your bike rides faster between jumps.' },
   { id: 'horn', lv: 'R3', name: 'The trail horn', what: 'It honks when you get 5 in a row.' },
-  { id: 'flag', lv: 'R5', name: 'The rider’s flag', what: 'You rode the whole Lower Trail.' }
+  { id: 'flag', lv: 'R5', name: 'The rider’s flag', what: 'You rode the whole Lower Trail.' },
+  { id: 'lamp', lv: 'H2', name: 'The headlamp', what: 'Your bike rides faster between jumps.' },
+  { id: 'bell', lv: 'H4', name: 'The summit bell', what: 'You rode the whole High Trail.' }
 ];
 const has = (g) => { const x = GEAR.find(x => x.id === g); return !!(x && P.lv[x.lv] && P.lv[x.lv].pass); };
 const passed = (id) => !!(P.lv[id] && P.lv[id].pass);
@@ -103,7 +105,7 @@ function map() {
     '<ol class="tr-levels">' + ch.levels.map(id => B.level(id)).map(l => '<li class="' + (passed(l.id) ? 'done' : open(l) ? 'open' : 'shut') + (l.id === nx.id ? ' here' : '') + '"><button class="tr-lv" data-lv="' + l.id + '"' + (open(l) ? '' : ' disabled') + '>' +
       '<b>' + esc(l.name) + '</b><span>' + esc(l.short) + '</span>' + stars((P.lv[l.id] || {}).stars || 0) + '</button></li>').join('') + '</ol>' +
     '<div class="tr-mapgo">' + (rest ? '<p class="tr-rest">That is ' + DAY_RUNS + ' rides today. The trail opens again tomorrow.</p>' : go('Ride: ' + nx.name)) + '<label class="tr-calm"><input type="checkbox" id="calm"' + (P.calm ? ' checked' : '') + '> Calm ride</label></div>' +
-    '<ul class="tr-gear">' + GEAR.map(g => '<li class="' + (has(g.id) ? 'on' : '') + '"><b>' + esc(g.name) + '</b><span>' + esc(has(g.id) ? g.what : 'Pass ' + B.level(g.lv).name + ' to earn it.') + '</span></li>').join('') + '</ul></div></div>';
+    '<ul class="tr-gear">' + GEAR.filter(g => ch.levels.indexOf(g.lv) >= 0).map(g => '<li class="' + (has(g.id) ? 'on' : '') + '"><b>' + esc(g.name) + '</b><span>' + esc(has(g.id) ? g.what : 'Pass ' + B.level(g.lv).name + ' to earn it.') + '</span></li>').join('') + '</ul></div></div>';
   ui.querySelectorAll('.tr-chap button').forEach(b => { b.onclick = () => { P.ch = b.dataset.ch; save(); map(); }; });
   if (rest) { ui.querySelectorAll('.tr-lv').forEach(b => { b.disabled = true; }); return; }
   $('#go').onclick = () => start(nx.id);
@@ -137,7 +139,7 @@ function start(id) {
   SP(LINE[id] || '');
   const run = R; setTimeout(() => { if (R === run) next(); }, 2600);
 }
-function speedNow() { return (P.calm ? 6 : 7 + (R ? R.pressure : 0) * 1.3) + (has('tires') ? 1.2 : 0); }
+function speedNow() { return (P.calm ? 6 : 7 + (R ? R.pressure : 0) * 1.3) + (has('tires') || has('lamp') ? 1.2 : 0); }
 function creepNow() { return P.calm || !R ? 0 : [0, 0.45, 0.8, 1.2][R.pressure] || 0; }
 function hud() { const h = $('#hud'); if (!h) return; h.innerHTML = S.hud() + '<div class="tr-tag" id="tag"></div>'; S.wire(); tag(); }
 function tag() { const t = $('#tag'); if (t && R) t.textContent = 'Jump ' + Math.min(RUN, R.asked + 1) + ' of ' + RUN + (R.boxes ? ' · boxes home: ' + R.boxes : '') + (R.flags ? ' · flags: ' + R.flags : '');   /* the streak is the stage's own (one count on the screen) */ }
@@ -234,6 +236,7 @@ function landed(ok, land) {
     R.streak++; R.best = Math.max(R.best, R.streak); P.jumps = (P.jumps || 0) + 1;
     S.right(spot()); K.sound(SOUND.right, 0.6); K.music.level(R.streak); setTimeout(hud, 460);
     if (it.fast) trick();
+    if (!it.more) W.deliver();   /* this family's box: a first-try jump, or the missed jump come back */
     if (R.streak === 3 || R.streak === 6 || R.streak === 10) W.burst(R.streak * 6);   /* a bigger burst at the milestones */
     if (R.streak === 5 && has('horn')) { K.sound(SOUND.horn, 0.5); S.banner('<b>Honk!</b> 5 in a row', true); }
     if (counts) { pressure(); bossStep(true); }

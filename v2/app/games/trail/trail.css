@@ -121,8 +121,9 @@ body.st,body{background:#d8e8f2}
 .tr-pcells{display:grid;border:3px solid #a67400;border-radius:10px;overflow:hidden;background:#f6d27a}
 .tr-pcells span{text-align:center;font-weight:800;font-size:17px;padding:10px 0;border-left:2px solid #a67400;color:#3a2400}
 .tr-pcells span:first-child{border-left:0}
-.tr-cbar{max-width:620px;margin:2px auto;display:grid;gap:6px}
-.tr-cbar div{display:flex;align-items:center;gap:8px}
+.tr-cbar{width:min(560px,100%);margin:2px auto;display:grid;gap:6px}
+.tr-cbar div{display:flex;align-items:center;gap:8px;width:100%}
+.tr-cbar b{flex:1;display:block}
 .tr-cbar small{width:46px;font-weight:800;color:#55617a;font-size:16px}
 .tr-cbar i{display:block;font-style:normal;background:#2c6aad;color:#fff;font-weight:900;font-size:20px;border-radius:8px;padding:6px 10px;text-align:right}
 .tr-cbar i.n{background:#c0392b}

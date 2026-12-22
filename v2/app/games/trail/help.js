@@ -46,7 +46,7 @@
     for (var i = 0; i < n; i++) cells += '<span>' + (each % 1 ? each.toFixed(1) : each) + '%</span>';
     return '<div class="tr-pbar"><div class="tr-pwhole">' + esc(o.whole) + ' = 100%' + (o.tax ? ' · tax: ' + o.pc + '%' : '') + '</div><div class="tr-pcells" style="grid-template-columns:repeat(' + n + ',1fr)">' + cells + '</div></div>'; }
   function cbar(o) { var M = Math.max(o.a, o.b), w = function (v) { return Math.round(v / M * 100); };
-    return '<div class="tr-cbar"><div><small>start</small><i style="width:' + w(o.a) + '%">' + o.a + '</i></div><div><small>new</small><i class="n" style="width:' + w(o.b) + '%">' + o.b + '</i></div></div>'; }
+    return '<div class="tr-cbar"><div><small>start</small><b><i style="width:' + w(o.a) + '%">' + o.a + '</i></b></div><div><small>new</small><b><i class="n" style="width:' + w(o.b) + '%">' + o.b + '</i></b></div></div>'; }
   function pic(p) {
     if (!p) return '';
     if (p.table) return table(p.table.rows);
