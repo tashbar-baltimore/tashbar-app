@@ -20,7 +20,7 @@ var BINS = ['Tells where', 'Tells when'], TELL = ['where', 'when', 'how'];
 var bw = function (w) { return (/ /.test(w) ? 'Use one word for <b>' : 'Use a word that means <b>') + w + '</b>. Build it.'; };   /* REV-GR3: above, below, inside are one word already */   /* REV-GR3: above, below, inside are one word already */
 GRU({
   id: 'gr-g3-70', code: 'GRAM.L03.55', shufPicks: true, game: { game: 'switch-yard', skill: 'GRAM.L03.55' },
-  alt: { 'We ate corn before the party.': ['Before the party we ate corn.'] },
+  alt: { "The table is beside the tree.": ["The tree is beside the table."], 'We ate corn before the party.': ['Before the party we ate corn.'] },
   skill: 'I can find prepositions.',
   builds: 'Level 3, Lesson 67: adverbs that tell where and when',
   photos: [['/pics/g1-barn-p1.webp', 'Zeidy ties a string of lights to a tree beside a picnic table, while a donkey wearing a party hat looks on'], ['/pics/g1-barn-p3.webp', 'Shmuli, Eli and Abba laugh and eat corn on the cob at a table with jam jars and challah'], ['/pics/g1-barn-p6.webp', 'Shmuli and Eli kneel in the hay with wide eyes as Zeidy holds up a lantern, and a mother goat lies with her new baby goat']],
@@ -107,5 +107,5 @@ GRU({
     P(WT, S('Hop sat behind the door.'), TELL, 0, 'Behind the door tells <b>where</b>.')
   ],
   done: { say: 'I can find prepositions!', pic: '/pics/g1-barn-p8.webp', alt: 'Shmuli, Eli and Zeidy laugh together in the barn beside the mother goat and her little ones',
-    made: 'The barn map', home: 'At home, say where your shoes are: under, on, beside.' }
+    made: 'Eli\'s barn list', home: 'At home, say where your shoes are: under, on, beside.' }
 });
