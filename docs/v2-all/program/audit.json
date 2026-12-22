@@ -2248,7 +2248,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "8a8fc5f45e"
+  "src": "cb4effc23b"
  },
  "g3-math/dec3": {
   "exceptions": [],
@@ -2266,7 +2266,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "5683ae3dbd"
+  "src": "0619e88013"
  },
  "g3-math/div1": {
   "exceptions": [],
@@ -2356,7 +2356,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "0a6cf3fe91"
+  "src": "9d95bf5fe2"
  },
  "g3-math/est2": {
   "exceptions": [],
@@ -2374,7 +2374,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "c7f43e57e0"
+  "src": "3d2da947de"
  },
  "g3-math/frac3a": {
   "exceptions": [],
@@ -2392,7 +2392,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "f3e2bb2e34"
+  "src": "74748d0a5c"
  },
  "g3-math/frac3b": {
   "exceptions": [],
@@ -2410,7 +2410,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "d9f62843b0"
+  "src": "28d5d13030"
  },
  "g3-math/frac3c": {
   "exceptions": [],
@@ -2428,7 +2428,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "c13ba29dc9"
+  "src": "7519b14ff2"
  },
  "g3-math/frac3d": {
   "exceptions": [],
@@ -2446,7 +2446,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "c51aa412cc"
+  "src": "6feb6dafd2"
  },
  "g3-math/frac3e": {
   "exceptions": [],
@@ -2464,7 +2464,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "c74b45ef34"
+  "src": "4b01dad1ea"
  },
  "g3-math/geo3": {
   "exceptions": [],
@@ -2523,7 +2523,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "49043df9b9"
+  "src": "b582cef669"
  },
  "g3-math/pat1": {
   "exceptions": [],
@@ -2577,7 +2577,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "2bbaf8c43f"
+  "src": "f16c1500d3"
  },
  "g3-math/rem3": {
   "exceptions": [],
@@ -2595,7 +2595,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "2b6c81580c"
+  "src": "8f428de786"
  },
  "g3-math/sq1": {
   "exceptions": [],
@@ -2757,7 +2757,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "9991f92c55"
+  "src": "ce7ad5feb9"
  },
  "g3-words/ws1": {
   "exceptions": [],

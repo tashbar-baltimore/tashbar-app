@@ -154,16 +154,19 @@
   "sn": "Math",
   "g": "3",
   "m": "VERIFY (checks)",
-  "n": 8,
+  "n": 11,
   "ids": [
    "g3-math/est1",
+   "g3-math/est2",
    "g3-math/frac3a",
    "g3-math/frac3b",
    "g3-math/frac3c",
    "g3-math/frac3d",
    "g3-math/frac3e",
-   "g3-math/rem3",
-   "g3-math/dec3"
+   "g3-math/word3",
+   "g3-math/pv10k",
+   "g3-math/col3",
+   "g3-math/mul3"
   ],
   "owner": "L23-G3",
   "rev": "COORD",
@@ -174,15 +177,12 @@
   "sn": "Math",
   "g": "3",
   "m": "VERIFY (look)",
-  "n": 7,
+  "n": 4,
   "ids": [
-   "g3-math/est2",
-   "g3-math/word3",
    "g3-math/meas3a",
-   "g3-math/pv10k",
-   "g3-math/col3",
-   "g3-math/mul3",
-   "g3-math/per3"
+   "g3-math/rem3",
+   "g3-math/per3",
+   "g3-math/dec3"
   ],
   "owner": "L23-G3",
   "rev": "COORD",
