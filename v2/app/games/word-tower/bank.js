@@ -306,6 +306,16 @@
       ['pick', 'Reb Hillel was weary. He yawned and rubbed his eyes.', 'What does weary mean?', ['tired', 'angry', 'hungry'], 'He yawned: <b>tired</b>.'],
       ['line', 'Moshe was famished. He ate three sandwiches and a bowl of soup. Then he smiled.', 'Famished means very hungry. Tap the clue sentence.', 'He ate three sandwiches and a bowl of soup.', 'He ate a lot: <b>very hungry</b>.'],
       ['pick', '', 'You guessed a meaning. What is the last step?', ['Put it back in the sentence.', 'Skip the word.', 'Read the title.'], 'Put it back: <b>does it make sense?</b>']
+    ] },
+    { id: 'R7-1', skill: 'RDG.L07.01', lesson: 'reading/r7-1', name: 'Port means carry', items: [
+      ['pick', 'The porter lifted the boxes onto the van.', 'What does porter mean?', ['a person who carries things', 'a person who drives a van', 'a box for heavy things'], 'He lifted the boxes: <b>a person who carries things</b>.'],
+      ['pick', 'The shtender is portable. One boy can take it anywhere.', 'What does portable mean?', ['easy to carry', 'too heavy to move', 'made of glass'], 'One boy can take it anywhere: <b>easy to carry</b>.'],
+      ['word', 'Ships export oranges. They carry them out to other lands.', 'Tap a clue to export.', ['out'], 'They carry them <b>out</b>: ex means out.'],
+      ['pick', 'The shop imports esrogim from far away.', 'What does import mean?', ['to bring in', 'to send out', 'to grow'], 'Im means in: <b>to bring in</b>.'],
+      ['pick', '', 'Which word has port that means carry?', ['transport', 'portion', 'sport'], 'Carry across: <b>transport</b>. A portion is a part; a sport is a game.'],
+      ['word', 'A van will transport the boxes across the street.', 'Tap the word that tells which way they go.', ['across'], 'Trans means <b>across</b>: carry across.'],
+      ['pick', '', 'Does port mean carry in portrait?', ['No. A portrait is a painting.', 'Yes. Every port means carry.', 'Yes. You carry a picture.'], 'Carry does not fit: <b>a portrait is a painting</b>.'],
+      ['pick', '', 'How do you unlock a new word?', ['Find the part you know, then the rest.', 'Guess from how long it is.', 'Skip it.'], '<b>Find the part you know, then the rest.</b>']
     ] }
   ];
   var BY = {};

@@ -4072,11 +4072,11 @@
     "7": [
      {
       "skill": "A word part that unlocks new words",
-      "lesson": "",
+      "lesson": "/reading/r7-1.html",
       "source": "her Expressions: Characters (Canva DAHYgDbErQc), canva.md section 4: vocabulary and a word part, before you read, the frum story, after, a nonfiction connection",
       "code": "RDG.L07.01",
       "game": "The Word Tower (key words)",
-      "status": "planned: RD (her reading ladder)",
+      "status": "built: RD-BUILD-78 2026-12-22 (draft, review asked)",
       "family": "her reading ladder"
      },
      {
@@ -5300,7 +5300,7 @@
      },
      {
       "skill": "More plurals and collective nouns",
-      "lesson": "",
+      "lesson": "/grammar/g5-16.html",
       "source": "her Grade 5 grammar book, lesson 20",
       "code": "GRAM.L05.13",
       "game": "The Switch Yard (level to come)"

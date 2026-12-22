@@ -10822,6 +10822,22 @@
 "stale": []
 }
 },
+"reading/r7-1": {
+"files": [
+"v2/app/reading/r7-1.html",
+"v2/app/reading/r7-1.js"
+],
+"play": {
+"at": "c7078d14c",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "c7078d14c",
+"ok": false,
+"stale": []
+}
+},
 "share0": {
 "files": [
 "v2/app/g2-math/share0.html",
