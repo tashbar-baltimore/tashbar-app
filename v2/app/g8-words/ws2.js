@@ -29,7 +29,7 @@ SENT: {
  gradual: 'The path up the hill had a ___ slope, so it was easy.', graduate: 'My brother will ___ from eighth grade in June.', graduation: 'Bubby came to my ___ in June.', gradient: 'A steep road has a big ___.',
  progress: 'The chart shows our ___ in reading.', congress: 'The members of ___ make the laws of the country.', aggressive: 'The ___ dog barked and pulled at its leash.', regress: 'If you stop practicing, your skills may ___.',
  sequence: 'Put the pictures in the right ___: first, next, last.', sequel: 'The second book is a ___ to the first.', consequence: 'Getting wet was the ___ of forgetting an umbrella.', subsequent: 'First came the storm. The ___ flood came a day later.',
- consecutive: 'We won five ___ games in a row.', persecute: 'In Mitzrayim, Paroh chose to ___ the Jews.', prosecute: 'The lawyer will ___ the thief in court.'
+ consecutive: 'We won five ___ games in a row.', persecute: 'In Mitzrayim, Paroh chose to ___ Bnei Yisrael.', prosecute: 'The lawyer will ___ the thief in court.'
 },
 CLUE: { gradual: 'slow, step by step', gradient: 'how steep a slope is', regress: 'to go back to an earlier, weaker point', sequel: 'the next book in a series', subsequent: 'coming after', consecutive: 'one after another, with no break' },
 RHY: [ ['less', ['progress', 'regress'], ['grass', 'loss']], ['mute', ['persecute', 'prosecute'], ['secure', 'consecutive']], ['equal', ['sequel', 'prequel'], ['sequence', 'eagle']] ],

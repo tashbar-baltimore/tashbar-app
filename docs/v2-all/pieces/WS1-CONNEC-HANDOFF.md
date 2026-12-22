@@ -25,10 +25,24 @@
   Looked: hook, teach, practice, Who's right at 1366; the whole check at 390; the 5-bin sort at 390 (tall, it scrolls; readable).
   Fresh review running -> docs/v2-gallery/reviews/rd5-build-r5-4-7-rev1.json.
 
+- RD5-BUILD review: rev1 failed r5-4 and r5-6 (two-right taps/decoys, names); fixed; `rd5-build-r5-4-7-rev2.json` all 4 Pass.
+  Replayed both sizes 0 fails; audit: r5-4..r5-7 meet every rule -> VERIFY (look).
+- **MK-FIX g0-math/say10** (claimed 14:15): both must-fixes were already in the code; fresh `l-k1-say10-rev2.json` Pass (words 4,
+  was 1); replayed; meets every rule -> VERIFY (look).
+- **RD5-FIX r5-1..r5-3** (claimed 14:35; RD-BUILD-5A quiet since 04:59): all text must-fixes of rd-build-5a-r5.json applied (one-right
+  tap keys, plain asks, sort pair, Gemara borrowed with permission, 8-word asks); grower slots 18 on r5-1..r5-7 (the bar could not
+  fill). Replayed 0 fails. The "feel" musts that need new visuals are not built: picture order `docs/art-orders/RD5.md` (not emailed:
+  this seat has no image-account address). Fresh re-review running -> rd-build-5a-r5-rev2.json.
+
+- RD5-FIX result: rev2 then rev3 reviews; r5-2 and r5-3 Pass and meet every rule (VERIFY look). **r5-1: waiting for art** — no wrong
+  answers left (rev3), only pictures 2: the mashal (orchard, two guards, king) is never shown. Order in docs/art-orders/RD5.md (2 pictures)
+  needs to be emailed to the image account by someone who has its address; when they arrive, add them to art/ + catalog, show them
+  in r5-1 (scene and the Match-each-part screens), replay, and ask a fresh review of pictures/feel.
+
 ## Next step
-Read rd5-build-r5-4-7-rev1.json; fix every wrong answer, must and score below 3; re-run mistakes.js, the robot
-(`STDAUDIT=f G2ONLY=reading/r5-4,... node docs/v2-all/program/run-test.js $PWD/v2/tests/g2-math-pv.js`), audit.py, ledger --play.
-Then claim the next stalled task (check STATUS/monday.json activity first).
+Grade 5 reading r5-1..r5-7 is done except r5-1's art. Claim the next stalled task (check STATUS and monday.json activity first).
+Shoulds not done (shared maker, gr-unit.js scene note cut off and showing warm-up lines; K-3 cast names in Grade 5 Who's right?):
+for the gr-unit.js owner (GR-A seat).
 
 ## Left for a person
 The look at 1366 and phone size on all of the above (VERIFY (look)).
