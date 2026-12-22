@@ -57,7 +57,7 @@
       var why = src.why || ('It says: <b>' + P.ss[P.right] + '</b>');
       return Object.assign({ kind: 'proof', act: true, drawn: 1, say: src.say, n: P.ss[P.right], ansText: P.ss[P.right], why: why, short: strip(src.say) + ' / ' + strip(P.ss[P.right]), pay: src.pay, page: P.page,
         draw: function (sc, head, finish, quiet) {
-          if (P.page >= 0) setPic(story[P.page].pic, story[P.page].alt);
+          if (P.page >= 0) setPic(story[P.page].pic, story[P.page].alt); else if (C.checkStory && norm(P.text) === norm(C.checkStory.text)) setPic(C.checkStory.pic, C.checkStory.alt);   /* RD3-FIX: the check's new story shows its own picture */
           PV.show(sc, head + STAGE.say(src.say) + '<p class="rdtap">👆 Tap the sentence that tells you.</p>' + pageHtml(P, true));
           PV.$$('[data-rs]').forEach(function (b) { b.onclick = function () { if (b.closest('.rdpage').classList.contains('done')) return; b.closest('.rdpage').classList.add('done'); var i = +b.dataset.rs, ok = i === P.right || P.also.indexOf(i) >= 0;
             b.classList.add('pick'); if (ok && !quiet && P.page >= 0) { (marks[P.page] = marks[P.page] || {})[i] = true; b.classList.add('proved'); }
@@ -130,12 +130,19 @@
     /* the check: 6, pass at 5, a second set of 6 on a fail; each set at most 2 choices */
     var CA = C.check.filter(isAct), CR = C.check.filter(function (x) { return !isAct(x); }), set = 0, sets = null;
     /* the check's taps: its own, then the lesson's story questions he did not meet in his Try (fresh to him, no hints) */
-    var mkSets = function () { var a = shuf(acts.filter(function (x) { return seenTry.indexOf(x) < 0; })).concat(shuf(CA)), r = shuf(CR), out = [[], []];
+    /* RD3-FIX 2026-12-22 (teaching gate, Meir's r7-2 review: "a check on a new story"): a page may give C.checkStory = { title, text, pic, alt }.
+       Then each check set of 6 is 5 questions on that new story (C.check items whose show is its text) and 1 review question on the
+       lesson's own story (the other C.check items), and the Try's leftover questions are not used. Pages without it are unchanged. */
+    var freshQ = function (x) { return !!C.checkStory && norm(x.show) === norm(C.checkStory.text); };
+    if (C.checkStory) var mkSets = function () { var fr = shuf(CA.filter(freshQ)), od = shuf(CA.filter(function (x) { return !freshQ(x); })), r = shuf(CR), out = [[], []];
+      [0, 1].forEach(function (s) { for (var q = 0; q < 6; q++) { var useR = (q === 2 || q === 5) && r.length; out[s].push(useR ? r.pop() : (q === 4 && od.length) ? od.pop() : (fr.pop() || od.pop() || r.pop() || C.check[q])); } out[s] = shuf(out[s]); }); return out; };
+    else var mkSets = function () { var a = shuf(acts.filter(function (x) { return seenTry.indexOf(x) < 0; })).concat(shuf(CA)), r = shuf(CR), out = [[], []];
       [0, 1].forEach(function (s) { for (var q = 0; q < 6; q++) { var useR = (q === 2 || q === 5) && r.length; out[s].push(useR ? r.pop() : (a.pop() || r.pop() || C.check[q])); } out[s] = shuf(out[s]); }); return out; };
     var checkSet = function () { if (!sets || set % 2 === 0) sets = mkSets(); var s = sets[set % 2]; set++; return s.map(function (it) { var c = make(it); delete c.hint; return c; }); };
     var stars = 1;
     S.push({ id: 'check', sec: 'check', label: 'Check', run: function (sc) {
-      PV.show(sc, STAGE.say('Now the <em>check</em>. No hints.') + '<p style="font-size:22px">6 questions. Get 5 right to pass.</p>');
+      if (C.checkStory) setPic(C.checkStory.pic, C.checkStory.alt);
+      PV.show(sc, STAGE.say('Now the <em>check</em>. No hints.') + (C.checkStory ? '<p style="font-size:22px">A new story: <b>' + C.checkStory.title + '</b>.</p>' : '') + '<p style="font-size:22px">6 questions. Get 5 right to pass.</p>');
       PV.next('Start', function () { PV.check(sc, checkSet, function (st) { stars = st; PV.go(); }); }); } });
     S.push({ id: 'done', sec: 'done', label: 'Done', run: function (sc) {
       var got = Object.keys(marks).map(Number).sort(function (a, b) { return a - b; });
