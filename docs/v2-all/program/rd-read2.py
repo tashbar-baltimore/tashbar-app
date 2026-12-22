@@ -10,13 +10,16 @@ src = open(os.path.join(HERE, 'decodable.py')).read(); src = src[:src.rindex('ma
 G = {'__file__': os.path.join(HERE, 'decodable.py')}; exec(src, G)
 UNIT = {'r2-1': 6, 'r2-2': 12, 'r2-3': 20, 'r2-4': 24, 'r2-5': 30}
 U = G['units']()
+L1HEART = set('the have give love done been great do who eye buy warm word could four would should was to said of put full you what are were one two they there once does come some again many'.split())   # Word Study Level 1 heart words (all of Level 1 comes before Level 2)
 for page in sys.argv[1:]:
     n = UNIT[page.split('/')[-1]]
     known = set(w for u in range(1, n + 1) for w in U.get(u, []))
+    m = re.search(r'RD-READ-OK:([^*\n]*)', open(os.path.join(ROOT, 'v2/app', page + '.js')).read())
+    ok = set(x.strip().split()[0].lower() for x in (m.group(1).split(',') if m else []) if x.strip())
     ws = json.loads(subprocess.check_output(['node', os.path.join(HERE, 'rd-read.js'), page, '--dump'], text=True))
     flags = {}
     for w, where in ws:
-        if w in known or w in G['NAMES'] or w in G['IRREG'] or len(w) <= 2: continue
+        if w in known or w in G['NAMES'] or w in G['IRREG'] or w in L1HEART or w in ok or len(w) <= 2: continue
         why = [lab for u, rx, lab in G['LATER'] if u > n and re.search(rx, w)]
         if n < 21 and re.search(r'ou|ow(?!n?$)', w) and not re.search(r'ow$', w): why.append('ou/ow (Unit 21)')
         if n < 22 and re.search(r'oi|oy', w): why.append('oi/oy (Unit 22)')

@@ -1183,9 +1183,8 @@
   "sn": "Reading comprehension",
   "g": "2",
   "m": "BUILD",
-  "n": 4,
+  "n": 3,
   "ids": [
-   "RDG.L02.02",
    "RDG.L02.03",
    "RDG.L02.04",
    "RDG.L02.05"
@@ -1199,9 +1198,10 @@
   "sn": "Reading comprehension",
   "g": "2",
   "m": "VERIFY (checks)",
-  "n": 1,
+  "n": 2,
   "ids": [
-   "reading/r2-1"
+   "reading/r2-1",
+   "reading/r2-2"
   ],
   "owner": "RD-FIX",
   "rev": "RD-BUILD",

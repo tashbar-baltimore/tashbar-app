@@ -76,6 +76,17 @@
       ['line','Zaidy has a job. He fixes the gate. Then he rests.','What job does Zaidy do? Tap it.','He fixes the gate.','<b>He fixes the gate.</b> That is what he does.'],
       ['pick','At nine, Moshe is in bed. The home is still.','When is Moshe in bed?',['at nine','in bed','at home'],'<b>At nine</b> is when.']
     ] },
+    /* Reading Level 2 Lesson 2 (r2-2, seat RD-BUILD 2026-12-22): why did he do it? Words taught by Level 2 spelling Unit 12 (rd-read2.py). */
+    { id: 'R2-2', skill: 'RDG.L02.02', lesson: 'reading/r2-2', name: 'Why did he do it?', items: [
+      ['word','It is hot, so Dov gets a drink.','Why does Dov get a drink? Tap the word that tells.',['hot'],'The reason: it is <b>hot</b>.'],
+      ['pick','Dov has no pals in this class. Avi saves him a seat.','Why does Avi save a seat?',['Dov has no pals.','Dov has a big bag.','Avi is late.'],'The reason: <b>Dov has no pals</b> in this class.'],
+      ['line','Zaidy has a cast. Chaim lifts his bag. Zaidy smiles.','Why does Chaim lift the bag? Tap the reason.','Zaidy has a cast.','<b>Zaidy has a cast.</b> He can not lift it.'],
+      ['pick','The dog is wet, so Abba gets a rag.','Why does Abba get a rag?',['the dog is wet','the dog is sad','it is late'],'The reason: <b>the dog is wet</b>.'],
+      ['line','Eli runs fast. It is late. The bus will go.','Why does Eli run? Tap the reason.','It is late.','<b>It is late.</b> So he runs.'],
+      ['word','I want him to be glad, says Avi.','Avi tells why. How does he want Dov to be? Tap it.',['glad'],'Avi wants him to be <b>glad</b>.'],
+      ['pick','I can not lift the box, says Zaidy. Dov helps him.','Why does Dov help?',['Zaidy can not lift the box.','Dov wants to get a big snack.','The box is wet and it is hot.'],'Zaidy says: <b>I can not lift the box</b>.'],
+      ['line','Moshe gets a hat. Eli is wet. He hands it to Eli.','Why does Moshe get a hat? Tap the reason.','Eli is wet.','<b>Eli is wet.</b> So Moshe gets him a hat.']
+    ] },
     { id: 'R3-1', skill: 'RDG.L03.01', lesson: 'reading/r3-1', name: 'Who, what, where, when', items: [
       ['word', 'It is the first snow of the winter. Shmuli and Eli look out the window.', 'Tap the word that tells when.', ['winter'], 'It is the first snow of the <b>winter</b>. Winter tells the time of year.'],
       ['word', 'Eli runs into the house. He comes back with a plum.', 'What does Eli bring back? Tap it.', ['plum'], 'He comes back with a <b>plum</b>. House tells where he ran.'],
