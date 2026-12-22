@@ -5,9 +5,9 @@
 WSU({
 id: 'g5-ws7', skill: 'I can spell plurals: s, es and ies.', builds: 'Level 4 Unit 14: plurals with s, es and ies', teams: 'ie|ss|tch|sh|ea',
 scene: { pic: '/pics/ws4-sc-zoo.webp', alt: 'A class trip to the zoo: a rebbe and boys on a path, blank signs by a tiger and a bison',
- /* S1-FIX 2026-12-22: library scene (art rule a) while order WS5-1 never came: each plural pile goes on its own sign; he spells each word on the sign by the bison; a piece is added with each first-try right answer */
- places: [{ x: 10, y: 26, w: 18, h: 22 }, { x: 45, y: 24, w: 18, h: 22 }, { x: 74, y: 27, w: 18, h: 22 }],
- at: { x: 84, y: 46, w: 30 },
+ /* S1-FIX 2026-12-22: library scene (art rule a) while order WS5-1 never came: each plural pile goes on its own sign; he spells each word on the sign by the tiger; a piece is added with each first-try right answer */
+ places: [{ x: 10, y: 26, w: 18, h: 22 }, { x: 45, y: 24, w: 18, h: 22 }, { x: 88, y: 46, w: 18, h: 22 }],
+ at: { x: 72, y: 27, w: 34 },
  grows: { pieces: ['/pics/ws-w-potatoes.webp', '/pics/ws-w-tiger.webp', '/pics/ws-w-bison.webp'], size: 7, n: 8, path: [[52,93],[92,93],0] } },
 say: { rattlers: 'rattler + s', fangs: 'fang + s', rodeos: 'rodeo + s (a vowel before the o)', reptiles: 'reptile + s', surroundings: 'surrounding + s', beliefs: 'belief + s (keep the f)',
  potatoes: 'potato + es (a consonant before the o)', taxes: 'tax + es', batches: 'batch + es', lashes: 'lash + es', losses: 'loss + es', notches: 'notch + es', zeroes: 'zero + es (zeros is also used; learn zeroes here)',
