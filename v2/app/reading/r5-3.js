@@ -18,7 +18,7 @@ var T = GR.tap, P = GR.pick, W = GR.who;
 /* sort cards never come in story or bin order (RD-BUILD's r1-4 rule): 3 cards last, first, next; 4 and 6 cards mixed */
 var MIX = function (c) { return c.length === 3 ? [c[2], c[0], c[1]] : c.length === 4 ? [c[2], c[0], c[3], c[1]] : c.length === 6 ? [c[2], c[0], c[4], c[1], c[5], c[3]] : c; };
 var So = function (say, bins, cards, why, o) { return GR.sort(say, bins, MIX(cards), why, o); };
-var RT = 'Who\'s right?', CA = 'Tap the cause.', WF = 'Which word fits?';
+var RT = 'Who\'s right?', WF = 'Which word fits?';
 var PIC = '/pics/core-c45-p-snow.webp', ALT = 'A snowy street of rowhouses at sunset: a father shovels the front steps while a boy watches from the window';
 var CH = [
   'A big snow fell all night on Glen Avenue. By morning it was very deep, so the school stayed closed.',
@@ -61,9 +61,9 @@ GRU({
   ],
   levels: ['Level 1: cause and effect', 'Level 2: the clue words', 'Level 3: the chain'],
   L1: [
-    T('It rained hard, so the game was put off.', ['It', 'rained', 'hard'], CA, 'The cause: <b>it rained hard</b>. The effect: the game was put off.'),
-    T('The milk was left out, so it went sour.', ['milk', 'was', 'left', 'out'], CA, 'The cause: the <b>milk was left out</b>.'),
-    T('Dovi studied each night, so he knew every answer.', ['studied', 'each', 'night'], CA, 'The cause: he <b>studied each night</b>.'),
+    T('It rained hard, so the game was put off.', ['It', 'rained', 'hard'], 'Tap the cause: 3 words.', 'The cause: <b>it rained hard</b>. The effect: the game was put off.'),
+    T('The milk was left out, so it went sour.', ['The', 'milk', 'was', 'left', 'out'], 'Tap the cause: 5 words.', 'The cause: <b>the milk was left out</b>.'),
+    T('Dovi studied each night, so he knew every answer.', ['Dovi', 'studied', 'each', 'night'], 'Tap the cause: 4 words.', 'The cause: <b>Dovi studied each night</b>.'),
     So('Cause or effect?', ['cause', 'effect'], [['The snow was deep.', 0], ['The school was closed.', 1], ['The bus was late.', 0], ['Eli missed Shacharis.', 1]], 'Causes: <b>deep snow, a late bus</b>. Effects: <b>no school, Eli missed Shacharis out</b>.'),
     T(CH[4], ['short'], 'Tap the word that means not enough.', 'One man <b>short</b>: they needed one more.'),
     P('What is an effect?', '', ['what happens', 'what makes it happen', 'the last word of a story'], 0, 'The effect is <b>what happens</b>. The cause makes it happen.')
@@ -74,7 +74,7 @@ GRU({
     T('Because the bus was late, Eli missed Shacharis.', ['Because'], 'Tap the clue word.', '<b>Because</b> tells the cause: the bus was late.'),
     P(WF, 'The steps were clear, ___ Reb Mendel could walk.', ['so', 'but', 'or'], 0, 'Cause, then effect: <b>so</b>.'),
     P(WF, '___ the steps were clear, Reb Mendel could walk.', ['Since', 'Or', 'But'], 0, 'It tells the cause: <b>since</b>.'),
-    T(CH[3], ['cleared'], 'Tap the word for shoveled.', 'He <b>cleared</b> every step.'),
+    T(CH[3], ['cleared'], 'What did he do to every step? Tap it.', 'He <b>cleared</b> every step.'),
     P(WF, 'Abba cleared our steps, ___ next door was still buried.', ['but', 'so', 'or'], 0, 'Two things that do not match: <b>but</b>.'),
     P(WF, 'Reb Mendel came, ___ there was a minyan.', ['so', 'but', 'or'], 0, 'Cause, then effect: <b>so</b>.')
   ],
@@ -94,7 +94,7 @@ GRU({
     So('Put the chain in order.', CHAIN, [['The steps were cleared.', 0], ['There were ten men.', 1], ['Yossi said Kaddish.', 2]], 'Steps cleared, <b>so</b> ten men, <b>so</b> Kaddish.'),
     T(CH[5], ['tenth', 'man'], 'Who was Reb Mendel? Tap 2.', 'He was the <b>tenth man</b>.'),
     P(WF, 'The snow was deep, ___ the school was closed.', ['so', 'but', 'or'], 0, 'Cause, then effect: <b>so</b>.'),
-    T('Because Moshe forgot his coat, he was cold all day.', ['Moshe', 'forgot', 'his', 'coat'], CA, 'The cause: <b>Moshe forgot his coat</b>.'),
+    T('Because Moshe forgot his coat, he was cold all day.', ['Moshe', 'forgot', 'his', 'coat'], 'Tap the cause: 4 words.', 'The cause: <b>Moshe forgot his coat</b>.'),
     W(RT, 'Why could Reb Mendel walk to shul?', ['Binyamin', 'His steps were clear.'], ['Naftali', 'The sun was going down.'], 0, 'Binyamin found it: <b>since his steps were clear</b>.', { c: ['Chaim', 'Nine men waited.'] }),
     P('Why did Yossi thank Reb Mendel?', CH[6], ['Reb Mendel made the minyan.', 'Reb Mendel cleared the steps.', 'Reb Mendel gave him a cane.'], 0, 'He was the tenth man: <b>he made the minyan</b>.'),
     P('How do you answer why, across a story?', '', ['Follow the chain of causes back.', 'Read only the first line.', 'Find the longest word.'], 0, '<b>Follow the chain of causes back.</b>'),

@@ -72,7 +72,7 @@ GRU({
     P('Which is a part of this mashal?', '', ['a guard who could not walk', 'a fox by a river', 'a ship on the sea'], 0, 'This mashal has <b>a guard who could not walk</b>. The fox is a different mashal.')
   ],
   L2: [
-    So('Match each part.', BINS, [['the blind guard', 0], ['the one who walks', 0], ['the lame guard', 1], ['the one who sees', 1], ['the king', 2], ['the one who judges', 2]], 'The body: <b>the blind guard, who walks</b>. The neshama: <b>the lame guard, who sees</b>. Hashem: <b>the king, who judges</b>.'),
+    So('Match each part.', BINS, [['the blind guard', 0], ['the one who walks', 0], ['the lame guard', 1], ['the one who points the way', 1], ['the king', 2], ['the one who judges', 2]], 'The body: <b>the blind guard, who walks</b>. The neshama: <b>the lame guard, who points the way</b>. Hashem: <b>the king, who judges</b>.'),
     T(CH[6], ['Hashem'], 'The king is like who? Tap it.', 'The nimshal says: the king is <b>Hashem</b>.'),
     T(CH[6], ['body'], 'The blind guard is like what? Tap it.', 'The blind guard is <b>the body</b>.'),
     T(CH[6], ['neshama'], 'The lame guard is like what? Tap it.', 'The lame guard is <b>the neshama</b>.'),
@@ -91,7 +91,7 @@ GRU({
   check: [
     T(CH[1], ['blind', 'lame'], 'What was wrong with each guard? Tap 2.', 'One guard was <b>blind</b>. One was <b>lame</b>.'),
     T(CH[3], ['pointed', 'way'], 'What did the lame guard do? Tap 2.', 'The lame guard <b>pointed</b> the <b>way</b>.'),
-    So('Match each part.', BINS, [['the blind guard', 0], ['the legs that carry', 0], ['the lame guard', 1], ['the eyes that see', 1], ['the king', 2], ['the judge', 2]], 'The body: <b>the blind guard, the legs</b>. The neshama: <b>the lame guard, the eyes</b>. Hashem: <b>the king, the judge</b>.'),
+    So('Match each part.', BINS, [['the blind guard', 0], ['the legs that carry', 0], ['the lame guard', 1], ['the rider who leads', 1], ['the king', 2], ['the judge', 2]], 'The body: <b>the blind guard, the legs</b>. The neshama: <b>the lame guard, the rider who leads</b>. Hashem: <b>the king, the judge</b>.'),
     T(CH[6], ['neshama'], 'The lame guard is like what? Tap it.', 'The lame guard is <b>the neshama</b>.'),
     T('The neshama knows the right way, but it has no hands or feet of its own.', ['hands', 'feet'], 'What does the neshama not have? Tap 2.', 'The neshama has no <b>hands</b> or <b>feet</b> of its own. It needs the body.'),
     So('Sort them.', ['in the mashal', 'in the nimshal'], [['The figs are ripe.', 0], ['A guard can not see.', 0], ['The neshama is judged.', 1], ['Hashem judges.', 1]], 'Mashal: <b>the figs, the guard</b>. Nimshal: <b>the neshama, Hashem</b>.'),
