@@ -77,6 +77,16 @@
     if (it.kind === 'many') return ['Draw a bar for ' + b + '.', 'Draw the same bar ' + a + ' times: ' + a + ' × ' + b + '.'];
     if (it.kind === 'pair') return ['A factor pair: two numbers that multiply to ' + a + '.', 'Count by ' + b + 's to ' + a + '. How many jumps?'];
     if (lv === 'C1') return op === '+' ? ['Start at ' + a + '.', 'Count on ' + b + '.'] : ['Taking away ' + b + '? Start at ' + a + '.', 'Count back ' + b + '.'];
+    /* CORE-28: AT and AF say the lesson's own way (g1-math/add1 fills the first tray to 10; g2-math/fact1 fills the top bridge to 10),
+       never 'add 10, then take 1 away', which neither lesson teaches */
+    if (lv === 'AT' && op === '+') {   /* g1-math/add1: count them all (small), fill the first tray to 10 (past 10); no doubles or count on yet */
+      if (a + b <= 10) return ['Put ' + a + '. Put ' + b + ' more.', 'Count them all, each one once.'];
+      return ['Fill the first 10: ' + a + ' needs ' + (10 - a) + ' more.', b + ' is ' + (10 - a) + ' and ' + (b - 10 + a) + '.', 'Then put the ' + (b - 10 + a) + ' left.'];
+    }
+    if (lv === 'AF' && op === '+' && a !== b && Math.abs(a - b) !== 1) {   /* g2-math/fact1: start with the big number */
+      if (lo <= 3) return ['Start at the bigger number: ' + hi + '.', 'Count on ' + lo + '.'];
+      return ['Start with the ' + hi + '. It needs ' + (10 - hi) + ' to make 10.', lo + ' is ' + (10 - hi) + ' and ' + (lo - 10 + hi) + '.', 'Then put the ' + (lo - 10 + hi) + ' left.'];
+    }
     if (op === '+') {
       if (lv === 'A2' || a === b) return ['A double: the same number twice.', 'Double ' + a + '.'];
       if (Math.abs(a - b) === 1) return ['Near doubles: double the smaller number.', 'Double ' + lo + ', then 1 more.'];
@@ -125,6 +135,9 @@
   /* a level's own example, in its own strategy; k is the number every fact of the level shares (it may be on the card too) */
   var EXL = { 'C1+': { k: 0, ex: [[7, 2, 'Example: 7 + 2. Start at 7, count on: 8, 9.'], [8, 3, 'Example: 8 + 3. Start at 8, count on: 9, 10, 11.'], [5, 1, 'Example: 5 + 1. Start at 5, count on: 6.']] },
     'C1-': { k: 0, ex: [[9, 2, 'Example: 9 − 2. Start at 9, count back: 8, 7.'], [11, 3, 'Example: 11 − 3. Start at 11, count back: 10, 9, 8.'], [6, 1, 'Example: 6 − 1. Start at 6, count back: 5.']] },
+    AT: { k: 0, ex: [[8, 5, 'Example: 8 + 5. 8 needs 2 to make 10. 5 is 2 and 3. 10 + 3 = 13.'], [7, 6, 'Example: 7 + 6. 7 needs 3 to make 10. 6 is 3 and 3. 10 + 3 = 13.'], [9, 4, 'Example: 9 + 4. 9 needs 1 to make 10. 4 is 1 and 3. 10 + 3 = 13.']] },
+    AT0: { k: 0, ex: [[4, 3, 'Example: 4 + 3. Put 4. Put 3 more. Count them all: 7.'], [5, 2, 'Example: 5 + 2. Put 5. Put 2 more. Count them all: 7.'], [6, 3, 'Example: 6 + 3. Put 6. Put 3 more. Count them all: 9.']] },
+    AF: { k: 0, ex: [[8, 5, 'Example: 8 + 5. 8 needs 2 to make 10. 5 is 2 and 3. 10 + 3 = 13.'], [9, 6, 'Example: 9 + 6. 9 needs 1 to make 10. 6 is 1 and 5. 10 + 5 = 15.'], [7, 7, 'Example: 7 + 7 is a double: 14.']] },
     MQ: { k: 0, ex: [[6, 6, 'Example: 6 × 6. 5 × 6 is 30, one more 6: 36.'], [3, 3, 'Example: 3 × 3. Count by 3s: 3, 6, 9.'], [8, 8, 'Example: 8 × 8. 5 × 8 is 40, 3 × 8 is 24: 64.']] },
     M4: { k: 4, ex: [[4, 7, 'Example: 4 × 7. Double 7 is 14. Double 14 is 28.'], [4, 6, 'Example: 4 × 6. Double 6 is 12. Double 12 is 24.']] },
     M5: { k: 3, ex: [[3, 6, 'Example: 3 × 6. Double 6 is 12, one more 6: 18.'], [3, 7, 'Example: 3 × 7. Double 7 is 14, one more 7: 21.']] },
@@ -234,7 +247,7 @@
       var kind = function (t) { return (t.indexOf('\u00f7') >= 0 ? 1 : 0) + (/\d[\u00bc-\u00be\u2150-\u215e]/.test(t) ? 2 : 0); },   /* the example of the same kind (divide, mixed number) first */
         ok = X.filter(function (e) { return e.indexOf(card) < 0; }), same = ok.filter(function (e) { return kind(e) === kind(card); });
       return { steps: steps(it), example: same[0] || ok[0] || '' }; }
-    var own = EXL[it.lv === 'C1' ? 'C1' + (it.op === '-' ? '-' : '+') : it.lv];
+    var own = EXL[it.lv === 'C1' ? 'C1' + (it.op === '-' ? '-' : '+') : it.lv === 'AT' && it.a + it.b <= 10 ? 'AT0' : it.lv];   /* CORE-28: a small AT fact gets a small example (count them all), not a fill-the-10 one */
     if (own) { var o = own.ex.filter(function (x) { return [x[0], x[1]].every(function (n) { return n === own.k || (n !== it.a && n !== it.b); }); })[0];
       if (o) return { steps: steps(it), example: o[2] }; }
     var s = steps(it), L = it.unit === 10 ? EXT : EX[it.op] || [], e = L.filter(function (x) { return [x[0], x[1]].indexOf(it.a) < 0 && [x[0], x[1]].indexOf(it.b) < 0; })[0];   /* shares no number with the card: not the fact, its turnaround or its family */

@@ -387,7 +387,8 @@ function missNow(it) {
   if (!it.again) { R.answers.push(0); P.miss[it.lv] = (P.miss[it.lv] || 0) + 1; }
   R.streak = 0; GKIT.sound('game-sfx-soft-miss', 0.55); GKIT.music.level(0); S.wrong($('#panel') || $('#card')); setTimeout(hud, 160); W.lose();
   const d = W.storm(true); W.storm(true, d - 1);
-  if (!it.again) { const n = B.level(it.lv).count; let j = it.i; for (let t = 0; t < 10 && j === it.i; t++) j = Math.floor(Math.random() * n);   /* the same fact soon, then a new fact of the same level */
+  if (!it.again) { const n = B.level(it.lv).count, used = new Set(R.q.concat(R.again.map(x => x.it)).filter(x => x && x.lv === it.lv).map(x => x.i)), fresh = [...Array(n).keys()].filter(x => !used.has(x)); let j = it.i;   /* the same fact soon, then a new fact of the same level */
+    if (fresh.length) j = fresh[Math.floor(Math.random() * fresh.length)]; else for (let t = 0; t < 10 && j === it.i; t++) j = Math.floor(Math.random() * n);   /* CORE-28: 'new' means not yet in this road (it could repeat a fact he already built while others were unused) */
     R.again.push({ at: R.k + 2, it: B.item(it.lv, it.i) }, { at: R.k + 7, it: Object.assign(B.item(it.lv, j), { fresh: true }) }); }
   $('#panel').innerHTML = '';   /* the keypad steps aside so the whole fall shows, on a phone too */
   save();

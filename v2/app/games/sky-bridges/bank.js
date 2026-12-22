@@ -106,6 +106,16 @@ var GC_GAMES = typeof GC_GAMES === 'object' && GC_GAMES ? GC_GAMES : {};
   BY.D1.items = function () { var o = []; [1, 2, 5, 10].forEach(function (b) { range(1, 10).forEach(function (q) { o.push([b * q, b]); }); }); return o; };
   L.unshift({ id: 'C1', ch: 'c1', op: '±', skill: 'MATH.OPS.L02.03', name: 'Count on and back',
     items: function () { var o = []; range(4, 12).forEach(function (a) { range(1, 3).forEach(function (b) { o.push([a, b, '+']); }); }); range(5, 15).forEach(function (a) { range(1, 3).forEach(function (b) { o.push([a, b, '-']); }); }); return o; } });
+  /* CORE-28 (2026-12-22): the Add-to-20 lessons' own levels. Review l-k1-unit1-rev1 pair: g1-math/add1 opened A1 'Add 0, 1 and 2'
+     (easier than the lesson, and A6 has 0 and 10 + 10); l23-g2-facts-fresh pair: g2-math/fact1 opened C1 (half count back, not taught
+     there). AT = exactly g1-math/add1's facts (small sums to 9, then the first number 6-9 and the second 5-8: past 10, fill the 10
+     first); AF = exactly g2-math/fact1's three ways (make a ten with 8 and 9, doubles 6-9 and next-door doubles, count on from the big number). */
+  after('A1', { id: 'AT', ch: 'c1', op: '+', skill: 'MATH.OPS.L02.01', name: 'Add to 20: fill the 10',
+    items: function () { var o = []; range(4, 7).forEach(function (a) { range(2, 5).forEach(function (b) { if (a + b <= 9) o.push([a, b]); }); }); range(6, 9).forEach(function (a) { range(5, 8).forEach(function (b) { o.push([a, b]); }); }); return o; } });
+  after('A6', { id: 'AF', ch: 'c1', op: '+', skill: 'MATH.OPS.L03.03', name: 'Facts past 10, the fast way',
+    items: function () { var o = []; [8, 9].forEach(function (a) { range(4, 7).forEach(function (b) { o.push([a, b], [b, a]); }); });
+      range(6, 9).forEach(function (a) { o.push([a, a]); }); range(5, 8).forEach(function (a) { o.push([a, a + 1], [a + 1, a]); });
+      o.push([9, 2], [2, 9], [9, 3], [3, 9], [8, 3], [3, 8]); var seen = {}; return o.filter(function (p) { var k = p.join(','); return !seen[k] && (seen[k] = 1); }); } });   /* 8 + 7 is a make-ten fact and a next-door double: once */
   after('M3', { id: 'MQ', ch: 'c3', op: '×', skill: 'MATH.OPS.L04.11', name: 'Square facts', items: function () { return range(1, 10).map(function (a) { return [a, a]; }); } });
   after('D1', { id: 'D9', ch: 'c6', op: '÷', skill: 'MATH.OPS.L04.13', name: 'Divide by 9', items: function () { return range(1, 10).map(function (q) { return [9 * q, 9]; }); } });
   /* times tens: each plank of the beam is a ten (the page gets unit 10) */
@@ -132,7 +142,7 @@ var GC_GAMES = typeof GC_GAMES === 'object' && GC_GAMES ? GC_GAMES : {};
         if (fs.length >= 3) fs.forEach(function (f) { o.push([n, f]); }); }); return o; } });
   sky.chapters.push({ id: 'c7', name: 'The Far Ridge' });
   /* 1.0's answer rule and duel, unchanged: a new level asks them as the 1.0 level with the same sign (C1 carries each fact's sign, as FX) */
-  var SAME = { R1: 'M1', E1: 'M1', TA: 'M1', H1: 'D1', D0: 'D1', FP: 'D1', C1: 'FX', MQ: 'M1', MT: 'M1', M11: 'M1', M12: 'M1', MZ: 'M1', D9: 'D1', DZ: 'D1' }, ans = sky.answer, duel = sky.duel;
+  var SAME = { AT: 'A6', AF: 'A6', R1: 'M1', E1: 'M1', TA: 'M1', H1: 'D1', D0: 'D1', FP: 'D1', C1: 'FX', MQ: 'M1', MT: 'M1', M11: 'M1', M12: 'M1', MZ: 'M1', D9: 'D1', DZ: 'D1' }, ans = sky.answer, duel = sky.duel;
   sky.answer = function (lv, d) { return ans(SAME[lv] || lv, d); };
   sky.duel = function (lv, d) { return duel(SAME[lv] || lv, d); };
   sky.masters['MATH.OPS.L04.05'] = ['M4', 'M5', 'M6']; sky.masters['MATH.OPS.L04.11'] = ['MQ']; sky.masters['MATH.OPS.L04.12'] = ['D1']; sky.masters['MATH.OPS.L04.13'] = ['D9']; sky.masters['MATH.OPS.L04.08'] = ['MT']; sky.masters[G4] = ['M11', 'M12', 'MZ', 'DZ']; ['R1', 'E1', 'H1', 'D0', 'TA', 'FP'].forEach(function (id) { var x = L[at(id)]; sky.masters[x.skill] = [id]; });

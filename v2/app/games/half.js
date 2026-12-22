@@ -11,7 +11,7 @@
     'g4-math/grid5': { game: 'flight', name: 'The Valley Flight', skill: 'MATH.GEO.L05.03', lv: 'G1,G2,G3', does: 'drop crates on points of the farm grid' },
     'g4-math/shp5': { game: 'flight', name: 'The Valley Flight', skill: 'MATH.GEO.L05.02', lv: 'F1,F2,F3', does: 'land on fields by their sides, corners and folds' },
     /* Level 1 Math (seat 2L0) -> The Sky Bridges, chapter 1 (add and take away facts to 20) */
-    'g1-math/add1': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.OPS.L02.01', does: 'add facts to 20' },
+    'g1-math/add1': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.OPS.L02.01', lv: 'AT', does: 'add to 20: fill the 10, then the rest' },
     'g1-math/addsub': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.OPS.L02.02', does: 'take-away facts' },
     'g1-math/dbl': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.OPS.L02.04', does: 'doubles' },
     'g1-math/half': { game: 'bakery', name: 'The Bakery', skill: 'MATH.GEO.L02.02', does: 'cut pies in halves and quarters' },
@@ -124,7 +124,7 @@
     'g2-math/times0': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.OPS.L03.12', does: 'equal groups of 2, 5 and 10' },
     'g2-math/share0': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.OPS.L03.13', does: 'fair shares' },
     /* Level 2 facts (seat 2L, batch 8): both share MATH.OPS.L03.03, so each names its levels (program.json rows) */
-    'g2-math/fact1': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.OPS.L03.03', lv: 'C1,A2,A4,A3,A1,A5,A6', does: 'add facts to 20, the fast way' },
+    'g2-math/fact1': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.OPS.L03.03', lv: 'A3,AF', does: 'add facts to 20, the fast way: make a ten, doubles, count on' },
     'g2-math/fact2': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.OPS.L03.03', lv: 'A7,S1,S2,FX', does: 'take-away facts and fact families' },
     'g2-math/pv4': { game: 'cedar-peak', name: 'The Cedar Peak Cup', skill: 'MATH.PV.L03.04', lv: 'P4', does: 'jump 10 or 100 more or less' },
     /* Grade 2 Word Study (Mrs. Khaver's units) -> Snowline (v2/app/games/snowline, one level per unit, ws-bank.js made from the lessons) */
