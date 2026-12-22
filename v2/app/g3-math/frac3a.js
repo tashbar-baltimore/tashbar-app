@@ -1,5 +1,5 @@
 /* v2/app/g3-math/frac3a.js: Grade 3 Math, Unit 4, Lesson 12, from 1.0 MATH.FRAC.L04.01 ("Find fractions on a number line").
-   I can show a fraction on a number line by counting equal jumps. Builds on Grade 2 halves, thirds and fourths (g2-math frac1) and est1 (numbers on a line).
+   I can show a fraction on a number line by counting equal jumps. Builds on frac3e (name a fraction: top and bottom), Grade 2 halves, thirds and fourths (g2-math frac1) and est1 (numbers on a line).
    Story: the bus route from home (0) to the yeshiva (1), with stops at equal jumps. New kind `fline` (pv.js): tap the mark for a fraction, or shade the jumps from 0 to a dot.
    Big moment: three boys' bus stops; a wrong mark names the fraction he tapped. Template: docs/v2-g2-math/LESSON-TEMPLATE.md.
    Scene (S1, seat L23-G3 2026-12-22): the story picture stays; the fraction model he works on sits on a board in it (PV.run board), and each first-try right answer adds a yellow stop sign on the road. */
@@ -14,7 +14,7 @@
   var I = {
     place: function (d, a) { d = d || PV.pick([3, 4, 6, 8]); a = a || R(1, d - 1); return { kind: 'fline', mode: 'place', d: d, a: a, home: HOME, say: 'Tap the mark for ' + a + '/' + d + '.', short: 'place ' + a + '/' + d,
       why: d + ' equal jumps to 1. Count ' + a + ' jumps from 0: <b>' + a + '/' + d + '</b>.' }; },
-    shade: function (d, a) { d = d || PV.pick([3, 4, 6, 8]); a = a || R(1, d - 1); return { kind: 'fline', mode: 'shade', d: d, a: a, say: 'What fraction is the dot?', short: 'shade ' + a + '/' + d,
+    shade: function (d, a) { d = d || PV.pick([3, 4, 6, 8]); a = a || R(1, d - 1); return { kind: 'fline', mode: 'shade', d: d, a: a, say: 'What fraction is the dot? Shade every jump from 0 to it.', short: 'shade ' + a + '/' + d,
       why: d + ' jumps make 1. The dot is ' + a + ' jumps from 0: <b>' + a + '/' + d + '</b>.' }; },
     jumps: function () { var d = PV.pick([3, 4, 5, 6, 8]), opts = [String(d), String(d + 1), String(PV.pick([d - 1, d + 2]))].sort(function () { return Math.random() - .5; });
       return { kind: 'pick', say: 'This line has ' + (d + 1) + ' marks. How many jumps?', show: mini(d, 0), opts: opts, right: opts.indexOf(String(d)), n: String(d), short: 'jumps ' + d,
@@ -121,5 +121,5 @@
     grows: { drawn: true },
     draw: function (grew) { var k = Math.min(18, STAGE.state ? STAGE.state().filled : 0), h = '';
       for (var i = 0; i < k; i++) { var x = 4 + i * 5.3, y = 37; h += '<span class="' + (grew && i === k - 1 ? 'pv-piece new' : 'pv-piece') + '" style="left:' + x + '%;top:' + y + '%;transform:translate(-50%,-50%);width:2.2%;aspect-ratio:1;border-radius:50%;background:#f1c40f;border:2px solid #7a5a00"></span>'; }
-      return h; } }, photos: [['/pics/city-bus-seats-inside.webp', 'Seats and yellow poles inside a city bus']], id: 'g3-frac3a', skill: 'I can show a fraction on a number line by counting equal jumps.', builds: 'Naming fractions, and rounding on a number line', grower: { label: 'Bus stops', slots: 40 }, screens: S }); });
+      return h; } }, photos: [['/pics/city-bus-seats-inside.webp', 'Seats and yellow poles inside a city bus']], id: 'g3-frac3a', skill: 'I can show a fraction on a number line by counting equal jumps.', builds: 'frac3e: name a fraction, and est1: numbers on a line', grower: { label: 'Bus stops', slots: 40 }, screens: S }); });
 })();
