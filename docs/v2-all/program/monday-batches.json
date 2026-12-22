@@ -1239,7 +1239,7 @@
   "due": "2026-12-25"
  },
  {
-  "id": "RD1-FIX-RD-CORE",
+  "id": "RD1-FIX-WS1-CONNEC",
   "sn": "Reading comprehension",
   "g": "1",
   "m": "FIX",
@@ -1248,8 +1248,8 @@
    "reading/r1-3",
    "reading/r1-4"
   ],
-  "owner": "RD-CORE",
-  "rev": "RD-FIX",
+  "owner": "WS1-CONNEC",
+  "rev": "WS4",
   "due": "2026-12-25"
  },
  {
@@ -1268,7 +1268,7 @@
   "due": "2026-12-27"
  },
  {
-  "id": "RD2-FIX-RD-BUILD",
+  "id": "RD2-FIX-WS1-CONNEC",
   "sn": "Reading comprehension",
   "g": "2",
   "m": "FIX",
@@ -1278,8 +1278,8 @@
    "reading/r2-3",
    "reading/r2-5"
   ],
-  "owner": "RD-BUILD",
-  "rev": "RD-FIX",
+  "owner": "WS1-CONNEC",
+  "rev": "WS4",
   "due": "2026-12-25"
  },
  {
