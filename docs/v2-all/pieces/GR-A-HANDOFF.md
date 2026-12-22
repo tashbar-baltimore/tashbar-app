@@ -11,11 +11,16 @@ Seat GR-A, session_01XZmJ1esC8PRGMFVcPzDzCV, branch `claude/core-gr-a`. Board ro
   - **Voice not cut off**: a scene question says its title, then the whole question; the second line goes on from the first instead of restarting (maker wraps `STAGE.speak`, only when the new line starts with the line being said).
 - `node docs/v2-all/program/mistakes.js grammar`: **215 lessons, 0 found** (was 292: S1 215, M3c 70, M7c 7).
 
+## Also done
+- Sorting piles (up to 3) sit on the picture (`places`, bottom band).
+- Fix: the big moment's card copy dropped its cards (letters showed); the story picture now comes back after the big moment (`PV.L.scene` is `SCN` itself; kept apart in PIC0).
+- Grammar rows removed from `docs/v2-all/program/mistakes-baseline.json` (215; none added). `v2/tests/mistakes.js`: none new; its one fail is Word Study Level 2 "words not taught yet" (decodable.py), not grammar, there before this branch.
+- Robot sample (g2-5, g3-39, g4-12, g5-37, g6-29, g4-12): 12 runs Done at 1366 and 390 with misses, 0 fails (before the PIC0 fix; the full run below is on 8c2bd94).
+
 ## Next step (exact)
-1. Robot: `node /tmp/.../gr-robot.js` (runner: launches chromium, sets G2ONLY to grammar pages, calls `v2/tests/g2-math-pv.js`) for a sample per grade at 1366 and 390 with misses; then all grammar pages.
-2. Screens at scale 1 for a sample of each grade; fix crowding at 390.
-3. Remove passing grammar lessons from `docs/v2-all/program/mistakes-baseline.json`; STDAUDIT + audit.py; `ledger.js`; `core.js`.
-4. Ask GR-B (or any non-builder) for a fresh review of a sample per grade; record in `docs/v2-gallery/reviews/`.
+1. Full replay running (commit 8c2bd94): runner `/tmp/claude-0/s/098091695871/scratchpad/runall.sh` = per grade `OUT=play-gN.json STDAUDIT=aud-gN.json G2ONLY=<that grade's pages> node gr-full.js` (gr-full.js: launches chromium, calls v2/tests/g2-math-pv.js, writes {fails, oks}). A new session: re-create the runner (10 lines) and run it again; the scratchpad does not survive.
+2. When done: merge the aud files, `python3 docs/v2-all/program/audit.py <aud.json>`; `node docs/v2-all/program/ledger.js --play 8c2bd94 play-g2.json ... play-g6.json`; `node docs/v2-all/program/core.js`.
+3. Fresh review (independent reviewer agent) of g2-5, g3-39, g4-12, g5-37, g6-29 -> `docs/v2-gallery/reviews/grammar-scene-gr-a-rev1.json`; fix its must-fix list in the maker; tell GR-B the maker is ready.
 
 ## Decisions
 - No engine (pv.js) change: a shared-engine change would void other subjects' kept passes. All in the maker (+ a small maker-local style).
