@@ -83,7 +83,7 @@ Rules for every seat until Monday:
 4. A shared fix (the stage, a maker such as `grammar/gr-unit.js`) is fixed once, and whoever makes it re-runs the rules check and the robot play on every lesson it touches, then regenerates the ledger.
 5. Nothing required is dropped quietly: a rung taken out of the core is a HOS QUESTION line here. Nothing goes live without Meir's approval.
 
-> **M4-VER (2026-12-22 06:30 UTC):** session_01A6aeydztWpWNa5jWaPmiTk takes M4-VERIFY (checks), 18 g4-math lessons, from L-45-PV (quiet since 12-21 17:52, two-hour rule); lock `claude/claim-m4-verify`. G4-FIX keeps its own M4 rows. **Checks done 06:45:** mistakes 0; rules: all 18 meet every rule; robot 36 ok, 0 fail at both sizes; all 18 now VERIFY (look): `pieces/M4-VER-HANDOFF.md`.
+> **M4-VER (2026-12-22 06:30 UTC):** session_01A6aeydztWpWNa5jWaPmiTk takes M4-VERIFY (checks), 18 g4-math lessons, from L-45-PV (quiet since 12-21 17:52, two-hour rule); lock `claude/claim-m4-verify`. G4-FIX keeps its own M4 rows. **Checks done 06:44:** mistakes 0; rules: all 18 meet every rule; robot 36 ok, 0 fail at both sizes; all 18 now VERIFY (look): `pieces/M4-VER-HANDOFF.md`.
 
 ## 2026-12-22 (Tuesday night)
 
