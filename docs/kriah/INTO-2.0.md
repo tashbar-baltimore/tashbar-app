@@ -155,6 +155,8 @@ hears its stars by `postMessage`. Kingdom lives on another site with another sig
 - **Step 5 started on `claude/v2-all` 12-22 (4be2ba1d4):** `src/V2Kriyah.js` (`v2kriyahState`, tab V2_Kriyah, his own only, no money; test tests/lib/v2kriyah.js),
   `tools/kriyah-into-v2.js` (the copy into `v2/app/kriyah/`; rerun after every kingdom change), `v2/app/royal/kriyah.js` (the host), the stone
   on the K-1 path only with `?kingdom` (look: `/?demo&kingdom`, code 3333, My Path). 429 kingdom pictures + rows copied into v2-all's art/. Card: docs/v2-all/pieces/kriyah-kingdom.md.
-- Next: the money jar from the server (HOS QUESTION 3); K Kriyah stars into placement; refresh the #1479 look mirror (BUILDER-PROMPT step 7).
+- 12-22 17:30: the grown-up's live skill map (system.js skillMap, app.js skillCard; tests skillmap.test.js, play-skillmap.js) on kriyah-system;
+  K Kriyah units into the school start card (store.js boy.kk, v2 royal/kriyah.js kkUnits); 2.0 copy refreshed (v2-all e65bf25). Mirror #1479 refreshed 15:30 (its tests time out at 90 min).
+- Next: the money jar from the server (HOS QUESTION 3); rerun tools/kriyah-into-v2.js after each GATE merge.
 - FOR GATE/SHIP: play-local fails 4 checks on kriyah-system b6ae36a before this work too (golden door text "Meet Alef and Beis"; placement asks); play-start's door check fixed here.
 - Waits on: HOS QUESTIONS 1-4 (section 6); the rebbe's 25 letter sounds (Sound Match, Hopscotch). Garden next: Feel the Shape, the 10 storybooks.
