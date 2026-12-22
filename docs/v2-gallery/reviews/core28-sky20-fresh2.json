@@ -1,0 +1,37 @@
+{
+  "reviewer": "fresh agent 2, did not build",
+  "version": "80c5ed42a",
+  "method": "Read add1.js, fact1.js, half.js (MAP + HALF.pick), sky-bridges game.js (pickRun, start, choices, check, howTo), bank.js (AT, AF, choices, judge) and help.js (steps, EXL AT/AT0/AF/AFD/AFN/AFO, howTo). Loaded bank+help in node: for every AT (26) and AF (32) item found the key by asking judge 0..40, checked it equals a+b, checked every 'x + y = z', 'x is y and z', 'x needs y to make 10', 'x and y make z', count-all, next-door and count-on statement in the hint steps and example, and drew choices(…,3) and choices(…,2) 200+ times per item (right answer always present, no duplicates, all 0..20). Not played in a browser; no pictures taken.",
+  "pairs": {
+    "g1-math/add1+AT": {
+      "scores": { "pair": 4, "words": 4, "answers": 5, "feel": 3 },
+      "why": {
+        "pair": "Handoff works: add1's own game has no lv, so HALF.pick takes lv 'AT' from half.js MAP; game.js opens AT first (named level, first not passed); a fresh boy's road is 20 of AT's 26 facts (no review mixed in). AT is exactly the lesson's two kinds: small sums to 9 (count them all) and 6-9 + 5-8 past 10 (fill the first 10), and the dot picture is rows of 10, blue then gold. Not a 5: the move is typing the sum, not putting counters, and a boy who passed C1-A1 earlier gets 4 review cards from those levels (C1 includes take-away, not in add1).",
+        "words": "Small cards use the lesson's words ('Put 4. Put 2 more. Count them all, each one once.'). Past-10 steps follow the lesson ('8 is in the first 10. It needs 2 more. 5 is 2 and 3. Then put the 3 left.') but 'is in the first 10' is not the lesson's 'the tray needs 2 more', and on doubles the same number is used for both roles ('6 is in the first 10 ... 6 is 4 and 2'), which can confuse a weak reader.",
+        "answers": "All 26 keys right (judge = a+b); every hint and example statement checks out (e.g. 9+8: '9 needs 1 to make 10. 8 is 1 and 7. 10 + 7 = 17'); small cards get the AT0 count-all example, past-10 cards the fill-10 example; no example shares a number with its card. 0 wrong.",
+        "feel": "20 bridges from a 26-fact deck, no fact twice; storm, spires, who/pick/type turns vary the play. But the How-to example ends on the card's own answer on 7 of 26 cards (4+3, 4+5, 5+2, 5+4 -> example answer 7/9; 6+7, 7+6, 8+5 -> example '... = 13'), and in the 3-choice turns 'drop the impossible one, tap the biggest' wins about 43% (chance 33%)."
+      }
+    },
+    "g2-math/fact1+AF": {
+      "scores": { "pair": 5, "words": 4, "answers": 5, "feel": 3 },
+      "why": {
+        "pair": "fact1 names game { sky-bridges, MATH.OPS.L03.03, lv 'AF' }; game.js opens AF (a fresh road is 20 of its 32 facts). AF is exactly the lesson's three ways: 8/9 + 4-7 make-a-ten (both orders), doubles 6-9, next-door doubles 5+6..8+9 (both orders), count on 9+2, 9+3, 8+3 from the big number; every fact crosses 10.",
+        "words": "Hints are matched to the fact kind and use the lesson's words: 'Start with the 9. It needs 1 to make 10. 4 is 1 and 3. Then put the 3 left.' / 'The numbers are next door: 7 and 8. Do 7 + 7. Then 1 more.' Two small slips from the lesson's 'never name a method' rule: 'Put 2 more: count on.' and the doubles hint '6 and 6 make a double you know', which gives no way in if he does not know it (the lesson's way is 'they match: 6 + 6 = 12').",
+        "answers": "All 32 keys right; every steps line and AF/AFD/AFN/AFO example checks out (e.g. 'Example: 4 + 5. 4 + 4 = 8. 1 more is 9.', 'Example: 6 + 3. Start at 6. Put 3: 7, 8, 9.'); examples are the same kind as the card and share no number with it. 0 wrong.",
+        "feel": "Good mix of kinds across a road. Same two guessing leaks as AT: the example for 9+4 and 4+9 is '8 + 5 ... 10 + 3 = 13' (the card's answer), and in 3-choice turns 'tap the biggest believable one' wins about 48% (chance 33%): the far decoy is always r-10 (the ones digit alone, easy to rule out on facts past 10) and r+10 is pulled back near."
+      }
+    }
+  },
+  "wrongAnswers": 0,
+  "mustFix": [
+    "help.js howTo (EXL branch): the How-to example ends on the card's own answer on 9 of 58 cards: AT 4+3, 4+5, 5+2, 5+4, 6+7, 7+6, 8+5 and AF 9+4, 4+9 (the example's last number = the answer he must type). Also skip an example whose a+b equals the card's a+b (most cards have another example of the same kind in their list, e.g. AT0 6+4 or 7+2 for the small cards; but AT 8+5 and AF 9+4/4+9 have no other example in their lists that shares no number, so add one more each, e.g. AT 9 + 7: '9 needs 1 to make 10. 7 is 1 and 6. 10 + 6 = 16.' and AF 8 + 6: '8 needs 2 to make 10. 6 is 2 and 4. 10 + 4 = 14.')."
+  ],
+  "nice": [
+    "bank.js choices for AT/AF: the answer is the highest believable choice too often (drop the impossible one, tap the biggest: AT ~43%, AF ~48% vs 33%). r-10 (e.g. 3 for 8+5) is always the low far decoy and r+10 is mapped to a near value above; balance by sometimes using r-1/r-2 pairs or keep the ones-digit decoy only with one higher near miss.",
+    "help.js AT past-10 steps on doubles (6+6, 7+7, 8+8): 'The other 6 is 4 and 2.' instead of a second bare '6 is 4 and 2.'; consider the lesson's own word: 'The first 10 needs 4 more.'",
+    "help.js AF: drop 'count on' from 'Put 2 more: count on.' and give the doubles hint a way in ('Put 6 under the 6. They match.' or '5 + 5 = 10. 1 more and 1 more.').",
+    "fact1.js header comment line 12 still says 'Game half: The Sky Bridges C1, A2, A4, A3, A1, A5, A6'; the real level is AF.",
+    "add1.js: name lv 'AT' in its own game option, as fact1 does, so the level does not depend only on the half.js MAP row.",
+    "game.js pickRun: when a boy comes from add1 having passed C1 earlier, review cards may include take-away; consider limiting lesson-opened roads' review to addition levels."
+  ]
+}

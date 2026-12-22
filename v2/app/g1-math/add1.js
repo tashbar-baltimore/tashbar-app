@@ -62,5 +62,5 @@
       PV.ask(sc, Y.hop(a, b), 'learn', g.back);
     });
   };
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, scene: Y.SCENE, reteach: reteach, id: 'g1-add1', skill: 'I can add two numbers with counters.', builds: 'Level K: Fill the Frame (counting to 10)', game: { game: 'sky-bridges', skill: 'MATH.OPS.L02.01' }, grower: { label: 'Apples', slots: 24 }, screens: S }); });
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, scene: Y.SCENE, reteach: reteach, id: 'g1-add1', skill: 'I can add two numbers with counters.', builds: 'Level K: Fill the Frame (counting to 10)', game: { game: 'sky-bridges', skill: 'MATH.OPS.L02.01', lv: 'AT' }, grower: { label: 'Apples', slots: 24 }, screens: S }); });
 })();
