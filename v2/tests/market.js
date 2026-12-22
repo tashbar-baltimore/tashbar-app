@@ -108,7 +108,7 @@ module.exports = async function (browser) {
       await pg.click('#go');
       await pg.waitForSelector('.gk-open', { timeout: 8000 }).catch(() => {}); await pg.waitForTimeout(500); await shot('opening');
       const skip = await pg.$('.gk-skip'); if (skip) await skip.click();
-      let missed = 0, seen = 0, wide = 0, cover = 0; const mk = {};
+      let missed = 0, seen = 0, wide = 0, cover = 0, rights = 0; const mk = {};
       for (let step = 0; step < 30; step++) {
         await pg.waitForFunction(() => document.querySelector('.mk-card .mk-ask') && !document.querySelector('.gk-miss') || document.querySelector('.gk-pay') || document.querySelector('.mk-end'), null, { timeout: 15000 });
         if (await pg.$('.gk-pay, .mk-end')) break;
@@ -135,7 +135,7 @@ module.exports = async function (browser) {
           if (!wantTeach && await pg.$('.mk-again')) out.fails.push('Market Street ' + tag + ': the teaching came back after one miss');
           if (await pg.$('.mk-again')) { await pg.waitForTimeout(300); await shot('teach-again'); await pg.click('.mk-again button');   /* the same mistake twice: back to the teaching */
             await pg.waitForFunction(q => (window.__market.state().cur || {}).seq !== q, st.cur.seq, { timeout: 8000 }); }
-        } else { await pg.waitForTimeout(400); if (seen === 1) await shot('right');
+        } else { rights++; await pg.waitForTimeout(400); if (seen === 1) await shot('right');
           await pg.waitForFunction(q => (window.__market.state().cur || {}).seq !== q || document.querySelector('.gk-pay, .mk-end'), st.cur.seq, { timeout: 15000 }); }
         seen++;
       }
@@ -149,6 +149,14 @@ module.exports = async function (browser) {
         const want = ['goat', 'kitten', 'ducks', 'tumble', 'finale'].filter(x => sl.indexOf(x) < 0); if (sl.indexOf('leap') < 0 && sl.indexOf('butt') < 0) want.push('leap or butt');
         if (want.length) out.fails.push('Market Street ' + tag + ': street life missing ' + want.join(', ') + ' (log: ' + sl.join(' ') + ')');
         if (s.stage.firstTry !== s.firsts) out.fails.push('Market Street ' + tag + ': paid ' + s.stage.firstTry + ' times for ' + s.firsts + ' first-try right answers');
+        /* G-MARKET THE RUN: he drove every stretch (one more than the errands: Zeidy's house to the first shop), and the end card says the race apart from the stars */
+        const run = rights;   /* every right answer drives one stretch */
+        if (!s.drive || s.drive.stats.stretches < run + 1) out.fails.push('Market Street ' + tag + ': drove ' + (s.drive ? s.drive.stats.stretches : 0) + ' stretches, want ' + (run + 1) + ' (THE RUN)');
+        const legs = await pg.evaluate(() => window.MKDRIVE.legs), avg = f => { const x = legs.filter(f).map(l => l.secs / Math.max(1, 1 + l.bumps * 0.25)); return x.length ? x.reduce((p, q) => p + q, 0) / x.length : null; };
+        const plain = avg(l => !l.boost && !l.short), boosted = avg(l => l.boost && !l.short), cut = avg(l => l.short);
+        if (plain && boosted && boosted >= plain) out.fails.push('Market Street ' + tag + ': a first-try boost did not make the stretch quicker (' + boosted.toFixed(2) + ' s vs ' + plain.toFixed(2) + ' s)');
+        if (cut && plain && cut >= plain) out.fails.push('Market Street ' + tag + ': the shortcut was not shorter');
+        if (!(await pg.$('.mk-end .mk-race'))) out.fails.push('Market Street ' + tag + ': the end card does not say who won the race');
         await pg.click('#back'); const posted = await pg.evaluate(() => window.__posted);
         if (posted.indexOf('half-done') < 0) out.fails.push('Market Street ' + tag + ': Back to the lesson did not post half-done');
         else out.oks.push('Market Street ' + tag + ': opened at ' + lv.id + ' from the lesson, played the run with ' + missed + ' misses (the wagon rolled back each time), payoff and end card, ' + s.firsts + ' paid, Back to the lesson');
@@ -166,6 +174,42 @@ module.exports = async function (browser) {
     } catch (e) { out.fails.push('Market Street ' + tag + ': ' + String(e).slice(0, 220)); }
     await ctx.close();
   }
+  /* ---------- 3. THE RUN (drive.js, G-MARKET "GAME LOOP FIRST"): he steers, it does not drive for him, nothing moves while he thinks ---------- */
+  async function drive(w, h, calm) {
+    const ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 1 }), pg = await ctx.newPage(), errs = [], tag = 'THE RUN ' + w + 'x' + h + (calm ? ' Calm' : '');
+    pg.on('pageerror', e => errs.push(String(e).slice(0, 160)));
+    await pg.addInitScript(() => { window.GKIT_SPEED = 1; if (window.speechSynthesis) window.speechSynthesis.speak = () => {}; window.parent.postMessage = function () {}; });
+    await pg.route('**/*', r => { const u = new URL(r.request().url());
+      if (u.host === 'v2.test') { const f = path.join(dist, decodeURIComponent(u.pathname.slice(1))); if (f.startsWith(dist) && fs.existsSync(f)) return r.fulfill({ body: fs.readFileSync(f), contentType: TYPES[path.extname(f)] || 'application/octet-stream' }); }
+      return r.abort(); });
+    try {
+      await pg.goto('http://v2.test/games/market/index.html?skill=MATH.MEAS.L02.03&from=lesson' + (calm ? '&calm=1' : '')); await pg.waitForSelector('#go', { timeout: 20000 }); await pg.click('#go');
+      await pg.waitForTimeout(800); const skip = await pg.$('.gk-skip'); if (skip) await skip.click();
+      await pg.waitForFunction(() => window.MKDRIVE && window.MKDRIVE.running, null, { timeout: 15000 });
+      const vis = await pg.evaluate(() => { const c = document.querySelector('.mk-drive'), card = document.querySelector('.mk-card'); return { c: c && getComputedStyle(c).display !== 'none', card: card && +getComputedStyle(card).opacity }; });
+      if (!vis.c || vis.card > 0.05) out.fails.push('Market Street ' + tag + ': the street is not shown, or the card shows during the run');
+      const l0 = await pg.evaluate(() => window.MKDRIVE.race.lane);
+      await pg.keyboard.press('ArrowDown'); await pg.waitForTimeout(120); const l1 = await pg.evaluate(() => window.MKDRIVE.race.lane);
+      await pg.keyboard.press('ArrowUp'); await pg.keyboard.press('ArrowUp'); await pg.waitForTimeout(120); const l2 = await pg.evaluate(() => window.MKDRIVE.race.lane);
+      const r = await pg.evaluate(() => document.querySelector('.mk-drive').getBoundingClientRect().toJSON());
+      await pg.mouse.click(r.left + r.width * 0.5, r.top + r.height * 0.9); await pg.waitForTimeout(120); const l3 = await pg.evaluate(() => window.MKDRIVE.race.lane);
+      await pg.keyboard.press('Space'); await pg.waitForTimeout(100); await pg.click('.mk-hop').catch(() => {});
+      const st = await pg.evaluate(() => window.MKDRIVE.stats);
+      if (!(l1 === Math.min(2, l0 + 1) && l2 === Math.max(0, l1 - 2) && l3 === 2)) out.fails.push('Market Street ' + tag + ': steering did not move the lane (' + [l0, l1, l2, l3].join(' > ') + ')');
+      else if (!st.hops) out.fails.push('Market Street ' + tag + ': Space did not hop');
+      else out.oks.push('Market Street ' + tag + ': he steers (keys ' + [l0, l1, l2].join('>') + ', a tap on the near lane > ' + l3 + ') and hops');
+      /* at the shop: nothing moves while he thinks (Dovi waits too) */
+      await pg.waitForFunction(() => !window.MKDRIVE.running && document.querySelector('.mk-card .mk-ask'), null, { timeout: 20000 });
+      const a = await pg.evaluate(() => window.__market.state().race.rival); await pg.waitForTimeout(1500); const b2 = await pg.evaluate(() => window.__market.state().race.rival);
+      if (a !== b2) out.fails.push('Market Street ' + tag + ': Dovi moved while he was thinking (' + a + ' > ' + b2 + ')');
+      const leg = await pg.evaluate(() => window.MKDRIVE.legs[0]), fps = await pg.evaluate(() => window.MKDRIVE.fps[0]);
+      out.oks.push('Market Street ' + tag + ': first stretch ' + leg.secs + ' s, ' + leg.bumps + ' bumps, ' + leg.apples + ' apples; frames (simulated, SwiftShader) ' + JSON.stringify(fps) + '; Dovi waits while he thinks');
+      if (leg.secs < 2.5 || leg.secs > 12) out.fails.push('Market Street ' + tag + ': the first stretch took ' + leg.secs + ' s (want about 4 to 8)');
+    } catch (e) { out.fails.push('Market Street ' + tag + ': ' + String(e).slice(0, 220)); }
+    if (errs.length) out.fails.push('Market Street ' + tag + ': page errors: ' + errs.slice(0, 3).join(' | '));
+    await ctx.close();
+  }
+  await drive(1366, 768, false); await drive(390, 844, false); await drive(1366, 768, true);
   for (const l of B.levels) await play(1366, 768, true, 2, l);
   for (const l of B.levels) await play(390, 844, false, 1, l);
   return out;
