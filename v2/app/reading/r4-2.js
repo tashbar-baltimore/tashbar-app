@@ -29,6 +29,8 @@ var CH = [
 var t1 = 'The young man said he had no money. He did not want to embarrass the man.',
   t2 = 'The young man thought the man would feel bad. He did not want the man to know.',
   t3 = 'He dressed a servant in torn clothes. He wanted to help the man with honor.';
+var NS = { title: 'The Extra Juice Box', pic: '/pics/g2-bench-no-drink.webp', alt: 'In a spring park, one boy sits on a bench looking down with empty hands; a second boy stands beside him holding out a juice box',
+  text: 'It was a warm day at the park. Chaim sat alone on a bench and looked down. His hands were empty. He had left his drink at home, and he was very thirsty. Yossi saw him from the slide. Yossi had two juice boxes, because his mother packed an extra one. He walked over and held one out. \u201cI have an extra,\u201d he said, so Chaim would not feel bad. Chaim smiled and took it. Later, Yossi let Chaim go first on the slide, because Chaim was new at this park.' };
 RDU({
   pages: CH, pics: ['/pics/rough-diamond-crystal.webp','/pics/rough-diamond-crystal.webp','/pics/rough-diamond-crystal.webp','/pics/three-coin-jars.webp','/pics/three-coin-jars.webp','/pics/three-coin-jars.webp','/pics/blue-front-door-yellow-house.webp','/pics/blue-front-door-yellow-house.webp','/pics/blue-front-door-yellow-house.webp'],
   alts: ['A rough, uncut diamond crystal on a black background', 'A rough, uncut diamond crystal on a black background', 'A rough, uncut diamond crystal on a black background', 'Three glass jars full of coins standing in a row', 'Three glass jars full of coins standing in a row', 'Three glass jars full of coins standing in a row', 'A plain blue front door in a yellow house wall', 'A plain blue front door in a yellow house wall', 'A plain blue front door in a yellow house wall'],
@@ -108,19 +110,21 @@ RDU({
     P('Which word fits?', '<b>Please ___ your name on the line.</b>', ['write', 'right', 'ride'], 0, 'With a pen: <b>write</b>.'),
     P('What does plight mean?', 'Every silo had the same plight. The mice ate all the wheat.', ['a bad problem', 'a big party', 'a long trip by boat'], 0, 'Mice ate all the wheat: <b>a bad problem</b>.')
   ],
+  checkStory: NS,
   check: [
-    P('Why did the boy sleep on the street?', CH[0], ['He had no home.', 'He liked the cold.', 'His friends were there.'], 0, 'He had no father and no mother: <b>no home</b>.'),
-    P('What does orphan mean?', 'The orphan had no father and no mother to care for him.', ['a child with no parents', 'a child who has a big family', 'a child who goes to a new school'], 0, '<b>No father and no mother</b>: an orphan.'),
+    P('Why was Chaim so thirsty?', NS.text, ['He left his drink at home.', 'He ran all the way to the park.', 'He gave his drink to Yossi.'], 0, 'It says: <b>He had left his drink at home, and he was very thirsty.</b>'),
+    P('Why did Yossi have two juice boxes?', NS.text, ['His mother packed an extra one.', 'He bought them at the store.', 'Chaim gave him one.'], 0, 'It says: <b>Yossi had two juice boxes, because his mother packed an extra one.</b>'),
+    P('Why did Yossi walk over to Chaim?', NS.text, ['to give him a drink', 'to ask him to move', 'to show him the slide'], 0, 'It says: <b>He walked over and held one out.</b>', { also: [3] }),
+    P('Why did Yossi say, I have an extra?', NS.text, ['so Chaim would not feel bad', 'so Chaim would pay him back', 'because he did not like juice'], 0, 'It says: <b>\u201cI have an extra,\u201d he said, so Chaim would not feel bad.</b>'),
+    P('Why did Chaim smile?', NS.text, ['Yossi gave him a drink.', 'He won a race.', 'His mother came.'], 0, 'It says: <b>Chaim smiled and took it.</b> Yossi gave him a drink.', { also: [6] }),
+    P('Why did Yossi let Chaim go first?', NS.text, ['Chaim was new at the park.', 'Chaim was the oldest boy.', 'Yossi was too tired to go.'], 0, 'It says: <b>Later, Yossi let Chaim go first on the slide, because Chaim was new at this park.</b>'),
+    P('Why did Chaim look down? Find the reason.', NS.text, ['He was thirsty and had no drink.', 'He lost his ball in the grass.', 'He was reading a book.'], 0, 'It says: <b>He had left his drink at home, and he was very thirsty.</b>', { also: [2] }),
+    P('Yossi saw Chaim. Where was Yossi?', NS.text, ['on the slide', 'at home', 'on the bench'], 0, 'It says: <b>Yossi saw him from the slide.</b>'),
+    P('Chaim had nothing to hold. Prove it.', NS.text, ['His hands were empty.', 'He held a big ball.', 'He held a book.'], 0, 'It says: <b>His hands were empty.</b>'),
     W(RT, CH[4] + ' Why did he not give money right away?', ['Tzvi Hirsch', 'He did not want to embarrass him. He thought so.'], ['Naftali', 'He wanted to keep his money for himself.'], 0, 'Tzvi Hirsch points to the words: <b>I do not want to embarrass him.</b>', { c: ['Binyamin', 'He did not hear the man ask.'] }),
-    P('Why did the servant wear torn clothes?', CH[6], ['to look like a poor man', 'his good clothes were lost', 'to keep warm'], 0, 'He was <b>disguised as a poor man</b>.'),
     P('Which sentence proves he felt bad?', CH[3], ['He felt ashamed to ask.', 'The man went to the young man for help.', '“I lost all my money.”'], 0, '<b>ashamed</b>: he felt bad to ask.'),
     P('What is a reason?', '', ['why a person does something', 'who is in the story', 'the time when the story ends'], 0, 'A reason tells <b>why</b>.'),
-    P('Why did the man buy the diamond?', CH[6], ['It looked real and was cheap.', 'He liked the servant\'s clothes.', 'He had a lot of money.'], 0, 'It looked real, and it was <b>only one dinar</b>.'),
-    P('What does disguised mean?', 'Abba was disguised as a clown on Purim. Nobody knew him!', ['dressed up as someone else', 'very sad and quiet', 'fast asleep in bed'], 0, 'Nobody knew him: <b>dressed to look like someone else</b>.'),
-    P('Did the man know who helped him?', CH[8], ['No. He never knew who sent the servants.', 'Yes. The young man told him.', 'Yes. He saw the servants at the young man\'s house.'], 0, 'It says: <b>He never knew who sent the servants.</b>'),
-    B('The servant was disguised.', 'Build: he dressed as someone else.', 'He was <b>disguised</b>: dressed as someone else.', ['orphan']),
-    P('What does benefactor mean?', 'Reb Dovid paid for the new roof of the shul. He was the shul\'s benefactor.', ['a person who helps', 'a person who prays', 'a person who sings'], 0, 'He paid for the roof: <b>a person who helps</b>.'),
-    P('Why did he send a second servant?', CH[7], ['to pay a lot for the diamond', 'to take the diamond away for free', 'to ask the man for his dinar back'], 0, 'He paid <b>one thousand dinar</b>.')
+    P('What does disguised mean?', 'Abba was disguised as a clown on Purim. Nobody knew him!', ['dressed up as someone else', 'very sad and quiet', 'fast asleep in bed'], 0, 'Nobody knew him: <b>dressed to look like someone else</b>.')
   ],
   done: { say: 'I can find the reason!', pic: '/pics/three-coin-jars.webp', alt: 'Three glass jars full of coins standing in a row',
     made: 'The reason card', home: 'At home, ask: why did someone do a kind thing today?' }

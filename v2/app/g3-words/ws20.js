@@ -91,7 +91,7 @@ WSU({
 {
 "bin": "first word: short",
 "tap": "short",
-"tapSay": "Tap: the first word is short.",
+"tapSay": "Tap the words that start with a short-vowel word, like cup.",
 "words": [
 "cupcake",
 "backpack",
@@ -103,7 +103,7 @@ WSU({
 {
 "bin": "first word: long or r",
 "tap": "long or r",
-"tapSay": "Tap: first word long or with r.",
+"tapSay": "Tap the words that start with a long-vowel word or an r word, like snow or bird.",
 "words": [
 "snowman",
 "homework",

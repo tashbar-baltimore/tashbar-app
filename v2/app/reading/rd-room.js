@@ -111,7 +111,8 @@
       return it;
     };
     /* (seenTw is declared before the screens: Watch me prove it takes one twin) */   /* twin stories he has already met (missed ones, mixed review): the check takes only new ones */
-    var twinItem = function (t, P, kind) { seenTw[t.text] = 1; return askItem(t.text, P, t, { kind: kind }); };   /* the twin is a whole question: choices and proof when it has them */
+    var TWIN_PIC = { src: '/pics/core-gm-world-reading.webp', alt: 'An open storybook with light rising from its pages: a new short story.' };   /* REV-RDT25: a twin is another boy's story; with no picture of its own it showed the last story's picture (a kite story beside cupcakes) */
+    var twinItem = function (t, P, kind) { seenTw[t.text] = 1; return askItem(t.text, P || (t.pic ? { src: pic(t.pic), alt: t.alt } : TWIN_PIC), t, { kind: kind }); };   /* the twin is a whole question: choices and proof when it has them */
     var because = function (s) {   /* Say it with proof: the answer, then the proof, from cards */
       var bT = null, A = shuf(s.answers), Pf = shuf(s.proofs), rA = A.filter(function (x) { return x.ok; })[0], rP = Pf.filter(function (x) { return x.ok; })[0];
       return { kind: 'proof', act: true, drawn: 1, say: esc(s.q), n: rA.t, ansText: rA.t + ' because the text says "' + rP.t + '"', short: s.q, why: esc(rP.why || ('The proof: ' + rP.t)),
@@ -143,7 +144,7 @@
       PV.show(sc, STAGE.say('My turn. Just watch.') + '<div class="rdq">' + esc(s.say) + '</div><div class="rdpage" id="rdw">' + wtxt(s.text) + '</div><ol class="demo rdone" id="dmo"></ol>');
       var k = 0, base = wtxt(s.text), step = function () { var ol = document.getElementById('dmo'); if (!ol) return;
         if (k >= s.demo.length) { PV.next('Your turn! I will help', PV.go); return; }
-        var d = s.demo[k]; String(d.mark || '').split('|').filter(Boolean).forEach(function (m) { var e = esc(m), at = base.indexOf(e); if (at >= 0 && base.lastIndexOf('<mark', at) <= base.lastIndexOf('</mark>', at)) base = base.slice(0, at) + '<mark class="rdhl">' + e + '</mark>' + base.slice(at + e.length); });   /* the marks stay lit */
+        var d = s.demo[k]; String(d.mark || '').split('|').filter(Boolean).forEach(function (m) { var e = esc(m), at = base.indexOf(e); if (at >= 0 && base.lastIndexOf('<mark', at) <= base.lastIndexOf('</mark>', at)) base = base.slice(0, at) + '<mark class="rdhl' + (d.no ? ' rdno' : '') + '">' + e + '</mark>' + base.slice(at + e.length); });   /* the marks stay lit; a line he says is NOT proof (d.no) stays grey and crossed out (REV-RDT4) */
         document.getElementById('rdw').innerHTML = base; ol.innerHTML = '<li>' + esc(d.say) + '</li>';   /* one short line at a time (HoS reading note 2) */ STAGE.tone([[560 + k * 40, .05, .08, 'triangle']]); k++; STAGE.speakThen(d.say, step, { min: 1500 }); };
       STAGE.whenQuiet(step, 700);
     };
@@ -158,7 +159,7 @@
         S.push({ id: 'review1', sec: 'warm', label: 'Warm-up', run: function (sc) { var it = askItem(s.text, P, s.ask, { leaf: null }); PV.nextHint = it.hint ? [esc(it.hint), true] : null; PV.ask(sc, it, 'learn', PV.go, { head: H('From the lesson before', '#8a5cc2') }); } }); }
       else if (s.type === 'watch') { S.push({ id: id('teach'), sec: 'learn', label: 'Watch me', run: function (sc) { watch(sc, s); } });
         var tp = sc0.filter(function (x) { return x.type === 'page' && x.ask && x.ask.twin && x !== warmDone && !/review/i.test(x.title || ''); })[0];
-        if (tp) { seenTw[tp.ask.twin.text] = 1; S.push({ id: id('teach'), sec: 'learn', label: 'Watch me prove it', run: function (sc) { setPic(pic(tp.pic), tp.alt); prove(sc, tp.ask.twin); } }); } }
+        if (tp) { seenTw[tp.ask.twin.text] = 1; S.push({ id: id('teach'), sec: 'learn', label: 'Watch me prove it', run: function (sc) { var tw = tp.ask.twin; if (tw.pic) setPic(pic(tw.pic), tw.alt); else setPic(TWIN_PIC.src, TWIN_PIC.alt); prove(sc, tw); } }); } }
       else if (s.type === 'page') {
         if (!s.ask) S.push({ id: id('read'), sec: 'together', label: 'Read', run: function (sc) { setPic(P.src, P.alt); leafOf(s); PV.show(sc, (s.title ? big(s.title, 'Read this page.') : '') + pageHtml(s.text, leafOf(s), '')); PV.info('Read this page. Then turn it.'); PV.next('Turn the page'); } });
         else S.push({ id: id('we'), sec: 'together', label: 'Together', run: function (sc) { var it = askItem(s.text, P, s.ask, { leaf: leafOf(s), twin: true }); PV.nextHint = it.hint ? [esc(it.hint), true] : null; PV.ask(sc, it, 'learn', PV.go); } });
@@ -176,8 +177,8 @@
             .concat(caseAsks.filter(function (c) { return c.a.twin; }).map(function (c) { return function () { return twinItem(c.a.twin, null, c.a.kind); }; }))
             .concat(caseMore.map(function (m) { return function () { return askItem(m.s.text, { src: pic(m.s.pic), alt: m.s.alt }, m.a, {}); }; }))   /* RR-TRY6: case.more = one more short story with the case's questions, so the try is about 6 */
             .concat(tryMore().map(function (m) { return function () { return askItem(m.s.text, { src: pic(m.s.pic), alt: m.s.alt }, m.a, {}); }; }));
-          var i = 0;   /* each call is the next question: a miss shows why, then a new one (no question twice in a row) */
-          PV.ladder(sc, [{ name: sc0.filter(function (x) { return x.type === 'case'; }).length > 1 ? 'Try it' : 'Try it: ' + (s.title || '').replace(/^New [a-z]+: /i, ''), n: Math.min(6, q.length), gen: function () { return q[i++ % q.length](); } }], PV.go); } }); }
+          var i = 0;   /* each call is the next question: a miss shows why, then a new one (no question twice in a row). REV-RDT25: the story's title stays on the label only when every item is from that story (a twin or more story is another boy's story) */
+          PV.ladder(sc, [{ name: (sc0.filter(function (x) { return x.type === 'case'; }).length > 1 || Math.min(6, q.length) > caseAsks.length) ? 'Try it' : 'Try it: ' +(s.title || '').replace(/^New [a-z]+: /i, ''), n: Math.min(6, q.length), gen: function () { return q[i++ % q.length](); } }], PV.go); } }); }
       else if (s.type === 'check') checkS = s;
     });
     /* MIXED REVIEW (no game level follows yet): today's skill twice (the case's twin stories), earlier lessons of his grade three times (L.mix, made by rr2stage.js) */
@@ -229,7 +230,7 @@
     '.rds.proved{background:#fff3b0;box-shadow:inset 0 -3px 0 #e6b400}.rds.proved::after{content:" \\2B50";font-size:.8em}' +
     '.rdq{font-size:24px;font-weight:800;color:#2b2b2b;background:#fff;border:3px solid #f1c64a;border-radius:16px;padding:10px 14px;margin:6px 0}.rdq .rdans{display:block;font-size:20px;color:#2e7d32;margin-top:4px}' +
     '.rdtap{font-size:20px;font-weight:700;color:#2c6aad;margin:2px 0 0}.rdans{font-size:21px;font-weight:800;color:#2e7d32;margin:4px 0 0}.rdhook p,.rdhook{font-size:22px;margin:6px 0}' +
-    '.rdone{list-style:none;padding:0;font-size:22px;font-weight:700;color:#2c6aad;min-height:3em}mark.rdhl{background:#ffe08a;border-radius:6px;padding:0 3px}.rdbec{font-size:21px;margin:8px 0;line-height:1.6}.rdbec span{display:inline-block;min-width:80px;border-bottom:3px solid #e6b400;font-weight:700}' +
+    '.rdone{list-style:none;padding:0;font-size:22px;font-weight:700;color:#2c6aad;min-height:3em}mark.rdhl{background:#ffe08a;border-radius:6px;padding:0 3px}mark.rdno{background:#e8e4dc;color:#7a7266;text-decoration:line-through}.rdbec{font-size:21px;margin:8px 0;line-height:1.6}.rdbec span{display:inline-block;min-width:80px;border-bottom:3px solid #e6b400;font-weight:700}' +
     '.rdbook{display:grid;gap:10px;margin:6px 0 10px}.rdleaf{display:grid;grid-template-columns:120px 1fr;gap:10px;align-items:center}.rdleaf img{width:120px;border-radius:10px}.rdleaf .rdpage{font-size:17px;margin:0}' +
     '.rdgap{display:block;height:.6em}.rdline{display:block;margin:2px 0}.rdline.rdh{font-size:1.12em;font-weight:900;color:#1f4f86}.rdline.rdcap{font-size:.85em;font-style:italic;color:#5b5b5b}b.rdb,.rdw.rdb{font-weight:900}' +
     '@media (max-width:700px){.rdpage{font-size:19px;padding:10px 12px;line-height:1.6}.rdleaf{grid-template-columns:80px 1fr}.rdleaf img{width:80px}}';

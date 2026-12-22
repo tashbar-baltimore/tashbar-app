@@ -95,5 +95,5 @@ GRU({
     P(LES, S.C, [LC, LA, LD], 0, 'Shmuli helps Zaidy: <b>' + LC + '</b>'),
     W(RT, 'What is the lesson of Dov\'s story?', ['Avi', LA], ['Eli', 'Eat your lunch fast.'], 0, 'Dov stops lashon hara: <b>' + LA + '</b>', { c: ['Shimon', 'Sit with a pal at lunch.'] })
   ],
-  done: { say: 'I can tell the lesson of a story!', pic: PIC, alt: ALT, made: '', home: 'At home: tell Dov\'s story, and its lesson.' }
+  done: { say: 'I can tell the lesson of a story!', pic: PIC, alt: ALT, made: '', home: 'Tell Dov\'s story, and its lesson.' }
 });

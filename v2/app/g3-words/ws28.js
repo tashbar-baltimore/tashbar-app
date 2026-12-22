@@ -244,8 +244,8 @@ WSU({
 "zle"
 ],
 "notes": [
-"zle: le takes the z.",
-"puz: short u."
+"puz: short u.",
+"zle: le takes the z."
 ],
 "end": "puz | zle: two z's."
 },
@@ -257,8 +257,8 @@ WSU({
 "ple"
 ],
 "notes": [
-"ple: le takes the p.",
-"ma: the a says its name."
+"ma: the a says its name.",
+"ple: le takes the p."
 ],
 "end": "ma | ple: one p."
 },
@@ -270,8 +270,8 @@ WSU({
 "dle"
 ],
 "notes": [
-"dle.",
-"nee: ee is a team, long e."
+"nee: ee is a team, long e.",
+"dle."
 ],
 "end": "nee | dle."
 }
@@ -379,8 +379,8 @@ WSU({
 "ple"
 ],
 "notes": [
-"e, l, p: three back. Cut there.",
-"sim: short i."
+"sim: short i.",
+"e, l, p: three back. Cut there."
 ],
 "end": "sim | ple."
 },
@@ -392,8 +392,8 @@ WSU({
 "tle"
 ],
 "notes": [
-"e, l, t: cut there.",
-"ti: long i."
+"ti: long i.",
+"e, l, t: cut there."
 ],
 "end": "ti | tle: one t."
 }

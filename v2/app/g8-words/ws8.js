@@ -25,7 +25,7 @@ groups: [
 SENT: {
  column: 'Yoni writes a sports ___ in every issue of the paper.', autumn: 'Red leaves fall in the ___.', solemn: 'Yom Kippur is a ___ day.',
  soften: 'Butter will ___ if you leave it out of the fridge.', fasten: 'Please ___ your seat belt.', moisten: 'Use a wet sponge to ___ the stamp.',
- muscle: 'Lifting heavy boxes makes a ___ strong.', malign: 'It is lashon hara to ___ a person with lies.', resign: 'The coach will ___ after this year.'
+ muscle: 'Lifting heavy boxes makes a ___ strong.', malign: 'Never ___ a person with lies.', resign: 'The coach will ___ after this year.'
 },
 CLUE: { column: 'an article that comes in every issue', solemn: 'serious and quiet', moisten: 'to make a little wet', malign: 'to say bad, untrue things about someone', resign: 'to quit a job', muscle: 'a part of the body that moves it' },
 RHY: [ ['bustle', ['muscle', 'hustle'], ['muster', 'mustard']], ['line', ['malign', 'resign'], ['lion', 'resin']] ],

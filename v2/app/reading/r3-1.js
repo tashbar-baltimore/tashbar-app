@@ -111,12 +111,12 @@ RDU({
     P('Where is Hop at the end?', CH[6], ['on the snowman', 'in the house', 'by the door'], 0, 'It says: Hop sits <b>on the snowman\'s face</b>.')
   ],
   check: [
-    P('When is the story?', NS.text, ['a fall day after school', 'a snowy night', 'Shabbos morning'], 0, 'It says: <b>It is a fall day after school.</b>'),
+    P('When is the story?', NS.text, ['a fall day after school', 'a snowy winter night', 'Shabbos morning in shul'], 0, 'It says: <b>It is a fall day after school.</b>'),
     P('Who goes to the park?', NS.text, ['Avi and Zeidy', 'Shmuli and Eli', 'Abba and Dov'], 0, 'It says: <b>Avi and Zeidy go to the park.</b>'),
     P('Where do Avi and Zeidy go?', NS.text, ['to the park', 'to shul', 'to the shop'], 0, 'It says: they go <b>to the park</b>.'),
     P('Where does Zeidy sit?', NS.text, ['on a bench', 'on the grass', 'in the car'], 0, 'It says: <b>Zeidy sits on a bench.</b>'),
     P('Who sits on the bench?', NS.text, ['Zeidy', 'Avi', 'a dog'], 0, 'It says: <b>Zeidy sits on a bench.</b>'),
-    P('What does Avi kick?', NS.text, ['his black and white ball', 'a pile of leaves', 'a stone'], 0, 'It says: Avi kicks <b>his black and white ball</b>.'),
+    P('What does Avi kick?', NS.text, ['his black and white ball', 'a big pile of red leaves', 'a stone'], 0, 'It says: Avi kicks <b>his black and white ball</b>.'),
     P('What does Avi drink?', NS.text, ['chocolate milk', 'water', 'juice'], 0, 'It says: he drinks his <b>chocolate milk</b>.'),
     P('What does Avi see?', NS.text, ['little paw prints', 'a big dog', 'a red kite'], 0, 'It says: he sees <b>little paw prints</b>.'),
     P('Where are the paw prints?', NS.text, ['in the mud', 'on the bench', 'in the snow'], 0, 'It says: paw prints <b>in the mud</b>.'),
