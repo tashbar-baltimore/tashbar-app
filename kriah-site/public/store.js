@@ -14,10 +14,10 @@ const cleanCode = c => String(c||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
 /* history is packed small for saving (the server takes no lists inside lists):
    {ok,ms,code,day,mode} -> "ok,ms,code,day,mode" joined by ";", last 20 only */
 const HKEEP = 20;
-function pack(S){
+function pack(S, keep){ keep = keep == null ? HKEEP : keep;
   const out = Object.assign({}, S, {items:{}});
   Object.keys(S.items||{}).forEach(id=>{ const s=S.items[id];
-    out.items[id] = Object.assign({}, s, {h:(s.h||[]).slice(-HKEEP).map(h=>[h.ok?1:0,h.ms|0,h.code||'',h.day,h.mode||''].join(',')).join(';')}); });
+    out.items[id] = Object.assign({}, s, {h:(keep ? (s.h||[]).slice(-keep) : []).map(h=>[h.ok?1:0,h.ms|0,h.code||'',h.day,h.mode||''].join(',')).join(';')}); });
   return flat(JSON.parse(JSON.stringify(out)));   // drops "undefined", which the server refuses
 }
 /* the server refuses a list inside a list anywhere (THE ONE SYSTEM keeps each skill's tries as [[ok,..],..] in S.sys.r): such a list is
@@ -179,6 +179,7 @@ function CloudStore(F, config){
      2.0 -> here: {kk:'boy',v:1,boy:{id,name,grade},state}      {kk:'saved',v:1,seq,ok,error}
    Only the 2.0 site (or a test page on this computer) may answer; after it answers, every message goes to it alone. */
 const V2_SITES = ['https://tashbar-learning-v2.web.app', 'https://tashbar-learning-v2.firebaseapp.com'];
+const SCHOOL_MAX = 45000;
 const isV2 = o => V2_SITES.includes(o) || /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(String(o));
 function SchoolStore(win){
   const host = win.parent && win.parent !== win ? win.parent : null;
@@ -198,7 +199,9 @@ function SchoolStore(win){
     async signOut(){ send({kk:'exit'}); },
     async boys(){ return boy ? [boy] : []; },
     async getState(bid){ const S = unpack(bid === (boy && boy.id) ? st : null); if(boy && boy.grade && !S.grade) S.grade = boy.grade; return S; },
-    putState(bid, S){ if(!boy || bid !== boy.id) return Promise.resolve(); const P = pack(S), n = ++seq; st = P;
+    putState(bid, S){ if(!boy || bid !== boy.id) return Promise.resolve(); let P = pack(S);
+      for(const k of [10, 5, 2, 0]) if(JSON.stringify(P).length > SCHOOL_MAX) P = pack(S, k);   // the school keeps at most SCHOOL_MAX characters (src/V2Kriyah.js V2K.MAX): his oldest tries go first
+      const n = ++seq; st = P;
       return new Promise((ok, bad) => { const t = setTimeout(() => { delete waits[n]; bad(new Error('no answer from Tashbar Learning 2.0')); }, 10000);
         waits[n] = {ok:() => { clearTimeout(t); ok(); }, no:e => { clearTimeout(t); bad(e); }}; send({kk:'state', seq:n, id:boy.id, S:P}); }); },
     async putSummary(bid, sum){ if(boy && bid === boy.id) send({kk:'summary', id:boy.id, sum:JSON.parse(JSON.stringify(sum || null))}); },

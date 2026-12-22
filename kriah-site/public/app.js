@@ -436,7 +436,7 @@ document.addEventListener('click', e => { const g = e.target.closest('[data-go]'
   if(v==='shield' && window.KriahHeart){ KriahHeart.chooser(K.S, {art:'art/kk-shields.webp', picked:()=>{ save(true); Game.Sound.play('sfx-chest', .6); room(ROOMS.find(x=>x.id==='treasury')); }}); return; }   // HEART: he chooses his shield
   if(v==='calm' && window.KriahHeart){ const on=!KriahHeart.calm(K.S); KriahHeart.setCalm(K.S, on); save(true); g.textContent = on?'Slow and big: on':'Slow and big: off'; return; }   // HEART: one tap for the grown-up
 
-  if(v==='boys'){ Voice.off(); if(RUN&&RUN.stop) RUN.stop(); RUN=null; save(true); boysPage().catch(fail); }
+  if(v==='boys'){ Voice.off(); if(RUN&&RUN.stop) RUN.stop(); RUN=null; save(true); (Store.mode==='school' ? startPage() : boysPage()).catch(fail); }   // in school (inside 2.0) there is one boy: his own kingdom
   else if(v==='signout'){ save(true); Store.signOut(); } });
 function fail(e){ app.innerHTML = `<section class="panel"><h2>Something did not load</h2><p>${esc(e&&e.message||e)}</p><div class="row"><button class="gold" onclick="location.reload()">Try again</button></div></section>`; }
 
