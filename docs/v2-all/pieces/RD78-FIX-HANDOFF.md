@@ -15,3 +15,9 @@ Taken 2026-12-22 13:55 UTC: RD-BUILD-78 quiet since 03:32 and Z-READ since 06:59
 ## How to check
 - `node docs/v2-all/program/mistakes.js -v reading/r7-2`
 - Robot: a runner that launches chromium and calls `require('v2/tests/g2-math-pv.js')(browser)`, env `G2ONLY=reading/r7-2 G2SHOTS=<dir>`.
+
+## DONE 2026-12-22 (all three lessons)
+- r7-2: rebuilt teaching + review musts + re-review should-fixes. Gate 0 found; robot Done at 1366 (3 stars) and 390 with misses (2 stars). Fresh review `docs/v2-gallery/reviews/rd78-fix-2.json`: correctness 5, teaching 4, words 4, feel 4, Ships, no musts.
+- r7-3, r8-1: Ships in `docs/v2-gallery/reviews/rd78-fix.json`; r8-1 step 3 line now "a topic is said in a few words".
+- Open shoulds (not required): r7-2 check leans on similar start/end items; teach step 2 tells the why instead of letting him find it.
+- Waits on: a person's look at 1366 and phone (the 2.0 approver), then approval. Nothing goes live without it.

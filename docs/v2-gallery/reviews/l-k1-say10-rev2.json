@@ -1,0 +1,37 @@
+{
+  "reviewer": "fresh reviewer agent (did not write the lesson)",
+  "date": "2026-12-22",
+  "supersedes": [
+    "l-k1-kcount-rev1.json (say10 only)"
+  ],
+  "unit": "Level K counting unit, g0-math/say10 re-review",
+  "how": "Read say10.js and K.hop, K.give, K.path in kworld.js. Checked both rev1 mustFix lines in the code. K.give: c = start - add, so start 4 puts 4 apples on the blanket first; got = c + add (not 'added'), so the answer 6 counts the total; auto-play also honours start. Looked at 8 screenshots of the robot play (hook, teach1, we2, practice, two check items at 1366; a check item and Done at 390). The robot play has no reteach screen, so the apple reteach is verified from code only.",
+  "lessons": {
+    "g0-math/say10": {
+      "scores": {
+        "feel": 4,
+        "words": 4,
+        "teach": 5,
+        "answers": 5,
+        "pair": 5
+      },
+      "notes": {
+        "feel": "Rock path 1-10 under the treehouse bridge, the duck on a rock, tap each rock to hear its number. Clean at 1366 and 390.",
+        "words": "Both rev1 lines are fixed. The check item now reads 'The duck is on 6. Eli said 6 again first. Count to 9.' It names the duck's rock and what Eli did, and matches the teach line 'I do not say 4 again.' Short, spoken, plain. Small doubts only: 'Eli said 6 again first' never says it was wrong, and 'Hop 1.' in the next-number item could be heard as rock number 1. The Done card has adult lines ('earned (preview)', 'Careful work pays off.') from the shared maker, not this lesson.",
+        "teach": "Count on from 4 and count back from 10, each watch then together. The reteach try now starts at 4 apples ('There are 4 apples. Put more to make 6.', start: s, max 10); the watch also starts at 4, so it practises counting on and the hint 'Put one more. Say the next number.' fits. Not seen on a screenshot.",
+        "answers": "on 2-6 to s+2..3, far 3-5 to 8-10, back 10 to 5-8, next s+1, oops s 3-6 to s+3: all on rocks 1-10. Tapping the duck's own rock gives 'The duck is on s already.' give(6,{start:4}) checks total 6.",
+        "pair": "K-M2 after look5, game K Numbers Count and jump."
+      },
+      "mustFix": [],
+      "suggest": [
+        "Oops line: 'The duck is on 6. Eli said 6 again. That is not right. Count to 9.'",
+        "Next-number line: 'What comes next? Hop one rock.'"
+      ],
+      "pass": true,
+      "fixed_since_rev1": [
+        "Eli oops line now says what the duck is on and what Eli did",
+        "reteach K.give uses start: s and max 10, and give() honours start"
+      ]
+    }
+  }
+}

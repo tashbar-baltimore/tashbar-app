@@ -27,7 +27,7 @@ var CH = [
 ];
 GRU({
   id: 'rd-r5-7', code: 'RDG.L05.07', game: { game: 'word-tower', skill: 'RDG.L05.07' }, shufPicks: true, short: true,
-  grower: { label: 'White stones', slots: 24 },
+  grower: { label: 'White stones', slots: 18 },
   scene: { pic: PIC, alt: ALT },
   skill: 'I can find the message of a story and show how the story teaches it.',
   builds: 'Reading Level 5, Lesson 6: summarize in 5 steps',
@@ -70,7 +70,7 @@ GRU({
     P('Why did they build the arrow?', CH[4], ['so searchers could find them', 'to make a game to play while they waited', 'to keep the rain off'], 0, 'It pointed to their ledge, <b>so searchers could find them</b>.'),
     T(CH[3], ['shared'], 'What did they do with their food? Tap it.', 'They <b>shared</b> their food.'),
     P('Which act shows stop and think?', '', ['They built a stone arrow.', 'Tzvi Hirsch slid after his cap.', 'Rain fell all day long.'], 0, 'A plan: <b>they built a stone arrow</b>.'),
-    T(CH[2], ['run'], 'What did Tzvi Hirsch want to do? Tap it.', 'He wanted to <b>run</b>. Avrumi said to stay.'),
+    T(CH[2], ['run', 'look'], 'What did Tzvi Hirsch want to do? Tap 2.', 'He wanted to <b>run</b> and <b>look</b>. Avrumi said to stay.'),
     P('Which act goes against the message?', '', ['They ran off in the dark.', 'They stayed under the ledge.', 'They built an arrow.'], 0, 'Running off is <b>not</b> stop and think.')
   ],
   L3: [
@@ -90,7 +90,7 @@ GRU({
     P('The message is...', '', ['a lesson we learn from the story', 'what happens first in the story', 'the name of the main boy'], 0, 'The message: <b>a lesson we learn from the story</b>.'),
     So('Does it show the message?', SH, [['They did not run off.', 0], ['The cap was red.', 1], ['They set stones in an arrow.', 0], ['It was a camp hike.', 1]], 'Calm acts <b>show it</b>. Plain facts <b>do not</b>.'),
     P('How did the boys get found?', CH[5], ['A drone saw the arrow.', 'They ran back to camp.', 'Tzvi Hirsch found his cap.'], 0, '<b>A drone saw the arrow.</b>'),
-    P('A boy is lost in a big store. What should he do?', '', ['Stop, stay in one place, and think.', 'Run fast up and down every row.', 'Hide behind a shelf and wait.'], 0, 'The message helps here too: <b>stop, stay, and think</b>.'),
+    P('A boy is lost in a big store. What should he do?', '', ['Stop, stay in one place, and think.', 'Run fast up and down every row.', 'Shout and run out the door.'], 0, 'The message helps here too: <b>stop, stay, and think</b>.'),
     P('How do you find the message?', '', ['Ask: what did they learn?', 'Count the people in it.', 'Read the first line only.'], 0, 'Ask: <b>what did they learn?</b>'),
     T(CH[1], ['Rain'], 'What fell? Tap it.', '<b>Rain</b> fell.'),
     P(WF, 'They stopped and thought, ___ they were found.', ['so', 'but', 'or'], 0, 'Because they thought: <b>so</b>.')
