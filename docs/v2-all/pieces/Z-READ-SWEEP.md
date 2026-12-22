@@ -62,3 +62,23 @@ Shared pattern: some wrong choices are absurd or use absolutes (always, never, r
 | t0050 | MINOR | s9-s11 switch to another skill, s11 has no question; case Q1 reuses the taught allusion; check Q1 copies the demo |
 
 Owner of the Review Room JSON fixes: RD-CORE / RD-FIX (the t pages' reviewers). Z-READ takes them after the 9 engine lessons if no one has.
+
+## Fresh review 12-22 (`docs/v2-gallery/reviews/rd78-zread.json`) and what was fixed
+
+The fresh reviewer scored the 9 at 2e04c1feb: r7-1 ships; 8 "fix first" (wrong answers in r8-3 and r8-5). Fixed the same day:
+- r8-3: "Is this real history?" choices now tell apart a made-up person, the history book, and real people the book says nothing about (two-right gone); hook question rewritten.
+- r8-5: key "tied the last knot"; "Where did the family eat?" shows the line that puts the sukkah in the yard.
+- r8-4: the straps sort shows the story line with the strap.
+- r7-5, r8-1, r8-2, r7-4: every item shows the lines its key needs; check opens with the story.
+- r7-3, r8-1, r8-2: sorts and finds that could be done by looks (-ing phrases, quote marks, phrase vs sentence) now need the text: the play is on screen; themes vs story events; quote meaning instead of quote marks.
+- r7-4: "What is the last step?" (never taught) replaced by "This summary leaves out a big point. Which one?"
+- Pictures: stand-in sefer photos replaced from the library (challah tray, mezuzah on a doorpost, keys, sailboats, gold coins, mezuzah case). r8-1 still waits for map order R78-2.
+- r7-1 should-fix: "sport" no longer offered as a part of transport.
+- **Still open: feel 3 on every lesson** (text and taps on one photo; the bar is 4). That needs drawn scenes the boy acts on, i.e. art orders, not text fixes. **Waits on: a second fresh review of the fixed 9, and scene art.**
+
+## Second fresh review 12-22 (`docs/v2-gallery/reviews/rd78-zread2.json`, at 042bd1277)
+7 of 9 ship (r7-1, r7-4, r7-5, r8-2, r8-3, r8-4, r8-5); every earlier must and wrong answer resolved except the look-alike cards in r7-3 and r8-1. Fixed right after:
+- r7-3: "Tap every stage direction" (a term never taught) is now "Tap what he does, in brackets."; the -ing giveaway is gone (brackets "with a big grin", "with a sigh", "eyes on the floor", "out of breath"; spoken lines "Working on it!", "Running late!", "Waiting for you all day!"); scene picture now the boys at the shelf of chumashim.
+- r8-1: both topic picks write all three choices the same way.
+mistakes 0, robot 4 ok. Shoulds left (listed in the review): r7-4 shortest-right picks, r7-5 sort 2 line not shown, r8-2 I/He cards, r8-3 "real people" for a ship, r8-5 repeated picks.
+**Still open: feel 3 on all 9** (the bar is 4): needs drawn scenes the boy acts on (art orders), not text. **Waits on: a re-check of r7-3 and r8-1, scene art, and a person look.**

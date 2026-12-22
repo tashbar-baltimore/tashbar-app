@@ -16,3 +16,8 @@
 /* the course tips (bends, moguls): high on the slope, never over the bumps he must see */
 .sl-hint.cp-tip{top:30%;font-size:22px;max-width:min(560px,86vw);text-align:center}
 @media (max-width:600px){.sl-hint.cp-tip{top:24%;font-size:19px}}
+/* a new section of the course: its name flashes gold under the HUD */
+#tag.cp-new{color:#ffd45c;font-size:30px;animation:cp-new .5s ease-out 2}
+@keyframes cp-new{50%{transform:scale(1.18)}}
+@media (prefers-reduced-motion:reduce){#tag.cp-new{animation:none}}
+@media (max-width:600px){#tag.cp-new{font-size:24px}}

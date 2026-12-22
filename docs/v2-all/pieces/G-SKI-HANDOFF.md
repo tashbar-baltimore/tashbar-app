@@ -10,6 +10,9 @@ Session: session_015qUdtnG4eSiSG8t8VjUMvu (took over 2026-12-22 06:05 UTC from s
 - **Measure:** per run on the device (`cedarpeak1` `log`, last 12): gates, right, seconds, median answer ms, idle seconds (gaps over 8 s), clean jumps, bounces, banks, FPS; `plays` counts replays. Nothing shown to him.
 - Checks: `node v2/tests/cedar-peak.js` all pass (new: the course bends, mogul rows come and are jumped, 4 sections in a run); `node v2/tests/snowline.js` plays as before (its one FAIL is `ws-bank.js` not current with the Word Study units, not from this change; left for Snowline's owner). Looked at 1366x768 and 390x844 (bend, moguls, tips moved off the bumps on a phone).
 - **Simulated only** (headless SwiftShader): 20 FPS at 1366, 27 at 390. **No Chromebook result yet**; the 45+ FPS target needs a real Chromebook run. GFX-KIT (session_01A6aeydztWpWNa5jWaPmiTk) owns the shared camera / effects kit; when it lands, swap Cedar Peak's sprays and camera bank to it (not a rewrite).
+- **GFX-KIT adopted** (its handoff step 1): with `opt.ski` the world loads `stage/gfx-kit.js`: adaptive quality (world only, key `cedarpeak`, `?q=0|1|2`) and the meter in place of Snowline's own pixel drop; its pooled spray in turns, sparks on a clean jump, fireworks for 3 / 6 / 10 / 15 clean gates in a row (`W.cheer`). The run log keeps the meter report (`gfx`). A new section's name flashes gold under the HUD (no banner over the slope).
+- **Speed, simulated (no GPU here):** 4.8 FPS with the upgrade vs 4.9 FPS for the code before it, same machine, same page: no measurable cost. Chromebook still to do.
+- CHIZUK hookup: `S.right(el, { what })` names what he did by problem kind (`WHAT` in game.js: the number, the worth, the parts, the bigger side), never the number itself.
 - NEXT (exact): (1) a fresh review (another seat) of the 2-3 minute run before/after; (2) Chromebook FPS and pace check; (3) then the old items below (rev2 of 11 and P3/P4, chapter 2, SKI1 art).
 
 

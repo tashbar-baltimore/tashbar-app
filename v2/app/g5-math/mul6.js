@@ -13,7 +13,10 @@
   var PLAN = [30, 30, 62, 98];
   /* THE ROWS SET OUT ON THE FLOOR (fresh review 2: the hall took no part): row 1 is the ones digit's rows of chairs, row 2 the tens digit's
      rows; each block of chairs is set out in the hall when he writes its row, and the total joins them. */
-  var floor = function (a, b, grp) { return function (mi, mv) { var host = document.querySelector('#pvspots'); if (!host) return; var old = host.querySelector('#m6f'); if (old) old.remove();
+  var floor = function (a, b, grp) { return function (mi, mv) { var host = document.querySelector('#pvspots') || document.querySelector('#m6hall');
+    if (!host) { var w = document.querySelector('#w'); if (!w || !w.parentNode) return; host = document.createElement('div'); host.id = 'm6hall';   /* the big moment has no scene: a hall of its own above the sheet */
+      host.style.cssText = 'position:relative;width:min(100%,300px);aspect-ratio:16/9;margin:6px auto;border-radius:14px;overflow:hidden;background:url(' + PIC.scene + ') center/cover'; w.parentNode.insertBefore(host, w); }
+    var old = host.querySelector('#m6f'); if (old) old.remove();
     var o = b % 10, t = b - o, on = !!host.querySelector('.pv-onwork'), bx = on ? [64, 6, 98, 80] : [4, 34, 96, 97], H = bx[3] - bx[1], ht = Math.min(.72, Math.max(.42, t / b)), d = document.createElement('div');
     var blk = function (k, n, top, hh) { var done = mv[k] != null, cur = mi === k;
       return '<div style="position:absolute;left:0;right:0;top:' + top + '%;height:' + hh + '%;border-radius:8px;box-sizing:border-box;border:2px ' + (done ? 'solid #7a4a1c' : 'dashed #fff') + ';' +
@@ -23,7 +26,7 @@
     d.id = 'm6f'; d.style.cssText = 'position:absolute;left:' + bx[0] + '%;top:' + bx[1] + '%;width:' + (bx[2] - bx[0]) + '%;height:' + H + '%;pointer-events:none';
     d.innerHTML = blk(1, t, 0, ht * 84) + blk(0, o, ht * 84 + 2, (1 - ht) * 84) +
       '<div style="position:absolute;left:0;right:0;top:88%;text-align:center"><span style="background:' + (mi >= 2 ? '#e0a040' : 'rgba(0,0,0,.45)') + ';color:#fff;border-radius:8px;padding:1px 6px;font-weight:900;font-size:13px">' +
-      (mi >= 2 ? F(mv[1]) + ' + ' + F(mv[0]) + ' = ?' : b + ' ' + grp + ' in all') + '</span></div>';
+      (mi >= 2 ? F(mv[0]) + ' + ' + F(mv[1]) + ' = ?' : b + ' ' + grp + ' in all') + '</span></div>';
     host.appendChild(d); }; };
   var CHAIR = '/pics/kabc-pic-chair-cut.webp';
   var m2 = function (a, b, say, grp) { return { kind: 'mul2', act: true, on: PLAN, a: a, b: b, n: a * b, onStep: floor(a, b, grp || 'rows'), say: say || 'Multiply ' + F(a) + ' × ' + b + '.', short: F(a) + ' × ' + b,
@@ -32,9 +35,15 @@
   var rows = function (a, b, h, lit) { var o = b % 10, t = b - o, L = function (txt, cls, sg) { return '<div class="mrow ' + (cls || '') + '"><span class="ms">' + (sg || '') + '</span><span class="mn">' + txt + '</span></div>'; };
     return '<div style="text-align:center"><div class="mul2t">' + L(F(a)) + L(String(b), 'mb', '×') + L(h > 0 ? F(a * o) : '', 'mp' + (lit === 1 ? ' cur' : '')) + L(h > 1 ? F(a * t) : '', 'mp' + (lit === 2 ? ' cur' : ''), '+') + L(h > 2 ? F(a * b) : '', 'mt' + (lit === 3 ? ' cur' : '')) + '</div></div>'; };
   var I = {
+    /* Who's right? the 0 that holds the ones place in row 2 (practice changes as it climbs: fresh review 3) */
+    zero: function () { var a = R(1002, 4999), b = two(), o = b % 10, t = b - o, r1 = a * o, r2 = a * t, bad = r1 + a * (t / 10), right = r1 + r2;
+      return { kind: 'who', say: F(a) + ' × ' + b + '. Whose row 2 is right?', show: B(F(a) + ' × ' + b),
+        opts: [{ name: 'Chaim', say: 'Row 2: ' + F(a * t / 10) + '. Total ' + F(bad) + '.', pic: PIC.chaim }, { name: 'Dovid', say: 'Row 2: ' + F(r2) + '. Total ' + F(right) + '.', pic: PIC.dovid }],
+        right: 1, n: 'Dovid', short: F(a) + ' × ' + b + ' who',
+        why: 'Row 2 is ' + F(a) + ' × ' + t + ' = ' + F(r2) + ', with a 0 in the ones place. Chaim wrote ' + F(a) + ' × ' + (t / 10) + '. ' + F(r1) + ' + ' + F(r2) + ' = <b>' + F(right) + '</b>.', pay: 'Dovid kept the 0!' }; },
     two2: function () { var a = R(13, 98), b = two(); return m2(a, b, b + ' rows. ' + a + ' chairs in each row. How many chairs?'); },
-    three: function () { var a = R(102, 999), b = two(); return m2(a, b, b + ' parts of the big hall. ' + F(a) + ' chairs in each part. How many chairs?', 'parts'); },
-    four: function () { var a = R(1002, 4999), b = two(); return m2(a, b, b + ' parts of the stadium. ' + F(a) + ' seats in each part. How many seats?', 'parts'); },
+    three: function () { var a = R(102, 999), b = two(); return m2(a, b, b + ' sections of the big hall. ' + F(a) + ' chairs in each section. How many chairs?', 'sections'); },
+    four: function () { var a = R(1002, 4999), b = two(); return m2(a, b, b + ' sections of the stadium. ' + F(a) + ' seats in each section. How many seats?', 'sections'); },
     /* row 2: what does a times the tens make? */
     row2: function () { var a = R(102, 999), t = R(2, 9), v = a * t * 10, right = F(v);
       return G4.shuf({ kind: 'pick', say: 'Row 2 of ' + F(a) + ' × ' + t + R(1, 9) + '. It is ' + F(a) + ' × ' + t + '0. What does it make?', show: B(F(a) + ' × ' + t + '0'), opts: G4.tens3(v, F), right: 0, n: right, short: F(a) + ' × ' + t + '0',
@@ -47,7 +56,7 @@
   var LEVELS = [
     { name: 'Level 1: 2 digits by 2 digits', n: 4, gen: function (k) { return [I.two2, I.row2, I.two2, I.two2][k](); } },
     { name: 'Level 2: 3 digits by 2 digits', n: 4, gen: function (k) { return [I.three, I.est, I.three, I.three][k](); } },
-    { name: 'Level 3: 4 digits by 2 digits', n: 4, gen: function (k) { return [I.four, I.row2, I.four, I.est][k](); } }
+    { name: 'Level 3: 4 digits by 2 digits', n: 4, gen: function (k) { return [I.four, I.zero, I.four, I.est][k](); } }
   ];
   var checkSet = function () { return [I.three(), I.est(), I.two2(), I.row2(), I.four(), I.three()]; };
   var S = [], box = { stars: 1 };
@@ -91,7 +100,7 @@
   var ORD = [['The shul hall', 24, 36, 'rows'], ['The yeshiva gym', 18, 125, 'rows'], ['The big tent', 32, 215, 'rows'], ['The convention hall', 45, 128, 'rows'], ['The stadium', 26, 1250, 'sections']], oi = 0;
   S.push({ id: 'big', sec: 'build', label: 'Set up the halls', run: function bigRun(sc) {
     var o = ORD[oi], a = o[2], b = o[1]; window.__big = { ask: true }; STAGE.item();
-    var it = m2(a, b, o[0] + ': ' + b + ' ' + o[3] + ' of ' + F(a) + '.'); it.pay = F(a * b) + ' seats!';
+    var it = m2(a, b, o[0] + ': ' + b + ' ' + o[3] + ' of ' + F(a) + '.', o[3]); it.pay = F(a * b) + ' seats!';
     PV.ask(sc, it, 'learn', function (ok) { if (!ok) { bigRun(sc); return; } PV.log.product.push({ who: o[0], slip: F(a) + ' × ' + b + ' = ' + F(a * b) }); oi++; if (oi < ORD.length) bigRun(sc); else PV.go(); },
       G4.bigHead(PIC.scene, PIC.alt, 'Five halls for the siyum. Count every seat.'));
   } });
