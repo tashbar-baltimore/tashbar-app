@@ -5,6 +5,7 @@
    2. The page: builds v2/, plays the opening and one run at 1366x768 (two misses of the SAME mistake: the miss card shows the place chart,
       the second brings "Let us learn it again"), to the end card; then 4 gates at 390x844. No page errors; the page never holds the key;
       nothing wider than the screen. SHOTS=<dir> saves pictures of each screen.
+   3. The course (MONDAY 2026-12-22): in the run the course bends, mogul rows come and a jump clears them, and the section changes.
    Run alone: node v2/tests/cedar-peak.js. Returns { fails, oks }. */
 const path = require('path'), fs = require('fs'), cp = require('child_process');
 const R = path.join(__dirname, '..', '..'), D = path.join(R, 'v2', 'app', 'games', 'cedar-peak');
@@ -57,7 +58,9 @@ module.exports = async function (browser) {
       await pg.waitForTimeout(1200); await shot('story');
       await pg.click('.gk-skip').catch(() => {});
       await pg.waitForFunction(() => window.__peak.state().R, null, { timeout: 15000 });
-      await pg.evaluate(() => window.__peak.W.speed(40));
+      await pg.evaluate(() => { window.__peak.W.speed(40); const rec = window.__cpRec = { bend: 0, mog: 0, secs: {}, jump: 0 };
+        setInterval(() => { const W = window.__peak.W, s = window.__peak.state(); rec.bend = Math.max(rec.bend, Math.abs(W.bendNow())); const m = W.moguls(); rec.mog = Math.max(rec.mog, m.length);
+          if (m.some(d => d > 1 && d < 8) && W.jump()) rec.jump++; if (s.R && s.R.sec != null) rec.secs[s.R.sec] = 1; }, 100); });
       let made = {}, missed = 0, again = false, sawChart = false;
       for (let g = 0; g < gates; g++) {
         await pg.waitForFunction(() => { const s = window.__peak.state(); return !s.R || (s.armed && window.__peak.W.gatesUp()); }, null, { timeout: 60000 });
@@ -78,6 +81,9 @@ module.exports = async function (browser) {
         } else { await pg.keyboard.press(String(lane + 1)); await pg.waitForFunction(q => !window.__peak.state().R || window.__peak.state().seq !== q, seq0, { timeout: 30000 }); }
       }
       if (gates > 10) {
+        const rec = await pg.evaluate(() => window.__cpRec);   /* MONDAY section 2: the course bends, mogul rows come, he jumps them, the ground changes */
+        if (rec.bend < 3) out.fails.push(tag + ': the course never bent (' + rec.bend.toFixed(1) + ')'); else if (!rec.mog || !rec.jump) out.fails.push(tag + ': no mogul rows to jump');
+        else if (Object.keys(rec.secs).length < 3) out.fails.push(tag + ': the course changed ' + Object.keys(rec.secs).length + ' times in a run'); else out.oks.push(tag + ': the course bends, mogul rows come and he jumps them, ' + Object.keys(rec.secs).length + ' sections in a run');
         if (!sawChart) out.fails.push(tag + ': a miss shows no place chart'); else out.oks.push(tag + ': a miss names the mistake and shows the place chart');
         if (!again) out.fails.push(tag + ': the same mistake twice did not bring "Let us learn it again"'); else out.oks.push(tag + ': the same mistake twice brings "Let us learn it again"');
         await pg.waitForFunction(() => !window.__peak.state().R && document.querySelector('.gk-pay, .sl-end'), null, { timeout: 90000 }).catch(() => out.fails.push(tag + ': the run never ended'));
