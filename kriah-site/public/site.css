@@ -1204,3 +1204,24 @@ body:has(#app > .panel.kkquest) > header{display:none}
 .smtab td{border-bottom:1px solid #eee3cc;padding:5px 6px;vertical-align:top}.smtab tr.gap td{background:#fdeee8}.smtab tr.now td{background:#fff6d6}.smtab tr.ok td:nth-child(4){color:#2f7a2f;font-weight:700}
 .smtab .hx{font:700 20px 'Frank Ruhl Libre','David Libre',serif}.skillmap details{margin:6px 0}.skillmap summary{cursor:pointer;font-weight:700}
 @media (max-width:600px){.smtab{font-size:12.5px}.smtab th:nth-child(2),.smtab td:nth-child(2){display:none}}
+/* SHIP 12-22 (HoS 12-22: "fixed adult scoring buttons"): Right and Not yet never move. They sit in fixed middle columns of the grown-up's
+   strip; what he should say fills the side before them and the look-alike buttons ("Said ...") the side after, so a longer line or more
+   look-alikes can never push them. Bottom-aligned, so a second line above them does not lift them. tests/play-proof.js measures them. */
+.kkfront.inroom .qadult:has(>.qbtns>.qok){display:grid;grid-template-columns:1fr auto 1fr;align-items:end;justify-content:stretch}
+.kkfront.inroom .qadult:has(>.qbtns>.qok)>.qwhat{grid-column:1;justify-self:end;text-align:right}
+.kkfront.inroom .qadult:has(>.qbtns>.qok)>.qbtns{grid-column:2}
+.kkfront.inroom .qadult:has(>.qbtns>.qok)>:not(.qwhat):not(.qbtns){grid-column:3;justify-self:start}
+.kkfront.inroom .qadult:has(>.qbtns>.qok)>.qpraise,.kkfront.inroom .qadult:has(>.qbtns>.qok)>.qhome{grid-column:1/-1;justify-self:center}
+.place .pq-adult{display:grid;grid-template-columns:1fr auto auto 1fr;align-items:end;column-gap:10px}
+.place .pq-adult .answers{display:contents}
+.place .pq-adult .should{grid-column:1;justify-self:end;text-align:right;align-self:center}
+.place .pq-adult .answers>.qok{grid-column:2;grid-row:1}.place .pq-adult .answers>.qno{grid-column:3;grid-row:1}
+.place .pq-adult .pq-tw{grid-column:4;grid-row:1;display:flex;gap:8px;flex-wrap:wrap;justify-self:start}
+.place .pq-adult .row{grid-column:1/-1}.place .pq-adult .row:not(:has(button:not([hidden]))){display:none}
+@media (max-width:760px){
+ .kkfront.inroom .qadult:has(>.qbtns>.qok){grid-template-columns:1fr auto auto}
+ .kkfront.inroom .qadult:has(>.qbtns>.qok)>.qwhat{justify-self:start;text-align:left}
+ .place .pq-adult{grid-template-columns:auto auto 1fr}
+ .place .pq-adult .should{grid-column:1/-1;grid-row:1;justify-self:start;text-align:left}
+ .place .pq-adult .answers>.qok{grid-column:1;grid-row:2}.place .pq-adult .answers>.qno{grid-column:2;grid-row:2}.place .pq-adult .pq-tw{grid-column:3;grid-row:2}}
+.place .pq-adult .answers>.qok,.place .pq-adult .answers>.qno{min-height:64px}
