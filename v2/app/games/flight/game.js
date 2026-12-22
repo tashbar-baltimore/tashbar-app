@@ -42,11 +42,15 @@ const PAYALT = { [PIC.plane]: 'Zeidy points to the sky beside the small red plan
 /* Zeidy on the radio after a right turn (G-FLIGHT 12-22, MONDAY humor): warm, short, never about a miss; the storm and the night have their own */
 const RADIO = {
   c1: ['The chairs landed! Nobody sits on hay tonight.', 'Bubby’s kugel is safe. Phew!', 'That crate came down softer than a pillow.', 'The cows looked up, then kept chewing.',
-    'Shmuli caught the rope. What a team!', 'Right where I asked. That is flying!', 'Eli says the plane needs a name.', 'The grape juice made it. Not one drop spilled!'],
+    'Shmuli caught the rope. What a team!', 'Right where I asked. That is flying!', 'Eli says the plane needs a name.', 'The grape juice made it. Not one drop spilled!',
+    'The rooster crowed three times. He liked that one.', 'Bubby says next time, bring the soup down too.', 'A goat tried to eat the rope. Shmuli won.'],
   c2: ['Smooth landing! My hat stayed on this time.', 'The cows did not even wake up.', 'Eli clapped. Then he hid behind the wheel.', 'The tables will fit in that field.',
-    'Shmuli says that was the best landing yet.', 'The goats moved over. Very polite goats.', 'My plane likes that field. So do I.'],
-  storm: ['Good! The clouds are over the hill!', 'Keep going! The rain is almost here!', 'That one is in. Hold on tight!', 'The wind is strong. You are stronger!'],
-  night: ['The lanterns brought you in!', 'A quiet landing. The neighbors are sleeping.', 'I can hear the music from the barn!', 'Not even the owl heard that one.']
+    'Shmuli says that was the best landing yet.', 'The goats moved over. Very polite goats.', 'My plane likes that field. So do I.',
+    'A hen ran to the barn. She will tell everyone.', 'I sat on my lunch. Flat sandwich today.', 'The scarecrow did not even move. Brave scarecrow.'],
+  c3: ['Four sides, four corners. Shmuli counted twice!', 'A hen ran to the barn. She will tell everyone.', 'The cows walked over to see. Nosy cows.',
+    'I sat on my lunch. Flat sandwich today.', 'Square corners, just like my carpenter square!', 'Smooth landing! My hat stayed on this time.', 'The goats moved over. Very polite goats.'],
+  storm: ['Good! The clouds are over the hill!', 'Keep going! The rain is almost here!', 'That one is in. Hold on tight!', 'My hat flew off. It lives in town now.', 'Eli is holding the map. And his breakfast.'],
+  night: ['The lanterns brought you in!', 'A quiet landing. The neighbors are sleeping.', 'I can hear the music from the barn!', 'Not even the owl heard that one.', 'Shmuli says I snore louder than the engine.']
 };
 const LINE = {   /* Zeidy at the start of each level (said, and shown on the card) */
   G1: 'Find the red flare. Across first, then up.',
