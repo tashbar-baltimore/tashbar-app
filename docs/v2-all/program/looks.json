@@ -5590,6 +5590,186 @@
    "teaching": "pass",
    "date": "2026-12-22T19:31Z",
    "note": "REV-RD34 (rev-rd34-1.json): every answer worked from its page; robot play at 86e3eea48 1366 all right + 390 with misses, FAILS 0; Claude look, not a person look; link builds an older commit until the board refreshes; pictures 3 until order RD34 is placed"
+  },
+  {
+   "lesson": "reading/t0007",
+   "commit": "530f44bfc",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/reading/t0007.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01BjE2DdCNdE5tUAN1p9Ny6u",
+   "builder": "RD-CORE (rr2stage.js) / WS1-CONNEC",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T20:08Z",
+   "note": "REV-RDT68: robot both sizes Done (28/28 base, fixed pages replayed); looked at 1366 and 390 on local build; rev-rdt68-1.json"
+  },
+  {
+   "lesson": "reading/t0020",
+   "commit": "530f44bfc",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/reading/t0020.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01BjE2DdCNdE5tUAN1p9Ny6u",
+   "builder": "RD-CORE (rr2stage.js) / WS1-CONNEC",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T20:08Z",
+   "note": "REV-RDT68: robot both sizes Done (28/28 base, fixed pages replayed); looked at 1366 and 390 on local build; rev-rdt68-1.json"
+  },
+  {
+   "lesson": "reading/t0027",
+   "commit": "530f44bfc",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/reading/t0027.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01BjE2DdCNdE5tUAN1p9Ny6u",
+   "builder": "RD-CORE (rr2stage.js) / WS1-CONNEC",
+   "scores": {
+    "feel": 5,
+    "words": 4,
+    "teach": 4,
+    "thinks": 5
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T20:08Z",
+   "note": "REV-RDT68: robot both sizes Done (28/28 base, fixed pages replayed); looked at 1366 and 390 on local build; rev-rdt68-1.json"
+  },
+  {
+   "lesson": "reading/t0034",
+   "commit": "530f44bfc",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/reading/t0034.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01BjE2DdCNdE5tUAN1p9Ny6u",
+   "builder": "RD-CORE (rr2stage.js) / WS1-CONNEC",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T20:08Z",
+   "note": "REV-RDT68: robot both sizes Done (28/28 base, fixed pages replayed); looked at 1366 and 390 on local build; rev-rdt68-1.json"
+  },
+  {
+   "lesson": "reading/t0041",
+   "commit": "530f44bfc",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/reading/t0041.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01BjE2DdCNdE5tUAN1p9Ny6u",
+   "builder": "RD-CORE (rr2stage.js) / WS1-CONNEC",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 5,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T20:08Z",
+   "note": "REV-RDT68: robot both sizes Done (28/28 base, fixed pages replayed); looked at 1366 and 390 on local build; rev-rdt68-1.json"
+  },
+  {
+   "lesson": "reading/t0048",
+   "commit": "530f44bfc",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/reading/t0048.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01BjE2DdCNdE5tUAN1p9Ny6u",
+   "builder": "RD-CORE (rr2stage.js) / WS1-CONNEC",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T20:08Z",
+   "note": "REV-RDT68: robot both sizes Done (28/28 base, fixed pages replayed); looked at 1366 and 390 on local build; rev-rdt68-1.json"
+  },
+  {
+   "lesson": "reading/t0008",
+   "commit": "530f44bfc",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/reading/t0008.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01BjE2DdCNdE5tUAN1p9Ny6u",
+   "builder": "RD-CORE (rr2stage.js) / WS1-CONNEC",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 5,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T20:08Z",
+   "note": "REV-RDT68: robot both sizes Done (28/28 base, fixed pages replayed); looked at 1366 and 390 on local build; rev-rdt68-1.json"
+  },
+  {
+   "lesson": "reading/t0029",
+   "commit": "530f44bfc",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/reading/t0029.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01BjE2DdCNdE5tUAN1p9Ny6u",
+   "builder": "RD-CORE (rr2stage.js) / WS1-CONNEC",
+   "scores": {
+    "feel": 5,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T20:08Z",
+   "note": "REV-RDT68: robot both sizes Done (28/28 base, fixed pages replayed); looked at 1366 and 390 on local build; rev-rdt68-1.json"
+  },
+  {
+   "lesson": "reading/t0043",
+   "commit": "530f44bfc",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/reading/t0043.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01BjE2DdCNdE5tUAN1p9Ny6u",
+   "builder": "RD-CORE (rr2stage.js) / WS1-CONNEC",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 5,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T20:08Z",
+   "note": "REV-RDT68: robot both sizes Done (28/28 base, fixed pages replayed); looked at 1366 and 390 on local build; rev-rdt68-1.json"
   }
  ]
 }
