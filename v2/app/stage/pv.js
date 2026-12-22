@@ -968,7 +968,7 @@
         if (it.mode === 'shade') h += '<div class="fldot" style="left:' + fpos(it.a) + '%"></div>';
         if (it.home) h += '<span class="flend l">' + it.home[0] + '</span><span class="flend r">' + it.home[1] + '</span>';
         $('#fl').innerHTML = h;
-        if (!quiet) $('#rl').innerHTML = it.mode === 'place' ? 'Count the jumps. Tap the mark.' : (n ? n + (n === 1 ? ' jump: ' : ' jumps: ') + n + '/' + it.d : 'Shade each jump from 0 to the dot.');
+        if (!quiet) $('#rl').innerHTML = it.mode === 'place' ? 'Count the jumps. Tap the mark.' : (n ? n + (n === 1 ? ' jump' : ' jumps') + (it.noFrac ? '' : ': ' + n + '/' + it.d) : 'Shade each jump from 0 to the dot.');
         $$('#fl [data-fs]').forEach(function (b) { b.onclick = function () { var k = +b.dataset.fs; fsh[k] = !fsh[k]; STAGE.tone([[500 + k * 40, .03, .05, 'sine']]); drawF(); }; });
         $$('#fl [data-fm]').forEach(function (b) { b.onclick = function () { var v = +b.dataset.fm; it.res = v === it.a ? '' : 'That mark is ' + v + '/' + it.d + '. We need ' + it.a + '/' + it.d + '.'; b.classList.add('pick'); finish(v === it.a, v, b, it.why); }; });
       };
