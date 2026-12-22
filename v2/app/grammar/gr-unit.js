@@ -59,7 +59,7 @@
     return function (k) { if (k === undefined) return (bA || bP)();   /* the mixed review: today's skill, as an act when there is one */
       return (at[k % n] && bP ? bP : bA || bP)(); }; };
   /* the sentence wall grows in the scene: two rows of bricks along the bottom of the story picture, one for each first-try right answer */
-  var WALL = { pieces: ['/pics/m2-cut-brick.webp'], size: 9, n: 24, at: (function () { var a = []; for (var i = 0; i < 24; i++) a.push([4.6 + (i % 12) * 8.25, 94 - Math.floor(i / 12) * 7, 0]); return a; })() };
+  var WALL = { pieces: ['/pics/m2-cut-brick.webp'], size: 6.5, n: 24, at: (function () { var a = []; for (var i = 0; i < 24; i++) a.push([19.2 + (i % 12) * 5.6 + (i >= 12 ? 2.8 : 0), 96 - Math.floor(i / 12) * 4.6, 0]); return a; })() };   /* a low wall, bottom middle, the top row set off by half a brick */
 
   window.GRU = function (C) {
     /* C.alt = { 'Eli and Shmuli sold plums.': ['Shmuli and Eli sold plums.'] }: other right orders for a built sentence */
@@ -129,6 +129,10 @@
         '<div class="home">🏠 <b>At home:</b> ' + C.done.home + '</div>');
       window.__pv.done = true;
     } });
+    /* the words are the task here: on a wide screen the task gets the wider column (sort bins and Check stay on the screen at 1366 x 768);
+       on a phone the scene is a smaller picture above the task, so the words and Check fit without much scrolling */
+    if (SC.pic) document.head.insertAdjacentHTML('beforeend', '<style>.pv-sc .pv-scwrap{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)}.pv-sc .fagrid{gap:8px;margin:8px auto}.pv-sc .facard{font-size:21px;padding:10px 13px}' +
+      '@media (max-width:999px),(orientation:portrait){.pv-sc .pv-scwrap{grid-template-columns:1fr}.pv-sc .pv-scene{width:min(100%,58vw,330px);justify-self:center}}</style>');
     window.addEventListener('DOMContentLoaded', function () { PV.run({ id: C.id, shufPicks: C.shufPicks !== false, /* MONDAY 2026-12-22: every grammar lesson shuffles its choices (MISTAKES 3c in 40 lessons); a unit sets shufPicks: false to keep an order */ skill: C.skill, builds: C.builds, game: C.game, grower: C.grower || { label: 'Sentence wall', slots: 40 }, scene: SC.pic ? SC : undefined, look: C.look, photos: C.photos || [], guide: C.guide, screens: S }); });
   };
 })();
