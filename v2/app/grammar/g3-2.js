@@ -45,10 +45,10 @@ GRU({
   L1: [
     So('Sort: does it tell or ask?', TQ, [['the cake is in the oven', 0], ['is the cake in the oven', 1], ['when will Zeidy come', 1], ['he will come at four', 0]], 'Questions: <b>is the cake in the oven, when will Zeidy come</b>.'),
     So('Sort: does it tell or ask?', TQ, [['can Hop jump', 1], ['the bunny can jump high', 0], ['who spilled the flour', 1], ['my brother knows who spilled it', 0]], '<b>My brother knows who spilled it</b> tells what he knows. It is a statement.'),
-    P('Which end mark does it need?', 'Eli says calmly: <b>Why is the cake so flat___</b>', EM, 1, 'It asks why. It needs a question mark.'),
-    P('Which end mark does it need?', 'Abba says calmly: <b>Shmuli wonders why the cake fell___</b>', EM, 0, 'It tells what Shmuli wonders. It is a statement. It needs a period.'),
-    P('Which end mark does it need?', 'Eli says calmly: <b>Did Abba wash the bowl___</b>', EM, 1, 'It asks about Abba. It needs a question mark.'),
-    P('Which end mark does it need?', 'Shmuli shouts: <b>Oh no, the cake is flat___</b>', EM, 2, 'Oh no shows a strong feeling, and Shmuli shouts. It needs an exclamation mark.', { hint: 'Does it ask or tell? Is he calm, or does he shout?' }),
+    P('Which end mark does it need?', 'Eli says calmly: <b>Why is the cake so <span style="white-space:nowrap">flat___</span></b>', EM, 1, 'It asks why. It needs a question mark.'),
+    P('Which end mark does it need?', 'Abba says calmly: <b>Shmuli wonders why the cake <span style="white-space:nowrap">fell___</span></b>', EM, 0, 'It tells what Shmuli wonders. It is a statement. It needs a period.'),
+    P('Which end mark does it need?', 'Eli says calmly: <b>Did Abba wash the <span style="white-space:nowrap">bowl___</span></b>', EM, 1, 'It asks about Abba. It needs a question mark.'),
+    P('Which end mark does it need?', 'Shmuli shouts: <b>Oh no, the cake is <span style="white-space:nowrap">flat___</span></b>', EM, 2, 'Oh no shows a strong feeling, and Shmuli shouts. It needs an exclamation mark.', { hint: 'Does it ask or tell? Is he calm, or does he shout?' }),
     W('Which end mark? Who\'s right?', sh('Eli asked where Hop was'), ['Chaim', 'A question mark. It has the word where.'], ['Naftali', 'A period. It tells what Eli asked.'], 1, 'It tells what Eli did. It is a statement, so it ends with a period.', { c: ['Avi', 'No mark. It is a fragment with no subject.'] })
   ],
   L2: [
@@ -90,8 +90,8 @@ GRU({
   ],
   check: [
     So('Sort: does it tell or ask?', TQ, [['the cake is ready', 0], ['is the cake ready', 1], ['where is the frosting', 1], ['my cousin knows where it is', 0]], '<b>My cousin knows where it is</b> tells. It is a statement.'),
-    P('Which end mark does it need?', 'Eli says calmly: <b>How many eggs do we need___</b>', EM, 1, 'It asks how many. It needs a question mark.'),
-    P('Which end mark does it need?', 'Abba says calmly: <b>Eli asked how many eggs we need___</b>', EM, 0, 'It tells what Eli asked. It needs a period.'),
+    P('Which end mark does it need?', 'Eli says calmly: <b>How many eggs do we <span style="white-space:nowrap">need___</span></b>', EM, 1, 'It asks how many. It needs a question mark.'),
+    P('Which end mark does it need?', 'Abba says calmly: <b>Eli asked how many eggs we <span style="white-space:nowrap">need___</span></b>', EM, 0, 'It tells what Eli asked. It needs a period.'),
     P('Which question matches?', sh('The bunny is sorry.'), ['The bunny is sorry?', 'Is the bunny sorry?', 'Sorry is the bunny?'], 1, 'Move <b>is</b> to the front: <b>Is the bunny sorry?</b>'),
     B('Can Zeidy taste it?', Q, 'Move <b>can</b> to the front. End with a question mark.', ['.'], { show: st('Zeidy can taste it.') }),
     B('Is the cake flat?', Q, 'Move <b>is</b> to the front. End with a question mark.', ['.'], { show: st('The cake is flat.') }),

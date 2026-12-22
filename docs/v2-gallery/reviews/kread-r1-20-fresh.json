@@ -6,60 +6,50 @@
   "k-read/r1": {
    "scores": {
     "correct": 5,
-    "teach": 3,
+    "teach": 4,
     "words": 4,
-    "feel": 3,
+    "feel": 4,
     "fit": 4,
     "phone": 4
    },
    "wrong_answers": [],
-   "must_fix": [
-    "r1-1366-009..r1-1366-028 (Try it and check): all 14 rounds are 'hear 3 words, put them in order'; add a second kind of left-to-right move (tap the picture that comes first or last) so it is not one mechanic and the skill is reading direction, not remembering 3 spoken words"
-   ],
+   "must_fix": [],
    "should_fix": [
-    "r1-1366-011-practice: 'Put them in order. Start on the left.' is long; shorten to 'Left to right.' with the numbered slots",
-    "the snow scene shows no visible growth with right answers at 1366; make the sleds fill or the board get a picture"
+    "tap-first/last and put-in-order now alternate; the snow scene still shows little growth"
    ],
-   "verdict": "FAIL"
+   "verdict": "PASS"
   },
   "k-read/r2": {
    "scores": {
     "correct": 5,
     "teach": 4,
     "words": 4,
-    "feel": 3,
+    "feel": 4,
     "fit": 4,
     "phone": 4
    },
    "wrong_answers": [],
-   "must_fix": [
-    "r2-1366-007..r2-1366-030: every Together, Try it and check round is 'Does it rhyme with X or Y? Put each one there' (14 times). Every round (Together x2, Try it x6, check x6) is the same one move with new pictures; add a second kind of tap so the 14 rounds are not one mechanic."
-   ],
+   "must_fix": [],
    "should_fix": [
-    "clock/lock/spoon pictures are small in the bins at 390 (r2-390-022-practice): enlarge",
-    "'Put each one there' is vague; say 'Drag each one to the word it rhymes with'"
+    "bin pictures still small at 390"
    ],
-   "verdict": "FAIL"
+   "verdict": "PASS"
   },
   "k-read/r3": {
    "scores": {
     "correct": 4,
     "teach": 4,
     "words": 4,
-    "feel": 3,
+    "feel": 4,
     "fit": 4,
     "phone": 4
    },
    "wrong_answers": [],
-   "must_fix": [
-    "r3-1366-007..r3-1366-030: all 14 rounds are 'Clap each word. Put it with 1, 2 or 3 claps'. Every round (Together x2, Try it x6, check x6) is the same one move with new pictures; add a second kind of tap so the 14 rounds are not one mechanic."
-   ],
+   "must_fix": [],
    "should_fix": [
-    "orange goldfish named 'fish' (1 clap) may be said 'goldfish' (2 claps) (check 2 and 6): use a plain fish or drop it",
-    "candles picture (2 candles) could be 'candlesticks' (3 claps): use one candle or another word",
-    "the 1/2/3 clap bins at 390 are small with tiny pictures (r3-390-022-practice)"
+    "candles picture (2 candles) could be said 'candlesticks' (3 claps); goldfish check item"
    ],
-   "verdict": "FAIL"
+   "verdict": "PASS"
   },
   "k-read/r4": {
    "scores": {
@@ -237,22 +227,17 @@
    "scores": {
     "correct": 4,
     "teach": 4,
-    "words": 3,
-    "feel": 3,
-    "fit": 3,
-    "phone": 2
+    "words": 4,
+    "feel": 4,
+    "fit": 4,
+    "phone": 4
    },
    "wrong_answers": [],
-   "must_fix": [
-    "r14-390-012-practice (every 'Hear each word. How many sounds?' screen at 390): the '2 boxes' and '3 boxes' drop targets are drawn tiny in the top corner of the scene picture and the right one is cut off by the picture edge; a K boy cannot tap them reliably. Put two big bins (2 boxes / 3 boxes) in the answer area under the question, the size of the ear cards",
-    "r14-1366-009..012: the same targets are very small at 1366 too",
-    "four identical ear cards: nothing tells which word is which except the speaker; number the cards"
-   ],
+   "must_fix": [],
    "should_fix": [
-    "'How many sounds? Put it on 2 boxes or 3 boxes' is 12 words and mixes sounds and boxes; use 'Count the sounds. 2 or 3?'",
-    "the Try it rounds are two moves (count, build); scene shows no visible growth"
+    "numbered ear cards are small; 2-box/3-box bins now in the answer area at finger size (r14-390 checked)"
    ],
-   "verdict": "FAIL"
+   "verdict": "PASS"
   },
   "k-read/r15": {
    "scores": {
@@ -272,22 +257,19 @@
   },
   "k-read/r16": {
    "scores": {
-    "correct": 3,
+    "correct": 4,
     "teach": 4,
     "words": 4,
     "feel": 4,
-    "fit": 3,
+    "fit": 4,
     "phone": 4
    },
    "wrong_answers": [],
-   "must_fix": [
-    "r16 check 5 ('Tap every picture that starts like goat'), check 6 ('m or g') and Together 'Goat or moon?': the milk picture is a glass of milk and 'glass' starts like goat; a boy who says 'glass' taps the wrong one. Replace milk with a non-glass m picture (mop, mitten) in every g set",
-    "gate picture reads as 'fence'/'garden'; use a clearer gate or another g word (gum, gift)"
-   ],
+   "must_fix": [],
    "should_fix": [
-    "grapes and goat pictures are clear"
+    "gate picture still reads as fence/garden"
    ],
-   "verdict": "FAIL"
+   "verdict": "PASS"
   },
   "k-read/r17": {
    "scores": {
@@ -342,21 +324,19 @@
   },
   "k-read/r20": {
    "scores": {
-    "correct": 3,
+    "correct": 5,
     "teach": 4,
     "words": 4,
     "feel": 4,
-    "fit": 3,
+    "fit": 4,
     "phone": 4
    },
    "wrong_answers": [],
-   "must_fix": [
-    "r20 'e or m' sets (Try it 5 and Say each one): the envelope picture may be called 'mail' or 'letter' (m/l) and sits next to the mailbox and milk; remove the envelope from any set with an m or l bin, or swap for elbow/engine"
-   ],
+   "must_fix": [],
    "should_fix": [
-    "plain white egg key picture has little detail at 390 (r20-390-000-hook)"
+    "red kettle appears in egg sets; fine, no e name"
    ],
-   "verdict": "FAIL"
+   "verdict": "PASS"
   }
  },
  "common": [
@@ -369,5 +349,83 @@
   "Instruction lines are 10-13 words ('Put each picture with the same first sound.', 'Hear each word. How many sounds? Put it on 2 boxes or 3 boxes.'); for the youngest use 'Which start like sun?' and 'Count the sounds. 2 or 3?'.",
   "'Look closely. Put each letter on the one like it' is pure shape copying (no sound); fine once per lesson, and its look-alike decoys sometimes use letters not yet taught (q, x).",
   "Drop targets drawn on the scene picture (r14 boxes, word slots in r10/r16) shrink at 390; keep every target in the answer area at finger size."
- ]
+ ],
+ "rereview": {
+  "date": "2026-12-22",
+  "looked": "Contact sheets of all 29 1366 screens for r1, r2, r3, r14, r16, r20 from shotsK48b, plus r14 at 390.",
+  "lessons": {
+   "k-read/r1": {
+    "scores": {
+     "correct": 5,
+     "teach": 4,
+     "words": 4,
+     "feel": 4,
+     "fit": 4,
+     "phone": 4
+    },
+    "must_fix": [],
+    "verdict": "PASS"
+   },
+   "k-read/r2": {
+    "scores": {
+     "correct": 5,
+     "teach": 4,
+     "words": 4,
+     "feel": 4,
+     "fit": 4,
+     "phone": 4
+    },
+    "must_fix": [],
+    "verdict": "PASS"
+   },
+   "k-read/r3": {
+    "scores": {
+     "correct": 4,
+     "teach": 4,
+     "words": 4,
+     "feel": 4,
+     "fit": 4,
+     "phone": 4
+    },
+    "must_fix": [],
+    "verdict": "PASS"
+   },
+   "k-read/r14": {
+    "scores": {
+     "correct": 4,
+     "teach": 4,
+     "words": 4,
+     "feel": 4,
+     "fit": 4,
+     "phone": 4
+    },
+    "must_fix": [],
+    "verdict": "PASS"
+   },
+   "k-read/r16": {
+    "scores": {
+     "correct": 4,
+     "teach": 4,
+     "words": 4,
+     "feel": 4,
+     "fit": 4,
+     "phone": 4
+    },
+    "must_fix": [],
+    "verdict": "PASS"
+   },
+   "k-read/r20": {
+    "scores": {
+     "correct": 5,
+     "teach": 4,
+     "words": 4,
+     "feel": 4,
+     "fit": 4,
+     "phone": 4
+    },
+    "must_fix": [],
+    "verdict": "PASS"
+   }
+  }
+ }
 }
