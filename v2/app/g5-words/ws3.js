@@ -14,9 +14,9 @@ say: { beautiful: 'beau · ti · ful', shoe: 'sh · oe (oe says /oo/)', two: 't 
  soothe: 's · oo · th · e', bamboo: 'bam · boo', handbook: 'hand + book', crooks: 'c · r · oo · k · s (oo as in book)', hooks: 'h · oo · k · s (oo as in book)', hoof: 'h · oo · f',
  accuse: 'ac · cuse (u says /yoo/)', theme: 'th · e · m + silent e' },
 groups: [
- { bin: '/yoo/ as in you', tap: '/yoo/, as in you', words: ['few', 'mute', 'amuse', 'hue', 'view', 'union'] },
- { bin: '/oo/ as in moon', tap: '/oo/, as in moon', words: ['tuna', 'duty', 'lose', 'doom', 'bamboo', 'soothe', 'booth', 'prove', 'plume', 'bruise'] },
- { bin: 'oo as in book', tap: 'oo as in book', tapSay: 'Tap words with oo as in book.', words: ['crooks', 'hooks', 'handbook'] }
+ { blank: 'iew|ew|ue|u', bin: '/yoo/ as in you', tap: '/yoo/, as in you', words: ['few', 'mute', 'amuse', 'hue', 'view', 'union'] },
+ { blank: 'oo|ui|u|o', bin: '/oo/ as in moon', tap: '/oo/, as in moon', words: ['tuna', 'duty', 'lose', 'doom', 'bamboo', 'soothe', 'booth', 'prove', 'plume', 'bruise'] },
+ { blank: 'oo', bin: 'oo as in book', tap: 'oo as in book', tapSay: 'Tap words with oo as in book.', words: ['crooks', 'hooks', 'handbook'] }
 ],
 SENT: {
  few: 'Only a ___ boys were late.', mute: 'Press ___ to turn off the sound.', amuse: 'The clown tried to ___ the children.', hue: 'The sky had a pink ___.', view: 'We had a great ___ from the hill.', union: 'The fifty states form a ___.',

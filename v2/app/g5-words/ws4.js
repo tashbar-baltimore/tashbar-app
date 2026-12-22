@@ -13,9 +13,9 @@ say: { fare: 'f · are (are says /air/)', flare: 'f · l · are (are says /air/)
  coarse: 'c · oar · se (oar says /or/)', aboard: 'a · board (oar says /or/)', scarce: 's · c · ar · ce (ar says /air/ here; ce says /s/)', squares: 's · qu · are · s', force: 'f · or · ce (c says /s/)', barge: 'b · ar · ge (g says /j/)',
  soothe: 's · oo · th · e', prove: 'p · r · o · v · e (o says /oo/)', uproar: 'up · roar' },
 groups: [
- { bin: '/ar/ as in car', tap: '/ar/, as in car', words: ['heart', 'chart', 'starch', 'barge', 'marsh', 'harsh'] },
- { bin: '/air/ as in care', tap: '/air/, as in care', words: ['swear', 'squares', 'fare', 'scarce', 'flare'] },
- { bin: '/or/ as in for', tap: '/or/, as in for', words: ['aboard', 'swore', 'scorn', 'source', 'thorn', 'force', 'coarse', 'course', 'sword'] }
+ { blank: 'ear|ar', bin: '/ar/ as in car', tap: '/ar/, as in car', words: ['heart', 'chart', 'starch', 'barge', 'marsh', 'harsh'] },
+ { blank: 'ear|are|ar', bin: '/air/ as in care', tap: '/air/, as in care', words: ['swear', 'squares', 'fare', 'scarce', 'flare'] },
+ { blank: 'oar|our|ore|or', bin: '/or/ as in for', tap: '/or/, as in for', words: ['aboard', 'swore', 'scorn', 'source', 'thorn', 'force', 'coarse', 'course', 'sword'] }
 ],
 SENT: {
  heart: 'Learn the poem by ___.', chart: 'Mark your reading on the ___.', starch: 'Potatoes have a lot of ___.', barge: 'A long ___ carried coal down the river.', marsh: 'Frogs live in the wet ___.', harsh: 'The desert sun was ___ and hot.',

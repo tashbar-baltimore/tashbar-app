@@ -12,9 +12,9 @@ scene: { pic: '/pics/ws6-sc-boiler.webp', alt: 'The boiler room: four blank gaug
 say: { because: 'be · c · au · s · e (au says /aw/, s says /z/)', enough: 'e · n · ough (ough says /uf/)', laughter: 'l · augh · t · er (augh says /af/)', source: 's · our · c · e (our says /or/)', work: 'w · or · k (or says /er/ after w)', thirst: 'th · ir · s · t', squirm: 'squ · ir · m', renown: 're · n · ow · n', dawdle: 'daw · dle', mouthful: 'mouth + ful', counter: 'coun · ter', fountain: 'foun · tain', cautious: 'cau · tious (tious says /shus/)', turmoil: 'tur · moil', scrawny: 'scraw · ny', foundation: 'foun · da · tion', turquoise: 'tur · quoise (qu says /kw/, oi says /oi/, s says /z/)',
  brought: 'b · r · ough · t (ough says /aw/)', clause: 'c · l · au · s · e (s says /z/)', douse: 'd · ou · s · e', sprawls: 's · p · r · aw · l · s', sprouts: 's · p · r · ou · t · s' },
 groups: [
- { bin: '/oi/ as in boy', tap: '/oi/, as in boy', words: ['joint', 'coil', 'hoist', 'turmoil', 'turquoise'] },
- { bin: '/ou/ as in out', tap: '/ou/, as in out', words: ['foul', 'stout', 'mouthful', 'counter', 'fountain', 'douse', 'sprouts', 'foundation'] },
- { bin: '/aw/ as in saw', tap: '/aw/, as in saw', words: ['dawdle', 'brought', 'bawl', 'sprawls', 'clause', 'cautious', 'scrawny'] }
+ { blank: 'oi', bin: '/oi/ as in boy', tap: '/oi/, as in boy', words: ['joint', 'coil', 'hoist', 'turmoil', 'turquoise'] },
+ { blank: 'ou', bin: '/ou/ as in out', tap: '/ou/, as in out', words: ['foul', 'stout', 'mouthful', 'counter', 'fountain', 'douse', 'sprouts', 'foundation'] },
+ { blank: 'ough|aw|au', bin: '/aw/ as in saw', tap: '/aw/, as in saw', words: ['dawdle', 'brought', 'bawl', 'sprawls', 'clause', 'cautious', 'scrawny'] }
 ],
 SENT: {
  joint: 'My knee ___ hurts when I run.', coil: 'Wind the rope into a ___.', hoist: 'The sailors ___ the flag up the pole.', turmoil: 'The busy street was in ___ after the storm.', turquoise: 'The sea was a bright ___ blue.',

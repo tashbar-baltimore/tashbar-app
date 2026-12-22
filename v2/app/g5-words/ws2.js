@@ -12,10 +12,10 @@ scene: { pic: '/pics/ws4-sc-mail-cubbies.webp', alt: 'A yeshiva office: a rebbe 
 say: { rough: 'r · ou · gh (ou says short u, gh says /f/)', eight: 'eigh · t (eigh says long a)', great: 'g · r · ea · t (ea says long a)', prey: 'p · r · ey (ey says long a)', type: 't · y · p + silent e (y says long i)', grind: 'g · r · i · nd (i is long before nd)', yolk: 'y · o · lk (l is silent; o is long)', folks: 'f · o · lk · s (l is silent; o is long)',
  theme: 'th · e · m + silent e', paste: 'p · a · s · t + silent e', growth: 'g · r · ow · th (grow + th)', tenth: 't · e · n · th', decay: 'de · cay' },
 groups: [
- { bin: 'long a', tap: 'a long a sound', words: ['paste', 'shave', 'paid', 'aim', 'prey'] },
- { bin: 'long e', tap: 'a long e sound', words: ['greed', 'plead', 'greet', 'heap', 'theme'] },
- { bin: 'long i', tap: 'a long i sound', words: ['bride', 'spice', 'type', 'grind'] },
- { bin: 'long o', tap: 'a long o sound', words: ['coach', 'oak', 'growth', 'yolk', 'folks', 'tow'] }
+ { blank: 'ai|ey|a', bin: 'long a', tap: 'a long a sound', words: ['paste', 'shave', 'paid', 'aim', 'prey'] },
+ { blank: 'ee|ea|e', bin: 'long e', tap: 'a long e sound', words: ['greed', 'plead', 'greet', 'heap', 'theme'] },
+ { blank: 'i|y', bin: 'long i', tap: 'a long i sound', words: ['bride', 'spice', 'type', 'grind'] },
+ { blank: 'oa|ow|o', bin: 'long o', tap: 'a long o sound', words: ['coach', 'oak', 'growth', 'yolk', 'folks', 'tow'] }
 ],
 SENT: {
  paste: 'Mix flour and water to make ___.', shave: 'Zeidy does not ___ his beard.', paid: 'Abba ___ for the groceries.', aim: 'Take ___ and throw the ball.', prey: 'The hawk caught its ___.',

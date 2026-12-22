@@ -14,9 +14,9 @@ say: { does: 'd · oe · s (oe says short u)', rough: 'r · ou · gh (ou says sh
  happily: 'happy: y to i, + ly', unkind: 'un + kind', carefully: 'care + ful + ly' },
 cue: { lead: 'the metal', dove: 'the bird' },
 groups: [
- { bin: 'short u', tap: 'short u', words: ['jut', 'shrug', 'stuff', 'gush', 'stump', 'rough', 'tough', 'dove'] },
- { bin: 'short a or e', tap: 'short a or e', words: ['tenth', 'sense', 'damp', 'scan', 'batch', 'laugh', 'guess', 'lead'] },
- { bin: 'short i or o', tap: 'short i or o', words: ['nick', 'cot', 'fling', 'notch'] }
+ { blank: 'ou|u|o', bin: 'short u', tap: 'short u', words: ['jut', 'shrug', 'stuff', 'gush', 'stump', 'rough', 'tough', 'dove'] },
+ { blank: 'au|ue|ea|a|e', bin: 'short a or e', tap: 'short a or e', words: ['tenth', 'sense', 'damp', 'scan', 'batch', 'laugh', 'guess', 'lead'] },
+ { blank: 'i|o', bin: 'short i or o', tap: 'short i or o', words: ['nick', 'cot', 'fling', 'notch'] }
 ],
 SENT: {
  jut: 'The rocks ___ out over the water.', shrug: 'Don’t just ___. Answer the question.', stuff: 'Pack your ___ for camp: shirts, socks and hats.', gush: 'Water began to ___ from the pipe.', stump: 'We sat on an old tree ___.', rough: 'The bark feels ___.', tough: 'The meat was ___ to chew.', dove: 'A white ___ landed on the roof.',
