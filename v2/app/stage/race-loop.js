@@ -75,11 +75,11 @@ export function race(o) {
   /* a soft round shadow on the ground under each racer (light and shade only, made here), so a picture sits on the road */
   const shTex = (() => { const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d'), r = g.createRadialGradient(32, 32, 2, 32, 32, 31);
     r.addColorStop(0, 'rgba(0,0,0,0.55)'); r.addColorStop(0.6, 'rgba(0,0,0,0.25)'); r.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = r; g.fillRect(0, 0, 64, 64); return new THREE.CanvasTexture(c); })();
-  const SHW = o.racer.shadow || 0;   /* width of the shadow (0: none, the first proof) */
-  const shadow = () => { const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1.3).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ map: shTex, transparent: true, depthWrite: false })); m.scale.setScalar(SHW); m.visible = !!SHW && !(LOOK && LOOK.ownRacers); scene.add(m); return m; };
+  const SHW = o.racer.shadow || 0, HOV = o.hover || 0;   /* HOV: how high a hover craft floats */   /* width of the shadow (0: none, the first proof) */
+  const shadow = () => { const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1.3).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ map: shTex, transparent: true, depthWrite: false })); m.scale.setScalar(SHW); m.visible = !!SHW; scene.add(m); return m; };
   const me = new THREE.Sprite(new THREE.SpriteMaterial({ map: RT.back })); me.center.set(0.5, 0); me.scale.set(o.racer.w || 1.75, o.racer.h || 2.33, 1); scene.add(me); me.visible = !(LOOK && LOOK.ownRacers); const meSh = shadow();
   const rivals = (o.rivals || []).map((r, i) => { const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex(r.pic), color: r.tint || 0xffffff })); sp.center.set(0.5, 0); sp.scale.set(o.racer.w ? o.racer.w * 0.95 : 1.65, o.racer.h ? o.racer.h * 0.95 : 2.2, 1); scene.add(sp); sp.visible = !(LOOK && LOOK.ownRacers); sp.userData.sh = shadow();
-    const tag = document.createElement('div'); tag.className = 'rl-tag'; tag.textContent = r.name; const pin = L.pin(tag, new THREE.Vector3(), { scale: false });
+    const tag = document.createElement('div'); tag.className = 'rl-tag'; tag.textContent = r.name; const pin = L.pin(tag, new THREE.Vector3(), { scale: false }); if (o.noTags) tag.style.display = 'none';
     return { ...r, sp, pin, s: 10 + i * 6, off: [-3, 3, 0][i % 3], v: 0, want: [-3, 3, 0][i % 3] }; });
 
   /* props: library models, instanced; rocks on the road are placed by the game's course (o.rocks: [s, off]) */
@@ -100,16 +100,38 @@ export function race(o) {
   (o.gates || []).forEach((s, i) => G.list.push({ s, i, q: null, pins: [], arches: [] }));
   const GP = o.gatePic ? { tex: tex(o.gatePic.url), w: o.gatePic.w || 3.5, h: o.gatePic.h || 2.62 } : null;
   if (GP) { GP.tex.wrapS = GP.tex.wrapT = THREE.ClampToEdgeWrapping; GP.geo = new THREE.PlaneGeometry(GP.w, GP.h).translate(0, GP.h / 2, 0); GP.mat = new THREE.MeshBasicMaterial({ map: GP.tex, transparent: true, alphaTest: 0.4, side: THREE.DoubleSide }); }
-  function addArches(g) { if (GP) { if (!g.q || g.arches.length) return; g.q.items.forEach((it, k) => { const m = new THREE.Mesh(GP.geo, GP.mat), p = pt(C, g.s, SPANS[k]); m.position.copy(p); m.rotation.y = -C.at(g.s).h; scene.add(m); g.arches.push(m); }); return; }
+  const PO = o.portals ? { cols: o.portals.cols || [0x2fd3ff, 0xff4fd8, 0xffb21f], r: 1.5, y: 1.9, ly: 4.35, lw: 3.3, lh: 1.75 } : null;
+  if (PO) { PO.ring = new THREE.TorusGeometry(PO.r, 0.13, 10, 40); PO.disc = new THREE.CircleGeometry(PO.r - 0.08, 32); PO.panel = new THREE.PlaneGeometry(PO.lw, PO.lh);
+    PO.post = new THREE.CylinderGeometry(0.07, 0.07, PO.ly - PO.lh / 2 - PO.y - PO.r + 0.05, 6); }
+  function paintLabel(cv, v, col, state) { const g = cv.getContext('2d'), W = cv.width, H = cv.height, c = '#' + col.toString(16).padStart(6, '0');
+    g.clearRect(0, 0, W, H); g.fillStyle = state === 'right' ? '#1f9d55' : state === 'miss' ? '#7b7b7b' : '#fffdf6'; g.strokeStyle = state ? '#ffffff' : c; g.lineWidth = 22;
+    const R = 46; g.beginPath(); g.moveTo(R + 11, 11); g.arcTo(W - 11, 11, W - 11, H - 11, R); g.arcTo(W - 11, H - 11, 11, H - 11, R); g.arcTo(11, H - 11, 11, 11, R); g.arcTo(11, 11, W - 11, 11, R); g.closePath(); g.fill(); g.stroke();
+    g.fillStyle = state ? '#ffffff' : '#1d2433'; g.font = '800 ' + Math.round(H * 0.66) + 'px system-ui, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(String(v), W / 2, H / 2 + H * 0.04); }
+  function addPortals(g) { if (!g.q || g.arches.length) return; const a = C.at(g.s); g.wl = [];
+    g.q.items.forEach((it, k) => { const col = PO.cols[k], grp = new THREE.Group(), base = pt(C, g.s, SPANS[k]); grp.position.copy(base); grp.rotation.y = -a.h;
+      const ring = new THREE.Mesh(PO.ring, new THREE.MeshBasicMaterial({ color: col, fog: false })); ring.position.y = PO.y; grp.add(ring);
+      const glow = new THREE.Mesh(PO.disc, new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: 0.16, depthWrite: false, side: THREE.DoubleSide, fog: false })); glow.position.y = PO.y; grp.add(glow);
+      const post = new THREE.Mesh(PO.post, new THREE.MeshBasicMaterial({ color: 0x3a4250 })); post.position.y = PO.y + PO.r + PO.post.parameters.height / 2 - 0.03; grp.add(post);
+      const cv = document.createElement('canvas'); cv.width = 384; cv.height = 204; paintLabel(cv, it.v, col); const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4;
+      const lab = new THREE.Mesh(PO.panel, new THREE.MeshBasicMaterial({ map: t, transparent: true, fog: false, side: THREE.DoubleSide })); lab.position.y = PO.ly; grp.add(lab);
+      /* the lit lane path: the last 46 m before the portal */
+      const pos = [], idx = []; for (let j = 0, s0 = g.s - 46; s0 <= g.s; s0 += 2, j++) { const w = 0.2, k0 = SPANS[k];
+        [-w, w].forEach((d) => { const q = pt(C, s0, k0 + d, 0.09); pos.push(q.x, q.y, q.z); }); if (j) idx.push((j - 1) * 2, j * 2, (j - 1) * 2 + 1, j * 2, j * 2 + 1, (j - 1) * 2 + 1); }
+      const pg = new THREE.BufferGeometry(); pg.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); pg.setIndex(idx);
+      const path = new THREE.Mesh(pg, new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: 0.55, depthWrite: false, side: THREE.DoubleSide }));
+      scene.add(grp); scene.add(path); g.arches.push(grp, path); g.wl.push({ cv, t, v: it.v, col, ring, glow, lab }); }); }
+  function addArches(g) { if (PO) return addPortals(g); if (GP) { if (!g.q || g.arches.length) return; g.q.items.forEach((it, k) => { const m = new THREE.Mesh(GP.geo, GP.mat), p = pt(C, g.s, SPANS[k]); m.position.copy(p); m.rotation.y = -C.at(g.s).h; scene.add(m); g.arches.push(m); }); return; }
     if (!g.q || g.arches.length || !G.model) return; g.q.items.forEach((it, k) => { const m = G.model.clone(), p = pt(C, g.s, SPANS[k]); m.position.copy(p); m.rotation.y = C.at(g.s).h; m.scale.setScalar(G.k); scene.add(m); g.arches.push(m); }); }
   function open(g) { g.q = o.ask(g.i); if (!g.q) return; g.q.items.forEach((it, k) => { const el = document.createElement('div'); el.className = 'gfx-plaque rl-plaque'; el.textContent = it.v;
-      g.pins.push(L.pin(el, pt(C, g.s, SPANS[k], o.plaqueY || 3.4), { row: 'g' + g.i, minPx: o.minPx || 54 })); }); addArches(g); G.cur = g; if (o.onCard) o.onCard(g.q, g.i); }
+      g.pins.push(L.pin(el, pt(C, g.s, SPANS[k], o.plaqueY || 3.4), { row: 'g' + g.i, minPx: o.minPx || 54 })); if (PO) el.style.display = 'none'; }); addArches(g); G.cur = g; if (o.onCard) o.onCard(g.q, g.i); }
   function cross(g) { const k = SPANS.reduce((b, x, j) => (Math.abs(x - P.off) < Math.abs(SPANS[b] - P.off) ? j : b), 0), item = g.q.items[k];
     const r = o.pick(g.i, item, k, g.pins[k].el) || {}; g.done = true; const at = pt(C, g.s, SPANS[k], 1);
     if (r.ok) { P.boost = 1.4; F.sparks(at, 26); if (!calm()) F.fireworks && (P.streak = (P.streak || 0) + 1) % 3 === 0 && F.fireworks(pt(C, g.s + 30, 0, 2), 2); g.pins[k].el.classList.add('gfx-right'); }
     else { P.skid = 1.0; P.v *= 0.55; P.streak = 0; F.spray && F.spray(at, -1, 18); cam.shake(0.35); const rk = g.q.items.findIndex((x) => x.right); if (rk >= 0) g.pins[rk].el.classList.add('gfx-right'); g.pins[k].el.classList.add('rl-miss'); }
+    if (g.wl) { const rk = g.q.items.findIndex((x) => x.right); g.wl.forEach((w, j) => { const st = j === rk ? 'right' : j === k && !r.ok ? 'miss' : ''; if (st) { paintLabel(w.cv, w.v, w.col, st); w.t.needsUpdate = true; } if (j !== rk) { w.ring.material.color.setHex(0x8a8f99); w.glow.visible = false; } }); }
     if (o.onResult) o.onResult(g.i, r);
-    setTimeout(() => { g.pins.forEach((p) => L.drop(p)); }, 2600); }
+    setTimeout(() => { g.pins.forEach((p) => L.drop(p)); }, 2600);
+    if (g.wl) setTimeout(() => { g.arches.forEach((m) => { scene.remove(m); if (m.isMesh) m.geometry.dispose(); }); }, 700); }   /* passed portals go away */
 
   /* input: held keys and held touch; steering is continuous */
   const held = { l: 0, r: 0, up: 0, dn: 0 }; let touchU = 0, paused = false;
@@ -183,12 +205,15 @@ export function race(o) {
     stepT -= dt; if (stepT <= 0 && !P.air && (Math.abs(u) > 0.5 || held.dn) && F.spray) { stepT = 0.08; F.spray(pt(C, P.s, P.off), -Math.sign(u || 1), 5); }
   }
   function draw(dt) {
+    if (PO) G.list.forEach((g) => { if (!g.wl || g.done) return; const near = clamp((g.s - P.s - 14) / 14, 0, 1);   /* the panel fades in the last metres (the HUD has the answers), so it never sweeps over the HUD */
+      g.wl.forEach((w, j) => { w.lab.material.opacity = near; w.lab.visible = near > 0.02; if (!calm()) w.glow.material.opacity = 0.12 + 0.08 * (0.5 + 0.5 * Math.sin(P.t * 4 + j)); }); });
     const a = C.at(P.s), p = pt(C, P.s, P.off, P.y); me.position.copy(p);
     me.material.map = P.air ? (RT.air || RT.back) : P.lean < -0.35 ? (RT.left || RT.back) : P.lean > 0.35 ? (RT.right || RT.back) : RT.back;
     if (SHW) { /* a kart: it tilts into the turn, bounces a little with speed, and its shadow stays on the ground (smaller in a jump) */
-      me.material.rotation = calm() ? 0 : -P.lean * 0.13 - a.bank * 0.5; if (!P.air && !calm()) me.position.y += Math.abs(Math.sin(P.t * 17)) * 0.025 * Math.min(1, P.v / 18);
+      me.material.rotation = calm() ? 0 : -P.lean * 0.13 - a.bank * 0.5;
+      if (HOV) me.position.y += HOV + (calm() ? 0 : Math.sin(P.t * 3.1) * 0.07); else if (!P.air && !calm()) me.position.y += Math.abs(Math.sin(P.t * 17)) * 0.025 * Math.min(1, P.v / 18);
       const g0 = pt(C, P.s, P.off, 0.03); meSh.position.copy(g0); meSh.rotation.y = -a.h; meSh.scale.setScalar(SHW * Math.max(0.55, 1 - P.y * 0.12)); }
-    rivals.forEach((r) => { const q = pt(C, r.s, r.off); r.sp.position.copy(q); if (SHW) { r.sp.userData.sh.position.copy(q).add(new THREE.Vector3(0, 0.03, 0)); r.sp.userData.sh.rotation.y = -C.at(r.s).h; } r.pin.el.style.opacity = (r.s - P.s > -8 && r.s - P.s < 20 && Math.abs(r.off - P.off) < 2.6) ? 0 : 1; r.pin.at.copy(q).add(new THREE.Vector3(0, 2.3, 0)); });
+    rivals.forEach((r, ri) => { const q = pt(C, r.s, r.off); r.sp.position.copy(q); if (HOV) r.sp.position.y += HOV + (calm() ? 0 : Math.sin(P.t * 2.7 + ri * 1.9) * 0.07); r.hov = r.sp.position.y - q.y; if (SHW) { r.sp.userData.sh.position.copy(q).add(new THREE.Vector3(0, 0.03, 0)); r.sp.userData.sh.rotation.y = -C.at(r.s).h; } r.pin.el.style.opacity = (r.s - P.s > -8 && r.s - P.s < 20 && Math.abs(r.off - P.off) < 2.6) ? 0 : 1; r.pin.at.copy(q).add(new THREE.Vector3(0, 2.3, 0)); });
     /* the camera: behind him along the course's heading, a little lower and wider when fast, leaning into a turn */
     const hh = a.h, back = (o.cam && o.cam.back || 7.2) - Math.min(1.5, P.boost), up = (o.cam && o.cam.up || 3.1), port = camera.aspect < 0.9;
     const bk = back + (port ? 2.4 : 0);   /* forward along the course is (sin h, 0, -cos h): the camera sits bk behind that */

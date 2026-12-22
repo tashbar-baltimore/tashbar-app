@@ -12,7 +12,26 @@ import GFX from './gfx-kit.js';
 const THREE = GFX.THREE, { clamp, calm } = GFX;
 
 export function look(o = {}) {
-  const L = { ownRacers: false, ownSky: !!o.skies, stats: {} };
+  const L = { ownRacers: !!o.craft, ownSky: !!o.skies, stats: {} };
+  let crafts = null;
+  /* A HOVER CRAFT (until Dot's pictures, order RACE-ART-2): a rounded hull, a low windshield, two glowing lift pads, small fins
+     (shapes and paint only), driven by the library 3D boy (game-boy.glb), seated, hands forward. No wheels, no weapons. */
+  function craft(boy, col) {
+    const g = new THREE.Group(), hull = new THREE.MeshStandardMaterial({ color: col, roughness: 0.35, metalness: 0.25 }), white = new THREE.MeshStandardMaterial({ color: 0xf2f4f7, roughness: 0.4 });
+    const body = new THREE.Mesh(new THREE.SphereGeometry(1, 24, 14), hull); body.scale.set(0.78, 0.3, 1.45); body.position.y = 0.32; g.add(body);
+    const deck = new THREE.Mesh(new THREE.SphereGeometry(1, 20, 10, 0, Math.PI * 2, 0, Math.PI / 2), white); deck.scale.set(0.62, 0.12, 1.15); deck.position.y = 0.5; g.add(deck);
+    const shield = new THREE.Mesh(new THREE.SphereGeometry(1, 18, 8, 0, Math.PI, 0, Math.PI / 2), new THREE.MeshStandardMaterial({ color: 0x9fe3ff, transparent: true, opacity: 0.45, roughness: 0.1 }));
+    shield.scale.set(0.5, 0.32, 0.35); shield.rotation.y = Math.PI; shield.position.set(0, 0.55, -0.62); g.add(shield);
+    const fin = new THREE.BoxGeometry(0.06, 0.34, 0.42); [-0.42, 0.42].forEach((x) => { const f = new THREE.Mesh(fin, hull); f.position.set(x, 0.62, 1.05); f.rotation.z = x > 0 ? -0.25 : 0.25; g.add(f); });
+    const padM = new THREE.MeshBasicMaterial({ color: 0x5fd4ff }), pad = new THREE.CylinderGeometry(0.3, 0.36, 0.08, 20);
+    [-0.42, 0.42].forEach((x) => { [-0.65, 0.75].forEach((z) => { const m = new THREE.Mesh(pad, padM); m.position.set(x, 0.07, z); g.add(m); }); });
+    const glow = new THREE.Mesh(new THREE.PlaneGeometry(1.9, 2.9).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ map: glowTex(), color: 0x6fdcff, transparent: true, opacity: 0.55, depthWrite: false, blending: THREE.AdditiveBlending }));
+    glow.position.y = -0.02; g.add(glow); g.userData.glow = glow;
+    if (boy) { const b = boy.clone(true), bb = new THREE.Box3().setFromObject(boy), h = bb.max.y - bb.min.y || 1, k = 1.25 / h; b.scale.setScalar(k); b.position.set(0, 0.5 - 0.6 * k, 0.12);   /* his hips (0.6 up the model) on the seat */
+      b.rotation.y = Math.PI; b.traverse((n) => { if (/^leg/i.test(n.name)) n.rotation.x = -Math.PI / 2; if (/^arm/i.test(n.name)) n.rotation.x = -1.15; }); g.add(b); g.userData.boy = b; }
+    return g; }
+  function glowTex() { if (glowTex.t) return glowTex.t; const c = document.createElement('canvas'); c.width = c.height = 64; const x = c.getContext('2d'), r = x.createRadialGradient(32, 32, 1, 32, 32, 31);
+    r.addColorStop(0, 'rgba(255,255,255,1)'); r.addColorStop(0.5, 'rgba(255,255,255,0.35)'); r.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = r; x.fillRect(0, 0, 64, 64); glowTex.t = new THREE.CanvasTexture(c); return glowTex.t; }
   let skies = null, skyNow = null; const SKY_H = 600;
   let trail = null, trailPts = [], lastAir = false, sparkT = 0, cloudsMesh = null;
 
@@ -96,6 +115,9 @@ export function look(o = {}) {
       else if (gate) { const m = gate.clone(), b = new THREE.Box3().setFromObject(gate), w = b.max.x - b.min.x || 1; m.scale.setScalar((2 * ROAD + 2.4) / w); m.position.set(ea.x, ea.y, -(end - 4)); m.rotation.y = -ea.h; scene.add(m); }
       L.stats.props = { lanterns: lanterns.length, snowPines: Math.min(n(160 * k3), tS.length), pines: Math.min(n(130 * k3), tG.length), rocks: Math.min(n(60 * k3), rk.length), peaks: o.peakModels ? 80 : 0, clouds: cl.length, houses: hs.length };
     });
+    /* the crafts: his, then one per rival */
+    if (o.craft) load('/models/game-boy.glb').then((boy) => { const cols = o.craft.cols || [0xd8342c, 0x2f9e44, 0xf2b705, 0x2f6fde];
+      crafts = [craft(boy, cols[0])].concat(ctx.rivals.map((r, i) => craft(boy, cols[1 + i] || 0x888888))); crafts.forEach((c) => scene.add(c)); });
     /* 4. the sky: Dot's panorama for each stretch (o.skies: theme -> url) */
     if (o.skies) { skies = {}; const geo = new THREE.CylinderGeometry(600, 600, SKY_H, 48, 1, true);
       Object.keys(o.skies).forEach((th, i) => { const t = tex(o.skies[th]); t.wrapS = THREE.MirroredRepeatWrapping; t.wrapT = THREE.ClampToEdgeWrapping; t.repeat.set(4, 1);
@@ -114,6 +136,9 @@ export function look(o = {}) {
 
   L.frame = (ctx, dt) => {
     const { P, C, F, renderer, camera } = ctx; if (!trail) return;
+    if (crafts) { const H = o.craft.hover || 0.55, put = (c, s, off, y, lean, ph) => { const a = C.at(s), q = ctx.pt(s, off, y); c.position.copy(q); c.position.y += H + (calm() ? 0 : Math.sin(P.t * 3 + ph) * 0.07);
+        c.rotation.set(0, -a.h, 0); c.rotateZ(-(lean * 0.3 + a.bank * 0.8)); c.rotateX(P.air && ph === 0 ? -0.12 : 0); c.userData.glow.position.y = -(H + y) + 0.05 - (c.position.y - q.y - H - y); };
+      put(crafts[0], P.s, P.off, P.y, calm() ? 0 : P.lean, 0); ctx.rivals.forEach((r, i) => { if (crafts[i + 1]) put(crafts[i + 1], r.s, r.off, 0, 0, i * 1.9 + 1); }); }
     if (skies) { const th = C.at(P.s).theme, want = skies[th] ? th : Object.keys(skies)[0]; skyNow = want;
       Object.keys(skies).forEach((k) => { const m = skies[k], to = k === want ? 1 : 0; m.material.opacity += (to - m.material.opacity) * Math.min(1, dt * 1.2);
         if (k === want && m.material.opacity > 0.97) m.material.opacity = 1; m.visible = m.material.opacity > 0.01;
@@ -121,7 +146,7 @@ export function look(o = {}) {
         /* the picture's bottom edge sits just under eye level, so its far mountains (15-35% up the picture) stand above the hills */
         m.position.set(camera.position.x, camera.position.y - 30 + SKY_H / 2, camera.position.z); }); }
     /* the trail follows the kart's back wheels; it shows while he is fast or boosted */
-    const a = C.at(P.s), w = 0.62, back = ctx.pt(P.s - 0.9, P.off, 0.12 + P.y), side = new THREE.Vector3(Math.cos(a.h), 0, Math.sin(a.h));
+    const a = C.at(P.s), w = 0.62, back = ctx.pt(P.s - 0.9, P.off, (o.craft ? (o.craft.hover || 0.55) + 0.3 : 0.12) + P.y), side = new THREE.Vector3(Math.cos(a.h), 0, Math.sin(a.h));
     trailPts.unshift([back.x, back.y, back.z]); if (trailPts.length > L.trail.N) trailPts.pop();
     const { tp, ta, tg, tm, N } = L.trail;
     for (let i = 0; i < N; i++) { const q = trailPts[Math.min(i, trailPts.length - 1)], f = 1 - i / N, ww = w * (0.4 + 0.6 * f);
