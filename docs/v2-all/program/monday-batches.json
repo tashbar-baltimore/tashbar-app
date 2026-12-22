@@ -322,10 +322,12 @@
   "id": "M6-VERIFY-L68-REST",
   "sn": "Math",
   "g": "6",
-  "m": "VERIFY (checks)",
-  "n": 12,
+  "m": "VERIFY (look)",
+  "n": 15,
   "ids": [
+   "g6-math/exp7",
    "g6-math/prop7",
+   "g6-math/fdp7",
    "g6-math/frac7",
    "g6-math/int7a",
    "g6-math/int7b",
@@ -336,21 +338,7 @@
    "g6-math/stat7",
    "g6-math/area7",
    "g6-math/vol7",
-   "g6-math/prob7"
-  ],
-  "owner": "L68-REST",
-  "rev": "L-45-MEAS",
-  "due": "2026-12-26"
- },
- {
-  "id": "M6-VERIFY-L68-REST",
-  "sn": "Math",
-  "g": "6",
-  "m": "VERIFY (look)",
-  "n": 3,
-  "ids": [
-   "g6-math/exp7",
-   "g6-math/fdp7",
+   "g6-math/prob7",
    "g6-math/quad7"
   ],
   "owner": "L68-REST",
@@ -376,7 +364,7 @@
   "id": "M7-VERIFY-L68-REST",
   "sn": "Math",
   "g": "7",
-  "m": "VERIFY (checks)",
+  "m": "VERIFY (look)",
   "n": 10,
   "ids": [
    "g7-math/rat8a",
@@ -392,7 +380,7 @@
   ],
   "owner": "L68-REST",
   "rev": "L-45-MEAS",
-  "due": "2026-12-26"
+  "due": "2026-12-27"
  },
  {
   "id": "M8-FIX-S1-FIX",
@@ -407,25 +395,6 @@
   "owner": "S1-FIX",
   "rev": "WS6",
   "due": "2026-12-25"
- },
- {
-  "id": "M8-VERIFY-L68-REST",
-  "sn": "Math",
-  "g": "8",
-  "m": "VERIFY (checks)",
-  "n": 7,
-  "ids": [
-   "g8-math/est9",
-   "g8-math/rep9",
-   "g8-math/pyth9",
-   "g8-math/ang9",
-   "g8-math/vol9",
-   "g8-math/data9",
-   "g8-math/table9"
-  ],
-  "owner": "L68-REST",
-  "rev": "L-45-MEAS",
-  "due": "2026-12-26"
  },
  {
   "id": "M8-VERIFY-S1-FIX",
@@ -445,12 +414,19 @@
   "sn": "Math",
   "g": "8",
   "m": "VERIFY (look)",
-  "n": 4,
+  "n": 11,
   "ids": [
    "g8-math/fn9",
    "g8-math/solve9",
    "g8-math/sys9",
-   "g8-math/tran9"
+   "g8-math/est9",
+   "g8-math/rep9",
+   "g8-math/pyth9",
+   "g8-math/tran9",
+   "g8-math/ang9",
+   "g8-math/vol9",
+   "g8-math/data9",
+   "g8-math/table9"
   ],
   "owner": "L68-REST",
   "rev": "L-45-MEAS",
