@@ -3764,11 +3764,11 @@
      },
      {
       "skill": "The lesson of a middos story (lashon hara, shiluach haken)",
-      "lesson": "",
+      "lesson": "/reading/r2-5.html",
       "source": "her Stories for You and Me (Canva DAFT2GK5UCI) and her 32 decodable readers (DAGMNx3oCL0), canva.md section 4",
       "code": "RDG.L02.05",
       "game": "The Word Tower (key words)",
-      "status": "planned: RD (her reading ladder)",
+      "status": "built: RD-BUILD-2A 2026-12-22 (draft, review asked)",
       "family": "her reading ladder"
      }
     ],

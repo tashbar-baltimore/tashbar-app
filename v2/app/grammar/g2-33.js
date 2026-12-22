@@ -70,12 +70,12 @@ GRU({
     P('Which word needs a capital?', S('a day at the tub') + SM, ['at', 'day', 'the'], 1, '<b>Day</b> is a big word: <b>A Day at the Tub</b>.')
   ],
   L3: [
-    P(FX, S('The Little red Ship') + SM, ['The Little Red Ship', 'The little Red Ship', 'The Little Red ship'], 0, 'Red gets a capital: <b>The Little Red Ship</b>.'),
-    P(FX, S('Hop And The Duck') + SM, ['hop and the duck', 'Hop and The Duck', 'Hop and the Duck'], 2, 'And and the stay small: <b>Hop and the Duck</b>.'),
+    GR.build('The Little Red Ship', 'Build the title. Pick the right tiles.', 'Every big word gets a capital: <b>The Little Red Ship</b>.', ['the', 'little', 'red'], { low: false, show: S('the little red ship') + SM }),
+    GR.build('Hop and the Duck', 'Build the title. Pick the right tiles.', 'And and the stay small: <b>Hop and the Duck</b>.', ['And', 'The', 'duck'], { low: false, show: S('hop and the duck') + SM }),
     P(FX, S('the Big Splash') + SM, ['the Big splash', 'The Big Splash', 'The big splash'], 1, 'The first word gets a capital: <b>The Big Splash</b>.'),
-    P(FX, S('A Ship for the duck') + SM, ['A ship for the Duck', 'a ship for the duck', 'A Ship for the Duck'], 2, 'Duck gets a capital: <b>A Ship for the Duck</b>.'),
+    GR.build('A Ship for the Duck', 'Build the title. Pick the right tiles.', 'For and the stay small: <b>A Ship for the Duck</b>.', ['a', 'For', 'duck'], { low: false, show: S('a ship for the duck') + SM }),
     P(FX, S('The Ship is Red') + SM, ['The Ship Is Red', 'The ship is red', 'The Ship is red'], 0, 'Is is not on the list: <b>The Ship Is Red</b>.'),
-    P(FX, S('Shmuli At The Tub') + SM, ['Shmuli At the Tub', 'Shmuli at the Tub', 'shmuli at the tub'], 1, 'At and the stay small: <b>Shmuli at the Tub</b>.')
+    GR.build('Shmuli at the Tub', 'Build the title. Pick the right tiles.', 'At and the stay small: <b>Shmuli at the Tub</b>.', ['At', 'The', 'tub'], { low: false, show: S('shmuli at the tub') + SM })
   ],
   big: { label: 'Fix the book covers', pic: '/pics/g1-ship-p5.webp', alt: 'Shmuli puts a toy fish and Eli puts a yellow duck on a little red ship in the tub while Hop watches',
     lines: ['<b>Shmuli made three little books. Eli wrote the covers:</b>', 'the little red ship', 'Hop In The Tub', 'a duck for hop'],
@@ -104,7 +104,7 @@ GRU({
     P(FX, S('the Red Ship') + SM, ['The Red Ship', 'the red ship', 'The red Ship'], 0, 'The first word gets a capital: <b>The Red Ship</b>.'),
     P('Which word stays small?', S('a nap in the sun') + SM, ['nap', 'sun', 'in'], 2, '<b>In</b> is on the list: <b>A Nap in the Sun</b>.'),
     W('Who\'s right?', WT, ['Avi', 'It Is a Wet Day. It and is get capitals.'], ['Dovid', 'It is a Wet Day. Is is small.'], 0, 'It and is are not on the list: <b>It Is a Wet Day</b>.', { c: ['Chaim', 'It Is A Wet Day. Every word.'] }),
-    P(FX, S('Eli And The Fish') + SM, ['Eli and the Fish', 'Eli And the Fish', 'eli and the fish'], 0, 'And and the stay small: <b>Eli and the Fish</b>.'),
+    GR.build('Eli and the Fish', 'Build the title. Pick the right tiles.', 'And and the stay small: <b>Eli and the Fish</b>.', ['And', 'The', 'fish'], { low: false, show: S('eli and the fish') + SM }),
     T('a towel for hop', ['a', 'towel', 'hop'], CAP, 'First word, and the big words: <b>A Towel for Hop</b>.', { show: SM }),
     P(WT, SM, ['The Boat Is Red', 'The Boat is Red', 'The boat is red'], 0, 'Is is not on the list: <b>The Boat Is Red</b>.'),
     F('Tap each word that stays small.', ['of', 'ship', 'at', 'is', 'an', 'tub'], ['of', 'at', 'an'], 'Small words: <b>of, at, an</b>. Is gets a capital.', { show: SM }),
