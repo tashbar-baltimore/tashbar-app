@@ -18,6 +18,8 @@ Lessons: g4-math add5 sub5 mul5a mul5b mul5c div5a div5b shp5 adec5 grid5, g5-ma
 
 - **div6b** (g5, long division by 2 digits): worked on Zeidy's order sheet on the big table in its own picture (`core-math-ops0502-today`, `SHEET`); a first-try right answer adds a packed box (`g4-bake-box-top`) along the table's front. 12 of 18 acts. mistakes.js 0, off the baseline; robot Done at 1366 and 390, 0 fails; looked at a level 3 ldiv at 1366 and level 1 at 390.
 
+- **mul5c** (2 digits × 2 digits, two rows): worked on a picking tally board over the trees (`TALLY`) in its own orchard picture; a first-try right answer puts an apple (`kabc-pic-apple`) on the grass. Levels 2-3 and the check now ask one more full multiplication instead of a row pick / estimate (8 of 12 practice, 4 of 6 check are acts; row 1, row 2 and estimate items stay). mistakes.js 0, off the baseline; robot Done at 1366 and 390, 0 fails; looked at we1 (the board) at 1366 and practice at 390.
+
 ## Next
 add5, sub5 (Builders' Yard columns), then mul5a-c, div5a-b, div6b, adec5, shp5. Then one fresh review (a reviewer agent that did not write it) of the whole batch, its must-fixes, and the ledger.
 
