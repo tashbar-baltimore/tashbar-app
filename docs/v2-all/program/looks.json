@@ -1,4 +1,965 @@
 {
  "note": "Person looks (MONDAY 12-22). One record per look; add with node docs/v2-all/program/look.js add (see its top). A look counts for DONE only while the lesson files match its commit (passes.py).",
- "looks": []
+ "looks": [
+  {
+   "lesson": "g4-math/fact5",
+   "commit": "21f0a19ea",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/g4-math/fact5.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_0185JPkz1NDK6c12fpbT68Hm",
+   "builder": "M4-VERIFY-M4-VER/M4-VERIFY-G4-FIX seats",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 5,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T16:38Z",
+   "note": "Claude look, robot played to Done at both sizes; review docs/v2-gallery/reviews/rev-m4-1.json"
+  },
+  {
+   "lesson": "g4-math/word5",
+   "commit": "21f0a19ea",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/g4-math/word5.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_0185JPkz1NDK6c12fpbT68Hm",
+   "builder": "M4-VERIFY-M4-VER/M4-VERIFY-G4-FIX seats",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 5,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T16:38Z",
+   "note": "Claude look, robot played to Done at both sizes; review docs/v2-gallery/reviews/rev-m4-1.json"
+  },
+  {
+   "lesson": "g4-math/div5a",
+   "commit": "21f0a19ea",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/g4-math/div5a.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_0185JPkz1NDK6c12fpbT68Hm",
+   "builder": "M4-VERIFY-M4-VER/M4-VERIFY-G4-FIX seats",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 5,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T16:38Z",
+   "note": "Claude look, robot played to Done at both sizes; review docs/v2-gallery/reviews/rev-m4-1.json"
+  },
+  {
+   "lesson": "g4-math/mul5c",
+   "commit": "21f0a19ea",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/g4-math/mul5c.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_0185JPkz1NDK6c12fpbT68Hm",
+   "builder": "M4-VERIFY-M4-VER/M4-VERIFY-G4-FIX seats",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 5,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T16:38Z",
+   "note": "Claude look, robot played to Done at both sizes; review docs/v2-gallery/reviews/rev-m4-1.json"
+  },
+  {
+   "lesson": "g4-math/mul5a",
+   "commit": "21f0a19ea",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/g4-math/mul5a.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_0185JPkz1NDK6c12fpbT68Hm",
+   "builder": "M4-VERIFY-M4-VER/M4-VERIFY-G4-FIX seats",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 5,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T16:38Z",
+   "note": "Claude look, robot played to Done at both sizes; review docs/v2-gallery/reviews/rev-m4-1.json"
+  },
+  {
+   "lesson": "g4-math/mul5b",
+   "commit": "21f0a19ea",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/g4-math/mul5b.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_0185JPkz1NDK6c12fpbT68Hm",
+   "builder": "M4-VERIFY-M4-VER/M4-VERIFY-G4-FIX seats",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 5,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T16:38Z",
+   "note": "Claude look, robot played to Done at both sizes; review docs/v2-gallery/reviews/rev-m4-1.json"
+  },
+  {
+   "lesson": "g4-math/cmp5",
+   "commit": "21f0a19ea",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/g4-math/cmp5.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_0185JPkz1NDK6c12fpbT68Hm",
+   "builder": "M4-VERIFY-M4-VER/M4-VERIFY-G4-FIX seats",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 5,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T16:38Z",
+   "note": "Claude look, robot played to Done at both sizes; review docs/v2-gallery/reviews/rev-m4-1.json"
+  },
+  {
+   "lesson": "g4-math/expr5",
+   "commit": "21f0a19ea",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/g4-math/expr5.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_0185JPkz1NDK6c12fpbT68Hm",
+   "builder": "M4-VERIFY-M4-VER/M4-VERIFY-G4-FIX seats",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 5,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T16:38Z",
+   "note": "Claude look, robot played to Done at both sizes; review docs/v2-gallery/reviews/rev-m4-1.json"
+  },
+  {
+   "lesson": "g4-math/pv5a",
+   "commit": "21f0a19ea",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/g4-math/pv5a.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_0185JPkz1NDK6c12fpbT68Hm",
+   "builder": "M4-VERIFY-M4-VER/M4-VERIFY-G4-FIX seats",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 5,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T16:38Z",
+   "note": "Claude look, robot played to Done at both sizes; review docs/v2-gallery/reviews/rev-m4-1.json"
+  },
+  {
+   "lesson": "g4-math/pv5b",
+   "commit": "21f0a19ea",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/g4-math/pv5b.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_0185JPkz1NDK6c12fpbT68Hm",
+   "builder": "M4-VERIFY-M4-VER/M4-VERIFY-G4-FIX seats",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 5,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T16:38Z",
+   "note": "Claude look, robot played to Done at both sizes; review docs/v2-gallery/reviews/rev-m4-1.json"
+  },
+  {
+   "lesson": "g4-math/pv5d",
+   "commit": "21f0a19ea",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/g4-math/pv5d.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_0185JPkz1NDK6c12fpbT68Hm",
+   "builder": "M4-VERIFY-M4-VER/M4-VERIFY-G4-FIX seats",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 5,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T16:38Z",
+   "note": "Claude look, robot played to Done at both sizes; review docs/v2-gallery/reviews/rev-m4-1.json"
+  },
+  {
+   "lesson": "g4-math/add5",
+   "commit": "21f0a19ea",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/g4-math/add5.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_0185JPkz1NDK6c12fpbT68Hm",
+   "builder": "M4-VERIFY-M4-VER/M4-VERIFY-G4-FIX seats",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 5,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T16:38Z",
+   "note": "Claude look, robot played to Done at both sizes; review docs/v2-gallery/reviews/rev-m4-1.json"
+  },
+  {
+   "lesson": "g4-math/sub5",
+   "commit": "21f0a19ea",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/g4-math/sub5.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_0185JPkz1NDK6c12fpbT68Hm",
+   "builder": "M4-VERIFY-M4-VER/M4-VERIFY-G4-FIX seats",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 5,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T16:38Z",
+   "note": "Claude look, robot played to Done at both sizes; review docs/v2-gallery/reviews/rev-m4-1.json"
+  },
+  {
+   "lesson": "g4-math/fact12",
+   "commit": "21f0a19ea",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/g4-math/fact12.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_0185JPkz1NDK6c12fpbT68Hm",
+   "builder": "M4-VERIFY-M4-VER/M4-VERIFY-G4-FIX seats",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 5,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T16:38Z",
+   "note": "Claude look, robot played to Done at both sizes; review docs/v2-gallery/reviews/rev-m4-1.json"
+  },
+  {
+   "lesson": "g4-math/shp5",
+   "commit": "21f0a19ea",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/g4-math/shp5.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_0185JPkz1NDK6c12fpbT68Hm",
+   "builder": "M4-VERIFY-M4-VER/M4-VERIFY-G4-FIX seats",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 5,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T16:38Z",
+   "note": "Claude look, robot played to Done at both sizes; review docs/v2-gallery/reviews/rev-m4-1.json"
+  },
+  {
+   "lesson": "g4-math/efr5",
+   "commit": "21f0a19ea",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/g4-math/efr5.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_0185JPkz1NDK6c12fpbT68Hm",
+   "builder": "M4-VERIFY-M4-VER/M4-VERIFY-G4-FIX seats",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 5,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T16:38Z",
+   "note": "Claude look, robot played to Done at both sizes; review docs/v2-gallery/reviews/rev-m4-1.json"
+  },
+  {
+   "lesson": "g4-math/mix5",
+   "commit": "21f0a19ea",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/g4-math/mix5.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_0185JPkz1NDK6c12fpbT68Hm",
+   "builder": "M4-VERIFY-M4-VER/M4-VERIFY-G4-FIX seats",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 5,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T16:38Z",
+   "note": "Claude look, robot played to Done at both sizes; review docs/v2-gallery/reviews/rev-m4-1.json"
+  },
+  {
+   "lesson": "g4-math/afr5",
+   "commit": "21f0a19ea",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/g4-math/afr5.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_0185JPkz1NDK6c12fpbT68Hm",
+   "builder": "M4-VERIFY-M4-VER/M4-VERIFY-G4-FIX seats",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 5,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T16:38Z",
+   "note": "Claude look, robot played to Done at both sizes; review docs/v2-gallery/reviews/rev-m4-1.json"
+  },
+  {
+   "lesson": "g4-math/dec5",
+   "commit": "21f0a19ea",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/g4-math/dec5.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_0185JPkz1NDK6c12fpbT68Hm",
+   "builder": "M4-VERIFY-M4-VER/M4-VERIFY-G4-FIX seats",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 5,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T16:38Z",
+   "note": "Claude look, robot played to Done at both sizes; review docs/v2-gallery/reviews/rev-m4-1.json"
+  },
+  {
+   "lesson": "g4-math/adec5",
+   "commit": "21f0a19ea",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/g4-math/adec5.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_0185JPkz1NDK6c12fpbT68Hm",
+   "builder": "M4-VERIFY-M4-VER/M4-VERIFY-G4-FIX seats",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 5,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T16:38Z",
+   "note": "Claude look, robot played to Done at both sizes; review docs/v2-gallery/reviews/rev-m4-1.json"
+  },
+  {
+   "lesson": "g4-math/unit5",
+   "commit": "21f0a19ea",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/g4-math/unit5.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_0185JPkz1NDK6c12fpbT68Hm",
+   "builder": "M4-VERIFY-M4-VER/M4-VERIFY-G4-FIX seats",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 5,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T16:38Z",
+   "note": "Claude look, robot played to Done at both sizes; review docs/v2-gallery/reviews/rev-m4-1.json"
+  },
+  {
+   "lesson": "g4-math/area5",
+   "commit": "21f0a19ea",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/g4-math/area5.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_0185JPkz1NDK6c12fpbT68Hm",
+   "builder": "M4-VERIFY-M4-VER/M4-VERIFY-G4-FIX seats",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 5,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T16:38Z",
+   "note": "Claude look, robot played to Done at both sizes; review docs/v2-gallery/reviews/rev-m4-1.json"
+  },
+  {
+   "lesson": "g4-math/plot5",
+   "commit": "21f0a19ea",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/g4-math/plot5.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_0185JPkz1NDK6c12fpbT68Hm",
+   "builder": "M4-VERIFY-M4-VER/M4-VERIFY-G4-FIX seats",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 5,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T16:38Z",
+   "note": "Claude look, robot played to Done at both sizes; review docs/v2-gallery/reviews/rev-m4-1.json"
+  },
+  {
+   "lesson": "g4-math/neg5",
+   "commit": "21f0a19ea",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/g4-math/neg5.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_0185JPkz1NDK6c12fpbT68Hm",
+   "builder": "M4-VERIFY-M4-VER/M4-VERIFY-G4-FIX seats",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 5,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T16:38Z",
+   "note": "Claude look, robot played to Done at both sizes; review docs/v2-gallery/reviews/rev-m4-1.json"
+  },
+  {
+   "lesson": "g4-math/grid5",
+   "commit": "21f0a19ea",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/g4-math/grid5.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_0185JPkz1NDK6c12fpbT68Hm",
+   "builder": "M4-VERIFY-M4-VER/M4-VERIFY-G4-FIX seats",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 5,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T16:38Z",
+   "note": "Claude look, robot played to Done at both sizes; review docs/v2-gallery/reviews/rev-m4-1.json"
+  },
+  {
+   "lesson": "g5-math/eq6",
+   "commit": "3cb254b06",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/g5-math/eq6.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_0185JPkz1NDK6c12fpbT68Hm",
+   "builder": "M5-VERIFY-L68-REST/M5-VERIFY-G4-FIX seats",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 5,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T16:38Z",
+   "note": "Claude look, robot played to Done at both sizes; review docs/v2-gallery/reviews/rev-m5-1.json"
+  },
+  {
+   "lesson": "g5-math/expr6",
+   "commit": "3cb254b06",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/g5-math/expr6.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_0185JPkz1NDK6c12fpbT68Hm",
+   "builder": "M5-VERIFY-L68-REST/M5-VERIFY-G4-FIX seats",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 5,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T16:38Z",
+   "note": "Claude look, robot played to Done at both sizes; review docs/v2-gallery/reviews/rev-m5-1.json"
+  },
+  {
+   "lesson": "g5-math/ord6",
+   "commit": "3cb254b06",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/g5-math/ord6.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_0185JPkz1NDK6c12fpbT68Hm",
+   "builder": "M5-VERIFY-L68-REST/M5-VERIFY-G4-FIX seats",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 5,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T16:38Z",
+   "note": "Claude look, robot played to Done at both sizes; review docs/v2-gallery/reviews/rev-m5-1.json"
+  },
+  {
+   "lesson": "g5-math/div6b",
+   "commit": "3cb254b06",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/g5-math/div6b.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_0185JPkz1NDK6c12fpbT68Hm",
+   "builder": "M5-VERIFY-L68-REST/M5-VERIFY-G4-FIX seats",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 5,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T16:38Z",
+   "note": "Claude look, robot played to Done at both sizes; review docs/v2-gallery/reviews/rev-m5-1.json"
+  },
+  {
+   "lesson": "g5-math/div6a",
+   "commit": "3cb254b06",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/g5-math/div6a.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_0185JPkz1NDK6c12fpbT68Hm",
+   "builder": "M5-VERIFY-L68-REST/M5-VERIFY-G4-FIX seats",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 5,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T16:38Z",
+   "note": "Claude look, robot played to Done at both sizes; review docs/v2-gallery/reviews/rev-m5-1.json"
+  },
+  {
+   "lesson": "g5-math/mul6",
+   "commit": "3cb254b06",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/g5-math/mul6.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_0185JPkz1NDK6c12fpbT68Hm",
+   "builder": "M5-VERIFY-L68-REST/M5-VERIFY-G4-FIX seats",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 5,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T16:38Z",
+   "note": "Claude look, robot played to Done at both sizes; review docs/v2-gallery/reviews/rev-m5-1.json"
+  },
+  {
+   "lesson": "g5-math/vol6",
+   "commit": "3cb254b06",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/g5-math/vol6.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_0185JPkz1NDK6c12fpbT68Hm",
+   "builder": "M5-VERIFY-L68-REST/M5-VERIFY-G4-FIX seats",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 5,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T16:38Z",
+   "note": "Claude look, robot played to Done at both sizes; review docs/v2-gallery/reviews/rev-m5-1.json"
+  },
+  {
+   "lesson": "g5-math/cgrid6",
+   "commit": "3cb254b06",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/g5-math/cgrid6.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_0185JPkz1NDK6c12fpbT68Hm",
+   "builder": "M5-VERIFY-L68-REST/M5-VERIFY-G4-FIX seats",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 5,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T16:38Z",
+   "note": "Claude look, robot played to Done at both sizes; review docs/v2-gallery/reviews/rev-m5-1.json"
+  },
+  {
+   "lesson": "g5-math/conv6",
+   "commit": "3cb254b06",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/g5-math/conv6.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_0185JPkz1NDK6c12fpbT68Hm",
+   "builder": "M5-VERIFY-L68-REST/M5-VERIFY-G4-FIX seats",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 5,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T16:38Z",
+   "note": "Claude look, robot played to Done at both sizes; review docs/v2-gallery/reviews/rev-m5-1.json"
+  },
+  {
+   "lesson": "g5-math/mfr6",
+   "commit": "3cb254b06",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/g5-math/mfr6.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_0185JPkz1NDK6c12fpbT68Hm",
+   "builder": "M5-VERIFY-L68-REST/M5-VERIFY-G4-FIX seats",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 5,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T16:38Z",
+   "note": "Claude look, robot played to Done at both sizes; review docs/v2-gallery/reviews/rev-m5-1.json"
+  },
+  {
+   "lesson": "g5-math/dfr6",
+   "commit": "3cb254b06",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/g5-math/dfr6.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_0185JPkz1NDK6c12fpbT68Hm",
+   "builder": "M5-VERIFY-L68-REST/M5-VERIFY-G4-FIX seats",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 5,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T16:38Z",
+   "note": "Claude look, robot played to Done at both sizes; review docs/v2-gallery/reviews/rev-m5-1.json"
+  },
+  {
+   "lesson": "g5-math/mdec6",
+   "commit": "3cb254b06",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/g5-math/mdec6.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_0185JPkz1NDK6c12fpbT68Hm",
+   "builder": "M5-VERIFY-L68-REST/M5-VERIFY-G4-FIX seats",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 5,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T16:38Z",
+   "note": "Claude look, robot played to Done at both sizes; review docs/v2-gallery/reviews/rev-m5-1.json"
+  },
+  {
+   "lesson": "g5-math/pv6a",
+   "commit": "3cb254b06",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/g5-math/pv6a.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_0185JPkz1NDK6c12fpbT68Hm",
+   "builder": "M5-VERIFY-L68-REST/M5-VERIFY-G4-FIX seats",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 5,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T16:38Z",
+   "note": "Claude look, robot played to Done at both sizes; review docs/v2-gallery/reviews/rev-m5-1.json"
+  },
+  {
+   "lesson": "g7-math/pct8",
+   "commit": "5aa0bb7f4",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/g7-math/pct8.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_0185JPkz1NDK6c12fpbT68Hm",
+   "builder": "M7-VERIFY-L68-REST/M7-VERIFY-M678-S1 seats",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 5,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T16:38Z",
+   "note": "Claude look, robot played to Done at both sizes; review docs/v2-gallery/reviews/rev-m7-1.json"
+  },
+  {
+   "lesson": "g7-math/int8",
+   "commit": "5aa0bb7f4",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/g7-math/int8.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_0185JPkz1NDK6c12fpbT68Hm",
+   "builder": "M7-VERIFY-L68-REST/M7-VERIFY-M678-S1 seats",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 5,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T16:38Z",
+   "note": "Claude look, robot played to Done at both sizes; review docs/v2-gallery/reviews/rev-m7-1.json"
+  },
+  {
+   "lesson": "g7-math/prop8",
+   "commit": "5aa0bb7f4",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/g7-math/prop8.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_0185JPkz1NDK6c12fpbT68Hm",
+   "builder": "M7-VERIFY-L68-REST/M7-VERIFY-M678-S1 seats",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 5,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T16:38Z",
+   "note": "Claude look, robot played to Done at both sizes; review docs/v2-gallery/reviews/rev-m7-1.json"
+  },
+  {
+   "lesson": "g7-math/ineq8",
+   "commit": "5aa0bb7f4",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/g7-math/ineq8.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_0185JPkz1NDK6c12fpbT68Hm",
+   "builder": "M7-VERIFY-L68-REST/M7-VERIFY-M678-S1 seats",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 5,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T16:38Z",
+   "note": "Claude look, robot played to Done at both sizes; review docs/v2-gallery/reviews/rev-m7-1.json"
+  },
+  {
+   "lesson": "g7-math/story8",
+   "commit": "5aa0bb7f4",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/g7-math/story8.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_0185JPkz1NDK6c12fpbT68Hm",
+   "builder": "M7-VERIFY-L68-REST/M7-VERIFY-M678-S1 seats",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 5,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T16:38Z",
+   "note": "Claude look, robot played to Done at both sizes; review docs/v2-gallery/reviews/rev-m7-1.json"
+  },
+  {
+   "lesson": "g7-math/dec8",
+   "commit": "5aa0bb7f4",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/g7-math/dec8.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_0185JPkz1NDK6c12fpbT68Hm",
+   "builder": "M7-VERIFY-L68-REST/M7-VERIFY-M678-S1 seats",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 5,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T16:38Z",
+   "note": "Claude look, robot played to Done at both sizes; review docs/v2-gallery/reviews/rev-m7-1.json"
+  },
+  {
+   "lesson": "g7-math/rat8b",
+   "commit": "5aa0bb7f4",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/g7-math/rat8b.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_0185JPkz1NDK6c12fpbT68Hm",
+   "builder": "M7-VERIFY-L68-REST/M7-VERIFY-M678-S1 seats",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 5,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T16:38Z",
+   "note": "Claude look, robot played to Done at both sizes; review docs/v2-gallery/reviews/rev-m7-1.json"
+  },
+  {
+   "lesson": "g7-math/rat8a",
+   "commit": "5aa0bb7f4",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/g7-math/rat8a.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_0185JPkz1NDK6c12fpbT68Hm",
+   "builder": "M7-VERIFY-L68-REST/M7-VERIFY-M678-S1 seats",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 5,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T16:38Z",
+   "note": "Claude look, robot played to Done at both sizes; review docs/v2-gallery/reviews/rev-m7-1.json"
+  },
+  {
+   "lesson": "g7-math/simp8",
+   "commit": "5aa0bb7f4",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/g7-math/simp8.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_0185JPkz1NDK6c12fpbT68Hm",
+   "builder": "M7-VERIFY-L68-REST/M7-VERIFY-M678-S1 seats",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 5,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T16:38Z",
+   "note": "Claude look, robot played to Done at both sizes; review docs/v2-gallery/reviews/rev-m7-1.json"
+  },
+  {
+   "lesson": "g7-math/eq8",
+   "commit": "5aa0bb7f4",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/g7-math/eq8.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_0185JPkz1NDK6c12fpbT68Hm",
+   "builder": "M7-VERIFY-L68-REST/M7-VERIFY-M678-S1 seats",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 5,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T16:38Z",
+   "note": "Claude look, robot played to Done at both sizes; review docs/v2-gallery/reviews/rev-m7-1.json"
+  }
+ ]
 }
