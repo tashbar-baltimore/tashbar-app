@@ -1,5 +1,52 @@
 # Kriyah Kingdom: continue and fix the creep (prompt, 2026-12-20; newest Kriyah prompt, wins over older ones where they differ)
 
+## HoS 2026-12-22 11:30 ET: functional overhaul of the flow, not more art or animation (newest; wins where it differs)
+
+He played the latest pre-live:
+- grown-up buttons still jump around;
+- "Who is reading today?" shows several of the same name (bro, bro, bro);
+- he does not know what happens next, and levels feel random;
+- movement is choppy;
+- goals and progress cannot be measured.
+
+Source seen by Dot: `app-grownups.js` d9430e98 `boysPage` mixes picking a reader (names repeat) with class join/share and admin; the home in `app.js` d158b5a4 mixes checkup, lesson, map, palace, tour, report and reset.
+
+1. **Split the grown-up's door from the boy's path.**
+   - The grown-up picks the reader: one unique shield and name each, with Start or Resume; default to the last one chosen when that fits; switch or sign out only on purpose.
+   - Inside a signed-in Tashbar 2.0, skip the picker.
+   - No admin clutter on the boy's path, and only one route to each task.
+2. **Every screen is STEP 1/2/3 with ONE main action** and a short spoken line for his age.
+   - Right / Not yet for the grown-up sit in the same fixed place, with the same keys, on every scored read, placement and lesson card.
+   - Keep their space even when the content height changes; nothing ever covers them.
+   - Test their boxes across ALL scoring variants at 1366 and 390.
+3. **First session:**
+   - "Let's find your starting place".
+   - A short adaptive quest of real reads (lantern or checkpoint), rewarding.
+   - Then show exactly which land and skill he learns next.
+   - A brief model, a coached read, then an unaided check.
+   - Progress he can see, earned by the skill; the first success within 1-2 minutes.
+   - If placement needs longer: start at a safe provisional level and resume placement later.
+4. **Returning boy:**
+   - Resume today's exact task.
+   - Level progress he can see, one simple next target, reading skill earned (never random taps or rank).
+   - Purposeful practice and short repair; no guessing or rushing.
+   - The Garden and replays only at clear checkpoints.
+5. **For the grown-up: a live skill map.** Expected skill, actual unaided right answers, the gap, the next action, time.
+6. **Movement:** reuse the existing art; smooth and immediate; skip animation that does not teach; cap light effects. Measure input and transition time, and the weakest real Chromebook separately from a simulated one.
+7. **Proof (GATE builds, SHIP plays), on the isolated pre-live:**
+   - a fictional NEW learner and a fictional RETURNING learner;
+   - 3 different scored cards, one miss on purpose;
+   - placement accurate, no lost progress;
+   - time and clicks, button positions stable, clear steps, and the actual next reading skill.
+
+Keep the course, placement and real mastery. No new Hebrew recordings, no production publish. ONE-COURSE: the 2.0 sign-in bypass and one record.
+
+FEEDBACK.md rows (GATE adds them in his words with its next kriyah-system merge):
+- HOS-1222-4 "Grown-up buttons still jump around." | big
+- HOS-1222-5 "Who is reading today? shows the same name many times (bro, bro, bro)." | big
+- HOS-1222-6 "I don't know what happens next; levels feel random; I can't measure the goals or progress." | big
+- HOS-1222-7 "Movement is choppy." | big
+
 ## HoS 2026-12-22 09:32 ET: the first session is not ready (newest; wins where it differs). Seats: GATE builds, SHIP plays, RECORDINGS waits. No new seat.
 
 He played placement himself: a bare Alef or Beis on a half-circle of color; a long, repetitive test before any fun; beautiful backgrounds but stale navigation; no clear next place.
