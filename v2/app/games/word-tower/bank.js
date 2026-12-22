@@ -398,6 +398,17 @@
       ['word', 'New York, in the winter of 1905. Shmuel sold apples.', 'Tap the season.', ['winter'], 'When: the <b>winter</b> of 1905.'],
       ['pick', '', 'Why read a historical novel?', ['to feel what it was like', 'to skip all of the history', 'it has no facts']
 , 'To <b>feel what it was like</b>.']
+    ] },
+    { id: 'R8-4', skill: 'RDG.L08.04', lesson: 'reading/r8-4', name: 'Nonfiction and story', items: [
+      ['pick', '', 'What does nonfiction give?', ['true facts', 'made-up people and their feelings', 'only pictures'], 'Nonfiction gives <b>true facts</b>.'],
+      ['pick', '', 'What does a story show?', ['people and how they feel', 'only true facts', 'a list of numbers'], 'A story shows <b>people and feelings</b>.'],
+      ['word', 'Every letter must stand alone. No letter may touch another one.', 'Tap what no letter may do.', ['touch'], 'No letter may <b>touch</b> another.'],
+      ['word', 'Suddenly Abba stopped. A tiny drop of ink had spread. He held his breath.', 'Tap the word that shows he was worried.', ['held'], 'He <b>held</b> his breath.'],
+      ['pick', 'A Sefer Torah has 304,805 letters.', 'Where does it say so?', ['only in the nonfiction', 'only in the story', 'in both'], 'The count is <b>only in the nonfiction</b>.'],
+      ['pick', 'Abba dipped his quill in ink.', 'Where does it say so?', ['in both', 'only in the nonfiction', 'only in the story'], 'Quill and ink: <b>in both</b>.'],
+      ['line', 'Abba smiled. A sofer writes with a quill. Writing a Torah takes about a year.', 'Tap the sentence that is only in the story.', 'Abba smiled.', 'Feelings are <b>only in the story</b>.'],
+      ['pick', '', 'Why read them side by side?', ['the facts explain the story', 'they are the very same text', 'both are made up']
+, '<b>The facts explain the story.</b>']
     ] }
   ];
   var BY = {};
