@@ -1,0 +1,109 @@
+{
+ "game": "focus-cart (The Downhill Run), game half of g3-math times1-4",
+ "chapter": "G-CART pass 1: sloped road, rocks after gates 3/6/9, crest jump, rival quips, edge tags, photo finish, fireworks",
+ "reviewer": "fresh reviewer agent (not the builder)",
+ "date": "2026-12-22",
+ "branch": "claude/jolly-mendel-kbidor",
+ "version": "eae8f99a",
+ "how": "Built with V2_OUT (the build stops on two word-tower pictures not in art/, not this game; the focus-cart files and pictures were all in the output). Played headless Chromium (NOT a Chromebook) at 1366x768 and 390x844 (touch), level T3 (times3), about 10 full races: all right, wrong on purpose at chosen gates, rocks dodged and rocks hit, and a Calm run (reducedMotion 'reduce'). Every row on screen checked with CARTBANK.judge (about 110 rows, 0 bad), plus an independent script over the whole bank: 9144 rows (every fact of T1-T4, 1 and 2 look-alikes, pressure close 1-3): exactly one right gate, equal to a x b, no repeated values, 0 bad. Checked by script: race clock during rocks and the crest (stops; +0.6 s only on a rock hit), gate numbers never covered once fully on screen (elementFromPoint, both sizes), every banner logged with its time. Sound not heard (headless).",
+ "wrong_answers": {
+  "count": 0,
+  "examples": [],
+  "note": "9144 bank rows and about 110 played rows: one right gate each. One weak (not wrong) reason: for 2 x 0 the look-alike 2 says 'Times 2 is double: 0 + 0.', true but it does not name the mistake ('Times 0 is always 0.' would)."
+ },
+ "ingredients": {
+  "1": {
+   "score": 3,
+   "why": "A race down the mountain against Max, Eli and Sam is clear, but nothing is at stake beyond the place; no one needs him at the bottom.",
+   "change": "One line and one picture at the start: what the winner gets or who is waiting at the bottom (a trophy for the class, a family at the finish line), paid off on the finish card."
+  },
+  "2": {
+   "score": 4,
+   "why": "Live place, rivals passing back and forth, edge tags ('Sam > 2 gates ahead'), '3 gates to the finish!', rocks, a photo finish. Weakness: at the photo finish the rival karts are not on screen (placeRivals only shows them in play/count), so the 'So close!' moment shows his kart alone; and 'Photo finish! So close!' also shows when he WON."
+  },
+  "3": {
+   "score": 4,
+   "why": "Sloped road, bobbing karts, wheel dust, speed lines, crest air and landing puff, eagle, rivals spinning. Not measured on a Chromebook."
+  },
+  "4": {
+   "score": 3,
+   "why": "Real library pictures (karts, gates, rocks, pines, sky, finish scene). But the boy on the finish picture is a different-looking, younger cartoon boy (goggles, no glasses) from the driver of his red kart; rival karts often sit on top of his kart and, on the phone, on top of the rocks (rocks are drawn on the canvas under the DOM karts)."
+  },
+  "5": {
+   "score": 4,
+   "why": "Steering answers at once (tap or arrow keys); right gate: freeze, road kick, boost, trick ('Turbo! Hop!'), nitro after 3."
+  },
+  "6": {
+   "score": 3,
+   "why": "A miss costs (skid, stall, time runs, streak and nitro gone, rivals pass) and the reason line with the dot picture is good ('Take away one 9, not 10.', 'The digits are turned around.'); 2 alike misses open Learn it. But the miss is a full 360-degree spin of the kart (G.skid), a show rather than a 1-second stop, and it runs in Calm too; and the 'X passed you!' banner lands right on the reason line at 1366 (seen twice)."
+  },
+  "7": {
+   "score": 4,
+   "why": "Five courses with twists (eagle, gold gates, fading fact, night), rocks every 3 gates, crest jumps, steep drops."
+  },
+  "8": {
+   "score": 4,
+   "why": "Gates bar, place, nitro meter, clock and best time, stars per race, the money jar (preview)."
+  },
+  "9": {
+   "score": 3,
+   "why": "Not heard (headless). Code has right/wrong/streak/fanfare/rock/landing sounds and music levels; the rival lines are text only (no voice), so a weak reader misses the jokes."
+  },
+  "10": {
+   "score": 4,
+   "why": "Every move is steering through a times answer; the look-alikes are the real mistakes (next row, digits turned, added, the quick way done wrong)."
+  },
+  "11": {
+   "score": 4,
+   "why": "Level = the lesson's tables (T3 asks 3-9 x 7/8/9 only), 1 in 5 review from the lesson before, the missed fact comes back 2 facts later, 2 alike misses send him to 'Learn it' with the lesson's way."
+  },
+  "humor": {
+   "score": 3,
+   "why": "Warm, self-teasing rival lines and the rival spin on the rocks are a good start and none mocks a miss. But they are small text bubbles only, gone in 2.6 s, often overlapping karts, and the world itself does nothing funny. Timing problem: right after his miss, a rival passes him and says 'Zoom! Catch me if you can!' (seen at gate 5); not about the mistake, but it reads like rubbing it in."
+  },
+  "danger": {
+   "score": 3,
+   "why": "Rocks drop with dust and a shake, one lane open, a harmless tumble; the clock really stops. But it is the same beat three times a race (two rocks, one gap, straight at him), and on the phone the rival karts cover the rocks, so it is hard to see which lane is open."
+  },
+  "suspense": {
+   "score": 4,
+   "why": "The place changing, the edge tags and '3 gates to the finish!' work. The finish needs the rivals in view and correct words to land."
+  },
+  "words": {
+   "score": 3,
+   "why": "Most lines are short and plain. Unclear for a weak 3rd-grade reader: 'Next time I am packing a sail.', 'Did you see that? Me neither!', 'I need more cookies in my engine.'; idioms: 'Oof! Shake it off!', 'Close one!', 'Big air!', 'On fire!'. Wrong meaning: 'Photo finish! So close!' when he won."
+  },
+  "feel": {
+   "score": 4,
+   "why": "Fast, lively, responsive; the right answer is clearly the best moment. Busy at times: 'You passed Max!' / 'Max passed you!' traded 5 times in 10 s in one race."
+  }
+ },
+ "ships": true,
+ "ships_note": "By the rule given (no score below 3, 0 wrong answers) it ships; the must_fix items should still go in the next commit, especially the Calm spin and the banner over the reason line.",
+ "must_fix": [
+  "game.js placeCart: the miss/tumble spin (rotate 360*(1-G.skid/1.2)) also runs in Calm (reduced motion): the kart was seen upside down on a miss in Calm. Turn it off when K.still(); better for everyone: a short wobble (about 15 degrees) instead of a full spin, so a miss is a quick stop, not a show (GREAT-GAMES 6).",
+  "game.js moveRivals: the 'You passed X!' / 'X passed you!' banner (st-banner, top 38%) covers the miss reason line (.fc-why, top 204px) at 1366 (seen at gates 3 and 5), and the rival's dare quip fires in the same moment. While a miss is being shown (row done and not ok, the 2.3 s wait) hold the pass banner and the 'pass' quip (or show the place change only in the 4th/3rd badge).",
+  "game.js / stage S.banner: banners pile up at the same spot: logged 'Max passed you!', 'NITRO!', '3 in a row!', '3 gates to the finish!' inside 250 ms, and 'NITRO!' + '3 in a row!' 150 ms apart show as a double stacked box. Queue them (one at a time, about 0.9 s each) or drop the less important one.",
+  "game.js finish(): when won and close, the card says 'Photo finish! So close!', which reads like a loss. Say 'Photo finish! You won!' when won, 'So close!' only when he lost.",
+  "game.js QUIP: replace 'Next time I am packing a sail.' and 'Did you see that? Me neither!' with plain jokes a weak reader gets (e.g. 'My kart needs new wheels!', 'Hey! That was my lane!')."
+ ],
+ "nice_to_have": [
+  "Photo finish: keep the rival karts drawn in mode 'finish' (placeRivals 'on'), so he sees the nose-to-nose line, then the flash.",
+  "Phone: draw the rocks above the rival karts during the rocks beat, or fade rivals to 40% then, so the open lane is clear.",
+  "More danger with little code: vary the rock beat (a rock rolling across lanes, a gap that switches once, a log), and a short warning sign one gate before ('Rocks next!').",
+  "Humor in the world, not only text: a rival's helmet bouncing off after his spin, a goat on the hill that watches, a voice for the quips (they are text only).",
+  "Rivals overlap his red kart a lot at the start; spread the grid so his kart is never covered.",
+  "Place badge pop ('1st') covers the 'Gate 4/12' text in the top bar for a moment at 1366.",
+  "Cut the pass ping-pong: a second pass by the same rival within about 4 s gives no banner or quip.",
+  "The finish picture boy should match his race driver (cast rule), and the 4th-place card plays confetti; a calmer card for 3rd/4th.",
+  "'Oof! Shake it off!', 'Close one!', 'Big air!', 'On fire!': plainer words ('Bump! Keep going!', 'Just missed them!', 'You flew!', 'Super fast!').",
+  "For 2 x 0 the look-alike 2 should say 'Times 0 is always 0.' rather than 'Times 2 is double: 0 + 0.'"
+ ],
+ "looked_at": [
+  "1366x768: countdown grid, first fact row (5 x 7), gates arriving, rocks beat 1-3 (dodged and hit), crest/Big air, rival quip bubbles, edge tag ('< Sam'), wrong gate with reason line and dots, 'Learn it' card after 2 digit-swap misses, Photo finish card, finish payoff (won 31.8 s; 4th 38.8 s)",
+  "390x844 (touch): first row, rocks beat (rivals cover the rocks), miss with reason line and dots (gate numbers fully visible), double '3 in a row!' banner over the top bar, finish payoff (4th)",
+  "1366x768 Calm (reducedMotion reduce): no rocks, no tilt, no fireworks; kart spun upside down on a miss; pass banner over the reason line",
+  "Not looked at: sound, steering-off and speed-off settings, the end-of-session card, a real Chromebook frame rate"
+ ],
+ "fixed_after": "Must-fix 1-5 done by the builder seat after this review: a short 15-degree wobble on a miss (none in Calm); no pass banner or rival dare for 2.3 s after a miss; banners one at a time (1.65 s apart, stale ones dropped); 'Photo finish! You won!' on a close win; two jokes replaced with plain ones ('Hey! That was my lane!', 'My kart needs a nap.'); plainer banners ('Oof! Still rolling!', 'Hot streak!', 'Up and over!'). focus-cart.js 7 ok, game-mistakes clean."
+}
