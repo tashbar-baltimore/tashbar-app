@@ -79,11 +79,11 @@ GRU({
   big: { label: 'The book note', pic: '/pics/g1-reads-p6.webp', alt: 'Eli, tongue out, points a finger under the lines of the open book showing a hopping bunny while Shmuli and Abba look on',
     lines: ['<b>Shmuli wrote about the book.</b>', 'Five words compare wrong. Fix them.'],
     steps: [
-      P(WR, S('<b>This book is excitinger than that one.</b>'), ['This book is more exciting than that one.', 'This book is excitinger than that one.', 'This book is most exciting than that one.'], 0, 'Long word, two books: <b>more exciting</b>.', { from: 'This book is excitinger than that one.', to: 'This book is more exciting than that one.', pay: 'Fixed!' }),
-      P(WR, S('<b>Hop is the helpfulest bunny of all.</b>'), ['Hop is the most helpful bunny of all.', 'Hop is the helpfulest bunny of all.', 'Hop is the more helpful bunny of all.'], 0, 'Of all: <b>most helpful</b>.', { from: 'Hop is the helpfulest bunny of all.', to: 'Hop is the most helpful bunny of all.' }),
-      P(WR, S('<b>Eli read slowlier than Abba.</b>'), ['Eli read more slowly than Abba.', 'Eli read slowlier than Abba.', 'Eli read most slowly than Abba.'], 0, 'An -ly word: <b>more slowly</b>.', { from: 'Eli read slowlier than Abba.', to: 'Eli read more slowly than Abba.' }),
-      P(WR, S('<b>It is the more colorful book of all.</b>'), ['It is the most colorful book of all.', 'It is the more colorful book of all.', 'It is the colorfulest book of all.'], 0, 'Of all: <b>most colorful</b>.', { from: 'It is the more colorful book of all.', to: 'It is the most colorful book of all.' }),
-      P(WR, S('<b>Eli held it more carefuller than Abba.</b>'), ['Eli held it more carefully than Abba.', 'Eli held it more carefuller than Abba.', 'Eli held it most carefully than Abba.'], 0, 'Never both: <b>more carefully</b>.', { from: 'Eli held it more carefuller than Abba.', to: 'Eli held it more carefully than Abba.' })
+      B("This book is more exciting than that one.", "Fix it. Build it.", "Long word, two books: <b>more exciting</b>.", ["excitinger", "most"], {"from": "This book is excitinger than that one.", "to": "*", "pay": "Fixed!"}),
+      T("Hop is the helpfulest bunny of all.", ["helpfulest"], "Tap the wrong word.", "Of all: <b>most helpful</b>.", {"from": "Hop is the helpfulest bunny of all.", "to": "Hop is the most helpful bunny of all."}),
+      B("Eli read more slowly than Abba.", "Fix it. Build it.", "An -ly word: <b>more slowly</b>.", ["slowlier", "most"], {"from": "Eli read slowlier than Abba.", "to": "*"}),
+      T("It is the more colorful book of all.", ["more"], "Tap the wrong word.", "Of all: <b>most colorful</b>.", {"from": "It is the more colorful book of all.", "to": "It is the most colorful book of all."}),
+      B("Eli held it more carefully than Abba.", "Fix it. Build it.", "Never both: <b>more carefully</b>.", ["carefuller", "most"], {"from": "Eli held it more carefuller than Abba.", "to": "*"})
     ] },
   oops: { who: 'Naftali', say: 'Naftali wrote about Hop. What went wrong?', wrote: 'Hop is the <b>helpfulest</b> of all.',
     opts: ['Helpful is long: use most helpful.', 'Hop needs a small letter.', 'All should be alls.'], right: 0,

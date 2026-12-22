@@ -841,10 +841,10 @@
   "due": "2026-12-25"
  },
  {
-  "id": "GR2-VERIFY-GR2-FIX",
+  "id": "GR2-FIX-GR2-FIX",
   "sn": "Grammar, capitals and punctuation",
   "g": "2",
-  "m": "VERIFY (look)",
+  "m": "FIX",
   "n": 33,
   "ids": [
    "grammar/g2-1",
@@ -883,7 +883,7 @@
   ],
   "owner": "GR2-FIX",
   "rev": "GR-BUILD",
-  "due": "2026-12-27"
+  "due": "2026-12-25"
  },
  {
   "id": "GR3-FIX-GR3-FIX",

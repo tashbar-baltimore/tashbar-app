@@ -13,8 +13,8 @@ var sh = function (s) { return '<p class="spsent"><b>' + s + '</b></p>'; }, tell
 var BE = 'Build the exclamation.', WM = 'Which end mark fits?';
 GRU({
   id: 'gr-g3-5', code: 'GRAM.L03.04', game: { game: 'switch-yard', skill: 'GRAM.L03.04' },
-  alt: { 'How good this cake is!': ['How sweet this cake is!', 'How soft this cake is!'] },
-  skill: 'I can tell an exclamation from a statement or a question.',
+  alt: { 'How good this cake is!': ['How sweet this cake is!', 'How soft this cake is!'], 'What a big mess this is!': ['What a mess this is!'], 'This cake is so flat!': ['This cake is flat!'], 'Hop is so fast!': ['Hop is fast!'], 'The cake is flat now.': ['Now the cake is flat.', 'The cake is now flat.'] },
+  skill: 'I can tell an exclamation from a question.',
   builds: 'Level 3, Lesson 4: commands',
   photos: [['/pics/g1-cake-p4.webp', 'Hop leaps toward the cake as Shmuli and Abba look on'], ['/pics/g1-cake-p7.webp', 'Zeidy opens the bakery door with a big smile'], ['/pics/g1-cake-p8.webp', 'Zeidy holds up a piece of the flat cake while everyone laughs']],
   hook: { label: 'Zeidy comes in', title: 'Strong <em>feeling</em>',
@@ -57,7 +57,7 @@ GRU({
     P('Which one asks? The end marks are hidden.', '', ['How soft the bun is', 'The bun is soft', 'How soft is the bun'], 2, 'The word <b>is</b> before the bun: it asks. <b>How soft is the bun?</b>'),
     P('Which one is an exclamation? The end marks are hidden.', '', ['What is in the bowl', 'What a big mess this is', 'Is the big bowl empty now'], 1, '<b>What a big mess this is!</b> shows strong feeling.'),
     So('Sort: question or exclamation?', QE, [['How sweet is it', 0], ['How sweet it is', 1], ['How fast Hop runs', 1], ['How fast does Hop run', 0]], 'Questions put the helper word before the subject: <b>is it, does Hop</b>.'),
-    P('Which one shows strong feeling? The end marks are hidden.', '', ['Oh no, we made a huge mess', 'We used two big blue bowls', 'We will clean up'], 0, '<b>Oh no, we made a huge mess!</b> shows strong feeling.'),
+    P('Which one shows strong feeling? The end marks are hidden.', '', ['Oh no, we made a huge mess', 'We used two big blue bowls', 'Will we clean up'], 0, '<b>Oh no, we made a huge mess!</b> shows strong feeling.'),
     W('What kind is it? The end mark is hidden.', sh('How hot the oven is'), ['Dovid', 'A question. It starts with the word How.'], ['Avi', 'An exclamation. It shows strong feeling.'], 1, 'The word <b>is</b> comes at the end. It shows feeling. It does not ask: How hot the oven is!', { c: ['Chaim', 'A command. It tells you about the oven.'] })
   ],
   L3: [
@@ -95,7 +95,7 @@ GRU({
     W('Which end mark? Who\'s right?', ctx('Zeidy laughs out loud:', 'That bunny is so silly'), ['Avi', 'A period. It just tells us about the bunny.'], ['Naftali', 'An exclamation mark. Zeidy laughs out loud.'], 1, 'Zeidy laughs out loud. Strong feeling: an exclamation mark.', { c: ['Chaim', 'A question mark. It starts with That.'] }),
     B('How sweet this jam is!', BE, 'The word <b>is</b> at the end, then the exclamation mark: <b>How sweet this jam is!</b>', ['?'], { show: tell('Eli loves the jam. Show strong feeling.') }),
     So('Sort the four kinds.', K4, [['Hop hid under the bench', 0], ['Where did Hop go', 1], ['Look under the bench', 2], ['What a sneaky bunny he is', 3]], 'Tells, asks, tells you to do, shows strong feeling.'),
-    P('Which one shows strong feeling? The end marks are hidden.', '', ['The oven is warm', 'The oven is on the left side', 'This oven is so hot'], 2, '<b>This oven is so hot!</b> shows strong feeling.'),
+    P('Which one shows strong feeling? The end marks are hidden.', '', ['Is the oven warm', 'The oven is on the left side', 'This oven is so hot'], 2, '<b>This oven is so hot!</b> shows strong feeling.'),
     B('Hop is so fast!', BE, 'Strong feeling: <b>Hop is so fast!</b>', ['.'], { show: tell('Shmuli is amazed. Show strong feeling.') }),
     P('What kind is it? The end mark is hidden.', sh('How tall is the cake'), ['a question', 'an exclamation', 'a command'], 0, 'The word <b>is</b> comes before the cake. It asks. A question.'),
     P(WM, ctxg('Abba wants to know:', 'Who ate the frosting'), EM3, 1, 'Abba asks. A question mark.')

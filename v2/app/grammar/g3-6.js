@@ -13,7 +13,7 @@ var WM = 'Which end mark fits?', CQ = 'What is it?';
 GRU({
   id: 'gr-g3-6', code: 'MECH.L03.02', game: { game: 'case', skill: 'MECH.L03.02' },
   alt: { 'Pet the baby goat!': ['Feed the baby goat!', 'Hug the baby goat!'] },
-  skill: 'I can end a command or an exclamation with the right mark.',
+  skill: 'I can end commands and exclamations right.',
   builds: 'Level 3, Lesson 5: exclamations',
   photos: [['/pics/g1-barn-p3.webp', 'Shmuli, Eli and Abba laugh and eat at a long table with jam jars and challah'], ['/pics/g1-barn-p6.webp', 'Shmuli and Eli kneel in the hay as Zeidy holds up a lantern by a mother goat and her baby'], ['/pics/g1-barn-p7.webp', 'Shmuli gently pets a soft baby goat while Eli claps']],
   hook: { label: 'The barn party', title: 'Calm or <em>strong</em>?',
