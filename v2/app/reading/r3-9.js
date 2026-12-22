@@ -17,13 +17,14 @@ var CH = [
   'Hop hops off: one, two, three hops, to the bench. Shmuli goes to write a list for Abba.',
   'When Shmuli is done, Hop is not on his mat. “Where is Hop?”',
   'Shmuli looks in the bag of flour. No Hop. Abba puts on his hat. He checks his coat. No Hop.',
-  'Eli comes in. He looks in a box of rolls. No Hop there, just rolls.',
+  'Dov comes in. He looks in a box of rolls. No Hop there, just rolls.',
   'Shmuli lifts the lid of a big pan. No Hop. Then Abba\'s hat jumps up on his head!',
   'Shmuli sits on a stool, sad. Then the hat jumps again. Shmuli thinks: Hop hops to the bench. The hat was on the bench.',
   'Shmuli says, “Abba, look in your hat!” Abba lifts it. There is Hop, snug inside. “You are right!” says Abba. “Good job.”'
 ];
 RDU({
   pages: CH, pics: ['/pics/g1-hop-p1.webp','/pics/g1-hop-p2.webp','/pics/g1-hop-p3.webp','/pics/g1-hop-p4.webp','/pics/g1-hop-p5.webp','/pics/g1-hop-p6.webp','/pics/g1-hop-p7.webp','/pics/g1-hop-p8.webp'],
+  alts: ['Shmuli sits on a flour sack in the bakery, hugging Hop the bunny and smiling', 'Shmuli laughs while Hop the bunny bounces in three joyful hops across the bakery floor', 'Shmuli bends over and looks puzzled at an empty round mat while Abba in his hat and coat looks on', 'Shmuli peeks into a big paper bag of flour while Abba searches his coat pocket behind him', 'Shmuli and his friend Dov open a box of rugelach while Abba searches his pockets behind them', 'Shmuli lifts the cover of a pan of golden rolls and makes a face while Abba\'s hat jumps off his head', 'Shmuli sits sadly on a stool with his chin in his hands while Abba sits beside him and looks up at his hat floating in the air', 'Abba holds his hat upside down with Hop the bunny inside it while Shmuli and Dov laugh'],
   id: 'rd-r3-9', code: 'RDG.L03.09', game: { game: 'word-tower', skill: 'RDG.L03.09' }, shufPicks: true,
   grower: { label: 'Story shelf', slots: 40 },
   skill: 'I can find the clues and solve a mystery.',
@@ -35,7 +36,7 @@ RDU({
   hookb: P('Where are Shmuli and Hop?', CH[0], ['in the bakery', 'in the sukkah', 'in the barn'], 0, 'It says: <b>in the bakery</b>.', { pay: 'The bakery!' }),
   warm: [
     P('Who is the boy like?', 'A tree needs deep roots to stand. A boy needs Torah to stand strong.', ['the tree', 'the wind', 'the sun'], 0, 'Both need something deep to stand: <b>the tree</b>.'),
-    P('What comes first?', 'First, Shmuli looks in the flour. Next, Eli looks in the rolls.', ['Shmuli looks in the flour.', 'Eli looks in the box of rolls.', 'Abba lifts his hat.'], 0, 'It says <b>First</b>: the flour.')
+    P('What comes first?', 'First, Shmuli looks in the flour. Next, Dov looks in the rolls.', ['Shmuli looks in the flour.', 'Dov looks in the box of rolls.', 'Abba lifts his hat.'], 0, 'It says <b>First</b>: the flour.')
   ],
   teach: [
     { label: 'a clue', title: 'A clue can look small', text: 'Abba sets his hat on the bench.',
@@ -52,7 +53,7 @@ RDU({
     P('Where does Abba set his hat?', CH[0], ['on the bench', 'on the shelf', 'in a box'], 0, 'It says: <b>on the bench</b>.', { hint: 'Read the last sentence.' }),
     P('Where does Hop like to nap?', CH[0], ['in warm, dark spots', 'on a cold floor', 'in the sun'], 0, 'It says: <b>in warm, dark spots</b>.', { hint: 'Find the word nap.' }),
     T('Then Abba\'s hat jumps up on his head!', ['jumps'], 'Tap the strange word.', 'Hats can not <b>jump</b>. Something is inside!', { hint: 'What can a hat not do?' }),
-    W(RT, CH[5] + ' What is the best clue?', ['Avi', 'The hat jumps. Hats can not jump.'], ['Yehuda', 'The pan is big. Big pans have lids.'], 0, 'A hat that jumps is strange: <b>the best clue</b>.', { c: ['Naftali', 'Eli has rolls. Rolls are good.'], hint: 'What is strange here?', pay: 'Avi got it!' })
+    W(RT, CH[5] + ' What is the best clue?', ['Avi', 'The hat jumps. Hats can not jump.'], ['Yehuda', 'The pan is big. Big pans have lids.'], 0, 'A hat that jumps is strange: <b>the best clue</b>.', { c: ['Naftali', 'Dov has rolls. Rolls are good.'], hint: 'What is strange here?', pay: 'Avi got it!' })
   ],
   levels: ['Level 1: little mysteries', 'Level 2: Where Is Hop?', 'Level 3: write or right?'],
   L1: [
@@ -66,7 +67,7 @@ RDU({
   ],
   L2: [
     P('How does Shmuli know where Hop is?', CH[6], ['The hat jumps, and Hop went to the bench.', 'Abba likes to wear his black hat.', 'The hat is black.'], 0, 'He puts the clues together: <b>the hat jumps</b>, and Hop went to the bench.'),
-    P('Which clue comes first in the story?', '', ['Abba sets his hat on the bench.', 'The hat jumps.', 'Eli looks in the box of rolls.'], 0, 'At the start: <b>Abba sets his hat on the bench.</b>'),
+    P('Which clue comes first in the story?', '', ['Abba sets his hat on the bench.', 'The hat jumps.', 'Dov looks in the box of rolls.'], 0, 'At the start: <b>Abba sets his hat on the bench.</b>'),
     W(RT, CH[0] + ' Why is the hat a good spot for Hop?', ['Tzvi Hirsch', 'It is warm and dark. Hop likes that.'], ['Chaim', 'It is big. Hop is big.'], 0, 'Hop likes <b>warm, dark spots</b>. A hat is one.', { c: ['Avrumi', 'It is black. Hop likes black.'], pay: 'Tzvi Hirsch got it!' }),
     P('Where does Hop go when he hops off?', CH[1], ['to the bench', 'to the hot oven', 'to the door'], 0, 'It says: <b>to the bench</b>.'),
     P('Where do they look and find no Hop?', CH[3] + ' ' + CH[4], ['in the flour and the rolls', 'in the hat', 'on the bench'], 0, 'No Hop <b>in the flour</b> and no Hop <b>in the rolls</b>.'),
@@ -80,15 +81,15 @@ RDU({
     P(WF, '<b>I ___ with a pen.</b>', ['write', 'right', 'white'], 0, 'With a pen: <b>write</b>.'),
     B('You are right!', 'Fix it. Build it.', 'Not wrong: <b>right</b>.', ['write'], { show: fixit('You are write!') })
   ],
-  big: { label: 'The clue card', pic: '/pics/g1-hop-p8.webp', alt: 'Abba holds out his hat with Hop inside while Shmuli and Eli laugh',
+  big: { label: 'The clue card', pic: '/pics/g1-hop-p8.webp', alt: 'Abba holds out his hat with Hop inside while Shmuli and Dov laugh',
     lines: ['<b>Make a clue card for Where Is Hop?</b>', 'Then fix write and right.'],
     steps: [
-      P('What is the first clue?', '', ['Abba sets his hat on the bench.', 'Eli has a big box of warm rolls.', 'The pan is big.'], 0, '<b>The hat is on the bench.</b>', { to: 'Clue 1: the hat is on the bench.' }),
+      P('What is the first clue?', '', ['Abba sets his hat on the bench.', 'Dov has a big box of warm rolls.', 'The pan is big.'], 0, '<b>The hat is on the bench.</b>', { to: 'Clue 1: the hat is on the bench.' }),
       P('What is the next clue?', '', ['Hop hops to the bench.', 'Shmuli has a list for Abba.', 'The flour is white.'], 0, '<b>Hop hops to the bench</b>, by the hat.', { to: 'Clue 2: Hop hops to the bench.' }),
-      P('What is the best clue?', '', ['The hat jumps.', 'Eli comes in.', 'Abba checks his coat.'], 0, 'Hats can not jump: <b>the hat jumps</b>.', { to: 'Clue 3: the hat jumps!' }),
+      P('What is the best clue?', '', ['The hat jumps.', 'Dov comes in.', 'Abba checks his coat.'], 0, 'Hats can not jump: <b>the hat jumps</b>.', { to: 'Clue 3: the hat jumps!' }),
       P('So where is Hop?', '', ['in Abba\'s hat', 'in the bag of flour', 'in the pan'], 0, 'Put the clues together: <b>in Abba\'s hat</b>.', { to: 'Hop is in the hat!' }),
       T('Abba says you are write.', ['write'], 'Tap the wrong word.', 'Not wrong: it should be <b>right</b>. Abba says you are right.'),
-      So('Sort them.', ['a clue to where Hop is', 'the mystery', 'not a clue'], [['The hat jumps.', 0], ['Hop hops to the bench.', 0], ['Where is Hop?', 1], ['Hop is not on his mat.', 1], ['Eli has rolls.', 2], ['The pan has a lid.', 2]], 'Clues: <b>the hat jumps; Hop hops to the bench</b>. The mystery: <b>where is Hop?</b>')
+      So('Sort them.', ['a clue to where Hop is', 'the mystery', 'not a clue'], [['The hat jumps.', 0], ['Hop hops to the bench.', 0], ['Where is Hop?', 1], ['Hop is not on his mat.', 1], ['Dov has rolls.', 2], ['The pan has a lid.', 2]], 'Clues: <b>the hat jumps; Hop hops to the bench</b>. The mystery: <b>where is Hop?</b>')
     ] },
   oops: { who: 'Yehuda', say: 'Yehuda has an answer. What went wrong?', wrote: 'Yehuda says: <b>Hop is in the flour.</b>',
     opts: ['They look in the flour, and there is no Hop.', 'Flour needs a capital.', 'Hop needs an s.'], right: 0,
@@ -102,7 +103,7 @@ RDU({
   ],
   check: [
     P('What is the mystery?', CH[2], ['Where is Hop?', 'Who ate the rolls?', 'Where is the hat?'], 0, 'Shmuli asks: <b>Where is Hop?</b>'),
-    P('Who looks in the box of rolls?', CH[4], ['Eli', 'Abba', 'Shmuli'], 0, 'It says: <b>Eli</b> looks in a box of rolls.'),
+    P('Who looks in the box of rolls?', CH[4], ['Dov', 'Abba', 'Shmuli'], 0, 'It says: <b>Dov</b> looks in a box of rolls.'),
     P(WF, '<b>Please ___ your name.</b>', ['write', 'right', 'wrote'], 0, 'With a pen: <b>write</b>.'),
     W(RT, 'The cookie jar is empty. Dov has crumbs on his shirt. Who ate the cookies?', ['Dovid', 'Dov. The crumbs are a clue.'], ['Binyamin', 'The cat. Cats like cookies.'], 0, 'Crumbs on his shirt: <b>Dov</b>.', { c: ['Chaim', 'Abba. He is big.'] }),
     P('What is a big clue?', '', ['a strange thing, like a hat that jumps', 'a long name', 'a red pen'], 0, 'A strange thing is a big clue: <b>a hat that jumps</b>.'),
@@ -114,6 +115,6 @@ RDU({
     P('What does Abba say to Shmuli?', CH[7], ['You are right!', 'Go to bed.', 'Eat a roll with jam.'], 0, 'Abba says: <b>You are right!</b>'),
     P('How do you solve a mystery?', '', ['Put the clues together.', 'Guess fast and do not look.', 'Ask Hop.'], 0, '<b>Put the clues together.</b>')
   ],
-  done: { say: 'I can solve a mystery!', pic: '/pics/g1-hop-p8.webp', alt: 'Abba holds out his hat with Hop inside while Shmuli and Eli laugh',
+  done: { say: 'I can solve a mystery!', pic: '/pics/g1-hop-p8.webp', alt: 'Abba holds out his hat with Hop inside while Shmuli and Dov laugh',
     made: 'The clue card', home: 'Hide a toy at home. Give your family clues to find it.' }
 });

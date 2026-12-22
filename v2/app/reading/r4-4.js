@@ -28,6 +28,7 @@ var t1 = 'The street is white, and the trees are bare. He pulls on his boots and
   t3 = 'Shaya\'s face lights up. He sits with Binyamin.';
 RDU({
   pages: CH, pics: ['/pics/core-c45-p-snow.webp','/pics/core-c45-p-snow.webp','/pics/core-c45-p-snow.webp','/pics/blue-school-backpack.webp','/pics/blue-school-backpack.webp','/pics/core-c45-cast-binyamin.webp','/pics/core-c45-cast-binyamin.webp'],
+  alts: ['Passage: a quiet snowy street of rowhouses, a father shovels', 'Passage: a quiet snowy street of rowhouses, a father shovels', 'Passage: a quiet snowy street of rowhouses, a father shovels', 'A blue school backpack full of pencils and supplies', 'A blue school backpack full of pencils and supplies', 'Character card: Binyamin Yusupov, full body', 'Character card: Binyamin Yusupov, full body'],
   id: 'rd-r4-4', code: 'RDG.L04.04', game: { game: 'word-tower', skill: 'RDG.L04.04' }, shufPicks: true,
   grower: { label: 'Story shelf', slots: 40 },
   skill: 'I can tell what the story does not say, from its clues.',
