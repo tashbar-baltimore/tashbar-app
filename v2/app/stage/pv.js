@@ -1409,7 +1409,7 @@
     PV.workOn = function (it, sel) { var host = $('#pvspots'), el = $('#w ' + sel); if (!it.on || !host || !el || window.innerWidth < 700) return;
       var b = it.on; host.innerHTML = '<div class="pv-onwork" style="left:' + b[0] + '%;top:' + b[1] + '%;width:' + (b[2] - b[0]) + '%;height:' + (b[3] - b[1]) + '%"><div class="pv-onin"></div></div>';
       var box = $('#pvspots .pv-onwork'), inn = $('#pvspots .pv-onin'); inn.appendChild(el); if ($('#pvsc')) $('#pvsc').classList.add('asking');
-      var k = Math.min(1, (box.clientWidth - 6) / Math.max(1, inn.offsetWidth), (box.clientHeight - 6) / Math.max(1, inn.offsetHeight)); inn.style.transform = 'scale(' + k.toFixed(3) + ')'; };
+      var k = Math.min(1, (box.clientWidth - 6) / Math.max(1, inn.offsetWidth), (box.clientHeight - 6) / Math.max(1, inn.offsetHeight)); inn.style.transform = 'translate(-50%, -50%) scale(' + k.toFixed(3) + ')'; };
     if (it.kind === 'mul2') {   /* MULTIPLY BY 2 DIGITS, the standard way (Grade 5): it.a (2-4 digits) × it.b (2 digits). Row 1: a × the ones digit; row 2: a × the tens
          (a 0 holds the ones place); then he adds the two rows. it._steps = row 1, row 2, the total. */
       var mo = it.b % 10, mt = it.b - mo, mr = [it.a * mo, it.a * mt], mv = [], mi = 0, mbuf = '', mbad = false;
