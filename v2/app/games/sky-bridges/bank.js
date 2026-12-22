@@ -971,6 +971,8 @@ window.SKYBANK = {
     var A = String(a), longest = o.every(function (v) { return v === A || v.length < A.length; });   /* G7c: the right beam is never the only long one */
     if (longest && o.length > 2 && !/^Which is/.test(String(d[2]))) { var n = Number(A), c = [n + 1, n - 1, n + 2, n - 2, n + 10, n - 10].map(String).filter(function (v) { return v.length === A.length && Number(v) > 0 && o.indexOf(v) < 0; });
       if (c.length) o[o.length - 2] = c[Math.floor(Math.random() * c.length)]; }
+    if (lv === 'AT' || lv === 'AF') { var ok20 = function (v) { return Number(v) >= 0 && Number(v) <= 20; };   /* CORE-28: the add-to-20 levels keep every choice from 0 to 20 (23 or 25 are easy to rule out) */
+      o = o.map(function (v) { if (ok20(v)) return v; var c = [1, -1, 2, -2, 3, -3].map(function (d) { return String(Number(A) + d); }).filter(function (w) { return ok20(w) && w !== A && o.indexOf(w) < 0; }); return c[0] || v; }); }
     for (var j = o.length - 1; j > 0; j--) { var r = Math.floor(Math.random() * (j + 1)), t = o[j]; o[j] = o[r]; o[r] = t; } return o; },
   slip: function (lv, i) { var d = BY[lv] && items(lv)[i]; return d && BY[lv].op === 'ex' && d[5] != null ? String(d[5]) : null; },   /* the lesson's own mistake on this card (rev3: the send-back fires when it comes twice) */
   judge: function (lv, i, sent) { var d = BY[lv] && items(lv)[i], a = d ? G.answer(lv, d) : null; if (a == null) return { ok: false, right: '' };

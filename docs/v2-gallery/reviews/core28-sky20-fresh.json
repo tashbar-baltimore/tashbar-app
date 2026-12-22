@@ -1,0 +1,41 @@
+{
+  "reviewer": "fresh agent, did not build",
+  "version": "0419ff647 + working tree (uncommitted changes to v2/app/games/half.js, sky-bridges/bank.js, game.js, help.js, v2/tests/sky-bridges.js)",
+  "date": "2026-12-22",
+  "method": "Read add1.js, fact1.js, half.js pick(), game.js pickRun/start/choices; loaded bank.js + help.js in node; enumerated every AT (26) and AF (32) fact, judged 0-20 against each, read every howTo() step and example.",
+  "pairs": {
+    "g1-math/add1+AT": {
+      "scores": { "pair": 4, "words": 2, "answers": 5, "feel": 4 },
+      "why": {
+        "pair": "AT = small sums 6-9 (count them all) + first number 6-9 with second 5-8 (fill the 10): the lesson's two moves, nothing untaught. Small gaps: the lesson's past-10 facts with a small second number (9+2, 9+3, 9+4, 8+3, 8+4, 7+4; we2 is 9+4) and sums of exactly 10 (story items like 4+6, 5+5) are not in AT. half.js lv 'AT' is used because add1.js's own game has no lv.",
+        "words": "Steps follow the lesson (put, count them all; fill the first 10, then the rest) and contain no 'add 10 take 1'. BUT 5 + 3 finds no AT0 example (all three share a 5 or a 3) and falls back to the generic list: 'Example: 6 + 7. Double 6 is 12, one more: 13.' That is near doubles past 10, a method add1 never teaches, shown on a small count-them-all fact. Also '5 is 4 and 1' splits the second number, which add1 only does implicitly (Grade 2 make-a-ten wording); 'Put' has nothing to put on a keypad card.",
+        "answers": "All 26 facts: judge accepts exactly a+b among 0-20 (0 mismatches); every step line's arithmetic checked (needs 10-a, b = (10-a) + rest) and right; every example's arithmetic right.",
+        "feel": "Road = 20 of 26 from a shuffled deck, about 7 small and 13 past-10, no fact twice; a miss brings the fact back and then a fresh unused one (new game.js change). Pick/Who's-right moves use 1.0 distractors that are sometimes over 20 or tiny (8+7: 13, 15, 25), easy to rule out. A boy who passed earlier rungs gets 4 review cards from them (could be C1 count back)."
+      }
+    },
+    "g2-math/fact1+A3,AF": {
+      "scores": { "pair": 2, "words": 3, "answers": 5, "feel": 2 },
+      "why": {
+        "pair": "AF itself is an exact match (make a ten with 8/9 and 4-7, doubles 6-9, next-door doubles 5+6 to 8+9, count on 2-3 from 8/9; every fact crosses 10; only 7+4 of the lesson's count-on facts missing). Two real defects: (1) fact1.js still passes its own game {lv:'C1,A2,A4,A3,A1,A5,A6'}, and HALF.pick() takes the lesson's own lv before half.js, so the live lesson still opens C1 (count back, untaught) and never AF; the half.js edit has no effect. (2) Even fixed, sky-bridges starts the first unpassed named level, so the whole first road is A3 'Make 10' (Grade 1 rung TEN, 11 facts incl. 0+?=10 and 10+?=10, repeated to fill 20 bridges); AF opens only after A3 is passed (17 of 20). The game half of an add-to-20 lesson is a full road of a much easier prerequisite.",
+        "words": "AF steps use the lesson's ways (start with the 9, it needs 1 to make 10, 4 is 1 and 3; double 6 then 1 more; start at the bigger number). Weak points: 'Near doubles:' and 'A double:' name a method (the lesson says it never asks him to name one: 'they match'); the example is chosen by number, not by kind, so doubles, near doubles and count-on cards all show 'Example: 8 + 5 ... make 10' while the steps say a different way. A3's example 'Example: 8 + ? = 15. Count up: 9 to 10 is 2, 10 to 15 is 5' is a missing-addend-to-15 fact (not taught in fact1) and '9 to 10 is 2' reads as wrong arithmetic to a weak reader.",
+        "answers": "All 32 AF facts and 11 A3 facts: judge right (0 mismatches over 0-20 for AF); every AF step line's arithmetic right (8+7 handled once, as a near double).",
+        "feel": "AF alone would feel fine (20 of 32, both orders, no repeats). As linked, the first road is 20 bridges of Make 10 with 11 facts, so about 9 repeats including 10 + ? = 10 and 0 + ? = 10: dull and guessable for a Grade 2 boy. Distractors over 20 (5+8: 23, 3, 13; 5+6: 21, 11, 1) are easy to rule out."
+      }
+    }
+  },
+  "wrongAnswers": 0,
+  "mustFix": [
+    "fact1.js PV.run game: { game:'sky-bridges', skill:'MATH.OPS.L03.03', lv:'C1,A2,A4,A3,A1,A5,A6' } overrides half.js (HALF.pick uses own.lv first). Change it to the new list (or drop lv so half.js wins); also update the header comment 'Game half: The Sky Bridges C1, A2, ...'. Add a test that HALF.pick('g2-math/fact1', <the lesson's own game>) returns the intended lv; the new sky-bridges test passes ?lv= directly and cannot catch this.",
+    "fact1 game half: drop A3 from 'A3,AF' (use 'AF'), or put AF first. Sky Bridges starts the first unpassed named level, so A3 (a Grade 1 Make-10 rung, 11 facts repeated across 20 bridges, with 0 and 10) is the whole first road and AF never appears until A3 is passed. Make-10 is already the lesson's warm-up and is inside every AF make-ten step.",
+    "AT example for 5 + 3: no AT0 example avoids both 5 and 3, so help.js falls back to 'Example: 6 + 7. Double 6 is 12, one more: 13.' (near doubles, untaught in add1). Add an AT0 example with neither number, e.g. [7, 2, 'Example: 7 + 2. Put 7. Put 2 more. Count them all: 9.'], or never fall back to the generic list for AT."
+  ],
+  "nice": [
+    "AF: choose the example by the card's kind (double card -> 7 + 7 example; next-door double -> a double-plus-1 example; count on -> a count-on example) so the example and the steps say the same way.",
+    "AF: say the lesson's words instead of method names: 'The same number two times: 6 + 6.' / '6 + 6 = 12. 1 more.' rather than 'A double:' / 'Near doubles: double the smaller number.'",
+    "AT: say the fill-10 step the add1 way ('8 needs 2 to fill the 10. Put 2. Then put 3 more: 13.') rather than '5 is 2 and 3', which is fact1's Grade 2 wording.",
+    "AT: add the lesson's past-10 facts with a small second number (9+2, 9+3, 9+4, 8+3, 8+4, 7+4) and a few sums of exactly 10 (4+6, 5+5, 3+7) from the story items.",
+    "AF: add 7+4 (a lesson count-on fact).",
+    "Choices for AT/AF: keep distractors inside 0-20 and near the answer (a+b-1, a+b+1, 10+b) instead of 1.0's a+b+10 and a-b, which a boy can rule out by size.",
+    "Review cards on a road (nRev 4 from passed earlier rungs) may be C1 count back on the add1 road; consider limiting review to add levels for AT."
+  ]
+}

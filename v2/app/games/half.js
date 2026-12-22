@@ -124,7 +124,7 @@
     'g2-math/times0': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.OPS.L03.12', does: 'equal groups of 2, 5 and 10' },
     'g2-math/share0': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.OPS.L03.13', does: 'fair shares' },
     /* Level 2 facts (seat 2L, batch 8): both share MATH.OPS.L03.03, so each names its levels (program.json rows) */
-    'g2-math/fact1': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.OPS.L03.03', lv: 'A3,AF', does: 'add facts to 20, the fast way: make a ten, doubles, count on' },
+    'g2-math/fact1': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.OPS.L03.03', lv: 'AF', does: 'add facts to 20, the fast way: make a ten, doubles, count on' },
     'g2-math/fact2': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.OPS.L03.03', lv: 'A7,S1,S2,FX', does: 'take-away facts and fact families' },
     'g2-math/pv4': { game: 'cedar-peak', name: 'The Cedar Peak Cup', skill: 'MATH.PV.L03.04', lv: 'P4', does: 'jump 10 or 100 more or less' },
     /* Grade 2 Word Study (Mrs. Khaver's units) -> Snowline (v2/app/games/snowline, one level per unit, ws-bank.js made from the lessons) */
