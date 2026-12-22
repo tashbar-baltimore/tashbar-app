@@ -1,6 +1,6 @@
 # RD-CORE HANDOFF (Reading comprehension 1-8, Monday core)
 
-Seat RD-CORE, session_01XZmJ1bhUQE5MBBdj2xMxA1, branch `claude/core-rd` (from claude/busy-wright-gwj7bl + claude/v2-all). Took over A8/J3 2026-12-22 03:30 UTC. Board: STATUS row Q "RD-CORE" (and the A8 row note).
+Seat RD-CORE, session_01XZmJ1bhUQE5MBBdj2xMxA1, branch `claude/core-rd` (from claude/busy-wright-gwj7bl + claude/v2-all). Took over A8/J3 2026-12-22 02:40 UTC. Board: STATUS row Q "RD-CORE" (and the A8 row note).
 
 ## Done (2026-12-22)
 1. **Reading maker `v2/app/reading/rd-unit.js`** (loaded after `../grammar/gr-unit.js`, which seat GR-A owns and RD-CORE does not edit). The 26 built pages (r1-1 .. r6-6) call `RDU({...})` with their old data plus `pages` (the story) and `pics` (one picture per page, literal /pics paths so v2/build.js ships them). Shape (TEACH-PRACTICE-DEEPEN 1b, every page has a Word Tower level): Today, Warm-up, Watch me then Together for each way, Try it (6), check (6, pass 5, set B), Done. The story page is the scene: he answers by tapping the sentence of the story that tells him; proved sentences stay starred (scene.work) and Done shows them. Choice questions whose answer is written in exactly one sentence become taps (`proofOf`); others stay choices, at most 1 in 3 of the try. S1 gone on all 26; M7c fixed (r3-1, r6-5 choice lengths).
