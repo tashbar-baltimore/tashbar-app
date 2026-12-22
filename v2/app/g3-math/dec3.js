@@ -51,16 +51,24 @@
     hsq: function () { var k = hk();
       return { kind: 'hsq', n: k, act: true, say: 'Shade <em>0.' + k + '</em>.', short: 'shade 0.' + k, why: '0.' + k + ' is ' + Math.floor(k / 10) + ' rows of 10 and ' + k % 10 + ' more: <b>' + k + '</b> hundredths.' }; },
     hsqT: function () { var k = tk();
-      return { kind: 'hsq', n: k * 10, act: true, say: 'Shade <em>0.' + k + '</em>. It is tenths.', short: 'shade 0.' + k + ' of 100', why: '0.' + k + ' is ' + k + ' tenths. Each tenth is a row of 10: <b>' + k * 10 + '</b> hundredths.' }; },
+      return { kind: 'hsq', n: k * 10, act: true, say: 'Shade <em>0.' + k + '</em>. That is ' + k + ' tenths.', short: 'shade 0.' + k + ' of 100', why: '0.' + k + ' is ' + k + ' tenths. Each tenth is a row of 10: <b>' + k * 10 + '</b> hundredths.' }; },
     hsqM: function () { var k = hk();
       return { kind: 'hsq', n: k, act: true, say: 'A dollar is 100 cents. Shade <em>$0.' + k + '</em>.', short: 'shade $0.' + k, why: '$0.' + k + ' is ' + k + ' cents: <b>' + k + '</b> of the 100.' }; },
     /* make it with coins */
     pay: function (c) { c = c || R(31, 94);
       return { kind: 'pay', n: c, act: true, say: 'Make <em>' + usd(c) + '</em> with coins.', short: 'make ' + usd(c), why: usd(c) + ' is ' + c + ' cents. Quarters first, then dimes, nickels, pennies.' }; }
   };
+  /* what he wrote or made, kept for the board: money as $d.cc, the rest as a decimal */
+  var WROTE = [], amt = function (it) { var money = /\$|price/.test(it.say || '');
+    if (it.kind === 'pay') return '$' + (it.n / 100).toFixed(2);
+    if (it.kind === 'hsq') return (money ? '$' : '') + (it.n / 100).toFixed(2);
+    if (it.kind === 'trays') return (it.n / 10).toFixed(1);
+    if (it.kind === 'pad' && it.dec) return money ? '$' + it.n.toFixed(2) : String(it.n);
+    return null; };
+  Object.keys(I).forEach(function (key) { var g = I[key]; I[key] = function () { var it = g.apply(null, arguments); if (it && it.kind !== 'pick' && !it.onRight) it.onRight = function () { var a = amt(it); if (a) WROTE.push(a); }; return it; }; });
   var LEVELS = [   /* F6: a short try of 6; The Harbour Pilot does the rest */
-    { name: 'Tenths', n: 2, gen: function (k) { return k ? I.hsqT() : I.shade(); } },
-    { name: 'Hundredths', n: 2, gen: function (k) { return k ? I.read() : I.hsq(); } },
+    { name: 'Tenths', n: 2, gen: function (k) { return k ? I.tw() : I.shade(); } },
+    { name: 'Hundredths', n: 2, gen: function (k) { return k ? I.hw() : I.hsq(); } },
     { name: 'Money', n: 2, gen: function (k) { return k ? I.pay() : I.hsqM(); } }
   ];
   var checkSet = function () { return [I.shade(), I.read(), I.hsq(), I.cents(), I.pay(), I.hsqT()]; };
@@ -80,29 +88,38 @@
   S.push({ id: 'review2', sec: 'warm', label: 'Warm-up', run: function (sc) {
     PV.ask(sc, { kind: 'pad', n: 7, max: 2, say: 'Warm-up! The tray is cut in 10. How many tenths are shaded?', show: bar(7), short: '7 of 10', why: '7 of the 10 parts: <b>7</b> tenths, 7/10.' }, 'learn', PV.go);
   } });
-  S.push({ id: 'teach1', sec: 'learn', label: 'Learn: tenths', run: function (sc) {
-    G4.worked(sc, 'Cut a whole in <em>10 parts</em>.', [bar(0), bar(1), bar(7)],
-      ['One tray, cut in 10 equal parts.', 'One part is one tenth: 0.1.', '7 parts: 7 tenths, 0.7.'], '7/10 = <b>0.7</b>. One place after the point.');
+  /* TEACH (1b, review l23g3-s1-fresh3): for each way, Watch me shades on the canteen board (PV.playDemo), then Together right after */
+  S.push({ id: 'teach1', sec: 'learn', label: 'Watch me: tenths', run: function (sc) {
+    PV.playDemo(sc, 'Shade <em>0.7</em>.', { kind: 'trays', w: 1, b: 10, n: 7, say: 'Shade 0.7.', short: 'shade 0.7' }, [
+      { line: 'The tray is cut in 10. One part is 0.1.' },
+      { line: 'I shade 7 parts.', sel: ['[data-tr="1"]', '[data-tr="2"]', '[data-tr="3"]', '[data-tr="4"]', '[data-tr="5"]', '[data-tr="6"]', '[data-tr="7"]'] },
+      { line: '7 tenths is <b>0.7</b>. One place after the point.', wait: 1800 }]);
   } });
-  S.push({ id: 'teach2', sec: 'learn', label: 'Learn: hundredths', run: function (sc) {
-    G4.worked(sc, 'Cut a whole in <em>100 parts</em>.', [sq(0), sq(1), sq(23)],
-      ['A square cut in 100.', 'One small square: 0.01.', '23 squares: 23 hundredths, 0.23.'], '23/100 = <b>0.23</b>. Two places after the point.');
+  S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['0.4 is 4 tenths.', false];
+    PV.ask(sc, { kind: 'trays', w: 1, b: 10, n: 4, say: 'Shade <em>0.4</em>.', short: 'shade 0.4', why: '0.4 is 4 tenths: shade <b>4</b> of the 10.', pay: '0.4!' }, 'learn', PV.go); } });
+  S.push({ id: 'teach2', sec: 'learn', label: 'Watch me: hundredths', run: function (sc) {
+    PV.playDemo(sc, 'Shade <em>0.23</em>.', { kind: 'hsq', n: 23, say: 'Shade 0.23.', short: 'shade 0.23' }, [
+      { line: 'The square is cut in 100. A row is 10.' },
+      { line: '2 rows: 20.', sel: ['[data-hr="0"]', '[data-hr="1"]'] },
+      { line: '3 more squares: 23.', sel: ['[data-hc="20"]', '[data-hc="21"]', '[data-hc="22"]'] },
+      { line: '23 hundredths is <b>0.23</b>. Two places.', wait: 1800 }]);
   } });
-  S.push({ id: 'teach3', sec: 'learn', label: 'Learn: money', run: function (sc) {
-    G4.worked(sc, 'A dollar is <em>100 cents</em>.', [B('$1 = 100¢'), B('1¢ = $0.01'), B('47¢ = $0.47')],
-      ['A dollar is like the whole square.', 'A penny is one hundredth: $0.01.', '47 cents is $0.47.'], 'Dollars, point, then <b>cents</b>.');
+  S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Hundredths take two places.', true]; PV.ask(sc, I.hw(58), 'learn', PV.go); } });
+  S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['Tenths take one place.', true];
+    PV.ask(sc, { kind: 'who', say: 'Write 6 tenths. Who\'s right?', show: B('6 tenths'),
+      opts: [{ name: 'Avi', say: '0.6', pic: PIC.avi }, { name: 'Chaim', say: '0.06', pic: PIC.chaim }, { name: 'Naftali', say: '6.0', pic: PIC.naftali }], right: 0,
+      why: 'Tenths: one place after the point. <b>0.6</b>. Chaim wrote hundredths. Naftali wrote 6 wholes.', pay: 'Avi used one place!' }, 'learn', PV.go); } });
+  S.push({ id: 'teach3', sec: 'learn', label: 'Watch me: money', run: function (sc) {
+    PV.playDemo(sc, 'A dollar is 100 cents. Shade <em>$0.47</em>.', { kind: 'hsq', n: 47, say: 'Shade $0.47.', short: 'shade $0.47' }, [
+      { line: 'The square is one dollar. A square is 1 cent.' },
+      { line: '4 rows: 40 cents.', sel: ['[data-hr="0"]', '[data-hr="1"]', '[data-hr="2"]', '[data-hr="3"]'] },
+      { line: '7 more: 47 cents.', sel: ['[data-hc="40"]', '[data-hc="41"]', '[data-hc="42"]', '[data-hc="43"]', '[data-hc="44"]', '[data-hc="45"]', '[data-hc="46"]'] },
+      { line: '47 cents is <b>$0.47</b>.', wait: 1800 }]);
   } });
   S.push({ id: 'teach4', sec: 'learn', label: 'Learn: cents take 2 places', run: function (sc) {
     G4.worked(sc, 'Cents take <em>2 places</em>.', [B('3 dollars 5 cents'), B('$3.__'), B('$3.05')],
       ['3 dollars and 5 cents.', '3 dollars, then the point.', '5 cents in 2 places: 05.'], '<b>$3.05</b>, never $3.5.');
   } });
-  S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['0.4 is 4 tenths.', false];
-    PV.ask(sc, { kind: 'trays', w: 1, b: 10, n: 4, say: 'Shade <em>0.4</em>.', short: 'shade 0.4', why: '0.4 is 4 tenths: shade <b>4</b> of the 10.', pay: '0.4!' }, 'learn', PV.go); } });
-  S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['Tenths take one place.', true];
-    PV.ask(sc, { kind: 'who', say: 'Write 6 tenths. Who\'s right?', show: B('6 tenths'),
-      opts: [{ name: 'Avi', say: '0.6', pic: PIC.avi }, { name: 'Chaim', say: '0.06', pic: PIC.chaim }, { name: 'Naftali', say: '6.0', pic: PIC.naftali }], right: 0,
-      why: 'Tenths: one place after the point. <b>0.6</b>. Chaim wrote hundredths. Naftali wrote 6 wholes.', pay: 'Avi used one place!' }, 'learn', PV.go); } });
-  S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Hundredths take two places.', true]; PV.ask(sc, I.hw(58), 'learn', PV.go); } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['9 cents needs 2 places.', true]; PV.ask(sc, I.cents(2, 9), 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
   /* the canteen board: four prices with a point, then pay for one with coins */
@@ -115,8 +132,8 @@
   ], bi = 0;
   G4.checkScreen(S, checkSet, box);
   G4.done(S, { say: 'Tenths: 1 place. Hundredths and cents: <em>2 places</em>.', pic: PIC.end, alt: PIC.ealt, title: 'Your canteen board', home: 'Find a price at the store. Read the dollars and the cents.' }, box);
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ lean: true, game: { game: 'harbour', skill: 'MATH.FRAC.L06.02' }, shufPicks: true, scene: { pic: PIC.scene, alt: PIC.alt, tall: true, grows: { drawn: true },   /* every first-try right answer writes one more price in chalk on the canteen board (drawn below) */
-      draw: function (grew) { var k = Math.min(18, STAGE.state ? STAGE.state().filled : 0), h = '', P = ['$0.45', '$1.25', '$0.80', '$2.05', '$0.35', '$1.10', '$0.60', '$3.50', '$0.95', '$1.75', '$0.08', '$2.40', '$0.55', '$1.05', '$0.70', '$4.25', '$0.15', '$1.90'];
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ lean: true, game: { game: 'harbour', skill: 'MATH.FRAC.L06.02' }, shufPicks: true, scene: { pic: PIC.scene, alt: PIC.alt, tall: true, grows: { drawn: true },   /* every right answer writes the amount he made in chalk on the canteen board (drawn below) */
+      draw: function (grew) { var P = WROTE.slice(-18), k = P.length, h = '';   /* the board shows what HE wrote and made right, newest last (fresh review 2) */
         for (var i = 0; i < k; i++) { var x = 54 + (i % 3) * 15.5, y = 8 + Math.floor(i / 3) * 3.9;
           h += '<span class="' + (grew && i === k - 1 ? 'pv-piece new' : 'pv-piece') + '" style="left:' + x + '%;top:' + y + '%;transform:translate(-50%,-50%);color:#f4f1e6;font-weight:800;font-size:clamp(9px,1.25vw,17px);white-space:nowrap;text-shadow:0 0 2px rgba(255,255,255,.35)">' + P[i] + '</span>'; }
         return h; } }, photos: [[PIC.scene, PIC.alt]], id: 'g3-dec3', skill: 'I can read and write tenths and hundredths, and write money with a point.', builds: 'What a fraction means (Level 3), and counting coins', grower: { label: 'Coins', slots: 40 }, screens: S }); });

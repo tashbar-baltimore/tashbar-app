@@ -105,7 +105,7 @@
       '<div class="home"><b>At home:</b> add two prices from a receipt, in columns.</div>');
     window.__pv.done = true;
   } });
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ lean: true, game: { game: 'yard', skill: 'MATH.OPS.L04.14' }, shufPicks: true, scene: { pic: PIC.scene, alt: PIC.alt, grows: { drawn: true },   /* every first-try right answer puts a fresh roll on the wall shelf (drawn below) */
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ lean: true, look: { why: 'Adding and taking away to 10,000 in columns: numbers this big cannot be shown as rolls he counts, so the Friday order slip on the bakery wall is the task and the column he writes, carrying and trading, is the act; the discs model for these numbers was taught in pv10k.' }, game: { game: 'yard', skill: 'MATH.OPS.L04.14' }, shufPicks: true, scene: { pic: PIC.scene, alt: PIC.alt, grows: { drawn: true },   /* every first-try right answer puts a fresh roll on the wall shelf (drawn below) */
       draw: function (grew) { var k = Math.min(16, STAGE.state ? STAGE.state().filled : 0), h = '';
         for (var i = 0; i < k; i++) { var row = Math.floor(i / 8), x = 57.5 + (i % 8) * 1.8 + row * .9, y = 20 - row * 2.8;
           h += '<span class="' + (grew && i === k - 1 ? 'pv-piece new' : 'pv-piece') + '" style="left:' + x + '%;top:' + y + '%;width:1.7%;height:2.8%;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle at 40% 35%,#f6d08b,#c07a2a);border:1px solid #7a4a12"></span>'; }

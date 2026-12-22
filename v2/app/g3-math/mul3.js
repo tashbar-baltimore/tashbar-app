@@ -53,9 +53,9 @@
   /* the column layout for a teach step: carry digits (red, over their column), a, × b, the answer so far */
   var colv = function (a, b, cr, ans) { var L = function (txt, cls, sg, st) { return '<div class="mrow ' + (cls || '') + '"' + (st ? ' style="' + st + '"' : '') + '><span class="ms">' + (sg || '') + '</span><span class="mn">' + txt + '</span></div>'; };
     return '<div style="text-align:center"><div class="mul2t">' + L(cr || '\u2007', '', '', 'color:#e0452b;min-height:30px;font-size:26px') + L(String(a)) + L(String(b), 'mb', '×') + L(ans || '\u2007', 'mt') + '</div></div>'; };
-  S.push({ id: 'teach1', sec: 'learn', label: 'Learn: why it works', run: function (sc) {
-    G4.worked(sc, 'Why it works: 23 is <em>20 and 3</em>.', model(4, [20, 3], [80, 12]),
-      ['23 is 20 and 3.', '4 × 20 = 80.', '4 × 3 = 12.', '80 + 12 = 92. Columns do this fast.'], '4 × 23 = 92.');
+  S.push({ id: 'teach1', sec: 'learn', label: 'Learn: 20 and 3', run: function (sc) {
+    G4.worked(sc, '4 × 23. 23 is <em>20 and 3</em>.', model(4, [20, 3], [80, 12]),
+      ['23 is 20 and 3.', '4 × 20 = 80.', '4 × 3 = 12.', '80 + 12 = 92.'], '4 × 23 = 92.');
   } });
   S.push({ id: 'teach2', sec: 'learn', label: 'Learn: in columns', run: function (sc) {
     G4.worked(sc, 'Multiply in <em>columns</em>. Start at the ones.', [colv(23, 4), colv(23, 4, '1\u2007', '2'), colv(23, 4, '1\u2007', '92')],
@@ -76,7 +76,7 @@
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
   G4.checkScreen(S, checkSet, box);
   G4.done(S, { say: 'Ones first. Write, <em>carry</em>, go on!', pic: PIC.scene, alt: PIC.alt, title: 'Your library orders', home: 'A pack has 24 pencils. How many in 3 packs? Use columns.' }, box);
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ lean: true, game: { game: 'yard', skill: 'MATH.OPS.L04.15' }, shufPicks: true, scene: { pic: PIC.scene, alt: PIC.alt, grows: { drawn: true },   /* every first-try right answer stacks a new chumash on the carpet, waiting for its shelf (drawn below) */
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ lean: true, look: { why: 'Multiplying a number to 999 by one digit in columns: the products are too big to show as chumashim he counts, so the order card on the library carpet is the task and each column he writes, carrying, is the act; arrays for small products were taught in times1 to times5.' }, game: { game: 'yard', skill: 'MATH.OPS.L04.15' }, shufPicks: true, scene: { pic: PIC.scene, alt: PIC.alt, grows: { drawn: true },   /* every first-try right answer stacks a new chumash on the carpet, waiting for its shelf (drawn below) */
       draw: function (grew) { var k = Math.min(18, STAGE.state ? STAGE.state().filled : 0), h = '', C = ['#8e2f2f', '#2f4f8e', '#2f6b45'];
         for (var i = 0; i < k; i++) { var col = Math.floor(i / 9), x = 84 + col * 8, y = 95 - (i % 9) * 2.6;
           h += '<span class="' + (grew && i === k - 1 ? 'pv-piece new' : 'pv-piece') + '" style="left:' + x + '%;top:' + y + '%;width:6.4%;height:2.4%;transform:translate(-50%,-50%);border-radius:2px;background:' + C[i % 3] + ';border:1px solid #2a1a0a;box-shadow:inset 0 -2px 0 #e6c56a"></span>'; }
