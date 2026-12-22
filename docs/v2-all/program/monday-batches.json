@@ -16,21 +16,8 @@
   "id": "MK-VERIFY",
   "sn": "Math",
   "g": "K",
-  "m": "VERIFY (checks)",
-  "n": 1,
-  "ids": [
-   "g0-math/which"
-  ],
-  "owner": "L-K1 session_01XZmJ1f9wT8uuWy1pRr3bZT",
-  "rev": "L-23 (fresh reviewer agent)",
-  "due": "2026-12-26"
- },
- {
-  "id": "MK-VERIFY",
-  "sn": "Math",
-  "g": "K",
   "m": "VERIFY (look)",
-  "n": 19,
+  "n": 20,
   "ids": [
    "g0-math/look5",
    "g0-math/count10",
@@ -48,6 +35,7 @@
    "g0-math/parts",
    "g0-math/ten",
    "g0-math/tens",
+   "g0-math/which",
    "g0-math/long",
    "g0-math/where",
    "g0-math/count"
@@ -781,7 +769,7 @@
   "sn": "Grammar, capitals and punctuation",
   "g": "3",
   "m": "VERIFY (checks)",
-  "n": 25,
+  "n": 22,
   "ids": [
    "grammar/g3-7",
    "grammar/g3-10",
@@ -804,10 +792,7 @@
    "grammar/g3-45",
    "grammar/g3-46",
    "grammar/g3-47",
-   "grammar/g3-48",
-   "grammar/g3-58",
-   "grammar/g3-59",
-   "grammar/g3-70"
+   "grammar/g3-48"
   ],
   "owner": "GR3-FIX",
   "rev": "GR6-FIX",
