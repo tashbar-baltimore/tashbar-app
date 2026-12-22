@@ -1,0 +1,481 @@
+{
+ "batch": "REV-RD3: RD3-VERIFY-WS1-CONNEC (reading/r3-1..r3-9) + RD3-VERIFY-RD-CORE (reading/t0003 t0010 t0017 t0024 t0031 t0038 t0045), 16 Grade 3 reading lessons",
+ "reviewer": "fresh (seat REV-RD3, session_01TScHB33Gda9LZuUuXsHv2o; built none of these lessons: r3 pages by seat RD / WS1-CONNEC, t pages made by RD-CORE's rr2stage.js from the Review Room files)",
+ "date": "2026-12-22",
+ "kind": "lesson",
+ "commit": "see the look records (claude/wonderful-heisenberg-9qci28)",
+ "look": "Built v2 and played every lesson to Done as a made-up boy (robot v2/tests/g2-math-pv.js, G2ONLY=the 16): 1366x768 all right and 390x844 with misses, 32 plays, 0 fails; every screen captured (G2SHOTS) and looked at on contact sheets (r3-1, r3-5, r3-8, t0003, t0017 at both sizes, the rest sampled). This is a Claude look, not a person's look.",
+ "how": "Read every r3 item by hand and re-solved every key from the story; the t pages were read in full by a fresh helper and each of its musts checked against review-room/lessons/*.json before applying. Rule 11 word check (rd-read2 rules, n=30) unchanged on r3-3 and r3-4.",
+ "design": "HOS/RD-CORE QUESTION: Meir failed r7-2 for 'the same story again in the final check'. The r3 pages run on rd-unit.js, whose check is by design 6 unseen proof-taps on the taught story (fresh items, no hints), not a new story; a page cannot change that (only 2 of 6 check items come from its own check choices). The t pages already check on a new story. If Meir's rule holds for every grade, rd-unit.js needs a cold-read check story per page (owner RD-CORE).",
+ "summary": "16 of 16 pass, 0 wrong answers, no score below 3. Musts found and fixed by this seat: 12 (t0003, t0010 x2, t0017 x3, t0024 x2, t0045 x2, r3-3, r3-4). Threes: r3-1 and r3-2 check (same story, by engine design), t0010 hook.",
+ "lessons": {
+  "reading/r3-1": {
+   "reviewer": "fresh (seat REV-RD3, session_01TScHB33Gda9LZuUuXsHv2o; built none of these lessons: r3 pages by seat RD / WS1-CONNEC, t pages made by RD-CORE's rr2stage.js from the Review Room files)",
+   "date": "2026-12-22",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "mistakes": 4,
+    "check": 3,
+    "pictures": 4,
+    "words": 4,
+    "feel": 4
+   },
+   "overall": 3,
+   "verdict": "Pass",
+   "ready": "Ready (after a person look)",
+   "wrong_answers": [],
+   "notes": "Who, what, where, when on The Snow Nose: Watch me lights the words, Together proves each with a tap, the Try and check prove on the story. Every key re-solved: right.",
+   "must_fix": [],
+   "should_fix": [],
+   "threes": [
+    "check: The check is 6 fresh proof-taps on the taught story (rd-unit.js design: unseen Try items first, no hints), not a cold read; see 'design' below."
+   ]
+  },
+  "reading/r3-2": {
+   "reviewer": "fresh (seat REV-RD3, session_01TScHB33Gda9LZuUuXsHv2o; built none of these lessons: r3 pages by seat RD / WS1-CONNEC, t pages made by RD-CORE's rr2stage.js from the Review Room files)",
+   "date": "2026-12-22",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "mistakes": 4,
+    "check": 3,
+    "pictures": 4,
+    "words": 4,
+    "feel": 4
+   },
+   "overall": 3,
+   "verdict": "Pass",
+   "ready": "Ready (after a person look)",
+   "wrong_answers": [],
+   "notes": "Why/because on The Flat Cake: the reason after because, the reason with no clue word, which sentence tells why. Every key re-solved: right.",
+   "must_fix": [],
+   "should_fix": [],
+   "threes": [
+    "check: The check is 6 fresh proof-taps on the taught story (rd-unit.js design: unseen Try items first, no hints), not a cold read; see 'design' below."
+   ]
+  },
+  "reading/r3-3": {
+   "reviewer": "fresh (seat REV-RD3, session_01TScHB33Gda9LZuUuXsHv2o; built none of these lessons: r3 pages by seat RD / WS1-CONNEC, t pages made by RD-CORE's rr2stage.js from the Review Room files)",
+   "date": "2026-12-22",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "mistakes": 4,
+    "check": 4,
+    "pictures": 4,
+    "words": 4,
+    "feel": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready (after a person look)",
+   "wrong_answers": [],
+   "notes": "Infer with a clue plus what you know (The New Goat); feeling, place and time from clues; the check adds new short clue lines.",
+   "must_fix": [
+    "check 'Hop hides in a basket. He shakes his ears.' (shaking ears is not a fear clue) -> 'He shakes all over.' DONE by this seat"
+   ],
+   "should_fix": [],
+   "threes": []
+  },
+  "reading/r3-4": {
+   "reviewer": "fresh (seat REV-RD3, session_01TScHB33Gda9LZuUuXsHv2o; built none of these lessons: r3 pages by seat RD / WS1-CONNEC, t pages made by RD-CORE's rr2stage.js from the Review Room files)",
+   "date": "2026-12-22",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "mistakes": 4,
+    "check": 4,
+    "pictures": 4,
+    "words": 4,
+    "feel": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready (after a person look)",
+   "wrong_answers": [],
+   "notes": "Opinion with a reason that is true and fits (Rain on Sukkos); the halacha line (eat inside in hard rain) is right.",
+   "must_fix": [
+    "check tap 'Eli folds his arms. He wants the sukkah.' was the Together item word for word -> new 'Dov stamps his feet. He will not go to bed.' DONE by this seat"
+   ],
+   "should_fix": [],
+   "threes": []
+  },
+  "reading/r3-5": {
+   "reviewer": "fresh (seat REV-RD3, session_01TScHB33Gda9LZuUuXsHv2o; built none of these lessons: r3 pages by seat RD / WS1-CONNEC, t pages made by RD-CORE's rr2stage.js from the Review Room files)",
+   "date": "2026-12-22",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "mistakes": 4,
+    "check": 4,
+    "pictures": 4,
+    "words": 4,
+    "feel": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready (after a person look)",
+   "wrong_answers": [],
+   "notes": "Message vs detail (The Lost Tooth): do not blame before you know; little stories in Try and check are new.",
+   "must_fix": [],
+   "should_fix": [],
+   "threes": []
+  },
+  "reading/r3-6": {
+   "reviewer": "fresh (seat REV-RD3, session_01TScHB33Gda9LZuUuXsHv2o; built none of these lessons: r3 pages by seat RD / WS1-CONNEC, t pages made by RD-CORE's rr2stage.js from the Review Room files)",
+   "date": "2026-12-22",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "mistakes": 4,
+    "check": 4,
+    "pictures": 4,
+    "words": 4,
+    "feel": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready (after a person look)",
+   "wrong_answers": [],
+   "notes": "A word's meaning from the words around it (The Bell Mystery) plus to/too/two; the check words (timid, soggy, slurps, lugs) are new.",
+   "must_fix": [],
+   "should_fix": [
+    "check build 'Eli runs too the garden.' offers 'two' as the extra tile; fine as a to/two decoy, but 'too' would match the shown mistake"
+   ],
+   "threes": []
+  },
+  "reading/r3-7": {
+   "reviewer": "fresh (seat REV-RD3, session_01TScHB33Gda9LZuUuXsHv2o; built none of these lessons: r3 pages by seat RD / WS1-CONNEC, t pages made by RD-CORE's rr2stage.js from the Review Room files)",
+   "date": "2026-12-22",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "mistakes": 4,
+    "check": 4,
+    "pictures": 4,
+    "words": 4,
+    "feel": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready (after a person look)",
+   "wrong_answers": [],
+   "notes": "Order words first/next/finally and order with no order word (The Snack Stand); check mixes new little stories.",
+   "must_fix": [],
+   "should_fix": [],
+   "threes": []
+  },
+  "reading/r3-8": {
+   "reviewer": "fresh (seat REV-RD3, session_01TScHB33Gda9LZuUuXsHv2o; built none of these lessons: r3 pages by seat RD / WS1-CONNEC, t pages made by RD-CORE's rr2stage.js from the Review Room files)",
+   "date": "2026-12-22",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "mistakes": 4,
+    "check": 4,
+    "pictures": 4,
+    "words": 4,
+    "feel": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready (after a person look)",
+   "wrong_answers": [],
+   "notes": "Mashal and nimshal (Rabbi Akiva's fox and fish, Berachos 61b, told right): who is like who and why; new meshalim in Try and check.",
+   "must_fix": [],
+   "should_fix": [],
+   "threes": []
+  },
+  "reading/r3-9": {
+   "reviewer": "fresh (seat REV-RD3, session_01TScHB33Gda9LZuUuXsHv2o; built none of these lessons: r3 pages by seat RD / WS1-CONNEC, t pages made by RD-CORE's rr2stage.js from the Review Room files)",
+   "date": "2026-12-22",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "mistakes": 4,
+    "check": 4,
+    "pictures": 4,
+    "words": 4,
+    "feel": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready (after a person look)",
+   "wrong_answers": [],
+   "notes": "A frum mystery: small clues, put them together, a strange thing is a big clue (Hop in Abba's hat); write/right.",
+   "must_fix": [],
+   "should_fix": [],
+   "threes": []
+  },
+  "reading/t0003": {
+   "reviewer": "fresh (seat REV-RD3, session_01TScHB33Gda9LZuUuXsHv2o; built none of these lessons; r3 pages by seat RD / WS1-CONNEC, t pages made by RD-CORE's rr2stage.js from the Review Room files) (t pages read by a fresh helper agent of this seat, every must checked by hand against the Review Room file)",
+   "date": "2026-12-22",
+   "kind": "lesson",
+   "scores": {
+    "skill": 5,
+    "hook": 5,
+    "review": 4,
+    "teach": 5,
+    "together": 5,
+    "practice": 5,
+    "mistakes": 4,
+    "check": 4,
+    "pictures": 4,
+    "words": 4,
+    "feel": 5
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready (after a person look)",
+   "wrong_answers": [],
+   "notes": "Proof versus guess (Clock Tower Mystery): answer, then its proof sentence; the check is a new story.",
+   "must_fix": [
+    "scenes[7] 'Zeidy inspected the clock' -> 'checked' DONE"
+   ],
+   "should_fix": [
+    "scenes[6] 'It runs again after a small help.' -> 'It starts again after a little push.'",
+    "scenes[1].rows[2]: name 'I bet' and 'must have' as guess words too (the check uses 'I bet')",
+    "scenes[17].asks[1]: two near-identical rabbit decoys",
+    "At 1366x768 the last check choices sit below the fold (he scrolls)"
+   ],
+   "threes": []
+  },
+  "reading/t0010": {
+   "reviewer": "fresh (seat REV-RD3, session_01TScHB33Gda9LZuUuXsHv2o; built none of these lessons; r3 pages by seat RD / WS1-CONNEC, t pages made by RD-CORE's rr2stage.js from the Review Room files) (t pages read by a fresh helper agent of this seat, every must checked by hand against the Review Room file)",
+   "date": "2026-12-22",
+   "kind": "lesson",
+   "scores": {
+    "skill": 5,
+    "hook": 3,
+    "review": 4,
+    "teach": 5,
+    "together": 4,
+    "practice": 5,
+    "mistakes": 4,
+    "check": 5,
+    "pictures": 4,
+    "words": 4,
+    "feel": 4
+   },
+   "overall": 3,
+   "verdict": "Pass",
+   "ready": "Ready (after a person look)",
+   "wrong_answers": [],
+   "notes": "Moral: hard part, choice and ending, a lesson for everyone, two-piece proof; case and check stories are new.",
+   "must_fix": [
+    "scenes[14] key 'The water he came from' (he came from a puddle) -> 'His home in the pond' DONE",
+    "scenes[3].fill 'errs' -> 'makes a mistake' DONE"
+   ],
+   "should_fix": [
+    "scenes[12] twin 'Someone took his ride.' -> 'His bike is missing.'",
+    "scenes[11]: introduce Hop ('Hop, Eli's bunny')"
+   ],
+   "threes": [
+    "hook: the opening is a plain case card"
+   ]
+  },
+  "reading/t0017": {
+   "reviewer": "fresh (seat REV-RD3, session_01TScHB33Gda9LZuUuXsHv2o; built none of these lessons; r3 pages by seat RD / WS1-CONNEC, t pages made by RD-CORE's rr2stage.js from the Review Room files) (t pages read by a fresh helper agent of this seat, every must checked by hand against the Review Room file)",
+   "date": "2026-12-22",
+   "kind": "lesson",
+   "scores": {
+    "skill": 5,
+    "hook": 4,
+    "review": 4,
+    "teach": 5,
+    "together": 4,
+    "practice": 5,
+    "mistakes": 4,
+    "check": 4,
+    "pictures": 4,
+    "words": 4,
+    "feel": 5
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready (after a person look)",
+   "wrong_answers": [],
+   "notes": "Trait, reason and result through chapters 4-6; the check asks all three on a new sukkah story.",
+   "must_fix": [
+    "scenes[20].more[0] label 'Boruch:' on Yisroel's story -> 'Yisroel:' DONE",
+    "'Boruch took out a tape.' -> 'a tape measure' DONE (copies in t0031/t0038 rebuilt)",
+    "scenes[22] 'the big square' (no-help check) -> 'He held a level up to the wall.' text and proof DONE"
+   ],
+   "should_fix": [
+    "scenes[9] 'Who is first to say the clue out loud?' is recall, not character; it appears in the check",
+    "scenes[13] 'the club splits up' -> 'goes quiet'",
+    "check screens show the Try story's picture, not the check story's"
+   ],
+   "threes": []
+  },
+  "reading/t0024": {
+   "reviewer": "fresh (seat REV-RD3, session_01TScHB33Gda9LZuUuXsHv2o; built none of these lessons; r3 pages by seat RD / WS1-CONNEC, t pages made by RD-CORE's rr2stage.js from the Review Room files) (t pages read by a fresh helper agent of this seat, every must checked by hand against the Review Room file)",
+   "date": "2026-12-22",
+   "kind": "lesson",
+   "scores": {
+    "skill": 5,
+    "hook": 5,
+    "review": 4,
+    "teach": 4,
+    "together": 5,
+    "practice": 5,
+    "mistakes": 4,
+    "check": 4,
+    "pictures": 4,
+    "words": 4,
+    "feel": 5
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready (after a person look)",
+   "wrong_answers": [],
+   "notes": "Character's view, narrator's clues, my view; a no-score guess first; new check story.",
+   "must_fix": [
+    "scenes[16].more[0] label 'Moishe thinks:' (Yehuda speaks) -> 'Yehuda thinks:' DONE",
+    "scenes[1].rows[1] 'narrator' used before it is explained -> explained DONE"
+   ],
+   "should_fix": [
+    "scenes[3] demo 'than a popper' -> 'than his idea'",
+    "next asks[2] 'entrance' -> 'door'"
+   ],
+   "threes": []
+  },
+  "reading/t0031": {
+   "reviewer": "fresh (seat REV-RD3, session_01TScHB33Gda9LZuUuXsHv2o; built none of these lessons; r3 pages by seat RD / WS1-CONNEC, t pages made by RD-CORE's rr2stage.js from the Review Room files) (t pages read by a fresh helper agent of this seat, every must checked by hand against the Review Room file)",
+   "date": "2026-12-22",
+   "kind": "lesson",
+   "scores": {
+    "skill": 5,
+    "hook": 4,
+    "review": 4,
+    "teach": 5,
+    "together": 5,
+    "practice": 4,
+    "mistakes": 4,
+    "check": 5,
+    "pictures": 4,
+    "words": 4,
+    "feel": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready (after a person look)",
+   "wrong_answers": [],
+   "notes": "Cause, order and compare links with signal words; the check is a new bear article.",
+   "must_fix": [],
+   "should_fix": [
+    "scenes[16] 'stocked' -> 'full of food'",
+    "scenes[14] 'a little spinning helicopter' is a straight word match",
+    "scenes[10] twin 'article' -> 'story'"
+   ],
+   "threes": []
+  },
+  "reading/t0038": {
+   "reviewer": "fresh (seat REV-RD3, session_01TScHB33Gda9LZuUuXsHv2o; built none of these lessons; r3 pages by seat RD / WS1-CONNEC, t pages made by RD-CORE's rr2stage.js from the Review Room files) (t pages read by a fresh helper agent of this seat, every must checked by hand against the Review Room file)",
+   "date": "2026-12-22",
+   "kind": "lesson",
+   "scores": {
+    "skill": 5,
+    "hook": 4,
+    "review": 4,
+    "teach": 5,
+    "together": 5,
+    "practice": 5,
+    "mistakes": 4,
+    "check": 5,
+    "pictures": 4,
+    "words": 4,
+    "feel": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready (after a person look)",
+   "wrong_answers": [],
+   "notes": "Main idea of two texts, what both tell, what one tells, with proof from both; new beaver pair in the check.",
+   "must_fix": [],
+   "should_fix": [
+    "scenes[4] 'church towers' -> 'old towers' (text and proof)",
+    "scenes[12] key closer to the text's words"
+   ],
+   "threes": []
+  },
+  "reading/t0045": {
+   "reviewer": "fresh (seat REV-RD3, session_01TScHB33Gda9LZuUuXsHv2o; built none of these lessons; r3 pages by seat RD / WS1-CONNEC, t pages made by RD-CORE's rr2stage.js from the Review Room files) (t pages read by a fresh helper agent of this seat, every must checked by hand against the Review Room file)",
+   "date": "2026-12-22",
+   "kind": "lesson",
+   "scores": {
+    "skill": 5,
+    "hook": 4,
+    "review": 4,
+    "teach": 5,
+    "together": 5,
+    "practice": 5,
+    "mistakes": 4,
+    "check": 4,
+    "pictures": 4,
+    "words": 4,
+    "feel": 5
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready (after a person look)",
+   "wrong_answers": [],
+   "notes": "Literal versus picture words: read word for word, then find the clue; literal lines mixed in so he decides each time.",
+   "must_fix": [
+    "scenes[22].more[0] labels 'under the weather:'/'lend a hand:' on 'all ears'/'hit the hay' -> matched DONE",
+    "check set B repeated the Try idiom 'all ears' -> 'hung on every word' DONE"
+   ],
+   "should_fix": [
+    "scenes[15] 'a sudden thrill' -> 'very excited'",
+    "scenes[20] why calls the dust a cloud"
+   ],
+   "threes": []
+  }
+ }
+}
