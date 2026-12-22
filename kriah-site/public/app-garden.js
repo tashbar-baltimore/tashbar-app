@@ -36,7 +36,7 @@ function catchPage(){
     const stars=r.hit>=12&&r.miss<=1?3:r.hit>=8&&r.miss<=3?2:1; Game.Sound.play(stars===3?'sfx-fanfare-1':'sfx-star-'+stars); Stage.off(); RUN=null;
     app.innerHTML=`<section class="panel reward"><div class="stars">${[1,2,3].map(n=>`<span class="${n<=stars?'on':''}">&#9733;</span>`).join('')}</div>
       <h2>You caught ${r.hit} <bdi dir="rtl" class="hx">${esc(pair[0])}</bdi>!</h2>
-      <ul class="won"><li>${r.miss?`${r.miss} times you tapped <bdi dir="rtl" class="hx">${esc(pair[1])}</bdi>. Look again: ${esc(P.cue)}`:`You never tapped <bdi dir="rtl" class="hx">${esc(pair[1])}</bdi>. Sharp eyes!`}</li>
+      <ul class="won"><li>${r.miss?`Next time, look closely at <bdi dir="rtl" class="hx">${esc(pair[1])}</bdi>: ${esc(P.cue)}`:`You never tapped <bdi dir="rtl" class="hx">${esc(pair[1])}</bdi>. Sharp eyes!`}</li>
       <li>&#9733; ${nb?`A new best: <b>${r.hit}</b>!`:`Your best: ${best}`}</li></ul>
       <div class="row"><button class="gold" data-go="catch">Play again</button><button data-go="home">Back</button></div></section>`; endSay(stars, nb); }, {demo: round<3});
   RUN={race:true, stop:g.stop}; }
