@@ -1,0 +1,445 @@
+{
+ "batch": "REV-WS78 (WS7-VERIFY-WS78-REV, WS8-VERIFY-WS78-REV)",
+ "reviewer": "fresh (seat REV-WS78, session_01DTZeS9mmBhL1gvHGBtd5ue; built none of these lessons)",
+ "date": "2026-12-22",
+ "kind": "lesson",
+ "commit": "739556f72 (look), fixes 85d093808 + b3058ebed",
+ "summary": "17 of 17 Pass, 0 wrong answers in what the boy is asked. Robot 34 plays FAILS 0 at 1366 and 390. 8 lessons had teaching-line faults fixed by this seat (g7 ws10 ws13 ws14, g8 ws4 ws5 ws6 ws8 ws9; the fixes were checked by a fresh subagent reviewer, who passed 6 and sent back 2 follow-ups, both done). Those 8 need a fresh person look by another session before their look records; the 9 unchanged lessons have look records.",
+ "look": "https://tashbar-learning-v2--board-att1d7su.web.app/g8-words/ws1.html (g7-words/ws10-14, g8-words/ws1-12 the same way); played on a local build of claude/v2-all",
+ "how": "Dumped every field a boy sees in all 17 files (piles, hooks, teach and reteach lines, Who is right, oops, paragraph fixes, rhyme sets, sentences, clues, warm-up, review, heart words) and checked each answer, rule and line by hand against the teaching gate (Meir 2026-12-22 10:56 ET) and the line edit; looked at the screens at 1366 and 390.",
+ "common": [
+  "Same shape in all 17 (ws-unit engine): warm-up from the unit before, 3-4 Watch me with a we-do each, 6 try turns, a 6-question spelling test with a new set. Practice is 6 turns (the game half carries the rest): scored 3.",
+  "Build-the-word shows one more box than parts (boxes = parts + 1, ws-unit.js, by design so the count does not give it away); after \"You got it!\" an empty box stays, which looks unfinished: hide it once solved (ws-unit.js owner).",
+  "Scene signboard words tiny at 390 (as REV-WS6/7)."
+ ],
+ "lessons": {
+  "g7-words/ws11": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 3,
+    "big": 3,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "feel": 4
+   },
+   "wrong_answers": [],
+   "must_fix": [],
+   "fixed_by_this_seat": [],
+   "should_fix": [],
+   "look": "robot played to Done at 1366 (all right, 3 stars) and 390 (with misses, 2 stars) on 739556f72, 0 fails; screens looked at"
+  },
+  "g7-words/ws12": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 3,
+    "big": 3,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "feel": 4
+   },
+   "wrong_answers": [],
+   "must_fix": [],
+   "fixed_by_this_seat": [],
+   "should_fix": [],
+   "look": "robot played to Done at 1366 (all right, 3 stars) and 390 (with misses, 2 stars) on 739556f72, 0 fails; screens looked at"
+  },
+  "g8-words/ws2": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 3,
+    "big": 3,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "feel": 4
+   },
+   "wrong_answers": [],
+   "must_fix": [],
+   "fixed_by_this_seat": [],
+   "should_fix": [],
+   "look": "robot played to Done at 1366 (all right, 3 stars) and 390 (with misses, 2 stars) on 739556f72, 0 fails; screens looked at"
+  },
+  "g8-words/ws3": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 3,
+    "big": 3,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "feel": 4
+   },
+   "wrong_answers": [],
+   "must_fix": [],
+   "fixed_by_this_seat": [],
+   "should_fix": [],
+   "look": "robot played to Done at 1366 (all right, 3 stars) and 390 (with misses, 2 stars) on 739556f72, 0 fails; screens looked at"
+  },
+  "g8-words/ws7": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 3,
+    "big": 3,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "feel": 4
+   },
+   "wrong_answers": [],
+   "must_fix": [],
+   "fixed_by_this_seat": [],
+   "should_fix": [],
+   "look": "robot played to Done at 1366 (all right, 3 stars) and 390 (with misses, 2 stars) on 739556f72, 0 fails; screens looked at"
+  },
+  "g8-words/ws10": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 3,
+    "big": 3,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "feel": 4
+   },
+   "wrong_answers": [],
+   "must_fix": [],
+   "fixed_by_this_seat": [],
+   "should_fix": [],
+   "look": "robot played to Done at 1366 (all right, 3 stars) and 390 (with misses, 2 stars) on 739556f72, 0 fails; screens looked at"
+  },
+  "g8-words/ws11": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 3,
+    "big": 3,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "feel": 4
+   },
+   "wrong_answers": [],
+   "must_fix": [],
+   "fixed_by_this_seat": [],
+   "should_fix": [],
+   "look": "robot played to Done at 1366 (all right, 3 stars) and 390 (with misses, 2 stars) on 739556f72, 0 fails; screens looked at"
+  },
+  "g8-words/ws12": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 3,
+    "big": 3,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "feel": 4
+   },
+   "wrong_answers": [],
+   "must_fix": [],
+   "fixed_by_this_seat": [],
+   "should_fix": [],
+   "look": "robot played to Done at 1366 (all right, 3 stars) and 390 (with misses, 2 stars) on 739556f72, 0 fails; screens looked at"
+  },
+  "g8-words/ws1": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 3,
+    "big": 3,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "feel": 4
+   },
+   "wrong_answers": [],
+   "must_fix": [],
+   "fixed_by_this_seat": [],
+   "should_fix": [
+    "RHY 'mention' lists mansion as a non-rhyme; it nearly rhymes. Use a clear non-rhyme (e.g. 'mountain')."
+   ],
+   "look": "robot played to Done at 1366 (all right, 3 stars) and 390 (with misses, 2 stars) on 739556f72, 0 fails; screens looked at"
+  },
+  "g7-words/ws10": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 3,
+    "big": 3,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 3,
+    "feel": 4
+   },
+   "wrong_answers": [],
+   "must_fix": [],
+   "fixed_by_this_seat": [
+    "Teach line 'Compare? Use a.' was clipped (seen on the 1366 screen); now 'Than compares two things ... To compare, spell it with a: than.'; oops reason 'use than, spelled with a'."
+   ],
+   "should_fix": [],
+   "look": "robot played to Done at 1366 (all right, 3 stars) and 390 (with misses, 2 stars) on 739556f72, 0 fails; screens looked at"
+  },
+  "g7-words/ws13": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 3,
+    "big": 3,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "feel": 4
+   },
+   "wrong_answers": [],
+   "must_fix": [],
+   "fixed_by_this_seat": [
+    "approve sentence 'he did ___ of the trip' -> 'Abba must ___ the trip before we go.'"
+   ],
+   "should_fix": [],
+   "look": "robot played to Done at 1366 (all right, 3 stars) and 390 (with misses, 2 stars) on 739556f72, 0 fails; screens looked at"
+  },
+  "g7-words/ws14": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 3,
+    "big": 3,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "feel": 4
+   },
+   "wrong_answers": [],
+   "must_fix": [],
+   "fixed_by_this_seat": [
+    "Sort hint reads plainly."
+   ],
+   "should_fix": [
+    "Hook card 2 'The middle shape has six straight sides: a polygon' is shown on a color wheel; a plain hexagon picture would teach it better."
+   ],
+   "look": "robot played to Done at 1366 (all right, 3 stars) and 390 (with misses, 2 stars) on 739556f72, 0 fails; screens looked at"
+  },
+  "g8-words/ws4": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 3,
+    "together": 4,
+    "practice": 3,
+    "big": 3,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "feel": 4
+   },
+   "wrong_answers": [],
+   "must_fix": [],
+   "fixed_by_this_seat": [
+    "The check and the paragraph test summarize's double m, but the teach never said it (teaching gate 4): now 'Inside is summary: two m's. Drop the y. Add ize.'"
+   ],
+   "should_fix": [],
+   "look": "robot played to Done at 1366 (all right, 3 stars) and 390 (with misses, 2 stars) on 739556f72, 0 fails; screens looked at"
+  },
+  "g8-words/ws5": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 3,
+    "big": 3,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "feel": 4
+   },
+   "wrong_answers": [],
+   "must_fix": [],
+   "fixed_by_this_seat": [
+    "consequence and consequently parts now show the root sequ (con + sequ + ence) as the note says."
+   ],
+   "should_fix": [],
+   "look": "robot played to Done at 1366 (all right, 3 stars) and 390 (with misses, 2 stars) on 739556f72, 0 fails; screens looked at"
+  },
+  "g8-words/ws6": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 3,
+    "big": 3,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 4,
+    "feel": 4
+   },
+   "wrong_answers": [],
+   "must_fix": [],
+   "fixed_by_this_seat": [
+    "The second opening card reused the scene picture, so the big opening picture did not show at either size, and no coffee machine is visible in it: now 'A small kitchen is a kitchenette.' on kitchen-white-fridge."
+   ],
+   "should_fix": [],
+   "look": "robot played to Done at 1366 (all right, 3 stars) and 390 (with misses, 2 stars) on 739556f72, 0 fails; screens looked at"
+  },
+  "g8-words/ws8": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 3,
+    "big": 3,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "feel": 4
+   },
+   "wrong_answers": [],
+   "must_fix": [],
+   "fixed_by_this_seat": [
+    "malign sentence no longer calls lying lashon hara (that is motzi shem ra): 'Never ___ a person with lies.'"
+   ],
+   "should_fix": [],
+   "look": "robot played to Done at 1366 (all right, 3 stars) and 390 (with misses, 2 stars) on 739556f72, 0 fails; screens looked at"
+  },
+  "g8-words/ws9": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 3,
+    "together": 4,
+    "practice": 3,
+    "big": 3,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "feel": 4
+   },
+   "wrong_answers": [],
+   "must_fix": [],
+   "fixed_by_this_seat": [
+    "The rule 'a whole word inside: ery' gave the wrong spelling for dictionary (diction is a whole word) and the oops 'right' reason was false: now 'a word that ends in e (brave, scene) + ry: ery'; oops: 'Diction does not end in e, so not ery'. greenery (green has no e) replaced by nursery (nurse + ry)."
+   ],
+   "should_fix": [],
+   "look": "robot played to Done at 1366 (all right, 3 stars) and 390 (with misses, 2 stars) on 739556f72, 0 fails; screens looked at"
+  }
+ }
+}

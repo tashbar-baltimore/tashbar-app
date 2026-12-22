@@ -498,7 +498,7 @@ RDR(Object.assign({ code: 'RDG.RR0026.L05', game: { game: 'word-tower', skill: '
    "text": "From the gallery, far above the bay, I watched the searchlight find the little boat. Then a wave as tall as a house rose up out of the dark, and the green light went out. Nobody knew yet if the men were safe. I was sure they were gone. I could not breathe. Reb Shimon put his hand on my shoulder and did not say a word.",
    "asks": [
     {
-     "q": "Where is Dovid, so what can he NOT see?",
+     "q": "Where is the teller, so what can he NOT see?",
      "choices": [
       "Far away on the gallery, so he cannot see the men up close",
       "On the boat, so he sees the men up close",
@@ -514,7 +514,7 @@ RDR(Object.assign({ code: 'RDG.RR0026.L05', game: { game: 'word-tower', skill: '
      "kind": "spot"
     },
     {
-     "q": "What doesn't Dovid know yet?",
+     "q": "What doesn't the teller know yet?",
      "choices": [
       "Whether the men are safe",
       "Whether the searchlight found the boat",
@@ -530,7 +530,7 @@ RDR(Object.assign({ code: 'RDG.RR0026.L05', game: { game: 'word-tower', skill: '
      "kind": "news"
     },
     {
-     "q": "\"I was sure they were gone.\" Why does Dovid tell it this way?",
+     "q": "\"I was sure they were gone.\" Why does the teller tell it this way?",
      "choices": [
       "His fear makes him say it",
       "A plain fact he checked",

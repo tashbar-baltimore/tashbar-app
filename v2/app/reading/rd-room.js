@@ -111,7 +111,8 @@
       return it;
     };
     /* (seenTw is declared before the screens: Watch me prove it takes one twin) */   /* twin stories he has already met (missed ones, mixed review): the check takes only new ones */
-    var twinItem = function (t, P, kind) { seenTw[t.text] = 1; return askItem(t.text, P, t, { kind: kind }); };   /* the twin is a whole question: choices and proof when it has them */
+    var TWIN_PIC = { src: '/pics/core-gm-world-reading.webp', alt: 'An open storybook with light rising from its pages: a new short story.' };   /* REV-RDT25: a twin is another boy's story; with no picture of its own it showed the last story's picture (a kite story beside cupcakes) */
+    var twinItem = function (t, P, kind) { seenTw[t.text] = 1; return askItem(t.text, P || (t.pic ? { src: pic(t.pic), alt: t.alt } : TWIN_PIC), t, { kind: kind }); };   /* the twin is a whole question: choices and proof when it has them */
     var because = function (s) {   /* Say it with proof: the answer, then the proof, from cards */
       var bT = null, A = shuf(s.answers), Pf = shuf(s.proofs), rA = A.filter(function (x) { return x.ok; })[0], rP = Pf.filter(function (x) { return x.ok; })[0];
       return { kind: 'proof', act: true, drawn: 1, say: esc(s.q), n: rA.t, ansText: rA.t + ' because the text says "' + rP.t + '"', short: s.q, why: esc(rP.why || ('The proof: ' + rP.t)),
@@ -158,7 +159,7 @@
         S.push({ id: 'review1', sec: 'warm', label: 'Warm-up', run: function (sc) { var it = askItem(s.text, P, s.ask, { leaf: null }); PV.nextHint = it.hint ? [esc(it.hint), true] : null; PV.ask(sc, it, 'learn', PV.go, { head: H('From the lesson before', '#8a5cc2') }); } }); }
       else if (s.type === 'watch') { S.push({ id: id('teach'), sec: 'learn', label: 'Watch me', run: function (sc) { watch(sc, s); } });
         var tp = sc0.filter(function (x) { return x.type === 'page' && x.ask && x.ask.twin && x !== warmDone && !/review/i.test(x.title || ''); })[0];
-        if (tp) { seenTw[tp.ask.twin.text] = 1; S.push({ id: id('teach'), sec: 'learn', label: 'Watch me prove it', run: function (sc) { setPic(pic(tp.pic), tp.alt); prove(sc, tp.ask.twin); } }); } }
+        if (tp) { seenTw[tp.ask.twin.text] = 1; S.push({ id: id('teach'), sec: 'learn', label: 'Watch me prove it', run: function (sc) { var tw = tp.ask.twin; if (tw.pic) setPic(pic(tw.pic), tw.alt); else setPic(TWIN_PIC.src, TWIN_PIC.alt); prove(sc, tw); } }); } }
       else if (s.type === 'page') {
         if (!s.ask) S.push({ id: id('read'), sec: 'together', label: 'Read', run: function (sc) { setPic(P.src, P.alt); leafOf(s); PV.show(sc, (s.title ? big(s.title, 'Read this page.') : '') + pageHtml(s.text, leafOf(s), '')); PV.info('Read this page. Then turn it.'); PV.next('Turn the page'); } });
         else S.push({ id: id('we'), sec: 'together', label: 'Together', run: function (sc) { var it = askItem(s.text, P, s.ask, { leaf: leafOf(s), twin: true }); PV.nextHint = it.hint ? [esc(it.hint), true] : null; PV.ask(sc, it, 'learn', PV.go); } });
@@ -176,8 +177,8 @@
             .concat(caseAsks.filter(function (c) { return c.a.twin; }).map(function (c) { return function () { return twinItem(c.a.twin, null, c.a.kind); }; }))
             .concat(caseMore.map(function (m) { return function () { return askItem(m.s.text, { src: pic(m.s.pic), alt: m.s.alt }, m.a, {}); }; }))   /* RR-TRY6: case.more = one more short story with the case's questions, so the try is about 6 */
             .concat(tryMore().map(function (m) { return function () { return askItem(m.s.text, { src: pic(m.s.pic), alt: m.s.alt }, m.a, {}); }; }));
-          var i = 0;   /* each call is the next question: a miss shows why, then a new one (no question twice in a row) */
-          PV.ladder(sc, [{ name: sc0.filter(function (x) { return x.type === 'case'; }).length > 1 ? 'Try it' : 'Try it: ' + (s.title || '').replace(/^New [a-z]+: /i, ''), n: Math.min(6, q.length), gen: function () { return q[i++ % q.length](); } }], PV.go); } }); }
+          var i = 0;   /* each call is the next question: a miss shows why, then a new one (no question twice in a row). REV-RDT25: the story's title stays on the label only when every item is from that story (a twin or more story is another boy's story) */
+          PV.ladder(sc, [{ name: (sc0.filter(function (x) { return x.type === 'case'; }).length > 1 || Math.min(6, q.length) > caseAsks.length) ? 'Try it' : 'Try it: ' +(s.title || '').replace(/^New [a-z]+: /i, ''), n: Math.min(6, q.length), gen: function () { return q[i++ % q.length](); } }], PV.go); } }); }
       else if (s.type === 'check') checkS = s;
     });
     /* MIXED REVIEW (no game level follows yet): today's skill twice (the case's twin stories), earlier lessons of his grade three times (L.mix, made by rr2stage.js) */
