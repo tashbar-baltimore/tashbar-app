@@ -411,9 +411,8 @@
   "sn": "Math",
   "g": "8",
   "m": "FIX",
-  "n": 2,
+  "n": 1,
   "ids": [
-   "g8-math/root9",
    "g8-math/real9"
   ],
   "owner": "M678-S1",
@@ -441,6 +440,19 @@
   ],
   "owner": "L68-REST",
   "rev": "L-45-MEAS",
+  "due": "2026-12-27"
+ },
+ {
+  "id": "M8-VERIFY-M678-S1",
+  "sn": "Math",
+  "g": "8",
+  "m": "VERIFY (look)",
+  "n": 1,
+  "ids": [
+   "g8-math/root9"
+  ],
+  "owner": "M678-S1",
+  "rev": "COORD",
   "due": "2026-12-27"
  },
  {
