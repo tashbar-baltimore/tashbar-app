@@ -23,11 +23,6 @@
     two: function (t) { return halves(qOf(2), { tags: t }); },
     one: function () { var n = R(4, 9); return T3.share({ k: 1, n: n, say: n + ' ÷ 1. Put ' + n + ' rolls on 1 plate.', short: n + ' ÷ 1', why: 'One plate gets them all: <b>' + n + '</b>. 1 × ' + n + ' = ' + n + '.' }); },
     /* the four facts of a, b, n; decoys mix up the numbers */
-    fam: function () { var a = [2, 5, 10][R(0, 2)], b = R(3, 9), n; if (b === a) b++; n = a * b;
-        good = [a + ' × ' + b + ' = ' + n, b + ' × ' + a + ' = ' + n, n + ' ÷ ' + a + ' = ' + b, n + ' ÷ ' + b + ' = ' + a],
-        bad = [n + ' ÷ ' + n + ' = ' + a, a + ' + ' + b + ' = ' + n, b + ' ÷ ' + a + ' = ' + n];
-      return { kind: 'findall', cards: shuf(good.concat(bad)), find: good, say: 'Tap each true fact: ' + a + ', ' + b + ', ' + n + '.', short: 'facts ' + a + ',' + b + ',' + n, keepDraw: function () { var r = []; for (var i = 0; i < b; i++) r.push(a); T3.showRows(r); },
-        why: 'The true ones: <b>' + good.join('; ') + '</b>.' }; },
     /* the usual mistake: he did times 10 */
     oops: function () { var q = R(3, 9), n = 10 * q, nm = ['Dovid', 'Eli', 'Naftali'][R(0, 2)];
       return { kind: 'pick', say: nm + ' says ' + n + ' ÷ 10 = ' + n * 10 + '. What went wrong?', show: BG(n + ' ÷ 10 = ' + n * 10 + ' ?'),

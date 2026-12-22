@@ -1,0 +1,52 @@
+{
+  "reviewer": "fresh agent (did not write these lessons)",
+  "date": "2026-12-22",
+  "unit": "MK-FIX: Level K math miss and more (picnic world) with their game halves",
+  "method": "Read the diff (git diff HEAD~1 -- v2/app; the working tree also has an uncommitted more.js change: rock width w:14 and grower label 'Rocks'), all of miss.js and more.js, K.gap/K.path/K.order in kworld.js, chart14.html ?to=20, yard bank.js K9 items, help.js K9 how-to, half.js. Checked every generator and fixed item by hand (ranges, right answer in the keys, wrong choices really wrong, why lines, hints). Ran v2/tests/g2-math-pv.js for g0-math/miss and g0-math/more on the current tree with G2FAILB (all-right run at 1366, run with misses and a failed check at 390): 0 fails, both reach Done, reteach teach9/we9 shown. Looked at hook, teach, together, practice, big, oops, check, done, teach9, we9 at 1366 and 390, and the chart-to-20 and Yard K9 screens at both sizes.",
+  "lessons": {
+    "g0-math/miss": {
+      "scores": { "feel": 3, "words": 3, "teach": 3, "answers": 5, "pair": 3 },
+      "notes": {
+        "feel": "Practice and check are real acts on the rock path and the count-back path (biggest on the left) works well. But warm-ups, teach3, we2, we4, the big moment and oops sit in the side panel beside an empty park, and the old ship-in-the-tub story is still there (big-moment header picture, 'Put back five cards', done title 'Splash!' and the tub picture), so the scene is not one story.",
+        "words": "Lines are short and spoken. But teach2 says 'Before the lost rock: 17. After it: 15.' on a path counting back, so 'before' means one MORE here, while the warm-up just before (and Lesson 2) taught 'before 12 comes 11'. The at-home line 'Say 14, 15, 16. Which one did you skip?' makes no sense as written.",
+        "teach": "Skill stated, builds on Lesson 2, full order (review, I do x3, we do x4, ladder, big, oops, mixed, check), and the count-back mistake is met head-on in teach2, we2, we3, oops and on the path. The reteach only walks counting on, so a boy who failed the check on the back paths (3 of 6 check items count back) is not retaught what he missed.",
+        "answers": "Every answer checked right: gaps never first or last, keys are the full 1-10 or 11-20 pad, back-path why lines true, gapPick wrong options are all wrong (a wrong option can be 21 when the gap is 19, harmless). No guessable pattern.",
+        "pair": "The chart-to-20 game does practise finding the missing number to 20 by counting on, and the move is the skill. But it has only count-on rows (none count back, the lesson's head-on mistake), its 6 rounds are fixed so every replay is identical, and the cards offered are exactly the gap answers, so the last gap of each round is free."
+      },
+      "must_fix": [
+        "teach2 (and anywhere on a count-back path): do not use 'before/after' for reading order; it contradicts Lesson 2's 'before = one less'. Say e.g. 'The rock next to it says 17. One less than 17 is 16.'",
+        "Remove the leftover ship-in-the-tub story: done title 'Splash!' and the tub end picture, the big-moment header picture and 'Put back five cards'. Make them the rock path / duck story.",
+        "Reteach must also cover a path that counts back (the check's main mistake), e.g. walk the duck along 20, 19, 18 ... and say one less at the lost rock.",
+        "Fix the at-home line (e.g. 'Say 14, ..., 16. What number is missing?')."
+      ],
+      "nice": [
+        "Put the big moment on the rock path (five rocks lose their numbers; tap each back) instead of a 10-card grid with a keypad beside an empty scene.",
+        "we2 why: name Eli's 20 as the counting-on slip (19, then he said 20); Avi's 21 is out of range to 20 and less useful as a distractor.",
+        "Game: add count-back rows (20 to 11, 10 to 1), shuffle or randomise the gaps per play, and offer one or two decoy cards so the last gap is not free.",
+        "At 390 the numbers on the rocks are about 10 px; make them bigger."
+      ]
+    },
+    "g0-math/more": {
+      "scores": { "feel": 3, "words": 4, "teach": 4, "answers": 4, "pair": 4 },
+      "notes": {
+        "feel": "Tapping numbered rocks on the blanket and lining them up smallest first are real acts on the scene. But hookb, teach2/3, we2, we4, the big moment and oops are off the scene next to an empty park, and the plum boxes / 'The snack stand' story is mixed in with the picnic rocks.",
+        "words": "Plain, short, spoken lines ('Tap the rock with the biggest number.', '9 does not fill one frame.', '12 fills a frame and 2 more.'). Small slip: the reteach says 'Keep counting: 10, 11, 12' on a path that starts at 11.",
+        "teach": "Skill stated, order kept, and the '9 looks big' mistake is met head-on in teach2, we2, we4, the trap rocks (one-digit vs teen) and oops; reteach counts along the path and asks 9, 12, 6. But the big moment (+1 / -1 plums, shown as '13 + 1' and '16 - 1') is a different skill and uses + and - signs before the join and take lessons teach them.",
+        "answers": "Every answer checked right: biggest/smallest by max/min, three()/four() distinct, four() always has a number under 10, K.order why true, boxes 8-19 right. Pattern: all three fixed rock items (we1 15/18/12, we3 17/14/20, reteach 9/12/6) put the answer on the same middle rock.",
+        "pair": "Yard K9 lines up four loads to 20, smallest first, each teen load is one ten-beam plus blocks next to small loads (2, 9 against teens): the same skill, the move is the skill. The chapter opening card still says 'Count the blocks just right. The little cart takes them home!', which is not this level."
+      },
+      "must_fix": [
+        "Big moment must practise the lesson's skill (biggest / smallest / line them up), not 1 more / 1 less with + and - signs before they are taught; e.g. five rounds lining up rocks on the blanket.",
+        "Commit the working-tree change (rock w:14, grower 'Rocks'); the committed lesson does not have it, and the earlier robot shots show the old 'Plums' grower."
+      ],
+      "nice": [
+        "Move the fixed rock answers off the middle spot (vary 15/18/12, 17/14/20, 9/12/6 order).",
+        "Retell hookb and the done screen in the picnic world (rocks or plums on the blanket) instead of 'The snack stand'.",
+        "Reteach: say 'Count: ... 9, 10. Then 11, 12.' so the words match the rocks shown.",
+        "Yard K9: an opening line for this level (line up the wagons, smallest first).",
+        "At 390 the numbers on the bigger rocks are still small; enlarge the tag with the rock."
+      ]
+    }
+  },
+  "summary": "Both lessons work end to end (official g2-math-pv run: 0 fails, Done reached in the all-right run and the miss/reteach run) and every answer I checked is right. The new count-back rock path in miss and the number rocks and line-up on the blanket in more are good, real acts on the scene, and Yard K9 is a strong game half for more. Neither is ready for a boy yet: miss teaches 'before' with the opposite meaning on count-back paths, keeps the old ship story at the big moment and the end, and its reteach skips the count-back mistake; more's big moment is a different skill (1 more / 1 less with + and - signs). The chart-to-20 game matches miss only in part (count on only, fixed rounds, last card free). No score below 3; four must-fix items for miss and two for more."
+}

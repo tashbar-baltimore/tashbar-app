@@ -5,12 +5,13 @@
    it writes one digit and carries the rest. Estimate first, so he knows the answer's size. Big moment: five supply-room orders. Shared pieces: g4.js. */
 (function () {
   var R = PV.rnd, B = G4.big, F = PV.fmt;
+  var SLIP = [38, 68, 98, 99];   /* the order slip on the counter: the columns are written there (G4-FIX 2026-12-22, fresh review) */
   var PIC = { scene: '/pics/core-math-ops0408-today.webp', alt: 'Boys stack boxes of pencils onto a cart in a school supply room', chaim: '/pics/core-f-cast-chaim.webp', dovid: '/pics/core-f-cast-dovid.webp', eli: '/pics/core-f-cast-eli.webp' };
   var Q = function (t) { return B(t.replace('?', '<span style="color:#e0452b">?</span>')); };
   var num = function (d) { var lo = Math.pow(10, d - 1); return R(lo, lo * 10 - 1); };
   var steps = function (a, b) { var D = String(a).split('').map(Number), c = 0, out = []; for (var k = D.length - 1; k >= 0; k--) { var t = D[k] * b + c; out.push(D[k] + ' × ' + b + (c ? ' + ' + c : '') + ' = ' + t); c = Math.floor(t / 10); } return out.join('. '); };
   var I = {
-    col: function (a, b) { b = b || R(3, 9); a = a || num(R(2, 4)); return { kind: 'mcol', a: a, b: b, n: a * b, say: 'Multiply in columns. Start at the ones.', short: F(a) + ' × ' + b, why: steps(a, b) + '. So ' + F(a) + ' × ' + b + ' = <b>' + F(a * b) + '</b>.' }; },
+    col: function (a, b) { b = b || R(3, 9); a = a || num(R(2, 4)); return { kind: 'mcol', act: true, on: SLIP, a: a, b: b, n: a * b, say: 'Multiply in columns. Start at the ones.', short: F(a) + ' × ' + b, why: steps(a, b) + '. So ' + F(a) + ' × ' + b + ' = <b>' + F(a * b) + '</b>.' }; },
     /* about how big? The choices are the same digits, ten times apart, so he must think about the size */
     est: function () { var b = R(3, 9), a = num(4), r = Math.round(a / 1000) * 1000 || 1000, e = r * b, right = F(e);
       return G4.shuf({ kind: 'pick', say: 'About how much is ' + F(a) + ' × ' + b + '?', show: B(F(a) + ' × ' + b), opts: [right].concat(G4.near(e, 'times').map(F)), right: 0, n: right, short: 'about ' + F(a) + ' × ' + b,
@@ -92,5 +93,8 @@
   } });
   G4.checkScreen(S, checkSet, box);
   G4.done(S, { say: 'Column by column, <em>carry</em> as you go!', pic: PIC.scene, alt: PIC.alt, title: 'Your supply orders', home: 'A box holds 125 crayons. How many in 4 boxes? Estimate first.' }, box);
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [[PIC.scene, PIC.alt], ['/pics/brown-cardboard-box.webp', 'A stack of boxes with lids']], id: 'g4-mul5b', skill: 'I can multiply a number up to 4 digits by 1 digit.', builds: 'Multiplying by one digit in columns, and facts to 12', grower: { label: 'Boxes packed', slots: 40 }, screens: S }); });
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ scene: { pic: PIC.scene, alt: PIC.alt,
+    /* G4-FIX 2026-12-22 (check S1): the supply room stays the scene; every first-try right answer lays one more pencil of the order on the counter, two rows */
+    grows: { pieces: ['/pics/ws-cut-pencil.webp'], size: 5, n: 24, at: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23].map(function (i) { return [4 + (i % 6) * 5.4, 88 + Math.floor(i / 6) * 3.6, 0]; }) } },
+    shufPicks: true, photos: [[PIC.scene, PIC.alt], ['/pics/brown-cardboard-box.webp', 'A stack of boxes with lids']], id: 'g4-mul5b', skill: 'I can multiply a number up to 4 digits by 1 digit.', builds: 'Multiplying by one digit in columns, and facts to 12', grower: { label: 'Pencils for the order', slots: 40 }, screens: S }); });
 })();

@@ -10,6 +10,7 @@
    Game half: Cedar Peak (MATH.PV.L03.03, level P2). */
 (function () {
   var R = PV.rnd, Q = '<span style="color:#e0452b">?</span>';
+  var W = [['hundred', 'hundreds'], ['ten', 'tens'], ['one', 'ones']], pl = function (k, p) { return k + ' ' + W[p][k === 1 ? 0 : 1]; };
   var SEEN = [345, 618, 527, 734];
   var num = function (zero) { for (var t = 0; ; t++) { var h = R(1, 9), d = R(1, 9), o = R(1, 9); if (h === d || h === o || d === o) continue; if (zero) d = 0;
     var n = h * 100 + d * 10 + o; if (SEEN.indexOf(n) < 0 || t > 50) return [h, d, o, n]; } };
@@ -47,7 +48,7 @@
     Y2.mat({ rows: [[3, 4, 5], null], labels: ['345'] }); PV.next('Let\'s start');
   } });
   S.push({ id: 'review1', sec: 'warm', label: 'Warm-up', run: function (sc) { var p = num(false);
-    PV.ask(sc, Y2.build({ n: p[3], say: 'Warm-up. Build ' + p[3] + '.', short: 'wu ' + p[3], why: p[0] + ' hundreds, ' + p[1] + ' tens, ' + p[2] + ' ones: <b>' + p[3] + '</b>.' }), 'learn', PV.go); } });
+    PV.ask(sc, Y2.build({ n: p[3], say: 'Warm-up. Build ' + p[3] + '.', short: 'wu ' + p[3], why: pl(p[0], 0) + ', ' + pl(p[1], 1) + ', ' + pl(p[2], 2) + ': <b>' + p[3] + '</b>.' }), 'learn', PV.go); } });
   S.push({ id: 'teach1', sec: 'learn', label: 'Watch me', run: function (sc) {
     Y2.demo(sc, 'Watch me squeeze <em>300 + 40 + 5</em>.', [{ rows: [[3, 0, 0], null], labels: ['the yard'], line: '300: 3 blocks.' }, { rows: [[3, 4, 0], null], labels: ['the yard'], line: '40: 4 stacks.' },
       { rows: [[3, 4, 5], null], labels: ['the yard'], line: '5: 5 stones.' }, { rows: [[3, 4, 5], null], labels: ['345'], line: '300 + 40 + 5 = <b>345</b>.' }]);
@@ -65,9 +66,9 @@
   /* TEACH IT AGAIN, ANOTHER WAY (TEACH-PRACTICE-DEEPEN 1, Y2): a place chart: the digit, then what it is worth. */
   var reteach = function (sc, back) { var p = num(false), td = 'style="border:2px solid #c9b48e;padding:6px 14px;text-align:center;font-size:24px;font-weight:800"';
     var chart = '<table style="border-collapse:collapse;margin:8px auto;background:#fffdf5"><tr><th ' + td + '>hundreds</th><th ' + td + '>tens</th><th ' + td + '>ones</th></tr><tr><td ' + td + '>' + p[0] + '</td><td ' + td + '>' + p[1] + '</td><td ' + td + '>' + p[2] + '</td></tr><tr><td ' + td + '>' + p[0] * 100 + '</td><td ' + td + '>' + Q + '</td><td ' + td + '>' + p[2] + '</td></tr></table>';
-    PV.show(sc, STAGE.say('Let\'s <em>learn it again</em>. Another way: a chart!') + '<p class="hline">' + p[1] + ' tens is worth ' + Q + '.</p>');
-    PV.next('Show me', function () { PV.nextHint = [p[1] + ' tens: ' + p[1] + ' stacks of 10.', false];
-      PV.ask(sc, { kind: 'pad', n: p[1] * 10, max: 3, say: 'What are ' + p[1] + ' tens worth?', show: chart, short: 'chart ' + p[3], why: p[1] + ' tens = <b>' + p[1] * 10 + '</b>. ' + p[3] + ' = ' + parts(p).join(' + ') + '.' }, 'learn', back); });
+    PV.show(sc, STAGE.say('Let\'s <em>learn it again</em>. Another way: a chart!') + '<p class="hline">' + pl(p[1], 1) + ' ' + (p[1] === 1 ? 'is' : 'are') + ' worth ' + Q + '.</p>');
+    PV.next('Show me', function () { PV.nextHint = [pl(p[1], 1) + ': ' + p[1] + (p[1] === 1 ? ' stack' : ' stacks') + ' of 10.', false];
+      PV.ask(sc, { kind: 'pad', n: p[1] * 10, max: 3, say: p[1] === 1 ? 'What is 1 ten worth?' : 'What are ' + p[1] + ' tens worth?', show: chart, short: 'chart ' + p[3], why: pl(p[1], 1) + ' = <b>' + p[1] * 10 + '</b>. ' + p[3] + ' = ' + parts(p).join(' + ') + '.' }, 'learn', back); });
   };
   window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, scene: Y2.SCENE, reteach: reteach, grower: { label: 'Stones', slots: 20 }, id: 'g2-pv2', game: { game: 'cedar-peak', skill: 'MATH.PV.L03.03' },
     skill: 'I can write a number as hundreds + tens + ones.', builds: 'pv1: build a number', screens: S }); });

@@ -30,7 +30,7 @@ U[22] = dict(
   'why': '<b>re</b> means again: refill = fill again.', 'pay': 'Re means again!'},
  teach=[
   {'label': 'un', 'title': '<em>un</em> + pack.', 'parts': ['un', 'pack'], 'notes': ['un means not, or the other way.', 'pack.'], 'end': 'unpack: take things out.'},
-  {'label': 're', 'title': 'Now <em>re</em> + read.', 'parts': ['re', 'read'], 'notes': ['re means again.', 'read.'], 'end': 'reread: read again. Two e\'s meet: keep both.'},
+  {'label': 're', 'title': 'Now <em>re</em> + read.', 'parts': ['re', 'read'], 'notes': ['re means again.', 'read.'], 'end': 'reread: read again. Keep every letter of read.'},
   {'label': 'pre', 'title': 'Now <em>pre</em> + heat.', 'parts': ['pre', 'heat'], 'notes': ['pre means before.', 'heat.'], 'end': 'preheat: heat before.'}],
  who={'kind': 'who', 'say': 'How do you spell "dislike"? Who\'s right?', 'show': '<p class="spsent">I ___ cold soup.</p>',
   'opts': [dict(pose('chaim', 'think'), say='dislike'), dict(pose('avi', 'think'), say='dislik')], 'c': 'dislicke', 'right': 0,
@@ -93,7 +93,7 @@ U[23] = dict(
 # unit 24: see u24.py (rewritten 2026-12-20 so the sort is the real choice)
 
 U[25] = dict(
- skill="I can split rabbit into rab and bit.",
+ skill="I can split a word between two consonants: rab · bit.",
  builds="Level 2, Unit 26: closed and open parts",
  scene=S(25, 'picnic', ['ws-w-basket', 'ws-w-napkin', 'ws-w-apple', 'ws-w-pickle', 'ws-w-blanket', 'ws-w-basket', 'ws-w-napkin', 'ws-w-apple']),
  act="He cuts each word between the two middle consonants (rab|bit), then spells each part; a picnic thing comes out of the basket.",
@@ -104,7 +104,7 @@ U[25] = dict(
   'muffin': 'I ate a ___.', 'insect': 'An ___ has six legs.', 'kitten': 'The ___ will grow into a cat.', 'basket': 'Fill the ___.',
   'problem': 'I can solve the ___.', 'sudden': 'There was a ___ noise.'},
  CLUE={'insect': 'a bug with six legs', 'kitten': 'a baby cat', 'sudden': 'fast, with no warning', 'napkin': 'you wipe your mouth with it', 'problem': 'something to solve'},
- RHY=[['bitten', ['kitten', 'mitten'], ['basket', 'insect']], ['habit', ['rabbit'], ['picnic', 'sudden']], ['puffin', ['muffin'], ['napkin', 'tennis']]],
+ RHY=[['bitten', ['kitten', 'mitten'], ['basket', 'insect']], ['habit', ['rabbit'], ['picnic', 'sudden', 'basket']], ['puffin', ['muffin'], ['napkin', 'tennis', 'problem']]],
  warm=[['sale', 'It is on sale.'], ['rode', 'He rode fast.']],
  review=[['magnet', 'A magnet sticks.'], ['pencil', 'Use a pencil.']],
  heart=[['little', 'A little boy.'], ['begin', 'Let us begin.'], ['open', 'Open the door.']],
@@ -134,7 +134,7 @@ U[25] = dict(
 
 U[26] = dict(
  skill="I can split a word after a long vowel.",
- builds="Level 3, Unit 25: split rabbit into rab and bit",
+ builds="Level 3, Unit 25: split between two consonants",
  scene=S(26, 'zoo', ['ws-w-tiger', 'ws-w-bison', 'ws-w-pony', 'ws-w-penguin', 'ws-w-cub', 'ws-w-fox', 'ws-w-eagle', 'ws-w-tiger']),
  act="He slides the cut line to just after the first vowel (ti|ger) and hears it say its name; the animal comes into its yard.",
  groups=[
@@ -144,7 +144,7 @@ U[26] = dict(
   'pilot': 'The ___ flies the plane.', 'even': '2, 4 and 6 are ___.', 'tulip': 'A red ___ grew.', 'bagel': 'Ima bought a ___.',
   'zebra': 'A ___ has black and white stripes.', 'hero': 'He saved the cat. He is a ___.'},
  CLUE={'pilot': 'the one who flies a plane', 'tulip': 'a flower with a cup shape', 'zebra': 'a striped animal like a horse', 'hero': 'someone brave who helps', 'even': '2, 4, 6, 8'},
- RHY=[['maybe', ['baby'], ['robot', 'tulip']], ['zero', ['hero'], ['robot', 'tulip']]],
+ RHY=[['maybe', ['baby'], ['robot', 'tulip', 'pilot']], ['zero', ['hero'], ['tiger', 'paper', 'bagel']]],
  warm=[['rabbit', 'A rabbit hops.'], ['napkin', 'Take a napkin.']],
  review=[['kitten', 'The kitten naps.'], ['basket', 'Fill the basket.']],
  heart=[['animal', 'A zoo animal.'], ['over', 'Jump over it.'], ['music', 'I like music.']],
@@ -173,18 +173,18 @@ U[26] = dict(
   {'label': 'both2', 'title': 'Now <em>bagel</em>.', 'parts': ['bag', 'el', 'ba', 'gel'], 'notes': ['bag.', 'bag-el? No.', 'ba.', 'ba-gel? Yes.'], 'end': 'ba | gel: long a, one g.'}]})
 
 U[27] = dict(
- skill="I can split peanut into pea and nut.",
+ skill="I can split a word and keep the vowel team: pea · nut.",
  builds="Level 3, Unit 26: split after a long vowel",
  scene=S(27, 'seashore', ['ws-w-surf', 'ws-w-dock', 'ws-w-surf', 'ws-w-dock', 'ws-w-surf', 'ws-w-dock', 'ws-w-surf', 'ws-w-dock']),
  act="He cuts each word into its two parts on the sand, keeping the team together (pea|nut, cor|ner); a wave brings in a shell or a boat with each right word.",
  groups=[
-  {'bin': 'two vowels together', 'tap': 'ea, ai, oa, oo', 'tapSay': 'Tap the words with two vowels together.', 'blank': 'ea|ee|ai|oa|oo', 'words': ['peanut', 'seaweed', 'sailboat', 'raincoat', 'mushroom', 'teapot']},
+  {'bin': 'two vowels together', 'tap': 'ea, ai, oa, oo', 'tapSay': 'Tap the words with two vowels together.', 'blank': '(?<k>ea|ee|ai|oa|oo)', 'words': ['peanut', 'seaweed', 'sailboat', 'raincoat', 'mushroom', 'teapot']},
   {'bin': 'a vowel and r', 'tap': 'ar, or, er', 'tapSay': 'Tap the words with ar, or, er.', 'blank': '[aeiou]r', 'words': ['corner', 'perfect', 'farmer', 'harbor']}],
  SENT={'peanut': 'He cracked the shell of a ___.', 'seaweed': 'The ___ is green.', 'sailboat': 'The ___ is fast.', 'raincoat': 'Wear a ___ in the rain.',
   'mushroom': 'A ___ grew under the tree.', 'corner': 'Wait at the ___ of the street.', 'perfect': 'Your page is ___.', 'teapot': 'Pour from the ___.',
   'farmer': 'The ___ grows corn.', 'harbor': 'Boats rest in the ___.'},
  CLUE={'seaweed': 'a green plant in the sea', 'harbor': 'safe water where boats stay', 'perfect': 'with no mistakes', 'teapot': 'a pot for hot tea', 'corner': 'where two walls meet'},
- RHY=[['coat', ['raincoat', 'sailboat'], ['corner', 'farmer']], ['need', ['seaweed'], ['peanut', 'teapot']]],
+ RHY=[['coat', ['raincoat', 'sailboat'], ['corner', 'farmer']], ['room', ['mushroom', 'bedroom'], ['peanut', 'teapot']]],
  warm=[['tiger', 'A tiger runs.'], ['paper', 'Get paper.']],
  review=[['rowboat', 'Row the rowboat.'], ['teacher', 'The teacher reads.']],
  heart=[['ocean', 'The ocean is big.'], ['island', 'An island in the sea.'], ['sure', 'I am sure.']],
@@ -213,7 +213,7 @@ U[27] = dict(
   {'label': 'circle2', 'title': 'Circle the team in <em>corner</em>.', 'parts': ['c', 'or', 'ner'], 'notes': ['c.', 'or: circle it.', 'ner.'], 'end': 'cor | ner.'}]})
 
 U[28] = dict(
- skill="I can split candle into can and dle.",
+ skill="I can split a word that ends in le: can · dle.",
  builds="Level 3, Units 25-26: cutting words into parts",
  scene=S(28, 'candleshop', ['ws-w-candle', 'ws-w-marble', 'ws-w-candle', 'ws-w-bubble', 'ws-w-candle', 'ws-w-marble', 'ws-w-candle', 'ws-w-table']),
  act="He cuts each word before the consonant + le (can|dle, ta|ble) and spells both parts; a candle or toy goes onto the shelf.",

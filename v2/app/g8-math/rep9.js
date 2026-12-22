@@ -120,7 +120,10 @@
   var lastC = {}, pickC = function (L, id) { var c; do { c = L[R(0, L.length - 1)]; } while (c === lastC[id] && L.length > 1); lastC[id] = c; return c; };
   I.cut = function () { var c = pickC(CUTS, 'cut'); return barAct({ a: c[0], b: c[1] }); };
   I.cutPre = function () { var c = pickC([[1, 6], [5, 6], [1, 12], [5, 12], [7, 12], [11, 12]], 'pre'); return barAct({ a: c[0], b: c[1] }); };   /* a digit before the repeat */
-  I.line = function () { var c = pickC(PURE, 'line'); return slideAct({ a: c[0], b: c[1] }); };
+  I.line = function () { var c = pickC(PURE, 'line'), it = slideAct({ a: c[0], b: c[1] }), q = divd(c[0], c[1], 12), top = +q.d.slice(0, it.per), bot = it.per === 1 ? 9 : 99;
+    it.then = { kind: 'pad', n: top, max: 2, say: 'Now write the fraction. What goes on top?', show: Bs(dotted(c[0], c[1]) + ' = ' + Q + '/' + bot), short: 'line top ' + dotted(c[0], c[1]),
+      why: (bot === 9 ? '9x' : '99x') + ' = ' + top + ', so x = <b>' + top + '/' + bot + '</b>.' };   /* REV-M8: he writes the fraction the line-up gives */
+    return it; };
   /* the short try (a game level follows): the bar, then line them up, then over 9 or 99 */
   var LEVELS = [
     { name: 'Why it repeats', n: 2, gen: function (k) { return [I.cut, I.line][k](); } },

@@ -27,7 +27,9 @@ var CH = [
 var t1 = 'Yehuda has butterflies in his stomach. His hands shake.',
   t2 = 'Now the Mishnah is a piece of cake. It is easy.',
   t3 = 'Yehuda is on cloud nine. He smiles and smiles.';
-GRU({
+RDU({
+  pages: CH, pics: ['/pics/core-c45-cast-yehuda.webp','/pics/core-c45-cast-yehuda.webp','/pics/core-c45-cast-yehuda.webp','/pics/core-gm-world-gemara.webp','/pics/core-gm-world-gemara.webp','/pics/core-gm-world-gemara.webp','/pics/dash-sky-noon-1.webp','/pics/dash-sky-noon-1.webp'],
+  alts: ['Character card: Yehuda Benaim, full body', 'Character card: Yehuda Benaim, full body', 'Character card: Yehuda Benaim, full body', 'Game Map world badge for Gemara: a tall stack of large brown leather sefarim, no letters', 'Game Map world badge for Gemara: a tall stack of large brown leather sefarim, no letters', 'Game Map world badge for Gemara: a tall stack of large brown leather sefarim, no letters', 'A bright midday sky: clear blue with soft white clouds, pale near the horizon', 'A bright midday sky: clear blue with soft white clouds, pale near the horizon'],
   id: 'rd-r4-3', code: 'RDG.L04.03', game: { game: 'word-tower', skill: 'RDG.L04.03' }, shufPicks: true,
   grower: { label: 'Story shelf', slots: 40 },
   skill: 'I can explain a phrase that does not mean its plain words.',

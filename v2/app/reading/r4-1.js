@@ -30,7 +30,11 @@ var CH = [
   '“The mice say your wheat is not me\'usar,” he said. “You did not take maaser.” The people promised to take maaser. The mice never came back.',
   'In another town, the wells dried up. Rabbi Pinchas asked, “Are you careful with maaser?” They were not. They promised to keep maaser. The wells filled up again.'
 ];
-GRU({
+var NS = { title: 'The Bridge Test', pic: '/pics/g4-bridge-c4.webp', alt: 'In a basement workshop a craft-stick bridge snaps at one end and sand sprays across the floor from the tipped bucket as the boys stare',
+  text: 'Their teacher gave the boys a job: build a bridge out of craft sticks. It must hold a bucket of sand. Binyamin and Avrumi worked in the basement all week. Avrumi glued the sticks together. On Thursday they hung the bucket and poured in the sand. Crack! One end of the bridge snapped. Sand sprayed across the floor. Everyone stared in shock. \u201cIt was too weak at the end,\u201d said Binyamin. \u201cNext time we will add more sticks.\u201d' };
+RDU({
+  pages: CH, pics: ['/pics/golden-barley-field-close.webp','/pics/golden-barley-field-close.webp','/pics/grain-spilling-from-sack.webp','/pics/grain-spilling-from-sack.webp','/pics/px-mice.webp','/pics/px-mice.webp','/pics/deep-empty-pit-looking-down.webp','/pics/deep-empty-pit-looking-down.webp'],
+  alts: ['Ripe golden grain growing in a field', 'Ripe golden grain growing in a field', 'Grain in an open white sack and on a wooden floor', 'Grain in an open white sack and on a wooden floor', 'Three small white mice, drawing', 'Three small white mice, drawing', 'Looking down into a deep, round pit lined with stones', 'Looking down into a deep, round pit lined with stones'],
   id: 'rd-r4-1', code: 'RDG.L04.01', game: { game: 'word-tower', skill: 'RDG.L04.01' }, shufPicks: true,
   grower: { label: 'Story shelf', slots: 40 },
   skill: 'I can prove my answer with a sentence from the story.',
@@ -107,19 +111,21 @@ GRU({
     P(WF, '<b>Turn ___ at the well.</b>', ['right', 'write', 'ride'], 0, 'Not left: <b>right</b>.'),
     P('What is the message?', CH[7], ['Keep the mitzvah of maaser.', 'Wells in a town are very deep.', 'Mice like wheat.'], 0, 'Both towns learned it: <b>keep the mitzvah of maaser</b>.')
   ],
+  checkStory: NS,
   check: [
-    P('What was gone from the silo?', CH[0], ['half of the wheat', 'all of the bread in the house', 'the candles'], 0, 'It says: <b>half of it was gone</b>.'),
-    P('Which sentence proves Shimon lost wheat too?', CH[0], ['Shimon said, “The same thing happened to me!”', 'Reuven\'s silo was full of wheat.', 'In the morning, half of it was gone!'], 0, 'Shimon says: <b>The same thing happened to me!</b>'),
-    P(WF, '<b>Rosh Chodesh is next ___.</b>', ['week', 'weak', 'woke'], 0, 'Seven days: <b>week</b>.'),
+    P('What was the bridge made of?', NS.text, ['craft sticks', 'big stones and sand', 'red bricks'], 0, 'The job: <b>build a bridge out of craft sticks</b>.'),
+    P('What did the bridge have to hold?', NS.text, ['a bucket of sand', 'all the boys in the class', 'a big pile of books'], 0, 'It says: <b>It must hold a bucket of sand.</b>'),
+    P('Where did the boys build it? Prove it.', NS.text, ['in the basement', 'in the shul yard', 'in their teacher\'s car'], 0, 'It says: <b>Binyamin and Avrumi worked in the basement all week.</b>'),
+    P('Who glued the sticks? Prove it.', NS.text, ['Avrumi', 'their teacher', 'Yehuda'], 0, 'It says: <b>Avrumi glued the sticks together.</b>'),
+    P('When did they test the bridge?', NS.text, ['on Thursday', 'on Shabbos', 'the next year'], 0, 'It says: <b>On Thursday they hung the bucket and poured in the sand.</b>'),
+    P('The bridge did not pass. Prove it.', NS.text, ['One end snapped.', 'It held all the sand.', 'The boys cheered and clapped.'], 0, 'It says: <b>One end of the bridge snapped.</b>', { also: [5] }),
+    P('The test made a mess. Prove it.', NS.text, ['Sand sprayed across the floor.', 'The boys ate cake.', 'The glue dried fast.'], 0, 'It says: <b>Sand sprayed across the floor.</b>'),
+    P('Nobody expected it to break. Prove it.', NS.text, ['Everyone stared in shock.', 'Their teacher went home early.', 'Avrumi laughed and ran upstairs.'], 0, 'They were shocked: <b>Everyone stared in shock.</b>'),
+    P('What went wrong, says Binyamin?', NS.text, ['It was too weak at the end.', 'The sand was much too wet.', 'The bucket had a hole.'], 0, 'He says: <b>\u201cIt was too weak at the end,\u201d said Binyamin.</b>'),
+    P('What is their plan for next time?', NS.text, ['add more sticks', 'use a much smaller bucket', 'give up on bridges'], 0, 'He says: <b>\u201cNext time we will add more sticks.\u201d</b>'),
     W(RT, CH[5] + ' What did Rabbi Pinchas do?', ['Naftali', 'He called the mice. It says: He summoned all the mice.'], ['Yehuda', 'He set a trap. Mice go in traps.'], 0, 'Naftali points to the words: <b>He summoned all the mice.</b>', { c: ['Avrumi', 'He ran away. Mice are scary.'] }),
     P('How do you prove an answer?', '', ['Point to the sentence that shows it.', 'Say it in a loud voice so all can hear.', 'Pick the one you like.'], 0, '<b>Point to the sentence that shows it.</b>'),
-    T('The mice never came back.', ['never'], 'Did they leave for good? Tap the word.', '<b>never</b> came back: they left for good.'),
-    P('Why did the wells dry up?', CH[7], ['They were not careful with maaser.', 'It did not rain all winter long.', 'Mice drank the water.'], 0, 'They were not careful with <b>maaser</b>.'),
-    P(WF, '<b>The sick man felt ___.</b>', ['weak', 'week', 'wick'], 0, 'Not strong: <b>weak</b>.'),
-    P('Which sentence proves Rabbi Pinchas was right?', CH[7], ['The wells filled up again.', 'In another town, the wells dried up.', 'They promised to keep maaser.'], 0, 'They kept maaser, and <b>the wells filled up again</b>.'),
-    B('Shimon felt weak.', 'Fix it. Build it.', 'Not strong: <b>weak</b>.', ['week'], { show: fixit('Shimon felt week.') }),
-    P('What did the people promise?', CH[6], ['to take maaser', 'to catch the mice', 'to give him wheat'], 0, 'It says: <b>The people promised to take maaser.</b>'),
-    P('Where did the men wait?', CH[2], ['in the cold, dark silo', 'in their warm beds at home', 'by the well'], 0, 'It says: <b>in the cold, dark silo</b>.')
+    P('Which sentence proves Rabbi Pinchas was right?', CH[7], ['The wells filled up again.', 'In another town, the wells dried up.', 'They promised to keep maaser.'], 0, 'They kept maaser, and <b>the wells filled up again</b>.')
   ],
   done: { say: 'I can prove it!', pic: '/pics/bread-loaf-and-wheat.webp', alt: 'A loaf of bread cut open, with stalks of wheat behind it',
     made: 'The proof card', home: 'Read a story at home. Ask a question. Point to the proof.' }

@@ -135,6 +135,6 @@
     });
   };
   window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, scene: F3.SCENE, reteach: reteach, grower: { label: 'Mats', slots: 20 }, id: 'g4-area5',
-    game: { game: 'sky-bridges', skill: 'MATH.MEAS.L05.02', lv: 'AR' },
+    game: { game: 'sky-bridges', skill: 'MATH.MEAS.L05.02', lv: 'AA' },
     skill: 'I can find the area of a big floor: one row times the rows.', builds: 'Grade 3: area and perimeter of the sukkah floor', screens: S }); });
 })();

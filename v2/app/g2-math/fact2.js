@@ -89,5 +89,5 @@
   };
   var SCENE = { pic: '/pics/g2-sky-two-bridges-wide.webp', alt: 'Two broken rope bridges across a gap in the clouds; three men and a boy wave from the far cliff.',
     work: true };   /* the planks he puts and takes are what grows (mistakes.js S1: scene.work) */
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, scene: SCENE, reteach: reteach, grower: { label: 'Planks', slots: 20 }, id: 'g2-fact2', game: { game: 'sky-bridges', skill: 'MATH.OPS.L03.03', lv: 'A7,S1,S2,FX' }, skill: 'I can take away facts to 20.', builds: 'fact1: add facts to 20', screens: S }); });
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, scene: SCENE, reteach: reteach, grower: { label: 'Planks', slots: 20 }, id: 'g2-fact2', game: { game: 'sky-bridges', skill: 'MATH.OPS.L03.03', lv: 'C1,A7,S1,S2,FX' }, skill: 'I can take away facts to 20.', builds: 'fact1: add facts to 20', screens: S }); });
 })();

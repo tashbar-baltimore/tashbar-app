@@ -4,6 +4,7 @@
       twice); a smaller answer lands short and a bigger one overshoots; the item on the page never holds which board is right.
    2. The page: builds v2/, plays a run of Ribbon Ridge at 1366x768 to the end card, with the SAME mistake twice (the second opens the
       teaching for it); then 4 jumps at 390x844. No page errors; nothing wider than the screen. SHOTS=<dir> saves a picture of each screen.
+   3. Chapter 2 (The High Trail): 3 jumps of H4 at 390x844 from its ?lv= link.
    Run alone: node v2/tests/trail.js. Returns { fails, oks }. */
 const path = require('path'), fs = require('fs'), os = require('os'), cp = require('child_process');
 const R = path.join(__dirname, '..', '..'), D = path.join(R, 'v2', 'app', 'games', 'trail');
@@ -41,8 +42,8 @@ module.exports = async function (browser) {
   try { cp.execFileSync(process.execPath, [path.join(R, 'v2', 'build.js')], { env: Object.assign({}, process.env, { V2_OUT: dist }), stdio: 'pipe' }); }
   catch (e) { out.fails.push('Trail: build failed: ' + String(e.stderr || e).slice(0, 200)); return out; }
   const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.webp': 'image/webp', '.glb': 'model/gltf-binary', '.mp3': 'audio/mpeg', '.ogg': 'audio/ogg' };
-  async function play(w, h, jumps, full) {
-    const tag = 'Trail ' + w + 'x' + h, ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 1 }), pg = await ctx.newPage(), errs = [];
+  async function play(w, h, jumps, full, lv) {
+    const tag = 'Trail ' + w + 'x' + h + (lv ? ' ' + lv : ''), ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 1 }), pg = await ctx.newPage(), errs = [];
     pg.on('pageerror', e => errs.push(String(e).slice(0, 160)));
     await pg.addInitScript(() => { if (window.speechSynthesis) window.speechSynthesis.speak = () => {}; });
     await pg.route('**/*', r => { const u = new URL(r.request().url());
@@ -50,14 +51,22 @@ module.exports = async function (browser) {
       return r.abort(); });
     const shot = async (nm) => { if (SHOTS) await pg.screenshot({ path: path.join(SHOTS, 'trail-' + w + '-' + nm + '.png') }); };
     try {
-      await pg.goto('http://v2.test/games/trail/index.html'); await pg.waitForSelector('.tr-title #go', { timeout: 60000 }); await shot('title');
+      if (lv) await pg.goto('http://v2.test/games/trail/index.html?lv=' + lv);   /* a High Trail level straight from its link */
+      else { await pg.goto('http://v2.test/games/trail/index.html'); await pg.waitForSelector('.tr-title #go', { timeout: 60000 }); await shot('title');
       await pg.click('#go'); await pg.waitForSelector('.gk-open, .gk-opening, .tr-mapcard', { timeout: 20000 });
       for (let k = 0; k < 6 && !(await pg.$('.tr-mapcard')); k++) { const s = await pg.$('.gk-skip, .gk-open button, .gk-opening button'); if (s) await s.click().catch(() => {}); await pg.waitForTimeout(500); }
       await pg.waitForSelector('.tr-mapcard #go', { timeout: 20000 }); await shot('map');
-      await pg.click('.tr-mapcard #go');
+      await pg.click('.tr-mapcard #go'); }
+      /* GAME LOOP FIRST: he rides it himself. Nothing moves until he holds Ride; then the robot holds → like a boy */
+      await pg.waitForSelector('#ridebtn', { timeout: 20000 }); await pg.waitForTimeout(4200);
+      const sat = await pg.evaluate(() => window.__trail.W.speedNow());
+      if (sat > 0.3) out.fails.push(tag + ': the bike rode by itself (speed ' + sat.toFixed(1) + ') before he held Ride'); else out.oks.push(tag + ': the bike waits until he holds Ride');
+      const pads = await pg.evaluate(() => [...document.querySelectorAll('.tr-pad')].map(b => { const r = b.getBoundingClientRect(); return Math.min(r.width, r.height); }));
+      if (pads.length !== 2 || pads.some(x => x < 44)) out.fails.push(tag + ': Ride and Hop buttons missing or under 44px: ' + JSON.stringify(pads));
+      await pg.keyboard.down('ArrowRight');
       let done = 0, misses = 0, slip = null, taught = false;
       while (done < jumps) {
-        const st = await pg.waitForFunction(() => { const s = window.__trail.state(); return (s.armed && document.querySelector('.tr-board:not(:disabled)')) || document.querySelector('.tr-end, .gk-pay') ? 1 : 0; }, null, { timeout: 60000 });
+        const st = await pg.waitForFunction(() => { if (!window.__trail) return 0; const s = window.__trail.state(); return (s.armed && document.querySelector('.tr-board:not(:disabled)')) || document.querySelector('.tr-end, .gk-pay') ? 1 : 0; }, null, { timeout: 60000 });
         if (await pg.$('.tr-end, .gk-pay')) break;
         const c = await pg.evaluate(() => { const s = window.__trail.state(), B = window.__trail.B, right = B.judge(s.cur.lv, s.cur.i, '').right;
           return { keys: s.cur.keys, right, slips: s.cur.keys.map(k => k === right ? null : B.judge(s.cur.lv, s.cur.i, k).slip), again: false }; });
@@ -89,6 +98,7 @@ module.exports = async function (browser) {
   }
   await play(1366, 768, 6, true);
   await play(390, 844, 4, false);
+  await play(390, 844, 3, false, 'H4');   /* chapter 2, The High Trail, on a phone */
   return out;
 };
 if (require.main === module) (async () => {

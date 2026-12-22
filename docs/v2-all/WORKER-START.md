@@ -1,0 +1,45 @@
+# Worker start / handoff card (one page; fill it in, do not re-read 29K of prompts)
+
+Not a new tracker and not new rules: the board is `MONDAY.md` (MEIR'S DIRECTIVE at the top) + LEDGER "MONDAY"; the claim lives in its seat row and `program/monday.json`. Where this card and a rule file differ, the rule file wins.
+
+## 1. Start (about 15 s, about 225 MB instead of a 4 GB full clone)
+```
+curl -fsSL https://raw.githubusercontent.com/tashbar-baltimore/tashbar-app/claude/v2-all/docs/v2-all/program/lane-checkout.sh -o /tmp/lane.sh
+bash /tmp/lane.sh ~/job [EXTRA_PATH ...]      # e.g. src/Money.js only if the job needs it; never the whole repo
+```
+Gives v2/, tests/, docs/v2-all/, the rule docs (docs/*.md, art/README + CATALOG) and only the art 2.0 names, at the newest `claude/v2-all`; warns if v2 names art that is missing. No other branches, no history: to take in newer work, `git fetch --depth 50 origin claude/v2-all && git rebase origin/claude/v2-all` (if it says shallow: `git fetch --deepen 200 origin claude/v2-all`); never force-push a shared branch. More files: `git sparse-checkout add /src/Money.js`.
+
+## 2. Fill in (top of your HANDOFF.md / seat row)
+| Field | Value |
+|---|---|
+| Seat (MONDAY.md) / session id | |
+| Lock branch pushed | `claude/...` |
+| Base commit of `claude/v2-all` | `git rev-parse --short HEAD` |
+| HoS ask, his words, one line | |
+| Exact files I own | `v2/app/<folder>/...` |
+| Shared files I must NOT edit (their owner seat, from MONDAY.md) | e.g. `stage/stage.js`, `game-kit.js` |
+| Tests that cover my files | `bash /tmp/lane.sh --tests ~/job` |
+
+- **Art (Meir 2026-12-22):** all original art is Dot's. Order it in `docs/art-orders/` (one owner per file name; path, size, reference, screen). Place any row marked `READY TO PLACE` when its owner is not working on that part: look at 1366 and 390, write `PLACED` with the commit and the link, release it. Full rule: START HERE, ART POOL.
+
+## 3. Never bend (short; the full text is in the linked file)
+- Nothing goes live, merges to main or publishes without Meir; 1.0 untouched; no `hold`; no draft PRs ([CLAUDE.md](../../CLAUDE.md), MONDAY directive).
+- Teach, practice, deepen; at least Khan Academy level; plain words; real art from `art/` ([CLAUDE.md](../../CLAUDE.md) Teaching standard, [TEACH-PRACTICE-DEEPEN](../TEACH-PRACTICE-DEEPEN.md), [LESSON-STAGE](../LESSON-STAGE.md) section 0, [RULES](RULES.md) "NEVER BEND").
+- MISTAKES gate S1 and baselines only shrink ([MISTAKES](MISTAKES.md), `program/mistakes.js`, `mistakes-baseline.json`).
+- Art: search the catalog first, never delete/rename library items, picture rules ([art/README](../../art/README.md), [HANDOFF-PICS](../HANDOFF-PICS.md)).
+- Save credits: read line ranges, test only what you changed; push with a current HANDOFF at least every 20 minutes (CLAUDE.md "Save credits").
+
+- **Teaching gate (Meir 2026-12-22 10:56 ET), every core lesson:** the warm-up uses only what was learned before (a model at once if he misses); a new rule is shown and said plainly, a worked example shows how and why, one step together with fading help, then alone, then a fresh check; a missed earlier skill is taught, not re-asked; the lesson's real word every time; quick, no extra text. A game may do the teaching itself (model, coached step, fresh check inside it); game choices must pass dealt-run checks (no always-middle, left or right; no cycles; a coached answer is not mastery). Review (chazara) is in games over days (F-LOOP schedule), not repeated lesson screens. Read every teaching line aloud as the youngest boy; fix until it teaches (models in MONDAY). Full text: the MONDAY START HERE block.
+
+## 4. Check (local = quick signal only, NEVER launch clearance)
+```
+bash /tmp/lane.sh --tests ~/job                       # tests for the v2/app folders you changed
+bash /tmp/lane.sh --run ~/job v2/tests/<that>.js      # one test, about 80 s (build itself is about 1.5 s)
+```
+`--run` exits 1 on any fail or crash. `--tests` prints SHARED CODE CHANGED for stage/lib/royal/program or `v2/build.js`: its list is a sample only. GitHub's `test` check runs the whole kit once; that and the reviewer/HoS look are the gate. Look at it as a boy (1366x768 + phone) before "done".
+
+## 5. Handoff (every push; replaces re-explaining)
+- Done since base commit: `git diff --stat <base>..HEAD` (paste it, nothing more)
+- Tests run + result: name, FAILS n
+- Exact next step (one line) · Decided and why · Waiting on what (who)
+- Rule still failing (label it, never call it done)

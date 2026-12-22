@@ -202,10 +202,11 @@ function pickRun(lv) {
   if (own < RUN - nRev && mix.length) { const tail = q.splice(own); tail.forEach((x, j) => q.splice(Math.min(q.length, 3 + j * 3), 0, x)); }
   for (let k = 0; k < nRev; k++) { const w = prev.map(l => ({ l, w: 1 + (P.miss[l.id] || 0) * 3 })), tot = w.reduce((a, b) => a + b.w, 0); let r = Math.random() * tot, pk = w[0].l;
     for (const x of w) { r -= x.w; if (r <= 0) { pk = x.l; break; } } q.splice(2 + k * 4, 0, Object.assign(pick(pk.id), { review: true })); }
+  for (let k = 1; k < q.length; k++) if (q[k].lv === q[k - 1].lv && q[k].i === q[k - 1].i) { const j = q.findIndex((x, m) => m > k + 1 && !(x.lv === q[k].lv && x.i === q[k].i) && !(q[m - 1] && q[m - 1].lv === q[k].lv && q[m - 1].i === q[k].i)); if (j > 0) { const t = q[k]; q[k] = q[j]; q[j] = t; } }   /* G-SKY: never the same fact twice in a row (a deck refill could deal 0 + 0, 0 + 0) */
   return q.slice(0, RUN);
 }
 function start(id) {
-  R = { lv: id, q: pickRun(id), k: 0, right: 0, again: [], streak: 0, best: 0, built: 0, crystals: 0, answers: [], surged: false, mist: {}, teach: null, practice: passed(id), tw: twistOf(id) };   /* M4 (GREAT-GAMES 2): no clock on a road he has not passed yet; practice roads keep the creeping storm, the fuse and fast crystals */
+  R = { pace: [], idle: 0, t0: performance.now(), lv: id, q: pickRun(id), k: 0, right: 0, again: [], streak: 0, best: 0, built: 0, crystals: 0, answers: [], surged: false, mist: {}, teach: null, practice: passed(id), tw: twistOf(id) };   /* M4 (GREAT-GAMES 2): no clock on a road he has not passed yet; practice roads keep the creeping storm, the fuse and fast crystals */
   S.mount({ grower: { label: 'Right first time', slots: RUN }, key: 'sky' });
   const PL = PLACES[B.level(id).ch] || {}; W.place(PL); W.reset(); W.upgrades(gear()); W.storm(false, 8); W.dusk(0);
   if (PL.night) { W.night(true); W.calm(true); }   /* the Star Bridge: the whole chapter is a calm starry night with the lamps lit */
@@ -250,15 +251,16 @@ function next() {
   const later = (B.level(R.lv).ch || 'c1') !== 'c1';
   const T = TURNS[R.tw || 0];
   R.move = again || rest <= 2 ? 'type' : T.who.includes(n) ? 'who' : T.pick.includes(n) ? 'pick' : later && T.check.includes(n) ? 'check' : 'type';
-  R.gale = !again && n >= 11 && n <= 13 && rest > 2; R.rush = R.gale && passed(R.lv);   /* GDIR: the fuse only on a road he has passed once; his first road of a skill gets the storm stretch without a timer (GREAT-GAMES 2) */
-  if (n === 10 && !R.surged) { R.surged = true; W.surge(); SFX.wind(); banner(R.practice ? 'The storm is coming! Build fast!' : 'The storm is coming! Keep building!'); }
+  R.gale = !again && n >= 11 && n <= 13 && rest > 2; R.rush = false;   /* G-SKY (MONDAY section 2, Meir 2026-12-22: no time pressure while he is thinking): the fuse is gone; the storm run is won by right beams, not by the clock */   /* GDIR: the fuse only on a road he has passed once; his first road of a skill gets the storm stretch without a timer (GREAT-GAMES 2) */
+  if (n === 10 && !R.surged) { R.surged = true; W.surge(); SFX.wind(); banner('The storm is coming! Every right beam pushes it back!'); }
   else if (n === 11 && R.rush) { banner('STORM RUN! Beat the fuse three times!'); SFX.page(); MUSIC.play('game-music-boss'); }
-  else if (n === 11 && R.gale) { banner('The storm is close! Keep building!'); SFX.wind(); W.gust(3); MUSIC.play('game-music-boss'); }
+  else if (n === 11 && R.gale) { banner('STORM RUN! Three right beams and the storm falls back!'); SFX.wind(); W.gust(3); MUSIC.play('game-music-boss'); }
   else if (rest === 4 && bossRoad() && !R.gate) { R.gate = true; W.calm(false); W.night(true); banner(lastOfCh() ? 'THE STORM GATE! Night falls on the last bridges of the chapter!' : 'THE STORM GATE! Night falls on the last bridges of this road!'); W.flash(); SFX.wind(); W.gust(4); MUSIC.play('game-music-boss'); }
   else if (rest === 2) { banner(R.gate ? 'Through the storm: three beams to the market!' : 'The Great Gap! Three beams to the market!'); SFX.page(); MUSIC.play('game-music-boss'); }
   else if (R.move === 'who') { banner('Who’s right? Tap the friend with the right beam.'); }
   else if (R.move === 'pick') { banner('Pick the beam that fits!'); }
   else if (R.move === 'check') { banner('Check the beam! Does it fit?'); }
+  else if (n >= 3 && n !== 7 && !R.perched && rest > 2) { R.perched = true; W.perch(true); banner(pickLine(PERCH)); }   /* G-SKY humour: the eagle sits on Reb Ezra's hat until the next right beam */
   else if (kind === 'spire' && rest > 2) { banner('A rock spire! Land your beam on it.'); }
   else if (n === 1 && TWIST[R.tw]) { banner(TWIST[R.tw][0]); }
   else if (crystal) { banner(R.practice ? 'A crystal! Answer fast to catch it.' : 'A crystal! Build it right to catch it.'); }
@@ -323,7 +325,7 @@ function judgedWrong(it) {
   R.again.push({ at: R.k + 2, it: B.item(it.lv, it.i) });
   it.again = true; S.miss = true; S.streak = 0;   /* what he builds now is not paid and not counted as right first time */
 }
-function stormTick() { MUSIC.check(); if (!R || !armed || R.fix || !R.practice) return;   /* learning road: the storm moves only with his answers, never with the clock */
+function stormTick() { MUSIC.check(); if (!R || !armed || R.fix || !R.practice || true) return;   /* G-SKY: never by the clock, on any road (Meir 2026-12-22: no time pressure while he is thinking); kept below for the record */   /* learning road: the storm moves only with his answers, never with the clock */
   const d = W.storm(true); W.storm(true, d - 0.16);
   if (d - 0.16 <= 2) {   /* the storm caught him: it blows a crystal away (or just shakes him) and rolls back */
     W.storm(true, 6.5); W.flash(); SFX.wind();
@@ -357,25 +359,44 @@ function send() {
   W.zoom(v.ok && !it.again && !it.helped && !it.noPay && secs <= ZOOM);
   W.build(Number(inp), Number(v.right), res => { if (R !== run) return; if (v.ok) right(it); else miss(it, res); }, false, () => { if (R === run && !v.ok) missNow(it); });
 }
+/* MEASURE (MONDAY section 2, as Cedar Peak): his time per answer (from the card to his answer), quiet gaps over 20 s, and replays.
+   Kept on the device only (P.log, the last 12 runs); nothing is shown to him and no clock acts on it. */
+function paceOf(it) { if (!R || it.paced) return; it.paced = true; const ms = Math.round(performance.now() - askedAt); R.pace.push(ms); if (ms > 20000) R.idle++; }
 const STREAK = ['On fire!', 'Super builder!', 'Unstoppable!', 'Bridge master!']; let streakW = 0;
+/* G-SKY (MONDAY section 2, humour, danger, suspense): Reb Ezra's warm jokes and the world's surprises. Never about a wrong answer;
+   banners only (no voice over the next fact); never the same line twice in a row. */
+const CREAK = [6, 14];
+const CREAKY = ['Creak! This old bridge will not hold long. Run!', 'Crack! The planks are falling behind you! Go, go!', 'This bridge is older than Reb Ezra! Run for it!', 'Wobble! Wobble! Jump for the island!'];
+const PERCH = ['The eagle landed on Reb Ezra’s hat! He says: “Is my hat heavier, or is it me?”', 'An eagle on Reb Ezra’s hat! He says: “Please do not move. I have a guest.”', 'The eagle picked Reb Ezra’s hat for a nest! Build a beam to wake it up.'];
+const UNPERCH = ['Your beam landed and the eagle flapped away! Reb Ezra fixes his hat.', 'Thump! The eagle flies off. Reb Ezra: “Thank you. He was heavy!”', 'The eagle is off! Reb Ezra says: “Next time I bring a bigger hat.”'];
+const GALE = ['Crack! Lightning behind you, but your beam held!', 'Boom! The storm missed you again!', 'Flash! Right beam, and you are still ahead of the storm!'];
+const lastSaid = {}; function pickLine(list) { let i; do i = Math.floor(Math.random() * list.length); while (list.length > 1 && i === lastSaid[list[0]]); lastSaid[list[0]] = i; return list[i]; }
 function right(it) {
+  paceOf(it);
   if (it.noPay) S.paid = true;   /* a right It fits: the beam lands and the friend cheers, but a coin flip earns nothing and counts nothing */
   else if (!it.again) { R.right++; R.answers.push(1); R.streak++; R.best = Math.max(R.best, R.streak); }
   R.built++; P.bridges++;
-  S.right(spot()); W.cheer(); setTimeout(hud, 460); if (it.noPay) banner('It fits! Good eye.');
+  S.right(spot()); W.cheer(); setTimeout(hud, 460); if (it.noPay) banner('It fits! You checked it.');
   if (!it.noPay && R.streak >= 2 && !S.mute) { const f = 523 * Math.pow(2, Math.min(R.streak - 2, 12) / 12); setTimeout(() => S.tone([[f, 0.07, 0.1, 'triangle'], [f * 1.5, 0.12, 0.1, 'triangle']]), 520); }   /* GDIR feel: a streak sound that climbs a step with every right in a row */
   const ck = $('#ckf'); if (ck) { const im = ck.querySelector('img'); if (im) im.src = im.src.replace('-think', '-happy'); ck.querySelector('.sk-says').innerHTML = '<b>It fits!</b>'; }   /* the friend cheers his right check */
   if ((it.secs <= FAST || !R.practice) && !it.again && W.grab()) { R.crystals++; P.crystals++; SFX.sparkle(); banner('You caught the crystal!'); } else W.lose();
   const d = W.storm(true); W.storm(true, d + 2.4);
-  if (it.beatFuse) { W.storm(true, d + 5); banner('You beat the fuse! The storm falls back!'); }
+  if (R.gale && !it.again && !it.noPay) { W.storm(true, d + 3.4); W.flash(); banner(pickLine(GALE)); }   /* the storm run: lightning cracks behind him, a right beam keeps him ahead (no clock) */
   else if (it.noPay) {}   /* SKY-M4 review: a right It fits does not move the streak, so it never repeats a streak banner */
-  else if (R.streak === 5 || R.streak === 10) { banner(R.streak + ' in a row! The storm falls back!'); W.comet && W.comet(); }
-  else if (R.streak === 3 || R.streak === 7 || R.streak === 13) { const w = STREAK[(streakW++) % STREAK.length]; banner(w + ' ' + R.streak + ' in a row!'); }   /* streak names change every time (ZOOM AND TRICKS) */
+  else if (R.streak === 5 || R.streak === 10) { banner(R.streak + ' in a row! The storm falls back!'); W.comet && W.comet(); W.burst(true); }
+  else if (R.streak === 3 || R.streak === 7 || R.streak === 13) { const w = STREAK[(streakW++) % STREAK.length]; banner(w + ' ' + R.streak + ' in a row!'); W.burst(false); }
+  if (W.perched() && !it.noPay) { W.perch(false); banner(pickLine(UNPERCH)); }
+  else if (!it.again && !it.noPay && CREAK.includes(R.k) && (R.q.length - R.k) > 2) { W.creak(); R.creaks = (R.creaks || 0) + 1; banner(pickLine(CREAKY)); }   /* the old bridge: he runs and leaps as it falls behind him */   /* streak names change every time (ZOOM AND TRICKS) */
+  /* G-SKY 2, THE SKY DASH: his answer lays out the crossing he runs. Quick and right the first time: 3 crystals in a gold arc; right the
+     first time: 2; a fact come back after a miss, right now: 1; a coin-flip check, help or a fixed beam: none. A stone from bridge 3, every few crossings. */
+  const zoomed = W.zooming(), nCry = it.noPay || it.helped ? 0 : it.again ? 1 : zoomed ? 3 : 2;
+  W.dashNext({ crystals: nCry, rock: R.k >= 2 && (R.k % 3 === 2 || (R.k % 5 === 4 && !zoomed)) });
+  if (nCry && !P.dashSeen) { P.dashSeen = 1; banner(TOUCH ? 'Crystals on your bridge! Tap the sky to jump for them.' : 'Crystals on your bridge! Press Space to jump for them.', false); }
   save(); afterLand();
 }
 /* the trick's name pops up over him (ZOOM AND TRICKS) */
 function trickPop(name) { const d = document.createElement('div'), sp = W.screenOf('boy'); d.className = 'sk-trick'; d.textContent = name;
-  d.style.left = Math.max(70, Math.min(innerWidth - 70, sp.x)) + 'px'; d.style.top = Math.max(60, sp.y - 40) + 'px'; document.body.appendChild(d); setTimeout(() => d.remove(), 1100); }
+  d.style.left = Math.max(70, Math.min(innerWidth - 70, sp.x)) + 'px'; d.style.top = Math.max(60, sp.y - 40) + 'px'; document.body.appendChild(d); setTimeout(() => d.remove(), innerWidth < 600 ? 750 : 1100); }
 function afterLand() {
   const run = R, kind = W.gap() && W.gap().kind;
   setTimeout(() => { if (R !== run) return; SFX.step(); if (W.zooming()) SFX.whoosh && SFX.whoosh(); W.cross(() => { if (R !== run) return;
@@ -383,6 +404,7 @@ function afterLand() {
 }
 /* the moment the beam gives way (or teeters): the miss counts, the fact comes back later; no words yet: he watches it happen (rule 15) */
 function missNow(it) {
+  paceOf(it);
   if (it.missed) return; it.missed = true;
   if (!it.again) { R.answers.push(0); P.miss[it.lv] = (P.miss[it.lv] || 0) + 1; }
   R.streak = 0; GKIT.sound('game-sfx-soft-miss', 0.55); GKIT.music.level(0); S.wrong($('#panel') || $('#card')); setTimeout(hud, 160); W.lose();
@@ -461,11 +483,14 @@ function finish() {
   const r = R; R = null; cur = null; armed = false;
   const n = RUN, ok = r.right, stars = ok >= 19 ? 3 : ok >= PASS ? 2 : 1, pass = ok >= PASS, old = P.lv[r.lv] || {}, L = B.level(r.lv);
   const before = GEAR.filter(g => has(g.id)).map(g => g.id), chWas = chDone(B.level(r.lv).ch);
-  P.lv[r.lv] = { pass: old.pass || pass, best: Math.max(old.best || 0, ok), stars: Math.max(old.stars || 0, stars) };
+  const crysBest = r.crystals > (old.crys || 0) && (old.runs || 0) > 0;   /* G-SKY 2: a crystal record per road, a reason to run it again */
+  P.lv[r.lv] = { pass: old.pass || pass, best: Math.max(old.best || 0, ok), stars: Math.max(old.stars || 0, stars), runs: (old.runs || 0) + 1, crys: Math.max(old.crys || 0, r.crystals) };
+  { const pc = r.pace.slice().sort((x, y) => x - y); P.log = (P.log || []).concat([{ at: Date.now(), lv: r.lv, n: r.pace.length, right: ok, secs: Math.round((performance.now() - r.t0) / 1000),
+      paceMed: pc.length ? pc[Math.floor(pc.length / 2)] : 0, idle: r.idle, replay: (old.runs || 0) > 0, crystals: r.crystals, dash: r.dash || null }]).slice(-12); }   /* MEASURE */
   if (pass && P.miss[r.lv]) P.miss[r.lv] = Math.max(0, P.miss[r.lv] - 2);
   const got = GEAR.filter(g => has(g.id) && before.indexOf(g.id) < 0), win = pass, chNow = !chWas && chDone(L.ch) && CHSTORY[L.ch] ? CHSTORY[L.ch][1] : '';   /* M4: the chapter's payoff line when its last road opens */
   const html = '<h2>' + (pass ? 'The road is open!' : 'Good building!') + '</h2>' + S.finish(stars).replace(' on the Right first time', ' of ' + n + ' beams right the first time') +   /* rev5: one plain count, said once */
-    '<p class="sk-res">' + (r.best >= 5 ? 'Best: ' + r.best + ' in a row · ' : '') + '<img src="/pics/game-crystal-flat.webp" alt="crystals" class="sk-crysi"> ' + r.crystals + '</p>' +
+    '<p class="sk-res">' + (r.best >= 5 ? 'Best: ' + r.best + ' in a row · ' : '') + '<img src="/pics/game-crystal-flat.webp" alt="crystals" class="sk-crysi"> ' + r.crystals + (crysBest ? ' · New crystal record!' : old.crys ? ' · Record: ' + Math.max(old.crys, r.crystals) : '') + '</p>' +
     (pass ? '' : '<p class="sk-res2">' + 'Get ' + PASS + ' of ' + n + ' to open the road. Try again!' + '</p>') +
     got.map(g => '<div class="sk-newgear"><small>New gear</small><b>' + esc(g.name) + '</b><span>' + esc(g.what) + '</span></div>').join('');
   const say = pass ? 'The road is open! ' + got.map(g => 'New gear: ' + g.name + '.').join(' ') : 'Good building! Get ' + PASS + ' right to open the road. Try again!';
@@ -488,6 +513,30 @@ function finish() {
   }
 }
 
+/* ---------- G-SKY 2, THE SKY DASH: he runs every crossing himself (jump, sprint); doing nothing still walks him over ---------- */
+const TOUCH = matchMedia('(pointer: coarse)').matches;
+const BUMP = ['Oof! A stone! Jump it next time.', 'Bonk! The stone won! Next time, jump!', 'Whoa! Reb Ezra says: “Hop over the stones, not into them!”', 'Oops! That stone had places to go!'];
+const HUP = ['Hup!', 'Over it!', 'Nice jump!', 'Hop!'];
+function dashEvent(ev) {
+  if (!R) return;
+  R.dash = R.dash || { c: 0, b: 0, j: 0 };
+  if (ev === 'catch') { R.crystals++; P.crystals++; R.dash.c++; hud(); }
+  else if (ev === 'clear') { R.dash.j++; trickPop(HUP[R.dash.j % HUP.length]); }
+  else if (ev === 'bump') { R.dash.b++; banner(pickLine(BUMP)); }
+  else if (ev === 'stone' && !P.stoneSeen) { P.stoneSeen = 1; save(); banner(TOUCH ? 'A stone is rolling at you! Tap the sky to jump!' : 'A stone is rolling at you! Press Space to jump!'); }
+}
+const NOJUMP = 'button, a, input, select, textarea, .sk-card, #panel, .sk-end, .sk-title, .sk-map, .gk-payoff';
+let holdT = 0;
+addEventListener('pointerdown', e => { if (!W || !W.crossing() || (e.target.closest && e.target.closest(NOJUMP))) return; W.jump(); clearTimeout(holdT); holdT = setTimeout(() => W.sprint(1), 400); });   /* review sky-dash-rev1: a slow tap is a jump, only a real hold sprints */
+addEventListener('pointerup', () => { clearTimeout(holdT); if (W) W.sprint(0); });
+addEventListener('pointercancel', () => { clearTimeout(holdT); if (W) W.sprint(0); });
+addEventListener('keydown', e => { if (!W || !W.crossing()) return;
+  if (e.key === ' ' && document.activeElement && document.activeElement.closest && document.activeElement.closest('button')) return;   /* review sky-dash-rev1: Space on a focused button presses it */
+  if (e.key === ' ' || e.key === 'ArrowUp' || e.key === 'w' || e.key === 'W') { if (!e.repeat) W.jump(); e.preventDefault(); }
+  else if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') { W.sprint(1); e.preventDefault(); }
+  else if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') { W.sprint(-1); e.preventDefault(); } });
+addEventListener('keyup', e => { if (W && /^(ArrowRight|ArrowLeft|d|D|a|A)$/.test(e.key)) W.sprint(0); });
+
 /* ---------- keys ---------- */
 addEventListener('keydown', e => {
   if (!armed) return;
@@ -498,7 +547,7 @@ addEventListener('keydown', e => {
 
 (async function () {
   W = await createSky($('#world'));
-  W.sounds({ tick: f => SFX.tick(f), thunk: SFX.thunk, fall: SFX.fall, thunder: SFX.thunder, chime: SFX.chime, step: SFX.step, creak: SFX.creak, boing: SFX.boing }); W.onTrick(trickPop);
+  W.sounds({ tick: f => SFX.tick(f), thunk: SFX.thunk, fall: SFX.fall, thunder: SFX.thunder, chime: SFX.chime, step: SFX.step, creak: SFX.creak, boing: SFX.boing }); W.onTrick(trickPop); W.onDash(dashEvent);
   W.band = BAND();
   stormTimer = setInterval(stormTick, 400);
   window.__sky = { W, B, state: () => ({ seq, R, cur: cur && { lv: cur.lv, i: cur.i, op: cur.op, a: cur.a, b: cur.b }, armed, P, stage: S.state(), world: W.stats() }), send, start, map, title, key, answer: v => { if (!armed) return false;

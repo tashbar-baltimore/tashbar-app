@@ -92,7 +92,7 @@ GRU({
       B('Either the twins or Akiva is bringing soup.', FIXV, 'Akiva is nearer: <b>is</b>.', ['are'], { from: 'Either the twins or Akiva are bringing soup.', to: 'Either the twins or Akiva is bringing soup.' }),
       B('Neither the coats nor the hat was clean.', FIXV, 'The hat is nearer: <b>was</b>.', ['were'], { from: 'Neither the coats nor the hat were clean.', to: 'Neither the coats nor the hat was clean.' }),
       B('The scarves and the gloves are ready.', FIXV, 'Two things: <b>are</b>.', ['is'], { from: 'The scarves and the gloves is ready.', to: 'The scarves and the gloves are ready.' }),
-      P('Which word joins and adds?', '', ['and', 'or', 'nor'], 0, '<b>And</b> adds, so the verb is plural.')
+      P('Which joining word always takes a plural verb?', '', ['and', 'or', 'nor'], 0, '<b>And</b> adds, so the verb is plural.')
     ] },
   oops: { who: 'Yehuda', say: 'Yehuda wrote this. What went wrong?', wrote: 'Yehuda wrote: <b>Either Zeidy or the boys is singing.</b>',
     opts: ['The boys are nearer. Use are.', 'Singing needs a capital letter.', 'Nothing is wrong with it.'], right: 0,

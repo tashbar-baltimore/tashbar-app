@@ -34,7 +34,30 @@
   /* b from 1 to 9, never equal to m or −m (so y = bx + m and the sign slip are always different equations) */
   var Bv = function (m) { var b = R(1, 9); while (b === Math.abs(m)) b = R(1, 9); return b; };
   var eqPick = function (m, b) { return [EQ(m, b), EQ(b, m), EQ(m, -b)]; };
+  /* ON THE ROAD (S1-FIX 2026-12-22, check S1): a 0-10 grid lies over the field beside the road to Bubby (x: miles along the stops,
+     y: dollars). He puts points of the line on it: where it crosses the y-axis (b), the point for a given x, the next point
+     from b and m, or b from two points. Every first-try right answer adds a coin to the fare on the sidewalk. */
+  var BOX = [51, 2, 99.5, 88];   /* the picture is 1100 x 620: 48.5% wide = 86% high, square cells */
+  var onRoad = function (o) { return { kind: 'plot', box: BOX, min: 0, max: 10, pts: o.pts || [], path: o.path, at: o.at, say: o.say, show: o.show || '', n: pt(o.at[0], o.at[1]), short: o.short, why: o.why, pay: o.pay }; };
+  /* m and b with the line inside 0..10 for x from 0 to 4 */
+  var MB = function () { var m = PV.pick([-2, -1, 1, 2]), b = m > 0 ? R(0, 10 - 4 * m) : R(-4 * m, 10); if (b === Math.abs(m)) return MB(); return [m, b]; };
   var I = {
+    /* tap where the line crosses the y-axis: b */
+    crossB: function () { var q = MB(), m = q[0], b = q[1];
+      return onRoad({ at: [0, b], say: 'Tap where it crosses the y-axis.', show: Bs(EQ(m, b)), short: 'cross ' + EQ(m, b), pay: 'b = ' + b + '!',
+        why: 'At x = 0, ' + sg(m) + ' × 0 = 0, so y = <b>' + b + '</b>. The line crosses at ' + pt(0, b) + '.' }); },
+    /* put the point for x on the grid (f: show the sum) */
+    onLineAct: function (f) { var q = MB(), m = q[0], b = q[1], x = R(1, 4), y = m * x + b;
+      return onRoad({ at: [x, y], say: 'Put the point for x = ' + x + '.', show: Bs(EQ(m, b)) + (f ? Bs(sg(m) + ' × ' + x + ' + ' + b + ' = ' + Q) : ''), short: 'point ' + EQ(m, b) + ' x ' + x, pay: pt(x, y) + '!',
+        why: sg(m) + ' × ' + x + ' = ' + sg(m * x) + '. ' + sg(m * x) + ' + ' + b + ' = ' + sg(y) + ': <b>' + pt(x, y) + '</b>.' }); },
+    /* b is on the grid: tap the next point, 1 across (the slope does it) */
+    draw1: function () { var q = MB(), m = q[0], b = q[1];
+      return onRoad({ pts: [[0, b, 'b']], at: [1, b + m], say: 'It starts at b. Tap the next point, 1 across.', show: Bs(EQ(m, b)), short: 'next ' + EQ(m, b), pay: 'Slope ' + sg(m) + '!',
+        why: 'The slope is ' + sg(m) + ': 1 across, ' + (m < 0 ? 'down ' : 'up ') + Math.abs(m) + '. From ' + pt(0, b) + ' to <b>' + pt(1, b + m) + '</b>.' }); },
+    /* two points are on the grid: tap where the line crosses the y-axis */
+    twoPtsAct: function () { var q = MB(), m = q[0], b = q[1], x1 = R(1, 2), x2 = x1 + R(1, 2), y1 = m * x1 + b, y2 = m * x2 + b;
+      return onRoad({ pts: [[x1, y1, 'A'], [x2, y2, 'B']], at: [0, b], say: 'Tap where this line crosses the y-axis.', show: Bs('A ' + pt(x1, y1) + ', B ' + pt(x2, y2)), short: 'b from ' + pt(x1, y1) + pt(x2, y2), pay: 'b = ' + b + '!',
+        why: 'm = ' + sg(y2 - y1) + ' ÷ ' + (x2 - x1) + ' = ' + sg(m) + '. Back ' + x1 + ' from A: ' + sg(y1) + (m < 0 ? ' + ' + (-m * x1) : ' − ' + (m * x1)) + ' = ' + b + '. It crosses at <b>' + pt(0, b) + '</b>.' }); },
     /* read m or b from the equation */
     readM: function () { var m = M(), b = Bv(m);
       return { kind: 'pad', n: m, max: 2, neg: true, say: 'What is the slope, m?', show: Bs(EQ(m, b)), short: 'm of ' + EQ(m, b), why: 'The number with x is the slope: <b>' + sg(m) + '</b>.' }; },
@@ -66,12 +89,12 @@
       return { kind: 'pad', n: m * n + b, max: 2, say: 'How much for ' + n + ' miles?', show: tell('A ride costs $' + b + ' to start and $' + m + ' a mile.'), short: 'ride ' + n,
         why: m + ' × ' + n + ' + ' + b + ' = <b>$' + (m * n + b) + '</b>.' }; }
   };
-  var LEVELS = [
-    { name: 'Level 1: read y = mx + b', n: 6, gen: function (k) { return [I.readM, I.readB, function () { return I.onLine(1); }, I.write, I.onLine, I.readB][k](); } },
-    { name: 'Level 2: from a graph', n: 6, gen: function (k) { return [I.graphEq, I.write, I.graphEq, I.twoPts, I.onLine, I.graphEq][k](); } },
-    { name: 'Level 3: from points and stories', n: 6, gen: function (k) { return [I.twoPts, I.storyEq, I.storyCost, I.twoPts, I.graphEq, I.storyCost][k](); } }
+  var LEVELS = [   /* 13 of 18 on the road grid (S1): crossB, onLineAct, draw1, twoPtsAct */
+    { name: 'Level 1: read y = mx + b', n: 6, gen: function (k) { return [I.crossB, I.readM, function () { return I.onLineAct(1); }, I.crossB, I.onLineAct, I.write][k](); } },
+    { name: 'Level 2: from a graph', n: 6, gen: function (k) { return [I.draw1, I.graphEq, I.draw1, I.twoPtsAct, I.onLineAct, I.crossB][k](); } },
+    { name: 'Level 3: from points and stories', n: 6, gen: function (k) { return [I.twoPtsAct, I.storyEq, I.storyCost, I.twoPtsAct, I.draw1, I.onLineAct][k](); } }
   ];
-  var checkSet = function () { return [I.readB(), I.write(), I.graphEq(), I.twoPts(), I.storyCost(), I.storyEq()]; };
+  var checkSet = function () { return [I.crossB(), I.write(), I.draw1(), I.twoPtsAct(), I.storyCost(), I.onLineAct()]; };   /* 4 of 6 on the grid */
   var S = [], box = { stars: 1 };
   S.push({ id: 'hook', sec: 'warm', label: 'The ride', run: function (sc) {
     PV.show(sc, STAGE.say('A ride to <em>Bubby</em>!') + '<div class="scene"><img src="' + PIC.scene + '" alt="' + PIC.alt + '"><div class="side">' +
@@ -147,10 +170,12 @@
       { kind: 'pad', n: 41, max: 2, say: 'What is term 10?', show: Bs('5, 9, 13, 17, ...') + tell('Term 1 is 5. Find term 10.'), short: 'term 10', why: '5 + 9 × 4 = <b>41</b>.' },
       { kind: 'pad', n: 62.8, max: 4, dec: true, say: 'The volume? Use 3.14.', show: tell('A can: r = 2 cm, h = 5 cm.') + Bs('3.14 × 2 × 2 × 5 = ' + Q), short: 'can r 2 h 5', why: '3.14 × 4 = 12.56. × 5 = <b>62.8</b>.' },
       { kind: 'pad', n: 8, max: 2, say: 'Solve. What is n?', show: Bs('5n − 6 = 34'), short: '5n − 6 = 34', why: 'Add 6: 5n = 40. Divide by 5: n = <b>8</b>.' },
-      I.onLine()   /* today's skill in the mixed review (MISTAKES 7) */
+      I.onLineAct()   /* today's skill in the mixed review (MISTAKES 7) */
     ]);
   } });
   G4.checkScreen(S, checkSet, box);
   G4.done(S, { say: '<em>m</em> is the slope. <em>b</em> is the crossing.', pic: PIC.scene, alt: PIC.alt, title: 'Your rides and lines', home: 'Find a price with a start fee. Write its y = mx + b.' }, box);
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [[PIC.scene, PIC.alt]], id: 'g8-line9', skill: 'I can write and use a line\'s equation: y = mx + b.', builds: 'Level 8: slope and rate of change', grower: { label: 'Lines', slots: 40 }, screens: S }); });
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ scene: { pic: PIC.scene, alt: PIC.alt,
+    /* every first-try right answer puts one more coin for the ride on the sidewalk */
+    grows: { pieces: ['/pics/ws-w-coin.webp'], size: 3.5, n: 12, path: [[3, 94], [40, 94], 0] } }, shufPicks: true, id: 'g8-line9', skill: 'I can write and use a line\'s equation: y = mx + b.', builds: 'Level 8: slope and rate of change', grower: { label: 'Lines', slots: 40 }, screens: S }); });
 })();

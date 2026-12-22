@@ -82,7 +82,7 @@ GRU({
   mixed: [
     P('Which is the main word of the subject?', sh('The big orange tent glowed.'), ['orange', 'tent', 'big'], 1, 'The thing itself is the <b>tent</b>.'),
     P('Which fixes it?', sh('Shmuli waited. By the tent.'), ['Shmuli waited by the tent.', 'Shmuli. Waited by the tent.', 'Shmuli waited. By, the tent.'], 0, 'Join them: <b>Shmuli waited by the tent.</b>'),
-    P('Which end mark fits?', '<p class="spsent">Dov shouts fast:<br><b>Catch the pole</b></p>', ['.', '?', '!'], 2, 'He shouts it fast. A strong command: an exclamation mark.')
+    P('Which end mark fits?', '<p class="spsent">Dov shouts fast:<br><b>Catch the pole___</b></p>', ['.', '?', '!'], 2, 'He shouts it fast. A strong command: an exclamation mark.')
   ],
   check: [
     P('How many predicates?', sh('Eli smiled and waved.'), OM, 1, 'Eli did two things: <b>smiled</b> and <b>waved</b>.'),

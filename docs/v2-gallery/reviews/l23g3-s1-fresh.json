@@ -1,0 +1,219 @@
+{
+ "rounds": [
+  {
+   "reviewer": "fresh reviewer (did not write these lessons)",
+   "date": "2026-12-22",
+   "build": "05f11b076",
+   "method": "Read all nine lesson files in full (generators, screens, big moments, checks) and pv.js for round, two, deal, build, fline, fbar, trays, fcmp, fcut, toBoard; half.js pairing plus bakery/yard bank level skills. Worked every generator's range by hand for wrong keys, duplicate-right choices and untypeable answers. Screenshots looked at: est1 1366-032 practice, 390-040, 1366-077 check, 1366-053 big; est2 1366-032, 390-040, 1366-077 check; word3 1366-032, 390-040; frac3a 1366-032, 390-040, 1366-075 check; frac3b 1366-034, 390-042; frac3c 1366-034; frac3d 390-040; frac3e 1366-032; rem3 1366-071/072 big, 390-107 done.",
+   "lessons": {
+    "g3-math/est1": {
+     "scores": {
+      "1 skill stated": 5,
+      "2 builds on": 4,
+      "3 proven order": 5,
+      "4 every tap thinks": 3,
+      "5 words a weak reader gets": 3,
+      "6 How to do it": 4,
+      "7 right answers": 4,
+      "8 pictures": 3,
+      "9 frum, warm, kosher": 5,
+      "feel": 3,
+      "pair": 5,
+      "words": 2
+     },
+     "lowest score": 2,
+     "wrongAnswers": 0,
+     "mustFix": [
+      "Halfway items (I.half, teach 85/35/55 etc.) say 'Which end is nearer? Tap it.' but neither end is nearer; use 'Halfway rounds up. Tap where it rounds.' for v%10==5.",
+      "Check I.ten(R(11,39)) and I.ten(R(61,94)) can draw 20, 30, 70, 80, 90 (already a ten, dot sits on an end); exclude multiples of 10.",
+      "Practice is 9 of 12 the same round-line screen with only two ends to tap (nop:true from Level 2 on): a 50/50 guess; add a twist (place the dot in Level 2/3 too, or mixed ten/hundred choice)."
+     ],
+     "notes": "Answers checked over every generator: near10/near100 right, 'rounds' findall sets disjoint and correct, hund avoids x50. Feel: the line hangs on the classroom wall in the scene and cans fill the box (1366 and 390 look clean), but the ladder repeats one screen; 50c coin briefly covers the right end label. Shared (engine, all nine): the big moment passes a head thumbnail, so the scene panel and its board vanish there (the line/pans/plates sit on a plain page), against 'scene on every screen'; the check pays a streak bonus ('30 in a row! +$1.00' seen in est1/est2/frac3a checks), against 'money only from first-try right answers in learning and practice'; every growing piece (cans, marbles, juice boxes, stops, slices, rolls, kugel, cookies) is drawn in CSS, against 'draw no picture in code'."
+    },
+    "g3-math/est2": {
+     "scores": {
+      "1 skill stated": 5,
+      "2 builds on": 5,
+      "3 proven order": 5,
+      "4 every tap thinks": 4,
+      "5 words a weak reader gets": 3,
+      "6 How to do it": 4,
+      "7 right answers": 2,
+      "8 pictures": 2,
+      "9 frum, warm, kosher": 5,
+      "feel": 3,
+      "pair": 5,
+      "words": 2
+     },
+     "lowest score": 2,
+     "wrongAnswers": 0,
+     "mustFix": [
+      "build items carry show:'Round each to the nearest hundred/ten' but kind 'build' ignores it.show (pv.js 623), so 'Estimate 558 + 316. Build it.' never says which place; a boy who rounds to tens (560+320=880) is marked wrong. Put the place in it.say for build and pad items (pad 'About how much is 456 + 231?' has the same gap).",
+      "Scene is a boy sizing a marble jar; the story is Rabbi Toledano's tzedakah slips and the hook is Dovid's sum: picture and story do not match. The mat (build) is not on a board in the scene."
+     ],
+     "notes": "slip(): x50 excluded, est 1..900, far() 310-490 away so reasonable/too big/too small is always clear; exact always within 98 of est. CASE big moment all right (452->500, 386->400, est 100). Shared (engine, all nine): the big moment passes a head thumbnail, so the scene panel and its board vanish there (the line/pans/plates sit on a plain page), against 'scene on every screen'; the check pays a streak bonus ('30 in a row! +$1.00' seen in est1/est2/frac3a checks), against 'money only from first-try right answers in learning and practice'; every growing piece (cans, marbles, juice boxes, stops, slices, rolls, kugel, cookies) is drawn in CSS, against 'draw no picture in code'."
+    },
+    "g3-math/word3": {
+     "scores": {
+      "1 skill stated": 5,
+      "2 builds on": 4,
+      "3 proven order": 5,
+      "4 every tap thinks": 5,
+      "5 words a weak reader gets": 4,
+      "6 How to do it": 4,
+      "7 right answers": 5,
+      "8 pictures": 3,
+      "9 frum, warm, kosher": 5,
+      "feel": 4,
+      "pair": 5,
+      "words": 4
+     },
+     "lowest score": 3,
+     "wrongAnswers": 0,
+     "mustFix": [
+      "Stories are chairs, cookies, seforim, stickers, pages, cups on a juice-stand picture; only juice matches the scene (acceptable, but the cookie screen at 1366 shows juice boxes growing while he answers about cookies)."
+     ],
+     "notes": "All T generators checked: n positive for every draw (shelves a>=6, cups 3-12 more, pages p-wd 10-25), rev rows correct, stepq distractors never equal step 1. Strong: the two-step plan sits on a board in the scene, sign then number per step, result drops into step 2. Shared (engine, all nine): the big moment passes a head thumbnail, so the scene panel and its board vanish there (the line/pans/plates sit on a plain page), against 'scene on every screen'; the check pays a streak bonus ('30 in a row! +$1.00' seen in est1/est2/frac3a checks), against 'money only from first-try right answers in learning and practice'; every growing piece (cans, marbles, juice boxes, stops, slices, rolls, kugel, cookies) is drawn in CSS, against 'draw no picture in code'."
+    },
+    "g3-math/frac3a": {
+     "scores": {
+      "1 skill stated": 5,
+      "2 builds on": 3,
+      "3 proven order": 5,
+      "4 every tap thinks": 4,
+      "5 words a weak reader gets": 2,
+      "6 How to do it": 4,
+      "7 right answers": 5,
+      "8 pictures": 3,
+      "9 frum, warm, kosher": 5,
+      "feel": 4,
+      "pair": 5,
+      "words": 1
+     },
+     "lowest score": 1,
+     "wrongAnswers": 0,
+     "mustFix": [
+      "I.shade says 'What fraction is the dot?' but the action is shading jumps then Check; in the check (quiet) the runline 'Shade each jump from 0 to the dot.' is hidden, so the screen shows only a dot and a Check button (seen in frac3a-1366-075-check). Say 'Shade the jumps from 0 to the dot.'",
+      "Builds-on names Grade 2 frac1 and est1, not frac3e, which the unit teaches right before it.",
+      "On the board at 1366 the 'Home' and 'Yeshiva' end labels peek out half hidden above the board."
+     ],
+     "notes": "place/shade/jumps all right for every draw (jumps opts always distinct). The route line on a board in the bus-road scene is meaningful. Shared (engine, all nine): the big moment passes a head thumbnail, so the scene panel and its board vanish there (the line/pans/plates sit on a plain page), against 'scene on every screen'; the check pays a streak bonus ('30 in a row! +$1.00' seen in est1/est2/frac3a checks), against 'money only from first-try right answers in learning and practice'; every growing piece (cans, marbles, juice boxes, stops, slices, rolls, kugel, cookies) is drawn in CSS, against 'draw no picture in code'."
+    },
+    "g3-math/frac3b": {
+     "scores": {
+      "1 skill stated": 5,
+      "2 builds on": 4,
+      "3 proven order": 5,
+      "4 every tap thinks": 4,
+      "5 words a weak reader gets": 4,
+      "6 How to do it": 4,
+      "7 right answers": 5,
+      "8 pictures": 3,
+      "9 frum, warm, kosher": 5,
+      "feel": 3,
+      "pair": 5,
+      "words": 4
+     },
+     "lowest score": 3,
+     "wrongAnswers": 0,
+     "mustFix": [
+      "Practice is 10 of 12 the same shade-the-bar screen (cover, same = cover+pick); vary it (name, a mismatched pair to fix, a 'which tray is cut wrong').",
+      "Level 1 is named 'halves' but serves 1/3 = ?/6 and 1/4 = ?/8."
+     ],
+     "notes": "PAIRS all give whole n; same() never makes n<1 or n>d; the more/less key is right. At 390 the board covers nearly the whole picture. Shared (engine, all nine): the big moment passes a head thumbnail, so the scene panel and its board vanish there (the line/pans/plates sit on a plain page), against 'scene on every screen'; the check pays a streak bonus ('30 in a row! +$1.00' seen in est1/est2/frac3a checks), against 'money only from first-try right answers in learning and practice'; every growing piece (cans, marbles, juice boxes, stops, slices, rolls, kugel, cookies) is drawn in CSS, against 'draw no picture in code'."
+    },
+    "g3-math/frac3c": {
+     "scores": {
+      "1 skill stated": 5,
+      "2 builds on": 5,
+      "3 proven order": 5,
+      "4 every tap thinks": 4,
+      "5 words a weak reader gets": 4,
+      "6 How to do it": 4,
+      "7 right answers": 5,
+      "8 pictures": 3,
+      "9 frum, warm, kosher": 5,
+      "feel": 4,
+      "pair": 5,
+      "words": 4
+     },
+     "lowest score": 3,
+     "wrongAnswers": 0,
+     "mustFix": [
+      "I.line answers always fall on a labeled whole (1, 2 or 3), so he can tap a labeled mark without counting jumps; label only 0, or ask for a non-whole now and then."
+     ],
+     "notes": "tray/one/wholes/name keys right for every draw (one() t=b±1 fits 2 trays). Good variety: trays, line past 1, one-whole judgement, in-head. The '10 in a row' toast covers the scene for a moment. Shared (engine, all nine): the big moment passes a head thumbnail, so the scene panel and its board vanish there (the line/pans/plates sit on a plain page), against 'scene on every screen'; the check pays a streak bonus ('30 in a row! +$1.00' seen in est1/est2/frac3a checks), against 'money only from first-try right answers in learning and practice'; every growing piece (cans, marbles, juice boxes, stops, slices, rolls, kugel, cookies) is drawn in CSS, against 'draw no picture in code'."
+    },
+    "g3-math/frac3d": {
+     "scores": {
+      "1 skill stated": 5,
+      "2 builds on": 5,
+      "3 proven order": 5,
+      "4 every tap thinks": 4,
+      "5 words a weak reader gets": 3,
+      "6 How to do it": 4,
+      "7 right answers": 5,
+      "8 pictures": 3,
+      "9 frum, warm, kosher": 5,
+      "feel": 4,
+      "pair": 5,
+      "words": 3
+     },
+     "lowest score": 3,
+     "wrongAnswers": 0,
+     "mustFix": [
+      "mk() why for same-top pairs starts a sentence lowercase: 'Both have 2 pieces. thirds are bigger: ...' (NM is lowercase); capitalise.",
+      "Big moment asks 'Chaim: 2/3 or Avi: 2/8?' but he answers with <, =, >; say 'Who has more? Tap the sign.'"
+     ],
+     "notes": "sg() by cross-multiplying is right for all draws; eq pairs truly equal; top() keeps b>a. Shade both pans then compare, then a bare level: a real climb. Shared (engine, all nine): the big moment passes a head thumbnail, so the scene panel and its board vanish there (the line/pans/plates sit on a plain page), against 'scene on every screen'; the check pays a streak bonus ('30 in a row! +$1.00' seen in est1/est2/frac3a checks), against 'money only from first-try right answers in learning and practice'; every growing piece (cans, marbles, juice boxes, stops, slices, rolls, kugel, cookies) is drawn in CSS, against 'draw no picture in code'."
+    },
+    "g3-math/frac3e": {
+     "scores": {
+      "1 skill stated": 5,
+      "2 builds on": 4,
+      "3 proven order": 5,
+      "4 every tap thinks": 4,
+      "5 words a weak reader gets": 3,
+      "6 How to do it": 4,
+      "7 right answers": 1,
+      "8 pictures": 3,
+      "9 frum, warm, kosher": 5,
+      "feel": 4,
+      "pair": 5,
+      "words": 3
+     },
+     "lowest score": 1,
+     "wrongAnswers": 1,
+     "mustFix": [
+      "big2: it.say is overwritten to 'What is left on Zeidy's plate?' on the FIRST step of I.name(), a pad whose key is d (all the parts). The question asked has a different answer (the shaded parts, or the fraction), so a boy who answers it is marked wrong. Keep 'How many equal parts in all?' for step 1 and put the plate line on the then-pick.",
+      "Unit opener: say plainly the shaded parts are the ones we mean when reusing strips."
+     ],
+     "notes": "cut/fair/name keys otherwise right (name opts never duplicate; fair() unequal case forced). Cutting the strip with Fewer/More then shading is meaningful. Shared (engine, all nine): the big moment passes a head thumbnail, so the scene panel and its board vanish there (the line/pans/plates sit on a plain page), against 'scene on every screen'; the check pays a streak bonus ('30 in a row! +$1.00' seen in est1/est2/frac3a checks), against 'money only from first-try right answers in learning and practice'; every growing piece (cans, marbles, juice boxes, stops, slices, rolls, kugel, cookies) is drawn in CSS, against 'draw no picture in code'."
+    },
+    "g3-math/rem3": {
+     "scores": {
+      "1 skill stated": 5,
+      "2 builds on": 5,
+      "3 proven order": 5,
+      "4 every tap thinks": 4,
+      "5 words a weak reader gets": 3,
+      "6 How to do it": 4,
+      "7 right answers": 4,
+      "8 pictures": 2,
+      "9 frum, warm, kosher": 5,
+      "feel": 4,
+      "pair": 5,
+      "words": 3
+     },
+     "lowest score": 2,
+     "wrongAnswers": 0,
+     "mustFix": [
+      "Big moment order 'Chanukah party: 24 cookies on 8 plates' uses who: BOYS.slice(0,8) but BOYS has 6 names: two plates read 'undefined' (seen in rem3-1366-071/072-big). Add two names or use 'Plate n'.",
+      "Same order has no remainder (3 R 0) in a remainder lesson's big moment; fine as a teaching contrast only if it says so, else pick a number with a remainder."
+     ],
+     "notes": "trip(): r 1..k-1, which() distractors always wrong, fact() key right (k table). Dealing on the table in the scene, then answering from the dealt plates is real. Shared (engine, all nine): the big moment passes a head thumbnail, so the scene panel and its board vanish there (the line/pans/plates sit on a plain page), against 'scene on every screen'; the check pays a streak bonus ('30 in a row! +$1.00' seen in est1/est2/frac3a checks), against 'money only from first-try right answers in learning and practice'; every growing piece (cans, marbles, juice boxes, stops, slices, rolls, kugel, cookies) is drawn in CSS, against 'draw no picture in code'."
+    }
+   }
+  }
+ ]
+}

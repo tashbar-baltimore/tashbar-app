@@ -1,0 +1,35 @@
+{
+  "reviewer": "fresh, round 5",
+  "date": "2026-12-22",
+  "method": "Read exp9.js and nonlin9.js in full; worked every reachable generator by hand (exp9 rule 0/1/2, low, val, pointSci0 big and small for every digit string, pointSci pad, teach5/teach6 demos, we2; nonlin9 smallYs, nextPt, keepLine, offLine uniqueness and range, table, graph, rule, notRule, we2, teach tables); looked at exp9-1366-030, exp9-390-032, exp9-390-044, nonlin9-1366-011/035/037/038, nonlin9-390-035/037/040/041/048.",
+  "round4_fixes": {
+    "exp9": "DONE: small numbers say 'Skip the zeros. Put the point after the 5', zeros in front are faded, read-out has no leading zeros (0.00052 -> 5.2); the early division items use rule(1,true) so the answer stays above 0 (minus answers only appear in the check, after teach4); teach6 Watch me for 0.00052 -> 5.2 x 10^-4 is there and plays correctly.",
+    "nonlin9": "DONE: only 'mats' remains (no 'tiles' in the file); the floor formula item is gone; Watch me 'lay a mat' (teach6) is there and plays (nonlin9-1366-011). PARTLY: the phone grid now spans the picture width but its axis numbers are still tiny (nonlin9-390-048)."
+  },
+  "lessons": {
+    "g8-math/exp9": {
+      "scores": { "1 skill stated": 5, "2 builds on": 5, "3 proven order": 4, "4 every tap thinks": 4, "5 words a weak reader gets": 4, "6 How to do it": 5, "7 right answers": 5, "8 pictures": 3, "9 frum/warm/kosher": 5, "feel": 3, "pair": 5, "words": 4, "phone": 4, "check": 5 },
+      "lowest score": 3,
+      "wrongAnswers": 0,
+      "verdict": "fail",
+      "must_fix": [
+        "feel 3: 4 of the 6 try items (rule0, rule1, rule2, low) and 4 of the 6 check items are the same 'What is the missing power?' number pad with a new formula. Only the two sky items (big and small scientific notation) are a scene he acts on. Give the power-rule items a picture that is the math (e.g. rows of 2s or boxes he builds or removes so adding and taking away powers is seen), or make at most one pad in a row and put a sky item between, so the try is not the same screen four times.",
+        "Minor: the point-move read-out and demo show trailing zeros (3.84000, 2.080) while the answer and the Watch me line say 3.84; show 3.84 (drop zeros after the last non-zero digit) so the boy sees the number he is asked for."
+      ],
+      "notes": "Every reachable answer is right: rule 0/1/2, low (k 0/1/2), val, pointSci big (k 3-8, digits padded with zeros) and small (k -2..-5, leading zeros stripped), the power pad after the point, teach5 and teach6 demos, the who item (Dovid, Binyamin's 0.5 x 10^-3 is not scientific). Early division is safe (rule(1,true), d > n). Round-4 fixes are really in. Words are plain; 'base' and 'power' are taught on teach1. Phone works (390-044, 390-032). The sky scene with a growing line of planets is real art and the moving point is real thinking, but it carries only 2 of 6 in the try."
+    },
+    "g8-math/nonlin9": {
+      "scores": { "1 skill stated": 5, "2 builds on": 5, "3 proven order": 4, "4 every tap thinks": 4, "5 words a weak reader gets": 4, "6 How to do it": 5, "7 right answers": 5, "8 pictures": 4, "9 frum/warm/kosher": 5, "feel": 4, "pair": 5, "words": 4, "phone": 3, "check": 4 },
+      "lowest score": 3,
+      "wrongAnswers": 0,
+      "verdict": "pass",
+      "must_fix": [],
+      "should_fix": [
+        "Phone (390): the floor grid fills the picture width but its numbers are about 6px and the dots are small (nonlin9-390-048); make the axis numbers and dots larger on narrow screens.",
+        "The table and graph 'What kind is it?' items sit on a plain background beside the sukkah picture; the picture is not part of them (nonlin9-1366-038). Fine for a few items, but do not add more.",
+        "Order: Watch me 'lay a mat' is followed by a table item, not by laying a mat together; the first mat the boy lays himself is in the practice."
+      ],
+      "notes": "Every answer is right: smallYs stays inside 0-10 for all k; nextPt why-lines match (squares 0,1,4,9 and doubling 1,2,4,8, linear up and down); keepLine y3 = y1 + 2 x step; offLine keeps all five dots in 0-10 and the off dot is unique; table, graph, rule, notRule each have exactly one right option. Round-4 fixes are in: only 'mats' is used, the formula floor item is gone, the lay-a-mat Watch me plays correctly. The floor grid on the real sukkah picture with mats laid on points makes the picture the math (3 of 6 try items, 4 of 6 check items). Lines are short and plain. 'Linear' and 'step' are taught first; 'a power of x' on teach4 is the heaviest phrase but is the lesson's content."
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+ "batch": "REV-WS3-LOOK (WS3-VERIFY-WS3-VER, 28 g3-words)",
+ "reviewer": "fresh (seat REV-WS3-LOOK, session_01DTZeS9mmBhL1gvHGBtd5ue; built none of these lessons; took over the look records from REV-WS3, quiet since 15:31)",
+ "date": "2026-12-22",
+ "kind": "look",
+ "paper_review": "docs/v2-gallery/reviews/rev-ws3-1.json (REV-WS3, 28/28 pass, 0 wrong)",
+ "plays": {
+  "6f82616a9": "22 unchanged lessons (and ws12 before its fix): 46 plays, FAILS 0",
+  "9f62c3beb": "ws21 ws24 ws28 after fixes: 6 plays, 0 fails",
+  "e7a3228f6": "ws8 ws20 after fixes: 4 plays, 0 fails (an earlier run failed ws8 on a 9-word done line, fixed)",
+  "c801f7165": "ws12 after its fix: 2 plays, 0 fails"
+ },
+ "look": "Robot screens looked at, at 390 and 1366 (hooks, Watch me, Try it, test, Done); board link https://tashbar-learning-v2--board-att1d7su.web.app/g3-words/ws1.html (ws1-ws28 the same way)",
+ "look_records": "22 added (ws1-7, 9-11, 13-19, 22, 23, 25-27) at 6f82616a9, feel 4 words 4 teach 4 thinks 4, teaching gate pass. REV-WS3 scored appeal 3 for the shared shape (same Try it in every lesson); this look scores feel 4, as the other Word Study looks do for the same engine.",
+ "fixed_by_this_seat": {
+  "g3-words/ws21": "Every spoken line that showed only the sign ' (read aloud as nothing) or said 'mark' now says apostrophe (Meir 10:56 ET).",
+  "g3-words/ws8": "shr/thr are not three sounds: skill names the six blends; sort 'How does the word start?'; done 'I can spell all six blends!'",
+  "g3-words/ws24": "cfg.twins: spell items show the sentence (road/rode cannot be told apart by sound alone); sort asks which spelling fits.",
+  "g3-words/ws28": "Watch me notes play in box order.",
+  "g3-words/ws20": "Tap lines plain and within 8 words.",
+  "g3-words/ws12": "Sort hint 'At the end, or before a vowel: ow, oy.'"
+ },
+ "open": [
+  "The 6 fixed lessons (ws8 ws12 ws20 ws21 ws24 ws28) need a fresh person look by another session.",
+  "ws20: the sort (short or long first word) is still not the skill (join two words); WS3 owner: a build or split of the compound (bed + time).",
+  "Shared (ws-unit.js owner): pile tags and grown pieces tiny at 390."
+ ]
+}

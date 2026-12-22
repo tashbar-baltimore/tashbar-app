@@ -20,9 +20,18 @@
   function words(t) { return String(t || '').replace(/<[^>]+>/g, ' ').trim().split(/\s+/).filter(Boolean).length; }
   function check(kind, t) { var n = words(t); if (n > LIMIT[kind]) { var w = kind + ' line has ' + n + ' words (at most ' + LIMIT[kind] + '): ' + t; K.warnings.push(w); if (window.console) console.warn('GKIT: ' + w); } }
   function pic(p) { var s = String(p || ''); if (s && s.indexOf('/') < 0) s = '/pics/' + s + (/\.\w+$/.test(s) ? '' : '.webp'); if (s && !/^\/pics\//.test(s)) K.warnings.push('picture not from art/pics: ' + s); return s; }
-  var still = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
-  K.still = function (on) { if (on != null) still = !!on; document.documentElement.classList.toggle('gk-still', still); return still; };
-  K.still();
+  var still = !!((window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) || /[?&]calm=1(&|$)/.test(location.search));   /* REV-G-MARKET 12-22: the same Calm sources as STAGE.calm(); ?calm=1 never reached games that ask only GKIT.still() (market, flight, cable-car, cedar-peak, focus-cart, harbour) */
+  K.still = function (on) {   /* with no argument it only reads: a Calm set by the page (the gk-still class) is never wiped (REV-G-YARD / switch-yard rev2) */
+    var cl = document.documentElement.classList;
+    if (on != null) { still = !!on; cl.toggle('gk-still', still); }
+    else if (cl.contains('gk-still')) still = true;
+    return still; };
+  K.still(still);
+  /* CHIZUK (seat CHIZUK 2026-12-22): STAGE.right / STAGE.wrong already cheer and coach in every game (a small note by his answer, a bigger
+     one at 3 / 6 / 10 in a row). A game names what he did with STAGE.right(el, { what: 'the bridge' }), or cheers a level it finished with
+     GKIT.cheer('mastery', { end: true, big: true, el }). GKIT.miss with no line of its own coaches with a shared warm line. */
+  K.cheer = function (moment, ctx) { return S.cheer ? S.cheer(moment, ctx) : ''; };
+  K.praise = function (moment, ctx) { return S.praise ? S.praise(moment, ctx) : ''; };
 
   /* ---------- sounds and music: recorded files only (GREAT-GAMES 9). Name each file as /sounds/<name>.mp3 in your game's code so
      v2/build.js copies it (pictures the same: /pics/<name>.webp); the kit’s own: /sounds/game-jingle-start.mp3 /sounds/game-jingle-summit.mp3 /sounds/game-sfx-soft-miss.mp3
@@ -107,7 +116,7 @@
      Returns { close }. GKIT.miss.close() closes the open one. */
   var openMiss = null;
   K.miss = function (o) {
-    o = o || {}; check('miss', o.line); if (openMiss) openMiss.close(true);
+    o = o || {}; if (!o.line && S.praise) o.line = S.praise('retry'); check('miss', o.line); if (openMiss) openMiss.close(true);
     var host = o.host || document.body, bar = document.createElement('div'), st = K.state.miss = { line: o.line, open: true, how: false };
     bar.className = 'gk-miss' + (o.at === 'top' ? ' gk-top' : ''); bar.setAttribute('role', 'status');
     bar.innerHTML = '<p class="gk-missline">' + esc(o.line) + '</p><div class="gk-missgo">' + (o.howTo ? '<button class="gk-how" type="button">How to do it</button>' : '') +

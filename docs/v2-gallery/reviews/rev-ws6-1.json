@@ -1,0 +1,593 @@
+{
+ "batch": "WS6-VERIFY-WS1-CONNEC",
+ "reviewer": "fresh (seat REV-WS6, session_01DTZeS9JBFNr38SzyewA2MM; built none of the Grade 6 Word Study lessons)",
+ "date": "2026-12-22",
+ "kind": "lesson",
+ "commit": "01b9b27f",
+ "summary": "16 of 16 Pass, 0 wrong answers. The robot played every lesson to Done at 1366 (all right, 3 stars) and at 390 with misses (2 stars): 32 plays, FAILS 0. Should-fix: tiny signboard words at 390. The Grade 6 hooks have no \"point\" line (the engine skips it; nothing shows wrong).",
+ "look": "https://tashbar-learning-v2--board-att1d7su.web.app/g6-words/ws1.html (ws1 to ws16 the same way)",
+ "how": "Re-checked every shown answer by hand: each pick, Who's right, Why-is-it-wrong, proofread paragraph fix list, rhyme set, sort group and sentence blank in all 16 files (dumped field by field); no wrong answer and no misspelling found.",
+ "common": [
+  "Same lesson shape in all 14 (ws-unit engine): warm-up, 3 Watch me with a we-do, 6 try turns, a 6-question spelling test (5 to pass) with Look again and a new set. Practice is 6 turns (the game half carries the rest): scored 3.",
+  "At 390 the words written on the scene signboards are tiny.",
+  "Money and stars shown as preview; the server sets amounts."
+ ],
+ "lessons": {
+  "g6-words/ws1": {
+   "reviewer": "fresh (seat REV-WS6, session_01DTZeS9JBFNr38SzyewA2MM; built none of the Grade 6 Word Study lessons)",
+   "date": "2026-12-22",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 3,
+    "big": 3,
+    "mistakes": 4,
+    "mixed": 3,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "fit": 4,
+    "appeal": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready (after a person look)",
+   "wrong_answers": [],
+   "notes": "Spell words with the Greek roots tele, phon, graph and scope.",
+   "must_fix": [],
+   "should_fix": [
+    "Signboard words on the scene are about 6-8 px at 390; make them larger or show them in the panel."
+   ],
+   "threes": [
+    "practice",
+    "big",
+    "mixed"
+   ]
+  },
+  "g6-words/ws2": {
+   "reviewer": "fresh (seat REV-WS6, session_01DTZeS9JBFNr38SzyewA2MM; built none of the Grade 6 Word Study lessons)",
+   "date": "2026-12-22",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 3,
+    "big": 3,
+    "mistakes": 4,
+    "mixed": 3,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "fit": 4,
+    "appeal": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready (after a person look)",
+   "wrong_answers": [],
+   "notes": "Spell words with the Greek roots bio, geo, logy and meter.",
+   "must_fix": [],
+   "should_fix": [
+    "Signboard words on the scene are about 6-8 px at 390; make them larger or show them in the panel."
+   ],
+   "threes": [
+    "practice",
+    "big",
+    "mixed"
+   ]
+  },
+  "g6-words/ws3": {
+   "reviewer": "fresh (seat REV-WS6, session_01DTZeS9JBFNr38SzyewA2MM; built none of the Grade 6 Word Study lessons)",
+   "date": "2026-12-22",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 3,
+    "big": 3,
+    "mistakes": 4,
+    "mixed": 3,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "fit": 4,
+    "appeal": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready (after a person look)",
+   "wrong_answers": [],
+   "notes": "Spell words with the Latin roots dict, scribe and script.",
+   "must_fix": [],
+   "should_fix": [
+    "Signboard words on the scene are about 6-8 px at 390; make them larger or show them in the panel."
+   ],
+   "threes": [
+    "practice",
+    "big",
+    "mixed"
+   ]
+  },
+  "g6-words/ws4": {
+   "reviewer": "fresh (seat REV-WS6, session_01DTZeS9JBFNr38SzyewA2MM; built none of the Grade 6 Word Study lessons)",
+   "date": "2026-12-22",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 3,
+    "big": 3,
+    "mistakes": 4,
+    "mixed": 3,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "fit": 4,
+    "appeal": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready (after a person look)",
+   "wrong_answers": [],
+   "notes": "Spell words with the Latin roots rupt, struct and mot.",
+   "must_fix": [],
+   "should_fix": [
+    "Signboard words on the scene are about 6-8 px at 390; make them larger or show them in the panel."
+   ],
+   "threes": [
+    "practice",
+    "big",
+    "mixed"
+   ]
+  },
+  "g6-words/ws5": {
+   "reviewer": "fresh (seat REV-WS6, session_01DTZeS9JBFNr38SzyewA2MM; built none of the Grade 6 Word Study lessons)",
+   "date": "2026-12-22",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 3,
+    "big": 3,
+    "mistakes": 4,
+    "mixed": 3,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "fit": 4,
+    "appeal": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready (after a person look)",
+   "wrong_answers": [],
+   "notes": "Spell words with the Latin roots vis, vid and aud.",
+   "must_fix": [],
+   "should_fix": [
+    "Signboard words on the scene are about 6-8 px at 390; make them larger or show them in the panel."
+   ],
+   "threes": [
+    "practice",
+    "big",
+    "mixed"
+   ]
+  },
+  "g6-words/ws6": {
+   "reviewer": "fresh (seat REV-WS6, session_01DTZeS9JBFNr38SzyewA2MM; built none of the Grade 6 Word Study lessons)",
+   "date": "2026-12-22",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 3,
+    "big": 3,
+    "mistakes": 4,
+    "mixed": 3,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "fit": 4,
+    "appeal": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready (after a person look)",
+   "wrong_answers": [],
+   "notes": "Spell words with the Latin roots ject, duct and duce.",
+   "must_fix": [],
+   "should_fix": [
+    "Signboard words on the scene are about 6-8 px at 390; make them larger or show them in the panel."
+   ],
+   "threes": [
+    "practice",
+    "big",
+    "mixed"
+   ]
+  },
+  "g6-words/ws7": {
+   "reviewer": "fresh (seat REV-WS6, session_01DTZeS9JBFNr38SzyewA2MM; built none of the Grade 6 Word Study lessons)",
+   "date": "2026-12-22",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 3,
+    "big": 3,
+    "mistakes": 4,
+    "mixed": 3,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "fit": 4,
+    "appeal": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready (after a person look)",
+   "wrong_answers": [],
+   "notes": "Spell words with the Latin roots vert, vers and pend.",
+   "must_fix": [],
+   "should_fix": [
+    "Signboard words on the scene are about 6-8 px at 390; make them larger or show them in the panel."
+   ],
+   "threes": [
+    "practice",
+    "big",
+    "mixed"
+   ]
+  },
+  "g6-words/ws8": {
+   "reviewer": "fresh (seat REV-WS6, session_01DTZeS9JBFNr38SzyewA2MM; built none of the Grade 6 Word Study lessons)",
+   "date": "2026-12-22",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 3,
+    "big": 3,
+    "mistakes": 4,
+    "mixed": 3,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "fit": 4,
+    "appeal": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready (after a person look)",
+   "wrong_answers": [],
+   "notes": "Spell words with in, im, il and ir, which mean not.",
+   "must_fix": [],
+   "should_fix": [
+    "Signboard words on the scene are about 6-8 px at 390; make them larger or show them in the panel."
+   ],
+   "threes": [
+    "practice",
+    "big",
+    "mixed"
+   ]
+  },
+  "g6-words/ws9": {
+   "reviewer": "fresh (seat REV-WS6, session_01DTZeS9JBFNr38SzyewA2MM; built none of the Grade 6 Word Study lessons)",
+   "date": "2026-12-22",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 3,
+    "big": 3,
+    "mistakes": 4,
+    "mixed": 3,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "fit": 4,
+    "appeal": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready (after a person look)",
+   "wrong_answers": [],
+   "notes": "Spell words with anti, inter, super and semi.",
+   "must_fix": [],
+   "should_fix": [
+    "Signboard words on the scene are about 6-8 px at 390; make them larger or show them in the panel."
+   ],
+   "threes": [
+    "practice",
+    "big",
+    "mixed"
+   ]
+  },
+  "g6-words/ws10": {
+   "reviewer": "fresh (seat REV-WS6, session_01DTZeS9JBFNr38SzyewA2MM; built none of the Grade 6 Word Study lessons)",
+   "date": "2026-12-22",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 3,
+    "big": 3,
+    "mistakes": 4,
+    "mixed": 3,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "fit": 4,
+    "appeal": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready (after a person look)",
+   "wrong_answers": [],
+   "notes": "Spell words with con, com, col and cor.",
+   "must_fix": [],
+   "should_fix": [
+    "Signboard words on the scene are about 6-8 px at 390; make them larger or show them in the panel."
+   ],
+   "threes": [
+    "practice",
+    "big",
+    "mixed"
+   ]
+  },
+  "g6-words/ws11": {
+   "reviewer": "fresh (seat REV-WS6, session_01DTZeS9JBFNr38SzyewA2MM; built none of the Grade 6 Word Study lessons)",
+   "date": "2026-12-22",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 3,
+    "big": 3,
+    "mistakes": 4,
+    "mixed": 3,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "fit": 4,
+    "appeal": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready (after a person look)",
+   "wrong_answers": [],
+   "notes": "Spell words with ous, ious and eous.",
+   "must_fix": [],
+   "should_fix": [
+    "Signboard words on the scene are about 6-8 px at 390; make them larger or show them in the panel."
+   ],
+   "threes": [
+    "practice",
+    "big",
+    "mixed"
+   ]
+  },
+  "g6-words/ws12": {
+   "reviewer": "fresh (seat REV-WS6, session_01DTZeS9JBFNr38SzyewA2MM; built none of the Grade 6 Word Study lessons)",
+   "date": "2026-12-22",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 3,
+    "big": 3,
+    "mistakes": 4,
+    "mixed": 3,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "fit": 4,
+    "appeal": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready (after a person look)",
+   "wrong_answers": [],
+   "notes": "Spell words with ant, ent and ient.",
+   "must_fix": [],
+   "should_fix": [
+    "Signboard words on the scene are about 6-8 px at 390; make them larger or show them in the panel."
+   ],
+   "threes": [
+    "practice",
+    "big",
+    "mixed"
+   ]
+  },
+  "g6-words/ws13": {
+   "reviewer": "fresh (seat REV-WS6, session_01DTZeS9JBFNr38SzyewA2MM; built none of the Grade 6 Word Study lessons)",
+   "date": "2026-12-22",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 3,
+    "big": 3,
+    "mistakes": 4,
+    "mixed": 3,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "fit": 4,
+    "appeal": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready (after a person look)",
+   "wrong_answers": [],
+   "notes": "Spell words with ive, ative and itive.",
+   "must_fix": [],
+   "should_fix": [
+    "Signboard words on the scene are about 6-8 px at 390; make them larger or show them in the panel."
+   ],
+   "threes": [
+    "practice",
+    "big",
+    "mixed"
+   ]
+  },
+  "g6-words/ws14": {
+   "reviewer": "fresh (seat REV-WS6, session_01DTZeS9JBFNr38SzyewA2MM; built none of the Grade 6 Word Study lessons)",
+   "date": "2026-12-22",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 3,
+    "big": 3,
+    "mistakes": 4,
+    "mixed": 3,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "fit": 4,
+    "appeal": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready (after a person look)",
+   "wrong_answers": [],
+   "notes": "Spell words with ment, ity and ship.",
+   "must_fix": [],
+   "should_fix": [
+    "Signboard words on the scene are about 6-8 px at 390; make them larger or show them in the panel."
+   ],
+   "threes": [
+    "practice",
+    "big",
+    "mixed"
+   ]
+  },
+  "g6-words/ws15": {
+   "reviewer": "fresh (seat REV-WS6, session_01DTZeS9JBFNr38SzyewA2MM; built none of the Grade 6 Word Study lessons)",
+   "date": "2026-12-22",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 3,
+    "big": 3,
+    "mistakes": 4,
+    "mixed": 3,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "fit": 4,
+    "appeal": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready (after a person look)",
+   "wrong_answers": [],
+   "notes": "Drop the silent e or keep it.",
+   "must_fix": [],
+   "should_fix": [
+    "Signboard words on the scene are about 6-8 px at 390; make them larger or show them in the panel."
+   ],
+   "threes": [
+    "practice",
+    "big",
+    "mixed"
+   ]
+  },
+  "g6-words/ws16": {
+   "reviewer": "fresh (seat REV-WS6, session_01DTZeS9JBFNr38SzyewA2MM; built none of the Grade 6 Word Study lessons)",
+   "date": "2026-12-22",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 3,
+    "big": 3,
+    "mistakes": 4,
+    "mixed": 3,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "fit": 4,
+    "appeal": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready (after a person look)",
+   "wrong_answers": [],
+   "notes": "Double the last letter or not.",
+   "must_fix": [],
+   "should_fix": [
+    "Signboard words on the scene are about 6-8 px at 390; make them larger or show them in the panel."
+   ],
+   "threes": [
+    "practice",
+    "big",
+    "mixed"
+   ]
+  }
+ }
+}

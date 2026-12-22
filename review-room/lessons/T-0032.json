@@ -216,7 +216,11 @@
     "answer": "Problem and solution: a danger, and how to avoid it",
     "proof": [
      "There are smart rules for staying safe.",
-     "Even water that looks shallow can knock a grown man off his feet or carry a car away."
+     "Even water that looks shallow can knock a grown man off his feet or carry a car away.",
+     "Before a desert trip, always check the weather report.",
+     "Never camp or rest in a dry riverbed, even if it looks calm.",
+     "If the water starts to rise, climb to high ground right away.",
+     "Never walk or drive into moving water."
     ],
     "pickHint": "What could go wrong near water? What does this part give for it?",
     "hint": "Every line after the first gives a rule. What are all the rules for?",
@@ -232,7 +236,9 @@
      "answer": "Problem and solution: a danger, and what to do about it",
      "proof": [
       "A bee may sting when it is scared.",
-      "If a bee lands on you, stay still."
+      "If a bee lands on you, stay still.",
+      "Never swat at it.",
+      "Walk away slowly once it flies off."
      ],
      "hint": "Find the danger first. What does the rest of the part tell you to do?"
     }
@@ -252,7 +258,10 @@
     ],
     "answer": "Problem and solution: a dry land that now has farms",
     "proof": [
-     "Long ago, many people thought almost nothing could grow there.",
+     [
+      "The Negev gets very little rain, and its summers are long and hot.",
+      "Long ago, many people thought almost nothing could grow there."
+     ],
      "thanks to clever ideas that help farmers use every drop of water."
     ],
     "proofAll": true,
@@ -373,8 +382,15 @@
     ],
     "answer": "Compare: two kinds of night skies",
     "proof": [
-     "Think about a cloudy night at home in Baltimore.",
-     "Over the desert, the sky is usually clear, with no clouds at all."
+     [
+      "Think about a cloudy night at home in Baltimore.",
+      "The clouds hang over the city like a cozy quilt.",
+      "much of it is held in under the clouds"
+     ],
+     [
+      "Over the desert, the sky is usually clear, with no clouds at all.",
+      "The heat escapes up through the clear sky and out into space."
+     ]
     ],
     "pickHint": "First a night in Baltimore, then a night somewhere else. Where?",
     "hint": "First comes a night at home. Find where the other night is, and how it is different.",
@@ -417,7 +433,9 @@
     ],
     "answer": "Cause and effect: one change in the body leads to the next",
     "proof": [
-     "As the fat gets used up, the hump grows smaller."
+     "As the fat gets used up, the hump grows smaller.",
+     "When food is hard to find, the camel's body uses the fat for energy.",
+     "When the camel eats well again, the hump fills back up."
     ],
     "pickHint": "But is only in one sentence. What do most of the sentences tell about?",
     "hint": "Skip the but sentence. What do the other sentences tell about the hump?",
@@ -502,8 +520,15 @@
      ],
      "answer": "Problem and solution: soft sand, and the camel's foot",
      "proof": [
-      "your feet sink with every step.",
-      "A camel can walk on sand all day and hardly sink at all."
+      [
+       "your feet sink with every step.",
+       "Each step takes extra work."
+      ],
+      [
+       "A camel's foot has two toes and a wide, thick pad underneath.",
+       "the pad spreads out flat, like a snowshoe.",
+       "A camel can walk on sand all day and hardly sink at all."
+      ]
      ],
      "pickHint": "Something is hard here. What is it, and what helps?",
      "hint": "First find what is hard about sand. Then find what the camel has for it.",
@@ -522,7 +547,10 @@
       "answer": "Problem and solution: slippery ice, and what fixes it",
       "proof": [
        "Ice on the sidewalk makes people slip and fall.",
-       "The salt melts the ice."
+       [
+        "The salt melts the ice.",
+        "So in winter, Reb Zalman spreads salt on the path to his store."
+       ]
       ],
       "hint": "First find what is hard. Then find what helps.",
       "proofAll": true,
@@ -540,7 +568,8 @@
      ],
      "answer": "A broad, thick pad under each foot",
      "proof": [
-      "When the camel steps down, the pad spreads out flat, like a snowshoe."
+      "When the camel steps down, the pad spreads out flat, like a snowshoe.",
+      "A camel's foot has two toes and a wide, thick pad underneath."
      ],
      "pickHint": "Which part of the foot does the work?",
      "hint": "Which part of the foot changes shape as the camel walks?",
@@ -563,6 +592,61 @@
       "hint": "Which part of the foot changes shape as the duck paddles?"
      }
     }
+   ],
+   "more": [
+    {
+     "text": "In the far north, the snow is deep and soft, and most animals sink when they run. A snowshoe hare has very big back feet covered with thick fur. When the hare hops, its wide feet spread out on top of the snow, like snowshoes. The fur also keeps its feet warm. A snowshoe hare can race across deep snow and hardly sink at all.",
+     "pic": "snowshoe-hare-winter",
+     "alt": "A snowshoe hare sitting outside in winter.",
+     "asks": [
+      {
+       "q": "How is this paragraph built?",
+       "choices": [
+        "Problem and solution: deep snow, and the hare's feet",
+        "Time order: a hare's day in the snow from morning to night",
+        "Compare: a hare's feet and a snowshoe"
+       ],
+       "answer": "Problem and solution: deep snow, and the hare's feet",
+       "proof": [
+        [
+         "In the far north, the snow is deep and soft, and most animals sink when they run."
+        ],
+        [
+         "A snowshoe hare has very big back feet covered with thick fur.",
+         "its wide feet spread out on top of the snow, like snowshoes.",
+         "A snowshoe hare can race across deep snow and hardly sink at all."
+        ]
+       ],
+       "pickHint": "Something is hard here. What is it, and what helps?",
+       "hint": "First find what is hard about deep snow. Then find what the hare has for it.",
+       "partNote": "Yes, that is the problem. Now find the fix.",
+       "slot": "plan",
+       "icon": "where",
+       "label": "Plan:",
+       "kind": "structure: problem and solution",
+       "proofAll": true
+      },
+      {
+       "q": "What is the solution, in the hare's body?",
+       "choices": [
+        "Long ears that hear danger coming",
+        "Short legs that stay low on the snow",
+        "Big, furry back feet that spread out"
+       ],
+       "answer": "Big, furry back feet that spread out",
+       "proof": [
+        "When the hare hops, its wide feet spread out on top of the snow, like snowshoes.",
+        "A snowshoe hare has very big back feet covered with thick fur."
+       ],
+       "pickHint": "Which part of the body does the work?",
+       "hint": "Which part of the hare spreads out on the snow?",
+       "slot": "fix",
+       "icon": "what",
+       "label": "Fix:",
+       "kind": "solution detail"
+      }
+     ]
+    }
    ]
   },
   {
@@ -578,7 +662,7 @@
    "text": "A cactus has spines instead of leaves. Big, flat leaves lose a lot of water into the air. Thin, sharp spines lose very little. The spines also keep hungry and thirsty animals from biting into the juicy stem. When many spines grow close together, they even make a bit of shade for the cactus. Since the cactus has no regular leaves, its green stem does the job of making food from sunlight.",
    "asks": [
     {
-     "q": "How is this paragraph built?",
+     "q": "How are the first three sentences built?",
      "choices": [
       "Cause and effect: the cactus has no leaves, so its stem makes food",
       "Compare: spines and leaves",
@@ -587,7 +671,8 @@
      "answer": "Compare: spines and leaves",
      "proof": [
       "Big, flat leaves lose a lot of water into the air.",
-      "Thin, sharp spines lose very little."
+      "Thin, sharp spines lose very little.",
+      "A cactus has spines instead of leaves."
      ],
      "slot": "plan",
      "label": "Plan:",
@@ -646,7 +731,8 @@
     "proof": [
      "First,",
      "Next,",
-     "Finally,"
+     "Finally,",
+     "Then he pokes"
     ],
     "slot": "plan",
     "label": "Plan:",
@@ -700,9 +786,9 @@
   "g10_interesting": 4,
   "g11_connection": 4,
   "g12_independentProof": 4,
-  "scoredBy": "fresh reviewer (did not write it)",
+  "scoredBy": "fresh reviewer RR-G45 re-review (did not write it); every answer worked from its text; proof check of the changed questions",
   "scoredVersion": 3,
-  "date": "2026-12-15",
+  "date": "2026-12-22",
   "fixedAfterScoring": [
    "15 Dec 2026: audit upgrade: review page from Grade 3, 9 twins with two twins scenes, a build-the-because scene, hook cut to 30 words, balanced answer lengths, hints that teach the move instead of pointing at the proof.",
    "15 Dec 2026 upgrade review: every must-fix and most should-fixes applied.",
@@ -710,6 +796,10 @@
   ],
   "wrongAnswers": [],
   "proofCheck": [
+   {
+    "q": "How are the first three sentences built?",
+    "ok": "yes"
+   },
    {
     "q": "How does the third sentence link to the one before it?",
     "ok": "yes"
@@ -800,6 +890,10 @@
    },
    {
     "q": "One sentence says why the baker pokes holes. What plan is that sentence built on?",
+    "ok": "yes"
+   },
+   {
+    "q": "What is the solution, in the hare's body?",
     "ok": "yes"
    }
   ],

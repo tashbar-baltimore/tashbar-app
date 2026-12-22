@@ -29,7 +29,9 @@ var CH = [
 var t1 = 'First, the bee flies to a flower. Then it flies back to the hive.',
   t2 = 'The bees fan the cells. The water dries up. The nectar gets thick.',
   t3 = 'The bee puts nectar in a cell. Before that, it gets nectar from a flower.';
-GRU({
+RDU({
+  pages: CH, pics: ['/pics/w48-beehive.webp','/pics/w48-beehive.webp','/pics/bees-on-flower-pollen.webp','/pics/bees-on-flower-pollen.webp','/pics/honey-bees-on-yellow-comb.webp','/pics/honey-bees-on-yellow-comb.webp','/pics/wpara3-honeycomb-dipper.webp'],
+  alts: ['Two boys watch a beekeeper hold up a frame of honeycomb in a blossoming apple orchard', 'Two boys watch a beekeeper hold up a frame of honeycomb in a blossoming apple orchard', 'Two honey bees on a white flower with a yellow middle', 'Two honey bees on a white flower with a yellow middle', 'Many honey bees walking on a yellow honeycomb', 'Many honey bees walking on a yellow honeycomb', 'A wooden honey dipper on pieces of honeycomb with a drop of honey (a crop of honey-jars-and-honeycomb without the jar labels, for a label screen)'],
   id: 'rd-r4-6', code: 'RDG.L04.06', game: { game: 'word-tower', skill: 'RDG.L04.06' }, shufPicks: true,
   grower: { label: 'Story shelf', slots: 40 },
   skill: 'I can tell the steps of a process in order.',
@@ -111,11 +113,9 @@ GRU({
     P('What does the bee sip?', CH[0], ['nectar', 'honey', 'water'], 0, 'It sips <b>the sweet nectar</b>.'),
     P(WN, CH[1], ['It passes the nectar to a house bee.', 'It sips from a flower.', 'It puts a wax cap on each cell of honey.'], 0, 'In the hive, <b>it passes the nectar to a house bee</b>.'),
     W(RT, CH[5] + ' When do they close the cells?', ['Yehuda', 'Last. The step word is last.'], ['Chaim', 'First, before the nectar comes.'], 0, 'Yehuda uses the step word: <b>Last</b>.', { c: ['Dovid', 'In the morning.'] }),
-    P(WF, '<b>The bee is ___ to a flower.</b>', ['flying', 'flyying', 'fliing'], 0, 'Just add ing: <b>flying</b>.'),
     P('Which word is a step word?', '', ['first', 'bee', 'sweet'], 0, '<b>First</b> shows the order.'),
     P('What makes the nectar thick?', CH[4], ['The water dries up.', 'The bees add sugar.', 'The sun bakes it.'], 0, '<b>The water dries up</b>, and the nectar gets thick.'),
     P('What must come before the bees fan?', '', ['They put nectar in cells.', 'They close the cells with wax.', 'The honey stays good.'], 0, 'First the nectar goes <b>into the cells</b>.'),
-    P(WF, '<b>He is ___ the fan.</b>', ['using', 'useing', 'ussing'], 0, 'Drop the e: <b>using</b>.'),
     B('The bee is sipping nectar.', 'Fix it. Build it.', 'Double the p: <b>sipping</b>.', ['siping'], { show: fixit('The bee is siping nectar.') }),
     P('What does the wax cap do?', CH[5], ['keeps the honey good', 'makes the honey sweet', 'calls the bees'], 0, '<b>The honey stays good all winter.</b>'),
     P('No step words. What happens second?', 'Moshe ties his shoes. He opens the door. He walks to shul.', ['He opens the door.', 'He ties his shoes.', 'He walks to shul.'], 0, 'Sentence order: shoes, then <b>he opens the door</b>.'),

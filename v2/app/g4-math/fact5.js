@@ -174,5 +174,5 @@
       if (k < steps.length) PV.next('Next', one); else PV.next('Try again', function () { PV.ask(sc, I.pairs(PV.pick([16, 20])), 'learn', function () { back(); }); }); };
     one();
   };
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, scene: SCENE, reteach: reteach, id: 'g4-fact5', skill: 'I can find factor pairs and multiples, and tell prime from composite.', builds: 'Facts to 12, and dividing with a remainder', game: { game: 'sky-bridges', skill: 'MATH.OPS.L05.11', lv: 'FP' }, grower: { label: 'Rolls in rows', slots: 40 }, screens: S }); });
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, scene: SCENE, reteach: reteach, id: 'g4-fact5', skill: 'I can find factor pairs and multiples, and tell prime from composite.', builds: 'Facts to 12, and dividing with a remainder', game: { game: 'sky-bridges', skill: 'MATH.OPS.L05.11', lv: 'F5' }, grower: { label: 'Rolls in rows', slots: 40 }, screens: S }); });
 })();

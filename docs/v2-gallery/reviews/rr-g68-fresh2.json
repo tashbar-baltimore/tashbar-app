@@ -1,0 +1,539 @@
+{
+ "batch": "RR-G68 fresh re-review (Review Room reading, Grades 6-8, 21 lessons)",
+ "reviewer": "fresh reviewer agent for session_016N866w1UakZ7PjeXrUbgpR (built none of these lessons and made none of the fixes)",
+ "date": "2026-12-22",
+ "kind": "fresh independent re-review, every changed answer and proof worked from its text with the new splitter",
+ "supersedes": [
+  "rr-g68-fresh.json"
+ ],
+ "summary": "All MUSTs and wrong answers from rr-g68-fresh.json are fixed in the 21 lessons (HEAD f7d130484), and the three player faults are fixed in rd-room.js (HEAD~1): quotes with 'said X.' stay one sentence, no cut at ; or : inside quotes or brackets or after initials, the proof step shows its own hint, the second because screen is 'we-proof2'. With the real player splitter, every proof group matches a sentence, and no proofAll part can be stranded by a shared sentence. All 21 lessons Pass. The three items found in this re-review (T-0021 22/28-minute mismatch, T-0042 odd-shape choices, T-0050 missed proof sentence and question wording) were applied by the coordinator exactly as written and confirmed. Gates (proofCheck, scoredBy, date, scoredVersion) filled for all 21. Remaining check-lesson FAILs: 'no play record' (playedVersion/By/Date) on T-0005, 0008, 0014, 0015, 0021, 0022, 0028, 0035, 0036, 0042, 0049, which needs a play run and is not a review field; T-0042 odd-shape is gone. The fixer did not raise meta.version in any of the 21 lessons although their text changed; scoredVersion = the current meta.version.",
+ "lessons": {
+  "reading/t0007": {
+   "verdict": "Pass",
+   "files_at": "f7d130484",
+   "scores": {
+    "skill": 4,
+    "hook": 3,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "mistakes": 4,
+    "check": 4,
+    "pictures": 4,
+    "words": 4,
+    "feel": 4
+   },
+   "wrong_answers": [],
+   "must": [],
+   "should": [],
+   "notes": [
+    "Every first-review MUST and wrong answer checked against the new text and the new splitter (rd-room.js HEAD~1).",
+    "'\"Four lines?\" said Dovi.' is now one sentence with the new splitter, so the old fix is no longer needed; both nextDay parts are reachable.",
+    "Hidden or label-only words left by the fixer ('Case file: the locked archive' caseCard title, 'Case file, chapter 1' solved say) do not show to a boy; no change needed.",
+    "New splitter keeps 'M.K. Yehuda carried it to Reb Moshe, the gabbai.' as one tappable line in the case; no proof depends on it."
+   ]
+  },
+  "reading/t0013": {
+   "verdict": "Pass",
+   "files_at": "f7d130484",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 3,
+    "together": 4,
+    "practice": 4,
+    "mistakes": 4,
+    "check": 4,
+    "pictures": 4,
+    "words": 4,
+    "feel": 4
+   },
+   "wrong_answers": [],
+   "must": [],
+   "should": [
+    "Fair-trade page: 'That way neither of us falls.' could join the proof."
+   ],
+   "notes": [
+    "Every first-review MUST and wrong answer checked against the new text and the new splitter (rd-room.js HEAD~1)."
+   ]
+  },
+  "reading/t0020": {
+   "verdict": "Pass",
+   "files_at": "f7d130484",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 3,
+    "together": 4,
+    "practice": 4,
+    "mistakes": 4,
+    "check": 4,
+    "pictures": 4,
+    "words": 4,
+    "feel": 4
+   },
+   "wrong_answers": [],
+   "must": [],
+   "should": [
+    "Akiva page: s5 (held up his hand) or s9 could join the proof."
+   ],
+   "notes": [
+    "Every first-review MUST and wrong answer checked against the new text and the new splitter (rd-room.js HEAD~1).",
+    "Program question reworded ('What do the boys find on the program that tells them where to look next?'): the Zeidy choice is now clearly wrong; answer and proof right."
+   ]
+  },
+  "reading/t0027": {
+   "verdict": "Pass",
+   "files_at": "f7d130484",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "mistakes": 4,
+    "check": 4,
+    "pictures": 4,
+    "words": 4,
+    "feel": 5
+   },
+   "wrong_answers": [],
+   "must": [],
+   "should": [
+    "watch demo[0] 'A narrator who has to tell you that is one to watch.' -> 'A narrator who has to tell you that may not be fair.'"
+   ],
+   "notes": [
+    "Every first-review MUST and wrong answer checked against the new text and the new splitter (rd-room.js HEAD~1).",
+    "pickHint 'Think about his spot. Where is he standing, and what can he see from there?' is plain; no change needed."
+   ]
+  },
+  "reading/t0034": {
+   "verdict": "Pass",
+   "files_at": "f7d130484",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "mistakes": 4,
+    "check": 4,
+    "pictures": 4,
+    "words": 4,
+    "feel": 4
+   },
+   "wrong_answers": [],
+   "must": [],
+   "should": [
+    "The article tells how Yoni wrote an article while the hook says Yoni wrote this one; make clear who wrote what."
+   ],
+   "notes": [
+    "Every first-review MUST and wrong answer checked against the new text and the new splitter (rd-room.js HEAD~1).",
+    "'front door' (tip row, caseCard slot label) and 'blueprint' (caseCard title, doneLabel, solved say) are in hidden scenes or labels the player does not show; the boy-facing hook title, demo and showWhy were fixed."
+   ]
+  },
+  "reading/t0041": {
+   "verdict": "Pass",
+   "files_at": "f7d130484",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "mistakes": 4,
+    "check": 4,
+    "pictures": 4,
+    "words": 4,
+    "feel": 4
+   },
+   "wrong_answers": [],
+   "must": [],
+   "should": [
+    "Case 'Eli answers' ask 0: 'A score is a score.' could join the proof.",
+    "showWhy 'is fair play' -> 'is being fair'."
+   ],
+   "notes": [
+    "Every first-review MUST and wrong answer checked against the new text and the new splitter (rd-room.js HEAD~1)."
+   ]
+  },
+  "reading/t0048": {
+   "verdict": "Pass",
+   "files_at": "f7d130484",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "mistakes": 4,
+    "check": 4,
+    "pictures": 4,
+    "words": 4,
+    "feel": 4
+   },
+   "wrong_answers": [],
+   "must": [],
+   "should": [
+    "'Yet' page: 'Yet volcanoes also give.' could join the proof."
+   ],
+   "notes": [
+    "Every first-review MUST and wrong answer checked against the new text and the new splitter (rd-room.js HEAD~1)."
+   ]
+  },
+  "reading/t0005": {
+   "verdict": "Pass",
+   "files_at": "f7d130484",
+   "scores": {
+    "skill": 4,
+    "hook": 3,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "mistakes": 4,
+    "check": 4,
+    "pictures": 4,
+    "words": 4,
+    "feel": 4
+   },
+   "wrong_answers": [],
+   "must": [],
+   "should": [
+    "Case 2: the face-went-white clue and the second clue are in the same sentence, so 'find a second line' is weak."
+   ],
+   "notes": [
+    "Every first-review MUST and wrong answer checked against the new text and the new splitter (rd-room.js HEAD~1)."
+   ]
+  },
+  "reading/t0014": {
+   "verdict": "Pass",
+   "files_at": "f7d130484",
+   "scores": {
+    "skill": 4,
+    "hook": 3,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "mistakes": 4,
+    "check": 4,
+    "pictures": 4,
+    "words": 4,
+    "feel": 4
+   },
+   "wrong_answers": [],
+   "must": [],
+   "should": [],
+   "notes": [
+    "Every first-review MUST and wrong answer checked against the new text and the new splitter (rd-room.js HEAD~1)."
+   ]
+  },
+  "reading/t0021": {
+   "verdict": "Pass",
+   "files_at": "f7d130484 + working tree (MUST applied by coordinator, uncommitted)",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "mistakes": 4,
+    "check": 4,
+    "pictures": 4,
+    "words": 4,
+    "feel": 5
+   },
+   "wrong_answers": [],
+   "must": [],
+   "should": [],
+   "notes": [
+    "Every first-review MUST and wrong answer checked against the new text and the new splitter (rd-room.js HEAD~1).",
+    "All proofs widened correctly; candle lighting moved to 4:28, which left one line saying twenty-two minutes (MUST).",
+    "MUST applied: scenes[9] text and proof now say 'twenty-eight minutes'; matches 4:00 and 4:28; proofAll parts s2 and s6 both reachable."
+   ]
+  },
+  "reading/t0028": {
+   "verdict": "Pass",
+   "files_at": "f7d130484",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "mistakes": 4,
+    "check": 4,
+    "pictures": 4,
+    "words": 4,
+    "feel": 5
+   },
+   "wrong_answers": [],
+   "must": [],
+   "should": [],
+   "notes": [
+    "Every first-review MUST and wrong answer checked against the new text and the new splitter (rd-room.js HEAD~1)."
+   ]
+  },
+  "reading/t0035": {
+   "verdict": "Pass",
+   "files_at": "f7d130484",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "mistakes": 4,
+    "check": 4,
+    "pictures": 4,
+    "words": 4,
+    "feel": 5
+   },
+   "wrong_answers": [],
+   "must": [],
+   "should": [
+    "'Why go to so much trouble?' page: s2 could join the proof; nextDay.asks[0]: s3."
+   ],
+   "notes": [
+    "Every first-review MUST and wrong answer checked against the new text and the new splitter (rd-room.js HEAD~1)."
+   ]
+  },
+  "reading/t0042": {
+   "verdict": "Pass",
+   "files_at": "f7d130484 + working tree (MUST applied by coordinator, uncommitted)",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "mistakes": 4,
+    "check": 4,
+    "pictures": 4,
+    "words": 4,
+    "feel": 5
+   },
+   "wrong_answers": [],
+   "must": [],
+   "should": [
+    "warm-up answer 'No other game comes close.' -> 'It is the best game of all.'",
+    "watch demo[3] 'One fact, two shapes' -> 'One fact, told two ways'."
+   ],
+   "notes": [
+    "Every first-review MUST and wrong answer checked against the new text and the new splitter (rd-room.js HEAD~1).",
+    "check-lesson odd-shape FAIL (there before this fix) is gone now that the MUST is applied.",
+    "MUST applied: scenes[7] choices now each their own shape; the article/waterman answer is right and its two proof parts (s2, s7) are reachable; check-lesson odd-shape FAIL is gone."
+   ]
+  },
+  "reading/t0049": {
+   "verdict": "Pass",
+   "files_at": "f7d130484",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "mistakes": 4,
+    "check": 3,
+    "pictures": 4,
+    "words": 4,
+    "feel": 5
+   },
+   "wrong_answers": [],
+   "must": [],
+   "should": [
+    "hook 'Read a news article about a great flood': it is a history article, not news.",
+    "Case ask 0: 'Up the hill he huffed and puffed:' could join the proof."
+   ],
+   "notes": [
+    "Every first-review MUST and wrong answer checked against the new text and the new splitter (rd-room.js HEAD~1)."
+   ]
+  },
+  "reading/t0008": {
+   "verdict": "Pass",
+   "files_at": "f7d130484",
+   "scores": {
+    "skill": 4,
+    "hook": 3,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "mistakes": 4,
+    "check": 4,
+    "pictures": 4,
+    "words": 4,
+    "feel": 4
+   },
+   "wrong_answers": [],
+   "must": [],
+   "should": [],
+   "notes": [
+    "Every first-review MUST and wrong answer checked against the new text and the new splitter (rd-room.js HEAD~1)."
+   ]
+  },
+  "reading/t0015": {
+   "verdict": "Pass",
+   "files_at": "f7d130484",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "mistakes": 4,
+    "check": 4,
+    "pictures": 4,
+    "words": 4,
+    "feel": 4
+   },
+   "wrong_answers": [],
+   "must": [],
+   "should": [],
+   "notes": [
+    "Every first-review MUST and wrong answer checked against the new text and the new splitter (rd-room.js HEAD~1).",
+    "Chuppah line is in one proofAll part only; every part still has its own sentence, no part can be stranded."
+   ]
+  },
+  "reading/t0022": {
+   "verdict": "Pass",
+   "files_at": "f7d130484",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "mistakes": 4,
+    "check": 3,
+    "pictures": 4,
+    "words": 4,
+    "feel": 5
+   },
+   "wrong_answers": [],
+   "must": [],
+   "should": [
+    "Narrator page: s2 could join; Eli's proof page: 'Now the front page is gone.' could join."
+   ],
+   "notes": [
+    "Every first-review MUST and wrong answer checked against the new text and the new splitter (rd-room.js HEAD~1).",
+    "because proof now 'And Benny left at four.', an exact line; nextDay proof '(quietly) I know.' + 'I heard you...' matches."
+   ]
+  },
+  "reading/t0029": {
+   "verdict": "Pass",
+   "files_at": "f7d130484",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "mistakes": 4,
+    "check": 4,
+    "pictures": 4,
+    "words": 4,
+    "feel": 5
+   },
+   "wrong_answers": [],
+   "must": [],
+   "should": [],
+   "notes": [
+    "Every first-review MUST and wrong answer checked against the new text and the new splitter (rd-room.js HEAD~1).",
+    "because proof now 'Thursday is my last day in it.', an exact line."
+   ]
+  },
+  "reading/t0036": {
+   "verdict": "Pass",
+   "files_at": "f7d130484",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "mistakes": 4,
+    "check": 4,
+    "pictures": 4,
+    "words": 3,
+    "feel": 4
+   },
+   "wrong_answers": [],
+   "must": [],
+   "should": [
+    "because answer 'so you weigh their choices' -> 'so you compare their choices'."
+   ],
+   "notes": [
+    "Every first-review MUST and wrong answer checked against the new text and the new splitter (rd-room.js HEAD~1)."
+   ]
+  },
+  "reading/t0043": {
+   "verdict": "Pass",
+   "files_at": "f7d130484",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "mistakes": 4,
+    "check": 4,
+    "pictures": 4,
+    "words": 4,
+    "feel": 4
+   },
+   "wrong_answers": [],
+   "must": [],
+   "should": [],
+   "notes": [
+    "Every first-review MUST and wrong answer checked against the new text and the new splitter (rd-room.js HEAD~1)."
+   ]
+  },
+  "reading/t0050": {
+   "verdict": "Pass",
+   "files_at": "f7d130484 + working tree (MUST applied by coordinator, uncommitted)",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "mistakes": 4,
+    "check": 4,
+    "pictures": 4,
+    "words": 4,
+    "feel": 4
+   },
+   "wrong_answers": [],
+   "must": [],
+   "should": [
+    "watch demo[3] 'A smile, a sting, or a whole story in two words.' is a figure; 'Each one says more than its plain words.'",
+    "scenes[7] choices still read 'From X to Y' while the new q asks 'What does he say the promise is for, in the end?' (my rewording said the choices could stay). Smoother: 'A whole way of living.' / 'Being exciting, like a good story.' / 'Only the editors who wrote it.'; twin: 'The habits people keep.' / 'A whole shop of clocks.' / 'Bad habits.'. The right answer is still clear, so not a MUST."
+   ],
+   "notes": [
+    "Every first-review MUST and wrong answer checked against the new text and the new splitter (rd-room.js HEAD~1).",
+    "Wrong answer and MUST applied: scenes[7].ask.proof now has 'That promise is not only for newspapers.' and 'It is a good promise for a whole life.' (s3, s4); q and twin q reworded; gates filled."
+   ]
+  }
+ }
+}

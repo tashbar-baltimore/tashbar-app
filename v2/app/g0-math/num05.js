@@ -13,7 +13,7 @@
   var R = G1M.rnd, K = KW;
   var PIC = { end: '/pics/g1-snack-p8.webp', endAlt: 'A crowd of happy boys eat plums and buns at the stand while Hop hugs the one big plum' };
   var BIG = function (n) { return '<span style="font-size:1.6em">' + n + '</span>'; };
-  var see = function () { var n = R(0, 5); return K.look(n, { lo: 0, src: K.PEAR, say: 'How many pears? Tap the number.', why: n ? 'There are <b>' + n + '</b>. The number is ' + n + '.' : 'No pears. The number for none is <b>0</b>.' }); };
+  var see = function () { var n = R(0, 5); return K.look(n, { lo: 0, src: K.PEAR, say: 'How many pears? Tap the number.', why: n ? (n === 1 ? 'There is <b>1</b> pear. The number is 1.' : 'There are <b>' + n + '</b> pears. The number is ' + n + '.') : 'No pears. The number for none is <b>0</b>.' }); };
   var put = function () { var n = R(2, 5); return K.give(n, { max: 5, src: K.APPLE, say: 'Put ' + BIG(n) + ' apples.' }); };
   var find = function () { var n = R(1, 5), m = n; while (m === n) m = R(0, 5); var l = R(0, 1);
     return K.more(l ? n : m, l ? m : n, { find: n, src: K.FISH, shape: 'die', shape2: 'die', say: 'Tap the blanket with ' + BIG(n) + '.', short: 'find ' + n,

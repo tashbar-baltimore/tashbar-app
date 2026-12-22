@@ -27,7 +27,10 @@ var CH = [
   'But Zeidy was not smiling his usual smile. He looked at the board, surprised. “You made me think hard tonight,” he said. “That has not happened in a long time.”',
   'Binyamin had not won the game. But he had beaten his own fast hand. And he knew that one day soon, he would win a real game against Zeidy.'
 ];
-GRU({
+var NS = { title: 'The Red Cap', pic: '/pics/core-c45-b2-ch2-wide.webp', alt: 'Tzvi Hirsch slides down a steep slope after his red cap while Avrumi stands on the rocky trail above',
+  text: 'Tzvi Hirsch and Avrumi were hiking up a narrow mountain trail when a gust of wind tore Tzvi Hirsch’s red cap off his head. It tumbled down the slope and caught on a bush far below. Tzvi Hirsch had to get it back, because it was the last gift his Zeidy gave him before he moved to Eretz Yisroel. But the slope was steep, and the rocks on it were loose. When he looked down, his knees began to shake. Avrumi called from the trail, \u201cLean back and dig in your heels!\u201d Tzvi Hirsch took a deep breath and slid down, digging in his heels the whole way. At last he grabbed the cap and held it up with a grin.' };
+RDU({
+  pages: CH, pics: ['/pics/core-c45-p-chess.webp','/pics/core-c45-p-chess.webp','/pics/core-c45-p-chess.webp','/pics/core-c45-p-chess.webp','/pics/chess-pieces-on-board.webp','/pics/chess-pieces-on-board.webp','/pics/chess-pieces-on-board.webp','/pics/chess-pieces-on-board.webp'],
   id: 'rd-r6-2', code: 'RDG.L06.02', game: { game: 'word-tower', skill: 'RDG.L06.02' }, shufPicks: true, per: 5,
   grower: { label: 'Story shelf', slots: 40 },
   skill: 'I can tell what a character wants and what stands in his way.',
@@ -105,19 +108,21 @@ GRU({
     P(WF, '<b>Please ___ the dough well.</b>', ['knead', 'need', 'kneel'], 0, 'Push and fold the dough: <b>knead</b>.'),
     P('What is the message?', CH[7], ['First, beat your own bad habit.', 'Chess is a very hard game to learn well.', 'Zeidy will always win.'], 0, 'He had not won, but <b>he had beaten his own fast hand</b>.')
   ],
+  checkStory: NS,
   check: [
-    P('When did Binyamin play chess with Zeidy?', CH[0], ['every Motzei Shabbos', 'every Sunday morning', 'only on Chanukah'], 0, 'It says: <b>Every Motzei Shabbos</b>.'),
-    P('What did Binyamin want?', CH[0], ['to win just one game', 'to play every single day', 'to beat his friends'], 0, 'It says: <b>to win just one game</b>.'),
-    P('What stood in his way from inside him?', CH[1], ['His hand moved faster than his head.', 'Zeidy had played for fifty years.', 'The kitchen was much too loud for them to think.'], 0, 'Zeidy says: <b>Your hand is faster than your head.</b>'),
+    P('What does Tzvi Hirsch want?', NS.text, ['to get his red cap back', 'to reach the top of the trail first', 'to go home'], 0, 'It says: <b>Tzvi Hirsch had to get it back, because it was the last gift his Zeidy gave him before he moved to Eretz Yisroel.</b>'),
+    P('Why does the cap matter so much?', NS.text, ['It was a gift from his Zeidy.', 'It was brand new from the store.', 'It kept the sun off.'], 0, 'It was <b>the last gift his Zeidy gave him</b>.'),
+    P('What stands in his way outside him?', NS.text, ['The slope is steep and loose.', 'Avrumi will not help him at all.', 'It is getting dark.'], 0, 'It says: <b>But the slope was steep, and the rocks on it were loose.</b>'),
+    P('What stands in his way inside him?', NS.text, ['He is afraid he will fall.', 'He does not care about the cap.', 'He is very hungry.'], 0, 'His knees shake: <b>When he looked down, his knees began to shake.</b>'),
+    P('How did the problem start?', NS.text, ['The wind blew his cap off.', 'Avrumi took his cap and ran.', 'He left it at home.'], 0, 'It says: <b>Tzvi Hirsch and Avrumi were hiking up a narrow mountain trail when a gust of wind tore Tzvi Hirsch\u2019s red cap off his head.</b>'),
+    P('Who helps him? Find it.', NS.text, ['Avrumi', 'his Zeidy', 'a man on the trail'], 0, 'It says: <b>Avrumi called from the trail, \u201cLean back and dig in your heels!\u201d</b>'),
+    P('How does he get past his fear?', NS.text, ['He breathes deep and digs in his heels.', 'He runs down as fast as he can.', 'He waits for the wind to stop.'], 0, 'It says: <b>Tzvi Hirsch took a deep breath and slid down, digging in his heels the whole way.</b>', { also: [5] }),
+    P('Does he get what he wants? Prove it.', NS.text, ['Yes. He grabs the cap.', 'No. The cap blows away.', 'No. He goes home without it.'], 0, 'It says: <b>At last he grabbed the cap and held it up with a grin.</b>'),
+    P('Where did the cap land?', NS.text, ['on a bush far below', 'on top of the mountain', 'in a river'], 0, 'It says: <b>It tumbled down the slope and caught on a bush far below.</b>'),
     W(RT, CH[5] + ' Did Binyamin get closer to his goal?', ['Avi', 'Yes. He did not grab once, and he saw a trap.'], ['Dovid', 'No. Zeidy won, so nothing changed.'], 0, 'Avi uses the clues: <b>he did not grab once</b> and <b>saw a trap in time</b>.', { c: ['Shmuli', 'Yes. Binyamin won the game this time.'] }),
-    P(PN, '', ['impossible', 'imagine', 'important'], 0, 'Not possible: <b>impossible</b>.'),
-    T('It is important: an impatient player may find a win impossible.', ['impatient', 'impossible'], 'Tap every word where im means not.', 'Not patient, not possible: <b>impatient, impossible</b>.'),
-    P('Why did Zeidy look surprised?', CH[6], ['Binyamin made him think hard.', 'Binyamin won the game.', 'The game ended very fast.'], 0, 'He says: <b>You made me think hard tonight.</b>'),
-    P('What does impatient mean?', '', ['not able to wait', 'not able to play', 'very patient'], 0, 'Im means not: <b>not patient</b>, not able to wait.'),
-    P('What did Binyamin do before every move?', CH[4], ['He sat on his hands and counted to ten.', 'He asked Zeidy for help with each and every move.', 'He closed his eyes.'], 0, 'It says: <b>he sat on his hands and counted to ten</b>.'),
+    P('What stood in his way from inside him?', CH[1], ['His hand moved faster than his head.', 'Zeidy had played for fifty years.', 'The kitchen was much too loud for them to think.'], 0, 'Zeidy says: <b>Your hand is faster than your head.</b>'),
     P('What drives a story?', '', ['A want, and something in the way.', 'A long list of names, dates and places.', 'The cover of the book.'], 0, 'A character <b>wants</b> something, and something <b>is in his way</b>.'),
-    P('Why would a gift win not be real?', CH[3], ['He would not really beat Zeidy.', 'Zeidy would be angry at him.', 'Chess has no winner.'], 0, 'If Zeidy lets him, <b>he did not really beat Zeidy</b>.'),
-    P('What does imperfect mean?', '<b>imperfect</b>', ['not perfect', 'perfect again', 'very perfect'], 0, 'Im means not: <b>not perfect</b>.')
+    P('What does impatient mean?', '', ['not able to wait', 'not able to play', 'very patient'], 0, 'Im means not: <b>not patient</b>, not able to wait.')
   ],
   done: { say: 'I can find what a character wants!', pic: '/pics/chess-pieces-on-board.webp', alt: 'Chess pieces standing on a chess board',
     made: 'My character map', home: 'Ask someone at home: What do you want this week? What is in your way?' }

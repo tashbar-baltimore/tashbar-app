@@ -6,12 +6,15 @@
   var R = PV.rnd, B = G4.big, F = PV.fmt;
   var PIC = { scene: '/pics/lang-gram-purim-bags.webp', alt: 'Boys in simple Purim costumes fill colorful mishloach manos bags with hamantaschen, clementines and juice boxes', chaim: '/pics/core-f-cast-chaim.webp', dovid: '/pics/core-f-cast-dovid.webp', eli: '/pics/core-f-cast-eli.webp' };
   var Q = function (t) { return B(t.replace('?', '<span style="color:#e0452b">?</span>')); };
+  /* ON THE PACKING LIST (G4-FIX 2026-12-22, check S1): every division is written on the packing list hung in the shul hall in the scene
+     (PV.workOn, it.on); tens and hundreds are written the same way (nothing left: R 0). A first-try right answer adds one more packed bag on the counter. */
+  var LIST = [58, 3, 98, 30];
   var trio = function () { var b = R(3, 9), q = R(5, 12), r = R(1, b - 1); return { a: q * b + r, b: b, q: q, r: r }; };
   var I = {
-    rem: function (t) { t = t || trio(); return { kind: 'qr', a: t.a, b: t.b, q: t.q, r: t.r, n: t.q + ' R ' + t.r, say: 'Divide ' + t.a + ' ÷ ' + t.b + '. What is left?', short: t.a + ' ÷ ' + t.b,
+    rem: function (t) { t = t || trio(); return { kind: 'qr', act: true, on: LIST, a: t.a, b: t.b, q: t.q, r: t.r, n: t.q + ' R ' + t.r, say: 'Divide ' + t.a + ' ÷ ' + t.b + '. What is left?', short: t.a + ' ÷ ' + t.b,
       why: t.b + ' × ' + t.q + ' = ' + t.q * t.b + '. ' + t.a + ' − ' + t.q * t.b + ' = ' + t.r + ' left. <b>' + t.q + ' R ' + t.r + '</b>.' }; },
     /* tens and hundreds: 2,400 ÷ 6 is 24 hundreds ÷ 6 = 4 hundreds */
-    zeros: function () { var b = R(2, 9), f = R(2, 9), z = PV.pick([10, 100]), a = b * f * z; return { kind: 'pad', n: f * z, max: 6, say: 'What is ' + F(a) + ' ÷ ' + b + '?', show: Q(F(a) + ' ÷ ' + b + ' = ?'), short: F(a) + ' ÷ ' + b,
+    zeros: function () { var b = R(2, 9), f = R(2, 9), z = PV.pick([10, 100]), a = b * f * z; return { kind: 'qr', act: true, on: LIST, a: a, b: b, q: f * z, r: 0, n: F(f * z) + ' R 0', say: 'What is ' + F(a) + ' ÷ ' + b + '?', short: F(a) + ' ÷ ' + b,
       why: F(a) + ' is ' + b * f + ' ' + (z === 10 ? 'tens' : 'hundreds') + '. ' + b * f + ' ÷ ' + b + ' = ' + f + '. So ' + f + ' ' + (z === 10 ? 'tens' : 'hundreds') + ': <b>' + F(f * z) + '</b>.' }; },
     /* check it: answer × divisor + remainder = the number. Every choice uses the same three numbers */
     check: function () { var t = trio(), right = t.q + ' × ' + t.b + ' + ' + t.r + ' = ' + t.a;
@@ -95,5 +98,7 @@
   } });
   G4.checkScreen(S, checkSet, box);
   G4.done(S, { say: 'Groups, then <em>what is left</em>!', pic: PIC.scene, alt: PIC.alt, title: 'Your packing jobs', home: 'Share 25 grapes among 3 people at home. How many each? How many left?' }, box);
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [[PIC.scene, PIC.alt]], id: 'g4-div5a', skill: 'I can divide and say what is left over, and divide tens and hundreds.', builds: 'Dividing with a left over, and facts to 12', grower: { label: 'Bags packed', slots: 40 }, screens: S }); });
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ scene: { pic: PIC.scene, alt: PIC.alt,
+    grows: { pieces: ['/pics/g2-farm-bag.webp'], size: 3.4, n: 20, at: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19].map(function (i) { return [23 + i * 3.8, 77, 0]; }) } },   /* packed bags along the counter's edge */
+    shufPicks: true, photos: [[PIC.scene, PIC.alt]], id: 'g4-div5a', skill: 'I can divide and say what is left over, and divide tens and hundreds.', builds: 'Dividing with a left over, and facts to 12', grower: { label: 'Bags packed', slots: 40 }, screens: S }); });
 })();

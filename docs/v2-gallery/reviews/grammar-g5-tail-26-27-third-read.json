@@ -1,0 +1,45 @@
+{
+  "batch": "grammar G5 tail, lessons 26-27 (third read)",
+  "reviewer": "independent fresh reviewer agent (built none of these)",
+  "date": "2026-12-22",
+  "kind": "lesson review",
+  "how": "Read v2/app/grammar/g5-26.js and g5-27.js item by item; checked the wbuild engine in v2/app/stage/pv.js (right = the sentence or a C.alt order, tokens via PV.WTOK, first tile low when not a name); counted every teach-card highlight against /[A-Za-z0-9'\u2019]+|[.?!,;:\u201c\u201d]/g; tried every other order, every sentence made by dropping words and every use of the extra tiles for each build; judged each C.notRight why against the ask; checked rows g5-26 and g5-27 of docs/v2-all/pieces/grammar-3L3-G5D-PLAN.md (the brief named 3L4; the rows live in 3L3, which the lesson headers name); ran tworight.js -w -v (0 fails, 0 warnings, both) and mistakes.js (0 found, both); read TN5 and KT5 in v2/app/games/switch-yard/bank.js. No browser.",
+  "earlier_findings": [
+    {"lesson": "grammar/g5-26", "finding": "teach card 2 step 2 highlighted [4,6,7] ('. Dovid will')", "fixed": true, "now": "[5, 7, 8] = Tomorrow, will, look."},
+    {"lesson": "grammar/g5-26", "finding": "big step 4 used close/closed/closes (e-verbs kept out)", "fixed": true, "now": "lock / locked / locks."},
+    {"lesson": "grammar/g5-26", "finding": "hook point 'Was is the past.' teaches an irregular past outside the six", "fixed": false, "now": "hook.point is still 'Yesterday is the past. Was is the past.' and the pair is still is/was."},
+    {"lesson": "grammar/g5-27", "finding": "teach card 1 step 2 highlighted [5] = 'He'", "fixed": true, "now": "[6] = finds."},
+    {"lesson": "grammar/g5-27", "finding": "teach card 2 step 2 highlighted [7] = the '.' of 'Mr.'", "fixed": true, "now": "[9] = opens."}
+  ],
+  "lessons": {
+    "grammar/g5-26": {
+      "scores": {"skill": 5, "hook": 3, "review": 4, "teach": 5, "together": 5, "practice": 4, "big": 5, "mistakes": 5, "mixed": 4, "check": 5, "walkaway": 5, "pictures": 4, "words": 4},
+      "overall": 4,
+      "verdict": "Ready",
+      "ready": "Ready",
+      "wrong_answers": [],
+      "fixes": [
+        "hook (not fixed from the last review): 'was' is an irregular past outside the six, which the plan row keeps out. Replace pair with [{ text: 'Yesterday the boys open the box.' }, { text: '<b>Yesterday</b> the boys <b>opened</b> the box.' }], point 'Yesterday tells the past. Use opened.', lines ['Yesterday the boys open the box.', 'Yesterday the boys opened the box.'] (or keep the esrog and use 'Yesterday Dovid looks for the esrog.' / 'Yesterday Dovid <b>looked</b> for the esrog.').",
+        "optional, words: pay 'Sharp!' (oops) is a figure of speech; 'You got it!' is plainer."
+      ],
+      "notes": "Every pick, tap, sort, find and who has one right answer. All 13 builds hold: each has its gap sentence shown, the alt covers the time word moved to the end, and the extra tiles are only the wrong spelling or the wrong time. 'Tomorrow we look again.' (dropping will) is possible English but the ask is to fix 'will looked' in the notes, so it stays wrong; acceptable. 'dropt' (L2) is an old variant spelling but no Grade 5 book takes it; fine. Teach indices all right: card 1 [0],[2]; card 2 [0,1,3],[5,7,8]; card 3 [0,1],[2,3],[4,5]."
+    },
+    "grammar/g5-27": {
+      "scores": {"skill": 5, "hook": 5, "review": 4, "teach": 5, "together": 5, "practice": 4, "big": 5, "mistakes": 5, "mixed": 4, "check": 1, "walkaway": 5, "pictures": 4, "words": 4},
+      "overall": 3,
+      "verdict": "Fix first",
+      "ready": "Fix first",
+      "wrong_answers": [
+        "check item 11, B('Zeidy gave back the box. Yehuda thanked him.'): the tiles also make 'Zeidy gave the box back. Yehuda thanked him.', a right sentence with the same meaning (the word back may go after the box), and it is marked wrong; tworight.js does not catch it. Fix: add to GRU({...}) alt: { 'Zeidy gave back the box. Yehuda thanked him.': ['Zeidy gave the box back. Yehuda thanked him.'] } (or rebuild it as 'Zeidy gave him the box. Yehuda thanked him.' with no movable word)."
+      ],
+      "fixes": [
+        "optional, words: pay 'Sharp!' (oops) is a figure of speech; 'You got it!' is plainer. 'slips' / 'slips to now' is the lesson's own word and teach card 1 shows it, so it may stay."
+      ],
+      "notes": "All 7 notRight swaps ('He ... . Name ...') truly are wrong for the ask: the line he fixes is shown in that order and He would come before the name it stands for. Builds made by dropping half the line ('Zeidy opened the box.') do not fix the shown line; acceptable as wrong. Every pick/tap/sort/who has one right answer in a story told in the past; the 'will' decoys are the tense shift the skill (L.5.1d) teaches to fix. Teach indices right: card 1 [1],[6]; card 2 [1],[9]. Picks use only -ed verbs, the six, and was, as the header allows; no real change of time, no quotes, no -ing."
+    }
+  },
+  "games": {
+    "TN5": "All 18 rows have one right lever; the other is the wrong time or the wrong spelling. No -ing, no today or this morning; 'Next week Dovid _ the esrog' is will paint / painted. Ready.",
+    "KT5": "All 18 rows have one right lever (past) and a now-form decoy; no will lever, so no row where a change of time could be right. Ready."
+  }
+}

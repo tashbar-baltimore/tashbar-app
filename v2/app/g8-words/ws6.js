@@ -36,12 +36,12 @@ heart: [ ['bouquet', 'He brought Bubby a bouquet of flowers.'], ['ballet', 'Ball
 sortSay: 'Sort by the French spelling.', sortHint: 'Tap 🔊. Que, ette, or ch that says sh?',
 hook: { label: 'Words from French', title: 'Some words came from France.', pic: '/pics/ws6-sc-cafe.webp', alt: 'The bake-sale cafe: a chalkboard with blank lines, cookies and muffins',
  pair: [ { text: 'Zeidy has an <b>antique</b> telescope.', pic: '/pics/brass-telescope-on-stand.webp', alt: 'An old brass telescope on a three-legged stand' },
-         { text: 'The coffee <b>machine</b> is on the table.', pic: '/pics/ws6-sc-cafe.webp', alt: 'A bake sale table with a coffee urn' } ] },
+         { text: 'A small kitchen is a <b>kitchenette</b>.', pic: '/pics/kitchen-white-fridge.webp', alt: 'A small kitchen with a sink, a stove and a tall white fridge' } ] },
 hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="spsent">Every snowflake is ___.</p>', opts: ['unique', 'uneek'], right: 0, n: 'que',
  why: 'A French word: k at the end is que. <b>unique</b>.', pay: 'unique!' },
 teach: [
  { label: 'que', title: 'Watch me spell <em>antique</em>.', parts: ['an', 'tique'], notes: ['You hear k at the end.', 'In French words, k at the end is <b>que</b>.'], end: 'an + tique: antique.' },
- { label: 'ette', title: 'Now <em>kitchenette</em>.', parts: ['kitch', 'en', 'ette'], notes: ['Ette means a small one.', 'A kitchenette is a small kitchen.'], end: 'kitchen + ette: kitchenette.' },
+ { label: 'ette', title: 'Now <em>kitchenette</em>.', parts: ['kitch', 'en', 'ette'], notes: ['In kitchenette, <b>ette</b> means small.', 'A kitchenette is a small kitchen.'], end: 'kitchen + ette: kitchenette.' },
  { label: 'ch', title: 'Now <em>chef</em>.', parts: ['ch', 'e', 'f'], notes: ['You hear sh.', 'In French words, sh can be <b>ch</b>.'], end: 'ch + e + f: chef.' }
 ],
 reteach: { way: 'Hear the French ending', teach: [

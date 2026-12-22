@@ -1,0 +1,405 @@
+{
+ "batch": "REV-GR3 fresh review (grammar g3-46..50, g3-66..72, g5-37, g6-40)",
+ "reviewer": "REV-GR3 fresh reviewer agent, session_011zsETHq1c8ruE8eJ72u3hB (built none of grammar)",
+ "date": "2026-12-22",
+ "kind": "fresh independent review, 13 points of STANDARD.md, every answer worked from the text on screen, two-right test on every item",
+ "how": "Read gr-unit.js and STANDARD.md, loaded each lesson file in node with the real GR helpers and dumped every screen (hook, warm, teach tokens per step, together, L1-L3, big, oops, mixed, check), worked every answer, counted each tap word in its line and right-is-longest per pick, checked every /pics/ path in art/pics and art/CATALOG.md, at commit eb2b31ef2",
+ "summary": {
+  "pass": [
+   "grammar/g3-46",
+   "grammar/g3-47",
+   "grammar/g3-49",
+   "grammar/g3-50",
+   "grammar/g5-37"
+  ],
+  "fix_first": [
+   "grammar/g3-66",
+   "grammar/g3-67",
+   "grammar/g3-69",
+   "grammar/g3-70",
+   "grammar/g3-71",
+   "grammar/g3-72",
+   "grammar/g6-40"
+  ],
+  "owner": "GR-FIX (Grades 3, 6), GR-BUILD (g5-37)",
+  "re_review": "after the MUSTs: a narrow re-review of the changed lines by a seat that did not make them"
+ },
+ "lessons": {
+  "grammar/g3-46": {
+   "verdict": "Pass, with MUSTs",
+   "files_at": "eb2b31ef2",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "must": [
+    "hookb 'Which part can stand alone?' (When the stairs creaked, Eli sat up.): the right choice 'Eli sat up.' is the only one with a period, so it is picked by looks; write it 'Eli sat up' (no end mark), as check2 already does",
+    "we2 'Which part can stand alone?' (If the bear comes up, ...): same giveaway, 'Shmuli will hold out the pear.' is the only choice with a period; drop the period",
+    "L3.2 'Which starting word fits best?' (Eli hid ___ the shape was scary.) and check9 (Shmuli was scared ___ the shape was so big.): 'although' is never taught and never right anywhere in the lesson (MISTAKES 47), and it does make a complex sentence; replace it with 'if' (taught, wrong in meaning) in both"
+   ],
+   "should": [
+    "done.say 'I can build complex sentences!' does not match skill 'I can find the two parts of a complex sentence.'; make them say the same thing",
+    "L3.5 tap 'The boys laughed when Hop sat on the bear.': The/the both on the line (grading is by exact case, so it is right, but a boy who taps 'the' of 'the bear' gets it wrong for a reason he cannot see); use 'Hop sat on Abba's bear' or similar"
+   ],
+   "notes": [
+    "Every answer checked against its line: 41 items (hookb, 2 warm, 4 together, 18 ladder, 5 big, oops + fix, 4 mixed, 12 check); every key right, one right answer each. Teach highlights: [0,1,2]/[3-6], [0]/[5,6,7], [2,3,4] all light the words their lines name. Every tap word appears once in its line. notRight covers the reversed because-builds. Right choice longest in 5 of 27 picks. Pictures all g2-bear pages, all in art/pics and matching the story."
+   ]
+  },
+  "grammar/g3-47": {
+   "verdict": "Pass",
+   "files_at": "eb2b31ef2",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 3,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 3,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "must": [],
+   "should": [
+    "practice/check: every fill-in ask names the meaning ('This part tells why. Which word fits?') and the three choices are always because/when/if, so the item is answered from the ask alone (why = because) without reading the sentence; 'What does the part tell?' is answered from the starting word alone. Add 3-4 fill-ins where only one word makes sense from the sentence itself and the tag is dropped (e.g. 'Take an umbrella ___ it rains.' if), so he reads the line",
+    "warm2 offers 'simple', a word never taught (Lesson 46 used 'fragment'); use 'fragment' as the third choice",
+    "L2.3 Who's right? answers are bare words ('If.', 'When.', 'Or.'); give each a reason, as in we3 and check5"
+   ],
+   "notes": [
+    "Every answer checked against its line: 41 items; every key right; each fill-in has one right word for the meaning its ask names (when/if also fit several lines, e.g. check12, L2.1, but the ask pins one). Teach highlights right. Taps: because/when/If once each. Builds: notRight covers the swapped why/if lines. Right choice longest in 11 of 30. Pictures: g2-draw pages, all in the library, matching."
+   ]
+  },
+  "grammar/g3-49": {
+   "verdict": "Pass",
+   "files_at": "eb2b31ef2",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 3,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "must": [],
+   "should": [
+    "big: 'Eli's letter' is 3 gap picks, 1 build, 1 tap; fine, but a wrong move only turns red; let a wrong past form (goed) stay on the letter crossed out so the result shows",
+    "teach1 both steps light only 'went'; step 1 ('Jump adds -ed. Go does not.') is about the left sentence: leave it unlit or light jumped in the vs card"
+   ],
+   "notes": [
+    "Every answer checked against its line: 41 items; every key right; every blank has a past cue (Yesterday, Last night, Then) and every wrong choice is the -ed form, the present, or another verb that does not fit (sat to the barn). Taps: one verb each. Teach highlights right. Right choice longest in 4 of 29. Pictures: g1-barn pages, present and matching."
+   ]
+  },
+  "grammar/g3-50": {
+   "verdict": "Pass, with MUSTs",
+   "files_at": "eb2b31ef2",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 3,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "must": [
+    "L2.1 'Which verb fits?' (Zeidy ___ the farm work.): 'dos' is not a word, so it is skipped by looks; replace with 'doing' (not 'did', which would also be right with no time cue)",
+    "L2.2 'Which verb fits?' (The boys ___ a search.): 'to do' is plainly not a verb choice; replace with 'doing'"
+   ],
+   "should": [
+    "done.say 'I can use has, have, do and did!' drops had and does; say 'I can use has, have, had, does, do and did!' as the skill does",
+    "'Tap the form of have or do.' (we2, L1.2, L2.4, big5, check3/6/12): 'form' is a grown-up word for Grade 3; say 'Tap the word: has, have, had, does, do or did.'",
+    "check2 'done' and check9 'Done' are never right anywhere (MISTAKES 47); use 'doing'"
+   ],
+   "notes": [
+    "Every answer checked against its line: 41 items; every key right; present lines carry no time cue and offer no had/did, past lines carry Yesterday/Last week. Teach highlights right (steps on the left card light nothing, as they should). Taps once each. Right choice longest in 7 of 30. Pictures: g1-pita2 pages, present and matching."
+   ]
+  },
+  "grammar/g3-66": {
+   "verdict": "Fix first",
+   "files_at": "eb2b31ef2",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 3,
+    "together": 4,
+    "practice": 4,
+    "big": 2,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "must": [
+    "big (The ship note, steps 1-5): the big moment is the same screen five times ('Which one is written right?', pick one of three whole sentences, one of them the line itself), no build, no tap, nothing he makes with his hands: change it to an act per line, e.g. step 1 GR.tap(the note line, [the wrong word], 'Tap the word that is wrong.') then a gap pick or GR.build of the fixed line, so each line is found, then fixed; keep from/to so the note still fills",
+    "teach2 says only 'Careful + ly = carefully', but the lesson then asks happily and gently, and big3 and big5 offer 'happyly' and 'gentley', the very words the taught rule makes: add one line to teach2 ('happy: y turns to i, happily. gentle: drop the e, gently.') or take those two decoys out",
+    "L2.2 'carefuller', L2.4 'softlier', check7 'loudlier': made-up words never right anywhere, skipped by looks; offer the adjective, the -ly adverb and the -est form instead (careful / carefully / most careful is Lesson 69, so e.g. soft / softly / softest; loud / loudly / loudest; careful / carefully / carefulness)"
+   ],
+   "should": [
+    "Level 3 is four builds of one shape ('Fix it. Build it.'); mix in a tap or a gap pick",
+    "big decoys 'carefuly', 'proudy', 'quietely' test spelling, not the skill"
+   ],
+   "notes": [
+    "Every answer checked against its line: 41 items; every key right, one right word per blank (adjective before a noun, adverb after an action). Taps: one adverb per line. Builds list the other adverb order in alt. Teach highlights right. Right choice longest in 6 of 25. Pictures: g1-ship pages, present and matching."
+   ]
+  },
+  "grammar/g3-67": {
+   "verdict": "Fix first",
+   "files_at": "eb2b31ef2",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 2,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "must": [
+    "big (The sukkah note, steps 1-5): the big moment is the same screen five times ('Which one is written right?', pick one of three whole sentences, one of them the line itself), no build, no tap, nothing he makes with his hands: change it to an act per line, e.g. step 1 GR.tap(the note line, [the wrong word], 'Tap the word that is wrong.') then a gap pick or GR.build of the fixed line, so each line is found, then fixed; keep from/to so the note still fills"
+   ],
+   "should": [
+    "big4 fixes 'The sun came out tomorrow.' to 'later', with why 'Came already happened: later.', while L3.2, check3 and big2 teach 'Will is later: later'; use 'then' or 'yesterday' in big4 so later stays a will-word",
+    "why lines 'Will is later: later.' (L3.2, check3) read as a riddle; say 'Will: it has not happened yet. Later.'",
+    "Level 3 is four builds of one shape; mix in a tap or a sort"
+   ],
+   "notes": [
+    "Every answer checked against its line: 41 items; every key right; every when-blank is pinned by the verb's time and every wrong choice is a time word of the other time. Taps one word each. Teach highlights right. Time-word builds list the front order in alt. Right choice longest in 6 of 24. Pictures: g1-sukkah pages, present and matching."
+   ]
+  },
+  "grammar/g3-69": {
+   "verdict": "Fix first",
+   "files_at": "eb2b31ef2",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 2,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "must": [
+    "big (The book note, steps 1-5): the big moment is the same screen five times ('Which one is written right?', pick one of three whole sentences, one of them the line itself), no build, no tap, nothing he makes with his hands: change it to an act per line, e.g. step 1 GR.tap(the note line, [the wrong word], 'Tap the word that is wrong.') then a gap pick or GR.build of the fixed line, so each line is found, then fixed; keep from/to so the note still fills"
+   ],
+   "should": [
+    "teach2 step 2 '<b>The most</b> helpful.' lights [2,3] only; light 'helpful' too ([2,3,4]) so the whole compare words glow",
+    "we1/L1.1/L1.4/check1/check11 'Tap the 2 words that compare.': 'than' (or 'of all') can read as comparing too; say 'Tap the 2 words: more or most, and its word.'"
+   ],
+   "notes": [
+    "Every answer checked against its line: 41 items; every key right; every blank pinned by than, of all or very; made-up forms (excitinger, helpfulest) are the taught mistake, so as decoys they teach. Two-name compare builds list the swap in alt. Taps: one compare pair per line. Right choice longest in 5 of 26. Pictures: g1-reads pages, present and matching."
+   ]
+  },
+  "grammar/g3-70": {
+   "verdict": "Fix first",
+   "files_at": "eb2b31ef2",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 2,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 3
+   },
+   "wrong_answers": [],
+   "must": [
+    "big (The barn map, steps 1-5): the big moment is the same screen five times ('Which one is written right?', pick one of three whole sentences, one of them the line itself), no build, no tap, nothing he makes with his hands: change it to an act per line, e.g. step 1 GR.tap(the note line, [the wrong word], 'Tap the word that is wrong.') then a gap pick or GR.build of the fixed line, so each line is found, then fixed; keep from/to so the note still fills",
+    "we4 and check3 'Use one word for above. Build it.', L3.3 'Use one word for below.', check9 'Use one word for inside.': above, below and inside are already one word, so a Grade 3 boy does not know what to do; say 'Say it with a different word. Above means over.' (or 'Change above to over or under. Build it.')"
+   ],
+   "should": [
+    "big label and done 'The barn map' but he fixes a list of lines, not a map; call it 'Eli's barn list'",
+    "teach1 step 2 'It links Hop to the hay.' lights only 'the hay'; light Hop too, or say 'The hay comes after it.' as teach2 and teach3 do",
+    "Level 3 is four builds of one shape (synonym swap); one tap or gap pick would help"
+   ],
+   "notes": [
+    "Every answer checked against its line: 41 items; every key right; each line has one preposition; 'Which one has a preposition?' decoys use adverbs with no noun (there, away, home). Taps once each. Teach highlights right. Right choice longest in 7 of 26. Pictures: g1-barn pages, present and matching."
+   ]
+  },
+  "grammar/g3-71": {
+   "verdict": "Fix first",
+   "files_at": "eb2b31ef2",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 2,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 3
+   },
+   "wrong_answers": [],
+   "must": [
+    "big (The search note, steps 1-5): five 'Which one is written right?' picks where the two wrong choices are not English ('Shmuli looked under the slowly.', 'Shmuli looked the table under.'), so each is won by looks with no thought about phrases, and it is the same screen five times; make each step a gap act with nouns as the choices that fit or do not fit the line (e.g. 'Shmuli looked under the ___.' table / yellow / slowly is still weak: use 'Eli felt inside the yellow ___.' boots / soft / under) or a tap of where the phrase ends",
+    "L2.5 'Which one has a whole phrase?' ('Eli sat beside the quickly.' / 'Eli sat the tank beside.') and check11 ('Pickle sat on the gladly.' / 'Pickle sat the on rock.'): decoys are not sentences, picked by looks; use real sentences: 'Eli sat beside the.' / 'Eli sat beside.' / 'Eli sat beside the tank.'",
+    "whys 'Beside to tank: beside the tank.' (L2.5) and 'On to rock: on the rock.' (check11): unclear; say 'Beside starts it, tank ends it: beside the tank.'"
+   ],
+   "should": [
+    "teach3 end 'With a net tells how.' names a phrase not on the screen; put it in the sentence or say 'A phrase can also tell how: with a net.'",
+    "Level 3 is four builds of one shape, and the phrase is given in the ask; let one build choose the phrase from two"
+   ],
+   "notes": [
+    "Every answer checked against its line: 41 items; every key right; each tap line has one phrase and no repeated word; 'Where does the phrase end?' and 'What does the phrase tell?' choices each right somewhere. Teach highlights right. Builds list the front order in alt. Right choice longest in 6 of 26. Pictures: g2-turtle pages, present and matching (c3p2 shows the exact search lines)."
+   ]
+  },
+  "grammar/g3-72": {
+   "verdict": "Fix first",
+   "files_at": "eb2b31ef2",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 3,
+    "big": 2,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 3,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "must": [
+    "big (The cake steps, steps 1-5): the big moment is the same screen five times ('Which one is written right?', pick one of three whole sentences, one of them the line itself), no build, no tap, nothing he makes with his hands: change it to an act per line, e.g. step 1 GR.tap(the note line, [the starting word], 'Tap the word that needs a comma.') then a gap pick or GR.build of the fixed line, so each line is found, then fixed; keep from/to so the note still fills",
+    "Every 'Tap the word that needs a comma.' (we1, L1.1, L1.3, L1.5, check1, check7, check11) has its answer as the first word of the line, so 'tap the first word' always wins without reading; make at least 3 of them two short sentences where the answer is not first and a look-alike sits in the other one, e.g. 'We mix it first. Next we bake it.' (Next) and 'No one ate it. Well we can try again.' (Well)"
+   ],
+   "should": [
+    "'Which one is right? Who's right?' (we2, L2.3, check5) asks twice; say 'Who wrote it right?'",
+    "L2.4, check4, check12 'Which one needs a comma?' offer 'No one baked it.'; 'No, one baked it.' is a real sentence, the case the file says it keeps out; use 'It is well done.'"
+   ],
+   "notes": [
+    "Every answer checked against its line: 41 items; every key right; each written-right pick has one line with the comma right after the starting word. Taps one word each (but always first, see MUST). Teach highlights: Yes [0], comma [1]; First [0], comma [1]; first [4]: right. Right choice longest in 2 of 24. Pictures: g1-cake pages, present and matching."
+   ]
+  },
+  "grammar/g5-37": {
+   "verdict": "Pass, with MUSTs",
+   "files_at": "eb2b31ef2",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 3,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "must": [
+    "L1.6 and check10 'Which one is not an indefinite pronoun?' (Avrumi / everyone / somebody; Scout / nobody / several): the right one is the only capitalized word, so it is picked by looks; use a lowercase noun (ranger, trail, poncho)",
+    "L3.3 'Say no boy with one pronoun. Build it.', L3.5 and check7 'Say all the boys with one pronoun.', big1 'Say all the boys with one pronoun.', big2 'Say no boy with one pronoun.': read as 'say no boy' and is unclear; write 'Change <b>no boy</b> to one pronoun.' / 'Change <b>all the boys</b> to one pronoun.'"
+   ],
+   "should": [
+    "pictures: hook pic core-c45-b2-ch4 is packs on a poncho and a deer, with no cap for 'Who left the cap?'; big and done both use ch9 (Dovid at the drone screen), not the ranger's notes; pick a picture with the ranger or the cap",
+    "check6 Who's right? puts the sentence inside the question ('Which word in Both waved at Scout is ...'); show 'Both waved at Scout.' on its own line and ask 'Which word is an indefinite pronoun?'",
+    "mixed3 why 'An r before y: berries.' teaches the wrong rule; say 'A consonant before y: change y to i, add es.'",
+    "big1-3 are picks with no sentence of their own; make one a gap act on the note line"
+   ],
+   "notes": [
+    "Every answer checked against its line: 37 items; every key right; every fill-in carries its meaning in brackets ((no thing), (the two)), so Nobody in L3.1 is pinned out. Each tap line has one indefinite pronoun. Teach highlights right. Right choice longest in 7 of 28. Pictures exist in the library."
+   ]
+  },
+  "grammar/g6-40": {
+   "verdict": "Fix first",
+   "files_at": "eb2b31ef2",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 3,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [
+    "we2 'Tap the word that tells when.' on 'First we ate, and then we sang.': First also tells when (the order in time; Level 3 Lesson 72 teaches it as an order word), so tapping First is right too but is marked wrong",
+    "L3.6 'Tap the word that tells when.' on 'First we shoveled, and then we drank cocoa.': same, First and then both tell when"
+   ],
+   "must": [
+    "we2, L3.6: drop First ('We ate, and then we sang.' / 'We shoveled, and then we drank cocoa.') or ask 'Tap then or than.'",
+    "The third choice in most picks is a junk look-alike never right anywhere (expert, exact, extra, exit, exist, exam, expel, effort, afford, after, event, effective, thin, them, thank, that, when), so each pick is a two-way guess between the pair (MISTAKES 47): use the other word of a taught pair or the third meaning (e.g. Which word fits? accept / except / than) so every choice is right somewhere in the lesson"
+   ],
+   "should": [
+    "big1, big2, big4 'Which word fits?' show the wrong note line with no blank; say 'Which word should it be?'",
+    "hook pair lines are long for one card ('We took every coat except the red one. All but the red one.'); keep each card one sentence"
+   ],
+   "notes": [
+    "Every other answer checked against its line: 49 items (ladder of 3 x 6, per 5); every key right; every blank pinned by a meaning (a/an/the before effect, a comparing word before than). Comparison builds list the swapped names in notRight. Teach highlights: accept [1], except [3], the effect [8,9], faster than, then: right. Right choice longest in 3 of 32. Pictures lang-mech7-coat-rack and lang-mech-newsletter-desk: present and matching the coat drive notice."
+   ]
+  }
+ }
+}

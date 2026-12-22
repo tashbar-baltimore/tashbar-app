@@ -7,12 +7,13 @@
    Builds on: Level 3, Lessons 4-5 (commands, exclamations). Engine: gr-unit.js. Story: Zeidy's barn party (g1-barn pages). Seat 3L2. */
 var B = GR.build, So = GR.sort, P = GR.pick, W = GR.who;
 var EM3 = ['.', '?', '!'], CE = ['a command', 'an exclamation', 'a question'], CE2 = ['Command', 'Exclamation'];
-var sh = function (s) { return '<p class="spsent"><b>' + s + '</b></p>'; }, ctx = function (w, s) { return '<p class="spsent">' + w + '<br><b>' + s + '</b></p>'; };
+var sh = function (s) { return '<p class="spsent"><b>' + s + '</b></p>'; }, ctx = function (w, s) { return '<p class="spsent">' + w + '<br><b>' + s + '</b></p>'; },
+  ctxg = function (w, s) { return '<p class="spsent">' + w + '<br><b>' + s + '___</b></p>'; };   /* GR-FIX 2026-12-22: he puts the end mark on the sentence (the gap act, check S1) */
 var WM = 'Which end mark fits?', CQ = 'What is it?';
 GRU({
   id: 'gr-g3-6', code: 'MECH.L03.02', game: { game: 'case', skill: 'MECH.L03.02' },
   alt: { 'Pet the baby goat!': ['Feed the baby goat!', 'Hug the baby goat!'] },
-  skill: 'I can end a command or an exclamation with the right mark.',
+  skill: 'I can end commands and exclamations right.',
   builds: 'Level 3, Lesson 5: exclamations',
   photos: [['/pics/g1-barn-p3.webp', 'Shmuli, Eli and Abba laugh and eat at a long table with jam jars and challah'], ['/pics/g1-barn-p6.webp', 'Shmuli and Eli kneel in the hay as Zeidy holds up a lantern by a mother goat and her baby'], ['/pics/g1-barn-p7.webp', 'Shmuli gently pets a soft baby goat while Eli claps']],
   hook: { label: 'The barn party', title: 'Calm or <em>strong</em>?',
@@ -22,7 +23,7 @@ GRU({
   hookb: P('Why does Eli use an exclamation mark?', sh('Watch out!'), ['He shouts it.', 'He asks Zeidy a question about it.', 'It is not a command at all.'], 0, 'He shouts it fast. A strong command ends with an exclamation mark.', { pay: 'You heard it!' }),
   warm: [
     P('Which one is an exclamation? The end marks are hidden.', '', ['How big is the barn', 'How big the barn is', 'Is the barn big'], 1, 'The word <b>is</b> at the end and strong feeling: <b>How big the barn is!</b>'),
-    P(WM, ctx('Abba says it calmly:', 'The goats are asleep'), EM3, 0, 'Abba says it calmly. It tells. A period.')
+    P(WM, ctxg('Abba says it calmly:', 'The goats are asleep'), EM3, 0, 'Abba says it calmly. It tells. A period.')
   ],
   teach: [
     { label: 'calm command', title: 'A <em>calm</em> command ends with a period.', text: 'Please hold the lantern.',
@@ -36,18 +37,18 @@ GRU({
       end: 'Tells you to do it? A command. Only shows feeling? An exclamation.' }
   ],
   we: [
-    P(WM, ctx('Zeidy says it softly:', 'Come into the barn'), EM3, 0, 'Zeidy says it softly. A calm command: a period.', { hint: 'How does Zeidy say it?' }),
+    P(WM, ctxg('Zeidy says it softly:', 'Come into the barn'), EM3, 0, 'Zeidy says it softly. A calm command: a period.', { hint: 'How does Zeidy say it?' }),
     W('Which end mark? Who\'s right?', ctx('Eli yells fast:', 'Grab Hop'), ['Avi', 'A period. It is a command.'], ['Dovid', 'An exclamation mark. It is a strong command.'], 1, 'Eli yells it fast. A strong command ends with an exclamation mark: <b>Grab Hop!</b>', { hint: 'How does Eli say it?', pay: 'Dovid is right!' }),
     P(CQ, sh('Hold on tight!'), CE, 0, 'It tells you to do something. It is a strong command.', { hint: 'Does it tell you to do something?' }),
     B('Close the gate!', 'Eli shouts. Build the strong command.', 'Eli shouts it: <b>Close the gate!</b>', ['.'], { show: ctx('Eli shouts:', 'close the gate'), hint: 'He shouts. Which end mark?' })
   ],
   levels: ['Level 1: which end mark?', 'Level 2: what kind is it?', 'Level 3: build it right'],
   L1: [
-    P(WM, ctx('Zeidy says calmly:', 'Sit by the table'), EM3, 0, 'Zeidy says it calmly. A calm command: a period.'),
-    P(WM, ctx('Shmuli shouts in fear:', 'Look out for the goat'), EM3, 2, 'Shmuli shouts in fear. A strong command: an exclamation mark.'),
-    P(WM, ctx('Abba asks:', 'Can you see the barn'), EM3, 1, 'Abba asks. A question mark.'),
-    P(WM, ctx('Eli whispers:', 'Follow me into the barn'), EM3, 0, 'Eli whispers. A calm command: a period.'),
-    P(WM, ctx('Zeidy cheers:', 'The baby goat is here'), EM3, 2, 'Zeidy cheers. Strong feeling: an exclamation mark.'),
+    P(WM, ctxg('Zeidy says calmly:', 'Sit by the table'), EM3, 0, 'Zeidy says it calmly. A calm command: a period.'),
+    P(WM, ctxg('Shmuli shouts in fear:', 'Look out for the goat'), EM3, 2, 'Shmuli shouts in fear. A strong command: an exclamation mark.'),
+    P(WM, ctxg('Abba asks:', 'Can you see the barn'), EM3, 1, 'Abba asks. A question mark.'),
+    P(WM, ctxg('Eli whispers:', 'Follow me into the barn'), EM3, 0, 'Eli whispers. A calm command: a period.'),
+    P(WM, ctxg('Zeidy cheers:', 'The baby goat is here'), EM3, 2, 'Zeidy cheers. Strong feeling: an exclamation mark.'),
     W('Which end mark? Who\'s right?', ctx('Abba calls out fast:', 'Catch the donkey'), ['Naftali', 'An exclamation mark. It is a strong command.'], ['Chaim', 'A period. Every command ends with a period.'], 0, 'Abba calls it out fast. A strong command ends with an exclamation mark.', { c: ['Avi', 'A question mark. Abba wants to know.'] })
   ],
   L2: [
@@ -80,21 +81,21 @@ GRU({
     why: 'Abba shouted it fast. A strong command ends with an exclamation mark: <b>Grab the rope!</b>', pay: 'Sharp ears!',
     fix: B('Grab the rope!', 'Fix it. Build it.', 'A strong command: <b>Grab the rope!</b>', ['.']) },
   mixed: [
-    P('What is it?', sh('Fed the goats.'), ['a command (do it now)', 'a fragment (no who)', 'a question (it asks)'], 1, 'It already happened, and it does not say who. A fragment.'),
+    P('What is it?', sh('Fed the goats.'), ['a command (do it now)', 'not whole (no who)', 'a question (it asks)'], 1, 'It does not say who fed the goats. It is not whole.'),
     P('Which line is written right?', '', ['Can Eli pet the goat?', 'can Eli pet the goat?', 'Can eli pet the goat?'], 0, 'Capital start, capital name, question mark: <b>Can Eli pet the goat?</b>'),
     P('Which question matches?', sh('The barn is warm.'), ['The barn is warm?', 'Is the barn warm?', 'Warm is the barn?'], 1, 'Move <b>is</b> to the front: <b>Is the barn warm?</b>')
   ],
   check: [
-    P(WM, ctx('Abba says calmly:', 'Wash your hands'), EM3, 0, 'Abba says it calmly. A calm command: a period.'),
-    P(WM, ctx('Eli yells in fear:', 'Watch out for the donkey'), EM3, 2, 'Eli yells in fear. A strong command: an exclamation mark.'),
-    P(WM, ctx('Zeidy laughs:', 'What a happy goat she is'), EM3, 2, 'Zeidy laughs. Strong feeling: an exclamation mark.'),
+    P(WM, ctxg('Abba says calmly:', 'Wash your hands'), EM3, 0, 'Abba says it calmly. A calm command: a period.'),
+    P(WM, ctxg('Eli yells in fear:', 'Watch out for the donkey'), EM3, 2, 'Eli yells in fear. A strong command: an exclamation mark.'),
+    P(WM, ctxg('Zeidy laughs:', 'What a happy goat she is'), EM3, 2, 'Zeidy laughs. Strong feeling: an exclamation mark.'),
     P(CQ, sh('Bring the lantern!'), CE, 0, 'It tells you to do something. A strong command.'),
     P(CQ, sh('How warm the hay is!'), CE, 1, 'It shows feeling. It tells no one to do anything: an exclamation.'),
     So('Sort: command or exclamation?', CE2, [['Open the door!', 0], ['What a big barn this is!', 1], ['Sit down!', 0], ['How tiny she is!', 1]], 'Commands tell you to do something: <b>Open the door! Sit down!</b>'),
     B('Hold my hand!', 'Shmuli is scared. Build it.', 'Said in fear: a strong command, <b>Hold my hand!</b>', ['.'], { show: ctx('Shmuli says in fear:', 'hold my hand') }),
     B('Please sit here.', 'Zeidy asks calmly. Build it.', 'A calm command: <b>Please sit here.</b>', ['!'], { show: ctx('Zeidy asks calmly:', 'please sit here') }),
     W('Which end mark? Who\'s right?', ctx('Abba says softly:', 'Close the gate'), ['Dovid', 'A period. Abba says it softly.'], ['Avi', 'An exclamation mark. Every command needs one.'], 0, 'Abba says it softly. A calm command ends with a period.', { c: ['Chaim', 'A question mark. Abba is asking.'] }),
-    P(WM, ctx('Shmuli asks:', 'May I pet the goat'), EM3, 1, 'Shmuli asks. A question mark.'),
+    P(WM, ctxg('Shmuli asks:', 'May I pet the goat'), EM3, 1, 'Shmuli asks. A question mark.'),
     B('How cute the donkey is!', 'Eli is so happy. Build it.', 'Strong feeling: <b>How cute the donkey is!</b>', ['.'], { show: ctx('Eli is so happy:', 'how cute the donkey is') }),
     P(CQ, sh('Will you come back here?'), CE, 2, 'It asks something. It ends with a question mark: a question.')
   ],

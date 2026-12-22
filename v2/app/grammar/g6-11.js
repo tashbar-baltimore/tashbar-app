@@ -23,6 +23,10 @@ var FIXV = 'Fix the verb. Build it.';
 var S = function (t) { return '<p class="spsent">' + t + '</p>'; };
 GRU({
   id: 'gr-g6-11', code: 'GRAM.L06.11', per: 5, shufPicks: true,
+  alt: {   /* REV-GR6A 2026-12-22: the time part moved to the end is right too (CHECK2 B4) */
+    'Last night, the snow was falling hard.': ['The snow was falling hard last night.'], 'This morning, the boys were shoveling the path.': ['The boys were shoveling the path this morning.'],
+    'Right now, Abba is making cocoa.': ['Abba is making cocoa right now.'], 'Tomorrow, we will be sledding.': ['We will be sledding tomorrow.'],
+    'Last night, Ezra was reading the newsletter.': ['Ezra was reading the newsletter last night.'] },
   skill: 'I can use the three progressive forms.',
   builds: 'Level 6, Lesson 10: the perfect tenses',
   game: { game: 'switch-yard', skill: 'GRAM.L06.11' },

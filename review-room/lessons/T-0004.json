@@ -238,10 +238,10 @@
     "q": "When did Binyamin find out how these legs work?",
     "choices": [
      "From Reb Shimon, on the boat",
-     "At home, ahead of time",
+     "Ahead of time, on his own",
      "From Dovid, who asked the question"
     ],
-    "answer": "At home, ahead of time",
+    "answer": "Ahead of time, on his own",
     "proof": [
      "read about it the night before"
     ],
@@ -291,7 +291,7 @@
      "q": "How does the class feel when Rebbe reads the note?",
      "choices": [
       "Worried that the news is bad",
-      "Bored and ready for recess",
+      "Bored and waiting to go out to recess",
       "Excited about a class trip"
      ],
      "answer": "Worried that the news is bad",
@@ -327,7 +327,7 @@
      "choices": [
       "Nervous about what the doctor will say",
       "Happy to have a day off from work",
-      "Calm, because the visit is small"
+      "Calm, because he knows nothing is wrong at all"
      ],
      "answer": "Nervous about what the doctor will say",
      "proof": [
@@ -341,7 +341,7 @@
    "type": "page",
    "pic": "core-c45-b5-cover",
    "alt": "A small white lighthouse on iron legs stands in a stormy bay at night.",
-   "text": "“Return to the lighthouse and stay put,” said the voice on the radio.\n\n“That structure has stood through more storms than any of us. It is the safest place you can be. We will check on you by radio through the night.”\n\nReb Shimon thanked them and turned the Shoshana around. They climbed up, wet and quiet, and stood on the gallery. Tzvi Hirsch looked toward Baltimore. He could not see it anymore.",
+   "text": "“Return to the lighthouse and stay put,” said the voice on the radio.\n\n“That structure has stood through more storms than any of us. It is the safest place you can be. We will check on you by radio through the night.”\n\nReb Shimon thanked them and turned the boat around. They climbed up, wet and quiet, and stood on the gallery. Tzvi Hirsch looked toward Baltimore. He could not see it anymore.",
    "ask": {
     "q": "Where will the boys spend Shabbos?",
     "choices": [
@@ -354,8 +354,8 @@
      "check on you by radio through the night",
      "stay put"
     ],
-    "pickHint": "Nobody says the word Shabbos. But when does the Coast Guard say they will check on them?",
-    "hint": "Find what the Coast Guard will do through the night, or what it tells them to do.",
+    "pickHint": "Nobody says the word Shabbos. But when does the voice on the radio say they will check on them?",
+    "hint": "Find what the radio voice will do through the night, or what it tells them to do.",
     "slot": "glass",
     "fill": "Shabbos out there",
     "kind": "what will happen (prediction from clues)",
@@ -364,7 +364,7 @@
      "q": "Where will the boys sleep tonight?",
      "choices": [
       "Here in the gym, not in their own beds",
-      "At home in their own beds",
+      "At home in their own beds, after the bus drives them",
       "On the bus, driving all night"
      ],
      "answer": "Here in the gym, not in their own beds",
@@ -498,6 +498,53 @@
       ],
       "hint": "What rule does Yaakov know about the tickets? Find it."
      }
+    }
+   ],
+   "more": [
+    {
+     "text": "Zeidy told Menachem he could keep one thing from the old bookcase. Only one. So Menachem took his time and looked at every shelf. Behind a row of sefarim, he found a small wooden box. Dust lay thick on its lid. The metal latch on the front was brown with rust.",
+     "pic": "old-closed-wooden-box-hasp",
+     "alt": "An old wooden box with its lid shut and a metal latch on the front.",
+     "asks": [
+      {
+       "q": "When was this box last opened?",
+       "choices": [
+        "Many years ago",
+        "A few days ago",
+        "Earlier this morning"
+       ],
+       "answer": "Many years ago",
+       "proof": [
+        "Dust lay thick on its lid.",
+        "The metal latch on the front was brown with rust."
+       ],
+       "pickHint": "Look at the lid and the latch. What happens to them over a long time?",
+       "hint": "Find the dust on the lid, or the color of the latch.",
+       "slot": "old",
+       "icon": "when",
+       "label": "Last opened?",
+       "kind": "inference from two clues"
+      },
+      {
+       "q": "Why does Menachem take so long to pick?",
+       "choices": [
+        "He wants to choose well, since he gets one thing",
+        "He is slow because the shelves are dark and dusty",
+        "He is waiting for Zeidy to tell him what to take"
+       ],
+       "answer": "He wants to choose well, since he gets one thing",
+       "proof": [
+        "Zeidy told Menachem he could keep one thing from the old bookcase.",
+        "Only one."
+       ],
+       "pickHint": "What rule did Zeidy give him?",
+       "hint": "Find how many things he may keep.",
+       "slot": "why",
+       "icon": "who",
+       "label": "Why so slow?",
+       "kind": "said outright"
+      }
+     ]
     }
    ]
   },
@@ -637,9 +684,9 @@
   "g10_interesting": 4,
   "g11_connection": 5,
   "g12_independentProof": 4,
-  "scoredBy": "fresh reviewer, delta review of changedQs (did not write it)",
+  "scoredBy": "fresh reviewer RR-G45 re-review (did not write it); every answer worked from its text; proof check of the changed questions",
   "scoredVersion": 9,
-  "date": "2026-12-18",
+  "date": "2026-12-22",
   "fixedAfterScoring": [
    "14 Dec 2026: audit upgrade: review page from Grade 4, 8 twins with two twins scenes, a build-the-because scene, shorter hook, balanced answer lengths.",
    "14 Dec 2026 upgrade review: every must-fix applied.",
@@ -739,6 +786,10 @@
     "q": "When was this jar last used?",
     "ok": "yes",
     "note": "proofAll with both groups: dust plus web together show a long time. Wrong choices are plain contrasts."
+   },
+   {
+    "q": "Why does Menachem take so long to pick?",
+    "ok": "yes"
    }
   ],
   "mustFix": [],

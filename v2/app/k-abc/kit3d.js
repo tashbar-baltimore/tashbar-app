@@ -549,10 +549,34 @@ audio.gee = () => { audio.gN++; const c = audio.ctx(); if (c && !FAST) { const t
 audio.kay = () => { audio.kN++; audio.burst(1900, 1.6, 95, 0.6, 'bandpass'); audio.burst(3000, 0.8, 70, 0.18, 'highpass'); return new Promise(r => setTimeout(r, FAST ? 0 : 280)); };
 audio.vowelO = (ms = 420) => { audio.oN++; return audio.vowel(760, 1150, 2500, ms, 215); };   /* short o, as in "on" */
 audio.vowelE = (ms = 400) => { audio.eN++; return audio.vowel(560, 1880, 2550, ms, 230); };   /* short e, as in "egg" */
+/* Units 5-7: u (short u, as in "up"), r and l (held, with their own mouth shapes), w and y (short glides), f v z h sh th (breath through the teeth or lips;
+   v and z add the voice), b and j (voiced pops), ch (a quick sh), all made by the device, never "buh" or "juh" */
+audio.newN = 0;
+audio.vowelU = (ms = 400) => { audio.newN++; return audio.vowel(640, 1190, 2390, ms, 220); };
+audio.err = (ms = 600) => { audio.newN++; return audio.vowel(460, 1150, 1500, ms, 170); };
+audio.ell = (ms = 600) => { audio.newN++; return audio.vowel(360, 950, 2650, ms, 180); };
+audio.glide = (f1, f2, ms = 260) => { audio.newN++; return audio.vowel(f1, f2, 2500, ms, 200); };
+audio.fric = (f, q, gain, ms, buzz) => { audio.newN++; const c = audio.ctx(); if (c && !FAST) { const t0 = c.currentTime, d = ms / 1000, s = c.createBufferSource(); s.buffer = noiseBuf(c, d + 0.1);
+    const bp = c.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = f; bp.Q.value = q; const g = c.createGain(); s.connect(bp); bp.connect(g); g.connect(c.destination);
+    g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(gain, t0 + 0.05); g.gain.setValueAtTime(gain, t0 + d - 0.08); g.gain.linearRampToValueAtTime(0, t0 + d); s.start(t0); s.stop(t0 + d + 0.05);
+    if (buzz) { const o = c.createOscillator(), lp = c.createBiquadFilter(), g2 = c.createGain(); o.type = 'sawtooth'; o.frequency.value = buzz; lp.type = 'lowpass'; lp.frequency.value = 500; o.connect(lp); lp.connect(g2); g2.connect(c.destination);
+      g2.gain.setValueAtTime(0, t0); g2.gain.linearRampToValueAtTime(0.25, t0 + 0.05); g2.gain.setValueAtTime(0.25, t0 + d - 0.08); g2.gain.linearRampToValueAtTime(0, t0 + d); o.start(t0); o.stop(t0 + d + 0.05); } }
+  return new Promise(r => setTimeout(r, FAST ? 0 : ms + 60)); };
+audio.bee = () => { audio.newN++; const c = audio.ctx(); if (c && !FAST) { const t0 = c.currentTime, o = c.createOscillator(), g = c.createGain(), lp = c.createBiquadFilter(); o.type = 'sawtooth'; o.frequency.value = 120; lp.type = 'lowpass'; lp.frequency.value = 300;
+    o.connect(lp); lp.connect(g); g.connect(c.destination); g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(0.36, t0 + 0.02); g.gain.linearRampToValueAtTime(0, t0 + 0.08); o.start(t0); o.stop(t0 + 0.1); audio.burst(600, 0.8, 70, 0.4, 'lowpass'); }
+  return new Promise(r => setTimeout(r, FAST ? 0 : 260)); };
+audio.jay = () => { audio.newN++; const c = audio.ctx(); if (c && !FAST) { const t0 = c.currentTime, o = c.createOscillator(), g = c.createGain(), lp = c.createBiquadFilter(); o.type = 'sawtooth'; o.frequency.value = 125; lp.type = 'lowpass'; lp.frequency.value = 420;
+    o.connect(lp); lp.connect(g); g.connect(c.destination); g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(0.3, t0 + 0.02); g.gain.linearRampToValueAtTime(0, t0 + 0.12); o.start(t0); o.stop(t0 + 0.14); audio.burst(2600, 1.4, 120, 0.4, 'bandpass'); }
+  return new Promise(r => setTimeout(r, FAST ? 0 : 280)); };
+audio.chuh = () => { audio.newN++; audio.burst(3200, 1, 40, 0.4, 'highpass'); return audio.fric(2600, 1.6, 0.26, 220); };
 /* every letter's pure sound, made by the device (letters added unit by unit) */
 audio.letter = ch => ({ s: () => audio.hiss(750), a: () => audio.vowelA(450), t: () => audio.tick(), p: () => audio.puff(), m: () => audio.hum(750),
   i: () => audio.vowelI(), n: () => audio.nasalN(), d: () => audio.dee(),
-  g: () => audio.gee(), o: () => audio.vowelO(), c: () => audio.kay(), k: () => audio.kay(), ck: () => audio.kay(), e: () => audio.vowelE() }[ch] || (() => Promise.resolve()))();
+  g: () => audio.gee(), o: () => audio.vowelO(), c: () => audio.kay(), k: () => audio.kay(), ck: () => audio.kay(), e: () => audio.vowelE(),
+  u: () => audio.vowelU(), r: () => audio.err(), l: () => audio.ell(), w: () => audio.glide(300, 700), y: () => audio.glide(280, 2250),
+  f: () => audio.fric(1800, 0.5, 0.2, 650), v: () => audio.fric(1800, 0.5, 0.14, 600, 120), z: () => audio.fric(4200, 1.2, 0.16, 650, 130), h: () => audio.fric(1400, 0.4, 0.22, 260),
+  sh: () => audio.fric(2600, 1.6, 0.26, 650), th: () => audio.fric(6500, 0.6, 0.08, 550), ch: () => audio.chuh(), b: () => audio.bee(), j: () => audio.jay(),
+  x: () => audio.kay().then(() => audio.fric(4200, 1.2, 0.18, 300)), q: () => audio.kay(), qu: () => audio.kay().then(() => audio.glide(300, 700)) }[ch] || (() => Promise.resolve()))();
 audio.whoosh = () => { const c = audio.ctx(); if (!c || FAST) return; const t = c.currentTime, s = c.createBufferSource(); s.buffer = noiseBuf(c, 0.5); const bp = c.createBiquadFilter(); bp.type = 'bandpass'; bp.Q.value = 1.5; bp.frequency.setValueAtTime(400, t); bp.frequency.exponentialRampToValueAtTime(2400, t + 0.35);
   const g = c.createGain(); g.gain.setValueAtTime(0.001, t); g.gain.exponentialRampToValueAtTime(0.18, t + 0.12); g.gain.exponentialRampToValueAtTime(0.001, t + 0.45); s.connect(bp); bp.connect(g); g.connect(c.destination); s.start(t); s.stop(t + 0.5); };
 audio.hmm = () => { const c = audio.ctx(); if (!c || FAST) return; const t = c.currentTime, o = c.createOscillator(), g = c.createGain(); o.type = 'sine'; o.frequency.setValueAtTime(330, t); o.frequency.linearRampToValueAtTime(262, t + 0.35);

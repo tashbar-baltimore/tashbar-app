@@ -1,0 +1,197 @@
+{
+ "reviewer": "fresh agent (did not write it)",
+ "date": "2026-12-22",
+ "items": [
+  {
+   "unit": 1,
+   "line": "The fish can ___ its fin.",
+   "right": 4,
+   "words": 4,
+   "note": "One answer (wag). fin is short i, fine. A fish does wag its fin."
+  },
+  {
+   "unit": 1,
+   "line": "bad: not fine",
+   "right": 3,
+   "words": 2,
+   "note": "'fine' is i_e (Unit 5), not decodable in Unit 1. Also a weak clue for bad."
+  },
+  {
+   "unit": 10,
+   "line": "strange: odd, not like the rest",
+   "right": 4,
+   "words": 4,
+   "note": "Clear; odd/rest decodable."
+  },
+  {
+   "unit": 15,
+   "line": "The cub is ___.",
+   "right": 5,
+   "words": 5,
+   "note": "cute only fit; cub taught Unit 7."
+  },
+  {
+   "unit": 17,
+   "line": "Abba will ___ the soup in the pot.",
+   "right": 5,
+   "words": 4,
+   "note": "stir only fit. soup (ou) was already there, not new."
+  },
+  {
+   "unit": 21,
+   "line": "Wolves ___ at night.",
+   "right": 2,
+   "words": 5,
+   "note": "AMBIGUOUS: growl is also in the unit; wolves growl at night too. Old 'at the moon' pointed to howl. Fix: 'Wolves ___ at the moon.' or 'The wolf will ___ at the moon.'"
+  },
+  {
+   "unit": 24,
+   "line": "sought: went to find",
+   "right": 5,
+   "words": 5,
+   "note": "Fine; find ok by Unit 24."
+  },
+  {
+   "unit": 24,
+   "line": "hare (note, pair, paw clue, scene alt)",
+   "right": 2,
+   "words": 3,
+   "note": "Picture shows a small white domestic rabbit with brown ear, not a hare (hares are large, lean, long-legged, long black-tipped ears). 'hare' reads wrong for it, and is a harder word than bunny for Grade 2. Use 'rabbit' (not decodable: -bit fine, rabbit is two beats, Unit 26) or keep a decodable swap such as a different animal; or revert to bunny and add it as an allowed word. Alt text 'white hare' also mismatches."
+  },
+  {
+   "unit": 25,
+   "line": "trouble: when a thing goes wrong",
+   "right": 4,
+   "words": 4,
+   "note": "Fine."
+  },
+  {
+   "unit": 27,
+   "line": "Seventy, eighty, ___.",
+   "right": 5,
+   "words": 5,
+   "note": "Fine; ninety only fit."
+  },
+  {
+   "unit": 4,
+   "line": "mad: cross, not glad",
+   "right": 3,
+   "words": 2,
+   "note": "'cross' as angry is a figure of speech and can read as the road verb; weaker than 'angry'."
+  },
+  {
+   "unit": 5,
+   "line": "five: four and one",
+   "right": 4,
+   "words": 5,
+   "note": "Clear."
+  },
+  {
+   "unit": 6,
+   "line": "Pull the boat up to the ___.",
+   "right": 4,
+   "words": 5,
+   "note": "dock only fit."
+  },
+  {
+   "unit": 6,
+   "line": "Max can jump ___ ten times.",
+   "right": 4,
+   "words": 4,
+   "note": "'jump rope' is a known game; one fit. Slightly idiomatic but fine."
+  },
+  {
+   "unit": 6,
+   "line": "oops text: There was a foxe by a boks!",
+   "right": 5,
+   "words": 5,
+   "note": "Fine."
+  },
+  {
+   "unit": 7,
+   "line": "A ___ can pull a big cart.",
+   "right": 4,
+   "words": 2,
+   "note": "mule only fit, true. 'cart' is ar (Unit 18), not decodable in Unit 7."
+  },
+  {
+   "unit": 7,
+   "line": "cub: a young fox",
+   "right": 4,
+   "words": 2,
+   "note": "True. 'young' has ou (Unit 25), not decodable. Use 'a baby fox'."
+  },
+  {
+   "unit": 8,
+   "line": "c can sound like s. g can sound like j.",
+   "right": 5,
+   "words": 3,
+   "note": "'sound' is ou (Unit 21); previously 'say'. Today line is read. Revert to 'say' or accept as heard-only."
+  },
+  {
+   "unit": 8,
+   "line": "barge: a big flat boat for coal",
+   "right": 4,
+   "words": 3,
+   "note": "'coal' is oa (Unit 13); unchanged from before, still not decodable."
+  }
+ ],
+ "must_fix": [],
+ "verdict": "PASS",
+ "rereview": {
+  "date": "2026-12-22",
+  "basis": "Level 1 patterns (i_e, oa, ar, igh, ou/ow) count as taught per decodable.py; 'young' conceded as not taught and removed.",
+  "items": [
+   {
+    "unit": 1,
+    "line": "bad: not right",
+    "right": 4,
+    "words": 5,
+    "note": "igh is Level 1. Fine."
+   },
+   {
+    "unit": 4,
+    "line": "mad: not glad; you want to yell",
+    "right": 5,
+    "words": 5,
+    "note": "Plain, literal, one fit."
+   },
+   {
+    "unit": 7,
+    "line": "cub: a fox that is not big yet",
+    "right": 4,
+    "words": 5,
+    "note": "Clear; fox taught Unit 6."
+   },
+   {
+    "unit": 7,
+    "line": "A ___ can pull a big cart.",
+    "right": 5,
+    "words": 5,
+    "note": "ar is Level 1; mule only fit."
+   },
+   {
+    "unit": 8,
+    "line": "c can sound like s. g can sound like j.",
+    "right": 5,
+    "words": 5,
+    "note": "ou is Level 1."
+   },
+   {
+    "unit": 21,
+    "line": "At night, the wolf will lift its nose and ___.",
+    "right": 4,
+    "words": 5,
+    "note": "Nose-lift cue points to howl; growl has its own bear sentence. Slightly open since a wolf can growl, acceptable."
+   },
+   {
+    "unit": 24,
+    "line": "pet (note, pair, paw clue); alt 'white bunny'",
+    "right": 4,
+    "words": 5,
+    "note": "True for the rabbit picture; alt text is not read by the boy."
+   }
+  ],
+  "must_fix": []
+ }
+}

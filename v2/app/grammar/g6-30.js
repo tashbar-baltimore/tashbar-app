@@ -18,7 +18,7 @@ var FIT = 'Which word fits?', WR = 'Which one is written right?', TAC = 'Tap the
 var CL = 'What is it?', CLO = ['an independent clause', 'a dependent clause', 'a phrase'];
 var TADV = 'Tap the adverb clause.', TELLS = 'What does the bold clause tell?', TO = ['when', 'why', 'a condition'];
 var VB = 'Which verb does it tell about?', JW = 'Which word fits the meaning?';
-var CQ = 'Does it need a comma?', CQO = ['yes: the clause comes first', 'no: the clause comes last', 'no: there is no clause'];
+var CQ = 'Does it need a comma?', CQO = ['yes: the clause comes first', 'no: the clause comes last', 'no: there is no adverb clause'];
 var S = function (t) { return '<p class="spsent">' + t + '</p>'; };
 var fixit = function (s) { return '<p class="spsent">Fix it: <b>' + s + '</b></p>'; };
 GRU({

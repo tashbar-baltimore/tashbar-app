@@ -1,0 +1,31 @@
+{
+ "batch": "g5-1 after the third read's fix",
+ "reviewer": "independent fresh reviewer agent (built none of these)",
+ "date": "2026-12-22",
+ "kind": "lesson review",
+ "how": "Read big[4] and C.alt. Tiles are We, ate, supper, in, the, lighthouse. plus because, when. Tried every whole sentence they can make: the five in alt (full line, In the lighthouse we ate supper., We ate supper., We ate in the lighthouse., In the lighthouse we ate., We ate.) are all there. Other orders (Supper we ate., We in the lighthouse ate.) are odd, not natural; because/when cannot make a whole sentence. Only We ate the lighthouse. is whole but not about Friday night (a silly answer, not right). Read the rest of the big step: steps 0-3 have one right answer each (the from/to fixes use decoy tiles because/stairs). Ran tworight.js -w -v grammar/g5-1: 0 fails, 0 warnings. mistakes.js grammar/g5-1: 0 found. No browser.",
+ "lessons": {
+  "grammar/g5-1": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 5,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Ready",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "fixes": []
+  }
+ }
+}

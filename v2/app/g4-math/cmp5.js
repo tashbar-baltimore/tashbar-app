@@ -159,5 +159,5 @@
       if (k < steps.length) PV.next('Next', one); else PV.next('Try again', function () { PV.ask(sc, I.small(), 'learn', function () { back(); }); }); };
     one();
   };
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, scene: SCENE, reteach: reteach, id: 'g4-cmp5', skill: 'I can solve "times as many" with same-size boxes.', builds: 'Facts to 12, and expressions', game: { game: 'sky-bridges', skill: 'MATH.OPS.L05.04', lv: 'TA' }, grower: { label: 'Kugels baked', slots: 40 }, screens: S }); });
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, scene: SCENE, reteach: reteach, id: 'g4-cmp5', skill: 'I can solve "times as many" with same-size boxes.', builds: 'Facts to 12, and expressions', game: { game: 'sky-bridges', skill: 'MATH.OPS.L05.04', lv: 'T5' }, grower: { label: 'Kugels baked', slots: 40 }, screens: S }); });
 })();

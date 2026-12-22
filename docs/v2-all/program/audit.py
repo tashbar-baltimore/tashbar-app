@@ -6,7 +6,7 @@ Run (about 15 s a lesson):
   STDAUDIT=/tmp/aud.json STDAUDIT_FAST=1 G2ONLY=<pages, or leave out for all> node <runner> v2/tests/g2-math-pv.js
   python3 docs/v2-all/program/audit.py /tmp/aud.json
 (the runner: tests/run.js style, a script that launches chromium and calls the test with the browser.)"""
-import json, os, re, sys, glob
+import json, os, re, sys, glob, hashlib
 R = os.path.dirname(os.path.abspath(__file__)); REPO = os.path.abspath(os.path.join(R, '..', '..', '..'))
 OUT = os.path.join(R, 'audit.json')
 old = json.load(open(OUT)) if os.path.exists(OUT) else {}
@@ -20,6 +20,10 @@ if not aud:
     sys.exit('audit.py: the run file has no screens at all; nothing written. Run the test with STDAUDIT set first.')
 
 def grade(page):
+    t = re.match(r'reading/t(\d{4})$', page)   # RD-CORE: a Review Room page takes its grade from review-room/lessons/index.json
+    if t:
+        for x in json.load(open(os.path.join(REPO, 'review-room/lessons/index.json'))):
+            if x['job'] == 'T-' + t.group(1): return int(x['grade'])
     m = re.match(r'g(\d)-', page) or re.match(r'grammar/g(\d)-', page) or re.match(r'reading/r(\d)-', page)
     return int(m.group(1)) if m else 2
 
@@ -96,7 +100,7 @@ for page, a in aud.items():
         part('review of an earlier lesson', n(r'review'), 1 if gamed else 2, 'questions'),
         part('teach (I do)', teach, 2 if gamed else 3, 'teaching screens'),
         part('together (we do)', n(r'we\d'), 2 if gamed else 4, 'questions'),
-        (('practice ladder', 'never', False, 'missing') if not lv else ('practice ladder', 'aim', len(lv) >= 3 and sum(lv) >= need_p, f'{sum(lv)} questions in {len(lv)} levels (aim {need_p}+ in 3)')),
+        (('practice ladder', 'never', False, 'missing') if not lv else ('practice ladder', 'aim', (len(lv) >= 3 or gamed) and sum(lv) >= need_p, f'{sum(lv)} questions in {len(lv)} levels (aim {need_p}+ in ' + ('1, a game follows' if gamed else '3') + ')')),
         ('check, no hints, new set on a fail', 'never', (a.get('check') or 0) >= 6, f'{a.get("check")} questions'),
         ('something that grows', 'aim', bool(a.get('grower')), 'the grower on screen'),
     ]
@@ -124,7 +128,12 @@ for page, a in aud.items():
         if not ok and kind == 'aim' and e.get('accepted') is True:
             rules[i] = (r, kind, True, why); excused.append(f'{r}: exception: {e.get("why", "")}')
     fails = [f'{"NEVER BEND " if kind == "never" else "AIM FOR "}{r}: {why}' for r, kind, ok, why in rules if not ok]
-    old[page] = {'ok': not fails, 'fails': fails, 'exceptions': excused, 'meets': [r for r, kind, ok, why in rules if ok]}
+    # src (L68-REST 2026-12-22): a fingerprint of the lesson's own files when this ran, so a re-run on changed files is a new result and
+    # passes.py stamps the pass at the commit that records it (before, a re-run with the same counts kept the old, stale stamp)
+    _d, _n = os.path.split(page if '/' in page else 'g2-math/' + page); _full = os.path.join(REPO, 'v2', 'app', _d)
+    _h = hashlib.sha1()
+    for _f in (sorted(f for f in os.listdir(_full) if f.split('.')[0] == _n) if os.path.isdir(_full) else []): _h.update(open(os.path.join(_full, _f), 'rb').read())
+    old[page] = {'ok': not fails, 'fails': fails, 'exceptions': excused, 'meets': [r for r, kind, ok, why in rules if ok], 'src': _h.hexdigest()[:10]}
 json.dump(old, open(OUT, 'w'), indent=1, sort_keys=True)
 ok = sum(1 for v in old.values() if v['ok'])
 print(f'audit.json: {len(old)} lessons, {ok} meet every rule')

@@ -163,7 +163,7 @@
    "say": "Watch me find the job of the opening of the play, The Hoses That Did Not Fit.",
    "demo": [
     {
-     "say": "The words in plain type are not spoken. They tell the actors where and when. When: a Sunday in 1904.",
+     "say": "Lines with no name in front are not spoken. They tell when and where. When: a Sunday in 1904.",
      "mark": "Sunday, February 7, 1904, early afternoon."
     },
     {
@@ -458,7 +458,7 @@
      "q": "What job does the last stanza do?",
      "choices": [
       "It turns it around: a neighbor brings what they need.",
-      "It sets the scene: the snow and the roads.",
+      "It sets the scene: the snow, the roads and the empty bakery.",
       "It tells that the bakery opened again."
      ],
      "answer": "It turns it around: a neighbor brings what they need.",
@@ -585,7 +585,7 @@
       "q": "What job does stanza 2 do?",
       "choices": [
        "It turns things around: the sun comes out.",
-       "It tells more about the rain.",
+       "It tells more about the rain that would not stop.",
        "It sets the scene: when and where."
       ],
       "answer": "It turns things around: the sun comes out.",
@@ -595,6 +595,55 @@
       ],
       "hint": "Find the word that starts stanza 2. What changes?"
      }
+    }
+   ],
+   "more": [
+    {
+     "text": "I built a snowman by our door,\nwith stones for eyes and nose.\nBy Sunday he had shrunk in half,\nand dripped from head to toes.\n\nThe sun came out and warmed him up,\nthe rain came pouring through,\nand by the week's end, just his hat\nlay in a puddle, too.\n\nBut in our freezer, wrapped up tight,\na snowball waits for me,\npacked on the coldest day of all,\nas hard as hard can be.",
+     "pic": "big-snowball-on-lawn",
+     "alt": "A big rolled snowball sitting on a lawn with patches of snow.",
+     "asks": [
+      {
+       "q": "What does stanza 2 add to stanza 1?",
+       "choices": [
+        "Where the snowman stood, and when",
+        "How the snowman melted away",
+        "What the freezer looks like inside"
+       ],
+       "answer": "How the snowman melted away",
+       "proof": [
+        "The sun came out and warmed him up,",
+        "the rain came pouring through,"
+       ],
+       "pickHint": "Stanza 1 says the snowman shrank. Does stanza 2 tell you how?",
+       "hint": "Find the lines in stanza 2 about the sun and the rain.",
+       "slot": "s2",
+       "icon": "what",
+       "label": "Stanza 2:",
+       "kind": "what a stanza adds"
+      },
+      {
+       "q": "What job does stanza 3 do in the poem?",
+       "choices": [
+        "It tells more about the snowman by the door.",
+        "It tells how sun and rain melted the snowman.",
+        "It turns the poem to a place where the snow stays."
+       ],
+       "answer": "It turns the poem to a place where the snow stays.",
+       "proof": [
+        "But in our freezer, wrapped up tight,",
+        "a snowball waits for me,",
+        "packed on the coldest day of all,",
+        "as hard as hard can be."
+       ],
+       "pickHint": "Stanzas 1 and 2 are about snow that melts. Which clue word starts stanza 3? What is different there?",
+       "hint": "Stanza 3 starts with a word that turns things around. Find it, then read where the snow is.",
+       "slot": "s3",
+       "icon": "glass",
+       "label": "Stanza 3:",
+       "kind": "job of a stanza: the turn (G5: one wrong choice is real but weaker)"
+      }
+     ]
     }
    ]
   },
@@ -745,9 +794,9 @@
   "g10_interesting": 4,
   "g11_connection": 4,
   "g12_independentProof": 4,
-  "scoredBy": "fresh reviewer, delta review of changedQs (did not write it)",
+  "scoredBy": "fresh reviewer RR-G45 re-review (did not write it); every answer worked from its text; proof check of the changed questions",
   "scoredVersion": 4,
-  "date": "2026-12-18",
+  "date": "2026-12-22",
   "fixedAfterScoring": [
    "1. Play-ending page (hose ends picture): picAfter true.",
    "2. Wrong choices rewritten to be true-in-the-text-but-not-the-answer or ruled out by the text: stanza 1-2 and stanza 3-4 asks, and the twins (challah, ladder x3, bus, shofar, lake, blocks).",

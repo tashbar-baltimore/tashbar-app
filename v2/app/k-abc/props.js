@@ -344,11 +344,37 @@ export const WORDS = {
   kite: { say: 'kite', beats: ['kite'] }, key: { say: 'key', beats: ['key'] }, kettle: { say: 'kettle', beats: ['ket', 'tle'] }, kitten: { say: 'kitten', beats: ['kit', 'ten'] },
   egg: { say: 'egg', beats: ['egg'] }, eggplant: { say: 'eggplant', beats: ['egg', 'plant'] }, elephant: { say: 'elephant', beats: ['el', 'e', 'phant'] }, envelope: { say: 'envelope', beats: ['en', 've', 'lope'] },
   cup: { say: 'cup', beats: ['cup'] }, carrot: { say: 'carrot', beats: ['car', 'rot'] }, cap: { say: 'cap', beats: ['cap'] },
-  rock: { say: 'rock', beats: ['rock'] }, lock: { say: 'lock', beats: ['lock'] }, truck: { say: 'truck', beats: ['truck'] }
+  rock: { say: 'rock', beats: ['rock'] }, lock: { say: 'lock', beats: ['lock'] }, truck: { say: 'truck', beats: ['truck'] },
+  /* Units 5-7: the picture cards */
+  ...Object.fromEntries(['gum', 'guitar', 'ring', 'rabbit', 'horse', 'hammer', 'house', 'fan', 'fork', 'feather', 'jar', 'jeep', 'van', 'violin', 'web', 'window', 'watch', 'yarn', 'zebra', 'zucchini', 'quilt', 'fox',
+    'shoe', 'chair', 'cheese', 'thumb', 'cats', 'ducks', 'eggs', 'jumping', 'kicking', 'fishing', 'painting', 'reading', 'helping', 'singing', 'digging'].map(w => [w, { say: w, beats: [w] }])),
+  yoyo: { say: 'yo-yo', beats: ['yo', 'yo'] }
 };
 
+/* picture cards (Units 5-7): the library's cut-out drawings (art/pics, KR-1 and WS1-2 orders, checked against the order on arrival) for words with no
+   3D model here. Paths are written out in full so the site build copies each file. No banned two-name cards (kr-unit.js BAN) are used as answers. */
+export const PICS = {
+  gum: '/pics/kabc-pic-gum-cut.webp', guitar: '/pics/kabc-pic-guitar-cut.webp', ring: '/pics/kabc-pic-ring-cut.webp', rabbit: '/pics/kabc-pic-rabbit-cut.webp',
+  horse: '/pics/kabc-pic-horse-cut.webp', hammer: '/pics/kabc-pic-hammer-cut.webp', house: '/pics/kabc-pic-house-cut.webp', fan: '/pics/kabc-pic-fan-cut.webp',
+  fork: '/pics/kabc-pic-fork-cut.webp', feather: '/pics/kabc-pic-feather-cut.webp', jar: '/pics/kabc-pic-jar-cut.webp', jeep: '/pics/kabc-pic-jeep-cut.webp',
+  van: '/pics/kabc-pic-van-cut.webp', violin: '/pics/kabc-pic-violin-cut.webp', web: '/pics/kabc-pic-web-cut.webp', window: '/pics/kabc-pic-window-cut.webp',
+  watch: '/pics/kabc-pic-watch-cut.webp', yarn: '/pics/kabc-pic-yarn-cut.webp', yoyo: '/pics/kabc-pic-yoyo-cut.webp', zebra: '/pics/kabc-pic-zebra-cut.webp',
+  zucchini: '/pics/kabc-pic-zucchini-cut.webp', quilt: '/pics/kabc-pic-quilt-cut.webp', fox: '/pics/ws-w-fox.webp',
+  shoe: '/pics/kabc-pic-shoe-cut.webp', chair: '/pics/kabc-pic-chair-cut.webp', cheese: '/pics/kabc-pic-cheese-cut.webp', thumb: '/pics/kabc-pic-thumb-cut.webp',
+  cats: '/pics/kabc-pic-cats-cut.webp', ducks: '/pics/kabc-pic-ducks-cut.webp', eggs: '/pics/kabc-pic-eggs-cut.webp',
+  jumping: '/pics/kabc-pic-jumping-cut.webp', kicking: '/pics/kabc-pic-kicking-cut.webp', fishing: '/pics/kabc-pic-fishing-cut.webp', painting: '/pics/kabc-pic-painting-cut.webp',
+  reading: '/pics/kabc-pic-reading-cut.webp', helping: '/pics/kabc-pic-helping-cut.webp', singing: '/pics/kabc-pic-singing-cut.webp', digging: '/pics/kabc-pic-digging-cut.webp'
+};
+const TEX = {}, loader = new THREE.TextureLoader();
+function picCard(name) { const G = new THREE.Group(), back = mesh(new THREE.CircleGeometry(0.78, 40), mat(0xFFFBF0, { rough: .6 }), 0, 0, -0.02); back.castShadow = false; G.add(back);
+  const t = TEX[name] || (TEX[name] = loader.load(PICS[name], tx => { tx.colorSpace = THREE.SRGBColorSpace; }));
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(1.36, 1.36), new THREE.MeshBasicMaterial({ map: t, transparent: true, alphaTest: 0.05 })); m.position.z = 0.02; G.add(m);
+  const fit = () => { const im = t.image; if (im && im.width) { const a = im.width / im.height; m.scale.set(a >= 1 ? 1 : a, a >= 1 ? 1 / a : 1, 1); } }; fit(); if (!t.image) { const id = setInterval(() => { if (t.image && t.image.width) { fit(); clearInterval(id); } }, 100); setTimeout(() => clearInterval(id), 20000); }
+  return G; }
+B.blank = () => new THREE.Group();   /* an empty holder: a word card or a letter tile is put on it */
+
 export function prop(name) {
-  const G = (B[name] || B.star)(); G.traverse(o => { if (o.isMesh) { o.castShadow = true; } });
+  const G = (B[name] || (PICS[name] ? () => picCard(name) : B.star))(); G.traverse(o => { if (o.isMesh) { o.castShadow = true; } });
   const W = new THREE.Group(); W.add(G); W.userData = { name, inner: G, base: G.rotation.clone() };
   return W;
 }

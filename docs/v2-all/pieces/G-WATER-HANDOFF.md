@@ -3,6 +3,28 @@
 Seat from `docs/v2-all/MATH-FINISH-PROMPT.md` section 3. Lock `claude/claim-math-finish-G-WATER`.
 Session: session_01XZmJ1bEH2v8bRuYzH2NKJY. Working branch `claude/brave-carson-lfxquw`, merged into `claude/v2-all` after each step.
 
+## 2026-12-22 17:30-18:30 UTC: HE PILOTS THE BOAT (session_015qUdtmKWiuVGjkD76yBLtY, MONDAY "GAME LOOP FIRST")
+Took the seat over (river quiet since 15:13, two-hour rule; lock `claude/claim-g-water-3`, branch `claude/gracious-archimedes-yczbk2`, merged into v2-all).
+- **Before:** at every rope the boat stopped; he tapped a channel (or an arrow key picked one) and the boat steered itself there. Robot: the boat stood still at each rope.
+- **After (world.js `input/row/linedUp/waiting/flew/snag`, game.js input block):**
+  - Hold Left/Right (A/D, or hold the left or right side of the water) to steer; the current pushes the boat off line (more in white water, none in Calm water, a third while a rope is near so it never pulls him out of a channel while he thinks). The bank bumps and slows him.
+  - Up/W rows hard (1.3x) and on through the next rope; Down/S back-paddles (0.4x). Space, Enter or the gold Row button rows on.
+  - The channel he is in when he crosses the line 10 m before the rope (`COMMIT`) is his answer; `RIVERBANK.judge` decides. A neutral white ring marks the channel he is lined up with (the same on every channel).
+  - A boy who thinks: the boat waits at the rope (12 m) with no clock; the Row button shows. A fluent boy holding Up never stops: it counts as a fast trick (boost) and "ropes you rowed right through" on the end card.
+  - River rocks (library `game-rock-2.glb`) between ropes after a right rope when no crate comes; a bump only slows him (no score); "Nice steering!" for a dodge; a joke line now and then. None in Calm water.
+  - The race: his time per run and best time per stretch (passed runs) on the end card; "Ride it again" is one tap.
+- **Checks:** robot fluent 1366 (Up held, steering into the right channel): 0 s stopped, 0 page errors; robot thinking 390 with a planned miss: Row button, ring, miss and recovery, 0 errors; `river-monkey` 45 s both sizes 0 fails; end card checked. Bank unchanged (game-mistakes as before). Simulated only (SwiftShader).
+- **Fresh review river-pilot-rev1** (`docs/v2-gallery/reviews/river-pilot-rev1.json`, a sonnet reviewer that did not build it): 4,4,4,3,4,4,3,4,3,4,3, feel 3, words 4; none below 3. Never-steer drivers fail (0/4 holding Up, 1/5 tapping Space). **Its MUST fixed:** a mouse-clicked button no longer takes the steering away (keys steer, Space rows; checked: moved -0.64, rowed). **SHOULDs fixed:** the ring shows only when he is really in a channel; finer steering (half speed) at a rope; the current pulls back toward the middle, never pins him to a bank; a one-time touch hint ("Hold the left or right side of the water to steer. Then tap Row."); the miss buttons say "Next rope", not "Row on". river-monkey 40 s both sizes 0 fails.
+- **Open:** SHOULD 3 (on number-line ropes the right place is the middle of the three values 46% of the time; it was so before; a run still needs 10 of 12, and the places are real number-line places, so the fix is to vary the targets in bank.js, not to move channels); feel 3 (rivals on the river would lift it: the shared `stage/race-loop.js` once it is in v2-all); a Chromebook FPS; a person look.
+- **Next step:** bank.js W1-W4 'spot' ropes: pick targets so the right value is lowest / middle / highest of the three about equally (game-mistakes G3 spread), then a fresh rev2. Candidates after that: the shared `stage/race-loop.js` (COORD proof, not yet in v2-all) for rivals on the river.
+
+## 2026-12-22 15:20 UTC: river-fun-rev2 SHOULDs (session_011zsETJhg7b3MzrikJCvpFY)
+- Fresh review rev2 (`docs/v2-gallery/reviews/river-fun-rev2.json`): no MUST, 0 wrong of 760 re-solved.
+- SHOULD 1 fixed: on a phone the bank bubble is placed just below the question card (measured), never on it. Looked at 390.
+- SHOULD 3 fixed: one laugh in the sudden rapids, a bank line 2.6 s in ("Splash! Now the keeper is all wet!" and two more; Calm has no surge, so none).
+- SHOULD 2 (Chromebook FPS and pace in the fast water) still waits on a real Chromebook.
+- Checks: river-monkey (MONKEY_MS=40000) 0 fails.
+
 ## Done
 - 2026-12-20: seat claimed (lock branch + STATUS F line).
 - 2026-12-20: **chapter 1 "The Upper River" playable** in `v2/app/games/river/` (bank.js, help.js, world.js, game.js, river.css, index.html):
@@ -86,6 +108,36 @@ Story (1) and graphics (4) are the two points under 4: story waits on art; graph
 Done since: half.js lines g4-math/efr5 mix5 dec5 afr5 -> river W1-W4 (dec5 moved from the Harbour Pilot); GAMES 'river'.
 Chapter 2 The Middle River BUILT (bank W5 ufr6 61 ropes, W6 mfr6 41, W7 dfr6 37; all answers checked; game-mistakes clean; moods c5-c7;
 cargo: wood for the new aron; How to do it + per-mistake teaching). NOT yet reviewed; no half.js lines for g5 yet.
+
+## 2026-12-22 afternoon: HUMOR, DANGER, SUSPENSE (session_011zsETJhg7b3MzrikJCvpFY, took G-WATER over at 14:15 UTC, quiet since 06:55; branch `claude/relaxed-ride-mrnaxa`, in v2-all; lock `claude/claim-g-water-2`)
+- **Sudden rapids:** once a run, after the 6th rope (before the fast water at the end), the river turns white with no warning ("Sudden rapids! Hold on tight!", a splash): about 5 s of white water between ropes, a crate may come down in it (the same academic catch), then calm ("Whew! Through the rapids!"). Never while a rope waits: the next rope comes only after (whenClear). Calm water: none.
+- **The creaking rope:** at the first rope of the fast water the keeper says "Creak! That old rope groans. The right channel is the safe way." (the rope already sways there).
+- **Warm humor:** the river's people (keeper, men, boy: library pictures) say a funny line after ropes 3 and 8 ("I rowed once. I went in circles!"); never about a miss; a bubble at the edge (`.rv-say`), removed the moment a rope's gates are up; never the same line twice in a row.
+- Checks: `MONKEY_MS=40000 node v2/tests/river-monkey.js` 0 fails both sizes; `game-mistakes.js river` clean; a full W1 run with right answers (scratch look script): surge 1, crates caught in it, creak and bank lines, 0 page errors. Looked at 1366 and 390 (surge with crate, bubbles).
+- Fresh review `docs/v2-gallery/reviews/river-fun-rev1.json`: 3-4, none below 3; its 5 MUST fixed: the creak line is short (10 words or fewer), shows before the rope rises, not in Calm; no second crate on the surge rope; the phone bubble sits at 15% (clear of the hint); plain lines (no idioms); 10 bank lines after ropes 2, 4 and 8. river-monkey 0 fails.
+- NEXT (exact): real Chromebook FPS; a person look; a creak sound when one is in the library (none now).
+
+## MONDAY 2026-12-22 (seat taken over by session_015qUdtjtnuV3Y8i7Fu6H4qE, two-hour rule; work branch claude/youthful-heisenberg-9jiq15, merged into claude/v2-all)
+Done:
+- **The voice read 7/12 as a date.** `STAGE.sayable` (v2/app/stage/stage.js) runs inside `STAGE.speak`, so every lesson, game, help and
+  miss line reads 7/12 as "7 twelfths", 1/4 as "1 fourth", 2 3/4 as "2 and 3 fourths", 4.8 / 4 as "4.8 divided by 4"; real dates
+  (12/21/2026, "Dec 7/12") stay dates. Test: `node v2/tests/sayable.js` (9 lines).
+- **The bridge is a readable true number line** (world.js spawnGate): the rope spans the river (RA 7 -> 8.2), is twice as thick and
+  sits higher; a white stake at every mark (a ruler's ticks; the corks stay); the label plaques are as big as the gap between labelled
+  marks allows (up to 1.4x on a Chromebook, never bigger than before on a phone); every channel has its deep-water lane on the river at
+  its TRUE place, before and behind the rope (a 'pick' lane slides with its channel); after he steers the right lane stays deep and the
+  wrong ones show their sand. The camera moves in at the rope as far as the whole rope still fits (cam.push, 0 on a phone).
+- **The shul comes closer during the run** (W.goal(R.asked / RUN) every rope, not the chapter share), **then the dock**: at the end of
+  the 12 ropes the shul looms, the boat glides in beside a plank dock (library planks and bark), then the payoff (W.arrive / W.dockOff).
+Looked at (swiftshader, about 5 FPS here: NOT a Chromebook number): W4 and W2 at 1366x768 and 390x844, gate, right, miss, reveal.
+- **The river bends**: every lit material bends the far valley sideways (a shared uniform in Material.onBeforeCompile, only in front
+  of the camera, capped at 250 m); the bend swings left and right between ropes and eases to 0 when a rope is within 36 m and at the
+  dock, so the rope, its channels and the tap targets stay true. The rapids (last 4 ropes, the W4 gorge) bend 60% more.
+Checks run (commit df297f946 + this): `node v2/tests/sayable.js` ok; `node docs/v2-all/program/game-mistakes.js river` clean (764);
+`node v2/tests/game-mistakes.js` none new; `MONKEY_MS=60000 node v2/tests/river-monkey.js` ok at 1366 and 390, 0 page errors; a full
+W1 run with every rope right (scratch full.js): 12 ropes -> the dock -> payoff -> end card, 0 page errors.
+Not yet: FPS on the weakest real Chromebook (45+ target), answer pace vs paper,
+a fresh review (another seat) of this version.
 
 ## Next step (exact)
 00. Review 9 (W0 + chapters 2-5, `river-rev9.json`): no wrong number anywhere; ingredients 3,4,4,3,4,4,3,4,4,3,3; pairs W0 3, W5-W8 4,

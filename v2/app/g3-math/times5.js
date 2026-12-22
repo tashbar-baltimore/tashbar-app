@@ -27,7 +27,7 @@
   var LEVELS = [
     { name: 'Bags of 10', n: 2, gen: function (k) { return I.tens(!k); } },
     { name: 'A fact that ends in 0', n: 2, gen: function (k) { return I.zero(!k); } },
-    { name: 'Orders', n: 2, gen: function () { return I.story(); } }
+    { name: 'Rows of bags', n: 2, gen: function () { return I.story(); } }
   ];
   var checkSet = function () { var set, t = 0, ks; do { set = [I.tens(), I.zero(), I.oops(), I.tens(), I.story(), I.zero()];
       ks = set.map(function (x) { return x.short.replace('oops ', ''); }); } while (++t < 60 && ks.some(function (x, i) { return ks.indexOf(x) !== i; })); return set; };

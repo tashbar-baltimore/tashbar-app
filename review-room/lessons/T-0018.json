@@ -88,7 +88,7 @@
    "pic": "core-c45-b1-ch1-silverbox",
    "alt": "Rabbi Feldman holds an open silver box with a yellow esrog on a white cloth. Boys in kippot crowd close; one looks through a magnifying glass.",
    "title": "Inside the Silver Box",
-   "say": "Nobody in a story wears a sign that says 'careful' or 'brave'. A good reader figures it out. Read chapter one of The Missing Esrog, and build Yehuda's character file.",
+   "say": "Read chapter one of The Missing Esrog. Find out what kind of boy Yehuda is. The story does not say it. What he does shows it.",
    "button": "Open the chapter"
   },
   {
@@ -161,7 +161,8 @@
     },
     {
      "say": "He is yawning. Is 'tired' his trait? No. Tired is only how he feels this morning. It comes and goes.",
-     "mark": "he was yawning."
+     "mark": "he was yawning.",
+     "no": true
     }
    ],
    "fill": {
@@ -183,16 +184,17 @@
     ],
     "answer": "He thinks it is precious and must not be hurt",
     "proof": [
-     "Slowly. Carefully. With both hands."
+     "Slowly. Carefully. With both hands.",
+     "He held it the way you hold a full cup of hot tea."
     ],
-    "pickHint": "How do you carry a full cup of hot tea?",
+    "pickHint": "How do you carry something you must not spill?",
     "hint": "Find how he holds the box: three short sentences.",
     "twin": {
      "text": "Abba carried the old sefer from the car to the house. He walked slowly and held it close to his chest. He did not let anyone else take it.",
      "q": "How does Abba feel about the sefer?",
      "choices": [
       "It is dear to him, and he guards it",
-      "It is too heavy for anyone else",
+      "It is too heavy for anyone else to carry",
       "He wants to leave it in the car"
      ],
      "answer": "It is dear to him, and he guards it",
@@ -262,7 +264,7 @@
      "q": "What kind of boy is Ari?",
      "choices": [
       "Curious: he wants to learn about new things",
-      "Bored: he does not care about the globe",
+      "Bored: he does not care about the new globe at all",
       "Rough: he spins things to break them"
      ],
      "answer": "Curious: he wants to learn about new things",
@@ -289,7 +291,9 @@
     "answer": "He studies it closely and slowly",
     "proof": [
      "looked for a long time",
-     "He noticed a tiny scratch on the silver lid."
+     "He noticed a tiny scratch on the silver lid.",
+     "He noticed that the esrog was wider at the bottom, like a pear.",
+     "He noticed that the cloth smelled sweet and sharp, like lemons."
     ],
     "pickHint": "Read what Yehuda does with the magnifying glass. Is it quick?",
     "hint": "Find how long he looks, or one tiny thing he notices.",
@@ -300,7 +304,7 @@
      "q": "What does Meir DO when it is his turn?",
      "choices": [
       "He takes his time and studies the details",
-      "He takes a fast look and passes it on",
+      "He takes one fast look and passes it to the next boy",
       "He turns the knob as fast as he can"
      ],
      "answer": "He takes his time and studies the details",
@@ -341,7 +345,7 @@
      "choices": [
       "Careful: he checks the little things",
       "Rushed: he runs out the door",
-      "Forgetful: he forgets his tzitzis"
+      "Forgetful: he often forgets to put on his tzitzis"
      ],
      "answer": "Careful: he checks the little things",
      "proof": [
@@ -413,7 +417,7 @@
      "choices": [
       "The puppy will get into the cake",
       "Chaim will drop the phone",
-      "The cake will burn in the oven"
+      "The cake will burn because it is still in the oven"
      ],
      "answer": "The puppy will get into the cake",
      "proof": [
@@ -520,7 +524,8 @@
      ],
      "answer": "Determined: he does not give up",
      "proof": [
-      "Shmuel started again from the bottom, slower this time."
+      "Shmuel started again from the bottom, slower this time.",
+      "He started again from the bottom."
      ],
      "pickHint": "A trait is what he is like most of the time. One choice is only a feeling.",
      "hint": "Find the words that show he tries again, more carefully.",
@@ -598,7 +603,10 @@
      "answer": "Kind: he welcomes a new boy",
      "proof": [
       "I saved you a seat.",
-      "kept his hand on that chair"
+      "kept his hand on that chair",
+      "He showed Elchanan which page they were up to.",
+      "Gavriel pointed to the line without a word",
+      "He had asked the office that morning."
      ],
      "pickHint": "",
      "hint": "",
@@ -667,16 +675,13 @@
     ],
     "answer": "A feeling: he is nervous just that night",
     "proof": [
-     "his stomach fluttered",
-     "On the night itself"
+     "On the night itself, his stomach fluttered"
     ],
     "pickHint": "",
     "hint": "",
     "slot": "feel",
     "label": "Feeling",
-    "icon": "when",
-    "proofAll": true,
-    "partNote": "That is the feeling. Now find the words that say when it happened."
+    "icon": "when"
    }
   ]
  },
@@ -717,9 +722,9 @@
   "g10_interesting": 4,
   "g11_connection": 5,
   "g12_independentProof": 4,
-  "scoredBy": "fresh reviewer, delta review of changedQs (did not write it)",
+  "scoredBy": "fresh reviewer RR-G45 re-review (did not write it); every answer worked from its text; proof check of the changed questions",
   "scoredVersion": 7,
-  "date": "2026-12-18",
+  "date": "2026-12-22",
   "fixedAfterScoring": [
    "14 Dec 2026: audit upgrade: review page from Grade 3, 10 twins with two twins scenes, a build-the-because scene, hook cut to 30 words, balanced answer lengths, wrong choices about things on the page; notebook, empty-box and cup-tower pictures shown after he answers.",
    "15 Dec 2026 upgrade review: every must-fix and most should-fixes applied.",

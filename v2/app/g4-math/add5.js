@@ -5,10 +5,13 @@
 (function () {
   var R = PV.rnd, F = PV.fmt, B = G4.big;
   var PIC = { scene: '/pics/core-c45-b5-ch10.webp', alt: 'Boys chart four accounts in the bakery back room with Reb Shimon', chaim: '/pics/core-f-cast-chaim.webp', dovid: '/pics/core-f-cast-dovid.webp', eli: '/pics/core-f-cast-eli.webp' };
+  /* ON THE CHART SHEET (G4-FIX 2026-12-22, check S1): the big blank sheet on the bakery table in the scene is the account sheet; every
+     column sum is written there, column by column, with its carries (the col kind with it.on). A first-try right answer adds a roll on the table. */
+  var SHEET = [30, 50, 70, 74];
   var carries = function (a, b) { var c = 0, k = 0; while (a || b) { if (a % 10 + b % 10 + k > 9) { c++; k = 1; } else k = 0; a = Math.floor(a / 10); b = Math.floor(b / 10); } return c; };
   var pair = function (lo, hi, cmin) { for (;;) { var a = R(lo, hi), b = R(lo, hi); if (a + b <= 999999 && carries(a, b) >= (cmin || 2) && carries(a, b) <= 4) return [a, b]; } };
   var I = {
-    add: function (p) { p = p || pair(10000, 99999); return { kind: 'col', op: '+', a: p[0], b: p[1], n: p[0] + p[1], say: 'Add in columns.', short: F(p[0]) + ' + ' + F(p[1]), why: F(p[0]) + ' + ' + F(p[1]) + ' = <b>' + F(p[0] + p[1]) + '</b>.' }; },
+    add: function (p) { p = p || pair(10000, 99999); return { kind: 'col', act: true, on: SHEET, op: '+', a: p[0], b: p[1], n: p[0] + p[1], say: 'Add in columns.', short: F(p[0]) + ' + ' + F(p[1]), why: F(p[0]) + ' + ' + F(p[1]) + ' = <b>' + F(p[0] + p[1]) + '</b>.' }; },
     big: function () { return I.add(pair(100000, 499999, 3)); },
     mixlen: function () { var a = R(100000, 899999), b; for (;;) { b = R(10000, 99999); if (a + b <= 999999 && carries(a, b) >= 2) break; } return I.add([a, b]); },
     est: function () { var p = pair(10000, 99999), r = function (x) { return Math.round(x / 1000) * 1000; }, e = r(p[0]) + r(p[1]), o = [e].concat(G4.near(e, 10000)).map(F);
@@ -35,7 +38,7 @@
       why: '46,825 is about 47,000. 38,597 is about 39,000. About <b>86,000</b>.', pay: 'Estimate first!' }, 'learn', PV.go);
   } });
   S.push({ id: 'review1', sec: 'warm', label: 'Warm-up', run: function (sc) {
-    PV.ask(sc, { kind: 'col', op: '+', a: 2648, b: 1375, n: 4023, say: 'Warm-up! Add in columns.', why: '2,648 + 1,375 = <b>4,023</b>.', pay: '4,023!' }, 'learn', PV.go);
+    PV.ask(sc, { kind: 'col', on: SHEET, op: '+', a: 2648, b: 1375, n: 4023, say: 'Warm-up! Add in columns.', why: '2,648 + 1,375 = <b>4,023</b>.', pay: '4,023!' }, 'learn', PV.go);
   } });
   S.push({ id: 'review2', sec: 'warm', label: 'Warm-up', run: function (sc) {
     PV.ask(sc, { kind: 'pad', n: 39000, max: 7, say: 'Warm-up! Round to the nearest thousand.', show: B('38,597'), why: 'The hundreds digit is 5: round up. <b>39,000</b>.', pay: '39,000!' }, 'learn', PV.go);
@@ -64,7 +67,7 @@
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Round each number first.', true]; PV.ask(sc, I.est(), 'learn', PV.go); } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Carry 1 whenever a place makes 10 or more.', true]; PV.ask(sc, I.mixlen(), 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
-  var ACC = [[46825, 38597, 'Main St + Park Heights'], [29764, 53488, 'Reisterstown + Old Court'], [85422, 83252, 'All four shops'], [60408, 39592, 'Pikesville + Owings Mills'], [12345, 20321, 'The online shop']], ai = 0;
+  var ACC = [[46825, 38597, 'Main St + Park Heights'], [29764, 53488, 'Reisterstown + Old Court'], [60408, 39592, 'Main St: Sunday + Monday'], [12345, 20321, 'Old Court: Sunday + Monday'], [85422, 83252, 'All four shops']], ai = 0;
   S.push({ id: 'big', sec: 'build', label: 'The account sheet', run: function bigRun(sc) {
     var o = ACC[ai]; window.__big = { ask: true }; STAGE.item();
     var it = I.add([o[0], o[1]]); it.say = 'Add: ' + o[2] + '.'; it.pay = '$' + F(o[0] + o[1]) + '!';
@@ -89,5 +92,7 @@
   } });
   G4.checkScreen(S, checkSet, box);
   G4.done(S, { say: 'Line up the ones, carry the <em>tens</em>!', pic: PIC.scene, alt: PIC.alt, title: 'The account sheet', home: 'Add the miles of two long trips on a map, in columns.' }, box);
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [[PIC.scene, PIC.alt]], id: 'g4-add5', skill: 'I can add big numbers in columns.', builds: 'Adding in columns to 10,000, and rounding big numbers', grower: { label: 'Sales added', slots: 40 }, screens: S }); });
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ scene: { pic: PIC.scene, alt: PIC.alt,
+    grows: { pieces: ['/pics/kabc-pic-bun.webp'], size: 3.6, n: 12, at: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].map(function (i) { return [57.5 + (i % 6) * 3.3, i < 6 ? 90 : 95.5, 0]; }) } },   /* rolls on the bare table under the newspaper */
+    shufPicks: true, photos: [[PIC.scene, PIC.alt]], id: 'g4-add5', skill: 'I can add big numbers in columns.', builds: 'Adding in columns to 10,000, and rounding big numbers', grower: { label: 'Sales added', slots: 40 }, screens: S }); });
 })();

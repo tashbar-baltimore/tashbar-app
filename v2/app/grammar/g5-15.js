@@ -26,7 +26,7 @@ var HQ = 'How do you make it plural?', HQO = ['Change f to v and add -es.', 'Add
 var MP = 'Make it more than one. Build it.';
 var S = function (t) { return '<p class="spsent">' + t + '</p>'; };
 GRU({
-  id: 'gr-g5-15', code: 'GRAM.L05.12', shufPicks: true,
+  id: 'gr-g5-15', code: 'GRAM.L05.12', shufPicks: true, scene: true,
   skill: 'I can spell plural nouns.',
   builds: 'Level 5, Lesson 12: common and proper nouns',
   game: { game: 'switch-yard', skill: 'GRAM.L05.12' },
