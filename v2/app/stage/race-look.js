@@ -85,7 +85,7 @@ export function look(o = {}) {
       if (o.peakModels) { place(peakS, mS, 40); place(peak, mG, 40); }
       /* clouds, high */
       const cl = []; for (let k = 0; k < 26; k++) { const s = rnd(k + 40) * (C.len + 400), a = C.at(clamp(s, 0, C.len - 1)), off = (rnd(k + 60) - 0.5) * 500; cl.push([a.x + off, a.y + 55 + rnd(k + 80) * 45, -s, rnd(k) * 6, 4 + rnd(k + 90) * 5]); }
-      cloudsMesh = place(cloud, cl, 26);
+      if (!o.skies) cloudsMesh = place(cloud, cl, 26);   /* Dot's skies have their own painted clouds */
       /* the destination: the village and the shul past the finish (the shul ignores the haze, so it shows from far away) */
       const end = C.len, ea = C.at(end - 1), hs = []; for (let k = 0; k < 14; k++) { const s = end - 380 + k * 30, sd = k % 2 ? 1 : -1, p = at(Math.min(s, end - 1), sd * (16 + rnd(k + 200) * 26)); hs.push([p[0], p[1] - 0.2, p[2], -C.at(Math.min(s, end - 1)).h + (sd > 0 ? -Math.PI / 2 : Math.PI / 2), 1.4]); }
       place(house, hs, 14);
