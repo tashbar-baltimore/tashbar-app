@@ -2241,7 +2241,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "f0cbd540d7"
+  "src": "8459acacd7"
  },
  "g3-math/frac3a": {
   "exceptions": [],
@@ -2331,7 +2331,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "5e28278185"
+  "src": "4c3585b1a8"
  },
  "g3-math/geo3": {
   "exceptions": [],
@@ -2353,7 +2353,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "f5ab6411fd"
+  "src": "cf3ca6acce"
  },
  "g3-math/meas3a": {
   "exceptions": [],
@@ -2623,7 +2623,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "3b50c1e020"
+  "src": "ba8845f7c9"
  },
  "g3-words/ws1": {
   "exceptions": [],
