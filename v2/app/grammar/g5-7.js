@@ -19,7 +19,7 @@
    Builds on: Level 5, Lesson 6: compound sentences. Engine: gr-unit.js.
    Story: Book B4, The Map in Zeidy's Attic (the library machine and the 1904 newspaper on film, the archive). */
 var T = GR.tap, B = GR.build, So = GR.sort, P = GR.pick, W = GR.who, F = GR.find;
-var NS = 'Tap where each new sentence starts.';
+var NS = 'Tap where sentences 2 and 3 start.';
 var FW = 'Put in the right fix.';
 var RO = 'What is it?', ROO = ['a run-on', 'one whole sentence', 'a fragment'];
 var FX = 'Which one fixes it?', WHY = 'What is wrong with it?', WO = ['It has two sentences and only a comma.', 'It has two sentences and no stop.', 'It has no subject.'];
@@ -79,7 +79,7 @@ GRU({
     P(RO, '<b>The light was bright, we shaded our eyes.</b>', ROO, 0, 'Two whole sentences with only a comma: a <b>run-on</b>.'),
     F('Tap every run-on.', ['The bus was late we waited', 'The bus was late. We waited', 'It rained, we stayed inside', 'It rained, and we stayed inside', 'Zeidy laughed we laughed too'], ['The bus was late we waited', 'It rained, we stayed inside', 'Zeidy laughed we laughed too'], 'Run-ons: <b>late we</b> (no stop), <b>rained, we</b> (only a comma), <b>laughed we</b> (no stop).'),
     P(RO, '<b>Yehuda wound the film and found the page.</b>', ROO, 1, 'One subject, two verbs: <b>one whole sentence</b>.'),
-    So('Sort: what is it?', ROO, [['The lamp was dim we read slowly.', 0], ['The lamp was dim, so we read slowly.', 1], ['After the lamp went dim.', 2]], 'Run-on: <b>The lamp was dim we read slowly</b> (no stop). Whole: joined with a comma and <b>so</b>. Fragment: <b>After the lamp went dim</b> (then what?).', { hint: 'Two sentences with no right stop? A piece? Or one whole?' }),
+    So('Sort: what is it?', ROO, [['The lamp was dim we read slowly.', 0], ['The lamp was dim, but we read on.', 1], ['After the lamp went dim.', 2]], 'Run-on: <b>The lamp was dim we read slowly</b> (no stop). Whole: joined with a comma and <b>but</b>. Fragment: <b>After the lamp went dim</b> (then what?).', { hint: 'Two sentences with no right stop? A piece? Or one whole?' }),
     So('Sort: what is it?', ROO, [['Avrumi read the page and smiled.', 1], ['The ink was faded, we could not read it.', 0], ['Because the page was torn.', 2]], 'Whole: <b>Avrumi read the page and smiled</b> (one subject, two verbs). Run-on: only a comma between two sentences. Fragment: <b>Because the page was torn</b>.', { hint: 'Two sentences with no right stop? A piece? Or one whole?' })
   ],
   L2: [
@@ -92,7 +92,7 @@ GRU({
     P(FX, '<b>The key was gold it was tiny.</b>', ['The key was gold, and it was tiny.', 'The key was gold, it was tiny.', 'The key was gold and, it was tiny.'], 0, 'A comma, then a joining word: <b>gold, and it was tiny.</b>'),
     T('The trunk was heavy we pushed it a hinge creaked.', ['we', 'a'], NS, 'The trunk was heavy. <b>We</b> pushed it. <b>A</b> hinge creaked. Each new sentence needs a period before it and a capital.', { mark: 'find', hint: 'Find each new subject: who or what did something?' }),
     P(FW, '<b>The page was torn ___ Zeidy fixed it.</b>', [', but', ',', 'but,'], 0, 'Torn, yet fixed: a comma, then <b>but</b>. A comma alone is a run-on.', { hint: 'A comma alone cannot join two sentences.' }),
-    P(FW, '<b>The film was dark ___ we turned up the light.</b>', ['so,', ', so', 'so'], 1, 'A comma, then <b>so</b>: <b>The film was dark, so we turned up the light.</b>', { hint: 'Where does the comma go: before or after the joining word?' })
+    P(FW, '<b>The film was dark ___ we could still read it.</b>', ['but,', ', but', 'but'], 1, 'Dark, yet we could read it: a comma, then <b>but</b>. <b>The film was dark, but we could still read it.</b>', { hint: 'Where does the comma go: before or after the joining word?' })
   ],
   L3: [
     B('The film was old. Its words were faint.', 'Fix it with a period.', 'End the first sentence: <b>old.</b> Then <b>Its</b>.', ['and'], { show: sp('The film was old its words were faint.') }),

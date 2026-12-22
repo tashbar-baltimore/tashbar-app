@@ -70,9 +70,9 @@ GRU({
     B('Avrumi said that they were lost.', NOQ, 'Not his exact words: no marks.', [], { show: S('Avrumi said, “We are lost.”') }),
     P(RIGHTW, '', ['“Where is my cap?” asked Tzvi Hirsch.', '“Where is my cap,” asked Tzvi Hirsch.', '“Where is my cap”? asked Tzvi Hirsch.'], 0, 'A question keeps its ? inside.'),
     P(NEEDQ, '', ['Dovid said, Good dog!', 'Dovid patted the good dog.', 'Dovid said that Scout was good.'], 0, 'His exact words: <b>Dovid said, “Good dog!”</b>'),
-    P(PM, S('“We are lost___” said Avrumi.'), [',', '.', '!'], 0, 'His words first, then said: a comma inside the marks. <b>“We are lost,” said Avrumi.</b>', { hint: 'His words come first. Is it the end of the sentence?' }),
+    P(PM, S('“The trail is wet___” said Avrumi.'), [',', '.', '?'], 0, 'His words first, then said: a comma inside the marks. <b>“The trail is wet,” said Avrumi.</b>', { hint: 'His words come first. Is it the end of the sentence?' }),
     P(PM, S('“Is that a drone___” asked Dovid.'), ['.', '?', ','], 1, 'He asks: the <b>?</b> goes inside the marks.', { hint: 'Is he telling or asking?' }),
-    T('“Stay on this trail,” said the ranger.', ['Stay', 'on', 'this', 'trail'], 'Tap the words the ranger said.', 'His exact words: <b>“Stay on this trail.”</b> <b>Said the ranger</b> is outside the marks.', { mark: 'find', hint: 'Only the words inside the marks.' })
+    T('The ranger said, Stay on this trail.', ['Stay', 'on', 'this', 'trail'], 'Tap the words the ranger said.', 'His exact words: <b>“Stay on this trail.”</b> <b>The ranger said</b> is not his words.', { mark: 'find', hint: 'Only the words inside the marks.' })
   ],
   L3: [
     P(SETOUT, S('Dovid said, “Look!” Yehuda asked, “What is it?”'), ['before Yehuda', 'before Look', 'before What'], 0, 'A new speaker: a new line.'),

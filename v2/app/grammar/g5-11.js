@@ -92,7 +92,7 @@ GRU({
     P(FX, '<b>If the fog comes back.</b>', ['If the fog comes back.', 'If the fog comes back, we will ring the bell.', 'If the fog comes back. We will ring the bell then.'], 1, 'Join it to a whole sentence: <b>If the fog comes back, we will ring the bell.</b>'),
     So('Sort: how do you fix it?', HB, [['Rowed out to the boat.', 0], ['The tide rose the dock got wet.', 1], ['The gulls sat on the rail.', 2]], 'Add who: <b>Rowed out to the boat</b>. A period: <b>The tide rose. The dock got wet.</b> Leave it: <b>The gulls sat on the rail.</b> is whole.', { hint: 'A part missing? Two sentences? Or is it whole?' }),
     B('The gulls cried. Our boat turned.', 'Fix it with a period.', 'End the first sentence: <b>cried. Our boat turned.</b>', [','], { show: sp('The gulls cried our boat turned.') }),
-    B('Reb Shimon climbed the iron stairs.', 'Add who: Reb Shimon. Build it.', 'Who climbed? <b>Reb Shimon climbed the iron stairs.</b>', ['because'], { show: sp('Climbed the iron stairs.') })
+    B('Captain Turner tied the rope.', 'Add who: Captain Turner. Build it.', 'Who tied it? <b>Captain Turner tied the rope.</b>', ['because'], { show: sp('Tied the rope.') })
   ],
   L3: [
     B('Reb Shimon climbed the iron stairs.', 'Add a subject. Build it.', 'Who climbed? <b>Reb Shimon</b>.', ['and'], { show: sp('Climbed the iron stairs.') }),

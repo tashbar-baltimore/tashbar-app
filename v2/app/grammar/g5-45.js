@@ -107,7 +107,7 @@ GRU({
     P(FIXQ, fixit('a key for zeidy'), ['A Key for Zeidy', 'A key for Zeidy', 'A Key for zeidy'], 0, 'A title: <b>A Key for Zeidy</b>.'),
     P(WRL, '', ['Zeidy smiled and said,<br>“This map was mine.”', 'Zeidy smiled and said,<br>“this map was mine.”', 'Zeidy smiled and said<br>“This map was mine.”'], 0, 'A comma before the marks, a capital inside.'),
     P('Which line comes next?', S('Up in the attic, quiet and cold,'), ['We found a map, wrinkled and old.', 'we found a map, wrinkled and old.', 'We found a map, wrinkled and old'], 0, 'A capital on the line, a period at the end.'),
-    P(END, S('The candle burned, small and bright___<br>We read the map by its light.'), ['?', ',', '.'], 1, 'The sentence goes on to the next line: a comma.'),
+    P(END, S('We lit the candle, small and bright___<br>And read the map by its light.'), ['?', ',', '.'], 1, 'The sentence goes on to the next line: a comma.'),
     T('a map of the bay', ['a', 'map', 'bay'], CAP3, 'The first word, the big word and the last word: <b>A Map of the Bay</b>.', { mark: 'find' })
   ],
   done: { say: 'I can punctuate a poem!', pic: '/pics/core-c45-b4-ch6-tape.webp', alt: 'Taping the key back under the box in the attic',

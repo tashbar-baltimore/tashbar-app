@@ -30,7 +30,7 @@ GRU({
     lines: ['<b>The fog came in at night.</b>', '<b>The fog at night.</b>', 'One is whole. One is a piece.'] },
   hookb: P('Which one is a whole sentence?', '', ['The thick fog out on the bay.', 'The fog came in at night.', 'Came in at night from the bay.'], 1, '<b>The fog came in at night.</b> It says what (the fog) and what it did (came in).', { pay: 'It is whole!' }),
   warm: [
-    P('What kind of sentence is it?', '<b>Hold the rail tight ___</b>', ['a question', 'a command', 'a statement'], 1, 'It tells someone to do something. It is a <b>command</b>.'),
+    P('What kind of sentence is it?', '<b>Hold the rail tight.</b>', ['a question', 'a command', 'a statement'], 1, 'It tells someone to do something. It is a <b>command</b>.', { noGap: true }),
     P('Dovid shouts it. Which end mark?', '<b>Watch out for the rocks ___</b>', ['.', '?', '!'], 2, 'A shouted command shows strong feeling. It ends with <b>!</b>')
   ],
   teach: [
