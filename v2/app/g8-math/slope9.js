@@ -36,7 +36,7 @@
   /* ON THE MOUNTAIN (S1-FIX 2026-12-22, check S1): a 0-10 grid lies on the mountain in the picture; the cable runs between two stations.
      He finds the slope by moving the car: tap where the car is after 1 across (the rise for a run of 1 IS the slope), or after k across
      when the slope is given. The car he places is the piece; every first-try right answer adds a car on the real cable. */
-  var BOX = [13, 6, 43, 66];   /* the picture is 2:1, so 30% wide = 60% high: square cells */
+  var BOX = [4, 3, 51, 97];   /* the picture is 2:1, so 47% wide = 94% high: square cells, the left half of the picture (the real cable stays free on the right) */
   var onHill = function (o) { return { kind: 'plot', box: BOX, min: 0, max: 10, pin: PIC.car, pinSize: 1.7, pts: o.pts, path: o.path, at: o.at, say: o.say, show: o.show || '', n: pt(o.at[0], o.at[1]), short: o.short, why: o.why, pay: o.pay }; };
   var I = {
     /* the cable is drawn from A to B: tap where the car is 1 across from A (reading rise for a run of 1) */
