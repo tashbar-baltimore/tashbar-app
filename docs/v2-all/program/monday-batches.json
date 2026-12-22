@@ -370,10 +370,10 @@
   "due": "2026-12-27"
  },
  {
-  "id": "M8-VERIFY-S1-FIX",
+  "id": "M8-FIX-S1-FIX",
   "sn": "Math",
   "g": "8",
-  "m": "VERIFY (checks)",
+  "m": "FIX",
   "n": 2,
   "ids": [
    "g8-math/exp9",
@@ -381,7 +381,7 @@
   ],
   "owner": "S1-FIX",
   "rev": "WS6",
-  "due": "2026-12-26"
+  "due": "2026-12-25"
  },
  {
   "id": "M8-VERIFY-L68-REST",
