@@ -93,7 +93,7 @@ RDR(Object.assign({ code: 'RDG.RR0022.L08', game: { game: 'word-tower', skill: '
      "mark": "The table is empty."
     },
     {
-     "say": "Later, watch for a line that makes someone stop and choose what to do. That line leads to a decision."
+     "say": "Later, watch for a line that makes someone stop and choose what to do. That line makes the characters choose what to do."
     }
    ],
    "fill": {
