@@ -27,6 +27,7 @@ GRU({
   builds: 'Level 6, Lesson 1: subjects and predicates',
   game: { game: 'switch-yard', skill: 'GRAM.L06.06' },
   alt: {
+    'Ezra sold Akiva a coat.': ['Akiva sold Ezra a coat.'], 'Yisroel sent Zeidy a letter.': ['Zeidy sent Yisroel a letter.'], 'Yisroel handed Rabbi Rosen the list.': ['Rabbi Rosen handed Yisroel the list.'],
     'Ezra gave Akiva a coat.': ['Ezra gave a coat to Akiva.'],   /* the oops fix: both fixes are right */
     'Akiva sold Menachem a hat.': ['Akiva sold Menachem a coat.', 'Menachem sold Akiva a hat.', 'Menachem sold Akiva a coat.'] },   /* his own line */
   photos: [['/pics/lang-mech7-coat-rack.webp', 'A boy holds up a warm coat from the rack'], ['/pics/lang-mech7-chesed-sale.webp', 'Boys set out blankets, scarves and rugelach at the chesed sale']],

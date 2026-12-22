@@ -68,7 +68,7 @@ GRU({
     P(MEAN, S('We\'re ready.'), ['We are ready.', 'We were ready.', 'Our ready.'], 0, '<b>we\'re</b> = we are.'),
     B('We can\'t go out.', 'Use a short form for cannot. Build it.', 'cannot: <b>can\'t</b>', ['cant'], { show: S('We cannot go out.') }),
     P(FIT, S('The bird flapped ___ wings.'), ['its', 'it\'s', 'it'], 0, 'The bird owns them: <b>its</b>.'),
-    B('It\'s time for Maariv.', 'Use a short form for It is. Build it.', 'It is: <b>It\'s</b>', ['Its'], { show: S('It is time for Maariv.') }),
+    B('It\'s time for Maariv.', 'Use a short form for It is. Build it.', 'It is: <b>It\'s</b>', ['its'], { show: S('It is time for Maariv.') }),
     F(FW, ['The cat licked it\'s paw.', 'The cat licked its paw.', 'It\'s a cold night.', 'The dog wagged it\'s tail.'], ['The cat licked it\'s paw.', 'The dog wagged it\'s tail.'], 'The cat and the dog own them: <b>its</b>, with no \'.')
   ],
   L3: [
@@ -83,10 +83,10 @@ GRU({
     lines: ['<b>The sled day notice is missing marks:</b>', 'The boys sleds are by the door. Its a sled day! We have twenty one sleds. Rabbi Gold our rebbe will come. Dont forget your mittens.'],
     steps: [
       B('The boys\' sleds are by the door.', MANY, 'Many boys: <b>boys\'</b>', ['boy\'s'], { from: 'The boys sleds are by the door.', to: 'The boys\' sleds are by the door.' }),
-      B('It\'s a sled day!', 'It is a sled day. Fix it.', 'It is: <b>It\'s</b>', ['Its'], { from: 'Its a sled day!', to: 'It\'s a sled day!' }),
+      B('It\'s a sled day!', 'It is a sled day. Fix it.', 'It is: <b>It\'s</b>', ['its'], { from: 'Its a sled day!', to: 'It\'s a sled day!' }),
       P(RIGHTW, '', ['We have twenty-one sleds.', 'We have twenty one sleds.', 'We have twenty-one-sleds.'], 0, 'A number word: <b>twenty-one</b>.', { from: 'We have twenty one sleds.', to: 'We have twenty-one sleds.' }),
       P(RIGHTW, '', ['Rabbi Gold (our rebbe) will come.', 'Rabbi Gold (our rebbe will come.)', 'Rabbi (Gold our rebbe) will come.'], 0, 'Extra facts: <b>(our rebbe)</b>.', { from: 'Rabbi Gold our rebbe will come.', to: 'Rabbi Gold (our rebbe) will come.' }),
-      B('Don\'t forget your mittens.', 'Do not forget. Fix it.', 'do not: <b>don\'t</b>', ['Dont'], { from: 'Dont forget your mittens.', to: 'Don\'t forget your mittens.' })
+      B('Don\'t forget your mittens.', 'Do not forget. Fix it.', 'do not: <b>don\'t</b>', ['dont'], { from: 'Dont forget your mittens.', to: 'Don\'t forget your mittens.' })
     ] },
   oops: { who: 'Yehuda', say: 'Yehuda wrote this. What went wrong?', wrote: 'Yehuda wrote: <b>The dog wagged it\'s tail.</b>',
     opts: ['It\'s means it is. The dog owns it: its.', 'Tail needs a capital letter.', 'Nothing is wrong with it.'], right: 0,
@@ -106,7 +106,7 @@ GRU({
     T('Zeidy is seventy two.', ['seventy', 'two'], HY, 'A number word from 21 to 99: <b>seventy-two</b>.'),
     So(MKSAY, MKS, [['Avi (age twelve) won the game.', 2], ['The snow fell\u2014and fell.', 1], ['eighty-one', 0]], MKWHY),
     B('The children\'s coats are dry.', 'The children own the coats. Build it.', 'Children has no s at the end: <b>children\'s</b>', ['childrens'], { show: S('the coats of the children') }),
-    B('It\'s time to go.', 'It is time. Fix it.', 'It is: <b>It\'s</b>', ['Its'], { show: S('Its time to go.') }),
+    B('It\'s time to go.', 'It is time. Fix it.', 'It is: <b>It\'s</b>', ['its'], { show: S('Its time to go.') }),
     F(FW, ['The sled lost it\'s rope.', 'The sled lost its rope.', 'It\'s a long hill.', 'The hill lost it\'s snow.'], ['The sled lost it\'s rope.', 'The hill lost it\'s snow.'], 'The sled and the hill own them: <b>its</b>, with no \'.'),
     P(MANYO, '', ['the rebbes\' room', 'the rebbe\'s room', 'the rebbes room'], 0, 'Many rebbes: <b>rebbes\'</b>.'),
     P(MEAN, S('They\'re here.'), ['They are here.', 'They were here.', 'Their here.'], 0, '<b>they\'re</b> = they are.')

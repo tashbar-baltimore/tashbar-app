@@ -70,7 +70,7 @@ GRU({
     T('The bus was late we waited in the snow.', ['late'], SEMI, 'Two whole sentences: <b>The bus was late;</b> we waited in the snow.'),
     T('The shul was warm we stayed inside.', ['warm'], SEMI, 'Two whole sentences: <b>The shul was warm;</b> we stayed inside.'),
     F(FW, ['Avi ran; to the bus.', 'Avi ran; he was late.', 'The bus came; Avi ran.', 'Dov sang; and clapped.'], ['Avi ran; to the bus.', 'Dov sang; and clapped.'], '<b>to the bus</b> and <b>and clapped</b> are not whole sentences: no semicolon.'),
-    B('The snow fell, and we stayed home.', 'Say it with and. Build it.', 'With and: a comma before <b>and</b>.', [], { show: S('The snow fell; we stayed home.') })
+    B('The snow fell, and we stayed home.', 'Say it with and. Keep the order. Build it.', 'With and: a comma before <b>and</b>.', [], { show: S('The snow fell; we stayed home.') })
   ],
   L2: [
     T('We packed three things hats, mittens, and scarves.', ['things'], COLT, 'A whole sentence first: <b>We packed three things:</b>'),
@@ -117,7 +117,7 @@ GRU({
     F(FW, ['We bought: rolls and fish.', 'We bought two things: rolls and fish.', 'We bought rolls and fish.', 'We need: soap and towels.'], ['We bought: rolls and fish.', 'We need: soap and towels.'], 'No colon right after <b>bought</b> or <b>need</b>.'),
     T('The snow stopped we went sledding.', ['stopped'], SEMI, 'Two whole sentences: <b>The snow stopped;</b> we went sledding.'),
     P('Which mark ends the greeting?', S('A letter to a store: <b>Dear Mr. Katz</b>'), OO, 1, 'A letter to a store: a colon. <b>Dear Mr. Katz:</b>'),
-    B('The wind blew, and the door slammed.', 'Say it with and. Build it.', 'With and: a comma before <b>and</b>.', [], { show: S('The wind blew; the door slammed.') }),
+    B('The wind blew, and the door slammed.', 'Say it with and. Keep the order. Build it.', 'With and: a comma before <b>and</b>.', [], { show: S('The wind blew; the door slammed.') }),
     F('Tap every sentence that needs a semicolon.', ['Dov sang Ezra clapped.', 'Dov sang and clapped.', 'Dov and Ezra sang.', 'The tea was hot Avi sipped it slowly.'], ['Dov sang Ezra clapped.', 'The tea was hot Avi sipped it slowly.'], 'Two whole sentences with no and: a semicolon. <b>Dov sang; Ezra clapped.</b>'),
     T('Pack three things a coat, a hat, and boots.', ['things'], COLT, 'A whole sentence, then a list: <b>Pack three things:</b>'),
     F(FW, ['The cocoa was hot; and sweet.', 'The cocoa was hot; we sipped it.', 'The cocoa was hot and sweet.', 'The tea was warm; and good.'], ['The cocoa was hot; and sweet.', 'The tea was warm; and good.'], '<b>and sweet</b> and <b>and good</b> are not whole sentences: no semicolon.'),

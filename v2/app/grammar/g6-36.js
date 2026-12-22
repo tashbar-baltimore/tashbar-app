@@ -28,7 +28,7 @@ GRU({
   builds: 'Level 6, Lesson 35: capitalization',
   game: { game: 'case', skill: 'MECH.L06.02' },
   notRight: { 'We ran out when the bell rang.': 'the ask says: Keep When first', 'We will clean up after the sale ends.': 'the ask is to put the comma in; this order has none', 'We played ball after the snow melted.': 'the ask is to put the comma in; this order has none' },
-  alt: { 'Dov, please close the door.': ['Please close the door, Dov.'], 'Come and see the snow, Ezra.': ['Ezra, come and see the snow.'],
+  alt: { 'Thank you, Rabbi Gold.': ['Rabbi Gold, thank you.'], 'Thank you for the soup, Zeidy.': ['Zeidy, thank you for the soup.'], 'Dov, please close the door.': ['Please close the door, Dov.'], 'Come and see the snow, Ezra.': ['Ezra, come and see the snow.'],
     'Yehuda, please pass the salt.': ['Please pass the salt, Yehuda.'], 'Ezra, please bring a broom.': ['Please bring a broom, Ezra.'],
     'Dov swept, and Ezra mopped the floor.': ['Ezra mopped the floor, and Dov swept.', 'Ezra swept, and Dov mopped the floor.', 'Dov mopped the floor, and Ezra swept.'],
     'The cakes sold out, and the cookies did too.': ['The cookies sold out, and the cakes did too.'] },
