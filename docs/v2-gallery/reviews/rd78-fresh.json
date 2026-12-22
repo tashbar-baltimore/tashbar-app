@@ -1,0 +1,321 @@
+{
+ "batch": "RD-78 fresh review (Reading Grades 7-8)",
+ "reviewer": "REV-RD78, session_016N866w1UakZ7PjeXrUbgpR (built none of reading)",
+ "date": "2026-12-22",
+ "kind": "fresh independent review, 13 points of STANDARD.md, every answer worked from the text on screen, two-right test on every item",
+ "how": "Read every story paragraph and every item of r7-1..r7-5 and r8-1..r8-5 at the commits named in files_at (lesson data in v2/app/reading/*.js on the shared maker grammar/gr-unit.js), worked each key from its paragraph, and checked teach highlights against gr-unit's tokenizer (plain and marks). Robot play is the owner's (play.json); this is the content review. HoS words rule applied: a line a weak reader cannot act on scores words 1.",
+ "summary": {
+  "pass": [
+   "reading/r7-4",
+   "reading/r8-3",
+   "reading/r8-4"
+  ],
+  "fix_first": [
+   "reading/r7-1",
+   "reading/r7-2",
+   "reading/r7-3",
+   "reading/r7-5",
+   "reading/r8-1",
+   "reading/r8-2",
+   "reading/r8-5"
+  ],
+  "owner": "RD-BUILD-78 (session_018i8rBwhE34cMn3CJDcfZoX)",
+  "re_review": "after the MUSTs: a narrow re-review of the changed lines by a seat that did not make them"
+ },
+ "lessons": {
+  "reading/r7-1": {
+   "verdict": "Fix first",
+   "files_at": "c7078d14c",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 1
+   },
+   "wrong_answers": [],
+   "must": [
+    "L1 item 5: 'Tap the port word. Then tap which way.' A weak reader cannot tell what 'which way' asks for. Say: 'Tap transport. Then tap the word that tells where.'"
+   ],
+   "should": [
+    "L1 'Which part of transport means carry?' offers 'sport', which is not a part of transport. Use 'trans' and a part of another word (ex) as the two wrong choices.",
+    "The check repeats the Together item 'What does portable mean?' on the same paragraph CH[2] with the same answer."
+   ],
+   "notes": [
+    "Every answer checked against its paragraph: porter, portable, transport, imported (came in on a ship), export, import all right; port-as-letters cards (portion, sport, portrait, important) right.",
+    "Teach highlights land on the intended words (porter; transport/across; portion/sport)."
+   ]
+  },
+  "reading/r7-2": {
+   "verdict": "Fix first",
+   "files_at": "cd862e333",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 1
+   },
+   "wrong_answers": [],
+   "must": [
+    "hookb: 'Who does not want to help?' but the choices are actions, not people. Say: 'Which one shows he does not want to help?'"
+   ],
+   "should": [
+    "L2: 'What did he check? Tap 2 words.' keys 'no sefer'; the thing he checked is that no sefer was upside down. Key 'upside down' (Tap 2 words) reads better.",
+    "teach 2 highlight [5,6] lands on 'his great' (the plain tokenizer splits great-zeidy's), so 'zeidy's' is not lit: use [5,6,7]."
+   ],
+   "notes": [
+    "Every start/cause/end card is pinned to one paragraph; the 'it never happens' card (threw the Chumash) is truly absent. Change is inside him (careless to careful), the oops (boxes got lighter) is not in the story. All keys right."
+   ]
+  },
+  "reading/r7-3": {
+   "verdict": "Fix first",
+   "files_at": "440cfd181",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 1
+   },
+   "wrong_answers": [],
+   "must": [
+    "L2 Who's right: 'Why does Avi say this time?' needs the quoted words marked: 'Why does Avi say \"this time\"?'"
+   ],
+   "should": [],
+   "notes": [
+    "Every 'who says it' pick is pinned to one play line; 'said aloud or what he does' sorts all right (brackets = done). Teach highlights with marks land right (name, brackets, words after)."
+   ]
+  },
+  "reading/r7-4": {
+   "verdict": "Pass",
+   "files_at": "4d77310bb",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 3
+   },
+   "wrong_answers": [],
+   "must": [],
+   "should": [
+    "'colours' (L3 'Add more small details about colours.' and check 'Add the colours of all the things.'): the app spells it 'colors'.",
+    "Pictures: the hook and big moment show a closed sefer for a story about rain on opening day; a tent or rain picture from the library would match (pictures 3).",
+    "The chapter is easy for Grade 7 (short plain paragraphs); fine under the 40-word block rule, but the summary choices could be closer to each other."
+   ],
+   "notes": [
+    "Big point / detail cards all right (a big point changes what happens next); every 'best summary' has all big points, the others miss one or list details; 'which big point is missing' right."
+   ]
+  },
+  "reading/r7-5": {
+   "verdict": "Fix first",
+   "files_at": "4d77310bb",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 2
+   },
+   "wrong_answers": [],
+   "must": [
+    "Two why lines say what the story does not: L3 'He reached into his coat for rolls' and big step 5 'he reached into his coat to pay for rolls'. In the story he reaches into his coat on Monday morning, for the key (CH[0]). Say: 'He stopped at the bakery for rolls, and the key was found by the bakery: it may have fallen out when he paid.'",
+    "Check Who's right: one of the three friends is named Yehuda, in a question about Yehuda ('How did Yehuda think of the bakery?'). Use another cast name for that choice."
+   ],
+   "should": [
+    "L3 sort: 'Why did Yehuda bring his notebook?' is put in 'I must think', but no clue in the story answers it (the open-question kind the lesson teaches later). Use a card the clues answer.",
+    "L1 and check builds use 'the' as the decoy tile while 'the' is also a needed word."
+   ],
+   "notes": [
+    "Question words to answers all right (Who person, Where place, When time, Why reason, How way); 'right there' cards are each in one line; 'What color was the key?' correctly 'no answer at all'."
+   ]
+  },
+  "reading/r8-1": {
+   "verdict": "Fix first",
+   "files_at": "07ffb9d11",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 1
+   },
+   "wrong_answers": [],
+   "must": [
+    "L2 item 6: 'Tap the word: Rav Nasan gave his place.' does not say which word to find. Say: 'Which word shows he gave his place? Tap it.'"
+   ],
+   "should": [
+    "Pictures: a closed sefer stands in for the map of the four routes (order R78-2, noted in the file) (pictures 3)."
+   ],
+   "notes": [
+    "History matches the source the file names (Sefer HaKabbalah: Bari; Ibn Rumahis; R. Shemaryahu Alexandria, R. Chushiel Kairouan, R. Moshe Cordoba; Rav Nasan gives his place). Topic/theme and bad/good-from-it sorts all right. Kodesh/history: rebbe review once live, as the file says."
+   ]
+  },
+  "reading/r8-2": {
+   "verdict": "Fix first",
+   "files_at": "773c15db3",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 3,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 1
+   },
+   "wrong_answers": [],
+   "must": [
+    "'What does that point to in the quote?' (L2) and 'What does that point to?' (check): the word 'that' needs marking. Say: 'In the quote, what does the word \"that\" mean?'"
+   ],
+   "should": [
+    "The quote is never placed in the story: CH[3] ends with the king angry, CH[4] starts 'The king was quiet.' Add his answer between them (as a pick panel with the quote, or a paragraph without quote marks: 'Don Yitzchak answered that what he gave to tzedakah was truly his; the king could take the rest any day.'). Then 'Who said these words?' is read, not guessed (teach 3).",
+    "Check 'How did the quote come true?' right choice 'His gold stayed, but tzedakah went with him.': 'stayed in Spain' says it plainly."
+   ],
+   "notes": [
+    "Every key right against the text and the quote; can-be-taken / truly-his sorts right; 1492, Tisha b'Av right. Kodesh/history: rebbe review once live."
+   ]
+  },
+  "reading/r8-3": {
+   "verdict": "Pass",
+   "files_at": "88ec20058",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 3
+   },
+   "wrong_answers": [],
+   "must": [],
+   "should": [
+    "L3 sort card 'Yosef hid bread in the cart.' is not what happened (he hid the Gemara under the bread). It still belongs in 'made up', but a card should not say a false thing: 'Yosef hid the Gemara under the bread.'",
+    "The history box names only Queen Isabella, yet the check sort counts 'The king ordered Jews out.' as real 'in the box'. Write 'King Ferdinand and Queen Isabella ordered ...' in the box."
+   ],
+   "notes": [
+    "Real / made-up sorts right against the box; 'Some Jews sang on the road' correctly 'the history book does not say'; setting taps right; marks-tokenizer keeps made-up as one word, so teach highlights land right."
+   ]
+  },
+  "reading/r8-4": {
+   "verdict": "Pass",
+   "files_at": "d6bdb37ab",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "must": [],
+   "should": [
+    "Check 'What does a story show?' repeats the L1 item word for word."
+   ],
+   "notes": [
+    "Facts right (klaf from a kosher animal; quill and ink; letters may not touch; 304,805 letters; a missing or broken letter makes it unusable until fixed; about a year). Nonfiction-only / story-only / both sorts all right against both texts."
+   ]
+  },
+  "reading/r8-5": {
+   "verdict": "Fix first",
+   "files_at": "eb91943cb",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 3,
+    "mixed": 4,
+    "check": 1,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 4
+   },
+   "wrong_answers": [
+    "check: 'It must be written in order.' keyed 'could be right' though not in the passage (the lesson's own cross-out rule makes it 'surely wrong')."
+   ],
+   "must": [
+    "Check sort, card 'It must be written in order.' is keyed 'could be right', but the passage never says it, and the lesson's own rule is that a choice not in the text is surely wrong. The L3 Who's right (Yehuda: 'A mezuzah is written in order.') uses the same outside fact. Fix: add it to the passage, e.g. CH[3] 'A mezuzah must be written in order, so a cracked letter cannot be fixed.' Then both are right."
+   ],
+   "should": [
+    "Pictures: a Sefer Torah stands in for a mezuzah story (the mezuzah photo shows the Divine Name, rightly left out) (pictures 3).",
+    "Halacha is simplified (a cracked letter in a mezuzah cannot be fixed because it must be written in order); rebbe review once live, as the file says."
+   ],
+   "notes": [
+    "Every other cross-out card checked against the passage: right. Read/read again/cross out/choose taught and done step by step in the big moment."
+   ]
+  }
+ }
+}

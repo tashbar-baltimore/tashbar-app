@@ -258,6 +258,36 @@
       ['pick', '', 'What does a good summary have?', ['The main points, in a few words.', 'Every small detail.', 'Only the last sentence.'], 'A summary: <b>the main points</b>.'],
       ['pick', 'They gave it all to the Gold family. Mr. Gold thanked them with a big smile.', 'How does the story end?', ['The boys give the money to the Golds.', 'The boys keep the money.', 'The rain never stops.'], 'They <b>give it all</b> to the Golds.']
     ] },
+    { id: 'R5-1', skill: 'RDG.L05.01', lesson: 'reading/r5-1', name: 'Match each part of a mashal', items: [
+      ['word', 'The king is Hashem. The blind guard is the body. The lame guard is the neshama.', 'The lame guard is like what? Tap it.', ['neshama'], 'The nimshal says: the lame guard is the <b>neshama</b>.'],
+      ['pick', 'The king is Hashem. The blind guard is the body.', 'Who is the king like?', ['Hashem', 'the body', 'the guard'], 'The nimshal says: the king is <b>Hashem</b>.'],
+      ['pick', '', 'The blind guard can walk but can not see. Who is he like?', ['the body', 'the king', 'the figs'], 'The body can walk, but needs the neshama to lead it: <b>the body</b>.'],
+      ['line', 'The king came back. He put the lame guard on the blind guard. He judged them together.', 'Tap the sentence that shows they act as one.', 'He put the lame guard on the blind guard.', 'Back on his shoulders: they did it <b>together</b>.'],
+      ['pick', 'A captain steers the ship. The sailors row it. The captain is the neshama. The sailors are the body.', 'Who are the sailors like?', ['the body', 'the neshama', 'the ship'], 'The nimshal says: the sailors are <b>the body</b>.'],
+      ['word', 'A captain steers the ship. The sailors row it. The captain is the neshama.', 'Who is like the neshama? Tap him.', ['captain'], 'The nimshal says: the <b>captain</b> is the neshama.'],
+      ['pick', '', 'What does a nimshal tell you?', ['who is like who', 'how long the story is', 'the name of the writer'], 'A nimshal tells <b>who is like who</b>.'],
+      ['pick', '', 'After you match each part, what do you ask?', ['Why are they alike?', 'How many words are there?', 'Who drew the picture?'], 'Ask: <b>why are they alike?</b>']
+    ] },
+    { id: 'R5-2', skill: 'RDG.L05.02', lesson: 'reading/r5-2', name: 'The halacha that solves it', items: [
+      ['word', 'On Shabbos, a person may not write, even a short note.', 'Tap what a person may not do on Shabbos.', ['write'], 'A person may not <b>write</b> on Shabbos.'],
+      ['pick', 'The note was in ink. Avrumi came Friday. Yehuda came on Shabbos.', 'Which halacha solves it?', ['No writing on Shabbos.', 'Wait after meat before milk.', 'Wash before eating bread.'], 'A note and Shabbos: <b>no writing on Shabbos</b>.'],
+      ['pick', 'Avrumi came Friday. Yehuda came on Shabbos. No one writes on Shabbos.', 'Who wrote the note?', ['Avrumi', 'Yehuda', 'no one'], 'Yehuda came on Shabbos, so <b>Avrumi</b> wrote it on Friday.'],
+      ['line', 'Chaim ate chicken ten minutes ago. Dov ate a bagel. After meat, a person waits before milk.', 'Tap the halacha that solves it.', 'After meat, a person waits before milk.', 'The halacha: <b>wait after meat before milk</b>. So Dov had the ice cream.'],
+      ['pick', 'Chaim ate chicken ten minutes ago. Dov ate a bagel.', 'Who could eat the ice cream?', ['Dov', 'Chaim', 'both boys'], 'Chaim must wait after meat: <b>Dov</b>.'],
+      ['word', 'A chalk picture is on the sidewalk. Dovi came on Shabbos. Eli came on Sunday.', 'Who could draw it? Tap him.', ['Eli'], 'No drawing on Shabbos, so <b>Eli</b> drew it on Sunday.'],
+      ['pick', 'The note was tied with a ___ of string.', 'Which word fits?', ['knot', 'not', 'note'], 'A tie in a string: <b>knot</b>.'],
+      ['pick', '', 'How do you solve a halacha mystery?', ['List clues, find the halacha, rule out.', 'Pick whoever came last.', 'Ask who owns the room.'], '<b>List the clues, find the halacha, rule out.</b>']
+    ] },
+    { id: 'R5-3', skill: 'RDG.L05.03', lesson: 'reading/r5-3', name: 'Cause and effect', items: [
+      ['word', 'Because his steps were buried, Reb Mendel could not get out.', 'Tap the clue word.', ['Because'], '<b>Because</b> links the cause to the effect.'],
+      ['line', 'A big snow fell. Reb Mendel could not get out. His steps were buried.', 'Why could he not get out? Tap the cause.', 'His steps were buried.', 'The cause: <b>his steps were buried</b>.'],
+      ['pick', 'The steps were clear, so Reb Mendel walked to shul.', 'What is the effect?', ['He walked to shul.', 'The steps were clear.', 'It snowed all night.'], 'What happened: <b>he walked to shul</b>.'],
+      ['pick', 'Reb Mendel came, so there were ten men, so Yossi said Kaddish.', 'What caused the minyan?', ['Reb Mendel came.', 'Yossi said Kaddish.', 'The sun went down.'], 'Follow it back: <b>Reb Mendel came</b>.'],
+      ['word', 'The milk was left out, so it went sour.', 'Tap the word that tells the effect.', ['sour'], 'The effect: it went <b>sour</b>.'],
+      ['line', 'Dovi studied each night. He knew every answer. He smiled at the test.', 'Tap the cause of knowing every answer.', 'Dovi studied each night.', 'The cause: <b>he studied each night</b>.'],
+      ['pick', '', 'Which is a clue word for a cause?', ['since', 'never', 'under'], '<b>Since</b> tells a cause, like because.'],
+      ['pick', '', 'How do you answer why, across a story?', ['Follow the chain of causes back.', 'Read only the title.', 'Count the people.'], '<b>Follow the chain of causes back.</b>']
+    ] },
     { id: 'R6-1', skill: 'RDG.L06.01', lesson: 'reading/r6-1', name: 'Clues to a new word', items: [
       ['word', 'Tzvi Hirsch kneaded the dough. He pressed it and folded it until it was smooth and soft.', 'Kneaded means pressed and folded. Tap a clue word.', ['pressed', 'folded'], 'He <b>pressed</b> and <b>folded</b> it: that is kneading.'],
       ['pick', 'Preheat the oven before you put in the challah.', 'What does preheat mean?', ['to heat it before', 'to heat it again and again', 'to not heat it'], 'Pre means before: <b>heat it before</b>.'],
