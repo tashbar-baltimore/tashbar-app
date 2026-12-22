@@ -125,33 +125,17 @@
   "due": "2026-12-26"
  },
  {
-  "id": "M3-CONNEC-L23-G3",
-  "sn": "Math",
-  "g": "3",
-  "m": "CONNECT GAME",
-  "n": 1,
-  "ids": [
-   "g3-math/meas3a"
-  ],
-  "owner": "L23-G3",
-  "rev": "COORD",
-  "due": "2026-12-25"
- },
- {
   "id": "M3-FIX-L23-G3",
   "sn": "Math",
   "g": "3",
   "m": "FIX",
-  "n": 15,
+  "n": 12,
   "ids": [
-   "g3-math/est1",
-   "g3-math/est2",
    "g3-math/frac3a",
    "g3-math/frac3b",
    "g3-math/frac3c",
    "g3-math/frac3d",
    "g3-math/frac3e",
-   "g3-math/word3",
    "g3-math/pv10k",
    "g3-math/col3",
    "g3-math/mul3",
@@ -190,15 +174,42 @@
   "due": "2026-12-26"
  },
  {
+  "id": "M3-VERIFY-L23-G3",
+  "sn": "Math",
+  "g": "3",
+  "m": "VERIFY (checks)",
+  "n": 1,
+  "ids": [
+   "g3-math/meas3a"
+  ],
+  "owner": "L23-G3",
+  "rev": "COORD",
+  "due": "2026-12-26"
+ },
+ {
+  "id": "M3-VERIFY-L23-G3",
+  "sn": "Math",
+  "g": "3",
+  "m": "VERIFY (look)",
+  "n": 3,
+  "ids": [
+   "g3-math/est1",
+   "g3-math/est2",
+   "g3-math/word3"
+  ],
+  "owner": "L23-G3",
+  "rev": "COORD",
+  "due": "2026-12-27"
+ },
+ {
   "id": "M4-FIX-G4-FIX",
   "sn": "Math",
   "g": "4",
   "m": "FIX",
-  "n": 11,
+  "n": 10,
   "ids": [
    "g4-math/add5",
    "g4-math/sub5",
-   "g4-math/mul5b",
    "g4-math/mul5a",
    "g4-math/mul5c",
    "g4-math/div5a",
@@ -237,6 +248,19 @@
   ],
   "owner": "L-45-PV session_01BjtXCU9FTcXa3q6z37jCsb (coordinates the L-45-* parts already claimed on STATUS F)",
   "rev": "L-68 (fresh reviewer agent)",
+  "due": "2026-12-26"
+ },
+ {
+  "id": "M4-VERIFY-G4-FIX",
+  "sn": "Math",
+  "g": "4",
+  "m": "VERIFY (checks)",
+  "n": 1,
+  "ids": [
+   "g4-math/mul5b"
+  ],
+  "owner": "G4-FIX",
+  "rev": "COORD",
   "due": "2026-12-26"
  },
  {
@@ -305,19 +329,6 @@
   "due": "2026-12-26"
  },
  {
-  "id": "M6-FIX-L68-REST",
-  "sn": "Math",
-  "g": "6",
-  "m": "FIX",
-  "n": 1,
-  "ids": [
-   "g6-math/fdp7"
-  ],
-  "owner": "L68-REST",
-  "rev": "L-45-MEAS",
-  "due": "2026-12-25"
- },
- {
   "id": "M6-FIX-S1-FIX",
   "sn": "Math",
   "g": "6",
@@ -373,8 +384,9 @@
   "sn": "Math",
   "g": "6",
   "m": "VERIFY (look)",
-  "n": 1,
+  "n": 2,
   "ids": [
+   "g6-math/fdp7",
    "g6-math/quad7"
   ],
   "owner": "L68-REST",
@@ -419,27 +431,12 @@
   "due": "2026-12-26"
  },
  {
-  "id": "M8-FIX-L68-REST",
+  "id": "M8-FIX-S1-FIX",
   "sn": "Math",
   "g": "8",
   "m": "FIX",
   "n": 2,
   "ids": [
-   "g8-math/solve9",
-   "g8-math/sys9"
-  ],
-  "owner": "L68-REST",
-  "rev": "L-45-MEAS",
-  "due": "2026-12-25"
- },
- {
-  "id": "M8-FIX-S1-FIX",
-  "sn": "Math",
-  "g": "8",
-  "m": "FIX",
-  "n": 3,
-  "ids": [
-   "g8-math/slope9",
    "g8-math/root9",
    "g8-math/real9"
   ],
@@ -470,8 +467,9 @@
   "sn": "Math",
   "g": "8",
   "m": "VERIFY (checks)",
-  "n": 2,
+  "n": 3,
   "ids": [
+   "g8-math/slope9",
    "g8-math/line9",
    "g8-math/nonlin9"
   ],
@@ -497,9 +495,11 @@
   "sn": "Math",
   "g": "8",
   "m": "VERIFY (look)",
-  "n": 2,
+  "n": 4,
   "ids": [
    "g8-math/fn9",
+   "g8-math/solve9",
+   "g8-math/sys9",
    "g8-math/tran9"
   ],
   "owner": "L68-REST",
@@ -1553,7 +1553,7 @@
    "RDG.L05.07"
   ],
   "owner": "RD-BUILD-78",
-  "rev": "Z-READ",
+  "rev": "REV-RD78 (session_016N866w1UakZ7PjeXrUbgpR, took the Z-READ review 2026-12-22 05:15 UTC; Z-READ quiet since 02:50)",
   "due": "2026-12-25"
  },
  {
@@ -1640,7 +1640,7 @@
    "reading/r7-5"
   ],
   "owner": "RD-BUILD-78",
-  "rev": "Z-READ",
+  "rev": "REV-RD78 (session_016N866w1UakZ7PjeXrUbgpR, took the Z-READ review 2026-12-22 05:15 UTC; Z-READ quiet since 02:50)",
   "due": "2026-12-25"
  },
  {
@@ -1653,7 +1653,7 @@
    "reading/r7-4"
   ],
   "owner": "RD-BUILD-78",
-  "rev": "Z-READ",
+  "rev": "REV-RD78 (session_016N866w1UakZ7PjeXrUbgpR, took the Z-READ review 2026-12-22 05:15 UTC; Z-READ quiet since 02:50)",
   "due": "2026-12-26"
  },
  {
@@ -1689,7 +1689,7 @@
    "reading/r8-5"
   ],
   "owner": "RD-BUILD-78",
-  "rev": "Z-READ",
+  "rev": "REV-RD78 (session_016N866w1UakZ7PjeXrUbgpR, took the Z-READ review 2026-12-22 05:15 UTC; Z-READ quiet since 02:50)",
   "due": "2026-12-25"
  },
  {
