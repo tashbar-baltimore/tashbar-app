@@ -136,3 +136,4 @@ body{margin:0;background:#2a2318;font-family:"Andika","Trebuchet MS",system-ui,s
   .hb-pad{grid-template-columns:repeat(4,1fr);gap:6px;width:100%;margin:0 0 6px}.hb-pad button{height:50px}
   .hb-step button{width:56px;height:48px}.hb-open{width:100%;margin-top:6px}
 }
+.hb-pick{display:flex;gap:18px;justify-content:center}

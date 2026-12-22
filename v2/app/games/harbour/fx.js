@@ -27,7 +27,7 @@
   function loop(now) {
     if (!cv || !cv.isConnected) { live = false; P.length = 0; return; }
     var dt = last ? Math.min(0.05, (now - last) / 1000) : 1 / 60; if (last) { var ms = now - last; if (ms < 250) { frames++; fpsAvg = fpsAvg * 0.95 + (1000 / ms) * 0.05; if (ms > 34) slow++; } } last = now;
-    if (weather && calm()) weather = null;   /* Calm turned on mid-run: the weather stops at once */
+    if (calm()) { weather = null; for (var q = P.length - 1; q >= 0; q--) if (P[q].k === 'w' || P[q].k === 'r') P.splice(q, 1); }   /* Calm turned on mid-run: the weather stops at once */
     fit(); var W = cv.width, H = cv.height; cx.clearRect(0, 0, W, H);
     if (weather === 'snow' && Math.random() < 0.5) add({ k: 'w', x: Math.random() * W, y: -6, vx: (Math.random() - 0.5) * 30, vy: 40 + Math.random() * 30, g: 0, r: 1.5 + Math.random() * 2.5, life: H / 50, t: 0, c: '#ffffff' });
     if (weather === 'rain') for (var j = 0; j < 2; j++) add({ k: 'r', x: Math.random() * W * 1.2, y: -10, vx: -120, vy: 700 + Math.random() * 200, g: 0, r: 1, life: H / 650, t: 0, c: 'rgba(210,225,240,.55)' });

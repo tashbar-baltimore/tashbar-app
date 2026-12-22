@@ -140,3 +140,5 @@ body.fc-flash::after{content:'';position:fixed;inset:0;background:#fff;z-index:2
 @keyframes fc-flash{from{opacity:.85}to{opacity:0}}
 @media (max-width:700px){.fc-say{font-size:14px;max-width:170px}.fc-edge{font-size:12px}}
 @media (prefers-reduced-motion:reduce){.fc-say.on{animation:none;opacity:1}body.fc-flash::after{display:none}}
+.fc-cup{display:block;width:120px;height:auto;margin:0 auto 4px}
+@media (max-width:700px){.fc-cup{width:84px}}

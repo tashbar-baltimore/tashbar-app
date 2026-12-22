@@ -20,7 +20,7 @@
     P1: [['Percent means out of 100.', 'Make the fraction out of 100: times the top and bottom by the same number.', 'Fill to that many small marks.'], ['Example: 2/50 = 4/100 = 4%.', 'Example: 3/20 = 15/100 = 15%.']],
     P2: [['Percent means out of 100.', 'A decimal to a percent: the hundredths are the percent.', 'A percent to a decimal: write it as hundredths.'], ['Example: 0.08 = 8%. 64% = 0.64.', 'Example: 0.09 = 9%. 52% = 0.52.']],
     N1: [['A fraction is top ÷ bottom.', 'Put a point and zeros after the top, then divide.', 'Stop when the remainder is 0.'], ['Example: 3/16 = 3 ÷ 16 = 0.1875.', 'Example: 5/16 = 5 ÷ 16 = 0.3125.']],
-    N2: [['Divide the top by the bottom.', 'Watch the remainders.', 'When a remainder comes back, the same digit comes back again and again.'], ['Example: 1/9 = 0.111..., 1 repeats.', 'Example: 4/11 = 0.3636..., 36 repeats.']]
+    N2: [['Divide the top by the bottom.', 'Watch the remainders.', 'If a remainder gets to 0, the decimal ends.', 'If a remainder comes back, the same digit comes back again and again. It repeats.'], ['Example: 3/8 = 0.375. The remainder gets to 0, so it ends.', 'Example: 1/6 = 0.1666... The remainder 4 comes back, so 6 repeats.']]
   };
   /* example(lv, ans): the first example that does not hold his own answer as a number */
   function example(lv, ans) { var e = (H[lv] || [[], ['', '']])[1]; ans = String(ans == null ? '' : ans);
