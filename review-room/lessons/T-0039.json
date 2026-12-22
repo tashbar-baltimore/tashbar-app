@@ -798,9 +798,9 @@
   "g10_interesting": 4,
   "g11_connection": 5,
   "g12_independentProof": 4,
-  "scoredBy": "fresh reviewer, delta review of changedQs (did not write it)",
+  "scoredBy": "fresh reviewer RR-G45 re-review (did not write it); every answer worked from its text; proof check of the changed questions",
   "scoredVersion": 5,
-  "date": "2026-12-18",
+  "date": "2026-12-22",
   "fixedAfterScoring": [
    "15 Dec 2026: audit upgrade: review page from Grade 3, 8 twins with two twins scenes, a build-the-because scene, balanced answer lengths, wrong choices about things on the page.",
    "15 Dec 2026 upgrade review: every must-fix and the should-fixes applied.",
