@@ -136,6 +136,17 @@ Rules for every seat until Monday:
 - **New blocker:** RD-FIX's new reading pages from the Review Room lessons fail the MISTAKES test (M7c the right choice is the longest in 19, W1 grown-up words in 6). The kit test is red until RD-FIX fixes them.
 - Phone size: sort screens and long big-moment notes still need scrolling (GR-FIX, GR-BUILD, RD-FIX to check in their looks).
 
+## 2026-12-22, 07:50 UTC (morning check-in, seat MON)
+
+**Board now (shared build db009043a, 776 required rungs):** BUILD 5, CONNECT GAME 3, FIX 97, VERIFY (checks) 414, VERIFY (look) 257. **Verified DONE: 0** (no person look on record yet). **257 rungs have every robot check holding on their current files** and wait only for a person to play them at 1366x768 and phone size: Math 2 (28), Math 3 (28), Math 4 (18), Math 5 (13), Math 6 (15), Math 7 (10), Math 8 (14), Word Study 1 (23), 2 (30), 3 (28), 6 (16), 7 (9), K (18), and a few others (IDs: LEDGER.md batches "-VERIFY (look)").
+- Overnight the seats cleared most of the scene rule: **S1 now fails in 20 lessons** (grammar 13, g6-math 2, g7-math 3, g8-math 2), down from 307 on Monday night. `v2/tests/mistakes.js` is green (0 fails).
+- The overnight checks were cut off by a container restart at 03:11 UTC after 163 of 327 lessons. The rules checks of 149 whose own files had not changed since were folded in (148 meet the rules, 1 fails); the robot play results were lost. The remaining 414 VERIFY (checks) lessons are running again from a fixed copy of db009043a, one lesson at a time, so a restart loses at most one lesson.
+- Note on kept passes: the shared stage (pv.js, stage.js, pv.css and the kit) changed since 8e1856c39. Under rule 4 the seat that changed it re-runs its lessons; the per-lesson play run now going also covers the stage as it is at db009043a.
+
+**Left by batch (FIX and BUILD, the risk for 12-25):** Word Study K 21 FIX (WS1), Word Study 5 14 FIX (WS5), Word Study 8 12 FIX (WS6), Word Study 7 5 FIX (WS6), Grammar 5 20 FIX + 3 CONNECT GAME (GR-BUILD), Reading 1 1 BUILD, Reading 5 4 BUILD + 1 FIX, Reading 2 3 FIX, Reading 7 4 FIX, Reading 8 5 FIX (RD-BUILD, RD-FIX), Math 12 FIX across Grades 3-8.
+
+**Blockers:** the four HOS QUESTIONS above are still open (reading core for Monday, sampled look on 12-27, who runs the Chromebook test, subjects outside the core). The person look is now the critical path: 257 rungs are ready for it today.
+
 **Remaining lesson IDs:** every unfinished ID is in LEDGER.md, section MONDAY, "Batches" (one row per batch, IDs in the last column).
 
 ## 2026-12-22, 03:55 UTC: one owner per piece (seat MON, session_01BjtXCSiPiWEN8HuEZUV5Aw, took over MON and MON-RD)
