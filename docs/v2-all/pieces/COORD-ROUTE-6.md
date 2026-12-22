@@ -115,3 +115,26 @@ Suggested for MON's VERIFY (look) seats:
 - **B2 + RD-CORE:** `COORD-ROUTE-6 §3 TOWER-CLUE.patch: "Tap the clue" step before the lanterns (89 messages / 51 floors, judged by TOWERBANK.clue); Campout needs 3 twin rewrites in T-0044.json to get more than 1; lantern 3 half hidden on long messages (B2).`
 - **S1-FIX:** `audit.py one-level rule: add gameReady from the stage + 3 negative regressions (COORD-ROUTE-5 §1).`
 - **RD-BUILD-5A / RD-BUILD-78:** `word-tower.js red on the shared head: R7-3#5, R8-1#3, R8-5#4 have under 3 sentences to aim at.`
+
+## 5. PAD-KEYS: a real keyboard on the shared number pad (patch `PAD-KEYS.patch`, sha256 5cd99a4ab370, against claude/v2-all 573a36edc; open seat PAD-KEYS)
+
+Before: `PV.pad` (pv.js 191-205) was buttons and clicks only; a Chromebook keyboard did nothing.
+
+After (pv.js +12, pv.css 1):
+- One keydown listener presses the pad's *own* buttons, so the limits, checking and touch are exactly the same as tapping.
+- 0-9, and the number pad by its key position (`e.code`), so it works with Num Lock off.
+- Backspace or Delete erases. Enter is always Check (the browser's own press is stopped, so a check never happens twice).
+- `-` and `.` work only where the lesson shows the minus or point key.
+- Ignored in text boxes and with Ctrl/Alt/Cmd. The newest pad on the screen takes the keys. A pressed key shows the same press-down look as a tap.
+
+Played with a real keyboard (walker `COORD-ROUTE-6/pad-keys-walker.js`):
+
+| Lesson, size | Results |
+|---|---|
+| g3-math/times1 at 1366 and 390 | typed 120 → "12" (2-digit limit kept); Backspace → "1"; Numpad7 → "17"; Delete ×3 → ""; "-" and "." ignored; Ctrl+1 ignored; Enter on empty does not check; Enter with 5 checks |
+| g6-math/dec7 (point key) | "120", ".5" → "0.5", checks |
+| g6-math/int7b (minus key) | "−5", checks |
+| g2-math/add1 at 390 | the same as times1 |
+
+- After a mouse tap, Enter checks exactly once.
+- No page errors. Robot touch play on times1 and add1, and on dec7 and int7b where the robot covers them: 6 ok, 0 fail. `mistakes.js`: 0.

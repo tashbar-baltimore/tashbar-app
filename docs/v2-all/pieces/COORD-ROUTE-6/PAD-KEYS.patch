@@ -1,0 +1,38 @@
+diff --git a/v2/app/stage/pv.css b/v2/app/stage/pv.css
+index f8cc3f1e9..44bd3ddea 100644
+--- a/v2/app/stage/pv.css
++++ b/v2/app/stage/pv.css
+@@ -41,7 +41,7 @@
+ .chart .pl.lit b{background:#fff1c9}.chart .pl.bad b{border-color:#c8442f;background:#fde9e4}
+ .keys{display:grid;grid-template-columns:repeat(6,60px);gap:8px}
+ .keys button{font:inherit;font-size:30px;font-weight:800;height:58px;border:0;border-radius:14px;background:#fff;box-shadow:0 4px 0 #d9c49c;cursor:pointer;color:#3a2400}
+-.keys button:active{transform:translateY(3px);box-shadow:0 1px 0 #d9c49c}
++.keys button:active,.keys button.kb{transform:translateY(3px);box-shadow:0 1px 0 #d9c49c}
+ .keys .ck{grid-column:span 2;background:linear-gradient(#f7c948,#d99a00);box-shadow:0 4px 0 #a67400;font-size:24px}
+ .ask2{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:center}
+ .picbox{background:#f6ead1;border-radius:18px;padding:16px;min-height:200px;display:grid;place-items:center}
+diff --git a/v2/app/stage/pv.js b/v2/app/stage/pv.js
+index 572beaf16..fef907968 100644
+--- a/v2/app/stage/pv.js
++++ b/v2/app/stage/pv.js
+@@ -202,8 +202,19 @@
+         if (k === 'ck') { if (!d || d === '.') { PV.info('Type a number first.'); return; } var v = +d; onCheck(neg ? -v : v, b); return; }
+         if (d.replace('.', '').length < max) { d = (d === '0' ? '' : d) + k; draw(); } }; });
+     };
+-    draw();
++    draw(); PV.pad.on = host;   /* the newest pad on the screen takes the keyboard */
+   };
++  /* THE KEYBOARD (Meir QA 2026-12-22, seat PAD-KEYS): a real keyboard works the pad by pressing its own buttons, so touch, limits and checking
++     stay exactly the same: 0-9 (and the number pad), Backspace or Delete = erase, Enter = Check, - and . only where the lesson shows those keys.
++     Not while typing in a text box, and not with Ctrl/Alt/Cmd. */
++  if (!PV.pad.keys) { PV.pad.keys = true; document.addEventListener('keydown', function (e) {
++    var host = PV.pad.on; if (!host || !document.body.contains(host) || e.ctrlKey || e.altKey || e.metaKey) return;
++    var t = e.target, tag = t && t.tagName; if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (t && t.isContentEditable)) return;
++    var c = /^Numpad([0-9])$/.exec(e.code || ''), k = c ? c[1] : e.code === 'NumpadDecimal' ? '.' : e.key, want = /^[0-9]$/.test(k) ? k : k === 'Backspace' || k === 'Delete' ? 'del' : k === 'Enter' ? 'ck' : k === '-' || k === '−' ? 'neg' : k === '.' || k === ',' ? 'dot' : '';
++    if (!want) return;   /* Enter is always Check, even on a focused pad button (preventDefault stops the browser pressing that button too) */
++    var b = host.querySelector('[data-k="' + want + '"]'); if (!b || b.disabled || !b.offsetParent) return;
++    e.preventDefault(); b.click(); b.classList.add('kb'); setTimeout(function () { b.classList.remove('kb'); }, 140);
++  }); }
+ 
+   /* EXPRESSIONS (kind expr): PV.X(o, a, b, p) makes a part (p = in ( )); PV.xval works it out; PV.xtxt writes it as text */
+   PV.X = function (o, a, b, p) { return { o: o, a: a, b: b, p: p === 2 ? 2 : !!p }; };   /* p: true = ( ), 2 = [ ] (Grade 5 brackets) */
