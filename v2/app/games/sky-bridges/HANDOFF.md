@@ -3,6 +3,18 @@
 HoS 2026-12-15: "our best games must be rebuilt in 2.0 now. Stop patching the 1.0 Sky Bridges ... rebuild The Sky Bridges in 2.0
 (v2/app/games/), starting from your newest work." Rules: docs/v2-all/PROMPT.md (G0-G8).
 
+
+## G-SKY, 2026-12-22 (session_01GJ5WbA9FXJW8r1h6nzc8Bk; MONDAY section 2 + "every game half matches its lesson")
+The lesson seats left four "pair 3" blockers here because the game was closed to new work; a game seat now owns them:
+- **E1 (g2-math/times0):** 2-5 groups (was 1-6), said in words on the card: "3 groups of 5: ? in all" (times0 teaches baskets of 2, 5, 10).
+- **area5:** opens level **AA** (area and a missing side), not AR: area5 never teaches perimeter. AR stays for g3-math/per3.
+- **New level T5 (g4-math/cmp5), 28 facts:** Tzvi's and Abba's kugel pans: "3 times as many" and "3 more" side by side (he must read which; each one's likely slip is the other), share back (Abba 24, 3 times as many as Tzvi), how many times as many.
+- **New level F5 (g4-math/fact5), 34 facts:** rolls in equal rows (how many left over), how many factor pairs, which is prime (of 3), multiples (row r of rows of k ends at). Steps and examples in help.js (EXS, EXK).
+- **PL (plot5):** the heights come as measured, out of order; the median's why puts them in order and crosses off both ends; the likely slip is the middle of the list as given.
+- **AN (ang5):** the two numbers come in either order (the first is right 3 of 6 times), so he finds the row of his 0, never the first number.
+- `v2/tests/sky-bridges.js` level list now has T5 F5 after FP. Bank: 101 levels, 3130 facts, 0 problems. half.js: cmp5 lv T5, fact5 lv F5, area5 lv AA.
+- NOT yet: a fresh review of T5/F5 (another seat), a person look. Movement/juice upgrade (MONDAY section 2) not started: next step for G-SKY.
+
 ## ZOOM AND TRICKS (2G2, 2026-12-18, HoS: "if you know the answer, you can zoom through ... do flips and tricks"; `docs/v2-all/ZOOM-AND-TRICKS.md`)
 - A right first try within 4.5 s (`ZOOM` in game.js; not again, not after How to do it, not a coin-flip check) sets `W.zoom(true)`: the planks count 1.7x faster, he walks over 1.8x faster with a gold trail, and the next fact comes 90 ms after landing (220 before). No money for speed.
 - Each zoomed crossing plays a trick (world.js `TRICKS`: Spin, Flip, Cartwheel, Twist, High jump; never the same twice in a row; every 4th zoom in a row a Double flip), turning him about his middle; Reb Ezra hops along. The name pops over him (`trickPop`, `.sk-trick`) with a whoosh (`sfx-whoosh-2`).
