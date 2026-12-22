@@ -11024,6 +11024,38 @@
 "stale": []
 },
 "rules": {
+"at": "7c0ae99f3",
+"ok": false,
+"stale": []
+}
+},
+"reading/r8-4": {
+"files": [
+"v2/app/reading/r8-4.html",
+"v2/app/reading/r8-4.js"
+],
+"play": {
+"at": "d6bdb37ab5562f62c1761d1f579a757b0db5239f",
+"both": true,
+"stale": []
+},
+"rules": {
+"at": "165044fbe",
+"ok": false,
+"stale": []
+}
+},
+"reading/r8-5": {
+"files": [
+"v2/app/reading/r8-5.html",
+"v2/app/reading/r8-5.js"
+],
+"play": {
+"at": "eb91943cb17f334c4db56528f68d231767b9a603",
+"both": true,
+"stale": []
+},
+"rules": {
 "at": "",
 "ok": false,
 "stale": []

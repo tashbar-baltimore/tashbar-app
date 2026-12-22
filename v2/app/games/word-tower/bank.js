@@ -398,6 +398,27 @@
       ['word', 'New York, in the winter of 1905. Shmuel sold apples.', 'Tap the season.', ['winter'], 'When: the <b>winter</b> of 1905.'],
       ['pick', '', 'Why read a historical novel?', ['to feel what it was like', 'to skip all of the history', 'it has no facts']
 , 'To <b>feel what it was like</b>.']
+    ] },
+    { id: 'R8-4', skill: 'RDG.L08.04', lesson: 'reading/r8-4', name: 'Nonfiction and story', items: [
+      ['pick', '', 'What does nonfiction give?', ['true facts', 'made-up people and their feelings', 'only pictures'], 'Nonfiction gives <b>true facts</b>.'],
+      ['pick', '', 'What does a story show?', ['people and how they feel', 'only true facts', 'a list of numbers'], 'A story shows <b>people and feelings</b>.'],
+      ['word', 'Every letter must stand alone. No letter may touch another one.', 'Tap what no letter may do.', ['touch'], 'No letter may <b>touch</b> another.'],
+      ['word', 'Suddenly Abba stopped. A tiny drop of ink had spread. He held his breath.', 'Tap the word that shows he was worried.', ['held'], 'He <b>held</b> his breath.'],
+      ['pick', 'A Sefer Torah has 304,805 letters.', 'Where does it say so?', ['only in the nonfiction', 'only in the story', 'in both'], 'The count is <b>only in the nonfiction</b>.'],
+      ['pick', 'Abba dipped his quill in ink.', 'Where does it say so?', ['in both', 'only in the nonfiction', 'only in the story'], 'Quill and ink: <b>in both</b>.'],
+      ['line', 'Abba smiled. A sofer writes with a quill. Writing a Torah takes about a year.', 'Tap the sentence that is only in the story.', 'Abba smiled.', 'Feelings are <b>only in the story</b>.'],
+      ['pick', '', 'Why read them side by side?', ['the facts explain the story', 'they are the very same text', 'both are made up']
+, '<b>The facts explain the story.</b>']
+    ] },
+    { id: 'R8-5', skill: 'RDG.L08.05', lesson: 'reading/r8-5', name: 'Check-round skills', items: [
+      ['pick', '', 'What do you read first?', ['the question', 'the answer choices', 'the last line of the text'], 'First, read <b>the question</b>.'],
+      ['word', 'The sofer read every word slowly. One letter had cracked in two.', 'Read again. Tap what the letter did.', ['cracked'], 'It had <b>cracked</b> in two.'],
+      ['pick', 'The text says: He read every word slowly.', 'Which choice is surely wrong?', ['he read it very fast', 'he read every word', 'he read slowly'], 'Fast is <b>the opposite</b> of slowly.'],
+      ['pick', '', 'What makes a choice surely wrong?', ['not in the text, or the opposite', 'it is short', 'it is the first one you see on the page'], 'Not in the text, or <b>the opposite</b>.'],
+      ['line', 'Binyamin carried each mezuzah in a soft cloth bag. He put the new one on the right side.', 'Tap the line that tells where it went.', 'He put the new one on the right side.', 'Where: <b>on the right side</b> of the door.'],
+      ['pick', '', 'A question is too hard. What do you do?', ['skip it and come back', 'stop the whole test and go home', 'pick the longest one'], '<b>Skip it and come back</b> at the end.'],
+      ['word', 'A cracked letter in a mezuzah cannot be fixed. The family bought a new one.', 'Tap the word that answers: fixed or not?', ['cannot'], 'It <b>cannot</b> be fixed.'],
+      ['pick', '', 'Which is the best order?', ['read, read again, cross out, choose', 'choose, then read', 'cross out first, then read the question, then the text'], '<b>Read, read again, cross out, choose.</b>']
     ] }
   ];
   L = L.concat(window.TOWER_RR || []);   /* RD-CORE 2026-12-22: one floor per Review Room lesson (rr-bank.js, made by docs/v2-all/program/rr2tower.js) */
