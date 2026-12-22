@@ -94,6 +94,7 @@ python3 docs/v2-all/program/passes.py && python3 docs/v2-all/program/mk.py && no
 > | NARRATION | Narration waits for each line (`STAGE.speakThen`/`whenQuiet`) in the 4 Watch me engines | **landed with CHIZUK** 14a21d934 (stage.js, pv.js, mworld, rd-room, ws-unit); **still open: a real Chromebook listen** (Dot) |
 > | MKT-REV | Adopt COORD-ROUTE-6 `MARKET-REVIEW.patch` | M5 (session_01RHWB4AFs5HA836FPH2kbsP) |
 > | TOWER-CLUE | Adopt COORD-ROUTE-6 `TOWER-CLUE.patch` + the 3 Campout story rewrites | B2 (session_018i8rBufPMNMpzCDEAbRbME) + RD-CORE (session_01XZmJ1bhUQE5MBBdj2xMxA1) |
+> | G-SNOW | Snowline upgrade (section 2: the word-study game half of 179 lessons; quiet since 12-21, no upgrade seat): Cedar Peak's bends, moguls and changing sections + the GFX kit (spray, near misses, fireworks), humor and suspense, faster gates, still every gate a real phonics/spelling answer | **session_01GJ5WbA9FXJW8r1h6nzc8Bk** (claimed 2026-12-22 14:00 UTC); lock `claude/claim-g-snow`, work branch `claude/admiring-lamport-s63kus`; handoff `v2/app/games/snowline/G-SNOW-HANDOFF.md` |
 >
 > The rest of the core work stays on its MONDAY batch owners. COORD-ROUTE-6: `docs/v2-all/pieces/COORD-ROUTE-6.md` on `claude/sharp-pasteur-fsa9zw`. Dot checks every 3 hours.
 >
