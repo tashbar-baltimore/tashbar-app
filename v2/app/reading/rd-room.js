@@ -21,10 +21,13 @@
   /* sentences (and clauses ending in ; or :, and lines), as the Review Room player counts them */
   var sents = function (text) { var out = [];
     String(text).split('\n').forEach(function (ln, li) { var cur = [];
-      var inQ = false, tk = ln.split(/\s+/).filter(Boolean);   /* RD-VERIFY 2026-12-22: a quote's last word or two stay with it ("Sidewalk! Sidewalk!" was cut in two, so t0027's proof could not be tapped); longer quotes still split by sentence */
+      var inQ = false, par = 0, tk = ln.split(/\s+/).filter(Boolean);   /* RD-VERIFY 2026-12-22: a quote's last word or two stay with it ("Sidewalk! Sidewalk!" was cut in two, so t0027's proof could not be tapped); longer quotes still split by sentence */
       tk.forEach(function (t, i) { cur.push(t); (t.match(/["\u201c\u201d]/g) || []).forEach(function (c) { inQ = c === '\u201c' ? true : c === '\u201d' ? false : !inQ; });
         var tail = false; if (inQ) for (var k = i + 1; k <= i + 2 && k < tk.length; k++) if (/["\u201d]/.test(tk[k])) { tail = true; break; }
-        if (!tail && /[.!?;:]["\u201d\u2019'*)]*$/.test(t) && !/^["\u201c\u2018']*(Mr|Mrs|Ms|Dr|St)\.$/i.test(t)) { out.push({ t: cur.join(' '), br: false }); cur = []; } });
+        if (/\(/.test(t)) par++; if (/\)/.test(t)) par = Math.max(0, par - 1);
+        /* RR-G68: no cut at ; or : inside a quote or ( ), after initials (Y.S.), or at a quote's end when "he said" follows */
+        var nx = tk[i + 1] || '', said = /["\u201d]$/.test(t) && /^[a-z]/.test(nx), soft = /[;:]["\u201d\u2019'*)]*$/.test(t) && (inQ || par > 0);
+        if (!tail && !said && !soft && /[.!?;:]["\u201d\u2019'*)]*$/.test(t) && !/^["\u201c\u2018'(]*(Mr|Mrs|Ms|Dr|St)\.$/i.test(t) && !/^["\u201c\u2018'(]*([A-Z]\.){2,}$/.test(t)) { out.push({ t: cur.join(' '), br: false }); cur = []; } });
       if (cur.length) out.push({ t: cur.join(' '), br: false }); else if (out.length && !tk.length) out[out.length - 1].gap = true;   /* a blank line: a gap, so stanzas and paragraphs show (RR-G45) */
       if (out.length && li < String(text).split('\n').length - 1) out[out.length - 1].br = true; });
     return out; };
@@ -74,6 +77,7 @@
           it._toProof = function () { if (stage === 0 && nextT) { clearTimeout(nextT); nextT = null; stage = 1; paint(); } };
           var paint = function () {
             var ask = stage === 0 ? 'Read it. Tap the answer.' : G ? (a.proofAll ? 'Now tap the ' + G.length + ' sentences that show it.' : 'Now show me where it says so.') : 'Tap the answer in the story.';
+            if (stage === 1 && !quiet && o.hint !== false && a.pickHint && a.hint) PV._hint = { text: esc(a.hint), open: false };   /* RR-G68: the proof step has its own hint */
             PV.show(sc, head + STAGE.say(ask) + '<div class="rdq">' + esc(a.q) + (stage === 1 && choices ? '<span class="rdans">' + esc(a.answer) + ' ✔</span>' : '') + '</div>' +
               pageHtml(text, leaf, stage === 1 ? (G ? 's' : 'w') : '') + (stage === 0 ? '<div class="picks">' + choices.map(function (c, i) { return '<button class="pk" data-c="' + i + '">' + esc(c) + '</button>'; }).join('') + '</div>' : ''));
             PV.$$('[data-rs]').forEach(function (b) { if (got[b.dataset.rs]) b.classList.add('pick'); });
@@ -165,7 +169,7 @@
         window.__ai = { kind: 'guess', drawn: 1, n: s.title, auto: function () { var b = document.querySelector('[data-g="0"]'); if (b) b.click(); } }; } });   /* his guess: no right answer, no pay; the reply says what the clues show */
       else if (s.type === 'twins') S.push({ id: id('twin'), sec: 'together', label: 'One more like it', run: function (sc) {
         var list = missed.splice(0); if (!list.length) { PV.go(); return; } var i = 0, one = function () { if (i >= list.length) { PV.go(); return; } var it = twinItem(list[i][0], null, list[i][1]); PV.nextHint = it.hint ? [esc(it.hint), true] : null; PV.ask(sc, it, 'learn', function () { i++; one(); }, { head: H('One more like it · ' + (i + 1) + ' of ' + list.length) }); }; one(); } });
-      else if (s.type === 'because') S.push({ id: 'we-proof', sec: 'together', label: 'Say it with proof', run: function (sc) { PV.ask(sc, because(s), 'learn', PV.go); } });
+      else if (s.type === 'because') S.push({ id: S.some(function (x) { return x.id === 'we-proof'; }) ? 'we-proof2' : 'we-proof', sec: 'together', label: 'Say it with proof', run: function (sc) { PV.ask(sc, because(s), 'learn', PV.go); } });
       else if (s.type === 'case') { var first = !caseAsks.length; caseAsks = caseAsks.concat(s.asks.map(function (a) { return { text: s.text, P: P, a: a }; }));   /* RR-G45: a lesson with two Try it stories plays both */
         if (first) S.push({ id: 'practice', sec: 'practice', label: 'Try it', run: function (sc) {   /* RR-PLAYER: a try of about 6 (TEACH-PRACTICE-DEEPEN 1b): the case, then a new short story for each of its questions */
           var q = caseAsks.map(function (c) { return function () { return askItem(c.text, c.P, c.a, {}); }; })
