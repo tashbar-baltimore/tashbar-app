@@ -57,6 +57,9 @@
   var RIVALS = [{ name: 'Max', pic: 'game-race-kart-green', sz: KS.green, pace: 0.92, lane: 0, ph: 0, grid: 0.55 }, { name: 'Eli', pic: 'game-race-kart-yellow', sz: KS.yellow, pace: 1.0, lane: 2, ph: 2, grid: 0.75 },
     { name: 'Sam', pic: 'game-race-kart-blue', sz: KS.blue, pace: 1.1, lane: 1, ph: 4, grid: 0.95 }];
   var PLACE = ['', '1st', '2nd', '3rd', '4th'];
+  /* THE GOAT (G-CART review 1, humor in the world): once a race a goat stands by the road, bleats a cheer as he passes, and a rival answers */
+  var GOAT = ['kabc-pic-goat', 0, 0, 512, 512], GOATSAY = ['Baa! Go, go, go!', 'Baa! Nice driving!', 'Baa! Zoom!'],
+    GOATQ = ['Did that goat just cheer for you?', 'Hi, goat! Bye, goat!', 'That goat wants a ride!', 'Even the goat is on your side!'];
   /* THE RIVALS TALK (MONDAY section 2, humor): short, warm, never about his mistakes. When he passes one, that rival says something
      funny about himself; when one passes him, a friendly dare. Never the same line twice in a row. */
   var QUIP = {
@@ -361,6 +364,7 @@
     G.wait = setTimeout(function () {
       clearRow();
       if (G.gates >= RACE) return finish();
+      if (G.gates === 7 && G.goatAt !== G.race && (G.race === 0 || Math.random() < 0.5)) { G.goatAt = G.race; G.goat = { x: L.W + 40, said: false }; }
       if (BEATS.indexOf(G.gates) >= 0 && G.beatAt !== G.race + ':' + G.gates && hazardsOn()) { G.beatAt = G.race + ':' + G.gates; return rocks(spawn); }
       spawn();
     }, ms);
@@ -388,6 +392,18 @@
     if (shift) { var ro = G.haz.filter(function (h) { return Math.abs(h.lane - open) === 1; }); ro = ro[Math.floor(Math.random() * ro.length)]; if (ro) { ro.to = open; ro.kind = 1 + (ro.lane % 2); } }
     G.beat = { open: open, hits: 0, done: done, t: 0 };
     rivalSpin();
+  }
+  function goatTick(dt) {
+    var g = G.goat; g.x -= L.W / 1.4 * dt * (0.4 + 0.6 * G.stall);
+    if (!g.said && g.x < cart.x + cart.w * 2.4) { g.said = true; K.sound('sfx-animal-goats', 0.5);
+      if (!g.el) { g.el = document.createElement('div'); g.el.className = 'fc-say fc-goat-say'; road.appendChild(g.el); }
+      g.el.textContent = GOATSAY[Math.floor(Math.random() * GOATSAY.length)]; g.el.classList.remove('on'); void g.el.offsetWidth; g.el.classList.add('on');
+      setTimeout(function () { var near = RIVALS.filter(function (r) { return r.el && r.el.style.display !== 'none'; }); if (!near.length || G.mode !== 'play') return;
+        var rv = near[Math.floor(Math.random() * near.length)], t = GOATQ[Math.floor(Math.random() * GOATQ.length)];
+        if (!rv.say) { rv.say = document.createElement('div'); rv.say.className = 'fc-say'; road.appendChild(rv.say); }
+        rv.say.textContent = t; rv.say.classList.remove('on'); void rv.say.offsetWidth; rv.say.classList.add('on'); rv.sayT = performance.now(); }, 900); }
+    if (g.el) g.el.style.transform = 'translate(' + Math.max(8, Math.min(L.W - 200, g.x)) + 'px,' + (L.top - L.lh * 1.05) + 'px)';
+    if (g.x < -L.lh * 1.5) { if (g.el) g.el.remove(); G.goat = null; }
   }
   function beatTick(dt, v) {
     var b = G.beat; if (!b) return;
@@ -524,7 +540,7 @@
     var sc = document.querySelector('.gk-payscene');
     if (sc) { var m = document.createElement('div'); m.className = 'fc-medal m' + place; m.innerHTML = (place === 1 ? '<img src="' + pic('game-race-trophy') + '" alt="A gold trophy">' : '') + '<b>' + PLACE[place] + '</b>'; sc.appendChild(m); }
   }
-  function resetRace() { resetRivals(); G.haz = []; G.beat = null; G.air = 0; G.landed = null; G.parts = []; G.finWait = false; G.nitro = 0; G.nitroOn = 0; G.gates = 0; G.gateRight = 0; G.inRoadRight = 0; G.splits = []; G.clock = 0; G.boost = 0; G.skid = 0; S.filled = 0; S.redraw(); top(); }
+  function resetRace() { resetRivals(); if (G.goat && G.goat.el) G.goat.el.remove(); G.goat = null; G.haz = []; G.beat = null; G.air = 0; G.landed = null; G.parts = []; G.finWait = false; G.nitro = 0; G.nitroOn = 0; G.gates = 0; G.gateRight = 0; G.inRoadRight = 0; G.splits = []; G.clock = 0; G.boost = 0; G.skid = 0; S.filled = 0; S.redraw(); top(); }
   function end() {
     G.mode = 'end'; K.music.stop(); var rep = F.report(), n = G.medals.length, gold = G.medals.filter(function (m) { return m === 3; }).length;
     ui.innerHTML = '<div class="fc-cover"><div class="fc-panel"><h1>Great racing!</h1><p class="fc-big">' + n + ' ' + (n === 1 ? 'race' : 'races') + (G.bestToday != null ? ' · best ' + secs(G.bestToday) + ' s' : '') + '</p>' +
@@ -703,6 +719,7 @@
       if (h.hit) cx.globalAlpha = 0.5;
       cx.save(); cx.translate(h.x + w / 2, y + size / 2); cx.rotate(h.kind === 0 ? 0 : -h.r); cx.drawImage(im, bx[1], bx[2], bx[3] - bx[1], bx[4] - bx[2], -w / 2, -size / 2, w, size); cx.restore(); cx.globalAlpha = 1;
     });
+    if (G.goat) { var gh = L.lh * 0.95; drawBox(GOAT, G.goat.x, L.top + L.lh * 0.12 - gh, gh); }   /* the goat by the road (library picture) */
     partsDraw(false);
     cx.restore();
     partsDraw(true);   /* fireworks: in the sky, level */
@@ -733,6 +750,7 @@
       G.scroll += (G.mode === 'play' && G.row && !G.row.done && !prefs.speed && G.row.x <= L.catchX + 41 ? 0 : v * (1 + G.boost * 1.5)) * dt;
     }
     if (G.mode === 'play') beatTick(dt, (L.W - L.catchX) / BASE_T * G.stall);
+    if (G.goat && G.mode === 'play') goatTick(dt);
     airTick(dt); partsTick(dt); tiltTick(dt);
     RIVALS.forEach(function (r) { if (r.spin > 0) r.spin = Math.max(0, r.spin - dt); });
     G.laneY += (G.lane - G.laneY) * Math.min(1, dt * 14);
