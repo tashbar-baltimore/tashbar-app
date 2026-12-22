@@ -1,5 +1,5 @@
 {
- "batch": "RD3-VERIFY-RD-CORE + RD4-VERIFY-RD-CORE: 17 reading lessons r3-1..r3-9, r4-1..r4-8",
+ "batch": "RD4-VERIFY-RD-CORE: 8 reading lessons r4-1..r4-8 (Grade 3 is REV-RD3's: claimed 25 s earlier, rev-rd3-1.json)",
  "reviewer": "fresh (seat REV-RD34, session_01RanvkpnEoptNnp6r3MFxkw; built none of the reading lessons: RD-CORE session_01XZmJ1bhUQE5MBBdj2xMxA1 built them)",
  "date": "2026-12-22",
  "kind": "lesson",
@@ -18,240 +18,8 @@
   "Untaught word items out of the checks (above).",
   "Order RD34 for Dot: story scenes for r4-1, r4-2, r4-3, r4-4, r4-5, r4-8 and the r3-8 mashal (docs/art-orders/RD34.md)."
  ],
- "summary": "17 lessons, 0 wrong answers. 14 Pass (no score below 3; feel and words 4). 3 wait for art (r4-2, r4-3, r4-8: their stock photos do not show the story; order RD34). Fixed here: pictures on the wrong pages in 5 lessons, a name mismatch, and untaught items in 9 checks.",
+ "summary": "8 lessons, 0 wrong answers. 5 Pass (r4-1, r4-4, r4-5, r4-6, r4-7). 3 wait for art (r4-2, r4-3, r4-8: their stock photos do not show the story; order RD34). Fixed: untaught word items out of the checks of r4-1, r4-4, r4-5, r4-6; every page its own alt text; order RD34.",
  "lessons": {
-  "reading/r3-1": {
-   "reviewer": "fresh (seat REV-RD34, session_01RanvkpnEoptNnp6r3MFxkw; built none of the reading lessons: RD-CORE session_01XZmJ1bhUQE5MBBdj2xMxA1 built them)",
-   "date": "2026-12-22",
-   "kind": "lesson",
-   "scores": {
-    "feel": 4,
-    "words": 4,
-    "teach": 4,
-    "together": 4,
-    "practice": 4,
-    "check": 4,
-    "pictures": 4,
-    "answers": 5,
-    "walkaway": 4
-   },
-   "overall": 4,
-   "verdict": "Pass",
-   "ready": "Ready (after a person look)",
-   "wrong_answers": [],
-   "notes": "Who/what/where/when on The Snow Nose; every answer is a sentence of the page. Pictures were one page off; fixed.",
-   "must_fix": [],
-   "should_fix": [
-    "The check's taps come from the same story he just practised on (rd-unit.js takes the story questions he did not meet in his Try): fresh questions, not a fresh text. A short second story for the check (as r7-2 and r8-1 now have) would test the skill on new words. Maker-wide, for RD-CORE.",
-    "Story shelf has 40 slots but a full run fills about 12-20: it never looks full."
-   ],
-   "threes": []
-  },
-  "reading/r3-2": {
-   "reviewer": "fresh (seat REV-RD34, session_01RanvkpnEoptNnp6r3MFxkw; built none of the reading lessons: RD-CORE session_01XZmJ1bhUQE5MBBdj2xMxA1 built them)",
-   "date": "2026-12-22",
-   "kind": "lesson",
-   "scores": {
-    "feel": 4,
-    "words": 4,
-    "teach": 4,
-    "together": 4,
-    "practice": 4,
-    "check": 4,
-    "pictures": 4,
-    "answers": 5,
-    "walkaway": 4
-   },
-   "overall": 4,
-   "verdict": "Pass",
-   "ready": "Ready (after a person look)",
-   "wrong_answers": [],
-   "notes": "Why: the reason, because, and a reason that comes first, on Shmuli's flat cake. Every answer right; pictures right.",
-   "must_fix": [],
-   "should_fix": [
-    "The check's taps come from the same story he just practised on (rd-unit.js takes the story questions he did not meet in his Try): fresh questions, not a fresh text. A short second story for the check (as r7-2 and r8-1 now have) would test the skill on new words. Maker-wide, for RD-CORE."
-   ],
-   "threes": []
-  },
-  "reading/r3-3": {
-   "reviewer": "fresh (seat REV-RD34, session_01RanvkpnEoptNnp6r3MFxkw; built none of the reading lessons: RD-CORE session_01XZmJ1bhUQE5MBBdj2xMxA1 built them)",
-   "date": "2026-12-22",
-   "kind": "lesson",
-   "scores": {
-    "feel": 4,
-    "words": 4,
-    "teach": 4,
-    "together": 4,
-    "practice": 4,
-    "check": 4,
-    "pictures": 4,
-    "answers": 5,
-    "walkaway": 4
-   },
-   "overall": 4,
-   "verdict": "Pass",
-   "ready": "Ready (after a person look)",
-   "wrong_answers": [],
-   "notes": "Infer from clues (clue + what you know) in the barn. Pictures were shifted; fixed.",
-   "must_fix": [],
-   "should_fix": [
-    "The check's taps come from the same story he just practised on (rd-unit.js takes the story questions he did not meet in his Try): fresh questions, not a fresh text. A short second story for the check (as r7-2 and r8-1 now have) would test the skill on new words. Maker-wide, for RD-CORE."
-   ],
-   "threes": []
-  },
-  "reading/r3-4": {
-   "reviewer": "fresh (seat REV-RD34, session_01RanvkpnEoptNnp6r3MFxkw; built none of the reading lessons: RD-CORE session_01XZmJ1bhUQE5MBBdj2xMxA1 built them)",
-   "date": "2026-12-22",
-   "kind": "lesson",
-   "scores": {
-    "feel": 4,
-    "words": 4,
-    "teach": 4,
-    "together": 4,
-    "practice": 4,
-    "check": 4,
-    "pictures": 4,
-    "answers": 5,
-    "walkaway": 4
-   },
-   "overall": 4,
-   "verdict": "Pass",
-   "ready": "Ready (after a person look)",
-   "wrong_answers": [],
-   "notes": "Opinion and a reason from the story (Rain on Sukkos). Pictures 4-6 shifted, fixed; 'wear/where/were' was in the check but never taught in this shape: taken out.",
-   "must_fix": [],
-   "should_fix": [
-    "Kodesh line (Abba: 'When it rains this hard, we may eat inside') for the rebbe's after-live review.",
-    "The check's taps come from the same story he just practised on (rd-unit.js takes the story questions he did not meet in his Try): fresh questions, not a fresh text. A short second story for the check (as r7-2 and r8-1 now have) would test the skill on new words. Maker-wide, for RD-CORE."
-   ],
-   "threes": []
-  },
-  "reading/r3-5": {
-   "reviewer": "fresh (seat REV-RD34, session_01RanvkpnEoptNnp6r3MFxkw; built none of the reading lessons: RD-CORE session_01XZmJ1bhUQE5MBBdj2xMxA1 built them)",
-   "date": "2026-12-22",
-   "kind": "lesson",
-   "scores": {
-    "feel": 4,
-    "words": 4,
-    "teach": 4,
-    "together": 4,
-    "practice": 4,
-    "check": 4,
-    "pictures": 4,
-    "answers": 5,
-    "walkaway": 4
-   },
-   "overall": 4,
-   "verdict": "Pass",
-   "ready": "Ready (after a person look)",
-   "wrong_answers": [],
-   "notes": "The message (do not blame before you know). Pictures of the hunt shifted, fixed. Good transfer items (which story has the same message).",
-   "must_fix": [],
-   "should_fix": [],
-   "threes": []
-  },
-  "reading/r3-6": {
-   "reviewer": "fresh (seat REV-RD34, session_01RanvkpnEoptNnp6r3MFxkw; built none of the reading lessons: RD-CORE session_01XZmJ1bhUQE5MBBdj2xMxA1 built them)",
-   "date": "2026-12-22",
-   "kind": "lesson",
-   "scores": {
-    "feel": 4,
-    "words": 4,
-    "teach": 4,
-    "together": 4,
-    "practice": 4,
-    "check": 4,
-    "pictures": 4,
-    "answers": 5,
-    "walkaway": 4
-   },
-   "overall": 4,
-   "verdict": "Pass",
-   "ready": "Ready (after a person look)",
-   "wrong_answers": [],
-   "notes": "A word's meaning from the words around it (The Bell Mystery). to/too/two out of the check (not taught in this shape).",
-   "must_fix": [],
-   "should_fix": [
-    "to/too/two stays in the Try pool as review: one Watch me line or drop it (RD-CORE)."
-   ],
-   "threes": []
-  },
-  "reading/r3-7": {
-   "reviewer": "fresh (seat REV-RD34, session_01RanvkpnEoptNnp6r3MFxkw; built none of the reading lessons: RD-CORE session_01XZmJ1bhUQE5MBBdj2xMxA1 built them)",
-   "date": "2026-12-22",
-   "kind": "lesson",
-   "scores": {
-    "feel": 4,
-    "words": 4,
-    "teach": 4,
-    "together": 4,
-    "practice": 4,
-    "check": 4,
-    "pictures": 4,
-    "answers": 5,
-    "walkaway": 4
-   },
-   "overall": 4,
-   "verdict": "Pass",
-   "ready": "Ready (after a person look)",
-   "wrong_answers": [],
-   "notes": "Order: first, next, finally (the snack stand). Spelling picks out of the check.",
-   "must_fix": [],
-   "should_fix": [],
-   "threes": []
-  },
-  "reading/r3-8": {
-   "reviewer": "fresh (seat REV-RD34, session_01RanvkpnEoptNnp6r3MFxkw; built none of the reading lessons: RD-CORE session_01XZmJ1bhUQE5MBBdj2xMxA1 built them)",
-   "date": "2026-12-22",
-   "kind": "lesson",
-   "scores": {
-    "feel": 4,
-    "words": 4,
-    "teach": 4,
-    "together": 4,
-    "practice": 4,
-    "check": 4,
-    "pictures": 3,
-    "answers": 5,
-    "walkaway": 4
-   },
-   "overall": 4,
-   "verdict": "Pass",
-   "ready": "Ready (after a person look)",
-   "wrong_answers": [],
-   "notes": "A mashal and its nimshal (Rabbi Akiva: the fox and the fish; Berachos 61b, simplified and accurate). Ship pictures were mismatched (fixed); the mashal pages show the tub until RD34-1 (a fox and fish) is placed.",
-   "must_fix": [],
-   "should_fix": [
-    "Kodesh content for the rebbe's after-live review."
-   ],
-   "threes": [
-    "pictures 3: the fox-and-fish pages show the toy ship in the tub until RD34-1 is placed"
-   ]
-  },
-  "reading/r3-9": {
-   "reviewer": "fresh (seat REV-RD34, session_01RanvkpnEoptNnp6r3MFxkw; built none of the reading lessons: RD-CORE session_01XZmJ1bhUQE5MBBdj2xMxA1 built them)",
-   "date": "2026-12-22",
-   "kind": "lesson",
-   "scores": {
-    "feel": 4,
-    "words": 4,
-    "teach": 4,
-    "together": 4,
-    "practice": 4,
-    "check": 4,
-    "pictures": 4,
-    "answers": 5,
-    "walkaway": 4
-   },
-   "overall": 4,
-   "verdict": "Pass",
-   "ready": "Ready (after a person look)",
-   "wrong_answers": [],
-   "notes": "Solve a mystery with clues (Hop in Abba's hat). The friend was Eli in the words, Dov in the pictures: now Dov. Homophone picks out of the check.",
-   "must_fix": [],
-   "should_fix": [],
-   "threes": []
-  },
   "reading/r4-1": {
    "reviewer": "fresh (seat REV-RD34, session_01RanvkpnEoptNnp6r3MFxkw; built none of the reading lessons: RD-CORE session_01XZmJ1bhUQE5MBBdj2xMxA1 built them)",
    "date": "2026-12-22",
@@ -458,6 +226,26 @@
    ],
    "should_fix": [],
    "threes": []
+  }
+ },
+ "handed_to_RD3_FIX": {
+  "why": "REV-RD3 (session_01Cri5bRk48qe7xYukUP71Dd) claimed Grade 3 first; these are this seat's Grade 3 findings, already fixed and pushed on claude/v2-all (28a065fb2, 86e3eea48), for RD3-FIX to keep or adjust, not a second verdict.",
+  "fixed": [
+   "r3-1, r3-3, r3-4, r3-5, r3-8: story pictures were one page off; every page now its own g1-* picture (r3-8 mashal pages wait for RD34-1, a fox and fish)",
+   "every page its own alt text (alts:)",
+   "r3-9: the friend is Dov in the pictures, Eli in the words: now Dov",
+   "untaught word items (where/wear, to/too/two, spelling, here/hear, write/right) out of the checks of r3-4, r3-6, r3-7, r3-8, r3-9"
+  ],
+  "notes": {
+   "reading/r3-1": "Who/what/where/when on The Snow Nose; every answer is a sentence of the page. Pictures were one page off; fixed.",
+   "reading/r3-2": "Why: the reason, because, and a reason that comes first, on Shmuli's flat cake. Every answer right; pictures right.",
+   "reading/r3-3": "Infer from clues (clue + what you know) in the barn. Pictures were shifted; fixed.",
+   "reading/r3-4": "Opinion and a reason from the story (Rain on Sukkos). Pictures 4-6 shifted, fixed; 'wear/where/were' was in the check but never taught in this shape: taken out.",
+   "reading/r3-5": "The message (do not blame before you know). Pictures of the hunt shifted, fixed. Good transfer items (which story has the same message).",
+   "reading/r3-6": "A word's meaning from the words around it (The Bell Mystery). to/too/two out of the check (not taught in this shape).",
+   "reading/r3-7": "Order: first, next, finally (the snack stand). Spelling picks out of the check.",
+   "reading/r3-8": "A mashal and its nimshal (Rabbi Akiva: the fox and the fish; Berachos 61b, simplified and accurate). Ship pictures were mismatched (fixed); the mashal pages show the tub until RD34-1 (a fox and fish) is placed.",
+   "reading/r3-9": "Solve a mystery with clues (Hop in Abba's hat). The friend was Eli in the words, Dov in the pictures: now Dov. Homophone picks out of the check."
   }
  }
 }

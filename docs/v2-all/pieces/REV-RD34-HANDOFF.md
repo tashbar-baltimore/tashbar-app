@@ -1,4 +1,4 @@
-# REV-RD34 handoff (fresh review + look of Reading Levels 3 and 4)
+# REV-RD34 handoff (fresh review + look of Reading Level 4; Grade 3 is REV-RD3's, my Grade 3 fixes are handed to RD3-FIX)
 
 | Field | Value |
 |---|---|
@@ -11,7 +11,8 @@
 | Builder of the lessons | RD-CORE, session_01XZmJ1bhUQE5MBBdj2xMxA1 |
 
 ## Done
-- Fresh review of all 17 (`docs/v2-gallery/reviews/rev-rd34-1.json`): 0 wrong answers; 14 Pass; r4-2, r4-3, r4-8 **wait for art** (their stock photos do not show the story).
+- Fresh review of r4-1..r4-8 (`docs/v2-gallery/reviews/rev-rd34-1.json`): 0 wrong answers; 5 Pass with look records; r4-2, r4-3, r4-8 **wait for art** (their stock photos do not show the story).
+- Grade 3 turned out to be REV-RD3's (claimed 25 s earlier). My Grade 3 fixes below stay pushed and are listed for RD3-FIX in `handed_to_RD3_FIX`; my Grade 3 verdicts and look records were withdrawn (no duplicate).
 - Fixed: story pictures one page off in r3-1, r3-3, r3-4, r3-5, r3-8 (every page now its own g1-* picture); every page its own alt text (`alts:`); r3-9 friend Eli → Dov (as in its pictures); spelling and word items the lean lesson never teaches taken out of 9 checks (r3-4, r3-6, r3-7, r3-8, r3-9, r4-1, r4-4, r4-5, r4-6).
 - Watch me highlights checked word by word in all 17: right.
 - `mistakes.js reading`: 100 lessons, 0 found.
