@@ -6795,6 +6795,446 @@
    "teaching": "pass",
    "date": "2026-12-22T19:58Z",
    "note": "Claude look, robot played to Done at both sizes; review docs/v2-gallery/reviews/rev-ws78-1.json"
+  },
+  {
+   "lesson": "g3-words/ws1",
+   "commit": "6f82616a9",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/g3-words/ws1.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01DTZeS9mmBhL1gvHGBtd5ue",
+   "builder": "WS3 / WS3-VER builder seats",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T20:15Z",
+   "note": "Claude look, robot played to Done at both sizes (46 plays, 0 fails); paper review rev-ws3-1.json (REV-WS3) + docs/v2-gallery/reviews/rev-ws3-look-1.json"
+  },
+  {
+   "lesson": "g3-words/ws2",
+   "commit": "6f82616a9",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/g3-words/ws1.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01DTZeS9mmBhL1gvHGBtd5ue",
+   "builder": "WS3 / WS3-VER builder seats",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T20:15Z",
+   "note": "Claude look, robot played to Done at both sizes (46 plays, 0 fails); paper review rev-ws3-1.json (REV-WS3) + docs/v2-gallery/reviews/rev-ws3-look-1.json"
+  },
+  {
+   "lesson": "g3-words/ws3",
+   "commit": "6f82616a9",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/g3-words/ws1.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01DTZeS9mmBhL1gvHGBtd5ue",
+   "builder": "WS3 / WS3-VER builder seats",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T20:15Z",
+   "note": "Claude look, robot played to Done at both sizes (46 plays, 0 fails); paper review rev-ws3-1.json (REV-WS3) + docs/v2-gallery/reviews/rev-ws3-look-1.json"
+  },
+  {
+   "lesson": "g3-words/ws4",
+   "commit": "6f82616a9",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/g3-words/ws1.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01DTZeS9mmBhL1gvHGBtd5ue",
+   "builder": "WS3 / WS3-VER builder seats",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T20:15Z",
+   "note": "Claude look, robot played to Done at both sizes (46 plays, 0 fails); paper review rev-ws3-1.json (REV-WS3) + docs/v2-gallery/reviews/rev-ws3-look-1.json"
+  },
+  {
+   "lesson": "g3-words/ws5",
+   "commit": "6f82616a9",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/g3-words/ws1.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01DTZeS9mmBhL1gvHGBtd5ue",
+   "builder": "WS3 / WS3-VER builder seats",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T20:15Z",
+   "note": "Claude look, robot played to Done at both sizes (46 plays, 0 fails); paper review rev-ws3-1.json (REV-WS3) + docs/v2-gallery/reviews/rev-ws3-look-1.json"
+  },
+  {
+   "lesson": "g3-words/ws6",
+   "commit": "6f82616a9",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/g3-words/ws1.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01DTZeS9mmBhL1gvHGBtd5ue",
+   "builder": "WS3 / WS3-VER builder seats",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T20:15Z",
+   "note": "Claude look, robot played to Done at both sizes (46 plays, 0 fails); paper review rev-ws3-1.json (REV-WS3) + docs/v2-gallery/reviews/rev-ws3-look-1.json"
+  },
+  {
+   "lesson": "g3-words/ws7",
+   "commit": "6f82616a9",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/g3-words/ws1.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01DTZeS9mmBhL1gvHGBtd5ue",
+   "builder": "WS3 / WS3-VER builder seats",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T20:15Z",
+   "note": "Claude look, robot played to Done at both sizes (46 plays, 0 fails); paper review rev-ws3-1.json (REV-WS3) + docs/v2-gallery/reviews/rev-ws3-look-1.json"
+  },
+  {
+   "lesson": "g3-words/ws9",
+   "commit": "6f82616a9",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/g3-words/ws1.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01DTZeS9mmBhL1gvHGBtd5ue",
+   "builder": "WS3 / WS3-VER builder seats",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T20:15Z",
+   "note": "Claude look, robot played to Done at both sizes (46 plays, 0 fails); paper review rev-ws3-1.json (REV-WS3) + docs/v2-gallery/reviews/rev-ws3-look-1.json"
+  },
+  {
+   "lesson": "g3-words/ws10",
+   "commit": "6f82616a9",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/g3-words/ws1.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01DTZeS9mmBhL1gvHGBtd5ue",
+   "builder": "WS3 / WS3-VER builder seats",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T20:15Z",
+   "note": "Claude look, robot played to Done at both sizes (46 plays, 0 fails); paper review rev-ws3-1.json (REV-WS3) + docs/v2-gallery/reviews/rev-ws3-look-1.json"
+  },
+  {
+   "lesson": "g3-words/ws11",
+   "commit": "6f82616a9",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/g3-words/ws1.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01DTZeS9mmBhL1gvHGBtd5ue",
+   "builder": "WS3 / WS3-VER builder seats",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T20:15Z",
+   "note": "Claude look, robot played to Done at both sizes (46 plays, 0 fails); paper review rev-ws3-1.json (REV-WS3) + docs/v2-gallery/reviews/rev-ws3-look-1.json"
+  },
+  {
+   "lesson": "g3-words/ws13",
+   "commit": "6f82616a9",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/g3-words/ws1.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01DTZeS9mmBhL1gvHGBtd5ue",
+   "builder": "WS3 / WS3-VER builder seats",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T20:15Z",
+   "note": "Claude look, robot played to Done at both sizes (46 plays, 0 fails); paper review rev-ws3-1.json (REV-WS3) + docs/v2-gallery/reviews/rev-ws3-look-1.json"
+  },
+  {
+   "lesson": "g3-words/ws14",
+   "commit": "6f82616a9",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/g3-words/ws1.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01DTZeS9mmBhL1gvHGBtd5ue",
+   "builder": "WS3 / WS3-VER builder seats",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T20:15Z",
+   "note": "Claude look, robot played to Done at both sizes (46 plays, 0 fails); paper review rev-ws3-1.json (REV-WS3) + docs/v2-gallery/reviews/rev-ws3-look-1.json"
+  },
+  {
+   "lesson": "g3-words/ws15",
+   "commit": "6f82616a9",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/g3-words/ws1.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01DTZeS9mmBhL1gvHGBtd5ue",
+   "builder": "WS3 / WS3-VER builder seats",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T20:15Z",
+   "note": "Claude look, robot played to Done at both sizes (46 plays, 0 fails); paper review rev-ws3-1.json (REV-WS3) + docs/v2-gallery/reviews/rev-ws3-look-1.json"
+  },
+  {
+   "lesson": "g3-words/ws16",
+   "commit": "6f82616a9",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/g3-words/ws1.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01DTZeS9mmBhL1gvHGBtd5ue",
+   "builder": "WS3 / WS3-VER builder seats",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T20:15Z",
+   "note": "Claude look, robot played to Done at both sizes (46 plays, 0 fails); paper review rev-ws3-1.json (REV-WS3) + docs/v2-gallery/reviews/rev-ws3-look-1.json"
+  },
+  {
+   "lesson": "g3-words/ws17",
+   "commit": "6f82616a9",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/g3-words/ws1.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01DTZeS9mmBhL1gvHGBtd5ue",
+   "builder": "WS3 / WS3-VER builder seats",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T20:15Z",
+   "note": "Claude look, robot played to Done at both sizes (46 plays, 0 fails); paper review rev-ws3-1.json (REV-WS3) + docs/v2-gallery/reviews/rev-ws3-look-1.json"
+  },
+  {
+   "lesson": "g3-words/ws18",
+   "commit": "6f82616a9",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/g3-words/ws1.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01DTZeS9mmBhL1gvHGBtd5ue",
+   "builder": "WS3 / WS3-VER builder seats",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T20:15Z",
+   "note": "Claude look, robot played to Done at both sizes (46 plays, 0 fails); paper review rev-ws3-1.json (REV-WS3) + docs/v2-gallery/reviews/rev-ws3-look-1.json"
+  },
+  {
+   "lesson": "g3-words/ws19",
+   "commit": "6f82616a9",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/g3-words/ws1.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01DTZeS9mmBhL1gvHGBtd5ue",
+   "builder": "WS3 / WS3-VER builder seats",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T20:15Z",
+   "note": "Claude look, robot played to Done at both sizes (46 plays, 0 fails); paper review rev-ws3-1.json (REV-WS3) + docs/v2-gallery/reviews/rev-ws3-look-1.json"
+  },
+  {
+   "lesson": "g3-words/ws22",
+   "commit": "6f82616a9",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/g3-words/ws1.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01DTZeS9mmBhL1gvHGBtd5ue",
+   "builder": "WS3 / WS3-VER builder seats",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T20:15Z",
+   "note": "Claude look, robot played to Done at both sizes (46 plays, 0 fails); paper review rev-ws3-1.json (REV-WS3) + docs/v2-gallery/reviews/rev-ws3-look-1.json"
+  },
+  {
+   "lesson": "g3-words/ws23",
+   "commit": "6f82616a9",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/g3-words/ws1.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01DTZeS9mmBhL1gvHGBtd5ue",
+   "builder": "WS3 / WS3-VER builder seats",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T20:15Z",
+   "note": "Claude look, robot played to Done at both sizes (46 plays, 0 fails); paper review rev-ws3-1.json (REV-WS3) + docs/v2-gallery/reviews/rev-ws3-look-1.json"
+  },
+  {
+   "lesson": "g3-words/ws25",
+   "commit": "6f82616a9",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/g3-words/ws1.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01DTZeS9mmBhL1gvHGBtd5ue",
+   "builder": "WS3 / WS3-VER builder seats",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T20:15Z",
+   "note": "Claude look, robot played to Done at both sizes (46 plays, 0 fails); paper review rev-ws3-1.json (REV-WS3) + docs/v2-gallery/reviews/rev-ws3-look-1.json"
+  },
+  {
+   "lesson": "g3-words/ws26",
+   "commit": "6f82616a9",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/g3-words/ws1.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01DTZeS9mmBhL1gvHGBtd5ue",
+   "builder": "WS3 / WS3-VER builder seats",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T20:15Z",
+   "note": "Claude look, robot played to Done at both sizes (46 plays, 0 fails); paper review rev-ws3-1.json (REV-WS3) + docs/v2-gallery/reviews/rev-ws3-look-1.json"
+  },
+  {
+   "lesson": "g3-words/ws27",
+   "commit": "6f82616a9",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/g3-words/ws1.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01DTZeS9mmBhL1gvHGBtd5ue",
+   "builder": "WS3 / WS3-VER builder seats",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T20:15Z",
+   "note": "Claude look, robot played to Done at both sizes (46 plays, 0 fails); paper review rev-ws3-1.json (REV-WS3) + docs/v2-gallery/reviews/rev-ws3-look-1.json"
   }
  ]
 }
