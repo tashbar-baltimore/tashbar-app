@@ -214,6 +214,18 @@
   },
   {
    "sn": "Reading comprehension",
+   "re": "^(reading/r2-[1-5])$",
+   "seat": "RD-BUILD",
+   "why": "2026-12-22: r2-1..5 are RD-BUILD pages (r2-3, r2-5 by RD-BUILD-2A, the RD-BUILD seat now)"
+  },
+  {
+   "sn": "Reading comprehension",
+   "re": "^(reading/r5-[1-3])$",
+   "seat": "RD-BUILD-5A",
+   "why": "2026-12-22: r5-1..3 built by RD-BUILD-5A (before RD-CORE r1-r6 rule)"
+  },
+  {
+   "sn": "Reading comprehension",
    "re": "^(T-|reading/t|reading/r[1-6]-)",
    "seat": "RD-CORE",
    "why": "MON 2026-12-22: RD-CORE's Review Room player and rd-unit.js are the ones kept"
