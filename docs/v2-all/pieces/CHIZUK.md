@@ -3,8 +3,8 @@
 Seat CHIZUK, session_01A6aeygSZto6YdcXGwuEEKf, claimed 2026-12-22 06:20 UTC (MONDAY.md START HERE, section 1). Lock `claude/claim-chizuk`.
 
 ## What it is (one shared fix, no lesson file changed)
-- `v2/app/stage/stage.js`: `STAGE.LINES`, 50 short lines for five moments: a right answer (12, plus 6 that name what he did), effort (7), a retry / coaching on a miss (8), getting better (8), mastery (5 streak lines + 4 for the end of a lesson).
-  - `STAGE.right(el, { what })` / `STAGE.wrong(el, { what })` pick the moment by themselves: a right answer after 15 s is effort; a fixed miss, a gate that came back, or the first right after a miss is getting better; 3, 6 and 10 (and every 10) in a row is mastery.
+- `v2/app/stage/stage.js`: `STAGE.LINES`, 50 short lines for five moments: a right answer (11, plus 6 that name what he did), effort (7), a retry / coaching on a miss (8), getting better (3 for a fixed miss on the same question + 5 for the next question after a miss), mastery (6 streak lines + 4 for the end of a lesson).
+  - `STAGE.right(el, { what })` (a lesson item opts in with `cheerWhat: 'the clue'`; pv.js no longer reads `it.what`, which some lessons use as a label) / `STAGE.wrong(el, { what })` pick the moment by themselves: a right answer after 15 s is effort; a fixed miss, a gate that came back, or the first right after a miss is getting better; 3, 6 and 10 (and every 10) in a row is mastery.
   - Each moment's lines come round in a shuffled bag; never the same line twice in a row.
   - The last line is `STAGE.cheerLine` / `STAGE.cheerKind`; `STAGE.praise(moment, ctx)` gives a line; `STAGE.cheer(moment, ctx)` shows it; `STAGE.state().cheers` lists the last 20 (tests).
   - Sounds: four short right-answer tunes, a little higher as the streak climbs; a bigger tune at 3 and 6 in a row (10 keeps its banner and bonus); a soft two-note "hmm" on a miss instead of the old buzzer.
@@ -24,3 +24,9 @@ Seat CHIZUK, session_01A6aeygSZto6YdcXGwuEEKf, claimed 2026-12-22 06:20 UTC (MON
 - A person listens on a Chromebook (voice timing of the milestone line next to a game's own lines).
 - Games with their own praise text (Sky Bridges `banner('It fits! Good eye.')`, Word Tower, Focus Cart) can pass `{ what }` to `S.right` and drop their own fixed line: the game's owner seat (G-SKI, G-WATER, G-MOTO, GFX-KIT) does that in its upgrade.
 - When NARRATION lands `STAGE.speakThen`, `STAGE.sayIdle` already uses it.
+
+## Fresh review 1 (docs/v2-all/reviews/chizuk-rev1.json) and fixes (2026-12-22)
+- must_fix 1, the game note sat on Market Street's instruction line: `STAGE.note` now goes only where `STAGE.clear` finds no words, button, picture or tappable card (pointer cursor) under it, beside the answer first, then open space in the middle of the scene; none clear: no note (sound and sparks still cheer); if words appear under it (the next instruction) it leaves at once. Looked at live in Market Street (MATH.MEAS.L01.01) at 1366 (beside the card) and 390 (in the sky, clear of the ribbons). chizuk.js now fails a note over an instruction line.
+- must_fix 2, geo3's `what: 'corner'` label would have been praised ("You found corner!"): pv.js passes `it.cheerWhat` only.
+- should_fix done: "You fixed it!" only for the same question; the next question after a miss gets the "getting better" lines; coaching lines no longer promise what does not come ("Watch this", "One small fix") or say "Close!" on any miss; line counts in this file.
+- should_fix open: naming what he did (2/5): lessons and games add `cheerWhat` / `{ what }` (batch owners and game seats); Market Street's own "Zoom!" + bubble + the note (MKT-REV / M5 can set `STAGE.noCheer = true`); sparks over lesson text for a second.

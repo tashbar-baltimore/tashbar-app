@@ -53,17 +53,21 @@ module.exports = async function (browser) {
   for (const calm of [false, true]) {
     const { ctx, pg, errs } = await open('games/market/index.html', { calm });
     const r = await pg.evaluate(async () => {
-      const S = STAGE; S.game = true; const el = document.querySelector('button') || document.body;
-      S.item(); S.right(el); const note = document.querySelector('.st-cheer'), pe = note ? getComputedStyle(note).pointerEvents : 'none', sparks = document.querySelectorAll('.st-spark').length;
+      const S = STAGE; S.game = true; document.querySelectorAll('.gk-open,[role=dialog]').forEach(e => e.remove());
+      const el = document.createElement('button'); el.textContent = '7'; el.style.cssText = 'position:fixed;left:300px;top:420px;width:90px;height:64px;z-index:5'; document.body.appendChild(el);
+      const ins = document.createElement('p'); ins.textContent = 'Tap the longest ribbon.'; ins.style.cssText = 'position:fixed;left:200px;top:340px;width:300px;height:60px;margin:0;z-index:5;font-size:28px'; document.body.appendChild(ins);
+      S.item(); S.right(el); const note = document.querySelector('.st-cheer'), nb = note && note.getBoundingClientRect(), ib = ins.getBoundingClientRect(),
+        overIns = !!nb && !(nb.right <= ib.left || nb.left >= ib.right || nb.bottom <= ib.top || nb.top >= ib.bottom), pe = note ? getComputedStyle(note).pointerEvents : 'none', sparks = document.querySelectorAll('.st-spark').length;
       window.__said = []; window.__busy = true; S.item(); S.streak = 2; S.right(el); const talkedOver = window.__said.length;
       window.__busy = false; S.item(); S.streak = 5; S.right(el); const said = window.__said.slice();
       S.mute = true; window.__said = []; S.item(); S.streak = 9; S.right(el); S.item(); S.wrong(el); const muted = window.__said.length; S.mute = false;
       const box = note ? note.getBoundingClientRect() : { left: 0, right: 1, top: 0, bottom: 1 };
-      return { hasNote: !!note, pe, sparks, talkedOver, said, muted, inside: box.left >= 0 && box.right <= innerWidth && box.top >= 0 && box.bottom <= innerHeight };
+      return { hasNote: !!note, overIns, pe, sparks, talkedOver, said, muted, inside: box.left >= 0 && box.right <= innerWidth && box.top >= 0 && box.bottom <= innerHeight };
     });
     const tag = calm ? ' (Calm)' : '';
     if (!r.hasNote) bad('a game shows no cheer note' + tag);
     if (r.pe !== 'none') bad('the cheer note takes taps' + tag);
+    if (r.overIns) bad('the cheer note covers an instruction line' + tag);
     if (!r.inside) bad('the cheer note is off the screen' + tag);
     if (calm && r.sparks) bad('Calm still shows ' + r.sparks + ' sparks');
     if (!calm && !r.sparks) bad('a right answer shows no sparks');
@@ -71,7 +75,7 @@ module.exports = async function (browser) {
     if (!r.said.length) bad('6 in a row in a game said nothing' + tag);
     if (r.muted) bad('muted, the stage still spoke' + tag);
     if (errs.length) bad('page errors on games/market' + tag + ': ' + errs.join(' | '));
-    if (!out.fails.length) out.oks.push(`CHIZUK game${tag}: note takes no tap, ${calm ? 'no sparks' : 'sparks'}, waits for the voice, says "${r.said[0]}" at 6 in a row, silent when muted`);
+    if (!out.fails.length) out.oks.push(`CHIZUK game${tag}: note takes no tap and never covers the instruction, ${calm ? 'no sparks' : 'sparks'}, waits for the voice, says "${r.said[0]}" at 6 in a row, silent when muted`);
     await ctx.close();
   }
   return out;

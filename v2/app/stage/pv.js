@@ -655,11 +655,11 @@
     var finish = function (ok, ans, el, why) {
       if (ok && typeof it.onRight === 'function') it.onRight(ans);   /* a lesson keeps what he made right (L23-G3 dec3: the prices he wrote go on the board) */
       if (quiet) { done(ok, it, ans); return; }
-      if (ok) { STAGE.right(el, { what: it.what }); PV.cheer(STAGE.cheerLine || 'Yes!', it.pay || ''); PV.lock(); PV.next('Next', function () { done(true, it, ans); }); }
+      if (ok) { STAGE.right(el, { what: it.cheerWhat }); PV.cheer(STAGE.cheerLine || 'Yes!', it.pay || ''); PV.lock(); PV.next('Next', function () { done(true, it, ans); }); }
       else {
         /* in the big moment, a wrong move first shows what it made (you packed 142; your coins make 30¢), then how to fix it */
         var res = sc.sec === 'build' && it.why ? PV.resultOf(it, ans) : '';
-        STAGE.wrong(el, { what: it.what }); PV.coach(STAGE.cheerLine, (res ? '<b>' + res + '</b><br>' : '') + why); PV.lock(); PV.next('Next', function () { done(false, it, ans); }); }
+        STAGE.wrong(el, { what: it.cheerWhat }); PV.coach(STAGE.cheerLine, (res ? '<b>' + res + '</b><br>' : '') + why); PV.lock(); PV.next('Next', function () { done(false, it, ans); }); }
     };
     var body = '';
     if (it.kind === 'scene' && it.op) {   /* he puts it.b pieces onto it.a (op '+': tap the pile) or takes it.b away (op '-': tap a piece), in the scene

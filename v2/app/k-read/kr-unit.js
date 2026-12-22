@@ -283,7 +283,7 @@
 
     var lastFam = null;
     var rhyme = function () { var fam = pick(RIME.filter(function (f) { return f !== lastFam; })); lastFam = fam; var t = fam[0], yes = fam.slice(1, 3), no = [];
-      var SAFE = CLAP[1].filter(function (w) { return BAN.indexOf(w) < 0; }).concat(['bug', 'lock', 'rock', 'shell', 'goat', 'snake', 'spoon', 'star', 'car', 'tree', 'bee', 'key', 'map', 'pin', 'pot', 'pan', 'net', 'nut', 'nest', 'egg', 'ant', 'ink']);
+      var SAFE = CLAP[1].filter(function (w) { return BAN.indexOf(w) < 0; }).concat(['bug', 'lock', 'rock', 'shell', 'goat', 'snake', 'spoon', 'star', 'car', 'tree', 'bee', 'key', 'map', 'pin', 'pot', 'pan', 'net', 'nut', 'nest', 'egg', 'ant', 'ink']).filter(function (w) { return BAN.indexOf(w) < 0; });   /* review 3: the added words were never checked against BAN */
       shuffle(SAFE).forEach(function (w) { if (no.length < 6 - yes.length && no.indexOf(w) < 0 && fam.indexOf(w) < 0 && !fam.some(function (f) { return f.slice(-2) === w.slice(-2) || f.slice(-1) === w.slice(-1); })) no.push(w); });
       return on({ kind: 'findall', say: 'Tap the picture' + (yes.length > 1 ? 's' : '') + ' that rhyme' + (yes.length > 1 ? '' : 's') + ' with ' + t + '.', show: '<div class="krkey"><img src="' + PIC[t] + '" alt=""></div>',
         cards: shuffle(yes.concat(no)).map(card), find: yes.map(card), why: '<b>' + yes.join(', ') + '</b> end' + (yes.length > 1 ? '' : 's') + ' like ' + t + '.', short: 'Rhymes with ' + t, ansText: yes.join(', ') }); };

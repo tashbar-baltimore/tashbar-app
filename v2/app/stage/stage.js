@@ -180,7 +180,7 @@
       var first = !S.paid && !S.miss, ms = Date.now() - (S.t0 || Date.now()), mile = first && S.MILES(S.streak + 1);
       S.glow(); S.cheerTone(first ? S.streak + 1 : 0);
       if (!S.cheered) { S.cheered = true;   /* one cheer per question: a fixed miss or a gate that came back is "getting better" */
-        S.cheer(!first ? 'better' : mile ? 'mastery' : S.prevMiss ? 'better' : ms > 15000 ? 'effort' : 'right', Object.assign({ n: S.streak + 1, el: el, big: !!mile }, ctx || {})); }
+        S.cheer(!first ? 'better' : mile ? 'mastery' : S.prevMiss ? 'back' : ms > 15000 ? 'effort' : 'right', Object.assign({ n: S.streak + 1, el: el, big: !!mile }, ctx || {})); }
       S.burst(el, mile ? 30 : 14);
       if (S.paid || S.miss) { S.prevMiss = false; return; }
       S.paid = true; S.firstTry++; S.streak++; if (S.streak > S.bestStreak) S.bestStreak = S.streak; S.cents += S.rates.right;
@@ -229,8 +229,9 @@
       right: ['Yes!', "That's it!", 'You got it!', 'Nice work!', 'Exactly right!', 'Sharp thinking!', 'You nailed it!', 'Spot on!', 'Good eye!', 'Way to go!', 'Smart move!'],
       rightWhat: ['You found {what}!', 'Yes, {what}!', 'You got {what}!', 'Good eye for {what}!', 'You worked out {what}!', '{What}. Exactly!'],
       effort: ['You stuck with it!', 'You kept thinking. It worked!', 'You took your time and got it.', 'A hard one, and you did it!', 'That took real thinking!', "You didn't give up!", 'Careful work pays off.'],
-      retry: ["Almost. Let's try it this way.", 'Not yet. Here is the way.', 'Close! Look at it this way.', 'Good try. Here is how.', "Let's look at it together.", 'Not quite. Watch this.', "That's okay. Let's see why.", 'Almost there. One small fix.'],
-      better: ['You fixed it!', "That's it, you figured it out!", "Look how far you've come!", "You're getting stronger!", 'Better and better!', 'You learned from that one!', "Now you've got it!", "You're getting the hang of it!"],
+      retry: ["Let's try it this way.", 'Not yet. Here is the way.', "Let's look at it this way.", 'Good try. Here is how.', "Let's look at it together.", "Not quite. Here's the idea.", "That's okay. Let's see why.", 'Mistakes help us learn. Look here.'],
+      better: ['You fixed it!', "That's it, you figured it out!", "Now you've got it!"],   /* the same question, right after a miss */
+      back: ["Look how far you've come!", "You're getting stronger!", 'Better and better!', 'You learned from that one!', "You're getting the hang of it!"],   /* the next question right after a miss */
       mastery: ['{n} in a row!', '{n} in a row. Wow!', 'You really know this now!', "Look at that streak!", "You're a pro at this!", "That's real skill!"],
       masteryEnd: ['You mastered it!', 'Wonderful work today!', "You've got this skill now!", 'Be proud of that work!']
     },
@@ -251,6 +252,7 @@
     },
     praise: function (moment, ctx) {
       ctx = ctx || {}; var L = S.LINES, what = String(ctx.what || '').replace(/<[^>]+>/g, '').trim(), key = moment, list = L[moment] || L.right;
+      if (moment === 'back') { key = 'back'; list = L.back; }
       if (moment === 'right' && what && what.split(/\s+/).length <= 4 && Math.random() < 0.6) { key = 'rightWhat'; list = L.rightWhat; }
       if (moment === 'mastery' && (ctx.end || !ctx.n || ctx.n < 3)) { key = 'masteryEnd'; list = L.masteryEnd; }
       var t = '', tries = 0; do { t = S.pickOf(key, list); tries++; } while (t === S._lastPraise && tries < 4);
@@ -268,12 +270,29 @@
     note: function (t, el, moment, big) {
       var old = document.querySelector('.st-cheer'); if (old) old.remove();
       var d = document.createElement('div'); d.className = 'st-cheer ' + (moment === 'retry' ? 'coach' : 'yay') + (big ? ' big' : '') + (S.calm() ? ' still' : '');
-      d.setAttribute('role', 'status'); d.textContent = t; document.body.appendChild(d);
-      var r = el && el.getBoundingClientRect ? el.getBoundingClientRect() : null, w = d.offsetWidth || 160, h = d.offsetHeight || 40,
-        x = r ? r.left + r.width / 2 - w / 2 : innerWidth / 2 - w / 2, y = r ? r.top - h - 10 : 80;
-      if (y < 64) y = r ? Math.min(innerHeight - h - 8, r.bottom + 10) : 64;   /* under the answer when there is no room above (the HUD is at the top) */
-      d.style.left = Math.max(6, Math.min(innerWidth - w - 6, x)) + 'px'; d.style.top = Math.max(6, y) + 'px';
-      setTimeout(function () { d.remove(); }, big ? 1500 : 1000);
+      d.setAttribute('role', 'status'); d.textContent = t; d.style.visibility = 'hidden'; document.body.appendChild(d);
+      var r = el && el.getBoundingClientRect ? el.getBoundingClientRect() : null, w = d.offsetWidth || 160, h = d.offsetHeight || 40, W = innerWidth, H = innerHeight,
+        cx = r ? r.left + r.width / 2 : W / 2, cands = r ? [[cx - w / 2, r.top - h - 10], [cx - w / 2, r.bottom + 10], [r.right + 10, r.top + r.height / 2 - h / 2], [r.left - w - 10, r.top + r.height / 2 - h / 2], [W / 2 - w / 2, H * 0.3], [W / 2 - w / 2, H * 0.45]] : [[W / 2 - w / 2, 70], [W / 2 - w / 2, H * 0.3]];   /* last: open space in the middle of the scene */
+      /* review chizuk-rev1: the note sat on a game's instruction line. It goes only where it covers no words, button, answer card or picture
+         he needs; nowhere clear: no note (the sound and sparks still cheer). If words appear under it (the next instruction), it leaves at once. */
+      var pos = null; for (var i = 0; i < cands.length && !pos; i++) { var x = Math.max(6, Math.min(W - w - 6, cands[i][0])), y = Math.max(64, Math.min(H - h - 6, cands[i][1])); if (S.clear(x, y, w, h, el)) pos = [x, y]; }
+      if (!pos) { d.remove(); S.noteAt = null; return; }
+      d.style.left = pos[0] + 'px'; d.style.top = pos[1] + 'px'; d.style.visibility = ''; S.noteAt = pos;
+      var end = Date.now() + (big ? 1500 : 1000), watch = setInterval(function () {
+        if (!d.isConnected || Date.now() > end || !S.clear(pos[0], pos[1], w, h, el)) { clearInterval(watch); d.remove(); } }, 150);
+    },
+    /* is this box free of anything he reads or taps? (a big background, a 3D canvas or the scene's frame do not count) */
+    clear: function (x, y, w, h, own) {
+      if (!document.elementsFromPoint) return true; var big = innerWidth * innerHeight * 0.35;
+      for (var i = 0; i < 3; i++) for (var j = 0; j < 3; j++) {
+        var px = x + w * (0.1 + 0.4 * i), py = y + h * (0.15 + 0.35 * j), es = document.elementsFromPoint(px, py);
+        for (var k = 0; k < es.length; k++) { var e = es[k]; if (e.classList && e.classList.contains('st-cheer')) continue;
+          if (e === document.body || e === document.documentElement || e.tagName === 'CANVAS' || e.tagName === 'MAIN') break;
+          var rb = e.getBoundingClientRect(); if (rb.width * rb.height > big && e.tagName !== 'BUTTON') break;   /* a background or a panel: look no further */
+          if (/^(BUTTON|A|INPUT|SELECT|TEXTAREA|IMG|SVG|VIDEO)$/i.test(e.tagName) || e.getAttribute('role') === 'button' || e.hasAttribute('data-tap') || getComputedStyle(e).cursor === 'pointer') return false;   /* an answer card drawn as a div is tappable too */
+          for (var n = e.firstChild; n; n = n.nextSibling) if (n.nodeType === 3 && /\S/.test(n.nodeValue)) return false;
+          break; } }
+      return true;
     },
     /* say it only when the voice is free: never cut off an instruction or a question (COORD-ROUTE-6 section 1) */
     sayIdle: function (t) {
