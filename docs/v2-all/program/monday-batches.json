@@ -387,6 +387,20 @@
   "id": "WS3-VERIFY-WS3-VER",
   "sn": "Word Study and Spelling",
   "g": "3",
+  "m": "VERIFY (checks)",
+  "n": 2,
+  "ids": [
+   "g3-words/ws3",
+   "g3-words/ws5"
+  ],
+  "owner": "WS3-VER",
+  "rev": "WS4",
+  "due": "2026-12-26"
+ },
+ {
+  "id": "WS3-VERIFY-WS3-VER",
+  "sn": "Word Study and Spelling",
+  "g": "3",
   "m": "VERIFY (look)",
   "n": 6,
   "ids": [
@@ -415,6 +429,21 @@
   "due": "2026-12-26"
  },
  {
+  "id": "WS4-VERIFY-WS1-CONNEC",
+  "sn": "Word Study and Spelling",
+  "g": "4",
+  "m": "VERIFY (checks)",
+  "n": 3,
+  "ids": [
+   "g4-words/ws2",
+   "g4-words/ws4",
+   "g4-words/ws9"
+  ],
+  "owner": "WS1-CONNEC",
+  "rev": "WS4",
+  "due": "2026-12-26"
+ },
+ {
   "id": "WS4-VERIFY",
   "sn": "Word Study and Spelling",
   "g": "4",
@@ -440,17 +469,14 @@
   "sn": "Word Study and Spelling",
   "g": "4",
   "m": "VERIFY (look)",
-  "n": 18,
+  "n": 15,
   "ids": [
    "g4-words/ws1",
-   "g4-words/ws2",
    "g4-words/ws3",
-   "g4-words/ws4",
    "g4-words/ws5",
    "g4-words/ws6",
    "g4-words/ws7",
    "g4-words/ws8",
-   "g4-words/ws9",
    "g4-words/ws10",
    "g4-words/ws11",
    "g4-words/ws12",
@@ -476,6 +502,20 @@
   ],
   "owner": "WS1-CONNEC",
   "rev": "WS4",
+  "due": "2026-12-26"
+ },
+ {
+  "id": "WS5-VERIFY-S1-FIX",
+  "sn": "Word Study and Spelling",
+  "g": "5",
+  "m": "VERIFY (checks)",
+  "n": 2,
+  "ids": [
+   "g5-words/ws5",
+   "g5-words/ws14"
+  ],
+  "owner": "S1-FIX",
+  "rev": "WS6",
   "due": "2026-12-26"
  },
  {

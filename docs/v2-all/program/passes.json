@@ -3195,18 +3195,24 @@
 "at": "6f82616a9",
 "ok": true,
 "reviewer": "session_01DTZeS9mmBhL1gvHGBtd5ue",
-"stale": [],
+"stale": [
+"v2/app/g3-words/ws3.js"
+],
 "why": ""
 },
 "play": {
 "at": "6f82616a9",
 "both": true,
-"stale": []
+"stale": [
+"v2/app/g3-words/ws3.js"
+]
 },
 "rules": {
 "at": "ee2f2af4f",
 "ok": true,
-"stale": []
+"stale": [
+"v2/app/g3-words/ws3.js"
+]
 }
 },
 "g3-words/ws4": {
@@ -3241,18 +3247,24 @@
 "at": "6f82616a9",
 "ok": true,
 "reviewer": "session_01DTZeS9mmBhL1gvHGBtd5ue",
-"stale": [],
+"stale": [
+"v2/app/g3-words/ws5.js"
+],
 "why": ""
 },
 "play": {
 "at": "6f82616a9",
 "both": true,
-"stale": []
+"stale": [
+"v2/app/g3-words/ws5.js"
+]
 },
 "rules": {
 "at": "ee2f2af4f",
 "ok": true,
-"stale": []
+"stale": [
+"v2/app/g3-words/ws5.js"
+]
 }
 },
 "g3-words/ws6": {
@@ -4147,12 +4159,16 @@
 "play": {
 "at": "db009043a",
 "both": true,
-"stale": []
+"stale": [
+"v2/app/g4-words/ws2.js"
+]
 },
 "rules": {
 "at": "31ca7d0ff",
 "ok": true,
-"stale": []
+"stale": [
+"v2/app/g4-words/ws2.js"
+]
 }
 },
 "g4-words/ws20": {
@@ -4327,12 +4343,16 @@
 "play": {
 "at": "db009043a",
 "both": true,
-"stale": []
+"stale": [
+"v2/app/g4-words/ws4.js"
+]
 },
 "rules": {
 "at": "31ca7d0ff",
 "ok": true,
-"stale": []
+"stale": [
+"v2/app/g4-words/ws4.js"
+]
 }
 },
 "g4-words/ws5": {
@@ -4407,12 +4427,16 @@
 "play": {
 "at": "db009043a",
 "both": true,
-"stale": []
+"stale": [
+"v2/app/g4-words/ws9.js"
+]
 },
 "rules": {
 "at": "31ca7d0ff",
 "ok": true,
-"stale": []
+"stale": [
+"v2/app/g4-words/ws9.js"
+]
 }
 },
 "g5-math/cgrid6": {
@@ -4854,18 +4878,24 @@
 "at": "033461ed8",
 "ok": true,
 "reviewer": "session_01DTZeS9YjbnPzwz9SV8J8bM",
-"stale": [],
+"stale": [
+"v2/app/g5-words/ws14.js"
+],
 "why": ""
 },
 "play": {
 "at": "033461ed8",
 "both": true,
-"stale": []
+"stale": [
+"v2/app/g5-words/ws14.js"
+]
 },
 "rules": {
 "at": "bc446a4c4",
 "ok": true,
-"stale": []
+"stale": [
+"v2/app/g5-words/ws14.js"
+]
 }
 },
 "g5-words/ws15": {
@@ -5174,18 +5204,24 @@
 "at": "033461ed8",
 "ok": true,
 "reviewer": "session_01DTZeS9YjbnPzwz9SV8J8bM",
-"stale": [],
+"stale": [
+"v2/app/g5-words/ws5.js"
+],
 "why": ""
 },
 "play": {
 "at": "033461ed8",
 "both": true,
-"stale": []
+"stale": [
+"v2/app/g5-words/ws5.js"
+]
 },
 "rules": {
 "at": "bc446a4c4",
 "ok": true,
-"stale": []
+"stale": [
+"v2/app/g5-words/ws5.js"
+]
 }
 },
 "g5-words/ws6": {
