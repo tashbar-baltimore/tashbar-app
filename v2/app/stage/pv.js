@@ -369,12 +369,16 @@
     for (var j = lo; j <= M; j++) { if (j) h += lab(X(j), Y(0) + 15, sg(j), 'middle') + lab(X(0) - 5, Y(j) + 4, sg(j), 'end'); }
     h += lab(X(0) - 5, Y(0) + 15, '0', 'end');
     if (o.path && o.path.length > 1) h += '<polyline points="' + o.path.map(function (q) { return X(q[0]) + ',' + Y(q[1]); }).join(' ') + '" fill="none" stroke="#ffb000" stroke-width="5" stroke-dasharray="9 6" stroke-linecap="round"/>';
+    /* o.paths (L68-REST, sys9): several solid lines, each its own colour (two lines and the point on both) */
+    (o.paths || []).forEach(function (pp, k) { var pl = pp.map(function (q) { return X(q[0]) + ',' + Y(q[1]); }).join(' '), c = ['#1f6fb2', '#d9473b', '#2e8b3a'][k % 3];
+      h += '<polyline points="' + pl + '" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round"/><polyline points="' + pl + '" fill="none" stroke="' + c + '" stroke-width="4.5" stroke-linecap="round"/>'; });
     var ps = (o.pinSize || 1.9) * cs, TF = { flipx: 'scale(1,-1)', flipy: 'scale(-1,1)', half: 'rotate(180)', cw: 'rotate(90)', ccw: 'rotate(-90)' };
     /* q[3]: how the picture is turned, as words in order ('flipx', 'flipy', 'half', 'cw', 'ccw'); q[4]: see-through (the tile before the move) */
     (o.pins || []).forEach(function (q) { var cx = X(q[0]), cy = Y(q[1]), t = q[3] ? 'translate(' + cx + ' ' + cy + ') ' + q[3].split(' ').reverse().map(function (w) { return TF[w] || ''; }).join(' ') + ' translate(' + (-cx) + ' ' + (-cy) + ')' : '';
       h += '<image href="' + q[2] + '" x="' + (cx - ps / 2) + '" y="' + (cy - ps / 2) + '" width="' + ps + '" height="' + ps + '"' + (t ? ' transform="' + t + '"' : '') + (q[4] ? ' opacity="' + q[4] + '"' : '') + '/>'; });
     (o.pts || []).forEach(function (q) { h += '<circle cx="' + X(q[0]) + '" cy="' + Y(q[1]) + '" r="7" fill="#d9473b" stroke="#fff" stroke-width="2.5"/>' + (q[2] ? lab(X(q[0]) + 10, Y(q[1]) - 9, q[2], 'start') : ''); });
-    if (o.tap) for (var x = lo; x <= M; x++) for (var y = lo; y <= M; y++) h += '<circle data-pl="' + x + ',' + y + '" cx="' + X(x) + '" cy="' + Y(y) + '" r="13" fill="transparent" style="cursor:pointer"/>';
+    /* each crossing owns the whole cell around it (L68-REST 2026-12-22, fresh review: 14 px circles at 390), so a near tap lands on the nearest crossing */
+    if (o.tap) for (var x = lo; x <= M; x++) for (var y = lo; y <= M; y++) h += '<rect data-pl="' + x + ',' + y + '" x="' + (X(x) - cs / 2) + '" y="' + (Y(y) - cs / 2) + '" width="' + cs + '" height="' + cs + '" fill="transparent" style="cursor:pointer"/>';
     return '<div class="pv-ongrid" style="left:' + (b[0] - fx) + '%;top:' + (b[1] - fy) + '%;width:' + (b[2] - b[0] + 2 * fx) + '%;height:' + (b[3] - b[1] + 2 * fy) + '%"><svg viewBox="' + (-P) + ' ' + (-P) + ' ' + (W + 2 * P) + ' ' + (W + 2 * P) + '" preserveAspectRatio="none" role="img" aria-label="a grid on the picture">' + h + '</svg></div>';
   };
   /* "I do" on a grid in the scene: base = { box, min, max, pinSize }; each step { line, pins, pts, path } shows, one after another */
@@ -1057,7 +1061,7 @@
        he taps one crossing to put his dot there (a new tap moves it), then Check. Right when his dot is at it.at = [x, y]. Nothing else uses this kind. */
       /* it.min (Level 7, seat M2): a negative start (e.g. -6) gives all four quadrants, the axes cross at (0, 0) */
       var M = it.max || 10, lo = it.min || 0, cs = 30, ox = 30, oy = 10, at = null, gx = function (x) { return ox + (x - lo) * cs; }, gy = function (y) { return oy + (M - y) * cs; }, sg = function (v) { return v < 0 ? '−' + (-v) : String(v); };
-      PV.show(sc, head + STAGE.say(it.say) + (it.show || '') + '<div class="partbox" id="plb"></div><div class="hopbtns"><button class="trade" id="plk">Check</button></div>');
+      PV.show(sc, head + STAGE.say(it.say) + (it.show || '') + '<div class="partbox" id="plb"></div>' + (it.readout ? '<p class="runline" id="plat">Tap the grid.</p>' : '') + '<div class="hopbtns"><button class="trade" id="plk">Check</button></div>');   /* it.readout: his point in words (a phone grid is small) */
       var drawP = function () { var h = '<svg viewBox="0 0 ' + (ox + (M - lo) * cs + 16) + ' ' + (oy + (M - lo) * cs + 34) + '" style="width:460px;max-width:90vw;max-height:62vh;height:auto;touch-action:manipulation" role="img" aria-label="a grid">';
         for (var i = lo; i <= M; i++) { h += '<line x1="' + gx(i) + '" y1="' + gy(lo) + '" x2="' + gx(i) + '" y2="' + gy(M) + '" stroke="' + (i ? '#e2d3b6' : '#3a2510') + '" stroke-width="' + (i ? 1.2 : 2.5) + '"/>' +
           '<line x1="' + gx(lo) + '" y1="' + gy(i) + '" x2="' + gx(M) + '" y2="' + gy(i) + '" stroke="' + (i ? '#e2d3b6' : '#3a2510') + '" stroke-width="' + (i ? 1.2 : 2.5) + '"/>' +
@@ -1073,8 +1077,8 @@
         finish(ok, '(' + at.map(sg).join(', ') + ')', $('#plk'), it.why || ('Across ' + it.at[0] + ', then up ' + it.at[1] + '.')); };
       if (it.box && $('#pvspots')) {   /* on the scene (quad7): the grid lies on the picture; his dot is it.pin, the thing he puts there; it.path a dashed line on it (S1-FIX, slope9: the cable) */
         $('#plb').style.display = 'none';
-        drawP = function () { $('#pvspots').innerHTML = PV.sceneGrid({ box: it.box, min: lo, max: M, tap: true, pinSize: it.pinSize, path: it.path, pts: (it.pts || []).concat(at && !it.pin ? [[at[0], at[1], '']] : []), pins: (it.pins || []).concat(at && it.pin ? [[at[0], at[1], it.pin, it.pinT]].concat((it.pinCells || []).map(function (c) { return [at[0] + c[0], at[1] + c[1], it.pin, it.pinT]; }).filter(function (q) { return q[0] >= lo && q[0] <= M && q[1] >= lo && q[1] <= M; })) : []) });   /* it.pinCells: the other cells of his piece (tran9's L) */
-          $('#pvsc').classList.add('asking');
+        drawP = function () { $('#pvspots').innerHTML = PV.sceneGrid({ box: it.box, min: lo, max: M, tap: true, pinSize: it.pinSize, path: it.path, paths: it.paths, pts: (it.pts || []).concat(at && !it.pin ? [[at[0], at[1], '']] : []), pins: (it.pins || []).concat(at && it.pin ? [[at[0], at[1], it.pin, it.pinT]].concat((it.pinCells || []).map(function (c) { return [at[0] + c[0], at[1] + c[1], it.pin, it.pinT]; }).filter(function (q) { return q[0] >= lo && q[0] <= M && q[1] >= lo && q[1] <= M; })) : []) });   /* it.pinCells: the other cells of his piece (tran9's L) */
+          $('#pvsc').classList.add('asking'); if (it.readout && at && $('#plat')) $('#plat').textContent = (it.readout === true ? 'Your point: ' : it.readout) + '(' + at.map(sg).join(', ') + ')';
           $$('[data-pl]').forEach(function (g) { g.onclick = function () { at = g.dataset.pl.split(',').map(Number); STAGE.tone([[560, .04, .06, 'sine']]); drawP(); }; }); };
       }
       drawP(); return;
@@ -1399,6 +1403,13 @@
       };
       drawM(); return;
     }
+    /* PV.workOn(it, sel) (G4-FIX 2026-12-22, check S1): it.on = [x0, y0, x1, y1] in % of the scene picture (the order sheet, the packing
+       list): the written work (sel: the long division, the two rows, the answer line) moves onto that place in the picture, shrunk to fit;
+       the keypad and the step line stay in the task card. Under 700 px the work stays in the card (too small to read on a phone). */
+    PV.workOn = function (it, sel) { var host = $('#pvspots'), el = $('#w ' + sel); if (!it.on || !host || !el || window.innerWidth < 700) return;
+      var b = it.on; host.innerHTML = '<div class="pv-onwork" style="left:' + b[0] + '%;top:' + b[1] + '%;width:' + (b[2] - b[0]) + '%;height:' + (b[3] - b[1]) + '%"><div class="pv-onin"></div></div>';
+      var box = $('#pvspots .pv-onwork'), inn = $('#pvspots .pv-onin'); inn.appendChild(el); if ($('#pvsc')) $('#pvsc').classList.add('asking');
+      var k = Math.min(1, (box.clientWidth - 6) / Math.max(1, inn.offsetWidth), (box.clientHeight - 6) / Math.max(1, inn.offsetHeight)); inn.style.transform = 'scale(' + k.toFixed(3) + ')'; };
     if (it.kind === 'mul2') {   /* MULTIPLY BY 2 DIGITS, the standard way (Grade 5): it.a (2-4 digits) × it.b (2 digits). Row 1: a × the ones digit; row 2: a × the tens
          (a 0 holds the ones place); then he adds the two rows. it._steps = row 1, row 2, the total. */
       var mo = it.b % 10, mt = it.b - mo, mr = [it.a * mo, it.a * mt], mv = [], mi = 0, mbuf = '', mbad = false;
@@ -1411,7 +1422,7 @@
           line(cell(0), 'mp' + (mi === 0 ? ' cur' : '')) + line(cell(1), 'mp' + (mi === 1 ? ' cur' : ''), '+') + line(mi >= 2 ? cell(2) : '', 'mt' + (mi === 2 ? ' cur' : '')) + '</div>';
         h += '<div class="arun">' + (mi === 0 ? PV.fmt(it.a) + ' × ' + mo + ' = ?' : mi === 1 ? PV.fmt(it.a) + ' × ' + mt + ' = ?' : PV.fmt(mv[0]) + ' + ' + PV.fmt(mv[1]) + ' = ?') + '</div>';
         h += '<div class="keys">' + [1, 2, 3, 4, 5, 6, 7, 8, 9, 0].map(function (n) { return '<button data-k="' + n + '">' + n + '</button>'; }).join('') + '<button data-k="del" aria-label="erase">⌫</button><button class="ck" data-k="ck">' + (mi === 2 ? 'Check' : 'Write') + '</button></div></div>';
-        $('#w').innerHTML = h;
+        $('#w').innerHTML = h; PV.workOn(it, '.mul2t');
         $$('[data-k]', $('#w')).forEach(function (bt) { bt.onclick = function () { var kk = bt.dataset.k;
           if (kk === 'del') { mbuf = mbuf.slice(0, -1); drawM(); return; }
           if (kk !== 'ck') { if (mbuf.length < 7) mbuf = (mbuf === '0' ? '' : mbuf) + kk; drawM(); return; }
@@ -1458,7 +1469,7 @@
         var box = function (k) { return '<b class="qrb' + (k === qst ? ' cur' : '') + '">' + (qv[k] != null ? PV.fmt(qv[k]) : k === qst ? (qbuf || '?') : '&nbsp;') + '</b>'; };
         $('#w').innerHTML = '<div class="qrline">' + PV.fmt(it.a) + ' ÷ ' + it.b + ' = ' + box(0) + ' R ' + box(1) + '</div>' +
           (qst > 1 ? '' : '<div class="arun">' + (qst ? 'How many are left over?' : 'How many in each group?') + '</div><div class="keys">' + [1, 2, 3, 4, 5, 6, 7, 8, 9, 0].map(function (n) { return '<button data-k="' + n + '">' + n + '</button>'; }).join('') +
-          '<button data-k="del" aria-label="erase">⌫</button><button class="ck" data-k="ck">' + (qst ? 'Check' : 'Write') + '</button></div>');
+          '<button data-k="del" aria-label="erase">⌫</button><button class="ck" data-k="ck">' + (qst ? 'Check' : 'Write') + '</button></div>'); PV.workOn(it, '.qrline');
         $$('#w [data-k]').forEach(function (bt) { bt.onclick = function () { var kk = bt.dataset.k;
           if (kk === 'del') { qbuf = qbuf.slice(0, -1); drawQ(); return; }
           if (kk !== 'ck') { if (qbuf.length < 5) qbuf = (qbuf === '0' ? '' : qbuf) + kk; drawQ(); return; }
@@ -1493,7 +1504,7 @@
         var x = lsteps[lk], done = lk >= lsteps.length;
         var line = done ? '' : lph === 0 ? 'How many ' + it.b + 's fit in ' + x.cur + '?' : x.cur + ' − ' + x.pr + ' = ?';
         $('#w').innerHTML = h + (done ? '' : '<div class="arun">' + line + '</div><div class="keys">' + [1, 2, 3, 4, 5, 6, 7, 8, 9, 0].map(function (n) { return '<button data-k="' + n + '">' + n + '</button>'; }).join('') +
-          '<button data-k="del" aria-label="erase">⌫</button><button class="ck" data-k="ck">' + (lk === lsteps.length - 1 && lph === 1 ? 'Check' : 'Write') + '</button></div>');
+          '<button data-k="del" aria-label="erase">⌫</button><button class="ck" data-k="ck">' + (lk === lsteps.length - 1 && lph === 1 ? 'Check' : 'Write') + '</button></div>'); PV.workOn(it, '.ldiv');
         $$('#w [data-k]').forEach(function (bt) { bt.onclick = function () { var kk = bt.dataset.k;
           if (kk === 'del') { lbuf = lbuf.slice(0, -1); drawL(); return; }
           if (kk !== 'ck') { if (lbuf.length < 2) lbuf = (lbuf === '0' ? '' : lbuf) + kk; drawL(); return; }
@@ -1550,6 +1561,11 @@
         h += cell(''); for (k = 0; k < L; k++) h += cell(A[k] == null ? '' : (!add && was[k] != null ? '<s>' + was[k] + '</s>' : A[k]), 'tp' + (k === c ? ' cur' : ''));
         h += cell(add ? '+' : '−', 'op'); for (k = 0; k < L; k++) h += cell(B[k], 'bt' + (k === c ? ' cur' : ''));
         h += cell(ans.extra != null ? ans.extra : '', 'an ln'); for (k = 0; k < L; k++) h += cell(k === c ? (buf || '?') : ans[k], 'an ln' + (k === c ? ' cur' : '') + (k > c && ans.lead > k ? ' lead' : ''));
+        /* ON THE SCENE (G4-FIX 2026-12-22, check S1): it.on = [x0, y0, x1, y1] in % of the scene picture (the account sheet, the fund board):
+           the columns are written there, in the story's own book; the keypad stays beside it. Same steps, same checks. On a phone (under 700 px)
+           the sheet in the picture is too small to read, so the columns stay in the task card. */
+        if (it.on && $('#pvspots') && window.innerWidth >= 700) { var bx = it.on;   /* a phone keeps the columns in the task card, big enough to read */ $('#pvspots').innerHTML = '<div class="pv-oncol" style="left:' + bx[0] + '%;top:' + bx[1] + '%;width:' + (bx[2] - bx[0]) + '%;height:' + (bx[3] - bx[1]) + '%">' + h + '</div></div>';
+          if ($('#pvsc')) $('#pvsc').classList.add('asking'); h = '<div class="colwrap"><div class="colgrid" style="display:none">'; }
         h += '</div><div class="colside">' + (c >= 0 ? '<div class="colnow">' + cname(c) + '</div>' + (add ? '' : '<button class="trade" data-ctr="1">Trade 1 from the left</button>') : '') +
           '<div class="keys">' + [1, 2, 3, 4, 5, 6, 7, 8, 9, 0].map(function (n) { return '<button data-k="' + n + '">' + n + '</button>'; }).join('') + '<button data-k="del" aria-label="erase">⌫</button><button class="ck" data-k="ck">Write</button></div></div></div>';
         $('#w').innerHTML = h;

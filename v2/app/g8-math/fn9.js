@@ -28,7 +28,7 @@
      He works the rule and puts the coin stack at (x, y): the stack he places is the answer; every first-try right answer
      sets one more stack on the real shelf. Rules stay small (y up to 10) so every answer is on the chart. */
   var BOX = [2.5, 7, 48.7, 89];   /* the picture is 1100 x 620: 46.2% wide = 82% high, square cells; the jars on the right stay free */
-  var onChart = function (o) { return { kind: 'plot', box: BOX, min: 0, max: 10, pin: PIC.coins, pinSize: 1.5, pts: o.pts, path: o.path, at: o.at, say: o.say, show: o.show || '',
+  var onChart = function (o) { return { kind: 'plot', readout: true, box: BOX, min: 0, max: 10, pin: PIC.coins, pinSize: 1.5, pts: o.pts, path: o.path, at: o.at, say: o.say, show: o.show || '',
     n: '(' + o.at[0] + ', ' + o.at[1] + ')', short: o.short, why: o.why, pay: o.pay }; };
   var small = function () { var a = R(1, 3), b = a === 1 ? R(1, 4) : R(0, 4), x = R(1, Math.floor((10 - b) / a)); return { a: a, b: b, x: x, y: a * x + b }; };
   var MUL = function (a, x) { return a === 1 ? String(x) : a + ' × ' + x; };
@@ -176,7 +176,7 @@
       { kind: 'pad', n: 60, max: 2, say: 'The volume of the box?', show: Bs('5 × 4 × 3 = ' + Q), short: '5 × 4 × 3', why: '5 × 4 × 3 = <b>60</b>.' },
       { kind: 'pad', n: 25, max: 2, say: 'A cake went from $40 to $50. Up by what percent?', show: Bs('$40 → $50'), short: '40 to 50', why: 'Up $10. 10 ÷ 40 = 0.25 = <b>25</b>%.' },
       { kind: 'pad', n: 6, max: 2, say: 'Solve. What is n?', show: Bs('4n − 9 = 15'), short: '4n − 9 = 15', why: 'Add 9: 4n = 24. Divide by 4: n = <b>6</b>.' },
-      A.out()   /* today's skill in the mixed review (MISTAKES 7), on the chart */
+      A.step()   /* today's skill in the mixed review (MISTAKES 7), on the chart; not A.out, the check's first (MISTAKES 3f) */
     ]);
   } });
   G4.checkScreen(S, checkSet, box);
