@@ -39,6 +39,6 @@ The racer wears a helmet, so the hat is **Coach Shimon's grey knit hat** (cast l
 
 | # | File | Size | Used as | Prompt (after the line above) |
 |---|---|---|---|---|
-| 15 | `ski-coach-hat` | 400x400 cut-out, WebP, transparent, at most 60 KB | a gust lifts Coach Shimon's hat at the side of the course; it tumbles down the slope beside the racer for a stretch and lands on a gate pole (between gates only, never while he picks; Calm: no hat) | Coach Shimon's grey knit hat alone, flying and tumbling in the air, seen a little from below, a few flakes of snow around it, no person, no face |
+| 15 | `ski-coach-hat` | 400x400 cut-out, WebP, transparent, at most 60 KB | a gust lifts Coach Shimon's hat at the side of the course; it tumbles down the slope beside the racer for a stretch and lands on a gate pole (between gates only, never while he picks; Calm: no hat) | READY TO PLACE: `art/pics/ski-coach-hat.webp` 3a78243ddb11 (Dot, 2026-12-22; files on `claude/sharp-pasteur-fsa9zw` aeadb29d2). G-SKI places it, or any free builder if G-SKI has no commit in 2 hours. |
 
 Blocker: the hat gag waits on this file only. Reference: `art/pics/ski-coach.webp`. Owner who places it: seat G-SKI (`v2/app/games/cedar-peak/game.js` FUN block; `world.js` a sprite like `opt.goal`).
