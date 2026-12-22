@@ -1,0 +1,35 @@
+# M678-S1 handoff (session_01CJTs1epcLF4T32djrnbZUq)
+
+**What:** S-1 scene fix for the 7 Grade 6-8 math lessons that had no scene (taken from S1-FIX, quiet since about 05:00 on 2026-12-22).
+
+## Done (2026-12-22)
+Each lesson draws a board on its own picture (`PV.run({ scene: { pic, alt, work: true } })`), using the engine's
+"lesson's own act" hook: `it.draw(sc, head, finish)` + `it.auto(wrong)` for the robot, `act: true, drawn: 1`; a
+follow-up keypad is `it.then`, and `it.then.sceneHtml` keeps the board on the picture while he writes.
+On a phone (width < 700) the board covers the whole picture so every tap is big enough.
+
+| Lesson | Acts on the board |
+|---|---|
+| g6-math/dec7 | grid of 0.01 squares: mark a × b (one or two wholes), then the product; dividing by a decimal = hops on a number line |
+| g6-math/gcf7 | factor tree grown with primes that go in; how many bags (GCF, shows each bag or what is left); plates and cups hop until they meet (LCM) |
+| g7-math/dec8 | long division digit by digit, each remainder shown (ends, or comes back, then pick the bar); hundredths line: tap the gap a repeating fraction lands in |
+| g7-math/circ8 | measure d on a ruler that does not start at 0, then around or area; roll the wheel 1 or 2 turns and tap where it lands, then exactly |
+| g7-math/geo8 | tap the base (triangle of a prism lying on a rectangle, circle of a cylinder), then the volume; fill a tank layer by layer to a volume (h) |
+| g8-math/root9 | make a square of N tiles; build a cube of N small cubes; tap every x with x² = p on a number line |
+| g8-math/real9 | sort number cards into piles on the table (3 piles; Level 2: 2); tap every irrational / rational (findall) |
+
+Checks: `node docs/v2-all/program/mistakes.js <7 pages>` 0 found (baseline lines off); `audit.py` meets on all 7;
+robot Done at 1366 and 390 with misses on all 7 (play.json). Watch out: two lessons already had a function with the
+name I first used (`tree` in gcf7, `steps` in dec8): mine are `ftree` and `dsteps`.
+
+## Next step
+Fresh review (a reviewer that did not build them): `docs/v2-gallery/reviews/m678-s1-fresh.json`. Fix its MUSTs and any
+wrong answer, re-run mistakes.js and the robot on what changes, `ledger.js --play`, then a person looks at both sizes.
+
+## How to run the checks
+```
+node docs/v2-all/program/mistakes.js -v g6-math/dec7
+cd v2/tests && G2ONLY=g6-math/dec7 node <runner that prints {fails, oks}> $PWD/g2-math-pv.js
+STDAUDIT=a.json STDAUDIT_FAST=1 G2ONLY=... (same) ; python3 docs/v2-all/program/audit.py a.json
+node docs/v2-all/program/ledger.js --play <commit> out.txt
+```
