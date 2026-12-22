@@ -1,11 +1,11 @@
 /* v2/app/g3-math/est2.js: Grade 3 Math, Unit 2, Lesson 9, from 1.0 MATH.OPS.L04.03 ("Estimate first: is the answer about right?").
    I can estimate a sum or difference and tell if an answer is reasonable. Builds on est1 (round to the nearest 10 and 100).
    Story: Rabbi Toledano's case file of tzedakah slips. He rounds each number on the line, builds the estimate on the place-value mat, and finds the slips to count again.
-   Scene (S1, seat L23-G3 2026-12-22): the marble shelf; the rounding line hangs on the wall in the picture, he builds estimates on the mat and finds slips to count again; each first-try right answer puts a marble on the shelf; the line lies on the table.
+   Scene (S1, seat L23-G3 2026-12-22): the class tzedakah box (fresh review l23g3: the marble picture did not match the story); the rounding line lies on the table in the picture; he builds estimates on the mat and finds slips to count again; each first-try right answer puts a coin on the bookshelf.
    Big moment: build the estimate for three slips; a wrong build shows what he built. Template: docs/v2-g2-math/LESSON-TEMPLATE.md. */
 (function () {
   var R = PV.rnd;
-  var PIC = { scene: '/pics/core-math-ops0403-today.webp', avi: '/pics/core-f-cast-avi.webp', naftali: '/pics/core-f-cast-naftali.webp', chaim: '/pics/core-f-cast-chaim.webp', dovid: '/pics/core-f-cast-dovid.webp', eli: '/pics/core-f-cast-eli.webp' };
+  var PIC = { scene: '/pics/math-ops-class-pushka.webp', avi: '/pics/core-f-cast-avi.webp', naftali: '/pics/core-f-cast-naftali.webp', chaim: '/pics/core-f-cast-chaim.webp', dovid: '/pics/core-f-cast-dovid.webp', eli: '/pics/core-f-cast-eli.webp' };
   var r10 = function (v) { return Math.floor(v / 10) * 10 + (v % 10 >= 5 ? 10 : 0); }, r100 = function (v) { return Math.floor(v / 100) * 100 + (v % 100 >= 50 ? 100 : 0); };
   var big = function (v) { return v >= 1000 ? Math.floor(v / 1000) + ',' + String(v % 1000).padStart(3, '0') : String(v); };
   /* a slip: hundreds (h) or tens; sums stay under 1,000 so the mat can hold them */
@@ -23,11 +23,11 @@
   var txt = function (s) { return s.a + ' ' + s.op + ' ' + s.b; };
   var why = function (s) { return s.a + ' → ' + s.ra + '. ' + s.b + ' → ' + s.rb + '. ' + s.ra + ' ' + s.op + ' ' + s.rb + ' = <b>' + s.est + '</b>.'; };
   var I = {
-    build: function (s) { s = s || slip(R(0, 1)); return { kind: 'build', n: s.est, est: true, bins: [1, 1, 0], say: 'Estimate ' + txt(s) + '. Build it.', short: 'est ' + txt(s),
+    build: function (s) { s = s || slip(R(0, 1)); return { kind: 'build', n: s.est, est: true, bins: [1, 1, 0], say: 'Round to the nearest ' + s.unit + '. Estimate ' + txt(s) + '. Build it.', short: 'est ' + txt(s),
       show: '<div class="num" style="text-align:center;font-size:20px;color:#7a5a2a">Round each to the nearest ' + s.unit + '.</div>', why: why(s) }; },
-    pad: function (s) { s = s || slip(1); return { kind: 'pad', n: s.est, say: 'About how much is ' + txt(s) + '?', short: 'about ' + txt(s),
+    pad: function (s) { s = s || slip(1); return { kind: 'pad', n: s.est, say: 'Round to the nearest ' + s.unit + '. About how much is ' + txt(s) + '?', short: 'about ' + txt(s),
       show: '<div class="num" style="text-align:center">' + txt(s) + ' ≈ <span style="color:#e0452b">?</span></div>', why: why(s) }; },
-    one: function (s) { s = s || slip(1); var v = s.a, lo = Math.floor(v / 100) * 100; return { kind: 'round', act: true, box: [3, 70, 74, 98], v: v, lo: s.h ? lo : Math.floor(v / 10) * 10, st: s.h ? 10 : 1, n: s.ra, nop: true,
+    one: function (s) { s = s || slip(1); var v = s.a, lo = Math.floor(v / 100) * 100; return { kind: 'round', act: true, box: [19, 72, 77, 99], v: v, lo: s.h ? lo : Math.floor(v / 10) * 10, st: s.h ? 10 : 1, n: s.ra, nop: true,
       say: 'Slip: ' + txt(s) + '. Round ' + v + ' first.', short: 'round ' + v, why: v + ' rounds to <b>' + s.ra + '</b>.' }; },
     reas: function () { var s = slip(1), off = R(0, 1), ans = off ? far(s) : s.exact;
       return { kind: 'pick', say: 'A slip says ' + txt(s) + ' = ' + big(ans) + '. Reasonable?', show: '<div class="num" style="text-align:center">' + txt(s) + ' = ' + big(ans) + '</div>',
@@ -49,7 +49,7 @@
   var S = [];
   S.push({ id: 'hook', sec: 'warm', label: 'A quick guess', run: function (sc) {
     PV.show(sc, STAGE.say('Dovid added <em>296 + 412</em>.') +
-      '<div class="scene"><img src="' + PIC.scene + '" alt="A boy sizes up a big jar of marbles with his thumb while his friend waits with a notebook"><div class="side">' +
+      '<div class="scene"><img src="' + PIC.scene + '" alt="Rabbi Toledano holds the class tzedakah box while boys drop in coins"><div class="side">' +
       '<p>He got 1,008.</p><p>296 is about 300.</p><p>412 is about 400.</p></div></div>');
     PV.next('Let\'s see');
   } });
@@ -98,7 +98,7 @@
     var s = CASE[ci]; window.__big = { ask: true }; STAGE.item();
     var it = I.build(s); it.say = 'Slip ' + (ci + 1) + ': ' + txt(s) + '. Build the estimate.'; it.pay = 'About ' + s.est + '!';
     PV.ask(sc, it, 'learn', function (ok) { if (!ok) { bigRun(sc); return; } PV.log.product.push({ who: 'Slip ' + (ci + 1), slip: txt(s) + ' ≈ ' + s.est }); ci++; if (ci < CASE.length) bigRun(sc); else PV.go(); },
-      { head: '<div class="guide"><img src="' + PIC.scene + '" alt="A boy sizes up a jar of marbles" style="border-radius:12px;width:96px;height:64px;object-fit:cover"><p style="margin:0">Rabbi Toledano\'s tzedakah slips. Estimate each one.</p></div>' });
+      { head: '<div class="guide"><img src="' + PIC.scene + '" alt="The class tzedakah box" style="border-radius:12px;width:96px;height:64px;object-fit:cover"><p style="margin:0">Rabbi Toledano\'s tzedakah slips. Estimate each one.</p></div>' });
   } });
   S.push({ id: 'big2', sec: 'build', label: 'The case file', run: function (sc) {
     var it = I.again(); it.pay = 'Caught them all!';
@@ -129,17 +129,17 @@
   } });
   S.push({ id: 'done', sec: 'done', label: 'Done', run: function (sc) {
     PV.show(sc, STAGE.say('1,008? Too big! An <em>estimate</em> catches it.') +
-      '<div class="donepic"><img src="' + PIC.scene + '" alt="A boy sizes up a big jar of marbles with his thumb"><div>' + STAGE.finish(stars) + '</div></div>' +
+      '<div class="donepic"><img src="' + PIC.scene + '" alt="Rabbi Toledano holds the class tzedakah box while boys drop in coins"><div>' + STAGE.finish(stars) + '</div></div>' +
       '<p style="font-size:20px;text-align:center;margin:0 0 8px"><b>Your case file</b></p><div class="product">' +
       PV.log.product.map(function (o) { return '<div class="slip">' + o.who + '<b>' + o.slip + '</b></div>'; }).join('') + '</div>' +
       '<div class="home"><b>At home:</b> at the store, estimate two prices. About how much together?</div>');
     window.__pv.done = true;
   } });
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, scene: { pic: PIC.scene, alt: 'A boy sizes up a big jar of marbles with his thumb while his friend waits with a notebook',
-    grows: { drawn: true },   /* every first-try right answer puts a marble on the top shelf (drawn by draw below) */
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, scene: { pic: PIC.scene, alt: 'Rabbi Toledano holds the class tzedakah box while boys drop in coins',
+    grows: { drawn: true },   /* every first-try right answer puts a coin on the top of the bookshelf (drawn below) */
     draw: function (grew) { var k = Math.min(20, STAGE.state ? STAGE.state().filled : 0), h = '', C = ['#2c6aad', '#c0392b', '#2e7a3c', '#d4a017', '#7d3c98'];
-      for (var i = 0; i < k; i++) { var row = Math.floor(i / 10), x = 77 + (i % 10) * 2.4 + row * 1.2, y = 41 - row * 3.4;
-        h += '<span class="' + (grew && i === k - 1 ? 'pv-piece new' : 'pv-piece') + '" style="left:' + x + '%;top:' + y + '%;width:2.4%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;' +
-          'background:radial-gradient(circle at 35% 30%,#fff 0 12%,' + C[i % 5] + ' 45%,#1b1b1b 120%)"></span>'; }
+      for (var i = 0; i < k; i++) { var row = Math.floor(i / 10), x = 31 + (i % 10) * 1.9 + row * .95, y = 4 + row * 2.6;
+        h += '<span class="' + (grew && i === k - 1 ? 'pv-piece new' : 'pv-piece') + '" style="left:' + x + '%;top:' + y + '%;width:1.8%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;' +
+          'background:radial-gradient(circle at 35% 30%,#fff 0 10%,#c9ccd1 30%,#8d9096 90%);border:1px solid #5d6066"></span>'; }
       return h; } }, photos: [['/pics/dollar-bills-and-coins.webp', 'Dollar bills and coins']], id: 'g3-est2', skill: 'I can estimate a sum or difference and check if it is reasonable.', builds: 'Rounding to the nearest 10 and 100', grower: { label: 'Slips checked', slots: 40 }, screens: S }); });
 })();

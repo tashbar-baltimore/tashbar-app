@@ -1,7 +1,7 @@
 /* v2/app/g3-math/mul3.js: Grade 3 Math, multiply 2- and 3-digit numbers by 1 digit (MATH.OPS.L04.15; Harcourt Grade 3 order, sources/math-workbooks.md).
    I can multiply a big number by one digit in columns, carrying. Builds on g3-math times5 (times tens) and times4 (every fact to 10 x 10).
    RULES 18 (traditional math, 2026-12-17): the standard column method; the split picture is shown once (teach 1) as the reason, never checked.
-   Story: stocking chumashim in the shul library. Kind `mcol` (pv.js): from the ones, he writes each column's total, carrying.
+   Story: stocking chumashim in the shul library. Scene (S1, seat L23-G3 2026-12-22): the order card he multiplies lies on the library carpet; new chumashim stack beside it. Kind `mcol` (pv.js): from the ones, he writes each column's total, carrying.
    Big moment: five library orders. Template: docs/v2-g2-math/LESSON-TEMPLATE.md; shared pieces: ../g4-math/g4.js. */
 (function () {
   var R = PV.rnd, F = PV.fmt, B = G4.big;
@@ -11,8 +11,11 @@
   var cwhy = function (a, b) { var d = String(a).split('').map(Number), c = 0, out = []; for (var k = d.length - 1; k >= 0; k--) { var t = d[k] * b + c;
       out.push(d[k] + ' × ' + b + (c ? ' + ' + c : '') + ' = ' + t + (k ? (t >= 10 ? ': write ' + t % 10 + ', carry ' + Math.floor(t / 10) + '.' : ': write ' + t + '.') : '.')); c = Math.floor(t / 10); }
     return out.join(' ') + ' <b>' + F(a * b) + '</b>.'; };
+  /* the order card on the library floor in the scene: the order he multiplies (S1, L23-G3 2026-12-22) */
+  var slip = function (a, b) { return '<div class="pv-rboard" style="left:50%;bottom:3%;width:20%;min-height:0;padding:3px 8px;align-items:flex-end;white-space:nowrap;font:900 clamp(11px,1.6vw,21px)/1.12 system-ui,sans-serif;color:#3a2400;transform:rotate(2deg)">' +
+    '<span style="align-self:center;font-size:.62em;color:#7a5a2a">New chumashim</span><span>' + F(a) + '</span><span style="border-bottom:3px solid #3a2400;padding-left:.4em">× ' + b + '</span><span style="color:#e0452b">?</span></div>'; };
   var I = {
-    col: function (a, b) { a = a || two(); b = b || R(3, 9); return { kind: 'mcol', a: a, b: b, n: a * b, say: 'Multiply in columns. Start at the ones.', short: a + ' × ' + b, why: cwhy(a, b) }; },
+    col: function (a, b) { a = a || two(); b = b || R(3, 9); return { kind: 'mcol', sceneHtml: slip(a, b), a: a, b: b, n: a * b, say: 'Multiply in columns. Start at the ones.', short: a + ' × ' + b, why: cwhy(a, b) }; },
     col3: function () { return I.col(three(), R(2, 6)); },
     /* both columns carry: ones and tens times b are both 10 or more */
     colC: function () { for (;;) { var a = R(1, 3) * 100 + R(3, 9) * 10 + R(3, 9), b = R(4, 9); if ((a % 10) * b >= 10 && Math.floor(a / 10) % 10 * b + Math.floor((a % 10) * b / 10) >= 10) return I.col(a, b); } },
@@ -26,7 +29,7 @@
   };
   var LEVELS = [
     { name: 'Level 1: two-digit numbers', n: 4, gen: function (k) { return [function () { return I.col(); }, I.carry, function () { return I.col(); }, I.part][k](); } },
-    { name: 'Level 2: three-digit numbers', n: 4, gen: function (k) { return [I.col3, I.carry, I.col3, I.part][k](); } },
+    { name: 'Level 2: three-digit numbers', n: 4, gen: function (k) { return [I.col3, I.carry, I.col3, function () { return I.col(); }][k](); } },
     { name: 'Level 3: carry twice', n: 4, gen: function (k) { return [I.colC, I.col3, I.carry, I.colC][k](); } }
   ];
   var checkSet = function () { return [I.col(), I.carry(), I.col3(), I.part(), I.colC(), I.col3()]; };
@@ -96,5 +99,9 @@
   } });
   G4.checkScreen(S, checkSet, box);
   G4.done(S, { say: 'Ones first. Write, <em>carry</em>, go on!', pic: PIC.scene, alt: PIC.alt, title: 'Your library orders', home: 'A pack has 24 pencils. How many in 3 packs? Use columns.' }, box);
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [[PIC.scene, PIC.alt]], id: 'g3-mul3', skill: 'I can multiply a big number by one digit in columns, carrying.', builds: 'Times tens, and every fact to 10 × 10', grower: { label: 'Chumashim shelved', slots: 40 }, screens: S }); });
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, scene: { pic: PIC.scene, alt: PIC.alt, grows: { drawn: true },   /* every first-try right answer stacks a new chumash on the carpet, waiting for its shelf (drawn below) */
+      draw: function (grew) { var k = Math.min(18, STAGE.state ? STAGE.state().filled : 0), h = '', C = ['#8e2f2f', '#2f4f8e', '#2f6b45'];
+        for (var i = 0; i < k; i++) { var col = Math.floor(i / 9), x = 84 + col * 8, y = 95 - (i % 9) * 2.6;
+          h += '<span class="' + (grew && i === k - 1 ? 'pv-piece new' : 'pv-piece') + '" style="left:' + x + '%;top:' + y + '%;width:6.4%;height:2.4%;transform:translate(-50%,-50%);border-radius:2px;background:' + C[i % 3] + ';border:1px solid #2a1a0a;box-shadow:inset 0 -2px 0 #e6c56a"></span>'; }
+        return h; } }, photos: [[PIC.scene, PIC.alt]], id: 'g3-mul3', skill: 'I can multiply a big number by one digit in columns, carrying.', builds: 'Times tens, and every fact to 10 × 10', grower: { label: 'Chumashim shelved', slots: 40 }, screens: S }); });
 })();

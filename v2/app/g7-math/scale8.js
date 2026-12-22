@@ -129,7 +129,7 @@
     area: function () { var k = R(2, 5), w = R(1, 4), h = R(1, 4) + (R(0, 1) ? 0 : 1), a = w * h;
       var it = G4.shuf({ kind: 'pick', say: 'Sides × ' + k + '. The area grows by?', show: RECTS(w, h, k, [w, h, w * k, h * k]), opts: sets(k), right: 0, n: '× ' + k * k, short: 'area × ' + k * k,
         why: 'Both sides × ' + k + ', so the area × ' + k + ' × ' + k + ' = <b>× ' + k * k + '</b>.' });
-      it.then = { kind: 'pad', n: a * k * k, max: 3, say: 'Now: what is the big area?', show: Bs(w + ' × ' + h + ' = ' + a + '. Big = ' + Q), short: 'big area',
+      it.then = { kind: 'pad', n: a * k * k, max: 3, say: 'Now: what is the big area?', show: tell('Small: ' + w + ' × ' + h + ' = ' + a + '.') + Bs('Big = ' + Q), short: 'big area',   /* one long no-wrap sum pushed the keypad off the screen at 1366 (L68-REST robot) */
         why: a + ' × ' + k * k + ' = <b>' + a * k * k + '</b>. Check: ' + w * k + ' × ' + h * k + ' = ' + a * k * k + '.' };
       return it; }
   };

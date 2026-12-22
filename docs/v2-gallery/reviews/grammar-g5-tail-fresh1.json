@@ -1,0 +1,161 @@
+{
+ "batch": "GRAMMAR G5-TAIL (g5-29, g5-30, g5-31, g5-32, g5-33, g5-34; Switch Yard HV5, LK5, IR5, AN5, DQ5; Case Files G531)",
+ "reviewer": "independent fresh reviewer agent (built none of these)",
+ "date": "2026-12-22",
+ "kind": "lesson review",
+ "how": "Read all six lesson files item by item (hook, hookb, warm, teach with highlight indices, we, L1-L3, big steps, oops, mixed, check) against the plan rows g5-29..g5-34 in docs/v2-all/pieces/grammar-3L3-G5D-PLAN.md; checked every marked answer for being right and the only right one (other bins, other tile orders, defensible distractors, items whose context is missing); read Switch Yard HV5, LK5, IR5, AN5, DQ5 and Case Files G531 item by item; checked every lesson picture exists in art/pics. Did not play the lessons in a browser.",
+ "lessons": {
+  "grammar/g5-29": {
+   "scores": {
+    "skill": 2,
+    "hook": 4,
+    "review": 4,
+    "teach": 3,
+    "together": 4,
+    "practice": 3,
+    "big": 3,
+    "mistakes": 4,
+    "mixed": 2,
+    "check": 4,
+    "walkaway": 3,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 3,
+   "verdict": "Fix first",
+   "ready": "Not ready",
+   "wrong_answers": [
+    "hookb ('has seen' / 'has seeing' / 'has saw') and L1 #5 ('have seen' / 'have seeing' / 'have saw'): the lesson's rule is 'has or have + the past form', and the why calls seen 'the past form'. But saw IS the past form (g5-32, the next lesson, says so: 'No helper: the past form, saw'). A boy who follows this lesson's rule can pick 'has saw'. Fix: say 'has, then the form that goes with has' or use only verbs whose past and third forms match (found, climbed) and leave seen to g5-32; drop 'had seen' from L3 #4 too.",
+    "mixed #3 'Which words are the phrase?' (The cap fell into the creek.): 'the cap' is also a phrase (a noun phrase). Fix: 'Which words are the prepositional phrase?' or 'Which phrase starts with into?'"
+   ],
+   "notes": "MUST FIX: (1) plan row g5-29 includes 'will have for done by a time to come'; the file lists will have as a break case kept out (Level 6). Either the plan row is changed by the coordinator or the skill is taught; as it stands a required plan piece is dropped. (2) The past form / third form naming clash with g5-32 (above). Smaller: L3 #1 'The storm had passed by dawn.' asks 'Tap the verb that happened first' but there is no second event, and the tap wants two words (had passed) while the ask says 'the verb'; give it a second clause (before we woke). Big step 4 shows 'The note says: The deer raced off before Scout came.' but that line is not in the note, and the sentence is correct English as written; frame it as 'Make it clear it raced off first' rather than 'fix'. Switch Yard HV5: all 18 right and single-answer."
+  },
+  "grammar/g5-30": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 2,
+    "big": 3,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 2,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 3,
+   "verdict": "Fix first",
+   "ready": "Not ready",
+   "wrong_answers": [
+    "L1 #5 find 'Tap every linking verb' (are, wrote, feel, was, climbed): 'feel' alone, with no sentence, can be an action (he felt the radiator). The lesson's own Who's right marks 'Feel always links' as wrong, so a boy who leaves feel untapped is following the lesson. Fix: replace feel with seemed/am/were, or put each card in a short sentence.",
+    "check #2 find 'Tap every linking verb' (seem, carried, were, look, found): same problem with 'look' (look at the map is an action). Fix: replace look with is/became."
+   ],
+   "notes": "The link-or-action teaching (put in was) is clear and well practised; sorts and picks are right. Big moment is weak: every step tells him the verb to add ('Add the linking verb looked'), so it is only tile ordering; let him choose the verb (e.g. 'Which word joins them?' with was/looked/seemed all fitting, then build). Switch Yard LK5: all right; the levers are the subject or the linked word, fine."
+  },
+  "grammar/g5-31": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 3,
+    "together": 3,
+    "practice": 2,
+    "big": 2,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 1,
+    "walkaway": 3,
+    "pictures": 4,
+    "words": 3
+   },
+   "overall": 2,
+   "verdict": "Fix first",
+   "ready": "Not ready",
+   "wrong_answers": [
+    "check #12 pick ('We read the chapter “Into the Fog.”' / 'We read <i>Into the Fog</i>.' / 'We read the chapter Into the Fog.'): option 2 drops the word chapter, so Into the Fog could be a book and slanted letters would be right. Doubly right. Fix: keep 'the chapter' in all three options.",
+    "L2 #1 pick ('Nosson reads <i>Young Sailor</i>.' / '“Young Sailor”.' / 'young sailor.') and check #7 (same with Dovid): nothing on screen says Young Sailor is a magazine; it could be a poem or short story (quotation marks). The answer depends on a fact only the why gives. Fix: 'Nosson reads the magazine Young Sailor.' in every option.",
+    "big step 4 tap 'Glow Lamp Oil' -> only Oil small (also Case Files G531 items 16 and 20, and g5-32 mixed #1): lamp oil is a real kind of product, so 'Glow' as the brand and 'lamp oil' as the thing is just as right (Glow lamp oil). Also this tap has one find word, and gr-unit says tap needs 2+. Fix: a brand that cannot be read as the thing, e.g. 'Bright Flame oil'."
+   ],
+   "notes": "MUST FIX (below 3): the three items above. Also: brand taps in lower case (L3 'zeidy uses sea breeze soap', 'we packed sunny day juice', check 'we bought shine bright crayons', 'nosson likes crunchy oats cereal') give no sign which words are a brand; only the we-item has a hint. Say the brand in the ask ('Sea Breeze is the brand.') or show the box picture. The two 'How is each one shown?' sorts (L2 #2, check #8) show the marks already on each card, so he sorts by looks, not by thinking; show the bare title with its kind. Teach screen 2 says 'write its name in slanted letters' but the text shows The Harbor Times in plain letters; slant it once the highlight lands. we #4 calls The Lost Key a short story; the Who's right just before called it a chapter. Case Files G531: picks and the other spots are right."
+  },
+  "grammar/g5-32": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 3,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready after the g5-29 naming fix",
+   "wrong_answers": [],
+   "notes": "Every answer checked: past vs third form right in all sorts, builds and picks; no build has another order; decoys (-ed forms, the other form) are clearly wrong. Teach never says that for most verbs the third form is the same as the past form (has climbed), so 'third form' arrives with no bridge from g5-29's 'past form'; one teach line fixes it and resolves the clash noted under g5-29. Mixed #1 reuses 'Glow Lamp oil' (see g5-31). Switch Yard IR5: all 18 right and single-answer."
+  },
+  "grammar/g5-33": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 3,
+    "practice": 3,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 2,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 3,
+   "verdict": "Fix first",
+   "ready": "Not ready",
+   "wrong_answers": [
+    "check #4 Who's right ('Yehuda helped Binyamin. ___ said thanks.'): the one who is helped says thanks, so 'He said thanks' reads clearly as Binyamin; the wrong person's line 'He is clear here' is defensible. Fix: an action either boy could do (Yehuda met Binyamin. ___ laughed.).",
+    "L3 #1 pick ('Avrumi called Yehuda. He came right away.' marked not clear): the one called is the one who comes; most readers take He as Yehuda. Fix: 'Avrumi called Yehuda. He was tired.'"
+   ],
+   "notes": "Number matching (his/their/its, they/it/them) is right everywhere; 'Tap every pronoun' items list every pronoun. The 'say the name again' half needs sentences where he is truly either boy (the big step 'Avrumi met Tzvi Hirsch, and he cried' and 'Reb Akiva called Avrumi. He was worried' are good models). Switch Yard AN5: all 18 right and single-answer."
+  },
+  "grammar/g5-34": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 3,
+    "together": 4,
+    "practice": 1,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 1,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 2,
+   "verdict": "Fix first",
+   "ready": "Not ready",
+   "wrong_answers": [
+    "L1 #3 tap 'Tap every pronoun.' on 'This is my drawing, and that is the box.' marks only This, that. 'my' is a pronoun too (g5-33 just taught his and their as pronouns). Fix: ask 'Tap every pointing pronoun.' or write 'the drawing'.",
+    "check #5 tap 'Tap every pronoun.' on 'That is the Rav, and this is my note.' marks only That, this; 'my' is missed the same way. Fix as above."
+   ],
+   "notes": "MUST FIX (below 3): the two taps. Teach screen 3 says what and which on a sentence that has only Who, with no example of either; give what and which one example line each. we #2 sort (this/these) gives no near note, unlike the file's own rule that every pointing item says near/far; harmless here since both bins are near, but say (near) for consistency. Switch Yard DQ5: all 18 right and single-answer."
+  }
+ },
+ "games": {
+  "switch-yard HV5, LK5, IR5, AN5, DQ5": "All 90 items checked: the marked word is right and the other lever is wrong in standard English. No fixes.",
+  "case G531": "Items 16 ('zeidy uses glow lamp oil.') and 20 ('Cody bought Glow Lamp Oil.') carry the Glow Lamp / lamp oil double reading; change the brand. All other 18 items right."
+ }
+}
