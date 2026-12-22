@@ -24,7 +24,7 @@ GRU({
   photos: [['/pics/g1-cake-p2.webp', 'Shmuli stirs the batter while Abba slides a cake pan into the oven'], ['/pics/g1-cake-p5.webp', 'Shmuli and Hop stare at the flat cake'], ['/pics/g1-cake-p8.webp', 'Zeidy, Shmuli and Abba laugh over the flat cake']],
   hook: { label: 'The flat cake', title: 'Who said <em>what</em>?',
     pic: '/pics/g1-cake-p5.webp', alt: 'Shmuli and Hop stare in shock at the flat cake splattered on the table, with the empty cake stand tipped over beside it',
-    pair: [{ text: 'Shmuli said that the cake was flat.' }, { text: 'Shmuli said, <b>“</b>The cake is flat.<b>”</b>' }], point: 'In 2, we write his own words. Marks go around them.',
+    pair: [{ text: 'Shmuli said that the cake was flat.' }, { text: 'Shmuli said, <b>“</b>The cake is flat.<b>”</b>' }], point: 'In the second one, we write his own words. Quotation marks go around them.',
     lines: ['Shmuli said that the cake was flat.', 'Shmuli said, “The cake is flat.”', 'Today: marks around the words someone says.'] },
   hookb: P(IN, S('Shmuli said, The cake is flat.'), ['The cake is flat.', 'Shmuli said', 'said, The cake'], 0, 'His own words: <b>Shmuli said, “The cake is flat.”</b>', { pay: 'His own words!' }),
   warm: [
@@ -32,8 +32,8 @@ GRU({
     P('Which one is right?', '', ['the cake is flat.', 'The cake is flat', 'The cake is flat.'], 2, 'A capital first, a period last: <b>The cake is flat.</b>')
   ],
   teach: [
-    { label: 'his words', title: 'Marks go around <em>his own words</em>.', text: 'The cake is flat.',
-      steps: [['These are the words Shmuli said.', [0, 1, 2, 3], 'hB'], ['The marks go at the start and at the end.', []], ['<b>Shmuli said</b> tells who is talking. It stays outside.', []]],
+    { label: 'his words', title: '<em>Quotation marks</em> go around his own words.', text: 'The cake is flat.',
+      steps: [['These are the words Shmuli said.', [0, 1, 2, 3], 'hB'], ['Quotation marks go at the start and at the end.', []], ['<b>Shmuli said</b> tells who is talking. It stays outside.', []]],
       end: '<b>Shmuli said, “The cake is flat.”</b>' },
     { label: 'a capital', title: 'His first word gets a <em>capital</em>.', text: 'We can fix it.',
       steps: [['<b>We</b> is the first word Abba said.', [0], 'hA'], ['So it starts with a capital.', []]],

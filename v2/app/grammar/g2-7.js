@@ -34,7 +34,7 @@ GRU({
     So('Sort: person, place or thing?', PPT, [['father', 0], ['park', 1], ['coin', 2], ['store', 1], ['boy', 0], ['box', 2]], 'People: <b>father, boy</b>. Places: <b>park, store</b>. Things: <b>coin, box</b>.', { hint: 'Who? Where? What?' }),
     W('Is it a noun? Who\'s right?', '<b>jumped</b>', ['Dovid', 'Yes, it is a noun.'], ['Naftali', 'No, it is an action.'], 1, '<b>The jumped</b> makes no sense. It is an action, not a noun.', { hint: 'Try the in front of it.', pay: 'Naftali tried the test!' }),
     T('The boys sold plums at the stand.', ['boys', 'plums', 'stand'], 'Tap the three nouns.', 'Nouns: <b>boys, plums, stand</b>. You can say the boys, the plums, the stand.', { hint: 'Try the in front of each word.' }),
-    So('Sort: noun or not a noun?', NN, [['bun', 0], ['sold', 1], ['street', 0], ['happy', 1]], 'Nouns: <b>bun, street</b>. <b>the sold</b> and <b>the happy</b> make no sense alone.', { hint: 'Try the in front.' })
+    So('Sort: noun or not a noun?', NN, [['bun', 0], ['sold', 1], ['street', 0], ['loudly', 1]], 'Nouns: <b>bun, street</b>. <b>the sold</b> and <b>the loudly</b> make no sense alone.', { hint: 'Try the in front.' })
   ],
   levels: ['Level 1: is it a noun?', 'Level 2: find the nouns', 'Level 3: name it'],
   L1: [
@@ -72,7 +72,7 @@ GRU({
     ] },
   oops: { who: 'Dovid', say: 'Dovid tapped these as nouns. What went wrong?', wrote: 'The <b>happy</b> boys <b>ran</b> to the park.',
     opts: ['Happy and ran are not nouns.', 'Boys is not a noun.', 'Park is not a noun.'], right: 0,
-    why: '<b>The happy</b>? <b>the ran</b>? They make no sense alone. The nouns are <b>boys</b> and <b>park</b>.', pay: 'Use the test!',
+    why: '<b>happy</b> tells what the boys are like. It is not a person, place or thing. <b>ran</b> is an action. The nouns are <b>boys</b> and <b>park</b>.', pay: 'Use the test!',
     fix: T('The happy boys ran to the park.', ['boys', 'park'], 'Tap the two real nouns.', 'Nouns: <b>boys, park</b>.') },
   mixed: [
     B('Eli smiled and waved.', 'Join them with and. Build it.', 'Say <b>Eli</b> once: <b>Eli smiled and waved.</b>', ['Eli'], { show: '<p class="spsent">Eli smiled.<br>Eli waved.</p>' }),
