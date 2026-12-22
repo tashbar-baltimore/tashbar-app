@@ -108,7 +108,7 @@
     PV.next('Start', function () { PV.check(sc, checkSet, function (st) { stars = st; PV.go(); }); });
   } });
   S.push({ id: 'done', sec: 'done', label: 'Done', run: function (sc) {
-    PV.show(sc, STAGE.say('Equal parts on the bottom. Ours on <em>top</em>!') +
+    PV.show(sc, STAGE.say('The bottom counts all the parts. The <em>top</em> counts the parts we mean.') +
       '<div class="donepic"><img src="' + PIC.scene + '" alt="Zeidy cuts a round honey cake into equal slices"><div>' + STAGE.finish(stars) + '</div></div>' +
       '<p style="font-size:20px;text-align:center;margin:0 0 8px"><b>Your honey cakes</b></p><div class="product">' +
       PV.log.product.map(function (o) { return '<div class="slip">' + o.who + '<b>' + o.slip + '</b></div>'; }).join('') + '</div>' +
