@@ -966,10 +966,8 @@
   "sn": "Grammar, capitals and punctuation",
   "g": "5",
   "m": "BUILD",
-  "n": 37,
+  "n": 35,
   "ids": [
-   "GRAM.L05.14",
-   "GRAM.L05.15",
    "GRAM.L05.16",
    "GRAM.L05.17",
    "GRAM.L05.18",
@@ -1015,9 +1013,11 @@
   "sn": "Grammar, capitals and punctuation",
   "g": "5",
   "m": "CONNECT GAME",
-  "n": 1,
+  "n": 3,
   "ids": [
-   "grammar/g5-16"
+   "grammar/g5-16",
+   "grammar/g5-17",
+   "grammar/g5-18"
   ],
   "owner": "GR-BUILD session_019CjfB3zsWm4uSjFBSCM6Mq (build GRAM.L05.13-55, then fix g5-1..30)",
   "rev": "GR-FIX (fresh reviewer agent)",
@@ -1368,12 +1368,22 @@
   "sn": "Reading comprehension",
   "g": "7",
   "m": "BUILD",
-  "n": 11,
+  "n": 2,
   "ids": [
-   "RDG.L07.02",
-   "RDG.L07.03",
    "RDG.L07.04",
-   "RDG.L07.05",
+   "RDG.L07.05"
+  ],
+  "owner": "RD-BUILD-78",
+  "rev": "RD-FIX",
+  "due": "2026-12-25"
+ },
+ {
+  "id": "RD7-BUILD-RD-FIX",
+  "sn": "Reading comprehension",
+  "g": "7",
+  "m": "BUILD",
+  "n": 7,
+  "ids": [
    "reading/r7-t0005",
    "reading/r7-t0014",
    "reading/r7-t0021",
@@ -1382,8 +1392,8 @@
    "reading/r7-t0042",
    "reading/r7-t0049"
   ],
-  "owner": "RD-BUILD-78",
-  "rev": "RD-FIX",
+  "owner": "RD-FIX",
+  "rev": "RD-BUILD",
   "due": "2026-12-25"
  },
  {
@@ -1391,9 +1401,11 @@
   "sn": "Reading comprehension",
   "g": "7",
   "m": "FIX",
-  "n": 1,
+  "n": 3,
   "ids": [
-   "reading/r7-1"
+   "reading/r7-1",
+   "reading/r7-2",
+   "reading/r7-3"
   ],
   "owner": "RD-BUILD-78",
   "rev": "RD-FIX",
@@ -1404,13 +1416,25 @@
   "sn": "Reading comprehension",
   "g": "8",
   "m": "BUILD",
-  "n": 12,
+  "n": 5,
   "ids": [
    "RDG.L08.01",
    "RDG.L08.02",
    "RDG.L08.03",
    "RDG.L08.04",
-   "RDG.L08.05",
+   "RDG.L08.05"
+  ],
+  "owner": "RD-BUILD-78",
+  "rev": "RD-FIX",
+  "due": "2026-12-25"
+ },
+ {
+  "id": "RD8-BUILD-RD-FIX",
+  "sn": "Reading comprehension",
+  "g": "8",
+  "m": "BUILD",
+  "n": 7,
+  "ids": [
    "reading/r8-t0008",
    "reading/r8-t0015",
    "reading/r8-t0022",
@@ -1419,8 +1443,8 @@
    "reading/r8-t0043",
    "reading/r8-t0050"
   ],
-  "owner": "RD-BUILD-78",
-  "rev": "RD-FIX",
+  "owner": "RD-FIX",
+  "rev": "RD-BUILD",
   "due": "2026-12-25"
  }
 ]

@@ -6597,7 +6597,29 @@
    ],
    "fails": [],
    "nfails": 0,
-   "commit": "c7078d14c",
+   "commit": "cd862e333",
+   "date": "2026-12-22"
+  },
+  "reading/r7-2": {
+   "both": true,
+   "sizes": [
+    "1366",
+    "390"
+   ],
+   "fails": [],
+   "nfails": 0,
+   "commit": "cd862e333",
+   "date": "2026-12-22"
+  },
+  "reading/r7-3": {
+   "both": true,
+   "sizes": [
+    "1366",
+    "390"
+   ],
+   "fails": [],
+   "nfails": 0,
+   "commit": "440cfd181f87a07d04b4ea55eacd27499b8596de",
    "date": "2026-12-22"
   }
  },
