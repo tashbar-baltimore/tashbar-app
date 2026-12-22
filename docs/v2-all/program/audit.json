@@ -5080,7 +5080,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "0a42f43e9f"
+  "src": "62798dbdc6"
  },
  "g6-math/frac7": {
   "exceptions": [],
@@ -5244,7 +5244,8 @@
    "a picture on every screen",
    "independent review, no score below 3"
   ],
-  "ok": true
+  "ok": true,
+  "src": "230fb20899"
  },
  "g6-math/ratio7": {
   "exceptions": [],
@@ -6260,7 +6261,8 @@
    "a picture on every screen",
    "independent review, no score below 3"
   ],
-  "ok": true
+  "ok": true,
+  "src": "87a0356b20"
  },
  "g8-math/line9": {
   "exceptions": [],
@@ -6281,7 +6283,8 @@
    "a picture on every screen",
    "independent review, no score below 3"
   ],
-  "ok": true
+  "ok": true,
+  "src": "e646795863"
  },
  "g8-math/nonlin9": {
   "exceptions": [],
@@ -6302,7 +6305,8 @@
    "a picture on every screen",
    "independent review, no score below 3"
   ],
-  "ok": true
+  "ok": true,
+  "src": "a66f64d335"
  },
  "g8-math/pyth9": {
   "exceptions": [],
@@ -6407,7 +6411,8 @@
    "a picture on every screen",
    "independent review, no score below 3"
   ],
-  "ok": true
+  "ok": true,
+  "src": "1c7650327c"
  },
  "g8-math/solve9": {
   "exceptions": [],
@@ -6429,7 +6434,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "b75218cf81"
+  "src": "f4bbfb6bbb"
  },
  "g8-math/sys9": {
   "exceptions": [],
@@ -6451,7 +6456,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "c81ca11546"
+  "src": "dcb4c54544"
  },
  "g8-math/table9": {
   "exceptions": [],
@@ -6489,7 +6494,8 @@
    "a picture on every screen",
    "independent review, no score below 3"
   ],
-  "ok": true
+  "ok": true,
+  "src": "0f1767ff54"
  },
  "g8-math/vol9": {
   "exceptions": [],
