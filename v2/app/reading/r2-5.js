@@ -71,7 +71,7 @@ GRU({
   L2: [
     So('Lashon hara, or not?', ['lashon hara', 'not lashon hara'], [['Eli is a pest.', 0], ['Eli shares his snack.', 1], ['Moshe is bad at sums.', 0], ['Moshe is sick. Let us call him.', 1]], 'A bad thing about a man: <b>lashon hara</b>. A kind thing: <b>not</b>.'),
     So('Lashon hara, or not?', ['lashon hara', 'not lashon hara'], [['Avi is a big baby.', 0], ['Avi helps his Zaidy.', 1], ['Dov can not run fast. Ha!', 0], ['Dov has a new hat.', 1]], 'A bad thing about a man: <b>lashon hara</b>. A kind thing: <b>not</b>.'),
-    So('Gavi. At the start, or at the end?', ['at the start', 'at the end'], [['Gavi leans over to Dov.', 0], ['Gavi runs to Yossi.', 1], ['Gavi says: “Did you hear?”', 0], ['Gavi picks up the lunch.', 1]], 'At the start <b>he wants to tell</b>. At the end <b>he helps</b>.'),
+    So('Gavi. At the start, or at the end?', ['at the start', 'at the end'], [['Gavi leans over to Dov.', 0], ['Gavi runs to Yossi.', 1], ['Gavi asks Dov if he heard.', 0], ['Gavi picks up the lunch.', 1]], 'At the start <b>he wants to tell</b>. At the end <b>he helps</b>.'),
     T(CH[4], ['does', 'not', 'tell', 'anyone'], 'Gavi helps. What does he not do? Tap it.', 'He <b>does not tell anyone</b>.')
   ],
   L3: [
