@@ -8117,6 +8117,446 @@
    "note": "REV-RDT68: robot both sizes Done (28/28 base, fixed pages replayed); looked at 1366 and 390 on local build; rev-rdt68-1.json"
   },
   {
+   "lesson": "g2-math/add1",
+   "commit": "5a08d81f8",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/g2-math/add1.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01DTZeS9YjbnPzwz9SV8J8bM",
+   "builder": "L-23 / L23-VER (session_015qpxB7YViKddtndJpY8BC1)",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T20:35Z",
+   "note": "Claude look, robot played to Done at both sizes (FAILS 0); every line and answer re-checked by hand; review docs/v2-gallery/reviews/rev-m2l-1.json"
+  },
+  {
+   "lesson": "g2-math/add3",
+   "commit": "5a08d81f8",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/g2-math/add3.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01DTZeS9YjbnPzwz9SV8J8bM",
+   "builder": "L-23 / L23-VER (session_015qpxB7YViKddtndJpY8BC1)",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T20:35Z",
+   "note": "Claude look, robot played to Done at both sizes (FAILS 0); every line and answer re-checked by hand; review docs/v2-gallery/reviews/rev-m2l-1.json"
+  },
+  {
+   "lesson": "g2-math/add4",
+   "commit": "5a08d81f8",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/g2-math/add4.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01DTZeS9YjbnPzwz9SV8J8bM",
+   "builder": "L-23 / L23-VER (session_015qpxB7YViKddtndJpY8BC1)",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T20:35Z",
+   "note": "Claude look, robot played to Done at both sizes (FAILS 0); every line and answer re-checked by hand; review docs/v2-gallery/reviews/rev-m2l-1.json"
+  },
+  {
+   "lesson": "g2-math/cap1",
+   "commit": "5a08d81f8",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/g2-math/cap1.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01DTZeS9YjbnPzwz9SV8J8bM",
+   "builder": "L-23 / L23-VER (session_015qpxB7YViKddtndJpY8BC1)",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T20:35Z",
+   "note": "Claude look, robot played to Done at both sizes (FAILS 0); every line and answer re-checked by hand; review docs/v2-gallery/reviews/rev-m2l-1.json"
+  },
+  {
+   "lesson": "g2-math/data1",
+   "commit": "5a08d81f8",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/g2-math/data1.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01DTZeS9YjbnPzwz9SV8J8bM",
+   "builder": "L-23 / L23-VER (session_015qpxB7YViKddtndJpY8BC1)",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T20:35Z",
+   "note": "Claude look, robot played to Done at both sizes (FAILS 0); every line and answer re-checked by hand; review docs/v2-gallery/reviews/rev-m2l-1.json"
+  },
+  {
+   "lesson": "g2-math/len1",
+   "commit": "5a08d81f8",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/g2-math/len1.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01DTZeS9YjbnPzwz9SV8J8bM",
+   "builder": "L-23 / L23-VER (session_015qpxB7YViKddtndJpY8BC1)",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T20:35Z",
+   "note": "Claude look, robot played to Done at both sizes (FAILS 0); every line and answer re-checked by hand; review docs/v2-gallery/reviews/rev-m2l-1.json"
+  },
+  {
+   "lesson": "g2-math/len2",
+   "commit": "5a08d81f8",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/g2-math/len2.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01DTZeS9YjbnPzwz9SV8J8bM",
+   "builder": "L-23 / L23-VER (session_015qpxB7YViKddtndJpY8BC1)",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T20:35Z",
+   "note": "Claude look, robot played to Done at both sizes (FAILS 0); every line and answer re-checked by hand; review docs/v2-gallery/reviews/rev-m2l-1.json"
+  },
+  {
+   "lesson": "g2-math/money1",
+   "commit": "5a08d81f8",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/g2-math/money1.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01DTZeS9YjbnPzwz9SV8J8bM",
+   "builder": "L-23 / L23-VER (session_015qpxB7YViKddtndJpY8BC1)",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T20:35Z",
+   "note": "Claude look, robot played to Done at both sizes (FAILS 0); every line and answer re-checked by hand; review docs/v2-gallery/reviews/rev-m2l-1.json"
+  },
+  {
+   "lesson": "g2-math/money2",
+   "commit": "5a08d81f8",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/g2-math/money2.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01DTZeS9YjbnPzwz9SV8J8bM",
+   "builder": "L-23 / L23-VER (session_015qpxB7YViKddtndJpY8BC1)",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T20:35Z",
+   "note": "Claude look, robot played to Done at both sizes (FAILS 0); every line and answer re-checked by hand; review docs/v2-gallery/reviews/rev-m2l-1.json"
+  },
+  {
+   "lesson": "g2-math/num1",
+   "commit": "5a08d81f8",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/g2-math/num1.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01DTZeS9YjbnPzwz9SV8J8bM",
+   "builder": "L-23 / L23-VER (session_015qpxB7YViKddtndJpY8BC1)",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T20:35Z",
+   "note": "Claude look, robot played to Done at both sizes (FAILS 0); every line and answer re-checked by hand; review docs/v2-gallery/reviews/rev-m2l-1.json"
+  },
+  {
+   "lesson": "g2-math/num2",
+   "commit": "5a08d81f8",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/g2-math/num2.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01DTZeS9YjbnPzwz9SV8J8bM",
+   "builder": "L-23 / L23-VER (session_015qpxB7YViKddtndJpY8BC1)",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T20:35Z",
+   "note": "Claude look, robot played to Done at both sizes (FAILS 0); every line and answer re-checked by hand; review docs/v2-gallery/reviews/rev-m2l-1.json"
+  },
+  {
+   "lesson": "g2-math/pv1",
+   "commit": "5a08d81f8",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/g2-math/pv1.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01DTZeS9YjbnPzwz9SV8J8bM",
+   "builder": "L-23 / L23-VER (session_015qpxB7YViKddtndJpY8BC1)",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T20:35Z",
+   "note": "Claude look, robot played to Done at both sizes (FAILS 0); every line and answer re-checked by hand; review docs/v2-gallery/reviews/rev-m2l-1.json"
+  },
+  {
+   "lesson": "g2-math/pv2",
+   "commit": "5a08d81f8",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/g2-math/pv2.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01DTZeS9YjbnPzwz9SV8J8bM",
+   "builder": "L-23 / L23-VER (session_015qpxB7YViKddtndJpY8BC1)",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T20:35Z",
+   "note": "Claude look, robot played to Done at both sizes (FAILS 0); every line and answer re-checked by hand; review docs/v2-gallery/reviews/rev-m2l-1.json"
+  },
+  {
+   "lesson": "g2-math/pv3",
+   "commit": "5a08d81f8",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/g2-math/pv3.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01DTZeS9YjbnPzwz9SV8J8bM",
+   "builder": "L-23 / L23-VER (session_015qpxB7YViKddtndJpY8BC1)",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T20:35Z",
+   "note": "Claude look, robot played to Done at both sizes (FAILS 0); every line and answer re-checked by hand; review docs/v2-gallery/reviews/rev-m2l-1.json"
+  },
+  {
+   "lesson": "g2-math/pv4",
+   "commit": "5a08d81f8",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/g2-math/pv4.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01DTZeS9YjbnPzwz9SV8J8bM",
+   "builder": "L-23 / L23-VER (session_015qpxB7YViKddtndJpY8BC1)",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T20:35Z",
+   "note": "Claude look, robot played to Done at both sizes (FAILS 0); every line and answer re-checked by hand; review docs/v2-gallery/reviews/rev-m2l-1.json"
+  },
+  {
+   "lesson": "g2-math/share0",
+   "commit": "5a08d81f8",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/g2-math/share0.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01DTZeS9YjbnPzwz9SV8J8bM",
+   "builder": "L-23 / L23-VER (session_015qpxB7YViKddtndJpY8BC1)",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T20:35Z",
+   "note": "Claude look, robot played to Done at both sizes (FAILS 0); every line and answer re-checked by hand; review docs/v2-gallery/reviews/rev-m2l-1.json"
+  },
+  {
+   "lesson": "g2-math/sub1",
+   "commit": "5a08d81f8",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/g2-math/sub1.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01DTZeS9YjbnPzwz9SV8J8bM",
+   "builder": "L-23 / L23-VER (session_015qpxB7YViKddtndJpY8BC1)",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T20:35Z",
+   "note": "Claude look, robot played to Done at both sizes (FAILS 0); every line and answer re-checked by hand; review docs/v2-gallery/reviews/rev-m2l-1.json"
+  },
+  {
+   "lesson": "g2-math/sub2",
+   "commit": "5a08d81f8",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/g2-math/sub2.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01DTZeS9YjbnPzwz9SV8J8bM",
+   "builder": "L-23 / L23-VER (session_015qpxB7YViKddtndJpY8BC1)",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T20:35Z",
+   "note": "Claude look, robot played to Done at both sizes (FAILS 0); every line and answer re-checked by hand; review docs/v2-gallery/reviews/rev-m2l-1.json"
+  },
+  {
+   "lesson": "g2-math/time1",
+   "commit": "5a08d81f8",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/g2-math/time1.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01DTZeS9YjbnPzwz9SV8J8bM",
+   "builder": "L-23 / L23-VER (session_015qpxB7YViKddtndJpY8BC1)",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T20:35Z",
+   "note": "Claude look, robot played to Done at both sizes (FAILS 0); every line and answer re-checked by hand; review docs/v2-gallery/reviews/rev-m2l-1.json"
+  },
+  {
+   "lesson": "g2-math/times0",
+   "commit": "5a08d81f8",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/g2-math/times0.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01DTZeS9YjbnPzwz9SV8J8bM",
+   "builder": "L-23 / L23-VER (session_015qpxB7YViKddtndJpY8BC1)",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T20:35Z",
+   "note": "Claude look, robot played to Done at both sizes (FAILS 0); every line and answer re-checked by hand; review docs/v2-gallery/reviews/rev-m2l-1.json"
+  },
+  {
+   "lesson": "g2-math/word1",
+   "commit": "5a08d81f8",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/g2-math/word1.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01DTZeS9YjbnPzwz9SV8J8bM",
+   "builder": "L-23 / L23-VER (session_015qpxB7YViKddtndJpY8BC1)",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T20:35Z",
+   "note": "Claude look, robot played to Done at both sizes (FAILS 0); every line and answer re-checked by hand; review docs/v2-gallery/reviews/rev-m2l-1.json"
+  },
+  {
+   "lesson": "g2-math/word2",
+   "commit": "5a08d81f8",
+   "link": "https://tashbar-learning-v2--board-att1d7su.web.app/g2-math/word2.html",
+   "sizes": [
+    "1366x768",
+    "390x844"
+   ],
+   "reviewer": "session_01DTZeS9YjbnPzwz9SV8J8bM",
+   "builder": "L-23 / L23-VER (session_015qpxB7YViKddtndJpY8BC1)",
+   "scores": {
+    "feel": 4,
+    "words": 4,
+    "teach": 4,
+    "thinks": 4
+   },
+   "teaching": "pass",
+   "date": "2026-12-22T20:35Z",
+   "note": "Claude look, robot played to Done at both sizes (FAILS 0); every line and answer re-checked by hand; review docs/v2-gallery/reviews/rev-m2l-1.json"
+  },
+  {
    "lesson": "g3-words/ws1",
    "commit": "6f82616a9",
    "link": "https://tashbar-learning-v2--board-att1d7su.web.app/g3-words/ws1.html",

@@ -27,7 +27,7 @@
     /* the usual mistake: 4 hundreds and 7 ones written 47 */
     oops: function () { var p = num(1), bad = p[0] * 10 + p[2], nm = ['Dovid', 'Avi', 'Eli'][R(0, 2)];
       return { kind: 'pick', say: nm + ' built ' + pl(p[0], 0) + ' and ' + pl(p[2], 2) + '. He wrote ' + bad + '. What went wrong?', show: '<div class="num" style="text-align:center">' + bad + ' ?</div>',
-        opts: ['He left out the 0 in ' + p[3] + '.', 'He wrote the ' + p[2] + ' before the ' + p[0] + '.', 'He forgot the ' + p[0] + ' hundreds.'], right: 0, n: 'the 0', short: 'oops ' + p[3],
+        opts: ['He left out the 0 in ' + p[3] + '.', 'He wrote the ' + p[2] + ' before the ' + p[0] + '.', 'He forgot the ' + pl(p[0], 0) + '.'], right: 0, n: 'the 0', short: 'oops ' + p[3],
         keepDraw: function () { Y2.mat({ rows: [[p[0], 0, p[2]], null], glow: [1], labels: ['the yard'] }); },
         why: 'The tens bin is empty: write 0 there. <b>' + p[3] + '</b>, not ' + bad + '.' }; }
   };
@@ -68,7 +68,7 @@
     var chart = '<table style="border-collapse:collapse;margin:8px auto;background:#fffdf5"><tr><th ' + td + '>hundreds</th><th ' + td + '>tens</th><th ' + td + '>ones</th></tr><tr><td ' + td + '>' + p[0] + '</td><td ' + td + '>' + p[1] + '</td><td ' + td + '>' + p[2] + '</td></tr></table>';
     PV.show(sc, STAGE.say('Let\'s <em>learn it again</em>. Another way: a chart!') + '<p class="hline">Each digit sits in its place.</p>');
     PV.next('Show me', function () { PV.nextHint = ['Read the digits left to right.', false];
-      PV.ask(sc, { kind: 'pad', n: p[3], max: 3, say: 'Write the number.', show: chart, short: 'chart ' + p[3], why: p[0] + ' hundreds, ' + p[1] + ' tens, ' + p[2] + ' ones: <b>' + p[3] + '</b>.' }, 'learn', back); });
+      PV.ask(sc, { kind: 'pad', n: p[3], max: 3, say: 'Write the number.', show: chart, short: 'chart ' + p[3], why: pl(p[0], 0) + ', ' + pl(p[1], 1) + ', ' + pl(p[2], 2) + ': <b>' + p[3] + '</b>.' }, 'learn', back); });
   };
   window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, scene: Y2.SCENE, reteach: reteach, grower: { label: 'Stones', slots: 20 }, id: 'g2-pv1', game: { game: 'cedar-peak', skill: 'MATH.PV.L03.02' },
     skill: 'I can build a number with hundreds, tens and ones.', builds: 'Grade 1: tens and ones', screens: S }); });

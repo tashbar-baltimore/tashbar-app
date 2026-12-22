@@ -12050,9 +12050,7 @@
   "src": "9cd985ee75"
  },
  "k-read/r14": {
-  "exceptions": [
-   "teach (I do): exception: Kindergarten, a game half follows: one Watch me of 2-4 spoken steps on the real pictures (each step shown and said one at a time), then two Together tries with hints, then a short try of 6; a second Watch me would repeat the same 2-4 steps for a 5-year-old. Fresh review kread-r1-20-fresh.json scored teach 4+ on every one."
-  ],
+  "exceptions": [],
   "fails": [],
   "meets": [
    "a hook",
@@ -12495,7 +12493,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "fb4e2e7954"
+  "src": "0ed1264e16"
  },
  "k-read/r36": {
   "exceptions": [],
@@ -12939,7 +12937,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "08f214563a"
+  "src": "09f7458afe"
  },
  "pv2": {
   "exceptions": [],
@@ -12957,7 +12955,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "44bdc4969b"
+  "src": "f2017d81f7"
  },
  "pv3": {
   "exceptions": [],
@@ -14862,7 +14860,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "403092ff11"
+  "src": "a0bd91d202"
  },
  "sub1": {
   "exceptions": [],
@@ -14880,7 +14878,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "4798d27110"
+  "src": "a342f6e3c8"
  },
  "sub2": {
   "exceptions": [],
@@ -14934,7 +14932,7 @@
    "independent review, no score below 3"
   ],
   "ok": true,
-  "src": "4a272552ca"
+  "src": "d3134f7ba4"
  },
  "word1": {
   "exceptions": [],

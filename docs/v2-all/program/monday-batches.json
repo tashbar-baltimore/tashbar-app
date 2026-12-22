@@ -50,48 +50,18 @@
   "sn": "Math",
   "g": "2",
   "m": "VERIFY (checks)",
-  "n": 1,
+  "n": 6,
   "ids": [
-   "g2-math/add2"
-  ],
-  "owner": "L23-VER",
-  "rev": "L-45",
-  "due": "2026-12-26"
- },
- {
-  "id": "M2-VERIFY-L23-VER",
-  "sn": "Math",
-  "g": "2",
-  "m": "VERIFY (look)",
-  "n": 23,
-  "ids": [
-   "g2-math/add1",
-   "g2-math/add3",
-   "g2-math/add4",
-   "g2-math/data1",
-   "g2-math/len1",
-   "g2-math/len2",
-   "g2-math/money1",
-   "g2-math/money2",
-   "g2-math/num1",
-   "g2-math/num2",
+   "g2-math/add2",
    "g2-math/pv1",
    "g2-math/pv2",
-   "g2-math/pv3",
-   "g2-math/pv4",
    "g2-math/sub1",
-   "g2-math/sub2",
-   "g2-math/time1",
-   "g2-math/word1",
-   "g2-math/word2",
-   "g2-math/pv3",
-   "g2-math/cap1",
    "g2-math/times0",
    "g2-math/share0"
   ],
   "owner": "L23-VER",
   "rev": "L-45",
-  "due": "2026-12-27"
+  "due": "2026-12-26"
  },
  {
   "id": "M3-VERIFY-L23-G3",
