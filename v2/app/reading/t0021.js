@@ -635,7 +635,7 @@ RDR(Object.assign({ code: 'RDG.RR0021.L07', game: { game: 'word-tower', skill: '
    "pic": "/pics/core-c45-b5-ch12.webp",
    "alt": "At sunset on a dock by the water, boys and men pull the rope of a big brass bell.",
    "picAfter": true,
-   "text": "The fog came in off the bay so thick that Reuven could not see the end of the dock. His grandfather's small boat was still out there, somewhere, with the engine trouble Zeidy had called about on the radio. The marina lights did nothing; the fog swallowed them.\n\nReuven ran to the shed and found the old brass bell. He began to ring it, slowly, every ten seconds, the way Zeidy had taught him. For half an hour nothing answered. Then, low and close, came the sound of oars. Zeidy's boat slid out of the gray and bumped the dock.\n\n\"I steered by your bell,\" he said. \"In fog, your ears are better than your eyes.\"",
+   "text": "The fog came in off the bay so thick that Reuven could not see the end of the dock. His grandfather's small boat was still out there, somewhere, with the engine trouble Zeidy had called about on the radio. The marina lights did nothing; the fog swallowed them.\n\nReuven ran to the shed and found the old brass bell. He began to ring it, slowly, every ten seconds, the way Zeidy had taught him. For half an hour nothing answered. Then, low and close, came the sound of oars. Zeidy's boat slid out of the gray and bumped the dock.\n\n\"I steered by your bell,\" Zeidy said. \"In fog, your ears are better than your eyes.\"",
    "asks": [
     {
      "q": "Why is the fog so dangerous for Zeidy?",
@@ -808,11 +808,11 @@ RDR(Object.assign({ code: 'RDG.RR0021.L07', game: { game: 'word-tower', skill: '
      "text": "A blue umbrella hung on the coat rack in shul. It was there after Maariv. A tall man looked at it and frowned, then walked out into the rain.",
      "q": "Which of these does the story state directly?",
      "choices": [
-      "It was still hanging there late that evening",
+      "It was still hanging there after Maariv",
       "The umbrella belongs to the tall man who frowned",
       "The tall man forgot it"
      ],
-     "answer": "It was still hanging there late that evening",
+     "answer": "It was still hanging there after Maariv",
      "proof": [
       "It was there after Maariv."
      ],
