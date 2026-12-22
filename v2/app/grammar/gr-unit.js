@@ -129,8 +129,8 @@
     window.addEventListener('DOMContentLoaded', function () { PV.run({ id: C.id, shufPicks: C.shufPicks !== false, /* MONDAY 2026-12-22: every grammar lesson shuffles its choices (MISTAKES 3c in 40 lessons); a unit sets shufPicks: false to keep an order */ skill: C.skill, builds: C.builds, game: C.game, grower: C.grower || { label: 'Sentence wall', slots: 40 }, photos: C.photos || [], guide: C.guide, screens: S,
       /* THE SCENE (GR-BUILD 2026-12-22, LESSON-STAGE.md section 0, check S1), opt-in: C.scene = { pic, alt, grows } or true (the story picture of the
          big moment, and a pinned note for each first-try right answer along its top: the notes he has fixed). C.look = { why } where a scene does not fit. */
-      scene: C.scene ? (C.scene === true ? { pic: C.big.pic, alt: C.big.alt } : C.scene) : undefined, look: C.look }); });
-    if (C.scene) { var s0 = C.scene === true ? (C.scene = {}) : C.scene; if (!s0.pic) { s0.pic = C.big.pic; s0.alt = C.big.alt; }
+      scene: C.scene || undefined, look: C.look }); });
+    if (C.scene) { var s0 = C.scene === true ? (C.scene = {}) : C.scene; if (!s0.pic) { var sp = C.big || C.hook; s0.pic = sp.pic; s0.alt = sp.alt; }
       if (!s0.grows) s0.grows = { pieces: ['/pics/game-e4-note.webp'], size: 8, n: 10, path: [[6, 9], [94, 9], 2] }; if (!s0.off) s0.off = /^done$/; }
   };
 })();
