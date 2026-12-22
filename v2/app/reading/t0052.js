@@ -476,7 +476,8 @@ RDR(Object.assign({ code: 'RDG.RR0052.L04', game: { game: 'word-tower', skill: '
        ],
        "answer": "Not comfortable at all.",
        "proof": [
-        "The boots were uncomfortable."
+        "The boots were uncomfortable.",
+        "He limped back to the house and pulled them off."
        ],
        "pickHint": "Break the long word: un + comfort + able. Not able to give comfort!",
        "hint": "Tap the sentence with the long word you broke apart.",

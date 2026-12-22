@@ -534,7 +534,8 @@ RDR(Object.assign({ code: 'RDG.RR0034.L06', game: { game: 'word-tower', skill: '
         "It comes from the air.",
         "That idea sounds impossible, but scientists have tested it many times.",
         "A leaf takes in a gas from the air called carbon dioxide.",
-        "With the help of sunlight, the tree turns that gas into the wood of its trunk and branches."
+        "With the help of sunlight, the tree turns that gas into the wood of its trunk and branches.",
+        "Only a small part of its weight comes from the soil."
        ],
        "pickHint": "Do these short sentences sound strange at first? Does the author admit that, and then explain?",
        "hint": "Find the first two sentences. Then find where the author says the idea sounds impossible.",
